@@ -215,7 +215,7 @@ function tacCard(){
  if(p&&(TC.state=='solved'||TC.state=='show'||TC.theme))lb=(p.themes_de||[]).slice(0,3).join(' · ')||'Taktik';
  if(p?.own)lb=TC.done?T('own.compare'):T('own.goal')
  if(TC.state=='solved')lb='✓ '+lb;
- $('onum').textContent='';$('olabel').innerHTML=p?.lp?esc(T(TC.done?'audit.result.'+TC.lpOutcome:'learn.unrated')):TC.own?esc(lb):TC.done?tacChips():esc(TC.focus?tvTheme(TC.focus):'');$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;else if(TC.state==='try'&&!tx&&TC.g)try{tx=thinkHTML(TC.g,coOnL()?coach().id:'')}catch(e){stErr(e)}$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st){
+ $('onum').textContent='';$('olabel').innerHTML=p?.lp?esc(T(TC.done?'audit.result.'+TC.lpOutcome:'learn.unrated')):TC.own?esc(lb):TC.done?tacChips():esc(TC.focus?tvTheme(TC.focus):'');$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;else if(TC.state==='try'&&!tx&&TC.g)try{tx=thinkHTML(TC.g,coOnL()?coach().id:'')}catch(e){stErr(e)}if(coOnL())tx=lehrSie(tx);$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st){
   st.bind($('otext'))
   if(TC.own&&coOnL()&&TC.vi===TC.vh.length&&TC.vh[1]?.c===TC.me)mentorRecap($('otext'),TC.startFen,TC.vh[1].u)
  }

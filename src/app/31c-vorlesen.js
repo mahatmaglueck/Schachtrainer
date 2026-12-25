@@ -105,6 +105,8 @@ const vlEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 function vlNorm(t){
  for(const n of CHARS.map(c=>c.n).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp('(?<!\\p{L})'+vlEsc(n)+'(?!\\p{L})','gu'),'#')
  t=t.replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./,'$1: #.').replace(/(die Hauptvariante) [^.]+\./,'$1 #.').replace(/(den Theoriezug) \([^)]+\)/,'$1 (#)')
+ // Gegner aus eigenen Partien heißen beliebig
+ t=t.replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/,'$1 # $2')
  return t.replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').replace(/#(?:\.|…) ?#/g,'#').trim()
 }
 function vlKey(who,t){
@@ -141,7 +143,7 @@ const vlHas=(who,t)=>{const k=vlKey(who,t);return VL_FILES[k]?k:''}
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
 // Mit miss sammelt die Suche statt dessen alle Sätze ohne Aufnahme (tests/stimmen-waechter.cjs).
 function vlFind(who,t,miss){
- const me=hjName(),L=t.split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n/).map(x=>x.trim()).filter(Boolean),out=[]
+ const me=hjName(),L=t.split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n|\s·\s/).map(x=>x.trim()).filter(Boolean),out=[]
  const anon=x=>me?x.replace(new RegExp(',? '+vlEsc(me)+'(?!\\p{L})','gu'),''):x
  for(let i=0;i<L.length;){
   let n=L.length,k=''

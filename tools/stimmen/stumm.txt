@@ -44,22 +44,7 @@ satz: # ist der beste Zug.
 
 [fehlt] Taktik: Blättern durch die Lösung und der Wechsel beim Lösen
 satz: Ausgangsstellung – # ist am Zug.
-satz: Richtig!
 text: proof.*
-
-[fehlt] Lernkarten: Thema, Denkfrage und Erklärung
-text: lp.*
-text: skill.*
-text: think.*
-text: learn.*
-text: lesson.*
-text: class.*
-text: gr.*
-text: open.good.*
-text: err.att*
-
-[fehlt] Eigene Fehler: der Vergleich mit dem Zug aus der Partie
-text: own.*
 
 [fehlt] Trainerprüfung und Partien mit Vorgabe
 satz: Achte noch einmal auf meine Bedingung: Wer gewinnt, ist mir gleich.

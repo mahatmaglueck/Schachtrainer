@@ -6384,6 +6384,665 @@ gustav: Mit Figurenhinweis gelöst
 [gustav-k78544a54]
 gustav: Selbst korrigiert
 
+[gustav-k8d930ef0]
+gustav: Turm ziehen
+
+[gustav-k92ac4d65]
+gustav: Läufer ziehen
+
+[gustav-k91814bdc]
+gustav: Springer ziehen
+
+[gustav-k119b11f5]
+gustav: Bauer ziehen
+
+[gustav-k1eaa93f5]
+gustav: Dame ziehen
+
+[gustav-k2f7b7ab6]
+gustav: König sicher ziehen
+
+[gustav-k67461ed1]
+gustav: Schach abwehren
+
+[gustav-k96965221]
+gustav: Ungedeckte Figur erkennen
+
+[gustav-kc13d0550]
+gustav: Matt in einem Zug
+
+[gustav-k261d072e]
+gustav: Rochieren
+
+[gustav-k0935e11f]
+gustav: En passant schlagen
+
+[gustav-kcf9bf348]
+gustav: Umwandlungsfigur wählen
+
+[gustav-k9d8b9be3]
+gustav: Angegriffene Figur retten
+
+[gustav-kf03929a6]
+gustav: Abtausch zählen
+
+[gustav-k0d45290e]
+gustav: Zentrum und Entwicklung
+
+[gustav-k8ea65ff4]
+gustav: Springergabel erkennen
+
+[gustav-k69be35b3]
+gustav: Doppelangriff anderer Figuren
+
+[gustav-kb64ffd6c]
+gustav: Absolute Fesselung nutzen
+
+[gustav-k24ba1e06]
+gustav: Grundreihenmatt
+
+[gustav-kd6f418fa]
+gustav: Matt in zwei Zügen
+
+[gustav-kb2cb2ebe]
+gustav: Mattdrohung abwehren
+
+[gustav-k2f8f3d01]
+gustav: König aktivieren
+
+[gustav-k1b902a2c]
+gustav: Quadratregel anwenden
+
+[gustav-kbcf4b9a9]
+gustav: Mit Turm oder Dame mattsetzen
+
+[gustav-k9809b8e1]
+gustav: Relative Fesselung
+
+[gustav-k54d6be9c]
+gustav: Spieß erkennen
+
+[gustav-k7b21c478]
+gustav: Abzugsangriff
+
+[gustav-k59cc178d]
+gustav: Doppelschach
+
+[gustav-k3ca9f1e9]
+gustav: Figur einsperren
+
+[gustav-k7843e329]
+gustav: Offene Linie besetzen
+
+[gustav-k08888f6a]
+gustav: Opposition gewinnen
+
+[gustav-k2c668fe6]
+gustav: Freibauern bilden und stoppen
+
+[gustav-kcbad0643]
+gustav: Verteidiger ablenken
+
+[gustav-k64cec6a0]
+gustav: Figur hinlenken
+
+[gustav-k18803251]
+gustav: Überlastung erkennen
+
+[gustav-ke4ed5e9a]
+gustav: Zwischenzug finden
+
+[gustav-kd7993781]
+gustav: Matt in drei Zügen
+
+[gustav-k5801115f]
+gustav: Offenen König angreifen
+
+[gustav-k60038743]
+gustav: Eröffnungsplan begründen
+
+[gustav-k57cf69a9]
+gustav: Turm und Freibauer
+
+[gustav-k3bb580b1]
+gustav: Opfer berechnen
+
+[gustav-kf2c80322]
+gustav: Verteidigungsressource
+
+[gustav-k0456e4ba]
+gustav: Kandidaten vergleichen
+
+[gustav-k99b54daa]
+gustav: Stillen Zug finden
+
+[gustav-k54a7e158]
+gustav: Schwäche ausnutzen
+
+[gustav-k4ff482f8]
+gustav: Vorteil verwerten
+
+[gustav-k7fca6f49]
+gustav: Remis retten
+
+[gustav-k77b33fca]
+gustav: Übergang ins Endspiel
+
+[gustav-k541d66fb]
+gustav: Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne sie an den Rand zu stellen?
+
+[gustav-k8a2cb763]
+gustav: Deine Figur ist im Spiel. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
+
+[gustav-k9ce33fbe]
+gustav: Beachte: Willst du eine Figur nur zurechtrücken, sag das vorher.
+
+[gustav-kb5ef105a]
+zeigt: Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
+gustav: Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier an, ohne deinen König zu schwächen.
+
+[gustav-k662a46b2]
+zeigt: Du hast die Drohung gegen e5 erkannt. Dein Zug deckt den Bauern oder greift selbst e4 an.
+gustav: Du hast die Drohung gegen E fünf erkannt. Dein Zug deckt den Bauern oder greift selbst E vier an.
+
+[gustav-k793a8c5c]
+gustav: Beachte: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[gustav-k6188baa1]
+zeigt: Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
+gustav: Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ungedeckt?
+
+[gustav-k7cfcdbd9]
+zeigt: Den Bauern e5 deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
+gustav: Den Bauern E fünf deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
+
+[gustav-k82d843a8]
+gustav: Beachte: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[gustav-kba5fbdd6]
+zeigt: Greif den Bauern auf d5 mit einem eigenen Bauern an.
+gustav: Greif den Bauern auf D fünf mit einem eigenen Bauern an.
+
+[gustav-k92fc2c30]
+zeigt: Dein Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+gustav: Dein Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+
+[gustav-kdf71ad06]
+gustav: Beachte: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[gustav-kdfea2116]
+gustav: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
+
+[gustav-k6b5ab517]
+gustav: Zwei deiner Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
+
+[gustav-kef039022]
+gustav: Beachte: Kannst du sofort etwas gewinnen, tu es.
+
+[gustav-kcb342d61]
+zeigt: Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
+gustav: Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigur zum Zentrum hin.
+
+[gustav-ka6d4a227]
+gustav: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte dich diesen Vorsprung gekostet.
+
+[gustav-k2426d6c1]
+gustav: Beachte: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+
+[gustav-k08f6b1f2]
+zeigt: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
+gustav: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
+
+[gustav-k91212d86]
+zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
+gustav: Hier treffen weder D vier noch Springer F drei noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
+
+[gustav-k98bfad85]
+gustav: Beachte: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+
+[gustav-k73c179fe]
+gustav: Welcher Zug bringt deinen König in Sicherheit?
+
+[gustav-k5fa12f6c]
+gustav: Dein König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
+
+[gustav-ka7cf7470]
+gustav: Beachte: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+
+[gustav-kc10fac63]
+zeigt: Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
+gustav: Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
+
+[gustav-k726f6b6a]
+zeigt: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
+gustav: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf A drei oder H drei würde er keines davon erreichen.
+
+[gustav-k6555d0f2]
+gustav: Beachte: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[gustav-kf07e7904]
+gustav: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
+
+[gustav-kf4a43a88]
+gustav: Dein König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
+
+[gustav-ka14776a6]
+gustav: Beachte: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+
+[gustav-kd65272c2]
+gustav: Der König steht am Rand. Setze ihn in einem Zug matt.
+
+[gustav-k995f1739]
+zeigt: Der Turm gibt auf der achten Reihe Schach. Dein König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
+gustav: Der Turm gibt auf der achten Reihe Schach. Dein König auf G sechs bewacht G sieben und H sieben. So bleibt kein Fluchtfeld.
+
+[gustav-k484cb2a7]
+gustav: Beachte: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[gustav-k3b032088]
+gustav: Prüfe zuerst alle Schachgebote. Welches setzt matt?
+
+[gustav-kafe3647b]
+zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
+gustav: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
+
+[gustav-k081c46f5]
+gustav: Beachte: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[gustav-k05aed62a]
+zeigt: Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
+gustav: Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
+
+[gustav-kae770d15]
+zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Sc3 muss deine Dame noch einmal ziehen.
+gustav: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Springer C drei muss deine Dame noch einmal ziehen.
+
+[gustav-k0b4a222c]
+gustav: Beachte: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[gustav-ked946d3a]
+gustav: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
+
+[gustav-k2dd149f8]
+gustav: Dein Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
+
+[gustav-k5569670f]
+gustav: Beachte: Droht dein Läufer gerade etwas, darf er zuerst ziehen.
+
+[gustav-k54bd511c]
+gustav: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
+
+[gustav-k175717d5]
+gustav: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
+
+[gustav-ka1589a4e]
+gustav: Beachte: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+
+[gustav-kbc990ebd]
+zeigt: Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
+gustav: Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben stehen.
+
+[gustav-ka4bed0ef]
+gustav: Eine weitere Figur hilft mit. Die drei Bauern vor deinem König bleiben zusammen und lassen keine Lücke.
+
+[gustav-kb764fd95]
+gustav: Beachte: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[gustav-ke41986c1]
+gustav: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
+
+[gustav-ka1dce45f]
+gustav: Jetzt decken sich deine Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
+
+[gustav-k5a7e0a29]
+gustav: Beachte: Droht dein Gegner etwas, geht das vor.
+
+[gustav-k6ddc8ae5]
+gustav: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
+
+[gustav-kc1c90428]
+gustav: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
+
+[gustav-k748e1e73]
+gustav: Beachte: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[gustav-k0fdf1268]
+gustav: Du hast einen Springer mehr. Tausche jetzt die Türme.
+
+[gustav-kfd65629f]
+gustav: Schwarz schlägt zurück, die Türme sind weg und dein Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
+
+[gustav-kd780333c]
+gustav: Beachte: Tausche nicht in ein Endspiel, das nur remis ist.
+
+[gustav-ka207ef6f]
+zeigt: Stell einen Springer so, dass er das Feld h2 deckt.
+gustav: Stell einen Springer so, dass er das Feld H zwei deckt.
+
+[gustav-ke3eeb6f8]
+zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort deinen König.
+gustav: Von F drei aus bewacht der Springer H zwei. Nach der kurzen Rochade schützt er dort deinen König.
+
+[gustav-k3d69f683]
+gustav: Beachte: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+
+[gustav-k25bb5bf9]
+gustav: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
+
+[gustav-k0502255c]
+gustav: Dein Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
+
+[gustav-kca5373b7]
+gustav: Beachte: Zähl vorher nach, ob dein Gegner schneller ist.
+
+[gustav-ke84bdde2]
+zeigt: Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
+gustav: Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Quadrat.
+
+[gustav-kca7d6afd]
+zeigt: Dein König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holst du ihn rechtzeitig ein.
+gustav: Dein König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holst du ihn rechtzeitig ein.
+
+[gustav-k47417fa5]
+gustav: Beachte: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[gustav-kd5403b35]
+gustav: Prüfe die letzte gegnerische Absicht
+
+[gustav-kac53a5b8]
+gustav: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[gustav-k54e7ddfa]
+gustav: Prüfe ungedeckte Figuren
+
+[gustav-k763689cc]
+gustav: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[gustav-ke2c93348]
+gustav: Prüfe Schachs, Schläge und Drohungen
+
+[gustav-k8b58cec1]
+gustav: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[gustav-k1d5ff8d5]
+gustav: Bringe den König früh in Sicherheit
+
+[gustav-ke33ca62c]
+gustav: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+
+[gustav-k4fc0ae77]
+gustav: Rechne den Schlagabtausch zu Ende
+
+[gustav-k1af825b0]
+gustav: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[gustav-k4a565f8d]
+gustav: Springer brauchen aktive Felder
+
+[gustav-kf52c0c96]
+gustav: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[gustav-k5c4cf847]
+gustav: Bewahre den Bauernschutz des Königs
+
+[gustav-k030b1db9]
+gustav: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[gustav-k99376326]
+gustav: Aktiviere den König im Endspiel
+
+[gustav-ka3aed542]
+gustav: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+
+[gustav-kfbb5b4e6]
+gustav: Prüfe das Quadrat des Freibauern
+
+[gustav-k90749769]
+gustav: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[gustav-ka8c813b2]
+gustav: Dränge beim Mattsetzen den König an den Rand
+
+[gustav-k873be133]
+gustav: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[gustav-k2416b966]
+gustav: Besetze offene Linien mit Türmen
+
+[gustav-k2620a83f]
+gustav: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[gustav-k2cf6809d]
+gustav: Nutze den Freibauern
+
+[gustav-ka3e2368b]
+gustav: Zähl vorher nach, ob dein Gegner schneller ist.
+
+[gustav-k2f25b432]
+gustav: Kontrolliere das Zentrum
+
+[gustav-k4ed8c7aa]
+gustav: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[gustav-k9bdae939]
+gustav: Vereinfache mit Materialvorteil
+
+[gustav-k85c2e5b8]
+gustav: Tausche nicht in ein Endspiel, das nur remis ist.
+
+[gustav-kfe50a44c]
+gustav: Zeitnot üben
+
+[gustav-k9a369f89]
+zeigt: 30 Sekunden als Ziel, danach in Ruhe weiterspielen
+gustav: Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.
+
+[gustav-k81c2bd33]
+gustav: Schlage den ungeschützten Bauern.
+
+[gustav-k7abc336c]
+gustav: Schlage mit dem Turm den isolierten Bauern. Auf beiden Nachbarlinien fehlen seine Mitbauern.
+
+[gustav-k7ed95f4b]
+gustav: Halte remis. Erreiche das Eckfeld vor dem Randbauern.
+
+[gustav-kf16b0417]
+gustav: Eine deiner Figuren ist angegriffen. Bring sie in Sicherheit.
+
+[gustav-k6daa12ee]
+gustav: Entwickle einen Springer von der Grundreihe. Er soll danach zwei der vier Zentrumsfelder angreifen.
+
+[gustav-k32a6835d]
+gustav: Erneut versuchen
+
+[gustav-k984cc945]
+gustav: Dazu gibt es hier keine sichere Bewertung. Das ist kein Fehler – probier eine andere Idee oder hol dir Hilfe.
+
+[gustav-k1110afc6]
+zeigt: Der Bauer auf b5 greift deinen Turm auf a4 an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.
+gustav: Der Bauer auf B fünf greift deinen Turm auf A vier an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.
+
+[gustav-kee91d85e]
+gustav: Gewinne Material oder rette den Turm.
+
+[gustav-k97f43811]
+zeigt: Du gewinnst den Springer. Der Bauer b5 schlägt nach a4 oder c4 und erreicht a6 nicht.
+gustav: Du gewinnst den Springer. Der Bauer B fünf schlägt nach A vier oder C vier und erreicht A sechs nicht.
+
+[gustav-k5c7e1580]
+zeigt: Der Turm ist jetzt sicher. Auf Txa6 folgt bxa6. Der Bauer b7 deckt den Springer.
+gustav: Der Turm ist jetzt sicher. Auf den Schlag auf A sechs folgt der Rückschlag. Der Bauer B sieben deckt den Springer.
+
+[gustav-kff619507]
+gustav: Prüfe vor jedem Schlagzug, wer das Zielfeld verteidigt.
+
+[gustav-ke68a84fa]
+gustav: Der Rückschlag kostet den Turm.
+
+[gustav-k3253b358]
+zeigt: Wer könnte nach Txa6 auf a6 zurückschlagen?
+gustav: Wer könnte auf A sechs zurückschlagen?
+
+[gustav-k05f6e96b]
+zeigt: Welche schwarzen Bauern stehen neben der a-Linie?
+gustav: Welche schwarzen Bauern stehen neben der A-Linie?
+
+[gustav-kae25e63b]
+zeigt: Der Bauer auf b7 darf nicht schlagen, sonst stünde sein König im Schach.
+gustav: Der Bauer auf B sieben darf nicht schlagen, sonst stünde sein König im Schach.
+
+[gustav-kd1018679]
+gustav: Der Bauer würde deinen Turm schlagen. Lass die Figur stehen.
+
+[gustav-k99867f77]
+gustav: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
+
+[gustav-kf7d592c3]
+gustav: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
+
+[gustav-kbf67996d]
+gustav: Auch gut – Stockfish ist einverstanden.
+
+[gustav-kd0f2cfe8]
+gustav: Ich prüfe deinen Zug …
+
+[gustav-kf96ed164]
+gustav: Noch keine Stellung zu diesem Thema. Öffne eine Partie und lass sie analysieren.
+
+[gustav-ka09e2980]
+gustav: Die Stellungen konnten nicht geladen werden.
+
+[gustav-kf8dd9d73]
+zeigt: Zielfeld #
+gustav: Achte auf das Zielfeld.
+
+[gustav-ke23fc27d]
+zeigt: # löst die Aufgabe noch nicht.
+gustav: Das löst die Aufgabe noch nicht.
+
+[gustav-k9fce0ff6]
+zeigt: Der Springer auf # wacht jetzt über # und #.
+gustav: Der Springer wacht jetzt über zwei Zentrumsfelder.
+
+[gustav-kdf70572e]
+zeigt: # bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg. Such ein besseres Feld.
+gustav: Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.
+
+[gustav-k0108d473]
+zeigt: In der Partie gegen # hattest du # gespielt.
+gustav: In deiner Partie hast du hier anders gezogen.
+
+[gustav-k6232d0de]
+zeigt: # ist es nicht. Nochmal oder Tipp?
+gustav: Das ist es noch nicht. Nochmal oder Tipp?
+
+[gustav-k381b70e7]
+zeigt: Der bessere Zug wäre # gewesen.
+gustav: Es gab einen besseren Zug.
+
+[gustav-kd283d738]
+zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+gustav: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
+
+[gustav-kfca47397]
+zeigt: So verhinderst du das Matt durch #.
+gustav: So verhinderst du das Matt.
+
+[gustav-k8987c6e9]
+zeigt: Auf # konnte der Gegner mit # antworten.
+gustav: Darauf hatte der Gegner eine Antwort.
+
+[gustav-ka1c10ae9]
+zeigt: Der Weg von # nach # ist jetzt frei.
+gustav: Damit ist der Weg für deine Figur frei.
+
+[gustav-k6274c785]
+zeigt: Von # aus kontrollierst du nun #.
+gustav: Damit kontrollierst du ein weiteres Feld.
+
+[gustav-k9663e798]
+zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
+gustav: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
+
+[gustav-k8fc3b009]
+zeigt: # bringt eine Figur ins Spiel.
+gustav: Damit kommt eine Figur ins Spiel.
+
+[gustav-k3250525d]
+zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
+gustav: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
+
+[gustav-kddd4deab]
+zeigt: In der Übung: #.
+gustav: Jetzt gespielt:
+
+[gustav-ka8f6acaa]
+gustav: Richtig!
+
+[gustav-kda57c232]
+gustav: Schachmatt!
+
+[gustav-k9ac7d198]
+zeigt: Der Bauer auf # deckt #.
+gustav: Der Bauer deckt das Feld.
+
+[gustav-k6f7c29e7]
+zeigt: Der Bauer auf # greift # an.
+gustav: Der Bauer greift an.
+
+[gustav-kb8c26d03]
+zeigt: Der Springer auf # deckt #.
+gustav: Der Springer deckt das Feld.
+
+[gustav-k56ed52a8]
+zeigt: Der Springer auf # greift # an.
+gustav: Der Springer greift an.
+
+[gustav-k22804258]
+zeigt: Der Läufer auf # deckt #.
+gustav: Der Läufer deckt das Feld.
+
+[gustav-k06ef4927]
+zeigt: Der Läufer auf # greift # an.
+gustav: Der Läufer greift an.
+
+[gustav-kcd0ce73f]
+zeigt: Der Turm auf # deckt #.
+gustav: Der Turm deckt das Feld.
+
+[gustav-kbc599784]
+zeigt: Der Turm auf # greift # an.
+gustav: Der Turm greift an.
+
+[gustav-kf9ecb30f]
+zeigt: Die Dame auf # deckt #.
+gustav: Die Dame deckt das Feld.
+
+[gustav-k9788e734]
+zeigt: Die Dame auf # greift # an.
+gustav: Die Dame greift an.
+
+[gustav-k13f4447f]
+zeigt: Der König auf # deckt #.
+gustav: Der König deckt das Feld.
+
+[gustav-k7db5ee44]
+zeigt: Der König auf # greift # an.
+gustav: Der König greift an.
+
+[gustav-k20a74a32]
+gustav: Was passiert nach deinem Schlag?
+
+[gustav-k7b86cc58]
+gustav: Was passiert nach deinem Zug?
+
+[gustav-k8b516775]
+zeigt: Die Figur auf # ist ungedeckt.
+gustav: Die Figur ist ungedeckt.
+
+[gustav-kf60320c4]
+gustav: Niemand kann zurückschlagen.
+
 [gustav-k78f52873]
 gustav: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
 
@@ -6851,6 +7510,665 @@ erna: Mit Figurenhinweis gelöst
 
 [erna-kc5f54c5a]
 erna: Selbst korrigiert
+
+[erna-kc076a51e]
+erna: Turm ziehen
+
+[erna-k7b500a1f]
+erna: Läufer ziehen
+
+[erna-k58008342]
+erna: Springer ziehen
+
+[erna-k6805d003]
+erna: Bauer ziehen
+
+[erna-k8dba9477]
+erna: Dame ziehen
+
+[erna-k4550e64c]
+erna: König sicher ziehen
+
+[erna-kb21c6b9f]
+erna: Schach abwehren
+
+[erna-k400f1bc3]
+erna: Ungedeckte Figur erkennen
+
+[erna-k8341c312]
+erna: Matt in einem Zug
+
+[erna-k5753796c]
+erna: Rochieren
+
+[erna-ka0108ca9]
+erna: En passant schlagen
+
+[erna-ke54d3fb2]
+erna: Umwandlungsfigur wählen
+
+[erna-k014e85e5]
+erna: Angegriffene Figur retten
+
+[erna-kcc82201c]
+erna: Abtausch zählen
+
+[erna-k62f8a4f8]
+erna: Zentrum und Entwicklung
+
+[erna-k3715c672]
+erna: Springergabel erkennen
+
+[erna-k748dd639]
+erna: Doppelangriff anderer Figuren
+
+[erna-kd42dc9ca]
+erna: Absolute Fesselung nutzen
+
+[erna-k8ce5b5cc]
+erna: Grundreihenmatt
+
+[erna-kc3f45580]
+erna: Matt in zwei Zügen
+
+[erna-k825a4dac]
+erna: Mattdrohung abwehren
+
+[erna-ke82df9ff]
+erna: König aktivieren
+
+[erna-k9ac4dd32]
+erna: Quadratregel anwenden
+
+[erna-ke213d97b]
+erna: Mit Turm oder Dame mattsetzen
+
+[erna-k7df142cb]
+erna: Relative Fesselung
+
+[erna-k0caa2de6]
+erna: Spieß erkennen
+
+[erna-k5563b1ee]
+erna: Abzugsangriff
+
+[erna-k4901318b]
+erna: Doppelschach
+
+[erna-kead77eef]
+erna: Figur einsperren
+
+[erna-kc88c4a6f]
+erna: Offene Linie besetzen
+
+[erna-kbb3a9694]
+erna: Opposition gewinnen
+
+[erna-k7d780afc]
+erna: Freibauern bilden und stoppen
+
+[erna-k8e7a9329]
+erna: Verteidiger ablenken
+
+[erna-kad4bd07e]
+erna: Figur hinlenken
+
+[erna-k9fa8cff7]
+erna: Überlastung erkennen
+
+[erna-k8a80d868]
+erna: Zwischenzug finden
+
+[erna-kc0ba27f3]
+erna: Matt in drei Zügen
+
+[erna-k4f8063a1]
+erna: Offenen König angreifen
+
+[erna-kb9a47db9]
+erna: Eröffnungsplan begründen
+
+[erna-k9d98a21f]
+erna: Turm und Freibauer
+
+[erna-k6f92e0cb]
+erna: Opfer berechnen
+
+[erna-k3d1f0a70]
+erna: Verteidigungsressource
+
+[erna-ka3ac8d08]
+erna: Kandidaten vergleichen
+
+[erna-k9f0e132c]
+erna: Stillen Zug finden
+
+[erna-ka8f76606]
+erna: Schwäche ausnutzen
+
+[erna-kd951dc32]
+erna: Vorteil verwerten
+
+[erna-k495a9fef]
+erna: Remis retten
+
+[erna-k479d2108]
+erna: Übergang ins Endspiel
+
+[erna-k045e7889]
+erna: Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne sie an den Rand zu stellen?
+
+[erna-k9892e409]
+erna: Deine Figur ist im Spiel. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
+
+[erna-k5ae8e474]
+erna: Beachte: Willst du eine Figur nur zurechtrücken, sag das vorher.
+
+[erna-kcbf0e08c]
+zeigt: Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
+erna: Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier an, ohne deinen König zu schwächen.
+
+[erna-k555bd494]
+zeigt: Du hast die Drohung gegen e5 erkannt. Dein Zug deckt den Bauern oder greift selbst e4 an.
+erna: Du hast die Drohung gegen E fünf erkannt. Dein Zug deckt den Bauern oder greift selbst E vier an.
+
+[erna-k06ec3a4a]
+erna: Beachte: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[erna-k0d1410df]
+zeigt: Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
+erna: Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ungedeckt?
+
+[erna-k780816c3]
+zeigt: Den Bauern e5 deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
+erna: Den Bauern E fünf deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
+
+[erna-kffb071ca]
+erna: Beachte: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[erna-k1790de90]
+zeigt: Greif den Bauern auf d5 mit einem eigenen Bauern an.
+erna: Greif den Bauern auf D fünf mit einem eigenen Bauern an.
+
+[erna-kf4185aaa]
+zeigt: Dein Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+erna: Dein Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+
+[erna-k5c8b5048]
+erna: Beachte: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[erna-ke157c890]
+erna: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
+
+[erna-k0bdb345d]
+erna: Zwei deiner Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
+
+[erna-kddbaa4f4]
+erna: Beachte: Kannst du sofort etwas gewinnen, tu es.
+
+[erna-kae855fe3]
+zeigt: Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
+erna: Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigur zum Zentrum hin.
+
+[erna-k4509b299]
+erna: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte dich diesen Vorsprung gekostet.
+
+[erna-k4358e91f]
+erna: Beachte: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+
+[erna-ka6181048]
+zeigt: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
+erna: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
+
+[erna-kbefdd8a4]
+zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
+erna: Hier treffen weder D vier noch Springer F drei noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
+
+[erna-kfb142dbf]
+erna: Beachte: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+
+[erna-kefc2dc34]
+erna: Welcher Zug bringt deinen König in Sicherheit?
+
+[erna-k63de1582]
+erna: Dein König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
+
+[erna-kef2a71ae]
+erna: Beachte: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+
+[erna-kb8c86191]
+zeigt: Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
+erna: Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
+
+[erna-k7b9b4eb4]
+zeigt: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
+erna: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf A drei oder H drei würde er keines davon erreichen.
+
+[erna-k2c959438]
+erna: Beachte: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[erna-kc8ae8d1a]
+erna: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
+
+[erna-kf8c654c6]
+erna: Dein König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
+
+[erna-kcd29f1dc]
+erna: Beachte: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+
+[erna-k6c486c70]
+erna: Der König steht am Rand. Setze ihn in einem Zug matt.
+
+[erna-k1ec6c24f]
+zeigt: Der Turm gibt auf der achten Reihe Schach. Dein König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
+erna: Der Turm gibt auf der achten Reihe Schach. Dein König auf G sechs bewacht G sieben und H sieben. So bleibt kein Fluchtfeld.
+
+[erna-k0b64ab0d]
+erna: Beachte: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[erna-k56136e02]
+erna: Prüfe zuerst alle Schachgebote. Welches setzt matt?
+
+[erna-k793699e1]
+zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
+erna: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
+
+[erna-k5d97838b]
+erna: Beachte: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[erna-keaf12070]
+zeigt: Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
+erna: Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
+
+[erna-kc60e588b]
+zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Sc3 muss deine Dame noch einmal ziehen.
+erna: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Springer C drei muss deine Dame noch einmal ziehen.
+
+[erna-k468bcfd6]
+erna: Beachte: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[erna-k7264e8a4]
+erna: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
+
+[erna-k813a305e]
+erna: Dein Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
+
+[erna-k7e136385]
+erna: Beachte: Droht dein Läufer gerade etwas, darf er zuerst ziehen.
+
+[erna-kc83d9c32]
+erna: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
+
+[erna-k7d906237]
+erna: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
+
+[erna-k3a893028]
+erna: Beachte: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+
+[erna-kc9a86153]
+zeigt: Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
+erna: Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben stehen.
+
+[erna-k77e1f36d]
+erna: Eine weitere Figur hilft mit. Die drei Bauern vor deinem König bleiben zusammen und lassen keine Lücke.
+
+[erna-k9bf1770f]
+erna: Beachte: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[erna-k157762c3]
+erna: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
+
+[erna-k3fe98301]
+erna: Jetzt decken sich deine Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
+
+[erna-k12bfb223]
+erna: Beachte: Droht dein Gegner etwas, geht das vor.
+
+[erna-kb62ccbb3]
+erna: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
+
+[erna-k6fa52632]
+erna: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
+
+[erna-k45b578d5]
+erna: Beachte: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[erna-k56dbd672]
+erna: Du hast einen Springer mehr. Tausche jetzt die Türme.
+
+[erna-k7de99515]
+erna: Schwarz schlägt zurück, die Türme sind weg und dein Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
+
+[erna-k1fecea62]
+erna: Beachte: Tausche nicht in ein Endspiel, das nur remis ist.
+
+[erna-kaf6ea771]
+zeigt: Stell einen Springer so, dass er das Feld h2 deckt.
+erna: Stell einen Springer so, dass er das Feld H zwei deckt.
+
+[erna-k15d03ad6]
+zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort deinen König.
+erna: Von F drei aus bewacht der Springer H zwei. Nach der kurzen Rochade schützt er dort deinen König.
+
+[erna-k274f23a9]
+erna: Beachte: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+
+[erna-kc8cb745f]
+erna: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
+
+[erna-k8104446a]
+erna: Dein Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
+
+[erna-kfdd32081]
+erna: Beachte: Zähl vorher nach, ob dein Gegner schneller ist.
+
+[erna-kb43378fc]
+zeigt: Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
+erna: Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Quadrat.
+
+[erna-k5ff8205f]
+zeigt: Dein König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holst du ihn rechtzeitig ein.
+erna: Dein König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holst du ihn rechtzeitig ein.
+
+[erna-ka33b6637]
+erna: Beachte: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[erna-k7a5f8413]
+erna: Prüfe die letzte gegnerische Absicht
+
+[erna-k96e4048e]
+erna: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[erna-k62207440]
+erna: Prüfe ungedeckte Figuren
+
+[erna-k78d71576]
+erna: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[erna-k81b2c93a]
+erna: Prüfe Schachs, Schläge und Drohungen
+
+[erna-ka232f51f]
+erna: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[erna-kaf92a2eb]
+erna: Bringe den König früh in Sicherheit
+
+[erna-ka5db1fa2]
+erna: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+
+[erna-k2bc2b749]
+erna: Rechne den Schlagabtausch zu Ende
+
+[erna-k7281d922]
+erna: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[erna-k78916673]
+erna: Springer brauchen aktive Felder
+
+[erna-kf98262f4]
+erna: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[erna-k816a9e81]
+erna: Bewahre den Bauernschutz des Königs
+
+[erna-k87ae17eb]
+erna: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[erna-k1bf74580]
+erna: Aktiviere den König im Endspiel
+
+[erna-k95014990]
+erna: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+
+[erna-kf66842fc]
+erna: Prüfe das Quadrat des Freibauern
+
+[erna-k21e13983]
+erna: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[erna-k2e003200]
+erna: Dränge beim Mattsetzen den König an den Rand
+
+[erna-k347a8261]
+erna: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[erna-ka74f5528]
+erna: Besetze offene Linien mit Türmen
+
+[erna-k7ac11b09]
+erna: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[erna-k1547e5eb]
+erna: Nutze den Freibauern
+
+[erna-ka83f3b6d]
+erna: Zähl vorher nach, ob dein Gegner schneller ist.
+
+[erna-kdd8d5550]
+erna: Kontrolliere das Zentrum
+
+[erna-kd8ed6c84]
+erna: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[erna-ke672a907]
+erna: Vereinfache mit Materialvorteil
+
+[erna-kdb11e766]
+erna: Tausche nicht in ein Endspiel, das nur remis ist.
+
+[erna-k05d00eae]
+erna: Zeitnot üben
+
+[erna-k4974b237]
+zeigt: 30 Sekunden als Ziel, danach in Ruhe weiterspielen
+erna: Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.
+
+[erna-k3a740dd5]
+erna: Schlage den ungeschützten Bauern.
+
+[erna-k31dca2ea]
+erna: Schlage mit dem Turm den isolierten Bauern. Auf beiden Nachbarlinien fehlen seine Mitbauern.
+
+[erna-k880efd69]
+erna: Halte remis. Erreiche das Eckfeld vor dem Randbauern.
+
+[erna-k6428d5c1]
+erna: Eine deiner Figuren ist angegriffen. Bring sie in Sicherheit.
+
+[erna-k8ecd3410]
+erna: Entwickle einen Springer von der Grundreihe. Er soll danach zwei der vier Zentrumsfelder angreifen.
+
+[erna-kcbe14eef]
+erna: Erneut versuchen
+
+[erna-ka67437a3]
+erna: Dazu gibt es hier keine sichere Bewertung. Das ist kein Fehler – probier eine andere Idee oder hol dir Hilfe.
+
+[erna-k6180bcc0]
+zeigt: Der Bauer auf b5 greift deinen Turm auf a4 an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.
+erna: Der Bauer auf B fünf greift deinen Turm auf A vier an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.
+
+[erna-k7398c54c]
+erna: Gewinne Material oder rette den Turm.
+
+[erna-k0ff2cc7f]
+zeigt: Du gewinnst den Springer. Der Bauer b5 schlägt nach a4 oder c4 und erreicht a6 nicht.
+erna: Du gewinnst den Springer. Der Bauer B fünf schlägt nach A vier oder C vier und erreicht A sechs nicht.
+
+[erna-kd7ea82de]
+zeigt: Der Turm ist jetzt sicher. Auf Txa6 folgt bxa6. Der Bauer b7 deckt den Springer.
+erna: Der Turm ist jetzt sicher. Auf den Schlag auf A sechs folgt der Rückschlag. Der Bauer B sieben deckt den Springer.
+
+[erna-k6e356039]
+erna: Prüfe vor jedem Schlagzug, wer das Zielfeld verteidigt.
+
+[erna-k58265110]
+erna: Der Rückschlag kostet den Turm.
+
+[erna-kc93a4012]
+zeigt: Wer könnte nach Txa6 auf a6 zurückschlagen?
+erna: Wer könnte auf A sechs zurückschlagen?
+
+[erna-k8f571f41]
+zeigt: Welche schwarzen Bauern stehen neben der a-Linie?
+erna: Welche schwarzen Bauern stehen neben der A-Linie?
+
+[erna-k93314ed1]
+zeigt: Der Bauer auf b7 darf nicht schlagen, sonst stünde sein König im Schach.
+erna: Der Bauer auf B sieben darf nicht schlagen, sonst stünde sein König im Schach.
+
+[erna-k538e980b]
+erna: Der Bauer würde deinen Turm schlagen. Lass die Figur stehen.
+
+[erna-k6b3df3b5]
+erna: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
+
+[erna-k2fd9da49]
+erna: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
+
+[erna-k22899297]
+erna: Auch gut – Stockfish ist einverstanden.
+
+[erna-k5f9f8762]
+erna: Ich prüfe deinen Zug …
+
+[erna-k6ce99a2a]
+erna: Noch keine Stellung zu diesem Thema. Öffne eine Partie und lass sie analysieren.
+
+[erna-k227c33fa]
+erna: Die Stellungen konnten nicht geladen werden.
+
+[erna-k9a498d6d]
+zeigt: Zielfeld #
+erna: Achte auf das Zielfeld.
+
+[erna-k6059191b]
+zeigt: # löst die Aufgabe noch nicht.
+erna: Das löst die Aufgabe noch nicht.
+
+[erna-k25b714c4]
+zeigt: Der Springer auf # wacht jetzt über # und #.
+erna: Der Springer wacht jetzt über zwei Zentrumsfelder.
+
+[erna-k01598e28]
+zeigt: # bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg. Such ein besseres Feld.
+erna: Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.
+
+[erna-k1ce05569]
+zeigt: In der Partie gegen # hattest du # gespielt.
+erna: In deiner Partie hast du hier anders gezogen.
+
+[erna-k968746dc]
+zeigt: # ist es nicht. Nochmal oder Tipp?
+erna: Das ist es noch nicht. Nochmal oder Tipp?
+
+[erna-k752146f5]
+zeigt: Der bessere Zug wäre # gewesen.
+erna: Es gab einen besseren Zug.
+
+[erna-ke831c93e]
+zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+erna: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
+
+[erna-k79be42e9]
+zeigt: So verhinderst du das Matt durch #.
+erna: So verhinderst du das Matt.
+
+[erna-k531efc97]
+zeigt: Auf # konnte der Gegner mit # antworten.
+erna: Darauf hatte der Gegner eine Antwort.
+
+[erna-k8820ae8f]
+zeigt: Der Weg von # nach # ist jetzt frei.
+erna: Damit ist der Weg für deine Figur frei.
+
+[erna-kf08dca17]
+zeigt: Von # aus kontrollierst du nun #.
+erna: Damit kontrollierst du ein weiteres Feld.
+
+[erna-k3c94aa0e]
+zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
+erna: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
+
+[erna-k9aae97c3]
+zeigt: # bringt eine Figur ins Spiel.
+erna: Damit kommt eine Figur ins Spiel.
+
+[erna-k1072df47]
+zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
+erna: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
+
+[erna-k12e7bc49]
+zeigt: In der Übung: #.
+erna: Jetzt gespielt:
+
+[erna-k7a72b2dc]
+erna: Richtig!
+
+[erna-k8e403820]
+erna: Schachmatt!
+
+[erna-k88dfc2ba]
+zeigt: Der Bauer auf # deckt #.
+erna: Der Bauer deckt das Feld.
+
+[erna-kcc234d39]
+zeigt: Der Bauer auf # greift # an.
+erna: Der Bauer greift an.
+
+[erna-k07d87425]
+zeigt: Der Springer auf # deckt #.
+erna: Der Springer deckt das Feld.
+
+[erna-k84a8fd22]
+zeigt: Der Springer auf # greift # an.
+erna: Der Springer greift an.
+
+[erna-k02c8aa46]
+zeigt: Der Läufer auf # deckt #.
+erna: Der Läufer deckt das Feld.
+
+[erna-k459b1065]
+zeigt: Der Läufer auf # greift # an.
+erna: Der Läufer greift an.
+
+[erna-kab2f7d01]
+zeigt: Der Turm auf # deckt #.
+erna: Der Turm deckt das Feld.
+
+[erna-kfe8907ee]
+zeigt: Der Turm auf # greift # an.
+erna: Der Turm greift an.
+
+[erna-k792fa8f1]
+zeigt: Die Dame auf # deckt #.
+erna: Die Dame deckt das Feld.
+
+[erna-k785ac4be]
+zeigt: Die Dame auf # greift # an.
+erna: Die Dame greift an.
+
+[erna-k72a76949]
+zeigt: Der König auf # deckt #.
+erna: Der König deckt das Feld.
+
+[erna-k8b4da746]
+zeigt: Der König auf # greift # an.
+erna: Der König greift an.
+
+[erna-k48c9a378]
+erna: Was passiert nach deinem Schlag?
+
+[erna-k5800e05e]
+erna: Was passiert nach deinem Zug?
+
+[erna-kf4b4e30f]
+zeigt: Die Figur auf # ist ungedeckt.
+erna: Die Figur ist ungedeckt.
+
+[erna-k61bfa962]
+erna: Niemand kann zurückschlagen.
 
 [erna-k266c3241]
 erna: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
@@ -7320,6 +8638,665 @@ theo: Mit Figurenhinweis gelöst
 [theo-ka0b73dac]
 theo: Selbst korrigiert
 
+[theo-k07b11788]
+theo: Turm ziehen
+
+[theo-k02fb060d]
+theo: Läufer ziehen
+
+[theo-k27146284]
+theo: Springer ziehen
+
+[theo-k38cec40d]
+theo: Bauer ziehen
+
+[theo-k14a4bead]
+theo: Dame ziehen
+
+[theo-k1522e29e]
+theo: König sicher ziehen
+
+[theo-kd3b58b79]
+theo: Schach abwehren
+
+[theo-k9ae1dc79]
+theo: Ungedeckte Figur erkennen
+
+[theo-k37ee44e8]
+theo: Matt in einem Zug
+
+[theo-k95992516]
+theo: Rochieren
+
+[theo-k0540fdb7]
+theo: En passant schlagen
+
+[theo-k254185e0]
+theo: Umwandlungsfigur wählen
+
+[theo-k6407c5bb]
+theo: Angegriffene Figur retten
+
+[theo-k33ea05ee]
+theo: Abtausch zählen
+
+[theo-kf831be66]
+theo: Zentrum und Entwicklung
+
+[theo-k88b109dc]
+theo: Springergabel erkennen
+
+[theo-kc3aad1ab]
+theo: Doppelangriff anderer Figuren
+
+[theo-ke6d69a24]
+theo: Absolute Fesselung nutzen
+
+[theo-k4775097e]
+theo: Grundreihenmatt
+
+[theo-k59fc2cc2]
+theo: Matt in zwei Zügen
+
+[theo-k74bbb396]
+theo: Mattdrohung abwehren
+
+[theo-k9bc60479]
+theo: König aktivieren
+
+[theo-k965f9c74]
+theo: Quadratregel anwenden
+
+[theo-kc76f7951]
+theo: Mit Turm oder Dame mattsetzen
+
+[theo-kc92443d9]
+theo: Relative Fesselung
+
+[theo-k0f0477a4]
+theo: Spieß erkennen
+
+[theo-k2e66f6d0]
+theo: Abzugsangriff
+
+[theo-kde9b6b85]
+theo: Doppelschach
+
+[theo-ke2df3461]
+theo: Figur einsperren
+
+[theo-ka7b66331]
+theo: Offene Linie besetzen
+
+[theo-kc2bf6ab2]
+theo: Opposition gewinnen
+
+[theo-k122b3f4e]
+theo: Freibauern bilden und stoppen
+
+[theo-k571c257b]
+theo: Verteidiger ablenken
+
+[theo-k7fd729a8]
+theo: Figur hinlenken
+
+[theo-k0f1299e9]
+theo: Überlastung erkennen
+
+[theo-k62475e72]
+theo: Zwischenzug finden
+
+[theo-k27d79d59]
+theo: Matt in drei Zügen
+
+[theo-k68ee5767]
+theo: Offenen König angreifen
+
+[theo-k0336672b]
+theo: Eröffnungsplan begründen
+
+[theo-k717dfe51]
+theo: Turm und Freibauer
+
+[theo-k21254c39]
+theo: Opfer berechnen
+
+[theo-k50c431fa]
+theo: Verteidigungsressource
+
+[theo-kfa5522f2]
+theo: Kandidaten vergleichen
+
+[theo-k39d6b6e2]
+theo: Stillen Zug finden
+
+[theo-k51f84c90]
+theo: Schwäche ausnutzen
+
+[theo-kcc6b3680]
+theo: Vorteil verwerten
+
+[theo-ka67973b1]
+theo: Remis retten
+
+[theo-k0580efb2]
+theo: Übergang ins Endspiel
+
+[theo-kcc443ee3]
+theo: Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne sie an den Rand zu stellen?
+
+[theo-k3c6e39bb]
+theo: Deine Figur ist im Spiel. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
+
+[theo-k086c6a06]
+theo: Beachte: Willst du eine Figur nur zurechtrücken, sag das vorher.
+
+[theo-k97ce36b2]
+zeigt: Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
+theo: Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier an, ohne deinen König zu schwächen.
+
+[theo-k85b8bc6a]
+zeigt: Du hast die Drohung gegen e5 erkannt. Dein Zug deckt den Bauern oder greift selbst e4 an.
+theo: Du hast die Drohung gegen E fünf erkannt. Dein Zug deckt den Bauern oder greift selbst E vier an.
+
+[theo-kdadb9664]
+theo: Beachte: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[theo-k3af43c89]
+zeigt: Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
+theo: Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ungedeckt?
+
+[theo-k06f32191]
+zeigt: Den Bauern e5 deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
+theo: Den Bauern E fünf deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
+
+[theo-k282a5f70]
+theo: Beachte: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[theo-k74dfdefe]
+zeigt: Greif den Bauern auf d5 mit einem eigenen Bauern an.
+theo: Greif den Bauern auf D fünf mit einem eigenen Bauern an.
+
+[theo-ka36a1378]
+zeigt: Dein Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+theo: Dein Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+
+[theo-k3a5d8a3e]
+theo: Beachte: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[theo-kb6d4bd7e]
+theo: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
+
+[theo-k5ebc22ef]
+theo: Zwei deiner Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
+
+[theo-k524e070a]
+theo: Beachte: Kannst du sofort etwas gewinnen, tu es.
+
+[theo-ka9d358b9]
+zeigt: Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
+theo: Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigur zum Zentrum hin.
+
+[theo-k76af39df]
+theo: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte dich diesen Vorsprung gekostet.
+
+[theo-k80a9c529]
+theo: Beachte: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+
+[theo-k3bc8dc4a]
+zeigt: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
+theo: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
+
+[theo-k7819f5ce]
+zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
+theo: Hier treffen weder D vier noch Springer F drei noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
+
+[theo-k40e51b3d]
+theo: Beachte: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+
+[theo-k936afec6]
+theo: Welcher Zug bringt deinen König in Sicherheit?
+
+[theo-k1c29af64]
+theo: Dein König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
+
+[theo-kbfdaa3e8]
+theo: Beachte: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+
+[theo-kd76909bb]
+zeigt: Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
+theo: Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
+
+[theo-keada14e2]
+zeigt: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
+theo: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf A drei oder H drei würde er keines davon erreichen.
+
+[theo-kaaae634a]
+theo: Beachte: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[theo-k8e041b6c]
+theo: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
+
+[theo-k2cfddfb0]
+theo: Dein König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
+
+[theo-k881dc39e]
+theo: Beachte: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+
+[theo-k9851deca]
+theo: Der König steht am Rand. Setze ihn in einem Zug matt.
+
+[theo-keb6f1901]
+zeigt: Der Turm gibt auf der achten Reihe Schach. Dein König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
+theo: Der Turm gibt auf der achten Reihe Schach. Dein König auf G sechs bewacht G sieben und H sieben. So bleibt kein Fluchtfeld.
+
+[theo-k0ac239bf]
+theo: Beachte: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[theo-kd38c9090]
+theo: Prüfe zuerst alle Schachgebote. Welches setzt matt?
+
+[theo-k62332ff3]
+zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
+theo: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
+
+[theo-kd9d17f9d]
+theo: Beachte: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[theo-kbe8f2e32]
+zeigt: Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
+theo: Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
+
+[theo-ke996c7fd]
+zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Sc3 muss deine Dame noch einmal ziehen.
+theo: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Springer C drei muss deine Dame noch einmal ziehen.
+
+[theo-k06dac314]
+theo: Beachte: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[theo-k2ccff0c2]
+theo: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
+
+[theo-kbbb06900]
+theo: Dein Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
+
+[theo-k2cb2a527]
+theo: Beachte: Droht dein Läufer gerade etwas, darf er zuerst ziehen.
+
+[theo-k48093714]
+theo: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
+
+[theo-ka0a6f0cd]
+theo: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
+
+[theo-k76721736]
+theo: Beachte: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+
+[theo-kd3c16d25]
+zeigt: Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
+theo: Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben stehen.
+
+[theo-k2cd6d0e7]
+theo: Eine weitere Figur hilft mit. Die drei Bauern vor deinem König bleiben zusammen und lassen keine Lücke.
+
+[theo-kacb84e2d]
+theo: Beachte: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[theo-k39accbe9]
+theo: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
+
+[theo-kcd51e047]
+theo: Jetzt decken sich deine Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
+
+[theo-k348daa01]
+theo: Beachte: Droht dein Gegner etwas, geht das vor.
+
+[theo-k3f638d6d]
+theo: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
+
+[theo-k6cb172a0]
+theo: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
+
+[theo-k147283bb]
+theo: Beachte: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[theo-k596ca360]
+theo: Du hast einen Springer mehr. Tausche jetzt die Türme.
+
+[theo-k658ec217]
+theo: Schwarz schlägt zurück, die Türme sind weg und dein Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
+
+[theo-kd11e4044]
+theo: Beachte: Tausche nicht in ein Endspiel, das nur remis ist.
+
+[theo-kaaf112a7]
+zeigt: Stell einen Springer so, dass er das Feld h2 deckt.
+theo: Stell einen Springer so, dass er das Feld H zwei deckt.
+
+[theo-kb063f9a0]
+zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort deinen König.
+theo: Von F drei aus bewacht der Springer H zwei. Nach der kurzen Rochade schützt er dort deinen König.
+
+[theo-k371b7bab]
+theo: Beachte: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+
+[theo-k54c18e71]
+theo: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
+
+[theo-k1aaa3cf4]
+theo: Dein Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
+
+[theo-ka7ddc81f]
+theo: Beachte: Zähl vorher nach, ob dein Gegner schneller ist.
+
+[theo-k3aa7222a]
+zeigt: Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
+theo: Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Quadrat.
+
+[theo-kceb38b25]
+zeigt: Dein König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holst du ihn rechtzeitig ein.
+theo: Dein König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holst du ihn rechtzeitig ein.
+
+[theo-kd640c5dd]
+theo: Beachte: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[theo-ke98b696d]
+theo: Prüfe die letzte gegnerische Absicht
+
+[theo-k6a5d1bf0]
+theo: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[theo-k40d392d2]
+theo: Prüfe ungedeckte Figuren
+
+[theo-k069f6704]
+theo: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[theo-kd37cc6b0]
+theo: Prüfe Schachs, Schläge und Drohungen
+
+[theo-k2325dc59]
+theo: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[theo-k6587e05d]
+theo: Bringe den König früh in Sicherheit
+
+[theo-k2d89e8f4]
+theo: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+
+[theo-k32f5be7f]
+theo: Rechne den Schlagabtausch zu Ende
+
+[theo-k42fb5088]
+theo: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[theo-k8f90f025]
+theo: Springer brauchen aktive Felder
+
+[theo-ka3fca7fe]
+theo: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[theo-k2a51bd3f]
+theo: Bewahre den Bauernschutz des Königs
+
+[theo-kc50559e1]
+theo: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[theo-k1cb0c2de]
+theo: Aktiviere den König im Endspiel
+
+[theo-k6f4a0bca]
+theo: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+
+[theo-k97470c5e]
+theo: Prüfe das Quadrat des Freibauern
+
+[theo-kbd4bdf31]
+theo: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[theo-k8f2199da]
+theo: Dränge beim Mattsetzen den König an den Rand
+
+[theo-k580eefbb]
+theo: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[theo-k189cb23e]
+theo: Besetze offene Linien mit Türmen
+
+[theo-kc611a5d7]
+theo: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[theo-ke7b68c05]
+theo: Nutze den Freibauern
+
+[theo-k163186c3]
+theo: Zähl vorher nach, ob dein Gegner schneller ist.
+
+[theo-kb642982a]
+theo: Kontrolliere das Zentrum
+
+[theo-kbcc8d052]
+theo: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[theo-kbf1b6c11]
+theo: Vereinfache mit Materialvorteil
+
+[theo-k05d7dc50]
+theo: Tausche nicht in ein Endspiel, das nur remis ist.
+
+[theo-keb9bd874]
+theo: Zeitnot üben
+
+[theo-kce93cc21]
+zeigt: 30 Sekunden als Ziel, danach in Ruhe weiterspielen
+theo: Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.
+
+[theo-kc5ff316b]
+theo: Schlage den ungeschützten Bauern.
+
+[theo-k10e1eb24]
+theo: Schlage mit dem Turm den isolierten Bauern. Auf beiden Nachbarlinien fehlen seine Mitbauern.
+
+[theo-k64dee293]
+theo: Halte remis. Erreiche das Eckfeld vor dem Randbauern.
+
+[theo-k5ad9288f]
+theo: Eine deiner Figuren ist angegriffen. Bring sie in Sicherheit.
+
+[theo-kae6cfb46]
+theo: Entwickle einen Springer von der Grundreihe. Er soll danach zwei der vier Zentrumsfelder angreifen.
+
+[theo-k55672685]
+theo: Erneut versuchen
+
+[theo-k5f31b34d]
+theo: Dazu gibt es hier keine sichere Bewertung. Das ist kein Fehler – probier eine andere Idee oder hol dir Hilfe.
+
+[theo-k493cbc2e]
+zeigt: Der Bauer auf b5 greift deinen Turm auf a4 an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.
+theo: Der Bauer auf B fünf greift deinen Turm auf A vier an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.
+
+[theo-k03e26626]
+theo: Gewinne Material oder rette den Turm.
+
+[theo-k0a16b439]
+zeigt: Du gewinnst den Springer. Der Bauer b5 schlägt nach a4 oder c4 und erreicht a6 nicht.
+theo: Du gewinnst den Springer. Der Bauer B fünf schlägt nach A vier oder C vier und erreicht A sechs nicht.
+
+[theo-k7c12c518]
+zeigt: Der Turm ist jetzt sicher. Auf Txa6 folgt bxa6. Der Bauer b7 deckt den Springer.
+theo: Der Turm ist jetzt sicher. Auf den Schlag auf A sechs folgt der Rückschlag. Der Bauer B sieben deckt den Springer.
+
+[theo-k827d00af]
+theo: Prüfe vor jedem Schlagzug, wer das Zielfeld verteidigt.
+
+[theo-kaa857422]
+theo: Der Rückschlag kostet den Turm.
+
+[theo-kea899080]
+zeigt: Wer könnte nach Txa6 auf a6 zurückschlagen?
+theo: Wer könnte auf A sechs zurückschlagen?
+
+[theo-k75dfd2d3]
+zeigt: Welche schwarzen Bauern stehen neben der a-Linie?
+theo: Welche schwarzen Bauern stehen neben der A-Linie?
+
+[theo-kb90413f3]
+zeigt: Der Bauer auf b7 darf nicht schlagen, sonst stünde sein König im Schach.
+theo: Der Bauer auf B sieben darf nicht schlagen, sonst stünde sein König im Schach.
+
+[theo-k95836971]
+theo: Der Bauer würde deinen Turm schlagen. Lass die Figur stehen.
+
+[theo-k55998f3f]
+theo: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
+
+[theo-kf95a433b]
+theo: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
+
+[theo-k9eac9665]
+theo: Auch gut – Stockfish ist einverstanden.
+
+[theo-k20fc9560]
+theo: Ich prüfe deinen Zug …
+
+[theo-ka9411d6c]
+theo: Noch keine Stellung zu diesem Thema. Öffne eine Partie und lass sie analysieren.
+
+[theo-ka1bc60c8]
+theo: Die Stellungen konnten nicht geladen werden.
+
+[theo-k7b3d466b]
+zeigt: Zielfeld #
+theo: Achte auf das Zielfeld.
+
+[theo-k77537bb5]
+zeigt: # löst die Aufgabe noch nicht.
+theo: Das löst die Aufgabe noch nicht.
+
+[theo-kf6a8d37e]
+zeigt: Der Springer auf # wacht jetzt über # und #.
+theo: Der Springer wacht jetzt über zwei Zentrumsfelder.
+
+[theo-kc08c0a46]
+zeigt: # bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg. Such ein besseres Feld.
+theo: Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.
+
+[theo-k1243cdab]
+zeigt: In der Partie gegen # hattest du # gespielt.
+theo: In deiner Partie hast du hier anders gezogen.
+
+[theo-k66e1e5e6]
+zeigt: # ist es nicht. Nochmal oder Tipp?
+theo: Das ist es noch nicht. Nochmal oder Tipp?
+
+[theo-k68ac392f]
+zeigt: Der bessere Zug wäre # gewesen.
+theo: Es gab einen besseren Zug.
+
+[theo-ke196ef50]
+zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+theo: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
+
+[theo-k1781ff4f]
+zeigt: So verhinderst du das Matt durch #.
+theo: So verhinderst du das Matt.
+
+[theo-k52a87651]
+zeigt: Auf # konnte der Gegner mit # antworten.
+theo: Darauf hatte der Gegner eine Antwort.
+
+[theo-k00601a71]
+zeigt: Der Weg von # nach # ist jetzt frei.
+theo: Damit ist der Weg für deine Figur frei.
+
+[theo-kf739a28d]
+zeigt: Von # aus kontrollierst du nun #.
+theo: Damit kontrollierst du ein weiteres Feld.
+
+[theo-k1aea9ca0]
+zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
+theo: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
+
+[theo-k586bd4c1]
+zeigt: # bringt eine Figur ins Spiel.
+theo: Damit kommt eine Figur ins Spiel.
+
+[theo-k920359b5]
+zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
+theo: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
+
+[theo-k6188f6b3]
+zeigt: In der Übung: #.
+theo: Jetzt gespielt:
+
+[theo-kac8d84b2]
+theo: Richtig!
+
+[theo-k8d43214a]
+theo: Schachmatt!
+
+[theo-ke7ca74b0]
+zeigt: Der Bauer auf # deckt #.
+theo: Der Bauer deckt das Feld.
+
+[theo-k611644ef]
+zeigt: Der Bauer auf # greift # an.
+theo: Der Bauer greift an.
+
+[theo-kd422594b]
+zeigt: Der Springer auf # deckt #.
+theo: Der Springer deckt das Feld.
+
+[theo-kc655a640]
+zeigt: Der Springer auf # greift # an.
+theo: Der Springer greift an.
+
+[theo-k4e89df20]
+zeigt: Der Läufer auf # deckt #.
+theo: Der Läufer deckt das Feld.
+
+[theo-kbd8ab37f]
+zeigt: Der Läufer auf # greift # an.
+theo: Der Läufer greift an.
+
+[theo-k8476ffd7]
+zeigt: Der Turm auf # deckt #.
+theo: Der Turm deckt das Feld.
+
+[theo-ked0d014c]
+zeigt: Der Turm auf # greift # an.
+theo: Der Turm greift an.
+
+[theo-k51a10bb7]
+zeigt: Die Dame auf # deckt #.
+theo: Die Dame deckt das Feld.
+
+[theo-kb0a9712c]
+zeigt: Die Dame auf # greift # an.
+theo: Die Dame greift an.
+
+[theo-kfc6814d7]
+zeigt: Der König auf # deckt #.
+theo: Der König deckt das Feld.
+
+[theo-kd43a664c]
+zeigt: Der König auf # greift # an.
+theo: Der König greift an.
+
+[theo-ka87cccfa]
+theo: Was passiert nach deinem Schlag?
+
+[theo-k849287c0]
+theo: Was passiert nach deinem Zug?
+
+[theo-kdba5822d]
+zeigt: Die Figur auf # ist ungedeckt.
+theo: Die Figur ist ungedeckt.
+
+[theo-kb1c403ec]
+theo: Niemand kann zurückschlagen.
+
 [theo-k11f3648b]
 theo: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
 
@@ -7788,6 +9765,665 @@ fridolin: Mit Figurenhinweis gelöst
 [fridolin-k1adb1231]
 fridolin: Selbst korrigiert
 
+[fridolin-k203baff9]
+fridolin: Turm ziehen
+
+[fridolin-k54878292]
+fridolin: Läufer ziehen
+
+[fridolin-k5de1ad65]
+fridolin: Springer ziehen
+
+[fridolin-k24e5527e]
+fridolin: Bauer ziehen
+
+[fridolin-k31464554]
+fridolin: Dame ziehen
+
+[fridolin-kc9bd7fe9]
+fridolin: König sicher ziehen
+
+[fridolin-kb6d50c64]
+fridolin: Schach abwehren
+
+[fridolin-k9807a998]
+fridolin: Ungedeckte Figur erkennen
+
+[fridolin-k025e952d]
+fridolin: Matt in einem Zug
+
+[fridolin-k5b93792b]
+fridolin: Rochieren
+
+[fridolin-kff606c92]
+fridolin: En passant schlagen
+
+[fridolin-k828ead6f]
+fridolin: Umwandlungsfigur wählen
+
+[fridolin-k6d4399be]
+fridolin: Angegriffene Figur retten
+
+[fridolin-k320905d1]
+fridolin: Abtausch zählen
+
+[fridolin-k30f2f10b]
+fridolin: Zentrum und Entwicklung
+
+[fridolin-kd03e294f]
+fridolin: Springergabel erkennen
+
+[fridolin-k02d71506]
+fridolin: Doppelangriff anderer Figuren
+
+[fridolin-kea1fada1]
+fridolin: Absolute Fesselung nutzen
+
+[fridolin-kcb03955b]
+fridolin: Grundreihenmatt
+
+[fridolin-k46be85c3]
+fridolin: Matt in zwei Zügen
+
+[fridolin-k645b1a85]
+fridolin: Mattdrohung abwehren
+
+[fridolin-kba614674]
+fridolin: König aktivieren
+
+[fridolin-kd078a0d9]
+fridolin: Quadratregel anwenden
+
+[fridolin-kf6a35d1c]
+fridolin: Mit Turm oder Dame mattsetzen
+
+[fridolin-k605b38b2]
+fridolin: Relative Fesselung
+
+[fridolin-k8e7a38e5]
+fridolin: Spieß erkennen
+
+[fridolin-kf933c0a9]
+fridolin: Abzugsangriff
+
+[fridolin-kcd70cac2]
+fridolin: Doppelschach
+
+[fridolin-kb091782a]
+fridolin: Figur einsperren
+
+[fridolin-ke85fde1c]
+fridolin: Offene Linie besetzen
+
+[fridolin-k203cbac7]
+fridolin: Opposition gewinnen
+
+[fridolin-k3373f147]
+fridolin: Freibauern bilden und stoppen
+
+[fridolin-kf4de3d50]
+fridolin: Verteidiger ablenken
+
+[fridolin-k1be604f9]
+fridolin: Figur hinlenken
+
+[fridolin-k28ab49f4]
+fridolin: Überlastung erkennen
+
+[fridolin-k8c809e15]
+fridolin: Zwischenzug finden
+
+[fridolin-k772a55d4]
+fridolin: Matt in drei Zügen
+
+[fridolin-k7819e2a4]
+fridolin: Offenen König angreifen
+
+[fridolin-k69b585c4]
+fridolin: Eröffnungsplan begründen
+
+[fridolin-kf9d399d2]
+fridolin: Turm und Freibauer
+
+[fridolin-k20cf5a44]
+fridolin: Opfer berechnen
+
+[fridolin-k827cf261]
+fridolin: Verteidigungsressource
+
+[fridolin-k2e45bd0d]
+fridolin: Kandidaten vergleichen
+
+[fridolin-k7f0c3051]
+fridolin: Stillen Zug finden
+
+[fridolin-k20a285e1]
+fridolin: Schwäche ausnutzen
+
+[fridolin-kf5bd3fb9]
+fridolin: Vorteil verwerten
+
+[fridolin-k29895b42]
+fridolin: Remis retten
+
+[fridolin-k1af39c91]
+fridolin: Übergang ins Endspiel
+
+[fridolin-k24973e69]
+fridolin: Entscheiden Sie sich zuerst im Kopf. Welche Leichtfigur entwickeln Sie, ohne sie an den Rand zu stellen?
+
+[fridolin-kb62b3790]
+fridolin: Ihre Figur ist im Spiel. Am Turnierbrett müssen Sie eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
+
+[fridolin-k378a65a4]
+fridolin: Beachten Sie: Wollen Sie eine Figur nur zurechtrücken, sagen Sie das vorher.
+
+[fridolin-ke0639d4d]
+zeigt: Der weiße Springer greift e5 an. Decken Sie den Bauern oder greifen Sie e4 an, ohne Ihren König zu schwächen.
+fridolin: Der weiße Springer greift E fünf an. Decken Sie den Bauern oder greifen Sie E vier an, ohne Ihren König zu schwächen.
+
+[fridolin-k957eacd8]
+zeigt: Sie haben die Drohung gegen e5 erkannt. Ihr Zug deckt den Bauern oder greift selbst e4 an.
+fridolin: Sie haben die Drohung gegen E fünf erkannt. Ihr Zug deckt den Bauern oder greift selbst E vier an.
+
+[fridolin-k8570e7c8]
+fridolin: Beachten Sie: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[fridolin-k8cddabb3]
+zeigt: Ihre Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
+fridolin: Ihre Dame greift E fünf, F sieben und Ha sieben an. Welcher Bauer ist ungedeckt?
+
+[fridolin-kd73ece47]
+zeigt: Den Bauern e5 deckt niemand. Ihre Dame gewinnt ihn und gibt gleichzeitig Schach.
+fridolin: Den Bauern E fünf deckt niemand. Ihre Dame gewinnt ihn und gibt gleichzeitig Schach.
+
+[fridolin-kad0ad65c]
+fridolin: Beachten Sie: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[fridolin-k2015ecab]
+zeigt: Greifen Sie den Bauern auf d5 mit einem eigenen Bauern an.
+fridolin: Greifen Sie den Bauern auf D fünf mit einem eigenen Bauern an.
+
+[fridolin-k04d2d9ae]
+zeigt: Ihr Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+fridolin: Ihr Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+
+[fridolin-ka121e27a]
+fridolin: Beachten Sie: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[fridolin-k5a572f9b]
+fridolin: Bringen Sie eine weitere Leichtfigur zum Zentrum hin ins Spiel.
+
+[fridolin-kc20b0ee5]
+fridolin: Zwei Ihrer Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
+
+[fridolin-k8984fa4d]
+fridolin: Beachten Sie: Können Sie sofort etwas gewinnen, tun Sie es.
+
+[fridolin-k9a5a0bc0]
+zeigt: Ihr Springer steht schon gut auf f3. Entwickeln Sie eine andere Leichtfigur zum Zentrum hin.
+fridolin: Ihr Springer steht schon gut auf F drei. Entwickeln Sie eine andere Leichtfigur zum Zentrum hin.
+
+[fridolin-k1344b30b]
+fridolin: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte Sie diesen Vorsprung gekostet.
+
+[fridolin-kd027b4e5]
+fridolin: Beachten Sie: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+
+[fridolin-kf960f034]
+zeigt: Ihre Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
+fridolin: Ihre Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
+
+[fridolin-k481159d9]
+zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer Ihre Dame. Müsste sie gleich wieder fliehen, würde Ihnen ein Zug zum Entwickeln fehlen.
+fridolin: Hier treffen weder D vier noch Springer F drei noch ein Läufer Ihre Dame. Müsste sie gleich wieder fliehen, würde Ihnen ein Zug zum Entwickeln fehlen.
+
+[fridolin-ka0902571]
+fridolin: Beachten Sie: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+
+[fridolin-k47ecd1e6]
+fridolin: Welcher Zug bringt Ihren König in Sicherheit?
+
+[fridolin-kb96bf616]
+fridolin: Ihr König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
+
+[fridolin-kff826919]
+fridolin: Beachten Sie: Schauen Sie vorher, ob Ihre Rochadeseite schon angegriffen wird.
+
+[fridolin-ke79ffd58]
+zeigt: Stellen Sie einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
+fridolin: Stellen Sie einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
+
+[fridolin-k6f93e926]
+zeigt: Von hier wirkt Ihr Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
+fridolin: Von hier wirkt Ihr Springer auf zwei Zentrumsfelder. Auf A drei oder Ha drei würde er keines davon erreichen.
+
+[fridolin-k28ec4e86]
+fridolin: Beachten Sie: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[fridolin-ke61a3974]
+fridolin: Es sind kaum noch Figuren da. Bringen Sie Ihren König nach vorn.
+
+[fridolin-k14828d6a]
+fridolin: Ihr König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
+
+[fridolin-ke7b98943]
+fridolin: Beachten Sie: Stehen noch Dame oder Türme auf dem Brett, achten Sie auf Matt.
+
+[fridolin-k9a9bb564]
+fridolin: Der König steht am Rand. Setzen Sie ihn in einem Zug matt.
+
+[fridolin-kff53784d]
+zeigt: Der Turm gibt auf der achten Reihe Schach. Ihr König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
+fridolin: Der Turm gibt auf der achten Reihe Schach. Ihr König auf G sechs bewacht G sieben und Ha sieben. So bleibt kein Fluchtfeld.
+
+[fridolin-kbe3a3c5c]
+fridolin: Beachten Sie: Achten Sie vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[fridolin-kd40cf2d2]
+fridolin: Prüfen Sie zuerst alle Schachgebote. Welches setzt matt?
+
+[fridolin-kc8633c48]
+zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
+fridolin: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
+
+[fridolin-kb6c72831]
+fridolin: Beachten Sie: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[fridolin-k933d55b3]
+zeigt: Weiß hat auf d5 geschlagen. Holen Sie sich den Bauern sofort zurück.
+fridolin: Weiß hat auf D fünf geschlagen. Holen Sie sich den Bauern sofort zurück.
+
+[fridolin-k5ff10b5a]
+zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechnen Sie weiter: Nach Sc3 muss Ihre Dame noch einmal ziehen.
+fridolin: Jeder hat einen Bauern verloren, das Material ist gleich. Rechnen Sie weiter: Nach Springer C drei muss Ihre Dame noch einmal ziehen.
+
+[fridolin-kcc076b60]
+fridolin: Beachten Sie: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[fridolin-k9e1ff748]
+fridolin: Welchen Springer entwickeln Sie, ohne ihn an den Rand zu stellen?
+
+[fridolin-k27e9714a]
+fridolin: Ihr Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
+
+[fridolin-kcd7d1f54]
+fridolin: Beachten Sie: Droht Ihr Läufer gerade etwas, darf er zuerst ziehen.
+
+[fridolin-k60e40c6d]
+fridolin: Ihr Bauer steht im Zentrum. Entwickeln Sie jetzt einen Springer oder Läufer.
+
+[fridolin-k3bd62c86]
+fridolin: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
+
+[fridolin-k721911b2]
+fridolin: Beachten Sie: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+
+[fridolin-k5095ee8c]
+zeigt: Bringen Sie eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
+fridolin: Bringen Sie eine Figur ins Spiel. Die Bauern F zwei, G zwei und Ha zwei bleiben stehen.
+
+[fridolin-kd18cbd25]
+fridolin: Eine weitere Figur hilft mit. Die drei Bauern vor Ihrem König bleiben zusammen und lassen keine Lücke.
+
+[fridolin-k9cfd6929]
+fridolin: Beachten Sie: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[fridolin-kedb909d7]
+fridolin: Zwischen Ihren Türmen steht noch eine Figur. Ziehen Sie sie von der Grundreihe weg.
+
+[fridolin-kf5676485]
+fridolin: Jetzt decken sich Ihre Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
+
+[fridolin-k60f1c540]
+fridolin: Beachten Sie: Droht Ihr Gegner etwas, geht das vor.
+
+[fridolin-ka3ec118b]
+fridolin: Stellen Sie Ihren Turm auf eine Linie, auf der kein Bauer steht.
+
+[fridolin-k117fe829]
+fridolin: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
+
+[fridolin-k8f02468f]
+fridolin: Beachten Sie: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[fridolin-kd97ff6ee]
+fridolin: Sie haben einen Springer mehr. Tauschen Sie jetzt die Türme.
+
+[fridolin-k14e29263]
+fridolin: Schwarz schlägt zurück, die Türme sind weg und Ihr Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
+
+[fridolin-k464d12a9]
+fridolin: Beachten Sie: Tauschen Sie nicht in ein Endspiel, das nur remis ist.
+
+[fridolin-k6a62964c]
+zeigt: Stellen Sie einen Springer so, dass er das Feld h2 deckt.
+fridolin: Stellen Sie einen Springer so, dass er das Feld Ha zwei deckt.
+
+[fridolin-kcf8ec1e8]
+zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort Ihren König.
+fridolin: Von F drei aus bewacht der Springer Ha zwei. Nach der kurzen Rochade schützt er dort Ihren König.
+
+[fridolin-k38abd14f]
+fridolin: Beachten Sie: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+
+[fridolin-k7b4b1483]
+fridolin: Ihrem Freibauern fehlt noch ein Feld. Bringen Sie ihn ans Ziel.
+
+[fridolin-k95ea2606]
+fridolin: Ihr Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
+
+[fridolin-k3512510c]
+fridolin: Beachten Sie: Zählen Sie vorher nach, ob Ihr Gegner schneller ist.
+
+[fridolin-kbfa02c9e]
+zeigt: Der Bauer auf b4 will nach b1. Treten Sie mit Ihrem König in sein Quadrat.
+fridolin: Der Bauer auf B vier will nach B eins. Treten Sie mit Ihrem König in sein Quadrat.
+
+[fridolin-k96757629]
+zeigt: Ihr König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holen Sie ihn rechtzeitig ein.
+fridolin: Ihr König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holen Sie ihn rechtzeitig ein.
+
+[fridolin-kbdf0f7b8]
+fridolin: Beachten Sie: Achten Sie darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[fridolin-ka9965c63]
+fridolin: Prüfen Sie die letzte gegnerische Absicht
+
+[fridolin-k8d62f72d]
+fridolin: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[fridolin-k19c17c70]
+fridolin: Prüfen Sie ungedeckte Figuren
+
+[fridolin-k5a430dc7]
+fridolin: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[fridolin-k0127990a]
+fridolin: Prüfen Sie Schachs, Schläge und Drohungen
+
+[fridolin-k51b4f2e0]
+fridolin: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[fridolin-k8b120b2d]
+fridolin: Bringen Sie den König früh in Sicherheit
+
+[fridolin-ka1a38ce6]
+fridolin: Schauen Sie vorher, ob Ihre Rochadeseite schon angegriffen wird.
+
+[fridolin-k49e35c7f]
+fridolin: Rechnen Sie den Schlagabtausch zu Ende
+
+[fridolin-k5f1abe15]
+fridolin: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[fridolin-ke09ccea8]
+fridolin: Springer brauchen aktive Felder
+
+[fridolin-k78bbe88b]
+fridolin: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[fridolin-k6c2a6d5b]
+fridolin: Bewahren Sie den Bauernschutz des Königs
+
+[fridolin-kcba2f018]
+fridolin: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[fridolin-k47e46786]
+fridolin: Aktivieren Sie den König im Endspiel
+
+[fridolin-k01fda1c8]
+fridolin: Stehen noch Dame oder Türme auf dem Brett, achten Sie auf Matt.
+
+[fridolin-kb22add4c]
+fridolin: Prüfen Sie das Quadrat des Freibauern
+
+[fridolin-k82e52643]
+fridolin: Achten Sie darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[fridolin-kc67846c0]
+fridolin: Drängen Sie beim Mattsetzen den König an den Rand
+
+[fridolin-k6bc47aa1]
+fridolin: Achten Sie vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[fridolin-k1202f66a]
+fridolin: Besetzen Sie offene Linien mit Türmen
+
+[fridolin-kc2419f82]
+fridolin: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[fridolin-k8231be71]
+fridolin: Nutzen Sie den Freibauern
+
+[fridolin-k195bc5f1]
+fridolin: Zählen Sie vorher nach, ob Ihr Gegner schneller ist.
+
+[fridolin-k502ee320]
+fridolin: Kontrollieren Sie das Zentrum
+
+[fridolin-kffed136d]
+fridolin: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[fridolin-k1276c915]
+fridolin: Vereinfachen Sie mit Materialvorteil
+
+[fridolin-kea7b9a8a]
+fridolin: Tauschen Sie nicht in ein Endspiel, das nur remis ist.
+
+[fridolin-k64f0931d]
+fridolin: Zeitnot üben
+
+[fridolin-kab116b8c]
+zeigt: 30 Sekunden als Ziel, danach in Ruhe weiterspielen
+fridolin: Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.
+
+[fridolin-k6f580829]
+fridolin: Schlagen Sie den ungeschützten Bauern.
+
+[fridolin-k79d930de]
+fridolin: Schlagen Sie mit dem Turm den isolierten Bauern. Auf beiden Nachbarlinien fehlen seine Mitbauern.
+
+[fridolin-k32ae02a2]
+fridolin: Halten Sie remis. Erreichen Sie das Eckfeld vor dem Randbauern.
+
+[fridolin-kf93037c9]
+fridolin: Eine Ihrer Figuren ist angegriffen. Bringen Sie sie in Sicherheit.
+
+[fridolin-kd6186ee0]
+fridolin: Entwickeln Sie einen Springer von der Grundreihe. Er soll danach zwei der vier Zentrumsfelder angreifen.
+
+[fridolin-kd7667202]
+fridolin: Erneut versuchen
+
+[fridolin-ke8479f02]
+fridolin: Dazu gibt es hier keine sichere Bewertung. Das ist kein Fehler – probieren Sie eine andere Idee oder holen Sie sich Hilfe.
+
+[fridolin-kc069c5cf]
+zeigt: Der Bauer auf b5 greift Ihren Turm auf a4 an. Wohin ziehen Sie ihn? Prüfen Sie, wie Schwarz antworten kann.
+fridolin: Der Bauer auf B fünf greift Ihren Turm auf A vier an. Wohin ziehen Sie ihn? Prüfen Sie, wie Schwarz antworten kann.
+
+[fridolin-kf7c1e043]
+fridolin: Gewinnen Sie Material oder retten Sie den Turm.
+
+[fridolin-kd467c526]
+zeigt: Sie gewinnen den Springer. Der Bauer b5 schlägt nach a4 oder c4 und erreicht a6 nicht.
+fridolin: Sie gewinnen den Springer. Der Bauer B fünf schlägt nach A vier oder C vier und erreicht A sechs nicht.
+
+[fridolin-k0549b1f1]
+zeigt: Der Turm ist jetzt sicher. Auf Txa6 folgt bxa6. Der Bauer b7 deckt den Springer.
+fridolin: Der Turm ist jetzt sicher. Auf den Schlag auf A sechs folgt der Rückschlag. Der Bauer B sieben deckt den Springer.
+
+[fridolin-kbbe60a69]
+fridolin: Prüfen Sie vor jedem Schlagzug, wer das Zielfeld verteidigt.
+
+[fridolin-k2ec85311]
+fridolin: Der Rückschlag kostet den Turm.
+
+[fridolin-k749e5229]
+zeigt: Wer könnte nach Txa6 auf a6 zurückschlagen?
+fridolin: Wer könnte auf A sechs zurückschlagen?
+
+[fridolin-k67adb32a]
+zeigt: Welche schwarzen Bauern stehen neben der a-Linie?
+fridolin: Welche schwarzen Bauern stehen neben der A-Linie?
+
+[fridolin-kbda1bec2]
+zeigt: Der Bauer auf b7 darf nicht schlagen, sonst stünde sein König im Schach.
+fridolin: Der Bauer auf B sieben darf nicht schlagen, sonst stünde sein König im Schach.
+
+[fridolin-k3bb92f37]
+fridolin: Der Bauer würde Ihren Turm schlagen. Lassen Sie die Figur stehen.
+
+[fridolin-kc856f144]
+fridolin: Der Gegner schlägt zurück, aber Sie gewinnen mehr, als Sie hergeben.
+
+[fridolin-k14b52e88]
+fridolin: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
+
+[fridolin-kb6c1242c]
+fridolin: Auch gut – Stockfish ist einverstanden.
+
+[fridolin-k111b0d74]
+fridolin: Ich prüfe Ihren Zug …
+
+[fridolin-k590e1712]
+fridolin: Noch keine Stellung zu diesem Thema. Öffnen Sie eine Partie und lassen Sie sie analysieren.
+
+[fridolin-kf1caa93f]
+fridolin: Die Stellungen konnten nicht geladen werden.
+
+[fridolin-k3ae9bf30]
+zeigt: Zielfeld #
+fridolin: Achten Sie auf das Zielfeld.
+
+[fridolin-kb95069cc]
+zeigt: # löst die Aufgabe noch nicht.
+fridolin: Das löst die Aufgabe noch nicht.
+
+[fridolin-kdec03867]
+zeigt: Der Springer auf # wacht jetzt über # und #.
+fridolin: Der Springer wacht jetzt über zwei Zentrumsfelder.
+
+[fridolin-kea2509c6]
+zeigt: # bringt eine Figur ins Spiel, versperrt aber Ihrem d-Bauern den Weg. Suchen Sie ein besseres Feld.
+fridolin: Damit kommt eine Figur ins Spiel, aber sie versperrt Ihrem D-Bauern den Weg. Suchen Sie ein besseres Feld.
+
+[fridolin-k1e4f9cbb]
+zeigt: In der Partie gegen # hatten Sie # gespielt.
+fridolin: In Ihrer Partie haben Sie hier anders gezogen.
+
+[fridolin-k83c56795]
+zeigt: # ist es nicht. Nochmal oder Tipp?
+fridolin: Das ist es noch nicht. Nochmal oder Tipp?
+
+[fridolin-k12f2f4ec]
+zeigt: Der bessere Zug wäre # gewesen.
+fridolin: Es gab einen besseren Zug.
+
+[fridolin-k9069e535]
+zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+fridolin: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
+
+[fridolin-k41e33dc1]
+zeigt: So verhindern Sie das Matt durch #.
+fridolin: So verhindern Sie das Matt.
+
+[fridolin-k7c3d3dba]
+zeigt: Auf # konnte der Gegner mit # antworten.
+fridolin: Darauf hatte der Gegner eine Antwort.
+
+[fridolin-kd91f2c7a]
+zeigt: Der Weg von # nach # ist jetzt frei.
+fridolin: Damit ist der Weg für Ihre Figur frei.
+
+[fridolin-ka9747f96]
+zeigt: Von # aus kontrollieren Sie nun #.
+fridolin: Damit kontrollieren Sie ein weiteres Feld.
+
+[fridolin-kced2114d]
+zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
+fridolin: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
+
+[fridolin-k8312f6fa]
+zeigt: # bringt eine Figur ins Spiel.
+fridolin: Damit kommt eine Figur ins Spiel.
+
+[fridolin-kb032e2a4]
+zeigt: Vergleichen Sie # und #. Was antwortet Ihr Gegner jeweils?
+fridolin: Vergleichen Sie beide Züge. Was antwortet Ihr Gegner jeweils?
+
+[fridolin-k5938aa56]
+zeigt: In der Übung: #.
+fridolin: Jetzt gespielt:
+
+[fridolin-k40692a5d]
+fridolin: Richtig!
+
+[fridolin-k6e9a2b27]
+fridolin: Schachmatt!
+
+[fridolin-k7d2c9b27]
+zeigt: Der Bauer auf # deckt #.
+fridolin: Der Bauer deckt das Feld.
+
+[fridolin-k22aa013c]
+zeigt: Der Bauer auf # greift # an.
+fridolin: Der Bauer greift an.
+
+[fridolin-k64819bf2]
+zeigt: Der Springer auf # deckt #.
+fridolin: Der Springer deckt das Feld.
+
+[fridolin-k99281d61]
+zeigt: Der Springer auf # greift # an.
+fridolin: Der Springer greift an.
+
+[fridolin-k1ac22433]
+zeigt: Der Läufer auf # deckt #.
+fridolin: Der Läufer deckt das Feld.
+
+[fridolin-kae5b49f8]
+zeigt: Der Läufer auf # greift # an.
+fridolin: Der Läufer greift an.
+
+[fridolin-k29159206]
+zeigt: Der Turm auf # deckt #.
+fridolin: Der Turm deckt das Feld.
+
+[fridolin-kd3df45a5]
+zeigt: Der Turm auf # greift # an.
+fridolin: Der Turm greift an.
+
+[fridolin-k0297757e]
+zeigt: Die Dame auf # deckt #.
+fridolin: Die Dame deckt das Feld.
+
+[fridolin-k55fe330d]
+zeigt: Die Dame auf # greift # an.
+fridolin: Die Dame greift an.
+
+[fridolin-k7fcea36a]
+zeigt: Der König auf # deckt #.
+fridolin: Der König deckt das Feld.
+
+[fridolin-k7becabc9]
+zeigt: Der König auf # greift # an.
+fridolin: Der König greift an.
+
+[fridolin-k66b32384]
+fridolin: Was passiert nach Ihrem Schlag?
+
+[fridolin-k808fa732]
+fridolin: Was passiert nach Ihrem Zug?
+
+[fridolin-kc975092a]
+zeigt: Die Figur auf # ist ungedeckt.
+fridolin: Die Figur ist ungedeckt.
+
+[fridolin-kc0a77dc9]
+fridolin: Niemand kann zurückschlagen.
+
 [fridolin-keea067ce]
 fridolin: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
 
@@ -8255,6 +10891,668 @@ irina: Mit Figurenhinweis gelöst
 
 [irina-k3b3007c9]
 irina: Selbst korrigiert
+
+[irina-kb1330b91]
+irina: Turm ziehen
+
+[irina-kaed01b7a]
+irina: Läufer ziehen
+
+[irina-ka5bb94ad]
+irina: Springer ziehen
+
+[irina-kc2efae96]
+irina: Bauer ziehen
+
+[irina-k4738a34c]
+irina: Dame ziehen
+
+[irina-k59d772b1]
+irina: König sicher ziehen
+
+[irina-k8babd94c]
+irina: Schach abwehren
+
+[irina-k6daf3d10]
+irina: Ungedeckte Figur erkennen
+
+[irina-k7d5e3925]
+irina: Matt in einem Zug
+
+[irina-k83faceb3]
+irina: Rochieren
+
+[irina-k92da30ea]
+irina: En passant schlagen
+
+[irina-k1c1f8c07]
+irina: Umwandlungsfigur wählen
+
+[irina-kc95ab5d6]
+irina: Angegriffene Figur retten
+
+[irina-kf5af9939]
+irina: Abtausch zählen
+
+[irina-k7823a363]
+irina: Zentrum und Entwicklung
+
+[irina-k8f5e83f7]
+irina: Springergabel erkennen
+
+[irina-k282b217e]
+irina: Doppelangriff anderer Figuren
+
+[irina-k4624f879]
+irina: Absolute Fesselung nutzen
+
+[irina-ka52f3373]
+irina: Grundreihenmatt
+
+[irina-k61d6fd0b]
+irina: Matt in zwei Zügen
+
+[irina-k187a31fd]
+irina: Mattdrohung abwehren
+
+[irina-kd0572b6c]
+irina: König aktivieren
+
+[irina-k329e5581]
+irina: Quadratregel anwenden
+
+[irina-kd8d78944]
+irina: Mit Turm oder Dame mattsetzen
+
+[irina-k4dabbcea]
+irina: Relative Fesselung
+
+[irina-k8d0b258d]
+irina: Spieß erkennen
+
+[irina-kb17447a1]
+irina: Abzugsangriff
+
+[irina-kc1c94f5a]
+irina: Doppelschach
+
+[irina-kc3f1b102]
+irina: Figur einsperren
+
+[irina-k2160a3a4]
+irina: Offene Linie besetzen
+
+[irina-k0a46c20f]
+irina: Opposition gewinnen
+
+[irina-kb4a24c2f]
+irina: Freibauern bilden und stoppen
+
+[irina-ke6f2df68]
+irina: Verteidiger ablenken
+
+[irina-k1a18b901]
+irina: Figur hinlenken
+
+[irina-ke9173fac]
+irina: Überlastung erkennen
+
+[irina-kcd4850ad]
+irina: Zwischenzug finden
+
+[irina-k3a4734ec]
+irina: Matt in drei Zügen
+
+[irina-ka764ea6c]
+irina: Offenen König angreifen
+
+[irina-k3807a1ec]
+irina: Eröffnungsplan begründen
+
+[irina-k1349dc7a]
+irina: Turm und Freibauer
+
+[irina-ke7bd756c]
+irina: Opfer berechnen
+
+[irina-ke8fb64b9]
+irina: Verteidigungsressource
+
+[irina-kf435bb85]
+irina: Kandidaten vergleichen
+
+[irina-k6fb57fc9]
+irina: Stillen Zug finden
+
+[irina-kad509fb9]
+irina: Schwäche ausnutzen
+
+[irina-k0489ac61]
+irina: Vorteil verwerten
+
+[irina-keb6737ea]
+irina: Remis retten
+
+[irina-k5ff72039]
+irina: Übergang ins Endspiel
+
+[irina-ke31e8f96]
+irina: Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne sie an den Rand zu stellen?
+
+[irina-k37bb1fe8]
+irina: Deine Figur ist im Spiel. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
+
+[irina-k6a7bc4af]
+irina: Beachte: Willst du eine Figur nur zurechtrücken, sag das vorher.
+
+[irina-kab2aecf9]
+zeigt: Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
+irina: Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier an, ohne deinen König zu schwächen.
+
+[irina-k0b672ec7]
+zeigt: Du hast die Drohung gegen e5 erkannt. Dein Zug deckt den Bauern oder greift selbst e4 an.
+irina: Du hast die Drohung gegen E fünf erkannt. Dein Zug deckt den Bauern oder greift selbst E vier an.
+
+[irina-k38437fef]
+irina: Beachte: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[irina-k7420ef2c]
+zeigt: Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
+irina: Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ungedeckt?
+
+[irina-k4df90d5a]
+zeigt: Den Bauern e5 deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
+irina: Den Bauern E fünf deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
+
+[irina-k7fdeaded]
+irina: Beachte: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[irina-kb22680f3]
+zeigt: Greif den Bauern auf d5 mit einem eigenen Bauern an.
+irina: Greif den Bauern auf D fünf mit einem eigenen Bauern an.
+
+[irina-kb0268425]
+zeigt: Dein Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+irina: Dein Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
+
+[irina-k6af4b2d3]
+irina: Beachte: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[irina-k7a03658b]
+irina: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
+
+[irina-k6cb30bb8]
+irina: Zwei deiner Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
+
+[irina-k004d2759]
+irina: Beachte: Kannst du sofort etwas gewinnen, tu es.
+
+[irina-k0bfc12c4]
+zeigt: Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
+irina: Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigur zum Zentrum hin.
+
+[irina-k9e3ccd92]
+irina: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte dich diesen Vorsprung gekostet.
+
+[irina-k48becf38]
+irina: Beachte: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+
+[irina-k2c283c21]
+zeigt: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
+irina: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
+
+[irina-k030311db]
+zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
+irina: Hier treffen weder D vier noch Springer F drei noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
+
+[irina-k98a48550]
+irina: Beachte: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+
+[irina-k133b55ab]
+irina: Welcher Zug bringt deinen König in Sicherheit?
+
+[irina-k7d3e2331]
+irina: Dein König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
+
+[irina-k9db7ea6f]
+irina: Beachte: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+
+[irina-k16193770]
+zeigt: Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
+irina: Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
+
+[irina-k601c1601]
+zeigt: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
+irina: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf A drei oder H drei würde er keines davon erreichen.
+
+[irina-k287ed88d]
+irina: Beachte: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[irina-k2230ef13]
+irina: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
+
+[irina-k373551bb]
+irina: Dein König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
+
+[irina-k93fb2ee9]
+irina: Beachte: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+
+[irina-k691d7b6d]
+irina: Der König steht am Rand. Setze ihn in einem Zug matt.
+
+[irina-k53750ae2]
+zeigt: Der Turm gibt auf der achten Reihe Schach. Dein König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
+irina: Der Turm gibt auf der achten Reihe Schach. Dein König auf G sechs bewacht G sieben und H sieben. So bleibt kein Fluchtfeld.
+
+[irina-ke4a221da]
+irina: Beachte: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[irina-kbdc2fdaf]
+irina: Prüfe zuerst alle Schachgebote. Welches setzt matt?
+
+[irina-kf42642c0]
+zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
+irina: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
+
+[irina-ke3ee2312]
+irina: Beachte: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[irina-kb6a32df5]
+zeigt: Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
+irina: Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
+
+[irina-kd783808c]
+zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Sc3 muss deine Dame noch einmal ziehen.
+irina: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Springer C drei muss deine Dame noch einmal ziehen.
+
+[irina-kf70a171b]
+irina: Beachte: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[irina-kddd6c403]
+irina: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
+
+[irina-kd2764d65]
+irina: Dein Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
+
+[irina-k5d3a65c0]
+irina: Beachte: Droht dein Läufer gerade etwas, darf er zuerst ziehen.
+
+[irina-k7fb8d00d]
+irina: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
+
+[irina-kd6fc0a5e]
+irina: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
+
+[irina-k03010639]
+irina: Beachte: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+
+[irina-kae7dcb9c]
+zeigt: Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
+irina: Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben stehen.
+
+[irina-kc2ac2e16]
+irina: Eine weitere Figur hilft mit. Die drei Bauern vor deinem König bleiben zusammen und lassen keine Lücke.
+
+[irina-k76acba26]
+irina: Beachte: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[irina-k9aaeced8]
+irina: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
+
+[irina-k7fd969a2]
+irina: Jetzt decken sich deine Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
+
+[irina-k2a7d960c]
+irina: Beachte: Droht dein Gegner etwas, geht das vor.
+
+[irina-k91751538]
+irina: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
+
+[irina-kd2192b61]
+irina: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
+
+[irina-kb83f8118]
+irina: Beachte: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[irina-kb6ea6c33]
+irina: Du hast einen Springer mehr. Tausche jetzt die Türme.
+
+[irina-kecb43c28]
+irina: Schwarz schlägt zurück, die Türme sind weg und dein Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
+
+[irina-kebc0f14f]
+irina: Beachte: Tausche nicht in ein Endspiel, das nur remis ist.
+
+[irina-k69347ce4]
+zeigt: Stell einen Springer so, dass er das Feld h2 deckt.
+irina: Stell einen Springer so, dass er das Feld H zwei deckt.
+
+[irina-kedab142d]
+zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort deinen König.
+irina: Von F drei aus bewacht der Springer H zwei. Nach der kurzen Rochade schützt er dort deinen König.
+
+[irina-k0021cb38]
+irina: Beachte: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+
+[irina-k9222dbf6]
+irina: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
+
+[irina-kcc3a08eb]
+irina: Dein Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
+
+[irina-k3eb202d6]
+irina: Beachte: Zähl vorher nach, ob dein Gegner schneller ist.
+
+[irina-ked654853]
+zeigt: Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
+irina: Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Quadrat.
+
+[irina-k15ea9ea6]
+zeigt: Dein König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holst du ihn rechtzeitig ein.
+irina: Dein König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holst du ihn rechtzeitig ein.
+
+[irina-k7182463a]
+irina: Beachte: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[irina-k55c6fc9c]
+irina: Prüfe die letzte gegnerische Absicht
+
+[irina-ke2985245]
+irina: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+
+[irina-k781e8fa7]
+irina: Prüfe ungedeckte Figuren
+
+[irina-kb0b4a97f]
+irina: Eine ungedeckte Figur ist nicht immer in Gefahr.
+
+[irina-kbed6e5bf]
+irina: Prüfe Schachs, Schläge und Drohungen
+
+[irina-k7bc5cad8]
+irina: Manchmal gewinnt auch ein ganz ruhiger Zug.
+
+[irina-k5237f374]
+irina: Bringe den König früh in Sicherheit
+
+[irina-keec3361d]
+irina: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+
+[irina-ke4510612]
+irina: Rechne den Schlagabtausch zu Ende
+
+[irina-kf10315cd]
+irina: Ein Zug dazwischen kann die ganze Rechnung ändern.
+
+[irina-kb65a7ec0]
+irina: Springer brauchen aktive Felder
+
+[irina-kc899a113]
+irina: Am Rand ist der Springer gut, wenn er dort etwas droht.
+
+[irina-k8577b608]
+irina: Bewahre den Bauernschutz des Königs
+
+[irina-k39d6b5e0]
+irina: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+
+[irina-k583a146d]
+irina: Aktiviere den König im Endspiel
+
+[irina-kbf2cd767]
+irina: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+
+[irina-k95abf783]
+irina: Prüfe das Quadrat des Freibauern
+
+[irina-ka5e7a5f4]
+irina: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+
+[irina-k63b9a73d]
+irina: Dränge beim Mattsetzen den König an den Rand
+
+[irina-kf3e752a0]
+irina: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+
+[irina-k8f8cf743]
+irina: Besetze offene Linien mit Türmen
+
+[irina-k4b3d8f9a]
+irina: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+
+[irina-k433f0046]
+irina: Nutze den Freibauern
+
+[irina-k441b59a8]
+irina: Zähl vorher nach, ob dein Gegner schneller ist.
+
+[irina-k895104c5]
+irina: Kontrolliere das Zentrum
+
+[irina-kb4101535]
+irina: Auch Figuren aus der Ferne können auf die Mitte drücken.
+
+[irina-k5edd9664]
+irina: Vereinfache mit Materialvorteil
+
+[irina-k7b40e845]
+irina: Tausche nicht in ein Endspiel, das nur remis ist.
+
+[irina-kdc41e525]
+irina: Zeitnot üben
+
+[irina-kd8be9644]
+zeigt: 30 Sekunden als Ziel, danach in Ruhe weiterspielen
+irina: Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.
+
+[irina-k438f1f00]
+irina: Schlage den ungeschützten Bauern.
+
+[irina-k10c65fbf]
+irina: Schlage mit dem Turm den isolierten Bauern. Auf beiden Nachbarlinien fehlen seine Mitbauern.
+
+[irina-kc3e3c702]
+irina: Halte remis. Erreiche das Eckfeld vor dem Randbauern.
+
+[irina-kd74cfa52]
+irina: Eine deiner Figuren ist angegriffen. Bring sie in Sicherheit.
+
+[irina-k41298693]
+irina: Entwickle einen Springer von der Grundreihe. Er soll danach zwei der vier Zentrumsfelder angreifen.
+
+[irina-k854813ea]
+irina: Erneut versuchen
+
+[irina-k9cdff880]
+irina: Dazu gibt es hier keine sichere Bewertung. Das ist kein Fehler – probier eine andere Idee oder hol dir Hilfe.
+
+[irina-k915aab13]
+zeigt: Der Bauer auf b5 greift deinen Turm auf a4 an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.
+irina: Der Bauer auf B fünf greift deinen Turm auf A vier an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.
+
+[irina-k8f7cc9a7]
+irina: Gewinne Material oder rette den Turm.
+
+[irina-k62e277ba]
+zeigt: Du gewinnst den Springer. Der Bauer b5 schlägt nach a4 oder c4 und erreicht a6 nicht.
+irina: Du gewinnst den Springer. Der Bauer B fünf schlägt nach A vier oder C vier und erreicht A sechs nicht.
+
+[irina-kfd0a0709]
+zeigt: Der Turm ist jetzt sicher. Auf Txa6 folgt bxa6. Der Bauer b7 deckt den Springer.
+irina: Der Turm ist jetzt sicher. Auf den Schlag auf A sechs folgt der Rückschlag. Der Bauer B sieben deckt den Springer.
+
+[irina-kd727769c]
+irina: Prüfe vor jedem Schlagzug, wer das Zielfeld verteidigt.
+
+[irina-kfe4395d9]
+irina: Der Rückschlag kostet den Turm.
+
+[irina-k93934f71]
+zeigt: Wer könnte nach Txa6 auf a6 zurückschlagen?
+irina: Wer könnte auf A sechs zurückschlagen?
+
+[irina-k10e21512]
+zeigt: Welche schwarzen Bauern stehen neben der a-Linie?
+irina: Welche schwarzen Bauern stehen neben der A-Linie?
+
+[irina-k0fe2029a]
+zeigt: Der Bauer auf b7 darf nicht schlagen, sonst stünde sein König im Schach.
+irina: Der Bauer auf B sieben darf nicht schlagen, sonst stünde sein König im Schach.
+
+[irina-k92222884]
+irina: Der Bauer würde deinen Turm schlagen. Lass die Figur stehen.
+
+[irina-k3d10c994]
+irina: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
+
+[irina-k9524d740]
+irina: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
+
+[irina-kd6032184]
+irina: Auch gut – Stockfish ist einverstanden.
+
+[irina-k3d217f5d]
+irina: Ich prüfe deinen Zug …
+
+[irina-k74e11d11]
+irina: Noch keine Stellung zu diesem Thema. Öffne eine Partie und lass sie analysieren.
+
+[irina-k93ba8227]
+irina: Die Stellungen konnten nicht geladen werden.
+
+[irina-kfd745f88]
+zeigt: Zielfeld #
+irina: Achte auf das Zielfeld.
+
+[irina-k57c90c44]
+zeigt: # löst die Aufgabe noch nicht.
+irina: Das löst die Aufgabe noch nicht.
+
+[irina-k7b9cea0f]
+zeigt: Der Springer auf # wacht jetzt über # und #.
+irina: Der Springer wacht jetzt über zwei Zentrumsfelder.
+
+[irina-k37b05331]
+zeigt: # bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg. Such ein besseres Feld.
+irina: Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.
+
+[irina-k685b8d0c]
+zeigt: In der Partie gegen # hattest du # gespielt.
+irina: In deiner Partie hast du hier anders gezogen.
+
+[irina-kb4544f5d]
+zeigt: # ist es nicht. Nochmal oder Tipp?
+irina: Das ist es noch nicht. Nochmal oder Tipp?
+
+[irina-kefa4a734]
+zeigt: Der bessere Zug wäre # gewesen.
+irina: Es gab einen besseren Zug.
+
+[irina-k329b7c0d]
+zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+irina: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
+
+[irina-ka12e16ae]
+zeigt: So verhinderst du das Matt durch #.
+irina: So verhinderst du das Matt.
+
+[irina-kf7ce48e2]
+zeigt: Auf # konnte der Gegner mit # antworten.
+irina: Darauf hatte der Gegner eine Antwort.
+
+[irina-k260277a2]
+zeigt: Der Weg von # nach # ist jetzt frei.
+irina: Damit ist der Weg für deine Figur frei.
+
+[irina-kb2f335ac]
+zeigt: Von # aus kontrollierst du nun #.
+irina: Damit kontrollierst du ein weiteres Feld.
+
+[irina-k9af3e855]
+zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
+irina: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
+
+[irina-k5379e4b2]
+zeigt: # bringt eine Figur ins Spiel.
+irina: Damit kommt eine Figur ins Spiel.
+
+[irina-k061b0f1e]
+zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
+irina: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
+
+[irina-kabdf823e]
+zeigt: In der Übung: #.
+irina: Jetzt gespielt:
+
+[irina-k7cb9c065]
+irina: Richtig!
+
+[irina-k577fa79f]
+irina: Schachmatt!
+
+[irina-k4eb23261]
+irina: Schach!
+
+[irina-k0dab719f]
+zeigt: Der Bauer auf # deckt #.
+irina: Der Bauer deckt das Feld.
+
+[irina-k4e904264]
+zeigt: Der Bauer auf # greift # an.
+irina: Der Bauer greift an.
+
+[irina-k2c9698fa]
+zeigt: Der Springer auf # deckt #.
+irina: Der Springer deckt das Feld.
+
+[irina-kf5e736f9]
+zeigt: Der Springer auf # greift # an.
+irina: Der Springer greift an.
+
+[irina-kc47d65fb]
+zeigt: Der Läufer auf # deckt #.
+irina: Der Läufer deckt das Feld.
+
+[irina-k095a18d0]
+zeigt: Der Läufer auf # greift # an.
+irina: Der Läufer greift an.
+
+[irina-kb27e0e7e]
+zeigt: Der Turm auf # deckt #.
+irina: Der Turm deckt das Feld.
+
+[irina-k0ff55c0d]
+zeigt: Der Turm auf # greift # an.
+irina: Der Turm greift an.
+
+[irina-k67befaa6]
+zeigt: Die Dame auf # deckt #.
+irina: Die Dame deckt das Feld.
+
+[irina-k44b7fa45]
+zeigt: Die Dame auf # greift # an.
+irina: Die Dame greift an.
+
+[irina-kac414662]
+zeigt: Der König auf # deckt #.
+irina: Der König deckt das Feld.
+
+[irina-k1dbe7cb1]
+zeigt: Der König auf # greift # an.
+irina: Der König greift an.
+
+[irina-kbdd15ccd]
+irina: Was passiert nach deinem Schlag?
+
+[irina-k0aa1de8d]
+irina: Was passiert nach deinem Zug?
+
+[irina-k6d7f63e2]
+zeigt: Die Figur auf # ist ungedeckt.
+irina: Die Figur ist ungedeckt.
+
+[irina-kcb8a3dd1]
+irina: Niemand kann zurückschlagen.
 
 [irina-k0a203fa6]
 irina: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
