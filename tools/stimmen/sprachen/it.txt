@@ -9235,7 +9235,7 @@ gustav: Difesa Morphy: il Nero pone subito la domanda all’alfiere. Cambiare o 
 zeigt: Il Bianco si ritira e mantiene la pressione su c6. L’alfiere resta sulla diagonale.
 gustav: Il Bianco si ritira e mantiene la pressione su C sei. L’alfiere resta sulla diagonale.
 
-[gustav-k9a4bf2d0]
+[gustav-kf42bf049]
 zeigt: Sviluppo con attacco a e4.
 gustav: Sviluppo con attacco a E quattro.
 
@@ -10519,7 +10519,7 @@ erna: Difesa Morphy: il Nero pone subito la domanda all’alfiere. Cambiare o ri
 zeigt: Il Bianco si ritira e mantiene la pressione su c6. L’alfiere resta sulla diagonale.
 erna: Il Bianco si ritira e mantiene la pressione su C sei. L’alfiere resta sulla diagonale.
 
-[erna-ke470bfca]
+[erna-kf774a297]
 zeigt: Sviluppo con attacco a e4.
 erna: Sviluppo con attacco a E quattro.
 
@@ -11803,7 +11803,7 @@ theo: Difesa Morphy: il Nero pone subito la domanda all’alfiere. Cambiare o ri
 zeigt: Il Bianco si ritira e mantiene la pressione su c6. L’alfiere resta sulla diagonale.
 theo: Il Bianco si ritira e mantiene la pressione su C sei. L’alfiere resta sulla diagonale.
 
-[theo-kd6529b78]
+[theo-ke1e62891]
 zeigt: Sviluppo con attacco a e4.
 theo: Sviluppo con attacco a E quattro.
 
@@ -13087,7 +13087,7 @@ fridolin: Difesa Morphy: il Nero pone subito la domanda all’alfiere. Cambiare 
 zeigt: Il Bianco si ritira e mantiene la pressione su c6. L’alfiere resta sulla diagonale.
 fridolin: Il Bianco si ritira e mantiene la pressione su C sei. L’alfiere resta sulla diagonale.
 
-[fridolin-k5bbbb941]
+[fridolin-ke1df5daa]
 zeigt: Sviluppo con attacco a e4.
 fridolin: Sviluppo con attacco a E quattro.
 
@@ -14371,7 +14371,7 @@ irina: Difesa Morphy: il Nero pone subito la domanda all’alfiere. Cambiare o r
 zeigt: Il Bianco si ritira e mantiene la pressione su c6. L’alfiere resta sulla diagonale.
 irina: Il Bianco si ritira e mantiene la pressione su C sei. L’alfiere resta sulla diagonale.
 
-[irina-k58354a89]
+[irina-kc8f10e72]
 zeigt: Sviluppo con attacco a e4.
 irina: Sviluppo con attacco a E quattro.
 

@@ -9235,7 +9235,7 @@ gustav: Defensa Morphy: las negras le plantean enseguida la pregunta al alfil. �
 zeigt: Las blancas se retiran y mantienen la presión sobre c6. El alfil sigue en la diagonal.
 gustav: Las blancas se retiran y mantienen la presión sobre C seis. El alfil sigue en la diagonal.
 
-[gustav-k6da789e5]
+[gustav-k1206da4e]
 zeigt: Desarrollo con ataque a e4.
 gustav: Desarrollo con ataque a E cuatro.
 
@@ -10519,7 +10519,7 @@ erna: Defensa Morphy: las negras le plantean enseguida la pregunta al alfil. ¿C
 zeigt: Las blancas se retiran y mantienen la presión sobre c6. El alfil sigue en la diagonal.
 erna: Las blancas se retiran y mantienen la presión sobre C seis. El alfil sigue en la diagonal.
 
-[erna-k34d12aaf]
+[erna-kd5706aec]
 zeigt: Desarrollo con ataque a e4.
 erna: Desarrollo con ataque a E cuatro.
 
@@ -11803,7 +11803,7 @@ theo: Defensa Morphy: las negras le plantean enseguida la pregunta al alfil. ¿C
 zeigt: Las blancas se retiran y mantienen la presión sobre c6. El alfil sigue en la diagonal.
 theo: Las blancas se retiran y mantienen la presión sobre C seis. El alfil sigue en la diagonal.
 
-[theo-k650d9edd]
+[theo-k5c5fbe26]
 zeigt: Desarrollo con ataque a e4.
 theo: Desarrollo con ataque a E cuatro.
 
@@ -13087,7 +13087,7 @@ fridolin: Defensa Morphy: las negras le plantean enseguida la pregunta al alfil.
 zeigt: Las blancas se retiran y mantienen la presión sobre c6. El alfil sigue en la diagonal.
 fridolin: Las blancas se retiran y mantienen la presión sobre C seis. El alfil sigue en la diagonal.
 
-[fridolin-k56bef696]
+[fridolin-k71d8680f]
 zeigt: Desarrollo con ataque a e4.
 fridolin: Desarrollo con ataque a E cuatro.
 
@@ -14371,7 +14371,7 @@ irina: Defensa Morphy: las negras le plantean enseguida la pregunta al alfil. ¿
 zeigt: Las blancas se retiran y mantienen la presión sobre c6. El alfil sigue en la diagonal.
 irina: Las blancas se retiran y mantienen la presión sobre C seis. El alfil sigue en la diagonal.
 
-[irina-k4e8ff88e]
+[irina-ka10c4ca7]
 zeigt: Desarrollo con ataque a e4.
 irina: Desarrollo con ataque a E cuatro.
 

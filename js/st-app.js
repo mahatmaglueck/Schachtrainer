@@ -19730,27 +19730,30 @@ const VL_L =
     .join('|') +
   ')';
 const VL_ZUG = new RegExp(`O-O(-O)?[+#]?|(?<!\\w)${VL_L}?[a-h]?[1-8]?x?[a-h][1-8](=${VL_L})?[+#]?|\\d+`, 'g');
-// Texte, in deren Lücken Wörter stehen: Figuren, Namen, Eröffnungen. Auf Deutsch stehen dafür feste Muster in vlNorm.
-const VL_LUECKE =
-  LANG === 'de'
-    ? []
-    : ['kn.suche.r', 'kn.frieden.r', 'kn.wache.r', 'audit.lost', 'why.fork', 'na.bridge']
-        .map(k => T(k).split(/(?<=\}[.。]) ?\{s\}/)[0])
-        .concat(['Hier verlässt du die Hauptvariante {0}.', 'Finde den Theoriezug ({0}).'].map(trRaw))
-        .map(t => {
-          const a = t.split(/\{\w+\}/);
-          return [new RegExp(a.map(vlEsc).join('.+?')), a.join('#')];
-        });
 // Chinesisch und Japanisch schreiben nach dem Punkt kein Leerzeichen.
 const VL_ENG = LANG === 'zh' || LANG === 'ja',
   vlDicht = t => {
     t = t.replace(/[\s·]+/g, ' ').trim();
     return VL_ENG ? t.replace(/(?<=[。！？…]) /g, '') : t;
   };
+// Texte, in deren Lücken Wörter stehen: Figuren, Namen, Eröffnungen. Auf Deutsch stehen dafür feste Muster in vlNorm.
+const VL_LUECKE =
+  LANG === 'de'
+    ? []
+    : ['kn.suche.r', 'kn.frieden.r', 'kn.wache.r', 'audit.lost', 'why.fork', 'na.bridge']
+        .map(k => T(k).split(/ ?\{s\}/)[0])
+        .concat(['Hier verlässt du die Hauptvariante {0}.', 'Finde den Theoriezug ({0}).'].map(trRaw))
+        .map(t => {
+          const a = t.split(/\{\w+\}/);
+          return [new RegExp(a.map(vlEsc).join('.+?')), a.join('#')];
+        });
 function vlNorm(t) {
+  if (VL_ENG) t = vlDicht(t);
   for (const [re, to] of VL_LUECKE) t = t.replace(re, () => to);
+  // Ohne Leerzeichen lässt sich nicht erkennen, wo ein Name aufhört. Einzelne Zeichen sind dort zu häufig, um Namen zu sein.
   for (const n of CHARS.flatMap(c => [c.n, TRX.raw.get(c.n) || c.n]).sort((a, b) => b.length - a.length))
-    t = t.replace(new RegExp('(?<!\\p{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '#');
+    if (!VL_ENG || n.length > 1)
+      t = t.replace(new RegExp(VL_ENG ? vlEsc(n) : '(?<!\\p{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '#');
   t = t
     .replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./, '$1: #.')
     .replace(/(die Hauptvariante) [^.]+\./, '$1 #.')
@@ -19828,7 +19831,7 @@ function vlTeile(t) {
   return out;
 }
 const VL_SATZ = new RegExp(
-  `(?<=[.!?…])(?<!(?:^|\\s)\\d+[.…](?=\\s+(?:O-O|${VL_L}?[a-h]?[1-8]?x?[a-h][1-8])))\\s+|\\n|\\s·\\s` +
+  `(?<=[.!?…])(?<!(?:^|[\\s：（])\\d+[.…](?=\\s+(?:O-O|${VL_L}?[a-h]?[1-8]?x?[a-h][1-8])))\\s+|\\n|\\s·\\s` +
     (VL_ENG ? '|(?<=[。！？])\\s*(?![」』）])' : ''),
 );
 // Den Namen des Spielers kennt keine Aufnahme, er fällt samt Komma weg. Anders als im Deutschen steht er oft am Satzanfang.
@@ -19840,8 +19843,9 @@ function vlOhne(t, name) {
     .replace(new RegExp('[,，、]? ?' + n + '(?!\\p{L})', 'gu'), '')
     .replace(/^\s?\p{Ll}/u, x => x.trim().toUpperCase());
 }
-// Unterscheiden sich zwei Sätze nur im Feld, gilt für den zweiten der genaue Wortlaut (vlTeil). Der wird deshalb zuerst gesucht.
-const vlHas = (who, t) => [vlTeil(who, vlDicht(t)), vlKey(who, t)].find(k => VL_FILES[k]) || '';
+// Unterscheiden sich zwei Sätze nur im Feld, gilt für den zweiten der genaue Wortlaut (vlGenau). Der wird deshalb zuerst gesucht.
+const vlGenau = (who, t) => vlTeil(who, '=' + vlDicht(t));
+const vlHas = (who, t) => [vlGenau(who, t), vlKey(who, t)].find(k => VL_FILES[k]) || '';
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
 // Mit miss sammelt die Suche statt dessen alle Sätze ohne Aufnahme (tests/stimmen-waechter.cjs).
 function vlFind(who, t, miss) {

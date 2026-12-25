@@ -9207,7 +9207,7 @@ gustav: Défense Morphy : les Noirs posent tout de suite la question au fou. Éc
 zeigt: Les Blancs reculent et maintiennent la pression sur c6. Le fou reste sur la diagonale.
 gustav: Les Blancs reculent et maintiennent la pression sur C six. Le fou reste sur la diagonale.
 
-[gustav-k9ac7d597]
+[gustav-k28607e8c]
 zeigt: Développement avec attaque sur e4.
 gustav: Développement avec attaque sur E quatre.
 
@@ -10491,7 +10491,7 @@ erna: Défense Morphy : les Noirs posent tout de suite la question au fou. Écha
 zeigt: Les Blancs reculent et maintiennent la pression sur c6. Le fou reste sur la diagonale.
 erna: Les Blancs reculent et maintiennent la pression sur C six. Le fou reste sur la diagonale.
 
-[erna-k29760b31]
+[erna-k4d95ee1a]
 zeigt: Développement avec attaque sur e4.
 erna: Développement avec attaque sur E quatre.
 
@@ -11775,7 +11775,7 @@ theo: Défense Morphy : les Noirs posent tout de suite la question au fou. Écha
 zeigt: Les Blancs reculent et maintiennent la pression sur c6. Le fou reste sur la diagonale.
 theo: Les Blancs reculent et maintiennent la pression sur C six. Le fou reste sur la diagonale.
 
-[theo-k8e1fdbdf]
+[theo-ka2ef10f4]
 zeigt: Développement avec attaque sur e4.
 theo: Développement avec attaque sur E quatre.
 
@@ -13059,7 +13059,7 @@ fridolin: Défense Morphy : les Noirs posent tout de suite la question au fou. �
 zeigt: Les Blancs reculent et maintiennent la pression sur c6. Le fou reste sur la diagonale.
 fridolin: Les Blancs reculent et maintiennent la pression sur C six. Le fou reste sur la diagonale.
 
-[fridolin-k95129e24]
+[fridolin-kc9bcfed1]
 zeigt: Développement avec attaque sur e4.
 fridolin: Développement avec attaque sur E quatre.
 
@@ -14343,7 +14343,7 @@ irina: Défense Morphy : les Noirs posent tout de suite la question au fou. Éch
 zeigt: Les Blancs reculent et maintiennent la pression sur c6. Le fou reste sur la diagonale.
 irina: Les Blancs reculent et maintiennent la pression sur C six. Le fou reste sur la diagonale.
 
-[irina-k0b56a34c]
+[irina-k7148b479]
 zeigt: Développement avec attaque sur e4.
 irina: Développement avec attaque sur E quatre.
 

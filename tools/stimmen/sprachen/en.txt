@@ -9235,7 +9235,7 @@ gustav: Morphy Defence: Black puts the question to the bishop at once. Trade or 
 zeigt: White retreats and keeps up the pressure on c6. The bishop stays on the diagonal.
 gustav: White retreats and keeps up the pressure on C six. The bishop stays on the diagonal.
 
-[gustav-k2c6c9887]
+[gustav-k81f537e8]
 zeigt: Development with an attack on e4.
 gustav: Development with an attack on E four.
 
@@ -10516,7 +10516,7 @@ erna: Morphy Defence: Black puts the question to the bishop at once. Trade or re
 zeigt: White retreats and keeps up the pressure on c6. The bishop stays on the diagonal.
 erna: White retreats and keeps up the pressure on C six. The bishop stays on the diagonal.
 
-[erna-kd3715afd]
+[erna-kc29f3972]
 zeigt: Development with an attack on e4.
 erna: Development with an attack on E four.
 
@@ -11797,7 +11797,7 @@ theo: Morphy Defence: Black puts the question to the bishop at once. Trade or re
 zeigt: White retreats and keeps up the pressure on c6. The bishop stays on the diagonal.
 theo: White retreats and keeps up the pressure on C six. The bishop stays on the diagonal.
 
-[theo-ka7c62b9f]
+[theo-ka794f0c0]
 zeigt: Development with an attack on e4.
 theo: Development with an attack on E four.
 
@@ -13078,7 +13078,7 @@ fridolin: Morphy Defence: Black puts the question to the bishop at once. Trade o
 zeigt: White retreats and keeps up the pressure on c6. The bishop stays on the diagonal.
 fridolin: White retreats and keeps up the pressure on C six. The bishop stays on the diagonal.
 
-[fridolin-kc917b3d0]
+[fridolin-k0351d3dd]
 zeigt: Development with an attack on e4.
 fridolin: Development with an attack on E four.
 
@@ -14359,7 +14359,7 @@ irina: Morphy Defence: Black puts the question to the bishop at once. Trade or r
 zeigt: White retreats and keeps up the pressure on c6. The bishop stays on the diagonal.
 irina: White retreats and keeps up the pressure on C six. The bishop stays on the diagonal.
 
-[irina-k1cfab2a8]
+[irina-k4587bcb5]
 zeigt: Development with an attack on e4.
 irina: Development with an attack on E four.
 

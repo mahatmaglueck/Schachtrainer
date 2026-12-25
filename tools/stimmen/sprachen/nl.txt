@@ -9235,7 +9235,7 @@ gustav: Morphy-verdediging: zwart stelt de loper meteen de vraag. Ruilen of teru
 zeigt: Wit trekt terug en houdt de druk op c6 vast. De loper blijft op de diagonaal.
 gustav: Wit trekt terug en houdt de druk op C zes vast. De loper blijft op de diagonaal.
 
-[gustav-k2c87022e]
+[gustav-k7e359aeb]
 zeigt: Ontwikkeling met aanval op e4.
 gustav: Ontwikkeling met aanval op E vier.
 
@@ -10519,7 +10519,7 @@ erna: Morphy-verdediging: zwart stelt de loper meteen de vraag. Ruilen of terugt
 zeigt: Wit trekt terug en houdt de druk op c6 vast. De loper blijft op de diagonaal.
 erna: Wit trekt terug en houdt de druk op C zes vast. De loper blijft op de diagonaal.
 
-[erna-k4956218c]
+[erna-k7ac3382d]
 zeigt: Ontwikkeling met aanval op e4.
 erna: Ontwikkeling met aanval op E vier.
 
@@ -11803,7 +11803,7 @@ theo: Morphy-verdediging: zwart stelt de loper meteen de vraag. Ruilen of terugt
 zeigt: Wit trekt terug en houdt de druk op c6 vast. De loper blijft op de diagonaal.
 theo: Wit trekt terug en houdt de druk op C zes vast. De loper blijft op de diagonaal.
 
-[theo-kd0cd3316]
+[theo-ka82f0b93]
 zeigt: Ontwikkeling met aanval op e4.
 theo: Ontwikkeling met aanval op E vier.
 
@@ -13087,7 +13087,7 @@ fridolin: Morphy-verdediging: zwart stelt de loper meteen de vraag. Ruilen of te
 zeigt: Wit trekt terug en houdt de druk op c6 vast. De loper blijft op de diagonaal.
 fridolin: Wit trekt terug en houdt de druk op C zes vast. De loper blijft op de diagonaal.
 
-[fridolin-kd6fc1543]
+[fridolin-kd8272d6c]
 zeigt: Ontwikkeling met aanval op e4.
 fridolin: Ontwikkeling met aanval op E vier.
 
@@ -14371,7 +14371,7 @@ irina: Morphy-verdediging: zwart stelt de loper meteen de vraag. Ruilen of terug
 zeigt: Wit trekt terug en houdt de druk op c6 vast. De loper blijft op de diagonaal.
 irina: Wit trekt terug en houdt de druk op C zes vast. De loper blijft op de diagonaal.
 
-[irina-kdfdfb02b]
+[irina-kf2412ab4]
 zeigt: Ontwikkeling met aanval op e4.
 irina: Ontwikkeling met aanval op E vier.
 

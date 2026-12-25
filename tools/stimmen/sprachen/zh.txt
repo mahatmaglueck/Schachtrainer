@@ -2880,7 +2880,7 @@ lotte: [excited] 哈！整个酒馆都看见了！
 [lotte-k49aa19df]
 lotte: [sighs] 哇。古斯塔夫偷偷告诉你什么了？
 
-[lotte-kae90bf3d]
+[lotte-kdf9ed3bb]
 lotte: [excited] 你想去塔？让我看看埃尔娜奶奶教了你什么。
 
 [lotte-k9b9ebd3b]
@@ -6928,7 +6928,7 @@ gustav: 提示： 让所有棋子都参与进来。待在底线上的优势赢�
 [gustav-k8595a02f]
 gustav: 你少一匹马。坚持走完自己的 15 步不被将死——就算通过。
 
-[gustav-k211a0201]
+[gustav-k71c66bdb]
 gustav: 提示： 每走一步之前，看看你的影子下一步可能在哪里将军。
 
 [gustav-k54365a64]
@@ -7391,7 +7391,7 @@ erna: [warmly] 提示： 让所有棋子都参与进来。待在底线上的优�
 [erna-ke9ea7431]
 erna: [warmly] 你少一匹马。坚持走完自己的 15 步不被将死——就算通过。
 
-[erna-kfcd5b18b]
+[erna-k0bbdddc5]
 erna: [warmly] 提示： 每走一步之前，看看你的影子下一步可能在哪里将军。
 
 [erna-kde689662]
@@ -7854,7 +7854,7 @@ theo: 提示： 让所有棋子都参与进来。待在底线上的优势赢不�
 [theo-k3674f0c7]
 theo: 你少一匹马。坚持走完自己的 15 步不被将死——就算通过。
 
-[theo-kfe9b72a9]
+[theo-k0caa0eb3]
 theo: 提示： 每走一步之前，看看你的影子下一步可能在哪里将军。
 
 [theo-kcb62922c]
@@ -8317,7 +8317,7 @@ fridolin: 提示： 让所有棋子都参与进来。待在底线上的优势赢
 [fridolin-k1837a68c]
 fridolin: 你少一匹马。坚持走完自己的 15 步不被将死——就算通过。
 
-[fridolin-k538b763a]
+[fridolin-k892d65ba]
 fridolin: 提示： 每走一步之前，看看你的影子下一步可能在哪里将军。
 
 [fridolin-k283d1f85]
@@ -8780,7 +8780,7 @@ irina: 提示： 让所有棋子都参与进来。待在底线上的优势赢不
 [irina-ka8340ce4]
 irina: 你少一匹马。坚持走完自己的 15 步不被将死——就算通过。
 
-[irina-k0efb2902]
+[irina-k4381aeb2]
 irina: 提示： 每走一步之前，看看你的影子下一步可能在哪里将军。
 
 [irina-kb964a7ed]
@@ -9235,7 +9235,7 @@ gustav: 莫菲防御：黑方立刻向象发问。兑换还是后撤？
 zeigt: 白方后撤，保持对 c6 的压力。象留在斜线上。
 gustav: 白方后撤，保持对 C六 的压力。象留在斜线上。
 
-[gustav-kd9211d45]
+[gustav-k4c1c3fb4]
 zeigt: 出子同时攻击 e4。
 gustav: 出子同时攻击 E四。
 
@@ -10511,7 +10511,7 @@ erna: 莫菲防御：黑方立刻向象发问。兑换还是后撤？
 zeigt: 白方后撤，保持对 c6 的压力。象留在斜线上。
 erna: 白方后撤，保持对 C六 的压力。象留在斜线上。
 
-[erna-k6582317b]
+[erna-kc547d806]
 zeigt: 出子同时攻击 e4。
 erna: 出子同时攻击 E四。
 
@@ -11787,7 +11787,7 @@ theo: 莫菲防御：黑方立刻向象发问。兑换还是后撤？
 zeigt: 白方后撤，保持对 c6 的压力。象留在斜线上。
 theo: 白方后撤，保持对 C六 的压力。象留在斜线上。
 
-[theo-kb266f50d]
+[theo-k4ad6a1fc]
 zeigt: 出子同时攻击 e4。
 theo: 出子同时攻击 E四。
 
@@ -13063,7 +13063,7 @@ fridolin: 莫菲防御：黑方立刻向象发问。兑换还是后撤？
 zeigt: 白方后撤，保持对 c6 的压力。象留在斜线上。
 fridolin: 白方后撤，保持对 C六 的压力。象留在斜线上。
 
-[fridolin-k7fddd88c]
+[fridolin-k0ecb495b]
 zeigt: 出子同时攻击 e4。
 fridolin: 出子同时攻击 E四。
 
@@ -14339,7 +14339,7 @@ irina: 莫菲防御：黑方立刻向象发问。兑换还是后撤？
 zeigt: 白方后撤，保持对 c6 的压力。象留在斜线上。
 irina: 白方后撤，保持对 C六 的压力。象留在斜线上。
 
-[irina-k124ed3f4]
+[irina-k2a6d6d63]
 zeigt: 出子同时攻击 e4。
 irina: 出子同时攻击 E四。
 

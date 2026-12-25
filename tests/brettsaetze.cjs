@@ -140,7 +140,7 @@ function sammeln(){
   trainingCoach=mine}
  // Gesprochene Felder: Unterscheiden sich zwei Texte nur darin, würde einer die Aufnahme des anderen abspielen.
  const zug={}
- for(const x of out){const [w,,t,k]=x;if(k!=='~zug'&&k!=='~name'||(zug[vlKey(w,t)]??=t)===t)continue;if(!fremd)throw Error('Nur im Feld verschieden, bitte einen anders formulieren: '+t);x[4]=vlTeil(w,vlDicht(t))}
+ for(const x of out){const [w,,t,k]=x;if(k!=='~zug'&&k!=='~name'||(zug[vlKey(w,t)]??=t)===t)continue;if(!fremd)throw Error('Nur im Feld verschieden, bitte einen anders formulieren: '+t);x[4]=vlGenau(w,t)}
  const seen=new Set
  return out.map(([w,a,t,k,id])=>[id||vlKey(w,t),w,a,id?t:vlNorm(t),t,k]).filter(x=>!seen.has(x[0])&&seen.add(x[0]))
 }

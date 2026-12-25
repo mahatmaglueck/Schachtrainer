@@ -9235,7 +9235,7 @@ gustav: Defesa Morphy: as pretas fazem logo a pergunta ao bispo. Trocar ou recua
 zeigt: As brancas recuam e mantêm a pressão sobre c6. O bispo continua na diagonal.
 gustav: As brancas recuam e mantêm a pressão sobre C seis. O bispo continua na diagonal.
 
-[gustav-kb96fcad1]
+[gustav-ke43c3220]
 zeigt: Desenvolvimento com ataque a e4.
 gustav: Desenvolvimento com ataque a E quatro.
 
@@ -10519,7 +10519,7 @@ erna: Defesa Morphy: as pretas fazem logo a pergunta ao bispo. Trocar ou recuar?
 zeigt: As brancas recuam e mantêm a pressão sobre c6. O bispo continua na diagonal.
 erna: As brancas recuam e mantêm a pressão sobre C seis. O bispo continua na diagonal.
 
-[erna-ka9948973]
+[erna-k10676f76]
 zeigt: Desenvolvimento com ataque a e4.
 erna: Desenvolvimento com ataque a E quatro.
 
@@ -11803,7 +11803,7 @@ theo: Defesa Morphy: as pretas fazem logo a pergunta ao bispo. Trocar ou recuar?
 zeigt: As brancas recuam e mantêm a pressão sobre c6. O bispo continua na diagonal.
 theo: As brancas recuam e mantêm a pressão sobre C seis. O bispo continua na diagonal.
 
-[theo-k9a5c2789]
+[theo-k274d74b8]
 zeigt: Desenvolvimento com ataque a e4.
 theo: Desenvolvimento com ataque a E quatro.
 
@@ -13087,7 +13087,7 @@ fridolin: Defesa Morphy: as pretas fazem logo a pergunta ao bispo. Trocar ou rec
 zeigt: As brancas recuam e mantêm a pressão sobre c6. O bispo continua na diagonal.
 fridolin: As brancas recuam e mantêm a pressão sobre C seis. O bispo continua na diagonal.
 
-[fridolin-k44b322e8]
+[fridolin-k376a64d3]
 zeigt: Desenvolvimento com ataque a e4.
 fridolin: Desenvolvimento com ataque a E quatro.
 
@@ -14371,7 +14371,7 @@ irina: Defesa Morphy: as pretas fazem logo a pergunta ao bispo. Trocar ou recuar
 zeigt: As brancas recuam e mantêm a pressão sobre c6. O bispo continua na diagonal.
 irina: As brancas recuam e mantêm a pressão sobre C seis. O bispo continua na diagonal.
 
-[irina-k7885a060]
+[irina-k9e7c29cb]
 zeigt: Desenvolvimento com ataque a e4.
 irina: Desenvolvimento com ataque a E quatro.
 

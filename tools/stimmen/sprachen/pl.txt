@@ -9201,7 +9201,7 @@ gustav: Obrona Morphy’ego: czarne od razu stawiają gońcowi pytanie. Wymieni�
 zeigt: Białe się cofają i utrzymują nacisk na c6. Goniec zostaje na przekątnej.
 gustav: Białe się cofają i utrzymują nacisk na C sześć. Goniec zostaje na przekątnej.
 
-[gustav-kaa16b3db]
+[gustav-k1fdf356a]
 zeigt: Rozwój z atakiem na e4.
 gustav: Rozwój z atakiem na E cztery.
 
@@ -10485,7 +10485,7 @@ erna: Obrona Morphy’ego: czarne od razu stawiają gońcowi pytanie. Wymienić 
 zeigt: Białe się cofają i utrzymują nacisk na c6. Goniec zostaje na przekątnej.
 erna: Białe się cofają i utrzymują nacisk na C sześć. Goniec zostaje na przekątnej.
 
-[erna-k61e1c2b1]
+[erna-k8424e54c]
 zeigt: Rozwój z atakiem na e4.
 erna: Rozwój z atakiem na E cztery.
 
@@ -11769,7 +11769,7 @@ theo: Obrona Morphy’ego: czarne od razu stawiają gońcowi pytanie. Wymienić 
 zeigt: Białe się cofają i utrzymują nacisk na c6. Goniec zostaje na przekątnej.
 theo: Białe się cofają i utrzymują nacisk na C sześć. Goniec zostaje na przekątnej.
 
-[theo-k05d2da03]
+[theo-k8be15652]
 zeigt: Rozwój z atakiem na e4.
 theo: Rozwój z atakiem na E cztery.
 
@@ -13053,7 +13053,7 @@ fridolin: Obrona Morphy’ego: czarne od razu stawiają gońcowi pytanie. Wymien
 zeigt: Białe się cofają i utrzymują nacisk na c6. Goniec zostaje na przekątnej.
 fridolin: Białe się cofają i utrzymują nacisk na C sześć. Goniec zostaje na przekątnej.
 
-[fridolin-k5dd60162]
+[fridolin-kaa9e20d1]
 zeigt: Rozwój z atakiem na e4.
 fridolin: Rozwój z atakiem na E cztery.
 
@@ -14337,7 +14337,7 @@ irina: Obrona Morphy’ego: czarne od razu stawiają gońcowi pytanie. Wymienić
 zeigt: Białe się cofają i utrzymują nacisk na c6. Goniec zostaje na przekątnej.
 irina: Białe się cofają i utrzymują nacisk na C sześć. Goniec zostaje na przekątnej.
 
-[irina-ka996dd2a]
+[irina-ke45e3999]
 zeigt: Rozwój z atakiem na e4.
 irina: Rozwój z atakiem na E cztery.
 
