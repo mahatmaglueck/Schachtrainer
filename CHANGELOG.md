@@ -137,6 +137,7 @@
 - Partieanalyse: Der Pfeil oben führt dorthin zurück, wo du herkamst, also in „Meine Partien“ oder in das Profil. „Spielkonto verbinden“ führt zurück ins Profil.
 - Partieanalyse: Dein Trainer spricht jetzt auch unter dem Analysebrett. Er liest den Überblick, die Erklärung zu deinen Fehlern und starken Zügen und die Texte beim Üben vor (auf Deutsch). Blätterst du nur durch, schweigt er. Der Schalter ist derselbe wie für die Stimmen am Brett.
 - Partieanalyse: Fridolin siezt dich jetzt auch hier.
+- Partieanalyse: Die Erklärung folgt jetzt einer klaren Reihenfolge: dein Fehler, was der Gegner damit macht, der bessere Zug und warum er besser ist. Der Trainer spricht auch die Züge, zum Beispiel „Dein Fehler: Springer G7“.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
