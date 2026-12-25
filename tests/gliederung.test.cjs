@@ -44,3 +44,9 @@ test('Die KI antwortet in der Sprache der App',()=>{
  for(const s of [php,py])assert.doesNotMatch(s,/"Antworte auf Deutsch/)
  assert.match(read('src/server_shim.js'),/tools, lang: /)
 })
+// Wer Auswahl, Tipp und Fehlerfeld einzeln löscht, vergisst leicht eins. Dann bleibt ein Feld der alten Stellung markiert.
+test('Das Brett wird mit boardClear geleert, nicht Stück für Stück',()=>{
+ const einzeln=s=>/\b(sel|hintSq|errSq) = null;\s*(sel|hintSq|errSq) = null|(hintSq = errSq|errSq = hintSq|sel = hintSq) = null/.test(s.replace(/function boardClear\(\) \{[^}]*\}/,''))
+ for(const f of fs.readdirSync(path.join(__dirname,'../src/app')))assert.equal(einzeln(read('src/app/'+f)),false,f)
+ assert.ok(einzeln('sel = null;\n  hintSq = null;'));assert.ok(!einzeln('sel = null;\n  draw();'))
+})

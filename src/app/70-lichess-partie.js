@@ -378,7 +378,7 @@ function lgState(s) {
       mine.push(m);
     }
     LG.busy = false;
-    sel = null;
+    boardClear();
   }
   LG.st = s;
   LG.on = ['created', 'started'].includes(s.status);
@@ -555,7 +555,7 @@ async function lgTap(n) {
   LG.g.undo();
   LG.moves.pop();
   LG.busy = false;
-  sel = null;
+  boardClear();
   LG.t[LG.me] = left;
   draw();
 }

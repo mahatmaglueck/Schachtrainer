@@ -25,9 +25,8 @@ function setMode(m, keepSide, practice) {
   thinking = false;
   busy = false;
   ply = 0;
-  sel = null;
+  boardClear();
   errs = 0;
-  hintSq = errSq = null;
   pendingPromo = null;
   msg('');
   $('trace').textContent = '';

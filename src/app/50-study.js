@@ -227,8 +227,7 @@ function studyLoad() {
   s.plan = goal === 'open' ? { tips: [], sol: '' } : studyPlan();
   s.explain = !s.entry && !thinkState(goal).off;
   flip = s.g.turn() === 'b';
-  sel = null;
-  hintSq = null;
+  boardClear();
   draw();
 }
 const studyMove = u => u.slice(0, 2) + ' → ' + u.slice(2, 4);
@@ -601,8 +600,7 @@ function studyShow() {
   if (s.done) return;
   s.help = s.shown = true;
   s.actual = s.move;
-  hintSq = null;
-  sel = null;
+  boardClear();
   if (s.goal === 'hold') {
     const m = s.g.moves({ verbose: true }).find(x => studyOk(x.from + x.to));
     if (m) {
@@ -642,7 +640,7 @@ function studyAnswer(u) {
     draw();
     return;
   }
-  hintSq = null;
+  boardClear();
   s.actual = u;
   if (u !== 'pass') {
     mvUci(s.g, u);
@@ -717,7 +715,7 @@ function studyFollow() {
   s.g0 = s.g;
   s.g = g;
   s.follow = true;
-  sel = null;
+  boardClear();
   draw();
 }
 function studyFinish() {

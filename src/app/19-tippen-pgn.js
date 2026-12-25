@@ -41,8 +41,7 @@ function tap(n, B) {
   }
   if (sel + n == mv.slice(0, 4)) {
     if (olActive()) OTRAIN.solved.add(ply);
-    sel = null;
-    hintSq = null;
+    boardClear();
     ply++;
     msg('Richtig: ' + de(line.san[ply - 1]), 'ok');
     draw();

@@ -742,7 +742,7 @@ function mgPlay(m) {
   if (!mv) return;
   if (mv.color == 'w') S.mine++;
   S.die = null;
-  sel = null;
+  boardClear();
   const r = mgResult(S.id, S.g, mv);
   if (r) {
     mgEnd(r, mv);
@@ -929,7 +929,7 @@ function mgEnd(r, mv) {
   S.res = r;
   S.busy = false;
   S.die = null;
-  sel = null;
+  boardClear();
   if (r == 'w') {
     const fast = d.na || S.mine <= d.fast,
       stars = d.na ? naStars(S, c) : fast ? (c.elo >= 900 ? 3 : 2) : 1,

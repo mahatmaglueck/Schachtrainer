@@ -149,8 +149,7 @@ async function tacNext() {
   TC.reply = null;
   TC.mark = null;
   tacVClear();
-  hintSq = null;
-  sel = null;
+  boardClear();
   draw();
   TC.focus = null;
   if (TC.inject) {
@@ -742,7 +741,7 @@ function tacAttempt(r) {
     mvUci(TC.g, mate ? r.u : want);
     TC.step++;
     TC.arrow = null;
-    hintSq = null;
+    boardClear();
     if (TC.step >= TC.sol.length || mate) {
       tacDone(true);
       return;
@@ -1097,7 +1096,7 @@ function tacA() {
     draw();
     return;
   }
-  hintSq = null;
+  boardClear();
   TC.arrow = null;
   const s0 = TC.g.history().length;
   const rest = TC.sol.slice(TC.step);
@@ -1158,8 +1157,7 @@ function tacView(i) {
     TC.vg = null;
     TC.arrow = null;
   }
-  hintSq = null;
-  sel = null;
+  boardClear();
   draw();
 }
 function tacStop() {

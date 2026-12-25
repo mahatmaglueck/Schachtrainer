@@ -1273,6 +1273,11 @@ function vwBuild(g) {
   VW.fens = f;
   VW.start = c.fen();
 }
+// Neue Stellung oder neue Aufgabe: Auswahl, Tipp und Fehlerfeld gehören zur alten und müssen gemeinsam weg.
+// Wer nur eine Figur abwählt, setzt allein sel zurück. Dann bleibt der Tipp stehen.
+function boardClear() {
+  sel = hintSq = errSq = null;
+}
 function vwSet(k) {
   const g = vwG();
   if (!g) return;
@@ -1280,14 +1285,13 @@ function vwSet(k) {
   k = Math.max(0, Math.min(n, k));
   if (k >= n) {
     VW.k = null;
-    sel = null;
+    boardClear();
     draw();
     return;
   }
   vwBuild(g);
   VW.k = k;
-  sel = null;
-  hintSq = null;
+  boardClear();
   draw();
 }
 function vwCur() {
@@ -1320,7 +1324,7 @@ function navGo(d) {
     } else if (d == 'l') {
       while (PR.redo.length) PR.g.move(PR.redo.pop());
     } else prepNav(d);
-    sel = null;
+    boardClear();
     draw();
     return;
   }
@@ -2517,9 +2521,8 @@ function setMode(m, keepSide, practice) {
   thinking = false;
   busy = false;
   ply = 0;
-  sel = null;
+  boardClear();
   errs = 0;
-  hintSq = errSq = null;
   pendingPromo = null;
   msg('');
   $('trace').textContent = '';
@@ -3726,8 +3729,7 @@ function extEnter(m) {
   thinking = false;
   busy = false;
   game = null;
-  sel = null;
-  hintSq = errSq = null;
+  boardClear();
   ['colrow', 'drillrow', 'playrow', 'promo', 'nav'].forEach(x => $(x).classList.add('hide'));
   $('confirm').classList.add('hide');
   msg('');
@@ -3980,8 +3982,7 @@ function prepExplore() {
   PR.q = null;
   PR.g = new Chess();
   PR.redo = [];
-  hintSq = null;
-  sel = null;
+  boardClear();
   flip = side == 'b';
   extRow('Trainer fragen', 'Spielen ab hier');
   $('nav').classList.remove('hide');
@@ -4180,7 +4181,7 @@ function prepCard() {
 function prepPush(u) {
   if (mvUci(PR.g, u)) {
     PR.redo = [];
-    sel = null;
+    boardClear();
     draw();
   }
 }
@@ -4209,7 +4210,7 @@ function prepNav(d) {
     const m = PR.redo.pop();
     if (m) PR.g.move(m);
   }
-  sel = null;
+  boardClear();
   draw();
   return true;
 }
@@ -4256,7 +4257,7 @@ function startQuiz(col) {
   PR.redo = [];
   PR.q = { col, state: 'wait', hinted: false, msg: '', ok: 0, n: 0, title: `Was spielt ${PR.c.n} hier?` };
   flip = col == 'b';
-  hintSq = null;
+  boardClear();
   $('nav').classList.add('hide');
   draw();
   setTimeout(quizStep, 300);
@@ -4291,7 +4292,7 @@ function quizStep() {
   q.hinted = false;
   q.counted = false;
   q.msg = `${g.turn() == 'w' ? 'Weiß' : 'Schwarz'} (${esc(PR.c.n)}) ist am Zug. Tippe den häufigsten Zug.`;
-  hintSq = null;
+  boardClear();
   draw();
 }
 function quizEnd(t) {
@@ -4321,7 +4322,7 @@ function quizTap(n) {
     q.ok += q.hinted ? 0 : 1;
     q.state = 'ok';
     q.k = 'ok';
-    hintSq = null;
+    boardClear();
     q.msg = `<b>${esc(san)}</b> spielt ${esc(PR.c.n)} in ${Math.round(f.p * 100)} %${f !== top ? ` – noch häufiger: ${esc(de(uciSan(PR.g, top.u)))} (${Math.round(top.p * 100)} %)` : ''}.`;
     mvUci(PR.g, r.u);
     draw();
@@ -4369,7 +4370,7 @@ function quizA() {
   draw();
 }
 function quizAdvance(u) {
-  hintSq = null;
+  boardClear();
   PR.q.arrow = null;
   mvUci(PR.g, u);
   draw();
@@ -4395,7 +4396,7 @@ function startRep(my) {
         : `${PR.c.n} eröffnet wie in den Partien – du antwortest.`,
   };
   flip = my == 'b';
-  hintSq = null;
+  boardClear();
   $('nav').classList.add('hide');
   draw();
   setTimeout(repStep, 300);
@@ -4430,7 +4431,7 @@ function repStep() {
   q.hinted = false;
   q.counted = false;
   q.msg = (q.lastHis ? `${esc(PR.c.n)} spielt <b>${esc(de(q.lastHis))}</b>. ` : '') + 'Dein Zug.';
-  hintSq = null;
+  boardClear();
   draw();
 }
 function repEnd(t) {
@@ -4480,7 +4481,7 @@ async function repTap(n) {
     q.ok += q.hinted ? 0 : 1;
     q.state = 'ok';
     q.k = 'ok';
-    hintSq = null;
+    boardClear();
     q.arrow = null;
     q.msg = t;
     mvUci(PR.g, r.u);
@@ -4576,8 +4577,7 @@ function pdLoad() {
   d.state = 'try';
   d.hinted = false;
   d.msg = '';
-  hintSq = null;
-  sel = null;
+  boardClear();
   if (x) {
     PR.g = new Chess(x.fen);
     flip = PR.g.turn() == 'b';
@@ -5176,8 +5176,7 @@ async function tacNext() {
   TC.reply = null;
   TC.mark = null;
   tacVClear();
-  hintSq = null;
-  sel = null;
+  boardClear();
   draw();
   TC.focus = null;
   if (TC.inject) {
@@ -5769,7 +5768,7 @@ function tacAttempt(r) {
     mvUci(TC.g, mate ? r.u : want);
     TC.step++;
     TC.arrow = null;
-    hintSq = null;
+    boardClear();
     if (TC.step >= TC.sol.length || mate) {
       tacDone(true);
       return;
@@ -6124,7 +6123,7 @@ function tacA() {
     draw();
     return;
   }
-  hintSq = null;
+  boardClear();
   TC.arrow = null;
   const s0 = TC.g.history().length;
   const rest = TC.sol.slice(TC.step);
@@ -6185,8 +6184,7 @@ function tacView(i) {
     TC.vg = null;
     TC.arrow = null;
   }
-  hintSq = null;
-  sel = null;
+  boardClear();
   draw();
 }
 function tacStop() {
@@ -8281,8 +8279,7 @@ function endStart(v = egRes()[ENDG[EG.i].id]?.v || 0) {
   EG.arrow = null;
   EG.plies = 0;
   flip = EG.my == 'b';
-  hintSq = null;
-  sel = null;
+  boardClear();
   draw();
 }
 function endArrows() {
@@ -8425,7 +8422,7 @@ async function endTap(n) {
   const m = mvUci(EG.g, r.u);
   EG.plies++;
   EG.arrow = null;
-  hintSq = null;
+  boardClear();
   EG.tip = 0;
   EG.msg = '';
   if (endCheck()) return;
@@ -8465,7 +8462,7 @@ function endBack() {
   EG.tip = 0;
   EG.msg = '';
   EG.hinted = true;
-  sel = null;
+  boardClear();
   draw();
 }
 async function endA() {
@@ -10845,7 +10842,7 @@ function doHuman(m) {
   cofCancel();
   const fb = game.fen(),
     r = game.move(m);
-  sel = null;
+  boardClear();
   if (!r) {
     draw();
     return;
@@ -10882,6 +10879,7 @@ $('undo').onclick = () => {
   reqId++;
   game.undo();
   if (game.turn() != side) game.undo();
+  boardClear();
   if (game.__notes) game.__notes = botValidNotes(game.__notes, game.history().length);
   game.__botDrafts = {};
   spSave();
@@ -10891,7 +10889,6 @@ $('undo').onclick = () => {
     return;
   }
   book = bookMatches();
-  sel = null;
   msg('Zug zurückgenommen.');
   trace('');
   draw();
@@ -11741,7 +11738,7 @@ async function coReview(fb, r) {
           CO.arrows = [];
           reqId++;
           game.undo();
-          sel = null;
+          boardClear();
           coSay('Gut, versuch es nochmal.', '');
           coPrefetch();
           draw();
@@ -13568,8 +13565,7 @@ function tap(n, B) {
   }
   if (sel + n == mv.slice(0, 4)) {
     if (olActive()) OTRAIN.solved.add(ply);
-    sel = null;
-    hintSq = null;
+    boardClear();
     ply++;
     msg('Richtig: ' + de(line.san[ply - 1]), 'ok');
     draw();
@@ -30387,7 +30383,7 @@ function mgPlay(m) {
   if (!mv) return;
   if (mv.color == 'w') S.mine++;
   S.die = null;
-  sel = null;
+  boardClear();
   const r = mgResult(S.id, S.g, mv);
   if (r) {
     mgEnd(r, mv);
@@ -30574,7 +30570,7 @@ function mgEnd(r, mv) {
   S.res = r;
   S.busy = false;
   S.die = null;
-  sel = null;
+  boardClear();
   if (r == 'w') {
     const fast = d.na || S.mine <= d.fast,
       stars = d.na ? naStars(S, c) : fast ? (c.elo >= 900 ? 3 : 2) : 1,
@@ -31440,8 +31436,7 @@ function gtPlanOpen() {
   PR.q = null;
   PR.g = new Chess();
   PR.redo = [];
-  hintSq = null;
-  sel = null;
+  boardClear();
   gtMark('prep');
   draw();
   renderTrainList();
@@ -35877,8 +35872,7 @@ function studyLoad() {
   s.plan = goal === 'open' ? { tips: [], sol: '' } : studyPlan();
   s.explain = !s.entry && !thinkState(goal).off;
   flip = s.g.turn() === 'b';
-  sel = null;
-  hintSq = null;
+  boardClear();
   draw();
 }
 const studyMove = u => u.slice(0, 2) + ' → ' + u.slice(2, 4);
@@ -36251,8 +36245,7 @@ function studyShow() {
   if (s.done) return;
   s.help = s.shown = true;
   s.actual = s.move;
-  hintSq = null;
-  sel = null;
+  boardClear();
   if (s.goal === 'hold') {
     const m = s.g.moves({ verbose: true }).find(x => studyOk(x.from + x.to));
     if (m) {
@@ -36292,7 +36285,7 @@ function studyAnswer(u) {
     draw();
     return;
   }
-  hintSq = null;
+  boardClear();
   s.actual = u;
   if (u !== 'pass') {
     mvUci(s.g, u);
@@ -36367,7 +36360,7 @@ function studyFollow() {
   s.g0 = s.g;
   s.g = g;
   s.follow = true;
-  sel = null;
+  boardClear();
   draw();
 }
 function studyFinish() {
@@ -40016,7 +40009,7 @@ function lessonTry(u, m, g, c) {
     mvUci(TC.g, u);
     if (c.capture === 'trade') mvUci(TC.g, c.reply);
     TC.step = TC.sol.length;
-    hintSq = null;
+    boardClear();
     tacDone(true);
     return;
   }
@@ -40207,7 +40200,7 @@ function timedFinish(t, result) {
   if (t !== timedEnd || t.result) return;
   clearInterval(t.timer);
   t.result = result;
-  sel = null;
+  boardClear();
   timedSave();
   draw();
 }
@@ -41334,8 +41327,7 @@ function gmGo(i) {
     r.g.undo();
     r.i--;
   }
-  sel = null;
-  hintSq = errSq = null;
+  boardClear();
   draw();
 }
 // Bis vor die nächste Schlüsselstelle ziehen, danach selbst antworten lassen.
@@ -44707,7 +44699,7 @@ function aiVarGo(d) {
     r.g.undo();
     r.vr.n--;
   }
-  sel = null;
+  boardClear();
   draw();
 }
 const aiVarLabel = r => {
@@ -46007,7 +45999,7 @@ function lgState(s) {
       mine.push(m);
     }
     LG.busy = false;
-    sel = null;
+    boardClear();
   }
   LG.st = s;
   LG.on = ['created', 'started'].includes(s.status);
@@ -46184,7 +46176,7 @@ async function lgTap(n) {
   LG.g.undo();
   LG.moves.pop();
   LG.busy = false;
-  sel = null;
+  boardClear();
   LG.t[LG.me] = left;
   draw();
 }
@@ -46441,8 +46433,7 @@ function setView0(v) {
     thinking = false;
     busy = false;
     game = null;
-    sel = null;
-    hintSq = errSq = null;
+    boardClear();
     prevKey = null;
     ['colrow', 'drillrow', 'playrow', 'promo', 'confirm'].forEach(id => $(id).classList.add('hide'));
     $('nav').classList.remove('hide');
