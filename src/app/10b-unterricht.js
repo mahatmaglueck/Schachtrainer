@@ -1,102 +1,129 @@
 /* Stellung lesen, ohne die Lösungsvariante zu kennen. Auch bei einer Umwandlung
    zählt jedes Feld nur einmal. Nur Übungsbretter und die abgeschlossene Analyse. */
-function mentorScan(fen,id){
- const g=new Chess(fen),moves=g.moves({verbose:true})
- if(!moves.length)return {end:T(g.in_checkmate()?'mt.reason.mate':'mt.reason.stalemate')}
- const fields={
-  erna:m=>m.captured&&(m.flags.includes('e')?m.to[0]+m.from[1]:m.to),
-  gustav:m=>/^[de][45]$/.test(m.to)&&m.to,
-  theo:m=>/[+#]/.test(m.san)&&m.to,
-  fridolin:m=>m.from,
-  irina:m=>m.piece==='k'&&Math.abs(m.from.charCodeAt(0)-m.to.charCodeAt(0))<=1&&m.to
- }
- const squares=[...new Set(moves.map(fields[id]||fields.erna).filter(Boolean))].sort()
- return {side:T(g.turn()==='w'?'pick.white':'pick.black'),question:T('scan.'+id),squares}
+function mentorScan(fen, id) {
+  const g = new Chess(fen),
+    moves = g.moves({ verbose: true });
+  if (!moves.length) return { end: T(g.in_checkmate() ? 'mt.reason.mate' : 'mt.reason.stalemate') };
+  const fields = {
+    erna: m => m.captured && (m.flags.includes('e') ? m.to[0] + m.from[1] : m.to),
+    gustav: m => /^[de][45]$/.test(m.to) && m.to,
+    theo: m => /[+#]/.test(m.san) && m.to,
+    fridolin: m => m.from,
+    irina: m => m.piece === 'k' && Math.abs(m.from.charCodeAt(0) - m.to.charCodeAt(0)) <= 1 && m.to,
+  };
+  const squares = [...new Set(moves.map(fields[id] || fields.erna).filter(Boolean))].sort();
+  return { side: T(g.turn() === 'w' ? 'pick.white' : 'pick.black'), question: T('scan.' + id), squares };
 }
 // „Turm auf a8“ statt nur „a8“
-const pieceAt=(g,s)=>T('at.'+g.get(s).type,{s})
+const pieceAt = (g, s) => T('at.' + g.get(s).type, { s });
 // Nach dem Versuch den eigenen Zug prüfen. Keine Alternative verraten, keine Wertung ändern.
-function mentorLook(fen,u,id){
- if(!fen||!u)return null
- const g=new Chess(fen),m=mvUci(g,u)
- if(!m)return null
- const moves=g.moves({verbose:true}),mate=!moves.length&&g.in_check()
- const question=T((mate&&id!=='fridolin'?'finish.':'look.')+id,{m:de(m.san),f:m.from,t:m.to})
- if(!moves.length&&!mate)return {question:de(m.san),answer:T('mt.reason.stalemate')}
- if(mate&&(id==='erna'||id==='gustav')){
-  const king=studyFind(g,p=>p.color===g.turn()&&p.type==='k')[0]
-  const attackers=studyFind(g,(p,s)=>p.color!==g.turn()&&studyHits(g,s,king))
-  const paths=attackers.map(s=>[s,...studyBetween(s,king),king].join(' → '))
-  return {question,answer:id==='erna'?attackers.map(s=>pieceAt(g,s)).join(' · '):paths.join(' · ')}
- }
- if(id==='fridolin'&&mate)return {question:T('look.finish',{m:de(m.san)}),answer:mateExplanation(g.fen())}
- let list
- if(id==='fridolin'||mate){
-  list=new Chess(fen).moves({verbose:true}).filter(x=>x.san!==m.san&&(
-   id==='fridolin'?x.from===m.from:id==='theo'?/[+#]/.test(x.san):x.san.endsWith('#')))
-  if(id==='fridolin'&&!list.length)return {question:T('scan.fridolin'),answer:mentorScan(fen,id).squares.join(' · ')}
- }else if(id==='irina')return {question,answer:String(moves.length)}
- else if(id==='theo')list=moves.filter(x=>/[+#]/.test(x.san))
- else if(id==='gustav')list=moves.filter(x=>x.to===m.from)
- else list=moves.filter(x=>x.to===m.to&&x.captured)
- return {question,answer:list.map(x=>de(x.san)).join(' · ')||T('look.none')}
+function mentorLook(fen, u, id) {
+  if (!fen || !u) return null;
+  const g = new Chess(fen),
+    m = mvUci(g, u);
+  if (!m) return null;
+  const moves = g.moves({ verbose: true }),
+    mate = !moves.length && g.in_check();
+  const question = T((mate && id !== 'fridolin' ? 'finish.' : 'look.') + id, { m: de(m.san), f: m.from, t: m.to });
+  if (!moves.length && !mate) return { question: de(m.san), answer: T('mt.reason.stalemate') };
+  if (mate && (id === 'erna' || id === 'gustav')) {
+    const king = studyFind(g, p => p.color === g.turn() && p.type === 'k')[0];
+    const attackers = studyFind(g, (p, s) => p.color !== g.turn() && studyHits(g, s, king));
+    const paths = attackers.map(s => [s, ...studyBetween(s, king), king].join(' → '));
+    return { question, answer: id === 'erna' ? attackers.map(s => pieceAt(g, s)).join(' · ') : paths.join(' · ') };
+  }
+  if (id === 'fridolin' && mate)
+    return { question: T('look.finish', { m: de(m.san) }), answer: mateExplanation(g.fen()) };
+  let list;
+  if (id === 'fridolin' || mate) {
+    list = new Chess(fen)
+      .moves({ verbose: true })
+      .filter(
+        x =>
+          x.san !== m.san &&
+          (id === 'fridolin' ? x.from === m.from : id === 'theo' ? /[+#]/.test(x.san) : x.san.endsWith('#')),
+      );
+    if (id === 'fridolin' && !list.length)
+      return { question: T('scan.fridolin'), answer: mentorScan(fen, id).squares.join(' · ') };
+  } else if (id === 'irina') return { question, answer: String(moves.length) };
+  else if (id === 'theo') list = moves.filter(x => /[+#]/.test(x.san));
+  else if (id === 'gustav') list = moves.filter(x => x.to === m.from);
+  else list = moves.filter(x => x.to === m.to && x.captured);
+  return { question, answer: list.map(x => de(x.san)).join(' · ') || T('look.none') };
 }
-function mateMissed(fen,u){
- const g=new Chess(fen)
- return g.moves().some(x=>x.endsWith('#'))&&!!mvUci(g,u)&&!g.in_checkmate()
+function mateMissed(fen, u) {
+  const g = new Chess(fen);
+  return g.moves().some(x => x.endsWith('#')) && !!mvUci(g, u) && !g.in_checkmate();
 }
-function mentorRetry(fen,u,id){
- // Ein direktes Matt hat Vorrang vor der üblichen Methode. Bei einem
- // Fehlversuch die verpasste Gelegenheit erklären, ohne das Zielfeld zu nennen.
- if(mateMissed(fen,u)){
-  const move=de(uciSan(new Chess(fen),u))
-  const prompt={erna:thinkQ(6,id),gustav:T('help.gustav',{m:move}),theo:T('lesson.theo'),
-   fridolin:T('help.fridolin',{a:move}),irina:T('look.irina',{m:move})}
-  return (id==='fridolin'?T('look.miss',{m:move}):T('audit.missed',{move}))+' '+prompt[id]
- }
- // Eine konkrete Antwort des Gegners erklärt mehr als jede allgemeine Frage.
- const hit=replyExplain(fen,u)
- if(id==='fridolin'){
-  const pos=new Chess(fen),move=mvUci(pos,u)
-  if(!move)return T('learn.wrong')
-  const replies=pos.moves({verbose:true})
-  const finish=replies.find(x=>x.san.endsWith('#'))
-  if(finish)return T('look.mated',{m:de(finish.san)})
-  const danger=errExplain(new Chess(fen),u)
-  if(hit&&hit.line[1]!==danger?.line[1])return hit.text
-  if(danger)return T('look.take',{a:danger.line[1].slice(0,2),b:move.to})
-  return replies.some(x=>x.san.includes('+'))?thinkQ(5,id):T('lesson.fridolin')
- }
- if(hit)return hit.text
- const look=mentorLook(fen,u,id)
- return look?look.question:T('learn.wrong')
+function mentorRetry(fen, u, id) {
+  // Ein direktes Matt hat Vorrang vor der üblichen Methode. Bei einem
+  // Fehlversuch die verpasste Gelegenheit erklären, ohne das Zielfeld zu nennen.
+  if (mateMissed(fen, u)) {
+    const move = de(uciSan(new Chess(fen), u));
+    const prompt = {
+      erna: thinkQ(6, id),
+      gustav: T('help.gustav', { m: move }),
+      theo: T('lesson.theo'),
+      fridolin: T('help.fridolin', { a: move }),
+      irina: T('look.irina', { m: move }),
+    };
+    return (id === 'fridolin' ? T('look.miss', { m: move }) : T('audit.missed', { move })) + ' ' + prompt[id];
+  }
+  // Eine konkrete Antwort des Gegners erklärt mehr als jede allgemeine Frage.
+  const hit = replyExplain(fen, u);
+  if (id === 'fridolin') {
+    const pos = new Chess(fen),
+      move = mvUci(pos, u);
+    if (!move) return T('learn.wrong');
+    const replies = pos.moves({ verbose: true });
+    const finish = replies.find(x => x.san.endsWith('#'));
+    if (finish) return T('look.mated', { m: de(finish.san) });
+    const danger = errExplain(new Chess(fen), u);
+    if (hit && hit.line[1] !== danger?.line[1]) return hit.text;
+    if (danger) return T('look.take', { a: danger.line[1].slice(0, 2), b: move.to });
+    return replies.some(x => x.san.includes('+')) ? thinkQ(5, id) : T('lesson.fridolin');
+  }
+  if (hit) return hit.text;
+  const look = mentorLook(fen, u, id);
+  return look ? look.question : T('learn.wrong');
 }
-function mentorRecap(el,fen,u){
- const look=mentorLook(fen,u,coach().id)
- if(!look)return
- const d=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p')
- d.className='openingMore mentorRecap'
- q.textContent=look.question
- a.textContent=look.answer
- d.append(q,a);el.append(d)
+function mentorRecap(el, fen, u) {
+  const look = mentorLook(fen, u, coach().id);
+  if (!look) return;
+  const d = document.createElement('details'),
+    q = document.createElement('summary'),
+    a = document.createElement('p');
+  d.className = 'openingMore mentorRecap';
+  q.textContent = look.question;
+  a.textContent = look.answer;
+  d.append(q, a);
+  el.append(d);
 }
-function mentorPractice(el,fen,onHelp,turn=null){
- const id=coach().id,key=id+'|'+fen+'|'+LANG+'|'+!!onHelp
- if(el.dataset.scan===key&&el.scanTurn===turn)return
- el.scanTurn=turn
- el.dataset.scan=key
- const r=mentorScan(fen,id)
- el.replaceChildren()
- if(r.end){el.textContent=r.end;return}
- const q=document.createElement('p'),b=document.createElement('button'),answer=document.createElement('p')
- q.textContent=r.side+' · '+r.question
- b.type='button';b.className='btn';b.textContent=T(onHelp?'scan.hint':'scan.check')
- answer.setAttribute('aria-live','polite')
- b.onclick=()=>{
-  if(b.disabled)return
-  if(onHelp)onHelp()
-  b.disabled=true
-  answer.textContent=r.squares.length?r.squares.join(' · '):T('scan.none')
- }
- el.append(q,b,answer)
+function mentorPractice(el, fen, onHelp, turn = null) {
+  const id = coach().id,
+    key = id + '|' + fen + '|' + LANG + '|' + !!onHelp;
+  if (el.dataset.scan === key && el.scanTurn === turn) return;
+  el.scanTurn = turn;
+  el.dataset.scan = key;
+  const r = mentorScan(fen, id);
+  el.replaceChildren();
+  if (r.end) {
+    el.textContent = r.end;
+    return;
+  }
+  const q = document.createElement('p'),
+    b = document.createElement('button'),
+    answer = document.createElement('p');
+  q.textContent = r.side + ' · ' + r.question;
+  b.type = 'button';
+  b.className = 'btn';
+  b.textContent = T(onHelp ? 'scan.hint' : 'scan.check');
+  answer.setAttribute('aria-live', 'polite');
+  b.onclick = () => {
+    if (b.disabled) return;
+    if (onHelp) onHelp();
+    b.disabled = true;
+    answer.textContent = r.squares.length ? r.squares.join(' · ') : T('scan.none');
+  };
+  el.append(q, b, answer);
 }

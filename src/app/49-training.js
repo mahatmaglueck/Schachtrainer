@@ -1,442 +1,789 @@
 // Lokale Kalendertage als fortlaufende Nummern, auch beim Wechsel der Sommerzeit.
-function trainingDay(t){
- const d=new Date(t)
- return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000
+function trainingDay(t) {
+  const d = new Date(t);
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
 }
-function trainingCounts(today,...sources){
- const counts={}
- for(const source of sources)for(const [key,n] of Object.entries(source||{})){
-  const day=Number(key)
-  if(Number.isInteger(day)&&day>today-365&&day<=today&&Number.isInteger(n)&&n>0)
-   counts[day]=Math.max(counts[day]||0,Math.min(n,4))
- }
- return counts
+function trainingCounts(today, ...sources) {
+  const counts = {};
+  for (const source of sources)
+    for (const [key, n] of Object.entries(source || {})) {
+      const day = Number(key);
+      if (Number.isInteger(day) && day > today - 365 && day <= today && Number.isInteger(n) && n > 0)
+        counts[day] = Math.max(counts[day] || 0, Math.min(n, 4));
+    }
+  return counts;
 }
-function trainingHistory(today){
- const retained={}
- for(const e of [...tdEvents().items,...(HJ.s.eloH||[])]){
-  if(!e||!Number.isFinite(e.t)||e.t<(HJ.s.rst||0))continue
-  if(e.kind && !(e.kind==='tac'||e.kind==='end'||(e.kind==='opening'&&e.passed)))continue
-  const day=trainingDay(e.t)
-  retained[day]=(retained[day]||0)+1
- }
- return trainingCounts(today,retained,HJ.s.trainDays)
+function trainingHistory(today) {
+  const retained = {};
+  for (const e of [...tdEvents().items, ...(HJ.s.eloH || [])]) {
+    if (!e || !Number.isFinite(e.t) || e.t < (HJ.s.rst || 0)) continue;
+    if (e.kind && !(e.kind === 'tac' || e.kind === 'end' || (e.kind === 'opening' && e.passed))) continue;
+    const day = trainingDay(e.t);
+    retained[day] = (retained[day] || 0) + 1;
+  }
+  return trainingCounts(today, retained, HJ.s.trainDays);
 }
 // Vor dem Eintragen ins begrenzte Ereignisprotokoll sichern, damit nichts doppelt zählt.
-function trainingRecord(){
- if(!HJ.s)return
- const today=trainingDay(Date.now()),days=trainingHistory(today)
- days[today]=Math.min(4,(days[today]||0)+1)
- HJ.s.trainDays=days
- hjSave()
+function trainingRecord() {
+  if (!HJ.s) return;
+  const today = trainingDay(Date.now()),
+    days = trainingHistory(today);
+  days[today] = Math.min(4, (days[today] || 0) + 1);
+  HJ.s.trainDays = days;
+  hjSave();
 }
-function trainingStreak(days,today){
- let n=0,last=days[today]?today:today-1
- while(days[last-n])n++
- return n
+function trainingStreak(days, today) {
+  let n = 0,
+    last = days[today] ? today : today - 1;
+  while (days[last - n]) n++;
+  return n;
 }
-function trainingWeek(today,history){
- const weekday=new Intl.DateTimeFormat(LANG,{weekday:'short',timeZone:'UTC'})
- return Array.from({length:7},(_,i)=>{
-  const day=today-6+i
-  return `<span><small>${esc(weekday.format(new Date(day*86400000)))}</small><i>${history[day]?icon('check'):'–'}</i></span>`
- }).join('')
+function trainingWeek(today, history) {
+  const weekday = new Intl.DateTimeFormat(LANG, { weekday: 'short', timeZone: 'UTC' });
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = today - 6 + i;
+    return `<span><small>${esc(weekday.format(new Date(day * 86400000)))}</small><i>${history[day] ? icon('check') : '–'}</i></span>`;
+  }).join('');
 }
-function trainingHero(){
- const today=trainingDay(Date.now()),days=trainingHistory(today),n=trainingStreak(days,today)
- const date=i=>new Date(i*86400000)
- const format=opts=>new Intl.DateTimeFormat(LANG,{timeZone:'UTC',...opts})
- const month=format({month:'short'}),weekday=format({weekday:'short'}),full=format({dateStyle:'long'})
- const start=today-364,monday=start-(date(start).getUTCDay()+6)%7
- let weeks='',record=0,run=0
- for(let j=start;j<=today;j++){run=days[j]?run+1:0;record=Math.max(record,run)}
- for(let i=monday;i<=today;i+=7){
-  const first=i<=today-14&&date(i+6).getUTCDate()<=7&&date(i+6).getUTCMonth()===date(Math.min(i+6,today)).getUTCMonth()
-  let cells=''
-  for(let j=i;j<i+7;j++){
-   const k=days[j]||0
-   cells+=j<start||j>today?'<i></i>':`<i data-day="${j}" data-heat="${k}" ${j===today?'aria-current="date"':''} title="${esc(full.format(date(j))+' · '+k+(k===4?'+':''))}"></i>`
+function trainingHero() {
+  const today = trainingDay(Date.now()),
+    days = trainingHistory(today),
+    n = trainingStreak(days, today);
+  const date = i => new Date(i * 86400000);
+  const format = opts => new Intl.DateTimeFormat(LANG, { timeZone: 'UTC', ...opts });
+  const month = format({ month: 'short' }),
+    weekday = format({ weekday: 'short' }),
+    full = format({ dateStyle: 'long' });
+  const start = today - 364,
+    monday = start - ((date(start).getUTCDay() + 6) % 7);
+  let weeks = '',
+    record = 0,
+    run = 0;
+  for (let j = start; j <= today; j++) {
+    run = days[j] ? run + 1 : 0;
+    record = Math.max(record, run);
   }
-  weeks+=`<div><small>${first?esc(month.format(date(i+6))):''}</small>${cells}</div>`
- }
- const summary=T('train.active',{n:Object.keys(days).length})
- return `<section class="trainingHero">
- <div class="trainingFire">${icon('flame')}<strong>${n===365?'365+':n}</strong>
- <b>${esc(n===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']))}</b>
+  for (let i = monday; i <= today; i += 7) {
+    const first =
+      i <= today - 14 &&
+      date(i + 6).getUTCDate() <= 7 &&
+      date(i + 6).getUTCMonth() === date(Math.min(i + 6, today)).getUTCMonth();
+    let cells = '';
+    for (let j = i; j < i + 7; j++) {
+      const k = days[j] || 0;
+      cells +=
+        j < start || j > today
+          ? '<i></i>'
+          : `<i data-day="${j}" data-heat="${k}" ${j === today ? 'aria-current="date"' : ''} title="${esc(full.format(date(j)) + ' · ' + k + (k === 4 ? '+' : ''))}"></i>`;
+    }
+    weeks += `<div><small>${first ? esc(month.format(date(i + 6))) : ''}</small>${cells}</div>`;
+  }
+  const summary = T('train.active', { n: Object.keys(days).length });
+  return `<section class="trainingHero">
+ <div class="trainingFire">${icon('flame')}<strong>${n === 365 ? '365+' : n}</strong>
+ <b>${esc(n === 1 ? stT(['Tag in Folge', 'day in a row']) : stT(['Tage in Folge', 'days in a row']))}</b>
  <span>${esc(T('train.record'))} · ${record}</span></div>
  <div class="trainingYear"><b>${esc(summary)}</b>
- <div class="trainingChart"><div aria-hidden="true"><small></small>${Array.from({length:7},(_,i)=>`<small>${i%2?'':esc(weekday.format(date(monday+i)))}</small>`).join('')}</div>
+ <div class="trainingChart"><div aria-hidden="true"><small></small>${Array.from({ length: 7 }, (_, i) => `<small>${i % 2 ? '' : esc(weekday.format(date(monday + i)))}</small>`).join('')}</div>
  <div class="trainingScroll" tabindex="0" role="region" aria-label="${esc(summary)}">${weeks}</div></div>
- <div class="trDates"><span class="trDayNav"><button type="button" class="btn" data-dd="-1" aria-label="${esc(stT(['Vorheriger Tag','Previous day']))}">${icon('chevron','trPrev')}</button><button type="button" class="trSelected"></button><button type="button" class="btn" data-dd="1" aria-label="${esc(stT(['Nächster Tag','Next day']))}">${icon('chevron','trNext')}</button></span><div class="trainingKey"><span>0</span>${[0,1,2,3,4].map(k=>`<i data-heat="${k}"></i>`).join('')}<span>4+</span></div></div></div></section>`
+ <div class="trDates"><span class="trDayNav"><button type="button" class="btn" data-dd="-1" aria-label="${esc(stT(['Vorheriger Tag', 'Previous day']))}">${icon('chevron', 'trPrev')}</button><button type="button" class="trSelected"></button><button type="button" class="btn" data-dd="1" aria-label="${esc(stT(['Nächster Tag', 'Next day']))}">${icon('chevron', 'trNext')}</button></span><div class="trainingKey"><span>0</span>${[0, 1, 2, 3, 4].map(k => `<i data-heat="${k}"></i>`).join('')}<span>4+</span></div></div></div></section>`;
 }
 
 // Die Matrix dient auch als Datumsauswahl. Ein einziger Tabstopp für 365 Tage.
-function trainingCalendar(el){
- const grid=el.querySelector('.trainingScroll'),details=el.querySelector('.trSelected')
- const cells=[...grid.querySelectorAll('[data-day]')]
- let index=cells.length-1
- function select(i,scroll){
-  cells[index].classList.remove('trChosen')
-  index=Math.max(0,Math.min(cells.length-1,i))
-  const cell=cells[index]
-  cell.classList.add('trChosen')
-  details.textContent=cell.title.split(' · ')[0]+' · '+(+cell.dataset.heat?T('train.units')+' '+cell.dataset.heat+(+cell.dataset.heat===4?'+':''):T('train.rest'))
-  grid.setAttribute('aria-label',cell.title)
-  if(scroll)cell.scrollIntoView({block:'nearest',inline:'nearest'})
- }
- function open(){
-  const cell=cells[index],day=+cell.dataset.day
-  const activities=new Map()
-  function add(t,key){
-   if(t>=(HJ.s.rst||0)&&trainingDay(t)===day)activities.set(key,(activities.get(key)||0)+1)
+function trainingCalendar(el) {
+  const grid = el.querySelector('.trainingScroll'),
+    details = el.querySelector('.trSelected');
+  const cells = [...grid.querySelectorAll('[data-day]')];
+  let index = cells.length - 1;
+  function select(i, scroll) {
+    cells[index].classList.remove('trChosen');
+    index = Math.max(0, Math.min(cells.length - 1, i));
+    const cell = cells[index];
+    cell.classList.add('trChosen');
+    details.textContent =
+      cell.title.split(' · ')[0] +
+      ' · ' +
+      (+cell.dataset.heat
+        ? T('train.units') + ' ' + cell.dataset.heat + (+cell.dataset.heat === 4 ? '+' : '')
+        : T('train.rest'));
+    grid.setAttribute('aria-label', cell.title);
+    if (scroll) cell.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
-  for(const entry of tdEvents().items){
-   if(entry.kind==='opening'&&entry.passed)add(entry.t,'sub.openings')
-   if(entry.kind==='tac')add(entry.t,entry.own?'own.title':'sub.tactics')
-   if(entry.kind==='end')add(entry.t,'sub.endgames')
+  function open() {
+    const cell = cells[index],
+      day = +cell.dataset.day;
+    const activities = new Map();
+    function add(t, key) {
+      if (t >= (HJ.s.rst || 0) && trainingDay(t) === day) activities.set(key, (activities.get(key) || 0) + 1);
+    }
+    for (const entry of tdEvents().items) {
+      if (entry.kind === 'opening' && entry.passed) add(entry.t, 'sub.openings');
+      if (entry.kind === 'tac') add(entry.t, entry.own ? 'own.title' : 'sub.tactics');
+      if (entry.kind === 'end') add(entry.t, 'sub.endgames');
+    }
+    for (const game of HJ.s.eloH || []) add(game.t, 'tab.play');
+    const rows = [...activities].map(([key, count]) => `<li>${esc(T(key))} · ${count}</li>`).join('');
+    const status = +cell.dataset.heat
+      ? T('train.units') + ' · ' + cell.dataset.heat + (+cell.dataset.heat === 4 ? '+' : '')
+      : T('train.rest');
+    // Der Tag steht direkt unter dem Kalender. Ein zweiter Druck räumt ihn weg.
+    let box = el.querySelector('.trDay');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'trDay';
+      box.setAttribute('role', 'status');
+      el.querySelector('.trainingYear').append(box);
+    }
+    const same = box.dataset.day === String(day) && box.childElementCount;
+    box.dataset.day = day;
+    box.innerHTML = same
+      ? ''
+      : `<b>${esc(cell.title.split(' · ')[0])}</b><p>${esc(status)}</p>${rows ? '<ul>' + rows + '</ul>' : ''}`;
   }
-  for(const game of HJ.s.eloH||[])add(game.t,'tab.play')
-  const rows=[...activities].map(([key,count])=>`<li>${esc(T(key))} · ${count}</li>`).join('')
-  const status=+cell.dataset.heat?T('train.units')+' · '+cell.dataset.heat+(+cell.dataset.heat===4?'+':''):T('train.rest')
-  // Der Tag steht direkt unter dem Kalender. Ein zweiter Druck räumt ihn weg.
-  let box=el.querySelector('.trDay')
-  if(!box){box=document.createElement('div');box.className='trDay';box.setAttribute('role','status');el.querySelector('.trainingYear').append(box)}
-  const same=box.dataset.day===String(day)&&box.childElementCount
-  box.dataset.day=day
-  box.innerHTML=same?'':`<b>${esc(cell.title.split(' · ')[0])}</b><p>${esc(status)}</p>${rows?'<ul>'+rows+'</ul>':''}`
- }
- grid.onclick=e=>{
-  const cell=e.target.closest('[data-day]')
-  if(cell){select(cells.indexOf(cell));details.focus({preventScroll:true})}
- }
- grid.onkeydown=e=>{
-  const step={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1,Home:-365,End:365}[e.key]
-  if(step){e.preventDefault();select(index+step,true)}
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}
- }
- details.onclick=open
- el.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>select(index+ +b.dataset.dd,true))
- const align=()=>{
-  const left=grid.getBoundingClientRect().left
-  grid.querySelectorAll('small').forEach(label=>{label.style.visibility=label.getBoundingClientRect().left<left?'hidden':'visible'})
- }
- grid.onscroll=align
- grid.scrollLeft=grid.scrollWidth
- align()
- select(index)
+  grid.onclick = e => {
+    const cell = e.target.closest('[data-day]');
+    if (cell) {
+      select(cells.indexOf(cell));
+      details.focus({ preventScroll: true });
+    }
+  };
+  grid.onkeydown = e => {
+    const step = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1, Home: -365, End: 365 }[e.key];
+    if (step) {
+      e.preventDefault();
+      select(index + step, true);
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      open();
+    }
+  };
+  details.onclick = open;
+  el.querySelectorAll('[data-dd]').forEach(b => (b.onclick = () => select(index + +b.dataset.dd, true)));
+  const align = () => {
+    const left = grid.getBoundingClientRect().left;
+    grid.querySelectorAll('small').forEach(label => {
+      label.style.visibility = label.getBoundingClientRect().left < left ? 'hidden' : 'visible';
+    });
+  };
+  grid.onscroll = align;
+  grid.scrollLeft = grid.scrollWidth;
+  align();
+  select(index);
 }
 
-function trainingOptions(){
- const mot=TV.sk?.W?.mot||{}
- const kind=['hang','mate','mated','other'].sort((a,b)=>(mot[b]||0)-(mot[a]||0))[0]
- return [
-  ['auto','book',T('theme.opening'),T('train.repertoire'),()=>tvGo('open'),'basics'],
-  ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;if(TC.p?.lp||TC.p?.own){TC.p=null;TC.state='idle'}tvGo('tac')},'tactics'],
-  ['endspiel','rook',T('sub.endgames'),T('class.end'),()=>tvGo('end'),'basics'],
-  ['own','target',T('class.errors'),T('class.retry'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+(chainCur()?.t||kind))},'apply'],
-  ['game','chart',stT(['Partieanalyse','Game analysis']),T('class.game'),()=>guard(()=>goPartien()),'apply'],
-  ['gegner','search',T('class.opponent'),T('class.style'),()=>setView('gegner'),'apply']
- ]
+function trainingOptions() {
+  const mot = TV.sk?.W?.mot || {};
+  const kind = ['hang', 'mate', 'mated', 'other'].sort((a, b) => (mot[b] || 0) - (mot[a] || 0))[0];
+  return [
+    ['auto', 'book', T('theme.opening'), T('train.repertoire'), () => tvGo('open'), 'basics'],
+    [
+      'taktik',
+      'puzzle',
+      T('sub.tactics'),
+      T('tile.goal.tactics'),
+      () => {
+        TC.own = null;
+        TC.inject = null;
+        TC.mt = null;
+        if (TC.p?.lp || TC.p?.own) {
+          TC.p = null;
+          TC.state = 'idle';
+        }
+        tvGo('tac');
+      },
+      'tactics',
+    ],
+    ['endspiel', 'rook', T('sub.endgames'), T('class.end'), () => tvGo('end'), 'basics'],
+    [
+      'own',
+      'target',
+      T('class.errors'),
+      T('class.retry'),
+      () => {
+        TC.inject = null;
+        TC.mt = null;
+        tvGo('mist:' + (chainCur()?.t || kind));
+      },
+      'apply',
+    ],
+    [
+      'game',
+      'chart',
+      stT(['Partieanalyse', 'Game analysis']),
+      T('class.game'),
+      () => guard(() => goPartien()),
+      'apply',
+    ],
+    ['gegner', 'search', T('class.opponent'), T('class.style'), () => setView('gegner'), 'apply'],
+  ];
 }
 // Zurück geht es dorthin, wo die Übung begann.
-function trainingHome(){
- // Von der Ergebniskarte an die eigene Stellung: Zurück geht es zur Partie.
- if(TR.game)return{t:T('gmv.back'),home:true,go:TR.game}
- return TDL.run?{t:T('today.back'),home:true,go:()=>goTab('heute')}:{t:T('train.back'),home:true,go:()=>goTab('train')}
+function trainingHome() {
+  // Von der Ergebniskarte an die eigene Stellung: Zurück geht es zur Partie.
+  if (TR.game) return { t: T('gmv.back'), home: true, go: TR.game };
+  return TDL.run
+    ? { t: T('today.back'), home: true, go: () => goTab('heute') }
+    : { t: T('train.back'), home: true, go: () => goTab('train') };
 }
 // Auf „Heute“ begonnen und erledigt: Der Hauptknopf führt zur nächsten Übung des Tages.
 // Partie und Reise bekommen ihren eigenen Start auf „Heute“, ebenso das Ende des Plans und die Lernprobe.
-function trainingOn(){
- if(!TDL.run||!TDL.task)return null
- const {P,tasks}=tdPlan(),own=P.tasks.find(t=>t.id===TDL.task)
- if(!own?.done)return null
- const next=own.probe?null:tasks.find(t=>!t.done)
- return next&&['opening','tac','end','study','lp','again','own'].includes(next.action)?{t:T('train.next'),go:()=>trainingLaunch(next)}:trainingHome()
+function trainingOn() {
+  if (!TDL.run || !TDL.task) return null;
+  const { P, tasks } = tdPlan(),
+    own = P.tasks.find(t => t.id === TDL.task);
+  if (!own?.done) return null;
+  const next = own.probe ? null : tasks.find(t => !t.done);
+  return next && ['opening', 'tac', 'end', 'study', 'lp', 'again', 'own'].includes(next.action)
+    ? { t: T('train.next'), go: () => trainingLaunch(next) }
+    : trainingHome();
 }
-const trainingEnd=()=>trainingOn()||trainingHome()
-function trainingLaunch(item){
- HJ.train=null
- TDL.task=!item.done&&item.id||null
- hjBackHide()
- trainingPending=['opening','tac','end','study','lp'].includes(item.action)?tdMethod():null
- try{item.go()}finally{trainingPending=null}
- if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
- if(!item.done&&item.id&&['opening','tac','end','lp'].includes(item.action)){
-  trainingCurrent=item.id
-  if(item.action!=='tac')$('trainingLabel').textContent=item.t
- }
+const trainingEnd = () => trainingOn() || trainingHome();
+function trainingLaunch(item) {
+  HJ.train = null;
+  TDL.task = (!item.done && item.id) || null;
+  hjBackHide();
+  trainingPending = ['opening', 'tac', 'end', 'study', 'lp'].includes(item.action) ? tdMethod() : null;
+  try {
+    item.go();
+  } finally {
+    trainingPending = null;
+  }
+  if (view !== 'training') window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!item.done && item.id && ['opening', 'tac', 'end', 'lp'].includes(item.action)) {
+    trainingCurrent = item.id;
+    if (item.action !== 'tac') $('trainingLabel').textContent = item.t;
+  }
 }
-let trainingCurrent=null,trainingPending=null
-function trainingBar(v){
- // Die Zugzahl gilt nur, solange man am Taktikbrett bleibt.
- if(v!=='taktik'&&TC.len){TC.len=0;TC.p=null;TC.state='idle'}
- if(['heute','training','held','coach','spiel'].includes(v))TDL.run=false
- if(v!=='heute')TDL.open=null
- if(['heute','held','coach','spiel'].includes(v))TR.back=null
- if(['heute','training','held','coach','spiel'].includes(v))TR.game=null
- if(['heute','training','coach','spiel'].includes(v)){JR.at={};JR.shelf={}}
- if(v!=='held')JR.drawn=''
- if(v!=='game'){GV.from=null;PV.open=false}
- trainingCurrent=null
- trainingCoach=trainingPending
- if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
-  const step=hjStep(HJ.train)
-  if(step?.m)trainingCoach=tdMethod()
- }
- // Karten und Regeln stellt die Lehrperson des Unterrichts, auch bei der nächsten Aufgabe.
- if(!trainingCoach&&v==='taktik'&&TC.inject?.lp)trainingCoach=tdMethod()
- const bar=$('trainingBar')
- bar.classList.toggle('hide',!['study','mini'].includes(v)&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
- bdHeadClear()
- document.body.classList.toggle('tacticView',v==='taktik')
- bar.replaceChildren()
- if(bar.classList.contains('hide'))return
- const episode=v==='taktik'&&epRun
- const home=trainingHome()
- const [label,go]=v==='game'&&!GV.from&&PV.open?[PV.back?T('pr.back'):stT(['Meine Partien','My games']),pvReturn]:v==='mini'?[MGS.from?.t||T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
- bar.innerHTML='<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>'
- const back=$('trainingBack')
- bdBack(back,label);back.onclick=go
- if(episode)$('trainingLabel').textContent=epRun.t
- bdHead(back)
+let trainingCurrent = null,
+  trainingPending = null;
+function trainingBar(v) {
+  // Die Zugzahl gilt nur, solange man am Taktikbrett bleibt.
+  if (v !== 'taktik' && TC.len) {
+    TC.len = 0;
+    TC.p = null;
+    TC.state = 'idle';
+  }
+  if (['heute', 'training', 'held', 'coach', 'spiel'].includes(v)) TDL.run = false;
+  if (v !== 'heute') TDL.open = null;
+  if (['heute', 'held', 'coach', 'spiel'].includes(v)) TR.back = null;
+  if (['heute', 'training', 'held', 'coach', 'spiel'].includes(v)) TR.game = null;
+  if (['heute', 'training', 'coach', 'spiel'].includes(v)) {
+    JR.at = {};
+    JR.shelf = {};
+  }
+  if (v !== 'held') JR.drawn = '';
+  if (v !== 'game') {
+    GV.from = null;
+    PV.open = false;
+  }
+  trainingCurrent = null;
+  trainingCoach = trainingPending;
+  if (!trainingCoach && HJ.train && ['auto', 'taktik', 'endspiel'].includes(v)) {
+    const step = hjStep(HJ.train);
+    if (step?.m) trainingCoach = tdMethod();
+  }
+  // Karten und Regeln stellt die Lehrperson des Unterrichts, auch bei der nächsten Aufgabe.
+  if (!trainingCoach && v === 'taktik' && TC.inject?.lp) trainingCoach = tdMethod();
+  const bar = $('trainingBar');
+  bar.classList.toggle('hide', !['study', 'mini'].includes(v) && !LVIEWS.includes(v) && !UVIEWS.includes(v));
+  bdHeadClear();
+  document.body.classList.toggle('tacticView', v === 'taktik');
+  bar.replaceChildren();
+  if (bar.classList.contains('hide')) return;
+  const episode = v === 'taktik' && epRun;
+  const home = trainingHome();
+  const [label, go] =
+    v === 'game' && !GV.from && PV.open
+      ? [PV.back ? T('pr.back') : stT(['Meine Partien', 'My games']), pvReturn]
+      : v === 'mini'
+        ? [MGS.from?.t || T('tab.hero'), mgQuit]
+        : GV.from
+          ? [GV.from.t, GV.from.go]
+          : TDL.run
+            ? [home.t, home.go]
+            : episode
+              ? [T('tab.hero'), epBack]
+              : v === 'taktik' && lpFreeRound?.way
+                ? [T('tab.hero'), () => hjStory(hjStep(lpFreeRound.way).ch)]
+                : [home.t, home.go];
+  bar.innerHTML = '<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>';
+  const back = $('trainingBack');
+  bdBack(back, label);
+  back.onclick = go;
+  if (episode) $('trainingLabel').textContent = epRun.t;
+  bdHead(back);
 }
-function trainingResult(){
- if(!trainingCurrent)return
- const {tasks}=tdPlan(),current=tasks.find(t=>t.id===trainingCurrent)
- if(!current)return
- const label=$('trainingLabel')
- if(!current.done){label.textContent=current.action==='tac'?(current.s||''):current.t+(current.s?' · '+current.s:'');return}
- trainingCurrent=null
- const next=tasks.find(t=>!t.done)
- label.classList.add('trSuccess')
- if(fxLevel()==='voll')label.classList.add('trCelebrate')
- label.innerHTML=icon('check')+'<span>'+esc(T('train.progress',{n:tasks.filter(t=>t.done).length,m:tasks.length}))+'</span>'
- if(current.action==='tac'&&current.solved){
-  const detail=document.createElement('span')
-  detail.textContent=tdPracticeText(current);label.append(detail)
- }
- // Aus dem Tagesplan führt schon der Hauptknopf am Brett weiter.
- if(!next||TDL.run)return
- const button=document.createElement('button')
- button.className='btn'
- button.textContent=T('train.next')
- button.onclick=()=>trainingLaunch(next)
- $('trainingBar').append(button)
+function trainingResult() {
+  if (!trainingCurrent) return;
+  const { tasks } = tdPlan(),
+    current = tasks.find(t => t.id === trainingCurrent);
+  if (!current) return;
+  const label = $('trainingLabel');
+  if (!current.done) {
+    label.textContent = current.action === 'tac' ? current.s || '' : current.t + (current.s ? ' · ' + current.s : '');
+    return;
+  }
+  trainingCurrent = null;
+  const next = tasks.find(t => !t.done);
+  label.classList.add('trSuccess');
+  if (fxLevel() === 'voll') label.classList.add('trCelebrate');
+  label.innerHTML =
+    icon('check') +
+    '<span>' +
+    esc(T('train.progress', { n: tasks.filter(t => t.done).length, m: tasks.length })) +
+    '</span>';
+  if (current.action === 'tac' && current.solved) {
+    const detail = document.createElement('span');
+    detail.textContent = tdPracticeText(current);
+    label.append(detail);
+  }
+  // Aus dem Tagesplan führt schon der Hauptknopf am Brett weiter.
+  if (!next || TDL.run) return;
+  const button = document.createElement('button');
+  button.className = 'btn';
+  button.textContent = T('train.next');
+  button.onclick = () => trainingLaunch(next);
+  $('trainingBar').append(button);
 }
 
 // Der Link bietet genau eine Stellung an. Erst die bewusste Auswahl öffnet das Brett.
-let bellPractice=null
-function bellPracticeItem(kind){
- const log=HJ.s.study||{}
- const skill=kind==='pause'?STUDY_GOALS.find(k=>log.review?.[k])||'take':kind
- if(!STUDY_GOALS.includes(skill))return null
- const level=kind==='pause'?0:Math.max(0,Number(log.sched?.[skill]?.lvl)||0)
- const id=studyPick(skill,level,log.side==='w'?'b':'w',log)
- return {position:id,skill,t:T(kind==='pause'?'mentor.warm':'skill.'+skill),
-  s:exCo(coach().id).n+' · '+T(coach().id==='fridolin'?'mentor.formal':'mentor.pause')+' '+T('learn.unrated')}
+let bellPractice = null;
+function bellPracticeItem(kind) {
+  const log = HJ.s.study || {};
+  const skill = kind === 'pause' ? STUDY_GOALS.find(k => log.review?.[k]) || 'take' : kind;
+  if (!STUDY_GOALS.includes(skill)) return null;
+  const level = kind === 'pause' ? 0 : Math.max(0, Number(log.sched?.[skill]?.lvl) || 0);
+  const id = studyPick(skill, level, log.side === 'w' ? 'b' : 'w', log);
+  return {
+    position: id,
+    skill,
+    t: T(kind === 'pause' ? 'mentor.warm' : 'skill.' + skill),
+    s:
+      exCo(coach().id).n +
+      ' · ' +
+      T(coach().id === 'fridolin' ? 'mentor.formal' : 'mentor.pause') +
+      ' ' +
+      T('learn.unrated'),
+  };
 }
 /* ---------- Die Seite: eine Empfehlung, drei Karten zur Wahl, „Alle Übungen“ ----------
    Die drei Karten passen zu Spielstärke und offenen Aufgaben (trPicks). Alles steht nach Themen sortiert auf der eigenen Seite trAll,
    gesperrt ist nichts. Bilder: ein Ausschnitt nur bei echten Stellungen, sonst ein eigenes Zeichen je Thema.
    Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). Der Tagesplan steht nur auf „Heute“. */
-const TR={back:null,game:null,shelf:{}}
+const TR = { back: null, game: null, shelf: {} };
 // Immer aus der Sicht der Seite, die ziehen muss
-const trFen=fen=>({fen,flip:fen.split(' ')[1]==='b',zoom:1})
-const trDay=day=>spWhen(Date.parse(day+'T12:00')/1000)
+const trFen = fen => ({ fen, flip: fen.split(' ')[1] === 'b', zoom: 1 });
+const trDay = day => spWhen(Date.parse(day + 'T12:00') / 1000);
 // Alles, was fällig ist oder zuletzt nur mit Hilfe gelang. Am längsten Fälliges zuerst.
-function trRepeats(){
- const out=[],seen=new Set(),ends=egRes()
- for(const r of ST_LEARNING.reviews(REP,lmGet(),Date.now())){
-  if(seen.has(r.rep))continue
-  seen.add(r.rep)
-  const o=olSpec(r.rep)
-  if(o)out.push({id:'line-'+r.rep,why:T('adv.line'),art:tdTaskArt({action:'opening',lesson:o}),t:trRaw(o.name),r:T('tr.due',{d:spWhen(r.due/1000)}),hot:true,go:()=>olStart(o)})
- }
- studyExtras(out)
- for(const {k} of BS)if(lqDue(k))out.push({id:'bs-'+k,why:T('lq.why'),art:bsArt(k),t:T('bs.'+k),r:T('tr.due',{d:spWhen(Date.now()/1000)}),hot:true,go:()=>lqOpen(k,{back:T('tab.train'),done:()=>trRepaint()})})
- for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,why:T('reason.end.help'),art:biEnd(e.fen),t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
- return out.slice(0,10)
+function trRepeats() {
+  const out = [],
+    seen = new Set(),
+    ends = egRes();
+  for (const r of ST_LEARNING.reviews(REP, lmGet(), Date.now())) {
+    if (seen.has(r.rep)) continue;
+    seen.add(r.rep);
+    const o = olSpec(r.rep);
+    if (o)
+      out.push({
+        id: 'line-' + r.rep,
+        why: T('adv.line'),
+        art: tdTaskArt({ action: 'opening', lesson: o }),
+        t: trRaw(o.name),
+        r: T('tr.due', { d: spWhen(r.due / 1000) }),
+        hot: true,
+        go: () => olStart(o),
+      });
+  }
+  studyExtras(out);
+  for (const { k } of BS)
+    if (lqDue(k))
+      out.push({
+        id: 'bs-' + k,
+        why: T('lq.why'),
+        art: bsArt(k),
+        t: T('bs.' + k),
+        r: T('tr.due', { d: spWhen(Date.now() / 1000) }),
+        hot: true,
+        go: () => lqOpen(k, { back: T('tab.train'), done: () => trRepaint() }),
+      });
+  for (const e of ENDG)
+    if (ends[e.id]?.help)
+      out.push({
+        id: 'end-' + e.id,
+        why: T('reason.end.help'),
+        art: biEnd(e.fen),
+        t: trRaw(e.t),
+        r: T('tr.helped'),
+        go: () => {
+          EG.i = ENDG.indexOf(e);
+          ls.set('ot-egi', String(EG.i));
+          tvGo('end');
+        },
+      });
+  return out.slice(0, 10);
 }
 // Die drei Unterrichtsformen. Der Trainer wählt die Aufgabe, die Karte zeigt den Stand.
-function trLessons(){
- const s=lpLoad(),due=l=>Object.values(l).filter(x=>x?.next<=hjToday()).length
- const cards=due(s.cards),rules=Object.fromEntries(Object.entries(s.rules||{}).filter(([k])=>+k>=0&&+k<22)),known=Object.keys(rules).length,late=due(rules)
- return[
-  {id:'lpStart',art:cards?{ic:'book',n:cards}:{ic:'book'},t:T('class.cards'),r:cards?T('tr.due',{d:spWhen(Date.now()/1000)}):T('tr.chosen'),hot:!!cards,go:lessonCards},
-  {id:'classRule',art:late?{ic:'bulb',n:late}:{ic:'bulb'},t:T('class.rule'),r:late?T('tr.due',{d:spWhen(Date.now()/1000)}):T('today.of',{n:known,m:22}),hot:!!late,go:()=>lpExample(lessonRule())},
-  {id:'free-study',art:ART_TAKE,t:T('learn.title'),r:T('tile.goal.study'),go:()=>lessonCapture()}
- ]
+function trLessons() {
+  const s = lpLoad(),
+    due = l => Object.values(l).filter(x => x?.next <= hjToday()).length;
+  const cards = due(s.cards),
+    rules = Object.fromEntries(Object.entries(s.rules || {}).filter(([k]) => +k >= 0 && +k < 22)),
+    known = Object.keys(rules).length,
+    late = due(rules);
+  return [
+    {
+      id: 'lpStart',
+      art: cards ? { ic: 'book', n: cards } : { ic: 'book' },
+      t: T('class.cards'),
+      r: cards ? T('tr.due', { d: spWhen(Date.now() / 1000) }) : T('tr.chosen'),
+      hot: !!cards,
+      go: lessonCards,
+    },
+    {
+      id: 'classRule',
+      art: late ? { ic: 'bulb', n: late } : { ic: 'bulb' },
+      t: T('class.rule'),
+      r: late ? T('tr.due', { d: spWhen(Date.now() / 1000) }) : T('today.of', { n: known, m: 22 }),
+      hot: !!late,
+      go: () => lpExample(lessonRule()),
+    },
+    { id: 'free-study', art: ART_TAKE, t: T('learn.title'), r: T('tile.goal.study'), go: () => lessonCapture() },
+  ];
 }
 // Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
-function trOptions(){
- const ends=egRes(),solved=ENDG.filter(e=>ends[e.id]?.help===false).length
- const line=olSpec(undefined,tdMethod().id,true),rating=prTacRating(),n=TV.data?.games?.length||0,mot=TV.sk?.W?.mot||{}
- const own=chainCur(),kind=own?.t||['hang','mate','mated'].filter(k=>mot[k]>0).sort((a,b)=>mot[b]-mot[a])[0]
- const state={
-  auto:{art:{ic:'sunrise'},r:line?trRaw(line.name):null},
-  taktik:rating?{art:{ic:'puzzle',n:rating},r:T('pr.rating')}:{art:{ic:'puzzle'}},
-  endspiel:{art:{ic:'king'},r:solved?T('today.of',{n:solved,m:ENDG.length}):null},
-  own:{art:biKraft(),r:kind?T('tv.l.mot.'+kind):null},
-  game:n?{art:{ic:'chart',n:n>=300?'300+':n},r:T('sub.mygames')}:{art:{ic:'chart'}},
-  gegner:{art:{ic:'search'}}
- }
- return trainingOptions().map(([id,ic,t,sub,go,group])=>({id:'free-'+id,group,t,go,art:state[id]?.art||{ic},r:state[id]?.r||(id==='taktik'?T('tm.mixd'):sub)}))
+function trOptions() {
+  const ends = egRes(),
+    solved = ENDG.filter(e => ends[e.id]?.help === false).length;
+  const line = olSpec(undefined, tdMethod().id, true),
+    rating = prTacRating(),
+    n = TV.data?.games?.length || 0,
+    mot = TV.sk?.W?.mot || {};
+  const own = chainCur(),
+    kind = own?.t || ['hang', 'mate', 'mated'].filter(k => mot[k] > 0).sort((a, b) => mot[b] - mot[a])[0];
+  const state = {
+    auto: { art: { ic: 'sunrise' }, r: line ? trRaw(line.name) : null },
+    taktik: rating ? { art: { ic: 'puzzle', n: rating }, r: T('pr.rating') } : { art: { ic: 'puzzle' } },
+    endspiel: { art: { ic: 'king' }, r: solved ? T('today.of', { n: solved, m: ENDG.length }) : null },
+    own: { art: biKraft(), r: kind ? T('tv.l.mot.' + kind) : null },
+    game: n ? { art: { ic: 'chart', n: n >= 300 ? '300+' : n }, r: T('sub.mygames') } : { art: { ic: 'chart' } },
+    gegner: { art: { ic: 'search' } },
+  };
+  return trainingOptions().map(([id, ic, t, sub, go, group]) => ({
+    id: 'free-' + id,
+    group,
+    t,
+    go,
+    art: state[id]?.art || { ic },
+    r: state[id]?.r || (id === 'taktik' ? T('tm.mixd') : sub),
+  }));
 }
 /* ---------- Taktik nach Zugzahl: erst kurz rechnen, dann weit voraus, dann planen wie ein Großmeister ---------- */
-const TM_LENGTHS=[2,3,5,8]
-function trTactics(){
- const solved=TV.data?.tac?.lengths||{},out=TM_LENGTHS.map(n=>({id:'moves-'+n,art:{ic:'puzzle',n},t:T('tm.t',{n}),r:solved[n]?T('tm.solved',{n:solved[n]}):T('tm.d'+n),go:()=>tmStart(n)}))
- // Nur, wenn wirklich Partien geladen sind. Eine Karte ohne Inhalt hilft niemandem.
- if(TR.gm?.length)out.push({id:'moves-gm',art:{ic:'crown'},t:T('tm.gm'),r:T('tm.gmd'),go:tmGm})
- return out
+const TM_LENGTHS = [2, 3, 5, 8];
+function trTactics() {
+  const solved = TV.data?.tac?.lengths || {},
+    out = TM_LENGTHS.map(n => ({
+      id: 'moves-' + n,
+      art: { ic: 'puzzle', n },
+      t: T('tm.t', { n }),
+      r: solved[n] ? T('tm.solved', { n: solved[n] }) : T('tm.d' + n),
+      go: () => tmStart(n),
+    }));
+  // Nur, wenn wirklich Partien geladen sind. Eine Karte ohne Inhalt hilft niemandem.
+  if (TR.gm?.length) out.push({ id: 'moves-gm', art: { ic: 'crown' }, t: T('tm.gm'), r: T('tm.gmd'), go: tmGm });
+  return out;
 }
-function tmStart(n){
- TC.own=null;TC.inject=null;TC.mt=null;TC.p=null;TC.state='idle';TC.len=n
- tvGo('tac')
+function tmStart(n) {
+  TC.own = null;
+  TC.inject = null;
+  TC.mt = null;
+  TC.p = null;
+  TC.state = 'idle';
+  TC.len = n;
+  tvGo('tac');
 }
 // Nachgeladenes kommt dazu, ohne Reihen, Fokus und Scrollstand zu verschieben.
-function trRepaint(){
- const all=$('trAllW'),td=document.activeElement?.dataset?.td
- if(all?.__done){tdShelfSave(all,TR.shelf);trAllPaint();if(td)all.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({preventScroll:true});return}
- if(!$('trPick'))return
- if(td)TR.back={td,y:window.scrollY}
- tdRender()
+function trRepaint() {
+  const all = $('trAllW'),
+    td = document.activeElement?.dataset?.td;
+  if (all?.__done) {
+    tdShelfSave(all, TR.shelf);
+    trAllPaint();
+    if (td) all.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({ preventScroll: true });
+    return;
+  }
+  if (!$('trPick')) return;
+  if (td) TR.back = { td, y: window.scrollY };
+  tdRender();
 }
 // Einmal je Besuch nachsehen, ob es Großmeisterpartien gibt. Fehlt die Engine, bleibt die Reihe einfach kürzer.
-async function tmGmLoad(){
- if(TR.gm||TR.gmAsk||!window.__NC||typeof api!=='function')return
- TR.gmAsk=true
- try{
-  const j=await api('/api/gm?q=')
-  TR.gm=j?.ready?j.players.filter(p=>p.games>0):[]
-  if(!TR.gm.length||view!=='training')return
-  trRepaint()
- }catch(e){TR.gmAsk=false;stErr(e)}
+async function tmGmLoad() {
+  if (TR.gm || TR.gmAsk || !window.__NC || typeof api !== 'function') return;
+  TR.gmAsk = true;
+  try {
+    const j = await api('/api/gm?q=');
+    TR.gm = j?.ready ? j.players.filter(p => p.games > 0) : [];
+    if (!TR.gm.length || view !== 'training') return;
+    trRepaint();
+  } catch (e) {
+    TR.gmAsk = false;
+    stErr(e);
+  }
 }
 // Zufällige Partie eines Großmeisters. An den Schlüsselstellen zieht man selbst (64-grossmeister.js).
-async function tmGm(){
- const from=TR.back||{td:'moves-gm',y:window.scrollY},p=TR.gm[Math.floor(Math.random()*TR.gm.length)]
- try{
-  const l=await api('/api/gm/'+p.id+'/games?offset='+Math.floor(Math.random()*Math.max(1,p.games-10))),rows=(l?.games||[]).filter(g=>g.evals)
-  const g=rows[Math.floor(Math.random()*rows.length)]
-  if(!g)throw Error('Keine Partie')
-  const d=await api('/api/gm/game/'+g.id)
-  if(view!=='training')return
-  await gmPlay(d,{gid:g.id,side:d.white_id===p.id?'w':'b',label:T('train.back'),back:()=>{TR.back=from;goTab('train')}})
- }catch(e){stErr(e);if(view==='training')hjToast(T('find.err'),'')}
+async function tmGm() {
+  const from = TR.back || { td: 'moves-gm', y: window.scrollY },
+    p = TR.gm[Math.floor(Math.random() * TR.gm.length)];
+  try {
+    const l = await api('/api/gm/' + p.id + '/games?offset=' + Math.floor(Math.random() * Math.max(1, p.games - 10))),
+      rows = (l?.games || []).filter(g => g.evals);
+    const g = rows[Math.floor(Math.random() * rows.length)];
+    if (!g) throw Error('Keine Partie');
+    const d = await api('/api/gm/game/' + g.id);
+    if (view !== 'training') return;
+    await gmPlay(d, {
+      gid: g.id,
+      side: d.white_id === p.id ? 'w' : 'b',
+      label: T('train.back'),
+      back: () => {
+        TR.back = from;
+        goTab('train');
+      },
+    });
+  } catch (e) {
+    stErr(e);
+    if (view === 'training') hjToast(T('find.err'), '');
+  }
 }
 /* Eine Empfehlung mit Grund, das Dringendste zuerst: Misslungenes, Fälliges, der eigene Partiefehler, eine belegte Schwäche, neuer Stoff.
    Jeder Grund stammt aus gespeicherten Ergebnissen. Fälliges steht dann nur hier, nicht noch einmal in „Wiederholen“. */
-function trAdvice(repeats,options){
- const due=repeats.find(x=>x.id==='study-retry')||repeats[0]
- if(due)return{...due,why:due.why||due.r,note:due.why?due.r:''}
- // Der Grundsatz aus der letzten Partie leitet das Training ein.
- const gr=grAdvice()
- if(gr)return gr
- const opt=id=>options.find(o=>o.id==='free-'+id),own=chainCur()
- if(own&&['orig','cmp','rep','again'].includes(chainNext(own))&&chainCheck(own,own.color))
-  return{...opt('own'),id:'advice',why:T('chain.source',{d:new Date(own.at*1000).toLocaleDateString(LANG)})+'. '+T('own.goal')+'.'}
- const p=stgCur()>=2&&tdPractice()
- if(p){
-  const theme=tvTheme(p.theme)
-  return{id:'advice',art:artTheme(p.theme),t:theme,why:p.motif?T('focus.game.'+p.motif,{n:p.hits,m:p.total,theme}):T('focus.practice',{theme,n:p.clean,m:p.total}),go:()=>tdGo({action:'tac',theme:p.theme})}
- }
- // Eine Eröffnung sitzt: Jetzt kommt, was darauf aufbaut.
- const way=lwAdvice()
- if(way)return{id:'advice',art:way.art,t:way.t,why:T('lw.after',{o:trRaw(REP[way.rep].line.name)})+' '+lwWhy(way),go:()=>way.k==='plan'?way.go():lwGo(way)}
- const e=stgCur()>=4&&endNext()
- if(e)return{id:'advice',art:biEnd(e.fen),t:trRaw(e.t),why:T(egRes()[e.id]?'reason.end.help':'reason.end.new'),go:()=>tdGo({action:'end',eg:e.id})}
- const line=olSpec(undefined,tdMethod().id,true)
- if(line)return{id:'advice',art:tdTaskArt({action:'opening',lesson:line}),t:olTitle(line),why:tdReason({action:'opening',lesson:line})||T('path.next')+'.',go:()=>olStart(line)}
- return{...trLessons()[0],id:'advice',why:T('path.next')+'.'}
+function trAdvice(repeats, options) {
+  const due = repeats.find(x => x.id === 'study-retry') || repeats[0];
+  if (due) return { ...due, why: due.why || due.r, note: due.why ? due.r : '' };
+  // Der Grundsatz aus der letzten Partie leitet das Training ein.
+  const gr = grAdvice();
+  if (gr) return gr;
+  const opt = id => options.find(o => o.id === 'free-' + id),
+    own = chainCur();
+  if (own && ['orig', 'cmp', 'rep', 'again'].includes(chainNext(own)) && chainCheck(own, own.color))
+    return {
+      ...opt('own'),
+      id: 'advice',
+      why: T('chain.source', { d: new Date(own.at * 1000).toLocaleDateString(LANG) }) + '. ' + T('own.goal') + '.',
+    };
+  const p = stgCur() >= 2 && tdPractice();
+  if (p) {
+    const theme = tvTheme(p.theme);
+    return {
+      id: 'advice',
+      art: artTheme(p.theme),
+      t: theme,
+      why: p.motif
+        ? T('focus.game.' + p.motif, { n: p.hits, m: p.total, theme })
+        : T('focus.practice', { theme, n: p.clean, m: p.total }),
+      go: () => tdGo({ action: 'tac', theme: p.theme }),
+    };
+  }
+  // Eine Eröffnung sitzt: Jetzt kommt, was darauf aufbaut.
+  const way = lwAdvice();
+  if (way)
+    return {
+      id: 'advice',
+      art: way.art,
+      t: way.t,
+      why: T('lw.after', { o: trRaw(REP[way.rep].line.name) }) + ' ' + lwWhy(way),
+      go: () => (way.k === 'plan' ? way.go() : lwGo(way)),
+    };
+  const e = stgCur() >= 4 && endNext();
+  if (e)
+    return {
+      id: 'advice',
+      art: biEnd(e.fen),
+      t: trRaw(e.t),
+      why: T(egRes()[e.id] ? 'reason.end.help' : 'reason.end.new'),
+      go: () => tdGo({ action: 'end', eg: e.id }),
+    };
+  const line = olSpec(undefined, tdMethod().id, true);
+  if (line)
+    return {
+      id: 'advice',
+      art: tdTaskArt({ action: 'opening', lesson: line }),
+      t: olTitle(line),
+      why: tdReason({ action: 'opening', lesson: line }) || T('path.next') + '.',
+      go: () => olStart(line),
+    };
+  return { ...trLessons()[0], id: 'advice', why: T('path.next') + '.' };
 }
 // Was es gerade gibt: Empfehlung und alle Reihen. Feste Zugänge stehen in jeder Reihe vorn.
-function trContent(first){
- const repeats=trRepeats(),options=trOptions(),free=lessonFree(),advice=first?null:trAdvice(repeats,options)
- return{repeats,options,advice,groups:[
-  ['trRepeat',T('train.repeat'),repeats.filter(x=>x.id!==advice?.id)],
-  ['trGames',T('tr.g.games'),options.filter(o=>o.group==='apply').map(o=>o.id==='free-own'?{...o,...mistCard()}:o)],
-  ['trTactics',T('sub.tactics'),[...options.filter(o=>o.group==='tactics').map(o=>({...o,t:T('tm.mix')})),...trTactics(),...free.filter(x=>x.row==='tactics')]],
-  ['trPhases',T('tr.g.phases'),[...options.filter(o=>o.group==='basics'),lwCard(),{id:'bauern',art:bsArt('iso'),t:T('bs.t'),r:T('bs.why'),go:()=>bsPage()},...free.filter(x=>x.row==='phases')]],
-  ['trRules',T('tr.g.rules'),[...trLessons(),...free.filter(x=>x.row==='rules')]],
-  ['trOdds',T('tr.g.odds'),free.filter(x=>x.row==='odds'),T('jr.unrated')]
- ]}
+function trContent(first) {
+  const repeats = trRepeats(),
+    options = trOptions(),
+    free = lessonFree(),
+    advice = first ? null : trAdvice(repeats, options);
+  return {
+    repeats,
+    options,
+    advice,
+    groups: [
+      ['trRepeat', T('train.repeat'), repeats.filter(x => x.id !== advice?.id)],
+      [
+        'trGames',
+        T('tr.g.games'),
+        options.filter(o => o.group === 'apply').map(o => (o.id === 'free-own' ? { ...o, ...mistCard() } : o)),
+      ],
+      [
+        'trTactics',
+        T('sub.tactics'),
+        [
+          ...options.filter(o => o.group === 'tactics').map(o => ({ ...o, t: T('tm.mix') })),
+          ...trTactics(),
+          ...free.filter(x => x.row === 'tactics'),
+        ],
+      ],
+      [
+        'trPhases',
+        T('tr.g.phases'),
+        [
+          ...options.filter(o => o.group === 'basics'),
+          lwCard(),
+          { id: 'bauern', art: bsArt('iso'), t: T('bs.t'), r: T('bs.why'), go: () => bsPage() },
+          ...free.filter(x => x.row === 'phases'),
+        ],
+      ],
+      ['trRules', T('tr.g.rules'), [...trLessons(), ...free.filter(x => x.row === 'rules')]],
+      ['trOdds', T('tr.g.odds'), free.filter(x => x.row === 'odds'), T('jr.unrated')],
+    ],
+  };
 }
 /* Drei Karten zur Wahl: erst Offenes (Fälliges, eigene Fehler), dann Taktik, dann was zur Spielstärke passt.
    Den Lernpfad bekommt, wer eine Eröffnung begonnen hat oder etwa 1000 Elo spielt. Davor kommen Lernkarten und Grundsätze. */
-function trPicks({repeats,options,advice}){
- const opt=id=>options.find(o=>o.id==='free-'+id),open=mistGroups().reduce((n,g)=>n+g.open,0),lessons=trLessons()
- const elo=(typeof strategyElo==='function'?strategyElo():null)??lpLoad().probe?.level??0
- return[
-  repeats.find(x=>x.id!==advice?.id),
-  open>0&&{...opt('own'),...mistCard(),r:T('tr.open',{n:open})},
-  opt('taktik'),
-  (elo>=1000||REP.some((_,i)=>lwSteps(i)[0].n>0))&&lwCard(),
-  lessons[0],
-  !grOpen().length&&lessons[1],
-  opt('auto')
- ].filter(x=>x&&x.t!==advice?.t).slice(0,3)
+function trPicks({ repeats, options, advice }) {
+  const opt = id => options.find(o => o.id === 'free-' + id),
+    open = mistGroups().reduce((n, g) => n + g.open, 0),
+    lessons = trLessons();
+  const elo = (typeof strategyElo === 'function' ? strategyElo() : null) ?? lpLoad().probe?.level ?? 0;
+  return [
+    repeats.find(x => x.id !== advice?.id),
+    open > 0 && { ...opt('own'), ...mistCard(), r: T('tr.open', { n: open }) },
+    opt('taktik'),
+    (elo >= 1000 || REP.some((_, i) => lwSteps(i)[0].n > 0)) && lwCard(),
+    lessons[0],
+    !grOpen().length && lessons[1],
+    opt('auto'),
+  ]
+    .filter(x => x && x.t !== advice?.t)
+    .slice(0, 3);
 }
-const TR_ALL={first:false}
+const TR_ALL = { first: false };
 // Wohin eine Seite zurückführt: „Alle Übungen“, wenn sie von dort kam
-const trFrom=()=>SEITEN.stack.at(-1)?.id==='trAllW'?T('tr.all'):T('tab.train')
-function trAll(from){
- hjPage('trAllW',esc(T('tr.all')),'<div class="tdcolumns" id="trainingFree"></div>',quiet=>{
-  $('trainingFree')?.remove()
-  // Zurück auf „Trainieren“: Karten neu zeichnen, der Fokus geht an den Einstieg.
-  if(!quiet&&view==='training'){tdRender();$('trAll')?.focus({preventScroll:true})}
- },T('tab.train'),null)
- trAllPaint()
- if(!from)return
- window.scrollTo(0,from.y);$('trAllW').querySelector(`[data-td="${CSS.escape(from.td)}"]`)?.focus({preventScroll:true})
+const trFrom = () => (SEITEN.stack.at(-1)?.id === 'trAllW' ? T('tr.all') : T('tab.train'));
+function trAll(from) {
+  hjPage(
+    'trAllW',
+    esc(T('tr.all')),
+    '<div class="tdcolumns" id="trainingFree"></div>',
+    quiet => {
+      $('trainingFree')?.remove();
+      // Zurück auf „Trainieren“: Karten neu zeichnen, der Fokus geht an den Einstieg.
+      if (!quiet && view === 'training') {
+        tdRender();
+        $('trAll')?.focus({ preventScroll: true });
+      }
+    },
+    T('tab.train'),
+    null,
+  );
+  trAllPaint();
+  if (!from) return;
+  window.scrollTo(0, from.y);
+  $('trAllW')
+    .querySelector(`[data-td="${CSS.escape(from.td)}"]`)
+    ?.focus({ preventScroll: true });
 }
-function trAllPaint(){
- const w=$('trAllW'),{groups}=trContent(TR_ALL.first)
- w.querySelector('#trainingFree').innerHTML=groups.map(([id,t,items,note])=>tdGroup(id,t,items,true,note)).join('')
- trBind(w,groups.flatMap(g=>g[2]),true)
- tdShelfOpen(w,TR.shelf);stgApply()
+function trAllPaint() {
+  const w = $('trAllW'),
+    { groups } = trContent(TR_ALL.first);
+  w.querySelector('#trainingFree').innerHTML = groups
+    .map(([id, t, items, note]) => tdGroup(id, t, items, true, note))
+    .join('');
+  trBind(
+    w,
+    groups.flatMap(g => g[2]),
+    true,
+  );
+  tdShelfOpen(w, TR.shelf);
+  stgApply();
 }
 // Jede Karte merkt sich den Rückweg: dieselbe Seite, dieselbe Karte, dieselbe Stelle.
-function trBind(el,list,all){
- const items=new Map(list.map(x=>[x.id,x]))
- el.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
-  if(all)tdShelfSave(el,TR.shelf)
-  TR.back={td:b.dataset.td,y:window.scrollY,all}
-  trainingLaunch({go:items.get(b.dataset.td).go})
-  // Nur eine Seite oder ein Dialog darüber: Es gibt keinen Rückweg zu merken.
-  if(view==='training')TR.back=null
- })
+function trBind(el, list, all) {
+  const items = new Map(list.map(x => [x.id, x]));
+  el.querySelectorAll('[data-td]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (all) tdShelfSave(el, TR.shelf);
+        TR.back = { td: b.dataset.td, y: window.scrollY, all };
+        trainingLaunch({ go: items.get(b.dataset.td).go });
+        // Nur eine Seite oder ein Dialog darüber: Es gibt keinen Rückweg zu merken.
+        if (view === 'training') TR.back = null;
+      }),
+  );
 }
-function trainingRender(el,av){
- tmGmLoad();mistLoad()
- const bell=bellPractice,repeats=trRepeats(),at=document.activeElement
- // Beim Nachladen im Hintergrund bleibt der Fokus auf derselben Karte.
- if(!TR.back&&el.contains(at)&&(at.dataset.td||at.id==='trAll'))TR.back={td:at.dataset.td||'',y:window.scrollY}
- const state=lpLoad(),probe=state.probe,running=probe&&!probe.finished,offer=running||lpPlacement(state)
- // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
- const first=bell?['bellPractice',bell.t,bell.s,stT(['Training beginnen','Start training'])]:offer&&(running||!probe&&!repeats.length)?['lpProbe',T('lp.probe'),running&&probe.solved?T('path.count',{n:probe.solved,m:probe.cards.length}):T('lp.aim'),T(running?'lp.resume':'prof.begin')]:null
- TR_ALL.first=!!first
- const content=trContent(TR_ALL.first),advice=content.advice,picks=trPicks(content).map(x=>({...x,id:'pick-'+x.id}))
- el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
- ${first?`<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>`:`<section class="trStart trAdvice" aria-labelledby="trAdvH">${tdArt(advice.art)}<div><p class="trBy"><span class="trFace" aria-hidden="true" ${av}></span> ${esc(T('adv.by',{n:tdMethod().n}))}</p><h3 id="trAdvH">${esc(advice.t)}</h3><p>${esc(advice.why)}</p>${advice.note?`<small class="trDue">${esc(advice.note)}</small>`:''}</div><button type="button" class="btn pri" data-td="${esc(advice.id)}" aria-describedby="trAdvH">${esc(stT(['Training beginnen','Start training']))}</button></section>`}
- ${tdGroup('trPick',T('tr.pick'),picks,true)}
- <button type="button" class="geMore" id="trAll"><span>${esc(T('tr.all'))}</span>${icon('chevron','tdRight')}</button>
- ${offer&&first?.[0]!=='lpProbe'?`<p class="trMore"><button type="button" class="pvlink" id="lpProbe">${esc(T(running?'lp.resume':'prof.begin'))} ${icon('chevron','tdRight')}</button></p>`:''}`
- trBind(el,[...picks,...(advice?[advice]:[])],false)
- $('trAll').onclick=()=>trAll()
- stgApply()
- if(bell)$('bellPractice').onclick=()=>{
-  bellPractice=null
-  trainingLaunch({go:()=>studyStart('review',null,bell.position,true)})
- }
- if($('lpProbe'))$('lpProbe').onclick=lpProbeGo
- // Vom Brett zurück: dieselbe Karte, dieselbe Stelle.
- const from=TR.back,card=from&&el.querySelector(`[data-td="${CSS.escape(from.td)}"]`)
- TR.back=null
- if(from?.all)return trAll(from)
- if(from){window.scrollTo(0,from.y);(card||$('trAll')).focus({preventScroll:true})}
- if(from?.td==='bauern')bsPage()
- if(from?.td==='mist')mistPage()
- if(from?.gr!=null)grPage(from.gr)
- if(from?.lw!=null){lwPage();lwOpen(from.lw)}
+function trainingRender(el, av) {
+  tmGmLoad();
+  mistLoad();
+  const bell = bellPractice,
+    repeats = trRepeats(),
+    at = document.activeElement;
+  // Beim Nachladen im Hintergrund bleibt der Fokus auf derselben Karte.
+  if (!TR.back && el.contains(at) && (at.dataset.td || at.id === 'trAll'))
+    TR.back = { td: at.dataset.td || '', y: window.scrollY };
+  const state = lpLoad(),
+    probe = state.probe,
+    running = probe && !probe.finished,
+    offer = running || lpPlacement(state);
+  // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
+  const first = bell
+    ? ['bellPractice', bell.t, bell.s, stT(['Training beginnen', 'Start training'])]
+    : offer && (running || (!probe && !repeats.length))
+      ? [
+          'lpProbe',
+          T('lp.probe'),
+          running && probe.solved ? T('path.count', { n: probe.solved, m: probe.cards.length }) : T('lp.aim'),
+          T(running ? 'lp.resume' : 'prof.begin'),
+        ]
+      : null;
+  TR_ALL.first = !!first;
+  const content = trContent(TR_ALL.first),
+    advice = content.advice,
+    picks = trPicks(content).map(x => ({ ...x, id: 'pick-' + x.id }));
+  el.innerHTML = `<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
+ ${first ? `<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>` : `<section class="trStart trAdvice" aria-labelledby="trAdvH">${tdArt(advice.art)}<div><p class="trBy"><span class="trFace" aria-hidden="true" ${av}></span> ${esc(T('adv.by', { n: tdMethod().n }))}</p><h3 id="trAdvH">${esc(advice.t)}</h3><p>${esc(advice.why)}</p>${advice.note ? `<small class="trDue">${esc(advice.note)}</small>` : ''}</div><button type="button" class="btn pri" data-td="${esc(advice.id)}" aria-describedby="trAdvH">${esc(stT(['Training beginnen', 'Start training']))}</button></section>`}
+ ${tdGroup('trPick', T('tr.pick'), picks, true)}
+ <button type="button" class="geMore" id="trAll"><span>${esc(T('tr.all'))}</span>${icon('chevron', 'tdRight')}</button>
+ ${offer && first?.[0] !== 'lpProbe' ? `<p class="trMore"><button type="button" class="pvlink" id="lpProbe">${esc(T(running ? 'lp.resume' : 'prof.begin'))} ${icon('chevron', 'tdRight')}</button></p>` : ''}`;
+  trBind(el, [...picks, ...(advice ? [advice] : [])], false);
+  $('trAll').onclick = () => trAll();
+  stgApply();
+  if (bell)
+    $('bellPractice').onclick = () => {
+      bellPractice = null;
+      trainingLaunch({ go: () => studyStart('review', null, bell.position, true) });
+    };
+  if ($('lpProbe')) $('lpProbe').onclick = lpProbeGo;
+  // Vom Brett zurück: dieselbe Karte, dieselbe Stelle.
+  const from = TR.back,
+    card = from && el.querySelector(`[data-td="${CSS.escape(from.td)}"]`);
+  TR.back = null;
+  if (from?.all) return trAll(from);
+  if (from) {
+    window.scrollTo(0, from.y);
+    (card || $('trAll')).focus({ preventScroll: true });
+  }
+  if (from?.td === 'bauern') bsPage();
+  if (from?.td === 'mist') mistPage();
+  if (from?.gr != null) grPage(from.gr);
+  if (from?.lw != null) {
+    lwPage();
+    lwOpen(from.lw);
+  }
 }

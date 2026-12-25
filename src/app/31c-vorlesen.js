@@ -4,240 +4,390 @@
    Codes, damit neue Aufnahmen keinen anderen Pull-Request stören. src/build.py streicht veraltete Einträge.
    Der Knopf erscheint nur auf Deutsch und nur, wenn die ganze Szene aufgenommen ist. Startet nie von selbst.
    Abschnitte tragen data-vl, der Knopf data-vlplay. Wird die Karte neu gezeichnet, läuft der Ton weiter. */
-const VL_FILES=window.__NC?.voices||{}
+const VL_FILES = window.__NC?.voices || {};
 // Aufnahmen nachgeladener Geschichten liegen bei ihrer Geschichte: Absatz → Ordner
-const VL_DIR={}
-const vlSrc=id=>(VL_DIR[id]||window.__NC.audio)+id+'.mp3?v='+VL_FILES[id]
-const VL_END={out:'out',outLose:'lose',outOther:'other'}
-const VL={au:null,k:null,id:null}
-function vlOutcome(s,result){return s.outOther&&['loss','draw'].includes(result)?'outOther':s.task.need==='face'&&result==='loss'?'outLose':'out'}
+const VL_DIR = {};
+const vlSrc = id => (VL_DIR[id] || window.__NC.audio) + id + '.mp3?v=' + VL_FILES[id];
+const VL_END = { out: 'out', outLose: 'lose', outOther: 'other' };
+const VL = { au: null, k: null, id: null };
+function vlOutcome(s, result) {
+  return s.outOther && ['loss', 'draw'].includes(result)
+    ? 'outOther'
+    : s.task.need === 'face' && result === 'loss'
+      ? 'outLose'
+      : 'out';
+}
 // Prolog: Seite → erzählte Absätze. Der Rundgang durch die App ist nicht aufgenommen.
-const VL_PRO={pro1:2,pro2:1,pro5:1,pro6:2}
+const VL_PRO = { pro1: 2, pro2: 1, pro5: 1, pro6: 2 };
 // Mehrere Minispiele erzählen dieselbe Geschichte. Sie ist einmal aufgenommen, unter dem ersten von ihnen.
 // Mit seiner ersten Zeile begrüßt der Gegner dich auch am Brett, die Aufnahme gibt es also schon dort.
-function vlMini(k,x){
- const d=MG[k]
- if(x===1&&d.na&&!d.na.solo)return vlKey(vlWho(d.opp),mgT(d.line))
- return (x>1?Object.keys(MG).find(j=>MG[j].story[x-2]&&mgT(MG[j].story[x-2])===mgT(d.story[x-2])):k)+'-'+x
+function vlMini(k, x) {
+  const d = MG[k];
+  if (x === 1 && d.na && !d.na.solo) return vlKey(vlWho(d.opp), mgT(d.line));
+  return (
+    (x > 1 ? Object.keys(MG).find(j => MG[j].story[x - 2] && mgT(MG[j].story[x - 2]) === mgT(d.story[x - 2])) : k) +
+    '-' +
+    x
+  );
 }
-function vlButton(k){
- const s=hjStep(k),ids=MG[k]?[...(MG[k].line?[1]:[]),...MG[k].story.map((_,i)=>i+2),'say'].map(x=>vlMini(k,x)):VL_PRO[k]?Array.from({length:VL_PRO[k]},(_,i)=>k+'-'+(i+1)):s?[...s.story.map((_,i)=>i+1),...Object.keys(VL_END).filter(e=>s[e]).map(e=>VL_END[e]),'say'].map(x=>k+'-'+x):[]
- if(!HJ_DE()||!window.__NC?.audio||!ids.length)return ''
- if(ids.every(id=>VL_FILES[id]))return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`
- // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
- const state=s?.pack?'none':window.__NC.stories
- return ['missing','failed'].includes(state)&&window.__NC.settings?`<a class="btn vlBtn" href="${esc(window.__NC.settings)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`:state==='loading'?`<p class="hint">${esc(T('voice.wait'))}</p>`:''
+function vlButton(k) {
+  const s = hjStep(k),
+    ids = MG[k]
+      ? [...(MG[k].line ? [1] : []), ...MG[k].story.map((_, i) => i + 2), 'say'].map(x => vlMini(k, x))
+      : VL_PRO[k]
+        ? Array.from({ length: VL_PRO[k] }, (_, i) => k + '-' + (i + 1))
+        : s
+          ? [
+              ...s.story.map((_, i) => i + 1),
+              ...Object.keys(VL_END)
+                .filter(e => s[e])
+                .map(e => VL_END[e]),
+              'say',
+            ].map(x => k + '-' + x)
+          : [];
+  if (!HJ_DE() || !window.__NC?.audio || !ids.length) return '';
+  if (ids.every(id => VL_FILES[id])) return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`;
+  // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
+  const state = s?.pack ? 'none' : window.__NC.stories;
+  return ['missing', 'failed'].includes(state) && window.__NC.settings
+    ? `<a class="btn vlBtn" href="${esc(window.__NC.settings)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`
+    : state === 'loading'
+      ? `<p class="hint">${esc(T('voice.wait'))}</p>`
+      : '';
 }
-const vlSeen=k=>[...document.querySelectorAll(`[data-vlplay="${k}"]`)].find(b=>b.getClientRects().length)
-function vlPaint(){
- document.querySelectorAll('[data-vlplay]').forEach(b=>{
-  const mine=VL.k===b.dataset.vlplay,on=mine&&!VL.au.paused,html=(on?icon('pause'):icon('sound'))+`<span>${esc(T(on?'voice.pause':mine?'voice.go':'voice.play'))}</span>`
-  if(b.__vl!==html)b.innerHTML=b.__vl=html
- })
- document.querySelectorAll('[data-vl]').forEach(p=>p.classList.toggle('vlOn',p.dataset.vl===VL.id))
+const vlSeen = k => [...document.querySelectorAll(`[data-vlplay="${k}"]`)].find(b => b.getClientRects().length);
+function vlPaint() {
+  document.querySelectorAll('[data-vlplay]').forEach(b => {
+    const mine = VL.k === b.dataset.vlplay,
+      on = mine && !VL.au.paused,
+      html =
+        (on ? icon('pause') : icon('sound')) +
+        `<span>${esc(T(on ? 'voice.pause' : mine ? 'voice.go' : 'voice.play'))}</span>`;
+    if (b.__vl !== html) b.innerHTML = b.__vl = html;
+  });
+  document.querySelectorAll('[data-vl]').forEach(p => p.classList.toggle('vlOn', p.dataset.vl === VL.id));
 }
-function vlStop(){
- const au=VL.au
- VL.k=VL.id=VL.say=VLB.role=null
- VLB.q=[]
- if(au){au.pause();au.removeAttribute('src')}
- vlPaint()
+function vlStop() {
+  const au = VL.au;
+  VL.k = VL.id = VL.say = VLB.role = null;
+  VLB.q = [];
+  if (au) {
+    au.pause();
+    au.removeAttribute('src');
+  }
+  vlPaint();
 }
-function vlTo(p){
- VL.say=VLB.role=null
- VLB.q=[]
- VL.au.muted=false
- vlRun(p.dataset.vl)
- p.scrollIntoView({block:'nearest'})
+function vlTo(p) {
+  VL.say = VLB.role = null;
+  VLB.q = [];
+  VL.au.muted = false;
+  vlRun(p.dataset.vl);
+  p.scrollIntoView({ block: 'nearest' });
 }
-function vlRun(id){
- VL.id=id
- VL.au.src=vlSrc(id)
- VL.au.play().catch(e=>{if(VL.k&&e.name!=='AbortError')vlFail()})
- vlPaint()
+function vlRun(id) {
+  VL.id = id;
+  VL.au.src = vlSrc(id);
+  VL.au.play().catch(e => {
+    if (VL.k && e.name !== 'AbortError') vlFail();
+  });
+  vlPaint();
 }
-function vlFail(){if(!VL.k)return;vlStop();hjToast(T('voice.fail'))}
+function vlFail() {
+  if (!VL.k) return;
+  vlStop();
+  hjToast(T('voice.fail'));
+}
 // Absätze der sichtbaren Szene, in der Reihenfolge auf dem Bildschirm
-const vlList=b=>[...b.parentElement.querySelectorAll('[data-vl]')].filter(p=>VL_FILES[p.dataset.vl])
-function vlNext(){
- const b=vlSeen(VL.k),list=b?vlList(b):[],p=list[list.findIndex(x=>x.dataset.vl===VL.id)+1]
- if(p)vlTo(p);else vlStop()
+const vlList = b => [...b.parentElement.querySelectorAll('[data-vl]')].filter(p => VL_FILES[p.dataset.vl]);
+function vlNext() {
+  const b = vlSeen(VL.k),
+    list = b ? vlList(b) : [],
+    p = list[list.findIndex(x => x.dataset.vl === VL.id) + 1];
+  if (p) vlTo(p);
+  else vlStop();
 }
-function vlInit(){
- if(VL.au)return
- // Ein einziges Audio-Element: iOS lässt nur das angetippte Element weiterspielen.
- VL.au=new Audio()
- VL.au.onended=()=>{if(VL.k)vlNext();else vlGo()}
- VL.au.onerror=vlFail
- VL.au.onplay=VL.au.onpause=vlPaint
- // Szene oder Partie verlassen: Ton aus
- VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking())vlStop()}
+function vlInit() {
+  if (VL.au) return;
+  // Ein einziges Audio-Element: iOS lässt nur das angetippte Element weiterspielen.
+  VL.au = new Audio();
+  VL.au.onended = () => {
+    if (VL.k) vlNext();
+    else vlGo();
+  };
+  VL.au.onerror = vlFail;
+  VL.au.onplay = VL.au.onpause = vlPaint;
+  // Szene oder Partie verlassen: Ton aus
+  VL.au.ontimeupdate = () => {
+    if (VL.k ? !vlSeen(VL.k) : VL.say && !vlTalking()) vlStop();
+  };
 }
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
-const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice],'+VLB_CARD)].some(e=>e.getClientRects().length)
-function vlTap(b){
- const k=b.dataset.vlplay
- vlInit()
- if(VL.k===k){
-  if(VL.au.paused)VL.au.play().catch(vlFail);else VL.au.pause()
-  vlPaint()
-  return
- }
- const p=vlList(b)[0]
- if(!p)return
- VL.k=k
- // Manche Szenen beginnen mit einem Geräusch (…-ton), danach folgt der erste Absatz (vlNext).
- if(!VL_FILES[k+'-ton'])return vlTo(p)
- VL.say=VLB.role=null
- VLB.q=[]
- VL.au.muted=false
- vlRun(k+'-ton')
+const vlTalking = () =>
+  view === 'spiel' ||
+  [...document.querySelectorAll('#otext [data-voice],#cobub[data-voice],' + VLB_CARD)].some(
+    e => e.getClientRects().length,
+  );
+function vlTap(b) {
+  const k = b.dataset.vlplay;
+  vlInit();
+  if (VL.k === k) {
+    if (VL.au.paused) VL.au.play().catch(vlFail);
+    else VL.au.pause();
+    vlPaint();
+    return;
+  }
+  const p = vlList(b)[0];
+  if (!p) return;
+  VL.k = k;
+  // Manche Szenen beginnen mit einem Geräusch (…-ton), danach folgt der erste Absatz (vlNext).
+  if (!VL_FILES[k + '-ton']) return vlTo(p);
+  VL.say = VLB.role = null;
+  VLB.q = [];
+  VL.au.muted = false;
+  vlRun(k + '-ton');
 }
-function vlBind(el){
- el.querySelectorAll('[data-vlplay]').forEach(b=>b.onclick=()=>vlTap(b))
- vlPaint()
+function vlBind(el) {
+  el.querySelectorAll('[data-vlplay]').forEach(b => (b.onclick = () => vlTap(b)));
+  vlPaint();
 }
 /* Trainer und Gegner sprechen am Brett. Lob, Kritik und Schlusswort des Trainers haben feste
    Nummern (vlPick). Alles andere erkennt die App am Text der Sprechblase: Figur und Satz ergeben den Namen der Aufnahme.
    Felder, Züge und Zahlen zählen dabei als Lücke „#“, der Name des Spielers fällt weg. Die Aufnahme sagt solche Sätze
    ohne Feld, zu lesen ist es weiterhin. Gibt es keine Aufnahme, bleibt der Satz Text. */
-const vlCoachCan=()=>HJ_DE()&&!!window.__NC?.audio&&COACHES.every(c=>VL_FILES[c.id+'-pr1'])
+const vlCoachCan = () => HJ_DE() && !!window.__NC?.audio && COACHES.every(c => VL_FILES[c.id + '-pr1']);
 // Von Anfang an eingeschaltet, abschalten nur in den persönlichen Einstellungen (ui.voices). Wer dort die Töne am Brett abgestellt und zu den
 // Stimmen nichts gewählt hat, will Ruhe: Dann schweigen auch sie.
-const vlCoachOn=()=>{const v=window.__NC?.ui?.voices;return(v==null?tonOn():String(v)!=='0')&&vlCoachCan()}
+const vlCoachOn = () => {
+  const v = window.__NC?.ui?.voices;
+  return (v == null ? tonOn() : String(v) !== '0') && vlCoachCan();
+};
 // Die Prüfer sind die Trainer selbst, Turmalin heißt im Ordner „turmalin“.
-const vlWho=id=>({turm:'turmalin',frost:'frostine',kasi:'kasimir',kapt:'krummbein'})[id]||id.replace(/^ex_/,'')
+const vlWho = id =>
+  ({ turm: 'turmalin', frost: 'frostine', kasi: 'kasimir', kapt: 'krummbein' })[id] || id.replace(/^ex_/, '');
 // Spielername und Gegnernamen kennt die Aufnahme nicht: Der eine fällt weg, die anderen sind eine Lücke.
-const vlEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
-function vlNorm(t){
- for(const n of CHARS.map(c=>c.n).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp('(?<!\\p{L})'+vlEsc(n)+'(?!\\p{L})','gu'),'#')
- t=t.replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./,'$1: #.').replace(/(die Hauptvariante) [^.]+\./,'$1 #.').replace(/(den Theoriezug) \([^)]+\)/,'$1 (#)')
- // Gegner aus eigenen Partien heißen beliebig
- t=t.replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/,'$1 # $2')
- return t.replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').replace(/#(?:\.|…) ?#/g,'#').trim()
+const vlEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function vlNorm(t) {
+  for (const n of CHARS.map(c => c.n).sort((a, b) => b.length - a.length))
+    t = t.replace(new RegExp('(?<!\\p{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '#');
+  t = t
+    .replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./, '$1: #.')
+    .replace(/(die Hauptvariante) [^.]+\./, '$1 #.')
+    .replace(/(den Theoriezug) \([^)]+\)/, '$1 (#)');
+  // Gegner aus eigenen Partien heißen beliebig
+  t = t.replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/, '$1 # $2');
+  return t
+    .replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g, '#')
+    .replace(/[\s·]+/g, ' ')
+    .replace(/#(?:\.|…) ?#/g, '#')
+    .trim();
 }
-function vlKey(who,t){
- let h=0x811c9dc5
- for(const b of new TextEncoder().encode(who+'|'+vlNorm(t)))h=Math.imul(h^b,0x01000193)>>>0
- return who+'-k'+h.toString(16).padStart(8,'0')
+function vlKey(who, t) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(who + '|' + vlNorm(t))) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+  return who + '-k' + h.toString(16).padStart(8, '0');
 }
 /* Züge werden aus kurzen Aufnahmen zusammengesetzt: „23. Sxg7+“ → „Springer schlägt“, „G7“, „Schach“. Sie stehen im Text immer
    nach einem Doppelpunkt („Dein Fehler: 23. Sg7.“), so passt die Pause dazwischen. */
-const VL_PC={K:'König',D:'Dame',T:'Turm',L:'Läufer',S:'Springer'},VL_BAUER='Bauer'
-const VL_TEILE=[...Object.values(VL_PC),VL_BAUER].flatMap(x=>[x,x+' schlägt']).concat(['D','T','L','S'].map(x=>'wird '+VL_PC[x]),'Kurze Rochade','Lange Rochade','Schach','Matt',[...'ABCDEFGH'].flatMap(f=>[1,2,3,4,5,6,7,8].map(r=>f+r)))
-function vlTeil(who,x){
- let h=0x811c9dc5
- for(const b of new TextEncoder().encode(who+'|Teil|'+x))h=Math.imul(h^b,0x01000193)>>>0
- return who+'-k'+h.toString(16).padStart(8,'0')
+const VL_PC = { K: 'König', D: 'Dame', T: 'Turm', L: 'Läufer', S: 'Springer' },
+  VL_BAUER = 'Bauer';
+const VL_TEILE = [...Object.values(VL_PC), VL_BAUER]
+  .flatMap(x => [x, x + ' schlägt'])
+  .concat(
+    ['D', 'T', 'L', 'S'].map(x => 'wird ' + VL_PC[x]),
+    'Kurze Rochade',
+    'Lange Rochade',
+    'Schach',
+    'Matt',
+    [...'ABCDEFGH'].flatMap(f => [1, 2, 3, 4, 5, 6, 7, 8].map(r => f + r)),
+  );
+function vlTeil(who, x) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(who + '|Teil|' + x)) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+  return who + '-k' + h.toString(16).padStart(8, '0');
 }
 // Zug, Feld oder „Turm auf e8, König auf g8“ in gesprochene Teile. null heißt: nichts davon.
-function vlTeile(t){
- const out=[]
- for(const x of t.split(', ')){
-  const at=/^(König|Dame|Turm|Läufer|Springer|Bauer) auf ([a-h][1-8])$/.exec(x),m=/^(\d+[.…] ?)?(?:(O-O(?:-O)?)|([KDTLS])?[a-h]?[1-8]?(x)?([a-h][1-8])(?:=([DTLS]))?)([+#])?$/.exec(x)
-  if(at)out.push(at[1],at[2].toUpperCase())
-  else if(!m)return null
-  else{
-   const [,nr,ro,pc,cap,sq,to,end]=m
-   if(ro)out.push(ro==='O-O'?'Kurze Rochade':'Lange Rochade')
-   else{if(nr||pc||cap||to)out.push((pc?VL_PC[pc]:VL_BAUER)+(cap?' schlägt':''));out.push(sq.toUpperCase());if(to)out.push('wird '+VL_PC[to])}
-   if(end)out.push(end==='#'?'Matt':'Schach')
+function vlTeile(t) {
+  const out = [];
+  for (const x of t.split(', ')) {
+    const at = /^(König|Dame|Turm|Läufer|Springer|Bauer) auf ([a-h][1-8])$/.exec(x),
+      m = /^(\d+[.…] ?)?(?:(O-O(?:-O)?)|([KDTLS])?[a-h]?[1-8]?(x)?([a-h][1-8])(?:=([DTLS]))?)([+#])?$/.exec(x);
+    if (at) out.push(at[1], at[2].toUpperCase());
+    else if (!m) return null;
+    else {
+      const [, nr, ro, pc, cap, sq, to, end] = m;
+      if (ro) out.push(ro === 'O-O' ? 'Kurze Rochade' : 'Lange Rochade');
+      else {
+        if (nr || pc || cap || to) out.push((pc ? VL_PC[pc] : VL_BAUER) + (cap ? ' schlägt' : ''));
+        out.push(sq.toUpperCase());
+        if (to) out.push('wird ' + VL_PC[to]);
+      }
+      if (end) out.push(end === '#' ? 'Matt' : 'Schach');
+    }
   }
- }
- return out
+  return out;
 }
-const vlHas=(who,t)=>{const k=vlKey(who,t);return VL_FILES[k]?k:''}
+const vlHas = (who, t) => {
+  const k = vlKey(who, t);
+  return VL_FILES[k] ? k : '';
+};
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
 // Mit miss sammelt die Suche statt dessen alle Sätze ohne Aufnahme (tests/stimmen-waechter.cjs).
-function vlFind(who,t,miss){
- const me=hjName(),L=t.split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n|\s·\s/).map(x=>x.trim()).filter(Boolean),out=[]
- const anon=x=>me?x.replace(new RegExp(',? '+vlEsc(me)+'(?!\\p{L})','gu'),''):x
- for(let i=0;i<L.length;){
-  let n=L.length,k=''
-  const z=/^([^:]+): (.+)\.$/.exec(L[i]),parts=z&&vlTeile(z[2]),lead=parts&&vlHas(who,L[i])
-  if(lead){
-   const ids=parts.map(x=>vlTeil(who,x))
-   if(!ids.every(id=>VL_FILES[id])){if(!miss)break;miss.push(L[i++]);continue}
-   out.push(lead,...ids);i++
-   continue
+function vlFind(who, t, miss) {
+  const me = hjName(),
+    L = t
+      .split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n|\s·\s/)
+      .map(x => x.trim())
+      .filter(Boolean),
+    out = [];
+  const anon = x => (me ? x.replace(new RegExp(',? ' + vlEsc(me) + '(?!\\p{L})', 'gu'), '') : x);
+  for (let i = 0; i < L.length;) {
+    let n = L.length,
+      k = '';
+    const z = /^([^:]+): (.+)\.$/.exec(L[i]),
+      parts = z && vlTeile(z[2]),
+      lead = parts && vlHas(who, L[i]);
+    if (lead) {
+      const ids = parts.map(x => vlTeil(who, x));
+      if (!ids.every(id => VL_FILES[id])) {
+        if (!miss) break;
+        miss.push(L[i++]);
+        continue;
+      }
+      out.push(lead, ...ids);
+      i++;
+      continue;
+    }
+    for (; n > i; n--) {
+      const x = L.slice(i, n).join(' ');
+      if ((k = vlHas(who, x) || vlHas(who, anon(x)))) break;
+    }
+    // Ein bloßer Zug wie „3. Sf3“ wird nicht gesprochen, danach geht es weiter.
+    if (!k && /^[#.…\s]*$/.test(vlNorm(L[i]))) {
+      i++;
+      continue;
+    }
+    if (!k) {
+      if (!miss) break;
+      miss.push(L[i++]);
+      continue;
+    }
+    out.push(k);
+    i = n;
   }
-  for(;n>i;n--){const x=L.slice(i,n).join(' ');if(k=vlHas(who,x)||vlHas(who,anon(x)))break}
-  // Ein bloßer Zug wie „3. Sf3“ wird nicht gesprochen, danach geht es weiter.
-  if(!k&&/^[#.…\s]*$/.test(vlNorm(L[i]))){i++;continue}
-  if(!k){if(!miss)break;miss.push(L[i++]);continue}
-  out.push(k);i=n
- }
- return out
+  return out;
 }
-const VLB={q:[],role:null,seen:{}}
+const VLB = { q: [], role: null, seen: {} };
 // Eine neue Ansage ersetzt die alte derselben Person. Der andere darf ausreden.
-function vlSpeak(ids,role){
- VLB.q=VLB.q.filter(x=>x.role!==role)
- VLB.q.push(...ids.map(id=>({id,role})))
- // Kurze Teile vorher holen, damit zwischen Figur und Feld keine Lücke entsteht.
- for(const id of ids.slice(1))fetch(vlSrc(id)).catch(()=>{})
- if(!VL.say||VLB.role===role)vlGo()
+function vlSpeak(ids, role) {
+  VLB.q = VLB.q.filter(x => x.role !== role);
+  VLB.q.push(...ids.map(id => ({ id, role })));
+  // Kurze Teile vorher holen, damit zwischen Figur und Feld keine Lücke entsteht.
+  for (const id of ids.slice(1)) fetch(vlSrc(id)).catch(() => {});
+  if (!VL.say || VLB.role === role) vlGo();
 }
-function vlGo(){
- const x=VLB.q.shift()
- if(!x){VL.say=VLB.role=null;return}
- vlInit()
- VL.say=x.id;VLB.role=x.role
- VL.au.muted=false
- VL.au.src=vlSrc(x.id)
- VL.au.play().catch(e=>{
-  if(e.name==='AbortError')return
-  // Vor der ersten Berührung erlaubt der Browser keinen Ton.
-  VLB.q=[];VL.say=VLB.role=null
-  if(e.name!=='NotAllowedError')stErr(e,'Stimme am Brett')
- })
+function vlGo() {
+  const x = VLB.q.shift();
+  if (!x) {
+    VL.say = VLB.role = null;
+    return;
+  }
+  vlInit();
+  VL.say = x.id;
+  VLB.role = x.role;
+  VL.au.muted = false;
+  VL.au.src = vlSrc(x.id);
+  VL.au.play().catch(e => {
+    if (e.name === 'AbortError') return;
+    // Vor der ersten Berührung erlaubt der Browser keinen Ton.
+    VLB.q = [];
+    VL.say = VLB.role = null;
+    if (e.name !== 'NotAllowedError') stErr(e, 'Stimme am Brett');
+  });
 }
-function vlSay(id){
- // Wer gerade vorlesen lässt, wird nicht unterbrochen.
- if(!vlCoachOn()||!VL_FILES[id]||VL.k)return
- vlSpeak([id],'coach')
+function vlSay(id) {
+  // Wer gerade vorlesen lässt, wird nicht unterbrochen.
+  if (!vlCoachOn() || !VL_FILES[id] || VL.k) return;
+  vlSpeak([id], 'coach');
 }
-const VLB_TEXT='.obtx>p,.cotx>p,.cotx .thinkQ,#cotext'
+const VLB_TEXT = '.obtx>p,.cotx>p,.cotx .thinkQ,#cotext';
 // Unter dem Analysebrett: die Sätze des Trainers, nicht die Zugfolge der Lösung und nichts Zugeklapptes.
-const VLB_CARD='#zen .zcard[data-voice]'
-function vlRead(el){
- let L=el.matches('q')?[el]:[...el.querySelectorAll(el.matches('.zcard')?'.zk,.zlehr,.zfolge,.zbt,.zw:not(.hide)':VLB_TEXT)]
- if(!L.length&&el.matches('.zcard'))L=[$('ztext')]
- return L.map(x=>{
-  // Von der Lösung nur den ersten Zug: „Besser war: 23. Sf6+.“
-  if(x.matches('.zbt')){const w=({Besser:'Besser war: ','Lösung':'Die Lösung: '})[x.firstChild.textContent],m=/^(?:\d+[.…] )?\S+/.exec(x.lastChild.textContent.trim());return w&&m?w+m[0]+'.':''}
-  const c=x.cloneNode(true);c.querySelectorAll('[data-still]').forEach(e=>e.remove());c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}).filter(Boolean).join('\n').trim()
+const VLB_CARD = '#zen .zcard[data-voice]';
+function vlRead(el) {
+  let L = el.matches('q')
+    ? [el]
+    : [...el.querySelectorAll(el.matches('.zcard') ? '.zk,.zlehr,.zfolge,.zbt,.zw:not(.hide)' : VLB_TEXT)];
+  if (!L.length && el.matches('.zcard')) L = [$('ztext')];
+  return L.map(x => {
+    // Von der Lösung nur den ersten Zug: „Besser war: 23. Sf6+.“
+    if (x.matches('.zbt')) {
+      const w = { Besser: 'Besser war: ', 'Lösung': 'Die Lösung: ' }[x.firstChild.textContent],
+        m = /^(?:\d+[.…] )?\S+/.exec(x.lastChild.textContent.trim());
+      return w && m ? w + m[0] + '.' : '';
+    }
+    const c = x.cloneNode(true);
+    c.querySelectorAll('[data-still]').forEach(e => e.remove());
+    c.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+    return c.textContent;
+  })
+    .filter(Boolean)
+    .join('\n')
+    .trim();
 }
-function vlBoard(){
- const now={},on=vlCoachOn()&&!VL.k
- for(const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice],'+VLB_CARD)){
-  if(!el.getClientRects().length)continue
-  const role=el.matches('.cobub,.zcard')?'coach':'foe',who=vlWho(el.dataset.voice),t=vlRead(el)
-  now[role]=who+'|'+t
-  if(!on||!t||now[role]===VLB.seen[role])continue
-  const ids=vlFind(who,t)
-  if(ids.length)vlSpeak(ids,role)
- }
- VLB.seen=now
+function vlBoard() {
+  const now = {},
+    on = vlCoachOn() && !VL.k;
+  for (const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice],' + VLB_CARD)) {
+    if (!el.getClientRects().length) continue;
+    const role = el.matches('.cobub,.zcard') ? 'coach' : 'foe',
+      who = vlWho(el.dataset.voice),
+      t = vlRead(el);
+    now[role] = who + '|' + t;
+    if (!on || !t || now[role] === VLB.seen[role]) continue;
+    const ids = vlFind(who, t);
+    if (ids.length) vlSpeak(ids, role);
+  }
+  VLB.seen = now;
 }
 {
- let due=0
- const watch=new MutationObserver(()=>{if(!due)due=requestAnimationFrame(()=>{due=0;vlBoard()})})
- for(const el of [$('otext'),$('cobub'),document.querySelector('#zen .zcard')])watch.observe(el,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-voice']})
+  let due = 0;
+  const watch = new MutationObserver(() => {
+    if (!due)
+      due = requestAnimationFrame(() => {
+        due = 0;
+        vlBoard();
+      });
+  });
+  for (const el of [$('otext'), $('cobub'), document.querySelector('#zen .zcard')])
+    watch.observe(el, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['class', 'data-voice'],
+    });
 }
 // Zufälliger Satz des Trainers; gibt den Text zurück und spricht ihn.
-function vlPick(c,kind){
- const i=Math.floor(Math.random()*c[kind].length)
- vlSay(c.id+'-'+kind+(i+1))
- return c[kind][i]
+function vlPick(c, kind) {
+  const i = Math.floor(Math.random() * c[kind].length);
+  vlSay(c.id + '-' + kind + (i + 1));
+  return c[kind][i];
 }
 // Handys geben den Ton erst nach einer Berührung frei. Einmal stumm anspielen, damit das Lob nach dem Zug zu hören ist.
-document.addEventListener('pointerup',function free(){
- if(!vlCoachOn()||VL.k)return
- document.removeEventListener('pointerup',free,true)
- if(VL.au)return
- vlInit()
- VL.au.muted=true
- VL.au.src=window.__NC.audio+coach().id+'-pr1.mp3?v='+VL_FILES[coach().id+'-pr1']
- VL.au.play().then(()=>{if(VL.au.muted)VL.au.pause()}).catch(()=>{})
-},true)
+document.addEventListener(
+  'pointerup',
+  function free() {
+    if (!vlCoachOn() || VL.k) return;
+    document.removeEventListener('pointerup', free, true);
+    if (VL.au) return;
+    vlInit();
+    VL.au.muted = true;
+    VL.au.src = window.__NC.audio + coach().id + '-pr1.mp3?v=' + VL_FILES[coach().id + '-pr1'];
+    VL.au
+      .play()
+      .then(() => {
+        if (VL.au.muted) VL.au.pause();
+      })
+      .catch(() => {});
+  },
+  true,
+);
