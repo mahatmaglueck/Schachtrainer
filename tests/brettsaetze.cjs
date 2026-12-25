@@ -78,7 +78,7 @@ function sammeln(){
     'mate.q','mate.r','mate.b','mate.n','mate.p','mate.two','mate.guard','mate.help','mate.pawns','mate.own','mate.pawnsrest','mate.ownrest','mate.all'])an(t0(k),k)
    an(t0('vl.stark'),'an.stark');an(T('vl.strafe'));an(t0('vl.besser'),'an.besser');an(t0('vl.loesung'),'an.loesung');
    for(const x of VL_TEILE)out.push([w,'teil',x,'~'+x,vlTeil(w,x)])
-   for(const x of ['klar besser','etwas besser','ausgeglichen','etwas schlechter','klar schlechter'])an(T('vl.stand',{e:trRaw(x)}))
+   for(const x of ['pp','p','o','m','mm'])an(T('vl.stand.'+x))
    an('Hier verlässt du die Hauptvariante #.','an.book');an(t0('vl.theorie'),'an.theory');an(T('vl.lern'))
    an('Finde den Theoriezug (#).','an.findbook');an('Finde das Matt in #.','an.findmate');an('Finde den besten Zug.')
    an('Das war dein Zug aus der Partie – such einen besseren.');an('# ist nicht der Theoriezug. Versuch es nochmal.','an.nobook');an('# ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2')

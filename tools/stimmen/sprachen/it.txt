@@ -4637,20 +4637,20 @@ gustav: H sette.
 zeigt: H8
 gustav: H otto.
 
-[gustav-kb04c0e79]
-gustav: [warmly] La tua posizione ora è nettamente meglio.
+[gustav-k76b0769e]
+gustav: [warmly] La tua posizione ora è nettamente migliore.
 
-[gustav-kfcccaaf3]
-gustav: [warmly] La tua posizione ora è un po’ meglio.
+[gustav-kde04d554]
+gustav: [warmly] La tua posizione ora è un po’ migliore.
 
-[gustav-k0c616992]
-gustav: [warmly] La tua posizione ora è ausgeglichen.
+[gustav-kbd27ce03]
+gustav: [warmly] La tua posizione ora è in equilibrio.
 
-[gustav-k7dedc807]
-gustav: [warmly] La tua posizione ora è un po’ peggio.
+[gustav-k86b03124]
+gustav: [warmly] La tua posizione ora è un po’ peggiore.
 
-[gustav-k4aab8481]
-gustav: [warmly] La tua posizione ora è nettamente peggio.
+[gustav-kcbcbd64a]
+gustav: [warmly] La tua posizione ora è nettamente peggiore.
 
 [gustav-k07dff004]
 zeigt: Qui lasci la linea principale #.
@@ -5166,20 +5166,20 @@ erna: H sette.
 zeigt: H8
 erna: H otto.
 
-[erna-kd7c2cc43]
-erna: [warmly] La tua posizione ora è nettamente meglio.
+[erna-k4bac6904]
+erna: [warmly] La tua posizione ora è nettamente migliore.
 
-[erna-k739ac8e9]
-erna: [warmly] La tua posizione ora è un po’ meglio.
+[erna-k6280b5ae]
+erna: [warmly] La tua posizione ora è un po’ migliore.
 
-[erna-k2d84da84]
-erna: [warmly] La tua posizione ora è ausgeglichen.
+[erna-kdb75e8d5]
+erna: [warmly] La tua posizione ora è in equilibrio.
 
-[erna-k0793bc91]
-erna: [warmly] La tua posizione ora è un po’ peggio.
+[erna-kabfdd2fa]
+erna: [warmly] La tua posizione ora è un po’ peggiore.
 
-[erna-k1ec22677]
-erna: [warmly] La tua posizione ora è nettamente peggio.
+[erna-kad21b574]
+erna: [warmly] La tua posizione ora è nettamente peggiore.
 
 [erna-k92e2852a]
 zeigt: Qui lasci la linea principale #.
@@ -5695,20 +5695,20 @@ theo: H sette.
 zeigt: H8
 theo: H otto.
 
-[theo-k4861a781]
-theo: [calmly] La tua posizione ora è nettamente meglio.
+[theo-k9c52d8f6]
+theo: [calmly] La tua posizione ora è nettamente migliore.
 
-[theo-k701bc01b]
-theo: [calmly] La tua posizione ora è un po’ meglio.
+[theo-ka774abcc]
+theo: [calmly] La tua posizione ora è un po’ migliore.
 
-[theo-ke5ab465a]
-theo: [calmly] La tua posizione ora è ausgeglichen.
+[theo-k62e0a00b]
+theo: [calmly] La tua posizione ora è in equilibrio.
 
-[theo-kadb9804f]
-theo: [calmly] La tua posizione ora è un po’ peggio.
+[theo-k02b2f16c]
+theo: [calmly] La tua posizione ora è un po’ peggiore.
 
-[theo-keb8e0849]
-theo: [calmly] La tua posizione ora è nettamente peggio.
+[theo-k121b4dd2]
+theo: [calmly] La tua posizione ora è nettamente peggiore.
 
 [theo-kbba9e7fc]
 zeigt: Qui lasci la linea principale #.
@@ -6228,20 +6228,20 @@ fridolin: H sette.
 zeigt: H8
 fridolin: H otto.
 
-[fridolin-kfef0ef2e]
-fridolin: [dryly] La tua posizione ora è nettamente meglio.
+[fridolin-k6a6b3c05]
+fridolin: [dryly] La tua posizione ora è nettamente migliore.
 
-[fridolin-ka0a1f1b8]
-fridolin: [dryly] La tua posizione ora è un po’ meglio.
+[fridolin-k1740fb9b]
+fridolin: [dryly] La tua posizione ora è un po’ migliore.
 
-[fridolin-kf89cd1eb]
-fridolin: [dryly] La tua posizione ora è ausgeglichen.
+[fridolin-k2fee693c]
+fridolin: [dryly] La tua posizione ora è in equilibrio.
 
-[fridolin-kc5401824]
-fridolin: [dryly] La tua posizione ora è un po’ peggio.
+[fridolin-kcd5cd6b3]
+fridolin: [dryly] La tua posizione ora è un po’ peggiore.
 
-[fridolin-k45a78ef6]
-fridolin: [dryly] La tua posizione ora è nettamente peggio.
+[fridolin-keb9dde49]
+fridolin: [dryly] La tua posizione ora è nettamente peggiore.
 
 [fridolin-k82033c23]
 zeigt: Qui lasci la linea principale #.
@@ -6757,20 +6757,20 @@ irina: H sette.
 zeigt: H8
 irina: H otto.
 
-[irina-kd26c71b6]
-irina: [coolly] La tua posizione ora è nettamente meglio.
+[irina-k79cb3edd]
+irina: [coolly] La tua posizione ora è nettamente migliore.
 
-[irina-kdf00ad80]
-irina: [coolly] La tua posizione ora è un po’ meglio.
+[irina-kb4def453]
+irina: [coolly] La tua posizione ora è un po’ migliore.
 
-[irina-k03b532b3]
-irina: [coolly] La tua posizione ora è ausgeglichen.
+[irina-k29fdf2c4]
+irina: [coolly] La tua posizione ora è in equilibrio.
 
-[irina-k0d3c44ec]
-irina: [coolly] La tua posizione ora è un po’ peggio.
+[irina-k491d6ddb]
+irina: [coolly] La tua posizione ora è un po’ peggiore.
 
-[irina-k619e325e]
-irina: [coolly] La tua posizione ora è nettamente peggio.
+[irina-ke4bd2bd1]
+irina: [coolly] La tua posizione ora è nettamente peggiore.
 
 [irina-k5389f4bb]
 zeigt: Qui lasci la linea principale #.

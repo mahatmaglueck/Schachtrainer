@@ -4643,8 +4643,8 @@ gustav: [warmly] A tua posição está agora claramente melhor.
 [gustav-k47f15169]
 gustav: [warmly] A tua posição está agora um pouco melhor.
 
-[gustav-k5cc36f2d]
-gustav: [warmly] A tua posição está agora ausgeglichen.
+[gustav-ka8d66d97]
+gustav: [warmly] A tua posição está agora equilibrada.
 
 [gustav-ka94a21ca]
 gustav: [warmly] A tua posição está agora um pouco pior.
@@ -5172,8 +5172,8 @@ erna: [warmly] A tua posição está agora claramente melhor.
 [erna-k5b2d461f]
 erna: [warmly] A tua posição está agora um pouco melhor.
 
-[erna-k32a310f7]
-erna: [warmly] A tua posição está agora ausgeglichen.
+[erna-k04bc3921]
+erna: [warmly] A tua posição está agora equilibrada.
 
 [erna-k1cb8db00]
 erna: [warmly] A tua posição está agora um pouco pior.
@@ -5701,8 +5701,8 @@ theo: [calmly] A tua posição está agora claramente melhor.
 [theo-k50ef98c1]
 theo: [calmly] A tua posição está agora um pouco melhor.
 
-[theo-kfff2c005]
-theo: [calmly] A tua posição está agora ausgeglichen.
+[theo-ke092414f]
+theo: [calmly] A tua posição está agora equilibrada.
 
 [theo-ka76e5a82]
 theo: [calmly] A tua posição está agora um pouco pior.
@@ -6234,8 +6234,8 @@ fridolin: [dryly] A tua posição está agora claramente melhor.
 [fridolin-k094a33f6]
 fridolin: [dryly] A tua posição está agora um pouco melhor.
 
-[fridolin-k006ac450]
-fridolin: [dryly] A tua posição está agora ausgeglichen.
+[fridolin-kb995f8dc]
+fridolin: [dryly] A tua posição está agora equilibrada.
 
 [fridolin-k608286a5]
 fridolin: [dryly] A tua posição está agora um pouco pior.
@@ -6763,8 +6763,8 @@ irina: [coolly] A tua posição está agora claramente melhor.
 [irina-k4eb1568e]
 irina: [coolly] A tua posição está agora um pouco melhor.
 
-[irina-k2a17d5a8]
-irina: [coolly] A tua posição está agora ausgeglichen.
+[irina-kc631d5d4]
+irina: [coolly] A tua posição está agora equilibrada.
 
 [irina-k6943475d]
 irina: [coolly] A tua posição está agora um pouco pior.

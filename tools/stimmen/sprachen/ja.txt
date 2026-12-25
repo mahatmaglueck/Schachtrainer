@@ -4605,20 +4605,20 @@ gustav: エイチ7。
 zeigt: H8
 gustav: エイチ8。
 
-[gustav-k22fef09d]
-gustav: [warmly] 君の局面は今明らかに良いだよ。
+[gustav-ka27b4556]
+gustav: [warmly] 君の局面は今、はっきり優勢だよ。
 
-[gustav-k9014a301]
-gustav: [warmly] 君の局面は今やや良いだよ。
+[gustav-kffe6a1cf]
+gustav: [warmly] 君の局面は今、少し優勢だよ。
 
-[gustav-k3989bd3a]
-gustav: [warmly] 君の局面は今ausgeglichenだよ。
+[gustav-k91760e64]
+gustav: [warmly] 君の局面は今、互角だよ。
 
-[gustav-ke5eba4b3]
-gustav: [warmly] 君の局面は今やや悪いだよ。
+[gustav-kcf30537b]
+gustav: [warmly] 君の局面は今、少し不利だよ。
 
-[gustav-k737ca16f]
-gustav: [warmly] 君の局面は今明らかに悪いだよ。
+[gustav-kbe4fd8d6]
+gustav: [warmly] 君の局面は今、はっきり不利だよ。
 
 [gustav-k75309afe]
 zeigt: ここであなたは # の本線から外れます。
@@ -5134,20 +5134,20 @@ erna: エイチ7。
 zeigt: H8
 erna: エイチ8。
 
-[erna-k006ad0cb]
-erna: [warmly] 君の局面は今明らかに良いだよ。
+[erna-k61577a20]
+erna: [warmly] 君の局面は今、はっきり優勢だよ。
 
-[erna-k290d4c87]
-erna: [warmly] 君の局面は今やや良いだよ。
+[erna-k045049a9]
+erna: [warmly] 君の局面は今、少し優勢だよ。
 
-[erna-kc4fc6ae4]
-erna: [warmly] 君の局面は今ausgeglichenだよ。
+[erna-k9aff2cb2]
+erna: [warmly] 君の局面は今、互角だよ。
 
-[erna-k66052e11]
-erna: [warmly] 君の局面は今やや悪いだよ。
+[erna-k1eb09c39]
+erna: [warmly] 君の局面は今、少し不利だよ。
 
-[erna-kcc7a1fb5]
-erna: [warmly] 君の局面は今明らかに悪いだよ。
+[erna-kc6a6d9ac]
+erna: [warmly] 君の局面は今、はっきり不利だよ。
 
 [erna-kc13872d8]
 zeigt: ここであなたは # の本線から外れます。
@@ -5663,20 +5663,20 @@ theo: エイチ7。
 zeigt: H8
 theo: エイチ8。
 
-[theo-kd51d4d05]
-theo: [calmly] 君の局面は今明らかに良いだよ。
+[theo-k1db0305e]
+theo: [calmly] 君の局面は今、はっきり優勢だよ。
 
-[theo-k5674f119]
-theo: [calmly] 君の局面は今やや良いだよ。
+[theo-kb1083247]
+theo: [calmly] 君の局面は今、少し優勢だよ。
 
-[theo-k7e83c102]
-theo: [calmly] 君の局面は今ausgeglichenだよ。
+[theo-k86cf637c]
+theo: [calmly] 君の局面は今、互角だよ。
 
-[theo-k2a166bcb]
-theo: [calmly] 君の局面は今やや悪いだよ。
+[theo-kb68e7433]
+theo: [calmly] 君の局面は今、少し不利だよ。
 
-[theo-kccae2237]
-theo: [calmly] 君の局面は今明らかに悪いだよ。
+[theo-k1027adde]
+theo: [calmly] 君の局面は今、はっきり不利だよ。
 
 [theo-k2ba9b5b6]
 zeigt: ここであなたは # の本線から外れます。
@@ -6196,20 +6196,20 @@ fridolin: エイチ7。
 zeigt: H8
 fridolin: エイチ8。
 
-[fridolin-kafd2781c]
-fridolin: [dryly] 君の局面は今明らかに良いだよ。
+[fridolin-kb5bcd911]
+fridolin: [dryly] 君の局面は今、はっきり優勢だよ。
 
-[fridolin-k76dc5cf4]
-fridolin: [dryly] 君の局面は今やや良いだよ。
+[fridolin-k82cd40d8]
+fridolin: [dryly] 君の局面は今、少し優勢だよ。
 
-[fridolin-kb654c16b]
-fridolin: [dryly] 君の局面は今ausgeglichenだよ。
+[fridolin-kf23643a3]
+fridolin: [dryly] 君の局面は今、互角だよ。
 
-[fridolin-k922338a6]
-fridolin: [dryly] 君の局面は今やや悪いだよ。
+[fridolin-k65da2b44]
+fridolin: [dryly] 君の局面は今、少し不利だよ。
 
-[fridolin-k15ec27ae]
-fridolin: [dryly] 君の局面は今明らかに悪いだよ。
+[fridolin-kcc0899a1]
+fridolin: [dryly] 君の局面は今、はっきり不利だよ。
 
 [fridolin-kfa24046d]
 zeigt: ここであなたは # の本線から外れます。
@@ -6725,20 +6725,20 @@ irina: エイチ7。
 zeigt: H8
 irina: エイチ8。
 
-[irina-k37be8b44]
-irina: [coolly] 君の局面は今明らかに良いだよ。
+[irina-k89c5a079]
+irina: [coolly] 君の局面は今、はっきり優勢だよ。
 
-[irina-k0337878c]
-irina: [coolly] 君の局面は今やや良いだよ。
+[irina-k2e6cfd10]
+irina: [coolly] 君の局面は今、少し優勢だよ。
 
-[irina-kf8401c73]
-irina: [coolly] 君の局面は今ausgeglichenだよ。
+[irina-kc43632bb]
+irina: [coolly] 君の局面は今、互角だよ。
 
-[irina-k7d166a5e]
-irina: [coolly] 君の局面は今やや悪いだよ。
+[irina-k9fc1e73c]
+irina: [coolly] 君の局面は今、少し不利だよ。
 
-[irina-k262cc8f6]
-irina: [coolly] 君の局面は今明らかに悪いだよ。
+[irina-k68143ea9]
+irina: [coolly] 君の局面は今、はっきり不利だよ。
 
 [irina-k10a99145]
 zeigt: ここであなたは # の本線から外れます。

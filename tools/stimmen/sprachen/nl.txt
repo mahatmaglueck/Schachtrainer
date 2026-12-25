@@ -4643,8 +4643,8 @@ gustav: [warmly] Je stelling is nu duidelijk beter.
 [gustav-kd9bb5df6]
 gustav: [warmly] Je stelling is nu iets beter.
 
-[gustav-kc513620a]
-gustav: [warmly] Je stelling is nu ausgeglichen.
+[gustav-kb8d92cab]
+gustav: [warmly] Je stelling is nu gelijk.
 
 [gustav-k93e873f2]
 gustav: [warmly] Je stelling is nu iets slechter.
@@ -5172,8 +5172,8 @@ erna: [warmly] Je stelling is nu duidelijk beter.
 [erna-kcf9754a8]
 erna: [warmly] Je stelling is nu iets beter.
 
-[erna-kd97d318c]
-erna: [warmly] Je stelling is nu ausgeglichen.
+[erna-k78a271bd]
+erna: [warmly] Je stelling is nu gelijk.
 
 [erna-k2741214c]
 erna: [warmly] Je stelling is nu iets slechter.
@@ -5701,8 +5701,8 @@ theo: [calmly] Je stelling is nu duidelijk beter.
 [theo-kd0cc8bee]
 theo: [calmly] Je stelling is nu iets beter.
 
-[theo-k2c2321d2]
-theo: [calmly] Je stelling is nu ausgeglichen.
+[theo-k3b5c4173]
+theo: [calmly] Je stelling is nu gelijk.
 
 [theo-k3ca6927a]
 theo: [calmly] Je stelling is nu iets slechter.
@@ -6234,8 +6234,8 @@ fridolin: [dryly] Je stelling is nu duidelijk beter.
 [fridolin-kbb293193]
 fridolin: [dryly] Je stelling is nu iets beter.
 
-[fridolin-k99ca3847]
-fridolin: [dryly] Je stelling is nu ausgeglichen.
+[fridolin-kea544eb6]
+fridolin: [dryly] Je stelling is nu gelijk.
 
 [fridolin-k31796351]
 fridolin: [dryly] Je stelling is nu iets slechter.
@@ -6763,8 +6763,8 @@ irina: [coolly] Je stelling is nu duidelijk beter.
 [irina-ke70bcccb]
 irina: [coolly] Je stelling is nu iets beter.
 
-[irina-kb01983cf]
-irina: [coolly] Je stelling is nu ausgeglichen.
+[irina-kfc2171be]
+irina: [coolly] Je stelling is nu gelijk.
 
 [irina-k0417abb9]
 irina: [coolly] Je stelling is nu iets slechter.

@@ -4603,20 +4603,20 @@ gustav: H siedem.
 zeigt: H8
 gustav: H osiem.
 
-[gustav-k1d902575]
-gustav: [warmly] Twoja pozycja jest teraz wyraźnie lepiej.
+[gustav-k2f6e84f1]
+gustav: [warmly] Twoja pozycja jest teraz wyraźnie lepsza.
 
-[gustav-k43919808]
-gustav: [warmly] Twoja pozycja jest teraz trochę lepiej.
+[gustav-keaf602dc]
+gustav: [warmly] Twoja pozycja jest teraz trochę lepsza.
 
-[gustav-k6d5ce78b]
-gustav: [warmly] Twoja pozycja jest teraz ausgeglichen.
+[gustav-k1083f6ea]
+gustav: [warmly] Twoja pozycja jest teraz równa.
 
-[gustav-k0d832cba]
-gustav: [warmly] Twoja pozycja jest teraz trochę gorzej.
+[gustav-kca3f3139]
+gustav: [warmly] Twoja pozycja jest teraz trochę gorsza.
 
-[gustav-kf3ec9d63]
-gustav: [warmly] Twoja pozycja jest teraz wyraźnie gorzej.
+[gustav-k15d01d08]
+gustav: [warmly] Twoja pozycja jest teraz wyraźnie gorsza.
 
 [gustav-k272553af]
 zeigt: Tu opuszczasz główny wariant #.
@@ -5132,20 +5132,20 @@ erna: H siedem.
 zeigt: H8
 erna: H osiem.
 
-[erna-k90c7e7af]
-erna: [warmly] Twoja pozycja jest teraz wyraźnie lepiej.
+[erna-k4c56bd5f]
+erna: [warmly] Twoja pozycja jest teraz wyraźnie lepsza.
 
-[erna-kf6b7a05e]
-erna: [warmly] Twoja pozycja jest teraz trochę lepiej.
+[erna-k79c219de]
+erna: [warmly] Twoja pozycja jest teraz trochę lepsza.
 
-[erna-k98b11645]
-erna: [warmly] Twoja pozycja jest teraz ausgeglichen.
+[erna-k0a837fac]
+erna: [warmly] Twoja pozycja jest teraz równa.
 
-[erna-k4bf06c80]
-erna: [warmly] Twoja pozycja jest teraz trochę gorzej.
+[erna-k96c1e327]
+erna: [warmly] Twoja pozycja jest teraz trochę gorsza.
 
-[erna-k77032e5d]
-erna: [warmly] Twoja pozycja jest teraz wyraźnie gorzej.
+[erna-k84cafe82]
+erna: [warmly] Twoja pozycja jest teraz wyraźnie gorsza.
 
 [erna-k7b1a0141]
 zeigt: Tu opuszczasz główny wariant #.
@@ -5661,20 +5661,20 @@ theo: H siedem.
 zeigt: H8
 theo: H osiem.
 
-[theo-k20f5306d]
-theo: [calmly] Twoja pozycja jest teraz wyraźnie lepiej.
+[theo-k190f8779]
+theo: [calmly] Twoja pozycja jest teraz wyraźnie lepsza.
 
-[theo-k09307970]
-theo: [calmly] Twoja pozycja jest teraz trochę lepiej.
+[theo-k4a4da9d4]
+theo: [calmly] Twoja pozycja jest teraz trochę lepsza.
 
-[theo-kf6a20e53]
-theo: [calmly] Twoja pozycja jest teraz ausgeglichen.
+[theo-k70a3c562]
+theo: [calmly] Twoja pozycja jest teraz równa.
 
-[theo-k0246ac62]
-theo: [calmly] Twoja pozycja jest teraz trochę gorzej.
+[theo-k58e88c11]
+theo: [calmly] Twoja pozycja jest teraz trochę gorsza.
 
-[theo-kb9a1f41b]
-theo: [calmly] Twoja pozycja jest teraz wyraźnie gorzej.
+[theo-kbed64730]
+theo: [calmly] Twoja pozycja jest teraz wyraźnie gorsza.
 
 [theo-k3d6831e7]
 zeigt: Tu opuszczasz główny wariant #.
@@ -6194,20 +6194,20 @@ fridolin: H siedem.
 zeigt: H8
 fridolin: H osiem.
 
-[fridolin-k54d64e6a]
-fridolin: [dryly] Twoja pozycja jest teraz wyraźnie lepiej.
+[fridolin-k2a2af022]
+fridolin: [dryly] Twoja pozycja jest teraz wyraźnie lepsza.
 
-[fridolin-k5e6b3f9f]
-fridolin: [dryly] Twoja pozycja jest teraz trochę lepiej.
+[fridolin-k3d50c18f]
+fridolin: [dryly] Twoja pozycja jest teraz trochę lepsza.
 
-[fridolin-k3503c568]
-fridolin: [dryly] Twoja pozycja jest teraz ausgeglichen.
+[fridolin-k5049940d]
+fridolin: [dryly] Twoja pozycja jest teraz równa.
 
-[fridolin-k12cf0ead]
-fridolin: [dryly] Twoja pozycja jest teraz trochę gorzej.
+[fridolin-kc3bfabf2]
+fridolin: [dryly] Twoja pozycja jest teraz trochę gorsza.
 
-[fridolin-kde1a196c]
-fridolin: [dryly] Twoja pozycja jest teraz wyraźnie gorzej.
+[fridolin-k3ded46eb]
+fridolin: [dryly] Twoja pozycja jest teraz wyraźnie gorsza.
 
 [fridolin-kfcda0a4a]
 zeigt: Tu opuszczasz główny wariant #.
@@ -6723,20 +6723,20 @@ irina: H siedem.
 zeigt: H8
 irina: H osiem.
 
-[irina-k9b238562]
-irina: [coolly] Twoja pozycja jest teraz wyraźnie lepiej.
+[irina-k2ce9c82a]
+irina: [coolly] Twoja pozycja jest teraz wyraźnie lepsza.
 
-[irina-k608d10c7]
-irina: [coolly] Twoja pozycja jest teraz trochę lepiej.
+[irina-k38dc3d87]
+irina: [coolly] Twoja pozycja jest teraz trochę lepsza.
 
-[irina-k6d308710]
-irina: [coolly] Twoja pozycja jest teraz ausgeglichen.
+[irina-kdbd836c5]
+irina: [coolly] Twoja pozycja jest teraz równa.
 
-[irina-kf622a695]
-irina: [coolly] Twoja pozycja jest teraz trochę gorzej.
+[irina-ka9d7eaaa]
+irina: [coolly] Twoja pozycja jest teraz trochę gorsza.
 
-[irina-k55511fe4]
-irina: [coolly] Twoja pozycja jest teraz wyraźnie gorzej.
+[irina-k1aa0a173]
+irina: [coolly] Twoja pozycja jest teraz wyraźnie gorsza.
 
 [irina-k37b2d7a2]
 zeigt: Tu opuszczasz główny wariant #.

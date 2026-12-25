@@ -4643,8 +4643,8 @@ gustav: [warmly] 你的局面现在明显更好。
 [gustav-k4e5687ca]
 gustav: [warmly] 你的局面现在略好。
 
-[gustav-k05ad5c2f]
-gustav: [warmly] 你的局面现在ausgeglichen。
+[gustav-kaaafd9da]
+gustav: [warmly] 你的局面现在是均势。
 
 [gustav-k61385b0b]
 gustav: [warmly] 你的局面现在略差。
@@ -5172,8 +5172,8 @@ erna: [warmly] 你的局面现在明显更好。
 [erna-k2294e814]
 erna: [warmly] 你的局面现在略好。
 
-[erna-k79ace6d1]
-erna: [warmly] 你的局面现在ausgeglichen。
+[erna-ke25e0fb0]
+erna: [warmly] 你的局面现在是均势。
 
 [erna-k82dc3bbd]
 erna: [warmly] 你的局面现在略差。
@@ -5701,8 +5701,8 @@ theo: [calmly] 你的局面现在明显更好。
 [theo-kabfa4df2]
 theo: [calmly] 你的局面现在略好。
 
-[theo-kb7ed19c7]
-theo: [calmly] 你的局面现在ausgeglichen。
+[theo-ke34413b2]
+theo: [calmly] 你的局面现在是均势。
 
 [theo-k933b8613]
 theo: [calmly] 你的局面现在略差。
@@ -6234,8 +6234,8 @@ fridolin: [dryly] 你的局面现在明显更好。
 [fridolin-kd130203f]
 fridolin: [dryly] 你的局面现在略好。
 
-[fridolin-k50e66766]
-fridolin: [dryly] 你的局面现在ausgeglichen。
+[fridolin-k1decb1f1]
+fridolin: [dryly] 你的局面现在是均势。
 
 [fridolin-k590dccc2]
 fridolin: [dryly] 你的局面现在略差。
@@ -6763,8 +6763,8 @@ irina: [coolly] 你的局面现在明显更好。
 [irina-ke8c79e07]
 irina: [coolly] 你的局面现在略好。
 
-[irina-k8466f1be]
-irina: [coolly] 你的局面现在ausgeglichen。
+[irina-k4ecc4a89]
+irina: [coolly] 你的局面现在是均势。
 
 [irina-k4431e26a]
 irina: [coolly] 你的局面现在略差。
