@@ -67,7 +67,7 @@ function vlInit(){
  VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking())vlStop()}
 }
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
-const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')].some(e=>e.getClientRects().length)
+const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice],'+VLB_CARD)].some(e=>e.getClientRects().length)
 function vlTap(b){
  const k=b.dataset.vlplay
  vlInit()
@@ -104,7 +104,8 @@ const vlWho=id=>({turm:'turmalin',frost:'frostine',kasi:'kasimir',kapt:'krummbei
 const vlEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 function vlNorm(t){
  for(const n of CHARS.map(c=>c.n).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp('(?<!\\p{L})'+vlEsc(n)+'(?!\\p{L})','gu'),'#')
- return t.replace(/(Figuren (?:versteckt|auf)): [^.]+\./,'$1: #.').replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').trim()
+ t=t.replace(/(Figuren (?:versteckt|auf)|Mehrere Ziele auf einmal): [^.]+\./,'$1: #.').replace(/(die Hauptvariante) [^.]+\./,'$1 #.').replace(/(den Theoriezug) \([^)]+\)/,'$1 (#)')
+ return t.replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').replace(/#(?:\.|…) ?#/g,'#').trim()
 }
 function vlKey(who,t){
  let h=0x811c9dc5
@@ -119,6 +120,8 @@ function vlFind(who,t){
  for(let i=0;i<L.length;){
   let n=L.length,k=''
   for(;n>i;n--){const x=L.slice(i,n).join(' ');if(k=vlHas(who,x)||vlHas(who,anon(x)))break}
+  // Ein bloßer Zug wie „3. Sf3“ wird nicht gesprochen, danach geht es weiter.
+  if(!k&&/^[#.…\s]*$/.test(vlNorm(L[i]))){i++;continue}
   if(!k)break
   out.push(k);i=n
  }
@@ -151,15 +154,18 @@ function vlSay(id){
  vlSpeak([id],'coach')
 }
 const VLB_TEXT='.obtx>p,.cotx>p,.cotx .thinkQ,#cotext'
+// Unter dem Analysebrett: die Sätze des Trainers, nicht die Zugfolge der Lösung und nichts Zugeklapptes.
+const VLB_CARD='#zen .zcard[data-voice]'
 function vlRead(el){
- const L=el.matches('q')?[el]:[...el.querySelectorAll(VLB_TEXT)]
+ let L=el.matches('q')?[el]:[...el.querySelectorAll(el.matches('.zcard')?'.zk,.zlehr,.zw:not(.hide)':VLB_TEXT)]
+ if(!L.length&&el.matches('.zcard'))L=[$('ztext')]
  return L.map(x=>{const c=x.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}).join('\n').trim()
 }
 function vlBoard(){
  const now={},on=vlCoachOn()&&!VL.k
- for(const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')){
+ for(const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice],'+VLB_CARD)){
   if(!el.getClientRects().length)continue
-  const role=el.matches('.cobub')?'coach':'foe',who=vlWho(el.dataset.voice),t=vlRead(el)
+  const role=el.matches('.cobub,.zcard')?'coach':'foe',who=vlWho(el.dataset.voice),t=vlRead(el)
   now[role]=who+'|'+t
   if(!on||!t||now[role]===VLB.seen[role])continue
   const ids=vlFind(who,t)
@@ -170,7 +176,7 @@ function vlBoard(){
 {
  let due=0
  const watch=new MutationObserver(()=>{if(!due)due=requestAnimationFrame(()=>{due=0;vlBoard()})})
- for(const id of ['otext','cobub'])watch.observe($(id),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-voice']})
+ for(const el of [$('otext'),$('cobub'),document.querySelector('#zen .zcard')])watch.observe(el,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-voice']})
 }
 // Zufälliger Satz des Trainers; gibt den Text zurück und spricht ihn.
 function vlPick(c,kind){
