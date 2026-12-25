@@ -1,7 +1,7 @@
 # Bild-Vorlagen: Tag des Puzzles (Gemini)
 
-Zuerst `quests/figuren.jpg`, `quests/nb1.jpg` und `figuren/kai/portrait.jpg` hochladen, dann den Stil-Text senden, danach je Bild einen Szenen-Text.
-Fertige Bilder: Querformat 3:2, 1000 × 667 Pixel, als `puzzle1.jpg` und `puzzle2.jpg` in diesen Ordner.
+Zuerst `inhalte/geschichten/bilder/figuren.jpg`, `img/hero/nb1.jpg` und `inhalte/figuren/kai/portrait.jpg` hochladen, dann den Stil-Text senden, danach je Bild einen Szenen-Text.
+Fertige Bilder: Querformat 3:2, 1000 × 667 Pixel, als `bild-1.jpg` und `bild-2.jpg` in diesen Ordner.
 
 ## Stil
 
