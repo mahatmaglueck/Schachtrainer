@@ -247,6 +247,25 @@ function setView0(v) {
   BOOT = false;
   setMode(['drill', 'learn'].includes(mode) ? mode : 'learn', true);
 }
+/* Noch einmal auf den Reiter, in dem man schon ist: zurück zur ersten Seite des Bereichs. „Heute“, „Trainieren“ und „Profil“
+   machen das von selbst, „Spielen“ und „Reise“ merken sich ihre Unterseite. Eine laufende Partie wird dabei gespeichert,
+   nur eine Live-Partie auf Lichess hält einen fest (setView). */
+function tabAgain(t) {
+  const deep =
+    t === 'spielen'
+      ? view === 'spiel' && (!SPV.sel || SPV.d || SPV.tab !== 'list')
+      : t === 'held' && (HJ.open || HJ.diary);
+  if (!deep) return;
+  if (t === 'held') {
+    HJ.open = HJ.read = null;
+    HJ.diary = false;
+    JR.at = {};
+  } else {
+    SPV.d = SPV.ask = SPV.trigger = SPV.back = null;
+    SP.startMoves = null;
+  }
+  if (view === 'spiel' || view === 'held') setView(view);
+}
 // Ein Reiter öffnet seine Seite immer oben, egal wie weit man vorher gescrollt hatte.
 // Ein Reiter öffnet seinen Bereich von vorn. Zur selben Karte führt nur „Zurück“.
 $('sw')
@@ -255,6 +274,7 @@ $('sw')
     b =>
       (b.onclick = () => {
         TR.back = null;
+        if (b.classList.contains('on')) tabAgain(b.dataset.v);
         goTab(b.dataset.v);
         if (b.classList.contains('on')) window.scrollTo(0, 0);
       }),

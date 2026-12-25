@@ -6,6 +6,7 @@
 - „Vorlesen“ gibt es für die Reise, die Saison, den Narrenkalender und die Minispiele in jeder Sprache. Die Rollen sind verteilt wie auf Deutsch.
 - Auf Deutsch haben alle fünf Trainer eine Stimme. Oma Erna und alle Gegner sprechen in jeder Sprache, Gustav in allen außer Niederländisch und Polnisch. Wer noch keine Stimme hat, bleibt Text.
 - Deine Nextcloud holt nur die Sprachen, die bei euch jemand benutzt. Übertragen wird dabei nichts über dich.
+- Tippst du noch einmal auf den Hauptknopf, in dessen Bereich du schon bist, kommst du zu dessen erster Seite zurück. Bei „Spielen“ und „Reise“ passierte da bisher nichts. Eine laufende Partie bleibt gespeichert.
 - Partieanalyse: Einige Sätze standen in anderen Sprachen noch auf Deutsch da, etwa „Damit bestrafst du den Fehler deines Gegners“. Sie sind jetzt übersetzt.
 - Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele, begleiten dich bei den Lernkarten und beim Üben eigener Fehler und nennen nach dem Rätsel das Motiv.
 - In der Trainerprüfung spricht der Prüfer selbst, und zu vielen Eröffnungen erzählt dein Trainer, woher der Name kommt.
