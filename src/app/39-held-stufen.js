@@ -65,9 +65,9 @@ try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
 function stgResetAsk(){
  askBox(stT(['Fortschritt zurücksetzen','Reset progress']),{icon:'warn',danger:true,yes:stT(['Zurücksetzen','Reset']),
   text:stT(['Reise, Elo, Erfolge, Serien und Lernfortschritt werden gelöscht – auf allen Geräten. Deine gespeicherten Partien bleiben. Das lässt sich nicht rückgängig machen.','Journey, Elo, achievements, streaks and learning progress will be deleted – on all devices. Your saved games stay. This cannot be undone.']),run:async()=>{clearTimeout(hjSaveT);
-  const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
+  const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=n.last=Date.now();HJ.s=n;
   ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set(timedKey(),'null');ls.set('ot-lp-cause','null');
-  if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
+  if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{v:1,minutes:0,cards:{},skills:{},rst:n.rst,at:n.rst}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}})}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
 {const st=document.createElement('style');st.textContent=`#zreset{color:var(--art-red44)}`;document.head.appendChild(st)}

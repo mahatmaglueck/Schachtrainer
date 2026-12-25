@@ -971,6 +971,10 @@ class ApiController extends Controller {
 		}
 	}
 
+	/** Sprachen der App, wie AILN in src/app/01-sprachen.js. */
+	private const AI_LANGS = ['en' => 'Englisch', 'es' => 'Spanisch', 'fr' => 'Französisch', 'pt' => 'Portugiesisch', 'zh' => 'Chinesisch', 'ru' => 'Russisch',
+		'nl' => 'Niederländisch', 'it' => 'Italienisch', 'pl' => 'Polnisch', 'ja' => 'Japanisch'];
+
 	private function flatten(array $msgs, string $system): string {
 		$parts = $system !== '' ? [$system] : [];
 		foreach ($msgs as $m) {
@@ -1007,7 +1011,8 @@ class ApiController extends Controller {
 		if (!$this->aiTake()) {
 			return new JSONResponse(['code' => 'rate_limited', 'message' => 'Tageslimit für den KI-Trainer erreicht.'], 429);
 		}
-		$prompt = "Antworte auf Deutsch, kurz und ohne Züge zu erfinden. Nenne nur Züge, die im Kontext stehen.\n\n"
+		$lang = is_string($b['lang'] ?? null) ? $b['lang'] : 'de';
+		$prompt = 'Antworte auf ' . (self::AI_LANGS[$lang] ?? 'Deutsch') . ", kurz und ohne Züge zu erfinden. Nenne nur Züge, die im Kontext stehen.\n\n"
 			. mb_substr($this->flatten($msgs, is_string($b['system'] ?? null) ? $b['system'] : ''), -12000)
 			. "\n/no_think"; // Qwen3: ohne langes Nachdenken antworten (andere Modelle ignorieren das)
 		try {

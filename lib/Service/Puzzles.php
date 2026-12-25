@@ -149,6 +149,50 @@ class Puzzles {
 		return !$helped ? 1.0 : ($outcome === 'clue' && !$miss ? 0.5 : 0.25);
 	}
 
+	/**
+	 * Aufgabe des Tages, für alle gleich und von mittlerer Stärke. Die erste Anfrage legt sie für den Tag fest:
+	 * Kommen später am Tag frische Rätsel dazu, bleibt sie, sonst stünden in der Rangliste Zeiten für verschiedene Aufgaben.
+	 */
+	public function daily(string $day): ?array {
+		[$date, $id] = explode(':', $this->dailyNote(), 2) + ['', ''];
+		$p = $date === $day && $id !== '' ? $this->byId($id) : null;
+		if (!$p && ($p = $this->ofDay(crc32('schachtrainer-' . $day)))) {
+			$this->dailyNote($day . ':' . $p['id']);
+		}
+		return $p;
+	}
+
+	/** Gemerktes Tagesrätsel „JJJJ-MM-TT:Kennung“, mit $set neu gesetzt. */
+	protected function dailyNote(?string $set = null): string {
+		if ($set !== null) {
+			$this->config->setValueString('schachtrainer', 'daily_puzzle', $set);
+			return $set;
+		}
+		return $this->config->getValueString('schachtrainer', 'daily_puzzle', '');
+	}
+
+	protected function byId(string $id): ?array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id', 'fen', 'moves', 'rating', 'themes')->from('st_puzzles')->where($qb->expr()->eq('id', $qb->createNamedParameter($id)));
+		return $qb->executeQuery()->fetch() ?: null;
+	}
+
+	/** Die $hash-te Aufgabe zwischen 1150 und 1650, der Reihe nach gezählt. */
+	protected function ofDay(int $hash): ?array {
+		$from = function (IQueryBuilder $qb): IQueryBuilder {
+			return $qb->from('st_puzzles')
+				->where($qb->expr()->gte('rating', $qb->createNamedParameter(1150, IQueryBuilder::PARAM_INT)))
+				->andWhere($qb->expr()->lte('rating', $qb->createNamedParameter(1650, IQueryBuilder::PARAM_INT)));
+		};
+		$qb = $this->db->getQueryBuilder();
+		$n = (int)$from($qb->select($qb->func()->count('*', 'n')))->executeQuery()->fetchOne();
+		if ($n < 1) {
+			return null;
+		}
+		$qb = $this->db->getQueryBuilder();
+		return $from($qb->select('id', 'fen', 'moves', 'rating', 'themes'))->orderBy('id')->setFirstResult($hash % $n)->setMaxResults(1)->executeQuery()->fetch() ?: null;
+	}
+
 	/** Zufällige, noch nicht bearbeitete Aufgabe im Wertungsbereich. */
 	public function pick(string $uid, string $theme, int $lo, int $hi): ?array {
 		$rows = $this->open($uid, $lo, $hi, fn (array $r) => $theme === '' || in_array($theme, explode(' ', $r['themes']), true), $theme);

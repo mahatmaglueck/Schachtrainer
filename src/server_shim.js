@@ -7,7 +7,7 @@ async function serverSample(input, opts) {
   const tools = (opts.tools || []).map(t => ({name: t.name, description: t.description || '', input_schema: t.inputSchema || {type: 'object'}}));
   for (let round = 0; round < 6; round++) {
     const r = await fetch('api/claude', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({messages, tools}), signal: opts.signal});
+      body: JSON.stringify({messages, tools, lang: typeof LANG == 'undefined' ? 'de' : LANG}), signal: opts.signal});
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
       const err = new Error(j.message || 'Claude-Fehler'); err.code = j.code || (r.status == 401 ? 'not_granted' : 'unavailable'); throw err;

@@ -28,3 +28,19 @@ test('README auf GitHub',()=>{
  const anchors=new Set([...md.matchAll(/^#+ (.+)$/gm)].map(m=>m[1].toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').replaceAll(' ','-')))
  for(const [,a] of md.matchAll(/\]\(#([^)]+)\)/g))assert.ok(anchors.has(a),'Sprungmarke '+a)
 })
+// Die Adresse kannte nur die ersten fünf Strukturen, die übrigen blieben ohne Großmeisterpartien und ohne Meldung.
+test('Jede Bauernstruktur erreicht die Engine',()=>{
+ const src=read('src/app/66b-bauern.js'),keys=[...src.slice(src.indexOf('const BS=')).matchAll(/^ *\{k:'([a-z]+)'/gm)].map(m=>m[1])
+ const rule=/api\/gm\/struct\/\{k\}', requirements: \['k' => '([^']+)'\]/.exec(read('lib/Controller/GmController.php'))[1]
+ assert.ok(new Set(keys).size>=12);for(const k of keys)assert.match(k,new RegExp(`^(?:${rule})$`),k)
+ for(const k of ['../x','a/b','A1'])assert.doesNotMatch(k,new RegExp(`^(?:${rule})$`))
+ const known=[...read('engine/app/gm.py').matchAll(/return "([a-z]+)", side/g)].map(m=>m[1]);assert.deepEqual([...new Set(known)].sort(),[...new Set(keys)].sort())
+})
+// Der Server verlangte immer Deutsch, die App die eigene Sprache.
+test('Die KI antwortet in der Sprache der App',()=>{
+ const list=s=>Object.fromEntries([...s.matchAll(/["']?(\w\w)["']?(?: =>|:) ?["']([A-ZÄÖÜa-zäöüß]+)["']/g)].map(m=>[m[1],m[2]]))
+ const app=list(/const AILN=\{([^}]+)\}/.exec(read('src/app/01-sprachen.js'))[1]),php=read('lib/Controller/ApiController.php'),py=read('engine/app/main.py')
+ assert.equal(Object.keys(app).length,10);assert.deepEqual(list(/AI_LANGS = \[([^\]]+)\]/.exec(php)[1]),app);assert.deepEqual(list(/AI_LANGS = \{([^}]+)\}/.exec(py)[1]),app)
+ for(const s of [php,py])assert.doesNotMatch(s,/"Antworte auf Deutsch/)
+ assert.match(read('src/server_shim.js'),/tools, lang: /)
+})

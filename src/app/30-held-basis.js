@@ -40,7 +40,11 @@ const HJT_={
   lockedby:'🔒 You meet them on the hero’s journey – {w}',after:'after {c}',later:'later'}};
 function HJT(k,v){const d=HJ_DE()?HJT_.de:HJT_.en;let s=d[k]!=null?d[k]:(HJT_.de[k]||k);if(!HJ_DE())s=trRaw(s);if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 function hjDef(){return{v:2,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:0,line:0},base:{},res:{},duel:null,pub:true,prof:false,q:'',skip:{},ngp:0,rev:{},day:{d:'',n:0},streak:{n:0,last:''}}}
-function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};return s}
+function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};
+ // Ältere Serverstände enthalten statt {} manchmal []. Einträge darin gingen beim Speichern verloren.
+ for(const k of HJ_MAPS)if(Array.isArray(s[k]))s[k]={...s[k]}
+ return s}
+const HJ_MAPS=['done','stars','cnt','base','res','skip','rev','opp','mg','th','way','tries','riv','gt','nar','study','lw','bs','lq','proofs','learningCrests','trainDays','mist','gr']
 try{HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))}catch(e){HJ.s=hjDef()}
 let hjSaveT=0;
 function hjSave(){
@@ -54,12 +58,26 @@ function hjSave(){
  if(window.__SERVER&&typeof api=='function'){
   clearTimeout(hjSaveT)
   const pending=setTimeout(async()=>{
-   try{await api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)})}
+   try{const sent=JSON.stringify(HJ.s);hjTake(await api('/api/hero',{method:'PUT',body:JSON.stringify({...HJ.s,was:HJ.srv})}),sent)}
    catch(e){stErr(e)}
    finally{if(hjSaveT===pending)hjSaveT=0}
   },700)
   hjSaveT=pending
  }
+}
+/* HJ.srv: Serverstand, auf dem dieses Fenster aufbaut. Hat inzwischen ein anderes Gerät gespeichert, führt der Server zusammen (Progress.php)
+   und schickt das Ergebnis. Übernommen wird nur, was sich ansammelt. Laufendes wie ein Duell bleibt, wie es hier ist. */
+const HJ_SUM=['xp','cnt','done','skip','stars','badges','nar','th','opp','mg','gt','lw','bs','lq','study','learningCrests','trainDays','elo','eloN','eloBest','eloH','streak','day','bestStreak','pro','pro0']
+function hjTake(r,sent){
+ const m=r?.merged
+ if(!m){if(r?.last)HJ.srv=r.last;return}
+ if((m.rst||0)!==(HJ.s.rst||0)||(m.ngp||0)!==(HJ.s.ngp||0))return hjSync()
+ // Inzwischen weitergespielt: Das nächste Speichern führt wieder zusammen.
+ if(JSON.stringify(HJ.s)!==sent)return
+ const n=hjNorm(m)
+ for(const k of HJ_SUM)if(n[k]!==undefined)HJ.s[k]=n[k]
+ HJ.s.last=HJ.srv=r.last
+ ls.set('ot-hero',JSON.stringify(HJ.s))
 }
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
@@ -86,11 +104,14 @@ async function hjSync(){
   // Der Prolog gibt keine Punkte. Gesehen ist er trotzdem auf jedem Gerät.
   if(h&&(h.rst||0)===(HJ.s.rst||0))for(const k of ['pro','pro0'])if(h[k]&&!HJ.s[k]){HJ.s[k]=h[k];ls.set('ot-hero',JSON.stringify(HJ.s))}
   const sx=s=>(s.ngp||0)*1e9+(s.xp||0)+(s.eloN||0);
-  if(h&&typeof h=='object'&&((h.rst||0)>(HJ.s.rst||0)||sx(h)>sx(HJ.s))){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
+  // Gleich viele Punkte, aber der Server ist neuer: Dort steckt schon, was andere Geräte dazugelernt haben.
+  const fresher=h&&(h.rst||0)===(HJ.s.rst||0)&&sx(h)===sx(HJ.s)&&!hjSaveT&&(h.last||0)>(HJ.s.last||0);
+  if(h&&typeof h=='object'&&((h.rst||0)>(HJ.s.rst||0)||sx(h)>sx(HJ.s)||fresher)){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
   else if(h&&typeof h==='object'&&!hjSaveT&&['prof','pub'].some(k=>typeof h[k]==='boolean'&&h[k]!==HJ.s[k])){
    for(const k of ['prof','pub'])if(typeof h[k]==='boolean')HJ.s[k]=h[k]
    ls.set('ot-hero',JSON.stringify(HJ.s))
   }
+  if(h?.last&&h.last===HJ.s.last)HJ.srv=h.last
   if(sx(HJ.s)>(h?sx(h):-1)&&(HJ.s.rst||0)>=((h&&h.rst)||0))hjSave()}catch(e){stErr(e)}
 }
 const hjName=()=>(HJ.me&&HJ.me.name)||(window.__NC&&window.__NC.name)||ls.get('ot-hjname','')||HJT('hero');
