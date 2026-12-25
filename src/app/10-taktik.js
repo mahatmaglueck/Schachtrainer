@@ -342,8 +342,9 @@ function tacPrompt() {
   if (card?.pair <= 1) return T('class.ask') + (tdMethod().id === 'fridolin' ? ' ' + T('think.fridolin') : '');
   if (card?.capture) return T('class.rook') + ' ' + T('think.' + tdMethod().id);
   if (card?.strategy) return esc(card.question);
-  if (card?.privateCard && card.question) return esc(card.source + ' · ' + card.question);
-  if (card?.privateCard) return T('own.title') + ' · ' + esc(card.source) + ' · ' + T('own.find', { c });
+  if (card?.privateCard && card.question) return `<span data-still>${esc(card.source)} · </span>${esc(card.question)}`;
+  if (card?.privateCard)
+    return `<span data-still>${T('own.title')} · ${esc(card.source)} · </span>` + T('own.find', { c });
   if (card?.pace) return T('own.find', { c }) + ' · ' + (card.pace === 30 ? T('lp.pace') : card.pace + ' s');
   if (card?.directed)
     return T('lp.destination', { p: T(LP_SKILLS[card.id - 1].label), t: TC.sol[TC.step].slice(2, 4) });

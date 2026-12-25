@@ -1065,7 +1065,7 @@ function mgCardMain() {
     (d.na?.solo ? '' : ob) +
     (d.na ? `<p class="naScore" role="status">${esc(naScore(S))}</p>` : '') +
     (S.id == 'wuerfel' && S.die ? mgDie(S.die) : '') +
-    (S.co ? coBubHTML(esc(S.co), S.kind) : '');
+    (S.co ? coBubHTML(esc(lehrSie(S.co)), S.kind) : '');
   extRow(
     S.id == 'wuerfel' && my && !S.die
       ? stT(['Würfeln', 'Roll'])

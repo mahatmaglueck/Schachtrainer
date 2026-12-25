@@ -174,7 +174,9 @@ function vlNorm(t) {
     .replace(/(die Hauptvariante) [^.]+\./, '$1 #.')
     .replace(/(den Theoriezug) \([^)]+\)/, '$1 (#)');
   // Gegner aus eigenen Partien heißen beliebig
-  t = t.replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/, '$1 # $2');
+  t = t
+    .replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/, '$1 # $2')
+    .replace(/(Denk an deine Partie gegen|Denken Sie an Ihre Partie gegen) .+?\.(?=\s|$)/, '$1 #.');
   return t
     .replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g, '#')
     .replace(/[\s·]+/g, ' ')

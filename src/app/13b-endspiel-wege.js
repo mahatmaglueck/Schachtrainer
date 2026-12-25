@@ -48,7 +48,7 @@ function endStep(id, g) {
   }
 }
 // Fridolin siezt. Die Texte stehen fest, deshalb genügt eine Liste der Stellen, an denen sie jemanden ansprechen.
-// Erst die Lernkarten, als Zeilen „du|Sie“
+// Erst Lernkarten, Minispiele und Prüfung, als Zeilen „du|Sie“
 const LEHR_SIE = [
   ...`Beachte: |Beachten Sie: 
 Willst du eine Figur nur zurechtrücken, sag das|Wollen Sie eine Figur nur zurechtrücken, sagen Sie das
@@ -135,7 +135,117 @@ bringt deinen König|bringt Ihren König
 Bringen Sie deinen König|Bringen Sie Ihren König
 Bring deinen König|Bringen Sie Ihren König
 Stell deinen Turm|Stellen Sie Ihren Turm
-schützt er dort deinen|schützt er dort Ihren`
+schützt er dort deinen|schützt er dort Ihren
+Zähle die|Zählen Sie die
+Zähle: Bei welchem Stück bist du|Zählen Sie: Bei welchem Stück sind Sie
+Zähle, wer|Zählen Sie, wer
+Opfere einen|Opfern Sie einen
+Halte deine Bauern|Halten Sie Ihre Bauern
+Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du|Sie ziehen mit dieser Figur. Geht das nicht, setzen Sie aus. Im Schach dürfen Sie
+Mach früh Platz für Läufer und Dame. Dann kannst du|Machen Sie früh Platz für Läufer und Dame. Dann können Sie
+Öffne früh|Öffnen Sie früh
+Lass keine|Lassen Sie keine
+aber du gewinnst auch, wenn dein König|aber Sie gewinnen auch, wenn Ihr König
+Prüfe zuerst, welche|Prüfen Sie zuerst, welche
+Lass deine Figuren|Lassen Sie Ihre Figuren
+Besetze das|Besetzen Sie das
+Behalte den|Behalten Sie den
+Du hast einen Springer mehr. Gewinn die|Sie haben einen Springer mehr. Gewinnen Sie die
+Tausche gleichwertige|Tauschen Sie gleichwertige
+wenn dein Vorteil|wenn Ihr Vorteil
+Achte am Ende|Achten Sie am Ende
+Tausche Figuren|Tauschen Sie Figuren
+zählt deine Mehrfigur|zählt Ihre Mehrfigur
+Lass nichts hängen – mit einer Figur mehr musst du|Lassen Sie nichts hängen – mit einer Figur mehr müssen Sie
+Bring alle|Bringen Sie alle
+Dir fehlt ein Springer. Halte |Ihnen fehlt ein Springer. Halten Sie 
+dann hast du bestanden|dann haben Sie bestanden
+wo dein Schatten|wo Ihr Schatten
+Tausche, wo|Tauschen Sie, wo
+Frag dich|Fragen Sie sich
+Hol alle|Holen Sie alle
+Nimm den|Nehmen Sie den
+Such zuerst|Suchen Sie zuerst
+von dem aus du gleich das nächste erreichst|von dem aus Sie gleich das nächste erreichen
+Plan vom|Planen Sie vom
+So siehst du|So sehen Sie
+einen deiner acht|einen Ihrer acht
+dein Gegner hat|Ihr Gegner hat
+Du wurdest|Sie wurden
+Stell dich so|Stellen Sie sich so
+Du sammelst nur|Sie sammeln nur
+versperren dir|versperren Ihnen
+bevor du losgehst|bevor Sie losgehen
+Such den|Suchen Sie den
+Pass auf, ihr dürft euch schlagen|Passen Sie auf, beide dürfen schlagen
+Schau vor jedem|Schauen Sie vor jedem
+Steh nie dort, wo die andere dich|Stehen Sie nie dort, wo die andere Sie
+Vergiss die|Vergessen Sie die
+Deine zwei Türme|Ihre zwei Türme
+Deck einen|Decken Sie einen
+Überleg zuerst, was dein Gegner|Überlegen Sie zuerst, was Ihr Gegner
+Sperre den König mit deiner|Sperren Sie den König mit Ihrer
+Nimm ihm zuerst eine ganze Reihe weg und komm ihm|Nehmen Sie ihm zuerst eine ganze Reihe weg und kommen Sie ihm
+Bring einen deiner|Bringen Sie einen Ihrer
+Deine Bauern sind|Ihre Bauern sind
+Sperre ihn|Sperren Sie ihn
+Halte die Schafe|Halten Sie die Schafe
+Bring jede|Bringen Sie jede
+Brauch so|Brauchen Sie so
+Halte mit deinen|Halten Sie mit Ihren
+hast du verloren|haben Sie verloren
+Greif von der Seite oder von hinten an und bring keinen|Greifen Sie von der Seite oder von hinten an und bringen Sie keinen
+Du ziehst beide|Sie ziehen beide
+Lass alle|Lassen Sie alle
+Geh zuerst|Gehen Sie zuerst
+Fang am Rand an und lass in|Fangen Sie am Rand an und lassen Sie in
+Tippe ein|Tippen Sie ein
+Finde alle|Finden Sie alle
+Zieh mit dem Springer über das Feld und betritt|Ziehen Sie mit dem Springer über das Feld und betreten Sie
+Wo du warst, darfst du|Wo Sie waren, dürfen Sie
+dich schlagen|Sie schlagen
+hat dich geschlagen|hat Sie geschlagen
+Findest du den|Finden Sie den
+Du hast deine Bärchen|Sie haben Ihre Bärchen
+Du hast alle besiegt|Sie haben alle besiegt
+Versuch es noch einmal|Versuchen Sie es noch einmal
+Halte mehr|Halten Sie mehr
+hat deine Bauern gestoppt. Lass sie|hat Ihre Bauern gestoppt. Lassen Sie sie
+Deine Türme|Ihre Türme
+Achte zuerst|Achten Sie zuerst
+Du bist Weiß und beginnst|Sie sind Weiß und beginnen
+Du bist Weiß – würfle für deinen|Sie sind Weiß – würfeln Sie für Ihren
+du setzt aus|Sie setzen aus
+Du stehst im Schach: Diesmal darfst du|Sie stehen im Schach: Diesmal dürfen Sie
+Halte ihn auf – oder sei schneller|Halten Sie ihn auf – oder seien Sie schneller
+Schieb ihn|Schieben Sie ihn
+Versperre ihm|Versperren Sie ihm
+Denk an deine Partie|Denken Sie an Ihre Partie
+Siehst du es|Sehen Sie es
+hatte dein Gegner|hatte Ihr Gegner
+Deine Figur|Ihre Figur
+hast du dieselbe|haben Sie dieselbe
+wurde deine Dame|wurde Ihre Dame
+stand dein König|stand Ihr König
+wartete dein König|wartete Ihr König
+hast du etwas|haben Sie etwas
+hat dich Material|hat Sie Material
+hast du deinen König|haben Sie Ihren König
+ging dein Springer|ging Ihr Springer
+konnte dein Gegner deine|konnte Ihr Gegner Ihre
+konnte dein Gegner|konnte Ihr Gegner
+hätte dein Freibauer|hätte Ihr Freibauer
+holt dein König|holt Ihr König
+Achte noch einmal|Achten Sie noch einmal
+Lass nur keine|Lassen Sie nur keine
+Geh zu Erna|Gehen Sie zu Erna
+Den Teil hast du gemeistert|Den Teil haben Sie gemeistert
+Den Aspekt hast du erfüllt|Den Aspekt haben Sie erfüllt
+Schau dir die Partie an und versuch es|Schauen Sie sich die Partie an und versuchen Sie es
+Gewinn gegen|Gewinnen Sie gegen
+Gewinn ohne|Gewinnen Sie ohne
+soll dich weiter|soll Sie weiter
+schaut dir ab jetzt|schaut Ihnen ab jetzt`
     .split('\n')
     .map(z => z.split('|')),
   ['nach deinem Zug', 'nach Ihrem Zug'],
@@ -179,9 +289,10 @@ schützt er dort deinen|schützt er dort Ihren`
   ['Zieh den', 'Ziehen Sie den'],
   ['dann bist du dran', 'dann sind Sie dran'],
   ['jetzt du', 'jetzt Sie'],
+  ['Stell ', 'Stellen Sie '],
 ];
-const lehrSie = t =>
-  HJ_DE() && coach().id === 'fridolin' ? LEHR_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;
+const lehrSie = (t, id = coach().id) =>
+  HJ_DE() && id === 'fridolin' ? LEHR_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;
 const endStepText = (id, step) => (step == null ? '' : lehrSie(T('end.' + id + '.' + (step + 1))));
 // Bewertung im Endspiel: ausgerechnet, wo es geht (13a-endspiel-tabelle.js), sonst Stockfish. mate zählt die Züge von Weiß bis zum Ziel.
 async function endEval(fen, ms) {
