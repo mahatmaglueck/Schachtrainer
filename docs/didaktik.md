@@ -145,6 +145,10 @@ Ist ein Spiel in der Reise noch nicht frei, kommt das nächste passende.
 - **Im Duell** spielt der Lehrer auf deiner Elo. Gustav fragt nicht nach dem Ergebnis, sondern ob du eine Figur verschenkt hast. Dafür braucht es mindestens zwanzig eigene Züge oder einen Sieg.
 - **Zweiter Weg in der Reise** (`33f-lernweg.js`): Wer gegen einen Gegner drei ernsthafte Partien (ab zehn eigenen Zügen) nicht gewonnen hat, kann statt dessen fünf Aufgaben zu dessen Spiel lösen, nah an der eigenen Stärke. Vier davon allein, dann geht die Reise weiter. Stern, Titel und Erfolg gibt es nur für den Sieg, die Geschichte behauptet keinen. Ein späterer Sieg zählt voll.
 
+## Nach der Taktikaufgabe
+
+Der Trainer nennt das Motiv und erklärt es in einem Satz (`tacMotif`, Texte `motif.*`), auch nach einer gezeigten Lösung. Vorher verrät er es nicht. Hat eine Aufgabe mehrere Motive, geht das Besondere vor: Eine Gabel im Endspiel heißt Gabel. Ein reines Matt erklärt sich über die Mattstellung. Bei Lernkarten zu einem Motiv kommt dieselbe Erklärung. Die Motive stammen aus den Lichess-Angaben, der Satz beschreibt das Muster und nicht den einzelnen Zug.
+
 ## Was als Fortschritt zählt
 
 Eine mit Hilfe beendete Taktikaufgabe zählt zum Übungsziel. Wer sich eine Lösung nur ansieht, hat die Aufgabe noch offen. Wer sie anschließend nachspielt, hat mit Hilfe geübt. Pro Stellung zählt das erste abgeschlossene Ergebnis im Tagesplan. Fehlen alte Angaben, entfällt die Aufteilung.

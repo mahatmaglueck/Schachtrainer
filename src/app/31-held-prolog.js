@@ -100,8 +100,13 @@ function hjProSpot(sc){
  // Hinweis dort, wo Platz ist: unter dem Ziel, bei Platzmangel oder unterer Navigation darüber; Position begrenzt,
  // Text bei Bedarf intern scrollbar, „Weiter“ und „Überspringen“ stets sichtbar. Neu bei Größenänderung und Schrittwechsel.
  const place=()=>{const d=$('hjpspot');if(!d||!d.__tg)return;const tg=d.__tg,tip=d.querySelector('.hjptip'),hole=d.querySelector('.hjphole');
-  const vv=window.visualViewport,vh=vv?vv.height:innerHeight,top0=vv?vv.offsetTop:0,m=8,gap=14,pad=6,r=tg.getBoundingClientRect();
-  hole.style.setProperty('--ui-left',(r.left-pad)+'px');hole.style.setProperty('--ui-top',(r.top-pad)+'px');hole.style.setProperty('--ui-width',(r.width+2*pad)+'px');hole.style.setProperty('--ui-height',(r.height+2*pad)+'px');
+  const vv=window.visualViewport,vh=vv?vv.height:innerHeight,top0=vv?vv.offsetTop:0,m=8,gap=26,pad=6,r=tg.getBoundingClientRect(),vw=document.documentElement.clientWidth;
+  // Der Rahmen bleibt ganz im Bild, auch wenn der Knopf am unteren Rand sitzt.
+  const x0=Math.max(4,r.left-pad),y0=Math.max(top0+4,r.top-pad),x1=Math.min(vw-4,r.right+pad),y1=Math.min(top0+vh-4,r.bottom+pad);
+  for(const [k,v] of [['left',x0],['top',y0],['width',x1-x0],['height',y1-y0]])hole.style.setProperty('--ui-'+k,v+'px');
+  // Das Fenster rückt zum Knopf, der Pfeil zeigt genau auf ihn. Erst die Breite, dann die Höhe messen.
+  const w=Math.min(520,vw-24),cx=(r.left+r.right)/2,x=Math.max(12,Math.min(cx-w/2,vw-12-w));
+  tip.style.setProperty('--ui-left',x+'px');tip.style.setProperty('--hjp-x',Math.max(24,Math.min(cx-x,w-24))+'px');
   tip.style.removeProperty('--hjp-max');const below=top0+vh-m-(r.bottom+gap),above=r.top-gap-(top0+m);
   let h=tip.offsetHeight;const up=h>below&&above>below||r.top>top0+vh/2;const room=Math.max(120,up?above:below);
   if(h>room){tip.style.setProperty('--hjp-max',room+'px');h=tip.offsetHeight}
@@ -113,7 +118,7 @@ function hjProSpot(sc){
   const d=document.createElement('div');d.id='hjpspot';d.className='hjpspot';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','hjpspot-t');d.__tg=tg;
   const last=k==steps.length-1,S=hjProScenes();
   d.innerHTML=`<div class="hjphole" data-ui="left top width height"></div>
-   <div class="hjptip" data-ui="top"><div class="hjptb"><span class="hjptav"${hjAv('gustav')}></span><div class="hjpttx"><small id="hjpspot-t">${esc(sc.t)} · ${k+1}/${steps.length}</small><div class="hjptxt" aria-live="polite"><p>${txt}</p></div>
+   <div class="hjptip" data-ui="left top"><div class="hjptb"><span class="hjptav"${hjAv('gustav')}></span><div class="hjpttx"><small id="hjpspot-t">${esc(sc.t)} · ${k+1}/${steps.length}</small><div class="hjptxt" aria-live="polite"><p>${txt}</p></div>
    <div class="hjptbt"><button class="btn" id="hjpsk2">${hjProT('Überspringen','Skip')}</button><button class="btn pri" id="hjpn2">${last?hjProT('Weiter ›','Next ›'):hjProT('Und weiter ›','Go on ›')}</button></div>
    <div class="hjpdots">${S.map((_,q)=>`<i class="${q==HJP.i?'on':q<HJP.i?'ok':''}"></i>`).join('')}</div></div></div></div>`;
   document.body.appendChild(d);place();

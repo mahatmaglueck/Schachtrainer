@@ -147,6 +147,8 @@
 - Partieanalyse am Rechner: Der goldene Knopf zeigt seinen ganzen Text.
 - Nach „Fortschritt zurücksetzen“ beginnt wirklich alles von vorn, auch mit gespeicherten Partien: Die App fragt wieder, woher du kommst, und bietet die kurze Probe an. Verbundene Konten bleiben verbunden.
 - Reise: Gustavs Narrenkalender mit allen Tagen und deinen Stickern ist jetzt die letzte Karte unter „Saison“.
+- Taktik: Nach der Aufgabe nennt dir der Trainer das Motiv und erklärt es in einem Satz, zum Beispiel Gabel, Fesselung oder Spieß. Die Frage nach einem frei gewordenen Feld kommt dort nicht mehr.
+- Rundgang: Ein heller Rahmen und ein Pfeil zeigen, welcher Knopf gerade erklärt wird. Im dunklen Modus war das bisher kaum zu sehen.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

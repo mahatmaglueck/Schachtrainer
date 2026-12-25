@@ -217,7 +217,7 @@ function tacCard(){
  if(TC.state=='solved')lb='✓ '+lb;
  $('onum').textContent='';$('olabel').innerHTML=p?.lp?esc(T(TC.done?'audit.result.'+TC.lpOutcome:'learn.unrated')):TC.own?esc(lb):TC.done?tacChips():esc(TC.focus?tvTheme(TC.focus):'');$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;else if(TC.state==='try'&&!tx&&TC.g)try{tx=thinkHTML(TC.g,coOnL()?coach().id:'')}catch(e){stErr(e)}$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st){
   st.bind($('otext'))
-  if(coOnL()&&TC.vi===TC.vh.length&&TC.vh[1]?.c===TC.me)mentorRecap($('otext'),TC.startFen,TC.vh[1].u)
+  if(TC.own&&coOnL()&&TC.vi===TC.vh.length&&TC.vh[1]?.c===TC.me)mentorRecap($('otext'),TC.startFen,TC.vh[1].u)
  }
  if(p?.lp){
   const c=p.lp
@@ -488,6 +488,15 @@ function tacView(i){const h=TC.vh;if(!h||!TC.p)return;i=Math.max(0,Math.min(h.le
 function tacStop(){clearTimeout(TC.pt);TC.playing=false}
 function tacPlay(from){const h=TC.vh;if(!h)return;tacStop();TC.playing=true;tacView(from!=null?from:TC.vi>=h.length?0:TC.vi);
  const tk=()=>{if(mode!='tactic'||TC.vh!==h||!TC.playing)return;if(TC.vi>=h.length){TC.playing=false;draw();return}tacView(TC.vi+1);TC.pt=setTimeout(tk,1300)};TC.pt=setTimeout(tk,900)}
+/* Das eine Motiv, das nach der Aufgabe benannt und erklärt wird. Das Besondere geht vor dem Allgemeinen:
+   Eine Gabel im Endspiel heißt Gabel. Ein reines Matt erklärt schon mateExplanation. */
+const TAC_MOTIFS=['doubleCheck','fork','skewer','pin','discoveredAttack','trappedPiece','backRankMate','deflection','attraction','hangingPiece','promotion','sacrifice','defensiveMove','endgame','opening']
+const TAC_CARD={'skill.fork.knight':'fork','skill.fork.other':'fork','skill.pin.absolute':'pin','skill.pin.relative':'pin','skill.skewer.line':'skewer','skill.attack.discovered':'discoveredAttack','skill.attack.doublecheck':'doubleCheck','skill.trap.piece':'trappedPiece','skill.deflect.guard':'deflection','skill.attract.target':'attraction'}
+function tacMotif(p){
+ if(p?.lp)return TAC_CARD[LP_SKILLS[p.lp.id-1]?.label]||''
+ const t=String(p?.themes||'').split(' '),k=TAC_MOTIFS.find(k=>t.includes(k))||''
+ return ['endgame','opening'].includes(k)&&t.some(x=>x.startsWith('mateIn'))?'':k
+}
 function tacStep(){const h=TC.vh;
  if(mode!='tactic'||!TC.p||!h||!h.length||!(TC.state=='solved'||TC.state=='show'))return null;
  const i=TC.vi,N=h.length,f=TC.p.fen.split(' '),bl=f[1]=='b',n0=+f[5]||1,col=c=>T(c=='w'?'own.white':'own.black');
@@ -499,6 +508,8 @@ function tacStep(){const h=TC.vh;
   x+=/#/.test(m.san)?' · '+T('tac.st.mate'):/\+/.test(m.san)?' · '+T('tac.st.check'):/x/.test(m.san)?' · '+T('tac.st.cap'):'';
   if(i>=N){
    x=TC.p.own?TC.msg:x+'<br>'+TC.msg
+   const motif=TC.own?'':tacMotif(TC.p)
+   if(motif)x+=`<br><strong>${esc(T('motif.t',{m:T('theme.'+motif)}))}</strong> ${esc(T('motif.'+motif))}`
    if(m.san.endsWith('#'))x+='<br>'+esc(mateExplanation(TC.g.fen()))
   }}
  // Blättern geht über die eine Zugleiste unter dem Brett. Hier steht nur die Zugfolge zum Antippen.

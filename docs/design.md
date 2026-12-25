@@ -386,6 +386,7 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 - Rundgang und Spielkonten gehören nicht zum ersten Besuch. Sie bleiben im vollständigen Prolog (Reisetagebuch) und für alle, die schon trainiert haben und die Reise zum ersten Mal öffnen.
 - Das Profil ist von Anfang an offen. Aktionstage erscheinen ab der ersten Partie.
 - Der Rundgangshinweis wählt die Seite mit Platz (über der unteren Navigation, auf dem Desktop unter der oberen), wird auf den sichtbaren Viewport begrenzt und bei Größenänderung neu gesetzt. Bei Platzmangel scrollt nur der Text, „Weiter“ und „Überspringen“ bleiben sichtbar.
+- Der erklärte Knopf trägt im Rundgang einen hellen Rahmen (`--light`) mit Schein, ein Pfeil am Hinweis zeigt auf ihn, am Rechner rückt der Hinweis mit. Abdunkeln allein genügt nicht: Im dunklen Modus war der Unterschied unsichtbar. `tests/rundgang-browser.cjs` misst den Kontrast an echten Bildpunkten, hell und dunkel.
 - Prolog-Karten und Rundgang sind benannte modale Dialoge mit Anfangsfokus, Tab-Falle und inertem Hintergrund (`hjProTrap`). Escape = Überspringen. Nach dem Schließen ist nichts mehr inert, der Fokus steht auf der Kapitelüberschrift.
 
 ### Verlässliche Angaben
