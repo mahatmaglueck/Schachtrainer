@@ -379,7 +379,7 @@ body.zen-on{overflow:hidden}
 .ztext p{margin:0}.ztext .zk{font-size:var(--fs-l);font-weight:var(--fw-b);line-height:1.35}
 .ztext .zbt{margin-top:calc(var(--sp-1) * 2.5);font-size:var(--fs-m);display:flex;gap:var(--sp-2);align-items:baseline;flex-wrap:wrap}.zl{font-size:var(--fs-xs);font-weight:var(--fw-x);text-transform:uppercase;letter-spacing:.06em;color:var(--art-white);background:var(--art-success);border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.5) calc(var(--sp-1) * 1.75)}
 .zwhy{margin-top:calc(var(--sp-1) * 2.5);border:0;background:none;padding:0;color:var(--acc);font-size:var(--fs-m);font-weight:var(--fw-b);cursor:pointer}
-.ztext .zw{margin-top:calc(var(--sp-1) * 1.5);font-size:var(--fs-m);line-height:1.5;color:var(--ink);opacity:.85}
+.ztext :is(.zw,.zfolge){margin-top:calc(var(--sp-1) * 1.5);font-size:var(--fs-m);line-height:1.5;color:var(--ink);opacity:.85}
 #gplayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);overflow-wrap:anywhere}
 #gplayers:not(:empty){margin-bottom:var(--sp-2)}
 #gplayers strong{color:var(--acc)}
@@ -417,7 +417,7 @@ body.spielv #stat{display:none}
 .zen .zbtns>#zshare{flex:0 1 auto}
 .zen .zbtns>button{flex-basis:min-content;max-width:100%;white-space:normal;overflow-wrap:break-word;height:auto}
 .zen .zsrc{font-size:var(--fs-s);color:var(--ink);line-height:1.5}
-.zen .ztext .zw{opacity:1}
+.zen .ztext :is(.zw,.zfolge){opacity:1}
 .zen .zwhy{color:var(--ink);text-decoration:underline;min-height:var(--tap);margin-top:var(--sp-1)}
 .zbtns{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}.zbtns>button{flex:1 1 0}.zbtns>button.hide{display:none}
 .zbtns button{border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);padding:calc(var(--sp-1) * 3.5) calc(var(--sp-1) * 1.5);font-size:var(--fs-m);font-weight:var(--fw-b);cursor:pointer}
