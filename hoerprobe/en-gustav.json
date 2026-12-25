@@ -1,0 +1,74 @@
+[
+ [
+  "gustav-k016aebce",
+  "Bishop,"
+ ],
+ [
+  "gustav-k032b3017",
+  "Conversion"
+ ],
+ [
+  "gustav-k03bd27dc",
+  "Castling"
+ ],
+ [
+  "gustav-k04c3d951",
+  "Overload"
+ ],
+ [
+  "gustav-k7d0967e6",
+  "Account for double steps and obstacles"
+ ],
+ [
+  "gustav-kfcafc229",
+  "Attack the pawn on D five with one of your own pawns."
+ ],
+ [
+  "gustav-k01288ed6",
+  "Advance passed pawns"
+ ],
+ [
+  "gustav-k64237985",
+  "Tip: Keep your pawns together – side by side they protect each other."
+ ],
+ [
+  "gustav-k4a474ee6",
+  "Ouch, my rook!"
+ ],
+ [
+  "gustav-kb247696c",
+  "Your king now helps and can escort the pawn. Black has no pieces left to checkmate it."
+ ],
+ [
+  "gustav-kb69a02dc",
+  "Tip: Make room for bishops and queen early. Then you can use more of your rolls."
+ ],
+ [
+  "gustav-k73a80ed5",
+  "Check forcing moves first"
+ ],
+ [
+  "gustav-k3d1a4807",
+  "Discovered attack"
+ ],
+ [
+  "gustav-kd76ecded",
+  "There is no reliable evaluation for that here. It is not a mistake – try another idea or ask for help."
+ ],
+ [
+  "gustav-kbca39784",
+  "Knights jump where others can’t go."
+ ],
+ [
+  "gustav-kd7c91d12",
+  "No one can take back."
+ ],
+ [
+  "gustav-k9dd994d8",
+  "Lock the king out: put your rook on the 6th rank."
+ ],
+ [
+  "gustav-k7d190ef7",
+  "Place all the pieces. None may attack another. Tap to place one, tap again to remove it."
+ ]
+]
