@@ -87,7 +87,7 @@ namespace {
     [$eb, $ebd] = part('brett-en', ['ben-k1234abcd' => ['english', 'x1']], '0'); [$eg, $egd] = part('geschichten-en', ['dorf1-1' => ['story', 'x2']], '0');
     file_put_contents("$root/data/stimmen-en.json", json_encode(['brett' => $ebd, 'geschichten' => $egd])); $http->files += [$ebd['url'] => $eb, $egd['url'] => $eg]; $http->asked = [];
     check($order->languages() === ['de'] && $c->stories('en')->data['state'] === 'missing' && $c->stories('fr')->data['state'] === 'none' && $c->stories('../x')->data['state'] === 'missing', 'vor dem Öffnen');
-    $order->seen('en'); $w = $cfg->v; $time->now += 60; $order->seen('en'); check($cfg->v === $w, 'höchstens einmal am Tag geschrieben');
+    $order->seen('en'); $w = $cfg->v; $time->now += 60; $order->seen('en'); check(isset($w['voices_langs']) && $cfg->v === $w, 'höchstens einmal am Tag geschrieben');
     $order->seen('../'); check($order->languages() === ['en'], 'nur benutzte Sprachen'); $job->go();
     check($http->asked === [$ebd['url']] && $v->list('en') === ['ben-k1234abcd' => 'x1'] && $v->list() === [] && $v->list('fr') === [], 'nur Englisch geladen');
     check($c->play('ben-k1234abcd', 'en')->data === 'english' && $c->play('ben-k1234abcd')->status === 404 && $c->play('ben-k1234abcd', '../')->status === 404, 'Ausliefern je Sprache');

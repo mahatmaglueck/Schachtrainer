@@ -43,7 +43,7 @@ class VoiceOrder {
 	public function seen(string $lang): void {
 		$l = $this->seenLanguages();
 		$now = $this->time->getTime();
-		if (preg_match('/^[a-z]{2}$/D', $lang) && $now - (int)($l[$lang] ?? 0) >= self::DAY) {
+		if (preg_match('/^[a-z]{2}$/D', $lang) && (!isset($l[$lang]) || $now - (int)$l[$lang] >= self::DAY)) {
 			$l = array_filter($l, fn ($t) => $now - (int)$t < self::KEEP);
 			$this->config->setValueString(Application::APP_ID, 'voices_langs', (string)json_encode([$lang => $now] + $l));
 		}
