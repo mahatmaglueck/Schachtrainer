@@ -78,7 +78,7 @@ Bis zu 64 Spieler und 64 Runden sind möglich. Die Turnier-Elo gilt nur für die
 
 Die Haupt-App unterstützt **Nextcloud 30–35** und läuft ohne Docker. Informationen zur Store-Version findest du im [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer). Für die direkte Installation von GitHub brauchst du keinen Store-Eintrag.
 
-**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.89.0](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.89.0). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
+**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.89.1](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.89.1). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
 
 ### Direkt auf dem Nextcloud-Server oder im Container
 
