@@ -3218,11 +3218,11 @@ gustav: [warmly] Ton adversaire a une forte réponse. La dame est perdue.
 
 [gustav-k65129a7c]
 zeigt: Après # vient #. La tour en # est perdue.
-gustav: [warmly] Ton adversaire a une forte réponse. La tour est perdue.
+gustav: [warmly] Ton adversaire a une réponse forte et tu perds la tour.
 
 [gustav-ka8e1f221]
 zeigt: Après # vient #. Le fou en # est perdu.
-gustav: [warmly] Ton adversaire a une forte réponse. Le fou est perdu.
+gustav: [warmly] Ton adversaire a une réponse forte et tu perds le fou.
 
 [gustav-k15812d30]
 zeigt: Après # vient #. Le cavalier en # est perdu.
@@ -3418,11 +3418,11 @@ erna: [warmly] Ton adversaire a une forte réponse. La dame est perdue.
 
 [erna-k5634b7c6]
 zeigt: Après # vient #. La tour en # est perdue.
-erna: [warmly] Ton adversaire a une forte réponse. La tour est perdue.
+erna: [warmly] Ton adversaire a une réponse forte et tu perds la tour.
 
 [erna-k133eacf3]
 zeigt: Après # vient #. Le fou en # est perdu.
-erna: [warmly] Ton adversaire a une forte réponse. Le fou est perdu.
+erna: [warmly] Ton adversaire a une réponse forte et tu perds le fou.
 
 [erna-k76fdf3ba]
 zeigt: Après # vient #. Le cavalier en # est perdu.
@@ -3615,11 +3615,11 @@ theo: [calmly] Ton adversaire a une forte réponse. La dame est perdue.
 
 [theo-k43af2714]
 zeigt: Après # vient #. La tour en # est perdue.
-theo: [calmly] Ton adversaire a une forte réponse. La tour est perdue.
+theo: [calmly] Ton adversaire a une réponse forte et tu perds la tour.
 
 [theo-k1459a679]
 zeigt: Après # vient #. Le fou en # est perdu.
-theo: [calmly] Ton adversaire a une forte réponse. Le fou est perdu.
+theo: [calmly] Ton adversaire a une réponse forte et tu perds le fou.
 
 [theo-kb017cfa8]
 zeigt: Après # vient #. Le cavalier en # est perdu.
@@ -3835,11 +3835,11 @@ fridolin: [dryly] Ton adversaire a une forte réponse. La dame est perdue.
 
 [fridolin-k578a42a7]
 zeigt: Après # vient #. La tour en # est perdue.
-fridolin: [dryly] Ton adversaire a une forte réponse. La tour est perdue.
+fridolin: [dryly] Ton adversaire a une réponse forte et tu perds la tour.
 
 [fridolin-k0eb15c96]
 zeigt: Après # vient #. Le fou en # est perdu.
-fridolin: [dryly] Ton adversaire a une forte réponse. Le fou est perdu.
+fridolin: [dryly] Ton adversaire a une réponse forte et tu perds le fou.
 
 [fridolin-k4dcb6645]
 zeigt: Après # vient #. Le cavalier en # est perdu.
@@ -4038,11 +4038,11 @@ irina: [coolly] Ton adversaire a une forte réponse. La dame est perdue.
 
 [irina-kf2c0cdbf]
 zeigt: Après # vient #. La tour en # est perdue.
-irina: [coolly] Ton adversaire a une forte réponse. La tour est perdue.
+irina: [coolly] Ton adversaire a une réponse forte et tu perds la tour.
 
 [irina-ka77796ce]
 zeigt: Après # vient #. Le fou en # est perdu.
-irina: [coolly] Ton adversaire a une forte réponse. Le fou est perdu.
+irina: [coolly] Ton adversaire a une réponse forte et tu perds le fou.
 
 [irina-k9c2f9a7d]
 zeigt: Après # vient #. Le cavalier en # est perdu.
