@@ -476,7 +476,7 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 | Eigene Fehler, eigene und neue Stellung zu einem Grundsatz | Kraftbauer, klein dazu das Zeichen der Fehlerart |
 | Thema oder Werkzeug (Lernpfad, Gegneranalyse, Zeitdruck, Wochenziel) | ein eigenes Zeichen im Kreis, jedes steht für genau ein Thema |
 | Stand oder Menge | Zahl |
-| Person oder Episode | Porträt oder Szene |
+| Person, Episode oder Gustavs Narrenkalender | Porträt oder Szene |
 | Naschspiel | Figur, mit der du spielst, klein dazu Kuchen oder Bärchen |
 | Rennen und Jagen | die Figuren, um die es geht, klein dazu eine Fahne |
 

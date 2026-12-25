@@ -322,8 +322,8 @@ async function capture(browser,width,height,theme){
       const minis=ids('jrSide').filter(x=>x.startsWith('mini-')).map(x=>x.slice(5))
       if(minis.join()!=='bauern,kuchen,baeren,koenig,lauf,kaefig,mauer,suche,wuerfel,meins,turm,herde,schafe,platz,reise,huegel,dame,zwei,jagd,tausch,frieden,wache,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
       if(!journey.querySelector('[data-td=mini-bauern] small')?.textContent.startsWith('2 von 3'))problems.push('Sterne falsch')
-      const order=['ep','ev','soon'],kinds=ids('jrSpecial').map(x=>order.indexOf(x.split('-')[0]))
-      if(kinds.some((k,i)=>k<0||k<kinds[i-1]))problems.push('Falsche Reihenfolge der Arten')
+      const order=['ep','ev','soon','calendar'],kinds=ids('jrSpecial').map(x=>order.indexOf(x.split('-')[0]))
+      if(kinds.at(-1)!==3||kinds.some((k,i)=>k<0||k<kinds[i-1]))problems.push('Falsche Reihenfolge der Arten')
       for(const c of journey.querySelectorAll('.tdCard')){
        if(!c.querySelector('.tdtx b')?.textContent.trim()||!c.querySelector('.tdArt'))problems.push('Karte ohne Bild oder Titel: '+c.dataset.td)
        if(c.scrollWidth>c.clientWidth+1)problems.push('Karte überläuft: '+c.dataset.td)
