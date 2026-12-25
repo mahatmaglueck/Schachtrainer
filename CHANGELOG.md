@@ -144,6 +144,7 @@
 - Verwaltung neu geordnet: Der Knopf „Speichern und prüfen“ steht unter allem, was er speichert. Technische Feinheiten sind zugeklappt.
 - Neu: „Heute“ sagt dir Bescheid, wenn es eine neue Geschichte gibt. Wer Hinweise zu neuen Abenteuern eingeschaltet hat, bekommt dazu eine Nextcloud-Benachrichtigung. Berichtigungen an geladenen Geschichten kommen von selbst.
 - Neu: Einmal im Monat kommen 2.000 frische Rätsel aus der freien Sammlung von Lichess dazu, ohne App-Update. Jedes ist vorher am Brett geprüft. Rätsel, die du schon kennst, bleiben erhalten.
+- Partieanalyse am Rechner: Der goldene Knopf zeigt seinen ganzen Text.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

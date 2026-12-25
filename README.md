@@ -1,67 +1,73 @@
 # Schachtrainer für Nextcloud
 
-**Würdest du den Springer schlagen?** Im Schachtrainer kannst du eine kritische Stellung aus deiner letzten Partie noch einmal spielen. Du probierst einen anderen Zug aus und übst später an einer neuen Stellung, woran du die Chance oder Gefahr erkennst.
+**Spiele, wo du magst. Lerne hier.** Der Schachtrainer macht aus deinen eigenen Fehlern Übungen, erklärt sie in einfachen Worten und führt dich mit einem kurzen Tagesplan weiter. Dazu gibt es eine gezeichnete Abenteuerreise mit fünf Trainern, die mit dir sprechen.
 
-**Kostenlos und [Open Source](LICENSE) · [11 Sprachen](#sprachen-und-übersetzungen) · Nextcloud 30–35**
+**Kostenlos und [Open Source](LICENSE) · [11 Sprachen](#sprachen-und-übersetzungen) · Nextcloud 30–35 · deine Partien bleiben in deiner Nextcloud**
 
-*Learn from your own games, follow an illustrated adventure with five coaches, or run a chess tournament where guests join by QR code.*
+*Free chess training inside your Nextcloud: learn from your own games, follow an illustrated adventure with five speaking coaches (voices in German), or run a chess tournament where guests join by QR code.*
 
 [Installation](#installation-und-updates) · [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/store-4-today-dark.jpg">
-  <img src="screenshots/store-1-today.jpg" alt="Heute mit Theos Tagesplan, geschätzter Trainingszeit und dem Weg zur geduldigen Festung">
+  <img src="screenshots/store-1-today.jpg" alt="Die Seite Heute: Begrüßung durch Oma Erna, das Training des Tages, eine Episode mit Lotte und das nächste Kapitel der Reise">
 </picture>
 
-*Die Aufnahmen zeigen Beispieldaten aus dem [Entwicklungsstand 1.74.0](https://github.com/mahatmaglueck/Schachtrainer/pull/56). Die veröffentlichte Version findest du unter [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases/latest).*
+## So fühlt es sich an
 
-## Schlagen oder warten?
-
-Dein Turm steht auf a1, der schwarze Springer auf a6. Bevor du schlägst, fragt dein Trainer, wer deinen Turm danach schlagen könnte. Schau beim dritten Brett auf b7.
-
-| 1 · Entscheide selbst | 2 · Prüfe die Deckung | 3 · Was hat sich geändert? |
+| Sag, woher du kommst | Versteh deinen Fehler | Lerne im Spiel |
 | --- | --- | --- |
-| ![Weiß kann mit dem Turm auf a1 den Springer auf a6 schlagen.](screenshots/1-trainer.png) | ![Der Trainer erklärt, dass keine schwarze Figur den Springer deckt.](screenshots/lernantwort.jpg) | ![Jetzt deckt der schwarze Bauer auf b7 den Springer auf a6. Der Turm bleibt stehen.](screenshots/3-lernen.png) |
+| ![Willkommensfenster mit Lichess, Chess.com, Duolingo oder woanders und Ich fange neu an](screenshots/handy-1-willkommen.jpg) | ![Partieanalyse: Dein Fehler 4… h6, jetzt kann der Gegner auf f7 schlagen, besser war 4… d5](screenshots/handy-2-analyse.jpg) | ![Minispiel Ernas Apfelkuchen: Der Turm soll alle Kuchenstücke auf dem kürzesten Weg holen](screenshots/handy-3-minispiel.jpg) |
+| Von Lichess und Chess.com bringst du Partien und Wertung mit. Sonst zeigen sechs kurze Stellungen, was du kannst. | Dein Trainer nennt den Fehler, die Folge und den besseren Zug. Auf Deutsch spricht er ihn auch aus. | 24 Minispiele, von Ernas Apfelkuchen bis Schaf und Wolf. |
 
-In der ersten Stellung gewinnst du den Springer. In der zweiten würde dich derselbe Zug den Turm kosten. In den **gemischten Aufgaben** triffst du auf 70 Stellungen zu sieben Motiven, mal mit Weiß, mal mit Schwarz.
+## Lernen aus eigenen Partien
 
-## Aus einer Partie wird eine Übung
+1. **Partien holen.** Verbinde Lichess oder Chess.com oder öffne eine PGN-Datei: **Profil → Partien**.
+2. **Verstehen.** In der **Partieanalyse** zeigt Stockfish die wichtigen Momente, dein Trainer erklärt sie.
+3. **Üben.** **Eigene Fehler** sammelt solche Stellungen nach Art, zum Beispiel „Figur ungedeckt stehen lassen“. Behoben ist ein Fehler, wenn du den besseren Zug allein findest, auch Tage später.
+4. **Dranbleiben.** Wiederkehrende Fehler kommen in deinen Tagesplan. Dein Profil zeigt, was du geschafft hast.
 
-1. **Profil → Meine Partien** · Lade eine PGN-Datei, füge den Partietext ein oder hole deine Partien von Lichess und Chess.com direkt im Browser.
-2. **Trainieren → Partieanalyse** · Stockfish untersucht die Partie. Spiele eine kritische Stellung selbst und vergleiche deinen ursprünglichen Zug mit der Lösung.
-3. **Trainieren → Deine Fehler** · Übe verpasste Chancen und prüfe später, ob du das Motiv auch in einer anderen Stellung erkennst.
-4. **Profil → Deine Entwicklung** · Sieh nach, was du selbst gelöst und wo du Hilfe genutzt hast. Wiederkehrende Fehler aus deinen Partien können in deinen Tagesplan einfließen.
-
-| Ein übersehenes Matt nachspielen | Fortschritte im Profil verfolgen |
-| --- | --- |
-| ![Gelöstes Fehler-Puzzle mit Erklärung des Matts durch die schwarze Dame auf h4](screenshots/6-deine-fehler.png) | ![Profil mit Meine Partien, persönlichem Rückblick und Wertungsverlauf](screenshots/2-skill-netz.png) |
+![Partieanalyse am Rechner: links die Stellung nach 4… h6, rechts Fehler, Folge und besserer Zug](screenshots/6-deine-fehler.png)
 
 ## Ohne eigene Partien starten
 
-Auf **Heute** steht alles, was du an dem Tag tun kannst: bis zu drei Übungen mit Zeitangabe, Partien, in denen du am Zug bist, das Tagesrätsel und dein Kapitel. Im freien Training kannst du selbst eine Eröffnung, eine Taktikaufgabe oder ein Endspiel auswählen.
+**Heute** stellt dir ein kurzes Training zusammen, passend zu deiner Spielstärke. Unter **Trainieren** suchst du selbst aus:
 
-| Trainieren | Reise |
+- **Taktik** mit 2, 3, 5 oder 8 Zügen. Jeden Monat kommen frische Rätsel aus der freien Lichess-Sammlung dazu.
+- **Eröffnungen**, 59 Varianten in kurzen Abschnitten, mit Wiederholung nach Tagen.
+- **Endspiele**, Schritt für Schritt gelehrt, mit exaktem Urteil.
+- **Bauernstrukturen, Grundsätze und Lernpfad** für alles dazwischen.
+
+| Alle Übungen | Dein Profil |
 | --- | --- |
-| ![Eröffnungstraining mit Zugerklärung und aufklappbarem Repertoire](screenshots/store-2-openings.jpg) | ![Illustrierte Reisekarte mit der geduldigen Festung und Nebenabenteuern](screenshots/store-3-journey.jpg) |
-| Lerne eine der 59 Eröffnungsvarianten in kurzen Abschnitten. Du beginnst mit drei eigenen Zügen. Wenn du sie an zwei verschiedenen Tagen selbstständig spielst, kommen zwei weitere hinzu. | Fünf Mentoren begleiten dich durch acht Kapitel. Von Oma Erna bis Irina verändert sich die Art der Hilfe. Dein Fortschritt bleibt beim Trainerwechsel erhalten. |
+| ![Alle Übungen: aus deinen Partien, Taktik, Eröffnung, Mittelspiel, Endspiel, Regeln und Denken](screenshots/store-2-openings.jpg) | ![Profil mit Elo, sieben Übungstagen in Folge, besiegten Gegnern und nächsten Übungen](screenshots/2-skill-netz.png) |
 
-Die **Reise** zeigt unter der Karte die Hauptgeschichte, die Saison mit Gustavs Narrenkalender und 24 Minispiele. Im **Reisetagebuch** am Ende der Hauptgeschichte kannst du abgeschlossene Szenen noch einmal lesen. Auf Deutsch liest dir „Vorlesen“ die Hauptgeschichte, die Saison, den Narrenkalender, den Prolog und die Einleitung von fünf Minispielen vor. Am Brett und in der Partieanalyse sprechen Trainer und Gegner von Anfang an. Abschalten kannst du das in deinen persönlichen Nextcloud-Einstellungen. Die Stimmen sind mit ElevenLabs erzeugt.
+## Die Reise
+
+Du ziehst vom Dorf Bauernhain bis zum Meister im Turm. Acht Kapitel, fünf Mentoren, Gegner mit Charakter. Dazu eine Saison mit **Gustavs Narrenkalender**, 24 Minispiele und ein Reisetagebuch zum Nachlesen. Neue Geschichten erscheinen ohne App-Update, „Heute“ sagt dir Bescheid.
+
+![Karte der Reise mit Hauptgeschichte und Saison](screenshots/store-3-journey.jpg)
+
+Auf Deutsch liest dir „Vorlesen“ die Hauptgeschichte, die Saison, den Narrenkalender, den Prolog und die Einleitung von fünf Minispielen vor. Am Brett und in der Partieanalyse sprechen Trainer und Gegner von Anfang an. Abschalten kannst du das in deinen persönlichen Nextcloud-Einstellungen. Die Stimmen sind mit ElevenLabs erzeugt.
 
 ## Spielen
 
-| Gegner, Farbe und Bedenkzeit wählen | Gegen Lotte ans Brett |
+| Gegner mit Charakter | Gegen Lotte am Brett |
 | --- | --- |
-| ![Spielauswahl mit Lotte, Weiß und einer Partie ohne Zeitlimit](screenshots/5-gegner.png) | ![Beginn einer Partie gegen Lotte mit Trainerhilfe neben dem Brett](screenshots/4-spielen.png) |
+| ![Spielen: nächster Gegner aus der Reise und die Bots Lotte, Ben, Mira, Kai und Frostine](screenshots/5-gegner.png) | ![Partie gegen Lotte mit Sprechblase, Tipp und Trainer neben dem Brett](screenshots/4-spielen.png) |
 
-Spiele gegen Figuren aus der Reise oder fordere unter **Spielen → Freunde** jemanden aus deiner Nextcloud zum Fernschach heraus. Du wirst benachrichtigt, wenn du am Zug bist. **Spielen → Live** führt zu Lichess, Chess.com und zur Turnierleitung.
+- **Bots** aus der Reise, von 600 Elo an. Mit der optionalen [Schachtrainer Engine](#zwei-apps) spielst du auch gegen nachgebaute echte Spieler.
+- **Freunde** aus deiner Nextcloud im Fernschach. Du wirst benachrichtigt, wenn du am Zug bist.
+- **Live auf Lichess**, mit Uhr direkt in der Nextcloud. Solange die Partie läuft, sind alle Hilfen gesperrt.
+- **Großmeisterpartien** nachspielen und an den wichtigen Stellen selbst ziehen (mit der Engine).
 
-Unter **Trainieren** kannst du dich auf einen bestimmten Gegner vorbereiten. Die optionale [Schachtrainer Engine](#zwei-apps) kann den Spielstil echter Spieler nachbilden. Auf Wunsch erklärt der KI-Trainer über Nextcloud Assistant eine Stellung. Stockfish prüft seine Zugvorschläge.
+Auf Wunsch erklärt der KI-Trainer über Nextcloud Assistant eine Stellung. Stockfish prüft seine Zugvorschläge.
 
 ## Turniere vor Ort
 
 Für einen Schachabend reicht ein Nextcloud-Konto für die Turnierleitung. Gäste spielen am echten Brett und nehmen über ihr Handy teil.
 
-1. Öffne **Spielen → Live → Turnier**. Wähle Paarungen nach ähnlicher Spielstärke, das Schweizer System oder „Jeder gegen jeden“.
+1. Öffne **Spielen → Plattformen → Turnier**. Wähle Paarungen nach ähnlicher Spielstärke, das Schweizer System oder „Jeder gegen jeden“.
 2. Öffne die Anmeldung und zeige den **QR-Code**. Gäste wählen einen Namen und brauchen kein Nextcloud-Konto. Ein eigener TV-Link zeigt die Tabelle auf einem großen Bildschirm.
 3. Lose die Runde aus. Pro Brett steht eine gemeinsame **Schachuhr** mit sechs Bedenkzeiten bereit. Für Blitzpartien empfiehlt sich ein gemeinsames Handy mit Verbindung zur Nextcloud.
 4. Beide Spieler melden das Ergebnis. Die Leitung bestätigt es, auch bei Zeitablauf. Wer pausiert, kann ab der nächsten Auslosung aussetzen und später zurückkehren. Die laufende Runde, Punkte und Turnier-Elo bleiben erhalten.

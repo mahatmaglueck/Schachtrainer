@@ -19,3 +19,12 @@ test('Verwaltung',()=>{
  for(const [,id] of body.matchAll(/\$\('(st-[\w-]+)'\)/g))assert.ok(html.indexOf(`id="${id}"`)<at&&html.includes(`id="${id}"`),id+' steht über „Speichern“')
  assert.match(html,/st-savebar[\s\S]*Speichert Engine, Auswertung und KI-Trainer/)
 })
+// GitHub zeigt auf der Startseite .github/README vor README.md. Lag dort eine Notiz, sah niemand mehr die richtige.
+test('README auf GitHub',()=>{
+ assert.deepEqual(fs.readdirSync(path.join(__dirname,'../.github')).filter(f=>/^readme/i.test(f)),[])
+ const md=read('README.md'),files=[...md.matchAll(/(?:\]\(|src(?:set)?=")(screenshots\/[^)"]+)/g)].map(m=>m[1])
+ assert.ok(files.length>=10);for(const f of new Set([...files,...[...read('appinfo/info.xml').matchAll(/main\/(screenshots\/[^<]+)</g)].map(m=>m[1])]))assert.ok(fs.existsSync(path.join(__dirname,'..',f)),f+' fehlt')
+ // Sprungmarken im Text gibt es wirklich
+ const anchors=new Set([...md.matchAll(/^#+ (.+)$/gm)].map(m=>m[1].toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').replaceAll(' ','-')))
+ for(const [,a] of md.matchAll(/\]\(#([^)]+)\)/g))assert.ok(anchors.has(a),'Sprungmarke '+a)
+})

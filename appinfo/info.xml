@@ -26,18 +26,19 @@
 	<summary lang="ja">専属コーチと物語のあるチェス練習：オープニング、戦術、エンドゲーム、棋譜分析、対戦相手</summary>
 	<description><![CDATA[Schachtrainer – a complete chess training center inside your cloud, with a personal coach.
 
-- **Today**: your coach greets you with a short daily plan – at most three exercises, ticked off automatically – and a glimpse of your journey map
+- **Today**: a short daily plan that fits your level, with cards for games, episodes and your next chapter
 - **Learn openings step by step**: each line in short sections – discover it with Granny Erna, play your first moves with hints, then show Theo you know them by heart; spaced repetition (1 · 3 · 7 · 14 · 30 days) keeps them fresh
-- **Coach**: a skill chart (opening, middlegame, endgame, tactics, safety) from your last 30 games, with trend arrows and a concrete suggestion what to practise next. Five coach characters – from the kind Granny Erna to the iron grandmaster Irina – comment while you play, in their own voice.
-- **Learn**: openings explained move by move, tactics puzzles (Lichess puzzle database, CC0), basic endgames
+- **Coach**: five coach characters – from the kind Granny Erna to the iron grandmaster Irina – name your mistake, what it allows and the better move. In German they speak, at the board and in the game analysis.
+- **Learn**: openings explained move by move, tactics by number of moves (Lichess puzzle database, CC0, with 2,000 fresh puzzles every month), endgames taught step by step, twelve pawn structures
 - **Practise**: import your Lichess and Chess.com games; they are analysed with Stockfish in the background. Practise **your own mistakes**, grouped by type (hanging pieces, missed mates, overlooked threats, missed tactics). Prepare for a specific opponent.
 - **Play**: characters with different strength, style and sayings – or build bots from real players (with the optional engine)
 - **Friends**: correspondence chess against other users of your Nextcloud, with notifications; paste the game link into Talk and it shows up as a card with the board
 - **Hero's journey**: a story in eight chapters on an illustrated map that changes as you learn, with a travel diary – the coaches are your mentors, the bots your opponents; training, duels, stars, levels and a family leaderboard
-- **Tournaments**: run a club or family tournament under Play → Live – guests join by QR code without an account, a TV view, a shared chess clock, Swiss or round-robin pairings
+- **Tournaments**: run a club or family tournament under Play → Platforms – guests join by QR code without an account, a TV view, a shared chess clock, Swiss or round-robin pairings
 - **Gustav's fool's calendar**: 12 quirky days a year (Rubber Duck Day, Thick Sweater Day, World Chess Day, Talk Like a Pirate Day …) as mini chapters with guest characters, funny duel conditions and a sticker album – each sheet is open for one week
-- **Trophies**: achievements, weekly-mission crests and the fool's calendar in one place
-- **Gentle start**: new players are introduced to one feature at a time by the characters of the story; experienced players unlock everything at once
+- **24 mini games**: from Granny Erna's apple cake to Sheep and Wolf, alone or against the characters
+- **Live on Lichess**: play rated games with a clock inside your Nextcloud; all help is locked while the game runs
+- **Gentle start**: tell the app where you come from – bring your games and rating from Lichess or Chess.com, or let six short positions show what you can do
 - **Optional AI coach**: chat about your games using the AI provider of your Nextcloud (Assistant); suggested moves are checked by Stockfish
 
 **Background analysis** of your games: install Stockfish on the server (`apt install stockfish`) or use the Schachtrainer Engine; otherwise games are analysed in the browser. Use system cron for real background work.
