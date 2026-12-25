@@ -28,6 +28,9 @@ module.exports=async function waechter(browser){
   for(let i=0;i<40&&!da(PROBE).length;i++)await p.waitForTimeout(50)
   assert.deepEqual(da(PROBE),[{wer:'erna',modus:'spiel',satz:PROBE}],'Der Wächter hört nicht zu')
   assert.equal(W.urteil(da(PROBE)).length,1);assert.equal(da('Diesen').length,1,'Nur der ganze Satz wird gemeldet')
+  // Zwei Testseiten teilen sich keinen Spielstand
+  const q=await browser.newPage();try{await q.goto('http://127.0.0.1:'+server.address().port+'/frame');const put=(s,xp)=>s.evaluate(xp=>fetch('/api/hero',{method:'PUT',body:JSON.stringify({xp})}).then(()=>fetch('/api/hero')).then(r=>r.json()).then(j=>j.hero.xp),xp)
+   assert.equal(await put(q,7777),7777);assert.notEqual(await p.evaluate(()=>fetch('/api/hero').then(r=>r.json()).then(j=>j.hero.xp)),7777,'Nachbarseite schreibt in den eigenen Spielstand')}finally{await q.close()}
   // Gegner sagen auch im Minispiel ihre eigenen Sätze, keine allgemeinen. Ob es Aufnahmen gibt, ist hier egal.
   assert.deepEqual(await p.evaluate(()=>{mgStart('lauf');const id=mgChar().id;return['start','win','lose'].map(k=>{mgSay(k);return SAY_CHAR[id][k].some(x=>fillSay(x,mgChar(),null)===MGS.say)?'':id+': '+MGS.say}).filter(Boolean)}),[],'Gegner im Minispiel ohne eigene Sätze')
  }finally{await p.close();for(const [k,v] of W.gemeldet)if(v.satz?.startsWith('Diesen Satz'))W.gemeldet.delete(k)}

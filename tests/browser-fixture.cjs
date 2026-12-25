@@ -5,10 +5,19 @@ const root=path.resolve(__dirname,'..');let state={lm:{},endg:{}},hero=null,requ
 const PACK_PICS={'muster/muster1.jpg':'quests/nz1.jpg','muster/muster2.jpg':'quests/ny2.jpg','muster/p-probus.jpg':'figuren/paul/portrait.jpg'}
 const packs=()=>[{...JSON.parse(fs.readFileSync(path.join(root,'tests/geschichten/muster/geschichte.json'),'utf8')),files:Object.fromEntries(Object.keys(PACK_PICS).map(k=>[k.split('/')[1],'ab12']))}]
 const W=require('./stimmen-waechter.cjs')
+/* Jede Testseite hat ihren eigenen Spielstand, erkannt an einem Cookie. Viele Tests öffnen mehrere Seiten zugleich. Teilten sie sich einen,
+   hielte die App die Nachbarseite für ein zweites Gerät und übernähme deren neueren Stand. Zwei echte Geräte prüft geraete-browser.cjs. */
+const seiten=new Map
+function eigen(req){
+ const id=/(?:^|; )testseite=(\w+)/.exec(req.headers.cookie||'')?.[1]
+ if(!id)return null
+ if(!seiten.has(id))seiten.set(id,JSON.parse(JSON.stringify({hero,state})))
+ return seiten.get(id)
+}
 const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://localhost');let body='';for await(const c of req)body+=c;
  if(u.pathname.startsWith('/api/')){requests.push(req.url);let out={};const p=u.pathname;
-  if(p==='/api/state'){if(req.method==='PUT'){const j=JSON.parse(body);state[j.k]=j.v}out=state}
-  else if(p==='/api/hero'){if(req.method==='PUT')hero=JSON.parse(body);out={me:{id:'tester',name:'René'},hero}}
+  if(p==='/api/state'){const s=eigen(req)||{state};if(req.method==='PUT'){const j=JSON.parse(body);s.state[j.k]=j.v}out=s.state}
+  else if(p==='/api/hero'){const s=eigen(req);if(req.method==='PUT'){if(s)s.hero=JSON.parse(body);else hero=JSON.parse(body)}out={me:{id:'tester',name:'René'},hero:s?s.hero:hero}}
   else if(p==='/api/calendar'){if(req.method==='PUT'){calendarPuts.push(JSON.parse(body));out={ok:true}}else out={cal:calendar}}
   else if(p==='/api/me')out={user:{name:'tester'},claude:{enabled:false,used:0,limit:0},engine:{remote:false}};
   else if(p==='/api/insights')out={games:[],tac:{n:0,themes:{}},srv:{backend:'none'}};
@@ -21,9 +30,9 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(out));return;
  }
  if(u.pathname==='/__waechter'){if(req.method==='POST'){try{W.melden(JSON.parse(body))}catch(e){console.error('Wächter: '+e)}res.writeHead(204);res.end();return}res.writeHead(200,{'Content-Type':'application/javascript'});res.end(W.SEITE);return}
- if(u.pathname==='/frame'){let html=fs.readFileSync(path.join(root,'templates/frame.html'),'utf8').replaceAll('__NCCFG__',JSON.stringify({rt:'test',name:'René',lang:'de',img:'/img/hero/',audio:'/audio/de/',voices:JSON.parse(fs.readFileSync(path.join(root,'audio/de/aufnahmen.json'),'utf8')),sf:'/js/stockfish-19-lite-single.js',...(u.searchParams.get('packs')?{packs:packs(),pack:'/pack/',settings:'/settings/user/schachtrainer'}:{}),ui:{planMinutes:u.searchParams.get('zeit')||'10',...JSON.parse(u.searchParams.get('ui')||'{}')}})).replaceAll('__NONCE__','test').replaceAll('__STLEARNING__','/js/learning.js').replaceAll('__STJS__','/js/st-app.js').replaceAll('__STCSS__','/css/st-frame.css');html+='<script defer src="/__waechter"></script>';res.writeHead(200,{'Content-Type':'text/html'});res.end(html);return}
+ if(u.pathname==='/frame'){let html=fs.readFileSync(path.join(root,'templates/frame.html'),'utf8').replaceAll('__NCCFG__',JSON.stringify({rt:'test',name:'René',lang:'de',img:'/img/hero/',audio:'/audio/de/',voices:JSON.parse(fs.readFileSync(path.join(root,'audio/de/aufnahmen.json'),'utf8')),sf:'/js/stockfish-19-lite-single.js',...(u.searchParams.get('packs')?{packs:packs(),pack:'/pack/',settings:'/settings/user/schachtrainer'}:{}),ui:{planMinutes:u.searchParams.get('zeit')||'10',...JSON.parse(u.searchParams.get('ui')||'{}')}})).replaceAll('__NONCE__','test').replaceAll('__STLEARNING__','/js/learning.js').replaceAll('__STJS__','/js/st-app.js').replaceAll('__STCSS__','/css/st-frame.css');html+='<script defer src="/__waechter"></script>';res.writeHead(200,{'Content-Type':'text/html',...(/testseite=/.test(req.headers.cookie||'')?{}:{'Set-Cookie':'testseite='+Math.random().toString(36).slice(2)+'; Path=/'})});res.end(html);return}
  if(u.pathname.startsWith('/pack/')){const pic=PACK_PICS[u.pathname.slice(6)];res.writeHead(pic?200:404,{'Content-Type':'image/jpeg'});res.end(pic?fs.readFileSync(path.join(root,pic)):'');return}
  const f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}
  res.writeHead(200,{'Content-Type':f.endsWith('.wasm')?'application/wasm':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':'application/octet-stream'});fs.createReadStream(f).pipe(res);
 });
-module.exports={server,requests,calendarPuts,seed(data){hero=data.hero;state=data.state;calendar=data.calendar??null;calendarPuts.length=0}};
+module.exports={server,requests,calendarPuts,seed(data){seiten.clear();hero=data.hero;state=data.state;calendar=data.calendar??null;calendarPuts.length=0}};
