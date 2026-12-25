@@ -213,7 +213,6 @@ const HJ_MN={gustav:'Gustav',erna:'Erna',theo:'Theo',fridolin:'Fridolin',irina:'
 function hjMis(m){try{const k=HJ.train;if(!k||HJ.s.done[k])return null;const s=hjStep(k);return s&&s.task.type=='count'&&s.task.m==m?s:null}catch(e){return null}}
 function hjMisTheme(){const s=hjMis('tac');if(!s||!s.task.th)return null;const th=s.task.th,hits=hjHits(s);return th.find(t=>!hits.some(h=>h.theme===t))||th[0]}
 function hjMisHint(th){const h=HJ_TH[th];return h?hjI(h):''}
-function hjMisWho(){const s=hjMis('tac');return s?(HJ_MN[s.m]||''):''}
 function hjMisChip(m){const s=hjMis(m);return s?`${HJ_MN[s.m]||'📖'} ${hjProg(s)||0}/${s.task.n}`:''}
 function hjBackShow(s){try{zenOff()}catch(e){}if(view=='held')return;let b=$('hjcont');
  if(!b){b=document.createElement('button');b.id='hjcont';b.type='button';b.className='hjcont';document.body.appendChild(b)}

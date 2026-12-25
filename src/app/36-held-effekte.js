@@ -1,6 +1,5 @@
 /* ================= Schlag-Effekte und Gegner-Szenen ================= */
 const FX_ID=['lotte','ben','mira','kai','vera','turm','frost'];
-const FX_EMO=['mut','schreck','matt','jubel'];
 const FX_V={p:1,n:3,b:3,r:5,q:9,k:0};
 function fxLevel(){let v=ls.get('ot-fx','voll');if(!['voll','dezent','aus'].includes(v))v='voll';try{if(v=='voll'&&matchMedia('(prefers-reduced-motion: reduce)').matches)v='dezent'}catch(e){stErr(e)}return v}
 {const st=document.createElement('style');st.textContent=`
@@ -19,13 +18,9 @@ function fxEl(l,css,cls){const e=document.createElement('div');e.className=cls||
 function fxGhost(l,R,col,t){const g=fxEl(l,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.w+'px'});g.innerHTML=`<span class="pc ${col} p${t}"></span>`;return g}
 const fxA=(e,k,o)=>{let a=null;try{a=e.animate(k,Object.assign({fill:'forwards'},o))}catch(x){}if(o&&o.rm){const rm=()=>{try{e.remove()}catch(x){}};if(a)a.onfinish=rm;setTimeout(rm,(o.duration||600)+(o.delay||0)+120)}return a};
 function fxTheme(){const id=(curChar()||{}).id;return id=='kai'?'storm':id=='frost'?'ice':id=='schatten'?'shadow':''}
-function fxShards(l,cx,cy,n,col,dist,size){for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.4,d=dist*(.6+Math.random()*.6),p=fxEl(l,{left:cx-size/2+'px',top:cy-size/2+'px',width:size+'px',height:size+'px',background:col,clipPath:'polygon(50% 0,100% 100%,0 70%)'});
- fxA(p,[{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${360+Math.random()*360}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.3,1)',rm:1})}}
 function fxStars(l,cx,cy,n,dist){for(let i=0;i<n;i++){const a=Math.random()*6.283,d=dist*(.5+Math.random()*.7),s=fxEl(l,{left:cx-7+'px',top:cy-7+'px',width:'14px',height:'14px',background:ART.amber55bb,clipPath:'polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)'});
  fxA(s,[{transform:'scale(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.4)`,opacity:0}],{duration:1100,delay:100,rm:1})}}
 function fxBolt(l,cx,cy,w){const z=fxEl(l,{left:cx-w*.35+'px',top:cy-w*1.6+'px',width:w*.7+'px',height:w*1.6+'px',background:ART.amber55bb,clipPath:'polygon(60% 0,20% 55%,48% 55%,30% 100%,85% 38%,55% 38%,75% 0)'});fxA(z,[{opacity:0},{opacity:1,offset:.15},{opacity:.3,offset:.3},{opacity:1,offset:.45},{opacity:0}],{duration:600,rm:1})}
-/* r: Ergebnis von game.move (verbose), by: 'me' | 'bot' */
-function fxMove(r,by,bd,q){fxCap(r,by,bd,q)}
 function fxShake(b){(b.parentElement||b).animate([{transform:'none'},{transform:'translate(-5px,2px)'},{transform:'translate(5px,-2px)'},{transform:'translate(-3px,1px)'},{transform:'none'}],{duration:400})}
 function fxImg(id,emo){if(!id)return null;const base=id=='schatten'?null:id;if(!base||!FX_ID.includes(base))return HJ_PORT.includes(base)?hjPic('p-'+base):null;return HJ_IMG+'p-'+base+'-'+emo+'.jpg'}
 function fxPort(el,c,emo){const id=c&&c.id,u=fxImg(id,emo),fb=id&&HJ_PORT.includes(id)?hjPic('p-'+id):null;
@@ -77,13 +72,6 @@ function fxWatch(b){if(!b||b.__fx)return;b.__fx=1;b.__fxs=fxSnap(b);b.__fen=fxFe
   const run=()=>fxClassify(d,prevFen,b.__fen).then(q=>{if(b.__fxs!==nw)return;try{fxCap(d,by,b,q)}catch(e){stErr(e)}});setTimeout(run,REDUCED?0:210)});}
 ['board','zboard'].forEach(id=>{try{fxWatch($(id))}catch(e){stErr(e)}});
 
-function hjSpark2(h,best){const v=h.map(x=>x.r),W=300,H=72,top=12,bot=4,mx=Math.max(best,...v),mn=Math.min(...v),sp=(mx-mn)||1,de=HJ_DE();
- const y=r=>(top+(mx-r)/sp*(H-top-bot)).toFixed(1),x=i=>(2+i/(v.length-1)*(W-8)).toFixed(1);
- const pts=v.map((r,i)=>x(i)+','+y(r)).join(' '),up=v[v.length-1]>=v[0],lx=x(v.length-1),ly=y(v[v.length-1]);
- return`<div class="hhchart ${up?'up':'down'}" title="${de?'Elo-Verlauf deiner letzten '+v.length+' Partien':'Elo trend of your last '+v.length+' games'}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(best)}" y2="${y(best)}" class="hhbest"/><polygon points="${x(0)},${H} ${pts} ${lx},${H}" class="hhfill"/><polyline points="${pts}" class="hhline" vector-effect="non-scaling-stroke"/></svg><span class="hhdot" data-ui="left top" style="--ui-left:${(lx/W*100).toFixed(1)}%;--ui-top:${(ly/H*100).toFixed(1)}%"></span><span class="hhbl" data-ui="top" style="--ui-top:${(y(best)/H*100).toFixed(1)}%">Best ${best}</span><div class="hhax"><span>${de?'vor '+v.length+' Partien':v.length+' games ago'}</span><span>${de?'heute':'today'}</span></div></div>`}
-function hjSpark(h){if(!h||h.length<3)return'';const v=h.map(x=>x.r),mn=Math.min(...v),mx=Math.max(...v),W=90,H=22,sp=mx-mn||1;
- const pts=v.map((r,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-2-(r-mn)/sp*(H-4)).toFixed(1)}`).join(' ');
- return`<svg class="hjspark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 {const st=document.createElement('style');st.textContent=`.hjelo{display:flex;align-items:baseline;gap:var(--sp-1);margin:var(--sp-1) 0 calc(var(--sp-1) * 0.5)}.hjelo b{font-size:var(--fs-xl);line-height:1}.hjelo span{font-size:var(--fs-s);color:var(--mute)}.hjelo em{font-style:normal;font-weight:var(--fw-b);color:var(--art-pine36);font-size:var(--fs-s)}.hjelo em.neg,.hjtoast b.neg{color:var(--art-red60b)}.hjtoast b{color:var(--art-pine47)}.hjelo .hjspark{color:var(--mute)}.hhcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:calc(var(--sp-1) * 3.5) var(--sp-4);margin-bottom:calc(var(--sp-1) * 2.5)}
 .hhtop{display:flex;align-items:center;gap:var(--sp-3)}.hhav{position:relative;width:64px;height:64px;flex:none}.hhring{position:absolute;inset:0;width:64px;height:64px}.hhrb{fill:none;stroke:color-mix(in srgb,var(--mute) 25%,transparent);stroke-width:4}.hhrf{fill:none;stroke:var(--art-amber52);stroke-width:4;stroke-linecap:round}
 .hhav .hjav{position:absolute;inset:6px;width:auto;height:auto;margin:0}.hhname{flex:1;min-width:0}.hhname b{display:block;font-size:var(--fs-l)}.hhname small{color:var(--mute);font-size:var(--fs-s)}

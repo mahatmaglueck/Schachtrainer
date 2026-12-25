@@ -52,5 +52,5 @@ $('rep').innerHTML=`<optgroup label="Mein Repertoire">`+REP.map((r,i)=>`<option 
 
 /* Zustand */
 let BOOT=true,W=0,line=REP[0].line,ply=0,flip=false,mode='learn',side='w',sel=null,errs=0,hintSq=null,errSq=null,busy=false,openG={},view='auto';
-let game=null,book=true,thinking=false,pendingPromo=null,popOn=ls.get('ot-pop','1')!='0',popShown=false,worker=null,reqId=0;
+let game=null,book=true,thinking=false,pendingPromo=null,worker=null,reqId=0;
 

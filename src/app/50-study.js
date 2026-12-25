@@ -467,13 +467,6 @@ function studySet(){
  if(!log?.intro)return'intro'
  return studyDue().length?'due':'free'
 }
-function studySummary(){
- const log=HJ.s.study
- if(!log?.intro)return T('learn.unrated')
- const names=['take','hold','mate']
- const n=names.filter(goal=>Object.keys(log.clean||{}).some(k=>STUDY_BANK[k]?.[2]===goal)).length
- return T('learn.clean')+' '+n+'/3 · '+T('learn.later')+' '+names.filter(k=>log.repeated?.[k]).length+'/3'
-}
 
 // Ein konkreter Spielzug, keine Aussage über die allgemeine Spielstärke.
 function studyGame(g,my){

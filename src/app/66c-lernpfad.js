@@ -20,7 +20,6 @@ function lwSteps(rep){
 const lwWhy=s=>T('lw.'+s.rep+'.'+s.k)
 // Ein gelesener Plan wartet bis morgen, solange geht es mit dem nächsten Schritt weiter.
 const lwOpenStep=s=>!s.done&&!s.wait
-const lwNext=rep=>lwSteps(rep).find(lwOpenStep)||null
 // Der nächste Schritt nach einer gelernten Eröffnung. Nur, was die Stufe des Spielers schon freigibt.
 function lwAdvice(){
  for(let rep=0;rep<REP.length;rep++){

@@ -4,7 +4,6 @@
    dein aktueller Trainer erklärt Regeln und gibt Tipps. Fortschritt: HJ.s.mg[id] = {w,st,best,seen}.
    Minispiele sind Nebenabenteuer (43b-nebenabenteuer.js): Beim ersten Start erzählen place/story/task die Geschichte,
    danach geht es direkt ans Brett; tip steht dort immer. */
-const MG_PV={p:100,n:300,b:310,r:500,q:900,k:0};
 const MG_CENTER=['d4','e4','d5','e5'];
 const MG_DICE=['p','n','b','r','q','k'];
 /* Stationen: Kapitel, Gegner aus der Geschichte, Grenze für den schnellen Sieg */
