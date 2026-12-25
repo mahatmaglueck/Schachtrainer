@@ -123,6 +123,14 @@ style('schachtrainer', 'settings');
 		<span id="st-voice-res" role="status"></span>
 	</p>
 
+	<h3>Rätsel und Geschichten</h3>
+	<p class="settings-hint">
+		Einmal am Tag sieht diese Nextcloud auf github.com nach, ob es Neues gibt. Frische Rätsel aus der freien Sammlung von Lichess kommen
+		etwa einmal im Monat von selbst dazu (deutlich unter 1 MB), ohne dass die App ein Update braucht. Neue Geschichten werden nur gemeldet, laden kann sie jeder
+		in den persönlichen Einstellungen. Es gilt nur, was richtig unterschrieben ist. Daten über die Nutzer werden nicht übertragen.
+	</p>
+	<p><strong><?php p($_['puzzles'] ? '✓ Zusätzliche Rätsel: ' . number_format($_['puzzles']['count'], 0, ',', '.') . ', Stand ' . implode('/', array_reverse(explode('-', $_['puzzles']['stand']))) : 'Bisher nur die Rätsel aus dem App-Paket.'); ?></strong></p>
+
 	<h3>Übersetzungen</h3>
 	<p class="settings-hint">
 		Alle Texte der App stehen in einer Tabelle – eine Zeile je Text, eine Spalte je Sprache. Hier kannst du Übersetzungen

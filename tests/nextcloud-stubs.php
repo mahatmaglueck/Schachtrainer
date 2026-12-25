@@ -57,6 +57,8 @@ namespace OCP {
         public function getValueInt(string $a, string $k, int $d = 0): int { return $this->v[$k] ?? $d; }
         public function setValueInt(string $a, string $k, int $n): bool { $this->v[$k] = $n; return true; }
         public function deleteKey(string $a, string $k): void { unset($this->v[$k]); }
+        public function getValueString(string $a, string $k, string $d = ''): string { return $this->v[$k] ?? $d; }
+        public function setValueString(string $a, string $k, string $s): bool { $this->v[$k] = $s; return true; }
     }
     class ITempManager { public function getTemporaryFile(string $x) { return tempnam(sys_get_temp_dir(), 'st'); } }
     class IRequest { public string $range = ''; public function getHeader(string $n): string { return $n === 'Range' ? $this->range : ''; } }

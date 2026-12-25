@@ -142,6 +142,8 @@
 - Behoben: Wer erst sein Profil öffnete und danach Lichess oder Chess.com verband, blieb bei 800 Elo. Jetzt gilt die Wertung von dort, bis du hier deine erste Partie gegen einen Gegner gewertet hast.
 - Persönliche Einstellungen neu geordnet: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Protokoll und Zurücksetzen. „Gespeichert“ bleibt jetzt immer im Bild, und alle elf Sprachen stehen zur Wahl.
 - Verwaltung neu geordnet: Der Knopf „Speichern und prüfen“ steht unter allem, was er speichert. Technische Feinheiten sind zugeklappt.
+- Neu: „Heute“ sagt dir Bescheid, wenn es eine neue Geschichte gibt. Wer Hinweise zu neuen Abenteuern eingeschaltet hat, bekommt dazu eine Nextcloud-Benachrichtigung. Berichtigungen an geladenen Geschichten kommen von selbst.
+- Neu: Einmal im Monat kommen 2.000 frische Rätsel aus der freien Sammlung von Lichess dazu, ohne App-Update. Jedes ist vorher am Brett geprüft. Rätsel, die du schon kennst, bleiben erhalten.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

@@ -125,14 +125,43 @@ function tdStreakBind(){
 }
 
 /* ---------- Neu für dich: Freischaltungen ohne Fenster (39-held-stufen.js) ---------- */
+/* Neue Geschichten und Rätsel, die ohne App-Update dazukamen (PageController: news). Je Sache eine Karte, weggetippt kommt sie nicht wieder.
+   HJ.s.news merkt sich das auf allen Geräten. Wird eine gemeldete Geschichte später geladen, gibt es dazu noch eine Karte. */
+function tdFresh(){
+ const N=window.__NC?.news,seen=HJ.s.news||{}
+ if(!N||!HJ.synced||startNew())return null
+ const day=d=>{const[m,t]=d.split('-').map(Number);return new Date(2023,m-1,t).toLocaleDateString(LANG||'de',{day:'numeric',month:'long'})}
+ for(const s of N.stories||[]){
+  const key='s-'+s.id+(s.ready?'-da':'')
+  if(!seen[key])return{key,face:'gustav',t:T('news.story',{t:s.title}),p:T(s.ready?'news.story.ready':'news.story.get',{d:day(s.date)}),go:s.ready?{t:T('news.calendar'),do:()=>narAlbum()}:{t:T('news.load'),href:window.__NC.settings+'#stp-packs'}}
+ }
+ const p=N.puzzles
+ if(p&&stgCur()>=2&&!seen['r-'+p.stand])return{key:'r-'+p.stand,face:coach().id,t:T('news.puzzles',{n:p.fresh.toLocaleString(LANG||'de')}),p:T('news.puzzles.p'),go:{t:T('news.puzzles.go'),do:()=>STG[2].go()}}
+ return null
+}
+function tdFreshHTML(x){
+ return`<section class="tdNews" aria-labelledby="tdNewsH"><span class="tdic tdFace"${hjAv(x.face)}></span><div><h3 id="tdNewsH">${esc(x.t)}</h3><p>${esc(x.p)}</p>
+ <div class="cobtns">${x.go.href?`<a class="btn" id="tdFreshGo" href="${esc(x.go.href)}" target="_top">${esc(x.go.t)}</a>`:`<button type="button" class="btn" id="tdFreshGo">${esc(x.go.t)}</button>`}<button type="button" class="btn" id="tdFreshOk">${esc(T('news.ok'))}</button></div></div></section>`
+}
+function tdFreshBind(x){
+ const done=()=>{
+  // Nur Aktuelles merken, sonst wüchse die Liste für immer.
+  const N=window.__NC.news,now=new Set([...(N.stories||[]).flatMap(s=>['s-'+s.id,'s-'+s.id+'-da']),'r-'+N.puzzles?.stand])
+  HJ.s.news={...Object.fromEntries(Object.entries(HJ.s.news||{}).filter(([k])=>now.has(k))),[x.key]:1};hjSave();tdListPaint()
+ }
+ $('tdFreshOk').onclick=()=>{done();($('tdFreshOk')||$('tdgo'))?.focus({preventScroll:true})}
+ if(x.go.do)$('tdFreshGo').onclick=()=>{done();x.go.do()}
+}
 function tdNewsHTML(){
- const i=HJ.s.stgQ?.[0],st=STG[i]
+ const i=HJ.s.stgQ?.[0],st=STG[i],fresh=!st&&tdFresh()
+ if(fresh)return tdFreshHTML(fresh)
  return st?`<section class="tdNews" aria-labelledby="tdNewsH"><span class="tdic tdFace"${hjAv(st.m)}></span><div><h3 id="tdNewsH">${esc(stT(['Neu für dich','New for you']))}</h3><p>${esc(stT(st.t))}</p>
  <div class="cobtns"><button type="button" class="btn" id="stggo">${esc(stT(['Zeig’s mir','Show me']))}</button><button type="button" class="btn" id="stglater">${esc(stT(['Später','Later']))}</button></div>
  ${i===1?`<button type="button" class="pvlink" id="stgall">${esc(stT(['Ich kenne Schach schon – alles freischalten','I already know chess – unlock everything']))}</button>`:''}</div></section>`:''
 }
 function tdNewsBind(){
  const i=HJ.s.stgQ?.[0],st=STG[i]
+ if($('tdFreshOk'))return tdFreshBind(tdFresh())
  if(!st||!$('stggo'))return
  const done=()=>{HJ.s.stgQ=HJ.s.stgQ.filter(x=>x!==i);hjSave();tdListPaint()}
  $('stglater').onclick=()=>{done();($('stglater')||$('tdgo'))?.focus({preventScroll:true})}

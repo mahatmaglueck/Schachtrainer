@@ -93,6 +93,10 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
    bricht ab 28 MiB ab, die Prüfung auf GitHub baut das Paket bei jeder Änderung zur Probe. `tools/update.sh` nimmt die Aufnahmen weiterhin mit.
 6. Neue Geschichten brauchen kein Release: Ordner unter `geschichten/`, mergen, dann Actions → **Geschichten** starten ([Anleitung](../geschichten/README.md)).
    Das Release `geschichten` ist nur die Ablage dafür. Nicht löschen, sonst finden die Server ihre Geschichten nicht mehr.
+   Jede Nextcloud sieht einmal am Tag nach und meldet Neues auf „Heute“ und, wer es eingeschaltet hat, in der Glocke.
+   **Frische Rätsel** kommen ganz ohne Zutun: Actions → **Rätsel** läuft am 6. jedes Monats, weil Lichess seine Sammlung etwa zum Monatsanfang erneuert.
+   Der Lauf nimmt 2.000 neue Aufgaben dazu, prüft jede am Brett und unterschreibt. Alte Aufgaben bleiben. Das erste Mal von Hand starten.
+   Wird er rot, bleibt das letzte Paket gültig. Das Release `raetsel` nicht löschen. Nach 60 Tagen ohne Änderung im Repository schaltet GitHub Zeitpläne ab, dann unter Actions wieder einschalten.
 7. Nextcloud-Kompatibilität steht in `appinfo/info.xml` (min 30, max 35). Bei einer neuen Nextcloud-Hauptversion
    `max-version` anheben.
 

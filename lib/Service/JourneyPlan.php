@@ -124,6 +124,6 @@ final class JourneyPlan {
 			// Nachgeladene Geschichten zählen ihre Abschnitte durch: <Kennung>1, <Kennung>2 …
 			return !empty($hero['done'][$first[$id] ?? $id . '1']) ? 0 : 5;
 		}
-		return ['goal'=>1, 'coach'=>2, 'pause'=>3, 'rival'=>4, 'event'=>6, 'review'=>7][$type];
+		return ['goal'=>1, 'coach'=>2, 'pause'=>3, 'rival'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
 	}
 }

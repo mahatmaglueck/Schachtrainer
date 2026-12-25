@@ -297,10 +297,16 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Tagesziel und Serien klappen unter der Begrüßung auf. „Neu für dich“ steht als Karte auf Heute, unterwegs sagt nur ein kurzer Hinweis Bescheid.
 - Nachgeladene Daten zeichnen nur die Listen neu. Ohne Server oder bei einem Fehler bleibt die Seite bedienbar. Prüfung: `tests/heute-browser.cjs`.
 
+### Neues ohne App-Update
+
+- Eine Karte „Neu für dich“ auf „Heute“ (`tdFresh`, `40b-heute-liste.js`), höchstens eine zugleich, nach den Freischaltungen der Stufen. Weggetippt kommt sie auf keinem Gerät wieder (`HJ.s.news`). Ganz Neue sehen sie nicht, nach 30 Tagen verschwindet sie.
+- Geschichten: erst „gibt es“, mit dem Weg zum Laden in den persönlichen Einstellungen, nach dem Laden noch einmal „ist da“. Dazu die Glocke, aber nur mit eingeschalteten Hinweisen zu neuen Abenteuern. Berichtigungen kommen ohne Meldung.
+- Rätsel: nur die Karte, keine Glocke. Prüfung: `tests/neuigkeiten-browser.cjs`, `tests/puzzle_pack.php`.
+
 ### Einstellungsseiten der Nextcloud
 
 - Persönlich, in dieser Reihenfolge: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Protokoll und Zurücksetzen. Nichts steht ohne Überschrift, Unwiderrufliches ganz unten.
-- Verwaltung: erst alles, was „Speichern und prüfen“ speichert (Engine mit Großmeisterpartien, Partien auswerten, KI-Trainer), dann der Knopf, darunter Stimmen und Übersetzungen mit eigenen Knöpfen. Technisches steht zugeklappt unter „Feineinstellungen“.
+- Verwaltung: erst alles, was „Speichern und prüfen“ speichert (Engine mit Großmeisterpartien, Partien auswerten, KI-Trainer), dann der Knopf, darunter Stimmen, Rätsel und Geschichten und Übersetzungen. Technisches steht zugeklappt unter „Feineinstellungen“.
 - `tests/gliederung.test.cjs` legt fest, welches Feld in welche Gruppe gehört. Ein neues Feld dort eintragen.
 
 ### Fenster

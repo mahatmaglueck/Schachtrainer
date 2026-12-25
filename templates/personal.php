@@ -105,7 +105,7 @@ style('schachtrainer', ['look', 'settings']);
 		<h4>Neue Geschichten</h4>
 		<ul id="stp-packs-list"></ul>
 		<p id="stp-packs-state" role="status"></p>
-		<p class="settings-hint">Neue Geschichten für Gustavs Narrenkalender, ohne Update der App. Diese Seite sieht dafür auf github.com nach. Lädst du eine, haben sie alle auf dieser Nextcloud. Jede ist vom Entwickler unterschrieben, und deine Nextcloud prüft das vor dem Laden. Übertragen wird nichts über dich.</p>
+		<p class="settings-hint">Neue Geschichten für Gustavs Narrenkalender, ohne Update der App. Deine Nextcloud sieht dafür einmal am Tag auf github.com nach. Lädst du eine, haben sie alle auf dieser Nextcloud. Jede ist vom Entwickler unterschrieben, und deine Nextcloud prüft das vor dem Laden. Übertragen wird nichts über dich.</p>
 	</div>
 	<div id="stp-stories">
 		<h4>Aufnahmen zum Vorlesen</h4>

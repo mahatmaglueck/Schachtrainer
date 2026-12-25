@@ -13,7 +13,7 @@ test('Persönliche Einstellungen',()=>{
 })
 test('Verwaltung',()=>{
  const html=read('templates/admin.php'),O=outline(html,/<(?:input|button|select) id="st-([\w-]+)"/g).map(([h,...k])=>[h,k.join(' ')])
- assert.deepEqual(O,[['Engine (optional)','engine-url engine-key engine-test gm-players gm-load'],['Partien auswerten','an tb sf ms budget'],['KI-Trainer','ai-test ai ai-limit save'],['Stimmen','voice-load'],['Übersetzungen','l10n-lang l10n-q l10n-only l10n-save l10n-csv']])
+ assert.deepEqual(O,[['Engine (optional)','engine-url engine-key engine-test gm-players gm-load'],['Partien auswerten','an tb sf ms budget'],['KI-Trainer','ai-test ai ai-limit save'],['Stimmen','voice-load'],['Rätsel und Geschichten',''],['Übersetzungen','l10n-lang l10n-q l10n-only l10n-save l10n-csv']])
  // Alles, was der Knopf speichert, steht über ihm.
  const js=read('js/admin.js'),body=/const body = \{([\s\S]*?)\}\n/.exec(js)[1],at=html.indexOf('id="st-save"')
  for(const [,id] of body.matchAll(/\$\('(st-[\w-]+)'\)/g))assert.ok(html.indexOf(`id="${id}"`)<at&&html.includes(`id="${id}"`),id+' steht über „Speichern“')

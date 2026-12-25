@@ -37,7 +37,7 @@ class Notifier implements INotifier {
 			$type = $n->getSubject();
 			$p = $n->getSubjectParameters();
 			$id = $p['id'] ?? '';
-			if (!in_array($type, JourneyPlan::TYPES, true)) {
+			if ($type !== 'story' && !in_array($type, JourneyPlan::TYPES, true)) {
 				throw new UnknownNotificationException();
 			}
 			if (!empty($p['expires']) && $p['expires'] <= time()) {
@@ -46,7 +46,7 @@ class Notifier implements INotifier {
 			$key = $type === 'event' && $id === 'winter' ? 'winter' : $type;
 			$query = match ($type) {
 				'review' => ['review'=>$id, 'ply'=>$p['ply']],
-				'event', 'end' => ['go'=>'event'.$id],
+				'event', 'end', 'story' => ['go'=>'event'.$id],
 				'rival', 'coach' => ['go'=>$type.$id],
 				'goal' => ['go'=>in_array($id, JourneyPlan::SKILLS, true) ? 'goal'.$id : 'goal'],
 				default => ['go'=>$type],
@@ -63,6 +63,7 @@ class Notifier implements INotifier {
 				'review' => $t('bell.msg.review'),
 				'rival' => $t('mentor.rival', ['n'=>JourneyPlan::NAMES[$id] ?? $id]).' '.$cue,
 				'event' => $t('mentor.event'),
+				'story' => $t('bell.msg.story', ['t'=>(string)($p['title'] ?? '')]),
 				'pause' => $id === 'cards' ? $t('lp.due') : $voice.$t('mentor.warm').'. '.$cue,
 				'coach' => in_array($id, JourneyPlan::MENTORS, true)
 					? JourneyPlan::NAMES[$id].' · '.$t('mentor.coach').'. '.$t($id === 'fridolin' ? 'think.fridolin' : 'lesson.'.$id)
@@ -73,7 +74,9 @@ class Notifier implements INotifier {
 				default => $t('bell.msg.'.$key),
 			};
 			$n->setParsedSubject($text)
-				->setLink($this->urls->linkToRouteAbsolute('schachtrainer.page.index', $query))
+				// Eine Geschichte, die hier noch keiner geladen hat, lädt man in den persönlichen Einstellungen.
+				->setLink($type === 'story' && empty($p['ready']) ? $this->urls->linkToRouteAbsolute('settings.PersonalSettings.index', ['section'=>'schachtrainer']) . '#stp-packs'
+					: $this->urls->linkToRouteAbsolute('schachtrainer.page.index', $query))
 				->setIcon($this->urls->getAbsoluteURL($this->urls->imagePath(Application::APP_ID, 'app-dark.svg')));
 			return $n;
 		}
