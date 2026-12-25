@@ -4915,11 +4915,11 @@ fridolin: H sechs.
 
 [fridolin-k7b994967]
 zeigt: H7
-fridolin: H sieben.
+fridolin: Ha sieben.
 
 [fridolin-k70993816]
 zeigt: H8
-fridolin: H acht.
+fridolin: Ha acht.
 
 [fridolin-k316903af]
 fridolin: [dryly] Ihre Stellung ist jetzt klar besser.

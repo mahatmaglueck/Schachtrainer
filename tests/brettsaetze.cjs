@@ -99,13 +99,13 @@ const FIGUR={lotte:{win:'excited',capture:'giggles',start:'excited'},ben:{start:
  gustav:{'*':'warmly'},erna:{'*':'warmly'},theo:{'*':'calmly'},fridolin:{'*':'dryly'},irina:{'*':'coolly'}}
 // Die Minispiele sind bisher nur mit Oma Erna aufgenommen, sie ist voreingestellt. Weitere Namen kosten je rund 10.000 Zeichen.
 const MINISPIELE=['erna']
-// Felder spricht die Stimme als Buchstabe und Zahlwort, die Figur mit offener Stimme, weil das Feld folgt.
-const ZAHL=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht'],teil=t=>/^[A-H][1-8]$/.test(t)?t[0]+' '+ZAHL[t[1]]+'.':/^(Schach|Matt|Kurze|Lange|wird)/.test(t)?t+'.':t+','
+// Felder spricht die Stimme als Buchstabe und Zahlwort (Fridolin sagte bei H7 und H8 „Hä“, dort steht das H ausgeschrieben), die Figur mit offener Stimme, weil das Feld folgt.
+const ZAHL=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht'],HA=['fridolin H7','fridolin H8'],teil=(t,who)=>/^[A-H][1-8]$/.test(t)?(HA.includes(who+' '+t)?'Ha':t[0])+' '+ZAHL[t[1]]+'.':/^(Schach|Matt|Kurze|Lange|wird)/.test(t)?t+'.':t+','
 function liste(saetze,stimmen){
  const out=['# Trainer und Gegner am Brett. Erzeugt von: node tests/brettsaetze.cjs --schreiben','# „zeigt“ ist der Text auf dem Bildschirm, wenn er Felder, Züge, Zahlen oder Namen enthält (#). Der Name der Aufnahme folgt aus Figur und Text.']
  for(const [id,who,art,,t,k] of saetze){
   if(!stimmen.includes(who)||art==='mini'&&!MINISPIELE.includes(who))continue
-  const say=GESPROCHEN[k]||(k[0]==='~'?teil(t):t),f=FIGUR[who]||{},tag=art==='teil'?'':f[art]||f['*']||TON[art]
+  const say=GESPROCHEN[k]||(k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},tag=art==='teil'?'':f[art]||f['*']||TON[art]
   if(say.includes('#'))throw Error('Lücke ohne Sprechtext: '+k+' '+t)
   out.push('','['+id+']',...(say===t?[]:['zeigt: '+t]),who+': '+(tag?'['+tag+'] ':'')+say)
  }
