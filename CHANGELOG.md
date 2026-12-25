@@ -146,6 +146,7 @@
 - Neu: Einmal im Monat kommen 2.000 frische Rätsel aus der freien Sammlung von Lichess dazu, ohne App-Update. Jedes ist vorher am Brett geprüft. Rätsel, die du schon kennst, bleiben erhalten.
 - Partieanalyse am Rechner: Der goldene Knopf zeigt seinen ganzen Text.
 - Nach „Fortschritt zurücksetzen“ beginnt wirklich alles von vorn, auch mit gespeicherten Partien: Die App fragt wieder, woher du kommst, und bietet die kurze Probe an. Verbundene Konten bleiben verbunden.
+- Reise: Gustavs Narrenkalender mit allen Tagen und deinen Stickern ist jetzt die letzte Karte unter „Saison“.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
