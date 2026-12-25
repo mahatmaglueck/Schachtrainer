@@ -37,12 +37,14 @@ PHP
 export EXPECTED_VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' appinfo/info.xml)
 pkg=${1:-"$tmp/test.tar.gz"}
 if [[ $# == 0 ]]; then
-    tar -czf "$pkg" --transform='s,^,Schachtrainer-main/,' appinfo audio css img js l10n lib templates data CHANGELOG.md LICENSE README.md
+    tar -czf "$pkg" --transform='s,^,Schachtrainer-main/,' appinfo stimmen css img js l10n lib templates data CHANGELOG.md LICENSE README.md
 fi
 app="$NCDIR/custom_apps/schachtrainer"
 bash tools/update.sh 999 "$pkg"
 cmp data/puzzles.json "$app/data/puzzles.json"
 cmp data/puzzles-lang.json "$app/data/puzzles-lang.json"
+# Ohne diese Verzeichnisse weiß der Server nicht, welche Stimmen es gibt
+cmp stimmen/de/brett/aufnahmen.json "$app/stimmen/de/brett/aufnahmen.json"
 php "$PWD/tests/tournament-page.php" "$app"
 # Turnierlogik und Turnierseite (seit 1.83.0 auch in CI)
 php "$PWD/tests/tournament.php"
