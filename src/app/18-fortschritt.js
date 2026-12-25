@@ -270,11 +270,13 @@ function coChatRender() {
     l = TS.msgs.filter(m => m.key == key),
     a = l[l.length - 1],
     u = l.filter(m => m.role == 'user').pop();
-  if (!a) return;
+  if (!a || TS.quiet === key) return;
   coSay(a.content, a.pending ? 'think' : '', [], { force: true, ask: !TS.busy, q: u && u.content });
+  coWaitShow();
 }
 function coChat(q) {
   TS.mode = view == 'gegner' ? 'prep' : 'play';
+  TS.quiet = '';
   CO.cfen = TS.mode == 'prep' ? PR.g.fen() : '';
   if (!SAMPLE) {
     coSay('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.', '', [], { force: true });
@@ -298,6 +300,7 @@ function coChat(q) {
         ]
       : [];
   coSay(coach().ask, '', ex, { force: true, ask: true });
+  coWaitShow();
   setTimeout(() => {
     try {
       $('coqin').focus();

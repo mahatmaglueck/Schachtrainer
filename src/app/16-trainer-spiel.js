@@ -184,6 +184,7 @@ const CO = {
   pre: null,
   busy: false,
   wait: false,
+  way: [], // Knöpfe, auf die eine angehaltene Partie wartet
   used: 0,
   arrows: [],
   stats: null,
@@ -214,6 +215,12 @@ function coReset() {
 }
 function coSay(t, kind, btns, o) {
   o = o || {}; // o.by: Wer spricht, wenn es nicht der gewählte Trainer ist
+  // Sagt der Trainer etwas anderes oder schweigt, wartet niemand mehr auf die Antwort der KI.
+  if (!o.force && TS.stop) {
+    TS.stop();
+    TS.stop = null;
+    TS.busy = false;
+  }
   const el = $('cobub');
   if (!(coachOn() || (o.force && (view == 'spiel' || view == 'gegner'))) || !t) {
     el.classList.add('hide');
@@ -223,7 +230,8 @@ function coSay(t, kind, btns, o) {
     return;
   }
   const c = o.by || coach();
-  el.className = 'cobub ' + (kind || '');
+  // Solange die Partie wartet, bleibt die Blase groß und über der Navigation, auch mit einer Frage darin.
+  el.className = 'cobub ' + (kind || '') + (o.force ? (CO.wait ? ' wait' : ' chat') : '');
   el.dataset.voice = c.id;
   $('coav').textContent = c.e;
   try {
@@ -236,13 +244,42 @@ function coSay(t, kind, btns, o) {
   $('coqline').classList.toggle('hide', !o.q);
   $('coask').classList.toggle('hide', !o.ask || !SAMPLE);
   CO.chat = !!o.force;
-  $('cobtns').innerHTML = (btns || [])
+  // Aus jeder Frage führt ein Weg zurück. Hält die Partie nach einem Fehler an, sind es dieselben Knöpfe wie vorher.
+  btns = (btns || []).concat(o.force ? coBackBtns() : []);
+  $('cobtns').innerHTML = btns
     .map((b, i) => `<button class="btn${b.pri ? ' pri' : ''}" data-cb="${i}">${esc(b.t)}</button>`)
     .join('');
   $('cobtns')
     .querySelectorAll('[data-cb]')
     .forEach(x => (x.onclick = () => btns[+x.dataset.cb].f()));
 }
+function coBackBtns() {
+  if (CO.wait) return CO.way;
+  if (view !== 'spiel' && view !== 'gegner') return [];
+  return [
+    {
+      t: view === 'spiel' ? 'Zurück zum Spiel' : 'Schließen',
+      f: () => {
+        coClose();
+      },
+    },
+  ];
+}
+// Das kleine Kreuz und „Zurück zum Spiel“. Wartet die Partie nach einem Fehler, geht sie weiter wie mit „Weiterspielen“.
+function coClose() {
+  if (CO.wait) return CO.way.at(-1).f();
+  // Eine Antwort, die erst danach kommt, öffnet die Blase nicht wieder.
+  TS.quiet = game || PR.g ? tKey() : '';
+  coSay('');
+  draw();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sayx]');
+  if (!b) return;
+  if (b.dataset.sayx === 'coach') return coClose();
+  SP.say = '';
+  draw();
+});
 function coUi() {
   coMenu();
   const on = coachOn(),
@@ -576,6 +613,7 @@ async function coReview(fb, r) {
         },
       });
       CO.wait = true;
+      CO.way = btns.filter(x => ['Zurücknehmen', 'Weiterspielen'].includes(x.t));
       cofCancel();
       coSay(vlPick(c, 'cr'), 'crit wait', btns);
       draw();

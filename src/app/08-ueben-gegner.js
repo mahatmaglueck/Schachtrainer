@@ -1081,7 +1081,8 @@ function repVsHim() {
   return `<ul class="replist">${out.join('')}</ul>`;
 }
 /* --- Trainer-Chat --- */
-const TS = { msgs: [], busy: false, mode: 'prep' };
+// max: So lange darf die KI schweigen. stop bricht die laufende Frage ab, wenn sie niemand mehr braucht.
+const TS = { msgs: [], busy: false, mode: 'prep', max: 45000, stop: null };
 const tKey = () => (TS.mode == 'play' ? 'play:' + (game ? game.fen() : '') : prepKey(PR.g));
 function playCtx() {
   const c = curChar(),
@@ -1160,6 +1161,15 @@ async function tAsk(q) {
   TS.msgs.push(ans);
   TS.busy = true;
   tRender();
+  const ac = new AbortController();
+  let still = 0;
+  const ende = new Promise((_, no) => ac.signal.addEventListener('abort', () => no(ac.signal.reason))),
+    warten = () => {
+      clearTimeout(still);
+      still = setTimeout(() => ac.abort(Error('Die KI hat nicht geantwortet')), TS.max);
+    },
+    stop = (TS.stop = () => ac.abort('weg'));
+  warten();
   const h = TS.msgs.filter(m => m.key == key && !m.pending).slice(-6);
   const msgs = h.map((m, i) => ({
     role: m.role,
@@ -1178,26 +1188,35 @@ async function tAsk(q) {
   GV.toolLog = [];
   const t0 = performance.now();
   try {
-    const r = await SAMPLE(msgs, {
+    const frage = SAMPLE(msgs, {
       cache: false,
+      signal: ac.signal,
       tools: chatTools,
       modelTier: 'default',
       onText: ({ text }) => {
+        if (ac.signal.aborted) return;
+        warten();
         ans.content = text;
         tRender();
       },
     });
+    const r = await Promise.race([frage, ende]);
     ans.content = clip((r.text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+/g) || [r.text]).slice(0, 3).join(''), 420);
     ans.meta = `${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls == 1 ? '' : 'n'}`;
     log('Trainer', `Antwort · ${ans.meta}`);
   } catch (e) {
     um.failed = true;
     ans.failed = true;
+    // Abgebrochen, weil es weiterging: Die Frage zählt nicht und lässt sich noch einmal stellen.
+    if (e === 'weg') TS.msgs = TS.msgs.filter(m => m !== um && m !== ans);
     ans.content =
       e && e.code == 'rate_limited' ? 'Für heute ist Schluss mit Fragen – morgen geht es weiter.' : coach().off;
     log('Trainer', 'Fehler: ' + ((e && e.message) || e));
   }
+  clearTimeout(still);
   ans.pending = false;
+  if (TS.stop !== stop) return;
   TS.busy = false;
+  TS.stop = null;
   tRender();
 }

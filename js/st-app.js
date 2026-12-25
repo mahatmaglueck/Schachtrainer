@@ -533,7 +533,7 @@ const L10D = (() => {
   try {
     const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
     const x = new XMLHttpRequest();
-    x.open('GET', b + 'lang-' + LANG + '.js?v=73c1808c58', false);
+    x.open('GET', b + 'lang-' + LANG + '.js?v=05a4f243ba', false);
     x.send();
     if (x.status == 200) {
       const r = x.responseText;
@@ -2317,7 +2317,7 @@ function pop() {
     const ob = t =>
       !t && !stl
         ? ''
-        : `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${t ? `<p class="clamp">${t}</p>` : ''}${stl}</div></div>`;
+        : `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx">${t ? `<button type="button" class="sayx" data-sayx="gegner" aria-label="Schließen">${icon('x')}</button>` : ''}<b>${esc(c.n)}</b>${t ? `<p class="clamp">${t}</p>` : ''}${stl}</div></div>`;
     lb = `Du spielst ${side == 'w' ? 'Weiß' : 'Schwarz'}`;
     sd = h.length ? 'Zug ' + Math.ceil(h.length / 2) : '';
     const ckh = ckHtml();
@@ -4905,7 +4905,8 @@ function repVsHim() {
   return `<ul class="replist">${out.join('')}</ul>`;
 }
 /* --- Trainer-Chat --- */
-const TS = { msgs: [], busy: false, mode: 'prep' };
+// max: So lange darf die KI schweigen. stop bricht die laufende Frage ab, wenn sie niemand mehr braucht.
+const TS = { msgs: [], busy: false, mode: 'prep', max: 45000, stop: null };
 const tKey = () => (TS.mode == 'play' ? 'play:' + (game ? game.fen() : '') : prepKey(PR.g));
 function playCtx() {
   const c = curChar(),
@@ -4984,6 +4985,15 @@ async function tAsk(q) {
   TS.msgs.push(ans);
   TS.busy = true;
   tRender();
+  const ac = new AbortController();
+  let still = 0;
+  const ende = new Promise((_, no) => ac.signal.addEventListener('abort', () => no(ac.signal.reason))),
+    warten = () => {
+      clearTimeout(still);
+      still = setTimeout(() => ac.abort(Error('Die KI hat nicht geantwortet')), TS.max);
+    },
+    stop = (TS.stop = () => ac.abort('weg'));
+  warten();
   const h = TS.msgs.filter(m => m.key == key && !m.pending).slice(-6);
   const msgs = h.map((m, i) => ({
     role: m.role,
@@ -5002,27 +5012,36 @@ async function tAsk(q) {
   GV.toolLog = [];
   const t0 = performance.now();
   try {
-    const r = await SAMPLE(msgs, {
+    const frage = SAMPLE(msgs, {
       cache: false,
+      signal: ac.signal,
       tools: chatTools,
       modelTier: 'default',
       onText: ({ text }) => {
+        if (ac.signal.aborted) return;
+        warten();
         ans.content = text;
         tRender();
       },
     });
+    const r = await Promise.race([frage, ende]);
     ans.content = clip((r.text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+/g) || [r.text]).slice(0, 3).join(''), 420);
     ans.meta = `${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls == 1 ? '' : 'n'}`;
     log('Trainer', `Antwort · ${ans.meta}`);
   } catch (e) {
     um.failed = true;
     ans.failed = true;
+    // Abgebrochen, weil es weiterging: Die Frage zählt nicht und lässt sich noch einmal stellen.
+    if (e === 'weg') TS.msgs = TS.msgs.filter(m => m !== um && m !== ans);
     ans.content =
       e && e.code == 'rate_limited' ? 'Für heute ist Schluss mit Fragen – morgen geht es weiter.' : coach().off;
     log('Trainer', 'Fehler: ' + ((e && e.message) || e));
   }
+  clearTimeout(still);
   ans.pending = false;
+  if (TS.stop !== stop) return;
   TS.busy = false;
+  TS.stop = null;
   tRender();
 }
 /* ================= Lernen → Taktik ================= */
@@ -11475,6 +11494,7 @@ const CO = {
   pre: null,
   busy: false,
   wait: false,
+  way: [], // Knöpfe, auf die eine angehaltene Partie wartet
   used: 0,
   arrows: [],
   stats: null,
@@ -11505,6 +11525,12 @@ function coReset() {
 }
 function coSay(t, kind, btns, o) {
   o = o || {}; // o.by: Wer spricht, wenn es nicht der gewählte Trainer ist
+  // Sagt der Trainer etwas anderes oder schweigt, wartet niemand mehr auf die Antwort der KI.
+  if (!o.force && TS.stop) {
+    TS.stop();
+    TS.stop = null;
+    TS.busy = false;
+  }
   const el = $('cobub');
   if (!(coachOn() || (o.force && (view == 'spiel' || view == 'gegner'))) || !t) {
     el.classList.add('hide');
@@ -11514,7 +11540,8 @@ function coSay(t, kind, btns, o) {
     return;
   }
   const c = o.by || coach();
-  el.className = 'cobub ' + (kind || '');
+  // Solange die Partie wartet, bleibt die Blase groß und über der Navigation, auch mit einer Frage darin.
+  el.className = 'cobub ' + (kind || '') + (o.force ? (CO.wait ? ' wait' : ' chat') : '');
   el.dataset.voice = c.id;
   $('coav').textContent = c.e;
   try {
@@ -11527,13 +11554,42 @@ function coSay(t, kind, btns, o) {
   $('coqline').classList.toggle('hide', !o.q);
   $('coask').classList.toggle('hide', !o.ask || !SAMPLE);
   CO.chat = !!o.force;
-  $('cobtns').innerHTML = (btns || [])
+  // Aus jeder Frage führt ein Weg zurück. Hält die Partie nach einem Fehler an, sind es dieselben Knöpfe wie vorher.
+  btns = (btns || []).concat(o.force ? coBackBtns() : []);
+  $('cobtns').innerHTML = btns
     .map((b, i) => `<button class="btn${b.pri ? ' pri' : ''}" data-cb="${i}">${esc(b.t)}</button>`)
     .join('');
   $('cobtns')
     .querySelectorAll('[data-cb]')
     .forEach(x => (x.onclick = () => btns[+x.dataset.cb].f()));
 }
+function coBackBtns() {
+  if (CO.wait) return CO.way;
+  if (view !== 'spiel' && view !== 'gegner') return [];
+  return [
+    {
+      t: view === 'spiel' ? 'Zurück zum Spiel' : 'Schließen',
+      f: () => {
+        coClose();
+      },
+    },
+  ];
+}
+// Das kleine Kreuz und „Zurück zum Spiel“. Wartet die Partie nach einem Fehler, geht sie weiter wie mit „Weiterspielen“.
+function coClose() {
+  if (CO.wait) return CO.way.at(-1).f();
+  // Eine Antwort, die erst danach kommt, öffnet die Blase nicht wieder.
+  TS.quiet = game || PR.g ? tKey() : '';
+  coSay('');
+  draw();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sayx]');
+  if (!b) return;
+  if (b.dataset.sayx === 'coach') return coClose();
+  SP.say = '';
+  draw();
+});
 function coUi() {
   coMenu();
   const on = coachOn(),
@@ -11867,6 +11923,7 @@ async function coReview(fb, r) {
         },
       });
       CO.wait = true;
+      CO.way = btns.filter(x => ['Zurücknehmen', 'Weiterspielen'].includes(x.t));
       cofCancel();
       coSay(vlPick(c, 'cr'), 'crit wait', btns);
       draw();
@@ -13272,11 +13329,13 @@ function coChatRender() {
     l = TS.msgs.filter(m => m.key == key),
     a = l[l.length - 1],
     u = l.filter(m => m.role == 'user').pop();
-  if (!a) return;
+  if (!a || TS.quiet === key) return;
   coSay(a.content, a.pending ? 'think' : '', [], { force: true, ask: !TS.busy, q: u && u.content });
+  coWaitShow();
 }
 function coChat(q) {
   TS.mode = view == 'gegner' ? 'prep' : 'play';
+  TS.quiet = '';
   CO.cfen = TS.mode == 'prep' ? PR.g.fen() : '';
   if (!SAMPLE) {
     coSay('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.', '', [], { force: true });
@@ -13300,6 +13359,7 @@ function coChat(q) {
         ]
       : [];
   coSay(coach().ask, '', ex, { force: true, ask: true });
+  coWaitShow();
   setTimeout(() => {
     try {
       $('coqin').focus();

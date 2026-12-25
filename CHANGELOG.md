@@ -8,6 +8,7 @@
 - Deine Nextcloud holt nur die Sprachen, die bei euch jemand benutzt. Übertragen wird dabei nichts über dich.
 - Tippst du noch einmal auf den Hauptknopf, in dessen Bereich du schon bist, kommst du zu dessen erster Seite zurück. Bei „Spielen“ und „Reise“ passierte da bisher nichts. Eine laufende Partie bleibt gespeichert.
 - Wird ein Nutzer auf der Nextcloud gelöscht, verschwinden auch seine Partien, Notizen, Freigaben und Rätsel-Ergebnisse aus dem Schachtrainer. Partien gegen andere bleiben deren Partien, nur ohne seinen Namen.
+- Trainer in der Partie: Fragst du nach einer Korrektur „Warum?“, bleiben „Zurücknehmen“ und „Weiterspielen“ unter der Antwort stehen. Bisher verschwanden sie, und die Partie ging nicht weiter, besonders wenn die KI nicht antwortete. Meldet sie sich 45 Sekunden nicht, sagt dir das dein Trainer. Auch sonst führt jetzt aus jeder Frage ein Knopf zurück zum Spiel, und nichts liegt mehr unter der unteren Leiste. Ein kleines Kreuz schließt die Sprechblasen von Trainer und Gegner.
 - Partieanalyse: Einige Sätze standen in anderen Sprachen noch auf Deutsch da, etwa „Damit bestrafst du den Fehler deines Gegners“. Sie sind jetzt übersetzt.
 - Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele, begleiten dich bei den Lernkarten und beim Üben eigener Fehler und nennen nach dem Rätsel das Motiv.
 - In der Trainerprüfung spricht der Prüfer selbst, und zu vielen Eröffnungen erzählt dein Trainer, woher der Name kommt.
