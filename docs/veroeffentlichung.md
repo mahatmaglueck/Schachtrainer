@@ -53,8 +53,8 @@ in `src/` nachzubauen. Deshalb: direkt im Repository arbeiten.
    (`src/app/39-held-stufen.js`) und den Rundgang im Prolog an.
 8. **Datenbank:** Änderungen nur über neue Dateien in `lib/Migration/`. Bestehende Migrationen nie ändern.
 9. **Format:** Prettier setzt den Code in `src/app/`, eine Anweisung je Zeile (`.prettierrc.json`). Vor dem Bauen
-   `npm --prefix tests run format` ausführen, die Prüfung auf GitHub vergleicht. Die Szenen in `30-held-basis.js` und
-   das erzeugte `52b-offen-daten.js` sind ausgenommen.
+   `npm --prefix tests run format` ausführen, die Prüfung auf GitHub vergleicht. Das erzeugte
+   `52b-offen-daten.js` ist ausgenommen, die Texte der Geschichten liegen in `inhalte/`.
 
 ## 4. Prüfen vor jedem Push
 
