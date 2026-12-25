@@ -19,6 +19,10 @@ satz: Schwarz
 satz: Die ersten # eigenen Züge
 satz: ohne Fehler und ohne Hinweise
 satz: # s
+satz: Du: #
+satz: #
+text: tac.st.*
+satz: Kein Tipp verfügbar.
 
 [bewusst] Trainertexte auf Seiten ohne Brett: Reise, Profil, Grundsätze und die Karte nach der Partie
 ort: #hview .cobub
@@ -31,27 +35,14 @@ ort: #otext .geCo
 [bewusst] Strategiekarten: In der App ist noch keine freigegeben, nur die Tests zeigen welche
 modus: strategie
 
-[fehlt] Eröffnungen: die Erklärung zu jedem Zug
-modus: learn
-
-[fehlt] Endspiele: Leitfragen, Schritte, Tipps und Rückmeldungen
-modus: endg
-
 [fehlt] Vorbereitung auf einen Gegner, enthält viele Namen und Zahlen
 modus: prep
 ort: #otext .cobub.one
 
-[fehlt] Nach dem Rätsel: der eigene Zug, das Motiv und die Erklärung
-satz: Du: #
+[fehlt] Taktik: Blättern durch die Lösung und der Wechsel beim Lösen
 satz: Ausgangsstellung – # ist am Zug.
-satz: #
-text: tac.st.*
-text: motif.*
-satz: Gelöst!
-satz: Stark.
 satz: Richtig!
 text: proof.*
-text: grade.*
 
 [fehlt] Lernkarten: Thema, Denkfrage und Erklärung
 text: lp.*

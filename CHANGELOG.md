@@ -2,6 +2,8 @@
 
 ## 1.89.1 – 2026-12-25
 
+- Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele und nennen nach dem Rätsel das Motiv (auf Deutsch, mit allen fünf Trainern).
+- Fridolin siezt dich jetzt auch bei Eröffnungen und Endspielen.
 - Minispiele: Lotte, Ben und die anderen sagen dort jetzt ihre eigenen Sätze und sind wieder zu hören. Bisher kamen allgemeine Sätze ohne Stimme.
 
 ## 1.89.0 – 2026-12-25

@@ -105,6 +105,9 @@ function sammeln(){
    for(const k of TAC_MOTIFS)L(T('motif.t',{m:T('theme.'+k)})+' '+T('motif.'+k))
   }
   trainingCoach=mine}
+ // Gesprochene Felder: Unterscheiden sich zwei Texte nur darin, würde einer die Aufnahme des anderen abspielen.
+ const zug={}
+ for(const [w,,t,k] of out)if(k==='~zug'&&(zug[vlKey(w,t)]??=t)!==t)throw Error('Nur im Feld verschieden, bitte einen anders formulieren: '+t)
  const seen=new Set
  return out.map(([w,a,t,k,id])=>[id||vlKey(w,t),w,a,id?t:vlNorm(t),t,k]).filter(x=>!seen.has(x[0])&&seen.add(x[0]))
 }
