@@ -2,20 +2,20 @@
 KENNUNG: festung
 ZEICHEN: 🛡️
 FARBEN: grey63, grey26
-ENDGEGNER: mira
+ENDGEGNER: Mira
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: fes1
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Endspiel
 ANZAHL: 1
-ENDSPIEL: kpk
+ENDSPIEL: Bauer durchbringen
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: fes2
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Duell
-GEGNER: mira
+GEGNER: Mira
 ZIEL: gewinnen
 BEDENKZEIT: ohne Uhr
 VORHER STARK IN: Endspiel 4

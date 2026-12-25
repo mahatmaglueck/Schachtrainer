@@ -6,14 +6,14 @@ BEGINN: 13. Oktober
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: na1
-LEHRER: fridolin
+LEHRER: Fridolin
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: defensiveMove, hangingPiece
+THEMEN: Verteidigung, Hängende Figur
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: na2
-LEHRER: fridolin
+LEHRER: Fridolin
 AUFGABE: Duell
-GEGNER: schatten
+GEGNER: Schatten
 ZIEL: antreten

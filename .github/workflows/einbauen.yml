@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Wer eine Geschichte schreibt, muss nichts bauen: Kommt auf einen eigenen Zweig etwas Neues unter inhalte/, prüft dieser Lauf es,
+# erzeugt die Dateien der App und legt sie auf denselben Zweig. Mängel stehen in ganzen Sätzen in der Zusammenfassung.
+name: Einbauen
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['inhalte/**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: einbauen-${{ github.ref }}
+jobs:
+  einbauen:
+    name: Inhalte prüfen und einbauen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prüfen
+        run: |
+          python3 tools/inhalte.py > pruefung.txt || ende=1
+          { echo '```'; grep -v '^✓' pruefung.txt || echo 'Alles in Ordnung.'; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          rm pruefung.txt
+          exit "${ende:-0}"
+      - name: Einbauen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 src/build.py
+          git add -A
+          if git diff --cached --quiet; then echo "Nichts zu tun."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Inhalte eingebaut"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
+          # GitHub prüft Stände, die ein Lauf selbst ablegt, nicht von allein.
+          gh workflow run check.yml --ref "$GITHUB_REF_NAME"

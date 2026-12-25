@@ -6,6 +6,6 @@ ENDGEGNER: keiner
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: heim1
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Lesen
 SCHALTER: go=friends

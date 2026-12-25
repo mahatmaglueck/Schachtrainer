@@ -1,0 +1,27 @@
+# Wer sagt was, für „Vorlesen“. Diese Datei ist freiwillig.
+# [Kennung und Abschnitt - Absatz], darunter: wer: was. Der Wortlaut ist derselbe wie in text-de.txt, nur ohne Anführungszeichen.
+
+[markttag1-1]
+erzaehler: Auf dem Dorfplatz stehen heute dreißig Käsestände. Theo schiebt sich durch die Menge, den Bleistift hinterm Ohr.
+
+[markttag1-2]
+theo: [thoughtfully] Zwei auf einmal,
+erzaehler: murmelt er und hält zwei Käsestücke auf einer Gabel hoch.
+theo: Genau so gewinnt man Figuren.
+
+[markttag1-out]
+erzaehler: Theo nickt.
+theo: [warmly] Jetzt hast du den Bogen raus.
+
+[markttag1-say]
+theo: Such zweimal die Gabel: ein Zug, zwei Angriffe.
+
+[markttag2-1]
+erzaehler: Lotte hat den letzten Bergkäse ergattert und stellt ihn neben das Brett.
+lotte: [excited] Wer gewinnt, darf anschneiden!
+
+[markttag2-out]
+erzaehler: Lotte schiebt dir das größte Stück hin.
+
+[markttag2-say]
+theo: Gewinn gegen Lotte und schlag dabei mindestens viermal.

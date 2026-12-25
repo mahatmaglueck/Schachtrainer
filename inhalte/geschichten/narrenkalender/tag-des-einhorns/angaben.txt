@@ -6,15 +6,15 @@ BEGINN: 1. November
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: ne1
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Rätsel
 ANZAHL: 3
-THEMEN: fork
+THEMEN: Gabel
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: ne2
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Duell
-GEGNER: lotte
+GEGNER: Lotte
 ZIEL: gewinnen
 BEDINGUNG: höchstens schlagen 2

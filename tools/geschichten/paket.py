@@ -26,7 +26,7 @@ from liste import inhalte  # noqa: E402
 ADRESSE = "https://github.com/mahatmaglueck/Schachtrainer/releases/download/geschichten"
 SPRACHEN = ["de", "en", "es", "fr", "pt", "zh", "ru", "nl", "it", "pl", "ja"]
 STIMMEN = R / "build"  # dort liegen die deutschen Aufnahmen: bash tools/stimmen/holen.sh de build reise
-MAX_BILD, MAX_PAKET = 400 * 1024, 8 * 1024 * 1024
+MAX_BILD, MAX_PAKET = inhalte.MAX_BILD, 8 * 1024 * 1024
 
 
 class Fehler(Exception):
@@ -43,14 +43,13 @@ def stufe():
 
 def bekannt():
     """Was die App schon kennt: Gegner, Themen, Endspiele, Farben und vergebene Kennungen."""
-    kalender = lies("src/app/35-held-narrenkalender.js")
     fest = [g for g in inhalte.alle() if not g.nachladen and not g.mini]
-    figuren = lies("src/app/05-modi-spielen.js") + kalender.split("];")[0]
+    da = inhalte.bekannt()
     return {
-        "bots": set(re.findall(r"\{\s*id: ?'([a-z]+)',\s*e: ?'", figuren)),
-        "themes": set(re.findall(r"'([A-Za-z0-9]+)' => '", lies("lib/Service/Puzzles.php").split("const THEMES = [")[1].split("];")[0])),
-        "endings": set(re.findall(r"\{\s*id: ?'([a-z0-9]+)',\s*(?:min|max):", lies("src/app/13-endspiele.js"))),
-        "colors": set(re.findall(r"^ +([a-z]+\d+[a-z0-9]*): ?'#", lies("src/app/00-art.js"), re.M)),
+        "bots": set(da["GEGNER"]),
+        "themes": set(da["THEMEN"]),
+        "endings": set(da["ENDSPIEL"]),
+        "colors": set(da["FARBEN"]),
         "ids": {g.id for g in fest},
         "steps": {a["KENNUNG"] for g in fest for a in g.teile},
     }

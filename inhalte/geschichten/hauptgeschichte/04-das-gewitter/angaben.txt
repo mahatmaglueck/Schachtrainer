@@ -2,20 +2,20 @@
 KENNUNG: gewitter
 ZEICHEN: ⚡
 FARBEN: sky60, blue24
-ENDGEGNER: kai
+ENDGEGNER: Kai
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: gew1
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: fork, pin
+THEMEN: Gabel, Fesselung
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: gew2
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Duell
-GEGNER: kai
+GEGNER: Kai
 ZIEL: gewinnen
 BEDENKZEIT: 10+5
 VORHER STARK IN: Taktik 5

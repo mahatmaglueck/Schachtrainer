@@ -6,15 +6,15 @@ BEGINN: 18. Juni
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nn1
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Rätsel
 ANZAHL: 3
-THEMEN: defensiveMove
+THEMEN: Verteidigung
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nn2
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Duell
-GEGNER: kai
+GEGNER: Kai
 ZIEL: spielen
 BEDENKZEIT: 3+2

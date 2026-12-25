@@ -6,15 +6,15 @@ BEGINN: 29. Dezember
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nj1
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: mateIn1, mateIn2
+THEMEN: Matt in 1, Matt in 2
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nj2
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Duell
-GEGNER: ben
+GEGNER: Ben
 ZIEL: gewinnen
 BEDINGUNG: höchstens Züge 35

@@ -6,15 +6,15 @@ BEGINN: 10. August
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nf1
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Rätsel
 ANZAHL: 3
-THEMEN: mateIn1
+THEMEN: Matt in 1
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nf2
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Duell
-GEGNER: mira
+GEGNER: Mira
 ZIEL: gewinnen
 BEDINGUNG: höchstens Züge 30

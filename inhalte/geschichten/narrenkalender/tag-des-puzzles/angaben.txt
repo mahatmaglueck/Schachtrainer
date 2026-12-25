@@ -7,14 +7,14 @@ BEGINN: 29. Januar
 TAGE: 7
 
 --------------- ABSCHNITT 1 ---------------
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: backRankMate
+THEMEN: Grundreihenmatt
 
 --------------- ABSCHNITT 2 ---------------
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Duell
-GEGNER: kai
+GEGNER: Kai
 ZIEL: spielen
 BEDINGUNG: Rochade bis Zug 10

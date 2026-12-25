@@ -7,14 +7,14 @@ NEUE FIGUR: ja
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nv1
-LEHRER: fridolin
+LEHRER: Fridolin
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: mateIn1, fork
+THEMEN: Matt in 1, Gabel
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nv2
-LEHRER: fridolin
+LEHRER: Fridolin
 AUFGABE: Duell
-GEGNER: kasi
+GEGNER: Gaukler Kasimir
 ZIEL: gewinnen

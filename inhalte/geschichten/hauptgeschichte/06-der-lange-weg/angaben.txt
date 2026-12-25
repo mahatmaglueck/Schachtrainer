@@ -2,11 +2,11 @@
 KENNUNG: weg
 ZEICHEN: 🧭
 FARBEN: amber63b, gold32
-ENDGEGNER: vera
+ENDGEGNER: Vera
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: weg1
-LEHRER: fridolin
+LEHRER: Fridolin
 AUFGABE: Eröffnung
 ANZAHL: 1
 WIEDERHOLUNGEN: 3
@@ -14,9 +14,9 @@ SCHALTER: count=3
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: weg2
-LEHRER: fridolin
+LEHRER: Fridolin
 AUFGABE: Duell
-GEGNER: vera
+GEGNER: Vera
 ZIEL: gewinnen
 BEDENKZEIT: 10+5
 VORHER STARK IN: Eröffnung 5, Mittelspiel 5

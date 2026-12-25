@@ -2,20 +2,20 @@
 KENNUNG: winter
 ZEICHEN: ❄️
 FARBEN: sky90, sky45
-ENDGEGNER: frost
+ENDGEGNER: Frostine
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: win1
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: hangingPiece, defensiveMove
+THEMEN: Hängende Figur, Verteidigung
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: win2
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Duell
-GEGNER: frost
+GEGNER: Frostine
 ZIEL: gewinnen
 BEDENKZEIT: 10+5
 STICKER: winter

@@ -7,15 +7,15 @@ TAGE: 4
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nb1
-LEHRER: erna
+LEHRER: Oma Erna
 AUFGABE: Endspiel
 ANZAHL: 1
-ENDSPIEL: kpk
+ENDSPIEL: Bauer durchbringen
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nb2
-LEHRER: erna
+LEHRER: Oma Erna
 AUFGABE: Duell
-GEGNER: lotte
+GEGNER: Lotte
 ZIEL: gewinnen
 BEDINGUNG: König bleibt bis Zug 15

@@ -7,14 +7,14 @@ NEUE FIGUR: ja
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nr1
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: fork
+THEMEN: Gabel
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nr2
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Duell
-GEGNER: kapt
+GEGNER: Käpt’n Krummbein
 ZIEL: gewinnen

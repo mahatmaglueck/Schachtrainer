@@ -6,14 +6,14 @@ BEGINN: 20. März
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nz1
-LEHRER: erna
+LEHRER: Oma Erna
 AUFGABE: Eröffnung
 ANZAHL: 1
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nz2
-LEHRER: erna
+LEHRER: Oma Erna
 AUFGABE: Duell
-GEGNER: mira
+GEGNER: Mira
 ZIEL: spielen
 BEDINGUNG: Figuren draußen bis Zug 12

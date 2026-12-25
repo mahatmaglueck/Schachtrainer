@@ -7,15 +7,15 @@ NEUE FIGUR: ja
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nw1
-LEHRER: irina
+LEHRER: Irina
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: mateIn2
+THEMEN: Matt in 2
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nw2
-LEHRER: irina
+LEHRER: Irina
 AUFGABE: Duell
-GEGNER: turm
+GEGNER: Turmalin
 ZIEL: antreten
 BEDENKZEIT: 15+10

@@ -7,6 +7,7 @@
 src/build.py holt sich hier die Daten für die App, tools/geschichten/paket.py die Geschichten, die ohne App-Update erscheinen.
 """
 import datetime
+import functools
 import json
 import pathlib
 import re
@@ -33,6 +34,10 @@ STAERKEN = {"Sicherheit": "safe", "Taktik": "tac", "Endspiel": "end", "Mittelspi
 TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 TRENNER = re.compile(r"-*\s*ABSCHNITT (\d+)\s*-*")
+
+
+TRAINER = ("gustav", "erna", "theo", "fridolin", "irina")
+MAX_BILD = 400 * 1024
 
 
 class Mangel(Exception):
@@ -137,6 +142,31 @@ def paare(wert, namen, wo, feld):
     return aus
 
 
+@functools.cache
+def bekannt():
+    """Was es in der App gibt, je Art {Kennung: Name}. Quelle ist immer das Programm oder der Ordner der Figur."""
+    def lies(p):
+        return (R / p).read_text(encoding="utf-8")
+    figuren = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((R / "inhalte/figuren").glob("*/figur.json"))]
+    themen = lies("lib/Service/Puzzles.php").split("const THEMES = [")[1].split("];")[0]
+    return {
+        "GEGNER": {**{f["id"]: f["name"] for f in figuren if f.get("elo")}, "schatten": "Schatten"},
+        "LEHRER": {f["id"]: f["name"] for f in figuren if f["id"] in TRAINER},
+        "THEMEN": dict(re.findall(r"'([A-Za-z0-9]+)' => '([^']+)'", themen)),
+        "ENDSPIEL": dict(re.findall(r"\{\s*id: '([a-z0-9]+)',[^{}]*?\bt: '([^']+)'", lies("src/app/13-endspiele.js"))),
+        "FARBEN": {f: f for f in re.findall(r"^ +([a-z]+\d+[a-z0-9]*): ?'#", lies("src/app/00-art.js"), re.M)},
+    }
+
+
+def nachsehen(feld, wert, wo):
+    """Name oder Kennung → Kennung. „Oma Erna“ und „erna“ meinen dasselbe."""
+    tafel, w = bekannt()[feld], wert.strip()
+    for k, name in tafel.items():
+        if w.lower() in (k.lower(), name.lower()):
+            return k
+    raise Mangel(f"{wo}: Bei {feld} kenne ich „{w}“ nicht. Möglich sind: {', '.join(tafel.values())}.")
+
+
 def aufgabe(a, wo):
     art = a.pop("AUFGABE", None)
     if art not in AUFGABEN:
@@ -150,7 +180,7 @@ def aufgabe(a, wo):
             raise Mangel(f"{wo}: Beim Duell fehlt der GEGNER.")
         if ziel not in ZIELE:
             raise Mangel(f"{wo}: ZIEL „{ziel}“ kenne ich nicht. Möglich sind: {', '.join(ZIELE)}.")
-        t = {"type": "duel", "bot": a.pop("GEGNER"), "need": ZIELE[ziel]}
+        t = {"type": "duel", "bot": nachsehen("GEGNER", a.pop("GEGNER"), wo), "need": ZIELE[ziel]}
         if "BEDENKZEIT" in a:
             z = a.pop("BEDENKZEIT")
             t["tc"] = "off" if z == "ohne Uhr" else z
@@ -162,14 +192,14 @@ def aufgabe(a, wo):
         t = {"type": "count", "m": k, "n": zahl(a.pop("ANZAHL", "1"), wo, "ANZAHL"), "go": WOHIN[k]}
         if k == "tac":
             if "THEMEN" not in a:
-                raise Mangel(f"{wo}: Bei Rätseln fehlen die THEMEN, zum Beispiel „fork“ (Gabel).")
-            t["th"] = [x.strip() for x in a.pop("THEMEN").split(",")]
+                raise Mangel(f"{wo}: Bei Rätseln fehlen die THEMEN, zum Beispiel „Gabel“.")
+            t["th"] = [nachsehen("THEMEN", x, wo) for x in a.pop("THEMEN").split(",")]
         if k == "line":
             t["rep"] = zahl(a.pop("WIEDERHOLUNGEN", "0"), wo, "WIEDERHOLUNGEN")
         if k == "end":
             if "ENDSPIEL" not in a:
-                raise Mangel(f"{wo}: Welches ENDSPIEL? Zum Beispiel „kpk“ (König und Bauer gegen König).")
-            t["eg"] = a.pop("ENDSPIEL")
+                raise Mangel(f"{wo}: Welches ENDSPIEL? Zum Beispiel „Dame gegen König“.")
+            t["eg"] = nachsehen("ENDSPIEL", a.pop("ENDSPIEL"), wo)
     # Seltene Schalter des Programms, zum Beispiel „mode=learn, count=3“
     for x in filter(None, (y.strip() for y in a.pop("SCHALTER", "").split(","))):
         n, d, w = x.partition("=")
@@ -237,7 +267,23 @@ class Geschichte:
                 raise Mangel(f"{p.relative_to(R)}: Bilder heißen bild-1.jpg, bild-2.jpg und so weiter.")
             if m and int(m[1]) > max(1, len(self.teile)):
                 raise Mangel(f"{p.relative_to(R)}: Einen Abschnitt {m[1]} gibt es nicht.")
+            if p.read_bytes()[:3] != b"\xff\xd8\xff":
+                raise Mangel(f"{p.relative_to(R)}: Das ist kein JPG-Bild. Bitte als JPG speichern, umbenennen genügt nicht.")
+            if p.stat().st_size > MAX_BILD:
+                raise Mangel(f"{p.relative_to(R)}: Das Bild ist mit {p.stat().st_size // 1024} KB zu groß. Erlaubt sind {MAX_BILD // 1024} KB, am besten 1000 × 667 Pixel.")
             aus[p.stem if not m else "prolog" if self.art == "prolog" else self.teile[int(m[1]) - 1]["KENNUNG"]] = p
+        return aus
+
+    def hinweise(self):
+        """Was noch fehlt, aber niemanden aufhält"""
+        aus = []
+        if self.fehlende_sprachen():
+            aus.append("Es fehlen noch die Übersetzungen: " + ", ".join(self.fehlende_sprachen()) + ". Dort steht bis dahin der englische oder deutsche Text.")
+        if not self.mini and self.art != "prolog":
+            if self.teile[0]["KENNUNG"] not in self.bilder():
+                aus.append("Es fehlt bild-1.jpg. Bis dahin zeigt die App nur Farben und Zeichen.")
+            if not (self.ordner / "sprecher.txt").is_file():
+                aus.append("Es fehlt sprecher.txt. Bis dahin gibt es hier kein „Vorlesen“.")
         return aus
 
     def saetze(self):
@@ -263,6 +309,10 @@ class Geschichte:
         c["g"] = [x.strip() for x in kopf.pop("FARBEN", "").split(",")]
         if len(c["g"]) != 2:
             raise Mangel(f"{wo}: Bei FARBEN stehen zwei Farbnamen, durch Komma getrennt.")
+        if not set(c["g"]) <= bekannt()["FARBEN"].keys():
+            raise Mangel(f"{wo}: Diese FARBEN kenne ich nicht: {', '.join(c['g'])}. Passende Paare stehen in inhalte/ANLEITUNG.txt.")
+        if re.search(r"\w", c["ico"]) or len(c["ico"]) > 6:
+            raise Mangel(f"{wo}: Das ZEICHEN ist ein einzelnes Emoji, dort steht „{c['ico']}“.")
         if "BEGINN" in kopf:
             c["d"] = beginn(kopf.pop("BEGINN"), wo)
         elif self.art == "narrenkalender":
@@ -272,16 +322,18 @@ class Geschichte:
         if "NEUE FIGUR" in kopf:
             c["big"] = kopf.pop("NEUE FIGUR") == "ja"
         if "ENDGEGNER" in kopf:
-            c["boss"] = None if kopf["ENDGEGNER"] == "keiner" else kopf["ENDGEGNER"]
+            c["boss"] = None if kopf["ENDGEGNER"] == "keiner" else nachsehen("GEGNER", kopf["ENDGEGNER"], wo)
             del kopf["ENDGEGNER"]
         if kopf:
             raise Mangel(f"{wo}: „{next(iter(kopf))}“ kenne ich nicht.")
         steps, sprueche = [], {}
         for i, roh in enumerate(self.teile, 1):
             a, w = dict(roh), f"{wo}, Abschnitt {i}"
-            s = {"k": a.pop("KENNUNG"), "m": a.pop("LEHRER", "gustav")}
+            s = {"k": a.pop("KENNUNG"), "m": nachsehen("LEHRER", a.pop("LEHRER", "gustav"), w)}
             s.update(self.beide(i, ("t", "story", "out", "outLose", "outOther", "reward")))
             t = aufgabe(a, w)
+            if self.art == "narrenkalender" and i == len(self.teile) and t["type"] != "duel":
+                raise Mangel(f"{w}: Der letzte Abschnitt muss ein Duell sein, dafür gibt es den Sticker.")
             x = self.beide(i, ("say", "goT", "hint", "cf"))
             if t["type"] == "read":
                 x = {k.replace("goT", "btn"): v for k, v in x.items()}
@@ -292,6 +344,8 @@ class Geschichte:
                 s["nar"] = self.id
             if a:
                 raise Mangel(f"{w}: „{next(iter(a))}“ kenne ich hier nicht.")
+            if t.get("cond") and "cf" not in x:
+                raise Mangel(f"{(self.ordner / 'text-de.txt').relative_to(R)}, Abschnitt {i}: Zur BEDINGUNG in angaben.txt gehört eine REGEL, die sie erklärt.")
             for f in ("t", "story"):
                 if f not in s:
                     raise Mangel(f"{(self.ordner / 'text-de.txt').relative_to(R)}, Abschnitt {i}: „{'TITEL' if f == 't' else 'GESCHICHTE'}“ fehlt.")
@@ -399,8 +453,7 @@ def main(namen):
                 g.bilder()
                 if a not in ("prolog", "minispiele"):
                     g.kapitel()
-                fehlt = g.fehlende_sprachen()
-                print(f"✓ {a}/{o.name}" + (f"  Es fehlen noch die Übersetzungen: {', '.join(fehlt)}" if fehlt else ""))
+                print("\n    ".join([f"✓ {a}/{o.name}", *g.hinweise()]))
             except Mangel as e:
                 schlecht += 1
                 print(f"✗ {e}")

@@ -6,15 +6,15 @@ BEGINN: 23. Mai
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: ns1
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Endspiel
 ANZAHL: 1
-ENDSPIEL: kpk
+ENDSPIEL: Bauer durchbringen
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: ns2
-LEHRER: theo
+LEHRER: Theo
 AUFGABE: Duell
-GEGNER: vera
+GEGNER: Vera
 ZIEL: spielen
 BEDINGUNG: mindestens Züge 40

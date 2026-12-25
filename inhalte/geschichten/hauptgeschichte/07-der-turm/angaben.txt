@@ -2,20 +2,20 @@
 KENNUNG: turm
 ZEICHEN: 🏰
 FARBEN: sky32, sky9
-ENDGEGNER: turm
+ENDGEGNER: Turmalin
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: turm1
-LEHRER: irina
+LEHRER: Irina
 AUFGABE: Endspiel
 ANZAHL: 1
-ENDSPIEL: lucena
+ENDSPIEL: Lucena-Stellung
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: turm2
-LEHRER: irina
+LEHRER: Irina
 AUFGABE: Duell
-GEGNER: turm
+GEGNER: Turmalin
 ZIEL: antreten
 BEDENKZEIT: 15+10
 VORHER STARK IN: Eröffnung 6, Mittelspiel 6, Endspiel 6, Taktik 6, Sicherheit 6

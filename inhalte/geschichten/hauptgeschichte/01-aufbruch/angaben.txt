@@ -2,32 +2,32 @@
 KENNUNG: dorf
 ZEICHEN: 🏡
 FARBEN: amber74, amber43
-ENDGEGNER: lotte
+ENDGEGNER: Lotte
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: dorf1
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Duell
-GEGNER: lotte
+GEGNER: Lotte
 ZIEL: spielen
 BEDENKZEIT: ohne Uhr
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: dorf2
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Lesen
 
 --------------- ABSCHNITT 3 ---------------
 KENNUNG: dorf3
-LEHRER: erna
+LEHRER: Oma Erna
 AUFGABE: Eröffnung
 ANZAHL: 1
 SCHALTER: mode=learn
 
 --------------- ABSCHNITT 4 ---------------
 KENNUNG: dorf4
-LEHRER: erna
+LEHRER: Oma Erna
 AUFGABE: Duell
-GEGNER: lotte
+GEGNER: Lotte
 ZIEL: spielen
 BEDENKZEIT: ohne Uhr

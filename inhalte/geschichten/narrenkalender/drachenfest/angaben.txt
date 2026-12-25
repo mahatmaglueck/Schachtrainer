@@ -6,15 +6,15 @@ BEGINN: 5. Oktober
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nd1
-LEHRER: fridolin
+LEHRER: Fridolin
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: pin
+THEMEN: Fesselung
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nd2
-LEHRER: fridolin
+LEHRER: Fridolin
 AUFGABE: Duell
-GEGNER: vera
+GEGNER: Vera
 ZIEL: spielen
 BEDINGUNG: mindestens Züge 25

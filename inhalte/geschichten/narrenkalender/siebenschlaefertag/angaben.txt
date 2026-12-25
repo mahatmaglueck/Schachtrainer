@@ -6,15 +6,15 @@ BEGINN: 27. Juni
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: ny1
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Endspiel
 ANZAHL: 1
-ENDSPIEL: krk
+ENDSPIEL: Turm gegen König
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: ny2
-LEHRER: gustav
+LEHRER: Gustav
 AUFGABE: Duell
-GEGNER: lotte
+GEGNER: Lotte
 ZIEL: gewinnen
 BEDINGUNG: Bauern umwandeln 1

@@ -7,6 +7,8 @@ on:
     branches: [main]
   pull_request:
   workflow_call:
+  # Für Stände, die „Einbauen“ abgelegt hat (einbauen.yml)
+  workflow_dispatch:
 # Kommt ein neuer Stand in denselben Pull-Request, ist die Prüfung des alten hinfällig.
 concurrency:
   group: pruefung-${{ github.workflow }}-${{ github.ref }}
@@ -25,6 +27,8 @@ jobs:
         run: python3 tests/version_test.py
       - name: Übersetzungen
         run: python3 tests/i18n_test.py
+      - name: Geschichten, Figuren und Lernkarten
+        run: python3 tools/inhalte.py && python3 tests/inhalte_test.py
       - name: Sprechliste und Aufnahme
         run: python3 tests/stimmen_test.py
       - name: Designsystem

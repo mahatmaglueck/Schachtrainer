@@ -6,15 +6,15 @@ BEGINN: 2. April
 
 --------------- ABSCHNITT 1 ---------------
 KENNUNG: nk1
-LEHRER: erna
+LEHRER: Oma Erna
 AUFGABE: Rätsel
 ANZAHL: 2
-THEMEN: hangingPiece
+THEMEN: Hängende Figur
 
 --------------- ABSCHNITT 2 ---------------
 KENNUNG: nk2
-LEHRER: erna
+LEHRER: Oma Erna
 AUFGABE: Duell
-GEGNER: ben
+GEGNER: Ben
 ZIEL: gewinnen
 BEDINGUNG: mindestens schlagen 6
