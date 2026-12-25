@@ -1,20 +1,17 @@
 # Changelog
 
-## 1.90.0 – 2026-12-25
+## 1.89.1 – 2026-12-25
 
 - Trainer und Gegner sprechen jetzt in allen elf Sprachen der App: am Brett, beim Lernen, in den Minispielen und in der Partieanalyse. Züge sagen sie in deiner Sprache an.
 - „Vorlesen“ gibt es für die Reise, die Saison, den Narrenkalender und die Minispiele in jeder Sprache. Die Rollen sind verteilt wie auf Deutsch.
-- Hat ein Trainer in deiner Sprache noch keine Stimme, bleibt er Text. Oma Erna und alle Gegner sprechen überall.
+- Auf Deutsch haben alle fünf Trainer eine Stimme. Oma Erna und alle Gegner sprechen in jeder Sprache, Gustav in allen außer Niederländisch und Polnisch. Wer noch keine Stimme hat, bleibt Text.
 - Deine Nextcloud holt nur die Sprachen, die bei euch jemand benutzt. Übertragen wird dabei nichts über dich.
 - Partieanalyse: Einige Sätze standen in anderen Sprachen noch auf Deutsch da, etwa „Damit bestrafst du den Fehler deines Gegners“. Sie sind jetzt übersetzt.
-
-## 1.89.1 – 2026-12-25
-
-- Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele, begleiten dich bei den Lernkarten und beim Üben eigener Fehler und nennen nach dem Rätsel das Motiv (auf Deutsch, mit allen fünf Trainern).
-- Die deutschen Stimmen sind vollständig: Alle fünf Trainer erklären jetzt die Minispiele, die Prüfer sprechen in der Trainerprüfung selbst, und die Herkunft der Eröffnungsnamen wird erzählt.
+- Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele, begleiten dich bei den Lernkarten und beim Üben eigener Fehler und nennen nach dem Rätsel das Motiv.
+- In der Trainerprüfung spricht der Prüfer selbst, und zu vielen Eröffnungen erzählt dein Trainer, woher der Name kommt.
 - Fridolin siezt dich jetzt auch bei Eröffnungen, Endspielen, Lernkarten und Minispielen.
 - Wechselst du mitten in einer Aufgabe den Trainer, stellt der neue seine eigene Frage. Bisher trug er die Frage des alten vor.
-- Alle 24 Minispiele lesen ihre Einleitung vor. Am Brett erklären jetzt auch Gustav und Theo, bisher sprach dort nur Oma Erna.
+- Alle 24 Minispiele lesen ihre Einleitung vor. Am Brett erklärt dort jetzt jeder Trainer, bisher sprach nur Oma Erna.
 - Minispiele: Lotte, Ben und die anderen sagen dort jetzt ihre eigenen Sätze und sind wieder zu hören. Bisher kamen allgemeine Sätze ohne Stimme.
 - Zwei Geräte gleichzeitig: Lernst du am Rechner, während die App auf dem Handy offen ist, bleibt der Fortschritt von beiden. Bisher konnten Lernkarten, Notizen und Punkte des einen Geräts verloren gehen. Das gilt auch, wenn du zwischendurch ohne Netz gelernt hast.
 - „Meine Reise in der Rangliste zeigen“ und „Meine Charakterseite für andere zeigen“ bleiben so, wie du sie in den Einstellungen gewählt hast. Ein noch offenes Fenster schaltet sie nicht mehr zurück.

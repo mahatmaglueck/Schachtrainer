@@ -85,7 +85,7 @@ Die Haupt-App unterstützt **Nextcloud 30–35** und läuft ohne Docker. Informa
 Als root in einem Arbeitsordner außerhalb des Webverzeichnisses ausführen, zum Beispiel im Home-Verzeichnis von `root@next`. Hier brauchst du weder eine Container-ID noch `pct`.
 
 ```bash
-VERSION=v1.90.0
+VERSION=v1.89.1
 curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
 bash update.sh --local "$VERSION"
 ```
@@ -95,7 +95,7 @@ bash update.sh --local "$VERSION"
 Ersetze `103` durch die ID deines Nextcloud-Containers. Dieser Aufruf verwendet `pct` auf dem Host.
 
 ```bash
-VERSION=v1.90.0
+VERSION=v1.89.1
 curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
 bash update.sh 103 "$VERSION"
 ```
