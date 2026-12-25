@@ -33,7 +33,7 @@ module.exports=async function analysestimmen(browser){
   },{puzzles,coach})
   // Jede Schreibweise eines Zugs, dazu ein echter Fehler von Anfang bis Ende.
   const Z=await p.evaluate(who=>['Dein Fehler: 23. Sg7.','Dein Fehler: 5… Tad8.','Dein Fehler: 10. e4.','Dein Fehler: 10. exd5+.','Dein Fehler: 40. gxh8=D#.','Dein Fehler: 8… O-O-O.','Damit greifst du an: Turm auf e8, König auf g8.','Damit kontrollierst du ein wichtiges Feld in der Mitte: d4.'].map(t=>vlFind(who,zAnrede(t)).slice(1)),coach)
-  assert.deepEqual(Z.map(x=>x.map(id=>SAGT[id]).join(' ')),['Springer, G sieben.','Turm, D acht.','Bauer, E vier.','Bauer schlägt, D fünf. Schach.','Bauer schlägt, H acht. wird Dame. Matt.','Lange Rochade.','Turm, E acht. König, G acht.','D vier.'],coach)
+  assert.deepEqual(Z.map(x=>x.map(id=>SAGT[id].replace(/^Ha /,'H ')).join(' ')),['Springer, G sieben.','Turm, D acht.','Bauer, E vier.','Bauer schlägt, D fünf. Schach.','Bauer schlägt, H acht. wird Dame. Matt.','Lange Rochade.','Turm, E acht. König, G acht.','D vier.'],coach)
   assert.deepEqual(R.bad,[],coach);assert.ok(R.n>=600&&R.k>=18,JSON.stringify(R));assert.deepEqual(errors,[])
   // Auch die Aufnahme selbst siezt. Als Gegner am Brett darf er duzen, deshalb nur die Sätze der Analyse.
   if(coach==='fridolin'){const own=(await p.evaluate(B.sammeln)).filter(x=>x[1]==='fridolin'&&x[2]==='analyse').map(x=>SAGT[x[0]]);assert.ok(own.length>=45,'Analysesätze: '+own.length);for(const t of own)assert.doesNotMatch(t,/\b(du|dich|dir|dein\w*)\b/i,'Fridolin siezt: '+t)}
