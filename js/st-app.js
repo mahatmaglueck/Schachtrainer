@@ -533,7 +533,7 @@ const L10D = (() => {
   try {
     const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
     const x = new XMLHttpRequest();
-    x.open('GET', b + 'lang-' + LANG + '.js?v=135c7fb04a', false);
+    x.open('GET', b + 'lang-' + LANG + '.js?v=73c1808c58', false);
     x.send();
     if (x.status == 200) {
       const r = x.responseText;
