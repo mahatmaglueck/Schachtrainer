@@ -90,8 +90,9 @@ test('Allein: jede Aufgabe ist lösbar, der kürzeste Weg stimmt',()=>{
  // Mauern: Nur der Springer kommt darüber, alle anderen halten davor.
  assert.equal(to(reGame({kind:'mauer',solo:true,men:men({a1:'wr'}),food:[[naSq('h8'),'f']],wall:[naSq('a3'),naSq('b1')]})),'a2');assert.ok(to(reGame({kind:'mauer',solo:true,men:men({a1:'wn'}),food:[[naSq('h8'),'f']],wall:['a2','b1','b2'].map(naSq)})).includes('b3'))})
 test('Jagd: Gegen schwache Gegner gewinnt man, gegen den stärksten bleibt eine Chance',()=>{
- // Schafe geht schnell und braucht viele Partien: Bei acht ging der Zufall zwei von hundert Mal schief, obwohl alles stimmt.
- for(const [id,hi] of [['schafe',5],['jagd',4],['herde',4]]){let w=0;const t=Date.now();let k=0;for(;k<(id==='schafe'?60:8)&&Date.now()-t<9000;k++){const g=reGame(reSet(id,1));let r,n=0;while(!(r=g.result())&&n++<220)g.move(naBot(g,g.turn()==='w'?hi:1));if(r==='w')w++}assert.ok(w>k/2,`${id}: ${w} von ${k}`)}})
+ // Bei acht Partien ging der Zufall bei Schafe zwei von hundert Mal schief, bei Herde (95 % Siege) etwa einmal in 2000 Läufen, obwohl alles stimmt.
+ // Deshalb spielen beide öfter. Jagd braucht lange und gewann 342 von 342 Partien.
+ for(const [id,hi,runs] of [['schafe',5,60],['jagd',4,8],['herde',4,24]]){let w=0;const t=Date.now();let k=0;for(;k<runs&&Date.now()-t<9000;k++){const g=reGame(reSet(id,1));let r,n=0;while(!(r=g.result())&&n++<220)g.move(naBot(g,g.turn()==='w'?hi:1));if(r==='w')w++}assert.ok(w>k/2,`${id}: ${w} von ${k}`)}})
 // ---------- Knobeln (42e-knobeln.js) ----------
 const {KN,KN_STEPS,knSet,knGame,knTour,reIn}=ctx
 test('Knobeln: Aufstellen ist lösbar, „Alles im Blick“ mit einer Figur weniger nicht',()=>{
