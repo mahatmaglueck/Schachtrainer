@@ -1091,6 +1091,110 @@ erzaehler: Du zählst die Tropfen. Beim fünfzehnten klingt die Schale plötzlic
 [ueberleben-say]
 erzaehler: Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden.
 
+# Minispiele „Naschen“, „Rennen“ und „Knobeln“: jede Geschichte einmal, unter dem ersten Spiel, das sie erzählt
+
+[kuchen-1]
+erna: [warmly] Erst schauen, dann naschen.
+
+[kuchen-2]
+erzaehler: Oma Erna hat Apfelkuchen gebacken und die Stücke auf dem Brett verteilt.
+erna: [warmly] Eine Figur darf naschen. Aber lauf nicht im Kreis!
+
+[kuchen-say]
+erzaehler: Hol alle Kuchenstücke. Nimm den kürzesten Weg.
+
+[baeren-2]
+erzaehler: Jemand hat eine Tüte Gummibärchen über das Brett gekippt. Zwei Figuren schauen sich an. Dann schauen beide auf die Bärchen.
+
+[baeren-say]
+erzaehler: Springer gegen Springer: Wer nascht mehr Gummibärchen? Schlagen ist erlaubt.
+
+[koenig-say]
+erzaehler: König gegen König: Wer nascht mehr? Die Könige dürfen sich nicht berühren.
+
+[meins-say]
+erzaehler: Du sammelst nur die gelben Bärchen. Die roten versperren dir den Weg. Wer zuerst fertig ist, gewinnt.
+
+[turm-say]
+erzaehler: Turm gegen Turm: Wer nascht mehr? Pass auf, ihr dürft euch schlagen.
+
+[dame-say]
+erzaehler: Dame gegen Dame: Wer nascht mehr? Steh nie dort, wo die andere dich schlagen kann.
+
+[zwei-say]
+erzaehler: Deine zwei Türme gegen eine Dame: Wer nascht mehr? Schlagen ist erlaubt.
+
+[lauf-2]
+kasimir: [playfully] Heute ohne Matt!
+erzaehler: ruft jemand.
+kasimir: Wer sein Ziel erreicht, gewinnt.
+erzaehler: Schnell räumt ihr die übrigen Figuren vom Brett.
+
+[lauf-say]
+erzaehler: Beide Könige wollen auf die andere Seite. Wer zuerst die letzte Reihe erreicht, gewinnt. Nebeneinander stehen dürfen Könige nie.
+
+[kaefig-say]
+erzaehler: Sperre den König mit deiner Dame ein, bis er kein Feld mehr hat. Erreicht er die unterste Reihe oder schlägt er die Dame, ist er frei.
+
+[mauer-1]
+erna: [warmly] Wer um die Ecke denkt, kommt schneller an.
+
+[mauer-2]
+erzaehler: Oma Erna hat Mauern und Fahnen auf dem Brett verteilt.
+erna: [warmly] Heute gibt es keinen Gegner. Nur dich und den kürzesten Weg.
+
+[mauer-say]
+erzaehler: Hol alle Fahnen mit möglichst wenigen Zügen. Über Mauern springt nur der Springer.
+
+[herde-say]
+erzaehler: Bring einen deiner acht Bauern auf die letzte Reihe. Der Turm will sie vorher alle schlagen.
+
+[schafe-say]
+erzaehler: Deine Bauern sind Schafe: ein Feld schräg nach vorn. Der König ist der Wolf: ein Feld schräg in jede Richtung. Sperre ihn ein, bevor er vorbei ist. Geschlagen wird nicht.
+
+[platz-1]
+erna: [warmly] Ordnung auf dem Brett, Ordnung im Kopf.
+
+[platz-say]
+erzaehler: Bring jede Figur auf das Feld mit ihrem Zeichen. Brauch so wenige Züge wie möglich.
+
+[jagd-say]
+erzaehler: Halte mit deinen zwei Türmen acht Bauern auf. Kommt einer unten an, hast du verloren.
+
+[tausch-1]
+erna: [warmly] Links nach rechts, rechts nach links. Und niemand schubst.
+
+[tausch-say]
+erzaehler: Weiß und Schwarz tauschen die Seiten. Du ziehst beide Farben, geschlagen wird nicht.
+
+[suche-1]
+erna: [warmly] Ich hab sie gut versteckt. Aber nicht zu gut.
+
+[suche-2]
+erzaehler: Oma Erna schiebt dir ein leeres Brett zu.
+erna: [warmly] Heute brauchst du keine schnellen Finger, nur gute Augen. Lass dir Zeit.
+
+[suche-say]
+erzaehler: Versteckte Figuren aufspüren
+
+[reise-1]
+erna: [warmly] Mein Großvater ist so einmal ums ganze Dorf geritten.
+
+[reise-say]
+erzaehler: Mit dem Springer jedes Feld betreten
+
+[frieden-1]
+erna: [warmly] Wer sich nicht in die Suppe spuckt, bleibt lange Nachbar.
+
+[frieden-say]
+erzaehler: Figuren aufstellen, die sich nicht angreifen
+
+[wache-1]
+erna: [warmly] Von meiner Bank aus sehe ich das ganze Dorf.
+
+[wache-say]
+erzaehler: Mit wenigen Figuren alles bewachen
+
 # trainer in der Partie (pr = Lob, cr = Kritik, end = Schlusswort)
 
 [gustav-pr1]

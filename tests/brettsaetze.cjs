@@ -132,8 +132,8 @@ const TON={win:'cheerfully',lose:'sighs',lost:'surprised',check:'excited',captur
 const FIGUR={lotte:{win:'excited',capture:'giggles',start:'excited'},ben:{start:'proudly',win:'proudly',castle:'proudly'},mira:{'*':'calmly'},kai:{'*':'coolly',win:'excited',check:'excited'},vera:{'*':'warmly'},turmalin:{'*':'quietly'},
  frostine:{'*':'coolly'},paul:{'*':'calmly'},kasimir:{'*':'playfully'},krummbein:{start:'proudly',win:'laughing',capture:'laughing'},
  gustav:{'*':'warmly'},erna:{'*':'warmly'},theo:{'*':'calmly'},fridolin:{'*':'dryly'},irina:{'*':'coolly'}}
-// Die Minispiele sind bisher nur mit Oma Erna aufgenommen, sie ist voreingestellt. Weitere Namen kosten je rund 10.000 Zeichen.
-const MINISPIELE=['erna']
+// Die Minispiele sind mit diesen Trainern aufgenommen. Fridolin und Irina fehlen noch, Fridolin duzt dort bisher.
+const MINISPIELE=['erna','gustav','theo'],COACH_NEU=['gustav','theo']
 // Felder spricht die Stimme als Buchstabe und Zahlwort (Fridolin sagte bei H7 und H8 „Hä“, dort steht das H ausgeschrieben), die Figur mit offener Stimme, weil das Feld folgt.
 const ZAHL=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht'],HA=['fridolin H7','fridolin H8'],teil=(t,who)=>/^[A-H][1-8]$/.test(t)?(HA.includes(who+' '+t)?'Ha':t[0])+' '+ZAHL[t[1]]+'.':/^(Schach|Matt|Kurze|Lange|wird)/.test(t)?t+'.':t+','
 // Züge und Felder in ganzen Texten: „Lxc6“ → „Läufer schlägt C sechs“, „d1–h5“ → „D eins bis H fünf“, „6. Reihe“ → „sechste Reihe“
@@ -156,7 +156,7 @@ function liste(saetze,stimmen){
  for(const [id,who,art,,t,k] of saetze){
   if(!stimmen.includes(who)||art==='mini'&&!MINISPIELE.includes(who))continue
   const say=GESPROCHEN[k]||(k[0]==='='?k.slice(1):k==='~zug'?sprich(t,who):k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},// Erklärtexte brauchen keine Regieanweisung, die Zeichen kosten nur Guthaben
-   tag=art==='teil'||art==='lehre'?'':f[art]||f['*']||TON[art]
+   tag=art==='teil'||art==='lehre'||art==='mini'&&COACH_NEU.includes(who)?'':f[art]||f['*']||TON[art]
   if(say.includes('#'))throw Error('Lücke ohne Sprechtext: '+k+' '+t)
   out.push('','['+id+']',...(say===t?[]:['zeigt: '+t]),who+': '+(tag?'['+tag+'] ':'')+say)
  }

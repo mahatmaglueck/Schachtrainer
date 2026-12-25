@@ -6961,8 +6961,15 @@ const VL={au:null,k:null,id:null}
 function vlOutcome(s,result){return s.outOther&&['loss','draw'].includes(result)?'outOther':s.task.need==='face'&&result==='loss'?'outLose':'out'}
 // Prolog: Seite → erzählte Absätze. Der Rundgang durch die App ist nicht aufgenommen.
 const VL_PRO={pro1:2,pro2:1,pro5:1,pro6:2}
+// Mehrere Minispiele erzählen dieselbe Geschichte. Sie ist einmal aufgenommen, unter dem ersten von ihnen.
+// Mit seiner ersten Zeile begrüßt der Gegner dich auch am Brett, die Aufnahme gibt es also schon dort.
+function vlMini(k,x){
+ const d=MG[k]
+ if(x===1&&d.na&&!d.na.solo)return vlKey(vlWho(d.opp),mgT(d.line))
+ return (x>1?Object.keys(MG).find(j=>MG[j].story[x-2]&&mgT(MG[j].story[x-2])===mgT(d.story[x-2])):k)+'-'+x
+}
 function vlButton(k){
- const s=hjStep(k),ids=MG[k]?['1',...MG[k].story.map((_,i)=>i+2),'say'].map(x=>k+'-'+x):VL_PRO[k]?Array.from({length:VL_PRO[k]},(_,i)=>k+'-'+(i+1)):s?[...s.story.map((_,i)=>i+1),...Object.keys(VL_END).filter(e=>s[e]).map(e=>VL_END[e]),'say'].map(x=>k+'-'+x):[]
+ const s=hjStep(k),ids=MG[k]?[...(MG[k].line?[1]:[]),...MG[k].story.map((_,i)=>i+2),'say'].map(x=>vlMini(k,x)):VL_PRO[k]?Array.from({length:VL_PRO[k]},(_,i)=>k+'-'+(i+1)):s?[...s.story.map((_,i)=>i+1),...Object.keys(VL_END).filter(e=>s[e]).map(e=>VL_END[e]),'say'].map(x=>k+'-'+x):[]
  if(!HJ_DE()||!window.__NC?.audio||!ids.length)return ''
  if(ids.every(id=>VL_FILES[id]))return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`
  // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
@@ -10913,8 +10920,8 @@ function nbIntro(el,id){
  el.innerHTML=`<article class="nbIntro" id="mgIntro"><button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron','tdLeft')} <span>${esc(HJ.open?HJT('back'):T('tab.hero'))}</span></button>
  <p class="hjact nbkind">${icon('puzzle')}<span>${esc(stT(['Minispiel','Mini game']))}</span> · <span>${esc(mgT(d.place))}</span></p>
  <h2 class="hjtitle" tabindex="-1">${esc(mgT(d.t))}</h2>${hjImg(ch?ch.steps[0].k:null,icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'big')}
- ${vlButton(id)}${d.line?`<p class="hjp nbLineD" data-vl="${id}-1">${d.opp==='schatten'?esc(mgT(d.line)):`<q>${esc(mgT(d.line))}</q>`}</p>`:''}
- ${d.story.map((p,i)=>`<p class="hjp" data-vl="${id}-${i+2}">${hjNm(esc(mgT(p)))}</p>`).join('')}
+ ${vlButton(id)}${d.line?`<p class="hjp nbLineD" data-vl="${vlMini(id,1)}">${d.opp==='schatten'?esc(mgT(d.line)):`<q>${esc(mgT(d.line))}</q>`}</p>`:''}
+ ${d.story.map((p,i)=>`<p class="hjp" data-vl="${vlMini(id,i+2)}">${hjNm(esc(mgT(p)))}</p>`).join('')}
  <p class="hjp nbTask" data-vl="${id}-say"><b>${esc(stT(['Deine Aufgabe','Your task']))}</b><span>${hjNm(esc(mgT(d.task)))}</span></p>
  <div class="nbGo"><button type="button" class="btn" id="mgGo">${esc(stT(['Ans Brett','To the board']))}</button></div></article>`
  hjImgs(el);vlBind(el)
