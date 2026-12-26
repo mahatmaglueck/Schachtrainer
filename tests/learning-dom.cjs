@@ -488,7 +488,7 @@ assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
  run(`ls.set('ot-lm',${JSON.stringify(keep.lm)});ls.set('ot-endg',${JSON.stringify(keep.endg)});ls.set('ot-today',${JSON.stringify(today0)})`)
 
  // 13 · Bilanz oder Wertungsvergleich am gewählten Gegner, sonst keine Behauptung; Fortsetzen hat Vorrang
- run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';SP.rec={};TV.rt={};setView('spiel')")
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';SP.rec={};SP.gegen={};TV.rt={};setView('spiel')")
  assert.equal(q('#scur #sprec'),null,'ohne Daten keine Aussage')
  const cand=run('(spNext()?.c||spCand()).id'),cn=run('(spNext()?.c||spCand()).n'),key=run("(c=>c.bot?c.n+'-Bot':c.n)(spNext()?.c||spCand())")
  run(`SP.rec={[${JSON.stringify(key)}]:{w:2,d:1,l:3}};renderChars()`)
