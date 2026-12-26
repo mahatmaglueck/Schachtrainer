@@ -9,7 +9,7 @@
 ## 1.91.1 – 2026-12-26
 
 - „Trainieren“ und „Spielen“ haben oben jetzt denselben Kopf wie „Heute“: ein Bild, darin die große Überschrift und der Knopf zum Loslegen. So ist alles darunter schneller zu sehen.
-- „Spielen“: Unter dem Bild stehen auch nach dem Ende der Geschichte nur noch deine Partien gegen den Gegner.
+- „Spielen“: Deine Partien gegen den Gegner stehen als Kreise direkt im Bild. So sind die Köpfe auf „Heute“, „Trainieren“ und „Spielen“ immer gleich hoch.
 
 ## 1.91.0 – 2026-12-26
 

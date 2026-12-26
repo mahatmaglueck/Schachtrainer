@@ -2105,8 +2105,9 @@ body.zen2 .bdHead{max-width:var(--zk,560px);margin-left:0}
 body.spsel #so-list>#scur:has(.spHero){display:block;max-width:none;width:100%;padding:0;background:none;box-shadow:none}#scur:has(.spHero)>.spbtns{margin-top:var(--sp-3)}body.spsel #so-list:has(.spHero){margin-top:var(--sp-2)}
 /* Der Kopf nennt die Seite schon. Die Überschrift bleibt für Vorleser und als Ziel beim Seitenwechsel. */
 body.spsel:has(#scur .spHero) #sphead:has(#spsetx.hide){position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-/* Partien gegen den Gegner im Bild: nur Rand und Zeichen */
-.spKr{display:flex;gap:var(--sp-2);margin-top:var(--sp-3);overflow-x:auto;scrollbar-width:none}.spKr .kr.kr{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}.spKr .kr .ic.ic{width:20px;height:20px}.spKr .krA{display:none}
+/* Partien gegen den Gegner: im Kopf neben dem Knopf, nur Rand und Zeichen. So bleibt das Bild so hoch wie auf „Heute“ (René, 26.12.2026). */
+.spKr{display:flex;gap:var(--sp-2);min-width:0;margin-top:var(--sp-2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.spKr::-webkit-scrollbar{display:none}.spKr .kr.kr{background:none;box-shadow:inset 0 0 0 1px var(--art-amber70bb);color:var(--art-amber92)}.spKr .kr .ic.ic{width:20px;height:20px}.spKr .krA{display:none}
+.kopf .tdTitel{display:flex;align-items:baseline;gap:0 var(--sp-3);min-width:0}.kopf .tdTitel .tdhi{flex:none;max-width:100%}.kopf .tdTitel .tdsub{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:630px){.spKr{margin-top:0}.kopf .tdTitel .tdsub{align-self:baseline}}
 /* Nur Favoriten: ganz rechts in der Titelzeile */
 .tdGroupH .btn.spStern{flex:0 0 44px;width:44px;height:44px;min-height:44px;margin-left:auto;padding:0;display:grid;place-items:center;background:none;color:var(--mute)}.tdGroupH .tdPager:not([hidden])+.btn.spStern{margin-left:0}.spStern .ic{width:20px;height:20px}.spStern.on .ic{fill:currentColor;color:var(--acc)}
 @media(hover:none){.tdGroupH .tdPager:not([hidden])+.btn.spStern{margin-left:auto}}
@@ -30690,9 +30691,10 @@ function tdGoPlan() {
   tdStart()?.focus({ preventScroll: true });
 }
 // Kopf einer Hauptseite nach dem Vorbild von „Heute“ (Wunsch von René, 26.12.2026): Bild, goldene Zeile, große Überschrift, Knopf.
-// klein, text und knopf sind fertiges HTML, titel ist bloßer Text.
-function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', knopf }) {
-  return `<section class="tdhero kopf ${cls}" style="--td-scene:url('${esc(hjPic(szene))}')"><header class="tdhead ${kopf}"><div class="tddate">${klein}</div><h3 class="tdhi">${esc(titel)}</h3></header>${text ? `<p class="tdsub">${text}</p>` : ''}${knopf}</section>`;
+// klein, text, reihe und knopf sind fertiges HTML, titel ist bloßer Text. reihe steht links neben dem Knopf, der Satz rückt dann neben die Überschrift.
+function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', reihe = '', knopf }) {
+  const satz = text ? `<p class="tdsub">${text}</p>` : '';
+  return `<section class="tdhero kopf ${cls}" style="--td-scene:url('${esc(hjPic(szene))}')"><header class="tdhead ${kopf}"><div class="tddate">${klein}</div><div class="tdTitel"><h3 class="tdhi">${esc(titel)}</h3>${reihe ? satz : ''}</div></header>${reihe || satz}${knopf}</section>`;
 }
 function tdRender() {
   const el = $('today');
@@ -36800,6 +36802,7 @@ function spKopf(k) {
     klein: `<span aria-hidden="true">${esc(T('tab.play'))}</span><span>${esc(k.klein)}</span>`,
     titel: k.titel,
     text: esc(k.text || ''),
+    reihe: k.c ? spKreise(k.c) : '',
     knopf: `<button type="button" class="btn pri" data-sp="${k.sp}"${k.c && k.sp === 'quick' ? ` data-spc="${esc(k.c.id)}"` : ''}>${esc(k.knopf)}</button>`,
   });
 }
@@ -36810,17 +36813,16 @@ function spSzene(c) {
 function spCard() {
   const next = spNext();
   if (next)
-    // Ein Vorschlag genügt: der nächste Gegner der Geschichte. Alle anderen stehen darunter in den Reihen, unter dem Bild nur die Partien gegen ihn.
-    return (
-      spKopf({
-        szene: next.duel.k,
-        klein: T('sp.next'),
-        titel: next.c.n,
-        text: HJT('chapter') + ' ' + next.no + ' · ' + HL(next.ch, 't'),
-        sp: 'next',
-        knopf: next.now ? T('sp.duel', { n: next.c.n }) : spS('Zur Reise', 'To the journey'),
-      }) + spKreise(next.c)
-    );
+    // Ein Vorschlag genügt: der nächste Gegner der Geschichte. Alle anderen stehen darunter in den Reihen, im Bild auch die Partien gegen ihn.
+    return spKopf({
+      c: next.c,
+      szene: next.duel.k,
+      klein: T('sp.next'),
+      titel: next.c.n,
+      text: HJT('chapter') + ' ' + next.no + ' · ' + HL(next.ch, 't'),
+      sp: 'next',
+      knopf: next.now ? T('sp.duel', { n: next.c.n }) : spS('Zur Reise', 'To the journey'),
+    });
   const R = spRaw(),
     rc = R && spOpp(R.c);
   if (R && spOk(rc)) {
@@ -36828,23 +36830,21 @@ function spCard() {
       mine = (n % 2 == 0 ? 'w' : 'b') == R.side,
       mv = Math.floor(n / 2) + 1,
       left = R.tc && R.tc != 'off' && R.ck && R.ck[R.side] != null ? ckFmt(R.ck[R.side]) : '';
-    return (
-      spKopf({
-        c: rc,
-        klein: spS('Laufende Partie', 'Game in progress'),
-        titel: rc.n,
-        text: [
-          mine ? stT(['Du bist am Zug', 'Your move']) : spS('{n} ist am Zug', '{n} to move', { n: rc.n }),
-          spS('{n}. Zug', 'move {n}', { n: mv }),
-          spColTx(R.side),
-          left && spS('{t} verbleibend', '{t} left', { t: left }),
-        ]
-          .filter(Boolean)
-          .join(' · '),
-        sp: 'resume',
-        knopf: spS('Partie fortsetzen', 'Resume your game'),
-      }) + spKreise(rc)
-    );
+    return spKopf({
+      c: rc,
+      klein: spS('Laufende Partie', 'Game in progress'),
+      titel: rc.n,
+      text: [
+        mine ? stT(['Du bist am Zug', 'Your move']) : spS('{n} ist am Zug', '{n} to move', { n: rc.n }),
+        spS('{n}. Zug', 'move {n}', { n: mv }),
+        spColTx(R.side),
+        left && spS('{t} verbleibend', '{t} left', { t: left }),
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      sp: 'resume',
+      knopf: spS('Partie fortsetzen', 'Resume your game'),
+    });
   }
   const c = spCand();
   if (!c)
@@ -36869,7 +36869,7 @@ function spCard() {
       text: [spElo(c), pl, spColTx(col), spTcTx(CK.tc)].filter(Boolean).join(' · '),
       sp: 'quick',
       knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
-    }) + spKreise(c)
+    })
   );
 }
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
