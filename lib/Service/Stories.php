@@ -12,8 +12,8 @@ use OCP\IConfig;
 /**
  * Neue Geschichten ohne App-Update. Das Verzeichnis liegt beim Release „geschichten“ auf GitHub und ist unterschrieben
  * (.github/workflows/geschichten.yml, derselbe Schlüssel wie beim App-Paket). Ohne gültige Unterschrift gilt es nicht.
- * Nachgesehen wird einmal am Tag im Hintergrund (BackgroundJob/LoadNews) und wenn jemand die persönlichen Einstellungen öffnet.
- * Geladen wird nur auf Knopfdruck, einmal für alle auf dieser Nextcloud. Ist eine Geschichte schon da, kommen Berichtigungen von selbst.
+ * Nachgesehen wird einmal am Tag im Hintergrund (BackgroundJob/LoadNews) und wenn jemand die Einstellungen öffnet.
+ * Geladen wird nur auf Knopfdruck in der Verwaltung, einmal für alle auf dieser Nextcloud. Ist eine Geschichte schon da, kommen Berichtigungen von selbst.
  */
 class Stories {
 	use SignedIndex;
@@ -58,7 +58,7 @@ class Stories {
 		return !$have ? 'missing' : ($have['sha256'] === $s['sha256'] ? 'ready' : 'old');
 	}
 
-	/** Für die persönlichen Einstellungen: jede Geschichte mit Stand missing, old, ready oder app (braucht ein App-Update). */
+	/** Für beide Einstellungsseiten: jede Geschichte mit Stand missing, old, ready oder app (braucht ein App-Update). */
 	public function overview(): array {
 		$failed = false;
 		try {

@@ -587,7 +587,8 @@ function tdFresh() {
   };
   for (const s of N.stories || []) {
     const key = 's-' + s.id + (s.ready ? '-da' : '');
-    if (!seen[key])
+    // Laden kann nur die Verwaltung. Alle anderen erfahren davon, wenn die Geschichte da ist.
+    if (!seen[key] && (s.ready || window.__NC.manage))
       return {
         key,
         face: 'gustav',
@@ -596,7 +597,7 @@ function tdFresh() {
         p: T(s.ready ? 'news.story.ready' : 'news.story.get', { d: day(s.date) }),
         go: s.ready
           ? { t: T('news.calendar'), do: () => narAlbum() }
-          : { t: T('news.load'), href: window.__NC.settings + '#stp-packs' },
+          : { t: T('news.load'), href: window.__NC.manage + '#stp-packs' },
       };
   }
   const p = N.puzzles;

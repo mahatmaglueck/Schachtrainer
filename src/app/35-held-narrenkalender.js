@@ -197,7 +197,7 @@ function narAlbum(done) {
   const w = hjPage(
     'narw',
     icon('cal') + ' ' + esc(stT(['Gustavs Narrenkalender', 'Gustav’s fool’s calendar'])),
-    `<p class="hint">${esc(stT(['An kuriosen Tagen reißt Gustav ein Blatt ab. Jedes Blatt ist nur ein paar Tage offen – sammle alle Sticker!', 'On curious days Gustav tears off a sheet. Each sheet is only open for a few days – collect all the stickers!']))}</p><div class="nargrid">${tiles}</div>${window.__NC?.settings ? `<p class="hint"><a href="${esc(window.__NC.settings)}" target="_top">${esc(T('story.more'))}</a></p>` : ''}`,
+    `<p class="hint">${esc(stT(['An kuriosen Tagen reißt Gustav ein Blatt ab. Jedes Blatt ist nur ein paar Tage offen – sammle alle Sticker!', 'On curious days Gustav tears off a sheet. Each sheet is only open for a few days – collect all the stickers!']))}</p><div class="nargrid">${tiles}</div>${window.__NC?.manage ? `<p class="hint"><a href="${esc(window.__NC.manage)}#stp-packs" target="_top">${esc(T('story.more'))}</a></p>` : ''}`,
     typeof done === 'function' ? done : null,
   );
   w.querySelectorAll('[data-narch]').forEach(

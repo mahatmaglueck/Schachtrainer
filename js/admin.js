@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		b.disabled = false
 		b.textContent = `Jetzt alles laden (${open.reduce((n, x) => n + x.mb, 0)} MB)`
 		$('st-voice-res').textContent = (j.error ? `✗ Laden fehlgeschlagen: ${j.error}. ` : '')
-			+ voicePart('Brett', j.board, 'kommt in den nächsten Minuten von selbst') + ' · ' + voicePart('Geschichten', j.stories, 'kommen, sobald jemand sie in den persönlichen Einstellungen lädt')
+			+ voicePart('Brett', j.board, 'kommt in den nächsten Minuten von selbst') + ' · ' + voicePart('Vorlesen', j.stories, 'noch nicht geladen')
 	}
 	const voiceStatus = async () => {
 		const r = await fetch(OC.generateUrl('/apps/schachtrainer/api/admin/voices'), { headers: { requesttoken: OC.requestToken } })

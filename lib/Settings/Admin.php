@@ -22,6 +22,7 @@ class Admin implements ISettings {
 
 	public function getForm(): TemplateResponse {
 		Util::addScript('schachtrainer', 'l10n-texts');
+		Util::addScript('schachtrainer', 'packs');
 		Util::addScript('schachtrainer', 'admin');
 		return new TemplateResponse('schachtrainer', 'admin', [
 			'engine_url' => $this->config->getValueString('schachtrainer', 'engine_url', ''),

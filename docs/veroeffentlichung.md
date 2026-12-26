@@ -95,7 +95,7 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
    ([stimmen/](../stimmen/README.md)). Die Aufnahmen selbst liegen für jede Sprache beim Release `stimmen`. Dieses Release nie löschen, sonst schweigen
    die Trainer auf allen Servern. Bis zum ersten Release danach ist es ein Entwurf, `release.yml` gibt es frei und prüft jede Datei.
    Die Stimmen am Brett holt der Server nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, beim nächsten Cron-Lauf), die Geschichten,
-   sobald jemand sie in den persönlichen Einstellungen lädt, danach auch bei Updates. `tools/paket.sh` bricht ab 28 MiB ab, die Prüfung auf GitHub baut
+   sobald die Verwaltung sie lädt, danach auch bei Updates. `tools/paket.sh` bricht ab 28 MiB ab, die Prüfung auf GitHub baut
    das Paket bei jeder Änderung zur Probe. Auch nach `tools/update.sh` holt der Server die Aufnahmen vom Release.
 6. Neue Geschichten brauchen kein Release: Ordner unter `inhalte/geschichten/narrenkalender/`, mergen, dann Actions → **Geschichten** starten ([Anleitung](../inhalte/ANLEITUNG.txt)).
    Das Release `geschichten` ist nur die Ablage dafür. Nicht löschen, sonst finden die Server ihre Geschichten nicht mehr.

@@ -52,73 +52,23 @@
 		}
 		minutes.value = ['0', '5', '10', '20'].includes(previous) ? previous : '0'
 	}
-	// Geschichten zum Vorlesen: Stand zeigen, einmal für alle anfordern, bis zum Ende nachsehen
+	// Aufnahmen zum Vorlesen gelten für alle, deshalb lädt sie nur die Verwaltung. Hier steht der Stand.
 	const storyText = {
-		ready: () => '✓ Geladen.', old: () => '✓ Geladen. Neue Aufnahmen kommen in den nächsten Minuten von selbst.',
-		loading: () => 'Wird im Hintergrund geladen. Das dauert ein paar Minuten, du kannst die Seite schließen.',
-		failed: () => 'Das Laden hat nicht geklappt. Versuche es noch einmal.', missing: () => '', offline: () => 'Dieser Server darf nicht ins Internet. Deshalb gibt es hier keine Aufnahmen.',
-		none: () => 'Für diese Version gibt es keine Aufnahmen.' }
-	let storyTimer = 0
-	const storyShow = j => {
-		const b = $('stp-stories-load')
-		b.hidden = !['missing', 'failed'].includes(j.state)
-		b.disabled = false
-		b.textContent = `Laden (${j.mb} MB)`
-		$('stp-stories-state').textContent = (storyText[j.state] || storyText.none)()
-		clearTimeout(storyTimer)
-		if (j.state === 'loading') storyTimer = setTimeout(storyLoad, 15000)
-	}
-	const storyLoad = async (options) => {
-		try { storyShow(await api('/api/voices/stories?lang=' + lang, options)) } catch (e) {
-			$('stp-stories-load').disabled = false
+		ready: '✓ Geladen.', old: '✓ Geladen. Neue Aufnahmen kommen in den nächsten Minuten von selbst.',
+		loading: 'Wird gerade im Hintergrund geladen. Das dauert ein paar Minuten.',
+		missing: 'Noch nicht geladen. Das übernimmt die Administration dieser Nextcloud.',
+		failed: 'Das Laden hat nicht geklappt. Die Administration dieser Nextcloud kann es noch einmal versuchen.',
+		offline: 'Dieser Server darf nicht ins Internet. Deshalb gibt es hier keine Aufnahmen.', none: 'Für diese Version gibt es keine Aufnahmen.' }
+	const storyLoad = async () => {
+		let state
+		try { state = (await api('/api/voices/stories?lang=' + lang)).state } catch (e) {
 			$('stp-stories-state').textContent = 'Der Stand lässt sich gerade nicht abrufen.'
+			return
 		}
+		$('stp-stories-state').textContent = storyText[state] || storyText.none
+		if (state === 'loading') setTimeout(storyLoad, 15000)
 	}
-	if ($('stp-stories')) {
-		$('stp-stories-load').onclick = () => { $('stp-stories-load').disabled = true; storyLoad({ method: 'POST' }) }
-		storyLoad()
-	}
-	// Neue Geschichten: zeigen, was es gibt, einzeln laden
-	const packDay = date => new Date(2023, date.slice(0, 2) - 1, +date.slice(3)).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })
-	const packShow = j => {
-		const list = $('stp-packs-list')
-		list.replaceChildren(...j.stories.map(s => {
-			const li = document.createElement('li'), text = document.createElement('span'), name = document.createElement('b')
-			name.textContent = s.title
-			text.append(name, ` ab ${packDay(s.date)}`)
-			li.append(text)
-			if (['missing', 'old'].includes(s.state) && !j.offline) {
-				const b = document.createElement('button')
-				b.type = 'button'
-				b.textContent = `${s.state === 'old' ? 'Aktualisieren' : 'Laden'} (${s.mb.toLocaleString('de-DE')} MB)`
-				b.setAttribute('aria-label', `${s.title}: ${b.textContent}`)
-				b.onclick = () => packLoad(s, list)
-				li.append(b)
-			} else {
-				const state = document.createElement('span')
-				state.textContent = { ready: '✓ Geladen', app: 'Braucht ein Update der App', old: '✓ Geladen' }[s.state] || 'Nicht geladen'
-				li.append(state)
-			}
-			return li
-		}))
-		$('stp-packs-state').textContent = j.error ? 'Das Laden hat nicht geklappt. Versuche es noch einmal.'
-			: j.offline ? 'Dieser Server darf nicht ins Internet. Deshalb gibt es hier keine neuen Geschichten.'
-				: j.failed ? 'Neue Geschichten lassen sich gerade nicht abrufen. Versuche es später noch einmal.'
-					: j.stories.length ? '' : 'Im Moment gibt es keine neuen Geschichten.'
-	}
-	const packAsk = async (path, options) => {
-		try { const j = await api(path, options); packShow(j); return j } catch (e) {
-			$('stp-packs-state').textContent = 'Der Stand lässt sich gerade nicht abrufen.'
-			$('stp-packs-list').querySelectorAll('button').forEach(b => { b.disabled = false })
-		}
-	}
-	const packLoad = async (s, list) => {
-		list.querySelectorAll('button').forEach(b => { b.disabled = true })
-		$('stp-packs-state').textContent = `„${s.title}“ wird geladen …`
-		const j = await packAsk('/api/stories/' + s.id, { method: 'POST' })
-		if (j && !j.error) $('stp-packs-state').textContent = `„${s.title}“ ist da. Du findest die Geschichte ab dem ${packDay(s.date)} in Gustavs Narrenkalender.`
-	}
-	if ($('stp-packs')) packAsk('/api/stories')
+	if ($('stp-stories')) storyLoad()
 	const motion = $('stp-motion')
 	motion.labels[0].textContent = T('journey.motion')
 	$('stp-zen').labels[0].textContent = T('menu.zen')

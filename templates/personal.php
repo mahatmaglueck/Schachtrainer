@@ -105,14 +105,14 @@ style('schachtrainer', ['look', 'settings']);
 		<h4>Neue Geschichten</h4>
 		<ul id="stp-packs-list"></ul>
 		<p id="stp-packs-state" role="status"></p>
-		<p class="settings-hint">Neue Geschichten für Gustavs Narrenkalender, ohne Update der App. Deine Nextcloud sieht dafür einmal am Tag auf github.com nach. Lädst du eine, haben sie alle auf dieser Nextcloud. Jede ist vom Entwickler unterschrieben, und deine Nextcloud prüft das vor dem Laden. Übertragen wird nichts über dich.</p>
+		<p class="settings-hint">Neue Geschichten für Gustavs Narrenkalender, ohne Update der App. Laden kann sie nur die Administration, danach haben sie alle auf dieser Nextcloud. Übertragen wird nichts über dich.</p>
 	</div>
 	<div id="stp-stories">
 		<h4>Aufnahmen zum Vorlesen</h4>
-		<button id="stp-stories-load" type="button" hidden>Laden</button>
 		<span id="stp-stories-state" role="status"></span><br>
-		<span class="settings-hint">Reise, Saison und Missionen in deiner Sprache. Deine Nextcloud holt die Aufnahmen einmal von github.com, danach sind sie für alle hier da. Übertragen wird nichts über dich. Vorgelesen wird erst, wenn du in einer Geschichte auf „Vorlesen“ tippst.</span>
+		<span class="settings-hint">Reise, Saison und Missionen in deiner Sprache. Laden kann die Aufnahmen nur die Administration, danach sind sie für alle hier da. Übertragen wird nichts über dich. Vorgelesen wird erst, wenn du in einer Geschichte auf „Vorlesen“ tippst.</span>
 	</div>
+	<?php if ($_['manage']) { ?><p><a id="stp-manage" href="<?php p($_['manage']); ?>">Zur Verwaltung des Schachtrainers →</a> <span class="settings-hint">Aufnahmen und Geschichten für alle laden, Engine, Auswertung und KI.</span></p><?php } ?>
 
 	<h3>Spielkonten und Partien</h3>
 	<p class="settings-hint">Damit die App deine Partien und Wertungen findet.</p>

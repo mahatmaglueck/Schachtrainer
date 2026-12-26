@@ -23,4 +23,6 @@ const html='<html lang="de"><body><div id="schachtrainer-personal">'+
  tones+stories+packs+looks+help+
  template.match(/<p>\s*<input id="stp-motion"[\s\S]*?<\/p>/)[0]+
  template.match(/<details id="bellSettings">[\s\S]*?<\/details>/)[0]+'<p id="stp-msg"></p></div></body></html>'
-module.exports={html,css:read('css/look.css')+read('css/settings.css'),scripts:['js/l10n-texts.js','js/personal.js'].map(read)}
+// Die Verwaltung zeigt dieselbe Liste mit Knöpfen.
+const verwaltung=html.replace(packs,/<div id="stp-packs" data-load>[\s\S]*?<\/div>/.exec(read('templates/admin.php'))[0])
+module.exports={html,verwaltung,css:read('css/look.css')+read('css/settings.css'),scripts:['js/l10n-texts.js','js/packs.js','js/personal.js'].map(read)}

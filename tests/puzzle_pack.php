@@ -2,7 +2,9 @@
 declare(strict_types=1);
 
 // Neues ohne App-Update, der ganze Weg: Rätselpaket packen, prüfen, laden und ergänzen, neue Geschichten melden.
-namespace OCP { class IUserManager { public function get(string $u) { return $this; } public function isEnabled(): bool { return true; } } }
+namespace OCP { class IUserManager { public function get(string $u) { return $this; } public function isEnabled(): bool { return true; } }
+    class IGroupManager { public function __construct(private bool $admin = true) {} public function isAdmin(string $u): bool { return $this->admin; } }
+    class IURLGenerator {} }
 namespace OCP\DB\QueryBuilder { interface IQueryBuilder { public const PARAM_INT = 1; } }
 namespace OCP {
     // Eine Tabelle st_puzzles, mehr braucht es nicht.
@@ -51,7 +53,7 @@ namespace {
     use OCA\Schachtrainer\Service\Stories;
     use OCA\Schachtrainer\Service\StoryFormat;
     require __DIR__ . '/nextcloud-stubs.php';
-    foreach (['Service/Depot', 'Service/SignedIndex', 'Service/StoryFormat', 'Service/Stories', 'Service/PuzzlePack', 'Service/Puzzles', 'Service/JourneyPlan', 'BackgroundJob/LoadNews', 'BackgroundJob/JourneyAlerts'] as $f) { require __DIR__ . "/../lib/$f.php"; }
+    foreach (['Service/Depot', 'Service/SignedIndex', 'Service/StoryFormat', 'Service/Stories', 'Service/PuzzlePack', 'Service/Puzzles', 'Service/JourneyPlan', 'Service/Rights', 'BackgroundJob/LoadNews', 'BackgroundJob/JourneyAlerts'] as $f) { require __DIR__ . "/../lib/$f.php"; }
     function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Neues ohne Update: ' . $what); } }
 
     $tmp = sys_get_temp_dir() . '/st-news-' . getmypid();
@@ -111,7 +113,7 @@ namespace {
 
     // Glocke: nur wer Abenteuer-Hinweise eingeschaltet hat, einmal, nicht rückwirkend und nicht in der Ruhezeit
     $time->now = time(); $cfg->v['stories_seen'] = json_encode(['markt' => time() - 60, 'morgen' => time()]);
-    $user = function (array $alerts) use ($time, $stories, $db, $log): array {
+    $user = function (array $alerts, bool $admin = true) use ($time, $stories, $db, $log): array {
         $conf = new class extends OCP\IConfig {
             public array $u = [];
             public function getUsersForUserValue(string $a, string $k, string $v): array { return ['anna']; }
@@ -122,10 +124,12 @@ namespace {
         $conf->u['alerts'] = json_encode($alerts + ['types' => ['event'], 'zone' => 'UTC', 'from' => ($hour + 2) % 24, 'until' => ($hour + 3) % 24, 'since' => ['event' => time() - 3600], 'baseline' => ['event' => []]]);
         // Alle eingebauten Kalenderblätter gelten als erledigt, sonst käme je nach Tag eines dazwischen.
         $conf->u['hero'] = json_encode(['done' => ['win2' => 1], 'nar' => array_fill_keys(['quak', 'pulli', 'putz', 'narr', 'kissen', 'kroete', 'panik', 'schlaf', 'welt', 'faul', 'pirat', 'drachen', 'angst', 'einhorn', 'socke', 'bett', 'neujahr', 'winter'], (time() + 400 * 86400) * 1000)]);
-        $m = new OCP\Notification\IManager(); $j = new OCA\Schachtrainer\BackgroundJob\JourneyAlerts($time, $conf, $db, $m, new OCP\IUserManager(), $log, $stories);
+        $m = new OCP\Notification\IManager(); $j = new OCA\Schachtrainer\BackgroundJob\JourneyAlerts($time, $conf, $db, $m, new OCP\IUserManager(), $log, $stories,
+            new OCA\Schachtrainer\Service\Rights(new OCP\IGroupManager($admin), new OCP\IURLGenerator()));
         $j->go(); $j->go(); return $m->sent;
     };
     $sent = $user([]); check(count($sent) === 1 && $sent[0]['setSubject'][0] === 'story' && $sent[0]['setSubject'][1]['title'] === 'Der Markt' && $sent[0]['setSubject'][1]['ready'] === false, 'eine Meldung, nicht zwei');
+    check($user([], false) === [], 'was noch zu laden ist, erfährt nur die Verwaltung');
     check($user(['since' => ['event' => time()]]) === [], 'nicht rückwirkend');
     check($user(['types' => ['rival'], 'since' => ['rival' => 1], 'baseline' => ['rival' => []]]) === [], 'nur mit Häkchen bei neuen Abenteuern');
     $h = (int)gmdate('G'); check($user(['from' => $h, 'until' => ($h + 1) % 24]) === [], 'Ruhezeit');

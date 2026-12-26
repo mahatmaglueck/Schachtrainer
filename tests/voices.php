@@ -52,11 +52,11 @@ namespace {
     check($c->stories()->data === ['state' => 'missing', 'mb' => 0] && $v->sound('dorf1-1') === null, 'Geschichten warten auf den Wunsch');
 
     // Geschichten auf Wunsch: unterwegs, Fehler, neuer Versuch, da
-    check($c->askStories()->data['state'] === 'loading' && count($http->asked) === 1, 'angefordert, geladen wird im Hintergrund');
+    check($order->askStories() === null && $c->stories()->data['state'] === 'loading' && count($http->asked) === 1, 'angefordert, geladen wird im Hintergrund');
     $good = $http->files[$gd['url']]; $http->files[$gd['url']] = 'Fehlerseite'; $job->go(); $job->go();
     check(count($http->asked) === 2 && $c->stories()->data['state'] === 'failed' && $log->n === 1, 'nach einem Fehler nicht gleich wieder');
     $http->files[$gd['url']] = $good;
-    check($c->askStories()->data['state'] === 'loading', 'neuer Versuch beendet die Pause'); $job->go();
+    check($order->askStories() === null && $c->stories()->data['state'] === 'loading', 'neuer Versuch beendet die Pause'); $job->go();
     check($c->stories()->data['state'] === 'ready' && $v->sound('dorf1-1') === 'AAAAA' && $v->sound('ben-k1234abcd') === '0123456789' && count($v->list()) === 3, 'beide Teile nebeneinander');
 
     // Ausliefern: ganz, in Teilen wie auf dem iPhone, unerfüllbar, unbekannt
@@ -92,7 +92,7 @@ namespace {
     $order->seen('../'); check($order->languages() === ['en'], 'nur benutzte Sprachen'); $job->go();
     check($http->asked === [$ebd['url']] && $v->list('en') === ['ben-k1234abcd' => 'x1'] && $v->list() === [] && $v->list('fr') === [], 'nur Englisch geladen');
     check($c->play('ben-k1234abcd', 'en')->data === 'english' && $c->play('ben-k1234abcd')->status === 404 && $c->play('ben-k1234abcd', '../')->status === 404, 'Ausliefern je Sprache');
-    $order->seen('de'); $c->askStories('en'); $job->go();
+    $order->seen('de'); $order->askStories('en'); $job->go();
     check($v->list('en') === ['ben-k1234abcd' => 'x1', 'dorf1-1' => 'x2'] && count($v->list()) === 2 && $c->play('ben-k1234abcd')->data === '0123456789' && $c->play('dorf1-1', 'en')->data === 'story', 'zwei Sprachen nebeneinander');
     check($c->status()->data['board'] === ['state' => 'ready', 'count' => 2, 'mb' => 0], 'Verwaltung zählt alle Sprachen');
     $order->seen('fr'); check($c->status()->data['board']['state'] === 'ready' && $order->due() === [], 'Sprache ohne Aufnahmen stört nicht');

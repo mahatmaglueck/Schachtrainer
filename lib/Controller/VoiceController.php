@@ -16,7 +16,7 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
 use Psr\Log\LoggerInterface;
 
-/** Stimmen: abspielen, Geschichten anfordern, Stand für die Verwaltung. Geladen wird im Hintergrund (LoadVoices). */
+/** Stimmen: abspielen und Stand für alle, laden nur durch die Verwaltung. Was von selbst kommt, lädt der Hintergrund (LoadVoices). */
 class VoiceController extends Controller {
 	use Sends;
 
@@ -41,17 +41,6 @@ class VoiceController extends Controller {
 	#[FrontpageRoute(verb: 'GET', url: '/api/voices/stories')]
 	public function stories(string $lang = 'de'): JSONResponse {
 		return new JSONResponse($this->order->stories(self::lang($lang)));
-	}
-
-	/** Geschichten anfordern. Geladen wird im Hintergrund, einmal für alle auf dieser Nextcloud. */
-	#[NoAdminRequired]
-	#[FrontpageRoute(verb: 'POST', url: '/api/voices/stories')]
-	public function askStories(string $lang = 'de'): JSONResponse {
-		$lang = self::lang($lang);
-		if (in_array($this->order->stories($lang)['state'], ['missing', 'failed'], true)) {
-			$this->order->askStories($lang);
-		}
-		return new JSONResponse($this->order->stories($lang));
 	}
 
 	private function parts(): array {
