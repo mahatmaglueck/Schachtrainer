@@ -567,12 +567,14 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 
 ## 2. Bausteinkatalog
 
-Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemeines, Fenster und Hinweise, Eingaben, Listen, Formen am Brett und jede Hauptseite. Nach Änderungen am Aussehen `node tests/baukasten.cjs --schreiben` ausführen.
+Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemeines, Fenster und Hinweise, Eingaben, Listen, Formen am Brett und jede Hauptseite. Er nennt 28 Formen, alles andere ist ein Beispiel dafür (`mit` in `tools/baukasten/bausteine.json`). Vor einer neuen Form erst dort nachsehen. Nach Änderungen am Aussehen `node tests/baukasten.cjs --schreiben` ausführen.
 
 | Zweck | Baustein und Einsatz |
 |---|---|
 | Hauptaktion | `.btn.pri` für den nächsten Schritt. Für weitere Aktionen `.btn`, für kurze Beschriftungen `.btn.sm` mit unveränderter Tippfläche. |
-| Auswahl | `.seg.tabs` für einen Ansichtswechsel, `.chip` für Filter. Auswahlzustand auch für assistive Technik kennzeichnen. |
+| Auswahl | `.seg.tabs` für einen Ansichtswechsel, `.chip` für Filter. Beide eckig, das Gewählte mit braunem Rand (seit 26.12.2026). Auswahlzustand auch für assistive Technik kennzeichnen. |
+| Aufklappen | `details`: frei auf der Seite eine weiße Karte, in einer Karte oder Sprechblase nur eine Zeile. |
+| Karte und Liste | Listen (`.tbox`, `.miList`, `.hjrank`) und Hinweiskarten (`.gcard`, `.trStart`) sind immer weiße Karten (`--card`, `--r-l`, `--sh-1`), nie beige. Beige bleiben Sprechblasen. |
 | Liste | `.tbox` mit `.trow`, Text in `.tgh`, Aktionen in `.tgb`. Listenknöpfe `.btn.tl.sm` bleiben neutral. |
 | Training | `.gcard` als Karte, `.tdrow` für Plan und Extras. Vorhandenes Markup und seine Zustände wiederverwenden. |
 | Spielbrett | Neue Spielarten verwenden `#board` über `EXTM` und `extG/extTap/extCard`. Kein eigenes Spielfenster oder zweites Spielbrett. |

@@ -63,14 +63,14 @@ async function sammeln(browser,port){
    BK.bau('karte',`<ul class="tdShelf">${tdCard({id:'x',t:'Gabel üben',r:'3 Min.',art:artTheme('fork')})}${tdCard({id:'y',t:'Lotte wartet',r:'Zug 3',hot:1,art:{face:'lotte'}})}${tdCard({id:'z',t:'Fenster auf!',r:'Narrenkalender',art:{scene:'nz1'}})}</ul>`)
    BK.bau('reihe',tdGroup('beispiel','Dein Training',[{id:'a',t:'Eigene Fehler',r:'2 offen',art:biKraft()},{id:'b',t:'Dame gegen König',r:'5 Min.',art:biEnd('8/8/8/3k4/8/8/4Q3/4K3 w - - 0 1')}],true,'ca. 9 Min.'))})
   const fehlt=[]
-  for(const b of P.bereiche){if(!SEITE[b.id])continue;await p.locator(`#sw [data-v="${SEITE[b.id]}"]`).click();await p.waitForTimeout(500)
-   for(const t of b.teile)if(t.wo&&!await p.evaluate(([id,wo])=>{const e=document.querySelector(wo);if(!e||e.getBoundingClientRect().height<10)return false;BK.nimm(id,e);return true},[t.id,t.wo]))fehlt.push(t.name+' ('+t.wo+')')}
+  for(const seite of Object.keys(SEITE)){await p.locator(`#sw [data-v="${SEITE[seite]}"]`).click();await p.waitForTimeout(500)
+   for(const t of P.bereiche.flatMap(b=>b.teile.filter(t=>(t.seite||b.id)===seite)))if(t.wo&&!await p.evaluate(([id,wo])=>{const e=document.querySelector(wo);if(!e||e.getBoundingClientRect().height<10)return false;BK.nimm(id,e);return true},[t.id,t.wo]))fehlt.push(t.name+' ('+t.wo+')')}
   await p.evaluate(()=>{goTab('held');HJ.open='dorf';hjRender();const s=document.querySelector('.hjsc.cur');BK.nimm('szene',s);BK.nimm('blase',s.querySelector('.cobub'))})
   for(const [id,tun,wo,eltern] of FORMEN){try{await tun(p);await p.waitForTimeout(60);if(!await p.evaluate(([id,wo,eltern])=>{let e=document.querySelector(wo);if(eltern)e=e?.parentElement;if(!e||e.getBoundingClientRect().height<10)return false;BK.nimm(id,e);return true},[id,wo,eltern]))fehlt.push(id+' ('+wo+')')}catch(e){fehlt.push(id+': '+e.message.split('\n')[0])}
    // Fenster und Seiten wieder schließen, damit die nächste Form frei liegt.
    await p.evaluate(()=>document.querySelectorAll('.cedw:not(.hide)').forEach(w=>w.__close?.()));await p.evaluate(()=>pgClear())}
   const {teile,css,werte}=await p.evaluate(V=>{const w=t=>{const c=document.documentElement.classList;c.toggle('th-dark',t==='dunkel');c.toggle('th-light',t!=='dunkel');const s=getComputedStyle(document.documentElement);return Object.fromEntries(V.map(k=>[k,s.getPropertyValue(k).trim()]))};const werte={hell:w('hell'),dunkel:w('dunkel')};return{teile:BK.teile,css:BK.stile(),werte}},[...P.farben,...P.schriften].map(x=>x[0]))
-  for(const b of P.bereiche)for(const t of b.teile){if(teile[t.id])Object.assign(t,teile[t.id]);else if(!t.wo)fehlt.push(t.name);delete t.wo}
+  for(const b of P.bereiche)for(const t of b.teile){if(teile[t.id])Object.assign(t,teile[t.id]);else if(!t.wo)fehlt.push(t.name);delete t.wo;delete t.seite}
   return{...P,css,werte,fehlt}
  }finally{await p.close()}}
 const seite=d=>fs.readFileSync(path.join(ORT,'vorlage.html'),'utf8').replace('<!DOCTYPE html>','<!DOCTYPE html>\n<!-- Erzeugt: node tests/baukasten.cjs --schreiben. Ändern in tools/baukasten/. -->\n').replace('/*__DATEN__*/',()=>JSON.stringify(d).replaceAll('<','\\u003c'))
@@ -79,4 +79,4 @@ const kern=d=>d.bereiche.flatMap(b=>b.teile.map(t=>t.id+':'+[...new Set([...(t.h
 const lesen=()=>JSON.parse(/const D=(.*),\$=/.exec(fs.readFileSync(ZIEL,'utf8'))[1])
 module.exports={sammeln,seite,kern,lesen,plan,ZIEL,HELD:{state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1},pro:true,stgV:1,stg:99,elo:900,eloN:14}}}
 if(require.main===module){const {chromium}=require('playwright-core'),{server,seed}=require('./browser-fixture.cjs')
- server.listen(0,'127.0.0.1',async()=>{seed(module.exports.HELD);const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH}),d=await sammeln(b,server.address().port);if(d.fehlt.length)console.log('Nicht gefunden: '+d.fehlt.join(', '));if(process.argv.includes('--schreiben'))fs.writeFileSync(ZIEL,seite(d));console.log(d.bereiche.map(b=>b.name+' '+b.teile.length).join(', ')+' · Stile '+Math.round(d.css.length/1024)+' KB');await b.close();process.exit(d.fehlt.length?1:0)})}
+ server.listen(0,'127.0.0.1',async()=>{seed(module.exports.HELD);const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH}),d=await sammeln(b,server.address().port);if(d.fehlt.length)console.log('Nicht gefunden: '+d.fehlt.join(', '));if(process.argv.includes('--schreiben'))fs.writeFileSync(ZIEL,seite(d));console.log(d.bereiche.flatMap(b=>b.teile).filter(t=>!t.mit).length+' Formen: '+d.bereiche.map(b=>b.name+' '+b.teile.length).join(', ')+' · Stile '+Math.round(d.css.length/1024)+' KB');await b.close();process.exit(d.fehlt.length?1:0)})}
