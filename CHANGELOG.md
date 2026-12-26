@@ -3,6 +3,7 @@
 ## 1.89.4 – 2026-12-26
 
 - In Chrome am Mac steht die App wieder in der gewohnten Mac-Schrift.
+- iPhone und iPad: Trainer und Gegner sprechen jetzt schon beim ersten Satz nach dem Öffnen, zum Beispiel auf der ersten Lernkarte.
 
 ## 1.89.3 – 2026-12-26
 

@@ -19891,6 +19891,7 @@ function vlFind(who, t, miss) {
 const VLB = { q: [], role: null, seen: {} };
 // Eine neue Ansage ersetzt die alte derselben Person. Der andere darf ausreden.
 function vlSpeak(ids, role) {
+  VLB.wait = null;
   VLB.q = VLB.q.filter(x => x.role !== role);
   VLB.q.push(...ids.map(id => ({ id, role })));
   // Kurze Teile vorher holen, damit zwischen Figur und Feld keine Lücke entsteht.
@@ -19908,13 +19909,20 @@ function vlGo() {
   VLB.role = x.role;
   VL.au.muted = false;
   VL.au.src = vlSrc(x.id);
-  VL.au.play().catch(e => {
-    if (e.name === 'AbortError') return;
-    // Vor der ersten Berührung erlaubt der Browser keinen Ton.
-    VLB.q = [];
-    VL.say = VLB.role = null;
-    if (e.name !== 'NotAllowedError') stErr(e, 'Stimme am Brett');
-  });
+  VL.au
+    .play()
+    .then(() => {
+      VL.frei = true;
+    })
+    .catch(e => {
+      if (e.name === 'AbortError') return;
+      // Vor der ersten Berührung erlaubt der Browser keinen Ton. Der Satz wartet dann auf sie (vlFrei).
+      const zuFrueh = e.name === 'NotAllowedError';
+      VLB.wait = zuFrueh ? [x, ...VLB.q] : null;
+      VLB.q = [];
+      VL.say = VLB.role = null;
+      if (!zuFrueh) stErr(e, 'Stimme am Brett');
+    });
 }
 function vlSay(id) {
   // Wer gerade vorlesen lässt, wird nicht unterbrochen.
@@ -19985,25 +19993,29 @@ function vlPick(c, kind) {
   vlSay(c.id + '-' + kind + (i + 1));
   return c[kind][i];
 }
-// Handys geben den Ton erst nach einer Berührung frei. Einmal stumm anspielen, damit das Lob nach dem Zug zu hören ist.
-document.addEventListener(
-  'pointerup',
-  function free() {
-    if (!vlCoachOn() || VL.k) return;
-    document.removeEventListener('pointerup', free, true);
-    if (VL.au) return;
-    vlInit();
-    VL.au.muted = true;
-    VL.au.src = vlSrc(vlVoiced().id + '-pr1');
-    VL.au
-      .play()
-      .then(() => {
-        if (VL.au.muted) VL.au.pause();
-      })
-      .catch(() => {});
-  },
-  true,
-);
+/* Handys geben den Ton erst nach einer Berührung frei. Einmal stumm anspielen, damit schon der erste Satz zu hören ist.
+   iPhone und iPad zählen nur touchend und click, pointerup nicht. Ein touchend nach dem Wischen zählt auch nicht, deshalb
+   bei jeder Berührung, bis zum ersten Mal wirklich jemand gesprochen hat. */
+function vlFrei() {
+  if (VL.frei) return ['pointerup', 'touchend', 'click'].forEach(t => document.removeEventListener(t, vlFrei, true));
+  if (!vlCoachOn() || VL.k || VL.say) return;
+  const wait = VLB.wait;
+  VLB.wait = null;
+  if (wait && vlTalking()) {
+    VLB.q = wait;
+    return vlGo();
+  }
+  vlInit();
+  VL.au.muted = true;
+  if (!VL.au.getAttribute('src')) VL.au.src = vlSrc(vlVoiced().id + '-pr1');
+  VL.au
+    .play()
+    .then(() => {
+      if (VL.au.muted) VL.au.pause();
+    })
+    .catch(() => {});
+}
+['pointerup', 'touchend', 'click'].forEach(t => document.addEventListener(t, vlFrei, true));
 /* ---------- Porträts und Freischaltung über die Reise ---------- */
 const HJ_PORT = ['held', 'gustav', 'erna', 'theo', 'fridolin', 'irina', 'lotte', 'ben', 'mira', 'kai', 'vera', 'turm'];
 const HJ_GATE = {
