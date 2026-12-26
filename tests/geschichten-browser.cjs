@@ -28,9 +28,9 @@ module.exports=async function geschichten(browser,out){
   assert.deepEqual(await p.evaluate(()=>{const c=CHARS.find(c=>c.id==='probus');return[c.elo,c.hid,hjPic('p-probus'),HJ_DS.muster2.lose[0],hjStep('muster2').task.cond.castle,HL(hjStep('muster2').task,'cf')]}),[1000,true,'/pack/muster/p-probus.jpg?v=ab12','Bestanden!',10,fr?'Gagner et roquer avant le 10e coup.':'Gewinnen und spätestens im 10. Zug rochieren.'])
   await cur.locator('button.pri').last().click();await p.locator('button:visible',{hasText:fr?/duel/i:/^Zum Duell$/}).last().click();await p.waitForFunction(()=>view==='spiel')
   assert.equal(await p.evaluate(()=>[...document.querySelectorAll('*')].some(e=>getComputedStyle(e).backgroundImage.includes('p-probus.jpg'))),true,at+' Porträt am Brett')
-  // Kalender: Kachel mit Sticker, und der Weg zu neuen Geschichten führt in die persönlichen Einstellungen
+  // Kalender: Kachel mit Sticker, und der Weg zu neuen Geschichten führt Administratoren in die Verwaltung
   await p.evaluate(()=>{HJ.s.nar={muster:Date.now()};narAlbum()});const tile=p.locator('[data-narch="muster"]');assert.equal(await tile.evaluate(e=>e.classList.contains('have')),true)
-  const link=p.locator('#narw a');assert.deepEqual([await link.getAttribute('href'),await link.getAttribute('target')],['/settings/user/schachtrainer','_top'])
+  const link=p.locator('#narw a');assert.deepEqual([await link.getAttribute('href'),await link.getAttribute('target')],['/settings/admin/schachtrainer#stp-packs','_top'])
   assert.deepEqual(errors,[],at)
  }finally{await p.close()}}))
  // Außerhalb ihrer Tage ist sie zu wie jede andere
