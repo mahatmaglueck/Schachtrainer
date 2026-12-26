@@ -832,11 +832,6 @@ function tdRender() {
     open = tasks.filter(t => !t.done),
     first = open[0],
     all = tasks.length && !open.length;
-  const focus = tdFocusInfo(first);
-  const say = all
-    ? stT(TD_DONE[co.id] || TD_DONE.gustav)
-    : [tdWelcome(co.id, weak, first), focus.text].filter(Boolean).join(' ');
-  const mins = tdMinsLeft(open);
   let date = '';
   try {
     date = new Date().toLocaleDateString(LANG == 'zh' ? 'zh-CN' : LANG, {
@@ -860,33 +855,23 @@ function tdRender() {
   el.innerHTML = `
 <section class="tdhero" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
- ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
+ ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-label="${esc(chip)}" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span class="tdLang">${esc(chip)}</span><span class="tdKurz" aria-hidden="true">${esc(streak ? String(streak) : Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
-<div class="tdcolumns tdHome"><div id="tdNew"></div>
-${tdTrainHTML(tasks, first, { av, mins, say: first ? focus.text || tdWelcome(co.id, weak, first) : say })}
+${
+  tdHandy()
+    ? `<h3 class="vh">${esc(T('tab.today'))}</h3><div class="tdFeed" id="tdFeed"></div>`
+    : `<div class="tdcolumns tdHome"><div id="tdNew"></div>
+${tdTrainHTML(tdTrain(tasks, first))}
 <div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div>
-</div>
+</div>`
+}
 <article id="tdZoom" aria-labelledby="tdZoomH" hidden></article>
 `;
-  stgApply();
+  TDL.gezeigt = first?.id;
   tdStreakBind();
   tdListPaint();
-  $('tdcoachname').onclick = openCoaches;
-  $('tdgo').onclick = () => {
-    const task = tdPlan().tasks.find(t => !t.done);
-    if (!task) {
-      goTab('train');
-      return el.querySelector('.trHead h2').focus({ preventScroll: true });
-    }
-    if (task.id !== first?.id) return tdRender();
-    tdRun(() => trainingLaunch(task));
-  };
-  if ($('tdOther'))
-    $('tdOther').onclick = () => {
-      goTab('spielen');
-      spSetup(null);
-    };
+  stgApply();
 }
 async function tdOpen() {
   const el = $('today');

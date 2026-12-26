@@ -1,5 +1,5 @@
 /* „Heute“ zeigt alles, was heute möglich ist. Jede Meldung ist gleich gebaut und kommt ohne Knopf aus:
-   Am Handy holt der Pfeil am rechten Rand (oder Wischen) die kleine Kachel, am Rechner stehen die Befehle offen neben dem Bild.
+   Am Handy ist sie ein Feed, das Neueste oben. Der Pfeil am rechten Rand (oder Wischen) holt die kleine Kachel. Am Rechner stehen die Befehle offen neben dem Bild.
    Mehr zu lesen gibt es auf einer ganzen Seite, kein Fenster, Rückweg nach Heute.
    Server nachgestellt. Jede Messung läuft auch gegen einen absichtlich kaputten Zustand. */
 const assert=require('node:assert/strict'),path=require('node:path')
@@ -13,31 +13,39 @@ module.exports=async function today(browser,out){
   let server500=false
   const data={daily:{date:'2026-12-23',streak:3,me:null,p:{id:'d1',fen:FEN,moves:'e4c3 b2c3',rating:1450,themes:'fork'},board:[{name:'Mira',ok:true,ms:45000,streak:3},{name:'<b>Jonas</b>',ok:true,ms:71000,help:true}]},
    inbox:{in:[{id:7,fromName:'Jonas',note:'Siehst du die Gabel?',ts:now-9000,res:null,fen:FEN,moves:'e4c3 b2c3'}],sent:[{id:3,toNames:['Mira'],res:{},ts:now-99000}]},
-   matches:[{id:11,status:'active',myTurn:true,oppName:'Mira Berger-Hohenstein',uci:['e2e4','c7c5','g1f3','d7d6'],my:'w'},{id:12,status:'active',myTurn:false,oppName:'Wartet selbst',uci:[],my:'b'}]}
+   matches:[{id:11,status:'active',myTurn:true,oppName:'Mira Berger-Hohenstein',uci:['e2e4','c7c5','g1f3','d7d6'],my:'w',updated:now-300},{id:12,status:'active',myTurn:false,oppName:'Wartet selbst',uci:[],my:'b'}]}
   await p.route(/\/api\/(daily|inbox|matches)(\?.*)?$/,r=>server500?r.fulfill({status:500,body:'{}'}):r.fulfill({contentType:'application/json',body:JSON.stringify(data[/(daily|inbox|matches)/.exec(new URL(r.request().url()).pathname)[1]])}))
   const shot=name=>out&&p.screenshot({path:path.join(out,'heute-'+name+'-'+width+'-'+theme+'.jpg'),type:'jpeg',quality:80,fullPage:true})
   const handy=width<=850,row=id=>p.locator(`[data-row="${id}"]`),mehr=id=>p.locator(`[data-td="${id}"]`),los=id=>p.locator(`[data-act="${id}:0"]`),home=async()=>{await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdgo').waitFor()}
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
-   await p.evaluate(()=>{HJ.s.riv={kai:{lv:0,next:1}};HJ.s.opp={kai:{w:1,last:1}};ls.set('ot-spsave',JSON.stringify({c:'lotte',m:['e2e4','e7e5','g1f3','b8c6'],side:'w',ts:Date.now()}));tdPlan();const P=JSON.parse(ls.get('ot-today','null'));P.tasks=P.tasks.filter(t=>t.action!=='resume');ls.set('ot-today',JSON.stringify(P));goTab('spielen')})
+   await p.evaluate(()=>{HJ.s.riv={kai:{lv:0,next:1}};HJ.s.opp={kai:{w:1,last:1}};ls.set('ot-spsave',JSON.stringify({c:'lotte',m:['e2e4','e7e5','g1f3','b8c6'],side:'w',ts:Date.now()-3*864e5}));tdPlan();const P=JSON.parse(ls.get('ot-today','null'));P.tasks=P.tasks.filter(t=>t.action!=='resume');ls.set('ot-today',JSON.stringify(P));goTab('spielen')})
    await home();await row('match-11').waitFor()
    // 1 · Gruppen in fester Reihenfolge, alles Offene genau einmal, echte Stellungen als Vorschau
-   assert.deepEqual(await p.locator('#today .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['tdTrain','tdWaiting','tdBrief','tdTrip'])
+   if(!handy)assert.deepEqual(await p.locator('#today .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['tdTrain','tdWaiting','tdBrief','tdTrip'])
    const ids=await p.locator('[data-row]').evaluateAll(b=>b.map(x=>x.dataset.row))
    assert.equal(new Set(ids).size,ids.length);for(const id of ['game','match-11','inbox','rival','daily','episode','week'])assert.ok(ids.includes(id),id+' fehlt')
+   if(handy){
+    // Neueste zuerst: Zug vor fünf Minuten, Rätsel vor drei Stunden, dann was heute dran ist, dann was Zeit hat
+    const folge=ids.filter(i=>!/^nar-/.test(i));assert.deepEqual(folge,['match-11','inbox','rival','train','daily','episode','game','week','trip']);const zeit=id=>row(id).locator('time').innerText();assert.deepEqual([await zeit('match-11'),await zeit('inbox'),await zeit('game')],['vor 5 Min.','vor 3 Std.','vor 3 Tagen'])
+    // Kompakt: Auch auf dem kleinen Handy sind mindestens sechs Meldungen zu sehen, ohne zu blättern
+    const da=await p.evaluate(()=>{const u=document.querySelector('#sw').getBoundingClientRect().top;return[...document.querySelectorAll('.tdRow')].filter(r=>r.getBoundingClientRect().bottom<=u).length});assert.ok(da>=(width<390?7:8),width+': nur '+da+' Meldungen sichtbar')
+    // Kommt oben etwas dazu, bleibt alles andere stehen. Erledigtes rutscht ans Ende.
+    assert.deepEqual(await p.evaluate(()=>{const alt=[...document.querySelectorAll('.tdRow')],l=MT.list;alt[3].scrollLeft=140;MT.list=[{...l[0],id:99,oppName:'Ben',updated:Date.now()/1000},...l];tdListPaint();const neu=[...document.querySelectorAll('.tdRow')],r=[neu[0].dataset.row,alt.every(x=>x.isConnected),alt[3].scrollLeft>100];SO.daily.me={ok:true,ms:52000};tdListPaint();r.push([...document.querySelectorAll('.tdRow')].at(-1).dataset.row,document.querySelector('[data-row=daily] .tdNow').innerText.includes('Gelöst'));SO.daily.me=null;MT.list=l;alt[3].scrollLeft=0;tdListPaint();return r}),['match-99',true,true,'daily',true])
+   }
    assert.ok(!ids.includes('match-12'),'Wer selbst wartet, steht nicht unter „Wartet auf dich“')
-   assert.match(await row('daily').innerText(),/Tagesrätsel[\s\S]*1450/);assert.match(await row('game').innerText(),/Lotte[\s\S]*Zug 3/)
+   assert.match(await row('daily').innerText(),/Tagesrätsel[\s\S]*1450/i);assert.match(await row('game').innerText(),/Lotte[\s\S]*Zug 3/)
    const pieces=id=>row(id).locator('.mb b').count();assert.equal(await pieces('match-11'),32);assert.equal(await pieces('game'),32)
    assert.equal(await pieces('daily'),0,'Vor dem ersten Versuch verrät die Karte keine Stellung, denn die Zeit zählt')
    const boards=(zuHoch=false)=>p.evaluate(zuHoch=>{const mb=document.querySelector('.tdCard .mb');if(zuHoch)mb.style.height='140%';try{return [...document.querySelectorAll('#today .tdCard .mb')].every(m=>{const a=m.closest('.tdArt').getBoundingClientRect(),r=[...m.children].map(x=>x.getBoundingClientRect());return Math.max(...r.map(x=>x.bottom))<=a.bottom+1&&Math.max(...r.map(x=>x.right))<=a.right+1&&Math.abs(r[0].width-r[0].height)<1})}finally{if(zuHoch)mb.style.height=''}},zuHoch)
    if(handy){assert.ok(await boards(),'Alle acht Reihen sind zu sehen');assert.ok(!await boards(true),'Die Messung erkennt abgeschnittene Bretter')}
    const measure=()=>p.evaluate(()=>{
     const v=e=>e.getClientRects().length>0,bad=[]
-    for(const e of document.querySelectorAll('#today button,#today b,#today small,#today h2,#today h3,#today h4,#today p')){if(!v(e)||e.closest('.mb')||innerWidth>850&&e.closest('.tdGroupH'))continue;const r=e.getBoundingClientRect(),shelf=e.closest('.tdShelf')
+    for(const e of document.querySelectorAll('#today button,#today b,#today small,#today h2,#today h3,#today h4,#today p')){if(!v(e)||e.closest('.mb')||e.matches('.vh')||innerWidth>850&&e.closest('.tdGroupH'))continue;const r=e.getBoundingClientRect(),shelf=e.closest('.tdShelf')
      // In der Reihe darf eine Karte rechts hinausragen, ihr Text aber nie aus der Karte.
      const box=shelf?e.closest('li').getBoundingClientRect():{left:0,right:innerWidth}
-     if(r.left<box.left-1||r.right>box.right+1||e.tagName==='BUTTON'&&r.height<44&&e.id!=='tdcoachname'||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')bad.push((e.id||e.className)+':'+e.textContent.trim().slice(0,24))}
+     if(r.left<box.left-1||r.right>box.right+1||e.tagName==='BUTTON'&&r.height<44&&e.id!=='tdcoachname'||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'&&!e.closest('#tdFeed .tdsay'))bad.push((e.id||e.className)+':'+e.textContent.trim().slice(0,24))}
     if(document.documentElement.scrollWidth>innerWidth)bad.push('Seite scrollt seitlich')
     return {bad,gold:[...document.querySelectorAll('#today .btn.pri')].filter(v).map(e=>e.id||Object.keys(e.dataset)[0]),start:tdStart().getBoundingClientRect().bottom<=(innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight)}
    })
@@ -48,14 +56,18 @@ module.exports=async function today(browser,out){
    const broken=await measure();assert.ok(broken.gold.length===1&&broken.bad.length>=2,'Die Messung erkennt Fehler');await p.evaluate(()=>{document.querySelector('#tdStreak').classList.remove('btn','pri');document.querySelector('#tdStreak').style.cssText='';document.querySelector('[data-row=week] h4').style.cssText=''})
    // 2 · Aufbau. Handy: Karte in voller Breite, nur ein Pfeil am rechten Rand. Er holt die kleine Kachel ganz ins Bild und schiebt sie wieder weg.
    const bau=id=>p.evaluate(id=>{const u=document.querySelector(`[data-row="${id}"]`),m=u.querySelector('.tdMore'),c=u.children[0].getBoundingClientRect(),k=u.children[1].getBoundingClientRect(),q=m.getBoundingClientRect(),h=document.querySelector('.tdhero').getBoundingClientRect();return{pfeil:!!m.getClientRects().length,voll:Math.abs(c.width-h.width)<2,rand:Math.abs(c.right-q.right)<12,auf:m.getAttribute('aria-expanded'),drin:k.left>=0&&k.right<=innerWidth+1&&k.width>100,neben:k.left>=c.right-1&&k.top>=c.top-1,knopf:u.children[0].querySelectorAll('.btn').length}},id)
+   const zuH=new Set,aufH=new Set
    for(const id of ['train',...ids.filter(i=>i!=='train')]){
     let a=await bau(id);assert.equal(a.knopf,0,id+': kein Knopf auf der Karte')
     if(!handy){assert.deepEqual([a.pfeil,a.drin,a.neben],[false,true,true],id+': Befehle stehen offen daneben');continue}
     assert.deepEqual([a.pfeil,a.voll,a.rand,a.auf,a.drin],[true,true,true,'false',false],id+' bei '+width)
-    const m=row(id).locator('.tdMore'),steht=auf=>p.waitForFunction(([id,auf])=>document.querySelector(`[data-row="${id}"] .tdMore`).getAttribute('aria-expanded')===auf,[id,auf]).catch(async()=>assert.fail(id+' bei '+width+', erwartet '+auf+': '+JSON.stringify(await bau(id))));await row(id).evaluate(e=>e.scrollIntoView({block:'center'}));await m.click();await steht('true');assert.ok((await bau(id)).drin,id+': Die kleine Kachel ist ganz zu sehen');assert.match(await m.getAttribute('aria-label'),/Auswahl zeigen/)
+    // Offen ist die Kachel eine Kachel: Bild oben, Text darunter, nichts abgeschnitten.
+    const hoch=()=>p.evaluate(id=>{const u=document.querySelector(`[data-row="${id}"]`),k=u.children[1],b=k.querySelector('.tdArt').getBoundingClientRect(),t=k.querySelector('.tdtx').getBoundingClientRect(),r=k.getBoundingClientRect();return{zeile:u.getBoundingClientRect().height,unter:t.top>=b.bottom-1,ganz:t.bottom<=r.bottom+1,bild:Math.round(b.width)}},id),zu=await hoch();assert.ok(zu.zeile<=80,id+' ist geschlossen '+zu.zeile+' hoch');zuH.add(Math.round(zu.zeile))
+    const m=row(id).locator('.tdMore'),steht=auf=>p.waitForFunction(([id,auf])=>document.querySelector(`[data-row="${id}"] .tdMore`).getAttribute('aria-expanded')===auf,[id,auf]).catch(async()=>assert.fail(id+' bei '+width+', erwartet '+auf+': '+JSON.stringify(await bau(id))));await row(id).evaluate(e=>e.scrollIntoView({block:'center'}));await m.click();await steht('true');assert.ok((await bau(id)).drin,id+': Die kleine Kachel ist ganz zu sehen');const auf=await hoch();assert.deepEqual([auf.unter,auf.ganz,auf.bild],[true,true,132],id+' bei '+width);aufH.add(Math.round(auf.zeile));assert.match(await m.getAttribute('aria-label'),/Auswahl zeigen/)
     if(id==='train')await shot('offen');await m.click();await steht('false');assert.ok(!(await bau(id)).drin)
    }
    if(handy){
+    assert.deepEqual([zuH.size,aufH.size],[1,1],'Alle Karten sind gleich hoch, geschlossen und offen: '+[...zuH,'/',...aufH])
     // Ein Tipp auf die Karte und Wischen tun dasselbe wie der Pfeil. Nachladen behält den Stand.
     await row('week').locator('h4').click();await p.waitForFunction(()=>document.querySelector('[data-row=week]').scrollLeft>100);assert.equal(await p.evaluate(()=>TDL.open),null)
     await row('game').evaluate(e=>{e.scrollLeft=999});await p.waitForFunction(()=>document.querySelector('[data-row=game] .tdMore').getAttribute('aria-expanded')==='true');await p.evaluate(()=>{HJ.s.opp.lotte={w:1,last:Date.now()-9e7};tdListPaint()});assert.ok(await row('game').evaluate(e=>e.scrollLeft>100),'Nachladen behält den Stand')
@@ -66,7 +78,7 @@ module.exports=async function today(browser,out){
    // 3 · Karte wächst auf die Seite: alles darin, kein Fenster, Zurück und Escape führen zur Karte
    for(const id of ['daily','inbox','week','rival']){
     await mehr(id).focus();await p.keyboard.press('Enter')
-    assert.deepEqual(await p.evaluate(()=>[TDL.open,document.activeElement.id,document.querySelectorAll('.cedw:not(.hide)').length,!!document.querySelector('.tdcolumns').getClientRects().length]),[id,'tdZoomH',0,false])
+    assert.deepEqual(await p.evaluate(()=>[TDL.open,document.activeElement.id,document.querySelectorAll('.cedw:not(.hide)').length,!!document.querySelector('#tdFeed,.tdcolumns').getClientRects().length]),[id,'tdZoomH',0,false])
     const z=await measure2();assert.deepEqual(z.bad,[],id+' bei '+width);assert.ok(z.gold.length<=1,id+': höchstens eine Hauptaktion')
     await shot(id)
     if(id==='week')await p.keyboard.press('Escape');else await p.locator('#tdZoomBack').click()
@@ -99,13 +111,15 @@ module.exports=async function today(browser,out){
    await home();await mehr('rival').click();await p.locator('[data-rvno]').click();assert.equal(await row('rival').count(),0);assert.ok(await p.locator('#tdgo').isVisible())
    await p.evaluate(()=>{delete HJ.s.riv.kai.no;tdListPaint()});await mehr('rival').click();await p.locator('[data-rvyes]').click()
    assert.deepEqual(await p.evaluate(()=>new Promise(r=>setTimeout(()=>r([view,SPV.d.c,rvBonus('kai'),document.activeElement.dataset.sp]),50))),['spiel','kai',200,'go'])
+   // Fenster breiter oder schmaler gezogen: Aus dem Feed werden Bildkacheln und umgekehrt, jede Meldung bleibt genau einmal da
+   if(width===390&&theme==='light'){await home();const n=await p.locator('.tdRow').count();for(const[w,feed]of[[1280,0],[390,1]]){await p.setViewportSize({width:w,height:844});await p.waitForFunction(f=>document.querySelectorAll('#tdFeed').length===f,feed);assert.equal(await p.locator('.tdRow').count(),n);assert.equal(await p.locator('#tdgo').count(),1)}}
    // 5 · Neu für dich: Karte statt Fenster, „Später“ räumt sie weg
    await home();await p.evaluate(()=>{HJ.s.stgQ=[4];HJ.s.stg=6;stgTick()});await p.locator('#stggo').waitFor()
-   assert.equal(await p.locator('.cedw:visible').count(),0);await shot('neu');await p.locator('#stglater').click();assert.equal(await p.locator('#tdNews').count(),0)
+   assert.equal(await p.locator('.cedw:visible').count(),0);await shot('neu');await p.locator('#stglater').click();assert.equal(await row('news').count(),0)
    // 6 · Leere Gruppen entfallen, ein Serverfehler lässt die Seite stehen
    server500=true
    await p.evaluate(()=>{SO.daily=null;SO.inbox=null;MT.list=null;HJ.s.riv={kai:{lv:0,next:Date.now()+9e9}};ls.set('ot-spsave','');goTab('train')});await home()
-   await p.waitForFunction(()=>!document.querySelector('#tdWaiting'));assert.ok(await p.locator('#tdTrip').isVisible()&&await p.locator('#tdgo').isVisible())
+   await p.waitForFunction(()=>!document.querySelector('[data-row=game],[data-row^=match]'));assert.ok(await row('trip').isVisible()&&await p.locator('#tdgo').isVisible())
    assert.equal(await row('daily').count(),0)
    assert.deepEqual(errors,[])
   }finally{await p.close()}
