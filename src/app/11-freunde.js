@@ -12,8 +12,9 @@ const MT = {
   sure: false,
   msg: '',
 };
+// In der eigenständigen App (geraet/geraet.js) gibt es ohne Nextcloud keine Mitspieler.
 function mtOK() {
-  return !!window.__SERVER && typeof api == 'function';
+  return !!window.__SERVER && !window.__GERAET && typeof api == 'function';
 }
 function mtStatus(d) {
   if (d.status == 'open') return d.canJoin ? T('mt.open.join') : T('mt.open.waiting');

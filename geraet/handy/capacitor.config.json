@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.mahatmaglueck.schachtrainer",
+  "appName": "Schachtrainer",
+  "webDir": "../www",
+  "backgroundColor": "#f7f6f2"
+}

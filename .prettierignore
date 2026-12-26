@@ -2,3 +2,7 @@
 src/app/52b-offen-daten.js
 # Übersichten: Text und Tabellen von tools/netz.py
 *.md
+# Fertig zusammengestellte Apps
+geraet/www
+geraet/rechner/inhalt
+geraet/rechner/fertig

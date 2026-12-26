@@ -194,6 +194,7 @@ Jeder Ordner hat eine Übersicht mit Links nach oben, zu den Nachbarn und zu all
 | [data/](data/README.md) | geprüfte Aufgabendaten für Programme |
 | [docs/](docs/README.md) | Regeln, Didaktik und Planung |
 | [engine/](engine/README.md) | zweite App "Schachtrainer Engine" |
+| [geraet/](geraet/README.md) | Schachtrainer ohne Server |
 | [img/](img/README.md) | Bilder, die mit der App ausgeliefert werden |
 | [inhalte/](inhalte/README.md) | Geschichten, Figuren und Lernkarten zum Selbstpflegen |
 | [js/](js/README.md) | ausgelieferte Skripte |

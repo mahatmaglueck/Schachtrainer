@@ -6401,7 +6401,7 @@ sure: false,
 msg: '',
 };
 function mtOK() {
-return !!window.__SERVER && typeof api == 'function';
+return !!window.__SERVER && !window.__GERAET && typeof api == 'function';
 }
 function mtStatus(d) {
 if (d.status == 'open') return d.canJoin ? T('mt.open.join') : T('mt.open.waiting');

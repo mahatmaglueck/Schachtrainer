@@ -1,0 +1,96 @@
+# Baut die eigenständigen Apps zum Ausprobieren. Veröffentlicht wird hier nichts, die Dateien liegen 14 Tage beim Lauf.
+name: Apps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['app-**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android-App
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Schachtrainer ohne Server bauen
+        run: python3 geraet/bauen.py
+      - name: Android-Projekt anlegen
+        working-directory: geraet/handy
+        run: |
+          npm ci --ignore-scripts
+          npx cap add android
+      - name: App bauen
+        working-directory: geraet/handy/android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Datei benennen
+        run: |
+          v=$(sed -n 's/.*<version>\(.*\)<\/version>.*/\1/p' appinfo/info.xml | head -1)
+          mkdir fertig && cp geraet/handy/android/app/build/outputs/apk/debug/app-debug.apk "fertig/Schachtrainer-$v-Test.apk"
+          ls -la fertig
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Schachtrainer-Android
+          path: fertig/
+          retention-days: 14
+
+  rechner:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows-App, os: windows-latest, kurz: Windows, python: python }
+          - { name: Mac-App, os: macos-latest, kurz: Mac, python: python3 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Schachtrainer ohne Server bauen
+        run: ${{ matrix.python }} geraet/bauen.py
+        env:
+          PYTHONUTF8: '1'
+      - name: App packen
+        working-directory: geraet/rechner
+        run: |
+          npm ci
+          node packen.mjs
+      - name: Starttest mit der fertigen App (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          cd geraet/rechner/fertig/*/
+          ./Schachtrainer.exe --probe > probe.txt 2>&1 || true
+          cat probe.txt; grep -q "PROBE PASS" probe.txt; rm probe.txt
+      - name: Starttest mit der fertigen App (Mac)
+        if: runner.os == 'macOS'
+        run: |
+          cd geraet/rechner/fertig/*/
+          codesign --force --deep --sign - Schachtrainer.app
+          ./Schachtrainer.app/Contents/MacOS/Schachtrainer --probe > probe.txt 2>&1 || true
+          cat probe.txt; grep -q "PROBE PASS" probe.txt; rm probe.txt
+          # Verknüpfungen im Programm bleiben nur in diesem Archiv erhalten.
+          ditto -c -k --keepParent Schachtrainer.app ../Schachtrainer-Mac.zip
+          cd .. && rm -rf Schachtrainer-darwin-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Schachtrainer-${{ matrix.kurz }}
+          path: geraet/rechner/fertig/
+          retention-days: 14

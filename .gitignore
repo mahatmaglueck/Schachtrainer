@@ -7,3 +7,8 @@ __pycache__/
 node_modules/
 /design-report/
 /build/
+/geraet/www/
+/geraet/handy/android/
+/geraet/handy/ios/
+/geraet/rechner/inhalt/
+/geraet/rechner/fertig/

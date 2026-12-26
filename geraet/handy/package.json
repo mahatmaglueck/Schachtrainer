@@ -1,0 +1,14 @@
+{
+  "name": "schachtrainer-handy",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Schachtrainer für Android und iOS",
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}
