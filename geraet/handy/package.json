@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Schachtrainer für Android und iOS",
+  "author": "Rene Wolff",
   "license": "AGPL-3.0-or-later",
   "dependencies": {
     "@capacitor/android": "9.2.1",

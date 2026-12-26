@@ -63,7 +63,8 @@ function mtRender() {
     return;
   }
   // Neben einer Partie liegt das Suchfeld über den runden Knöpfen (mtNeu), hier stehen nur Treffer und Partien.
-  const freund = mode === 'match',
+  // In der Auswahl gibt es die Knöpfe nicht, auch wenn man gerade aus einer Partie kommt.
+  const freund = mode === 'match' && !SPV.sel,
     open = !freund && (MT.newOpen || !L.length);
   let h = freund
     ? '<div class="mtres" id="mtres" aria-live="polite"></div>'
