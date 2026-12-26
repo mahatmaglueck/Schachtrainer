@@ -543,8 +543,6 @@ function tacCard() {
     if (c.pace && TC.state === 'try') lessonTimer(c);
   }
   tacRate();
-  // Frage und Erklärung stehen immer ganz da.
-  $('otext').querySelector('.clamp')?.classList.remove('clamp');
   if (TC.own && (['ownError', 'ownEmpty', 'ownDone'].includes(TC.state) || (TC.state === 'off' && hjMis('own')))) {
     const action =
       TC.state === 'ownError'

@@ -2319,7 +2319,7 @@ function pop() {
     const ob = t =>
       !t && !stl
         ? ''
-        : `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx">${t ? `<button type="button" class="sayx" data-sayx="gegner" aria-label="Schließen">${icon('x')}</button>` : ''}<b>${esc(c.n)}</b>${t ? `<p class="clamp">${t}</p>` : ''}${stl}</div></div>`;
+        : `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx">${t ? `<button type="button" class="sayx" data-sayx="gegner" aria-label="Schließen">${icon('x')}</button>` : ''}<b>${esc(c.n)}</b>${t ? `<p>${t}</p>` : ''}${stl}</div></div>`;
     lb = `Du spielst ${side == 'w' ? 'Weiß' : 'Schwarz'}`;
     $('oprogtx').textContent = h.length ? 'Zug ' + Math.ceil(h.length / 2) : '';
     const ckh = ckHtml();
@@ -4838,8 +4838,8 @@ function prepGreet() {
     ];
   }
   const body =
-    `<p class="clamp">${st == 1 ? esc(co.intro.replace('{n}', c.n)) + ' ' : ''}${st == 1 ? prepSummary() : ''}</p>`.replace(
-      '<p class="clamp"></p>',
+    `<p>${st == 1 ? esc(co.intro.replace('{n}', c.n)) + ' ' : ''}${st == 1 ? prepSummary() : ''}</p>`.replace(
+      '<p></p>',
       '',
     ) +
     `<p>${q}</p><div class="cobtns">${btns.map(([k, t, pri]) => `<button class="btn${pri ? ' pri' : ''}" data-cta="${k}">${t}</button>`).join('')}</div>` +
@@ -5603,8 +5603,6 @@ function tacCard() {
     if (c.pace && TC.state === 'try') lessonTimer(c);
   }
   tacRate();
-  // Frage und Erklärung stehen immer ganz da.
-  $('otext').querySelector('.clamp')?.classList.remove('clamp');
   if (TC.own && (['ownError', 'ownEmpty', 'ownDone'].includes(TC.state) || (TC.state === 'off' && hjMis('own')))) {
     const action =
       TC.state === 'ownError'
@@ -11690,7 +11688,7 @@ const sayText = e =>
   ].join('|');
 function sayMalen() {
   for (const e of document.querySelectorAll('#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx')) {
-    const k = e.parentElement.id || e.className;
+    const k = e.parentElement.id || e.classList[0];
     if (!e.querySelector(':scope>.sayx') && (e.parentElement.id || e.querySelector('p,.thinkQ')))
       e.insertAdjacentHTML(
         'afterbegin',
@@ -11703,7 +11701,7 @@ function sayMalen() {
 }
 function sayZu(b) {
   const e = b.parentElement;
-  SAYX[e.parentElement.id || e.className] = sayText(e);
+  SAYX[e.parentElement.id || e.classList[0]] = sayText(e);
   sayMalen();
   document.querySelector('.krMehr')?.focus({ preventScroll: true });
 }
@@ -13407,10 +13405,6 @@ function tvRender() {
     '',
     `<div class="cobtns">${btn.map(([k, l, p]) => `<button class="btn${p ? ' pri' : ''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`,
   );
-  {
-    const p = $('tvhello').querySelector('p.clamp');
-    if (p) p.classList.remove('clamp');
-  }
   $('tvhello')
     .querySelectorAll('[data-tvgo]')
     .forEach(b => (b.onclick = () => tvGo(b.dataset.tvgo)));
@@ -13443,7 +13437,7 @@ function coPlace() {
 }
 function coBubHTML(t, kind, extra) {
   const c = coach();
-  return `<div class="cobub mini ${kind || ''}" data-voice="${c.id}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b>${t.includes('class="thinkQ"') || t.startsWith('<p ') ? t : `<p class="clamp">${t}</p>`}${extra || ''}</div></div>`;
+  return `<div class="cobub mini ${kind || ''}" data-voice="${c.id}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b>${t.includes('class="thinkQ"') || t.startsWith('<p ') ? t : `<p>${t}</p>`}${extra || ''}</div></div>`;
 }
 function tRender() {
   if (TS.mode == 'play' || view == 'gegner') coChatRender();
@@ -13497,32 +13491,90 @@ function coChat(q) {
     }
   }, 50);
 }
+/* Jede Sprechblase zeigt höchstens drei Zeilen, längere tragen das Aufklappzeichen (Wunsch von René, 26.12.2026).
+   Es zählt nur, was gesagt wird: Knöpfe, Aufklappzeilen, Lösung und Zugrecht bleiben immer sichtbar. */
+const BLAUF = {};
+const blKey = e => e.parentElement.id || (e.closest('[id]')?.id || '') + e.classList[0];
+function blTeile(e) {
+  const text = e.querySelector(':scope>.ztext'),
+    fest = 'button,input,textarea,select,details,section,div,ul,ol';
+  if (text) {
+    // Bloßer Text zwischen den Bausteinen bekommt eine Hülle, damit er sich kürzen lässt.
+    let lauf = [];
+    const huelle = () => {
+      if (lauf.some(n => n.textContent.trim())) {
+        const h = document.createElement('span');
+        h.className = 'blT';
+        lauf[0].before(h);
+        h.append(...lauf);
+      }
+      lauf = [];
+    };
+    for (const n of [...text.childNodes])
+      if (n.nodeType === 3 || (n.nodeType === 1 && n.matches('b,strong,em,i,a,span:not(.blT)'))) lauf.push(n);
+      else huelle();
+    huelle();
+  }
+  return [...(text || e).children].filter(
+    p => p.matches('p:not(.zbt),.blT,small') && !p.querySelector(fest) && p.textContent.trim(),
+  );
+}
 function coClamp(root) {
-  (root || document).querySelectorAll('p.clamp').forEach(p => {
-    if (!p.offsetParent) return;
-    let b = p.nextElementSibling;
-    if (!(b && b.classList.contains('comore'))) b = null;
-    const open = p.classList.contains('open'),
-      over = open || p.scrollHeight > p.clientHeight + 2;
-    if (over && !b) {
+  for (const e of (root || document).querySelectorAll('.cotx,.obtx')) {
+    if (
+      !e.offsetParent ||
+      e.dataset.typing ||
+      e.closest('#mtmsgs') ||
+      (e.querySelector('.cotx,.obtx') && !e.closest('.an'))
+    )
+      continue;
+    if (e.parentElement.matches('#zcob:not(.an),#ocob:not(.an)')) continue;
+    // Was eine Ansicht selbst verbirgt, etwa hinter „Was war in der Partie?“, zählt nicht mit.
+    const L = blTeile(e).filter(p => {
+      p.classList.remove('bl1', 'bl2', 'bl3', 'blWeg', 'blEnde');
+      return p.getClientRects().length;
+    });
+    const zeilen = L.map(p => {
+        const s = getComputedStyle(p),
+          h = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.4;
+        return Math.max(1, Math.round(p.getBoundingClientRect().height / h));
+      }),
+      lang = zeilen.reduce((a, n) => a + n, 0) > 3,
+      k = blKey(e),
+      auf = lang && BLAUF[k] === e.textContent;
+    let b = e.querySelector('.comore');
+    e.classList.toggle('blZu', lang && !auf);
+    if (!lang) {
+      b?.remove();
+      continue;
+    }
+    let rest = 3,
+      ende = L[L.length - 1];
+    if (!auf)
+      L.forEach((p, i) => {
+        if (!rest) return p.classList.add('blWeg');
+        if (zeilen[i] > rest) p.classList.add('bl' + rest);
+        rest = Math.max(0, rest - zeilen[i]);
+        ende = p;
+      });
+    ende.classList.add('blEnde');
+    if (!b) {
       b = document.createElement('button');
       b.type = 'button';
       b.className = 'comore';
-      p.after(b);
-      b.onclick = e => {
-        e.stopPropagation();
-        p.classList.toggle('open');
-        b.textContent = p.classList.contains('open') ? 'weniger ▴' : 'mehr ▾';
+      b.innerHTML = icon('chevron');
+      b.title = T('chat.more');
+      b.setAttribute('aria-label', b.title);
+      b.onclick = ev => {
+        ev.stopPropagation();
+        BLAUF[k] = BLAUF[k] === e.textContent ? '' : e.textContent;
+        coClamp();
+        b.focus({ preventScroll: true });
       };
     }
-    if (b) {
-      if (!over) b.remove();
-      else {
-        const t = open ? 'weniger ▴' : 'mehr ▾';
-        if (b.textContent != t) b.textContent = t;
-      }
-    }
-  });
+    b.setAttribute('aria-expanded', String(auf));
+    if (ende.nextElementSibling !== b) ende.after(b);
+  }
 }
 const TYPED = new Map(),
   NOMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13544,6 +13596,8 @@ function coTypeScan() {
   });
 }
 function coType(b, ps) {
+  // Erst kürzen, dann schreiben: Sonst wächst die Blase beim Tippen und klappt danach zusammen.
+  coClamp();
   b.dataset.typing = 1;
   const extra = [...b.querySelectorAll(':scope>.cobtns,:scope>.coask,:scope>details,:scope>.comore')];
   extra.forEach(e => (e.style.visibility = 'hidden'));
@@ -29939,7 +29993,7 @@ function mgCardMain() {
     b: S.step.n,
   });
   $('oside').textContent = S.mine ? stT(['Zug {n}', 'Move {n}']).replace('{n}', S.mine) : '';
-  const ob = `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo ? ` <span class="elo">≈ ${c.elo}</span>` : ''}</b>${S.say ? `<p class="clamp">${esc(S.say)}</p>` : ''}${stl}</div></div>`;
+  const ob = `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo ? ` <span class="elo">≈ ${c.elo}</span>` : ''}</b>${S.say ? `<p>${esc(S.say)}</p>` : ''}${stl}</div></div>`;
   $('otext').innerHTML =
     (d.na?.solo ? '' : ob) +
     (d.na ? `<p class="naScore" role="status">${esc(naScore(S))}</p>` : '') +
@@ -29962,8 +30016,6 @@ function mgCardMain() {
   const own = S.res && S.bridge != null && d.na;
   $('prepb').classList.toggle('hide', !own);
   if (own) krKnopf('prepb', T('gr.own'));
-  // Regeln und Auswertung stehen ganz da. Zurück führt der Pfeil oben.
-  $('otext').querySelector('.cobub .clamp')?.classList.remove('clamp');
 }
 /* Karten und Reihen: siehe 43b-nebenabenteuer.js (nbCard, jrShelves) */
 /* ================= Reise: Reihen unter der Karte =================

@@ -17,6 +17,11 @@ module.exports=async function closeBubbles(browser,out){
    await p.evaluate(()=>{MGS.co='Welcher Bauer hat freie Bahn?';draw()});await trainer.waitFor();assert.equal(await trainer.locator('.sayx').isVisible(),true,'Neue Worte öffnen die Blase'+at)
    // 2 · Taktik: Tipp schließen, die nächste Hilfe erscheint wieder
    await p.evaluate(()=>{window.__SERVER=true;tvGo('tac')});await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);await p.locator('#prepa').click();await trainer.waitFor();await trainer.locator('.sayx').click();await trainer.waitFor({state:'hidden'});await p.locator('#prepa').click();await trainer.waitFor()
+   // 4 · Lange Rede: drei Zeilen und ein Zeichen zum Aufklappen, offen bleibt offen, neue Worte beginnen wieder kurz
+   await p.evaluate(()=>{HJ.s.mg||={};mgStart('bauern');MGS.say='';MGS.co='Jetzt kommt eine lange Erklärung. '.repeat(14);draw()});const mehr=p.locator('#otext .cobub .comore'),rede=p.locator('#otext .cobub>.cotx>p').first(),zeilen=()=>rede.evaluate(e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight)))
+   await mehr.waitFor();assert.equal(await zeilen(),3,'Drei Zeilen'+at);assert.equal(await mehr.getAttribute('aria-expanded'),'false');await mehr.click();assert.ok(await zeilen()>3,'Aufgeklappt'+at);assert.equal(await mehr.getAttribute('aria-expanded'),'true')
+   await p.evaluate(()=>draw());await p.waitForTimeout(80);assert.ok(await zeilen()>3,'Bleibt beim Neuzeichnen offen'+at);await mehr.click();assert.equal(await zeilen(),3,'Wieder zu'+at);await mehr.click()
+   await p.evaluate(()=>{MGS.co='Eine andere lange Erklärung. '.repeat(14);draw()});await p.waitForTimeout(80);assert.equal(await zeilen(),3,'Neue Worte beginnen kurz'+at);await p.evaluate(()=>{MGS.co='Kurz.';draw()});await p.waitForTimeout(80);assert.equal(await mehr.count(),0,'Kurzes ohne Zeichen'+at)
    assert.deepEqual(errors,[])
   }catch(e){throw Object.assign(e,{message:e.message+at+' '+errors.join('\n')})}finally{await p.close()}
  }))

@@ -286,7 +286,7 @@ const sayText = e =>
   ].join('|');
 function sayMalen() {
   for (const e of document.querySelectorAll('#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx')) {
-    const k = e.parentElement.id || e.className;
+    const k = e.parentElement.id || e.classList[0];
     if (!e.querySelector(':scope>.sayx') && (e.parentElement.id || e.querySelector('p,.thinkQ')))
       e.insertAdjacentHTML(
         'afterbegin',
@@ -299,7 +299,7 @@ function sayMalen() {
 }
 function sayZu(b) {
   const e = b.parentElement;
-  SAYX[e.parentElement.id || e.className] = sayText(e);
+  SAYX[e.parentElement.id || e.classList[0]] = sayText(e);
   sayMalen();
   document.querySelector('.krMehr')?.focus({ preventScroll: true });
 }

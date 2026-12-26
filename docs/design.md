@@ -483,6 +483,10 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 
 Was der Trainer an einem Brett sagt, steht nie als bloßer Text da, sondern in seiner Blase mit Gesicht, Namen und ✕ (René, 26.12.2026). Überschrift und Farbe am Zug stehen darüber. Analyse (`#zcob`) und Lernkarten (`#ocob`) nutzen dafür `blasePaint`, das Gesicht zeigt, wie es läuft. Aussagen ohne Sprecher, etwa zum Stand einer Partie gegen Freunde, bleiben schlichter Text.
 
+### Höchstens drei Zeilen
+
+Jede Sprechblase zeigt höchstens drei Zeilen Rede, auch bei Trainer und Bots (René, 26.12.2026). Längere tragen am Ende der letzten Zeile das Aufklappzeichen (`.comore`, 44 px). `coClamp` erledigt das für alle Blasen von selbst. Knöpfe, Aufklappzeilen, Lösung und Zugrecht zählen nicht mit und bleiben sichtbar. Aufgeklappt bleibt eine Blase, bis sie etwas Neues sagt. Die Stimme liest immer den ganzen Text.
+
 ### Chat mit Freunden
 
 Der Chat mit einem Menschen aus der Nextcloud sieht aus wie der mit Bots und Trainer (René, 26.12.2026): Der Gegner spricht links in der Bot-Blase (`.obub`), du rechts in der Trainer-Blase (`.cobub`), daneben das Profilbild aus der Nextcloud. Das Eingabefeld steht darunter. Jede Nachricht zeigt höchstens drei Zeilen, längere tragen in der Blase das Aufklappzeichen (`.tchAuf`). Die Liste ist mindestens so hoch wie die letzten beiden Nachrichten (`tchMass`), ältere scrollen unter Menü und Brett. Am Handy passen Brett, Menü, die letzten beiden Nachrichten und die Eingabe zusammen auf den Bildschirm.

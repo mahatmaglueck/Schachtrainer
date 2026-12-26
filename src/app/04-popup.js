@@ -63,7 +63,7 @@ function pop() {
     const ob = t =>
       !t && !stl
         ? ''
-        : `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx">${t ? `<button type="button" class="sayx" data-sayx="gegner" aria-label="Schließen">${icon('x')}</button>` : ''}<b>${esc(c.n)}</b>${t ? `<p class="clamp">${t}</p>` : ''}${stl}</div></div>`;
+        : `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx">${t ? `<button type="button" class="sayx" data-sayx="gegner" aria-label="Schließen">${icon('x')}</button>` : ''}<b>${esc(c.n)}</b>${t ? `<p>${t}</p>` : ''}${stl}</div></div>`;
     lb = `Du spielst ${side == 'w' ? 'Weiß' : 'Schwarz'}`;
     $('oprogtx').textContent = h.length ? 'Zug ' + Math.ceil(h.length / 2) : '';
     const ckh = ckHtml();

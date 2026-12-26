@@ -255,6 +255,10 @@ async function capture(browser,width,height,theme){
      if(w<size-0.1||h<size-0.1)problems.push([el.id||el.className,el.textContent.slice(0,24),w,h])
     }
     // Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕, groß genug und mit Namen.
+    // Höchstens drei Zeilen Rede je Blase, der Rest hinter dem Aufklappzeichen
+    coClamp();for(const b of [...document.querySelectorAll('.cotx,.obtx')].filter(e=>visible(e)&&!e.closest('#mtmsgs')&&(!e.querySelector('.cotx,.obtx')||e.closest('.an'))&&!e.parentElement.matches('#zcob:not(.an),#ocob:not(.an)'))){
+     const n=blTeile(b).filter(visible).reduce((a,p)=>{const s=getComputedStyle(p);return a+Math.round(p.getBoundingClientRect().height/(parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.4))},0),k=b.querySelector('.comore'),r=k?.getBoundingClientRect()
+     if(n>3||(k&&(r.width<43.5||r.height<43.5||!k.title||r.right>b.getBoundingClientRect().right+1))||(!k&&b.querySelector('.blWeg')))problems.push('Sprechblase zeigt '+n+' Zeilen: '+b.textContent.slice(0,40))}
     for(const [flaeche,kreuz] of [['#otext .cobub>.cotx','.sayx'],['#otext .obub>.obtx:has(p)','.sayx'],['#cobub:not(.hide)>.cotx','.sayx'],['#zcob.an>.cotx','.sayx'],['#ocob.an>.cotx','.sayx'],['#mtchat:not(.mtClosed)','#mtchatzu'],['#zsheet','.zclose'],['#bdTool .bdIn','[data-x]']])for(const c of [...document.querySelectorAll(flaeche)].filter(visible)){
      const x=c.querySelector(kreuz),r=x?.getBoundingClientRect(),R=c.getBoundingClientRect();if(!x||!visible(x)||!x.ariaLabel)problems.push('Chat ohne ✕: '+flaeche);else if(R.right-r.right>20||r.top-R.top>28||r.width<43.5||r.height<43.5)problems.push('✕ nicht oben rechts oder zu klein: '+flaeche+' '+[R.right-r.right,r.top-R.top,r.width,r.height].map(Math.round))}
     // Jedes Brett sieht gleich aus: Brett, Zugleiste mit fünf Tasten und Regler, darunter eine Reihe Kreise. Höchstens ein goldener Knopf.

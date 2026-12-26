@@ -1000,8 +1000,8 @@ function prepGreet() {
     ];
   }
   const body =
-    `<p class="clamp">${st == 1 ? esc(co.intro.replace('{n}', c.n)) + ' ' : ''}${st == 1 ? prepSummary() : ''}</p>`.replace(
-      '<p class="clamp"></p>',
+    `<p>${st == 1 ? esc(co.intro.replace('{n}', c.n)) + ' ' : ''}${st == 1 ? prepSummary() : ''}</p>`.replace(
+      '<p></p>',
       '',
     ) +
     `<p>${q}</p><div class="cobtns">${btns.map(([k, t, pri]) => `<button class="btn${pri ? ' pri' : ''}" data-cta="${k}">${t}</button>`).join('')}</div>` +

@@ -855,7 +855,7 @@ function mgCardMain() {
     b: S.step.n,
   });
   $('oside').textContent = S.mine ? stT(['Zug {n}', 'Move {n}']).replace('{n}', S.mine) : '';
-  const ob = `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo ? ` <span class="elo">≈ ${c.elo}</span>` : ''}</b>${S.say ? `<p class="clamp">${esc(S.say)}</p>` : ''}${stl}</div></div>`;
+  const ob = `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo ? ` <span class="elo">≈ ${c.elo}</span>` : ''}</b>${S.say ? `<p>${esc(S.say)}</p>` : ''}${stl}</div></div>`;
   $('otext').innerHTML =
     (d.na?.solo ? '' : ob) +
     (d.na ? `<p class="naScore" role="status">${esc(naScore(S))}</p>` : '') +
@@ -878,7 +878,5 @@ function mgCardMain() {
   const own = S.res && S.bridge != null && d.na;
   $('prepb').classList.toggle('hide', !own);
   if (own) krKnopf('prepb', T('gr.own'));
-  // Regeln und Auswertung stehen ganz da. Zurück führt der Pfeil oben.
-  $('otext').querySelector('.cobub .clamp')?.classList.remove('clamp');
 }
 /* Karten und Reihen: siehe 43b-nebenabenteuer.js (nbCard, jrShelves) */
