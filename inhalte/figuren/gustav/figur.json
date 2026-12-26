@@ -2,6 +2,7 @@
  "name": "Gustav",
  "id": "gustav",
  "aussehen": "Blinder alter Schachspieler, runde dunkle Brille, Stock.",
+ "bild_ki": "old blind man, bald on top, long full white beard, small round dark glasses, brick-red knitted cardigan over a cream shirt, brown trousers, wooden walking stick",
  "spiel": "Der blinde Dorfmeister von Bauernhain. Hört nur die ganz groben Patzer – und lobt fast alles.",
  "stimme": {
   "voice_id": "5jIdSiSSiohMO1UsAHnH",

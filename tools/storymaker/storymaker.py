@@ -32,10 +32,12 @@ def daten(alle):
         "themen": list(da["THEMEN"].values()), "endspiele": list(da["ENDSPIEL"].values()),
         "lehrer": [eine(k, da["LEHRER"][k]) for k in I.TRAINER],
         "gegner": sorted((eine(k, n) for k, n in da["GEGNER"].items()), key=lambda g: g["elo"] or 9999),
-        "sprecher": sorted(({"o": o, "n": f["name"]} for o, f in figuren.items() if f.get("stimme")), key=lambda s: (s["o"] != "erzaehler", s["n"])),
+        "sprecher": sorted(({"o": o, "n": f["name"], "k": f.get("bild_ki", "")} for o, f in figuren.items() if f.get("stimme")), key=lambda s: (s["o"] != "erzaehler", s["n"])),
         "farben": [[a, b, farben[a], farben[b]] for a, b in paare],
         "kennungen": sorted({g.id for g in alle}), "ordner": sorted(g.ordner.name for g in alle if g.art == "narrenkalender"),
-        "stil": re.search(r"## Stil[^\n]*\n+(.+)", vorlagen)[1],
+        # Der Stil ohne die Aufzählung der Figuren, die beschreibt jede figur.json selbst (bild_ki)
+        "stil": re.search(r"## Stil[^\n]*\n+(.+)", vorlagen)[1].split(" Keep every character")[0],
+        "held": {**eine("held", "Du"), "k": figuren["held"]["bild_ki"]},
     }
 
 

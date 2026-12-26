@@ -28,7 +28,7 @@ Ein Ordner je Figur: alle Bilder, die Stimme und eine Stimmprobe. Klick auf eine
 
 | Datei | Inhalt |
 |---|---|
-| `figur.json` | Name, Aussehen, Kennung im Code, ElevenLabs-Stimme mit Beschreibung |
+| `figur.json` | Name, Aussehen, genaue Beschreibung für die Bild-KI (`bild_ki`, englisch), Kennung im Code, ElevenLabs-Stimme mit Beschreibung |
 | `portrait.jpg` | Standardbild, quadratisch, mindestens 256 Pixel |
 | `stolz.jpg`, `jubel.jpg` … | Stimmungen. Lehrpersonen: begeistert, besorgt, nachdenklich, stolz. Gegner: jubel, matt, mut, schreck |
 | `stimmprobe.mp3` | So klingt die Figur |

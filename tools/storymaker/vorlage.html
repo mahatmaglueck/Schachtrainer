@@ -89,7 +89,7 @@ code{background:var(--surf);border-radius:6px;padding:2px 6px;overflow-wrap:anyw
 "use strict"
 /* Führt durch eine neue Geschichte für Gustavs Narrenkalender und erzeugt den fertigen Ordner (inhalte/ANLEITUNG.txt).
    Quelle: tools/storymaker/vorlage.html. src/build.py setzt Gegner, Themen, Farben und Porträts ein und schreibt tools/storymaker.html.
-   Nichts wird verschickt. Nur „So klingen die echten Stimmen“ holt eine Hörprobe von GitHub. */
+   Nichts wird verschickt. Nur auf Knopfdruck holt sie etwas von GitHub: Hörproben der echten Stimmen und die Vorbilder für die Bild-KI. */
 const D=/*__DATEN__*/
 const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const SPRACHEN={en:'Englisch',es:'Spanisch',fr:'Französisch',pt:'Portugiesisch',zh:'Chinesisch',ru:'Russisch',nl:'Niederländisch',it:'Italienisch',pl:'Polnisch',ja:'Japanisch'}
@@ -260,7 +260,57 @@ async function bildLesen(datei){const u=URL.createObjectURL(datei);try{const b=n
 const roh={}
 function zuschneiden(b,x,y){const c=document.createElement('canvas');c.width=1000;c.height=667;const f=Math.max(1000/b.naturalWidth,667/b.naturalHeight),w=b.naturalWidth*f,h=b.naturalHeight*f,g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1000,667);g.drawImage(b,(1000-w)*x/100,(667-h)*y/100,w,h)
  for(let q=.88;;q-=.08){const d=c.toDataURL('image/jpeg',q);if(d.length*.75<380*1024||q<.3)return d}}
-const bildPrompt=i=>D.stil+'\n\nThe scene is described in German. Paint exactly one moment from it:\n'+[S.titel&&'„'+zeile(S.titel)+'“',zeile(S.teile[i].titel),absaetze(ohneName(S.teile[i].geschichte)).join(' ')].filter(Boolean).join('. ')
+/* ---------- Paket für die Bild-KI: Vorbilder und feste Regeln, damit jedes Bild zum Ganzen passt ---------- */
+// Wer kommt in diesem Abschnitt vor? Wer spricht, wer den Auftrag gibt, der Gegner und jeder, dessen Name fällt. Der Held ist immer dabei.
+function dabei(i){const t=S.teile[i],text=TEXTE.filter(([f])=>gilt(f,i)).map(([f])=>wert(f,i)).join(' '),o=new Set
+ for(const a of sprechen(i))for(const x of a.teile)if(x.wer!=='erzaehler')o.add(x.wer)
+ if(duell(i)){const g=D.gegner.find(g=>g.id===t.gegner);if(g?.o)o.add(g.o)}
+ for(const s of D.sprecher)if(s.o!=='erzaehler'&&new RegExp('(^|[^a-zäöüß])'+s.n.split(' ').at(-1)+'($|[^a-zäöüß])').test(text))o.add(s.o)
+ return[...o]}
+const VORBILD={'referenz/figurenblatt.jpg':'inhalte/geschichten/bilder/figuren.jpg','referenz/stil-innen.jpg':'img/hero/nz1.jpg','referenz/stil-draussen.jpg':'img/hero/nz2.jpg'}
+const FEST=()=>`${D.stil}
+
+FIXED RULES, for every picture:
+1. Copy the characters exactly from the files in the folder "figuren" and from "referenz/figurenblatt.jpg": same face, hair, clothes, colours and proportions. Never redesign, modernise or restyle them.
+2. Copy the painting style exactly from "referenz/stil-innen.jpg" and "referenz/stil-draussen.jpg": same ink lines, same paper texture, same warm light, same level of detail.
+3. Landscape, aspect ratio 3:2, final size 1000 x 667 pixels. Main characters in the middle, nothing important in the outer 10 percent.
+4. No text, letters, numbers, signatures, logos, watermarks, borders or speech bubbles.
+5. Chess pieces are wooden Staunton pieces, boards have 8 x 8 squares. Hands have five fingers.
+6. Only the characters listed for the picture may be recognisable. Villagers in the background stay small and neutral.
+7. If something is unclear, stay closer to the reference pictures, not to your own idea.`
+const FIGUREN=L=>[...L,'held'].map(o=>o==='held'?`- held.jpg: ${D.held.k}. Only show the hero if the scene needs the player.`:`- ${o}.jpg: ${figur(o).n}, ${figur(o).k}`).join('\n')
+const bildAuftrag=i=>`PICTURE ${i+1}: bild-${i+1}.jpg
+
+Characters in this picture:
+${FIGUREN(dabei(i))}
+
+Scene. The text is German. Paint exactly one moment from it, the one with the strongest action or feeling:
+Occasion: ${zeile(S.titel)||'-'}. Title: ${zeile(S.teile[i].titel)||'-'}.
+${absaetze(ohneName(S.teile[i].geschichte)).join('\n')||'-'}
+${i?'\nUse the finished bild-1.jpg as an additional reference: same place, same light, same clothes, unless the text says otherwise.\n':''}
+Before you answer, compare your picture with the reference files: Do faces, clothes and colours match? Is the style the same? Is there any text in the picture? If not perfect, paint it again.`
+const bildPrompt=i=>FEST()+'\n\n'+bildAuftrag(i)
+const lies=()=>`BILD-PAKET für „${zeile(S.titel)||'deine Geschichte'}“
+
+So bleiben die Figuren und der Malstil, wie sie sind:
+
+1. Öffne deine Bild-KI, zum Beispiel Gemini oder ChatGPT, und beginne ein neues Gespräch.
+2. Lade ALLE Bilder aus den Ordnern „referenz“ und „figuren“ hoch.
+3. Kopiere den ganzen Text aus „1-anweisung.txt“ hinein und schicke ihn ab.
+4. Danach kommt je Bild ein Auftrag: „2-bild-1.txt“, dann „2-bild-2.txt“ und so weiter.
+   Lade das fertige erste Bild mit hoch, bevor du das zweite bestellst.
+5. Speichere jedes Bild und wähle es im Storymaker im Schritt „Bilder“ aus.
+
+Weicht ein Bild ab, schreib nicht „mach es schöner“, sondern sag genau, was
+nicht stimmt, zum Beispiel: „Theo trägt einen senfgelben Rollkragenpullover,
+so wie in figuren/theo.jpg. Ändere nur das, alles andere bleibt.“
+`
+const ausUrl=u=>Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0))
+async function bildPaket(){const o={'LIES-MICH.txt':bytes(lies()),'1-anweisung.txt':bytes(`You will paint ${S.teile.length} pictures for one story in a children's chess app. All pictures must look as if the same artist painted them on the same day as the reference pictures.\n\n${FEST()}\n\nThe characters:\n${FIGUREN([...new Set(S.teile.flatMap((t,i)=>dabei(i)))])}\n\nConfirm the rules in one sentence and wait for the first picture order.\n`)}
+ S.teile.forEach((t,i)=>o[`2-bild-${i+1}.txt`]=bytes(bildAuftrag(i)+'\n'));for(const x of new Set(S.teile.flatMap((t,i)=>dabei(i))))if(BILD[x])o[`figuren/${x}.jpg`]=ausUrl(BILD[x])
+ o['figuren/held.jpg']=ausUrl(D.held.bild);S.teile.forEach((t,i)=>{if(t.bild)o[`fertig/bild-${i+1}.jpg`]=ausUrl(t.bild)})
+ let fehlt=0;await Promise.all(Object.entries(VORBILD).map(async([n,p])=>{try{const r=await fetch(D.roh+'/'+p);if(!r.ok)throw 0;o[n]=new Uint8Array(await r.arrayBuffer())}catch(e){fehlt++}}));return{o,fehlt}}
+const speichern=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
 
 /* ---------- Oberfläche ---------- */
 const NAMEN=['Anlass','Geschichte','Bilder','Übersetzen','Stimmen','Fertig']
@@ -277,8 +327,8 @@ const SEITE=[
  `<details${S.ohneUpdate||S.kennung?' open':''}><summary>Mehr Möglichkeiten</summary><div>${feld('tage','Wie viele Tage bleibt sie offen?','Üblich sind 7.',S.tage,{typ:'number',min:3,max:31})}${feld('kennung','Kennung','Kurzer Name für das Programm, nur kleine Buchstaben. Leer lassen, dann nehme ich „<span id="kvor">'+esc(kennung()||'…')+'</span>“. Nach dem Veröffentlichen nie mehr ändern.',S.kennung)}<div class="wahl"><label><input type="checkbox" data-f="ohneUpdate"${S.ohneUpdate?' checked':''}>Soll ohne App-Update erscheinen</label></div><p class="hin">Dann müssen alle zehn Übersetzungen da sein, und jeder Abschnitt braucht ein Bild.</p></div></details>`,
 ()=>kopf('Erzähl deine Geschichte','Erst kommt eine Übung, am Ende immer ein Duell. Tippe auf das Gesicht, das dran ist, und schreib, was passiert oder gesagt wird. Mit dem Plus geht es weiter.')+
  `<div class="um">${S.teile.map((t,i)=>`<button type="button" data-teil="${i}" aria-pressed="${teil===i}">${i+1}. ${duell(i)?'Duell':'Übung'}</button>`).join('')}</div>`+teilSeite(teil),
-()=>kopf('Bilder','Quer, am besten 1000 × 667 Pixel. Größere Bilder verkleinere und schneide ich dir hier passend zu.')+S.teile.map((t,i)=>`<div class="feld"><span class="lab">Abschnitt ${i+1}${t.titel?': '+esc(t.titel):''}${i&&!S.ohneUpdate?' (freiwillig)':''}</span>${t.bild?`<img src="${t.bild}" alt="Dein Bild zu Abschnitt ${i+1}" style="width:100%;border-radius:12px">`:''}<div class="zeile"><label class="kn"><input type="file" accept="image/*" data-bild="${i}" style="position:absolute;opacity:0;width:1px;min-height:1px;height:1px">${t.bild?'Anderes Bild wählen':'Bild wählen'}</label><button type="button" class="kn" data-prompt="${i}">Text für die Bild-KI kopieren</button></div>${t.bild&&roh[i]?`<div class="zeile">${feld(`teile.${i}.bx`,'Ausschnitt links oder rechts','',t.bx,{typ:'range'})}${feld(`teile.${i}.by`,'Ausschnitt oben oder unten','',t.by,{typ:'range'})}</div>`:''}</div>`).join('')+
- `<p class="hin">Bild-KI: Lade zuerst <code>inhalte/geschichten/bilder/figuren.jpg</code> als Vorlage hoch, zum Beispiel bei Gemini. Dann füge den kopierten Text ein. So bleiben die Figuren, wie sie sind.</p>`,
+()=>kopf('Bilder','Quer, am besten 1000 × 667 Pixel. Größere Bilder verkleinere und schneide ich dir hier passend zu.')+`<div class="blase rede"><h3>Bilder mit einer KI malen</h3><p>Das Paket enthält echte Vorbilder: ${[...new Set(S.teile.flatMap((t,i)=>dabei(i)))].map(o=>esc(figur(o).n)).join(', ')||'die Figuren deiner Geschichte'}, das Figurenblatt, zwei fertige Szenen als Malstil und eine genaue Anweisung für jedes Bild.</p><button type="button" class="kn go" id="bildpaket">Paket für die Bild-KI herunterladen</button><p class="hin" id="paketsagt" role="status">Die KI bleibt damit viel näher am Stil. Ganz ohne Abweichung geht es nie, darum prüfe jedes Bild.</p></div>`+S.teile.map((t,i)=>`<div class="feld"><span class="lab">Abschnitt ${i+1}${t.titel?': '+esc(t.titel):''}${i&&!S.ohneUpdate?' (freiwillig)':''}</span>${t.bild?`<img src="${t.bild}" alt="Dein Bild zu Abschnitt ${i+1}" style="width:100%;border-radius:12px">`:''}<div class="zeile"><label class="kn"><input type="file" accept="image/*" data-bild="${i}" style="position:absolute;opacity:0;width:1px;min-height:1px;height:1px">${t.bild?'Anderes Bild wählen':'Bild wählen'}</label><button type="button" class="kn" data-prompt="${i}">Nur den Text kopieren</button></div>${t.bild&&roh[i]?`<div class="zeile">${feld(`teile.${i}.bx`,'Ausschnitt links oder rechts','',t.bx,{typ:'range'})}${feld(`teile.${i}.by`,'Ausschnitt oben oder unten','',t.by,{typ:'range'})}</div>`:''}</div>`).join('')+
+ '',
 ()=>kopf('Übersetzen','Die App spricht elf Sprachen. Du kannst das auch später machen, bis dahin steht dort Deutsch.')+
  `<ol class="schritte"><li><button type="button" class="kn go" id="uebkop">Auftrag für die KI kopieren</button></li><li>Füge ihn bei Claude, Gemini oder ChatGPT ein.</li><li><div class="feld"><label for="uebein">Füge hier die ganze Antwort ein</label><textarea id="uebein" rows="6" placeholder="=== text-en.txt ==="></textarea></div><button type="button" class="kn" id="uebnehm" style="margin-top:8px">Übernehmen</button><p class="hin" id="uebsagt" role="status"></p></li></ol><div class="wahl">${Object.entries(SPRACHEN).map(([k,v])=>`<span class="kn" style="cursor:default">${v} ${S.ueb[k]?(passt(S.ueb[k])?'⚠ veraltet':'✓'):'–'}</span>`).join('')}</div>`+(Object.keys(S.ueb).length?'<div><button type="button" class="kn" id="uebweg">Übersetzungen verwerfen</button></div>':''),
 ()=>{const A=S.teile.flatMap((t,i)=>sprechen(i).map(a=>({...a,i}))),n=A.reduce((n,a)=>n+a.teile.reduce((n,x)=>n+x.t.length+(x.ton?x.ton.length+3:0),0),0)
@@ -356,10 +406,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   neu(){if(!confirm('Alles löschen und neu anfangen?'))return;S=leer();schritt=teil=0;geschafft=false;for(const k in roh)delete roh[k];merken();zeichnen(true)},
   uebkop(){kopieren(auftragUeb(),b)},uebnehm(){const m=uebernehmen($('#uebein').value);merken();zeichnen();$('#uebsagt').textContent=m},uebweg(){S.ueb={};merken();zeichnen()},
   hoeralle(){hoeren(S.teile.flatMap((t,i)=>sprechen(i)))},stopp:still,
-  laden(){const a=document.createElement('a');a.href=URL.createObjectURL(zip(dateien(),ordner()));a.download=ordner()+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)},
+  laden(){speichern(zip(dateien(),ordner()),ordner()+'.zip')},
+  async bildpaket(){b.disabled=true;$('#paketsagt').textContent='Ich packe …';const{o,fehlt}=await bildPaket();if(fehlt){$('#paketsagt').textContent='Die Vorbilder ließen sich nicht laden. Prüfe das Internet und versuche es noch einmal. Ohne sie weicht die KI zu leicht ab.';b.disabled=false;return}speichern(zip(o,'bild-paket-'+ordner()),'bild-paket-'+ordner()+'.zip');$('#paketsagt').textContent='Fertig. Entpacke es und fang mit LIES-MICH.txt an.';b.disabled=false},
   wechselkn(){document.body.classList.toggle('vor');wechselText();scrollTo(0,0)}}[b.id]?.())})
 function wechselText(){$('#wechselkn').textContent=document.body.classList.contains('vor')?'Zurück zum Schreiben':'Vorschau ansehen'}
-window.STORYMAKER={dateien,ordner,zip,pruefen,sprechen,uebernehmen,text}
+window.STORYMAKER={bildPaket,dateien,ordner,zip,pruefen,sprechen,uebernehmen,text}
 zeichnen()
 </script>
 </body>
