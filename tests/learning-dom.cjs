@@ -2612,9 +2612,9 @@ async function checkPlaySelection(w){
  q('#spback').click()
  assert.ok(sel()&&!run('ckOn()'))
  assert.equal(q('#scur .spInvitation'),null)
- assert.equal(q('#spside .tdCard').dataset.td,'resume','Laufende Partie steht vorn bei den Bots');assert.ok(q('#scur [data-sp=next]')&&!q('#scur [data-sp=setup]'))
- assert.match(q('#spside [data-td=resume] .tdtx').textContent,/^LotteDu bist am Zug$/,'Zwei Zeilen: Gegner und wer dran ist');assert.match(run("spBots().find(x=>x.id==='resume').r"),/Du bist am Zug · 3\. Zug/)
- assert.match(run("spBots().find(x=>x.id==='resume').r"),/9:42 verbleibend/)
+ assert.equal(q('#spside .tdCard').dataset.td,'resume','Laufende Partie steht ganz oben unter „Offene Partien“');assert.ok(q('#scur [data-sp=next]')&&!q('#scur [data-sp=setup]'))
+ assert.match(q('#spside [data-td=resume] .tdtx').textContent,/^LotteDu bist am Zug$/,'Zwei Zeilen: Gegner und wer dran ist');assert.match(run("spOpen().find(x=>x.id==='resume').r"),/Du bist am Zug · 3\. Zug/)
+ assert.match(run("spOpen().find(x=>x.id==='resume').r"),/9:42 verbleibend/)
  // Einrichtung ansehen, Gegner, Farbe und Zeit ändern und abbrechen: Stand bleibt
  q('#spside [data-td=more],#scur [data-sp=setup]').click()
  assert.ok(!hidden('#spsetup')&&hidden('#scur')&&!hidden('#spsetx'))
