@@ -590,7 +590,7 @@ Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemein
 ## 3. Grundwerte und Sprache
 
 - Gold (`--action` mit `--action-ink`) kennzeichnet die sichtbare Hauptaktion einer Gruppe. Braun im hellen und der warme Akzent im dunklen Schema (`--acc`) kennzeichnen Auswahl, Fokus, Symbole und Kurven. Nebenabenteuer und gleichwertige Alternativen bleiben neutral.
-- `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
+- `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Die Liste nennt feste Schriften vor `system-ui`: Unter Linux wäre das oft eine sehr breite Schrift, mit der Kacheltitel drei Zeilen bräuchten. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
 
 Die gemeinsame Quelle ist der Abschnitt „Designsystem“ in [trainer.html](../src/trainer.html). Der Build übernimmt die Grundwerte auch für die Turnierseite.
 
