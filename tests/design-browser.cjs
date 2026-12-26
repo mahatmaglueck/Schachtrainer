@@ -387,7 +387,9 @@ async function capture(browser,width,height,theme){
     }
     const gold=probeToken('backgroundColor','var(--action)')
     const ink=probeToken('color','var(--action-ink)')
-    for(const action of document.querySelectorAll('#tdgo,.trStart .btn.pri,#scur .btn.pri,#pvacc .btn.pri')){
+    // „Heute“ kommt ohne Knöpfe aus (Entscheidung vom 26.12.2026)
+    if([...document.querySelectorAll('#today .tdHome .btn')].some(visible))problems.push('Knopf auf „Heute“')
+    for(const action of document.querySelectorAll('.trStart .btn.pri,#scur .btn.pri,#pvacc .btn.pri')){
      if(visible(action)&&(getComputedStyle(action).backgroundColor!==gold||getComputedStyle(action).color!==ink))problems.push('Falsche Aktionsfarbe '+action.outerHTML.slice(0,65))
     }
     for(const title of document.querySelectorAll('#tvDevTitle,.trHead h2,.sphead h2,#pview h2')){
