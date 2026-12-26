@@ -1585,7 +1585,7 @@ piece.fading {
 .tdhero .tddate{margin:0;font-size:var(--fs-xs);letter-spacing:.09em;text-transform:uppercase;color:var(--art-amber70bb);font-weight:var(--fw-b)}
 .tdhero .tdhi{font-family:var(--font-story);font-size:clamp(var(--fs-2xl),3.8vw,calc(1.5 * var(--fs-3xl)));font-weight:var(--fw-r);margin:var(--sp-1) 0 0;overflow-wrap:anywhere}
 .tdhero em{color:var(--art-amber70bb)}
-.tdStreak{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);background:var(--art-grey12a205);color:inherit;font:inherit;font-size:var(--fs-s);font-weight:var(--fw-b);cursor:pointer}
+.tdStreak .tdKurz{display:none}.tdStreak{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);background:var(--art-grey12a205);color:inherit;font:inherit;font-size:var(--fs-s);font-weight:var(--fw-b);cursor:pointer}
 .tdStreakBox{background:var(--card);border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4)}.tdStreakBox[hidden]{display:none}
 .tdStreakBox dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 var(--sp-5)}
 .tdStreakBox dl div{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}.tdStreakBox dt{display:flex;align-items:center;gap:var(--sp-2)}.tdStreakBox dt,.tdStreakBox p{color:var(--mute)}.tdStreakBox dd{margin:0;font-weight:var(--fw-b);text-align:right}.tdStreakBox p{margin:var(--sp-2) 0 0;font-size:var(--fs-s)}.tdStreakBox .ic{width:1.1em;height:1.1em;vertical-align:-.15em}
@@ -1627,9 +1627,10 @@ piece.fading {
  .tdZoomIn{grid-template-columns:minmax(0,1fr)}.tdZoomIn>.tdArt{max-width:380px}.tdZoomIn>.tdPic,.tdZoomIn>.tdSign{aspect-ratio:3/2;max-width:none}
 }
 @media(max-width:630px){
- #today .tdhero{flex-wrap:wrap;gap:var(--sp-2);min-height:0;padding:calc(var(--sp-1) * 11) var(--sp-4) var(--sp-1)}
- .tdhero .tdhead{flex:1 0 100%}
- .tdStreak{margin-left:calc(-1 * var(--sp-3))}
+ /* Flache Begrüßung: Darunter soll möglichst viel vom Feed zu sehen sein. */
+ #today .tdhero{align-items:center;gap:var(--sp-2);min-height:0;padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4)}
+ .tdhero .tdhead{flex:1}.tdhero .tddate{letter-spacing:.04em}.tdhero .tdhi{font-size:var(--fs-xl);line-height:1.2;margin:0}
+ .tdStreak{padding:0 var(--sp-2)}.tdStreak .tdLang{display:none}.tdStreak .tdKurz{display:inline}
  #today{gap:var(--sp-4)}
  .tdcolumns{gap:var(--sp-3)}.tdGroupH{min-height:36px}.tdGroup h3{font-size:var(--fs-l)}
  .tdShelf{gap:var(--sp-2)}.tdShelf>li{flex-basis:132px}.tdShelf>.tdNow{flex-basis:100%;padding:var(--sp-3)}
@@ -1641,6 +1642,17 @@ piece.fading {
 .tdRow .tdco{flex:1;min-width:0}.tdRow .tdOver{display:none}.tdRow :is(.tdPic,.tdSign,.tdBild,.tdBig):not(.tdav){aspect-ratio:4/3}.tdRow a.tdCard{text-decoration:none}.tdHome .tdRow+.tdRow{margin-top:var(--sp-2)}
 .tdWho{display:block;color:var(--acc);font-size:var(--fs-s);font-weight:var(--fw-m);overflow-wrap:anywhere}.tdIcon{display:grid;place-items:center;background:var(--surf2);color:var(--acc)}.tdIcon .ic{width:52%;height:52%}
 #today .tdMore{flex:0 0 44px;align-self:stretch;min-height:44px;margin-right:calc(-1 * var(--sp-2));padding:0;border:0;border-radius:var(--r-m);background:none;color:var(--acc);display:grid;place-items:center;cursor:pointer}.tdMore .ic{width:22px;height:22px;transition:transform var(--dur) var(--ease)}#today .tdMore[aria-expanded="true"] .ic{transform:rotate(90deg)}
+/* Feed am Handy: dieselbe Karte und dieselbe kleine Kachel, nur mit wenig Abstand. Geschlossen sieht man von der Kachel
+   nur den Rand. Beim Öffnen wächst die Zeile, und die ganze Kachel ist da. */
+.tdFeed{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}#today .tdFeed .tdRow{padding-block:calc(var(--sp-1) * .5)}
+.tdFeed .tdRow:not(.auf)>li:not(.tdNow){contain:size}
+#today .tdFeed .tdNow{padding:var(--sp-2) var(--sp-3)}.tdFeed .tdNow .tdco{gap:var(--sp-3);align-items:center}.tdFeed .tdNow .tdav{flex:0 0 40px;height:40px}
+/* Alle Karten gleich hoch und gleich gebaut: wer und wann, Titel, ein Satz. Jede Zeile hat ihren festen Platz, Langes wird gekürzt. */
+.tdFeed .tdNow .tdsay{display:grid;grid-template:calc(var(--fs-xs) * 1.4) calc(var(--fs-m) * 1.3) calc(var(--fs-s) * 1.4)/minmax(0,1fr) auto;column-gap:var(--sp-2)}.tdFeed .tdTitle{display:contents}
+.tdFeed .tdNow :is(.tdWho,#tdcoachname){grid-area:1/1;margin:0;min-height:0;font-size:var(--fs-xs);line-height:1.4}.tdFeed .tdNow .tdmin{grid-area:1/2;font-size:var(--fs-xs);line-height:1.4;color:var(--mute);white-space:nowrap}.tdFeed .tdNow .tdFertig{grid-area:1/2;justify-self:end;color:var(--ok)}.tdFertig .ic{width:16px;height:16px}.tdFeed .tdFertig+.tdmin{margin-right:var(--sp-5)}
+.tdFeed .tdNow h4{grid-area:2/1/auto/span 2;font-size:var(--fs-m);line-height:1.3}.tdFeed .tdNow .tdsay p{grid-area:3/1/auto/span 2;margin:0;line-height:1.4}.tdFeed .tdNow :is(.tdWho,#tdcoachname span,h4,.tdsay p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Auch die kleinen Kacheln sind alle gleich groß. Ein ganzes Brett steht mittig, damit alle acht Reihen zu sehen sind. */
+.tdFeed .tdRow.auf>li:not(.tdNow){height:184px}#today .tdFeed .tdRow .tdArt{aspect-ratio:auto;height:108px}.tdFeed .tdArt>.mb{width:108px;height:108px;margin:auto}.tdFeed .tdCard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* Rechner: Bild mit Überschrift, die Befehle stehen offen daneben. Die Überschriften der Gruppen wandern ins Bild. */
 @media(min-width:851px){
  #today .tdHome{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);align-items:stretch}.tdHome>div:not(:empty),#today .tdHome .tdGroup{display:contents}
@@ -30411,11 +30423,6 @@ function tdRender() {
     open = tasks.filter(t => !t.done),
     first = open[0],
     all = tasks.length && !open.length;
-  const focus = tdFocusInfo(first);
-  const say = all
-    ? stT(TD_DONE[co.id] || TD_DONE.gustav)
-    : [tdWelcome(co.id, weak, first), focus.text].filter(Boolean).join(' ');
-  const mins = tdMinsLeft(open);
   let date = '';
   try {
     date = new Date().toLocaleDateString(LANG == 'zh' ? 'zh-CN' : LANG, {
@@ -30439,33 +30446,23 @@ function tdRender() {
   el.innerHTML = `
 <section class="tdhero" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
- ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
+ ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-label="${esc(chip)}" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span class="tdLang">${esc(chip)}</span><span class="tdKurz" aria-hidden="true">${esc(streak ? String(streak) : Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
-<div class="tdcolumns tdHome"><div id="tdNew"></div>
-${tdTrainHTML(tasks, first, { av, mins, say: first ? focus.text || tdWelcome(co.id, weak, first) : say })}
+${
+  tdHandy()
+    ? `<h3 class="vh">${esc(T('tab.today'))}</h3><div class="tdFeed" id="tdFeed"></div>`
+    : `<div class="tdcolumns tdHome"><div id="tdNew"></div>
+${tdTrainHTML(tdTrain(tasks, first))}
 <div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div>
-</div>
+</div>`
+}
 <article id="tdZoom" aria-labelledby="tdZoomH" hidden></article>
 `;
-  stgApply();
+  TDL.gezeigt = first?.id;
   tdStreakBind();
   tdListPaint();
-  $('tdcoachname').onclick = openCoaches;
-  $('tdgo').onclick = () => {
-    const task = tdPlan().tasks.find(t => !t.done);
-    if (!task) {
-      goTab('train');
-      return el.querySelector('.trHead h2').focus({ preventScroll: true });
-    }
-    if (task.id !== first?.id) return tdRender();
-    tdRun(() => trainingLaunch(task));
-  };
-  if ($('tdOther'))
-    $('tdOther').onclick = () => {
-      goTab('spielen');
-      spSetup(null);
-    };
+  stgApply();
 }
 async function tdOpen() {
   const el = $('today');
@@ -30504,10 +30501,10 @@ async function tdOpen() {
 /* ================= Heute: alles, was heute möglich ist =================
    Dein Training · Wartet auf dich · Nur für kurze Zeit · Deine Reise. Leere Gruppen entfallen.
    Jede Meldung ist gleich gebaut (tdRow, Wunsch von René vom 26.12.2026). Am Handy: eine Karte in voller Breite, der Pfeil
-   am rechten Rand oder Wischen holt die kleine Kachel, und die startet. Am Rechner: ein Bild, daneben stehen die Befehle offen.
+   am rechten Rand oder Wischen holt die kleine Kachel, und die startet. Dort ist „Heute“ ein Feed mit dem Neuesten oben (tdFeedPaint). Am Rechner: ein Bild, daneben stehen die Befehle offen.
    Gibt es mehr zu lesen, öffnet die Kachel eine ganze Seite (#tdZoom). Das ist eine Seite mit Rückweg, kein Fenster.
    Hierher gehören Tagesrätsel, Wochenziel, Tagesziel und Rätsel von Freunden. */
-const TDL = { open: null, run: false, task: null, items: new Map(), acts: new Map(), y: 0, html: '' };
+const TDL = { open: null, run: false, task: null, items: new Map(), acts: new Map(), y: 0, html: '', gezeigt: null };
 // Aus „Heute“ gestartet: Der Rückweg am Brett führt wieder hierher (trainingBar).
 function tdRun(go) {
   TDL.run = true;
@@ -30589,15 +30586,62 @@ function tdAct(key, c) {
   return `<li class="tdFix">${c.href ? `<a ${at} href="${esc(c.href)}" target="_top">${inner}</a>` : `<button type="button" ${at}>${inner}</button>`}</li>`;
 }
 /* x: id, who (Gesicht) oder ic, line (wer spricht, lineHTML für einen Knopf), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
-function tdRowHTML(x, over) {
-  const face = x.av
+const tdFace = x =>
+  x.av
     ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
     : HJ_PORT.includes(x.who)
       ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}')" aria-hidden="true"></span>`
       : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
-  return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${face}
- <div class="tdsay">${x.lineHTML || (x.line ? `<span class="tdWho">${esc(x.line)}</span>` : '')}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${x.r ? `<span class="tdmin">${esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
- <button type="button" class="tdMore" aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}">${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}</ul>`;
+function tdRowHTML(x, over) {
+  return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${tdFace(x)}
+ <div class="tdsay">${x.lineHTML || (x.line ? `<span class="tdWho">${esc(x.line)}</span>` : '')}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${over ? '' : x.done ? `<span class="tdmin tdFertig">${icon('check')}</span>` : x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || x.done || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
+ <button type="button" class="tdMore" aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}">${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}${(x.mehr || []).map(tdCard).join('')}</ul>`;
+}
+/* ---------- Feed am Handy (Wunsch von René, 26.12.2026): dieselben Karten wie bisher, nur enger, das Neueste oben ---------- */
+/* rang 1: gerade passiert, neueste zuerst (at) · 2: heute dran · 3: hat Zeit · 4: erledigt. Innerhalb von 2 bis 4 gilt die Reihenfolge der Liste. */
+const tdRang = x => (x.done ? 4 : x.rang || 2);
+function tdAgo(ts) {
+  const min = Math.max(1, Math.round((Date.now() - ts) / 6e4)),
+    tage = Math.round((new Date().setHours(12, 0, 0, 0) - new Date(ts).setHours(12, 0, 0, 0)) / 864e5);
+  try {
+    const f = new Intl.RelativeTimeFormat(LANG || 'de', { numeric: 'auto', style: 'short' });
+    if (min < 60) return f.format(-min, 'minute');
+    if (tage < 1) return f.format(-Math.round(min / 60), 'hour');
+    if (tage < 7) return f.format(-tage, 'day');
+    return new Date(ts).toLocaleDateString(LANG || 'de', { day: 'numeric', month: 'short' });
+  } catch (e) {
+    return '';
+  }
+}
+/* Nur was sich geändert hat, wird neu gezeichnet. Alles andere bleibt samt Wischstand und Fokus stehen, auch wenn oben etwas dazukommt. */
+function tdFeedPaint(list) {
+  const box = $('tdFeed'),
+    alt = new Map([...box.children].map(n => [n.dataset.id, n])),
+    neu = [];
+  let vor = null;
+  for (const x of list
+    .slice()
+    .sort((a, b) => tdRang(a) - tdRang(b) || (tdRang(a) === 1 ? (b.at || 0) - (a.at || 0) : 0))) {
+    const html = tdRowHTML(x.at ? { ...x, p: x.p || x.r } : x, '');
+    let n = alt.get(x.id);
+    if (n?.__html !== html) {
+      const m = document.createElement('div');
+      m.dataset.id = x.id;
+      m.innerHTML = m.__html = html;
+      n?.replaceWith(m);
+      n = m;
+      neu.push(m);
+    }
+    alt.delete(x.id);
+    const zeit = n.querySelector('time'),
+      sagt = zeit && tdAgo(x.at);
+    if (zeit && zeit.textContent !== sagt) zeit.textContent = sagt;
+    const platz = vor ? vor.nextSibling : box.firstChild;
+    if (platz !== n) box.insertBefore(n, platz);
+    vor = n;
+  }
+  alt.forEach(n => n.remove());
+  return neu;
 }
 function tdHome(id, title, items, note, noteHTML) {
   return items.length
@@ -30619,7 +30663,11 @@ function tdActs(x) {
   if (x.also) acts.push(x.also);
   return { ...x, acts };
 }
-const tdHandy = () => matchMedia('(max-width:850px)').matches;
+const tdSchmal = matchMedia('(max-width:850px)'),
+  tdHandy = () => tdSchmal.matches;
+tdSchmal.addEventListener?.('change', () => {
+  if (view === 'heute' && $('today')?.childElementCount) tdRender();
+});
 /* Wohin der Fokus geht, wenn „Heute“ aufgeht: am Handy auf den Pfeil, denn die Startkachel liegt noch dahinter. */
 function tdStart() {
   const go = $('tdgo'),
@@ -30630,7 +30678,11 @@ function tdRowBind(ul) {
   const more = ul.querySelector('.tdMore'),
     card = ul.querySelector('.tdNow'),
     open = () => ul.scrollLeft > 20,
-    sync = () => more.setAttribute('aria-expanded', String(open()));
+    sync = () => {
+      more.setAttribute('aria-expanded', String(open()));
+      // Erst beim Öffnen wächst die Zeile auf die Höhe der Kachel (reise.css). So bleibt sie geschlossen schmal.
+      ul.classList.toggle('auf', open());
+    };
   more.onclick = () => {
     const a = card.getBoundingClientRect(),
       b = ul.children[1].getBoundingClientRect();
@@ -30645,45 +30697,72 @@ function tdRowBind(ul) {
     else ul.querySelector('.tdFix>.tdCard').click();
   };
   ul.querySelectorAll('[data-act]').forEach(b => {
-    if (!b.id || !b.onclick) b.onclick = () => TDL.acts.get(b.dataset.act)?.();
+    b.onclick = () => TDL.acts.get(b.dataset.act)?.();
   });
+  const wahl = ul.querySelector('#tdcoachname');
+  if (wahl) wahl.onclick = openCoaches;
 }
 
 /* ---------- Dein Training: die nächste Aufgabe, dahinter die übrigen ---------- */
-function tdTrainHTML(tasks, first, { av, mins, say }) {
-  const n = tasks.filter(t => t.done).length,
+function tdTrain(tasks, first) {
+  const co = tdMethod(),
+    weak = tdWeak(),
+    bild = 'p-' + co.id,
+    mins = tdMinsLeft(tasks.filter(t => !t.done)),
+    n = tasks.filter(t => t.done).length,
     of = tasks.length ? T('today.of', { n, m: tasks.length }) : '',
     dur = mins ? T('today.duration', { m: mins }) : '',
     acts = [
       {
         id: 'tdgo',
         by: 'tdnext',
-        t: first ? tdGoText(first, first.solved || tasks.some(t => t.done)) : T('tab.train'),
+        t: first ? tdGoText(first, first.solved || n) : T('tab.train'),
         r: tdTaskMin(first),
         art: first ? tdTaskArt(first) : { ic: 'book' },
+        go: () => {
+          const task = tdPlan().tasks.find(t => !t.done);
+          if (!task) {
+            goTab('train');
+            return $('today').querySelector('.trHead h2').focus({ preventScroll: true });
+          }
+          // Am Rechner bleibt die Karte beim Nachladen stehen. Ist inzwischen etwas anderes dran, zeigt sie das erst.
+          if (!$('tdFeed') && task.id !== TDL.gezeigt) return tdRender();
+          tdRun(() => trainingLaunch(task));
+        },
       },
     ];
-  if (first?.action === 'game' && !spRaw()) acts.push({ id: 'tdOther', t: T('sp.other'), art: { ic: 'swords' } });
-  return tdHome(
-    'tdTrain',
-    T('today.training'),
-    [
-      {
-        id: 'train',
-        av,
-        lineHTML: `<button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button>`,
-        tid: 'tdnext',
-        t: first ? first.t : T('today.alldone'),
-        r: tdTaskMin(first),
-        p: say,
-        pic: 'dorf1',
-        acts,
+  if (first?.action === 'game' && !spRaw())
+    acts.push({
+      id: 'tdOther',
+      t: T('sp.other'),
+      art: { ic: 'swords' },
+      go: () => {
+        goTab('spielen');
+        spSetup(null);
       },
-    ],
-    [of, dur].filter(Boolean).join(' · '),
-    of ? `<span id="tdcount">${esc(of)}</span>${dur ? ` · <span id="tddur">${esc(dur)}</span>` : ''}` : '',
-  );
+    });
+  return {
+    id: 'train',
+    done: !!tasks.length && !first,
+    av: `data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${bild}-${tdMood(tasks, weak)}.jpg),url(${HJ_IMG}${bild}.jpg)"`,
+    lineHTML: `<button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button>`,
+    tid: 'tdnext',
+    t: first ? first.t : T('today.alldone'),
+    r: tdTaskMin(first),
+    p: first
+      ? tdFocusInfo(first).text || tdWelcome(co.id, weak, first)
+      : tasks.length
+        ? stT(TD_DONE[co.id] || TD_DONE.gustav)
+        : tdWelcome(co.id, weak, first),
+    pic: 'dorf1',
+    titel: T('today.training'),
+    note: [of, dur].filter(Boolean).join(' · '),
+    noteHTML: of ? `<span id="tdcount">${esc(of)}</span>${dur ? ` · <span id="tddur">${esc(dur)}</span>` : ''}` : '',
+    acts,
+    dur,
+  };
 }
+const tdTrainHTML = x => tdHome('tdTrain', x.titel, [x], x.note, x.noteHTML);
 /* Deine Reise: weiterlesen oder zur Karte */
 function tdTrip() {
   const a = hjActive(),
@@ -30701,6 +30780,7 @@ function tdTrip() {
   };
   return {
     id: 'trip',
+    rang: 3,
     who: a ? m.id : 'gustav',
     line: a ? HJT('chapter') + ' ' + (i + 1) + ' · ' + HL(HCH[i], 't') : '',
     t: a ? HL(a, 't') : HJT('fin'),
@@ -30773,6 +30853,8 @@ function tdWaiting(tasks) {
       art: { fen: tdFen('', R.m), flip: R.side === 'b', last: R.m.at(-1) },
       who: c.id,
       line: c.n,
+      rang: 3,
+      at: R.ts,
       pic: HJ_GATE[c.id],
       t: T('today.game', { n: c.n }),
       r: T('mt.card.move', { n: Math.floor(R.m.length / 2) + 1 }),
@@ -30797,6 +30879,8 @@ function tdWaiting(tasks) {
       out.push({
         id: 'match-' + d.id,
         art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
+        rang: 1,
+        at: (d.updated || 0) * 1000,
         line: open ? T('today.new') : T('mt.yourturn'),
         t: T(open ? 'today.invite' : 'today.moved', { n: d.oppName || T('mt.open.short') }),
         r: open ? '' : T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }),
@@ -30813,6 +30897,7 @@ function tdWaiting(tasks) {
         id: 'matches',
         art: { ic: 'swords' },
         ic: 'swords',
+        rang: 1,
         t: T('today.games', { n: all.length - 6 }),
         main: T('today.togame'),
         go: () => {
@@ -30830,6 +30915,8 @@ function tdWaiting(tasks) {
         id: 'inbox',
         art: p ? { bild: 'puzzle', ic: 'mail' } : { ic: 'mail' },
         ic: 'mail',
+        rang: p ? 1 : 3,
+        at: p ? p.ts * 1000 : 0,
         pic: 'prolog',
         line: p?.fromName || '',
         t: T('today.puzzles'),
@@ -30847,6 +30934,7 @@ function tdWaiting(tasks) {
       id: 'rival',
       art: { face: id },
       who: id,
+      rang: 1,
       line: T('rv.tag'),
       pic: HJ_GATE[id],
       t: T('rv.back', { n: spOpp(id).n }),
@@ -30937,6 +31025,7 @@ function tdBrief(tasks) {
       art: { ic: 'cal' },
       who: coach().id,
       line: coach().n,
+      rang: 3,
       p: wmL(M.type, 1).replace('{n}', M.target),
       pic: 'dorf3',
       done: M.done,
@@ -31040,49 +31129,55 @@ function tdFreshBind(x) {
       x.go.do();
     };
 }
-function tdNewsHTML() {
+function tdNews() {
   const i = HJ.s.stgQ?.[0],
     st = STG[i],
     x = !st && tdFresh();
-  if (!st && !x) return '';
+  if (!st && !x) return null;
   const art = { scene: st ? st.k : x.pic };
-  return tdHome('tdNews', stT(['Neu für dich', 'New for you']), [
-    st
-      ? {
-          id: 'news',
-          who: st.m,
-          line: tdWho(st.m),
-          t: st.f.map(f => stT(f.slice(1))).join(' · '),
-          p: stT(st.t),
-          pic: st.k,
-          acts: [
-            { id: 'stggo', t: stT(['Zeig’s mir', 'Show me']), art },
-            { id: 'stglater', t: stT(['Später', 'Later']), art: { ic: 'clock' } },
-            ...(i === 1
-              ? [
-                  {
-                    id: 'stgall',
-                    t: stT(['Ich kenne Schach schon – alles freischalten', 'I already know chess – unlock everything']),
-                    art: { ic: 'lock' },
-                  },
-                ]
-              : []),
-          ],
-        }
-      : {
-          id: 'news',
-          who: x.face,
-          line: tdWho(x.face),
-          t: x.t,
-          p: x.p,
-          pic: x.pic,
-          acts: [
-            { id: 'tdFreshGo', t: x.go.t, art, href: x.go.href },
-            { id: 'tdFreshOk', t: T('news.ok'), art: { ic: 'check' } },
-          ],
-        },
-  ]);
+  return st
+    ? {
+        id: 'news',
+        rang: 1,
+        kopf: stT(['Neu für dich', 'New for you']),
+        who: st.m,
+        line: tdWho(st.m),
+        t: st.f.map(f => stT(f.slice(1))).join(' · '),
+        p: stT(st.t),
+        pic: st.k,
+        acts: [
+          { id: 'stggo', t: stT(['Zeig’s mir', 'Show me']), art },
+          { id: 'stglater', t: stT(['Später', 'Later']), art: { ic: 'clock' } },
+          ...(i === 1
+            ? [
+                {
+                  id: 'stgall',
+                  t: stT(['Ich kenne Schach schon – alles freischalten', 'I already know chess – unlock everything']),
+                  art: { ic: 'lock' },
+                },
+              ]
+            : []),
+        ],
+      }
+    : {
+        id: 'news',
+        rang: 1,
+        kopf: stT(['Neu für dich', 'New for you']),
+        who: x.face,
+        line: tdWho(x.face),
+        t: x.t,
+        p: x.p,
+        pic: x.pic,
+        acts: [
+          { id: 'tdFreshGo', t: x.go.t, art, href: x.go.href },
+          { id: 'tdFreshOk', t: T('news.ok'), art: { ic: 'check' } },
+        ],
+      };
 }
+const tdNewsHTML = () => {
+  const x = tdNews();
+  return x ? tdHome('tdNews', x.kopf, [x]) : '';
+};
 function tdNewsBind() {
   const i = HJ.s.stgQ?.[0],
     st = STG[i];
@@ -31260,9 +31355,10 @@ document.addEventListener('click', e => {
 /* Nur die Karten neu zeichnen. Nächste Übung, Fokus und Scrollstand der Reihen bleiben. */
 function tdListPaint() {
   const el = $('today'),
+    feed = $('tdFeed'),
     wait = $('tdWait'),
     brief = $('tdShort');
-  if (view !== 'heute' || !wait || !brief) return;
+  if (view !== 'heute' || !(feed || wait)) return;
   const at = document.activeElement,
     a = at?.dataset?.td,
     act = at?.dataset?.act,
@@ -31272,9 +31368,10 @@ function tdListPaint() {
     K = tdTasks(tasks, first),
     W = tdWaiting(tasks).map(tdActs),
     B = tdBrief(tasks).map(tdActs),
-    J = [tdTrip()];
+    J = [tdTrip()],
+    H = tdTrain(tasks, first);
   TDL.items = new Map([...K, ...W, ...B].map(x => [x.id, x]));
-  TDL.acts = new Map([...W, ...B, ...J].flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])));
+  TDL.acts = new Map([H, ...W, ...B, ...J].flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])));
   // Unveränderte Meldungen bleiben stehen. Sonst ginge ein Tipp verloren, der gerade beim Nachladen kommt.
   const paint = (
     box,
@@ -31288,21 +31385,36 @@ function tdListPaint() {
     put(html);
     return true;
   };
-  const news = paint($('tdNew'), tdNewsHTML());
-  const plan = $('tdRow-train');
-  const fresh = [
-    news && $('tdNew'),
-    paint(plan, K.map(tdCard).join(''), h => {
-      plan.querySelectorAll('li:not(.tdNow,.tdFix)').forEach(x => x.remove());
-      plan.insertAdjacentHTML('beforeend', h);
-      plan.style.setProperty('--td-n', plan.children.length - 1);
-    }) && $('tdTrain'),
-    paint(wait, tdHome('tdWaiting', T('today.waiting'), W)) && wait,
-    paint(brief, tdHome('tdBrief', T('today.brief'), B)) && brief,
-    paint($('tdTripBox'), tdHome('tdTrip', stT(['Deine Reise', 'Your journey']), J)) && $('tdTripBox'),
-  ].filter(Boolean);
-  // Am Rechner stehen je zwei nebeneinander. Bleibt eine übrig, nimmt die Reise die ganze Breite.
-  $('tdRow-trip').classList.toggle('tdWide', (W.length + B.length) % 2 === 0);
+  let news, fresh;
+  if (feed) {
+    const N = tdNews();
+    fresh = tdFeedPaint(
+      [
+        N,
+        { ...H, ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}), mehr: K },
+        ...W,
+        ...B,
+        ...J,
+      ].filter(Boolean),
+    );
+    news = fresh.some(n => n.dataset.id === 'news');
+  } else {
+    news = paint($('tdNew'), tdNewsHTML());
+    const plan = $('tdRow-train');
+    fresh = [
+      news && $('tdNew'),
+      paint(plan, K.map(tdCard).join(''), h => {
+        plan.querySelectorAll('li:not(.tdNow,.tdFix)').forEach(x => x.remove());
+        plan.insertAdjacentHTML('beforeend', h);
+        plan.style.setProperty('--td-n', plan.children.length - 1);
+      }) && $('tdTrain'),
+      paint(wait, tdHome('tdWaiting', T('today.waiting'), W)) && wait,
+      paint(brief, tdHome('tdBrief', T('today.brief'), B)) && brief,
+      paint($('tdTripBox'), tdHome('tdTrip', stT(['Deine Reise', 'Your journey']), J)) && $('tdTripBox'),
+    ].filter(Boolean);
+    // Am Rechner stehen je zwei nebeneinander. Bleibt eine übrig, nimmt die Reise die ganze Breite.
+    $('tdRow-trip').classList.toggle('tdWide', (W.length + B.length) % 2 === 0);
+  }
   for (const g of fresh) {
     g.querySelectorAll('[data-td]').forEach(b => (b.onclick = () => tdOpenCard(b.dataset.td)));
     g.querySelectorAll('.tdRow').forEach(u => {
