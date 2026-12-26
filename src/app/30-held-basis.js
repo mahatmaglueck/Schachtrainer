@@ -781,7 +781,8 @@ function hjEnd() {
     hjToast(way ? T('way.open', { n: nm }) : draw ? HJT('drawm') : HJT('lost'), xp);
   }
 }
-function hjToast(t, b) {
+// nur: eine Meldung, die nichts mit der Reise zu tun hat, bietet sie auch nicht an.
+function hjToast(t, b, nur) {
   let el = $('hjtoast');
   if (!el) {
     el = document.createElement('div');
@@ -795,7 +796,7 @@ function hjToast(t, b) {
   }
   if (!el.classList.contains('on')) HJ.tq = [];
   HJ.tq = (HJ.tq || []).filter(x => x.t != t);
-  HJ.tq.push({ t, b });
+  HJ.tq.push({ t, b, nur });
   if (HJ.tq.length > 3) HJ.tq.shift();
   el.innerHTML = `<span>${HJ.tq
     .map(
@@ -807,7 +808,7 @@ function hjToast(t, b) {
     )
     .join(
       '<br>',
-    )}</span>${view != 'held' ? `<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>` : ''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">${icon('x')}</button>`;
+    )}</span>${view != 'held' && HJ.tq.some(x => !x.nur) ? `<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>` : ''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">${icon('x')}</button>`;
   const off = () => {
     el.classList.remove('on');
     HJ.tq = [];

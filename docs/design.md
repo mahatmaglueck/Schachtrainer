@@ -467,8 +467,9 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 
 - Die App spricht nur mit `BG` (`71-brettgeraet.js`). Was eine Marke besonders macht, steht in ihrem Treiber (`BG_TREIBER`): Namen, Merkmale, Startbefehle, `lesen` und `licht`. Eine neue Marke ist ein neuer Eintrag, sonst ändert sich nichts.
 - Eine Stellung ist immer eine Zeile aus 64 Zeichen, a8 bis h1. „?“ heißt besetzt, für Bretter, die nur Belegung melden.
-- Einstieg: Kachel „E-Brett“ (`brett`) in der Reihe Plattformen, vor der Pluskarte. Zurück führt zu „Spielen“, die Verbindung bleibt.
-- Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst erklärt die Seite, was zu tun ist.
+- Zwei Wege (Wunsch von René, 26.12.2026): **Bluetooth-Knopf** (`bgKnopf`) rechts neben „Spielen“, auf der Karte des Gegners und in der Einrichtung. Er verbindet sofort, man bleibt beim Gegner. Verbunden ist er grün und öffnet die Seite des Bretts.
+- **Kachel „E-Brett“** (`brett`) in der Reihe Plattformen, vor der Pluskarte: Brett auswählen, verbinden, dann geht es von selbst oben auf „Spielen“ weiter zur Gegnerwahl.
+- Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst fehlt der Knopf, und die Kachel erklärt, was zu tun ist.
 
 ### Profil und Entwicklung
 

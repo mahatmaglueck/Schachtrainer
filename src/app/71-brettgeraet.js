@@ -5,6 +5,7 @@
 
    Ein Treiber beschreibt nur Bytes und redet nie selbst mit Bluetooth:
      id, marke         Kennung und Name
+     modelle           was in der Auswahl darunter steht, falls die Marke nicht genügt
      weg               'ble' (Bluetooth). Kabel ('serial') kommt mit dem ersten Brett, das es braucht.
      namen, dienst     womit der Browser das Brett findet
      passt(name)       ist es dieses Modell? Der erste Treiber, der zustimmt, gewinnt.
@@ -55,6 +56,7 @@ const BG_TREIBER = [
   {
     ...CN,
     id: 'chessnut-move',
+    marke: 'Chessnut Move',
     passt: n => /chessnut\s*move/i.test(n),
     start: [
       [0x21, 1, 0],
@@ -70,6 +72,7 @@ const BG_TREIBER = [
     // Air, Air+, Go und Pro
     ...CN,
     id: 'chessnut',
+    modelle: 'Air, Air+, Go, Pro',
     passt: n => /chessnut|smart chess/i.test(n),
     start: [
       [0x21, 1, 0],
@@ -139,7 +142,6 @@ const bgKann = () => !!navigator.bluetooth?.requestDevice;
 // Muss direkt aus einem Tipp kommen, sonst zeigt der Browser keine Auswahl. Wirft mit e.bg = Textschlüssel.
 async function bgVerbinden() {
   if (BG.zustand === 'sucht') return;
-  if (!bgKann()) throw Object.assign(new Error('Kein Web Bluetooth'), { bg: 'bg.nobt' });
   BG.trennen();
   bgZustand('sucht');
   let d = null,
@@ -205,12 +207,48 @@ async function bgVerbinden() {
   }
 }
 
+/* ---------- Bluetooth-Knopf rechts neben „Spielen“ (Wunsch von René, 26.12.2026) ----------
+   Ohne Brett verbindet er sofort, mit Brett zeigt er dessen Seite. Kann der Browser kein Bluetooth, fehlt er. */
+const bgWort = () =>
+  BG.zustand === 'an' ? T('bg.ok', { n: BG.name }) : T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.on');
+const bgKnopf = () =>
+  bgKann()
+    ? `<button type="button" class="btn bgBtn${BG.zustand === 'an' ? ' on' : ''}" data-bgan aria-label="${esc(bgWort())}" title="${esc(bgWort())}">${icon('bluetooth')}</button>`
+    : '';
+BG.hoeren(art => {
+  if (art !== 'zustand') return;
+  document.querySelectorAll('[data-bgan]').forEach(b => {
+    b.classList.toggle('on', BG.zustand === 'an');
+    b.setAttribute('aria-busy', String(BG.zustand === 'sucht'));
+    b.ariaLabel = b.title = bgWort();
+  });
+  if ($('spside')) spSide();
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-bgan]')) return;
+  if (BG.zustand === 'an') return bgPage();
+  if (BG.zustand === 'sucht') return;
+  bgVerbinden()
+    .then(() => hjToast(T('bg.ok', { n: BG.name }), '', true))
+    .catch(x => {
+      if (x.bg === 'bg.fail') stErr(x);
+      // Wer die Auswahl selbst schließt, braucht keine Erklärung. Sonst hilft die Seite weiter.
+      if (x.bg !== 'bg.none') bgPage(T(x.bg));
+    });
+});
+
 /* ---------- Seite „Elektronisches Brett“ ---------- */
-function bgPage() {
-  const w = hjPage('bgw', esc(T('bg.t')), '<div id="bgBody"></div>', () => ab(), T('tab.play')),
+// Nach dem Verbinden über die Kachel: oben auf „Spielen“, wo die Gegner stehen
+function bgGegner() {
+  goTab('spielen');
+  window.scrollTo(0, 0);
+  hjToast(T('bg.choose', { n: BG.name }), '', true);
+}
+// danach: wohin es nach dem Verbinden geht. Ohne Angabe zurück zur Seite darunter, etwa zur Karte des Gegners.
+function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), '', true)) {
+  const w = hjPage('bgw', esc(T('bg.t')), '<div id="bgBody"></div>', () => ab()),
     el = w.querySelector('#bgBody');
-  let note = '',
-    letzte = [],
+  let letzte = [],
     leuchtet = 0;
   const lage = () => {
     const s = BG.stellung,
@@ -232,7 +270,19 @@ function bgPage() {
       an = BG.zustand === 'an';
     el.innerHTML = an
       ? `<p class="bgName"><b>${esc(T('bg.ok', { n: BG.name }))}</b><small id="bgAkku"></small></p><div id="bgBrett" aria-hidden="true"></div><p id="bgLage" role="status"></p><p class="hint" id="bgLetzte"></p><div class="bgBtns"><button type="button" class="btn pri" id="bgLicht">${esc(T('bg.leds'))}</button><button type="button" class="btn" id="bgAus">${esc(T('bg.off'))}</button></div>`
-      : `<p>${esc(T('bg.intro'))}</p>${bgKann() ? `<p class="hint">${esc(T('bg.how'))}</p><button type="button" class="btn pri" id="bgAn"${BG.zustand === 'sucht' ? ' disabled' : ''}>${esc(T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.on'))}</button>` : `<p>${esc(T('bg.nobt'))}</p>`}`;
+      : `<p>${esc(T('bg.intro'))}</p>${
+          bgKann()
+            ? `<h3 id="bgWahl">${esc(T('bg.pick'))}</h3><div class="tbox" role="group" aria-labelledby="bgWahl">${[
+                ...BG_TREIBER,
+              ]
+                .reverse()
+                .map(
+                  t =>
+                    `<button type="button" class="trow sprow" id="bg-${t.id}" data-bgt${BG.zustand === 'sucht' ? ' disabled' : ''}><span class="tgh"><b>${esc(t.marke)}</b>${t.modelle ? `<small>${esc(t.modelle)}</small>` : ''}</span>${icon('bluetooth')}</button>`,
+                )
+                .join('')}</div><p class="hint">${esc(T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.how'))}</p>`
+            : `<p>${esc(T('bg.nobt'))}</p>`
+        }`;
     el.insertAdjacentHTML(
       'beforeend',
       `<p id="bgNote" role="status">${esc(note)}</p>${BG.protokoll.length ? `<button type="button" class="btn" id="bgKopie">${esc(T('bg.copy'))}</button>` : ''}`,
@@ -258,18 +308,27 @@ function bgPage() {
       $('bgAus').onclick = () => {
         note = '';
         BG.trennen();
-        $('bgAn')?.focus({ preventScroll: true });
+        el.querySelector('[data-bgt]')?.focus({ preventScroll: true });
       };
-    } else if ($('bgAn'))
-      $('bgAn').onclick = () => {
-        note = '';
-        bgVerbinden().catch(e => {
-          if (e.bg === 'bg.fail') stErr(e);
-          note = T(e.bg);
-          if (el.isConnected) paint();
-          $('bgAn')?.focus({ preventScroll: true });
-        });
-      };
+    } else
+      el.querySelectorAll('[data-bgt]').forEach(
+        b =>
+          (b.onclick = () => {
+            note = '';
+            bgVerbinden()
+              .then(() => {
+                if (!w.isConnected || w.classList.contains('hide')) return;
+                w.__close();
+                danach();
+              })
+              .catch(e => {
+                if (e.bg === 'bg.fail') stErr(e);
+                note = T(e.bg);
+                if (el.isConnected) paint();
+                $(b.id)?.focus({ preventScroll: true });
+              });
+          }),
+      );
     if ($('bgKopie'))
       $('bgKopie').onclick = async () => {
         try {
@@ -280,7 +339,7 @@ function bgPage() {
           sag(T('bg.nocopy'));
         }
       };
-    if (f) ($(f) || $('bgLicht') || $('bgAn'))?.focus({ preventScroll: true });
+    if (f) ($(f) || $('bgLicht') || el.querySelector('[data-bgt]'))?.focus({ preventScroll: true });
   };
   const sag = t => {
     note = t;
