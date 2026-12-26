@@ -3,8 +3,43 @@
 const fs=require('node:fs'),path=require('node:path'),R=path.join(__dirname,'..'),ORT=path.join(R,'tools/baukasten'),ZIEL=path.join(R,'tools/baukasten.html')
 const plan=()=>JSON.parse(fs.readFileSync(path.join(ORT,'bausteine.json'),'utf8'))
 const SEITE={heute:'heute',trainieren:'train',spielen:'spielen',reise:'held',profil:'trainer'}
+// Formen, die erst nach einem Handgriff zu sehen sind: Kennung, was zu tun ist, wo sie steht. Jede wird in der App wirklich geöffnet.
+const kuerzen=(sel,n)=>p=>p.evaluate(([sel,n])=>[...document.querySelectorAll(sel)].slice(n).forEach(x=>x.remove()),[sel,n])
+const taktik=async p=>{await p.evaluate(()=>tvGo('tac'));await p.waitForFunction(()=>TC.state==='try')}
+const FORMEN=[
+ ['navigation',p=>p.evaluate(()=>goTab('heute')),'#sw'],
+ ['klapptafel',p=>p.locator('#tdStreak').click(),'#tdStreakBox'],
+ ['kalender',p=>p.locator('#classWeek').click(),'#classYear .ced-b'],
+ ['frage',p=>p.evaluate(()=>void askBox('Laufende Partie',{text:'Du spielst noch gegen Lotte.',yes:'Zur Partie',no:'Neue Partie'})),'#askw .ced'],
+ ['fenster',p=>p.evaluate(()=>void askBox('Partie löschen?',{text:'Sie lässt sich nicht wiederherstellen.',yes:'Löschen',danger:true})),'#askw .ced'],
+ ['nurhinweis',p=>p.evaluate(()=>void askBox('Noch nicht freigeschaltet',{text:'Theo zeigt dir das in Kapitel 3.',yes:false})),'#askw .ced'],
+ ['neuepartie',p=>p.evaluate(()=>ngOpen({})),'#ngw .ced'],
+ ['personwahl',async p=>{await p.evaluate(()=>openCoaches());await kuerzen('#colist .coc',2)(p)},'#personw .ced'],
+ ['willkommen',p=>p.evaluate(()=>welOpen('ask')),'#welw .ced'],
+ // Schließt sich „Willkommen“, beginnt der Vorspann
+ ['vorspann',p=>p.locator('#hjpro .hjpbody').waitFor(),'#hjpro > *'],
+ ['hinweis',async p=>{await p.locator('#hjpskip').click();await p.locator('#hjpro').waitFor({state:'detached'});await p.evaluate(()=>{goTab('heute');hjToast('Aufgabe geschafft','+12')})},'#hjtoast'],
+ ['ganzeseite',p=>p.evaluate(()=>void hjPage('bspW','Bauernstrukturen','<p>Ein Bauer kommt nie zurück. Schau dir an, welche Felder er zurücklässt.</p>',null,'Trainieren')),'#bspW'],
+ ['listenkarte',async p=>{await p.evaluate(()=>lwPage());await kuerzen('#lwW .miList>li',2)(p)},'#lwW .miList'],
+ ['rangliste',p=>p.evaluate(()=>{const d=document.createElement('div');d.id='bspR';d.innerHTML=soBoardHTML([{name:'Mira',ok:true,ms:45000,streak:3},{name:'Alex',ok:true,ms:52000},{name:'Jonas',ok:true,ms:71000,help:true}]);document.querySelector('#today').append(d)}),'#bspR'],
+ ['fehler',p=>p.evaluate(()=>{const b=document.querySelector('#so-friends'),l=MT.list,e=MT.err;MT.list=[];MT.err=true;mtRender();MT.list=l;MT.err=e;const d=document.createElement('div');d.id='bspF';d.append(b.querySelector('.mterr').cloneNode(true));document.querySelector('main').append(d)}),'#bspF'],
+ ['klappe',p=>p.evaluate(()=>{const d=document.createElement('div');d.id='bspK';d.innerHTML='<details class="openingMore" open><summary>Hintergrund</summary>Weiß achtet auf das Zentrum.</details>';document.querySelector('main').append(d)}),'#bspK'],
+ ['schalter',p=>p.evaluate(()=>{const d=document.createElement('div');d.id='bspS';d.innerHTML='<label class="mtCheck"><input type="checkbox" checked>Erst nach der Partie zeigen</label>';document.querySelector('main').append(d)}),'#bspS'],
+ ['filter',p=>p.evaluate(()=>{const d=document.createElement('div');d.id='bspC';d.innerHTML='<div class="chips pchips"><button class="chip pch on">Alle</button><button class="chip pch">Gabel</button><button class="chip pch">Fesselung</button><button class="chip pch">Spieß</button></div>';document.querySelector('main').append(d)}),'#bspC'],
+ ['felder',async p=>{await p.evaluate(()=>openEditor('lotte'));await p.evaluate(()=>{const d=document.createElement('div');d.className='ced-b';d.id='bspE';const c=document.querySelector('#ced .ced-b');d.append(c.children[0].cloneNode(true),c.children[1].cloneNode(true));c.append(d);d.querySelectorAll('input,textarea').forEach(x=>x.localName==='input'?x.setAttribute('value',x.value):x.textContent='Das schnellste Mädchen im Dorf.')})},'#bspE'],
+ ['umschalter',p=>p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spSetup('lotte')}),'#spsetup .ngseg'],
+ ['gegnerliste',kuerzen('#spsetup .sprow',3),'#spsetup .sprow',1],
+ ['leer',p=>p.evaluate(()=>{const b=SP.bots,e=SPV.eng;SP.bots=[];SPV.eng='off';spRender();document.querySelector('[data-spg=spezial]').click();SP.bots=b;SPV.eng=e}),'#spsetup .spcfg'],
+ ['brettkopf',taktik,'#trainingBar'],['schachbrett',taktik,'#board'],['trainer',taktik,'#ocard'],['werkzeuge',taktik,'#preprow'],
+ ['tafel',async p=>{await taktik(p);await p.evaluate(()=>tacticDialog())},'#bdTool'],
+ ['gegner',async p=>{await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';game.load_pgn('1. e4 e5 2. Nf3 Nc6');SP.say='Ha! Den Springer hab ich schon lange gesehen!';draw()});await p.waitForTimeout(200)},'#ocard'],
+ ['partieende',async p=>{await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';game.load_pgn('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6');draw();CO.stats={acc:[],praise:0,inacc:0};PG.over={res:'1-0',why:'resign'};finishTrainerGame()});await p.locator('.geCard').waitFor()},'.geCard'],
+ ['zugleiste',p=>p.evaluate(require('./review-fixture.cjs')),'#znav'],
+ ['auswertung',async()=>{},'#zen .zcard'],
+ ['teilen',p=>p.locator('#zshare').click(),'#sow .ced']
+]
 async function sammeln(browser,port){
- const P=plan(),p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE',colorScheme:'light'});try{
+ const P=plan(),p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE',colorScheme:'light'});p.setDefaultTimeout(6000);try{
   // Fester Tag, damit Datum und Tagesplan immer gleich sind
   await p.clock.setFixedTime(new Date('2027-03-08T10:00:00'));await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
   await p.goto('http://127.0.0.1:'+port+'/frame');await p.waitForFunction(()=>HJ.synced);await p.locator('#tdgo').waitFor();await p.evaluate(()=>{HJ.me={...HJ.me,name:'Alex'};window.BK={teile:{},css:new Map}})
@@ -17,19 +52,23 @@ async function sammeln(browser,port){
    const lauf=(L,E,vor='',nach='')=>{for(const r of L){if(r.type===1){const s=passt(r.selectorText,E);if(s.length){const v=BK.css.get(r);BK.css.set(r,{vor,nach,stil:r.style.cssText,sel:new Set([...(v?.sel||[]),...s])})}}else if(r.type===4)lauf(r.cssRules,E,'@media '+r.conditionText+'{','}')}}
    BK.stile=()=>{const folge=[],alle=L=>{for(const r of L)r.type===4?alle(r.cssRules):folge.push(r)};for(const s of document.styleSheets)try{alle(s.cssRules)}catch(x){}
     const n=new Map(folge.map((r,i)=>[r,i])),text=r=>r.vor+[...r.sel].join(',')+'{'+r.stil+'}'+r.nach;return[...new Set([...BK.css].sort((a,b)=>(n.get(a[0])??1e9)-(n.get(b[0])??1e9)).map(([,r])=>text(r)))].join('')}
-   const sauber=h=>h.replace(/\s+(data-(?!ui|av|p\b)[\w-]+|aria-labelledby|tabindex)(="[^"]*")?/g,'').replaceAll('René','Alex')
+   // Merkmale, an denen Stile hängen, bleiben stehen. Alles andere braucht nur die App.
+   const braucht=new Set(['data-ui','data-av','data-p',...[...document.styleSheets].flatMap(s=>{try{return[...s.cssRules].flatMap(r=>[...r.cssText.matchAll(/\[(data-[\w-]+)/g)].map(m=>m[1]))}catch(x){return[]}})])
+   const sauber=h=>h.replace(/\s+(data-[\w-]+|aria-labelledby|tabindex)(="[^"]*")?/g,(m,n)=>braucht.has(n)?m:'').replaceAll('René','Alex')
    BK.nimm=(id,e,um=true)=>{const E=[e,...e.querySelectorAll('*')];let huelle='<!---->';for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){E.push(a);if(um)huelle=`<${a.localName}${a.id?` id="${a.id}"`:''}${a.className?` class="${a.className}"`:''}>${huelle}</${a.localName}>`}
     E.push(document.body,document.documentElement);for(const s of document.styleSheets)try{lauf(s.cssRules,E)}catch(x){}
     BK.teile[id]={html:sauber(e.outerHTML),um:um?huelle:''}}
    BK.bau=(id,h)=>{const d=document.createElement('div');d.innerHTML=h;document.body.append(d);BK.nimm(id,d,false);BK.teile[id].html=sauber(h);d.remove()}
    BK.bau('knopf','<button class="btn pri">Training beginnen</button>\n<button class="btn">Später</button>\n<button class="btn" disabled>Gerade nicht möglich</button>')
    BK.bau('karte',`<ul class="tdShelf">${tdCard({id:'x',t:'Gabel üben',r:'3 Min.',art:artTheme('fork')})}${tdCard({id:'y',t:'Lotte wartet',r:'Zug 3',hot:1,art:{face:'lotte'}})}${tdCard({id:'z',t:'Fenster auf!',r:'Narrenkalender',art:{scene:'nz1'}})}</ul>`)
-   BK.bau('reihe',tdGroup('beispiel','Dein Training',[{id:'a',t:'Eigene Fehler',r:'2 offen',art:biKraft()},{id:'b',t:'Dame gegen König',r:'5 Min.',art:biEnd('8/8/8/3k4/8/8/4Q3/4K3 w - - 0 1')}],true,'ca. 9 Min.'))
-   askBox('Partie löschen?',{text:'Sie lässt sich nicht wiederherstellen.',yes:'Löschen',danger:true});BK.nimm('fenster',document.querySelector('#askw .ced'));document.querySelector('#askw [data-x]').click()})
+   BK.bau('reihe',tdGroup('beispiel','Dein Training',[{id:'a',t:'Eigene Fehler',r:'2 offen',art:biKraft()},{id:'b',t:'Dame gegen König',r:'5 Min.',art:biEnd('8/8/8/3k4/8/8/4Q3/4K3 w - - 0 1')}],true,'ca. 9 Min.'))})
   const fehlt=[]
   for(const b of P.bereiche){if(!SEITE[b.id])continue;await p.locator(`#sw [data-v="${SEITE[b.id]}"]`).click();await p.waitForTimeout(500)
    for(const t of b.teile)if(t.wo&&!await p.evaluate(([id,wo])=>{const e=document.querySelector(wo);if(!e||e.getBoundingClientRect().height<10)return false;BK.nimm(id,e);return true},[t.id,t.wo]))fehlt.push(t.name+' ('+t.wo+')')}
   await p.evaluate(()=>{goTab('held');HJ.open='dorf';hjRender();const s=document.querySelector('.hjsc.cur');BK.nimm('szene',s);BK.nimm('blase',s.querySelector('.cobub'))})
+  for(const [id,tun,wo,eltern] of FORMEN){try{await tun(p);await p.waitForTimeout(60);if(!await p.evaluate(([id,wo,eltern])=>{let e=document.querySelector(wo);if(eltern)e=e?.parentElement;if(!e||e.getBoundingClientRect().height<10)return false;BK.nimm(id,e);return true},[id,wo,eltern]))fehlt.push(id+' ('+wo+')')}catch(e){fehlt.push(id+': '+e.message.split('\n')[0])}
+   // Fenster und Seiten wieder schließen, damit die nächste Form frei liegt.
+   await p.evaluate(()=>document.querySelectorAll('.cedw:not(.hide)').forEach(w=>w.__close?.()));await p.evaluate(()=>pgClear())}
   const {teile,css,werte}=await p.evaluate(V=>{const w=t=>{const c=document.documentElement.classList;c.toggle('th-dark',t==='dunkel');c.toggle('th-light',t!=='dunkel');const s=getComputedStyle(document.documentElement);return Object.fromEntries(V.map(k=>[k,s.getPropertyValue(k).trim()]))};const werte={hell:w('hell'),dunkel:w('dunkel')};return{teile:BK.teile,css:BK.stile(),werte}},[...P.farben,...P.schriften].map(x=>x[0]))
   for(const b of P.bereiche)for(const t of b.teile){if(teile[t.id])Object.assign(t,teile[t.id]);else if(!t.wo)fehlt.push(t.name);delete t.wo}
   return{...P,css,werte,fehlt}
