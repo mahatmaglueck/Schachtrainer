@@ -503,7 +503,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .sppend{cursor:default;flex-wrap:wrap}.sppend .oav .ic{width:18px;height:18px;color:var(--mute)}.sperr .oav .ic{color:var(--bad)}.sppend .spwhy{color:var(--ink)}.sppend .spretry{min-height:var(--tap);margin-left:auto}
 .spempty{margin:var(--sp-2) 0 0}.sph3:focus-visible,.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 @media(max-width:780px){#spsetup :is(button,.sph3,.spn){scroll-margin-top:var(--sp-4);scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}}
-.spcfg .ngl{margin:var(--sp-3) 0 var(--sp-2);font-weight:var(--fw-b)}.spcfg .ngseg{display:flex}.spcfg .ngseg button{flex:1;min-height:var(--tap)}.spGo{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}.spGo .btn{min-height:var(--tap)}.spGo .btn.pri{flex:1;min-width:0}.bgBtn{flex:0 0 48px;padding:0;display:grid;place-items:center}.bgBtn .ic{width:22px;height:22px}.btn.bgBtn.on,:is(.pg,#spsetup) .btn.bgBtn.on{background:var(--ok);color:var(--art-white)}.bgBtn[aria-busy=true]{opacity:.5}.sprv{margin:var(--sp-3) 0 0}.sprv .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
+.spcfg .ngl{margin:var(--sp-3) 0 var(--sp-2);font-weight:var(--fw-b)}.spcfg .ngseg{display:flex}.spcfg .ngseg button{flex:1;min-height:var(--tap)}.spGo{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}.spGo .btn{min-height:var(--tap)}.spGo .btn.pri{flex:1;min-width:0}.bgBtn{flex:0 0 48px;padding:0;display:grid;place-items:center}.bgBtn .ic{width:22px;height:22px}.btn.bgBtn.on,:is(.pg,#spsetup) .btn.bgBtn.on{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.bgBtn[aria-busy=true]{opacity:.5}.sprv{margin:var(--sp-3) 0 0}.sprv .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
 .sph3{margin:0 0 var(--sp-2);font-size:var(--fs-l)}.splist .seg.tabs{display:flex;margin-bottom:var(--sp-3)}.splist .seg.tabs button{flex:1;min-height:var(--tap)}
 .sprow{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:var(--tap)}.sprow .oav{flex:0 0 42px;width:42px;height:42px;font-size:var(--fs-xl)}.sprow .tgh{display:flex;flex-direction:column;min-width:0}.sprow .tgh small{color:var(--mute);font-size:var(--fs-s)}
 .sprow.on{box-shadow:inset 0 0 0 2px var(--acc);border-radius:var(--r-m)}.sprow .spok{margin-left:auto;width:18px;height:18px;color:var(--acc)}.sprow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.sprow.lockd{cursor:default}.sprow.lockd .oav .ic{width:18px;height:18px;color:var(--mute)}.sprow:disabled{cursor:default;opacity:.7}
@@ -45171,7 +45171,11 @@ function prHead(D) {
    main || side
      ? `<nav class="prActs" aria-label="${esc(D.n)}">${main ? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>${main[0] === 'play' ? bgKnopf() : ''}` : ''}${D.acts
          .filter(a => a !== main)
-         .map(a => `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`)
+         .map(a =>
+           a[0] === 'look'
+             ? `<button type="button" class="btn prSide" data-pract="look" aria-label="${esc(a[1])}" title="${esc(a[1])}">${icon('search')}</button>`
+             : `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`,
+         )
          .join('')}${side}</nav>`
      : ''
  }${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink() : ''}`;
