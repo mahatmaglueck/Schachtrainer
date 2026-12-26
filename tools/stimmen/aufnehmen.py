@@ -9,7 +9,7 @@
   python3 tools/stimmen/aufnehmen.py en --los --max 5000             höchstens so viele Zeichen
 
 Was gesprochen wird und wo die Aufnahmen liegen: liste.py. Im Ordner (--ordner, sonst build) müssen die bisherigen Dateien dieser Sprache liegen
-(tools/stimmen/holen.sh), sie werden übernommen und nicht neu bezahlt. Neue Dateien gehören danach zum Release „stimmen“ (Workflow „Aufnahme“).
+(tools/stimmen/holen.sh), sie werden übernommen und nicht neu bezahlt. Ebenso Aufnahmen, die eine Geschichte im Ordner „ton“ mitbringt (Storymaker). Neue Dateien gehören danach zum Release „stimmen“ (Workflow „Aufnahme“).
 Zu jeder Figur gehört eine Stimmprobe (inhalte/figuren/<Name>/stimmprobe.mp3). Fehlt sie, zählt sie auf Deutsch als Absatz „probe-<Name>“.
 Der Schlüssel kommt aus ELEVENLABS_API_KEY und gehört nie ins Repo. Jede Anfrage kostet Guthaben: nichts doppelt, beim ersten Fehler Schluss,
 Bezahltes wird immer gepackt.
@@ -55,6 +55,20 @@ def proben(liste):
     return {f"probe-{n}": [(n, f["stimme"]["probe"])] for n, f in L.figuren().items() if f.get("stimme") and f["stimme"]["probe"] not in liste}
 
 
+def glatt(teile):
+    return [[f, "".join(c for c in t.lower() if c.isalnum())] for f, t in teile]
+
+
+def mitgebracht(liste):
+    """Aufnahmen aus dem Storymaker: {Absatz: Datei} aus inhalte/geschichten/…/ton/. Nur wenn Sprecher und Wortlaut noch stimmen."""
+    out = {}
+    for p in sorted((L.FIGUREN.parent / "geschichten").glob("**/ton/texte.json")):
+        for k, teile in json.loads(p.read_text(encoding="utf-8")).items():
+            if k in liste and glatt(teile) == glatt(liste[k]) and (p.parent / f"{k}.mp3").is_file():
+                out[k] = p.parent / f"{k}.mp3"
+    return out
+
+
 def holen(k, teile, b, sprache, key, hole):
     """Eine Aufnahme. Nur wenn ElevenLabs „zu viele auf einmal“ meldet (429), wird gewartet: Das kostet nichts."""
     for versuch in range(6):
@@ -94,9 +108,10 @@ def main(argv=None, hole=hole):
     fremd = [w for w in was if not any(w in (k, k.split("-")[0]) for k in alle)]
     if fremd:
         sys.exit("Nicht in der Sprechliste: " + ", ".join(fremd))
+    mit = mitgebracht(liste) if a.sprache == "de" and not a.neu else {}
     offen, zeichen = [], collections.Counter()
     for k, t in alle.items():
-        n = sum(len(x) for _, x in t)
+        n = 0 if k in mit else sum(len(x) for _, x in t)
         if k in vorhanden and not a.neu or was and not {k, k.split("-")[0]} & set(was) or nur and gruppe(k) not in nur or a.max and sum(zeichen.values()) + n > a.max:
             continue
         offen.append(k)
@@ -105,11 +120,11 @@ def main(argv=None, hole=hole):
         print(f"{k:16} {', '.join(dict.fromkeys(f for f, _ in alle[k]))}")
     if len(offen) > 60:
         print("… und", len(offen) - 60, "weitere")
-    print(f"{a.sprache}: {len(offen)} offen, {sum(zeichen.values())} Zeichen {dict(zeichen)}, vorhanden {len(vorhanden)} von {len(alle)}", flush=True)
+    print(f"{a.sprache}: {len(offen)} offen, {sum(zeichen.values())} Zeichen {dict(zeichen)}, vorhanden {len(vorhanden)} von {len(alle)}" + (f", aus dem Storymaker {len(set(offen) & set(mit))}" if set(offen) & set(mit) else ""), flush=True)
     if not a.los or not offen:
         return
     key, fehler, halt = os.environ.get("ELEVENLABS_API_KEY", "").strip(), [], threading.Event()
-    if not key:
+    if not key and set(offen) - set(mit):
         sys.exit("ELEVENLABS_API_KEY fehlt.")
     a.ordner.mkdir(parents=True, exist_ok=True)
     # Nur was zum heutigen Text passt, bleibt im Paket.
@@ -119,7 +134,7 @@ def main(argv=None, hole=hole):
         if halt.is_set():
             return
         try:
-            neu = holen(k, alle[k], b, a.sprache, key, hole)
+            neu = mit[k].read_bytes() if k in mit else holen(k, alle[k], b, a.sprache, key, hole)
         except RuntimeError as e:
             halt.set()
             fehler.append(str(e))

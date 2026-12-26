@@ -189,7 +189,15 @@ sind genauso viele Absätze wie im deutschen Text. Fehlt eine Sprache, zeigt
 die App dort Englisch, sonst Deutsch.
 
 
-8. ETWAS ÄNDERN
+8. EIGENE AUFNAHMEN
+-------------------
+Der Storymaker (tools/storymaker.html) gibt im Schritt "Stimmen" den Text für
+ElevenLabs aus und nimmt die Tondateien wieder an. Sie liegen danach im Ordner
+"ton" der Geschichte. Die Aufnahme auf GitHub übernimmt sie, ohne noch einmal
+Guthaben zu verbrauchen, solange Sprecher und Wortlaut gleich sind.
+
+
+9. ETWAS ÄNDERN
 ---------------
 Einen Tippfehler verbesserst du direkt in text-de.txt. Ändert sich dabei der
 Wortlaut, ändere ihn auch in sprecher.txt. Die alte Aufnahme spielt die App

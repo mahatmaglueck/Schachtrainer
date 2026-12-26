@@ -77,6 +77,7 @@ code{background:var(--surf);border-radius:6px;padding:2px 6px;overflow-wrap:anyw
 #wechsel{display:none}
 [hidden]{display:none!important}
 @media(max-width:899px){header,nav{padding-inline:16px}main{grid-template-columns:minmax(0,1fr);padding:16px 16px 96px}#ansicht{position:static}.tele{max-height:none}#wechsel{display:flex;position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:5}body:not(.vor) #ansicht,body.vor #schritt{display:none}}
+.satz .zeile>.eng.eng{flex:0 0 46px;min-width:0;padding-inline:0}.satz .zeile>:is([data-elf],[data-tonhoer]){flex:1 1 104px;min-width:0}.weg{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.kn{position:relative;cursor:pointer}label.kn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -232,7 +233,7 @@ function sprecher(){const z=['# Wer sagt was, für die Aufnahme auf Deutsch. Erk
 const bytes=t=>new TextEncoder().encode(t)
 function dateien(){const o={'angaben.txt':bytes(angaben()),'text-de.txt':bytes(text()),'sprecher.txt':bytes(sprecher())}
  for(const l in S.ueb)o['text-'+l+'.txt']=bytes(S.ueb[l].trim()+'\n')
- S.teile.forEach((t,i)=>{if(t.bild)o['bild-'+(i+1)+'.jpg']=Uint8Array.from(atob(t.bild.split(',')[1]),c=>c.charCodeAt(0))});return o}
+ S.teile.forEach((t,i)=>{if(t.bild)o['bild-'+(i+1)+'.jpg']=Uint8Array.from(atob(t.bild.split(',')[1]),c=>c.charCodeAt(0))});return Object.assign(o,tonFertig())}
 /* ZIP ohne Komprimierung, damit keine fremde Bibliothek nötig ist */
 function zip(o,dir){const T=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?3988292384^n>>>1:n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const x of b)c=T[(c^x)&255]^c>>>8;return~c>>>0}
  const teile=[],kopf=[];let at=0
@@ -322,6 +323,51 @@ async function bildPaket(){const o={'LIES-MICH.txt':bytes(lies()),'1-anweisung.t
  let fehlt=0;await Promise.all(Object.entries(VORBILD).map(async([n,p])=>{try{const r=await fetch(D.roh+'/'+p);if(!r.ok)throw 0;o[n]=new Uint8Array(await r.arrayBuffer())}catch(e){fehlt++}}));return{o,fehlt}}
 const speichern=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
 
+/* ---------- Echte Stimmen: Text für ElevenLabs hinaus, Tondateien wieder herein ---------- */
+// Jede Aufnahme hängt an Figur, Betonung und Wortlaut. Ändert sich davon etwas, gilt sie nicht mehr und wird neu verlangt.
+const TON=new Map(),tonKey=x=>[x.wer,x.ton||'',x.t].join('|'),sprich=x=>(x.ton?'['+x.ton+'] ':'')+x.t
+const stuecke2=()=>S.teile.flatMap((t,i)=>sprechen(i).flatMap(a=>a.teile.map(x=>({...x,absatz:a.id})))).map((x,n)=>({...x,nr:n+1}))
+const tonDB=art=>new Promise((gut,schlecht)=>{const q=indexedDB.open(MERK,1);q.onupgradeneeded=()=>q.result.createObjectStore('ton');q.onerror=schlecht;q.onsuccess=()=>gut(q.result.transaction('ton',art).objectStore('ton'))})
+const tonSichern=(k,b)=>tonDB('readwrite').then(s=>b?s.put(b,k):k?s.delete(k):s.clear()).catch(()=>{})
+const tonLaden=()=>tonDB('readonly').then(s=>new Promise(r=>{const c=s.openCursor();c.onsuccess=()=>{const z=c.result;if(!z)return r();TON.set(z.key,z.value);z.continue()};c.onerror=r})).catch(()=>{})
+/* Nur der reine Ton: ohne Titelangaben und ohne den Längenvermerk am Anfang, sonst spielte ein Gerät von mehreren Stücken nur das erste. */
+function mp3Rein(b){let p=0;if(b[0]===73&&b[1]===68&&b[2]===51)p=10+(b[6]<<21|b[7]<<14|b[8]<<7|b[9])
+ const kopf=q=>{if(b[q]!==255||(b[q+1]&224)!==224)return null;const v=b[q+1]>>3&3,l=b[q+1]>>1&3,br=b[q+2]>>4,sr=b[q+2]>>2&3;if(v===1||l!==1||br===0||br===15||sr===3)return null
+  const rate=[44100,48000,32000][sr]/(v===3?1:v===2?2:4),kb=(v===3?[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160])[br];return{rate,kanal:b[q+3]>>6===3?1:2,n:Math.floor((v===3?144:72)*kb*1000/rate)+(b[q+2]>>1&1)}}
+ while(p<b.length-4&&!(kopf(p)&&(p+kopf(p).n>=b.length||kopf(p+kopf(p).n))))p++
+ const k=kopf(p);if(!k)return null;if(/Xing|Info/.test(String.fromCharCode(...b.slice(p,p+48))))p+=k.n
+ let e=b.length;if(b[e-128]===84&&b[e-127]===65&&b[e-126]===71)e-=128;return e-p<200?null:{b:b.slice(p,e),art:k.rate+' Hz, '+(k.kanal===1?'mono':'stereo')}}
+async function tonNehmen(dateien,ziel){const L=[...dateien],offen=ziel?[ziel]:stuecke2().filter((x,i,A)=>!TON.has(tonKey(x))&&A.findIndex(y=>tonKey(y)===tonKey(x))===i),schlecht=[];let n=0
+ // Beginnen alle Namen mit einer Nummer, gilt die. Sonst zählt, in welcher Reihenfolge sie heruntergeladen wurden.
+ const nummer=f=>+(/^(\d+)/.exec(f.name)||[])[1];if(L.every(f=>nummer(f)))L.sort((a,b)=>nummer(a)-nummer(b));else L.sort((a,b)=>a.lastModified-b.lastModified)
+ for(const f of L){const r=mp3Rein(new Uint8Array(await f.arrayBuffer()));if(!r){schlecht.push(f.name+' ist keine MP3-Datei');continue}
+  const art=[...TON.values()][0]?.art;if(art&&art!==r.art&&!(ziel&&TON.size===1&&TON.has(tonKey(ziel)))){schlecht.push(f.name+' hat ein anderes Format ('+r.art+' statt '+art+')');continue}
+  const x=offen.shift();if(!x){schlecht.push(f.name+' passt zu keinem Satz mehr');continue}TON.set(tonKey(x),r);tonSichern(tonKey(x),r);n++}
+ return(n?n===1?'Eine Aufnahme eingesetzt. ':n+' Aufnahmen eingesetzt, bitte einmal anhören. ':'')+schlecht.join('. ')}
+/* Fertige Absätze für den Ordner: Die Stücke eines Absatzes hintereinander, dazu der Wortlaut, damit später nie ein alter Ton zum neuen Text läuft. */
+function tonFertig(){const o={},t={};S.teile.forEach((_,i)=>sprechen(i).forEach(a=>{const L=a.teile.map(x=>TON.get(tonKey(x)));if(L.some(x=>!x))return
+ const b=new Uint8Array(L.reduce((n,x)=>n+x.b.length,0));let p=0;for(const x of L){b.set(x.b,p);p+=x.b.length}o['ton/'+a.id+'.mp3']=b;t[a.id]=a.teile.map(x=>[x.wer,sprich(x)])}))
+ if(Object.keys(t).length)o['ton/texte.json']=bytes(JSON.stringify(t,null,1)+'\n');return o}
+function stimmPaket(){const A=stuecke2(),n=x=>String(x.nr).padStart(2,'0'),wer=[...new Set(A.map(x=>x.wer))],o={'LIES-MICH.txt':bytes(`STIMMEN für „${zeile(S.titel)||'deine Geschichte'}“ mit ElevenLabs
+
+Du brauchst ein eigenes Konto bei ElevenLabs. Jede Aufnahme kostet dort Guthaben.
+
+1. Stimmen anlegen: In „stimmen.txt“ steht zu jeder Figur eine Beschreibung.
+   Füge sie bei ElevenLabs unter „Voices“ bei „Voice Design“ ein, such dir die
+   schönste aus und speichere sie unter dem Namen der Figur.
+   Liegen die Stimmen schon in deinem Konto, brauchst du diesen Schritt nicht.
+2. Öffne „Text to Speech“ und wähle das Modell „Eleven v3“. Nur v3 versteht die
+   Betonung in eckigen Klammern, zum Beispiel [laughing].
+3. Im Ordner „saetze“ liegt für jeden Satz eine Datei. Der Name sagt, welche Stimme
+   du wählst. Kopiere den Text hinein, erzeuge die Aufnahme und lade sie als MP3 herunter.
+4. Lade die Aufnahmen der Reihe nach herunter. Im Storymaker, Schritt „Stimmen“,
+   tippst du auf „Tondateien einsetzen“ und wählst alle auf einmal aus.
+   Er ordnet sie nach der Reihenfolge zu. Hör sie dir danach einmal an.
+
+Nimm für alle Sätze dieselbe Einstellung, sonst passen sie nicht zusammen.
+`),'stimmen.txt':bytes(wer.map(w=>figur(w).n.toUpperCase()+'\n'+figur(w).b).join('\n\n')+'\n'),'alles.txt':bytes(A.map(x=>n(x)+' '+figur(x.wer).n+': '+sprich(x)).join('\n')+'\n')}
+ for(const x of A)o['saetze/'+n(x)+'-'+x.wer+'.txt']=bytes(sprich(x));return o}
+
 /* ---------- Oberfläche ---------- */
 const NAMEN=['Anlass','Geschichte','Bilder','Übersetzen','Stimmen','Fertig']
 const opt=(L,w)=>L.map(([v,n])=>`<option value="${esc(v)}"${String(v)===String(w)?' selected':''}>${esc(n)}</option>`).join('')
@@ -342,14 +388,14 @@ const SEITE=[
 ()=>kopf('Übersetzen','Die App spricht elf Sprachen. Du kannst das auch später machen, bis dahin steht dort Deutsch.')+
  `<ol class="schritte"><li><button type="button" class="kn go" id="uebkop">Auftrag für die KI kopieren</button></li><li>Füge ihn bei Claude, Gemini oder ChatGPT ein.</li><li><div class="feld"><label for="uebein">Füge hier die ganze Antwort ein</label><textarea id="uebein" rows="6" placeholder="=== text-en.txt ==="></textarea></div><button type="button" class="kn" id="uebnehm" style="margin-top:8px">Übernehmen</button><p class="hin" id="uebsagt" role="status"></p></li></ol><div class="wahl">${Object.entries(SPRACHEN).map(([k,v])=>`<span class="kn" style="cursor:default">${v} ${S.ueb[k]?(passt(S.ueb[k])?'⚠ veraltet':'✓'):'–'}</span>`).join('')}</div>`+(Object.keys(S.ueb).length?'<div><button type="button" class="kn" id="uebweg">Übersetzungen verwerfen</button></div>':''),
 ()=>{const A=S.teile.flatMap((t,i)=>sprechen(i).map(a=>({...a,i}))),n=A.reduce((n,a)=>n+a.teile.reduce((n,x)=>n+x.t.length+(x.ton?x.ton.length+3:0),0),0)
- return kopf('Wer sagt was?','Wähle, wie jeder Satz klingen soll. Hör ihn dir an, bis es passt.')+`<div class="zeile"><button type="button" class="kn go" id="hoeralle">▶ Alles probehören</button><button type="button" class="kn" id="stopp">Stopp</button></div><p class="hin">Das spricht dein Gerät und kostet nichts. Die echte Aufnahme hat etwa ${n.toLocaleString('de')} Zeichen.</p>${A.length?`<fieldset><legend>So klingen die echten Stimmen</legend><div class="wahl">${[...new Set(A.flatMap(a=>a.teile.map(x=>x.wer)))].map(o=>`<button type="button" class="kn" data-echt="${o}">▶ ${esc(D.sprecher.find(s=>s.o===o).n)}</button>`).join('')}</div><small class="hin">Eine kurze Hörprobe jeder Figur, geladen von GitHub.</small></fieldset>`:''}`+
- (A.length?A.map(a=>`<div class="satz"><b>Abschnitt ${a.i+1} · ${{geschichte:'Geschichte',auftrag:'Auftrag',danach:'Danach',verloren:'Nach einer Niederlage',anders:'Ohne Sieg'}[a.feld]}</b>${a.teile.map(x=>`<blockquote>${esc(x.t)}</blockquote><div class="zeile">${x.rede&&a.feld!=='auftrag'&&S.teile[a.i].art[a.feld]!=='blasen'?`<select data-wer="${a.i}|${x.k}" aria-label="Wer sagt das?">${opt(D.sprecher.map(s=>[s.o,s.n]),x.wer)}</select>`:`<span class="kn" style="cursor:default">${esc(D.sprecher.find(s=>s.o===x.wer).n)}</span>`}<select data-ton="${a.i}|${x.k}" aria-label="Wie klingt es?">${opt(TOENE,x.ton)}</select></div>`).join('')}</div>`).join(''):'<p>Schreib zuerst deine Geschichte.</p>')},
+ return kopf('Wer sagt was?','Wähle, wie jeder Satz klingen soll. Hör ihn dir an, bis es passt.')+`<div class="zeile"><button type="button" class="kn go" id="hoeralle">▶ Alles probehören</button><button type="button" class="kn" id="stopp">Stopp</button></div><p class="hin">Das spricht dein Gerät und kostet nichts. Die echte Aufnahme hat etwa ${n.toLocaleString('de')} Zeichen.</p>${A.length?`<fieldset><legend>So klingen die echten Stimmen</legend><div class="wahl">${[...new Set(A.flatMap(a=>a.teile.map(x=>x.wer)))].map(o=>`<button type="button" class="kn" data-echt="${o}">▶ ${esc(D.sprecher.find(s=>s.o===o).n)}</button>`).join('')}</div><small class="hin">Eine kurze Hörprobe jeder Figur, geladen von GitHub.</small></fieldset>`:''}`+(A.length?(()=>{const T=stuecke2(),da=T.filter(x=>TON.has(tonKey(x))).length;return`<div class="blase rede"><h3>Echte Stimmen mit ElevenLabs</h3><p>Kopiere einen Satz, füge ihn bei ElevenLabs ein und setz die Tondatei hier wieder ein. Das geht einzeln oder mit dem Paket für alle Sätze. Du brauchst dort ein eigenes Konto, und jede Aufnahme kostet Guthaben.</p><div class="zeile"><button type="button" class="kn go" id="stimmpaket">Paket für ElevenLabs herunterladen</button><label class="kn">Tondateien einsetzen<input type="file" accept="audio/mpeg,.mp3" multiple data-tondatei="alle" class="weg"></label></div><p class="hin" id="tonsagt" role="status">${da} von ${T.length} Sätzen haben eine Aufnahme.</p><details><summary>Welche Stimme gehört zu wem?</summary><p>Unsere Stimmen gehören zum Konto des Schachtrainers, ElevenLabs lässt sie nicht mit anderen teilen. Mit der Beschreibung legst du dort unter „Voice Design“ eine ähnliche an.</p><div class="wahl">${[...new Set(T.map(x=>x.wer))].map(o=>`<button type="button" class="kn" data-stimmtext="${o}">${esc(figur(o).n)}: Beschreibung kopieren</button>`).join('')}</div></details></div>`})():'')+
+ (A.length?A.map(a=>`<div class="satz"><b>Abschnitt ${a.i+1} · ${{geschichte:'Geschichte',auftrag:'Auftrag',danach:'Danach',verloren:'Nach einer Niederlage',anders:'Ohne Sieg'}[a.feld]}</b>${a.teile.map(x=>`<blockquote>${esc(x.t)}</blockquote><div class="zeile">${x.rede&&a.feld!=='auftrag'&&S.teile[a.i].art[a.feld]!=='blasen'?`<select data-wer="${a.i}|${x.k}" aria-label="Wer sagt das?">${opt(D.sprecher.map(s=>[s.o,s.n]),x.wer)}</select>`:`<span class="kn" style="cursor:default">${esc(D.sprecher.find(s=>s.o===x.wer).n)}</span>`}<select data-ton="${a.i}|${x.k}" aria-label="Wie klingt es?">${opt(TOENE,x.ton)}</select><button type="button" class="kn" data-elf="${a.i}|${x.k}" title="Für ElevenLabs kopieren">Text kopieren</button>${TON.has(tonKey(x))?`<button type="button" class="kn" data-tonhoer="${a.i}|${x.k}">▶ Aufnahme</button><button type="button" class="kn eng" data-tonweg="${a.i}|${x.k}" aria-label="Aufnahme entfernen" title="Aufnahme entfernen">✕</button>`:`<label class="kn">Tondatei<input type="file" accept="audio/mpeg,.mp3" data-tondatei="${a.i}|${x.k}" class="weg"></label>`}</div>`).join('')}</div>`).join(''):'<p>Schreib zuerst deine Geschichte.</p>')},
 ()=>{const m=pruefen(),alle=m.flat(),k=kennung();return kopf(alle.length?'Fast fertig':'Fertig!',alle.length?'Diese Punkte fehlen noch. Tippe oben auf den Schritt, um sie zu ergänzen.':'Deine Geschichte ist vollständig. So kommt sie in die App:')+
  (alle.length?`<div class="mangel"><ul>${alle.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+
  `<ol class="schritte"><li><b>Ordner herunterladen</b><br><button type="button" class="kn go" id="laden"${alle.length?' disabled':''}>${esc(ordner())}.zip herunterladen</button><p class="hin">Danach entpacken, am Mac mit einem Doppelklick.</p></li>
  <li><b>Hochladen</b><br><a class="kn" target="_blank" rel="noopener" href="${D.repo}/upload/main/inhalte/geschichten/narrenkalender">Ordner auf GitHub öffnen</a><p class="hin">Zieh den ganzen Ordner <code>${esc(ordner())}</code> hinein. Wähle unten „Create a new branch“ und dann „Propose changes“ und „Create pull request“. GitHub baut die Geschichte selbst ein und prüft sie.</p></li>
  <li><b>Zusammenführen</b>, sobald alles grün ist.</li>
- <li><b>Stimmen aufnehmen</b> (kostet Guthaben bei ElevenLabs)<br><a class="kn" target="_blank" rel="noopener" href="${D.repo}/actions/workflows/aufnahme.yml">Aufnahme auf GitHub öffnen</a><p class="hin">„Run workflow“ antippen und eintragen: Sprachen <code>de</code>, Szenen <code id="szenen">${esc(S.teile.map((t,i)=>(k||'kennung')+(i+1)).join(' '))}</code>. Ohne den Haken „Wirklich aufnehmen“ siehst du nur, was es kostet. Danach legt GitHub einen Zweig „aufnahme-…“ an, aus dem du einen Pull Request machst.</p></li>
+ <li><b>Stimmen aufnehmen</b> (kostet Guthaben bei ElevenLabs)<br><a class="kn" target="_blank" rel="noopener" href="${D.repo}/actions/workflows/aufnahme.yml">Aufnahme auf GitHub öffnen</a><p class="hin">„Run workflow“ antippen und eintragen: Sprachen <code>de</code>, Szenen <code id="szenen">${esc(S.teile.map((t,i)=>(k||'kennung')+(i+1)).join(' '))}</code>. Ohne den Haken „Wirklich aufnehmen“ siehst du nur, was es kostet. Was du im Schritt „Stimmen“ schon eingesetzt hast, liegt im Ordner <code>ton</code> und kostet nichts mehr. Danach legt GitHub einen Zweig „aufnahme-…“ an, aus dem du einen Pull Request machst.</p></li>
  <li><b>Erscheinen lassen</b><p class="hin">${S.ohneUpdate?'Starte auf GitHub unter Actions „Geschichten“. Jede Nextcloud bietet sie dann in den persönlichen Einstellungen an.':'Sie kommt mit der nächsten Version der App.'}</p></li></ol>`}]
 function teilSeite(i){const t=S.teile[i],d=duell(i),p='teile.'+i+'.';return(
  feld(p+'titel','Überschrift','',t.titel,{vor:d?'Das Käse-Duell':'Markt vor dem Wirtshaus'})+
@@ -388,6 +434,8 @@ async function hoeren(L){still();const ich=lauf;if(!window.speechSynthesis)retur
 async function echt(o,kn){still();const alt=kn.textContent;kn.disabled=true;kn.textContent='Lade …';try{const r=await fetch(D.roh+'/inhalte/figuren/'+o+'/stimmprobe.mp3');if(!r.ok)throw 0;klang=new Audio(URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})));await klang.play();kn.textContent=alt}catch(e){kn.textContent='Gerade nicht erreichbar'}kn.disabled=false}
 
 /* ---------- Ereignisse ---------- */
+const satz=w=>{const[i,k]=w.split('|');return sprechen(+i).flatMap(a=>a.teile).find(x=>x.k===k)},stehen=sagt=>{const y=scrollY;zeichnen();scrollTo(0,y);if(sagt)$('#tonsagt').textContent=sagt+' '+$('#tonsagt').textContent}
+document.addEventListener('change',async e=>{const el=e.target,w=el.dataset.tondatei;if(!w||!el.files.length)return;stehen(await tonNehmen(el.files,w==='alle'?null:satz(w)))})
 function setzen(p,w){const a=p.split('.'),l=a.pop();let o=S;for(const k of a)o=o[k];o[l]=w}
 document.addEventListener('input',e=>{const el=e.target,p=el.dataset.f
  if(el.dataset.thema!=null){const t=S.teile[el.dataset.thema];t.themen=el.checked?[...t.themen,el.value]:t.themen.filter(x=>x!==el.value)}
@@ -398,7 +446,8 @@ document.addEventListener('input',e=>{const el=e.target,p=el.dataset.f
   const b=/^teile\.(\d)\.b[xy]$/.exec(p);if(b){const t=S.teile[b[1]];t.bild=zuschneiden(roh[b[1]],t.bx,t.by);const im=el.closest('.feld .zeile, .zeile').parentElement.querySelector('img');if(im)im.src=t.bild}
   if(/^teile\.\d\.bed$/.test(p)){const t=S.teile[teil];t.bedN={'mindestens schlagen':4,'höchstens schlagen':2,'Rochade bis Zug':10,'König bleibt bis Zug':15,'Figuren draußen bis Zug':12,'Bauern umwandeln':1,'mindestens Züge':25,'höchstens Züge':30}[t.bed]||4}
  }else return
- merken();if(el.dataset.neu!=null){const id=el.id,n=el.name,v=el.value;zeichnen();(id?document.getElementById(id):document.querySelector(`[name="${n}"][value="${v}"]`))?.focus();return}
+ merken();if((el.dataset.ton||el.dataset.wer)&&TON.size){const w=el.dataset.ton?'data-ton':'data-wer',v=el.getAttribute(w);stehen();document.querySelector(`[${w}="${v}"]`)?.focus({preventScroll:true});return}
+ if(el.dataset.neu!=null){const id=el.id,n=el.name,v=el.value;zeichnen();(id?document.getElementById(id):document.querySelector(`[name="${n}"][value="${v}"]`))?.focus();return}
  const kv=$('#kvor');if(kv)kv.textContent=kennung()||'…';fehlt(pruefen());vorschau()})
 document.addEventListener('change',async e=>{const i=e.target.dataset.bild;if(i==null||!e.target.files[0])return;try{roh[i]=await bildLesen(e.target.files[0]);const t=S.teile[i];t.bx=t.by=50;t.bild=zuschneiden(roh[i],50,50);teil=+i;merken();zeichnen()}catch(err){alert('Dieses Bild kann ich nicht lesen. Nimm bitte ein JPG oder PNG.')}})
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset
@@ -410,10 +459,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.prompt!=null)kopieren(bildPrompt(+d.prompt),b)
  else if(d.hoer!=null)hoeren(sprechen(+d.hoer).filter(a=>a.feld==='geschichte'||a.feld==='auftrag'))
  else if(d.echt)echt(d.echt,b)
+ else if(d.elf){const x=satz(d.elf);kopieren(sprich(x),b)}
+ else if(d.stimmtext)kopieren(figur(d.stimmtext).b,b)
+ else if(d.tonhoer){still();klang=new Audio(URL.createObjectURL(new Blob([TON.get(tonKey(satz(d.tonhoer))).b],{type:'audio/mpeg'})));klang.play().catch(()=>{})}
+ else if(d.tonweg){const k=tonKey(satz(d.tonweg));TON.delete(k);tonSichern(k);stehen()}
  else({weiter(){if(schritt===1&&teil<S.teile.length-1)teil++;else{schritt++;if(schritt===1)teil=0}geschafft=false;zeichnen(true)},
   mehr(){S.teile.splice(teil+(duell(teil)?0:1),0,teilNeu());if(!duell(teil+1)&&teil<S.teile.length-2)teil++;S.ueb={};merken();zeichnen(true)},
   weniger(){if(!confirm('Diese Übung mit ihrem Text entfernen?'))return;S.teile.splice(teil,1);teil=Math.max(0,teil-1);merken();zeichnen(true)},
-  neu(){if(!confirm('Alles löschen und neu anfangen?'))return;S=leer();schritt=teil=0;geschafft=false;for(const k in roh)delete roh[k];merken();zeichnen(true)},
+  stimmpaket(){speichern(zip(stimmPaket(),'stimmen-'+ordner()),'stimmen-'+ordner()+'.zip')},
+  neu(){if(!confirm('Alles löschen und neu anfangen?'))return;TON.clear();tonSichern();S=leer();schritt=teil=0;geschafft=false;for(const k in roh)delete roh[k];merken();zeichnen(true)},
   uebkop(){kopieren(auftragUeb(),b)},uebnehm(){const m=uebernehmen($('#uebein').value);merken();zeichnen();$('#uebsagt').textContent=m},uebweg(){S.ueb={};merken();zeichnen()},
   hoeralle(){hoeren(S.teile.flatMap((t,i)=>sprechen(i)))},stopp:still,
   laden(){speichern(zip(dateien(),ordner()),ordner()+'.zip')},
@@ -422,8 +476,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function wechselText(){$('#wechselkn').textContent=document.body.classList.contains('vor')?'Zurück zum Schreiben':'Vorschau ansehen'}
 // Früher gespeicherte Geschichten konnten „lacht Theo. sagt Theo.“ enthalten
 S.teile.forEach((t,i)=>{for(const f of ['geschichte','danach'])if(t.art[f]==='blasen'&&t.blasen[f].some((b,n)=>b.zusatz&&folge(t.blasen[f],n,f))){glaetten(t.blasen[f],f);fuegen(i,f)}})
-window.STORYMAKER={bildPaket,dateien,ordner,zip,pruefen,sprechen,uebernehmen,text}
-zeichnen()
+window.STORYMAKER={stimmPaket,tonFertig,TON,mp3Rein,bildPaket,dateien,ordner,zip,pruefen,sprechen,uebernehmen,text}
+zeichnen();tonLaden().then(()=>{if(TON.size&&schritt===4)stehen()})
 </script>
 </body>
 </html>

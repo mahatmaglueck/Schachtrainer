@@ -152,6 +152,23 @@ class Aufnahme(unittest.TestCase):
         self.assertEqual(len(self.anfragen), 7)
         self.assertEqual(len(L.aufgenommen("de")), 6)
 
+    def test_mitgebrachte_aufnahmen_kosten_nichts(self):
+        """Der Storymaker legt fertige Aufnahmen in den Ordner „ton“. Sie zählen nur, solange Sprecher und Wortlaut stimmen."""
+        ton, soll = self.ort / "geschichten/narrenkalender/probe/ton", L.texte()
+        ton.mkdir(parents=True)
+        for k in ("dorf1-1", "dorf1-2"):
+            (ton / f"{k}.mp3").write_bytes(b"ID3" + k.encode() + b"." * 1000)
+        falsch = [["theo", "Ganz anderer Text"]]
+        (ton / "texte.json").write_text(json.dumps({"dorf1-1": [list(x) for x in soll["dorf1-1"]], "dorf1-2": falsch}), encoding="utf-8")
+        self.assertIn("aus dem Storymaker 1", self.lauf("de", "--was", "dorf1-1", "dorf1-2"))
+        os.environ["ELEVENLABS_API_KEY"] = ""
+        self.lauf("de", "--los", "--was", "dorf1-1")
+        self.assertEqual(self.anfragen, [], "Ohne Guthaben und ohne Schlüssel")
+        self.assertIn(b"dorf1-1", L.aufnahmen("de", self.ort / "build")["dorf1-1"][0])
+        os.environ["ELEVENLABS_API_KEY"] = "test"
+        self.lauf("de", "--los", "--was", "dorf1-2")
+        self.assertEqual(len(self.anfragen), 1, "Geänderter Text wird neu aufgenommen")
+
     def test_geraeusch_ohne_stimme(self):
         self.lauf("de", "--los", "--was", "nj2-ton")
         a, = self.anfragen
