@@ -133,13 +133,23 @@ function werRedet(out,j,i){const find=t=>D.sprecher.map(s=>[s.o,t.search(new Reg
 /* ---------- Sprechblasen ---------- */
 const BILD=Object.fromEntries([...D.lehrer,...D.gegner].map(x=>[x.o,x.bild])),figur=o=>D.sprecher.find(s=>s.o===o)
 const gesicht=o=>BILD[o]?`<img src="${BILD[o]}" alt="">`:'📖'
-const ZUSATZ=[['auto','sagt …'],['murmelt','murmelt …'],['flüstert','flüstert …'],['lacht','lacht …'],['ruft','ruft …'],['','ohne Zusatz']]
+const ZUSATZ=[['auto','passend zum Satz'],['sagt','sagt …'],['fragt','fragt …'],['ruft','ruft …'],['murmelt','murmelt …'],['flüstert','flüstert …'],['lacht','lacht …'],['','ohne Zusatz']]
+const passend=r=>/\?$/.test(r)?'fragt':/!$/.test(r)?'ruft':'sagt'
+/* Erzählt die nächste Blase schon „sagt Theo“? Dann darf der Satz nicht noch einmal so weitergehen. */
+function folge(B,n,feld){const b=B[n],w=B[n+1];if(!b||b.wer==='erzaehler'||w?.wer!=='erzaehler'||!(w.an||feld==='danach'))return null
+ const m=new RegExp('^('+ZUSATZ.map(z=>z[0]).filter(z=>z&&z!=='auto').join('|')+') ('+D.sprecher.map(s=>s.n).join('|')+')(?![\\p{L}\\p{N}])([\\s\\S]*)$','u').exec(w.t.trim());return m&&{w,verb:m[1],rest:m[3]}}
+/* „…“, sagt Theo. gehört in eine Blase. Steht mehr dahinter (sagt Theo und grinst), bleibt es beim Erzähler und nur das Wort wechselt. */
+function glaetten(B,feld){let neu=false
+ for(let n=0;n<B.length;n++){const x=folge(B,n,feld);if(!x)continue;const b=B[n],r=zeile(b.t).replace(/,$/,''),z=b.zusatz==='auto'?passend(r):b.zusatz||x.verb;b.t=r
+  if(/^\.(\s|$)/.test(x.rest)){b.zusatz=z===passend(r)?'auto':z;const rest=x.rest.slice(1).trim();if(rest)x.w.t=rest;else B.splice(n+1,1);neu=true}
+  else if(b.zusatz){x.w.t=z+' '+figur(b.wer).n+x.rest;b.zusatz='';neu=true}}
+ return neu}
 /* Aus den Blasen wird Text, so wie er im Buch steht: „Zwei auf einmal“, sagt Theo. Dazu merkt sich der Abschnitt, wer welchen Satz spricht. */
 function fuegen(i,feld){const t=S.teile[i],ein=feld==='danach',P=[],quelle=[]
  t.blasen[feld].forEach((b,n)=>{const neu=x=>{if(P.length&&(ein||x.an)){P[P.length-1]+=' '+x.s;quelle.at(-1).push(...x.q)}else{P.push(x.s);quelle.push(x.q)}}
   if(b.wer==='erzaehler')absaetze(b.t).forEach((a,k)=>neu({s:a,an:b.an&&!k,q:stuecke(a).map(x=>x.rede?{}:{n})}))
   else{let r=zeile(b.t).replace(/„/g,'‚').replace(/[“”]/g,'‘');if(!r)return
-   const z=b.zusatz==='auto'?(/\?$/.test(r)?'fragt':/!$/.test(r)?'ruft':'sagt'):b.zusatz
+   const z=b.zusatz==='auto'?passend(r):b.zusatz;if(!z&&!/,$/.test(r)&&folge(t.blasen[feld],n,feld))r+=','
    neu({an:b.an,s:z?`„${r.replace(/[.,]$/,'')}“, ${z} ${figur(b.wer).n}.`:/,$/.test(r)?`„${r.slice(0,-1)}“,`:`„${r}“`,q:[{n,rede:1},...(z?[{}]:[])]})}})
  t[feld]=P.join('\n\n');for(const m of [t.wer,t.ton])for(const k in m)if(k.startsWith(feld+'-'))delete m[k]
  t.bezug={...Object.fromEntries(Object.entries(t.bezug||{}).filter(([k])=>!k.startsWith(feld+'-')))}
@@ -149,16 +159,16 @@ function fuegen(i,feld){const t=S.teile[i],ein=feld==='danach',P=[],quelle=[]
 /* Umgekehrt: Ein geschriebener Text zerfällt in Blasen */
 function zerlegen(i,feld){const t=S.teile[i],A=sprechen(i).filter(a=>a.feld===feld),text=feld==='danach'?[zeile(t[feld])].filter(Boolean):absaetze(t[feld]),L=[]
  text.forEach((a,p)=>stuecke(a).forEach((x,j)=>{const s=A[p]?.teile[j];L.push({...blaseNeu(x.rede?s?.wer||'theo':'erzaehler'),t:x.t,ton:t.ton[feld+'-'+(feld==='danach'?'out':p+1)+'-'+j]||'',zusatz:'',an:j>0})}))
- t.blasen[feld]=L.length?L:[blaseNeu('erzaehler')];for(const b of L)if(!S.leute.includes(b.wer))S.leute.push(b.wer)}
+ glaetten(L,feld);t.blasen[feld]=L.length?L:[blaseNeu('erzaehler')];for(const b of L)if(!S.leute.includes(b.wer))S.leute.push(b.wer)}
 const editor=(i,feld,frage)=>{const t=S.teile[i],bl=t.art[feld]==='blasen';return`<div class="feld" id="ed-${feld}"><span class="lab">${frage}</span><div class="um" role="group" aria-label="So schreibst du">${[['blasen','Sprechblasen'],['text','Ein Text']].map(([k,n])=>`<button type="button" data-art="${feld}|${k}" aria-pressed="${t.art[feld]===k}">${n}</button>`).join('')}</div>${bl?t.blasen[feld].map((b,n)=>blase(i,feld,b,n)).join('')+`<button type="button" class="kn dazu" data-dazu="${feld}">＋ Weitere Sprechblase</button>`
  :`<textarea id="f-teile-${i}-${feld}" data-f="teile.${i}.${feld}" class="story" rows="${feld==='danach'?3:9}" aria-label="${frage}">${esc(t[feld])}</textarea><small>So steht es im Buch. Was jemand sagt, kommt in Anführungszeichen. {n} wird zum Namen des Spielers.</small>`}</div>`}
-function blase(i,feld,b,n){const e=b.wer==='erzaehler',L=S.teile[i].blasen[feld],id=feld+'-'+n
+function blase(i,feld,b,n){const e=b.wer==='erzaehler',L=S.teile[i].blasen[feld],id=feld+'-'+n,x=folge(L,n,feld)
  return`<div class="blase${e?'':' rede'}${b.an?' weiter':''}"><div class="leute" role="group" aria-label="Wer ist dran?">${S.leute.map(o=>`<button type="button" data-ist="${feld}|${n}|${o}" aria-pressed="${b.wer===o}" aria-label="${esc(figur(o).n)}" title="${esc(figur(o).n)}">${gesicht(o)}</button>`).join('')}<button type="button" class="plus" data-wahl="${feld}|${n}" aria-expanded="${offen===id}" aria-label="Weitere Figur hinzufügen" title="Weitere Figur">＋</button></div>${offen===id?`<div class="alle">${D.sprecher.filter(s=>!S.leute.includes(s.o)).map(s=>`<button type="button" data-ist="${feld}|${n}|${s.o}">${BILD[s.o]?gesicht(s.o):'<i>📖</i>'}${esc(s.n)}</button>`).join('')||'<span class="hin">Alle Figuren sind schon dabei.</span>'}</div>`:''}
  <label class="werist" for="b-${id}">${esc(figur(b.wer).n)} ${e?'<small>erzählt</small>':'<small>spricht</small>'}</label><textarea id="b-${id}" data-blase="${feld}|${n}" rows="2" class="${e?'story':''}" placeholder="${e?'Was passiert gerade?':'Was sagt '+esc(figur(b.wer).n)+'?'}">${esc(b.t)}</textarea>
- <div class="klein">${e?'':`<select data-zusatz="${feld}|${n}" aria-label="Wie geht der Satz weiter?">${opt(ZUSATZ,b.zusatz)}</select>`}${n&&feld!=='danach'?`<button type="button" class="kn" data-an="${feld}|${n}" aria-pressed="${b.an}">${b.an?'Neuer Absatz':'An den Absatz davor'}</button>`:''}${n?`<button type="button" class="kn" data-hoch="${feld}|${n}" aria-label="Nach oben">↑</button>`:''}${n<L.length-1?`<button type="button" class="kn" data-runter="${feld}|${n}" aria-label="Nach unten">↓</button>`:''}${L.length>1?`<button type="button" class="kn" data-weg="${feld}|${n}" aria-label="Sprechblase löschen">✕</button>`:''}</div></div>`}
+ <div class="klein">${e?'':`<select data-zusatz="${feld}|${n}" aria-label="Wie geht der Satz weiter?">${opt(x?ZUSATZ.filter(z=>z[0]):ZUSATZ,b.zusatz||x?.verb||'')}</select>`}${n&&feld!=='danach'?`<button type="button" class="kn" data-an="${feld}|${n}" aria-pressed="${b.an}">${b.an?'Neuer Absatz':'An den Absatz davor'}</button>`:''}${n?`<button type="button" class="kn" data-hoch="${feld}|${n}" aria-label="Nach oben">↑</button>`:''}${n<L.length-1?`<button type="button" class="kn" data-runter="${feld}|${n}" aria-label="Nach unten">↓</button>`:''}${L.length>1?`<button type="button" class="kn" data-weg="${feld}|${n}" aria-label="Sprechblase löschen">✕</button>`:''}</div></div>`}
 let offen=''
 function blasenTun(d){const[feld,n,o]=Object.values(d)[0].split('|'),t=S.teile[teil],B=t.blasen[feld],k=+n;let ziel='b-'+feld+'-'+k
- if('ist' in d){B[k].wer=o;if(!S.leute.includes(o))S.leute.push(o);offen=''}
+ if('ist' in d){const x=folge(B,k,feld);B[k].wer=o;if(x&&o!=='erzaehler')x.w.t=x.verb+' '+figur(o).n+x.rest;if(!S.leute.includes(o))S.leute.push(o);offen=''}
  else if('wahl' in d)offen=offen===feld+'-'+k?'':feld+'-'+k
  else if('dazu' in d){const v=B.at(-1).wer;B.push(blaseNeu(v==='erzaehler'?D.lehrer.find(l=>l.id===t.lehrer).o:'erzaehler'));if(!S.leute.includes(B.at(-1).wer))S.leute.push(B.at(-1).wer);ziel='b-'+feld+'-'+(B.length-1);offen=''}
  else if('an' in d)B[k].an=!B[k].an
@@ -383,7 +393,7 @@ function setzen(p,w){const a=p.split('.'),l=a.pop();let o=S;for(const k of a)o=o
 document.addEventListener('input',e=>{const el=e.target,p=el.dataset.f
  if(el.dataset.thema!=null){const t=S.teile[el.dataset.thema];t.themen=el.checked?[...t.themen,el.value]:t.themen.filter(x=>x!==el.value)}
  else if(el.dataset.blase){const[f,n]=el.dataset.blase.split('|');S.teile[teil].blasen[f][n].t=el.value;fuegen(teil,f)}
- else if(el.dataset.zusatz){const[f,n]=el.dataset.zusatz.split('|');S.teile[teil].blasen[f][n].zusatz=el.value;fuegen(teil,f)}
+ else if(el.dataset.zusatz){const[f,n]=el.dataset.zusatz.split('|');S.teile[teil].blasen[f][n].zusatz=el.value;const neu=glaetten(S.teile[teil].blasen[f],f);fuegen(teil,f);if(neu){merken();const y=scrollY;zeichnen();scrollTo(0,y);document.querySelector(`[data-zusatz="${f}|${n}"]`)?.focus({preventScroll:true});return}}
  else if(el.dataset.wer||el.dataset.ton){const [i,k]=(el.dataset.wer||el.dataset.ton).split('|'),t=S.teile[i],was=el.dataset.wer?'wer':'ton',f=k.split('-')[0],n=t.art[f]==='blasen'?t.bezug?.[k]:null;if(n!=null){t.blasen[f][n][was]=el.value;fuegen(+i,f)}else t[was][k]=el.value}
  else if(p){setzen(p,el.type==='checkbox'?el.checked:['number','range'].includes(el.type)||['farbe','monat','nr','wtag'].includes(p)?+el.value:el.value)
   const b=/^teile\.(\d)\.b[xy]$/.exec(p);if(b){const t=S.teile[b[1]];t.bild=zuschneiden(roh[b[1]],t.bx,t.by);const im=el.closest('.feld .zeile, .zeile').parentElement.querySelector('img');if(im)im.src=t.bild}
@@ -411,6 +421,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   async bildpaket(){b.disabled=true;$('#paketsagt').textContent='Ich packe …';const{o,fehlt}=await bildPaket();if(fehlt){$('#paketsagt').textContent='Die Vorbilder ließen sich nicht laden. Prüfe das Internet und versuche es noch einmal. Ohne sie weicht die KI zu leicht ab.';b.disabled=false;return}speichern(zip(o,'bild-paket-'+ordner()),'bild-paket-'+ordner()+'.zip');$('#paketsagt').textContent='Fertig. Entpacke es und fang mit LIES-MICH.txt an.';b.disabled=false},
   wechselkn(){document.body.classList.toggle('vor');wechselText();scrollTo(0,0)}}[b.id]?.())})
 function wechselText(){$('#wechselkn').textContent=document.body.classList.contains('vor')?'Zurück zum Schreiben':'Vorschau ansehen'}
+// Früher gespeicherte Geschichten konnten „lacht Theo. sagt Theo.“ enthalten
+S.teile.forEach((t,i)=>{for(const f of ['geschichte','danach'])if(t.art[f]==='blasen'&&t.blasen[f].some((b,n)=>b.zusatz&&folge(t.blasen[f],n,f))){glaetten(t.blasen[f],f);fuegen(i,f)}})
 window.STORYMAKER={bildPaket,dateien,ordner,zip,pruefen,sprechen,uebernehmen,text}
 zeichnen()
 </script>
