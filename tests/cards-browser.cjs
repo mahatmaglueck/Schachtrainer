@@ -50,12 +50,8 @@ module.exports=async function cards(browser){
   await p.locator('#trainingBack').click()
   await all();await p.locator('[data-td=classRule]').click()
   await p.waitForFunction(()=>TC.p?.lp?.rule!=null&&TC.state==='try')
-  // „Überspringen“ steht bei 390 px in einer Zeile. Gegenprobe: Mit dem alten Innenabstand bricht es um.
-  const lines=()=>p.locator('#prepb').evaluate(b=>{const r=document.createRange();r.selectNodeContents([...b.querySelectorAll('span')].at(-1));return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size})
-  assert.equal(await lines(),1)
-  await p.locator('#prepb').evaluate(b=>b.style.setProperty('padding-inline','var(--sp-2)','important'))
-  assert(await lines()>1)
-  await p.locator('#prepb').evaluate(b=>b.style.removeProperty('padding-inline'))
+  // „Überspringen“ ist ein Kreis mit Zeichen, sein Name bleibt für Vorleser und als Hinweis erhalten.
+  assert.deepEqual(await p.locator('#prepb').evaluate(b=>{const r=b.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),b.ariaLabel.includes(trRaw('Überspringen')),b.title===b.ariaLabel]}),[44,44,true,true])
   await p.locator('#trainingBack').click()
   await all();await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.p?.lp?.capture&&TC.state==='try')
@@ -102,7 +98,7 @@ module.exports=async function cards(browser){
    await p.waitForFunction(()=>TC.p?.lp&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
    assert.equal(await p.evaluate(()=>tdPlan().tasks.find(t=>t.action==='lp').solved),i)
-   await p.locator('#prepb:visible, #navnext:visible').first().click()
+   await p.locator('#prepb:visible').first().click()
   }
   await p.locator('#trAll').waitFor({state:'attached'})
   assert.equal(await p.evaluate(()=>Object.keys(lpLoad().cards).length),5)
@@ -137,7 +133,7 @@ module.exports=async function cards(browser){
   for(let i=0;i<length;i++){
    await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
-   await p.locator('#prepb:visible, #navnext:visible').first().click()
+   await p.locator('#prepb:visible').first().click()
   }
   await p.waitForFunction(()=>view==='training')
   assert.deepEqual(await p.evaluate(()=>[lpLoad().minutes,lpLoad().probe.solved]),[0,1])
@@ -147,8 +143,8 @@ module.exports=async function cards(browser){
   })
   await p.waitForFunction(()=>TC.p?.lp?.mixed&&TC.state==='try')
   await p.evaluate(()=>{tacTap('h5');tacTap('h4')})
-  assert(await p.evaluate(()=>TC.done&&TC.p.lp.number===TC.p.lp.total&&$('navnext').textContent.includes(T('open.tile'))))
-  await p.locator('#prepb:visible, #navnext:visible').first().click()
+  assert(await p.evaluate(()=>TC.done&&TC.p.lp.number===TC.p.lp.total&&$('prepb').textContent.includes(T('open.tile'))))
+  await p.locator('#prepb:visible').first().click()
   assert(await p.evaluate(()=>view==='study'&&STUDY.kind==='open'&&STUDY.ids.length===3))
   await p.locator('#trainingBack').click()
   // Strategiekarten: ohne Freigabe unsichtbar. Danach Fehlversuch, Tipp, eigene Lösung und Feldfrage mit echten Klicks.
@@ -177,7 +173,7 @@ module.exports=async function cards(browser){
   await p.waitForFunction(()=>TC.done)
   assert((await p.locator('#otext').textContent()).includes('Ein Bauer ohne Nachbarn'))
   assert.deepEqual(await p.evaluate(()=>{const r=lpLoad().strategy.isolierter_bauer;return[r.stage,r.next===hjToday()]}),[0,true])
-  await p.locator('#prepb:visible, #navnext:visible').first().click()
+  await p.locator('#prepb:visible').first().click()
   await ready('strategie-02a')
   await p.locator('#prepa').click()
   const field=p.locator('#stratHint input')
@@ -191,12 +187,12 @@ module.exports=async function cards(browser){
   await square('d1');await square('d5')
   await p.waitForFunction(()=>TC.done&&TC.lpOutcome==='help')
   assert.equal(await p.evaluate(()=>lpLoad().strategy.rueckstaendiger_bauer.stage),0)
-  await p.locator('#prepb:visible, #navnext:visible').first().click()
+  await p.locator('#prepb:visible').first().click()
   await ready('strategie-03a')
   await square('c1');await square('c6')
   await p.waitForFunction(()=>TC.done&&TC.lpOutcome==='ok')
   assert.equal(await p.evaluate(()=>lpLoad().strategy.bauernkette_basis.stage),1)
-  await p.locator('#prepb:visible, #navnext:visible').first().click()
+  await p.locator('#prepb:visible').first().click()
   await p.waitForFunction(()=>view==='training')
   // Bei einer Feldfrage sind Züge gesperrt. Ein Klick auf das Feld beantwortet sie.
   await p.evaluate(()=>{const c={...STRATEGY_CARDS.find(c=>c.card_id==='strategie-04a'),archetype_id:'feldprobe',question_type:'feld_am_brett'};STRATEGY_CARDS.splice(0,99,c);strategyStart()})

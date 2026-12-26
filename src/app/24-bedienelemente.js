@@ -11,6 +11,12 @@ $('bp').onclick = () => navGo(-1);
 $('bn').onclick = () => navGo(1);
 $('bf').onclick = () => navGo('f');
 $('bl').onclick = () => navGo('l');
+$('ntrack').onclick = e => {
+  const r = $('ntrack').getBoundingClientRect(),
+    n = +$('ntrack').dataset.n || 0;
+  if (n) navZu(Math.max(0, Math.min(n, Math.round(((e.clientX - r.left) / r.width) * n))));
+};
+$('bflip').onclick = () => $('flip').click();
 $('flip').onclick = () => {
   flip = !flip;
   draw();

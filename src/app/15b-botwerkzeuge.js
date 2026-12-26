@@ -34,7 +34,6 @@ function botToolbar() {
   const buttons = { botEnd: T('mx.end'), botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
   const panel = active ? game.__panel || '' : '';
   boardTools(row, active ? 'bot' : null);
-  krLeiste(active);
   box.classList.toggle('hide', !panel);
   end.classList.toggle('hide', panel !== 'botEnd');
   for (const [id, name] of Object.entries(buttons)) {

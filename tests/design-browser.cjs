@@ -250,6 +250,22 @@ async function capture(browser,width,height,theme){
      const {width:w,height:h}=el.getBoundingClientRect()
      if(w<size-0.1||h<size-0.1)problems.push([el.id||el.className,el.textContent.slice(0,24),w,h])
     }
+    // Jedes Brett sieht gleich aus: Brett, Zugleiste mit fünf Tasten und Regler, darunter eine Reihe Kreise. Höchstens ein goldener Knopf.
+    for(const [brett,nav,reihe] of [['.bwrap .bbox','#nav','#spKreise'],['#zen .zbbox','#znav','#zkreise']]){
+     const b=document.querySelector(brett),n=document.querySelector(nav),k=document.querySelector(reihe);if(!b||!visible(b)||document.body.classList.contains('spsel')||document.body.classList.contains('gameEnd'))continue
+     if(!visible(n)||[...n.querySelectorAll('.zarr:not(.krMehr)')].filter(visible).length<4||!!visible(n.querySelector('.krMehr'))!==innerWidth<700||innerWidth>=700&&!visible(n.querySelector('.ztrack'))||!n.querySelector('.zcur')||nav==='#nav'&&!visible(document.querySelector('#bflip'))){problems.push('Zugleiste fehlt oder ist unvollständig: '+nav);continue}
+     const knoepfe=[...k.querySelectorAll('button')].filter(visible),B=b.getBoundingClientRect(),N=n.getBoundingClientRect()
+     if(N.top<B.bottom-1)problems.push('Zugleiste nicht unter dem Brett')
+     if(knoepfe.length&&innerWidth<700&&(k.getBoundingClientRect().top<N.bottom-1||k.getBoundingClientRect().top-N.bottom>16))problems.push('Kreise nicht direkt unter der Zugleiste')
+     for(const e of knoepfe){const r=e.getBoundingClientRect(),name=e.id||e.className;if(e.classList.contains('krText')){if(!e.textContent.trim()||r.height<43.5)problems.push('Knopf ohne Text: '+name)}else if(e.matches('#ztools>.pri')&&innerWidth<700){if(r.height<43.5)problems.push('Goldener Knopf zu flach')}else if(Math.abs(r.width-44)>1||Math.abs(r.height-44)>1||!e.ariaLabel||!e.querySelector('.ic,.krBild,[aria-hidden]'))problems.push('Kein Kreis: '+name+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.ariaLabel||'ohne Namen'))}
+     if(knoepfe.filter(e=>e.matches('.pri')).length>1)problems.push('Mehr als ein goldener Knopf in den Kreisen')
+     // ⋯ am Handy: zu ist höchstens der goldene Knopf zu sehen, auf sind alle wieder da. Am Rechner ändert sich nichts.
+     if(innerWidth<700){const m=n.querySelector('.krMehr'),da=()=>[...k.querySelectorAll('button')].filter(visible),vorher=da().length;m.click()
+      if(m.getAttribute('aria-expanded')!=='false'||da().some(e=>!e.matches('.pri'))||da().length!==knoepfe.filter(e=>e.matches('.pri')).length)problems.push('⋯ schiebt die Kreise nicht weg: '+da().map(e=>e.id||e.className))
+      if(!da().length&&k.getClientRects().length)problems.push('Leere Reihe bei geschlossenem Menü')
+      m.click();if(da().length!==vorher||m.getAttribute('aria-expanded')!=='true')problems.push('⋯ holt die Kreise nicht zurück')}
+     if([...document.querySelectorAll('#preprow,#playrow,#drillrow')].some(e=>visible(e)&&!e.closest('#spKreise')))problems.push('Eigene Leiste neben den Kreisen')
+    }
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
     if(document.querySelector('#zimp'))problems.push('Import im Zahnrad')
     {const rgb=c=>{const m=c.match(/[\d.]+/g)||[0,0,0,0];return m.map(Number)},lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)},
@@ -475,7 +491,7 @@ async function capture(browser,width,height,theme){
     if(await page.evaluate(()=>{
      const tools=[...document.querySelectorAll('#ztools button')].filter(el=>el.getClientRects().length)
      return tools.map(el=>el.id).join()!=='zshow,zchatb,zshare,zgo'||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
-      ||Math.abs(document.querySelector('#zact').getBoundingClientRect().top-document.querySelector('#zboard').getBoundingClientRect().bottom)>16&&innerWidth<700
+      ||Math.abs(document.querySelector('#zact').getBoundingClientRect().top-document.querySelector('#znav').getBoundingClientRect().bottom)>16&&innerWidth<700
     }))issues.push('Puzzle-Werkzeuge nicht unter der Zugleiste')
     const b=page.locator('#zshare')
     await b.focus();await b.press('Enter');await page.locator('#sow #soq').waitFor({state:'visible'})

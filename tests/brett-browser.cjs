@@ -113,7 +113,7 @@ async function one(browser,out,width,height,theme,lang){
   // Die Seite bleibt stehen, wenn die Figurenauswahl schließt
   const still=async(what,go)=>{const y=await p.evaluate(()=>scrollY);await go();await p.waitForTimeout(80);assert.deepEqual(await p.evaluate(y=>[scrollY,Math.min(y,document.documentElement.scrollHeight-innerHeight)],y).then(([a,b])=>Math.abs(a-b)<2?'steht':a+' statt '+b),'steht',what+' bei '+at)}
   await still('Neue Auswahl',()=>p.evaluate(()=>pTap('g1')));assert.equal(await open(),0)
-  await p.evaluate(()=>rnError());await fits('rnError','#zboard');assert.equal(await p.locator('#ztools+#bdTool').count(),1);await p.locator('#rnError [data-x]').click();assert.equal(await p.locator('#preprow+#bdTool').count(),1)
+  await p.evaluate(()=>rnError());await fits('rnError','#zboard');assert.equal(await p.locator('#ztools+#bdTool').count(),1);await p.locator('#rnError [data-x]').click();assert.equal(await p.locator('#spKreise+#bdTool').count(),1)
   await p.evaluate(()=>{pTap('a7');pTap('a8')});await still('Springer gewählt',()=>p.locator('[data-promote=n]').click());await p.waitForFunction(()=>/^N/.test(P.fen));assert.equal(await open(),0)
   assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}

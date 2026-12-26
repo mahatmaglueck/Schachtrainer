@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=6363bd7113">
+<link rel="stylesheet" href="__STCSS__?v=7735884a74">
 </head><body><main>
 
 <div class="head" id="head">
@@ -33,9 +33,9 @@
  <div class="zbody">
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
-  <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
+  <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="zarr krMehr" aria-expanded="false" aria-controls="zkreise"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4" stroke-linecap="round"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zact" id="zact"><button type="button" class="btn pri" id="gstart">Fehleranalyse</button>
-   <div class="zbtns mtBar" id="ztools"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div></div>
+   <div class="krReihe" id="zkreise"><span id="krVornZ"></span><div class="zbtns mtBar" id="ztools"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div></div></div>
   <div class="zcard"><div class="hint" id="gplayers"></div><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext" aria-live="polite"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
@@ -119,15 +119,10 @@
   <div class="lgBar hide" id="lgBot"></div>
   <div class="legend hide" id="legend"><span><i data-ui="error"></i>greift an / kontrolliert</span><span><i data-ui="success"></i>deckt</span><span><i class="dash"></i>Plan</span><span><i class="ring"></i>Schlüsselfeld</span></div>
   <div class="legend hide" id="glegend"><span><i data-ui="error"></i>dein Zug</span><span><i data-ui="success"></i>besser</span></div>
-  <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
-  <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><div id="spKreise" class="hide" role="group"><span id="krVorn"></span><span id="krSpiele"></span></div><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
+  <div class="ztl vnav trk" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="zarr krMehr" aria-expanded="false" aria-controls="spKreise"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4" stroke-linecap="round"/></svg></button><div class="ztrack" id="ntrack"></div><div class="hide" id="otrack"></div><span class="vlbl" id="vlbl"></span><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button><button class="zarr" id="bflip" aria-label="Brett drehen" title="Brett drehen"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg></button></div>
+  <div id="spKreise" role="group"><span id="krVorn"></span>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button class="pri" id="prepb">Spielen ab hier</button></div>
-  <div id="bdTool" class="hide"></div>
-  <section id="mtTools" class="hide"></section>
-  <section class="mtchat hide"  id="mtchat" aria-labelledby="mtchath"></section>
-  <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
-  <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">Zufällig</button></div>
-  <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
+  <div class="row hide" id="drillrow"><button class="btn" id="hint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span>Tipp</span></button><button class="btn" id="restart" aria-label="Neu starten" title="Neu starten"><span data-symbol="undo"></span><span>Neu starten</span></button><button class="btn" id="rnd" aria-label="Zufällig" title="Zufällig"><span data-symbol="sparkle"></span><span>Zufällig</span></button></div>
   <div class="row hide" id="playrow" role="group" aria-label="Spielen">
    <button type="button" class="btn hide" id="botEnd" aria-controls="botTools"><span data-symbol="flag"></span><span></span></button>
    <button type="button" class="btn hide" id="cohint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span class="hintCount" aria-hidden="true"></span><span class="botHintLabel"></span></button>
@@ -140,6 +135,13 @@
    <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
   </div>
+  <span id="krSpiele"></span></div>
+  <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
+  <div id="bdTool" class="hide"></div>
+  <section id="mtTools" class="hide"></section>
+  <section class="mtchat hide"  id="mtchat" aria-labelledby="mtchath"></section>
+  <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
+  <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
   <div id="botTools" class="hide">
    <div id="botEndPanel" class="hide"></div>
    <section id="botDetail"></section>
@@ -2185,8 +2187,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:713a0077f5-->
-<script nonce="__NONCE__" src="__STJS__?v=3e6bb55470"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:63c07a60e7-->
+<script nonce="__NONCE__" src="__STJS__?v=971e7930a6"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

@@ -27,7 +27,7 @@ async function one(browser,out,width,height,theme,lang){
    const t=id==='game'?{id,ic:id,action:id,due:true}:C.find(t=>t.id===id);t.min=1;if(id==='tac'){t.target=2;t.theme='mateIn1'}if(id==='opening')t.lesson.stage='see';return t})
   ls.set('ot-today',JSON.stringify(P));setView('heute')},ids)
  const solve=()=>p.evaluate(async()=>{for(let i=0;TC.state==='try';i++){if(i>400)throw Error('Aufgabe endet nicht: '+[TC.p.id,TC.step,TC.sol,TC.busy,TC.g.fen()]);if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4));document.querySelector('#lessonPromotion [data-promote=q]')?.click()}await new Promise(r=>setTimeout(r,25))}})
- const task=async()=>{await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);await solve();await p.waitForFunction(()=>TC.done)},next=()=>p.locator('#navnext')
+ const task=async()=>{await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);await solve();await p.waitForFunction(()=>TC.done)},next=()=>p.locator('#prepb')
  const back=()=>p.evaluate(()=>[...document.querySelectorAll('#trainingBack,#spback')].find(b=>b.getClientRects().length)?.title)
  const mate=()=>p.evaluate(()=>{side='w';flip=false;game.load_pgn('1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6');draw();playTap('h5');playTap('f7')})
  const analyse=async()=>{await p.waitForFunction(()=>game?.in_checkmate()&&!thinking);await p.waitForTimeout(200);await p.evaluate(()=>{$('hjtoast')?.classList.remove('on');$('playan').click()});await p.waitForFunction(()=>view==='game')}

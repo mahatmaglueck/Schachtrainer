@@ -287,8 +287,8 @@ function coUi() {
     my = game && !game.game_over() && game.turn() == side && !thinking && !CO.busy;
   const prepV = view == 'gegner' && mode == 'prep',
     r = coPlace();
-  // Beim Spielen ist der Trainer der erste Kreis unter dem Brett (71b-partiekreise.js).
-  r.classList.toggle('hide', !prepV);
+  // Zu sehen ist nur sein Kreis unter dem Brett (71b-partiekreise.js), die Zeile bleibt als Schalter dahinter.
+  r.classList.add('hide');
   krPaint();
   $('coon').checked = CO.on;
   if (CO.on) {

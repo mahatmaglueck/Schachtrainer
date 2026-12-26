@@ -47,13 +47,18 @@ function mtToolbar(d) {
     );
     boardTools(row, 'match');
     $('mtNotes').onclick = () => mtPanel('notes');
-    b.innerHTML = icon('link') + '<span>' + esc(trRaw('Teilen')) + '</span>';
+    toolCaption('prepb', 'link', trRaw('Teilen'));
+    for (const [id, n] of [
+      ['mtchatt', T('mx.chat')],
+      ['mtNotes', T('mx.notes')],
+    ])
+      $(id).title = $(id).ariaLabel = n;
     b.setAttribute('aria-controls', 'mtTools');
     a.classList.remove('pri');
     b.classList.remove('pri');
   }
   const done = d.status === 'done';
-  a.innerHTML = icon(done ? 'chart' : 'flag') + '<span>' + esc(done ? trRaw('Analyse') : T('mx.end')) + '</span>';
+  toolCaption('prepa', done ? 'chart' : 'flag', done ? trRaw('Analyse') : T('mx.end'));
   a.disabled = MT.busy || (done && !rnMatch(d));
   b.disabled = !!MT.busy;
   $('mtchatt').classList.toggle('hide', !tchOn());

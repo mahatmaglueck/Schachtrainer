@@ -65,7 +65,7 @@ function pop() {
         ? ''
         : `<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx">${t ? `<button type="button" class="sayx" data-sayx="gegner" aria-label="Schließen">${icon('x')}</button>` : ''}<b>${esc(c.n)}</b>${t ? `<p class="clamp">${t}</p>` : ''}${stl}</div></div>`;
     lb = `Du spielst ${side == 'w' ? 'Weiß' : 'Schwarz'}`;
-    sd = h.length ? 'Zug ' + Math.ceil(h.length / 2) : '';
+    $('oprogtx').textContent = h.length ? 'Zug ' + Math.ceil(h.length / 2) : '';
     const ckh = ckHtml();
     if (!h.length) {
       tx = ob(SP.say ? esc(SP.say) : '');

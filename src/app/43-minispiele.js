@@ -877,7 +877,7 @@ function mgCardMain() {
   $('prepa').disabled = false;
   const own = S.res && S.bridge != null && d.na;
   $('prepb').classList.toggle('hide', !own);
-  if (own) $('prepb').textContent = T('gr.own');
+  if (own) krKnopf('prepb', T('gr.own'));
   // Regeln und Auswertung stehen ganz da. Zurück führt der Pfeil oben.
   $('otext').querySelector('.cobub .clamp')?.classList.remove('clamp');
 }

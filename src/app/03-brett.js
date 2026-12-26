@@ -129,24 +129,23 @@ function navGo(d) {
 function navUi() {
   const nv = $('nav');
   if (!nv) return;
-  const show = !['idle'].includes(mode) && !!(vwOwn() || vwG());
-  nv.classList.toggle('trk', mode == 'learn' || mode == 'game');
   if (mode === 'discuss' || mode === 'gm') {
     const shown = mode === 'gm' ? GMR : RN,
       end = mode === 'gm' ? GMR.max : RN.labels.length - 1;
     nv.classList.remove('hide');
-    $('navnext').classList.add('hide');
     $('vlbl').classList.remove('hide', 'view');
     if (mode === 'gm' && GMR.vr) {
       const v = GMR.study.vars[GMR.vr.k];
       $('vlbl').textContent = aiVarLabel(GMR);
       $('bf').disabled = $('bp').disabled = false;
       $('bn').disabled = $('bl').disabled = GMR.vr.n === v.uci.length;
+      navSpur(GMR.vr.n, v.uci.length);
       return;
     }
     $('vlbl').textContent = shown.labels[shown.i];
     $('bf').disabled = $('bp').disabled = !shown.i;
     $('bn').disabled = $('bl').disabled = shown.i === end;
+    navSpur(shown.i, end);
     return;
   }
   let k, n, san;
@@ -173,14 +172,11 @@ function navUi() {
     n = TC.vh.length;
     san = TC.vh.map(m => m.san);
   } else {
+    // Lernstellungen und Naschspiele haben keine Züge zum Blättern. Die Leiste steht trotzdem da, damit jedes Brett gleich aussieht.
     const g = vwG();
-    if (!g) {
-      nv.classList.add('hide');
-      return;
-    }
     n = vwLen(g);
-    k = vwCur();
-    san = vwOk() ? VW.sans : g == 'line' ? line.san.slice(0, n) : g.history();
+    k = g ? vwCur() : 0;
+    san = !g ? [] : vwOk() ? VW.sans : g == 'line' ? line.san.slice(0, n) : g.history();
   }
   const ok = vwOk(),
     gg = vwG(),
@@ -204,30 +200,40 @@ function navUi() {
   }
   $('vlbl').innerHTML = esc(lbl) + (ok ? ' <small>· ansehen</small>' : '');
   $('vlbl').classList.toggle('view', ok);
-  {
-    const nx = tacNavNext(),
-      b = $('navnext');
-    b.classList.toggle('hide', !nx);
-    $('otrack').classList.toggle('hide', nx);
-    $('vlbl').classList.toggle('hide', nx);
-    if (nx) {
-      const end = TC.p?.lp?.travel || TC.p?.lp?.capture || TC.own || epRun?.done ? null : tacEnd();
-      b.textContent =
-        (TC.p?.lp && TC.state === 'show'
-          ? T('skill.retry')
-          : TC.p?.lp?.travel || TC.p?.lp?.capture
-            ? lessonNextLabel(TC.p.lp)
-            : epRun?.done
-              ? T('tab.hero')
-              : TC.own
-                ? 'Nächster Fehler'
-                : end?.t || 'Nächste Aufgabe') + (end?.home ? '' : ' ›');
-      b.onclick = () => tacB();
-    }
-  }
   $('bf').disabled = $('bp').disabled = !k;
   $('bn').disabled = $('bl').disabled = k >= n;
-  if (show) nv.classList.remove('hide');
+  // Naschspiele zeichnen ihr eigenes Brett, dort gibt es keine Seite zum Drehen.
+  $('bflip').disabled = mode === 'mini' && !!MGS.g?.na;
+  navSpur(k, n);
+  nv.classList.toggle('hide', mode === 'idle');
+}
+function navSpur(k, n) {
+  $('ntrack').innerHTML =
+    `<i class="zline"></i><span class="zcur" data-ui="left" style="--ui-left:${n ? (k / n) * 100 : 0}%"></span>`;
+  $('ntrack').dataset.n = n;
+}
+// Tipp auf den Regler: zu diesem Zug springen, in jedem Modus auf seinem eigenen Weg.
+function navZu(i) {
+  if (mode === 'learn') {
+    ply = i;
+    return draw();
+  }
+  if (mode === 'game') return gnav(() => i);
+  if (mode === 'discuss') return rnGo(i);
+  if (mode === 'gm') {
+    if (!GMR.vr && GMR.state !== 'run' && GMR.state !== 'think') gmGo(i);
+    return;
+  }
+  if (mode === 'tactic' && vwOwn()) {
+    tacStop();
+    return tacView(i);
+  }
+  if (mode === 'prep' && vwOwn()) {
+    navGo('f');
+    for (let j = 0; j < i; j++) navGo(1);
+    return;
+  }
+  vwSet(i);
 }
 function curFen() {
   if (vwOk()) return VW.fens[VW.k];
@@ -747,15 +753,6 @@ function draw() {
     move: !strategyField(),
     onTap: n => tap(n, parse(curFen())),
   });
-  if (!$('otrack').dataset.init) {
-    $('otrack').dataset.init = 1;
-    $('otrack').onclick = e => {
-      if (mode != 'learn') return;
-      const r = $('otrack').getBoundingClientRect();
-      ply = Math.max(0, Math.min(olLimit(), Math.round(((e.clientX - r.left) / r.width) * olLimit())));
-      draw();
-    };
-  }
   animate(B);
   ['bp', 'bn'].forEach(
     id => ($(id).disabled = mode != 'learn' && mode != 'prep' && !(mode == 'game' && GV.sub == 'review' && GV.loaded)),

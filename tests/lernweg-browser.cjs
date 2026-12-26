@@ -60,7 +60,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.equal(await p.evaluate(()=>tdPlan().tasks[0].action),'probe');if(de)assert.match(await p.locator('#tdRow-train').innerText(),/Lernprobe[\s\S]*6 Min/);await clean(p);await wide(p,'Neuling');await shot(p,'neuling')
   await p.locator('#tdgo').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try');assert.equal(await p.evaluate(()=>TC.p.lp.total),6);await wide(p,'Probe');await shot(p,'probe')
   const solve=wrong=>p.evaluate(w=>{if(w)TC.help=true;const go=()=>{if(TC.state!=='try')return;if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))}setTimeout(go,60)};go()},wrong)
-  for(let i=0;i<3;i++){await p.waitForFunction(n=>TC.p?.lp?.probe&&TC.state==='try'&&TC.p.lp.number===n,i+1);await solve(i>0);await p.waitForFunction(()=>TC.state==='solved');await p.locator('#prepb:visible,#navnext:visible').first().click()}
+  for(let i=0;i<3;i++){await p.waitForFunction(n=>TC.p?.lp?.probe&&TC.state==='try'&&TC.p.lp.number===n,i+1);await solve(i>0);await p.waitForFunction(()=>TC.state==='solved');await p.locator('#prepb:visible').first().click()}
   await p.waitForFunction(()=>lpLoad().probe.finished);const t=await p.evaluate(()=>{const P=tdPlan().tasks;return[P[0].done,P[0].target,P.length>1,lpFirst()]});assert.deepEqual(t,[true,3,true,false],'Nach zwei Fehlversuchen Schluss, dann der übrige Plan')
   assert.deepEqual(p.errors,[])
  }finally{await p.close()}

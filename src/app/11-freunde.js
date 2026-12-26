@@ -342,7 +342,7 @@ async function mtWithdraw() {
   if (!d || d.status != 'open' || !d.my) return;
   if (!MT.sure) {
     MT.sure = true;
-    $('prepa').textContent = T('mt.open.withdrawq');
+    krKnopf('prepa', T('mt.open.withdrawq'));
     setTimeout(() => {
       MT.sure = false;
       if (mode == 'match') mtCard();
@@ -365,7 +365,7 @@ async function mtResign() {
   if (!d || d.status != 'active') return;
   if (!MT.sure) {
     MT.sure = true;
-    $('prepa').textContent = T('mt.resign.q');
+    krKnopf('prepa', T('mt.resign.q'));
     setTimeout(() => {
       MT.sure = false;
       if (mode == 'match') extRow(T('mt.resign'), T('mt.copy'));

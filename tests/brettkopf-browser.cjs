@@ -81,13 +81,13 @@ async function one(browser,out,width,height,theme){
   for(let i=0;i<2;i++){await p.waitForFunction(i=>TC.state==='try'&&!TC.busy&&TC.step===2*i+1,i);await p.evaluate(()=>{const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})}
   await p.waitForFunction(()=>TC.state==='solved'&&!TC.busy);await p.waitForTimeout(200);await shot('geloest')
   const done=()=>p.evaluate(()=>{const seen=e=>e.getClientRects().length>0,q=s=>[...document.querySelectorAll(s)].filter(seen),x=document.querySelector('#otext .cotx p')
-   return{bars:q('#nav .zarr').length,own:q('#otext [data-sv],#otext .comore').length,cut:x.scrollHeight>x.clientHeight+2,why:x.innerText.length>60,next:q('#navnext,#prepb').map(e=>e.id),tools:q('#preprow button').map(e=>e.id),gold:q('main .pri').length,moves:q('#otext [data-sk]').length,now:q('#otext [aria-current]').map(e=>e.dataset.sk)}})
-  assert.deepEqual(await done(),{bars:4,own:0,cut:false,why:true,next:['navnext'],tools:['tacChat','prepshare'],gold:1,moves:4,now:['4']},'Gelöst '+at)
+   return{bars:q('#nav .zarr').length,own:q('#otext [data-sv],#otext .comore').length,cut:x.scrollHeight>x.clientHeight+2,why:x.innerText.length>60,next:q('#prepb').map(e=>e.id),tools:q('#preprow button').map(e=>e.id),gold:q('main .pri').length,moves:q('#otext [data-sk]').length,now:q('#otext [aria-current]').map(e=>e.dataset.sk)}})
+  assert.deepEqual(await done(),{bars:5,own:0,cut:false,why:true,next:['prepb'],tools:['tacChat','prepshare','prepb'],gold:1,moves:4,now:['4']},'Gelöst '+at)
   assert.deepEqual(await p.evaluate(measure),[],'Gelöst '+at)
   // Blättern über die Zugleiste und über die Zugfolge zeigt dieselbe Stellung
   await p.locator('#bp').click();assert.deepEqual((await done()).now,['3']);await p.locator('#otext [data-sk="1"]').click();assert.deepEqual(await p.evaluate(()=>[TC.vi,document.querySelector('#bp').disabled]),[1,false])
   await p.locator('#bf').click();assert.equal(await p.evaluate(()=>TC.vi),0);await p.locator('#bl').click();assert.equal(await p.evaluate(()=>TC.vi),4)
-  await p.locator('#navnext').click();await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);assert.ok(await p.locator('#prepa').isVisible()&&await p.locator('#prepb').isVisible(),'Neue Aufgabe: Tipp und Überspringen sind wieder da')
+  await p.locator('#prepb').click();await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);assert.ok(await p.locator('#prepa').isVisible()&&await p.locator('#prepb').isVisible(),'Neue Aufgabe: Tipp und Überspringen sind wieder da')
   assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}
 }

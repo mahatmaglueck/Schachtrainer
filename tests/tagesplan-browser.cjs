@@ -94,7 +94,7 @@ async function one(browser,out,hero,width,height,theme,lang){
   for(let i=0;i<8;i++){
    await p.waitForFunction(n=>TC.p?.lp?.probe&&TC.state==='try'&&TC.p.lp.number===n,i+1)
    assert.equal(await p.evaluate(()=>TC.p.lp.total),i<6?6:10,'Stellung '+(i+1));if(i===6){await fits(p);await shot(p,'probe')}
-   await solve(i===7);await p.waitForFunction(()=>TC.state==='solved');await p.locator('#prepb:visible,#navnext:visible').first().click()
+   await solve(i===7);await p.waitForFunction(()=>TC.state==='solved');await p.locator('#prepb:visible').first().click()
   }
   await p.waitForFunction(()=>lpLoad().probe.finished)
   assert.deepEqual(await p.evaluate(()=>{const s=lpLoad(),t=tdPlan().tasks[0];return[s.probe.level,s.probe.cards.length,t.done,t.target]}),[1200,8,true,8],'Letzte sicher gelöste Stufe')
