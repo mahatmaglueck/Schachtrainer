@@ -10572,17 +10572,15 @@ function tacEnd() {
 // Der goldene Knopf nach der Lösung sagt, was kommt.
 function tacWeiter() {
   const end = TC.p?.lp?.travel || TC.p?.lp?.capture || TC.own || epRun?.done ? null : tacEnd();
-  return (
-    (TC.p?.lp && TC.state === 'show'
-      ? T('skill.retry')
-      : TC.p?.lp?.travel || TC.p?.lp?.capture
-        ? lessonNextLabel(TC.p.lp)
-        : epRun?.done
-          ? T('tab.hero')
-          : TC.own
-            ? trRaw('Nächster Fehler')
-            : end?.t || trRaw('Nächste Aufgabe')) + (end?.home ? '' : ' ›')
-  );
+  return TC.p?.lp && TC.state === 'show'
+    ? T('skill.retry')
+    : TC.p?.lp?.travel || TC.p?.lp?.capture
+      ? lessonNextLabel(TC.p.lp)
+      : epRun?.done
+        ? T('tab.hero')
+        : TC.own
+          ? trRaw('Nächster Fehler')
+          : end?.t || trRaw('Nächste Aufgabe');
 }
 const tacNavNext = () =>
   mode == 'tactic' && !!TC.done && !!window.__SERVER && !(TC.own && TC.own.list && TC.own.i >= TC.own.list.length);
