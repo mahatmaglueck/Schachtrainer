@@ -141,7 +141,8 @@ function bgMeldung(b) {
     bgSagen('akku', m.akku);
   } else if (m?.taste != null) bgSagen('taste', m.taste);
 }
-const bgKann = () => !!navigator.bluetooth?.requestDevice;
+// Opera am Android bietet die Funktion an, lehnt sie aber erst beim Tippen ab (Protokoll von René, 26.12.2026). BG.unfaehig merkt sich das.
+const bgKann = () => !BG.unfaehig && !!navigator.bluetooth?.requestDevice;
 // Was der Browser zur Auswahl stellt: Bretter nach Name oder Herstellerkennung, auf Wunsch alles in der Nähe.
 async function bgAuswahl(ble, alle) {
   const optionalServices = [...new Set(ble.flatMap(t => t.dienst))],
@@ -190,6 +191,10 @@ async function bgVerbinden(wahl = 'chessnut', alle = false) {
     } catch (e) {
       const ms = Math.round(performance.now() - auf);
       bgNotiz('·', 'Auswahl zu nach ' + ms + ' ms');
+      if (/not supported/i.test(e.message)) {
+        BG.unfaehig = true;
+        throw Object.assign(e, { bg: 'bg.nobt' });
+      }
       // So schnell bricht niemand ab: Der Browser hat das Fenster selbst geschlossen, meist fehlt ihm eine Berechtigung.
       throw e.name === 'NotFoundError' && ms < BG_BLITZ ? Object.assign(e, { bg: 'bg.flash' }) : e;
     } finally {
@@ -269,7 +274,8 @@ document.addEventListener('click', e => {
     .catch(x => {
       if (x.bg === 'bg.fail') stErr(x);
       // Wer die Auswahl selbst schließt, braucht keine Erklärung. Sonst hilft die Seite weiter.
-      if (x.bg !== 'bg.none') bgPage(T(x.bg));
+      if (x.bg !== 'bg.none') bgPage(x.bg === 'bg.nobt' ? '' : T(x.bg));
+      if (BG.unfaehig) krPaint();
     });
 });
 
@@ -371,7 +377,8 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
               })
               .catch(e => {
                 if (e.bg === 'bg.fail') stErr(e);
-                note = T(e.bg);
+                // Kann der Browser es gar nicht, sagt das schon die Seite selbst.
+                note = e.bg === 'bg.nobt' ? '' : T(e.bg);
                 if (el.isConnected) paint();
                 $(b.id)?.focus({ preventScroll: true });
               });

@@ -48,6 +48,8 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>goOn());await p.waitForFunction(()=>res.length===2)
 
   // Fortschritt zurücksetzen: das Gefährlichste. Abbrechen löscht nichts.
+  // Der erste Eintrag der Prüfungen kommt etwas später dazu. Erst danach ist der Stand ruhig.
+  await p.evaluate(()=>{exState();hjSave()});await p.waitForFunction(()=>JSON.parse(ls.get('ot-hero')).exam?.__init);
   const hero=await p.evaluate(()=>ls.get('ot-hero'));await from();await p.evaluate(()=>stgResetAsk());await fits('askw');await shot('bestaetigen');await p.locator('#askw [data-no]').click();assert.equal(await p.evaluate(()=>ls.get('ot-hero')),hero);await back('Zurücksetzen')
   // Aufgeben gegen einen Bot
   await p.evaluate(()=>{SP.c='lotte';ls.set('ot-char','lotte');side='w';setView('spiel');setMode('play',true)});await p.waitForFunction(()=>mode==='play'&&!thinking&&game)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.92.2 – 2026-12-26
+
+- Echtes Brett: Kann ein Browser kein Bluetooth auf Webseiten, zum Beispiel Opera auf Android, sagt die App das jetzt klar und blendet die Bluetooth-Knöpfe aus.
+
 ## 1.92.1 – 2026-12-26
 
 - Echtes Brett: Rät dein Trainer, einen Zug zurückzunehmen, leuchtet er auf dem Brett. Stellst du die Figur zurück, ist der Zug zurückgenommen. Auch seine Tipps leuchten dort.
