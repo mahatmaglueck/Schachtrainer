@@ -511,6 +511,15 @@ Bis das Programm geladen ist, steht nur das Startbild da (`#ladeBild` in `traine
 
 „Trainieren“ und „Spielen“ tragen denselben Kopf wie „Heute“ (`seitenKopf`, René, 26.12.2026): ein Bild mit goldener Zeile, großer Überschrift, einem Satz und genau einem goldenen Knopf. Lage, Höhe und Schrift kommen von „Heute“, das Vorbild bleibt unverändert. Die goldene Zeile nennt die Seite, ein eigener Seitentitel darüber entfällt. Am Rechner steht der Knopf rechts unten, am Handy neben dem Satz. Ein Rahmen um das Bild entfällt. `tests/seiten-browser.cjs` vergleicht die Köpfe in jeder Größe.
 
+### Mitlesen in Geschichten
+
+Das Bild der offenen Szene bleibt oben stehen (`.mitB`), der Text gleitet dahinter weg (`31d-mitlesen.js`, René, 26.12.2026). Das gilt in Kapiteln, bei Minispielen und im Reisetagebuch, noch nicht im Prolog.
+
+- Still läuft der Text nach dreieinhalb Sekunden knapp unter dem Lesetempo (elf Zeichen je Sekunde). Ist der Rest ganz zu sehen, bleibt er stehen.
+- Ein Tipp auf einen Absatz liest ab dort vor (`vlAb`), noch einer macht Pause. Das Zeichen `.vlHier` steht über der Zeile und verdeckt kein Wort. Der Text folgt der Stimme, der gelesene Absatz verschwindet hinter dem Bild. Ohne Aufnahme hält der Tipp nur das Gleiten an oder lässt es weiterlaufen.
+- Wer selbst scrollt, übernimmt. Still bleibt es dann stehen, beim Vorlesen folgt der Text erst wieder ab dem nächsten Absatz.
+- Bei weniger Bewegung im System gleitet nichts.
+
 ### Elektronische Bretter
 
 - Die App spricht nur mit `BG` (`71-brettgeraet.js`). Was eine Marke besonders macht, steht in ihrem Treiber (`BG_TREIBER`): Namen, Merkmale, Startbefehle, `lesen` und `licht`. Eine neue Marke ist ein neuer Eintrag, sonst ändert sich nichts.

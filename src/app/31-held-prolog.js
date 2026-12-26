@@ -643,7 +643,11 @@ function hjRenderCh(el, c) {
     return;
   }
   const a = c.side ? hjSideActive(c) : hjActive();
-  let h = `<button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron', 'tdLeft')} <span>${esc(HJ.diary ? T('journey.diary') : T('tab.hero'))}</span></button>${hjImg(c.steps[0].k, c.ico, c.g, 'big')}<p class="hjact">${esc(HL(c, 'act'))} · ${c.side ? esc(hjSideLbl(c)) : HJT('chapter') + ' ' + (HCH.indexOf(c) + 1)}</p><h2 class="hjtitle">${esc(HL(c, 't'))}</h2>${hjChapterSkills(c)}`;
+  // Die Szene, die offen ist. Bei der ersten bleibt das Kapitelbild beim Lesen oben stehen, alle anderen haben ein eigenes.
+  const lesen = c.steps.find(s => HJ.read === s.k) || (a && c.steps.find(s => s.k === a.k)),
+    kopf = hjImg(c.steps[0].k, c.ico, c.g, 'big'),
+    bild = lesen === c.steps[0] ? `<div class="mitB">${kopf}</div>` : kopf;
+  let h = `<button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron', 'tdLeft')} <span>${esc(HJ.diary ? T('journey.diary') : T('tab.hero'))}</span></button>${bild}<p class="hjact">${esc(HL(c, 'act'))} · ${c.side ? esc(hjSideLbl(c)) : HJT('chapter') + ' ' + (HCH.indexOf(c) + 1)}</p><h2 class="hjtitle">${esc(HL(c, 't'))}</h2>${hjChapterSkills(c)}`;
   c.steps.forEach(s => {
     const done = HJ.s.done[s.k],
       cur = a && a.k == s.k,
@@ -655,7 +659,8 @@ function hjRenderCh(el, c) {
     }
     h += `<div class="hjsc${cur ? ' cur' : ''}"><button class="hjsct" data-hjread="${s.k}"><b>${done ? '✓ ' : ''}${esc(HL(s, 't'))}</b>${s.task.type == 'duel' && done ? hjStars(HJ.s.stars[s.k]) : ''}<span>${show ? '▴' : '▾'}</span></button>`;
     if (show) {
-      if (s !== c.steps[0]) h += `<div class="hjscn"><img alt="" data-src="${hjPic(s.k)}"></div>`;
+      if (s !== c.steps[0])
+        h += `<div class="mitB"><div class="hjscn"><img alt="" data-src="${hjPic(s.k)}"></div></div>`;
       h +=
         vlButton(s.k) +
         HL(s, 'story')
@@ -718,6 +723,7 @@ function hjRenderCh(el, c) {
   hjImgs(el);
   hjBind(el);
   vlBind(el);
+  if (lesen) mlStart(lesen.k, el.querySelector(`.hjsc:has([data-hjread="${lesen.k}"])`));
   $('hjback').onclick = () => {
     HJ.open = null;
     JR.at[jrKey()] ||= { td: (c.side ? 'ev-' : 'ch-') + c.id, y: 0 };

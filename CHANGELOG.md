@@ -7,6 +7,8 @@
 - Echtes Brett: Neben Chessnut stehen jetzt Millennium (ChessLink, eONE) und Square Off (Pro, Kingdom Set) zur Wahl. Sie sind nach öffentlichen Beschreibungen gebaut und noch an keinem echten Brett ausprobiert. Deshalb steht „ungeprüft“ dabei. Geprüft ist bisher das Chessnut Go.
 - Square Off meldet nur, welche Felder besetzt sind. Beim Schlagen nimmst du deshalb die fremde Figur vom Feld, bevor deine dort steht. Eine Umwandlung wird auf diesem Brett immer eine Dame.
 - Echtes Brett: Endet die Partie mit dem Zug des Gegners, etwa durch Matt, leuchtet auch dieser letzte Zug.
+- Geschichten: Das Titelbild bleibt beim Lesen oben stehen, und der Text gleitet ganz langsam dahinter weg. Wer selbst scrollt, übernimmt.
+- Geschichten: Tippe auf einen Absatz, und ab dort wird vorgelesen. Ein Tonzeichen zeigt die Stelle, der Text wandert mit der Stimme mit. Noch ein Tipp macht Pause.
 - „Spielen“: Ganz oben stehen jetzt deine offenen Partien, jede mit ihrer Stellung. Zuerst die, in denen du am Zug bist, dann die angefangene Botpartie, dann die, in denen du wartest. Auch Einladungen stehen dort. Ist nichts offen, fehlt die Reihe.
 - „Spielen“: Unter „Plattformen“ steht jetzt auch Nextcloud. Die Kachel führt zur Suche nach Leuten in deiner Nextcloud. Die Reihenfolge ist Turnier, Lichess, Chess.com, Nextcloud, E-Brett. Wer selbst sortiert hat, behält seine Reihenfolge.
 - „Spielen“: Die Minispiele haben eine eigene Reihe. Von dort geht es direkt ans Brett und wieder zurück zur selben Karte.

@@ -67,7 +67,15 @@ function vlPaint() {
         `<span>${esc(T(on ? 'voice.pause' : mine ? 'voice.go' : 'voice.play'))}</span>`;
     if (b.__vl !== html) b.innerHTML = b.__vl = html;
   });
-  document.querySelectorAll('[data-vl]').forEach(p => p.classList.toggle('vlOn', p.dataset.vl === VL.id));
+  document.querySelectorAll('[data-vl]').forEach(p => {
+    const an = !!VL.id && p.dataset.vl === VL.id,
+      hier = p.querySelector('.vlHier');
+    p.classList.toggle('vlOn', an);
+    // Das Zeichen steht an dem Absatz, der gerade zu hören ist.
+    if (!an) return hier?.remove();
+    if (!hier) p.insertAdjacentHTML('beforeend', '<span class="vlHier" data-still aria-hidden="true"></span>');
+    p.querySelector('.vlHier').innerHTML = icon(VL.au.paused ? 'pause' : 'sound');
+  });
 }
 function vlStop() {
   const au = VL.au;
@@ -84,7 +92,7 @@ function vlTo(p) {
   VLB.q = [];
   VL.au.muted = false;
   vlRun(p.dataset.vl);
-  p.scrollIntoView({ block: 'nearest' });
+  mlFolgen(p);
 }
 function vlRun(id) {
   VL.id = id;
@@ -148,8 +156,26 @@ function vlTap(b) {
   VL.au.muted = false;
   vlRun(k + '-ton');
 }
+function vlAb(p, b) {
+  if (VL.k === b.dataset.vlplay && VL.id === p.dataset.vl) return vlTap(b);
+  vlInit();
+  VL.k = b.dataset.vlplay;
+  vlTo(p);
+}
 function vlBind(el) {
   el.querySelectorAll('[data-vlplay]').forEach(b => (b.onclick = () => vlTap(b)));
+  // Ein Tipp auf einen Absatz liest ab dort vor (Wunsch von René, 26.12.2026). Noch einmal darauf: Pause.
+  el.querySelectorAll('[data-vl]').forEach(p => {
+    const b = [...el.querySelectorAll('[data-vlplay]')].find(b => b.parentElement.contains(p)),
+      kann = !!b && !!VL_FILES[p.dataset.vl];
+    p.classList.toggle('vlKann', kann);
+    if (kann) p.title = T('voice.from');
+    p.onclick = e => {
+      if (e.target.closest('a,button') || String(getSelection())) return;
+      if (kann) vlAb(p, b);
+      else if (ML.el?.contains(p)) mlTipp();
+    };
+  });
   vlPaint();
 }
 /* Trainer und Gegner sprechen am Brett. Lob, Kritik und Schlusswort des Trainers haben feste
