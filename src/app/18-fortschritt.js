@@ -330,7 +330,7 @@ function blTeile(e) {
     huelle();
   }
   return [...(text || e).children].filter(
-    p => p.matches('p:not(.zbt),.blT,small') && !p.querySelector(fest) && p.textContent.trim(),
+    p => p.matches('p:not(.zbt),.blT,small:not(.coq)') && !p.querySelector(fest) && p.textContent.trim(),
   );
 }
 function coClamp(root) {
@@ -357,7 +357,6 @@ function coClamp(root) {
       k = blKey(e),
       auf = lang && BLAUF[k] === e.textContent;
     let b = e.querySelector('.comore');
-    e.classList.toggle('blZu', lang && !auf);
     if (!lang) {
       b?.remove();
       continue;

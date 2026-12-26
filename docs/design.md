@@ -483,6 +483,10 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 
 Was der Trainer an einem Brett sagt, steht nie als bloßer Text da, sondern in seiner Blase mit Gesicht, Namen und ✕ (René, 26.12.2026). Überschrift und Farbe am Zug stehen darüber. Analyse (`#zcob`) und Lernkarten (`#ocob`) nutzen dafür `blasePaint`, das Gesicht zeigt, wie es läuft. Aussagen ohne Sprecher, etwa zum Stand einer Partie gegen Freunde, bleiben schlichter Text.
 
+### „Neue Partie“ gegen Freunde
+
+Neben einer Partie gegen Freunde stehen „Neue Partie“ und die anderen Partien nicht unter dem Brett, sondern hinter dem Pluszeichen in der runden Reihe (`mtNeu`, René, 26.12.2026). Offen ist immer nur eins: Chat, Werkzeug oder „Neue Partie“.
+
 ### Höchstens drei Zeilen
 
 Jede Sprechblase zeigt höchstens drei Zeilen Rede, auch bei Trainer und Bots (René, 26.12.2026). Längere tragen am Ende der letzten Zeile das Aufklappzeichen (`.comore`, 44 px). `coClamp` erledigt das für alle Blasen von selbst. Knöpfe, Aufklappzeilen, Lösung und Zugrecht zählen nicht mit und bleiben sichtbar. Aufgeklappt bleibt eine Blase, bis sie etwas Neues sagt. Die Stimme liest immer den ganzen Text.

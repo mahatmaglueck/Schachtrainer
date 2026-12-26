@@ -331,6 +331,7 @@ textarea{width:100%;height:150px;margin-top:var(--sp-2);font:var(--fs-xs)/1.4 ui
 .tsl button{flex:0 0 auto;width:auto;min-width:var(--tap);min-height:var(--tap);margin:0;border:1px solid var(--line);background:transparent;color:inherit;border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.75) var(--sp-2);cursor:pointer;font:inherit;font-size:var(--fs-s)}
 .tsl button.op{color:var(--mute)}body .tsl button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:var(--fw-b)}.tsl i{font-style:normal;font-size:var(--fs-xs);color:var(--mute);margin-left:var(--sp-1)}
 .fairhint{margin-top:var(--sp-3);font-size:var(--fs-xs)}
+body:not(.spsel) #so-friends.mtZu{display:none}.mtAlle{display:block;margin:var(--sp-3) 0 var(--sp-2)}
 .mtnew{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3);margin:0 0 var(--sp-3);background:var(--card)}.mtnew input{width:100%;box-sizing:border-box;margin:var(--sp-2) 0 calc(var(--sp-1) * 1.5);padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 2.5);border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font:var(--fs-m) var(--font-ui)}
 .mtres{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5);margin:var(--sp-1) 0 var(--sp-2)}.mtnew .seg{margin:calc(var(--sp-1) * 1.5) 0 calc(var(--sp-1) * 2.5)}.chr.turn{border-color:var(--acc)}.chr .mts{display:block;color:var(--mute);font-size:var(--fs-s);margin-top:calc(var(--sp-1) * 0.5)}.chr.turn .mts{color:var(--acc);font-weight:var(--fw-b)}
 .mthint{font-size:var(--fs-xs);color:var(--mute);margin:var(--sp-2) 0 0}
@@ -691,10 +692,10 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 :is(#zcob,#ocob).cobub{margin:var(--sp-2) 0;cursor:inherit}:is(#zcob,#ocob).an .ztext{margin-top:var(--sp-1)}:is(#zcob,#ocob) .ztext b:not(:is(.cotx,.obtx)>b){display:inline;color:inherit;font-size:inherit}:is(#zcob,#ocob)>.coav{overflow:hidden}:is(#zcob,#ocob)>.coav>.krBild{width:100%;height:100%}
 :is(#zcob,#ocob):not(.an){display:block;margin:0}:is(#zcob,#ocob):not(.an)>.coav,:is(#zcob,#ocob):not(.an)>.cotx>:is(b,.sayx){display:none}body :is(#zcob,#ocob):not(.an)>.cotx{padding:0;background:none;box-shadow:none}:is(#zcob:has(#ztext:empty),#ocob:has(#otext:empty)){display:none}
 .cobub.sayZu,.obub.sayZu>.obtx>:is(p,.sayx){display:none}
-:is(.bl1,.bl2,.bl3){display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.bl1{-webkit-line-clamp:1}.bl2{-webkit-line-clamp:2}.bl3{-webkit-line-clamp:3}:is(.cotx,.obtx) .blWeg,.blZu [data-lp-report]{display:none}.blEnde{padding-right:var(--sp-5)}.blT.blEnde{display:block}.blT:is(.bl1,.bl2,.bl3){display:-webkit-box}
+:is(.bl1,.bl2,.bl3){display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.bl1{-webkit-line-clamp:1}.bl2{-webkit-line-clamp:2}.bl3{-webkit-line-clamp:3}:is(.cotx,.obtx) .blWeg{display:none}.blEnde{padding-right:var(--sp-5)}.blT.blEnde{display:block}.blT:is(.bl1,.bl2,.bl3){display:-webkit-box}
 /* Aufklappzeichen: 44 px groß, liegt am Ende der letzten Zeile und braucht selbst keinen Platz. */
 .comore{position:relative;display:grid;place-items:end;width:var(--tap);height:var(--tap);margin:calc(-1 * var(--tap)) 0 0 auto;padding:0 0 var(--sp-1);border:0;background:none;color:var(--acc);cursor:pointer}.comore .ic{width:18px;height:18px}.comore[aria-expanded=true] .ic{transform:rotate(180deg)}
-.coq{display:block;font-size:var(--fs-xs);color:var(--mute);font-style:italic;margin-top:calc(var(--sp-1) * 0.5)}.coq.hide,.coask.hide{display:none}
+.coq{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-xs);color:var(--mute);font-style:italic;margin-top:calc(var(--sp-1) * 0.5)}.coq.hide,.coask.hide{display:none}
 .coask{display:flex;gap:calc(var(--sp-1) * 1.5);margin-top:var(--sp-2)}.coask input{flex:1;min-width:0;padding:calc(var(--sp-1) * 1.75) calc(var(--sp-1) * 2.5);border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--fs-s)}.coask .btn{flex:none;font-size:var(--fs-s);padding:calc(var(--sp-1) * 1.75) var(--sp-3)}
 .cobub.mini{margin:var(--sp-1) 0}.cobub.mini .coav{width:34px;height:34px;font-size:var(--fs-xl)}.cobub.mini .cotx p{font-size:var(--fs-s)}
 .cqu{align-self:flex-end;font-size:var(--fs-xs);color:var(--mute);font-style:italic;text-align:right;margin:calc(var(--sp-1) * 1.5) 0 0}
@@ -1915,7 +1916,7 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 .mtBar .mtDot::after{content:'';width:8px;height:8px}
 :is(#mtTools,#botTools){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);overflow-wrap:anywhere}
 :is(#mtTools,#botTools) pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
-#mtOthers summary,:is(#mtTools,#botTools) summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
+:is(#mtTools,#botTools) summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
 :is(#mtTools,#botTools) details+details{border-top:1px solid var(--line)}
 :is(#mtTools,#botTools) div,.mtCheck{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 :is(#mtTools,#botTools) :is(.btn,select,input[type=text],textarea),.mxEntry,#mtCurrent,.mtchatb .pvlink{min-height:44px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
@@ -11005,7 +11006,7 @@ function mtRender() {
     };
     return;
   }
-  const open = MT.newOpen || !L.length;
+  const open = MT.newOpen || !L.length || (mode === 'match' && MT.neu);
   let h = !open
     ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
     : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">` +
@@ -11018,7 +11019,8 @@ function mtRender() {
       `</div>` +
       `<button class="btn pri" id="mtgo"${MT.pick ? '' : ' disabled'}>${esc(MT.pick ? T('mt.start', { n: MT.pick.name }) : T('mt.startx'))}</button></div>`;
   h += L.length
-    ? `<div class="charlist">` +
+    ? (mode === 'match' ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
+      `<div class="charlist">` +
       L.map(
         d =>
           `<button class="chr${d.status == 'active' && d.myTurn ? ' turn' : ''}${d.id == MT.id && mode == 'match' ? ' on' : ''}" data-m="${d.id}"><span class="ce">${d.my == 'w' ? '♔' : '♚'}</span><span><b>${esc(d.oppName || T('mt.open.short'))}</b><span class="mts">${esc(mtStatus(d))} · ${esc(T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }))}</span></span></button>`,
@@ -11026,9 +11028,6 @@ function mtRender() {
       `</div>`
     : `<p class="hint">${esc(T('mt.none'))}</p>`;
   h += `<p class="mthint">${esc(T('mt.fair'))}</p>`;
-  if (mode === 'match' && mtHasBar() && L.length) {
-    h = `<details id="mtOthers"${open || $('mtOthers')?.open ? ' open' : ''}><summary>${esc(trRaw('Deine Partien'))} · ${L.length}</summary>${h}</details>`;
-  }
   el.innerHTML = h;
   if ($('mtplus'))
     $('mtplus').onclick = () => {
@@ -11429,6 +11428,8 @@ function mtMessage(text) {
 }
 function mtToolsReset() {
   MTool = { panel: '' };
+  MT.neu = false;
+  $('so-friends').classList.remove('mtZu');
   $('mtTools').classList.add('hide');
   $('mtTools').replaceChildren();
   clearTacticTools();
@@ -11494,7 +11495,22 @@ function mtToolbar(d) {
   }
   if (!MTool.loading && !MTool.error && !MT.busy && d.rev != null && MTool.loadedPly !== d.uci.length) mtLoad();
 }
+// Immer nur eins offen: Chat, Werkzeug oder „Neue Partie“.
+function mtNeu(auf = !MT.neu) {
+  if (auf && mtHasBar()) mtPanel('');
+  if (auf && TCH.open) {
+    TCH.open = false;
+    tchRender();
+  }
+  MT.neu = auf;
+  mtRender();
+  krPaint();
+  if (!auf) return;
+  $('so-friends').scrollIntoView?.({ block: 'nearest' });
+  if (!tchSmall()) $('mtq')?.focus({ preventScroll: true });
+}
 function mtPanel(panel) {
+  if (MT.neu) mtNeu(false);
   if (panel && TCH.open) {
     TCH.open = false;
     tchRender();
@@ -17903,7 +17919,7 @@ function blTeile(e) {
     huelle();
   }
   return [...(text || e).children].filter(
-    p => p.matches('p:not(.zbt),.blT,small') && !p.querySelector(fest) && p.textContent.trim(),
+    p => p.matches('p:not(.zbt),.blT,small:not(.coq)') && !p.querySelector(fest) && p.textContent.trim(),
   );
 }
 function coClamp(root) {
@@ -17930,7 +17946,6 @@ function coClamp(root) {
       k = blKey(e),
       auf = lang && BLAUF[k] === e.textContent;
     let b = e.querySelector('.comore');
-    e.classList.toggle('blZu', lang && !auf);
     if (!lang) {
       b?.remove();
       continue;
@@ -50423,7 +50438,18 @@ function krPaint() {
       : '') + bgKnopf('kr', 'menue'),
   );
   krSetzen($('krVornZ'), bgKnopf('kr', 'menue'));
-  krSetzen($('krSpiele'), c ? krPartien(c).join('') : '');
+  // Partie gegen Freunde: „Neue Partie“ und deine anderen Partien stecken hinter dem Pluszeichen (mtNeu).
+  const freund = mode === 'match',
+    neu = T('mt.new');
+  $('so-friends').classList.toggle('mtZu', freund && !MT.neu);
+  krSetzen(
+    $('krSpiele'),
+    c
+      ? krPartien(c).join('')
+      : freund
+        ? `<button type="button" class="kr" data-kr="neu" aria-expanded="${!!MT.neu}" aria-controls="so-friends" aria-label="${esc(neu)}" title="${esc(neu)}">${icon('plus')}</button>`
+        : '',
+  );
 }
 function krSetzen(el, h) {
   if (el.__h === h) return;
@@ -50435,6 +50461,7 @@ $('spKreise').onclick = e => {
   const k = e.target.closest('[data-kr]')?.dataset.kr;
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
+  if (k === 'neu') return mtNeu();
   if (!+k) return;
   pvAnalyse(+k);
   // Zurück geht es in die laufende Partie. Ist noch kein Zug gespielt, gibt es sie noch nicht.

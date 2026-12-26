@@ -6618,7 +6618,7 @@ function mtRender() {
     };
     return;
   }
-  const open = MT.newOpen || !L.length;
+  const open = MT.newOpen || !L.length || (mode === 'match' && MT.neu);
   let h = !open
     ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
     : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">` +
@@ -6631,7 +6631,8 @@ function mtRender() {
       `</div>` +
       `<button class="btn pri" id="mtgo"${MT.pick ? '' : ' disabled'}>${esc(MT.pick ? T('mt.start', { n: MT.pick.name }) : T('mt.startx'))}</button></div>`;
   h += L.length
-    ? `<div class="charlist">` +
+    ? (mode === 'match' ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
+      `<div class="charlist">` +
       L.map(
         d =>
           `<button class="chr${d.status == 'active' && d.myTurn ? ' turn' : ''}${d.id == MT.id && mode == 'match' ? ' on' : ''}" data-m="${d.id}"><span class="ce">${d.my == 'w' ? '♔' : '♚'}</span><span><b>${esc(d.oppName || T('mt.open.short'))}</b><span class="mts">${esc(mtStatus(d))} · ${esc(T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }))}</span></span></button>`,
@@ -6639,9 +6640,6 @@ function mtRender() {
       `</div>`
     : `<p class="hint">${esc(T('mt.none'))}</p>`;
   h += `<p class="mthint">${esc(T('mt.fair'))}</p>`;
-  if (mode === 'match' && mtHasBar() && L.length) {
-    h = `<details id="mtOthers"${open || $('mtOthers')?.open ? ' open' : ''}><summary>${esc(trRaw('Deine Partien'))} · ${L.length}</summary>${h}</details>`;
-  }
   el.innerHTML = h;
   if ($('mtplus'))
     $('mtplus').onclick = () => {
@@ -7042,6 +7040,8 @@ function mtMessage(text) {
 }
 function mtToolsReset() {
   MTool = { panel: '' };
+  MT.neu = false;
+  $('so-friends').classList.remove('mtZu');
   $('mtTools').classList.add('hide');
   $('mtTools').replaceChildren();
   clearTacticTools();
@@ -7107,7 +7107,22 @@ function mtToolbar(d) {
   }
   if (!MTool.loading && !MTool.error && !MT.busy && d.rev != null && MTool.loadedPly !== d.uci.length) mtLoad();
 }
+// Immer nur eins offen: Chat, Werkzeug oder „Neue Partie“.
+function mtNeu(auf = !MT.neu) {
+  if (auf && mtHasBar()) mtPanel('');
+  if (auf && TCH.open) {
+    TCH.open = false;
+    tchRender();
+  }
+  MT.neu = auf;
+  mtRender();
+  krPaint();
+  if (!auf) return;
+  $('so-friends').scrollIntoView?.({ block: 'nearest' });
+  if (!tchSmall()) $('mtq')?.focus({ preventScroll: true });
+}
 function mtPanel(panel) {
+  if (MT.neu) mtNeu(false);
   if (panel && TCH.open) {
     TCH.open = false;
     tchRender();
@@ -13516,7 +13531,7 @@ function blTeile(e) {
     huelle();
   }
   return [...(text || e).children].filter(
-    p => p.matches('p:not(.zbt),.blT,small') && !p.querySelector(fest) && p.textContent.trim(),
+    p => p.matches('p:not(.zbt),.blT,small:not(.coq)') && !p.querySelector(fest) && p.textContent.trim(),
   );
 }
 function coClamp(root) {
@@ -13543,7 +13558,6 @@ function coClamp(root) {
       k = blKey(e),
       auf = lang && BLAUF[k] === e.textContent;
     let b = e.querySelector('.comore');
-    e.classList.toggle('blZu', lang && !auf);
     if (!lang) {
       b?.remove();
       continue;
@@ -46036,7 +46050,18 @@ function krPaint() {
       : '') + bgKnopf('kr', 'menue'),
   );
   krSetzen($('krVornZ'), bgKnopf('kr', 'menue'));
-  krSetzen($('krSpiele'), c ? krPartien(c).join('') : '');
+  // Partie gegen Freunde: „Neue Partie“ und deine anderen Partien stecken hinter dem Pluszeichen (mtNeu).
+  const freund = mode === 'match',
+    neu = T('mt.new');
+  $('so-friends').classList.toggle('mtZu', freund && !MT.neu);
+  krSetzen(
+    $('krSpiele'),
+    c
+      ? krPartien(c).join('')
+      : freund
+        ? `<button type="button" class="kr" data-kr="neu" aria-expanded="${!!MT.neu}" aria-controls="so-friends" aria-label="${esc(neu)}" title="${esc(neu)}">${icon('plus')}</button>`
+        : '',
+  );
 }
 function krSetzen(el, h) {
   if (el.__h === h) return;
@@ -46048,6 +46073,7 @@ $('spKreise').onclick = e => {
   const k = e.target.closest('[data-kr]')?.dataset.kr;
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
+  if (k === 'neu') return mtNeu();
   if (!+k) return;
   pvAnalyse(+k);
   // Zurück geht es in die laufende Partie. Ist noch kein Zug gespielt, gibt es sie noch nicht.

@@ -433,7 +433,7 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 .mtBar .mtDot::after{content:'';width:8px;height:8px}
 :is(#mtTools,#botTools){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);overflow-wrap:anywhere}
 :is(#mtTools,#botTools) pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
-#mtOthers summary,:is(#mtTools,#botTools) summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
+:is(#mtTools,#botTools) summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
 :is(#mtTools,#botTools) details+details{border-top:1px solid var(--line)}
 :is(#mtTools,#botTools) div,.mtCheck{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 :is(#mtTools,#botTools) :is(.btn,select,input[type=text],textarea),.mxEntry,#mtCurrent,.mtchatb .pvlink{min-height:44px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}

@@ -62,7 +62,7 @@ function mtRender() {
     };
     return;
   }
-  const open = MT.newOpen || !L.length;
+  const open = MT.newOpen || !L.length || (mode === 'match' && MT.neu);
   let h = !open
     ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
     : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">` +
@@ -75,7 +75,8 @@ function mtRender() {
       `</div>` +
       `<button class="btn pri" id="mtgo"${MT.pick ? '' : ' disabled'}>${esc(MT.pick ? T('mt.start', { n: MT.pick.name }) : T('mt.startx'))}</button></div>`;
   h += L.length
-    ? `<div class="charlist">` +
+    ? (mode === 'match' ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
+      `<div class="charlist">` +
       L.map(
         d =>
           `<button class="chr${d.status == 'active' && d.myTurn ? ' turn' : ''}${d.id == MT.id && mode == 'match' ? ' on' : ''}" data-m="${d.id}"><span class="ce">${d.my == 'w' ? '♔' : '♚'}</span><span><b>${esc(d.oppName || T('mt.open.short'))}</b><span class="mts">${esc(mtStatus(d))} · ${esc(T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }))}</span></span></button>`,
@@ -83,9 +84,6 @@ function mtRender() {
       `</div>`
     : `<p class="hint">${esc(T('mt.none'))}</p>`;
   h += `<p class="mthint">${esc(T('mt.fair'))}</p>`;
-  if (mode === 'match' && mtHasBar() && L.length) {
-    h = `<details id="mtOthers"${open || $('mtOthers')?.open ? ' open' : ''}><summary>${esc(trRaw('Deine Partien'))} · ${L.length}</summary>${h}</details>`;
-  }
   el.innerHTML = h;
   if ($('mtplus'))
     $('mtplus').onclick = () => {

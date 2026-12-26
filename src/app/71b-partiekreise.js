@@ -50,7 +50,18 @@ function krPaint() {
       : '') + bgKnopf('kr', 'menue'),
   );
   krSetzen($('krVornZ'), bgKnopf('kr', 'menue'));
-  krSetzen($('krSpiele'), c ? krPartien(c).join('') : '');
+  // Partie gegen Freunde: „Neue Partie“ und deine anderen Partien stecken hinter dem Pluszeichen (mtNeu).
+  const freund = mode === 'match',
+    neu = T('mt.new');
+  $('so-friends').classList.toggle('mtZu', freund && !MT.neu);
+  krSetzen(
+    $('krSpiele'),
+    c
+      ? krPartien(c).join('')
+      : freund
+        ? `<button type="button" class="kr" data-kr="neu" aria-expanded="${!!MT.neu}" aria-controls="so-friends" aria-label="${esc(neu)}" title="${esc(neu)}">${icon('plus')}</button>`
+        : '',
+  );
 }
 function krSetzen(el, h) {
   if (el.__h === h) return;
@@ -62,6 +73,7 @@ $('spKreise').onclick = e => {
   const k = e.target.closest('[data-kr]')?.dataset.kr;
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
+  if (k === 'neu') return mtNeu();
   if (!+k) return;
   pvAnalyse(+k);
   // Zurück geht es in die laufende Partie. Ist noch kein Zug gespielt, gibt es sie noch nicht.

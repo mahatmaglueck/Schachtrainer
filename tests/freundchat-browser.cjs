@@ -53,6 +53,12 @@ module.exports=async function freundchat(browser){
    await p.waitForFunction(()=>window.__an);await p.evaluate(()=>window.__an([{id:9,actorType:'users',actorId:'anna',actorDisplayName:'Anna',message:'Bist du da?'}]));await p.waitForFunction(()=>document.querySelectorAll('#mtmsgs>li').length===9);assert.equal(await p.evaluate(()=>document.querySelector('#mtmsgs').scrollTop),0,'Beim Lesen nicht wegspringen'+at)
    const auf=p.locator('.tchAuf').nth(2);await auf.click();assert.ok((await zeilen())[2][0]>3,'Aufgeklappt'+at);assert.equal(await auf.getAttribute('aria-expanded'),'true');await p.evaluate(()=>tchRender());assert.ok((await zeilen())[2][0]>3,'Bleibt offen'+at);await auf.click();assert.equal((await zeilen())[2][0],3,'Wieder zu'+at)
    await p.evaluate(()=>{const o=document.querySelector('#mtmsgs');o.scrollTop=o.scrollHeight})
+   // „Neue Partie“ steckt hinter dem Pluszeichen im runden Menü. Offen ist immer nur eins
+   const plus=p.locator('#krSpiele [data-kr=neu]'),neu=p.locator('#so-friends');assert.equal(await neu.isVisible(),false);if(!await plus.isVisible())await p.locator('#nav .krMehr').click()
+   assert.equal(await plus.getAttribute('title'),'Neue Partie');await plus.click();assert.equal(await p.locator('#mtq').isVisible(),true,'Pluszeichen öffnet'+at);assert.equal(await p.locator('#mtmsgs').isVisible(),false);assert.equal(await plus.getAttribute('aria-expanded'),'true')
+   if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-neu-'+width+'.png'})
+   await p.locator('#mtNotes').click();assert.equal(await neu.isVisible(),false);assert.equal(await p.locator('#mtTools').isVisible(),true);await plus.click();assert.equal(await p.locator('#mtTools').isVisible(),false);await plus.click();assert.equal(await neu.isVisible(),false,'Zweiter Tipp schließt'+at)
+   await p.locator('#mtchatt').click();await an.first().waitFor()
    if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-seite-'+width+'.png'})
    if(process.env.OUT)await p.locator('#mtchat').screenshot({path:process.env.OUT+'/freundchat-'+width+'.png'}).catch(()=>{})
    await p.evaluate(()=>{HJ.s.mg||={};HJ.s.mg.bauern={lv:0};mgStart('bauern');MGS.say='Diesmal komme ich durch!';MGS.co='Zähle die Schritte.';draw()})

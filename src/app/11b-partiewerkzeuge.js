@@ -23,6 +23,8 @@ function mtMessage(text) {
 }
 function mtToolsReset() {
   MTool = { panel: '' };
+  MT.neu = false;
+  $('so-friends').classList.remove('mtZu');
   $('mtTools').classList.add('hide');
   $('mtTools').replaceChildren();
   clearTacticTools();
@@ -88,7 +90,22 @@ function mtToolbar(d) {
   }
   if (!MTool.loading && !MTool.error && !MT.busy && d.rev != null && MTool.loadedPly !== d.uci.length) mtLoad();
 }
+// Immer nur eins offen: Chat, Werkzeug oder „Neue Partie“.
+function mtNeu(auf = !MT.neu) {
+  if (auf && mtHasBar()) mtPanel('');
+  if (auf && TCH.open) {
+    TCH.open = false;
+    tchRender();
+  }
+  MT.neu = auf;
+  mtRender();
+  krPaint();
+  if (!auf) return;
+  $('so-friends').scrollIntoView?.({ block: 'nearest' });
+  if (!tchSmall()) $('mtq')?.focus({ preventScroll: true });
+}
 function mtPanel(panel) {
+  if (MT.neu) mtNeu(false);
   if (panel && TCH.open) {
     TCH.open = false;
     tchRender();
