@@ -181,16 +181,24 @@ function ebPruefen() {
     EB.bis = H.length;
     EB.sperre = '';
     ebRuhe();
+    if (S.warnung && letzter) return ebWarnen(letzter);
     ebSagen('');
-    return ebLicht([]);
+    // Ein Tipp des Trainers leuchtet auch auf dem Brett: erst die Figur, dann der ganze Zug.
+    const tipp = mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
+    return ebLicht(tipp ? tipp.slice(0, 4).match(/../g) : []);
   }
   // Warnt der Trainer und du stellst den Zug auf dem Brett zurück, ist er zurückgenommen.
   if (S.warnung && letzter) {
     const v = new Chess(S.g.fen());
     v.load_pgn(S.g.pgn());
     v.undo();
-    if (!ebAnders(ist, ebStellung(v.fen())).length)
+    if (!ebAnders(ist, ebSoll(v)).length)
       return ebWarten('zurück ' + stand, S.ruhe, () => CO.way?.find(x => x.t === 'Zurücknehmen')?.f());
+    // Mit der Figur in der Hand leuchtet der Weg zurück weiter.
+    if (EB.nachstellen(S, letzter, falsch)) {
+      ebRuhe();
+      return ebWarnen(letzter);
+    }
   }
   const d = S.dran && BG.stellung !== EB.sperre ? ebDeuten(S, ist) : null;
   if (d?.zug) {
@@ -229,6 +237,11 @@ function ebPruefen() {
     ebRuhe();
     melden();
   } else ebWarten('mahnen ' + stand, d?.fehlt ? EB_RUHE : EB_LANG, melden);
+}
+// Der Trainer rät, deinen Zug zurückzunehmen: Woher und wohin leuchten, bis du dich entscheidest.
+function ebWarnen(m) {
+  ebSagen(T('bs.warnt', { m: m.to + ' → ' + m.from }));
+  ebLicht([m.from, m.to]);
 }
 // Welche Felder leuchten, solange nur der letzte Zug des Gegners fehlt? null, wenn auf dem Brett auch sonst etwas nicht stimmt.
 EB.nachstellen = (S, m, falsch) => {

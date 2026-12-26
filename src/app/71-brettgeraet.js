@@ -156,12 +156,12 @@ async function bgAuswahl(ble, alle) {
     return navigator.bluetooth.requestDevice({ filters: namen, optionalServices });
   }
 }
+const BG_BLITZ = 900;
 // Muss direkt aus einem Tipp kommen, sonst zeigt der Browser keine Auswahl. Wirft mit e.bg = Textschlüssel.
 // wahl: angetippte Marke, zählt für ein Brett ohne bekannten Namen. alle: ohne Filter suchen.
 async function bgVerbinden(wahl = 'chessnut', alle = false) {
-  if (BG.zustand === 'sucht') return;
+  if (BG.zustand === 'sucht' || BG.wahl) return;
   BG.trennen();
-  bgZustand('sucht');
   let d = null,
     fertig = false;
   const ende = z => {
@@ -181,8 +181,21 @@ async function bgVerbinden(wahl = 'chessnut', alle = false) {
   const fort = () => ende('weg');
   try {
     const ble = BG_TREIBER.filter(t => t.weg === 'ble');
-    bgNotiz('·', 'Suche: ' + (alle ? 'alle Geräte' : 'Name oder Kennung'));
-    d = await bgAuswahl(ble, alle);
+    bgNotiz('·', 'Suche: ' + (alle ? 'alle Geräte' : 'Name oder Kennung') + ' · ' + navigator.userAgent);
+    // Solange das Fenster des Browsers offen ist, bleibt die Seite unberührt. Neuzeichnen oder ein neuer Fokus schließt es in manchen Browsern.
+    const auf = performance.now();
+    BG.wahl = true;
+    try {
+      d = await bgAuswahl(ble, alle);
+    } catch (e) {
+      const ms = Math.round(performance.now() - auf);
+      bgNotiz('·', 'Auswahl zu nach ' + ms + ' ms');
+      // So schnell bricht niemand ab: Der Browser hat das Fenster selbst geschlossen, meist fehlt ihm eine Berechtigung.
+      throw e.name === 'NotFoundError' && ms < BG_BLITZ ? Object.assign(e, { bg: 'bg.flash' }) : e;
+    } finally {
+      BG.wahl = false;
+    }
+    bgZustand('sucht');
     BG.name = String(d.name || '').trim();
     bgNotiz('·', 'Gerät: ' + (BG.name || 'ohne Namen'));
     // Ohne bekannten Namen gilt die angetippte Marke. Ob es wirklich so ein Brett ist, zeigen gleich seine Dienste.
