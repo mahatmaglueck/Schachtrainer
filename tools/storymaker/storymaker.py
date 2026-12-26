@@ -25,6 +25,7 @@ def daten(alle):
     paare = sorted({tuple(g.kapitel()[0]["g"]) for g in alle if not g.mini and g.art != "prolog"})
     # Genau die Wörter, die in den Textdateien als Überschrift gelten
     koepfe = sorted({*I.KOPF, *I.ABSCHNITT})
+    zeichen = (I.R / "src/app/01b-icons.js").read_text(encoding="utf-8")
     vorlagen = (I.ORT / "bilder/saison-prompts.md").read_text(encoding="utf-8")
     return {
         "repo": f"https://github.com/{GITHUB}", "roh": f"https://raw.githubusercontent.com/{GITHUB}/main",
@@ -37,6 +38,7 @@ def daten(alle):
         "kennungen": sorted({g.id for g in alle}), "ordner": sorted(g.ordner.name for g in alle if g.art == "narrenkalender"),
         # Der Stil ohne die Aufzählung der Figuren, die beschreibt jede figur.json selbst (bild_ki)
         "stil": re.search(r"## Stil[^\n]*\n+(.+)", vorlagen)[1].split(" Keep every character")[0],
+        "ic": {n: re.search(rf"^  {n}: '(.*)',$", zeichen, re.M)[1] for n in ("book", "sound", "check", "x", "plus", "lock", "chevron", "warn")} | {"hoch": '<path d="m6 15 6-6 6 6"/>'},
         "held": {**eine("held", "Du"), "k": figuren["held"]["bild_ki"]},
     }
 
@@ -45,4 +47,10 @@ def bauen(alle):
     t = json.dumps(daten(alle), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     vorlage = (pathlib.Path(__file__).parent / "vorlage.html").read_text(encoding="utf-8")
     assert vorlage.count("/*__DATEN__*/") == 1
+    # Dieselben Grundwerte wie in der App: Farben, Schrift, Abstände, Rundungen, hell und dunkel
+    app = (I.R / "src/trainer.html").read_text(encoding="utf-8")
+    hell = re.search(r":root\{.*?color-scheme:light\}", app, re.S)[0]
+    dunkel = re.search(r"@media \(prefers-color-scheme:dark\)\{:root:not\(\.th-light\)\{[^}]*\}\}", app)[0]
+    assert vorlage.count("/*__APP__*/") == 1
+    vorlage = vorlage.replace("/*__APP__*/", hell + "\n" + dunkel)
     return vorlage.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n<!-- Erzeugt von src/build.py aus tools/storymaker/vorlage.html. Dort ändern. -->\n").replace("/*__DATEN__*/", t)

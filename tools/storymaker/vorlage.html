@@ -5,79 +5,95 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Storymaker für den Schachtrainer</title>
 <style>
-:root{--bg:#f7f6f3;--card:#fff;--surf:#efebe4;--ink:#1f1f1f;--mute:#5f5f5f;--line:#ddd8cf;--acc:#7a5230;--soft:#7a523014;--go:#e6bf83;--goink:#241a0c;--ok:#2f7d4f;--bad:#b23b3b;--story:Georgia,"Iowan Old Style",serif;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#18181a;--card:#222224;--surf:#2b2b2e;--ink:#ececec;--mute:#a8a8a8;--line:#3d3d41;--acc:#d6a670;--soft:#d6a67018;--ok:#7cc79a;--bad:#ec8f8f;color-scheme:dark}}
+/* Farben, Schrift, Abstände und Rundungen kommen aus der App (src/trainer.html), storymaker.py setzt sie hier ein. Formen: tools/baukasten.html */
+/*__APP__*/
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-m)/1.5 var(--font-ui)}
 h1,h2,h3,p{margin:0}
-h1{font-size:22px}h2{font-size:26px;line-height:1.2;text-wrap:balance}h3{font-size:18px}
-header{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--line)}
-header small{color:var(--mute);display:block}
-nav{padding:12px 24px;overflow-x:auto;border-bottom:1px solid var(--line)}
-nav ol{display:flex;gap:4px;list-style:none;margin:0;padding:0;min-width:max-content}
-nav button{border:0;background:none;color:var(--mute);font:inherit;padding:10px 14px;border-radius:999px;min-height:44px;cursor:pointer}
-nav button[aria-current]{background:var(--surf);color:var(--ink);font-weight:600}
-nav i{font-style:normal;color:var(--ok);margin-inline-start:6px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;max-width:1160px;margin:auto;padding:24px}
-#schritt{display:grid;gap:24px;align-content:start;min-width:0}
-.lead{color:var(--mute);max-width:60ch;margin-top:6px}
-.feld{display:grid;gap:6px;min-width:0}
-.feld>label,.feld>.lab,fieldset legend{font-weight:600}
-.feld small,.hin{color:var(--mute);font-size:14px}
-input,textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%;min-width:0}
-textarea{resize:vertical;line-height:1.55}
-textarea.story{font-family:var(--story);font-size:17px}
+/* Seitentitel: Schrift der Geschichte */
+h1,h2{font:var(--fw-r) var(--fs-2xl)/1.2 var(--font-story);text-wrap:balance;overflow-wrap:anywhere}h2:focus{outline:0}
+h3{font-size:var(--fs-l);line-height:1.3}
+header{display:flex;gap:var(--sp-2) var(--sp-4);align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:var(--page);margin:auto;padding:var(--sp-5) var(--sp-5) var(--sp-3)}
+header>div{flex:1;min-width:0}header{flex-wrap:nowrap}header small{color:var(--mute);display:block;font-size:var(--fs-s)}
+/* Schritte: sehen aus wie die Hauptnavigation der App */
+nav{max-width:var(--page);margin:auto;padding:0 var(--sp-5);overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav ol{display:inline-flex;gap:0;list-style:none;margin:0;padding:2px;min-width:max-content;background:var(--surf2);border-radius:var(--r-s)}
+nav button{border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-s);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);min-height:var(--tap);cursor:pointer;display:flex;align-items:center;gap:var(--sp-1)}
+nav button[aria-current],.um [aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--acc);font-weight:var(--fw-b)}
+nav i{color:var(--ok);display:inline-flex}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--sp-6);max-width:var(--page);margin:auto;padding:var(--sp-5)}
+#schritt{display:grid;gap:var(--sp-5);align-content:start;min-width:0}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.feld{display:grid;gap:var(--sp-1);min-width:0}
+.feld>label,.feld>.lab,fieldset legend{font-weight:var(--fw-b);font-size:var(--fs-s);padding:0}
+.feld small,.hin{color:var(--mute);font-size:var(--fs-s)}
+input,textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:9px 10px;min-height:var(--tap);width:100%;min-width:0}
+textarea{resize:vertical;line-height:1.5}
+textarea.story{font-family:var(--font-story)}
 input[type=checkbox],input[type=radio]{width:20px;min-height:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
 input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.zeile{display:flex;gap:12px;flex-wrap:wrap}.zeile>*{flex:1 1 150px}
-.wahl{display:flex;flex-wrap:wrap;gap:8px}
-.wahl label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer;background:var(--card)}
-.wahl label:has(:checked){border-color:var(--acc);background:var(--soft)}
-.wahl img{width:36px;height:36px;border-radius:50%}
-.wahl .farbe{padding:4px;border-radius:12px}.farbe span{width:52px;height:36px;border-radius:8px}.farbe input{position:absolute;opacity:0;width:1px;height:1px}
-.farbe:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
-.kn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:44px;padding:10px 16px;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.kn.go{background:var(--go);color:var(--goink);border-color:transparent;font-weight:600}
-.kn:disabled{opacity:.5;cursor:default}
-.leiste{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
-details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}details>div{display:grid;gap:16px;padding-top:12px}
-.mangel{border-inline-start:4px solid var(--bad);padding:4px 0 4px 14px}.mangel.gut{border-color:var(--ok)}
-.mangel ul{margin:4px 0 0;padding-inline-start:18px}
-.satz{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
-.satz blockquote{margin:0;font-family:var(--story)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.zeile{display:flex;gap:var(--sp-2);flex-wrap:wrap}.zeile>*{flex:1 1 150px}
+/* Auswahl: eckig, das Gewählte hat einen braunen Rand */
+.wahl{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.wahl label{position:relative;display:flex;gap:var(--sp-2);align-items:center;border-radius:var(--r-s);padding:6px var(--sp-3);min-height:var(--tap);cursor:pointer;background:var(--surf2);font-size:var(--fs-s)}
+.wahl label:has(:checked){background:var(--bg);box-shadow:inset 0 0 0 2px var(--acc);font-weight:var(--fw-b)}
+.wahl label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.wahl label:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.wahl img{width:34px;height:34px;border-radius:50%;margin-inline-start:-6px}
+.wahl .farbe{padding:5px}.farbe span{width:52px;height:34px;border-radius:5px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:var(--sp-2);min-width:0}
+/* Knöpfe: beige, golden nur der nächste Schritt */
+.kn{font:inherit;font-size:var(--fs-s);border:0;background:var(--surf2);color:var(--ink);border-radius:var(--r-m);min-height:var(--tap);padding:var(--sp-2) var(--sp-3);cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2)}
+.kn .ic{width:18px;height:18px}
+.kn.go{background:var(--action);color:var(--action-ink);font-weight:var(--fw-b)}
+.kn:disabled{opacity:.4;cursor:default}
+.leiste{display:flex;gap:var(--sp-3);justify-content:space-between;flex-wrap:wrap}.leiste .go{min-height:48px;padding-inline:var(--sp-5)}
+/* Weiße Karte: Hinweise, Listen, Aufklappen */
+.tafel,.satz,.schritte>li,#schritt>details{background:var(--card);border-radius:var(--r-l);box-shadow:var(--sh-1);padding:var(--sp-4)}
+.tafel{display:grid;gap:var(--sp-3)}
+summary{cursor:pointer;font-weight:var(--fw-b);font-size:var(--fs-s);min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"›";width:12px;color:var(--mute);transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}
+#schritt>details{padding-block:var(--sp-1)}details>div{display:grid;gap:var(--sp-4);padding:var(--sp-2) 0 var(--sp-3)}.tafel details{border-top:1px solid var(--line)}.tafel details p{margin-bottom:var(--sp-2);font-size:var(--fs-s)}
+.mangel{display:flex;gap:var(--sp-3);background:var(--card);border-radius:var(--r-l);box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4)}.mangel>.ic{color:var(--bad);margin-top:2px}.mangel.gut>.ic{color:var(--ok)}
+.mangel ul{margin:var(--sp-1) 0 0;padding-inline-start:18px}
+.satz{display:grid;gap:var(--sp-2)}.satz+.satz{margin-top:calc(-1 * var(--sp-3))}
+.satz>b{font-size:var(--fs-xs);color:var(--mute);letter-spacing:.02em}
+.satz blockquote{margin:0;font-family:var(--font-story)}.satz .zeile+blockquote{border-top:1px solid var(--line);padding-top:var(--sp-3);margin-top:var(--sp-1)}
 .satz .zeile>*{flex-basis:130px}
-#ansicht{position:sticky;top:16px;align-self:start;display:grid;gap:12px;min-width:0}
-.tele{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:16px;max-height:calc(100vh - 150px);overflow:auto;box-shadow:0 8px 24px #00000018}
-.tele .bild{aspect-ratio:3/2;border-radius:16px;display:grid;place-items:center;font-size:72px;background-size:cover;background-position:center}
-.tele .ober{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}
-.tele .karte{background:var(--surf);border-radius:16px;padding:14px;margin-top:12px}
-.tele .karte.zu{color:var(--mute);font-weight:600}
-.tele .p{font-family:var(--story);margin-top:12px;overflow-wrap:anywhere}
+.wer{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-s);font-weight:var(--fw-b);min-height:var(--tap)}.wer img{width:34px;height:34px;border-radius:50%}
+/* Sprechblase: beige. Trainer rechts mit grünem Punkt, Gegner links mit rotem */
+.sagt{display:flex;gap:10px;margin-top:var(--sp-3);align-items:flex-start}.sagt>div{flex:1;min-width:0;overflow-wrap:anywhere;background:var(--surf);border-radius:var(--r-l);padding:9px 13px}.sagt.links{flex-direction:row-reverse}
+.sagt b,.punkt{font-size:var(--fs-xs);font-weight:var(--fw-b);letter-spacing:.02em;color:var(--mute);display:flex;align-items:center;gap:6px}.sagt b::before,.punkt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}.sagt.links b::before,.gegner .punkt::before{background:var(--bad)}
+.sagt img{width:38px;height:38px;border-radius:50%;flex:none}.kopf .sagt{max-width:62ch}
+#ansicht{position:sticky;top:var(--sp-4);align-self:start;display:grid;gap:var(--sp-3);min-width:0}
+.tele{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:var(--sp-4);max-height:calc(100vh - 150px);overflow:auto;box-shadow:var(--sh-2)}
+.tele .bild{aspect-ratio:3/2;border-radius:var(--r-l);display:grid;place-items:center;font-size:72px;background-size:cover;background-position:center}
+.tele .ober{font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:var(--sp-3) 0 var(--sp-1)}
+.tele .karte{background:var(--surf);border-radius:var(--r-l);padding:14px;margin-top:var(--sp-3)}
+.tele .karte.zu{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-weight:var(--fw-b)}.tele .karte.zu .ic{width:18px;height:18px}
+.tele .p{font-family:var(--font-story);margin-top:var(--sp-3);overflow-wrap:anywhere}
 .tele .p.erst::first-letter{font-size:44px;line-height:.8;float:left;padding:6px 6px 0 0;color:var(--acc)}
-.tele .an{background:var(--soft);border-radius:8px;box-shadow:0 0 0 6px var(--soft)}
-.sagt{display:flex;gap:12px;margin-top:16px;align-items:flex-start}.sagt div{flex:1;min-width:0;overflow-wrap:anywhere}.sagt b{color:var(--mute);font-size:14px}.sagt img{width:40px;height:40px;border-radius:50%}
-.tele .kn{width:100%;margin-top:14px}
-.um{display:flex;gap:4px;background:var(--surf);border-radius:12px;padding:4px;flex-wrap:wrap}.um button{flex:1 1 auto;border:0;background:none;font:inherit;color:inherit;border-radius:8px;min-height:44px;padding:6px 10px;cursor:pointer}.um [aria-pressed=true]{background:var(--card);font-weight:600}
-.blase{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);position:relative}
-.blase.rede{background:var(--soft);border-color:var(--acc);border-start-start-radius:4px}
-.blase textarea{min-height:76px}.blase.weiter{margin-top:-10px}
-.leute{display:flex;gap:8px;flex-wrap:wrap}
-.leute button{width:48px;height:48px;border-radius:50%;border:2px solid transparent;padding:0;background:var(--surf);color:var(--ink);font-size:22px;cursor:pointer;overflow:hidden;opacity:.6;flex:none}
-.leute button img{width:100%;height:100%;display:block}.leute button[aria-pressed=true]{border-color:var(--acc);opacity:1;box-shadow:0 0 0 2px var(--acc)}.leute button:hover{opacity:1}
-.leute .plus{opacity:1;border:2px dashed var(--mute);background:none}
-.werist{font-weight:600}.werist small{font-weight:400;color:var(--mute)}
-.klein{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.klein select{width:auto;flex:1 1 150px}.klein .kn{padding:8px 12px}
-.alle{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.alle button{border:0;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:4px;justify-items:center;padding:8px 4px;border-radius:12px;min-height:44px}.alle button:hover{background:var(--surf)}.alle img,.alle i{width:52px;height:52px;border-radius:50%;font-style:normal;font-size:26px;display:grid;place-items:center;background:var(--surf)}
-.dazu{border-style:dashed;width:100%}
-.schritte{padding-inline-start:22px;margin:0;display:grid;gap:14px}
-code{background:var(--surf);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+.tele .an{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 6px var(--acc-soft)}
+.tele .sagt>div{background:var(--card)}
+.tele .kn{margin-top:var(--sp-3)}.tele .kn.go{width:100%;min-height:48px}
+.um{display:flex;background:var(--surf2);border-radius:var(--r-s);padding:2px;flex-wrap:wrap}.um button{flex:1 1 auto;border:0;background:none;font:inherit;font-size:var(--fs-s);color:inherit;border-radius:var(--r-s);min-height:var(--tap);padding:var(--sp-1) var(--sp-2);cursor:pointer}
+.blase{display:grid;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1);position:relative;margin-top:var(--sp-1)}
+.blase.rede{background:var(--surf);box-shadow:none}
+.blase textarea{min-height:76px}.blase.weiter{margin-top:-6px}
+.leute{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.leute button{width:46px;height:46px;border-radius:50%;border:0;padding:0;background:var(--surf2);color:var(--ink);cursor:pointer;overflow:hidden;opacity:.55;flex:none;display:grid;place-items:center}
+.leute button img{width:100%;height:100%;display:block}.leute button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}.leute button:hover,.leute .plus{opacity:1}
+.blase:not(.rede) .punkt::before{display:none}.werist small{font-weight:var(--fw-r)}
+.klein{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center}.klein select{width:auto;flex:1 1 150px}.klein .kn:has(>.ic:only-child){width:var(--tap);padding:0}
+.alle{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1)}
+.alle button{border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-s);cursor:pointer;display:grid;gap:var(--sp-1);justify-items:center;padding:var(--sp-2) var(--sp-1);border-radius:var(--r-m);min-height:var(--tap)}.alle button:hover{background:var(--surf)}.alle img,.alle i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--surf2)}
+.dazu{width:100%}
+.schritte{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-3);counter-reset:s}.schritte>li{counter-increment:s;display:grid;gap:var(--sp-2);justify-items:start;padding-inline-start:60px;position:relative}.schritte>li::before{content:counter(s);position:absolute;inset:var(--sp-3) auto auto var(--sp-3);width:34px;height:34px;border-radius:50%;background:var(--surf2);color:var(--acc);display:grid;place-items:center;font:var(--fw-r) var(--fs-l)/1 var(--font-story)}.schritte>li>br{display:none}.schritte .feld{width:100%}
+code{background:var(--surf2);border-radius:var(--r-xs);padding:2px 6px;overflow-wrap:anywhere}
 #wechsel{display:none}
 [hidden]{display:none!important}
-@media(max-width:899px){header,nav{padding-inline:16px}main{grid-template-columns:minmax(0,1fr);padding:16px 16px 96px}#ansicht{position:static}.tele{max-height:none}#wechsel{display:flex;position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:5}body:not(.vor) #ansicht,body.vor #schritt{display:none}}
-.satz .zeile>.eng.eng{flex:0 0 46px;min-width:0;padding-inline:0}.satz .zeile>:is([data-elf],[data-tonhoer]){flex:1 1 104px;min-width:0}.weg{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.kn{position:relative;cursor:pointer}label.kn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:899px){.klein select{flex-basis:100%}header,nav{padding-inline:var(--sp-4)}header{padding-top:var(--sp-4)}main{grid-template-columns:minmax(0,1fr);padding:var(--sp-4) var(--sp-4) 96px}#ansicht{position:static}.tele{max-height:none}#wechsel{display:flex;position:fixed;inset:auto 0 0;padding:10px var(--sp-4) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:5}body:not(.vor) #ansicht,body.vor #schritt{display:none}}
+.satz .zeile>.eng.eng{flex:0 0 46px;min-width:0;padding-inline:0}.satz .zeile>:is([data-elf],[data-tonhoer]){flex:1 1 104px;min-width:0}.weg{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.kn{position:relative}label.kn:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -85,7 +101,7 @@ code{background:var(--surf);border-radius:6px;padding:2px 6px;overflow-wrap:anyw
 <nav aria-label="Schritte"><ol id="weg"></ol></nav>
 <main><section id="schritt" aria-live="off"></section>
 <aside id="ansicht" aria-label="Vorschau"><div class="um" id="teilwahl"></div><div class="tele" id="tele"></div><p class="hin">So ungefähr sieht es in der App aus. Zum Probehören spricht dein Gerät, die echten Stimmen kommen mit der Aufnahme.</p></aside></main>
-<div id="wechsel"><button class="kn go" type="button" id="wechselkn" style="flex:1">Vorschau ansehen</button></div>
+<div id="wechsel"><button class="kn" type="button" id="wechselkn" style="flex:1">Vorschau ansehen</button></div>
 <script>
 "use strict"
 /* Führt durch eine neue Geschichte für Gustavs Narrenkalender und erzeugt den fertigen Ordner (inhalte/ANLEITUNG.txt).
@@ -97,6 +113,7 @@ const SPRACHEN={en:'Englisch',es:'Spanisch',fr:'Französisch',pt:'Portugiesisch'
 const TOENE=[['','ohne Angabe'],['warmly','warm'],['cheerfully','fröhlich'],['excited','aufgeregt'],['proudly','stolz'],['softly','leise'],['whispering','flüsternd'],['calmly','ruhig'],['thoughtfully','nachdenklich'],['mysteriously','geheimnisvoll'],['dryly','trocken'],['seriously','ernst'],['surprised','überrascht'],['amused','belustigt'],['laughing','lachend'],['sighs','seufzend'],['warmly, like telling a fairy tale','wie ein Märchen']]
 const TEXTE=[['titel','TITEL'],['geschichte','GESCHICHTE'],['auftrag','AUFTRAG'],['knopf','KNOPF'],['regel','REGEL'],['danach','DANACH'],['verloren','DANACH BEI NIEDERLAGE'],['anders','DANACH OHNE SIEG'],['start','GEGNER AM ANFANG'],['win','GEGNER GEWINNT'],['lose','GEGNER VERLIERT']]
 const STIMMTEIL=[['danach','out'],['verloren','lose'],['anders','other'],['auftrag','say']]
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${D.ic[n]}</svg>`
 /* Eine Sprechblase: Wer spricht, was, wie der Satz danach weitergeht (sagt, fragt …) und ob sie im selben Absatz bleibt */
 const blaseNeu=wer=>({wer,t:'',ton:'',zusatz:'auto',an:false})
 const teilNeu=duell=>({titel:'',geschichte:'',auftrag:'',knopf:'',regel:'',danach:'',verloren:'',anders:'',start:'',win:'',lose:'',lehrer:'theo',aufgabe:duell?'Duell':'Rätsel',anzahl:2,themen:[],endspiel:'',gegner:'lotte',ziel:'gewinnen',bed:'',bedN:4,bild:'',bx:50,by:50,wer:{},ton:{},art:{geschichte:'blasen',danach:'blasen'},blasen:{geschichte:[blaseNeu('erzaehler')],danach:[blaseNeu('erzaehler')]}})
@@ -132,7 +149,7 @@ function werRedet(out,j,i){const find=t=>D.sprecher.map(s=>[s.o,t.search(new Reg
  return find(out[j+1]?.rede===false?out[j+1].t:'')[0]?.[0]||find(out[j-1]?.rede===false?out[j-1].t:'').at(-1)?.[0]||D.lehrer.find(l=>l.id===S.teile[i].lehrer).o}
 /* ---------- Sprechblasen ---------- */
 const BILD=Object.fromEntries([...D.lehrer,...D.gegner].map(x=>[x.o,x.bild])),figur=o=>D.sprecher.find(s=>s.o===o)
-const gesicht=o=>BILD[o]?`<img src="${BILD[o]}" alt="">`:'📖'
+const gesicht=o=>BILD[o]?`<img src="${BILD[o]}" alt="">`:ic('book')
 const ZUSATZ=[['auto','passend zum Satz'],['sagt','sagt …'],['fragt','fragt …'],['ruft','ruft …'],['murmelt','murmelt …'],['flüstert','flüstert …'],['lacht','lacht …'],['','ohne Zusatz']]
 const passend=r=>/\?$/.test(r)?'fragt':/!$/.test(r)?'ruft':'sagt'
 /* Erzählt die nächste Blase schon „sagt Theo“? Dann darf der Satz nicht noch einmal so weitergehen. */
@@ -160,12 +177,13 @@ function fuegen(i,feld){const t=S.teile[i],ein=feld==='danach',P=[],quelle=[]
 function zerlegen(i,feld){const t=S.teile[i],A=sprechen(i).filter(a=>a.feld===feld),text=feld==='danach'?[zeile(t[feld])].filter(Boolean):absaetze(t[feld]),L=[]
  text.forEach((a,p)=>stuecke(a).forEach((x,j)=>{const s=A[p]?.teile[j];L.push({...blaseNeu(x.rede?s?.wer||'theo':'erzaehler'),t:x.t,ton:t.ton[feld+'-'+(feld==='danach'?'out':p+1)+'-'+j]||'',zusatz:'',an:j>0})}))
  glaetten(L,feld);t.blasen[feld]=L.length?L:[blaseNeu('erzaehler')];for(const b of L)if(!S.leute.includes(b.wer))S.leute.push(b.wer)}
-const editor=(i,feld,frage)=>{const t=S.teile[i],bl=t.art[feld]==='blasen';return`<div class="feld" id="ed-${feld}"><span class="lab">${frage}</span><div class="um" role="group" aria-label="So schreibst du">${[['blasen','Sprechblasen'],['text','Ein Text']].map(([k,n])=>`<button type="button" data-art="${feld}|${k}" aria-pressed="${t.art[feld]===k}">${n}</button>`).join('')}</div>${bl?t.blasen[feld].map((b,n)=>blase(i,feld,b,n)).join('')+`<button type="button" class="kn dazu" data-dazu="${feld}">＋ Weitere Sprechblase</button>`
+const editor=(i,feld,frage)=>{const t=S.teile[i],bl=t.art[feld]==='blasen';return`<div class="feld" id="ed-${feld}"><span class="lab">${frage}</span><div class="um" role="group" aria-label="So schreibst du">${[['blasen','Sprechblasen'],['text','Ein Text']].map(([k,n])=>`<button type="button" data-art="${feld}|${k}" aria-pressed="${t.art[feld]===k}">${n}</button>`).join('')}</div>${bl?t.blasen[feld].map((b,n)=>blase(i,feld,b,n)).join('')+`<button type="button" class="kn dazu" data-dazu="${feld}">${ic('plus')}Weitere Sprechblase</button>`
  :`<textarea id="f-teile-${i}-${feld}" data-f="teile.${i}.${feld}" class="story" rows="${feld==='danach'?3:9}" aria-label="${frage}">${esc(t[feld])}</textarea><small>So steht es im Buch. Was jemand sagt, kommt in Anführungszeichen. {n} wird zum Namen des Spielers.</small>`}</div>`}
+const LEHRT=o=>D.lehrer.some(l=>l.o===o)
 function blase(i,feld,b,n){const e=b.wer==='erzaehler',L=S.teile[i].blasen[feld],id=feld+'-'+n,x=folge(L,n,feld)
- return`<div class="blase${e?'':' rede'}${b.an?' weiter':''}"><div class="leute" role="group" aria-label="Wer ist dran?">${S.leute.map(o=>`<button type="button" data-ist="${feld}|${n}|${o}" aria-pressed="${b.wer===o}" aria-label="${esc(figur(o).n)}" title="${esc(figur(o).n)}">${gesicht(o)}</button>`).join('')}<button type="button" class="plus" data-wahl="${feld}|${n}" aria-expanded="${offen===id}" aria-label="Weitere Figur hinzufügen" title="Weitere Figur">＋</button></div>${offen===id?`<div class="alle">${D.sprecher.filter(s=>!S.leute.includes(s.o)).map(s=>`<button type="button" data-ist="${feld}|${n}|${s.o}">${BILD[s.o]?gesicht(s.o):'<i>📖</i>'}${esc(s.n)}</button>`).join('')||'<span class="hin">Alle Figuren sind schon dabei.</span>'}</div>`:''}
- <label class="werist" for="b-${id}">${esc(figur(b.wer).n)} ${e?'<small>erzählt</small>':'<small>spricht</small>'}</label><textarea id="b-${id}" data-blase="${feld}|${n}" rows="2" class="${e?'story':''}" placeholder="${e?'Was passiert gerade?':'Was sagt '+esc(figur(b.wer).n)+'?'}">${esc(b.t)}</textarea>
- <div class="klein">${e?'':`<select data-zusatz="${feld}|${n}" aria-label="Wie geht der Satz weiter?">${opt(x?ZUSATZ.filter(z=>z[0]):ZUSATZ,b.zusatz||x?.verb||'')}</select>`}${n&&feld!=='danach'?`<button type="button" class="kn" data-an="${feld}|${n}" aria-pressed="${b.an}">${b.an?'Neuer Absatz':'An den Absatz davor'}</button>`:''}${n?`<button type="button" class="kn" data-hoch="${feld}|${n}" aria-label="Nach oben">↑</button>`:''}${n<L.length-1?`<button type="button" class="kn" data-runter="${feld}|${n}" aria-label="Nach unten">↓</button>`:''}${L.length>1?`<button type="button" class="kn" data-weg="${feld}|${n}" aria-label="Sprechblase löschen">✕</button>`:''}</div></div>`}
+ return`<div class="blase${e?'':' rede'+(LEHRT(b.wer)?'':' gegner')}${b.an?' weiter':''}"><div class="leute" role="group" aria-label="Wer ist dran?">${S.leute.map(o=>`<button type="button" data-ist="${feld}|${n}|${o}" aria-pressed="${b.wer===o}" aria-label="${esc(figur(o).n)}" title="${esc(figur(o).n)}">${gesicht(o)}</button>`).join('')}<button type="button" class="plus" data-wahl="${feld}|${n}" aria-expanded="${offen===id}" aria-label="Weitere Figur hinzufügen" title="Weitere Figur">${ic('plus')}</button></div>${offen===id?`<div class="alle">${D.sprecher.filter(s=>!S.leute.includes(s.o)).map(s=>`<button type="button" data-ist="${feld}|${n}|${s.o}">${BILD[s.o]?gesicht(s.o):'<i>'+ic('book')+'</i>'}${esc(s.n)}</button>`).join('')||'<span class="hin">Alle Figuren sind schon dabei.</span>'}</div>`:''}
+ <label class="werist punkt" for="b-${id}">${esc(figur(b.wer).n)} ${e?'<small>erzählt</small>':'<small>spricht</small>'}</label><textarea id="b-${id}" data-blase="${feld}|${n}" rows="2" class="${e?'story':''}" placeholder="${e?'Was passiert gerade?':'Was sagt '+esc(figur(b.wer).n)+'?'}">${esc(b.t)}</textarea>
+ <div class="klein">${e?'':`<select data-zusatz="${feld}|${n}" aria-label="Wie geht der Satz weiter?">${opt(x?ZUSATZ.filter(z=>z[0]):ZUSATZ,b.zusatz||x?.verb||'')}</select>`}${n&&feld!=='danach'?`<button type="button" class="kn" data-an="${feld}|${n}" aria-pressed="${b.an}">${b.an?'Neuer Absatz':'An den Absatz davor'}</button>`:''}${n?`<button type="button" class="kn" data-hoch="${feld}|${n}" aria-label="Nach oben">${ic('hoch')}</button>`:''}${n<L.length-1?`<button type="button" class="kn" data-runter="${feld}|${n}" aria-label="Nach unten">${ic('chevron')}</button>`:''}${L.length>1?`<button type="button" class="kn" data-weg="${feld}|${n}" aria-label="Sprechblase löschen">${ic('x')}</button>`:''}</div></div>`}
 let offen=''
 function blasenTun(d){const[feld,n,o]=Object.values(d)[0].split('|'),t=S.teile[teil],B=t.blasen[feld],k=+n;let ziel='b-'+feld+'-'+k
  if('ist' in d){const x=folge(B,k,feld);B[k].wer=o;if(x&&o!=='erzaehler')x.w.t=x.verb+' '+figur(o).n+x.rest;if(!S.leute.includes(o))S.leute.push(o);offen=''}
@@ -372,8 +390,9 @@ Nimm für alle Sätze dieselbe Einstellung, sonst passen sie nicht zusammen.
 const NAMEN=['Anlass','Geschichte','Bilder','Übersetzen','Stimmen','Fertig']
 const opt=(L,w)=>L.map(([v,n])=>`<option value="${esc(v)}"${String(v)===String(w)?' selected':''}>${esc(n)}</option>`).join('')
 const feld=(p,l,hin,w,x={})=>{const id='f-'+p.replace(/\W/g,'-');return`<div class="feld"><label for="${id}">${l}</label>${x.wahl?`<select id="${id}" data-f="${p}"${x.neu?' data-neu':''}>${opt(x.wahl,w)}</select>`:x.zeilen?`<textarea id="${id}" data-f="${p}" rows="${x.zeilen}" class="${x.story?'story':''}" placeholder="${esc(x.vor||'')}">${esc(w)}</textarea>`:`<input id="${id}" data-f="${p}" type="${x.typ||'text'}" ${x.typ==='number'?`min="${x.min}" max="${x.max}" inputmode="numeric"`:''} value="${esc(w)}" placeholder="${esc(x.vor||'')}" autocomplete="off">`}${hin?`<small>${hin}</small>`:''}</div>`}
-const kopf=(t,p)=>`<div><h2 tabindex="-1">${t}</h2><p class="lead">${p}</p></div>`
-const lehrerWahl=(i,t)=>{const L=D.lehrer.find(l=>l.id===t.lehrer);return`<div class="feld"><span class="lab">Wer gibt den Auftrag?</span><div class="blase rede"><div class="leute" role="group" aria-label="Lehrer">${D.lehrer.map(l=>`<button type="button" data-lehrer="${l.id}" aria-pressed="${t.lehrer===l.id}" aria-label="${esc(l.n)}" title="${esc(l.n)}"><img src="${l.bild}" alt=""></button>`).join('')}</div><label class="werist" for="f-teile-${i}-auftrag">${esc(L.n)} <small>spricht</small></label><textarea id="f-teile-${i}-auftrag" data-f="teile.${i}.auftrag" rows="2" placeholder="${duell(i)?'Gewinn gegen Lotte und schlag dabei mindestens viermal.':'Such zweimal die Gabel: ein Zug, zwei Angriffe.'}">${esc(t.auftrag)}</textarea></div></div>`}
+// Seitentitel, darunter erklärt eine Figur den Schritt, nicht das Programm
+const kopf=(t,p,o=['gustav','erna','theo','gustav','erna','theo'][schritt])=>`<div class="kopf"><h2 tabindex="-1">${t}</h2><div class="sagt"><div><b>${esc(figur(o).n)}</b><p>${p}</p></div><img src="${BILD[o]}" alt=""></div></div>`
+const lehrerWahl=(i,t)=>{const L=D.lehrer.find(l=>l.id===t.lehrer);return`<div class="feld"><span class="lab">Wer gibt den Auftrag?</span><div class="blase rede"><div class="leute" role="group" aria-label="Lehrer">${D.lehrer.map(l=>`<button type="button" data-lehrer="${l.id}" aria-pressed="${t.lehrer===l.id}" aria-label="${esc(l.n)}" title="${esc(l.n)}"><img src="${l.bild}" alt=""></button>`).join('')}</div><label class="werist punkt" for="f-teile-${i}-auftrag">${esc(L.n)} <small>spricht</small></label><textarea id="f-teile-${i}-auftrag" data-f="teile.${i}.auftrag" rows="2" placeholder="${duell(i)?'Gewinn gegen Lotte und schlag dabei mindestens viermal.':'Such zweimal die Gabel: ein Zug, zwei Angriffe.'}">${esc(t.auftrag)}</textarea></div></div>`}
 const SEITE=[
 ()=>kopf('Welcher verrückte Tag ist es?','Jede Geschichte gehört zu einem kuriosen Feiertag. Gustav reißt an diesem Tag ein Blatt vom Kalender.')+
  feld('titel','Name der Geschichte','',S.titel,{vor:'Tag des Käses'})+
@@ -383,19 +402,19 @@ const SEITE=[
  `<details${S.ohneUpdate||S.kennung?' open':''}><summary>Mehr Möglichkeiten</summary><div>${feld('tage','Wie viele Tage bleibt sie offen?','Üblich sind 7.',S.tage,{typ:'number',min:3,max:31})}${feld('kennung','Kennung','Kurzer Name für das Programm, nur kleine Buchstaben. Leer lassen, dann nehme ich „<span id="kvor">'+esc(kennung()||'…')+'</span>“. Nach dem Veröffentlichen nie mehr ändern.',S.kennung)}<div class="wahl"><label><input type="checkbox" data-f="ohneUpdate"${S.ohneUpdate?' checked':''}>Soll ohne App-Update erscheinen</label></div><p class="hin">Dann müssen alle zehn Übersetzungen da sein, und jeder Abschnitt braucht ein Bild.</p></div></details>`,
 ()=>kopf('Erzähl deine Geschichte','Erst kommt eine Übung, am Ende immer ein Duell. Tippe auf das Gesicht, das dran ist, und schreib, was passiert oder gesagt wird. Mit dem Plus geht es weiter.')+
  `<div class="um">${S.teile.map((t,i)=>`<button type="button" data-teil="${i}" aria-pressed="${teil===i}">${i+1}. ${duell(i)?'Duell':'Übung'}</button>`).join('')}</div>`+teilSeite(teil),
-()=>kopf('Bilder','Quer, am besten 1000 × 667 Pixel. Größere Bilder verkleinere und schneide ich dir hier passend zu.')+`<div class="blase rede"><h3>Bilder mit einer KI malen</h3><p>Das Paket enthält echte Vorbilder: ${[...new Set(S.teile.flatMap((t,i)=>dabei(i)))].map(o=>esc(figur(o).n)).join(', ')||'die Figuren deiner Geschichte'}, das Figurenblatt, zwei fertige Szenen als Malstil und eine genaue Anweisung für jedes Bild.</p><button type="button" class="kn go" id="bildpaket">Paket für die Bild-KI herunterladen</button><p class="hin" id="paketsagt" role="status">Die KI bleibt damit viel näher am Stil. Ganz ohne Abweichung geht es nie, darum prüfe jedes Bild.</p></div>`+S.teile.map((t,i)=>`<div class="feld"><span class="lab">Abschnitt ${i+1}${t.titel?': '+esc(t.titel):''}${i&&!S.ohneUpdate?' (freiwillig)':''}</span>${t.bild?`<img src="${t.bild}" alt="Dein Bild zu Abschnitt ${i+1}" style="width:100%;border-radius:12px">`:''}<div class="zeile"><label class="kn"><input type="file" accept="image/*" data-bild="${i}" style="position:absolute;opacity:0;width:1px;min-height:1px;height:1px">${t.bild?'Anderes Bild wählen':'Bild wählen'}</label><button type="button" class="kn" data-prompt="${i}">Nur den Text kopieren</button></div>${t.bild&&roh[i]?`<div class="zeile">${feld(`teile.${i}.bx`,'Ausschnitt links oder rechts','',t.bx,{typ:'range'})}${feld(`teile.${i}.by`,'Ausschnitt oben oder unten','',t.by,{typ:'range'})}</div>`:''}</div>`).join('')+
+()=>kopf('Bilder','Nimm Bilder im Querformat, am besten 1000 × 667 Pixel. Größere schneide ich dir hier passend zu.')+`<div class="tafel"><h3>Bilder mit einer KI malen</h3><p>Das Paket enthält echte Vorbilder: ${[...new Set(S.teile.flatMap((t,i)=>dabei(i)))].map(o=>esc(figur(o).n)).join(', ')||'die Figuren deiner Geschichte'}, das Figurenblatt, zwei fertige Szenen als Malstil und eine genaue Anweisung für jedes Bild.</p><button type="button" class="kn" id="bildpaket">Paket für die Bild-KI herunterladen</button><p class="hin" id="paketsagt" role="status">Die KI bleibt damit viel näher am Stil. Ganz ohne Abweichung geht es nie, darum prüfe jedes Bild.</p></div>`+S.teile.map((t,i)=>`<div class="feld"><span class="lab">Abschnitt ${i+1}${t.titel?': '+esc(t.titel):''}${i&&!S.ohneUpdate?' (freiwillig)':''}</span>${t.bild?`<img src="${t.bild}" alt="Dein Bild zu Abschnitt ${i+1}" style="width:100%;border-radius:12px">`:''}<div class="zeile"><label class="kn"><input type="file" accept="image/*" data-bild="${i}" style="position:absolute;opacity:0;width:1px;min-height:1px;height:1px">${t.bild?'Anderes Bild wählen':'Bild wählen'}</label><button type="button" class="kn" data-prompt="${i}">Nur den Text kopieren</button></div>${t.bild&&roh[i]?`<div class="zeile">${feld(`teile.${i}.bx`,'Ausschnitt links oder rechts','',t.bx,{typ:'range'})}${feld(`teile.${i}.by`,'Ausschnitt oben oder unten','',t.by,{typ:'range'})}</div>`:''}</div>`).join('')+
  '',
 ()=>kopf('Übersetzen','Die App spricht elf Sprachen. Du kannst das auch später machen, bis dahin steht dort Deutsch.')+
- `<ol class="schritte"><li><button type="button" class="kn go" id="uebkop">Auftrag für die KI kopieren</button></li><li>Füge ihn bei Claude, Gemini oder ChatGPT ein.</li><li><div class="feld"><label for="uebein">Füge hier die ganze Antwort ein</label><textarea id="uebein" rows="6" placeholder="=== text-en.txt ==="></textarea></div><button type="button" class="kn" id="uebnehm" style="margin-top:8px">Übernehmen</button><p class="hin" id="uebsagt" role="status"></p></li></ol><div class="wahl">${Object.entries(SPRACHEN).map(([k,v])=>`<span class="kn" style="cursor:default">${v} ${S.ueb[k]?(passt(S.ueb[k])?'⚠ veraltet':'✓'):'–'}</span>`).join('')}</div>`+(Object.keys(S.ueb).length?'<div><button type="button" class="kn" id="uebweg">Übersetzungen verwerfen</button></div>':''),
+ `<ol class="schritte"><li><button type="button" class="kn" id="uebkop">Auftrag für die KI kopieren</button></li><li>Füge ihn bei Claude, Gemini oder ChatGPT ein.</li><li><div class="feld"><label for="uebein">Füge hier die ganze Antwort ein</label><textarea id="uebein" rows="6" placeholder="=== text-en.txt ==="></textarea></div><button type="button" class="kn" id="uebnehm" style="margin-top:8px">Übernehmen</button><p class="hin" id="uebsagt" role="status"></p></li></ol><div class="wahl">${Object.entries(SPRACHEN).map(([k,v])=>`<span class="kn" style="cursor:default">${v} ${S.ueb[k]?(passt(S.ueb[k])?'⚠ veraltet':'✓'):'–'}</span>`).join('')}</div>`+(Object.keys(S.ueb).length?'<div><button type="button" class="kn" id="uebweg">Übersetzungen verwerfen</button></div>':''),
 ()=>{const A=S.teile.flatMap((t,i)=>sprechen(i).map(a=>({...a,i}))),n=A.reduce((n,a)=>n+a.teile.reduce((n,x)=>n+x.t.length+(x.ton?x.ton.length+3:0),0),0)
- return kopf('Wer sagt was?','Wähle, wie jeder Satz klingen soll. Hör ihn dir an, bis es passt.')+`<div class="zeile"><button type="button" class="kn go" id="hoeralle">▶ Alles probehören</button><button type="button" class="kn" id="stopp">Stopp</button></div><p class="hin">Das spricht dein Gerät und kostet nichts. Die echte Aufnahme hat etwa ${n.toLocaleString('de')} Zeichen.</p>${A.length?`<fieldset><legend>So klingen die echten Stimmen</legend><div class="wahl">${[...new Set(A.flatMap(a=>a.teile.map(x=>x.wer)))].map(o=>`<button type="button" class="kn" data-echt="${o}">▶ ${esc(D.sprecher.find(s=>s.o===o).n)}</button>`).join('')}</div><small class="hin">Eine kurze Hörprobe jeder Figur, geladen von GitHub.</small></fieldset>`:''}`+(A.length?(()=>{const T=stuecke2(),da=T.filter(x=>TON.has(tonKey(x))).length;return`<div class="blase rede"><h3>Echte Stimmen mit ElevenLabs</h3><p>Kopiere einen Satz, füge ihn bei ElevenLabs ein und setz die Tondatei hier wieder ein. Das geht einzeln oder mit dem Paket für alle Sätze. Du brauchst dort ein eigenes Konto, und jede Aufnahme kostet Guthaben.</p><div class="zeile"><button type="button" class="kn go" id="stimmpaket">Paket für ElevenLabs herunterladen</button><label class="kn">Tondateien einsetzen<input type="file" accept="audio/mpeg,.mp3" multiple data-tondatei="alle" class="weg"></label></div><p class="hin" id="tonsagt" role="status">${da} von ${T.length} Sätzen haben eine Aufnahme.</p><details><summary>Welche Stimme gehört zu wem?</summary><p>Unsere Stimmen gehören zum Konto des Schachtrainers, ElevenLabs lässt sie nicht mit anderen teilen. Mit der Beschreibung legst du dort unter „Voice Design“ eine ähnliche an.</p><div class="wahl">${[...new Set(T.map(x=>x.wer))].map(o=>`<button type="button" class="kn" data-stimmtext="${o}">${esc(figur(o).n)}: Beschreibung kopieren</button>`).join('')}</div></details></div>`})():'')+
- (A.length?A.map(a=>`<div class="satz"><b>Abschnitt ${a.i+1} · ${{geschichte:'Geschichte',auftrag:'Auftrag',danach:'Danach',verloren:'Nach einer Niederlage',anders:'Ohne Sieg'}[a.feld]}</b>${a.teile.map(x=>`<blockquote>${esc(x.t)}</blockquote><div class="zeile">${x.rede&&a.feld!=='auftrag'&&S.teile[a.i].art[a.feld]!=='blasen'?`<select data-wer="${a.i}|${x.k}" aria-label="Wer sagt das?">${opt(D.sprecher.map(s=>[s.o,s.n]),x.wer)}</select>`:`<span class="kn" style="cursor:default">${esc(D.sprecher.find(s=>s.o===x.wer).n)}</span>`}<select data-ton="${a.i}|${x.k}" aria-label="Wie klingt es?">${opt(TOENE,x.ton)}</select><button type="button" class="kn" data-elf="${a.i}|${x.k}" title="Für ElevenLabs kopieren">Text kopieren</button>${TON.has(tonKey(x))?`<button type="button" class="kn" data-tonhoer="${a.i}|${x.k}">▶ Aufnahme</button><button type="button" class="kn eng" data-tonweg="${a.i}|${x.k}" aria-label="Aufnahme entfernen" title="Aufnahme entfernen">✕</button>`:`<label class="kn">Tondatei<input type="file" accept="audio/mpeg,.mp3" data-tondatei="${a.i}|${x.k}" class="weg"></label>`}</div>`).join('')}</div>`).join(''):'<p>Schreib zuerst deine Geschichte.</p>')},
+ return kopf('Wer sagt was?','Wähle, wie jeder Satz klingen soll. Hör ihn dir an, bis es passt.')+`<div class="zeile"><button type="button" class="kn" id="hoeralle">${ic('sound')}Alles probehören</button><button type="button" class="kn" id="stopp">Stopp</button></div><p class="hin">Das spricht dein Gerät und kostet nichts. Die echte Aufnahme hat etwa ${n.toLocaleString('de')} Zeichen.</p>${A.length?`<fieldset><legend>So klingen die echten Stimmen</legend><div class="wahl">${[...new Set(A.flatMap(a=>a.teile.map(x=>x.wer)))].map(o=>`<button type="button" class="kn" data-echt="${o}">${ic('sound')}${esc(D.sprecher.find(s=>s.o===o).n)}</button>`).join('')}</div><small class="hin">Eine kurze Hörprobe jeder Figur, geladen von GitHub.</small></fieldset>`:''}`+(A.length?(()=>{const T=stuecke2(),da=T.filter(x=>TON.has(tonKey(x))).length;return`<div class="tafel"><h3>Echte Stimmen mit ElevenLabs</h3><p>Kopiere einen Satz, füge ihn bei ElevenLabs ein und setz die Tondatei hier wieder ein. Das geht einzeln oder mit dem Paket für alle Sätze. Du brauchst dort ein eigenes Konto, und jede Aufnahme kostet Guthaben.</p><div class="zeile"><button type="button" class="kn" id="stimmpaket">Paket für ElevenLabs herunterladen</button><label class="kn">Tondateien einsetzen<input type="file" accept="audio/mpeg,.mp3" multiple data-tondatei="alle" class="weg"></label></div><p class="hin" id="tonsagt" role="status">${da} von ${T.length} Sätzen haben eine Aufnahme.</p><details><summary>Welche Stimme gehört zu wem?</summary><p>Unsere Stimmen gehören zum Konto des Schachtrainers, ElevenLabs lässt sie nicht mit anderen teilen. Mit der Beschreibung legst du dort unter „Voice Design“ eine ähnliche an.</p><div class="wahl">${[...new Set(T.map(x=>x.wer))].map(o=>`<button type="button" class="kn" data-stimmtext="${o}">${esc(figur(o).n)}: Beschreibung kopieren</button>`).join('')}</div></details></div>`})():'')+
+ (A.length?A.map(a=>`<div class="satz"><b>Abschnitt ${a.i+1} · ${{geschichte:'Geschichte',auftrag:'Auftrag',danach:'Danach',verloren:'Nach einer Niederlage',anders:'Ohne Sieg'}[a.feld]}</b>${a.teile.map(x=>`<blockquote>${esc(x.t)}</blockquote><div class="zeile">${x.rede&&a.feld!=='auftrag'&&S.teile[a.i].art[a.feld]!=='blasen'?`<select data-wer="${a.i}|${x.k}" aria-label="Wer sagt das?">${opt(D.sprecher.map(s=>[s.o,s.n]),x.wer)}</select>`:`<span class="wer">${BILD[x.wer]?`<img src="${BILD[x.wer]}" alt="">`:''}${esc(D.sprecher.find(s=>s.o===x.wer).n)}</span>`}<select data-ton="${a.i}|${x.k}" aria-label="Wie klingt es?">${opt(TOENE,x.ton)}</select><button type="button" class="kn" data-elf="${a.i}|${x.k}" title="Für ElevenLabs kopieren">Text kopieren</button>${TON.has(tonKey(x))?`<button type="button" class="kn" data-tonhoer="${a.i}|${x.k}">${ic('sound')}Aufnahme</button><button type="button" class="kn eng" data-tonweg="${a.i}|${x.k}" aria-label="Aufnahme entfernen" title="Aufnahme entfernen">${ic('x')}</button>`:`<label class="kn">Tondatei<input type="file" accept="audio/mpeg,.mp3" data-tondatei="${a.i}|${x.k}" class="weg"></label>`}</div>`).join('')}</div>`).join(''):'<p>Schreib zuerst deine Geschichte.</p>')},
 ()=>{const m=pruefen(),alle=m.flat(),k=kennung();return kopf(alle.length?'Fast fertig':'Fertig!',alle.length?'Diese Punkte fehlen noch. Tippe oben auf den Schritt, um sie zu ergänzen.':'Deine Geschichte ist vollständig. So kommt sie in die App:')+
  (alle.length?`<div class="mangel"><ul>${alle.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+
  `<ol class="schritte"><li><b>Ordner herunterladen</b><br><button type="button" class="kn go" id="laden"${alle.length?' disabled':''}>${esc(ordner())}.zip herunterladen</button><p class="hin">Danach entpacken, am Mac mit einem Doppelklick.</p></li>
  <li><b>Hochladen</b><br><a class="kn" target="_blank" rel="noopener" href="${D.repo}/upload/main/inhalte/geschichten/narrenkalender">Ordner auf GitHub öffnen</a><p class="hin">Zieh den ganzen Ordner <code>${esc(ordner())}</code> hinein. Wähle unten „Create a new branch“ und dann „Propose changes“ und „Create pull request“. GitHub baut die Geschichte selbst ein und prüft sie.</p></li>
- <li><b>Zusammenführen</b>, sobald alles grün ist.</li>
- <li><b>Stimmen aufnehmen</b> (kostet Guthaben bei ElevenLabs)<br><a class="kn" target="_blank" rel="noopener" href="${D.repo}/actions/workflows/aufnahme.yml">Aufnahme auf GitHub öffnen</a><p class="hin">„Run workflow“ antippen und eintragen: Sprachen <code>de</code>, Szenen <code id="szenen">${esc(S.teile.map((t,i)=>(k||'kennung')+(i+1)).join(' '))}</code>. Ohne den Haken „Wirklich aufnehmen“ siehst du nur, was es kostet. Was du im Schritt „Stimmen“ schon eingesetzt hast, liegt im Ordner <code>ton</code> und kostet nichts mehr. Danach legt GitHub einen Zweig „aufnahme-…“ an, aus dem du einen Pull Request machst.</p></li>
+ <li><b>Zusammenführen</b><p class="hin">Sobald auf GitHub alles grün ist.</p></li>
+ <li><b>Stimmen aufnehmen</b><p class="hin">Das kostet Guthaben bei ElevenLabs.</p><a class="kn" target="_blank" rel="noopener" href="${D.repo}/actions/workflows/aufnahme.yml">Aufnahme auf GitHub öffnen</a><p class="hin">„Run workflow“ antippen und eintragen: Sprachen <code>de</code>, Szenen <code id="szenen">${esc(S.teile.map((t,i)=>(k||'kennung')+(i+1)).join(' '))}</code>. Ohne den Haken „Wirklich aufnehmen“ siehst du nur, was es kostet. Was du im Schritt „Stimmen“ schon eingesetzt hast, liegt im Ordner <code>ton</code> und kostet nichts mehr. Danach legt GitHub einen Zweig „aufnahme-…“ an, aus dem du einen Pull Request machst.</p></li>
  <li><b>Erscheinen lassen</b><p class="hin">${S.ohneUpdate?'Starte auf GitHub unter Actions „Geschichten“. Jede Nextcloud bietet sie dann in den persönlichen Einstellungen an.':'Sie kommt mit der nächsten Version der App.'}</p></li></ol>`}]
 function teilSeite(i){const t=S.teile[i],d=duell(i),p='teile.'+i+'.';return(
  feld(p+'titel','Überschrift','',t.titel,{vor:d?'Das Käse-Duell':'Markt vor dem Wirtshaus'})+
@@ -409,17 +428,17 @@ function teilSeite(i){const t=S.teile[i],d=duell(i),p='teile.'+i+'.';return(
  (d?'':feld(p+'knopf','Aufschrift des Knopfes','Leer lassen, dann nehme ich: „'+esc(knopfVor(t))+'“',t.knopf))+
  (d?`<details${t.start||t.win||t.lose?' open':''}><summary>Was der Gegner am Brett sagt (freiwillig)</summary><div>${feld(p+'start','Am Anfang','',t.start,{vor:'Finger weg vom Käse, erst wird gespielt!'})}${feld(p+'win','Wenn er gewinnt','',t.win)}${feld(p+'lose','Wenn er verliert','',t.lose)}</div></details>`:'')+
  `<div class="zeile">${S.teile.length<4?'<button type="button" class="kn" id="mehr">Weitere Übung einfügen</button>':''}${!d&&S.teile.length>2?'<button type="button" class="kn" id="weniger">Diese Übung entfernen</button>':''}</div>`)}
-function zeichnen(fokus){const m=pruefen();$('#weg').innerHTML=NAMEN.map((n,i)=>`<li><button type="button" data-schritt="${i}"${i===schritt?' aria-current="step"':''}>${i+1}. ${n}${fertig(i,m)?'<i aria-label="erledigt">✓</i>':''}</button></li>`).join('')
+function zeichnen(fokus){const m=pruefen();$('#weg').innerHTML=NAMEN.map((n,i)=>`<li><button type="button" data-schritt="${i}"${i===schritt?' aria-current="step"':''}>${i+1}. ${n}${fertig(i,m)?'<i role="img" aria-label="erledigt">'+ic('check')+'</i>':''}</button></li>`).join('')
  $('#schritt').innerHTML=SEITE[schritt]()+(schritt<5?`<div id="fehlt"></div><div class="leiste">${schritt?'<button type="button" class="kn" data-schritt="'+(schritt-1)+'">Zurück</button>':'<span></span>'}<button type="button" class="kn go" id="weiter">Weiter: ${schritt===1&&teil<S.teile.length-1?(duell(teil+1)?'das Duell':'nächste Übung'):NAMEN[schritt+1]}</button></div>`:'')
  fehlt(m);vorschau();if(fokus){$('#schritt h2').focus({preventScroll:true});scrollTo(0,0);$('#weg [aria-current]').scrollIntoView({block:'nearest',inline:'center'})}}
 const fertig=(i,m)=>i===0?!!S.titel.trim()&&!m[0].length:i===1?!m[1].length:i===2?S.teile.some(t=>t.bild)&&!m[2].length:i===3?Object.keys(S.ueb).length===10&&!m[3].length:i===4?!m[1].length:!m.flat().length
-function fehlt(m){const e=$('#fehlt');if(!e)return;let L=m[schritt]||[];if(schritt===1)L=L.filter(x=>x.startsWith('Abschnitt '+(teil+1)+':')).map(x=>x.replace(/^Abschnitt \d+: /,''));e.innerHTML=schritt===4?'':L.length?`<div class="mangel"><b>Das fehlt hier noch</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<div class="mangel gut">Hier ist alles da.</div>'}
+function fehlt(m){const e=$('#fehlt');if(!e)return;let L=m[schritt]||[];if(schritt===1)L=L.filter(x=>x.startsWith('Abschnitt '+(teil+1)+':')).map(x=>x.replace(/^Abschnitt \d+: /,''));e.innerHTML=schritt===4?'':L.length?`<div class="mangel">${ic('warn')}<div><b>Das fehlt hier noch</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:`<div class="mangel gut">${ic('check')}<div>Hier ist alles da.</div></div>`}
 function vorschau(){const i=Math.min(teil,S.teile.length-1),t=S.teile[i],[,,x,y]=D.farben[S.farbe],L=D.lehrer.find(l=>l.id===t.lehrer),bild=t.bild||S.teile[0].bild,name=s=>esc(s).replaceAll('{n}','Alex')
  $('#teilwahl').innerHTML=S.teile.map((t,n)=>`<button type="button" data-vteil="${n}" aria-pressed="${n===i&&!geschafft}">${duell(n)?'Duell':'Übung'}${S.teile.length>2&&!duell(n)?' '+(n+1):''}</button>`).join('')+`<button type="button" data-vteil="danach" aria-pressed="${geschafft}">Danach</button>`
  const p=(s,id,erst)=>`<p class="p${erst?' erst':''}" data-id="${id}">${name(s)}</p>`,k=(kennung()||'neu')+(i+1),g=D.gegner.find(g=>g.id===t.gegner)
  $('#tele').innerHTML=`<div class="bild" style="${bild?`background-image:url(${bild})`:`background:linear-gradient(135deg,${x},${y})`}">${bild?'':esc(S.zeichen)}</div><p class="ober">Narrenkalender · ${esc(beginn())}</p><h2>${name(zeile(S.titel))||'Deine Geschichte'}</h2>`+
- S.teile.map((s,n)=>n!==i?`<div class="karte zu">${n<i?'✓ ':'🔒 '}${name(zeile(s.titel))||(duell(n)?'Das Duell':'Die Übung')}</div>`:`<div class="karte"><h3>${name(zeile(t.titel))||'Überschrift'}</h3>`+(geschafft?(t.danach?p(zeile(t.danach),k+'-out',1):'<p class="p">Was passiert danach?</p>')+(gilt('verloren',i)&&t.verloren?'<p class="ober">Nach einer Niederlage</p>'+p(zeile(t.verloren),k+'-lose'):'')
-  :`<button type="button" class="kn" data-hoer="${i}">▶ Probehören</button>`+(absaetze(t.geschichte).map((a,q)=>p(a,k+'-'+(q+1),!q)).join('')||'<p class="p">Hier steht deine Geschichte.</p>')+`<div class="sagt"><div><b>${esc(L.n)}</b><p data-id="${k}-say">${name(zeile(t.auftrag))||'…'}</p>${gilt('regel',i)?`<p class="hin">${name(wert('regel',i))}</p>`:''}</div><img src="${L.bild}" alt=""></div>`+(duell(i)&&t.start?`<div class="sagt"><div><b>${esc(g.n)}</b><p>${name(zeile(t.start))}</p></div>${g.bild?`<img src="${g.bild}" alt="">`:''}</div>`:'')+`<span class="kn go">${duell(i)?'Gegen '+esc(g.n)+' antreten':name(wert('knopf',i))}</span>`)+'</div>').join('')
+ S.teile.map((s,n)=>n!==i?`<div class="karte zu">${ic(n<i?'check':'lock')}${name(zeile(s.titel))||(duell(n)?'Das Duell':'Die Übung')}</div>`:`<div class="karte"><h3>${name(zeile(t.titel))||'Überschrift'}</h3>`+(geschafft?(t.danach?p(zeile(t.danach),k+'-out',1):'<p class="p">Was passiert danach?</p>')+(gilt('verloren',i)&&t.verloren?'<p class="ober">Nach einer Niederlage</p>'+p(zeile(t.verloren),k+'-lose'):'')
+  :`<button type="button" class="kn" data-hoer="${i}">${ic('sound')}Probehören</button>`+(absaetze(t.geschichte).map((a,q)=>p(a,k+'-'+(q+1),!q)).join('')||'<p class="p">Hier steht deine Geschichte.</p>')+`<div class="sagt"><div><b>${esc(L.n)}</b><p data-id="${k}-say">${name(zeile(t.auftrag))||'…'}</p>${gilt('regel',i)?`<p class="hin">${name(wert('regel',i))}</p>`:''}</div><img src="${L.bild}" alt=""></div>`+(duell(i)&&t.start?`<div class="sagt links"><div><b>${esc(g.n)}</b><p>${name(zeile(t.start))}</p></div>${g.bild?`<img src="${g.bild}" alt="">`:''}</div>`:'')+`<span class="kn go">${duell(i)?'Gegen '+esc(g.n)+' antreten':name(wert('knopf',i))}</span>`)+'</div>').join('')
  for(const e of document.querySelectorAll('#tele [data-id]'))e.classList.toggle('an',e.dataset.id===jetzt)}
 
 /* ---------- Probehören ---------- */
