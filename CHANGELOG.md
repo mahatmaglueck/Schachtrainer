@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.92.0 – 2026-12-26
+
+- Spielen auf dem echten Brett: Verbinde dein Chessnut, und in Partien gegen Bots und Freunde zählt, was du auf dem Brett ziehst. Der Zug des Gegners leuchtet dort auf, bis du ihn nachgestellt hast.
+- Rochade, Schlagen im Vorübergehen und Umwandlung gehen auch auf dem Brett. Fehlt noch eine Figur oder steht etwas anders als auf dem Bildschirm, leuchtet das Feld, und unter dem Brett steht, was zu tun ist.
+- Nimmst du einen Zug zurück, zeigt das Brett, was zurückgestellt werden muss. Es darf auch andersherum liegen.
+
+## 1.91.1 – 2026-12-26
+
+- „Trainieren“ und „Spielen“ haben oben jetzt denselben Kopf wie „Heute“: ein Bild, darin die große Überschrift und der Knopf zum Loslegen. So ist alles darunter schneller zu sehen.
+- „Spielen“: Deine Partien gegen den Gegner stehen als Kreise direkt im Bild. So sind die Köpfe auf „Heute“, „Trainieren“ und „Spielen“ immer gleich hoch.
+
 ## 1.91.0 – 2026-12-26
 
 - Einstellungen: Was für alle auf der Nextcloud gilt, entscheidet jetzt nur noch die Administration. Aufnahmen zum Vorlesen und neue Geschichten konnte bisher jeder für alle laden. Beides steht jetzt unter „Verwaltung → Schachtrainer“, und der Server lehnt alle anderen ab. In den persönlichen Einstellungen siehst du weiter, was schon da ist. Bereits Geladenes bleibt.

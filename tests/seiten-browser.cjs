@@ -18,11 +18,16 @@ async function one(browser,out,width,height,theme,lang){
  const shot=n=>out&&p.screenshot({path:path.join(out,`seiten-${n}-${width}-${theme}.jpg`),quality:82})
  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
  try{
+  // 0 · Trainieren und Spielen tragen den Kopf von „Heute“: gleiche Lage, Höhe und Schrift, Text und Knopf lesbar darin (René, 26.12.2026)
+  const kopf={};for(const t of ['heute','train','spielen']){await p.evaluate(t=>{goTab(t);scrollTo(0,0)},t);await p.waitForTimeout(250)
+   kopf[t]=await p.evaluate(()=>{const L=[...document.querySelectorAll('main .tdhero')].filter(e=>e.getClientRects().length),h=L[0],r=h.getBoundingClientRect(),z=h.querySelector('.tddate'),n=h.querySelector('.tdhi'),b=h.querySelector('button'),c=b?.getBoundingClientRect(),s=getComputedStyle(n)
+    return{zahl:L.length,lage:[r.left,r.top,r.width].map(Math.round).join(),hoch:Math.round(r.height),schrift:[s.fontFamily,s.fontSize,s.color,getComputedStyle(z).fontSize,getComputedStyle(z).color,getComputedStyle(h).borderRadius].join('|'),drin:!!c&&c.left>=r.left&&c.right<=r.right&&c.bottom<=r.bottom&&c.height>=43.5&&h.scrollWidth<=h.clientWidth+1&&h.scrollHeight<=h.clientHeight+1,bild:getComputedStyle(h,'::before').backgroundImage.includes('url(')}})}
+  for(const t of ['train','spielen']){const a=kopf.heute,b=kopf[t],wo=' '+t+' '+lang+' '+width;assert.equal(b.zahl,1,'Ein Kopf'+wo);assert.equal(b.lage,a.lage,'Lage wie Heute'+wo);assert.equal(b.schrift,a.schrift,'Schrift wie Heute'+wo);assert.ok(b.drin&&b.bild,'Bild, Knopf und Text im Kopf'+wo);if(de)assert.ok(Math.abs(b.hoch-a.hoch)<=8,'Höhe wie Heute'+wo+' '+a.hoch+'/'+b.hoch)}
   // 1 · Raster
   const seen={}
   for(const t of TABS){
    await p.evaluate(t=>goTab(t),t);await p.waitForTimeout(350)
-   seen[t]=await p.evaluate(t=>{scrollTo(0,0);const v=e=>e.getClientRects().length,h=[...document.querySelectorAll('main h2')].filter(v)[0],top=(document.querySelector({heute:'.tdhero',trainer:'.prHead'}[t]||'x')||h).getBoundingClientRect().top,nav=document.querySelector('#sw').getBoundingClientRect()
+   seen[t]=await p.evaluate(t=>{scrollTo(0,0);const v=e=>e.getClientRects().length,h=[...document.querySelectorAll('main h2')].filter(v)[0],top=(document.querySelector({heute:'.tdhero',train:'.tdhero',spielen:'.spHero',trainer:'.prHead'}[t]||'x')||h).getBoundingClientRect().top,nav=document.querySelector('#sw').getBoundingClientRect()
     const box=[...document.querySelectorAll('main :is(.tdhero,.atlas,.tdGroup,.spHero,.gcard,.prHead)')].filter(v).map(e=>e.getBoundingClientRect()).filter(r=>r.width>200)
     return{size:getComputedStyle(h).fontSize,top:Math.round(top),nav:Math.round(nav.left)+'/'+Math.round(nav.top),left:Math.round(Math.min(...box.map(r=>r.left))),right:Math.round(Math.max(...box.map(r=>r.right))),fits:document.documentElement.scrollWidth<=innerWidth+1,
      signs:[...document.querySelectorAll('main .tdSign')].filter(v).map(e=>e.closest('[data-td]')?.dataset.td||'?')}},t)
@@ -31,7 +36,7 @@ async function one(browser,out,width,height,theme,lang){
   const same=k=>assert.equal(new Set(TABS.map(t=>seen[t][k])).size,1,k+' bei '+at+': '+TABS.map(t=>t+' '+seen[t][k]).join(', '))
   same('nav');same('left');same('top')
   if(width>=900)same('right')
-  assert.deepEqual([...new Set(['train','spielen','held','trainer'].map(t=>seen[t].size))],[width<700?'28px':'34px'],at)
+  assert.deepEqual([...new Set(['held','trainer'].map(t=>seen[t].size))],[width<700?'28px':'34px'],at)
   for(const t of TABS){assert.equal(seen[t].fits,true,t+' '+at);assert.deepEqual(seen[t].signs.filter(x=>!SIGNS.test(x)),[],'Nur ein Zeichen: '+t)}
   // Auch am Brett bleibt die Navigation stehen.
   await p.evaluate(()=>{pgClear();goTab('spielen');spStart(spOpp('lotte'),'w','off')});await p.waitForTimeout(400);const board=await p.evaluate(()=>{scrollTo(0,0);const n=document.querySelector('#sw').getBoundingClientRect(),b=document.querySelector('#board').getBoundingClientRect();return[Math.round(n.left)+'/'+Math.round(n.top),Math.round(b.width),b.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth+1,Math.round(b.right),document.documentElement.scrollWidth,innerWidth]});assert.equal(board[0],seen.heute.nav,'Navigation am Brett '+at);assert.ok(board[1]>=Math.min(280,width*.8)&&board[2],'Brett passt bei '+at+': '+board.join(' '));await shot('brett');await p.evaluate(()=>ls.set('ot-spsave',''))

@@ -147,10 +147,6 @@ function spLearningGoal() {
       .sort((a, b) => day(b).localeCompare(day(a)))[0] || ''
   );
 }
-function spAim() {
-  const goal = spLearningGoal();
-  return goal ? `<p class="hint spAim">${esc(T('bot.aim', { goal: T('skill.' + goal) }))}</p>` : '';
-}
 function spLearningResult(g, my, goal) {
   if (!goal) return '';
   const moves = g.history({ verbose: true });
@@ -182,16 +178,35 @@ function spNext() {
   const c = duel && allOpp().find(x => x.id === duel.task.bot);
   return c ? { c, duel, now: duel === now, ch: HCH[at], no: at + 1 } : null;
 }
-// Großes Bild statt Startkachel. Ist das Duell dran, beginnt es hier. Fehlt noch ein Stück Geschichte, führt es in die Reise.
-function spHero(n) {
-  return `<button type="button" class="tdreise spHero" data-sp="next" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 10%,var(--art-sky8a230) 88%),url('${esc(hjPic(n.duel.k))}')"><small>${esc(T('sp.next'))}</small><b>${esc(n.c.n)}</b><i>${esc(HJT('chapter') + ' ' + n.no + ' · ' + HL(n.ch, 't'))}</i><span class="btn pri">${esc(n.now ? T('sp.duel', { n: n.c.n }) : spS('Zur Reise', 'To the journey'))} ${icon('chevron', 'tdRight')}</span></button>`;
+// Oben steht derselbe Kopf wie auf „Heute“ (seitenKopf). Ist das Duell dran, beginnt es hier. Fehlt noch ein Stück Geschichte, führt es in die Reise.
+function spKopf(k) {
+  return seitenKopf({
+    cls: 'spHero',
+    szene: k.szene || spSzene(k.c),
+    klein: `<span aria-hidden="true">${esc(T('tab.play'))}</span><span>${esc(k.klein)}</span>`,
+    titel: k.titel,
+    text: esc(k.text || ''),
+    reihe: k.c ? spKreise(k.c) : '',
+    knopf: `<button type="button" class="btn pri" data-sp="${k.sp}"${k.c && k.sp === 'quick' ? ` data-spc="${esc(k.c.id)}"` : ''}>${esc(k.knopf)}</button>`,
+  });
+}
+// Das Bild aus der Geschichte, in dem dieser Gegner am Brett sitzt. Alle anderen spielen in der Gaststube.
+function spSzene(c) {
+  return HCH.flatMap(x => x.steps).find(s => s.task.type === 'duel' && s.task.bot === c?.id)?.k || 'dorf1';
 }
 function spCard() {
   const next = spNext();
-  if (next) {
-    // Ein Vorschlag genügt: der nächste Gegner der Geschichte. Alle anderen stehen darunter in den Reihen, unter dem Bild nur die Partien gegen ihn.
-    return spHero(next) + spKreise(next.c);
-  }
+  if (next)
+    // Ein Vorschlag genügt: der nächste Gegner der Geschichte. Alle anderen stehen darunter in den Reihen, im Bild auch die Partien gegen ihn.
+    return spKopf({
+      c: next.c,
+      szene: next.duel.k,
+      klein: T('sp.next'),
+      titel: next.c.n,
+      text: HJT('chapter') + ' ' + next.no + ' · ' + HL(next.ch, 't'),
+      sp: 'next',
+      knopf: next.now ? T('sp.duel', { n: next.c.n }) : spS('Zur Reise', 'To the journey'),
+    });
   const R = spRaw(),
     rc = R && spOpp(R.c);
   if (R && spOk(rc)) {
@@ -199,23 +214,45 @@ function spCard() {
       mine = (n % 2 == 0 ? 'w' : 'b') == R.side,
       mv = Math.floor(n / 2) + 1,
       left = R.tc && R.tc != 'off' && R.ck && R.ck[R.side] != null ? ckFmt(R.ck[R.side]) : '';
-    return (
-      `<div class="spch">${icon('undo')}<h3>${esc(spS('Laufende Partie', 'Game in progress'))}</h3></div>` +
-      `<div class="ocur">${spAv(rc, 1)}<div class="sptx"><b class="spn">${esc(rc.n)}</b><small>${esc(mine ? stT(['Du bist am Zug', 'Your move']) : spS('{n} ist am Zug', '{n} to move', { n: rc.n }))} · ${esc(spS('{n}. Zug', 'move {n}', { n: mv }))}</small><small>${esc(spColTx(R.side))}${left ? ' · ' + esc(spS('{t} verbleibend', '{t} left', { t: left })) : ''}</small></div></div>` +
-      `<div class="spbtns"><button class="btn pri" data-sp="resume">${esc(spS('Partie fortsetzen', 'Resume your game'))}</button><button class="btn" data-sp="setup">${esc(spS('Neue Partie einrichten', 'Set up a new game'))}</button></div>`
-    );
+    return spKopf({
+      c: rc,
+      klein: spS('Laufende Partie', 'Game in progress'),
+      titel: rc.n,
+      text: [
+        mine ? stT(['Du bist am Zug', 'Your move']) : spS('{n} ist am Zug', '{n} to move', { n: rc.n }),
+        spS('{n}. Zug', 'move {n}', { n: mv }),
+        spColTx(R.side),
+        left && spS('{t} verbleibend', '{t} left', { t: left }),
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      sp: 'resume',
+      knopf: spS('Partie fortsetzen', 'Resume your game'),
+    });
   }
   const c = spCand();
   if (!c)
-    return `<div class="spch">${icon('swords')}<h3>${esc(stT(['Neue Partie', 'New game']))}</h3></div><p class="hint">${esc(spS('Gerade ist kein Gegner spielbereit. Auf der Reise triffst du die ersten.', 'No opponent is ready right now. You will meet the first ones on the journey.'))}</p><div class="spbtns"><button class="btn pri" data-sp="reise">${esc(spS('Zur Reise', 'To the journey'))}</button></div>`;
+    return spKopf({
+      szene: 'heim1',
+      klein: stT(['Neue Partie', 'New game']),
+      titel: spS('Zur Reise', 'To the journey'),
+      text: spS(
+        'Gerade ist kein Gegner spielbereit. Auf der Reise triffst du die ersten.',
+        'No opponent is ready right now. You will meet the first ones on the journey.',
+      ),
+      sp: 'reise',
+      knopf: spS('Zur Reise', 'To the journey'),
+    });
   const col = ls.get('ot-ngcol', 'w'),
     pl = spPlace(c);
-  return (
-    `<div class="ocur">${spAv(c, 1)}<div class="sptx"><h3 class="spn">${esc(c.n)}</h3><small>${esc([spElo(c), pl].filter(Boolean).join(' · '))}</small><small>${esc(spColTx(col))} · ${esc(spTcTx(CK.tc))}</small></div></div>` +
-    (spAim() || spInvitation(c)) +
-    `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}</button></div>` +
-    (spKreise(c) || spRec(c))
-  );
+  return spKopf({
+    c,
+    klein: stT(['Neue Partie', 'New game']),
+    titel: c.n,
+    text: [spElo(c), pl, spColTx(col), spTcTx(CK.tc)].filter(Boolean).join(' · '),
+    sp: 'quick',
+    knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
+  });
 }
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
 function spLists() {
@@ -466,6 +503,12 @@ function spPaint() {
 }
 function spBindCard(el) {
   spKreiseBind(el);
+  // Auch ein Tipp auf das Bild startet.
+  const bild = el.querySelector('.spHero');
+  if (bild)
+    bild.onclick = e => {
+      if (!e.target.closest('button')) bild.querySelector('.btn').click();
+    };
   el.querySelectorAll('[data-sp]').forEach(
     b =>
       (b.onclick = () => {

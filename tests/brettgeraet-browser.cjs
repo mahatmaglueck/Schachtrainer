@@ -55,6 +55,8 @@ async function one(browser,out,width,height,theme,lang){
   assert.equal(await p.evaluate(()=>FB.asked.filters.some(f=>FB.name.startsWith(f.namePrefix))),true);assert.deepEqual(await p.evaluate(()=>FB.sent),['21 01 00','29 01 00'])
   assert.equal(await p.locator('.bgName b').textContent(),await T('bg.ok',{n:'Chessnut GO'}));assert.equal(await p.locator('#bgAkku').textContent(),await T('bg.akku',{n:87}))
   assert.equal(await p.evaluate(()=>bgFen(BG.stellung)),'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR');assert.equal(await p.locator('#bgLage').textContent(),await T('bg.start'));await fits('Verbunden');await shot('an')
+  // Ohne Partie sagt die Seite, dass man eine starten muss, und führt hin
+  assert.equal(await p.locator('#bgLos').textContent(),await T('bs.los'));assert.equal(await p.locator('#bgw .pri').count(),1);await p.locator('#bgSpielen').click();await p.locator('#bgw').waitFor({state:'hidden'});assert.equal(await p.evaluate(()=>view+BG.zustand),'spielan');await open()
   // 3 · e2–e4 kommt als Heben und Setzen, eine Wiederholung meldet nichts Neues
   await p.evaluate(()=>{window.seen=0;BG.hoeren(a=>{if(a==='stellung')seen++});FB.push();FB.push();FB.set(51,0);FB.push();FB.push()})
   assert.equal(await p.evaluate(()=>seen),1);assert.equal(await p.locator('#bgLetzte').textContent(),await T('bg.last',{f:'e2'}));assert.equal(await p.locator('#bgLage').textContent(),await T('bg.count',{n:31}))
@@ -94,3 +96,4 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(errors,[])
  }catch(e){throw Object.assign(e,{message:e.message+'\n'+at+' '+errors.join('\n')})}finally{await p.close()}
 }
+module.exports.fake=fake

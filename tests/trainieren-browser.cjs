@@ -15,7 +15,7 @@ module.exports=async function train(browser,out){
    const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
    for(const c of [...document.querySelectorAll('#today .tdCard,#trAllW .tdCard')].filter(c=>c.getClientRects().length)){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){if(e.matches('small')&&e.getBoundingClientRect().top>=e.parentElement.getBoundingClientRect().bottom-1)continue/* Zwei-Zeilen-Regel: Der Titel braucht beide, die Angabe entfällt ganz */;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
    for(const e of document.querySelectorAll('#today :is(.btn,.pvlink,.geMore),#trAllW .btn')){const r=e.getBoundingClientRect();if(r.width&&(r.height<44||r.right>innerWidth+1))out.push('Knopf: '+(e.textContent||e.ariaLabel))}
-   for(const h of document.querySelectorAll('#today h3,#trAllW h3')){if(!h.getClientRects().length)continue;const r=h.getBoundingClientRect(),n=h.nextElementSibling.getBoundingClientRect();if(r.right>innerWidth||n.width&&n.top<r.bottom&&n.left<r.right-1&&n.left>r.left)out.push('Überschrift: '+h.textContent)}
+   for(const h of document.querySelectorAll('#today h3,#trAllW h3')){if(!h.getClientRects().length)continue;const r=h.getBoundingClientRect(),n=(h.closest('.tdhead')||h).nextElementSibling.getBoundingClientRect();if(r.right>innerWidth||n.width&&n.top<r.bottom&&n.left<r.right-1&&n.left>r.left)out.push('Überschrift: '+h.textContent)}
    return out})
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
@@ -88,7 +88,7 @@ module.exports=async function train(browser,out){
    // 4 · Lernprobe: angefangen steht sie oben, mit Stand
    if(!await p.locator('#lpProbe').count()&&!await p.locator('#trainingFree').isVisible())await all();await p.locator('#lpProbe,[data-td=lpProbe]').first().click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))});await p.evaluate(()=>goTab('train'))
-   assert.ok(await p.locator('.trStart #lpProbe').isVisible());assert.match(await p.locator('.trStart p').innerText(),/1\D+6/)
+   assert.ok(await p.locator('.trStart #lpProbe').isVisible());assert.match(await p.locator('.trStart .tdsub').innerText(),/1\D+6/)
    // 5 · Eine Erinnerung hat Vorrang vor der Lernprobe. Rivalen führen zu ihrer Karte.
    await p.evaluate(()=>{const s=lpLoad();s.minutes=0;lpStore(s);return bellGo('goalhold')})
    assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelectorAll('#today .btn.pri').length,!!document.querySelector('.trMore')]),['bellPractice',1,false])

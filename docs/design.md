@@ -9,7 +9,7 @@
 | Reihenfolge | Inhalt | Verhalten |
 |---|---|---|
 | **Alle Übungen** (`trAll`, klappt auf der Seite auf) | Die Reihen 1 bis 6 | Von „Trainieren“ einen Tipp entfernt, nach Themen sortiert, nichts gesperrt. Zurück von einer Übung führt zur selben Karte. |
-| Oben, nur wenn etwas Vorrang hat | Übungslink einer Erinnerung, sonst eine angefangene Lernprobe, sonst die erste Lernprobe, solange nichts fällig ist | Eine Karte mit Trainerbild und genau einer goldenen Aktion (`.trStart`). Sonst steht dort nichts, die Lernprobe liegt als Karte bei den Lernkarten (`trProbe`). |
+| Oben, nur wenn etwas Vorrang hat | Übungslink einer Erinnerung, sonst eine angefangene Lernprobe, sonst die erste Lernprobe, solange nichts fällig ist | Der Seitenkopf mit Trainerbild und genau einer goldenen Aktion (`.trStart`). Sonst steht dort nichts, die Lernprobe liegt als Karte bei den Lernkarten (`trProbe`). |
 | 1 · Wiederholen (`#trRepeat`) | Fällige Eröffnungen, Stellungen mit Hilfe, wieder aufgenommene Aufgaben, Endspiele mit Hilfe | Höchstens zehn, am längsten Fälliges zuerst. Jede Karte zeigt ihre Stellung und öffnet sie direkt. Ohne fällige Wiederholung entfällt die Reihe. |
 | 2 · Aus deinen Partien (`#trGames`) | **Deine Fehler**, Partieanalyse, Gegneranalyse | Mit ausgewerteten Partien öffnet „Deine Fehler“ die Sammlung als Seite (`mistPage`), sonst wie bisher die Übung mit Hinweis. Die Partieanalyse öffnet „Partien“ im Profil. |
 | 3 · Taktik (`#trTactics`) | Bunt gemischt, 2 bis 8 Züge, GM-Züge, freie Motive, Zeitdruck | Wertung nach dem ersten gewerteten Versuch, gelöste Aufgaben je Länge. |
@@ -428,7 +428,7 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 - Gegner, Farbe und Bedenkzeit stehen in einer gemeinsamen Ansicht (`#spsetup`). `.tbox` und `.trow` für Listen, `.seg` für Auswahlen, `.hint` für Hilfen. Sichtbarer Fokus, mindestens `--tap` je Aktion, Auswahl mit `aria-pressed` kennzeichnen. Gesperrte Figuren mit Schloss und Freischaltziel zeigen. Keine Auswahl startet eine Partie ohne Startaktion.
 - Nur Start, Fortsetzen oder Öffnen einer konkreten Partie aktiviert das vorhandene `#board`. Bestehende Modi verwenden, Erweiterungen über `EXTM` mit `extG`, `extTap` und `extCard`. Kein zweites Brett. Der Pfeil im Kopf (`#spback`, „Zur Spielauswahl“) bewahrt Partie, Reiter und Rückkehrposition. Vor einem tatsächlichen Verlust einer laufenden Partie mit `hjModal` bestätigen (`spGuard`).
 - **Ein Vorschlag genügt.** Solange die Geschichte einen nächsten Gegner hat, schlägt „Spielen“ nur ihn vor. Unter dem Bild stehen nur die Kreise deiner Partien gegen ihn (`spKreise`, René, 26.12.2026): links die Lupe zu allen Partien, dann höchstens zwölf, die neueste zuerst. Nur Rand und Zeichen, keine Füllung. Ohne Partien steht dort nichts. Alle übrigen Figuren stehen in der Reihe „Bots“.
-- Startkarte: Das große Bild (`spHero`) nennt den nächsten Gegner der Hauptgeschichte (`spNext`, erstes offenes Duell ab der aktuellen Szene) und führt in die Reise. Zur Einrichtung führt „Alle Bots“. Eine laufende Partie ist die erste Karte der Reihe Bots (`resume`). Ist die Geschichte zu Ende, steht wie früher die Startkarte mit Gegner.
+- Startkarte: Das große Bild (`spHero`) nennt den nächsten Gegner der Hauptgeschichte (`spNext`, erstes offenes Duell ab der aktuellen Szene) und führt in die Reise. Zur Einrichtung führt „Alle Bots“. Eine laufende Partie ist die erste Karte der Reihe Bots (`resume`). Ist die Geschichte zu Ende, nennt derselbe Kopf die laufende Partie oder den passenden Gegner. Die Partien gegen ihn stehen als Kreise im Bild, links neben dem Knopf (`reihe`), darunter steht nichts. So bleibt der Kopf immer gleich hoch.
 - Unter der Startkarte stehen drei Reihen (`#spside`, `48b-spielreihen.js`):
   - **Bots** (`#spBots`): zuerst alle Rückkehrer („Möchte eine Revanche“), dann die zuletzt gespielten mit Ergebnis und Tag, dann weitere, Favoriten zuerst. Höchstens zehn, jeder einmal. Letzte Karte „Alle Bots“ mit Einrichtung, Import und Archiv.
   - **Gegner** (`#spFriends`): echte Gegner aus Nextcloud, Lichess, Chess.com und importierten PGN (`spPeople`), die zuletzt gespielten vorn. Wer auf deinen Zug wartet, steht ganz vorn. Eine laufende Partie öffnet sich direkt, sonst die Seite der Person mit Bilanz und dem Weg zur Herausforderung. Letzte Karte „Freund herausfordern“ (Nextcloud, ab derselben Stufe wie bisher).
@@ -501,12 +501,20 @@ Der Chat mit einem Menschen aus der Nextcloud sieht aus wie der mit Bots und Tra
 
 Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕ (René, 26.12.2026). In `#otext` setzt es `sayMalen` von selbst, neue Ansichten brauchen nichts dafür. Geschlossen bleibt eine Blase, bis sie etwas Neues sagt. Beim Chat mit Freunden steht links davon das Zeichen `expand`, es öffnet das Gespräch in Talk.
 
+### Seitenkopf
+
+„Trainieren“ und „Spielen“ tragen denselben Kopf wie „Heute“ (`seitenKopf`, René, 26.12.2026): ein Bild mit goldener Zeile, großer Überschrift, einem Satz und genau einem goldenen Knopf. Lage, Höhe und Schrift kommen von „Heute“, das Vorbild bleibt unverändert. Die goldene Zeile nennt die Seite, ein eigener Seitentitel darüber entfällt. Am Rechner steht der Knopf rechts unten, am Handy neben dem Satz. Ein Rahmen um das Bild entfällt. `tests/seiten-browser.cjs` vergleicht die Köpfe in jeder Größe.
+
 ### Elektronische Bretter
 
 - Die App spricht nur mit `BG` (`71-brettgeraet.js`). Was eine Marke besonders macht, steht in ihrem Treiber (`BG_TREIBER`): Namen, Merkmale, Startbefehle, `lesen` und `licht`. Eine neue Marke ist ein neuer Eintrag, sonst ändert sich nichts.
 - Eine Stellung ist immer eine Zeile aus 64 Zeichen, a8 bis h1. „?“ heißt besetzt, für Bretter, die nur Belegung melden.
 - Zwei Wege (Wunsch von René, 26.12.2026): **Bluetooth-Knopf** (`bgKnopf`) rechts neben „Spielen“, auf der Karte des Gegners und in der Einrichtung. Er verbindet sofort, man bleibt beim Gegner. Verbunden trägt er den braunen Rand wie jede Auswahl und ein kleines Häkchen in der Ecke, nie Grün, und öffnet die Seite des Bretts.
 - **Kachel „E-Brett“** (`brett`) in der Reihe Plattformen, vor der Pluskarte: Brett auswählen, verbinden, dann geht es von selbst oben auf „Spielen“ weiter zur Gegnerwahl.
+- **Spielen auf dem Brett** (`71c-brettspiel.js`, René, 26.12.2026): in Botpartien und Partien gegen Freunde. Verglichen wird die Stellung der Partie mit der auf dem Brett. Gezogen ist, wenn das Brett eine halbe Sekunde lang so steht wie nach einem erlaubten Zug, gegen Freunde anderthalb, denn dort gibt es kein Zurück. Der Zug geht denselben Weg wie ein Tipp (`doHuman`, `mtZug`).
+- Der Zug des Gegners leuchtet, bis er nachgestellt ist. Ein Satz unter den Kreisen (`#bsSagt`) sagt, was auf dem Brett zu tun ist. Stimmt alles, steht dort nichts und kein Licht brennt. Eine Figur in der Hand ist kein Fehler.
+- Rochade: König zuerst. Zieht der Turm zuerst, wartet das Brett länger. Bei der Umwandlung zählt die hingestellte Figur, ein stehen gelassener Bauer gilt als Dame.
+- Am echten Chessnut GO geprüft (Mac, 26.12.2026): Die erste Funkmeldung kommt ohne Namen, nur mit der Kennung 0x4450 „CS“, der Name folgt später. Dienste, Stellung, Akku und Lichter stimmen mit dem Treiber überein, ein Zug kommt als Abheben und Setzen an.
 - Gesucht wird nach Namen **und** Herstellerkennung (`hersteller`), weil manche Bretter ihren Namen nicht mitsenden. „Alle Geräte zeigen“ sucht ganz ohne Filter. Ob das gewählte Gerät ein Brett ist, entscheiden seine Dienste, nicht sein Name.
 - Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst fehlt der Knopf, und die Kachel erklärt, was zu tun ist.
 
@@ -623,7 +631,7 @@ Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemein
 | Hauptaktion | `.btn.pri` für den nächsten Schritt. Für weitere Aktionen `.btn`, für kurze Beschriftungen `.btn.sm` mit unveränderter Tippfläche. |
 | Auswahl | `.seg.tabs` für einen Ansichtswechsel, `.chip` für Filter. Beide eckig, das Gewählte mit braunem Rand (seit 26.12.2026). Auswahlzustand auch für assistive Technik kennzeichnen. |
 | Aufklappen | `details`: frei auf der Seite eine weiße Karte, in einer Karte oder Sprechblase nur eine Zeile. |
-| Karte und Liste | Listen (`.tbox`, `.miList`, `.hjrank`) und Hinweiskarten (`.gcard`, `.trStart`) sind immer weiße Karten (`--card`, `--r-l`, `--sh-1`), nie beige. Beige bleiben Sprechblasen. |
+| Karte und Liste | Listen (`.tbox`, `.miList`, `.hjrank`) und Hinweiskarten (`.gcard`) sind immer weiße Karten (`--card`, `--r-l`, `--sh-1`), nie beige. Beige bleiben Sprechblasen. |
 | Liste | `.tbox` mit `.trow`, Text in `.tgh`, Aktionen in `.tgb`. Listenknöpfe `.btn.tl.sm` bleiben neutral. |
 | Training | `.gcard` als Karte, `.tdrow` für Plan und Extras. Vorhandenes Markup und seine Zustände wiederverwenden. |
 | Spielbrett | Neue Spielarten verwenden `#board` über `EXTM` und `extG/extTap/extCard`. Kein eigenes Spielfenster oder zweites Spielbrett. |

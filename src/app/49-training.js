@@ -790,8 +790,22 @@ function trainingRender(el, av) {
   const content = trContent(TR_ALL.first),
     advice = content.advice,
     picks = trPicks(content).map(x => ({ ...x, id: 'pick-' + x.id }));
-  el.innerHTML = `<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
- ${first ? `<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>` : `<section class="trStart trAdvice" aria-labelledby="trAdvH">${tdArt(advice.art)}<div><p class="trBy"><span class="trFace" aria-hidden="true" ${av}></span> ${esc(T('adv.by', { n: tdMethod().n }))}</p><h3 id="trAdvH">${esc(advice.t)}</h3><p>${esc(advice.why)}</p>${advice.note ? `<small class="trDue">${esc(advice.note)}</small>` : ''}</div><button type="button" class="btn pri" data-td="${esc(advice.id)}" aria-describedby="trAdvH">${esc(stT(['Training beginnen', 'Start training']))}</button></section>`}
+  // „Trainieren“ erkennt man an der Tafel, wer empfiehlt, steht mit Gesicht in der goldenen Zeile.
+  const start = stT(['Training beginnen', 'Start training']),
+    kopf = {
+      cls: first ? 'trStart' : 'trStart trAdvice',
+      kopf: 'trHead',
+      szene: 'gew1',
+      klein: `<h2 tabindex="-1">${esc(T('tab.train'))}</h2><span class="trBy"><span class="trFace" aria-hidden="true" ${av}></span>${esc(first ? tdMethod().n : T('adv.by', { n: tdMethod().n }))}</span>`,
+      titel: first ? first[1] : advice.t,
+      text: first
+        ? esc(first[2])
+        : esc(advice.why) + (advice.note ? ` <small class="trDue">${esc(advice.note)}</small>` : ''),
+      knopf: first
+        ? `<button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button>`
+        : `<button type="button" class="btn pri" data-td="${esc(advice.id)}">${esc(start)}</button>`,
+    };
+  el.innerHTML = `${seitenKopf(kopf)}
  ${tdGroup('trPick', T('tr.pick'), picks, true)}
  <button type="button" class="geMore" id="trAll" aria-expanded="false" aria-controls="trAllW"><span>${esc(T('tr.all'))}</span>${icon('chevron', 'tdDown')}</button><div id="trAllW" hidden></div>`;
   trBind(el, [...picks, ...(advice ? [advice] : [])], false);
