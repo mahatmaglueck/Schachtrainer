@@ -146,6 +146,14 @@ style('schachtrainer', ['look', 'settings']);
 		<label for="stp-prof">Meine Charakterseite für andere zeigen (Elo-Verlauf, Bilanz, Errungenschaften, Spruch)</label>
 	</p>
 
+	<div id="stp-help">
+		<h3>Hilfe und Fragen</h3>
+		<ol>
+			<li><a href="https://github.com/mahatmaglueck/Schachtrainer/wiki/H%C3%A4ufige-Fragen" target="_blank" rel="noopener">Häufige Fragen</a> <span class="settings-hint">Fang hier an. Die meisten Antworten stehen schon da.</span></li>
+			<li><a href="https://github.com/mahatmaglueck/Schachtrainer/discussions/categories/q-a" target="_blank" rel="noopener">Frage stellen</a> <span class="settings-hint">Nichts gefunden? Frag uns auf GitHub. Zum Schreiben brauchst du dort ein kostenloses Konto.</span></li>
+		</ol>
+	</div>
+
 	<h3>Protokoll und Zurücksetzen</h3>
 	<ul class="stp-links">
 		<li><a href="<?php p($go('log')); ?>">Protokoll &amp; Transparenz →</a> <span class="settings-hint">was die App mit Stockfish und der KI macht</span></li>
@@ -160,6 +168,7 @@ style('schachtrainer', ['look', 'settings']);
 /* „Gespeichert“ bleibt im Bild, egal wo man gerade etwas ändert. */
 #stp-msg:not(:empty){position:sticky;bottom:0;padding-block:var(--sp-2);background:var(--color-main-background)}
 #schachtrainer-personal .stp-links{list-style:none;padding:0}
-#schachtrainer-personal .stp-links li{margin:var(--sp-2) 0}
-#schachtrainer-personal .stp-links a{text-decoration:underline}
+#stp-help ol{list-style:decimal;padding-inline-start:var(--sp-5)}
+#schachtrainer-personal .stp-links li,#stp-help li{margin:var(--sp-2) 0}
+#schachtrainer-personal .stp-links a,#stp-help a{text-decoration:underline}
 </style>

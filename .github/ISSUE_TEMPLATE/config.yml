@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 1. Häufige Fragen · FAQ
+    url: https://github.com/mahatmaglueck/Schachtrainer/wiki/Häufige-Fragen
+    about: Fang hier an, die meisten Antworten stehen schon da. · Most answers are already there.
+  - name: 2. Frage stellen · Ask a question
+    url: https://github.com/mahatmaglueck/Schachtrainer/discussions/new?category=q-a
+    about: „Wie geht das?“ gehört hierher. · For “how do I …?”
+  - name: Idee vorschlagen · Suggest an idea
+    url: https://github.com/mahatmaglueck/Schachtrainer/discussions/new?category=ideas
+    about: Was wünschst du dir? · What would you like to see?

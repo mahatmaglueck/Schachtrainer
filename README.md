@@ -4,9 +4,9 @@
 
 **Kostenlos und [Open Source](LICENSE) · [11 Sprachen](#sprachen-und-übersetzungen) · Nextcloud 30–35 · deine Partien bleiben in deiner Nextcloud**
 
-*Free chess training inside your Nextcloud: learn from your own games, follow an illustrated adventure with five speaking coaches (voices in German), or run a chess tournament where guests join by QR code.*
+*Free chess training inside your Nextcloud: learn from your own games, follow an illustrated adventure with five speaking coaches (voices in 11 languages), or run a chess tournament where guests join by QR code.*
 
-[Installation](#installation-und-updates) · [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
+[Installation](#installation-und-updates) · [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki) · [Frage stellen](https://github.com/mahatmaglueck/Schachtrainer/discussions/categories/q-a) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/store-4-today-dark.jpg">
@@ -169,6 +169,12 @@ Muttersprachlern sind sehr willkommen.
 
 *Fully translated into 11 languages. All texts live in [`l10n/texts.csv`](l10n/texts.csv) and [`l10n/ui.csv`](l10n/ui.csv) –
 one row per text, one column per language. Corrections by native speakers are very welcome as issues or pull requests.*
+
+## Hilfe und Fragen
+
+1. **Nachlesen:** Das [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki) erklärt Installation, Engine und Bedienung. Die [häufigen Fragen](https://github.com/mahatmaglueck/Schachtrainer/wiki/Häufige-Fragen) beantworten das meiste.
+2. **Fragen:** Steht es dort nicht, frag unter [Fragen und Antworten](https://github.com/mahatmaglueck/Schachtrainer/discussions/categories/q-a).
+3. **Melden:** Ist etwas kaputt, melde es als [Fehler](https://github.com/mahatmaglueck/Schachtrainer/issues).
 
 ## Entwicklung
 
