@@ -29,7 +29,7 @@ module.exports=async function train(browser,out){
    assert.ok(await p.locator('#trAllW .tdCard').evaluateAll(c=>c.every(x=>x.querySelector('small')?.textContent.trim())))
    assert.deepEqual(await bad(),[],'Leer bei '+at);await shot('leer')
    // Zurück führt zum Einstieg
-   await p.locator('#trAllW .pgBack').click();assert.equal(await p.evaluate(()=>document.activeElement.id),'trAll')
+   assert.equal(await p.locator('#trAll').getAttribute('aria-expanded'),'true');assert.equal(await p.evaluate(()=>SEITEN.stack.length),0,'Keine neue Seite');assert.ok(await p.locator('#trPick').isVisible());{const y=await p.evaluate(()=>scrollY);await p.locator('#trAll').click();assert.equal(await p.locator('#trainingFree').count(),0);assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelector('#trAll').getAttribute('aria-expanded'),document.querySelector('#trAllW').hidden]),['trAll','false',true]);assert.equal(await p.locator('#trAll~:not(#trAllW)').count(),0,'Darunter steht kein weiterer Link')}
    // 2 · Mit Daten: Fälliges steht vorn, am längsten Fälliges zuerst. Zahlen stammen aus dem gespeicherten Stand.
    await p.evaluate(()=>{
     const D=864e5,now=Date.now(),lm={}
@@ -43,7 +43,7 @@ module.exports=async function train(browser,out){
    await main()
    // Fälliges kommt in die drei Karten, dazu Taktik. Den Lernpfad bekommt, wer eine Eröffnung begonnen hat.
    assert.deepEqual(await picks(),['line-0','free-taktik','lernpfad']);assert.equal(await p.locator('.trAdvice [data-td=line-1]').count(),1)
-   assert.equal(await p.locator('.trStart #lpProbe').count(),0,'Fälliges geht vor');assert.ok(await p.locator('.trMore #lpProbe').isVisible())
+   assert.equal(await p.locator('.trStart #lpProbe').count(),0,'Fälliges geht vor');assert.equal(await p.locator('#lpProbe,.trMore').count(),0)
    assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung');assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
    // Ein Ausschnitt nur bei echten Stellungen: vier mal vier Felder, der letzte Zug ist dabei. Themen haben ein Zeichen.
    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#trPick .tdArt')].map(a=>[a.querySelectorAll('.mb i').length,a.querySelectorAll('.mb .lm').length>0,!!a.querySelector('.ic')])),[[16,true,false],[0,false,true],[0,false,true]])
@@ -86,12 +86,13 @@ module.exports=async function train(browser,out){
    await card('free-gegner').click();await p.locator('#sw [data-v="heute"]').click();await main()
    assert.deepEqual(await p.evaluate(()=>[scrollY,document.activeElement.dataset.td||null]),[0,null])
    // 4 · Lernprobe: angefangen steht sie oben, mit Stand
-   await p.locator('#lpProbe').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
+   if(!await p.locator('#lpProbe').count()&&!await p.locator('#trainingFree').isVisible())await all();await p.locator('#lpProbe,[data-td=lpProbe]').first().click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))});await p.evaluate(()=>goTab('train'))
    assert.ok(await p.locator('.trStart #lpProbe').isVisible());assert.match(await p.locator('.trStart p').innerText(),/1\D+6/)
    // 5 · Eine Erinnerung hat Vorrang vor der Lernprobe. Rivalen führen zu ihrer Karte.
    await p.evaluate(()=>{const s=lpLoad();s.minutes=0;lpStore(s);return bellGo('goalhold')})
-   assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelectorAll('#today .btn.pri').length,!!document.querySelector('.trMore #lpProbe')]),['bellPractice',1,true])
+   assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelectorAll('#today .btn.pri').length,!!document.querySelector('.trMore')]),['bellPractice',1,false])
+   if(await p.locator('#trainingFree').isVisible())await all()
    assert.deepEqual(await bad(),[],'Erinnerung bei '+at)
    await p.locator('#bellPractice').click();await p.waitForFunction(()=>view==='study');await p.locator('#trainingBack').click();assert.equal(await p.locator('#bellPractice').count(),0)
    await p.evaluate(()=>{HJ.s.riv={kai:{lv:0,next:1}};return bellGo('rivalkai')})

@@ -172,7 +172,7 @@ async function capture(browser,width,height,theme){
      ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:r.theme,practice:r,target:5,solved:0,min:5}],base:tdCnt(),seq:0,started:Date.now()}))
      TV.data=Object.assign({},TV.data||{},{games});tvProg();tvDevelopment();prTab('over');document.querySelector('#prMine [data-prcard=dev]').click()})
    else if(tab==='spielseite')await page.evaluate(()=>{const id=RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)));if(id)HJ.s.riv[id]={lv:1,next:0};SP.recent=allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n);renderChars()})
-   else if(tab==='spieleinrichtung')await page.locator('#scur [data-sp=setup]').click()
+   else if(tab==='spieleinrichtung')await page.locator('#scur [data-sp=setup],#spside [data-td=more]').first().click()
    else if(tab==='spielspezial'){
     await page.evaluate(()=>{SP.bots.push({id:9001,site:'lichess',name:'Brettfuchs',status:'ready',profile:{elo:1250,speed:'rapid',games:42,span:'2026'}});spRender()})
     await page.locator('[data-spg=spezial]').click()
@@ -537,7 +537,7 @@ async function capture(browser,width,height,theme){
      })
      if(bad.length)issues.push('Unterricht '+w+' '+JSON.stringify(bad))
     }
-    await page.setViewportSize({width,height});await page.locator('#trAllW .pgBack').click()
+    await page.setViewportSize({width,height});await page.locator('#trAll').click()
    }
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
@@ -627,7 +627,8 @@ return''});if(r)issues.push(r)}
     if(!(await page.evaluate(()=>{const c=document.querySelector('#board .cgkbc');return c&&c.getClientRects().length>0})))failures.push([file,'Brett per Tastatur: kein sichtbarer Cursor'])
     await page.locator('#spback').click()
     await page.locator('#spside [data-td=resume]').waitFor()
-    if(await page.evaluate(()=>document.activeElement?.id)!=='sph')failures.push([file,'Fokus nicht auf der Spielauswahl'])
+    // Zurück geht es zur Karte „Alle Bots“, über die die Partie eingerichtet wurde
+    if(!await page.evaluate(()=>{const a=document.activeElement;return a?.id==='sph'||a?.dataset?.td==='more'}))failures.push([file,'Fokus nicht auf der Spielauswahl'])
     if(await page.evaluate(()=>!!document.querySelector('#board').getClientRects().length))failures.push([file,'Brett nach Rückweg sichtbar'])
    }catch(e){failures.push([file,e.message])}
   }

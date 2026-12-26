@@ -98,6 +98,31 @@ function spRec(c) {
   }
   return t ? `<p class="hint sprec" id="sprec">${esc(t)}</p>` : '';
 }
+/* Deine Partien gegen diesen Gegner als dezente Kreise (Wunsch von René, 26.12.2026): links die Lupe zu allen, dann jede einzeln, die neueste zuerst. */
+function spKreise(c) {
+  const L = krPartien(c),
+    alle = esc(T('kr.alle', { n: c.n }));
+  return L.length
+    ? `<div class="spKr" role="group" aria-label="${esc(T('kr.gegen', { n: c.n }))}"><button type="button" class="kr" data-spkr="${esc(c.id)}" aria-label="${alle}" title="${alle}">${icon('search')}</button>${L.join('')}</div>`
+    : '';
+}
+function spKreiseBind(el) {
+  const zurueck = (y, sel) => () => {
+    goTab('spielen');
+    window.scrollTo(0, y);
+    $('scur').querySelector(sel)?.focus({ preventScroll: true });
+  };
+  el.querySelectorAll('.spKr button').forEach(
+    b =>
+      (b.onclick = () => {
+        SPV.back = null;
+        if (b.dataset.spkr) return cpOpen(b.dataset.spkr, 'games');
+        const y = window.scrollY;
+        pvAnalyse(+b.dataset.kr);
+        pvBackTo(zurueck(y, `[data-kr="${+b.dataset.kr}"]`));
+      }),
+  );
+}
 /* Erste Karte: laufende Partie fortsetzen oder Schnellstart gegen den benannten Gegner */
 function spInvitation(c) {
   if (!c || c.bot || c.custom || !FX_ID.includes(c.id) || CUST[c.id]?.say?.start?.length) return '';
@@ -164,13 +189,8 @@ function spHero(n) {
 function spCard() {
   const next = spNext();
   if (next) {
-    // Ein Vorschlag genügt: der nächste Gegner der Geschichte. Alle anderen stehen darunter in den Reihen.
-    return (
-      spHero(next) +
-      (spRaw() ? '' : spAim()) +
-      `<div class="spbtns spQuick"><button class="btn" data-sp="setup">${esc(spRaw() ? spS('Neue Partie einrichten', 'Set up a new game') : T('sp.other'))}</button></div>` +
-      (spRaw() ? '' : spRec(next.c))
-    );
+    // Ein Vorschlag genügt: der nächste Gegner der Geschichte. Alle anderen stehen darunter in den Reihen, unter dem Bild nur die Partien gegen ihn.
+    return spHero(next) + spKreise(next.c);
   }
   const R = spRaw(),
     rc = R && spOpp(R.c);
@@ -194,7 +214,7 @@ function spCard() {
     `<div class="ocur">${spAv(c, 1)}<div class="sptx"><h3 class="spn">${esc(c.n)}</h3><small>${esc([spElo(c), pl].filter(Boolean).join(' · '))}</small><small>${esc(spColTx(col))} · ${esc(spTcTx(CK.tc))}</small></div></div>` +
     (spAim() || spInvitation(c)) +
     `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}</button></div>` +
-    spRec(c)
+    (spKreise(c) || spRec(c))
   );
 }
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
@@ -445,6 +465,7 @@ function spPaint() {
   }
 }
 function spBindCard(el) {
+  spKreiseBind(el);
   el.querySelectorAll('[data-sp]').forEach(
     b =>
       (b.onclick = () => {
@@ -878,10 +899,18 @@ $('spsetx').onclick = spSetupClose;
 {
   const r0 = renderChars;
   renderChars = function () {
+    // Kommen Ergebnisse nach, bleiben Fokus und Wischstand der Kreise stehen.
+    const el = $('scur'),
+      an = el?.contains(document.activeElement) ? document.activeElement.dataset : {},
+      links = el?.querySelector('.spKr')?.scrollLeft || 0;
     const r = r0.apply(this, arguments);
     try {
       if (view == 'spiel') {
         spPaint();
+        const kr = el.querySelector('.spKr');
+        if (kr && links) kr.scrollLeft = links;
+        if (kr && (an.kr || an.spkr))
+          kr.querySelector(an.kr ? `[data-kr="${an.kr}"]` : '[data-spkr]')?.focus({ preventScroll: true });
         coPlace();
       }
     } catch (e) {

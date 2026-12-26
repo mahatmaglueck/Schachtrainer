@@ -12,7 +12,7 @@ module.exports=async function rivals(browser,out){
    const elo=await p.evaluate(()=>{HJ.s.riv={};['kai','ben','mira'].forEach((id,i)=>HJ.s.riv[id]={lv:0,next:i+1});goTab('spielen');return spOpp('ben').elo})
    assert.deepEqual(await p.locator('#spBots [data-td]:has(.hot)').evaluateAll(b=>b.map(x=>x.dataset.td)),['bot-kai','bot-ben','bot-mira'],'Alle Rückkehrer stehen vorn')
    if(out)await p.screenshot({path:path.join(out,'rival-auswahl-'+width+'-'+theme+'.jpg'),quality:84})
-   await p.locator('#scur [data-sp=setup]').click()
+   await p.locator('#scur [data-sp=setup],#spside [data-td=more]').first().click()
    const ben=p.locator('#spsetup [data-spc=ben]')
    assert.equal(await p.locator('#spsetup .rvTag').count(),3)
    await ben.click();await p.locator('.rvAsk [data-rvyes]').waitFor()

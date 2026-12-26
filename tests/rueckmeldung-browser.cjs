@@ -47,7 +47,7 @@ module.exports=async function feedback(browser,out){
 
    // 3 · Warnung in der Partie: Brett frei, Zurücknehmen vorn, alles erreichbar
    await p.reload();await p.locator('#tdgo').waitFor();await p.locator('#sw [data-v="spielen"]').click()
-   await p.locator('#scur [data-sp=setup]').click();await p.locator('#spsetup [data-sp=go]').click();await p.waitForFunction(()=>!!game&&mode==='play'&&view==='spiel')
+   await p.locator('#scur [data-sp=setup],#spside [data-td=more]').first().click();await p.locator('#spsetup [data-sp=go]').click();await p.waitForFunction(()=>!!game&&mode==='play'&&view==='spiel')
    await p.evaluate(async()=>{
     coReset();CO.on=true;trainingCoach=COACHES.find(c=>c.id==='erna')
     game=new Chess();game.move('e4');game.move('e5');side='w';thinking=false

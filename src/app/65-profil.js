@@ -73,6 +73,7 @@ function prHead(D) {
   return `<header class="prHead cp-${D.kind}"><span class="prPic"${D.pic}>${D.face || ''}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || D.kind !== 'coach' ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
+ ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
  ${D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
@@ -96,7 +97,7 @@ function prSetupLink() {
     now = spColTx(s.col) + ' · ' + spTcTx(s.tc);
   return `<button type="button" class="pvlink prSetup" data-pract="setup" aria-label="${esc(now + '. ' + spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}">${esc(now)} ${icon('chevron', 'tdRight')}</button>`;
 }
-const prCanFav = D => D.kind === 'gm' || (!!D.c && !D.c.plat && !D.lock);
+const prCanFav = D => D.kind === 'gm' || D.key.startsWith('pp:') || (!!D.c && !D.c.plat && !D.lock);
 // Spieler von einer Plattform mit öffentlichen Partien, nachgebaut oder nicht
 const prPublic = c => !!c && (!!c.bot || !!c.plat) && ['lichess', 'chesscom'].includes(c.site);
 
@@ -379,7 +380,7 @@ async function prGmLoad(id) {
   }
   prPaint('gm:' + id);
 }
-/* Echte Gegner aus der Reihe „Freunde“ (spPeople): Schlüssel pp:<Quelle>:<Name>. Ein nachgebauter Spieler hat schon seine eigene Karte. */
+/* Echte Gegner aus der Reihe „Gegner“ (spPeople): Schlüssel pp:<Quelle>:<Name>. Ein nachgebauter Spieler hat schon seine eigene Karte. */
 function prPerson(key) {
   const p = spPeople().find(x => 'pp:' + x.k === key);
   if (!p) return null;
@@ -751,7 +752,6 @@ const prDay = t =>
   t ? new Date(t * 1000).toLocaleDateString(LANG || 'de', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 function prMineRows(games, name) {
   return games
-    .slice(0, 5)
     .map(g =>
       prGameRow(
         name || String((g.my_color === 'w' ? g.black : g.white) || '?').split(' (≈')[0],
@@ -1177,6 +1177,7 @@ function prMineData() {
     sub: (HJ.s.title || HJT('appr')) + (HJ.s.ngp ? ' · ' + HJT('ngptag', { n: HJ.s.ngp + 1 }) : ''),
     q: HJ.s.q || '',
     elo: hjEloShown(),
+    eloMix: hjEloMix(),
     pic: hjAv('held'),
     source: { n: src || T('pr.accounts'), act: 'accounts' },
     acts: [],
@@ -1212,6 +1213,7 @@ function prMineBody() {
     ext = [
       ['Lichess', rt.li?.rapid || rt.li?.blitz || rt.li?.classical],
       ['Chess.com', rt.cc?.rapid || rt.cc?.blitz],
+      ['Schachtrainer', hjEloOwn()],
     ].filter(x => x[1]);
   const ends = egRes(),
     done = ENDG.filter(e => ends[e.id]?.help === false).length,

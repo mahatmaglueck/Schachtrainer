@@ -28,7 +28,7 @@ async function one(browser,out,width,height,theme,lang){
   if(u.pathname.endsWith('/games'))return json(r,{games:[{id:'kaspTopa',evals:true},{id:'ohneBewe',evals:false}],total:3})
   return json(r,{...gm,white_id:4100018})
  })
- const row=()=>p.locator('#trTactics [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),card=id=>p.locator('#trTactics [data-td="'+id+'"]'),train=async()=>{await p.locator('#sw [data-v="train"]').click();await p.locator('#trAll').click()}
+ const row=()=>p.locator('#trTactics [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),card=id=>p.locator('#trTactics [data-td="'+id+'"]'),train=async()=>{await p.locator('#sw [data-v="train"]').click();if(!await p.locator('#trainingFree').count())await p.locator('#trAll').click()}
  const fits=()=>p.evaluate(()=>{const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit');for(const c of document.querySelectorAll('#trTactics .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){if(e.matches('small')&&e.getBoundingClientRect().top>=e.parentElement.getBoundingClientRect().bottom-1)continue/* Zwei-Zeilen-Regel: Der Titel braucht beide, die Angabe entfällt ganz */;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}if(/\btm\.\w+/.test(document.querySelector('#trTactics').innerText))out.push('Schlüssel statt Text');return out})
  const ready=n=>p.waitForFunction(n=>mode==='tactic'&&TC.state==='try'&&!TC.busy&&TC.sol.length===2*n,n)
  try{
@@ -76,7 +76,7 @@ async function one(browser,out,width,height,theme,lang){
    // Jede mitgelieferte Aufgabe hat danach ein Motiv oder eine Matterklärung, jede Motiv-Lernkarte auch
    assert.deepEqual(await p.evaluate(P=>[P.filter(t=>!tacMotif({themes:t})&&!/mateIn/.test(t)).length,TAC_MOTIFS.filter(k=>T('motif.'+k)==='motif.'+k||T('theme.'+k)==='theme.'+k),Object.keys(TAC_CARD).filter(l=>!LP_SKILLS.some(s=>s.label===l)),tacMotif({lp:{id:LP_SKILLS.findIndex(s=>s.label==='skill.fork.knight')+1}})],pool.map(x=>x[4])),[0,[],[],'fork'])
   }else assert.match(await motif(['fork'],'Вилка','Мотив: Вилка.'),/нападает сразу на две цели/)
-  await p.evaluate(()=>{goTab('train')});await p.locator('#trAll').click().catch(()=>{});await p.locator('#trTactics').waitFor()
+  await p.evaluate(()=>{goTab('train')});await p.evaluate(()=>trAll());await p.locator('#trTactics').waitFor()
 
   // 4 · Großmeisterpartien geladen: Die Karte kommt dazu, ohne Fokus und Reihe zu verschieben
   games=true;await card('moves-3').focus();await p.evaluate(()=>{TR.gm=null;TR.gmAsk=false;return tmGmLoad()});await card('moves-gm').waitFor()

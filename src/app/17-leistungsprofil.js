@@ -82,6 +82,14 @@ async function tvRatings(force) {
       };
     }
   }
+  // Antwortet eine Plattform nicht, gilt ihr letzter Wert weiter, solange das Konto dasselbe ist.
+  try {
+    const alt = JSON.parse(ls.get('ot-tvr', 'null'));
+    if (alt && !o.li && u.lichess && alt.liName === o.liName) o.li = alt.li;
+    if (alt && !o.cc && u.chesscom && alt.ccName === o.ccName) o.cc = alt.cc;
+  } catch (e) {
+    stErr(e);
+  }
   TV.rt = o;
   ls.set('ot-tvr', JSON.stringify(o));
 }

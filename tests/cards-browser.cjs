@@ -26,7 +26,7 @@ module.exports=async function cards(browser){
   // Der Jahreskalender öffnet unter der Serie auf „Heute“ und führt dorthin zurück
   await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdStreak').click();await p.locator('#classWeek').click()
   assert.equal(await p.locator('#classYear .trainingScroll [data-day][data-heat]').count(),365)
-  await p.keyboard.press('Escape');assert(await p.locator('#tdgo').isVisible());await p.locator('#sw [data-v="train"]').click();assert(await p.locator('#lpProbe').isVisible());await all()
+  await p.keyboard.press('Escape');assert(await p.locator('#tdgo').isVisible());await p.locator('#sw [data-v="train"]').click();await all();assert(await p.locator('#lpProbe,[data-td=lpProbe]').first().isVisible())
   for(const width of [320,390,430,1280]){
    await p.setViewportSize({width,height:844})
    for(const selector of [...['lpStart','classRule','free-study','free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
@@ -104,7 +104,7 @@ module.exports=async function cards(browser){
   assert.equal(await p.evaluate(()=>Object.keys(lpLoad().cards).length),5)
   // Ein Klick öffnet die erste Aufgabe. Ohne diesen Start läuft waitForFunction ab.
   await p.locator('#sw [data-v="train"]').click()
-  await p.locator('#lpProbe').click()
+  if(!await p.locator('#lpProbe').count())await all();await p.locator('#lpProbe,[data-td=lpProbe]').first().click()
   await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
   const key=await p.evaluate(()=>{tacA();tacA();tacA();return TC.p.id})
   await p.waitForFunction(()=>TC.state==='show')
@@ -116,7 +116,7 @@ module.exports=async function cards(browser){
   assert.deepEqual(await p.evaluate(()=>[TC.lpOutcome,lpLoad().probe.solved]),['help',1])
   await p.evaluate(()=>goTab('train'))
   await select(10)
-  await p.locator('#lpProbe').click()
+  if(!await p.locator('#lpProbe').count())await all();await p.locator('#lpProbe,[data-td=lpProbe]').first().click()
   assert.equal(await p.evaluate(()=>tdPlan().tasks[0].solved),1)
   await select(0)
   await p.evaluate(()=>lpFree(39))
