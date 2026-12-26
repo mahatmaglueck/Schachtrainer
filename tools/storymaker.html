@@ -61,6 +61,18 @@ details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer
 .sagt{display:flex;gap:12px;margin-top:16px;align-items:flex-start}.sagt div{flex:1;min-width:0;overflow-wrap:anywhere}.sagt b{color:var(--mute);font-size:14px}.sagt img{width:40px;height:40px;border-radius:50%}
 .tele .kn{width:100%;margin-top:14px}
 .um{display:flex;gap:4px;background:var(--surf);border-radius:12px;padding:4px;flex-wrap:wrap}.um button{flex:1 1 auto;border:0;background:none;font:inherit;color:inherit;border-radius:8px;min-height:44px;padding:6px 10px;cursor:pointer}.um [aria-pressed=true]{background:var(--card);font-weight:600}
+.blase{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);position:relative}
+.blase.rede{background:var(--soft);border-color:var(--acc);border-start-start-radius:4px}
+.blase textarea{min-height:76px}.blase.weiter{margin-top:-10px}
+.leute{display:flex;gap:8px;flex-wrap:wrap}
+.leute button{width:48px;height:48px;border-radius:50%;border:2px solid transparent;padding:0;background:var(--surf);color:var(--ink);font-size:22px;cursor:pointer;overflow:hidden;opacity:.6;flex:none}
+.leute button img{width:100%;height:100%;display:block}.leute button[aria-pressed=true]{border-color:var(--acc);opacity:1;box-shadow:0 0 0 2px var(--acc)}.leute button:hover{opacity:1}
+.leute .plus{opacity:1;border:2px dashed var(--mute);background:none}
+.werist{font-weight:600}.werist small{font-weight:400;color:var(--mute)}
+.klein{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.klein select{width:auto;flex:1 1 150px}.klein .kn{padding:8px 12px}
+.alle{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.alle button{border:0;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:4px;justify-items:center;padding:8px 4px;border-radius:12px;min-height:44px}.alle button:hover{background:var(--surf)}.alle img,.alle i{width:52px;height:52px;border-radius:50%;font-style:normal;font-size:26px;display:grid;place-items:center;background:var(--surf)}
+.dazu{border-style:dashed;width:100%}
 .schritte{padding-inline-start:22px;margin:0;display:grid;gap:14px}
 code{background:var(--surf);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
 #wechsel{display:none}
@@ -85,11 +97,13 @@ const SPRACHEN={en:'Englisch',es:'Spanisch',fr:'Französisch',pt:'Portugiesisch'
 const TOENE=[['','ohne Angabe'],['warmly','warm'],['cheerfully','fröhlich'],['excited','aufgeregt'],['proudly','stolz'],['softly','leise'],['whispering','flüsternd'],['calmly','ruhig'],['thoughtfully','nachdenklich'],['mysteriously','geheimnisvoll'],['dryly','trocken'],['seriously','ernst'],['surprised','überrascht'],['amused','belustigt'],['laughing','lachend'],['sighs','seufzend'],['warmly, like telling a fairy tale','wie ein Märchen']]
 const TEXTE=[['titel','TITEL'],['geschichte','GESCHICHTE'],['auftrag','AUFTRAG'],['knopf','KNOPF'],['regel','REGEL'],['danach','DANACH'],['verloren','DANACH BEI NIEDERLAGE'],['anders','DANACH OHNE SIEG'],['start','GEGNER AM ANFANG'],['win','GEGNER GEWINNT'],['lose','GEGNER VERLIERT']]
 const STIMMTEIL=[['danach','out'],['verloren','lose'],['anders','other'],['auftrag','say']]
-const teilNeu=duell=>({titel:'',geschichte:'',auftrag:'',knopf:'',regel:'',danach:'',verloren:'',anders:'',start:'',win:'',lose:'',lehrer:'theo',aufgabe:duell?'Duell':'Rätsel',anzahl:2,themen:[],endspiel:'',gegner:'lotte',ziel:'gewinnen',bed:'',bedN:4,bild:'',bx:50,by:50,wer:{},ton:{}})
-const leer=()=>({titel:'',art:'fest',tag:12,monat:4,nr:2,wtag:4,tage:7,zeichen:'🧀',farbe:0,kennung:'',ohneUpdate:false,teile:[teilNeu(),teilNeu(1)],ueb:{}})
+/* Eine Sprechblase: Wer spricht, was, wie der Satz danach weitergeht (sagt, fragt …) und ob sie im selben Absatz bleibt */
+const blaseNeu=wer=>({wer,t:'',ton:'',zusatz:'auto',an:false})
+const teilNeu=duell=>({titel:'',geschichte:'',auftrag:'',knopf:'',regel:'',danach:'',verloren:'',anders:'',start:'',win:'',lose:'',lehrer:'theo',aufgabe:duell?'Duell':'Rätsel',anzahl:2,themen:[],endspiel:'',gegner:'lotte',ziel:'gewinnen',bed:'',bedN:4,bild:'',bx:50,by:50,wer:{},ton:{},art:{geschichte:'blasen',danach:'blasen'},blasen:{geschichte:[blaseNeu('erzaehler')],danach:[blaseNeu('erzaehler')]}})
+const leer=()=>({titel:'',art:'fest',tag:12,monat:4,nr:2,wtag:4,tage:7,zeichen:'🧀',farbe:0,kennung:'',ohneUpdate:false,teile:[teilNeu(),teilNeu(1)],ueb:{},leute:['erzaehler','theo','lotte']})
 let S=leer(),schritt=0,teil=0,geschafft=false
 const MERK='schachtrainer-storymaker'
-try{const x=JSON.parse(localStorage.getItem(MERK)||'null');if(x?.teile)S={...leer(),...x,teile:x.teile.map((t,i)=>({...teilNeu(i===x.teile.length-1),...t}))}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem(MERK)||'null');if(x?.teile)S={...leer(),...x,teile:x.teile.map((t,i)=>({...teilNeu(i===x.teile.length-1),...(t.blasen?{}:{art:{geschichte:t.geschichte?'text':'blasen',danach:t.danach?'text':'blasen'}}),...t}))}}catch(e){}
 let uhr
 function merken(){clearTimeout(uhr);uhr=setTimeout(()=>{let t='Automatisch gespeichert, nur auf diesem Gerät.'
  try{localStorage.setItem(MERK,JSON.stringify(S))}catch(e){try{localStorage.setItem(MERK,JSON.stringify({...S,teile:S.teile.map(t=>({...t,bild:''}))}));t='Texte gespeichert. Für die Bilder fehlt der Platz, wähle sie nach einem Neustart noch einmal.'}catch(e){t='Dieser Browser speichert nichts. Lade den Ordner herunter, bevor du die Seite schließt.'}}
@@ -116,6 +130,44 @@ function stuecke(t){const out=[];let at=0
  put(false,t.slice(at));return out}
 function werRedet(out,j,i){const find=t=>D.sprecher.map(s=>[s.o,t.search(new RegExp('(^|[^a-zäöüß])'+s.n.split(' ').at(-1)+'($|[^a-zäöüß])'))]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1])
  return find(out[j+1]?.rede===false?out[j+1].t:'')[0]?.[0]||find(out[j-1]?.rede===false?out[j-1].t:'').at(-1)?.[0]||D.lehrer.find(l=>l.id===S.teile[i].lehrer).o}
+/* ---------- Sprechblasen ---------- */
+const BILD=Object.fromEntries([...D.lehrer,...D.gegner].map(x=>[x.o,x.bild])),figur=o=>D.sprecher.find(s=>s.o===o)
+const gesicht=o=>BILD[o]?`<img src="${BILD[o]}" alt="">`:'📖'
+const ZUSATZ=[['auto','sagt …'],['murmelt','murmelt …'],['flüstert','flüstert …'],['lacht','lacht …'],['ruft','ruft …'],['','ohne Zusatz']]
+/* Aus den Blasen wird Text, so wie er im Buch steht: „Zwei auf einmal“, sagt Theo. Dazu merkt sich der Abschnitt, wer welchen Satz spricht. */
+function fuegen(i,feld){const t=S.teile[i],ein=feld==='danach',P=[],quelle=[]
+ t.blasen[feld].forEach((b,n)=>{const neu=x=>{if(P.length&&(ein||x.an)){P[P.length-1]+=' '+x.s;quelle.at(-1).push(...x.q)}else{P.push(x.s);quelle.push(x.q)}}
+  if(b.wer==='erzaehler')absaetze(b.t).forEach((a,k)=>neu({s:a,an:b.an&&!k,q:stuecke(a).map(x=>x.rede?{}:{n})}))
+  else{let r=zeile(b.t).replace(/„/g,'‚').replace(/[“”]/g,'‘');if(!r)return
+   const z=b.zusatz==='auto'?(/\?$/.test(r)?'fragt':/!$/.test(r)?'ruft':'sagt'):b.zusatz
+   neu({an:b.an,s:z?`„${r.replace(/[.,]$/,'')}“, ${z} ${figur(b.wer).n}.`:/,$/.test(r)?`„${r.slice(0,-1)}“,`:`„${r}“`,q:[{n,rede:1},...(z?[{}]:[])]})}})
+ t[feld]=P.join('\n\n');for(const m of [t.wer,t.ton])for(const k in m)if(k.startsWith(feld+'-'))delete m[k]
+ t.bezug={...Object.fromEntries(Object.entries(t.bezug||{}).filter(([k])=>!k.startsWith(feld+'-')))}
+ P.forEach((a,p)=>{const reden=quelle[p].filter(q=>q.rede),erz=quelle[p].filter(q=>!q.rede&&q.n!=null);let v=0
+  stuecke(ein?P.join(' '):a).forEach((x,j)=>{const k=feld+'-'+(ein?'out':p+1)+'-'+j,B=t.blasen[feld];if(x.rede){const q=reden.find((q,z)=>z>=v&&zeile(B[q.n].t).replace(/[^\p{L}\p{N}]/gu,'')===x.t.replace(/[^\p{L}\p{N}]/gu,''));if(q){v=reden.indexOf(q)+1;t.wer[k]=B[q.n].wer;if(B[q.n].ton)t.ton[k]=B[q.n].ton;t.bezug[k]=q.n}}
+   else{const q=erz.find(q=>absaetze(B[q.n].t).some(y=>y.includes(x.t)||x.t.includes(y)));if(q){if(B[q.n].ton)t.ton[k]=B[q.n].ton;t.bezug[k]=q.n}}})})}
+/* Umgekehrt: Ein geschriebener Text zerfällt in Blasen */
+function zerlegen(i,feld){const t=S.teile[i],A=sprechen(i).filter(a=>a.feld===feld),text=feld==='danach'?[zeile(t[feld])].filter(Boolean):absaetze(t[feld]),L=[]
+ text.forEach((a,p)=>stuecke(a).forEach((x,j)=>{const s=A[p]?.teile[j];L.push({...blaseNeu(x.rede?s?.wer||'theo':'erzaehler'),t:x.t,ton:t.ton[feld+'-'+(feld==='danach'?'out':p+1)+'-'+j]||'',zusatz:'',an:j>0})}))
+ t.blasen[feld]=L.length?L:[blaseNeu('erzaehler')];for(const b of L)if(!S.leute.includes(b.wer))S.leute.push(b.wer)}
+const editor=(i,feld,frage)=>{const t=S.teile[i],bl=t.art[feld]==='blasen';return`<div class="feld" id="ed-${feld}"><span class="lab">${frage}</span><div class="um" role="group" aria-label="So schreibst du">${[['blasen','Sprechblasen'],['text','Ein Text']].map(([k,n])=>`<button type="button" data-art="${feld}|${k}" aria-pressed="${t.art[feld]===k}">${n}</button>`).join('')}</div>${bl?t.blasen[feld].map((b,n)=>blase(i,feld,b,n)).join('')+`<button type="button" class="kn dazu" data-dazu="${feld}">＋ Weitere Sprechblase</button>`
+ :`<textarea id="f-teile-${i}-${feld}" data-f="teile.${i}.${feld}" class="story" rows="${feld==='danach'?3:9}" aria-label="${frage}">${esc(t[feld])}</textarea><small>So steht es im Buch. Was jemand sagt, kommt in Anführungszeichen. {n} wird zum Namen des Spielers.</small>`}</div>`}
+function blase(i,feld,b,n){const e=b.wer==='erzaehler',L=S.teile[i].blasen[feld],id=feld+'-'+n
+ return`<div class="blase${e?'':' rede'}${b.an?' weiter':''}"><div class="leute" role="group" aria-label="Wer ist dran?">${S.leute.map(o=>`<button type="button" data-ist="${feld}|${n}|${o}" aria-pressed="${b.wer===o}" aria-label="${esc(figur(o).n)}" title="${esc(figur(o).n)}">${gesicht(o)}</button>`).join('')}<button type="button" class="plus" data-wahl="${feld}|${n}" aria-expanded="${offen===id}" aria-label="Weitere Figur hinzufügen" title="Weitere Figur">＋</button></div>${offen===id?`<div class="alle">${D.sprecher.filter(s=>!S.leute.includes(s.o)).map(s=>`<button type="button" data-ist="${feld}|${n}|${s.o}">${BILD[s.o]?gesicht(s.o):'<i>📖</i>'}${esc(s.n)}</button>`).join('')||'<span class="hin">Alle Figuren sind schon dabei.</span>'}</div>`:''}
+ <label class="werist" for="b-${id}">${esc(figur(b.wer).n)} ${e?'<small>erzählt</small>':'<small>spricht</small>'}</label><textarea id="b-${id}" data-blase="${feld}|${n}" rows="2" class="${e?'story':''}" placeholder="${e?'Was passiert gerade?':'Was sagt '+esc(figur(b.wer).n)+'?'}">${esc(b.t)}</textarea>
+ <div class="klein">${e?'':`<select data-zusatz="${feld}|${n}" aria-label="Wie geht der Satz weiter?">${opt(ZUSATZ,b.zusatz)}</select>`}${n&&feld!=='danach'?`<button type="button" class="kn" data-an="${feld}|${n}" aria-pressed="${b.an}">${b.an?'Neuer Absatz':'An den Absatz davor'}</button>`:''}${n?`<button type="button" class="kn" data-hoch="${feld}|${n}" aria-label="Nach oben">↑</button>`:''}${n<L.length-1?`<button type="button" class="kn" data-runter="${feld}|${n}" aria-label="Nach unten">↓</button>`:''}${L.length>1?`<button type="button" class="kn" data-weg="${feld}|${n}" aria-label="Sprechblase löschen">✕</button>`:''}</div></div>`}
+let offen=''
+function blasenTun(d){const[feld,n,o]=Object.values(d)[0].split('|'),t=S.teile[teil],B=t.blasen[feld],k=+n;let ziel='b-'+feld+'-'+k
+ if('ist' in d){B[k].wer=o;if(!S.leute.includes(o))S.leute.push(o);offen=''}
+ else if('wahl' in d)offen=offen===feld+'-'+k?'':feld+'-'+k
+ else if('dazu' in d){const v=B.at(-1).wer;B.push(blaseNeu(v==='erzaehler'?D.lehrer.find(l=>l.id===t.lehrer).o:'erzaehler'));if(!S.leute.includes(B.at(-1).wer))S.leute.push(B.at(-1).wer);ziel='b-'+feld+'-'+(B.length-1);offen=''}
+ else if('an' in d)B[k].an=!B[k].an
+ else if('hoch' in d){B.splice(k-1,0,B.splice(k,1)[0]);ziel='b-'+feld+'-'+(k-1)}
+ else if('runter' in d){B.splice(k+1,0,B.splice(k,1)[0]);ziel='b-'+feld+'-'+(k+1)}
+ else if('weg' in d){if(B[k].t.trim()&&!confirm('Diese Sprechblase löschen?'))return;B.splice(k,1);ziel='b-'+feld+'-'+Math.max(0,k-1)}
+ else if('art' in d){if(t.art[feld]===n)return;if(n==='blasen')zerlegen(teil,feld);t.art[feld]=n;ziel=n==='text'?'f-teile-'+teil+'-'+feld:'b-'+feld+'-0'}
+ B[0]&&(t.blasen[feld][0].an=false);if(t.art[feld]==='blasen')fuegen(teil,feld);merken()
+ const y=scrollY;zeichnen();scrollTo(0,y);if(!('wahl' in d))document.getElementById(ziel)?.focus({preventScroll:'dazu' in d?false:true})}
 /* Alles, was gesprochen wird: [{id, teile:[{k, wer, ton, t, rede}]}], in der Reihenfolge der Prüfung */
 function sprechen(i){const t=S.teile[i],k=(kennung()||'neu')+(i+1),L=D.lehrer.find(l=>l.id===t.lehrer).o,out=[]
  const add=(id,text,feld)=>{text=ohneName(text);if(!text)return
@@ -216,7 +268,7 @@ const NAMEN=['Anlass','Geschichte','Bilder','Übersetzen','Stimmen','Fertig']
 const opt=(L,w)=>L.map(([v,n])=>`<option value="${esc(v)}"${String(v)===String(w)?' selected':''}>${esc(n)}</option>`).join('')
 const feld=(p,l,hin,w,x={})=>{const id='f-'+p.replace(/\W/g,'-');return`<div class="feld"><label for="${id}">${l}</label>${x.wahl?`<select id="${id}" data-f="${p}"${x.neu?' data-neu':''}>${opt(x.wahl,w)}</select>`:x.zeilen?`<textarea id="${id}" data-f="${p}" rows="${x.zeilen}" class="${x.story?'story':''}" placeholder="${esc(x.vor||'')}">${esc(w)}</textarea>`:`<input id="${id}" data-f="${p}" type="${x.typ||'text'}" ${x.typ==='number'?`min="${x.min}" max="${x.max}" inputmode="numeric"`:''} value="${esc(w)}" placeholder="${esc(x.vor||'')}" autocomplete="off">`}${hin?`<small>${hin}</small>`:''}</div>`}
 const kopf=(t,p)=>`<div><h2 tabindex="-1">${t}</h2><p class="lead">${p}</p></div>`
-const lehrerWahl=(i,t)=>`<fieldset><legend>Wer ist der Lehrer?</legend><div class="wahl">${D.lehrer.map(l=>`<label><input type="radio" name="l${i}" data-f="teile.${i}.lehrer" value="${l.id}"${t.lehrer===l.id?' checked':''}><img src="${l.bild}" alt="">${esc(l.n)}</label>`).join('')}</div></fieldset>`
+const lehrerWahl=(i,t)=>{const L=D.lehrer.find(l=>l.id===t.lehrer);return`<div class="feld"><span class="lab">Wer gibt den Auftrag?</span><div class="blase rede"><div class="leute" role="group" aria-label="Lehrer">${D.lehrer.map(l=>`<button type="button" data-lehrer="${l.id}" aria-pressed="${t.lehrer===l.id}" aria-label="${esc(l.n)}" title="${esc(l.n)}"><img src="${l.bild}" alt=""></button>`).join('')}</div><label class="werist" for="f-teile-${i}-auftrag">${esc(L.n)} <small>spricht</small></label><textarea id="f-teile-${i}-auftrag" data-f="teile.${i}.auftrag" rows="2" placeholder="${duell(i)?'Gewinn gegen Lotte und schlag dabei mindestens viermal.':'Such zweimal die Gabel: ein Zug, zwei Angriffe.'}">${esc(t.auftrag)}</textarea></div></div>`}
 const SEITE=[
 ()=>kopf('Welcher verrückte Tag ist es?','Jede Geschichte gehört zu einem kuriosen Feiertag. Gustav reißt an diesem Tag ein Blatt vom Kalender.')+
  feld('titel','Name der Geschichte','',S.titel,{vor:'Tag des Käses'})+
@@ -224,15 +276,15 @@ const SEITE=[
  feld('zeichen','Zeichen','Ein Emoji. Es steht auf dem Kalenderblatt.',S.zeichen)+
  `<fieldset><legend>Farben</legend><div class="wahl">${D.farben.map(([a,b,x,y],i)=>`<label class="farbe"><input type="radio" name="farbe" data-f="farbe" value="${i}"${+S.farbe===i?' checked':''} aria-label="Farbpaar ${i+1}"><span style="background:linear-gradient(135deg,${x},${y})"></span></label>`).join('')}</div></fieldset>`+
  `<details${S.ohneUpdate||S.kennung?' open':''}><summary>Mehr Möglichkeiten</summary><div>${feld('tage','Wie viele Tage bleibt sie offen?','Üblich sind 7.',S.tage,{typ:'number',min:3,max:31})}${feld('kennung','Kennung','Kurzer Name für das Programm, nur kleine Buchstaben. Leer lassen, dann nehme ich „<span id="kvor">'+esc(kennung()||'…')+'</span>“. Nach dem Veröffentlichen nie mehr ändern.',S.kennung)}<div class="wahl"><label><input type="checkbox" data-f="ohneUpdate"${S.ohneUpdate?' checked':''}>Soll ohne App-Update erscheinen</label></div><p class="hin">Dann müssen alle zehn Übersetzungen da sein, und jeder Abschnitt braucht ein Bild.</p></div></details>`,
-()=>kopf('Erzähl deine Geschichte','Erst kommt eine Übung, am Ende immer ein Duell. Schreib so, wie du es jemandem erzählen würdest. Eine leere Zeile beginnt einen neuen Absatz.')+
+()=>kopf('Erzähl deine Geschichte','Erst kommt eine Übung, am Ende immer ein Duell. Tippe auf das Gesicht, das dran ist, und schreib, was passiert oder gesagt wird. Mit dem Plus geht es weiter.')+
  `<div class="um">${S.teile.map((t,i)=>`<button type="button" data-teil="${i}" aria-pressed="${teil===i}">${i+1}. ${duell(i)?'Duell':'Übung'}</button>`).join('')}</div>`+teilSeite(teil),
 ()=>kopf('Bilder','Quer, am besten 1000 × 667 Pixel. Größere Bilder verkleinere und schneide ich dir hier passend zu.')+S.teile.map((t,i)=>`<div class="feld"><span class="lab">Abschnitt ${i+1}${t.titel?': '+esc(t.titel):''}${i&&!S.ohneUpdate?' (freiwillig)':''}</span>${t.bild?`<img src="${t.bild}" alt="Dein Bild zu Abschnitt ${i+1}" style="width:100%;border-radius:12px">`:''}<div class="zeile"><label class="kn"><input type="file" accept="image/*" data-bild="${i}" style="position:absolute;opacity:0;width:1px;min-height:1px;height:1px">${t.bild?'Anderes Bild wählen':'Bild wählen'}</label><button type="button" class="kn" data-prompt="${i}">Text für die Bild-KI kopieren</button></div>${t.bild&&roh[i]?`<div class="zeile">${feld(`teile.${i}.bx`,'Ausschnitt links oder rechts','',t.bx,{typ:'range'})}${feld(`teile.${i}.by`,'Ausschnitt oben oder unten','',t.by,{typ:'range'})}</div>`:''}</div>`).join('')+
  `<p class="hin">Bild-KI: Lade zuerst <code>inhalte/geschichten/bilder/figuren.jpg</code> als Vorlage hoch, zum Beispiel bei Gemini. Dann füge den kopierten Text ein. So bleiben die Figuren, wie sie sind.</p>`,
 ()=>kopf('Übersetzen','Die App spricht elf Sprachen. Du kannst das auch später machen, bis dahin steht dort Deutsch.')+
  `<ol class="schritte"><li><button type="button" class="kn go" id="uebkop">Auftrag für die KI kopieren</button></li><li>Füge ihn bei Claude, Gemini oder ChatGPT ein.</li><li><div class="feld"><label for="uebein">Füge hier die ganze Antwort ein</label><textarea id="uebein" rows="6" placeholder="=== text-en.txt ==="></textarea></div><button type="button" class="kn" id="uebnehm" style="margin-top:8px">Übernehmen</button><p class="hin" id="uebsagt" role="status"></p></li></ol><div class="wahl">${Object.entries(SPRACHEN).map(([k,v])=>`<span class="kn" style="cursor:default">${v} ${S.ueb[k]?(passt(S.ueb[k])?'⚠ veraltet':'✓'):'–'}</span>`).join('')}</div>`+(Object.keys(S.ueb).length?'<div><button type="button" class="kn" id="uebweg">Übersetzungen verwerfen</button></div>':''),
 ()=>{const A=S.teile.flatMap((t,i)=>sprechen(i).map(a=>({...a,i}))),n=A.reduce((n,a)=>n+a.teile.reduce((n,x)=>n+x.t.length+(x.ton?x.ton.length+3:0),0),0)
- return kopf('Wer sagt was?','Ich habe die Rollen aus deinen Anführungszeichen erraten. Prüfe sie und wähle, wie es klingen soll.')+`<div class="zeile"><button type="button" class="kn go" id="hoeralle">▶ Alles probehören</button><button type="button" class="kn" id="stopp">Stopp</button></div><p class="hin">Das spricht dein Gerät und kostet nichts. Die echte Aufnahme hat etwa ${n.toLocaleString('de')} Zeichen.</p>${A.length?`<fieldset><legend>So klingen die echten Stimmen</legend><div class="wahl">${[...new Set(A.flatMap(a=>a.teile.map(x=>x.wer)))].map(o=>`<button type="button" class="kn" data-echt="${o}">▶ ${esc(D.sprecher.find(s=>s.o===o).n)}</button>`).join('')}</div><small class="hin">Eine kurze Hörprobe jeder Figur, geladen von GitHub.</small></fieldset>`:''}`+
- (A.length?A.map(a=>`<div class="satz"><b>Abschnitt ${a.i+1} · ${{geschichte:'Geschichte',auftrag:'Auftrag',danach:'Danach',verloren:'Nach einer Niederlage',anders:'Ohne Sieg'}[a.feld]}</b>${a.teile.map(x=>`<blockquote>${esc(x.t)}</blockquote><div class="zeile">${x.rede&&a.feld!=='auftrag'?`<select data-wer="${a.i}|${x.k}" aria-label="Wer sagt das?">${opt(D.sprecher.map(s=>[s.o,s.n]),x.wer)}</select>`:`<span class="kn" style="cursor:default">${esc(D.sprecher.find(s=>s.o===x.wer).n)}</span>`}<select data-ton="${a.i}|${x.k}" aria-label="Wie klingt es?">${opt(TOENE,x.ton)}</select></div>`).join('')}</div>`).join(''):'<p>Schreib zuerst deine Geschichte.</p>')},
+ return kopf('Wer sagt was?','Wähle, wie jeder Satz klingen soll. Hör ihn dir an, bis es passt.')+`<div class="zeile"><button type="button" class="kn go" id="hoeralle">▶ Alles probehören</button><button type="button" class="kn" id="stopp">Stopp</button></div><p class="hin">Das spricht dein Gerät und kostet nichts. Die echte Aufnahme hat etwa ${n.toLocaleString('de')} Zeichen.</p>${A.length?`<fieldset><legend>So klingen die echten Stimmen</legend><div class="wahl">${[...new Set(A.flatMap(a=>a.teile.map(x=>x.wer)))].map(o=>`<button type="button" class="kn" data-echt="${o}">▶ ${esc(D.sprecher.find(s=>s.o===o).n)}</button>`).join('')}</div><small class="hin">Eine kurze Hörprobe jeder Figur, geladen von GitHub.</small></fieldset>`:''}`+
+ (A.length?A.map(a=>`<div class="satz"><b>Abschnitt ${a.i+1} · ${{geschichte:'Geschichte',auftrag:'Auftrag',danach:'Danach',verloren:'Nach einer Niederlage',anders:'Ohne Sieg'}[a.feld]}</b>${a.teile.map(x=>`<blockquote>${esc(x.t)}</blockquote><div class="zeile">${x.rede&&a.feld!=='auftrag'&&S.teile[a.i].art[a.feld]!=='blasen'?`<select data-wer="${a.i}|${x.k}" aria-label="Wer sagt das?">${opt(D.sprecher.map(s=>[s.o,s.n]),x.wer)}</select>`:`<span class="kn" style="cursor:default">${esc(D.sprecher.find(s=>s.o===x.wer).n)}</span>`}<select data-ton="${a.i}|${x.k}" aria-label="Wie klingt es?">${opt(TOENE,x.ton)}</select></div>`).join('')}</div>`).join(''):'<p>Schreib zuerst deine Geschichte.</p>')},
 ()=>{const m=pruefen(),alle=m.flat(),k=kennung();return kopf(alle.length?'Fast fertig':'Fertig!',alle.length?'Diese Punkte fehlen noch. Tippe oben auf den Schritt, um sie zu ergänzen.':'Deine Geschichte ist vollständig. So kommt sie in die App:')+
  (alle.length?`<div class="mangel"><ul>${alle.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+
  `<ol class="schritte"><li><b>Ordner herunterladen</b><br><button type="button" class="kn go" id="laden"${alle.length?' disabled':''}>${esc(ordner())}.zip herunterladen</button><p class="hin">Danach entpacken, am Mac mit einem Doppelklick.</p></li>
@@ -242,12 +294,11 @@ const SEITE=[
  <li><b>Erscheinen lassen</b><p class="hin">${S.ohneUpdate?'Starte auf GitHub unter Actions „Geschichten“. Jede Nextcloud bietet sie dann in den persönlichen Einstellungen an.':'Sie kommt mit der nächsten Version der App.'}</p></li></ol>`}]
 function teilSeite(i){const t=S.teile[i],d=duell(i),p='teile.'+i+'.';return(
  feld(p+'titel','Überschrift','',t.titel,{vor:d?'Das Käse-Duell':'Markt vor dem Wirtshaus'})+
- feld(p+'geschichte','Was passiert?','Was jemand sagt, kommt in Anführungszeichen. {n} wird zum Namen des Spielers.',t.geschichte,{zeilen:7,story:1,vor:d?'Lotte hat den letzten Bergkäse ergattert. „Wer gewinnt, darf anschneiden!“':'Auf dem Dorfplatz stehen heute dreißig Käsestände.\n\n„Zwei auf einmal“, murmelt Theo und hebt die Gabel.'})+
- lehrerWahl(i,t)+
+ editor(i,'geschichte','Was passiert?')+
  (d?`<fieldset><legend>Gegen wen?</legend><div class="wahl">${D.gegner.map(g=>`<label><input type="radio" name="g" data-f="${p}gegner" value="${g.id}"${t.gegner===g.id?' checked':''}>${g.bild?`<img src="${g.bild}" alt="">`:''}${esc(g.n)}${g.elo?' ('+g.elo+')':''}</label>`).join('')}</div></fieldset><div class="zeile">${feld(p+'ziel','Was muss man schaffen?','',t.ziel,{wahl:[['gewinnen','gewinnen'],['spielen','zu Ende spielen'],['antreten','antreten, auch verlieren zählt']],neu:1})}${feld(p+'bed','Lustige Bedingung','',t.bed,{wahl:[['','keine'],...D.bedingungen.map(b=>[b,b+' …'])],neu:1})}${t.bed?feld(p+'bedN','Zahl','',t.bedN,{typ:'number',min:1,max:99}):''}</div>`
  :`<div class="zeile">${feld(p+'aufgabe','Was wird geübt?','',t.aufgabe,{wahl:[['Rätsel','Rätsel'],['Endspiel','Endspiel'],['Eröffnung','Eröffnung']],neu:1})}${feld(p+'anzahl','Wie viele?','',t.anzahl,{typ:'number',min:1,max:5})}${t.aufgabe==='Endspiel'?feld(p+'endspiel','Welches?','',t.endspiel,{wahl:[['','bitte wählen'],...D.endspiele.map(e=>[e,e])]}):''}</div>${t.aufgabe==='Rätsel'?`<fieldset><legend>Welche Themen?</legend><div class="wahl">${D.themen.map(x=>`<label><input type="checkbox" data-thema="${i}" value="${esc(x)}"${t.themen.includes(x)?' checked':''}>${esc(x)}</label>`).join('')}</div></fieldset>`:''}`)+
- feld(p+'auftrag','Was sagt der Lehrer dazu?','Der Auftrag, in seinen Worten.',t.auftrag,{zeilen:2,vor:d?'Gewinn gegen Lotte und schlag dabei mindestens viermal.':'Such zweimal die Gabel: ein Zug, zwei Angriffe.'})+
- feld(p+'danach','Was passiert, wenn es geschafft ist?','',t.danach,{zeilen:2,story:1,vor:d?'Lotte schiebt dir das größte Stück hin.':'Theo nickt. „Jetzt hast du den Bogen raus.“'})+
+ lehrerWahl(i,t)+
+ editor(i,'danach','Was passiert, wenn es geschafft ist?')+
  (d&&t.ziel==='antreten'?feld(p+'verloren','Und nach einer Niederlage?','',t.verloren,{zeilen:2,story:1}):'')+
  (d&&t.bed?feld(p+'regel','So steht die Regel am Brett','Leer lassen, dann nehme ich: „'+esc(regelVor(t))+'“',t.regel):'')+
  (d?'':feld(p+'knopf','Aufschrift des Knopfes','Leer lassen, dann nehme ich: „'+esc(knopfVor(t))+'“',t.knopf))+
@@ -281,7 +332,9 @@ async function echt(o,kn){still();const alt=kn.textContent;kn.disabled=true;kn.t
 function setzen(p,w){const a=p.split('.'),l=a.pop();let o=S;for(const k of a)o=o[k];o[l]=w}
 document.addEventListener('input',e=>{const el=e.target,p=el.dataset.f
  if(el.dataset.thema!=null){const t=S.teile[el.dataset.thema];t.themen=el.checked?[...t.themen,el.value]:t.themen.filter(x=>x!==el.value)}
- else if(el.dataset.wer||el.dataset.ton){const [i,k]=(el.dataset.wer||el.dataset.ton).split('|');S.teile[i][el.dataset.wer?'wer':'ton'][k]=el.value}
+ else if(el.dataset.blase){const[f,n]=el.dataset.blase.split('|');S.teile[teil].blasen[f][n].t=el.value;fuegen(teil,f)}
+ else if(el.dataset.zusatz){const[f,n]=el.dataset.zusatz.split('|');S.teile[teil].blasen[f][n].zusatz=el.value;fuegen(teil,f)}
+ else if(el.dataset.wer||el.dataset.ton){const [i,k]=(el.dataset.wer||el.dataset.ton).split('|'),t=S.teile[i],was=el.dataset.wer?'wer':'ton',f=k.split('-')[0],n=t.art[f]==='blasen'?t.bezug?.[k]:null;if(n!=null){t.blasen[f][n][was]=el.value;fuegen(+i,f)}else t[was][k]=el.value}
  else if(p){setzen(p,el.type==='checkbox'?el.checked:['number','range'].includes(el.type)||['farbe','monat','nr','wtag'].includes(p)?+el.value:el.value)
   const b=/^teile\.(\d)\.b[xy]$/.exec(p);if(b){const t=S.teile[b[1]];t.bild=zuschneiden(roh[b[1]],t.bx,t.by);const im=el.closest('.feld .zeile, .zeile').parentElement.querySelector('img');if(im)im.src=t.bild}
   if(/^teile\.\d\.bed$/.test(p)){const t=S.teile[teil];t.bedN={'mindestens schlagen':4,'höchstens schlagen':2,'Rochade bis Zug':10,'König bleibt bis Zug':15,'Figuren draußen bis Zug':12,'Bauern umwandeln':1,'mindestens Züge':25,'höchstens Züge':30}[t.bed]||4}
@@ -293,6 +346,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.schritt!=null){still();schritt=+d.schritt;document.body.classList.remove('vor');wechselText();zeichnen(true)}
  else if(d.teil!=null){teil=+d.teil;geschafft=false;zeichnen();document.querySelector(`[data-teil="${teil}"]`).focus()}
  else if(d.vteil!=null){if(d.vteil==='danach')geschafft=true;else{geschafft=false;teil=+d.vteil}vorschau();document.querySelector(`[data-vteil="${d.vteil}"]`)?.focus();if(schritt===1&&!document.body.classList.contains('vor'))zeichnen()}
+ else if(['ist','wahl','dazu','an','hoch','runter','weg','art'].some(k=>k in d))blasenTun(d)
+ else if(d.lehrer){const t=S.teile[teil];t.lehrer=d.lehrer;const o=D.lehrer.find(l=>l.id===d.lehrer).o;if(!S.leute.includes(o))S.leute.push(o);merken();const y=scrollY;zeichnen();scrollTo(0,y);document.querySelector(`[data-lehrer="${d.lehrer}"]`).focus({preventScroll:true})}
  else if(d.prompt!=null)kopieren(bildPrompt(+d.prompt),b)
  else if(d.hoer!=null)hoeren(sprechen(+d.hoer).filter(a=>a.feld==='geschichte'||a.feld==='auftrag'))
  else if(d.echt)echt(d.echt,b)

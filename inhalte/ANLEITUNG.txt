@@ -19,9 +19,9 @@ Was gesprochen wird, liegt daneben im Ordner stimmen/.
 1. EINE NEUE GESCHICHTE IN FÜNF SCHRITTEN
 -----------------------------------------
 Am einfachsten geht es im Narrenkalender, und am bequemsten mit dem
-STORYMAKER. Das ist eine Seite, die dich durch alle Fragen führt, dir
-gleich zeigt, wie es in der App aussieht, und am Ende den fertigen Ordner
-herunterlädt. So öffnest du ihn:
+STORYMAKER. Du schreibst in Sprechblasen: Gesicht antippen, Text
+eingeben, mit dem Plus geht es weiter. Daneben siehst du gleich, wie es in
+der App aussieht, und am Ende lädst du den fertigen Ordner herunter. So öffnest du ihn:
 
   tools/storymaker.html auf GitHub öffnen, rechts oben auf „Download raw
   file“ tippen und die Datei mit einem Doppelklick im Browser öffnen.
