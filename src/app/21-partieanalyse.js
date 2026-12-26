@@ -539,6 +539,13 @@ function zVoice() {
           (isErr(Z.k) || kind(Z.k) === 'great')));
   if (on) card.dataset.voice = coach().id;
   else delete card.dataset.voice;
+  // Was unter dem Brett steht, sagt der Trainer in seiner Sprechblase, auch wenn er beim Blättern keine Stimme hat.
+  blasePaint(
+    'zcob',
+    !!Z.open && ['analysis', 'puzzle'].includes(Z.mode),
+    coach(),
+    Z.mode === 'puzzle' && P.state !== 'try' ? P.mood || 'stolz' : '',
+  );
 }
 // Fridolin siezt. Die Texte der Analyse sind feste Sätze, deshalb genügen diese Stellen (Prüfung: tests/analysestimmen-browser.cjs).
 const Z_SIE = [

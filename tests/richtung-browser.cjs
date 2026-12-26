@@ -30,7 +30,7 @@ module.exports=async function richtung(browser,out){
    const tools=()=>p.locator('#ztools button:visible').evaluateAll(L=>L.map(b=>{const r=b.getBoundingClientRect();return[b.ariaLabel,Math.round(r.top),Math.round(r.bottom),r.height>=44]}))
    const T0=await tools();assert.deepEqual(T0.map(x=>x[0]),['Üben (1)','Trainer fragen','Teilen','Erklären'].filter(x=>x!=='Teilen'||T0.length===4),at);assert.equal(new Set(T0.map(x=>x[1])).size,1,'Eine Reihe');assert.ok(T0.every(x=>x[3]))
    if(width<700){const nav=await box('#znav');assert.ok(T0[0][1]-nav.b>=0&&T0[0][1]-nav.b<=24,'Direkt unter der Zugleiste');if(phone)assert.ok(T0[0][2]<=await low(),'Ohne Scrollen zu sehen')}
-   assert.deepEqual(await p.locator('#zen button:visible').evaluateAll(L=>L.filter(b=>!b.closest('#zkreise,#znav')).map(b=>b.id)),[],'Sonst nirgends ein Knopf');await shot('analyse')
+   assert.deepEqual(await p.locator('#zen button:visible').evaluateAll(L=>L.filter(b=>!b.closest('#zkreise,#znav')&&!b.matches('#zcob .sayx')).map(b=>b.id)),[],'Sonst nirgends ein Knopf');await shot('analyse')
    // 5 · Jeder Knopf führt woanders hin.
    const where=()=>p.evaluate(()=>[Z.mode,zOverview()?'Überblick':Z.st,!$('zsheet').classList.contains('hide')].join()),start=await where(),seen=new Set()
    for(const [id,want] of [['zshow','puzzle'],['zgo','analysis,view,false'],['zchatb','analysis,Überblick,true']]){

@@ -479,6 +479,18 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 - **Bisherige Partien** gegen diesen Bot, neueste zuerst, höchstens zwölf: 1, ½ oder 0 aus deiner Sicht, die kleine Lupe heißt ausgewertet. Ein Tipp öffnet die Analyse, zurück geht es in die laufende Partie. Gewonnen braun gefüllt, remis neutral, verloren als Umriss. Kein Rot, kein Grün.
 - „Du spielst Weiß“ entfällt sichtbar in Botpartien, das zeigt das Brett. Die Zugzahl steht neben dem Titel.
 
+### Der Trainer spricht in seiner Sprechblase
+
+Was der Trainer an einem Brett sagt, steht nie als bloßer Text da, sondern in seiner Blase mit Gesicht, Namen und ✕ (René, 26.12.2026). Überschrift und Farbe am Zug stehen darüber. Analyse (`#zcob`) und Lernkarten (`#ocob`) nutzen dafür `blasePaint`, das Gesicht zeigt, wie es läuft. Aussagen ohne Sprecher, etwa zum Stand einer Partie gegen Freunde, bleiben schlichter Text.
+
+### Chat mit Freunden
+
+Der Chat mit einem Menschen aus der Nextcloud sieht aus wie der mit Bots und Trainer (René, 26.12.2026): Der Gegner spricht links in der Bot-Blase (`.obub`), du rechts in der Trainer-Blase (`.cobub`), daneben das Profilbild aus der Nextcloud. Das Eingabefeld steht darunter. Jede Nachricht zeigt höchstens drei Zeilen, längere tragen in der Blase das Aufklappzeichen (`.tchAuf`). Die Liste ist mindestens so hoch wie die letzten beiden Nachrichten (`tchMass`), ältere scrollen unter Menü und Brett. Am Handy passen Brett, Menü, die letzten beiden Nachrichten und die Eingabe zusammen auf den Bildschirm.
+
+### Chats und Sprechblasen schließen
+
+Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕ (René, 26.12.2026). In `#otext` setzt es `sayMalen` von selbst, neue Ansichten brauchen nichts dafür. Geschlossen bleibt eine Blase, bis sie etwas Neues sagt. Beim Chat mit Freunden steht links davon das Zeichen `expand`, es öffnet das Gespräch in Talk.
+
 ### Elektronische Bretter
 
 - Die App spricht nur mit `BG` (`71-brettgeraet.js`). Was eine Marke besonders macht, steht in ihrem Treiber (`BG_TREIBER`): Namen, Merkmale, Startbefehle, `lesen` und `licht`. Eine neue Marke ist ein neuer Eintrag, sonst ändert sich nichts.

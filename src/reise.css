@@ -397,9 +397,6 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 .landscape .zoom button:focus-visible::after,.landscape .pan:focus-visible::after{content:attr(aria-label);position:absolute;left:50%;bottom:calc(100% + var(--sp-1));transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:var(--fs-xs);font-weight:var(--fw-b);padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);pointer-events:none;z-index:5}
 /* 1.64.0 Orientierung: Gruppen im freien Training, Figurenzeile der Minispiele, Mentor neben der Lernprobe */
 .nbLineD{font-style:italic}
-.studyCo{display:none;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
-body.brett2 .studyCo{display:flex;flex:0 0 100%;width:100%}
-.studyAv{width:var(--tap);height:var(--tap);border-radius:50%;background-size:cover;background-position:center;background-color:var(--surf);flex:none}
 body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
 
 /* Handy: voller Zugriff auf Plan und Verlauf, kompakter Einstieg. */
@@ -448,8 +445,7 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 :is(#mtTools,#botTools) .mxMoves{max-height:30vh;overflow:auto}
 :is(#mtTools,#botTools) .mxMoves svg{color:var(--acc)}
 :is(#mtTools,#botTools) #mxStatus:empty{display:none}
-#mtchat .mtchath{padding-inline:var(--sp-3);cursor:default}
-#mtchat .mtmsgs span{white-space:pre-wrap;overflow-wrap:anywhere}
+#mtchat .mtchath{padding:0;cursor:default}
 
 /* Gemeinsame Werkzeugleiste für laufende Bot- und Freundespartien. */
 #playrow:not(.mtBar) .botHintLabel,body:has(#playrow.hide) #botTools,body.spsel #botTools,#botDetail:empty{display:none}

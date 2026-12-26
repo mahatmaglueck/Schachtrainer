@@ -2345,8 +2345,8 @@ async function checkTalk177(w){
  assert.equal(q('#mtchat').classList.contains('hide'),false,'Chat neben der Freundespartie sichtbar')
  const room=rj('__treq[0]');assert.equal(room.u,'/nc/ocs/v2.php/apps/spreed/api/v4/room');assert.deepEqual(room.body,{roomType:1,invite:'anna'})
  assert.ok(run('__treq[1].u').includes('setReadMarker=0'),'Verlauf setzt keinen Lesezeiger')
- let items=[...w.document.querySelectorAll('#mtmsgs li')];assert.deepEqual(items.map(li=>li.lastChild.textContent),['Hallo Anna','Viel Glück!'])
- assert.equal(items[0].className,'me');assert.equal(items[0].querySelector('small').textContent,run("T('chat.you')"))
+ let items=[...w.document.querySelectorAll('#mtmsgs li')];assert.deepEqual(items.map(li=>li.querySelector('p').textContent),['Hallo Anna','Viel Glück!'])
+ assert.equal(items[0].className,'cobub me','eigene Nachricht wie der Trainer, rechts');assert.equal(items[1].className,'obub','Gegner wie ein Bot, links');assert.equal(items[0].querySelector('b').textContent,run("T('chat.you')"))
  assert.equal(txt('#mtchath'),run("T('chat.with',{n:'Anna'})"));assert.equal(q('#mtchatt').getAttribute('aria-expanded'),'true')
  assert.equal(q('.mtchatx').getAttribute('href'),'/nc/index.php/call/tk7');assert.equal(q('.mtchatx').getAttribute('target'),'_top')
  assert.ok(run('__treq.at(-1).u').includes('lastKnownMessageId=11'),'Langabruf ab der letzten Nachricht')
@@ -2360,7 +2360,7 @@ async function checkTalk177(w){
  // Senden mit Enter, Umschalt+Enter sendet nicht
  const ta=q('#mtchatin');ta.value='Gleich';ta.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',shiftKey:true,bubbles:true}));assert.equal(run("__treq.filter(r=>r.method==='POST'&&r.u.endsWith('/chat/tk7')).length"),0)
  ta.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await until(()=>run("__treq.some(r=>r.method==='POST'&&r.u.endsWith('/chat/tk7'))"))
- await until(()=>[...w.document.querySelectorAll('#mtmsgs li')].some(li=>li.lastChild.textContent==='Gleich'))
+ await until(()=>[...w.document.querySelectorAll('#mtmsgs li')].some(li=>li.querySelector('p').textContent==='Gleich'))
  assert.deepEqual(rj("__treq.find(r=>r.method==='POST'&&r.u.endsWith('/chat/tk7')).body"),{message:'Gleich'});assert.equal(q('#mtchatin').value,'')
  // Fehler beim Senden: Hinweis, Text bleibt stehen
  run('__tfail=true');q('#mtchatin').value='Nochmal';q('#mtchatf').dispatchEvent(new w.Event('submit',{cancelable:true}));await until(()=>txt('#mtchatb .hint')===run("T('chat.failed')"))

@@ -23,7 +23,20 @@ function krPartien(c) {
 }
 // Den Trainerkreis gibt es, wo man ihn abschalten kann: in Botpartien und in der Vorbereitung auf einen Gegner.
 // Beim Lernen führt er immer, und gegen echte Gegner hilft er nicht.
+// Sprechblase des Trainers um einen Text, der schon da steht: #zcob in der Analyse, #ocob bei den Lernkarten.
+function blasePaint(id, an, c, mood) {
+  const el = $(id);
+  el.classList.toggle('an', an);
+  if (!an) return;
+  el.querySelector('.cotx>b').textContent = c.n;
+  const bild = `url('${hjPic('p-' + c.id)}')`;
+  krSetzen(
+    el.firstElementChild,
+    `<span class="krBild" data-ui="background-image" style="--ui-background-image:${esc((mood ? `url('${HJ_IMG}p-${c.id}-${mood}.jpg'),` : '') + bild)}" aria-hidden="true"></span>`,
+  );
+}
 function krPaint() {
+  if (mode !== 'study') blasePaint('ocob', false);
   const el = $('spKreise'),
     c = view === 'spiel' && mode === 'play' && chosen() ? curChar() : null,
     t = coach(),
