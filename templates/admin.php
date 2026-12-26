@@ -114,7 +114,7 @@ style('schachtrainer', 'settings');
 	<p class="settings-hint">
 		Trainer und Gegner sprechen am Brett, Geschichten lassen sich vorlesen. Geholt werden nur Sprachen, die hier jemand benutzt. Das Paket aus dem App Store kommt ohne die
 		Aufnahmen, weil es sonst zu groß wäre. Die Stimmen am Brett holt diese Nextcloud nach der Installation und nach jedem Update von selbst.
-		Die Geschichten holt sie, sobald jemand sie in den persönlichen Einstellungen lädt. Beides kommt von
+		Die Aufnahmen zum Vorlesen holt sie erst, wenn du sie hier lädst, rund 20 MB je Sprache. Danach sind sie für alle da und bleiben auch nach Updates aktuell. Beides kommt von
 		<a href="https://github.com/mahatmaglueck/Schachtrainer/releases" target="_blank" rel="noreferrer noopener">github.com</a>, von dort kommt auch die App.
 		Die Browser deiner Nutzer sprechen dabei nur mit dieser Nextcloud. Übertragen werden keine Daten über sie.
 	</p>
@@ -126,9 +126,14 @@ style('schachtrainer', 'settings');
 	<h3>Rätsel und Geschichten</h3>
 	<p class="settings-hint">
 		Einmal am Tag sieht diese Nextcloud auf github.com nach, ob es Neues gibt. Frische Rätsel aus der freien Sammlung von Lichess kommen
-		etwa einmal im Monat von selbst dazu (deutlich unter 1 MB), ohne dass die App ein Update braucht. Neue Geschichten werden nur gemeldet, laden kann sie jeder
-		in den persönlichen Einstellungen. Es gilt nur, was richtig unterschrieben ist. Daten über die Nutzer werden nicht übertragen.
+		etwa einmal im Monat von selbst dazu (deutlich unter 1 MB), ohne dass die App ein Update braucht. Neue Geschichten für Gustavs Narrenkalender lädst du
+		hier einzeln, danach haben sie alle. Es gilt nur, was richtig unterschrieben ist. Daten über die Nutzer werden nicht übertragen.
 	</p>
+	<div id="stp-packs" data-load>
+		<h4>Neue Geschichten</h4>
+		<ul id="stp-packs-list"></ul>
+		<p id="stp-packs-state" role="status"></p>
+	</div>
 	<p><strong><?php p($_['puzzles'] ? '✓ Zusätzliche Rätsel: ' . number_format($_['puzzles']['count'], 0, ',', '.') . ', Stand ' . implode('/', array_reverse(explode('-', $_['puzzles']['stand']))) : 'Bisher nur die Rätsel aus dem App-Paket.'); ?></strong></p>
 
 	<h3>Übersetzungen</h3>

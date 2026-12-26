@@ -11,7 +11,7 @@ use OCP\IConfig;
 
 /**
  * Was der Server an Aufnahmen holen soll. Die Stimmen am Brett gehören zur App und kommen von selbst. Die Geschichten kommen erst,
- * wenn jemand sie in den persönlichen Einstellungen anfordert. Einmal angefordert gelten sie für alle und bleiben auch nach Updates aktuell.
+ * wenn die Verwaltung sie lädt. Einmal angefordert gelten sie für alle und bleiben auch nach Updates aktuell.
  * Geholt werden nur Sprachen, in denen hier in den letzten drei Monaten jemand die App geöffnet hat.
  */
 class VoiceOrder {

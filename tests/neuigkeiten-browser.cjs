@@ -8,12 +8,12 @@ module.exports=async function news(browser,out){
  await quiet(browser)
  console.log('PASS: Neuigkeiten: Geschichte, geladene Geschichte, Rätsel, einmal, nicht für ganz Neue')
 }
-async function open(browser,o,lang,hero,news){
+async function open(browser,o,lang,hero,news,manage='/settings/admin/schachtrainer'){
  const p=await browser.newPage({reducedMotion:'reduce',locale:'de-DE',...o}),errors=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message));p.errors=errors
  const state={lm:{},endg:{}};await p.route('**/api/state',r=>{if(r.request().method()==='PUT'){const j=r.request().postDataJSON();state[j.k]=j.v}return r.fulfill({json:state}).catch(()=>{})})
  await p.route('**/api/hero',r=>{if(r.request().method()==='PUT')hero=r.request().postDataJSON();return r.fulfill({json:{me:{id:'tester',name:'René'},hero}}).catch(()=>{})})
  // So wie PageController die Neuigkeiten mitgibt
- await p.route('**/frame*',async r=>{const a=await r.fetch();return r.fulfill({response:a,body:(await a.text()).replace('window.__NC={',()=>'window.__NC={"settings":"/settings/user/schachtrainer","news":'+JSON.stringify(news)+',')})})
+ await p.route('**/frame*',async r=>{const a=await r.fetch();return r.fulfill({response:a,body:(await a.text()).replace('window.__NC={',()=>'window.__NC={"settings":"/settings/user/schachtrainer","manage":'+JSON.stringify(manage)+',"news":'+JSON.stringify(news)+',')})})
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({lang:l,view:'heute',fx:'aus',hjlock:'0'}))localStorage.setItem('ot-'+k,v)},lang)
  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced&&TV.data);p.hero=()=>hero;return p
 }
@@ -22,8 +22,8 @@ async function cards(browser,out,width,height,theme,lang){
  const p=await open(browser,{viewport:{width,height},colorScheme:theme},lang,old(),NEWS),at=lang+' '+width,box=p.locator('#tdRow-news'),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o])
  const fits=async n=>{assert.equal(await box.count(),1,'höchstens eine Karte '+at);assert.deepEqual(await box.evaluate(b=>[...b.querySelectorAll('.tdCard,.tdMore')].filter(x=>{const r=x.getBoundingClientRect(),u=b,ende=u.getBoundingClientRect().left+u.scrollWidth-u.scrollLeft;return r.height<43.5&&x.getClientRects().length||r.right>ende+1||x.scrollWidth>x.clientWidth+1}).map(x=>x.textContent)),[],at);assert.doesNotMatch(await box.innerText(),/\bnews\.|\{\w\}/);if(out)await p.locator('#tdRow-news').screenshot({path:path.join(out,`neuigkeiten-${n}-${width}-${theme}.jpg`),quality:84})}
  try{
-  // 1 · Es gibt eine neue Geschichte: Der Weg zum Laden führt in die persönlichen Einstellungen. Der Titel ist Text, kein HTML.
-  await box.waitFor();assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}));assert.equal(await p.locator('#tdFreshGo').getAttribute('href'),'/settings/user/schachtrainer#stp-packs');assert.equal(await p.locator('#tdFreshGo').getAttribute('target'),'_top');await fits('geschichte')
+  // 1 · Es gibt eine neue Geschichte: Der Weg zum Laden führt Administratoren in die Verwaltung. Der Titel ist Text, kein HTML.
+  await box.waitFor();assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}));assert.equal(await p.locator('#tdFreshGo').getAttribute('href'),'/settings/admin/schachtrainer#stp-packs');assert.equal(await p.locator('#tdFreshGo').getAttribute('target'),'_top');await fits('geschichte')
   await p.locator('#tdFreshOk').click()
   // 2 · Schon geladen
   assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der Mustertag'}));if(lang==='de')assert.match(await box.innerText(),/schon da[\s\S]*23\. April/);await fits('geladen');await p.locator('#tdFreshOk').click()
@@ -39,6 +39,8 @@ async function cards(browser,out,width,height,theme,lang){
 }
 async function quiet(browser){
  const o={viewport:{width:390,height:844}}
+ // Ohne Adminrechte kommt keine Karte zu etwas, das man nicht laden kann. Ist die Geschichte da, erfahren es alle.
+ {const p=await open(browser,o,'de',old(),NEWS,'');try{await p.locator('#tdRow-news').waitFor();assert.match(await p.locator('#tdRow-news h4').innerText(),/Der Mustertag/);await p.evaluate(()=>narAlbum());await p.locator('.nargrid').waitFor();assert.equal(await p.locator('a[href*="/settings/"]').count(),0,'Kein Weg in die Verwaltung');assert.deepEqual(p.errors,[])}finally{await p.close()}}
  // Ganz Neue haben anderes zu tun, Anfänger noch keine Taktik. Ohne Neuigkeiten bleibt alles, wie es war.
  for(const [name,hero,news] of [['Neu',null,NEWS],['Stufe 1',{...old(),stg:1},{stories:[],puzzles:NEWS.puzzles}],['Keine',old(),null],['Alter Server',old(),undefined]]){const p=await open(browser,o,'de',hero,news===undefined?null:news);try{await p.waitForTimeout(400);if(name==='Stufe 1')assert.equal(await p.evaluate(()=>{HJ.s.stg=1;HJ.s.stgQ=[];tdRender();return stgCur()}),1);assert.equal(await p.locator('#tdFreshOk').count(),0,name);assert.deepEqual(p.errors,[])}finally{await p.close()}}
 }

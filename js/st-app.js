@@ -19810,10 +19810,10 @@ function vlButton(k) {
           : [];
   if (VL_LANG !== LANG || !window.__NC?.audio || !ids.length) return '';
   if (ids.every(id => VL_FILES[id])) return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`;
-  // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
+  // Aufnahmen noch nicht auf dem Server: Der Verwaltung sagen, wo man sie lädt. Andere können nichts tun und sehen keinen Knopf.
   const state = s?.pack ? 'none' : window.__NC.stories;
-  return ['missing', 'failed'].includes(state) && window.__NC.settings
-    ? `<a class="btn vlBtn" href="${esc(window.__NC.settings)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`
+  return ['missing', 'failed'].includes(state) && window.__NC.manage
+    ? `<a class="btn vlBtn" href="${esc(window.__NC.manage)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`
     : state === 'loading'
       ? `<p class="hint">${esc(T('voice.wait'))}</p>`
       : '';
@@ -23007,7 +23007,7 @@ function narAlbum(done) {
   const w = hjPage(
     'narw',
     icon('cal') + ' ' + esc(stT(['Gustavs Narrenkalender', 'Gustav’s fool’s calendar'])),
-    `<p class="hint">${esc(stT(['An kuriosen Tagen reißt Gustav ein Blatt ab. Jedes Blatt ist nur ein paar Tage offen – sammle alle Sticker!', 'On curious days Gustav tears off a sheet. Each sheet is only open for a few days – collect all the stickers!']))}</p><div class="nargrid">${tiles}</div>${window.__NC?.settings ? `<p class="hint"><a href="${esc(window.__NC.settings)}" target="_top">${esc(T('story.more'))}</a></p>` : ''}`,
+    `<p class="hint">${esc(stT(['An kuriosen Tagen reißt Gustav ein Blatt ab. Jedes Blatt ist nur ein paar Tage offen – sammle alle Sticker!', 'On curious days Gustav tears off a sheet. Each sheet is only open for a few days – collect all the stickers!']))}</p><div class="nargrid">${tiles}</div>${window.__NC?.manage ? `<p class="hint"><a href="${esc(window.__NC.manage)}#stp-packs" target="_top">${esc(T('story.more'))}</a></p>` : ''}`,
     typeof done === 'function' ? done : null,
   );
   w.querySelectorAll('[data-narch]').forEach(
@@ -26935,7 +26935,8 @@ function tdFresh() {
   };
   for (const s of N.stories || []) {
     const key = 's-' + s.id + (s.ready ? '-da' : '');
-    if (!seen[key])
+    // Laden kann nur die Verwaltung. Alle anderen erfahren davon, wenn die Geschichte da ist.
+    if (!seen[key] && (s.ready || window.__NC.manage))
       return {
         key,
         face: 'gustav',
@@ -26944,7 +26945,7 @@ function tdFresh() {
         p: T(s.ready ? 'news.story.ready' : 'news.story.get', { d: day(s.date) }),
         go: s.ready
           ? { t: T('news.calendar'), do: () => narAlbum() }
-          : { t: T('news.load'), href: window.__NC.settings + '#stp-packs' },
+          : { t: T('news.load'), href: window.__NC.manage + '#stp-packs' },
       };
   }
   const p = N.puzzles;
@@ -37991,7 +37992,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.90.1', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.91.0', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -38002,7 +38003,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.90.1';
+    const draft = fen + '\n' + move + '\n1.91.0';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

@@ -5,6 +5,7 @@ namespace OCA\Schachtrainer\BackgroundJob;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\JourneyPlan;
+use OCA\Schachtrainer\Service\Rights;
 use OCA\Schachtrainer\Service\Stories;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
@@ -18,7 +19,7 @@ class JourneyAlerts extends TimedJob {
 	private ?array $dates = null;
 
 	public function __construct(ITimeFactory $time, private IConfig $config, private IDBConnection $db,
-		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories) {
+		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights) {
 		parent::__construct($time);
 		$this->setInterval(300);
 		$this->setAllowParallelRuns(false);
@@ -46,12 +47,12 @@ class JourneyAlerts extends TimedJob {
 		}
 	}
 
-	/** Neue Geschichten, für alle mit „Neue Abenteuer und Saisonstart“. Nur was nach dem Einschalten dazukam. */
-	private function newStories(string $lang, int $since): array {
+	/** Neue Geschichten, für alle mit „Neue Abenteuer und Saisonstart“. Nur was nach dem Einschalten dazukam. Was noch zu laden ist, erfährt nur die Verwaltung. */
+	private function newStories(string $lang, int $since, bool $admin): array {
 		$out = [];
 		try {
 			foreach ($this->stories->news($lang) as $n) {
-				if ($n['at'] > $since && $n['at'] > time() - 14 * 86400) {
+				if (($n['ready'] || $admin) && $n['at'] > $since && $n['at'] > time() - 14 * 86400) {
 					$out['story-' . $n['id']] = ['story', $n['id'], $n['at'] + 14 * 86400, 0, $n['title'], $n['ready']];
 				}
 			}
@@ -79,7 +80,7 @@ class JourneyAlerts extends TimedJob {
 		$hero['lp'] = $this->load($uid, 'st_lp');
 		$events = JourneyPlan::events($hero, $now, $this->storyDates());
 		if (isset($s['since']['event'])) {
-			$events += $this->newStories(substr((string)(($this->load($uid, 'ui')['lang'] ?? '') ?: $this->config->getUserValue($uid, 'core', 'lang', 'de')), 0, 2), (int)$s['since']['event']);
+			$events += $this->newStories(substr((string)(($this->load($uid, 'ui')['lang'] ?? '') ?: $this->config->getUserValue($uid, 'core', 'lang', 'de')), 0, 2), (int)$s['since']['event'], $this->rights->admin($uid));
 		}
 		$mentor = $this->load($uid, 'ui')['coach'] ?? 'gustav';
 		if (!in_array($mentor, JourneyPlan::MENTORS, true)) {

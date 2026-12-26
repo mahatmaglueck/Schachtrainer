@@ -15,7 +15,7 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
 use Psr\Log\LoggerInterface;
 
-/** Neue Geschichten: in den persönlichen Einstellungen zeigen und laden, in der App ausliefern. */
+/** Neue Geschichten: Stand für alle, laden nur durch die Verwaltung, in der App ausliefern. */
 class StoryController extends Controller {
 	use Sends;
 
@@ -29,9 +29,8 @@ class StoryController extends Controller {
 		return new JSONResponse($this->stories->overview());
 	}
 
-	/** Eine Geschichte laden, danach haben sie alle auf dieser Nextcloud. */
-	#[NoAdminRequired]
-	#[FrontpageRoute(verb: 'POST', url: '/api/stories/{id}', requirements: ['id' => '[a-z]{3,10}'])]
+	/** Verwaltung: eine Geschichte laden, danach haben sie alle auf dieser Nextcloud. Ohne NoAdminRequired lehnt Nextcloud alle anderen ab. */
+	#[FrontpageRoute(verb: 'POST', url: '/api/admin/stories/{id}', requirements: ['id' => '[a-z]{3,10}'])]
 	public function load(string $id): JSONResponse {
 		ignore_user_abort(true);
 		@set_time_limit(180);

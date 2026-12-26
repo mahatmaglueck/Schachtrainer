@@ -7,7 +7,7 @@ namespace OCA\Schachtrainer\Service;
 /**
  * Aufnahmen zum Vorlesen und für die Stimmen am Brett.
  * Die App kommt ohne sie, weil sie sonst zu groß wäre. Sie liegen beim Release „stimmen“, je Sprache in zwei Teilen (tools/stimmen/liste.py):
- * Die Stimmen am Brett holt der Server von selbst, die Geschichten, sobald jemand sie in den persönlichen Einstellungen anfordert
+ * Die Stimmen am Brett holt der Server von selbst, die Geschichten, sobald die Verwaltung sie lädt
  * (BackgroundJob/LoadVoices). Beide bleiben in den App-Daten dieser Nextcloud, die Browser sprechen nur mit ihr. Angeboten wird ein Satz nur,
  * wenn seine Aufnahme zum heutigen Text passt. Was es gibt, steht in stimmen/<Sprache>/brett/aufnahmen.json und stimmen/<Sprache>/reise/aufnahmen.json.
  * In den App-Daten heißen die Teile „brett“ und „geschichten“, außer auf Deutsch mit Kürzel: „brett-en“. Geladen wird eine Sprache erst,

@@ -23,6 +23,7 @@ class PageController extends Controller {
 		IRequest $request,
 		private IURLGenerator $urls,
 		private IUserSession $session,
+		private \OCA\Schachtrainer\Service\Rights $rights,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -104,6 +105,7 @@ class PageController extends Controller {
 		$html = file_get_contents(__DIR__ . '/../../templates/frame.html');
 		$saved = fn (string $key) => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, $key, '{}'), true);
 		$ui = $saved('ui');
+		$manage = $this->rights->manage($this->session->getUser()?->getUID() ?? '');
 		$lang = strtolower(substr((string)((is_array($ui) ? ($ui['lang'] ?? '') : '') ?: \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID)), 0, 2));
 		$voices = \OCP\Server::get(\OCA\Schachtrainer\Service\Voices::class);
 		try {
@@ -127,7 +129,9 @@ class PageController extends Controller {
 		// Was in den letzten 30 Tagen dazukam, für die Karte „Neu für dich“ auf „Heute“
 		try {
 			$puzzles = \OCP\Server::get(\OCA\Schachtrainer\Service\PuzzlePack::class)->info();
-			$news = ['stories' => \OCP\Server::get(\OCA\Schachtrainer\Service\Stories::class)->news($lang),
+			$fresh = \OCP\Server::get(\OCA\Schachtrainer\Service\Stories::class)->news($lang);
+			// Laden kann nur die Verwaltung. Alle anderen erfahren von einer Geschichte, wenn sie da ist.
+			$news = ['stories' => $manage ? $fresh : array_values(array_filter($fresh, fn (array $s) => $s['ready'])),
 				'puzzles' => $puzzles && $puzzles['at'] > time() - 30 * 86400 ? $puzzles : null];
 		} catch (\Throwable $e) {
 			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Neuigkeiten nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
@@ -149,6 +153,8 @@ class PageController extends Controller {
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'ui' => ['planMinutes' => \OCA\Schachtrainer\Service\PlanMinutes::of($ui, $saved('st_lp'))] + (is_array($ui) ? $ui : []),
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
+			// Verwaltung der App, leer ohne Adminrechte
+			'manage' => $manage,
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
 			// 1.77.0: Chat neben der Freundespartie über die Talk-API desselben Servers
 			'uid' => $this->session->getUser()?->getUID() ?? '',

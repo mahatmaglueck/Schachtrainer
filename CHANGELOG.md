@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.91.0 – 2026-12-26
+
+- Einstellungen: Was für alle auf der Nextcloud gilt, entscheidet jetzt nur noch die Administration. Aufnahmen zum Vorlesen und neue Geschichten konnte bisher jeder für alle laden. Beides steht jetzt unter „Verwaltung → Schachtrainer“, und der Server lehnt alle anderen ab. In den persönlichen Einstellungen siehst du weiter, was schon da ist. Bereits Geladenes bleibt.
+- Neue Geschichten meldet die App allen, sobald man sie spielen kann. Vom Laden erfahren nur Administratoren.
+- Administratoren kommen aus den persönlichen Einstellungen mit einem Tipp zur Verwaltung.
+
 ## 1.90.1 – 2026-12-26
 
 - Elektronische Bretter: Der Schachtrainer findet dein Chessnut jetzt auch, wenn es seinen Namen nicht mitsendet. Steht es trotzdem nicht in der Liste, zeigt „Alle Geräte zeigen“ alles in der Nähe, und eine Hilfe sagt, was du prüfen kannst.

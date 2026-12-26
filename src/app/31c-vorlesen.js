@@ -49,10 +49,10 @@ function vlButton(k) {
           : [];
   if (VL_LANG !== LANG || !window.__NC?.audio || !ids.length) return '';
   if (ids.every(id => VL_FILES[id])) return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`;
-  // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
+  // Aufnahmen noch nicht auf dem Server: Der Verwaltung sagen, wo man sie lädt. Andere können nichts tun und sehen keinen Knopf.
   const state = s?.pack ? 'none' : window.__NC.stories;
-  return ['missing', 'failed'].includes(state) && window.__NC.settings
-    ? `<a class="btn vlBtn" href="${esc(window.__NC.settings)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`
+  return ['missing', 'failed'].includes(state) && window.__NC.manage
+    ? `<a class="btn vlBtn" href="${esc(window.__NC.manage)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`
     : state === 'loading'
       ? `<p class="hint">${esc(T('voice.wait'))}</p>`
       : '';

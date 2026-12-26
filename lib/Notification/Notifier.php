@@ -7,6 +7,7 @@ namespace OCA\Schachtrainer\Notification;
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Matches;
 use OCA\Schachtrainer\Service\JourneyPlan;
+use OCA\Schachtrainer\Service\Rights;
 use OCA\Schachtrainer\Service\Texts;
 use OCP\IURLGenerator;
 use OCP\Notification\INotification;
@@ -18,6 +19,7 @@ class Notifier implements INotifier {
 		private Matches $matches,
 		private Texts $texts,
 		private IURLGenerator $urls,
+		private Rights $rights,
 	) {
 	}
 
@@ -74,8 +76,8 @@ class Notifier implements INotifier {
 				default => $t('bell.msg.'.$key),
 			};
 			$n->setParsedSubject($text)
-				// Eine Geschichte, die hier noch keiner geladen hat, lädt man in den persönlichen Einstellungen.
-				->setLink($type === 'story' && empty($p['ready']) ? $this->urls->linkToRouteAbsolute('settings.PersonalSettings.index', ['section'=>'schachtrainer']) . '#stp-packs'
+				// Eine Geschichte, die hier noch keiner geladen hat, lädt die Verwaltung.
+				->setLink($type === 'story' && empty($p['ready']) && ($manage = $this->rights->manage($n->getUser())) ? $this->urls->getAbsoluteURL($manage) . '#stp-packs'
 					: $this->urls->linkToRouteAbsolute('schachtrainer.page.index', $query))
 				->setIcon($this->urls->getAbsoluteURL($this->urls->imagePath(Application::APP_ID, 'app-dark.svg')));
 			return $n;
