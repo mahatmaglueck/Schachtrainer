@@ -8,6 +8,7 @@
      modelle           was in der Auswahl darunter steht, falls die Marke nicht genügt
      weg               'ble' (Bluetooth). Kabel ('serial') kommt mit dem ersten Brett, das es braucht.
      namen, dienst     womit der Browser das Brett findet
+     hersteller        Kennung in der Funkmeldung. Manche Bretter senden ihren Namen nicht immer mit.
      passt(name)       ist es dieses Modell? Der erste Treiber, der zustimmt, gewinnt.
      hoert, sendet     Merkmale zum Zuhören und zum Senden
      start             Befehle nach dem Verbinden
@@ -43,7 +44,9 @@ const cnNr = f => (8 - +f[1]) * 8 + 7 - 'abcdefgh'.indexOf(f[0]);
 const CN = {
   marke: 'Chessnut',
   weg: 'ble',
-  namen: ['Chessnut', 'chessnut', 'Smart Chess', 'smart chess'],
+  // Der Browser unterscheidet Groß und klein. Die Kennung 0x4450 „CS“ nutzt auch die App des Herstellers (ChessnutNext).
+  namen: ['Chessnut', 'chessnut', 'CHESSNUT', 'Chess Air', 'chess air', 'CHESS AIR', 'Smart Chess', 'smart chess'],
+  hersteller: { companyIdentifier: 0x4450, dataPrefix: new Uint8Array([0x43, 0x53]) },
   dienst: [cnUuid(8261), cnUuid(8271)],
   hoert: [
     [cnUuid(8261), cnUuid(8262)],
@@ -73,7 +76,7 @@ const BG_TREIBER = [
     ...CN,
     id: 'chessnut',
     modelle: 'Air, Air+, Go, Pro',
-    passt: n => /chessnut|smart chess/i.test(n),
+    passt: n => /chessnut|chess air|smart chess/i.test(n),
     start: [
       [0x21, 1, 0],
       [0x29, 1, 0],
@@ -139,8 +142,23 @@ function bgMeldung(b) {
   } else if (m?.taste != null) bgSagen('taste', m.taste);
 }
 const bgKann = () => !!navigator.bluetooth?.requestDevice;
+// Was der Browser zur Auswahl stellt: Bretter nach Name oder Herstellerkennung, auf Wunsch alles in der Nähe.
+async function bgAuswahl(ble, alle) {
+  const optionalServices = [...new Set(ble.flatMap(t => t.dienst))],
+    namen = [...new Set(ble.flatMap(t => t.namen))].map(namePrefix => ({ namePrefix })),
+    kennung = [...new Set(ble.map(t => t.hersteller).filter(Boolean))].map(h => ({ manufacturerData: [h] }));
+  if (alle) return navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices });
+  try {
+    return await navigator.bluetooth.requestDevice({ filters: [...namen, ...kennung], optionalServices });
+  } catch (e) {
+    // Ein Browser vor 2021 kennt die Herstellerkennung nicht. Dann bleibt der Name.
+    if (e.name !== 'TypeError') throw e;
+    return navigator.bluetooth.requestDevice({ filters: namen, optionalServices });
+  }
+}
 // Muss direkt aus einem Tipp kommen, sonst zeigt der Browser keine Auswahl. Wirft mit e.bg = Textschlüssel.
-async function bgVerbinden() {
+// wahl: angetippte Marke, zählt für ein Brett ohne bekannten Namen. alle: ohne Filter suchen.
+async function bgVerbinden(wahl = 'chessnut', alle = false) {
   if (BG.zustand === 'sucht') return;
   BG.trennen();
   bgZustand('sucht');
@@ -163,20 +181,23 @@ async function bgVerbinden() {
   const fort = () => ende('weg');
   try {
     const ble = BG_TREIBER.filter(t => t.weg === 'ble');
-    d = await navigator.bluetooth.requestDevice({
-      filters: [...new Set(ble.flatMap(t => t.namen))].map(namePrefix => ({ namePrefix })),
-      optionalServices: [...new Set(ble.flatMap(t => t.dienst))],
-    });
+    bgNotiz('·', 'Suche: ' + (alle ? 'alle Geräte' : 'Name oder Kennung'));
+    d = await bgAuswahl(ble, alle);
     BG.name = String(d.name || '').trim();
-    bgNotiz('·', 'Gerät: ' + BG.name);
-    const t = ble.find(x => x.passt(BG.name));
-    if (!t) throw Object.assign(new Error('Unbekanntes Brett: ' + BG.name), { bg: 'bg.foreign' });
+    bgNotiz('·', 'Gerät: ' + (BG.name || 'ohne Namen'));
+    // Ohne bekannten Namen gilt die angetippte Marke. Ob es wirklich so ein Brett ist, zeigen gleich seine Dienste.
+    const t = ble.find(x => x.passt(BG.name)) || ble.find(x => x.id === wahl) || ble[ble.length - 1];
     BG.name ||= t.marke;
     BG.treiber = t;
     BG.ende = ende;
     d.addEventListener('gattserverdisconnected', fort);
     const gatt = await d.gatt.connect(),
       merkmal = async ([dienst, m]) => (await gatt.getPrimaryService(dienst)).getCharacteristic(m);
+    await gatt.getPrimaryService(t.hoert[0][0]).catch(e => {
+      throw e.name === 'NotFoundError'
+        ? Object.assign(new Error('Unbekanntes Brett: ' + BG.name), { bg: 'bg.foreign' })
+        : e;
+    });
     for (const x of t.hoert) {
       const c = await merkmal(x);
       c.addEventListener('characteristicvaluechanged', e => {
@@ -251,7 +272,8 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
   const w = hjPage('bgw', esc(T('bg.t')), '<div id="bgBody"></div>', () => ab()),
     el = w.querySelector('#bgBody');
   let letzte = [],
-    leuchtet = 0;
+    leuchtet = 0,
+    marke = 'chessnut';
   const lage = () => {
     const s = BG.stellung,
       n = s.replace(/\./g, '').length;
@@ -282,12 +304,14 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
                   t =>
                     `<button type="button" class="trow sprow" id="bg-${t.id}" data-bgt${BG.zustand === 'sucht' ? ' disabled' : ''}><span class="tgh"><b>${esc(t.marke)}</b>${t.modelle ? `<small>${esc(t.modelle)}</small>` : ''}</span>${icon('bluetooth')}</button>`,
                 )
-                .join('')}</div><p class="hint">${esc(T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.how'))}</p>`
+                .join(
+                  '',
+                )}</div><p class="hint">${esc(T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.how'))}</p><button type="button" class="btn" id="bgAlle" data-bgt="alle"${BG.zustand === 'sucht' ? ' disabled' : ''}>${esc(T('bg.all'))}</button>`
             : `<p>${esc(T('bg.nobt'))}</p>`
         }`;
     el.insertAdjacentHTML(
       'beforeend',
-      `<p id="bgNote" role="status">${esc(note)}</p>${BG.protokoll.length ? `<button type="button" class="btn" id="bgKopie">${esc(T('bg.copy'))}</button>` : ''}`,
+      `<p id="bgNote" role="status">${esc(note)}</p>${!an && [T('bg.none'), T('bg.foreign'), T('bg.fail')].includes(note) ? `<p class="hint" id="bgLeer">${esc(T('bg.empty'))}</p>` : ''}${BG.protokoll.length ? `<button type="button" class="btn" id="bgKopie">${esc(T('bg.copy'))}</button>` : ''}`,
     );
     if (an) {
       live();
@@ -317,7 +341,9 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
         b =>
           (b.onclick = () => {
             note = '';
-            bgVerbinden()
+            const alle = b.dataset.bgt === 'alle';
+            if (!alle) marke = b.id.slice(3);
+            bgVerbinden(marke, alle)
               .then(() => {
                 if (!w.isConnected || w.classList.contains('hide')) return;
                 w.__close();
