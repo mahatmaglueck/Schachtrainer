@@ -856,6 +856,7 @@ sp.purl,Adresse,Address,Dirección,Adresse,Endereço,网址,Адрес,Adres,Ind
 sp.badurl,Bitte einen Namen und eine Adresse mit https:// eingeben.,Please enter a name and an address starting with https://.,Introduce un nombre y una dirección con https://.,Saisis un nom et une adresse en https://.,Insira um nome e um endereço com https://.,请输入名称和以 https:// 开头的网址。,Введи название и адрес с https://.,Vul een naam en een adres met https:// in.,Inserisci un nome e un indirizzo con https://.,Podaj nazwę i adres zaczynający się od https://.,名前と https:// で始まるアドレスを入力してね。
 sp.p.lichess,Kostenlos und ohne Werbung,Free and without ads,Gratis y sin anuncios,Gratuit et sans publicité,Grátis e sem anúncios,免费且无广告,Бесплатно и без рекламы,Gratis en zonder reclame,Gratis e senza pubblicità,Za darmo i bez reklam,無料で広告なし
 sp.p.chesscom,Größte Schachplattform,Largest chess platform,La mayor plataforma de ajedrez,La plus grande plateforme d’échecs,A maior plataforma de xadrez,最大的国际象棋平台,Крупнейшая шахматная платформа,Grootste schaakplatform,La più grande piattaforma di scacchi,Największa platforma szachowa,最大のチェスプラットフォーム
+sp.p.nc,Spiel gegen Leute in deiner Nextcloud,Play people in your Nextcloud,Juega contra gente de tu Nextcloud,Joue contre des membres de ton Nextcloud,Joga contra pessoas da tua Nextcloud,与你 Nextcloud 中的人对弈,Играй с людьми в твоём Nextcloud,Speel tegen mensen in je Nextcloud,Gioca contro persone del tuo Nextcloud,Graj z ludźmi w swoim Nextcloudzie,自分のNextcloudの仲間と対局
 sp.next,Dein nächster Gegner,Your next opponent,Tu próximo rival,Ton prochain adversaire,Seu próximo adversário,你的下一个对手,Твой следующий соперник,Je volgende tegenstander,Il tuo prossimo avversario,Twój następny przeciwnik,次の対戦相手
 sp.import,Gegner importieren,Import opponent,Importar rival,Importer un adversaire,Importar adversário,导入对手,Импортировать соперника,Tegenstander importeren,Importa avversario,Importuj przeciwnika,対戦相手をインポート
 sp.create,Figur erstellen,Create character,Crear personaje,Créer un personnage,Criar personagem,创建角色,Создать персонажа,Personage maken,Crea personaggio,Stwórz postać,キャラクターを作成
@@ -2106,6 +2107,7 @@ kz.stats,Statistik,Statistics,Estadísticas,Statistiques,Estatísticas,统计,С
 kz.coach,Dein Trainer,Your coach,Tu entrenador,Ton coach,O teu treinador,你的教练,Твой тренер,Jouw trainer,Il tuo coach,Twój trener,あなたのコーチ
 kz.real,Echte Gegner,Real people,Rivales reales,Vrais joueurs,Rivais reais,真人对局,Живые игроки,Echte spelers,Avversari veri,Żywi gracze,実際の相手
 kz.big,Größte Plattform,Largest site,La más grande,La plus grande,A maior,最大平台,Крупнейшая,Grootste site,La più grande,Największa,最大のサイト
+kz.nc,Freunde,Friends,Amigos,Amis,Amigos,朋友,Друзья,Vrienden,Amici,Znajomi,友だち
 kz.rematch,Revanche,Rematch,Revancha,Revanche,Revanche,再战,Реванш,Revanche,Rivincita,Rewanż,再戦
 kz.you,Für dich,For you,Para ti,Pour toi,Para ti,为你挑选,Для тебя,Voor jou,Per te,Dla ciebie,あなた向け
 kz.far,Weit voraus,Far ahead,Muy lejos,Loin devant,Bem à frente,深算,Далеко вперёд,Ver vooruit,Lontano,Daleko naprzód,深く読む

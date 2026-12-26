@@ -940,7 +940,7 @@ function tdListPaint() {
 /* Freundespartien und Rätsel kommen nach. Ohne Server oder bei einem Fehler bleibt die Seite vollständig bedienbar. */
 async function tdLoad() {
   const jobs = [soLoad()];
-  if (mtOK() && stgCur() >= 6)
+  if (mtOK())
     jobs.push(
       api('/api/matches')
         .then(l => {

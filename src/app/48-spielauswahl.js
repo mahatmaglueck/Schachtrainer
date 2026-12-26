@@ -457,6 +457,8 @@ function spReturn() {
   if (!from) return false;
   window.scrollTo(0, from.y);
   card?.focus({ preventScroll: true });
+  // Vom Brett zurück fällt die Brettansicht (brett2) erst im nächsten Bild weg. Darüber wird es kürzer und die Stelle rutscht.
+  requestAnimationFrame(() => view === 'spiel' && SPV.sel && window.scrollTo(0, from.y));
   return !!card;
 }
 
