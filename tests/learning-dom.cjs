@@ -74,7 +74,7 @@ function checkHome(w,lang){
  assert.equal(w.eval('view'),'training')
  // Trainieren: Auswahl in Reihen, ohne zweiten Tagesplan, zweite Begrüßung oder zweite Bildfläche
  assert.ok(q('#sw [data-v="train"].on'))
- assert.equal(q('.tdhero'),null);assert.equal(q('#today .tdNow,#today .tdhi,#tdcount'),null,'Der Tagesplan steht nur auf Heute')
+ assert.equal(q('#today .tdhero .trHead h2')!==null&&w.document.querySelectorAll('.tdhero').length,1,'Ein Kopf wie auf Heute');assert.equal(q('#today .tdNow,#tdStreak,#tdcount'),null,'Der Tagesplan steht nur auf Heute')
  assert.equal(q('#today .trHead h2').textContent,w.eval("T('tab.train')"))
  assert.ok(w.document.querySelectorAll('#today .btn.pri').length<=1);assert.equal(w.document.querySelectorAll('#trPick [data-td]').length,3,'Drei Karten zur Wahl');assert.equal(q('#trainingFree'),null)
  q('#trAll').click();assert.deepEqual([...w.document.querySelectorAll('#trRules [data-td]:not([data-td^=trip-])')].map(b=>b.dataset.td),['lpStart','classRule','free-study',...(q('#trRules [data-td=lpProbe]')?['lpProbe']:[])])
@@ -2594,7 +2594,7 @@ async function checkPlaySelection(w){
  assert.equal(w.document.querySelectorAll('#scur .btn.pri').length,1)
  const id=run('spCand().id')
  // Ein Vorschlag: der nächste Gegner der Geschichte, sonst der Schnellstart
- assert.equal(!!q(`#scur [data-sp=quick][data-spc="${id}"]`),!run('spNext()'));assert.equal(!!q('#scur .spHero'),!!run('spNext()'))
+ assert.equal(!!q(`#scur [data-sp=quick][data-spc="${id}"]`),!run('spNext()'));assert.equal(!!q('#scur .spHero [data-sp=next]'),!!run('spNext()'));assert.equal(w.document.querySelectorAll('#scur .spHero').length,1,'Kopf wie auf Heute')
  // Menüwechsel startet nichts
  run("setView('coach');setView('spiel')")
  assert.ok(sel()&&run("ls.get('ot-spsave','')")==='')

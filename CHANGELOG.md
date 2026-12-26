@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.91.1 – 2026-12-26
+
+- „Trainieren“ und „Spielen“ haben oben jetzt denselben Kopf wie „Heute“: ein Bild, darin die große Überschrift und der Knopf zum Loslegen. So ist alles darunter schneller zu sehen.
+- „Spielen“: Unter dem Bild stehen auch nach dem Ende der Geschichte nur noch deine Partien gegen den Gegner.
+
 ## 1.91.0 – 2026-12-26
 
 - Einstellungen: Was für alle auf der Nextcloud gilt, entscheidet jetzt nur noch die Administration. Aufnahmen zum Vorlesen und neue Geschichten konnte bisher jeder für alle laden. Beides steht jetzt unter „Verwaltung → Schachtrainer“, und der Server lehnt alle anderen ab. In den persönlichen Einstellungen siehst du weiter, was schon da ist. Bereits Geladenes bleibt.

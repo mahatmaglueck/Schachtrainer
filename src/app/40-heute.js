@@ -819,6 +819,11 @@ function tdGoPlan() {
   goTab('heute');
   tdStart()?.focus({ preventScroll: true });
 }
+// Kopf einer Hauptseite nach dem Vorbild von „Heute“ (Wunsch von René, 26.12.2026): Bild, goldene Zeile, große Überschrift, Knopf.
+// klein, text und knopf sind fertiges HTML, titel ist bloßer Text.
+function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', knopf }) {
+  return `<section class="tdhero kopf ${cls}" style="--td-scene:url('${esc(hjPic(szene))}')"><header class="tdhead ${kopf}"><div class="tddate">${klein}</div><h3 class="tdhi">${esc(titel)}</h3></header>${text ? `<p class="tdsub">${text}</p>` : ''}${knopf}</section>`;
+}
 function tdRender() {
   const el = $('today');
   if (!el || !HJ.s || !['heute', 'training'].includes(view)) return;

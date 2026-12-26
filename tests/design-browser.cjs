@@ -390,7 +390,7 @@ async function capture(browser,width,height,theme){
     // Oben auf „Trainieren“ steht nur, was Vorrang hat. Dann vollständig im ersten Bildschirm und mit Trainerbild.
     const start=document.querySelector('.trStart .btn.pri')
     if(start&&visible(start)){
-     const portrait=document.querySelector('.trStart .trPortrait')
+     const portrait=document.querySelector('.trStart .trFace')
      if(!visible(portrait)||getComputedStyle(portrait).backgroundImage==='none')problems.push('Trainerporträt fehlt')
      const nav=document.querySelector('#sw').getBoundingClientRect()
      const r=start.getBoundingClientRect()
@@ -423,7 +423,7 @@ async function capture(browser,width,height,theme){
     for(const action of document.querySelectorAll('.trStart .btn.pri,#scur .btn.pri,#pvacc .btn.pri')){
      if(visible(action)&&(getComputedStyle(action).backgroundColor!==gold||getComputedStyle(action).color!==ink))problems.push('Falsche Aktionsfarbe '+action.outerHTML.slice(0,65))
     }
-    for(const title of document.querySelectorAll('#tvDevTitle,.trHead h2,.sphead h2,#pview h2')){
+    for(const title of document.querySelectorAll('#tvDevTitle,.tdhero .tdhi,.sphead h2,#pview h2')){
      if(visible(title)&&getComputedStyle(title).fontFamily!==probeToken('fontFamily','var(--font-story)'))problems.push('Abweichende Titelschrift')
     }
     const dev=document.querySelector('#tvDevelopment')
@@ -489,7 +489,7 @@ async function capture(browser,width,height,theme){
      return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
     return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||!document.querySelector('.tdsay p').textContent.includes(f.text))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
-   if(tab==='training'&&await page.evaluate(()=>!!document.querySelector('#today :is(.trScene,.tdhi,.tdNow,#tdcount)')))issues.push('Trainieren: zweite Begrüßung oder zweiter Tagesplan')
+   if(tab==='training'&&await page.evaluate(()=>!!document.querySelector('#today :is(.trScene,.tdNow,#tdcount,#tdStreak)')))issues.push('Trainieren: zweite Begrüßung oder zweiter Tagesplan')
    if(['lernprobe','analyseuebung'].includes(tab)){
     const bad=await page.evaluate(()=>{
      const el=document.querySelector(window.__TAB==='lernprobe'?'#board':'#zboard'),b=el.querySelector('cg-board').getBoundingClientRect()
