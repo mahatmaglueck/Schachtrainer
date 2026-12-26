@@ -43,7 +43,7 @@ Stand 24. Dezember 2026, in dieser Reihenfolge (René: „arbeite alles nach und
 | 10 | Rechte an den ElevenLabs-Aufnahmen: Bezahltarife erlauben die kommerzielle Nutzung, Beta-Funktionen nicht. Eleven v4 ist seit 28.09.2026 regulär veröffentlicht. Vorschlag mit 1.89.0: Die Aufnahmen sind in der README von der AGPL ausgenommen | René hat entschieden, der Lizenzhinweis zu den Aufnahmen steht im README |
 
 Nach 2.0, von René am 24.12.2026 so entschieden:
-- Eigenständige, kostenlose App ohne Nextcloud. Reihenfolge: Windows und Android, dann Steam, iOS zuletzt. Grundlage ist eine Version ohne Server (Taktikaufgaben und Spielstand auf dem Gerät).
+- Eigenständige, kostenlose App ohne Nextcloud für Android, iOS, Mac, Windows und Steam (Mac ergänzt am 26.12.2026). Reihenfolge: Windows und Android, dann Mac und Steam, iOS zuletzt. Grundlage ist eine Version ohne Server (Taktikaufgaben und Spielstand auf dem Gerät).
   Größte Hürde: Stockfish und Chessground stehen unter der GPL, das kann Apples Bedingungen widersprechen. Bei Steam geht es nur ohne das Steamworks SDK. Bilder und Stimmen aus KI muss man dort angeben.
 
 Das braucht Menschen und bleibt offen, bis René es anstößt:

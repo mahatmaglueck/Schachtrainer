@@ -1,22 +1,27 @@
 /* ================= Dunkler Bildschirm beim Spielen auf dem Brett (Wunsch von René, 26.12.2026) =================
    Ganz aus darf das Display nicht sein, sonst friert der Browser die Seite ein und das Brett ist weg. Deshalb wird es schwarz:
    Auf OLED-Displays leuchtet dann fast nichts. Zu lesen ist nur, wer am Zug ist, was auf dem Brett zu tun ist und die Uhr.
-   Ein Tipp macht es wieder hell, das Ende der Partie auch. */
+   Ein Tipp macht es wieder hell, das Ende der Partie auch.
+   Der Weg dorthin ist der Knopf oben rechts: erster Klick Zen, zweiter Klick dunkel, dann ein Tipp zurück zur normalen Ansicht. */
 const ED = { takt: 0, seit: 0 };
+// Das Zeichen der App (img/app.svg). Bei einer Fehlstellung wird es rot und trägt ein Ausrufezeichen.
+const ED_LOGO =
+  '<svg class="edLogo" viewBox="-2 0 30 28" aria-hidden="true"><path d="M9 20h10v-2.2c0-1.2-.6-2.3-1.6-3l-1.4-1c-.4-.3-.5-.8-.3-1.2l2.9-5.4c.3-.6.2-1.3-.3-1.7L14.6 2.6c-.4-.4-1-.5-1.5-.3L11 3.4 9.2 2.2c-.4-.3-1-.1-1.1.4L7.6 5 5.3 7.6c-.5.6-.6 1.4-.2 2l.6 1c.4.6 1.2.8 1.8.4L10 9.5l-2.2 4c-.5 1-.6 2.1-.2 3.1L9 20zm-1 1a1 1 0 0 0-1 1v1h14v-1a1 1 0 0 0-1-1H8z"/><g><circle cx="21.5" cy="20.5" r="6"/><path d="M21.5 17.2v3.8M21.5 23.7v.01"/></g></svg>';
 const edAn = () => !!$('ebDunkel');
-// Den Knopf gibt es nur, solange das Brett in einer Partie mitspielt.
-const edKnopf = () => {
-  const t = T('ed.an');
-  return BG.zustand === 'an' && ebSpiel()
-    ? `<button type="button" class="kr" data-kr="dunkel" aria-label="${esc(t)}" title="${esc(t)}">${icon('moon')}</button>`
-    : '';
-};
+// Macht der nächste Klick oben rechts dunkel? Nur, solange das Brett in einer Partie mitspielt. Wer Zen abgeschaltet hat, kommt direkt hin.
+function edBereit() {
+  return (ZEN.on || !zenAllowed()) && BG.zustand === 'an' && !!ebSpiel();
+}
+function edOben() {
+  if (!zenAllowed()) $('zentop').classList.toggle('hide', !edBereit());
+  zenLabel();
+}
 function edAuf() {
   if (edAn() || !ebSpiel()) return;
   const el = document.createElement('button');
   el.type = 'button';
   el.id = 'ebDunkel';
-  el.innerHTML = '<span><b></b><i></i><small></small></span>';
+  el.innerHTML = '<span>' + ED_LOGO + '<b></b><i></i><small></small></span>';
   el.onclick = () => edZu();
   document.body.append(el);
   el.focus({ preventScroll: true });
@@ -32,7 +37,8 @@ function edZu() {
   clearInterval(ED.takt);
   if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {});
   el.remove();
-  $('spKreise').querySelector('[data-kr=dunkel]')?.focus({ preventScroll: true });
+  zenOff();
+  $('zentop').focus({ preventScroll: true });
 }
 function edMalen() {
   const el = $('ebDunkel');
@@ -46,6 +52,8 @@ function edMalen() {
     uhr = mode === 'play' && ckOn() ? ckFmt(ckLeft(side)) + ' · ' + ckFmt(ckLeft(side === 'w' ? 'b' : 'w')) : '';
   sag('b', EB.text || (S.g.turn() === S.ich ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte')));
   sag('i', uhr);
+  // Steht eine Figur falsch, sieht man das rote Logo auch aus dem Augenwinkel. Ein halb gespielter Zug ist kein Fehler.
+  el.classList.toggle('falsch', !!EB.fehl && !EB.fehl.offen);
   sag('small', T('ed.hell'));
   // Jede Minute an eine andere Stelle, damit sich nichts einbrennt
   el.dataset.platz = Math.floor((Date.now() - ED.seit) / 60000) % 4;
@@ -67,5 +75,6 @@ document.addEventListener(
 BG.hoeren(art => {
   if (art !== 'zustand') return;
   krPaint();
+  edOben();
   edMalen();
 });

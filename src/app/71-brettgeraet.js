@@ -9,10 +9,15 @@
      weg               'ble' (Bluetooth). Kabel ('serial') kommt mit dem ersten Brett, das es braucht.
      namen, dienst     womit der Browser das Brett findet
      hersteller        Kennung in der Funkmeldung. Manche Bretter senden ihren Namen nicht immer mit.
+     funkt             Dienste in der Funkmeldung, die nur diese Marke hat
+     geprueft          Es lief schon an einem echten Brett. Fehlt das, nennt die App es ungeprüft.
      passt(name)       ist es dieses Modell? Der erste Treiber, der zustimmt, gewinnt.
      hoert, sendet     Merkmale zum Zuhören und zum Senden
      start             Befehle nach dem Verbinden
-     lesen(bytes)      Meldung des Bretts → { stellung } | { taste } | { akku, laedt } | null
+     wieder            Befehle nach einer Unterbrechung, falls andere als start
+     pause             so viele Millisekunden braucht das Brett nach jedem Befehl
+     lesen(bytes, merk)  Meldung des Bretts → { stellung } | { taste } | { akku, laedt } | null oder eine Liste davon.
+                       merk gehört dem Treiber, solange die Verbindung steht. roh ist die Zeile für das Protokoll.
      licht(felder)     Befehl, der genau diese Felder leuchten lässt, leere Liste schaltet aus */
 const bgFeld = i => 'abcdefgh'[i % 8] + (8 - (i >> 3));
 const bgFen = s =>
@@ -20,7 +25,8 @@ const bgFen = s =>
     .match(/.{8}/g)
     .map(r => r.replace(/\.+/g, x => x.length))
     .join('/');
-const BG_START = 'rnbqkbnrpppppppp' + '.'.repeat(32) + 'PPPPPPPPRNBQKBNR';
+const BG_START = 'rnbqkbnrpppppppp' + '.'.repeat(32) + 'PPPPPPPPRNBQKBNR',
+  BG_VOLL = BG_START.replace(/[^.]/g, '?');
 
 /* Chessnut: github.com/chessnutech/Chessnut_eBoards und chess_move_api. Zwei Felder je Byte, h8 zuerst, unteres Halbbyte zuerst. */
 const cnUuid = n => `1b7e${n}-2877-41c3-b46e-cf057c562023`,
@@ -55,6 +61,18 @@ const CN = {
   sendet: [cnUuid(8271), cnUuid(8272)],
   lesen: cnLesen,
 };
+const CN_KLEIN = {
+  start: [
+    [0x21, 1, 0],
+    [0x29, 1, 0],
+  ],
+  licht: felder => {
+    const b = [0x0a, 8, ...Array(8).fill(0)];
+    for (const f of felder) b[2 + (cnNr(f) >> 3)] |= 1 << (cnNr(f) % 8);
+    return b;
+  },
+};
+// Weitere Marken stehen in 71a-brettmarken.js.
 const BG_TREIBER = [
   {
     ...CN,
@@ -72,20 +90,20 @@ const BG_TREIBER = [
     },
   },
   {
-    // Air, Air+, Go und Pro
+    // Sprechen laut Hersteller wie das Go. Ausprobiert ist nur das Go.
     ...CN,
+    ...CN_KLEIN,
+    id: 'chessnut-air',
+    modelle: 'Air, Air+, Pro',
+    passt: n => /chessnut\s*(air|pro)|chess air|smart chess/i.test(n),
+  },
+  {
+    ...CN,
+    ...CN_KLEIN,
     id: 'chessnut',
-    modelle: 'Air, Air+, Go, Pro',
-    passt: n => /chessnut|chess air|smart chess/i.test(n),
-    start: [
-      [0x21, 1, 0],
-      [0x29, 1, 0],
-    ],
-    licht: felder => {
-      const b = [0x0a, 8, ...Array(8).fill(0)];
-      for (const f of felder) b[2 + (cnNr(f) >> 3)] |= 1 << (cnNr(f) % 8);
-      return b;
-    },
+    marke: 'Chessnut Go',
+    geprueft: true,
+    passt: n => /chessnut/i.test(n),
   },
 ];
 
@@ -131,8 +149,11 @@ function bgZustand(z) {
   bgNotiz('·', z);
   bgSagen('zustand', z);
 }
-function bgMeldung(b) {
-  const m = BG.treiber.lesen(b);
+function bgMeldung(bytes) {
+  const r = BG.treiber.lesen(bytes, BG.merk);
+  for (const m of Array.isArray(r) ? r : [r]) bgSatz(m, m?.roh || bytes);
+}
+function bgSatz(m, b) {
   if (m?.stellung) {
     // Das Brett wiederholt sich zehnmal in der Sekunde. Weiter geht nur, was sich geändert hat.
     if (m.stellung === BG.stellung) return;
@@ -154,14 +175,15 @@ const bgKann = () => !BG.unfaehig && !!navigator.bluetooth?.requestDevice;
 async function bgAuswahl(ble, alle) {
   const optionalServices = [...new Set(ble.flatMap(t => t.dienst))],
     namen = [...new Set(ble.flatMap(t => t.namen))].map(namePrefix => ({ namePrefix })),
+    dienste = ble.flatMap(t => t.funkt || []).map(s => ({ services: [s] })),
     kennung = [...new Set(ble.map(t => t.hersteller).filter(Boolean))].map(h => ({ manufacturerData: [h] }));
   if (alle) return navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices });
   try {
-    return await navigator.bluetooth.requestDevice({ filters: [...namen, ...kennung], optionalServices });
+    return await navigator.bluetooth.requestDevice({ filters: [...namen, ...dienste, ...kennung], optionalServices });
   } catch (e) {
     // Ein Browser vor 2021 kennt die Herstellerkennung nicht. Dann bleibt der Name.
     if (e.name !== 'TypeError') throw e;
-    return navigator.bluetooth.requestDevice({ filters: namen, optionalServices });
+    return navigator.bluetooth.requestDevice({ filters: [...namen, ...dienste], optionalServices });
   }
 }
 const BG_BLITZ = 900;
@@ -228,6 +250,7 @@ async function bgAnschliessen(d, t) {
   bgZustand('sucht');
   try {
     BG.treiber = t;
+    BG.merk = {};
     BG.ende = ende;
     d.addEventListener('gattserverdisconnected', fort);
     const gatt = await d.gatt.connect(),
@@ -255,8 +278,9 @@ async function bgAnschliessen(d, t) {
           if (fertig) return;
           bgNotiz('>', b);
           return aus.writeValueWithResponse(new Uint8Array(b));
-        }));
-    for (const b of t.start) await BG.senden(b);
+        })
+        .then(() => t.pause && new Promise(r => setTimeout(r, t.pause))));
+    for (const b of (BG.laeuft && t.wieder) || t.start) await BG.senden(b);
     // Während des Verbindens kann das Brett schon wieder ausgegangen sein.
     if (fertig) throw new Error('Verbindung verloren');
     bgZustand('an');
@@ -353,11 +377,15 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
   const lage = () => {
     const s = BG.stellung,
       n = s.replace(/\./g, '').length;
-    return s === BG_START ? T('bg.start') : T('bg.count', { n });
+    return s === BG_START || s === BG_VOLL ? T('bg.start') : T('bg.count', { n });
   };
   const live = () => {
     if (!BG.stellung) return;
-    $('bgBrett').innerHTML = miniBoard(bgFen(BG.stellung.replace(/\?/g, 'P')), false, leuchtet ? 'e2e4' : '');
+    $('bgBrett').innerHTML = miniBoard(
+      bgFen(BG.stellung === BG_VOLL ? BG_START : BG.stellung.replace(/\?/g, 'P')),
+      false,
+      leuchtet ? 'e2e4' : '',
+    );
     $('bgLage').textContent = lage();
     $('bgLetzte').textContent = letzte.length ? T('bg.last', { f: letzte.join(', ') }) : '';
   };
@@ -371,7 +399,7 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
       // Ohne laufende Partie zeigt das Brett nur seine Stellung. Das soll hier stehen, sonst wartet man vergeblich.
       los = an && !ebSpiel();
     el.innerHTML = an
-      ? `<p class="bgName"><b>${esc(T('bg.ok', { n: BG.name }))}</b><small id="bgAkku"></small></p><div id="bgBrett" aria-hidden="true"></div><p id="bgLage" role="status"></p><p class="hint" id="bgLetzte"></p>${los ? `<p id="bgLos">${esc(T('bs.los'))}</p>` : ''}<div class="bgBtns">${los ? `<button type="button" class="btn pri" id="bgSpielen">${esc(T('tab.play'))}</button>` : ''}<button type="button" class="btn" id="bgLicht">${esc(T('bg.leds'))}</button><button type="button" class="btn" id="bgAus">${esc(T('bg.off'))}</button></div>`
+      ? `<p class="bgName"><b>${esc(T('bg.ok', { n: BG.name }))}</b><small id="bgAkku"></small></p><div id="bgBrett" aria-hidden="true"></div><p id="bgLage" role="status"></p><p class="hint" id="bgLetzte"></p>${BG.treiber.geprueft ? '' : `<p class="hint" id="bgNeu">${esc(T('bg.newkind'))}</p>`}${los ? `<p id="bgLos">${esc(T('bs.los'))}</p>` : ''}<div class="bgBtns">${los ? `<button type="button" class="btn pri" id="bgSpielen">${esc(T('tab.play'))}</button>` : ''}<button type="button" class="btn" id="bgLicht">${esc(T('bg.leds'))}</button><button type="button" class="btn" id="bgAus">${esc(T('bg.off'))}</button></div>`
       : `<p>${esc(T('bg.intro'))}</p>${
           bgKann()
             ? `<h3 id="bgWahl">${esc(T('bg.pick'))}</h3><div class="tbox" role="group" aria-labelledby="bgWahl">${[
@@ -380,11 +408,11 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
                 .reverse()
                 .map(
                   t =>
-                    `<button type="button" class="trow sprow" id="bg-${t.id}" data-bgt${BG.zustand === 'sucht' ? ' disabled' : ''}><span class="tgh"><b>${esc(t.marke)}</b>${t.modelle ? `<small>${esc(t.modelle)}</small>` : ''}</span>${icon('bluetooth')}</button>`,
+                    `<button type="button" class="trow sprow" id="bg-${t.id}" data-bgt${BG.zustand === 'sucht' ? ' disabled' : ''}><span class="tgh"><b>${esc(t.marke)}</b><small>${esc([t.modelle, T(t.geprueft ? 'bg.tested' : 'bg.untested')].filter(Boolean).join(' · '))}</small></span>${icon('bluetooth')}</button>`,
                 )
                 .join(
                   '',
-                )}</div><p class="hint">${esc(T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.how'))}</p><button type="button" class="btn" id="bgAlle" data-bgt="alle"${BG.zustand === 'sucht' ? ' disabled' : ''}>${esc(T('bg.all'))}</button>`
+                )}</div><p class="hint">${esc(T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.how'))}</p><p class="hint" id="bgHeisst">${esc(T('bg.meaning'))}</p><button type="button" class="btn" id="bgAlle" data-bgt="alle"${BG.zustand === 'sucht' ? ' disabled' : ''}>${esc(T('bg.all'))}</button>`
             : `<p>${esc(T('bg.nobt'))}</p>`
         }`;
     el.insertAdjacentHTML(

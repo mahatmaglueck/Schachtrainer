@@ -48,7 +48,7 @@ function pop() {
     const over = game && (game.game_over() || PG.over),
       myT = game && !over && game.turn() == side && !thinking;
     const stl = over
-      ? `<span class="obst">${esc(PG.over ? (PG.over.why == 'resign' ? 'Partie aufgegeben' : PG.over.why == 'time' ? (PG.over.res == (side == 'w' ? '1-0' : '0-1') ? 'Zeit – gewonnen' : 'Zeit abgelaufen – verloren') : 'Remis vereinbart') : game.in_checkmate() ? (game.turn() == side ? 'Matt – verloren' : 'Matt – gewonnen') : 'Remis')}</span>`
+      ? `<span class="obst">${esc(PG.over ? (PG.over.why == 'resign' ? 'Partie aufgegeben' : PG.over.why == 'time' ? (PG.over.res == '1/2-1/2' ? 'Zeit abgelaufen – remis' : PG.over.res == (side == 'w' ? '1-0' : '0-1') ? 'Zeit – gewonnen' : 'Zeit abgelaufen – verloren') : 'Remis vereinbart') : game.in_checkmate() ? (game.turn() == side ? 'Matt – verloren' : 'Matt – gewonnen') : 'Remis')}</span>`
       : thinking
         ? `<span class="obst">${esc(c.n)} überlegt …</span>`
         : myT

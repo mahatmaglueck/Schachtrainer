@@ -131,7 +131,10 @@ function blLayout() {
   blMeasure(two);
   try {
     const b = $('board');
-    if (b && b.__cg) b.__cg.redrawAll();
+    if (b && b.__cg) {
+      b.__cg.redrawAll();
+      efMalen();
+    }
   } catch (e) {
     stErr(e);
   }
@@ -176,7 +179,10 @@ function bzLayout() {
   document.body.style.setProperty('--zk', k + 'px');
   try {
     const b = $('zboard');
-    if (b && b.__cg) b.__cg.redrawAll();
+    if (b && b.__cg) {
+      b.__cg.redrawAll();
+      efMalen();
+    }
   } catch (e) {
     stErr(e);
   }
