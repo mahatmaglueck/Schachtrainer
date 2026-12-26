@@ -26068,7 +26068,7 @@ function tdRender() {
   el.innerHTML = `
 <section class="tdhero" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
- ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-label="${esc(chip)}" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span class="tdLang">${esc(chip)}</span><span class="tdKurz" aria-hidden="true">${esc(streak ? String(streak) : Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
+ ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
 ${
@@ -26300,11 +26300,7 @@ function tdRowBind(ul) {
   const more = ul.querySelector('.tdMore'),
     card = ul.querySelector('.tdNow'),
     open = () => ul.scrollLeft > 20,
-    sync = () => {
-      more.setAttribute('aria-expanded', String(open()));
-      // Erst beim Öffnen wächst die Zeile auf die Höhe der Kachel (reise.css). So bleibt sie geschlossen schmal.
-      ul.classList.toggle('auf', open());
-    };
+    sync = () => more.setAttribute('aria-expanded', String(open()));
   more.onclick = () => {
     const a = card.getBoundingClientRect(),
       b = ul.children[1].getBoundingClientRect();
@@ -37731,7 +37727,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.89.2', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.89.3', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -37742,7 +37738,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.89.2';
+    const draft = fen + '\n' + move + '\n1.89.3';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

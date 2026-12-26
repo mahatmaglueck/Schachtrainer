@@ -855,7 +855,7 @@ function tdRender() {
   el.innerHTML = `
 <section class="tdhero" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
- ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-label="${esc(chip)}" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span class="tdLang">${esc(chip)}</span><span class="tdKurz" aria-hidden="true">${esc(streak ? String(streak) : Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
+ ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
 ${

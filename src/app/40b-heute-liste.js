@@ -178,11 +178,7 @@ function tdRowBind(ul) {
   const more = ul.querySelector('.tdMore'),
     card = ul.querySelector('.tdNow'),
     open = () => ul.scrollLeft > 20,
-    sync = () => {
-      more.setAttribute('aria-expanded', String(open()));
-      // Erst beim Öffnen wächst die Zeile auf die Höhe der Kachel (reise.css). So bleibt sie geschlossen schmal.
-      ul.classList.toggle('auf', open());
-    };
+    sync = () => more.setAttribute('aria-expanded', String(open()));
   more.onclick = () => {
     const a = card.getBoundingClientRect(),
       b = ul.children[1].getBoundingClientRect();
