@@ -5,11 +5,14 @@
 - Einstellungen: Was für alle auf der Nextcloud gilt, entscheidet jetzt nur noch die Administration. Aufnahmen zum Vorlesen und neue Geschichten konnte bisher jeder für alle laden. Beides steht jetzt unter „Verwaltung → Schachtrainer“, und der Server lehnt alle anderen ab. In den persönlichen Einstellungen siehst du weiter, was schon da ist. Bereits Geladenes bleibt.
 - Neue Geschichten meldet die App allen, sobald man sie spielen kann. Vom Laden erfahren nur Administratoren.
 - Administratoren kommen aus den persönlichen Einstellungen mit einem Tipp zur Verwaltung.
+<<<<<<< HEAD
 - „Spielen“ ist aufgeräumt: Unter dem großen Bild stehen nur noch deine Partien gegen diesen Gegner, als Kreise mit 1, ½ und 0. Ein Tipp öffnet die Partie in der Analyse, die Lupe zeigt alle Partien gegen ihn. „Anderen Gegner wählen“ steht dort nicht mehr, alle Figuren findest du unter „Alle Bots“. Auch der Fair-Play-Hinweis ganz unten ist weg.
 - Die Reihe „Freunde“ heißt jetzt „Gegner“. Bei „Bots“ und „Gegner“ steht rechts ein Stern: Ist er ausgefüllt, siehst du nur deine Favoriten. Auch Gegner von Lichess und Chess.com lassen sich jetzt als Favorit merken.
 - „Alle Übungen“ klappt auf „Trainieren“ direkt auf und zu, ohne neue Seite. Die Lernprobe steht dort bei den Lernkarten.
 - Deine Elo im Profil ist jetzt der Mittelwert aus Lichess, Chess.com und dem Schachtrainer. Darunter steht, woraus sie besteht. Partien gegen Bots ändern nur den Anteil des Schachtrainers.
 - Im Profil eines Gegners siehst du unter „Alle Partien“ wirklich alle, bisher nur die letzten fünf.
+=======
+>>>>>>> origin/main
 
 ## 1.90.1 – 2026-12-26
 
