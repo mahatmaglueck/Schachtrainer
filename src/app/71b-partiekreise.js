@@ -54,6 +54,7 @@ function krPaint() {
   const freund = mode === 'match',
     neu = T('mt.new');
   $('so-friends').classList.toggle('mtZu', freund && !MT.neu);
+  $('krSuche').classList.toggle('hide', !freund || !MT.neu);
   krSetzen(
     $('krSpiele'),
     c
@@ -113,6 +114,7 @@ function krKnopf(id, wort, gold) {
 
 /* ⋯ in der Zugleiste, nur am Handy: Kreise zeigen oder wegschieben. Das Gerät merkt sich die Wahl, jedes Brett folgt ihr. */
 function krAuf(auf, still) {
+  if (!auf && !still && MT.neu) mtNeu(false);
   document.body.classList.toggle('krAuf', auf);
   document.body.classList.toggle('krRaus', auf && !still);
   document.querySelectorAll('.krMehr').forEach(b => {

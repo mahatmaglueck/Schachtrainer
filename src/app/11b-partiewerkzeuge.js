@@ -25,6 +25,7 @@ function mtToolsReset() {
   MTool = { panel: '' };
   MT.neu = false;
   $('so-friends').classList.remove('mtZu');
+  $('krSuche').classList.add('hide');
   $('mtTools').classList.add('hide');
   $('mtTools').replaceChildren();
   clearTacticTools();
@@ -98,11 +99,30 @@ function mtNeu(auf = !MT.neu) {
     tchRender();
   }
   MT.neu = auf;
+  MT.q = '';
+  MT.res = [];
+  const f = $('krSuche'),
+    zu = trRaw('Schließen');
+  f.innerHTML = auf
+    ? mtFeld() +
+      `<button type="button" class="btn krZu" aria-label="${esc(zu)}" title="${esc(zu)}">${icon('x')}</button>`
+    : '';
   mtRender();
   krPaint();
   if (!auf) return;
-  $('so-friends').scrollIntoView?.({ block: 'nearest' });
-  if (!tchSmall()) $('mtq')?.focus({ preventScroll: true });
+  mtSuche(f);
+  const weg = () => {
+    mtNeu(false);
+    document.querySelector('[data-kr=neu]')?.focus({ preventScroll: true });
+  };
+  f.querySelector('.krZu').onclick = weg;
+  f.onkeydown = e => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    weg();
+  };
+  $('mtq').focus({ preventScroll: true });
 }
 function mtPanel(panel) {
   if (MT.neu) mtNeu(false);

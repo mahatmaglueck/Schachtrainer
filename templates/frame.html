@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=0d169f70e9">
+<link rel="stylesheet" href="__STCSS__?v=8c9b06ccbb">
 </head><body><main>
 
 <div class="head" id="head">
@@ -135,7 +135,7 @@
    <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
   </div>
-  <span id="krSpiele"></span></div>
+  <span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="cobub mini" id="ocob"><span class="coav" id="ocoav"></span><div class="cotx"><b id="studyco"></b><div class="ztext" id="otext"></div></div></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div id="bdTool" class="hide"></div>
   <section id="mtTools" class="hide"></section>
@@ -2188,7 +2188,7 @@ var ENG = (function () {
 })();
 </script>
 <!--STLANG:b4b8b7d180-->
-<script nonce="__NONCE__" src="__STJS__?v=96fe507f87"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<script nonce="__NONCE__" src="__STJS__?v=572febd65b"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

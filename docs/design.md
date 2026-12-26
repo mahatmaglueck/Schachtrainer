@@ -485,7 +485,7 @@ Was der Trainer an einem Brett sagt, steht nie als bloßer Text da, sondern in s
 
 ### „Neue Partie“ gegen Freunde
 
-Neben einer Partie gegen Freunde stehen „Neue Partie“ und die anderen Partien nicht unter dem Brett, sondern hinter dem Pluszeichen in der runden Reihe (`mtNeu`, René, 26.12.2026). Offen ist immer nur eins: Chat, Werkzeug oder „Neue Partie“.
+Neben einer Partie gegen Freunde stehen „Neue Partie“ und die anderen Partien nicht unter dem Brett, sondern hinter dem Pluszeichen in der runden Reihe (`mtNeu`, René, 26.12.2026). Ein Tipp öffnet das Suchfeld (`#krSuche`): am Handy über der ganzen Knopfreihe, ab 700 px direkt darunter. Rechts darin schließt ein kleines ✕. Treffer und Partien stehen darunter, ein Tipp auf einen Namen fordert heraus. Offen ist immer nur eins: Chat, Werkzeug oder „Neue Partie“.
 
 ### Höchstens drei Zeilen
 

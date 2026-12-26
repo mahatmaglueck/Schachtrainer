@@ -333,6 +333,9 @@ textarea{width:100%;height:150px;margin-top:var(--sp-2);font:var(--fs-xs)/1.4 ui
 .fairhint{margin-top:var(--sp-3);font-size:var(--fs-xs)}
 body:not(.spsel) #so-friends.mtZu{display:none}.mtAlle{display:block;margin:var(--sp-3) 0 var(--sp-2)}
 .mtnew{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3);margin:0 0 var(--sp-3);background:var(--card)}.mtsuche{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-2)}.mtsuche input{flex:1;min-width:0;box-sizing:border-box;height:var(--tap);margin:0;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg);color:var(--ink);font:var(--fs-m) var(--font-ui)}.mtsuche .btn{flex:0 0 44px;width:44px;height:44px;min-height:var(--tap);padding:0;border-radius:50%;display:grid;place-items:center}.mtsuche .ic{width:20px;height:20px}
+/* Neben einer Partie (Wunsch von René, 26.12.2026): Am Handy legt sich das Suchfeld über die ganze Knopfreihe, ab 700 px öffnet es sich darunter. Links die Lupe, rechts ein kleines ✕. */
+.krSuche.hide{display:none}.krSuche{position:relative;flex:1 1 100%;min-width:0;margin:0;animation:krSuche .2s ease-out}.krSuche input{padding:0 var(--tap)}.krSuche input::-webkit-search-cancel-button{display:none}.krSuche .btn{position:absolute;top:0;left:0;background:none;box-shadow:none;color:var(--mute)}.krSuche .krZu{left:auto;right:0}.krSuche .krZu .ic.ic{width:14px;height:14px}
+@media(max-width:699px){body #spKreise:has(>.krSuche:not(.hide))>:not(.krSuche){display:none}}@media(min-width:700px){#spKreise:has(>.krSuche:not(.hide)){flex-wrap:wrap;overflow:visible}.krSuche{animation-name:krSucheAb}}@keyframes krSucheAb{from{clip-path:inset(0 0 100% 0)}}body:has(#krSuche:not(.hide)) #ocard{display:none}@keyframes krSuche{from{clip-path:inset(0 0 0 100%)}}@media(prefers-reduced-motion:reduce){.krSuche{animation:none}}@media(max-width:780px){body:has(#krSuche:not(.hide)) #so-friends{min-height:70vh}#spKreise{scroll-margin-top:var(--sp-2)}}
 .mtres{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5);margin-top:var(--sp-2)}.mtres:empty{display:none}.mtres .ic{width:16px;height:16px;vertical-align:-3px}.mtnew .seg{margin:calc(var(--sp-1) * 1.5) 0 calc(var(--sp-1) * 2.5)}.chr.turn{border-color:var(--acc)}.chr .mts{display:block;color:var(--mute);font-size:var(--fs-s);margin-top:calc(var(--sp-1) * 0.5)}.chr.turn .mts{color:var(--acc);font-weight:var(--fw-b)}
 .mthint{font-size:var(--fs-xs);color:var(--mute);margin:var(--sp-2) 0 0}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r-m);padding:calc(var(--sp-1) * 1.75) var(--sp-3);cursor:pointer;text-align:left}
@@ -2335,7 +2338,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
    <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
   </div>
-  <span id="krSpiele"></span></div>
+  <span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="cobub mini" id="ocob"><span class="coav" id="ocoav"></span><div class="cotx"><b id="studyco"></b><div class="ztext" id="otext"></div></div></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div id="bdTool" class="hide"></div>
   <section id="mtTools" class="hide"></section>
@@ -11005,13 +11008,16 @@ function mtRender() {
     };
     return;
   }
-  const open = MT.newOpen || !L.length || (mode === 'match' && MT.neu);
-  const suche = T('mt.search').replace(/\s*…$/, '');
-  let h = !open
-    ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
-    : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><form class="mtsuche" id="mtsuche"><input type="search" id="mtq" autocomplete="off" aria-label="${esc(suche)}" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><button type="submit" class="btn" aria-label="${esc(suche)}" title="${esc(suche)}">${icon('search')}</button></form><div class="mtres" id="mtres" aria-live="polite"></div></div>`;
+  // Neben einer Partie liegt das Suchfeld über den runden Knöpfen (mtNeu), hier stehen nur Treffer und Partien.
+  const freund = mode === 'match',
+    open = !freund && (MT.newOpen || !L.length);
+  let h = freund
+    ? '<div class="mtres" id="mtres" aria-live="polite"></div>'
+    : !open
+      ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
+      : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><form class="mtsuche" id="mtsuche">${mtFeld()}</form><div class="mtres" id="mtres" aria-live="polite"></div></div>`;
   h += L.length
-    ? (mode === 'match' ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
+    ? (freund ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
       `<div class="charlist">` +
       L.map(
         d =>
@@ -11034,9 +11040,16 @@ function mtRender() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }),
   );
-  if (!open) return;
-  // Gesucht wird beim Tippen, die Lupe sucht sofort. Ein Tipp auf den Namen fordert heraus.
-  const q = $('mtq');
+  if (open) mtSuche($('mtsuche'));
+  mtRes();
+}
+function mtFeld() {
+  const suche = T('mt.search').replace(/\s*…$/, '');
+  return `<input type="search" id="mtq" autocomplete="off" aria-label="${esc(suche)}" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><button type="submit" class="btn" aria-label="${esc(suche)}" title="${esc(suche)}">${icon('search')}</button>`;
+}
+// Gesucht wird beim Tippen, die Lupe sucht sofort. Ein Tipp auf den Namen fordert heraus.
+function mtSuche(form) {
+  const q = form.querySelector('input');
   let tm = null;
   const los = async () => {
     clearTimeout(tm);
@@ -11050,37 +11063,38 @@ function mtRender() {
     if (v !== MT.q.trim()) return;
     MT.res = res;
     mtRes(v.length >= 2);
+    // Am Handy verdeckt die Tastatur die untere Hälfte: Die Suche rückt nach oben, die Treffer bleiben zu sehen.
+    if (v.length >= 2 && form.id === 'krSuche' && tchSmall()) $('spKreise').scrollIntoView?.({ block: 'start' });
   };
   q.oninput = () => {
     MT.q = q.value;
     clearTimeout(tm);
     tm = setTimeout(los, 300);
   };
-  $('mtsuche').onsubmit = e => {
+  form.onsubmit = e => {
     e.preventDefault();
     MT.q = q.value;
     if (MT.q.trim()) los();
     else q.focus();
   };
-  mtRes();
-  function mtRes(gesucht) {
-    const r = $('mtres');
-    if (!r) return;
-    r.innerHTML =
-      MT.res
-        .map(
-          u =>
-            `<button type="button" class="chip pch" data-u="${esc(u.id)}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}">${icon('swords')} ${esc(u.name)}</button>`,
-        )
-        .join('') || (gesucht ? `<small class="hint">${esc(T('mt.nobody'))}</small>` : '');
-    r.querySelectorAll('[data-u]').forEach(
-      b =>
-        (b.onclick = () => {
-          const u = MT.res.find(x => x.id == b.dataset.u);
-          if (u) mtChallenge(u);
-        }),
-    );
-  }
+}
+function mtRes(gesucht) {
+  const r = $('mtres');
+  if (!r) return;
+  r.innerHTML =
+    MT.res
+      .map(
+        u =>
+          `<button type="button" class="chip pch" data-u="${esc(u.id)}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}">${icon('swords')} ${esc(u.name)}</button>`,
+      )
+      .join('') || (gesucht ? `<small class="hint">${esc(T('mt.nobody'))}</small>` : '');
+  r.querySelectorAll('[data-u]').forEach(
+    b =>
+      (b.onclick = () => {
+        const u = MT.res.find(x => x.id == b.dataset.u);
+        if (u) mtChallenge(u);
+      }),
+  );
 }
 // Auch die Karte einer Person fordert so heraus.
 function mtChallenge(u) {
@@ -11417,6 +11431,7 @@ function mtToolsReset() {
   MTool = { panel: '' };
   MT.neu = false;
   $('so-friends').classList.remove('mtZu');
+  $('krSuche').classList.add('hide');
   $('mtTools').classList.add('hide');
   $('mtTools').replaceChildren();
   clearTacticTools();
@@ -11490,11 +11505,30 @@ function mtNeu(auf = !MT.neu) {
     tchRender();
   }
   MT.neu = auf;
+  MT.q = '';
+  MT.res = [];
+  const f = $('krSuche'),
+    zu = trRaw('Schließen');
+  f.innerHTML = auf
+    ? mtFeld() +
+      `<button type="button" class="btn krZu" aria-label="${esc(zu)}" title="${esc(zu)}">${icon('x')}</button>`
+    : '';
   mtRender();
   krPaint();
   if (!auf) return;
-  $('so-friends').scrollIntoView?.({ block: 'nearest' });
-  if (!tchSmall()) $('mtq')?.focus({ preventScroll: true });
+  mtSuche(f);
+  const weg = () => {
+    mtNeu(false);
+    document.querySelector('[data-kr=neu]')?.focus({ preventScroll: true });
+  };
+  f.querySelector('.krZu').onclick = weg;
+  f.onkeydown = e => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    weg();
+  };
+  $('mtq').focus({ preventScroll: true });
 }
 function mtPanel(panel) {
   if (MT.neu) mtNeu(false);
@@ -50429,6 +50463,7 @@ function krPaint() {
   const freund = mode === 'match',
     neu = T('mt.new');
   $('so-friends').classList.toggle('mtZu', freund && !MT.neu);
+  $('krSuche').classList.toggle('hide', !freund || !MT.neu);
   krSetzen(
     $('krSpiele'),
     c
@@ -50488,6 +50523,7 @@ function krKnopf(id, wort, gold) {
 
 /* ⋯ in der Zugleiste, nur am Handy: Kreise zeigen oder wegschieben. Das Gerät merkt sich die Wahl, jedes Brett folgt ihr. */
 function krAuf(auf, still) {
+  if (!auf && !still && MT.neu) mtNeu(false);
   document.body.classList.toggle('krAuf', auf);
   document.body.classList.toggle('krRaus', auf && !still);
   document.querySelectorAll('.krMehr').forEach(b => {

@@ -6617,13 +6617,16 @@ function mtRender() {
     };
     return;
   }
-  const open = MT.newOpen || !L.length || (mode === 'match' && MT.neu);
-  const suche = T('mt.search').replace(/\s*…$/, '');
-  let h = !open
-    ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
-    : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><form class="mtsuche" id="mtsuche"><input type="search" id="mtq" autocomplete="off" aria-label="${esc(suche)}" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><button type="submit" class="btn" aria-label="${esc(suche)}" title="${esc(suche)}">${icon('search')}</button></form><div class="mtres" id="mtres" aria-live="polite"></div></div>`;
+  // Neben einer Partie liegt das Suchfeld über den runden Knöpfen (mtNeu), hier stehen nur Treffer und Partien.
+  const freund = mode === 'match',
+    open = !freund && (MT.newOpen || !L.length);
+  let h = freund
+    ? '<div class="mtres" id="mtres" aria-live="polite"></div>'
+    : !open
+      ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
+      : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><form class="mtsuche" id="mtsuche">${mtFeld()}</form><div class="mtres" id="mtres" aria-live="polite"></div></div>`;
   h += L.length
-    ? (mode === 'match' ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
+    ? (freund ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
       `<div class="charlist">` +
       L.map(
         d =>
@@ -6646,9 +6649,16 @@ function mtRender() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }),
   );
-  if (!open) return;
-  // Gesucht wird beim Tippen, die Lupe sucht sofort. Ein Tipp auf den Namen fordert heraus.
-  const q = $('mtq');
+  if (open) mtSuche($('mtsuche'));
+  mtRes();
+}
+function mtFeld() {
+  const suche = T('mt.search').replace(/\s*…$/, '');
+  return `<input type="search" id="mtq" autocomplete="off" aria-label="${esc(suche)}" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><button type="submit" class="btn" aria-label="${esc(suche)}" title="${esc(suche)}">${icon('search')}</button>`;
+}
+// Gesucht wird beim Tippen, die Lupe sucht sofort. Ein Tipp auf den Namen fordert heraus.
+function mtSuche(form) {
+  const q = form.querySelector('input');
   let tm = null;
   const los = async () => {
     clearTimeout(tm);
@@ -6662,37 +6672,38 @@ function mtRender() {
     if (v !== MT.q.trim()) return;
     MT.res = res;
     mtRes(v.length >= 2);
+    // Am Handy verdeckt die Tastatur die untere Hälfte: Die Suche rückt nach oben, die Treffer bleiben zu sehen.
+    if (v.length >= 2 && form.id === 'krSuche' && tchSmall()) $('spKreise').scrollIntoView?.({ block: 'start' });
   };
   q.oninput = () => {
     MT.q = q.value;
     clearTimeout(tm);
     tm = setTimeout(los, 300);
   };
-  $('mtsuche').onsubmit = e => {
+  form.onsubmit = e => {
     e.preventDefault();
     MT.q = q.value;
     if (MT.q.trim()) los();
     else q.focus();
   };
-  mtRes();
-  function mtRes(gesucht) {
-    const r = $('mtres');
-    if (!r) return;
-    r.innerHTML =
-      MT.res
-        .map(
-          u =>
-            `<button type="button" class="chip pch" data-u="${esc(u.id)}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}">${icon('swords')} ${esc(u.name)}</button>`,
-        )
-        .join('') || (gesucht ? `<small class="hint">${esc(T('mt.nobody'))}</small>` : '');
-    r.querySelectorAll('[data-u]').forEach(
-      b =>
-        (b.onclick = () => {
-          const u = MT.res.find(x => x.id == b.dataset.u);
-          if (u) mtChallenge(u);
-        }),
-    );
-  }
+}
+function mtRes(gesucht) {
+  const r = $('mtres');
+  if (!r) return;
+  r.innerHTML =
+    MT.res
+      .map(
+        u =>
+          `<button type="button" class="chip pch" data-u="${esc(u.id)}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}">${icon('swords')} ${esc(u.name)}</button>`,
+      )
+      .join('') || (gesucht ? `<small class="hint">${esc(T('mt.nobody'))}</small>` : '');
+  r.querySelectorAll('[data-u]').forEach(
+    b =>
+      (b.onclick = () => {
+        const u = MT.res.find(x => x.id == b.dataset.u);
+        if (u) mtChallenge(u);
+      }),
+  );
 }
 // Auch die Karte einer Person fordert so heraus.
 function mtChallenge(u) {
@@ -7029,6 +7040,7 @@ function mtToolsReset() {
   MTool = { panel: '' };
   MT.neu = false;
   $('so-friends').classList.remove('mtZu');
+  $('krSuche').classList.add('hide');
   $('mtTools').classList.add('hide');
   $('mtTools').replaceChildren();
   clearTacticTools();
@@ -7102,11 +7114,30 @@ function mtNeu(auf = !MT.neu) {
     tchRender();
   }
   MT.neu = auf;
+  MT.q = '';
+  MT.res = [];
+  const f = $('krSuche'),
+    zu = trRaw('Schließen');
+  f.innerHTML = auf
+    ? mtFeld() +
+      `<button type="button" class="btn krZu" aria-label="${esc(zu)}" title="${esc(zu)}">${icon('x')}</button>`
+    : '';
   mtRender();
   krPaint();
   if (!auf) return;
-  $('so-friends').scrollIntoView?.({ block: 'nearest' });
-  if (!tchSmall()) $('mtq')?.focus({ preventScroll: true });
+  mtSuche(f);
+  const weg = () => {
+    mtNeu(false);
+    document.querySelector('[data-kr=neu]')?.focus({ preventScroll: true });
+  };
+  f.querySelector('.krZu').onclick = weg;
+  f.onkeydown = e => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    weg();
+  };
+  $('mtq').focus({ preventScroll: true });
 }
 function mtPanel(panel) {
   if (MT.neu) mtNeu(false);
@@ -46041,6 +46072,7 @@ function krPaint() {
   const freund = mode === 'match',
     neu = T('mt.new');
   $('so-friends').classList.toggle('mtZu', freund && !MT.neu);
+  $('krSuche').classList.toggle('hide', !freund || !MT.neu);
   krSetzen(
     $('krSpiele'),
     c
@@ -46100,6 +46132,7 @@ function krKnopf(id, wort, gold) {
 
 /* ⋯ in der Zugleiste, nur am Handy: Kreise zeigen oder wegschieben. Das Gerät merkt sich die Wahl, jedes Brett folgt ihr. */
 function krAuf(auf, still) {
+  if (!auf && !still && MT.neu) mtNeu(false);
   document.body.classList.toggle('krAuf', auf);
   document.body.classList.toggle('krRaus', auf && !still);
   document.querySelectorAll('.krMehr').forEach(b => {
