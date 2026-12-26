@@ -115,6 +115,10 @@ class DesignTest(unittest.TestCase):
         self.assertFalse(self.rules('.btn{color:var(--ink);min-height:var(--tap)}','src/trainer.html'))
         self.assertIn('Brett',self.rules("cgRender($('zweites'),pos)"))
 
+    def test_ui_font(self):
+        # Safari kennt nur -apple-system, Chrome am Mac nur BlinkMacSystemFont. Fehlt einer, erscheint dort eine fremde Schrift.
+        self.assertRegex(dict(sources())['src/trainer.html'],r'--font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,system-ui,sans-serif;')
+
     def test_talk_picker(self):
         # 1.77.0: Der Picker läuft in Talk. Abstände nur über eigene Variablen, Nextcloud-Variablen nicht in der App selbst.
         self.assertIn('css/st-reference.css',dict(sources()))
