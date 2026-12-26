@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.89.2 – 2026-12-26
+
+- In den persönlichen Einstellungen gibt es „Hilfe und Fragen“: zuerst die häufigen Fragen im neuen [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki), und wenn das nicht reicht, stellst du deine eigene Frage.
+
 ## 1.89.1 – 2026-12-25
 
 - Trainer und Gegner sprechen jetzt in allen elf Sprachen der App: am Brett, beim Lernen, in den Minispielen und in der Partieanalyse. Züge sagen sie in deiner Sprache an.

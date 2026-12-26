@@ -51,6 +51,10 @@ async function page(browser,out,width,theme,lang){
   assert.equal(look.length,3);assert.ok(look.every(x=>x[0]&&x[1]===12&&x[2]>200),at+JSON.stringify(look));assert.equal(new Set(look.map(x=>x[2])).size,3,'Drei verschiedene Figurensätze');assert.equal(new Set(look.map(x=>x[3])).size,3,'Drei verschiedene Bretter')
   assert.equal((await p.locator('.stp-name').nth(1).innerText()).replace(/\s+/g,' '),(await T('look.klar'))+' '+(await T('look.klar.about')));assert.equal(await p.locator('label[for=stp-voices]').innerText(),await T('voice.coach'))
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,at);if(out)await p.screenshot({path:path.join(out,`persoenlich-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
+  // Hilfe in zwei Stufen: erst nachlesen, dann fragen, in der Sprache des Nutzers und in einem neuen Tab
+  const hilfe=await p.locator('#stp-help a').evaluateAll(L=>L.map(a=>[a.textContent,decodeURI(a.href).split('/Schachtrainer/')[1],a.target,a.rel,a.getBoundingClientRect().right<=innerWidth]))
+  assert.deepEqual(hilfe,[[await T('help.faq'),'wiki/'+(lang==='de'?'Häufige-Fragen':'Frequently-asked-questions'),'_blank','noopener',true],[await T('help.ask'),'discussions/categories/q-a','_blank','noopener',true]],at)
+  assert.deepEqual(await p.locator('#stp-help h3,#stp-help .settings-hint').allInnerTexts(),[await T('help.title'),await T('help.faq.about'),await T('help.ask.about')],at)
   // Antippen des Bilds speichert sofort. Ohne eigene Wahl folgen die Stimmen den Tönen, danach nicht mehr.
   await p.locator('.stp-look').nth(2).locator('.mb').click();assert.deepEqual(await puts(),[{pieces:'bauernhain'}]);assert.equal(await p.locator('[name=stp-look]:checked').inputValue(),'bauernhain')
   const sound=p.locator('#stp-sound'),voices=p.locator('#stp-voices');assert.deepEqual([await sound.isChecked(),await voices.isChecked()],[true,true])

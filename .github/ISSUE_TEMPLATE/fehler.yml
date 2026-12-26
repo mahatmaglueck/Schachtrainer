@@ -1,0 +1,30 @@
+name: Fehler melden · Report a bug
+description: Etwas ist kaputt oder verhält sich falsch. · Something is broken.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke fürs Melden! Diese Seite ist öffentlich. Bitte keine Passwörter, Schlüssel oder deine echte Serveradresse.
+        *Thanks for reporting! This page is public. Please do not post passwords, keys or your real server address.*
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert? · What happened?
+      description: Und was hättest du erwartet? Ein Bild hilft oft. · And what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Wie kommt man dorthin? · Steps
+      placeholder: "1. Spielen öffnen\n2. Gegen Lotte starten\n3. …"
+  - type: input
+    id: version
+    attributes:
+      label: Versionen · Versions
+      placeholder: Schachtrainer 1.89.1, Nextcloud 34
+  - type: input
+    id: geraet
+    attributes:
+      label: Gerät und Browser · Device and browser
+      placeholder: iPhone, Safari

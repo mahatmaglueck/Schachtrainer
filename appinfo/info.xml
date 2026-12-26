@@ -50,12 +50,17 @@
 Runs without Docker. Optionally connect a **Schachtrainer Engine** (Docker/AppAPI, on this or another server) for human-like opponents (Maia) and opponents built from real players.
 
 **Why it exists:** Schachtrainer is my thank-you to Nextcloud and to everyone who makes open source possible. It is meant to belong to everyone: copy it, use it, improve it – and please give your improvements back to the community, just as the AGPL intends. – Rene Wolff, developed with the help of Claude (Anthropic)]]></description>
-	<version>1.89.1</version>
+	<version>1.89.2</version>
 	<licence>agpl</licence>
 	<author homepage="https://github.com/mahatmaglueck/Schachtrainer">Rene Wolff</author>
 	<namespace>Schachtrainer</namespace>
+	<documentation>
+		<user>https://github.com/mahatmaglueck/Schachtrainer/wiki/Bedienung</user>
+		<admin>https://github.com/mahatmaglueck/Schachtrainer/wiki/Installieren-und-aktualisieren</admin>
+	</documentation>
 	<category>games</category>
 	<website>https://github.com/mahatmaglueck/Schachtrainer</website>
+	<discussion>https://github.com/mahatmaglueck/Schachtrainer/discussions/categories/q-a</discussion>
 	<bugs>https://github.com/mahatmaglueck/Schachtrainer/issues</bugs>
 	<repository>https://github.com/mahatmaglueck/Schachtrainer</repository>
 	<screenshot>https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/screenshots/store-1-today.jpg</screenshot>

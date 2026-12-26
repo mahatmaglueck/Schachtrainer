@@ -305,7 +305,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Einstellungsseiten der Nextcloud
 
-- Persönlich, in dieser Reihenfolge: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Protokoll und Zurücksetzen. Nichts steht ohne Überschrift, Unwiderrufliches ganz unten.
+- Persönlich, in dieser Reihenfolge: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Hilfe und Fragen (erst häufige Fragen, dann eigene Frage), Protokoll und Zurücksetzen. Nichts steht ohne Überschrift, Unwiderrufliches ganz unten.
 - Verwaltung: erst alles, was „Speichern und prüfen“ speichert (Engine mit Großmeisterpartien, Partien auswerten, KI-Trainer), dann der Knopf, darunter Stimmen, Rätsel und Geschichten und Übersetzungen. Technisches steht zugeklappt unter „Feineinstellungen“.
 - `tests/gliederung.test.cjs` legt fest, welches Feld in welche Gruppe gehört. Ein neues Feld dort eintragen.
 
