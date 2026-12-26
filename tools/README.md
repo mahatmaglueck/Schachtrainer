@@ -5,6 +5,7 @@
 
 | Ordner | Was |
 |---|---|
+| [baukasten/](baukasten/README.md) | Design-Vorlagen mit Bild und Code |
 | [geschichten/](geschichten/README.md) | Geschichten ohne App-Update packen |
 | [i18n/](i18n/README.md) | Hilfen für Übersetzungen |
 | [raetsel/](raetsel/README.md) | frische Rätsel aus der Lichess-Sammlung |
@@ -15,6 +16,7 @@
 - **Sinn:** Skripte, die man von Hand startet. Kein Code, den die App zur Laufzeit braucht.
 - **Inhalte:** [make_puzzles.py](make_puzzles.py), [learning_deck.cjs](learning_deck.cjs), [lernkarten.cjs](lernkarten.cjs), [stellungskatalog.cjs](stellungskatalog.cjs), [verify_content.cjs](verify_content.cjs) u. a.
 - **Geschichten:** [inhalte.py](inhalte.py) liest und prüft sie, [storymaker.html](storymaker.html) führt durch eine neue.
+- **Design:** [baukasten.html](baukasten.html) zeigt alle Bausteine der App mit Bild und Code.
 - **Übersichten:** [netz.py](netz.py) verknüpft alle Ordner miteinander.
 - **Figuren:** [figuren.py](figuren.py) zeichnet die drei Figurensätze und schreibt [src/figuren.css](../src/figuren.css).
 - **Betrieb:** [update.sh](update.sh) (Installation und Update auf Proxmox). Übersetzung: [i18n/](i18n/README.md). Vorlesen: [stimmen/](stimmen/README.md).

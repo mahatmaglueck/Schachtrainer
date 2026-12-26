@@ -564,6 +564,8 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 
 ## 2. Bausteinkatalog
 
+Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html), allgemein und je Seite. Nach Änderungen am Aussehen `node tests/baukasten.cjs --schreiben` ausführen.
+
 | Zweck | Baustein und Einsatz |
 |---|---|
 | Hauptaktion | `.btn.pri` für den nächsten Schritt. Für weitere Aktionen `.btn`, für kurze Beschriftungen `.btn.sm` mit unveränderter Tippfläche. |

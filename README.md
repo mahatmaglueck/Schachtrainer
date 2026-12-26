@@ -182,6 +182,7 @@ Jeder Ordner hat eine Übersicht mit Links nach oben, zu den Nachbarn und zu all
 
 - **Ich möchte eine Geschichte schreiben:** [Storymaker](tools/storymaker.html) · [Anleitung](inhalte/ANLEITUNG.txt) · [Geschichten](inhalte/geschichten/README.md)
 - **Ich suche eine Figur oder ihre Stimme:** [Figuren](inhalte/figuren/README.md) · [Stimmen](stimmen/README.md)
+- **Ich möchte mitgestalten:** [Design-Baukasten](tools/baukasten.html) mit Bild, Code und fertigem Auftrag für die KI
 - **Ich möchte übersetzen:** [l10n](l10n/README.md)
 - **Ich möchte am Programm mitarbeiten:** [Hinweise](AGENTS.md) · [Designhandbuch](docs/design.md) · [Veröffentlichung](docs/veroeffentlichung.md)
 

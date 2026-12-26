@@ -1,0 +1,37 @@
+{
+ "farben": [["--bg", "Hintergrund"], ["--card", "Karte"], ["--surf", "Fläche"], ["--ink", "Text"], ["--mute", "Nebentext"], ["--line", "Linie"], ["--acc", "Akzent"], ["--action", "Hauptknopf"], ["--action-ink", "Schrift auf dem Hauptknopf"], ["--ok", "Gelungen"], ["--warn", "Achtung"], ["--bad", "Fehler"]],
+ "schriften": [["--fs-2xl", "Seitentitel"], ["--fs-xl", "Überschrift"], ["--fs-l", "Kleine Überschrift"], ["--fs-m", "Text"], ["--fs-s", "Nebentext"], ["--fs-xs", "Winzig, sparsam"]],
+ "bereiche": [
+  {"id": "allgemein", "name": "Allgemein", "was": "Diese Bausteine gelten auf jeder Seite. Fang immer hier an.", "teile": [
+   {"id": "knopf", "name": "Knopf", "wofuer": "Etwas auslösen. Gold ist die eine wichtigste Aktion auf der Seite.", "regeln": ["Höchstens ein goldener Knopf je Ansicht", "Die Aufschrift sagt, was passiert: „Löschen“ statt „OK“", "Rot gibt es nur im Fenster „Bestätigen“, wenn es kein Zurück gibt"]},
+   {"id": "karte", "name": "Karte", "wofuer": "Eine Übung, ein Gegner oder eine Szene zum Antippen. Das Bild sagt, was dahinter steckt.", "regeln": ["Ausschnitt eines Bretts für eine Stellung, Gesicht für einen Gegner, Szene für eine Geschichte", "Titel höchstens zwei Zeilen", "Darunter eine kurze Angabe, zum Beispiel Dauer oder Stand"]},
+   {"id": "reihe", "name": "Kartenreihe", "wofuer": "Mehrere Karten zu einem Thema, zum Wischen. So sind alle fünf Hauptseiten aufgebaut.", "regeln": ["Eine Überschrift je Reihe", "Bis zu drei Karten stehen nebeneinander, mehr werden gewischt", "Keine leere Reihe zeigen"]},
+   {"id": "blase", "name": "Sprechblase", "wofuer": "Ein Trainer oder Gegner sagt etwas. Das macht aus einem Hinweis eine Begegnung.", "regeln": ["Höchstens zwei kurze Sätze", "In der Sprache der Figur, Fridolin siezt", "Immer mit Gesicht und Namen"]},
+   {"id": "fenster", "name": "Fenster", "wofuer": "Nur zum Auswählen, Bestätigen und Verschicken. Alles andere ist eine Seite.", "regeln": ["Der Titel ist eine Frage oder sagt, worum es geht", "Schließen ändert nie etwas", "Der Knopf nennt die Folge"]}
+  ]},
+  {"id": "heute", "name": "Heute", "was": "Zeigt alles, was heute möglich ist. Wer hier landet, soll in einer Sekunde wissen, womit es weitergeht.", "teile": [
+   {"id": "gruss", "name": "Begrüßung mit Tagesziel", "wo": "#today .tdhero", "wofuer": "Empfängt den Spieler mit Namen und zeigt seine Serie.", "regeln": ["Nur auf „Heute“", "Der Name steht in der Schrift der Geschichte", "Das Tagesziel ist ein Knopf und führt zum Kalender"]},
+   {"id": "training", "name": "Dein Training", "wo": "#tdTrain", "wofuer": "Der Tagesplan. Die nächste Aufgabe ist groß, die übrigen folgen als Karten.", "regeln": ["Genau eine Hauptaktion", "Dauer und Stand immer nennen", "Steht nur auf „Heute“, nirgends sonst"]},
+   {"id": "etappe", "name": "Deine Reise", "wo": "#tdTrip", "wofuer": "Führt ins aktuelle Kapitel.", "regeln": ["Ein Bild über die ganze Breite, wenig Text", "Führt direkt zur Karte der Reise"]}
+  ]},
+  {"id": "trainieren", "name": "Trainieren", "was": "Beginnt mit einer Empfehlung und lässt danach frei wählen.", "teile": [
+   {"id": "kopf", "name": "Seitenkopf", "wo": "#today .trHead", "wofuer": "Titel und ein Satz, worum es auf der Seite geht.", "regeln": ["Ein Satz, keine Erklärung der Bedienung", "Gleich auf „Trainieren“ und „Reise“"]},
+   {"id": "empfehlung", "name": "Empfehlung", "wo": "#today .trStart", "wofuer": "Der Trainer schlägt genau eine Sache vor.", "regeln": ["Nennt den Grund", "Ein goldener Knopf", "Steht vor der freien Auswahl"]},
+   {"id": "auswahl", "name": "Freie Auswahl", "wo": "#trPick", "wofuer": "Themen zum Selbstaussuchen.", "regeln": ["Jedes Thema hat sein eigenes Zeichen", "Höchstens zwei Zeilen Text je Karte"]}
+  ]},
+  {"id": "spielen", "name": "Spielen", "was": "Zuerst wählt man den Gegner, dann erst kommt das Brett.", "teile": [
+   {"id": "naechster", "name": "Nächster Gegner", "wo": "#scur .spHero", "wofuer": "Der Gegner, der gerade am besten passt, groß mit Szene.", "regeln": ["Bild füllt die Karte, Text liegt unten auf dunklem Verlauf", "Name groß, darunter Kapitel"]},
+   {"id": "bots", "name": "Reihe mit Gegnern", "wo": "#spBots", "wofuer": "Alle Figuren mit Gesicht und Stärke.", "regeln": ["Porträt statt Zeichen", "Die Stärke steht immer dabei"]},
+   {"id": "plattformen", "name": "Plattformen", "wo": "#spPlat", "wofuer": "Wege nach draußen: Lichess, Chess.com, Turnier.", "regeln": ["Sagt, ob man hier spielt oder die App verlässt"]}
+  ]},
+  {"id": "reise", "name": "Reise", "was": "Hier wird erzählt. Bilder und Schrift der Geschichte stehen im Vordergrund.", "teile": [
+   {"id": "kapitel", "name": "Kapitelreihe", "wo": "#jrChapters", "wofuer": "Die acht Kapitel mit ihrem Stand.", "regeln": ["Verschlossenes ist im Dunkeln schon zu erkennen", "Der Stand steht als „1 von 4“ da"]},
+   {"id": "szene", "name": "Szene", "wofuer": "Ein Stück Geschichte mit Bild, Text und Auftrag.", "regeln": ["Absätze kurz halten", "Text in der Schrift der Geschichte, Bedienung in der normalen", "Am Ende spricht der Lehrer den Auftrag"]}
+  ]},
+  {"id": "profil", "name": "Profil", "was": "Für dich und für alle anderen gleich aufgebaut.", "teile": [
+   {"id": "person", "name": "Kopf mit Person", "wo": "#tvgrid .prHead", "wofuer": "Bild, Name, Stärke und woher sie stammt.", "regeln": ["Gleich für dich, Gegner, Freunde und Großmeister"]},
+   {"id": "geschafft", "name": "Das hast du geschafft", "wo": "#prMine .prGrow", "wofuer": "Zeigt ab dem ersten Tag einen Fortschritt.", "regeln": ["Nur Belegtes, keine leeren Kästen", "Höchstens drei Zahlen"]},
+   {"id": "ueberblick", "name": "Überblick", "wo": "#meOver", "wofuer": "Zahlen als Karten, Antippen zeigt die Einzelheiten.", "regeln": ["Eine Zahl je Karte, groß", "Darunter, was sie bedeutet"]}
+  ]}
+ ]
+}
