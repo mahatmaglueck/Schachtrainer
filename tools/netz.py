@@ -32,8 +32,9 @@ NAMEN = {"": "Schachtrainer", "inhalte": "Inhalte", "inhalte/geschichten": "Gesc
 
 
 KURZ = {"inhalte": "Geschichten, Figuren und Lernkarten zum Selbstpflegen", "stimmen": "alles Gesprochene, je Sprache"}
-# GitHub zeigt eine README in .github statt der richtigen. Vorlagen für Fragen und Fehler liest GitHub selbst.
-OHNE = re.compile(r"\.github(/(?!workflows).*)?$")
+# GitHub zeigt eine README in .github statt der richtigen. Vorlagen für Fragen und Fehler liest GitHub selbst. Ordner, die ein Test gerade
+# anlegt, beginnen mit _ und zählen nicht.
+OHNE = re.compile(r"\.github(/(?!workflows).*)?$|.*/_(?!vorlage)[^/]*$")
 
 
 def ordner():
