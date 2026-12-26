@@ -37061,14 +37061,8 @@ function spPaint() {
     if (key && !st.contains(document.activeElement)) st.querySelector(key)?.focus({ preventScroll: true });
   } else {
     st.innerHTML = '';
-    // Kommen die Ergebnisse nach, bleiben Fokus und Wischstand der Kreise stehen.
-    const an = el.contains(document.activeElement) ? document.activeElement.dataset : {},
-      links = el.querySelector('.spKr')?.scrollLeft || 0;
     el.innerHTML = spCard();
     spBindCard(el);
-    if (links && el.querySelector('.spKr')) el.querySelector('.spKr').scrollLeft = links;
-    if (an.kr || an.spkr)
-      el.querySelector(an.kr ? `[data-kr="${an.kr}"]` : '[data-spkr]')?.focus({ preventScroll: true });
   }
 }
 function spBindCard(el) {
@@ -37506,10 +37500,18 @@ $('spsetx').onclick = spSetupClose;
 {
   const r0 = renderChars;
   renderChars = function () {
+    // Kommen Ergebnisse nach, bleiben Fokus und Wischstand der Kreise stehen.
+    const el = $('scur'),
+      an = el?.contains(document.activeElement) ? document.activeElement.dataset : {},
+      links = el?.querySelector('.spKr')?.scrollLeft || 0;
     const r = r0.apply(this, arguments);
     try {
       if (view == 'spiel') {
         spPaint();
+        const kr = el.querySelector('.spKr');
+        if (kr && links) kr.scrollLeft = links;
+        if (kr && (an.kr || an.spkr))
+          kr.querySelector(an.kr ? `[data-kr="${an.kr}"]` : '[data-spkr]')?.focus({ preventScroll: true });
         coPlace();
       }
     } catch (e) {
