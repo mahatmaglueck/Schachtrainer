@@ -33106,7 +33106,14 @@ function spFixed() {
     try {
       const u = new URL(window.__NC.tournament, location.origin);
       u.searchParams.set('lang', LANG);
-      out.push({ id: 'tournament', t: T('tour.title'), u: u.href, ic: 'trophy', r: T('tour.subtitle'), k: T('kz.local') });
+      out.push({
+        id: 'tournament',
+        t: T('tour.title'),
+        u: u.href,
+        ic: 'trophy',
+        r: T('tour.subtitle'),
+        k: T('kz.local'),
+      });
     } catch (e) {
       stErr(e);
     }
