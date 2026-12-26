@@ -4,6 +4,9 @@
    Ein Tipp macht es wieder hell, das Ende der Partie auch.
    Der Weg dorthin ist der Knopf oben rechts: erster Klick Zen, zweiter Klick dunkel, dann ein Tipp zurück zur normalen Ansicht. */
 const ED = { takt: 0, seit: 0 };
+// Das Zeichen der App (img/app.svg). Bei einer Fehlstellung wird es rot und trägt ein Ausrufezeichen.
+const ED_LOGO =
+  '<svg class="edLogo" viewBox="-2 0 30 28" aria-hidden="true"><path d="M9 20h10v-2.2c0-1.2-.6-2.3-1.6-3l-1.4-1c-.4-.3-.5-.8-.3-1.2l2.9-5.4c.3-.6.2-1.3-.3-1.7L14.6 2.6c-.4-.4-1-.5-1.5-.3L11 3.4 9.2 2.2c-.4-.3-1-.1-1.1.4L7.6 5 5.3 7.6c-.5.6-.6 1.4-.2 2l.6 1c.4.6 1.2.8 1.8.4L10 9.5l-2.2 4c-.5 1-.6 2.1-.2 3.1L9 20zm-1 1a1 1 0 0 0-1 1v1h14v-1a1 1 0 0 0-1-1H8z"/><g><circle cx="21.5" cy="20.5" r="6"/><path d="M21.5 17.2v3.8M21.5 23.7v.01"/></g></svg>';
 const edAn = () => !!$('ebDunkel');
 // Macht der nächste Klick oben rechts dunkel? Nur, solange das Brett in einer Partie mitspielt. Wer Zen abgeschaltet hat, kommt direkt hin.
 function edBereit() {
@@ -18,7 +21,7 @@ function edAuf() {
   const el = document.createElement('button');
   el.type = 'button';
   el.id = 'ebDunkel';
-  el.innerHTML = icon('achtung') + '<span><b></b><i></i><small></small></span>';
+  el.innerHTML = '<span>' + ED_LOGO + '<b></b><i></i><small></small></span>';
   el.onclick = () => edZu();
   document.body.append(el);
   el.focus({ preventScroll: true });
@@ -49,7 +52,7 @@ function edMalen() {
     uhr = mode === 'play' && ckOn() ? ckFmt(ckLeft(side)) + ' · ' + ckFmt(ckLeft(side === 'w' ? 'b' : 'w')) : '';
   sag('b', EB.text || (S.g.turn() === S.ich ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte')));
   sag('i', uhr);
-  // Steht eine Figur falsch, sieht man das rote Zeichen auch aus dem Augenwinkel. Ein halb gespielter Zug ist kein Fehler.
+  // Steht eine Figur falsch, sieht man das rote Logo auch aus dem Augenwinkel. Ein halb gespielter Zug ist kein Fehler.
   el.classList.toggle('falsch', !!EB.fehl && !EB.fehl.offen);
   sag('small', T('ed.hell'));
   // Jede Minute an eine andere Stelle, damit sich nichts einbrennt

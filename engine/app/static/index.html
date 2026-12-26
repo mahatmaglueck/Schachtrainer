@@ -336,7 +336,7 @@ body:not(.spsel) #so-friends.mtZu{display:none}.mtAlle{display:block;margin:var(
 /* Solange das Programm lädt: ein ruhiges Bild statt der halbfertigen Seite. 91-brettlayout.js nimmt es weg. */
 body.laedt{overflow:hidden}body.laedt>main{visibility:hidden}#ladeBild{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:var(--sp-3);background:var(--bg);color:var(--ink)}#ladeBild svg{width:64px;height:64px;fill:none;stroke:var(--acc);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}#ladeBild b{font:var(--fw-r) var(--fs-2xl)/1.2 var(--font-story)}#ladeBild i{position:relative;overflow:hidden;width:160px;height:4px;border-radius:var(--r-pill);background:var(--surf2)}#ladeBild i::after{content:'';position:absolute;inset:0;width:40%;border-radius:inherit;background:var(--acc);animation:ladeBild 1.2s ease-in-out infinite alternate}@keyframes ladeBild{to{transform:translateX(150%)}}@media(prefers-reduced-motion:reduce){#ladeBild i::after{animation:none;width:100%;opacity:.5}}
 /* Dunkler Bildschirm beim Spielen auf dem Brett (71d-brettdunkel.js) */
-#ebDunkel{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;width:100%;height:100%;padding:var(--sp-6);border:0;border-radius:0;background:var(--art-black);color:var(--art-amber92);cursor:pointer;-webkit-tap-highlight-color:transparent}#ebDunkel:focus-visible{outline:0}#ebDunkel>.ic{display:none;width:72px;height:72px;stroke-width:2.4}#ebDunkel>.ic circle{fill:var(--bad);stroke:none}#ebDunkel>.ic path{stroke:var(--art-white)}#ebDunkel.falsch{align-content:center;gap:var(--sp-5)}#ebDunkel.falsch>.ic{display:block}#ebDunkel.falsch>span{opacity:.8}#ebDunkel>span{display:grid;gap:var(--sp-3);max-width:420px;text-align:center;opacity:.38}#ebDunkel b{text-wrap:balance;font:var(--fw-r) var(--fs-xl)/1.35 var(--font-story);overflow-wrap:anywhere}#ebDunkel i{font-style:normal;font-variant-numeric:tabular-nums;font-size:var(--fs-l)}#ebDunkel i:empty{display:none}#ebDunkel small{font-size:var(--fs-s)}#ebDunkel[data-platz="1"]{place-items:start center}#ebDunkel[data-platz="2"]{place-items:end center}#ebDunkel[data-platz="3"]{place-items:center end}
+#ebDunkel{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;width:100%;height:100%;padding:var(--sp-6);border:0;border-radius:0;background:var(--art-black);color:var(--art-amber92);cursor:pointer;-webkit-tap-highlight-color:transparent}#ebDunkel:focus-visible{outline:0}#ebDunkel>span>*{opacity:.38}#ebDunkel.falsch>span>*{opacity:.8}#ebDunkel .edLogo{width:96px;height:90px;margin:0 auto var(--sp-2);fill:currentColor}#ebDunkel .edLogo g{display:none;stroke:var(--art-black);stroke-width:1.2}#ebDunkel .edLogo g path{fill:none;stroke:var(--art-white);stroke-width:1.8;stroke-linecap:round}#ebDunkel.falsch .edLogo{opacity:1;fill:var(--bad)}#ebDunkel.falsch .edLogo g{display:block}#ebDunkel>span{display:grid;gap:var(--sp-3);max-width:420px;text-align:center}#ebDunkel b{text-wrap:balance;font:var(--fw-r) var(--fs-xl)/1.35 var(--font-story);overflow-wrap:anywhere}#ebDunkel i{font-style:normal;font-variant-numeric:tabular-nums;font-size:var(--fs-l)}#ebDunkel i:empty{display:none}#ebDunkel small{font-size:var(--fs-s)}#ebDunkel[data-platz="1"]{place-items:start center}#ebDunkel[data-platz="2"]{place-items:end center}#ebDunkel[data-platz="3"]{place-items:center end}
 /* Was auf dem elektronischen Brett zu tun ist (71c-brettspiel.js) */
 .ebFehl{position:absolute;inset:0;z-index:3;pointer-events:none}.ebFehl span{position:absolute;left:var(--ui-left);top:var(--ui-top);width:12.5%;height:12.5%;border-radius:var(--r-s)}.ebFehl .efHin{box-shadow:inset 0 0 0 3px var(--gold)}.ebFehl .efHin .pc{opacity:.55}.ebFehl .efWeg{box-shadow:inset 0 0 0 3px var(--bad);background:var(--b-err)}.ebFehl .efKlein{box-shadow:none;background:none}.ebFehl .efKlein .pc{inset:0 0 50% 50%;border-radius:var(--r-s);background-color:var(--bad)}.ebFehl svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--bad);stroke-width:.12;stroke-linecap:round}.ebFehl marker{fill:var(--bad);stroke:none}
 .bsSagt{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0 0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-l);background:var(--acc-soft);font-weight:var(--fw-b);overflow-wrap:anywhere}.bsSagt.hide{display:none}.bsSagt .ic{flex:none;width:18px;height:18px;color:var(--acc)}
@@ -5282,7 +5282,6 @@ const ICN = {
   edit: '<path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   check: '<path d="m5 12 5 5 9-10"/>',
-  achtung: '<circle cx="12" cy="12" r="10"/><path d="M12 6.8v6.4M12 17v.01"/>',
   moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -51391,6 +51390,9 @@ BG.hoeren((art, x) => {
    Ein Tipp macht es wieder hell, das Ende der Partie auch.
    Der Weg dorthin ist der Knopf oben rechts: erster Klick Zen, zweiter Klick dunkel, dann ein Tipp zurück zur normalen Ansicht. */
 const ED = { takt: 0, seit: 0 };
+// Das Zeichen der App (img/app.svg). Bei einer Fehlstellung wird es rot und trägt ein Ausrufezeichen.
+const ED_LOGO =
+  '<svg class="edLogo" viewBox="-2 0 30 28" aria-hidden="true"><path d="M9 20h10v-2.2c0-1.2-.6-2.3-1.6-3l-1.4-1c-.4-.3-.5-.8-.3-1.2l2.9-5.4c.3-.6.2-1.3-.3-1.7L14.6 2.6c-.4-.4-1-.5-1.5-.3L11 3.4 9.2 2.2c-.4-.3-1-.1-1.1.4L7.6 5 5.3 7.6c-.5.6-.6 1.4-.2 2l.6 1c.4.6 1.2.8 1.8.4L10 9.5l-2.2 4c-.5 1-.6 2.1-.2 3.1L9 20zm-1 1a1 1 0 0 0-1 1v1h14v-1a1 1 0 0 0-1-1H8z"/><g><circle cx="21.5" cy="20.5" r="6"/><path d="M21.5 17.2v3.8M21.5 23.7v.01"/></g></svg>';
 const edAn = () => !!$('ebDunkel');
 // Macht der nächste Klick oben rechts dunkel? Nur, solange das Brett in einer Partie mitspielt. Wer Zen abgeschaltet hat, kommt direkt hin.
 function edBereit() {
@@ -51405,7 +51407,7 @@ function edAuf() {
   const el = document.createElement('button');
   el.type = 'button';
   el.id = 'ebDunkel';
-  el.innerHTML = icon('achtung') + '<span><b></b><i></i><small></small></span>';
+  el.innerHTML = '<span>' + ED_LOGO + '<b></b><i></i><small></small></span>';
   el.onclick = () => edZu();
   document.body.append(el);
   el.focus({ preventScroll: true });
@@ -51436,7 +51438,7 @@ function edMalen() {
     uhr = mode === 'play' && ckOn() ? ckFmt(ckLeft(side)) + ' · ' + ckFmt(ckLeft(side === 'w' ? 'b' : 'w')) : '';
   sag('b', EB.text || (S.g.turn() === S.ich ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte')));
   sag('i', uhr);
-  // Steht eine Figur falsch, sieht man das rote Zeichen auch aus dem Augenwinkel. Ein halb gespielter Zug ist kein Fehler.
+  // Steht eine Figur falsch, sieht man das rote Logo auch aus dem Augenwinkel. Ein halb gespielter Zug ist kein Fehler.
   el.classList.toggle('falsch', !!EB.fehl && !EB.fehl.offen);
   sag('small', T('ed.hell'));
   // Jede Minute an eine andere Stelle, damit sich nichts einbrennt

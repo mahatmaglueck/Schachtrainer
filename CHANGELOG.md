@@ -3,7 +3,7 @@
 ## 1.93.0 – 2026-12-26
 
 - Echtes Brett: Steht eine Figur falsch, siehst du das jetzt auf dem Bildschirm. Rot ist sie dort, wo sie gerade steht, golden das Feld, auf das sie gehört, und ein Pfeil verbindet beide. Darunter steht der Weg in Worten.
-- Echtes Brett: Der dunkle Bildschirm liegt jetzt auf dem Knopf oben rechts. Ein Klick zeigt nur das Brett, der zweite macht dunkel, ein Tipp führt zurück. Der Mond in den runden Knöpfen entfällt. Steht im Dunkeln eine Figur falsch, erscheint ein rotes Ausrufezeichen.
+- Echtes Brett: Der dunkle Bildschirm liegt jetzt auf dem Knopf oben rechts. Ein Klick zeigt nur das Brett, der zweite macht dunkel, ein Tipp führt zurück. Der Mond in den runden Knöpfen entfällt. Steht im Dunkeln eine Figur falsch, wird das Logo dort rot und bekommt ein Ausrufezeichen.
 - Echtes Brett: Neben Chessnut stehen jetzt Millennium (ChessLink, eONE) und Square Off (Pro, Kingdom Set) zur Wahl. Sie sind nach öffentlichen Beschreibungen gebaut und noch an keinem echten Brett ausprobiert. Deshalb steht „ungeprüft“ dabei. Geprüft ist bisher das Chessnut Go.
 - Square Off meldet nur, welche Felder besetzt sind. Beim Schlagen nimmst du deshalb die fremde Figur vom Feld, bevor deine dort steht. Eine Umwandlung wird auf diesem Brett immer eine Dame.
 - Echtes Brett: Endet die Partie mit dem Zug des Gegners, etwa durch Matt, leuchtet auch dieser letzte Zug.

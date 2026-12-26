@@ -830,7 +830,6 @@ globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M
 edit: '<path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z"/>',
 trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
 check: '<path d="m5 12 5 5 9-10"/>',
-achtung: '<circle cx="12" cy="12" r="10"/><path d="M12 6.8v6.4M12 17v.01"/>',
 moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/>',
 chevron: '<path d="m6 9 6 6 6-6"/>',
 x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -45174,6 +45173,8 @@ return r;
 };
 }
 const ED = { takt: 0, seit: 0 };
+const ED_LOGO =
+'<svg class="edLogo" viewBox="-2 0 30 28" aria-hidden="true"><path d="M9 20h10v-2.2c0-1.2-.6-2.3-1.6-3l-1.4-1c-.4-.3-.5-.8-.3-1.2l2.9-5.4c.3-.6.2-1.3-.3-1.7L14.6 2.6c-.4-.4-1-.5-1.5-.3L11 3.4 9.2 2.2c-.4-.3-1-.1-1.1.4L7.6 5 5.3 7.6c-.5.6-.6 1.4-.2 2l.6 1c.4.6 1.2.8 1.8.4L10 9.5l-2.2 4c-.5 1-.6 2.1-.2 3.1L9 20zm-1 1a1 1 0 0 0-1 1v1h14v-1a1 1 0 0 0-1-1H8z"/><g><circle cx="21.5" cy="20.5" r="6"/><path d="M21.5 17.2v3.8M21.5 23.7v.01"/></g></svg>';
 const edAn = () => !!$('ebDunkel');
 function edBereit() {
 return (ZEN.on || !zenAllowed()) && BG.zustand === 'an' && !!ebSpiel();
@@ -45187,7 +45188,7 @@ if (edAn() || !ebSpiel()) return;
 const el = document.createElement('button');
 el.type = 'button';
 el.id = 'ebDunkel';
-el.innerHTML = icon('achtung') + '<span><b></b><i></i><small></small></span>';
+el.innerHTML = '<span>' + ED_LOGO + '<b></b><i></i><small></small></span>';
 el.onclick = () => edZu();
 document.body.append(el);
 el.focus({ preventScroll: true });
