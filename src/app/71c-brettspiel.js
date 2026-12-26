@@ -55,10 +55,11 @@ function ebSpiel() {
     };
   return null;
 }
-// Wer keine zweite Dame hat, lässt den Bauern stehen. EB.bauer merkt sich, bei welchem Halbzug das war.
+/* Was auf jedem Feld stehen darf. Wer keine zweite Dame hat, lässt bei der Umwandlung den Bauern stehen, EB.bauer merkt sich den Halbzug.
+   Dort gilt dann beides: der Bauer und die echte Figur, denn oft kommt die Dame erst ein paar Sekunden später (Partie von René, 26.12.2026). */
 function ebSoll(g, zusatz) {
   const s = [...ebStellung(zusatz ? zusatz.fen : g.fen())];
-  if (!EB.bauer.size) return s.join('');
+  if (!EB.bauer.size) return s;
   const wo = new Map();
   [...g.history({ verbose: true }), ...(zusatz ? [zusatz.m] : [])].forEach((m, i) => {
     const war = wo.get(m.from);
@@ -66,12 +67,12 @@ function ebSoll(g, zusatz) {
     wo.delete(m.to);
     if (war || EB.bauer.has(i)) wo.set(m.to, m.color === 'w' ? 'P' : 'p');
   });
-  for (const [f, p] of wo) s[ebFeldNr(f)] = p;
-  return s.join('');
+  for (const [f, p] of wo) s[ebFeldNr(f)] += p;
+  return s;
 }
 // Felder, auf denen Brett und Partie sich unterscheiden. „?“ heißt besetzt, ohne zu wissen, womit.
 const ebAnders = (ist, soll) =>
-  [...ist].flatMap((p, i) => (p === soll[i] || (p === '?' && soll[i] !== '.') ? [] : [i]));
+  [...ist].flatMap((p, i) => (soll[i].includes(p) || (p === '?' && soll[i] !== '.') ? [] : [i]));
 function ebZuege(S) {
   return S.g.moves({ verbose: true }).map(m => {
     const t = new Chess(S.g.fen());
@@ -112,6 +113,7 @@ function ebSagen(text) {
   EB.text = text;
   $('bsSagt').querySelector('span').textContent = text;
   $('bsSagt').classList.toggle('hide', !text);
+  edMalen();
 }
 // Lichter in der Sicht des Bretts. Die Testseite hat Vorrang, danach kommt der Stand der Partie wieder.
 function ebLicht(felder) {
@@ -253,11 +255,37 @@ EB.nachstellen = (S, m, falsch) => {
   const N = L.map(ebFeldNr);
   return falsch.every(i => N.includes(i)) ? falsch.concat(N.slice(0, 2)).filter((x, i, a) => a.indexOf(x) === i) : null;
 };
+/* Geht das Display aus, friert der Browser die Seite ein und das Brett ist weg. In einer Partie auf dem Brett bleibt es deshalb an.
+   Der Browser gibt die Sperre zurück, wenn man die Seite verlässt. Ist sie wieder zu sehen, holen wir sie neu. */
+async function ebWach() {
+  const soll = !!ebSpiel() && (BG.zustand === 'an' || BG.versucht()) && !document.hidden;
+  if (!navigator.wakeLock || EB.wacht || !!EB.wach === soll) return;
+  EB.wacht = true;
+  try {
+    if (soll) {
+      EB.wach = await navigator.wakeLock.request('screen');
+      EB.wach.addEventListener('release', () => (EB.wach = null));
+      bgNotiz('·', 'Display bleibt an');
+    } else {
+      const w = EB.wach;
+      EB.wach = null;
+      await w.release();
+    }
+  } catch (e) {
+    // Etwa im Energiesparmodus. Gespielt wird trotzdem.
+    bgNotiz('!', 'Display: ' + e.message);
+    EB.wach = null;
+  } finally {
+    EB.wacht = false;
+  }
+}
+document.addEventListener('visibilitychange', ebWach);
 BG.hoeren((art, x) => {
-  if (art === 'zustand' && x === 'weg' && ebSpiel()) {
+  if (art === 'zustand') ebWach();
+  if (art === 'zustand' && x !== 'an' && x !== 'aus' && ebSpiel()) {
     ebRuhe();
     EB.licht = '';
-    return ebSagen(T('bg.gone'));
+    return ebSagen(T(BG.versucht() ? 'bg.again' : x === 'weg' ? 'bg.gone' : 'bg.wait'));
   }
   if (art === 'zustand') EB.licht = '';
   if (art === 'zustand' || art === 'stellung') ebPruefen();
@@ -268,12 +296,15 @@ BG.hoeren((art, x) => {
   draw = function () {
     const r = d0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
+    ebWach();
+    edMalen();
     return r;
   };
   // Wer die Partie verlässt, lässt kein Licht brennen.
   setView = function () {
     const r = v0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
+    ebWach();
     return r;
   };
 }

@@ -104,7 +104,14 @@ const BG = {
     return () => BG.hoerer.delete(fn);
   },
   licht: (...felder) => (BG.treiber && BG.senden ? BG.senden(BG.treiber.licht(felder)) : Promise.resolve()),
-  trennen: () => BG.ende?.('aus'),
+  trennen() {
+    BG.zuletzt = null;
+    BG.wecken?.();
+    if (BG.ende) BG.ende('aus');
+    else if (BG.zustand === 'weg') bgZustand('aus');
+  },
+  // Nach einer Unterbrechung läuft noch ein Versuch, das Brett wieder zu erreichen.
+  versucht: () => BG.zustand !== 'an' && !!BG.zuletzt,
 };
 function bgSagen(art, wert) {
   for (const fn of [...BG.hoerer])
@@ -141,7 +148,8 @@ function bgMeldung(b) {
     bgSagen('akku', m.akku);
   } else if (m?.taste != null) bgSagen('taste', m.taste);
 }
-const bgKann = () => !!navigator.bluetooth?.requestDevice;
+// Opera am Android bietet die Funktion an, lehnt sie aber erst beim Tippen ab (Protokoll von René, 26.12.2026). BG.unfaehig merkt sich das.
+const bgKann = () => !BG.unfaehig && !!navigator.bluetooth?.requestDevice;
 // Was der Browser zur Auswahl stellt: Bretter nach Name oder Herstellerkennung, auf Wunsch alles in der Nähe.
 async function bgAuswahl(ble, alle) {
   const optionalServices = [...new Set(ble.flatMap(t => t.dienst))],
@@ -162,45 +170,63 @@ const BG_BLITZ = 900;
 async function bgVerbinden(wahl = 'chessnut', alle = false) {
   if (BG.zustand === 'sucht' || BG.wahl) return;
   BG.trennen();
-  let d = null,
-    fertig = false;
+  let d;
+  const ble = BG_TREIBER.filter(t => t.weg === 'ble');
+  bgNotiz('·', 'Suche: ' + (alle ? 'alle Geräte' : 'Name oder Kennung') + ' · ' + navigator.userAgent);
+  // Solange das Fenster des Browsers offen ist, bleibt die Seite unberührt. Neuzeichnen oder ein neuer Fokus schließt es in manchen Browsern.
+  const auf = performance.now();
+  BG.wahl = true;
+  try {
+    d = await bgAuswahl(ble, alle);
+  } catch (e) {
+    const ms = Math.round(performance.now() - auf);
+    bgNotiz('·', 'Auswahl zu nach ' + ms + ' ms');
+    bgNotiz('!', e.name + ': ' + e.message);
+    if (/not supported/i.test(e.message)) BG.unfaehig = true;
+    // So schnell bricht niemand ab: Der Browser hat das Fenster selbst geschlossen, meist fehlt ihm eine Berechtigung.
+    const bg = BG.unfaehig
+      ? 'bg.nobt'
+      : e.name !== 'NotFoundError'
+        ? 'bg.fail'
+        : ms < BG_BLITZ
+          ? 'bg.flash'
+          : 'bg.none';
+    bgZustand('aus');
+    throw Object.assign(e, { bg });
+  } finally {
+    BG.wahl = false;
+  }
+  const name = String(d.name || '').trim();
+  bgNotiz('·', 'Gerät: ' + (name || 'ohne Namen'));
+  // Ohne bekannten Namen gilt die angetippte Marke. Ob es wirklich so ein Brett ist, zeigen gleich seine Dienste.
+  const t = ble.find(x => x.passt(name)) || ble.find(x => x.id === wahl) || ble[ble.length - 1];
+  BG.name = name || t.marke;
+  await bgAnschliessen(d, t);
+  BG.zuletzt = { d, t };
+}
+// Verbindet ein schon ausgesuchtes Brett. Das geht auch ohne Tipp, also nach einer Unterbrechung von selbst (bgWieder).
+async function bgAnschliessen(d, t) {
+  let fertig = false;
   const ende = z => {
     if (fertig) return;
     fertig = true;
-    d?.removeEventListener('gattserverdisconnected', fort);
+    d.removeEventListener('gattserverdisconnected', fort);
     BG.senden = BG.ende = BG.treiber = null;
     BG.stellung = '';
     BG.akku = null;
     try {
-      d?.gatt.disconnect();
+      d.gatt.disconnect();
     } catch (e) {
       stErr(e);
     }
+    // Von Hand getrennt bleibt getrennt.
+    if (z === 'aus') BG.zuletzt = null;
     bgZustand(z);
+    if (z === 'weg') bgWieder();
   };
   const fort = () => ende('weg');
+  bgZustand('sucht');
   try {
-    const ble = BG_TREIBER.filter(t => t.weg === 'ble');
-    bgNotiz('·', 'Suche: ' + (alle ? 'alle Geräte' : 'Name oder Kennung') + ' · ' + navigator.userAgent);
-    // Solange das Fenster des Browsers offen ist, bleibt die Seite unberührt. Neuzeichnen oder ein neuer Fokus schließt es in manchen Browsern.
-    const auf = performance.now();
-    BG.wahl = true;
-    try {
-      d = await bgAuswahl(ble, alle);
-    } catch (e) {
-      const ms = Math.round(performance.now() - auf);
-      bgNotiz('·', 'Auswahl zu nach ' + ms + ' ms');
-      // So schnell bricht niemand ab: Der Browser hat das Fenster selbst geschlossen, meist fehlt ihm eine Berechtigung.
-      throw e.name === 'NotFoundError' && ms < BG_BLITZ ? Object.assign(e, { bg: 'bg.flash' }) : e;
-    } finally {
-      BG.wahl = false;
-    }
-    bgZustand('sucht');
-    BG.name = String(d.name || '').trim();
-    bgNotiz('·', 'Gerät: ' + (BG.name || 'ohne Namen'));
-    // Ohne bekannten Namen gilt die angetippte Marke. Ob es wirklich so ein Brett ist, zeigen gleich seine Dienste.
-    const t = ble.find(x => x.passt(BG.name)) || ble.find(x => x.id === wahl) || ble[ble.length - 1];
-    BG.name ||= t.marke;
     BG.treiber = t;
     BG.ende = ende;
     d.addEventListener('gattserverdisconnected', fort);
@@ -236,11 +262,47 @@ async function bgVerbinden(wahl = 'chessnut', alle = false) {
     bgZustand('an');
   } catch (e) {
     bgNotiz('!', e.name + ': ' + e.message);
-    ende('aus');
-    throw e.bg ? e : Object.assign(e, { bg: e.name === 'NotFoundError' ? 'bg.none' : 'bg.fail' });
+    // Beim neuen Versuch nach einer Unterbrechung bleibt das Brett gemerkt.
+    ende(BG.laeuft ? 'weg' : 'aus');
+    throw e.bg ? e : Object.assign(e, { bg: 'bg.fail' });
   }
 }
-
+/* Nach einer Unterbrechung verbindet sich das Brett von selbst neu: gleich, dann in wachsenden Abständen. Ist das Display aus, schläft
+   die Seite. Sobald sie wieder zu sehen ist, geht es sofort weiter (Fehlermeldung von René, 26.12.2026). */
+BG.pausen = [400, 1500, 4000, 8000, 15000, 30000];
+async function bgWieder() {
+  const wen = BG.zuletzt;
+  if (!wen || BG.laeuft) return;
+  BG.laeuft = true;
+  try {
+    for (const ms of BG.pausen) {
+      await new Promise(r => {
+        BG.wecken = r;
+        setTimeout(r, ms);
+      });
+      if (BG.zuletzt !== wen) return;
+      if (document.hidden) {
+        await new Promise(r => (BG.wecken = r));
+        if (BG.zuletzt !== wen) return;
+      }
+      bgNotiz('·', 'neuer Versuch');
+      try {
+        return await bgAnschliessen(wen.d, wen.t);
+      } catch (e) {
+        if (BG.zuletzt !== wen) return;
+      }
+    }
+    BG.zuletzt = null;
+    bgZustand('weg');
+  } finally {
+    BG.laeuft = false;
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  BG.wecken?.();
+  if (BG.zustand === 'weg') bgWieder();
+});
 /* ---------- Bluetooth-Knopf rechts neben „Spielen“ (Wunsch von René, 26.12.2026) ----------
    Ohne Brett verbindet er sofort, mit Brett zeigt er dessen Seite. Kann der Browser kein Bluetooth, fehlt er. */
 const bgWort = () =>
@@ -269,7 +331,8 @@ document.addEventListener('click', e => {
     .catch(x => {
       if (x.bg === 'bg.fail') stErr(x);
       // Wer die Auswahl selbst schließt, braucht keine Erklärung. Sonst hilft die Seite weiter.
-      if (x.bg !== 'bg.none') bgPage(T(x.bg));
+      if (x.bg !== 'bg.none') bgPage(x.bg === 'bg.nobt' ? '' : T(x.bg));
+      if (BG.unfaehig) krPaint();
     });
 });
 
@@ -371,7 +434,8 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
               })
               .catch(e => {
                 if (e.bg === 'bg.fail') stErr(e);
-                note = T(e.bg);
+                // Kann der Browser es gar nicht, sagt das schon die Seite selbst.
+                note = e.bg === 'bg.nobt' ? '' : T(e.bg);
                 if (el.isConnected) paint();
                 $(b.id)?.focus({ preventScroll: true });
               });
@@ -400,7 +464,7 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
         leuchtet = 0;
         letzte = [];
       }
-      if (x === 'weg') note = T('bg.gone');
+      if (x === 'weg') note = T(BG.versucht() ? 'bg.again' : 'bg.gone');
       paint();
     } else if (BG.zustand !== 'an') return;
     else if (art === 'stellung') {

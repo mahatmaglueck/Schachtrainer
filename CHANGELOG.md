@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.92.2 – 2026-12-26
+
+- Echtes Brett: Stellst du bei der Umwandlung erst den Bauern hin und die Dame etwas später, erkennt die App die Dame jetzt. Bisher galt sie als falsche Figur, und ihre Züge zählten nicht.
+- Echtes Brett: Der Mond in den runden Knöpfen macht den Bildschirm schwarz. Zu sehen ist nur, wer am Zug ist und was auf dem Brett zu tun ist. Ein Tipp macht es wieder hell.
+- Echtes Brett: In einer Partie bleibt das Display an. Reißt die Verbindung doch ab, verbindet sich das Brett von selbst neu, ohne dass du es noch einmal aussuchen musst.
+- Beim Laden siehst du ein ruhiges Startbild statt einer halbfertigen Seite. Das Programm ist beim ersten Laden ein Siebtel kleiner.
+- Echtes Brett: Kann ein Browser kein Bluetooth auf Webseiten, zum Beispiel Opera auf Android, sagt die App das jetzt klar und blendet die Bluetooth-Knöpfe aus.
+
 ## 1.92.1 – 2026-12-26
 
 - Echtes Brett: Rät dein Trainer, einen Zug zurückzunehmen, leuchtet er auf dem Brett. Stellst du die Figur zurück, ist der Zug zurückgenommen. Auch seine Tipps leuchten dort.

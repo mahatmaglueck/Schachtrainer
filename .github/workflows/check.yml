@@ -31,6 +31,8 @@ jobs:
         run: python3 tools/inhalte.py && python3 tests/inhalte_test.py
       - name: Ordner verknüpft, kein toter Link
         run: python3 tests/netz_test.py
+      - name: Kürzen beim Ausliefern
+        run: python3 tests/knapp_test.py
       - name: Sprechliste und Aufnahme
         run: python3 tests/stimmen_test.py
       - name: Designsystem

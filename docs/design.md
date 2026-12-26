@@ -501,6 +501,10 @@ Der Chat mit einem Menschen aus der Nextcloud sieht aus wie der mit Bots und Tra
 
 Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕ (René, 26.12.2026). In `#otext` setzt es `sayMalen` von selbst, neue Ansichten brauchen nichts dafür. Geschlossen bleibt eine Blase, bis sie etwas Neues sagt. Beim Chat mit Freunden steht links davon das Zeichen `expand`, es öffnet das Gespräch in Talk.
 
+### Startbild
+
+Bis das Programm geladen ist, steht nur das Startbild da (`#ladeBild` in `trainer.html`): Springer, Name, Balken. `91-brettlayout.js` nimmt es als Letztes weg. Die Seite darunter ist bis dahin halbfertig und bleibt verborgen.
+
 ### Seitenkopf
 
 „Trainieren“ und „Spielen“ tragen denselben Kopf wie „Heute“ (`seitenKopf`, René, 26.12.2026): ein Bild mit goldener Zeile, großer Überschrift, einem Satz und genau einem goldenen Knopf. Lage, Höhe und Schrift kommen von „Heute“, das Vorbild bleibt unverändert. Die goldene Zeile nennt die Seite, ein eigener Seitentitel darüber entfällt. Am Rechner steht der Knopf rechts unten, am Handy neben dem Satz. Ein Rahmen um das Bild entfällt. `tests/seiten-browser.cjs` vergleicht die Köpfe in jeder Größe.
@@ -513,9 +517,11 @@ Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕ (René, 26.12.2
 - **Kachel „E-Brett“** (`brett`) in der Reihe Plattformen, vor der Pluskarte: Brett auswählen, verbinden, dann geht es von selbst oben auf „Spielen“ weiter zur Gegnerwahl.
 - **Spielen auf dem Brett** (`71c-brettspiel.js`, René, 26.12.2026): in Botpartien und Partien gegen Freunde. Verglichen wird die Stellung der Partie mit der auf dem Brett. Gezogen ist, wenn das Brett eine halbe Sekunde lang so steht wie nach einem erlaubten Zug, gegen Freunde anderthalb, denn dort gibt es kein Zurück. Der Zug geht denselben Weg wie ein Tipp (`doHuman`, `mtZug`).
 - Der Zug des Gegners leuchtet, bis er nachgestellt ist. Ein Satz unter den Kreisen (`#bsSagt`) sagt, was auf dem Brett zu tun ist. Stimmt alles, steht dort nichts und kein Licht brennt, außer bei einem Tipp. Rät der Trainer zum Zurücknehmen, leuchten Woher und Wohin deines Zugs (`ebWarnen`), bis du dich entscheidest. Eine Figur in der Hand ist kein Fehler.
-- Rochade: König zuerst. Zieht der Turm zuerst, wartet das Brett länger. Bei der Umwandlung zählt die hingestellte Figur, ein stehen gelassener Bauer gilt als Dame.
+- Rochade: König zuerst. Zieht der Turm zuerst, wartet das Brett länger. Bei der Umwandlung zählt die hingestellte Figur, ein stehen gelassener Bauer gilt als Dame. Kommt die echte Dame später, gilt sie genauso.
 - Am echten Chessnut GO geprüft (Mac, 26.12.2026): Die erste Funkmeldung kommt ohne Namen, nur mit der Kennung 0x4450 „CS“, der Name folgt später. Dienste, Stellung, Akku und Lichter stimmen mit dem Treiber überein, ein Zug kommt als Abheben und Setzen an.
-- Solange das Auswahlfenster des Browsers offen ist, zeichnet die Seite nichts neu und versetzt keinen Fokus. Schließt es sich in unter einer Sekunde, war es der Browser selbst: `bg.flash` nennt die fehlende Berechtigung als häufigsten Grund.
+- Solange das Auswahlfenster des Browsers offen ist, zeichnet die Seite nichts neu und versetzt keinen Fokus. Schließt es sich in unter einer Sekunde, war es der Browser selbst: `bg.flash` nennt die fehlende Berechtigung als häufigsten Grund. Meldet er „not supported“ wie Opera auf Android, steht dort `bg.nobt`, und die Knöpfe verschwinden.
+- **Dunkler Bildschirm** (`71d-brettdunkel.js`, Zeichen `moon`, René, 26.12.2026): nur in einer Partie mit verbundenem Brett, als Kreis neben dem Bluetooth-Zeichen. Schwarz im Vollbild, gedämpft stehen da der Satz zum Brett, wer am Zug ist und die Uhr. Der Platz wechselt jede Minute. Hell wird es durch Tippen, Escape, Zurück und am Ende der Partie.
+- In einer Partie mit dem Brett bleibt das Display an (`ebWach`), denn bei dunklem Display friert der Browser die Seite ein. Reißt die Verbindung ab, versucht es `bgWieder` von selbst in wachsenden Abständen, und sofort, sobald die Seite wieder zu sehen ist. Von Hand getrennt bleibt getrennt.
 - Gesucht wird nach Namen **und** Herstellerkennung (`hersteller`), weil manche Bretter ihren Namen nicht mitsenden. „Alle Geräte zeigen“ sucht ganz ohne Filter. Ob das gewählte Gerät ein Brett ist, entscheiden seine Dienste, nicht sein Name.
 - Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst fehlt der Knopf, und die Kachel erklärt, was zu tun ist.
 
