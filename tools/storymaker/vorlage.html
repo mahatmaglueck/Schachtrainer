@@ -89,6 +89,7 @@ summary{cursor:pointer;font-weight:var(--fw-b);font-size:var(--fs-s);min-height:
 .alle button{border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-s);cursor:pointer;display:grid;gap:var(--sp-1);justify-items:center;padding:var(--sp-2) var(--sp-1);border-radius:var(--r-m);min-height:var(--tap)}.alle button:hover{background:var(--surf)}.alle img,.alle i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--surf2)}
 .dazu{width:100%}
 .schritte{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-3);counter-reset:s}.schritte>li{counter-increment:s;display:grid;gap:var(--sp-2);justify-items:start;padding-inline-start:60px;position:relative}.schritte>li::before{content:counter(s);position:absolute;inset:var(--sp-3) auto auto var(--sp-3);width:34px;height:34px;border-radius:50%;background:var(--surf2);color:var(--acc);display:grid;place-items:center;font:var(--fw-r) var(--fs-l)/1 var(--font-story)}.schritte>li>br{display:none}.schritte .feld{width:100%}
+pre{margin:0 0 var(--sp-3);max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surf);border-radius:var(--r-m);padding:var(--sp-3);font-size:var(--fs-xs)}.schritte details{width:100%;border-top:1px solid var(--line)}#uebsagt{white-space:pre-line}.wahl label .ic{width:16px;height:16px;color:var(--ok)}
 code{background:var(--surf2);border-radius:var(--r-xs);padding:2px 6px;overflow-wrap:anywhere}
 #wechsel{display:none}
 [hidden]{display:none!important}
@@ -260,29 +261,106 @@ function zip(o,dir){const T=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&
  const laenge=kopf.reduce((n,x)=>n+x.length,0),e=new DataView(new ArrayBuffer(22)),z=Object.keys(o).length;e.setUint32(0,0x06054b50,true);e.setUint16(8,z,true);e.setUint16(10,z,true);e.setUint32(12,laenge,true);e.setUint32(16,at,true)
  return new Blob([...teile,...kopf,new Uint8Array(e.buffer)],{type:'application/zip'})}
 async function kopieren(t,kn){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
- const alt=kn.textContent;kn.textContent='Kopiert ✓';setTimeout(()=>kn.textContent=alt,1600)}
+ const alt=kn.innerHTML;kn.textContent='Kopiert';kn.insertAdjacentHTML('beforeend',ic('check'));setTimeout(()=>{kn.innerHTML=alt},1600)}
 
 /* ---------- Übersetzungen ---------- */
-const geruest=t=>t.replace(/\r/g,'').split('\n').map(z=>z.trim()).filter(z=>D.koepfe.includes(z)||/ABSCHNITT \d+/.test(z)).map(z=>/ABSCHNITT \d+/.exec(z)?.[0]||z)
-const mengen=t=>{const o=[];for(const z of t.replace(/\r/g,'').split('\n').map(z=>z.trim())){if(D.koepfe.includes(z)||/^-*\s*ABSCHNITT \d+/.test(z))o.push({n:0,an:false});else if(!z){if(o.length)o.at(-1).an=false}else if(o.length){if(!o.at(-1).an)o.at(-1).n++;o.at(-1).an=true}}return o.map(x=>x.n).join()}
-function passt(t){const de=text();if(geruest(t).join('|')!==geruest(de).join('|'))return'Die Überschriften passen nicht mehr zum deutschen Text. Bitte neu übersetzen lassen.'
- if(mengen(t)!==mengen(de))return'Die Zahl der Absätze passt nicht zum deutschen Text.'
- if((t.match(/\{n\}/g)||[]).length!==(de.match(/\{n\}/g)||[]).length)return'Der Platzhalter {n} fehlt oder steht zu oft da.'
+/* Je Sprache: Name in der Sprache selbst, Anführungszeichen, das Dorf und Oma Erna */
+const UEB={en:['English','“ ”','Pawnhollow','Granny Erna'],es:['Español','« »','Peonilla','la abuela Erna'],fr:['Français','« »','Pionville','Mamie Erna'],pt:['Português','« »','Vila Peão','Vovó Erna'],zh:['简体中文','“ ”','兵谷村','埃尔娜奶奶'],ru:['Русский','« »','Пешкино','Бабушка Эрна'],nl:['Nederlands','‘ ’','Pionhoven','Oma Erna'],it:['Italiano','« »','Pedonia','Nonna Erna'],pl:['Polski','„ ”','Pionkowo','Babcia Erna'],ja:['日本語','「 」','ポーンホロウ','エルナおばあちゃん']}
+/* Ein Text zerfällt in seine Teile: [{abschnitt, kopf, absaetze}] */
+function teileVon(t){const o=[];let a=0,neu=false;for(const z of t.replace(/\r/g,'').split('\n').map(z=>z.trim())){const m=/^-*\s*ABSCHNITT (\d+)/.exec(z);if(m){a=+m[1];o.push({a,kopf:'',p:[]})}else if(D.koepfe.includes(z)){o.push({a,kopf:z,p:[]});neu=true}else if(!z)neu=true;else if(o.length){const p=o.at(-1).p;if(neu||!p.length)p.push(z);else p[p.length-1]+='\n'+z;neu=false}}return o}
+const zusammen=L=>L.map(x=>x.kopf?[x.kopf,x.p.join('\n\n')].filter(Boolean).join('\n'):strich(x.a-1)).join('\n\n')+'\n'
+/* Was stimmt nicht? Leer heißt: passt genau zum deutschen Text. Sonst so genau, dass man oder die KI es gleich beheben kann. */
+function passt(t){if(/\[Übersetzung[,\]]/.test(t))return'Das ist der Auftrag, nicht die Antwort der KI.'
+ const de=teileVon(text()),L=teileVon(t),ort=x=>(x.a?'Abschnitt '+x.a+', ':'')+(x.kopf||'Trennzeile')
+ for(let i=0;i<de.length;i++){const d=de[i],u=L[i];if(!u)return'Der Text bricht ab. Es fehlt alles ab: '+ort(d)+'.'
+  if(d.a!==u.a||d.kopf!==u.kopf)return'Die Überschriften passen nicht zum deutschen Text. Erwartet: '+ort(d)+', gefunden: '+ort(u)+'.'
+  if(d.p.length!==u.p.length)return ort(d)+' hat '+u.p.length+(u.p.length===1?' Absatz':' Absätze')+' statt '+d.p.length+'.'
+  const n=x=>(x.p.join().match(/\{n\}/g)||[]).length;if(n(d)!==n(u))return ort(d)+': Der Platzhalter {n} fehlt oder steht zu oft da.'}
+ if(L.length>de.length)return'Nach dem Ende steht noch Text: '+ort(L[de.length])+'.'
+ if(/[<>"\\]/.test(t))return'Eines dieser Zeichen steht im Text und ist nicht erlaubt: < > " \\'
  return''}
-const auftragUeb=()=>`Übersetze diese kurze Geschichte aus einer Schach-App für Kinder und Erwachsene in zehn Sprachen: ${Object.entries(SPRACHEN).map(([k,v])=>v+' ('+k+')').join(', ')}.
+const offen2=()=>Object.keys(SPRACHEN).filter(l=>!S.ueb[l]||passt(S.ueb[l]))
+let gewaehlt=null,uebFehler={}
+const sprachwahl=()=>gewaehlt||(offen2().length?offen2():Object.keys(SPRACHEN))
+/* Das Muster zeigt der KI den ganzen Aufbau, mit den echten Überschriften dieser Geschichte */
+const muster=()=>zusammen(teileVon(text()).map(x=>({...x,p:x.p.map((_,i)=>'[Übersetzung'+(x.p.length>1?', Absatz '+(i+1)+' von '+x.p.length:'')+']')}))).trim()
+const FORMAT=L=>`AUSGABEFORMAT
+Ein Programm liest deine Antwort ein. Halte dich deshalb genau daran:
+- Schreib alles in EINEN Codeblock. Kein Text davor, dazwischen oder danach.
+- Für jede Sprache ein Block. Er beginnt mit seiner eigenen Zeile, zum Beispiel: === text-${L[0]}.txt ===
+- Nach dem letzten Block steht die Zeile: === ENDE ===
+- Die Überschriften in GROSSBUCHSTABEN und die Zeilen mit ABSCHNITT sind Marken für das Programm. Sie bleiben in jeder Sprache deutsch, stehen allein in ihrer Zeile und bekommen keine Sternchen, Rauten oder Doppelpunkte.
+- Zwischen zwei Absätzen steht eine Leerzeile. Jede Übersetzung hat genauso viele Absätze wie der deutsche Text.
+- {n} bleibt genau so stehen und kommt genauso oft vor. Dort setzt die App den Namen des Spielers ein.
+- Diese Zeichen sind verboten: < > " \\
+- Reicht der Platz nicht, hör nach einer fertigen Sprache auf und schreib === WEITER ===. Wenn ich „weiter“ schreibe, machst du mit der nächsten Sprache weiter.
 
-Regeln:
-- Gib genau zehn Blöcke aus. Jeder beginnt mit einer eigenen Zeile, zum Beispiel: === text-en.txt ===
-- Die GROSSGESCHRIEBENEN Überschriften und die Zeilen mit ABSCHNITT bleiben deutsch und stehen an derselben Stelle.
-- Genauso viele Absätze wie im Original. {n} bleibt stehen, das ist der Name des Spielers.
-- Locker, warm und einfach, nicht wörtlich. Wortwitze sinngemäß übertragen. Richtige Schachbegriffe der jeweiligen Sprache.
-- Anführungszeichen so, wie sie in der jeweiligen Sprache üblich sind. Die Zeichen < > " \\ nicht verwenden.
-- Die Namen der Figuren bleiben. Das Dorf Bauernhain heißt en Pawnhollow, es Peonilla, fr Pionville, pt Vila Peão, zh 兵谷村, ru Пешкино, nl Pionhoven, it Pedonia, pl Pionkowo, ja ポーンホロウ. Oma Erna heißt en Granny Erna, es la abuela Erna, fr Mamie Erna, pt Vovó Erna, zh 埃尔娜奶奶, ru Бабушка Эрна, nl Oma Erna, it Nonna Erna, pl Babcia Erna, ja エルナおばあちゃん.
-- Kein weiterer Text davor oder danach.
+SO SIEHT DEINE ANTWORT AUS
+Die eckigen Klammern ersetzt du durch die Übersetzung.
 
-${text()}`
-function uebernehmen(t){const da=[],nein=[];for(const m of t.replace(/```\w*/g,'').matchAll(/===\s*text-(\w\w)\.txt\s*===\s*\n([\s\S]*?)(?=\n\s*===\s*text-|$)/g)){const l=m[1].toLowerCase();if(!SPRACHEN[l])continue;const e=passt(m[2].trim());if(e)nein.push(SPRACHEN[l]+': '+e);else{S.ueb[l]=m[2].trim();da.push(SPRACHEN[l])}}
- return!da.length&&!nein.length?'Ich finde keine Übersetzung. Jeder Block muss mit einer Zeile wie „=== text-en.txt ===“ beginnen.':(da.length?'Übernommen: '+da.join(', ')+'. ':'')+nein.join(' ')}
+=== text-${L[0]}.txt ===
+${muster()}
+${L.slice(1).map(l=>`\n=== text-${l}.txt ===\n(genauso aufgebaut, auf ${SPRACHEN[l]})\n`).join('')}
+=== ENDE ===`
+const auftragUeb=(L=sprachwahl())=>`Du übersetzt eine kurze Geschichte aus dem Schachtrainer, einer Schach-App für Kinder und Erwachsene.
+
+AUFGABE
+Übersetze den deutschen Text ganz unten in ${L.length===1?'diese Sprache':'diese '+L.length+' Sprachen, in dieser Reihenfolge'}:
+${L.map((l,i)=>`${i+1}. ${SPRACHEN[l]} (${UEB[l][0]}), Block: === text-${l}.txt ===`).join('\n')}
+
+${FORMAT(L)}
+
+SO SOLL ES KLINGEN
+- Locker, warm und einfach, wie für Kinder vorgelesen. Nicht wörtlich, Wortwitze sinngemäß.
+- Den Spieler mit der vertrauten Anrede ansprechen (tú, tu, ты, je, ty). Nur Fridolin siezt.
+- Die richtigen Schachbegriffe der jeweiligen Sprache verwenden.
+- Namen der Figuren nicht übersetzen, außer Oma Erna:
+${L.map(l=>`  ${SPRACHEN[l]}: Anführungszeichen ${UEB[l][1]} · Dorf Bauernhain = ${UEB[l][2]} · Oma Erna = ${UEB[l][3]}`).join('\n')}
+
+PRÜFE VOR DEM ABSENDEN
+- Sind alle ${L.length} Blöcke da: ${L.join(', ')}?
+- Hat jeder Block dieselben Überschriften in derselben Reihenfolge und gleich viele Absätze?
+- Steht am Ende === ENDE ===?
+
+DER DEUTSCHE TEXT
+=== text-de.txt ===
+${text()}=== ENDE ===
+`
+/* Hat die KI Fehler gemacht, bekommt sie genau gesagt, welche. Das spart eine ganze neue Übersetzung. */
+const auftragFehler=()=>{const L=Object.keys(uebFehler);return`In deiner Übersetzung stimmt noch etwas nicht. Gib nur ${L.length===1?'diesen Block':'diese Blöcke'} noch einmal vollständig aus:
+${L.map(l=>`- text-${l}.txt (${SPRACHEN[l]}): ${uebFehler[l]}`).join('\n')}
+
+${FORMAT(L)}
+
+DER DEUTSCHE TEXT ZUM VERGLEICH
+=== text-de.txt ===
+${text()}=== ENDE ===
+`}
+/* Einlesen. KIs verändern gern die Verpackung: Codeblöcke, Sternchen, Rauten, Doppelpunkte, fehlende Leerzeilen. Das wird hier geglättet, der Wortlaut nie. */
+const nackt=z=>z.trim().replace(/^[\s#*_=`>~-]+|[\s#*_=`:~-]+$/g,'')
+function spracheVon(z){const n=nackt(z).replace(/^\d+[.)]\s*/,'').replace(/^(datei|file|block)\s*:?\s*/i,'').replace(/[*_`]/g,''),m=/^text[-_ ]?([a-z]{2})(?:\.txt)?(?:\s*[(–-].*)?$/i.exec(n);if(m)return m[1].toLowerCase()
+ if(!/^\s*(#|\*\*|===)/.test(z))return'';const k=n.toLowerCase().replace(/\s*\((\w\w)\)$/,'');return Object.keys(SPRACHEN).find(l=>[SPRACHEN[l],UEB[l][0]].some(x=>x.toLowerCase()===k)||k===l)||''}
+function glaettenUeb(t,l){const de=teileVon(text()),Z=[];let an=false
+ for(const roh of t.split('\n')){const z=roh.trim(),n=nackt(z),a=/^ABSCHNITT\s*(\d+)$/i.exec(n),k=D.koepfe.filter(k=>n.toUpperCase()===k&&(n===k||/^[#*]/.test(z))||n.startsWith(k+':')).sort((a,b)=>b.length-a.length)[0]
+  if(a){Z.push('',strich(a[1]-1),'');an=true}else if(k){Z.push('',k);an=true;const rest=n.length>k.length?z.slice(z.indexOf(k)+k.length).replace(/^[\s:*_]+/,''):'';if(rest)Z.push(rest)}else if(an)Z.push(z)}
+ const L=teileVon(Z.join('\n'));let auf=true
+ L.forEach((x,i)=>{const d=de[i];
+  // Fehlen nur die Leerzeilen, stimmt aber die Zahl der Zeilen, sind die Zeilen die Absätze
+  if(d&&x.p.length!==d.p.length){const zeilen=x.p.flatMap(p=>p.split('\n'));if(zeilen.length===d.p.length)x.p=zeilen}
+  x.p=x.p.map(p=>{p=p.replace(/\s*\n\s*/g,' ').replace(/\\([*_#"'.!-])/g,'$1').replace(/\{\s*N\s*\}/gi,'{n}');auf=true;const[q,e]=UEB[l][1].split(' '),nb=l==='fr'?'\u00a0':'';return p.replace(/"/g,()=>{const z=auf?q+nb:nb+e;auf=!auf;return z})})})
+ return zusammen(L).trim()}
+/* Hat die KI auch die Überschriften übersetzt, verrät sie der Aufbau: Überschrift und Text stehen direkt untereinander, Absätze haben eine Leerzeile davor.
+   Nur wenn wirklich jede Stelle passt, kommen die deutschen Überschriften zurück. */
+function nachBau(t){const C=t.trim().split(/\n\s*\n/).map(c=>c.split('\n').map(z=>z.trim()).filter(Boolean)).filter(c=>c.length),out=[];let i=0
+ for(const d of teileVon(text())){const c=C[i++];if(!c)return'';if(!d.kopf){if(c.length!==1||!c[0].normalize('NFKC').includes(d.a))return'';out.push({...d,p:[]});continue}
+  if(c.length<2||c[0].length>40)return'';const p=[c.slice(1).join(' ')];while(p.length<d.p.length){const w=C[i++];if(w?.length!==1)return'';p.push(w[0])}out.push({...d,p})}
+ return i===C.length?zusammen(out):''}
+function uebernehmen(t){const da=[],bloecke={};uebFehler={};let l='';for(const z of t.replace(/\r/g,'').replace(/^\s*```.*$/gm,'').split('\n')){if(/^\W*(ENDE|WEITER)\W*$/.test(z)&&/=/.test(z)){l='';continue}const s=spracheVon(z);if(s){l=s;bloecke[l]=[];continue}if(l)bloecke[l].push(z)}
+ // Nur eine Sprache bestellt und die Kopfzeile fehlt: Dann ist klar, welche gemeint ist
+ if(!Object.keys(bloecke).length&&sprachwahl().length===1&&/^\W*TITEL/m.test(t))bloecke[sprachwahl()[0]]=t.replace(/\r/g,'').split('\n').filter(z=>!/^\s*(```|\W*(ENDE|WEITER)\W*$)/.test(z))
+ for(const l in bloecke){if(!SPRACHEN[l]||!bloecke[l].join('').trim())continue;const roh=bloecke[l].join('\n'),bau=x=>x&&glaettenUeb(x,l);let x=glaettenUeb(roh,l),e=passt(x);if(e){const y=bau(nachBau(roh));if(y&&!passt(y)){x=y;e=''}}if(e)uebFehler[l]=e;else{S.ueb[l]=x;da.push(SPRACHEN[l])}}
+ gewaehlt=null;const nein=Object.keys(uebFehler).map(l=>SPRACHEN[l]+': '+uebFehler[l]),rest=offen2().filter(l=>!uebFehler[l]).map(l=>SPRACHEN[l])
+ return!da.length&&!nein.length?'Ich finde keine Übersetzung. Kopiere die ganze Antwort der KI, von der ersten Zeile „=== text-en.txt ===“ bis „=== ENDE ===“.':[da.length?'Übernommen: '+da.join(', ')+'.':'',...nein,(da.length||nein.length)&&rest.length?'Es fehlen noch: '+rest.join(', ')+'.':''].filter(Boolean).join('\n')}
 
 /* ---------- Bild ---------- */
 async function bildLesen(datei){const u=URL.createObjectURL(datei);try{const b=new Image;b.src=u;await b.decode();return b}finally{setTimeout(()=>URL.revokeObjectURL(u),2000)}}
@@ -404,8 +482,8 @@ const SEITE=[
  `<div class="um">${S.teile.map((t,i)=>`<button type="button" data-teil="${i}" aria-pressed="${teil===i}">${i+1}. ${duell(i)?'Duell':'Übung'}</button>`).join('')}</div>`+teilSeite(teil),
 ()=>kopf('Bilder','Nimm Bilder im Querformat, am besten 1000 × 667 Pixel. Größere schneide ich dir hier passend zu.')+`<div class="tafel"><h3>Bilder mit einer KI malen</h3><p>Das Paket enthält echte Vorbilder: ${[...new Set(S.teile.flatMap((t,i)=>dabei(i)))].map(o=>esc(figur(o).n)).join(', ')||'die Figuren deiner Geschichte'}, das Figurenblatt, zwei fertige Szenen als Malstil und eine genaue Anweisung für jedes Bild.</p><button type="button" class="kn" id="bildpaket">Paket für die Bild-KI herunterladen</button><p class="hin" id="paketsagt" role="status">Die KI bleibt damit viel näher am Stil. Ganz ohne Abweichung geht es nie, darum prüfe jedes Bild.</p></div>`+S.teile.map((t,i)=>`<div class="feld"><span class="lab">Abschnitt ${i+1}${t.titel?': '+esc(t.titel):''}${i&&!S.ohneUpdate?' (freiwillig)':''}</span>${t.bild?`<img src="${t.bild}" alt="Dein Bild zu Abschnitt ${i+1}" style="width:100%;border-radius:12px">`:''}<div class="zeile"><label class="kn"><input type="file" accept="image/*" data-bild="${i}" style="position:absolute;opacity:0;width:1px;min-height:1px;height:1px">${t.bild?'Anderes Bild wählen':'Bild wählen'}</label><button type="button" class="kn" data-prompt="${i}">Nur den Text kopieren</button></div>${t.bild&&roh[i]?`<div class="zeile">${feld(`teile.${i}.bx`,'Ausschnitt links oder rechts','',t.bx,{typ:'range'})}${feld(`teile.${i}.by`,'Ausschnitt oben oder unten','',t.by,{typ:'range'})}</div>`:''}</div>`).join('')+
  '',
-()=>kopf('Übersetzen','Die App spricht elf Sprachen. Du kannst das auch später machen, bis dahin steht dort Deutsch.')+
- `<ol class="schritte"><li><button type="button" class="kn" id="uebkop">Auftrag für die KI kopieren</button></li><li>Füge ihn bei Claude, Gemini oder ChatGPT ein.</li><li><div class="feld"><label for="uebein">Füge hier die ganze Antwort ein</label><textarea id="uebein" rows="6" placeholder="=== text-en.txt ==="></textarea></div><button type="button" class="kn" id="uebnehm" style="margin-top:8px">Übernehmen</button><p class="hin" id="uebsagt" role="status"></p></li></ol><div class="wahl">${Object.entries(SPRACHEN).map(([k,v])=>`<span class="kn" style="cursor:default">${v} ${S.ueb[k]?(passt(S.ueb[k])?'⚠ veraltet':'✓'):'–'}</span>`).join('')}</div>`+(Object.keys(S.ueb).length?'<div><button type="button" class="kn" id="uebweg">Übersetzungen verwerfen</button></div>':''),
+()=>{const W=sprachwahl(),F=Object.keys(uebFehler);return kopf('Übersetzen','Die App spricht elf Sprachen, eine KI übersetzt für dich. Das geht auch später, bis dahin steht dort Deutsch.')+
+ `<fieldset><legend>In welche Sprachen?</legend><div class="wahl">${Object.entries(SPRACHEN).map(([k,v])=>`<label><input type="checkbox" data-sprache="${k}"${W.includes(k)?' checked':''}>${v}${S.ueb[k]?passt(S.ueb[k])?' (veraltet)':ic('check'):''}</label>`).join('')}</div><p class="hin">${offen2().length?'Ein Haken heißt: schon übersetzt. Vorgewählt ist, was noch fehlt.':'Alle zehn Übersetzungen sind da.'} Bei langen Geschichten hilft es, erst fünf und dann die übrigen fünf zu nehmen.</p></fieldset><ol class="schritte"><li><b>Auftrag kopieren</b><button type="button" class="kn" id="uebkop"${W.length?'':' disabled'}>Auftrag für ${W.length===1?SPRACHEN[W[0]]:W.length+' Sprachen'} kopieren</button><p class="hin">Darin stehen die Sprachen, das genaue Ausgabeformat und deine Geschichte.</p><details><summary>Auftrag ansehen</summary><pre id="uebtext">${W.length?esc(auftragUeb(W)):''}</pre></details></li><li><b>Bei der KI einfügen</b><p>Zum Beispiel bei Claude, Gemini oder ChatGPT. Endet die Antwort mit WEITER, schreib „weiter“.</p></li><li><b>Antwort hier einfügen</b><div class="feld"><label for="uebein">Die ganze Antwort, auch in mehreren Teilen nacheinander</label><textarea id="uebein" rows="6" placeholder="=== text-en.txt ==="></textarea></div><div class="zeile"><button type="button" class="kn" id="uebnehm">Übernehmen</button><label class="kn">Textdateien wählen<input type="file" accept=".txt,text/plain" multiple data-uebdatei class="weg"></label></div><p class="hin" id="uebsagt" role="status"></p>${F.length?`<button type="button" class="kn" id="uebfehl">Korrektur für die KI kopieren</button>`:''}</li></ol>`+(Object.keys(S.ueb).length?'<div><button type="button" class="kn" id="uebweg">Übersetzungen verwerfen</button></div>':'')},
 ()=>{const A=S.teile.flatMap((t,i)=>sprechen(i).map(a=>({...a,i}))),n=A.reduce((n,a)=>n+a.teile.reduce((n,x)=>n+x.t.length+(x.ton?x.ton.length+3:0),0),0)
  return kopf('Wer sagt was?','Wähle, wie jeder Satz klingen soll. Hör ihn dir an, bis es passt.')+`<div class="zeile"><button type="button" class="kn" id="hoeralle">${ic('sound')}Alles probehören</button><button type="button" class="kn" id="stopp">Stopp</button></div><p class="hin">Das spricht dein Gerät und kostet nichts. Die echte Aufnahme hat etwa ${n.toLocaleString('de')} Zeichen.</p>${A.length?`<fieldset><legend>So klingen die echten Stimmen</legend><div class="wahl">${[...new Set(A.flatMap(a=>a.teile.map(x=>x.wer)))].map(o=>`<button type="button" class="kn" data-echt="${o}">${ic('sound')}${esc(D.sprecher.find(s=>s.o===o).n)}</button>`).join('')}</div><small class="hin">Eine kurze Hörprobe jeder Figur, geladen von GitHub.</small></fieldset>`:''}`+(A.length?(()=>{const T=stuecke2(),da=T.filter(x=>TON.has(tonKey(x))).length;return`<div class="tafel"><h3>Echte Stimmen mit ElevenLabs</h3><p>Kopiere einen Satz, füge ihn bei ElevenLabs ein und setz die Tondatei hier wieder ein. Das geht einzeln oder mit dem Paket für alle Sätze. Du brauchst dort ein eigenes Konto, und jede Aufnahme kostet Guthaben.</p><div class="zeile"><button type="button" class="kn" id="stimmpaket">Paket für ElevenLabs herunterladen</button><label class="kn">Tondateien einsetzen<input type="file" accept="audio/mpeg,.mp3" multiple data-tondatei="alle" class="weg"></label></div><p class="hin" id="tonsagt" role="status">${da} von ${T.length} Sätzen haben eine Aufnahme.</p><details><summary>Welche Stimme gehört zu wem?</summary><p>Unsere Stimmen gehören zum Konto des Schachtrainers, ElevenLabs lässt sie nicht mit anderen teilen. Mit der Beschreibung legst du dort unter „Voice Design“ eine ähnliche an.</p><div class="wahl">${[...new Set(T.map(x=>x.wer))].map(o=>`<button type="button" class="kn" data-stimmtext="${o}">${esc(figur(o).n)}: Beschreibung kopieren</button>`).join('')}</div></details></div>`})():'')+
  (A.length?A.map(a=>`<div class="satz"><b>Abschnitt ${a.i+1} · ${{geschichte:'Geschichte',auftrag:'Auftrag',danach:'Danach',verloren:'Nach einer Niederlage',anders:'Ohne Sieg'}[a.feld]}</b>${a.teile.map(x=>`<blockquote>${esc(x.t)}</blockquote><div class="zeile">${x.rede&&a.feld!=='auftrag'&&S.teile[a.i].art[a.feld]!=='blasen'?`<select data-wer="${a.i}|${x.k}" aria-label="Wer sagt das?">${opt(D.sprecher.map(s=>[s.o,s.n]),x.wer)}</select>`:`<span class="wer">${BILD[x.wer]?`<img src="${BILD[x.wer]}" alt="">`:''}${esc(D.sprecher.find(s=>s.o===x.wer).n)}</span>`}<select data-ton="${a.i}|${x.k}" aria-label="Wie klingt es?">${opt(TOENE,x.ton)}</select><button type="button" class="kn" data-elf="${a.i}|${x.k}" title="Für ElevenLabs kopieren">Text kopieren</button>${TON.has(tonKey(x))?`<button type="button" class="kn" data-tonhoer="${a.i}|${x.k}">${ic('sound')}Aufnahme</button><button type="button" class="kn eng" data-tonweg="${a.i}|${x.k}" aria-label="Aufnahme entfernen" title="Aufnahme entfernen">${ic('x')}</button>`:`<label class="kn">Tondatei<input type="file" accept="audio/mpeg,.mp3" data-tondatei="${a.i}|${x.k}" class="weg"></label>`}</div>`).join('')}</div>`).join(''):'<p>Schreib zuerst deine Geschichte.</p>')},
@@ -432,7 +510,7 @@ function zeichnen(fokus){const m=pruefen();$('#weg').innerHTML=NAMEN.map((n,i)=>
  $('#schritt').innerHTML=SEITE[schritt]()+(schritt<5?`<div id="fehlt"></div><div class="leiste">${schritt?'<button type="button" class="kn" data-schritt="'+(schritt-1)+'">Zurück</button>':'<span></span>'}<button type="button" class="kn go" id="weiter">Weiter: ${schritt===1&&teil<S.teile.length-1?(duell(teil+1)?'das Duell':'nächste Übung'):NAMEN[schritt+1]}</button></div>`:'')
  fehlt(m);vorschau();if(fokus){$('#schritt h2').focus({preventScroll:true});scrollTo(0,0);$('#weg [aria-current]').scrollIntoView({block:'nearest',inline:'center'})}}
 const fertig=(i,m)=>i===0?!!S.titel.trim()&&!m[0].length:i===1?!m[1].length:i===2?S.teile.some(t=>t.bild)&&!m[2].length:i===3?Object.keys(S.ueb).length===10&&!m[3].length:i===4?!m[1].length:!m.flat().length
-function fehlt(m){const e=$('#fehlt');if(!e)return;let L=m[schritt]||[];if(schritt===1)L=L.filter(x=>x.startsWith('Abschnitt '+(teil+1)+':')).map(x=>x.replace(/^Abschnitt \d+: /,''));e.innerHTML=schritt===4?'':L.length?`<div class="mangel">${ic('warn')}<div><b>Das fehlt hier noch</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:`<div class="mangel gut">${ic('check')}<div>Hier ist alles da.</div></div>`}
+function fehlt(m){const e=$('#fehlt');if(!e)return;let L=m[schritt]||[];if(schritt===1)L=L.filter(x=>x.startsWith('Abschnitt '+(teil+1)+':')).map(x=>x.replace(/^Abschnitt \d+: /,''));e.innerHTML=schritt===4?'':L.length?`<div class="mangel">${ic('warn')}<div><b>Das fehlt hier noch</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:`<div class="mangel gut">${ic('check')}<div>${schritt===3&&offen2().length?(offen2().length===1?'Eine Sprache ist':offen2().length+' Sprachen sind')+' noch offen. Du kannst trotzdem weitermachen.':'Hier ist alles da.'}</div></div>`}
 function vorschau(){const i=Math.min(teil,S.teile.length-1),t=S.teile[i],[,,x,y]=D.farben[S.farbe],L=D.lehrer.find(l=>l.id===t.lehrer),bild=t.bild||S.teile[0].bild,name=s=>esc(s).replaceAll('{n}','Alex')
  $('#teilwahl').innerHTML=S.teile.map((t,n)=>`<button type="button" data-vteil="${n}" aria-pressed="${n===i&&!geschafft}">${duell(n)?'Duell':'Übung'}${S.teile.length>2&&!duell(n)?' '+(n+1):''}</button>`).join('')+`<button type="button" data-vteil="danach" aria-pressed="${geschafft}">Danach</button>`
  const p=(s,id,erst)=>`<p class="p${erst?' erst':''}" data-id="${id}">${name(s)}</p>`,k=(kennung()||'neu')+(i+1),g=D.gegner.find(g=>g.id===t.gegner)
@@ -450,11 +528,14 @@ async function hoeren(L){still();const ich=lauf;if(!window.speechSynthesis)retur
  for(const a of L){if(ich!==lauf)return;jetzt=a.id;vorschau();document.querySelector('#tele .an')?.scrollIntoView({block:'nearest'})
   for(const x of a.teile){if(ich!==lauf)return;await new Promise(r=>{const u=new SpeechSynthesisUtterance(x.t);u.lang='de-DE';const n=D.sprecher.findIndex(s=>s.o===x.wer);if(V.length)u.voice=V[Math.max(0,n)%V.length];u.pitch=HOCH[x.wer]||1.05;u.rate=x.wer==='gustav'||x.wer==='turmalin'?.88:1;u.onend=u.onerror=r;speechSynthesis.speak(u)})}}
  if(ich===lauf)still()}
-async function echt(o,kn){still();const alt=kn.textContent;kn.disabled=true;kn.textContent='Lade …';try{const r=await fetch(D.roh+'/inhalte/figuren/'+o+'/stimmprobe.mp3');if(!r.ok)throw 0;klang=new Audio(URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})));await klang.play();kn.textContent=alt}catch(e){kn.textContent='Gerade nicht erreichbar'}kn.disabled=false}
+async function echt(o,kn){still();const alt=kn.innerHTML;kn.disabled=true;kn.textContent='Lade …';try{const r=await fetch(D.roh+'/inhalte/figuren/'+o+'/stimmprobe.mp3');if(!r.ok)throw 0;klang=new Audio(URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})));await klang.play();kn.innerHTML=alt}catch(e){kn.textContent='Gerade nicht erreichbar'}kn.disabled=false}
 
 /* ---------- Ereignisse ---------- */
 const satz=w=>{const[i,k]=w.split('|');return sprechen(+i).flatMap(a=>a.teile).find(x=>x.k===k)},stehen=sagt=>{const y=scrollY;zeichnen();scrollTo(0,y);if(sagt)$('#tonsagt').textContent=sagt+' '+$('#tonsagt').textContent}
 document.addEventListener('change',async e=>{const el=e.target,w=el.dataset.tondatei;if(!w||!el.files.length)return;stehen(await tonNehmen(el.files,w==='alle'?null:satz(w)))})
+function uebZeigen(t){const m=uebernehmen(t),y=scrollY;merken();zeichnen();scrollTo(0,y);const e=$('#uebsagt');e.textContent=m;e.scrollIntoView({block:'nearest'})}
+document.addEventListener('change',async e=>{const el=e.target;if(el.dataset.sprache){const W=sprachwahl().filter(l=>l!==el.dataset.sprache);gewaehlt=Object.keys(SPRACHEN).filter(l=>W.includes(l)||el.checked&&l===el.dataset.sprache);const y=scrollY,auf=$('#schritt details').open;zeichnen();scrollTo(0,y);$('#schritt details').open=auf;document.querySelector(`[data-sprache="${el.dataset.sprache}"]`).focus({preventScroll:true})}
+ else if('uebdatei'in el.dataset&&el.files.length)uebZeigen((await Promise.all([...el.files].map(async f=>'=== '+(/text-\w\w/i.exec(f.name)?.[0]||f.name)+'.txt ===\n'+await f.text()))).join('\n\n'))})
 function setzen(p,w){const a=p.split('.'),l=a.pop();let o=S;for(const k of a)o=o[k];o[l]=w}
 document.addEventListener('input',e=>{const el=e.target,p=el.dataset.f
  if(el.dataset.thema!=null){const t=S.teile[el.dataset.thema];t.themen=el.checked?[...t.themen,el.value]:t.themen.filter(x=>x!==el.value)}
@@ -487,7 +568,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   weniger(){if(!confirm('Diese Übung mit ihrem Text entfernen?'))return;S.teile.splice(teil,1);teil=Math.max(0,teil-1);merken();zeichnen(true)},
   stimmpaket(){speichern(zip(stimmPaket(),'stimmen-'+ordner()),'stimmen-'+ordner()+'.zip')},
   neu(){if(!confirm('Alles löschen und neu anfangen?'))return;TON.clear();tonSichern();S=leer();schritt=teil=0;geschafft=false;for(const k in roh)delete roh[k];merken();zeichnen(true)},
-  uebkop(){kopieren(auftragUeb(),b)},uebnehm(){const m=uebernehmen($('#uebein').value);merken();zeichnen();$('#uebsagt').textContent=m},uebweg(){S.ueb={};merken();zeichnen()},
+  uebkop(){kopieren(auftragUeb(),b)},uebfehl(){kopieren(auftragFehler(),b)},uebnehm(){uebZeigen($('#uebein').value)},uebweg(){S.ueb={};uebFehler={};gewaehlt=null;merken();zeichnen()},
   hoeralle(){hoeren(S.teile.flatMap((t,i)=>sprechen(i)))},stopp:still,
   laden(){speichern(zip(dateien(),ordner()),ordner()+'.zip')},
   async bildpaket(){b.disabled=true;$('#paketsagt').textContent='Ich packe …';const{o,fehlt}=await bildPaket();if(fehlt){$('#paketsagt').textContent='Die Vorbilder ließen sich nicht laden. Prüfe das Internet und versuche es noch einmal. Ohne sie weicht die KI zu leicht ab.';b.disabled=false;return}speichern(zip(o,'bild-paket-'+ordner()),'bild-paket-'+ordner()+'.zip');$('#paketsagt').textContent='Fertig. Entpacke es und fang mit LIES-MICH.txt an.';b.disabled=false},
@@ -495,7 +576,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function wechselText(){$('#wechselkn').textContent=document.body.classList.contains('vor')?'Zurück zum Schreiben':'Vorschau ansehen'}
 // Früher gespeicherte Geschichten konnten „lacht Theo. sagt Theo.“ enthalten
 S.teile.forEach((t,i)=>{for(const f of ['geschichte','danach'])if(t.art[f]==='blasen'&&t.blasen[f].some((b,n)=>b.zusatz&&folge(t.blasen[f],n,f))){glaetten(t.blasen[f],f);fuegen(i,f)}})
-window.STORYMAKER={stimmPaket,tonFertig,TON,mp3Rein,bildPaket,dateien,ordner,zip,pruefen,sprechen,uebernehmen,text}
+window.STORYMAKER={auftragUeb,auftragFehler,stimmPaket,tonFertig,TON,mp3Rein,bildPaket,dateien,ordner,zip,pruefen,sprechen,uebernehmen,text}
 zeichnen();tonLaden().then(()=>{if(TON.size&&schritt===4)stehen()})
 </script>
 </body>
