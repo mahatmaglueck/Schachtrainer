@@ -27,7 +27,7 @@ async function one(browser,out,width,height,theme,lang){
    const t=id==='game'?{id,ic:id,action:id,due:true}:C.find(t=>t.id===id);t.min=1;if(id==='tac'){t.target=2;t.theme='mateIn1'}if(id==='opening')t.lesson.stage='see';return t})
   ls.set('ot-today',JSON.stringify(P));setView('heute')},ids)
  const solve=()=>p.evaluate(async()=>{for(let i=0;TC.state==='try';i++){if(i>400)throw Error('Aufgabe endet nicht: '+[TC.p.id,TC.step,TC.sol,TC.busy,TC.g.fen()]);if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4));document.querySelector('#lessonPromotion [data-promote=q]')?.click()}await new Promise(r=>setTimeout(r,25))}})
- const task=async()=>{await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);await solve();await p.waitForFunction(()=>TC.done)},next=()=>p.locator('#navnext')
+ const task=async()=>{await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);await solve();await p.waitForFunction(()=>TC.done)},next=()=>p.locator('#prepb')
  const back=()=>p.evaluate(()=>[...document.querySelectorAll('#trainingBack,#spback')].find(b=>b.getClientRects().length)?.title)
  const mate=()=>p.evaluate(()=>{side='w';flip=false;game.load_pgn('1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6');draw();playTap('h5');playTap('f7')})
  const analyse=async()=>{await p.waitForFunction(()=>game?.in_checkmate()&&!thinking);await p.waitForTimeout(200);await p.evaluate(()=>{$('hjtoast')?.classList.remove('on');$('playan').click()});await p.waitForFunction(()=>view==='game')}
@@ -39,10 +39,10 @@ async function one(browser,out,width,height,theme,lang){
   // 1 · Fehler von neulich, Karten, Taktik, Endspiel, Eröffnung: Jede erledigte Aufgabe öffnet die nächste, die letzte führt nach „Heute“.
   await plan(['again','lp','tac','end','opening']);assert.equal(await p.evaluate(()=>tdPlan().tasks.length),5);await p.locator('#tdgo').click()
   await p.waitForFunction(()=>view==='study');await p.evaluate(()=>studyAnswer('b1b8'));await p.waitForFunction(()=>STUDY.done);assert.equal(await p.locator('#prepb').innerText(),go);await p.locator('#prepb').click()
-  await task();assert.notEqual(await next().innerText(),go+' ›','Erst nach der letzten Karte');await next().click()
-  await task();assert.equal(await next().innerText(),go+' ›',at);await fits('Letzte Karte');await shot('karte');await next().click()
-  await p.waitForFunction(()=>TC.p&&!TC.p.lp);await task();assert.notEqual(await next().innerText(),go+' ›');await next().click()
-  await task();assert.equal(await next().innerText(),go+' ›','Die Taktik hat ein Ende');await next().click()
+  await task();assert.notEqual(await next().innerText(),go,'Erst nach der letzten Karte');await next().click()
+  await task();assert.equal(await next().innerText(),go,at);await fits('Letzte Karte');await shot('karte');await next().click()
+  await p.waitForFunction(()=>TC.p&&!TC.p.lp);await task();assert.notEqual(await next().innerText(),go);await next().click()
+  await task();assert.equal(await next().innerText(),go,'Die Taktik hat ein Ende');await next().click()
   await p.waitForFunction(()=>view==='endspiel');await p.evaluate(()=>{endFinish(true,'');draw()});assert.equal(await p.locator('#prepb').innerText(),go);await p.locator('#prepb').click()
   await p.waitForFunction(()=>view==='auto'&&!!olActive());await p.evaluate(()=>{for(let i=0;i<=olLimit();i++){ply=i;draw()}});await p.waitForFunction(()=>olActive().done)
   const gold=p.locator('#openingLesson .btn.pri');assert.equal(await gold.count(),1,'Ein Hauptknopf');assert.equal(await gold.innerText(),today);assert.equal(await p.locator('#openingLesson .btn:not(.pri)').count(),1,'Weiterlernen bleibt möglich');await fits('Eröffnung');await shot('eroeffnung')
@@ -50,7 +50,7 @@ async function one(browser,out,width,height,theme,lang){
   // 2 · Frei geübt: Der letzte Knopf sagt, dass es zurück nach „Trainieren“ geht. Eine Aufgabe ohne Plan hat kein Ende.
   await p.evaluate(()=>{goTab('train');lpFree(9)});while(await p.evaluate(()=>TC.p?.lp?.number<TC.p?.lp?.total)){await task();await next().click()}
   await task();assert.equal(await next().innerText(),await T('train.back'));await fits('Freie Karte');await next().click();assert.equal(await view(),'training')
-  await p.evaluate(()=>trainingOptions().find(o=>o[0]==='taktik')[4]());for(let i=0;i<3;i++){await task();assert.notEqual(await next().innerText(),go+' ›');await next().click()}assert.equal(await view(),'taktik')
+  await p.evaluate(()=>trainingOptions().find(o=>o[0]==='taktik')[4]());for(let i=0;i<3;i++){await task();assert.notEqual(await next().innerText(),go);await next().click()}assert.equal(await view(),'taktik')
   // 3 · „Partie gegen …“: ein Tipp, dann das Brett. Vorgeschlagen wird, wer zur eigenen Stärke passt.
   await plan(['game']);const c=await p.evaluate(()=>({n:tdOpp().n,id:tdOpp().id,gap:Math.abs(tdOpp().elo-1050),best:Math.min(...spLists().reise.filter(c=>spOk(c)&&c.elo).map(c=>Math.abs(c.elo-1050)))}));assert.ok(c.gap===c.best&&c.gap<=150,'Passend: '+c.n);assert.equal(await p.locator('#tdnext').innerText(),await T('today.game',{n:c.n}));assert.ok((await p.locator('#tdgo .tdtx b').innerText()).includes(c.n))
   await fits('Partie auf Heute');await shot('heute');const h=await p.locator('#tdOther').boundingBox();assert.ok(h.height>=44,'Trefferfläche')

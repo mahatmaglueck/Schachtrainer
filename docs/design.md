@@ -52,7 +52,7 @@ Das Verbot umfasst auch `details/summary` und Schaltflächen mit `aria-expanded`
 | Schlagen oder warten? | Ein angegriffenes Ziel, den eigenen Auftrag und das spielbare Brett | Schlagen oder einen sicheren Alternativzug **auf dem Brett** ausführen. Die Antwort des Gegners zeigt die Konsequenz. Kein Passen, keine konkurrierenden Antworttasten. |
 | Wochenleiste (Heute, unter der Serie) | Den Jahreskalender als Seite mit Rückweg | Escape oder „Heute“ führt zum Auslöser zurück. |
 
-Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen Bildschirmen steht links das Brett und rechts die Unterrichtskarte mit Trainer. Auf dem Handy stehen Titel und Auftrag unmittelbar am Brett, darunter Aktionen und Rückmeldung. Keine zweite Brettkopie, keine leere Zwischenansicht. „Zurück“ führt zur auslösenden Kachel oder zur begonnenen Einheit. Auf der Reise bleibt der Rückweg beim jeweiligen Mentor.
+Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen Bildschirmen steht links das Brett und rechts die Unterrichtskarte mit Trainer. Auf dem Handy steht unmittelbar am Brett die Kreisreihe mit den Aktionen, darunter Titel, Auftrag und Rückmeldung. Keine zweite Brettkopie, keine leere Zwischenansicht. „Zurück“ führt zur auslösenden Kachel oder zur begonnenen Einheit. Auf der Reise bleibt der Rückweg beim jeweiligen Mentor.
 
 **Werkzeugleiste für Lernkarten und Grundsätze**
 
@@ -135,7 +135,7 @@ Unter 600 px stehen die Vorschaukarten des Profils in zwei Spalten. Zeitreihen i
 
 ### Laufende Botpartien
 
-Unter dem Spielstatus steht dieselbe Werkzeugleiste wie bei Freundespartien. Ende, Tipp, Teilen und Notizen behalten ihre Plätze. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
+Ende, Tipp, Teilen und Notizen stehen in den Kreisen unter dem Brett (siehe „Kreise unter dem Brett“), immer in dieser Reihenfolge. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
 Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme in die PGN ausdrücklich zu wählen. Die automatische Ablage erfolgt nach dem Speichern auf dem Server. Cron ergänzt ältere Partien auch ohne geöffneten Browser. Ablagefehler stehen im Nextcloud-Protokoll und ändern den Importstatus nicht. Automatische Fernpartien (Match-ID.pgn) enthalten keine privaten Notizen. Bewusste Exporte (Export-ID.pgn) bleiben getrennt.
 
 ### Freundespartien in Nextcloud
@@ -463,6 +463,50 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 - Engine-Zustand (`SPV.eng`): geprüft, eingerichtet, nicht eingerichtet, Prüfung fehlgeschlagen. Nur eine bestätigte Auskunft ohne Fehler gilt als „nicht eingerichtet“: dann steht am Import „Die Schachtrainer Engine ist hier nicht eingerichtet.“, der Import öffnet eine Erklärung und sendet nichts. Verspätete Prüfungen werden verworfen. Die Freischaltung hat Vorrang.
 - Auf dem Handy bringt das ausdrückliche Öffnen der Einrichtung „Gegner wählen“ samt Kategorie ins Sichtfeld (`#splisth`). Die Wahl eines spielbaren Gegners führt zu Farbe, Zeit und Start, Abbruch gibt den Fokus an den Auslöser zurück. Direkte Herausforderungen und Statusaktualisierungen springen nicht. Fokussierte Aktionen bleiben über der festen Navigation (`scroll-margin`).
 
+### Zugleiste unter jedem Brett
+
+**Verbindlich für alle Bretter** (René, 26.12.2026): Direkt unter dem Brett steht immer dieselbe Zugleiste (`#nav`, in der Analyse `#znav`): Anfang, zurück, Regler, Zug, vor, Ende, Brett drehen. **Am Handy, bis 699 px, steht statt des Reglers ⋯** (`.krMehr`, `krAuf`): Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg, damit darunter Platz bleibt. Beim ersten Mal ist das Menü zu, danach merkt sich das Gerät die Wahl (`ot-kreise`). Der goldene Knopf bleibt auch dann sichtbar, sonst käme man nicht weiter. Wartet hinter ⋯ eine Nachricht oder ein Remisangebot, trägt es einen Punkt. In der Analyse erscheint mit den Kreisen auch der Regler mit den wichtigen Momenten. Ab 700 px gibt es kein ⋯, Regler und Kreise stehen immer da. Gibt es nichts zu blättern, bleibt sie stehen und die Pfeile sind blass (`navUi`). Der Regler lässt sich antippen (`navZu`). In der Zugleiste steht nie etwas anderes, der goldene Knopf zum Weitergehen gehört in die Kreise. `tests/design-browser.cjs` prüft beides an jedem Brett.
+
+### Kreise unter jedem Brett
+
+**Verbindlich für alle Bretter** (René, 26.12.2026): Direkt unter dem Brett, nach der Zugleiste, steht genau eine Reihe runder Knöpfe von 44 px (`#spKreise`, in der Analyse `#zkreise`, `71b-partiekreise.js`). Ein neues Brett bekommt keine eigene Leiste. Darunter folgen Auftrag, Sprechblase und Rückmeldung.
+
+- **Reihenfolge:** Trainer, elektronisches Brett, Werkzeuge, in Botpartien zuletzt die bisherigen Partien. Passt nicht alles, wird gewischt.
+- **Werkzeuge** sind Zeichen ohne Text, ihr Name steht in `title` und `aria-label` (`toolCaption`, `krKnopf`). Neues Wort, neues Zeichen: in `KR_ZEICHEN` eintragen. Ein offenes Werkzeug trägt den braunen Rand.
+- **Höchstens ein goldener Knopf.** Führt er zum nächsten Schritt, behält er in den Lernansichten seinen Text und füllt den Rest der Reihe.
+- **Trainer:** nur wo man ihn abschalten kann, also in Botpartien und in der Vorbereitung auf einen Gegner. Ein Tipp schaltet ihn aus, der nächste führt zur Auswahl. Beim Lernen führt er immer, gegen echte Gegner hilft er nie.
+- **Elektronisches Brett:** ohne Verbindung öffnet der Kreis die Auswahl, verbunden trägt er braunen Rand und Häkchen. Kann der Browser kein Bluetooth, fehlt er.
+- **Bisherige Partien** gegen diesen Bot, neueste zuerst, höchstens zwölf: 1, ½ oder 0 aus deiner Sicht, die kleine Lupe heißt ausgewertet. Ein Tipp öffnet die Analyse, zurück geht es in die laufende Partie. Gewonnen braun gefüllt, remis neutral, verloren als Umriss. Kein Rot, kein Grün.
+- „Du spielst Weiß“ entfällt sichtbar in Botpartien, das zeigt das Brett. Die Zugzahl steht neben dem Titel.
+
+### Der Trainer spricht in seiner Sprechblase
+
+Was der Trainer an einem Brett sagt, steht nie als bloßer Text da, sondern in seiner Blase mit Gesicht, Namen und ✕ (René, 26.12.2026). Überschrift und Farbe am Zug stehen darüber. Analyse (`#zcob`) und Lernkarten (`#ocob`) nutzen dafür `blasePaint`, das Gesicht zeigt, wie es läuft. Aussagen ohne Sprecher, etwa zum Stand einer Partie gegen Freunde, bleiben schlichter Text.
+
+### „Neue Partie“ gegen Freunde
+
+Neben einer Partie gegen Freunde stehen „Neue Partie“ und die anderen Partien nicht unter dem Brett, sondern hinter dem Pluszeichen in der runden Reihe (`mtNeu`, René, 26.12.2026). Ein Tipp öffnet das Suchfeld (`#krSuche`): am Handy über der ganzen Knopfreihe, ab 700 px direkt darunter. Rechts darin schließt ein kleines ✕. Treffer und Partien stehen darunter, ein Tipp auf einen Namen fordert heraus. Offen ist immer nur eins: Chat, Werkzeug oder „Neue Partie“.
+
+### Höchstens drei Zeilen
+
+Jede Sprechblase zeigt höchstens drei Zeilen Rede, auch bei Trainer und Bots (René, 26.12.2026). Längere tragen am Ende der letzten Zeile das Aufklappzeichen (`.comore`, 44 px). `coClamp` erledigt das für alle Blasen von selbst. Knöpfe, Aufklappzeilen, Lösung und Zugrecht zählen nicht mit und bleiben sichtbar. Aufgeklappt bleibt eine Blase, bis sie etwas Neues sagt. Die Stimme liest immer den ganzen Text.
+
+### Chat mit Freunden
+
+Der Chat mit einem Menschen aus der Nextcloud sieht aus wie der mit Bots und Trainer (René, 26.12.2026): Der Gegner spricht links in der Bot-Blase (`.obub`), du rechts in der Trainer-Blase (`.cobub`), daneben das Profilbild aus der Nextcloud. Das Eingabefeld steht darunter. Jede Nachricht zeigt höchstens drei Zeilen, längere tragen in der Blase das Aufklappzeichen (`.tchAuf`). Die Liste ist mindestens so hoch wie die letzten beiden Nachrichten (`tchMass`), ältere scrollen unter Menü und Brett. Am Handy passen Brett, Menü, die letzten beiden Nachrichten und die Eingabe zusammen auf den Bildschirm.
+
+### Chats und Sprechblasen schließen
+
+Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕ (René, 26.12.2026). In `#otext` setzt es `sayMalen` von selbst, neue Ansichten brauchen nichts dafür. Geschlossen bleibt eine Blase, bis sie etwas Neues sagt. Beim Chat mit Freunden steht links davon das Zeichen `expand`, es öffnet das Gespräch in Talk.
+
+### Elektronische Bretter
+
+- Die App spricht nur mit `BG` (`71-brettgeraet.js`). Was eine Marke besonders macht, steht in ihrem Treiber (`BG_TREIBER`): Namen, Merkmale, Startbefehle, `lesen` und `licht`. Eine neue Marke ist ein neuer Eintrag, sonst ändert sich nichts.
+- Eine Stellung ist immer eine Zeile aus 64 Zeichen, a8 bis h1. „?“ heißt besetzt, für Bretter, die nur Belegung melden.
+- Zwei Wege (Wunsch von René, 26.12.2026): **Bluetooth-Knopf** (`bgKnopf`) rechts neben „Spielen“, auf der Karte des Gegners und in der Einrichtung. Er verbindet sofort, man bleibt beim Gegner. Verbunden trägt er den braunen Rand wie jede Auswahl und ein kleines Häkchen in der Ecke, nie Grün, und öffnet die Seite des Bretts.
+- **Kachel „E-Brett“** (`brett`) in der Reihe Plattformen, vor der Pluskarte: Brett auswählen, verbinden, dann geht es von selbst oben auf „Spielen“ weiter zur Gegnerwahl.
+- Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst fehlt der Knopf, und die Kachel erklärt, was zu tun ist.
+
 ### Profil und Entwicklung
 
 - „Deine Entwicklung“ ist eine Karte in der Reihe „Üben“, Woche und Kurven stehen in der Karte „Verlauf“. Die sieben lokalen Kalendertage einschließlich heute verwenden dieselbe Quelle wie der Trainingskalender. Haken zeigen Aktivität, keine Spielstärke. Eine Kurve braucht zwei Messpunkte. Elo umfasst bis zu 40 Partien, Genauigkeit bis zu zwölf erfasste Wochen, Taktik bis zu 90 erfasste Tage. Start- und Endwert, Zeitraum und Details bleiben lesbar. Ohne Vergleichswerte folgt ein Hinweis, wie der erste Vergleich entsteht.
@@ -590,7 +634,7 @@ Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemein
 ## 3. Grundwerte und Sprache
 
 - Gold (`--action` mit `--action-ink`) kennzeichnet die sichtbare Hauptaktion einer Gruppe. Braun im hellen und der warme Akzent im dunklen Schema (`--acc`) kennzeichnen Auswahl, Fokus, Symbole und Kurven. Nebenabenteuer und gleichwertige Alternativen bleiben neutral.
-- `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Die Liste nennt feste Schriften vor `system-ui`: Unter Linux wäre das oft eine sehr breite Schrift, mit der Kacheltitel drei Zeilen bräuchten. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
+- `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Am Anfang stehen `-apple-system` für Safari und `BlinkMacSystemFont` für Chrome am Mac, beide sind nötig. Die Liste nennt feste Schriften vor `system-ui`: Unter Linux wäre das oft eine sehr breite Schrift, mit der Kacheltitel drei Zeilen bräuchten. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
 
 Die gemeinsame Quelle ist der Abschnitt „Designsystem“ in [trainer.html](../src/trainer.html). Der Build übernimmt die Grundwerte auch für die Turnierseite.
 

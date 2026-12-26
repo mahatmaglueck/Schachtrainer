@@ -13,6 +13,7 @@ const TCH = {
   busy: false,
   run: 0,
   draft: '',
+  auf: new Set(),
 };
 function tchOn() {
   const N = window.__NC || {};
@@ -79,6 +80,7 @@ function tchReset() {
     err: '',
     loaded: false,
     draft: '',
+    auf: new Set(),
   });
   $('mtchat')?.replaceChildren();
 }
@@ -134,6 +136,7 @@ async function tchConnect(opp) {
     TCH.loaded = true;
     TCH.err = '';
     tchRender();
+    if (TCH.open && tchSmall()) $('mtchatf').scrollIntoView?.({ block: 'nearest' });
     tchPoll(run);
   } catch (e) {
     if (run !== TCH.run) return;
@@ -211,6 +214,9 @@ async function tchSend() {
   TCH.busy = false;
   tchRender(true);
 }
+// Profilbild aus der Nextcloud über dem Zeichen: Lädt es nicht, bleibt das Zeichen stehen.
+const tchBild = (uid, me) =>
+  `<span class="${me ? 'coav' : 'obav'} tchAv" aria-hidden="true">${icon('user')}${uid ? `<span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(cpBase() + '/index.php/avatar/' + encodeURIComponent(uid).replace(/'/g, '%27') + '/64')}')"></span>` : ''}</span>`;
 function tchRender(scroll) {
   const el = $('mtchat');
   if (!el || el.classList.contains('hide')) return;
@@ -222,7 +228,7 @@ function tchRender(scroll) {
   const list = TCH.msgs
     .map(
       m =>
-        `<li class="${m.me ? 'me' : ''}"><small>${esc(m.me ? T('chat.you') : m.name)}</small><span>${mtMessage(m.text)}</span></li>`,
+        `<li class="${m.me ? 'cobub me' : 'obub'}">${tchBild(m.me ? window.__NC?.uid || HJ.me?.id : TCH.opp, m.me)}<div class="${m.me ? 'cotx' : 'obtx'}"><b>${esc(m.me ? T('chat.you') : m.name)}</b><p>${mtMessage(m.text)}</p><button type="button" class="tchAuf" data-auf="${esc(m.id)}" aria-expanded="${TCH.auf.has(String(m.id))}" aria-label="${esc(T('chat.more'))}" title="${esc(T('chat.more'))}">${icon('chevron')}</button></div></li>`,
     )
     .join('');
   const chat = $('mtchatt');
@@ -235,13 +241,21 @@ function tchRender(scroll) {
       `<em class="mtunread" aria-label="${esc(T('chat.unread', { n: TCH.unread }))}">${TCH.unread}</em>`,
     );
   const ref = $('mtRef')?.checked ? Number($('mtRef').value) : null;
-  const ply = ref ?? mtPly();
+  const ply = ref ?? mtPly(),
+    zug = mtReplay().labels[ply] || '';
+  // Wer gerade ältere Nachrichten liest, bleibt dort stehen. Sonst zeigt die Liste das Ende.
+  const alt = $('mtmsgs'),
+    neu = TCH.msgs[TCH.msgs.length - 1],
+    liest =
+      alt && alt.scrollHeight - alt.scrollTop - alt.clientHeight > 24 && !(neu?.me && neu.id !== TCH.end)
+        ? alt.scrollTop
+        : null;
+  TCH.end = neu?.id;
   el.classList.toggle('mtClosed', !TCH.open);
-  el.innerHTML = `<div class="mtchath"><b id="mtchath">${esc(T('chat.with', { n: name }))}</b>${TCH.token ? `<a class="mtchatx" href="${esc(talk)}" target="_top" rel="noopener">${esc(T('chat.inTalk'))}</a>` : ''}</div>
+  el.innerHTML = `<div class="mtchath"><b id="mtchath">${esc(T('chat.with', { n: name }))}</b>${TCH.token ? `<a class="btn mtchatx" href="${esc(talk)}" target="_top" rel="noopener" aria-label="${esc(T('chat.inTalk'))}" title="${esc(T('chat.inTalk'))}">${icon('expand')}</a>` : ''}<button type="button" class="btn mtchatx" id="mtchatzu" aria-label="${esc(trRaw('Schließen'))}" title="${esc(trRaw('Schließen'))}">${icon('x')}</button></div>
  <div class="mtchatb${TCH.open ? '' : ' hide'}" id="mtchatb">${TCH.err ? `<p class="hint" role="status">${esc(TCH.err)}</p>` : ''}
  <ol class="mtmsgs" id="mtmsgs" aria-live="polite" aria-label="${esc(T('chat.with', { n: name }))}">${list || `<li class="mtnone"><small>${esc(TCH.loaded ? T('chat.empty') : T('chat.loading'))}</small></li>`}</ol>
- <label class="mtCheck"><input type="checkbox" id="mtRef" value="${ply}"${ref == null ? '' : ' checked'}>${icon('link')} ${esc(mtReplay().labels[ply] || '')}</label>
- <form class="mtchatf"  id="mtchatf"><label class="vh" for="mtchatin">${esc(T('chat.write'))}</label><textarea id="mtchatin" rows="2" maxlength="32000" placeholder="${esc(T('chat.write'))}"${TCH.token ? '' : ' disabled'}></textarea><button type="submit" class="btn" id="mtchatgo"${TCH.busy || !TCH.token ? ' disabled' : ''}>${esc(T('chat.send'))}</button></form></div>`;
+ <form class="mtchatf"  id="mtchatf"><label class="tchZug" title="${esc(zug)}"><input type="checkbox" id="mtRef" value="${ply}" aria-label="${esc(zug)}"${ref == null ? '' : ' checked'}>${icon('link')}</label><label class="vh" for="mtchatin">${esc(T('chat.write'))}</label><textarea id="mtchatin" rows="1" maxlength="32000" placeholder="${esc((ref == null ? '' : zug + ' · ') + T('chat.write'))}"${TCH.token ? '' : ' disabled'}></textarea><button type="submit" class="btn pri" id="mtchatgo" aria-label="${esc(T('chat.send'))}" title="${esc(T('chat.send'))}"${TCH.busy || !TCH.token ? ' disabled' : ''}>${icon('forward')}</button></form></div>`;
   const nt = $('mtchatin');
   nt.value = TCH.draft || '';
   nt.oninput = () => {
@@ -249,6 +263,7 @@ function tchRender(scroll) {
   };
   if (keep) nt.focus();
   el.querySelectorAll('[data-jump]').forEach(b => (b.onclick = () => vwSet(+b.dataset.jump)));
+  $('mtchatzu').onclick = () => $('mtchatt').click();
   $('mtchatt').onclick = () => {
     mtPanel('');
     TCH.open = !TCH.open;
@@ -258,7 +273,9 @@ function tchRender(scroll) {
       if (!TCH.token && !TCH.connecting) tchConnect(TCH.opp);
     }
     tchRender(true);
-    $(TCH.open && TCH.token ? 'mtchatin' : 'mtchatt')?.focus();
+    // Am Handy bleibt die Tastatur zu, damit Brett, letzte Nachrichten und Eingabe zusammen zu sehen sind.
+    if (TCH.open && tchSmall()) $('mtchatf').scrollIntoView?.({ block: 'nearest' });
+    $(TCH.open && TCH.token && !tchSmall() ? 'mtchatin' : 'mtchatt')?.focus({ preventScroll: true });
   };
   $('mtchatf').onsubmit = e => {
     e.preventDefault();
@@ -270,8 +287,52 @@ function tchRender(scroll) {
       tchSend();
     }
   };
+  $('mtRef').onchange = () => tchRender();
+  el.querySelectorAll('.tchAuf').forEach(b => (b.onclick = () => tchAuf(b)));
   const ol = $('mtmsgs');
-  if (ol && (scroll || TCH.open)) ol.scrollTop = ol.scrollHeight;
+  tchMass();
+  if (scroll || TCH.open) ol.scrollTop = liest ?? ol.scrollHeight;
+}
+// Jede Nachricht zeigt drei Zeilen, längere bekommen das Aufklappzeichen. Die Liste ist so hoch wie die letzten beiden, ältere scrollen unter das Menü.
+function tchMass() {
+  const ol = $('mtmsgs'),
+    li = ol ? [...ol.querySelectorAll('li:not(.mtnone)')] : [];
+  if (!li.length || !ol.clientHeight) return;
+  for (const e of li) e.classList.remove('lang', 'auf');
+  const lang = li.filter(e => e.querySelector('p').scrollHeight > e.querySelector('p').clientHeight + 2);
+  for (const e of lang) {
+    e.classList.add('lang');
+    e.classList.toggle('auf', TCH.auf.has(e.querySelector('.tchAuf').dataset.auf));
+  }
+  const zwei = li.slice(-2),
+    h = zwei[zwei.length - 1].getBoundingClientRect().bottom - zwei[0].getBoundingClientRect().top;
+  ol.style.setProperty('--ui-height', Math.ceil(h) + 'px');
+}
+function tchAuf(b) {
+  const ol = $('mtmsgs'),
+    li = b.closest('li'),
+    id = b.dataset.auf,
+    auf = !TCH.auf.has(id);
+  TCH.auf[auf ? 'add' : 'delete'](id);
+  b.setAttribute('aria-expanded', String(auf));
+  tchMass();
+  const o = ol.getBoundingClientRect(),
+    r = li.getBoundingClientRect();
+  if (r.top < o.top || r.height > o.height) ol.scrollTop += r.top - o.top;
+  else if (r.bottom > o.bottom) ol.scrollTop += r.bottom - o.bottom;
+}
+try {
+  let w0 = 0;
+  new ResizeObserver(() => {
+    const w = $('mtchat').clientWidth;
+    if (w === w0) return;
+    w0 = w;
+    tchMass();
+    const ol = $('mtmsgs');
+    if (ol) ol.scrollTop = ol.scrollHeight;
+  }).observe($('mtchat'));
+} catch (e) {
+  stErr(e);
 }
 // Beim Verlassen der Freundespartie den Chat schließen (kein Abruf im Hintergrund).
 function tchLeave() {

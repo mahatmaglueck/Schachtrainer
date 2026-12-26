@@ -113,7 +113,7 @@ async function one(browser,out,width,height,theme,lang){
    await p.locator('#lgGo').click();await p.locator('#lgNote').filter({hasText:/gibt es bei Lichess nicht/}).waitFor();assert.equal(await p.evaluate(()=>document.activeElement.id),'lgUser')
    await p.locator('#lgUser').fill('fuchs');await p.locator('#lgGo').click();await p.waitForFunction(()=>LG.ask==='abcd1234');await shot('warten');F.ask.write('{"done":"declined"}\n');await p.locator('#lgNote').filter({hasText:/abgelehnt/}).waitFor()
    const n=F.log.filter(x=>/cancel/.test(x.p)).length;await p.locator('#lgGo').click();await p.waitForFunction(()=>LG.ask);await p.locator('#lgStop').click();await waitLog(/challenge\/abcd1234\/cancel/,n+1)
-   F.me='black';await p.locator('#lgGo').click();await p.waitForFunction(()=>LG.ask);F.ask.end('{"done":"accepted"}\n');await p.waitForFunction(()=>LG.on);assert.deepEqual(await p.evaluate(()=>[LG.me,flip]),['b',true]);assert.equal(await p.locator('#prepa').innerText(),'Partie abbrechen')
+   F.me='black';await p.locator('#lgGo').click();await p.waitForFunction(()=>LG.ask);F.ask.end('{"done":"accepted"}\n');await p.waitForFunction(()=>LG.on);assert.deepEqual(await p.evaluate(()=>[LG.me,flip]),['b',true]);assert.equal(await p.locator('#prepa').getAttribute('aria-label'),'Partie abbrechen')
    await tap('e7');await tap('e5');assert.equal(await p.evaluate(()=>LG.moves.length),0,'Nur ziehen, wenn man dran ist')
    // Gegner weg: Sieg erst nach Ablauf
    F.moves=['e2e4','e7e5','g1f3'];F.push();F.push({type:'opponentGone',gone:true,claimWinInSeconds:2});await p.locator('#otext').filter({hasText:/In \d Sekunden/}).waitFor();assert.notEqual(await p.locator('#prepb').innerText(),'Sieg beanspruchen')

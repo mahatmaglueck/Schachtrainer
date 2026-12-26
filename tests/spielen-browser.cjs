@@ -29,7 +29,7 @@ module.exports=async function play(browser,out){
    assert.deepEqual(await p.locator('#spside .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['spBots','spFriends','spPlat']);assert.equal(await p.locator('#spielbox .seg.tabs:visible').count(),0)
    const bots=await ids('spBots');assert.deepEqual(bots.slice(0,5),['bot-kai','bot-ben','bot-lotte','bot-vera','bot-b7'],'Erst wer zurück ist, dann zuletzt gespielte');assert.equal(bots.at(-1),'more');assert.equal(new Set(bots).size,bots.length)
    assert.deepEqual(await ids('spFriends'),['friend-nc:anna','friend-nc:carla','friend-lichess:schachfuchs','friend-chesscom:knightrider88','friend-nc:bernd','friend-pgn:<b>karl</b>','invite'],'Dein Zug zuerst, dann die zuletzt gespielten')
-   assert.deepEqual(await ids('spPlat'),['plat-lichess','plat-chesscom','plat-tournament','plus'])
+   assert.deepEqual(await ids('spPlat'),['plat-lichess','plat-chesscom','plat-tournament','brett','plus'])
    if(lang==='de')assert.deepEqual((await p.locator('#spside small').allInnerTexts()).filter(t=>/Zug|Revanche|Gewonnen|Verloren|Remis/.test(t)).slice(0,8).map(t=>t.replace(/\s+/g,' ')),['Revanche','Revanche','Gewonnen','Verloren','Remis','Du bist am Zug','Carla ist am Zug','Gewonnen'])
    assert.equal(await p.locator('#spielbox .btn.pri:visible').count(),1)
    assert.ok(await p.locator('#scur [data-sp=next]').evaluate(b=>{const r=b.getBoundingClientRect(),n=document.querySelector('#sw').getBoundingClientRect();return r.top>=0&&r.bottom<=(n.top>innerHeight/2?n.top:innerHeight)}),'Start ohne Scrollen bei '+at)
@@ -94,7 +94,7 @@ module.exports=async function play(browser,out){
    await mark();await card('plus').click();await p.locator('#spPn').fill('Schachverein');for(const x of ['javascript:alert(1)','http://unsicher.de','https://name:geheim@x.de']){await p.locator('#spPu').fill(x);await p.locator('.spAdd .btn').click();assert.ok(await p.locator('#spPe').innerText());assert.equal(await p.evaluate(()=>spPlats().length),3,'Abgelehnt: '+x)}
    await p.locator('#spPu').fill('mein-verein.de/schach');await p.locator('.spAdd .btn').click();assert.equal(await p.locator('.spOrder li').count(),4);assert.deepEqual(await bad(),[],'Plattformen bei '+at)
    await p.locator('[data-up=chesscom]').click();await p.locator('#spPlatw .pgBack').click()
-   const order=async()=>(await ids('spPlat')).map(x=>x.replace(/own.*/,'own'));assert.deepEqual(await order(),['plat-chesscom','plat-lichess','plat-tournament','plat-own','plus'])
+   const order=async()=>(await ids('spPlat')).map(x=>x.replace(/own.*/,'own'));assert.deepEqual(await order(),['plat-chesscom','plat-lichess','plat-tournament','plat-own','brett','plus'])
    // Ziehen mit der Maus ordnet, öffnet nichts und bleibt gespeichert. Alt und Pfeil geht auch.
    await shelf('spPlat').evaluate(e=>{e.scrollLeft=0;e.scrollIntoView({block:'center'})});const A=await card('plat-chesscom').boundingBox(),B=await card('plat-lichess').boundingBox()
    await p.mouse.move(A.x+30,A.y+40);await p.mouse.down();await p.mouse.move(A.x+60,A.y+40,{steps:3});await p.mouse.move(B.x+B.width-10,B.y+40,{steps:8});await p.mouse.up();await p.waitForTimeout(60)

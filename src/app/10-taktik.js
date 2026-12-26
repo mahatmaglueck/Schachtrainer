@@ -543,8 +543,6 @@ function tacCard() {
     if (c.pace && TC.state === 'try') lessonTimer(c);
   }
   tacRate();
-  // Frage und Erklärung stehen immer ganz da.
-  $('otext').querySelector('.clamp')?.classList.remove('clamp');
   if (TC.own && (['ownError', 'ownEmpty', 'ownDone'].includes(TC.state) || (TC.state === 'off' && hjMis('own')))) {
     const action =
       TC.state === 'ownError'
@@ -607,7 +605,8 @@ function tacCard() {
   // Fertig: „Nächste Aufgabe“ steht schon groß unter dem Brett, ein Tipp hilft nicht mehr.
   if (!active) {
     $('prepa').classList.add('hide');
-    $('prepb').classList.toggle('hide', tacNavNext());
+    krKnopf('prepb', tacNavNext() ? tacWeiter() : next, true);
+    $('prepb').classList.add('pri');
   }
   if (p?.lp?.privateCard) $('prepshare').classList.add('hide');
   $('prepshare').onclick = () => {
@@ -1124,6 +1123,19 @@ function tacEnd() {
   if (c.free || c.rule != null ? !(c.number < c.total) : tdPlan().P.tasks.find(t => t.action === 'lp')?.done)
     return trainingHome();
   return null;
+}
+// Der goldene Knopf nach der Lösung sagt, was kommt.
+function tacWeiter() {
+  const end = TC.p?.lp?.travel || TC.p?.lp?.capture || TC.own || epRun?.done ? null : tacEnd();
+  return TC.p?.lp && TC.state === 'show'
+    ? T('skill.retry')
+    : TC.p?.lp?.travel || TC.p?.lp?.capture
+      ? lessonNextLabel(TC.p.lp)
+      : epRun?.done
+        ? T('tab.hero')
+        : TC.own
+          ? trRaw('Nächster Fehler')
+          : end?.t || trRaw('Nächste Aufgabe');
 }
 const tacNavNext = () =>
   mode == 'tactic' && !!TC.done && !!window.__SERVER && !(TC.own && TC.own.list && TC.own.i >= TC.own.list.length);

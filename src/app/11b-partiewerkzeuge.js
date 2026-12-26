@@ -23,6 +23,9 @@ function mtMessage(text) {
 }
 function mtToolsReset() {
   MTool = { panel: '' };
+  MT.neu = false;
+  $('so-friends').classList.remove('mtZu');
+  $('krSuche').classList.add('hide');
   $('mtTools').classList.add('hide');
   $('mtTools').replaceChildren();
   clearTacticTools();
@@ -47,13 +50,18 @@ function mtToolbar(d) {
     );
     boardTools(row, 'match');
     $('mtNotes').onclick = () => mtPanel('notes');
-    b.innerHTML = icon('link') + '<span>' + esc(trRaw('Teilen')) + '</span>';
+    toolCaption('prepb', 'link', trRaw('Teilen'));
+    for (const [id, n] of [
+      ['mtchatt', T('mx.chat')],
+      ['mtNotes', T('mx.notes')],
+    ])
+      $(id).title = $(id).ariaLabel = n;
     b.setAttribute('aria-controls', 'mtTools');
     a.classList.remove('pri');
     b.classList.remove('pri');
   }
   const done = d.status === 'done';
-  a.innerHTML = icon(done ? 'chart' : 'flag') + '<span>' + esc(done ? trRaw('Analyse') : T('mx.end')) + '</span>';
+  toolCaption('prepa', done ? 'chart' : 'flag', done ? trRaw('Analyse') : T('mx.end'));
   a.disabled = MT.busy || (done && !rnMatch(d));
   b.disabled = !!MT.busy;
   $('mtchatt').classList.toggle('hide', !tchOn());
@@ -83,7 +91,41 @@ function mtToolbar(d) {
   }
   if (!MTool.loading && !MTool.error && !MT.busy && d.rev != null && MTool.loadedPly !== d.uci.length) mtLoad();
 }
+// Immer nur eins offen: Chat, Werkzeug oder „Neue Partie“.
+function mtNeu(auf = !MT.neu) {
+  if (auf && mtHasBar()) mtPanel('');
+  if (auf && TCH.open) {
+    TCH.open = false;
+    tchRender();
+  }
+  MT.neu = auf;
+  MT.q = '';
+  MT.res = [];
+  const f = $('krSuche'),
+    zu = trRaw('Schließen');
+  f.innerHTML = auf
+    ? mtFeld() +
+      `<button type="button" class="btn krZu" aria-label="${esc(zu)}" title="${esc(zu)}">${icon('x')}</button>`
+    : '';
+  mtRender();
+  krPaint();
+  if (!auf) return;
+  mtSuche(f);
+  const weg = () => {
+    mtNeu(false);
+    document.querySelector('[data-kr=neu]')?.focus({ preventScroll: true });
+  };
+  f.querySelector('.krZu').onclick = weg;
+  f.onkeydown = e => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    weg();
+  };
+  $('mtq').focus({ preventScroll: true });
+}
 function mtPanel(panel) {
+  if (MT.neu) mtNeu(false);
   if (panel && TCH.open) {
     TCH.open = false;
     tchRender();

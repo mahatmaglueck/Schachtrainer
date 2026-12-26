@@ -243,12 +243,40 @@ async function capture(browser,width,height,theme){
      const tools=[...document.querySelectorAll('#preprow>button')].filter(visible)
      if(tools.map(b=>b.id).join()!=='prepa,mtchatt,prepb,mtNotes'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
      if(!visible(document.querySelector('#mtRef')))problems.push('Zugbezug fehlt')
+     const talk=document.querySelector('a.mtchatx');if(talk){const r=talk.getBoundingClientRect();if(talk.textContent.trim()||!talk.querySelector('.ic')||!talk.ariaLabel||!talk.title||r.width<43.5||r.height<43.5)problems.push('Weg zu Talk ist kein benanntes Zeichen')}
+     const li=[...document.querySelectorAll('#mtmsgs>li:not(.mtnone)')],lage=e=>{const a=e.querySelector('.tchAv').getBoundingClientRect(),t=e.querySelector('.cotx,.obtx').getBoundingClientRect();return a.width<30?'':a.right<=t.left?'links':a.left>=t.right?'rechts':''}
+     if(!li.length||li.some(e=>lage(e)!==(e.classList.contains('me')?'rechts':'links'))||document.querySelector('#mtchatf').getBoundingClientRect().top<document.querySelector('#mtmsgs').getBoundingClientRect().bottom)problems.push('Chat mit Freunden: Gegner links, du rechts, Eingabe darunter')
+     {const plus=document.querySelector('#krSpiele [data-kr=neu]'),box=$('so-friends');if(!plus?.title||visible(box))problems.push('„Neue Partie“ gehört hinter das Pluszeichen');plus?.click();if(!visible(box)||!visible($('mtq'))||visible(document.querySelector('#mtmsgs')))problems.push('Pluszeichen öffnet „Neue Partie“ nicht');document.querySelector('#krSuche .krZu').click();if(visible(box)||visible($('krSuche')))problems.push('✕ schließt die Suche nicht');document.querySelector('#mtchatt').click()}
+     const chat=document.querySelector('#mtchat');document.querySelector('#mtchatzu').click();if(!chat.classList.contains('mtClosed')||visible(document.querySelector('#mtmsgs')))problems.push('✕ schließt den Chat nicht');document.querySelector('#mtchatt').click();if(chat.classList.contains('mtClosed'))problems.push('Chat öffnet nicht wieder');window.scrollTo(0,0)
     }
     const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
      if(w<size-0.1||h<size-0.1)problems.push([el.id||el.className,el.textContent.slice(0,24),w,h])
+    }
+    // Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕, groß genug und mit Namen.
+    // Höchstens drei Zeilen Rede je Blase, der Rest hinter dem Aufklappzeichen
+    coClamp();for(const b of [...document.querySelectorAll('.cotx,.obtx')].filter(e=>visible(e)&&!e.closest('#mtmsgs')&&(!e.querySelector('.cotx,.obtx')||e.closest('.an'))&&!e.parentElement.matches('#zcob:not(.an),#ocob:not(.an)'))){
+     const n=blTeile(b).filter(visible).reduce((a,p)=>{const s=getComputedStyle(p);return a+Math.round(p.getBoundingClientRect().height/(parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.4))},0),k=b.querySelector('.comore'),r=k?.getBoundingClientRect()
+     if(n>3||(k&&(r.width<43.5||r.height<43.5||!k.title||r.right>b.getBoundingClientRect().right+1))||(!k&&b.querySelector('.blWeg')))problems.push('Sprechblase zeigt '+n+' Zeilen: '+b.textContent.slice(0,40))}
+    for(const [flaeche,kreuz] of [['#otext .cobub>.cotx','.sayx'],['#otext .obub>.obtx:has(p)','.sayx'],['#cobub:not(.hide)>.cotx','.sayx'],['#zcob.an>.cotx','.sayx'],['#ocob.an>.cotx','.sayx'],['#mtchat:not(.mtClosed)','#mtchatzu'],['#zsheet','.zclose'],['#bdTool .bdIn','[data-x]']])for(const c of [...document.querySelectorAll(flaeche)].filter(visible)){
+     const x=c.querySelector(kreuz),r=x?.getBoundingClientRect(),R=c.getBoundingClientRect();if(!x||!visible(x)||!x.ariaLabel)problems.push('Chat ohne ✕: '+flaeche);else if(R.right-r.right>20||r.top-R.top>28||r.width<43.5||r.height<43.5)problems.push('✕ nicht oben rechts oder zu klein: '+flaeche+' '+[R.right-r.right,r.top-R.top,r.width,r.height].map(Math.round))}
+    // Jedes Brett sieht gleich aus: Brett, Zugleiste mit fünf Tasten und Regler, darunter eine Reihe Kreise. Höchstens ein goldener Knopf.
+    for(const [brett,nav,reihe] of [['.bwrap .bbox','#nav','#spKreise'],['#zen .zbbox','#znav','#zkreise']]){
+     const b=document.querySelector(brett),n=document.querySelector(nav),k=document.querySelector(reihe);if(!b||!visible(b)||document.body.classList.contains('spsel')||document.body.classList.contains('gameEnd'))continue
+     if(!visible(n)||[...n.querySelectorAll('.zarr:not(.krMehr)')].filter(visible).length<4||!!visible(n.querySelector('.krMehr'))!==innerWidth<700||innerWidth>=700&&!visible(n.querySelector('.ztrack'))||!n.querySelector('.zcur')||nav==='#nav'&&!visible(document.querySelector('#bflip'))){problems.push('Zugleiste fehlt oder ist unvollständig: '+nav);continue}
+     const knoepfe=[...k.querySelectorAll('button')].filter(visible),B=b.getBoundingClientRect(),N=n.getBoundingClientRect()
+     if(N.top<B.bottom-1)problems.push('Zugleiste nicht unter dem Brett')
+     if(knoepfe.length&&innerWidth<700&&(k.getBoundingClientRect().top<N.bottom-1||k.getBoundingClientRect().top-N.bottom>16))problems.push('Kreise nicht direkt unter der Zugleiste')
+     for(const e of knoepfe){const r=e.getBoundingClientRect(),name=e.id||e.className;if(e.classList.contains('krText')){if(!e.textContent.trim()||r.height<43.5)problems.push('Knopf ohne Text: '+name)}else if(e.matches('#ztools>.pri')&&innerWidth<700){if(r.height<43.5)problems.push('Goldener Knopf zu flach')}else if(Math.abs(r.width-44)>1||Math.abs(r.height-44)>1||!e.ariaLabel||!e.querySelector('.ic,.krBild,[aria-hidden]'))problems.push('Kein Kreis: '+name+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.ariaLabel||'ohne Namen'))}
+     if(knoepfe.filter(e=>e.matches('.pri')).length>1)problems.push('Mehr als ein goldener Knopf in den Kreisen')
+     // ⋯ am Handy: zu ist höchstens der goldene Knopf zu sehen, auf sind alle wieder da. Am Rechner ändert sich nichts.
+     if(innerWidth<700){const m=n.querySelector('.krMehr'),da=()=>[...k.querySelectorAll('button')].filter(visible),vorher=da().length;m.click()
+      if(m.getAttribute('aria-expanded')!=='false'||da().some(e=>!e.matches('.pri'))||da().length!==knoepfe.filter(e=>e.matches('.pri')).length)problems.push('⋯ schiebt die Kreise nicht weg: '+da().map(e=>e.id||e.className))
+      if(!da().length&&k.getClientRects().length)problems.push('Leere Reihe bei geschlossenem Menü')
+      m.click();if(da().length!==vorher||m.getAttribute('aria-expanded')!=='true')problems.push('⋯ holt die Kreise nicht zurück')}
+     if([...document.querySelectorAll('#preprow,#playrow,#drillrow')].some(e=>visible(e)&&!e.closest('#spKreise')))problems.push('Eigene Leiste neben den Kreisen')
     }
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
     if(document.querySelector('#zimp'))problems.push('Import im Zahnrad')
@@ -264,7 +292,10 @@ async function capture(browser,width,height,theme){
     {const solved=(typeof P!=='undefined'&&P&&P.state==='solved')||(typeof TC!=='undefined'&&TC&&TC.state==='solved')
      if(solved)for(const f of document.querySelectorAll('.cofly .cofav,.cofly .cofbub')){if(!visible(f))continue;const r=f.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top)problems.push('Trainerbild verdeckt die gelöste Stellung')}}}
     for(const bub of document.querySelectorAll('.cofbub')){if(!visible(bub))continue;const r=bub.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top&&/Gelöst|Auf Anhieb|Stark|Gefunden/.test(bub.textContent))problems.push('Lob verdeckt die Lösung')}}
-    {const av=document.querySelector('#zcoav');if(av&&visible(av)&&!getComputedStyle(av).backgroundSize.split(',').every(x=>x.trim()==='cover'))problems.push('Trainerbild neben Gelöst nicht ausgefüllt')}
+    for(const id of ['zcob','ocob']){const b=document.getElementById(id);if(!b||!visible(b)||!b.classList.contains('an'))continue
+     const av=b.querySelector('.krBild');if(!visible(av)||av.getBoundingClientRect().width<30||!getComputedStyle(av).backgroundSize.split(',').every(x=>x.trim()==='cover')||!b.querySelector('.cotx>b').textContent.trim())problems.push('Trainer ohne Gesicht oder Namen: '+id)}
+    {const gr=[...document.querySelectorAll('.cotx>b,.obtx>b')].filter(visible).map(e=>getComputedStyle(e).fontSize),xs=getComputedStyle(document.documentElement).getPropertyValue('--fs-xs').trim(),t=document.createElement('i');t.style.fontSize=xs;document.body.append(t);const soll=getComputedStyle(t).fontSize;t.remove();if(gr.some(g=>g!==soll))problems.push('Name in der Sprechblase nicht überall gleich groß: '+gr)}
+    if((mode==='study'&&$('otext').textContent.trim()&&!document.querySelector('#ocob.an'))||(Z.open&&['analysis','puzzle'].includes(Z.mode)&&visible(document.querySelector('#zen .zcard'))&&!document.querySelector('#zcob.an')))problems.push('Trainer spricht nicht in seiner Sprechblase')
     const zenOn=document.body.classList.contains('zen1')||document.body.classList.contains('zen2'),zv=document.querySelector('#zen .zbbox')
     if(innerWidth>=700&&zv&&visible(zv)){if(!zenOn)problems.push('Analyse ab 700 px ohne Brettlayout')
      const bx=document.querySelector('#zen .zbbox').getBoundingClientRect(),k=bx.width
@@ -475,7 +506,7 @@ async function capture(browser,width,height,theme){
     if(await page.evaluate(()=>{
      const tools=[...document.querySelectorAll('#ztools button')].filter(el=>el.getClientRects().length)
      return tools.map(el=>el.id).join()!=='zshow,zchatb,zshare,zgo'||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
-      ||Math.abs(document.querySelector('#zact').getBoundingClientRect().top-document.querySelector('#zboard').getBoundingClientRect().bottom)>16&&innerWidth<700
+      ||Math.abs(document.querySelector('#zact').getBoundingClientRect().top-document.querySelector('#znav').getBoundingClientRect().bottom)>16&&innerWidth<700
     }))issues.push('Puzzle-Werkzeuge nicht unter der Zugleiste')
     const b=page.locator('#zshare')
     await b.focus();await b.press('Enter');await page.locator('#sow #soq').waitFor({state:'visible'})
@@ -511,8 +542,8 @@ async function capture(browser,width,height,theme){
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
      if(STUDY.id==='take'&&!STUDY.done&&$('prepa').textContent!==trRaw('Tipp'))return'Tipp fehlt'
-     if(two!==!!vis(co))return'Mentorzeile '+(two?'fehlt':'überflüssig');if(document.querySelectorAll('#board').length!==1)return'zweites Brett';
-     if(two){const bd=$('board').getBoundingClientRect(),c=co.getBoundingClientRect(),pr=$('preprow').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
+     if(!!$('otext').textContent.trim()!==!!vis(co))return'Name des Mentors gehört genau dann ans Brett, wenn er etwas sagt';if(document.querySelectorAll('#board').length!==1)return'zweites Brett';
+     if(two){const bd=$('board').getBoundingClientRect(),c=(vis(co)?co:$('olabel')).getBoundingClientRect(),pr=$('preprow').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
    if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
      if([...document.querySelectorAll('#hjAtlas .directions button')].map(b=>b.dataset.a).join()!=='pan-left,pan-up,pan-down,pan-right')return'Richtungstasten nicht in Tastaturreihenfolge';
      const a=document.querySelector('#hjAtlas .stop.hero');if(!a)return'Held fehlt';{const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}

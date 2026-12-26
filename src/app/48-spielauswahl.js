@@ -197,16 +197,6 @@ function spCard() {
     spRec(c)
   );
 }
-/* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
-function spMini(c) {
-  if (!c) return '';
-  const res = (SP.res[c.bot ? c.n + '-Bot' : c.n] || []).slice(0, 10);
-  // Name und Stärke stehen bereits in der Gegnerzeile über dem Brett und in der Sprechblase: hier nur die eigene Funktion (bisherige Ergebnisse).
-  return res.length
-    ? `<div class="rres">${esc(stT(['Deine Partien:', 'Your games:']))} ${res.map(chkDot).join('')}</div>`
-    : '';
-}
-
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
 function spLists() {
   const all = gegnerList();
@@ -356,7 +346,7 @@ function spSetupHTML() {
           spRival(c) +
           `<p class="ngl">${esc(stT(['Deine Farbe', 'Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe', 'Your colour']))}">${['w', 'r', 'b'].map(k => `<button type="button" data-spcol="${k}" aria-pressed="${d.col == k}"${d.col == k ? ' class="on"' : ''}>${esc(spColTx(k))}</button>`).join('')}</div>` +
           `<p class="ngl">${esc(stT(['Bedenkzeit', 'Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit', 'Time control']))}">${['off', '5+3', '10+5', '15+10'].map(k => `<button type="button" data-sptc="${k}" aria-pressed="${d.tc == k}"${d.tc == k ? ' class="on"' : ''}>${esc(k == 'off' ? stT(['Ohne', 'None']) : k)}</button>`).join('')}</div>` +
-          `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
+          `<p class="hint">${esc(spTcHint(d.tc))}</p><div class="spGo"><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button>${bgKnopf()}</div><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
     : `<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecialH' : 'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecial' : 'sp.emptyJourney'))}</p>${SPV.grp === 'spezial' && spCanBuild() ? `<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>` : `<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise', 'To the journey'))}</button>`}</div>`;
   const rows = `<div class="tbox">${SPV.grp === 'spezial' ? spBuildRows() + spPending().map(spPendRow).join('') : ''}${list.map(x => spRow(x, d.c)).join('')}</div>`;
   return `<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen', 'Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise', 'spezial', ...(L.fav.length || SPV.grp === 'fav' ? ['fav'] : [])].map(k => `<button type="button" data-spg="${k}" aria-pressed="${SPV.grp == k}"${SPV.grp == k ? ' class="on"' : ''}>${esc(k == 'reise' ? stT(['Reise', 'Journey']) : k === 'fav' ? T('mk.favs') : stT(['Spezial', 'Special']))}</button>`).join('')}</div>${rows}${spArchive(arch, d.c)}</div></div>`;
@@ -428,7 +418,8 @@ function spPaint() {
     stErr(e);
   }
   if (!SPV.sel) {
-    el.innerHTML = spMini(chosen() ? curChar() : null);
+    el.innerHTML = '';
+    krPaint();
     st.classList.add('hide');
     st.innerHTML = '';
     el.classList.remove('hide');

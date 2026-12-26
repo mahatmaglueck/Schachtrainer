@@ -206,8 +206,16 @@ function boardTools(row, kind) {
 function toolCaption(id, symbol, label, description = label) {
   const b = $(id);
   b.title = description;
+  b.classList.remove('krText');
   b.setAttribute('aria-label', description);
-  b.innerHTML = icon(symbol) + '<span>' + esc(label) + '</span>';
+  // „Üben (1)“: Im Kreis bleibt die Zahl als kleine Marke stehen.
+  const n = /\((\d+)\)$/.exec(label);
+  b.innerHTML =
+    icon(symbol) +
+    '<span>' +
+    esc(label) +
+    '</span>' +
+    (n ? `<span class="krZahl" aria-hidden="true">${n[1]}</span>` : '');
 }
 function clearTacticTools() {
   const r = $('preprow');
@@ -227,8 +235,9 @@ function extRow(a, b, primary = 'b') {
   $('prepa').classList.toggle('pri', primary === 'a');
   $('prepb').classList.toggle('pri', primary === 'b');
   $('preprow').classList.remove('hide');
-  $('prepa').textContent = a;
-  $('prepb').textContent = b;
+  krKnopf('prepa', a, primary === 'a');
+  krKnopf('prepb', b, primary === 'b');
+  krPaint();
   const sh = $('prepshare');
   if (sh) {
     sh.classList.toggle('hide', !(mode == 'tactic' && window.__SERVER));

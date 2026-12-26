@@ -309,6 +309,16 @@ const spPlatCards = () =>
       k: x.k,
       go: () => (x.id === 'lichess' && window.__NC ? lgPage() : window.open(x.u, '_blank', 'noopener,noreferrer')),
     }))
+    .concat({
+      id: 'brett',
+      art: { ic: 'bluetooth' },
+      t: T('bg.t'),
+      tk: T('kz.brett'),
+      r: BG.zustand === 'an' ? T('bg.ok', { n: BG.name }) : T('bg.on'),
+      k: T(BG.zustand === 'an' ? 'kz.bt1' : 'kz.bt'),
+      hot: BG.zustand === 'an',
+      go: () => bgPage('', bgGegner),
+    })
     .concat({ id: 'plus', art: { ic: 'plus' }, t: T('sp.addplat'), go: spPlatPage });
 // Hinzufügen, entfernen und ordnen ohne Ziehen
 function spPlatPage() {

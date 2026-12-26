@@ -40,7 +40,7 @@ async function one(browser,out,width,height,theme,lang,fx){
   assert.equal(await p.locator('.tdc').filter({hasText:/^0$/}).count(),0,'Keine nackte Null')
   await p.locator('#bp').click();await wait(300);assert.deepEqual(await mark(),[]);assert.deepEqual(await heard(),[],'Zurückblättern ist still')
   // 4 · Allein gelöst, gezogen statt getippt und mit Schlag: sofort hörbar, danach Sterne
-  await p.locator('#navnext').click();await p.waitForFunction(()=>TC.state==='try'&&TC.p.id==='t2');await wait(400);await heard()
+  await p.locator('#prepb').click();await p.waitForFunction(()=>TC.state==='try'&&TC.p.id==='t2');await wait(400);await heard()
   await drag('b1','b8');await p.waitForFunction(()=>TC.done);await wait(100);await p.waitForFunction(()=>window.__ton.some(x=>x[0]==='stern'))
   await wait(fx==='voll'?800:300);h=await p.evaluate(()=>window.__ton.map(x=>[x[0],x[1].after??0]))
   if(fx==='voll')assert.ok(await p.locator('.fxl .fxp').count()>=9,'Sterne')

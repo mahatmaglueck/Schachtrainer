@@ -273,10 +273,43 @@ function coClose() {
   coSay('');
   draw();
 }
+/* Jede Sprechblase an einem Brett hat oben rechts ihr ✕ (Wunsch von René, 26.12.2026). Viele Ansichten zeichnen ihre Blasen
+   selbst, deshalb kommt es hier an einer Stelle dazu. Eine geschlossene Blase bleibt beim Neuzeichnen zu, bis sie etwas
+   Neues sagt oder die nächste Aufgabe kommt. Beim Gegner bleibt stehen, wer am Zug ist. */
+const SAYX = {};
+const sayText = e =>
+  [
+    mode,
+    mode === 'tactic' ? TC.p?.id : mode === 'study' ? STUDY.i : '',
+    ...(e.closest('#zen') ? [Z.i, Z.k, Z.mode] : []),
+    e.textContent,
+  ].join('|');
+function sayMalen() {
+  for (const e of document.querySelectorAll('#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx')) {
+    const k = e.parentElement.id || e.classList[0];
+    if (!e.querySelector(':scope>.sayx') && (e.parentElement.id || e.querySelector('p,.thinkQ')))
+      e.insertAdjacentHTML(
+        'afterbegin',
+        `<button type="button" class="sayx" data-sayx="blase" aria-label="${esc(trRaw('Schließen'))}">${icon('x')}</button>`,
+      );
+    const zu = SAYX[k] === sayText(e);
+    if (!zu) SAYX[k] = '';
+    e.parentElement.classList.toggle('sayZu', zu);
+  }
+}
+function sayZu(b) {
+  const e = b.parentElement;
+  SAYX[e.parentElement.id || e.classList[0]] = sayText(e);
+  sayMalen();
+  document.querySelector('.krMehr')?.focus({ preventScroll: true });
+}
+for (const e of [$('otext'), $('ztext')])
+  new MutationObserver(sayMalen).observe(e, { childList: true, subtree: true, characterData: true });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-sayx]');
   if (!b) return;
   if (b.dataset.sayx === 'coach') return coClose();
+  if (b.dataset.sayx === 'blase') return sayZu(b);
   SP.say = '';
   draw();
 });
@@ -287,7 +320,9 @@ function coUi() {
     my = game && !game.game_over() && game.turn() == side && !thinking && !CO.busy;
   const prepV = view == 'gegner' && mode == 'prep',
     r = coPlace();
-  r.classList.toggle('hide', !(prepV || (view == 'spiel' && mode == 'play')));
+  // Zu sehen ist nur sein Kreis unter dem Brett (71b-partiekreise.js), die Zeile bleibt als Schalter dahinter.
+  r.classList.add('hide');
+  krPaint();
   $('coon').checked = CO.on;
   if (CO.on) {
     let a = '';

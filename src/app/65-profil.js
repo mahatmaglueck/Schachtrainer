@@ -78,9 +78,13 @@ function prHead(D) {
  ${D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
  ${
    main || side
-     ? `<nav class="prActs" aria-label="${esc(D.n)}">${main ? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>` : ''}${D.acts
+     ? `<nav class="prActs" aria-label="${esc(D.n)}">${main ? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>${main[0] === 'play' ? bgKnopf() : ''}` : ''}${D.acts
          .filter(a => a !== main)
-         .map(a => `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`)
+         .map(a =>
+           a[0] === 'look'
+             ? `<button type="button" class="btn prSide" data-pract="look" aria-label="${esc(a[1])}" title="${esc(a[1])}">${icon('search')}</button>`
+             : `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`,
+         )
          .join('')}${side}</nav>`
      : ''
  }${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink() : ''}`;

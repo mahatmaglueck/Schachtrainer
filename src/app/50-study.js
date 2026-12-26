@@ -419,32 +419,21 @@ function studyCard() {
     choice = ['take', 'hold'].includes(s.goal),
     extra = s.phase === 'extra',
     plan = s.plan;
-  // Ab zwei Spalten stehen Mentor, Frage, Hilfe, Aktion und Rückmeldung rechts als eine Gruppe.
-  let co = $('studyco');
-  if (!co) {
-    co = document.createElement('div');
-    co.id = 'studyco';
-    co.className = 'studyCo';
-    $('olabel').parentElement.insertBefore(co, $('olabel').parentElement.firstChild);
-  }
-  {
-    const c = studyCoach();
-    co.innerHTML = `<span class="studyAv" aria-hidden="true"></span><b>${esc(c.n)}</b>`;
-    hjAvEl(co.firstChild, c.id);
-    const mood =
-      s.shown || (s.tip && !s.done)
-        ? 'nachdenklich'
-        : s.done
-          ? s.help
-            ? 'stolz'
-            : 'begeistert'
-          : s.help
-            ? 'besorgt'
-            : '';
-    if (mood)
-      co.firstChild.style.backgroundImage =
-        'url(' + HJ_IMG + 'p-' + c.id + '-' + mood + '.jpg),' + co.firstChild.style.backgroundImage;
-  }
+  // Der Mentor spricht in seiner Sprechblase, sein Gesicht zeigt, wie es läuft.
+  blasePaint(
+    'ocob',
+    true,
+    studyCoach(),
+    s.shown || (s.tip && !s.done)
+      ? 'nachdenklich'
+      : s.done
+        ? s.help
+          ? 'stolz'
+          : 'begeistert'
+        : s.help
+          ? 'besorgt'
+          : '',
+  );
   if (s.goal === 'open') {
     $('oprogtx').textContent = s.i + 1 + ' / ' + s.ids.length;
     $('otrack').replaceChildren();
@@ -1013,16 +1002,6 @@ function studyExtras(extras) {
       go: () => studyStart(kind, entry),
     });
   }
-}
-
-// Die Mentorzeile gehört nur zur Lernprobe.
-{
-  const e0 = extEnter;
-  extEnter = function (m) {
-    const r = e0.apply(this, arguments);
-    if (m !== 'study') $('studyco')?.remove();
-    return r;
-  };
 }
 
 // Profilaussagen bleiben auf die drei tatsächlich geprüften Motive beschränkt.

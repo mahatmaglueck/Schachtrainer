@@ -16,7 +16,8 @@ function bdPanel(id, title, body, onDone, watch) {
   if (stale && !stale.__done) stale.remove();
   const box = $('bdTool'),
     row = $(bdZen() ? 'ztools' : 'preprow');
-  if (box.previousElementSibling !== row) row.after(box);
+  const nach = bdZen() ? row : $('spKreise');
+  if (box.previousElementSibling !== nach) nach.after(box);
   box.innerHTML = `<section class="bdIn" id="${id}" aria-labelledby="${id}-t"><div class="bdH"><b id="${id}-t" tabindex="-1">${title}</b><button type="button" class="btn" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button></div><div class="ced-b">${body}</div></section>`;
   const w = box.firstElementChild,
     tool = opener?.closest('.mtBar') ? opener : null;
@@ -33,7 +34,7 @@ function bdPanel(id, title, body, onDone, watch) {
       BD.open = BD.watch = null;
       box.classList.add('hide');
       box.replaceChildren();
-      if (bdZen()) $('preprow').after(box);
+      if (bdZen()) $('spKreise').after(box);
     }
     if (onDone) onDone(quiet);
     if (!quiet && opener?.isConnected && !BD.open && document.activeElement === document.body)

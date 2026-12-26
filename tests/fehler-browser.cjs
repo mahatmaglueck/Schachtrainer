@@ -37,9 +37,9 @@ async function one(browser,out,width,height,theme,lang){
   // 3 · Leichte zuerst: Schach oder Schlagen mit großem Verlust. Allein gelöst ist behoben und hebt die Wertung.
   await p.locator('[data-mistgo=hang]').click();await ready();assert.equal(await want(),'b1b8');await move('b1b8');await solved();const a=await state();assert.deepEqual([a.ok,a.tr,a.r[1]],[1,1,1]);assert.ok(a.r[0]>1000)
   // Erst falsch, dann richtig: nicht behoben, die Wertung sinkt.
-  await p.locator('#navnext').click();await ready();const u=await want();await p.evaluate(u=>{const g=new Chess(TC.g.fen());mvUci(g,u);window.good=g.fen().split(' ')[0]},u);await move('e1f1');await p.waitForFunction(()=>TC.help&&!TC.busy);await ready();await move(u);await solved();const b=await state();assert.deepEqual([b.ok,b.tr,b.r[1]],[1,2,2]);assert.ok(b.r[0]<a.r[0])
+  await p.locator('#prepb').click();await ready();const u=await want();await p.evaluate(u=>{const g=new Chess(TC.g.fen());mvUci(g,u);window.good=g.fen().split(' ')[0]},u);await move('e1f1');await p.waitForFunction(()=>TC.help&&!TC.busy);await ready();await move(u);await solved();const b=await state();assert.deepEqual([b.ok,b.tr,b.r[1]],[1,2,2]);assert.ok(b.r[0]<a.r[0])
   // Mit Tipp gelöst: ebenfalls noch offen.
-  await p.locator('#navnext').click();await ready();await p.evaluate(()=>tacA());const v=await want();await move(v);await solved();assert.deepEqual([(await state()).ok,(await state()).tr],[1,3])
+  await p.locator('#prepb').click();await ready();await p.evaluate(()=>tacA());const v=await want();await move(v);await solved();assert.deepEqual([(await state()).ok,(await state()).tr],[1,3])
   // 4 · Zurück zur Karte, der Stand stimmt überall und ist gespeichert.
   await p.locator('#trainingBack').click();await p.locator('.miList').waitFor();assert.ok((await p.locator('.miAll').innerText()).includes(await T('mist.fixed',{n:1,m:6})));await p.locator('#mistW .pgBack').click();assert.ok((await pick().innerText()).includes(await T('tr.open',{n:5})));await all();assert.equal(await p.evaluate(()=>Object.keys(JSON.parse(ls.get('ot-hero')).mist.ok).length),1)
   // 5 · Noch einmal: Behobenes kommt nicht wieder. Allein gelöst zählt jetzt, die Wertung bleibt, sonst stiege sie durch Auswendiglernen.
@@ -60,7 +60,7 @@ async function one(browser,out,width,height,theme,lang){
   // Vom Plan ans Brett: genau drei Stellungen, gemischt nach Art, der Fortschritt zählt mit, danach geht der Plan weiter.
   await p.evaluate(()=>{day([['tac',3,true],['end',1]]);goTab('heute')});const own=()=>p.evaluate(()=>{const t=tdPlan().tasks.find(t=>t.action==='own');return[t.solved||0,!!t.done]});await fits('Plan mit eigenen Fehlern');await shot('plan')
   await p.evaluate(()=>{TDL.run=true;trainingLaunch(tdPlan().tasks.find(t=>t.action==='own'))});await ready();assert.deepEqual(await p.evaluate(()=>[TC.own.list.length,TC.own.plan]),[3,true]);await fits('Eigene Stellung aus dem Plan')
-  for(let i=1;i<=3;i++){await move(await want());await solved();assert.deepEqual(await own(),[i,i===3]);if(i<3){await p.locator('#navnext').click();await p.waitForFunction(n=>TC.own.i===n&&TC.state==='try',i+1)}}
+  for(let i=1;i<=3;i++){await move(await want());await solved();assert.deepEqual(await own(),[i,i===3]);if(i<3){await p.locator('#prepb').click();await p.waitForFunction(n=>TC.own.i===n&&TC.state==='try',i+1)}}
   assert.equal(await p.evaluate(()=>mistDue().length),3,'Gelöst und heute versucht ist nicht mehr dran')
   // 9 · Nach einer Woche einmal zur Probe. Gewusst: fertig. Nicht gewusst: wieder offen.
   assert.deepEqual(await p.evaluate(()=>{const M=mistState(),[a,b]=M.q.filter(x=>M.ok[mistKey(x)]),k=mistKey(a),l=mistKey(b),has=x=>mistDue().some(y=>mistKey(y)===x);M.ok[k]=M.ok[l]=hjToday(6);const r=[has(k)];M.ok[k]=M.ok[l]=hjToday(7);r.push(has(k));mistDone(a,'clean');r.push(!!M.re[k],has(k));M.ok[k]=hjToday(30);r.push(has(k));mistDone(b,'retry');r.push(!!M.ok[l],has(l));M.at[l]=hjToday(1);r.push(has(l));return r}),[false,true,true,false,false,false,false,true])

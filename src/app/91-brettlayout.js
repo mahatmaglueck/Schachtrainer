@@ -5,15 +5,13 @@
    nie kopiert. Gemessen wird nur bei Ansichts-, Modus-, Größen- oder Sprachwechsel – nicht beim Zug oder Uhrtick. */
 const BL = {
   ids: [
+    'spKreise',
     'ocard',
-    'preprow',
     'bdTool',
     'mtTools',
     'mtchat',
     'colrow',
-    'drillrow',
     'corow',
-    'playrow',
     'botTools',
     'promo',
     'msg',
@@ -76,7 +74,7 @@ function blPlace(two, on) {
     oc = $('ocard');
   if (tr && pr && oc) {
     if (on) {
-      if (tr.previousElementSibling !== pr) pr.after(tr);
+      if (tr.previousElementSibling !== oc) oc.after(tr);
     } else if (tr.parentElement !== oc) oc.appendChild(tr);
   }
   if (!two && side) side.remove();

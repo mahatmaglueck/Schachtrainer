@@ -420,7 +420,6 @@ function renderPuzzle() {
   $('zev').textContent = '';
   const N = P.list.length;
   if (done) {
-    $('zcoav')?.classList.add('hide');
     ic.innerHTML = icon('chart');
     ic.style.background = 'transparent';
     num.textContent = '';
@@ -440,10 +439,6 @@ function renderPuzzle() {
       lb.textContent = `${me} am Zug`;
       const a = GV.an[P.k],
         mate = pMate() && a.mate ? Math.abs(a.mate) : 0;
-      {
-        const av = $('zcoav');
-        if (av) av.classList.add('hide');
-      }
       renderCommentP(tx, {
         kurz:
           P.msg ||
@@ -462,17 +457,6 @@ function renderPuzzle() {
       ic.textContent = s ? '✓' : '✗';
       ic.style.background = s ? ART.success : ART.error;
       lb.textContent = T('audit.result.' + P.result);
-      // Reaktion des Trainers im Ergebnisfeld neben „Gelöst!“ – nie über der Stellung.
-      {
-        let av = $('zcoav');
-        if (!av) {
-          lb.insertAdjacentHTML('afterend', '<span class="zcoav" id="zcoav" aria-hidden="true"></span>');
-          av = $('zcoav');
-        }
-        const id = coach().id;
-        av.style.backgroundImage = `url(${HJ_IMG}p-${id}-${P.mood || 'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;
-        av.classList.remove('hide');
-      }
       const c = isBook(P.k) ? GV.cm[P.k] : null,
         cc = c && c.src == 'claude' ? c : autoComment(P.k),
         fen0 = GV.fens[P.k];

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.90.0 – 2026-12-26
+
+- Neu zum Ausprobieren: elektronische Schachbretter über Bluetooth, zuerst Chessnut. Unter „Spielen → Plattformen → E-Brett“ oder mit dem Bluetooth-Zeichen neben „Spielen“ verbindest du dein Brett, siehst seine Stellung live und testest die Lichter. Züge vom Brett landen noch nicht in der Partie. Es braucht Chrome oder Edge, am iPhone geht es nicht.
+- Unter jedem Brett stehen jetzt dieselben zwei Reihen: die Zugleiste und darunter runde Knöpfe. Am Handy liegen die Knöpfe hinter ⋯.
+- In Botpartien siehst du deine bisherigen Partien gegen diesen Gegner als Kreise und öffnest sie mit einem Tipp in der Analyse.
+- Dein Trainer spricht überall in seiner Sprechblase, auch in der Analyse und bei den Lernkarten. Jede Blase zeigt höchstens drei Zeilen, den Rest klappst du auf, und ein ✕ schließt sie.
+- Der Chat mit Freunden sieht aus wie der mit den Bots, mit Profilbildern aus deiner Nextcloud. Die letzten beiden Nachrichten sind immer zu sehen.
+- „Neue Partie“ gegen Freunde steckt hinter einem Pluszeichen. Ein Tipp auf den gefundenen Namen fordert heraus.
+
+## 1.89.4 – 2026-12-26
+
+- In Chrome am Mac steht die App wieder in der gewohnten Mac-Schrift.
+- iPhone und iPad: Trainer und Gegner sprechen jetzt schon beim ersten Satz nach dem Öffnen, zum Beispiel auf der ersten Lernkarte.
+
 ## 1.89.3 – 2026-12-26
 
 - „Heute“ am Handy: Holst du die kleine Kachel hervor, bleibt die Karte gleich hoch, nichts springt mehr. Der Satz auf der Karte hat wieder zwei Zeilen Platz, und die Begrüßung ist so groß wie früher.
