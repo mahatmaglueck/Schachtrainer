@@ -2098,7 +2098,11 @@ body.zen2 .bdHead{max-width:var(--zk,560px);margin-left:0}
 /* Ein Vorschlag, ein Bild über die ganze Breite */
 body.spsel #so-list #scur:has(.spHero){display:block;max-width:none}
 @media(min-width:781px){#scur .spHero{min-height:clamp(260px,38dvh,380px);background-position:50% 30%}}
-#scur .spQuick{margin-top:var(--sp-3);justify-content:center}
+/* Partien gegen den Gegner im Bild: nur Rand und Zeichen */
+.spKr{display:flex;gap:var(--sp-2);margin-top:var(--sp-3);overflow-x:auto;scrollbar-width:none}.spKr .kr.kr{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}.spKr .kr .ic.ic{width:20px;height:20px}.spKr .krA{display:none}
+/* Nur Favoriten: ganz rechts in der Titelzeile */
+.tdGroupH .btn.spStern{flex:0 0 44px;width:44px;height:44px;min-height:44px;margin-left:auto;padding:0;display:grid;place-items:center;background:none;color:var(--mute)}.tdGroupH .tdPager:not([hidden])+.btn.spStern{margin-left:0}.spStern .ic{width:20px;height:20px}.spStern.on .ic{fill:currentColor;color:var(--acc)}
+@media(hover:none){.tdGroupH .tdPager:not([hidden])+.btn.spStern{margin-left:auto}}
 /* Alle Seiten beginnen auf derselben Höhe, mit demselben Titel */
 .sphead h2.pvh{font-size:var(--fs-page)}
 body.spsel .sphead{margin-top:var(--sp-2)}#tview,#hview:has(#hjAtlas){padding-top:var(--sp-2)}
@@ -2159,7 +2163,7 @@ body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){d
 .geMore{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;padding:0 var(--sp-1);background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;text-align:left}.geMore .ic{width:20px;height:20px;flex:none}#geExtra{display:grid;gap:var(--sp-3)}#geExtra[hidden]{display:none}
 /* Trainieren: Ausschnitte statt kleiner ganzer Bretter, drei Karten zur Wahl */
 .tdArt .mb.z4{grid-template-rows:repeat(4,minmax(0,1fr));grid-template-columns:repeat(4,minmax(0,1fr))}.tdArt .mb.z5{grid-template-rows:repeat(5,minmax(0,1fr));grid-template-columns:repeat(5,minmax(0,1fr))}.tdArt .mb.z6{grid-template-rows:repeat(6,minmax(0,1fr));grid-template-columns:repeat(6,minmax(0,1fr))}.tdArt .mb.z7{grid-template-rows:repeat(7,minmax(0,1fr));grid-template-columns:repeat(7,minmax(0,1fr))}
-#trPick{margin-top:var(--sp-5)}#trAll{margin-top:var(--sp-4)}
+#trPick{margin-top:var(--sp-5)}#trAll{margin-top:var(--sp-4)}#trAllW{margin-top:var(--sp-3)}#trAllW[hidden]{display:none}
 /* Kachelbilder (42b-bilder.js): derselbe Kreis wie .tdSign, das Merkmal klein am Rand */
 .tdBild{position:relative;display:grid;place-items:center;color:var(--acc);background:repeating-conic-gradient(var(--surf2) 0 25%,var(--surf) 0 50%) 0 0/50% 50%}
 .biK{display:flex;align-items:center;justify-content:center;width:46%;aspect-ratio:1;border-radius:50%;background:var(--card)}.biK .ic{width:56%;height:56%}

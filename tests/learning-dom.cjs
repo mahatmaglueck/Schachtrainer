@@ -77,7 +77,7 @@ function checkHome(w,lang){
  assert.equal(q('.tdhero'),null);assert.equal(q('#today .tdNow,#today .tdhi,#tdcount'),null,'Der Tagesplan steht nur auf Heute')
  assert.equal(q('#today .trHead h2').textContent,w.eval("T('tab.train')"))
  assert.ok(w.document.querySelectorAll('#today .btn.pri').length<=1);assert.equal(w.document.querySelectorAll('#trPick [data-td]').length,3,'Drei Karten zur Wahl');assert.equal(q('#trainingFree'),null)
- q('#trAll').click();assert.deepEqual([...w.document.querySelectorAll('#trRules [data-td]:not([data-td^=trip-])')].map(b=>b.dataset.td),['lpStart','classRule','free-study'])
+ q('#trAll').click();assert.deepEqual([...w.document.querySelectorAll('#trRules [data-td]:not([data-td^=trip-])')].map(b=>b.dataset.td),['lpStart','classRule','free-study',...(q('#trRules [data-td=lpProbe]')?['lpProbe']:[])])
  assert.equal(q('#trainingFree select'),null)
  // Vom Profil zum Plan: Heute, mit dem Fokus auf dem Start
  w.eval('tdGoPlan()');assert.equal(w.eval('view'),'heute');assert.equal(w.document.activeElement.id,'tdgo');assert.ok(portrait)
@@ -270,7 +270,7 @@ async function checkAutoFetch(w,wait){
 function quickStart(w){
  const q=s=>w.document.querySelector(s),quick=q('#scur [data-sp=quick]')
  if(quick)return quick.click()
- q('#scur [data-sp=setup]').click()
+ q('#spside [data-td=more],#scur [data-sp=setup]').click()
  q('#spsetup [data-sp=go]').click()
 }
 async function checkBoardKeyboard(w){
@@ -438,14 +438,14 @@ async function checkOrientC(w){
  const keep={hero:run("JSON.stringify(HJ.s)"),lm:run("ls.get('ot-lm','{}')"),endg:run("ls.get('ot-endg','{}')"),sp:run("ls.get('ot-spsave','')")}
  // 10 · Wiederholen, freies Training in drei Gruppen, Kalender dahinter, Sprunglink bei der Planaktion
  run("HJ.s.study=HJ.s.study||{};HJ.s.study.retry={id:'r1',fen:START_FEN,line:['e2e4'],day:hjToday()};goTab('heute');goTab('train')")
- assert.ok(q('#lpProbe')&&!q('#lpProbe').closest('details,.stgl,.hide'),'Lernprobe direkt erreichbar');assert.ok(q('.trAdvice [data-td=study-retry]'));q('#trAll').click()
- assert.deepEqual(qa('#trRules [data-td]:not([data-td^=trip-])').map(b=>b.dataset.td),['lpStart','classRule','free-study'])
+ assert.ok(q('.trAdvice [data-td=study-retry]'));run('trAll()');assert.ok(q('#trRules [data-td=lpProbe]')&&!q('#trRules [data-td=lpProbe]').closest('details,.stgl,.hide'),'Lernprobe bei den Lernkarten')
+ assert.deepEqual(qa('#trRules [data-td]:not([data-td^=trip-])').map(b=>b.dataset.td),['lpStart','classRule','free-study',...(q('#trRules [data-td=lpProbe]')?['lpProbe']:[])])
  assert.equal(q(':is(#today,#trAllW) :is(details,select,[role=menu])'),null)
  for(const id of ['[data-td=lpStart]','[data-td=classRule]','[data-td=free-study]'])assert(q(id)&&!q(id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
  assert.equal(q('#today :is(#classTrip,#classImport,#classFile,.lpBudget,.vgbox)'),null)
  assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trGames','trTactics','trPhases','trRules'],'Das einzige Fällige steht oben als Empfehlung, nicht doppelt')
  assert.ok(q('.trAdvice [data-td=study-retry]').closest('.trAdvice').compareDocumentPosition(q('#trPick'))&4,'Fälliges zuerst')
- assert.equal(q('.trStart #lpProbe'),null,'Fälliges geht vor: Die Lernprobe steht unten')
+ assert.equal(q('.trStart #lpProbe'),null,'Fälliges geht vor: Die Lernprobe steht bei den Lernkarten')
  q('.trAdvice [data-td=study-retry]').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
  run("goTab('train')");assert.equal(w.document.activeElement.dataset.td,'study-retry','Zurück zur selben Karte')
  assert.equal(run("HJ.s.study.retry===undefined&&HJ.s.study.again.r1.next===hjToday()"),true,'Die alte einzelne Merkung zieht in die Warteschlange um')
@@ -492,9 +492,12 @@ assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
  assert.equal(q('#scur #sprec'),null,'ohne Daten keine Aussage')
  const cand=run('(spNext()?.c||spCand()).id'),cn=run('(spNext()?.c||spCand()).n'),key=run("(c=>c.bot?c.n+'-Bot':c.n)(spNext()?.c||spCand())")
  run(`SP.rec={[${JSON.stringify(key)}]:{w:2,d:1,l:3}};renderChars()`)
- assert.ok(q('#scur .spbtns .btn').compareDocumentPosition(q('#scur #sprec'))&4)
- assert.equal(q('#scur #sprec').textContent,run(`T('sp.rec',{n:${JSON.stringify(cn)},w:2,d:1,l:3})`))
- run("SP.rec={};TV.rt={li:{rapid:{r:2400,n:20}}};renderChars()");assert.ok(q('#scur #sprec').textContent.startsWith(run(`T('sp.cmp.down',{n:${JSON.stringify(cn)},r:''})`).split('(')[0]))
+ if(run('!!spNext()'))assert.ok(!q('#scur #sprec'),'Unter dem Bild steht keine Bilanz');assert.ok(!q('#scur .spKr'),'Ohne gespeicherte Partien keine Kreise')
+ run(`SP.gegen={[${JSON.stringify(key)}]:[{id:7,result:'1-0',my_color:'w',played_at:1},{id:8,result:'1-0',my_color:'b',played_at:1}]};renderChars()`)
+ assert.deepEqual(qa('#scur .spKr button').map(b=>[b.dataset.spkr||b.dataset.kr,b.textContent]),[[cand,''],['7','1'],['8','0']],'Lupe, dann die Partien');if(run('!!spNext()'))assert.ok(!q('#scur .spbtns'),'Kein weiterer Knopf unter dem Bild')
+ run("SP.rec={};SP.gegen={};TV.rt={}")
+ // Der Vergleich mit der eigenen Wertung bleibt in der Einrichtung
+ run(`TV.rt={li:{rapid:{r:2400,n:20}}};spSetup('${cand}')`);assert.ok(q('#spsetup #sprec').textContent.startsWith(run(`T('sp.cmp.down',{n:${JSON.stringify(cn)},r:''})`).split('(')[0]));run("spSetupClose()")
  run("TV.rt={}")
  // Gegnerwechsel in der Einrichtung aktualisiert den Text
  run(`SP.rec={[${JSON.stringify(key)}]:{w:1,d:0,l:0}};spSetup('${cand}')`);assert.ok(q('#spsetup #sprec').textContent.includes(cn))
@@ -1939,7 +1942,7 @@ async function checkPlaySide(w){
   // Alle offenen Rivalen, die am längsten wartenden zuerst
   run("window.__lock=hjLocked;hjLocked=()=>false;HJ.s.riv={};RV_IDS.forEach((x,i)=>HJ.s.riv[x]={lv:0,next:100-i});ls.set('ot-spsave','');SPV.d=null;renderChars()")
   assert.deepEqual(all('#spBots [data-td]').filter(b=>b.querySelector('.hot')).map(b=>b.dataset.td.slice(4)),run('JSON.stringify([...RV_IDS].reverse())').match(/\w+/g))
-  q('#scur [data-sp=setup]').click();run("SPV.grp='reise';spRender()")
+  q('#spside [data-td=more],#scur [data-sp=setup]').click();run("SPV.grp='reise';spRender()")
   assert.equal(all('#spsetup .rvTag').length,run('RV_IDS.length'),'Alle anderen stehen in der Gegnerliste')
   run("hjLocked=window.__lock;HJ.s.riv={};SPV.d=null;ls.set('ot-spsave','');renderChars()")
   // Die Reise zeigt keine Rückkehrer
@@ -2540,12 +2543,12 @@ async function checkSpecial176(w){
  run('stgCur=window.__stg176;stgAllSet(true);api=window.__api176')
  // 05: Handy – ausdrücklich öffnen bringt „Gegner wählen“ ins Sichtfeld, Auswahl führt zu Farbe/Zeit/Start, Abbruch zum Auslöser
  run("window.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});SPV.d=null;spRender()")
- q('#scur [data-sp=setup]').focus();q('#scur [data-sp=setup]').click()
+ q('#spside [data-td=more],#scur [data-sp=setup]').focus();q('#spside [data-td=more],#scur [data-sp=setup]').click()
  assert.equal(w.document.activeElement,q('#splisth'),'Überschrift der Auswahl fokussiert')
  // Zeile öffnet die Charakterkarte, „Spielen“ dort die Einrichtung genau dieses Gegners
  q(`#spsetup [data-spc="${V}"]`).click();assert.ok(q('#cpw:not(.hide) [data-pract=look]'));q('#cpw [data-pract=setup]').click();assert.equal(w.document.activeElement,q('#spcfgh'))
  run("SP.bots=[{id:8,site:'lichess',name:'Zug',status:'running',progress:5}];spBotsUpdate()");assert.equal(w.document.activeElement,q('#spcfgh'),'kein Sprung bei Statusaktualisierung')
- run('spSetupClose()');q('#scur [data-sp=setup]').focus();q('#scur [data-sp=setup]').click();q('#spsetx').click();assert.equal(w.document.activeElement,q('#scur [data-sp=setup]'),'Fokus zurück zum Auslöser')
+ run('spSetupClose()');q('#spside [data-td=more],#scur [data-sp=setup]').focus();q('#spside [data-td=more],#scur [data-sp=setup]').click();q('#spsetx').click();assert.equal(w.document.activeElement,q('#spside [data-td=more],#scur [data-sp=setup]'),'Fokus zurück zum Auslöser')
  run(`rvChallenge('${V}')`);assert.equal(w.document.activeElement,q('#spcfgh'),'direkte Herausforderung behält ihren Ablauf')
  }finally{
   run(`api=window.__api176;window.__SERVER=window.__srv176;SP.bots=window.__bots176;window.matchMedia=window.__mm176;stgCur=window.__stg176;window.__postFail=null;SPV.d=null;SPV.last={};SPV.eng='checking';engHint.done=0`)
@@ -2609,11 +2612,11 @@ async function checkPlaySelection(w){
  q('#spback').click()
  assert.ok(sel()&&!run('ckOn()'))
  assert.equal(q('#scur .spInvitation'),null)
- assert.equal(q('#spside .tdCard').dataset.td,'resume','Laufende Partie steht vorn bei den Bots');assert.ok(q('#scur [data-sp=next]')&&q('#scur [data-sp=setup]'))
+ assert.equal(q('#spside .tdCard').dataset.td,'resume','Laufende Partie steht vorn bei den Bots');assert.ok(q('#scur [data-sp=next]')&&!q('#scur [data-sp=setup]'))
  assert.match(q('#spside [data-td=resume] .tdtx').textContent,/^LotteDu bist am Zug$/,'Zwei Zeilen: Gegner und wer dran ist');assert.match(run("spBots().find(x=>x.id==='resume').r"),/Du bist am Zug · 3\. Zug/)
  assert.match(run("spBots().find(x=>x.id==='resume').r"),/9:42 verbleibend/)
  // Einrichtung ansehen, Gegner, Farbe und Zeit ändern und abbrechen: Stand bleibt
- q('#scur [data-sp=setup]').click()
+ q('#spside [data-td=more],#scur [data-sp=setup]').click()
  assert.ok(!hidden('#spsetup')&&hidden('#scur')&&!hidden('#spsetx'))
  assert.equal(w.document.querySelectorAll('#spsetup .btn.pri').length,1)
  q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sptc="5+3"]').click()
@@ -2673,7 +2676,7 @@ async function checkPlaySelection(w){
  assert.ok(sel()&&hidden('#spsetup')&&run("ls.get('ot-spsave','')")===save)
  assert.equal(run("ls.get('ot-ngcol','w')+'|'+CK.tc"),'w|off')
  // Start mit vorhandener Partie: erst Bestätigung; Kreuz und Escape lassen alles unverändert. „Zur Partie“ prüft fenster-browser.cjs
- q('#scur [data-sp=setup]').click();q('#spsetup [data-sp=go]').click()
+ q('#spside [data-td=more],#scur [data-sp=setup]').click();q('#spsetup [data-sp=go]').click()
  assert.ok(q('#askw')&&!hidden('#askw')&&sel())
  q('#askw [data-x]').click()
  assert.ok(hidden('#askw')&&sel()&&run("ls.get('ot-spsave','')")===save)
@@ -2724,7 +2727,7 @@ async function checkPlaySelection(w){
  q('#spback').click();q('#spside [data-td=resume],#scur [data-sp=resume]').click()
  assert.equal(run('game.__notes[2]'),'Mein Plan')
  // Ersetzen nach Bestätigung startet genau eine neue Partie
- q('#spback').click();q('#scur [data-sp=setup]').click();q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sp=go]').click()
+ q('#spback').click();q('#spside [data-td=more],#scur [data-sp=setup]').click();q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sp=go]').click()
  q('#askw [data-yes]').click()
  assert.ok(!sel()&&hidden('#askw'))
  assert.equal(run("game.history().length<=1"),true)
@@ -3122,8 +3125,9 @@ async function checkRules189(w,wait){
  assert.ok(text().includes(run("lehrSie(T('lp.why4'))"))&&text().includes(run("lehrSie(T('lp.limit4'))")))
  // Lernprobe: ein Klick öffnet die Stellung.
  run("goTab('train')")
- if(q('#lpProbe')){
-  q('#lpProbe').click()
+ run('trAll()')
+ if(q('#lpProbe')||q('[data-td=lpProbe]')){
+  (q('#lpProbe')||q('[data-td=lpProbe]')).click()
   await wait(()=>run("view==='taktik'&&TC.p?.lp?.probe===true||view==='taktik'&&!!TC.p?.lp?.probe"))
  }
  assert.equal(run("tdText({action:'lp',probe:true,cards:[],solved:0,target:12}).f"),run("T('lp.aim')"))

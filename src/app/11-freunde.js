@@ -1,4 +1,4 @@
-/* ================= Spielen → Freunde: Fernschach gegen andere Nextcloud-Benutzer ================= */
+/* ================= Spielen → Gegner: Fernschach gegen andere Nextcloud-Benutzer ================= */
 const MT = {
   id: null,
   d: null,

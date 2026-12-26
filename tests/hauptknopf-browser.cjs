@@ -26,7 +26,7 @@ module.exports=async function hauptknopf(browser,out){
    await p.evaluate(()=>{HJ.diary=true;hjRender()});await tab('held');await reise('vom Tagebuch')
    await p.evaluate(()=>{jrOpen('dorf');mgStart('bauern')});await p.waitForFunction(()=>view==='mini');await tab('held');await reise('vom Minispiel')
    // Die übrigen Bereiche konnten es schon.
-   await tab('train');await p.locator('#trAll').click();await p.locator('#trAllW').waitFor();await tab('train');await p.locator('#trAllW').waitFor({state:'hidden'});assert.ok(await p.locator('#trAll').isVisible())
+   await tab('train');await p.locator('#trAll').click();await p.locator('#trainingFree').waitFor();await tab('train');await p.locator('#trainingFree').waitFor({state:'detached'});assert.ok(await p.locator('#trAll').isVisible())
    await tab('trainer');await p.locator('#prMine [data-prtab=games]').click();await tab('trainer');await p.waitForFunction(()=>PRT.me==='over')
    assert.deepEqual(errors,[])
   }finally{await p.close()}

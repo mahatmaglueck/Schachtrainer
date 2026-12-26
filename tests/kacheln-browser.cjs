@@ -12,7 +12,7 @@ const RULES=[
  [/^(bauern|bs-|lws-plan)/,'bauern'],
  [/^(inbox|study-(take|hold|mate)$|end-|trip-[1-6]$|clock|train-end|lws-end|task-end)/,'puzzle'],
  [/^(free-own|train-own|mist-|gr-|pick-free-own)/,'kraft'],
- [/^(free-(auto|endspiel|gegner)|lernpfad|lpStart|classRule|moves-gm|speed|daily|week|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
+ [/^(free-(auto|endspiel|gegner)|lernpfad|lpStart|lpProbe|classRule|moves-gm|speed|daily|week|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
  [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|lpStart-due|course-n)$/,'zahl'],
  [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch|suche|reise|frieden|wache)$/,'ziel'],
  [/^(rival|episode|ep-|bot-|coach|dev|vg-learn|mini-|calendar$)/,'portrait'],

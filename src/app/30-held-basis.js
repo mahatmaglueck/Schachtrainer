@@ -858,11 +858,30 @@ function hjToast(t, b, nur) {
 }
 /* ---------- Elo: jede Partie gegen einen Gegner zählt, Sieg gibt Punkte, Niederlage kostet Punkte ---------- */
 // Vor der ersten gewerteten Partie ist die Elo nur ein Startwert für die Gegnerwahl.
+function hjEloOwn() {
+  return (HJ.s.eloN || 0) > 0 || HJ.s.eloH?.length > 0 ? HJ.s.elo || null : null;
+}
+/* Deine Elo ist der Mittelwert aller Quellen mit Wertung (Wunsch von René, 26.12.2026). Jede zählt gleich viel und bringt einen Wert mit:
+   Schnellschach, sonst Blitz, sonst klassisch, ab zehn Partien. Eine neue Plattform kommt hier als Zeile dazu.
+   Partien gegen Bots ändern nur HJ.s.elo, den Anteil des Schachtrainers. */
+const ELO_QUELLEN = [
+  ['Lichess', () => eloWert(typeof TV != 'undefined' && TV.rt?.li)],
+  ['Chess.com', () => eloWert(typeof TV != 'undefined' && TV.rt?.cc)],
+  ['Schachtrainer', hjEloOwn],
+];
+const eloWert = x => ['rapid', 'blitz', 'classical'].map(k => x?.[k]).find(w => w?.r && w.n >= 10)?.r || null;
+const hjEloTeile = () => ELO_QUELLEN.map(([n, f]) => [n, f()]).filter(x => x[1]);
 function hjEloShown() {
-  return (HJ.s.eloN || 0) > 0 || HJ.s.eloH?.length > 0 || hjRating() ? HJ.s.elo || null : null;
+  const L = hjEloTeile();
+  return L.length ? Math.round(L.reduce((s, x) => s + x[1], 0) / L.length) : null;
+}
+// Woraus der Mittelwert besteht. Bei einer einzigen Quelle gibt es nichts zu erklären.
+function hjEloMix() {
+  const L = hjEloTeile();
+  return L.length > 1 ? T('pr.mix', { l: L.map(([n, r]) => n + ' ' + Math.round(r)).join(' · ') }) : '';
 }
 function hjEloText() {
-  return String(hjEloShown() ?? '–');
+  return String(hjEloOwn() ?? '–');
 }
 // Solange hier keine Partie gewertet ist, gilt die Wertung vom verbundenen Konto, auch wenn man es erst später verbindet.
 function hjEloInit() {
@@ -920,7 +939,8 @@ function hjEloGame() {
   try {
     hjGameAch(won, draw, c, R);
   } catch (x) {}
-  const txt = (d >= 0 ? '+' : '−') + Math.abs(d) + ' Elo → ' + HJ.s.elo;
+  const txt =
+    (d >= 0 ? '+' : '−') + Math.abs(d) + (hjEloTeile().length > 1 ? ' Elo (Schachtrainer) → ' : ' Elo → ') + HJ.s.elo;
   HJ.eloT = { s: txt, ts: Date.now() };
   hjSave();
   return { d, won, draw, n: c.n, txt, lesson };

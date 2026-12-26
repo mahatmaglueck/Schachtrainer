@@ -274,6 +274,7 @@ $('sw')
     b =>
       (b.onclick = () => {
         TR.back = null;
+        if (TR.offen) trAllZu();
         if (b.classList.contains('on')) tabAgain(b.dataset.v);
         goTab(b.dataset.v);
         if (b.classList.contains('on')) window.scrollTo(0, 0);

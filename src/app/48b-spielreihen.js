@@ -1,6 +1,7 @@
-/* ================= Spielen: Bots · Freunde · Plattformen =================
+/* ================= Spielen: Bots · Gegner · Plattformen =================
    Drei Reihen unter der Startkarte statt drei Reitern. Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js).
-   Bots: wer zurück ist, dann zuletzt gespielte, dann weitere. Freunde: echte Menschen, die zuletzt gespielten vorn.
+   Bots: wer zurück ist, dann zuletzt gespielte, dann weitere. Gegner: echte Menschen, die zuletzt gespielten vorn.
+   Der Stern rechts im Titel zeigt je Reihe nur die Favoriten (Wunsch von René, 26.12.2026), SPV.nur merkt sich das bis zum Neuladen.
    Plattformen: feste und eigene Links, Reihenfolge und eigene Einträge in HJ.s.plat (gleicht sich mit dem Spielstand ab). */
 const SP_BOTS = 10,
   SP_PEOPLE = 12,
@@ -53,21 +54,21 @@ const spResTx = (r, me) => {
 const spProfile = key => cpOpen(key, 'over', SPV.back);
 
 /* ---------- Bots ---------- */
-function spBots() {
+function spBots(nur) {
   const all = allOpp(),
     L = spLists(),
     due = rvDue().filter(id => rvAsks(id) && spOk(spOpp(id))),
     seen = new Set(),
     out = [];
   const add = (c, r, hot, go, k) => {
-    if (!spOk(c) || ARCH.has(c.id) || seen.has(c.id)) return;
+    if (!spOk(c) || ARCH.has(c.id) || seen.has(c.id) || (nur && !FAVS.has(c.id))) return;
     seen.add(c.id);
     out.push({ id: 'bot-' + c.id, art: spArt(c), t: c.n, r, k, hot, go });
   };
   // Die laufende Partie steht vorn. Ohne nächsten Gegner zeigt sie schon die Startkachel (spCard).
   const R = spRaw(),
     rc = R && spOpp(R.c);
-  if (R && spOk(rc) && spNext()) {
+  if (!nur && R && spOk(rc) && spNext()) {
     const n = R.m.length,
       left = R.tc && R.tc !== 'off' && R.ck?.[R.side] != null ? ckFmt(R.ck[R.side]) : '';
     out.push({
@@ -105,11 +106,11 @@ function spBots() {
   for (const c of L.fav.concat(L.reise, L.spezial)) add(c, spElo(c) || spPlace(c), false, () => spProfile(c.id));
   // Rückkehrer stehen immer da, auch wenn es viele sind.
   return out
-    .slice(0, Math.max(SP_BOTS, due.length + 1))
+    .slice(0, nur ? out.length : Math.max(SP_BOTS, due.length + 1))
     .concat({ id: 'more', art: { scene: 'figuren' }, t: T('sp.allbots'), go: () => spSetup(null) });
 }
 
-/* ---------- Freunde: Nextcloud, Lichess, Chess.com und importierte Partien ---------- */
+/* ---------- Gegner: Nextcloud, Lichess, Chess.com und importierte Partien ---------- */
 const SP_SRC = { nc: 'Nextcloud', lichess: 'Lichess', chesscom: 'Chess.com', pgn: 'PGN' };
 async function spPeopleLoad() {
   if (!window.__SERVER || typeof api !== 'function' || SPV.peopleAt > Date.now() - 6e4) return;
@@ -178,9 +179,15 @@ function spPeople() {
   }
   return [...P.values()].sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || b.at - a.at);
 }
-function spFriends() {
+// Seite und Favorit einer Person: ein nachgebauter Spieler hat schon seine eigene Kennung.
+function spPersonKey(p) {
+  const bot = ['lichess', 'chesscom'].includes(p.src) ? pfBot({ site: p.src, name: p.name }) : null;
+  return bot ? 'b' + bot.id : 'pp:' + p.k;
+}
+function spFriends(nur) {
   const out = spPeople()
-    .slice(0, SP_PEOPLE)
+    .filter(p => !nur || FAVS.has(spPersonKey(p)))
+    .slice(0, nur ? undefined : SP_PEOPLE)
     .map(p => {
       const g = p.games?.slice().sort((a, b) => b.at - a.at)[0];
       const r = p.match
@@ -195,9 +202,7 @@ function spFriends() {
         hot: !!p.hot,
         go: () => {
           if (p.match) return mtOpen(p.match.id);
-          const bot =
-            SP_SRC[p.src] && ['lichess', 'chesscom'].includes(p.src) ? pfBot({ site: p.src, name: p.name }) : null;
-          spProfile(bot ? 'b' + bot.id : 'pp:' + p.k);
+          spProfile(spPersonKey(p));
         },
       };
     });
@@ -498,16 +503,32 @@ function spSide() {
     }
   };
   if (view != 'spiel' || !SPV.sel || SPV.d || SPV.tab !== 'list') return drop();
+  const nur = (SPV.nur ||= {}),
+    // Den Stern gibt es, sobald die Reihe jemanden zeigt. „Alle Bots“ und „Freund herausfordern“ zählen nicht.
+    reihe = (id, t, f) => {
+      const da = f().some(x => x.id !== 'more' && x.id !== 'invite'),
+        an = da && !!nur[id],
+        items = f(an);
+      return [
+        id,
+        t,
+        items,
+        da
+          ? `<button type="button" class="btn spStern${an ? ' on' : ''}" data-spnur="${id}" aria-pressed="${an}" aria-label="${esc(T('mk.nur', { t }))}" title="${esc(T('mk.nur', { t }))}">${icon('star')}</button>`
+          : '',
+        an && !items.some(x => x.id !== 'more' && x.id !== 'invite') ? T('mk.leer') : '',
+      ];
+    };
   const G = [
-    ['spBots', 'Bots', spBots()],
-    ['spFriends', T('mt.tab'), spFriends()],
+    reihe('spBots', 'Bots', spBots),
+    reihe('spFriends', T('mt.tab'), spFriends),
     ['spPlat', T('sp.plat'), spPlatCards()],
   ];
-  const html =
-    G.map(([id, t, items]) => tdGroup(id, t, items, true)).join('') + `<p class="hint">${esc(T('fair.live'))}</p>`;
+  const html = G.map(([id, t, items, stern, leer]) => tdGroup(id, t, items, true, '', stern, leer)).join('');
   // Unverändertes bleibt stehen. Sonst ginge beim Nachladen ein Tipp oder der Stand der Reihe verloren.
   if (old?.__html === html) return;
-  const f = old?.contains(document.activeElement) ? document.activeElement.dataset.td : null;
+  const an = old?.contains(document.activeElement) ? document.activeElement.dataset : {},
+    f = an.td ? `[data-td="${CSS.escape(an.td)}"]` : an.spnur ? `[data-spnur="${an.spnur}"]` : '';
   drop();
   $('scur').insertAdjacentHTML('afterend', `<div class="spside" id="spside">${html}</div>`);
   const el = $('spside'),
@@ -525,7 +546,16 @@ function spSide() {
         else if (view === 'spiel' && SPV.sel && SPV.tab === 'list' && !id.startsWith('friend-')) SPV.back = null;
       }),
   );
+  el.querySelectorAll('[data-spnur]').forEach(
+    b =>
+      (b.onclick = () => {
+        const id = b.dataset.spnur;
+        nur[id] = !nur[id];
+        el.querySelector('#' + id + ' .tdShelf').scrollLeft = 0;
+        spSide();
+      }),
+  );
   tdShelfOpen(el, pos);
   spSortBind($('spPlat'));
-  if (f) el.querySelector(`[data-td="${CSS.escape(f)}"]`)?.focus({ preventScroll: true });
+  if (f) el.querySelector(f)?.focus({ preventScroll: true });
 }

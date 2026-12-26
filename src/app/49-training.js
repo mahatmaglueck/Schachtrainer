@@ -368,7 +368,7 @@ function bellPracticeItem(kind) {
   };
 }
 /* ---------- Die Seite: eine Empfehlung, drei Karten zur Wahl, „Alle Übungen“ ----------
-   Die drei Karten passen zu Spielstärke und offenen Aufgaben (trPicks). Alles steht nach Themen sortiert auf der eigenen Seite trAll,
+   Die drei Karten passen zu Spielstärke und offenen Aufgaben (trPicks). Alles andere klappt darunter auf (trAll), nach Themen sortiert,
    gesperrt ist nichts. Bilder: ein Ausschnitt nur bei echten Stellungen, sonst ein eigenes Zeichen je Thema.
    Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). Der Tagesplan steht nur auf „Heute“. */
 const TR = { back: null, game: null, shelf: {} };
@@ -462,6 +462,26 @@ function trLessons() {
     },
   ];
 }
+// Die Lernprobe steht bei den Lernkarten, außer sie steht schon ganz oben.
+function trProbe(first) {
+  const s = lpLoad(),
+    running = s.probe && !s.probe.finished;
+  if (first === 'lpProbe' || !(running || lpPlacement(s))) return [];
+  return [
+    {
+      id: 'lpProbe',
+      art: { ic: 'compass' },
+      t: T('lp.probe'),
+      r:
+        running && s.probe.solved
+          ? T('path.count', { n: s.probe.solved, m: s.probe.cards.length })
+          : T(running ? 'lp.resume' : 'prof.begin'),
+      k: T('kz.probe'),
+      hot: !!running,
+      go: lpProbeGo,
+    },
+  ];
+}
 // Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
 function trOptions() {
   const ends = egRes(),
@@ -524,16 +544,10 @@ function tmStart(n) {
 }
 // Nachgeladenes kommt dazu, ohne Reihen, Fokus und Scrollstand zu verschieben.
 function trRepaint() {
-  const all = $('trAllW'),
-    td = document.activeElement?.dataset?.td;
-  if (all?.__done) {
-    tdShelfSave(all, TR.shelf);
-    trAllPaint();
-    if (td) all.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({ preventScroll: true });
-    return;
-  }
+  const at = document.activeElement,
+    td = at?.dataset?.td;
   if (!$('trPick')) return;
-  if (td) TR.back = { td, y: window.scrollY };
+  if (td) TR.back = { td, y: window.scrollY, all: !!at.closest('#trAllW') };
   tdRender();
 }
 // Einmal je Besuch nachsehen, ob es Großmeisterpartien gibt. Fehlt die Engine, bleibt die Reihe einfach kürzer.
@@ -670,7 +684,7 @@ function trContent(first) {
           ...free.filter(x => x.row === 'phases'),
         ],
       ],
-      ['trRules', T('tr.g.rules'), [...trLessons(), ...free.filter(x => x.row === 'rules')]],
+      ['trRules', T('tr.g.rules'), [...trLessons(), ...trProbe(first), ...free.filter(x => x.row === 'rules')]],
       ['trOdds', T('tr.g.odds'), free.filter(x => x.row === 'odds'), T('jr.unrated')],
     ],
   };
@@ -694,25 +708,11 @@ function trPicks({ repeats, options, advice }) {
     .filter(x => x && x.t !== advice?.t)
     .slice(0, 3);
 }
-const TR_ALL = { first: false };
-// Wohin eine Seite zurückführt: „Alle Übungen“, wenn sie von dort kam
-const trFrom = () => (SEITEN.stack.at(-1)?.id === 'trAllW' ? T('tr.all') : T('tab.train'));
+const TR_ALL = { first: '' };
+const trFrom = () => T('tab.train');
+/* „Alle Übungen“ klappt auf der Seite auf (Wunsch von René, 26.12.2026). TR.offen gilt, bis man „Trainieren“ in der Leiste antippt. */
 function trAll(from) {
-  hjPage(
-    'trAllW',
-    esc(T('tr.all')),
-    '<div class="tdcolumns" id="trainingFree"></div>',
-    quiet => {
-      $('trainingFree')?.remove();
-      // Zurück auf „Trainieren“: Karten neu zeichnen, der Fokus geht an den Einstieg.
-      if (!quiet && view === 'training') {
-        tdRender();
-        $('trAll')?.focus({ preventScroll: true });
-      }
-    },
-    T('tab.train'),
-    null,
-  );
+  TR.offen = true;
   trAllPaint();
   if (!from) return;
   window.scrollTo(0, from.y);
@@ -720,12 +720,25 @@ function trAll(from) {
     .querySelector(`[data-td="${CSS.escape(from.td)}"]`)
     ?.focus({ preventScroll: true });
 }
+function trAllZu() {
+  if ($('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
+  TR.offen = false;
+  trAllPaint();
+}
 function trAllPaint() {
   const w = $('trAllW'),
-    { groups } = trContent(TR_ALL.first);
-  w.querySelector('#trainingFree').innerHTML = groups
+    b = $('trAll');
+  if (!w || !b) return;
+  b.setAttribute('aria-expanded', String(!!TR.offen));
+  w.hidden = !TR.offen;
+  if (!TR.offen) {
+    w.innerHTML = '';
+    return;
+  }
+  const { groups } = trContent(TR_ALL.first);
+  w.innerHTML = `<div class="tdcolumns" id="trainingFree">${groups
     .map(([id, t, items, note]) => tdGroup(id, t, items, true, note))
-    .join('');
+    .join('')}</div>`;
   trBind(
     w,
     groups.flatMap(g => g[2]),
@@ -756,7 +769,7 @@ function trainingRender(el, av) {
     at = document.activeElement;
   // Beim Nachladen im Hintergrund bleibt der Fokus auf derselben Karte.
   if (!TR.back && el.contains(at) && (at.dataset.td || at.id === 'trAll'))
-    TR.back = { td: at.dataset.td || '', y: window.scrollY };
+    TR.back = { td: at.dataset.td || '', y: window.scrollY, all: !!at.closest('#trAllW') };
   const state = lpLoad(),
     probe = state.probe,
     running = probe && !probe.finished,
@@ -772,17 +785,21 @@ function trainingRender(el, av) {
           T(running ? 'lp.resume' : 'prof.begin'),
         ]
       : null;
-  TR_ALL.first = !!first;
+  TR_ALL.first = first?.[0] || '';
+  if (TR.offen && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
   const content = trContent(TR_ALL.first),
     advice = content.advice,
     picks = trPicks(content).map(x => ({ ...x, id: 'pick-' + x.id }));
   el.innerHTML = `<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
  ${first ? `<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>` : `<section class="trStart trAdvice" aria-labelledby="trAdvH">${tdArt(advice.art)}<div><p class="trBy"><span class="trFace" aria-hidden="true" ${av}></span> ${esc(T('adv.by', { n: tdMethod().n }))}</p><h3 id="trAdvH">${esc(advice.t)}</h3><p>${esc(advice.why)}</p>${advice.note ? `<small class="trDue">${esc(advice.note)}</small>` : ''}</div><button type="button" class="btn pri" data-td="${esc(advice.id)}" aria-describedby="trAdvH">${esc(stT(['Training beginnen', 'Start training']))}</button></section>`}
  ${tdGroup('trPick', T('tr.pick'), picks, true)}
- <button type="button" class="geMore" id="trAll"><span>${esc(T('tr.all'))}</span>${icon('chevron', 'tdRight')}</button>
- ${offer && first?.[0] !== 'lpProbe' ? `<p class="trMore"><button type="button" class="pvlink" id="lpProbe">${esc(T(running ? 'lp.resume' : 'prof.begin'))} ${icon('chevron', 'tdRight')}</button></p>` : ''}`;
+ <button type="button" class="geMore" id="trAll" aria-expanded="false" aria-controls="trAllW"><span>${esc(T('tr.all'))}</span>${icon('chevron', 'tdDown')}</button><div id="trAllW" hidden></div>`;
   trBind(el, [...picks, ...(advice ? [advice] : [])], false);
-  $('trAll').onclick = () => trAll();
+  $('trAll').onclick = () => {
+    if (!TR.offen) return trAll();
+    trAllZu();
+  };
+  trAllPaint();
   stgApply();
   if (bell)
     $('bellPractice').onclick = () => {
