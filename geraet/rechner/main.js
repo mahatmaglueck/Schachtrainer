@@ -97,7 +97,9 @@ async function probe(w) {
       await bis(() => game.history().length === 2, 'Der Bot antwortet nicht');
       HJ.s.xp = 7; hjSave();
       await bis(async () => (await (await fetch('api/hero')).json()).hero?.xp === 7, 'Speichern');
-      return { zug: game.history()[1], engine: !!SF.w, bluetooth: !!navigator.bluetooth?.requestDevice, dauerhaft: await navigator.storage.persisted() };
+      const e = await evalPos('r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', 300);
+      if (e.src !== 'Stockfish' || e.best !== 'h5f7') throw new Error('Stockfish rechnet nicht: ' + e.src + ' ' + e.best);
+      return { zug: game.history()[1], engine: e.src + ', Tiefe ' + e.depth, bluetooth: !!navigator.bluetooth?.requestDevice, dauerhaft: await navigator.storage.persisted() };
     })()`);
     console.log('PROBE PASS ' + JSON.stringify(r));
     app.exit(0);

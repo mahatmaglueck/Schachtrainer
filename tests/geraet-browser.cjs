@@ -26,6 +26,7 @@ async function one(browser,out,wo,width,height,lang){
   await p.evaluate(()=>goTab('spielen'));assert.deepEqual(await p.evaluate(()=>[!!document.querySelector('[data-td=invite]'),spPlats().map(x=>x.id)]),[false,['lichess','chesscom']]);if(out)await p.screenshot({path:path.join(out,`geraet-spielen-${lang}-${width}.jpg`),quality:84})
   // 3 · Eine Partie gegen einen Bot, der im Gerät rechnet. Sie steht danach unter den eigenen Partien
   await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off');doHuman({from:'e2',to:'e4'})});await p.waitForFunction(()=>game.history().length===2,null,{timeout:20000})
+  assert.deepEqual(await p.evaluate(async()=>{const e=await evalPos('r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',300);return[e.src,e.best,e.mate]}),['Stockfish','h5f7',1],'Stockfish rechnet im Gerät')
   await p.evaluate(()=>{game.load_pgn('1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6');thinking=false;draw();doHuman({from:'h5',to:'f7'})});await p.waitForFunction(()=>game.in_checkmate())
   await p.waitForFunction(async()=>(await(await fetch('api/games')).json()).total===1);const [,L]=await api(p,'api/games?source=trainer');assert.deepEqual([L.total,L.games[0].result,L.games[0].my_color],[1,'1-0','w']);await p.waitForFunction(()=>HJ.s.opp?.lotte?.w===1);const stand=()=>p.evaluate(()=>[HJ.s.xp,HJ.s.opp.lotte.w,HJ.s.eloN||0]);await p.evaluate(()=>{HJ.s.xp=(HJ.s.xp||0)+30;hjSave()});const vorher=await stand()
   const id=L.games[0].id,[,G]=await api(p,'api/games/'+id);assert.match(G.pgn,/Qxf7#/);assert.equal(G.uci.split(' ').length,7)

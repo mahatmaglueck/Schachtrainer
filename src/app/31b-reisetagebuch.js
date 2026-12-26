@@ -252,7 +252,7 @@ function hjDiaryBind(el) {
         const w = hjPage(
           'jrScene',
           esc(HL(s, 't')),
-          `<div class="hjscn"><img alt="" data-src="${hjPic(s.k)}"></div>` +
+          `<div class="mitB"><div class="hjscn"><img alt="" data-src="${hjPic(s.k)}"></div></div>` +
             vlButton(s.k) +
             pages.map(([p, id]) => `<p class="hjp" data-vl="${s.k}-${id}">${hjNm(esc(p))}</p>`).join(''),
           null,
@@ -260,6 +260,7 @@ function hjDiaryBind(el) {
         );
         hjImgs(w);
         vlBind(w);
+        mlStart('buch-' + s.k, w);
       }),
   );
 }
