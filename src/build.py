@@ -163,6 +163,9 @@ for ordner, f in figuren().items():
     else:
         t += "\n## Stimme\n\nKeine eigene.\n"
     wr(f"inhalte/figuren/{ordner}/README.md", t)
+# Storymaker: eine Seite zum Schreiben neuer Geschichten. Gegner, Themen, Farben und Porträts kommen von hier, damit sie zur App passen.
+from storymaker import storymaker
+wr("tools/storymaker.html", storymaker.bauen(ALLE))
 for name, p in SZENENBILDER.items():
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", name + ".jpg"))
 for p in glob.glob(os.path.join(ROOT, "inhalte/geschichten/bilder", "*.jpg")):

@@ -66,7 +66,7 @@ Regeln für Kapitel:
 
 ## 5. Kapitel-Format (Text, kein Code)
 
-Jede Geschichte ist ein Ordner unter `inhalte/geschichten/`: `angaben.txt`, `text-de.txt` und die Übersetzungen, Bilder und `sprecher.txt`. Aufbau und Beispiele stehen in [inhalte/ANLEITUNG.txt](../inhalte/ANLEITUNG.txt), `python3 tools/inhalte.py` prüft alles. Der Bau macht daraus `GESCHICHTEN` (`HCH`, `HSIDE` und `HNAR` im Programm).
+Jede Geschichte ist ein Ordner unter `inhalte/geschichten/`: `angaben.txt`, `text-de.txt` und die Übersetzungen, Bilder und `sprecher.txt`. Aufbau und Beispiele stehen in [inhalte/ANLEITUNG.txt](../inhalte/ANLEITUNG.txt), `python3 tools/inhalte.py` prüft alles. Neue Kalenderblätter entstehen am einfachsten mit [tools/storymaker.html](../tools/storymaker.html) (Quelle: `tools/storymaker/vorlage.html`, gebaut von `src/build.py`). Der Bau macht daraus `GESCHICHTEN` (`HCH`, `HSIDE` und `HNAR` im Programm).
 
 Das Zeichen (`ZEICHEN`) muss `icx()` in `01b-icons.js` kennen, sonst dort ergänzen. Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 

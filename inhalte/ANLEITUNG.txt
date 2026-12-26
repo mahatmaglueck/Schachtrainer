@@ -18,7 +18,15 @@ Was gesprochen wird, liegt daneben im Ordner stimmen/.
 
 1. EINE NEUE GESCHICHTE IN FÜNF SCHRITTEN
 -----------------------------------------
-Am einfachsten geht es im Narrenkalender.
+Am einfachsten geht es im Narrenkalender, und am bequemsten mit dem
+STORYMAKER. Das ist eine Seite, die dich durch alle Fragen führt, dir
+gleich zeigt, wie es in der App aussieht, und am Ende den fertigen Ordner
+herunterlädt. So öffnest du ihn:
+
+  tools/storymaker.html auf GitHub öffnen, rechts oben auf „Download raw
+  file“ tippen und die Datei mit einem Doppelklick im Browser öffnen.
+
+Danach geht es bei Abschnitt 6 weiter. Von Hand geht es so:
 
   1. Kopiere den Ordner geschichten/narrenkalender/_vorlage und gib ihm
      einen Namen, zum Beispiel tag-des-kaeses. Kleine Buchstaben,

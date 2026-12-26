@@ -22,7 +22,7 @@ jobs:
       - name: PHP-Syntax
         run: find lib templates appinfo -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Oberfläche bauen und mit dem Repo vergleichen
-        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static img inhalte stimmen
+        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static img inhalte stimmen tools/storymaker.html
       - name: Versionsnummer einheitlich
         run: python3 tests/version_test.py
       - name: Übersetzungen

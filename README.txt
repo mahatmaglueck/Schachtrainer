@@ -7,4 +7,5 @@ Lerninhalte:         data/  l10n/
 Zusatz-App Engine:   engine/
 Doku, Didaktik:      docs/  screenshots/
 Tests, Werkzeuge:    tests/  tools/  .github/
+Neue Geschichte:     tools/storymaker.html im Browser öffnen, sie führt durch alle Schritte
 Regel: Quellen ändern, dann "python3 src/build.py". Erzeugte Dateien nie von Hand bearbeiten.

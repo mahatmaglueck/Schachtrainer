@@ -1,0 +1,60 @@
+/* Storymaker (tools/storymaker.html): führt zu einem Ordner, den die echte Prüfung annimmt, sagt vorher in Sätzen, was fehlt, und hält Vorschau,
+   Rollen, Übersetzungen und Bilder zusammen. Läuft ohne Server und ohne Internet. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process'),{pathToFileURL}=require('node:url')
+const R=path.join(__dirname,'..'),SEITE=pathToFileURL(path.join(R,'tools/storymaker.html')).href
+module.exports=async function storymaker(browser,out){
+ const offen=async(width,theme)=>{const ctx=await browser.newContext({viewport:{width,height:844},colorScheme:theme,locale:'de-DE',acceptDownloads:true}),p=await ctx.newPage(),errors=[],netz=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>/^https?:/.test(r.url())&&netz.push(r.url()));p.on('dialog',d=>d.accept());await p.goto(SEITE);return{ctx,p,errors,netz}}
+ const f=(p,n)=>p.locator('#f-'+n),weiter=p=>p.locator('#weiter').click(),fehlt=p=>p.locator('#fehlt').innerText()
+ const breit=async(p,wo)=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),wo+' passt in die Breite')
+ await Promise.all([[320,'dark'],[390,'light'],[1280,'light']].map(async([width,theme])=>{const {ctx,p,errors,netz}=await offen(width,theme),shot=n=>out&&p.screenshot({path:path.join(out,`storymaker-${n}-${width}-${theme}.jpg`),quality:84,fullPage:width<900})
+  try{
+   // 1 · Anlass: Es steht da, was fehlt. Die Kennung kommt aus dem Namen und ist frei.
+   assert.match(await fehlt(p),/braucht einen Namen/);await f(p,'titel').fill('Tag des Käses');assert.match(await fehlt(p),/alles da/)
+   await f(p,'tag').fill('31');await f(p,'monat').selectOption('5');assert.match(await fehlt(p),/Den 31\. Juni gibt es nicht/);await f(p,'tag').fill('12');await f(p,'monat').selectOption('4')
+   await f(p,'titel').fill('Frühjahrsputz');assert.match(await fehlt(p),/gibt es schon/);await f(p,'titel').fill('Tag des Käses');await breit(p,'Anlass');await shot('anlass');await weiter(p)
+   // 2 · Übung und Duell
+   assert.match(await fehlt(p),/Überschrift fehlt[\s\S]*Thema/);await f(p,'teile-0-titel').fill('Markt vor dem Wirtshaus')
+   await f(p,'teile-0-geschichte').fill('Auf dem Dorfplatz stehen heute dreißig Käsestände.\n\n"Zwei auf einmal", murmelt Theo, {n}, und hebt die Gabel. „Genau so gewinnt man Figuren.“')
+   await f(p,'teile-0-auftrag').fill('Such zweimal die Gabel.');await f(p,'teile-0-danach').fill('Theo nickt. „Jetzt hast du den Bogen raus.“');await p.locator('[data-thema="0"][value="Gabel"]').check();assert.match(await fehlt(p),/alles da/)
+   await f(p,'teile-0-titel').fill('<img src=x onerror=alert(1)>');assert.match(await fehlt(p),/nicht erlaubt/);assert.equal(await p.locator('#tele img[src=x]').count(),0,'Text bleibt Text');await f(p,'teile-0-titel').fill('Markt vor dem Wirtshaus')
+   await breit(p,'Übung');await shot('uebung');await weiter(p)
+   await f(p,'teile-1-titel').fill('Das Käse-Duell');await f(p,'teile-1-geschichte').fill('Lotte stellt den Bergkäse neben das Brett. „Wer gewinnt, darf anschneiden!“');await f(p,'teile-1-auftrag').fill('Gewinn gegen Lotte.');await f(p,'teile-1-danach').fill('Lotte schiebt dir das größte Stück hin.')
+   await f(p,'teile-1-ziel').selectOption('antreten');assert.match(await fehlt(p),/Niederlage/);await f(p,'teile-1-ziel').selectOption('gewinnen');await f(p,'teile-1-bed').selectOption('mindestens schlagen');assert.equal(await f(p,'teile-1-bedN').inputValue(),'4');await p.locator('summary').click();await f(p,'teile-1-start').fill('Finger weg vom Käse!');await breit(p,'Duell');await weiter(p)
+   // 3 · Bild: zu groß und falsches Format wird passend gemacht
+   const png=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=2400;c.height=2400;const g=c.getContext('2d');for(let i=0;i<4000;i++){g.fillStyle=`hsl(${i%360} 70% 50%)`;g.fillRect(i*37%2400,i*91%2400,90,90)}return c.toDataURL('image/png').split(',')[1]})
+   await p.locator('[data-bild="0"]').setInputFiles({name:'kaese.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});await p.locator('#schritt img').first().waitFor();const vor=await p.locator('#schritt img').first().getAttribute('src');await f(p,'teile-0-by').evaluate(e=>{e.value=100;e.dispatchEvent(new Event('input',{bubbles:true}))});assert.notEqual(await p.locator('#schritt img').first().getAttribute('src'),vor,'Der Ausschnitt lässt sich verschieben');await breit(p,'Bilder');await weiter(p)
+   // 4 · Übersetzen: Nur was zum deutschen Text passt, wird übernommen
+   const de=await p.evaluate(()=>STORYMAKER.text());await p.locator('#uebein').fill('=== text-en.txt ===\n'+de.replace('Markt vor dem Wirtshaus','Market')+'\n\n=== text-fr.txt ===\n'+de.replace('KNOPF','BOUTON'));await p.locator('#uebnehm').click();assert.match(await p.locator('#uebsagt').innerText(),/Übernommen: Englisch[\s\S]*Französisch: Die Überschriften/);await breit(p,'Übersetzen');await weiter(p)
+   // 5 · Stimmen: Rede und Erzähler getrennt, der Sprecher aus dem Satz erraten und änderbar
+   assert.deepEqual(await p.evaluate(()=>STORYMAKER.sprechen(0)[1].teile.map(x=>[x.wer,x.t])),[['theo','Zwei auf einmal,'],['erzaehler','murmelt Theo, und hebt die Gabel.'],['theo','Genau so gewinnt man Figuren.']])
+   assert.equal(await p.evaluate(()=>STORYMAKER.sprechen(1)[0].teile[1].wer),'lotte');await p.locator('[data-ton^="1|geschichte-1-1"]').selectOption('excited');await p.locator('[data-wer^="0|danach"]').selectOption('erna');await weiter(p);await p.locator('[data-schritt="4"]').first().click();assert.deepEqual(await p.locator('[data-echt]').allInnerTexts(),['▶ Erzähler','▶ Theo','▶ Oma Erna','▶ Lotte'],'Jede Stimme einmal');await breit(p,'Stimmen');await shot('stimmen');await weiter(p)
+   // 6 · Fertig: Die echte Prüfung des Projekts nimmt den Ordner an, und die Sprechliste passt zum Text
+   assert.match(await p.locator('h2').first().innerText(),/Fertig/);await breit(p,'Fertig');await shot('fertig');assert.equal(await p.locator('#szenen').innerText(),'kaeses1 kaeses2')
+   const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#laden').click()]);assert.equal(d.suggestedFilename(),'tag-des-kaeses.zip')
+   const dir=fs.mkdtempSync(path.join(R,'inhalte/geschichten/narrenkalender/_storymaker'));try{
+    await d.saveAs(path.join(dir,'a.zip'));const sagt=execFileSync('python3',['-c',`
+import sys,json,zipfile,pathlib,re
+sys.path[:0]=['tools','tools/stimmen','tools/geschichten']
+import inhalte as I,liste as L,paket as P
+d=pathlib.Path(sys.argv[1]);z=zipfile.ZipFile(d/'a.zip');assert z.testzip() is None
+for n in z.namelist():
+    o,f=n.split('/');assert o=='tag-des-kaeses';(d/f).write_bytes(z.read(n))
+g=I.Geschichte(d);c,sag,_=g.kapitel();g.bilder();s=L.lesen(d/'sprecher.txt')
+text={}
+for i,x in enumerate(c['steps'],1):
+    text.update({f'{g.id}{i}-{n}':t for n,t in enumerate(x['story'],1)});text[f'{g.id}{i}-out']=x['out'];text[f'{g.id}{i}-say']=x['task']['say']
+assert list(text)==list(s),(list(text),list(s))
+for k in text:
+    if '{n}' not in text[k]:assert P.glatt(''.join(t for _,t in s[k]))==P.glatt(text[k]),k
+print(json.dumps([g.id,c['d'],c['t'],c['t_en'],[x['task'].get('th') or [x['task']['bot'],x['task']['cond'],x['task']['cf']] for x in c['steps']],c['steps'][0]['task']['goT'],sag,g.fehlende_sprachen(),(d/'bild-1.jpg').stat().st_size<I.MAX_BILD,s[g.id+'1-out'][1][0],s[g.id+'2-1'][1]],ensure_ascii=False))`,dir],{cwd:R,encoding:'utf8'})
+    const j=JSON.parse(sagt);assert.deepEqual(j.slice(0,3),['kaeses',[5,12],'Tag des Käses']);assert.deepEqual(j[4],[['fork'],['lotte',{caps:4},'Gewinnen und mindestens 4-mal schlagen.']]);assert.equal(j[5],'Zwei Rätsel lösen');assert.deepEqual(j[6].kaeses2.start,['Finger weg vom Käse!']);assert.equal(j[7].length,9);assert.deepEqual(j.slice(8),[true,'erna',['lotte','[excited] Wer gewinnt, darf anschneiden!']])
+   }finally{fs.rmSync(dir,{recursive:true,force:true})}
+   // Alles übersteht ein Neuladen. Nichts ging ins Internet.
+   await p.waitForTimeout(400);await p.reload();assert.equal(await f(p,'titel').inputValue(),'Tag des Käses');assert.equal(await p.evaluate(()=>STORYMAKER.pruefen().flat().length),0)
+   // Vorschau: wie in der App, am Handy über einen Knopf
+   if(width<900){assert.equal(await p.locator('#tele').isVisible(),false);await p.locator('#wechselkn').click()}
+   assert.match(await p.locator('#tele').innerText(),/Narrenkalender · 12\. Mai[\s\S]*Tag des Käses[\s\S]*Alex[\s\S]*Zwei Rätsel lösen/i);await breit(p,'Vorschau');await shot('vorschau');await p.locator('[data-vteil="1"]').click();assert.match(await p.locator('#tele').innerText(),/Finger weg[\s\S]*Gegen Lotte antreten/)
+   assert.deepEqual(errors,[]);assert.deepEqual(netz,[],'Nichts verlässt das Gerät')
+  }finally{await ctx.close()}}))
+ console.log('PASS: Storymaker führt zu einem Ordner, den die Prüfung annimmt, drei Breiten, ohne Internet')
+}
