@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.92.1 – 2026-12-26
+
+- Echtes Brett: Rät dein Trainer, einen Zug zurückzunehmen, leuchtet er auf dem Brett. Stellst du die Figur zurück, ist der Zug zurückgenommen. Auch seine Tipps leuchten dort.
+- Schließt der Browser das Bluetooth-Fenster von selbst, sagt die App jetzt, woran es meist liegt. Während das Fenster offen ist, bleibt die Seite ruhig, damit es nicht zugeht.
+
 ## 1.92.0 – 2026-12-26
 
 - Spielen auf dem echten Brett: Verbinde dein Chessnut, und in Partien gegen Bots und Freunde zählt, was du auf dem Brett ziehst. Der Zug des Gegners leuchtet dort auf, bis du ihn nachgestellt hast.

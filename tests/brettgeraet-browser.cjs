@@ -26,7 +26,9 @@ function fake(){
   // Wie im Browser: Zur Auswahl steht nur, was ein Filter trifft. Alte Browser kennen die Herstellerkennung nicht.
   const F=o.filters||[];if(T.mode==='alt'&&F.some(f=>f.manufacturerData)){T.alt=1;throw new TypeError('Unknown filter')}
   const trifft=o.acceptAllDevices||F.some(f=>f.namePrefix?T.name.startsWith(f.namePrefix):f.manufacturerData?.some(m=>T.kennung&&m.companyIdentifier===0x4450&&[...m.dataPrefix].join()==='67,83'))
-  if(T.mode==='cancel'||!trifft)throw new DOMException('User cancelled the requestDevice() chooser.','NotFoundError')
+  // Das Fenster steht offen: Die Seite darf sich dabei nicht rühren, sonst schließen manche Browser es wieder
+  const vorher=document.querySelector('#bgBody')?.innerHTML,fokus=document.activeElement;await new Promise(r=>setTimeout(r,T.mode!=='blitz'&&(T.mode==='cancel'||!trifft)?950:60));T.ruhig=document.querySelector('#bgBody')?.innerHTML===vorher&&document.activeElement===fokus
+  if(T.mode==='blitz'||T.mode==='cancel'||!trifft)throw new DOMException('User cancelled the requestDevice() chooser.','NotFoundError')
   for(const n of [8262,8272,8273])C[n]=char(U(n));const d=T.dev=new EventTarget();d.name=T.name
   d.gatt={connected:false,connect:async()=>{await new Promise(r=>setTimeout(r,60));if(T.mode==='fail')throw new DOMException('Connection failed','NetworkError');d.gatt.connected=true;T.open++
     return{getPrimaryService:async s=>{if(T.fremd)throw new DOMException('No Services matching UUID found in Device.','NotFoundError');if(!o.optionalServices.includes(s))throw new DOMException('Not allowed','SecurityError');return{getCharacteristic:async c=>{const k=Object.keys(C).find(n=>U(n)===c);if(!k||U(k[2]==='6'?8261:8271)!==s)throw new DOMException('No Characteristics','NotFoundError');return C[k]}}}}},
@@ -50,9 +52,11 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>goTab('spielen'));await p.locator('#spPlat [data-td=brett]').waitFor();assert.equal(await p.evaluate(()=>document.querySelector('#spPlat [data-td=brett] .ic').innerHTML===new DOMParser().parseFromString(icon('bluetooth'),'text/html').querySelector('.ic').innerHTML),true,'Bluetooth-Zeichen auf der Kachel');await open();await fits('Vor dem Verbinden');await shot('aus');assert.deepEqual(await p.locator('[data-bgt] .tgh').allTextContents(),['ChessnutAir, Air+, Go, Pro','Chessnut Move'])
   // 1 · Abgebrochene Auswahl und fehlgeschlagene Verbindung: ruhiger Hinweis, Knopf bleibt, nichts bleibt offen
   for(const [mode,k] of [['cancel','bg.none'],['fail','bg.fail']]){await p.evaluate(m=>{FB.mode=m},mode);await wahl();await p.waitForFunction(t=>document.querySelector('#bgNote')?.textContent===t,await T(k));assert.equal(await p.evaluate(()=>document.activeElement.id),'bg-chessnut');assert.equal(await p.locator('#bg-chessnut').isEnabled(),true)}
+  // Der Browser schließt das Fenster von selbst: Das wird erklärt, auch vom Knopf beim Gegner aus
+  await p.evaluate(()=>{FB.mode='blitz'});await wahl();await p.waitForFunction(t=>document.querySelector('#bgNote')?.textContent===t,await T('bg.flash'));await fits('Fenster von selbst zu');assert.match(await p.evaluate(()=>BG.protokoll.join('\n')),/Auswahl zu nach \d+ ms/)
   // 2 · Verbinden: das Brett wird gefunden, Stellung und Akku stimmen
   await p.evaluate(()=>{FB.mode='';FB.sent=[]});await wahl();await verbunden()
-  assert.equal(await p.evaluate(()=>FB.asked.filters.some(f=>FB.name.startsWith(f.namePrefix))),true);assert.deepEqual(await p.evaluate(()=>FB.sent),['21 01 00','29 01 00'])
+  assert.equal(await p.evaluate(()=>FB.ruhig),true,'Die Seite bleibt unberührt, solange das Fenster offen ist');assert.equal(await p.evaluate(()=>FB.asked.filters.some(f=>FB.name.startsWith(f.namePrefix))),true);assert.deepEqual(await p.evaluate(()=>FB.sent),['21 01 00','29 01 00'])
   assert.equal(await p.locator('.bgName b').textContent(),await T('bg.ok',{n:'Chessnut GO'}));assert.equal(await p.locator('#bgAkku').textContent(),await T('bg.akku',{n:87}))
   assert.equal(await p.evaluate(()=>bgFen(BG.stellung)),'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR');assert.equal(await p.locator('#bgLage').textContent(),await T('bg.start'));await fits('Verbunden');await shot('an')
   // Ohne Partie sagt die Seite, dass man eine starten muss, und führt hin
