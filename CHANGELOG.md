@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.90.1 – 2026-12-26
+
+- Elektronische Bretter: Der Schachtrainer findet dein Chessnut jetzt auch, wenn es seinen Namen nicht mitsendet. Steht es trotzdem nicht in der Liste, zeigt „Alle Geräte zeigen“ alles in der Nähe, und eine Hilfe sagt, was du prüfen kannst.
+
 ## 1.90.0 – 2026-12-26
 
 - Neu zum Ausprobieren: elektronische Schachbretter über Bluetooth, zuerst Chessnut. Unter „Spielen → Plattformen → E-Brett“ oder mit dem Bluetooth-Zeichen neben „Spielen“ verbindest du dein Brett, siehst seine Stellung live und testest die Lichter. Züge vom Brett landen noch nicht in der Partie. Es braucht Chrome oder Edge, am iPhone geht es nicht.

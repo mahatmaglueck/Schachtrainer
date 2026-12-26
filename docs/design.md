@@ -505,6 +505,7 @@ Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕ (René, 26.12.2
 - Eine Stellung ist immer eine Zeile aus 64 Zeichen, a8 bis h1. „?“ heißt besetzt, für Bretter, die nur Belegung melden.
 - Zwei Wege (Wunsch von René, 26.12.2026): **Bluetooth-Knopf** (`bgKnopf`) rechts neben „Spielen“, auf der Karte des Gegners und in der Einrichtung. Er verbindet sofort, man bleibt beim Gegner. Verbunden trägt er den braunen Rand wie jede Auswahl und ein kleines Häkchen in der Ecke, nie Grün, und öffnet die Seite des Bretts.
 - **Kachel „E-Brett“** (`brett`) in der Reihe Plattformen, vor der Pluskarte: Brett auswählen, verbinden, dann geht es von selbst oben auf „Spielen“ weiter zur Gegnerwahl.
+- Gesucht wird nach Namen **und** Herstellerkennung (`hersteller`), weil manche Bretter ihren Namen nicht mitsenden. „Alle Geräte zeigen“ sucht ganz ohne Filter. Ob das gewählte Gerät ein Brett ist, entscheiden seine Dienste, nicht sein Name.
 - Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst fehlt der Knopf, und die Kachel erklärt, was zu tun ist.
 
 ### Profil und Entwicklung

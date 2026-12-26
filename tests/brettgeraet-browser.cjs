@@ -9,7 +9,7 @@ module.exports=async function board(browser,out){
 }
 // Läuft in der Seite: ein Brett, das antwortet wie das Vorbild
 function fake(){
- const hex=s=>new Uint8Array(s.split(' ').map(x=>parseInt(x,16))),T={sent:[],name:'Chessnut GO',mode:'',asked:null,open:0}
+ const hex=s=>new Uint8Array(s.split(' ').map(x=>parseInt(x,16))),T={sent:[],name:'Chessnut GO',kennung:true,fremd:false,mode:'',asked:null,open:0}
  const START='01 24 58 23 31 85 44 44 44 44 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 77 77 77 77 a6 c9 9b 6a cb 01 00 00'
  const char=id=>{const c=new EventTarget();c.uuid=id;c.on=false;c.startNotifications=async()=>{c.on=true;return c}
   // Echte Meldungen liegen oft mitten in einem größeren Puffer.
@@ -23,10 +23,13 @@ function fake(){
  T.reply=b=>{if(b[0]===0x21)T.push();if(b[0]===0x29)C[8273].tell(hex('2a 02 57 00'));else if(b[0]===0x41)C[8273].tell(hex('41 03 0c 01 40'));else C[8273].tell(hex('23 01 00'))}
  T.off=()=>{T.dev.gatt.connected=false;T.dev.dispatchEvent(new Event('gattserverdisconnected'))}
  const bt={requestDevice:async o=>{T.asked=o;if(!navigator.userActivation.isActive)throw new DOMException('Must be handling a user gesture','SecurityError')
-  if(T.mode==='cancel')throw new DOMException('User cancelled the requestDevice() chooser.','NotFoundError')
+  // Wie im Browser: Zur Auswahl steht nur, was ein Filter trifft. Alte Browser kennen die Herstellerkennung nicht.
+  const F=o.filters||[];if(T.mode==='alt'&&F.some(f=>f.manufacturerData)){T.alt=1;throw new TypeError('Unknown filter')}
+  const trifft=o.acceptAllDevices||F.some(f=>f.namePrefix?T.name.startsWith(f.namePrefix):f.manufacturerData?.some(m=>T.kennung&&m.companyIdentifier===0x4450&&[...m.dataPrefix].join()==='67,83'))
+  if(T.mode==='cancel'||!trifft)throw new DOMException('User cancelled the requestDevice() chooser.','NotFoundError')
   for(const n of [8262,8272,8273])C[n]=char(U(n));const d=T.dev=new EventTarget();d.name=T.name
   d.gatt={connected:false,connect:async()=>{await new Promise(r=>setTimeout(r,60));if(T.mode==='fail')throw new DOMException('Connection failed','NetworkError');d.gatt.connected=true;T.open++
-    return{getPrimaryService:async s=>{if(!o.optionalServices.includes(s))throw new DOMException('Not allowed','SecurityError');return{getCharacteristic:async c=>{const k=Object.keys(C).find(n=>U(n)===c);if(!k||U(k[2]==='6'?8261:8271)!==s)throw new DOMException('No Characteristics','NotFoundError');return C[k]}}}}},
+    return{getPrimaryService:async s=>{if(T.fremd)throw new DOMException('No Services matching UUID found in Device.','NotFoundError');if(!o.optionalServices.includes(s))throw new DOMException('Not allowed','SecurityError');return{getCharacteristic:async c=>{const k=Object.keys(C).find(n=>U(n)===c);if(!k||U(k[2]==='6'?8261:8271)!==s)throw new DOMException('No Characteristics','NotFoundError');return C[k]}}}}},
    disconnect:()=>{if(d.gatt.connected){d.gatt.connected=false;T.open--;d.dispatchEvent(new Event('gattserverdisconnected'))}}}
   return d}}
  Object.defineProperty(navigator,'bluetooth',{configurable:true,get:()=>T.mode==='none'?undefined:bt});window.FB=T
@@ -68,7 +71,15 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{FB.name='Chessnut Move\n';FB.sent=[]});await wahl('chessnut-move');await verbunden();assert.deepEqual(await p.evaluate(()=>FB.sent),['21 01 00','41 01 0c']);assert.equal(await p.locator('#bgAkku').textContent(),await T('bg.akku',{n:64})+' · '+await T('bg.laedt'))
   await p.evaluate(()=>BG.licht('h8','g8'));assert.equal(await p.evaluate(()=>FB.sent.at(-1)),'43 20 22'+' 00'.repeat(31));await p.locator('#bgAus').click()
   // 7 · Fremdes Brett und Browser ohne Bluetooth
-  await p.evaluate(()=>{FB.name='Smartphone'});await wahl();await p.waitForFunction(t=>document.querySelector('#bgNote')?.textContent===t,await T('bg.foreign'))
+  const sagt=async k=>{await p.waitForFunction(t=>document.querySelector('#bgNote')?.textContent===t,await T(k));assert.equal(await p.locator('#bgLeer').textContent(),await T('bg.empty'),'Hilfe nach '+k);assert.equal(await p.evaluate(()=>FB.dev?.gatt.connected||false),false)},alle=p.locator('#bgAlle')
+  await p.evaluate(()=>{FB.name='Smartphone';FB.kennung=false;FB.fremd=true});await wahl();await sagt('bg.none');await alle.click();await sagt('bg.foreign');await fits('Fremdes Gerät');await shot('leer')
+  // 7b · Das Brett sendet seinen Namen nicht mit: gefunden an der Herstellerkennung, die angetippte Marke zählt
+  await p.evaluate(()=>{FB.name='';FB.kennung=true;FB.fremd=false;FB.sent=[]});await wahl();await verbunden();assert.deepEqual(await p.evaluate(()=>[BG.name,FB.sent.join()]),['Chessnut','21 01 00,29 01 00']);await p.locator('#bgAus').click()
+  await p.evaluate(()=>{FB.sent=[]});await wahl('chessnut-move');await verbunden();assert.deepEqual(await p.evaluate(()=>FB.sent),['21 01 00','41 01 0c']);await p.locator('#bgAus').click()
+  // 7c · Weder Name noch Kennung: „Alle Geräte zeigen“ findet es trotzdem. Andere Schreibweise und alter Browser gehen auch
+  await p.evaluate(()=>{FB.name='';FB.kennung=false});await wahl();await sagt('bg.none');await alle.click();await verbunden();assert.equal(await p.evaluate(()=>FB.asked.acceptAllDevices&&FB.asked.optionalServices.length===2&&BG.name),'Chessnut');await p.locator('#bgAus').click()
+  for(const n of ['CHESS AIR','CHESSNUT GO']){await p.evaluate(n=>{FB.name=n},n);await wahl();await verbunden();assert.equal(await p.evaluate(()=>BG.name),n);await p.locator('#bgAus').click()}
+  await p.evaluate(()=>{FB.name='Chessnut GO';FB.mode='alt'});await wahl();await verbunden();assert.equal(await p.evaluate(()=>FB.alt),1);await p.locator('#bgAus').click();await p.evaluate(()=>{FB.mode='';FB.kennung=true})
   // 8 · Bluetooth-Knopf rechts neben „Spielen“, auf der Karte des Gegners und in der Einrichtung. Er verbindet sofort, man bleibt beim Gegner.
   await p.keyboard.press('Escape');await p.evaluate(()=>{FB.name='Chessnut GO';FB.open=0})
   const neben=async(go,was)=>{const L=await p.evaluate(go=>{const a=[...document.querySelectorAll(go)].find(e=>e.getClientRects().length),b=a.nextElementSibling,x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return{bt:b.matches('[data-bgan]'),rechts:y.left>=x.right&&Math.abs(y.top-x.top)<2,breiter:x.width>y.width,ziel:y.width>=44&&y.height>=44,drin:y.right<=innerWidth&&[...a.parentElement.children].every(e=>e.getBoundingClientRect().right<=innerWidth&&e.scrollWidth<=e.clientWidth+1),haken:!!b.querySelector('.bgOk').getClientRects().length===b.classList.contains('on')&&b.querySelector('.bgOk').getBoundingClientRect().right<=innerWidth,wort:b.ariaLabel,an:b.classList.contains('on')}},go);const wort=L.wort,an=L.an;delete L.wort;delete L.an;assert.deepEqual(L,{bt:true,rechts:true,breiter:true,ziel:true,drin:true,haken:true},was+' bei '+at);return[wort,an]}
