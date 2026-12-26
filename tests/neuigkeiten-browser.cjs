@@ -19,20 +19,20 @@ async function open(browser,o,lang,hero,news){
 }
 const old=()=>({xp:400,done:{dorf1:1},pro:1,stgV:1,stg:6,elo:900,eloN:9,eloH:[],news:{'s-uralt':1}})
 async function cards(browser,out,width,height,theme,lang){
- const p=await open(browser,{viewport:{width,height},colorScheme:theme},lang,old(),NEWS),at=lang+' '+width,box=p.locator('.tdNews'),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o])
- const fits=async n=>{assert.equal(await box.count(),1,'höchstens eine Karte '+at);assert.deepEqual(await box.evaluate(b=>[...b.querySelectorAll('.btn')].filter(x=>{const r=x.getBoundingClientRect();return r.height<43.5||r.right>innerWidth+1||x.scrollWidth>x.clientWidth+1}).map(x=>x.textContent)),[],at);assert.doesNotMatch(await box.innerText(),/\bnews\.|\{\w\}/);if(out)await box.screenshot({path:path.join(out,`neuigkeiten-${n}-${width}-${theme}.jpg`),quality:84})}
+ const p=await open(browser,{viewport:{width,height},colorScheme:theme},lang,old(),NEWS),at=lang+' '+width,box=p.locator('#tdNews'),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o])
+ const fits=async n=>{assert.equal(await box.count(),1,'höchstens eine Karte '+at);assert.deepEqual(await box.evaluate(b=>[...b.querySelectorAll('.tdCard,.tdMore')].filter(x=>{const r=x.getBoundingClientRect(),u=b.querySelector('.tdRow'),ende=u.getBoundingClientRect().left+u.scrollWidth-u.scrollLeft;return r.height<43.5&&x.getClientRects().length||r.right>ende+1||x.scrollWidth>x.clientWidth+1}).map(x=>x.textContent)),[],at);assert.doesNotMatch(await box.innerText(),/\bnews\.|\{\w\}/);if(out)await p.locator('#tdRow-news').screenshot({path:path.join(out,`neuigkeiten-${n}-${width}-${theme}.jpg`),quality:84})}
  try{
   // 1 · Es gibt eine neue Geschichte: Der Weg zum Laden führt in die persönlichen Einstellungen. Der Titel ist Text, kein HTML.
-  await box.waitFor();assert.equal(await box.locator('h3').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}));assert.equal(await p.locator('#tdFreshGo').getAttribute('href'),'/settings/user/schachtrainer#stp-packs');assert.equal(await p.locator('#tdFreshGo').getAttribute('target'),'_top');await fits('geschichte')
+  await box.waitFor();assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}));assert.equal(await p.locator('#tdFreshGo').getAttribute('href'),'/settings/user/schachtrainer#stp-packs');assert.equal(await p.locator('#tdFreshGo').getAttribute('target'),'_top');await fits('geschichte')
   await p.locator('#tdFreshOk').click()
   // 2 · Schon geladen
-  assert.equal(await box.locator('h3').innerText(),await T('news.story',{t:'Der Mustertag'}));if(lang==='de')assert.match(await box.innerText(),/schon da[\s\S]*23\. April/);await fits('geladen');await p.locator('#tdFreshOk').click()
+  assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der Mustertag'}));if(lang==='de')assert.match(await box.innerText(),/schon da[\s\S]*23\. April/);await fits('geladen');await p.locator('#tdFreshOk').click()
   // 3 · Rätsel: Der Knopf führt zur Taktik und gilt als gelesen.
-  assert.match(await box.locator('h3').innerText(),/2.?000/);await fits('raetsel');await p.locator('#tdFreshGo').click();await p.waitForFunction(()=>view!=='heute');await p.evaluate(()=>goTab('heute'));assert.equal(await box.count(),0)
+  assert.match(await box.locator('h4').innerText(),/2.?000/);await fits('raetsel');await p.locator('#tdFreshGo').click();await p.waitForFunction(()=>view!=='heute');await p.evaluate(()=>goTab('heute'));assert.equal(await box.count(),0)
   // Gemerkt wird es auf dem Server, Altes fällt heraus.
   await p.waitForTimeout(900);assert.deepEqual(Object.keys(p.hero().news).sort(),['r-2027-01','s-markt','s-muster-da']);await p.reload();await p.locator('#tdgo').waitFor();await p.waitForTimeout(400);assert.equal(await box.count(),0)
   // Lädt später jemand die gemeldete Geschichte, gibt es dazu noch eine Karte. Freischaltungen gehen vor.
-  await p.evaluate(()=>{__NC.news.stories[0].ready=true;HJ.s.stgQ=[3];tdRender()});assert.equal(await p.locator('#stggo').count(),1);assert.equal(await p.locator('#tdFreshOk').count(),0);await p.evaluate(()=>{HJ.s.stgQ=[];tdRender()});assert.equal(await box.locator('h3').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}))
+  await p.evaluate(()=>{__NC.news.stories[0].ready=true;HJ.s.stgQ=[3];tdRender()});assert.equal(await p.locator('#stggo').count(),1);assert.equal(await p.locator('#tdFreshOk').count(),0);await p.evaluate(()=>{HJ.s.stgQ=[];tdRender()});assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}))
   await p.locator('#tdFreshGo').click();await p.locator('.nargrid').waitFor();assert.equal(await p.evaluate(()=>!!HJ.s.news['s-markt-da']),true,'Zum Kalender')
   assert.deepEqual(p.errors,[],at)
  }catch(e){e.message=at+': '+e.message;throw e}finally{await p.close()}

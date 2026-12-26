@@ -68,7 +68,7 @@ function checkHome(w,lang){
  assert.ok(w.eval("FX_ID.every(id=>spInvitation({id}).includes(T('invite.'+id))&&T('invite.'+id)!=='invite.'+id)"))
  assert.equal(w.eval("spInvitation({id:'schatten'})"),'')
  assert.equal(w.eval("spInvitation({id:'lotte',bot:true})"),'')
- assert.equal(q('#tdgo span').textContent,w.eval("tdPlan().tasks.some(t=>!t.done)?(tdPlan().tasks.some(t=>t.done)||tdPlan().tasks.find(t=>!t.done).solved?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train')"))
+ assert.equal(q('#tdgo .tdtx b').textContent,w.eval("tdPlan().tasks.some(t=>!t.done)?(tdPlan().tasks.some(t=>t.done)||tdPlan().tasks.find(t=>!t.done).solved?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train')"))
  assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,w.eval("tdPlan().tasks.length-(tdPlan().tasks.some(t=>!t.done)?1:0)"),'Alle weiteren Aufgaben stehen auf Heute')
  q('#sw [data-v="train"]').click()
  assert.equal(w.eval('view'),'training')
@@ -102,7 +102,7 @@ function checkHome(w,lang){
  assert.equal(w.eval('view'),'training')
  q('#sw [data-v="heute"]').click()
  assert.match(q('#today .tdhero').getAttribute('style'),/dorf3\.jpg/)
- assert.match(q('#today .tdcolumns #tdreise').getAttribute('style'),/atlas-s\.jpg/)
+ assert.match(q('#today .tdcolumns #tdreise .tdArt').getAttribute('style'),/atlas-s\.jpg/)
  assert.equal(q('#today .hjAtlas'),null)
  assert.equal(q('#tdcoachname').dataset.stg,'3')
  if(lang!=='de')assert.doesNotMatch(q('#today .tdsay').textContent,/Apfelkuchen/)
@@ -318,7 +318,7 @@ async function checkTodayEntries(w){
  // Reisevorschau: genau ein Knopf, kein verschachtelter Link
  assert.equal(q('#tdreise').tagName,'BUTTON')
  assert.equal(q('#tdreise').querySelectorAll('a,button').length,0)
- assert.equal(w.document.querySelectorAll('#today .btn.pri').length,1)
+ assert.equal(w.document.querySelectorAll('#today .tdHome .btn').length,0,'„Heute“ kommt ohne Knöpfe aus')
 }
 async function checkDevObservation(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)

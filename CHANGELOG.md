@@ -3,6 +3,8 @@
 ## 1.89.2 – 2026-12-26
 
 - In den persönlichen Einstellungen gibt es „Hilfe und Fragen“: zuerst die häufigen Fragen im neuen [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki), und wenn das nicht reicht, stellst du deine eigene Frage.
+- „Heute“ ist aufgeräumt: Jede Meldung sieht gleich aus und kommt ohne Knöpfe aus. Am Handy holst du mit dem kleinen Pfeil am rechten Rand oder mit Wischen eine Kachel hervor, und die startet. Am Rechner steht neben jedem Bild gleich, was du tun kannst.
+- „Deine Reise“ führt auf „Heute“ jetzt direkt zur Geschichte, die dran ist, oder zur Karte.
 
 ## 1.89.1 – 2026-12-25
 

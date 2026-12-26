@@ -11,8 +11,8 @@
   ]},
   {"id": "heute", "name": "Heute", "was": "Zeigt alles, was heute möglich ist. Wer hier landet, soll in einer Sekunde wissen, womit es weitergeht.", "teile": [
    {"id": "gruss", "name": "Begrüßung mit Tagesziel", "wo": "#today .tdhero", "wofuer": "Empfängt den Spieler mit Namen und zeigt seine Serie.", "regeln": ["Nur auf „Heute“", "Der Name steht in der Schrift der Geschichte", "Das Tagesziel ist ein Knopf und führt zum Kalender"]},
-   {"id": "training", "name": "Dein Training", "wo": "#tdTrain", "wofuer": "Der Tagesplan. Die nächste Aufgabe ist groß, die übrigen folgen als Karten.", "regeln": ["Genau eine Hauptaktion", "Dauer und Stand immer nennen", "Steht nur auf „Heute“, nirgends sonst"]},
-   {"id": "etappe", "name": "Deine Reise", "wo": "#tdTrip", "wofuer": "Führt ins aktuelle Kapitel.", "regeln": ["Ein Bild über die ganze Breite, wenig Text", "Führt direkt zur Karte der Reise"]}
+   {"id": "training", "name": "Meldung", "wo": "#tdTrain", "wofuer": "So ist jede Meldung auf „Heute“ gebaut, hier das Training. Am Handy holt der Pfeil die kleine Kachel, am Rechner stehen die Befehle offen neben einem Bild.", "regeln": ["Kein Knopf auf der Karte, nur der kleine Pfeil am rechten Rand", "Die kleine Kachel startet: Bild, Befehl, eine Angabe", "Gesicht, wer spricht, Titel und höchstens ein kurzer Satz"]},
+   {"id": "etappe", "name": "Deine Reise", "wo": "#tdTrip", "wofuer": "Dieselbe Meldung für die Reise, mit zwei Befehlen.", "regeln": ["Zuerst zur Geschichte, die dran ist, dann zur Karte", "Das Bild ist die Szene, die als Nächstes kommt"]}
   ]},
   {"id": "trainieren", "name": "Trainieren", "was": "Beginnt mit einer Empfehlung und lässt danach frei wählen.", "teile": [
    {"id": "kopf", "name": "Seitenkopf", "wo": "#today .trHead", "wofuer": "Titel und ein Satz, worum es auf der Seite geht.", "regeln": ["Ein Satz, keine Erklärung der Bedienung", "Gleich auf „Trainieren“ und „Reise“"]},

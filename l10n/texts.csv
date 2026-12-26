@@ -499,6 +499,8 @@ today.week,Wochenziel,Weekly goal,Objetivo semanal,Objectif de la semaine,Objeti
 today.days,Tage: {n},Days: {n},Días: {n},Jours : {n},Dias: {n},{n}天,Дней: {n},Dagen: {n},Giorni: {n},Dni: {n},{n}日
 today.news,Neu für dich: Mehr dazu steht auf „Heute“.,New for you: see “Today” for details.,Nuevo para ti: más en «Hoy».,Nouveau pour toi : plus d’infos sous « Aujourd’hui ».,Novo para ti: vê mais em “Hoje”.,有新内容：详见“今天”。,Новое для тебя: подробнее в «Сегодня».,Nieuw voor jou: meer staat onder ‘Vandaag’.,Novità per te: scopri di più in «Oggi».,Nowość dla ciebie: więcej w „Dzisiaj”.,新機能：詳しくは「今日」へ。
 today.new,Einladung,Invitation,Invitación,Invitation,Convite,邀请,Приглашение,Uitnodiging,Invito,Zaproszenie,招待
+today.look,Ansehen,Take a look,Ver,Regarder,Ver,查看,Посмотреть,Bekijken,Guarda,Zobacz,見る
+today.choose,{t}: Auswahl zeigen,{t}: show options,{t}: mostrar opciones,{t} : afficher les choix,{t}: mostrar opções,{t}：显示选项,{t}: показать варианты,{t}: keuzes tonen,{t}: mostra le opzioni,{t}: pokaż opcje,{t}：選択肢を表示
 today.togame,Zur Partie,Go to game,Ir a la partida,Voir la partie,Ir para a partida,进入对局,К партии,Naar de partij,Vai alla partita,Do partii,対局へ
 today.tostory,Zur Geschichte,Go to story,Ir a la historia,Voir l’histoire,Ir para a história,查看故事,К истории,Naar het verhaal,Vai alla storia,Do opowieści,物語へ
 today.prev,Vorherige Karten,Previous cards,Tarjetas anteriores,Cartes précédentes,Cartões anteriores,上一组卡片,Предыдущие карточки,Vorige kaarten,Schede precedenti,Poprzednie karty,前のカード
