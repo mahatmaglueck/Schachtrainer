@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.89.4 – 2026-12-26
+
+- In Chrome am Mac steht die App wieder in der gewohnten Mac-Schrift.
+
 ## 1.89.3 – 2026-12-26
 
 - „Heute“ am Handy: Holst du die kleine Kachel hervor, bleibt die Karte gleich hoch, nichts springt mehr. Der Satz auf der Karte hat wieder zwei Zeilen Platz, und die Begrüßung ist so groß wie früher.

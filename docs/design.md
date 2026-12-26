@@ -463,6 +463,13 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 - Engine-Zustand (`SPV.eng`): geprüft, eingerichtet, nicht eingerichtet, Prüfung fehlgeschlagen. Nur eine bestätigte Auskunft ohne Fehler gilt als „nicht eingerichtet“: dann steht am Import „Die Schachtrainer Engine ist hier nicht eingerichtet.“, der Import öffnet eine Erklärung und sendet nichts. Verspätete Prüfungen werden verworfen. Die Freischaltung hat Vorrang.
 - Auf dem Handy bringt das ausdrückliche Öffnen der Einrichtung „Gegner wählen“ samt Kategorie ins Sichtfeld (`#splisth`). Die Wahl eines spielbaren Gegners führt zu Farbe, Zeit und Start, Abbruch gibt den Fokus an den Auslöser zurück. Direkte Herausforderungen und Statusaktualisierungen springen nicht. Fokussierte Aktionen bleiben über der festen Navigation (`scroll-margin`).
 
+### Elektronische Bretter
+
+- Die App spricht nur mit `BG` (`71-brettgeraet.js`). Was eine Marke besonders macht, steht in ihrem Treiber (`BG_TREIBER`): Namen, Merkmale, Startbefehle, `lesen` und `licht`. Eine neue Marke ist ein neuer Eintrag, sonst ändert sich nichts.
+- Eine Stellung ist immer eine Zeile aus 64 Zeichen, a8 bis h1. „?“ heißt besetzt, für Bretter, die nur Belegung melden.
+- Einstieg: Kachel „E-Brett“ (`brett`) in der Reihe Plattformen, vor der Pluskarte. Zurück führt zu „Spielen“, die Verbindung bleibt.
+- Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst erklärt die Seite, was zu tun ist.
+
 ### Profil und Entwicklung
 
 - „Deine Entwicklung“ ist eine Karte in der Reihe „Üben“, Woche und Kurven stehen in der Karte „Verlauf“. Die sieben lokalen Kalendertage einschließlich heute verwenden dieselbe Quelle wie der Trainingskalender. Haken zeigen Aktivität, keine Spielstärke. Eine Kurve braucht zwei Messpunkte. Elo umfasst bis zu 40 Partien, Genauigkeit bis zu zwölf erfasste Wochen, Taktik bis zu 90 erfasste Tage. Start- und Endwert, Zeitraum und Details bleiben lesbar. Ohne Vergleichswerte folgt ein Hinweis, wie der erste Vergleich entsteht.
@@ -590,7 +597,7 @@ Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemein
 ## 3. Grundwerte und Sprache
 
 - Gold (`--action` mit `--action-ink`) kennzeichnet die sichtbare Hauptaktion einer Gruppe. Braun im hellen und der warme Akzent im dunklen Schema (`--acc`) kennzeichnen Auswahl, Fokus, Symbole und Kurven. Nebenabenteuer und gleichwertige Alternativen bleiben neutral.
-- `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Die Liste nennt feste Schriften vor `system-ui`: Unter Linux wäre das oft eine sehr breite Schrift, mit der Kacheltitel drei Zeilen bräuchten. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
+- `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Am Anfang stehen `-apple-system` für Safari und `BlinkMacSystemFont` für Chrome am Mac, beide sind nötig. Die Liste nennt feste Schriften vor `system-ui`: Unter Linux wäre das oft eine sehr breite Schrift, mit der Kacheltitel drei Zeilen bräuchten. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
 
 Die gemeinsame Quelle ist der Abschnitt „Designsystem“ in [trainer.html](../src/trainer.html). Der Build übernimmt die Grundwerte auch für die Turnierseite.
 
