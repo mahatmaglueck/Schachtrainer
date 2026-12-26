@@ -135,7 +135,7 @@ Unter 600 px stehen die Vorschaukarten des Profils in zwei Spalten. Zeitreihen i
 
 ### Laufende Botpartien
 
-Unter dem Spielstatus steht dieselbe Werkzeugleiste wie bei Freundespartien. Ende, Tipp, Teilen und Notizen behalten ihre Plätze. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
+Ende, Tipp, Teilen und Notizen stehen in den Kreisen unter dem Brett (siehe „Kreise unter dem Brett“), immer in dieser Reihenfolge. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
 Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme in die PGN ausdrücklich zu wählen. Die automatische Ablage erfolgt nach dem Speichern auf dem Server. Cron ergänzt ältere Partien auch ohne geöffneten Browser. Ablagefehler stehen im Nextcloud-Protokoll und ändern den Importstatus nicht. Automatische Fernpartien (Match-ID.pgn) enthalten keine privaten Notizen. Bewusste Exporte (Export-ID.pgn) bleiben getrennt.
 
 ### Freundespartien in Nextcloud
@@ -467,7 +467,8 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 
 - In Botpartien steht unter dem Brett eine Reihe runder Knöpfe (`#spKreise`, `71b-partiekreise.js`, Wunsch von René, 26.12.2026). „Du spielst Weiß“ entfällt sichtbar, das zeigt das Brett.
 - Erster Kreis: der **Trainer**. Ein Tipp schaltet ihn aus, der nächste führt zur Auswahl. Zweiter Kreis: das **elektronische Brett**, ohne Verbindung öffnet er die Auswahl.
-- Danach die bisherigen Partien gegen diesen Gegner, neueste zuerst, höchstens zwölf: 1, ½ oder 0 aus deiner Sicht, die kleine Lupe heißt ausgewertet. Ein Tipp öffnet die Analyse, zurück geht es in die laufende Partie.
+- Dann die Werkzeuge der laufenden Partie als Zeichen: Ende, Tipp, Teilen, Notizen (`#playrow`, `krLeiste`). Eine eigene Leiste unter der Sprechblase gibt es in Botpartien nicht mehr. Ein offenes Werkzeug trägt den braunen Rand, sein Inhalt erscheint unter der Sprechblase.
+- Beim Wischen folgen die bisherigen Partien gegen diesen Gegner, neueste zuerst, höchstens zwölf: 1, ½ oder 0 aus deiner Sicht, die kleine Lupe heißt ausgewertet. Ein Tipp öffnet die Analyse, zurück geht es in die laufende Partie.
 - Nur App-Farben: gewonnen braun gefüllt, remis neutral, verloren als Umriss. Kein Rot, kein Grün.
 
 ### Elektronische Bretter
