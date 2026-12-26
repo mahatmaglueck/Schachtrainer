@@ -55,10 +55,11 @@ function ebSpiel() {
     };
   return null;
 }
-// Wer keine zweite Dame hat, lässt den Bauern stehen. EB.bauer merkt sich, bei welchem Halbzug das war.
+/* Was auf jedem Feld stehen darf. Wer keine zweite Dame hat, lässt bei der Umwandlung den Bauern stehen, EB.bauer merkt sich den Halbzug.
+   Dort gilt dann beides: der Bauer und die echte Figur, denn oft kommt die Dame erst ein paar Sekunden später (Partie von René, 26.12.2026). */
 function ebSoll(g, zusatz) {
   const s = [...ebStellung(zusatz ? zusatz.fen : g.fen())];
-  if (!EB.bauer.size) return s.join('');
+  if (!EB.bauer.size) return s;
   const wo = new Map();
   [...g.history({ verbose: true }), ...(zusatz ? [zusatz.m] : [])].forEach((m, i) => {
     const war = wo.get(m.from);
@@ -66,12 +67,12 @@ function ebSoll(g, zusatz) {
     wo.delete(m.to);
     if (war || EB.bauer.has(i)) wo.set(m.to, m.color === 'w' ? 'P' : 'p');
   });
-  for (const [f, p] of wo) s[ebFeldNr(f)] = p;
-  return s.join('');
+  for (const [f, p] of wo) s[ebFeldNr(f)] += p;
+  return s;
 }
 // Felder, auf denen Brett und Partie sich unterscheiden. „?“ heißt besetzt, ohne zu wissen, womit.
 const ebAnders = (ist, soll) =>
-  [...ist].flatMap((p, i) => (p === soll[i] || (p === '?' && soll[i] !== '.') ? [] : [i]));
+  [...ist].flatMap((p, i) => (soll[i].includes(p) || (p === '?' && soll[i] !== '.') ? [] : [i]));
 function ebZuege(S) {
   return S.g.moves({ verbose: true }).map(m => {
     const t = new Chess(S.g.fen());

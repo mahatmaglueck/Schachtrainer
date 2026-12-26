@@ -50,6 +50,9 @@ async function one(browser,out,width,height,theme,lang){
   // 6 · Umwandlung: Die hingestellte Figur zählt. Bleibt der Bauer stehen, wird es eine Dame, und er gilt weiter als Dame
   await auf('7k/P7/8/8/8/8/8/K7 w - - 0 1');await zieh('a7','a8','N');await zuege('a8=N')
   await auf('7k/P7/8/8/8/8/8/K7 w - - 0 1',['h8g7']);await zieh('a7','a8','P');await zuege('a8=Q+ Kg7');await licht('g7,h8','König des Bots');await p.evaluate(()=>{B.setz('h8','.');B.stellen('g7','k')});await licht('','Der Bauer steht für die Dame');await zieh('a8','a7','P');await zuege('a8=Q+ Kg7 Qa7+')
+  // Aus einer echten Partie (René, 26.12.2026): Der Bauer steht erst eine Weile auf h8, dann kommt die Dame dazu. Danach zieht die Dame
+  await auf('3k4/7P/8/1pp5/7P/3NK3/p7/8 w - - 0 1',['d8c7','c5c4']);await zieh('h7','h8','P');await zuege('h8=Q+ Kc7');await p.evaluate(()=>B.nimm('h8'));await p.waitForTimeout(150);await p.evaluate(()=>B.stellen('h8','Q'));await licht('c7,d8','Mit der echten Dame leuchtet nur noch der König')
+  await p.evaluate(()=>{B.setz('d8','.');B.stellen('c7','k')});await licht('','Die Dame auf h8 stimmt');await text('','Die Dame auf h8 stimmt');await zieh('h8','a1','Q');await zuege('h8=Q+ Kc7 Qa1 c4');await licht('c4,c5','Die Dame wird auch danach erkannt');await p.evaluate(()=>{B.setz('c5','.');B.stellen('c4','p')});await zieh('a1','a2','Q');await zuege('h8=Q+ Kc7 Qa1 c4 Qxa2')
   // 7 · Zurücknehmen in der App: Auf dem Brett leuchtet, was zurückgestellt werden muss
   await auf('4k3/8/8/8/8/8/4P3/4K3 w - - 0 1');await zieh('e2','e4','P');await zuege('e4');await p.evaluate(()=>{thinking=false;game.undo();draw()});await licht('e2,e4','Zurückgenommen').catch(e=>{throw e})
   // Warnt der Trainer, nimmt das Zurückstellen auf dem Brett den Zug zurück

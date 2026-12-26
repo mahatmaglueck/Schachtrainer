@@ -44742,7 +44742,7 @@ return null;
 }
 function ebSoll(g, zusatz) {
 const s = [...ebStellung(zusatz ? zusatz.fen : g.fen())];
-if (!EB.bauer.size) return s.join('');
+if (!EB.bauer.size) return s;
 const wo = new Map();
 [...g.history({ verbose: true }), ...(zusatz ? [zusatz.m] : [])].forEach((m, i) => {
 const war = wo.get(m.from);
@@ -44750,11 +44750,11 @@ wo.delete(m.from);
 wo.delete(m.to);
 if (war || EB.bauer.has(i)) wo.set(m.to, m.color === 'w' ? 'P' : 'p');
 });
-for (const [f, p] of wo) s[ebFeldNr(f)] = p;
-return s.join('');
+for (const [f, p] of wo) s[ebFeldNr(f)] += p;
+return s;
 }
 const ebAnders = (ist, soll) =>
-[...ist].flatMap((p, i) => (p === soll[i] || (p === '?' && soll[i] !== '.') ? [] : [i]));
+[...ist].flatMap((p, i) => (soll[i].includes(p) || (p === '?' && soll[i] !== '.') ? [] : [i]));
 function ebZuege(S) {
 return S.g.moves({ verbose: true }).map(m => {
 const t = new Chess(S.g.fen());
