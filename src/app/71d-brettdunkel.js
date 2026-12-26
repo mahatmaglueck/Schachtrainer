@@ -1,22 +1,24 @@
 /* ================= Dunkler Bildschirm beim Spielen auf dem Brett (Wunsch von René, 26.12.2026) =================
    Ganz aus darf das Display nicht sein, sonst friert der Browser die Seite ein und das Brett ist weg. Deshalb wird es schwarz:
    Auf OLED-Displays leuchtet dann fast nichts. Zu lesen ist nur, wer am Zug ist, was auf dem Brett zu tun ist und die Uhr.
-   Ein Tipp macht es wieder hell, das Ende der Partie auch. */
+   Ein Tipp macht es wieder hell, das Ende der Partie auch.
+   Der Weg dorthin ist der Knopf oben rechts: erster Klick Zen, zweiter Klick dunkel, dann ein Tipp zurück zur normalen Ansicht. */
 const ED = { takt: 0, seit: 0 };
 const edAn = () => !!$('ebDunkel');
-// Den Knopf gibt es nur, solange das Brett in einer Partie mitspielt.
-const edKnopf = () => {
-  const t = T('ed.an');
-  return BG.zustand === 'an' && ebSpiel()
-    ? `<button type="button" class="kr" data-kr="dunkel" aria-label="${esc(t)}" title="${esc(t)}">${icon('moon')}</button>`
-    : '';
-};
+// Macht der nächste Klick oben rechts dunkel? Nur, solange das Brett in einer Partie mitspielt. Wer Zen abgeschaltet hat, kommt direkt hin.
+function edBereit() {
+  return (ZEN.on || !zenAllowed()) && BG.zustand === 'an' && !!ebSpiel();
+}
+function edOben() {
+  if (!zenAllowed()) $('zentop').classList.toggle('hide', !edBereit());
+  zenLabel();
+}
 function edAuf() {
   if (edAn() || !ebSpiel()) return;
   const el = document.createElement('button');
   el.type = 'button';
   el.id = 'ebDunkel';
-  el.innerHTML = '<span><b></b><i></i><small></small></span>';
+  el.innerHTML = icon('achtung') + '<span><b></b><i></i><small></small></span>';
   el.onclick = () => edZu();
   document.body.append(el);
   el.focus({ preventScroll: true });
@@ -32,7 +34,8 @@ function edZu() {
   clearInterval(ED.takt);
   if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {});
   el.remove();
-  $('spKreise').querySelector('[data-kr=dunkel]')?.focus({ preventScroll: true });
+  zenOff();
+  $('zentop').focus({ preventScroll: true });
 }
 function edMalen() {
   const el = $('ebDunkel');
@@ -46,6 +49,8 @@ function edMalen() {
     uhr = mode === 'play' && ckOn() ? ckFmt(ckLeft(side)) + ' · ' + ckFmt(ckLeft(side === 'w' ? 'b' : 'w')) : '';
   sag('b', EB.text || (S.g.turn() === S.ich ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte')));
   sag('i', uhr);
+  // Steht eine Figur falsch, sieht man das rote Zeichen auch aus dem Augenwinkel. Ein halb gespielter Zug ist kein Fehler.
+  el.classList.toggle('falsch', !!EB.fehl && !EB.fehl.offen);
   sag('small', T('ed.hell'));
   // Jede Minute an eine andere Stelle, damit sich nichts einbrennt
   el.dataset.platz = Math.floor((Date.now() - ED.seit) / 60000) % 4;
@@ -67,5 +72,6 @@ document.addEventListener(
 BG.hoeren(art => {
   if (art !== 'zustand') return;
   krPaint();
+  edOben();
   edMalen();
 });

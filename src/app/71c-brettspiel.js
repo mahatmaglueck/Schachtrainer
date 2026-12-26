@@ -293,7 +293,7 @@ function ebPruefen() {
         : um && !d?.felder
           ? T('bs.um', { m: P.paare.map(([a, b]) => efName(ist[a], bgFeld(a)) + ' → ' + bgFeld(b)).join(', ') })
           : T(d?.felder ? 'bs.noch' : 'bs.falsch', { f: F.map(bgFeld).sort().join(', ') }),
-      { ...P, ist, soll: ziel, bild },
+      { ...P, ist, soll: ziel, bild, offen: !!d?.felder },
     );
     ebLicht(F);
   };
@@ -360,6 +360,7 @@ BG.hoeren((art, x) => {
     const r = d0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
     ebWach();
+    edOben();
     edMalen();
     return r;
   };
@@ -368,6 +369,7 @@ BG.hoeren((art, x) => {
     const r = v0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
     ebWach();
+    edOben();
     return r;
   };
 }

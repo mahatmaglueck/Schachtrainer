@@ -370,7 +370,8 @@ function newBotGame(c) {
    Das Brett bleibt, wo es ist. Alles andere wird nur unsichtbar (der Platz bleibt),
    deshalb verschiebt sich nichts und das Brett kennt immer seine Position.
    Ein: Knopf oben rechts. Aus: derselbe Knopf, Esc,
-   Tabwechsel oder Ende von Partie/Endspiel/Match. */
+   Tabwechsel oder Ende von Partie/Endspiel/Match.
+   Spielt ein elektronisches Brett mit, macht der zweite Klick den Bildschirm dunkel (71d-brettdunkel.js). */
 const ZEN = { on: false, host: null, marks: [] };
 function zenAllowed() {
   return ls.get('ot-zen', '1') != '0';
@@ -436,7 +437,11 @@ function zenDone() {
 }
 function zenLabel() {
   const b = $('zentop');
-  const text = ZEN.on ? trRaw('Zen-Modus beenden') : trRaw('Zen-Modus: nur das Brett');
+  const mond = edBereit(),
+    text = mond ? T('ed.an') : ZEN.on ? trRaw('Zen-Modus beenden') : trRaw('Zen-Modus: nur das Brett');
+  ZEN.bild ||= b.innerHTML;
+  if (ZEN.mond !== mond) b.innerHTML = mond ? icon('moon') : ZEN.bild;
+  ZEN.mond = mond;
   b.title = text;
   b.setAttribute('aria-label', text);
   b.setAttribute('aria-pressed', String(ZEN.on));
@@ -469,10 +474,11 @@ function setZenAllowed(on) {
   $('zzenon').checked = on;
   if (!on) zenOff();
   syncTopAction();
+  edOben();
 }
 $('zentop').onclick = e => {
   e.stopPropagation();
-  zenToggle();
+  edBereit() ? edAuf() : zenToggle();
 };
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && ZEN.on) zenOff();

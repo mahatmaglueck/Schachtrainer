@@ -830,6 +830,7 @@ globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M
 edit: '<path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z"/>',
 trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
 check: '<path d="m5 12 5 5 9-10"/>',
+achtung: '<circle cx="12" cy="12" r="10"/><path d="M12 6.8v6.4M12 17v.01"/>',
 moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/>',
 chevron: '<path d="m6 9 6 6 6-6"/>',
 x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -8066,7 +8067,11 @@ if (fin) zenOff();
 }
 function zenLabel() {
 const b = $('zentop');
-const text = ZEN.on ? trRaw('Zen-Modus beenden') : trRaw('Zen-Modus: nur das Brett');
+const mond = edBereit(),
+text = mond ? T('ed.an') : ZEN.on ? trRaw('Zen-Modus beenden') : trRaw('Zen-Modus: nur das Brett');
+ZEN.bild ||= b.innerHTML;
+if (ZEN.mond !== mond) b.innerHTML = mond ? icon('moon') : ZEN.bild;
+ZEN.mond = mond;
 b.title = text;
 b.setAttribute('aria-label', text);
 b.setAttribute('aria-pressed', String(ZEN.on));
@@ -8097,10 +8102,11 @@ ls.set('ot-zen', on ? '1' : '0');
 $('zzenon').checked = on;
 if (!on) zenOff();
 syncTopAction();
+edOben();
 }
 $('zentop').onclick = e => {
 e.stopPropagation();
-zenToggle();
+edBereit() ? edAuf() : zenToggle();
 };
 document.addEventListener('keydown', e => {
 if (e.key === 'Escape' && ZEN.on) zenOff();
@@ -44762,9 +44768,7 @@ krSetzen(
 $('krVorn'),
 (c || (view === 'gegner' && mode === 'prep')
 ? `<button type="button" class="kr krCo${CO.on ? ' on' : ''}" data-kr="co" aria-pressed="${!!CO.on}" aria-label="${esc(wort)}" title="${esc(wort)}"><span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + t.id))}')" aria-hidden="true"></span><span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
-: '') +
-bgKnopf('kr', 'menue') +
-edKnopf(),
+: '') + bgKnopf('kr', 'menue'),
 );
 krSetzen($('krVornZ'), bgKnopf('kr', 'menue'));
 const freund = mode === 'match',
@@ -44790,7 +44794,6 @@ $('spKreise').onclick = e => {
 const k = e.target.closest('[data-kr]')?.dataset.kr;
 if (k === 'co') return $('coon').click();
 if (k === 'neu') return mtNeu();
-if (k === 'dunkel') return edAuf();
 if (!+k) return;
 pvAnalyse(+k);
 pvBackTo(() => {
@@ -45097,7 +45100,7 @@ F.length > 6
 : um && !d?.felder
 ? T('bs.um', { m: P.paare.map(([a, b]) => efName(ist[a], bgFeld(a)) + ' → ' + bgFeld(b)).join(', ') })
 : T(d?.felder ? 'bs.noch' : 'bs.falsch', { f: F.map(bgFeld).sort().join(', ') }),
-{ ...P, ist, soll: ziel, bild },
+{ ...P, ist, soll: ziel, bild, offen: !!d?.felder },
 );
 ebLicht(F);
 };
@@ -45158,6 +45161,7 @@ draw = function () {
 const r = d0.apply(this, arguments);
 if (BG.zustand === 'an') ebPruefen();
 ebWach();
+edOben();
 edMalen();
 return r;
 };
@@ -45165,23 +45169,25 @@ setView = function () {
 const r = v0.apply(this, arguments);
 if (BG.zustand === 'an') ebPruefen();
 ebWach();
+edOben();
 return r;
 };
 }
 const ED = { takt: 0, seit: 0 };
 const edAn = () => !!$('ebDunkel');
-const edKnopf = () => {
-const t = T('ed.an');
-return BG.zustand === 'an' && ebSpiel()
-? `<button type="button" class="kr" data-kr="dunkel" aria-label="${esc(t)}" title="${esc(t)}">${icon('moon')}</button>`
-: '';
-};
+function edBereit() {
+return (ZEN.on || !zenAllowed()) && BG.zustand === 'an' && !!ebSpiel();
+}
+function edOben() {
+if (!zenAllowed()) $('zentop').classList.toggle('hide', !edBereit());
+zenLabel();
+}
 function edAuf() {
 if (edAn() || !ebSpiel()) return;
 const el = document.createElement('button');
 el.type = 'button';
 el.id = 'ebDunkel';
-el.innerHTML = '<span><b></b><i></i><small></small></span>';
+el.innerHTML = icon('achtung') + '<span><b></b><i></i><small></small></span>';
 el.onclick = () => edZu();
 document.body.append(el);
 el.focus({ preventScroll: true });
@@ -45196,7 +45202,8 @@ if (!el) return;
 clearInterval(ED.takt);
 if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {});
 el.remove();
-$('spKreise').querySelector('[data-kr=dunkel]')?.focus({ preventScroll: true });
+zenOff();
+$('zentop').focus({ preventScroll: true });
 }
 function edMalen() {
 const el = $('ebDunkel');
@@ -45210,6 +45217,7 @@ if (x.textContent !== t) x.textContent = t;
 uhr = mode === 'play' && ckOn() ? ckFmt(ckLeft(side)) + ' · ' + ckFmt(ckLeft(side === 'w' ? 'b' : 'w')) : '';
 sag('b', EB.text || (S.g.turn() === S.ich ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte')));
 sag('i', uhr);
+el.classList.toggle('falsch', !!EB.fehl && !EB.fehl.offen);
 sag('small', T('ed.hell'));
 el.dataset.platz = Math.floor((Date.now() - ED.seit) / 60000) % 4;
 }
@@ -45229,6 +45237,7 @@ true,
 BG.hoeren(art => {
 if (art !== 'zustand') return;
 krPaint();
+edOben();
 edMalen();
 });
 const efName = (p, f) => (/p/i.test(p) || p === '?' ? '' : de(p.toUpperCase())) + f;
