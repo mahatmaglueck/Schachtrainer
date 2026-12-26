@@ -113,6 +113,7 @@ function ebSagen(text) {
   EB.text = text;
   $('bsSagt').querySelector('span').textContent = text;
   $('bsSagt').classList.toggle('hide', !text);
+  edMalen();
 }
 // Lichter in der Sicht des Bretts. Die Testseite hat Vorrang, danach kommt der Stand der Partie wieder.
 function ebLicht(felder) {
@@ -296,6 +297,7 @@ BG.hoeren((art, x) => {
     const r = d0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
     ebWach();
+    edMalen();
     return r;
   };
   // Wer die Partie verlässt, lässt kein Licht brennen.
