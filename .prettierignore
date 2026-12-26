@@ -1,2 +1,4 @@
 # Erzeugt von tools/offene-stellungen.cjs
 src/app/52b-offen-daten.js
+# Übersichten: Text und Tabellen von tools/netz.py
+*.md
