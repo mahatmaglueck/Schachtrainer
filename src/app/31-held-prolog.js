@@ -237,7 +237,7 @@ function hjProClose(done) {
   setTimeout(() => {
     if ($('hjpro') || $('hjpspot')) return;
     if (view === 'heute') {
-      $('tdgo')?.focus({ preventScroll: true });
+      tdStart()?.focus({ preventScroll: true });
       return;
     }
     const h = document.querySelector('#hview h1,#hview h2,#hview h3');

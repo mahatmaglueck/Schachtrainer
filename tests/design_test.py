@@ -9,7 +9,7 @@ TOKEN = re.compile(r'(--[\w-]+)\s*:')
 USE = re.compile(r'var\(\s*(--[\w-]+)\s*\)')
 EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]')
 # Nur bestehende, dynamisch eingesetzte Werte, keine pauschalen Präfix-Ausnahmen.
-DYNAMIC = {'--ui-width','--ui-height','--ui-left','--ui-top','--ui-opacity','--ui-background','--ui-background-image','--ui-aspect-ratio','--dx','--dy','--portrait','--distance','--td-scene','--scene'}
+DYNAMIC = {'--ui-width','--ui-height','--ui-left','--ui-top','--ui-opacity','--ui-background','--ui-background-image','--ui-aspect-ratio','--dx','--dy','--portrait','--distance','--td-scene','--td-n','--scene'}
 RULES = {
  'Schriftgröße': r'\bfont(?:-size)?\s*:\s*(?:(?:bold|italic|\d00)\s+)*[\d.]+px',
  'Schriftstärke': r'\bfont-weight\s*:\s*\d{3}\b',

@@ -1,0 +1,41 @@
+# Fragebogen für „Q&A“. Der Dateiname gehört zur Kategorie und darf sich nicht ändern.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Schon nachgesehen?** Die [häufigen Fragen](https://github.com/mahatmaglueck/Schachtrainer/wiki/Häufige-Fragen) beantworten das meiste sofort.
+        *Please check the [FAQ](https://github.com/mahatmaglueck/Schachtrainer/wiki/Frequently-asked-questions) first. English is welcome.*
+
+        Diese Seite ist öffentlich. Bitte keine Passwörter, Schlüssel oder deine echte Serveradresse.
+        *This page is public. Please do not post passwords, keys or your real server address.*
+  - type: textarea
+    id: frage
+    attributes:
+      label: Deine Frage · Your question
+      description: Was wolltest du tun, und was ist stattdessen passiert? Ein Bild hilft oft. · What did you try, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: thema
+    attributes:
+      label: Worum geht es? · Topic
+      options:
+        - Bedienung · Using the app
+        - Stimmen und Geschichten · Voices and stories
+        - Installation und Update · Installing and updating
+        - Engine
+        - Etwas anderes · Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version (wenn du sie kennst) · Version (if you know it)
+      placeholder: Schachtrainer 1.89.1, Nextcloud 34
+  - type: checkboxes
+    id: faq
+    attributes:
+      label: Kurzer Blick vorher · Before you post
+      options:
+        - label: Ich habe in den häufigen Fragen nachgesehen. · I checked the FAQ.
+          required: true

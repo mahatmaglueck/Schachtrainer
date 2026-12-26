@@ -124,6 +124,14 @@
 	$('stp-zen').labels[0].textContent = T('menu.zen')
 	$('stp-sound').labels[0].textContent = T('sound.board')
 	$('stp-lookt').textContent = T('look.title')
+	// Hilfe in zwei Stufen: erst nachlesen, dann fragen. Die häufigen Fragen gibt es auf Deutsch und Englisch.
+	const help = $('stp-help')
+	help.querySelector('h3').textContent = T('help.title')
+	help.querySelectorAll('li').forEach((li, i) => {
+		li.firstElementChild.textContent = T(i ? 'help.ask' : 'help.faq')
+		li.lastElementChild.textContent = T(i ? 'help.ask.about' : 'help.faq.about')
+	})
+	if (lang !== 'de') help.querySelector('a').href = 'https://github.com/mahatmaglueck/Schachtrainer/wiki/Frequently-asked-questions'
 	root.querySelectorAll('[name=stp-look]').forEach(r => {
 		const name = r.parentElement.querySelector('.stp-name')
 		name.firstElementChild.textContent = T('look.' + r.value)

@@ -4,9 +4,9 @@
 
 **Kostenlos und [Open Source](LICENSE) · [11 Sprachen](#sprachen-und-übersetzungen) · Nextcloud 30–35 · deine Partien bleiben in deiner Nextcloud**
 
-*Free chess training inside your Nextcloud: learn from your own games, follow an illustrated adventure with five speaking coaches (voices in German), or run a chess tournament where guests join by QR code.*
+*Free chess training inside your Nextcloud: learn from your own games, follow an illustrated adventure with five speaking coaches (voices in 11 languages), or run a chess tournament where guests join by QR code.*
 
-[Installation](#installation-und-updates) · [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
+[Installation](#installation-und-updates) · [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki) · [Frage stellen](https://github.com/mahatmaglueck/Schachtrainer/discussions/categories/q-a) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/store-4-today-dark.jpg">
@@ -169,6 +169,44 @@ Muttersprachlern sind sehr willkommen.
 
 *Fully translated into 11 languages. All texts live in [`l10n/texts.csv`](l10n/texts.csv) and [`l10n/ui.csv`](l10n/ui.csv) –
 one row per text, one column per language. Corrections by native speakers are very welcome as issues or pull requests.*
+
+## Hilfe und Fragen
+
+1. **Nachlesen:** Das [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki) erklärt Installation, Engine und Bedienung. Die [häufigen Fragen](https://github.com/mahatmaglueck/Schachtrainer/wiki/Häufige-Fragen) beantworten das meiste.
+2. **Fragen:** Steht es dort nicht, frag unter [Fragen und Antworten](https://github.com/mahatmaglueck/Schachtrainer/discussions/categories/q-a).
+3. **Melden:** Ist etwas kaputt, melde es als [Fehler](https://github.com/mahatmaglueck/Schachtrainer/issues).
+
+## Wegweiser durch die Ordner
+
+Jeder Ordner hat eine Übersicht mit Links nach oben, zu den Nachbarn und zu allem, was dazugehört. Klick dich einfach durch.
+
+- **Ich möchte eine Geschichte schreiben:** [Storymaker](tools/storymaker.html) · [Anleitung](inhalte/ANLEITUNG.txt) · [Geschichten](inhalte/geschichten/README.md)
+- **Ich suche eine Figur oder ihre Stimme:** [Figuren](inhalte/figuren/README.md) · [Stimmen](stimmen/README.md)
+- **Ich möchte mitgestalten:** [Design-Baukasten](tools/baukasten.html) mit Bild, Code und fertigem Auftrag für die KI
+- **Ich möchte übersetzen:** [l10n](l10n/README.md)
+- **Ich möchte am Programm mitarbeiten:** [Hinweise](AGENTS.md) · [Designhandbuch](docs/design.md) · [Veröffentlichung](docs/veroeffentlichung.md)
+
+<!-- Weg -->
+| Ordner | Was |
+|---|---|
+| [appinfo/](appinfo/README.md) | Ausweis der App für Nextcloud |
+| [css/](css/README.md) | ausgelieferte Stile |
+| [data/](data/README.md) | geprüfte Aufgabendaten für Programme |
+| [docs/](docs/README.md) | Regeln, Didaktik und Planung |
+| [engine/](engine/README.md) | zweite App "Schachtrainer Engine" |
+| [img/](img/README.md) | Bilder, die mit der App ausgeliefert werden |
+| [inhalte/](inhalte/README.md) | Geschichten, Figuren und Lernkarten zum Selbstpflegen |
+| [js/](js/README.md) | ausgelieferte Skripte |
+| [l10n/](l10n/README.md) | alle Texte in 11 Sprachen |
+| [lib/](lib/README.md) | Backend in PHP |
+| [screenshots/](screenshots/README.md) | Bilder für App Store und README |
+| [src/](src/README.md) | Quelle der Oberfläche |
+| [stimmen/](stimmen/README.md) | alles Gesprochene, je Sprache |
+| [templates/](templates/README.md) | Seiten, die Nextcloud ausliefert |
+| [tests/](tests/README.md) | automatische Prüfungen |
+| [tools/](tools/README.md) | Werkzeuge für Entwicklung und Betrieb |
+| [.github/workflows/](.github/workflows/README.md) | Prüfung und Veröffentlichung |
+<!-- /Weg -->
 
 ## Entwicklung
 

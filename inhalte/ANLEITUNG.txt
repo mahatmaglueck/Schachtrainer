@@ -18,7 +18,15 @@ Was gesprochen wird, liegt daneben im Ordner stimmen/.
 
 1. EINE NEUE GESCHICHTE IN FÜNF SCHRITTEN
 -----------------------------------------
-Am einfachsten geht es im Narrenkalender.
+Am einfachsten geht es im Narrenkalender, und am bequemsten mit dem
+STORYMAKER. Du schreibst in Sprechblasen: Gesicht antippen, Text
+eingeben, mit dem Plus geht es weiter. Daneben siehst du gleich, wie es in
+der App aussieht, und am Ende lädst du den fertigen Ordner herunter. So öffnest du ihn:
+
+  tools/storymaker.html auf GitHub öffnen, rechts oben auf „Download raw
+  file“ tippen und die Datei mit einem Doppelklick im Browser öffnen.
+
+Danach geht es bei Abschnitt 6 weiter. Von Hand geht es so:
 
   1. Kopiere den Ordner geschichten/narrenkalender/_vorlage und gib ihm
      einen Namen, zum Beispiel tag-des-kaeses. Kleine Buchstaben,
@@ -181,7 +189,15 @@ sind genauso viele Absätze wie im deutschen Text. Fehlt eine Sprache, zeigt
 die App dort Englisch, sonst Deutsch.
 
 
-8. ETWAS ÄNDERN
+8. EIGENE AUFNAHMEN
+-------------------
+Der Storymaker (tools/storymaker.html) gibt im Schritt "Stimmen" den Text für
+ElevenLabs aus und nimmt die Tondateien wieder an. Sie liegen danach im Ordner
+"ton" der Geschichte. Die Aufnahme auf GitHub übernimmt sie, ohne noch einmal
+Guthaben zu verbrauchen, solange Sprecher und Wortlaut gleich sind.
+
+
+9. ETWAS ÄNDERN
 ---------------
 Einen Tippfehler verbesserst du direkt in text-de.txt. Ändert sich dabei der
 Wortlaut, ändere ihn auch in sprecher.txt. Die alte Aufnahme spielt die App
@@ -190,4 +206,4 @@ dann nicht mehr, bis der Absatz neu aufgenommen ist.
 Ein Bild tauschst du aus, indem du die Datei ersetzt. Der Name bleibt gleich.
 
 Neue Figuren: siehe figuren/README.md. Lernkarten: siehe
-lernkarten/README.txt.
+lernkarten/README.md.

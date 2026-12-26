@@ -286,15 +286,18 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Verbindliche Regeln für Heute
 
-- `#tdgo` ist die einzige goldene Aktion. Bei offenen Aufgaben startet sie die nächste Übung direkt. Die übrigen Aufgaben stehen darunter und starten einzeln. Bei abgeschlossenem Plan führt die Hauptaktion zu „Trainieren“.
+- **Keine Knöpfe auf „Heute“** (Entscheidung von René, 26.12.2026). Jede Meldung ist gleich gebaut (`tdRowHTML`): Gesicht, wer spricht, Titel, eine Angabe und ein Satz.
+- **Handy, bis 850 px:** eine Karte in voller Breite. Am rechten Rand sitzt nur ein kleiner Pfeil (`.tdMore`). Er oder Wischen holt die kleine Kachel mit Bild, Befehl und Angabe, und die startet (`#tdgo` beim Training). Noch ein Tipp schiebt sie wieder weg. Ein Tipp auf die Karte tut dasselbe wie der Pfeil. Der Fokus landet auf dem Pfeil, solange die Kachel verdeckt ist (`tdStart`).
+- **Rechner, ab 851 px:** dieselben Meldungen als Bildkachel, die Befehle stehen offen daneben, der erste in Akzentfarbe. Diese Ansicht erscheint nie am Handy. Nur die Darstellung unterscheidet sich, der Inhalt ist derselbe.
+- Bei abgeschlossenem Plan führt der Befehl zu „Trainieren“. Die übrigen Aufgaben des Tages folgen als weitere Kacheln.
 - Daneben die Restdauer (`tdMinsLeft`): Summe der offenen `min`, angefangene Taktik anteilig nach `target`/`solved`, einmal aufgerundet. Bei unbekannter Dauer keine Schätzung, nach Abschluss keine Dauer.
-- `#tdreise` ist genau ein neutraler Knopf über die ganze Vorschau. Nach dem Finale keine Kapitelnummer.
+- „Deine Reise“ hat zwei Befehle: zur Geschichte, die dran ist, und zur Karte (`#tdreise`). Nach dem Finale nur die Karte, ohne Kapitelnummer.
 - Vier Gruppen in fester Reihenfolge (`40b-heute-liste.js`): **Dein Training**, **Wartet auf dich** (angefangene Partie, Freunde am Zug, Einladungen, Rätsel von Freunden, Revanche), **Nur für kurze Zeit** (Tagesrätsel, Narrenkalender, Episode, Wochenziel), **Deine Reise**. Leere Gruppen entfallen. Jeder Eintrag steht nur einmal, Freischaltungen gelten weiter.
-- Jede Gruppe ist eine Reihe mit Vorschaukarten (`.tdShelf`, `tdCard`): Bild, Titel, eine Angabe, die zählt. Die nächste Übung steht als breite Karte vorn und startet direkt. Bis 850 px füllt sie die ganze Breite, immer gleich, ob weitere Aufgaben folgen oder nicht. Der Pfeil neben „Dein Training“ steht nur da, wenn weitere warten, dort auch auf Touchgeräten. Am Handy reicht die Reihe bis zum Rand, die angeschnittene Karte zeigt, dass es weitergeht. Wischen mit dem Finger, Ziehen mit der Maus, Pfeilknöpfe für alle, die nicht ziehen können. Ziehen löst nie einen Klick aus. Außerhalb von „Heute“ stehen bis zu drei Karten nebeneinander (`tdFew`), erst ab vier wird gewischt. Am Rechner hat jede Reihe in zwei Spalten ihre eigene Fläche, damit eine angeschnittene Karte nicht in die Nachbarreihe zu laufen scheint. Das Wichtigste einer Seite steht immer fest über den Reihen.
+- Trainieren, Spielen, Reise und Profil behalten ihre Reihen mit Vorschaukarten (`.tdShelf`, `tdCard`): Bild, Titel, eine Angabe, die zählt. Bis zu drei Karten stehen nebeneinander (`tdFew`), erst ab vier wird gewischt. Wischen mit dem Finger, Ziehen mit der Maus, Pfeilknöpfe für alle, die nicht ziehen können. Ziehen löst nie einen Klick aus. Das Wichtigste einer Seite steht immer fest über den Reihen.
 - Das Bild ist echt: die aktuelle Stellung, die Figur oder die Szene. Kein Füllbild. Übungen zeigen eine Stellung, die dort vorkommt (`artSkill`, `artTheme`, `artCard`, `artRule`), verschlossene Kapitel ihre Szene im Dunkeln. Ist etwas fällig, steht statt des Bildes die Anzahl. Ein bloßes Zeichen bekommen nur Knöpfe (Suchen, Hinzufügen), Plattformen und Werte, die es noch nicht gibt. Das Tagesrätsel zeigt vor dem ersten Versuch keine Stellung, weil in der Rangliste die Zeit zählt. Porträts auf Karten sind nur Bild und öffnen kein Profil.
-- Ein Tipp vergrößert die Karte auf die ganze Seite (`#tdZoom`) mit vollem Inhalt und höchstens einer Hauptaktion. Zurück, Escape und der Reiter „Heute“ führen zur selben Karte zurück. Ohne Bewegung bei reduzierter Animation.
-- Unveränderte Reihen werden beim Nachladen nicht neu gezeichnet, sonst geht ein Tipp verloren.
-- Tagesziel und Serien klappen unter der Begrüßung auf. „Neu für dich“ steht als Karte auf Heute, unterwegs sagt nur ein kurzer Hinweis Bescheid.
+- Gibt es mehr zu lesen (Rangliste, Rätsel von Freunden, Wochenziel, Revanche), öffnet die Kachel eine ganze Seite (`#tdZoom`) mit höchstens einer Hauptaktion. Zurück, Escape und der Reiter „Heute“ führen zur selben Kachel zurück. Ohne Bewegung bei reduzierter Animation.
+- Unveränderte Meldungen werden beim Nachladen nicht neu gezeichnet, sonst geht ein Tipp verloren.
+- Tagesziel und Serien klappen unter der Begrüßung auf. „Neu für dich“ ist eine Meldung wie alle anderen, ganz oben, unterwegs sagt nur ein kurzer Hinweis Bescheid.
 - Nachgeladene Daten zeichnen nur die Listen neu. Ohne Server oder bei einem Fehler bleibt die Seite bedienbar. Prüfung: `tests/heute-browser.cjs`.
 
 ### Neues ohne App-Update
@@ -305,7 +308,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Einstellungsseiten der Nextcloud
 
-- Persönlich, in dieser Reihenfolge: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Protokoll und Zurücksetzen. Nichts steht ohne Überschrift, Unwiderrufliches ganz unten.
+- Persönlich, in dieser Reihenfolge: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Hilfe und Fragen (erst häufige Fragen, dann eigene Frage), Protokoll und Zurücksetzen. Nichts steht ohne Überschrift, Unwiderrufliches ganz unten.
 - Verwaltung: erst alles, was „Speichern und prüfen“ speichert (Engine mit Großmeisterpartien, Partien auswerten, KI-Trainer), dann der Knopf, darunter Stimmen, Rätsel und Geschichten und Übersetzungen. Technisches steht zugeklappt unter „Feineinstellungen“.
 - `tests/gliederung.test.cjs` legt fest, welches Feld in welche Gruppe gehört. Ein neues Feld dort eintragen.
 
@@ -564,10 +567,14 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 
 ## 2. Bausteinkatalog
 
+Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemeines, Fenster und Hinweise, Eingaben, Listen, Formen am Brett und jede Hauptseite. Er nennt 28 Formen, alles andere ist ein Beispiel dafür (`mit` in `tools/baukasten/bausteine.json`). Vor einer neuen Form erst dort nachsehen. Nach Änderungen am Aussehen `node tests/baukasten.cjs --schreiben` ausführen.
+
 | Zweck | Baustein und Einsatz |
 |---|---|
 | Hauptaktion | `.btn.pri` für den nächsten Schritt. Für weitere Aktionen `.btn`, für kurze Beschriftungen `.btn.sm` mit unveränderter Tippfläche. |
-| Auswahl | `.seg.tabs` für einen Ansichtswechsel, `.chip` für Filter. Auswahlzustand auch für assistive Technik kennzeichnen. |
+| Auswahl | `.seg.tabs` für einen Ansichtswechsel, `.chip` für Filter. Beide eckig, das Gewählte mit braunem Rand (seit 26.12.2026). Auswahlzustand auch für assistive Technik kennzeichnen. |
+| Aufklappen | `details`: frei auf der Seite eine weiße Karte, in einer Karte oder Sprechblase nur eine Zeile. |
+| Karte und Liste | Listen (`.tbox`, `.miList`, `.hjrank`) und Hinweiskarten (`.gcard`, `.trStart`) sind immer weiße Karten (`--card`, `--r-l`, `--sh-1`), nie beige. Beige bleiben Sprechblasen. |
 | Liste | `.tbox` mit `.trow`, Text in `.tgh`, Aktionen in `.tgb`. Listenknöpfe `.btn.tl.sm` bleiben neutral. |
 | Training | `.gcard` als Karte, `.tdrow` für Plan und Extras. Vorhandenes Markup und seine Zustände wiederverwenden. |
 | Spielbrett | Neue Spielarten verwenden `#board` über `EXTM` und `extG/extTap/extCard`. Kein eigenes Spielfenster oder zweites Spielbrett. |

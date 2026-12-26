@@ -1,0 +1,15 @@
+# docs · Regeln, Didaktik und Planung
+
+<!-- Weg -->
+[Schachtrainer](../README.md)
+
+| Ordner | Was |
+|---|---|
+| [praxistest/](praxistest/README.md) | Feldtest mit echten Schülern |
+<!-- /Weg -->
+
+- **Sinn:** Texte für Menschen und KI-Assistenten. Keine Daten, die die App zur Laufzeit braucht.
+- **Verbindlich:** [design.md](design.md), [veroeffentlichung.md](veroeffentlichung.md), [story-bibel.md](story-bibel.md). Planung: [todo.md](todo.md).
+- **Didaktik:** [didaktik.md](didaktik.md), [learning.md](learning.md), [lernwirkung.md](lernwirkung.md). Feldtest: [praxistest/](praxistest/README.md).
+- **Genutzt von:** [AGENTS.md](../AGENTS.md). Lernkarten liegen nicht hier, sondern in [inhalte/lernkarten/](../inhalte/lernkarten/README.md).
+- **Regel:** Ändert sich eine Designregel, dann Handbuch, [AGENTS.md](../AGENTS.md) und Test gemeinsam ändern.

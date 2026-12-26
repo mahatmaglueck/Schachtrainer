@@ -1,0 +1,76 @@
+{
+ "farben": [["--bg", "Hintergrund"], ["--card", "Karte"], ["--surf", "Fläche"], ["--ink", "Text"], ["--mute", "Nebentext"], ["--line", "Linie"], ["--acc", "Akzent"], ["--action", "Hauptknopf"], ["--action-ink", "Schrift auf dem Hauptknopf"], ["--ok", "Gelungen"], ["--warn", "Achtung"], ["--bad", "Fehler"]],
+ "schriften": [["--fs-2xl", "Seitentitel"], ["--fs-xl", "Überschrift"], ["--fs-l", "Kleine Überschrift"], ["--fs-m", "Text"], ["--fs-s", "Nebentext"], ["--fs-xs", "Winzig, sparsam"]],
+ "bereiche": [
+  {"id": "allgemein", "name": "Allgemein", "was": "Diese Formen gelten auf jeder Seite. Fang immer hier an.", "teile": [
+   {"id": "knopf", "name": "Knopf", "wofuer": "Etwas auslösen. Gold ist die eine wichtigste Aktion auf der Seite.", "regeln": ["Höchstens ein goldener Knopf je Ansicht", "Die Aufschrift sagt, was passiert: „Löschen“ statt „OK“", "Rot gibt es nur im Fenster „Bestätigen“, wenn es kein Zurück gibt"]},
+   {"id": "karte", "name": "Kartenreihe", "wofuer": "Übungen, Gegner oder Szenen zum Antippen und Wischen. Das Bild sagt, was dahinter steckt.", "regeln": ["Eine Überschrift je Reihe, keine leere Reihe zeigen", "Ausschnitt eines Bretts für eine Stellung, Gesicht für einen Gegner, Szene für eine Geschichte", "Titel höchstens zwei Zeilen, darunter eine kurze Angabe", "Bis zu drei Karten stehen nebeneinander, mehr werden gewischt"]},
+   {"id": "blase", "name": "Sprechblase", "wofuer": "Ein Trainer oder Gegner sagt etwas. Das macht aus einem Hinweis eine Begegnung.", "regeln": ["Trainer: Gesicht rechts, grüner Punkt. Gegner: Gesicht links, roter Punkt", "Höchstens zwei kurze Sätze, immer mit Namen", "In der Sprache der Figur, Fridolin siezt", "Verrät nie die Lösung, solange man noch sucht"]},
+   {"id": "leer", "name": "Hinweiskarte", "wofuer": "Sagt, was hier ist oder fehlt, und bietet den nächsten Schritt an.", "regeln": ["Weiße Karte: Überschrift, ein Satz, ein Knopf", "In einfachen Worten, ohne Fehlernummer", "Es gibt immer einen nächsten Schritt"]},
+   {"id": "kopf", "name": "Seitentitel", "wo": "#today .trHead", "wofuer": "Titel und höchstens ein Satz, worum es auf der Seite geht.", "regeln": ["Die Überschrift hat die Schrift der Geschichte", "Ein Satz, keine Erklärung der Bedienung", "Führt die Seite irgendwohin zurück, steht der Weg darüber"], "seite": "trainieren"},
+   {"id": "reihe", "name": "Mit Überschrift", "wofuer": "Mehrere Karten zu einem Thema, zum Wischen. So sind alle fünf Hauptseiten aufgebaut.", "regeln": ["Eine Überschrift je Reihe", "Bis zu drei Karten stehen nebeneinander, mehr werden gewischt", "Keine leere Reihe zeigen"], "mit": "karte"}
+  ]},
+  {"id": "fenster-hinweise", "name": "Fenster und Hinweise", "was": "Alles, was sich über oder zwischen die Seite schiebt. Fenster gibt es nur wenige, alles andere ist eine ganze Seite. Kontextmenüs hat die App keine.", "teile": [
+   {"id": "fenster", "name": "Fenster", "wofuer": "Nur zum Auswählen, Bestätigen und Verschicken. Alles andere ist eine Seite.", "regeln": ["Der Titel sagt, worum es geht, das ✕ steht rechts oben", "Schließen ändert nie etwas", "Jeder Knopf nennt, was passiert. Rot nur, wenn es kein Zurück gibt", "Der übliche Weg ist golden und steht rechts"]},
+   {"id": "vorspann", "name": "Vorspann", "wofuer": "Erzählt am Anfang, worum es geht, Bild für Bild.", "regeln": ["Lässt sich jederzeit überspringen", "Unten zeigen Punkte, wie viel noch kommt"]},
+   {"id": "hinweis", "name": "Kurzer Hinweis", "wofuer": "Sagt unten am Rand, was gerade gelungen ist, und verschwindet von selbst.", "regeln": ["Ein Satz, höchstens ein Knopf", "Nie für Wichtiges, das man lesen muss"]},
+   {"id": "tafel", "name": "Tafel unter dem Brett", "wofuer": "Klappt bei Chat, Tipp oder Teilen unter den Werkzeugen auf.", "regeln": ["Das Brett bleibt sichtbar", "Immer nur eine Tafel offen"]},
+   {"id": "klapptafel", "name": "Aufklappen", "wofuer": "Zeigt Einzelheiten direkt darunter.", "regeln": ["Frei auf der Seite eine weiße Karte, in einer Karte oder Sprechblase nur eine Zeile", "Der Auslöser hat einen kleinen Pfeil, noch ein Tipp schließt wieder", "Zugeklappt fehlt nichts Wichtiges"]},
+   {"id": "frage", "name": "Auswahl", "wofuer": "Zwei Wege, einer davon ist der übliche.", "regeln": ["Beide Knöpfe nennen, wohin sie führen", "Der übliche Weg ist golden und steht rechts"], "mit": "fenster"},
+   {"id": "nurhinweis", "name": "Hinweis", "wofuer": "Erklärt, warum etwas gerade nicht geht.", "regeln": ["Sagt auch, wie es weitergeht", "Nur ein Knopf"], "mit": "fenster"},
+   {"id": "neuepartie", "name": "Neue Partie", "wofuer": "Kurze Auswahl vor dem Start.", "regeln": ["Eine sinnvolle Auswahl ist schon getroffen", "Höchstens drei Entscheidungen"], "mit": "fenster"},
+   {"id": "personwahl", "name": "Person wählen", "wofuer": "Trainer, Gegner oder Freund aussuchen.", "regeln": ["Gesicht, Name und was die Person ausmacht", "Die gewählte Person hat einen Rand"], "mit": "fenster"},
+   {"id": "teilen", "name": "Teilen", "wofuer": "Etwas an jemanden schicken.", "regeln": ["Erst zeigen, was verschickt wird", "Der Knopf bleibt blass, bis alles ausgefüllt ist"], "mit": "fenster"},
+   {"id": "willkommen", "name": "Willkommen", "wofuer": "Die eine Frage beim ersten Start.", "regeln": ["Eine Figur fragt, nicht das Programm", "Jede Antwort sagt, was danach passiert"], "mit": "fenster"},
+   {"id": "ganzeseite", "name": "Ganze Seite mit Rückweg", "wofuer": "Statt eines Fensters überall, wo gelesen, geübt oder bearbeitet wird.", "regeln": ["Oben links steht, wohin es zurückgeht", "Die Überschrift hat die Schrift der Geschichte"], "mit": "kopf"},
+   {"id": "fehler", "name": "Fehler", "wofuer": "Wenn etwas nicht geladen werden konnte.", "regeln": ["In einfachen Worten, ohne Fehlernummer", "Immer mit „Erneut versuchen“"], "mit": "leer"}
+  ]},
+  {"id": "eingaben", "name": "Eingaben und Auswahl", "was": "Womit man etwas einstellt, schreibt oder filtert.", "teile": [
+   {"id": "navigation", "name": "Hauptnavigation", "wofuer": "Die fünf Seiten der App.", "regeln": ["Immer sichtbar, am Handy unten, am Rechner oben", "Nie mehr als fünf Einträge"]},
+   {"id": "felder", "name": "Textfelder", "wofuer": "Kurze und lange Eingaben.", "regeln": ["Die Beschriftung steht über dem Feld", "Ein Beispiel im Feld ersetzt die Beschriftung nie"]},
+   {"id": "umschalter", "name": "Auswahl", "wofuer": "Eine oder mehrere Möglichkeiten wählen, alle sind zu sehen.", "regeln": ["Eckig, das Gewählte hat einen braunen Rand", "Ein Tipp genügt, kein „Übernehmen“", "Wenige Möglichkeiten füllen die Breite, viele brechen in die nächste Zeile um"]},
+   {"id": "schalter", "name": "Häkchen", "wofuer": "Etwas an- oder ausschalten.", "regeln": ["Die Aufschrift sagt, was bei gesetztem Häkchen passiert"]},
+   {"id": "filter", "name": "Filter", "wofuer": "Eine Liste eingrenzen.", "regeln": ["Der erste Eintrag heißt „Alle“", "Bricht um, wenn der Platz nicht reicht"], "mit": "umschalter"},
+   {"id": "klappe", "name": "Mehr lesen", "wofuer": "Zusätzliches, das nicht jeder braucht.", "regeln": ["Zugeklappt fehlt nichts Wichtiges"], "mit": "klapptafel"}
+  ]},
+  {"id": "listen", "name": "Listen und Werte", "was": "Vieles untereinander, Zahlen und Verläufe.", "teile": [
+   {"id": "listenkarte", "name": "Liste", "wofuer": "Vieles untereinander, zum Wählen oder Vergleichen.", "regeln": ["Immer weiße Karten auf hellem Grund", "Bild oder Platz links, Name, darunter eine Angabe, Wert oder Haken rechts", "Der gewählte oder eigene Eintrag hat einen braunen Rand", "Knöpfe in Listen sind nie golden"]},
+   {"id": "kalender", "name": "Jahreskalender", "wofuer": "Jeder Tag ein Kästchen, je mehr geübt, desto kräftiger.", "regeln": ["Eine Farbe in Stufen", "Tage ohne Übung werden nicht getadelt"]},
+   {"id": "gegnerliste", "name": "Auswahlliste", "wofuer": "Einen Eintrag aus vielen wählen.", "regeln": ["Gesicht, Name, darunter eine Angabe", "Der gewählte Eintrag hat Rand und Haken"], "mit": "listenkarte"},
+   {"id": "rangliste", "name": "Rangliste", "wofuer": "Wer war am schnellsten?", "regeln": ["Platz links, Wert rechts", "Hilfe wird offen genannt"], "mit": "listenkarte"}
+  ]},
+  {"id": "brett", "name": "Am Brett", "was": "Beim Üben, Spielen und Auswerten. Das Brett ist immer das Größte.", "teile": [
+   {"id": "brettkopf", "name": "Brettkopf", "wofuer": "Wo bin ich, und wie komme ich zurück?", "regeln": ["Links zurück, rechts das große Brett", "Eine Zeile, kein zweiter Titel darunter"]},
+   {"id": "schachbrett", "name": "Schachbrett", "wofuer": "Überall dasselbe Brett.", "regeln": ["Der letzte Zug ist gelb", "Nichts liegt über dem Brett"]},
+   {"id": "werkzeuge", "name": "Werkzeuge", "wofuer": "Was man an dieser Stelle tun kann.", "regeln": ["Höchstens vier, jedes mit Zeichen und Wort", "Immer unter dem Brett, in derselben Reihenfolge"]},
+   {"id": "zugleiste", "name": "Zugleiste", "wofuer": "Durch eine Partie blättern.", "regeln": ["Anfang, zurück, vor, Ende", "Der aktuelle Zug steht in der Mitte"]},
+   {"id": "auswertung", "name": "Auswertung", "wofuer": "Was war wichtig in dieser Partie?", "regeln": ["Zuerst ein Satz, dann die Zahlen"]},
+   {"id": "partieende", "name": "Nach der Partie", "wofuer": "Ergebnis und nächster Schritt.", "regeln": ["Zuerst das Ergebnis, dann die Figur, dann der nächste Schritt", "Auch nach einer Niederlage geht es sinnvoll weiter"]},
+   {"id": "trainer", "name": "Trainer am Brett", "wofuer": "Frage oder Denkanstoß zur Stellung.", "regeln": ["Gesicht rechts, grüner Punkt", "Verrät nie die Lösung, solange man noch sucht"], "mit": "blase"},
+   {"id": "gegner", "name": "Gegner am Brett", "wofuer": "Ein Spruch während der Partie.", "regeln": ["Gesicht links, roter Punkt", "Lässt sich wegtippen"], "mit": "blase"}
+  ]},
+  {"id": "heute", "name": "Heute", "was": "Zeigt alles, was heute möglich ist. Wer hier landet, soll in einer Sekunde wissen, womit es weitergeht.", "teile": [
+   {"id": "gruss", "name": "Begrüßung mit Tagesziel", "wo": "#today .tdhero", "wofuer": "Empfängt den Spieler mit Namen und zeigt seine Serie.", "regeln": ["Nur auf „Heute“", "Der Name steht in der Schrift der Geschichte", "Das Tagesziel ist ein Knopf und führt zum Kalender"]},
+   {"id": "training", "name": "Meldung", "wo": "#tdTrain", "wofuer": "So ist jede Meldung auf „Heute“ gebaut, hier das Training. Am Handy holt der Pfeil die kleine Kachel, am Rechner stehen die Befehle offen neben einem Bild.", "regeln": ["Kein Knopf auf der Karte, nur der kleine Pfeil am rechten Rand", "Die kleine Kachel startet: Bild, Befehl, eine Angabe", "Gesicht, wer spricht, Titel und höchstens ein kurzer Satz"]},
+   {"id": "etappe", "name": "Deine Reise", "wo": "#tdTrip", "wofuer": "Dieselbe Meldung für die Reise, mit zwei Befehlen.", "regeln": ["Zuerst zur Geschichte, die dran ist, dann zur Karte", "Das Bild ist die Szene, die als Nächstes kommt"], "mit": "training"}
+  ]},
+  {"id": "trainieren", "name": "Trainieren", "was": "Beginnt mit einer Empfehlung und lässt danach frei wählen.", "teile": [
+   {"id": "empfehlung", "name": "Empfehlung", "wo": "#today .trStart", "wofuer": "Der Trainer schlägt genau eine Sache vor.", "regeln": ["Nennt den Grund", "Ein goldener Knopf", "Steht vor der freien Auswahl"], "mit": "leer"},
+   {"id": "auswahl", "name": "Freie Auswahl", "wo": "#trPick", "wofuer": "Themen zum Selbstaussuchen.", "regeln": ["Jedes Thema hat sein eigenes Zeichen", "Höchstens zwei Zeilen Text je Karte"], "mit": "karte"}
+  ]},
+  {"id": "spielen", "name": "Spielen", "was": "Zuerst wählt man den Gegner, dann erst kommt das Brett.", "teile": [
+   {"id": "naechster", "name": "Nächster Gegner", "wo": "#scur .spHero", "wofuer": "Der Gegner, der gerade am besten passt, groß mit Szene.", "regeln": ["Bild füllt die Karte, Text liegt unten auf dunklem Verlauf", "Name groß, darunter Kapitel"]},
+   {"id": "bots", "name": "Gegner", "wo": "#spBots", "wofuer": "Alle Figuren mit Gesicht und Stärke.", "regeln": ["Porträt statt Zeichen", "Die Stärke steht immer dabei"], "mit": "karte"},
+   {"id": "plattformen", "name": "Plattformen", "wo": "#spPlat", "wofuer": "Wege nach draußen: Lichess, Chess.com, Turnier.", "regeln": ["Sagt, ob man hier spielt oder die App verlässt"], "mit": "karte"}
+  ]},
+  {"id": "reise", "name": "Reise", "was": "Hier wird erzählt. Bilder und Schrift der Geschichte stehen im Vordergrund.", "teile": [
+   {"id": "szene", "name": "Szene", "wofuer": "Ein Stück Geschichte mit Bild, Text und Auftrag.", "regeln": ["Absätze kurz halten", "Text in der Schrift der Geschichte, Bedienung in der normalen", "Am Ende spricht der Lehrer den Auftrag"]},
+   {"id": "kapitel", "name": "Kapitel", "wo": "#jrChapters", "wofuer": "Die acht Kapitel mit ihrem Stand.", "regeln": ["Verschlossenes ist im Dunkeln schon zu erkennen", "Der Stand steht als „1 von 4“ da"], "mit": "karte"}
+  ]},
+  {"id": "profil", "name": "Profil", "was": "Für dich und für alle anderen gleich aufgebaut.", "teile": [
+   {"id": "person", "name": "Kopf mit Person", "wo": "#tvgrid .prHead", "wofuer": "Bild, Name, Stärke und woher sie stammt.", "regeln": ["Gleich für dich, Gegner, Freunde und Großmeister"]},
+   {"id": "geschafft", "name": "Das hast du geschafft", "wo": "#prMine .prGrow", "wofuer": "Zeigt ab dem ersten Tag einen Fortschritt.", "regeln": ["Nur Belegtes, keine leeren Kästen", "Höchstens drei Zahlen"]},
+   {"id": "ueberblick", "name": "Überblick", "wo": "#meOver", "wofuer": "Zahlen als Karten, Antippen zeigt die Einzelheiten.", "regeln": ["Eine Zahl je Karte, groß", "Darunter, was sie bedeutet"], "mit": "karte"}
+  ]}
+ ]
+}

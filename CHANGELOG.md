@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.89.2 – 2026-12-26
+
+- In den persönlichen Einstellungen gibt es „Hilfe und Fragen“: zuerst die häufigen Fragen im neuen [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki), und wenn das nicht reicht, stellst du deine eigene Frage.
+- „Heute“ ist aufgeräumt: Jede Meldung sieht gleich aus und kommt ohne Knöpfe aus. Am Handy holst du mit dem kleinen Pfeil am rechten Rand oder mit Wischen eine Kachel hervor, und die startet. Am Rechner steht neben jedem Bild gleich, was du tun kannst.
+- Die App sieht einheitlicher aus: Listen, Ranglisten und Hinweise sind überall weiße Karten, Filter sehen aus wie die Umschalter, und das ✕ ist in jedem Fenster gleich.
+- „Gegner bearbeiten“: Die Eingabefelder sind wieder gut zu lesen, und „Elo“ ragt nicht mehr aus dem Bild.
+- „Deine Reise“ führt auf „Heute“ jetzt direkt zur Geschichte, die dran ist, oder zur Karte.
+
 ## 1.89.1 – 2026-12-25
 
 - Trainer und Gegner sprechen jetzt in allen elf Sprachen der App: am Brett, beim Lernen, in den Minispielen und in der Partieanalyse. Züge sagen sie in deiner Sprache an.

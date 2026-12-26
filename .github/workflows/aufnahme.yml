@@ -69,7 +69,8 @@ jobs:
               for f in $(ls build | grep -vxFf vorher.txt); do gh release upload stimmen "build/$f" --clobber; done
               [ ! -f "stimmen/$s/brett/aufnahmen.json" ] || python3 tools/stimmen/proben.py "$s" build hoerprobe
               git switch -q "$ZWEIG" 2>/dev/null || git switch -q -c "$ZWEIG"
-              git add -A stimmen inhalte/figuren
+              python3 src/build.py  # Übersichten nennen, was jetzt aufgenommen ist
+              git add -A stimmen inhalte
               [ ! -d hoerprobe ] || git add hoerprobe
               git diff --cached --quiet || { git commit -q -m "Stimmen: $s"; git push -q origin HEAD; echo "Zweig $ZWEIG: $s ist fertig." >> "$GITHUB_STEP_SUMMARY"; }
             fi

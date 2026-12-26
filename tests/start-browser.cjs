@@ -42,7 +42,7 @@ async function one(browser,out,delay,width,height,theme,lang){
   // Danach „Heute“ mit Ergebnis. Wer kaum etwas löst, liest keine Zahl.
   await p.locator('#hjpnext').waitFor();assert.equal(await p.evaluate(()=>view),'heute');await scene();const sum=await p.locator('.hjpsum').innerText();if(good)assert.match(sum,/10/);else assert.doesNotMatch(sum,/\d/);await shot('ergebnis')
   assert.deepEqual(await p.evaluate(()=>tdPlan().tasks.map(t=>[t.action,!!t.done])),[['lp',true],['reise',false]],'Der Tag geht mit der Geschichte weiter')
-  if(width===390){await p.locator('#hjplater').click();await p.waitForFunction(()=>document.activeElement?.id==='tdgo');assert.equal(await p.locator('#hjpro').count(),0);await shot('heute')}
+  if(width===390){await p.locator('#hjplater').click();await p.waitForFunction(()=>document.activeElement===tdStart());assert.equal(await p.locator('#hjpro').count(),0);await shot('heute')}
   else{await p.locator('#hjpnext').click();await p.waitForFunction(()=>view==='held'&&HJ.open==='dorf');assert.equal(await p.locator('#hjpro').count(),0)}
   assert.equal(await p.evaluate(()=>!!HJ.s.pro&&![...document.body.children].some(e=>e.inert)),true)
   // Neuladen und Reise: nichts wiederholt sich. Der Server kennt den Stand.
@@ -64,7 +64,7 @@ async function known(browser,delay){
  // „Später“: Heute mit der Probe als erster Karte, in der Reise nur noch die letzte Szene. Aktionstage erst nach der ersten Partie.
  let p=await open(browser,o,'de',null,delay)
  try{
-  await p.locator('[data-from=new]').click();await p.locator('#hjpnext').waitFor();await p.evaluate(()=>hjProlog(2,'start'));await p.locator('#hjplater').click();await p.waitForFunction(()=>document.activeElement?.id==='tdgo');assert.equal(await p.evaluate(()=>tdPlan().tasks[0].action),'probe')
+  await p.locator('[data-from=new]').click();await p.locator('#hjpnext').waitFor();await p.evaluate(()=>hjProlog(2,'start'));await p.locator('#hjplater').click();await p.waitForFunction(()=>document.activeElement===tdStart());assert.equal(await p.evaluate(()=>tdPlan().tasks[0].action),'probe')
   assert.deepEqual(await p.evaluate(()=>{const f=hjSideOpen,h=narHave;try{narHave=()=>false;hjSideOpen=()=>[{id:'test',nar:1,t:'Tag',d:()=>new Date(),n:1,steps:[{k:'dorf1'}]}];const a=tdBrief([]).length;const s=HJ.s.stg;HJ.s.stg=1;const b=tdBrief([]).length;HJ.s.stg=s;return[a,b]}finally{hjSideOpen=f;narHave=h}}),[0,1])
   await p.evaluate(()=>goTab('held'));await p.locator('#hjpro').waitFor();assert.equal(await p.locator('.hjpdots i').count(),0);assert.equal(await p.locator('#hjplater').count(),0);await p.locator('#hjpnext').click();assert.equal(await p.evaluate(()=>HJ.open),'dorf')
  }finally{await p.close()}

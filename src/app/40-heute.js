@@ -817,7 +817,7 @@ function tdMinsLeft(open) {
 /* Vom Profil zum Tagesplan. Der Start hat den Fokus, es beginnt keine Übung von selbst. */
 function tdGoPlan() {
   goTab('heute');
-  $('tdgo')?.focus({ preventScroll: true });
+  tdStart()?.focus({ preventScroll: true });
 }
 function tdRender() {
   const el = $('today');
@@ -851,9 +851,6 @@ function tdRender() {
     trainingRender(el, av);
     return;
   }
-  const a = hjActive(),
-    chI = a ? HCH.findIndex(c => c.id == a.ch) + 1 : HCH.length;
-
   const day = trainingDay(Date.now()),
     streak = trainingStreak(trainingHistory(day), day),
     goal = HJ.s.day?.d === hjToday() ? HJ.s.day.n : 0;
@@ -866,17 +863,9 @@ function tdRender() {
  ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
-<div id="tdNew"></div>
-<div class="tdcolumns">
-<section class="tdGroup" id="tdTrain" aria-labelledby="tdTrainH"><div class="tdGroupH"><h3 id="tdTrainH">${esc(T('today.training'))}</h3>${tasks.length ? `<small><span id="tdcount">${esc(T('today.of', { n: tasks.length - open.length, m: tasks.length }))}</span>${mins ? ` · <span id="tddur">${esc(T('today.duration', { m: mins }))}</span>` : ''}</small>` : ''}${tdPager()}</div>
- <ul class="tdShelf"><li class="tdNow"><div class="tdco"><span class="tdav" id="tdcoach" ${av} aria-hidden="true"></span>
- <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button><div class="tdTitle"><h4 id="tdnext">${esc(first ? first.t : T('today.alldone'))}</h4>${first && tdTaskMin(first) ? `<span class="tdmin">${esc(tdTaskMin(first))}</span>` : ''}</div><p>${esc(first ? focus.text || tdWelcome(co.id, weak, first) : say)}</p></div></div>
- <button type="button" class="btn pri tdgo" id="tdgo" aria-describedby="tdnext"><span>${esc(first ? tdGoText(first, first.solved || tasks.some(t => t.done)) : T('tab.train'))}</span> ${tdIc('go')}</button>${first?.action === 'game' && !spRaw() ? `<button type="button" class="pvlink tdOther" id="tdOther">${esc(T('sp.other'))}</button>` : ''}</li></ul>
-</section>
-<div id="tdWait"></div><div id="tdShort"></div>
-<section class="tdGroup" id="tdTrip" aria-labelledby="tdTripH"><h3 id="tdTripH">${esc(stT(['Deine Reise', 'Your journey']))}</h3>
-<button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) -30%,var(--art-sky8a230) 90%),url('${esc(HJ_IMG)}atlas-s.jpg')">
-<small><span class="tdTripS">${esc(stT(['Deine Reise', 'Your journey']))}${a ? ' · ' : ''}</span>${a ? esc(HJT('chapter')) + ' ' + chI : ''}</small><b>${esc(a ? HL(HCH[chI - 1], 't') : HJT('fin'))}</b><span>${esc(trRaw('Zur Karte'))} ${tdIc('go')}</span></button></section>
+<div class="tdcolumns tdHome"><div id="tdNew"></div>
+${tdTrainHTML(tasks, first, { av, mins, say: first ? focus.text || tdWelcome(co.id, weak, first) : say })}
+<div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div>
 </div>
 <article id="tdZoom" aria-labelledby="tdZoomH" hidden></article>
 `;
@@ -898,11 +887,6 @@ function tdRender() {
       goTab('spielen');
       spSetup(null);
     };
-  $('tdreise').onclick = () => {
-    HJ.open = null;
-    HJ.diary = false;
-    goTab('held');
-  };
 }
 async function tdOpen() {
   const el = $('today');

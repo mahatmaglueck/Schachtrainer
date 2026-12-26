@@ -5,6 +5,8 @@ const FEN='r1bqkb1r/pppp1ppp/2n1p3/4P3/3Pn3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 6'
 const DATA={daily:{date:'2026-12-24',streak:3,me:null,p:{id:'d1',fen:FEN,moves:'e4c3 b2c3',rating:1450,themes:'fork'},board:[]},inbox:{in:[{id:7,fromName:'Jonas',note:'x',ts:now-9000,res:null,fen:FEN,moves:'e4c3 b2c3'}],sent:[]},matches:[{id:11,status:'active',myTurn:true,oppName:'Anna',opp:'anna',uci:['e2e4','c7c5','g1f3','d7d6'],my:'w',updated:now-99}]}
 // Die verbindlichen Regeln: Kennung der Kachel → Bildart. Eine neue Kachel ohne Regel lässt diesen Test scheitern.
 const RULES=[
+ // Heute: Meldung und Nummer ihres Befehls (tdRow)
+ [/^(game|match-\d+):0$/,'brett'],[/^(daily:0|game:1|train:1|news:1)$/,'zeichen'],[/^(episode|rival):0$/,'portrait'],[/^(trip:[01]|news:0|nar-.*:0)$/,'szene'],
  [/^(match-|game$|resume$|vg-(n|p|pp|q|r)$|g\d|pg)/,'brett'],
  [/^(task-opening|line-|advice-line|study-retry|study-game|trip-(?![1-6]$)|free-study|lw\d|lws-(open|tac)|train-tac|open$|end$)/,'ausschnitt'],
  [/^(bauern|bs-|lws-plan)/,'bauern'],
@@ -35,7 +37,7 @@ async function one(browser,out,width,height,theme){
    const a=e.querySelector('.tdArt');if(!a)return null
    const m=a.classList.contains('tdBild')?null:a.querySelector('.mb'),n=m?.childElementCount,pcs=m?[...m.querySelectorAll('b')]:[],pic=(a.getAttribute('style')||'').match(/hero\/([\w-]+)/)?.[1]||'',num=a.querySelector('b')?.textContent||''
    const art=a.classList.contains('tdBild')?[...a.classList].find(c=>/^tdBild-/.test(c)).slice(7):m?(pcs.length>4&&pcs.every(b=>/ pp$/.test(b.className))?'bauern':n===64?'brett':'ausschnitt'):a.classList.contains('tdBig')?(/^\D$/.test(num)?'buchstabe':'zahl'):a.classList.contains('tdSign')?'zeichen':/^p-/.test(pic)?'portrait':'szene'
-   return{id:e.querySelector('[data-game]')?'mini-'+e.querySelector('[data-game]').dataset.game:id?id+(e.querySelector('[data-lws],[data-bs],[data-mistgo],[data-gr],[data-lw]')?.dataset[{'lws-':'lws','bs-':'bs','mist-':'mistgo','gr-':'gr',lw:'lw'}[id]]??i):e.querySelector('[data-td]')?.dataset.td||e.dataset.td,art,n,t:e.querySelector('.tdtx b,h3')?.textContent||'',own:m?pcs.length:0,sign:art==='zeichen'?a.querySelector('svg').innerHTML:''}
+   return{id:e.querySelector('[data-game]')?'mini-'+e.querySelector('[data-game]').dataset.game:id?id+(e.querySelector('[data-lws],[data-bs],[data-mistgo],[data-gr],[data-lw]')?.dataset[{'lws-':'lws','bs-':'bs','mist-':'mistgo','gr-':'gr',lw:'lw'}[id]]??i):e.querySelector('[data-td]')?.dataset.td||e.dataset.td||e.dataset.act,art,n,t:e.querySelector('.tdtx b,h3')?.textContent||'',own:m?pcs.length:0,sign:art==='zeichen'?a.querySelector('svg').innerHTML:''}
   }).filter(Boolean),[sel,id]);assert.ok(L.length,ort+' ist leer: '+errors.join()+await p.evaluate(()=>view+' '+document.querySelector('main').innerText.slice(0,200)));for(const x of L)seen.push({ort,...x})}
  try{
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
@@ -57,7 +59,7 @@ async function one(browser,out,width,height,theme){
   for(const x of seen){
    let id=String(x.id).replace(/^pick-/,'');if(/^lws-\d/.test(id))id='lws-'+step[+id.slice(4)];if(/^task-/.test(id)&&!/^task-(opening|end)/.test(id))continue
    // „Als Nächstes“ im Profil trägt das Bild seiner Aufgabe, wie auf „Heute“.
-   if(id==='train-next')continue
+   if(id==='train-next'||id==='train:0')continue
    if(id==='lpStart'&&x.art==='zahl')id='lpStart-due';if(id==='course'&&x.art==='zahl')id='course-n';if(x.ort==='Profil'&&/^(g|pg|\d)/.test(id))id='game'
    const want=RULES.find(([re])=>re.test(id))?.[1];if(want!==x.art)wrong.push(`${x.ort}: ${x.t} (${x.id}) ist ${x.art}, nicht ${want||'geregelt'}`)
   }

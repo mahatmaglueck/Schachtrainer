@@ -1,9 +1,10 @@
 /* ================= Heute: alles, was heute möglich ist =================
    Dein Training · Wartet auf dich · Nur für kurze Zeit · Deine Reise. Leere Gruppen entfallen.
-   Jede Gruppe ist eine Reihe zum Wischen oder Ziehen. Eine Karte zeigt eine Vorschau, beim Antippen wächst sie
-   auf die ganze Seite und zeigt alles (#tdZoom). Das ist eine Seite mit Rückweg, kein Fenster.
+   Jede Meldung ist gleich gebaut (tdRow, Wunsch von René vom 26.12.2026). Am Handy: eine Karte in voller Breite, der Pfeil
+   am rechten Rand oder Wischen holt die kleine Kachel, und die startet. Am Rechner: ein Bild, daneben stehen die Befehle offen.
+   Gibt es mehr zu lesen, öffnet die Kachel eine ganze Seite (#tdZoom). Das ist eine Seite mit Rückweg, kein Fenster.
    Hierher gehören Tagesrätsel, Wochenziel, Tagesziel und Rätsel von Freunden. */
-const TDL = { open: null, run: false, task: null, items: new Map(), y: 0, html: '' };
+const TDL = { open: null, run: false, task: null, items: new Map(), acts: new Map(), y: 0, html: '' };
 // Aus „Heute“ gestartet: Der Rückweg am Brett führt wieder hierher (trainingBar).
 function tdRun(go) {
   TDL.run = true;
@@ -77,6 +78,133 @@ function tdGroup(id, title, items, few, note) {
     : '';
 }
 
+/* ---------- Eine Meldung ---------- */
+/* c: ein Befehl auf einer kleinen Kachel. zoom öffnet die ganze Seite, href ist ein Link, sonst läuft go (TDL.acts). */
+function tdAct(key, c) {
+  const at = `class="tdCard${c.done ? ' done' : ''}"${c.id ? ` id="${c.id}"` : ''}${c.zoom ? ` data-td="${esc(c.zoom)}"` : ` data-act="${esc(key)}"`}${c.by ? ` aria-describedby="${c.by}"` : ''}`,
+    inner = `${tdArt(c.art)}<span class="tdtx"><b>${esc(c.t)}</b>${c.r ? `<small>${esc(c.r)}</small>` : ''}</span>`;
+  return `<li class="tdFix">${c.href ? `<a ${at} href="${esc(c.href)}" target="_top">${inner}</a>` : `<button type="button" ${at}>${inner}</button>`}</li>`;
+}
+/* x: id, who (Gesicht) oder ic, line (wer spricht, lineHTML für einen Knopf), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
+function tdRowHTML(x, over) {
+  const face = x.av
+    ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
+    : HJ_PORT.includes(x.who)
+      ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}')" aria-hidden="true"></span>`
+      : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
+  return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${face}
+ <div class="tdsay">${x.lineHTML || (x.line ? `<span class="tdWho">${esc(x.line)}</span>` : '')}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${x.r ? `<span class="tdmin">${esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
+ <button type="button" class="tdMore" aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}">${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}</ul>`;
+}
+function tdHome(id, title, items, note, noteHTML) {
+  return items.length
+    ? `<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H" tabindex="-1">${esc(title)}</h3>${note ? `<small>${noteHTML || esc(note)}</small>` : ''}</div>${items.map(x => tdRowHTML(x, note ? title + ' · ' + note : title)).join('')}</section>`
+    : '';
+}
+const tdWho = id => (spOpp(id) || hjMentor(id))?.n || '';
+/* Aus einer Meldung werden ihre Befehle: starten, und wo es mehr zu lesen gibt, die ganze Seite. */
+function tdActs(x) {
+  const acts = [];
+  if (x.main && x.go) acts.push({ t: x.main, r: x.done ? '' : x.r || '', art: x.art, go: () => tdRun(x.go) });
+  if (x.body && (x.more || !acts.length))
+    acts.push({
+      t: x.more || T('today.look'),
+      r: x.done || acts.length ? '' : x.r || '',
+      art: acts.length ? { ic: 'trophy' } : x.art,
+      zoom: x.id,
+    });
+  if (x.also) acts.push(x.also);
+  return { ...x, acts };
+}
+const tdHandy = () => matchMedia('(max-width:850px)').matches;
+/* Wohin der Fokus geht, wenn „Heute“ aufgeht: am Handy auf den Pfeil, denn die Startkachel liegt noch dahinter. */
+function tdStart() {
+  const go = $('tdgo'),
+    more = go?.closest('.tdRow').querySelector('.tdMore');
+  return more?.getClientRects().length && !go.closest('.tdRow').scrollLeft ? more : go;
+}
+function tdRowBind(ul) {
+  const more = ul.querySelector('.tdMore'),
+    card = ul.querySelector('.tdNow'),
+    open = () => ul.scrollLeft > 20,
+    sync = () => more.setAttribute('aria-expanded', String(open()));
+  more.onclick = () => {
+    const a = card.getBoundingClientRect(),
+      b = ul.children[1].getBoundingClientRect();
+    ul.scrollTo({ left: open() ? 0 : b.right - a.right, behavior: REDUCED ? 'auto' : 'smooth' });
+  };
+  ul.onscroll = sync;
+  sync();
+  // Ein Tipp auf die Karte selbst tut dasselbe wie der Pfeil. Am Rechner startet er den ersten Befehl, der steht offen daneben.
+  card.onclick = e => {
+    if (e.target.closest('button')) return;
+    if (tdHandy()) more.click();
+    else ul.querySelector('.tdFix>.tdCard').click();
+  };
+  ul.querySelectorAll('[data-act]').forEach(b => {
+    if (!b.id || !b.onclick) b.onclick = () => TDL.acts.get(b.dataset.act)?.();
+  });
+}
+
+/* ---------- Dein Training: die nächste Aufgabe, dahinter die übrigen ---------- */
+function tdTrainHTML(tasks, first, { av, mins, say }) {
+  const n = tasks.filter(t => t.done).length,
+    of = tasks.length ? T('today.of', { n, m: tasks.length }) : '',
+    dur = mins ? T('today.duration', { m: mins }) : '',
+    acts = [
+      {
+        id: 'tdgo',
+        by: 'tdnext',
+        t: first ? tdGoText(first, first.solved || tasks.some(t => t.done)) : T('tab.train'),
+        r: tdTaskMin(first),
+        art: first ? tdTaskArt(first) : { ic: 'book' },
+      },
+    ];
+  if (first?.action === 'game' && !spRaw()) acts.push({ id: 'tdOther', t: T('sp.other'), art: { ic: 'swords' } });
+  return tdHome(
+    'tdTrain',
+    T('today.training'),
+    [
+      {
+        id: 'train',
+        av,
+        lineHTML: `<button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button>`,
+        tid: 'tdnext',
+        t: first ? first.t : T('today.alldone'),
+        r: tdTaskMin(first),
+        p: say,
+        pic: 'dorf1',
+        acts,
+      },
+    ],
+    [of, dur].filter(Boolean).join(' · '),
+    of ? `<span id="tdcount">${esc(of)}</span>${dur ? ` · <span id="tddur">${esc(dur)}</span>` : ''}` : '',
+  );
+}
+/* Deine Reise: weiterlesen oder zur Karte */
+function tdTrip() {
+  const a = hjActive(),
+    i = a ? HCH.findIndex(c => c.id == a.ch) : -1,
+    m = tdMentor();
+  const map = {
+    id: 'tdreise',
+    t: trRaw('Zur Karte'),
+    art: { scene: 'atlas-s' },
+    go: () => {
+      HJ.open = null;
+      HJ.diary = false;
+      goTab('held');
+    },
+  };
+  return {
+    id: 'trip',
+    who: a ? m.id : 'gustav',
+    line: a ? HJT('chapter') + ' ' + (i + 1) + ' · ' + HL(HCH[i], 't') : '',
+    t: a ? HL(a, 't') : HJT('fin'),
+    pic: a ? a.k : 'atlas-s',
+    acts: a ? [{ t: T('today.tostory'), art: { scene: a.k }, go: () => hjStory(a.ch) }, map] : [map],
+  };
+}
 /* ---------- Dein Training: die Aufgaben nach der nächsten ---------- */
 function tdTaskArt(t) {
   if (t.action === 'opening') {
@@ -140,11 +268,22 @@ function tdWaiting(tasks) {
     out.push({
       id: 'game',
       art: { fen: tdFen('', R.m), flip: R.side === 'b', last: R.m.at(-1) },
+      who: c.id,
+      line: c.n,
+      pic: HJ_GATE[c.id],
       t: T('today.game', { n: c.n }),
       r: T('mt.card.move', { n: Math.floor(R.m.length / 2) + 1 }),
-      s: spMemory(c),
+      p: spMemory(c),
       main: T('today.resume'),
       go: tdPlay,
+      also: {
+        t: T('sp.other'),
+        art: { ic: 'swords' },
+        go: () => {
+          goTab('spielen');
+          spSetup(null);
+        },
+      },
     });
   if (stage >= 6) {
     const all = (Array.isArray(MT.list) ? MT.list : []).filter(
@@ -155,10 +294,10 @@ function tdWaiting(tasks) {
       out.push({
         id: 'match-' + d.id,
         art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
+        line: open ? T('today.new') : T('mt.yourturn'),
         t: T(open ? 'today.invite' : 'today.moved', { n: d.oppName || T('mt.open.short') }),
-        r: open ? T('today.new') : T('mt.yourturn'),
-        hot: true,
-        s: open ? T('mt.open.joinText') : T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }),
+        r: open ? '' : T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }),
+        p: open ? T('mt.open.joinText') : '',
         main: T('today.togame'),
         go: () => {
           goTab('spielen');
@@ -170,6 +309,7 @@ function tdWaiting(tasks) {
       out.push({
         id: 'matches',
         art: { ic: 'swords' },
+        ic: 'swords',
         t: T('today.games', { n: all.length - 6 }),
         main: T('today.togame'),
         go: () => {
@@ -186,9 +326,12 @@ function tdWaiting(tasks) {
       out.push({
         id: 'inbox',
         art: p ? { bild: 'puzzle', ic: 'mail' } : { ic: 'mail' },
+        ic: 'mail',
+        pic: 'prolog',
+        line: p?.fromName || '',
         t: T('today.puzzles'),
         r: list.length ? T('today.open', { n: list.length }) : '',
-        hot: true,
+        p: p ? p.note : T('today.sent'),
         s: list.length ? '' : T('today.sent'),
         body: soInboxHTML(),
         bind: soInboxBind,
@@ -200,8 +343,11 @@ function tdWaiting(tasks) {
     out.push({
       id: 'rival',
       art: { face: id },
+      who: id,
+      line: T('rv.tag'),
+      pic: HJ_GATE[id],
       t: T('rv.back', { n: spOpp(id).n }),
-      r: T('rv.tag'),
+      p: T('rv.say'),
       body: rvHTML(id, true),
       bind: el =>
         rvBind(el, yes => {
@@ -228,6 +374,11 @@ function tdBrief(tasks) {
     out.push({
       id: 'daily',
       art: me ? { fen: tdFen(D.p.fen, [u]), flip: D.p.fen.split(' ')[1] === 'w', last: u, zoom: 1 } : { ic: 'star' },
+      who: 'fridolin',
+      line: tdWho('fridolin'),
+      pic: 'nb1',
+      p: me ? (me.ok ? '' : T('today.failed')) : T('today.same'),
+      more: T('today.board'),
       done: !!me?.ok,
       t: stT(['Tagesrätsel', 'Daily puzzle']),
       r: me
@@ -248,9 +399,11 @@ function tdBrief(tasks) {
         out.push({
           id: 'nar-' + c.id,
           art: { scene: c.steps[0].k },
+          who: 'gustav',
+          pic: c.steps[0].k,
           t: HL(c, 't'),
           r: tdLeft(narLeft(c)),
-          s: stT(['Gustavs Narrenkalender', 'Gustav’s fool’s calendar']),
+          line: stT(['Gustavs Narrenkalender', 'Gustav’s fool’s calendar']),
           main: T('today.tostory'),
           go: () => {
             HJ.open = c.id;
@@ -262,6 +415,10 @@ function tdBrief(tasks) {
     out.push({
       id: 'episode',
       art: { face: e.who },
+      who: e.who,
+      line: tdWho(e.who),
+      p: e.teaser,
+      pic: HJ_GATE[e.who] || 'dorf3',
       done: e.done,
       t: e.t,
       r: e.done ? '' : T('today.of', { n: Math.min(e.solved, 2), m: 2 }),
@@ -275,6 +432,10 @@ function tdBrief(tasks) {
     out.push({
       id: 'week',
       art: { ic: 'cal' },
+      who: coach().id,
+      line: coach().n,
+      p: wmL(M.type, 1).replace('{n}', M.target),
+      pic: 'dorf3',
       done: M.done,
       t: T('today.week'),
       r: T('today.of', { n: M.p, m: M.target }),
@@ -337,6 +498,7 @@ function tdFresh() {
       return {
         key,
         face: 'gustav',
+        pic: 'prolog',
         t: T('news.story', { t: s.title }),
         p: T(s.ready ? 'news.story.ready' : 'news.story.get', { d: day(s.date) }),
         go: s.ready
@@ -349,15 +511,12 @@ function tdFresh() {
     return {
       key: 'r-' + p.stand,
       face: coach().id,
+      pic: 'dorf1',
       t: T('news.puzzles', { n: p.fresh.toLocaleString(LANG || 'de') }),
       p: T('news.puzzles.p'),
       go: { t: T('news.puzzles.go'), do: () => STG[2].go() },
     };
   return null;
-}
-function tdFreshHTML(x) {
-  return `<section class="tdNews" aria-labelledby="tdNewsH"><span class="tdic tdFace"${hjAv(x.face)}></span><div><h3 id="tdNewsH">${esc(x.t)}</h3><p>${esc(x.p)}</p>
- <div class="cobtns">${x.go.href ? `<a class="btn" id="tdFreshGo" href="${esc(x.go.href)}" target="_top">${esc(x.go.t)}</a>` : `<button type="button" class="btn" id="tdFreshGo">${esc(x.go.t)}</button>`}<button type="button" class="btn" id="tdFreshOk">${esc(T('news.ok'))}</button></div></div></section>`;
 }
 function tdFreshBind(x) {
   const done = () => {
@@ -370,7 +529,7 @@ function tdFreshBind(x) {
   };
   $('tdFreshOk').onclick = () => {
     done();
-    ($('tdFreshOk') || $('tdgo'))?.focus({ preventScroll: true });
+    ($('tdFreshOk') || tdStart())?.focus({ preventScroll: true });
   };
   if (x.go.do)
     $('tdFreshGo').onclick = () => {
@@ -381,13 +540,45 @@ function tdFreshBind(x) {
 function tdNewsHTML() {
   const i = HJ.s.stgQ?.[0],
     st = STG[i],
-    fresh = !st && tdFresh();
-  if (fresh) return tdFreshHTML(fresh);
-  return st
-    ? `<section class="tdNews" aria-labelledby="tdNewsH"><span class="tdic tdFace"${hjAv(st.m)}></span><div><h3 id="tdNewsH">${esc(stT(['Neu für dich', 'New for you']))}</h3><p>${esc(stT(st.t))}</p>
- <div class="cobtns"><button type="button" class="btn" id="stggo">${esc(stT(['Zeig’s mir', 'Show me']))}</button><button type="button" class="btn" id="stglater">${esc(stT(['Später', 'Later']))}</button></div>
- ${i === 1 ? `<button type="button" class="pvlink" id="stgall">${esc(stT(['Ich kenne Schach schon – alles freischalten', 'I already know chess – unlock everything']))}</button>` : ''}</div></section>`
-    : '';
+    x = !st && tdFresh();
+  if (!st && !x) return '';
+  const art = { scene: st ? st.k : x.pic };
+  return tdHome('tdNews', stT(['Neu für dich', 'New for you']), [
+    st
+      ? {
+          id: 'news',
+          who: st.m,
+          line: tdWho(st.m),
+          t: st.f.map(f => stT(f.slice(1))).join(' · '),
+          p: stT(st.t),
+          pic: st.k,
+          acts: [
+            { id: 'stggo', t: stT(['Zeig’s mir', 'Show me']), art },
+            { id: 'stglater', t: stT(['Später', 'Later']), art: { ic: 'clock' } },
+            ...(i === 1
+              ? [
+                  {
+                    id: 'stgall',
+                    t: stT(['Ich kenne Schach schon – alles freischalten', 'I already know chess – unlock everything']),
+                    art: { ic: 'lock' },
+                  },
+                ]
+              : []),
+          ],
+        }
+      : {
+          id: 'news',
+          who: x.face,
+          line: tdWho(x.face),
+          t: x.t,
+          p: x.p,
+          pic: x.pic,
+          acts: [
+            { id: 'tdFreshGo', t: x.go.t, art, href: x.go.href },
+            { id: 'tdFreshOk', t: T('news.ok'), art: { ic: 'check' } },
+          ],
+        },
+  ]);
 }
 function tdNewsBind() {
   const i = HJ.s.stgQ?.[0],
@@ -401,7 +592,7 @@ function tdNewsBind() {
   };
   $('stglater').onclick = () => {
     done();
-    ($('stglater') || $('tdgo'))?.focus({ preventScroll: true });
+    ($('stglater') || tdStart())?.focus({ preventScroll: true });
   };
   $('stggo').onclick = () => {
     done();
@@ -551,7 +742,7 @@ function tdCloseCard() {
   $('today').classList.remove('tdOpen');
   tdListPaint();
   window.scrollTo(0, TDL.y);
-  ($('today').querySelector(`[data-td="${CSS.escape(id || '')}"]`) || $('tdgo'))?.focus({ preventScroll: true });
+  ($('today').querySelector(`[data-td="${CSS.escape(id || '')}"]`) || tdStart())?.focus({ preventScroll: true });
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && view === 'heute' && TDL.open && !document.body.classList.contains('modal-on')) {
@@ -569,17 +760,19 @@ function tdListPaint() {
     wait = $('tdWait'),
     brief = $('tdShort');
   if (view !== 'heute' || !wait || !brief) return;
-  const a = document.activeElement?.dataset?.td,
-    left = Object.fromEntries(
-      [...el.querySelectorAll('.tdGroup')].map(g => [g.id, g.querySelector('.tdShelf')?.scrollLeft || 0]),
-    );
+  const at = document.activeElement,
+    a = at?.dataset?.td,
+    act = at?.dataset?.act,
+    left = Object.fromEntries([...el.querySelectorAll('.tdRow')].map(u => [u.id, u.scrollLeft]));
   const { tasks } = tdPlan(),
     first = tasks.find(t => !t.done),
     K = tdTasks(tasks, first),
-    W = tdWaiting(tasks),
-    B = tdBrief(tasks);
+    W = tdWaiting(tasks).map(tdActs),
+    B = tdBrief(tasks).map(tdActs),
+    J = [tdTrip()];
   TDL.items = new Map([...K, ...W, ...B].map(x => [x.id, x]));
-  // Unveränderte Reihen bleiben stehen. Sonst ginge ein Tipp verloren, der gerade beim Nachladen kommt.
+  TDL.acts = new Map([...W, ...B, ...J].flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])));
+  // Unveränderte Meldungen bleiben stehen. Sonst ginge ein Tipp verloren, der gerade beim Nachladen kommt.
   const paint = (
     box,
     html,
@@ -592,23 +785,33 @@ function tdListPaint() {
     put(html);
     return true;
   };
-  if (paint($('tdNew'), tdNewsHTML())) tdNewsBind();
-  const plan = $('tdTrain').querySelector('.tdShelf');
+  const news = paint($('tdNew'), tdNewsHTML());
+  const plan = $('tdRow-train');
   const fresh = [
+    news && $('tdNew'),
     paint(plan, K.map(tdCard).join(''), h => {
-      plan.querySelectorAll('li:not(.tdNow)').forEach(x => x.remove());
+      plan.querySelectorAll('li:not(.tdNow,.tdFix)').forEach(x => x.remove());
       plan.insertAdjacentHTML('beforeend', h);
+      plan.style.setProperty('--td-n', plan.children.length - 1);
     }) && $('tdTrain'),
-    paint(wait, tdGroup('tdWaiting', T('today.waiting'), W)) && wait.firstElementChild,
-    paint(brief, tdGroup('tdBrief', T('today.brief'), B)) && brief.firstElementChild,
+    paint(wait, tdHome('tdWaiting', T('today.waiting'), W)) && wait,
+    paint(brief, tdHome('tdBrief', T('today.brief'), B)) && brief,
+    paint($('tdTripBox'), tdHome('tdTrip', stT(['Deine Reise', 'Your journey']), J)) && $('tdTripBox'),
   ].filter(Boolean);
+  // Am Rechner stehen je zwei nebeneinander. Bleibt eine übrig, nimmt die Reise die ganze Breite.
+  $('tdRow-trip').classList.toggle('tdWide', (W.length + B.length) % 2 === 0);
   for (const g of fresh) {
     g.querySelectorAll('[data-td]').forEach(b => (b.onclick = () => tdOpenCard(b.dataset.td)));
-    if (left[g.id]) g.querySelector('.tdShelf').scrollLeft = left[g.id];
-    tdShelfBind(g);
+    g.querySelectorAll('.tdRow').forEach(u => {
+      if (left[u.id]) u.scrollLeft = left[u.id];
+      tdRowBind(u);
+    });
   }
-  if (a && !document.activeElement?.dataset?.td)
-    el.querySelector(`[data-td="${CSS.escape(a)}"]`)?.focus({ preventScroll: true });
+  if (news) tdNewsBind();
+  if ((a || act) && document.activeElement !== at)
+    el.querySelector(a ? `[data-td="${CSS.escape(a)}"]` : `[data-act="${CSS.escape(act)}"]`)?.focus({
+      preventScroll: true,
+    });
   if (TDL.open) {
     const x = TDL.items.get(TDL.open);
     if (!x) tdCloseCard();
