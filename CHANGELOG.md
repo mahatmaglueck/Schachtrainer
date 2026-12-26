@@ -2,6 +2,8 @@
 
 ## 1.92.2 – 2026-12-26
 
+- Echtes Brett: In einer Partie bleibt das Display an. Reißt die Verbindung doch ab, verbindet sich das Brett von selbst neu, ohne dass du es noch einmal aussuchen musst.
+- Beim Laden siehst du ein ruhiges Startbild statt einer halbfertigen Seite. Das Programm ist beim ersten Laden ein Siebtel kleiner.
 - Echtes Brett: Kann ein Browser kein Bluetooth auf Webseiten, zum Beispiel Opera auf Android, sagt die App das jetzt klar und blendet die Bluetooth-Knöpfe aus.
 
 ## 1.92.1 – 2026-12-26

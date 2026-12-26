@@ -12,7 +12,7 @@ async function one(browser,out,width,height,theme,lang){
  const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=' bei '+lang+' '+width
  p.setDefaultTimeout(8000);p.on('pageerror',e=>{errors.push(e.stack||e.message);if(process.env.LAUT)console.log('SEITE',e.stack)})
  try{
-  await p.addInitScript(fake);await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'0'}))localStorage.setItem('ot-'+k,v)},lang)
+  await p.addInitScript(fake);await p.addInitScript(()=>{window.__wach=[];Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async()=>{const w=new EventTarget();w.weg=()=>w.dispatchEvent(new Event('release'));w.release=async()=>w.weg();__wach.push(w);return w}}})});await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'0'}))localStorage.setItem('ot-'+k,v)},lang)
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
   // Hilfen im Browser: B.stell(fen) stellt alles auf, B.nimm und B.setz bewegen einzelne Figuren, B.lichter liest, was leuchtet
   await p.evaluate(()=>{
@@ -66,6 +66,12 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{window.__SERVER=true;window.__NC=Object.assign({},window.__NC,{uid:'rene',webroot:''});window.__post=[];const d={id:41,my:'w',opp:'anna',oppName:'Anna',white:'René',black:'Anna',uci:['e2e4','e7e5'],status:'active',myTurn:true,link:'x'};api=async(u,o)=>{if(o?.method==='POST'){__post.push([u,JSON.parse(o.body).uci]);return{...d,uci:[...d.uci,'g1f3'],myTurn:false}}return u==='/api/matches'?[d]:u.startsWith('/api/matches/')?d:{}};B.stell('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2');setView('spiel');mtOpen(41,d)});await p.waitForFunction(()=>mode==='match'&&EB.da)
   await zieh('g1','f3','N');await p.waitForTimeout(900);assert.deepEqual(await p.evaluate(()=>__post),[],'Gegen Menschen wartet das Brett länger');await p.waitForFunction(()=>__post.length===1);assert.deepEqual(await p.evaluate(()=>__post),[['/api/matches/41/move','g1f3']]);await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>B.text()),'')
   // 11 · Das Brett geht aus: Die Partie läuft auf dem Bildschirm weiter
-  await p.evaluate(()=>FB.off());await text(await T('bg.gone'),'Verbindung weg');assert.deepEqual(errors,[])
+  // Das Display geht aus und wieder an: Es bleibt erst wach, dann verbindet sich das Brett von selbst und die Partie geht weiter
+  assert.deepEqual(await p.evaluate(()=>[__wach.length,!!EB.wach]),[await p.evaluate(()=>__wach.length),true],'In der Partie bleibt das Display an');const wach=await p.evaluate(()=>__wach.length)
+  await p.evaluate(()=>{window.__zu=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>__zu});EB.wach.weg();document.dispatchEvent(new Event('visibilitychange'));BG.pausen=[60,60,60];FB.off()});await text(await T('bg.again'),'Unterbrochen');await p.waitForTimeout(500);assert.equal(await p.evaluate(()=>BG.zustand),'weg','Im Dunkeln wartet die Seite')
+  await p.evaluate(()=>{__zu=false;document.dispatchEvent(new Event('visibilitychange'))});await p.waitForFunction(()=>BG.zustand==='an'&&EB.wach);await text('','Weiter geht es');assert.ok(await p.evaluate(()=>__wach.length)>wach,'Display wieder wach')
+  await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!EB.wach);await p.evaluate(()=>setView('spiel'))
+  // Bleibt das Brett aus, läuft die Partie auf dem Bildschirm weiter
+  await p.evaluate(()=>{mtOpen(41)});await p.waitForFunction(()=>mode==='match'&&MT.d);await p.evaluate(()=>{FB.mode='fail';FB.off()});await text(await T('bg.gone'),'Verbindung weg');await p.waitForFunction(()=>!EB.wach);assert.deepEqual(errors,[])
  }catch(e){throw Object.assign(e,{message:e.message+at+' '+errors.join('\n')})}finally{await p.close()}
 }

@@ -31,7 +31,7 @@ function fake(){
   if(T.mode==='opera')throw new DOMException('Web Bluetooth is not supported on this platform. For a list of supported platforms see: https://goo.gl/J6ASzs','NotFoundError')
   if(T.mode==='blitz'||T.mode==='cancel'||!trifft)throw new DOMException('User cancelled the requestDevice() chooser.','NotFoundError')
   for(const n of [8262,8272,8273])C[n]=char(U(n));const d=T.dev=new EventTarget();d.name=T.name
-  d.gatt={connected:false,connect:async()=>{await new Promise(r=>setTimeout(r,60));if(T.mode==='fail')throw new DOMException('Connection failed','NetworkError');d.gatt.connected=true;T.open++
+  d.gatt={connected:false,connect:async()=>{await new Promise(r=>setTimeout(r,60));for(const n of [8262,8272,8273])C[n]=char(U(n));if(T.mode==='fail')throw new DOMException('Connection failed','NetworkError');d.gatt.connected=true;T.open++
     return{getPrimaryService:async s=>{if(T.fremd)throw new DOMException('No Services matching UUID found in Device.','NotFoundError');if(!o.optionalServices.includes(s))throw new DOMException('Not allowed','SecurityError');return{getCharacteristic:async c=>{const k=Object.keys(C).find(n=>U(n)===c);if(!k||U(k[2]==='6'?8261:8271)!==s)throw new DOMException('No Characteristics','NotFoundError');return C[k]}}}}},
    disconnect:()=>{if(d.gatt.connected){d.gatt.connected=false;T.open--;d.dispatchEvent(new Event('gattserverdisconnected'))}}}
   return d}}
@@ -72,7 +72,9 @@ async function one(browser,out,width,height,theme,lang){
   // Viele Aufträge auf einmal stören sich nicht
   await p.evaluate(()=>{FB.sent=[];return Promise.all([BG.licht('a1'),BG.licht('h8'),BG.licht()])});assert.deepEqual(await p.evaluate(()=>FB.sent.map(x=>x.slice(6))),['00 00 00 00 00 00 00 80','01 00 00 00 00 00 00 00','00 00 00 00 00 00 00 00'])
   // 5 · Das Brett geht aus: Hinweis und neuer Versuch. Trennen von Hand schweigt.
-  await p.evaluate(()=>FB.off());await p.locator('#bg-chessnut').waitFor();assert.equal(await note(),await T('bg.gone'));assert.equal(await p.evaluate(()=>BG.stellung),'');await fits('Verbindung weg')
+  // Es verbindet sich von selbst neu, ohne Auswahlfenster. Bleibt es weg, sagt die Seite das nach dem letzten Versuch
+  await p.evaluate(()=>{BG.pausen=[60,60,60];FB.asked=null;FB.off()});await p.locator('#bg-chessnut').waitFor();assert.equal(await note(),await T('bg.again'));assert.equal(await p.evaluate(()=>BG.stellung),'');await fits('Verbindung unterbrochen');await p.locator('#bgLicht').waitFor();assert.deepEqual(await p.evaluate(()=>[BG.zustand,FB.asked,!!BG.stellung]),['an',null,true],'Von selbst wieder da')
+  await p.evaluate(()=>{FB.mode='fail';FB.off()});await p.waitForFunction(t=>document.querySelector('#bgNote')?.textContent===t,await T('bg.gone'));assert.equal(await p.evaluate(()=>BG.versucht()),false);await p.evaluate(()=>{FB.mode=''});await fits('Verbindung weg')
   await p.evaluate(()=>{FB.start&&(FB.open=0)});await wahl();await verbunden();await p.locator('#bgAus').click();await p.locator('#bg-chessnut').waitFor();assert.equal(await note(),'');assert.equal(await p.evaluate(()=>FB.open),0,'Wirklich getrennt')
   // 6 · Chessnut Move spricht anders: eigene Lichter, eigener Akku
   await p.evaluate(()=>{FB.name='Chessnut Move\n';FB.sent=[]});await wahl('chessnut-move');await verbunden();assert.deepEqual(await p.evaluate(()=>FB.sent),['21 01 00','41 01 0c']);assert.equal(await p.locator('#bgAkku').textContent(),await T('bg.akku',{n:64})+' · '+await T('bg.laedt'))

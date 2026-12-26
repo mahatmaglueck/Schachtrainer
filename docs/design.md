@@ -501,6 +501,10 @@ Der Chat mit einem Menschen aus der Nextcloud sieht aus wie der mit Bots und Tra
 
 Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕ (René, 26.12.2026). In `#otext` setzt es `sayMalen` von selbst, neue Ansichten brauchen nichts dafür. Geschlossen bleibt eine Blase, bis sie etwas Neues sagt. Beim Chat mit Freunden steht links davon das Zeichen `expand`, es öffnet das Gespräch in Talk.
 
+### Startbild
+
+Bis das Programm geladen ist, steht nur das Startbild da (`#ladeBild` in `trainer.html`): Springer, Name, Balken. `91-brettlayout.js` nimmt es als Letztes weg. Die Seite darunter ist bis dahin halbfertig und bleibt verborgen.
+
 ### Seitenkopf
 
 „Trainieren“ und „Spielen“ tragen denselben Kopf wie „Heute“ (`seitenKopf`, René, 26.12.2026): ein Bild mit goldener Zeile, großer Überschrift, einem Satz und genau einem goldenen Knopf. Lage, Höhe und Schrift kommen von „Heute“, das Vorbild bleibt unverändert. Die goldene Zeile nennt die Seite, ein eigener Seitentitel darüber entfällt. Am Rechner steht der Knopf rechts unten, am Handy neben dem Satz. Ein Rahmen um das Bild entfällt. `tests/seiten-browser.cjs` vergleicht die Köpfe in jeder Größe.
@@ -516,6 +520,7 @@ Jeder Chat und jede Sprechblase am Brett hat oben rechts ein ✕ (René, 26.12.2
 - Rochade: König zuerst. Zieht der Turm zuerst, wartet das Brett länger. Bei der Umwandlung zählt die hingestellte Figur, ein stehen gelassener Bauer gilt als Dame.
 - Am echten Chessnut GO geprüft (Mac, 26.12.2026): Die erste Funkmeldung kommt ohne Namen, nur mit der Kennung 0x4450 „CS“, der Name folgt später. Dienste, Stellung, Akku und Lichter stimmen mit dem Treiber überein, ein Zug kommt als Abheben und Setzen an.
 - Solange das Auswahlfenster des Browsers offen ist, zeichnet die Seite nichts neu und versetzt keinen Fokus. Schließt es sich in unter einer Sekunde, war es der Browser selbst: `bg.flash` nennt die fehlende Berechtigung als häufigsten Grund. Meldet er „not supported“ wie Opera auf Android, steht dort `bg.nobt`, und die Knöpfe verschwinden.
+- In einer Partie mit dem Brett bleibt das Display an (`ebWach`), denn bei dunklem Display friert der Browser die Seite ein. Reißt die Verbindung ab, versucht es `bgWieder` von selbst in wachsenden Abständen, und sofort, sobald die Seite wieder zu sehen ist. Von Hand getrennt bleibt getrennt.
 - Gesucht wird nach Namen **und** Herstellerkennung (`hersteller`), weil manche Bretter ihren Namen nicht mitsenden. „Alle Geräte zeigen“ sucht ganz ohne Filter. Ob das gewählte Gerät ein Brett ist, entscheiden seine Dienste, nicht sein Name.
 - Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst fehlt der Knopf, und die Kachel erklärt, was zu tun ist.
 
