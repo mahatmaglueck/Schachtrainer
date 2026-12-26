@@ -150,19 +150,6 @@ for ordner, f in figuren().items():
     bilder.sort(key=lambda b: b != "portrait.jpg")
     for b in bilder:
         shutil.copyfile(os.path.join(d, b), os.path.join(ROOT, "img/hero", f"p-{f['id']}" + ("" if b == "portrait.jpg" else "-" + b[:-4]) + ".jpg"))
-    s = f.get("stimme")
-    t = f"# {f['name']}\n\n<!-- Erzeugt von src/build.py aus figur.json. Dort ändern. -->\n\n{f['aussehen']}\n"
-    if f.get("elo"):
-        t += f"\n**Elo:** {f['elo']}\n"
-    if f.get("spiel"):
-        t += f"\n**In der App:** {f['spiel']}\n"
-    if bilder:
-        t += "\n## Bilder\n\n| " + " | ".join(b[:-4] for b in bilder) + " |\n|" + "---|" * len(bilder) + "\n| " + " | ".join(f'<img src="{b}" width="140" alt="">' for b in bilder) + " |\n"
-    if s:
-        t += f"\n## Stimme\n\n[Stimmprobe anhören](stimmprobe.mp3)\n\n- ElevenLabs-Kennung: `{s['voice_id']}`\n- Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:\n\n> {s['beschreibung']}\n"
-    else:
-        t += "\n## Stimme\n\nKeine eigene.\n"
-    wr(f"inhalte/figuren/{ordner}/README.md", t)
 # Storymaker: eine Seite zum Schreiben neuer Geschichten. Gegner, Themen, Farben und Porträts kommen von hier, damit sie zur App passen.
 from storymaker import storymaker
 wr("tools/storymaker.html", storymaker.bauen(ALLE))
@@ -239,6 +226,9 @@ for f in ("stockfish-19-lite-single.js", "stockfish-19-lite-single.wasm", "STOCK
 
 cat = [{"n": l["name"], "g": x["label"], "u": l["uci"]} for x in json.loads(data) for l in x["lines"]]
 wr("engine/app/catalog.json", json.dumps(cat, ensure_ascii=False))
+# Übersichten: jeder Ordner mit Links nach oben, zu seinen Nachbarn und zu allem Verwandten
+import netz
+netz.Netz(ALLE).bauen()
 print("gebaut")
 
 # 1.77.0: Smart Picker „Schachpartie“ (Talk) – eigene kleine Datei mit ihren Texten aus texts.csv

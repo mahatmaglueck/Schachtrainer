@@ -198,4 +198,4 @@ dann nicht mehr, bis der Absatz neu aufgenommen ist.
 Ein Bild tauschst du aus, indem du die Datei ersetzt. Der Name bleibt gleich.
 
 Neue Figuren: siehe figuren/README.md. Lernkarten: siehe
-lernkarten/README.txt.
+lernkarten/README.md.

@@ -1,6 +1,8 @@
-# Du
+<!-- Erzeugt von tools/netz.py beim Bauen (src/build.py). Ändern in figur.json. -->
 
-<!-- Erzeugt von src/build.py aus figur.json. Dort ändern. -->
+[Schachtrainer](../../../README.md) › [Inhalte](../../README.md) › [Figuren](../README.md)
+
+# Du
 
 Die Spielfigur mit Kapuze. Auch Vorlage für den Schatten.
 
@@ -10,6 +12,14 @@ Die Spielfigur mit Kapuze. Auch Vorlage für den Schatten.
 |---|
 | <img src="portrait.jpg" width="140" alt=""> |
 
+## Kommt vor in
+
+Bisher in keiner Geschichte.
+
 ## Stimme
 
 Keine eigene.
+
+## Weiter
+
+← [Gustav](../gustav/README.md) · [Irina](../irina/README.md) → · [figur.json](figur.json) · [Story-Bibel](../../../docs/story-bibel.md)

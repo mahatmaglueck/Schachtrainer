@@ -170,6 +170,37 @@ Muttersprachlern sind sehr willkommen.
 *Fully translated into 11 languages. All texts live in [`l10n/texts.csv`](l10n/texts.csv) and [`l10n/ui.csv`](l10n/ui.csv) –
 one row per text, one column per language. Corrections by native speakers are very welcome as issues or pull requests.*
 
+## Wegweiser durch die Ordner
+
+Jeder Ordner hat eine Übersicht mit Links nach oben, zu den Nachbarn und zu allem, was dazugehört. Klick dich einfach durch.
+
+- **Ich möchte eine Geschichte schreiben:** [Storymaker](tools/storymaker.html) · [Anleitung](inhalte/ANLEITUNG.txt) · [Geschichten](inhalte/geschichten/README.md)
+- **Ich suche eine Figur oder ihre Stimme:** [Figuren](inhalte/figuren/README.md) · [Stimmen](stimmen/README.md)
+- **Ich möchte übersetzen:** [l10n](l10n/README.md)
+- **Ich möchte am Programm mitarbeiten:** [Hinweise](AGENTS.md) · [Designhandbuch](docs/design.md) · [Veröffentlichung](docs/veroeffentlichung.md)
+
+<!-- Weg -->
+| Ordner | Was |
+|---|---|
+| [appinfo/](appinfo/README.md) | Ausweis der App für Nextcloud |
+| [css/](css/README.md) | ausgelieferte Stile |
+| [data/](data/README.md) | geprüfte Aufgabendaten für Programme |
+| [docs/](docs/README.md) | Regeln, Didaktik und Planung |
+| [engine/](engine/README.md) | zweite App "Schachtrainer Engine" |
+| [img/](img/README.md) | Bilder, die mit der App ausgeliefert werden |
+| [inhalte/](inhalte/README.md) | Geschichten, Figuren und Lernkarten zum Selbstpflegen |
+| [js/](js/README.md) | ausgelieferte Skripte |
+| [l10n/](l10n/README.md) | alle Texte in 11 Sprachen |
+| [lib/](lib/README.md) | Backend in PHP |
+| [screenshots/](screenshots/README.md) | Bilder für App Store und README |
+| [src/](src/README.md) | Quelle der Oberfläche |
+| [stimmen/](stimmen/README.md) | alles Gesprochene, je Sprache |
+| [templates/](templates/README.md) | Seiten, die Nextcloud ausliefert |
+| [tests/](tests/README.md) | automatische Prüfungen |
+| [tools/](tools/README.md) | Werkzeuge für Entwicklung und Betrieb |
+| [.github/workflows/](.github/workflows/README.md) | Prüfung und Veröffentlichung |
+<!-- /Weg -->
+
 ## Entwicklung
 
 Bearbeite die Oberfläche in [src/](src/) und die Übersetzungen in [l10n/](l10n/). Mit `python3 src/build.py` erzeugst du die Dateien für Nextcloud und `engine/app/static/` neu. Checke die Quellen und die erzeugten Dateien gemeinsam ein. Die [Anleitung zur Zusammenarbeit](docs/veroeffentlichung.md) enthält die Prüfbefehle für Pull Requests.

@@ -22,13 +22,15 @@ jobs:
       - name: PHP-Syntax
         run: find lib templates appinfo -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Oberfläche bauen und mit dem Repo vergleichen
-        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static img inhalte stimmen tools/storymaker.html
+        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static img inhalte stimmen tools/storymaker.html '*README.md'
       - name: Versionsnummer einheitlich
         run: python3 tests/version_test.py
       - name: Übersetzungen
         run: python3 tests/i18n_test.py
       - name: Geschichten, Figuren und Lernkarten
         run: python3 tools/inhalte.py && python3 tests/inhalte_test.py
+      - name: Ordner verknüpft, kein toter Link
+        run: python3 tests/netz_test.py
       - name: Sprechliste und Aufnahme
         run: python3 tests/stimmen_test.py
       - name: Designsystem

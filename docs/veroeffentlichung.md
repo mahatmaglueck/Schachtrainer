@@ -92,7 +92,7 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
    in den Nextcloud App Store hoch (dafür sind die Secrets `APP_PRIVATE_KEY`, `APPSTORE_TOKEN`, `ENGINE_PRIVATE_KEY`
    nötig).
    Der App Store nimmt höchstens 30 MiB je Paket an. Deshalb kommt ins Paket nur, welche Aufnahmen es gibt und wo sie liegen
-   ([stimmen/](../stimmen/LIES-MICH.txt)). Die Aufnahmen selbst liegen für jede Sprache beim Release `stimmen`. Dieses Release nie löschen, sonst schweigen
+   ([stimmen/](../stimmen/README.md)). Die Aufnahmen selbst liegen für jede Sprache beim Release `stimmen`. Dieses Release nie löschen, sonst schweigen
    die Trainer auf allen Servern. Bis zum ersten Release danach ist es ein Entwurf, `release.yml` gibt es frei und prüft jede Datei.
    Die Stimmen am Brett holt der Server nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, beim nächsten Cron-Lauf), die Geschichten,
    sobald jemand sie in den persönlichen Einstellungen lädt, danach auch bei Updates. `tools/paket.sh` bricht ab 28 MiB ab, die Prüfung auf GitHub baut
