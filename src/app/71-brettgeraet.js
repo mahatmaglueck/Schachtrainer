@@ -291,9 +291,11 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
   };
   const paint = () => {
     const f = el.contains(document.activeElement) ? document.activeElement.id : '',
-      an = BG.zustand === 'an';
+      an = BG.zustand === 'an',
+      // Ohne laufende Partie zeigt das Brett nur seine Stellung. Das soll hier stehen, sonst wartet man vergeblich.
+      los = an && !ebSpiel();
     el.innerHTML = an
-      ? `<p class="bgName"><b>${esc(T('bg.ok', { n: BG.name }))}</b><small id="bgAkku"></small></p><div id="bgBrett" aria-hidden="true"></div><p id="bgLage" role="status"></p><p class="hint" id="bgLetzte"></p><div class="bgBtns"><button type="button" class="btn pri" id="bgLicht">${esc(T('bg.leds'))}</button><button type="button" class="btn" id="bgAus">${esc(T('bg.off'))}</button></div>`
+      ? `<p class="bgName"><b>${esc(T('bg.ok', { n: BG.name }))}</b><small id="bgAkku"></small></p><div id="bgBrett" aria-hidden="true"></div><p id="bgLage" role="status"></p><p class="hint" id="bgLetzte"></p>${los ? `<p id="bgLos">${esc(T('bs.los'))}</p>` : ''}<div class="bgBtns">${los ? `<button type="button" class="btn pri" id="bgSpielen">${esc(T('tab.play'))}</button>` : ''}<button type="button" class="btn" id="bgLicht">${esc(T('bg.leds'))}</button><button type="button" class="btn" id="bgAus">${esc(T('bg.off'))}</button></div>`
       : `<p>${esc(T('bg.intro'))}</p>${
           bgKann()
             ? `<h3 id="bgWahl">${esc(T('bg.pick'))}</h3><div class="tbox" role="group" aria-labelledby="bgWahl">${[
@@ -316,6 +318,11 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
     if (an) {
       live();
       akku();
+      if (los)
+        $('bgSpielen').onclick = () => {
+          w.__close();
+          bgGegner();
+        };
       $('bgLicht').onclick = () => {
         clearTimeout(leuchtet);
         leuchtet = setTimeout(() => {

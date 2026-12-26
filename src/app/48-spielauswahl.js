@@ -245,16 +245,14 @@ function spCard() {
     });
   const col = ls.get('ot-ngcol', 'w'),
     pl = spPlace(c);
-  return (
-    spKopf({
-      c,
-      klein: stT(['Neue Partie', 'New game']),
-      titel: c.n,
-      text: [spElo(c), pl, spColTx(col), spTcTx(CK.tc)].filter(Boolean).join(' · '),
-      sp: 'quick',
-      knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
-    })
-  );
+  return spKopf({
+    c,
+    klein: stT(['Neue Partie', 'New game']),
+    titel: c.n,
+    text: [spElo(c), pl, spColTx(col), spTcTx(CK.tc)].filter(Boolean).join(' · '),
+    sp: 'quick',
+    knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
+  });
 }
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
 function spLists() {
