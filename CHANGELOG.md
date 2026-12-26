@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.93.0 – 2026-12-26
+
+- Echtes Brett: Steht eine Figur falsch, siehst du das jetzt auf dem Bildschirm. Rot ist sie dort, wo sie gerade steht, golden das Feld, auf das sie gehört, und ein Pfeil verbindet beide. Darunter steht der Weg in Worten.
+- Echtes Brett: Neben Chessnut stehen jetzt Millennium (ChessLink, eONE) und Square Off (Pro, Kingdom Set) zur Wahl. Sie sind nach öffentlichen Beschreibungen gebaut und noch an keinem echten Brett ausprobiert. Deshalb steht „ungeprüft“ dabei. Geprüft ist bisher das Chessnut Go.
+- Square Off meldet nur, welche Felder besetzt sind. Beim Schlagen nimmst du deshalb die fremde Figur vom Feld, bevor deine dort steht. Eine Umwandlung wird auf diesem Brett immer eine Dame.
+- Echtes Brett: Endet die Partie mit dem Zug des Gegners, etwa durch Matt, leuchtet auch dieser letzte Zug.
+- Läuft eine Uhr ab, endet die Partie jetzt remis, wenn der andere gar nicht mehr mattsetzen kann, zum Beispiel nur noch mit dem König.
+
 ## 1.92.2 – 2026-12-26
 
 - Echtes Brett: Stellst du bei der Umwandlung erst den Bauern hin und die Dame etwas später, erkennt die App die Dame jetzt. Bisher galt sie als falsche Figur, und ihre Züge zählten nicht.

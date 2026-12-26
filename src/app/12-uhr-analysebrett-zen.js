@@ -92,6 +92,26 @@ function ckSync() {
     CK.iv = null;
   }
 }
+/* Läuft eine Uhr ab, gewinnt der andere nur, wenn er überhaupt noch mattsetzen könnte. Sonst ist es remis (FIDE-Regel 6.9).
+   Ein Springer allein braucht dafür fremde Figuren, die dem König Felder nehmen, Läufer einer Farbe ebenso. */
+function ckKannMatt(g, farbe) {
+  const F = g
+      .board()
+      .flatMap((r, y) => r.flatMap((p, x) => (p && p.type !== 'k' ? [{ ...p, hell: (x + y) % 2 }] : []))),
+    mein = F.filter(p => p.color === farbe),
+    hat = (L, t) => L.some(p => t.includes(p.type));
+  if (!mein.length) return false;
+  if (hat(mein, 'pqr')) return true;
+  if (hat(mein, 'n'))
+    return (
+      mein.length > 1 ||
+      hat(
+        F.filter(p => p.color !== farbe),
+        'prbn',
+      )
+    );
+  return hat(F, 'pn') || new Set(F.filter(p => p.type === 'b').map(p => p.hell)).size > 1;
+}
 function ckTick() {
   if (!ckOn() || !CK.run) {
     clearInterval(CK.iv);
@@ -106,9 +126,13 @@ function ckTick() {
     CK.iv = null;
     reqId++;
     thinking = false;
-    const ch = curChar();
-    PG.over = { res: c == 'w' ? '0-1' : '1-0', why: 'time' };
-    if (c == side) {
+    const ch = curChar(),
+      remis = !ckKannMatt(game, c == 'w' ? 'b' : 'w');
+    PG.over = { res: remis ? '1/2-1/2' : c == 'w' ? '0-1' : '1-0', why: 'time' };
+    if (remis) {
+      SP.say = fillSay(pickOne(sayList(ch, 'draw')), ch, null);
+      msg('Zeit abgelaufen – remis. Zum Mattsetzen fehlen Figuren.');
+    } else if (c == side) {
       SP.say = fillSay(pickOne(sayList(ch, 'win')), ch, null);
       msg('Zeit abgelaufen – ' + ch.n + ' gewinnt.', 'bad');
     } else {
@@ -117,7 +141,7 @@ function ckTick() {
     }
     draw();
     try {
-      fxScene(c == side ? 'jubel' : 'matt');
+      if (!remis) fxScene(c == side ? 'jubel' : 'matt');
     } catch (e) {
       stErr(e);
     }
