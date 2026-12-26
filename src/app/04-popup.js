@@ -22,6 +22,7 @@ function pop() {
     lb = '',
     sd = '',
     tx = '';
+  krPaint();
   if (mode == 'game') return;
   if (EXTM.includes(mode)) {
     extCard();

@@ -211,9 +211,10 @@ async function bgVerbinden() {
    Ohne Brett verbindet er sofort, mit Brett zeigt er dessen Seite. Kann der Browser kein Bluetooth, fehlt er. */
 const bgWort = () =>
   BG.zustand === 'an' ? T('bg.ok', { n: BG.name }) : T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.on');
-const bgKnopf = () =>
+// menue: öffnet immer die Seite des Bretts mit der Auswahl, statt sofort zu verbinden (Kreis unter dem Brett).
+const bgKnopf = (cls = '', art = '') =>
   bgKann()
-    ? `<button type="button" class="btn bgBtn${BG.zustand === 'an' ? ' on' : ''}" data-bgan aria-label="${esc(bgWort())}" title="${esc(bgWort())}">${icon('bluetooth')}<span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
+    ? `<button type="button" class="btn bgBtn ${cls}${BG.zustand === 'an' ? ' on' : ''}" data-bgan="${art}" aria-label="${esc(bgWort())}" title="${esc(bgWort())}">${icon('bluetooth')}<span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
     : '';
 BG.hoeren(art => {
   if (art !== 'zustand') return;
@@ -225,8 +226,9 @@ BG.hoeren(art => {
   if ($('spside')) spSide();
 });
 document.addEventListener('click', e => {
-  if (!e.target.closest?.('[data-bgan]')) return;
-  if (BG.zustand === 'an') return bgPage();
+  const b = e.target.closest?.('[data-bgan]');
+  if (!b) return;
+  if (BG.zustand === 'an' || b.dataset.bgan) return bgPage();
   if (BG.zustand === 'sucht') return;
   bgVerbinden()
     .then(() => hjToast(T('bg.ok', { n: BG.name }), '', true))

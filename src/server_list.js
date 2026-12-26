@@ -218,6 +218,7 @@ async function srvArchiveTrainer(pgn,color,archive,notes){
  if(!saved)return
  archive.saved=saved
  srvShowSource('trainer')
+ loadOppResults()
  await loadList(true)
 }
 async function srvAddCurrent(source,pgn,saved){

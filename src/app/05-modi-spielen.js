@@ -533,11 +533,13 @@ async function loadOppResults() {
     const j = await api('/api/games?source=trainer&limit=100');
     const m = {};
     const rec = {},
+      games = {},
       last = {};
     j.games.forEach(g => {
       const nm = (g.my_color == 'w' ? g.black : g.white) || '';
       const k = nm.split(' (≈')[0];
       (m[k] = m[k] || []).push(g.summary);
+      (games[k] ||= []).push(g);
       last[k] ||= { r: g.result, me: g.my_color, at: g.played_at };
       // Bilanz nur aus gespeicherten Ergebnissen. Unklare Ergebnisse zählen nicht.
       const r = g.result,
@@ -547,6 +549,7 @@ async function loadOppResults() {
       else if (r === '1-0' || r === '0-1') x[(r === '1-0') === (me === 'w') ? 'w' : 'l']++;
     });
     SP.res = m;
+    SP.gegen = games; // je Gegner, neueste zuerst
     SP.rec = rec;
     SP.last = last;
     SP.recent = [

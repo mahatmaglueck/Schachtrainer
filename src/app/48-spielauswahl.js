@@ -197,16 +197,6 @@ function spCard() {
     spRec(c)
   );
 }
-/* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
-function spMini(c) {
-  if (!c) return '';
-  const res = (SP.res[c.bot ? c.n + '-Bot' : c.n] || []).slice(0, 10);
-  // Name und Stärke stehen bereits in der Gegnerzeile über dem Brett und in der Sprechblase: hier nur die eigene Funktion (bisherige Ergebnisse).
-  return res.length
-    ? `<div class="rres">${esc(stT(['Deine Partien:', 'Your games:']))} ${res.map(chkDot).join('')}</div>`
-    : '';
-}
-
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
 function spLists() {
   const all = gegnerList();
@@ -428,7 +418,8 @@ function spPaint() {
     stErr(e);
   }
   if (!SPV.sel) {
-    el.innerHTML = spMini(chosen() ? curChar() : null);
+    el.innerHTML = '';
+    krPaint();
     st.classList.add('hide');
     st.innerHTML = '';
     el.classList.remove('hide');

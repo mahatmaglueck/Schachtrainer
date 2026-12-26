@@ -463,6 +463,13 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 - Engine-Zustand (`SPV.eng`): geprüft, eingerichtet, nicht eingerichtet, Prüfung fehlgeschlagen. Nur eine bestätigte Auskunft ohne Fehler gilt als „nicht eingerichtet“: dann steht am Import „Die Schachtrainer Engine ist hier nicht eingerichtet.“, der Import öffnet eine Erklärung und sendet nichts. Verspätete Prüfungen werden verworfen. Die Freischaltung hat Vorrang.
 - Auf dem Handy bringt das ausdrückliche Öffnen der Einrichtung „Gegner wählen“ samt Kategorie ins Sichtfeld (`#splisth`). Die Wahl eines spielbaren Gegners führt zu Farbe, Zeit und Start, Abbruch gibt den Fokus an den Auslöser zurück. Direkte Herausforderungen und Statusaktualisierungen springen nicht. Fokussierte Aktionen bleiben über der festen Navigation (`scroll-margin`).
 
+### Kreise unter dem Brett
+
+- In Botpartien steht unter dem Brett eine Reihe runder Knöpfe (`#spKreise`, `71b-partiekreise.js`, Wunsch von René, 26.12.2026). „Du spielst Weiß“ entfällt sichtbar, das zeigt das Brett.
+- Erster Kreis: der **Trainer**. Ein Tipp schaltet ihn aus, der nächste führt zur Auswahl. Zweiter Kreis: das **elektronische Brett**, ohne Verbindung öffnet er die Auswahl.
+- Danach die bisherigen Partien gegen diesen Gegner, neueste zuerst, höchstens zwölf: 1, ½ oder 0 aus deiner Sicht, die kleine Lupe heißt ausgewertet. Ein Tipp öffnet die Analyse, zurück geht es in die laufende Partie.
+- Nur App-Farben: gewonnen braun gefüllt, remis neutral, verloren als Umriss. Kein Rot, kein Grün.
+
 ### Elektronische Bretter
 
 - Die App spricht nur mit `BG` (`71-brettgeraet.js`). Was eine Marke besonders macht, steht in ihrem Treiber (`BG_TREIBER`): Namen, Merkmale, Startbefehle, `lesen` und `licht`. Eine neue Marke ist ein neuer Eintrag, sonst ändert sich nichts.
