@@ -1,0 +1,266 @@
+/* ================= Spielen auf dem elektronischen Brett (Wunsch von René, 26.12.2026) =================
+   Dein Zug kommt vom Brett, der Zug des Gegners leuchtet dort auf, bis er nachgestellt ist. Das gilt in Partien gegen
+   Bots und in Partien gegen Freunde (ebSpiel). Das Brett tippt nicht, es nimmt denselben Weg wie ein Zug auf dem Bildschirm.
+
+   Verglichen werden zwei Stellungen aus je 64 Zeichen: was in der Partie steht (soll) und was auf dem Brett steht (ist).
+   Gezogen ist, wenn das Brett eine halbe Sekunde lang genau so steht wie nach einem erlaubten Zug. Bis dahin darf man
+   Figuren in der Hand halten, schieben und absetzen, ohne dass etwas passiert. */
+const EB = {
+  id: null,
+  da: false,
+  bis: -1,
+  zahl: 0,
+  sperre: '',
+  gedreht: false,
+  bauer: new Set(),
+  licht: '',
+  takt: 0,
+  worauf: '',
+  text: '',
+};
+const EB_RUHE = 500,
+  EB_LANG = 2500;
+
+const ebFeldNr = f => 'abcdefgh'.indexOf(f[0]) + (8 - +f[1]) * 8;
+function ebStellung(fen) {
+  return fen
+    .split(' ')[0]
+    .replace(/\//g, '')
+    .replace(/\d/g, n => '.'.repeat(+n));
+}
+// Die laufende Partie, in der das Brett mitspielt. dran: Du darfst jetzt ziehen.
+function ebSpiel() {
+  if (view !== 'spiel' || SPV.sel) return null;
+  if (mode === 'play' && game && !PG.over && !game.game_over())
+    return {
+      id: game,
+      g: game,
+      ich: side,
+      dran: game.turn() === side && !thinking && !pendingPromo && !(coachOn() && (CO.busy || CO.wait)),
+      warnung: coachOn() && CO.wait,
+      ruhe: EB_RUHE,
+      zug: m => doHuman({ from: m.from, to: m.to, promotion: m.promotion }),
+    };
+  const d = MT.d;
+  if (mode === 'match' && MT.g && d?.status === 'active')
+    return {
+      // Nach jedem Abruf ist MT.g neu, die Partie aber dieselbe.
+      id: 'freund-' + d.id,
+      g: MT.g,
+      ich: d.my,
+      dran: !!d.myTurn && !MT.busy,
+      // Gegen Menschen gibt es kein Zurücknehmen, deshalb wartet das Brett länger.
+      ruhe: 3 * EB_RUHE,
+      zug: m => mtZug(m.from + m.to + (m.promotion || '')),
+    };
+  return null;
+}
+// Wer keine zweite Dame hat, lässt den Bauern stehen. EB.bauer merkt sich, bei welchem Halbzug das war.
+function ebSoll(g, zusatz) {
+  const s = [...ebStellung(zusatz ? zusatz.fen : g.fen())];
+  if (!EB.bauer.size) return s.join('');
+  const wo = new Map();
+  [...g.history({ verbose: true }), ...(zusatz ? [zusatz.m] : [])].forEach((m, i) => {
+    const war = wo.get(m.from);
+    wo.delete(m.from);
+    wo.delete(m.to);
+    if (war || EB.bauer.has(i)) wo.set(m.to, m.color === 'w' ? 'P' : 'p');
+  });
+  for (const [f, p] of wo) s[ebFeldNr(f)] = p;
+  return s.join('');
+}
+// Felder, auf denen Brett und Partie sich unterscheiden. „?“ heißt besetzt, ohne zu wissen, womit.
+const ebAnders = (ist, soll) =>
+  [...ist].flatMap((p, i) => (p === soll[i] || (p === '?' && soll[i] !== '.') ? [] : [i]));
+function ebZuege(S) {
+  return S.g.moves({ verbose: true }).map(m => {
+    const t = new Chess(S.g.fen());
+    t.move({ from: m.from, to: m.to, promotion: m.promotion });
+    return { m, fen: t.fen() };
+  });
+}
+/* Was hat der Spieler getan? { zug } fertig gezogen, { fehlt } eine Rochade oder ein Schlagen im Vorübergehen,
+   bei dem noch eine Figur zu bewegen ist, sonst null. */
+function ebDeuten(S, ist) {
+  const n = S.g.history().length,
+    dame = z => z.m.promotion === 'q';
+  let fehlt = null;
+  for (const z of ebZuege(S)) {
+    const a = ebAnders(ist, ebSoll(S.g, z));
+    if (!a.length) return { zug: z.m, ruhe: ebTurmZuerst(S, z.m) ? EB_LANG : S.ruhe };
+    if (dame(z) && a.length === 1 && a[0] === ebFeldNr(z.m.to) && ist[a[0]] === (S.ich === 'w' ? 'P' : 'p'))
+      return { zug: z.m, ruhe: EB_LANG, bauer: n };
+    if (/[kqe]/.test(z.m.flags) && a.length <= 2 && ist[ebFeldNr(z.m.to)] !== '.' && ist[ebFeldNr(z.m.from)] === '.')
+      fehlt = a;
+  }
+  return fehlt && { fehlt };
+}
+// Der Turm zog zuerst: Das kann noch eine Rochade werden, also länger warten.
+function ebTurmZuerst(S, m) {
+  if (m.piece !== 'r') return false;
+  const r = S.ich === 'w' ? '1' : '8';
+  return S.g
+    .moves({ verbose: true })
+    .some(
+      x =>
+        (x.flags.includes('k') && m.from + m.to === 'h' + r + 'f' + r) ||
+        (x.flags.includes('q') && m.from + m.to === 'a' + r + 'd' + r),
+    );
+}
+function ebSagen(text) {
+  if (EB.text === text) return;
+  EB.text = text;
+  $('bsSagt').querySelector('span').textContent = text;
+  $('bsSagt').classList.toggle('hide', !text);
+}
+// Lichter in der Sicht des Bretts. Die Testseite hat Vorrang, danach kommt der Stand der Partie wieder.
+function ebLicht(felder) {
+  if ($('bgBody')?.getClientRects().length) {
+    EB.licht = null;
+    return;
+  }
+  const L = felder.map(f => (typeof f === 'number' ? f : ebFeldNr(f))).map(i => bgFeld(EB.gedreht ? 63 - i : i));
+  const k = L.sort().join();
+  if (k === EB.licht) return;
+  EB.licht = k;
+  BG.licht(...L).catch(stErr);
+}
+function ebRuhe() {
+  clearTimeout(EB.takt);
+  EB.takt = 0;
+  EB.worauf = '';
+}
+// Wartet, solange Brett und Partie so bleiben. Neuzeichnen allein fängt nicht von vorn an.
+function ebWarten(worauf, ms, fn) {
+  if (EB.takt && EB.worauf === worauf) return;
+  ebRuhe();
+  EB.worauf = worauf;
+  EB.takt = setTimeout(() => {
+    EB.takt = 0;
+    fn();
+  }, ms);
+}
+function ebPruefen() {
+  const S = BG.zustand === 'an' && BG.stellung ? ebSpiel() : null;
+  if (!S) {
+    ebRuhe();
+    ebSagen('');
+    if (BG.zustand === 'an' && EB.licht) ebLicht([]);
+    return;
+  }
+  if (EB.id !== S.id)
+    Object.assign(EB, { id: S.id, da: false, bis: -1, zahl: 0, sperre: '', gedreht: false, bauer: new Set() });
+  // Zurückgenommen: Auf dem Brett steht der Zug noch. Er darf nicht gleich noch einmal gespielt werden.
+  const H = S.g.history({ verbose: true }),
+    letzter = H[H.length - 1];
+  if (H.length < EB.zahl) {
+    EB.sperre = BG.stellung;
+    EB.da = false;
+    for (const i of EB.bauer) if (i >= H.length) EB.bauer.delete(i);
+  }
+  EB.zahl = H.length;
+  let ist = BG.stellung;
+  const stand = BG.stellung + S.g.fen() + S.dran,
+    drehen = s => [...s].reverse().join('');
+  let soll = ebSoll(S.g);
+  // Liegt das Brett andersherum, passt die Stellung erst gedreht. Das zeigt sich beim Aufbauen.
+  if (!EB.da) {
+    const a = ebAnders(ist, soll).length,
+      b = ebAnders(drehen(ist), soll).length;
+    EB.gedreht = b < a && b <= 4;
+  }
+  if (EB.gedreht) ist = drehen(ist);
+  let falsch = ebAnders(ist, soll);
+  // Der Gegner wandelt um und auf dem Brett bleibt der Bauer stehen: Das zählt.
+  if (falsch.length === 1 && letzter?.promotion && bgFeld(falsch[0]) === letzter.to && /p/i.test(ist[falsch[0]])) {
+    EB.bauer.add(H.length - 1);
+    falsch = ebAnders(ist, (soll = ebSoll(S.g)));
+  }
+  if (!falsch.length) {
+    EB.da = true;
+    EB.bis = H.length;
+    EB.sperre = '';
+    ebRuhe();
+    ebSagen('');
+    return ebLicht([]);
+  }
+  // Warnt der Trainer und du stellst den Zug auf dem Brett zurück, ist er zurückgenommen.
+  if (S.warnung && letzter) {
+    const v = new Chess(S.g.fen());
+    v.load_pgn(S.g.pgn());
+    v.undo();
+    if (!ebAnders(ist, ebStellung(v.fen())).length)
+      return ebWarten('zurück ' + stand, S.ruhe, () => CO.way?.find(x => x.t === 'Zurücknehmen')?.f());
+  }
+  const d = S.dran && BG.stellung !== EB.sperre ? ebDeuten(S, ist) : null;
+  if (d?.zug) {
+    ebSagen('');
+    ebWarten('zug ' + stand, d.ruhe, () => {
+      const jetzt = ebSpiel();
+      if (!jetzt?.dran || jetzt.id !== S.id || BG.stellung + jetzt.g.fen() + true !== stand) return ebPruefen();
+      if (d.bauer != null) EB.bauer.add(d.bauer);
+      EB.da = true;
+      VW.k = null;
+      sel = null;
+      jetzt.zug(d.zug);
+    });
+    return;
+  }
+  // Der Zug des Gegners ist noch nachzustellen: Er leuchtet, bis er auf dem Brett steht.
+  const nach = EB.bis !== H.length && letzter && letzter.color !== S.ich && EB.nachstellen(S, letzter, falsch);
+  if (nach) {
+    ebRuhe();
+    ebSagen(T('bs.nach', { m: de(letzter.san) + ' (' + letzter.from + ' → ' + letzter.to + ')' }));
+    return ebLicht(nach);
+  }
+  // Fehlen nur Figuren, hält sie jemand in der Hand, etwa beim Schlagen. Dazu gibt es nichts zu sagen.
+  if (EB.da && falsch.every(i => ist[i] === '.') && falsch.length <= 3) {
+    ebRuhe();
+    ebSagen('');
+    return ebLicht([]);
+  }
+  const melden = () => {
+    const F = d?.fehlt || falsch;
+    ebSagen(F.length > 6 ? T('bs.auf') : T(d?.fehlt ? 'bs.noch' : 'bs.falsch', { f: F.map(bgFeld).sort().join(', ') }));
+    ebLicht(F);
+  };
+  // Beim Aufbauen sofort zeigen, was fehlt. Mitten im Zug erst, wenn eine Weile nichts mehr geschieht.
+  if (!EB.da) {
+    ebRuhe();
+    melden();
+  } else ebWarten('mahnen ' + stand, d?.fehlt ? EB_RUHE : EB_LANG, melden);
+}
+// Welche Felder leuchten, solange nur der letzte Zug des Gegners fehlt? null, wenn auf dem Brett auch sonst etwas nicht stimmt.
+EB.nachstellen = (S, m, falsch) => {
+  const r = m.to[1],
+    L = [m.from, m.to];
+  if (m.flags.includes('k')) L.push('h' + r, 'f' + r);
+  if (m.flags.includes('q')) L.push('a' + r, 'd' + r);
+  if (m.flags.includes('e')) L.push(m.to[0] + m.from[1]);
+  const N = L.map(ebFeldNr);
+  return falsch.every(i => N.includes(i)) ? falsch.concat(N.slice(0, 2)).filter((x, i, a) => a.indexOf(x) === i) : null;
+};
+BG.hoeren((art, x) => {
+  if (art === 'zustand' && x === 'weg' && ebSpiel()) {
+    ebRuhe();
+    EB.licht = '';
+    return ebSagen(T('bg.gone'));
+  }
+  if (art === 'zustand') EB.licht = '';
+  if (art === 'zustand' || art === 'stellung') ebPruefen();
+});
+{
+  const d0 = draw,
+    v0 = setView;
+  draw = function () {
+    const r = d0.apply(this, arguments);
+    if (BG.zustand === 'an') ebPruefen();
+    return r;
+  };
+  // Wer die Partie verlässt, lässt kein Licht brennen.
+  setView = function () {
+    const r = v0.apply(this, arguments);
+    if (BG.zustand === 'an') ebPruefen();
+    return r;
+  };
+}

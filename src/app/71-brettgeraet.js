@@ -392,9 +392,12 @@ function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), ''
   // Die Seite geht, die Verbindung bleibt. Nur das Testlicht geht aus.
   const ab = () => {
     weg();
-    if (!leuchtet) return;
-    clearTimeout(leuchtet);
-    BG.licht().catch(stErr);
+    if (leuchtet) {
+      clearTimeout(leuchtet);
+      BG.licht().catch(stErr);
+    }
+    // In einer Partie leuchtet danach wieder, was dort zu tun ist (71c-brettspiel.js).
+    setTimeout(ebPruefen);
   };
   paint();
 }

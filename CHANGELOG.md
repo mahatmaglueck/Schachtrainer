@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.92.0 – 2026-12-26
+
+- Spielen auf dem echten Brett: Verbinde dein Chessnut, und in Partien gegen Bots und Freunde zählt, was du auf dem Brett ziehst. Der Zug des Gegners leuchtet dort auf, bis du ihn nachgestellt hast.
+- Rochade, Schlagen im Vorübergehen und Umwandlung gehen auch auf dem Brett. Fehlt noch eine Figur oder steht etwas anders als auf dem Bildschirm, leuchtet das Feld, und unter dem Brett steht, was zu tun ist.
+- Nimmst du einen Zug zurück, zeigt das Brett, was zurückgestellt werden muss. Es darf auch andersherum liegen.
+
 ## 1.91.1 – 2026-12-26
 
 - „Trainieren“ und „Spielen“ haben oben jetzt denselben Kopf wie „Heute“: ein Bild, darin die große Überschrift und der Knopf zum Loslegen. So ist alles darunter schneller zu sehen.

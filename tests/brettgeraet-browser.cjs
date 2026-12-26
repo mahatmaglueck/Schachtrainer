@@ -94,3 +94,4 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(errors,[])
  }catch(e){throw Object.assign(e,{message:e.message+'\n'+at+' '+errors.join('\n')})}finally{await p.close()}
 }
+module.exports.fake=fake
