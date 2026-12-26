@@ -15,7 +15,7 @@ module.exports=async function journey(browser,out){
   const windows=()=>p.locator('.cedw:visible').count()
   const bad=()=>p.evaluate(()=>{
    const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
-   for(const c of document.querySelectorAll('#hview .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
+   for(const c of document.querySelectorAll('#hview .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){if(e.matches('b')&&/^(ev|soon)-/.test(c.dataset.td))continue/* Titel einer Geschichte: nach zwei Zeilen „…“, ganz steht er in der Geschichte */;if(e.matches('small')&&e.getBoundingClientRect().top>=e.parentElement.getBoundingClientRect().bottom-1)continue/* Zwei-Zeilen-Regel: Der Titel braucht beide, die Angabe entfällt ganz */;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
    for(const e of document.querySelectorAll('#hview :is(.tdPager .btn,.pgBack),.pg:not(.hide) .btn')){const r=e.getBoundingClientRect();if(r.width&&(r.height<44||r.right>innerWidth+1))out.push('Knopf: '+(e.textContent||e.ariaLabel))}
    for(const h of document.querySelectorAll('#hview .tdGroupH')){const r=[...h.children].map(x=>x.getBoundingClientRect()).filter(x=>x.width);r.forEach((x,i)=>{if(x.right>innerWidth+1||r[i+1]&&x.right>r[i+1].left+1)out.push('Überschrift: '+h.textContent)})}
    return out})

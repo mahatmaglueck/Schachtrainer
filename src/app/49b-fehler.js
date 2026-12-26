@@ -212,7 +212,14 @@ function mistCard() {
   if (!G.length) return null;
   const all = G.reduce((s, g) => s + g.list.length, 0),
     done = G.reduce((s, g) => s + g.done, 0);
-  return { art: biKraft(), done: done === all, t: T('mist.t'), r: T('mist.fixed', { n: done, m: all }), go: mistPage };
+  return {
+    art: biKraft(),
+    done: done === all,
+    t: T('mist.t'),
+    r: T('mist.fixed', { n: done, m: all }),
+    k: '',
+    go: mistPage,
+  };
 }
 function mistPage() {
   const G = mistGroups(),

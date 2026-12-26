@@ -84,6 +84,7 @@ const lwCard = () => {
     art: { ic: 'steps' },
     t: T('lw.t'),
     r: n ? T('path.count', { n, m: REP.length * 4 }) : T('lw.sub'),
+    k: n ? '' : T('kz.path'),
     go: () => lwPage(),
   };
 };

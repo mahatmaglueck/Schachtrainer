@@ -1902,7 +1902,7 @@ async function checkPlaySide(w){
   const row=q('#spBots [data-td]')
   assert.equal(row.dataset.td,'bot-'+id,'Rückkehrer stehen vorn')
   const elo=run(`spOpp(${JSON.stringify(id)}).elo`)
-  assert.ok(row.textContent.includes(run("T('rv.tag')")))
+  assert.ok(row.textContent.includes(run("T('kz.rematch')")))
   const J=JSON.stringify(id),now=()=>run(`spOpp(${J}).elo`)
   // Auswahl allein ändert die Stärke nicht, Absage merkt sich den Tag
   row.click()
@@ -1951,7 +1951,7 @@ async function checkPlaySide(w){
  run(`SP.recent=${JSON.stringify(['Unbekannt'].concat(L))};SP.last={${JSON.stringify(L[0])}:{r:'0-1',me:'b',at:Date.now()/1000-86400}};renderChars()`)
  const rec=all('#spBots [data-td]').map(b=>b.dataset.td)
  assert.equal(rec.length,Math.min(L.length,10)+1);assert.equal(rec.at(-1),'more')
- assert.match(q('#spBots [data-td] small').textContent,/^Gewonnen · gestern$/)
+ assert.equal(q('#spBots [data-td] small').textContent,'Gewonnen');assert.match(run("spBots()[0].r"),/^Gewonnen · gestern$/)
  q(`#spBots [data-td="${rec[0]}"]`).click();assert.equal(run('SPV.d'),null,'Erst die Charakterkarte')
  q('#cpw [data-pract=setup]').click();assert.equal(run('SPV.d.c'),rec[0].slice(4))
  assert.ok(run("ls.get('ot-spsave','')")==='')
@@ -2610,8 +2610,8 @@ async function checkPlaySelection(w){
  assert.ok(sel()&&!run('ckOn()'))
  assert.equal(q('#scur .spInvitation'),null)
  assert.equal(q('#spside .tdCard').dataset.td,'resume','Laufende Partie steht vorn bei den Bots');assert.ok(q('#scur [data-sp=next]')&&q('#scur [data-sp=setup]'))
- assert.match(q('#spside [data-td=resume]').textContent,/Du bist am Zug · 3\. Zug/)
- assert.match(q('#spside [data-td=resume]').textContent,/9:42 verbleibend/)
+ assert.match(q('#spside [data-td=resume] .tdtx').textContent,/^LotteDu bist am Zug$/,'Zwei Zeilen: Gegner und wer dran ist');assert.match(run("spBots().find(x=>x.id==='resume').r"),/Du bist am Zug · 3\. Zug/)
+ assert.match(run("spBots().find(x=>x.id==='resume').r"),/9:42 verbleibend/)
  // Einrichtung ansehen, Gegner, Farbe und Zeit ändern und abbrechen: Stand bleibt
  q('#scur [data-sp=setup]').click()
  assert.ok(!hidden('#spsetup')&&hidden('#scur')&&!hidden('#spsetx'))

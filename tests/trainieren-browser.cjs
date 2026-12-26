@@ -13,7 +13,7 @@ module.exports=async function train(browser,out){
   const shot=n=>out&&p.screenshot({path:path.join(out,`trainieren-${n}-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
   const bad=()=>p.evaluate(()=>{
    const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
-   for(const c of [...document.querySelectorAll('#today .tdCard,#trAllW .tdCard')].filter(c=>c.getClientRects().length)){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
+   for(const c of [...document.querySelectorAll('#today .tdCard,#trAllW .tdCard')].filter(c=>c.getClientRects().length)){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){if(e.matches('small')&&e.getBoundingClientRect().top>=e.parentElement.getBoundingClientRect().bottom-1)continue/* Zwei-Zeilen-Regel: Der Titel braucht beide, die Angabe entfällt ganz */;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
    for(const e of document.querySelectorAll('#today :is(.btn,.pvlink,.geMore),#trAllW .btn')){const r=e.getBoundingClientRect();if(r.width&&(r.height<44||r.right>innerWidth+1))out.push('Knopf: '+(e.textContent||e.ariaLabel))}
    for(const h of document.querySelectorAll('#today h3,#trAllW h3')){if(!h.getClientRects().length)continue;const r=h.getBoundingClientRect(),n=h.nextElementSibling.getBoundingClientRect();if(r.right>innerWidth||n.width&&n.top<r.bottom&&n.left<r.right-1&&n.left>r.left)out.push('Überschrift: '+h.textContent)}
    return out})
@@ -52,7 +52,7 @@ module.exports=async function train(browser,out){
    await p.locator('[data-td=pick-free-taktik]').click();await p.waitForFunction(()=>view==='taktik');await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'pick-free-taktik','Zurück zur gewählten Karte')
    await all();await p.locator('#trainingFree').waitFor()
    assert.deepEqual(await ids('trRepeat'),['line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes, das Dringendste steht oben')
-   if(lang==='de')assert.deepEqual([await small('line-0'),await small('study-hold')].map(t=>t.replace(/\s+/g,' ')),['Fällig: heute','Zuletzt: gestern'])
+   if(lang==='de')assert.deepEqual([await small('line-0'),await small('study-hold')].map(t=>t.replace(/\s+/g,' ')),['Fällig','Zuletzt: gestern'])
    assert.deepEqual(await p.locator('#trAllW .tdBig b').allInnerTexts(),['12','1030','2','3','5','8','4'])
    assert.deepEqual(await bad(),[],'Alle bei '+at);await shot('alle')
    // Die neun festen Zugänge stehen vorn in ihrer Reihe, ohne Wischen

@@ -523,7 +523,7 @@ tr.ask,Was möchtest du verbessern?,What would you like to improve?,¿Qué quier
 tr.practise,Üben,Practise,Practicar,S’exercer,Praticar,练习,Практика,Oefenen,Esercitati,Ćwicz,練習
 tr.chosen,Vom Trainer gewählt,Picked by your coach,Elegidas por tu entrenador,Choisies par ton entraîneur,Escolhidas pelo treinador,由教练挑选,Выбрано тренером,Gekozen door je trainer,Scelte dal tuo allenatore,Wybrane przez trenera,コーチが選んだ問題
 tr.due,Fällig: {d},Due: {d},Pendiente: {d},À revoir : {d},Pendente: {d},应复习：{d},Повторить: {d},Te herhalen: {d},Da ripassare: {d},Do powtórki: {d},復習予定：{d}
-tr.last,Zuletzt: {d},Last: {d},Última vez: {d},Dernière fois : {d},Última vez: {d},上次：{d},В последний раз: {d},Laatst: {d},Ultima volta: {d},Ostatnio: {d},前回：{d}
+tr.last,Zuletzt: {d},Last: {d},Última vez: {d},Dernière fois : {d},Última vez: {d},上次：{d},Было: {d},Laatst: {d},Ultima volta: {d},Ostatnio: {d},前回：{d}
 tr.helped,Zuletzt mit Hilfe,Last time with help,La última vez con ayuda,Dernière fois avec aide,Última vez com ajuda,上次借助了提示,В прошлый раз с подсказкой,Laatst met hulp,L’ultima volta con aiuto,Ostatnio z pomocą,前回はヒントあり
 reason.study.yday,Gestern hast du die Lernprobe mit Weiß abgeschlossen. Heute probierst du dieselbe Idee mit Schwarz.,Yesterday you finished the skill check with White. Today you try the same idea with Black.,Ayer completaste la prueba con blancas. Hoy pruebas la misma idea con negras.,"Hier, tu as terminé le test avec les Blancs. Aujourd’hui, tu essaies la même idée avec les Noirs.",Ontem concluíste o teste com as brancas. Hoje experimentas a mesma ideia com as pretas.,昨天你用白方完成了学习测验。今天用黑方尝试同样的思路。,Вчера ты прошёл проверку за белых. Сегодня попробуешь ту же идею за чёрных.,Gisteren heb je de toets met wit afgerond. Vandaag probeer je hetzelfde idee met zwart.,Ieri hai completato la prova con il Bianco. Oggi provi la stessa idea con il Nero.,Wczoraj ukończyłeś próbę białymi. Dziś spróbujesz tego samego pomysłu czarnymi.,昨日は白で確認テストを終えました。今日は同じアイデアを黒で試します。
 reason.study.today,Vorhin hast du die Lernprobe mit Weiß abgeschlossen. Jetzt probierst du dieselbe Idee mit Schwarz.,Earlier today you finished the skill check with White. Now you try the same idea with Black.,Hace un rato completaste la prueba con blancas. Ahora pruebas la misma idea con negras.,"Tout à l’heure, tu as terminé le test avec les Blancs. Maintenant, tu essaies la même idée avec les Noirs.",Há pouco concluíste o teste com as brancas. Agora experimentas a mesma ideia com as pretas.,刚才你用白方完成了学习测验。现在用黑方尝试同样的思路。,Недавно ты прошёл проверку за белых. Теперь попробуешь ту же идею за чёрных.,Net heb je de toets met wit afgerond. Nu probeer je hetzelfde idee met zwart.,Poco fa hai completato la prova con il Bianco. Ora provi la stessa idea con il Nero.,Przed chwilą ukończyłeś próbę białymi. Teraz spróbujesz tego samego pomysłu czarnymi.,さっき白で確認テストを終えました。今度は同じアイデアを黒で試します。
@@ -2099,3 +2099,50 @@ help.faq,Häufige Fragen,Frequently asked questions,Preguntas frecuentes,Questio
 help.faq.about,Fang hier an. Die meisten Antworten stehen schon da.,Start here. Most answers are already there.,Empieza aquí. La mayoría de las respuestas ya están ahí (en inglés).,Commence ici. La plupart des réponses y sont déjà (en anglais).,Comece aqui. A maioria das respostas já está lá (em inglês).,请先看这里，大多数问题已有答案（英文）。,Начни отсюда. Большинство ответов уже есть (на английском).,Begin hier. De meeste antwoorden staan er al (in het Engels).,Comincia da qui. La maggior parte delle risposte c’è già (in inglese).,Zacznij tutaj. Większość odpowiedzi już tam jest (po angielsku).,まずはこちらへ。ほとんどの答えが載っています（英語）。
 help.ask,Frage stellen,Ask a question,Hacer una pregunta,Poser une question,Fazer uma pergunta,提出问题,Задать вопрос,Een vraag stellen,Fai una domanda,Zadaj pytanie,質問する
 help.ask.about,Nichts gefunden? Frag uns auf GitHub. Zum Schreiben brauchst du dort ein kostenloses Konto.,Nothing found? Ask us on GitHub. You need a free account there to write.,¿No has encontrado nada? Pregúntanos en GitHub. Para escribir necesitas una cuenta gratuita.,"Rien trouvé ? Demande-nous sur GitHub. Pour écrire, il te faut un compte gratuit.","Não encontrou nada? Pergunte no GitHub. Para escrever, você precisa de uma conta gratuita.",没有找到？请在 GitHub 上向我们提问。发帖需要免费账号。,"Ничего не нашлось? Спроси нас на GitHub. Чтобы писать, нужен бесплатный аккаунт.",Niets gevonden? Vraag het ons op GitHub. Om te schrijven heb je een gratis account nodig.,Non hai trovato nulla? Chiedi a noi su GitHub. Per scrivere serve un account gratuito.,Nic nie znalazłeś? Zapytaj nas na GitHubie. Do pisania potrzebne jest darmowe konto.,見つかりませんか？GitHubで質問してください。書き込むには無料アカウントが必要です。
+kz.retry,Noch mal lösen,Solve again,Otra vez,À refaire,De novo,重新解题,Реши снова,Nog een keer,Riprova,Rozwiąż znowu,もう一度解く
+kz.style,Spielstil,Playing style,Estilo de juego,Style de jeu,Estilo de jogo,棋风,Стиль игры,Speelstijl,Stile di gioco,Styl gry,棋風
+kz.end,Grundlagen,The basics,Lo básico,Les bases,O básico,基础,Основы,De basis,Le basi,Podstawy,基本
+kz.path,4 Schritte,4 steps,4 pasos,4 étapes,4 passos,4 个步骤,4 шага,4 stappen,4 passi,4 kroki,4ステップ
+kz.pawns,Mittelspiel,Middlegame,Medio juego,Milieu de partie,Meio-jogo,中局,Миттельшпиль,Middenspel,Mediogioco,Gra środkowa,中盤
+kz.stats,Statistik,Statistics,Estadísticas,Statistiques,Estatísticas,统计,Статистика,Statistieken,Statistiche,Statystyki,統計
+kz.coach,Dein Trainer,Your coach,Tu entrenador,Ton coach,O teu treinador,你的教练,Твой тренер,Jouw trainer,Il tuo coach,Twój trener,あなたのコーチ
+kz.real,Echte Gegner,Real people,Rivales reales,Vrais joueurs,Rivais reais,真人对局,Живые игроки,Echte spelers,Avversari veri,Żywi gracze,実際の相手
+kz.big,Größte Plattform,Largest site,La más grande,La plus grande,A maior,最大平台,Крупнейшая,Grootste site,La più grande,Największa,最大のサイト
+kz.rematch,Revanche,Rematch,Revancha,Revanche,Revanche,再战,Реванш,Revanche,Rivincita,Rewanż,再戦
+kz.you,Für dich,For you,Para ti,Pour toi,Para ti,为你挑选,Для тебя,Voor jou,Per te,Dla ciebie,あなた向け
+kz.far,Weit voraus,Far ahead,Muy lejos,Loin devant,Bem à frente,深算,Далеко вперёд,Ver vooruit,Lontano,Daleko naprzód,深く読む
+kz.mini.bauern,Bauer zur Dame,Queen a pawn,Coronar un peón,Mener à dame,Promover o peão,兵的升变,Пешка в ферзи,Pion promoveren,Promuovere,Promocja piona,ポーンの昇格
+kz.mini.wuerfel,Flexibel planen,Plan flexibly,Plan flexible,Plan flexible,Plano flexível,灵活计划,Гибкий план,Flexibel plannen,Piano flessibile,Elastyczny plan,柔軟な計画
+kz.mini.huegel,König zur Mitte,King to centre,Rey al centro,Roi au centre,Rei ao centro,王到中心,Король в центр,Koning centraal,Re al centro,Król do centrum,キングを中央へ
+kz.mini.vorteil,Mehrmaterial,Extra material,Material extra,Matériel en plus,Material a mais,子力优势,Лишний материал,Extra materiaal,Materiale in più,Przewaga,駒得を生かす
+kz.mini.ueberleben,In Unterzahl,Outnumbered,En inferioridad,En infériorité,Em desvantagem,以少敌多,В меньшинстве,In de minderheid,In inferiorità,W mniejszości,少数で守る
+kz.mini.kuchen,Kürzester Weg,Shortest route,Ruta más corta,Au plus court,Caminho curto,最短路线,Кратчайший путь,Kortste weg,Via più breve,Najkrótsza droga,最短の道
+kz.mini.baeren,Springerzüge,Knight moves,Con el caballo,Avec le cavalier,Com o cavalo,马的走法,Ходы конём,Paardsprongen,Mosse di cavallo,Ruchy skoczka,ナイトの動き
+kz.mini.koenig,Weg versperren,Block the way,Cerrar el paso,Barrer la route,Fechar caminho,挡住去路,Закрыть путь,Weg versperren,Sbarrare la via,Zamknąć drogę,道をふさぐ
+kz.mini.meins,Wettsammeln,Collecting race,Carrera,Course,Corrida,收集比赛,Кто быстрее,Wie is sneller,Gara di raccolta,Kto szybszy,早集め
+kz.mini.turm,Freie Linien,Open lines,Líneas abiertas,Lignes ouvertes,Linhas abertas,开放线,Открытые линии,Open lijnen,Linee aperte,Otwarte linie,オープンライン
+kz.mini.dame,Dame in Gefahr,Queen in danger,Dama en peligro,Dame en danger,Dama em perigo,后有危险,Ферзь в беде,Dame in gevaar,Regina a rischio,Zagrożony hetman,危ないクイーン
+kz.mini.zwei,Zwei Türme,Two rooks,Dos torres,Deux tours,Duas torres,双车,Две ладьи,Twee torens,Due torri,Dwie wieże,2つのルーク
+kz.mini.lauf,Königsrennen,King race,Carrera de reyes,Course des rois,Corrida de reis,王的赛跑,Гонка королей,Koningsrace,Corsa dei re,Wyścig królów,キング競走
+kz.mini.kaefig,König einsperren,Cage the king,Encerrar al rey,Enfermer le roi,Prender o rei,困住王,Запереть короля,Koning opsluiten,Chiudere il re,Zamknąć króla,キングを囲む
+kz.mini.mauer,Um Hindernisse,Around walls,Rodear muros,Contourner,Contornar muros,绕过障碍,В обход стен,Om muren heen,Aggirare i muri,Omijać mury,壁をよける
+kz.mini.herde,Durchbruch,Breakthrough,Ruptura,Percée,Ruptura,突破,Прорыв,Doorbraak,Sfondamento,Przełom,突破
+kz.mini.schafe,Wolf einkreisen,Trap the wolf,Rodear al lobo,Cerner le loup,Cercar o lobo,围住狼,Окружить волка,Wolf insluiten,Chiudere il lupo,Otoczyć wilka,オオカミを囲む
+kz.mini.platz,Sortieren,Sort the pieces,Ordenar piezas,Ranger,Ordenar peças,整理棋子,Расставить,Sorteren,Ordinare,Porządkowanie,並べ替え
+kz.mini.jagd,Bauern stoppen,Stop the pawns,Parar peones,Arrêter les pions,Parar peões,拦住兵,Сдержать пешки,Pionnen stoppen,Fermare i pedoni,Zatrzymać piony,ポーンを止める
+kz.mini.tausch,Plätze tauschen,Swap places,Cambiar de sitio,Échanger,Trocar de lugar,交换位置,Обмен местами,Plaatsen ruilen,Scambiare posto,Zamiana miejsc,場所の交換
+kz.mini.suche,Figuren finden,Find the pieces,Buscar piezas,Trouver,Achar as peças,找出棋子,Найти фигуры,Stukken zoeken,Trovare i pezzi,Znaleźć figury,駒を探す
+kz.mini.reise,Jedes Feld,Every square,Cada casilla,Chaque case,Cada casa,走遍每格,Каждое поле,Elk veld,Ogni casa,Każde pole,全マス制覇
+kz.mini.frieden,Ohne Angriff,No attacks,Sin ataques,Sans attaque,Sem ataques,互不攻击,Без нападений,Geen aanval,Senza attacchi,Bez ataków,攻撃しない
+kz.mini.wache,Felder decken,Guard squares,Cubrir casillas,Garder les cases,Guardar casas,守住格子,Защитить поля,Velden dekken,Difendere case,Pilnować pól,マスを守る
+kz.acc,Genauigkeit,Accuracy,Precisión,Précision,Precisão,准确率,Точность,Nauwkeurigheid,Precisione,Dokładność,正確さ
+kz.fool,Narrenkalender,Fool’s calendar,Calendario loco,Calendrier fou,Calendário louco,愚人日历,Календарь шута,Narrenkalender,Calendario matto,Kalendarz błazna,道化師の暦
+kz.gm,Strategie,Strategy,Estrategia,Stratégie,Estratégia,战略,Стратегия,Strategie,Strategia,Strategia,戦略
+kz.opp,Gegner,Opponents,Rivales,Adversaires,Adversários,对手,Соперники,Tegenstanders,Avversari,Przeciwnicy,対戦相手
+kz.mix,Alle Motive,All themes,Todos los temas,Tous les thèmes,Todos os temas,所有主题,Все темы,Alle motieven,Tutti i temi,Wszystkie motywy,全テーマ
+kz.safe,Sicher schlagen,Safe captures,Captura segura,Prise sûre,Captura segura,安全吃子,Без риска,Veilig slaan,Presa sicura,Bezpieczne bicie,安全に取る
+kz.due,Fällig,Due,Pendiente,À revoir,A rever,待复习,Пора повторить,Te herhalen,Da ripassare,Do powtórki,復習
+kz.from,ab {d},from {d},desde el {d},dès le {d},desde {d},{d}起,с {d},vanaf {d},dal {d},od {d},{d}から
+kz.loose,Ungedeckte Figur,Hanging piece,Pieza suelta,Pièce en prise,Peça solta,悬子,Под боем,Hangend stuk,Pezzo in presa,Wisząca figura,浮き駒
+kz.moves,Zug für Zug,Move by move,Jugada a jugada,Coup par coup,Lance a lance,逐步分析,Ход за ходом,Zet voor zet,Mossa per mossa,Ruch po ruchu,一手ずつ
+kz.local,Vor Ort,On site,Presencial,Sur place,Presencial,现场,На месте,Ter plaatse,Dal vivo,Na miejscu,現地

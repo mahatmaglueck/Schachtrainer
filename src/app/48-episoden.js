@@ -159,6 +159,7 @@ function epTasks() {
     solved: o.solved,
     done: o.done,
     t: stT(['Episode: {n} {o}', 'Episode: {n} {o}']).replace('{n}', epName(E.wer)).replace('{o}', stT(E.ort)),
+    tk: `${epName(E.wer)} ${stT(E.ort)}`,
     s: `${stT(E.prob)} ${stT(['2 Aufgaben: {t}', '2 puzzles: {t}']).replace('{t}', tvTheme(E.th))}${o.solved ? ' · ' + stT(['Gelöst: {n} von {m}', 'Solved: {n} of {m}']).replace('{n}', Math.min(o.solved, 2)).replace('{m}', 2) : ''}`,
   });
   const W = qWeak();

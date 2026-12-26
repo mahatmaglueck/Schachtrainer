@@ -138,7 +138,7 @@
 .tdhero .tddate{margin:0;font-size:var(--fs-xs);letter-spacing:.09em;text-transform:uppercase;color:var(--art-amber70bb);font-weight:var(--fw-b)}
 .tdhero .tdhi{font-family:var(--font-story);font-size:clamp(var(--fs-2xl),3.8vw,calc(1.5 * var(--fs-3xl)));font-weight:var(--fw-r);margin:var(--sp-1) 0 0;overflow-wrap:anywhere}
 .tdhero em{color:var(--art-amber70bb)}
-.tdStreak .tdKurz{display:none}.tdStreak{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);background:var(--art-grey12a205);color:inherit;font:inherit;font-size:var(--fs-s);font-weight:var(--fw-b);cursor:pointer}
+.tdStreak{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);background:var(--art-grey12a205);color:inherit;font:inherit;font-size:var(--fs-s);font-weight:var(--fw-b);cursor:pointer}
 .tdStreakBox{background:var(--card);border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4)}.tdStreakBox[hidden]{display:none}
 .tdStreakBox dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 var(--sp-5)}
 .tdStreakBox dl div{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}.tdStreakBox dt{display:flex;align-items:center;gap:var(--sp-2)}.tdStreakBox dt,.tdStreakBox p{color:var(--mute)}.tdStreakBox dd{margin:0;font-weight:var(--fw-b);text-align:right}.tdStreakBox p{margin:var(--sp-2) 0 0;font-size:var(--fs-s)}.tdStreakBox .ic{width:1.1em;height:1.1em;vertical-align:-.15em}
@@ -149,12 +149,15 @@
 .tdGroup h3{margin:0 0 var(--sp-2);font:var(--fw-r) var(--fs-xl)/1.25 var(--font-story)}
 /* Die Reihe reicht am Handy bis zum Rand, die angeschnittene Karte zeigt, dass es weitergeht. */
 .tdShelf{list-style:none;margin:0;padding:var(--sp-1) 0 var(--sp-2);display:flex;gap:var(--sp-3);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}.tdShelf::-webkit-scrollbar{display:none}
-.tdShelf>li{flex:0 0 148px;display:flex;scroll-snap-align:start;scroll-margin-left:var(--sp-4)}.tdShelf.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}.tdShelf.drag *{pointer-events:none}
+.tdShelf>li{flex:0 0 148px;min-width:0;display:flex;scroll-snap-align:start;scroll-margin-left:var(--sp-4)}.tdShelf.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}.tdShelf.drag *{pointer-events:none}
 .tdPager{margin-left:auto;display:flex;gap:var(--sp-1)}.tdPager[hidden]{display:none}.tdGroupH small+.tdPager{margin-left:0}.tdPager .btn{width:44px;padding:0;display:grid;place-items:center;background:none}.tdPager .btn:disabled{opacity:.3}.tdPager .ic,#tdZoomBack .ic{width:20px;height:20px}
 .tdLeft{transform:rotate(90deg)}.tdRight{transform:rotate(-90deg)}
 @media(hover:none){.tdPager{display:none}}
 .tdCard{position:relative;width:100%;display:flex;flex-direction:column;padding:0;border:0;border-radius:var(--r-l);overflow:hidden;background:var(--card);box-shadow:var(--sh-1);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform var(--dur) var(--ease)}
-.tdCard:focus-visible{outline-offset:-3px}.tdCard .tdtx{padding:var(--sp-2) var(--sp-3) var(--sp-3);gap:calc(var(--sp-1) * .5)}.tdCard b{font-size:var(--fs-s);line-height:1.3}.tdCard small.hot{color:var(--acc);font-weight:var(--fw-b)}
+.tdCard:focus-visible{outline-offset:-3px}
+/* Höchstens zwei Zeilen Text, auf jeder Kachel gleich hoch: Titel und eine Angabe. Braucht der Titel beide Zeilen, entfällt die Angabe. */
+.tdCard .tdtx{--td-z:calc(var(--fs-s) * 1.35);flex:none;height:calc(2 * var(--td-z));margin:var(--sp-2) var(--sp-3) calc(var(--sp-1) * 2.5);padding:0;gap:0;overflow:hidden}.tdCard .tdtx b{flex:none;font-size:var(--fs-s);line-height:var(--td-z);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tdCard .tdtx small{flex:none;font-size:var(--fs-xs);line-height:var(--td-z);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdCard small.hot{color:var(--acc);font-weight:var(--fw-b)}
 .tdArt{display:block;width:100%;aspect-ratio:1;flex:none;background:var(--surf);overflow:hidden}.tdPic{background-size:cover;background-position:50% 12%}.tdArt .mb{width:100%;height:100%;border-radius:0;grid-template-rows:repeat(8,minmax(0,1fr));grid-template-columns:repeat(8,minmax(0,1fr))}.tdArt .mb i{min-width:0;min-height:0}.tdArt .mb b{font-size:var(--fs-xs)}
 .tdSign{display:grid;place-items:center;color:var(--acc);background:repeating-conic-gradient(var(--surf2) 0 25%,var(--surf) 0 50%) 0 0/50% 50%}.tdSign .ic{height:44%;width:auto;aspect-ratio:1;padding:9%;border-radius:50%;background:var(--card)}
 .tdDone{position:absolute;top:var(--sp-2);right:var(--sp-2);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:var(--art-white)}.tdDone .ic{width:18px;height:18px}
@@ -180,32 +183,33 @@
  .tdZoomIn{grid-template-columns:minmax(0,1fr)}.tdZoomIn>.tdArt{max-width:380px}.tdZoomIn>.tdPic,.tdZoomIn>.tdSign{aspect-ratio:3/2;max-width:none}
 }
 @media(max-width:630px){
- /* Flache Begrüßung: Darunter soll möglichst viel vom Feed zu sehen sein. */
- #today .tdhero{align-items:center;gap:var(--sp-2);min-height:0;padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4)}
- .tdhero .tdhead{flex:1}.tdhero .tddate{letter-spacing:.04em}.tdhero .tdhi{font-size:var(--fs-xl);line-height:1.2;margin:0}
- .tdStreak{padding:0 var(--sp-2)}.tdStreak .tdLang{display:none}.tdStreak .tdKurz{display:inline}
+ #today .tdhero{flex-wrap:wrap;gap:var(--sp-2);min-height:0;padding:calc(var(--sp-1) * 11) var(--sp-4) var(--sp-1)}
+ .tdhero .tdhead{flex:1 0 100%}
+ .tdStreak{margin-left:calc(-1 * var(--sp-3))}
  #today{gap:var(--sp-4)}
  .tdcolumns{gap:var(--sp-3)}.tdGroupH{min-height:36px}.tdGroup h3{font-size:var(--fs-l)}
- .tdShelf{gap:var(--sp-2)}.tdShelf>li{flex-basis:132px}.tdShelf>.tdNow{flex-basis:100%;padding:var(--sp-3)}
- .tdShelf.tdFew>li{flex:1 1 0;max-width:calc((100% - 2 * var(--sp-2)) / 3)}
- .tdCard .tdtx{padding:var(--sp-2) calc(var(--sp-1) * 2.5) var(--sp-2)}.tdNow .tdav{flex-basis:44px;height:44px}
+ .tdShelf{gap:var(--sp-2)}.tdShelf>li,.tdShelf.tdFew>li{flex:0 0 calc((100% - 2 * var(--sp-2)) / 3);min-width:0}.tdShelf>.tdNow{flex-basis:100%;padding:var(--sp-3)}
+ .tdCard .tdtx{margin:var(--sp-2)}.tdNow .tdav{flex-basis:44px;height:44px}
 }
+/* Ganz schmale Geräte: zwei je Reihe, sonst passen die Titel nicht. Kurze Reihen brechen um, statt zu wischen. */
+@media(max-width:374px){.tdShelf>li,.tdShelf.tdFew>li{flex-basis:calc((100% - var(--sp-2)) / 2)}:is(.tdShelf.tdFew,#trPhases .tdShelf,#trRules .tdShelf){flex-wrap:wrap}}
 /* Eine Meldung auf „Heute“ (tdRow). Handy: Karte in voller Breite, der Pfeil am rechten Rand holt die kleine Kachel mit dem Befehl. */
 .tdRow{scroll-snap-type:x mandatory}.tdRow>.tdNow{flex-direction:row;align-items:center;gap:var(--sp-1);cursor:pointer}.tdRow>.tdFix,.tdRow>.tdFix~li{scroll-snap-align:end;scroll-margin:0 var(--sp-4) 0 0}
 .tdRow .tdco{flex:1;min-width:0}.tdRow .tdOver{display:none}.tdRow :is(.tdPic,.tdSign,.tdBild,.tdBig):not(.tdav){aspect-ratio:4/3}.tdRow a.tdCard{text-decoration:none}.tdHome .tdRow+.tdRow{margin-top:var(--sp-2)}
 .tdWho{display:block;color:var(--acc);font-size:var(--fs-s);font-weight:var(--fw-m);overflow-wrap:anywhere}.tdIcon{display:grid;place-items:center;background:var(--surf2);color:var(--acc)}.tdIcon .ic{width:52%;height:52%}
 #today .tdMore{flex:0 0 44px;align-self:stretch;min-height:44px;margin-right:calc(-1 * var(--sp-2));padding:0;border:0;border-radius:var(--r-m);background:none;color:var(--acc);display:grid;place-items:center;cursor:pointer}.tdMore .ic{width:22px;height:22px;transition:transform var(--dur) var(--ease)}#today .tdMore[aria-expanded="true"] .ic{transform:rotate(90deg)}
-/* Feed am Handy: dieselbe Karte und dieselbe kleine Kachel, nur mit wenig Abstand. Geschlossen sieht man von der Kachel
-   nur den Rand. Beim Öffnen wächst die Zeile, und die ganze Kachel ist da. */
-.tdFeed{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}#today .tdFeed .tdRow{padding-block:calc(var(--sp-1) * .5)}
-.tdFeed .tdRow:not(.auf)>li:not(.tdNow){contain:size}
-#today .tdFeed .tdNow{padding:var(--sp-2) var(--sp-3)}.tdFeed .tdNow .tdco{gap:var(--sp-3);align-items:center}.tdFeed .tdNow .tdav{flex:0 0 40px;height:40px}
-/* Alle Karten gleich hoch und gleich gebaut: wer und wann, Titel, ein Satz. Jede Zeile hat ihren festen Platz, Langes wird gekürzt. */
-.tdFeed .tdNow .tdsay{display:grid;grid-template:calc(var(--fs-xs) * 1.4) calc(var(--fs-m) * 1.3) calc(var(--fs-s) * 1.4)/minmax(0,1fr) auto;column-gap:var(--sp-2)}.tdFeed .tdTitle{display:contents}
+/* Feed am Handy. Karte und Kachel haben dieselbe feste Höhe (--td-h), deshalb springt beim Öffnen nichts. */
+.tdFeed{--td-h:104px;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}#today .tdFeed .tdRow{padding-block:calc(var(--sp-1) * .5)}#today .tdFeed .tdRow>li{height:var(--td-h)}
+#today .tdFeed .tdNow{padding:var(--sp-2) var(--sp-3)}.tdFeed .tdNow .tdco{gap:var(--sp-3);align-items:center}.tdFeed .tdNow .tdav{flex:0 0 44px;height:44px}
+/* Alle Karten gleich gebaut: wer und wann, Titel, ein Satz in höchstens zwei Zeilen. Längeres wird gekürzt. */
+.tdFeed .tdNow .tdsay{display:grid;grid-template:calc(var(--fs-xs) * 1.4) calc(var(--fs-m) * 1.3) auto/minmax(0,1fr) auto;column-gap:var(--sp-2)}.tdFeed .tdTitle{display:contents}
 .tdFeed .tdNow :is(.tdWho,#tdcoachname){grid-area:1/1;margin:0;min-height:0;font-size:var(--fs-xs);line-height:1.4}.tdFeed .tdNow .tdmin{grid-area:1/2;font-size:var(--fs-xs);line-height:1.4;color:var(--mute);white-space:nowrap}.tdFeed .tdNow .tdFertig{grid-area:1/2;justify-self:end;color:var(--ok)}.tdFertig .ic{width:16px;height:16px}.tdFeed .tdFertig+.tdmin{margin-right:var(--sp-5)}
-.tdFeed .tdNow h4{grid-area:2/1/auto/span 2;font-size:var(--fs-m);line-height:1.3}.tdFeed .tdNow .tdsay p{grid-area:3/1/auto/span 2;margin:0;line-height:1.4}.tdFeed .tdNow :is(.tdWho,#tdcoachname span,h4,.tdsay p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Auch die kleinen Kacheln sind alle gleich groß. Ein ganzes Brett steht mittig, damit alle acht Reihen zu sehen sind. */
-.tdFeed .tdRow.auf>li:not(.tdNow){height:184px}#today .tdFeed .tdRow .tdArt{aspect-ratio:auto;height:108px}.tdFeed .tdArt>.mb{width:108px;height:108px;margin:auto}.tdFeed .tdCard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tdFeed .tdNow h4{grid-area:2/1/auto/span 2;font-size:var(--fs-m);line-height:1.3}.tdFeed .tdNow :is(.tdWho,#tdcoachname span,h4){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdFeed .tdNow .tdsay p{grid-area:3/1/auto/span 2;margin:0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Kleine Kachel: hochkant wie überall, nur im Ganzen kleiner. Bild oben, darunter Befehl und Angabe. */
+#today .tdFeed .tdRow>li:not(.tdNow){flex-basis:80px}#today .tdFeed .tdRow .tdArt{aspect-ratio:auto;height:66px}.tdFeed .tdArt>.mb{width:66px;height:66px;margin:auto}.tdFeed .tdArt .mb b{font-size:0}
+.tdFeed .tdSign>.ic{width:38px;height:38px;padding:var(--sp-2)}.tdFeed .tdBild .biK{width:38px;height:38px}.tdFeed .tdBild .biK .ic{width:22px;height:22px}.tdFeed .tdBild .biM{display:none}.tdFeed .tdBig b{font-size:var(--fs-xl)}
+.tdFeed .tdCard .tdtx{--td-z:15px;margin:var(--sp-1) calc(var(--sp-1) * 1.5) 0}.tdFeed .tdCard .tdtx :is(b,small){font-size:var(--fs-xs)}
+.tdFeed .tdDone{top:var(--sp-1);right:var(--sp-1);width:22px;height:22px}.tdFeed .tdDone .ic{width:14px;height:14px}
 /* Rechner: Bild mit Überschrift, die Befehle stehen offen daneben. Die Überschriften der Gruppen wandern ins Bild. */
 @media(min-width:851px){
  #today .tdHome{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);align-items:stretch}.tdHome>div:not(:empty),#today .tdHome .tdGroup{display:contents}
@@ -216,7 +220,7 @@
  .tdRow .tdOver{display:block;margin:0;font-size:var(--fs-xs);font-weight:var(--fw-b);letter-spacing:.08em;text-transform:uppercase}.tdRow .tdav,#today .tdRow .tdMore{display:none}
  .tdRow .tdco{flex:none}#today .tdRow :is(.tdWho,.tdsay p,.tdmin,#tdcoachname){color:inherit}.tdRow .tdNow h4{font:var(--fw-r) var(--fs-2xl)/1.2 var(--font-story)}.tdRow .tdTitle{justify-content:flex-start;flex-wrap:wrap;gap:0 var(--sp-3)}
  .tdRow>li:not(.tdNow){grid-column:2;min-width:0}.tdRow>li:not(.tdNow)+li{border-top:1px solid var(--line)}
- #today .tdRow .tdCard{justify-content:center;border-radius:0;background:none;box-shadow:none;transform:none}.tdRow .tdCard .tdArt{display:none}.tdRow .tdCard .tdtx{flex:none;padding:var(--sp-2) var(--sp-4)}.tdRow .tdCard b{font-size:var(--fs-m)}.tdRow>.tdFix:nth-child(2) b{color:var(--acc)}.tdRow .tdDone{top:50%;transform:translateY(-50%);right:var(--sp-4)}.tdRow .done .tdtx{padding-right:calc(var(--sp-1) * 14)}
+ #today .tdRow .tdCard{justify-content:center;border-radius:0;background:none;box-shadow:none;transform:none}.tdRow .tdCard .tdArt{display:none}#today .tdRow .tdCard .tdtx{height:auto;margin:0;padding:var(--sp-2) var(--sp-4)}#today .tdRow .tdCard b{font-size:var(--fs-m);line-height:1.3}.tdRow>.tdFix:nth-child(2) b{color:var(--acc)}.tdRow .tdDone{top:50%;transform:translateY(-50%);right:var(--sp-4)}#today .tdRow .done .tdtx{padding-right:calc(var(--sp-1) * 14)}
 }
 @media(min-width:851px) and (hover:hover){#today .tdRow .tdCard:hover{background:var(--surf)}}
 #hjAtlas .stop b{overflow-wrap:anywhere}
@@ -688,7 +692,6 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 .miList .tdArt{width:88px;height:88px;min-height:0;aspect-ratio:auto;border-radius:var(--r-m);overflow:hidden}.miList h3{margin:0;font-size:var(--fs-m);overflow-wrap:anywhere;hyphens:auto}.miList small{display:block;color:var(--mute);font-size:var(--fs-s)}.miList .miBar{margin-block:var(--sp-1)}.miList .btn{min-height:44px;white-space:normal}
 @media(max-width:560px){.miList li{grid-template-columns:88px minmax(0,1fr)}.miList .btn{grid-column:1/-1}}
 /* Feste Zugänge stehen vorn und sind ohne Wischen erreichbar: drei Karten nebeneinander, der Rest über die Pfeile */
-@media(max-width:780px){:is(#trPhases,#trRules) .tdShelf:not(.tdFew)>li{flex:0 0 calc((100% - 2*var(--sp-2))/3);min-width:0}}
 /* Ergebniskarte: Vergleich mit Großmeistern (48d-vorbild.js), leiser als der nächste Schritt */
 .geGm{display:flex;gap:var(--sp-3);background:var(--surf);border-radius:var(--r-l);padding:var(--sp-3)}.geGm>span .ic{width:24px;height:24px;color:var(--acc)}.geGm p{font-size:var(--fs-s)}.geGm .pvlink{display:inline-flex;align-items:center;gap:var(--sp-1);text-align:left;font-size:var(--fs-s)}.geGm .pvlink .ic{width:16px;height:16px;flex:none}
 /* Bauernstrukturen (66b-bauern.js) */

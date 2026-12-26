@@ -24,18 +24,18 @@ module.exports=async function play(browser,out){
     SP.bots=[{id:7,site:'lichess',name:'MeisterMuster',status:'ready',profile:{elo:2105,speed:'rapid',games:180,span:'2025'}}]
     HJ.s.riv={kai:{lv:0,next:1},ben:{lv:0,next:2}};SPV.peopleAt=0;goTab('spielen')
    },DAY)
-   await card('friend-nc:anna').waitFor();await p.waitForFunction(()=>document.querySelector('[data-td="bot-lotte"] small')?.textContent.includes('·'))
+   await card('friend-nc:anna').waitFor();await p.waitForFunction(()=>document.querySelector('[data-td="bot-lotte"] small')?.textContent===T('mt.won'))
    // 1 · Drei Reihen, keine Reiter, eine Hauptaktion, ohne Scrollen erreichbar
    assert.deepEqual(await p.locator('#spside .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['spBots','spFriends','spPlat']);assert.equal(await p.locator('#spielbox .seg.tabs:visible').count(),0)
    const bots=await ids('spBots');assert.deepEqual(bots.slice(0,5),['bot-kai','bot-ben','bot-lotte','bot-vera','bot-b7'],'Erst wer zurück ist, dann zuletzt gespielte');assert.equal(bots.at(-1),'more');assert.equal(new Set(bots).size,bots.length)
    assert.deepEqual(await ids('spFriends'),['friend-nc:anna','friend-nc:carla','friend-lichess:schachfuchs','friend-chesscom:knightrider88','friend-nc:bernd','friend-pgn:<b>karl</b>','invite'],'Dein Zug zuerst, dann die zuletzt gespielten')
    assert.deepEqual(await ids('spPlat'),['plat-lichess','plat-chesscom','plat-tournament','plus'])
-   if(lang==='de')assert.deepEqual((await p.locator('#spside small').allInnerTexts()).filter(t=>/·|Zug|Revanche/.test(t)).slice(0,8).map(t=>t.replace(/\s+/g,' ')),['Möchte eine Revanche','Möchte eine Revanche','Gewonnen · gestern','Verloren · vor 3 Tagen','Remis · vor 5 Tagen','Du bist am Zug','Carla ist am Zug','Lichess · Gewonnen · vorgestern'])
+   if(lang==='de')assert.deepEqual((await p.locator('#spside small').allInnerTexts()).filter(t=>/Zug|Revanche|Gewonnen|Verloren|Remis/.test(t)).slice(0,8).map(t=>t.replace(/\s+/g,' ')),['Revanche','Revanche','Gewonnen','Verloren','Remis','Du bist am Zug','Carla ist am Zug','Gewonnen'])
    assert.equal(await p.locator('#spielbox .btn.pri:visible').count(),1)
    assert.ok(await p.locator('#scur [data-sp=next]').evaluate(b=>{const r=b.getBoundingClientRect(),n=document.querySelector('#sw').getBoundingClientRect();return r.top>=0&&r.bottom<=(n.top>innerHeight/2?n.top:innerHeight)}),'Start ohne Scrollen bei '+at)
    const bad=()=>p.evaluate(()=>{
     const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
-    for(const c of document.querySelectorAll('#spside .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('b,small')){if(e.closest('.tdArt'))continue;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
+    for(const c of document.querySelectorAll('#spside .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('b,small')){if(e.closest('.tdArt'))continue;if(e.matches('small')&&e.getBoundingClientRect().top>=e.parentElement.getBoundingClientRect().bottom-1)continue/* Zwei-Zeilen-Regel: Der Titel braucht beide, die Angabe entfällt ganz */;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
     for(const b of document.querySelectorAll('#spielbox .btn,.pg:not(.hide) :is(.btn,input)')){const r=b.getBoundingClientRect();if(r.width&&(r.height<40||r.right>innerWidth+1))out.push('niedrig: '+(b.textContent||b.getAttribute('aria-label')))}
     for(const h of document.querySelectorAll('#spside h3')){const r=h.getBoundingClientRect(),n=h.nextElementSibling.getBoundingClientRect();if(r.right>innerWidth||n.width&&r.right>n.left+1)out.push('Überschrift: '+h.textContent)}
     return out})

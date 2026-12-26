@@ -391,6 +391,7 @@ function trRepeats() {
         art: tdTaskArt({ action: 'opening', lesson: o }),
         t: trRaw(o.name),
         r: T('tr.due', { d: spWhen(r.due / 1000) }),
+        k: r.due > Date.now() ? '' : T('kz.due'),
         hot: true,
         go: () => olStart(o),
       });
@@ -404,6 +405,7 @@ function trRepeats() {
         art: bsArt(k),
         t: T('bs.' + k),
         r: T('tr.due', { d: spWhen(Date.now() / 1000) }),
+        k: T('kz.due'),
         hot: true,
         go: () => lqOpen(k, { back: T('tab.train'), done: () => trRepaint() }),
       });
@@ -437,6 +439,7 @@ function trLessons() {
       art: cards ? { ic: 'book', n: cards } : { ic: 'book' },
       t: T('class.cards'),
       r: cards ? T('tr.due', { d: spWhen(Date.now() / 1000) }) : T('tr.chosen'),
+      k: T(cards ? 'kz.due' : 'kz.you'),
       hot: !!cards,
       go: lessonCards,
     },
@@ -445,10 +448,18 @@ function trLessons() {
       art: late ? { ic: 'bulb', n: late } : { ic: 'bulb' },
       t: T('class.rule'),
       r: late ? T('tr.due', { d: spWhen(Date.now() / 1000) }) : T('today.of', { n: known, m: 22 }),
+      k: late ? T('kz.due') : '',
       hot: !!late,
       go: () => lpExample(lessonRule()),
     },
-    { id: 'free-study', art: ART_TAKE, t: T('learn.title'), r: T('tile.goal.study'), go: () => lessonCapture() },
+    {
+      id: 'free-study',
+      art: ART_TAKE,
+      t: T('learn.title'),
+      r: T('tile.goal.study'),
+      k: T('kz.safe'),
+      go: () => lessonCapture(),
+    },
   ];
 }
 // Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
@@ -476,6 +487,13 @@ function trOptions() {
     go,
     art: state[id]?.art || { ic },
     r: state[id]?.r || (id === 'taktik' ? T('tm.mixd') : sub),
+    tk: id === 'gegner' ? T('kz.opp') : '',
+    k:
+      id === 'own'
+        ? T('kz.retry')
+        : state[id]?.r
+          ? ''
+          : { taktik: T('kz.mix'), endspiel: T('kz.end'), game: T('kz.moves'), gegner: T('kz.style') }[id],
   }));
 }
 /* ---------- Taktik nach Zugzahl: erst kurz rechnen, dann weit voraus, dann planen wie ein Großmeister ---------- */
@@ -487,10 +505,12 @@ function trTactics() {
       art: { ic: 'puzzle', n },
       t: T('tm.t', { n }),
       r: solved[n] ? T('tm.solved', { n: solved[n] }) : T('tm.d' + n),
+      k: !solved[n] && n === 5 ? T('kz.far') : '',
       go: () => tmStart(n),
     }));
   // Nur, wenn wirklich Partien geladen sind. Eine Karte ohne Inhalt hilft niemandem.
-  if (TR.gm?.length) out.push({ id: 'moves-gm', art: { ic: 'crown' }, t: T('tm.gm'), r: T('tm.gmd'), go: tmGm });
+  if (TR.gm?.length)
+    out.push({ id: 'moves-gm', art: { ic: 'crown' }, t: T('tm.gm'), r: T('tm.gmd'), k: T('kz.gm'), go: tmGm });
   return out;
 }
 function tmStart(n) {
@@ -646,7 +666,7 @@ function trContent(first) {
         [
           ...options.filter(o => o.group === 'basics'),
           lwCard(),
-          { id: 'bauern', art: bsArt('iso'), t: T('bs.t'), r: T('bs.why'), go: () => bsPage() },
+          { id: 'bauern', art: bsArt('iso'), t: T('bs.t'), r: T('bs.why'), k: T('kz.pawns'), go: () => bsPage() },
           ...free.filter(x => x.row === 'phases'),
         ],
       ],

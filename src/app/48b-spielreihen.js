@@ -59,10 +59,10 @@ function spBots() {
     due = rvDue().filter(id => rvAsks(id) && spOk(spOpp(id))),
     seen = new Set(),
     out = [];
-  const add = (c, r, hot, go) => {
+  const add = (c, r, hot, go, k) => {
     if (!spOk(c) || ARCH.has(c.id) || seen.has(c.id)) return;
     seen.add(c.id);
-    out.push({ id: 'bot-' + c.id, art: spArt(c), t: c.n, r, hot, go });
+    out.push({ id: 'bot-' + c.id, art: spArt(c), t: c.n, r, k, hot, go });
   };
   // Die laufende Partie steht vorn. Ohne nächsten Gegner zeigt sie schon die Startkachel (spCard).
   const R = spRaw(),
@@ -74,6 +74,8 @@ function spBots() {
       id: 'resume',
       art: { fen: tdFen('', R.m), flip: R.side === 'b', last: R.m.at(-1) },
       t: T('today.game', { n: rc.n }),
+      tk: rc.n,
+      k: (n % 2 ? 'b' : 'w') === R.side ? stT(['Du bist am Zug', 'Your move']) : '',
       hot: true,
       r: [
         (n % 2 ? 'b' : 'w') === R.side
@@ -87,13 +89,17 @@ function spBots() {
       go: spResume,
     });
   }
-  for (const id of due) add(spOpp(id), T('rv.tag'), true, () => rvChallenge(id));
+  for (const id of due) add(spOpp(id), T('rv.tag'), true, () => rvChallenge(id), T('kz.rematch'));
   for (const k of SP.recent || []) {
     const c = all.find(x => spKey(x) == k),
       g = (SP.last || {})[k];
     if (c)
-      add(c, g ? [spResTx(g.r, g.me), spWhen(g.at)].filter(Boolean).join(' · ') : spElo(c), false, () =>
-        spProfile(c.id),
+      add(
+        c,
+        g ? [spResTx(g.r, g.me), spWhen(g.at)].filter(Boolean).join(' · ') : spElo(c),
+        false,
+        () => spProfile(c.id),
+        g ? spResTx(g.r, g.me) : '',
       );
   }
   for (const c of L.fav.concat(L.reise, L.spezial)) add(c, spElo(c) || spPlace(c), false, () => spProfile(c.id));
@@ -185,6 +191,7 @@ function spFriends() {
         art: { ic: p.src === 'nc' ? 'user' : 'globe', n: (Array.from(p.name || '')[0] || '').toUpperCase() },
         t: p.name,
         r,
+        k: p.match ? '' : g ? spResTx(g.r, g.me) : SP_SRC[p.src],
         hot: !!p.hot,
         go: () => {
           if (p.match) return mtOpen(p.match.id);
@@ -219,14 +226,29 @@ function spFixed() {
       u: 'https://lichess.org/',
       ic: 'knight',
       r: T(window.__NC ? 'lg.card' : 'sp.p.lichess'),
+      k: window.__NC ? T('kz.real') : '',
     },
-    { id: 'chesscom', t: 'Chess.com', u: 'https://www.chess.com/play/online', ic: 'pawn', r: T('sp.p.chesscom') },
+    {
+      id: 'chesscom',
+      t: 'Chess.com',
+      u: 'https://www.chess.com/play/online',
+      ic: 'pawn',
+      r: T('sp.p.chesscom'),
+      k: T('kz.big'),
+    },
   ];
   if (window.__NC?.tournament)
     try {
       const u = new URL(window.__NC.tournament, location.origin);
       u.searchParams.set('lang', LANG);
-      out.push({ id: 'tournament', t: T('tour.title'), u: u.href, ic: 'trophy', r: T('tour.subtitle') });
+      out.push({
+        id: 'tournament',
+        t: T('tour.title'),
+        u: u.href,
+        ic: 'trophy',
+        r: T('tour.subtitle'),
+        k: T('kz.local'),
+      });
     } catch (e) {
       stErr(e);
     }
@@ -284,6 +306,7 @@ const spPlatCards = () =>
       art: { ic: x.ic },
       t: x.t,
       r: x.r,
+      k: x.k,
       go: () => (x.id === 'lichess' && window.__NC ? lgPage() : window.open(x.u, '_blank', 'noopener,noreferrer')),
     }))
     .concat({ id: 'plus', art: { ic: 'plus' }, t: T('sp.addplat'), go: spPlatPage });
