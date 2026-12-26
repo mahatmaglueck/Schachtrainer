@@ -213,7 +213,7 @@ const bgWort = () =>
   BG.zustand === 'an' ? T('bg.ok', { n: BG.name }) : T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.on');
 const bgKnopf = () =>
   bgKann()
-    ? `<button type="button" class="btn bgBtn${BG.zustand === 'an' ? ' on' : ''}" data-bgan aria-label="${esc(bgWort())}" title="${esc(bgWort())}">${icon('bluetooth')}</button>`
+    ? `<button type="button" class="btn bgBtn${BG.zustand === 'an' ? ' on' : ''}" data-bgan aria-label="${esc(bgWort())}" title="${esc(bgWort())}">${icon('bluetooth')}<span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
     : '';
 BG.hoeren(art => {
   if (art !== 'zustand') return;
