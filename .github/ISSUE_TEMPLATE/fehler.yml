@@ -22,7 +22,7 @@ body:
     id: version
     attributes:
       label: Versionen · Versions
-      placeholder: Schachtrainer 1.89.1, Nextcloud 34
+      placeholder: Schachtrainer 1.89.2, Nextcloud 34
   - type: input
     id: geraet
     attributes:

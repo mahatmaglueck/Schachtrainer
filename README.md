@@ -10,7 +10,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/store-4-today-dark.jpg">
-  <img src="screenshots/store-1-today.jpg" alt="Die Seite Heute: Begrüßung durch Oma Erna, das Training des Tages, eine Episode mit Lotte und das nächste Kapitel der Reise">
+  <img src="screenshots/store-1-today.jpg" alt="Die Seite Heute: Begrüßung durch Oma Erna, das Training des Tages, eine Episode mit Kai, das Wochenziel und die nächste Geschichte der Reise, daneben jeweils, was man tun kann">
 </picture>
 
 ## So fühlt es sich an
@@ -85,7 +85,7 @@ Die Haupt-App unterstützt **Nextcloud 30–35** und läuft ohne Docker. Informa
 Als root in einem Arbeitsordner außerhalb des Webverzeichnisses ausführen, zum Beispiel im Home-Verzeichnis von `root@next`. Hier brauchst du weder eine Container-ID noch `pct`.
 
 ```bash
-VERSION=v1.89.1
+VERSION=v1.89.2
 curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
 bash update.sh --local "$VERSION"
 ```
@@ -95,7 +95,7 @@ bash update.sh --local "$VERSION"
 Ersetze `103` durch die ID deines Nextcloud-Containers. Dieser Aufruf verwendet `pct` auf dem Host.
 
 ```bash
-VERSION=v1.89.1
+VERSION=v1.89.2
 curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
 bash update.sh 103 "$VERSION"
 ```
