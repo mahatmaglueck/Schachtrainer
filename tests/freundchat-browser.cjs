@@ -55,10 +55,10 @@ module.exports=async function freundchat(browser){
    await p.evaluate(()=>{const o=document.querySelector('#mtmsgs');o.scrollTop=o.scrollHeight})
    // „Neue Partie“ steckt hinter dem Pluszeichen im runden Menü. Offen ist immer nur eins
    const plus=p.locator('#krSpiele [data-kr=neu]'),neu=p.locator('#so-friends');assert.equal(await neu.isVisible(),false);if(!await plus.isVisible())await p.locator('#nav .krMehr').click()
-   assert.equal(await plus.getAttribute('title'),'Neue Partie');const reihe=await p.locator('#spKreise').boundingBox();await plus.click();assert.equal(await p.locator('#mtq').isVisible(),true,'Pluszeichen öffnet'+at);assert.equal(await p.locator('#mtmsgs').isVisible(),false)
+   assert.equal(await plus.getAttribute('title'),'Neue Partie');const reihe=await p.locator('#spKreise').boundingBox(),vorher=await p.locator('#spKreise button:visible').count();assert.ok(vorher>=5,'Runde Knöpfe'+at);await plus.click();assert.equal(await p.locator('#mtq').isVisible(),true,'Pluszeichen öffnet'+at);assert.equal(await p.locator('#mtmsgs').isVisible(),false)
    // Am Handy liegt das Suchfeld über der ganzen Knopfreihe, am Rechner direkt darunter. Man kann sofort tippen, das kleine ✕ steht rechts darin
    const lage=await p.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect(),z=r('#krSuche .krZu'),f=r('#mtq'),k=r('#spKreise'),B=[...document.querySelectorAll('#spKreise button')].filter(b=>b.getClientRects().length&&!b.closest('#krSuche')).map(b=>b.getBoundingClientRect());return{fokus:document.activeElement.id,knoepfe:B.length,darunter:B.every(b=>b.bottom<=f.top&&f.top-b.bottom<16),breit:f.width>k.width-12,hoch:Math.round(k.height),zu:z.right<=f.right+1&&z.left>f.right-50&&z.width>=43.5&&z.height>=43.5}}),handy=width<700
-   assert.deepEqual(lage,{fokus:'mtq',knoepfe:handy?0:6,darunter:true,breit:true,hoch:Math.round(reihe.height)+(handy?0:52),zu:true},'Lage des Suchfelds'+at)
+   assert.deepEqual(lage,{fokus:'mtq',knoepfe:handy?0:vorher,darunter:true,breit:true,hoch:Math.round(reihe.height)+(handy?0:52),zu:true},'Lage des Suchfelds'+at)
    if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-neu-'+width+'.png'})
    // Der gefundene Name fordert heraus
    await p.evaluate(()=>{const a=window.api;window.__q=[];window.api=async(u,o)=>u.startsWith('/api/players')?(window.__q.push(u),u.includes('Bea')?[{id:'bea',name:'Bea'}]:[]):a(u,o)})
