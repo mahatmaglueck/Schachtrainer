@@ -13,6 +13,14 @@ Stand 24. Dezember 2026, in dieser Reihenfolge (René: „arbeite alles nach und
 | ✓ 7 | Spielepaket „Rennen und Jagen“: Königslauf, Runde um die Mauer, Seitenwechsel, Figuren an ihren Platz, Turm gegen acht Bauern, zwei Türme gegen acht Bauern, Schaf und Wolf, König einsperren | Eigene Texte, Bilder und Aufstellungen. Gegner in Stufen, Rückweg, elf Sprachen |
 | ✓ 8 | Spielepaket „Knobeln“: Wer steckt wo?, Springerreise, Friedliche Nachbarn, Alles im Blick. Türme tauschen steckt im „Seitenwechsel“ | wie oben |
 
+## Spielen: Wünsche von René (26. Dezember 2026)
+
+| Nr. | Aufgabe | Fertig heißt |
+|---|---|---|
+| 1 | Fernschach zwischen zwei Nextclouds. Bisher findet „Freunde“ nur Konten derselben Nextcloud. Als Gegner die Federated Cloud ID eingeben (`name@cloud.example.com`), die andere Nextcloud zeigt die Einladung als Benachrichtigung | Einladen, Annehmen, Ablehnen, Ziehen, Remis und Aufgeben zwischen zwei echten Servern geprüft. Jeder Server prüft Züge selbst, je Partie ein eigener geheimer Schlüssel. Ist ein Server nicht erreichbar, kommt der Zug später an und nur einmal. Die Administration kann es abschalten |
+| 2 | Nextcloud als eigene Kachel in der Reihe „Plattformen“ ganz unten auf „Spielen“, neben Lichess und Chess.com (`spFixed` in `48b-spielreihen.js`). Sie führt zur Partie gegen Spieler anderer Nextclouds, braucht also Nr. 1 | Die Kachel steht in der Reihe, lässt sich wie die anderen verschieben und öffnet die Einladung aus Nr. 1. Ohne Nextcloud und bei abgeschalteter Funktion fehlt sie |
+| 3 | Partiekreise im großen Banner oben auf „Spielen“ (`spHero` in `48-spielauswahl.js`), dort, wo „Deine Partien gegen Mira: 1 gewonnen · 0 remis · 2 verloren“ steht. Ganz dezent: nur Rand und Zeichen, keine Füllung. Ganz links ein Kreis mit Lupe, danach die Partien, die neueste zuerst (`krPartien` in `71b-partiekreise.js`). Das Banner ist selbst ein Knopf, die Kreise liegen deshalb als eigene Knöpfe darüber. Steht statt des Banners die Startkarte mit derselben Bilanz (`spRec`), bekommt sie die Kreise auch | Lupe öffnet alle Partien gegen diese Person, gefiltert in „Meine Partien“. Ein Partiekreis öffnet nur diese eine Partie in der Analyse. Beide führen zurück zu „Spielen“. Ein Tipp auf einen Kreis startet keine Partie. Auf jedem Bannerbild hell und dunkel lesbar, ohne bisherige Partien keine Kreise |
+
 ## Vor Release 2.0
 
 | Nr. | Aufgabe | Fertig heißt |
