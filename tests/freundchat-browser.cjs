@@ -57,6 +57,13 @@ module.exports=async function freundchat(browser){
    const plus=p.locator('#krSpiele [data-kr=neu]'),neu=p.locator('#so-friends');assert.equal(await neu.isVisible(),false);if(!await plus.isVisible())await p.locator('#nav .krMehr').click()
    assert.equal(await plus.getAttribute('title'),'Neue Partie');await plus.click();assert.equal(await p.locator('#mtq').isVisible(),true,'Pluszeichen öffnet'+at);assert.equal(await p.locator('#mtmsgs').isVisible(),false);assert.equal(await plus.getAttribute('aria-expanded'),'true')
    if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-neu-'+width+'.png'})
+   // Feld und Lupe auf einer Höhe. Der gefundene Name fordert heraus
+   const hoch=await p.evaluate(()=>[...document.querySelectorAll('#mtsuche>*')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.height)].join()}));assert.equal(hoch.length,2);assert.equal(hoch[0],hoch[1],'Suchfeld und Lupe gleich hoch'+at)
+   await p.evaluate(()=>{const a=window.api;window.__q=[];window.api=async(u,o)=>u.startsWith('/api/players')?(window.__q.push(u),u.includes('Bea')?[{id:'bea',name:'Bea'}]:[]):a(u,o)})
+   await p.locator('#mtq').fill('Bea');await p.locator('#mtsuche button').click();const bea=p.locator('#mtres [data-u=bea]');await bea.waitFor();assert.equal(await bea.getAttribute('title'),'Bea herausfordern')
+   if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-suche-'+width+'.png'})
+   await bea.click();await p.locator('#ngtitle').waitFor();assert.equal(await p.locator('#ngtitle').textContent(),'Bea herausfordern');await p.locator('#ngx').click()
+   await p.locator('#mtq').fill('Zzz');await p.locator('#mtq').press('Enter');await p.waitForFunction(()=>$('mtres').textContent==='Niemand gefunden.')
    await p.locator('#mtNotes').click();assert.equal(await neu.isVisible(),false);assert.equal(await p.locator('#mtTools').isVisible(),true);await plus.click();assert.equal(await p.locator('#mtTools').isVisible(),false);await plus.click();assert.equal(await neu.isVisible(),false,'Zweiter Tipp schließt'+at)
    await p.locator('#mtchatt').click();await an.first().waitFor()
    if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-seite-'+width+'.png'})

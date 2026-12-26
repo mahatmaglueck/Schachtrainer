@@ -332,8 +332,8 @@ textarea{width:100%;height:150px;margin-top:var(--sp-2);font:var(--fs-xs)/1.4 ui
 .tsl button.op{color:var(--mute)}body .tsl button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:var(--fw-b)}.tsl i{font-style:normal;font-size:var(--fs-xs);color:var(--mute);margin-left:var(--sp-1)}
 .fairhint{margin-top:var(--sp-3);font-size:var(--fs-xs)}
 body:not(.spsel) #so-friends.mtZu{display:none}.mtAlle{display:block;margin:var(--sp-3) 0 var(--sp-2)}
-.mtnew{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3);margin:0 0 var(--sp-3);background:var(--card)}.mtnew input{width:100%;box-sizing:border-box;margin:var(--sp-2) 0 calc(var(--sp-1) * 1.5);padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 2.5);border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font:var(--fs-m) var(--font-ui)}
-.mtres{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5);margin:var(--sp-1) 0 var(--sp-2)}.mtnew .seg{margin:calc(var(--sp-1) * 1.5) 0 calc(var(--sp-1) * 2.5)}.chr.turn{border-color:var(--acc)}.chr .mts{display:block;color:var(--mute);font-size:var(--fs-s);margin-top:calc(var(--sp-1) * 0.5)}.chr.turn .mts{color:var(--acc);font-weight:var(--fw-b)}
+.mtnew{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3);margin:0 0 var(--sp-3);background:var(--card)}.mtsuche{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-2)}.mtsuche input{flex:1;min-width:0;box-sizing:border-box;height:var(--tap);margin:0;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg);color:var(--ink);font:var(--fs-m) var(--font-ui)}.mtsuche .btn{flex:0 0 44px;width:44px;height:44px;min-height:var(--tap);padding:0;border-radius:50%;display:grid;place-items:center}.mtsuche .ic{width:20px;height:20px}
+.mtres{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5);margin-top:var(--sp-2)}.mtres:empty{display:none}.mtres .ic{width:16px;height:16px;vertical-align:-3px}.mtnew .seg{margin:calc(var(--sp-1) * 1.5) 0 calc(var(--sp-1) * 2.5)}.chr.turn{border-color:var(--acc)}.chr .mts{display:block;color:var(--mute);font-size:var(--fs-s);margin-top:calc(var(--sp-1) * 0.5)}.chr.turn .mts{color:var(--acc);font-weight:var(--fw-b)}
 .mthint{font-size:var(--fs-xs);color:var(--mute);margin:var(--sp-2) 0 0}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r-m);padding:calc(var(--sp-1) * 1.75) var(--sp-3);cursor:pointer;text-align:left}
 .chip b{display:block}.chip small{color:var(--mute);font-size:var(--fs-xs)}
@@ -10948,7 +10948,6 @@ const MT = {
   d: null,
   g: new Chess(),
   list: null,
-  pick: null,
   col: 'r',
   busy: false,
   timer: null,
@@ -11007,17 +11006,10 @@ function mtRender() {
     return;
   }
   const open = MT.newOpen || !L.length || (mode === 'match' && MT.neu);
+  const suche = T('mt.search').replace(/\s*…$/, '');
   let h = !open
     ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
-    : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">` +
-      MT.res
-        .map(
-          u =>
-            `<button type="button" class="chip pch${MT.pick && MT.pick.id == u.id ? ' on' : ''}" data-u="${esc(u.id)}">${esc(u.name)}</button>`,
-        )
-        .join('') +
-      `</div>` +
-      `<button class="btn pri" id="mtgo"${MT.pick ? '' : ' disabled'}>${esc(MT.pick ? T('mt.start', { n: MT.pick.name }) : T('mt.startx'))}</button></div>`;
+    : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><form class="mtsuche" id="mtsuche"><input type="search" id="mtq" autocomplete="off" aria-label="${esc(suche)}" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><button type="submit" class="btn" aria-label="${esc(suche)}" title="${esc(suche)}">${icon('search')}</button></form><div class="mtres" id="mtres" aria-live="polite"></div></div>`;
   h += L.length
     ? (mode === 'match' ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
       `<div class="charlist">` +
@@ -11043,52 +11035,51 @@ function mtRender() {
       }),
   );
   if (!open) return;
+  // Gesucht wird beim Tippen, die Lupe sucht sofort. Ein Tipp auf den Namen fordert heraus.
   const q = $('mtq');
   let tm = null;
+  const los = async () => {
+    clearTimeout(tm);
+    const v = q.value.trim();
+    let res = [];
+    if (v.length >= 2)
+      try {
+        res = await api('/api/players?q=' + encodeURIComponent(v));
+      } catch (e) {}
+    // Eine ältere Antwort überschreibt die neuere Suche nicht.
+    if (v !== MT.q.trim()) return;
+    MT.res = res;
+    mtRes(v.length >= 2);
+  };
   q.oninput = () => {
     MT.q = q.value;
     clearTimeout(tm);
-    tm = setTimeout(async () => {
-      const v = q.value.trim();
-      if (v.length < 2) {
-        MT.res = [];
-        mtRes();
-        return;
-      }
-      try {
-        MT.res = await api('/api/players?q=' + encodeURIComponent(v));
-      } catch (e) {
-        MT.res = [];
-      }
-      mtRes();
-    }, 300);
+    tm = setTimeout(los, 300);
   };
-  bindRes();
-  $('mtgo').onclick = () => {
-    if (MT.pick) mtChallenge(MT.pick);
+  $('mtsuche').onsubmit = e => {
+    e.preventDefault();
+    MT.q = q.value;
+    if (MT.q.trim()) los();
+    else q.focus();
   };
-  function mtRes() {
+  mtRes();
+  function mtRes(gesucht) {
     const r = $('mtres');
     if (!r) return;
     r.innerHTML =
       MT.res
         .map(
           u =>
-            `<button type="button" class="chip pch${MT.pick && MT.pick.id == u.id ? ' on' : ''}" data-u="${esc(u.id)}">${esc(u.name)}</button>`,
+            `<button type="button" class="chip pch" data-u="${esc(u.id)}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}">${icon('swords')} ${esc(u.name)}</button>`,
         )
-        .join('') || (MT.q.trim().length >= 2 ? `<small class="hint">${esc(T('mt.nobody'))}</small>` : '');
-    bindRes();
-  }
-  function bindRes() {
-    $('mtres')
-      .querySelectorAll('[data-u]')
-      .forEach(
-        b =>
-          (b.onclick = () => {
-            MT.pick = MT.res.find(u => u.id == b.dataset.u);
-            mtRender();
-          }),
-      );
+        .join('') || (gesucht ? `<small class="hint">${esc(T('mt.nobody'))}</small>` : '');
+    r.querySelectorAll('[data-u]').forEach(
+      b =>
+        (b.onclick = () => {
+          const u = MT.res.find(x => x.id == b.dataset.u);
+          if (u) mtChallenge(u);
+        }),
+    );
   }
 }
 // Auch die Karte einer Person fordert so heraus.
@@ -11102,11 +11093,8 @@ function mtChallenge(u) {
   });
 }
 async function mtCreate(u, col) {
-  const b = $('mtgo');
-  if (b) b.disabled = true;
   try {
     const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col }) });
-    MT.pick = null;
     MT.q = '';
     MT.res = [];
     MT.list = null;
@@ -11115,7 +11103,6 @@ async function mtCreate(u, col) {
     MT.msg = '';
     mtList();
   } catch (e) {
-    if (b) b.disabled = false;
     alertMsg(e);
   }
 }
