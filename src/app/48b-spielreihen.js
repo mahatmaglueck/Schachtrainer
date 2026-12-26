@@ -309,6 +309,15 @@ const spPlatCards = () =>
       k: x.k,
       go: () => (x.id === 'lichess' && window.__NC ? lgPage() : window.open(x.u, '_blank', 'noopener,noreferrer')),
     }))
+    .concat({
+      id: 'brett',
+      art: { ic: 'eboard' },
+      t: T('bg.t'),
+      tk: T('kz.brett'),
+      k: T('kz.bt'),
+      r: T('bg.on'),
+      go: bgPage,
+    })
     .concat({ id: 'plus', art: { ic: 'plus' }, t: T('sp.addplat'), go: spPlatPage });
 // Hinzufügen, entfernen und ordnen ohne Ziehen
 function spPlatPage() {
