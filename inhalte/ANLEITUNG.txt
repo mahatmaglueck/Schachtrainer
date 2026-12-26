@@ -157,7 +157,7 @@ Normalerweise kommt eine Geschichte mit der nächsten Version der App.
 
 Im Narrenkalender geht es auch ohne Update. Schreib dazu oben in angaben.txt
   ERSCHEINT: ohne App-Update
-Dann müssen alle elf Übersetzungen da sein, jeder Abschnitt braucht ein Bild
+Dann müssen alle zehn Übersetzungen da sein, jeder Abschnitt braucht ein Bild
 (bild-1.jpg, bild-2.jpg), und der Beginn ist ein festes Datum. Nach dem
 Zusammenführen startest du auf GitHub unter Actions „Geschichten“. Jede
 Nextcloud bietet sie dann in den persönlichen Einstellungen an.
