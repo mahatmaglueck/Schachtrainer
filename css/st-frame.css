@@ -386,7 +386,7 @@ body.zen-on{overflow:hidden}
 #gplayers strong{color:var(--acc)}
 .zhead{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);flex-wrap:wrap}
 .zicon{min-width:30px;height:30px;padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-s);color:var(--art-white);font-weight:var(--fw-x);display:flex;align-items:center;justify-content:center}
-.znum{color:var(--mute);font-variant-numeric:tabular-nums}#spKreise,#zkreise{display:flex;align-items:center;gap:var(--sp-2);min-width:0;margin:var(--sp-1) calc(var(--sp-1) * -1) 0;padding:var(--sp-1);overflow-x:auto;scrollbar-width:none}:is(#spKreise,#zkreise)::-webkit-scrollbar{display:none}:is(#spKreise,#zkreise)>span{display:contents}#zkreise:has(>#bdTool:not(.hide)){flex-wrap:wrap;overflow:visible}#zkreise>#bdTool{flex:1 0 100%}
+.znum{color:var(--mute);font-variant-numeric:tabular-nums}#spKreise,#zkreise{display:flex;align-items:center;gap:var(--sp-2);min-width:0;margin:var(--sp-1) calc(var(--sp-1) * -1) 0;padding:var(--sp-1);overflow-x:auto;scrollbar-width:none}:is(#spKreise,#zkreise)::-webkit-scrollbar{display:none}:is(#spKreise,#zkreise)>span{display:contents}#zkreise:has(>#bdTool:not(.hide)){flex-wrap:wrap;overflow:visible}#zkreise:has(>#bdTool:not(.hide))>#ztools.mtBar{flex:1 1 0;flex-wrap:wrap}#zkreise>#bdTool{flex:1 1 100%;min-width:0;max-width:100%}
 #spKreise:not(:has(>span>button,>:is(.row,.zbtns):not(.hide))),body.gameEnd #spKreise{display:none}
 #spKreise:has(>#preprow:not(.hide)>.krText:not(.hide)){flex-wrap:wrap;overflow:visible}
 /* Botpartie: Farbe und Zug sieht man am Brett, Vorleser hören sie weiter. Die Uhr bleibt sichtbar. */
@@ -412,6 +412,8 @@ body #spKreise>#preprow>button.krText:not(.hide){flex:1 1 auto;min-height:44px;p
 }
 /* Schmale Handys: Der Zug bekommt eine eigene kleine Zeile, die Tasten bleiben groß genug. */
 @media(max-width:379px){body :is(#nav,#znav){flex-wrap:wrap;justify-content:space-between;gap:calc(var(--sp-1) * .5)}body :is(#nav,#znav) .vlbl{order:-1;flex:1 0 100%}}
+/* Partie ohne Auswertung: Es gibt noch keine Werkzeuge, nur den Knopf zum Auswerten. Dann bleibt auch am Handy der Regler. */
+#zen.plain #zkreise,#zen.plain #znav .krMehr{display:none}body #zen.plain #znav .ztrack{display:block}
 @keyframes krRaus{from{opacity:0;transform:translateY(calc(var(--sp-3) * -1))}}@media(prefers-reduced-motion:reduce){body.krRaus :is(#spKreise,#zkreise){animation:none}}
 .krBild{width:44px;height:44px;border-radius:50%;background-size:cover;background-position:50% 12%}.krCo:not(.on) .krBild{filter:grayscale(1);opacity:.45}.krCo.on{box-shadow:0 0 0 2px var(--acc)}.kr .bgOk{top:0;right:0}.krCo.on .bgOk{display:grid}.krG.w{background:var(--acc);color:var(--acc-ink)}.krG.l{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--mute)}.krA{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--acc)}.krA .ic{width:11px;height:11px;stroke-width:3}
 .zhead b{font-size:var(--fs-l)}.zev{color:var(--mute);font-size:var(--fs-s);font-variant-numeric:tabular-nums}

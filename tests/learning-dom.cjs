@@ -2635,6 +2635,8 @@ async function checkPlaySelection(w){
  run("stgAllSet(true);spRender()")
  assert.equal(w.document.querySelectorAll('.sprow[data-spbuild] .oav svg').length,2)
  const form=q('#botmake'),home=form.parentElement.parentElement
+ // Mit Engine erscheint das Formular. Die Erklärung ohne Engine ist weiter oben geprüft.
+ run("SPV.eng='ok'")
  q(imp).click()
  assert.equal(q('#personw #botmake'),form)
  run('renderChars()')
