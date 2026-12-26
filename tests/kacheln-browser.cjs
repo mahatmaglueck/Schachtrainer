@@ -26,13 +26,19 @@ module.exports=async function tiles(browser,out){
  console.log('PASS: Jede Kachel trägt die festgelegte Bildart, jedes Zeichen steht für ein Thema')
 }
 async function one(browser,out,width,height,theme){
- const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],seen=[]
+ const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],seen=[],masse=new Set()
  p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  await p.route(/\/api\/(daily|inbox|matches)(\?.*)?$/,r=>r.fulfill({json:DATA[/(daily|inbox|matches)/.exec(new URL(r.request().url()).pathname)[1]]}))
  await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v)})
  const shot=x=>out&&p.screenshot({path:path.join(out,`kacheln-${x}-${width}-${theme}.jpg`),quality:84,fullPage:true})
  // Bildart aus dem, was wirklich gezeichnet ist. Suchen und Lesen in einem Schritt: Nachgeladene Daten zeichnen die Seite neu,
  // dazwischen wären die gefundenen Karten schon wieder weg.
+ // Jede Kachel einer Seite ist gleich breit und gleich hoch, mit höchstens zwei Zeilen Text. Eine Angabe steht ganz da oder gar nicht.
+ const gleich=async(ort,sel)=>{const L=await p.evaluate(sel=>[...document.querySelectorAll(sel)].filter(e=>e.getClientRects().length).map(e=>{
+   const r=e.getBoundingClientRect(),x=e.querySelector('.tdtx'),t=x.getBoundingClientRect(),b=x.querySelector('b'),k=x.querySelector('small'),z=parseFloat(getComputedStyle(b).lineHeight),q=k?.getBoundingClientRect(),da=k&&q.top<t.bottom-1
+   return{t:b.textContent,mass:Math.round(r.width)+'x'+Math.round(r.height),zeilen:Math.round(b.getBoundingClientRect().height/z)+(da?1:0),platz:Math.round(t.height/z*10)/10,halb:!!da&&q.bottom>t.bottom+1,gekuerzt:!!da&&k.scrollWidth>k.clientWidth+1?k.textContent:''}}),sel)
+  assert.equal(new Set(L.map(x=>x.mass)).size,1,ort+' bei '+width+': alle Kacheln gleich groß: '+[...new Set(L.map(x=>x.mass+' '+x.t))].slice(0,6))
+  assert.deepEqual(L.filter(x=>x.zeilen>2||x.platz>2||x.halb||x.gekuerzt),[],ort+' bei '+width+': höchstens zwei Zeilen, Angaben ungekürzt');masse.add(L[0].mass)}
  const grab=async(ort,sel,id)=>{const L=await p.evaluate(([sel,id])=>[...document.querySelectorAll(sel)].filter(e=>e.getClientRects().length).map((e,i)=>{
    const a=e.querySelector('.tdArt');if(!a)return null
    const m=a.classList.contains('tdBild')?null:a.querySelector('.mb'),n=m?.childElementCount,pcs=m?[...m.querySelectorAll('b')]:[],pic=(a.getAttribute('style')||'').match(/hero\/([\w-]+)/)?.[1]||'',num=a.querySelector('b')?.textContent||''
@@ -47,13 +53,14 @@ async function one(browser,out,width,height,theme){
    ls.set('ot-spsave',JSON.stringify({c:'lotte',m:['e2e4','e7e5','g1f3','b8c6'],side:'w',ts:t}))
    const sm=(b,h)=>({acc:72,blun:b,mist:1,inacc:2,mmate:0,mot:{hang:h,mate:1,mated:0,other:0},ph:{o:[0,0,0,10],m:[b,1,0,20],e:[0,0,1,8]}}),g=(id,n,src,o)=>({id,source:src,white:'tester',black:n,result:'1-0',my_color:'w',played_at:Math.floor(t/1000)-id*86400,opening:o,time_control:'rapid',summary:sm(id%2,id)})
    window.TVD={games:[g(1,'Lotte (≈600)','trainer','Italian Game'),g(2,'Vera','trainer','Scotch Game')],tac:{n:20,rating:1030,themes:{}},srv:{backend:'none'}};TV.data=TVD;const a=api;api=(u,o)=>u==='/api/insights'?Promise.resolve(TVD):u.startsWith('/api/mistakes')?Promise.resolve([]):u.startsWith('/api/gm?')?Promise.resolve({ready:true,players:[{id:1,games:5}]}):a(u,o);window.__SERVER=true})
-  await p.evaluate(()=>goTab('heute'));await p.locator('[data-td=inbox]').waitFor();await grab('Heute','#today .tdCard');await shot('heute')
-  await p.evaluate(()=>goTab('train'));await p.locator('#trPick').waitFor();await grab('Trainieren','#trPick .tdCard');await p.locator('#trAll').click();await p.locator('[data-td=moves-gm]').waitFor();await grab('Alle Übungen','#trAllW .tdCard');await shot('alle')
+  await p.evaluate(()=>goTab('heute'));await p.locator('[data-td=inbox]').waitFor();await grab('Heute','#today .tdCard');if(width<851)await gleich('Heute','#today .tdCard');masse.clear();await shot('heute')
+  await p.evaluate(()=>goTab('train'));await p.locator('#trPick').waitFor();await grab('Trainieren','#trPick .tdCard');await gleich('Trainieren','#trPick .tdCard');await p.locator('#trAll').click();await p.locator('[data-td=moves-gm]').waitFor();await grab('Alle Übungen','#trAllW .tdCard');await gleich('Alle Übungen','#trAllW .tdCard');await shot('alle')
   await p.evaluate(()=>{pgClear();lwPage()});await grab('Lernpfad','#lwW .miList li','lw');await p.evaluate(()=>lwOpen(0));await grab('Eine Eröffnung','#lwOne .miList li','lws-');await p.evaluate(()=>{pgClear();bsPage()});await grab('Bauernstrukturen','#bsW .miList li','bs-')
   await p.evaluate(()=>{pgClear();const x={fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2',pre:'b8c6',mine:'d2d3',best:'f1c4',t:'hang',loss:20,opp:'Lotte',ply:4,day:hjToday()};HJ.s.gr={g:1,r:{2:{n:1,g:1,day:hjToday(),d:1,x:[x]}}};MISTS.by={hang:[x],mate:[{...x,t:'mate'}],mated:[{...x,t:'mated'}],other:[{...x,t:'other'}]};mistPage()});await grab('Deine Fehler','#mistW .miList li','mist-');await shot('fehler');await p.evaluate(()=>{pgClear();grPage(2)});await grab('Grundsatz','#grW .miList li','gr-')
-  await p.evaluate(()=>{pgClear();HJ.s.gr=null;goTab('spielen')});await p.locator('[data-td=resume]').waitFor();await grab('Spielen','#spside .tdCard')
-  await p.evaluate(()=>goTab('held'));await p.locator('#jrSide').waitFor();await p.locator('#hview .tdCard .tdArt').first().waitFor();await grab('Reise','#hview .tdCard')
-  await p.evaluate(()=>goTab('trainer'));await p.locator('#prMine .tdCard').first().waitFor();await p.waitForTimeout(700);await grab('Profil','#tview .tdCard');await shot('profil')
+  await p.evaluate(()=>{pgClear();HJ.s.gr=null;goTab('spielen')});await p.locator('[data-td=resume]').waitFor();await grab('Spielen','#spside .tdCard');await gleich('Spielen','#spside .tdCard')
+  await p.evaluate(()=>goTab('held'));await p.locator('#jrSide').waitFor();await p.locator('#hview .tdCard .tdArt').first().waitFor();await grab('Reise','#hview .tdCard');await gleich('Reise','#hview .tdCard')
+  await p.evaluate(()=>goTab('trainer'));await p.locator('#prMine .tdCard').first().waitFor();await p.waitForTimeout(700);await grab('Profil','#tview .tdCard');await gleich('Profil','#tview .tdCard');await shot('profil')
+  assert.equal(masse.size,1,'Trainieren, Spielen, Reise und Profil haben dieselbe Kachel: '+[...masse])
   // 1 · Bildart je Kachel. lws nennt die Schritte beim Namen, fällige Lernkarten zeigen ihre Anzahl.
   const step=['open','tac','plan','end'],wrong=[]
   for(const x of seen){

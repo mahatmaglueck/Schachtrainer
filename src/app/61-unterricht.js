@@ -144,6 +144,7 @@ function lessonFree() {
         ? biPuzzle([BI_MOVE[id][0]], { dir: BI_MOVE[id][1] })
         : { fen: tdFen(pick[1], [u]), flip, last: u, zoom: 1 },
       t: T(label),
+      tk: label === 'skill.safety.hanging' ? T('kz.loose') : '',
       r: T('jr.unrated'),
       go: () => lessonTravel(id),
     });
@@ -156,6 +157,7 @@ function lessonFree() {
       art: { ic: 'clock' },
       t: T('lp.rush'),
       r: T(LP_SKILLS[speed - 1].label) + ' · ' + seconds + ' s',
+      k: seconds + ' s',
       go: () => lessonTravel(speed, seconds),
     });
   return out.concat(

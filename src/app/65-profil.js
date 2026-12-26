@@ -130,7 +130,17 @@ function prLineArt(name) {
 }
 /* [Kennung, Titel, Inhalt, Vorschauzeile, Bild, Knoten aus dem Bestand] */
 const prCardList = list =>
-  list.filter(x => x[2] || x[5]).map(([id, t, body, r, art, nodes]) => ({ id, t, body, r: r || '', art, nodes }));
+  list
+    .filter(x => x[2] || x[5])
+    .map(([id, t, body, r, art, nodes]) => ({
+      id,
+      t,
+      body,
+      r: r || '',
+      k: { [T('profile.stats')]: T('kz.stats'), [T('pr.acc')]: T('kz.acc') }[r],
+      art,
+      nodes,
+    }));
 // Dein Profil und die Seite einer anderen Person können übereinander liegen, deshalb eigene Kennungen.
 function prRows(root, B) {
   const cards = B.cards.map(x => ({ ...x, attr: 'data-prcard="' + x.id + '"' }));
@@ -183,6 +193,7 @@ function prGameCard(id, attr, opp, score, at, opening, side) {
     r: [{ '1': T('mt.won'), '½': T('mt.draw'), '0': T('mt.lost') }[score] || '', spWhen(at)]
       .filter(Boolean)
       .join(' · '),
+    k: { '1': T('mt.won'), '½': T('mt.draw'), '0': T('mt.lost') }[score] || '',
   };
 }
 const prOwnCard = g =>
@@ -1314,7 +1325,7 @@ function prMineTasks() {
     },
   };
   const cards = prTasks([
-    ['own', trOptions().find(o => o.id === 'free-own').art, opt.own[2], opt.own[3]],
+    ['own', trOptions().find(o => o.id === 'free-own').art, opt.own[2], T('kz.retry')],
     ...(stage >= 2 ? [['tac', artTheme(theme), tvTheme(theme), T('sub.tactics')]] : []),
     ...(stage >= 4 ? [['end', biEnd(e.fen), trRaw(e.t), T('sub.endgames')]] : []),
   ]);
@@ -1379,6 +1390,7 @@ function prMine() {
       id: 'coach',
       t: co.n,
       r: T('profile.coach'),
+      k: T('kz.coach'),
       art: { face: co.id },
       body: m.id !== co.id ? `<p>${esc(T('path.role', { n: m.n }))}</p>` : '',
       nodes: () => [$('tvcosel'), $('tvhello')],

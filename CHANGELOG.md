@@ -3,6 +3,7 @@
 ## 1.89.3 – 2026-12-26
 
 - „Heute“ am Handy: Holst du die kleine Kachel hervor, bleibt die Karte gleich hoch, nichts springt mehr. Der Satz auf der Karte hat wieder zwei Zeilen Platz, und die Begrüßung ist so groß wie früher.
+- Alle Kacheln sind jetzt gleich groß und haben höchstens zwei Zeilen Text, auf jeder Seite. Lange Angaben haben kurze Fassungen in allen elf Sprachen.
 
 ## 1.89.2 – 2026-12-26
 

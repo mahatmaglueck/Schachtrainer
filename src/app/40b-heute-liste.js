@@ -66,8 +66,11 @@ function artRule(i) {
   const t = lpRuleTask(i);
   return artRow([, t.fen, t.moves]);
 }
+// Eine Kachel hat höchstens zwei Zeilen. tk und k sind Kurzfassungen von Titel und Angabe, der volle Text steht auf der Seite dahinter.
+const tdKurz = s => String(s ?? '').replace(/(?<=\S)\s*[(（][^()（）]*[)）]$/, '');
 function tdCard(x) {
-  return `<li><button type="button" class="tdCard${x.done ? ' done' : ''}" data-td="${esc(x.id)}"${x.attr ? ' ' + x.attr : ''}${x.off ? ' disabled' : ''}>${tdArt(x.art)}${x.done ? `<span class="tdDone">${icon('check')}</span>` : ''}<span class="tdtx"><b>${esc(x.t)}</b>${x.r ? `<small${x.hot ? ' class="hot"' : ''}>${esc(x.r)}</small>` : ''}</span></button></li>`;
+  const r = tdKurz(x.k || x.r);
+  return `<li><button type="button" class="tdCard${x.done ? ' done' : ''}" data-td="${esc(x.id)}"${x.attr ? ' ' + x.attr : ''}${x.off ? ' disabled' : ''}>${tdArt(x.art)}${x.done ? `<span class="tdDone">${icon('check')}</span>` : ''}<span class="tdtx"><b>${esc(tdKurz(x.tk || x.t))}</b>${r ? `<small${x.hot ? ' class="hot"' : ''}>${esc(r)}</small>` : ''}</span></button></li>`;
 }
 const tdPager = () =>
   `<span class="tdPager" hidden><button type="button" class="btn" data-shelf="-1" aria-label="${esc(T('today.prev'))}">${icon('chevron', 'tdLeft')}</button><button type="button" class="btn" data-shelf="1" aria-label="${esc(T('today.more'))}">${icon('chevron', 'tdRight')}</button></span>`;
@@ -82,7 +85,7 @@ function tdGroup(id, title, items, few, note) {
 /* c: ein Befehl auf einer kleinen Kachel. zoom öffnet die ganze Seite, href ist ein Link, sonst läuft go (TDL.acts). */
 function tdAct(key, c) {
   const at = `class="tdCard${c.done ? ' done' : ''}"${c.id ? ` id="${c.id}"` : ''}${c.zoom ? ` data-td="${esc(c.zoom)}"` : ` data-act="${esc(key)}"`}${c.by ? ` aria-describedby="${c.by}"` : ''}`,
-    inner = `${tdArt(c.art)}<span class="tdtx"><b>${esc(c.t)}</b>${c.r ? `<small>${esc(c.r)}</small>` : ''}</span>`;
+    inner = `${tdArt(c.art)}<span class="tdtx"><b>${esc(tdKurz(c.t))}</b>${c.r ? `<small>${esc(tdKurz(c.r))}</small>` : ''}</span>`;
   return `<li class="tdFix">${c.href ? `<a ${at} href="${esc(c.href)}" target="_top">${inner}</a>` : `<button type="button" ${at}>${inner}</button>`}</li>`;
 }
 /* x: id, who (Gesicht) oder ic, line (wer spricht, lineHTML für einen Knopf), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
@@ -324,6 +327,8 @@ function tdTasks(tasks, first) {
       art: tdTaskArt(t),
       done: t.done,
       t: t.t,
+      // Die kleine Kachel am Handy nennt nur die Eröffnung, der volle Titel braucht dort drei Zeilen.
+      tk: t.lesson && tdHandy() ? trRaw(t.lesson.name) : '',
       r: t.done ? '' : tdTaskMin(t),
       s: t.s,
       body: t.done

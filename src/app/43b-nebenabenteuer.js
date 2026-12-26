@@ -43,6 +43,7 @@ function nbCard(e) {
       art: d.na ? naArt(e.id) : spArt({ id: d.opp }),
       t: mgT(d.t),
       r: nbSeen(e.id) ? stT(['{n} von 3 Sternen', '{n} of 3 stars']).replace('{n}', mgStars(e.id)) : T('mini.' + e.id),
+      k: nbSeen(e.id) ? '' : T('kz.mini.' + e.id),
       go: () => nbMini(e.id),
     };
   }
@@ -55,6 +56,7 @@ function nbCard(e) {
       off: true,
       t,
       r: stT(['Gesperrt · ab {d}', 'Locked · from {d}']).replace('{d}', nbDate(e.start)),
+      k: T('kz.from', { d: nbDate(e.start) }),
     };
   const base = { id: 'ev-' + c.id, art: { scene: c.steps[0].k }, done: hjChDone(c), t, go: () => jrOpen(c.id) };
   return e.kind === 'short'
@@ -123,6 +125,7 @@ function jrSeason() {
           art: { face: e.who },
           done: e.done,
           t: e.t,
+          tk: e.tk,
           r: e.done ? '' : T('today.of', { n: Math.min(e.solved, epSize(e)), m: epSize(e) }),
           go: () => epRead(e),
         }))
@@ -132,6 +135,7 @@ function jrSeason() {
     id: 'calendar',
     art: { face: 'gustav' },
     t: stT(['Gustavs Narrenkalender', 'Gustav’s fool’s calendar']),
+    tk: T('kz.fool'),
     r: T('today.of', { n: HNAR.filter(narHave).length, m: HNAR.length }),
     // Nur angesehen und zurück: nichts zu merken. Wer ein Blatt öffnet, kommt später wieder zu dieser Karte.
     go: () =>
