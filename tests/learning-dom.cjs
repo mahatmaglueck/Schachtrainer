@@ -3155,7 +3155,7 @@ async function checkSpecialJourney(w,wait){
  await wait(()=>run("view==='taktik'&&TC.state==='try'"))
  assert.equal(run('TC.theme'),'fork')
  assert.ok(q('#sw [data-v=held].on'))
- assert.equal(q('#trainingBack').textContent,'Reise')
+ assert.equal(q('#trainingBack').getAttribute('aria-label'),'Zurück: Reise')
  const solve=async id=>run(`TC.p.id='${id}';mvUci(TC.g,'e7e5');TC.step=2;tacDone(true)`)
  await solve('episode1')
  assert.match(q('#otext').textContent,/Schleifspur/)

@@ -29,7 +29,7 @@ const FORMEN=[
  ['felder',async p=>{await p.evaluate(()=>openEditor('lotte'));await p.evaluate(()=>{const d=document.createElement('div');d.className='ced-b';d.id='bspE';const c=document.querySelector('#ced .ced-b');d.append(c.children[0].cloneNode(true),c.children[1].cloneNode(true));c.append(d);d.querySelectorAll('input,textarea').forEach(x=>x.localName==='input'?x.setAttribute('value',x.value):x.textContent='Das schnellste Mädchen im Dorf.')})},'#bspE'],
  ['umschalter',p=>p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spSetup()}),'#spsetup .seg'],
  ['gegnerliste',async p=>{await p.evaluate(()=>{spSetup()});await kuerzen('#spsetup .sprow',3)(p)},'#spsetup .sprow',1],
- ['leer',p=>p.evaluate(()=>{const b=SP.bots,e=SPV.eng;SP.bots=[];SPV.eng='off';spRender();document.querySelector('[data-spg=spezial]').click();SP.bots=b;SPV.eng=e}),'#spsetup .splist'],
+ ['leer',p=>p.evaluate(()=>{spSetupClose();goTab('trainer');goPartien()}),'#pvacc'],
  ['brettkopf',taktik,'#trainingBar'],['schachbrett',taktik,'#board'],['trainer',taktik,'#ocard'],['werkzeuge',taktik,'#spKreise'],
  ['tafel',async p=>{await taktik(p);await p.evaluate(()=>tacticDialog())},'#bdTool'],
  ['gegner',async p=>{await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';game.load_pgn('1. e4 e5 2. Nf3 Nc6');SP.say='Ha! Den Springer hab ich schon lange gesehen!';draw()});await p.waitForTimeout(200)},'#ocard'],
