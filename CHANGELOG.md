@@ -3,7 +3,7 @@
 ## 1.95.9 – 2026-12-27
 
 - Weniger Ansichten, gleicher Inhalt. **Eröffnungen** stehen jetzt an einem Ort: eine Karte unter „Trainieren“, jede Eröffnung klappt dort mit ihren vier Schritten auf, darunter Bauernstrukturen und Katalog. Der Kreis am Brett öffnet dieselbe Seite.
-- **Farbe und Zeit** stehen auf der Karte deines Gegners, direkt unter „Spielen“. Die eigene Ansicht dafür gibt es nicht mehr, „Alle Bots“ ist nur noch eine Liste.
+- **Farbe und Zeit** stehen auf der Karte deines Gegners, direkt unter „Spielen“: zwei runde Kreise, jeder Tipp schaltet weiter. Daneben stehen Bluetooth, Lupe und Stern, wie die Kreise am Brett. Die eigene Ansicht dafür gibt es nicht mehr, „Alle Bots“ ist nur noch eine Liste.
 - Fordert dich ein Gegner zur Revanche heraus, steht „Annehmen“ dort, wo sonst „Spielen“ steht. „Zurück“ heißt: heute nicht.
 - **Dein Profil zeigt, „Trainieren“ übt**: Stärken, Fortschritte und Übungsbedarf stehen zusammen in der Karte „Verlauf“. Übungen findest du nur noch unter „Heute“ und „Trainieren“.
 - Der Zurück-Knopf sieht jetzt überall gleich aus und sitzt an derselben Stelle: ein Pfeil nach links, auf jeder Seite und an jedem Brett.

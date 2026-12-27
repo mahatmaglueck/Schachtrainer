@@ -188,7 +188,9 @@ async function capture(browser,width,height,theme){
    else if(tab==='spielpartie'){
     await page.evaluate(()=>{SP.bots=(window.__bk||SP.bots).filter(b=>b.id<9001);SPV.eng='ok';spRender()})
     await page.locator('[data-spg=reise]').click()
-    await page.locator('#spsetup [data-spc=lotte]').click();await page.locator('#cpw [data-pract=play]').click()
+    await page.locator('#spsetup [data-spc=lotte]').click();await page.locator('#cpw .prActs .btn.pri').click()
+    // Fragt Lotte nach einer Revanche, steht zuerst „Annehmen“ da.
+    if(await page.locator('#cpw [data-pract=play]').isVisible())await page.locator('#cpw [data-pract=play]').click()
    }
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
    if(tab==='beobachtung'){
@@ -245,7 +247,7 @@ async function capture(browser,width,height,theme){
      {const plus=document.querySelector('#krSpiele [data-kr=neu]'),box=$('so-friends');if(!plus?.title||visible(box))problems.push('„Neue Partie“ gehört hinter das Pluszeichen');plus?.click();if(!visible(box)||!visible($('mtq'))||visible(document.querySelector('#mtmsgs')))problems.push('Pluszeichen öffnet „Neue Partie“ nicht');document.querySelector('#krSuche .krZu').click();if(visible(box)||visible($('krSuche')))problems.push('✕ schließt die Suche nicht');document.querySelector('#mtchatt').click()}
      const chat=document.querySelector('#mtchat');document.querySelector('#mtchatzu').click();if(!chat.classList.contains('mtClosed')||visible(document.querySelector('#mtmsgs')))problems.push('✕ schließt den Chat nicht');document.querySelector('#mtchatt').click();if(chat.classList.contains('mtClosed'))problems.push('Chat öffnet nicht wieder');window.scrollTo(0,0)
     }
-    const controls='.mtBar>button,#tvDevelopment .tvPart>summary,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.prSetup .ngseg button,.splist .seg button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='.mtBar>button,#tvDevelopment .tvPart>summary,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.prActs .btn,.splist .seg button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -331,7 +333,7 @@ async function capture(browser,width,height,theme){
      if(pri&&innerWidth<=400&&!visible(document.querySelector('#spsetup'))&&pri.getBoundingClientRect().bottom>innerHeight)problems.push('Hauptaktion nicht ohne Scrollen erreichbar')
     }
     if(visible(document.querySelector('#spcrumb'))&&!visible(document.querySelector('#board')))problems.push('Rückweg ohne Brett')
-    if(visible(document.querySelector('#tview'))&&document.querySelectorAll('#tview .prRows>.tdGroup').length!==3)problems.push('Profil ohne drei Reihen')
+    if(visible(document.querySelector('#tview'))&&document.querySelectorAll('#tview .prRows>.tdGroup').length!==2)problems.push('Profil ohne zwei Reihen')
     const pv=document.querySelector('#pview')
     if(visible(pv)){
      if(!document.querySelector('#sw [data-v="trainer"].on'))problems.push('Meine Partien außerhalb des Profils')
@@ -380,7 +382,8 @@ async function capture(browser,width,height,theme){
     }
     if(document.querySelector('#tvtiles,#tvm-goal,#tvm-mis,#tvm-day,#tvm-in'))problems.push('Tagesaufgaben gehören auf Heute, nicht ins Profil')
     const focusActions=selector=>[...document.querySelectorAll(selector)].filter(visible)
-    if(focusActions('#tvDevelopment .btn').length)problems.push('Übung im Profil')
+    // Erlaubt ist nur der Weg zu dem, was im Training schon vorgesehen ist.
+    if(focusActions('#tvDevelopment .btn:not(#devPlan)').length)problems.push('Übung im Profil')
     if(focusActions('#today .btn.pri').length>1)problems.push('Zwei Trainingsstarts')
     if(focusActions('#scur .spInvitation,#scur .spAim').length>1)problems.push('Mehrere Ansprachen vor dem Spiel')
     if(focusActions('#hjngpb.pri,#hjAtlas .stop.hero').length>1)problems.push('Zwei Hauptaktionen auf der Karte')
@@ -524,10 +527,10 @@ async function capture(browser,width,height,theme){
      const bad=await page.evaluate(()=>{
       const tiles=[...document.querySelectorAll('#trRules :is([data-td=lpStart],[data-td=classRule],[data-td=free-study]),#trPhases [data-td^=free-],#trGames [data-td]')]
       const defects=[]
-      if(tiles.length!==8)defects.push('Kacheln '+tiles.length)
+      if(tiles.length!==7)defects.push('Kacheln '+tiles.length)
       for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
       if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
-      // Alle acht stehen fest da, keine ist nur durch Wischen erreichbar
+      // Alle sieben stehen fest da, keine ist nur durch Wischen erreichbar
       for(const e of tiles)if(e.getBoundingClientRect().right>innerWidth+1)defects.push('Nur durch Wischen: '+e.dataset.td)
       if(document.querySelector(':is(#today,#trAllW) :is(details,select,[role=menu])'))defects.push('Auswahl')
       return defects

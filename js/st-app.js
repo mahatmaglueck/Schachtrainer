@@ -582,7 +582,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=b0d662c24a', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=3b2df9ad9d', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -25276,8 +25276,6 @@ function spTcTx(tc) {
 return !tc || tc == 'off' ? spS('ohne Uhr', 'no clock') : tc;
 }
 function spTcHint(tc) {
-if (!tc || tc == 'off')
-return spS('Ohne Uhr – du hast so viel Zeit, wie du brauchst.', 'No clock – take as much time as you need.');
 const [m, s] = tc.split('+');
 return spS('{m} Minuten plus {s} Sekunden je Zug', '{m} minutes plus {s} seconds per move', { m, s });
 }
@@ -25394,10 +25392,6 @@ const spUhr = (id, tc) => {
 const s = spStep(id);
 return s ? s.task.tc || 'off' : tc;
 };
-function spReiseHTML(s) {
-const ch = [...HCH, ...HSIDE].find(c => c.id === s.ch);
-return `<p class="hint" data-spstep="${esc(s.k)}">${icon('map')} ${esc([T('tab.hero'), ch && HL(ch, 't'), HL(s, 't')].filter(Boolean).join(' · '))}</p>`;
-}
 function spNext() {
 const now = hjActive();
 if (!now) return null;

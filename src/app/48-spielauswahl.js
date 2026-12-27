@@ -49,8 +49,6 @@ function spTcTx(tc) {
   return !tc || tc == 'off' ? spS('ohne Uhr', 'no clock') : tc;
 }
 function spTcHint(tc) {
-  if (!tc || tc == 'off')
-    return spS('Ohne Uhr – du hast so viel Zeit, wie du brauchst.', 'No clock – take as much time as you need.');
   const [m, s] = tc.split('+');
   return spS('{m} Minuten plus {s} Sekunden je Zug', '{m} minutes plus {s} seconds per move', { m, s });
 }
@@ -176,10 +174,6 @@ const spUhr = (id, tc) => {
   const s = spStep(id);
   return s ? s.task.tc || 'off' : tc;
 };
-function spReiseHTML(s) {
-  const ch = [...HCH, ...HSIDE].find(c => c.id === s.ch);
-  return `<p class="hint" data-spstep="${esc(s.k)}">${icon('map')} ${esc([T('tab.hero'), ch && HL(ch, 't'), HL(s, 't')].filter(Boolean).join(' · '))}</p>`;
-}
 /* Der nächste Gegner der Hauptgeschichte: das erste offene Duell ab der Szene, die gerade dran ist. */
 function spNext() {
   const now = hjActive();

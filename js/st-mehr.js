@@ -9166,7 +9166,29 @@ attr = src?.url
 : '';
 const frage = D.c && SPV.ask === D.c.id && rvDue().includes(D.c.id),
 main = !frage && (D.acts.find(a => a[2]) || D.acts[0]),
-side = prCanFav(D) ? mkStar(D.key, D.n) : '';
+start = main && D.acts.some(a => a[0] === 'play') && spOk(D.c),
+rest = D.acts.filter(a => a !== main && !(frage && a[0] === 'play')),
+zeile =
+(frage
+? rvYes()
+: main
+? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>`
+: '') +
+rest
+.filter(a => a[0] !== 'look')
+.map(a => `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`)
+.join(''),
+kreise =
+(start ? prWahl(D.c) : '') +
+(main?.[0] === 'play' ? bgKnopf('kr') : '') +
+rest
+.filter(a => a[0] === 'look')
+.map(
+a =>
+`<button type="button" class="btn kr" data-pract="look" aria-label="${esc(a[1])}" title="${esc(a[1])}">${icon('search')}</button>`,
+)
+.join('') +
+(prCanFav(D) ? mkStar(D.key, D.n) : '');
 return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
@@ -9175,38 +9197,44 @@ return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
  ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
- ${
-main || side
-? `<nav class="prActs" aria-label="${esc(D.n)}">${frage ? rvYes() : main ? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>${main[0] === 'play' ? bgKnopf() : ''}` : ''}${D.acts
-.filter(a => a !== main && !(frage && a[0] === 'play'))
-.map(a =>
-a[0] === 'look'
-? `<button type="button" class="btn prSide" data-pract="look" aria-label="${esc(a[1])}" title="${esc(a[1])}">${icon('search')}</button>`
-: `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`,
-)
-.join('')}${side}</nav>`
-: ''
-}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${main && D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prEinst(D.c) : ''}`;
+ ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : ''}`;
 }
-const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
-function prEinst(c) {
+const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
+prNach = (L, x) => L[(L.indexOf(x) + 1) % L.length];
+function prWahl(c) {
 const s = prSettings(),
-reise = spStep(c.id),
-uhr = spUhr(c.id, s.tc),
-now = [reise && T('tab.hero'), spColTx(s.col), spTcTx(uhr)].filter(Boolean).join(' · '),
-wahl = (t, k, L, an, tx) =>
-`<p class="ngl">${esc(t)}</p><div class="seg ngseg" role="group" aria-label="${esc(t)}">${L.map(x => `<button type="button" data-${k}="${x}" aria-pressed="${x === an}"${x === an ? ' class="on"' : ''}>${esc(tx(x))}</button>`).join('')}</div>`;
-return `${spRival(c)}<details class="prSetup"${PRT.einst ? ' open' : ''}><summary id="prSetup">${esc(now)}</summary>${reise ? spReiseHTML(reise) : ''}${wahl(stT(['Deine Farbe', 'Your colour']), 'spcol', ['w', 'r', 'b'], s.col, spColTx)}${wahl(stT(['Bedenkzeit', 'Time control']), 'sptc', reise ? [uhr] : ['off', '5+3', '10+5', '15+10'], uhr, k => (k === 'off' ? stT(['Ohne', 'None']) : k))}<p class="hint">${esc(spTcHint(uhr))}</p>${spRec(c)}</details>`;
+uhr = spUhr(c.id, s.tc) || 'off',
+ohne = uhr === 'off',
+knopf = (id, attr, name, bild) =>
+`<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`;
+return (
+knopf(
+'prFarbe',
+`data-spcol="${prNach(['w', 'b', 'r'], s.col)}"`,
+stT(['Deine Farbe', 'Your colour']) + ': ' + spColTx(s.col),
+`<span class="krFarbe ${s.col}" aria-hidden="true"></span>`,
+) +
+knopf(
+'prUhr',
+spStep(c.id) ? 'disabled' : `data-sptc="${prNach(['off', '5+3', '10+5', '15+10'], uhr)}"`,
+stT(['Bedenkzeit', 'Time control']) + ': ' + (ohne ? spTcTx(uhr) : spTcHint(uhr)),
+ohne ? icon('clock') : `<span class="krZeit">${esc(uhr)}</span>`,
+)
+);
 }
-function prEinstBind(w, D) {
+function prStand(c) {
+const s = prSettings(),
+reise = spStep(c.id);
+return `<p class="hint" id="prStand" role="status"${reise ? ` data-spstep="${esc(reise.k)}"` : ''}>${esc([reise && T('tab.hero'), spColTx(s.col), spTcTx(spUhr(c.id, s.tc))].filter(Boolean).join(' · '))}</p>${spRival(c)}`;
+}
+function prStandBind(w, D) {
 const on = (sel, f) => w.querySelectorAll(sel).forEach(b => (b.onclick = () => f(b)));
-w.querySelectorAll('.prSetup').forEach(d => (d.ontoggle = () => (PRT.einst = d.open)));
 on('[data-spcol]', b => {
 SPV.w = { ...prSettings(), col: b.dataset.spcol };
 prPaint(D.key);
 });
 on('[data-sptc]', b => {
-if (!spStep(D.c.id)) SPV.w = { ...prSettings(), tc: b.dataset.sptc };
+SPV.w = { ...prSettings(), tc: b.dataset.sptc };
 prPaint(D.key);
 });
 on('[data-rvgo]', () => rvAsk(D.c.id));
@@ -9739,6 +9767,7 @@ cards: prCardList([
 [
 'strength',
 T('pr.strength'),
+spRec(c) +
 (S ? prRow(T('pr.lastn', { n: S.n }), [S.w, S.d, S.l].join(' · '), ((S.w + S.d / 2) / S.n) * 100) : '') +
 (n ? prRow(T('pr.record'), w + ' : ' + l, ((w + d / 2) / n) * 100) : '') +
 (acc.length
@@ -10067,7 +10096,6 @@ if (!prOther(key)) return;
 if ($('cpw')?.__done) $('cpw').__close();
 const seq = ++prSeq;
 const row = document.activeElement?.dataset?.spc;
-PRT.einst = false;
 const kachel = from?.td && document.querySelector(`[data-td="${CSS.escape(from.td)}"]`);
 hjPage(
 'cpw',
@@ -10135,7 +10163,7 @@ close();
 wmGame(chpEvent(D.id), CHP.games.get(D.id).games[i]);
 });
 if (D.kind === 'wc') chpArts(w, D.id);
-prEinstBind(w, D);
+prStandBind(w, D);
 on('[data-prtrain]', b => prTrain(D, b.dataset.prtrain, w));
 on('[data-prload]', () => prLoad(D));
 on('[data-prgame]', b => {

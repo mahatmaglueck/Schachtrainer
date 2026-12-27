@@ -496,11 +496,11 @@ assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
  run(`SP.gegen={[${JSON.stringify(key)}]:[{id:7,result:'1-0',my_color:'w',played_at:1},{id:8,result:'1-0',my_color:'b',played_at:1}]};renderChars()`)
  assert.deepEqual(qa('#scur .spKr button').map(b=>[b.dataset.spkr||b.dataset.kr,b.textContent]),[[cand,''],['7','1'],['8','0']],'Lupe, dann die Partien');if(run('!!spNext()'))assert.ok(!q('#scur .spbtns'),'Kein weiterer Knopf unter dem Bild')
  run("SP.rec={};SP.gegen={};TV.rt={}")
- // Der Vergleich mit der eigenen Wertung steht auf der Karte bei Farbe und Zeit
- run(`TV.rt={li:{rapid:{r:2400,n:20}}};cpOpen('${cand}')`);assert.ok(q('#cpw #sprec').textContent.startsWith(run(`T('sp.cmp.down',{n:${JSON.stringify(cn)},r:''})`).split('(')[0]))
+ // Der Vergleich mit der eigenen Wertung steht auf der Karte unter „Spielstärke“
+ run(`TV.rt={li:{rapid:{r:2400,n:20}}};cpOpen('${cand}');document.querySelector('#cpw [data-prcard=strength]').click()`);assert.ok(q('#prCard #sprec').textContent.startsWith(run(`T('sp.cmp.down',{n:${JSON.stringify(cn)},r:''})`).split('(')[0]))
  run("TV.rt={}")
  // Ein anderer Gegner hat seinen eigenen Text
- run(`SP.rec={[${JSON.stringify(key)}]:{w:1,d:0,l:0}};cpOpen('${cand}')`);assert.ok(q('#cpw #sprec').textContent.includes(cn))
+ run(`SP.rec={[${JSON.stringify(key)}]:{w:1,d:0,l:0}};cpOpen('${cand}');document.querySelector('#cpw [data-prcard=strength]').click()`);assert.ok(q('#prCard #sprec').textContent.includes(cn))
  run('spSetup()');{const other=qa('#spsetup [data-spc]').find(b=>b.dataset.spc!==cand&&!b.disabled);if(other){other.click();assert.ok(!q('#cpw #sprec')||!q('#cpw #sprec').textContent.includes(cn+':'));run("$('cpw').__close()")}}
  run("spSetupClose()")
  run(`ls.set('ot-spsave',JSON.stringify({c:'${cand}',side:'w',m:['e2e4'],ck:null,tc:'off',ts:Date.now()}));renderChars()`)
@@ -2400,6 +2400,8 @@ async function checkTalk177(w){
  }
 }
 // Freie Partien: Schließt ab, was gegen diesen Gegner in der Geschichte oder im Kalender gerade dran ist, und nennt die Szenen.
+// Die Kreise unter „Spielen“ tippen, bis Farbe und Zeit stimmen
+function einstellen(w,col,tc){const B=w.document,k=id=>B.querySelector('#'+id);for(let i=0;i<3&&!k('prFarbe').querySelector('.'+col);i++)k('prFarbe').click();for(let i=0;tc&&i<4&&k('prUhr').textContent.trim()!==tc;i++)k('prUhr').click()}
 function freiVon(w,id){const dran=[];for(let k;(k=w.eval(`spStep('${id}')?.k`));){dran.push(k);w.eval(`HJ.s.done[${JSON.stringify(k)}]=4`)}return dran}
 async function checkSpecial176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)],txt=s=>(q(s)||{}).textContent||''
@@ -2423,11 +2425,11 @@ async function checkSpecial176(w){
  run("SP.bots=[{id:1,site:'lichess',name:'Fuchs',status:'running',progress:10},{id:2,site:'lichess',name:'Bär',status:'error',msg:'Zeitüberschreitung'}];spRender()")
  assert.ok(q('#spsetup .spempty'))
  // Farbe und Zeit gelten für jeden Gegner, bis eine Partie beginnt
- run(`cpOpen('${V}')`);q('#cpw [data-spcol=b]').focus();q('#cpw [data-spcol=b]').click();assert.equal(w.document.activeElement,q('#cpw [data-spcol=b]'),'Fokus bleibt');q('#cpw [data-sptc="5+3"]').click()
- assert.equal(run("SPV.w.col+'|'+SPV.w.tc"),'b|5+3');assert.ok(txt('#prSetup').endsWith('5+3'));run("$('cpw').__close()")
+ run(`cpOpen('${V}')`);q('#prFarbe').focus();q('#prFarbe').click();assert.equal(w.document.activeElement,q('#prFarbe'),'Fokus bleibt');einstellen(w,'b','5+3')
+ assert.equal(run("SPV.w.col+'|'+SPV.w.tc"),'b|5+3');assert.ok(txt('#prStand').endsWith('5+3'));run("$('cpw').__close()")
  q('[data-spbuild=create]').click();q('#cedn').value='Brettfuchs';q('#cedok').click()
  const F=w.document.activeElement.dataset.spc;assert.equal(txt(`#spsetup [data-spc="${F}"] b`),'Brettfuchs','Die neue Figur steht in der Liste und hat den Fokus');assert.equal(q('#spsetup .spempty'),null)
- q(`#spsetup [data-spc="${F}"]`).click();assert.equal(txt('#cpw .cpname'),'Brettfuchs');assert.equal(q('#cpw [data-spcol=b]').getAttribute('aria-pressed'),'true');assert.equal(q('#cpw [data-sptc="5+3"]').getAttribute('aria-pressed'),'true')
+ q(`#spsetup [data-spc="${F}"]`).click();assert.equal(txt('#cpw .cpname'),'Brettfuchs');assert.ok(q('#prFarbe .krFarbe').matches('.b'));assert.equal(txt('#prUhr'),'5+3')
  assert.equal(run("ls.get('ot-spsave','')"),save);run("$('cpw').__close()")
  // Revanchebonus gehört nur zu seinem Gegner
  run(`HJ.s.riv={'${V}':{lv:0,next:0,on:1}};cpOpen('${V}')`);assert.ok(q('#cpw .sprv'))
@@ -2534,8 +2536,8 @@ async function checkSpecial176(w){
  q('#spside [data-td=more]').focus();q('#spside [data-td=more]').click()
  assert.equal(w.document.activeElement,q('#splisth'),'Überschrift der Auswahl fokussiert')
  // Eine Zeile öffnet die Karte genau dieses Gegners
- q(`#spsetup [data-spc="${V}"]`).click();assert.ok(q('#cpw:not(.hide) [data-pract=look]'));q('#prSetup').focus()
- run("SP.bots=[{id:8,site:'lichess',name:'Zug',status:'running',progress:5}];spBotsUpdate()");assert.equal(w.document.activeElement,q('#prSetup'),'kein Sprung bei Statusaktualisierung');run("$('cpw').__close()")
+ q(`#spsetup [data-spc="${V}"]`).click();assert.ok(q('#cpw:not(.hide) [data-pract=look]'));q('#prFarbe').focus()
+ run("SP.bots=[{id:8,site:'lichess',name:'Zug',status:'running',progress:5}];spBotsUpdate()");assert.equal(w.document.activeElement,q('#prFarbe'),'kein Sprung bei Statusaktualisierung');run("$('cpw').__close()")
  run('spSetupClose()');q('#spside [data-td=more]').focus();q('#spside [data-td=more]').click();q('#spsetx').click();assert.equal(w.document.activeElement,q('#spside [data-td=more]'),'Fokus zurück zum Auslöser')
  run(`rvChallenge('${V}')`);assert.equal(run('prKey'),V,'direkte Herausforderung öffnet die Karte');run("$('cpw').__close()")
  }finally{
@@ -2611,7 +2613,7 @@ async function checkPlaySelection(w){
  assert.equal(w.document.querySelectorAll('#spsetup .btn.pri').length,0)
  assert.ok(q('#spsetup .sprow.lockd')===null||!q('#spsetup .sprow.lockd').matches('button'))
  q('#spsetup button.sprow:not([disabled])').click();assert.equal(w.document.querySelectorAll('#cpw .btn.pri').length,1);assert.ok(sel())
- q('#cpw [data-spcol=b]').click();q('#cpw [data-sptc="5+3"]').click()
+ einstellen(w,'b','5+3')
  assert.equal(run("SPV.w.col+'|'+SPV.w.tc"),'b|5+3');run("$('cpw').__close()")
  // Spezial verweist direkt auf die vorhandenen Werkzeuge, ohne den Spielstand zu ersetzen.
  assert.equal(q('[data-spbuild]'),null)
@@ -2713,7 +2715,7 @@ async function checkPlaySelection(w){
  q('#spback').click();q('#spside [data-td=resume],#scur [data-sp=resume]').click()
  assert.equal(run('game.__notes[2]'),'Mein Plan')
  // Ersetzen nach Bestätigung startet genau eine neue Partie
- q('#spback').click();run(`cpOpen(${JSON.stringify(id)})`);q('#cpw [data-spcol=b]').click();q('#cpw [data-pract=play]').click()
+ q('#spback').click();run(`cpOpen(${JSON.stringify(id)})`);einstellen(w,'b');q('#cpw [data-pract=play]').click()
  q('#askw [data-yes]').click()
  assert.ok(!sel()&&hidden('#askw'))
  assert.equal(run("game.history().length<=1"),true)
@@ -3436,7 +3438,7 @@ function checkAtlas(w,lang){
  assert.equal(ev('tdPlan().tasks[0].action'),'probe');ev("(()=>{const s=lpLoad();s.probe={cards:[],solved:0,finished:hjToday()};lpStore(s);ls.set('ot-today','null');tdRender()})()");assert.notEqual(ev('tdPlan().tasks[0].action'),'probe')
  checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,ev('tdPlan().tasks.filter(t=>!t.done).length-1'));assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
- assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));assert.equal(w.document.querySelector('#trainingBack').textContent,ev("T('today.back')"));click('#trainingBack');assert.equal(ev('view'),'heute','Rückweg führt dorthin, wo die Übung begann');assert.equal(w.document.querySelector('#tdcount').textContent,'1 von 3');await wait(()=>w.document.querySelector('#tdnext'));assert.ok(ev('tdPlan().tasks[0].done'));
+ assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));assert.equal(w.document.querySelector('#trainingBack').getAttribute('aria-label'),ev("T('today.back')"));click('#trainingBack');assert.equal(ev('view'),'heute','Rückweg führt dorthin, wo die Übung begann');assert.equal(w.document.querySelector('#tdcount').textContent,'1 von 3');await wait(()=>w.document.querySelector('#tdnext'));assert.ok(ev('tdPlan().tasks[0].done'));
  assert.equal(w.document.querySelector('#tdnext')?.textContent,ev('tdPlan().tasks.find(t=>!t.done)?.t'))
  ev('olStart(olSpec())');assert.equal(ev('OTRAIN.stage'),'guide');
  async function playSection(hint){for(let i=0;i<3;i++){await wait(()=>ev('myDrill()&&!busy'));if(hint&&i===0)click('#hint');ev("{const u=line.uci[ply];tap(u.slice(0,2),parse(curFen()));tap(u.slice(2,4),parse(curFen()))}");await new Promise(r=>setTimeout(r,600))}}

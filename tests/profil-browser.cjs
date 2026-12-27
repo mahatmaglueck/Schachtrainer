@@ -70,7 +70,7 @@ module.exports=async function profiles(browser,out){
     // Geführt nachspielen und zurück zur selben Zeile
     await p.locator('#cpw [data-prplay="1"]').click();await p.locator('#gmNext').waitFor()
     assert.ok(!(await p.locator('#gmPanel').innerText()).includes('Großmeister'),'Kein Großmeister im Text');await clean('#gmPanel')
-    assert.equal(await p.locator('#spback').innerText(),'Zurück zum Profil')
+    assert.equal(await p.locator('#spback').getAttribute('aria-label'),'Zurück zum Profil')
     await p.locator('#spback').click();await p.locator('#cpw [data-prplay="1"]').waitFor()
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.prplay),'1');assert.equal(asked.length,1,'Geladene Partien bleiben')
     // Eigene Partie gegen ihn: Analyse
@@ -91,7 +91,9 @@ module.exports=async function profiles(browser,out){
      await p.evaluate(()=>cpOpen('lotte'));await p.locator('#cpw [data-prtrain="'+k+'"]').click()
      await p.waitForFunction(m=>view==='gegner'&&PR.c?.id==='lotte'&&PR.mode===m,want)
     }
-    await p.evaluate(()=>cpOpen('ben'));await p.locator('#prSetup').click();await p.locator('#cpw [data-spcol=b]').click();assert.equal(await p.locator('#prSetup').innerText(),'Schwarz · ohne Uhr');await fits('#cpw .prSetup','Farbe und Zeit');await p.evaluate(()=>{SPV.w=null})
+    await p.evaluate(()=>cpOpen('ben'));await p.locator('#prFarbe').click();assert.equal(await p.locator('#prStand').innerText(),'Schwarz · ohne Uhr')
+    // Die Regel vom Brett: erst Knöpfe mit Wort und runden Ecken, darunter alles andere als gleich große Kreise in einer Reihe
+    assert.deepEqual(await p.locator('#cpw .prActs').evaluate(n=>{const R=b=>b.getBoundingClientRect(),rund=b=>getComputedStyle(b).borderRadius==='50%',oben=[...n.querySelectorAll(':scope>.btn')],k=[...n.querySelectorAll('.prKreise>.btn')];return[oben.map(rund),k.length>=4,k.every(b=>rund(b)&&R(b).width===44&&R(b).height===44&&R(b).top===R(k[0]).top),R(k[0]).top>=R(oben[0]).bottom,k.every(b=>b.ariaLabel)]}),[[false],true,true,true,true],'Knöpfe und Kreise');await fits('#cpw .prActs','Knöpfe und Kreise');await p.evaluate(()=>{SPV.w=null})
     // Ausfall: verständliche Meldung, erneuter Versuch möglich
     await p.evaluate(()=>{PR_GAMES.clear();PF.pause.lichess=Date.now()+9e4;cpOpen('b7')});await p.locator('#cpw [data-prload]').click()
     await p.locator('#cpw .prGet [role=alert]').waitFor();assert.equal(await p.locator('#cpw [data-prload]').count(),1);assert.equal(await p.locator('#cpw [data-prload]').isEnabled(),true)

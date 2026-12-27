@@ -409,7 +409,7 @@ body.zen-on{overflow:hidden}
 /* Botpartie: Farbe und Zug sieht man am Brett, Vorleser hören sie weiter. Die Uhr bleibt sichtbar. */
 #spKreise.bot~#ocard>.zhead #olabel,#spKreise.bot~#ocard>.zhead:not(:has(#oside:not(:empty))){position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :is(#spKreise,#zkreise)>:is(.row,.zbtns):not(.hide){display:contents}/* Ein Band aus einem Guss: Die Reihen lösen sich darin auf, Knöpfe mit Text stehen am Ende, der goldene zuletzt. */:is(#spKreise,#zkreise) .krText{order:8}:is(#spKreise,#zkreise) .pri{order:9}
-.btn.kr,.kr,body :is(#spKreise>#preprow,#spKreise>#playrow,#spKreise>#drillrow,#zkreise>#ztools)>button:not(.hide,.krText){position:relative;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;place-content:center;gap:0;background:var(--surf2);color:var(--ink);font:var(--fw-b) var(--fs-m)/1 var(--font-ui);cursor:pointer}
+.btn.kr,.kr,.prKreise>.btn,body :is(#spKreise>#preprow,#spKreise>#playrow,#spKreise>#drillrow,#zkreise>#ztools)>button:not(.hide,.krText){position:relative;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;place-content:center;gap:0;background:var(--surf2);color:var(--ink);font:var(--fw-b) var(--fs-m)/1 var(--font-ui);cursor:pointer}
 body :is(#spKreise>.row,#spKreise>.zbtns,#zkreise>#ztools)>button:not(.krText)>span:not([data-symbol],.hintCount,.krZahl,.mtunread){display:none}
 :where(#spKreise,#zkreise) .ic.ic{width:20px;height:20px}:where(#spKreise,#zkreise) :is(.krA,.bgOk) .ic.ic{width:11px;height:11px}
 body :is(#spKreise>#preprow,#zkreise>#ztools)>button.pri:not(.hide){background:var(--action);color:var(--action-ink)}body :is(#spKreise,#zkreise) button[aria-expanded=true]:not(.hide){background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
@@ -418,7 +418,7 @@ body :is(#spKreise>:is(#preprow,#krGold),#zkreise)>button.krText:not(.hide){flex
 .krG,.krCo{cursor:pointer}.krMehr{position:relative}@media(min-width:700px){.krMehr{display:none}}
 /* Kreise der Seite (71g-seitenkreise.js). Der goldene Knopf steht am Ende der Reihe. */
 .krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}#krSeite>[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
-.krFarbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.krFarbe.b{background:var(--art-black)}.krWer{font-size:var(--fs-xl);line-height:44px;text-align:center}
+.krFarbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.krFarbe.b{background:var(--art-black)}.krFarbe.r{background:linear-gradient(90deg,var(--art-white) 50%,var(--art-black) 50%)}.krWer{font-size:var(--fs-xl);line-height:44px;text-align:center}
 /* Am Handy (Wunsch von René, 26.12.2026) steht statt des Reglers ⋯. Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg. Der goldene Knopf bleibt immer da. */
 @media(max-width:699px){
  body :is(#nav,#znav) .ztrack{display:none}body :is(#nav,#znav) .vlbl{flex:1 1 0;min-width:0}
@@ -544,7 +544,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .sppend{cursor:default;flex-wrap:wrap}.sppend .oav .ic{width:18px;height:18px;color:var(--mute)}.sperr .oav .ic{color:var(--bad)}.sppend .spwhy{color:var(--ink)}.sppend .spretry{min-height:var(--tap);margin-left:auto}
 .spempty{margin:var(--sp-2) 0 0}.sph3:focus-visible,.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 @media(max-width:780px){#spsetup :is(button,.sph3,.spn){scroll-margin-top:var(--sp-4);scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}}
-.prSetup{margin-top:var(--sp-1);max-width:420px}.prSetup>summary{display:flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);color:var(--acc);font-weight:var(--fw-m);cursor:pointer;list-style:none}.prSetup .ngl{margin:var(--sp-2) 0;font-weight:var(--fw-b)}.prSetup .ngseg{display:flex}.prSetup .ngseg button{flex:1;min-height:var(--tap)}.bgBtn{flex:0 0 48px;padding:0;display:grid;place-items:center}.bgBtn{position:relative}.bgBtn>.ic{width:22px;height:22px}.bgOk{position:absolute;top:var(--sp-1);right:var(--sp-1);width:15px;height:15px;border-radius:50%;display:none;place-items:center;background:var(--acc);color:var(--card)}.bgBtn.on .bgOk{display:grid}.bgOk .ic{width:10px;height:10px;stroke-width:4}.btn.bgBtn.on,:is(.pg,#spsetup) .btn.bgBtn.on{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.bgBtn[aria-busy=true]{opacity:.5}.sprv{margin:var(--sp-3) 0 0}.sprv .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
+#prStand{margin:var(--sp-2) 0 0}.bgBtn{flex:0 0 48px;padding:0;display:grid;place-items:center}.bgBtn{position:relative}.bgBtn>.ic{width:22px;height:22px}.bgOk{position:absolute;top:var(--sp-1);right:var(--sp-1);width:15px;height:15px;border-radius:50%;display:none;place-items:center;background:var(--acc);color:var(--card)}.bgBtn.on .bgOk{display:grid}.bgOk .ic{width:10px;height:10px;stroke-width:4}.btn.bgBtn.on,:is(.pg,#spsetup) .btn.bgBtn.on{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.bgBtn[aria-busy=true]{opacity:.5}.sprv{margin:var(--sp-3) 0 0}.sprv .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
 .sph3{margin:0 0 var(--sp-2);font-size:var(--fs-l)}.splist .seg.tabs{display:flex;margin-bottom:var(--sp-3)}.splist .seg.tabs button{flex:1;min-height:var(--tap)}
 .sprow{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:var(--tap)}.sprow .oav{flex:0 0 42px;width:42px;height:42px;font-size:var(--fs-xl)}.sprow .tgh{display:flex;flex-direction:column;min-width:0}.sprow .tgh small{color:var(--mute);font-size:var(--fs-s)}
 .sprow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.sprow.lockd{cursor:default}.sprow.lockd .oav .ic{width:18px;height:18px;color:var(--mute)}.sprow:disabled{cursor:default;opacity:.7}
@@ -651,7 +651,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .prWho{display:grid;gap:calc(var(--sp-1) * .5);min-width:0;justify-items:start;overflow-wrap:anywhere}.prWho .cpname{margin:0;font:var(--fw-r) var(--fs-page)/1.2 var(--font-story);outline:0}.prWho small{color:var(--mute);font-size:var(--fs-s)}.prElo{color:var(--mute);font-size:var(--fs-s)}.prElo b{font-size:var(--fs-xl);color:var(--ink)}#prQ .cpq{display:block;margin:var(--sp-3) 0 0;font-family:var(--font-story)}
 #bfound [data-gmhits]{margin-top:var(--sp-2)}#bfound .gmFed{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0}#gmFed{flex:1 1 12em;min-width:0;max-width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:0 var(--sp-3)}
 .prSource{text-decoration:none;display:inline-flex;align-items:center;gap:var(--sp-1);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-s);color:var(--mute);text-align:start;min-width:0}button.prSource,a.prSource{min-height:44px;color:var(--acc);cursor:pointer}.prSource .ic{flex:none;width:16px;height:16px}
-.prActs{display:flex;gap:var(--sp-2);margin-top:var(--sp-4)}.prActs .btn{min-height:48px}.prActs .btn.pri{flex:1 1 auto;max-width:420px}.prActs :is(.prSide,.mkStar){flex:0 0 48px;padding:0;display:grid;place-items:center;place-content:center;gap:0;font-size:0}.prActs :is(.prSide,.mkStar) .ic{width:22px;height:22px}:is(#cpw,#tview) :is(.prSec,.prPanel,#prMine) .btn{min-height:44px}
+.prActs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4);max-width:420px}.prActs>.btn{flex:1 1 auto;min-height:44px}.prKreise{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:var(--sp-2)}.prKreise .mkStar{font-size:0}.prKreise .ic{width:20px;height:20px}.prKreise .bgOk .ic{width:11px;height:11px}.krZeit{font-size:var(--fs-xs)}:is(#cpw,#tview) :is(.prSec,.prPanel,#prMine) .btn{min-height:44px}
 .prSec{min-width:0}.prSec .gl-h{margin:0 0 var(--sp-2)}.prSec .ngl{margin:var(--sp-3) 0 var(--sp-2)}.prSec .btn{white-space:normal}.prGrid{display:grid;gap:var(--sp-3);align-items:start}.prGrid:empty{display:none}.prGrid .prSec{padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
 .prRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) 0;overflow-wrap:anywhere}.prRow+.prRow{border-top:1px solid var(--line)}.prRow>b{text-align:end}.prRow .bar{grid-column:1/-1;height:var(--sp-1);border-radius:var(--r-xs);background:var(--line);overflow:hidden}.prRow .bar i{display:block;height:100%;background:var(--acc)}
 .prList{margin:0;padding-inline-start:var(--sp-5);line-height:1.5}
@@ -2049,7 +2049,7 @@ body.pgOn #zentop{display:none}
 #tview,#cpw,#prCard{max-width:760px;margin-inline:auto}.pg .ced-b{padding:0;max-height:none;overflow:visible}.prPanel .prSec{margin-top:var(--sp-5)}.prActs .mkStar{line-height:0}#tview{display:block!important}#tview.hide{display:none!important}
 .tdBig{display:grid;align-content:center;justify-items:center;gap:var(--sp-1);color:var(--acc)}.tdBig b{font:var(--fw-r) var(--fs-3xl)/1 var(--font-story);color:var(--ink)}.tdBig .ic{width:24px;height:24px}
 #prCard .tdZoomBody>details>summary,#prCard #tvHistory>summary{display:none}#prCard .tdZoomBody>:is(details,div){border:0;padding:0;margin-top:var(--sp-3)}
-:is(.pg,#tview) :is(.btn,.prSource:not(span)){min-height:44px}:is(.pg,#tview) .prActs .btn{min-height:48px}
+:is(.pg,#tview) :is(.btn,.prSource:not(span)){min-height:44px}
 /* Die Zahl steht auf der Detailseite schon im Text. */
 #prCard .tdZoomIn>:is(.tdBig,.tdSign){display:none}#prCard .tdZoomIn:has(>:is(.tdBig,.tdSign)){grid-template-columns:minmax(0,1fr)}
 /* Lange Wörter wie „Festungsknacker“ bleiben auch mit breiter Schrift in ihrer Kachel. */
@@ -5066,7 +5066,7 @@ const L10D = (() => {
   try {
     const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
     const x = new XMLHttpRequest();
-    x.open('GET', b + 'lang-' + LANG + '.js?v=b0d662c24a', false);
+    x.open('GET', b + 'lang-' + LANG + '.js?v=3b2df9ad9d', false);
     x.send();
     if (x.status == 200) {
       const r = x.responseText;
@@ -30731,8 +30731,6 @@ function spTcTx(tc) {
   return !tc || tc == 'off' ? spS('ohne Uhr', 'no clock') : tc;
 }
 function spTcHint(tc) {
-  if (!tc || tc == 'off')
-    return spS('Ohne Uhr – du hast so viel Zeit, wie du brauchst.', 'No clock – take as much time as you need.');
   const [m, s] = tc.split('+');
   return spS('{m} Minuten plus {s} Sekunden je Zug', '{m} minutes plus {s} seconds per move', { m, s });
 }
@@ -30858,10 +30856,6 @@ const spUhr = (id, tc) => {
   const s = spStep(id);
   return s ? s.task.tc || 'off' : tc;
 };
-function spReiseHTML(s) {
-  const ch = [...HCH, ...HSIDE].find(c => c.id === s.ch);
-  return `<p class="hint" data-spstep="${esc(s.k)}">${icon('map')} ${esc([T('tab.hero'), ch && HL(ch, 't'), HL(s, 't')].filter(Boolean).join(' · '))}</p>`;
-}
 /* Der nächste Gegner der Hauptgeschichte: das erste offene Duell ab der Szene, die gerade dran ist. */
 function spNext() {
   const now = hjActive();
@@ -50821,7 +50815,30 @@ function prHead(D) {
   // Fragt der Gegner nach einer Revanche, kommt erst die Antwort, dann der Start.
   const frage = D.c && SPV.ask === D.c.id && rvDue().includes(D.c.id),
     main = !frage && (D.acts.find(a => a[2]) || D.acts[0]),
-    side = prCanFav(D) ? mkStar(D.key, D.n) : '';
+    start = main && D.acts.some(a => a[0] === 'play') && spOk(D.c),
+    rest = D.acts.filter(a => a !== main && !(frage && a[0] === 'play')),
+    // Wie am Brett: oben Knöpfe mit Wort und runden Ecken, darunter alles andere als runde Kreise in einer Reihe (René, 27.12.2026).
+    zeile =
+      (frage
+        ? rvYes()
+        : main
+          ? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>`
+          : '') +
+      rest
+        .filter(a => a[0] !== 'look')
+        .map(a => `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`)
+        .join(''),
+    kreise =
+      (start ? prWahl(D.c) : '') +
+      (main?.[0] === 'play' ? bgKnopf('kr') : '') +
+      rest
+        .filter(a => a[0] === 'look')
+        .map(
+          a =>
+            `<button type="button" class="btn kr" data-pract="look" aria-label="${esc(a[1])}" title="${esc(a[1])}">${icon('search')}</button>`,
+        )
+        .join('') +
+      (prCanFav(D) ? mkStar(D.key, D.n) : '');
   return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
@@ -50830,40 +50847,46 @@ function prHead(D) {
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
  ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
- ${
-   main || side
-     ? `<nav class="prActs" aria-label="${esc(D.n)}">${frage ? rvYes() : main ? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>${main[0] === 'play' ? bgKnopf() : ''}` : ''}${D.acts
-         .filter(a => a !== main && !(frage && a[0] === 'play'))
-         .map(a =>
-           a[0] === 'look'
-             ? `<button type="button" class="btn prSide" data-pract="look" aria-label="${esc(a[1])}" title="${esc(a[1])}">${icon('search')}</button>`
-             : `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`,
-         )
-         .join('')}${side}</nav>`
-     : ''
- }${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${main && D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prEinst(D.c) : ''}`;
+ ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : ''}`;
 }
-// Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt. Ein Tipp klappt die Auswahl auf (René, 27.12.2026).
-const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
-function prEinst(c) {
+// Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt: zwei Kreise, jeder Tipp schaltet weiter, darunter der Stand in einer Zeile (René, 27.12.2026).
+const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
+  prNach = (L, x) => L[(L.indexOf(x) + 1) % L.length];
+function prWahl(c) {
   const s = prSettings(),
-    reise = spStep(c.id),
-    uhr = spUhr(c.id, s.tc),
-    now = [reise && T('tab.hero'), spColTx(s.col), spTcTx(uhr)].filter(Boolean).join(' · '),
-    wahl = (t, k, L, an, tx) =>
-      `<p class="ngl">${esc(t)}</p><div class="seg ngseg" role="group" aria-label="${esc(t)}">${L.map(x => `<button type="button" data-${k}="${x}" aria-pressed="${x === an}"${x === an ? ' class="on"' : ''}>${esc(tx(x))}</button>`).join('')}</div>`;
-  return `${spRival(c)}<details class="prSetup"${PRT.einst ? ' open' : ''}><summary id="prSetup">${esc(now)}</summary>${reise ? spReiseHTML(reise) : ''}${wahl(stT(['Deine Farbe', 'Your colour']), 'spcol', ['w', 'r', 'b'], s.col, spColTx)}${wahl(stT(['Bedenkzeit', 'Time control']), 'sptc', reise ? [uhr] : ['off', '5+3', '10+5', '15+10'], uhr, k => (k === 'off' ? stT(['Ohne', 'None']) : k))}<p class="hint">${esc(spTcHint(uhr))}</p>${spRec(c)}</details>`;
+    uhr = spUhr(c.id, s.tc) || 'off',
+    ohne = uhr === 'off',
+    knopf = (id, attr, name, bild) =>
+      `<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`;
+  return (
+    knopf(
+      'prFarbe',
+      `data-spcol="${prNach(['w', 'b', 'r'], s.col)}"`,
+      stT(['Deine Farbe', 'Your colour']) + ': ' + spColTx(s.col),
+      `<span class="krFarbe ${s.col}" aria-hidden="true"></span>`,
+    ) +
+    // In der Reise steht die Bedenkzeit fest.
+    knopf(
+      'prUhr',
+      spStep(c.id) ? 'disabled' : `data-sptc="${prNach(['off', '5+3', '10+5', '15+10'], uhr)}"`,
+      stT(['Bedenkzeit', 'Time control']) + ': ' + (ohne ? spTcTx(uhr) : spTcHint(uhr)),
+      ohne ? icon('clock') : `<span class="krZeit">${esc(uhr)}</span>`,
+    )
+  );
 }
-function prEinstBind(w, D) {
+function prStand(c) {
+  const s = prSettings(),
+    reise = spStep(c.id);
+  return `<p class="hint" id="prStand" role="status"${reise ? ` data-spstep="${esc(reise.k)}"` : ''}>${esc([reise && T('tab.hero'), spColTx(s.col), spTcTx(spUhr(c.id, s.tc))].filter(Boolean).join(' · '))}</p>${spRival(c)}`;
+}
+function prStandBind(w, D) {
   const on = (sel, f) => w.querySelectorAll(sel).forEach(b => (b.onclick = () => f(b)));
-  w.querySelectorAll('.prSetup').forEach(d => (d.ontoggle = () => (PRT.einst = d.open)));
   on('[data-spcol]', b => {
     SPV.w = { ...prSettings(), col: b.dataset.spcol };
     prPaint(D.key);
   });
   on('[data-sptc]', b => {
-    // In der Reise steht die Bedenkzeit fest. Die eigene Wahl bleibt unberührt.
-    if (!spStep(D.c.id)) SPV.w = { ...prSettings(), tc: b.dataset.sptc };
+    SPV.w = { ...prSettings(), tc: b.dataset.sptc };
     prPaint(D.key);
   });
   on('[data-rvgo]', () => rvAsk(D.c.id));
@@ -51414,7 +51437,8 @@ function prOtherBody(D) {
       [
         'strength',
         T('pr.strength'),
-        (S ? prRow(T('pr.lastn', { n: S.n }), [S.w, S.d, S.l].join(' · '), ((S.w + S.d / 2) / S.n) * 100) : '') +
+        spRec(c) +
+          (S ? prRow(T('pr.lastn', { n: S.n }), [S.w, S.d, S.l].join(' · '), ((S.w + S.d / 2) / S.n) * 100) : '') +
           (n ? prRow(T('pr.record'), w + ' : ' + l, ((w + d / 2) / n) * 100) : '') +
           (acc.length
             ? prRow(
@@ -51750,7 +51774,6 @@ function cpOpen(key, tab = 'over', from = null) {
   if ($('cpw')?.__done) $('cpw').__close();
   const seq = ++prSeq;
   const row = document.activeElement?.dataset?.spc;
-  PRT.einst = false;
   // Zurück führt zur angetippten Kachel, auch wenn der Browser sie beim Antippen nicht fokussiert (Safari).
   const kachel = from?.td && document.querySelector(`[data-td="${CSS.escape(from.td)}"]`);
   hjPage(
@@ -51823,7 +51846,7 @@ function prBind(w, D, B) {
     wmGame(chpEvent(D.id), CHP.games.get(D.id).games[i]);
   });
   if (D.kind === 'wc') chpArts(w, D.id);
-  prEinstBind(w, D);
+  prStandBind(w, D);
   on('[data-prtrain]', b => prTrain(D, b.dataset.prtrain, w));
   on('[data-prload]', () => prLoad(D));
   on('[data-prgame]', b => {

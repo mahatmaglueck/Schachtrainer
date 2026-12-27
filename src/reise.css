@@ -560,7 +560,7 @@ body.pgOn #zentop{display:none}
 #tview,#cpw,#prCard{max-width:760px;margin-inline:auto}.pg .ced-b{padding:0;max-height:none;overflow:visible}.prPanel .prSec{margin-top:var(--sp-5)}.prActs .mkStar{line-height:0}#tview{display:block!important}#tview.hide{display:none!important}
 .tdBig{display:grid;align-content:center;justify-items:center;gap:var(--sp-1);color:var(--acc)}.tdBig b{font:var(--fw-r) var(--fs-3xl)/1 var(--font-story);color:var(--ink)}.tdBig .ic{width:24px;height:24px}
 #prCard .tdZoomBody>details>summary,#prCard #tvHistory>summary{display:none}#prCard .tdZoomBody>:is(details,div){border:0;padding:0;margin-top:var(--sp-3)}
-:is(.pg,#tview) :is(.btn,.prSource:not(span)){min-height:44px}:is(.pg,#tview) .prActs .btn{min-height:48px}
+:is(.pg,#tview) :is(.btn,.prSource:not(span)){min-height:44px}
 /* Die Zahl steht auf der Detailseite schon im Text. */
 #prCard .tdZoomIn>:is(.tdBig,.tdSign){display:none}#prCard .tdZoomIn:has(>:is(.tdBig,.tdSign)){grid-template-columns:minmax(0,1fr)}
 /* Lange Wörter wie „Festungsknacker“ bleiben auch mit breiter Schrift in ihrer Kachel. */

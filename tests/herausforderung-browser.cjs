@@ -42,7 +42,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>tdOpenCard('wc'));await p.locator('[data-wcyes]').click();const los=p.locator('#cpw [data-pract=play]');await los.waitFor();await p.waitForFunction(()=>document.activeElement?.dataset.pract==='play')
   assert.deepEqual(await p.evaluate(()=>[prKey,spOpp(prKey).elo]),['wc:steinitz',1300],'Etwas stärker als 1200'+at);assert.match(await p.locator('#cpw .prElo').innerText(),/1300/,'Seine Stärke'+at);await fits('#cpw','Karte')
   assert.match(await p.locator('#cpw .prHead').getAttribute('style'),/wm-steinitz/,'Sein Gesicht'+at);await shot('karte')
-  await p.locator('#prSetup').click();await p.locator('#cpw [data-spcol=w]').click();await los.click();await p.waitForFunction(()=>mode==='play'&&view==='spiel');await p.waitForFunction(()=>WCD.games.get('steinitz')?.length===3)
+  while(await p.evaluate(()=>prSettings().col)!=='w')await p.locator('#prFarbe').click();await los.click();await p.waitForFunction(()=>mode==='play'&&view==='spiel');await p.waitForFunction(()=>WCD.games.get('steinitz')?.length===3)
   await p.evaluate(()=>{game.move('e4');if(!afterMove())computer()});
   await p.waitForFunction(()=>game.history().length>=2);assert.equal(await p.evaluate(()=>game.history()[1]),'b6','Zug aus seinen Partien'+at);assert.equal(server_moves,0,'Dafür rechnet niemand'+at);await shot('partie')
   // Fortsetzen behält die Stärke, auch wenn sich die eigene Zahl inzwischen geändert hat.

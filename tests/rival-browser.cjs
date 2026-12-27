@@ -15,7 +15,7 @@ module.exports=async function rivals(browser,out){
    await p.locator('#spside [data-td=more]').click()
    const ben=p.locator('#spsetup [data-spc=ben]')
    assert.equal(await p.locator('#spsetup .rvTag').count(),3)
-   await ben.click();await p.locator('#cpw [data-rvyes]').waitFor();const lage=()=>p.locator('#cpw .prActs').evaluate(n=>{const r=n.firstElementChild.getBoundingClientRect();return{links:Math.round(r.left),gold:n.firstElementChild.matches('.btn.pri'),reihe:[...n.children].every(b=>Math.abs(b.getBoundingClientRect().top-r.top)<1)}}),frage=await lage()
+   await ben.click();await p.locator('#cpw [data-rvyes]').waitFor();const lage=()=>p.locator('#cpw .prActs').evaluate(n=>{const r=n.firstElementChild.getBoundingClientRect();return{links:Math.round(r.left),gold:n.firstElementChild.matches('.btn.pri'),reihe:n.querySelector('.prKreise').getBoundingClientRect().top>=r.bottom}}),frage=await lage()
    assert.equal(await p.locator('.cedw:visible').count(),0,'Kein Fenster')
    assert.deepEqual(await p.locator('#cpw .btn.pri:visible').evaluateAll(b=>b.map(x=>x.hasAttribute('data-rvyes'))),[true],'Annehmen ist die einzige Hauptaktion')
    assert.equal(await p.locator('#cpw [data-pract=play],#cpw [data-rvno]').count(),0,'Kein zweiter Start, kein eigenes Nein')
