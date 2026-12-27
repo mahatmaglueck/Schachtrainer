@@ -118,7 +118,6 @@ function setView0(v) {
   $('prepb').disabled = false;
   document.body.classList.toggle('spielv', sp || ['study', 'taktik', 'endspiel', 'mini'].includes(v));
   $('autobox').classList.add('hide');
-  $('manbox').classList.toggle('hide', v != 'man');
   if (v == 'man') {
     $('rep').value = 'custom';
     const pk = ls.get('ot-pick', '');
@@ -137,7 +136,6 @@ function setView0(v) {
         }
       }
     }
-    $('manbox').dataset.init = 1;
   } else if (v == 'auto' && $('rep').value == 'custom') $('rep').value = '0';
   $('gmain').classList.toggle('hide', !gm);
   $('zen').classList.toggle('hide', !gm);

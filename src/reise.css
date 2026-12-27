@@ -505,7 +505,6 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 /* Partieanalyse: Titel und Rückweg stehen im Brettkopf, alle Knöpfe an einer Stelle unter der Zugleiste (#zact). */
 #zen.inline .ztop{display:none}
 #zact{width:100%;max-width:600px;margin-inline:auto}
-#zact>#gstart{width:100%;min-height:48px;margin-top:var(--sp-2)}
 #zsheet>#zai{width:100%;margin-top:var(--sp-2)}
 #zen .zsrc:empty{display:none}
 
@@ -643,7 +642,7 @@ body.spsel .sphead{margin-top:var(--sp-2)}#tview,#hview:has(#hjAtlas){padding-to
 .prGrow dd{display:contents}.prGrow b{grid-column:1;grid-row:1/span 2;font:var(--fw-r) var(--fs-2xl)/1 var(--font-story)}.prGrow dt{grid-column:2;font-size:var(--fs-s);font-weight:var(--fw-b)}.prGrow dd small{grid-column:2;color:var(--mute);font-size:var(--fs-s)}.prGrow dl>div:not(:has(small)) dt{grid-row:1/span 2}
 @media(min-width:900px){.prGrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-3) var(--sp-5);padding:var(--sp-4);align-items:start}.prGrow h3{grid-column:1/-1}.prGrow dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}.prGrow dl>div{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--sp-1) * .5);padding:var(--sp-3);border:0;border-radius:var(--r-m);background:var(--surf)}.prGrow b{order:1;font-size:var(--fs-3xl)}.prGrow dt{order:2}.prGrow dd small{order:3}.prGrow:not(:has(dl)){grid-template-columns:minmax(0,1fr)}}
 /* Nach der Partie: eine Karte statt vieler Stimmen (48c-partieende.js) */
-body.gameEnd :is(#playrow.row,#corow,#msg,#stat,#trace),body.gameEnd #ocard>.zhead{display:none}
+body.gameEnd :is(#playrow.row,#krSpiele>*,.krCo,#corow,#msg,#stat,#trace),body.gameEnd #ocard>.zhead{display:none}
 .geCard{display:grid;gap:var(--sp-3);cursor:default}
 .geTop{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--sp-4);align-items:center}
 body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){display:none}
@@ -652,9 +651,7 @@ body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){d
 .geCard p{margin:0}.geSub{font-size:var(--fs-s);font-weight:var(--fw-b)}.geTop q{display:block;margin-top:var(--sp-1);color:var(--mute);font-size:var(--fs-s)}
 .geNotes{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-1);font-size:var(--fs-s)}.geNotes li{display:flex;gap:var(--sp-2);align-items:flex-start}.geNotes .ic{width:18px;height:18px;flex:none;color:var(--ok)}
 .geCo{display:flex;gap:var(--sp-3);align-items:center}.geFace{flex:0 0 44px;height:44px;border-radius:50%;background:center/cover no-repeat}
-.geGo{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.geGo .btn{flex:1 1 40%;min-height:44px;margin:0;white-space:normal}.geGo .btn.pri{flex-basis:100%;min-height:48px}
 @media(max-width:359px){.geTop{grid-template-columns:84px minmax(0,1fr);gap:var(--sp-3)}.geTop h3{font-size:var(--fs-2xl)}}
-.geChat{display:inline-flex;align-items:center;gap:var(--sp-2);justify-self:start}.geChat .ic{width:18px;height:18px}
 /* Trainieren: eine Empfehlung mit Bild und Grund, die Auswahl darunter ist leiser */
 
 .trDue{display:block;margin-top:var(--sp-1);color:var(--acc);font-weight:var(--fw-b);font-size:var(--fs-s)}.trBy{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-s)}.trFace{flex:0 0 28px;height:28px;border-radius:50%;background-size:cover;background-position:50% 12%}

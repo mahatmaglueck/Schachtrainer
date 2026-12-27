@@ -45,7 +45,7 @@ async function one(browser,out,width,height,theme,lang){
   await task();assert.equal(await next().innerText(),go,'Die Taktik hat ein Ende');await next().click()
   await p.waitForFunction(()=>view==='endspiel');await p.evaluate(()=>{endFinish(true,'');draw()});assert.equal(await p.locator('#prepb').innerText(),go);await p.locator('#prepb').click()
   await p.waitForFunction(()=>view==='auto'&&!!olActive());await p.evaluate(()=>{for(let i=0;i<=olLimit();i++){ply=i;draw()}});await p.waitForFunction(()=>olActive().done)
-  const gold=p.locator('#openingLesson .btn.pri');assert.equal(await gold.count(),1,'Ein Hauptknopf');assert.equal(await gold.innerText(),today);assert.equal(await p.locator('#openingLesson .btn:not(.pri)').count(),1,'Weiterlernen bleibt möglich');await fits('Eröffnung');await shot('eroeffnung')
+  const gold=p.locator('#krGold .btn.pri');assert.equal(await gold.count(),1,'Ein Hauptknopf');assert.equal(await gold.innerText(),today);assert.equal(await p.locator('#krSeite [data-kr^=ol]').count(),1,'Weiterlernen bleibt möglich');await fits('Eröffnung');await shot('eroeffnung')
   await gold.click();assert.equal(await view(),'heute');assert.equal(await p.evaluate(()=>tdPlan().tasks.every(t=>t.done)),true)
   // 2 · Frei geübt: Der letzte Knopf sagt, dass es zurück nach „Trainieren“ geht. Eine Aufgabe ohne Plan hat kein Ende.
   await p.evaluate(()=>{goTab('train');lpFree(9)});while(await p.evaluate(()=>TC.p?.lp?.number<TC.p?.lp?.total)){await task();await next().click()}

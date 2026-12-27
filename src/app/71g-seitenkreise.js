@@ -1,21 +1,43 @@
-/* ================= Was eine Seite außer dem Brett anbietet =================
-   Wunsch von René, 27.12.2026: Unter den Kreisen steht kein Menü mehr. Eröffnungen, Gegnervorbereitung, Endspiele und
-   Nachspielen nennen hier ihre Kreise (#krSeite, vor den Werkzeugen) und ihren Hauptknopf (#krGold). Ein Eintrag:
-   k Name, ic Zeichen oder bild, t Wort, an gewählt, n kleine Zahl, gold der eine Hauptknopf mit Text, f was geschieht.
-   feld öffnet stattdessen ein Feld unter der Reihe (33c-brettfeld.js): eine Funktion mit HTML oder die Kennung eines Bausteins
-   aus dem Gerüst (.krHeim). Der wird hineingesetzt und kommt danach an seinen Platz zurück, so bleibt jeder Knopf darin, wie er ist. */
+/* ================= Ein Brett, ein Menüband je Titel =================
+   Wunsch von René, 27.12.2026: Jedes Brett ist gleich aufgebaut, nur das Band darunter richtet sich nach dem Titel.
+   Feste Plätze vorn: Trainer, elektronisches Brett, Hilfe. Danach die Werkzeuge und das Eigene der Seite, sie rücken auf.
+   Am Ende höchstens ein goldener Knopf mit Text. Darunter stehen nur noch Sprechblasen, Rückmeldung und die Aufgabe selbst.
+   KS_BAND ist die eine Liste dafür. Ein Eintrag im Band:
+   k Name, ic Zeichen oder bild, t Wort, an gewählt, n kleine Zahl, gold Hauptknopf, f was geschieht, attr weitere Merkmale.
+   feld öffnet stattdessen ein Feld unter der Reihe (33c-brettfeld.js): eine Funktion mit HTML (dazu bind für ihre Knöpfe)
+   oder die Kennung eines Bausteins aus dem Gerüst (.krHeim). Der wird hineingesetzt und kommt danach an seinen Platz zurück. */
 const KS = { L: [] };
-function ksListe() {
-  if (['auto', 'man'].includes(view) && ['learn', 'drill', 'play'].includes(mode)) return ksEroeffnung();
-  if (view === 'gegner' && mode === 'prep' && PR.c) return ksGegner();
-  if (mode === 'endg' && !timedEnd) return [{ k: 'weg', ic: 'route', t: T('end.way'), feld: () => endWay(ENDG[EG.i]) }];
-  if (mode === 'gm' && GMR) return GMR.taten || [];
-  return [];
+const KS_BAND = [
+  [() => document.body.classList.contains('gameEnd') && game?.__schritte, () => game.__schritte],
+  [() => ['auto', 'man'].includes(view) && ['learn', 'drill', 'play'].includes(mode), () => ksEroeffnung()],
+  [() => view === 'gegner' && mode === 'prep' && PR.c, () => ksGegner()],
+  [() => mode === 'endg' && !timedEnd, () => ksEndspiel()],
+  [() => mode === 'gm' && GMR, () => GMR.taten || []],
+  [() => mode === 'discuss' && RN, () => RN.taten || []],
+  [() => mode === 'tactic', () => ksTaktik()],
+];
+const ksListe = () => KS_BAND.find(([wann]) => wann())?.[1]() || [];
+const ksEndspiel = () => [
+  { k: 'weg', ic: 'route', t: T('end.way'), feld: () => endWay(ENDG[EG.i]) },
+  { k: 'liste', ic: 'rook', t: trRaw('Grundendspiele'), feld: 'endbody' },
+];
+// „Deine Fehler“ hat vier Arten. Fehlt der Aufgabenvorrat auf dem Server, lädt ihn der goldene Knopf.
+function ksTaktik() {
+  if (TC.p?.lp || epRun) return [];
+  if (TC.own)
+    return [
+      { k: 'arten', ic: 'target', t: T('own.title') + ' · ' + ownFilter(TC.own.t), feld: ownHTML, bind: ownBind },
+    ];
+  return [
+    TC.info &&
+      !TC.info.count &&
+      !TC.info.job.running && { k: 'laden', gold: true, t: trRaw('Aufgaben laden'), f: tacLoad },
+  ];
 }
 function ksEroeffnung() {
   const selbst = mode === 'drill',
     kurs = olActive(),
-    neu = !kurs && !$('olNext').classList.contains('hide'),
+    neu = mode !== 'play' && !kurs && !$('olNext').classList.contains('hide'),
     farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
   return [
     {
@@ -39,18 +61,8 @@ function ksEroeffnung() {
             .click(),
       },
     { k: 'rep', ic: 'book', t: T('train.repertoire'), n: srsCount(), feld: 'repFeld' },
-    view === 'man' && {
-      k: 'katalog',
-      ic: 'edit',
-      t: trRaw('Individuell') + ' · ' + trRaw('Ändern'),
-      an: !$('pickbody').classList.contains('hide'),
-      f: () => {
-        const auf = $('pickbody').classList.contains('hide');
-        pickOpen(auf);
-        krPaint();
-        if (auf) $('manbox').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-      },
-    },
+    view === 'man' && { k: 'katalog', ic: 'edit', t: trRaw('Individuell') + ' · ' + trRaw('Ändern'), feld: 'pickbody' },
+    ...(kurs?.taten || []),
     neu && { k: 'weiter', gold: true, t: $('olNext').textContent, f: () => $('olNext').click() },
   ];
 }
@@ -97,6 +109,7 @@ function ksPaint() {
 function ksKnopf(x) {
   const zustand =
       (x.id ? ` id="${x.id}"` : '') +
+      (x.attr ? ' ' + x.attr : '') +
       (x.feld ? ` aria-expanded="${BD.open?.id === 'ks-' + x.k}" aria-controls="bdTool"` : '') +
       ('an' in x ? ` aria-pressed="${!!x.an}"` : ''),
     wort = x.t + (x.n ? ` (${x.n})` : ''),
@@ -127,17 +140,26 @@ function ksFeld(x) {
       document.querySelector(`#spKreise [data-kr="${x.k}"]`)?.focus({ preventScroll: true });
   });
   if (teil) w.querySelector('.ced-b').append(teil);
+  x.bind?.(w);
   krPaint();
   bdShow();
+}
+// Von außen öffnen, wenn der Knopf dafür gerade da ist und kein anderes Feld offen steht.
+function ksAuf(k) {
+  ksPaint();
+  const x = !BD.open && KS.L.find(x => x.k === k);
+  if (x) ksFeld(x);
 }
 // Etwas im Feld gewählt: Es hat seinen Dienst getan.
 function ksZu() {
   if (BD.open?.id.startsWith('ks-')) BD.open.__close();
 }
-// Der Weg im Endspiel zeigt nach jedem Zug den Schritt, der jetzt dran ist.
+// Der Inhalt eines offenen Felds folgt dem Brett: der Weg im Endspiel, der Zug in der Nachbesprechung.
 function ksNeu(k) {
   const x = BD.open?.id === 'ks-' + k && KS.L.find(x => x.k === k);
-  if (x && typeof x.feld === 'function') BD.open.querySelector('.ced-b').innerHTML = x.feld();
+  if (!x || typeof x.feld !== 'function') return;
+  BD.open.querySelector('.ced-b').innerHTML = x.feld();
+  x.bind?.(BD.open);
 }
 {
   const k0 = krPaint;

@@ -2,10 +2,14 @@
 
 ## 1.94.0 – 2026-12-27
 
-- Eröffnungen, Gegnervorbereitung, Endspiele und Nachspielen: Unter dem Brett steht kein Menü mehr. Alles steckt in den runden Knöpfen, am Handy hinter ⋯. Der goldene Knopf für den nächsten Schritt bleibt immer zu sehen.
+- Jedes Brett ist jetzt gleich aufgebaut: Titel, Brett, Zugleiste, darunter ein Menüband mit runden Knöpfen, das zum Titel passt. Vorn stehen immer Trainer, elektronisches Brett und Tipp. Der goldene Knopf für den nächsten Schritt steht am Ende und bleibt am Handy auch bei geschlossenem ⋯ zu sehen.
+- Unter dem Band stehen nur noch Sprechblasen und die Aufgabe selbst. Menüs und Listen, die bisher darunter oder darüber lagen, stecken in den runden Knöpfen und öffnen sich direkt unter der Reihe.
 - Eröffnungen: „Selbst ziehen“, deine Farbe und „Dein Repertoire“ sind runde Knöpfe. Das Repertoire öffnet sich direkt unter der Reihe und zeigt als kleine Zahl, wie viel heute zur Wiederholung ansteht.
 - Gegner vorbereiten: „Lernen · Üben“ zeigt alle Übungen gegen diesen Gegner auf einen Blick. Sein Gesicht führt zum Profil, daneben wechselst du den Gegner oder spielst gleich gegen ihn.
-- Endspiele: „So geht es“ ist ein runder Knopf. Der Schritt, der gerade dran ist, wandert beim Ziehen mit.
+- Eröffnungslektion: Die Karte über dem Brett ist weg. Dein Trainer sagt in seiner Sprechblase, worum es geht, der nächste Lernschritt ist der goldene Knopf.
+- Endspiele: „So geht es“ und die Liste der Endspiele sind runde Knöpfe. Der Schritt, der gerade dran ist, wandert beim Ziehen mit.
+- Nach der Partie: Schlüsselmomente, noch einmal spielen und die übrigen Schritte stehen im Menüband, das Ergebnis darunter braucht weniger Platz.
+- Nachbesprechung, eigene Fehler und neue Partien: Speichern, Teilen, Zugliste, Fehlerarten und Fehleranalyse stehen ebenfalls im Menüband.
 
 ## 1.93.0 – 2026-12-27
 

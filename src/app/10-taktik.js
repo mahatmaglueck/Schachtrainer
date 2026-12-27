@@ -69,32 +69,35 @@ async function tacStatus() {
 function ownFilter(k) {
   return T(k === 'hang' ? 'own.material' : 'tv.l.mot.' + k);
 }
+// Feld „Deine Fehler“ am Band (71g-seitenkreise.js): Art wählen oder zurück zu allen Aufgaben
+function ownHTML() {
+  const o = TC.own,
+    lab = ownFilter(o.t);
+  return `<p class="tstat">${esc(o.list ? T('own.panel', { n: o.list.length, t: lab }) : lab)}</p><div class="chips pchips" id="town">${['hang', 'mated', 'mate', 'other'].map(k => `<button type="button" class="chip pch${k == o.t ? ' on' : ''}" data-o="${k}">${esc(ownFilter(k))}</button>`).join('')}</div><p><button type="button" class="btn" id="townx">${T('own.exit')}</button></p>`;
+}
+function ownBind(w) {
+  w.querySelectorAll('[data-o]').forEach(
+    b =>
+      (b.onclick = () => {
+        ksZu();
+        TC.own = { t: b.dataset.o, list: null, i: 0 };
+        renderTac();
+        tacNext();
+      }),
+  );
+  w.querySelector('#townx').onclick = () => {
+    ksZu();
+    TC.own = null;
+    renderTac();
+    tacStatus();
+    tacNext();
+  };
+}
 function renderTac() {
-  if (TC.p?.lp || epRun) {
+  if (TC.p?.lp || epRun || TC.own) {
     $('tacbody').replaceChildren();
-    return;
-  }
-  if (TC.own) {
-    const o = TC.own,
-      lab = ownFilter(o.t);
-    $('tacbody').innerHTML =
-      `<p class="tstat"><b>${T('own.title')}</b> · ${esc(o.list ? T('own.panel', { n: o.list.length, t: lab }) : lab)}</p><div class="chips pchips" id="town">${['hang', 'mated', 'mate', 'other'].map(k => `<button type="button" class="chip pch${k == o.t ? ' on' : ''}" data-o="${k}">${esc(ownFilter(k))}</button>`).join('')}</div><p><button class="btn" id="townx">${T('own.exit')}</button></p>`;
-    $('town')
-      .querySelectorAll('[data-o]')
-      .forEach(
-        b =>
-          (b.onclick = () => {
-            TC.own = { t: b.dataset.o, list: null, i: 0 };
-            renderTac();
-            tacNext();
-          }),
-      );
-    $('townx').onclick = () => {
-      TC.own = null;
-      renderTac();
-      tacStatus();
-      tacNext();
-    };
+    ksNeu('arten');
+    krPaint();
     return;
   }
   const I = TC.info;
@@ -110,22 +113,23 @@ function renderTac() {
         `<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
         (I.job.running
           ? `<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`
-          : `<button class="btn pri" id="tload">Aufgaben laden</button>` +
-            (I.job.error ? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>` : ''));
+          : I.job.error
+            ? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`
+            : '');
     } else {
       h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
     }
   }
   $('tacbody').innerHTML = h;
-  if ($('tload'))
-    $('tload').onclick = async () => {
-      try {
-        await api('/api/tactics/load', { method: 'POST' });
-      } catch (e) {
-        stErr(e);
-      }
-      tacStatus();
-    };
+  krPaint();
+}
+async function tacLoad() {
+  try {
+    await api('/api/tactics/load', { method: 'POST' });
+  } catch (e) {
+    stErr(e);
+  }
+  tacStatus();
 }
 async function tacNext() {
   try {

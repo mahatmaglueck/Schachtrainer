@@ -285,7 +285,9 @@ const sayText = e =>
     e.textContent,
   ].join('|');
 function sayMalen() {
-  for (const e of document.querySelectorAll('#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx')) {
+  for (const e of document.querySelectorAll(
+    '#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx,#olBlase>.cotx',
+  )) {
     const k = e.parentElement.id || e.classList[0];
     if (!e.querySelector(':scope>.sayx') && (e.parentElement.id || e.querySelector('p,.thinkQ')))
       e.insertAdjacentHTML(

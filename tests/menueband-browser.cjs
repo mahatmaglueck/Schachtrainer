@@ -1,0 +1,56 @@
+/* Ein Brett, ein Menüband je Titel: An jeder Brettansicht gilt dieselbe Regel. Vorn Trainer, elektronisches Brett, Hilfe, am Ende höchstens ein goldener Knopf,
+   darunter nichts mehr zum Antippen außer in Sprechblasen und bei der Aufgabe selbst. Kommt eine Ansicht dazu, gehört sie in ANSICHT. */
+const assert=require('node:assert/strict'),path=require('node:path')
+const {server,seed}=require('./browser-fixture.cjs'),review=require('./review-fixture.cjs')
+const puzzle=require('../data/puzzles.json').find(x=>x[2].split(' ').length===4&&!/[a-h][18][qrbn]/.test(x[2]))
+const MATCH="{id:41,my:'w',opp:'anna',oppName:'Anna',white:'René',black:'Anna',uci:['e2e4','e7e5'],status:'active',myTurn:true}"
+const bot="goTab('spielen');spStart(spOpp('lotte'),'w','off');",gegner="setView('gegner');for(let i=0;i<60&&!PR.data;i++)await warte(50);",gm="goTab('spielen');await gmPlay({san:['e4','e5','Nf3'],white:'Anna',black:'Ben',result:'1-0',date:'2024',event:'Test'},{side:'w',label:'Profil',back:()=>goTab('trainer')});"
+const ANSICHT={
+ bot,botEnde:bot+"['e4','e5','Qh5','Nc6','Bc4','Nf6'].forEach(m=>game.move(m));doHuman({from:'h5',to:'f7'})",
+ freund:`window.__SERVER=true;const a0=window.api,m=${MATCH};window.api=async(u,o)=>u==='/api/matches'?[m]:u.startsWith('/api/matches/')?m:a0(u,o);setView('spiel');mtOpen(41,m)`,
+ nachbesprechung:"window.api=async u=>u.startsWith('/api/review/')?{side:'w',revision:1,moves:['e2e4','e7e5','g1f3'],notes:{0:'Idee'},shares:[],result:'1-0'}:{};setView('spiel');await rnOpen('match-41')",
+ erklaert:"tvGo('open');setMode('learn')",selbst:"tvGo('open');setMode('drill')",frei:"tvGo('open');setMode('play')",lektion:"tvGo('open');olStart(olSpec())",
+ lektionFertig:"tvGo('open');olStart(olSpec());const o=olActive();for(let i=0;i<20;i++){o.solved?.add(i);o.visited?.add(i)}errs=0;olFinish();draw()",
+ gegner,gegnerZug:gegner+"prepPush('e2e4')",gegnerLernen:gegner+"startQuiz('w')",gegnerUeben:gegner+"startRep('b')",duellplan:gegner+"gtPlanOpen()",
+ endspiel:"tvGo('end')",endspielUhr:"goTab('train');await warte(100);$('trAll')?.click();await warte(100);document.querySelector('[data-td=clock]').click()",
+ taktik:"tvGo('tac');for(let i=0;i<60&&TC.state!=='try';i++)await warte(50)",geloest:"tvGo('tac');for(let i=0;i<60&&TC.state!=='try';i++)await warte(50);for(let n=0;n<4&&TC.state==='try';n++){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4));await warte(800)}",
+ eigeneFehler:"TC.own={t:'hang',list:null,i:0};tvGo('tac')",karte:"goTab('train');await warte(100);$('trAll')?.click();await warte(100);document.querySelector('[data-td=lpStart]').click();for(let i=0;i<60&&mode!=='tactic';i++)await warte(50)",
+ uebung:"studyStart('intro')",pruefung:"studyStart('erna')",offen:"studyStart('open')",minispiel:"goTab('held');mgStart('bauern')",wuerfel:"goTab('held');mgStart('wuerfel')",naschen:"goTab('held');mgStart('kuchen')",
+ nachspielen:gm,nachspielenEnde:gm+"gmRun();for(let i=0;i<80&&GMR.state!=='end';i++)await warte(100)",
+ partie:"setView('game');loadGame('[White \"Ada\"]\\n[Black \"Ben\"]\\n\\n1. e4 e5 2. Nf3 Nc6 *');GV.my='w';GV.myKnown=true;gRender()",
+ analyse:`(${review})()`,fehlerPuzzle:`(${review})();await warte(200);document.querySelector('#zkreise .pri').click()`}
+module.exports=async function menueband(browser,out){
+ seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14}})
+ const N=Object.keys(ANSICHT),halb=N.length/2
+ const fehler=await Promise.all([[390,844,'light','de',N.slice(0,halb)],[390,844,'dark','de',N.slice(halb)],[1280,800,'light','ru',N.slice(0,halb)],[1280,800,'dark','ru',N.slice(halb)]].map(s=>one(browser,out,...s)))
+ assert.deepEqual(fehler.flat(),[])
+ console.log('PASS: Ein Menüband an '+N.length+' Brettansichten, am Handy und am Rechner')
+}
+async function one(browser,out,width,height,colorScheme,lang,namen){
+ const handy=width<700,fehler=[]
+ for(const n of namen){
+  const p=await browser.newPage({viewport:{width,height},colorScheme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=`${n} bei ${lang} ${width}`
+  p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
+  try{
+   await p.route('**/api/tactics/status',r=>r.fulfill({json:{count:5,user:{rating:1000,n:3},job:{}}}));await p.route('**/api/tactics/next?**',r=>r.fulfill({json:{id:puzzle[0],fen:puzzle[1],moves:puzzle[2],rating:puzzle[3],themes:puzzle[4],themes_de:['Gabel']}}));await p.route('**/api/tactics/result',r=>r.fulfill({json:{rating:1010,delta:10}}))
+   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+   await p.evaluate(`(async()=>{const warte=ms=>new Promise(r=>setTimeout(r,ms));${ANSICHT[n]}})()`);await p.waitForFunction(()=>[...document.querySelectorAll('#board cg-board,#zboard cg-board')].some(e=>e.getClientRects().length));await p.waitForTimeout(150)
+   const r=await p.evaluate(()=>{
+    const v=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().width>1,band=[...document.querySelectorAll('#spKreise,#zkreise')].find(v);if(!band)return{band:false}
+    const B=[...band.querySelectorAll('button')].filter(v),box=e=>e.getBoundingClientRect(),mitte=e=>(box(e).top+box(e).bottom)/2,lies=[...B].sort((a,b)=>Math.abs(mitte(a)-mitte(b))>20?mitte(a)-mitte(b):box(a).left-box(b).left),wort=e=>(e.ariaLabel||e.innerText).trim()
+    const tipp=[trRaw('Tipp'),stT(['Tipp','Hint']),T('open.help'),T('lesson.piece')],unten=box(band).bottom
+    return{band:true,namen:lies.map(wort),trainer:lies.findIndex(e=>e.matches('.krCo')),brett:lies.findIndex(e=>e.matches('.bgBtn')),hilfe:lies.findIndex(e=>tipp.includes(wort(e))||e.id==='cohint'),gold:lies.map((e,i)=>e.matches('.pri')?i:-1).filter(i=>i>=0),
+     klein:B.filter(e=>Math.min(box(e).width,box(e).height)<43.5).map(wort),stumm:B.filter(e=>!wort(e)).length,doppelt:lies.map(wort).filter((x,i,L)=>L.indexOf(x)!==i),
+     unten:[...document.querySelectorAll('main :is(button,summary,select,input,a)')].filter(e=>v(e)&&box(e).top>=unten-1&&!e.closest('nav,#nav,#znav,.cobub,.obub,#bdTool,#spKreise,#zkreise,.geMore')).map(e=>(e.id||wort(e)).slice(0,40)),
+     oben:[...document.querySelectorAll('.bwrap button,#zen button')].filter(e=>v(e)&&box(e).bottom<=box(document.querySelector('#zboard')?.getClientRects().length?document.querySelector('#zboard'):document.querySelector('#board')).top+1&&!e.closest('#spKreise,#zkreise,.otop,.ztop,.bdHead,#bdTitle')).map(e=>(e.id||wort(e)).slice(0,40)),
+     breit:document.documentElement.scrollWidth>innerWidth+1}})
+   assert.ok(r.band,'Menüband fehlt');assert.deepEqual([r.klein,r.stumm,r.doppelt,r.breit],[[],0,[],false],'Groß genug, benannt, nichts doppelt')
+   const vorn=[r.trainer,r.brett,r.hilfe].filter(i=>i>=0);assert.deepEqual(vorn,vorn.map((_,i)=>i),'Vorn Trainer, elektronisches Brett, Hilfe: '+r.namen)
+   assert.ok(r.gold.length<=1,'Höchstens ein goldener Knopf: '+r.namen);if(r.gold.length)assert.equal(r.gold[0],r.namen.length-1,'Der goldene Knopf steht zuletzt: '+r.namen)
+   assert.deepEqual(r.unten,[],'Darunter kein Menü');assert.deepEqual(r.oben,[],'Darüber kein Menü');assert.deepEqual(errors,[])
+   if(out&&handy)await p.screenshot({path:path.join(out,`menueband-${n}.png`)})
+  }catch(e){fehler.push(at+': '+e.message.replace(/\s+/g,' ').slice(0,260)+' '+errors.join(' ').slice(0,200))}finally{await p.close()}
+ }
+ return fehler
+}

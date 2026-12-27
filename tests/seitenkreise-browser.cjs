@@ -31,7 +31,7 @@ async function one(browser,out,width,height,colorScheme,lang){
   await kr('rep').click();assert.equal(await feld('rep').count(),0);await kr('rep').click();await p.keyboard.press('Escape');assert.deepEqual([await feld('rep').count(),await p.evaluate(()=>document.activeElement.dataset.kr)],[0,'rep'],'Fokus zurück'+at)
   await kr('rep').click();await feld('rep').locator('[data-x]').click();assert.equal(await feld('rep').count(),0);assert.equal(await p.evaluate(()=>$('repFeld').parentElement.className),'krHeim')
   await kr('rep').click();await feld('rep').locator('[data-r="2"]').click();assert.deepEqual(await p.evaluate(()=>[line===REP[2].line,!BD.open]),[true,true],'Wahl gilt und schließt'+at)
-  await kr('rep').click();await feld('rep').locator('[data-r=custom]').click();await kr('katalog').waitFor();assert.equal(await p.locator('#pickbody').isVisible(),true);await kr('katalog').click();assert.equal(await p.locator('#pickbody').isVisible(),false);await leer('individuell')
+  await kr('rep').click();await feld('rep').locator('[data-r=custom]').click();await feld('katalog').waitFor();assert.equal(await p.locator('#pickbody').isVisible(),true,'Der Katalog öffnet sich von selbst'+at);await kr('katalog').click();assert.equal(await p.locator('#pickbody').isVisible(),false);await leer('individuell')
   await kr('rep').click();await feld('rep').locator('[data-r="0"]').click()
   // Der goldene Knopf startet die Lektion. Darin gibt es ihn und die Farbe nicht
   await kr('weiter').click();assert.equal(await p.evaluate(()=>!!olActive()),true);assert.ok(!(await namen()).some(k=>['weiter','farbe'].includes(k)));await leer('lektion')
@@ -42,7 +42,7 @@ async function one(browser,out,width,height,colorScheme,lang){
   await kr('co').click();await p.waitForFunction(()=>KS.L.some(x=>x.k==='frage'));await leer('gegnerOhneTrainer');await p.evaluate(()=>{CO.on=true;setView('gegner')});await p.waitForFunction(()=>PR.data)
   await kr('wahl').click();await p.locator('#pkbody').waitFor();await p.keyboard.press('Escape');await p.locator('#pkbody').waitFor({state:'hidden'});await kr('profil').click();await p.locator('#cpw').waitFor()
   // Endspiele: Die Liste der Stellungen ist die Auswahl selbst
-  await p.evaluate(()=>tvGo('end'));assert.deepEqual(await namen(),['weg']);await leer('endspiel','#endbody');await kr('weg').click();assert.equal(await feld('weg').locator('li').count(),3);await p.evaluate(()=>tvGo('tac'));assert.deepEqual([await p.locator('#bdTool').isVisible(),await namen()],[false,[]],'Andere Seite, nichts bleibt zurück'+at)
+  await p.evaluate(()=>tvGo('end'));assert.deepEqual(await namen(),['weg','liste']);await leer('endspiel');await kr('liste').click();await feld('liste').locator('[data-i="2"]').click();assert.deepEqual(await p.evaluate(()=>[EG.i,!BD.open]),[2,true],'Stellung gewählt'+at);await kr('weg').click();assert.equal(await feld('weg').locator('li').count(),3);await p.evaluate(()=>tvGo('tac'));assert.deepEqual([await p.locator('#bdTool').isVisible(),await namen()],[false,[]],'Andere Seite, nichts bleibt zurück'+at)
   // Partie nachspielen
   await p.evaluate(async()=>{goTab('spielen');await gmPlay({san:['e4','e5','Nf3'],white:'Anna',black:'Ben',result:'1-0',date:'2024',event:'Test'},{side:'w',label:'Profil',back:()=>goTab('trainer')})});await p.waitForFunction(()=>GMR.state==='intro');assert.deepEqual(await namen(),['gmNext','gmAi']);await leer('nachspielen')
   assert.deepEqual(errors,[])

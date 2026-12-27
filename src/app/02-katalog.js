@@ -167,7 +167,9 @@ function repLabel() {
 function pickOpen(o) {
   repLabel();
   document.body.classList.toggle('picking', !!o);
-  $('pickbody').classList.toggle('hide', !o);
+  // Der Katalog liegt im Feld unter den Kreisen. Er öffnet sich, sobald die Ansicht steht.
+  if (o) setTimeout(() => view === 'man' && ksAuf('katalog'));
+  else ksZu();
 }
 
 /* ---------- Bestätigung (Mensch entscheidet) ---------- */
