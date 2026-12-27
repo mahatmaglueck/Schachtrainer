@@ -27,7 +27,7 @@ async function one(browser,out,width,height,theme,lang){
  const fits=async()=>{assert.doesNotMatch(await p.locator('main').innerText(),/\bend\.[a-z]|\{\w\}|undefined/,at);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Passt bei '+at)}
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.evaluate(()=>setView('endspiel'))
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.evaluate(()=>setView('endspiel'))
   // 1 · Die App erkennt, welcher Schritt dran ist
   assert.deepEqual(await p.evaluate(l=>l.map(([id,f])=>endStep(id,new Chess(f+' - - 0 1'))),STEPS),STEPS.map(x=>x[2]))
   // 2 · Je Endspiel vier verschiedene, regelgerechte Stellungen derselben Farbe

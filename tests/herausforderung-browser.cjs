@@ -24,7 +24,7 @@ async function one(browser,out,width,height,theme,lang){
  // Der Gegner steht vor dem Matt, der eigene Turm setzt es
  const ende=won=>p.evaluate(won=>{game.load(won===(side==='w')?'6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1':'r3k3/8/8/8/8/8/5PPP/6K1 b - - 0 1');game.move(won===(side==='w')?'Ra8':'Ra1');thinking=false;afterMove()},won)
  try{
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced&&MEHR.da&&typeof cpOpen==='function')
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&MEHR.da&&typeof cpOpen==='function')
   // Vor dem Ende der Geschichte weiß niemand davon.
   assert.deepEqual([await karte.count(),await p.evaluate(()=>[allOpp().filter(c=>c.wc).length,wcTile().length,'wc' in HJ.s])],[0,[0,0,false]],'Erst nach der Geschichte'+at)
   await p.evaluate(()=>{HJ.s.done.heim1=Date.now()-3*864e5;hjSave()});await heute();await karte.waitFor()

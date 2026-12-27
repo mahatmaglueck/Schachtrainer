@@ -9,7 +9,7 @@ module.exports=async function fuehrung(browser,out){
 async function seite(browser,{width=390,height=844,lang='de',hero=HERO}={}){
  seed({state:{lm:{},endg:{}},hero});const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',locale:'de-DE'}),errors=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message));await p.clock.setFixedTime(new Date(2026,11,27,14))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor({state:'attached'});await p.waitForFunction(()=>HJ.synced);await p.waitForTimeout(250);return{p,errors}
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor({state:'attached'});await p.waitForFunction(()=>HJ.synced);await p.waitForTimeout(250);return{p,errors}
 }
 async function heute(browser,out,width,height,lang){
  const at=` bei ${lang} ${width}`,{p,errors}=await seite(browser,{width,height,lang});try{

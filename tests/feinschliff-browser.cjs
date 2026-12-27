@@ -12,7 +12,7 @@ async function one(browser,width,height){
  const auf=async n=>{await p.evaluate(js=>{pgClear();(0,eval)(js)},SEITEN[n]);await p.waitForTimeout(500)}
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor({state:'attached'});await p.waitForFunction(()=>MEHR.da&&HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor({state:'attached'});await p.waitForFunction(()=>MEHR.da&&HJ.synced)
   const koepfe=new Set()
   for(const n of Object.keys(SEITEN)){await auf(n)
    // 1 · Ganze Sätze sind am Handy mindestens 14 px groß. 12 px gehört kurzen Angaben.
@@ -39,6 +39,12 @@ async function one(browser,width,height){
    for(const [n,sel] of [['trainieren','#today .tdGroup'],['spielen','#spside .tdGroup']]){await auf(n);const r=await p.locator(sel).evaluateAll(g=>g.filter(x=>x.checkVisibility()).map(x=>{const r=x.getBoundingClientRect();return[Math.round(r.top),r.left,r.right]})),rand=await p.evaluate(()=>[...document.querySelectorAll('.kopf')].find(e=>e.checkVisibility()).getBoundingClientRect().right)
     assert.ok(new Set(r.map(x=>x[0])).size<r.length,n+': Reihen nebeneinander '+JSON.stringify(r));for(const y of new Set(r.map(x=>x[0])))assert.ok(Math.abs(Math.max(...r.filter(x=>x[0]===y).map(x=>x[2]))-rand)<2,n+': volle Breite')}
   }
+  // 8 · Endspiel mit Uhr: zwei große Uhren am Brett, die laufende in Gold, nach dem Verlassen sind sie weg
+  const uhr=()=>p.evaluate(()=>{const b=document.querySelector('.bbox').getBoundingClientRect(),f=n=>{const e=document.querySelector(n),r=e.getBoundingClientRect();return{da:e.checkVisibility(),an:e.classList.contains('run'),text:e.querySelector('.lgClock')?.textContent,groesse:parseFloat(getComputedStyle(e.querySelector('.lgClock')||e).fontSize),name:e.querySelector('b')?.textContent,oben:r.top,unten:r.bottom}},o=f('#lgTop'),u=f('#lgBot');return{o,u,passt:o.unten<=b.top+2&&u.oben>=b.bottom-2,titel:document.querySelector('#oprogtx').textContent,breit:document.documentElement.scrollWidth<=innerWidth+1}})
+  await p.evaluate(()=>timedTile().go());await p.waitForFunction(()=>/^0:5\d$/.test(document.querySelector('#lgBot .lgClock')?.textContent));let u=await uhr()
+  assert.ok(u.o.da&&u.u.da&&u.passt&&u.breit,'Uhren über und unter dem Brett'+at+JSON.stringify(u));assert.deepEqual([u.o.an,u.u.an,u.u.name,u.titel],[false,true,'Du','']);assert.ok(u.u.groesse>=22);assert.equal(u.o.text,'1:00')
+  await p.evaluate(()=>{const t=timedEnd;t.x[t.me]=1;timedTick(t)});await p.waitForFunction(()=>timedEnd.result);u=await uhr();assert.deepEqual([u.o.an,u.u.an,u.u.text],[false,false,'0.0'],'Am Ende läuft keine Uhr mehr'+at)
+  await p.locator('#sw [data-v=heute]').click();await p.waitForFunction(()=>view==='heute');assert.equal(await p.locator('.lgBar:visible').count(),0)
   assert.deepEqual(errors,[])
  }finally{await p.close()}
 }

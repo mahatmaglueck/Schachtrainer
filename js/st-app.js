@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'c1d054c8ba') return;
+if (bau === '8193b88785') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -20492,9 +20492,23 @@ return `<section class="tdhero kopf ${cls}" style="--td-scene:url('${esc(hjPic(s
 }
 const APP_SPRINGER =
 'M9 20h10v-2.2c0-1.2-.6-2.3-1.6-3l-1.4-1c-.4-.3-.5-.8-.3-1.2l2.9-5.4c.3-.6.2-1.3-.3-1.7L14.6 2.6c-.4-.4-1-.5-1.5-.3L11 3.4 9.2 2.2c-.4-.3-1-.1-1.1.4L7.6 5 5.3 7.6c-.5.6-.6 1.4-.2 2l.6 1c.4.6 1.2.8 1.8.4L10 9.5l-2.2 4c-.5 1-.6 2.1-.2 3.1L9 20zm-1 1a1 1 0 0 0-1 1v1h14v-1a1 1 0 0 0-1-1H8z';
+const tdProbe = t => t?.action === 'probe' || !!t?.probe;
+function tdProbeHeute() {
+let P = null;
+try {
+P = JSON.parse(ls.get('ot-today', 'null'));
+} catch (e) {
+stErr(e);
+}
+if (P?.d === hjToday() && Array.isArray(P.tasks)) return P.tasks.some(t => tdProbe(t) && !t.done);
+const { probe } = lpLoad();
+return lpFirst() || !!(probe?.active && !probe.finished);
+}
+const tdCoachHTML = name => `<button type="button" id="tdcoachname"><span>${esc(name)}</span> ${tdIc('go')}</button>`;
 function tdKopfHTML(tasks, first) {
 if (!first) return '<p class="tdsub"></p>';
-return `<p class="tdsub"><span${tdHandy() ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
+const probe = tdProbe(first);
+return `${probe ? '<div class="tdsub">' : ''}<p${probe ? '' : ' class="tdsub"'}><span${tdHandy() || probe ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p>${probe ? tdCoachHTML(tdMethod().n) + '</div>' : ''}<button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
 }
 function tdRender() {
 const el = $('today');
@@ -20539,7 +20553,7 @@ ${
 tdHandy()
 ? `<h3 class="vh">${esc(T('tab.today'))}</h3><div class="tdFeed" id="tdFeed"></div>`
 : `<div class="tdcolumns tdHome"><div id="tdNew"></div>
-${first ? tdTrainHTML(tdTrain(tasks, first)) : ''}
+${first && !tdProbe(first) ? tdTrainHTML(tdTrain(tasks, first)) : ''}
 <div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div><div id="tdDuell"></div>
 </div>`
 }
@@ -20549,6 +20563,7 @@ ${first ? tdTrainHTML(tdTrain(tasks, first)) : ''}
 TDL.gezeigt = first?.id;
 tdStreakBind();
 if ($('tdLos')) $('tdLos').onclick = tdLos;
+if (tdProbe(first)) $('tdcoachname').onclick = openCoaches;
 tdListPaint();
 stgApply();
 }
@@ -20842,7 +20857,7 @@ leer && TDL.da
 if ($('tdEnde').__html !== html) $('tdEnde').innerHTML = $('tdEnde').__html = html;
 }
 function tdTrain(tasks, first) {
-if (!first) return null;
+if (!first || tdProbe(first)) return null;
 const co = tdMethod(),
 weak = tdWeak(),
 bild = 'p-' + co.id,
@@ -20873,7 +20888,7 @@ spSetup();
 return {
 id: 'train',
 av: `data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${bild}-${tdMood(tasks, weak)}.jpg),url(${HJ_IMG}${bild}.jpg);--ui-klein:url(${hjKlein(BILD_KLEIN.includes(bild + '-' + tdMood(tasks, weak)) ? bild + '-' + tdMood(tasks, weak) : bild)})"`,
-lineHTML: `<button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button>`,
+lineHTML: tdCoachHTML(tdGuide()),
 tid: 'tdnext',
 t: first.t,
 r: tdTaskMin(first),
@@ -27144,10 +27159,10 @@ go: () => lessonCapture(),
 },
 ];
 }
-function trProbe(first) {
+function trProbe() {
 const s = lpLoad(),
 running = s.probe && !s.probe.finished;
-if (first === 'lpProbe' || !(running || lpPlacement(s))) return [];
+if (tdProbeHeute() || !(running || lpPlacement(s))) return [];
 return [
 {
 id: 'lpProbe',
@@ -27373,7 +27388,7 @@ go: () => wmPage(),
 ...free.filter(x => x.row === 'phases'),
 ],
 ],
-['trRules', T('tr.g.rules'), [...trLessons(), ...trProbe(first), ...free.filter(x => x.row === 'rules')]],
+['trRules', T('tr.g.rules'), [...trLessons(), ...trProbe(), ...free.filter(x => x.row === 'rules')]],
 ['trOdds', T('tr.g.odds'), free.filter(x => x.row === 'odds'), T('jr.unrated')],
 ],
 };
@@ -27451,24 +27466,10 @@ function trainingRender(el, av) {
 tmGmLoad();
 mistLoad();
 const bell = bellPractice,
-repeats = trRepeats(),
 at = document.activeElement;
 if (!TR.back && el.contains(at) && (at.dataset.td || at.id === 'trAll'))
 TR.back = { td: at.dataset.td || '', y: window.scrollY, all: !!at.closest('#trAllW') };
-const state = lpLoad(),
-probe = state.probe,
-running = probe && !probe.finished,
-offer = running || lpPlacement(state);
-const first = bell
-? ['bellPractice', bell.t, bell.s, stT(['Training beginnen', 'Start training'])]
-: offer && (running || (!probe && !repeats.length))
-? [
-'lpProbe',
-T('lp.probe'),
-running && probe.solved ? T('path.count', { n: probe.solved, m: probe.cards.length }) : T('lp.aim'),
-T(running ? 'lp.resume' : 'prof.begin'),
-]
-: null;
+const first = bell ? ['bellPractice', bell.t, bell.s, stT(['Training beginnen', 'Start training'])] : null;
 TR_ALL.first = first?.[0] || '';
 if (trOffen() && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
 const content = trContent(TR_ALL.first),
@@ -27501,7 +27502,6 @@ $('bellPractice').onclick = () => {
 bellPractice = null;
 trainingLaunch({ go: () => studyStart('review', null, bell.position, true) });
 };
-if ($('lpProbe')) $('lpProbe').onclick = lpProbeGo;
 const from = TR.back,
 card = from && el.querySelector(`[data-td="${CSS.escape(from.td)}"]`);
 TR.back = null;
@@ -33416,6 +33416,17 @@ const lgWho = c => {
 const p = LG.full?.[c === 'w' ? 'white' : 'black'];
 return p?.name || (p?.aiLevel ? 'Stockfish' : '?');
 };
+const uhrHTML = (c, name, mehr = '') =>
+`<span><i class="lgCol ${c}" aria-hidden="true"></i><b>${esc(name)}</b>${mehr}</span><span class="lgClock" role="timer" aria-label="${esc(T('ng.time') + ' ' + name)}"></span>`;
+function uhrStand(e, ms, an) {
+e.textContent = ckFmt(ms);
+e.classList.toggle('low', ms < 20000 && an);
+}
+function uhrWeg() {
+const da = !$('lgTop').classList.contains('hide');
+for (const x of ['lgTop', 'lgBot']) $(x).classList.add('hide');
+if (da) blLayout();
+}
 function lgTick() {
 for (const [id, c] of [
 ['lgTop', lgOpp()],
@@ -33423,10 +33434,7 @@ for (const [id, c] of [
 ]) {
 const e = $(id).querySelector('.lgClock'),
 ms = lgLeft(c);
-if (e) {
-e.textContent = ckFmt(ms);
-e.classList.toggle('low', ms < 20000 && LG.on);
-}
+if (e) uhrStand(e, ms, LG.on);
 }
 if (LG.gone) lgCard();
 }
@@ -33441,7 +33449,7 @@ p = LG.full?.[c === 'w' ? 'white' : 'black'];
 el.classList.toggle('hide', !p);
 if (!p) continue;
 el.classList.toggle('run', lgRun() === c);
-el.innerHTML = `<span><i class="lgCol ${c}" aria-hidden="true"></i><b>${esc(lgWho(c))}</b>${p.rating ? ` <small>${esc(p.rating)}${p.provisional ? '?' : ''}</small>` : ''}</span><span class="lgClock" role="timer" aria-label="${esc(T('ng.time') + ' ' + lgWho(c))}"></span>`;
+el.innerHTML = uhrHTML(c, lgWho(c), p.rating ? ` <small>${esc(p.rating)}${p.provisional ? '?' : ''}</small>` : '');
 }
 lgTick0();
 if (were !== $('lgTop').classList.contains('hide')) blLayout();

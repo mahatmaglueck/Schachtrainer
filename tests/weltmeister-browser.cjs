@@ -12,7 +12,7 @@ async function seite(browser,width,height,lang,nc){
  const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',locale:'de-DE'}),errors=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v)},lang)
  await p.route('**/frame*',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replace('"rt":"test"','"rt":"test",'+JSON.stringify(nc).slice(1,-1))})})
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);return{p,errors}
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced);return{p,errors}
 }
 const karte=async p=>{await p.locator('#sw [data-v=train]').click();await alleUebungen(p);await p.locator('#trPhases [data-td=lernpfad]').waitFor();return p.locator('#trPhases [data-td=wm]')}
 async function one(browser,out,width,height,lang){

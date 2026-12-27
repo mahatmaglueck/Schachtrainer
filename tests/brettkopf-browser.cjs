@@ -55,7 +55,7 @@ async function one(browser,out,width,height,theme){
  })
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor()
   // 1 · Überall derselbe Pfeil an derselben Stelle, genau ein Rückweg, Titel daneben
   let place=null
   for(const [name,[open,label,to]] of Object.entries(VIEWS)){

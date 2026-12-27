@@ -468,11 +468,11 @@ function trLessons(kuer) {
     },
   ];
 }
-// Die Lernprobe steht bei den Lernkarten, außer sie steht schon ganz oben.
-function trProbe(first) {
+// Die Lernprobe startet nur an einer Stelle: oben auf „Heute“, solange sie dort dran ist, sonst hier bei den Lernkarten.
+function trProbe() {
   const s = lpLoad(),
     running = s.probe && !s.probe.finished;
-  if (first === 'lpProbe' || !(running || lpPlacement(s))) return [];
+  if (tdProbeHeute() || !(running || lpPlacement(s))) return [];
   return [
     {
       id: 'lpProbe',
@@ -712,7 +712,7 @@ function trContent(first) {
           ...free.filter(x => x.row === 'phases'),
         ],
       ],
-      ['trRules', T('tr.g.rules'), [...trLessons(), ...trProbe(first), ...free.filter(x => x.row === 'rules')]],
+      ['trRules', T('tr.g.rules'), [...trLessons(), ...trProbe(), ...free.filter(x => x.row === 'rules')]],
       ['trOdds', T('tr.g.odds'), free.filter(x => x.row === 'odds'), T('jr.unrated')],
     ],
   };
@@ -796,26 +796,12 @@ function trainingRender(el, av) {
   tmGmLoad();
   mistLoad();
   const bell = bellPractice,
-    repeats = trRepeats(),
     at = document.activeElement;
   // Beim Nachladen im Hintergrund bleibt der Fokus auf derselben Karte.
   if (!TR.back && el.contains(at) && (at.dataset.td || at.id === 'trAll'))
     TR.back = { td: at.dataset.td || '', y: window.scrollY, all: !!at.closest('#trAllW') };
-  const state = lpLoad(),
-    probe = state.probe,
-    running = probe && !probe.finished,
-    offer = running || lpPlacement(state);
-  // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
-  const first = bell
-    ? ['bellPractice', bell.t, bell.s, stT(['Training beginnen', 'Start training'])]
-    : offer && (running || (!probe && !repeats.length))
-      ? [
-          'lpProbe',
-          T('lp.probe'),
-          running && probe.solved ? T('path.count', { n: probe.solved, m: probe.cards.length }) : T('lp.aim'),
-          T(running ? 'lp.resume' : 'prof.begin'),
-        ]
-      : null;
+  // Vorrang hat nur der Übungslink einer Erinnerung. Die Lernprobe startet auf „Heute“ (tdProbe, 40-heute.js).
+  const first = bell ? ['bellPractice', bell.t, bell.s, stT(['Training beginnen', 'Start training'])] : null;
   TR_ALL.first = first?.[0] || '';
   if (trOffen() && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
   const content = trContent(TR_ALL.first),
@@ -849,7 +835,6 @@ function trainingRender(el, av) {
       bellPractice = null;
       trainingLaunch({ go: () => studyStart('review', null, bell.position, true) });
     };
-  if ($('lpProbe')) $('lpProbe').onclick = lpProbeGo;
   // Vom Brett zurück: dieselbe Karte, dieselbe Stelle.
   const from = TR.back,
     card = from && el.querySelector(`[data-td="${CSS.escape(from.td)}"]`);

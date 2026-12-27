@@ -12,7 +12,7 @@ module.exports=async function circles(browser,out){
   try{
    await p.route(/\/api\/games\?source=trainer/,r=>r.fulfill({json:{games:GAMES,total:GAMES.length}}))
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',coach:'erna','coach-on':'1'}))localStorage.setItem('ot-'+k,v);Object.defineProperty(navigator,'bluetooth',{configurable:true,value:{requestDevice:async()=>{throw new DOMException('x','NotFoundError')}}})},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.evaluate(()=>{window.__SERVER=true;return loadOppResults()});await p.waitForFunction(()=>SP.gegen)
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.evaluate(()=>{window.__SERVER=true;return loadOppResults()});await p.waitForFunction(()=>SP.gegen)
    const start=()=>p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');draw()});await start();await p.locator('#spKreise [data-krmehr]').waitFor()
    // 1 · Zu sehen sind Tipp, Zurück und Mehr. Im Menü: Teilen, Notizen, Lottes Partien (neueste zuerst, höchstens zwölf), Trainer, Brett, Remis, Aufgeben
    const offen=()=>p.evaluate(()=>[...document.querySelectorAll('#spKreise button')].filter(b=>b.getClientRects().length).map(b=>b.id||'mehr')),mehr=p.locator('#spKreise [data-krmehr]'),kn=k=>p.locator('#spKreise [data-kr="'+k+'"]')

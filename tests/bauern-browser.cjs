@@ -16,7 +16,7 @@ async function one(browser,out,width,height,theme,lang){
  await p.route('**/api/gm/struct/**',r=>stat===500?r.fulfill({status:502,json:{}}):r.fulfill({json:stat}));await p.route('**/api/gm/line**',r=>r.fulfill({json:{ready:false,plies:[],games:{}}}))
  await p.route('**/api/gm/game/**',r=>r.fulfill({json:{id:'vorbild1',white:'Carlsen, Magnus',black:'Caruana, Fabiano',white_id:1,black_id:2,result:'1-0',date:'2024.05.01',event:'x',san:'d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5'.split(' '),eval:[20,20,20,20,20,20,20,20],pgn:'',source:{},url:''}}))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
  const shot=x=>out&&p.screenshot({path:path.join(out,`bauern-${x}-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true}),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o])
  const fits=async w=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,w+' passt bei '+at);assert.doesNotMatch(await p.locator('main').innerText(),/\b(bs|tr)\.[a-z]|\{\w\}|undefined|NaN/,w+' '+at);assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.pg:not(.hide) .btn')].filter(b=>b.getClientRects().length&&(b.getBoundingClientRect().height<44||b.scrollWidth>b.clientWidth+1)).map(b=>b.textContent)),[],w+' '+at)}
  return async()=>{try{

@@ -3426,7 +3426,7 @@ function checkAtlas(w,lang){
  }});
  const url='http://127.0.0.1:'+server.address().port+'/frame';dom=await JSDOM.fromURL(url,options('de'));
  const w=dom.window,ev=s=>w.eval(s),click=id=>{const e=w.document.querySelector(id);assert.ok(e,'Missing '+id);e.click()};
- await wait(()=>w.document.querySelector('#tdgo')&&w.eval('MEHR.da'));assert.equal(errors.length,0,errors.join('\n'));
+ await wait(()=>w.document.querySelector('#tdLos')&&w.eval('MEHR.da'));assert.equal(errors.length,0,errors.join('\n'));
  assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['tournament','lichess','chesscom','nextcloud']);
  assert.equal(ev('spPlats()[0].t'),'Turnier');
  assert.equal(ev('spPlats()[0].u'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
@@ -3608,7 +3608,7 @@ function checkAtlas(w,lang){
  dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
-  await wait(()=>lw.document.querySelector('#tdgo')&&lw.eval('MEHR.da'));
+  await wait(()=>lw.document.querySelector('#tdLos')&&lw.eval('MEHR.da'));
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
   for(const key of ['bell.quiet','bell.until','tour.save']){
    assert.ok(d.t[key]&&d.t[key]!==key,lang+' '+key)

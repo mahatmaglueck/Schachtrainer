@@ -9,7 +9,7 @@
 | Reihenfolge | Inhalt | Verhalten |
 |---|---|---|
 | **Alle Übungen** (`trAll`, klappt auf der Seite auf) | Die Reihen 1 bis 6 dieser Tabelle | Von „Trainieren“ einen Tipp entfernt, nach Themen sortiert, nichts gesperrt. Zurück von einer Übung führt zur selben Karte. |
-| Oben, nur wenn etwas Vorrang hat | Übungslink einer Erinnerung, sonst eine angefangene Lernprobe, sonst die erste Lernprobe, solange nichts fällig ist | Der Seitenkopf mit Trainerbild und genau einer goldenen Aktion (`.trStart`). Sonst steht dort nichts, die Lernprobe liegt als Karte bei den Lernkarten (`trProbe`). |
+| Oben, nur wenn etwas Vorrang hat | Übungslink einer Erinnerung | Der Seitenkopf mit Trainerbild und genau einer goldenen Aktion (`.trStart`). Sonst steht dort die Empfehlung (`trAdvice`). Die Lernprobe startet auf „Heute“; nur wenn sie dort nicht dran ist, liegt sie als Karte bei den Lernkarten (`trProbe`). |
 | 1 · Wiederholen (`#trRepeat`) | Fällige Eröffnungen, Stellungen mit Hilfe, wieder aufgenommene Aufgaben, Endspiele mit Hilfe | Höchstens zehn, am längsten Fälliges zuerst. Jede Karte zeigt ihre Stellung und öffnet sie direkt. Ohne fällige Wiederholung entfällt die Reihe. |
 | 2 · Aus deinen Partien (`#trGames`) | **Deine Fehler**, Partieanalyse, **Gegner** | Mit ausgewerteten Partien öffnet „Deine Fehler“ die Sammlung als Seite (`mistPage`), sonst wie bisher die Übung mit Hinweis. Die Partieanalyse öffnet „Partien“ im Profil. „Gegner“ fragt zuerst, gegen wen, und öffnet dessen Seite mit der Reihe „Üben“. |
 | 3 · Taktik (`#trTactics`) | Bunt gemischt, 2 bis 8 Züge, GM-Züge, freie Motive, Zeitdruck | Wertung nach dem ersten gewerteten Versuch, gelöste Aufgaben je Länge. |
@@ -148,7 +148,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |
 |---|---|---|---|
 | Heute | Was kann ich heute tun? | Begrüßung und nächste Übung mit Start | Weitere Aufgaben des Tages, „Wartet auf dich“, „Nur für kurze Zeit“, Reise |
-| Trainieren | Was möchte ich verbessern? | Fällige Wiederholungen, sonst die Lernprobe | Reihen: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Gewählte Übung am Brett |
+| Trainieren | Was möchte ich verbessern? | Eine Empfehlung mit Grund | Reihen: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Spielbereiter Gegner oder laufende Partie | Reihen: Bots, Gegner, Plattformen. Farbe, Bedenkzeit, Fernschach und Turnier |
 | Reise | Wie geht es weiter? | Karte und nächster Schritt mit der einzigen goldenen Aktion | Reihen: Hauptgeschichte (am Ende das Reisetagebuch), Saison, Minispiele |
 | Profil | Was kann diese Person? | Kopf mit einer Hauptaktion, Reihen Überblick und Partien, bei allen anderen auch Üben | Karten: Spielstärke, Eröffnungen, Taktik, Endspiele, Verlauf, Erfolge |
@@ -248,7 +248,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - **Menschlichkeit** (`65d-menschlich.js`, `/api/human`, `lib/Service/Humanness.php`): Prozentzahl am Profilbild (`hmPct`), im Profil als Streifen im Bild (`hmStrip`, ohne genug Partien „– %“), sonst als Schild am unteren Rand. Nur die Zahl, keine Erklärung. Karte mit Zahl und Verlauf auf fester Skala von 0 bis 100 im eigenen Profil und bei Bots. Kein Knopf, keine Meldung.
 - **Eröffnungen** (`66c-lernpfad.js`, eine Seite seit 1.95.9): die vier Repertoire-Eröffnungen, jede klappt an Ort und Stelle auf und zeigt vier Schritte mit einem Satz Begründung. Golden ist nur der nächste, alle anderen bleiben frei wählbar. Der Stand kommt aus gespeicherten Übungen. Gezeigte Lösungen und Endspiele mit Hilfe zählen nicht. Darunter führen zwei Zeilen zu den Bauernstrukturen und zum Katalog. Dieselbe Seite öffnet der Kreis am Brett (`rep`) und klappt dort die Eröffnung auf, die gerade am Brett steht. Eine zweite Liste gibt es nicht. Prüfung: `tests/lernpfad-browser.cjs`.
 - **Grundsätze zu Fehlern** (`66d-grundsatz.js`): Genannt wird eine Grundsatz nur, wenn der Zug mindestens 20 Prozentpunkte Gewinnchance gekostet hat und die Stellung den Verstoß zeigt. Sonst schweigt der Trainer. Höchstens zwei je Partie, die teuersten zuerst, statt der Zahl der Patzer. Auf der Ergebniskarte steht nur der teuerste, der zweite unter „Mehr“. Zurückgenommene Züge zählen nicht, Partien ohne Trainer und Prüfungen auch nicht. Prüfung: `tests/grundsatz-browser.cjs` mit `tests/grundsatz-fixture.json`.
-- **Empfehlung auf „Trainieren“** (`trAdvice`): Oben steht genau ein Vorschlag mit Bild, Grund und dem einzigen goldenen Knopf. Eine Erinnerung, eine angefangene oder die erste Lernprobe gehen vor. Sonst in dieser Reihenfolge: Misslungenes, Fälliges, eigener Partiefehler, belegte Schwäche (`tdPractice`), offenes Endspiel, Eröffnung, Lernkarten. Jeder Grund stammt aus gespeicherten Ergebnissen. Was oben steht, fehlt in „Wiederholen“. Die Bretter der Auswahl darunter sind gedämpft, Texte nicht.
+- **Empfehlung auf „Trainieren“** (`trAdvice`): Oben steht genau ein Vorschlag mit Bild, Grund und dem einzigen goldenen Knopf. Eine Erinnerung geht vor. Sonst in dieser Reihenfolge: Misslungenes, Fälliges, eigener Partiefehler, belegte Schwäche (`tdPractice`), offenes Endspiel, Eröffnung, Lernkarten. Jeder Grund stammt aus gespeicherten Ergebnissen. Was oben steht, fehlt in „Wiederholen“. Die Bretter der Auswahl darunter sind gedämpft, Texte nicht.
 - **Schritt im Kapitel** (`.hjbtns`): Der Knopf der laufenden Szene haftet am unteren Rand der Szene, auf dem Handy über der Navigation. Es gibt ihn nur einmal.
 - **Profil** (`prNextCard`): Oben steht nur, was geschafft ist, ohne Aufforderung. Die nächste Aufgabe des Tagesplans ist die erste Karte unter „Üben“. Das Profil liest den Plan nur, angelegt wird er auf „Heute“. Nach dem letzten Schritt entfällt die Karte.
 - **Reiter öffnen oben**, unabhängig vom Scrollstand der vorigen Seite. Prüfung für alle vier Punkte: `tests/empfehlung-browser.cjs`.
@@ -568,6 +568,8 @@ Das Bild der offenen Szene bleibt oben stehen (`.mitB`), der Text gleitet dahint
 - **Nichts schaut halb herein.** Im Feed von „Heute“ sieht man von der kleinen Kachel erst etwas, wenn man sie holt.
 - **Am Rechner stehen die Reihen von „Trainieren“ und „Spielen“ nebeneinander**, jede so breit wie ihre Karten, zusammen so breit wie der Kopf. Auf „Spielen“ folgen die Plattformen dort direkt auf die Gegner. Die Karten behalten ihre Größe. „Alle Übungen“ sind dort immer offen (`trOffen`), die Zeile zum Aufklappen gibt es nur am Handy.
 - Grün gehört nicht zum Design, auch nicht für geübte Tage.
+- **Die Lernprobe startet an genau einer Stelle** (Entscheidung von René, 28.12.2026): oben auf „Heute“ (`tdProbe`). So lange entfällt „Dein Training“, der Trainer lässt sich im Kopf wählen. „Trainieren“ zeigt sie nicht noch einmal (`tdProbeHeute`).
+- **Uhren stehen groß am Brett** (Entscheidung von René, 28.12.2026): oben der Gegner, unten du, die laufende in Gold, unter 20 Sekunden mit rotem Rand. Partien auf Lichess und das Endspiel mit Uhr nutzen dieselbe Leiste (`uhrHTML`). Unter dem Titel steht keine Zeit.
 
 Geprüft in `tests/feinschliff-browser.cjs`.
 
@@ -815,7 +817,7 @@ Vorgaben und Lernpartie stehen ausschließlich unter „Trainieren“ → „Üb
 - Ein erreichter Meilenstein behält sein Datum. Für die spätere Anwendung nur belegte Chancen aus den letzten fünf auswertbaren Partien innerhalb von 28 Tagen zeigen. Ohne spätere Gelegenheit keine Quote anzeigen.
 
 ### Freie Lernkarten und Nachweise
-- Die drei Unterrichtstasten und beide Kartengruppen bleiben auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar. Eine angefangene Lernprobe steht oben auf Trainieren und im Tagesplan auf „Heute“.
+- Die drei Unterrichtstasten und beide Kartengruppen bleiben auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar. Eine angefangene Lernprobe steht oben auf „Heute“ und nur dort.
 - Freie Runden verwenden das Hauptbrett. Zurück führt zum Training. Eine freie Runde ändert weder die Taktikwertung noch die Position einer pausierten Lernprobe. Eigene Aufgaben aus Partien haben weiterhin ihren eigenen Einstieg.
 - Eine vorläufige Einordnung öffnet Folgeübungen. Für aktuelle Sicherheit zählen die letzten Versuche einschließlich Wiederholungen. Bei Auffrischungsbedarf bleiben frühere Freischaltungen erhalten. Kein Nachweis aus vorgegebenen Zielfeldern.
 - Vergleiche aus Partien nur für tatsächlich erkannte Motive und hinreichend viele Gelegenheiten auf beiden Seiten des Vergleichs. Fehlende Daten explizit kennzeichnen.

@@ -46,7 +46,7 @@ async function one(browser,out,width,height,theme){
    return{id:e.querySelector('[data-game]')?'mini-'+e.querySelector('[data-game]').dataset.game:id?id+(e.querySelector('[data-lws],[data-bs],[data-mistgo],[data-gr],[data-lw]')?.dataset[{'lws-':'lws','bs-':'bs','mist-':'mistgo','gr-':'gr',lw:'lw'}[id]]??i):e.querySelector('[data-td]')?.dataset.td||e.dataset.td||e.dataset.act,art,n,t:e.querySelector('.tdtx b,h3')?.textContent||'',own:m?pcs.length:0,sign:art==='zeichen'?a.querySelector('svg').innerHTML:''}
   }).filter(Boolean),[sel,id]);assert.ok(L.length,ort+' ist leer: '+errors.join()+await p.evaluate(()=>view+' '+document.querySelector('main').innerText.slice(0,200)));for(const x of L)seen.push({ort,...x})}
  try{
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   await p.evaluate(()=>{const s=lpLoad();LP_PLACE.forEach(([id])=>{s.skills[id]={attempts:[],probe:true,placed:true}});s.probe={cards:[],solved:6,right:6,finished:hjToday(1),level:1000};s.minutes=10;lpStore(s);ls.set('ot-today','null')
    const D=864e5,t=Date.now(),lm={};REP.slice(0,2).forEach((r,i)=>{lm[r.line.name]={n:1,learning:{[r.side+':3']:{seen:true,guided:true,days:['a'],box:1,due:t-i*D-1000,attempts:[]}}}});ls.set('ot-lm',JSON.stringify(lm));ls.set('ot-endg',JSON.stringify({[ENDG[1].id]:{help:true}}))
    HJ.s.study={intro:hjToday(5),review:{hold:{id:'holdC',day:hjToday(1)}}};HJ.s.riv={kai:{lv:0,next:1}};HJ.s.opp={kai:{w:1,last:1}};SP.c='vera'

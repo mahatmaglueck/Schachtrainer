@@ -425,6 +425,18 @@ const lgWho = c => {
   const p = LG.full?.[c === 'w' ? 'white' : 'black'];
   return p?.name || (p?.aiLevel ? 'Stockfish' : '?');
 };
+/* Uhren am Brett: oben der Gegner, unten du. Die laufende ist golden. Dieselbe Leiste trägt auch das Endspiel mit Uhr (62-zeitendspiel.js). */
+const uhrHTML = (c, name, mehr = '') =>
+  `<span><i class="lgCol ${c}" aria-hidden="true"></i><b>${esc(name)}</b>${mehr}</span><span class="lgClock" role="timer" aria-label="${esc(T('ng.time') + ' ' + name)}"></span>`;
+function uhrStand(e, ms, an) {
+  e.textContent = ckFmt(ms);
+  e.classList.toggle('low', ms < 20000 && an);
+}
+function uhrWeg() {
+  const da = !$('lgTop').classList.contains('hide');
+  for (const x of ['lgTop', 'lgBot']) $(x).classList.add('hide');
+  if (da) blLayout();
+}
 function lgTick() {
   for (const [id, c] of [
     ['lgTop', lgOpp()],
@@ -432,10 +444,7 @@ function lgTick() {
   ]) {
     const e = $(id).querySelector('.lgClock'),
       ms = lgLeft(c);
-    if (e) {
-      e.textContent = ckFmt(ms);
-      e.classList.toggle('low', ms < 20000 && LG.on);
-    }
+    if (e) uhrStand(e, ms, LG.on);
   }
   if (LG.gone) lgCard();
 }
@@ -450,7 +459,7 @@ function lgBars() {
     el.classList.toggle('hide', !p);
     if (!p) continue;
     el.classList.toggle('run', lgRun() === c);
-    el.innerHTML = `<span><i class="lgCol ${c}" aria-hidden="true"></i><b>${esc(lgWho(c))}</b>${p.rating ? ` <small>${esc(p.rating)}${p.provisional ? '?' : ''}</small>` : ''}</span><span class="lgClock" role="timer" aria-label="${esc(T('ng.time') + ' ' + lgWho(c))}"></span>`;
+    el.innerHTML = uhrHTML(c, lgWho(c), p.rating ? ` <small>${esc(p.rating)}${p.provisional ? '?' : ''}</small>` : '');
   }
   lgTick0();
   // Die Leisten brauchen Platz: Brettgröße am Rechner neu messen.

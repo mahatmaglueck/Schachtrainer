@@ -14,7 +14,7 @@ const HELD={xp:0,done:{},pro:1,stgV:1,stg:0,from:'new'}
 async function open(browser,width,height,theme,lang){
  const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'});p.errors=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>p.errors.push(e.stack||e.message))
  await p.addInitScript(([l,h])=>{for(const [k,v] of Object.entries({lang:l,view:'heute',fx:'aus',hero:h}))localStorage.setItem('ot-'+k,v)},[lang,JSON.stringify(HELD)])
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();return p
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();return p
 }
 const ready=p=>p.waitForFunction(()=>TC.state==='try'&&!TC.busy&&!!TC.p?.lp)
 const lies=p=>p.evaluate(()=>{const e=document.querySelector('#otext [data-auf]');if(!e)return null;const r=e.getBoundingClientRect(),t=e.closest('p'),b=t.closest('.cotx,.obtx')

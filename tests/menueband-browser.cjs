@@ -34,7 +34,7 @@ async function one(browser,out,width,height,colorScheme,lang,namen){
   try{
    await p.route('**/api/tactics/status',r=>r.fulfill({json:{count:5,user:{rating:1000,n:3},job:{}}}));await p.route('**/api/tactics/next?**',r=>r.fulfill({json:{id:puzzle[0],fen:puzzle[1],moves:puzzle[2],rating:puzzle[3],themes:puzzle[4],themes_de:['Gabel']}}));await p.route('**/api/tactics/result',r=>r.fulfill({json:{rating:1010,delta:10}}))
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
    await p.evaluate(`(async()=>{const warte=ms=>new Promise(r=>setTimeout(r,ms));${ANSICHT[n]}})()`);await p.waitForFunction(()=>[...document.querySelectorAll('#board cg-board,#zboard cg-board')].some(e=>e.getClientRects().length));await p.waitForTimeout(150)
    const r=await p.evaluate(n=>{
     const v=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().width>1,band=[...document.querySelectorAll('#spKreise,#zkreise')].find(v);if(!band)return{band:false}

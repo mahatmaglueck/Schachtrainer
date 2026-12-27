@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("c1d054c8ba");
+mehrPasst("8193b88785");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -7890,10 +7890,32 @@ EG.state = 'clock';
 flip = t.me === 'b';
 t.last = Date.now();
 t.timer = setInterval(() => timedTick(t), 200);
+timedUhren(t);
 draw();
 timedTick(t);
 timedSave();
 if (EG.g.turn() !== t.me) timedReply(t);
+}
+function timedUhren(t) {
+for (const [id, c] of [
+['lgTop', t.me === 'w' ? 'b' : 'w'],
+['lgBot', t.me],
+]) {
+$(id).innerHTML = uhrHTML(c, c === t.me ? T('chat.you') : T(c === 'w' ? 'own.white' : 'own.black'));
+$(id).classList.remove('hide');
+}
+blLayout();
+}
+function timedStand(t) {
+const an = c => !t.result && EG.g.turn() === c;
+for (const [id, c] of [
+['lgTop', t.me === 'w' ? 'b' : 'w'],
+['lgBot', t.me],
+]) {
+$(id).classList.toggle('run', an(c));
+const e = $(id).querySelector('.lgClock');
+if (e) uhrStand(e, t.x[c], !t.result);
+}
 }
 function timedSave() {
 if (!timedEnd) return;
@@ -7907,6 +7929,7 @@ timedTick(t);
 timedSave();
 clearInterval(t.timer);
 timedEnd = null;
+uhrWeg();
 }
 window.addEventListener('pagehide', () => {
 if (timedEnd) {
@@ -7928,8 +7951,7 @@ const side = EG.g.turn(),
 now = Date.now();
 t.x[side] = Math.max(0, t.x[side] - Math.max(0, now - t.last));
 t.last = now;
-const show = c => T(c === 'w' ? 'own.white' : 'own.black') + ' ' + Math.ceil(t.x[c] / 1000) + ' s';
-$('oprogtx').textContent = show('w') + ' · ' + show('b');
+timedStand(t);
 if (t.x[side] > 0) return true;
 timedFinish(t, side === t.me ? trRaw('Remis') : trRaw('Zeit abgelaufen – du gewinnst!'));
 return false;
@@ -7938,6 +7960,8 @@ function timedCard() {
 const t = timedEnd;
 $('otitle').textContent = trRaw(t.x.label);
 $('otrack').replaceChildren();
+$('oprogtx').textContent = '';
+timedStand(t);
 $('onum').textContent = '';
 $('olabel').textContent = t.result || trRaw('Setz matt');
 $('oside').textContent = T(t.me === 'w' ? 'own.white' : 'own.black');

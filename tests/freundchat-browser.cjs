@@ -9,7 +9,7 @@ module.exports=async function freundchat(browser){
   try{
    await p.route('**/index.php/avatar/**',r=>{bilder.push(new URL(r.request().url()).pathname);return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#b08458"/></svg>'})})
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
    await p.evaluate(()=>{
     window.__SERVER=true;localStorage.setItem('ot-konto','rene');window.__NC=Object.assign({},window.__NC,{talk:true,uid:'rene',webroot:''})
     const d={id:41,my:'w',opp:"anna o'neil",oppName:'Anna',white:'René',black:'Anna',uci:['e2e4','e7e5','g1f3'],status:'active',myTurn:false,link:'https://cloud.example/apps/schachtrainer/match/41'}

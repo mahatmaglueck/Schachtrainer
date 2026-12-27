@@ -16,7 +16,7 @@ async function one(browser,out,width,height,theme,lang){
  let asked=0,human=HUMAN
  await p.route('**/api/hero/board',r=>r.fulfill({json:{list:LIST}}));await p.route('**/api/human',r=>{asked++;return r.fulfill({json:human})})
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v)},lang)
- const open=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced&&typeof cpOpen==='function');await p.evaluate(()=>hjBoard())}
+ const open=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&typeof cpOpen==='function');await p.evaluate(()=>hjBoard())}
  const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),shot=x=>out&&p.screenshot({path:path.join(out,`menschlich-${x}-${lang}-${width}.png`)})
  const zu=()=>p.evaluate(()=>document.querySelectorAll('#cpw').forEach(w=>w.__close?.()))
  // Das Profil zeichnet sich nach, sobald Daten kommen. click() scrollt selbst hin und sucht die Karte dabei neu.

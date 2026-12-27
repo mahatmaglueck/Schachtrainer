@@ -24,7 +24,7 @@ module.exports=async function analysestimmen(browser){
   const p=await browser.newPage({viewport:{width:390,height:750},reducedMotion:'reduce',locale:'de-DE'}),errors=[],heard=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   await p.route('**/audio/de/*',r=>{const id=new URL(r.request().url()).pathname.split('/').pop().replace('.mp3','');if(/-k/.test(id)&&r.request().resourceType()==='media'&&heard.at(-1)!==id)heard.push(id);return r.fulfill({contentType:'audio/wav',body:WAV})})
   await p.addInitScript(c=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',coach:c}))localStorage.setItem('ot-'+k,v)},coach)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent(JSON.stringify(ui)));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent(JSON.stringify(ui)));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   await p.evaluate(ids=>{for(const id of ids)VL_FILES[id]='abc'},Object.keys(SAGT));await p.mouse.click(2,2)
   // Erst abwarten, dass die App die Karte gelesen hat, dann bis zur Stille.
   const say=async()=>{await p.waitForFunction(()=>{const e=document.querySelector(VLB_CARD);return!!e&&VLB.seen.coach===vlWho(e.dataset.voice)+'|'+vlRead(e)});await p.waitForFunction(()=>!VL.say&&!VLB.q.length);return heard.splice(0).map(id=>SAGT[id])}

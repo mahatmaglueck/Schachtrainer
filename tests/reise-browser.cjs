@@ -21,7 +21,7 @@ module.exports=async function journey(browser,out){
    return out})
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
    await p.evaluate(()=>{HJ.s.elo=800;SP.c='vera'});await p.locator('#sw [data-v="held"]').click();await p.locator('#hjAtlas .stop.hero').waitFor();await p.waitForTimeout(150)
    // 1 · Karte oben, drei Reihen darunter: Hauptgeschichte, Saison, Minispiele. Keine Kachel dazwischen, der Held selbst führt weiter.
    assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrSpecial','jrSide'])

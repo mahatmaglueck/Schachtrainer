@@ -22,7 +22,7 @@ async function one(browser,out,state,width,height,theme,lang){
  await p.route('**/api/state',async r=>{if(r.request().method()==='PUT'){const j=r.request().postDataJSON();st[j.k]=j.v}await r.fulfill({json:st}).catch(()=>{})})
  await p.addInitScript(l=>localStorage.setItem('ot-lang',l),lang)
  try{
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   // Lernprobe und eigene Lösungen wie nach echtem Üben. Thema 1 ist nur abgeleitet, eine Lösung mit Hilfe und eine alte zählen nicht.
   if(state==='tag'||state==='woche')await p.evaluate(n=>{const s=lpLoad();LP_PLACE.slice(0,n).forEach(([id])=>{s.skills[id]={attempts:[],probe:true,placed:true}});s.skills[1]={attempts:[],placed:true};s.skills[10]={attempts:[{ok:false,day:hjToday(),time:Date.now()}]};lpStore(s)
    for(let i=0;i<n;i++)tdEvent('lp',{key:'x'+i,grade:3,outcome:'ok'});tdEvent('lp',{key:'h',grade:2,outcome:'help'});tdEvent('tac',{puzzle:'c',themes:[],result:'clean'});tdEvent('tac',{puzzle:'r',themes:[],result:'retry'})
@@ -34,7 +34,7 @@ async function one(browser,out,state,width,height,theme,lang){
   // Die Woche: geübte Tage tragen einen Haken und fallen stärker auf als leere.
   const week=await p.locator('#growWeek .trWeek i').evaluateAll(a=>a.map(e=>[!!e.querySelector('svg'),getComputedStyle(e).backgroundColor]));assert.equal(week.length,7);assert.equal(week.filter(x=>x[0]).length,{neu:0,tag:1,woche:5,minus:0}[state],at+' (gespielte Partien zählen als Übungstag)')
   if(state==='woche')assert.notEqual(week.find(x=>x[0])[1],week.find(x=>!x[0])[1])
-  if(de)assert.match(text,{neu:/^Deine ersten Schritte Ab heute wächst hier/,tag:/^Das hast du geschafft An 1 von 7 Tagen geübt.*Matt in einem Zug · Ungedeckte Figur erkennen/,woche:/An 5 von 7 Tagen geübt.*Matt in zwei Zügen.*Lotte, Ben.*seit dem/,minus:/Schön, dass du wieder da bist\..*Elo 1002.*Die Gambit-Brücke/}[state])
+  if(de)assert.match(text,{neu:/^Deine ersten Schritte Ab heute wächst hier/,tag:/^Das hast du geschafft An 1 von 7 Tagen geübt.*Matt in einem Zug · Ungedeckte Figur erkennen/,woche:/An 5 von 7 Tagen geübt.*Matt in zwei Zügen.*Lotte, Ben.*seit dem/,minus:/Schön, dass du wieder da bist\.(?!.*Elo).*gewertete Partien gespielt 14.*Die Gambit-Brücke/}[state])
   // Oben steht nie, was noch fehlt. Der Hinweis bleibt unter „Deine Entwicklung“.
   const missing=await p.evaluate(()=>T('prof.trend.missing',{n:3}));assert.equal((await p.locator('#prMine').innerText()).includes(missing),false)
   // Gleiche Breite wie jede andere Seite, auch ohne Daten

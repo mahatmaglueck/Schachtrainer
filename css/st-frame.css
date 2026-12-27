@@ -1729,6 +1729,7 @@ piece.fading {
 #hjAtlas .stop b{overflow-wrap:anywhere}
 @media(max-width:620px){#hjAtlas .stop b{max-width:108px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 #tdcoachname{position:relative}#tdcoachname::after{content:'';position:absolute;inset:calc(var(--sp-3) * -1) 0}
+.kopf .tdsub>p{margin:0}.kopf #tdcoachname{color:var(--art-amber70bb);font-weight:var(--fw-r);max-width:100%}.kopf #tdcoachname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tdcoachname svg{flex:none;width:16px;height:16px;vertical-align:middle;transform:rotate(90deg)}
 #today .tdco #tdcoachname.stgl{opacity:1;filter:none;cursor:default}
 #today .tdco .stgl:after,#today .tdco .stgl svg{display:none}

@@ -13,7 +13,7 @@ async function one(browser,out,width,height,theme,lang){
  p.setDefaultTimeout(8000);p.on('pageerror',e=>{errors.push(e.stack||e.message);if(process.env.LAUT)console.log('SEITE',e.stack)})
  try{
   await p.addInitScript(fake);await p.addInitScript(()=>{window.__wach=[];Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async()=>{const w=new EventTarget();w.weg=()=>w.dispatchEvent(new Event('release'));w.release=async()=>w.weg();__wach.push(w);return w}}})});await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'0'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   // Hilfen im Browser: B.stell(fen) stellt alles auf, B.nimm und B.setz bewegen einzelne Figuren, B.lichter liest, was leuchtet
   await p.evaluate(()=>{
    const Z='.qkbpnRPrBNQK',nr=f=>(8-+f[1])*8+7-'abcdefgh'.indexOf(f[0]);let dreh=false

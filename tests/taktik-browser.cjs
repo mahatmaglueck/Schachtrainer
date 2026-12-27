@@ -33,7 +33,7 @@ async function one(browser,out,width,height,theme,lang){
  const ready=n=>p.waitForFunction(n=>mode==='tactic'&&TC.state==='try'&&!TC.busy&&TC.sol.length===2*n,n)
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
   await p.evaluate(async()=>{TV.data=await api('/api/insights')});await train();await p.locator('#trTactics').waitFor()
   // 1 · Eigene Reihe, aufsteigend. Ohne geladene Großmeisterpartien keine leere Karte.
   assert.deepEqual((await row()).slice(0,5),['free-taktik','moves-2','moves-3','moves-5','moves-8']);assert.ok((await row()).slice(5).every(x=>/^trip-|^speed$/.test(x)));assert.equal(await p.locator('[data-td=free-taktik]').count(),1);assert.deepEqual(await fits(),[],at)

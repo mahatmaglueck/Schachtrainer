@@ -11,7 +11,7 @@ module.exports=async function richtung(browser,out){
   try{
    await p.route('**/api/games/7',r=>r.fulfill({json:{id:7,pgn:'[Event "Test"]\n[White "Ada"]\n[Black "Ben"]\n[Result "*"]\n\n1. f3 e5 2. g4 Nc6 *',my_color:'b'}}))
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
    const box=s=>p.locator(s).evaluate(e=>{const r=e.getBoundingClientRect();return{t:Math.round(r.top),b:Math.round(r.bottom)}}),low=()=>p.evaluate(()=>{const n=document.querySelector('#sw').getBoundingClientRect();return n.top>innerHeight/2?n.top:innerHeight})
    const shot=name=>out&&p.screenshot({path:path.join(out,`richtung-${name}-${width}.jpg`),quality:84})
    // 1 · Profil: Bild, Spruch und alles Geschaffte auf einen Blick, auch mit vier Fakten. Danach kommt der Überblick, keine Aufgabe.

@@ -13,7 +13,7 @@ module.exports=async function play(browser,out){
   const card=id=>p.locator(`#spside [data-td="${id}"]`),ids=g=>p.locator(`#${g} [data-td]`).evaluateAll(b=>b.map(x=>x.dataset.td)),shelf=g=>p.locator(`#${g} .tdShelf`),left=g=>shelf(g).evaluate(e=>e.scrollLeft)
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
    await p.evaluate(DAY=>{
     const now=Math.floor(Date.now()/1000),G=(source,opp,result,my_color,d)=>({id:d,source,white:my_color==='w'?'tester':opp,black:my_color==='w'?opp:'tester',result,my_color,played_at:now-d*DAY,summary:{}}),a0=api
     const games={trainer:[G('trainer','Lotte (≈600)','1-0','w',1),G('trainer','Lotte (≈600)','0-1','w',2),G('trainer','Vera','1-0','b',3),G('trainer','MeisterMuster-Bot','1/2-1/2','w',5),G('trainer','Unbekannt','1-0','w',21)],

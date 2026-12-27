@@ -842,9 +842,26 @@ const APP_SPRINGER =
   'M9 20h10v-2.2c0-1.2-.6-2.3-1.6-3l-1.4-1c-.4-.3-.5-.8-.3-1.2l2.9-5.4c.3-.6.2-1.3-.3-1.7L14.6 2.6c-.4-.4-1-.5-1.5-.3L11 3.4 9.2 2.2c-.4-.3-1-.1-1.1.4L7.6 5 5.3 7.6c-.5.6-.6 1.4-.2 2l.6 1c.4.6 1.2.8 1.8.4L10 9.5l-2.2 4c-.5 1-.6 2.1-.2 3.1L9 20zm-1 1a1 1 0 0 0-1 1v1h14v-1a1 1 0 0 0-1-1H8z';
 /* Der eine nächste Schritt steht im Kopfbild, golden wie auf Trainieren und Spielen (Wunsch von René, 27.12.2026).
    Die Karten darunter bleiben ohne Knöpfe. Nach dem Training führt er Karte für Karte weiter (tdWeiter). */
+/* Die Lernprobe steht nur an einer Stelle: oben auf „Heute“ (Wunsch von René, 28.12.2026). Solange sie dran ist, entfällt „Dein Training“,
+   denn danach passt sich der Plan ohnehin an. Den Trainer wählt man so lange im Kopf. */
+const tdProbe = t => t?.action === 'probe' || !!t?.probe;
+// Nur lesen: Wer hier fragt, legt keinen Tagesplan an.
+function tdProbeHeute() {
+  let P = null;
+  try {
+    P = JSON.parse(ls.get('ot-today', 'null'));
+  } catch (e) {
+    stErr(e);
+  }
+  if (P?.d === hjToday() && Array.isArray(P.tasks)) return P.tasks.some(t => tdProbe(t) && !t.done);
+  const { probe } = lpLoad();
+  return lpFirst() || !!(probe?.active && !probe.finished);
+}
+const tdCoachHTML = name => `<button type="button" id="tdcoachname"><span>${esc(name)}</span> ${tdIc('go')}</button>`;
 function tdKopfHTML(tasks, first) {
   if (!first) return '<p class="tdsub"></p>';
-  return `<p class="tdsub"><span${tdHandy() ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
+  const probe = tdProbe(first);
+  return `${probe ? '<div class="tdsub">' : ''}<p${probe ? '' : ' class="tdsub"'}><span${tdHandy() || probe ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p>${probe ? tdCoachHTML(tdMethod().n) + '</div>' : ''}<button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
 }
 function tdRender() {
   const el = $('today');
@@ -890,7 +907,7 @@ ${
   tdHandy()
     ? `<h3 class="vh">${esc(T('tab.today'))}</h3><div class="tdFeed" id="tdFeed"></div>`
     : `<div class="tdcolumns tdHome"><div id="tdNew"></div>
-${first ? tdTrainHTML(tdTrain(tasks, first)) : ''}
+${first && !tdProbe(first) ? tdTrainHTML(tdTrain(tasks, first)) : ''}
 <div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div><div id="tdDuell"></div>
 </div>`
 }
@@ -900,6 +917,7 @@ ${first ? tdTrainHTML(tdTrain(tasks, first)) : ''}
   TDL.gezeigt = first?.id;
   tdStreakBind();
   if ($('tdLos')) $('tdLos').onclick = tdLos;
+  if (tdProbe(first)) $('tdcoachname').onclick = openCoaches;
   tdListPaint();
   stgApply();
 }

@@ -18,7 +18,7 @@ async function one(browser,out,width,height,theme,lang){
  await p.clock.setFixedTime(new Date(2026,11,27,14))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
  const shot=n=>out&&p.screenshot({path:path.join(out,`seiten-${n}-${width}-${theme}.jpg`),quality:82})
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
  try{
   // 0 · Trainieren und Spielen tragen den Kopf von „Heute“: gleiche Lage, Höhe und Schrift, Text und Knopf lesbar darin (René, 26.12.2026)
   const kopf={};for(const t of ['heute','train','spielen']){await p.evaluate(t=>{goTab(t);scrollTo(0,0)},t);await p.waitForTimeout(250)

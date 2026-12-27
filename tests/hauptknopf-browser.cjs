@@ -6,7 +6,7 @@ module.exports=async function hauptknopf(browser,out){
   seed({state:{lm:{},endg:{}},hero:{pro:true,stgV:1,stg:99,xp:900,done:{dorf1:1,dorf2:2}}})
   const p=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus','coach-on':'0'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   const tab=t=>p.locator(`#sw [data-v=${t}]`).click(),top=()=>p.evaluate(()=>scrollY),shot=n=>out?p.screenshot({path:path.join(out,`hauptknopf-${n}-${width}-${theme}.jpg`),quality:84}):null
   const auswahl=async was=>{await p.waitForFunction(()=>view==='spiel'&&SPV.sel&&!SPV.d&&SPV.tab==='list');assert.ok(await p.locator('#scur').isVisible(),was);assert.equal(await p.locator('#spsetup').isVisible(),false,was);assert.equal(await p.locator('#spcrumb').isVisible(),false,was);assert.equal(await top(),0,was)}
   try{

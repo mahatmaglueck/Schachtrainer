@@ -13,7 +13,7 @@ async function one(browser,out,width,height,theme,lang){
  const de=lang==='de',at=lang+' '+width,p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[]
  p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0','coach-on':'1',coach:'erna'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
  // Hier fallen viele Partien in wenige Sekunden. Errungenschaften meldet die App verzögert, je nach Tempo mitten in eine andere Prüfung. Sie sind hier nicht Thema.
  await p.evaluate(()=>{hjAchCheck=()=>{}})
  const shot=x=>out&&p.screenshot({path:path.join(out,`partieende-${x}-${lang}-${width}-${theme}.jpg`),quality:84}),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o])

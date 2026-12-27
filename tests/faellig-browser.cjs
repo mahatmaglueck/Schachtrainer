@@ -10,7 +10,7 @@ module.exports=async function faellig(browser,out){
   const home=async()=>{await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdgo,#tdLos,#tdAlles').first().waitFor()}
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
    assert.equal(await p.locator('[data-row=faellig]').count(),0,at+': ohne Fälliges keine Karte')
    // Drei Eröffnungen, eine Bauernstruktur, ein Grundsatz, zwei Lernkarten, ein Endspiel mit Hilfe, eine Übung mit Hilfe
    const soll=await p.evaluate(()=>{

@@ -16,7 +16,7 @@ async function one(browser,out,width,height,colorScheme){
  const runter=async()=>{await p.evaluate(()=>scrollTo(0,1e6));await p.waitForTimeout(80)}
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus','coach-on':'1'}))if(!localStorage.getItem('ot-'+k))localStorage.setItem('ot-'+k,v)})
-  const auf=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)};await auf()
+  const auf=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)};await auf()
   // Partie gegen einen Bot. Sprüche und Züge kommen hier fest, damit nichts vom Zufall abhängt.
   await p.evaluate(()=>{window.__sagt=['Mein Bauer rennt!','','Deine Dame macht mir Angst.'];pickSay=(c,r,w)=>w==='bot'?window.__sagt.shift()||'':'';coReview=async()=>{coSay('Trainer schaut hin …','think');coSay(window.__lob||'','praise');window.__lob='';return false}
    charMove=()=>{const mv=window.__ant.shift();setTimeout(()=>{const r=game.move(mv);SP.say=pickSay(null,r,'bot');thinking=false;draw()},30)}

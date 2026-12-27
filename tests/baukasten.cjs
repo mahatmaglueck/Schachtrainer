@@ -42,7 +42,7 @@ async function sammeln(browser,port){
  const P=plan(),p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE',colorScheme:'light'});p.setDefaultTimeout(6000);try{
   // Fester Tag, damit Datum und Tagesplan immer gleich sind
   await p.clock.setFixedTime(new Date('2027-03-08T10:00:00'));await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+port+'/frame');await p.waitForFunction(()=>HJ.synced);await p.locator('#tdgo').waitFor();await p.evaluate(()=>{HJ.me={...HJ.me,name:'Alex'};window.BK={teile:{},css:new Map}})
+  await p.goto('http://127.0.0.1:'+port+'/frame');await p.waitForFunction(()=>HJ.synced);await p.locator('#tdLos').waitFor();await p.evaluate(()=>{HJ.me={...HJ.me,name:'Alex'};window.BK={teile:{},css:new Map}})
   await p.evaluate(()=>{
    // Regeln, die auf ein Element des Bausteins oder seine Umgebung passen
    const ohne=x=>x.trim().replace(/::?(before|after|hover|active|focus(-visible|-within)?|disabled|first-letter|marker|placeholder|selection|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?/g,'')||'*'

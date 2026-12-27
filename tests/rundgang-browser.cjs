@@ -12,7 +12,7 @@ async function one(browser,out,width,height,theme){
  p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({lang:'de',view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor()
   await p.evaluate(()=>{goTab('held');hjProlog(2)})
   for(const tab of ['held','heute','train','spielen','trainer']){
    await p.locator('#hjpspot #hjpn2').waitFor()

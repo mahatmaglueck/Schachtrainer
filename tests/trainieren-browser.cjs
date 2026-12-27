@@ -19,9 +19,11 @@ module.exports=async function train(browser,out){
    return out})
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
    // 1 · Ohne Daten: keine leere Reihe, die Lernprobe hat Vorrang, jede Karte sagt, worum es geht
-   await main();assert.equal(await p.locator('.trStart #lpProbe').count(),1);assert.equal(await p.locator('#lpProbe').count(),1)
+   // Die Lernprobe startet nur auf „Heute“ (René, 28.12.2026): dort oben im Kopf, ohne zweite Karte und nicht noch einmal hier
+   assert.equal(await p.locator('.tdMorgen #tdnext').innerText(),await p.evaluate(()=>T('lp.probe')));assert.equal(await p.locator('#tdRow-train,#tdTrain').count(),0);assert.ok(await p.locator('.tdMorgen #tdcoachname').isVisible())
+   await main();assert.equal(await p.locator('#lpProbe,[data-td=lpProbe]').count(),0);assert.equal(await p.locator('.trAdvice [data-td=advice]').count(),1)
    // Wer neu ist, hat drei Karten zur Wahl, nichts Schweres. Alles Übrige ist einen Tipp entfernt und nicht gesperrt.
    assert.deepEqual(await picks(),['free-taktik','lpStart','classRule']);assert.equal(await p.locator('#today .tdCard:not(#trAllW *)').count(),3);assert.equal(await p.locator('#trainingFree').count(),width>850?1:0,'Am Rechner steht alles offen da');assert.equal(await p.locator('#today .btn.pri').count(),1);assert.ok(await p.locator('#trPick .tdCard').evaluateAll(c=>c.every(x=>x.getBoundingClientRect().right<=innerWidth+1)),'Ohne Wischen')
    assert.deepEqual(await bad(),[],'Neu bei '+at);await shot('neu');await all();await p.locator('#trainingFree').waitFor();assert.equal(await p.locator('#trAllW .stgl').count(),0)
@@ -86,10 +88,10 @@ module.exports=async function train(browser,out){
    // Aus einem anderen Bereich beginnt die Seite wieder oben
    await card('free-gegner').click();await p.locator('#personw [data-g2=lotte]').click();await p.locator('#cpw [data-prtrain^=quiz]').first().click();await p.waitForFunction(()=>view==='gegner'&&PR.data);await p.locator('#trainingBack').click();assert.equal(await p.locator('#cpw .cpname').innerText(),'Lotte','Zurück zu ihrer Seite');await p.locator('#sw [data-v="heute"]').click();await main()
    assert.deepEqual(await p.evaluate(()=>[scrollY,document.activeElement.dataset.td||null]),[0,null])
-   // 4 · Lernprobe: angefangen steht sie oben, mit Stand
+   // 4 · Lernprobe: angefangen steht sie oben auf „Heute“ und nur dort
    if(!await p.locator('#lpProbe').count()&&!await p.locator('#trainingFree').isVisible())await all();await p.locator('#lpProbe,[data-td=lpProbe]').first().click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))});await p.evaluate(()=>goTab('train'))
-   assert.ok(await p.locator('.trStart #lpProbe').isVisible());assert.match(await p.locator('.trStart .tdsub').innerText(),/1\D+6/)
+   assert.equal(await p.locator('#lpProbe,[data-td=lpProbe]').count(),0);await p.locator('#sw [data-v="heute"]').click();assert.equal(await p.locator('.tdMorgen #tdnext').innerText(),await p.evaluate(()=>T('lp.probe')));await p.locator('#tdLos').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&lpLoad().probe.solved===1&&TC.state==='try');await p.evaluate(()=>goTab('train'))
    // 5 · Eine Erinnerung hat Vorrang vor der Lernprobe. Rivalen führen zu ihrer Karte.
    await p.evaluate(()=>{const s=lpLoad();s.minutes=0;lpStore(s);return bellGo('goalhold')})
    assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelectorAll('#today .btn.pri').length,!!document.querySelector('.trMore')]),['bellPractice',1,false])

@@ -46,7 +46,7 @@ async function one(browser,out,width,height,theme,lang){
  const ready=()=>p.waitForFunction(()=>TC.state==='try'&&!TC.busy&&TC.p?.id==='brett')
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
   // Ohne Brett ist die Fehlermeldung eine Seite mit Rückweg
   await p.evaluate(()=>rnError());assert.ok(await p.locator('#rnError.pg').isVisible());assert.equal(await open(),0)
   await p.locator('#rnError [data-x]').click();assert.ok(await p.locator('#tdgo').isVisible())

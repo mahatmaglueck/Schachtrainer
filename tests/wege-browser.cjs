@@ -15,7 +15,7 @@ async function one(browser,out,width,height,theme,lang){
  p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  await p.route('**/api/tactics/next**',r=>r.fulfill({json:{...MATE,id:'w'+n++}}));await p.route('**/api/tactics/result',r=>r.fulfill({json:{rating:1000,delta:0}}))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
  const shot=x=>out&&p.screenshot({path:path.join(out,`wege-${x}-${lang}-${width}-${theme}.jpg`),quality:84})
  const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),view=()=>p.evaluate(()=>view),fits=async w=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,w+' passt bei '+at);assert.doesNotMatch(await p.locator('main').innerText(),/\b(today|train|sp|tab)\.[a-z]|\{\w\}|undefined/,w+' '+at)}
  // Ein fester Plan aus echten Aufgaben, kurz gehalten

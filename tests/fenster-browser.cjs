@@ -27,7 +27,7 @@ async function one(browser,out,width,height,theme,lang){
  const back=async what=>{assert.ok(await shut(),what+' ist zu bei '+at);assert.equal(await p.evaluate(()=>document.activeElement.id),'probe',what+': Fokus zurück bei '+at)}
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
 
   // 1 · Bestätigen: Abbrechen, Kreuz und Escape ändern nichts. Der Fokus steht nie auf der Aktion.
   const ask=o=>p.evaluate(o=>{window.res=[];askBox('Titel?',{text:'Text',yes:'Ja',danger:true,done:()=>res.push('done'),...o}).then(x=>res.push(x))},o||{})

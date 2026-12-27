@@ -18,7 +18,7 @@ module.exports=async function waechter(browser){
  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE'});p.setDefaultTimeout(12000)
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',coach:'erna','coach-on':'1'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');draw()})
   const da=s=>[...W.gemeldet.values()].filter(x=>x.satz?.includes(s)),sag=t=>p.evaluate(t=>coSay(t,'',[],{force:true}),t)
   const gut=await p.evaluate(()=>coach().pr.find((t,i)=>VL_FILES[coach().id+'-pr'+(i+1)]));if(gut){await sag(gut);await p.waitForTimeout(400);assert.deepEqual(da(gut),[],'Aufgenommenes wird nicht gemeldet')}

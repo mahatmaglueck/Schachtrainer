@@ -17,7 +17,7 @@ async function one(browser,out,width,height,theme,lang,fx){
  let k=0;await p.route('**/api/tactics/next**',r=>r.fulfill({json:PZ[Math.min(k++,PZ.length-1)]}))
  await p.route('**/api/tactics/result**',r=>r.fulfill({json:{delta:0,rating:1000}}))
  await p.addInitScript(([l,fx])=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx}))localStorage.setItem('ot-'+k,v)},[lang,fx])
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
  const shot=n=>out&&p.screenshot({path:path.join(out,`toene-${n}-${width}-${theme}.jpg`),quality:84})
  const xy=async s=>{const r=await p.locator('#board cg-board').boundingBox(),f=await p.evaluate(()=>flip),x=s.charCodeAt(0)-97,y=+s[1]-1;return[r.x+((f?7-x:x)+.5)*r.width/8,r.y+((f?y:7-y)+.5)*r.height/8]}
  const tap=async s=>p.mouse.click(...await xy(s)),drag=async(a,b)=>{await p.mouse.move(...await xy(a));await p.mouse.down();await p.mouse.move(...await xy('d4'),{steps:4});await p.mouse.move(...await xy(b),{steps:4});await p.mouse.up()}

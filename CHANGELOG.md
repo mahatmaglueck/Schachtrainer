@@ -8,6 +8,8 @@
 - **Heute**: Rechts schaut kein halber Bildstreifen mehr herein. Der Name deines Trainers lässt sich leichter antippen.
 - **Profil**: Deine Elo steht nur noch einmal da, ganz oben. Geübte Tage sind braun statt grün.
 - **Am Rechner**: „Trainieren“ und „Spielen“ nutzen die ganze Breite. Alle Übungen stehen dort gleich offen.
+- **Lernprobe**: Sie startet nur noch an einer Stelle, oben auf „Heute“. „Trainieren“ zeigt stattdessen gleich eine Empfehlung.
+- **Endspiel mit Uhr**: Beide Uhren stehen jetzt groß am Brett. Deine ist golden, solange sie läuft.
 
 ## 1.95.14 – 2026-12-27
 

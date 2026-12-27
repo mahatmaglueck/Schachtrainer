@@ -8,7 +8,7 @@ module.exports=async function closeBubbles(browser,out){
   p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',coach:'erna','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
    const trainer=p.locator('#otext .cobub>.cotx'),gegner=p.locator('#otext .obub>.obtx')
    // 1 · Minispiel: Gegner und Trainer haben jeder ihr ✕ und schließen einzeln
    await p.evaluate(()=>{HJ.s.mg||={};HJ.s.mg.bauern={lv:0};mgStart('bauern');MGS.say='Diesmal komme ich durch!';MGS.co='Zähle die Schritte.';draw()});await trainer.waitFor();assert.equal(await p.locator('#otext .sayx:visible').count(),2,'Zwei Blasen, zwei ✕'+at);if(out)await p.screenshot({path:path.join(out,`chatkreuz-${lang}-${width}-${theme}.jpg`),quality:86})

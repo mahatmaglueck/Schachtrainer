@@ -10,7 +10,7 @@ module.exports=async function brettstimmen(browser,out){
   p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   await p.route('**/audio/de/*',r=>{if(r.request().resourceType()==='media')heard.push(new URL(r.request().url()).pathname.split('/').pop().replace('.mp3',''));return r.fulfill({contentType:'audio/wav',body:silence(len.ms)})})
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',coach:'erna','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?lang='+lang+'&ui='+encodeURIComponent(JSON.stringify({sound,...(on==null?{}:{voices:on})})));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?lang='+lang+'&ui='+encodeURIComponent(JSON.stringify({sound,...(on==null?{}:{voices:on})})));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   // Jede Aufnahme der Sprechliste gilt als vorhanden, damit der Test nicht von der Aufnahme abhängt.
   await p.evaluate(ids=>{for(const id of ids)VL_FILES[id]='abc'},Object.keys(LISTE));await p.mouse.click(2,2)
   return{p,errors,heard,len,names:()=>heard.filter((x,i,a)=>x!==a[i-1]&&/-k/.test(x)),quiet:()=>p.waitForFunction(()=>!VL.say&&!VLB.q.length),

@@ -18,7 +18,7 @@ module.exports=async function firstVoice(browser,out){
   try{
    await p.route('**/audio/de/*',r=>r.fulfill({contentType:'audio/wav',body:stille()}));await p.addInitScript(ios)
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',coach:'erna','coach-on':'1'}))localStorage.setItem('ot-'+k,v)})
-   const load=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent('{"sound":"0","voices":"1"}'));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);assert.equal(await p.evaluate(()=>vlCoachOn()),true)}
+   const load=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent('{"sound":"0","voices":"1"}'));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced);assert.equal(await p.evaluate(()=>vlCoachOn()),true)}
    const laut=()=>p.evaluate(()=>__laut.slice())
    // 1 · App öffnen, Lernkarten antippen: Schon die erste Karte spricht, ohne noch eine Berührung.
    await load();await p.evaluate(()=>goTab('train'));await alleUebungen(p);await p.locator('#trAllW [data-td=lpStart]').tap();await p.waitForFunction(()=>Object.keys(VLB.seen).length)

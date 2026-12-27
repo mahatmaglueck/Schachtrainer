@@ -36,7 +36,7 @@ async function one(browser,out,delay,width,height,theme,lang){
   await scene();assert.match(await card(),/3\/3$/);if(de)assert.match(await p.locator('#hjpro').innerText(),/sechs kleine Stellungen[\s\S]*keine Note/);await shot('angebot')
   // Los geht’s: direkt in die Probe. Unterbrechen ist erlaubt, der Anfang kommt nicht noch einmal.
   await p.locator('#hjpnext').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try');assert.deepEqual(await p.evaluate(()=>[!!HJ.s.pro0,!!HJ.s.pro,document.querySelectorAll('#hjpro').length]),[true,false,0])
-  await p.evaluate(()=>goTab('heute'));await p.waitForTimeout(500);assert.equal(await p.locator('#hjpro').count(),0,'Mitten in der Probe kein Prolog');await p.locator('#tdgo').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
+  await p.evaluate(()=>goTab('heute'));await p.waitForTimeout(500);assert.equal(await p.locator('#hjpro').count(),0,'Mitten in der Probe kein Prolog');await p.locator('#tdLos').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
   const good=width!==320
   for(let i=0;i<14&&await p.evaluate(()=>view==='taktik');i++){await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);await p.evaluate(async good=>{if(!good)TC.hinted=true;while(TC.state==='try'){if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4));document.querySelector('#lessonPromotion [data-promote=q]')?.click()}await new Promise(r=>setTimeout(r,20))}tacB()},good);await p.waitForTimeout(60)}
   // Danach „Heute“ mit Ergebnis. Wer kaum etwas löst, liest keine Zahl.
@@ -46,7 +46,7 @@ async function one(browser,out,delay,width,height,theme,lang){
   else{await p.locator('#hjpnext').click();await p.waitForFunction(()=>view==='held'&&HJ.open==='dorf');assert.equal(await p.locator('#hjpro').count(),0)}
   assert.equal(await p.evaluate(()=>!!HJ.s.pro&&![...document.body.children].some(e=>e.inert)),true)
   // Neuladen und Reise: nichts wiederholt sich. Der Server kennt den Stand.
-  await p.waitForTimeout(900);await p.reload();await p.locator('#tdgo').waitFor();await p.waitForTimeout(500);assert.equal(await p.locator('#hjpro').count(),0);await p.evaluate(()=>{HJ.open=null;goTab('held')});await p.waitForTimeout(500);assert.equal(await p.locator('#hjpro').count(),0)
+  await p.waitForTimeout(900);await p.reload();await p.locator('#tdLos').waitFor();await p.waitForTimeout(500);assert.equal(await p.locator('#hjpro').count(),0);await p.evaluate(()=>{HJ.open=null;goTab('held')});await p.waitForTimeout(500);assert.equal(await p.locator('#hjpro').count(),0)
   // Das Profil ist offen, sonst fände niemand Neues Figuren und Töne.
   assert.equal(await p.locator('#sw .stgl').count(),0);assert.deepEqual(p.errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}
@@ -70,7 +70,7 @@ async function known(browser,delay){
  }finally{await p.close()}
  // Überspringen gilt für immer und wird gespeichert.
  p=await open(browser,o,'de',null,delay)
- try{await p.locator('[data-from=new]').click();await p.locator('#hjpskip').click();assert.equal(await p.evaluate(()=>!!HJ.s.pro&&view==='heute'),true);await p.waitForTimeout(1000);await p.evaluate(()=>localStorage.clear());await p.reload();await p.locator('#tdgo').waitFor();await p.waitForTimeout(delay+500);assert.equal(await p.locator('#hjpro').count(),0,'Gilt auch ohne den Speicher des Geräts')}finally{await p.close()}
+ try{await p.locator('[data-from=new]').click();await p.locator('#hjpskip').click();assert.equal(await p.evaluate(()=>!!HJ.s.pro&&view==='heute'),true);await p.waitForTimeout(1000);await p.evaluate(()=>localStorage.clear());await p.reload();await p.locator('#tdLos').waitFor();await p.waitForTimeout(delay+500);assert.equal(await p.locator('#hjpro').count(),0,'Gilt auch ohne den Speicher des Geräts')}finally{await p.close()}
  // Sofort auf „Reise“ getippt, bevor der Server geantwortet hat: Neue sehen den kurzen Anfang dort, Bekannte nichts.
  p=await open(browser,o,'de',null,delay)
  try{await p.evaluate(()=>goTab('held'));await p.locator('[data-from=new]').click();await p.locator('#hjpro').waitFor();assert.match(await p.locator('.hjpact').innerText(),/1\/3$/);assert.equal(await p.evaluate(()=>view),'held');await p.evaluate(()=>hjProlog(2,'start'));await p.locator('#hjplater').click();await p.waitForFunction(()=>HJP.run==='door'&&!!document.querySelector('#hjpro'))}finally{await p.close()}
