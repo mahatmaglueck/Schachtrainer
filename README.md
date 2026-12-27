@@ -165,7 +165,7 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
 
 ## Sprachen und Übersetzungen
 
-Die App ist komplett übersetzt in **11 Sprachen**: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch,
+Die App ist komplett übersetzt in **11 Sprachen**: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch (Brasilien), Russisch,
 Niederländisch, Italienisch, Polnisch, Chinesisch (vereinfacht) und Japanisch – inklusive Geschichte, Eröffnungs-Erklärungen
 und Trainer-Sprüchen. Figurenkürzel folgen der jeweiligen Landesnotation; der KI-Trainer antwortet in der Sprache der Oberfläche.
 

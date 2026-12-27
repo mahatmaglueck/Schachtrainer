@@ -50,7 +50,7 @@ test('Jede Bauernstruktur erreicht die Engine',()=>{
 })
 // Der Server verlangte immer Deutsch, die App die eigene Sprache.
 test('Die KI antwortet in der Sprache der App',()=>{
- const list=s=>Object.fromEntries([...s.matchAll(/["']?(\w\w)["']?(?: =>|:) ?["']([A-ZÄÖÜa-zäöüß]+)["']/g)].map(m=>[m[1],m[2]]))
+ const list=s=>Object.fromEntries([...s.matchAll(/["']?(\w\w)["']?(?: =>|:) ?["']([A-ZÄÖÜa-zäöüß ()]+)["']/g)].map(m=>[m[1],m[2]]))
  const app=list(/const AILN = \{([^}]+)\}/.exec(read('src/app/01-sprachen.js'))[1]),php=read('lib/Controller/ApiController.php'),py=read('engine/app/main.py')
  assert.equal(Object.keys(app).length,10);assert.deepEqual(list(/AI_LANGS = \[([^\]]+)\]/.exec(php)[1]),app);assert.deepEqual(list(/AI_LANGS = \{([^}]+)\}/.exec(py)[1]),app)
  for(const s of [php,py])assert.doesNotMatch(s,/"Antworte auf Deutsch/)

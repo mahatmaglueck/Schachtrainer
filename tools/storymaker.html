@@ -500,7 +500,7 @@ async function kopieren(t,kn){try{await navigator.clipboard.writeText(t)}catch(e
 
 /* ---------- Übersetzungen ---------- */
 /* Je Sprache: Name in der Sprache selbst, Anführungszeichen, das Dorf und Oma Erna */
-const UEB={en:['English','“ ”','Pawnhollow','Granny Erna'],es:['Español','« »','Peonilla','la abuela Erna'],fr:['Français','« »','Pionville','Mamie Erna'],pt:['Português','« »','Vila Peão','Vovó Erna'],zh:['简体中文','“ ”','兵谷村','埃尔娜奶奶'],ru:['Русский','« »','Пешкино','Бабушка Эрна'],nl:['Nederlands','‘ ’','Pionhoven','Oma Erna'],it:['Italiano','« »','Pedonia','Nonna Erna'],pl:['Polski','„ ”','Pionkowo','Babcia Erna'],ja:['日本語','「 」','ポーンホロウ','エルナおばあちゃん']}
+const UEB={en:['English','“ ”','Pawnhollow','Granny Erna'],es:['Español','« »','Peonilla','la abuela Erna'],fr:['Français','« »','Pionville','Mamie Erna'],pt:['Português','« »','Vila Peão','Vovó Erna','brasilianisches Portugiesisch mit „você“'],zh:['简体中文','“ ”','兵谷村','埃尔娜奶奶'],ru:['Русский','« »','Пешкино','Бабушка Эрна'],nl:['Nederlands','‘ ’','Pionhoven','Oma Erna'],it:['Italiano','« »','Pedonia','Nonna Erna'],pl:['Polski','„ ”','Pionkowo','Babcia Erna'],ja:['日本語','「 」','ポーンホロウ','エルナおばあちゃん']}
 /* Ein Text zerfällt in seine Teile: [{abschnitt, kopf, absaetze}] */
 function teileVon(t){const o=[];let a=0,neu=false;for(const z of t.replace(/\r/g,'').split('\n').map(z=>z.trim())){const m=/^-*\s*ABSCHNITT (\d+)/.exec(z);if(m){a=+m[1];o.push({a,kopf:'',p:[]})}else if(D.koepfe.includes(z)){o.push({a,kopf:z,p:[]});neu=true}else if(!z)neu=true;else if(o.length){const p=o.at(-1).p;if(neu||!p.length)p.push(z);else p[p.length-1]+='\n'+z;neu=false}}return o}
 const zusammen=L=>L.map(x=>x.kopf?[x.kopf,x.p.join('\n\n')].filter(Boolean).join('\n'):strich(x.a-1)).join('\n\n')+'\n'
@@ -550,7 +550,7 @@ SO SOLL ES KLINGEN
 - Den Spieler mit der vertrauten Anrede ansprechen (tú, tu, ты, je, ty). Nur Fridolin siezt.
 - Die richtigen Schachbegriffe der jeweiligen Sprache verwenden.
 - Namen der Figuren nicht übersetzen, außer Oma Erna:
-${L.map(l=>`  ${SPRACHEN[l]}: Anführungszeichen ${UEB[l][1]} · Dorf Bauernhain = ${UEB[l][2]} · Oma Erna = ${UEB[l][3]}`).join('\n')}
+${L.map(l=>`  ${SPRACHEN[l]}: Anführungszeichen ${UEB[l][1]} · Dorf Bauernhain = ${UEB[l][2]} · Oma Erna = ${UEB[l][3]}${UEB[l][4]?' · '+UEB[l][4]:''}`).join('\n')}
 
 PRÜFE VOR DEM ABSENDEN
 - Sind alle ${L.length} Blöcke da: ${L.join(', ')}?

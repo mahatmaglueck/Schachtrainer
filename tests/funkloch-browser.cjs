@@ -41,7 +41,8 @@ module.exports=async function offline(browser){
   let netz=true;const got=[],tag='2026-12-27',f=k=>r=>{if(!netz)return r.abort();const j=post(r);if(j)got.push([k,j]);return r.fulfill({json:j?{ok:true,streak:1}:{date:tag,board:[],streak:0,p:null}})}
   const p=await open({'**/api/daily':f('tag'),'**/api/inbox/*/result':f('freund'),'**/api/inbox':r=>r.fulfill({json:{in:[],sent:[]}})})
   netz=false;await p.evaluate(async tag=>{TC.t0=Date.now()-5000;TC.p={id:'a',daily:tag,themes:''};await soDone(true);TC.p={id:'b',share:'0123456789',themes:''};await soDone(false)},tag);assert.equal(got.length,0)
-  netz=true;await p.reload();await wait(()=>got.length===2,'beide Ergebnisse nachgereicht');assert.deepEqual([got[0][0],got[0][1].ok,got[0][1].date,got[1]],['tag',true,tag,['freund',{ok:false}]])
+  // Erst neu laden, dann Netz: Sonst schickt unter Last noch die alte Seite, und die neue sicherheitshalber noch einmal.
+  await p.reload();netz=true;await online(p);await wait(()=>got.length===2,'beide Ergebnisse nachgereicht');assert.deepEqual([got[0][0],got[0][1].ok,got[0][1].date,got[1]],['tag',true,tag,['freund',{ok:false}]])
   await p.waitForTimeout(600);await online(p);await p.waitForTimeout(800);assert.equal(got.length,2,'nur einmal');await p.context().close()
  }
  const partie=async()=>{

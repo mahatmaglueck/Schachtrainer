@@ -234,7 +234,7 @@ const AILN = {
   en: 'Englisch',
   es: 'Spanisch',
   fr: 'Französisch',
-  pt: 'Portugiesisch',
+  pt: 'Portugiesisch (Brasilien)',
   zh: 'Chinesisch',
   ru: 'Russisch',
   nl: 'Niederländisch',
