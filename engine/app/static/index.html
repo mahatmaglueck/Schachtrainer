@@ -9117,7 +9117,7 @@ async function tchSend() {
 }
 // Profilbild aus der Nextcloud über dem Zeichen: Lädt es nicht, bleibt das Zeichen stehen.
 const tchBild = (uid, me) =>
-  `<span class="${me ? 'coav' : 'obav'} tchAv" aria-hidden="true">${icon('user')}${uid ? `<span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(cpBase() + '/index.php/avatar/' + encodeURIComponent(uid).replace(/'/g, '%27') + '/64')}')"></span>` : ''}</span>`;
+  `<span class="${me ? 'coav' : 'obav'} tchAv" aria-hidden="true">${icon('user')}${uid ? `<span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(ncAvatar(uid, 64))}')"></span>` : ''}</span>`;
 function tchRender(scroll) {
   const el = $('mtchat');
   if (!el || el.classList.contains('hide')) return;
@@ -37068,31 +37068,49 @@ function strategyDone() {
 }
 /* ================= Menschlichkeit =================
    Der Server prüft die Partien leise im Hintergrund (lib/Service/Humanness.php). Hier steht nur, was dabei herauskam:
-   die Prozentzahl am Profilbild, für alle sichtbar, der Orden bei vollen 100 und die Karte mit dem Verlauf bei dir und den Bots.
+   eine Prozentzahl je Spieler und Bot am Profilbild, für alle dieselbe, der Orden bei vollen 100 und die Karte mit dem Verlauf bei dir und den Bots.
    In der App steht nur die Zahl, keine Erklärung (René, 27.12.2026). Wie sie entsteht, steht in docs/menschlichkeit.md. */
 let HM = null,
-  hmAt = 0;
+  hmAt = 0,
+  hmWait = null;
 // Holt den Stand, wenn ein Profil aufgeht. Was schon da ist, bleibt fünf Minuten gültig.
 function hmLoad(done) {
-  if (!window.__SERVER || typeof api !== 'function' || Date.now() - hmAt < 3e5) return;
+  if (!window.__SERVER || typeof api !== 'function') return;
+  // Läuft die Anfrage schon, zeichnet sich auch das zweite Profil nach.
+  if (hmWait) {
+    hmWait.add(done);
+    return;
+  }
+  if (Date.now() - hmAt < 3e5) return;
   hmAt = Date.now();
+  const wait = (hmWait = new Set([done]));
   api('/api/human')
     .then(d => {
       if (!d?.me) return;
       HM = d;
-      done();
+      hmWait = null;
+      wait.forEach(f => f());
     })
-    .catch(stErr);
+    .catch(stErr)
+    .finally(() => {
+      if (hmWait === wait) hmWait = null;
+    });
 }
 const hmBot = c => HM?.bots?.[spKey(c).toLowerCase()];
 const hmMedal = pct => (pct === 100 ? [['human', T('hm.medal')]] : []);
 // Prozent eines Spielers dieser Nextcloud: aus den eigenen Partien oder aus der Rangliste
 const hmOf = uid => (uid ? (HM?.people?.[uid] ?? HJ.board?.list?.find(r => r.uid === uid)?.human) : undefined);
-const hmMine = () => HJ.board?.list?.find(r => r.me)?.human ?? hmOf(window.__NC?.uid);
+const hmMine = () => HM?.me?.now ?? HJ.board?.list?.find(r => r.me)?.human ?? hmOf(window.__NC?.uid);
 const hmPct = pct =>
   pct == null
     ? ''
     : `<span class="hmPct" role="img" aria-label="${esc(T('hm.title') + ' ' + pct + ' %')}" title="${esc(T('hm.title'))}">${pct} %</span>`;
+// Streifen im Profilbild: bei allen, gegen die man hier spielen kann. Ohne genug Partien steht dort „–“ wie bei der Elo.
+const hmStrip = pct =>
+  pct === undefined
+    ? ''
+    : hmPct(pct) ||
+      `<span class="hmPct" role="img" aria-label="${esc(T('hm.title') + ' –')}" title="${esc(T('hm.title'))}">– %</span>`;
 // Bild eines Mitspielers mit seiner Prozentzahl, für Partieliste und Brettkopf
 const hmFace = uid => `<span class="hmFace">${tchBild(uid)}${hmPct(hmOf(uid))}</span>`;
 /* Verlauf auf fester Höhe von 0 bis 100 %. So sieht ein kleiner Knick auch klein aus. */
@@ -37105,17 +37123,17 @@ function hmChart(line) {
   return `<div class="hmChart" role="img" aria-label="${esc(T('hm.title') + ': ' + line.map(v => v + ' %').join(', '))}"><span class="hmY" aria-hidden="true"><i>100 %</i><i>50 %</i><i>0 %</i></span><svg viewBox="0 0 ${W} 80" preserveAspectRatio="none" aria-hidden="true">${[100, 50, 0].map(v => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}"/>`).join('')}<polyline points="${pts}" vector-effect="non-scaling-stroke"/></svg><span class="hmX" aria-hidden="true"><i>${esc(T('hm.first'))}</i><i>${esc(T('hm.last'))}</i></span></div>`;
 }
 /* Karte im Profil: Zahl und Verlauf, sonst nichts. Einen Bot, der wie ein Mensch spielt, lobt die App.
-   Ohne geprüfte Partie entfällt die Karte, bis zur sechsten sagt sie, wie viele noch fehlen. */
+   Ohne geprüfte Partie entfällt die Karte. Reicht es noch nicht, sagt sie, wie viele Partien fehlen. */
 function hmCard(d, bot) {
   if (!d?.games) return [];
   const wait = d.now == null,
-    left = T('hm.wait', { n: Math.max(1, (HM.need || 6) - d.games) });
+    left = T('hm.wait', { n: Math.max(1, ((bot ? HM.needBot : HM.need) || 6) - d.games) });
   return [
     [
       'human',
       T('hm.title'),
       (bot && d.now >= 90 ? `<p class="hmSay">${esc(T('hm.bot.hi', { n: bot }))}</p>` : '') +
-        (wait ? `<p>${esc(left)}</p>` : hmChart(d.line)),
+        (wait ? `<p>${esc(left)}</p>` : hmChart(d.line) || prRow(T('hm.title'), d.now + ' %', d.now)),
       wait ? left : T('pr.lastn', { n: Math.min(10, d.games) }),
       { ic: 'user', n: wait ? '' : d.now + ' %' },
     ],
@@ -46705,21 +46723,30 @@ const CP_SK = {
   tac: ['Taktik', 'Tactics'],
   safe: ['Sicherheit', 'Safety'],
 };
-function cpBase() {
-  return location.pathname.split('/index.php')[0] || '';
-}
+/* Profilbilder aus der Nextcloud. Die Adresse kommt vom Server: Aus der eigenen Seitenadresse lässt sie sich nicht ablesen,
+   weil viele Nextclouds dort kein index.php zeigen. */
+const ncAvatar = (uid, size) =>
+  `${window.__NC?.webroot || ''}/index.php/avatar/${encodeURIComponent(uid).replace(/'/g, '%27')}/${size}`;
+const ncIni = name => [...String(name || '?').trim()][0]?.toUpperCase() || '?';
+const ncBild = (uid, name, size) => `<img alt="" data-nc="${esc(ncIni(name))}" src="${esc(ncAvatar(uid, size))}">`;
+// Lädt ein Bild nicht, steht dort der Anfangsbuchstabe, bei dir der Held der Geschichte.
+document.addEventListener(
+  'error',
+  e => {
+    const i = e.target;
+    if (!i.dataset?.nc) return;
+    if (i.closest('#tvgrid') && window.__NC?.photo) {
+      window.__NC.photo = false;
+      prMine();
+    } else i.replaceWith(i.dataset.nc);
+  },
+  true,
+);
 function cpNcAv(r, i) {
-  const ini = esc(
-    String(r.name || '?')
-      .trim()
-      .slice(0, 1)
-      .toUpperCase(),
-  );
+  const ini = esc(ncIni(r.name));
   const pct = x => `<span class="hmFace">${x}${hmPct(r.human)}</span>`;
   if (r.me && !window.__NC?.photo) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
-  return pct(
-    `<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`,
-  );
+  return pct(`<span class="cprav" data-cp="nc:${i}">${r.uid ? ncBild(r.uid, r.name, 64) : ini}</span>`);
 }
 function cpAchTop(S, max) {
   const de = HJ_DE(),
@@ -46797,7 +46824,7 @@ function cpData(key) {
     return {
       kind: 'nc',
       badge: de ? 'Spieler' : 'Player',
-      av: `<span class="cpav">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/128">` : esc(String(r.name).slice(0, 1))}</span>`,
+      av: `<span class="cpav">${r.uid ? ncBild(r.uid, r.name, 128) : esc(ncIni(r.name))}</span>`,
       n: r.name,
       sub: r.title || HJT('appr2'),
       q: P ? P.q : '',
@@ -50978,7 +51005,7 @@ function prHead(D) {
         : '';
   const main = D.acts.find(a => a[2]) || D.acts[0],
     side = prCanFav(D) ? mkStar(D.key, D.n) : '';
-  return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
+  return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
@@ -51327,11 +51354,8 @@ function prPerson(key) {
     tags: [],
     p,
     url,
-    hm: p.src === 'nc' ? hmOf(p.id) : undefined,
-    face:
-      p.src === 'nc' && p.id
-        ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(p.id)}/256">`
-        : icon('user'),
+    hm: p.src === 'nc' ? (hmOf(p.id) ?? null) : undefined,
+    face: p.src === 'nc' && p.id ? ncBild(p.id, p.name, 256) : icon('user'),
     source: { n: SP_SRC[p.src], url: url || undefined },
     c: { id: key, n: p.name, site: p.src, plat: plat },
     ready: false,
@@ -51363,11 +51387,9 @@ function prOther(key) {
     return {
       ...base,
       pic: '',
-      face: row.uid
-        ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(row.uid)}/256">`
-        : esc(String(row.name).slice(0, 1)),
+      face: row.uid ? ncBild(row.uid, row.name, 256) : esc(String(row.name).slice(0, 1)),
       source: { n: 'Nextcloud' },
-      hm: row.human,
+      hm: row.human ?? null,
       like: row.like,
       scene: chpScene(row.like?.id),
       tot: D.tot,
@@ -51406,7 +51428,7 @@ function prOther(key) {
     acts: D.lock ? [] : [...(D.acts.length ? [['play', T('pr.play'), true]] : []), ['look', T('pr.look')]],
     ready: !!D.acts.length,
     real: !!c.bot && pfIsGm(c),
-    hm: hmBot(c)?.now,
+    hm: hmBot(c)?.now ?? null,
   };
 }
 /* Was die geladenen Partien über den Spieler sagen. Fehler nur aus Partien, die Lichess schon analysiert hat. */
@@ -52130,14 +52152,13 @@ function prMineData() {
     eloMix: hjEloMix(),
     // Das eigene Bild aus der Nextcloud. Wer keins hat, ist der Held der Geschichte.
     pic: window.__NC?.photo ? '' : hjAv('held'),
-    face: window.__NC?.photo ? prPhoto(window.__NC.uid) : '',
+    face: window.__NC?.photo ? ncBild(window.__NC.uid, hjName(), 256) : '',
     scene: chpScene(CHP.me?.id),
-    hm: hmMine(),
+    hm: hmMine() ?? null,
     source: { n: src || T('pr.accounts'), act: 'accounts' },
     acts: [],
   };
 }
-const prPhoto = uid => `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(uid)}/256">`;
 const prMineHead = () => prHead(prMineData());
 // Taktikwertung erst nach dem ersten gewerteten Versuch
 function prTacRating() {

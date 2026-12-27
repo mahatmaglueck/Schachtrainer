@@ -29,6 +29,7 @@ namespace {
 	$p = fn (array $g) => Humanness::percent(array_fill(0, 10, $g));
 	check([$p([14, 7, 4, 3]), $p([14, 13, 4, 4]), $p([14, 4, 4, 1]), $p([14, 10, 4, 3])] === [100, 0, 0, 76], 'Prozent');
 	$row = fn (array $g) => array_combine(['n', 'hit', 'rn', 'rhit'], $g);
+	check(Humanness::course(array_fill(0, 3, $row([14, 7, 4, 3])), Humanness::NEED_BOT)['now'] === 100 && Humanness::course(array_fill(0, 2, $row([24, 7, 4, 3])), Humanness::NEED_BOT)['now'] === null, 'bei Bots reichen drei');
 	$c = Humanness::course(array_fill(0, 5, $row([14, 7, 4, 3])));
 	check($c['games'] === 5 && $c['now'] === null && $c['line'] === [100, 100, 100], 'fünf Partien sind zu wenig');
 	check(Humanness::course(array_fill(0, 6, $row([14, 7, 4, 3])))['now'] === 100, 'sechs reichen');
@@ -57,26 +58,36 @@ namespace {
 		'anna||m|1|12|5', 'ben||m|1|12|12', 'anna||m|3|12|5'], json_encode($rows, JSON_UNESCAPED_UNICODE));
 	check($h->step(100) === 0 && count($en->asked) === 4, 'nichts doppelt');
 
-	// 4 · Die Zahl für alle nur aus Partien gegen andere hier. Botpartien überdecken nichts, wer zu wenig Partien hat, fehlt. Der eigene Verlauf trennt Spieler und Bots.
+	// 4 · Eine Zahl für alle: aus Partien gegen andere hier, sonst aus allen eigenen. Botpartien überdecken nichts, wer zu wenig Partien hat, fehlt. Der eigene Verlauf trennt Spieler und Bots.
 	$add = function (string $u, string $who, string $src, int $k, array $g) use ($pdo) {
 		for ($i = 0; $i < $k; $i++) { $pdo->prepare('INSERT INTO st_human (user_id, who, src, ref, played, n, hit, rn, rhit) VALUES (?,?,?,?,?,?,?,?,?)')->execute([$u, $who, $src, 1000 + $i, 1000 + $i, ...$g]); }
 	};
 	$add('mensch', '', 'm', 8, [14, 7, 4, 3]); $add('engine', '', 'm', 8, [14, 13, 4, 4]); $add('engine', '', 'g', 30, [14, 7, 4, 3]); $add('neu', '', 'm', 3, [14, 7, 4, 3]); $add('nurbots', '', 'g', 9, [14, 7, 4, 3]);
 	$add('mensch', 'lotte', 'g', 8, [14, 5, 4, 3]); $add('mensch', 'profi', 'g', 8, [14, 13, 4, 4]);
 	$s = $h->shown(['mensch', 'engine', 'neu', 'nurbots', 'fehlt', 'mensch']); ksort($s);
-	check($s === ['engine' => 0, 'mensch' => 100], 'Zahl für alle ' . json_encode($s));
+	check($s === ['engine' => 0, 'mensch' => 100, 'nurbots' => 100], 'Zahl für alle ' . json_encode($s));
 	check($h->shown([]) === [], 'niemand da');
 	$pdo->exec("INSERT INTO st_matches VALUES (7,'mensch','engine','','active',50), (8,'?','mensch','','done',51), (9,'mensch','*','','open',52), (10,'neu','engine','','active',53)");
 	$o = json_decode((string)json_encode($h->own('mensch')), true);
 	check($o['need'] === 6 && $o['me']['now'] === 100 && $o['bots']['lotte']['now'] === 100 && $o['bots']['profi']['now'] === 0, json_encode($o));
 	ksort($o['people']); check($o['people'] === ['engine' => 0, 'mensch' => 100], 'Mitspieler ' . json_encode($o['people']));
+	foreach (['mensch', 'engine', 'nurbots', 'neu'] as $u) { check($h->own($u)['me']['now'] === ($s[$u] ?? null), "$u sieht dieselbe Zahl wie alle"); }
 	check(json_encode($h->own('neu')['people']) === '{"engine":0}', 'wer selbst zu wenig Partien hat, sieht die anderen trotzdem');
-	check(json_encode($h->own('fehlt')) === '{"need":6,"me":{"games":0,"now":null,"line":[]},"bots":{},"people":{}}', 'leer');
+	check(json_encode($h->own('fehlt')) === '{"need":6,"needBot":3,"me":{"games":0,"now":null,"line":[]},"bots":{},"people":{}}', 'leer');
 
 	// 5 · Partie gelöscht: Ihr Wert geht mit, auch der des Bots.
 	$h->forget('anna', 1);
 	check((int)$pdo->query("SELECT COUNT(*) FROM st_human WHERE user_id = 'anna' AND ref = 1")->fetchColumn() === 1, 'Löschen lässt die Freundespartie stehen');
 	check(str_contains((string)file_get_contents(__DIR__ . '/../lib/Controller/ApiController.php'), '$this->humanness->forget($this->uid, $id);'), 'Löschen ruft forget');
+
+	// 6 · Unter vielen Gegnern: Auch ältere Partien gegen einen Bot werden geprüft, aber höchstens fünf je Bot.
+	$pdo->exec('DELETE FROM st_games'); $h->step(100);
+	$ins = $pdo->prepare("INSERT INTO st_games VALUES (?,'viel',?,'viel',?,'w',?,?)");
+	for ($i = 0; $i < 45; $i++) { $ins->execute([2000 + $i, 'lichess', 'fremd', $long, 9000 + $i]); }
+	for ($i = 0; $i < 7; $i++) { $ins->execute([3000 + $i, 'trainer', 'Emil (≈900)', $long, 100 + $i]); }
+	check($h->step(100) === 45, 'vierzig neueste und fünf gegen Emil');
+	check($h->own('viel')['bots']->emil['games'] === 5, 'Emil hat eine Zahl');
+	check($h->step(100) === 0, 'danach ist Ruhe');
 	check(!$log->m, 'keine Fehler im Protokoll');
-	echo "Menschlichkeit: gleiche Zählung wie die Engine, Zahl nur aus Partien gegen andere, Löschen räumt auf\n";
+	echo "Menschlichkeit: gleiche Zählung wie die Engine, eine Zahl je Spieler, Löschen räumt auf\n";
 }

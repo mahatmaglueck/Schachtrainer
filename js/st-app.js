@@ -4516,7 +4516,7 @@ TCH.busy = false;
 tchRender(true);
 }
 const tchBild = (uid, me) =>
-`<span class="${me ? 'coav' : 'obav'} tchAv" aria-hidden="true">${icon('user')}${uid ? `<span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(cpBase() + '/index.php/avatar/' + encodeURIComponent(uid).replace(/'/g, '%27') + '/64')}')"></span>` : ''}</span>`;
+`<span class="${me ? 'coav' : 'obav'} tchAv" aria-hidden="true">${icon('user')}${uid ? `<span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(ncAvatar(uid, 64))}')"></span>` : ''}</span>`;
 function tchRender(scroll) {
 const el = $('mtchat');
 if (!el || el.classList.contains('hide')) return;
@@ -31260,26 +31260,42 @@ const c = TC.p.lp.strategy;
 return '<strong>' + esc(c.leitsatz) + '</strong><br>' + esc(c.explanation);
 }
 let HM = null,
-hmAt = 0;
+hmAt = 0,
+hmWait = null;
 function hmLoad(done) {
-if (!window.__SERVER || typeof api !== 'function' || Date.now() - hmAt < 3e5) return;
+if (!window.__SERVER || typeof api !== 'function') return;
+if (hmWait) {
+hmWait.add(done);
+return;
+}
+if (Date.now() - hmAt < 3e5) return;
 hmAt = Date.now();
+const wait = (hmWait = new Set([done]));
 api('/api/human')
 .then(d => {
 if (!d?.me) return;
 HM = d;
-done();
+hmWait = null;
+wait.forEach(f => f());
 })
-.catch(stErr);
+.catch(stErr)
+.finally(() => {
+if (hmWait === wait) hmWait = null;
+});
 }
 const hmBot = c => HM?.bots?.[spKey(c).toLowerCase()];
 const hmMedal = pct => (pct === 100 ? [['human', T('hm.medal')]] : []);
 const hmOf = uid => (uid ? (HM?.people?.[uid] ?? HJ.board?.list?.find(r => r.uid === uid)?.human) : undefined);
-const hmMine = () => HJ.board?.list?.find(r => r.me)?.human ?? hmOf(window.__NC?.uid);
+const hmMine = () => HM?.me?.now ?? HJ.board?.list?.find(r => r.me)?.human ?? hmOf(window.__NC?.uid);
 const hmPct = pct =>
 pct == null
 ? ''
 : `<span class="hmPct" role="img" aria-label="${esc(T('hm.title') + ' ' + pct + ' %')}" title="${esc(T('hm.title'))}">${pct} %</span>`;
+const hmStrip = pct =>
+pct === undefined
+? ''
+: hmPct(pct) ||
+`<span class="hmPct" role="img" aria-label="${esc(T('hm.title') + ' –')}" title="${esc(T('hm.title'))}">– %</span>`;
 const hmFace = uid => `<span class="hmFace">${tchBild(uid)}${hmPct(hmOf(uid))}</span>`;
 function hmChart(line) {
 if (line.length < 2) return '';
@@ -31292,13 +31308,13 @@ return `<div class="hmChart" role="img" aria-label="${esc(T('hm.title') + ': ' +
 function hmCard(d, bot) {
 if (!d?.games) return [];
 const wait = d.now == null,
-left = T('hm.wait', { n: Math.max(1, (HM.need || 6) - d.games) });
+left = T('hm.wait', { n: Math.max(1, ((bot ? HM.needBot : HM.need) || 6) - d.games) });
 return [
 [
 'human',
 T('hm.title'),
 (bot && d.now >= 90 ? `<p class="hmSay">${esc(T('hm.bot.hi', { n: bot }))}</p>` : '') +
-(wait ? `<p>${esc(left)}</p>` : hmChart(d.line)),
+(wait ? `<p>${esc(left)}</p>` : hmChart(d.line) || prRow(T('hm.title'), d.now + ' %', d.now)),
 wait ? left : T('pr.lastn', { n: Math.min(10, d.games) }),
 { ic: 'user', n: wait ? '' : d.now + ' %' },
 ],

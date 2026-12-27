@@ -70,7 +70,7 @@ function prHead(D) {
         : '';
   const main = D.acts.find(a => a[2]) || D.acts[0],
     side = prCanFav(D) ? mkStar(D.key, D.n) : '';
-  return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
+  return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
@@ -419,11 +419,8 @@ function prPerson(key) {
     tags: [],
     p,
     url,
-    hm: p.src === 'nc' ? hmOf(p.id) : undefined,
-    face:
-      p.src === 'nc' && p.id
-        ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(p.id)}/256">`
-        : icon('user'),
+    hm: p.src === 'nc' ? (hmOf(p.id) ?? null) : undefined,
+    face: p.src === 'nc' && p.id ? ncBild(p.id, p.name, 256) : icon('user'),
     source: { n: SP_SRC[p.src], url: url || undefined },
     c: { id: key, n: p.name, site: p.src, plat: plat },
     ready: false,
@@ -455,11 +452,9 @@ function prOther(key) {
     return {
       ...base,
       pic: '',
-      face: row.uid
-        ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(row.uid)}/256">`
-        : esc(String(row.name).slice(0, 1)),
+      face: row.uid ? ncBild(row.uid, row.name, 256) : esc(String(row.name).slice(0, 1)),
       source: { n: 'Nextcloud' },
-      hm: row.human,
+      hm: row.human ?? null,
       like: row.like,
       scene: chpScene(row.like?.id),
       tot: D.tot,
@@ -498,7 +493,7 @@ function prOther(key) {
     acts: D.lock ? [] : [...(D.acts.length ? [['play', T('pr.play'), true]] : []), ['look', T('pr.look')]],
     ready: !!D.acts.length,
     real: !!c.bot && pfIsGm(c),
-    hm: hmBot(c)?.now,
+    hm: hmBot(c)?.now ?? null,
   };
 }
 /* Was die geladenen Partien über den Spieler sagen. Fehler nur aus Partien, die Lichess schon analysiert hat. */
@@ -1222,14 +1217,13 @@ function prMineData() {
     eloMix: hjEloMix(),
     // Das eigene Bild aus der Nextcloud. Wer keins hat, ist der Held der Geschichte.
     pic: window.__NC?.photo ? '' : hjAv('held'),
-    face: window.__NC?.photo ? prPhoto(window.__NC.uid) : '',
+    face: window.__NC?.photo ? ncBild(window.__NC.uid, hjName(), 256) : '',
     scene: chpScene(CHP.me?.id),
-    hm: hmMine(),
+    hm: hmMine() ?? null,
     source: { n: src || T('pr.accounts'), act: 'accounts' },
     acts: [],
   };
 }
-const prPhoto = uid => `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(uid)}/256">`;
 const prMineHead = () => prHead(prMineData());
 // Taktikwertung erst nach dem ersten gewerteten Versuch
 function prTacRating() {
