@@ -1856,6 +1856,15 @@ paul: [calmly] Brrr – twój król zamarzł. W przyszłym roku weź szalik!
 [paul-k61d10b8c]
 paul: [calmly] Ciepło i bezpiecznie. Szacunek, mały drwalu.
 
+[ben-k63312294]
+ben: [proudly] Jestem smokiem! Wrrr! Wrr… a psik!
+
+[ben-kb99edfad]
+ben: [proudly] Smok zjada wszystkie pionki. Koniec!
+
+[ben-k90936a92]
+ben: [sighs] No dobrze. To będę miłym smokiem.
+
 [mira-k5e026028]
 mira: [calmly] Czekałam całą zimę. Dzisiaj nie.
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] Ta-dam! Szaleństwo wygrywa!
 [kasimir-k0ecc5ebc]
 kasimir: [playfully] Och! Jesteś jeszcze bardziej szalony niż ja – jesteś rozsądny!
 
+[kasimir-k5959dd4e]
+kasimir: [playfully] Wchodzi skoczek do gospody. Zza rogu, oczywiście!
+
+[kasimir-k0eadb19f]
+kasimir: [playfully] Ta-dam! Dziś to ja śmieję się ostatni!
+
+[kasimir-kd940f38d]
+kasimir: [playfully] Twój król nawet się nie uśmiechnął!
+
 [lotte-k5650379a]
 lotte: [excited] Ćśś! Nie ruszaj się tak głośno, ona śpi!
 
@@ -1882,6 +1900,15 @@ lotte: [excited] Wygrałam! Ups, teraz się obudziła.
 
 [lotte-k680040ff]
 lotte: [sighs] No dobrze. W takim razie ty decydujesz o pogodzie.
+
+[krummbein-kbe55af22]
+krummbein: [proudly] Arrr! Mój statek umie latać. A twój?
+
+[krummbein-k056df34c]
+krummbein: [laughing] Ho-ho! Łup zostaje na pokładzie!
+
+[krummbein-kf265ae40]
+krummbein: [sighs] Na moją drewnianą nogę! Bierz to, na kapelusz i tak się nie nadaje.
 
 [turmalin-kdee590c7]
 turmalin: [quietly] W Światowy Dzień Szachów każdy gra z każdym. Nawet ze mną.
@@ -1909,6 +1936,15 @@ vera: [warmly] Twój sznurek się zerwał. Zdarza się.
 
 [vera-k9f9a1f53]
 vera: [warmly] Sznurek został w twoich rękach. Pięknie.
+
+[paul-ka88efbad]
+paul: [calmly] Hm. … Cześć, szachownico.
+
+[paul-k82740f59]
+paul: [calmly] Twoje figury były jeszcze nieśmiałe. Znam to.
+
+[paul-k1e5555f5]
+paul: [calmly] Tyle powitań naraz. Było miło.
 
 [lotte-k824de171]
 lotte: [excited] Gram w piżamie. To się liczy podwójnie!

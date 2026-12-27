@@ -19,7 +19,7 @@ Blinder alter Schachspieler, runde dunkle Brille, Stock.
 - **Prolog:** [Prolog](../../geschichten/prolog/README.md)
 - **Hauptgeschichte:** [Aufbruch](../../geschichten/hauptgeschichte/01-aufbruch/README.md) (Lehrer) · [Heimkehr](../../geschichten/hauptgeschichte/08-heimkehr/README.md) (Lehrer)
 - **Saison:** [Der gefrorene See](../../geschichten/saison/der-gefrorene-see/README.md) (Lehrer)
-- **Narrenkalender:** [Tag des Quietscheentchens](../../geschichten/narrenkalender/tag-des-quietscheentchens/README.md) · [Dicker-Pulli-Tag](../../geschichten/narrenkalender/dicker-pulli-tag/README.md) (Lehrer) · [Siebenschläfertag](../../geschichten/narrenkalender/siebenschlaefertag/README.md) (Lehrer) · [Faulpelz-Tag](../../geschichten/narrenkalender/faulpelz-tag/README.md) (Lehrer) · [Tag des Einhorns](../../geschichten/narrenkalender/tag-des-einhorns/README.md) (Lehrer) · [Nicht-das-Bett-machen-Tag](../../geschichten/narrenkalender/nicht-das-bett-machen-tag/README.md)
+- **Narrenkalender:** [Tag des Quietscheentchens](../../geschichten/narrenkalender/tag-des-quietscheentchens/README.md) · [Dicker-Pulli-Tag](../../geschichten/narrenkalender/dicker-pulli-tag/README.md) (Lehrer) · [Erzähl-ein-Märchen-Tag](../../geschichten/narrenkalender/erzaehl-ein-maerchen-tag/README.md) · [Siebenschläfertag](../../geschichten/narrenkalender/siebenschlaefertag/README.md) (Lehrer) · [Faulpelz-Tag](../../geschichten/narrenkalender/faulpelz-tag/README.md) (Lehrer) · [Tag des Einhorns](../../geschichten/narrenkalender/tag-des-einhorns/README.md) (Lehrer) · [Welt-Hallo-Tag](../../geschichten/narrenkalender/welt-hallo-tag/README.md) (Lehrer) · [Nicht-das-Bett-machen-Tag](../../geschichten/narrenkalender/nicht-das-bett-machen-tag/README.md)
 
 ## Stimme
 

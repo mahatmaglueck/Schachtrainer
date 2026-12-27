@@ -17,7 +17,7 @@ Hager, Monokel, dunkelgrüne Weste. Siezt.
 ## Kommt vor in
 
 - **Hauptgeschichte:** [Die tiefste Höhle](../../geschichten/hauptgeschichte/05-die-tiefste-hoehle/README.md) (Lehrer) · [Der lange Weg](../../geschichten/hauptgeschichte/06-der-lange-weg/README.md) (Lehrer)
-- **Narrenkalender:** [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../../geschichten/narrenkalender/einmal-am-tag-etwas-verruecktes-tun-tag/README.md) (Lehrer) · [Drachenfest](../../geschichten/narrenkalender/drachenfest/README.md) (Lehrer) · [Stell-dich-deinen-Ängsten-Tag](../../geschichten/narrenkalender/stell-dich-deinen-aengsten-tag/README.md) (Lehrer)
+- **Narrenkalender:** [Erzähl-ein-Märchen-Tag](../../geschichten/narrenkalender/erzaehl-ein-maerchen-tag/README.md) (Lehrer) · [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../../geschichten/narrenkalender/einmal-am-tag-etwas-verruecktes-tun-tag/README.md) (Lehrer) · [Drachenfest](../../geschichten/narrenkalender/drachenfest/README.md) (Lehrer) · [Stell-dich-deinen-Ängsten-Tag](../../geschichten/narrenkalender/stell-dich-deinen-aengsten-tag/README.md) (Lehrer)
 
 ## Stimme
 

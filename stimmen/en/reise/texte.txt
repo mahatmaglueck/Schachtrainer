@@ -482,6 +482,43 @@ erzaehler: Paul pulls off one of his sweaters and gives it to you. It’s enormo
 [np2-say]
 gustav: Beat Paul – and castle by move 10 at the latest. A king without a sweater catches a cold.
 
+[maerchen1-1]
+erzaehler: Gustav tears a page off the calendar:
+gustav: [warmly] Tell a Fairy Tale Day.
+erzaehler: Fridolin is already sitting by the fire with the thickest book in the library on his knees.
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] Once upon a time there was a pawn,
+erzaehler: he reads,
+fridolin: [reading aloud, mysteriously] so small that the king kept overlooking him. He set off all the same, square by square. And when he reached the other end of the world …
+erzaehler: Fridolin turns the page. The last one is missing.
+
+[maerchen1-out]
+lotte: [excited] A queen!
+erzaehler: shouts Lotte.
+lotte: [excited] He becomes a queen!
+erzaehler: Fridolin clears his throat.
+fridolin: [dryly] Indeed. Now somebody just has to act it out.
+
+[maerchen1-say]
+fridolin: [politely] Two puzzles, if you please. Find out what becomes of a pawn at the far end.
+
+[maerchen2-1]
+ben: [indignant] A fairy tale without a dragon isn’t one!
+erzaehler: cries Ben. He puts down his wooden sword and throws the green curtain over his shoulders.
+ben: [proudly] Today I’m the dragon!
+erzaehler: He roars as loudly as he can. Then he has to sneeze.
+
+[maerchen2-out]
+erzaehler: Fridolin writes the last sentence and glues the page into the book.
+fridolin: [reading aloud, warmly] And if the dragon has stopped sneezing,
+erzaehler: he reads,
+fridolin: [reading aloud, warmly] he is still playing today.
+erzaehler: You get the fairy tale sticker.
+
+[maerchen2-say]
+fridolin: [politely] Take a pawn all the way to the far end, and beat the dragon. I shall write it down.
+
 [nz1-1]
 erzaehler: Spring has come overnight. Erna throws open every window in the inn and opens the Pawnhollow Herald so briskly that the dust flies.
 
@@ -561,6 +598,38 @@ erzaehler: Ben lies under a mountain of feathers, laughing. You get the pillow s
 
 [nk2-say]
 erna: Beat Ben and capture at least six times. But only what’s worth it!
+
+[lachen1-1]
+erzaehler: On World Laughter Day all of Pawnhollow is laughing. Lotte giggles, Gustav chuckles, even the inn door squeaks with delight. Only Irina drinks her tea and keeps a straight face.
+
+[lachen1-2]
+kasimir: [playfully] I’ll make her laugh!
+erzaehler: cries Kasimir the juggler. He juggles three bishops, trips over his own shoes and lands in the laundry basket. Irina stirs her tea.
+irina: [coolly] He wants to distract me,
+erzaehler: she says.
+irina: [coolly] That can be learned. And so can seeing through it.
+
+[lachen1-out]
+erzaehler: Irina nods.
+irina: [calmly] You didn’t let yourself be distracted.
+erzaehler: A sock waves from the laundry basket.
+
+[lachen1-say]
+irina: [calmly] Solve two deflections. Lure the defender away and the path is clear.
+
+[lachen2-1]
+erzaehler: Kasimir pulls the sock off his ear and sits down at the board.
+kasimir: [mischievously] Then I’ll just make your king laugh!
+erzaehler: Irina leans over to you.
+irina: [whispers] A king stays serious,
+erzaehler: she whispers.
+irina: [whispers] And he stays seated.
+
+[lachen2-out]
+erzaehler: Kasimir bows so low that his jester’s cap falls into the tea. Splash. Irina bursts out laughing. Only for a moment, but everyone heard it. You get the laughter sticker.
+
+[lachen2-say]
+irina: [firmly] Play Kasimir. Your king doesn’t budge until move 12 – only castling is allowed. The result doesn’t matter.
 
 [ns1-1]
 erzaehler: An old turtle is sunning itself by the pond. Theo watches it for a long time.
@@ -643,6 +712,44 @@ erzaehler: Lotte cheers as quietly as she can. The dormouse opens one eye, and t
 
 [ny2-say]
 gustav: [warmly] Beat Lotte and promote a pawn on the way. Then the sun will shine for seven weeks.
+
+[ufo1-1]
+theo: [excited] Special edition!
+erzaehler: Theo holds up the Pawnhollow Herald.
+theo: [reading aloud, excited] Unidentified flying object over the village! Round, white, with a golden rim. It spun three times and vanished behind the pond.
+
+[ufo1-2]
+erzaehler: Half the village stares at the sky. Erna stares into her kitchen cupboard. Six cups, five saucers.
+erna: [muttering] Round, white, with a golden rim,
+erzaehler: she mutters.
+erna: [dryly] Child, that’s my good china flying about.
+
+[ufo1-out]
+erzaehler: Erna nods.
+erna: [warmly] Nothing will surprise you that easily now.
+erzaehler: Just then someone shouts from the pond:
+krummbein: [shouting] Arrr!
+
+[ufo1-say]
+erna: [warmly] Sometimes one steps aside, and the attack comes from behind it. Find that twice, my dear.
+
+[ufo2-1]
+erzaehler: A raft is rocking on the village pond, and Captain Crookleg is wearing the saucer as a hat.
+krummbein: [proudly] A ship that flies!
+erzaehler: he cries.
+krummbein: [proudly] I’ve captured it!
+erzaehler: Erna puts her hands on her hips.
+erna: [sternly] That’s no ship. That belongs under a cup.
+
+[ufo2-out]
+erzaehler: Erna wipes the saucer on her apron.
+theo: [curious] But how did it fly?
+erzaehler: asks Theo. Erna blushes.
+erna: [embarrassed, chuckles] I shook out the tablecloth this morning. With a good swing.
+erzaehler: You get the saucer sticker.
+
+[ufo2-say]
+erna: [determined] Bring back the loot, child. Beat the Captain and capture at least five times along the way.
 
 [nw1-1]
 erzaehler: On World Chess Day a carriage stops in front of the inn. Out steps Turmalin, the master from the black tower.
@@ -799,6 +906,41 @@ erzaehler: Lotte gives you a paper horn. You get the unicorn sticker.
 
 [ne2-say]
 gustav: Beat Lotte and capture at least twice with a unicorn – that is, a knight.
+
+[hallo1-1]
+erzaehler: Today is World Hello Day. To take part, you greet ten people. Gustav has been standing outside the inn since morning, counting on his fingers.
+
+[hallo1-2]
+gustav: [warmly] Erna says hello like a warm stove,
+erzaehler: he says.
+gustav: [smiling] Ben shouts it like a knight. And Fridolin clears his throat first.
+erzaehler: He knows everyone by their voice. Only his little finger is left.
+gustav: [thoughtfully] Nine. One is missing. One who doesn’t dare.
+
+[hallo1-out]
+erzaehler: Gustav tilts his head.
+gustav: [quietly] Do you hear that? Heavy boots. They walk up and down and don’t come in.
+
+[hallo1-say]
+gustav: [warmly] An opening is a hello too: every piece introduces itself. Play one, I’m listening.
+
+[hallo2-1]
+erzaehler: Outside the door stands Pullunder Paul, taller than the door frame and redder than his cap.
+paul: [shyly, rumbling] In the mountains you only greet the trees,
+erzaehler: he growls.
+paul: [shyly, rumbling] They don’t answer. That’s easier.
+erzaehler: Gustav pushes a chair towards him.
+gustav: [warmly] Then let’s start with the board.
+
+[hallo2-out]
+erzaehler: Paul stands up, takes a deep breath and says:
+paul: [very loud] Hello.
+erzaehler: So loudly that the cups rattle in the cupboard. Gustav stretches out his little finger.
+gustav: [contentedly] Ten.
+erzaehler: You get the hello sticker.
+
+[hallo2-say]
+gustav: [warmly] Play Paul and let both knights and both bishops say hello by move 12. The result doesn’t matter.
 
 [no1-1]
 erzaehler: Erna is knitting socks for the whole village.

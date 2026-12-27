@@ -482,6 +482,43 @@ erzaehler: パウルはセーターを1枚脱いで君にくれる。とても�
 [np2-say]
 gustav: パウルに勝つ – そして遅くとも10手目までにキャスリング。セーターなしのキングは風邪をひく。
 
+[maerchen1-1]
+erzaehler: グスタフが暦を一枚はがす。
+gustav: [warmly] おとぎ話を語る日だ
+erzaehler: フリドリンはもう暖炉のそばに座り、図書館で一番分厚い本をひざにのせている。
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] 昔々、あるところに小さなポーンがいました
+erzaehler: と彼は読む。
+fridolin: [reading aloud, mysteriously] あまりに小さいので、キングはいつも気づきませんでした。それでもポーンは旅に出ました。一マス、また一マスと。そして世界の向こうの端に着いたとき……
+erzaehler: フリドリンがページをめくる。最後のページがない。
+
+[maerchen1-out]
+lotte: [excited] クイーンよ！
+erzaehler: とロッテが叫ぶ。
+lotte: [excited] クイーンになるの！
+erzaehler: フリドリンがせきばらいをする。
+fridolin: [dryly] いかにも。あとは誰かが盤の上で演じるだけです
+
+[maerchen1-say]
+fridolin: [politely] 問題を2つお願いします。向こうの端でポーンが何になるのか、突き止めてください。
+
+[maerchen2-1]
+ben: [indignant] ドラゴンのいないおとぎ話なんて、おとぎ話じゃない！
+erzaehler: とベンが叫ぶ。木の剣を置いて、緑のカーテンをはおる。
+ben: [proudly] 今日は僕がドラゴンだ！
+erzaehler: 思いきりほえる。そして、くしゃみが出る。
+
+[maerchen2-out]
+erzaehler: フリドリンは最後の一文を書き、ページを本に貼りつける。
+fridolin: [reading aloud, warmly] そしてドラゴンのくしゃみが止まっていれば
+erzaehler: と彼は読む。
+fridolin: [reading aloud, warmly] 今でもまだ指しているのです
+erzaehler: おとぎ話のステッカーをもらった。
+
+[maerchen2-say]
+fridolin: [politely] ポーンを1つ向こうの端まで進めて、ドラゴンに勝ってください。私が書きとめます。
+
 [nz1-1]
 erzaehler: 一夜のうちに春が来た。エルナは宿屋の窓を全部開け放ち、ほこりが舞うほど勢いよく『ポーンホロウ新報』を広げる。
 
@@ -561,6 +598,38 @@ erzaehler: ベンは羽根の山の下で笑っている。まくらのステッ
 
 [nk2-say]
 erna: ベンに勝ち、少なくとも6回駒を取ろう。ただし得になるものだけ！
+
+[lachen1-1]
+erzaehler: 世界笑いの日、ポーンホロウじゅうが笑っている。ロッテはくすくす、グスタフはくっくっ、宿屋のドアまでうれしそうにきしむ。イリーナだけがお茶を飲み、顔色ひとつ変えない。
+
+[lachen1-2]
+kasimir: [playfully] 俺が笑わせてみせる！
+erzaehler: と曲芸師カジミールが叫ぶ。ビショップを3つお手玉し、自分の靴につまずいて、洗濯かごに飛びこむ。イリーナはお茶をかきまぜる。
+irina: [coolly] 私の気をそらしたいのね
+erzaehler: と彼女は言う。
+irina: [coolly] それは学べるわ。見抜くこともね
+
+[lachen1-out]
+erzaehler: イリーナがうなずく。
+irina: [calmly] 気をそらされなかったわね
+erzaehler: 洗濯かごから靴下が手を振っている。
+
+[lachen1-say]
+irina: [calmly] ディフレクションの問題を2つ解いて。守りの駒をおびき出せば、道が開くわ。
+
+[lachen2-1]
+erzaehler: カジミールは耳から靴下を引っぱり、盤の前に座る。
+kasimir: [mischievously] それなら君のキングを笑わせてやる！
+erzaehler: イリーナが君のほうに身をかがめる。
+irina: [whispers] キングは真顔のまま
+erzaehler: とささやく。
+irina: [whispers] そして、座ったままよ
+
+[lachen2-out]
+erzaehler: カジミールが深々とおじぎをすると、鈴つきの帽子がお茶の中に落ちる。ぽちゃん。イリーナがぷっと吹き出す。ほんの一瞬、でもみんなが聞いた。笑いのステッカーをもらった。
+
+[lachen2-say]
+irina: [firmly] カジミールと対局して。12手目までキングはその場を動かない。許されるのはキャスリングだけ。結果はどうでもいいわ。
 
 [ns1-1]
 erzaehler: 池のほとりで年老いたカメが日なたぼっこしている。テオは長いことそれを眺める。
@@ -643,6 +712,42 @@ erzaehler: ロッテはできるだけ静かに喜ぶ。オオヤマネが片目
 
 [ny2-say]
 gustav: [warmly] ロッテに勝って、その中でポーンを1つ昇格させよう。そうすれば7週間お日さまが輝く。
+
+[ufo1-1]
+erzaehler: 「号外！」テオが『ポーンホロウ新報』をかかげる。「村の上空に未確認飛行物体！丸くて、白くて、金のふちつき。3回まわって、池の向こうに消えた」
+
+[ufo1-2]
+erzaehler: 村の半分が空を見つめている。エルナは食器棚を見つめている。カップが6つ、受け皿が5つ。
+erna: [muttering] 丸くて、白くて、金のふち
+erzaehler: と彼女はつぶやく。
+erna: [dryly] いい子、飛んでいるのは私の上等な食器だよ
+
+[ufo1-out]
+erzaehler: エルナがうなずく。
+erna: [warmly] これでもう、そう簡単には驚かないね
+erzaehler: そのとき、池のほうから誰かが叫ぶ。
+krummbein: [shouting] アホイ！
+
+[ufo1-say]
+erna: [warmly] 駒がひとつ横にどくと、その後ろから攻撃が来ることがあるの。それを2回見つけてごらん、いい子。
+
+[ufo2-1]
+erzaehler: 村の池にいかだが揺れ、クルックレッグ船長が受け皿を帽子にしてかぶっている。
+krummbein: [proudly] 空飛ぶ船だ！
+erzaehler: と彼は叫ぶ。
+krummbein: [proudly] 俺が捕まえた！
+erzaehler: エルナが腰に手を当てる。
+erna: [sternly] それは船じゃないよ。カップをのせるものだよ
+
+[ufo2-out]
+erzaehler: エルナが受け皿をエプロンでふく。
+theo: [curious] でも、どうやって飛んだんだ？
+erzaehler: とテオがたずねる。エルナが赤くなる。
+erna: [embarrassed, chuckles] 今朝、テーブルクロスをはたいたの。思いきりね
+erzaehler: 受け皿のステッカーをもらった。
+
+[ufo2-say]
+erna: [determined] 獲物を取り返しておいで、いい子。船長に勝って、少なくとも5回駒を取るんだよ。
 
 [nw1-1]
 erzaehler: 世界チェスの日、宿屋の前に馬車が止まる。降りてきたのは黒い塔の達人トゥルマリンだ。
@@ -799,6 +904,41 @@ erzaehler: ロッテが紙の角をくれる。ユニコーンのステッカー
 
 [ne2-say]
 gustav: ロッテに勝ち、ユニコーン – つまりナイト – で少なくとも2回駒を取ろう。
+
+[hallo1-1]
+erzaehler: 今日は世界ハローデー。参加する人は10人にあいさつをする。グスタフは朝から宿屋の前に立ち、指を折って数えている。
+
+[hallo1-2]
+gustav: [warmly] エルナのこんにちはは、暖かいストーブのようだ
+erzaehler: と彼は言う。
+gustav: [smiling] ベンは騎士のように叫ぶ。フリドリンは先にせきばらいをする
+erzaehler: グスタフは声でみんながわかる。残るは小指だけだ。
+gustav: [thoughtfully] 9人。あと1人。勇気が出ない誰かだ
+
+[hallo1-out]
+erzaehler: グスタフが首をかしげる。
+gustav: [quietly] 聞こえるか？重いブーツだ。行ったり来たりして、入ってこない
+
+[hallo1-say]
+gustav: [warmly] オープニングもあいさつだ。駒がひとつずつ自己紹介をする。1つ指してくれ、聞いているぞ。
+
+[hallo2-1]
+erzaehler: ドアの外にプルオーバー・パウルが立っている。ドア枠より大きく、帽子より赤い顔をして。
+paul: [shyly, rumbling] 山では木にしかあいさつしない
+erzaehler: と彼はうなる。
+paul: [shyly, rumbling] 木は返事をしない。そのほうが楽だ
+erzaehler: グスタフが椅子をすすめる。
+gustav: [warmly] では、盤から始めよう
+
+[hallo2-out]
+erzaehler: パウルが立ち上がり、深く息を吸って言う。
+paul: [very loud] こんにちは
+erzaehler: あまりに大きな声で、棚のカップがカタカタ鳴る。グスタフが小指をのばす。
+gustav: [contentedly] 10人
+erzaehler: ハローのステッカーをもらった。
+
+[hallo2-say]
+gustav: [warmly] パウルと対局して、12手目までにナイト2つとビショップ2つにあいさつをさせてくれ。結果はどうでもいい。
 
 [no1-1]
 erzaehler: エルナは村じゅうの靴下を編んでいる。

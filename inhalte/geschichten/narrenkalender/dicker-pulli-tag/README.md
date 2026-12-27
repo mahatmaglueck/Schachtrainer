@@ -47,4 +47,4 @@ Zum Herunterladen: [Release „stimmen“](https://github.com/mahatmaglueck/Scha
 
 ## Weiter
 
-← [Tag des Puzzles](../tag-des-puzzles/README.md) · [Frühjahrsputz](../fruehjahrsputz/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)
+← [Tag des Puzzles](../tag-des-puzzles/README.md) · [Erzähl-ein-Märchen-Tag](../erzaehl-ein-maerchen-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)

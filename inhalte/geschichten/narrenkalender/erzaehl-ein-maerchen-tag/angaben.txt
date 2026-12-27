@@ -1,0 +1,18 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: maerchen
+ZEICHEN: 📖
+FARBEN: indigo77, indigo36
+BEGINN: 26. Februar
+
+--------------- ABSCHNITT 1 ---------------
+LEHRER: Fridolin
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Umwandlung
+
+--------------- ABSCHNITT 2 ---------------
+LEHRER: Fridolin
+AUFGABE: Duell
+GEGNER: Ben
+ZIEL: gewinnen
+BEDINGUNG: Bauern umwandeln 1

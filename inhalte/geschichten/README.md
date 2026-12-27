@@ -11,7 +11,7 @@ Jede Geschichte ist ein Ordner mit Angaben, Texten in elf Sprachen, Bildern und 
 | [Prolog](prolog/README.md) | Der Anfang, bevor die Reise beginnt | 1 |
 | [Hauptgeschichte](hauptgeschichte/README.md) | Die Reise in acht Kapiteln | 8 |
 | [Saison](saison/README.md) | Besondere Kapitel für eine Jahreszeit | 1 |
-| [Narrenkalender](narrenkalender/README.md) | Verrückte Feiertage, einer je Ordner | 18 |
+| [Narrenkalender](narrenkalender/README.md) | Verrückte Feiertage, einer je Ordner | 22 |
 | [Minispiele](minispiele/README.md) | Einleitung, Regeln und Tipps der 24 Minispiele | 24 |
 
 [Bilder](bilder/README.md): Karte, Figurenblatt und Vorlagen für die Bild-KI

@@ -1,0 +1,47 @@
+TITEL
+Día de contar un cuento
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+El libro sin final
+
+GESCHICHTE
+Gustav arranca una hoja del calendario: «Día de contar un cuento». Fridolin ya está sentado junto a la chimenea con el libro más gordo de la biblioteca en las rodillas.
+
+«Érase una vez un peón», lee, «tan pequeño que el rey nunca lo veía. Aun así echó a andar, casilla a casilla. Y cuando llegó al otro extremo del mundo…» Fridolin pasa la página. Falta la última.
+
+AUFTRAG
+Dos acertijos, por favor. Averigüe en qué se convierte un peón al llegar al otro extremo.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+«¡En una dama!», grita Lotte. «¡Se convierte en una dama!» Fridolin carraspea. «En efecto. Ahora solo falta que alguien lo represente.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+El dragón está resfriado
+
+GESCHICHTE
+«¡Un cuento sin dragón no es un cuento!», grita Ben. Deja su espada de madera y se echa por encima la cortina verde. «¡Hoy el dragón soy yo!» Ruge tan fuerte como puede. Y entonces estornuda.
+
+AUFTRAG
+Lleve un peón hasta el otro extremo y gane al dragón. Yo tomo nota.
+
+REGEL
+Ganar y coronar un peón por el camino.
+
+DANACH
+Fridolin escribe la última frase y pega la página en el libro. «Y si el dragón ya no estornuda», lee, «sigue jugando todavía hoy.» Recibes la pegatina del cuento.
+
+GEGNER AM ANFANG
+¡Soy el dragón! ¡Grrr! ¡Grr… achís!
+
+GEGNER GEWINNT
+El dragón se come todos los peones. ¡Fin!
+
+GEGNER VERLIERT
+Bueno, vale. Entonces seré un dragón bueno.

@@ -479,6 +479,32 @@ erzaehler: Paul enlève un de ses pulls et te l’offre. Il est énorme. Tu reç
 [np2-say]
 gustav: Bats Paul – et roque au plus tard au 10e coup. Un roi sans pull attrape froid.
 
+[maerchen1-1]
+erzaehler: Gustav arrache une feuille du calendrier :
+gustav: [warmly] Journée du conte de fées.
+erzaehler: Fridolin est déjà assis au coin du feu, le plus gros livre de la bibliothèque sur les genoux.
+
+[maerchen1-2]
+erzaehler: « Il était une fois un pion, lit-il, si petit que le roi ne le voyait jamais. Il se mit pourtant en route, case après case. Et quand il arriva à l’autre bout du monde… » Fridolin tourne la page. La dernière a disparu.
+
+[maerchen1-out]
+erzaehler: « Une dame ! s’écrie Lotte. Il devient une dame ! » Fridolin toussote. « En effet. Il ne reste plus qu’à le jouer pour de vrai. »
+
+[maerchen1-say]
+fridolin: [politely] Deux énigmes, je vous prie. Découvrez ce que devient un pion à l’autre bout.
+
+[maerchen2-1]
+ben: [indignant] Un conte sans dragon, ce n’est pas un conte !
+erzaehler: s’écrie Ben. Il pose son épée de bois et s’enveloppe dans le rideau vert.
+ben: [proudly] Aujourd’hui, le dragon, c’est moi !
+erzaehler: Il rugit aussi fort qu’il peut. Puis il éternue.
+
+[maerchen2-out]
+erzaehler: Fridolin écrit la dernière phrase et colle la page dans le livre. « Et si le dragon n’éternue plus, lit-il, il joue encore aujourd’hui. » Tu reçois l’autocollant du conte.
+
+[maerchen2-say]
+fridolin: [politely] Menez un pion jusqu’à l’autre bout et battez le dragon. Je prends des notes.
+
 [nz1-1]
 erzaehler: Le printemps est arrivé pendant la nuit. Erna ouvre en grand toutes les fenêtres de l’auberge et déplie le Messager de Pionville si vivement que la poussière s’envole.
 
@@ -558,6 +584,29 @@ erzaehler: Ben est enseveli sous une montagne de plumes et rit. Tu reçois l’a
 [nk2-say]
 erna: Bats Ben et prends au moins six fois. Mais seulement ce qui vaut le coup !
 
+[lachen1-1]
+erzaehler: Pour la Journée mondiale du rire, tout Pionville rit. Lotte glousse, Gustav pouffe, même la porte de l’auberge grince de plaisir. Seule Irina boit son thé sans sourciller.
+
+[lachen1-2]
+erzaehler: « Moi, je vais la faire rire ! » s’écrie Kasimir le jongleur. Il jongle avec trois fous, trébuche sur ses propres chaussures et atterrit dans le panier à linge. Irina remue son thé. « Il veut me distraire, dit-elle. Cela s’apprend. Et ne pas se laisser faire aussi. »
+
+[lachen1-out]
+erzaehler: Irina hoche la tête.
+irina: [calmly] Tu ne t’es pas laissé distraire.
+erzaehler: Une chaussette fait coucou depuis le panier à linge.
+
+[lachen1-say]
+irina: [calmly] Résous deux déviations. Attire le défenseur ailleurs et la voie est libre.
+
+[lachen2-1]
+erzaehler: Kasimir retire la chaussette de son oreille et s’assoit devant l’échiquier. « Alors je vais faire rire ton roi ! » Irina se penche vers toi. « Un roi reste sérieux, chuchote-t-elle. Et il reste assis. »
+
+[lachen2-out]
+erzaehler: Kasimir s’incline si bas que son bonnet à grelots tombe dans le thé. Plouf. Irina éclate de rire. Un tout petit instant, mais tout le monde l’a entendue. Tu reçois l’autocollant du rire.
+
+[lachen2-say]
+irina: [firmly] Joue contre Kasimir. Ton roi ne bouge pas jusqu’au 12e coup, seul le roque est permis. Le résultat n’a pas d’importance.
+
 [ns1-1]
 erzaehler: Une vieille tortue se chauffe au soleil près de l’étang. Théo la regarde longtemps.
 theo: [thoughtfully] Tu sais pourquoi elle vit si vieille ? Elle n’est jamais pressée. Comme Vera.
@@ -636,6 +685,36 @@ erzaehler: Lotte jubile aussi doucement qu’elle peut. Le loir ouvre un œil, e
 
 [ny2-say]
 gustav: [warmly] Bats Lotte et transforme un pion en chemin. Alors le soleil brillera pendant sept semaines.
+
+[ufo1-1]
+theo: [excited] Édition spéciale !
+erzaehler: Theo brandit le Messager de Pionville.
+theo: [reading aloud, excited] Objet volant non identifié au-dessus du village ! Rond, blanc, à bord doré. Il a tourné trois fois sur lui-même et disparu derrière la mare.
+
+[ufo1-2]
+erzaehler: La moitié du village fixe le ciel. Erna fixe son placard de cuisine. Six tasses, cinq soucoupes. « Rond, blanc, à bord doré, marmonne-t-elle. Mon enfant, c’est ma belle vaisselle qui vole. »
+
+[ufo1-out]
+erzaehler: Erna hoche la tête.
+erna: [warmly] Maintenant, plus rien ne te surprendra de sitôt.
+erzaehler: Soudain, quelqu’un crie depuis la mare :
+krummbein: [shouting] Arrr !
+
+[ufo1-say]
+erna: [warmly] Parfois, une pièce s’écarte et l’attaque vient de derrière. Trouve cela deux fois, mon trésor.
+
+[ufo2-1]
+erzaehler: Sur la mare du village tangue un radeau, et le capitaine Jambe-Tordue porte la soucoupe en guise de chapeau. « Un navire qui vole ! s’écrie-t-il. Je l’ai capturé ! » Erna met les mains sur les hanches. « Ce n’est pas un navire. Ça va sous une tasse. »
+
+[ufo2-out]
+erzaehler: Erna essuie la soucoupe sur son tablier.
+theo: [curious] Mais comment a-t-elle volé ?
+erzaehler: demande Theo. Erna rougit.
+erna: [embarrassed, chuckles] J’ai secoué la nappe ce matin. Avec de l’élan.
+erzaehler: Tu reçois l’autocollant de la soucoupe.
+
+[ufo2-say]
+erna: [determined] Va récupérer le butin, mon enfant. Bats le capitaine et prends au moins cinq fois.
 
 [nw1-1]
 erzaehler: Le jour de la Journée mondiale des échecs, une calèche s’arrête devant l’auberge. Turmalin en descend, le maître de la tour noire. « Une fois par an, dit-il, je joue contre quiconque ose. » Irina est déjà à côté de toi.
@@ -779,6 +858,32 @@ erzaehler: Lotte t’offre une corne en papier. Tu reçois l’autocollant de la
 
 [ne2-say]
 gustav: Bats Lotte et prends au moins deux fois avec une licorne – c’est-à-dire un cavalier.
+
+[hallo1-1]
+erzaehler: Aujourd’hui, c’est la Journée mondiale du bonjour. Pour participer, on salue dix personnes. Depuis ce matin, Gustav est devant l’auberge et compte sur ses doigts.
+
+[hallo1-2]
+erzaehler: « Erna dit bonjour comme un poêle bien chaud, dit-il. Ben le crie comme un chevalier. Et Fridolin toussote d’abord. » Il reconnaît tout le monde à la voix. Il ne reste que le petit doigt. « Neuf. Il en manque un. Quelqu’un qui n’ose pas. »
+
+[hallo1-out]
+erzaehler: Gustav penche la tête.
+gustav: [quietly] Tu entends ? De grosses bottes. Elles vont et viennent et n’entrent pas.
+
+[hallo1-say]
+gustav: [warmly] Une ouverture aussi, c’est un bonjour : chaque pièce se présente. Joues-en une, j’écoute.
+
+[hallo2-1]
+erzaehler: Devant la porte se tient Paul le Pull, plus grand que l’encadrement et plus rouge que son bonnet. « Dans les montagnes, on ne salue que les arbres, grogne-t-il. Ils ne répondent pas. C’est plus simple. » Gustav lui avance une chaise. « Alors commençons par l’échiquier. »
+
+[hallo2-out]
+erzaehler: Paul se lève, respire à fond et dit :
+paul: [very loud] Bonjour.
+erzaehler: Si fort que les tasses tintent dans le placard. Gustav tend le petit doigt.
+gustav: [contentedly] Dix.
+erzaehler: Tu reçois l’autocollant du bonjour.
+
+[hallo2-say]
+gustav: [warmly] Joue contre Paul et fais dire bonjour aux deux cavaliers et aux deux fous avant la fin du 12e coup. Le résultat n’a pas d’importance.
 
 [no1-1]
 erzaehler: Erna tricote des chaussettes pour tout le village. « Chaque maille compte, dit-elle, comme en finale. »

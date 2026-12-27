@@ -47,4 +47,4 @@ Zum Herunterladen: [Release „stimmen“](https://github.com/mahatmaglueck/Scha
 
 ## Weiter
 
-← [Tag des Einhorns](../tag-des-einhorns/README.md) · [Nicht-das-Bett-machen-Tag](../nicht-das-bett-machen-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)
+← [Welt-Hallo-Tag](../welt-hallo-tag/README.md) · [Nicht-das-Bett-machen-Tag](../nicht-das-bett-machen-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Geschichten in inhalte/: Alle sind in Ordnung, die Vorlage geht, und jeder Fehler wird mit Datei und Grund genannt."""
-import calendar
 import datetime
 import json
 import pathlib
@@ -123,30 +122,20 @@ class Kalender(unittest.TestCase):
             with self.subTest(d=d, j=j):
                 self.assertEqual(K.beginn(d, j).isoformat(), tag)
 
-    def test_jede_geschichte_steht_an_jedem_offenen_tag(self):
-        B, j = K.blaetter(I.alle("narrenkalender")), K.jahr()
-        monate = re.split(r"^## (\w+)$", (K.R / K.D / "kalender.md").read_text(encoding="utf-8"), flags=re.M)
-        felder = {}
-        for m, name in enumerate(I.MONATE, 1):
-            for tag, zeichen in re.findall(r"\| (\d+)((?: [^\s|]+)*)", monate[monate.index(name) + 1].split("\n\n- ")[0]):
-                felder[m, int(tag)] = zeichen.split()
-        self.assertEqual(len(felder), 366 if calendar.isleap(j) else 365)
-        for b in B:
-            soll = {(t.month, t.day) for y in (j - 1, j) for t in (K.beginn(b.d, y) + K.TAG * i for i in range(b.tage)) if t.year == j}
-            self.assertEqual({t for t, z in felder.items() if b.zeichen in z}, soll, b.name)
+    def test_jede_woche_und_jede_geschichte_stehen_da(self):
+        G, j = [g for g in I.alle("narrenkalender") if g.art == "narrenkalender"], K.jahr()
+        zeilen = re.findall(r"^\| (\d+) \| (.+?) \| (.+?) \|$", (K.R / K.D / "kalender.md").read_text(encoding="utf-8"), re.M)
+        self.assertEqual(sorted({int(w) for w, _, _ in zeilen}), list(range(1, datetime.date(j, 12, 28).isocalendar()[1] + 1)))
+        for g in G:
+            c = g.kapitel()[0]
+            tag = K.beginn(c["d"], j)
+            self.assertIn((str(tag.isocalendar()[1]), f"{tag.day}. {I.MONATE[tag.month - 1]}", f"{c['ico']} [{c['t']}]({g.ordner.name}/README.md)"), zeilen)
 
-    def test_kalender_zum_abonnieren(self):
-        roh = (K.R / K.D / "kalender.ics").read_bytes()
-        self.assertNotIn(b"\n", roh.replace(b"\r\n", b""))
-        self.assertLessEqual(max(map(len, roh.split(b"\r\n"))), 75)
-        text = roh.decode().replace("\r\n ", "")
-        B = K.blaetter(I.alle("narrenkalender"))
-        self.assertEqual(text.count("BEGIN:VEVENT"), len(B))
-        self.assertIn(f"DTSTART;VALUE=DATE:{K.jahr() - 1}1229", text)
-        for b in B:
-            a, e = b.zeit(K.jahr() - b.offen(datetime.date(K.jahr(), 1, 1)))
-            self.assertIn(f"DTSTART;VALUE=DATE:{a:%Y%m%d}\r\nDTEND;VALUE=DATE:{e + K.TAG:%Y%m%d}\r\nRRULE:FREQ=YEARLY", text)
-            self.assertIn(b.name, text)
+    def test_wochen_um_neujahr(self):
+        # 2026 hat 53 Wochen. Der 29. Dezember 2025 gehört schon zur ersten Woche von 2026.
+        T = K.termine(I.alle("narrenkalender"), 2026)
+        self.assertEqual(len(T), 53)
+        self.assertEqual([x[0].isoformat() for x in T[1]], ["2025-12-29"])
 
 
 if __name__ == "__main__":

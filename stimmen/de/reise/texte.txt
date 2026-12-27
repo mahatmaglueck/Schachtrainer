@@ -504,6 +504,43 @@ erzaehler: Paul zieht sich einen seiner Pullover aus und schenkt ihn dir. Er ist
 [np2-say]
 gustav: Gewinn gegen Paul – und rochier spätestens im 10. Zug. Ein König ohne Pulli erkältet sich.
 
+[maerchen1-1]
+erzaehler: Gustav reißt ein Blatt vom Kalender:
+gustav: [warmly] Erzähl-ein-Märchen-Tag.
+erzaehler: Fridolin hat schon das dickste Buch der Bibliothek auf den Knien und sitzt am Kaminfeuer.
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] Es war einmal ein Bauer,
+erzaehler: liest er,
+fridolin: [reading aloud, mysteriously] der war so klein, dass ihn der König ständig übersah. Er ging trotzdem los, Feld für Feld. Und als er am anderen Ende der Welt ankam …
+erzaehler: Fridolin blättert um. Die letzte Seite fehlt.
+
+[maerchen1-out]
+lotte: [excited] Eine Dame!
+erzaehler: ruft Lotte.
+lotte: [excited] Er wird eine Dame!
+erzaehler: Fridolin hüstelt.
+fridolin: [dryly] In der Tat. Nun muss es nur noch jemand vorspielen.
+
+[maerchen1-say]
+fridolin: [politely] Zwei Rätsel, bitte. Finden Sie heraus, was am anderen Ende aus einem Bauern wird.
+
+[maerchen2-1]
+ben: [indignant] Ein Märchen ohne Drachen ist keins!
+erzaehler: ruft Ben. Er legt sein Holzschwert weg und wirft sich den grünen Vorhang um.
+ben: [proudly] Heute bin ich der Drache!
+erzaehler: Er faucht, so laut er kann. Dann muss er niesen.
+
+[maerchen2-out]
+erzaehler: Fridolin schreibt den letzten Satz und klebt die Seite ins Buch.
+fridolin: [reading aloud, warmly] Und wenn der Drache nicht mehr niest,
+erzaehler: liest er vor,
+fridolin: [reading aloud, warmly] dann spielt er noch heute.
+erzaehler: Du bekommst den Märchen-Sticker.
+
+[maerchen2-say]
+fridolin: [politely] Bringen Sie einen Bauern bis ans andere Ende, und gewinnen Sie gegen den Drachen. Ich schreibe mit.
+
 [nz1-ton]
 ton: 6 Wooden window shutters swing open, cheerful spring birds chirping, a light breeze through curtains
 
@@ -589,6 +626,38 @@ erzaehler: Ben liegt unter einem Federberg und lacht. Du bekommst den Kissen-Sti
 
 [nk2-say]
 erna: Gewinn gegen Ben und schlag mindestens sechsmal. Aber nur, was sich lohnt!
+
+[lachen1-1]
+erzaehler: Am Weltlachtag lacht ganz Bauernhain. Lotte kichert, Gustav gluckst, sogar die Wirtshaustür quietscht vergnügt. Nur Irina trinkt ihren Tee und verzieht keine Miene.
+
+[lachen1-2]
+kasimir: [playfully] Die bringe ich zum Lachen!
+erzaehler: ruft Gaukler Kasimir. Er jongliert mit drei Läufern, stolpert über seine eigenen Schuhe und landet im Wäschekorb. Irina rührt in ihrer Tasse.
+irina: [coolly] Er will mich ablenken,
+erzaehler: sagt sie.
+irina: [coolly] Das kann man lernen. Und durchschauen auch.
+
+[lachen1-out]
+erzaehler: Irina nickt.
+irina: [calmly] Du hast dich nicht ablenken lassen.
+erzaehler: Aus dem Wäschekorb winkt eine Socke.
+
+[lachen1-say]
+irina: [calmly] Löse zwei Ablenkungen. Lock den Verteidiger weg, dann ist der Weg frei.
+
+[lachen2-1]
+erzaehler: Kasimir zieht sich die Socke vom Ohr und setzt sich ans Brett.
+kasimir: [mischievously] Dann bringe ich eben deinen König zum Lachen!
+erzaehler: Irina beugt sich zu dir.
+irina: [whispers] Ein König bleibt ernst,
+erzaehler: flüstert sie.
+irina: [whispers] Und er bleibt sitzen.
+
+[lachen2-out]
+erzaehler: Kasimir verbeugt sich so tief, dass ihm die Schellenkappe in den Tee fällt. Platsch. Irina prustet los. Nur ganz kurz, aber alle haben es gehört. Du bekommst den Lach-Sticker.
+
+[lachen2-say]
+irina: [firmly] Spiel gegen Kasimir. Dein König rührt sich bis zum 12. Zug nicht vom Fleck, nur rochieren darf er. Das Ergebnis ist egal.
 
 [ns1-1]
 erzaehler: Am Teich sonnt sich eine alte Schildkröte. Theo schaut ihr lange zu.
@@ -677,6 +746,44 @@ erzaehler: Lotte jubelt, so leise sie kann. Der Siebenschläfer öffnet ein Auge
 
 [ny2-say]
 gustav: [warmly] Gewinn gegen Lotte und verwandle dabei einen Bauern. Dann scheint sieben Wochen die Sonne.
+
+[ufo1-1]
+theo: [excited] Extrablatt!
+erzaehler: Theo hält den Bauernhainer Boten hoch.
+theo: [reading aloud, excited] Unbekanntes Flugobjekt über dem Dorf! Rund, weiß, mit goldenem Rand. Es drehte sich dreimal und verschwand hinter dem Teich.
+
+[ufo1-2]
+erzaehler: Das halbe Dorf starrt in den Himmel. Erna starrt in ihren Küchenschrank. Sechs Tassen, fünf Untertassen.
+erna: [muttering] Rund, weiß, mit goldenem Rand,
+erzaehler: murmelt sie.
+erna: [dryly] Kind, da fliegt mein gutes Geschirr.
+
+[ufo1-out]
+erzaehler: Erna nickt.
+erna: [warmly] Jetzt überrascht dich so schnell nichts mehr.
+erzaehler: Da ruft jemand vom Teich her:
+krummbein: [shouting] Arrr!
+
+[ufo1-say]
+erna: [warmly] Manchmal geht einer zur Seite, und von dahinter kommt der Angriff. Such das zweimal, mein Schatz.
+
+[ufo2-1]
+erzaehler: Auf dem Dorfteich schaukelt ein Floß, und Käpt’n Krummbein trägt die Untertasse als Hut.
+krummbein: [proudly] Ein Schiff, das fliegt!
+erzaehler: ruft er.
+krummbein: [proudly] Ich habe es gekapert!
+erzaehler: Erna stemmt die Hände in die Hüften.
+erna: [sternly] Das ist kein Schiff. Da gehört eine Tasse drauf.
+
+[ufo2-out]
+erzaehler: Erna wischt die Untertasse an der Schürze ab.
+theo: [curious] Wie ist sie nur geflogen?
+erzaehler: fragt Theo. Erna wird rot.
+erna: [embarrassed, chuckles] Ich habe heute früh das Tischtuch ausgeschüttelt. Mit Schwung.
+erzaehler: Du bekommst den Untertassen-Sticker.
+
+[ufo2-say]
+erna: [determined] Hol die Beute zurück, Kind. Gewinn gegen den Käpt’n und schlag dabei mindestens fünfmal.
 
 [nw1-1]
 erzaehler: Am Weltschachtag hält eine Kutsche vor dem Wirtshaus. Heraus steigt Turmalin, der Meister aus dem schwarzen Turm.
@@ -839,6 +946,41 @@ erzaehler: Lotte schenkt dir ein Papierhorn. Du bekommst den Einhorn-Sticker.
 
 [ne2-say]
 gustav: Gewinn gegen Lotte und schlag mindestens zweimal mit einem Einhorn – also einem Springer.
+
+[hallo1-1]
+erzaehler: Heute ist Welt-Hallo-Tag. Wer mitmacht, grüßt zehn Menschen. Gustav steht seit dem Morgen vor dem Wirtshaus und zählt an den Fingern mit.
+
+[hallo1-2]
+gustav: [warmly] Erna sagt Hallo wie ein warmer Ofen,
+erzaehler: sagt er.
+gustav: [smiling] Ben ruft es wie ein Ritter. Und Fridolin hüstelt vorher.
+erzaehler: Er erkennt alle an der Stimme. Nur der kleine Finger ist noch übrig.
+gustav: [thoughtfully] Neun. Einer fehlt. Einer, der sich nicht traut.
+
+[hallo1-out]
+erzaehler: Gustav legt den Kopf schief.
+gustav: [quietly] Hörst du das? Schwere Stiefel. Sie gehen hin und her und kommen nicht herein.
+
+[hallo1-say]
+gustav: [warmly] Eine Eröffnung ist auch ein Hallo: Jede Figur stellt sich vor. Spiel eine, ich höre zu.
+
+[hallo2-1]
+erzaehler: Vor der Tür steht Pullunder-Paul, größer als der Türrahmen und roter als seine Mütze.
+paul: [shyly, rumbling] In den Bergen grüßt man nur die Bäume,
+erzaehler: brummt er.
+paul: [shyly, rumbling] Die antworten nicht. Das ist einfacher.
+erzaehler: Gustav schiebt ihm einen Stuhl hin.
+gustav: [warmly] Dann fangen wir mit dem Brett an.
+
+[hallo2-out]
+erzaehler: Paul steht auf, holt tief Luft und sagt:
+paul: [very loud] Hallo.
+erzaehler: So laut, dass im Schrank die Tassen klirren. Gustav streckt den kleinen Finger aus.
+gustav: [contentedly] Zehn.
+erzaehler: Du bekommst den Hallo-Sticker.
+
+[hallo2-say]
+gustav: [warmly] Spiel gegen Paul und lass bis zum 12. Zug beide Springer und beide Läufer Hallo sagen. Das Ergebnis ist egal.
 
 [no1-1]
 erzaehler: Erna strickt Socken für das ganze Dorf.

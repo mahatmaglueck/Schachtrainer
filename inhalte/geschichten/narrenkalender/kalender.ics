@@ -40,6 +40,17 @@ DESCRIPTION:Gustavs Narrenkalender im Schachtrainer. Übung mit Gustav\, Du
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:maerchen@schachtrainer
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270305
+RRULE:FREQ=YEARLY
+SUMMARY:📖 Erzähl-ein-Märchen-Tag
+DESCRIPTION:Gustavs Narrenkalender im Schachtrainer. Übung mit Fridolin\, 
+ Duell gegen Ben.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:putz@schachtrainer
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270320
@@ -73,6 +84,17 @@ DESCRIPTION:Gustavs Narrenkalender im Schachtrainer. Übung mit Oma Erna\,
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:lachen@schachtrainer
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270509
+RRULE:FREQ=YEARLY;BYMONTH=5;BYDAY=1SU
+SUMMARY:😄 Weltlachtag
+DESCRIPTION:Gustavs Narrenkalender im Schachtrainer. Übung mit Irina\, Due
+ ll gegen Gaukler Kasimir.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kroete@schachtrainer
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270523
@@ -103,6 +125,17 @@ RRULE:FREQ=YEARLY
 SUMMARY:🐿️ Siebenschläfertag
 DESCRIPTION:Gustavs Narrenkalender im Schachtrainer. Übung mit Gustav\, Du
  ell gegen Lotte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ufo@schachtrainer
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270709
+RRULE:FREQ=YEARLY
+SUMMARY:🛸 Welt-UFO-Tag
+DESCRIPTION:Gustavs Narrenkalender im Schachtrainer. Übung mit Oma Erna\, 
+ Duell gegen Käpt’n Krummbein.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -169,6 +202,17 @@ RRULE:FREQ=YEARLY
 SUMMARY:🦄 Tag des Einhorns
 DESCRIPTION:Gustavs Narrenkalender im Schachtrainer. Übung mit Gustav\, Du
  ell gegen Lotte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hallo@schachtrainer
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271121
+DTEND;VALUE=DATE:20271128
+RRULE:FREQ=YEARLY
+SUMMARY:👋 Welt-Hallo-Tag
+DESCRIPTION:Gustavs Narrenkalender im Schachtrainer. Übung mit Gustav\, Du
+ ell gegen Pullunder-Paul.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

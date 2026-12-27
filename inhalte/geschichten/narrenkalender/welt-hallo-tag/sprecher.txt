@@ -1,0 +1,36 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[hallo1-1]
+erzaehler: Heute ist Welt-Hallo-Tag. Wer mitmacht, grüßt zehn Menschen. Gustav steht seit dem Morgen vor dem Wirtshaus und zählt an den Fingern mit.
+
+[hallo1-2]
+gustav: [warmly] Erna sagt Hallo wie ein warmer Ofen,
+erzaehler: sagt er.
+gustav: [smiling] Ben ruft es wie ein Ritter. Und Fridolin hüstelt vorher.
+erzaehler: Er erkennt alle an der Stimme. Nur der kleine Finger ist noch übrig.
+gustav: [thoughtfully] Neun. Einer fehlt. Einer, der sich nicht traut.
+
+[hallo1-out]
+erzaehler: Gustav legt den Kopf schief.
+gustav: [quietly] Hörst du das? Schwere Stiefel. Sie gehen hin und her und kommen nicht herein.
+
+[hallo1-say]
+gustav: [warmly] Eine Eröffnung ist auch ein Hallo: Jede Figur stellt sich vor. Spiel eine, ich höre zu.
+
+[hallo2-1]
+erzaehler: Vor der Tür steht Pullunder-Paul, größer als der Türrahmen und roter als seine Mütze.
+paul: [shyly, rumbling] In den Bergen grüßt man nur die Bäume,
+erzaehler: brummt er.
+paul: [shyly, rumbling] Die antworten nicht. Das ist einfacher.
+erzaehler: Gustav schiebt ihm einen Stuhl hin.
+gustav: [warmly] Dann fangen wir mit dem Brett an.
+
+[hallo2-out]
+erzaehler: Paul steht auf, holt tief Luft und sagt:
+paul: [very loud] Hallo.
+erzaehler: So laut, dass im Schrank die Tassen klirren. Gustav streckt den kleinen Finger aus.
+gustav: [contentedly] Zehn.
+erzaehler: Du bekommst den Hallo-Sticker.
+
+[hallo2-say]
+gustav: [warmly] Spiel gegen Paul und lass bis zum 12. Zug beide Springer und beide Läufer Hallo sagen. Das Ergebnis ist egal.

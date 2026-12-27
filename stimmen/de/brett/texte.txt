@@ -1735,6 +1735,15 @@ paul: [calmly] Brrr – dein König hat gefroren. Nächstes Jahr Schal mitbringe
 [paul-ka14575ac]
 paul: [calmly] Warm und sicher. Respekt, kleiner Holzfäller.
 
+[ben-k4bff3599]
+ben: [proudly] Ich bin der Drache! Fauch! Fau… hatschi!
+
+[ben-ke758bdb1]
+ben: [proudly] Der Drache frisst alle Bauern. Ende!
+
+[ben-k3ccf77b1]
+ben: [sighs] Na gut. Dann bin ich eben ein lieber Drache.
+
 [mira-k11a6c7c3]
 mira: [calmly] Ich habe den ganzen Winter gewartet. Heute nicht.
 
@@ -1753,6 +1762,15 @@ kasimir: [playfully] Ta-daa! Verrücktheit siegt!
 [kasimir-k809ffab2]
 kasimir: [playfully] Oh! Du bist ja noch verrückter als ich – nämlich vernünftig!
 
+[kasimir-ke4f0648e]
+kasimir: [playfully] Kommt ein Springer ins Wirtshaus. Natürlich um die Ecke!
+
+[kasimir-kfbfa8fc1]
+kasimir: [playfully] Ta-daa! Heute lache ich zuletzt!
+
+[kasimir-k2677d772]
+kasimir: [playfully] Dein König hat nicht mal geschmunzelt!
+
 [lotte-k9ca52ba9]
 lotte: [excited] Pst! Nicht so laut ziehen, er schläft!
 
@@ -1761,6 +1779,15 @@ lotte: [excited] Gewonnen! Ups, jetzt ist er wach.
 
 [lotte-k72f021fb]
 lotte: [sighs] Na gut. Dann bestimmst du das Wetter.
+
+[krummbein-k95ee6054]
+krummbein: [proudly] Arrr! Mein Schiff kann fliegen. Und deins?
+
+[krummbein-kc41c6761]
+krummbein: [laughing] Ho-ho! Die Beute bleibt an Bord!
+
+[krummbein-k7eec4b2a]
+krummbein: [sighs] Bei meinem Holzbein! Nimm das Ding, als Hut taugt es sowieso nicht.
 
 [turmalin-k4089be46]
 turmalin: [quietly] Am Weltschachtag spielt jeder gegen jeden. Auch gegen mich.
@@ -1788,6 +1815,15 @@ vera: [warmly] Deine Schnur ist gerissen. Das passiert.
 
 [vera-k87674bf8]
 vera: [warmly] Du hast die Schnur nicht losgelassen. Schön.
+
+[paul-k2fd39253]
+paul: [calmly] Hm. … Hallo, Brett.
+
+[paul-k572335f9]
+paul: [calmly] Deine Figuren waren noch schüchtern. Das kenne ich.
+
+[paul-kbc3bb9fc]
+paul: [calmly] So viele Hallos auf einmal. Das war schön.
 
 [lotte-k0f5d65b2]
 lotte: [excited] Ich spiel im Schlafanzug. Das zählt doppelt!

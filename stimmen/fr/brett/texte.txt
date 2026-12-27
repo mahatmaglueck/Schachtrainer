@@ -1856,6 +1856,15 @@ paul: [calmly] Brrr – ton roi a gelé. L’année prochaine, apporte une écha
 [paul-k13048c5d]
 paul: [calmly] Au chaud et en sécurité. Respect, petit bûcheron.
 
+[ben-k9a734f5f]
+ben: [proudly] Je suis le dragon ! Grrr ! Grr… atchoum !
+
+[ben-k8fda8cfa]
+ben: [proudly] Le dragon mange tous les pions. Fin !
+
+[ben-k2899bf7d]
+ben: [sighs] Bon, d’accord. Alors je serai un gentil dragon.
+
 [mira-k2b0d87ba]
 mira: [calmly] J’ai attendu tout l’hiver. Pas aujourd’hui.
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] Ta-daa ! La folie l’emporte !
 [kasimir-k29dfb53b]
 kasimir: [playfully] Oh ! Tu es encore plus fou que moi – tu es raisonnable !
 
+[kasimir-k766437f1]
+kasimir: [playfully] Un cavalier entre dans une auberge. En tournant au coin, évidemment !
+
+[kasimir-k1ec59f7e]
+kasimir: [playfully] Ta-daa ! Aujourd’hui, c’est moi qui ris le dernier !
+
+[kasimir-kc6e140d1]
+kasimir: [playfully] Ton roi n’a même pas souri !
+
 [lotte-kc8a789c6]
 lotte: [excited] Chut ! Ne joue pas si fort, il dort !
 
@@ -1882,6 +1900,15 @@ lotte: [excited] Gagné ! Oups, maintenant il est réveillé.
 
 [lotte-ke8300d57]
 lotte: [sighs] Bon, d’accord. Alors c’est toi qui décides du temps.
+
+[krummbein-kea3d842c]
+krummbein: [proudly] Arrr ! Mon navire sait voler. Et le tien ?
+
+[krummbein-k09900d56]
+krummbein: [laughing] Ho-ho ! Le butin reste à bord !
+
+[krummbein-ka156b9a1]
+krummbein: [sighs] Par ma jambe de bois ! Prends-la, comme chapeau elle ne vaut rien de toute façon.
 
 [turmalin-ke08e1af7]
 turmalin: [quietly] Lors de la Journée mondiale des échecs, tout le monde joue contre tout le monde. Même contre moi.
@@ -1909,6 +1936,15 @@ vera: [warmly] Ta ficelle a cassé. Ça arrive.
 
 [vera-k0377cd27]
 vera: [warmly] Tu n’as pas lâché la ficelle. C’est beau.
+
+[paul-k50343b5f]
+paul: [calmly] Hm. … Bonjour, échiquier.
+
+[paul-k53ebfbbf]
+paul: [calmly] Tes pièces étaient encore timides. Je connais ça.
+
+[paul-kb45bb067]
+paul: [calmly] Autant de bonjours d’un coup. C’était beau.
 
 [lotte-ka1b29d51]
 lotte: [excited] Je joue en pyjama. Ça compte double !

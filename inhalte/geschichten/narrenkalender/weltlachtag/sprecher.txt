@@ -1,0 +1,33 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[lachen1-1]
+erzaehler: Am Weltlachtag lacht ganz Bauernhain. Lotte kichert, Gustav gluckst, sogar die Wirtshaustür quietscht vergnügt. Nur Irina trinkt ihren Tee und verzieht keine Miene.
+
+[lachen1-2]
+kasimir: [playfully] Die bringe ich zum Lachen!
+erzaehler: ruft Gaukler Kasimir. Er jongliert mit drei Läufern, stolpert über seine eigenen Schuhe und landet im Wäschekorb. Irina rührt in ihrer Tasse.
+irina: [coolly] Er will mich ablenken,
+erzaehler: sagt sie.
+irina: [coolly] Das kann man lernen. Und durchschauen auch.
+
+[lachen1-out]
+erzaehler: Irina nickt.
+irina: [calmly] Du hast dich nicht ablenken lassen.
+erzaehler: Aus dem Wäschekorb winkt eine Socke.
+
+[lachen1-say]
+irina: [calmly] Löse zwei Ablenkungen. Lock den Verteidiger weg, dann ist der Weg frei.
+
+[lachen2-1]
+erzaehler: Kasimir zieht sich die Socke vom Ohr und setzt sich ans Brett.
+kasimir: [mischievously] Dann bringe ich eben deinen König zum Lachen!
+erzaehler: Irina beugt sich zu dir.
+irina: [whispers] Ein König bleibt ernst,
+erzaehler: flüstert sie.
+irina: [whispers] Und er bleibt sitzen.
+
+[lachen2-out]
+erzaehler: Kasimir verbeugt sich so tief, dass ihm die Schellenkappe in den Tee fällt. Platsch. Irina prustet los. Nur ganz kurz, aber alle haben es gehört. Du bekommst den Lach-Sticker.
+
+[lachen2-say]
+irina: [firmly] Spiel gegen Kasimir. Dein König rührt sich bis zum 12. Zug nicht vom Fleck, nur rochieren darf er. Das Ergebnis ist egal.

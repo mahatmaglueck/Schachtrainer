@@ -482,6 +482,39 @@ erzaehler: Paul zdejmuje jeden ze swoich swetrów i daje ci go. Jest ogromny. Do
 [np2-say]
 gustav: Pokonaj Paula – i zrób roszadę najpóźniej w 10. ruchu. Król bez swetra się przeziębi.
 
+[maerchen1-1]
+erzaehler: Gustav zrywa kartkę z kalendarza:
+gustav: [warmly] Dzień Opowiadania Baśni.
+erzaehler: Fridolin siedzi już przy kominku z najgrubszą księgą z biblioteki na kolanach.
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] Był sobie raz pionek
+erzaehler: czyta,
+fridolin: [reading aloud, mysteriously] tak mały, że król ciągle go nie zauważał. A jednak ruszył w drogę, pole po polu. I kiedy dotarł na drugi koniec świata…
+erzaehler: Fridolin przewraca stronę. Ostatniej brakuje.
+
+[maerchen1-out]
+lotte: [excited] Hetmanem!
+erzaehler: woła Lotte.
+lotte: [excited] Staje się hetmanem!
+erzaehler: Fridolin chrząka.
+fridolin: [dryly] W istocie. Teraz ktoś musi to jeszcze odegrać.
+
+[maerchen1-say]
+fridolin: [politely] Dwa zadania, proszę. Niech się okaże, kim staje się pionek na drugim końcu.
+
+[maerchen2-1]
+ben: [indignant] Baśń bez smoka to nie baśń!
+erzaehler: woła Ben. Odkłada drewniany miecz i zarzuca na siebie zieloną zasłonę.
+ben: [proudly] Dziś ja jestem smokiem!
+erzaehler: Ryczy najgłośniej, jak umie. A potem kicha.
+
+[maerchen2-out]
+erzaehler: Fridolin zapisuje ostatnie zdanie i wkleja stronę do księgi. „A jeśli smok przestał kichać”, czyta, „to gra do dziś.” Dostajesz naklejkę „Baśń”.
+
+[maerchen2-say]
+fridolin: [politely] Proszę doprowadzić pionka na drugi koniec i wygrać ze smokiem. Ja będę zapisywać.
+
 [nz1-1]
 erzaehler: Przez noc przyszła wiosna. Erna otwiera na oścież wszystkie okna w gospodzie i rozkłada „Gońca z Pionkowa” tak energicznie, że aż kurz leci.
 
@@ -559,6 +592,38 @@ erzaehler: Ben leży pod górą piór i się śmieje. Dostajesz naklejkę „Pod
 
 [nk2-say]
 erna: Pokonaj Bena i bij co najmniej sześć razy. Ale tylko to, co się opłaca!
+
+[lachen1-1]
+erzaehler: W Światowy Dzień Śmiechu śmieje się całe Pionkowo. Lotte chichocze, Gustav parska, nawet drzwi gospody skrzypią z zadowolenia. Tylko Irina pije herbatę z kamienną twarzą.
+
+[lachen1-2]
+kasimir: [playfully] Ja ją rozśmieszę!
+erzaehler: woła żongler Kasimir. Żongluje trzema gońcami, potyka się o własne buty i ląduje w koszu z praniem. Irina miesza herbatę.
+irina: [coolly] Chce odwrócić moją uwagę
+erzaehler: mówi.
+irina: [coolly] Tego można się nauczyć. Tak samo jak nie dać się nabrać.
+
+[lachen1-out]
+erzaehler: Irina kiwa głową.
+irina: [calmly] Nic nie odwróciło twojej uwagi.
+erzaehler: Z kosza z praniem macha skarpetka.
+
+[lachen1-say]
+irina: [calmly] Rozwiąż dwa odciągnięcia. Odciągnij obrońcę, a droga będzie wolna.
+
+[lachen2-1]
+erzaehler: Kasimir zdejmuje skarpetkę z ucha i siada do szachownicy.
+kasimir: [mischievously] To rozśmieszę twojego króla!
+erzaehler: Irina nachyla się do ciebie.
+irina: [whispers] Król zachowuje powagę
+erzaehler: szepcze.
+irina: [whispers] I siedzi na miejscu.
+
+[lachen2-out]
+erzaehler: Kasimir kłania się tak nisko, że czapka z dzwoneczkami wpada mu do herbaty. Plusk. Irina wybucha śmiechem. Tylko na chwilkę, ale wszyscy słyszeli. Dostajesz naklejkę „Śmiech”.
+
+[lachen2-say]
+irina: [firmly] Zagraj z Kasimirem. Twój król do 12. ruchu nie rusza się z miejsca, dozwolona jest tylko roszada. Wynik nie ma znaczenia.
 
 [ns1-1]
 erzaehler: Przy stawie wygrzewa się stary żółw. Theo długo mu się przygląda.
@@ -641,6 +706,38 @@ erzaehler: Lotte cieszy się tak cicho, jak tylko potrafi. Popielica otwiera jed
 
 [ny2-say]
 gustav: [warmly] Wygraj z Lotte i przy okazji przemień pionka. Wtedy przez siedem tygodni będzie świecić słońce.
+
+[ufo1-1]
+erzaehler: „Wydanie specjalne!” Theo podnosi „Gońca z Pionkowa”. „Niezidentyfikowany obiekt latający nad wioską! Okrągły, biały, ze złotym brzegiem. Obrócił się trzy razy i zniknął za stawem.”
+
+[ufo1-2]
+erzaehler: Pół wioski wpatruje się w niebo. Erna wpatruje się w kredens. Sześć filiżanek, pięć spodków.
+erna: [muttering] Okrągłe, białe, ze złotym brzegiem
+erzaehler: mruczy.
+erna: [dryly] Dziecko, to lata moja najlepsza zastawa.
+
+[ufo1-out]
+erzaehler: Erna kiwa głową.
+erna: [warmly] Teraz już nic cię tak łatwo nie zaskoczy.
+erzaehler: Nagle ktoś woła od strony stawu:
+krummbein: [shouting] Arrr!
+
+[ufo1-say]
+erna: [warmly] Czasem jedna figura się odsuwa, a atak przychodzi zza niej. Znajdź to dwa razy, skarbie.
+
+[ufo2-1]
+erzaehler: Na wiejskim stawie kołysze się tratwa, a kapitan Krzywonogi nosi spodek jak kapelusz.
+krummbein: [proudly] Statek, który lata!
+erzaehler: woła.
+krummbein: [proudly] Zdobyłem go!
+erzaehler: Erna bierze się pod boki.
+erna: [sternly] To nie jest statek. Na tym stoi filiżanka.
+
+[ufo2-out]
+erzaehler: Erna wyciera spodek w fartuch. „Ale jak on poleciał?”, pyta Theo. Erna się czerwieni. „Rano wytrzepałam obrus. Z rozmachem.” Dostajesz naklejkę „Spodek”.
+
+[ufo2-say]
+erna: [determined] Odzyskaj łup, dziecko. Pokonaj kapitana i zbij przy tym co najmniej pięć razy.
 
 [nw1-1]
 erzaehler: W Światowy Dzień Szachów przed karczmą zatrzymuje się powóz. Wysiada z niego Turmalin, mistrz z czarnej wieży.
@@ -795,6 +892,37 @@ erzaehler: Lotte daje ci papierowy róg. Dostajesz naklejkę „Jednorożec”.
 
 [ne2-say]
 gustav: Pokonaj Lotte i zbij co najmniej dwa razy jednorożcem – czyli skoczkiem.
+
+[hallo1-1]
+erzaehler: Dziś jest Światowy Dzień „Cześć”. Kto bierze udział, wita dziesięć osób. Gustav od rana stoi przed gospodą i liczy na palcach.
+
+[hallo1-2]
+gustav: [warmly] Erna mówi cześć jak ciepły piec
+erzaehler: mówi.
+gustav: [smiling] Ben woła to jak rycerz. A Fridolin najpierw chrząka.
+erzaehler: Wszystkich poznaje po głosie. Został tylko mały palec.
+gustav: [thoughtfully] Dziewięć. Brakuje jednej osoby. Kogoś, kto nie ma odwagi.
+
+[hallo1-out]
+erzaehler: Gustav przechyla głowę.
+gustav: [quietly] Słyszysz? Ciężkie buty. Chodzą tam i z powrotem i nie wchodzą.
+
+[hallo1-say]
+gustav: [warmly] Debiut to też takie cześć: każda figura się przedstawia. Zagraj jeden, a ja posłucham.
+
+[hallo2-1]
+erzaehler: Przed drzwiami stoi Sweter-Paul, wyższy niż framuga i czerwieńszy niż jego czapka.
+paul: [shyly, rumbling] W górach wita się tylko drzewa
+erzaehler: mruczy.
+paul: [shyly, rumbling] One nie odpowiadają. Tak jest łatwiej.
+erzaehler: Gustav podsuwa mu krzesło.
+gustav: [warmly] To zaczniemy od szachownicy.
+
+[hallo2-out]
+erzaehler: Paul wstaje, bierze głęboki oddech i mówi: „Cześć.” Tak głośno, że w kredensie dzwonią filiżanki. Gustav prostuje mały palec. „Dziesięć.” Dostajesz naklejkę „Cześć”.
+
+[hallo2-say]
+gustav: [warmly] Zagraj z Paulem i niech do 12. ruchu oba skoczki i oba gońce powiedzą cześć. Wynik nie ma znaczenia.
 
 [no1-1]
 erzaehler: Erna robi na drutach skarpetki dla całej wsi.

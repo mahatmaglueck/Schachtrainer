@@ -48,4 +48,4 @@ Zum Herunterladen: [Release „stimmen“](https://github.com/mahatmaglueck/Scha
 
 ## Weiter
 
-← [Internationaler Panik-Tag](../internationaler-panik-tag/README.md) · [Weltschachtag](../weltschachtag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)
+← [Internationaler Panik-Tag](../internationaler-panik-tag/README.md) · [Welt-UFO-Tag](../welt-ufo-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)

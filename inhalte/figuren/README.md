@@ -5,21 +5,21 @@
 
 | Figur | Elo | Geschichten |
 |---|---|---|
-| [Ben](ben/README.md) | 900 | 5 |
-| [Oma Erna](erna/README.md) |  | 15 |
-| [Erzähler](erzaehler/README.md) |  | 52 |
-| [Fridolin](fridolin/README.md) |  | 5 |
+| [Ben](ben/README.md) | 900 | 6 |
+| [Oma Erna](erna/README.md) |  | 16 |
+| [Erzähler](erzaehler/README.md) |  | 56 |
+| [Fridolin](fridolin/README.md) |  | 6 |
 | [Frostine](frostine/README.md) | 1100 | 1 |
-| [Gustav](gustav/README.md) |  | 10 |
+| [Gustav](gustav/README.md) |  | 12 |
 | [Du](held/README.md) |  | 0 |
-| [Irina](irina/README.md) |  | 2 |
+| [Irina](irina/README.md) |  | 3 |
 | [Kai](kai/README.md) | 1500 | 3 |
-| [Gaukler Kasimir](kasimir/README.md) | 1000 | 2 |
-| [Käpt’n Krummbein](krummbein/README.md) | 1150 | 1 |
-| [Lotte](lotte/README.md) | 600 | 6 |
+| [Gaukler Kasimir](kasimir/README.md) | 1000 | 3 |
+| [Käpt’n Krummbein](krummbein/README.md) | 1150 | 2 |
+| [Lotte](lotte/README.md) | 600 | 7 |
 | [Mira](mira/README.md) | 1200 | 4 |
-| [Pullunder-Paul](paul/README.md) | 900 | 1 |
-| [Theo](theo/README.md) |  | 7 |
+| [Pullunder-Paul](paul/README.md) | 900 | 2 |
+| [Theo](theo/README.md) |  | 8 |
 | [Turmalin](turmalin/README.md) | 2400 | 2 |
 | [Vera](vera/README.md) | 1900 | 4 |
 <!-- /Weg -->

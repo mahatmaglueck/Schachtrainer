@@ -1,0 +1,18 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: ufo
+ZEICHEN: 🛸
+FARBEN: sky62, sky29
+BEGINN: 2. Juli
+
+--------------- ABSCHNITT 1 ---------------
+LEHRER: Oma Erna
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Abzugsangriff
+
+--------------- ABSCHNITT 2 ---------------
+LEHRER: Oma Erna
+AUFGABE: Duell
+GEGNER: Käpt’n Krummbein
+ZIEL: gewinnen
+BEDINGUNG: mindestens schlagen 5

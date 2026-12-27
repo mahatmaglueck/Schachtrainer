@@ -17,7 +17,7 @@ Senfgelber Pullover, Bleistift hinterm Ohr, Notizbuch.
 ## Kommt vor in
 
 - **Hauptgeschichte:** [Die geduldige Festung](../../geschichten/hauptgeschichte/03-die-geduldige-festung/README.md) (Lehrer) · [Das Gewitter](../../geschichten/hauptgeschichte/04-das-gewitter/README.md) (Lehrer)
-- **Narrenkalender:** [Tag des Puzzles](../../geschichten/narrenkalender/tag-des-puzzles/README.md) (Lehrer) · [Weltschildkrötentag](../../geschichten/narrenkalender/weltschildkroetentag/README.md) (Lehrer) · [Internationaler Panik-Tag](../../geschichten/narrenkalender/internationaler-panik-tag/README.md) (Lehrer) · [Sprich-wie-ein-Pirat-Tag](../../geschichten/narrenkalender/sprich-wie-ein-pirat-tag/README.md) (Lehrer) · [Der zwölfte Schlag](../../geschichten/narrenkalender/der-zwoelfte-schlag/README.md) (Lehrer)
+- **Narrenkalender:** [Tag des Puzzles](../../geschichten/narrenkalender/tag-des-puzzles/README.md) (Lehrer) · [Weltschildkrötentag](../../geschichten/narrenkalender/weltschildkroetentag/README.md) (Lehrer) · [Internationaler Panik-Tag](../../geschichten/narrenkalender/internationaler-panik-tag/README.md) (Lehrer) · [Welt-UFO-Tag](../../geschichten/narrenkalender/welt-ufo-tag/README.md) · [Sprich-wie-ein-Pirat-Tag](../../geschichten/narrenkalender/sprich-wie-ein-pirat-tag/README.md) (Lehrer) · [Der zwölfte Schlag](../../geschichten/narrenkalender/der-zwoelfte-schlag/README.md) (Lehrer)
 
 ## Stimme
 

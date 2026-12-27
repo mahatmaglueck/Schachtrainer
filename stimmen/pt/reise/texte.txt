@@ -482,6 +482,43 @@ erzaehler: O Paul tira uma das camisolas e oferece-ta. É enorme. Recebes o auto
 [np2-say]
 gustav: Vence o Paul – e roca o mais tardar no 10.º lance. Um rei sem camisola constipa-se.
 
+[maerchen1-1]
+erzaehler: O Gustav arranca uma folha do calendário:
+gustav: [warmly] Dia de contar um conto.
+erzaehler: O Fridolin já está sentado à lareira com o livro mais grosso da biblioteca nos joelhos.
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] Era uma vez um peão
+erzaehler: lê ele,
+fridolin: [reading aloud, mysteriously] tão pequeno que o rei nunca o via. Mesmo assim, pôs-se a caminho, casa a casa. E quando chegou ao outro lado do mundo…
+erzaehler: O Fridolin vira a página. Falta a última.
+
+[maerchen1-out]
+lotte: [excited] Numa dama!
+erzaehler: grita a Lotte.
+lotte: [excited] Transforma-se numa dama!
+erzaehler: O Fridolin pigarreia.
+fridolin: [dryly] De facto. Agora só falta alguém representá-lo.
+
+[maerchen1-say]
+fridolin: [politely] Dois desafios, por favor. Descubra em que se transforma um peão do outro lado.
+
+[maerchen2-1]
+ben: [indignant] Um conto sem dragão não é conto!
+erzaehler: grita o Ben. Pousa a espada de madeira e embrulha-se na cortina verde.
+ben: [proudly] Hoje o dragão sou eu!
+erzaehler: Ruge o mais alto que pode. Depois espirra.
+
+[maerchen2-out]
+erzaehler: O Fridolin escreve a última frase e cola a página no livro.
+fridolin: [reading aloud, warmly] E se o dragão já não espirra
+erzaehler: lê ele,
+fridolin: [reading aloud, warmly] ainda hoje está a jogar.
+erzaehler: Recebes o autocolante do conto.
+
+[maerchen2-say]
+fridolin: [politely] Leve um peão até ao outro lado e vença o dragão. Eu vou tomando nota.
+
 [nz1-1]
 erzaehler: A primavera chegou durante a noite. A Erna abre todas as janelas da taberna de par em par e desdobra o Arauto de Vila Peão com tanta força que o pó voa.
 
@@ -561,6 +598,38 @@ erzaehler: O Ben está debaixo de uma montanha de penas, a rir. Recebes o autoco
 
 [nk2-say]
 erna: Vence o Ben e captura pelo menos seis vezes. Mas só o que valer a pena!
+
+[lachen1-1]
+erzaehler: No Dia Mundial do Riso, toda a Vila Peão se ri. A Lotte solta risinhos, o Gustav ri baixinho e até a porta da taberna range de contente. Só a Irina bebe o seu chá sem mexer um músculo.
+
+[lachen1-2]
+kasimir: [playfully] Eu vou fazê-la rir!
+erzaehler: grita o Kasimir, o malabarista. Faz malabarismo com três bispos, tropeça nos próprios sapatos e aterra no cesto da roupa. A Irina mexe o chá.
+irina: [coolly] Ele quer distrair-me
+erzaehler: diz ela.
+irina: [coolly] Isso aprende-se. E a não cair nisso também.
+
+[lachen1-out]
+erzaehler: A Irina acena.
+irina: [calmly] Não te deixaste distrair.
+erzaehler: Do cesto da roupa, uma meia diz adeus.
+
+[lachen1-say]
+irina: [calmly] Resolve dois desvios. Atrai o defensor para longe e o caminho fica livre.
+
+[lachen2-1]
+erzaehler: O Kasimir tira a meia da orelha e senta-se ao tabuleiro.
+kasimir: [mischievously] Então vou fazer rir o teu rei!
+erzaehler: A Irina inclina-se para ti.
+irina: [whispers] Um rei mantém-se sério
+erzaehler: sussurra.
+irina: [whispers] E fica sentado.
+
+[lachen2-out]
+erzaehler: O Kasimir faz uma vénia tão funda que o gorro de guizos lhe cai no chá. Splash. A Irina desata a rir. Só por um instante, mas toda a gente ouviu. Recebes o autocolante do riso.
+
+[lachen2-say]
+irina: [firmly] Joga contra o Kasimir. O teu rei não sai do lugar até ao lance 12, só pode fazer roque. O resultado não importa.
 
 [ns1-1]
 erzaehler: Uma velha tartaruga apanha sol junto ao lago. O Theo observa-a durante muito tempo.
@@ -643,6 +712,44 @@ erzaehler: A Lotte festeja o mais baixinho que consegue. O arganaz abre um olho,
 
 [ny2-say]
 gustav: [warmly] Ganha à Lotte e promove um peão pelo caminho. Então o sol vai brilhar durante sete semanas.
+
+[ufo1-1]
+theo: [excited] Edição especial!
+erzaehler: O Theo ergue o Arauto de Vila Peão.
+theo: [reading aloud, excited] Objeto voador não identificado sobre a aldeia! Redondo, branco, com borda dourada. Deu três voltas e desapareceu atrás do lago.
+
+[ufo1-2]
+erzaehler: Meia aldeia olha para o céu. A Erna olha para o armário da cozinha. Seis chávenas, cinco pires.
+erna: [muttering] Redondo, branco, com borda dourada
+erzaehler: murmura.
+erna: [dryly] Criança, é a minha loiça boa que anda a voar.
+
+[ufo1-out]
+erzaehler: A Erna acena.
+erna: [warmly] Agora já nada te surpreende tão depressa.
+erzaehler: Nisto, alguém grita do lago:
+krummbein: [shouting] Arrr!
+
+[ufo1-say]
+erna: [warmly] Às vezes uma peça desvia-se e o ataque vem de trás dela. Procura isso duas vezes, meu tesouro.
+
+[ufo2-1]
+erzaehler: No lago da aldeia baloiça uma jangada, e o capitão Pernatorta traz o pires como chapéu.
+krummbein: [proudly] Um navio que voa!
+erzaehler: grita.
+krummbein: [proudly] Capturei-o!
+erzaehler: A Erna põe as mãos nas ancas.
+erna: [sternly] Isso não é um navio. Isso vai debaixo de uma chávena.
+
+[ufo2-out]
+erzaehler: A Erna limpa o pires ao avental.
+theo: [curious] Mas como é que ele voou?
+erzaehler: pergunta o Theo. A Erna cora.
+erna: [embarrassed, chuckles] Hoje de manhã sacudi a toalha da mesa. Com balanço.
+erzaehler: Recebes o autocolante do pires.
+
+[ufo2-say]
+erna: [determined] Vai buscar o saque, criança. Vence o capitão e captura pelo menos cinco vezes.
 
 [nw1-1]
 erzaehler: No Dia mundial do xadrez, uma carruagem para em frente à taberna. Dela sai o Turmalin, o mestre da torre negra.
@@ -799,6 +906,41 @@ erzaehler: A Lotte oferece-te um chifre de papel. Recebes o autocolante do unic�
 
 [ne2-say]
 gustav: Vence a Lotte e captura pelo menos duas vezes com um unicórnio – ou seja, um cavalo.
+
+[hallo1-1]
+erzaehler: Hoje é o Dia Mundial do Olá. Quem participa cumprimenta dez pessoas. O Gustav está desde manhã à porta da taberna a contar pelos dedos.
+
+[hallo1-2]
+gustav: [warmly] A Erna diz olá como um fogão quentinho
+erzaehler: diz ele.
+gustav: [smiling] O Ben grita-o como um cavaleiro. E o Fridolin pigarreia primeiro.
+erzaehler: Conhece todos pela voz. Só sobra o dedo mindinho.
+gustav: [thoughtfully] Nove. Falta um. Um que não se atreve.
+
+[hallo1-out]
+erzaehler: O Gustav inclina a cabeça.
+gustav: [quietly] Ouves isto? Botas pesadas. Andam de um lado para o outro e não entram.
+
+[hallo1-say]
+gustav: [warmly] Uma abertura também é um olá: cada peça apresenta-se. Joga uma, eu fico a ouvir.
+
+[hallo2-1]
+erzaehler: À porta está o Paul Camisola, mais alto do que a ombreira e mais vermelho do que o seu gorro.
+paul: [shyly, rumbling] Nas montanhas só se cumprimentam as árvores
+erzaehler: resmunga.
+paul: [shyly, rumbling] Não respondem. É mais fácil.
+erzaehler: O Gustav chega-lhe uma cadeira.
+gustav: [warmly] Então começamos pelo tabuleiro.
+
+[hallo2-out]
+erzaehler: O Paul levanta-se, respira fundo e diz:
+paul: [very loud] Olá.
+erzaehler: Tão alto que as chávenas tilintam no armário. O Gustav estica o mindinho.
+gustav: [contentedly] Dez.
+erzaehler: Recebes o autocolante do olá.
+
+[hallo2-say]
+gustav: [warmly] Joga contra o Paul e faz os dois cavalos e os dois bispos dizerem olá até ao lance 12. O resultado não importa.
 
 [no1-1]
 erzaehler: A Erna tricota meias para a aldeia inteira.

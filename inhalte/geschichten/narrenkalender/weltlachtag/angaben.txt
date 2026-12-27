@@ -1,0 +1,18 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: lachen
+ZEICHEN: 😄
+FARBEN: gold74, amber45
+BEGINN: 1. Sonntag im Mai
+
+--------------- ABSCHNITT 1 ---------------
+LEHRER: Irina
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Ablenkung
+
+--------------- ABSCHNITT 2 ---------------
+LEHRER: Irina
+AUFGABE: Duell
+GEGNER: Gaukler Kasimir
+ZIEL: spielen
+BEDINGUNG: König bleibt bis Zug 12

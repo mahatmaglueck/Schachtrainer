@@ -482,6 +482,43 @@ erzaehler: Paul si toglie uno dei suoi maglioni e te lo regala. È enorme. Ricev
 [np2-say]
 gustav: Batti Paul – e arrocca al più tardi entro la 10a mossa. Un re senza maglione si raffredda.
 
+[maerchen1-1]
+erzaehler: Gustav strappa un foglio dal calendario:
+gustav: [warmly] Giornata delle fiabe
+erzaehler: Fridolin è già seduto davanti al camino con il libro più grosso della biblioteca sulle ginocchia.
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] C’era una volta un pedone
+erzaehler: legge,
+fridolin: [reading aloud, mysteriously] così piccolo che il re non lo vedeva mai. Eppure si mise in cammino, casa dopo casa. E quando arrivò dall’altra parte del mondo…
+erzaehler: Fridolin volta pagina. Manca l’ultima.
+
+[maerchen1-out]
+lotte: [excited] Una donna!
+erzaehler: grida Lotte.
+lotte: [excited] Diventa una donna!
+erzaehler: Fridolin tossicchia.
+fridolin: [dryly] Proprio così. Ora qualcuno deve solo metterlo in scena.
+
+[maerchen1-say]
+fridolin: [politely] Due problemi, prego. Scopra che cosa diventa un pedone quando arriva in fondo.
+
+[maerchen2-1]
+ben: [indignant] Una fiaba senza drago non è una fiaba!
+erzaehler: grida Ben. Posa la spada di legno e si avvolge nella tenda verde.
+ben: [proudly] Oggi il drago sono io!
+erzaehler: Ruggisce più forte che può. Poi starnutisce.
+
+[maerchen2-out]
+erzaehler: Fridolin scrive l’ultima frase e incolla la pagina nel libro.
+fridolin: [reading aloud, warmly] E se il drago non starnutisce più
+erzaehler: legge,
+fridolin: [reading aloud, warmly] sta giocando ancora oggi.
+erzaehler: Ricevi l’adesivo della fiaba.
+
+[maerchen2-say]
+fridolin: [politely] Porti un pedone fino in fondo e batta il drago. Io prendo nota.
+
 [nz1-1]
 erzaehler: Nella notte è arrivata la primavera. Erna spalanca tutte le finestre della locanda e apre il Corriere di Pedonia con tanto slancio che vola la polvere.
 
@@ -561,6 +598,38 @@ erzaehler: Ben è sotto una montagna di piume e ride. Ricevi l’adesivo del cus
 
 [nk2-say]
 erna: Batti Ben e cattura almeno sei volte. Ma solo ciò che conviene!
+
+[lachen1-1]
+erzaehler: Nella Giornata mondiale della risata ride tutta Pedonia. Lotte ridacchia, Gustav sghignazza, perfino la porta della locanda cigola contenta. Solo Irina beve il suo tè senza battere ciglio.
+
+[lachen1-2]
+kasimir: [playfully] La faccio ridere io!
+erzaehler: grida Kasimir il giocoliere. Fa volare tre alfieri, inciampa nelle proprie scarpe e atterra nella cesta del bucato. Irina gira il cucchiaino.
+irina: [coolly] Vuole distrarmi
+erzaehler: dice.
+irina: [coolly] Si può imparare. E si può imparare anche a non cascarci.
+
+[lachen1-out]
+erzaehler: Irina annuisce.
+irina: [calmly] La distrazione con te non funziona.
+erzaehler: Dalla cesta del bucato saluta un calzino.
+
+[lachen1-say]
+irina: [calmly] Risolvi due deviazioni. Attira via il difensore e la strada è libera.
+
+[lachen2-1]
+erzaehler: Kasimir si toglie il calzino dall’orecchio e si siede alla scacchiera.
+kasimir: [mischievously] Allora farò ridere il tuo re!
+erzaehler: Irina si china verso di te.
+irina: [whispers] Un re resta serio
+erzaehler: sussurra.
+irina: [whispers] E resta seduto.
+
+[lachen2-out]
+erzaehler: Kasimir fa un inchino così profondo che il berretto a sonagli gli cade nel tè. Splash. Irina scoppia a ridere. Solo per un attimo, ma l’hanno sentita tutti. Ricevi l’adesivo della risata.
+
+[lachen2-say]
+irina: [firmly] Gioca contro Kasimir. Fino alla 12ª mossa il tuo re non si muove, è permesso solo l’arrocco. Il risultato non conta.
 
 [ns1-1]
 erzaehler: Una vecchia tartaruga prende il sole vicino allo stagno. Theo la osserva a lungo.
@@ -643,6 +712,44 @@ erzaehler: Lotte esulta più piano che può. Il ghiro apre un occhio, e la nuvol
 
 [ny2-say]
 gustav: [warmly] Batti Lotte e promuovi un pedone lungo la strada. Allora splenderà il sole per sette settimane.
+
+[ufo1-1]
+theo: [excited] Edizione straordinaria!
+erzaehler: Theo alza il Corriere di Pedonia.
+theo: [reading aloud, excited] Oggetto volante non identificato sopra il paese! Rotondo, bianco, con il bordo dorato. Ha fatto tre giri ed è sparito dietro lo stagno.
+
+[ufo1-2]
+erzaehler: Mezzo paese fissa il cielo. Erna fissa la credenza. Sei tazze, cinque piattini.
+erna: [muttering] Rotondo, bianco, con il bordo dorato
+erzaehler: borbotta.
+erna: [dryly] Piccino, quello che vola è il mio servizio buono.
+
+[ufo1-out]
+erzaehler: Erna annuisce.
+erna: [warmly] Adesso non ti sorprende più niente tanto facilmente.
+erzaehler: In quel momento qualcuno grida dallo stagno:
+krummbein: [shouting] Arrr!
+
+[ufo1-say]
+erna: [warmly] A volte un pezzo si sposta e l’attacco arriva da dietro. Trovalo due volte, tesoro.
+
+[ufo2-1]
+erzaehler: Sullo stagno del paese dondola una zattera, e Capitan Gambastorta porta il piattino come cappello.
+krummbein: [proudly] Una nave che vola!
+erzaehler: grida.
+krummbein: [proudly] L’ho catturata!
+erzaehler: Erna mette le mani sui fianchi.
+erna: [sternly] Quella non è una nave. Quella va sotto una tazza.
+
+[ufo2-out]
+erzaehler: Erna pulisce il piattino con il grembiule.
+theo: [curious] Ma come ha fatto a volare?
+erzaehler: chiede Theo. Erna arrossisce.
+erna: [embarrassed, chuckles] Stamattina ho scosso la tovaglia. Con slancio.
+erzaehler: Ricevi l’adesivo del piattino.
+
+[ufo2-say]
+erna: [determined] Riprendi il bottino, piccino. Batti il capitano e cattura almeno cinque volte.
 
 [nw1-1]
 erzaehler: Nella Giornata mondiale degli scacchi una carrozza si ferma davanti alla locanda. Ne scende Turmalin, il maestro della torre nera.
@@ -799,6 +906,41 @@ erzaehler: Lotte ti regala un corno di carta. Ricevi l’adesivo dell’unicorno
 
 [ne2-say]
 gustav: Batti Lotte e cattura almeno due volte con un unicorno – cioè un cavallo.
+
+[hallo1-1]
+erzaehler: Oggi è la Giornata mondiale del ciao. Chi partecipa saluta dieci persone. Gustav è davanti alla locanda da stamattina e conta sulle dita.
+
+[hallo1-2]
+gustav: [warmly] Erna dice ciao come una stufa calda
+erzaehler: dice.
+gustav: [smiling] Ben lo grida come un cavaliere. E Fridolin prima tossicchia.
+erzaehler: Riconosce tutti dalla voce. Resta solo il mignolo.
+gustav: [thoughtfully] Nove. Ne manca uno. Uno che non ha il coraggio.
+
+[hallo1-out]
+erzaehler: Gustav inclina la testa.
+gustav: [quietly] Senti? Stivali pesanti. Vanno avanti e indietro e non entrano.
+
+[hallo1-say]
+gustav: [warmly] Anche un’apertura è un ciao: ogni pezzo si presenta. Giocane una, io ascolto.
+
+[hallo2-1]
+erzaehler: Davanti alla porta c’è Paul Maglione, più alto dello stipite e più rosso del suo berretto.
+paul: [shyly, rumbling] In montagna si salutano solo gli alberi
+erzaehler: brontola.
+paul: [shyly, rumbling] Non rispondono. È più facile.
+erzaehler: Gustav gli avvicina una sedia.
+gustav: [warmly] Allora cominciamo dalla scacchiera.
+
+[hallo2-out]
+erzaehler: Paul si alza, fa un bel respiro e dice:
+paul: [very loud] Ciao
+erzaehler: Così forte che nella credenza tintinnano le tazze. Gustav allunga il mignolo.
+gustav: [contentedly] Dieci.
+erzaehler: Ricevi l’adesivo del ciao.
+
+[hallo2-say]
+gustav: [warmly] Gioca contro Paul e fai dire ciao a entrambi i cavalli e a entrambi gli alfieri entro la mossa 12. Il risultato non conta.
 
 [no1-1]
 erzaehler: Erna lavora a maglia calzini per tutto il paese.

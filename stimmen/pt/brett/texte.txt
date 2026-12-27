@@ -1856,6 +1856,15 @@ paul: [calmly] Brrr – o teu rei congelou. Para o ano traz cachecol!
 [paul-ke019dad3]
 paul: [calmly] Quentinho e seguro. Respeito, pequeno lenhador.
 
+[ben-k9ed9b2cc]
+ben: [proudly] Eu sou o dragão! Grrr! Grr… atchim!
+
+[ben-k1c831a3b]
+ben: [proudly] O dragão come os peões todos. Fim!
+
+[ben-k56d45de9]
+ben: [sighs] Está bem. Então sou um dragão bonzinho.
+
 [mira-k3542c1da]
 mira: [calmly] Esperei o inverno inteiro. Hoje não.
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] Ta-dã! A loucura ganha!
 [kasimir-kdf2c0730]
 kasimir: [playfully] Oh! És ainda mais doido do que eu – és sensato!
 
+[kasimir-k617c0d3f]
+kasimir: [playfully] Entra um cavalo numa taberna. A virar a esquina, claro!
+
+[kasimir-k47f35a62]
+kasimir: [playfully] Ta-dá! Hoje quem ri por último sou eu!
+
+[kasimir-kf0875f8e]
+kasimir: [playfully] O teu rei nem sequer sorriu!
+
 [lotte-kdeb091bb]
 lotte: [excited] Chiu! Não jogues tão alto, ele está a dormir!
 
@@ -1882,6 +1900,15 @@ lotte: [excited] Ganhei! Ups, agora ele acordou.
 
 [lotte-k825e2641]
 lotte: [sighs] Está bem. Então és tu que decides o tempo.
+
+[krummbein-k45e9c74c]
+krummbein: [proudly] Arrr! O meu navio sabe voar. E o teu?
+
+[krummbein-k776b5c76]
+krummbein: [laughing] Ho-ho! O saque fica a bordo!
+
+[krummbein-ke745fdf0]
+krummbein: [sighs] Pela minha perna de pau! Leva isso, como chapéu também não presta.
 
 [turmalin-kdf9c888b]
 turmalin: [quietly] No Dia mundial do xadrez todos jogam contra todos. Até contra mim.
@@ -1909,6 +1936,15 @@ vera: [warmly] O teu fio partiu-se. Acontece.
 
 [vera-kde89fbe6]
 vera: [warmly] Não largaste o fio. Que bonito.
+
+[paul-kf2c9d7ac]
+paul: [calmly] Hm. … Olá, tabuleiro.
+
+[paul-k49496ef4]
+paul: [calmly] As tuas peças ainda estavam tímidas. Sei como é.
+
+[paul-k01e885e8]
+paul: [calmly] Tantos olás de uma vez. Foi bonito.
 
 [lotte-kf21f9c30]
 lotte: [excited] Jogo de pijama. Isso conta a dobrar!

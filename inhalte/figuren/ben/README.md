@@ -19,7 +19,7 @@ Junge mit struppigen blonden Haaren, roter Weste und Holzschwert. Ein Kind, gesp
 ## Kommt vor in
 
 - **Hauptgeschichte:** [Die Gambit-Brücke](../../geschichten/hauptgeschichte/02-die-gambit-bruecke/README.md) (Gegner)
-- **Narrenkalender:** [Kissenschlacht-Tag](../../geschichten/narrenkalender/kissenschlacht-tag/README.md) (Gegner) · [Tag der Socke](../../geschichten/narrenkalender/tag-der-socke/README.md) (Gegner) · [Der zwölfte Schlag](../../geschichten/narrenkalender/der-zwoelfte-schlag/README.md) (Gegner)
+- **Narrenkalender:** [Erzähl-ein-Märchen-Tag](../../geschichten/narrenkalender/erzaehl-ein-maerchen-tag/README.md) (Gegner) · [Kissenschlacht-Tag](../../geschichten/narrenkalender/kissenschlacht-tag/README.md) (Gegner) · [Tag der Socke](../../geschichten/narrenkalender/tag-der-socke/README.md) (Gegner) · [Der zwölfte Schlag](../../geschichten/narrenkalender/der-zwoelfte-schlag/README.md) (Gegner)
 - **Minispiele:** [Würfelschach](../../geschichten/minispiele/wuerfelschach/README.md)
 
 ## Stimme
