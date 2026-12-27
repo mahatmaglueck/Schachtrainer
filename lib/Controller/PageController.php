@@ -143,6 +143,13 @@ class PageController extends Controller {
 			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: WM-Partien nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
 			$world = null;
 		}
+		try {
+			$user = $this->session->getUser();
+			$photo = $user !== null && \OCP\Server::get(\OCP\IAvatarManager::class)->getAvatar($user->getUID())->isCustomAvatar();
+		} catch (\Throwable $e) {
+			// Ohne eigenes Bild steht im Profil der Held der Geschichte.
+			$photo = false;
+		}
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
@@ -166,6 +173,8 @@ class PageController extends Controller {
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
 			// 1.77.0: Chat neben der Freundespartie über die Talk-API desselben Servers
 			'uid' => $this->session->getUser()?->getUID() ?? '',
+			// Hat dieser Benutzer ein eigenes Profilbild?
+			'photo' => $photo,
 			'talk' => $this->session->getUser() !== null && \OCP\Server::get(\OCP\App\IAppManager::class)->isEnabledForUser('spreed', $this->session->getUser()),
 			'webroot' => $this->urls->getWebroot(),
 			'tb' => $tb = \OCA\Schachtrainer\Service\Tablebase::enabled(\OCP\Server::get(\OCP\IAppConfig::class)),

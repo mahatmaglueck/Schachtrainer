@@ -11,6 +11,7 @@ Alles, was sich ohne Programmieren pflegen lässt.
 | [Geschichten](geschichten/README.md) | 52 Geschichten und Minispiele |
 | [Figuren](figuren/README.md) | 17 Figuren mit Bildern und Stimme |
 | [Lernkarten](lernkarten/README.md) | Strategiekarten |
+| [Weltmeister](weltmeister/README.md) | Ein Bild je Weltmeister |
 | [Stimmen](../stimmen/README.md) | Was gesprochen wird, je Sprache (liegt daneben) |
 
 **Etwas Neues anlegen:** [Storymaker](../tools/storymaker.html) · [Anleitung](ANLEITUNG.txt)

@@ -17,7 +17,7 @@ namespace OCP {
 	}
 }
 namespace OCA\Schachtrainer\AppInfo { class Application { public const APP_ID = 'schachtrainer'; } }
-namespace OCA\Schachtrainer\Service { class Humanness {} }
+namespace OCA\Schachtrainer\Service { class Humanness {} class Champions {} }
 
 namespace {
 	foreach (['Service/Calendar', 'Service/PlanMinutes', 'Service/Progress', 'Controller/HeroController'] as $f) {
@@ -46,7 +46,7 @@ namespace {
 	$store = new Store();
 	$api = new HeroController(new class implements OCP\IRequest {}, new class implements OCP\IUserSession {
 		public function getUser() { return new class { public function getUID(): string { return 'rene'; } }; }
-	}, $store, new class implements OCP\IDBConnection {}, new class implements OCP\IUserManager { public function get(string $u) { return null; } }, new class implements OCP\IGroupManager {}, new OCA\Schachtrainer\Service\Humanness());
+	}, $store, new class implements OCP\IDBConnection {}, new class implements OCP\IUserManager { public function get(string $u) { return null; } }, new class implements OCP\IGroupManager {}, new OCA\Schachtrainer\Service\Humanness(), new OCA\Schachtrainer\Service\Champions());
 	/** Anfrage schicken, Antwort so lesen, wie der Browser sie bekommt. */
 	$send = function (string $what, mixed $body) use ($api): object {
 		Input::$text = (string)json_encode($body);

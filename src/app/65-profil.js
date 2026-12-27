@@ -70,9 +70,9 @@ function prHead(D) {
         : '';
   const main = D.acts.find(a => a[2]) || D.acts[0],
     side = prCanFav(D) ? mkStar(D.key, D.n) : '';
-  return `<header class="prHead cp-${D.kind}"><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
+  return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
- ${D.elo || D.kind !== 'coach' ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
+ ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
@@ -97,7 +97,8 @@ function prSetupLink() {
     now = spColTx(s.col) + ' · ' + spTcTx(s.tc);
   return `<button type="button" class="pvlink prSetup" data-pract="setup" aria-label="${esc(now + '. ' + spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}">${esc(now)} ${icon('chevron', 'tdRight')}</button>`;
 }
-const prCanFav = D => D.kind === 'gm' || D.key.startsWith('pp:') || (!!D.c && !D.c.plat && !D.lock);
+const prCanFav = D =>
+  D.kind !== 'wc' && (D.kind === 'gm' || D.key.startsWith('pp:') || (!!D.c && !D.c.plat && !D.lock));
 // Spieler von einer Plattform mit öffentlichen Partien, nachgebaut oder nicht
 const prPublic = c => !!c && (!!c.bot || !!c.plat) && ['lichess', 'chesscom'].includes(c.site);
 
@@ -137,7 +138,7 @@ function prLineArt(name) {
 const prCardList = list =>
   list
     .filter(x => x[2] || x[5])
-    .map(([id, t, body, r, art, nodes]) => ({
+    .map(([id, t, body, r, art, nodes, go]) => ({
       id,
       t,
       body,
@@ -145,6 +146,7 @@ const prCardList = list =>
       k: { [T('profile.stats')]: T('kz.stats'), [T('pr.acc')]: T('kz.acc') }[r],
       art,
       nodes,
+      go,
     }));
 // Dein Profil und die Seite einer anderen Person können übereinander liegen, deshalb eigene Kennungen.
 function prRows(root, B) {
@@ -155,6 +157,7 @@ function prRows(root, B) {
     ['Train', 'pr.tab.train', B.tasks || []],
   ]
     .map(([id, t, items]) => tdGroup(root + id, T(t), items, true))
+    .concat((B.rows || []).map(r => tdGroup(root + r.id, r.t, r.items, true, r.note)))
     .join('')}</div>`;
 }
 // Analyse einer Partie aus einem Profil. „Zurück“ öffnet dasselbe Profil an derselben Karte.
@@ -226,6 +229,8 @@ function prGameCards(D, mine) {
 }
 /* Karte auf ganzer Seite. Bestehende Bausteine (nodes) ziehen für die Dauer der Seite um. */
 function prCardOpen(D, x, from) {
+  // Die Kachel „Du spielst wie …“ ist ein Link.
+  if (x.go) return x.go();
   const back = [],
     w = hjPage(
       'prCard',
@@ -426,6 +431,7 @@ function prPerson(key) {
 function prOther(key) {
   if (key.startsWith('gm:')) return prGm(key);
   if (key.startsWith('pp:')) return prPerson(key);
+  if (key.startsWith('wc:')) return chpData(key);
   const D = cpData(key);
   if (!D || D.kind === 'me') return null;
   const base = {
@@ -452,6 +458,8 @@ function prOther(key) {
         : esc(String(row.name).slice(0, 1)),
       source: { n: 'Nextcloud' },
       hm: row.human,
+      like: row.like,
+      scene: chpScene(row.like?.id),
       tot: D.tot,
       eh: D.eh,
       best: D.best,
@@ -473,7 +481,7 @@ function prOther(key) {
     };
   const c = allOpp().find(x => x.id === key) || CHARS.find(x => x.id === key);
   const source = c.bot
-    ? { n: c.site === 'lichess' ? 'Lichess' : 'Chess.com', act: 'find' }
+    ? { n: spSite(c.site), act: c.site === 'wm' ? '' : 'find' }
     : c.custom
       ? { n: T('pr.custom'), act: 'edit' }
       : { n: T('pr.story') };
@@ -537,6 +545,7 @@ function prStats(games) {
 }
 function prOtherBody(D) {
   if (D.kind === 'gm') return prGmBody(D);
+  if (D.kind === 'wc') return chpBody(D);
   const c = D.c;
   if (!c) {
     const t = D.tot,
@@ -556,6 +565,7 @@ function prOtherBody(D) {
           rows ? T('pr.record') : '',
           { ic: 'medal', n: rows ? t[0] + ' : ' + t[2] : '' },
         ],
+        ...chpCard(D.like),
       ]),
       games: '',
     };
@@ -982,6 +992,11 @@ function cpOpen(key, tab = 'over', from = null) {
     prGmLoad(+key.slice(3));
     return;
   }
+  if (key.startsWith('wc:')) {
+    chpOpen(key.slice(3));
+    return;
+  }
+  chpFresh(() => prPaint(key));
   hmLoad(() => prPaint(key));
   if (!TV.data && window.__SERVER && typeof api === 'function')
     api('/api/insights')
@@ -1013,6 +1028,12 @@ function prBind(w, D, B) {
       b,
     ),
   );
+  on('[data-chpgame]', b => {
+    const i = +b.dataset.chpgame;
+    close();
+    wmGame(chpEvent(D.id), CHP.games.get(D.id).games[i]);
+  });
+  if (D.kind === 'wc') chpArts(w, D.id);
   on('[data-prtrain]', b => prTrain(D, b.dataset.prtrain, w));
   on('[data-prload]', () => prLoad(D));
   on('[data-prgame]', b => {
@@ -1069,6 +1090,7 @@ function prBind(w, D, B) {
   });
   on('[data-pract]', b => {
     const k = b.dataset.pract;
+    if (k === 'chpbuild') return chpBuild(D);
     if (k === 'look') {
       // Erst die letzten Partien holen und auswerten, danach führt „Analyse“ in die Liste.
       if (prPublic(D.c) && !PR_GAMES.get(D.key)?.games) prLoad(D);
@@ -1191,12 +1213,16 @@ function prMineData() {
     q: HJ.s.q || '',
     elo: hjEloShown(),
     eloMix: hjEloMix(),
-    pic: hjAv('held'),
+    // Das eigene Bild aus der Nextcloud. Wer keins hat, ist der Held der Geschichte.
+    pic: window.__NC?.photo ? '' : hjAv('held'),
+    face: window.__NC?.photo ? prPhoto(window.__NC.uid) : '',
+    scene: chpScene(CHP.me?.id),
     hm: hmMine(),
     source: { n: src || T('pr.accounts'), act: 'accounts' },
     acts: [],
   };
 }
+const prPhoto = uid => `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(uid)}/256">`;
 const prMineHead = () => prHead(prMineData());
 // Taktikwertung erst nach dem ersten gewerteten Versuch
 function prTacRating() {
@@ -1254,6 +1280,7 @@ function prMineBody() {
         { ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : hjEloShown() || '' },
         () => [$('tvBreakdown'), $('tvrate')],
       ],
+      ...chpCard(CHP.me, true),
       [
         'open',
         T('sub.openings'),
@@ -1387,6 +1414,7 @@ function prMine() {
     el = $('prMine');
   if (!g || !el) return;
   hmLoad(prMine);
+  chpFresh(prMine);
   const D = prMineData(),
     B = prMineBody(),
     all = TV.data?.games || [],

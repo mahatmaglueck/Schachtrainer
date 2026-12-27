@@ -21,6 +21,7 @@ function tdFen(start, ucis) {
 function tdArt(a) {
   // Übungen zeigen einen Ausschnitt, Partien das ganze Brett.
   if (a.bild) return biArt(a);
+  if (a.later) return '<span class="tdArt" aria-hidden="true"></span>';
   if (a.fen)
     return `<span class="tdArt" aria-hidden="true">${(a.zoom ? miniZoom : miniBoard)(a.fen, a.flip, a.last)}</span>`;
   // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.

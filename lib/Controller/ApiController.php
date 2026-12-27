@@ -47,6 +47,7 @@ class ApiController extends Controller {
 		private LoggerInterface $logger,
 		private \OCA\Schachtrainer\Service\PgnSync $pgnSync,
 		private \OCA\Schachtrainer\Service\Humanness $humanness,
+		private \OCA\Schachtrainer\Service\Champions $champions,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 		$u = $session->getUser();
@@ -467,7 +468,7 @@ class ApiController extends Controller {
 		$b = $this->body(5000) ?? [];
 		$site = $b['site'] ?? '';
 		$name = trim((string)($b['name'] ?? ''));
-		if (!in_array($site, ['lichess', 'chesscom'], true)) {
+		if (!in_array($site, ['lichess', 'chesscom', 'wm'], true)) {
 			return $this->err(400, 'Plattform fehlt');
 		}
 		if (!preg_match(self::NAME_RE, $name)) {
@@ -484,7 +485,15 @@ class ApiController extends Controller {
 		if (!$same && count($rows) >= 30) {
 			return $this->err(409, 'Höchstens 30 Bots – bitte erst einen löschen.');
 		}
-		[$code, $j] = $this->engine->call('POST', '/engine/v1/build', ['site' => $site, 'name' => $name]);
+		$job = ['site' => $site, 'name' => $name];
+		if ($site === 'wm') {
+			// Weltmeister: Die Partien liegen auf dieser Nextcloud, die Engine bekommt sie mitgeschickt.
+			$job['games'] = $this->champions->forBot(strtolower($name));
+			if (count($job['games']) < 10) {
+				return $this->err(400, 'Von diesem Weltmeister sind zu wenig Partien geladen.');
+			}
+		}
+		[$code, $j] = $this->engine->call('POST', '/engine/v1/build', $job);
 		if ($code !== 200) {
 			if ($code === 429) {
 				return $this->err(429, 'Für heute sind genug Spieler nachgebaut – morgen geht es weiter.');

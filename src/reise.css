@@ -118,10 +118,10 @@
 
 /* Tagesplan und Reise teilen sich dieselbe Bildsprache. */
 #today{grid-column:1/-1;width:100%;min-width:0;max-width:var(--page);gap:var(--sp-5)}
-.tdhero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-3);min-height:clamp(176px,20vw,250px);padding:var(--sp-5) clamp(var(--sp-4),4vw,calc(var(--sp-1) * 12));background:var(--art-grey12);border-radius:var(--r-xl);color:var(--art-amber92)}
-.tdhero:after,.tdhero:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
-.tdhero:before{background:var(--td-scene) center 32% / cover no-repeat}
-.tdhero:after{background:linear-gradient(0deg,var(--art-grey12) 4%,var(--art-grey12a205) 38%,transparent 88%)}
+:is(.tdhero,.prScene){position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-3);min-height:clamp(176px,20vw,250px);padding:var(--sp-5) clamp(var(--sp-4),4vw,calc(var(--sp-1) * 12));background:var(--art-grey12);border-radius:var(--r-xl);color:var(--art-amber92)}
+:is(.tdhero,.prScene):after,:is(.tdhero,.prScene):before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+:is(.tdhero,.prScene):before{background:var(--td-scene) center 32% / cover no-repeat}
+:is(.tdhero,.prScene):after{background:linear-gradient(0deg,var(--art-grey12) 4%,var(--art-grey12a205) 38%,transparent 88%)}
 .tdhero .tdhead{margin:0;min-width:0}
 .tdhero .tddate{margin:0;font-size:var(--fs-xs);letter-spacing:.09em;text-transform:uppercase;color:var(--art-amber70bb);font-weight:var(--fw-b)}
 .tdhero .tdhi{font-family:var(--font-story);font-size:clamp(var(--fs-2xl),3.8vw,calc(1.5 * var(--fs-3xl)));font-weight:var(--fw-r);margin:var(--sp-1) 0 0;overflow-wrap:anywhere}
@@ -178,7 +178,7 @@
  .tdZoomIn{grid-template-columns:minmax(0,1fr)}.tdZoomIn>.tdArt{max-width:380px}.tdZoomIn>.tdPic,.tdZoomIn>.tdSign{aspect-ratio:3/2;max-width:none}
 }
 @media(max-width:630px){
- .tdhero{flex-wrap:wrap;gap:var(--sp-2);min-height:0;padding:calc(var(--sp-1) * 11) var(--sp-4) var(--sp-1)}
+ :is(.tdhero,.prScene){flex-wrap:wrap;gap:var(--sp-2);min-height:0;padding:calc(var(--sp-1) * 11) var(--sp-4) var(--sp-1)}
  .tdhero .tdhead{flex:1 0 100%}
  .tdhero.kopf:after{background:linear-gradient(0deg,var(--art-grey12) 4%,var(--art-grey12a205) 54%,transparent)}.tdhero.kopf{gap:var(--sp-2);padding:calc(var(--sp-1) * 9) var(--sp-4) var(--sp-3)}.kopf .tdhead{grid-column:1/-1}.kopf .tdsub{margin:0;font-size:var(--fs-xs);line-height:1.3;align-self:center}.kopf .btn{grid-row:2;max-width:190px;padding-inline:var(--sp-3)}
  .tdStreak{margin-left:calc(-1 * var(--sp-3))}
@@ -709,3 +709,10 @@ body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){d
 .hmFace:has(.hmPct){margin-bottom:var(--sp-2)}
 .hmFace .hmPct{position:absolute;bottom:calc(var(--sp-2) * -1);padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-m)}
 #otitle .hmFace{vertical-align:middle;margin-inline-end:var(--sp-2)}
+/* Profilkopf mit Bild wie auf „Heute“: erst der Held der Geschichte, später die Welt des Weltmeisters. Bild und Name stehen unten. */
+.prHead.prScene{justify-content:flex-start;gap:var(--sp-4);flex-wrap:nowrap;align-items:flex-end;min-height:clamp(220px,24vw,300px);padding:calc(var(--sp-1) * 12) var(--sp-4) var(--sp-4)}
+.prScene :is(.prWho small,.prElo,.prElo b,span.prSource){color:inherit}.prScene :is(button,a).prSource{color:var(--art-amber70bb)}.prScene .prWho{text-shadow:0 0 4px var(--art-grey12),0 0 10px var(--art-grey12)}
+.prScene:before{background-position:center 13%}.prHead.prScene:after{background:linear-gradient(90deg,var(--art-grey12a205),transparent 66%),linear-gradient(0deg,var(--art-grey12a205) 2%,transparent 48%)}
+/* Der König steht in den Weltmeisterbildern rechts. Auf seiner eigenen Seite ist das Bild schon sein Porträt. */
+.tdCard[data-prcard=like] .tdPic{background-position:86% 12%}.prScene.cp-wc .prPic{display:none}
+@media(max-width:630px){.prHead.prScene:after{background:linear-gradient(90deg,var(--art-grey12a205),transparent 82%),linear-gradient(0deg,var(--art-grey12a205) 6%,transparent 70%)}}

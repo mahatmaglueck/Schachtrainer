@@ -126,7 +126,7 @@ APP = sorted(f for f in os.listdir(os.path.join(SRC, "app")) if f.endswith(".js"
 SPAET = [f + ".js" for f in """08-ueben-gegner 10-taktik 10b-unterricht 11b-partiewerkzeuge 11c-teilen 14b-spielersuche 15-schatten 15b-botwerkzeuge
 18b-meine-partien 33f-lernweg 38-held-trainerseite 42-kartenwelt 43b-nebenabenteuer 44-gegnertraining 46-vorgabe
 48c-partieende 48d-vorbild 55-nachbesprechung 57-inhalte 60-transfer 61-unterricht 62-zeitendspiel
-64-grossmeister 65-profil 65c-geschafft 66e-weltmeister 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise""".split()]
+64-grossmeister 65-profil 65c-geschafft 66e-weltmeister 66f-champions 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise""".split()]
 for f in SPAET:
     if f not in APP:
         raise SystemExit(f"SPAET nennt {f}, die Datei gibt es nicht")
@@ -176,6 +176,10 @@ for name, p in SZENENBILDER.items():
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", name + ".jpg"))
 for p in glob.glob(os.path.join(ROOT, "inhalte/geschichten/bilder", "*.jpg")):
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", os.path.basename(p)))
+# Weltmeister: Was es noch nicht gibt, ersetzt die App durch den Helden der Geschichte.
+BILD_WM = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "inhalte/weltmeister", "*.jpg")))
+for n in BILD_WM:
+    shutil.copyfile(os.path.join(ROOT, "inhalte/weltmeister", n + ".jpg"), os.path.join(ROOT, "img/hero", "wm-" + n + ".jpg"))
 # Vorschaubilder (tools/vorschau.cjs): nur solche, die zum heutigen Stand des großen Bilds gehören
 import hashlib as _s
 klein = json.load(open(os.path.join(ROOT, "img/hero/klein/quellen.json"), encoding="utf-8"))
@@ -186,6 +190,7 @@ fehlt = sorted({os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "
 if fehlt:
     print("Ohne Vorschau, die App nimmt das große Bild (node tools/vorschau.cjs):", ", ".join(fehlt))
 learning += "const BILD_KLEIN=" + json.dumps(KLEIN, separators=(",", ":")) + ";\n"
+learning += "const BILD_WM=" + json.dumps(BILD_WM, separators=(",", ":")) + ";\n"
 MEHR_AN, MEHR_AB = "\n/*<mehr>*/\n", "\n/*</mehr>*/\n"
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP if f not in SPAET and f != LOS)
                   + MEHR_AN + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + ");\n" + MEHR_AB + rd("app/" + LOS))

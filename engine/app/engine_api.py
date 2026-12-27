@@ -117,7 +117,7 @@ def setup(app, db, log, cfg):
         with db() as c:
             c.execute(f"UPDATE engine_jobs SET {','.join(k + '=?' for k in kw)} WHERE id=?", tuple(kw.values()) + (jid,))
 
-    async def build_job(jid, key, site, name):
+    async def build_job(jid, key, site, name, given=None):
         def progress(p, m):
             job_update(jid, progress=int(p), msg=m)
         async with cfg["BOT_JOBS"]:
@@ -125,7 +125,9 @@ def setup(app, db, log, cfg):
             t0 = time.time()
             try:
                 async with httpx.AsyncClient() as client:
-                    if site == "lichess":
+                    if given:
+                        games = given
+                    elif site == "lichess":
                         games = await B.fetch_lichess(client, cfg["LICHESS_URL"], cfg["UA"], name, progress)
                     else:
                         games = await B.fetch_chesscom(client, cfg["CHESSCOM_URL"], cfg["UA"], name, progress)
@@ -223,10 +225,14 @@ def setup(app, db, log, cfg):
         key = auth(request)
         body = await request.json()
         site, name = body.get("site"), (body.get("name") or "").strip()
-        if site not in ("lichess", "chesscom"):
+        if site not in ("lichess", "chesscom", "wm"):
             raise HTTPException(400, "Plattform fehlt")
         if not NAME_RE.match(name):
             raise HTTPException(400, "Ungültiger Spielername")
+        # Weltmeister: Die Nextcloud schickt die Partien mit, sie hat sie schon.
+        given = B.given_games(body.get("games"), name) if site == "wm" else None
+        if site == "wm" and not given:
+            raise HTTPException(400, "Partien fehlen")
         cleanup()
         with db() as c:
             r = c.execute("SELECT id,status FROM engine_jobs WHERE key_id=? AND site=? AND lower(name)=lower(?) "
@@ -241,7 +247,7 @@ def setup(app, db, log, cfg):
         with db() as c:
             c.execute("INSERT INTO engine_jobs VALUES(?,?,?,?,?,?,?,?,?,?)",
                       (jid, key["id"], site, name, "queued", 0, "Wartet …", None, int(time.time()), int(time.time())))
-        asyncio.create_task(build_job(jid, key, site, name))
+        asyncio.create_task(build_job(jid, key, site, name, given))
         return {"job": jid, "status": "queued"}
 
     @app.get("/engine/v1/build/{jid}")

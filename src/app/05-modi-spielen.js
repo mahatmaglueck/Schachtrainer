@@ -442,9 +442,7 @@ function botChar(b) {
     msg: b.msg,
     site: b.site,
     d: p.analysis ? prepEvidence(p) : '',
-    sub: p.elo
-      ? `${b.site == 'lichess' ? 'Lichess' : 'Chess.com'}${p.speed ? ' ' + p.speed : ''} · ${p.games} Partien (${p.span || ''})`
-      : '',
+    sub: p.elo ? `${spSite(b.site)}${p.speed ? ' ' + p.speed : ''} · ${p.games} Partien (${p.span || ''})` : '',
     fav: [
       ...fw.slice(0, 2).map(x => T('pick.white') + ' · ' + x),
       ...fb.slice(0, 2).map(x => T('pick.black') + ' · ' + x),
@@ -510,6 +508,8 @@ async function loadBots() {
     else renderGegner();
   }
   pfPaint();
+  // Die Seite eines Weltmeisters zeigt den Stand beim Nachbauen (66f-champions.js, lädt erst nach „Heute“).
+  if (typeof chpTick === 'function') chpTick();
   clearTimeout(SP.poll);
   if (SP.bots.some(b => b.status == 'queued' || b.status == 'running')) SP.poll = setTimeout(loadBots, 3000);
 }

@@ -2219,3 +2219,7 @@ hm.bot.hi,{n} spielt wie ein Mensch. Gut gemacht!,{n} plays like a human. Well d
 hm.wait,Partien bis zum Ergebnis: {n},Games until the result: {n},Partidas hasta el resultado: {n},Parties avant le résultat : {n},Partidas até o resultado: {n},距离出结果还差 {n} 局,Партий до результата: {n},Partijen tot het resultaat: {n},Partite al risultato: {n},Partie do wyniku: {n},結果まであと{n}局
 hm.first,früher,earlier,antes,avant,antes,较早,раньше,eerder,prima,wcześniej,以前
 hm.last,zuletzt,latest,ahora,récemment,agora,最近,недавно,laatst,di recente,ostatnio,最近
+chp.title,Weltmeister,World champions,Campeones del mundo,Champions du monde,Campeões mundiais,世界冠军,Чемпионы мира,Wereldkampioenen,Campioni del mondo,Mistrzowie świata,世界チャンピオン
+chp.since,Weltmeister ab {y},World champion from {y},Campeón del mundo desde {y},Champion du monde dès {y},Campeão mundial desde {y},{y} 年起为世界冠军,Чемпион мира с {y},Wereldkampioen vanaf {y},Campione del mondo dal {y},Mistrz świata od {y},{y}年から世界チャンピオン
+chp.like,Du spielst wie,You play like,Juegas como,Tu joues comme,Você joga como,你的棋风像,Ты играешь как,Jij speelt als,Giochi come,Grasz jak,あなたの棋風
+chp.other,Spielt wie,Plays like,Juega como,Joue comme,Joga como,棋风像,Играет как,Speelt als,Gioca come,Gra jak,棋風
