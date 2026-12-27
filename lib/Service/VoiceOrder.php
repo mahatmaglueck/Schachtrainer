@@ -41,9 +41,15 @@ class VoiceOrder {
 
 	/** Jemand hat die App in dieser Sprache geöffnet. Geschrieben wird höchstens einmal am Tag. */
 	public function seen(string $lang): void {
-		$l = $this->seenLanguages();
 		$now = $this->time->getTime();
-		if (preg_match('/^[a-z]{2}$/D', $lang) && (!isset($l[$lang]) || $now - (int)$l[$lang] >= self::DAY)) {
+		$due = fn (array $l) => !isset($l[$lang]) || $now - (int)$l[$lang] >= self::DAY;
+		if (!preg_match('/^[a-z]{2}$/D', $lang) || !$due($this->seenLanguages())) {
+			return;
+		}
+		// Nextcloud merkt sich Einstellungen einige Sekunden. Vor dem Schreiben zählt der frische Stand.
+		$this->config->clearCache();
+		$l = $this->seenLanguages();
+		if ($due($l)) {
 			$l = array_filter($l, fn ($t) => $now - (int)$t < self::KEEP);
 			$this->config->setValueString(Application::APP_ID, 'voices_langs', (string)json_encode([$lang => $now] + $l));
 		}

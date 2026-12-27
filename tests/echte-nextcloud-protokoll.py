@@ -12,6 +12,8 @@ for zeile in open(sys.argv[1], encoding='utf-8', errors='replace'):
         continue
     x = e.get('exception') or {}
     text = f"{e.get('app')}: {str(e.get('message'))[:300]}" + (f" [{x.get('Exception')}: {str(x.get('Message'))[:300]} in {x.get('File')}:{x.get('Line')}]" if x else '')
+    if e.get('data'):
+        text += ' ' + json.dumps(e['data'], ensure_ascii=False)[:200]
     if text not in gesehen:
         gesehen.add(text); schlecht.append(f"Stufe {e['level']} {e.get('method')} {str(e.get('url'))[:90]}\n   {text}")
 print('\n'.join(schlecht) or 'Protokoll ohne Fehler der App')
