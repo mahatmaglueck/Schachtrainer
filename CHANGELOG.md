@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.10 – 2026-12-27
+
+- Drei Zwischenfenster sind weg. **Neue Partie**: Du tippst auf „Spielen“ und spielst, mit der Farbe und Zeit von der Karte. **Elektronisches Brett**: Der Bluetooth-Kreis verbindet sofort und klappt danach daneben auf, mit Lichter testen, Protokoll kopieren und Trennen. **Exportieren**: „PGN kopieren“ und die Pfeile sind Kreise am Brett, die Lichess-Studie steht bei „Eröffnungen“.
+- Freunde forderst du direkt auf ihrer Karte oder im Suchtreffer heraus. Der Kreis daneben wählt die Farbe.
+- Der goldene Knopf steht am Brett immer in einer Reihe mit den Kreisen und ist immer einzeilig. Reicht der Platz nicht, wird er ein goldener Kreis: ein Tipp zeigt den ganzen Text, der nächste geht los.
+- Die Knöpfe auf der Reisekarte sind rund, wie überall sonst.
+- Behoben: Bei einem gescheiterten Import verdeckte „Erneut versuchen“ den Grund.
+
 ## 1.95.9 – 2026-12-27
 
 - Weniger Ansichten, gleicher Inhalt. **Eröffnungen** stehen jetzt an einem Ort: eine Karte unter „Trainieren“, jede Eröffnung klappt dort mit ihren vier Schritten auf, darunter Bauernstrukturen und Katalog. Der Kreis am Brett öffnet dieselbe Seite.

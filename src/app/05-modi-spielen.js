@@ -42,10 +42,6 @@ function setMode(m, keepSide, practice) {
   $('col')
     .querySelectorAll('button')
     .forEach(b => b.classList.toggle('on', b.dataset.c == side));
-  $('pgnhint').textContent =
-    m == 'play'
-      ? 'Exportiert die gespielte Partie.'
-      : 'Exportiert die Hauptvariante' + (line.ch ? ' mit Erklärung zu jedem Zug.' : '.');
   // Eine Drehung gilt nur innerhalb einer Übung: beim Wechsel aus einem anderen Modus steht die eigene Seite unten.
   if (m != 'learn' || prevMode != 'learn') flip = side == 'b';
   game = null;

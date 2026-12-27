@@ -101,7 +101,7 @@ function mtFeld() {
   const suche = T('mt.search').replace(/\s*…$/, '');
   return `<input type="search" id="mtq" autocomplete="off" aria-label="${esc(suche)}" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><button type="submit" class="btn" aria-label="${esc(suche)}" title="${esc(suche)}">${icon('search')}</button>`;
 }
-// Gesucht wird beim Tippen, die Lupe sucht sofort. Ein Tipp auf den Namen fordert heraus.
+// Gesucht wird beim Tippen, die Lupe sucht sofort. Ein Tipp auf den Namen zeigt, was geht (mtRes).
 function mtSuche(form) {
   const q = form.querySelector('input');
   let tm = null;
@@ -132,38 +132,47 @@ function mtSuche(form) {
     else q.focus();
   };
 }
+// Ein Tipp auf den Namen klappt darunter auf, wie auf der Karte: oben „Herausfordern“, darunter die Farbe. Erst der Knopf verschickt etwas.
 function mtRes(gesucht) {
   const r = $('mtres');
   if (!r) return;
+  const wen = MT.res.find(u => u.id === MT.wen);
   r.innerHTML =
     MT.res
       .map(
         u =>
-          `<button type="button" class="chip pch" data-u="${esc(u.id)}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}">${icon('swords')} ${esc(u.name)}</button>`,
+          `<button type="button" class="chip pch${u === wen ? ' on' : ''}" data-u="${esc(u.id)}" aria-expanded="${u === wen}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}">${icon('swords')} ${esc(u.name)}</button>`,
       )
-      .join('') || (gesucht ? `<small class="hint">${esc(T('mt.nobody'))}</small>` : '');
+      .join('') +
+      (wen
+        ? `<div class="prActs"><button type="button" class="btn pri" id="mtLos">${esc(T('mt.startx'))}</button><div class="prKreise">${prFarbe()}</div></div><p class="hint">${esc(prFern())}</p>`
+        : '') || (gesucht ? `<small class="hint">${esc(T('mt.nobody'))}</small>` : '');
+  const neu = sel => {
+    mtRes(gesucht);
+    r.querySelector(sel)?.focus({ preventScroll: true });
+  };
   r.querySelectorAll('[data-u]').forEach(
     b =>
       (b.onclick = () => {
-        const u = MT.res.find(x => x.id == b.dataset.u);
-        if (u) mtChallenge(u);
+        MT.wen = MT.wen === b.dataset.u ? null : b.dataset.u;
+        neu(`[data-u="${CSS.escape(b.dataset.u)}"]`);
       }),
   );
+  if (!wen) return;
+  $('mtLos').onclick = () => mtCreate(wen);
+  r.querySelector('[data-spcol]').onclick = e => {
+    SPV.w = { ...prSettings(), col: e.currentTarget.dataset.spcol };
+    neu('[data-spcol]');
+  };
 }
 // Auch die Karte einer Person fordert so heraus.
-function mtChallenge(u) {
-  ngOpen({
-    title: T('mt.start', { n: u.name }),
-    noTime: true,
-    hint: T('ng.corr'),
-    btn: T('mt.startx'),
-    go: (c, raw) => mtCreate(u, raw == 'r' ? 'r' : c),
-  });
-}
-async function mtCreate(u, col) {
+async function mtCreate(u) {
+  const { col } = prSettings();
+  ls.set('ot-ngcol', col);
   try {
     const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col }) });
     MT.q = '';
+    MT.wen = null;
     MT.res = [];
     MT.list = null;
     MT.newOpen = false;
@@ -172,6 +181,8 @@ async function mtCreate(u, col) {
     mtList();
   } catch (e) {
     alertMsg(e);
+    // Von der Karte oder aus der Suche heraus gibt es keine Zeile dafür
+    if (mode !== 'match') hjToast(MT.msg, '', true);
   }
 }
 function alertMsg(e) {

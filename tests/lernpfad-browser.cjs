@@ -1,6 +1,6 @@
 /* Lernpfad: Eröffnung, Taktik, Plan und Endspiel gehören zusammen. Stand aus echten Übungen, Empfehlung nach einer gelernten Eröffnung, Rückweg. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {los,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function way(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:1200,eloN:14}})
  const runs=[[320,568,'dark','ru'],[390,844,'light','de'],[1280,800,'dark','en']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
@@ -54,9 +54,9 @@ async function one(browser,out,width,height,theme,lang){
   await p.locator('#lwW [open] .lwAll').waitFor();assert.equal(await gold().count(),0);assert.equal(await p.evaluate(()=>lwAdvice()),null);await fits('Geschafft');await shot('fertig')
   // 7 · Am Brett: Sitzt der letzte Abschnitt, führt der goldene Knopf weiter zur Taktik derselben Eröffnung.
   const n1=await p.evaluate(()=>ST_LEARNING.sections(REP[2].line,REP[2].side).length);await learn(2,n1-1);await p.evaluate(()=>{pgClear();const c=ST_LEARNING.sections(REP[2].line,'b').at(-1);olStart({rep:2,count:c,stage:'recall',mentor:coach().id});const o=olActive();for(let i=0;i<o.count;i++)o.solved.add(i);errs=0;olFinish()})
-  const more=p.locator('#krGold .btn.pri');await more.waitFor();assert.ok((await more.innerText()).includes(await p.evaluate(()=>T(LP_SKILLS[17].label))));assert.equal(await more.count(),1);await fits('Am Brett');await shot('brett');await more.click();await p.waitForFunction(()=>TC.p?.lp?.id===18);await p.locator('#trainingBack').click();await p.locator('#lwW [open] .lwSteps').waitFor();assert.equal(await p.locator('#lwW [open] summary h3').innerText(),await p.evaluate(()=>trRaw(REP[2].line.name)))
+  const more=p.locator('#krGold .btn.pri');await more.waitFor();assert.ok((await more.innerText()).includes(await p.evaluate(()=>T(LP_SKILLS[17].label))));assert.equal(await more.count(),1);await fits('Am Brett');await shot('brett');await los(more);await p.waitForFunction(()=>TC.p?.lp?.id===18);await p.locator('#trainingBack').click();await p.locator('#lwW [open] .lwSteps').waitFor();assert.equal(await p.locator('#lwW [open] summary h3').innerText(),await p.evaluate(()=>trRaw(REP[2].line.name)))
   // Ist die Taktik schon geübt, geht es vom Brett direkt zum Plan. Darunter liegt der Weg.
-  await solve(18,4);await p.evaluate(()=>{pgClear();olStart({rep:2,count:ST_LEARNING.sections(REP[2].line,'b').at(-1),stage:'recall',mentor:coach().id});const o=olActive();for(let i=0;i<o.count;i++)o.solved.add(i);errs=0;olFinish()});await more.click();await p.locator('#bsOne .bsPlan').first().waitFor();await p.locator('#bsOne .pgBack').click();await p.locator('#lwW [open] .lwSteps').waitFor();assert.equal(await gold().getAttribute('data-lws'),'3')
+  await solve(18,4);await p.evaluate(()=>{pgClear();olStart({rep:2,count:ST_LEARNING.sections(REP[2].line,'b').at(-1),stage:'recall',mentor:coach().id});const o=olActive();for(let i=0;i<o.count;i++)o.solved.add(i);errs=0;olFinish()});await los(more);await p.locator('#bsOne .bsPlan').first().waitFor();await p.locator('#bsOne .pgBack').click();await p.locator('#lwW [open] .lwSteps').waitFor();assert.equal(await gold().getAttribute('data-lws'),'3')
   // Die Taktik passt zur Spielstärke: Wer stark spielt, bekommt nicht die leichtesten Karten. Ohne Beleg beginnt es leicht.
   const level=elo=>p.evaluate(elo=>{const old=strategyElo,s=lpLoad(),cards=s.cards,probe=s.probe;s.cards={};s.probe=null;lpStore(s);strategyElo=()=>elo;try{lpFree(16,true);return LP_DECK[16].find(r=>r[0]===lpFreeRound.cards[0].key)[3]}finally{strategyElo=old;const t=lpLoad();t.cards=cards;t.probe=probe;lpStore(t)}},elo)
   const low=await p.evaluate(()=>Math.min(...LP_DECK[16].map(r=>r[3])));assert.equal(await level(null),low);assert.ok(Math.abs(await level(1800)-1800)<150);await p.evaluate(()=>goTab('train'))

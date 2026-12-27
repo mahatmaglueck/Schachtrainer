@@ -124,6 +124,8 @@ const BG = {
   licht: (...felder) => (BG.treiber && BG.senden ? BG.senden(BG.treiber.licht(felder)) : Promise.resolve()),
   trennen() {
     BG.zuletzt = null;
+    // Danach kann ein anderes Brett kommen. Ohne Namen fragt bgErkennen dann wieder.
+    ls.set('ot-brett', '');
     BG.wecken?.();
     if (BG.ende) BG.ende('aus');
     else if (BG.zustand === 'weg') bgZustand('aus');
@@ -188,9 +190,9 @@ async function bgAuswahl(ble, alle) {
 }
 const BG_BLITZ = 900;
 // Muss direkt aus einem Tipp kommen, sonst zeigt der Browser keine Auswahl. Wirft mit e.bg = Textschlüssel.
-// wahl: angetippte Marke, zählt für ein Brett ohne bekannten Namen. alle: ohne Filter suchen.
-async function bgVerbinden(wahl = 'chessnut', alle = false) {
-  if (BG.zustand === 'sucht' || BG.wahl) return;
+// alle: ohne Filter suchen.
+async function bgVerbinden(alle = false) {
+  const wer = ls.get('ot-brett', '');
   BG.trennen();
   let d;
   const ble = BG_TREIBER.filter(t => t.weg === 'ble');
@@ -220,14 +222,47 @@ async function bgVerbinden(wahl = 'chessnut', alle = false) {
   }
   const name = String(d.name || '').trim();
   bgNotiz('·', 'Gerät: ' + (name || 'ohne Namen'));
-  // Ohne bekannten Namen gilt die angetippte Marke. Ob es wirklich so ein Brett ist, zeigen gleich seine Dienste.
-  const t = ble.find(x => x.passt(name)) || ble.find(x => x.id === wahl) || ble[ble.length - 1];
+  let t = ble.find(x => x.passt(name)),
+    gatt;
+  if (!t) [t, gatt] = await bgErkennen(d, ble, wer);
   BG.name = name || t.marke;
-  await bgAnschliessen(d, t);
+  await bgAnschliessen(d, t, gatt);
   BG.zuletzt = { d, t };
+  ls.set('ot-brett', t.id);
+}
+/* Manche Bretter senden ihren Namen nicht mit. Dann sagen ihre Dienste, von wem sie sind. Haben zwei Arten denselben Dienst, aber
+   andere Lichter (Chessnut Move und die übrigen), hilft nur eine Frage. Die Antwort gilt, bis man das Brett von Hand trennt. */
+async function bgErkennen(d, ble, wer) {
+  bgZustand('sucht');
+  try {
+    const gatt = await d.gatt.connect(),
+      da = [];
+    for (const t of [...ble].reverse())
+      try {
+        await gatt.getPrimaryService(t.hoert[0][0]);
+        da.push(t);
+      } catch (e) {
+        if (e.name !== 'NotFoundError') throw e;
+      }
+    if (!da.length) throw Object.assign(new Error('Unbekanntes Brett: ' + d.name), { bg: 'bg.foreign' });
+    const andere = da.find(t => t.licht !== da[0].licht),
+      gemerkt = da.find(t => t.id === wer),
+      art = t =>
+        da
+          .filter(x => x.licht === t.licht)
+          .map(x => x.modelle || x.marke)
+          .join(', ');
+    if (!andere || gemerkt) return [gemerkt || da[0], gatt];
+    return [(await askBox(T('bg.pick'), { yes: art(andere), no: art(da[0]) })) ? andere : da[0], gatt];
+  } catch (e) {
+    bgNotiz('!', e.name + ': ' + e.message);
+    d.gatt.disconnect();
+    bgZustand('aus');
+    throw e.bg ? e : Object.assign(e, { bg: 'bg.fail' });
+  }
 }
 // Verbindet ein schon ausgesuchtes Brett. Das geht auch ohne Tipp, also nach einer Unterbrechung von selbst (bgWieder).
-async function bgAnschliessen(d, t) {
+async function bgAnschliessen(d, t, da) {
   let fertig = false;
   const ende = z => {
     if (fertig) return;
@@ -253,7 +288,7 @@ async function bgAnschliessen(d, t) {
     BG.merk = {};
     BG.ende = ende;
     d.addEventListener('gattserverdisconnected', fort);
-    const gatt = await d.gatt.connect(),
+    const gatt = da || (await d.gatt.connect()),
       merkmal = async ([dienst, m]) => (await gatt.getPrimaryService(dienst)).getCharacteristic(m);
     await gatt.getPrimaryService(t.hoert[0][0]).catch(e => {
       throw e.name === 'NotFoundError'
@@ -327,189 +362,114 @@ document.addEventListener('visibilitychange', () => {
   BG.wecken?.();
   if (BG.zustand === 'weg') bgWieder();
 });
-/* ---------- Bluetooth-Knopf rechts neben „Spielen“ (Wunsch von René, 26.12.2026) ----------
-   Ohne Brett verbindet er sofort, mit Brett zeigt er dessen Seite. Kann der Browser kein Bluetooth, fehlt er. */
+/* ---------- Der Bluetooth-Kreis ist alles, was es zum Brett gibt (René, 27.12.2026) ----------
+   Eine eigene Seite hat das Brett nicht mehr. Ohne Brett verbindet der Kreis sofort, mit Brett klappt er daneben auf: Lichter testen,
+   Protokoll kopieren, trennen. Nur wenn etwas nicht klappt, erklärt ein Fenster, was hilft. Kann der Browser kein Bluetooth, fehlt er. */
 const bgWort = () =>
-  BG.zustand === 'an' ? T('bg.ok', { n: BG.name }) : T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.on');
-// menue: öffnet immer die Seite des Bretts mit der Auswahl, statt sofort zu verbinden (Kreis unter dem Brett).
-const bgKnopf = (cls = '', art = '') =>
-  bgKann()
-    ? `<button type="button" class="btn bgBtn ${cls}${BG.zustand === 'an' ? ' on' : ''}" data-bgan="${art}" aria-label="${esc(bgWort())}" title="${esc(bgWort())}">${icon('bluetooth')}<span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
-    : '';
-BG.hoeren(art => {
-  if (art !== 'zustand') return;
+    BG.zustand === 'an' ? T('bg.ok', { n: BG.name }) : T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.on'),
+  bgOffen = () => !!BG.auf && BG.zustand === 'an',
+  bgAkku = () => (BG.akku == null ? '' : T('bg.akku', { n: BG.akku }) + (BG.laedt ? ' · ' + T('bg.laedt') : '')),
+  bgTaten = () =>
+    bgOffen()
+      ? [
+          ['licht', 'sun', 'bg.leds'],
+          ['kopie', 'file', 'bg.copy'],
+          ['aus', 'x', 'bg.off'],
+        ]
+          .map(
+            ([k, ic, t]) =>
+              `<button type="button" class="btn kr" data-bgtat="${k}" aria-label="${esc(T(t))}" title="${esc(T(t))}">${icon(ic)}</button>`,
+          )
+          .join('')
+      : '',
+  bgKnopf = () =>
+    bgKann()
+      ? `<button type="button" class="btn bgBtn kr${BG.zustand === 'an' ? ' on' : ''}" data-bgan aria-expanded="${bgOffen()}" aria-label="${esc(bgWort())}" title="${esc(bgWort())}">${icon('bluetooth')}<span class="bgOk" aria-hidden="true">${icon('check')}</span></button>${bgTaten()}`
+      : '';
+// Alle Reihen, die gerade da sind, zeigen denselben Stand.
+function bgReihen() {
+  const f = document.activeElement?.dataset?.bgtat;
   document.querySelectorAll('[data-bgan]').forEach(b => {
+    const dabei = f && b.parentElement.contains(document.activeElement);
     b.classList.toggle('on', BG.zustand === 'an');
     b.setAttribute('aria-busy', String(BG.zustand === 'sucht'));
+    b.setAttribute('aria-expanded', String(bgOffen()));
     b.ariaLabel = b.title = bgWort();
+    b.parentElement.querySelectorAll('[data-bgtat]').forEach(x => x.remove());
+    b.insertAdjacentHTML('afterend', bgTaten());
+    if (dabei) (b.parentElement.querySelector(`[data-bgtat="${f}"]`) || b).focus({ preventScroll: true });
   });
+}
+BG.hoeren(art => {
+  if (art !== 'zustand') return;
+  if (BG.zustand !== 'an') BG.auf = false;
+  bgReihen();
   if ($('spside')) spSide();
 });
 document.addEventListener('click', e => {
-  const b = e.target.closest?.('[data-bgan]');
-  if (!b) return;
-  if (BG.zustand === 'an' || b.dataset.bgan) return bgPage();
-  if (BG.zustand === 'sucht') return;
-  bgVerbinden()
-    .then(() => hjToast(T('bg.ok', { n: BG.name }), '', true))
-    .catch(x => {
-      if (x.bg === 'bg.fail') stErr(x);
-      // Wer die Auswahl selbst schließt, braucht keine Erklärung. Sonst hilft die Seite weiter.
-      if (x.bg !== 'bg.none') bgPage(x.bg === 'bg.nobt' ? '' : T(x.bg));
-      if (BG.unfaehig) krPaint();
-    });
+  const tat = e.target.closest?.('[data-bgtat]')?.dataset.bgtat;
+  if (tat) return { licht: bgLeuchten, kopie: bgKopie, aus: BG.trennen }[tat]();
+  if (!e.target.closest?.('[data-bgan]')) return;
+  if (BG.zustand !== 'an') return bgStart();
+  BG.auf = !BG.auf;
+  bgReihen();
+  if (BG.auf) hjToast([bgWort(), bgAkku()].filter(Boolean).join(' · '), '', true);
 });
-
-/* ---------- Seite „Elektronisches Brett“ ---------- */
+// danach: was nach dem Verbinden geschieht. Ohne Angabe bleibt man, wo man ist.
+async function bgStart(danach = () => hjToast(T('bg.ok', { n: BG.name }), '', true)) {
+  if (BG.zustand === 'sucht' || BG.wahl) return;
+  if (!bgKann()) return bgHilfe('bg.nobt');
+  const alle = !!BG.alle;
+  try {
+    await bgVerbinden(alle);
+    BG.alle = false;
+    danach();
+    if (!BG.treiber?.geprueft) hjToast(T('bg.newkind'), '', true);
+  } catch (e) {
+    if (e.bg === 'bg.fail') stErr(e);
+    if (BG.unfaehig) krPaint();
+    if (e.bg !== 'bg.none') return bgHilfe(e.bg);
+    // Zugemacht oder nicht gefunden, das sagt der Browser nicht. Der nächste Tipp zeigt alle Geräte, erst danach kommt die Erklärung.
+    if (alle) return bgHilfe('bg.how', 'bg.empty');
+    BG.alle = true;
+    hjToast(T('bg.none') + ' ' + T('bg.all'), '', true);
+  }
+}
+function bgHilfe(...k) {
+  askBox(T('bg.on'), {
+    text: k.map(x => T(x)).join(' '),
+    no: T('tour.back'),
+    yes: !!BG.protokoll.length && T('bg.copy'),
+    done: bgKopie,
+  });
+}
+async function bgKopie() {
+  try {
+    await navigator.clipboard.writeText(BG.protokoll.join('\n'));
+    hjToast(T('bg.copied'), '', true);
+  } catch (e) {
+    stErr(e);
+    hjToast(T('bg.nocopy'), '', true);
+  }
+}
+// Nach sechs Sekunden leuchtet in einer Partie wieder, was dort zu tun ist (71c-brettspiel.js).
+function bgLeuchten() {
+  clearTimeout(BG.leuchtet);
+  BG.leuchtet = setTimeout(() => {
+    BG.licht().catch(stErr);
+    ebPruefen();
+  }, 6000);
+  BG.licht('e2', 'e4').then(
+    () => hjToast(T('bg.ledsay'), '', true),
+    e => {
+      stErr(e);
+      hjToast(T('bg.fail'), '', true);
+    },
+  );
+}
 // Nach dem Verbinden über die Kachel: oben auf „Spielen“, wo die Gegner stehen
 function bgGegner() {
   goTab('spielen');
   window.scrollTo(0, 0);
   hjToast(T('bg.choose', { n: BG.name }), '', true);
-}
-// danach: wohin es nach dem Verbinden geht. Ohne Angabe zurück zur Seite darunter, etwa zur Karte des Gegners.
-function bgPage(note = '', danach = () => hjToast(T('bg.ok', { n: BG.name }), '', true)) {
-  const w = hjPage('bgw', esc(T('bg.t')), '<div id="bgBody"></div>', () => ab()),
-    el = w.querySelector('#bgBody');
-  let letzte = [],
-    leuchtet = 0,
-    marke = 'chessnut';
-  const lage = () => {
-    const s = BG.stellung,
-      n = s.replace(/\./g, '').length;
-    return s === BG_START || s === BG_VOLL ? T('bg.start') : T('bg.count', { n });
-  };
-  const live = () => {
-    if (!BG.stellung) return;
-    $('bgBrett').innerHTML = miniBoard(
-      bgFen(BG.stellung === BG_VOLL ? BG_START : BG.stellung.replace(/\?/g, 'P')),
-      false,
-      leuchtet ? 'e2e4' : '',
-    );
-    $('bgLage').textContent = lage();
-    $('bgLetzte').textContent = letzte.length ? T('bg.last', { f: letzte.join(', ') }) : '';
-  };
-  const akku = () => {
-    $('bgAkku').textContent =
-      BG.akku == null ? '' : T('bg.akku', { n: BG.akku }) + (BG.laedt ? ' · ' + T('bg.laedt') : '');
-  };
-  const paint = () => {
-    const f = el.contains(document.activeElement) ? document.activeElement.id : '',
-      an = BG.zustand === 'an',
-      // Ohne laufende Partie zeigt das Brett nur seine Stellung. Das soll hier stehen, sonst wartet man vergeblich.
-      los = an && !ebSpiel();
-    el.innerHTML = an
-      ? `<p class="bgName"><b>${esc(T('bg.ok', { n: BG.name }))}</b><small id="bgAkku"></small></p><div id="bgBrett" aria-hidden="true"></div><p id="bgLage" role="status"></p><p class="hint" id="bgLetzte"></p>${BG.treiber.geprueft ? '' : `<p class="hint" id="bgNeu">${esc(T('bg.newkind'))}</p>`}${los ? `<p id="bgLos">${esc(T('bs.los'))}</p>` : ''}<div class="bgBtns">${los ? `<button type="button" class="btn pri" id="bgSpielen">${esc(T('tab.play'))}</button>` : ''}<button type="button" class="btn" id="bgLicht">${esc(T('bg.leds'))}</button><button type="button" class="btn" id="bgAus">${esc(T('bg.off'))}</button></div>`
-      : `<p>${esc(T('bg.intro'))}</p>${
-          bgKann()
-            ? `<h3 id="bgWahl">${esc(T('bg.pick'))}</h3><div class="tbox" role="group" aria-labelledby="bgWahl">${[
-                ...BG_TREIBER,
-              ]
-                .reverse()
-                .map(
-                  t =>
-                    `<button type="button" class="trow sprow" id="bg-${t.id}" data-bgt${BG.zustand === 'sucht' ? ' disabled' : ''}><span class="tgh"><b>${esc(t.marke)}</b><small>${esc([t.modelle, T(t.geprueft ? 'bg.tested' : 'bg.untested')].filter(Boolean).join(' · '))}</small></span>${icon('bluetooth')}</button>`,
-                )
-                .join(
-                  '',
-                )}</div><p class="hint">${esc(T(BG.zustand === 'sucht' ? 'bg.wait' : 'bg.how'))}</p><p class="hint" id="bgHeisst">${esc(T('bg.meaning'))}</p><button type="button" class="btn" id="bgAlle" data-bgt="alle"${BG.zustand === 'sucht' ? ' disabled' : ''}>${esc(T('bg.all'))}</button>`
-            : `<p>${esc(T('bg.nobt'))}</p>`
-        }`;
-    el.insertAdjacentHTML(
-      'beforeend',
-      `<p id="bgNote" role="status">${esc(note)}</p>${!an && [T('bg.none'), T('bg.foreign'), T('bg.fail')].includes(note) ? `<p class="hint" id="bgLeer">${esc(T('bg.empty'))}</p>` : ''}${BG.protokoll.length ? `<button type="button" class="btn" id="bgKopie">${esc(T('bg.copy'))}</button>` : ''}`,
-    );
-    if (an) {
-      live();
-      akku();
-      if (los)
-        $('bgSpielen').onclick = () => {
-          w.__close();
-          bgGegner();
-        };
-      $('bgLicht').onclick = () => {
-        clearTimeout(leuchtet);
-        leuchtet = setTimeout(() => {
-          leuchtet = 0;
-          BG.licht().catch(stErr);
-          sag('');
-          live();
-        }, 6000);
-        sag(T('bg.ledsay'));
-        live();
-        BG.licht('e2', 'e4').catch(e => {
-          stErr(e);
-          sag(T('bg.fail'));
-        });
-      };
-      $('bgAus').onclick = () => {
-        note = '';
-        BG.trennen();
-        el.querySelector('[data-bgt]')?.focus({ preventScroll: true });
-      };
-    } else
-      el.querySelectorAll('[data-bgt]').forEach(
-        b =>
-          (b.onclick = () => {
-            note = '';
-            const alle = b.dataset.bgt === 'alle';
-            if (!alle) marke = b.id.slice(3);
-            bgVerbinden(marke, alle)
-              .then(() => {
-                if (!w.isConnected || w.classList.contains('hide')) return;
-                w.__close();
-                danach();
-              })
-              .catch(e => {
-                if (e.bg === 'bg.fail') stErr(e);
-                // Kann der Browser es gar nicht, sagt das schon die Seite selbst.
-                note = e.bg === 'bg.nobt' ? '' : T(e.bg);
-                if (el.isConnected) paint();
-                $(b.id)?.focus({ preventScroll: true });
-              });
-          }),
-      );
-    if ($('bgKopie'))
-      $('bgKopie').onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(BG.protokoll.join('\n'));
-          sag(T('bg.copied'));
-        } catch (e) {
-          stErr(e);
-          sag(T('bg.nocopy'));
-        }
-      };
-    if (f) ($(f) || $('bgLicht') || el.querySelector('[data-bgt]'))?.focus({ preventScroll: true });
-  };
-  const sag = t => {
-    note = t;
-    if ($('bgNote')) $('bgNote').textContent = t;
-  };
-  const weg = BG.hoeren((art, x) => {
-    if (art === 'zustand') {
-      if (x !== 'an') {
-        clearTimeout(leuchtet);
-        leuchtet = 0;
-        letzte = [];
-      }
-      if (x === 'weg') note = T(BG.versucht() ? 'bg.again' : 'bg.gone');
-      paint();
-    } else if (BG.zustand !== 'an') return;
-    else if (art === 'stellung') {
-      if (x.vorher) letzte = [...x.neu].flatMap((p, i) => (p !== x.vorher[i] ? [bgFeld(i)] : []));
-      if (letzte.length > 4) letzte = [];
-      live();
-    } else if (art === 'akku') akku();
-  });
-  // Die Seite geht, die Verbindung bleibt. Nur das Testlicht geht aus.
-  const ab = () => {
-    weg();
-    if (leuchtet) {
-      clearTimeout(leuchtet);
-      BG.licht().catch(stErr);
-    }
-    // In einer Partie leuchtet danach wieder, was dort zu tun ist (71c-brettspiel.js).
-    setTimeout(ebPruefen);
-  };
-  paint();
 }

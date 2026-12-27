@@ -396,7 +396,6 @@ function gInit() {
       e.stopPropagation();
       const gm = !$('gmain').classList.contains('hide');
       ['zsolvet', 'zflip', 'zlog'].forEach(id => $(id).classList.toggle('hide', !gm));
-      $('zexpo').classList.toggle('hide', gm || view == 'spiel' || view == 'gegner');
       $('zmenu').classList.toggle('hide');
     };
   document.addEventListener('click', e => {

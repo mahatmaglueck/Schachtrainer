@@ -149,7 +149,7 @@ test('Vera – Vorgaben unter „Frei üben“ ab 150 Elo Abstand, Abbruch und S
  const {Chess}=require('../src/vendor/chess.js')
  const c={id:'vera',n:'Vera',elo:1900}
  const ctx={Chess,game:new Chess(),SP:{},HJ:{s:{elo:1751}},coEnd(){},chosen:()=>true,curChar:()=>c,
-  stT:a=>a[0],T:k=>k,esc:String,icon:()=>'',spArt:x=>({face:x.id}),view:'training',ngOpen:o=>ctx.dialog=o,
+  stT:a=>a[0],T:k=>k,esc:String,icon:()=>'',spArt:x=>({face:x.id}),view:'training',ngFarbe:()=>ctx.farbe,farbe:'w',hjToast:t=>ctx.hinweis=t,
   HAS_CHESS:true,CK:{tc:'off'},setView:v=>ctx.view=v,spGuard:fn=>ctx.confirm=fn,
   spStart:(op,col,tc,k)=>{ctx.side=col;ctx.vgApply(k,op)}}
  vm.createContext(ctx)
@@ -161,15 +161,14 @@ test('Vera – Vorgaben unter „Frei üben“ ab 150 Elo Abstand, Abbruch und S
  // Das Bild zeigt genau die Vorgabe: Dem Gegner fehlt ein Springer, dir nicht.
  assert.equal((cards[0].art.fen.split(' ')[0].match(/n/g)||[]).length,1);assert.equal((cards[0].art.fen.split(' ')[0].match(/N/g)||[]).length,2)
  cards[0].go()
- assert.match(ctx.dialog.hint,/ohne Springer · Vera gibt dir/)
- assert.equal(ctx.game.fen(),new Chess().fen())
- ctx.dialog.go('w')
- assert.equal(ctx.game.__odds,undefined)
+ // Vor der Zusage (läuft noch eine Partie, fragt das Programm) ändert sich nichts
+ assert.equal(ctx.game.fen(),new Chess().fen());assert.equal(ctx.hinweis,undefined)
  ctx.view='spiel';ctx.confirm()
  assert.equal(ctx.game.__odds,undefined,'verspätete Zusage nach Tabwechsel')
  for(const side of ['w','b']){
   ctx.game=new Chess();ctx.view='training'
-  cards[0].go();ctx.dialog.go(side);ctx.confirm()
+  ctx.farbe=side;cards[0].go();ctx.confirm()
+  assert.match(ctx.hinweis,/ohne Springer · Vera gibt dir/)
   assert.equal(ctx.game.__elo,1)
   assert.equal(ctx.game.get(side==='w'?'b8':'b1'),null)
   assert.equal(ctx.game.get(side==='w'?'b1':'b8').type,'n')

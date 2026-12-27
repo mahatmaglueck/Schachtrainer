@@ -1,6 +1,6 @@
 /* Nach der Partie: eine Karte mit Ergebnis, Gesicht des Gegners und genau einem goldenen Schritt, der zur Lage passt. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {los,server,seed}=require('./browser-fixture.cjs')
 // Lottes Duell ist geschafft. Sonst wäre jede Partie gegen sie eine Partie der Reise (reisepartie-browser.cjs).
 const HERO={xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4},pro:1,stgV:1,stg:99,elo:800,eloN:14,eloH:[{t:Date.now()-9*864e5,r:800,d:5,o:'lotte',s:1}]}
 module.exports=async function ending(browser,out){
@@ -36,7 +36,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(c.gold,[look]);assert.deepEqual(c.btns,[look,again]);assert.equal(c.toast,false,'Keine Meldung darüber');assert.deepEqual(c.old,[],'Alte Knöpfe und Sprechblasen sind weg');assert.ok(c.co.includes(await T('ge.q.won')));assert.deepEqual(c.notes,[]);await fits('Sieg');await shot('sieg')
   if(width===390)assert.ok(await p.evaluate(()=>document.querySelector('#krGold .pri').getBoundingClientRect().bottom<=document.querySelector('#sw').getBoundingClientRect().top),'Gold ohne Scrollen')
   // Zurückblättern lässt die Karte stehen.
-  await p.locator('#bp').click();assert.equal(await p.locator('.geCard h3').innerText(),c.h);await p.locator('[data-ge="0"]').click();await p.waitForFunction(()=>view==='game');assert.equal(await p.evaluate(()=>document.body.classList.contains('gameEnd')&&!!document.querySelector('.geCard')?.getClientRects().length),false)
+  await p.locator('#bp').click();assert.equal(await p.locator('.geCard h3').innerText(),c.h);await los(p.locator('[data-ge="0"]'));await p.waitForFunction(()=>view==='game');assert.equal(await p.evaluate(()=>document.body.classList.contains('gameEnd')&&!!document.querySelector('.geCard')?.getClientRects().length),false)
   // 2 · Niederlage: Lotte jubelt. Der Trainer nennt, was er gesehen hat, und lobt nicht. Üben gegen Lotte steht daneben.
   await play('0-1',{stats:{acc:[90,80,70,95,60],blun:2,mist:1}});c=await card();assert.equal(c.h,await T('mt.lost'));assert.match(c.art,/p-lotte-jubel/);assert.equal(c.co,await T('ge.blun',{n:2})+' '+await T('ge.q.lost'));assert.deepEqual(c.btns,[look,again,train]);assert.equal(c.gold.length,1);await fits('Niederlage');await shot('niederlage')
   await p.locator('[data-ge="2"]').click();await p.waitForFunction(()=>view==='gegner')
@@ -56,7 +56,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{delete HJ.s.done.dorf4;HJ.s.done.dorf3=3});await play('0-1',{duel:true});c=await card();const story=await T('ge.story')
   if(await p.evaluate(()=>!HJ.s.done.dorf4)){assert.deepEqual(c.gold,[look]);assert.equal(c.btns.at(-1),await T('today.tostory'))}else assert.deepEqual(c.gold,[story])
   await p.evaluate(()=>{delete HJ.s.done.dorf4});await play('matt',{duel:true});c=await card();assert.deepEqual([c.gold,c.btns],[[story],[story,look]]);assert.ok(c.co.length>10);assert.equal(c.toast,false);await fits('Duell');await shot('duell')
-  await p.locator('[data-ge="0"]').click();assert.deepEqual(await p.evaluate(()=>[view,HJ.open]),['held','dorf'])
+  await los(p.locator('[data-ge="0"]'));assert.deepEqual(await p.evaluate(()=>[view,HJ.open]),['held','dorf'])
   // 8 · Mehrere Meldungen dieses Moments stehen in der Karte, spätere erscheinen wieder wie gewohnt.
   await p.evaluate(()=>{HJ.s.gt={lotte:{prep:Date.now()}}});await play('matt');c=await card();const well=await p.evaluate(()=>stT(['Gut vorbereitet: Sieg gegen {n}!','Well prepared: win against {n}!']).replace('{n}','Lotte'));assert.ok(c.notes.includes(well));assert.equal(new Set(c.notes).size,c.notes.length);assert.equal(c.toast,false);await p.evaluate(()=>hjToast('Später',''));assert.equal(await p.locator('#hjtoast.on').count(),1)
   // 9 · Trainerprüfung: Der Prüfer spricht selbst, die Karte zeigt kein zweites Gold.

@@ -156,8 +156,8 @@ def audit():
             snippet=lines[line-1].strip()
             yield name,rule,line,snippet[:95]
 
-# Genau vier Fenster: Neue Partie, Person wählen, Bestätigen, Teilen (docs/design.md, „Fenster“). Mehr dürfen es nie wieder werden.
-WINDOWS={'ngw','personw','askw','sow','welw'}
+# Genau vier Fenster: Person wählen, Bestätigen, Teilen (docs/design.md, „Fenster“). Mehr dürfen es nie wieder werden.
+WINDOWS={'personw','askw','sow','welw'}
 def windows(files):
     found=set()
     for name,text in files.items():

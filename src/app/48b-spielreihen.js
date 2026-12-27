@@ -362,7 +362,7 @@ const spPlatCards = () =>
       r: BG.zustand === 'an' ? T('bg.ok', { n: BG.name }) : T('bg.on'),
       k: T(BG.zustand === 'an' ? 'kz.bt1' : 'kz.bt'),
       hot: BG.zustand === 'an',
-      go: () => bgPage('', bgGegner),
+      go: () => (BG.zustand === 'an' ? bgGegner() : bgStart(bgGegner)),
     })
     .concat({ id: 'plus', art: { ic: 'plus' }, t: T('sp.addplat'), go: spPlatPage });
 // Hinzufügen, entfernen und ordnen ohne Ziehen

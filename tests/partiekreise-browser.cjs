@@ -25,8 +25,8 @@ module.exports=async function circles(browser,out){
    // 3 · Trainer: ein Tipp schaltet aus, der nächste führt zur Auswahl
    assert.equal(await p.locator('.krCo').getAttribute('aria-pressed'),'true');await p.locator('.krCo').click();assert.deepEqual(await p.evaluate(()=>[CO.on,ls.get('ot-coach-on','1'),document.querySelector('.krCo').getAttribute('aria-pressed')]),[false,'0','false']);assert.equal(await p.locator('#spKreise .krG').count(),12,'Die Partien bleiben');await shot('aus')
    await p.locator('.krCo').click();await p.waitForFunction(()=>personOpen('coach'));await p.keyboard.press('Escape')
-   // 4 · Brett: ohne Verbindung kommt die Auswahl, zurück geht es in die Partie
-   await p.locator('#spKreise [data-bgan]').click();await p.locator('#bg-chessnut').waitFor();await p.keyboard.press('Escape');await p.locator('#spKreise [data-bgan]').waitFor()
+   // 4 · Brett: ohne Verbindung sucht der Kreis sofort, die Partie bleibt stehen
+   await p.evaluate(()=>{window.__bt=0;navigator.bluetooth.requestDevice=async()=>{__bt++;throw new DOMException('User cancelled','NotFoundError')}});await p.locator('#spKreise [data-bgan]').click();await p.waitForFunction(()=>__bt===1&&!BG.wahl);assert.equal(await p.evaluate(()=>view==='spiel'&&mode==='play'&&!SPV.sel),true);await p.keyboard.press('Escape');await p.locator('#spKreise [data-bgan]').waitFor()
    // 5 · Partie antippen: Analyse genau dieser Partie. Zurück steht die laufende Partie wieder da.
    await p.evaluate(()=>{game.move('e4');spSave?.();draw()});const fen=await p.evaluate(()=>game.fen());await p.evaluate(()=>{window.__an=[];pvAnalyse=id=>{__an.push(id);goTab('train')};window.pvBackTo=pvBackTo=f=>{window.__zurueck=f}});await p.locator('#spKreise [data-kr="2"]').click();assert.deepEqual(await p.evaluate(()=>__an),[2])
    await p.evaluate(()=>__zurueck());await p.locator('#spKreise .krCo').waitFor();assert.equal((await p.evaluate(()=>game.fen())).split(' ')[0],fen.split(' ')[0],'Laufende Partie bleibt'+at)

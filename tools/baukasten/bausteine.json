@@ -18,7 +18,6 @@
    {"id": "klapptafel", "name": "Aufklappen", "wofuer": "Zeigt Einzelheiten direkt darunter.", "regeln": ["Frei auf der Seite eine weiße Karte, in einer Karte oder Sprechblase nur eine Zeile", "Der Auslöser hat einen kleinen Pfeil, noch ein Tipp schließt wieder", "Zugeklappt fehlt nichts Wichtiges"]},
    {"id": "frage", "name": "Auswahl", "wofuer": "Zwei Wege, einer davon ist der übliche.", "regeln": ["Beide Knöpfe nennen, wohin sie führen", "Der übliche Weg ist golden und steht rechts"], "mit": "fenster"},
    {"id": "nurhinweis", "name": "Hinweis", "wofuer": "Erklärt, warum etwas gerade nicht geht.", "regeln": ["Sagt auch, wie es weitergeht", "Nur ein Knopf"], "mit": "fenster"},
-   {"id": "neuepartie", "name": "Neue Partie", "wofuer": "Kurze Auswahl vor dem Start.", "regeln": ["Eine sinnvolle Auswahl ist schon getroffen", "Höchstens drei Entscheidungen"], "mit": "fenster"},
    {"id": "personwahl", "name": "Person wählen", "wofuer": "Trainer, Gegner oder Freund aussuchen.", "regeln": ["Gesicht, Name und was die Person ausmacht", "Die gewählte Person hat einen Rand"], "mit": "fenster"},
    {"id": "teilen", "name": "Teilen", "wofuer": "Etwas an jemanden schicken.", "regeln": ["Erst zeigen, was verschickt wird", "Der Knopf bleibt blass, bis alles ausgefüllt ist"], "mit": "fenster"},
    {"id": "willkommen", "name": "Willkommen", "wofuer": "Die eine Frage beim ersten Start.", "regeln": ["Eine Figur fragt, nicht das Programm", "Jede Antwort sagt, was danach passiert"], "mit": "fenster"},

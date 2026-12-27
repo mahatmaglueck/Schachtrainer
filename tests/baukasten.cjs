@@ -13,7 +13,6 @@ const FORMEN=[
  ['frage',p=>p.evaluate(()=>void askBox('Laufende Partie',{text:'Du spielst noch gegen Lotte.',yes:'Zur Partie',no:'Neue Partie'})),'#askw .ced'],
  ['fenster',p=>p.evaluate(()=>void askBox('Partie löschen?',{text:'Sie lässt sich nicht wiederherstellen.',yes:'Löschen',danger:true})),'#askw .ced'],
  ['nurhinweis',p=>p.evaluate(()=>void askBox('Noch nicht freigeschaltet',{text:'Theo zeigt dir das in Kapitel 3.',yes:false})),'#askw .ced'],
- ['neuepartie',p=>p.evaluate(()=>ngOpen({})),'#ngw .ced'],
  ['personwahl',async p=>{await p.evaluate(()=>openCoaches());await kuerzen('#colist .coc',2)(p)},'#personw .ced'],
  ['willkommen',p=>p.evaluate(()=>welOpen('ask')),'#welw .ced'],
  // Schließt sich „Willkommen“, beginnt der Vorspann

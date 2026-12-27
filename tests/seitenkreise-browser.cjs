@@ -1,6 +1,6 @@
 /* Eröffnungen, Gegnervorbereitung, Endspiele und Nachspielen: Was die Seite anbietet, steckt in den runden Knöpfen. Unter dem Brett steht kein Menü mehr. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {los,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function seitenkreise(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14}})
  await Promise.all([[390,844,'light','de'],[1280,800,'dark','de'],[320,640,'dark','ru']].map(s=>one(browser,out,...s)))
@@ -22,9 +22,9 @@ async function one(browser,out,width,height,colorScheme,lang){
   await p.evaluate(()=>{tvGo('open');setMode('learn')})
   // Bei geschlossenem ⋯ bleibt am Handy nur der goldene Knopf
   if(handy){assert.equal(await kr('rep').isVisible(),false);assert.equal(await kr('weiter').isVisible(),true,'Goldener Knopf bleibt'+at);await p.locator('#nav .krMehr').click()}
-  assert.deepEqual(await namen(),['selbst','rep','weiter']);await leer('eroeffnung')
+  assert.deepEqual(await namen(),['selbst','rep','pfeile','pgn','weiter']);await leer('eroeffnung')
   assert.equal(await kr('selbst').getAttribute('aria-pressed'),'false');await kr('selbst').click();assert.equal(await p.evaluate(()=>mode),'drill');assert.equal(await kr('selbst').getAttribute('aria-pressed'),'true')
-  assert.deepEqual(await namen(),['selbst','farbe','rep','weiter']);if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Weiß');await kr('farbe').click();assert.equal(await p.evaluate(()=>side),'b');if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Schwarz');await leer('eroeffnungSelbst')
+  assert.deepEqual(await namen(),['selbst','farbe','rep','pfeile','pgn','weiter']);if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Weiß');await kr('farbe').click();assert.equal(await p.evaluate(()=>side),'b');if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Schwarz');await leer('eroeffnungSelbst')
   await kr('selbst').click();assert.equal(await p.evaluate(()=>mode),'learn')
   // Eröffnungen: derselbe Ort wie in „Trainieren“. Zurück steht das Brett wieder da, der Fokus auf dem Kreis
   await kr('rep').click();await p.locator('#lwW .lwList>li').first().waitFor();assert.deepEqual(await p.evaluate(()=>[document.querySelectorAll('#lwW .lwList>li').length,REP.findIndex(r=>r.line===line)===[...document.querySelectorAll('#lwW details')].findIndex(d=>d.open)]),[4,true],'Die Eröffnung am Brett steht schon offen'+at)
@@ -32,11 +32,11 @@ async function one(browser,out,width,height,colorScheme,lang){
   await kr('rep').click();await p.locator('#lwKat').click();await p.waitForFunction(()=>view==='man');await feld('katalog').waitFor();assert.equal(await p.locator('#pickbody').isVisible(),true,'Der Katalog öffnet sich von selbst'+at);assert.ok(await feld('katalog').locator('.notex').isVisible(),'Angaben zu den Daten bleiben erreichbar'+at);await kr('katalog').click();assert.equal(await p.locator('#pickbody').isVisible(),false);await leer('individuell')
   await p.evaluate(()=>setView('auto'))
   // Der goldene Knopf startet die Lektion. Darin gibt es ihn und die Farbe nicht
-  await kr('weiter').click();assert.equal(await p.evaluate(()=>!!olActive()),true);assert.ok(!(await namen()).some(k=>['weiter','farbe'].includes(k)));await leer('lektion')
+  await los(kr('weiter'));assert.equal(await p.evaluate(()=>!!olActive()),true);assert.ok(!(await namen()).some(k=>['weiter','farbe'].includes(k)));await leer('lektion')
   // Gegner vorbereiten
   await p.evaluate(()=>setView('gegner'));await p.waitForFunction(()=>PR.data);assert.deepEqual(await namen(),['profil','wahl','spiel','ueben']);await leer('gegner')
-  assert.equal(await p.locator('#otext [data-cta]').count(),0);await kr('ueben').click();await feld('ueben').locator('[data-t="quiz:w"]').click();assert.deepEqual(await p.evaluate(()=>[PR.mode,PR.q.col,!BD.open]),['quiz','w',true]);assert.ok((await namen()).includes('erkunden'));await leer('gegnerUeben')
-  await kr('erkunden').click();assert.equal(await p.evaluate(()=>PR.mode),'explore');await p.evaluate(()=>prepPush('e2e4'));assert.equal((await namen()).at(-1),'abhier');await leer('gegnerZug');await kr('abhier').click();await p.waitForFunction(()=>view==='spiel'&&mode==='play');await p.evaluate(()=>setView('gegner'));await p.waitForFunction(()=>PR.data)
+  assert.equal(await p.locator('#otext [data-cta]').count(),0);await los(kr('ueben'));await feld('ueben').locator('[data-t="quiz:w"]').click();assert.deepEqual(await p.evaluate(()=>[PR.mode,PR.q.col,!BD.open]),['quiz','w',true]);assert.ok((await namen()).includes('erkunden'));await leer('gegnerUeben')
+  await kr('erkunden').click();assert.equal(await p.evaluate(()=>PR.mode),'explore');await p.evaluate(()=>prepPush('e2e4'));assert.equal((await namen()).at(-1),'abhier');await leer('gegnerZug');await los(kr('abhier'));await p.waitForFunction(()=>view==='spiel'&&mode==='play');await p.evaluate(()=>setView('gegner'));await p.waitForFunction(()=>PR.data)
   await kr('co').click();await p.waitForFunction(()=>KS.L.some(x=>x.k==='frage'));await leer('gegnerOhneTrainer');await p.evaluate(()=>{CO.on=true;setView('gegner')});await p.waitForFunction(()=>PR.data)
   await kr('wahl').click();await p.locator('#pkbody').waitFor();await p.keyboard.press('Escape');await p.locator('#pkbody').waitFor({state:'hidden'});await kr('profil').click();await p.locator('#cpw').waitFor()
   // Endspiele: Die Liste der Stellungen ist die Auswahl selbst

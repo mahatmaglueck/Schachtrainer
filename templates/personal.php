@@ -127,7 +127,7 @@ style('schachtrainer', ['look', 'settings']);
 		<li><a href="<?php p($go('imp')); ?>">Partien importieren →</a> <span class="settings-hint">Lichess, Chess.com oder PGN</span></li>
 		<li><a href="<?php p($go('sync')); ?>">Auswertung &amp; Lichess-Abgleich →</a></li>
 		<li><a href="<?php p($_['pgn']); ?>">Alle Partien als PGN herunterladen</a></li>
-		<li><a href="<?php p($go('expo')); ?>">Eröffnung exportieren &amp; Optionen →</a> <span class="settings-hint">PGN, Lichess-Studie, Brett drehen, Pfeile</span></li>
+		<li><a href="<?php p($go('expo')); ?>">Deine Eröffnungen →</a> <span class="settings-hint">Lichess-Studie kopieren</span></li>
 	</ul>
 
 	<h3>Benachrichtigungen</h3>

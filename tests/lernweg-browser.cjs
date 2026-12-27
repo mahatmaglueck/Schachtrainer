@@ -1,7 +1,7 @@
 /* Lernweg: Jeder Tipp sagt etwas Neues, Tipp kostet nur einen Teil, Misslungenes kommt nach 1, 3 und 7 Tagen wieder,
    Neulinge beginnen mit einer kurzen Probe. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {los,server,seed}=require('./browser-fixture.cjs')
 const MATE={id:'matt1',fen:'6k1/5ppp/8/8/8/8/r4PPP/1R4K1 b - - 0 1',moves:'a2a7 b1b8',rating:700,themes:'mateIn1',themes_de:['Matt in 1']}
 const FORK={id:'gabel1',fen:'r3k3/8/8/3N4/8/8/8/4K3 b - - 0 1',moves:'e8d8 d5b6',rating:800,themes:'fork',themes_de:['Gabel']}
 module.exports=async function path4(browser,out){
@@ -46,7 +46,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.equal(await p.evaluate(()=>{const t=tdPlan().tasks.map(t=>t.action),i=t.indexOf('again');return i>=0&&(t.indexOf('opening')<0||i<t.indexOf('opening'))}),true,'Vor neuem Stoff');await clean(p);await wide(p,'Heute');await shot(p,'heute')
   await p.evaluate(()=>goTab('train'));assert.equal(await p.locator('#today [data-td=study-retry]').count(),0,'Fälliges steht in Heute und unter Alle Übungen');await p.locator('#trAll').click();if(de)assert.match(await p.locator('#trRepeat [data-td=study-retry]').innerText(),/2 Aufgaben fällig/)
   const n=p.sent.length;await p.locator('[data-td=study-retry]').click();await p.waitForFunction(()=>view==='study')
-  const ids=[];for(let i=0;i<2;i++){const e=await p.evaluate(()=>[STUDY.entry.id,STUDY.entry.line]);ids.push(e[0]);if(i)await p.evaluate(()=>studyAnswer('e1e2'));for(const u of e[1].filter((_,k)=>k%2===0))await p.evaluate(u=>studyAnswer(u),u);await p.waitForFunction(()=>STUDY.done);if(de)assert.match(await p.locator('#againNext').innerText(),i?/morgen/:/in 3 Tagen/);await wide(p,'Wiederholung');if(!i)await shot(p,'wieder');await p.locator('#prepb').click()}
+  const ids=[];for(let i=0;i<2;i++){const e=await p.evaluate(()=>[STUDY.entry.id,STUDY.entry.line]);ids.push(e[0]);if(i)await p.evaluate(()=>studyAnswer('e1e2'));for(const u of e[1].filter((_,k)=>k%2===0))await p.evaluate(u=>studyAnswer(u),u);await p.waitForFunction(()=>STUDY.done);if(de)assert.match(await p.locator('#againNext').innerText(),i?/morgen/:/in 3 Tagen/);await wide(p,'Wiederholung');if(!i)await shot(p,'wieder');await los(p.locator('#prepb'))}
   assert.equal(new Set(ids).size,2,'Beide nacheinander');assert.equal(await p.evaluate(()=>view),'training');assert.equal(p.sent.length,n,'Ohne Wertung')
   assert.deepEqual((await Q()).sort(),[[ids[0],1,3],[ids[1],0,1]].sort());assert.equal(await p.evaluate(()=>tdPlan().tasks.find(t=>t.action==='again').done),true)
   // Dreimal allein gelöst: fertig. Höchstens 40 bleiben gemerkt, eine alte Einzelmerkung zieht um.
@@ -60,7 +60,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.equal(await p.evaluate(()=>tdPlan().tasks[0].action),'probe');if(de)assert.match(await p.locator('.tdMorgen .tdsub').innerText(),/Lernprobe · 6 Min/);await clean(p);await wide(p,'Neuling');await shot(p,'neuling')
   await p.locator('#tdgo').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try');assert.equal(await p.evaluate(()=>TC.p.lp.total),6);await wide(p,'Probe');await shot(p,'probe')
   const solve=wrong=>p.evaluate(w=>{if(w)TC.help=true;const go=()=>{if(TC.state!=='try')return;if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))}setTimeout(go,60)};go()},wrong)
-  for(let i=0;i<3;i++){await p.waitForFunction(n=>TC.p?.lp?.probe&&TC.state==='try'&&TC.p.lp.number===n,i+1);await solve(i>0);await p.waitForFunction(()=>TC.state==='solved');await p.locator('#prepb:visible').first().click()}
+  for(let i=0;i<3;i++){await p.waitForFunction(n=>TC.p?.lp?.probe&&TC.state==='try'&&TC.p.lp.number===n,i+1);await solve(i>0);await p.waitForFunction(()=>TC.state==='solved');await los(p.locator('#prepb:visible').first())}
   await p.waitForFunction(()=>lpLoad().probe.finished);const t=await p.evaluate(()=>{const P=tdPlan().tasks;return[P[0].done,P[0].target,P.length>1,lpFirst()]});assert.deepEqual(t,[true,3,true,false],'Nach zwei Fehlversuchen Schluss, dann der übrige Plan')
   assert.deepEqual(p.errors,[])
  }finally{await p.close()}

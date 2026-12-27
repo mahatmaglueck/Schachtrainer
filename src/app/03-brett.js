@@ -815,7 +815,6 @@ function draw() {
   chap();
   pop();
   overlay();
-  $('pgn').value = olActive() && OTRAIN.stage === 'recall' && !OTRAIN.done ? '' : pgn();
 }
 function renderMoves() {
   /* Zugliste steckt im Lernkapitel */
@@ -995,8 +994,6 @@ function overlay() {
     gm || EXTM.includes(mode) || !items.length || (mode == 'play' && view == 'spiel'),
   );
   $('glegend').classList.toggle('hide', !gm || !items.length);
-  $('arrows').textContent = arrowsOn ? 'Pfeile aus' : 'Pfeile an';
-  $('arrows').classList.toggle('hide', !line.ann);
   if (!items.length) {
     sv.innerHTML = '';
     return;
@@ -1028,11 +1025,11 @@ function overlay() {
   });
   sv.innerHTML = h;
 }
-$('arrows').onclick = () => {
+function pfeileUm() {
   arrowsOn = !arrowsOn;
   ls.set('ot-arrows', arrowsOn ? '1' : '0');
-  overlay();
-};
+  draw();
+}
 
 function renderAnalysisBoard(options) {
   cgRender($('zboard'), options);

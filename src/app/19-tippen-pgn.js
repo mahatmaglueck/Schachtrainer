@@ -121,37 +121,20 @@ function today() {
   const t = new Date();
   return t.getFullYear() + '.' + String(t.getMonth() + 1).padStart(2, '0') + '.' + String(t.getDate()).padStart(2, '0');
 }
-$('study').onclick = async () => {
-  const txt = REP.map(r => pgnLine(r.line, today())).join('\n'),
-    t = $('pgn');
-  t.value = txt;
+// Ohne eigene Seite: „PGN kopieren“ ist ein Kreis am Brett (ksEroeffnung), die Lichess-Studie steht bei „Deine Eröffnungen“ (lwPage).
+async function pgnKopie(text, wort) {
+  let ok = true;
   try {
-    await navigator.clipboard.writeText(txt);
-    $('study').textContent = 'Kopiert ✓ – jetzt in Lichess einfügen';
+    await navigator.clipboard.writeText(text);
   } catch (e) {
-    t.classList.remove('hide');
-    t.focus();
+    const t = document.createElement('textarea');
+    t.value = text;
+    document.body.append(t);
     t.select();
-    $('study').textContent = 'Markiert – jetzt kopieren';
+    ok = document.execCommand('copy');
+    t.remove();
   }
-  setTimeout(() => ($('study').textContent = 'Lichess-Studie kopieren (4 Kapitel)'), 3000);
-};
-$('show').onclick = () => {
-  const t = $('pgn'),
-    h = t.classList.toggle('hide');
-  $('show').textContent = h ? 'PGN anzeigen' : 'PGN ausblenden';
-};
-$('copy').onclick = async () => {
-  const t = $('pgn');
-  t.value = pgn();
-  try {
-    await navigator.clipboard.writeText(t.value);
-    $('copy').textContent = 'Kopiert ✓';
-  } catch (e) {
-    t.classList.remove('hide');
-    t.focus();
-    t.select();
-    $('copy').textContent = 'Markiert – jetzt kopieren';
-  }
-  setTimeout(() => ($('copy').textContent = 'PGN kopieren'), 2200);
-};
+  hjToast(ok ? wort : T('bg.nocopy'), '', true);
+}
+const pgnStudie = () =>
+  pgnKopie(REP.map(r => pgnLine(r.line, today())).join('\n'), trRaw('Kopiert ✓ – jetzt in Lichess einfügen'));

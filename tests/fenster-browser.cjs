@@ -65,10 +65,9 @@ async function one(browser,out,width,height,theme,lang){
   await los();const zug=await p.evaluate(()=>game.history().length);await p.locator('#askw [data-no]').click();assert.ok(await p.evaluate(n=>went===0&&SP.c==='lotte'&&game.history().length>=n,zug),'schon am Brett')
   await p.evaluate(()=>spSelEnter());await los();await p.locator('#askw [data-yes]').click();await p.waitForFunction(()=>SP.c==='ben'&&mode==='play');assert.deepEqual(await p.evaluate(()=>[went,game.history().length]),[1,0],'Neue Partie');await p.evaluate(()=>{ls.set('ot-spsave','');goTab('train')})
 
-  // 2 · Neue Partie: Escape schließt ohne zu starten, der Fokus bleibt im Fenster
-  await p.evaluate(()=>goTab('train'));await from();await p.evaluate(()=>{window.went=[];ngOpen({title:'Gegen Lotte',go:c=>went.push(c)})});await fits('ngw');await shot('neue-partie')
-  for(let i=0;i<14;i++)await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>$('ngw').contains(document.activeElement)),true,'Tabulator bleibt im Fenster');await p.keyboard.press('Escape');assert.deepEqual(await p.evaluate(()=>went),[]);await back('Neue Partie')
-  await p.evaluate(()=>ngOpen({title:'Gegen Lotte',go:c=>went.push(c)}));await p.locator('#ngcol [data-c=b]').click();await p.locator('#nggo').click();assert.deepEqual(await p.evaluate(()=>went),['b']);assert.ok(await shut())
+  // 2 · Neue Partie: kein Fenster davor, es gelten die zuletzt gewählte Farbe und Zeit. Läuft schon eine, fragt es wie überall nach
+  assert.deepEqual(await p.evaluate(()=>{ls.set('ot-spsave','');ls.set('ot-ngcol','b');CK.tc='5+3';goTab('train');newBotGame(spOpp('ben'));return[view,mode,SP.c,side,CK.tc,document.querySelectorAll('.cedw:not(.hide)').length]}),['spiel','play','ben','b','5+3',0])
+  await p.evaluate(()=>{ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';goTab('train')})
 
   // 3 · Person wählen: ein Fenster für Gegner, Trainer und Suche. Die Bausteine kehren an ihren Platz zurück.
   await from();await p.evaluate(()=>openCoaches());await fits('personw');assert.equal(await p.evaluate(()=>$('personw').dataset.kind),'coach');await shot('trainer')
@@ -82,8 +81,9 @@ async function one(browser,out,width,height,theme,lang){
 
   // 4 · Teilen, darüber eine Rückfrage: erst schließt die Rückfrage, dann Teilen
   await from();await p.evaluate(()=>shareBox('Teilen','<p>Inhalt</p>'));await fits('sow');await ask();await fits('askw');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>!$('sow').classList.contains('hide')&&!$('sow').inert&&$('askw').classList.contains('hide')),true,'Teilen bleibt offen');await p.keyboard.press('Escape');await back('Teilen')
-  // Exportieren ist eine Seite
-  await p.evaluate(()=>$('zexpo').click());assert.ok(await p.locator('#expw.pg #copy').isVisible());assert.ok(await shut());await p.keyboard.press('Escape');assert.equal(await p.locator('#expw').isVisible(),false)
+  // Exportieren braucht keine Seite: PGN und Pfeile sind Kreise am Brett, die Studie steht bei den Eröffnungen
+  await p.evaluate(()=>{navigator.clipboard.writeText=async t=>{window.kopie=t};setView('auto')});await p.evaluate(()=>krAuf(true));await p.locator('#krSeite [data-kr=pgn]').click();await p.waitForFunction(()=>window.kopie===pgn());const pf=await p.evaluate(()=>arrowsOn);await p.locator('#krSeite [data-kr=pfeile]').click();assert.equal(await p.evaluate(()=>arrowsOn),!pf);await p.locator('#krSeite [data-kr=pfeile]').click()
+  await p.evaluate(()=>lwPage());await p.locator('#lwStudie').click();await p.waitForFunction(()=>window.kopie.split('[Event ').length-1===REP.length);assert.ok(await shut());await p.keyboard.press('Escape')
   assert.deepEqual(native,[],'Keine Rückfrage des Browsers');assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}
 }

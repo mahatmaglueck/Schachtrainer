@@ -99,8 +99,7 @@ function geSteps(g) {
   const again = {
     t: T('ge.again'),
     ic: 'undo',
-    go: () =>
-      step ? hjDuel(step) : spStart(e.c, ls.get('ot-ngcol', 'w'), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined)),
+    go: () => (step ? hjDuel(step) : spStart(e.c, ngFarbe(), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined))),
   };
   if (e.exam) return { gold: null, more: look ? [look] : [] };
   if (g.__story && done)

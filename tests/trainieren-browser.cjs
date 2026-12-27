@@ -80,7 +80,7 @@ module.exports=async function train(browser,out){
     if(id===trip)assert.ok(await p.evaluate(seen=>{const have=TC.g.board().flat().filter(Boolean).map(x=>x.color+' p'+x.type);return seen.every(k=>{const i=have.indexOf(k);return i>=0&&!!have.splice(i,1)})},seen),'Jede Figur der Vorschau steht in der Aufgabe')
     await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id)
    }
-   await card('vg-n').click();await p.locator('#ngw').waitFor();await p.locator('#ngno').click();assert.equal(await p.evaluate(()=>TR.back),null)
+   const alt=await p.evaluate(()=>ls.get('ot-spsave',''));await card('vg-n').click();await p.waitForFunction(()=>view==='spiel'&&game?.__odds==='n');await p.evaluate(a=>{ls.set('ot-spsave',a);goTab('train');trAll()},alt)
    // Am Rechner hat jede Reihe ihre eigene Fläche, zwei Reihen berühren sich nie
    if(width>850)assert.ok(await p.evaluate(()=>{const g=[...document.querySelectorAll('#trainingFree .tdGroup')],r=g.map(x=>x.getBoundingClientRect()),bg=getComputedStyle(document.body).backgroundColor;return g.every(x=>{const c=getComputedStyle(x).backgroundColor;return c!==bg&&!/^rgba\(.*, 0\)$|transparent/.test(c)})&&g.every(x=>[...x.querySelectorAll('.tdShelf')].every(s=>s.getBoundingClientRect().right<=x.getBoundingClientRect().right-8))&&r.every((a,i)=>r.every((b,j)=>i>=j||a.right+16<=b.left||b.right+16<=a.left||a.bottom+16<=b.top||b.bottom+16<=a.top))}),'Reihen getrennt bei '+at)
    // Aus einem anderen Bereich beginnt die Seite wieder oben

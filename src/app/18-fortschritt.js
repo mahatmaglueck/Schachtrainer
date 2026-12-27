@@ -568,10 +568,6 @@ $('coon').onchange = e => {
     draw();
   }
 };
-$('zexpo').onclick = () => {
-  $('zmenu').classList.add('hide');
-  pgBind($('expw'), document.activeElement, null, $('expx'));
-};
 $('cochg').onclick = openCoaches;
 $('zcoach').onclick = () => {
   $('zmenu').classList.add('hide');

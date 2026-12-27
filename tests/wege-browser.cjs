@@ -1,6 +1,6 @@
 /* Wege: Aus dem Tagesplan geht es bis zum Schluss weiter, eine Partie beginnt sofort am Brett, und jeder Rückweg führt dorthin, wo man herkam. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {los,server,seed}=require('./browser-fixture.cjs')
 const now=Date.now(),MATE={fen:'6k1/5ppp/8/8/8/8/r4PPP/1R4K1 b - - 0 1',moves:'a2a7 b1b8',rating:700,themes:'mateIn1 hangingPiece fork mateIn2',themes_de:['Matt in 1']}
 const HERO={xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:1,stgV:1,stg:99,elo:1050,eloN:14,eloH:[{t:now-9*864e5,r:1050,d:5,o:'ben',s:1}],
  study:{again:{alt:{id:'alt',fen:'6k1/r4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1',line:['b1b8'],s:0,next:'2020-01-01'}}}}
@@ -38,19 +38,19 @@ async function one(browser,out,width,height,theme,lang){
   const go=await T('train.next'),today=await T('today.back')
   // 1 · Fehler von neulich, Karten, Taktik, Endspiel, Eröffnung: Jede erledigte Aufgabe öffnet die nächste, die letzte führt nach „Heute“.
   await plan(['again','lp','tac','end','opening']);assert.equal(await p.evaluate(()=>tdPlan().tasks.length),5);await p.locator('#tdgo').click()
-  await p.waitForFunction(()=>view==='study');await p.evaluate(()=>studyAnswer('b1b8'));await p.waitForFunction(()=>STUDY.done);assert.equal(await p.locator('#prepb').innerText(),go);await p.locator('#prepb').click()
-  await task();assert.notEqual(await next().innerText(),go,'Erst nach der letzten Karte');await next().click()
-  await task();assert.equal(await next().innerText(),go,at);await fits('Letzte Karte');await shot('karte');await next().click()
-  await p.waitForFunction(()=>TC.p&&!TC.p.lp);await task();assert.notEqual(await next().innerText(),go);await next().click()
-  await task();assert.equal(await next().innerText(),go,'Die Taktik hat ein Ende');await next().click()
-  await p.waitForFunction(()=>view==='endspiel');await p.evaluate(()=>{endFinish(true,'');draw()});assert.equal(await p.locator('#prepb').innerText(),go);await p.locator('#prepb').click()
+  await p.waitForFunction(()=>view==='study');await p.evaluate(()=>studyAnswer('b1b8'));await p.waitForFunction(()=>STUDY.done);assert.equal(await p.locator('#prepb').innerText(),go);await los(p.locator('#prepb'))
+  await task();assert.notEqual(await next().innerText(),go,'Erst nach der letzten Karte');await los(next())
+  await task();assert.equal(await next().innerText(),go,at);await fits('Letzte Karte');await shot('karte');await los(next())
+  await p.waitForFunction(()=>TC.p&&!TC.p.lp);await task();assert.notEqual(await next().innerText(),go);await los(next())
+  await task();assert.equal(await next().innerText(),go,'Die Taktik hat ein Ende');await los(next())
+  await p.waitForFunction(()=>view==='endspiel');await p.evaluate(()=>{endFinish(true,'');draw()});assert.equal(await p.locator('#prepb').innerText(),go);await los(p.locator('#prepb'))
   await p.waitForFunction(()=>view==='auto'&&!!olActive());await p.evaluate(()=>{for(let i=0;i<=olLimit();i++){ply=i;draw()}});await p.waitForFunction(()=>olActive().done)
   const gold=p.locator('#krGold .btn.pri');assert.equal(await gold.count(),1,'Ein Hauptknopf');assert.equal(await gold.innerText(),today);assert.equal(await p.locator('#krSeite [data-kr^=ol]').count(),1,'Weiterlernen bleibt möglich');await fits('Eröffnung');await shot('eroeffnung')
-  await gold.click();assert.equal(await view(),'heute');assert.equal(await p.evaluate(()=>tdPlan().tasks.every(t=>t.done)),true)
+  await los(gold);assert.equal(await view(),'heute');assert.equal(await p.evaluate(()=>tdPlan().tasks.every(t=>t.done)),true)
   // 2 · Frei geübt: Der letzte Knopf sagt, dass es zurück nach „Trainieren“ geht. Eine Aufgabe ohne Plan hat kein Ende.
-  await p.evaluate(()=>{goTab('train');lpFree(9)});while(await p.evaluate(()=>TC.p?.lp?.number<TC.p?.lp?.total)){await task();await next().click()}
-  await task();assert.equal(await next().innerText(),await T('train.back'));await fits('Freie Karte');await next().click();assert.equal(await view(),'training')
-  await p.evaluate(()=>trainingOptions().find(o=>o[0]==='taktik')[4]());for(let i=0;i<3;i++){await task();assert.notEqual(await next().innerText(),go);await next().click()}assert.equal(await view(),'taktik')
+  await p.evaluate(()=>{goTab('train');lpFree(9)});while(await p.evaluate(()=>TC.p?.lp?.number<TC.p?.lp?.total)){await task();await los(next())}
+  await task();assert.equal(await next().innerText(),await T('train.back'));await fits('Freie Karte');await los(next());assert.equal(await view(),'training')
+  await p.evaluate(()=>trainingOptions().find(o=>o[0]==='taktik')[4]());for(let i=0;i<3;i++){await task();assert.notEqual(await next().innerText(),go);await los(next())}assert.equal(await view(),'taktik')
   // 3 · „Partie gegen …“: ein Tipp, dann das Brett. Vorgeschlagen wird, wer zur eigenen Stärke passt.
   await plan(['game']);const c=await p.evaluate(()=>({n:tdOpp().n,id:tdOpp().id,gap:Math.abs(tdOpp().elo-1050),best:Math.min(...spLists().reise.filter(c=>spOk(c)&&c.elo).map(c=>Math.abs(c.elo-1050)))}));assert.ok(c.gap===c.best&&c.gap<=150,'Passend: '+c.n);assert.equal(await p.locator('#tdnext').innerText(),await T('today.game',{n:c.n}));assert.ok((await p.locator('#tdgo .tdtx b').innerText()).includes(c.n))
   await fits('Partie auf Heute');await shot('heute');const h=await p.locator('#tdOther').boundingBox();assert.ok(h.height>=44,'Trefferfläche')
