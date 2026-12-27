@@ -28,7 +28,7 @@ async function heute(browser,out,width,height,lang){
 async function band(browser){
  const {p,errors}=await seite(browser);try{
   const auf=()=>p.evaluate(()=>document.body.classList.contains('krAuf')),bot=()=>p.evaluate(()=>{goTab('spielen');spStart(spOpp('lotte'),'w','off')})
-  await bot();assert.equal(await p.locator('#cohint').isVisible(),true,'Beim ersten Brett ist der Tipp zu sehen');await p.evaluate(()=>tvGo('end'));assert.equal(await auf(),true,'Von Brett zu Brett bleibt es offen')
+  await bot();assert.equal(await p.locator('#cohint').isVisible(),true,'Beim ersten Brett ist der Tipp zu sehen');await p.evaluate(()=>{const k=document.getElementById('spKreise');k.style.display='none';krPaint();k.style.display=''});assert.equal(await auf(),true,'Kurz leere Reihe schließt es nicht');await p.evaluate(()=>tvGo('end'));assert.equal(await auf(),true,'Von Brett zu Brett bleibt es offen')
   await p.evaluate(()=>goTab('heute'));assert.deepEqual([await auf(),await p.evaluate(()=>ls.get('ot-kreise'))],[false,'0']);await bot();assert.equal(await p.locator('#cohint').isVisible(),false,'Danach hinter ⋯')
   await p.locator('#nav .krMehr').click();await p.evaluate(()=>goTab('heute'));await bot();assert.equal(await auf(),true,'Die eigene Wahl gilt');assert.deepEqual(errors,[])
  }finally{await p.close()}

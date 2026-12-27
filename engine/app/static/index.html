@@ -39721,9 +39721,10 @@ krAuf(KR_ERST.offen || ls.get('ot-kreise', '0') === '1', true);
 function krErst() {
   if (!KR_ERST.offen) return;
   if (ls.get('ot-kreise', null) != null) return (KR_ERST.offen = false);
-  const da = [$('spKreise'), $('zkreise')].some(e => e.getClientRects().length);
-  if (da) KR_ERST.brett = true;
-  else if (KR_ERST.brett) {
+  // Verlassen entscheidet die Ansicht: Zwischen zwei Brettern ist die Reihe kurz leer und damit unsichtbar.
+  if (!['heute', 'training', 'held', 'coach'].includes(view)) {
+    if ([$('spKreise'), $('zkreise')].some(e => e.getClientRects().length)) KR_ERST.brett = true;
+  } else if (KR_ERST.brett) {
     KR_ERST.offen = false;
     krAuf(false);
   }
@@ -48408,7 +48409,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.97.0', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.3', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -48419,7 +48420,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.97.0';
+    const draft = fen + '\n' + move + '\n1.95.3';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
