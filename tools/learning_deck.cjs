@@ -43,5 +43,7 @@ require('./leichtekarten.cjs')(deck,pool,skills,reserved)
 require('../data/rettungen.json').forEach(([fen,pre,answers,level],i)=>deck[13].push(['save-'+i,fen,pre+' '+answers[0],level,'save',answers]))
 // Vorrat zuletzt, damit alle früheren Plätze bleiben
 require('./leichtekarten.cjs')(deck,pool,skills,reserved,true)
+// Auch dieser Vorrat hinten: Fesselungen, die ein Einsteiger lösen kann
+require('./fesselungen.cjs')(deck,pool,reserved)
 fs.writeFileSync('data/learning-deck.json',JSON.stringify(deck)+'\n')
 console.log(Object.entries(deck).map(([k,a])=>k+'='+a.length).join(' '))

@@ -158,6 +158,7 @@ const LP_FAR = 100,
   LP_AGAIN = 3;
 // Alles Passende eines Themas gesehen: Dann öffnen drei gelungene Wiederholungen den Weg zum nächsten, auch wenn Schwereres übrig ist.
 const lpFits = (s, rec, level) => level <= Math.max(LP_EASY, rec?.rating?.r || lpStart(s)) + LP_FAR;
+const lpSeen = (s, id) => LP_DECK[id].filter(row => s.cards[row[0]]).length;
 // Sitzt ein Thema, genügt davon eine fällige Karte am Tag, die älteste zuerst. Sonst wiederholt man immer dieselben Stellungen,
 // der Stapel wächst jeden Tag, und für neue bleibt keine Zeit. Wackelt es wieder (lpRefresh), kommen alle zurück.
 function lpDueTrim(s, due) {
@@ -461,7 +462,9 @@ function lpRecord(p, grade, outcome) {
       LP_DECK[id].every(row => !lpActive(id, row) || s.cards[row[0]] || !lpFits(s, rec, row[3]))
     ) {
       if (grade !== 3) rec.reviews = [];
-      else if (!rec.reviews?.some(x => x.day === day || x.key === p.id)) {
+      else if (!rec.reviews?.some(x => x.day === day || (x.key === p.id && lpSeen(s, id) > rec.reviews.length))) {
+        // Drei verschiedene Karten, soweit es sie gibt. Passt nur eine oder zwei, zählt dieselbe an einem anderen Tag noch einmal,
+        // sonst bliebe das Thema mit allem, was darauf aufbaut, für immer gesperrt.
         (rec.reviews ||= []).push({ day, key: p.id });
         if (rec.reviews.length >= 3) rec.reviewed = day;
       }
@@ -578,6 +581,18 @@ function lpFaellig() {
 function lpFaelligGo(cards) {
   lpFreeRound = { cards: cards.slice(0, 10), target: Math.min(10, cards.length), solved: 0 };
   trainingLaunch({ action: 'lp', go: () => lpLaunch(lpFreeRound) });
+}
+// Was ein Thema bedeutet, in ein bis zwei Sätzen. Für die Taktikmotive gilt derselbe Satz wie nach der Lösung (motif.*).
+function lpMeaning(id) {
+  const k = LP_SKILLS[id - 1],
+    m = !k.id.startsWith('pin.') && TAC_CARD[k.label];
+  return T(m ? 'motif.' + m : 'lern.' + k.id);
+}
+// Erst erklären, dann üben: Der Satz steht über der Aufgabe, bis eine Karte des Themas allein gelungen ist.
+// Gelingen die letzten fünf neuen Karten nicht, kommt er wieder.
+function lpNew(id) {
+  const r = lpLoad().skills[id];
+  return !r?.placed && !lpReady(r) && ![...(r?.attempts || []).map(x => x.ok), ...(r?.recent || [])].some(Boolean);
 }
 function lpIntroduction(id) {
   const rule = {

@@ -245,7 +245,7 @@ async function tacNext() {
     }
     TC.state = 'try';
     TC.t0 = Date.now();
-    TC.msg = TC.ask = tacPrompt();
+    TC.msg = TC.ask = tacAsk();
     TC.askBy = coach().id;
     draw();
   }, 700);
@@ -312,6 +312,23 @@ function ownCompare(x, u) {
   if (sq) return out + line(T('own.controls', { a: m.to, b: sq }));
   return out + line(T('help.theo', { a: de(old.san), b: move }));
 }
+// Neues Thema: erst der erklärende Satz, dann die Aufgabe. Die Probe, freie Aufgaben und Aufgaben auf Zeit bleiben ohne.
+// data-still: Dafür gibt es noch keine Aufnahmen. data-auf: Die Blase zeigt ihn ganz (coClamp).
+function tacTeach() {
+  const c = TC.p?.lp;
+  return !c?.id ||
+    c.probe ||
+    c.pace ||
+    c.travel ||
+    c.capture ||
+    c.strategy ||
+    c.privateCard ||
+    c.rule != null ||
+    !lpNew(c.id)
+    ? ''
+    : `<span data-still data-auf>${esc(lpMeaning(c.id))}</span><br>`;
+}
+const tacAsk = () => tacTeach() + tacPrompt();
 function tacPrompt() {
   const c = T(TC.g.turn() === 'w' ? 'own.white' : 'own.black');
   const card = TC.p?.lp;
@@ -454,7 +471,7 @@ function tacCard() {
   // Trainer mitten in der Aufgabe gewechselt: Der neue stellt seine eigene Frage, statt die des alten vorzutragen.
   if (TC.state === 'idle' && !TC.p) TC.msg = '';
   if (TC.state === 'try' && !TC.busy && TC.p && TC.askBy && TC.askBy !== coach().id) {
-    TC.msg = TC.ask = tacPrompt();
+    TC.msg = TC.ask = tacAsk();
     TC.askBy = coach().id;
   }
   const p = TC.p;
@@ -577,7 +594,12 @@ function tacCard() {
   if (p?.lp) toolCaption('tacChat', 'book', T('mx.notes'));
   else toolCaption('tacChat', 'message', T('mx.chat'), trRaw('Trainer fragen'));
   toolCaption('prepshare', 'link', trRaw('Teilen'));
-  toolCaption('prepb', active ? 'skip' : 'forward', next, active ? next + ' · ' + trRaw('Überspringen') : next);
+  toolCaption(
+    'prepb',
+    active ? 'skip' : 'forward',
+    next,
+    active && !p?.lp ? next + ' · ' + trRaw('Überspringen') : next,
+  );
   $('tacChat').disabled = $('prepshare').disabled = !!TC.busy;
   // Fertig: „Nächste Aufgabe“ steht schon groß unter dem Brett, ein Tipp hilft nicht mehr.
   if (!active) {
@@ -703,7 +725,7 @@ function tacAttempt(r) {
     if (!valid) {
       TC.help = true;
       boardNo($('board'), r.u.slice(2, 4));
-      TC.msg = esc(T('skill.retry')) + ' · ' + tacPrompt();
+      TC.msg = tacTeach() + esc(T('skill.retry')) + ' · ' + tacPrompt();
       draw();
       return;
     }
@@ -889,7 +911,11 @@ async function tacDone(ok, from) {
         s.ruleIndex = ((s.ruleIndex || 0) + 1) % 22;
         lpStore(s);
       }
-    } else if (!c.pace) TC.msg += '<br>' + esc(lpIntroduction(c.id) || T('think.' + tdMethod().id));
+    } else if (!c.pace) {
+      // Hat das Thema keinen Grundsatz, steht hier, was es bedeutet. Bei Taktikmotiven sagt das schon tacStep.
+      const rule = lpIntroduction(c.id) || (tacMotif(TC.p) ? '' : lpMeaning(c.id));
+      if (rule) TC.msg += '<br>' + esc(rule);
+    }
     if (TC.p.lp.kind === 'plan' || TC.p.lp.kind === 'develop') {
       const t = TC.sol[1].slice(2, 4);
       const [a, b] = ['c3', 'f6'].includes(t) ? ['e4', 'd5'] : ['d4', 'e5'];

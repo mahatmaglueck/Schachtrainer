@@ -355,7 +355,9 @@ function coClamp(root) {
       }),
       lang = zeilen.reduce((a, n) => a + n, 0) > 3,
       k = blKey(e),
-      auf = lang && BLAUF[k] === e.textContent;
+      // Eine Erklärung zu einem neuen Thema steht von Anfang an ganz da.
+      auf =
+        lang && (BLAUF[k] === e.textContent || (BLAUF[k] !== '-' + e.textContent && !!e.querySelector('[data-auf]')));
     let b = e.querySelector('.comore');
     if (!lang) {
       b?.remove();
@@ -380,7 +382,7 @@ function coClamp(root) {
       b.setAttribute('aria-label', b.title);
       b.onclick = ev => {
         ev.stopPropagation();
-        BLAUF[k] = BLAUF[k] === e.textContent ? '' : e.textContent;
+        BLAUF[k] = (b.getAttribute('aria-expanded') === 'true' ? '-' : '') + e.textContent;
         coClamp();
         b.focus({ preventScroll: true });
       };

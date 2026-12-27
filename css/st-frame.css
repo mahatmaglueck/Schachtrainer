@@ -1844,6 +1844,8 @@ body .bdBack.hide{display:none}
 @media(max-width:359px){#bdTitle .ztitle{font-size:var(--fs-s)}}
 #bdTitle #oprogtx{font-size:var(--fs-s);color:var(--mute)}
 #bdTitle ~ #trainingLabel{flex-basis:100%}
+/* „Nächste Übung“ steht neben dem Stand in der zweiten Zeile. In der ersten läge der Fokusknopf darauf. */
+#trainingBar:has(>.trNext)>#bdTitle{flex-basis:calc(100% - 2*var(--tap) - 2*var(--sp-2))}#trainingBar>#bdTitle ~ #trainingLabel:has(~ .trNext){flex:1 1 0;align-self:center}#trainingBar>.trNext{flex:none}
 #bdTitle ~ #trainingLabel:empty,body:has(#bdTitle) .bwrap>:is(.otop,.zeval){display:none}
 body.brett2 .bdHead{max-width:var(--bk,560px);margin-left:0}
 /* Die linke Achse aus der Mitte herausrechnen. Chessground rastert in acht Feldern. */

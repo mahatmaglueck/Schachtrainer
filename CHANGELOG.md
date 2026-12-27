@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.95.8 – 2026-12-27
+
+- Erst erklären, dann üben: Kommt ein Thema zum ersten Mal, sagt dein Trainer in ein bis zwei Sätzen, was es bedeutet, zum Beispiel Opposition, Quadratregel oder en passant. Das gilt für alle 48 Themen in allen elf Sprachen. Der Satz verschwindet, sobald dir eine Karte allein gelungen ist, und kommt wieder, wenn es länger nicht klappt.
+- Wer ganz neu anfängt, lernt die Züge beim Spielen: Nimmst du gegen Lotte eine Figur zum ersten Mal in die Hand, sagt sie in einem kurzen Satz, wie die Figur zieht.
+- Nach der Lösung steht bei jedem Thema, worum es ging. Bisher kam oft nur eine allgemeine Frage.
+- 19 leichte Aufgaben mehr zu Fesselungen. Bisher waren fast alle zu schwer für den Einstieg.
+- Behoben: Gab es zu einem Thema nur ein oder zwei Karten auf deinem Niveau, konnten dieses und alle darauf aufbauenden Themen für immer gesperrt bleiben.
+- Behoben: „Nächste Übung“ lag am Handy halb unter dem Zen-Knopf.
+
 ## 1.95.7 – 2026-12-27
 
 - „Heute“ zeigt jetzt alles, was fällig oder überfällig ist, auch wenn es nicht mehr in den Tagesplan passt: Eröffnungen, Endspiele, Bauernstrukturen, Grundsätze, Regeln, Lernkarten, eigene Fehler und Aufgaben, die zuletzt nur mit Hilfe gelangen. Alles steht zusammen auf einer Karte „Wiederholen“.

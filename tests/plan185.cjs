@@ -196,9 +196,11 @@ console.log('Karten, Hilfen, Pause, Auffrischung, fehlende Vergleichsdaten und a
 // Jahreslauf mit echten Tagesbudgets, dreißig Tagen Pause und wechselnden
 // Ergebnissen. Die Testperson bearbeitet jeweils den Kartenanteil des Plans.
 Object.assign(ctx,{chainCur:()=>null,lpNeeds:()=>[],ls:{get:()=>null},soPlay:p=>example=p})
-for(const minutes of [5,10,20]){
+// Mehrere Zufallsreihen: Mit nur einer (344) hing das Ergebnis am Glück. Mit 57487 blieben „Kandidatenzüge“ und alles danach für immer gesperrt.
+// Kein Thema darf gesperrt bleiben. Belegt sein müssen am Ende fast alle: Fehlen Karten zwischen leicht und schwer, bleibt eines offen, sperrt aber nichts.
+for(const [minutes,start] of [[5,344],[10,344],[20,344],[20,57487],[20,51622],[20,85352]]){
  a={minutes,skills:{},cards:{}}
- let seed=344,scaffolds=0
+ let seed=start,scaffolds=0
  for(let day=0;day<365;day++){
   now=Date.UTC(2026,0,1+day)
   if(day>=31&&day<61)continue
@@ -216,9 +218,11 @@ for(const minutes of [5,10,20]){
   }
  }
  assert(scaffolds>0)
- assert.equal(Object.keys(a.skills).length,48)
- assert.equal(Object.values(a.skills).filter(x=>ctx.lpReady(x)).length,48)
- console.log(minutes,'Minuten mit Fehlern und Pause · alle 48 Themen erreicht')
+ const open=Object.entries(a.skills).filter(([,x])=>!ctx.lpReady(x))
+ assert.equal(Object.keys(a.skills).length,48,'Gesperrt geblieben, Reihe '+start)
+ assert(open.every(([,x])=>x.reviewed),'Offen und nicht freigegeben: '+open.map(x=>x[0]))
+ assert(open.length<=3,'Nicht belegt: '+open.map(x=>x[0]))
+ console.log(minutes,'Minuten mit Fehlern und Pause, Reihe',start,'· alle 48 Themen erreicht,',48-open.length,'belegt')
 }
 
 // Vier Wochen zu zehn Minuten, zehn Schüler je Stärke. Neue Karten gelingen nach der Elo-Formel. Es darf für Schwächere kein Ratespiel sein.

@@ -528,6 +528,15 @@ function think(fen, ms, cb) {
     }
   }, 30);
 }
+// Wunsch von René, 27.12.2026: Wer ganz neu anfängt, lernt die Züge beim Spielen. Nimmt er eine Figur zum ersten Mal in die Hand,
+// sagt Lotte in einem Satz, wie sie zieht. Wer in der Probe etwas allein gelöst hat oder schon gewertet spielt, hört nichts davon.
+function lotteZug(t) {
+  const seen = ls.get('ot-lotte') || '';
+  if (view != 'spiel' || curChar().id != 'lotte' || seen.includes(t)) return;
+  if (HJ.s?.from !== 'new' || lpLoad().probe?.right || strategyElo() != null) return;
+  ls.set('ot-lotte', seen + t);
+  SP.say = T('lotte.' + t);
+}
 function playTap(n) {
   if (PG.over) return;
   if (view == 'spiel' && !chosen()) {
@@ -550,6 +559,7 @@ function playTap(n) {
   const p = game.get(n);
   if (p && p.color == side) {
     sel = sel == n ? null : n;
+    if (sel) lotteZug(p.type);
     draw();
     return;
   }
