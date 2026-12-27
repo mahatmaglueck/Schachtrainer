@@ -45,7 +45,13 @@ trait SignedIndex {
 	/** Bei GitHub nachsehen, höchstens alle sechs Stunden. Ein älteres Verzeichnis ersetzt nie ein neueres. */
 	private function refresh(): void {
 		$key = self::FOLDER . '_next';
-		if (!$this->online() || $this->time->getTime() < $this->config->getValueInt(Application::APP_ID, $key, 0)) {
+		$waits = fn (): bool => $this->time->getTime() < $this->config->getValueInt(Application::APP_ID, $key, 0);
+		if (!$this->online() || $waits()) {
+			return;
+		}
+		// Nextcloud merkt sich Einstellungen einige Sekunden. War gerade ein anderer Aufruf schneller, fragt der schon.
+		$this->config->clearCache();
+		if ($waits()) {
 			return;
 		}
 		$this->config->setValueInt(Application::APP_ID, $key, $this->time->getTime() + self::PAUSE);
@@ -60,6 +66,7 @@ trait SignedIndex {
 			}
 		} catch (\Throwable $e) {
 			// In einer Viertelstunde wieder, damit ein kurzer Ausfall nicht einen halben Tag kostet.
+			$this->config->clearCache();
 			$this->config->setValueInt(Application::APP_ID, $key, $this->time->getTime() + 900);
 			throw $e;
 		}
@@ -68,8 +75,16 @@ trait SignedIndex {
 	/** Wann diese Nextcloud etwas zum ersten Mal gesehen hat: Kennung → Zeitpunkt. */
 	private function firstSeen(array $ids): array {
 		$key = self::FOLDER . '_seen';
-		$seen = json_decode($this->config->getValueString(Application::APP_ID, $key, '{}'), true) ?: [];
-		$now = array_intersect_key($seen, array_flip($ids)) + array_fill_keys($ids, $this->time->getTime());
+		$read = fn (): array => json_decode($this->config->getValueString(Application::APP_ID, $key, '{}'), true) ?: [];
+		$merge = fn (array $seen): array => array_intersect_key($seen, array_flip($ids)) + array_fill_keys($ids, $this->time->getTime());
+		$seen = $read();
+		$now = $merge($seen);
+		if ($now != $seen) {
+			// Vor dem Schreiben zählt der frische Stand: Ein anderer Aufruf kann es gerade eingetragen haben.
+			$this->config->clearCache();
+			$seen = $read();
+			$now = $merge($seen);
+		}
 		if ($now != $seen) {
 			$this->config->setValueString(Application::APP_ID, $key, (string)json_encode($now ?: new \stdClass()));
 		}

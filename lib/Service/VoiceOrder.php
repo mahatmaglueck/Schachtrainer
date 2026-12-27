@@ -83,6 +83,7 @@ class VoiceOrder {
 			$this->config->deleteKey(Application::APP_ID, $key);
 			return $r;
 		} catch (\Throwable $e) {
+			$this->config->clearCache();
 			$this->config->setValueInt(Application::APP_ID, $key, $this->time->getTime() + self::PAUSE);
 			throw $e;
 		}
@@ -90,6 +91,7 @@ class VoiceOrder {
 
 	/** Geschichten anfordern. Ein neuer Wunsch beendet auch die Pause nach einem Fehler. */
 	public function askStories(string $lang = 'de'): void {
+		$this->config->clearCache();
 		$this->config->setValueInt(Application::APP_ID, 'voices_stories', 1);
 		$this->config->deleteKey(Application::APP_ID, 'voices_retry_' . Voices::parts($lang)[1]);
 	}
