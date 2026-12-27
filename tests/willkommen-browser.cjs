@@ -39,6 +39,8 @@ async function look(browser,out,width,height,theme,lang){
 }
 async function chesscom(browser){
  const a=await open(browser),{p}=a;await a.win();await p.locator('[data-from=chesscom]').click();assert.equal(await p.evaluate(()=>document.activeElement.id),'welName')
+ assert(await p.evaluate(()=>document.querySelector('#welw').innerText.includes(T('find.free'))),'Hinweis: gehört nicht zu Chess.com')
+ assert.equal(await p.evaluate(()=>document.querySelector('#glset').parentElement.querySelector('[data-i18n="find.free"]').textContent),await p.evaluate(()=>T('find.free')),'Derselbe Hinweis bei den Spielkonten')
  await p.keyboard.press('Enter');assert.deepEqual(a.names,{},'Ohne Namen passiert nichts')
  await p.locator('#welName').fill('falsch');await p.keyboard.press('Enter');await p.waitForFunction(()=>/falsch/.test(document.querySelector('#welw [role=alert]').textContent));assert.deepEqual(a.names,{},'Unbekannter Name wird nicht gespeichert')
  await p.locator('#welName').fill('Springerfan');await p.locator('#welw .btn.pri').click();await p.waitForFunction(()=>/: 3/.test(document.querySelector('#welGames')?.textContent));assert.match(await p.locator('.welRate').innerText(),/Springerfan.*1420/s);assert.deepEqual([a.names,a.saved],[{chesscom:'Springerfan'},[3]])
