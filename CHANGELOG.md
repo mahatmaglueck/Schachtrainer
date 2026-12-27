@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.95.12 – 2026-12-27
+
+- **Eröffnungen**: Beim selbstständigen Spielen redet der Trainer jetzt mit dir. Er sagt, dass du dran bist, und lobt richtige Züge. Die Lösung verrät er nicht. Bei einem falschen Zug meldet er sich jetzt in jeder Übung.
+
 ## 1.95.11 – 2026-12-27
 
 - Teilen sich zwei Leute einen Browser, bleibt jeder Lernstand bei seinem Konto. Bisher konnte er ins andere rutschen, wenn sich niemand abgemeldet hatte.

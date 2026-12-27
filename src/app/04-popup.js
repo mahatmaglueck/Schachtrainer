@@ -112,10 +112,11 @@ function pop() {
   const lesson = olActive(),
     testing = lesson && lesson.stage === 'recall' && !lesson.done;
   if (testing) {
-    lb = trRaw(side === 'w' ? 'Weiß' : 'Schwarz');
+    lb = olStage(lesson);
     num = sd = '';
-    tx = olDetail(lesson);
+    tx = olLead();
   }
+  if (mode === 'drill' && drillWort) tx = esc(drillWort);
   if (!testing && line.nm && NMV.on) tx = line.nm.join('<br><br>');
   const nmb =
     !testing && line.nm && i < 0
@@ -124,7 +125,9 @@ function pop() {
   const more = background && !testing && !NMV.on;
   const extra = more
     ? `<details class="openingMore"><summary>${esc(T('path.background'))}</summary>${background}${nmb}</details>`
-    : nmb;
+    : testing && !drillWort
+      ? `<small>${esc(olDetail(lesson))}</small>`
+      : nmb;
   if (coOnL() && tx) tx = coBubHTML(tx, '', extra);
   else if (tx) tx += extra;
   $('onum').textContent = num;

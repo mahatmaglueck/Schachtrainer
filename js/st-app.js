@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '5da4f659e6') return;
+if (bau === 'f73f56c595') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -2384,10 +2384,11 @@ NMV.on = false;
 const lesson = olActive(),
 testing = lesson && lesson.stage === 'recall' && !lesson.done;
 if (testing) {
-lb = trRaw(side === 'w' ? 'Weiß' : 'Schwarz');
+lb = olStage(lesson);
 num = sd = '';
-tx = olDetail(lesson);
+tx = olLead();
 }
+if (mode === 'drill' && drillWort) tx = esc(drillWort);
 if (!testing && line.nm && NMV.on) tx = line.nm.join('<br><br>');
 const nmb =
 !testing && line.nm && i < 0
@@ -2396,6 +2397,8 @@ const nmb =
 const more = background && !testing && !NMV.on;
 const extra = more
 ? `<details class="openingMore"><summary>${esc(T('path.background'))}</summary>${background}${nmb}</details>`
+: testing && !drillWort
+? `<small>${esc(olDetail(lesson))}</small>`
 : nmb;
 if (coOnL() && tx) tx = coBubHTML(tx, '', extra);
 else if (tx) tx += extra;
@@ -2526,6 +2529,7 @@ OTRAIN.mistakes = {};
 }
 }
 openingHints = 0;
+drillWort = '';
 PG.over = null;
 PG.drawAt = -99;
 ckReset();
@@ -2651,6 +2655,16 @@ draw();
 function msg(t, c) {
 $('msg').textContent = t;
 $('msg').className = 'msg ' + (c || '');
+}
+let drillWort = '';
+function drillGut() {
+const o = olActive();
+drillWort = coOnL() && o?.stage === 'recall' && ply < olLimit() ? vlPick(coach(), 'pr') : '';
+}
+function drillFalsch(von, nach) {
+const m = HAS_CHESS && new Chess(lineFullFen(line, ply)).move({ from: von, to: nach, promotion: 'q' });
+drillWort = lehrSie(`${m ? de(m.san) : nach} ist nicht der Theoriezug. Versuch es nochmal.`);
+VLB.seen = { ...VLB.seen, coach: '' };
 }
 const myDrill = () => mode == 'drill' && ply < olLimit() && (ply % 2 == 0) == (side == 'w');
 function autoDrill() {
@@ -5540,7 +5554,7 @@ el.id = 'openingLesson';
 el.setAttribute('aria-live', 'polite');
 $('ocard').before(el);
 }
-el.classList.remove('hide');
+el.classList.toggle('hide', testing);
 el.innerHTML = coBubHTML('<p class="olStufe"></p><p class="olWort"></p>');
 el.firstElementChild.id = 'olBlase';
 o.taten = [];
@@ -6206,6 +6220,7 @@ schaut dir ab jetzt|schaut Ihnen ab jetzt`
 ['dann bist du dran', 'dann sind Sie dran'],
 ['jetzt du', 'jetzt Sie'],
 ['Stell ', 'Stellen Sie '],
+['Versuch es', 'Versuchen Sie es'],
 ];
 const lehrSie = (t, id = coach().id) =>
 HJ_DE() && id === 'fridolin' ? LEHR_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;
@@ -9120,6 +9135,7 @@ if (sel + n == mv.slice(0, 4)) {
 if (olActive()) OTRAIN.solved.add(ply);
 boardClear();
 ply++;
+drillGut();
 msg('Richtig: ' + de(line.san[ply - 1]), 'ok');
 draw();
 boardOk($('board'), n);
@@ -9135,6 +9151,7 @@ autoDrill();
 } else {
 errs++;
 if (olActive()) OTRAIN.mistakes[ply] = (OTRAIN.mistakes[ply] || 0) + 1;
+drillFalsch(sel, n);
 errSq = n;
 sel = null;
 msg(

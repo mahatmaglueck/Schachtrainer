@@ -457,7 +457,8 @@ function olStatus() {
     el.setAttribute('aria-live', 'polite');
     $('ocard').before(el);
   }
-  el.classList.remove('hide');
+  // Beim selbstständigen Spielen gibt es nur eine Blase, die sprechende (pop). Sonst steckte sie am Handy unter dem Rand.
+  el.classList.toggle('hide', testing);
   el.innerHTML = coBubHTML('<p class="olStufe"></p><p class="olWort"></p>');
   el.firstElementChild.id = 'olBlase';
   o.taten = [];
