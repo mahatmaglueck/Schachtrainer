@@ -475,6 +475,17 @@ if (MEHR.da) return ja();
 if (mehrOrt?.dataset.mehr) mehrHolen();
 }));
 }
+function mehrDanach(f) {
+const los = () => {
+try {
+f();
+} catch (e) {
+stErr(e);
+}
+};
+if (MEHR.da) los();
+else document.addEventListener('st-mehr', los, { once: true });
+}
 function mehrHolen() {
 const s = document.createElement('script');
 s.nonce = mehrOrt.nonce;
@@ -12020,10 +12031,10 @@ if (Z.mode == 'puzzle') return;
 if (Z.st == 'view' && e.key == 'ArrowRight') goPos(Z.i + 1);
 if (Z.st == 'view' && e.key == 'ArrowLeft') goPos(Z.i - 1);
 });
+mehrDanach(() => {
 const last = ls.get('ot-lastpgn', '');
-if (last && !loadGame(last)) {
-GV.showImport = false;
-}
+if (last && !GV.loaded && !loadGame(last)) GV.showImport = false;
+});
 }
 const L={offset:0,total:0,source:'',busy:false,rows:[],show:3};
 async function api(path,opt){

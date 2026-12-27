@@ -1292,7 +1292,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 :root body [data-ui~="space"]{margin:calc(var(--sp-1) * 1.5) 0}
 :root body [data-ui~="short"]{flex:0 0 74px}
 :root body [data-ui~="wide"]{flex:0 0 96px}</style>
-</head><body class="laedt"><div id="ladeBild" role="status" aria-label="Schachtrainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10M8.5 20c0-4 4-4.5 3.5-8.5L8.6 13l-2.1-1.8L9.4 6.5 11 4l1.6 1.7c3.6.8 5 4.3 4.4 8.3-.3 2.2-.9 4-.9 6"/></svg><b>Schachtrainer</b><i></i></div><main>
+</head><body class="laedt"><div id="ladeBild" role="status" aria-label="Schachtrainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10M8.5 20c0-4 4-4.5 3.5-8.5L8.6 13l-2.1-1.8L9.4 6.5 11 4l1.6 1.7c3.6.8 5 4.3 4.4 8.3-.3 2.2-.9 4-.9 6"/></svg><b>Schachtrainer</b><i></i></div><script>addEventListener('error',function(e){if(e.message)window.__stFehler=e.message})</script><main>
 
 <div class="head" id="head">
  <div class="top">
@@ -1574,4 +1574,18 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 <script id="eng">__ENGINE__</script>
 <script>
 /*__APP__*/
+</script>
+<script>/* Rettung: Das Programm ist gelesen. Steht das Startbild noch und kam ein Fehler, sagt es das und bietet einen neuen Versuch an. */
+(function(){
+ var B=document.getElementById('ladeBild');if(!B)return;
+ function hilfe(){
+  B=document.getElementById('ladeBild');if(!B||B.querySelector('button'))return;
+  var de=/^de/i.test(document.documentElement.lang||navigator.language),p=document.createElement('p'),k=document.createElement('button');
+  p.textContent=de?'Der Start hat nicht geklappt.':'The app could not start.';p.setAttribute('role','alert');
+  k.type='button';k.className='btn pri';k.textContent=de?'Neu laden':'Reload';k.onclick=function(){location.reload()};
+  B.append(p,k);
+ }
+ if(window.__stFehler||typeof MEHR==='undefined')hilfe();else window.addEventListener('error',hilfe);
+ setTimeout(hilfe,45000);
+})();
 </script></body></html>

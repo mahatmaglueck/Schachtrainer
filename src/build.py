@@ -218,7 +218,7 @@ n = re.sub(r' <button type="button" id="zmenub".*?</button>\n', '', n)
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
 n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
 n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)
-assert n.count("__NONCE__") == 7 and "__NCCFG__" in n
+assert n.count("__NONCE__") == 9 and "__NCCFG__" in n
 
 # Großes Hauptskript und Stile als eigene Dateien: Der Browser speichert sie zwischen (?v=Prüfsumme),
 # die Rahmenseite selbst bleibt klein. Bibliothek und Engine bleiben eingebettet (Quelle für den Web-Worker).
@@ -254,7 +254,7 @@ en2 = rest.index("</script>", st2) + len("</script>")
 rest = rest[:st2] + f'<!--STLANG:{UIV}-->\n<script nonce="__NONCE__" src="__STJS__?v={hj}" data-mehr="{hm}"></script>' + rest[en2:]
 head = head + f'<link rel="stylesheet" href="__STCSS__?v={hc}">\n'
 n = head + rest
-assert "__CHESSJS__" not in n and n.count("__NONCE__") == 6 and "__STJS__" in n and "__STCSS__" in n
+assert "__CHESSJS__" not in n and n.count("__NONCE__") == 8 and "__STJS__" in n and "__STCSS__" in n
 wr("templates/frame.html", n)
 
 for f in ("stockfish-19-lite-single.js", "stockfish-19-lite-single.wasm", "STOCKFISH-LICENSE.txt"):

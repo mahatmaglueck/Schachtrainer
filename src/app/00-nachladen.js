@@ -13,6 +13,18 @@ function mehr() {
     if (mehrOrt?.dataset.mehr) mehrHolen();
   }));
 }
+// Wie mehr(), stößt das Laden aber nicht selbst an: für alles, was beim Start noch warten kann, bis „Heute“ steht.
+function mehrDanach(f) {
+  const los = () => {
+    try {
+      f();
+    } catch (e) {
+      stErr(e);
+    }
+  };
+  if (MEHR.da) los();
+  else document.addEventListener('st-mehr', los, { once: true });
+}
 function mehrHolen() {
   const s = document.createElement('script');
   s.nonce = mehrOrt.nonce;

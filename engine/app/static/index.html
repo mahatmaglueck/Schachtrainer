@@ -2245,7 +2245,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 :root body [data-ui~="space"]{margin:calc(var(--sp-1) * 1.5) 0}
 :root body [data-ui~="short"]{flex:0 0 74px}
 :root body [data-ui~="wide"]{flex:0 0 96px}</style>
-</head><body class="laedt"><div id="ladeBild" role="status" aria-label="Schachtrainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10M8.5 20c0-4 4-4.5 3.5-8.5L8.6 13l-2.1-1.8L9.4 6.5 11 4l1.6 1.7c3.6.8 5 4.3 4.4 8.3-.3 2.2-.9 4-.9 6"/></svg><b>Schachtrainer</b><i></i></div><main>
+</head><body class="laedt"><div id="ladeBild" role="status" aria-label="Schachtrainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10M8.5 20c0-4 4-4.5 3.5-8.5L8.6 13l-2.1-1.8L9.4 6.5 11 4l1.6 1.7c3.6.8 5 4.3 4.4 8.3-.3 2.2-.9 4-.9 6"/></svg><b>Schachtrainer</b><i></i></div><script>addEventListener('error',function(e){if(e.message)window.__stFehler=e.message})</script><main>
 
 <div class="head" id="head">
  <div class="top">
@@ -4925,6 +4925,18 @@ function mehr() {
     // Steht der zweite Teil schon fest in der Seite, meldet er sich selbst (mehrDa).
     if (mehrOrt?.dataset.mehr) mehrHolen();
   }));
+}
+// Wie mehr(), stößt das Laden aber nicht selbst an: für alles, was beim Start noch warten kann, bis „Heute“ steht.
+function mehrDanach(f) {
+  const los = () => {
+    try {
+      f();
+    } catch (e) {
+      stErr(e);
+    }
+  };
+  if (MEHR.da) los();
+  else document.addEventListener('st-mehr', los, { once: true });
 }
 function mehrHolen() {
   const s = document.createElement('script');
@@ -16790,10 +16802,11 @@ function gInit() {
     if (Z.st == 'view' && e.key == 'ArrowRight') goPos(Z.i + 1);
     if (Z.st == 'view' && e.key == 'ArrowLeft') goPos(Z.i - 1);
   });
-  const last = ls.get('ot-lastpgn', '');
-  if (last && !loadGame(last)) {
-    GV.showImport = false;
-  }
+  // Die zuletzt geöffnete Partie wartet auf den zweiten Teil des Programms (00-nachladen.js): Er liest ihre Notizen und Uhren.
+  mehrDanach(() => {
+    const last = ls.get('ot-lastpgn', '');
+    if (last && !GV.loaded && !loadGame(last)) GV.showImport = false;
+  });
 }
 /* ===== Server-Modus: Meine Partien (Liste, Import, Speichern) ===== */
 const L={offset:0,total:0,source:'',busy:false,rows:[],show:3};
@@ -48298,7 +48311,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.0', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.1', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -48309,7 +48322,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.0';
+    const draft = fen + '\n' + move + '\n1.95.1';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -52772,4 +52785,18 @@ if (losAnsicht === 'heute' && !location.hash) {
     losLink();
   }, stErr);
 
+</script>
+<script>/* Rettung: Das Programm ist gelesen. Steht das Startbild noch und kam ein Fehler, sagt es das und bietet einen neuen Versuch an. */
+(function(){
+ var B=document.getElementById('ladeBild');if(!B)return;
+ function hilfe(){
+  B=document.getElementById('ladeBild');if(!B||B.querySelector('button'))return;
+  var de=/^de/i.test(document.documentElement.lang||navigator.language),p=document.createElement('p'),k=document.createElement('button');
+  p.textContent=de?'Der Start hat nicht geklappt.':'The app could not start.';p.setAttribute('role','alert');
+  k.type='button';k.className='btn pri';k.textContent=de?'Neu laden':'Reload';k.onclick=function(){location.reload()};
+  B.append(p,k);
+ }
+ if(window.__stFehler||typeof MEHR==='undefined')hilfe();else window.addEventListener('error',hilfe);
+ setTimeout(hilfe,45000);
+})();
 </script></body></html>
