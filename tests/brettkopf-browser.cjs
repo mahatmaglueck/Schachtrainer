@@ -50,7 +50,7 @@ async function one(browser,out,width,height,theme){
  const head=()=>p.evaluate(()=>{
   const seen=e=>e&&e.getClientRects().length>0,box=e=>e.getBoundingClientRect(),board=box([document.querySelector('#board'),document.querySelector('#zboard')].find(seen))
   const all=[...document.querySelectorAll('.bdBack,.pvlink,.pgBack')].filter(seen),b=box(all[0]),t=box(document.querySelector('#bdTitle'))
-  return{ways:all.length,label:all[0].title,read:all[0].textContent,icon:!!all[0].querySelector('svg'),x:Math.round(b.left),y:Math.round(b.top),w:b.width,h:b.height,title:document.querySelector('#bdTitle').innerText.trim(),
+  return{ways:all.length,label:all[0].title,read:all[0].textContent.trim(),name:all[0].ariaLabel,icon:!!all[0].querySelector('svg'),x:Math.round(b.left),y:Math.round(b.top),w:b.width,h:b.height,title:document.querySelector('#bdTitle').innerText.trim(),
    tall:t.height>45,row:Math.abs(t.top-b.top)<=1,over:b.bottom<=board.top,gap:Math.round(board.top-b.bottom),twice:[...document.querySelectorAll('.otop,.bwrap>.zeval')].filter(seen).length}
  })
  try{
@@ -63,7 +63,7 @@ async function one(browser,out,width,height,theme){
    await p.evaluate(()=>{pgClear();document.querySelectorAll('.hjtoast,.toast').forEach(e=>e.remove())});await p.evaluate(open)
    await p.waitForFunction(()=>document.querySelector('#bdTitle')?.innerText.trim());await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(120)
    const h=await head()
-   assert.deepEqual([h.ways,h.label,h.read,h.icon,h.w,h.h,h.row,h.over,h.twice],[1,label,label,true,44,44,true,true,0],say+' '+JSON.stringify(h))
+   assert.deepEqual([h.ways,h.label,h.read,h.icon,h.name.startsWith('Zurück')&&h.name.endsWith(label),h.h,h.row,h.over,h.twice],[1,label,'Zurück',true,true,44,true,true,0],say+' '+JSON.stringify(h))
    place??=[h.x,h.y];assert.deepEqual([h.x,h.y],place,say+': Der Pfeil springt')
    if(width<700&&name!=='analyse'&&!h.tall)assert.ok(h.gap<=20,say+': Brett beginnt direkt unter dem Kopf, Abstand '+h.gap)
    assert.deepEqual(await p.evaluate(measure),[],say)
@@ -72,9 +72,18 @@ async function one(browser,out,width,height,theme){
    await p.locator('.bdBack:visible').click();await p.waitForFunction(v=>view===v,to)
    assert.equal(await p.evaluate(()=>document.querySelectorAll('#bdTitle').length),to==='spiel'?0:await p.evaluate(()=>+!!document.querySelector('#bdTitle')?.getClientRects().length),say+': Titel zurückgegeben')
   }
-  // 2 · Einrichtung: derselbe Pfeil neben der Überschrift
-  await p.evaluate(()=>{goTab('spielen');spSetup('lotte')});const s=await p.locator('#spsetx').boundingBox();assert.deepEqual([s.width,s.height],[44,44]);if(width<700)assert.equal(Math.round(s.x),place[0],'Einrichtung: Pfeil an derselben Stelle');assert.equal(await p.locator('#spsetx').getAttribute('title'),'Zur Übersicht');assert.deepEqual(await p.evaluate(measure),[],'Einrichtung '+at)
+  // 2 · Ein Zurück-Knopf für die ganze App (René, 27.12.2026): Pfeil, Farbe, Größe und Ort sind auf jeder Seite und an jedem Brett gleich
+  const zurueck=()=>p.evaluate(()=>{const b=[...document.querySelectorAll('.pgBack,.bdBack')].filter(e=>e.getClientRects().length&&!e.closest('.pgUnder'));if(b.length!==1)return b.map(e=>e.id||e.className);const r=b[0].getBoundingClientRect(),c=getComputedStyle(b[0]),i=b[0].querySelector('.ic').getBoundingClientRect(),wort=[...b[0].children].find(e=>e.tagName==='SPAN'&&!e.querySelector('.ic')&&!e.matches('.vh'));return{y:Math.round(r.top+scrollY),h:Math.round(r.height),pfeil:Math.round(i.width),ab:Math.round(i.left-r.left),grund:c.backgroundColor,farbe:c.color,schrift:c.fontSize+c.fontWeight,breit:Math.round(r.width),wort:wort?.innerText||'',name:/^Zurück/.test(b[0].ariaLabel||b[0].textContent.trim())}})
+  const auf=async f=>{await p.evaluate(()=>{pgClear();document.querySelectorAll('.hjtoast,.toast').forEach(e=>e.remove());TDL.open=null;HJ.open=null;HJ.diary=false;goTab('heute');tdRender()});await p.evaluate(f);await p.waitForTimeout(150);await p.evaluate(()=>scrollTo(0,0));return zurueck()}
+  const brett=await auf(()=>setView('endspiel'));assert.deepEqual([brett.wort,brett.breit,brett.h,brett.pfeil,brett.name],['',44,44,20,true],'Am Brett '+at)
+  for(const [name,f] of Object.entries({'Alle Bots':()=>{goTab('spielen');spSetup()},Gegner:()=>cpOpen('lotte'),Trainer:()=>cpOpen('theo'),'Eröffnungen':()=>lwPage(),Bauernstrukturen:()=>bsPage(),'Eine Struktur':()=>bsOpen('iso'),'Grundsätze':()=>grPage(),Fehler:()=>mistPage(),Plattformen:()=>spPlatPage(),Erfolge:()=>hjAchOpen(),Editor:()=>openEditor('lotte'),Kapitel:()=>{goTab('held');HJ.open='dorf';hjRender()},Tagebuch:()=>{goTab('held');HJ.diary=true;hjRender()},'Karte auf „Heute“':()=>{tdShow('week')}})){
+   const z=await auf(f);assert.deepEqual(z,brett,name+' bei '+at)
+  }
+  await p.evaluate(()=>{pgClear();goTab('spielen');spSetup()});assert.deepEqual(await p.evaluate(measure),[],'Alle Bots '+at);await shot('alle-bots')
   await p.locator('#spsetx').click();assert.equal(await p.locator('#spsetx').isVisible(),false)
+  // Der Rahmen erscheint nur mit der Tastatur, nie nach einem Tipp, auch wenn die App den Fokus selbst setzt (Safari)
+  const rahmen=()=>p.evaluate(()=>{document.activeElement.blur();cpOpen('lotte');const s=getComputedStyle(document.activeElement);return[document.activeElement.className,s.outlineStyle]})
+  await p.keyboard.press('Shift');assert.deepEqual(await rahmen(),['btn pgBack','solid'],'Tastatur '+at);await p.mouse.click(2,2);assert.deepEqual(await rahmen(),['btn pgBack','none'],'Tipp '+at);await p.evaluate(()=>pgClear())
 
   // 3 · Gelöst: eine Leiste zum Blättern, die Erklärung ganz, genau ein „Weiter“
   await p.evaluate(()=>tvGo('tac'))

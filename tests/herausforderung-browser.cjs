@@ -36,13 +36,13 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(await p.evaluate(()=>[Math.round((HJ.s.wc.next-Date.now())/864e5),spLists().reise.some(c=>c.wc==='steinitz'),spLists().spezial.some(c=>c.wc),wcBeaten()]),[7,true,false,0],'Absage kostet nichts'+at)
   assert.deepEqual(await p.evaluate(()=>{const r=SP.recent;SP.recent=allOpp().filter(c=>!c.wc).map(spKey);const ids=spBots().map(x=>x.id);SP.recent=r;return[ids.slice(-2),ids.length<=SP_BOTS+1]}),[['bot-wc:steinitz','more'],true],'Auch unter den Bots ganz am Ende'+at)
   await p.evaluate(()=>{HJ.s.wc.next=Date.now()-1});await heute();await karte.waitFor()
-  // Aus der Mitteilung der Nextcloud: seine Frage auf „Heute“. Ist sie beantwortet, die Einrichtung. Ein anderer Name führt nirgendwohin.
-  assert.deepEqual(await p.evaluate(async()=>{const wo=()=>[view,TDL.open,SPV.d?.c||null],r=[];goTab('trainer');await bellGo('wclasker');r.push(wo());await bellGo('wcsteinitz');r.push(wo());HJ.s.wc.next=Date.now()+9e8;goTab('trainer');await bellGo('wcsteinitz');r.push(wo());HJ.s.wc.next=Date.now()-1;SPV.d=null;goTab('trainer');await bellGo('duels');const d=$('today').querySelector('[data-td="wc"]').getBoundingClientRect();r.push([view,d.height>0&&d.top<innerHeight&&d.bottom>0]);return r}),[['coach',null,null],['heute','wc',null],['spiel',null,'wc:steinitz'],['heute',true]],'Weg aus der Mitteilung'+at);await heute();await karte.waitFor()
-  // Annehmen: Einrichtung mit ihm, 100 Elo über der eigenen Zahl
-  await p.evaluate(()=>tdOpenCard('wc'));await p.locator('[data-wcyes]').click();const los=p.locator('#spsetup [data-sp=go]');await los.waitFor();await p.waitForFunction(()=>document.activeElement?.dataset.sp==='go')
-  assert.deepEqual(await p.evaluate(()=>[SPV.d.c,spOpp(SPV.d.c).elo]),['wc:steinitz',1300],'Etwas stärker als 1200'+at);await fits('#spsetup','Einrichtung')
-  assert.match(await p.locator('#spsetup .ocur .oav').evaluate(e=>getComputedStyle(e).backgroundImage),/wm-steinitz/,'Sein Gesicht'+at);await shot('einrichtung')
-  await p.locator('#spsetup [data-spcol=w]').click();await los.click();await p.waitForFunction(()=>mode==='play'&&view==='spiel');await p.waitForFunction(()=>WCD.games.get('steinitz')?.length===3)
+  // Aus der Mitteilung der Nextcloud: seine Frage auf „Heute“. Ist sie beantwortet, seine Karte. Ein anderer Name führt nirgendwohin.
+  assert.deepEqual(await p.evaluate(async()=>{const wo=()=>[view,TDL.open,prKey],r=[];goTab('trainer');await bellGo('wclasker');r.push(wo());await bellGo('wcsteinitz');r.push(wo());HJ.s.wc.next=Date.now()+9e8;goTab('trainer');await bellGo('wcsteinitz');r.push(wo());HJ.s.wc.next=Date.now()-1;goTab('trainer');await bellGo('duels');const d=$('today').querySelector('[data-td="wc"]').getBoundingClientRect();r.push([view,d.height>0&&d.top<innerHeight&&d.bottom>0]);return r}),[['coach',null,null],['heute','wc',null],['spiel',null,'wc:steinitz'],['heute',true]],'Weg aus der Mitteilung'+at);await heute();await karte.waitFor()
+  // Annehmen: seine Karte, 100 Elo über der eigenen Zahl
+  await p.evaluate(()=>tdOpenCard('wc'));await p.locator('[data-wcyes]').click();const los=p.locator('#cpw [data-pract=play]');await los.waitFor();await p.waitForFunction(()=>document.activeElement?.dataset.pract==='play')
+  assert.deepEqual(await p.evaluate(()=>[prKey,spOpp(prKey).elo]),['wc:steinitz',1300],'Etwas stärker als 1200'+at);assert.match(await p.locator('#cpw .prElo').innerText(),/1300/,'Seine Stärke'+at);await fits('#cpw','Karte')
+  assert.match(await p.locator('#cpw .prHead').getAttribute('style'),/wm-steinitz/,'Sein Gesicht'+at);await shot('karte')
+  while(await p.evaluate(()=>prSettings().col)!=='w')await p.locator('#prFarbe').click();await los.click();await p.waitForFunction(()=>mode==='play'&&view==='spiel');await p.waitForFunction(()=>WCD.games.get('steinitz')?.length===3)
   await p.evaluate(()=>{game.move('e4');if(!afterMove())computer()});
   await p.waitForFunction(()=>game.history().length>=2);assert.equal(await p.evaluate(()=>game.history()[1]),'b6','Zug aus seinen Partien'+at);assert.equal(server_moves,0,'Dafür rechnet niemand'+at);await shot('partie')
   // Fortsetzen behält die Stärke, auch wenn sich die eigene Zahl inzwischen geändert hat.
@@ -59,9 +59,9 @@ async function one(browser,out,width,height,theme,lang){
   const S=p.locator('#wcSet');await S.locator('[data-wcset]').first().waitFor();assert.deepEqual(await S.evaluate(w=>[w.querySelectorAll('[data-wcset]').length,w.querySelectorAll('.tdCard.done').length,w.querySelectorAll('.tdLock').length]),[10,1,8],'Besiegt, dran, verschlossen'+at);await fits('#wcSet','Sammlung');await shot('sammlung')
   assert.equal(await S.locator('[data-wcset=alekhine] b').innerText(),'Alekhine','Der Name wird nicht als Eröffnung übersetzt'+at)
   const hoch=await S.locator('.tdCard').evaluateAll(L=>[...new Set(L.map(x=>Math.round(x.getBoundingClientRect().height)))]);assert.equal(hoch.length,1,'Alle Kacheln gleich hoch: '+hoch+at)
-  await S.locator('[data-wcset=fischer]').click();await p.waitForFunction(()=>document.querySelector('#cpw .cpname')?.textContent==='Bobby Fischer');assert.equal(await p.locator('#cpw [data-pract=wcgo]').count(),0);await p.evaluate(()=>document.querySelector('#cpw').__close())
+  await S.locator('[data-wcset=fischer]').click();await p.waitForFunction(()=>document.querySelector('#cpw .cpname')?.textContent==='Bobby Fischer');assert.equal(await p.locator('#cpw [data-pract=play]').count(),0);await p.evaluate(()=>document.querySelector('#cpw').__close())
   // Von der Seite dessen, der dran ist, führt ein Weg zur Partie.
-  await p.evaluate(()=>cpOpen('wc:lasker'));await p.locator('#cpw [data-pract=wcgo]').click();await p.waitForFunction(()=>SPV.d?.c==='wc:lasker'&&view==='spiel');
+  await p.evaluate(()=>cpOpen('wc:lasker'));await p.locator('#cpw [data-pract=play]').click();await p.waitForFunction(()=>mode==='play'&&curChar().id==='wc:lasker');await p.evaluate(()=>{ls.set('ot-spsave','');goTab('trainer')});
   // Zweite Runde: wieder Steinitz, 50 Elo stärker als in der ersten
   assert.deepEqual(await p.evaluate(()=>{for(const c of WC_DUEL)HJ.s.wc.won[c.id]=1;HJ.s.elo=1200;return[wcNow().id,spOpp('wc:steinitz').elo,wcBeaten()]}),['steinitz',1350,10],'Zweite Runde'+at)
   // Nur die zehn Legenden fordern heraus. Ein alter Sieg gegen einen anderen Weltmeister zählt nicht mit und stört nicht.

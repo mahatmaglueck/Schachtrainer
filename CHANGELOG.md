@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.95.9 – 2026-12-27
+
+- Weniger Ansichten, gleicher Inhalt. **Eröffnungen** stehen jetzt an einem Ort: eine Karte unter „Trainieren“, jede Eröffnung klappt dort mit ihren vier Schritten auf, darunter Bauernstrukturen und Katalog. Der Kreis am Brett öffnet dieselbe Seite.
+- **Farbe und Zeit** stehen auf der Karte deines Gegners, direkt unter „Spielen“: zwei runde Kreise, jeder Tipp schaltet weiter. Daneben stehen Bluetooth, Lupe und Stern, wie die Kreise am Brett. Die eigene Ansicht dafür gibt es nicht mehr, „Alle Bots“ ist nur noch eine Liste.
+- Fordert dich ein Gegner zur Revanche heraus, steht „Annehmen“ dort, wo sonst „Spielen“ steht. „Zurück“ heißt: heute nicht.
+- **Dein Profil zeigt, „Trainieren“ übt**: Stärken, Fortschritte und Übungsbedarf stehen zusammen in der Karte „Verlauf“. Übungen findest du nur noch unter „Heute“ und „Trainieren“.
+- Der Zurück-Knopf sieht jetzt überall gleich aus und sitzt an derselben Stelle: ein Pfeil nach links, auf jeder Seite und an jedem Brett.
+- **Gegner vorbereiten**: Die Karte „Gegner“ fragt zuerst, gegen wen du spielst, und öffnet dann dessen Seite mit allen Übungen.
+
 ## 1.95.8 – 2026-12-27
 
 - Erst erklären, dann üben: Kommt ein Thema zum ersten Mal, sagt dein Trainer in ein bis zwei Sätzen, was es bedeutet, zum Beispiel Opposition, Quadratregel oder en passant. Das gilt für alle 48 Themen in allen elf Sprachen. Der Satz verschwindet, sobald dir eine Karte allein gelungen ist, und kommt wieder, wenn es länger nicht klappt.

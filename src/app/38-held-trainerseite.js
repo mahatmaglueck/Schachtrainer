@@ -176,8 +176,6 @@ function tvDevelopment() {
     .join('');
   const historyOpen = $('tvHistory')?.open,
     yearOpen = $('tvYear')?.open;
-  const part = (k, body, title) =>
-    `<section class="tvPart" id="tvPanel-${k}" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`;
   const groups = studyProfile(true);
   const chain = (() => {
     try {
@@ -187,8 +185,6 @@ function tvDevelopment() {
       return '';
     }
   })();
-  // 1.76.0 (07): Gibt es eine konkrete Übung, steht ihr nächster Schritt zuerst; allgemeine Aufforderungen weichen einem Hinweis zur Datenlage.
-  const skills = groups.solo || `<p class="tvPartNote">${esc(T('prof.skills.noneShort'))}</p>`;
   const obs = (() => {
     try {
       return devObs();
@@ -210,32 +206,14 @@ function tvDevelopment() {
     (obs.state === 'none'
       ? `<p class="tvNeedClear">${esc(T('dev.clear', { range: obs.range }))}</p>${devHow(obs)}`
       : '');
-  const start = !groups.solo && !groups.practice && !chain && obs.state === 'few' && !obs.n;
-  const log = HJ.s.study || {};
-  const skill =
-    !chain &&
-    !start &&
-    obs.state !== 'obs' &&
-    (STUDY_GOALS.find(k => log.review?.[k]) ||
-      STUDY_GOALS.find(
-        k => log.practised?.[k] && !Object.keys(log.clean || {}).some(id => STUDY_BANK[id]?.[2] === k),
-      ) ||
-      STUDY_GOALS.find(k => log.practised?.[k] && !log.transfer?.[k]));
-  const next =
-    chain ||
-    (obs.plan === 'link'
-      ? `<button type="button" class="btn" id="profPlan">${esc(T('train.preview'))} · ${esc(tvTheme(obs.r.theme))}</button>`
-      : '') ||
-    (skill
-      ? `<button type="button" class="btn" id="profPractice">${esc(T('path.next'))} · ${esc(T('skill.' + skill))}</button>`
-      : '') ||
-    `<p class="tvPartNote">${esc(T(obs.state === 'loading' ? 'prof.next.load' : 'prof.next.none'))}</p>`;
   const old = HCH.map(c => hjChapterSkills(c, true)).filter(Boolean);
   const transfers = Object.values(HJ.s.chain?.items || {})
     .filter(x => x.transfer)
     .sort((a, b) => b.transfer.t - a.transfer.t)
     .slice(0, 3);
-  const milestones =
+  const gains =
+    lpGains() +
+    chain +
     chainHistory() +
     transfers
       .map(
@@ -243,65 +221,35 @@ function tvDevelopment() {
           `<p class="tvPartNote"><b>${esc(chainTopic(x))}</b> · ${esc(chainDay(x.transfer.day))}<br>${esc(chainProgress(x))}</p>`,
       )
       .join('') +
-    tvMilestones(log) +
+    tvMilestones(HJ.s.study || {}) +
     (old.length
       ? `<details class="openingMore"><summary>${esc(T('journey.legacy'))}</summary>${esc(old.join(' · '))}</details>`
-      : '');
-  const progress =
-    lpGains() + milestones + (groups.practice ? `<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}` : '') ||
-    `<p class="tvPartNote">${esc(T('profile.noGains'))}</p>`;
-  const begin = `<p class="tvPartNote">${esc(T('prof.skills.none'))}</p><button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button>`;
-  const panels = {
-    skills: part('skills', skills, groups.solo ? 'prof.part.skills' : 'prof.emptyTitle'),
-    gains: part('gains', progress, 'profile.gains'),
-    need: part(
-      'need',
-      need || `<p class="tvPartNote">${esc(T(obs.state === 'loading' ? 'prof.next.load' : 'prof.next.none'))}</p>`,
-      'dev.fromGames',
-    ),
-    next: part('next', start ? begin : next, start ? 'prof.emptyTitle' : 'prof.part.next'),
-  };
-  const nav = [
-    ['skills', 'target', 'profile.skillsNav'],
-    ['gains', 'chart', 'profile.gains'],
-    ['need', 'compass', 'profile.need'],
-    ['next', 'flag', 'profile.next'],
-  ];
-  const initial =
-    chain || start || skill
-      ? 'next'
-      : obs.plan === 'link'
-        ? 'need'
-        : groups.solo
-          ? 'skills'
-          : groups.practice
-            ? 'gains'
-            : 'need';
-  const previous = block.querySelector('[data-panel][aria-pressed="true"]');
-  const chosen =
-    previous?.dataset.chosen === 'yes' && block.dataset.initial === initial ? previous.dataset.panel : null;
-  const focused = block.contains(document.activeElement) ? document.activeElement?.dataset.panel : null;
-  block.dataset.initial = initial;
-  const order = chain ? ['next', 'skills', 'gains', 'need'] : ['skills', 'gains', 'need', 'next'];
-  block.innerHTML = `<section class="tvLearning" aria-labelledby="tvDevTitle"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2>
-  <div class="tvChoices" role="group" aria-labelledby="tvDevTitle">${nav.map(([key, ic, label]) => `<button type="button" data-panel="${key}" aria-controls="tvPanel-${key}" aria-pressed="false">${icon(ic)}<span>${esc(T(label))}</span></button>`).join('')}</div>
-  ${order.map(k => panels[k]).join('')}</section>`;
+      : '') +
+    (groups.practice ? `<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}` : '');
+  // Das Profil zeigt, „Heute“ und „Trainieren“ üben (René, 27.12.2026). Was noch leer ist, fehlt.
+  const parts = [
+      ['skills', 'profile.skillsNav', groups.solo],
+      ['gains', 'profile.gains', gains],
+      ['need', 'profile.need', need],
+    ].filter(x => x[2]),
+    before = [...block.querySelectorAll('.tvPart')],
+    open = before.length ? before.filter(d => d.open).map(d => d.dataset.part) : [parts[0]?.[0]],
+    focused = block.contains(document.activeElement) && document.activeElement.closest('.tvPart')?.dataset.part;
+  block.innerHTML =
+    (groups.solo || gains ? '' : `<p class="tvPartNote">${esc(T('prof.skills.none'))}</p>`) +
+    parts
+      .map(
+        ([k, title, body]) =>
+          `<details class="tvPart" data-part="${k}"${open.includes(k) ? ' open' : ''}><summary>${esc(T(title))}</summary>${body}</details>`,
+      )
+      .join('');
   stats.innerHTML = `<details class="tvPart" id="tvHistory" data-part="charts"${historyOpen ? ' open' : ''}><summary id="tvPart-charts">${esc(T('profile.stats'))}</summary>
   <div class="tvWeekH">${esc(T('profile.activeWeek', { n: count }))}</div><div class="tvWeek">${week}</div>
   ${rows ? `${switcher}<div class="tvSeries">${rows}</div>` : `<p class="hint">${esc(T(stgCur() >= 2 ? 'profile.firstTrend' : 'profile.firstGames'))}</p>`}
   ${tvResults(TV.data?.games || [])}
   <details id="tvYear"${yearOpen ? ' open' : ''}><summary>${esc(T('train.active', { n: Object.keys(history).length }))}</summary></details></details>`;
   lpBind(block);
-  function selectPanel(key, explicit) {
-    block.querySelectorAll('[data-panel]').forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.panel === key));
-      btn.dataset.chosen = explicit ? 'yes' : 'no';
-    });
-    block.querySelectorAll('.tvLearning [data-part]').forEach(el => (el.hidden = el.dataset.part !== key));
-  }
-  block.querySelectorAll('[data-panel]').forEach(btn => (btn.onclick = () => selectPanel(btn.dataset.panel, true)));
-  selectPanel(chosen || initial, !!chosen);
-  if (focused) block.querySelector(`[data-panel="${focused}"]`)?.focus({ preventScroll: true });
+  if (focused) block.querySelector(`[data-part="${focused}"] summary`)?.focus({ preventScroll: true });
   const year = $('tvYear');
   year.ontoggle = () => {
     if (!year.open || !year.isConnected) return;
@@ -318,28 +266,6 @@ function tvDevelopment() {
   }
   stats.querySelectorAll('[data-series]').forEach(btn => (btn.onclick = () => showSeries(btn.dataset.series)));
   showSeries(selected);
-  const action = $('chainGo') || $('chainOther') || $('profBegin') || $('devPlan') || $('profPractice');
-  action?.classList.add('pri');
-  {
-    const b = $('profPractice');
-    if (b)
-      b.onclick = () => {
-        const item = bellPracticeItem(skill);
-        if (item) studyStart('review', null, item.position, true);
-      };
-  }
-  {
-    const b = $('profBegin');
-    if (b) b.onclick = () => studyStart(studySet());
-  }
-  {
-    const b = $('chainGo');
-    if (b) b.onclick = () => chainRun(b.dataset.step);
-  }
-  {
-    const b = $('chainOther');
-    if (b) b.onclick = b.dataset.target === 'tab.play' ? () => goTab('spielen') : tdGoPlan;
-  }
   if (TV.data && !CHAIN.busy && (CHAIN.data !== TV.data || CHAIN.day !== hjToday())) {
     CHAIN.data = TV.data;
     CHAIN.day = hjToday();
@@ -349,9 +275,10 @@ function tvDevelopment() {
       })
       .catch(stErr);
   }
-  const replay = $('studyGameReplay');
+  const replay = $('studyGameReplay'),
+    plan = $('devPlan');
   if (replay) replay.onclick = () => studyStart('game', HJ.s.study.game);
-  for (const b of block.querySelectorAll('#devPlan,#profPlan')) b.onclick = tdGoPlan;
+  if (plan) plan.onclick = tdGoPlan;
   stats.querySelectorAll('[data-tvc]').forEach(
     button =>
       (button.onclick = () => {

@@ -259,7 +259,7 @@ function tabAgain(t) {
     HJ.diary = false;
     JR.at = {};
   } else {
-    SPV.d = SPV.ask = SPV.trigger = SPV.back = null;
+    SPV.d = SPV.ask = SPV.back = null;
     SP.startMoves = null;
   }
   if (view === 'spiel' || view === 'held') setView(view);

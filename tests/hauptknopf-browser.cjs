@@ -11,7 +11,7 @@ module.exports=async function hauptknopf(browser,out){
   const auswahl=async was=>{await p.waitForFunction(()=>view==='spiel'&&SPV.sel&&!SPV.d&&SPV.tab==='list');assert.ok(await p.locator('#scur').isVisible(),was);assert.equal(await p.locator('#spsetup').isVisible(),false,was);assert.equal(await p.locator('#spcrumb').isVisible(),false,was);assert.equal(await top(),0,was)}
   try{
    // Spielen: vom Gegner und vom Brett zurück zur Auswahl
-   await tab('spielen');await p.evaluate(()=>spSetup('lotte'));await p.locator('#spsetup').waitFor();await shot('gegner');await tab('spielen');await auswahl('vom Gegner');await shot('auswahl')
+   await tab('spielen');await p.evaluate(()=>spSetup());await p.locator('#spsetup').waitFor();await shot('gegner');await tab('spielen');await auswahl('vom Gegner');await shot('auswahl')
    await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off')});await p.waitForFunction(()=>!SPV.sel);await p.evaluate(()=>{game.move('e4');spSave()});await tab('spielen');await auswahl('vom Brett')
    // Die angefangene Partie ist noch da.
    await p.evaluate(()=>spResume());assert.equal(await p.evaluate(()=>game.history()[0]),'e4');await tab('spielen')

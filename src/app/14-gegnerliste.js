@@ -280,6 +280,9 @@ function gPick2(el, ctx) {
             setMode('play', true);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
+        } else if (view !== 'gegner') {
+          // Aus „Trainieren“: Die Übungen stehen auf der Seite des Gegners.
+          cpOpen(id);
         } else {
           openPrep(id);
           window.scrollTo({ top: 0, behavior: 'smooth' });

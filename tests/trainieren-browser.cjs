@@ -57,13 +57,13 @@ module.exports=async function train(browser,out){
    assert.deepEqual(await p.locator('#trAllW .tdBig b').allInnerTexts(),['12','1030','2','3','5','8','4'])
    assert.deepEqual(await bad(),[],'Alle bei '+at);await shot('alle')
    // Die neun festen Zugänge stehen vorn in ihrer Reihe, ohne Wischen
-   const fixed=async()=>{for(const [g,all] of [['trGames',['free-own','free-game','free-gegner']],['trPhases',['free-auto','free-endspiel','lernpfad']],['trRules',['lpStart','classRule','free-study']]])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate((e,all)=>{const box=e.getBoundingClientRect(),c=[...e.querySelectorAll('[data-td]')].slice(0,all.length);return c.map(x=>x.dataset.td).join()===all.join()&&c.every(x=>x.getBoundingClientRect().right<=Math.min(box.right,innerWidth)+1)},all),g+' ohne Wischen bei '+at)}
+   const fixed=async()=>{for(const [g,all] of [['trGames',['free-own','free-game','free-gegner']],['trPhases',['lernpfad','free-endspiel']],['trRules',['lpStart','classRule','free-study']]])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate((e,all)=>{const box=e.getBoundingClientRect(),c=[...e.querySelectorAll('[data-td]')].slice(0,all.length);return c.map(x=>x.dataset.td).join()===all.join()&&c.every(x=>x.getBoundingClientRect().right<=Math.min(box.right,innerWidth)+1)},all),g+' ohne Wischen bei '+at)}
    await fixed()
    // 3 · Jede Karte startet direkt, Zurück führt zur selben Karte an derselben Stelle
-   for(const [id,want] of [['line-0',"view==='auto'&&OTRAIN?.name===REP[0].line.name"],['study-hold',"view==='study'&&STUDY.kind==='review'"],['classRule',"TC.p?.lp?.rule!=null"],['free-endspiel',"view==='endspiel'"],['free-gegner',"view==='gegner'"]]){
+   for(const [id,want] of [['line-0',"view==='auto'&&OTRAIN?.name===REP[0].line.name"],['study-hold',"view==='study'&&STUDY.kind==='review'"],['classRule',"TC.p?.lp?.rule!=null"],['free-endspiel',"view==='endspiel'"],['free-gegner',"!$('personw').classList.contains('hide')&&view==='training'"]]){
     await p.evaluate(()=>document.addEventListener('pointerdown',()=>{window.__y=scrollY},{capture:true,once:true}))
     await card(id).click();await p.waitForFunction(want)
-    await p.locator('#trainingBack').click()
+    if(id==='free-gegner')await p.keyboard.press('Escape');else await p.locator('#trainingBack').click()
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id,'Rückweg zu '+id+' bei '+at)
     assert.ok(Math.abs(await p.evaluate(()=>scrollY-window.__y))<=1,'Scrollstand nach '+id+' bei '+at)
    }
@@ -84,7 +84,7 @@ module.exports=async function train(browser,out){
    // Am Rechner hat jede Reihe ihre eigene Fläche, zwei Reihen berühren sich nie
    if(width>850)assert.ok(await p.evaluate(()=>{const g=[...document.querySelectorAll('#trainingFree .tdGroup')],r=g.map(x=>x.getBoundingClientRect()),bg=getComputedStyle(document.body).backgroundColor;return g.every(x=>{const c=getComputedStyle(x).backgroundColor;return c!==bg&&!/^rgba\(.*, 0\)$|transparent/.test(c)})&&g.every(x=>[...x.querySelectorAll('.tdShelf')].every(s=>s.getBoundingClientRect().right<=x.getBoundingClientRect().right-8))&&r.every((a,i)=>r.every((b,j)=>i>=j||a.right+16<=b.left||b.right+16<=a.left||a.bottom+16<=b.top||b.bottom+16<=a.top))}),'Reihen getrennt bei '+at)
    // Aus einem anderen Bereich beginnt die Seite wieder oben
-   await card('free-gegner').click();await p.locator('#sw [data-v="heute"]').click();await main()
+   await card('free-gegner').click();await p.locator('#personw [data-g2=lotte]').click();await p.locator('#cpw [data-prtrain^=quiz]').first().click();await p.waitForFunction(()=>view==='gegner'&&PR.data);await p.locator('#trainingBack').click();assert.equal(await p.locator('#cpw .cpname').innerText(),'Lotte','Zurück zu ihrer Seite');await p.locator('#sw [data-v="heute"]').click();await main()
    assert.deepEqual(await p.evaluate(()=>[scrollY,document.activeElement.dataset.td||null]),[0,null])
    // 4 · Lernprobe: angefangen steht sie oben, mit Stand
    if(!await p.locator('#lpProbe').count()&&!await p.locator('#trainingFree').isVisible())await all();await p.locator('#lpProbe,[data-td=lpProbe]').first().click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')

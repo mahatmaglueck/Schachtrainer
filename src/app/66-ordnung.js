@@ -59,15 +59,9 @@ function mkLeave(id) {
     PR.c = null;
     ls.set('ot-gegner', '');
   }
-  if (SPV.d?.c === id) {
-    const c = spPick(SPV.grp);
-    SPV.d.c = c ? c.id : null;
-  }
 }
 function mkRefresh() {
-  if (SPV.grp === 'fav' && !spLists().fav.length) {
-    SPV.grp = SPV.d && !spReise(SPV.d.c) ? 'spezial' : 'reise';
-  }
+  if (SPV.grp === 'fav' && !spLists().fav.length) SPV.grp = 'reise';
   if (view === 'spiel') spRender();
   pfPaint();
   if (prKey) prPaint(prKey);
@@ -78,10 +72,7 @@ function mkArchive(id) {
   if (!mkOwn(c)) return;
   mkArch(id, on);
   if (on) mkLeave(id);
-  else if (SPV.d) {
-    SPV.grp = 'spezial';
-    SPV.d.c = id;
-  }
+  else if (SPV.d) SPV.grp = 'spezial';
   mkRefresh();
   spSay(T(on ? 'mk.archived' : 'mk.restored', { n: c.n }));
 }

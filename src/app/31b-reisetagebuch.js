@@ -2,9 +2,7 @@
    Das Tagebuch öffnet die letzte Karte der Hauptgeschichte. Es ist eine reine Rückschau, kein weiterer Weg zum Erwerb von XP. */
 function hjOverview(el) {
   if (HJ.diary) {
-    el.innerHTML =
-      `<button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron', 'tdLeft')} <span>${esc(T('tab.hero'))}</span></button>` +
-      hjDiary();
+    el.innerHTML = `${pgBack('id="hjback"', T('tab.hero'))}` + hjDiary();
     $('hjback').onclick = () => {
       HJ.diary = false;
       JR.at[jrKey()] ||= { td: 'diary', y: 0 };

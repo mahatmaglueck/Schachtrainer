@@ -409,7 +409,7 @@ body.zen-on{overflow:hidden}
 /* Botpartie: Farbe und Zug sieht man am Brett, Vorleser hören sie weiter. Die Uhr bleibt sichtbar. */
 #spKreise.bot~#ocard>.zhead #olabel,#spKreise.bot~#ocard>.zhead:not(:has(#oside:not(:empty))){position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :is(#spKreise,#zkreise)>:is(.row,.zbtns):not(.hide){display:contents}/* Ein Band aus einem Guss: Die Reihen lösen sich darin auf, Knöpfe mit Text stehen am Ende, der goldene zuletzt. */:is(#spKreise,#zkreise) .krText{order:8}:is(#spKreise,#zkreise) .pri{order:9}
-.btn.kr,.kr,body :is(#spKreise>#preprow,#spKreise>#playrow,#spKreise>#drillrow,#zkreise>#ztools)>button:not(.hide,.krText){position:relative;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;place-content:center;gap:0;background:var(--surf2);color:var(--ink);font:var(--fw-b) var(--fs-m)/1 var(--font-ui);cursor:pointer}
+.btn.kr,.kr,.prKreise>.btn,body :is(#spKreise>#preprow,#spKreise>#playrow,#spKreise>#drillrow,#zkreise>#ztools)>button:not(.hide,.krText){position:relative;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;place-content:center;gap:0;background:var(--surf2);color:var(--ink);font:var(--fw-b) var(--fs-m)/1 var(--font-ui);cursor:pointer}
 body :is(#spKreise>.row,#spKreise>.zbtns,#zkreise>#ztools)>button:not(.krText)>span:not([data-symbol],.hintCount,.krZahl,.mtunread){display:none}
 :where(#spKreise,#zkreise) .ic.ic{width:20px;height:20px}:where(#spKreise,#zkreise) :is(.krA,.bgOk) .ic.ic{width:11px;height:11px}
 body :is(#spKreise>#preprow,#zkreise>#ztools)>button.pri:not(.hide){background:var(--action);color:var(--action-ink)}body :is(#spKreise,#zkreise) button[aria-expanded=true]:not(.hide){background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
@@ -418,7 +418,7 @@ body :is(#spKreise>:is(#preprow,#krGold),#zkreise)>button.krText:not(.hide){flex
 .krG,.krCo{cursor:pointer}.krMehr{position:relative}@media(min-width:700px){.krMehr{display:none}}
 /* Kreise der Seite (71g-seitenkreise.js). Der goldene Knopf steht am Ende der Reihe. */
 .krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}#krSeite>[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
-.krFarbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.krFarbe.b{background:var(--art-black)}.krWer{font-size:var(--fs-xl);line-height:44px;text-align:center}
+.krFarbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.krFarbe.b{background:var(--art-black)}.krFarbe.r{background:linear-gradient(90deg,var(--art-white) 50%,var(--art-black) 50%)}.krWer{font-size:var(--fs-xl);line-height:44px;text-align:center}
 /* Am Handy (Wunsch von René, 26.12.2026) steht statt des Reglers ⋯. Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg. Der goldene Knopf bleibt immer da. */
 @media(max-width:699px){
  body :is(#nav,#znav) .ztrack{display:none}body :is(#nav,#znav) .vlbl{flex:1 1 0;min-width:0}
@@ -534,22 +534,20 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 /* Am Rechner steht der Start in der Karte rechts, die Reihen darunter nutzen die ganze Breite. */
 @media(min-width:781px){body.spsel #so-list:has(.spside)>#scur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:var(--sp-5);align-items:center}body.spsel #so-list:has(.spside)>#scur>*{grid-column:1}body.spsel #so-list:has(.spside)>#scur>.spbtns{grid-column:2;grid-row:1/span 4;margin:0}}
 .spch{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3)}.spch h3{margin:0;font-size:var(--fs-l)}.spch .ic{width:20px;height:20px;color:var(--acc)}
-.info .spInvitation{margin:var(--sp-3) 0}.spInvitation{padding-inline-start:var(--sp-3);border-inline-start:3px solid var(--acc);font:var(--fw-r) var(--fs-l)/1.4 var(--font-story);color:var(--ink);overflow-wrap:anywhere}
+
 .sptx{display:flex;flex-direction:column;min-width:0;gap:var(--sp-1)}.sptx .spn{font-size:var(--fs-xl);margin:0}.sptx small{color:var(--mute);font-size:var(--fs-s)}.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 #scur .spbtns [data-sp="setup"]{background:transparent;border-color:transparent;color:var(--ink);font-weight:var(--fw-m)}
 #scur .spbtns [data-sp="setup"]:hover{background:var(--surf2)}
 #scur .sprec{margin:var(--sp-2) 0 0;border-top:1px solid var(--line);padding-top:var(--sp-3)}
 .spbtns{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-4)}.spbtns .btn{min-height:var(--tap);width:100%}
-.spset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4);align-items:start}.spset>.spcfg{grid-column:2;grid-row:1;margin:0}.spset>.splist{grid-column:1;grid-row:1}
-@media(max-width:780px){.spset{grid-template-columns:minmax(0,1fr)}.spset>.spcfg,.spset>.splist{grid-column:1;grid-row:auto}}
 /* 1.76.0: Importaufträge in Spezial, leere Kategorie, fokussierte Aktionen nicht unter der festen Navigation */
 .sppend{cursor:default;flex-wrap:wrap}.sppend .oav .ic{width:18px;height:18px;color:var(--mute)}.sperr .oav .ic{color:var(--bad)}.sppend .spwhy{color:var(--ink)}.sppend .spretry{min-height:var(--tap);margin-left:auto}
 .spempty{margin:var(--sp-2) 0 0}.sph3:focus-visible,.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 @media(max-width:780px){#spsetup :is(button,.sph3,.spn){scroll-margin-top:var(--sp-4);scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}}
-.spcfg .ngl{margin:var(--sp-3) 0 var(--sp-2);font-weight:var(--fw-b)}.spcfg .ngseg{display:flex}.spcfg .ngseg button{flex:1;min-height:var(--tap)}.spGo{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}.spGo .btn{min-height:var(--tap)}.spGo .btn.pri{flex:1;min-width:0}.bgBtn{flex:0 0 48px;padding:0;display:grid;place-items:center}.bgBtn{position:relative}.bgBtn>.ic{width:22px;height:22px}.bgOk{position:absolute;top:var(--sp-1);right:var(--sp-1);width:15px;height:15px;border-radius:50%;display:none;place-items:center;background:var(--acc);color:var(--card)}.bgBtn.on .bgOk{display:grid}.bgOk .ic{width:10px;height:10px;stroke-width:4}.btn.bgBtn.on,:is(.pg,#spsetup) .btn.bgBtn.on{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.bgBtn[aria-busy=true]{opacity:.5}.sprv{margin:var(--sp-3) 0 0}.sprv .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
+#prStand{margin:var(--sp-2) 0 0}.bgBtn{flex:0 0 48px;padding:0;display:grid;place-items:center}.bgBtn{position:relative}.bgBtn>.ic{width:22px;height:22px}.bgOk{position:absolute;top:var(--sp-1);right:var(--sp-1);width:15px;height:15px;border-radius:50%;display:none;place-items:center;background:var(--acc);color:var(--card)}.bgBtn.on .bgOk{display:grid}.bgOk .ic{width:10px;height:10px;stroke-width:4}.btn.bgBtn.on,:is(.pg,#spsetup) .btn.bgBtn.on{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.bgBtn[aria-busy=true]{opacity:.5}.sprv{margin:var(--sp-3) 0 0}.sprv .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
 .sph3{margin:0 0 var(--sp-2);font-size:var(--fs-l)}.splist .seg.tabs{display:flex;margin-bottom:var(--sp-3)}.splist .seg.tabs button{flex:1;min-height:var(--tap)}
 .sprow{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:var(--tap)}.sprow .oav{flex:0 0 42px;width:42px;height:42px;font-size:var(--fs-xl)}.sprow .tgh{display:flex;flex-direction:column;min-width:0}.sprow .tgh small{color:var(--mute);font-size:var(--fs-s)}
-.sprow.on{box-shadow:inset 0 0 0 2px var(--acc);border-radius:var(--r-m)}.sprow .spok{margin-left:auto;width:18px;height:18px;color:var(--acc)}.sprow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.sprow.lockd{cursor:default}.sprow.lockd .oav .ic{width:18px;height:18px;color:var(--mute)}.sprow:disabled{cursor:default;opacity:.7}
+.sprow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.sprow.lockd{cursor:default}.sprow.lockd .oav .ic{width:18px;height:18px;color:var(--mute)}.sprow:disabled{cursor:default;opacity:.7}
 .pvh:focus-visible,.pvlink:focus-visible,.tvgames:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 .pvhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);margin-bottom:var(--sp-2)}.pvhead .pvt{margin:0}.pvauto{color:var(--mute);font-size:var(--fs-s)}.pvauto:empty{display:none}
 .glset .glauto{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);color:var(--ink)}.glset .glauto input{display:inline-block;width:auto;margin:0}
@@ -647,13 +645,13 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .fav{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--sp-1) * 1.5);border:1px solid var(--line);background:var(--card);border-radius:var(--r-pill);padding:var(--sp-2) var(--sp-3);cursor:pointer;font:inherit;color:inherit;white-space:nowrap}
 .fav.on{border-color:var(--acc);color:var(--acc)}.fav small{color:var(--mute)}
 .pfrow{flex-wrap:wrap}.pfrow .tgh{min-width:0;overflow-wrap:anywhere}#bfound .btn{min-height:var(--tap)}#bmsg{margin-top:var(--sp-2)}.pftitle{color:var(--acc)}.pfstate{color:var(--mute)}.brow{display:flex;gap:var(--sp-2)}.brow input{flex:1;min-width:0;padding:calc(var(--sp-1) * 2.5) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:inherit;font:inherit}
-.rvAsk{display:grid;gap:var(--sp-2)}#spsetup .rvAsk{margin-top:var(--sp-3)}.rvAsk p{margin:0}.rvSay{font-size:var(--fs-m);font-weight:var(--fw-b)}#spsetup .rvAsk .btn{min-height:44px}.rvTag{color:var(--acc)}
+.rvAsk{display:grid;gap:var(--sp-2)}.rvAsk p{margin:0}.rvSay{font-size:var(--fs-m);font-weight:var(--fw-b)}.rvElo{margin:var(--sp-3) 0 0}.rvTag{color:var(--acc)}
 .prHead{display:flex;gap:var(--sp-4);align-items:center}
 .prPic{flex:0 0 clamp(88px,22vw,120px);display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-xl);overflow:hidden;background-color:var(--surf);background-size:cover;background-position:50% 12%;font-size:var(--fs-3xl)}.prPic[data-av]{font-size:0}.prPic>.ic{width:40%;height:40%;color:var(--mute)}.prPic img{width:100%;height:100%;object-fit:cover}
 .prWho{display:grid;gap:calc(var(--sp-1) * .5);min-width:0;justify-items:start;overflow-wrap:anywhere}.prWho .cpname{margin:0;font:var(--fw-r) var(--fs-page)/1.2 var(--font-story);outline:0}.prWho small{color:var(--mute);font-size:var(--fs-s)}.prElo{color:var(--mute);font-size:var(--fs-s)}.prElo b{font-size:var(--fs-xl);color:var(--ink)}#prQ .cpq{display:block;margin:var(--sp-3) 0 0;font-family:var(--font-story)}
 #bfound [data-gmhits]{margin-top:var(--sp-2)}#bfound .gmFed{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0}#gmFed{flex:1 1 12em;min-width:0;max-width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:0 var(--sp-3)}
 .prSource{text-decoration:none;display:inline-flex;align-items:center;gap:var(--sp-1);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-s);color:var(--mute);text-align:start;min-width:0}button.prSource,a.prSource{min-height:44px;color:var(--acc);cursor:pointer}.prSource .ic{flex:none;width:16px;height:16px}
-.prActs{display:flex;gap:var(--sp-2);margin-top:var(--sp-4)}.prActs .btn{min-height:48px}.prActs .btn.pri{flex:1 1 auto;max-width:420px}.prActs :is(.prSide,.mkStar){flex:0 0 48px;padding:0;display:grid;place-items:center;place-content:center;gap:0;font-size:0}.prActs :is(.prSide,.mkStar) .ic{width:22px;height:22px}:is(#cpw,#tview) :is(.prSec,.prPanel,#prMine) .btn{min-height:44px}
+.prActs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4);max-width:420px}.prActs>.btn{flex:1 1 auto;min-height:44px}.prKreise{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:var(--sp-2)}.prKreise .mkStar{font-size:0}.prKreise .ic{width:20px;height:20px}.prKreise .bgOk .ic{width:11px;height:11px}.krZeit{font-size:var(--fs-xs)}:is(#cpw,#tview) :is(.prSec,.prPanel,#prMine) .btn{min-height:44px}
 .prSec{min-width:0}.prSec .gl-h{margin:0 0 var(--sp-2)}.prSec .ngl{margin:var(--sp-3) 0 var(--sp-2)}.prSec .btn{white-space:normal}.prGrid{display:grid;gap:var(--sp-3);align-items:start}.prGrid:empty{display:none}.prGrid .prSec{padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
 .prRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) 0;overflow-wrap:anywhere}.prRow+.prRow{border-top:1px solid var(--line)}.prRow>b{text-align:end}.prRow .bar{grid-column:1/-1;height:var(--sp-1);border-radius:var(--r-xs);background:var(--line);overflow:hidden}.prRow .bar i{display:block;height:100%;background:var(--acc)}
 .prList{margin:0;padding-inline-start:var(--sp-5);line-height:1.5}
@@ -665,7 +663,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .gmTab td{padding:var(--sp-2);border-top:1px solid var(--line);overflow-wrap:anywhere}.gmTab small{color:var(--mute);font-size:var(--fs-xs)}.gmTab .gmC-opp small{display:block}.gmTab :is(.gmC-date,.gmC-elo,.gmC-result,.gmC-act),#cpw .gmTab .btn{white-space:nowrap;overflow-wrap:normal}.gmOnly{display:none}
 @media(max-width:699px){.gmTab,.gmTab tbody{display:block}.gmTab thead,.gmTab tr{display:block}.gmTab thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1)}.gmTab thead .gmC-act{display:none}.gmTab th button{border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);text-align:center;padding:0 var(--sp-1)}.gmTab th button.on{border-color:var(--acc)}
 .gmTab tbody tr{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:0 var(--sp-2);align-items:baseline;padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}.gmTab td{padding:0;border:0}.gmTab td.gmC-opp,.gmTab td.gmC-opening{grid-column:1/-1}.gmTab td.gmC-errors{grid-column:1/3;grid-row:4}.gmTab td.gmC-act{grid-column:3/-1;grid-row:4;justify-self:end}.gmOnly{display:inline}}
-.ic.favOn{fill:currentColor;color:var(--acc)}.mkStar.on .ic{fill:currentColor;color:var(--acc)}#spsetup .spmanage .btn,#spsetup .sparch,#spsetup .sppend .btn,#bfound [data-gmfav]{min-height:var(--tap)}.spmanage{margin-top:var(--sp-3)}.sparch{margin:var(--sp-3) 0 var(--sp-2)}
+.ic.favOn{fill:currentColor;color:var(--acc)}.mkStar.on .ic{fill:currentColor;color:var(--acc)}#spsetup .sparch,#spsetup .sppend .btn,#bfound [data-gmfav]{min-height:var(--tap)}.sparch{margin:var(--sp-3) 0 var(--sp-2)}
 .zen #zai{min-height:var(--tap)}.zen #zai{width:100%;margin-top:var(--sp-2)}.aiVar{display:grid;width:100%;gap:var(--sp-1);text-align:start;white-space:normal;overflow-wrap:anywhere}.aiVar small{color:var(--mute)}
 .jcNav{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3)}.jcNav h3{flex:1;margin:0;text-align:center;font-size:var(--fs-m)}#hview .jcNav .btn,#hview .jcViews .chip,#hview .btn[data-jcnow],#hview .btn[data-jcretry]{min-height:var(--tap);min-width:var(--tap)}.jcNav [data-jcgo="1"] .ic{transform:rotate(90deg)}.jcNav [data-jcgo="-1"] .ic{transform:rotate(-90deg)}.jrBook .jcViews{margin-top:var(--sp-3)}
 .jcSum{margin:var(--sp-2) 0;text-align:center;color:var(--mute);font-size:var(--fs-s)}.jrBook [data-jcnow]{display:flex;align-items:center;margin:0 auto var(--sp-2)}.jcWeek,.jcWeek ul,.jcOld ul,.jcTeach ul{list-style:none;margin:0;padding:0}.jcWeek{border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);overflow:hidden}
@@ -819,7 +817,6 @@ body.modal-on{overflow:hidden}
 .bwrap .msg:empty,.bwrap .stat:empty{display:none}
 
 .omode{display:flex;margin:var(--sp-1) 0 0}.omode button{flex:1}
-#replist{margin-bottom:var(--sp-4)}
 #openingLesson .olStufe{font-weight:var(--fw-b)}
 .ol-test :is(#ttag,#tname,#tstrat,#tw,#tb,#dch,#names),.ol-test .info>.side,.ol-active #rnd{display:none!important}
 .ol-active #drillrow{margin-top:var(--sp-2)}
@@ -850,6 +847,8 @@ body :is(.btn,.seg button,.chip,.oswap,.ztopb,.zbtns button,.tsub button,.trow b
  min-height:var(--tap);min-width:var(--tap)
 }
 body button:focus-visible,body a:focus-visible{outline:2px solid currentColor;outline-offset:var(--sp-1)}
+/* Getippt oder geklickt: kein Rahmen (33b-seite.js). Eingabefelder behalten ihn. */
+.tippt :focus-visible:not(#sw#sw,input,textarea,select,[contenteditable]){outline:0}
 /* ===== Couture: Flächen statt Linien, eine Akzentfarbe, klare Schriftstufen ===== */
 body .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .gl-h .ic,.hjtoast .ic,.stglist .ic,.cptag .ic,small .ic,td .ic,.ced-h b .ic,.cpach i .ic,.hhstreak .ic{width:1.15em;height:1.15em;vertical-align:-.2em}
@@ -924,7 +923,6 @@ body.zfocus #zentop{background:var(--acc);color:var(--acc-ink)}
  .top #boardAction{position:absolute;top:0;right:0;z-index:5}
  #boardAction:has(.hide){pointer-events:none}
  .head:has(~ #gwrap #today:not(.hide)) .ztopb{background:var(--art-grey10a221);color:var(--art-white)}
- #hview .hjback{max-width:100%;min-height:44px}
  :is(#tview,#prCard) #tvgrid>.gl-h:first-child{min-height:44px;margin-top:0;padding-right:calc(var(--sp-1) * 13);display:flex;align-items:center}
  .bwrap .otop,#gwrap .zen.inline .ztop{min-height:44px;padding-right:calc(var(--sp-1) * 13)}
 }
@@ -1006,7 +1004,7 @@ body .top #sw button.hjpOn{color:var(--ink)}
 .hjico{position:relative;font-size:var(--fs-2xl);filter:drop-shadow(0 2px 4px var(--art-grey0a68))}.hjimg.big .hjico{font-size:calc(2 * var(--fs-3xl))}.hjico .ic{width:1em;height:1em;color:var(--art-white)}
 .hjimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.hjimg.pic img{opacity:1}.hjimg.pic .hjico,.hjimg.pic .hjmt{display:none}
 .hjst{color:var(--art-gold);letter-spacing:1px;margin-left:var(--sp-1)}.hjst i{font-style:normal;color:var(--line)}
-.hjback{margin-top:var(--sp-1)}.hjact{margin:var(--sp-1) 0 0;color:var(--mute);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em}
+#hview:has(#hjback){padding-top:0}.hjact{margin:var(--sp-1) 0 0;color:var(--mute);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em}
 .hjtitle{margin:calc(var(--sp-1) * 0.5) 0 calc(var(--sp-1) * 2.5);font-size:var(--fs-2xl);letter-spacing:-.02em}
 .hjsc{background:var(--surf,var(--card));border-radius:var(--r-l);padding:var(--sp-1) calc(var(--sp-1) * 3.5);margin:var(--sp-2) 0}.hjsc.cur{padding-bottom:calc(var(--sp-1) * 2.5)}.hjsc.lock{padding:var(--sp-3) calc(var(--sp-1) * 3.5);opacity:.55}
 .hjsct{display:flex;width:100%;align-items:center;gap:calc(var(--sp-1) * 1.5);border:0;background:none;padding:calc(var(--sp-1) * 2.5) 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.hjsct b{flex:1}.hjsct span:last-child{color:var(--mute)}
@@ -1059,30 +1057,15 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .tvrt .tvb{width:100%;height:6px}.tvrt small{display:block;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 /* Am Brett nur eine bedienbare Zugnavigation zeigen. */
 #tvDevelopment{order:1;margin-block:var(--sp-3);min-width:0;overflow-wrap:anywhere}
-.tvLearning,:is(#tvDevelopment,#tvStats) #tvHistory{padding:var(--sp-4);background:var(--card);border:1px solid var(--line);border-radius:var(--r-l)}
-:is(#tvDevelopment,#tvStats) #tvHistory{padding-block:var(--sp-1);margin-top:var(--sp-2)}
-:is(#tvDevelopment,#tvStats) #tvHistory[open]{padding-bottom:var(--sp-3)}
-.tvChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-3)}
-.tvChoices button{display:flex;align-items:center;text-align:start;gap:var(--sp-2);padding:var(--sp-2);border:1px solid var(--line);border-radius:var(--r-m);color:var(--ink);background:var(--surf);cursor:pointer;font:inherit;font-size:var(--fs-s);font-weight:var(--fw-b);min-height:52px;overflow-wrap:anywhere;hyphens:auto}
-.tvChoices svg{flex:none;color:var(--acc)}
-.tvChoices button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft)}
-.tvChoices button:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
-.tvLearning [hidden]{display:none}
-.tvLearning .tvPart>h3:first-child:not(#tvPart-skills):not(#tvPart-next){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+:is(#tvDevelopment .tvPart,#tvStats #tvHistory){padding:var(--sp-1) var(--sp-4);background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);margin-top:var(--sp-2)}
+:is(#tvDevelopment .tvPart,#tvStats #tvHistory)[open]{padding-bottom:var(--sp-3)}
 .tvSteps{list-style:none;padding:0;margin:0}
 .tvSteps li{border-left:2px solid var(--acc);padding-left:var(--sp-3);margin-bottom:var(--sp-3)}
 .tvSteps small,.tvResults small{display:block}
-#profBegin{margin-top:var(--sp-3)}
-@media(max-width:780px){.tvChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:359px){.tvChoices button{flex-direction:column;text-align:center;justify-content:center;gap:var(--sp-1)}}
-#tvDevelopment .tvDevHead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4)}
-#tvDevelopment h2{margin:0;font:var(--fw-r) var(--fs-xl)/1.25 var(--font-story)}
-#tvDevelopment :is(.tvDevHead span,small,.hint){font-size:var(--fs-s);color:var(--mute)}
+#tvDevelopment :is(small,.hint){font-size:var(--fs-s);color:var(--mute)}
 #tvDevelopment .hint{margin:var(--sp-3) 0 0}
 /* 1.70.0: Abschnitte in fester Reihenfolge, jede Aussage mit Nachweis, Stichprobe und Zeitraum. */
-:is(#tvDevelopment,#tvStats) .tvPart{border-top:1px solid var(--line);margin-top:var(--sp-4);padding-top:var(--sp-4)}
-#tvHistory>summary{min-height:var(--tap);cursor:pointer;font-weight:var(--fw-m);overflow-wrap:anywhere}
-#tvDevelopment .btn.pri{background:var(--action);color:var(--action-ink);white-space:normal;overflow-wrap:anywhere}
+:is(#tvDevelopment .tvPart,#tvHistory)>summary{min-height:var(--tap);line-height:1.5;padding-block:var(--sp-2);cursor:pointer;font-weight:var(--fw-m);overflow-wrap:anywhere}
 :is(#tvDevelopment,#tvStats) .tvPart>h3{margin:0;font-size:var(--fs-m);font-weight:var(--fw-b)}
 :is(#tvDevelopment,#tvStats) .tvPart .tvSkillList+h3{margin-top:var(--sp-3)}
 :is(#tvDevelopment,#tvStats) .tvPart .tvFrom{border-top:0;margin-top:var(--sp-2);padding-top:0}
@@ -1436,7 +1419,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div class="info" id="info">
  <div class="seg sub tsub lsub" data-vw="auto man taktik endspiel"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
  <div id="spielbox" data-vw="spiel">
-  <div class="sphead" id="sphead"><button type="button" class="hide" id="spsetx"></button><h2 class="pvh" id="sph" tabindex="-1">Spielen</h2></div>
+  <div class="sphead" id="sphead"><button type="button" class="btn pgBack hide" id="spsetx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pvh" id="sph" tabindex="-1">Spielen</h2></div>
   <div id="so-friends" class="hide"></div>
   <div id="so-list"><div class="gcard" id="scur"></div><div id="spsetup" class="hide"></div><div id="so-add" class="hide"></div></div>
  </div>
@@ -1451,11 +1434,11 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div class="pickarea" data-vw="auto man">
  <div class="krHeim"><button type="button" class="hide" id="olNext"></button>
   <div id="mode"><button data-m="learn">Erklärt</button><button data-m="drill">Selbst ziehen</button></div></div>
- <div class="krHeim"><div id="repFeld"><p class="tstat" id="ostat"></p><div class="charlist" id="replist"></div><details class="note notex"><summary>Über die Daten und die Engine</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details></div></div>
  <div id="autobox" class="hide"><select id="rep" aria-label="Repertoire-Variante"></select></div>
  <div class="krHeim"><div class="cat" id="pickbody">
    <h3>1 · Erster Zug von Weiß</h3><div class="chips wchips" id="white"></div><p class="desc" id="wdesc"></p>
    <h3>2 · Antwort von Schwarz</h3><div id="black"></div>
+   <details class="note notex"><summary>Über die Daten und die Engine</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details>
   </div>
  </div>
  </div>
@@ -1482,14 +1465,14 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
 <section id="zlogsheet" class="pg hide" aria-labelledby="zlogtitle"><div class="pgIn">
- <button type="button" class="btn pgBack" id="zlogx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="zlogtitle">Protokoll</h2>
+ <button type="button" class="btn pgBack" id="zlogx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pgH" id="zlogtitle">Protokoll</h2>
  <div class="ced-b"><p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
  <p class="hint" id="glogn"></p>
  <div id="glog" class="glog"></div>
  <button type="button" class="btn" id="glogcopy">Protokoll kopieren</button></div>
 </div></section>
 <section id="impw" class="pg hide" aria-labelledby="imptitle"><div class="pgIn">
- <button type="button" class="btn pgBack" id="impx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="imptitle">Partien importieren</h2>
+ <button type="button" class="btn pgBack" id="impx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pgH" id="imptitle">Partien importieren</h2>
  <div class="ced-b">
  <div id="gt-acc" class="hide">
   <div class="gsec">
@@ -1551,7 +1534,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 </div></div>
 <div class="hide"><div id="cobody"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div><div class="askBtns"><button type="button" class="btn" id="cowoff">Ohne Trainer</button></div></div></div>
 <section id="expw" class="pg hide" aria-labelledby="expwt"><div class="pgIn">
- <button type="button" class="btn pgBack" id="expx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="expwt">Eröffnung exportieren &amp; Optionen</h2>
+ <button type="button" class="btn pgBack" id="expx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pgH" id="expwt">Eröffnung exportieren &amp; Optionen</h2>
  <div class="ced-b">
    <div class="row" data-ui="caption"><button class="btn pri" id="copy">PGN kopieren</button><button class="btn" id="show">PGN anzeigen</button><button class="btn" id="flip">Brett drehen</button><button class="btn" id="arrows">Pfeile aus</button></div>
    <p class="hint" id="pgnhint"></p>
@@ -1561,7 +1544,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  </div>
 </div></section>
 <section id="ced" class="pg hide" aria-labelledby="cedtitle"><div class="pgIn">
- <button type="button" class="btn pgBack" id="cedx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="cedtitle">Gegner bearbeiten</h2>
+ <button type="button" class="btn pgBack" id="cedx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pgH" id="cedtitle">Gegner bearbeiten</h2>
  <div class="ced-b">
   <div class="ced-row"><label data-ui="short">Emoji<input id="cede" maxlength="4"></label><label data-ui="grow">Name<input id="cedn" maxlength="30"></label><label data-ui="wide">Elo<input id="cedelo" type="number" min="400" max="2800" step="50"></label></div>
   <label>Beschreibung<textarea id="cedd" rows="2" maxlength="300"></textarea></label>

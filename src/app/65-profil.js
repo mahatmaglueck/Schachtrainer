@@ -68,8 +68,33 @@ function prHead(D) {
       : src?.act
         ? ` type="button" data-prsrc="${src.act}"`
         : '';
-  const main = D.acts.find(a => a[2]) || D.acts[0],
-    side = prCanFav(D) ? mkStar(D.key, D.n) : '';
+  // Fragt der Gegner nach einer Revanche, kommt erst die Antwort, dann der Start.
+  const frage = D.c && SPV.ask === D.c.id && rvDue().includes(D.c.id),
+    main = !frage && (D.acts.find(a => a[2]) || D.acts[0]),
+    start = main && D.acts.some(a => a[0] === 'play') && spOk(D.c),
+    rest = D.acts.filter(a => a !== main && !(frage && a[0] === 'play')),
+    // Wie am Brett: oben Knöpfe mit Wort und runden Ecken, darunter alles andere als runde Kreise in einer Reihe (René, 27.12.2026).
+    zeile =
+      (frage
+        ? rvYes()
+        : main
+          ? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>`
+          : '') +
+      rest
+        .filter(a => a[0] !== 'look')
+        .map(a => `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`)
+        .join(''),
+    kreise =
+      (start ? prWahl(D.c) : '') +
+      (main?.[0] === 'play' ? bgKnopf('kr') : '') +
+      rest
+        .filter(a => a[0] === 'look')
+        .map(
+          a =>
+            `<button type="button" class="btn kr" data-pract="look" aria-label="${esc(a[1])}" title="${esc(a[1])}">${icon('search')}</button>`,
+        )
+        .join('') +
+      (prCanFav(D) ? mkStar(D.key, D.n) : '');
   return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
@@ -77,26 +102,55 @@ function prHead(D) {
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
- ${D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
- ${
-   main || side
-     ? `<nav class="prActs" aria-label="${esc(D.n)}">${main ? `<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>${main[0] === 'play' ? bgKnopf() : ''}` : ''}${D.acts
-         .filter(a => a !== main)
-         .map(a =>
-           a[0] === 'look'
-             ? `<button type="button" class="btn prSide" data-pract="look" aria-label="${esc(a[1])}" title="${esc(a[1])}">${icon('search')}</button>`
-             : `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`,
-         )
-         .join('')}${side}</nav>`
-     : ''
- }${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink(D.c.id) : ''}`;
+ ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
+ ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : ''}`;
 }
-// Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt. Hier geht es zur Einrichtung.
-const prSettings = () => (view === 'spiel' && SPV.d) || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
-function prSetupLink(id) {
+// Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt: zwei Kreise, jeder Tipp schaltet weiter, darunter der Stand in einer Zeile (René, 27.12.2026).
+const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
+  prNach = (L, x) => L[(L.indexOf(x) + 1) % L.length];
+function prWahl(c) {
   const s = prSettings(),
-    now = [spStep(id) && T('tab.hero'), spColTx(s.col), spTcTx(spUhr(id, s.tc))].filter(Boolean).join(' · ');
-  return `<button type="button" class="pvlink prSetup" data-pract="setup" aria-label="${esc(now + '. ' + spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}">${esc(now)} ${icon('chevron', 'tdRight')}</button>`;
+    uhr = spUhr(c.id, s.tc) || 'off',
+    ohne = uhr === 'off',
+    knopf = (id, attr, name, bild) =>
+      `<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`;
+  return (
+    knopf(
+      'prFarbe',
+      `data-spcol="${prNach(['w', 'b', 'r'], s.col)}"`,
+      stT(['Deine Farbe', 'Your colour']) + ': ' + spColTx(s.col),
+      `<span class="krFarbe ${s.col}" aria-hidden="true"></span>`,
+    ) +
+    // In der Reise steht die Bedenkzeit fest.
+    knopf(
+      'prUhr',
+      spStep(c.id) ? 'disabled' : `data-sptc="${prNach(['off', '5+3', '10+5', '15+10'], uhr)}"`,
+      stT(['Bedenkzeit', 'Time control']) + ': ' + (ohne ? spTcTx(uhr) : spTcHint(uhr)),
+      ohne ? icon('clock') : `<span class="krZeit">${esc(uhr)}</span>`,
+    )
+  );
+}
+function prStand(c) {
+  const s = prSettings(),
+    reise = spStep(c.id);
+  return `<p class="hint" id="prStand" role="status"${reise ? ` data-spstep="${esc(reise.k)}"` : ''}>${esc([reise && T('tab.hero'), spColTx(s.col), spTcTx(spUhr(c.id, s.tc))].filter(Boolean).join(' · '))}</p>${spRival(c)}`;
+}
+function prStandBind(w, D) {
+  const on = (sel, f) => w.querySelectorAll(sel).forEach(b => (b.onclick = () => f(b)));
+  on('[data-spcol]', b => {
+    SPV.w = { ...prSettings(), col: b.dataset.spcol };
+    prPaint(D.key);
+  });
+  on('[data-sptc]', b => {
+    SPV.w = { ...prSettings(), tc: b.dataset.sptc };
+    prPaint(D.key);
+  });
+  on('[data-rvgo]', () => rvAsk(D.c.id));
+  on('[data-rvoff]', b => rvNormal(b.dataset.rvoff));
+  on('[data-rvyes]', () => {
+    rvAnswer(D.c.id, true);
+    rvReady(D.c.id);
+  });
 }
 const prCanFav = D =>
   D.kind !== 'wc' && (D.kind === 'gm' || D.key.startsWith('pp:') || (!!D.c && !D.c.plat && !D.lock));
@@ -268,8 +322,7 @@ function prCardOpen(D, x, from) {
     );
   }
 }
-const prBack = () =>
-  `<button type="button" class="btn pgBack prUp" data-prtab="over">${icon('chevron', 'tdLeft')} <span>${esc(T('pr.tab.over'))}</span></button>`;
+const prBack = () => pgBack('data-prtab="over"', T('pr.tab.over'));
 const prFind = (list, tags = '') =>
   list.length || tags
     ? `<section class="prFind" data-pr="find" aria-label="${esc(T('pr.find'))}">${list.map(x => `<p>${esc(x)}</p>`).join('')}${tags}</section>`
@@ -486,6 +539,7 @@ function prOther(key) {
   const openings = [...(c.ow || []), ...(c.ob || []), ...(c.fav || [])];
   return {
     ...base,
+    q: (!D.lock && !rvLive(c.id) && spInvitation(c)) || D.q,
     tags: base.tags.filter(([, t]) => !openings.some(o => t === o || t.endsWith(': ' + o))),
     c,
     face: HJ_PORT.includes(key === 'schatten' ? 'held' : key) ? '' : c.bot ? icon('user') : esc(c.e || '♟'),
@@ -639,7 +693,8 @@ function prOtherBody(D) {
       [
         'strength',
         T('pr.strength'),
-        (S ? prRow(T('pr.lastn', { n: S.n }), [S.w, S.d, S.l].join(' · '), ((S.w + S.d / 2) / S.n) * 100) : '') +
+        spRec(c) +
+          (S ? prRow(T('pr.lastn', { n: S.n }), [S.w, S.d, S.l].join(' · '), ((S.w + S.d / 2) / S.n) * 100) : '') +
           (n ? prRow(T('pr.record'), w + ' : ' + l, ((w + d / 2) / n) * 100) : '') +
           (acc.length
             ? prRow(
@@ -932,7 +987,10 @@ function prPaint(key, focus) {
     typing = document.activeElement?.id === 'gmQ' ? $('gmQ').selectionStart : null;
   const B = prOtherBody(D),
     pos = prShelf(key),
-    td = box.contains(document.activeElement) ? document.activeElement.dataset.td : null;
+    // Nachgeladenes zeichnet die Seite neu. Der Fokus bleibt auf demselben Bedienelement.
+    f = box.contains(document.activeElement) ? document.activeElement : null,
+    f1 = f && Object.entries(f.dataset)[0],
+    fk = f?.id ? '#' + CSS.escape(f.id) : f1 ? `[data-${f1[0]}="${CSS.escape(f1[1])}"]` : '';
   if (PRT[key] !== 'games' || !B.games) PRT[key] = 'over';
   tdShelfSave(box, pos);
   box.innerHTML =
@@ -943,7 +1001,7 @@ function prPaint(key, focus) {
   w.setAttribute('aria-labelledby', 'prName');
   prBind(w, D, B);
   tdShelfOpen(box, pos);
-  if (td && !focus) box.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({ preventScroll: true });
+  if (fk && !focus) box.querySelector(fk)?.focus({ preventScroll: true });
   if (D.kind === 'gm' && D.games) {
     if (GM_LISTS.has(D.id)) gmListPaint(D.id);
     else gmListLoad(D.id);
@@ -972,17 +1030,29 @@ function cpOpen(key, tab = 'over', from = null) {
   if ($('cpw')?.__done) $('cpw').__close();
   const seq = ++prSeq;
   const row = document.activeElement?.dataset?.spc;
-  hjPage('cpw', '', '', () => {
-    if (prSeq === seq) prKey = null;
-    // Merken oder Archivieren zeichnet die Liste darunter neu. Der Fokus findet trotzdem zur Zeile zurück.
-    if (row)
-      setTimeout(() => {
-        if (document.activeElement === document.body || document.activeElement?.closest('#cpw'))
-          $('spsetup')
-            .querySelector(`[data-spc="${CSS.escape(row)}"]`)
-            ?.focus({ preventScroll: true });
-      }, 0);
-  });
+  // Zurück führt zur angetippten Kachel, auch wenn der Browser sie beim Antippen nicht fokussiert (Safari).
+  const kachel = from?.td && document.querySelector(`[data-td="${CSS.escape(from.td)}"]`);
+  hjPage(
+    'cpw',
+    '',
+    '',
+    quiet => {
+      // Ohne Antwort zurück heißt: heute nicht. Danach steht dort wieder „Spielen“.
+      if (!quiet && SPV.ask === key) rvAnswer(key, false);
+      if (prSeq === seq) prKey = SPV.ask = null;
+      // Merken oder Archivieren zeichnet die Liste darunter neu. Der Fokus findet trotzdem zur Zeile zurück.
+      if (row)
+        setTimeout(() => {
+          if (document.activeElement === document.body || document.activeElement?.closest('#cpw'))
+            $('spsetup')
+              .querySelector(`[data-spc="${CSS.escape(row)}"]`)
+              ?.focus({ preventScroll: true });
+        }, 0);
+    },
+    null,
+    kachel || document.activeElement,
+  );
+
   PRT[key] = tab;
   prKey = key;
   prPaint(key);
@@ -1032,6 +1102,7 @@ function prBind(w, D, B) {
     wmGame(chpEvent(D.id), CHP.games.get(D.id).games[i]);
   });
   if (D.kind === 'wc') chpArts(w, D.id);
+  prStandBind(w, D);
   on('[data-prtrain]', b => prTrain(D, b.dataset.prtrain, w));
   on('[data-prload]', () => prLoad(D));
   on('[data-prgame]', b => {
@@ -1077,7 +1148,7 @@ function prBind(w, D, B) {
     }
     goTab('spielen');
     spSelEnter('list');
-    spSetup(null);
+    spSetup();
     SPV.grp = 'spezial';
     spRender();
     const open = document.querySelector('[data-spbuild=import]');
@@ -1089,10 +1160,6 @@ function prBind(w, D, B) {
   on('[data-pract]', b => {
     const k = b.dataset.pract;
     if (k === 'chpbuild') return chpBuild(D);
-    if (k === 'wcgo') {
-      close();
-      return wcReady(D.key);
-    }
     if (k === 'look') {
       // Erst die letzten Partien holen und auswerten, danach führt „Analyse“ in die Liste.
       if (prPublic(D.c) && !PR_GAMES.get(D.key)?.games) prLoad(D);
@@ -1121,6 +1188,8 @@ function prBind(w, D, B) {
       if (prPublic(D.c) && !PR_GAMES.has(D.key)) prLoad(D);
       return;
     }
+    // Kein Umweg über eine Einrichtung. Nur wer gerade eine Revanche anbietet, fragt vorher.
+    if (k === 'play' && rvAsks(D.c.id)) return rvAsk(D.c.id);
     close();
     try {
       closePicker();
@@ -1142,8 +1211,7 @@ function prBind(w, D, B) {
       hjToast(stT(['Dein Trainer: ', 'Your coach: ']) + D.n);
       return;
     }
-    // Kein Umweg über die Einrichtung. Nur wer gerade eine Revanche anbietet, fragt vorher.
-    if (k === 'play' && spOk(D.c) && !rvAsks(D.c.id)) {
+    if (k === 'play') {
       const from = PRT.from,
         { col, tc } = prSettings();
       return spGuard(() => {
@@ -1152,20 +1220,6 @@ function prBind(w, D, B) {
         // Zurück geht es zu der Karte, von der man kam.
         if (from?.key === D.key) SPV.back = from;
       });
-    }
-    if (k === 'play' || k === 'setup') {
-      // Aus einer Reihe in „Spielen“ geöffnet: „Zur Übersicht“ führt zu dieser Karte zurück.
-      // Schon gewählte Farbe und Bedenkzeit gelten auch für den neuen Gegner.
-      const from = PRT.from,
-        had = view === 'spiel' && SPV.d;
-      goTab('spielen');
-      spSetup(D.c.id);
-      if (had) {
-        Object.assign(SPV.d, { col: had.col, tc: had.tc });
-        spRender();
-      }
-      if (from?.key === D.key) SPV.back = from;
-      return;
     }
   });
 }
@@ -1189,6 +1243,8 @@ function prTrain(D, k, w) {
     return;
   }
   guard(async () => {
+    // Aus „Trainieren“ geöffnet: Zurück führt es wieder auf diese Seite.
+    if (view === 'training') TR.back = { td: 'free-gegner', y: window.scrollY, all: TR.offen, cp: D.key };
     ls.set('ot-gegner', D.c.id);
     ls.set('ot-usub', 'gegner');
     setView('gegner');
@@ -1326,7 +1382,7 @@ function prMineBody() {
             ? T('grow.total')
             : T('profile.stats'),
         { ic: 'flame', n: streak || trained || '' },
-        () => [$('tvStats')],
+        () => [$('tvStats'), $('tvDevelopment')],
       ],
       ...(stgCur() >= 2
         ? [
@@ -1351,66 +1407,6 @@ function prTab(tab) {
   nav.innerHTML = PV.on ? prBack() : '';
   if (PV.on) nav.firstElementChild.onclick = pvBack;
 }
-/* Deine Übungen: was deine Partien und dein Verlauf gerade nahelegen, dazu deine Entwicklung und dein Trainer. */
-function prMineTasks() {
-  const opt = Object.fromEntries(trainingOptions().map(o => [o[0], o])),
-    R = egRes(),
-    e = endNext(true),
-    theme = tvDefaultTheme(tvPuzzleRating()),
-    stage = stgCur();
-  const go = {
-    own: opt.own[4],
-    tac: () => {
-      TC.own = null;
-      TC.inject = null;
-      TC.mt = null;
-      TC.state = 'idle';
-      TC.p = null;
-      tvGo('tac:' + theme);
-    },
-    end: () => {
-      EG.i = ENDG.indexOf(e);
-      ls.set('ot-egi', String(EG.i));
-      tvGo('end');
-    },
-  };
-  const cards = prTasks([
-    ['own', trOptions().find(o => o.id === 'free-own').art, opt.own[2], T('kz.retry')],
-    ...(stage >= 2 ? [['tac', artTheme(theme), tvTheme(theme), T('sub.tactics')]] : []),
-    ...(stage >= 4 ? [['end', biEnd(e.fen), trRaw(e.t), T('sub.endgames')]] : []),
-  ]);
-  return { go, cards };
-}
-// Den Plan des Tages legt erst „Heute“ an, wenn alle Daten da sind. Das Profil liest ihn nur und schreibt nichts.
-function prPlan() {
-  let P = null;
-  try {
-    P = JSON.parse(ls.get('ot-today', 'null'));
-  } catch (e) {
-    stErr(e);
-  }
-  return P?.v === 2 && P.d === hjToday() && Array.isArray(P.tasks) ? lpBudget(P.tasks, P.first).map(tdText) : null;
-}
-// Die nächste Aufgabe ist eine Karte unter „Üben“, vor allen anderen. Oben im Profil steht nur, was geschafft ist.
-function prNextCard() {
-  const tasks = prPlan(),
-    t = tasks?.find(t => !t.done);
-  if (tasks && !t) return null;
-  return {
-    id: 'train-next',
-    attr: 'data-prtrain="next"',
-    art: t ? tdTaskArt(t) : { face: coach().id },
-    t: t ? t.t : stT(['Training beginnen', 'Start training']),
-    r: T('today.next').replace(/[\s:：]+$/, ''),
-  };
-}
-function prNextGo() {
-  const shown = prPlan()?.find(t => !t.done);
-  // Hat sich der Plan seitdem geändert, zeigt „Heute“ den neuen.
-  const now = shown && tdPlan().tasks.find(t => !t.done);
-  if (now?.id === shown?.id && now) return tdRun(() => trainingLaunch(now));
-  tdGoPlan();
-}
 function prMine() {
   const g = $('tvgrid'),
     el = $('prMine');
@@ -1420,7 +1416,6 @@ function prMine() {
   const D = prMineData(),
     B = prMineBody(),
     all = TV.data?.games || [],
-    X = prMineTasks(),
     pos = prShelf('me'),
     td = el.contains(document.activeElement) ? document.activeElement.dataset.td : null;
   g.innerHTML = prHead(D);
@@ -1428,14 +1423,6 @@ function prMine() {
     ...all.slice(0, PR_FEW).map(prOwnCard),
     all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.accounts') },
   ];
-  // Entwicklung steht vorn beim Üben: Sie begründet, was als Nächstes dran ist.
-  const dev = {
-    id: 'dev',
-    t: T('profile.development'),
-    r: T('profile.next'),
-    art: { face: 'held' },
-    nodes: () => [$('tvDevelopment')],
-  };
   const co = coach(),
     m = tdMentor(),
     mentor = {
@@ -1447,9 +1434,7 @@ function prMine() {
       body: m.id !== co.id ? `<p>${esc(T('path.role', { n: m.n }))}</p>` : '',
       nodes: () => [$('tvcosel'), $('tvhello')],
     };
-  const open = x => ({ ...x, attr: 'data-prcard="' + x.id + '"' });
-  const next = prNextCard();
-  B.tasks = [...(next ? [next] : []), ...X.cards.slice(0, 1), open(dev), ...X.cards.slice(1), open(mentor)];
+  B.cards.push(mentor);
   tdShelfSave(el, pos);
   el.innerHTML = prGrow() + B.over + prRows('me', B);
   prGrowBind(el);
@@ -1459,13 +1444,9 @@ function prMine() {
       (b.onclick = () =>
         prCardOpen(
           D,
-          [...B.cards, dev, mentor].find(x => x.id === b.dataset.prcard),
+          B.cards.find(x => x.id === b.dataset.prcard),
           b,
         )),
-  );
-  el.querySelectorAll('[data-prtrain]').forEach(
-    b =>
-      (b.onclick = () => (b.dataset.prtrain === 'next' ? prNextGo() : trainingLaunch({ go: X.go[b.dataset.prtrain] }))),
   );
   el.querySelectorAll('[data-prgame]').forEach(
     b =>

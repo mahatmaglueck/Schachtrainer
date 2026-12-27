@@ -580,7 +580,7 @@ function olFinish() {
   TV.sk = null;
   tdEvent('opening', { name: o.name, side: o.side, count: o.count, stage: o.stage, passed: rec.passed });
   if (rec.passed) hjCount('line');
-  renderRepList();
+  olNextPaint();
   olStatus();
   msg('');
 }
@@ -664,47 +664,11 @@ function lineDone(clean) {
   } catch (e) {
     stErr(e);
   }
-  renderRepList();
+  olNextPaint();
 }
 
-function renderRepList() {
-  if (!$('replist')) return;
-  const m = lmGet(),
-    mark = (e, f) => {
-      if (!e) return f;
-      const seg = Object.values(e.learning || {}),
-        recall = seg.some(x => (x.days || []).length),
-        guided = seg.some(x => x.guided),
-        label = recall
-          ? olT('Abschnitt selbstständig geschafft', 'Section completed independently')
-          : guided
-            ? olT('Mit Unterstützung geübt', 'Practised with support')
-            : e.learning
-              ? olT('Mit Erklärung angesehen', 'Viewed with explanations')
-              : olT('Frühere Übung gespeichert', 'Previous practice saved');
-      return `<span class="chkd" data-ui="background" style="--ui-background:${recall ? ART.success : guided ? ART.gold : ART.info}" title="${esc(label)}">${icon('check')}</span>`;
-    };
-  const curRep = view == 'auto' ? REP.findIndex(r => r.line === line) : -1;
-  $('replist').innerHTML =
-    REP.map((r, i) => {
-      const e = m[r.line.name];
-      return `<button class="chr eg${i == curRep ? ' on' : ''}" data-r="${i}"><span class="ce">${mark(e, r.side == 'w' ? '♔' : '♚')}</span><span><b>${esc(trRaw(r.line.name))}</b><small>${esc(T(r.side == 'w' ? 'tv.l.white' : 'tv.l.black'))} · ${srsDue(e) ? `<span class="srsd">${esc(srsLbl(e))}</span>` : esc(srsLbl(e))}${e ? ' · ' + esc(olProgress(e, r)) : ''}</small></span></button>`;
-    }).join('') +
-    `<button class="chr eg${view == 'man' ? ' on' : ''}" data-r="custom"><span class="ce">${view == 'man' ? mark(m[line.name], icon('edit')) : icon('edit')}</span><span><b>${view == 'man' ? esc(line.name) : 'Individuell'}</b><small>${view == 'man' ? 'aus dem Katalog · tippen zum Ändern' : `Eine der ${DATA.reduce((a, d) => a + d.lines.length, 0)} Varianten aus dem Katalog wählen`}</small></span></button>`;
-  $('replist')
-    .querySelectorAll('.chr')
-    .forEach(
-      b =>
-        (b.onclick = () => {
-          ksZu();
-          const v = b.dataset.r;
-          if (v == 'custom' && view == 'man') return pickOpen(true);
-          $('rep').value = v;
-          $('rep').onchange();
-          if (v != 'custom') window.scrollTo({ top: 0, behavior: 'smooth' });
-        }),
-    );
-  const learned = REP.filter(r => m[r.line.name] && m[r.line.name].n > 0).length;
+// Der goldene Knopf neben den Kreisen: die nächste Lektion.
+function olNextPaint() {
   const next = olSpec(),
     bt = $('olNext');
   bt.classList.toggle('hide', !next);
@@ -712,7 +676,4 @@ function renderRepList() {
     bt.textContent = olStage(next) + ' · ' + trRaw(next.name);
     bt.onclick = () => olStart(next);
   }
-  const due = srsCount();
-  $('ostat').innerHTML =
-    `<b>${esc(olT('Repertoire: {n} Varianten kennengelernt', 'Repertoire: {n} openings explored').replace('{n}', learned))}</b> · ${due ? `<span class="srsd">${esc(T('srs.today', { n: due }))}</span>` : esc(T('srs.none'))}`;
 }

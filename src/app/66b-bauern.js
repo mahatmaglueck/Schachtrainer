@@ -171,7 +171,7 @@ const bsMine = k => {
   const c = HJ.s.bs?.[k];
   return c ? T('bs.mine', { n: c.n, w: c.w }) : '';
 };
-function bsPage(back = trFrom()) {
+function bsPage(back = T('sub.openings')) {
   const w = hjPage(
     'bsW',
     esc(T('bs.t')),
@@ -292,7 +292,6 @@ async function bsGame(g, k, home) {
         (() => {
           TR.back = { td: 'bauern', y: 0 };
           goTab('train');
-          bsPage();
           bsOpen(k);
         }),
     });

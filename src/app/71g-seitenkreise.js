@@ -60,7 +60,17 @@ function ksEroeffnung() {
             .querySelector(`[data-c=${side === 'w' ? 'b' : 'w'}]`)
             .click(),
       },
-    { k: 'rep', ic: 'book', t: T('train.repertoire'), n: srsCount(), feld: 'repFeld' },
+    {
+      k: 'rep',
+      ic: 'book',
+      t: T('sub.openings'),
+      n: srsCount(),
+      f: () =>
+        lwPage(
+          REP.findIndex(r => r.line === line),
+          null,
+        ),
+    },
     view === 'man' && { k: 'katalog', ic: 'edit', t: trRaw('Individuell') + ' · ' + trRaw('Ändern'), feld: 'pickbody' },
     ...(kurs?.taten || []),
     neu && { k: 'weiter', gold: true, t: $('olNext').textContent, f: () => $('olNext').click() },
@@ -167,15 +177,15 @@ function ksNeu(k) {
     k0.apply(this, arguments);
     ksPaint();
   };
-  for (const name of ['draw', 'renderRepList', 'renderGegner']) {
-    const f0 = { draw, renderRepList, renderGegner }[name],
+  for (const name of ['draw', 'olNextPaint', 'renderGegner']) {
+    const f0 = { draw, olNextPaint, renderGegner }[name],
       f = function () {
         const r = f0.apply(this, arguments);
         ksPaint();
         return r;
       };
     if (name === 'draw') draw = f;
-    else if (name === 'renderRepList') renderRepList = f;
+    else if (name === 'olNextPaint') olNextPaint = f;
     else renderGegner = f;
   }
 }

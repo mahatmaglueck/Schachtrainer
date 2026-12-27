@@ -65,7 +65,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>cpOpen('wc:sindarov'));await w.locator('.cpname').waitFor();assert.deepEqual([await w.locator('[data-chpgame],[data-prcard],.tdGroup,[data-pract=chpbuild]').count(),(await w.innerText()).includes(await T('gm.nogames'))],[0,true],'Ohne Partien'+at);await zu()
   await p.evaluate(()=>{CHP.list.find(c=>c.id==='tal').games=9;cpOpen('wc:tal')});await w.locator('.cpname').waitFor();assert.equal(await w.locator('[data-pract=chpbuild]').count(),0,'Zu wenig Partien zum Nachbauen'+at);await zu();await p.evaluate(()=>{CHP.list.find(c=>c.id==='tal').games=21})
   // Lebende und Spasski: Seite und Partien ja, nachbauen und Hinweis nein
-  for(const id of ['carlsen','spassky']){await p.evaluate(id=>cpOpen('wc:'+id),id);await w.locator('[data-chpgame]').first().waitFor();assert.equal(await w.locator('[data-pract=chpbuild],[data-pract=play],[data-pract=wcgo],.prReal').count(),0,id+' ist kein Gegner'+at);await fits('#cpw',id);if(id==='carlsen')await shot('carlsen');await zu()}
+  for(const id of ['carlsen','spassky']){await p.evaluate(id=>cpOpen('wc:'+id),id);await w.locator('[data-chpgame]').first().waitFor();assert.equal(await w.locator('[data-pract=chpbuild],[data-pract=play],.prReal').count(),0,id+' ist kein Gegner'+at);await fits('#cpw',id);if(id==='carlsen')await shot('carlsen');await zu()}
   // Der Hinweis steht bei nachgebauten Großmeistern, nicht bei anderen Spielern.
   assert.deepEqual(await p.evaluate(()=>{ls.set('ot-gmlist',JSON.stringify({t:Date.now(),p:['magnuscarlsen','irgendein_gm']}));return[pfIsGm({site:'wm',n:'Fischer'}),pfIsGm({site:'chesscom',n:'Hikaru'}),pfIsGm({site:'chesscom',n:'Irgendein_GM'}),pfIsGm({site:'chesscom',n:'nachbar7'}),pfIsGm({site:'lichess',n:'Hikaru'}),pfAccount('Carlsen, Magnus'),pfGm('carlsen',['magnuscarlsen']).length]}),[true,true,true,false,false,null,0],'Wer den Hinweis bekommt'+at)
   // Andere Spieler zeigen ihr Vorbild ebenso
@@ -73,7 +73,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>cpOpen('nc:1'));await w.locator('.cpname').waitFor();assert.equal(await w.locator('[data-prcard=like]').count(),0);await zu()
   // Suche: auch ohne Engine, mit und ohne Akzent
   await p.route(/^https:\/\/(lichess\.org|api\.chess\.com)\//,r=>r.fulfill({status:404,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{}'}))
-  await p.evaluate(()=>{const real=api;api=async(u,o)=>u.startsWith('/api/gm?')?{ready:false,players:[],state:'off'}:real(u,o);goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';spRender();SPV.eng='ok';spEngPaint();spBuildOpen(document.querySelector('[data-spbuild=import]'))})
+  await p.evaluate(()=>{const real=api;api=async(u,o)=>u.startsWith('/api/gm?')?{ready:false,players:[],state:'off'}:real(u,o);goTab('spielen');spSetup();SPV.grp='spezial';SPV.eng='ok';spRender();SPV.eng='ok';spEngPaint();spBuildOpen(document.querySelector('[data-spbuild=import]'))})
   const suche=async q=>{await p.locator('#personw #bname').fill(q);await p.locator('#personw #bname').press('Enter');await p.waitForFunction(()=>PF.groups&&Object.values(PF.groups).every(g=>g.done));return p.locator('#bfound [data-chp]').evaluateAll(L=>L.map(b=>b.dataset.chp))}
   assert.deepEqual([await suche('jose capa'),await suche('fischer'),await suche('niemand')],[['capablanca'],['fischer'],[]],'Suche'+at)
   // Verzeichnis: oben alle Weltmeister der Reihe nach, der Weg führt auf die Seite

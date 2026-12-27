@@ -42,7 +42,7 @@ module.exports=async function grandmasters(browser,out){
      if(u.endsWith('/save'))return{path:'Schachtrainer/Großmeister/Kasparov, Garry/Partie.pgn'}
      return g
     }
-    engHint=()=>{SPV.eng='ok'};goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';spRender()
+    engHint=()=>{SPV.eng='ok'};goTab('spielen');spSetup();SPV.grp='spezial';SPV.eng='ok';spRender()
     SPV.eng='ok';spEngPaint();spBuildOpen(document.querySelector('[data-spbuild=import]'))
    },game)
    await p.locator('#personw #bname').fill('kasparov');await p.locator('#personw #bname').press('Enter')
@@ -170,7 +170,7 @@ module.exports=async function grandmasters(browser,out){
    if(full){
     // Ohne FIDE-Liste steht der Grund da, die Chess.com-Konten bleiben
     for(const [state,text] of [['empty',/Einstellungen → Schachtrainer/],['old',/neuere Schachtrainer Engine/],['off',/nicht erreichbar/]]){
-     await p.evaluate(s=>{goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';spRender();window.gmState=s;PF.q='';PF.cache.clear();spBuildOpen(document.querySelector('[data-spbuild=import]'))},state)
+     await p.evaluate(s=>{goTab('spielen');spSetup();SPV.grp='spezial';SPV.eng='ok';spRender();window.gmState=s;PF.q='';PF.cache.clear();spBuildOpen(document.querySelector('[data-spbuild=import]'))},state)
      await p.locator('#bname').fill('hikaru');await p.locator('#bname').press('Enter')
      await p.locator('[data-gmstate='+state+']').waitFor();assert.match(await p.locator('[data-gmstate]').innerText(),text)
      await p.locator('#bgall').click();await p.locator('#bfound [data-gmstate='+state+']').waitFor()

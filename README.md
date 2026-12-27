@@ -34,9 +34,9 @@
 **Heute** stellt dir ein kurzes Training zusammen, passend zu deiner Spielstärke. Unter **Trainieren** suchst du selbst aus:
 
 - **Taktik** mit 2, 3, 5 oder 8 Zügen. Jeden Monat kommen frische Rätsel aus der freien Lichess-Sammlung dazu.
-- **Eröffnungen**, 59 Varianten in kurzen Abschnitten, mit Wiederholung nach Tagen.
+- **Eröffnungen**, 59 Varianten in kurzen Abschnitten, mit Wiederholung nach Tagen. Für vier davon führt ein Weg weiter bis ins Endspiel.
 - **Endspiele**, Schritt für Schritt gelehrt, mit exaktem Urteil.
-- **Bauernstrukturen, Grundsätze und Lernpfad** für alles dazwischen.
+- **Bauernstrukturen und Grundsätze** für alles dazwischen.
 - **Weltmeisterschaften seit 1886** zum Nachspielen.
 - **Du spielst wie …** Welchem der 23 Weltmeister ähnelt dein Stil? Jeder hat eine eigene Seite mit seinen Partien. Zehn Legenden von Steinitz bis Fischer lassen sich als Gegner nachbauen (mit der Engine).
 

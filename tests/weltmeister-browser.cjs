@@ -14,7 +14,7 @@ async function seite(browser,width,height,lang,nc){
  await p.route('**/frame*',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replace('"rt":"test"','"rt":"test",'+JSON.stringify(nc).slice(1,-1))})})
  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);return{p,errors}
 }
-const karte=async p=>{await p.locator('#sw [data-v=train]').click();await p.locator('#trAll').click();await p.locator('#trPhases [data-td=bauern]').waitFor();return p.locator('#trPhases [data-td=wm]')}
+const karte=async p=>{await p.locator('#sw [data-v=train]').click();await p.locator('#trAll').click();await p.locator('#trPhases [data-td=lernpfad]').waitFor();return p.locator('#trPhases [data-td=wm]')}
 async function one(browser,out,width,height,lang){
  const at=' bei '+lang+' '+width,{p,errors}=await seite(browser,width,height,lang,{wm:59});let kaputt=true
  const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),shot=x=>out&&p.screenshot({path:path.join(out,`weltmeister-${x}-${lang}-${width}.png`),fullPage:true})

@@ -84,8 +84,7 @@ function chpData(key) {
     ready = b?.status === 'ready',
     acts = [];
   const duel = wcNow()?.id === c.id;
-  if (duel) acts.push(['wcgo', T('rv.see'), true]);
-  if (ready) acts.push(['play', T('pr.play'), !duel]);
+  if (duel || ready) acts.push(['play', T('pr.play'), true]);
   if (WC_DUEL.some(x => x.id === c.id) && c.games >= 10 && (!b || b.status === 'error'))
     acts.push(['chpbuild', T('find.build'), !duel]);
   return {
@@ -94,14 +93,15 @@ function chpData(key) {
     kind: 'wc',
     n: c.n,
     sub: T('chp.since', { y: c.y }),
-    elo: 0,
+    // Wer dich gerade herausfordert, spielt mit angepasster Stärke.
+    elo: duel ? spOpp(key).elo : 0,
     pic: '',
     face: icon('crown'),
     scene: BILD_WM.includes(c.id) ? 'wm-' + c.id : '',
     tags: [],
     games: c.games,
     state: b && !ready && b.status !== 'error' ? spBotState(b) : '',
-    c: ready ? allOpp().find(x => x.id === 'b' + b.id) : undefined,
+    c: duel ? spOpp(key) : ready ? allOpp().find(x => x.id === 'b' + b.id) : undefined,
     source: c.games ? { n: 'PGN Mentor' } : null,
     acts,
     real: !!b || acts.length > 0,

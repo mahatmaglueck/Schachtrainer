@@ -1,11 +1,12 @@
 /* ================= Kopf am Brett =================
-   Jede Brettansicht hat denselben Kopf in einer Zeile: links der Pfeil zurück, in der Mitte Titel und Stand, rechts der Fokusknopf
-   (docs/design.md, „Rückweg am Brett“). Wohin der Pfeil führt, steht in title und für Vorleseprogramme im Knopf.
+   Jede Brettansicht hat denselben Kopf in einer Zeile: links der Pfeil zurück wie auf jeder Seite, in der Mitte Titel und Stand, rechts der Fokusknopf
+   (docs/design.md, „Rückweg am Brett“). Wohin er führt, steht in title und für Vorleseprogramme im Namen.
    Es gibt immer nur einen Titel: #otitle und #oprogtx ziehen in den sichtbaren Kopf um und beim Verlassen zurück. */
 function bdBack(button, label) {
   button.classList.add('btn', 'bdBack');
   button.title = label;
-  button.innerHTML = icon('chevron', 'tdLeft') + '<span class="vh">' + esc(label) + '</span>';
+  button.setAttribute('aria-label', pgZiel(label));
+  button.innerHTML = pgIn();
 }
 function bdHeadClear() {
   const title = $('bdTitle');
@@ -26,7 +27,6 @@ function bdHead(back) {
   title.append(...(view === 'game' ? [$('ztitletx'), $('zevaltx')] : [$('otitle'), $('oprogtx')]));
   back.after(title);
 }
-bdBack($('spsetx'), trRaw('Zur Übersicht'));
 bdBack($('spback'), trRaw('Zur Spielauswahl'));
 /* Nichts zweimal sagen: Steht der Name der Aufgabe schon im Titel oder beginnt der Trainer mit der Farbe am Zug, entfällt die Zeile. */
 function bdDoppelt() {

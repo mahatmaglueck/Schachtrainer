@@ -23,7 +23,7 @@ module.exports=async function order(browser,out){
      }
      return a0(u,o)
     }
-    SP.bots=mkBots.slice();goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';SPV.d.c='b1';spRender()
+    SP.bots=mkBots.slice();goTab('spielen');spSetup();SPV.grp='spezial';SPV.eng='ok';spRender()
    })
    // Eine Zeile öffnet die Karte des Gegners, dort sitzen Stern, Archiv und Löschen. Escape führt zur selben Zeile zurück.
    const open=async id=>{await p.locator('#spsetup [data-spc='+id+']').click();await p.locator('#cpw .prHead').waitFor()},back=async()=>{await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#cpw').classList.contains('hide'))}
@@ -33,14 +33,14 @@ module.exports=async function order(browser,out){
    assert.equal(await p.evaluate(()=>document.activeElement.dataset.mkfav),'b3','Fokus bleibt am Knopf')
    assert.equal(await p.locator('#cpw [data-mkfav=b3]').getAttribute('aria-pressed'),'true');assert.equal((await p.locator('#cpw [data-mkdel=b3]').innerText()).trim(),'Löschen')
    await back();await p.waitForFunction(()=>document.activeElement.dataset.spc==='b3');assert.equal((await names())[0],'b3')
-   await fits('#spsetup .spmanage','Einrichtung');await fits('#spsetup .sppend','Gescheiterter Import');await shot('favorit')
+   await fits('#spsetup','Liste');await fits('#spsetup .sppend','Gescheiterter Import');await shot('favorit')
    assert.notEqual(await p.locator('.favOn').first().evaluate(e=>getComputedStyle(e).fill),'none','Stern in der Liste gefüllt')
    await p.locator('[data-spg=fav]').click();assert.deepEqual(await names(),['b3'])
    await open('b3');await p.locator('#cpw [data-mkfav=b3]').click();await back();assert.equal(await p.locator('[data-spg=fav]').count(),0,'Letzter Favorit weg, Reiter weg')
-   assert.equal(await p.locator('[data-spg=spezial]').getAttribute('aria-pressed'),'true')
+   assert.equal(await p.locator('[data-spg=reise]').getAttribute('aria-pressed'),'true');await p.locator('[data-spg=spezial]').click()
    // Archiv: ausgeblendet, aufklappbar, zurückholbar
    await open('b2');await p.locator('#cpw [data-mkarch=b2]').click();await back()
-   assert.ok(!(await names()).includes('b2'));assert.notEqual(await p.evaluate(()=>SPV.d.c),'b2')
+   assert.ok(!(await names()).includes('b2'))
    assert.match(await p.locator('#splive').textContent(),/Bert ist archiviert/)
    await p.locator('[data-sparch]').click();await open('b2')
    assert.match(await p.locator('#cpw [data-mkarch=b2]').innerText(),/Wiederherstellen/);await back();await p.locator('[data-sparch]').scrollIntoViewIfNeeded();await shot('archiv')
@@ -68,7 +68,7 @@ module.exports=async function order(browser,out){
    await fits('#cpw .ced-b','Profil');await p.locator('#cpw [data-pr=manage]').scrollIntoViewIfNeeded();await shot('profil')
    await p.locator('#cpw [data-mkdel=b3]').click();await p.locator('#askw [data-yes]').click();await p.waitForFunction(()=>document.querySelector('#cpw').classList.contains('hide'))
    assert.deepEqual(await p.evaluate(()=>[document.body.classList.contains('modal-on'),document.querySelector('main').inert,ls.get('ot-favs','')]),[false,false,'[]'])
-   await p.locator('[data-spg=reise]').click();assert.equal(await p.locator('#spsetup .spcfg [data-mkfav]').count(),1);assert.equal(await p.locator('#spsetup .spcfg :is([data-mkdel],[data-mkarch])').count(),0)
+   await p.locator('[data-spg=reise]').click();await open('lotte');assert.equal(await p.locator('#cpw [data-mkfav]').count(),1);assert.equal(await p.locator('#cpw :is([data-mkdel],[data-mkarch])').count(),0);await back()
    assert.doesNotMatch(await p.locator('#spsetup').innerText(),/\bmk\.[a-z]|undefined/)
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
    assert.deepEqual(errors,[])

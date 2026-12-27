@@ -12,7 +12,7 @@ const RULES=[
  [/^(bauern|bs-|lws-plan)/,'bauern'],
  [/^(inbox|study-(take|hold|mate)$|end-|trip-[1-6]$|clock|train-end|lws-end|task-end)/,'puzzle'],
  [/^(free-own|train-own|mist-|gr-|pick-free-own)/,'kraft'],
- [/^(free-(auto|endspiel|gegner)|lernpfad|lpStart|lpProbe|classRule|moves-gm|speed|daily|week|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
+ [/^(free-(endspiel|gegner)|lernpfad|lpStart|lpProbe|classRule|moves-gm|speed|daily|week|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
  [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|lpStart-due|course-n)$/,'zahl'],
  [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch|suche|reise|frieden|wache)$/,'ziel'],
  [/^(rival|episode|ep-|bot-|coach|dev|vg-learn|mini-|calendar$)/,'portrait'],
@@ -55,7 +55,7 @@ async function one(browser,out,width,height,theme){
    window.TVD={games:[g(1,'Lotte (≈600)','trainer','Italian Game'),g(2,'Vera','trainer','Scotch Game')],tac:{n:20,rating:1030,themes:{}},srv:{backend:'none'}};TV.data=TVD;const a=api;api=(u,o)=>u==='/api/insights'?Promise.resolve(TVD):u.startsWith('/api/mistakes')?Promise.resolve([]):u.startsWith('/api/gm?')?Promise.resolve({ready:true,players:[{id:1,games:5}]}):a(u,o);window.__SERVER=true})
   await p.evaluate(()=>goTab('heute'));await p.locator('[data-td=inbox]').waitFor();await grab('Heute','#today .tdCard');if(width<851)await gleich('Heute','#today .tdCard');masse.clear();await shot('heute')
   await p.evaluate(()=>goTab('train'));await p.locator('#trPick').waitFor();await grab('Trainieren','#trPick .tdCard');await gleich('Trainieren','#trPick .tdCard');await p.locator('#trAll').click();await p.locator('[data-td=moves-gm]').waitFor();await grab('Alle Übungen','#trAllW .tdCard');await gleich('Alle Übungen','#trAllW .tdCard');await shot('alle')
-  await p.evaluate(()=>{pgClear();lwPage()});await grab('Lernpfad','#lwW .miList li','lw');await p.evaluate(()=>lwOpen(0));await grab('Eine Eröffnung','#lwOne .miList li','lws-');await p.evaluate(()=>{pgClear();bsPage()});await grab('Bauernstrukturen','#bsW .miList li','bs-')
+  await p.evaluate(()=>{pgClear();lwPage()});await grab('Eröffnungen','#lwW .lwList>li','lw');await p.evaluate(()=>lwPage(0));await grab('Eine Eröffnung','#lwW [open] .miList li','lws-');await p.evaluate(()=>{pgClear();bsPage()});await grab('Bauernstrukturen','#bsW .miList li','bs-')
   await p.evaluate(()=>{pgClear();const x={fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2',pre:'b8c6',mine:'d2d3',best:'f1c4',t:'hang',loss:20,opp:'Lotte',ply:4,day:hjToday()};HJ.s.gr={g:1,r:{2:{n:1,g:1,day:hjToday(),d:1,x:[x]}}};MISTS.by={hang:[x],mate:[{...x,t:'mate'}],mated:[{...x,t:'mated'}],other:[{...x,t:'other'}]};mistPage()});await grab('Deine Fehler','#mistW .miList li','mist-');await shot('fehler');await p.evaluate(()=>{pgClear();grPage(2)});await grab('Grundsatz','#grW .miList li','gr-')
   await p.evaluate(()=>{pgClear();HJ.s.gr=null;goTab('spielen')});await p.locator('[data-td=resume]').waitFor();await grab('Spielen','#spside .tdCard');await gleich('Spielen','#spside .tdCard')
   await p.evaluate(()=>goTab('held'));await p.locator('#jrSide').waitFor();await p.locator('#hview .tdCard .tdArt').first().waitFor();await grab('Reise','#hview .tdCard');await gleich('Reise','#hview .tdCard')
