@@ -43,7 +43,7 @@ namespace {
 	require __DIR__ . '/../lib/Listener/UserDeletedListener.php';
 	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Nutzer gelöscht: ' . $what); } }
 	$db = new OCP\IDBConnection(); $log = new Psr\Log\LoggerInterface(); $pdo = $db->pdo;
-	foreach (['st_games' => 'user_id', 'st_bots' => 'user_id', 'st_pres' => 'user_id', 'st_game_notes' => 'owner_uid'] as $t => $c) {
+	foreach (['st_games' => 'user_id', 'st_bots' => 'user_id', 'st_pres' => 'user_id', 'st_human' => 'user_id', 'st_game_notes' => 'owner_uid'] as $t => $c) {
 		$pdo->exec("CREATE TABLE $t ($c TEXT)"); $pdo->exec("INSERT INTO $t VALUES ('anna'), ('anna'), ('Anna2'), ('ben')");
 	}
 	$pdo->exec('CREATE TABLE st_game_shares (owner_uid TEXT, recipient TEXT)'); $pdo->exec("INSERT INTO st_game_shares VALUES ('anna','ben'), ('ben','anna'), ('ben','carl')");
@@ -55,7 +55,7 @@ namespace {
 	$l = new UserDeletedListener($db, $log);
 	$l->handle(new OCP\EventDispatcher\Event()); check(count($rows()) === 6, 'fremdes Ereignis ändert nichts');
 	$l->handle(new OCP\User\Events\UserDeletedEvent('anna'));
-	foreach (['st_games' => 'user_id', 'st_bots' => 'user_id', 'st_pres' => 'user_id', 'st_game_notes' => 'owner_uid'] as $t => $c) {
+	foreach (['st_games' => 'user_id', 'st_bots' => 'user_id', 'st_pres' => 'user_id', 'st_human' => 'user_id', 'st_game_notes' => 'owner_uid'] as $t => $c) {
 		check($pdo->query("SELECT $c FROM $t")->fetchAll(PDO::FETCH_COLUMN) === ['Anna2', 'ben'], $t);
 	}
 	check($pdo->query('SELECT owner_uid || recipient FROM st_game_shares')->fetchAll(PDO::FETCH_COLUMN) === ['bencarl'], 'Freigaben von und an');

@@ -2391,7 +2391,7 @@ async function checkTalk177(w){
  assert.equal(txt('#otitle'),'♟ '+run("T('mt.open.title',{n:'Bert'})"));assert.equal(txt('#prepa'),run("T('mt.open.accept')"));assert.ok(q('#prepa').classList.contains('pri'),'Annehmen ist die Hauptaktion')
  assert.ok(q('#mtchat').classList.contains('hide'))
  q('#prepa').click();await until(()=>run("MT.d&&MT.d.status==='active'"));assert.equal(run("__mreq.filter(r=>r[0]==='/api/matches/7/join'&&r[1]==='POST').length"),1)
- assert.equal(txt('#otitle'),'♟ '+run("T('mt.vs',{n:'Bert'})"));assert.equal(q('#mtchatin').value,'');q('#mtchatt').click();await until(()=>run('!!window.__tpoll'));assert.deepEqual(rj("__treq.find(r=>r.u.endsWith('/v4/room')).body"),{roomType:1,invite:'bert'})
+ assert.equal(txt('#otitle'),run("T('mt.vs',{n:'Bert'})"));assert.ok(q('#otitle .hmFace .krBild').dataset.ui&&run("document.querySelector('#otitle .krBild').getAttribute('style')").includes('/avatar/bert/'),'Bild des Gegners statt des Bauern im Titel');assert.equal(q('#mtchatin').value,'');q('#mtchatt').click();await until(()=>run('!!window.__tpoll'));assert.deepEqual(rj("__treq.find(r=>r.u.endsWith('/v4/room')).body"),{roomType:1,invite:'bert'})
  // Annehmen scheitert (schon vergeben): Meldung, kein Wechsel
  run("setMode('learn')");run(`__mdata['8']={id:8,status:'open',creator:'Clara',seat:'b',uci:[],link:'https://nc/m/8',canJoin:true};window.__mfail='Die Herausforderung ist schon vergeben.'`)
  run("mtOpen(8,__mdata['8'])");await flush();q('#prepa').click();await until(()=>txt('#otext').includes('schon vergeben'));run('window.__mfail=null')

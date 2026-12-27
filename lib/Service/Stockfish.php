@@ -149,6 +149,31 @@ class Stockfish {
 	}
 
 	/**
+	 * Die besten $n Züge mit Bewertung aus Sicht der Seite am Zug, der beste zuerst.
+	 * @return list<array{uci:string,cp:?int,mate:?int}>|null
+	 */
+	public function lines(array $moves, int $ms, int $n): ?array {
+		$this->send('setoption name MultiPV value ' . $n);
+		$this->position($moves);
+		$this->send('go movetime ' . $ms);
+		$ls = $this->waitFor('bestmove', $ms / 1000 + 6);
+		$this->send('setoption name MultiPV value 1');
+		return $ls === null ? null : self::readLines($ls);
+	}
+
+	/** Je Rang zählt die letzte, tiefste Angabe. */
+	public static function readLines(array $lines): array {
+		$out = [];
+		foreach ($lines as $l) {
+			if (preg_match('/ multipv (\d+) score (cp|mate) (-?\d+) .*?\bpv ([a-h][1-8][a-h][1-8][qrbn]?)/', $l, $m)) {
+				$out[(int)$m[1]] = ['uci' => $m[4], 'cp' => $m[2] === 'cp' ? (int)$m[3] : null, 'mate' => $m[2] === 'mate' ? (int)$m[3] : null];
+			}
+		}
+		ksort($out);
+		return array_values($out);
+	}
+
+	/**
 	 * Bewertung aus Sicht von Weiß: ['cp' => int|null, 'mate' => int|null, 'over' => bool].
 	 * mate = 0 heißt: die Seite am Zug ist matt.
 	 */

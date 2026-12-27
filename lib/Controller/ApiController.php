@@ -46,6 +46,7 @@ class ApiController extends Controller {
 		private TaskManager $tasks,
 		private LoggerInterface $logger,
 		private \OCA\Schachtrainer\Service\PgnSync $pgnSync,
+		private \OCA\Schachtrainer\Service\Humanness $humanness,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 		$u = $session->getUser();
@@ -368,6 +369,7 @@ class ApiController extends Controller {
 					->andWhere($clean->expr()->eq('source_key', $clean->createNamedParameter('game-' . $id)));
 				$clean->executeStatement();
 			}
+			$this->humanness->forget($this->uid, $id);
 		}
 		return new JSONResponse(['ok' => true]);
 	}

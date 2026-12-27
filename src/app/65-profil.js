@@ -70,7 +70,7 @@ function prHead(D) {
         : '';
   const main = D.acts.find(a => a[2]) || D.acts[0],
     side = prCanFav(D) ? mkStar(D.key, D.n) : '';
-  return `<header class="prHead cp-${D.kind}"><span class="prPic"${D.pic}>${D.face || ''}</span>
+  return `<header class="prHead cp-${D.kind}"><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || D.kind !== 'coach' ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
@@ -412,6 +412,7 @@ function prPerson(key) {
     tags: [],
     p,
     url,
+    hm: p.src === 'nc' ? hmOf(p.id) : undefined,
     face:
       p.src === 'nc' && p.id
         ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(p.id)}/256">`
@@ -450,11 +451,16 @@ function prOther(key) {
         ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(row.uid)}/256">`
         : esc(String(row.name).slice(0, 1)),
       source: { n: 'Nextcloud' },
+      hm: row.human,
       tot: D.tot,
       eh: D.eh,
       best: D.best,
       priv: D.priv,
-      tags: [...base.tags, ...(D.ach || []).map(a => ['ok', a.t + (a.lv > 1 ? ' ×' + a.lv : '')])],
+      tags: [
+        ...hmMedal(row.human),
+        ...base.tags,
+        ...(D.ach || []).map(a => ['ok', a.t + (a.lv > 1 ? ' ×' + a.lv : '')]),
+      ],
     };
   }
   if (D.kind === 'coach')
@@ -481,6 +487,7 @@ function prOther(key) {
     source,
     acts: D.lock ? [] : [...(D.acts.length ? [['play', T('pr.play'), true]] : []), ['look', T('pr.look')]],
     ready: !!D.acts.length,
+    hm: hmBot(c)?.now,
   };
 }
 /* Was die geladenen Partien über den Spieler sagen. Fehler nur aus Partien, die Lichess schon analysiert hat. */
@@ -557,6 +564,7 @@ function prOtherBody(D) {
     A = P?.analysis || {},
     big = A.analysed >= 20 && A.moves >= 400,
     games = prVersus(c),
+    hm = hmBot(c),
     mot = prMotifs(games),
     mine = (HJ.s.opp || {})[c.id] || {};
   // Botpartien stehen in der Bilanz der Reise und oft auch auf dem Server. Die vollständigere Zählung gilt, andere Quellen kommen hinzu.
@@ -612,7 +620,10 @@ function prOtherBody(D) {
   const tac = traits.filter(t => !['castle_ply', 'eroeffnung', 'mittelspiel', 'endspiel'].includes(t.key));
   return {
     over:
-      prFind([...(D.desc && !P ? [D.desc] : []), ...colors, ...find], P ? '' : prTags(D.tags)) +
+      prFind(
+        [...(D.desc && !P ? [D.desc] : []), ...colors, ...find],
+        prTags([...hmMedal(hm?.now), ...(P ? [] : D.tags)]),
+      ) +
       (prPublic(c) && !loaded?.games
         ? `<div class="prGet"><button type="button" class="btn" data-prload${loaded?.busy ? ' disabled' : ''}>${icon('download')} <span>${esc(T(loaded?.busy ? 'pr.loading' : 'pr.get'))}</span></button><p class="hint" role="${loaded?.err ? 'alert' : 'status'}">${esc(loaded?.err ? T(loaded.err) : T('pr.get.s', { s: SP_SRC[c.site] }))}</p></div>`
         : ''),
@@ -692,6 +703,7 @@ function prOtherBody(D) {
         kinds[0] ? T('pr.end.' + kinds[0][0]) : end ? T('pr.blunders') : '',
         { ic: 'king', n: kinds[0] ? kinds[0][1] : end ? prNum(end.blun * 100, 1) : '' },
       ],
+      ...hmCard(hm, c.n),
     ]),
     games: prGamesHTML(D, games),
     list: prGameCards(D, games),
@@ -721,7 +733,7 @@ function prOtherBody(D) {
 }
 function prTags(tags) {
   return tags.length
-    ? `<div class="cptags">${tags.map(([c, t]) => `<span class="cptag ${c}">${c === 'hot' ? icon('flame') + ' ' : ''}${esc(t)}</span>`).join('')}</div>`
+    ? `<div class="cptags">${tags.map(([c, t]) => `<span class="cptag ${c}">${c === 'hot' ? icon('flame') + ' ' : c === 'human' ? icon('medal') + ' ' : ''}${esc(t)}</span>`).join('')}</div>`
     : '';
 }
 
@@ -970,6 +982,7 @@ function cpOpen(key, tab = 'over', from = null) {
     prGmLoad(+key.slice(3));
     return;
   }
+  hmLoad(() => prPaint(key));
   if (!TV.data && window.__SERVER && typeof api === 'function')
     api('/api/insights')
       .then(d => {
@@ -1179,6 +1192,7 @@ function prMineData() {
     elo: hjEloShown(),
     eloMix: hjEloMix(),
     pic: hjAv('held'),
+    hm: hmMine(),
     source: { n: src || T('pr.accounts'), act: 'accounts' },
     acts: [],
   };
@@ -1229,7 +1243,7 @@ function prMineBody() {
     A = hjAch();
   const rating = prTacRating();
   return {
-    over: prFind(find.slice(0, 2)),
+    over: prFind(find.slice(0, 2), prTags(hmMedal(hmMine()))),
     cards: prCardList([
       [
         'strength',
@@ -1270,6 +1284,7 @@ function prMineBody() {
         T('today.of', { n: done, m: ENDG.length }),
         { fen: (ENDG.find(e => !ends[e.id] || ends[e.id].help) || ENDG[0]).fen, zoom: 1 },
       ],
+      ...hmCard(HM?.me),
       [
         'course',
         T('pr.course'),
@@ -1371,6 +1386,7 @@ function prMine() {
   const g = $('tvgrid'),
     el = $('prMine');
   if (!g || !el) return;
+  hmLoad(prMine);
   const D = prMineData(),
     B = prMineBody(),
     all = TV.data?.games || [],

@@ -199,6 +199,25 @@ def setup(app, db, log, cfg):
             raise HTTPException(422, "Partie nicht auswertbar")
         return res
 
+    @app.post("/engine/v1/human")
+    async def e_human(request: Request):
+        """Menschlichkeit einer Partie zählen (für die leise Prüfung der Nextcloud-App ohne eigenes Stockfish)."""
+        key = auth(request)
+        body = await request.json()
+        uci = body.get("uci") or ""
+        if not isinstance(uci, str) or len(uci) > 3000 or \
+                not re.fullmatch(r"([a-h][1-8][a-h][1-8][qrbn]?)( [a-h][1-8][a-h][1-8][qrbn]?)*", uci):
+            raise HTTPException(400, "Zugfolge ungültig")
+        try:
+            ms = max(50, min(1000, int(body.get("ms") or 120)))
+        except (TypeError, ValueError):
+            ms = 120
+        count(key, "moves")
+        res = await B.human_uci(uci.split(), ms / 1000)
+        if res is None:
+            raise HTTPException(422, "Partie nicht auswertbar")
+        return res
+
     @app.post("/engine/v1/build")
     async def e_build(request: Request):
         key = auth(request)

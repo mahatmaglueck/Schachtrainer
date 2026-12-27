@@ -5057,8 +5057,11 @@ String(r.name || '?')
 .slice(0, 1)
 .toUpperCase(),
 );
-if (r.me) return `<span class="cprav hjav"${hjAv('held')}>${ini}</span>`;
-return `<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`;
+const pct = x => `<span class="hmFace">${x}${hmPct(r.human)}</span>`;
+if (r.me) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
+return pct(
+`<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`,
+);
 }
 function cpAchTop(S, max) {
 const de = HJ_DE(),
@@ -5249,6 +5252,7 @@ st.textContent = `[data-cp]{cursor:pointer}
 .cptag{font-size:var(--fs-xs);padding:var(--sp-1) calc(var(--sp-1) * 2.5);border-radius:var(--r-m);background:color-mix(in srgb,var(--art-sky55) 16%,transparent)}
 .cptag.ok{background:color-mix(in srgb,var(--art-pine40) 18%,transparent)}
 .cptag.bad{background:color-mix(in srgb,var(--art-red60b) 18%,transparent)}
+.cptag.human{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
 .cptag.hot{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
 .cpedit{display:flex;gap:calc(var(--sp-1) * 1.5);margin:calc(var(--sp-1) * 2.5) 0}
 .cpedit input{flex:1;min-width:0}`;
@@ -7371,7 +7375,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.3', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.4', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7382,7 +7386,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.3';
+const draft = fen + '\n' + move + '\n1.95.4';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -9169,7 +9173,7 @@ attr = src?.url
 : '';
 const main = D.acts.find(a => a[2]) || D.acts[0],
 side = prCanFav(D) ? mkStar(D.key, D.n) : '';
-return `<header class="prHead cp-${D.kind}"><span class="prPic"${D.pic}>${D.face || ''}</span>
+return `<header class="prHead cp-${D.kind}"><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || D.kind !== 'coach' ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
@@ -9496,6 +9500,7 @@ pic: '',
 tags: [],
 p,
 url,
+hm: p.src === 'nc' ? hmOf(p.id) : undefined,
 face:
 p.src === 'nc' && p.id
 ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(p.id)}/256">`
@@ -9534,11 +9539,16 @@ face: row.uid
 ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(row.uid)}/256">`
 : esc(String(row.name).slice(0, 1)),
 source: { n: 'Nextcloud' },
+hm: row.human,
 tot: D.tot,
 eh: D.eh,
 best: D.best,
 priv: D.priv,
-tags: [...base.tags, ...(D.ach || []).map(a => ['ok', a.t + (a.lv > 1 ? ' ×' + a.lv : '')])],
+tags: [
+...hmMedal(row.human),
+...base.tags,
+...(D.ach || []).map(a => ['ok', a.t + (a.lv > 1 ? ' ×' + a.lv : '')]),
+],
 };
 }
 if (D.kind === 'coach')
@@ -9564,6 +9574,7 @@ face: HJ_PORT.includes(key === 'schatten' ? 'held' : key) ? '' : c.bot ? icon('u
 source,
 acts: D.lock ? [] : [...(D.acts.length ? [['play', T('pr.play'), true]] : []), ['look', T('pr.look')]],
 ready: !!D.acts.length,
+hm: hmBot(c)?.now,
 };
 }
 const prChance = e =>
@@ -9639,6 +9650,7 @@ const P = prBot(c),
 A = P?.analysis || {},
 big = A.analysed >= 20 && A.moves >= 400,
 games = prVersus(c),
+hm = hmBot(c),
 mot = prMotifs(games),
 mine = (HJ.s.opp || {})[c.id] || {};
 const count = trainer =>
@@ -9693,7 +9705,10 @@ colors = S && S.pct('w') != null && S.pct('b') != null ? [T('pr.colors', { a: S.
 const tac = traits.filter(t => !['castle_ply', 'eroeffnung', 'mittelspiel', 'endspiel'].includes(t.key));
 return {
 over:
-prFind([...(D.desc && !P ? [D.desc] : []), ...colors, ...find], P ? '' : prTags(D.tags)) +
+prFind(
+[...(D.desc && !P ? [D.desc] : []), ...colors, ...find],
+prTags([...hmMedal(hm?.now), ...(P ? [] : D.tags)]),
+) +
 (prPublic(c) && !loaded?.games
 ? `<div class="prGet"><button type="button" class="btn" data-prload${loaded?.busy ? ' disabled' : ''}>${icon('download')} <span>${esc(T(loaded?.busy ? 'pr.loading' : 'pr.get'))}</span></button><p class="hint" role="${loaded?.err ? 'alert' : 'status'}">${esc(loaded?.err ? T(loaded.err) : T('pr.get.s', { s: SP_SRC[c.site] }))}</p></div>`
 : ''),
@@ -9773,6 +9788,7 @@ kinds.map(([k, x]) => prRow(T('pr.end.' + k), gmCount(x))).join(''),
 kinds[0] ? T('pr.end.' + kinds[0][0]) : end ? T('pr.blunders') : '',
 { ic: 'king', n: kinds[0] ? kinds[0][1] : end ? prNum(end.blun * 100, 1) : '' },
 ],
+...hmCard(hm, c.n),
 ]),
 games: prGamesHTML(D, games),
 list: prGameCards(D, games),
@@ -9802,7 +9818,7 @@ D.ready && stgCur() >= 6
 }
 function prTags(tags) {
 return tags.length
-? `<div class="cptags">${tags.map(([c, t]) => `<span class="cptag ${c}">${c === 'hot' ? icon('flame') + ' ' : ''}${esc(t)}</span>`).join('')}</div>`
+? `<div class="cptags">${tags.map(([c, t]) => `<span class="cptag ${c}">${c === 'hot' ? icon('flame') + ' ' : c === 'human' ? icon('medal') + ' ' : ''}${esc(t)}</span>`).join('')}</div>`
 : '';
 }
 function prEndKind(fen) {
@@ -10043,6 +10059,7 @@ if (key.startsWith('gm:')) {
 prGmLoad(+key.slice(3));
 return;
 }
+hmLoad(() => prPaint(key));
 if (!TV.data && window.__SERVER && typeof api === 'function')
 api('/api/insights')
 .then(d => {
@@ -10242,6 +10259,7 @@ q: HJ.s.q || '',
 elo: hjEloShown(),
 eloMix: hjEloMix(),
 pic: hjAv('held'),
+hm: hmMine(),
 source: { n: src || T('pr.accounts'), act: 'accounts' },
 acts: [],
 };
@@ -10291,7 +10309,7 @@ trained = Object.keys(days).length,
 A = hjAch();
 const rating = prTacRating();
 return {
-over: prFind(find.slice(0, 2)),
+over: prFind(find.slice(0, 2), prTags(hmMedal(hmMine()))),
 cards: prCardList([
 [
 'strength',
@@ -10332,6 +10350,7 @@ share('end') + prRow(T('pr.practised'), done + ' / ' + ENDG.length, (done / ENDG
 T('today.of', { n: done, m: ENDG.length }),
 { fen: (ENDG.find(e => !ends[e.id] || ends[e.id].help) || ENDG[0]).fen, zoom: 1 },
 ],
+...hmCard(HM?.me),
 [
 'course',
 T('pr.course'),
@@ -10429,6 +10448,7 @@ function prMine() {
 const g = $('tvgrid'),
 el = $('prMine');
 if (!g || !el) return;
+hmLoad(prMine);
 const D = prMineData(),
 B = prMineBody(),
 all = TV.data?.games || [],
