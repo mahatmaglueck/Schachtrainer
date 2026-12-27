@@ -1476,12 +1476,12 @@ piece.fading {
 :is(#board,#zboard,#hjpboard).cgb coords.files{bottom:calc(-1 * var(--axis));left:0;height:var(--axis);text-transform:none}
 .cgb coords.ranks coord{transform:none}
 /* Das Brett bleibt stehen, Sprechblasen und Chat gleiten dahinter weg (Wunsch von René, 27.12.2026). Am Handy und hochkant am Tablet, solange darunter
-   genug Platz zum Lesen ist. Wer tippt, bekommt den ganzen Platz über der Tastatur, ein hohes Feld (.bdHoch, 33c-brettfeld.js) den ganzen Bildschirm. Am Rechner steht das Brett links neben den Sprechblasen. */
+   genug Platz zum Lesen ist. Wer tippt, bekommt den ganzen Platz über der Tastatur, ein hohes Feld (33c-brettfeld.js) den ganzen Bildschirm (body.brettFrei, blFrei in 91-brettlayout.js). Am Rechner steht das Brett links neben den Sprechblasen. */
 @media(max-aspect-ratio:3/4) and (min-height:600px){
- body:not(:has(.bdHoch,:is(.bwrap,.zen.inline) :is(input:not([type=checkbox]),textarea):focus)) :is(.bwrap>.bbox,.zen.inline .zbbox){position:sticky;top:0;z-index:3}
+ body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox){position:sticky;top:0;z-index:3}
  :is(.bwrap>.bbox,.zen.inline .zbbox)::before{content:'';position:absolute;inset:0 calc(var(--sp-4) * -1);z-index:-1;background:var(--bg)}
  /* Was angesprungen oder mit der Tastatur erreicht wird, landet unter dem Brett statt dahinter. */
- body:not(:has(.bdHoch,:is(.bwrap,.zen.inline) :is(input:not([type=checkbox]),textarea):focus)) :is(.bwrap>.bbox,.zen.inline .zbbox)~*,body:not(:has(.bdHoch,:is(.bwrap,.zen.inline) :is(input:not([type=checkbox]),textarea):focus)) :is(.bwrap>.bbox,.zen.inline .zbbox)~* :is(button,summary,a,select,input,textarea,.cobub,.obub){scroll-margin-top:min(100vw,660px)}
+ body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox)~*,body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox)~* :is(button,summary,a,select,input,textarea,.cobub,.obub){scroll-margin-top:min(100vw,660px)}
 }
 @media(min-height:600px){body.brett2 .bwrap,body.zen2 .zen.inline .zbbox{position:sticky;top:var(--sp-2)}}
 /* Früher Gesagtes (71f-sprechverlauf.js): das Neueste oben. Wartet die Partie auf eine Antwort, steht nur die Warnung da. */
@@ -26694,7 +26694,10 @@ function bdPanel(id, title, body, onDone, watch) {
 function bdShow() {
   const w = BD.open,
     b = w && [$('board'), $('zboard')].find(e => e?.offsetParent);
-  if (b) w.classList.toggle('bdHoch', w.offsetHeight > innerHeight - b.offsetHeight - 110);
+  if (b && w.offsetHeight > innerHeight - b.offsetHeight - 110) {
+    w.classList.add('bdHoch');
+    blFrei();
+  }
   BD.open?.scrollIntoView?.({ block: 'nearest' });
 }
 // Dasselbe Werkzeug noch einmal: schließen statt neu öffnen.
@@ -52461,6 +52464,25 @@ function blQueue() {
   });
 }
 window.addEventListener('resize', blQueue);
+/* Das stehende Brett (trainer.html) scrollt mit, solange jemand darunter tippt oder ein hohes Feld offen ist. Zurück geht es
+   erst, wenn das Brett ohnehin an seinem Platz zu sehen ist. Sonst spränge es über den Knopf, den man gerade antippt. */
+function blFrei() {
+  document.body.classList.add('brettFrei');
+}
+function blTippt() {
+  const e = document.activeElement;
+  return (
+    !!e?.closest?.('.bwrap,.zen.inline') && e.matches('textarea,input:not([type=checkbox],[type=radio],[type=range])')
+  );
+}
+function blHalt() {
+  if (!document.body.classList.contains('brettFrei') || blTippt() || document.querySelector('.bdHoch')) return;
+  const b = [...document.querySelectorAll('.bwrap>.bbox,#zen .zbbox')].find(e => e.offsetParent);
+  if (!b || b.getBoundingClientRect().top >= 0) document.body.classList.remove('brettFrei');
+}
+document.addEventListener('focusin', () => blTippt() && blFrei());
+document.addEventListener('focusout', () => setTimeout(blHalt));
+window.addEventListener('scroll', blHalt, { passive: true });
 try {
   window.visualViewport && window.visualViewport.addEventListener('resize', blQueue);
 } catch (e) {
@@ -52490,6 +52512,7 @@ try {
   draw = function () {
     const r = d0.apply(this, arguments);
     bdCheck();
+    blHalt();
     return r;
   };
 }

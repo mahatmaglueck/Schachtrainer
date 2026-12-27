@@ -21623,7 +21623,10 @@ return w;
 function bdShow() {
 const w = BD.open,
 b = w && [$('board'), $('zboard')].find(e => e?.offsetParent);
-if (b) w.classList.toggle('bdHoch', w.offsetHeight > innerHeight - b.offsetHeight - 110);
+if (b && w.offsetHeight > innerHeight - b.offsetHeight - 110) {
+w.classList.add('bdHoch');
+blFrei();
+}
 BD.open?.scrollIntoView?.({ block: 'nearest' });
 }
 function bdToggle(id) {
@@ -46159,6 +46162,23 @@ stErr(e, 'Brett-Layout');
 });
 }
 window.addEventListener('resize', blQueue);
+function blFrei() {
+document.body.classList.add('brettFrei');
+}
+function blTippt() {
+const e = document.activeElement;
+return (
+!!e?.closest?.('.bwrap,.zen.inline') && e.matches('textarea,input:not([type=checkbox],[type=radio],[type=range])')
+);
+}
+function blHalt() {
+if (!document.body.classList.contains('brettFrei') || blTippt() || document.querySelector('.bdHoch')) return;
+const b = [...document.querySelectorAll('.bwrap>.bbox,#zen .zbbox')].find(e => e.offsetParent);
+if (!b || b.getBoundingClientRect().top >= 0) document.body.classList.remove('brettFrei');
+}
+document.addEventListener('focusin', () => blTippt() && blFrei());
+document.addEventListener('focusout', () => setTimeout(blHalt));
+window.addEventListener('scroll', blHalt, { passive: true });
 try {
 window.visualViewport && window.visualViewport.addEventListener('resize', blQueue);
 } catch (e) {
@@ -46187,6 +46207,7 @@ const d0 = draw;
 draw = function () {
 const r = d0.apply(this, arguments);
 bdCheck();
+blHalt();
 return r;
 };
 }

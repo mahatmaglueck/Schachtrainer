@@ -52,7 +52,13 @@ async function one(browser,out,width,height,colorScheme){
   await p.evaluate(()=>tvGo('tac'));assert.deepEqual(await alt(),[]);await p.evaluate(review);await p.locator('#zboard').waitFor();await runter()
   if(width<960)assert.equal((await brett('zboard')).y,0,'Analysebrett steht'+at)
   // Wer in ein Feld tippt, hat den ganzen Platz über der Tastatur
-  if(width<700){await p.evaluate(()=>{goTab('spielen');spStart(spOpp('lotte'),'w','off');const i=document.createElement('input');i.id='tipp';document.querySelector('.bwrap').append(i)});assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('.bbox')).position),'sticky');await p.locator('#tipp').focus();assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('.bbox')).position),'relative');assert.ok(await p.evaluate(()=>parseFloat(getComputedStyle(document.getElementById('spKreise')).scrollMarginTop))<20,'Die Suche rückt beim Tippen ganz nach oben')}
+  if(width<700){
+   await p.evaluate(()=>{goTab('spielen');spStart(spOpp('lotte'),'w','off');const i=document.createElement('input');i.id='tipp';document.querySelector('.bwrap').append(i);for(let n=0;n<9;n++)coSay('Satz '+n,'')})
+   const art=()=>p.evaluate(()=>getComputedStyle(document.querySelector('.bbox')).position);assert.equal(await art(),'sticky');await p.locator('#tipp').focus();assert.equal(await art(),'relative')
+   assert.ok(await p.evaluate(()=>parseFloat(getComputedStyle(document.getElementById('spKreise')).scrollMarginTop))<20,'Die Suche rückt beim Tippen ganz nach oben')
+   // Danach springt es nicht über das, was man gerade antippt. Erst wieder oben bleibt es stehen
+   await runter();await p.evaluate(()=>document.activeElement.blur());await p.waitForTimeout(80);assert.equal(await art(),'relative','Kein Sprung nach dem Tippen');await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(80);assert.equal(await art(),'sticky','Oben steht es wieder')
+  }
   assert.deepEqual(errors,[])
  }catch(e){throw Object.assign(e,{message:e.message+at+' '+errors.join('\n')})}finally{await p.close()}
 }

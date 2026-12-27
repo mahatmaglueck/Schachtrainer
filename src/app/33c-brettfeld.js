@@ -58,7 +58,10 @@ function bdPanel(id, title, body, onDone, watch) {
 function bdShow() {
   const w = BD.open,
     b = w && [$('board'), $('zboard')].find(e => e?.offsetParent);
-  if (b) w.classList.toggle('bdHoch', w.offsetHeight > innerHeight - b.offsetHeight - 110);
+  if (b && w.offsetHeight > innerHeight - b.offsetHeight - 110) {
+    w.classList.add('bdHoch');
+    blFrei();
+  }
   BD.open?.scrollIntoView?.({ block: 'nearest' });
 }
 // Dasselbe Werkzeug noch einmal: schließen statt neu öffnen.
