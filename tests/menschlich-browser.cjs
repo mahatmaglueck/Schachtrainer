@@ -19,8 +19,9 @@ async function one(browser,out,width,height,theme,lang){
  const open=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced&&typeof cpOpen==='function');await p.evaluate(()=>hjBoard())}
  const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),shot=x=>out&&p.screenshot({path:path.join(out,`menschlich-${x}-${lang}-${width}.png`)})
  const zu=()=>p.evaluate(()=>document.querySelectorAll('#cpw').forEach(w=>w.__close?.()))
+ // Das Profil zeichnet sich nach, sobald Daten kommen. click() scrollt selbst hin und sucht die Karte dabei neu.
  const karte=async(root,name)=>{
-  const c=p.locator(root+' [data-prcard=human]');await c.scrollIntoViewIfNeeded();const kurz=(await c.innerText()).replace(/\s*\n\s*/g,'|');await c.click();const w=p.locator('#prCard');await w.waitFor()
+  const c=p.locator(root+' [data-prcard=human]');await c.waitFor();const kurz=(await c.innerText()).replace(/\s*\n\s*/g,'|');await c.click();const w=p.locator('#prCard');await w.waitFor()
   const t=await w.innerText();assert.doesNotMatch(t,/\bhm\.|\{\w\}|undefined|NaN|null/,'Texte vorhanden'+at);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,name+' passt'+at)
   const bild=await w.locator('.hmChart').evaluateAll(L=>L.map(e=>({n:e.querySelector('polyline').getAttribute('points').split(' ').length,hoch:e.querySelector('svg').getBoundingClientRect().height>80,label:e.getAttribute('aria-label')})))
   await shot(name);await p.keyboard.press('Escape');await w.waitFor({state:'hidden'});return{kurz,t,bild}}
