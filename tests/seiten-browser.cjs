@@ -14,6 +14,8 @@ module.exports=async function pages(browser,out){
 async function one(browser,out,width,height,theme,lang){
  const de=lang==='de',at=lang+' '+width,p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[]
  p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
+ // Morgens passt „Guten Morgen, René!“ bei 320 px nicht in eine Zeile, der Kopf wird höher. Verglichen wird deshalb immer zur selben Tageszeit.
+ await p.clock.setFixedTime(new Date(2026,11,27,14))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
  const shot=n=>out&&p.screenshot({path:path.join(out,`seiten-${n}-${width}-${theme}.jpg`),quality:82})
  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
