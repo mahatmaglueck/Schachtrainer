@@ -11,7 +11,7 @@ const VL_DIR = {};
 const vlSrc = id =>
   (VL_DIR[id] || window.__NC.audio) + id + '.mp3?v=' + VL_FILES[id] + (LANG === 'de' || VL_DIR[id] ? '' : '&l=' + LANG);
 const VL_END = { out: 'out', outLose: 'lose', outOther: 'other' };
-const VL = { au: null, k: null, id: null };
+const VL = { au: null, k: null, id: null, wach: null };
 function vlOutcome(s, result) {
   return s.outOther && ['loss', 'draw'].includes(result)
     ? 'outOther'
@@ -57,8 +57,36 @@ function vlButton(k) {
       ? `<p class="hint">${esc(T('voice.wait'))}</p>`
       : '';
 }
+/* Beim Vorlesen tippt niemand. Damit das Display nicht dunkel wird, bleibt es an, solange eine Szene läuft (Wunsch von René, 27.12.2026).
+   Bei Pause, am Ende und beim Verlassen der Szene gilt wieder die Einstellung des Geräts. Zwischen zwei Absätzen steht der Ton kurz, das zählt nicht.
+   Verlässt man die Seite, gibt der Browser die Sperre selbst zurück. */
+const vlLaeuft = () => !!VL.k && (!VL.au.paused || VL.au.ended) && !document.hidden;
+async function vlWach() {
+  if (!navigator.wakeLock || VL.wacht || !!VL.wach === vlLaeuft()) return;
+  VL.wacht = true;
+  try {
+    const alt = VL.wach;
+    VL.wach = null;
+    if (alt) await alt.release();
+    else {
+      const neu = (VL.wach = await navigator.wakeLock.request('screen'));
+      neu.addEventListener('release', () => {
+        if (VL.wach === neu) VL.wach = null;
+      });
+    }
+  } catch {
+    // Etwa im Energiesparmodus. Vorgelesen wird trotzdem, der nächste Absatz versucht es wieder.
+    VL.wacht = false;
+    return;
+  }
+  VL.wacht = false;
+  // Inzwischen kann jemand auf Pause getippt haben.
+  vlWach();
+}
+document.addEventListener('visibilitychange', vlWach);
 const vlSeen = k => [...document.querySelectorAll(`[data-vlplay="${k}"]`)].find(b => b.getClientRects().length);
 function vlPaint() {
+  vlWach();
   document.querySelectorAll('[data-vlplay]').forEach(b => {
     const mine = VL.k === b.dataset.vlplay,
       on = mine && !VL.au.paused,

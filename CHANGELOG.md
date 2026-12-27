@@ -9,6 +9,7 @@
 - Neu nach der Geschichte: Die Weltmeister fordern dich heraus, der Reihe nach von Steinitz bis Sindarov. Etwa einmal pro Woche meldet sich der Nächste in „Heute“, unter „Spielen → Bots“ wartet er immer. „Jetzt nicht“ kostet nichts.
 - Jeder ist nur etwas stärker als du und eröffnet wie sein Vorbild, wenn möglich mit Zügen aus seinen echten WM-Partien. Sind alle 23 besiegt, kommen sie stärker wieder.
 - Im Zen-Modus bleibt das Brett am Handy stehen. Der Knopf mit dem Mond liegt nicht mehr darauf.
+- Beim Vorlesen einer Geschichte bleibt das Display an. Bei Pause und am Ende gilt wieder die Einstellung deines Geräts.
 - Fordert dich ein Bot oder ein Weltmeister heraus, meldet das die Nextcloud. Es bleibt bei höchstens einer Meldung am Tag, mehrere Herausforderungen stehen zusammen darin. Einschalten: Persönliche Einstellungen → Schachtrainer → Nextcloud-Benachrichtigungen → Spielen → „Herausforderungen und Revanchen“.
 - Wen du besiegt hast, zeigt die Sammlung „Weltmeister“ im Profil.
 
