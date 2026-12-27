@@ -2,7 +2,7 @@
 # Eine echte Nextcloud im Container, darin das App-Paket so, wie es im App Store liegt.
 #   bash tests/echte-nextcloud.sh <Hauptversion> <sqlite|mysql|pgsql> [update|unterordner]
 # update: Erst läuft das letzte Release (/tmp/alt/schachtrainer), dann kommt das neue Paket darüber.
-# unterordner: Adresse mit /cloud und index.php, ohne HTTPS und nicht localhost, wie bei vielen kleinen Servern.
+# unterordner: Adresse mit /cloud, ohne HTTPS und nicht localhost, wie bei vielen kleinen Servern.
 # Genutzt von .github/workflows/nextcloud.yml. Braucht Docker und das Paket unter /tmp/paket/schachtrainer.
 set -euo pipefail
 nc=$1; db=$2; art=${3:-}
@@ -35,10 +35,11 @@ O config:system:set loglevel --value 2 --type integer >/dev/null
 for u in anna bodo; do occ -e OC_PASS="$NC_PASS" nc php occ user:add --password-from-env --display-name "${u^} Probe" "$u" >/dev/null; done
 export NC_URL=http://localhost:8080
 if [ "$art" = unterordner ]; then
-  docker exec nc bash -c "echo 'Alias /cloud /var/www/html' > /etc/apache2/conf-enabled/cloud.conf; rm -f /var/www/html/config/apache-pretty-urls.config.php; apache2ctl graceful" 2>/dev/null
+  docker exec nc bash -c "echo 'Alias /cloud /var/www/html' > /etc/apache2/conf-enabled/cloud.conf; apache2ctl graceful" 2>/dev/null
   O config:system:set overwritewebroot --value /cloud >/dev/null
+  O config:system:set htaccess.RewriteBase --value /cloud >/dev/null
   O config:system:set overwrite.cli.url --value http://schach.test:8080/cloud >/dev/null
-  O maintenance:update:htaccess >/dev/null || true
+  O maintenance:update:htaccess; docker exec nc grep -n 'RewriteBase\|front_controller\|ErrorDocument' /var/www/html/.htaccess
   export NC_URL=http://schach.test:8080/cloud
 fi
 if [ "$art" = update ]; then

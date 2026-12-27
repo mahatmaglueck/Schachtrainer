@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '8eb2b0b8b9') return;
+if (bau === 'c1bc702959') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -15639,7 +15639,7 @@ if (!s) return;
 const m = hjMentor(s.m);
 setTimeout(() => {
 try {
-if (hjDuelCtx() === s && !game.history().length) {
+if (hjDuelCtx() === s && !game.history().length && !CO.stats.acc.length) {
 coSay(hjNm(HL(s.task, 'say')), '', [], { force: true });
 vlSay(s.k + '-say');
 }
@@ -35366,7 +35366,9 @@ for (const id of ['otext', 'msg']) o.observe($(id), { childList: true, character
 }
 const zgDa = e =>
 !!e?.isConnected && (e.checkVisibility?.({ visibilityProperty: true }) ?? e.getClientRects().length > 0);
-function fokusHalten(von, name) {
+let zgTipp = 0;
+function fokusHalten(von, name, n) {
+if (n !== zgTipp) return;
 const a = document.activeElement;
 if ((zgDa(von) && !von.disabled) || (a && a !== document.body && zgDa(a))) return;
 const gleich =
@@ -35391,11 +35393,13 @@ document.addEventListener(
 e => {
 const von = e.target.closest?.('button,summary,a[href],[role=button]');
 if (!von) return;
-const name = von.textContent;
-for (const ms of [80, 450, 1500]) setTimeout(() => fokusHalten(von, name), ms);
+const name = von.textContent,
+n = ++zgTipp;
+for (const ms of [80, 450, 1500]) setTimeout(() => fokusHalten(von, name, n), ms);
 },
 true,
 );
+document.addEventListener('keydown', e => e.key === 'Escape' && zgTipp++, true);
 {
 const name = key => {
 try {

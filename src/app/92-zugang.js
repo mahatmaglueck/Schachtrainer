@@ -53,7 +53,9 @@ function zugAnsage(el, vorher, [a, b], schach) {
 // Ältere Browser kennen checkVisibility nicht, dort zählt, ob das Element Platz einnimmt.
 const zgDa = e =>
   !!e?.isConnected && (e.checkVisibility?.({ visibilityProperty: true }) ?? e.getClientRects().length > 0);
-function fokusHalten(von, name) {
+let zgTipp = 0;
+function fokusHalten(von, name, n) {
+  if (n !== zgTipp) return;
   const a = document.activeElement;
   if ((zgDa(von) && !von.disabled) || (a && a !== document.body && zgDa(a))) return;
   const gleich =
@@ -79,11 +81,14 @@ document.addEventListener(
   e => {
     const von = e.target.closest?.('button,summary,a[href],[role=button]');
     if (!von) return;
-    const name = von.textContent;
-    for (const ms of [80, 450, 1500]) setTimeout(() => fokusHalten(von, name), ms);
+    const name = von.textContent,
+      n = ++zgTipp;
+    for (const ms of [80, 450, 1500]) setTimeout(() => fokusHalten(von, name, n), ms);
   },
   true,
 );
+// Escape schließt ein Fenster, und das weiß selbst, wohin der Fokus zurückgeht. Auf langsamen Geräten käme der Tipp davor sonst dazwischen.
+document.addEventListener('keydown', e => e.key === 'Escape' && zgTipp++, true);
 /* Ein Gesicht führt überall zum Profil (38-held-trainerseite.js), also auch mit der Tastatur. In einem Knopf ist es nur Bild. */
 {
   const name = key => {

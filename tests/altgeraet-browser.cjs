@@ -7,8 +7,8 @@ module.exports=async function alt(browser){
  const errors=[],c=await browser.newContext({locale:'de-DE',viewport:{width:375,height:667}}),p=await c.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  await p.route('**/api/play/move',r=>r.fulfill({json:{uci:'e7e5',src:'maia',ms:1}}).catch(()=>{}))
  // color-mix gibt es dort nicht: Der Browser verwirft die Regel, der Ersatz in reise.css greift.
- await p.route('**/frame*',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replaceAll('color-mix(','color-gibtsnicht(').replaceAll('text-wrap:','x-wrap:').replaceAll('field-sizing:','x-sizing:')})})
- await p.route('**/st-frame.css*',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replaceAll('color-mix(','color-gibtsnicht(').replaceAll('text-wrap:','x-wrap:').replaceAll('field-sizing:','x-sizing:')})})
+ await p.route('**/frame*',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replaceAll('color-mix(','color-gibtsnicht(').replaceAll('text-wrap:','x-wrap:').replaceAll('field-sizing:','x-sizing:').replaceAll('cqw','xqw')})})
+ await p.route('**/st-frame.css*',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replaceAll('color-mix(','color-gibtsnicht(').replaceAll('text-wrap:','x-wrap:').replaceAll('field-sizing:','x-sizing:').replaceAll('cqw','xqw')})})
  await p.addInitScript(()=>{
   for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v)
   // Fehlt in Safari 15.4
@@ -30,6 +30,8 @@ module.exports=async function alt(browser){
  // Vorlesen: Sätze trennen
  assert.deepEqual(await p.evaluate(()=>vlSaetze('Gut! Jetzt 1. e4 spielen. Weiter')),['Gut!','Jetzt 1. e4 spielen.','Weiter'])
  for(const v of ['taktik','training','held','coach','heute']){await p.evaluate(v=>v==='taktik'?tvGo('tac'):setView(v),v);await p.waitForTimeout(500);assert(await p.evaluate(()=>document.querySelector('main').innerText.length>40),v)}
+ // Reisekarte ohne die Einheit cqw
+ await p.evaluate(()=>setView('held'));await p.locator('#hjAtlas .stop').first().waitFor({state:'attached'});const st=await p.evaluate(()=>[...document.querySelectorAll('#hjAtlas .stop')].map(e=>getComputedStyle(e).width));assert(st.every(w=>parseFloat(w)>=36&&parseFloat(w)<=46),'Stationen '+st)
  // Anmelden bei Lichess braucht HTTPS und sagt das
  await p.evaluate(()=>liStart());assert(await p.evaluate(()=>LI.msg===T('li.secure')&&!LI.busy),'Hinweis auf https')
  assert.deepEqual(errors,[]);await c.close()

@@ -311,7 +311,8 @@ function hjCoachStart() {
   const m = hjMentor(s.m);
   setTimeout(() => {
     try {
-      if (hjDuelCtx() === s && !game.history().length) {
+      // Ein zurückgenommener erster Zug ist kein neuer Beginn: Der Trainer redet dann schon.
+      if (hjDuelCtx() === s && !game.history().length && !CO.stats.acc.length) {
         coSay(hjNm(HL(s.task, 'say')), '', [], { force: true });
         vlSay(s.k + '-say');
       }
