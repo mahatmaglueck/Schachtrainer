@@ -290,6 +290,7 @@ schaut dir ab jetzt|schaut Ihnen ab jetzt`
   ['dann bist du dran', 'dann sind Sie dran'],
   ['jetzt du', 'jetzt Sie'],
   ['Stell ', 'Stellen Sie '],
+  ['Versuch es', 'Versuchen Sie es'],
 ];
 const lehrSie = (t, id = coach().id) =>
   HJ_DE() && id === 'fridolin' ? LEHR_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;

@@ -15,6 +15,7 @@ function setMode(m, keepSide, practice) {
     }
   }
   openingHints = 0;
+  drillWort = '';
   PG.over = null;
   PG.drawAt = -99;
   ckReset();
@@ -144,6 +145,20 @@ function msg(t, c) {
 }
 
 /* ---------- Üben ---------- */
+// Was der Trainer zum letzten eigenen Zug sagt. Bis zum nächsten steht es in seiner Blase (pop).
+let drillWort = '';
+// Lob gibt es nur, wo die Erklärung fehlt: beim selbstständigen Spielen. Nach dem letzten Zug kommt sie gleich.
+function drillGut() {
+  const o = olActive();
+  drillWort = coOnL() && o?.stage === 'recall' && ply < olLimit() ? vlPick(coach(), 'pr') : '';
+}
+// Nennt den gezogenen Zug, nicht den gesuchten.
+function drillFalsch(von, nach) {
+  const m = HAS_CHESS && new Chess(lineFullFen(line, ply)).move({ from: von, to: nach, promotion: 'q' });
+  drillWort = lehrSie(`${m ? de(m.san) : nach} ist nicht der Theoriezug. Versuch es nochmal.`);
+  // Auch derselbe Fehler gleich noch einmal ist zu hören.
+  VLB.seen = { ...VLB.seen, coach: '' };
+}
 const myDrill = () => mode == 'drill' && ply < olLimit() && (ply % 2 == 0) == (side == 'w');
 function autoDrill() {
   if (mode != 'drill') return;

@@ -43,6 +43,7 @@ function tap(n, B) {
     if (olActive()) OTRAIN.solved.add(ply);
     boardClear();
     ply++;
+    drillGut();
     msg('Richtig: ' + de(line.san[ply - 1]), 'ok');
     draw();
     boardOk($('board'), n);
@@ -58,6 +59,7 @@ function tap(n, B) {
   } else {
     errs++;
     if (olActive()) OTRAIN.mistakes[ply] = (OTRAIN.mistakes[ply] || 0) + 1;
+    drillFalsch(sel, n);
     errSq = n;
     sel = null;
     msg(

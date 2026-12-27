@@ -52,6 +52,13 @@ module.exports=async function brettstimmen(browser,out){
   await hoert(sie?'Schauen Sie sich den ersten Zug an.':'Schau dir den ersten Zug an.');heard.length=0
   const zug=await p.evaluate(()=>{ply=1;draw();return lehrSie(line.ch.m[0])});await quiet();for(let i=0;i<40&&!gesagt().length;i++)await p.waitForTimeout(50)
   assert.deepEqual(names().map(shown),[zug]);assert.doesNotMatch(gesagt()[0],/[a-h][1-8]/,'Felder werden ausgesprochen')
+  // Selbstständig spielen: Der Trainer eröffnet, meldet sich bei jedem falschen Zug und lobt den richtigen. Die Lösung verrät er nicht.
+  const zieh=(a,b)=>p.evaluate(([a,b])=>[a,b].forEach(q=>tap(q,parse(curFen()))),[a,b]),blasen=()=>p.evaluate(()=>[...document.querySelectorAll('#openingLesson .cobub,#ocard .cobub[data-voice]')].filter(e=>e.checkVisibility()).length)
+  heard.length=0;await p.evaluate(()=>olStart({rep:0,count:3,stage:'recall'}));await hoert(sie?'Ziehen Sie den ersten Zug.':'Zieh den ersten Zug.');assert.match(await text(),/ohne Fehler und ohne Hinweise/);assert.equal(await blasen(),1,'Eine Blase, keine zweite darüber');assert.equal(await p.locator('#olabel').innerText(),'Selbstständig spielen')
+  for(let i=0;i<2;i++){heard.length=0;await zieh('a2','a3');await hoert(sie?'Versuchen Sie es noch einmal.':'Versuch es noch einmal.');const t=await text();assert.match(t,/a3 ist nicht der Theoriezug/);assert.doesNotMatch(t,/e4/)}
+  heard.length=0;await zieh('e2','e4');await p.waitForFunction(()=>ply===2&&!busy);await quiet();const lob=await p.evaluate(()=>coach().pr.findIndex(t=>document.querySelector('#otext .cotx').innerText.includes(t)));assert.ok(lob>=0,'Lob steht in der Blase');assert.deepEqual([...new Set(heard)],[who+'-pr'+(lob+1)],'und ist einmal zu hören')
+  // Mit Hilfe bleibt es bei der Erklärung, nur der falsche Zug kommt dazu. Ein neuer Anlauf beginnt ohne ihn.
+  heard.length=0;await p.evaluate(()=>olStart({rep:0,count:3,stage:'guide'}));await zieh('a2','a3');await hoert(sie?'Versuchen Sie es noch einmal.':'Versuch es noch einmal.');await zieh('e2','e4');await p.waitForFunction(()=>ply===2&&!busy);assert.doesNotMatch(await text(),/Theoriezug/);await p.evaluate(()=>setMode('drill',true));assert.doesNotMatch(await text(),/Theoriezug/)
   heard.length=0;await p.evaluate(()=>{setView('endspiel');EG.i=ENDG.findIndex(e=>e.id==='krk');endStart(0)});await hoert(sie?'sperrt Ihr Turm den König ein?':'sperrt dein Turm den König ein?')
   if(sie){assert.match(await text(),/Ihr Turm/);assert.doesNotMatch(await text(),/\b(dein|du|dir)/i)}
   heard.length=0;await p.evaluate(()=>{EG.state='miss';EG.msg='<strong>'+esc(T('end.misswin',{m:'Kd5'}))+'</strong> '+esc(endStepText('krk',0));draw()});await hoert('Damit ist der Gewinn weg.');assert.ok(gesagt()[1].startsWith('Abschneiden:'))
