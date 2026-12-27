@@ -16,11 +16,11 @@ async function bellGo(g) {
     SPV.tab = 'list';
     goTab('spielen');
     const row = document.querySelector('#spBots [data-td="bot-' + g.slice(5) + '"]');
-    // Fragt die Figur heute nicht mehr, öffnet sich die Auswahl ohne ungefragte Herausforderung.
+    // Fragt die Figur heute nicht mehr, öffnet sich ihre Karte ohne ungefragte Herausforderung.
     if (row && rvAsks(g.slice(5))) row.focus();
-    else spSetup(g.slice(5));
+    else cpOpen(g.slice(5));
   } else if (g.startsWith('wc') && wcNow()?.id === g.slice(2)) {
-    // Seine Frage steht auf „Heute“. Ist sie dort schon beantwortet, wartet er in der Einrichtung.
+    // Seine Frage steht auf „Heute“. Ist sie dort schon beantwortet, wartet er auf seiner Karte.
     if (wcCard()) tdShow('wc');
     else wcReady('wc:' + g.slice(2));
   } else if (g === 'duels') {

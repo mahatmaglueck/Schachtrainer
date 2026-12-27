@@ -193,12 +193,9 @@ function wcCard() {
     },
   };
 }
-// Einrichtung öffnen, der Fokus liegt auf dem Start.
 function wcReady(id) {
-  if (view !== 'spiel') goTab('spielen');
   SPV.ask = null;
-  spSetup(id);
-  setTimeout(() => $('spsetup').querySelector('[data-sp=go]')?.focus(), 0);
+  spKarte(id);
 }
 
 /* ---------- Sammlung im Profil ---------- */
@@ -239,14 +236,10 @@ function wcPage() {
       null,
       T('pr.title'),
     );
-  // Wer dran ist, wartet in der Einrichtung. Alle anderen öffnen ihre Seite.
   w.querySelectorAll('[data-wcset]').forEach(
     b =>
       (b.onclick = () => {
-        const id = b.dataset.wcset;
-        if (id !== now?.id) return cpOpen('wc:' + id);
-        pgClear();
-        wcReady('wc:' + id);
+        cpOpen('wc:' + b.dataset.wcset);
       }),
   );
 }

@@ -288,7 +288,7 @@ function tdTrain(tasks, first) {
       art: { ic: 'swords' },
       go: () => {
         goTab('spielen');
-        spSetup(null);
+        spSetup();
       },
     });
   return {
@@ -511,7 +511,7 @@ function tdWaiting(tasks) {
         art: { ic: 'swords' },
         go: () => {
           goTab('spielen');
-          spSetup(null);
+          spSetup();
         },
       },
     });
@@ -586,14 +586,18 @@ function tdWaiting(tasks) {
       pic: HJ_GATE[id],
       t: T('rv.back', { n: spOpp(id).n }),
       p: T('rv.say'),
-      body: rvHTML(id, true),
-      bind: el =>
-        rvBind(el, yes => {
-          if (yes) {
-            TDL.open = null;
-            rvReady(id);
-          } else tdCloseCard();
-        }),
+      body: rvHTML(id),
+      bind: el => {
+        el.querySelector('[data-rvyes]').onclick = () => {
+          TDL.open = null;
+          rvAnswer(id, true);
+          rvReady(id);
+        };
+        el.querySelector('[data-rvno]').onclick = () => {
+          rvAnswer(id, false);
+          tdCloseCard();
+        };
+      },
     });
   return out;
 }
@@ -943,7 +947,7 @@ function tdShelfOpen(root, pos) {
 
 /* ---------- Karte auf ganzer Seite ---------- */
 function tdZoomPaint(x) {
-  const html = `<button type="button" class="btn" id="tdZoomBack">${icon('chevron', 'tdLeft')} ${esc(T('tab.today'))}</button>
+  const html = `${pgBack('id="tdZoomBack"', T('tab.today'))}
  <div class="tdZoomIn">${tdArt({ ...x.art, zoom: 0 })}<div class="tdZoomTx"><h3 id="tdZoomH" tabindex="-1">${esc(x.t)}</h3>${x.r ? `<p class="tdZoomR">${esc(x.r)}</p>` : ''}${x.s ? `<p>${esc(x.s)}</p>` : ''}
  ${x.main ? `<button type="button" class="btn pri" id="tdZoomGo">${esc(x.main)}</button>` : ''}${x.body ? `<div class="tdZoomBody">${x.body}</div>` : ''}</div></div>`;
   // Unveränderter Inhalt bleibt stehen, damit Nachladen weder Fokus noch Eingabe stört.

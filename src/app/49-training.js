@@ -176,7 +176,6 @@ function trainingOptions() {
   const mot = TV.sk?.W?.mot || {};
   const kind = ['hang', 'mate', 'mated', 'other'].sort((a, b) => (mot[b] || 0) - (mot[a] || 0))[0];
   return [
-    ['auto', 'book', T('theme.opening'), T('train.repertoire'), () => tvGo('open'), 'basics'],
     [
       'taktik',
       'puzzle',
@@ -215,7 +214,7 @@ function trainingOptions() {
       () => guard(() => goPartien()),
       'apply',
     ],
-    ['gegner', 'search', T('class.opponent'), T('class.style'), () => setView('gegner'), 'apply'],
+    ['gegner', 'search', T('class.opponent'), T('class.style'), () => openPicker('gegner'), 'apply'],
   ];
 }
 // Zurück geht es dorthin, wo die Übung begann.
@@ -493,14 +492,12 @@ function trProbe(first) {
 function trOptions() {
   const ends = egRes(),
     solved = ENDG.filter(e => ends[e.id]?.help === false).length;
-  const line = olSpec(undefined, tdMethod().id, true),
-    rating = prTacRating(),
+  const rating = prTacRating(),
     n = TV.data?.games?.length || 0,
     mot = TV.sk?.W?.mot || {};
   const own = chainCur(),
     kind = own?.t || ['hang', 'mate', 'mated'].filter(k => mot[k] > 0).sort((a, b) => mot[b] - mot[a])[0];
   const state = {
-    auto: { art: { ic: 'sunrise' }, r: line ? trRaw(line.name) : null },
     taktik: rating ? { art: { ic: 'puzzle', n: rating }, r: T('pr.rating') } : { art: { ic: 'puzzle' } },
     endspiel: { art: { ic: 'king' }, r: solved ? T('today.of', { n: solved, m: ENDG.length }) : null },
     own: { art: biKraft(), r: kind ? T('tv.l.mot.' + kind) : null },
@@ -615,6 +612,15 @@ function trAdvice(options) {
       id: 'advice',
       why: T('chain.source', { d: new Date(own.at * 1000).toLocaleDateString(LANG) }) + '. ' + T('own.goal') + '.',
     };
+  // Nach der Wiederholung wartet eine neue Stellung mit demselben Thema.
+  if (own && chainNext(own) === 'game' && chainFresh(own))
+    return {
+      ...opt('own'),
+      id: 'advice',
+      t: chainTopic(own),
+      why: T('proof.go') + '.',
+      go: () => chainRun('transfer'),
+    };
   const p = stgCur() >= 2 && tdPractice();
   if (p && !plan.some(t => t.action === 'tac' && t.theme === p.theme)) {
     const theme = tvTheme(p.theme);
@@ -688,9 +694,8 @@ function trContent(first) {
         'trPhases',
         T('tr.g.phases'),
         [
-          ...options.filter(o => o.group === 'basics'),
           lwCard(),
-          { id: 'bauern', art: bsArt('iso'), t: T('bs.t'), r: T('bs.why'), k: T('kz.pawns'), go: () => bsPage() },
+          ...options.filter(o => o.group === 'basics'),
           // Erst zu sehen, wenn die Partien da sind. Die Verwaltung sieht die Karte vorher und kommt von dort zum Laden.
           ...(window.__NC?.wm || (window.__NC?.manage && window.__NC.wm === 0)
             ? [
@@ -713,7 +718,7 @@ function trContent(first) {
   };
 }
 /* Drei Karten zur Wahl: erst die eigenen Fehler, dann Taktik, dann was zur Spielstärke passt. Fälliges steht in „Heute“.
-   Den Lernpfad bekommt, wer eine Eröffnung begonnen hat oder etwa 1000 Elo spielt. Davor kommen Lernkarten und Grundsätze. */
+   Die Eröffnungen kommen vor den Lernkarten, wenn man eine begonnen hat oder etwa 1000 Elo spielt, sonst danach. */
 function trPicks({ options, advice }) {
   const opt = id => options.find(o => o.id === 'free-' + id),
     open = mistGroups().reduce((n, g) => n + g.open, 0),
@@ -725,9 +730,9 @@ function trPicks({ options, advice }) {
     (elo >= 1000 || REP.some((_, i) => lwSteps(i)[0].n > 0)) && lwCard(),
     lessons[0],
     !grOpen().length && lessons[1],
-    opt('auto'),
+    lwCard(),
   ]
-    .filter(x => x && x.t !== advice?.t)
+    .filter((x, i, L) => x && x.t !== advice?.t && L.findIndex(y => y?.id === x.id) === i)
     .slice(0, 3);
 }
 const TR_ALL = { first: '' };
@@ -850,12 +855,13 @@ function trainingRender(el, av) {
     window.scrollTo(0, from.y);
     (card || $('trAll')).focus({ preventScroll: true });
   }
-  if (from?.td === 'bauern') bsPage();
+  if (from?.td === 'bauern') {
+    lwPage();
+    bsPage();
+  }
   if (from?.td === 'wm') wmPage();
   if (from?.td === 'mist') mistPage();
   if (from?.gr != null) grPage(from.gr);
-  if (from?.lw != null) {
-    lwPage();
-    lwOpen(from.lw);
-  }
+  if (from?.lw != null) lwPage(from.lw);
+  if (from?.cp) cpOpen(from.cp);
 }

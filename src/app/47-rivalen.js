@@ -156,54 +156,64 @@ function rvAfter() {
     stErr(e);
   }
 }
-/* Die Figur fragt dort, wo du bist: bei der Gegnerwahl oder in der Zeile auf „Heute“. „Jetzt nicht“ gilt bis morgen. */
-function rvHTML(id, main) {
-  const c = spOpp(id),
-    r = rvState()[id],
-    now = c.elo - rvBonus(id),
+/* Die Figur fragt dort, wo du bist: auf ihrer Karte oder in der Zeile auf „Heute“. Auf ihrer Karte
+   heißt „Zurück“: heute nicht (René, 27.12.2026). Auf „Heute“ lässt „Zurück“ die Zeile stehen, „Jetzt nicht“ räumt sie weg. */
+function rvElo(id) {
+  const r = rvState()[id],
+    now = spOpp(id).elo - rvBonus(id),
     n = x => Number(x).toLocaleString(LANG || 'de');
-  return `<section class="rvAsk" data-rv="${esc(id)}" aria-label="${esc(T('rv.back', { n: c.n }))}"><q class="rvSay">${esc(T('rv.say'))}</q><p>${esc(T('rv.elo', { a: n(now + RV_STEP * (r.lv + 1)), b: n(now) }))}</p>
- <div class="spbtns"><button type="button" class="btn${main ? ' pri' : ''}" data-rvyes>${esc(T('rv.yes'))}</button><button type="button" class="btn" data-rvno>${esc(T('rv.no'))}</button></div></section>`;
+  return T('rv.elo', { a: n(now + RV_STEP * (r.lv + 1)), b: n(now) });
 }
-function rvBind(el, after) {
-  const id = el.querySelector('[data-rv]').dataset.rv,
-    answer = yes => {
-      const r = rvState()[id];
-      if (yes) {
-        r.on = r.lv + 1;
-        delete r.no;
-      } else r.no = hjToday();
-      hjSave();
-      after(yes);
-    };
-  el.querySelector('[data-rvyes]').onclick = () => answer(true);
-  el.querySelector('[data-rvno]').onclick = () => answer(false);
+const rvYes = () => `<button type="button" class="btn pri" data-rvyes>${esc(T('rv.yes'))}</button>`;
+const rvHTML = id =>
+  `<section class="rvAsk" aria-label="${esc(T('rv.back', { n: spOpp(id).n }))}"><q class="rvSay">${esc(T('rv.say'))}</q><p>${esc(rvElo(id))}</p><div class="spbtns">${rvYes()}<button type="button" class="btn" data-rvno>${esc(T('rv.no'))}</button></div></section>`;
+function rvAnswer(id, yes) {
+  const r = rvState()[id];
+  if (yes) {
+    r.on = r.lv + 1;
+    delete r.no;
+  } else r.no = hjToday();
+  hjSave();
+  // Die Kacheln unter der Karte zeigen die Antwort sofort.
+  if (view === 'spiel' && SPV.sel) renderChars();
 }
-// Angenommen: Einrichtung öffnen, der Fokus liegt auf dem Start.
-function rvReady(id) {
+// Die Karte des Gegners öffnen. Der Fokus liegt auf dem Start.
+function spKarte(id) {
   if (view !== 'spiel') goTab('spielen');
+  cpOpen(id, 'over', SPV.back);
+  prPlayFocus();
+}
+const prPlayFocus = () => $('cpw')?.querySelector('[data-pract=play]')?.focus({ preventScroll: true });
+function rvReady(id) {
   SPV.ask = null;
-  if (SPV.d?.c === id) spRender();
-  else spSetup(id);
-  setTimeout(() => $('spsetup').querySelector('[data-sp=go]')?.focus(), 0);
+  if (prKey === id) {
+    prPaint(id);
+    prPlayFocus();
+  } else spKarte(id);
+  if (SPV.d) spRender();
   const c = spOpp(id);
   spSay(T('rv.done', { n: c.n, e: Number(c.elo).toLocaleString(LANG || 'de') }));
 }
 function rvChallenge(id) {
   if (!spOpp(id)) return;
-  if (view !== 'spiel') goTab('spielen');
-  SPV.ask = rvDue().includes(id) ? id : null;
-  spSetup(id);
+  spKarte(id);
+  if (rvDue().includes(id)) rvAsk(id);
+}
+// „Annehmen“ steht genau dort, wo sonst „Spielen“ steht.
+function rvAsk(id) {
+  SPV.ask = id;
+  prPaint(id);
+  $('cpw').querySelector('[data-rvyes]')?.focus({ preventScroll: true });
 }
 // Zurück zur gewohnten Stärke. Gewonnene Revanchen bleiben gezählt.
 function rvNormal(id) {
   const r = rvState()[id];
   if (!r) return;
   r.on = 0;
-  r.no = hjToday();
-  hjSave();
-  spRender();
-  $('spsetup').querySelector('[data-rvgo],[data-sp=go]')?.focus();
+  rvAnswer(id, false);
+  prPaint(id);
+  if (SPV.d) spRender();
+  $('cpw').querySelector('[data-rvgo],[data-pract=play]')?.focus();
 }
 /* Rivalen erscheinen unter „Spielen → Bots“ in der rechten Spalte (spSide, 48-spielauswahl.js) */
 {

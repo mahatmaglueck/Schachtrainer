@@ -26,13 +26,11 @@ async function one(browser,out,width,height,colorScheme,lang){
   assert.equal(await kr('selbst').getAttribute('aria-pressed'),'false');await kr('selbst').click();assert.equal(await p.evaluate(()=>mode),'drill');assert.equal(await kr('selbst').getAttribute('aria-pressed'),'true')
   assert.deepEqual(await namen(),['selbst','farbe','rep','weiter']);if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Weiß');await kr('farbe').click();assert.equal(await p.evaluate(()=>side),'b');if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Schwarz');await leer('eroeffnungSelbst')
   await kr('selbst').click();assert.equal(await p.evaluate(()=>mode),'learn')
-  // Repertoire: öffnen, schließen auf drei Wegen, der Fokus kommt zurück, eine Wahl schließt es
-  await kr('rep').click();await feld('rep').waitFor();assert.equal(await kr('rep').getAttribute('aria-expanded'),'true');assert.ok(await feld('rep').locator('.notex').isVisible(),'Angaben zu den Daten bleiben erreichbar'+at);await leer('repertoire')
-  await kr('rep').click();assert.equal(await feld('rep').count(),0);await kr('rep').click();await p.keyboard.press('Escape');assert.deepEqual([await feld('rep').count(),await p.evaluate(()=>document.activeElement.dataset.kr)],[0,'rep'],'Fokus zurück'+at)
-  await kr('rep').click();await feld('rep').locator('[data-x]').click();assert.equal(await feld('rep').count(),0);assert.equal(await p.evaluate(()=>$('repFeld').parentElement.className),'krHeim')
-  await kr('rep').click();await feld('rep').locator('[data-r="2"]').click();assert.deepEqual(await p.evaluate(()=>[line===REP[2].line,!BD.open]),[true,true],'Wahl gilt und schließt'+at)
-  await kr('rep').click();await feld('rep').locator('[data-r=custom]').click();await feld('katalog').waitFor();assert.equal(await p.locator('#pickbody').isVisible(),true,'Der Katalog öffnet sich von selbst'+at);await kr('katalog').click();assert.equal(await p.locator('#pickbody').isVisible(),false);await leer('individuell')
-  await kr('rep').click();await feld('rep').locator('[data-r="0"]').click()
+  // Eröffnungen: derselbe Ort wie in „Trainieren“. Zurück steht das Brett wieder da, der Fokus auf dem Kreis
+  await kr('rep').click();await p.locator('#lwW .lwList>li').first().waitFor();assert.deepEqual(await p.evaluate(()=>[document.querySelectorAll('#lwW .lwList>li').length,REP.findIndex(r=>r.line===line)===[...document.querySelectorAll('#lwW details')].findIndex(d=>d.open)]),[4,true],'Die Eröffnung am Brett steht schon offen'+at)
+  await p.keyboard.press('Escape');await p.locator('#board').waitFor();assert.equal(await p.evaluate(()=>document.activeElement.dataset.kr),'rep','Fokus zurück'+at)
+  await kr('rep').click();await p.locator('#lwKat').click();await p.waitForFunction(()=>view==='man');await feld('katalog').waitFor();assert.equal(await p.locator('#pickbody').isVisible(),true,'Der Katalog öffnet sich von selbst'+at);assert.ok(await feld('katalog').locator('.notex').isVisible(),'Angaben zu den Daten bleiben erreichbar'+at);await kr('katalog').click();assert.equal(await p.locator('#pickbody').isVisible(),false);await leer('individuell')
+  await p.evaluate(()=>setView('auto'))
   // Der goldene Knopf startet die Lektion. Darin gibt es ihn und die Farbe nicht
   await kr('weiter').click();assert.equal(await p.evaluate(()=>!!olActive()),true);assert.ok(!(await namen()).some(k=>['weiter','farbe'].includes(k)));await leer('lektion')
   // Gegner vorbereiten

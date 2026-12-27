@@ -364,10 +364,6 @@ function saveEditor() {
   CUST[id] = o;
   saveCust();
   const select = $('ced').__done && view === 'spiel' && SPV.d && SPV.grp === 'spezial';
-  if (select) {
-    SPV.d.c = id;
-    SPV.last.spezial = id;
-  }
   closeEditor();
   renderChars();
   if (select)

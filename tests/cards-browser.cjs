@@ -15,7 +15,7 @@ module.exports=async function cards(browser){
   await p.locator('#sw [data-v="train"]').click();assert.equal(await p.locator('#today :is(select,[role=combobox],[role=menu],details)').count(),0);await all()
   const select=n=>p.evaluate(n=>{if(n!==12)window.__NC.ui.planMinutes=String(n);lpSetBudget(n)},n)
   assert.equal(await p.locator('#today :is(.lpBudget,#classFile,#classTrip,#classImport,.vgbox)').count(),0)
-  assert.deepEqual(await p.locator('#trPhases [data-td^=free-],#trGames [data-td]').evaluateAll(bs=>bs.map(b=>b.dataset.td)),['free-own','free-game','free-gegner','free-auto','free-endspiel'])
+  assert.deepEqual(await p.locator('#trPhases [data-td^=free-],#trGames [data-td]').evaluateAll(bs=>bs.map(b=>b.dataset.td)),['free-own','free-game','free-gegner','free-endspiel'])
   const forbidden=()=>p.locator('#trAllW select,#trAllW [role=combobox],#trAllW [role=menu],#trAllW details').count()
   assert.equal(await forbidden(),0)
   for(const html of ['<select></select>','<div role="menu"></div>','<details><summary>Test</summary><button>Test</button></details>']){
@@ -29,20 +29,20 @@ module.exports=async function cards(browser){
   await p.keyboard.press('Escape');assert(await p.locator('#tdgo').isVisible());await p.locator('#sw [data-v="train"]').click();await all();assert(await p.locator('#lpProbe,[data-td=lpProbe]').first().isVisible())
   for(const width of [320,390,430,1280]){
    await p.setViewportSize({width,height:844})
-   for(const selector of [...['lpStart','classRule','free-study','free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
+   for(const selector of [...['lpStart','classRule','free-study','lernpfad','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
     const el=p.locator(selector)
     assert(await el.isVisible(),selector)
     assert(await el.evaluate(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1),selector+' passt bei '+width)
    }
   }
   await p.setViewportSize({width:390,height:844})
-  for(const [id,target] of [['auto','auto'],['taktik','taktik'],['endspiel','endspiel'],['own','taktik'],['game','coach'],['gegner','gegner']]){
+  for(const [id,target] of [['taktik','taktik'],['endspiel','endspiel'],['own','taktik'],['game','coach']]){
    await p.locator('[data-td=free-'+id+']').click()
    await p.waitForFunction(v=>view===v,target)
    if(id==='game')assert(await p.locator('#pview').isVisible())
    if(id==='own')assert(await p.evaluate(()=>!!TC.own))
    await p.evaluate(()=>goTab('train'));await all()
-   assert.equal(await p.locator('#trPhases [data-td^=free-],#trGames [data-td]').count(),5)
+   assert.equal(await p.locator('#trPhases [data-td^=free-],#trGames [data-td]').count(),4)
   }
   await all();await p.locator('[data-td=lpStart]').click()
   await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')

@@ -134,7 +134,7 @@ function spBots(nur) {
   // Rückkehrer stehen immer da, auch wenn es viele sind.
   return out
     .slice(0, nur ? out.length : Math.max(SP_BOTS, due.length + 1) - letzter.length)
-    .concat(letzter, { id: 'more', art: { scene: 'figuren' }, t: T('sp.allbots'), go: () => spSetup(null) });
+    .concat(letzter, { id: 'more', art: { scene: 'figuren' }, t: T('sp.allbots'), go: () => spSetup() });
 }
 
 /* ---------- Gegner: Nextcloud, Lichess, Chess.com und importierte Partien ---------- */
@@ -583,7 +583,7 @@ function spSide() {
           id = b.dataset.td;
         SPV.back = { td: id, y: window.scrollY };
         go.get(id)();
-        if (SPV.d) tdGrow($('spsetup').querySelector('.spcfg'), a);
+        if (SPV.d) tdGrow($('spsetup').firstElementChild, a);
         // Seite, Dialog oder fremder Link: Wir sind noch hier, es gibt keinen Rückweg zu merken.
         else if (view === 'spiel' && SPV.sel && SPV.tab === 'list' && !/^(friend|match)-/.test(id)) SPV.back = null;
       }),

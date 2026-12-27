@@ -909,7 +909,7 @@ function gmBackTo(from, search, list, key, gid) {
   else {
     spSelEnter('list');
     if (search) {
-      spSetup(null);
+      spSetup();
       SPV.grp = 'spezial';
       spRender();
       const b = document.querySelector('[data-spbuild=import]');

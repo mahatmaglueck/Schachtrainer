@@ -228,7 +228,7 @@ function nbMini(id) {
 function nbIntro(el, id) {
   const d = MG[id],
     ch = HCH[mgChIdx(id)];
-  el.innerHTML = `<article class="nbIntro" id="mgIntro"><button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron', 'tdLeft')} <span>${esc(HJ.open ? HJT('back') : T('tab.hero'))}</span></button>
+  el.innerHTML = `<article class="nbIntro" id="mgIntro">${pgBack('id="hjback"', HJ.open ? HJT('back') : T('tab.hero'))}
  <p class="hjact nbkind">${icon('puzzle')}<span>${esc(stT(['Minispiel', 'Mini game']))}</span> · <span>${esc(mgT(d.place))}</span></p>
  <h2 class="hjtitle" tabindex="-1">${esc(mgT(d.t))}</h2><div class="mitB">${hjImg(ch ? ch.steps[0].k : null, icon(d.ico), ch ? ch.g : [ART.sky62, ART.sky29], 'big')}</div>
  ${vlButton(id)}${d.line ? `<p class="hjp nbLineD" data-vl="${vlMini(id, 1)}">${d.opp === 'schatten' ? esc(mgT(d.line)) : `<q>${esc(mgT(d.line))}</q>`}</p>` : ''}

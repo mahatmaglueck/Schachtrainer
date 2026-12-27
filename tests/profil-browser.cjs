@@ -91,7 +91,7 @@ module.exports=async function profiles(browser,out){
      await p.evaluate(()=>cpOpen('lotte'));await p.locator('#cpw [data-prtrain="'+k+'"]').click()
      await p.waitForFunction(m=>view==='gegner'&&PR.c?.id==='lotte'&&PR.mode===m,want)
     }
-    await p.evaluate(()=>cpOpen('ben'));await p.locator('#cpw [data-pract=setup]').click();assert.equal(await p.evaluate(()=>view+'|'+SPV.d.c),'spiel|ben')
+    await p.evaluate(()=>cpOpen('ben'));await p.locator('#prSetup').click();await p.locator('#cpw [data-spcol=b]').click();assert.equal(await p.locator('#prSetup').innerText(),'Schwarz · ohne Uhr');await fits('#cpw .prSetup','Farbe und Zeit');await p.evaluate(()=>{SPV.w=null})
     // Ausfall: verständliche Meldung, erneuter Versuch möglich
     await p.evaluate(()=>{PR_GAMES.clear();PF.pause.lichess=Date.now()+9e4;cpOpen('b7')});await p.locator('#cpw [data-prload]').click()
     await p.locator('#cpw .prGet [role=alert]').waitFor();assert.equal(await p.locator('#cpw [data-prload]').count(),1);assert.equal(await p.locator('#cpw [data-prload]').isEnabled(),true)
@@ -104,12 +104,12 @@ module.exports=async function profiles(browser,out){
    assert.deepEqual(await p.evaluate(()=>[view,document.querySelectorAll('.pg:not(.hide)').length]),['coach',0])
    await p.waitForFunction(()=>TV.data)
    await p.evaluate(()=>{TV.data=window.demo;TV.sk=null;tvRender()})
-   assert.equal(await rows('#tview'),'Überblick,Partien,Üben');assert.equal(await cards('#prMine'),'strength,open,tac,end,course,wins,dev,coach');await sorted('#tview','dir')
+   assert.equal(await rows('#tview'),'Überblick,Partien','Das Profil zeigt, Trainieren übt');assert.equal(await cards('#prMine'),'strength,open,tac,end,course,wins,coach')
    assert.equal(await p.locator('#tview .prElo:visible').count(),1,'Die Elo steht genau einmal')
    await fits('#tvgrid','Eigener Kopf');await fits('#prMine','Eigene Karten');await clean('#tview');await shot('eigenes',true)
-   for(const id of ['strength','open','tac','end','course','wins','dev','coach']){await p.locator('#prMine [data-prcard='+id+']').click();await clean('#prCard');if(full)await shot('karte-'+id,true);await p.keyboard.press('Escape')}
+   for(const id of ['strength','open','tac','end','course','wins','coach']){await p.locator('#prMine [data-prcard='+id+']').click();await clean('#prCard');if(full)await shot('karte-'+id,true);await p.keyboard.press('Escape')}
    assert.deepEqual(await p.evaluate(()=>['tvStats','tvBreakdown','tvtro','tvrate','prCloud','tvDevelopment','tvcosel','tvhello'].filter(id=>!document.querySelector('#prStore #'+id))),[],'Ausgeliehene Bausteine kehren zurück')
-   assert.ok(await count('#prMine [data-prtrain]:visible')>=2);assert.equal(await count('#prMine [data-prgame]'),4)
+   assert.equal(await count('#tview [data-prtrain]'),0,'Keine Übung im Profil');assert.equal(await count('#prMine [data-prgame]'),4)
    // Eine Partie aus der Reihe führt zu ihrer Karte zurück, auch die Reihe steht wieder dort.
    await p.locator('#prMine [data-prgame="4"]').scrollIntoViewIfNeeded();const row=await p.locator('#meGames .tdShelf').evaluate(e=>e.scrollLeft)
    await p.locator('#prMine [data-prgame="4"]').click();assert.equal(await p.evaluate(()=>view),'game');await p.locator('#trainingBack').click()

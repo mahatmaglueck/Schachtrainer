@@ -54,7 +54,7 @@ async function one(browser,out,width,height,theme,lang){
   // 3 · „Partie gegen …“: ein Tipp, dann das Brett. Vorgeschlagen wird, wer zur eigenen Stärke passt.
   await plan(['game']);const c=await p.evaluate(()=>({n:tdOpp().n,id:tdOpp().id,gap:Math.abs(tdOpp().elo-1050),best:Math.min(...spLists().reise.filter(c=>spOk(c)&&c.elo).map(c=>Math.abs(c.elo-1050)))}));assert.ok(c.gap===c.best&&c.gap<=150,'Passend: '+c.n);assert.equal(await p.locator('#tdnext').innerText(),await T('today.game',{n:c.n}));assert.ok((await p.locator('#tdgo .tdtx b').innerText()).includes(c.n))
   await fits('Partie auf Heute');await shot('heute');const h=await p.locator('#tdOther').boundingBox();assert.ok(h.height>=44,'Trefferfläche')
-  await p.locator('#tdOther').click();assert.ok(await p.locator('#spsetup [data-sp=go]').isVisible(),'Ein anderer Gegner bleibt wählbar');await p.locator('#sw [data-v=heute]').click()
+  await p.locator('#tdOther').click();assert.ok(await p.locator('#spsetup [data-spc=lotte]').isVisible(),'Ein anderer Gegner bleibt wählbar');await p.locator('#sw [data-v=heute]').click()
   await p.locator('#tdgo').click();await p.waitForFunction(()=>view==='spiel'&&mode==='play'&&!SPV.sel);assert.equal(await p.evaluate(()=>SP.c),c.id);assert.equal(await back(),await T('today.back'));await fits('Brett')
   // Angefangen und zurück: Derselbe Knopf setzt fort, ohne zu fragen und ohne zweite Karte.
   await p.evaluate(()=>{side='w';game.load_pgn('1. e4 e5');draw();spSave()});await p.locator('#spback').click();assert.equal(await view(),'heute');assert.equal(await p.locator('[data-td=game]').count(),0);assert.equal(await p.locator('#tdOther').count(),0)
@@ -63,12 +63,12 @@ async function one(browser,out,width,height,theme,lang){
   // Wer selbst wählt, behält den Gegner, solange er passt. Ist er viel schwächer, kommt der nächste passende.
   assert.deepEqual(await p.evaluate(()=>['ben','lotte','mira'].map(id=>{SP.c=id;ls.set('ot-char',id);return[id,spFit().id]})),[['ben','ben'],['lotte',c.id],['mira','mira']])
   // 4 · Selbst gestartet: von der Karte des Gegners direkt ans Brett, zurück zur Karte in der Reihe, aus der Analyse zu „Spielen“.
-  await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen')});const card=p.locator('#spside [data-td=bot-lotte]');await card.click();const set=p.locator('#cpw [data-pract=setup]');assert.ok((await set.boundingBox()).height>=44);await shot('karte-gegner')
-  await set.click();assert.ok(await p.locator('#spsetup [data-sp=go]').isVisible(),'Farbe und Zeit');await p.locator('#spsetx').click();await card.click();await p.locator('#cpw [data-pract=play]').click()
+  await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen')});const card=p.locator('#spside [data-td=bot-lotte]');await card.click();const set=p.locator('#prSetup');assert.ok((await set.boundingBox()).height>=44);await shot('karte-gegner')
+  await set.click();assert.ok(await p.locator('#cpw [data-spcol=b]').isVisible(),'Farbe und Zeit');await p.locator('#cpw [data-pract=play]').click()
   await p.waitForFunction(()=>mode==='play'&&!SPV.sel);assert.equal(await p.evaluate(()=>SP.c),'lotte');const list=await back();assert.notEqual(list,await T('today.back'));await p.locator('#spback').click();await p.waitForFunction(()=>SPV.sel);assert.equal(await p.evaluate(()=>document.activeElement?.dataset.td),'bot-lotte')
   await p.evaluate(()=>{ls.set('ot-spsave','');spStart(spOpp('lotte'),'w','off')});await mate();await analyse();assert.equal(await back(),list);await gone();assert.deepEqual(await p.evaluate(()=>[view,SPV.sel]),['spiel',true])
   // Wer gerade eine Revanche anbietet, fragt vorher. Eine laufende Partie geht nie still verloren.
-  await p.evaluate(()=>{window.asks=rvAsks;rvAsks=()=>true;cpOpen('lotte')});await p.locator('#cpw [data-pract=play]').click();assert.deepEqual(await p.evaluate(()=>[view,SPV.sel,SPV.d.c]),['spiel',true,'lotte'])
+  await p.evaluate(()=>{window.asks=rvAsks;rvAsks=()=>true;cpOpen('lotte')});const due=await p.evaluate(()=>{window.due=rvDue;rvDue=()=>['lotte'];HJ.s.riv.lotte={lv:0,next:1};return 1});await p.locator('#cpw [data-pract=play]').click();await p.locator('#cpw [data-rvyes]').waitFor();assert.deepEqual(await p.evaluate(()=>[view,SPV.sel,prKey]),['spiel',true,'lotte']);await p.evaluate(()=>{rvDue=window.due;delete HJ.s.riv.lotte})
   await p.evaluate(()=>{rvAsks=window.asks;spStart(spOpp('ben'),'w','off');game.load_pgn('1. e4 e5');spSave();spBack();cpOpen('lotte')});await p.locator('#cpw [data-pract=play]').click();assert.equal(await p.evaluate(()=>SPV.sel&&spRaw().c),'ben','Erst fragen');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>spRaw().c),'ben')
   // 5 · Nach einem Duell geht es ins Kapitel zurück, vom Brett und aus der Analyse.
   for(const from of ['brett','analyse']){

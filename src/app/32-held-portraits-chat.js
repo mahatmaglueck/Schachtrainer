@@ -190,7 +190,7 @@ async function stPull() {
   if (chg) {
     ls.set('ot-lm', JSON.stringify(lm));
     try {
-      renderRepList();
+      olNextPaint();
     } catch (e) {
       stErr(e);
     }

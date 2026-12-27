@@ -4,16 +4,15 @@
    nur gelesen; ersetzt wird er erst nach Bestätigung („Partie ersetzen“) und erfolgreichem Start. */
 const SPV = {
   sel: true,
-  d: null,
+  d: null, // „Alle Bots“ ist offen
+  w: null, // Farbe und Zeit, auf einer Gegnerkarte gewählt und noch nicht gespielt
+  ask: null, // Dieser Gegner fragt gerade nach einer Revanche.
   grp: 'reise',
   tab: 'list',
   y: 0,
-  focus: 0,
-  last: {},
   eng: 'checking',
   retry: {},
   sent: {},
-  trigger: null,
 };
 function spS(de, en, o) {
   let s = stT([de, en]);
@@ -134,7 +133,7 @@ function spInvitation(c) {
       : o?.l >= 2 && !o.w
         ? T('meet.again')
         : T('invite.' + c.id);
-  return '<p class="spInvitation"><q>' + esc(text) + '</q></p>';
+  return text;
 }
 // Nur in der freien Bot-Auswahl. Keine Hinweise während des Spiels.
 function spLearningGoal() {
@@ -256,13 +255,12 @@ function spCard() {
       sp: 'reise',
       knopf: spS('Zur Reise', 'To the journey'),
     });
-  const col = ls.get('ot-ngcol', 'w'),
-    pl = spPlace(c);
+  const s = prSettings();
   return spKopf({
     c,
     klein: stT(['Neue Partie', 'New game']),
     titel: c.n,
-    text: [spElo(c), pl, spColTx(col), spTcTx(spUhr(c.id, CK.tc))].filter(Boolean).join(' · '),
+    text: [spElo(c), spPlace(c), spColTx(s.col), spTcTx(spUhr(c.id, s.tc))].filter(Boolean).join(' · '),
     sp: 'quick',
     knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
   });
@@ -295,11 +293,11 @@ function spOwn(all) {
     fav: all.filter(c => fav(c) && !c.hid && !ARCH.has(c.id) && !hjLocked(c.id)),
   };
 }
-function spArchive(rows, cur) {
+function spArchive(rows) {
   if (!rows.length) return '';
   return (
     `<button type="button" class="btn sparch" data-sparch aria-expanded="${!!SPV.arch}">${icon('archive')} ${esc(T('mk.archive', { n: rows.length }))}</button>` +
-    (SPV.arch ? `<div class="tbox">${rows.map(c => spRow(c, cur)).join('')}</div>` : '')
+    (SPV.arch ? `<div class="tbox">${rows.map(spRow).join('')}</div>` : '')
   );
 }
 /* Stand der Revanche beim gewählten Gegner: offene Frage oder angenommene Stärke mit Rückweg */
@@ -319,19 +317,11 @@ function spRival(c) {
         : '')
   );
 }
-function spRow(c, cur) {
+function spRow(c) {
   if (hjLocked(c.id))
     return `<div class="trow sprow lockd" aria-disabled="true"><span class="oav">${icon('lock')}</span><span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Gesperrt', 'Locked'))} · ${esc(String(hjLockTx(c.id)).replace(/^🔒\s*/, ''))}</small></span></div>`;
-  const busy = c.bot && c.status != 'ready',
-    on = c.id == cur;
-  return `<button type="button" class="trow sprow${on ? ' on' : ''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy ? ' disabled' : ''}>${spAv(c)}<span class="tgh"><b>${mkSign(c.id)}${esc(c.n)}</b><small>${busy ? esc(c.status == 'error' ? c.msg || spS('Fehler beim Bauen', 'Build failed') : c.msg || spS('Wird noch gebaut …', 'Still being built …')) : esc([spPlace(c), spElo(c)].filter(Boolean).join(' · '))}</small>${rvDue().includes(c.id) ? `<small class="rvTag">${icon('swords')} ${esc(T('rv.tag'))}</small>` : rvBonus(c.id) ? `<small class="rvTag">${esc(T('rv.on', { e: rvBonus(c.id) }))}</small>` : ''}</span>${on ? icon('check', 'spok') : ''}</button>`;
-}
-/* 1.76.0 (01): je Kategorie die letzte spielbare Auswahl merken; sonst der erste spielbare Gegner. Gesperrte,
-   fehlgeschlagene und unfertige Gegner sind keine Ersatzwahl. */
-function spPick(grp) {
-  const L = spLists()[grp] || [],
-    ok = id => L.find(c => c.id == id && spOk(c));
-  return ok(SPV.last[grp]) || L.find(spOk) || null;
+  const busy = c.bot && c.status != 'ready';
+  return `<button type="button" class="trow sprow" data-spc="${esc(c.id)}"${busy ? ' disabled' : ''}>${spAv(c)}<span class="tgh"><b>${mkSign(c.id)}${esc(c.n)}</b><small>${busy ? esc(c.status == 'error' ? c.msg || spS('Fehler beim Bauen', 'Build failed') : c.msg || spS('Wird noch gebaut …', 'Still being built …')) : esc([spPlace(c), spElo(c)].filter(Boolean).join(' · '))}</small>${rvDue().includes(c.id) ? `<small class="rvTag">${icon('swords')} ${esc(T('rv.tag'))}</small>` : rvBonus(c.id) ? `<small class="rvTag">${esc(T('rv.on', { e: rvBonus(c.id) }))}</small>` : ''}</span></button>`;
 }
 // Unfertige Importe (Spezial): wartend, im Bau oder fehlgeschlagen. Fertige erscheinen als normale Zeile.
 function spPending() {
@@ -410,70 +400,34 @@ function spBuildOpen(button) {
   if (SPV.eng === 'fail') engHint(true);
   if (window.__SERVER) $('bname').focus();
 }
+// „Alle Bots“ ist nur eine Liste. Farbe, Zeit und Revanche stehen auf der Karte des Gegners (prEinst, 65-profil.js; René, 27.12.2026).
 function spSetupHTML() {
-  const d = SPV.d,
-    L = spLists(),
+  const L = spLists(),
     list = L[SPV.grp],
-    arch = SPV.grp === 'spezial' ? L.archiv : [],
-    c = list.concat(SPV.arch ? arch : []).some(x => x.id == d.c) && spOk(spOpp(d.c)) ? spOpp(d.c) : null,
-    reise = c && spStep(c.id),
-    uhr = c && spUhr(c.id, d.tc);
-  const cfg = c
-    ? `<div class="gcard spcfg"><div class="ocur">${spAv(c, 1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c), spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>` +
-      (SPV.ask === c.id && rvDue().includes(c.id)
-        ? rvHTML(c.id, true) + '</div>'
-        : (rvLive(c.id) ? '' : spInvitation(c)) +
-          spRec(c) +
-          spRival(c) +
-          (reise ? spReiseHTML(reise) : '') +
-          `<p class="ngl">${esc(stT(['Deine Farbe', 'Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe', 'Your colour']))}">${['w', 'r', 'b'].map(k => `<button type="button" data-spcol="${k}" aria-pressed="${d.col == k}"${d.col == k ? ' class="on"' : ''}>${esc(spColTx(k))}</button>`).join('')}</div>` +
-          `<p class="ngl">${esc(stT(['Bedenkzeit', 'Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit', 'Time control']))}">${(reise ? [uhr] : ['off', '5+3', '10+5', '15+10']).map(k => `<button type="button" data-sptc="${k}" aria-pressed="${uhr == k}"${uhr == k ? ' class="on"' : ''}>${esc(k == 'off' ? stT(['Ohne', 'None']) : k)}</button>`).join('')}</div>` +
-          `<p class="hint">${esc(spTcHint(uhr))}</p><div class="spGo"><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button>${bgKnopf()}</div><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
-    : `<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecialH' : 'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecial' : 'sp.emptyJourney'))}</p>${SPV.grp === 'spezial' && spCanBuild() ? `<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>` : `<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise', 'To the journey'))}</button>`}</div>`;
-  const rows = `<div class="tbox">${SPV.grp === 'spezial' ? spBuildRows() + spPending().map(spPendRow).join('') : ''}${list.map(x => spRow(x, d.c)).join('')}</div>`;
-  return `<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen', 'Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise', 'spezial', ...(L.fav.length || SPV.grp === 'fav' ? ['fav'] : [])].map(k => `<button type="button" data-spg="${k}" aria-pressed="${SPV.grp == k}"${SPV.grp == k ? ' class="on"' : ''}>${esc(k == 'reise' ? stT(['Reise', 'Journey']) : k === 'fav' ? T('mk.favs') : stT(['Spezial', 'Special']))}</button>`).join('')}</div>${rows}${spArchive(arch, d.c)}</div></div>`;
+    own = SPV.grp === 'spezial',
+    leer = list.some(spOk)
+      ? ''
+      : `<p class="hint spempty">${esc(T(own ? 'sp.emptySpecial' : 'sp.emptyJourney'))}</p>` +
+        (own
+          ? ''
+          : `<button type="button" class="btn pri" data-spfirst>${esc(spS('Zur Reise', 'To the journey'))}</button>`),
+    rows = `<div class="tbox">${own ? spBuildRows() + spPending().map(spPendRow).join('') : ''}${list.map(spRow).join('')}</div>`;
+  return `<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen', 'Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise', 'spezial', ...(L.fav.length || SPV.grp === 'fav' ? ['fav'] : [])].map(k => `<button type="button" data-spg="${k}" aria-pressed="${SPV.grp == k}"${SPV.grp == k ? ' class="on"' : ''}>${esc(k == 'reise' ? stT(['Reise', 'Journey']) : k === 'fav' ? T('mk.favs') : stT(['Spezial', 'Special']))}</button>`).join('')}</div>${leer}${rows}${spArchive(own ? L.archiv : [])}</div>`;
 }
-function spSetup(id) {
-  const c = spOpp(id) || spCand();
-  SPV.trigger =
-    document.activeElement && document.activeElement !== document.body
-      ? document.activeElement.dataset?.sp || null
-      : null;
-  SPV.d = { c: c ? c.id : null, col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
+function spSetup() {
+  const c = spCand();
+  SPV.d = true;
   SPV.grp = c && !spReise(c.id) ? 'spezial' : 'reise';
-  if (c) SPV.last[SPV.grp] = c.id;
-  // 05: Ausdrücklich geöffnet auf dem Handy – Überschrift und Kategorie ins Sichtfeld.
-  SPV.focus = spMobile() && id == null ? 2 : 1;
   spRender();
   window.scrollTo(0, 0);
-  if (SPV.focus === 2) spListFocus();
-}
-function spMobile() {
-  return !!(window.matchMedia && window.matchMedia('(max-width:780px)').matches);
-}
-function spListFocus() {
-  const h = $('splisth');
-  if (!h) return;
-  h.focus({ preventScroll: true });
-  h.scrollIntoView({ block: 'start' });
-  SPV.focus = 0;
+  $('splisth')?.focus({ preventScroll: true });
 }
 // „Zur Übersicht“ führt zur angetippten Karte zurück, mit demselben Scrollstand.
 function spSetupClose() {
-  const t = SPV.trigger;
-  SPV.d = null;
-  SPV.ask = null;
-  SPV.focus = 0;
-  SPV.trigger = null;
+  SPV.d = SPV.ask = null;
   if (SPV.tab === 'friends') oTab('spiel', 'list');
   spRender();
-  if (!spReturn())
-    try {
-      const b = t && $('scur').querySelector(`[data-sp="${t}"]`);
-      (b || $('sph')).focus();
-    } catch (e) {
-      stErr(e);
-    }
+  if (!spReturn()) $('sph')?.focus();
 }
 function spReturn() {
   const from = SPV.back,
@@ -546,118 +500,40 @@ function spBindCard(el) {
           const n = spNext();
           if (n) n.now ? hjDuel(n.duel, false, true) : hjStory(n.ch.id);
         } else if (k == 'resume') spResume();
-        else if (k == 'setup') spSetup(null);
         else if (k == 'reise') goTab('held');
         else if (k == 'quick') {
           const c = spOpp(b.dataset.spc);
-          if (spOk(c)) spGuard(() => spStart(c, ls.get('ot-ngcol', 'w'), CK.tc));
+          if (spOk(c)) spGuard(() => spStart(c, prSettings().col, prSettings().tc));
         }
       }),
   );
 }
 function spBindSetup(st) {
-  const d = SPV.d,
-    keep = a => {
-      spRender();
-      const x = $('spsetup').querySelector(a);
-      if (x) x.focus();
-    };
-  st.querySelectorAll('[data-spcol]').forEach(
-    b =>
-      (b.onclick = () => {
-        d.col = b.dataset.spcol;
-        keep(`[data-spcol="${d.col}"]`);
-      }),
-  );
-  st.querySelectorAll('[data-sptc]').forEach(
-    b =>
-      (b.onclick = () => {
-        d.tc = b.dataset.sptc;
-        keep(`[data-sptc="${d.tc}"]`);
-      }),
-  );
+  const keep = a => {
+    spRender();
+    $('spsetup').querySelector(a)?.focus();
+  };
   st.querySelectorAll('[data-spbuild]').forEach(b => (b.onclick = () => spBuildOpen(b)));
-  // 01: Kategorie wechseln ändert nur den Entwurf; Farbe und Zeit bleiben.
   st.querySelectorAll('[data-spg]').forEach(
     b =>
       (b.onclick = () => {
-        const g = b.dataset.spg;
-        if (g === SPV.grp) return keep(`[data-spg="${g}"]`);
-        if (d.c && spLists()[SPV.grp].some(x => x.id == d.c)) SPV.last[SPV.grp] = d.c;
-        SPV.grp = g;
-        const c = spPick(g);
-        d.c = c ? c.id : null;
-        keep(`[data-spg="${g}"]`);
+        SPV.grp = b.dataset.spg;
+        keep(`[data-spg="${SPV.grp}"]`);
       }),
   );
-  st.querySelectorAll('[data-sppr]').forEach(b => (b.onclick = () => cpOpen(b.dataset.sppr)));
   st.querySelectorAll('[data-sparch]').forEach(
     b =>
       (b.onclick = () => {
         SPV.arch = !SPV.arch;
-        if (!SPV.arch && ARCH.has(d.c)) {
-          const c = spPick('spezial');
-          d.c = c ? c.id : null;
-        }
         keep('[data-sparch]');
       }),
   );
   st.querySelectorAll('[data-spretry]').forEach(b => (b.onclick = () => spRetry(b.dataset.spretry)));
-  // Leere Kategorie: genau eine Hauptaktion – Figur erstellen (Spezial) oder zur Reise.
-  st.querySelectorAll('[data-spfirst]').forEach(
-    b =>
-      (b.onclick = () => {
-        if (b.dataset.spfirst === 'create') {
-          const r = st.querySelector('[data-spbuild=create]');
-          if (r) spBuildOpen(r);
-        } else goTab('held');
-      }),
-  );
-  // Eine Zeile öffnet die Karte des Gegners. Nur wer dich gerade herausfordert, fragt gleich hier.
+  st.querySelectorAll('[data-spfirst]').forEach(b => (b.onclick = () => goTab('held')));
+  // Eine Zeile öffnet die Karte des Gegners. Wer dich gerade herausfordert, fragt dort zuerst.
   st.querySelectorAll('[data-spc]').forEach(
-    b =>
-      (b.onclick = () => {
-        const id = b.dataset.spc;
-        if (b.disabled) return;
-        if (!rvAsks(id)) return cpOpen(id);
-        d.c = id;
-        SPV.last[SPV.grp] = id;
-        SPV.ask = id;
-        spRender();
-        $('spcfgh')?.focus({ preventScroll: true });
-        if (spMobile()) $('spcfgh')?.scrollIntoView({ block: 'center' });
-      }),
+    b => (b.onclick = () => (rvAsks(b.dataset.spc) ? rvChallenge : cpOpen)(b.dataset.spc)),
   );
-  const go = st.querySelector('[data-sp="go"]');
-  if (go)
-    go.onclick = () => {
-      const c = spOpp(d.c);
-      if (!spOk(c) || go.disabled) return;
-      spGuard(() => spStart(c, d.col, d.tc));
-    };
-  st.querySelectorAll('[data-rvgo]').forEach(
-    b =>
-      (b.onclick = () => {
-        SPV.ask = b.dataset.rvgo;
-        spRender();
-        $('spcfgh').focus();
-      }),
-  );
-  const ask = st.querySelector('.spcfg:has([data-rv])');
-  if (ask)
-    rvBind(ask, yes => {
-      const id = SPV.ask;
-      SPV.ask = null;
-      if (yes) return rvReady(id);
-      spRender();
-      $('spsetup').querySelector(`[data-spc="${id}"]`)?.focus();
-    });
-  st.querySelectorAll('[data-rvoff]').forEach(b => (b.onclick = () => rvNormal(b.dataset.rvoff)));
-  if (SPV.focus === 1) {
-    SPV.focus = 0;
-    const h = $('spcfgh');
-    if (h) h.focus({ preventScroll: true });
-  }
 }
 /* 02: Laufende Importe aktualisieren, ohne Auswahl, Fokus oder Scrollposition zu verlieren.
    Gleiche Zeilen werden anhand der Bot-ID ersetzt; Statuswechsel (nicht jeder Prozentpunkt) werden angesagt. */
@@ -702,7 +578,7 @@ function spBotsUpdate() {
     const a = document.activeElement,
       key =
         a &&
-        ['spc', 'spbuild', 'spg', 'spretry', 'spcol', 'sptc', 'sp']
+        ['spc', 'spbuild', 'spg', 'spretry']
           .map(k => (a.dataset?.[k] != null ? `[data-${k}="${CSS.escape(a.dataset[k])}"]` : ''))
           .find(Boolean);
     const y = window.scrollY;
@@ -795,7 +671,7 @@ function spStart(c, col, tc, practice) {
   side = col == 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : col;
   SP.resume = null;
   SP.startMoves = null;
-  SPV.d = null;
+  SPV.d = SPV.w = SPV.ask = null;
   // Eine früher abgebrochene Station zählt hier nicht mehr. Wer eine Revanche angenommen hat, spielt gegen die höhere Stärke (rv).
   if (s || HJ.s.duel) {
     HJ.s.duel = s ? { k: s.k, bot: c.id, prevTc, again: false, rv: rvBonus(c.id) > 0 } : null;

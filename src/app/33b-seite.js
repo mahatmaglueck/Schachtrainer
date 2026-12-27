@@ -4,6 +4,18 @@
    Seiten lassen sich stapeln (Profil → Eröffnungen). Zurück und Escape führen genau dorthin, woher man kam.
    Ein Wechsel des Bereichs schließt alle. Schnittstelle wie hjModal: [data-x] schließt, .ced-b trägt den Inhalt, w.__close(). */
 const SEITEN = { stack: [] };
+// Der Rahmen um das Element im Fokus hilft nur mit der Tastatur. Safari zeigt ihn nach einem Tipp mal ja, mal nein, deshalb gilt er bis zur nächsten Taste nicht.
+for (const ev of ['pointerdown', 'keydown'])
+  document.addEventListener(ev, () => document.documentElement.classList.toggle('tippt', ev === 'pointerdown'), true);
+// Der eine Zurück-Knopf der App (René, 27.12.2026): nur der Pfeil, überall gleich. Wohin er führt, steht in title und für Vorleser im Namen.
+// Am Brett füllt bdBack (33e-brettkopf.js) denselben Knopf.
+const pgZu = () => trRaw('Zurück'),
+  pgZiel = ziel => (ziel.startsWith(pgZu()) ? ziel : pgZu() + ': ' + ziel),
+  pgIn = () => icon('chevron', 'tdLeft') + `<span class="vh">${esc(pgZu())}</span>`;
+function pgBack(attr, ziel) {
+  const name = ziel ? esc(pgZiel(ziel)) : '';
+  return `<button type="button" class="btn pgBack" ${attr}${name ? ` title="${name}" aria-label="${name}"` : ''}>${pgIn()}</button>`;
+}
 function hjPage(id, title, body, onDone, back, opener = document.activeElement) {
   let w = $(id);
   if (w?.__done) w.__close();
@@ -14,7 +26,7 @@ function hjPage(id, title, body, onDone, back, opener = document.activeElement) 
   }
   w.className = 'pg hide';
   w.setAttribute('aria-labelledby', id + '-t');
-  w.innerHTML = `<button type="button" class="btn pgBack" data-x="1">${icon('chevron', 'tdLeft')} <span>${esc(back || stT(['Zurück', 'Back']))}</span></button><h2 class="pgH${title ? '' : ' hide'}" id="${id}-t">${title}</h2><div class="ced-b">${body}</div>`;
+  w.innerHTML = `${pgBack('data-x="1"', back)}<h2 class="pgH${title ? '' : ' hide'}" id="${id}-t">${title}</h2><div class="ced-b">${body}</div>`;
   return pgBind(w, opener, onDone);
 }
 /* Auch für feste Seiten im Gerüst (#impw, #ced). dismiss ist ihr Zurück-Knopf. */
@@ -59,7 +71,10 @@ function pgBind(w, opener, onDone, dismiss = w.querySelector('[data-x]')) {
     if (onDone) onDone(quiet);
     if (quiet) return;
     window.scrollTo(0, y);
-    if (opener?.isConnected && opener !== document.body) opener.focus?.({ preventScroll: true });
+    // Wurde die Reihe darunter neu gezeichnet, ist es dieselbe Kachel an derselben Stelle.
+    const td = opener?.dataset?.td,
+      ziel = opener?.isConnected ? opener : td && document.querySelector(`[data-td="${CSS.escape(td)}"]`);
+    if (ziel && ziel !== document.body) ziel.focus?.({ preventScroll: true });
   }
   w.__done = done;
   w.__close = () => {

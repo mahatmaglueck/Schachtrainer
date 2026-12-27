@@ -160,7 +160,7 @@ function renderBlack() {
     );
 }
 function repLabel() {
-  renderRepList();
+  olNextPaint();
   const o = $('rep').querySelector('option[value=custom]');
   if (o) o.textContent = view == 'man' ? 'Individuell: ' + line.name : 'Individuell – Eröffnung aus dem Katalog wählen';
 }
@@ -214,7 +214,7 @@ function setLine(l) {
   setMode(mode, true);
 }
 function info() {
-  renderRepList();
+  olNextPaint();
   const d = DATA.find(d => d.lines.includes(line));
   $('ttag').textContent = d.label + ' ' + d.name + ' → 1…' + de(line.first);
   $('tname').textContent = line.name;

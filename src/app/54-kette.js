@@ -482,7 +482,6 @@ function chainHTML() {
     ['app', app],
   ];
   const cur = ['game', 'again'].includes(next) ? 'app' : next === 'wait' ? 'rep' : next;
-  const fresh = next === 'game' && chainFresh(item);
   const progress =
     next === 'done'
       ? T('proof.earned')
@@ -493,21 +492,12 @@ function chainHTML() {
           : next === 'wait' && item.rep.last
             ? chainOutcome(item.rep.last)
             : chainProgress(item);
-  const title =
-    next === 'wait'
-      ? T('proof.due', { d: chainDay(item.again?.due || item.rep.due) })
-      : next === 'game' || next === 'done'
-        ? chainTopic(item)
-        : T('prof.nextFrom', { d: chainDate(item.at) });
-  const other = next === 'wait' || next === 'done' ? 'train.preview' : next === 'game' && !fresh ? 'tab.play' : null;
-  const go = ['orig', 'cmp', 'rep', 'again'].includes(next)
-    ? `<button type="button" class="btn" id="chainGo" data-step="${next}">${esc(T('chain.go.' + next))} ${icon('chevron', 'devGo')}</button>`
-    : '';
+  const title = next === 'wait' ? T('proof.due', { d: chainDay(item.again?.due || item.rep.due) }) : chainTopic(item);
   // 1.76.0 (07): konkrete Aufforderung mit Datum der Partie, Fehlerart darunter
   return `<div class="tvChain" data-next="${next}"><p class="tvChainGo"><b>${esc(title)}</b></p>${next === 'done' ? '' : `<small>${esc(T('chain.title.' + item.t))}</small>`}
  ${next === 'done' ? `<small>${esc(T('chain.source', { d: chainDate(item.at) }))}</small>` : ''}
  ${progress ? `<p class="tvChainNote">${esc(progress)}</p>` : ''}
- ${go}${other ? `<button type="button" class="btn" id="chainOther" data-target="${other}">${esc(T(other))}</button>` : ''}${fresh ? `<button type="button" class="btn" id="chainGo" data-step="transfer">${esc(T('proof.go'))} ${icon('chevron', 'devGo')}</button>` : ''}<ol class="tvChainSteps">${rows.map(([k, v]) => `<li data-step="${k}"${k === cur ? ' aria-current="step"' : ''}><span>${esc(T('chain.step.' + k))}</span><small>${esc(v)}</small></li>`).join('')}</ol>${from != null ? `<small class="tvChainNote">${esc(T('proof.rule'))}</small>` : ''}${extra.map(x => `<small class="tvChainNote">${esc(x)}</small>`).join('')}</div>`;
+ <ol class="tvChainSteps">${rows.map(([k, v]) => `<li data-step="${k}"${k === cur ? ' aria-current="step"' : ''}><span>${esc(T('chain.step.' + k))}</span><small>${esc(v)}</small></li>`).join('')}</ol>${from != null ? `<small class="tvChainNote">${esc(T('proof.rule'))}</small>` : ''}${extra.map(x => `<small class="tvChainNote">${esc(x)}</small>`).join('')}</div>`;
 }
 
 function chainNumbers(e) {
