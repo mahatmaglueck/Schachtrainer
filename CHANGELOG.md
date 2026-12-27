@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.0 – 2026-12-27
+
+- „Heute“ ist beim ersten Öffnen und nach jedem Update schneller da. Das Programm kommt jetzt in zwei Teilen: erst, was „Heute“ braucht, gleich danach alles Übrige. Beim ersten Mal lädt der Browser dafür ein Viertel weniger.
+- Tippst du schon, während der Rest noch lädt, merkt sich die App den Tipp und führt ihn gleich danach aus. Reißt das Netz dabei ab, versucht sie es von selbst wieder.
+
 ## 1.94.0 – 2026-12-27
 
 - Jedes Brett ist jetzt gleich aufgebaut: Titel, Brett, Zugleiste, darunter ein Menüband mit runden Knöpfen, das zum Titel passt. Vorn stehen immer Trainer, elektronisches Brett und Tipp. Der goldene Knopf für den nächsten Schritt steht am Ende und bleibt am Handy auch bei geschlossenem ⋯ zu sehen.

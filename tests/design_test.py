@@ -25,7 +25,7 @@ SIZE = re.compile(r'(?<![\w-])(?:min-)?(?:width|height)\s*:\s*([\d.]+)px\b')
 def sources():
     for directory,pattern in [('css','*.css'),('js','*.js'),('templates','*.php')]:
         for path in sorted((ROOT/directory).rglob(pattern)):
-            if path.name in {'st-frame.css','st-app.js','l10n-texts.js','learning.js'} or path.name.startswith(('lang-','stockfish-')):
+            if path.name in {'st-frame.css','st-app.js','st-mehr.js','l10n-texts.js','learning.js'} or path.name.startswith(('lang-','stockfish-')):
                 continue
             yield path.relative_to(ROOT).as_posix(),path.read_text(encoding='utf-8')
     for path in sorted((ROOT/'src').rglob('*')):

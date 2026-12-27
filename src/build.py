@@ -121,12 +121,26 @@ L10N = json.dumps({"langs": LANGS, "names": {l: TEXTS["lang.name"].get(l, l) for
 tpl, data = rd("trainer.html").replace("/*__REISE__*/", rd("reise.css")), rd("openings.json")
 # Programmcode liegt nach Funktionen getrennt in src/app/ (Reihenfolge = Dateiname)
 APP = sorted(f for f in os.listdir(os.path.join(SRC, "app")) if f.endswith(".js"))
+# Zweiter Teil: Was „Heute“ nie anfasst, lädt der Browser erst danach (src/app/00-nachladen.js). Vorher darf keine Datei des ersten
+# Teils etwas daraus benutzen, auch nicht beim Abgleich von Spielständen. Das prüft tests/nachladen-browser.cjs.
+SPAET = [f + ".js" for f in """08-ueben-gegner 10-taktik 10b-unterricht 11b-partiewerkzeuge 11c-teilen 14b-spielersuche 15-schatten 15b-botwerkzeuge
+18b-meine-partien 33f-lernweg 38-held-trainerseite 42-kartenwelt 43b-nebenabenteuer 44-gegnertraining 46-vorgabe
+48c-partieende 48d-vorbild 55-nachbesprechung 57-inhalte 60-transfer 61-unterricht 62-zeitendspiel
+64-grossmeister 65-profil 65c-geschafft 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise""".split()]
+for f in SPAET:
+    if f not in APP:
+        raise SystemExit(f"SPAET nennt {f}, die Datei gibt es nicht")
+LOS = "99-los.js"
 learning = rd("learning.js")
 wr("js/learning.js", learning)
 with open(os.path.join(ROOT, "data", "skills.json"), encoding="utf-8") as f:
     learning += "\nconst LP_SKILLS=" + json.dumps(json.load(f), separators=(",", ":")) + ";\n"
 with open(os.path.join(ROOT, "data", "learning-deck.json"), encoding="utf-8") as f:
-    learning += "const LP_DECK=" + json.dumps(json.load(f), separators=(",", ":")) + ";\n"
+    deck = json.load(f)
+# „Heute“ plant mit Kennung, Stärke und Art der Karten. Stellung, Züge und Antworten kommen mit dem zweiten Teil.
+learning += ("const LP_DECK=" + json.dumps({k: [[r[0], "", "", r[3]] + ([1] if len(r) > 4 and r[4] else []) for r in v] for k, v in deck.items()},
+                                         separators=(",", ":")) + ";\n")
+KARTEN = json.dumps({k: [{str(i): x for i, x in enumerate(r) if i in (1, 2, 4, 5)} for r in v] for k, v in deck.items()}, separators=(",", ":"))
 # Strategiekarten: nur fachlich freigegebene Zeilen, sonst bleibt die Liste leer
 with open(os.path.join(ROOT, "inhalte/lernkarten", "lernkarten_master.csv"), encoding="utf-8") as f:
     cards = {r["card_id"]: r for r in csv.DictReader(f)}
@@ -162,7 +176,9 @@ for name, p in SZENENBILDER.items():
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", name + ".jpg"))
 for p in glob.glob(os.path.join(ROOT, "inhalte/geschichten/bilder", "*.jpg")):
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", os.path.basename(p)))
-tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP))
+MEHR_AN, MEHR_AB = "\n/*<mehr>*/\n", "\n/*</mehr>*/\n"
+tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP if f not in SPAET and f != LOS)
+                  + MEHR_AN + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + ");\n" + MEHR_AB + rd("app/" + LOS))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 # Chessground bringt einen fremden Figurensatz mit. Die App zeigt nur ihre eigenen Figuren.
 def chessground_css():
@@ -214,7 +230,10 @@ head = re.sub(r"<style(?:\s[^>]*)?>(.*?)</style>", _cut, n[:head_end], flags=re.
 app_css = "\n".join(css)
 # Kommentare und Einrückungen braucht der Browser nicht, das spart ein Siebtel der Ladezeit
 from knapp import knapp
-app_js = knapp(app_js)
+app_js, app_mehr = app_js[:app_js.index(MEHR_AN)] + app_js[app_js.index(MEHR_AB) + len(MEHR_AB):], app_js[app_js.index(MEHR_AN) + len(MEHR_AN):app_js.index(MEHR_AB)]
+app_js, app_mehr = knapp(app_js), knapp('"use strict";\n' + app_mehr)
+hm = hashlib.sha1(app_mehr.encode()).hexdigest()[:10]
+wr("js/st-mehr.js", app_mehr)
 hj = hashlib.sha1(app_js.encode()).hexdigest()[:10]
 hc = hashlib.sha1(app_css.encode()).hexdigest()[:10]
 wr("js/st-app.js", app_js)
@@ -222,7 +241,7 @@ wr("css/st-frame.css", app_css)
 rest = n[head_end:]
 st2 = rest.index('<script nonce="__NONCE__">\n"use strict";')
 en2 = rest.index("</script>", st2) + len("</script>")
-rest = rest[:st2] + f'<!--STLANG:{UIV}-->\n<script nonce="__NONCE__" src="__STJS__?v={hj}"></script>' + rest[en2:]
+rest = rest[:st2] + f'<!--STLANG:{UIV}-->\n<script nonce="__NONCE__" src="__STJS__?v={hj}" data-mehr="{hm}"></script>' + rest[en2:]
 head = head + f'<link rel="stylesheet" href="__STCSS__?v={hc}">\n'
 n = head + rest
 assert "__CHESSJS__" not in n and n.count("__NONCE__") == 6 and "__STJS__" in n and "__STCSS__" in n

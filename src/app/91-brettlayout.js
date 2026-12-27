@@ -290,6 +290,3 @@ try {
   stErr(e);
 }
 blQueue();
-// Alles da: Das Ladebild (trainer.html) macht Platz.
-$('ladeBild')?.remove();
-document.body.classList.remove('laedt');

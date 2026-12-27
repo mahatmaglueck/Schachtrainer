@@ -73,7 +73,6 @@ function jrOpen(id) {
 
 /* JR.at merkt sich je Ebene (Übersicht oder Kapitel) die angetippte Karte. Der Rückweg vom Brett führt genau dorthin. */
 // drawn: zuletzt gezeichneter Stand. Nur beim Nachladen derselben Ansicht bleibt die Seite stehen.
-const JR = { at: {}, shelf: {}, drawn: '' };
 const jrKey = () => HJ.open || (HJ.diary ? 'diary' : '');
 // Alle offenen Kapitel in ihrer Folge und das nächste verschlossene. Weiter voraus verrät die Reise nichts.
 function jrChapters() {

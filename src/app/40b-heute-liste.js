@@ -33,6 +33,11 @@ function tdArt(a) {
 }
 /* Bilder für Übungen: immer eine Stellung, die dort wirklich vorkommt. Der Gegner hat gerade gezogen, du bist dran. */
 function artRow(row) {
+  // Die Stellungen kommen kurz nach „Heute“ (00-nachladen.js), bis dahin steht ein Zeichen da.
+  if (!row[1]) {
+    MEHR.bild = true;
+    return { ic: 'target' };
+  }
   const first = row[2].split(' ')[0];
   return { fen: tdFen(row[1], [first]), flip: row[1].split(' ')[1] === 'w', last: first, zoom: 1 };
 }

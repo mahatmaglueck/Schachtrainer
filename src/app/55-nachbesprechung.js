@@ -1,7 +1,5 @@
 /* Abgeschlossene Partien am Hauptbrett. Private Texte verlassen nur mit
    explizitem Speichern den Browser. Freigaben enthalten ein eigenes Fragefeld. */
-let RN = null,
-  rnEpoch = 0;
 const rnDrafts = new Map();
 function rnMatch(d) {
   return !!(window.__NC && d?.status === 'done' && d.uci?.length && ['1-0', '0-1', '1/2-1/2'].includes(d.result));

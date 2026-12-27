@@ -2,7 +2,6 @@
    Wunsch von René, 27.12.2026: Keine Sprechblase verschwindet von selbst. Sagt der Gegner oder der Trainer etwas Neues
    oder nichts mehr, rutscht das Bisherige in #spAlt darunter, das Neueste oben, mit der Zugnummer. Weg geht es nur über
    sein ✕. Gilt in Partien gegen Bots und in den Minispielen. Der Chat mit Freunden hat seinen eigenen Verlauf (12-talkchat.js). */
-const SV = { key: null, L: [], jetzt: {}, co: null, flug: '', n: 0, bild: '' };
 const SV_MAX = 40;
 // Welche Partie läuft, bei welchem Zug sie steht und was gerade zu lesen ist. Ohne Partie null.
 function svLage() {

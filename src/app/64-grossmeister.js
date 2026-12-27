@@ -1,7 +1,5 @@
 /* Großmeisterpartien: Liste im Suchdialog, danach geführtes Nachspielen am Hauptbrett.
    Erklärungen entstehen nur aus Brettregeln und Stockfish. Absichten des Großmeisters behaupten wir nicht. */
-let GMR = null,
-  gmEpoch = 0;
 const GM_MAX = 7,
   GM_GAP = 4,
   GM_FROM = 10,

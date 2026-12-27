@@ -158,6 +158,19 @@ function mistKeep() {
       stErr(e);
     }
 }
+// Der Filter beschreibt die frühere Partie, nicht die Aufgabe. Nur legale
+// Schlagzüge ohne direkten Rückschlag auf eine Schwer- oder Leichtfigur zählen.
+function ownLoose(fen, reply) {
+  if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(reply || '')) return false;
+  const g = new Chess(fen),
+    m = mvUci(g, reply);
+  return !!(
+    m &&
+    m.captured &&
+    'nbrq'.includes(m.captured) &&
+    !g.moves({ verbose: true }).some(r => r.to === m.to && r.captured)
+  );
+}
 // Einmal je Stand der Partien laden. Ohne Server oder bei einem Fehler bleibt die bisherige Karte.
 async function mistLoad() {
   const key = (TV.data?.games || []).length + '/' + (TV.data?.games?.[0]?.id || '');
