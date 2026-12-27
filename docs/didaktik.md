@@ -1,8 +1,8 @@
-# Unterricht am Brett · 1.86.0
+# Unterricht am Brett · 1.95.8
 
 ## Wie ein Schüler beginnt
 
-**Heute** plant den Tag, **Trainieren** empfiehlt eine Übung und lässt frei wählen. Der Tagesplan steht nur auf „Heute“, dort nennt der Trainer die nächste Aufgabe und den Grund. „Trainieren“ beginnt mit einer begründeten Empfehlung und dem, was fällig ist oder zuletzt nur mit Hilfe gelang. Danach folgen die Reihen nach Themen, eigene Partien zuerst. Eine angefangene Lernprobe hat Vorrang.
+Es gibt drei Stufen. **Heute** ist die Pflicht: der Tagesplan mit Grund und alles, was fällig ist. **Trainieren** ist die Kür: Oben stehen zusätzliche Aufgaben. **Alle Übungen** darunter enthält alles Weitere, auch das Fällige. Eine angefangene Lernprobe hat Vorrang.
 
 | Bisheriger Einstieg | Aktueller Weg | Rückweg und Nachweis |
 |---|---|---|
@@ -14,6 +14,14 @@
 | Partieanalyse | Direktlink und Profil → Meine Partien | Bestehende Partienablage und Analyse. |
 | Repertoire | Direktlink unter Trainieren | Zurück zum Training. |
 | Gegnervorbereitung | Direktlink unter Trainieren | Ab dem ersten Besuch erreichbar. |
+
+## Erst erklären, dann üben
+
+Kommt ein Thema zum ersten Mal, steht über der Aufgabe in ein bis zwei Sätzen, was es bedeutet (`lpMeaning`). Vorher prüfte die App Themen wie Opposition, Quadratregel oder en passant, ohne sie je zu erklären. Der Satz verschwindet nach der ersten allein gelösten Karte und kommt zurück, wenn die letzten Versuche alle misslingen (`lpNew`). In der Lernprobe, bei Aufgaben auf Zeit und bei Schlagaufgaben steht er nie: Dort wird gemessen und nicht gelehrt.
+
+Die Züge der Figuren lernt man beim Spielen. In der Partie gegen Lotte sagt sie je Figur einen kurzen Satz, sobald ein Neuling sie zum ersten Mal in die Hand nimmt. Einen Kurs davor gibt es nicht.
+
+Ob das besser wirkt, ist noch nicht mit echten Lernenden geprüft.
 
 ## Ein Bauer verändert den Auftrag
 

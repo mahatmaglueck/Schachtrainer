@@ -341,7 +341,7 @@ function trainingResult() {
   // Aus dem Tagesplan führt schon der Hauptknopf am Brett weiter.
   if (!next || TDL.run) return;
   const button = document.createElement('button');
-  button.className = 'btn';
+  button.className = 'btn trNext';
   button.textContent = T('train.next');
   button.onclick = () => trainingLaunch(next);
   $('trainingBar').append(button);
