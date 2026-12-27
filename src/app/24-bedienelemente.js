@@ -96,4 +96,3 @@ $('rep').onchange = () => {
     setMode(mode, true);
   });
 };
-$('pickedit').onclick = () => pickOpen(true);

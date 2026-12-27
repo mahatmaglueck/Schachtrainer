@@ -42,7 +42,7 @@
   {"id": "brett", "name": "Am Brett", "was": "Beim Üben, Spielen und Auswerten. Das Brett ist immer das Größte.", "teile": [
    {"id": "brettkopf", "name": "Brettkopf", "wofuer": "Wo bin ich, und wie komme ich zurück?", "regeln": ["Links zurück, rechts das große Brett", "Eine Zeile, kein zweiter Titel darunter"]},
    {"id": "schachbrett", "name": "Schachbrett", "wofuer": "Überall dasselbe Brett.", "regeln": ["Der letzte Zug ist gelb", "Nichts liegt über dem Brett"]},
-   {"id": "werkzeuge", "name": "Werkzeuge", "wofuer": "Was man an dieser Stelle tun kann.", "regeln": ["Höchstens vier, jedes mit Zeichen und Wort", "Immer unter dem Brett, in derselben Reihenfolge"]},
+   {"id": "werkzeuge", "name": "Menüband", "wofuer": "Was man an dieser Stelle tun kann, passend zum Titel.", "regeln": ["Vorn Trainer, elektronisches Brett, Hilfe, am Ende höchstens ein goldener Knopf", "Direkt unter der Zugleiste, darüber und darunter kein weiteres Menü"]},
    {"id": "zugleiste", "name": "Zugleiste", "wofuer": "Durch eine Partie blättern.", "regeln": ["Anfang, zurück, vor, Ende", "Der aktuelle Zug steht in der Mitte"]},
    {"id": "auswertung", "name": "Auswertung", "wofuer": "Was war wichtig in dieser Partie?", "regeln": ["Zuerst ein Satz, dann die Zahlen"]},
    {"id": "partieende", "name": "Nach der Partie", "wofuer": "Ergebnis und nächster Schritt.", "regeln": ["Zuerst das Ergebnis, dann die Figur, dann der nächste Schritt", "Auch nach einer Niederlage geht es sinnvoll weiter"]},

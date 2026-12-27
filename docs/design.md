@@ -135,7 +135,7 @@ Unter 600 px stehen die Vorschaukarten des Profils in zwei Spalten. Zeitreihen i
 
 ### Laufende Botpartien
 
-Ende, Tipp, Teilen und Notizen stehen in den Kreisen unter dem Brett (siehe „Kreise unter dem Brett“), immer in dieser Reihenfolge. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
+Tipp, Ende, Teilen und Notizen stehen in den Kreisen unter dem Brett (siehe „Kreise unter dem Brett“), immer in dieser Reihenfolge. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
 Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme in die PGN ausdrücklich zu wählen. Die automatische Ablage erfolgt nach dem Speichern auf dem Server. Cron ergänzt ältere Partien auch ohne geöffneten Browser. Ablagefehler stehen im Nextcloud-Protokoll und ändern den Importstatus nicht. Automatische Fernpartien (Match-ID.pgn) enthalten keine privaten Notizen. Bewusste Exporte (Export-ID.pgn) bleiben getrennt.
 
 ### Freundespartien in Nextcloud
@@ -471,14 +471,24 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 
 **Verbindlich für alle Bretter** (René, 26.12.2026): Direkt unter dem Brett steht immer dieselbe Zugleiste (`#nav`, in der Analyse `#znav`): Anfang, zurück, Regler, Zug, vor, Ende, Brett drehen. **Am Handy, bis 699 px, steht statt des Reglers ⋯** (`.krMehr`, `krAuf`): Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg, damit darunter Platz bleibt. Beim ersten Mal ist das Menü zu, danach merkt sich das Gerät die Wahl (`ot-kreise`). Der goldene Knopf bleibt auch dann sichtbar, sonst käme man nicht weiter. Wartet hinter ⋯ eine Nachricht oder ein Remisangebot, trägt es einen Punkt. In der Analyse erscheint mit den Kreisen auch der Regler mit den wichtigen Momenten. Ab 700 px gibt es kein ⋯, Regler und Kreise stehen immer da. Gibt es nichts zu blättern, bleibt sie stehen und die Pfeile sind blass (`navUi`). Der Regler lässt sich antippen (`navZu`). In der Zugleiste steht nie etwas anderes, der goldene Knopf zum Weitergehen gehört in die Kreise. `tests/design-browser.cjs` prüft beides an jedem Brett.
 
+### Ein Brett, ein Menüband je Titel
+
+**Verbindlich** (René, 27.12.2026): Es gibt nur einen Aufbau für alle Bretter: Titel, Brett, Zugleiste, Menüband, goldener Knopf, Sprechblasen. Was sich ändert, ist allein das Band, und das richtet sich nach dem Titel (`KS_BAND` in `71g-seitenkreise.js`).
+
+- **Feste Plätze vorn:** Trainer, elektronisches Brett, Hilfe. Fehlt eins, rücken die anderen auf. Danach die Werkzeuge, dann das Eigene der Seite, zuletzt der goldene Knopf.
+- **Kein Menü über oder unter dem Band.** Listen und Auswahlen öffnen sich als Feld darunter. Erlaubt sind Sprechblasen, die Aufgabe selbst und „Mehr zu dieser Partie“.
+- **Eine neue Brettseite** bekommt einen Eintrag in `KS_BAND` und eine Zeile in `tests/menueband-browser.cjs`. Der Test prüft die Regel an jeder Ansicht.
+- **Ausnahme:** Das kleine Brett im Prolog hat kein Band, dort zieht jemand zum ersten Mal.
+
 ### Kreise unter jedem Brett
 
 **Verbindlich für alle Bretter** (René, 26.12.2026): Direkt unter dem Brett, nach der Zugleiste, steht genau eine Reihe runder Knöpfe von 44 px (`#spKreise`, in der Analyse `#zkreise`, `71b-partiekreise.js`). Ein neues Brett bekommt keine eigene Leiste. Darunter folgen Auftrag, Sprechblase und Rückmeldung.
 
-- **Reihenfolge:** Trainer, elektronisches Brett, Werkzeuge, in Botpartien zuletzt die bisherigen Partien. Passt nicht alles, wird gewischt.
+- **Reihenfolge:** Trainer, elektronisches Brett, Hilfe, Werkzeuge, in Botpartien zuletzt die bisherigen Partien. Passt nicht alles, wird gewischt.
 - **Werkzeuge** sind Zeichen ohne Text, ihr Name steht in `title` und `aria-label` (`toolCaption`, `krKnopf`). Neues Wort, neues Zeichen: in `KR_ZEICHEN` eintragen. Ein offenes Werkzeug trägt den braunen Rand.
 - **Höchstens ein goldener Knopf.** Führt er zum nächsten Schritt, behält er in den Lernansichten seinen Text und füllt den Rest der Reihe.
 - **Trainer:** nur wo man ihn abschalten kann, also in Botpartien und in der Vorbereitung auf einen Gegner. Ein Tipp schaltet ihn aus, der nächste führt zur Auswahl. Beim Lernen führt er immer, gegen echte Gegner hilft er nie.
+- **Kreise der Seite** (`71g-seitenkreise.js`, René, 27.12.2026): Was eine Seite außer dem Brett anbietet, steht hier und nirgends darunter. Eröffnungen: Selbst ziehen, Farbe, Repertoire, Katalog ändern. Gegner vorbereiten: Gesicht (Profil), wechseln, spielen, erkunden, „Lernen · Üben“. Endspiele: „So geht es“ und die Liste. Nachspielen, KI-Erklärung, Nachbesprechung und Partieende: ihre Schritte. Eigene Fehler: die Arten. Der Hauptknopf (`gold`) steht am Ende (`#krGold`). Längeres öffnet ein Feld unter der Reihe (`feld`).
 - **Elektronisches Brett:** ohne Verbindung öffnet der Kreis die Auswahl, verbunden trägt er braunen Rand und Häkchen. Kann der Browser kein Bluetooth, fehlt er.
 - **Bisherige Partien** gegen diesen Bot, neueste zuerst, höchstens zwölf: 1, ½ oder 0 aus deiner Sicht, die kleine Lupe heißt ausgewertet. Ein Tipp öffnet die Analyse, zurück geht es in die laufende Partie. Gewonnen braun gefüllt, remis neutral, verloren als Umriss. Kein Rot, kein Grün.
 - „Du spielst Weiß“ entfällt sichtbar in Botpartien, das zeigt das Brett. Die Zugzahl steht neben dem Titel.

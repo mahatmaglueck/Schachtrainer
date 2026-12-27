@@ -402,7 +402,7 @@ async function checkPackC(w){
  // 08: erste Handlung nach Modus und Farbe, vor der Namensgeschichte
  run("goTab('train');setView('auto');side='w';setMode('learn',true);ply=0;draw()")
  assert.equal(q('#otext details.openingMore').open,false)
- assert.equal(q('#repChoice').open,false)
+ assert.equal(q('#repFeld').parentElement.className,'krHeim');assert.ok(q('#krSeite [data-kr=rep]'))
  {const t=q('#otext').textContent;assert.ok(t.startsWith('Schau dir den ersten Zug an'),t.slice(0,60));const nm=t.indexOf('Woher kommt der Name');if(nm>=0)assert.ok(nm>t.indexOf('ersten Zug'))}
  run("side='w';setMode('drill',true)");assert.ok(q('#otext').textContent.includes('Du spielst Weiß. Zieh den ersten Zug.'))
  run("side='b';setMode('drill',true)");assert.ok(q('#otext').textContent.includes('Du spielst Schwarz. Weiß zieht zuerst'))
@@ -2710,7 +2710,7 @@ async function checkPlaySelection(w){
   }finally{if(SP.look)SP.look();ls.set('ot-fx',saved)}
  })()`),true)
  // Botpartie mit Uhr: vier Werkzeuge, konkret ausgewählter Halbzug und privater Export.
- assert.deepEqual([...q('#playrow').querySelectorAll('button:not(.hide)')].map(b=>b.id),['botEnd','cohint','botShare','botNotes'])
+ assert.deepEqual([...q('#playrow').querySelectorAll('button:not(.hide)')].map(b=>b.id),['cohint','botEnd','botShare','botNotes'])
  q('#botEnd').click()
  assert.ok(!hidden('#botEndPanel')&&hidden('#undo')&&!hidden('#presign')&&!hidden('#pdraw'))
  q('#presign').click();assert.ok(!hidden('#askw'));q('#askw [data-no]').click()

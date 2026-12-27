@@ -68,7 +68,7 @@ module.exports=async function profiles(browser,out){
    assert.equal(asked.length,1);assert.equal(await p.locator('#cpw [data-prplay]').count(),2);await fits('#cpw','Partien')
    if(full){
     // Geführt nachspielen und zurück zur selben Zeile
-    await p.locator('#cpw [data-prplay="1"]').click();await p.locator('#gmPanel #gmNext').waitFor()
+    await p.locator('#cpw [data-prplay="1"]').click();await p.locator('#gmNext').waitFor()
     assert.ok(!(await p.locator('#gmPanel').innerText()).includes('Großmeister'),'Kein Großmeister im Text');await clean('#gmPanel')
     assert.equal(await p.locator('#spback').innerText(),'Zurück zum Profil')
     await p.locator('#spback').click();await p.locator('#cpw [data-prplay="1"]').waitFor()

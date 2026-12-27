@@ -50,7 +50,7 @@ async function capture(browser,width,height,theme){
     await page.locator('#bn').click()
     await page.locator('#rnText').fill('Ich hatte mit e5 gerechnet. Was ändert sich durch c5?')
     await page.locator('#rnSave').click()
-    await page.locator('#rnMenu summary').click()
+    await page.locator('#krSeite [data-kr=zuege]').click()
    }
    else if(tab==='freigabe'){
     await page.locator('#rnShare').click()
@@ -218,12 +218,12 @@ async function capture(browser,width,height,theme){
     const problems=[]
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
-    if(view==='study'&&(![$('prepa'),$('prepb')].some(visible)||!visible($('board'))||$('preprow').getBoundingClientRect().bottom>(innerWidth===390?$('sw').getBoundingClientRect().top:innerHeight)))problems.push('Lernprobe oder Aktionen verdeckt')
+    if(view==='study'&&(![$('prepa'),$('prepb')].some(visible)||!visible($('board'))||$('spKreise').getBoundingClientRect().bottom>(innerWidth===390?$('sw').getBoundingClientRect().top:innerHeight)))problems.push('Lernprobe oder Aktionen verdeckt')
     if(view==='study'){const lb=$('olabel').textContent,tx=$('otext').textContent,want={pruefungshilfe:()=>STUDY.help&&$('otitle').textContent===T('exam.practice')&&tx.includes(T('exam.again')),lernfehler:()=>STUDY.help&&!STUDY.done&&tx===T('why.reply',{t:'a6'}),lernfrage:()=>!STUDY.done&&tx===T('err.free',{t:'a6'})&&!tx.includes(T('why.pawn',{t:'a6'})),lernantwort:()=>STUDY.help&&!STUDY.done&&tx===T('err.free',{t:'a6'}),offen:()=>!STUDY.done&&lb===T('open.ask')&&tx===''&&!hintSq&&STUDY.goal==='open',offenzug:()=>STUDY.follow&&STUDY.g.in_checkmate(),tausch:()=>!STUDY.done&&tx.startsWith(T('why.trade',{d:'b7'}))&&lb===T('learn.ask.trade')&&$('prepa').textContent===trRaw('Tipp')&&$('prepb').classList.contains('hide'),tabu:()=>STUDY.follow&&STUDY.g.in_checkmate()&&tx==='a8 → a6 · d1 → d8'&&flip,fehlerfolge:()=>STUDY.follow&&tx==='a1 → a6 · b7 → a6'&&$('prepb').textContent===T('err.back'),vergleich:()=>STUDY.id==='openB'&&lb===T('learn.win2')&&tx.includes(T('exam.rule'))&&flip,lernfolge:()=>STUDY.done&&lb===T('learn.clean'),lerntipp:()=>!STUDY.done&&tx===T('learn.tip.cover.k',{sq:'f6'})&&STUDY.g.fen().startsWith('7k/8/5KQ1'),lernloesung:()=>STUDY.shown&&lb===T('learn.shown'),lernabschluss:()=>STUDY.done&&tx.startsWith(T('learn.sol.mate.k.b',{to:'g7'}))&&!!document.querySelector('#otext .studyOffer')&&lb===trRaw('Gelöst – mit Hilfe.')}[window.__TAB]
      if(want&&!want())problems.push('Lernprobe-Zustand falsch: '+lb+' / '+tx)}
     if(mode==='tactic'&&TC.state==='try'&&visible(document.querySelector('#prepa'))){
      const bar=document.querySelector('#sw').getBoundingClientRect()
-     const row=document.querySelector('#preprow').getBoundingClientRect()
+     const row=document.querySelector('#spKreise').getBoundingClientRect()
      const actions=[...document.querySelectorAll('#preprow button')].filter(visible)
      if(actions.map(b=>b.id).join()!=='prepa,tacChat,prepshare,prepb'||new Set(actions.map(b=>b.offsetTop)).size!==1||actions.some(b=>!b.querySelector('svg')))problems.push('Taktik-Werkzeugleiste')
      if(innerWidth===390&&row.bottom>bar.top)problems.push('Taktikhilfe durch Navigation verdeckt')
@@ -236,7 +236,7 @@ async function capture(browser,width,height,theme){
     if(new Set(actions.map(b=>Math.round(b.getBoundingClientRect().top))).size>1)problems.push('Mehrzeilige Partieaktionen')
     for(const b of actions)if(!b.querySelector('svg.ic')||!b.title||!b.getAttribute('aria-label'))problems.push('Fehlendes Symbol oder Name '+b.id)
     if(window.__TAB==='spielpartie'){
-     if(actions.map(b=>b.id).join()!=='botEnd,cohint,botShare,botNotes')problems.push('Werkzeugleiste der Botpartie')
+     if(actions.map(b=>b.id).join()!=='cohint,botEnd,botShare,botNotes')problems.push('Werkzeugleiste der Botpartie')
      if(actions.some(b=>!b.lastElementChild.textContent.trim()))problems.push('Fehlende Beschriftung der Botaktion')
     }
     if(window.__TAB==='freundchat'){
@@ -543,7 +543,7 @@ async function capture(browser,width,height,theme){
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
      if(STUDY.id==='take'&&!STUDY.done&&$('prepa').textContent!==trRaw('Tipp'))return'Tipp fehlt'
      if(!!$('otext').textContent.trim()!==!!vis(co))return'Name des Mentors gehört genau dann ans Brett, wenn er etwas sagt';if(document.querySelectorAll('#board').length!==1)return'zweites Brett';
-     if(two){const bd=$('board').getBoundingClientRect(),c=(vis(co)?co:$('olabel')).getBoundingClientRect(),pr=$('preprow').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
+     if(two){const bd=$('board').getBoundingClientRect(),c=(vis(co)?co:$('olabel')).getBoundingClientRect(),pr=$('spKreise').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
    if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
      if([...document.querySelectorAll('#hjAtlas .directions button')].map(b=>b.dataset.a).join()!=='pan-left,pan-up,pan-down,pan-right')return'Richtungstasten nicht in Tastaturreihenfolge';
      const a=document.querySelector('#hjAtlas .stop.hero');if(!a)return'Held fehlt';{const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}

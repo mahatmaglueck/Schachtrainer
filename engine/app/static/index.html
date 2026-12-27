@@ -403,34 +403,37 @@ body.zen-on{overflow:hidden}
 #gplayers strong{color:var(--acc)}
 .zhead{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);flex-wrap:wrap}
 .zicon{min-width:30px;height:30px;padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-s);color:var(--art-white);font-weight:var(--fw-x);display:flex;align-items:center;justify-content:center}
-.znum{color:var(--mute);font-variant-numeric:tabular-nums}#spKreise,#zkreise{display:flex;align-items:center;gap:var(--sp-2);min-width:0;margin:var(--sp-1) calc(var(--sp-1) * -1) 0;padding:var(--sp-1);overflow-x:auto;scrollbar-width:none}:is(#spKreise,#zkreise)::-webkit-scrollbar{display:none}:is(#spKreise,#zkreise)>span{display:contents}#zkreise:has(>#bdTool:not(.hide)){flex-wrap:wrap;overflow:visible}#zkreise:has(>#bdTool:not(.hide))>#ztools.mtBar{flex:1 1 0;flex-wrap:wrap}#zkreise>#bdTool{flex:1 1 100%;min-width:0;max-width:100%}
-#spKreise:not(:has(>span>button,>:is(.row,.zbtns):not(.hide))),body.gameEnd #spKreise{display:none}
-#spKreise:has(>#preprow:not(.hide)>.krText:not(.hide)){flex-wrap:wrap;overflow:visible}
+.znum{color:var(--mute);font-variant-numeric:tabular-nums}#spKreise,#zkreise{display:flex;align-items:center;gap:var(--sp-2);min-width:0;margin:var(--sp-1) calc(var(--sp-1) * -1) 0;padding:var(--sp-1);overflow-x:auto;scrollbar-width:none}:is(#spKreise,#zkreise)::-webkit-scrollbar{display:none}:is(#spKreise,#zkreise)>span{display:contents}#zkreise:has(>#bdTool:not(.hide)){flex-wrap:wrap;overflow:visible}#zkreise>#bdTool{order:10;flex:1 1 100%;min-width:0;max-width:100%}
+#spKreise:not(:has(>span>button,>:is(.row,.zbtns):not(.hide))){display:none}
+:is(#spKreise,#zkreise):has(>:is(#preprow,#ztools):not(.hide)>.krText:not(.hide),>#krGold>*,>.krText:not(.hide)){flex-wrap:wrap;overflow:visible}
 /* Botpartie: Farbe und Zug sieht man am Brett, Vorleser hören sie weiter. Die Uhr bleibt sichtbar. */
 #spKreise.bot~#ocard>.zhead #olabel,#spKreise.bot~#ocard>.zhead:not(:has(#oside:not(:empty))){position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-:is(#spKreise,#zkreise)>:is(.row,.zbtns):not(.hide){display:flex;flex:none;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:var(--sp-2);margin:0;padding:0;border:0;background:none}#spKreise>#preprow:not(.hide):has(>.krText:not(.hide)){flex:1 1 0;min-width:min(100%,200px)}
+:is(#spKreise,#zkreise)>:is(.row,.zbtns):not(.hide){display:contents}/* Ein Band aus einem Guss: Die Reihen lösen sich darin auf, Knöpfe mit Text stehen am Ende, der goldene zuletzt. */:is(#spKreise,#zkreise) .krText{order:8}:is(#spKreise,#zkreise) .pri{order:9}
 .btn.kr,.kr,body :is(#spKreise>#preprow,#spKreise>#playrow,#spKreise>#drillrow,#zkreise>#ztools)>button:not(.hide,.krText){position:relative;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;place-content:center;gap:0;background:var(--surf2);color:var(--ink);font:var(--fw-b) var(--fs-m)/1 var(--font-ui);cursor:pointer}
 body :is(#spKreise>.row,#spKreise>.zbtns,#zkreise>#ztools)>button:not(.krText)>span:not([data-symbol],.hintCount,.krZahl,.mtunread){display:none}
 :where(#spKreise,#zkreise) .ic.ic{width:20px;height:20px}:where(#spKreise,#zkreise) :is(.krA,.bgOk) .ic.ic{width:11px;height:11px}
 body :is(#spKreise>#preprow,#zkreise>#ztools)>button.pri:not(.hide){background:var(--action);color:var(--action-ink)}body :is(#spKreise,#zkreise) button[aria-expanded=true]:not(.hide){background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
-body #spKreise>#preprow>button.krText:not(.hide){flex:1 1 auto;min-height:44px;padding:var(--sp-2) var(--sp-4);border-radius:var(--r-pill);font-size:var(--fs-m);overflow-wrap:anywhere}
+body :is(#spKreise>:is(#preprow,#krGold),#zkreise)>button.krText:not(.hide){flex:1 1 180px;width:auto;margin:0;min-height:44px;padding:var(--sp-2) var(--sp-4);border-radius:var(--r-pill);font-size:var(--fs-m);overflow-wrap:anywhere}
 :is(.hintCount,.krZahl){position:absolute;top:0;right:0;min-width:16px;height:16px;border-radius:50%;background:var(--card);color:var(--acc);font-size:var(--fs-xs);line-height:16px;text-align:center}.hintCount:empty{display:none}
 .krG,.krCo{cursor:pointer}.krMehr{position:relative}@media(min-width:700px){.krMehr{display:none}}
+/* Kreise der Seite (71g-seitenkreise.js). Der goldene Knopf steht am Ende der Reihe. */
+.krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}#krSeite>[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.krFarbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.krFarbe.b{background:var(--art-black)}.krWer{font-size:var(--fs-xl);line-height:44px;text-align:center}
 /* Am Handy (Wunsch von René, 26.12.2026) steht statt des Reglers ⋯. Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg. Der goldene Knopf bleibt immer da. */
 @media(max-width:699px){
  body :is(#nav,#znav) .ztrack{display:none}body :is(#nav,#znav) .vlbl{flex:1 1 0;min-width:0}
  body.krAuf #znav{flex-wrap:wrap}body.krAuf #znav .ztrack{display:block;order:9;flex:1 0 100%}
  body.krAuf .krMehr{color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);background:var(--card)}
- body:not(.krAuf) :is(#spKreise>#preprow,#spKreise>#playrow,#spKreise>#drillrow,#zkreise>#ztools)>button:not(.pri),body:not(.krAuf) :is(#krVorn,#krVornZ,#krSpiele)>*{display:none}
- body:not(.krAuf) :is(#spKreise,#zkreise):not(:has(>:is(.row,.zbtns):not(.hide)>.pri:not(.hide))){display:none}
+ body:not(.krAuf) :is(#spKreise>#preprow,#spKreise>#playrow,#spKreise>#drillrow,#zkreise>#ztools)>button:not(.pri),body:not(.krAuf) :is(#krVorn,#krVornZ,#krSpiele)>*,body:not(.krAuf) #krSeite>*{display:none}
+ body:not(.krAuf) :is(#spKreise,#zkreise):not(:has(>:is(.row,.zbtns):not(.hide)>.pri:not(.hide),>#krGold>*,>.krText:not(.hide))){display:none}
  body:not(.krAuf) :is(.bwrap:has(#spKreise :is(.mtDot,.mtunread)),#zen:has(#zkreise .mtDot)) .krMehr::after{content:'';position:absolute;top:var(--sp-1);right:var(--sp-1);width:9px;height:9px;border-radius:50%;background:var(--action)}
- body #zkreise>#ztools>button.pri:not(.hide){flex:0 1 auto;display:flex;gap:var(--sp-2);width:auto;max-width:none;padding-inline:var(--sp-4);border-radius:var(--r-pill)}body #zkreise>#ztools>button.pri>span:not(.krZahl){display:inline}#zkreise>#ztools>.pri>.krZahl{display:none}
+ body #zkreise>#ztools>button.pri:not(.hide){flex:1 1 auto;justify-content:center;display:flex;gap:var(--sp-2);width:auto;max-width:none;padding-inline:var(--sp-4);border-radius:var(--r-pill)}body #zkreise>#ztools>button.pri>span:not(.krZahl){display:inline}#zkreise>#ztools>.pri>.krZahl{display:none}
  body.krRaus :is(#spKreise,#zkreise){animation:krRaus var(--dur) var(--ease)}
 }
 /* Schmale Handys: Der Zug bekommt eine eigene kleine Zeile, die Tasten bleiben groß genug. */
 @media(max-width:379px){body :is(#nav,#znav){flex-wrap:wrap;justify-content:space-between;gap:calc(var(--sp-1) * .5)}body :is(#nav,#znav) .vlbl{order:-1;flex:1 0 100%}}
-/* Partie ohne Auswertung: Es gibt noch keine Werkzeuge, nur den Knopf zum Auswerten. Dann bleibt auch am Handy der Regler. */
-#zen.plain #zkreise,#zen.plain #znav .krMehr{display:none}body #zen.plain #znav .ztrack{display:block}
+/* Partie ohne Auswertung: Es gibt noch keine Werkzeuge, nur den Knopf zum Auswerten. */
+#zen.plain #ztools{display:none!important}
 @keyframes krRaus{from{opacity:0;transform:translateY(calc(var(--sp-3) * -1))}}@media(prefers-reduced-motion:reduce){body.krRaus :is(#spKreise,#zkreise){animation:none}}
 .krBild{width:44px;height:44px;border-radius:50%;background-size:cover;background-position:50% 12%}.krCo:not(.on) .krBild{filter:grayscale(1);opacity:.45}.krCo.on{box-shadow:0 0 0 2px var(--acc)}.kr .bgOk{top:0;right:0}.krCo.on .bgOk{display:grid}.krG.w{background:var(--acc);color:var(--acc-ink)}.krG.l{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--mute)}.krA{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--acc)}.krA .ic{width:11px;height:11px;stroke-width:3}
 .zhead b{font-size:var(--fs-l)}.zev{color:var(--mute);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
@@ -601,9 +604,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .mb .lm{box-shadow:inset 0 0 0 99px var(--art-amber66a119)}
 .gh .mb{flex:0 0 52px;width:52px;height:52px}.gh .mb b{font-size:calc(var(--fs-xs) / 2)}
 .op{display:flex;gap:var(--sp-3);align-items:center}.op .mb{flex:0 0 64px;width:64px;height:64px}.op .mb b{font-size:calc(var(--fs-xs) * .625)}.op .optx{flex:1;min-width:0}
-.picksum{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);padding:calc(var(--sp-1) * 2.5) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);margin-top:calc(var(--sp-1) * 2.5)}
-.picksum .ps-tx{flex:1;min-width:0}.picksum small{display:block;color:var(--mute);font-size:var(--fs-xs)}.picksum b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#manbox h3:first-child{margin-top:calc(var(--sp-1) * 3.5)}
+#pickbody h3:first-child{margin-top:calc(var(--sp-1) * 3.5)}
 .tfl{font-size:var(--fs-s);color:var(--mute);margin:calc(var(--sp-1) * 3.5) 0 var(--sp-1)}.gtabs{margin:0 0 var(--sp-4)}.gtabs small{color:var(--mute);font-size:var(--fs-xs)}
 .gsec{margin-bottom:calc(var(--sp-1) * 5.5)}.gl-h{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:var(--sp-1) 0 var(--sp-2);font-weight:var(--fw-b)}
 .gempty{padding:calc(var(--sp-1) * 4.5);border:1px dashed var(--line);border-radius:var(--r-m);text-align:center;color:var(--mute);margin-bottom:calc(var(--sp-1) * 4.5)}.gempty b{display:block;color:var(--ink);margin-bottom:var(--sp-1)}.gempty span{font-size:var(--fs-s)}
@@ -819,11 +820,8 @@ body.modal-on{overflow:hidden}
 
 .omode{display:flex;margin:var(--sp-1) 0 0}.omode button{flex:1}
 #replist{margin-bottom:var(--sp-4)}
-#openingLesson{padding:var(--sp-3) var(--sp-4);margin:var(--sp-2) 0;color:var(--ink);overflow-wrap:anywhere}
-#openingLesson b{font-weight:var(--fw-x);color:var(--acc)}
-#openingLesson p{margin:0;font-size:var(--fs-s);color:var(--ink)}
-#openingLesson button,#olNext{margin-top:var(--sp-2);width:100%;height:auto;min-height:var(--tap);white-space:normal}
-.ol-test :is(#ttag,#tname,#tstrat,#tw,#tb,#dch,#names),.ol-test .info>.side,.ol-active #olNext,.ol-active #colrow,.ol-active #rnd{display:none!important}
+#openingLesson .olStufe{font-weight:var(--fw-b)}
+.ol-test :is(#ttag,#tname,#tstrat,#tw,#tb,#dch,#names),.ol-test .info>.side,.ol-active #rnd{display:none!important}
 .ol-active #drillrow{margin-top:var(--sp-2)}
 #gall summary{cursor:pointer;list-style:none}#gall summary::before{content:'▸ '}#gall[open] summary::before{content:'▾ '}
 
@@ -1484,6 +1482,8 @@ piece.fading {
  body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox)~*,body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox)~* :is(button,summary,a,select,input,textarea,.cobub,.obub){scroll-margin-top:min(100vw,660px)}
 }
 @media(min-height:600px){body.brett2 .bwrap,body.zen2 .zen.inline .zbbox{position:sticky;top:var(--sp-2)}}
+/* Analyse: Das Brett sitzt an derselben Stelle wie überall. Die Bewertung steht als Zahl im Titel, ihr Balken in der Fuge darüber. Beim Rätseln verrät beides nichts. */
+.zen.inline .ztl{margin-top:var(--sp-1)}.gwrap .zen.inline .zeval{position:relative;height:0;margin-block:0}.zen.inline .zevalbar{position:absolute;inset:auto 0 2px;height:4px}#bdTitle #zevaltx{min-width:0;text-align:left}#bdTitle #zevaltx:empty,body:has(#zeval[style*=hidden]) #zevaltx{display:none}
 /* Früher Gesagtes (71f-sprechverlauf.js): das Neueste oben. Wartet die Partie auf eine Antwort, steht nur die Warnung da. */
 #spAlt:not(.hide){display:grid;gap:var(--sp-2)}#spAlt>*{margin-block:0}#spAlt p{font-size:var(--fs-s)}#spAlt small{font-weight:var(--fw-r);margin-left:var(--sp-1)}.ocard:has(>.cobub.wait:not(.hide))~#spAlt{display:none}
 /* Rückmeldung bei einem richtigen Zug */
@@ -2009,7 +2009,6 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 /* Partieanalyse: Titel und Rückweg stehen im Brettkopf, alle Knöpfe an einer Stelle unter der Zugleiste (#zact). */
 #zen.inline .ztop{display:none}
 #zact{width:100%;max-width:600px;margin-inline:auto}
-#zact>#gstart{width:100%;min-height:48px;margin-top:var(--sp-2)}
 #zsheet>#zai{width:100%;margin-top:var(--sp-2)}
 #zen .zsrc:empty{display:none}
 
@@ -2147,7 +2146,7 @@ body.spsel .sphead{margin-top:var(--sp-2)}#tview,#hview:has(#hjAtlas){padding-to
 .prGrow dd{display:contents}.prGrow b{grid-column:1;grid-row:1/span 2;font:var(--fw-r) var(--fs-2xl)/1 var(--font-story)}.prGrow dt{grid-column:2;font-size:var(--fs-s);font-weight:var(--fw-b)}.prGrow dd small{grid-column:2;color:var(--mute);font-size:var(--fs-s)}.prGrow dl>div:not(:has(small)) dt{grid-row:1/span 2}
 @media(min-width:900px){.prGrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-3) var(--sp-5);padding:var(--sp-4);align-items:start}.prGrow h3{grid-column:1/-1}.prGrow dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}.prGrow dl>div{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--sp-1) * .5);padding:var(--sp-3);border:0;border-radius:var(--r-m);background:var(--surf)}.prGrow b{order:1;font-size:var(--fs-3xl)}.prGrow dt{order:2}.prGrow dd small{order:3}.prGrow:not(:has(dl)){grid-template-columns:minmax(0,1fr)}}
 /* Nach der Partie: eine Karte statt vieler Stimmen (48c-partieende.js) */
-body.gameEnd :is(#playrow.row,#corow,#msg,#stat,#trace),body.gameEnd #ocard>.zhead{display:none}
+body.gameEnd :is(#playrow.row,#krSpiele>*,.krCo,#corow,#msg,#stat,#trace),body.gameEnd #ocard>.zhead{display:none}
 .geCard{display:grid;gap:var(--sp-3);cursor:default}
 .geTop{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--sp-4);align-items:center}
 body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){display:none}
@@ -2156,9 +2155,7 @@ body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){d
 .geCard p{margin:0}.geSub{font-size:var(--fs-s);font-weight:var(--fw-b)}.geTop q{display:block;margin-top:var(--sp-1);color:var(--mute);font-size:var(--fs-s)}
 .geNotes{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-1);font-size:var(--fs-s)}.geNotes li{display:flex;gap:var(--sp-2);align-items:flex-start}.geNotes .ic{width:18px;height:18px;flex:none;color:var(--ok)}
 .geCo{display:flex;gap:var(--sp-3);align-items:center}.geFace{flex:0 0 44px;height:44px;border-radius:50%;background:center/cover no-repeat}
-.geGo{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.geGo .btn{flex:1 1 40%;min-height:44px;margin:0;white-space:normal}.geGo .btn.pri{flex-basis:100%;min-height:48px}
 @media(max-width:359px){.geTop{grid-template-columns:84px minmax(0,1fr);gap:var(--sp-3)}.geTop h3{font-size:var(--fs-2xl)}}
-.geChat{display:inline-flex;align-items:center;gap:var(--sp-2);justify-self:start}.geChat .ic{width:18px;height:18px}
 /* Trainieren: eine Empfehlung mit Bild und Grund, die Auswahl darunter ist leiser */
 
 .trDue{display:block;margin-top:var(--sp-1);color:var(--acc);font-weight:var(--fw-b);font-size:var(--fs-s)}.trBy{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-s)}.trFace{flex:0 0 28px;height:28px;border-radius:50%;background-size:cover;background-position:50% 12%}
@@ -2263,8 +2260,8 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
   <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="zarr krMehr" aria-expanded="false" aria-controls="zkreise"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4" stroke-linecap="round"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
-  <div class="zact" id="zact"><button type="button" class="btn pri" id="gstart">Fehleranalyse</button>
-   <div class="krReihe" id="zkreise"><span id="krVornZ"></span><div class="zbtns mtBar" id="ztools"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div></div></div>
+  <div class="zact" id="zact">
+   <div class="krReihe" id="zkreise"><span id="krVornZ"></span><div class="zbtns mtBar" id="ztools"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div><button type="button" class="btn pri krText" id="gstart">Fehleranalyse</button></div></div>
   <div class="zcard"><div class="hint" id="gplayers"></div><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="cobub mini" id="zcob"><span class="coav" id="zcoav"></span><div class="cotx"><b id="zconame"></b><div class="ztext" id="ztext" aria-live="polite"></div></div></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
@@ -2365,7 +2362,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
    <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
   </div>
-  <span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form></div>
+  <span id="krSeite"></span><span id="krGold"></span><span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form></div>
   <p class="bsSagt hide" id="bsSagt" role="status"><i data-symbol="bluetooth"></i><span></span></p>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="cobub mini" id="ocob"><span class="coav" id="ocoav"></span><div class="cotx"><b id="studyco"></b><div class="ztext" id="otext"></div></div></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <section id="spAlt" class="hide" aria-label="Frühere Sprechblasen"></section>
@@ -2394,22 +2391,17 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div id="gegnerbox" data-vw="gegner">
   <div class="seg sub tsub usub"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
   <div class="seg tabs gtabs hide" id="gotabs"><button data-t="list" class="on">Gegner <small class="ocount"></small></button><button data-t="add">Hinzufügen</button></div>
-  <div id="go-list"><div class="gcard" id="gcur"></div><div id="gtrain" class="tlist"></div><details class="gsec hide" id="gprof"><summary class="gl-h">Profil &amp; Statistik</summary><div id="prepinfo"></div></details></div>
+  <div id="go-list"><div class="krHeim"><div id="gcur"></div></div><div class="krHeim"><div id="gtrain" class="tlist"></div></div><details class="gsec hide" id="gprof"><summary class="gl-h">Profil &amp; Statistik</summary><div id="prepinfo"></div></details></div>
   <div id="go-add" class="hide"></div>
  </div>
  <div id="tacbox" data-vw="taktik"><div id="tacbody"></div></div>
- <div id="endbox" data-vw="endspiel"><h3 class="oh">Grundendspiele</h3><div id="endbody"></div></div>
+ <div class="krHeim"><div id="endbody"></div></div>
  <div class="pickarea" data-vw="auto man">
- <button type="button" class="btn pri hide" id="olNext"></button>
- <p class="tstat" id="ostat"></p>
- <div class="seg omode" id="mode"><button data-m="learn">Erklärt</button><button data-m="drill">Selbst ziehen</button></div>
- <p class="hint" data-ui="label">„Erklärt“ zeigt dir die Züge mit Begründung, bei „Selbst ziehen“ spielst du deine Seite aus dem Kopf.</p>
- <details class="openingMore" id="repChoice"><summary data-i18n="train.repertoire">Dein Repertoire</summary>
- <div class="charlist" id="replist"></div></details>
+ <div class="krHeim"><button type="button" class="hide" id="olNext"></button>
+  <div id="mode"><button data-m="learn">Erklärt</button><button data-m="drill">Selbst ziehen</button></div></div>
+ <div class="krHeim"><div id="repFeld"><p class="tstat" id="ostat"></p><div class="charlist" id="replist"></div><details class="note notex"><summary>Über die Daten und die Engine</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details></div></div>
  <div id="autobox" class="hide"><select id="rep" aria-label="Repertoire-Variante"></select></div>
- <div class="cat hide" id="manbox">
-  <div class="picksum hide" id="picksum"><div class="ps-tx"><small>Individuell</small><b id="picksumtx"></b></div><button class="btn" id="pickedit">Ändern</button></div>
-  <div id="pickbody">
+ <div class="krHeim"><div class="cat" id="pickbody">
    <h3>1 · Erster Zug von Weiß</h3><div class="chips wchips" id="white"></div><p class="desc" id="wdesc"></p>
    <h3>2 · Antwort von Schwarz</h3><div id="black"></div>
   </div>
@@ -2424,8 +2416,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="nm" id="names"></div>
  </div>
 </div>
-
-<details class="note notex"><summary>Über die Daten und die Engine</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details>
 <div id="addstore" class="hide"><div id="addopp">
  <div class="gsec"><h3 class="gl-h">Spieler von Lichess oder Chess.com nachbauen</h3>
   <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud (noch) nicht eingerichtet – dafür braucht es die Schachtrainer Engine. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet die Engine unter Einstellungen → Schachtrainer ein (mit Verbindungstest).</p>
@@ -5579,10 +5569,9 @@ function repLabel() {
 function pickOpen(o) {
   repLabel();
   document.body.classList.toggle('picking', !!o);
-  $('pickbody').classList.toggle('hide', !o);
-  $('picksum').classList.toggle('hide', o);
-  const d = DATA[W];
-  $('picksumtx').textContent = `${d.label} ${d.name} → ${line.name}`;
+  // Der Katalog liegt im Feld unter den Kreisen. Er öffnet sich, sobald die Ansicht steht.
+  if (o) setTimeout(() => view === 'man' && ksAuf('katalog'));
+  else ksZu();
 }
 
 /* ---------- Bestätigung (Mensch entscheidet) ---------- */
@@ -6956,7 +6945,6 @@ function setMode(m, keepSide, practice) {
     .querySelectorAll('button')
     .forEach(b => b.classList.toggle('on', b.dataset.m == m));
   VW.k = null;
-  $('colrow').classList.toggle('hide', m == 'learn');
   $('drillrow').classList.toggle('hide', m != 'drill');
   $('playrow').classList.toggle('hide', m != 'play');
   $('rnd').classList.toggle('hide', view != 'auto');
@@ -8076,7 +8064,7 @@ function infoBlocks(v) {
 }
 // DOM-Reihenfolge ist auch die Tab-Reihenfolge. Bestehende Handler und Fokus bewahren.
 const BOARD_TOOLS = {
-  bot: ['botEnd', 'cohint', 'botShare', 'botNotes'],
+  bot: ['cohint', 'botEnd', 'botShare', 'botNotes'],
   match: ['prepa', 'mtchatt', 'prepb', 'mtNotes'],
   review: ['zshow', 'zchatb', 'zshare', 'zgo'],
   tactic: ['prepa', 'tacChat', 'prepshare', 'prepb'],
@@ -8371,6 +8359,7 @@ function renderTrainList() {
       b =>
         (b.onclick = () => {
           const k = b.dataset.t;
+          ksZu();
           if (k == 'explore') prepExplore();
           else if (k.startsWith('quiz')) startQuiz(k.split(':')[1]);
           else if (k.startsWith('rep')) startRep(k.split(':')[1]);
@@ -8570,10 +8559,7 @@ function prepCard() {
         SAMPLE && PR.data
           ? `<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`
           : '';
-    const here = h.length
-      ? `<button type="button" class="btn pri pqplay" id="pqplay">Ab hier gegen ${esc(c.n)} spielen</button>`
-      : '';
-    tx = `<div class="cobub one" data-ui="flush-left"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`;
+    tx = `<div class="cobub one" data-ui="flush-left"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${ask}</div></div>`;
   }
   $('onum').textContent = num;
   $('olabel').textContent = lb;
@@ -8606,15 +8592,9 @@ function prepCard() {
         );
     }
   }
+  // Was man hier tun kann, steht in den Kreisen (ksGegner).
   extRow('Trainer fragen', 'Spielen ab hier');
-  if (CO.on && PR.data) {
-    $('preprow').classList.add('hide');
-    if ($('pqplay'))
-      $('pqplay').onclick = e => {
-        e.stopPropagation();
-        prepB();
-      };
-  }
+  $('preprow').classList.add('hide');
 }
 function prepPush(u) {
   if (mvUci(PR.g, u)) {
@@ -9243,67 +9223,14 @@ function prepSummary() {
 function prepGreet() {
   renderPrepInfo();
   const c = PR.c,
-    co = coach(),
-    st = PR.greet,
-    both = hasCol('w') && hasCol('b');
-  let q, btns;
-  if (st == 1) {
-    q = `Möchtest du typische Züge lernen oder dagegen üben?`;
-    btns = [
-      ['l', 'Lernen', 1],
-      ['u', 'Üben', 0],
-    ];
-  } else {
-    q = `Welche Farbe hat ${esc(c.n)}?`;
-    btns = [
-      ...(hasCol('w') ? [['w', `${esc(c.n)} hat Weiß`, 1]] : []),
-      ...(hasCol('b') ? [['b', `${esc(c.n)} hat Schwarz`, 0]] : []),
-      ['x', '← Zurück', 0],
-    ];
-  }
+    co = coach();
   const body =
-    `<p>${st == 1 ? esc(co.intro.replace('{n}', c.n)) + ' ' : ''}${st == 1 ? prepSummary() : ''}</p>`.replace(
-      '<p></p>',
-      '',
-    ) +
-    `<p>${q}</p><div class="cobtns">${btns.map(([k, t, pri]) => `<button class="btn${pri ? ' pri' : ''}" data-cta="${k}">${t}</button>`).join('')}</div>` +
-    (st == 1 ? `<details class="cdet"><summary>Alle Zahlen</summary>${$('prepinfo').innerHTML}</details>` : '');
+    `<p>${esc(co.intro.replace('{n}', c.n))} ${prepSummary()}</p>` +
+    `<details class="cdet"><summary>Alle Zahlen</summary>${$('prepinfo').innerHTML}</details>`;
   return CO.on ? body : `<div class="pgreet">${body}</div>`;
 }
 function bindGreet() {
-  const el = $('otext');
-  bindRep(el);
-  el.querySelectorAll('[data-cta]').forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        const k = b.dataset.cta;
-        if (k == 'l' || k == 'u') {
-          PR.gact = k;
-          const cols = ['w', 'b'].filter(hasCol);
-          if (cols.length == 1) {
-            go(cols[0]);
-            return;
-          }
-          PR.greet = 2;
-          draw();
-          return;
-        }
-        if (k == 'x') {
-          PR.greet = 1;
-          draw();
-          return;
-        }
-        go(k);
-      }),
-  );
-  function go(his) {
-    PR.greet = 0;
-    if (PR.gact == 'l') startQuiz(his);
-    else startRep(his == 'w' ? 'b' : 'w');
-    renderGegner();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  bindRep($('otext'));
 }
 function repVsHim() {
   if (!PR.data) return '';
@@ -9553,32 +9480,35 @@ async function tacStatus() {
 function ownFilter(k) {
   return T(k === 'hang' ? 'own.material' : 'tv.l.mot.' + k);
 }
+// Feld „Deine Fehler“ am Band (71g-seitenkreise.js): Art wählen oder zurück zu allen Aufgaben
+function ownHTML() {
+  const o = TC.own,
+    lab = ownFilter(o.t);
+  return `<p class="tstat">${esc(o.list ? T('own.panel', { n: o.list.length, t: lab }) : lab)}</p><div class="chips pchips" id="town">${['hang', 'mated', 'mate', 'other'].map(k => `<button type="button" class="chip pch${k == o.t ? ' on' : ''}" data-o="${k}">${esc(ownFilter(k))}</button>`).join('')}</div><p><button type="button" class="btn" id="townx">${T('own.exit')}</button></p>`;
+}
+function ownBind(w) {
+  w.querySelectorAll('[data-o]').forEach(
+    b =>
+      (b.onclick = () => {
+        ksZu();
+        TC.own = { t: b.dataset.o, list: null, i: 0 };
+        renderTac();
+        tacNext();
+      }),
+  );
+  w.querySelector('#townx').onclick = () => {
+    ksZu();
+    TC.own = null;
+    renderTac();
+    tacStatus();
+    tacNext();
+  };
+}
 function renderTac() {
-  if (TC.p?.lp || epRun) {
+  if (TC.p?.lp || epRun || TC.own) {
     $('tacbody').replaceChildren();
-    return;
-  }
-  if (TC.own) {
-    const o = TC.own,
-      lab = ownFilter(o.t);
-    $('tacbody').innerHTML =
-      `<p class="tstat"><b>${T('own.title')}</b> · ${esc(o.list ? T('own.panel', { n: o.list.length, t: lab }) : lab)}</p><div class="chips pchips" id="town">${['hang', 'mated', 'mate', 'other'].map(k => `<button type="button" class="chip pch${k == o.t ? ' on' : ''}" data-o="${k}">${esc(ownFilter(k))}</button>`).join('')}</div><p><button class="btn" id="townx">${T('own.exit')}</button></p>`;
-    $('town')
-      .querySelectorAll('[data-o]')
-      .forEach(
-        b =>
-          (b.onclick = () => {
-            TC.own = { t: b.dataset.o, list: null, i: 0 };
-            renderTac();
-            tacNext();
-          }),
-      );
-    $('townx').onclick = () => {
-      TC.own = null;
-      renderTac();
-      tacStatus();
-      tacNext();
-    };
+    ksNeu('arten');
+    krPaint();
     return;
   }
   const I = TC.info;
@@ -9594,22 +9524,23 @@ function renderTac() {
         `<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
         (I.job.running
           ? `<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`
-          : `<button class="btn pri" id="tload">Aufgaben laden</button>` +
-            (I.job.error ? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>` : ''));
+          : I.job.error
+            ? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`
+            : '');
     } else {
       h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
     }
   }
   $('tacbody').innerHTML = h;
-  if ($('tload'))
-    $('tload').onclick = async () => {
-      try {
-        await api('/api/tactics/load', { method: 'POST' });
-      } catch (e) {
-        stErr(e);
-      }
-      tacStatus();
-    };
+  krPaint();
+}
+async function tacLoad() {
+  try {
+    await api('/api/tactics/load', { method: 'POST' });
+  } catch (e) {
+    stErr(e);
+  }
+  tacStatus();
 }
 async function tacNext() {
   try {
@@ -12859,6 +12790,7 @@ function renderEnd() {
     .forEach(
       b =>
         (b.onclick = () => {
+          ksZu();
           EG.i = +b.dataset.i;
           ls.set('ot-egi', String(EG.i));
           renderEnd();
@@ -12894,7 +12826,7 @@ function endArrows() {
 const endCanBack = () => ['miss', 'lost'].includes(EG.state) && EG.g.history({ verbose: true }).at(-1)?.color === EG.my;
 function endWay(e) {
   const now = ['try', 'think'].includes(EG.state) ? endStep(e.id, EG.g) : null;
-  return `<details class="openingMore endWay"${EG.way ? ' open' : ''}><summary>${esc(T('end.way'))}</summary><ol>${[0, 1, 2].map(i => `<li${i === now ? ' aria-current="step"' : ''}>${esc(endStepText(e.id, i))}</li>`).join('')}</ol></details>`;
+  return `<ol class="endWay">${[0, 1, 2].map(i => `<li${i === now ? ' aria-current="step"' : ''}>${esc(endStepText(e.id, i))}</li>`).join('')}</ol>`;
 }
 function endCard() {
   if (timedEnd) return timedCard();
@@ -12916,14 +12848,11 @@ function endCard() {
             ? 'Wandle den Bauern um'
             : 'Halte Remis';
   $('oside').textContent = EG.my == 'w' ? 'du Weiß' : 'du Schwarz';
-  const t =
-    `<span class="thinkQ" data-say role="status">${lehrSie(EG.msg || esc(T('end.' + e.id + '.q')))}</span>` + endWay(e);
+  const t = `<span class="thinkQ" data-say role="status">${lehrSie(EG.msg || esc(T('end.' + e.id + '.q')))}</span>`;
   $('otext').innerHTML = coOnL()
     ? coBubHTML(t, EG.state == 'win' ? 'praise' : ['lost', 'miss'].includes(EG.state) ? 'crit' : '')
     : t;
-  $('otext').querySelector('.endWay').ontoggle = x => {
-    EG.way = x.target.open;
-  };
+  ksNeu('weg');
   const back = endCanBack(),
     next = EG.state === 'win';
   extRow(
@@ -13160,7 +13089,7 @@ function olDetail(o) {
   );
 }
 function olStart(spec, story) {
-  $('repChoice').open = false;
+  ksZu();
   guard(() => {
     const r = REP[spec.rep];
     if (!r) return;
@@ -13202,37 +13131,28 @@ function olStatus() {
     if (el) el.classList.add('hide');
     return;
   }
+  // Der Trainer sagt in seiner Blase unter den Kreisen, worum es geht. Was man tun kann, steht im Band (o.taten).
   if (!el) {
     el = document.createElement('section');
     el.id = 'openingLesson';
-    el.className = 'gcard';
     el.setAttribute('aria-live', 'polite');
-    const box = $('board').closest('.bbox') || $('board');
-    box.parentNode.insertBefore(el, box);
+    $('ocard').before(el);
   }
   el.classList.remove('hide');
-  el.innerHTML = '';
-  const b = document.createElement('b');
+  el.innerHTML = coBubHTML('<p class="olStufe"></p><p class="olWort"></p>');
+  el.firstElementChild.id = 'olBlase';
+  o.taten = [];
+  const [b, p] = el.querySelectorAll('.cotx>p');
   b.textContent = olStage(o);
-  el.appendChild(b);
-  const p = document.createElement('p');
-  p.className = 'hint';
   p.textContent = o.feedback || olDetail(o);
-  el.appendChild(p);
   if (o.stage === 'guide' && !o.done && myDrill()) {
     const u = line.uci[ply];
     if (!hintSq) hintSq = u.slice(0, 2);
     o.hinted.add(ply);
     b.textContent += ' · ' + u.slice(0, 2) + ' → ' + u.slice(2, 4);
   }
-  const button = (label, fn, cls = 'btn pri') => {
-    const bt = document.createElement('button');
-    bt.type = 'button';
-    bt.className = cls;
-    bt.textContent = label;
-    bt.onclick = fn;
-    el.appendChild(bt);
-  };
+  const button = (label, fn, cls = 'btn pri') =>
+    o.taten.push({ k: 'ol' + o.taten.length, gold: cls !== 'btn', ic: 'forward', t: label, f: fn });
   if (!o.done && o.stage === 'see' && ply === olLimit()) {
     const gap = Array.from({ length: ply }, (_, i) => i).find(i => !o.visited.has(i));
     if (gap != null)
@@ -13455,17 +13375,12 @@ function renderRepList() {
     .forEach(
       b =>
         (b.onclick = () => {
-          $('repChoice').open = false;
+          ksZu();
           const v = b.dataset.r;
-          if (v == 'custom' && view == 'man') {
-            pickOpen(true);
-            $('manbox').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
-          }
+          if (v == 'custom' && view == 'man') return pickOpen(true);
           $('rep').value = v;
           $('rep').onchange();
-          if (v == 'custom') setTimeout(() => $('manbox').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-          else window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (v != 'custom') window.scrollTo({ top: 0, behavior: 'smooth' });
         }),
     );
   const learned = REP.filter(r => m[r.line.name] && m[r.line.name].n > 0).length;
@@ -16180,7 +16095,9 @@ const sayText = e =>
     e.textContent,
   ].join('|');
 function sayMalen() {
-  for (const e of document.querySelectorAll('#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx')) {
+  for (const e of document.querySelectorAll(
+    '#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx,#olBlase>.cotx',
+  )) {
     const k = e.parentElement.id || e.classList[0];
     if (!e.querySelector(':scope>.sayx') && (e.parentElement.id || e.querySelector('p,.thinkQ')))
       e.insertAdjacentHTML(
@@ -21859,7 +21776,6 @@ $('rep').onchange = () => {
     setMode(mode, true);
   });
 };
-$('pickedit').onclick = () => pickOpen(true);
 /* ================= Heldenreise ================= */
 const HJ_IMG = (window.__NC && window.__NC.img) || 'img/hero/';
 // Bilder nachgeladener Geschichten: Name → Adresse (34b-geschichtenpakete.js). Alle übrigen liegen der App bei.
@@ -26900,6 +26816,7 @@ function bdHeadClear() {
   if ($('zmore')) document.querySelector('.bwrap .otop').append($('zmore'));
   document.querySelector('.bwrap .zeval').append($('oprogtx'));
   document.querySelector('#zen .ztop').append($('ztitletx'));
+  $('zeval').append($('zevaltx'));
   title.remove();
 }
 function bdHead(back) {
@@ -26907,7 +26824,7 @@ function bdHead(back) {
   bdHeadClear();
   const title = document.createElement('div');
   title.id = 'bdTitle';
-  title.append(...(view === 'game' ? [$('ztitletx')] : [$('otitle'), $('oprogtx')]));
+  title.append(...(view === 'game' ? [$('ztitletx'), $('zevaltx')] : [$('otitle'), $('oprogtx')]));
   back.after(title);
 }
 bdBack($('spsetx'), trRaw('Zur Übersicht'));
@@ -35265,6 +35182,7 @@ function gtTrainRows() {
     b =>
       (b.onclick = () => {
         const k = b.dataset.gt;
+        ksZu();
         if (k == 'plan') gtPlanOpen();
         else gtDrill(k);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -38467,12 +38385,13 @@ function geSteps(g) {
     out = [],
     step = hjStep(g.__step),
     done = step && !!HJ.s.done[step.k];
-  const look = g.history().length >= 4 && { t: T('ge.look'), go: () => $('playan').click() };
+  const look = g.history().length >= 4 && { t: T('ge.look'), ic: 'search', go: () => $('playan').click() };
   // Nennt der Trainer einen Grundsatz, führt Gold genau dorthin: erst die eigene Stellung, dann die neue Aufgabe.
   const top = e.gr?.[0],
     step2 = top && grSteps(top.i).find(s => !s.done);
   const rule = step2 && {
     t: T(step2.x ? 'gr.own' : 'gr.train'),
+    ic: 'bulb',
     go: () => {
       const back = vbBack(g, '[data-ge]');
       TR.game = back;
@@ -38481,38 +38400,46 @@ function geSteps(g) {
   };
   const again = {
     t: T('ge.again'),
+    ic: 'undo',
     go: () =>
       step ? hjDuel(step) : spStart(e.c, ls.get('ot-ngcol', 'w'), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined)),
   };
-  if (e.exam) return { gold: null, more: look ? [look] : [], rest: [] };
+  if (e.exam) return { gold: null, more: look ? [look] : [] };
   if (g.__story && done)
-    return { gold: { t: T('ge.story'), go: () => hjStory(g.__story) }, more: [rule, look].filter(Boolean), rest: [] };
+    return { gold: { t: T('ge.story'), go: () => hjStory(g.__story) }, more: [rule, look].filter(Boolean) };
   // Wer noch am Anfang steht, übt den Grundsatz lieber im Spiel als in der Analyse.
   const play = rule && NA_EASY() && naFor(top.i);
   if (play)
     out.push({
       t: T('na.play', { t: mgT(MG[play].t) }),
+      ic: 'puzzle',
       go: () => naPlay(play, { t: T('gmv.back'), go: vbBack(g, '[data-ge]') }),
     });
   if (rule && look) out.push(look);
   // Woher die Partie kam: zurück zur Geschichte oder zum Tagesplan
-  const from = g.__story ? { t: T('today.tostory'), go: () => hjStory(g.__story) } : TDL.run ? trainingHome() : null;
+  const from = g.__story
+    ? { t: T('today.tostory'), ic: 'map', go: () => hjStory(g.__story) }
+    : TDL.run
+      ? { ic: 'cal', ...trainingHome() }
+      : null;
   if (rule && from) out.push(from);
   if (look) out.push(again);
   if (!rule && from) out.push(from);
   if (!e.won && !g.__start && e.c.id !== 'schatten')
-    out.push({ t: stT(['Gegen {n} trainieren', 'Train against {n}']).replace('{n}', e.c.n), go: () => gtOpenFor(e.c) });
-  // Neben Gold höchstens zwei Schritte, der Rest steht unter „Mehr zu dieser Partie“.
-  return { gold: rule || look || again, more: out.slice(0, 2), rest: out.slice(2) };
+    out.push({
+      t: stT(['Gegen {n} trainieren', 'Train against {n}']).replace('{n}', e.c.n),
+      ic: 'target',
+      go: () => gtOpenFor(e.c),
+    });
+  return { gold: rule || look || again, more: out };
 }
 function gePaint() {
   const g = game,
     e = view === 'spiel' && mode === 'play' && !SPV.sel && g?.__end;
   document.body.classList.toggle('gameEnd', !!e);
   if (!e) return;
-  const { gold, more, rest } = geSteps(g),
-    list = [...(gold ? [gold] : []), ...more, ...rest],
-    shown = list.length - rest.length,
+  const { gold, more } = geSteps(g),
+    list = [...(gold ? [gold] : []), ...more],
     n = Math.ceil(g.history().length / 2);
   const why = {
     mate: trRaw('Matt'),
@@ -38522,8 +38449,19 @@ function gePaint() {
   }[e.why];
   // Ein Gedanke genügt: Der teuerste Grundsatz ersetzt Frage und Spruch, der zweite steht unter „Mehr“.
   const said = e.gr?.[0],
-    second = e.gr?.[1],
-    btn = (x, i) => `<button type="button" class="btn${gold && !i ? ' pri' : ''}" data-ge="${i}">${esc(x.t)}</button>`;
+    second = e.gr?.[1];
+  // Die Schritte stehen im Band unter dem Brett (71g-seitenkreise.js), der erste ist der goldene Knopf.
+  g.__schritte = [
+    ...list.map((x, i) => ({
+      k: 'ge' + i,
+      attr: `data-ge="${i}"`,
+      gold: !!gold && !i,
+      ic: x.ic || 'forward',
+      t: x.t,
+      f: x.go,
+    })),
+    SAMPLE && { k: 'frage', ic: 'message', t: trRaw('Trainer fragen'), f: () => coChat() },
+  ];
   const ask =
     !said && gold && !(g.__story && gold.t === T('ge.story')) && g.history().length >= 4
       ? T(e.won ? 'ge.q.won' : e.draw ? 'ge.q.draw' : 'ge.q.lost')
@@ -38537,10 +38475,6 @@ function gePaint() {
     vbHTML(g),
     g.__bs
       ? `<div class="geGm"><span aria-hidden="true">${icon('pawn')}</span><div><p>${esc(T('bs.end', { s: T('bs.' + g.__bs.k) }))}</p><button type="button" class="pvlink" id="geBs">${esc(T('bs.plan'))} ${icon('chevron', 'tdRight')}</button></div></div>`
-      : '',
-    rest.length ? `<div class="geGo">${rest.map((x, i) => btn(x, shown + i)).join('')}</div>` : '',
-    SAMPLE
-      ? `<button type="button" class="pvlink geChat">${icon('message')} ${esc(trRaw('Trainer fragen'))}</button>`
       : '',
   ].join('');
   $('otext').innerHTML =
@@ -38557,7 +38491,6 @@ function gePaint() {
      : ''
  }
  ${said ? `<div class="geCo geRule"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p><b>${esc(grText(said.i))}</b><small>${esc(said.say)}</small></p></div>` : e.exam || !(g.__say || word) ? '' : `<div class="geCo">${g.__say || coachOn() ? `<span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span>` : ''}<p>${g.__say ? esc(g.__say) + ' ' : ''}${word ? `<b>${esc(word)}</b>` : ''}</p></div>`}
- <div class="geGo">${list.slice(0, shown).map(btn).join('')}</div>
  ${extra ? `<button type="button" class="geMore" id="geMore" aria-expanded="${!!g.__open}" aria-controls="geExtra"><span>${esc(T('ge.more'))}</span>${icon('chevron', 'tdDown')}</button><div id="geExtra"${g.__open ? '' : ' hidden'}>${extra}</div>` : ''}</section>`;
   if ($('geMore'))
     $('geMore').onclick = () => {
@@ -38566,13 +38499,8 @@ function gePaint() {
       $('geMore')?.focus({ preventScroll: true });
     };
   if ($('geRule2')) $('geRule2').onclick = () => grPage(second.i, T('gmv.back'));
-  $('otext')
-    .querySelectorAll('[data-ge]')
-    .forEach(b => (b.onclick = () => list[+b.dataset.ge].go()));
   if ($('geBs')) $('geBs').onclick = () => bsOpen(g.__bs.k, { back: T('gmv.back'), home: vbBack(g, '#geBs') });
   if ($('vbGame')) $('vbGame').onclick = () => vbOpen(g);
-  const chat = $('otext').querySelector('.geChat');
-  if (chat) chat.onclick = () => coChat();
 }
 {
   const d0 = draw;
@@ -42382,43 +42310,52 @@ function rnCard() {
       '</label><textarea rows="3" maxlength="2000" id="rnText" placeholder="' +
       esc(T('rn.prompt')) +
       '"></textarea>' +
-      '<div class="rnActions">' +
-      rnButton('rnSave', 'tour.save', true) +
-      (notes[i] ? rnButton('rnDelete', 'rn.delete') : '') +
-      rnButton('rnShare', 'rn.share') +
-      '</div><small role="status" id="rnStatus"></small>'
+      '<small role="status" id="rnStatus"></small>'
     : '<div class="rnText">' +
       esc(d.opponent || '') +
-      '</div><button class="btn" type="button" data-rn="' +
-      d.ply +
-      '">' +
-      esc(labels[d.ply]) +
-      '</button><div class="rnText">' +
+      '</div><div class="rnText">' +
       esc(d.question || T(d.ply ? 'think.step1' : 'think.step2')) +
       '</div>';
-  $('otext').innerHTML =
-    '<section id="rnPanel">' +
-    body +
-    '<details id="rnMenu"><summary>' +
-    esc(T('rn.moves')) +
-    '</summary><div class="rnActions rnMoves">' +
-    moves +
-    '</div></details></section>';
-  const menu = $('rnMenu');
-  menu.open = !!r.open;
-  menu.ontoggle = () => {
-    if (menu.isConnected) r.open = menu.open;
-  };
-  $('rnPanel')
-    .querySelectorAll('[data-rn]')
-    .forEach(
-      b =>
-        (b.onclick = () => {
-          r.open = menu.open;
-          rnGo(+b.dataset.rn);
-          if (r.open) document.querySelector('.rnMoves [aria-current=true]')?.focus();
-        }),
-    );
+  $('otext').innerHTML = '<section id="rnPanel">' + body + '</section>';
+  // Band unter dem Brett (71g-seitenkreise.js). Die Zugliste bleibt offen, während man darin blättert.
+  let write;
+  r.taten = [
+    privateView && { k: 'teilen', id: 'rnShare', ic: 'link', t: T('rn.share'), f: () => rnShare(r, i) },
+    privateView &&
+      notes[i] && {
+        k: 'weg',
+        id: 'rnDelete',
+        ic: 'trash',
+        t: T('rn.delete'),
+        f: () =>
+          askBox(T('rn.delete') + '?', {
+            yes: T('mk.del'),
+            danger: true,
+            done: () => {
+              if (RN === r && r.i === i) write('delete');
+            },
+          }),
+      },
+    {
+      k: 'zuege',
+      ic: 'steps',
+      t: T('rn.moves'),
+      feld: () => '<div class="rnActions rnMoves">' + moves + '</div>',
+      bind: w =>
+        w.querySelectorAll('[data-rn]').forEach(
+          b =>
+            (b.onclick = () => {
+              rnGo(+b.dataset.rn);
+              document.querySelector('.rnMoves [aria-current=true]')?.focus();
+            }),
+        ),
+    },
+    privateView
+      ? { k: 'sichern', id: 'rnSave', gold: true, t: T('tour.save'), f: () => write('save') }
+      : { k: 'stelle', gold: true, attr: 'data-rn="' + d.ply + '"', t: labels[d.ply], f: () => rnGo(d.ply) },
+  ];
+  krPaint();
+  ksNeu('zuege');
   if (!privateView) return;
   const input = $('rnText');
   input.value = r.drafts.get(i) ?? notes[i] ?? '';
@@ -42432,7 +42369,7 @@ function rnCard() {
   };
   input.oninput = sync;
   sync();
-  const write = async action => {
+  write = async action => {
     if (r.pending.has(i)) return;
     const raw = input.value;
     r.pending.add(i);
@@ -42456,17 +42393,6 @@ function rnCard() {
       }
     }
   };
-  $('rnSave').onclick = () => write('save');
-  if ($('rnDelete'))
-    $('rnDelete').onclick = () =>
-      askBox(T('rn.delete') + '?', {
-        yes: T('mk.del'),
-        danger: true,
-        done: () => {
-          if (RN === r && r.i === i) write('delete');
-        },
-      });
-  $('rnShare').onclick = () => rnShare(r, i);
 }
 function rnWrite(r, payload) {
   return api('/api/review/' + r.key, {
@@ -42795,7 +42721,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.93.0', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.94.0', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -42806,7 +42732,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.93.0';
+    const draft = fen + '\n' + move + '\n1.94.0';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -45613,6 +45539,12 @@ function gmFrame(r) {
   $('olabel').textContent = gmName(r.d.white) + ' – ' + gmName(r.d.black);
   $('preprow').classList.add('hide');
 }
+// Kreise für Großmeisterpartien und KI-Erklärung: [Kennung, Textschlüssel, Hauptknopf]
+const GM_ZEICHEN = { gmAi: 'sparkle', gmShow: 'eye', gmKeep: 'archive', aiPgnCopy: 'link', aiLeave: 'undo' };
+function gmTaten(r, L, tat) {
+  r.taten = L.map(([id, wort, gold]) => ({ k: id, id, gold, ic: GM_ZEICHEN[id], t: T(wort), f: el => tat[id](el) }));
+  krPaint();
+}
 function gmCard() {
   const r = GMR;
   if (r.study) {
@@ -45631,14 +45563,19 @@ function gmCard() {
   const p = t => '<p>' + esc(t) + '</p>',
     hint = t => '<p class="hint">' + esc(t) + '</p>',
     h = t => '<h4 class="ngl" tabindex="-1">' + esc(t) + '</h4>';
-  const act = (...b) => '<div class="rnActions">' + b.filter(Boolean).join('') + '</div>';
+  // Knöpfe stehen in der runden Reihe unter dem Brett (gmTaten).
+  let taten = [];
+  const act = (...b) => {
+    taten = b.filter(Boolean);
+    return '';
+  };
   let body = '';
   if (s === 'prep') body = '<p role="status">' + esc(T('gm.prep', { p: r.pct || 0 })) + '</p>';
   else if (s === 'intro')
     body =
       h([d.event, gmWhen(d.date)].filter(Boolean).join(' · ')) +
       p(total ? gmT(r, 'intro', { n, k: total }) : T('gp.nokey')) +
-      act(rnButton('gmNext', 'gm.start', true), rnButton('gmAi', 'ai.title')) +
+      act(['gmNext', 'gm.start', true], ['gmAi', 'ai.title']) +
       hint(source);
   else if (s === 'run') body = hint(T('gm.run'));
   else if (s === 'ask' || s === 'think')
@@ -45647,13 +45584,13 @@ function gmCard() {
       p(T('gm.ask')) +
       (s === 'think'
         ? '<p class="hint" role="status">' + esc(T('own.check')) + '</p>'
-        : hint(T(r.keys[r.k].err ? 'think.step1' : 'think.q4')) + act(rnButton('gmShow', 'gm.show')));
+        : hint(T(r.keys[r.k].err ? 'think.step1' : 'think.q4')) + act(['gmShow', 'gm.show']));
   else if (s === 'told')
     body =
       h(r.told.head) +
       (r.told.reply ? p(r.told.reply) : '') +
       r.told.out.map(p).join('') +
-      act(rnButton('gmNext', 'gm.next', true), rnButton('gmAi', 'ai.title')) +
+      act(['gmNext', 'gm.next', true], ['gmAi', 'ai.title']) +
       hint(gmT(r, 'auto', { n }));
   else
     body =
@@ -45664,9 +45601,9 @@ function gmCard() {
       esc(gmRule(r)) +
       '</p>' +
       act(
-        rnButton('gmAgain', 'gm.again', true),
-        rnButton('gmAi', 'ai.title'),
-        window.__NC && r.gid && !r.kept && Object.keys(r.notes).length ? rnButton('gmKeep', 'gm.keep') : '',
+        ['gmAgain', 'gm.again', true],
+        ['gmAi', 'ai.title'],
+        window.__NC && r.gid && !r.kept && Object.keys(r.notes).length ? ['gmKeep', 'gm.keep'] : '',
       ) +
       '<p class="hint" role="status">' +
       esc(r.msg || '') +
@@ -45677,10 +45614,8 @@ function gmCard() {
         : esc(source)) +
       '</p>';
   $('otext').innerHTML = '<section id="gmPanel">' + body + '</section>';
-  const on = (id, f) => {
-    const b = $(id);
-    if (b) b.onclick = () => f(b);
-  };
+  const tat = {},
+    on = (id, f) => (tat[id] = f);
   on('gmNext', gmRun);
   on('gmAi', () => aiOpen(aiFromGm(r)));
   on('gmShow', () => gmAnswer(null));
@@ -45690,6 +45625,7 @@ function gmCard() {
     r.max = 0;
     gmRun();
   });
+  gmTaten(r, taten, tat);
 }
 /* ================= Ein Profil für alle =================
    Du, Reisefiguren, nachgebaute Spieler, eigene Gegner, Großmeister, Trainer und Nextcloud-Spieler haben denselben Aufbau:
@@ -48901,23 +48837,23 @@ function aiCard(r) {
     h = t => '<h4 class="ngl" tabindex="-1">' + esc(t) + '</h4>',
     p = t => '<p>' + esc(t) + '</p>',
     mark = '<p class="hint aiMark">' + icon('warn') + ' ' + esc(T('ai.mark')) + '</p>';
-  let body;
+  let body, taten, weiter;
   if (r.vr) {
     const v = s.vars[r.vr.k];
     body =
-      h(aiFrom(v)) +
-      '<p><b>' +
-      esc(sanNum(r.fens[v.i], v.san)) +
-      '</b></p>' +
-      (v.text ? p(v.text) + mark : '') +
-      '<div class="rnActions">' +
-      rnButton('aiVarBack', 'ai.varback', true) +
-      '</div>';
+      h(aiFrom(v)) + '<p><b>' + esc(sanNum(r.fens[v.i], v.san)) + '</b></p>' + (v.text ? p(v.text) + mark : '') + '';
+    taten = [['aiVarBack', 'ai.varback', true]];
   } else {
     const vars = s.vars.map((v, k) => ({ ...v, k })).filter(v => v.i === r.i - 1),
       next = [...new Set([...Object.keys(s.notes).map(Number), ...s.vars.map(v => v.i + 1)])]
         .sort((a, b) => a - b)
         .find(i => i > r.i);
+    weiter = next;
+    taten = [
+      ['aiPgnCopy', 'ai.pgn'],
+      r.before && ['aiLeave', 'ai.leave'],
+      next !== undefined && ['aiNext', 'ai.next', true],
+    ].filter(Boolean);
     body =
       h(r.labels[r.i]) +
       (s.notes[r.i] ? p(s.notes[r.i]) : '<p class="hint">' + esc(T('ai.nonote')) + '</p>') +
@@ -48935,13 +48871,6 @@ function aiCard(r) {
             '</small></button>',
         )
         .join('') +
-      '<div class="rnActions">' +
-      (next !== undefined
-        ? '<button type="button" class="btn pri" data-ainext="' + next + '">' + esc(T('ai.next')) + '</button>'
-        : '') +
-      rnButton('aiPgnCopy', 'ai.pgn') +
-      (r.before ? rnButton('aiLeave', 'ai.leave') : '') +
-      '</div>' +
       (s.end < r.uci.length ? '<p class="hint">' + esc(T('ai.short', { m: r.labels[s.end] })) + '</p>' : '') +
       (s.bad ? '<p class="hint">' + esc(T('ai.bad', { n: s.bad })) + '</p>' : '') +
       '<p class="hint" role="status" id="aiMsg">' +
@@ -48959,21 +48888,19 @@ function aiCard(r) {
         gmFocus();
       }),
   );
-  el.querySelectorAll('[data-ainext]').forEach(
-    b =>
-      (b.onclick = () => {
-        gmGo(+b.dataset.ainext);
-        $('gmPanel').querySelector('[data-ainext]')?.focus({ preventScroll: true }) || gmFocus();
-      }),
-  );
-  if ($('aiVarBack')) $('aiVarBack').onclick = () => aiVarGo('f');
-  if ($('aiLeave')) $('aiLeave').onclick = () => aiLeave(r);
-  if ($('aiPgnCopy'))
-    $('aiPgnCopy').onclick = () =>
+  gmTaten(r, taten, {
+    aiVarBack: () => aiVarGo('f'),
+    aiLeave: () => aiLeave(r),
+    aiNext: () => {
+      gmGo(weiter);
+      if (!$('aiNext')) gmFocus();
+    },
+    aiPgnCopy: () =>
       aiCopy(aiPgn(r.G, s), null, t => {
         r.msg = t;
         if ($('aiMsg')) $('aiMsg').textContent = t;
-      });
+      }),
+  });
 }
 /* ================= Reisekalender =================
    Merkt sich, an welchem Tag ein Erfolg dazukam. Grundlage ist der Vergleich „was gibt es jetzt“ mit „was war schon bekannt“.
@@ -51152,6 +51079,7 @@ $('spKreise').onclick = e => {
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
   if (k === 'neu') return mtNeu();
+  if (ksTipp(k, e.target.closest('button'))) return;
   if (!+k) return;
   pvAnalyse(+k);
   // Zurück geht es in die laufende Partie. Ist noch kein Zug gespielt, gibt es sie noch nicht.
@@ -51845,6 +51773,187 @@ document.addEventListener(
   },
   true,
 );
+/* ================= Ein Brett, ein Menüband je Titel =================
+   Wunsch von René, 27.12.2026: Jedes Brett ist gleich aufgebaut, nur das Band darunter richtet sich nach dem Titel.
+   Feste Plätze vorn: Trainer, elektronisches Brett, Hilfe. Danach die Werkzeuge und das Eigene der Seite, sie rücken auf.
+   Am Ende höchstens ein goldener Knopf mit Text. Darunter stehen nur noch Sprechblasen, Rückmeldung und die Aufgabe selbst.
+   KS_BAND ist die eine Liste dafür. Ein Eintrag im Band:
+   k Name, ic Zeichen oder bild, t Wort, an gewählt, n kleine Zahl, gold Hauptknopf, f was geschieht, attr weitere Merkmale.
+   feld öffnet stattdessen ein Feld unter der Reihe (33c-brettfeld.js): eine Funktion mit HTML (dazu bind für ihre Knöpfe)
+   oder die Kennung eines Bausteins aus dem Gerüst (.krHeim). Der wird hineingesetzt und kommt danach an seinen Platz zurück. */
+const KS = { L: [] };
+const KS_BAND = [
+  [() => document.body.classList.contains('gameEnd') && game?.__schritte, () => game.__schritte],
+  [() => ['auto', 'man'].includes(view) && ['learn', 'drill', 'play'].includes(mode), () => ksEroeffnung()],
+  [() => view === 'gegner' && mode === 'prep' && PR.c, () => ksGegner()],
+  [() => mode === 'endg' && !timedEnd, () => ksEndspiel()],
+  [() => mode === 'gm' && GMR, () => GMR.taten || []],
+  [() => mode === 'discuss' && RN, () => RN.taten || []],
+  [() => mode === 'tactic', () => ksTaktik()],
+];
+const ksListe = () => KS_BAND.find(([wann]) => wann())?.[1]() || [];
+const ksEndspiel = () => [
+  { k: 'weg', ic: 'route', t: T('end.way'), feld: () => endWay(ENDG[EG.i]) },
+  { k: 'liste', ic: 'rook', t: trRaw('Grundendspiele'), feld: 'endbody' },
+];
+// „Deine Fehler“ hat vier Arten. Fehlt der Aufgabenvorrat auf dem Server, lädt ihn der goldene Knopf.
+function ksTaktik() {
+  if (TC.p?.lp || epRun) return [];
+  if (TC.own)
+    return [
+      { k: 'arten', ic: 'target', t: T('own.title') + ' · ' + ownFilter(TC.own.t), feld: ownHTML, bind: ownBind },
+    ];
+  return [
+    TC.info &&
+      !TC.info.count &&
+      !TC.info.job.running && { k: 'laden', gold: true, t: trRaw('Aufgaben laden'), f: tacLoad },
+  ];
+}
+function ksEroeffnung() {
+  const selbst = mode === 'drill',
+    kurs = olActive(),
+    neu = mode !== 'play' && !kurs && !$('olNext').classList.contains('hide'),
+    farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
+  return [
+    {
+      k: 'selbst',
+      ic: 'pawn',
+      t: trRaw('Selbst ziehen'),
+      an: selbst,
+      f: () =>
+        $('mode')
+          .querySelector(`[data-m=${selbst ? 'learn' : 'drill'}]`)
+          .click(),
+    },
+    mode !== 'learn' &&
+      !kurs && {
+        k: 'farbe',
+        html: `<span class="krFarbe ${side}" aria-hidden="true"></span>`,
+        t: trRaw('Deine Farbe:') + ' ' + farbe(side),
+        f: () =>
+          $('col')
+            .querySelector(`[data-c=${side === 'w' ? 'b' : 'w'}]`)
+            .click(),
+      },
+    { k: 'rep', ic: 'book', t: T('train.repertoire'), n: srsCount(), feld: 'repFeld' },
+    view === 'man' && { k: 'katalog', ic: 'edit', t: trRaw('Individuell') + ' · ' + trRaw('Ändern'), feld: 'pickbody' },
+    ...(kurs?.taten || []),
+    neu && { k: 'weiter', gold: true, t: $('olNext').textContent, f: () => $('olNext').click() },
+  ];
+}
+function ksGegner() {
+  const c = PR.c,
+    frei = PR.mode === 'explore' && !PR.drill && !PR.gtPlan,
+    zug = frei && PR.data && PR.g.history().length,
+    lernen = trRaw('Lernen') + ' · ' + trRaw('Üben');
+  return [
+    // Ein Gesicht führt überall in der App zum Profil.
+    { k: 'profil', bild: c, t: T('pr.title') + ' · ' + c.n, f: () => cpOpen(c.id) },
+    { k: 'wahl', ic: 'user', t: trRaw('Gegner wechseln'), f: () => openPicker('gegner') },
+    { k: 'spiel', ic: 'swords', t: trRaw('Spielen'), f: () => newBotGame(c) },
+    frei && !CO.on && { k: 'frage', ic: 'message', t: trRaw('Trainer fragen'), f: () => coChat() },
+    !frei && {
+      k: 'erkunden',
+      ic: 'compass',
+      t: trRaw('Erkunden'),
+      f: () => {
+        PR.gtPlan = false;
+        prepExplore();
+        renderGegner();
+      },
+    },
+    { k: 'ueben', gold: frei && !zug, ic: 'target', t: lernen, feld: 'gtrain' },
+    zug && { k: 'abhier', gold: true, t: trRaw('Spielen ab hier'), f: prepB },
+  ];
+}
+function ksPaint() {
+  KS.L = ksListe().filter(Boolean);
+  krSetzen(
+    $('krSeite'),
+    KS.L.filter(x => !x.gold)
+      .map(ksKnopf)
+      .join(''),
+  );
+  krSetzen(
+    $('krGold'),
+    KS.L.filter(x => x.gold)
+      .map(ksKnopf)
+      .join(''),
+  );
+}
+function ksKnopf(x) {
+  const zustand =
+      (x.id ? ` id="${x.id}"` : '') +
+      (x.attr ? ' ' + x.attr : '') +
+      (x.feld ? ` aria-expanded="${BD.open?.id === 'ks-' + x.k}" aria-controls="bdTool"` : '') +
+      ('an' in x ? ` aria-pressed="${!!x.an}"` : ''),
+    wort = x.t + (x.n ? ` (${x.n})` : ''),
+    bild =
+      x.html ||
+      (x.bild
+        ? `<span class="krBild krWer"${hjAv(x.bild.id).replace(/ data-cp="[^"]*"/, '')}>${esc(x.bild.e)}</span>`
+        : icon(x.ic));
+  if (x.gold) return `<button type="button" class="btn pri krText" data-kr="${x.k}"${zustand}>${esc(x.t)}</button>`;
+  return `<button type="button" class="kr" data-kr="${x.k}"${zustand} aria-label="${esc(wort)}" title="${esc(wort)}">${bild}${x.n ? `<span class="krZahl" aria-hidden="true">${x.n}</span>` : ''}</button>`;
+}
+function ksTipp(k, el) {
+  const x = KS.L.find(x => x.k === k);
+  if (!x) return false;
+  if (x.feld) ksFeld(x);
+  else x.f(el);
+  return true;
+}
+function ksFeld(x) {
+  const id = 'ks-' + x.k;
+  if (bdToggle(id)) return;
+  const teil = typeof x.feld === 'string' ? $(x.feld) : null,
+    heim = teil?.parentElement;
+  const w = bdPanel(id, esc(x.t), teil ? '' : x.feld(), still => {
+    if (teil) heim.append(teil);
+    krPaint();
+    if (!still && document.activeElement === document.body)
+      document.querySelector(`#spKreise [data-kr="${x.k}"]`)?.focus({ preventScroll: true });
+  });
+  if (teil) w.querySelector('.ced-b').append(teil);
+  x.bind?.(w);
+  krPaint();
+  bdShow();
+}
+// Von außen öffnen, wenn der Knopf dafür gerade da ist und kein anderes Feld offen steht.
+function ksAuf(k) {
+  ksPaint();
+  const x = !BD.open && KS.L.find(x => x.k === k);
+  if (x) ksFeld(x);
+}
+// Etwas im Feld gewählt: Es hat seinen Dienst getan.
+function ksZu() {
+  if (BD.open?.id.startsWith('ks-')) BD.open.__close();
+}
+// Der Inhalt eines offenen Felds folgt dem Brett: der Weg im Endspiel, der Zug in der Nachbesprechung.
+function ksNeu(k) {
+  const x = BD.open?.id === 'ks-' + k && KS.L.find(x => x.k === k);
+  if (!x || typeof x.feld !== 'function') return;
+  BD.open.querySelector('.ced-b').innerHTML = x.feld();
+  x.bind?.(BD.open);
+}
+{
+  const k0 = krPaint;
+  krPaint = function () {
+    k0.apply(this, arguments);
+    ksPaint();
+  };
+  for (const name of ['draw', 'renderRepList', 'renderGegner']) {
+    const f0 = { draw, renderRepList, renderGegner }[name],
+      f = function () {
+        const r = f0.apply(this, arguments);
+        ksPaint();
+        return r;
+      };
+    if (name === 'draw') draw = f;
+    else if (name === 'renderRepList') renderRepList = f;
+    else renderGegner = f;
+  }
+}
 {
   const b = document.getElementById('zshare');
   if (b && window.__SERVER) {
@@ -51965,7 +52074,6 @@ function setView0(v) {
   $('prepb').disabled = false;
   document.body.classList.toggle('spielv', sp || ['study', 'taktik', 'endspiel', 'mini'].includes(v));
   $('autobox').classList.add('hide');
-  $('manbox').classList.toggle('hide', v != 'man');
   if (v == 'man') {
     $('rep').value = 'custom';
     const pk = ls.get('ot-pick', '');
@@ -51984,7 +52092,6 @@ function setView0(v) {
         }
       }
     }
-    $('manbox').dataset.init = 1;
   } else if (v == 'auto' && $('rep').value == 'custom') $('rep').value = '0';
   $('gmain').classList.toggle('hide', !gm);
   $('zen').classList.toggle('hide', !gm);
@@ -52271,6 +52378,7 @@ lgResume();
 const BL = {
   ids: [
     'spKreise',
+    'openingLesson',
     'ocard',
     'spAlt',
     'bdTool',

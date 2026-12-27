@@ -112,7 +112,7 @@ module.exports=async function grandmasters(browser,out){
     await p.waitForFunction(()=>/ids=4100018/.test(gmCalls.filter(c=>c[0].startsWith('/api/gm?')).at(-1)[0]));await p.locator('#bfound [data-gm="4100018"]').click();await p.locator('#cpw [data-prtab=games]').click()
    }
    await p.locator('[data-gmgame=kaspTopa]').click()
-   await p.locator('#gmPanel #gmNext').waitFor()
+   await p.locator('#gmNext').waitFor()
    assert.equal(await p.locator('#personw').isVisible(),false,'Der Dialog ist zu')
    const keys=await p.evaluate(()=>GMR.keys.map(k=>k.i))
    assert.ok(keys.length>=3&&keys.length<=7,'Schlüsselstellen: '+keys)

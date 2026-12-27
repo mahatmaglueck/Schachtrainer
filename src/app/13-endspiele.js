@@ -111,6 +111,7 @@ function renderEnd() {
     .forEach(
       b =>
         (b.onclick = () => {
+          ksZu();
           EG.i = +b.dataset.i;
           ls.set('ot-egi', String(EG.i));
           renderEnd();
@@ -146,7 +147,7 @@ function endArrows() {
 const endCanBack = () => ['miss', 'lost'].includes(EG.state) && EG.g.history({ verbose: true }).at(-1)?.color === EG.my;
 function endWay(e) {
   const now = ['try', 'think'].includes(EG.state) ? endStep(e.id, EG.g) : null;
-  return `<details class="openingMore endWay"${EG.way ? ' open' : ''}><summary>${esc(T('end.way'))}</summary><ol>${[0, 1, 2].map(i => `<li${i === now ? ' aria-current="step"' : ''}>${esc(endStepText(e.id, i))}</li>`).join('')}</ol></details>`;
+  return `<ol class="endWay">${[0, 1, 2].map(i => `<li${i === now ? ' aria-current="step"' : ''}>${esc(endStepText(e.id, i))}</li>`).join('')}</ol>`;
 }
 function endCard() {
   if (timedEnd) return timedCard();
@@ -168,14 +169,11 @@ function endCard() {
             ? 'Wandle den Bauern um'
             : 'Halte Remis';
   $('oside').textContent = EG.my == 'w' ? 'du Weiß' : 'du Schwarz';
-  const t =
-    `<span class="thinkQ" data-say role="status">${lehrSie(EG.msg || esc(T('end.' + e.id + '.q')))}</span>` + endWay(e);
+  const t = `<span class="thinkQ" data-say role="status">${lehrSie(EG.msg || esc(T('end.' + e.id + '.q')))}</span>`;
   $('otext').innerHTML = coOnL()
     ? coBubHTML(t, EG.state == 'win' ? 'praise' : ['lost', 'miss'].includes(EG.state) ? 'crit' : '')
     : t;
-  $('otext').querySelector('.endWay').ontoggle = x => {
-    EG.way = x.target.open;
-  };
+  ksNeu('weg');
   const back = endCanBack(),
     next = EG.state === 'win';
   extRow(
@@ -412,7 +410,7 @@ function olDetail(o) {
   );
 }
 function olStart(spec, story) {
-  $('repChoice').open = false;
+  ksZu();
   guard(() => {
     const r = REP[spec.rep];
     if (!r) return;
@@ -454,37 +452,28 @@ function olStatus() {
     if (el) el.classList.add('hide');
     return;
   }
+  // Der Trainer sagt in seiner Blase unter den Kreisen, worum es geht. Was man tun kann, steht im Band (o.taten).
   if (!el) {
     el = document.createElement('section');
     el.id = 'openingLesson';
-    el.className = 'gcard';
     el.setAttribute('aria-live', 'polite');
-    const box = $('board').closest('.bbox') || $('board');
-    box.parentNode.insertBefore(el, box);
+    $('ocard').before(el);
   }
   el.classList.remove('hide');
-  el.innerHTML = '';
-  const b = document.createElement('b');
+  el.innerHTML = coBubHTML('<p class="olStufe"></p><p class="olWort"></p>');
+  el.firstElementChild.id = 'olBlase';
+  o.taten = [];
+  const [b, p] = el.querySelectorAll('.cotx>p');
   b.textContent = olStage(o);
-  el.appendChild(b);
-  const p = document.createElement('p');
-  p.className = 'hint';
   p.textContent = o.feedback || olDetail(o);
-  el.appendChild(p);
   if (o.stage === 'guide' && !o.done && myDrill()) {
     const u = line.uci[ply];
     if (!hintSq) hintSq = u.slice(0, 2);
     o.hinted.add(ply);
     b.textContent += ' · ' + u.slice(0, 2) + ' → ' + u.slice(2, 4);
   }
-  const button = (label, fn, cls = 'btn pri') => {
-    const bt = document.createElement('button');
-    bt.type = 'button';
-    bt.className = cls;
-    bt.textContent = label;
-    bt.onclick = fn;
-    el.appendChild(bt);
-  };
+  const button = (label, fn, cls = 'btn pri') =>
+    o.taten.push({ k: 'ol' + o.taten.length, gold: cls !== 'btn', ic: 'forward', t: label, f: fn });
   if (!o.done && o.stage === 'see' && ply === olLimit()) {
     const gap = Array.from({ length: ply }, (_, i) => i).find(i => !o.visited.has(i));
     if (gap != null)
@@ -707,17 +696,12 @@ function renderRepList() {
     .forEach(
       b =>
         (b.onclick = () => {
-          $('repChoice').open = false;
+          ksZu();
           const v = b.dataset.r;
-          if (v == 'custom' && view == 'man') {
-            pickOpen(true);
-            $('manbox').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
-          }
+          if (v == 'custom' && view == 'man') return pickOpen(true);
           $('rep').value = v;
           $('rep').onchange();
-          if (v == 'custom') setTimeout(() => $('manbox').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-          else window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (v != 'custom') window.scrollTo({ top: 0, behavior: 'smooth' });
         }),
     );
   const learned = REP.filter(r => m[r.line.name] && m[r.line.name].n > 0).length;

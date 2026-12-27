@@ -120,43 +120,52 @@ function rnCard() {
       '</label><textarea rows="3" maxlength="2000" id="rnText" placeholder="' +
       esc(T('rn.prompt')) +
       '"></textarea>' +
-      '<div class="rnActions">' +
-      rnButton('rnSave', 'tour.save', true) +
-      (notes[i] ? rnButton('rnDelete', 'rn.delete') : '') +
-      rnButton('rnShare', 'rn.share') +
-      '</div><small role="status" id="rnStatus"></small>'
+      '<small role="status" id="rnStatus"></small>'
     : '<div class="rnText">' +
       esc(d.opponent || '') +
-      '</div><button class="btn" type="button" data-rn="' +
-      d.ply +
-      '">' +
-      esc(labels[d.ply]) +
-      '</button><div class="rnText">' +
+      '</div><div class="rnText">' +
       esc(d.question || T(d.ply ? 'think.step1' : 'think.step2')) +
       '</div>';
-  $('otext').innerHTML =
-    '<section id="rnPanel">' +
-    body +
-    '<details id="rnMenu"><summary>' +
-    esc(T('rn.moves')) +
-    '</summary><div class="rnActions rnMoves">' +
-    moves +
-    '</div></details></section>';
-  const menu = $('rnMenu');
-  menu.open = !!r.open;
-  menu.ontoggle = () => {
-    if (menu.isConnected) r.open = menu.open;
-  };
-  $('rnPanel')
-    .querySelectorAll('[data-rn]')
-    .forEach(
-      b =>
-        (b.onclick = () => {
-          r.open = menu.open;
-          rnGo(+b.dataset.rn);
-          if (r.open) document.querySelector('.rnMoves [aria-current=true]')?.focus();
-        }),
-    );
+  $('otext').innerHTML = '<section id="rnPanel">' + body + '</section>';
+  // Band unter dem Brett (71g-seitenkreise.js). Die Zugliste bleibt offen, während man darin blättert.
+  let write;
+  r.taten = [
+    privateView && { k: 'teilen', id: 'rnShare', ic: 'link', t: T('rn.share'), f: () => rnShare(r, i) },
+    privateView &&
+      notes[i] && {
+        k: 'weg',
+        id: 'rnDelete',
+        ic: 'trash',
+        t: T('rn.delete'),
+        f: () =>
+          askBox(T('rn.delete') + '?', {
+            yes: T('mk.del'),
+            danger: true,
+            done: () => {
+              if (RN === r && r.i === i) write('delete');
+            },
+          }),
+      },
+    {
+      k: 'zuege',
+      ic: 'steps',
+      t: T('rn.moves'),
+      feld: () => '<div class="rnActions rnMoves">' + moves + '</div>',
+      bind: w =>
+        w.querySelectorAll('[data-rn]').forEach(
+          b =>
+            (b.onclick = () => {
+              rnGo(+b.dataset.rn);
+              document.querySelector('.rnMoves [aria-current=true]')?.focus();
+            }),
+        ),
+    },
+    privateView
+      ? { k: 'sichern', id: 'rnSave', gold: true, t: T('tour.save'), f: () => write('save') }
+      : { k: 'stelle', gold: true, attr: 'data-rn="' + d.ply + '"', t: labels[d.ply], f: () => rnGo(d.ply) },
+  ];
+  krPaint();
+  ksNeu('zuege');
   if (!privateView) return;
   const input = $('rnText');
   input.value = r.drafts.get(i) ?? notes[i] ?? '';
@@ -170,7 +179,7 @@ function rnCard() {
   };
   input.oninput = sync;
   sync();
-  const write = async action => {
+  write = async action => {
     if (r.pending.has(i)) return;
     const raw = input.value;
     r.pending.add(i);
@@ -194,17 +203,6 @@ function rnCard() {
       }
     }
   };
-  $('rnSave').onclick = () => write('save');
-  if ($('rnDelete'))
-    $('rnDelete').onclick = () =>
-      askBox(T('rn.delete') + '?', {
-        yes: T('mk.del'),
-        danger: true,
-        done: () => {
-          if (RN === r && r.i === i) write('delete');
-        },
-      });
-  $('rnShare').onclick = () => rnShare(r, i);
 }
 function rnWrite(r, payload) {
   return api('/api/review/' + r.key, {
