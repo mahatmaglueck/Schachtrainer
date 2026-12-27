@@ -1,5 +1,4 @@
 /* ================= Üben → Gegner: Vorbereitung und Trainings ================= */
-const PR = { c: null, data: null, g: new Chess(), redo: [], mode: 'explore', drill: null, q: null };
 function prepKey(g) {
   const f = g.fen().split(' ');
   if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -29,9 +28,6 @@ function pseudoBook(c) {
     }),
   );
   return { me, opp };
-}
-function gegnerList() {
-  return allOpp().filter(c => !c.bot || c.status == 'ready');
 }
 function gstat() {
   try {
@@ -926,38 +922,6 @@ function bindRep(el) {
       }),
   );
 }
-function prepEvidence(P) {
-  const a = P.analysis || {};
-  const facts = [T('lp.sample', { g: a.analysed || 0, n: a.moves || 0 })];
-  for (const t of (P.traits || []).slice(0, 3)) {
-    const key = [
-      'captures',
-      'checks',
-      'early_queen',
-      'castle_long',
-      'castle_ply',
-      'eroeffnung',
-      'mittelspiel',
-      'endspiel',
-    ].indexOf(t.key);
-    if (key < 0) continue;
-    const fmt = x => (t.key === 'castle_ply' ? Number(x).toFixed(1) : Math.round(x * 100) + ' %');
-    facts.push(
-      T('lp.metrics').split(' · ')[key] +
-        ' ' +
-        fmt(t.value) +
-        (t.z > 0 ? ' ↑ ' : ' ↓ ') +
-        fmt(t.mean) +
-        ' (' +
-        t.band +
-        ', n=' +
-        t.n +
-        ')',
-    );
-  }
-  if (!P.traits?.length) facts.push(T('lp.noNorm'));
-  return facts.join(' · ');
-}
 function prepSummary() {
   const c = PR.c,
     P = PR.data?.profile;
@@ -1021,7 +985,6 @@ function repVsHim() {
 }
 /* --- Trainer-Chat --- */
 // max: So lange darf die KI schweigen. stop bricht die laufende Frage ab, wenn sie niemand mehr braucht.
-const TS = { msgs: [], busy: false, mode: 'prep', max: 45000, stop: null };
 const tKey = () => (TS.mode == 'play' ? 'play:' + (game ? game.fen() : '') : prepKey(PR.g));
 function playCtx() {
   const c = curChar(),

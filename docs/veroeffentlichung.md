@@ -21,7 +21,7 @@ Claude darf keine Releases anlegen (GitHub antwortet mit 403) – das macht Rene
 | Quelle (hier ändern) | wird gebaut zu (nicht von Hand ändern) |
 |---|---|
 | `src/trainer.html` (Gerüst und Stile), `src/reise.css` | `templates/frame.html`, `css/st-frame.css` |
-| `src/app/*.js` (nach Funktionen, Reihenfolge = Dateiname), `src/learning.js` | `js/st-app.js` |
+| `src/app/*.js` (nach Funktionen, Reihenfolge = Dateiname), `src/learning.js` | `js/st-app.js`, was erst nach „Heute“ kommt (`SPAET` in `src/build.py`) `js/st-mehr.js` |
 | `l10n/ui.csv`, `l10n/texts.csv` | `js/lang-<sprache>.js` |
 | alles zusammen | `engine/app/static/` (Engine-Container) |
 

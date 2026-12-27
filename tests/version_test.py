@@ -8,7 +8,7 @@ ev=re.search(r'<version>([^<]+)</version>',eng).group(1);tag=re.search(r'<image-
 top=re.search(r'^## ([0-9][^ ]*)',(R/'CHANGELOG.md').read_text(),re.M).group(1)
 bad=[f'{n}={v}' for n,v in (('engine/appinfo version',ev),('image-tag',tag),('CHANGELOG',top)) if v!=app]
 # Meldungen aus der App nennen die Version, beim Bauen aus info.xml eingesetzt
-js=(R/'js/st-app.js').read_text()
-if '__APPVERSION__' in js or not re.search(rf"version:\s*'{re.escape(app)}'",js):bad.append('js/st-app.js nennt eine andere Version')
+js=(R/'js/st-app.js').read_text()+(R/'js/st-mehr.js').read_text()
+if '__APPVERSION__' in js or not re.search(rf"version:\s*'{re.escape(app)}'",js):bad.append('js/st-app.js oder js/st-mehr.js nennt eine andere Version')
 if bad:sys.exit(f'Version {app} in appinfo/info.xml, abweichend: '+', '.join(bad))
 print(f'Version {app} einheitlich')

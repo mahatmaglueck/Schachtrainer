@@ -262,6 +262,8 @@ async function srvInit(){
  try{const j=await api('api/me');$('gli').value=j.user.lichess||'';$('gcc').value=j.user.chesscom||'';$('gluser').textContent=j.user.name;srvPendingInit(j.user.name);
   L.names={lichess:j.user.lichess||'',chesscom:j.user.chesscom||''};window.__MYNAMES=[j.user.lichess,j.user.chesscom].filter(Boolean)}catch(e){stErr(e)}
  try{const st=await api('/api/state');impMerge(st&&st.imp)}catch(e){stErr(e)}
+ // Ab hier geht es um Partien. Ihre Seiten gehören zum zweiten Teil des Programms (app/00-nachladen.js).
+ await mehr()
  if(PV.on)pvRender()
  setTimeout(pvAuto,1500)
  // Zuletzt geöffnete Partie vom Server holen (mit Farbe und Ergebnissen), statt nur die lokale Kopie zu zeigen

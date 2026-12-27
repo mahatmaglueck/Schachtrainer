@@ -9,7 +9,7 @@ TOKEN = re.compile(r'(--[\w-]+)\s*:')
 USE = re.compile(r'var\(\s*(--[\w-]+)\s*\)')
 EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]')
 # Nur bestehende, dynamisch eingesetzte Werte, keine pauschalen Präfix-Ausnahmen.
-DYNAMIC = {'--ui-width','--ui-height','--ui-left','--ui-top','--ui-opacity','--ui-background','--ui-background-image','--ui-aspect-ratio','--dx','--dy','--portrait','--distance','--td-scene','--td-n','--scene'}
+DYNAMIC = {'--ui-width','--ui-height','--ui-left','--ui-top','--ui-opacity','--ui-background','--ui-background-image','--ui-klein','--ui-aspect-ratio','--dx','--dy','--portrait','--distance','--td-scene','--td-n','--scene'}
 RULES = {
  'Schriftgröße': r'\bfont(?:-size)?\s*:\s*(?:(?:bold|italic|\d00)\s+)*[\d.]+px',
  'Schriftstärke': r'\bfont-weight\s*:\s*\d{3}\b',
@@ -25,7 +25,7 @@ SIZE = re.compile(r'(?<![\w-])(?:min-)?(?:width|height)\s*:\s*([\d.]+)px\b')
 def sources():
     for directory,pattern in [('css','*.css'),('js','*.js'),('templates','*.php')]:
         for path in sorted((ROOT/directory).rglob(pattern)):
-            if path.name in {'st-frame.css','st-app.js','l10n-texts.js','learning.js'} or path.name.startswith(('lang-','stockfish-')):
+            if path.name in {'st-frame.css','st-app.js','st-mehr.js','l10n-texts.js','learning.js'} or path.name.startswith(('lang-','stockfish-')):
                 continue
             yield path.relative_to(ROOT).as_posix(),path.read_text(encoding='utf-8')
     for path in sorted((ROOT/'src').rglob('*')):

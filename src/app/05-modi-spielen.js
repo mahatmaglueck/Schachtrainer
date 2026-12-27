@@ -459,6 +459,38 @@ const curChar = () =>
   allOpp().find(c => c.id == SP.c && (!c.bot || c.status == 'ready') && !hjLocked(c.id)) ||
   mergeChar(CHARS.find(c => !hjLocked(c.id)) || CHARS[0]);
 const oppLabel = c => (c.bot ? `${c.n}-Bot (≈${c.elo})` : `${c.n} (≈${c.elo})`);
+function prepEvidence(P) {
+  const a = P.analysis || {};
+  const facts = [T('lp.sample', { g: a.analysed || 0, n: a.moves || 0 })];
+  for (const t of (P.traits || []).slice(0, 3)) {
+    const key = [
+      'captures',
+      'checks',
+      'early_queen',
+      'castle_long',
+      'castle_ply',
+      'eroeffnung',
+      'mittelspiel',
+      'endspiel',
+    ].indexOf(t.key);
+    if (key < 0) continue;
+    const fmt = x => (t.key === 'castle_ply' ? Number(x).toFixed(1) : Math.round(x * 100) + ' %');
+    facts.push(
+      T('lp.metrics').split(' · ')[key] +
+        ' ' +
+        fmt(t.value) +
+        (t.z > 0 ? ' ↑ ' : ' ↓ ') +
+        fmt(t.mean) +
+        ' (' +
+        t.band +
+        ', n=' +
+        t.n +
+        ')',
+    );
+  }
+  if (!P.traits?.length) facts.push(T('lp.noNorm'));
+  return facts.join(' · ');
+}
 async function loadBots() {
   if (!window.__SERVER || typeof api != 'function') return;
   try {

@@ -26,13 +26,18 @@ function tdArt(a) {
   // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.
   if (a.face) a = HJ_PORT.includes(a.face) ? { scene: 'p-' + a.face } : { ic: 'user' };
   if (a.scene)
-    return `<span class="tdArt tdPic${a.shade ? ' tdShade' : ''}${a.lock ? ' tdLock' : ''}" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic(a.scene))}')" aria-hidden="true">${a.lock ? icon('lock') : ''}</span>`;
+    return `<span class="tdArt tdPic${a.shade ? ' tdShade' : ''}${a.lock ? ' tdLock' : ''}" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic(a.scene))}');--ui-klein:url('${esc(hjKlein(a.scene))}')" aria-hidden="true">${a.lock ? icon('lock') : ''}</span>`;
   if (a.n != null && a.n !== '')
     return `<span class="tdArt tdBig" aria-hidden="true">${a.ic ? icon(a.ic) : ''}<b>${esc(a.n)}</b></span>`;
   return `<span class="tdArt tdSign" aria-hidden="true">${icon(a.ic)}</span>`;
 }
 /* Bilder für Übungen: immer eine Stellung, die dort wirklich vorkommt. Der Gegner hat gerade gezogen, du bist dran. */
 function artRow(row) {
+  // Die Stellungen kommen kurz nach „Heute“ (00-nachladen.js), bis dahin steht ein Zeichen da.
+  if (!row[1]) {
+    MEHR.bild = true;
+    return { ic: 'target' };
+  }
   const first = row[2].split(' ')[0];
   return { fen: tdFen(row[1], [first]), flip: row[1].split(' ')[1] === 'w', last: first, zoom: 1 };
 }
@@ -94,7 +99,7 @@ const tdFace = x =>
   x.av
     ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
     : HJ_PORT.includes(x.who)
-      ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}')" aria-hidden="true"></span>`
+      ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}');--ui-klein:url('${esc(hjKlein('p-' + x.who))}')" aria-hidden="true"></span>`
       : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
 function tdRowHTML(x, over) {
   return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${tdFace(x)}
@@ -244,7 +249,7 @@ function tdTrain(tasks, first) {
   return {
     id: 'train',
     done: !!tasks.length && !first,
-    av: `data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${bild}-${tdMood(tasks, weak)}.jpg),url(${HJ_IMG}${bild}.jpg)"`,
+    av: `data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${bild}-${tdMood(tasks, weak)}.jpg),url(${HJ_IMG}${bild}.jpg);--ui-klein:url(${hjKlein(BILD_KLEIN.includes(bild + '-' + tdMood(tasks, weak)) ? bild + '-' + tdMood(tasks, weak) : bild)})"`,
     lineHTML: `<button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button>`,
     tid: 'tdnext',
     t: first ? first.t : T('today.alldone'),

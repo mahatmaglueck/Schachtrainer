@@ -1,19 +1,4 @@
 /* ================= Lernen → Taktik ================= */
-const TC = {
-  p: null,
-  g: new Chess(),
-  sol: [],
-  step: 0,
-  state: 'idle',
-  hinted: false,
-  help: false,
-  msg: '',
-  theme: ls.get('ot-tth', ''),
-  level: 'auto',
-  len: 0,
-  info: null,
-  arrow: null,
-};
 async function tacOpen() {
   extEnter('tactic');
   extRow('Tipp', 'Nächste Aufgabe');
@@ -263,19 +248,6 @@ async function tacNext() {
     TC.askBy = coach().id;
     draw();
   }, 700);
-}
-// Der Filter beschreibt die frühere Partie, nicht die Aufgabe. Nur legale
-// Schlagzüge ohne direkten Rückschlag auf eine Schwer- oder Leichtfigur zählen.
-function ownLoose(fen, reply) {
-  if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(reply || '')) return false;
-  const g = new Chess(fen),
-    m = mvUci(g, reply);
-  return !!(
-    m &&
-    m.captured &&
-    'nbrq'.includes(m.captured) &&
-    !g.moves({ verbose: true }).some(r => r.to === m.to && r.captured)
-  );
 }
 function ownHang(before, after, reply) {
   if (!ownLoose(after, reply)) return false;

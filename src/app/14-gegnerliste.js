@@ -61,6 +61,9 @@ function oppRow(c, ctx, curId) {
   );
 }
 const PK = { open: false, ctx: 'spiel' };
+function gegnerList() {
+  return allOpp().filter(c => !c.bot || c.status == 'ready');
+}
 function openPicker(ctx) {
   personBox('opponent', '', [$('pkbody')], () => {
     PK.open = false;

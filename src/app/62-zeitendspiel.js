@@ -1,6 +1,5 @@
 // Freie Endspielpartie mit eigener Uhr. Sie benutzt nur das Brett von EG.
 // Ein gespeicherter Zug wird beim Laden legal nachgespielt, auch für die dreifache Wiederholung.
-let timedEnd = null;
 function timedKey() {
   return lpStorageKey() + ':endgame';
 }

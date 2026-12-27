@@ -30,9 +30,11 @@ class Knapp(unittest.TestCase):
         self.gleich("return // Grund\n  1", "return\n1")
 
     def test_gebaute_datei(self):
-        js = (R / "js/st-app.js").read_text(encoding="utf-8")
-        self.assertEqual(knapp(js), js, "Zweimal kürzen ändert nichts mehr")
-        self.assertLess(len(js.encode()), 2_100_000, "st-app.js wächst: Was davon braucht jeder schon beim ersten Laden?")
+        for name in ("st-app.js", "st-mehr.js"):
+            js = (R / "js" / name).read_text(encoding="utf-8")
+            self.assertEqual(knapp(js), js, "Zweimal kürzen ändert nichts mehr")
+        erster = (R / "js/st-app.js").stat().st_size
+        self.assertLess(erster, 1_600_000, "st-app.js wächst: Was davon braucht jeder schon beim ersten Laden?")
 
 
 if __name__ == "__main__":
