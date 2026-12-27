@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.2 – 2026-12-27
+
+- „Heute“ nennt oben einen nächsten Schritt mit Dauer und einem goldenen Knopf. Ein Tipp, und die Übung beginnt. Die Karten darunter bleiben ohne Knöpfe.
+- Beim ersten Brett ist das Menüband offen, damit Tipp und Hilfe zu sehen sind. Danach liegt es wie gewohnt hinter ⋯, und die eigene Wahl gilt.
+- Nach jeder Aufgabe steht das Tagesziel kurz am Brett.
+- Die Reise ist ruhiger: „Überspringen“ steht im Kapitel, und die Karte kommt ohne Legende aus.
+
 ## 1.95.1 – 2026-12-27
 
 - Behoben: Wer schon einmal eine Partie geöffnet hatte, sah seit 1.95.0 nur noch das Startbild. „Heute“ kommt jetzt wieder sofort, die letzte Partie lädt danach.

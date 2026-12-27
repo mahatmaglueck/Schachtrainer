@@ -102,7 +102,8 @@ function renderTac() {
             ? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`
             : '');
     } else {
-      h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
+      // Wie gewertet wird, steht nur bei den ersten Aufgaben da.
+      if ((I.me?.n ?? 0) < 3) h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
     }
   }
   $('tacbody').innerHTML = h;

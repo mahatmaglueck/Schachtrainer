@@ -179,6 +179,7 @@ tdSchmal.addEventListener?.('change', () => {
 });
 /* Wohin der Fokus geht, wenn „Heute“ aufgeht: am Handy auf den Pfeil, denn die Startkachel liegt noch dahinter. */
 function tdStart() {
+  if ($('tdLos')) return $('tdLos');
   const go = $('tdgo'),
     more = go?.closest('.tdRow').querySelector('.tdMore');
   return more?.getClientRects().length && !go.closest('.tdRow').scrollLeft ? more : go;
@@ -208,6 +209,17 @@ function tdRowBind(ul) {
   if (wahl) wahl.onclick = openCoaches;
 }
 
+// Der nächste Schritt, vom Kopfbild oder aus der Reihe „Dein Training“
+function tdLos() {
+  const task = tdPlan().tasks.find(t => !t.done);
+  if (!task) {
+    goTab('train');
+    return $('today').querySelector('.trHead h2').focus({ preventScroll: true });
+  }
+  // Der Kopf bleibt beim Nachladen stehen. Ist inzwischen etwas anderes dran, zeigt er das erst.
+  if (task.id !== TDL.gezeigt) return tdRender();
+  tdRun(() => trainingLaunch(task));
+}
 /* ---------- Dein Training: die nächste Aufgabe, dahinter die übrigen ---------- */
 function tdTrain(tasks, first) {
   const co = tdMethod(),
@@ -224,16 +236,7 @@ function tdTrain(tasks, first) {
         t: first ? tdGoText(first, first.solved || n) : T('tab.train'),
         r: tdTaskMin(first),
         art: first ? tdTaskArt(first) : { ic: 'book' },
-        go: () => {
-          const task = tdPlan().tasks.find(t => !t.done);
-          if (!task) {
-            goTab('train');
-            return $('today').querySelector('.trHead h2').focus({ preventScroll: true });
-          }
-          // Am Rechner bleibt die Karte beim Nachladen stehen. Ist inzwischen etwas anderes dran, zeigt sie das erst.
-          if (!$('tdFeed') && task.id !== TDL.gezeigt) return tdRender();
-          tdRun(() => trainingLaunch(task));
-        },
+        go: tdLos,
       },
     ];
   if (first?.action === 'game' && !spRaw())
@@ -899,7 +902,13 @@ function tdListPaint() {
     fresh = tdFeedPaint(
       [
         N,
-        { ...H, ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}), mehr: K },
+        // Was jetzt dran ist, nennt schon der Kopf. Die Karte steht für den ganzen Plan.
+        {
+          ...H,
+          ...(first ? { t: H.titel, tid: '' } : {}),
+          ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}),
+          mehr: K,
+        },
         ...W,
         ...B,
         ...J,

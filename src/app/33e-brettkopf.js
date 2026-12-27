@@ -28,3 +28,19 @@ function bdHead(back) {
 }
 bdBack($('spsetx'), trRaw('Zur Übersicht'));
 bdBack($('spback'), trRaw('Zur Spielauswahl'));
+/* Nichts zweimal sagen: Steht der Name der Aufgabe schon im Titel oder beginnt der Trainer mit der Farbe am Zug, entfällt die Zeile. */
+function bdDoppelt() {
+  const l = $('trainingLabel'),
+    farbe = $('oside').textContent.trim(),
+    sagt = $('otext').querySelector('.cotx p,[data-say]')?.textContent.trim() || '';
+  if (l?.textContent && $('otitle').textContent.startsWith(l.textContent)) l.textContent = '';
+  if (farbe && sagt.startsWith(farbe)) $('oside').textContent = '';
+}
+{
+  const d0 = draw;
+  draw = function () {
+    const r = d0.apply(this, arguments);
+    bdDoppelt();
+    return r;
+  };
+}

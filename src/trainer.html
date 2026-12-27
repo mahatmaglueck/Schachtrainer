@@ -1236,6 +1236,8 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 @media(min-height:600px){body.brett2 .bwrap,body.zen2 .zen.inline .zbbox{position:sticky;top:var(--sp-2)}}
 /* Analyse: Das Brett sitzt an derselben Stelle wie überall. Die Bewertung steht als Zahl im Titel, ihr Balken in der Fuge darüber. Beim Rätseln verrät beides nichts. */
 .zen.inline .ztl{margin-top:var(--sp-1)}.gwrap .zen.inline .zeval{position:relative;height:0;margin-block:0}.zen.inline .zevalbar{position:absolute;inset:auto 0 2px;height:4px}#bdTitle #zevaltx{min-width:0;text-align:left}#bdTitle #zevaltx:empty,body:has(#zeval[style*=hidden]) #zevaltx{display:none}
+/* Tagesziel am Brett (tzPaint) */
+.tagesziel:not(.hide){display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0 0;font-size:var(--fs-s);font-weight:var(--fw-b);color:var(--acc)}.tagesziel .ic{width:18px;height:18px}.tagesziel i{display:flex;gap:var(--sp-1)}.tagesziel i b{width:var(--sp-2);height:var(--sp-2);border-radius:50%;box-shadow:inset 0 0 0 1px var(--acc)}.tagesziel i .on{background:var(--acc)}
 /* Früher Gesagtes (71f-sprechverlauf.js): das Neueste oben. Wartet die Partie auf eine Antwort, steht nur die Warnung da. */
 #spAlt:not(.hide){display:grid;gap:var(--sp-2)}#spAlt>*{margin-block:0}#spAlt p{font-size:var(--fs-s)}#spAlt small{font-weight:var(--fw-r);margin-left:var(--sp-1)}.ocard:has(>.cobub.wait:not(.hide))~#spAlt{display:none}
 /* Rückmeldung bei einem richtigen Zug */
@@ -1412,6 +1414,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
   </div>
   <span id="krSeite"></span><span id="krGold"></span><span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form></div>
+  <p class="tagesziel hide" id="tagesziel" role="status"></p>
   <p class="bsSagt hide" id="bsSagt" role="status"><i data-symbol="bluetooth"></i><span></span></p>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="cobub mini" id="ocob"><span class="coav" id="ocoav"></span><div class="cotx"><b id="studyco"></b><div class="ztext" id="otext"></div></div></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <section id="spAlt" class="hide" aria-label="Frühere Sprechblasen"></section>

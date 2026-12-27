@@ -719,7 +719,11 @@ function hjRenderCh(el, c) {
     if (winter && !hjChDone(winter))
       h += `<button class="btn hjnext" data-hjch="winter">${esc(HL(winter, 't'))}</button>`;
   }
+  // Überspringen gehört zum Kapitel, nicht auf die Karte. Geschichten außerhalb der Reise lassen sich nicht überspringen.
+  if (HCH.includes(c) && hjCanSkip(c))
+    h += `<p class="hint">${esc(HJT('canskip', { t: HL(c, 't') }))}</p><button type="button" class="btn" id="hjskip">${esc(HJT('skip'))}</button>`;
   el.innerHTML = h;
+  if ($('hjskip')) $('hjskip').onclick = () => hjSkip(c);
   hjImgs(el);
   hjBind(el);
   vlBind(el);
