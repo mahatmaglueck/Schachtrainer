@@ -1,6 +1,6 @@
 /* KI-Erklärung als Feld mit drei Schritten: Anleitung mit Stockfish-Linien, Antwort prüfen, Studie am Brett, Varianten, Rückweg, Breiten und Farbschemata. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs'),game=require('./gm-fixture.json')
+const {tippe,server,seed}=require('./browser-fixture.cjs'),game=require('./gm-fixture.json')
 module.exports=async function explain(browser,out){
  for(const width of [320,390,430,1280].filter(w=>!process.env.NUR||w===+process.env.NUR))for(const theme of ['light','dark']){
   const full=width===390&&theme==='light'
@@ -91,7 +91,7 @@ module.exports=async function explain(browser,out){
    await p.locator('#aiVarBack').click();assert.deepEqual(await p.evaluate(()=>[GMR.g.fen(),GMR.vr]),[before,null])
    await p.locator('#bl').click();assert.equal(await p.evaluate(()=>GMR.g.fen()===GMR.fens.at(-1)),true)
    // PGN für eine Lichess-Studie: unsere Partie, lesbar, gekennzeichnet
-   await p.locator('#aiPgnCopy').click();const pgn=await p.evaluate(()=>navigator.clipboard.readText())
+   await tippe(p.locator('#aiPgnCopy'));const pgn=await p.evaluate(()=>navigator.clipboard.readText())
    assert.match(pgn,/\[Annotator "KI-Text, nicht geprüft"\]/);assert.match(pgn,/\[White "Garry Kasparov"\]/);assert.match(pgn,/2\. d4 \( 2\. \S+ \{ Das zeigt Stockfish\. \} \)/)
    assert.equal(await p.evaluate(t=>{const s=aiRead(t,aiFromGm(GMR));return s.end===GMR.uci.length&&s.vars.length===3},pgn),true,'Eigene Ausgabe lässt sich wieder lesen')
    await p.locator('#aiLeave').click();await p.locator('#gmNext').waitFor();assert.deepEqual(await p.evaluate(()=>[GMR.state,GMR.i,GMR.max]),['intro',0,0],'Nachspielen verrät danach nichts')
@@ -104,7 +104,7 @@ module.exports=async function explain(browser,out){
    await p.locator('#gmAi').click();await p.locator('#aiOld').click();await p.locator('.aiMark').waitFor()
    await p.locator('#spback').click();assert.deepEqual(await p.evaluate(()=>[backs,GMR]),[1,null])
    // Eigene Partie: Knopf in der Analyse, Namen bleiben draußen, Rückweg in die Analyse
-   await p.evaluate(require('./review-fixture.cjs'));assert.equal(await p.locator('#zai').isVisible(),false,'Die KI-Erklärung wohnt beim Trainergespräch');const ask=async()=>{await p.locator('#zchatb').click();await p.locator('#zai').waitFor()};await ask();assert.ok((await p.locator('#zai').boundingBox()).height>=43.5);await shot('analyse')
+   await p.evaluate(require('./review-fixture.cjs'));assert.equal(await p.locator('#zai').isVisible(),false,'Die KI-Erklärung wohnt beim Trainergespräch');const ask=async()=>{await tippe(p.locator('#zchatb'));await p.locator('#zai').waitFor()};await ask();assert.ok((await p.locator('#zai').boundingBox()).height>=43.5);await shot('analyse')
    if(full)await p.evaluate(()=>{evalPos=realEval})
    if(width===390){for(const w of [360,375]){await p.setViewportSize({width:w,height:844});await p.waitForTimeout(60);assert.deepEqual(await p.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,[...$('znav').querySelectorAll('.zarr')].every(b=>b.getBoundingClientRect().right<=innerWidth-15),new Set([...$('znav').querySelectorAll('.zarr')].map(b=>Math.round(b.getBoundingClientRect().top))).size]),[true,true,1],'Zugleiste bei '+w)}await p.setViewportSize({width,height:844})}
    await p.locator('#zai').click();await step(1,'#zboard');await shot('eigene');await p.locator('#aiMake').click();await p.locator('#aiCopy').waitFor();await step(2,'#zboard')

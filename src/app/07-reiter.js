@@ -188,7 +188,7 @@ function infoBlocks(v) {
 }
 // DOM-Reihenfolge ist auch die Tab-Reihenfolge. Bestehende Handler und Fokus bewahren.
 const BOARD_TOOLS = {
-  bot: ['cohint', 'botEnd', 'botShare', 'botNotes'],
+  bot: ['cohint', 'undo', 'botShare', 'botNotes'],
   match: ['prepa', 'mtchatt', 'prepb', 'mtNotes'],
   review: ['zshow', 'zchatb', 'zshare', 'zgo'],
   tactic: ['prepa', 'tacChat', 'prepshare', 'prepb'],
@@ -208,6 +208,8 @@ function boardTools(row, kind) {
 function toolCaption(id, symbol, label, description = label) {
   const b = $(id);
   b.title = description;
+  b.dataset.ic = symbol;
+  b.dataset.wort = label.replace(/ \(\d+\)$/, '');
   b.classList.remove('krText');
   b.setAttribute('aria-label', description);
   // „Üben (1)“: Im Kreis bleibt die Zahl als kleine Marke stehen.
@@ -234,6 +236,7 @@ function extRow(a, b, primary = 'b') {
   if (mode !== 'tactic' || !TC.p || !['try', 'show', 'solved'].includes(TC.state)) clearTacticTools();
   $('prepb').classList.remove('hide');
   $('prepa').classList.remove('hide');
+  for (const id of ['prepa', 'prepb']) $(id).classList.remove('mtDot');
   $('prepa').classList.toggle('pri', primary === 'a');
   $('prepb').classList.toggle('pri', primary === 'b');
   $('preprow').classList.remove('hide');

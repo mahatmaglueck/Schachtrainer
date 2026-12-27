@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.14 – 2026-12-27
+
+- **Aufgeräumt unter jedem Brett**: Statt bis zu elf Zeichen stehen dort nur noch höchstens drei Knöpfe, jeder mit einem Wort darunter, dazu der goldene. Alles andere findest du unter **Mehr** als Liste mit Wörtern: Teilen, Notizen, frühere Partien, Trainer, elektronisches Brett, Remis und Aufgeben. Das gilt an allen Brettern, am Handy und am Rechner.
+- **Ziehen | Erklären**: Der Schalter bei den Eröffnungen trägt jetzt Wörter statt Zeichen.
+- Der goldene Knopf ist am Handy immer zu sehen. Im freien Spiel lag er bisher neben dem Bild.
+
 ## 1.95.13 – 2026-12-27
 
 - **Ziehen ⇄ Erklären**: Unter dem Brett der Eröffnungen wechselst du jetzt mit einem Schalter zwischen selbst ziehen und erklären lassen. Der goldene Ring zeigt, was gerade gilt. In einer Lektion kommst du so auch wieder zurück.

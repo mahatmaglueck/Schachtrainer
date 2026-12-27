@@ -44,6 +44,7 @@ const ICN = {
   baer: '<circle cx="12" cy="7.800" r="3.900"/><circle cx="8.400" cy="4.400" r="1.600"/><circle cx="15.600" cy="4.400" r="1.600"/><path d="M8.900 10.700C7.600 12 7 13.700 7 15.500c0 3 2 5 5 5s5-2 5-5c0-1.800-.6-3.500-1.900-4.800M7.200 13.600c-1.700-.1-2.700.8-2.700 2M16.800 13.600c1.700-.1 2.700.8 2.700 2"/>',
   zugr: '<path d="M4 12h15m-5-5 5 5-5 5"/>',
   zugu: '<path d="M12 20V5m-5 5 5-5 5 5"/>',
+  mehr: '<path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4" stroke-linecap="round"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
   cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
   map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',

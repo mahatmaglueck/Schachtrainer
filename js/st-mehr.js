@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("6ed3991bb4");
+mehrPasst("8989a914f9");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -2617,7 +2617,7 @@ if (!mtHasBar()) {
 clearTacticTools();
 a.insertAdjacentHTML(
 'afterend',
-`<button type="button" id="mtchatt" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`,
+`<button type="button" id="mtchatt" data-ic="message" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" data-ic="edit" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`,
 );
 boardTools(row, 'match');
 $('mtNotes').onclick = () => mtPanel('notes');
@@ -2683,7 +2683,7 @@ if (!auf) return;
 mtSuche(f);
 const weg = () => {
 mtNeu(false);
-document.querySelector('[data-kr=neu]')?.focus({ preventScroll: true });
+krFokus(document.querySelector('[data-kr=neu]'));
 };
 f.querySelector('.krZu').onclick = weg;
 f.onkeydown = e => {
@@ -4311,14 +4311,12 @@ return pgn.slice(0, pgn.indexOf('\n\n') + 2) + body + (hjEloRes() || '*') + '\n'
 function botToolbar() {
 const row = $('playrow'),
 box = $('botTools'),
-end = $('botEndPanel'),
 detail = $('botDetail');
 const active = view === 'spiel' && mode === 'play' && game && !PG.over && !game.game_over();
-const buttons = { botEnd: T('mx.end'), botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
+const buttons = { botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
 const panel = active ? game.__panel || '' : '';
 boardTools(row, active ? 'bot' : null);
-box.classList.toggle('hide', !panel || panel === 'botEnd');
-end.classList.toggle('hide', panel !== 'botEnd');
+box.classList.toggle('hide', !panel);
 for (const [id, name] of Object.entries(buttons)) {
 const b = $(id);
 b.classList.toggle('hide', !active);
@@ -4329,22 +4327,22 @@ b.setAttribute('aria-expanded', String(panel === id));
 b.onclick = () => {
 game.__panel = panel === id ? '' : id;
 botToolbar();
-if (id === 'botEnd') krWahlFokus();
 };
 }
 const tipLabel = active && botTipReady() ? trRaw('Lösung') : trRaw('Tipp');
 $('cohint').lastElementChild.textContent = active ? tipLabel : '';
 if (active && botTipReady()) $('cohint').title = $('cohint').ariaLabel = tipLabel;
+$('cohint').dataset.wort = tipLabel;
+toolCaption('undo', 'undo', trRaw('Zurück'), trRaw('Zurücknehmen'));
 if (active) {
 $('undo').classList.toggle('hide', CK.tc !== 'off' || (coachOn() && !coach().take));
 for (const [id, symbol, wort] of [
-['undo', 'undo', trRaw('Zurücknehmen')],
 ['pdraw', 'handshake', T('mx.offer')],
 ['presign', 'flag', T('mt.resign')],
 ])
 toolCaption(id, symbol, wort);
 }
-if (!active || !panel || panel === 'botEnd') {
+if (!active || !panel) {
 detail.replaceChildren();
 detail.__game = null;
 if (active) $('botNotes').classList.toggle('mtDot', !!game.__notes?.[vwCur()]);
@@ -7359,7 +7357,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.13', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.14', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7370,7 +7368,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.13';
+const draft = fen + '\n' + move + '\n1.95.14';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -11766,7 +11764,8 @@ i = SV.L.findIndex(y => 'sv' + y.n === x.id);
 SV.L.splice(i, 1);
 svMalen(true);
 (
-$('spAlt').children[Math.min(i, SV.L.length - 1)]?.querySelector('.sayx') || document.querySelector('.krMehr')
+$('spAlt').children[Math.min(i, SV.L.length - 1)]?.querySelector('.sayx') ||
+[...document.querySelectorAll('.krMehr')].find(b => b.offsetParent)
 )?.focus({
 preventScroll: true,
 });
@@ -11815,8 +11814,8 @@ pruefung = kurs?.stage === 'recall' && !kurs.done,
 neu = mode !== 'play' && !kurs && !$('olNext').classList.contains('hide'),
 farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
 return [
-{ k: 'selbst', paar: 1, ic: 'pawn', t: trRaw('Selbst ziehen'), an: selbst, f: ksWechsel },
-{ k: 'erklaert', paar: 2, ic: 'route', t: trRaw('Erklärt'), an: !selbst, f: ksWechsel },
+{ k: 'selbst', paar: 1, ic: 'pawn', t: trRaw('Ziehen'), an: selbst, f: ksWechsel },
+{ k: 'erklaert', paar: 2, ic: 'route', t: T('review.explain'), an: !selbst, f: ksWechsel },
 mode !== 'learn' &&
 !kurs && {
 k: 'farbe',
@@ -11879,12 +11878,7 @@ KS.L = ksListe().filter(Boolean);
 krSetzen(
 $('krSeite'),
 KS.L.filter(x => !x.gold)
-.map(
-x =>
-(x.paar === 1 ? '<span class="krPaar">' : x.paar ? icon('wechsel') : '') +
-ksKnopf(x) +
-(x.paar === 2 ? '</span>' : ''),
-)
+.map(x => (x.paar === 1 ? '<span class="krPaar">' : '') + ksKnopf(x) + (x.paar === 2 ? '</span>' : ''))
 .join(''),
 );
 krSetzen(
@@ -11897,6 +11891,7 @@ KS.L.filter(x => x.gold)
 function ksKnopf(x) {
 const zustand =
 (x.id ? ` id="${x.id}"` : '') +
+(x.ic ? ` data-ic="${x.ic}"` : '') +
 (x.attr ? ' ' + x.attr : '') +
 (x.feld ? ` aria-expanded="${BD.open?.id === 'ks-' + x.k}" aria-controls="bdTool"` : '') +
 ('an' in x ? ` aria-pressed="${!!x.an}"` : ''),
@@ -11906,6 +11901,7 @@ x.html ||
 (x.bild
 ? `<span class="krBild krWer"${hjAv(x.bild.id).replace(/ data-cp="[^"]*"/, '')}>${esc(x.bild.e)}</span>`
 : icon(x.ic));
+if (x.paar) return `<button type="button" class="krSeg" data-kr="${x.k}"${zustand}>${esc(x.t)}</button>`;
 if (x.gold)
 return `<button type="button" class="btn pri krText" data-kr="${x.k}"${zustand}>${esc(x.t)}<span class="krZei" aria-hidden="true">${icon(x.ic || 'forward')}</span></button>`;
 return `<button type="button" class="kr" data-kr="${x.k}"${zustand} aria-label="${esc(wort)}" title="${esc(wort)}">${bild}${x.n ? `<span class="krZahl" aria-hidden="true">${x.n}</span>` : ''}</button>`;
@@ -11926,7 +11922,7 @@ const w = bdPanel(id, esc(x.t), teil ? '' : x.feld(), still => {
 if (teil) heim.append(teil);
 krPaint();
 if (!still && document.activeElement === document.body)
-document.querySelector(`#spKreise [data-kr="${x.k}"]`)?.focus({ preventScroll: true });
+krFokus(document.querySelector(`#spKreise [data-kr="${x.k}"]`));
 });
 if (teil) w.querySelector('.ced-b').append(teil);
 x.bind?.(w);

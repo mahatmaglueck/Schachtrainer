@@ -1,7 +1,7 @@
 /* Richtung: Profil passt auf einen Handybildschirm. In der Partieanalyse stehen alle Knöpfe an einer Stelle, jeder führt woanders hin,
    und der Pfeil oben führt dorthin zurück, wo man herkam. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function richtung(browser,out){
  const D=864e5,n=Date.now()
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:n-9*D,dorf2:n-8*D,dorf3:n-7*D,dorf4:n-6*D},pro:true,stgV:1,stg:99,elo:912,eloN:14,q:'Erst denken, dann ziehen.',opp:{lotte:{w:3,l:1},ben:{w:1,l:2}},eloH:[{t:n-20*D,r:810,d:10},{t:n-10*D,r:860,d:50},{t:n-D,r:912,d:52}]}})
@@ -27,15 +27,15 @@ module.exports=async function richtung(browser,out){
    await p.locator('#trainingBack').click();assert.deepEqual(await p.evaluate(()=>[view,PV.on]),['coach',true],'Zurück in die Liste')
    await p.evaluate(()=>{GV.srvId=null;prTab('over');prGameOpen(7,'prMine',()=>{setView('coach');prTab('over')})});await p.waitForFunction(()=>GV.srvId===7);await analyse();assert.equal(await p.locator('#trainingBack').getAttribute('title'),'Zurück zum Profil')
    // 4 · Alle Knöpfe an einer Stelle: eine Reihe unter der Zugleiste, ohne Scrollen zu sehen, in jedem Zustand gleich.
-   const tools=()=>p.locator('#ztools button:visible').evaluateAll(L=>L.map(b=>{const r=b.getBoundingClientRect();return[b.ariaLabel,Math.round(r.top),Math.round(r.bottom),r.height>=44]}))
-   const T0=await tools();assert.deepEqual(T0.map(x=>x[0]),['Üben (1)','Trainer fragen','Teilen','Erklären'].filter(x=>x!=='Teilen'||T0.length===4),at);assert.equal(new Set(T0.map(x=>x[1])).size,1,'Eine Reihe');assert.ok(T0.every(x=>x[3]))
+   const tools=()=>p.locator('#zkreise button:visible').evaluateAll(L=>L.map(b=>{const r=b.getBoundingClientRect();return[b.ariaLabel,Math.round(r.top),Math.round(r.bottom),r.height>=44]}))
+   const T0=await tools();assert.deepEqual(T0.map(x=>x[0]),['Üben (1)','Erklären','Mehr'],at);assert.equal(new Set(T0.map(x=>x[1])).size,1,'Eine Reihe');assert.ok(T0.every(x=>x[3]))
    if(width<700){const nav=await box('#znav');assert.ok(T0[0][1]-nav.b>=0&&T0[0][1]-nav.b<=24,'Direkt unter der Zugleiste');if(phone)assert.ok(T0[0][2]<=await low(),'Ohne Scrollen zu sehen')}
    assert.deepEqual(await p.locator('#zen button:visible').evaluateAll(L=>L.filter(b=>!b.closest('#zkreise,#znav')&&!b.matches('#zcob .sayx')).map(b=>b.id)),[],'Sonst nirgends ein Knopf');await shot('analyse')
    // 5 · Jeder Knopf führt woanders hin.
    const where=()=>p.evaluate(()=>[Z.mode,zOverview()?'Überblick':Z.st,!$('zsheet').classList.contains('hide')].join()),start=await where(),seen=new Set()
    for(const [id,want] of [['zshow','puzzle'],['zgo','analysis,view,false'],['zchatb','analysis,Überblick,true']]){
     // Beim Üben gibt es keine Zugleiste, dann stehen sie direkt unter dem Brett.
-    await p.locator('#'+id).click();const w=await where();assert.ok(w.startsWith(want),id+' → '+w);assert.ok(!seen.has(w)&&w!==start,id+' führt an einen eigenen Ort');seen.add(w)
+    await tippe(p.locator('#'+id));const w=await where();assert.ok(w.startsWith(want),id+' → '+w);assert.ok(!seen.has(w)&&w!==start,id+' führt an einen eigenen Ort');seen.add(w)
     const T=await p.locator('#zkreise').evaluate(e=>Math.round(e.getBoundingClientRect().top+scrollY));if(width<700)assert.ok(Math.abs(T-await p.evaluate(()=>Math.round(Math.max($('znav').getBoundingClientRect().bottom,$('zboard').getBoundingClientRect().bottom)+scrollY)))<=24,'Bleibt an seinem Platz: '+id)
     if(id==='zchatb')assert.equal(await p.locator('#zsheet #zai').isVisible(),true,'Die KI-Erklärung steht beim Gespräch')
     await p.evaluate(()=>{closeZen();scrollTo(0,0)});assert.equal(await where(),start)

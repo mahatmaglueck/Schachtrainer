@@ -1,7 +1,7 @@
 /* Feld am Brett: Tipp, Chat, Notiz, Plan und Fehlermeldung stehen unter dem Brett statt in einem Fenster.
    Die Umwandlung zeigt vier Figuren auf dem Brett, in jeder Übung und in Partien gegen Freunde. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function board(browser,out){
  const runs=([[320,568,'light','de'],[390,844,'light','de'],[768,1024,'dark','de'],[1280,800,'light','de'],[320,568,'dark','ru']]).filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  await Promise.all(runs.map(([width,height,theme,lang])=>one(browser,out,width,height,theme,lang)))
@@ -54,11 +54,11 @@ async function one(browser,out,width,height,theme,lang){
   // Chat: zweiter Druck und Escape schließen, der Fokus kehrt zurück
   await p.evaluate(()=>{SAMPLE=async()=>({text:'Schau auf den Bauern.'})})
   await play();await ready()
-  await p.locator('#tacChat').click();await fits('tacDialog');await shot('chat')
+  await tippe(p.locator('#tacChat'));await fits('tacDialog');await shot('chat')
   assert.equal(await p.locator('#tacChat').getAttribute('aria-expanded'),'true')
-  await p.locator('#tacChat').click();assert.equal(await open(),0);assert.equal(await p.locator('#tacChat').getAttribute('aria-expanded'),null)
-  await p.locator('#tacChat').click();await p.keyboard.press('Escape');assert.equal(await open(),0);assert.equal(await active(),'tacChat')
-  await p.locator('#tacChat').click();await p.locator('#tacDialog input').fill('Und jetzt?');await p.keyboard.press('Enter')
+  await tippe(p.locator('#tacChat'));assert.equal(await open(),0);assert.equal(await p.locator('#tacChat').getAttribute('aria-expanded'),null)
+  await tippe(p.locator('#tacChat'));await p.keyboard.press('Escape');assert.equal(await open(),0);assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-krmehr')),true)
+  await tippe(p.locator('#tacChat'));await p.locator('#tacDialog input').fill('Und jetzt?');await p.keyboard.press('Enter')
   await p.waitForFunction(()=>document.querySelector('#tacDialog .tacReply p')?.textContent==='Schau auf den Bauern.');await fits('tacDialog')
 
   // Umwandlung: Der Zug schließt den Chat. Keine Vorauswahl. Wer weiter tippt, wählt neu.
@@ -76,14 +76,14 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>document.querySelector('[data-promote=r]').click());assert.deepEqual(await p.evaluate(()=>sent),['a7a8r'])
   await p.evaluate(()=>{api=realApi;Object.assign(MT,realMt);goTab('train')})
   // Die Antwort gehört zur Stellung. Nach dem Zug ist sie weg.
-  await play();await ready();await p.locator('#tacChat').click();await p.evaluate(()=>{mvUci(TC.g,'g1f1');draw()});assert.equal(await open(),0,'Zug schließt den Chat')
+  await play();await ready();await tippe(p.locator('#tacChat'));await p.evaluate(()=>{mvUci(TC.g,'g1f1');draw()});assert.equal(await open(),0,'Zug schließt den Chat')
 
   // Notiz: auch ohne „Speichern“ gesichert, wenn man einfach weitergeht
   await p.evaluate(()=>lessonCapture(1));await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.capture==='hold')
-  await p.locator('#tacChat').click();await fits('classNote');await p.locator('#classNote textarea').fill('Turm hinter den Bauern');await shot('notiz')
+  await tippe(p.locator('#tacChat'));await fits('classNote');await p.locator('#classNote textarea').fill('Turm hinter den Bauern');await shot('notiz')
   await p.evaluate(()=>goTab('train'));assert.equal(await open(),0,'Bereichswechsel schließt')
   await p.evaluate(()=>lessonCapture(1));await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.capture==='hold')
-  await p.locator('#tacChat').click();assert.equal(await p.locator('#classNote textarea').inputValue(),'Turm hinter den Bauern')
+  await tippe(p.locator('#tacChat'));assert.equal(await p.locator('#classNote textarea').inputValue(),'Turm hinter den Bauern')
   await p.locator('#classNote textarea').fill('');await p.locator('#classNote [data-save]').click();assert.equal(await open(),0)
   assert.equal(await p.evaluate(()=>Object.keys(lpLoad().notes||{}).length),0)
 
@@ -113,7 +113,7 @@ async function one(browser,out,width,height,theme,lang){
   // Die Seite bleibt stehen, wenn die Figurenauswahl schließt
   const still=async(what,go)=>{const y=await p.evaluate(()=>scrollY);await go();await p.waitForTimeout(80);assert.deepEqual(await p.evaluate(y=>[scrollY,Math.min(y,document.documentElement.scrollHeight-innerHeight)],y).then(([a,b])=>Math.abs(a-b)<2?'steht':a+' statt '+b),'steht',what+' bei '+at)}
   await still('Neue Auswahl',()=>p.evaluate(()=>pTap('g1')));assert.equal(await open(),0)
-  await p.evaluate(()=>rnError());await fits('rnError','#zboard');assert.equal(await p.locator('#ztools+#bdTool').count(),1);await p.locator('#rnError [data-x]').click();assert.equal(await p.locator('#spKreise+#bdTool').count(),1)
+  await p.evaluate(()=>rnError());await fits('rnError','#zboard');assert.equal(await p.locator('#zkreise+#bdTool').count(),1);await p.locator('#rnError [data-x]').click();assert.equal(await p.locator('#spKreise+#bdTool').count(),1)
   await p.evaluate(()=>{pTap('a7');pTap('a8')});await still('Springer gewählt',()=>p.locator('[data-promote=n]').click());await p.waitForFunction(()=>/^N/.test(P.fen));assert.equal(await open(),0)
   assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}

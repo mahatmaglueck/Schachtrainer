@@ -1,12 +1,12 @@
 // Snapshot-Matrix mit ausschließlich synthetischen Daten. Keine echte Nextcloud nötig.
 const {chromium}=require('playwright')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const {pick}=require('./gruppen.cjs'),zugang=require('./zugang.cjs')
 // node tests/design-browser.cjs [Ordner] [--teil 2/4]
 const args=process.argv.slice(2),at=args.indexOf('--teil'),part=at<0?null:args.splice(at,2)[1]??'fehlt'
 const out=path.resolve(args[0]||'design-report')
-const views={heute:'#tdgo',training:'#trPick',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#splisth',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#tvDevelopment .tvNeedWhy',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'#trPick',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#splisth',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#tvDevelopment .tvNeedWhy',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepa',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepa',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -50,10 +50,10 @@ async function capture(browser,width,height,theme){
     await page.locator('#bn').click()
     await page.locator('#rnText').fill('Ich hatte mit e5 gerechnet. Was ändert sich durch c5?')
     await page.locator('#rnSave').click()
-    await page.locator('#krSeite [data-kr=zuege]').click()
+    await tippe(page.locator('#krSeite [data-kr=zuege]'))
    }
    else if(tab==='freigabe'){
-    await page.locator('#rnShare').click()
+    await tippe(page.locator('#rnShare'))
     await page.locator('#rnFind').fill('Anna')
     await page.locator('#rnPeople button').click()
     if(await page.locator('#rnAsk').inputValue())throw Error('Privater Text im Freigabedialog')
@@ -223,7 +223,7 @@ async function capture(browser,width,height,theme){
      const bar=document.querySelector('#sw').getBoundingClientRect()
      const row=document.querySelector('#spKreise').getBoundingClientRect()
      const actions=[...document.querySelectorAll('#preprow button')].filter(visible)
-     if(actions.map(b=>b.id).join()!=='prepa,tacChat,prepshare,prepb'||new Set(actions.map(b=>b.offsetTop)).size!==1||actions.some(b=>!b.querySelector('svg')))problems.push('Taktik-Werkzeugleiste')
+     if(actions.map(b=>b.id).join()!=='prepa,prepb'||['tacChat','prepshare'].some(id=>!kmListe($('spKreise')).includes($(id)))||new Set(actions.map(b=>b.offsetTop)).size!==1||actions.some(b=>!b.querySelector('svg')))problems.push('Taktik-Werkzeugleiste')
      if(innerWidth===390&&row.bottom>bar.top)problems.push('Taktikhilfe durch Navigation verdeckt')
      if(document.querySelector('#otext .comore'))problems.push('Kurzer Hinweis mit Klappknopf')
      if(document.querySelector('#tacrate').textContent.includes('{n}'))problems.push('Taktikwertung ohne Zahl')
@@ -234,12 +234,12 @@ async function capture(browser,width,height,theme){
     if(new Set(actions.map(b=>Math.round(b.getBoundingClientRect().top))).size>1)problems.push('Mehrzeilige Partieaktionen')
     for(const b of actions)if(!b.querySelector('svg.ic')||!b.title||!b.getAttribute('aria-label'))problems.push('Fehlendes Symbol oder Name '+b.id)
     if(window.__TAB==='spielpartie'){
-     if(actions.map(b=>b.id).join()!=='cohint,botEnd,botShare,botNotes,undo')problems.push('Werkzeugleiste der Botpartie')
-     if(actions.some(b=>!b.lastElementChild.textContent.trim()))problems.push('Fehlende Beschriftung der Botaktion')
+     if(actions.map(b=>b.id).join()!=='cohint,undo'||['botShare','botNotes','pdraw','presign'].some(id=>!kmListe($('spKreise')).includes($(id))))problems.push('Werkzeugleiste der Botpartie')
+     if(actions.some(b=>!b.dataset.kurz))problems.push('Fehlende Beschriftung der Botaktion')
     }
     if(window.__TAB==='freundchat'){
      const tools=[...document.querySelectorAll('#preprow>button')].filter(visible)
-     if(tools.map(b=>b.id).join()!=='prepa,mtchatt,prepb,mtNotes'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
+     if(tools.map(b=>b.id).join()!=='mtchatt'||['prepa','prepb','mtNotes'].some(id=>!kmListe($('spKreise')).includes($(id)))||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
      if(!visible(document.querySelector('#mtRef')))problems.push('Zugbezug fehlt')
      const talk=document.querySelector('a.mtchatx');if(talk){const r=talk.getBoundingClientRect();if(talk.textContent.trim()||!talk.querySelector('.ic')||!talk.ariaLabel||!talk.title||r.width<43.5||r.height<43.5)problems.push('Weg zu Talk ist kein benanntes Zeichen')}
      const li=[...document.querySelectorAll('#mtmsgs>li:not(.mtnone)')],lage=e=>{const a=e.querySelector('.tchAv').getBoundingClientRect(),t=e.querySelector('.cotx,.obtx').getBoundingClientRect();return a.width<30?'':a.right<=t.left?'links':a.left>=t.right?'rechts':''}
@@ -263,17 +263,17 @@ async function capture(browser,width,height,theme){
     // Jedes Brett sieht gleich aus: Brett, Zugleiste mit fünf Tasten und Regler, darunter eine Reihe Kreise. Höchstens ein goldener Knopf.
     for(const [brett,nav,reihe] of [['.bwrap .bbox','#nav','#spKreise'],['#zen .zbbox','#znav','#zkreise']]){
      const b=document.querySelector(brett),n=document.querySelector(nav),k=document.querySelector(reihe);if(!b||!visible(b)||document.body.classList.contains('spsel')||document.body.classList.contains('gameEnd'))continue
-     if(!visible(n)||[...n.querySelectorAll('.zarr:not(.krMehr)')].filter(visible).length<4||!!visible(n.querySelector('.krMehr'))!==innerWidth<700||innerWidth>=700&&!visible(n.querySelector('.ztrack'))||!n.querySelector('.zcur')||nav==='#nav'&&!visible(document.querySelector('#bflip'))){problems.push('Zugleiste fehlt oder ist unvollständig: '+nav);continue}
+     if(!visible(n)||[...n.querySelectorAll('.zarr')].filter(visible).length<4||innerWidth>=700&&!visible(n.querySelector('.ztrack'))||!n.querySelector('.zcur')||nav==='#nav'&&!visible(document.querySelector('#bflip'))){problems.push('Zugleiste fehlt oder ist unvollständig: '+nav);continue}
      const knoepfe=[...k.querySelectorAll('button')].filter(visible),B=b.getBoundingClientRect(),N=n.getBoundingClientRect()
      if(N.top<B.bottom-1)problems.push('Zugleiste nicht unter dem Brett')
      if(knoepfe.length&&innerWidth<700&&(k.getBoundingClientRect().top<N.bottom-1||k.getBoundingClientRect().top-N.bottom>16))problems.push('Kreise nicht direkt unter der Zugleiste')
-     for(const e of knoepfe){const r=e.getBoundingClientRect(),name=e.id||e.className;if(e.classList.contains('krText')){if(!e.textContent.trim()||r.height<43.5)problems.push('Knopf ohne Text: '+name)}else if(e.matches('#ztools>.pri')&&innerWidth<700){if(r.height<43.5)problems.push('Goldener Knopf zu flach')}else if(Math.abs(r.width-44)>1||Math.abs(r.height-44)>1||!e.ariaLabel||!e.querySelector('.ic,.krBild,[aria-hidden]'))problems.push('Kein Kreis: '+name+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.ariaLabel||'ohne Namen'))}
+     for(const e of knoepfe){const r=e.getBoundingClientRect(),name=e.id||e.className;if(e.classList.contains('krText')){if(!e.textContent.trim()||r.height<43.5)problems.push('Knopf ohne Text: '+name)}else if(e.matches('.krSeg')){if(!e.textContent.trim()||r.height<43.5)problems.push('Umschalter zu klein')}else if(e.matches('#ztools>.pri')){if(r.height<43.5)problems.push('Goldener Knopf zu flach')}else if(Math.abs(r.width-44)>1||Math.abs(r.height-44)>1||!e.ariaLabel||!e.querySelector('.ic,.krBild,[aria-hidden]'))problems.push('Kein Kreis: '+name+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.ariaLabel||'ohne Namen'))}
      if(knoepfe.filter(e=>e.matches('.pri')).length>1)problems.push('Mehr als ein goldener Knopf in den Kreisen')
-     // ⋯ am Handy: zu ist höchstens der goldene Knopf zu sehen, auf sind alle wieder da. Am Rechner ändert sich nichts.
-     if(innerWidth<700){const m=n.querySelector('.krMehr'),da=()=>[...k.querySelectorAll('button')].filter(visible),vorher=da().length;m.click()
-      if(m.getAttribute('aria-expanded')!=='false'||da().some(e=>!e.matches('.pri'))||da().length!==knoepfe.filter(e=>e.matches('.pri')).length)problems.push('⋯ schiebt die Kreise nicht weg: '+da().map(e=>e.id||e.className))
-      if(!da().length&&k.getClientRects().length)problems.push('Leere Reihe bei geschlossenem Menü')
-      m.click();if(da().length!==vorher||m.getAttribute('aria-expanded')!=='true')problems.push('⋯ holt die Kreise nicht zurück')}
+     // Höchstens drei Knöpfe, dazu der goldene. Der Umschalter zählt als einer. „Mehr“ steht immer ganz rechts und zeigt den Rest.
+     {const einzeln=knoepfe.filter(e=>!e.matches('.pri,[data-kr=erklaert]')),m=k.querySelector('[data-krmehr]'),im=kmListe(k);if(einzeln.length>3)problems.push('Mehr als drei Knöpfe unter dem Brett: '+einzeln.map(e=>e.id||e.className))
+      if(!!visible(m)!==im.length>0)problems.push('„Mehr“ passt nicht zum Inhalt')
+      if(visible(m)){if(knoepfe.some(e=>e!==m&&e.getBoundingClientRect().right>m.getBoundingClientRect().left+1))problems.push('„Mehr“ steht nicht rechts');m.click();const z=[...document.querySelectorAll('#krMenue [data-km]')],M=document.querySelector('#krMenue').getBoundingClientRect()
+       if(z.length!==im.length||z.some(e=>!(e.ariaLabel||e.innerText).trim()||e.getBoundingClientRect().height<43.5)||M.left<0||M.right>innerWidth||M.top<0||M.bottom>innerHeight)problems.push('Menü „Mehr“ unvollständig oder außerhalb: '+z.length+' von '+im.length);m.click();if(KM.row)problems.push('„Mehr“ schließt nicht')}}
      if([...document.querySelectorAll('#preprow,#playrow,#drillrow')].some(e=>visible(e)&&!e.closest('#spKreise')))problems.push('Eigene Leiste neben den Kreisen')
     }
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
@@ -505,14 +505,14 @@ async function capture(browser,width,height,theme){
    if(tab==='analyseuebung'){
     if(await page.evaluate(()=>{
      const tools=[...document.querySelectorAll('#ztools button')].filter(el=>el.getClientRects().length)
-     return tools.map(el=>el.id).join()!=='zshow,zchatb,zshare,zgo'||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
+     return tools.map(el=>el.id).join()!=='zshow,zgo'||['zchatb','zshare'].some(id=>!kmListe($('zkreise')).includes($(id)))||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
       ||Math.abs(document.querySelector('#zact').getBoundingClientRect().top-document.querySelector('#znav').getBoundingClientRect().bottom)>16&&innerWidth<700
     }))issues.push('Puzzle-Werkzeuge nicht unter der Zugleiste')
     const b=page.locator('#zshare')
-    await b.focus();await b.press('Enter');await page.locator('#sow #soq').waitFor({state:'visible'})
+    await tippe(b);await page.locator('#sow #soq').waitFor({state:'visible'})
     if((await page.locator('#sow').innerText()).includes('h4'))issues.push('Lösung beim Teilen verraten')
     await page.keyboard.press('Escape')
-    if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Teilen')
+    if(!await page.evaluate(()=>document.activeElement===document.querySelector('#zkreise [data-krmehr]')))issues.push('Fokus nach Teilen')
    }
    if(tab==='analyse'&&await page.evaluate(()=>zFen()!==GV.fens[3]||$('ztext').textContent.includes('h4')||$('zgo').textContent!==T('review.explain')))issues.push('Überblick passt nicht zum Fehler')
    if(tab==='analyse'&&await page.locator('#zen .zbtns .pri').getAttribute('id')!=='zshow')issues.push('Übung nicht hervorgehoben')

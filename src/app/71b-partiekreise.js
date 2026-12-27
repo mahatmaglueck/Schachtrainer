@@ -77,13 +77,8 @@ function krWahlFokus() {
   document.querySelector('.krWahl:not(.hide)>button:not(:disabled,.hide)')?.focus({ preventScroll: true });
 }
 function krWahlZu() {
-  const match = !$('mtEnde').classList.contains('hide');
-  if (match) mtPanel('');
-  else {
-    game.__panel = '';
-    botToolbar();
-  }
-  $(match ? 'prepa' : 'botEnd').focus({ preventScroll: true });
+  mtPanel('');
+  krFokus($('prepa'));
 }
 $('spKreise').addEventListener('keydown', e => {
   if (e.key !== 'Escape' || !e.target.closest('.krWahl')) return;
@@ -131,13 +126,16 @@ function krKnopf(id, wort, gold) {
   b.classList.toggle('krText', !ic);
   if (ic) return toolCaption(id, ic, wort);
   b.textContent = wort;
+  delete b.dataset.ic;
+  delete b.dataset.wort;
   b.removeAttribute('aria-label');
   b.removeAttribute('title');
 }
 
 /* Goldener Knopf und Kreise teilen sich immer eine Reihe, und sein Text bleibt einzeilig (Wunsch von René, 27.12.2026). Passt er nicht
    neben zwei Kreise, ist er ein goldener Kreis mit Zeichen. Der erste Tipp klappt ihn zur vollen Schrift auf, der zweite geht los. */
-function krPlatz(row) {
+function krPlatz(row, knapp) {
+  krOrdnen(row, knapp);
   const gold = [...row.querySelectorAll('.pri')].find(b => b.getClientRects().length && b.textContent.trim());
   row.querySelectorAll('.krGolden').forEach(b => b !== gold && b.classList.remove('krGolden'));
   row.classList.remove('krEng');
@@ -154,13 +152,19 @@ function krPlatz(row) {
   const B = [...row.querySelectorAll('button')].filter(b => !b.closest('#bdTool') && b.getClientRects().length),
     luecke = parseFloat(getComputedStyle(row).columnGap) || 0,
     innen = row.clientWidth - 2 * (parseFloat(getComputedStyle(row).paddingLeft) || 0),
-    breit = B.reduce((n, b) => n + b.getBoundingClientRect().width, 0) + luecke * (B.length - 1),
-    // Lässt der Text wenigstens zwei Kreise frei, bleibt er stehen und die Kreise werden gewischt. So kostet „Weiter“ nie zwei Tipps.
-    lang = gold.getBoundingClientRect().width > innen - 2 * (44 + luecke);
+    breit = B.reduce((n, b) => n + b.getBoundingClientRect().width, 0) + luecke * (B.length - 1);
   row.classList.remove('krMass');
-  const eng = B.length > 1 && lang && breit > innen + 1;
-  // Wird ein verdeckter Kreis angesprungen, rückt er neben den goldenen Knopf statt darunter.
-  row.style.scrollPaddingRight = (eng ? 44 : gold.offsetWidth) + luecke + 'px';
+  const zuBreit = B.length > 1 && breit > innen + 1,
+    // Erst weicht der mittlere Knopf ins Menü, dann wird der goldene zum Kreis.
+    vorher = B.length;
+  if (zuBreit && !knapp) {
+    krOrdnen(row, true);
+    if (kmAlle(row).filter(b => !b.classList.contains('krIm')).length + 1 < vorher) {
+      row.classList.toggle('krVoll', offen);
+      return krPlatz(row, true);
+    }
+  }
+  const eng = zuBreit;
   row.classList.toggle('krEng', eng);
   row.classList.toggle('krVoll', eng && offen);
 }
@@ -172,7 +176,7 @@ for (const row of [$('spKreise'), $('zkreise')]) {
     },
     wache = new MutationObserver(neu);
   wache.observe(row, was);
-  // Das ⋯ am Handy blendet die Kreise über eine Klasse am body ein.
+  // Nach dem Partieende blendet eine Klasse am body die Werkzeuge der Partie aus.
   new MutationObserver(neu).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if (window.ResizeObserver) new ResizeObserver(neu).observe(row);
   row.addEventListener(
@@ -189,47 +193,4 @@ for (const row of [$('spKreise'), $('zkreise')]) {
   document.addEventListener('pointerdown', e => {
     if (row.classList.contains('krVoll') && !row.contains(e.target)) row.classList.remove('krVoll');
   });
-}
-
-/* ⋯ in der Zugleiste, nur am Handy: Kreise zeigen oder wegschieben. Das Gerät merkt sich die Wahl, jedes Brett folgt ihr. */
-function krAuf(auf, still) {
-  if (!auf && !still && MT.neu) mtNeu(false);
-  document.body.classList.toggle('krAuf', auf);
-  document.body.classList.toggle('krRaus', auf && !still);
-  document.querySelectorAll('.krMehr').forEach(b => {
-    b.setAttribute('aria-expanded', String(auf));
-    b.ariaLabel = b.title = T('kr.mehr');
-  });
-  if (!still) ls.set('ot-kreise', auf ? '1' : '0');
-}
-/* Wer noch nie ein Brett offen hatte, sieht das Band einmal aufgeklappt (Wunsch von René, 27.12.2026). Verlässt er das Brett, ist es
-   zu und ⋯ kennt er dann. Wer selbst auf ⋯ tippt, hat entschieden. */
-const KR_ERST = { offen: ls.get('ot-kreise', null) == null, brett: false };
-krAuf(KR_ERST.offen || ls.get('ot-kreise', '0') === '1', true);
-function krErst() {
-  if (!KR_ERST.offen) return;
-  if (ls.get('ot-kreise', null) != null) return (KR_ERST.offen = false);
-  // Verlassen entscheidet die Ansicht: Zwischen zwei Brettern ist die Reihe kurz leer und damit unsichtbar.
-  if (!['heute', 'training', 'held', 'coach'].includes(view)) {
-    if ([$('spKreise'), $('zkreise')].some(e => e.getClientRects().length)) KR_ERST.brett = true;
-  } else if (KR_ERST.brett) {
-    KR_ERST.offen = false;
-    krAuf(false);
-  }
-}
-document
-  .querySelectorAll('.krMehr')
-  .forEach(b => (b.onclick = () => krAuf(!document.body.classList.contains('krAuf'))));
-{
-  const v0 = setView,
-    p0 = krPaint;
-  setView = function () {
-    const r = v0.apply(this, arguments);
-    krErst();
-    return r;
-  };
-  krPaint = function () {
-    p0.apply(this, arguments);
-    krErst();
-  };
 }

@@ -517,8 +517,12 @@ function lgCard() {
       T(claim ? 'lg.claim' : draws.opp ? 'mx.accept' : draws.me ? 'mx.offered' : 'mx.offer'),
       claim ? 'b' : '',
     );
+  // Ein Remisangebot und die Rückfrage vor dem Aufgeben gehören nicht ins Menü „Mehr“.
+  $('prepa').classList.toggle('mtDot', !!(LG.on && LG.sure));
+  $('prepb').classList.toggle('mtDot', !!(LG.on && !claim && draws.opp));
   $('prepa').disabled = !!LG.reviewing;
   $('prepb').disabled = LG.on && !claim && (!!draws.me || LG.moves.length < 2);
+  krPaint();
 }
 // Ein Knopf, eine Anfrage. Der neue Stand kommt über den Partiekanal.
 async function lgPost(path) {

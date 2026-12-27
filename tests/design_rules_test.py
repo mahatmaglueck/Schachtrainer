@@ -20,8 +20,8 @@ class DesignTest(unittest.TestCase):
 
     def test_toolbar(self):
         path='src/app/07-reiter.js'
-        self.assertIn('Vier Brettaktionen mit Teilen auf Platz drei',self.rules("bot:['botEnd','cohint','botNotes','botShare']",path))
-        self.assertFalse(self.rules("bot:['botEnd','cohint','botShare','botNotes']",path))
+        self.assertIn('Vier Brettaktionen mit Teilen auf Platz drei',self.rules("bot:['cohint','undo','botNotes','botShare']",path))
+        self.assertFalse(self.rules("bot:['cohint','undo','botShare','botNotes']",path))
 
     def test_profile(self):
         path='src/app/38-held-trainerseite.js'

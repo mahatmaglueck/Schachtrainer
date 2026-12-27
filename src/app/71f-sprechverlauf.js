@@ -121,7 +121,8 @@ document.addEventListener(
       svMalen(true);
       // Der Fokus bleibt in der Reihe, sonst springt er an den Seitenanfang.
       (
-        $('spAlt').children[Math.min(i, SV.L.length - 1)]?.querySelector('.sayx') || document.querySelector('.krMehr')
+        $('spAlt').children[Math.min(i, SV.L.length - 1)]?.querySelector('.sayx') ||
+        [...document.querySelectorAll('.krMehr')].find(b => b.offsetParent)
       )?.focus({
         preventScroll: true,
       });

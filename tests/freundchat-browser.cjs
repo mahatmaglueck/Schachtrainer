@@ -1,6 +1,6 @@
 /* Chat mit einem Menschen aus der Nextcloud: Seine Nachricht kommt links an wie die eines Bots, deine Antwort steht rechts wie die des Trainers, beide mit Profilbild. */
 const assert=require('node:assert/strict')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function freundchat(browser){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:900,eloN:14}})
  await Promise.all([[390,844,'light'],[1280,900,'dark']].map(async([width,height,theme])=>{
@@ -54,16 +54,16 @@ module.exports=async function freundchat(browser){
    const auf=p.locator('.tchAuf').nth(2);await auf.click();assert.ok((await zeilen())[2][0]>3,'Aufgeklappt'+at);assert.equal(await auf.getAttribute('aria-expanded'),'true');await p.evaluate(()=>tchRender());assert.ok((await zeilen())[2][0]>3,'Bleibt offen'+at);await auf.click();assert.equal((await zeilen())[2][0],3,'Wieder zu'+at)
    await p.evaluate(()=>{const o=document.querySelector('#mtmsgs');o.scrollTop=o.scrollHeight})
    // „Neue Partie“ steckt hinter dem Pluszeichen im runden Menü. Offen ist immer nur eins
-   const plus=p.locator('#krSpiele [data-kr=neu]'),neu=p.locator('#so-friends');assert.equal(await neu.isVisible(),false);if(!await plus.isVisible())await p.locator('#nav .krMehr').click()
-   assert.equal(await plus.getAttribute('title'),'Neue Partie');const reihe=await p.locator('#spKreise').boundingBox(),vorher=await p.locator('#spKreise button:visible').count();assert.ok(vorher>=5,'Runde Knöpfe'+at);await plus.click();assert.equal(await p.locator('#mtq').isVisible(),true,'Pluszeichen öffnet'+at);assert.equal(await p.locator('#mtmsgs').isVisible(),false)
+   const plus=p.locator('#krSpiele [data-kr=neu]'),neu=p.locator('#so-friends');assert.equal(await neu.isVisible(),false);
+   assert.equal(await plus.getAttribute('title'),'Neue Partie');const reihe=await p.locator('#spKreise').boundingBox(),vorher=await p.locator('#spKreise button:visible').count();assert.deepEqual(await p.locator('#spKreise button:visible').evaluateAll(L=>L.map(b=>b.id||'mehr')),[await p.evaluate(()=>tchOn())?'mtchatt':'mtNotes','mehr'],'Chat oder Notizen, dann Mehr'+at);await tippe(plus);assert.equal(await p.locator('#mtq').isVisible(),true,'Pluszeichen öffnet'+at);assert.equal(await p.locator('#mtmsgs').isVisible(),false)
    // Am Handy liegt das Suchfeld über der ganzen Knopfreihe, am Rechner direkt darunter. Man kann sofort tippen, das kleine ✕ steht rechts darin
-   const lage=await p.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect(),z=r('#krSuche .krZu'),f=r('#mtq'),k=r('#spKreise'),B=[...document.querySelectorAll('#spKreise button')].filter(b=>b.getClientRects().length&&!b.closest('#krSuche')).map(b=>b.getBoundingClientRect());return{fokus:document.activeElement.id,knoepfe:B.length,darunter:B.every(b=>b.bottom<=f.top&&f.top-b.bottom<16),breit:f.width>k.width-12,hoch:Math.round(k.height),zu:z.right<=f.right+1&&z.left>f.right-50&&z.width>=43.5&&z.height>=43.5}}),handy=width<700
-   assert.deepEqual(lage,{fokus:'mtq',knoepfe:handy?0:vorher,darunter:true,breit:true,hoch:Math.round(reihe.height)+(handy?0:52),zu:true},'Lage des Suchfelds'+at)
+   const gap=await p.evaluate(()=>parseFloat(getComputedStyle($('spKreise')).rowGap)),lage=await p.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect(),z=r('#krSuche .krZu'),f=r('#mtq'),k=r('#spKreise'),B=[...document.querySelectorAll('#spKreise button')].filter(b=>b.getClientRects().length&&!b.closest('#krSuche')).map(b=>b.getBoundingClientRect());return{fokus:document.activeElement.id,knoepfe:B.length,darunter:B.every(b=>b.bottom<=f.top&&f.top-b.bottom<32),breit:f.width>k.width-12,hoch:Math.round(k.height),zu:z.right<=f.right+1&&z.left>f.right-50&&z.width>=43.5&&z.height>=43.5}}),handy=width<700
+   assert.deepEqual(lage,{fokus:'mtq',knoepfe:handy?0:vorher,darunter:true,breit:true,hoch:Math.round(reihe.height)+(handy?0:24+gap),zu:true},'Lage des Suchfelds'+at)
    if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-neu-'+width+'.png'})
    // Der gefundene Name fordert heraus
    await p.evaluate(()=>{const a=window.api;window.__q=[];window.api=async(u,o)=>u.startsWith('/api/players')?(window.__q.push(u),u.includes('Bea')?[{id:'bea',name:'Bea'}]:[]):a(u,o)})
    await p.locator('#mtq').fill('Bea');await p.locator('#krSuche [type=submit]').click();const bea=p.locator('#mtres [data-u=bea]');await bea.waitFor();assert.equal(await bea.getAttribute('title'),'Bea herausfordern')
-   assert.ok(await p.evaluate(()=>{const f=$('mtq').getBoundingClientRect(),b=document.querySelector('#mtres [data-u=bea]').getBoundingClientRect();return b.top>=f.bottom&&b.top-f.bottom<40&&b.bottom<innerHeight}),'Treffer direkt unter dem Feld'+at)
+   assert.ok(await p.evaluate(()=>{const f=$('mtq').getBoundingClientRect(),b=document.querySelector('#mtres [data-u=bea]').getBoundingClientRect();return b.top>=f.bottom&&b.top-f.bottom<40+(innerWidth<700?parseFloat(getComputedStyle($('spKreise')).paddingBottom):0)&&b.bottom<innerHeight}),'Treffer direkt unter dem Feld'+at)
    if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-suche-'+width+'.png'})
    await p.evaluate(()=>{const a=window.api;window.__her=[];window.api=async(u,o)=>{if(u==='/api/matches'&&o?.method==='POST'){__her.push(JSON.parse(o.body));throw Error('Test')}return a(u,o)}})
    // Der Name klappt nur auf: Knopf, Farbkreis und Bedingungen in einer Zeile. Erst der Knopf verschickt etwas
@@ -71,8 +71,8 @@ module.exports=async function freundchat(browser){
    assert.ok(await p.evaluate(()=>{const r=$('mtLos').getBoundingClientRect(),f=document.querySelector('#mtres [data-spcol]').getBoundingClientRect();return r.height>=43.5&&f.width===f.height&&f.width>=43.5&&document.documentElement.scrollWidth<=innerWidth+1}),'Aufgeklappt passt alles'+at);if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-treffer-'+width+'.png'})
    await p.locator('#mtLos').click();await p.waitForFunction(()=>__her.length);assert.deepEqual(await p.evaluate(()=>__her),[{opponent:'bea',color:farbe}])
    await p.locator('#mtq').fill('Zzz');await p.locator('#mtq').press('Enter');await p.waitForFunction(()=>$('mtres').textContent==='Niemand gefunden.')
-   await p.locator('#krSuche .krZu').click();assert.deepEqual([await neu.isVisible(),await p.locator('#mtq').count(),await p.locator('#mtNotes').isVisible(),await p.evaluate(()=>document.activeElement.dataset.kr)],[false,0,true,'neu'],'✕ bringt die Knöpfe zurück'+at)
-   await plus.click();assert.equal(await p.locator('#mtq').inputValue(),'','Neue Suche beginnt leer');await p.keyboard.press('Escape');assert.equal(await neu.isVisible(),false,'Escape schließt'+at)
+   await p.locator('#krSuche .krZu').click();assert.deepEqual([await neu.isVisible(),await p.locator('#mtq').count(),await p.locator('#mtNotes').isVisible()||await p.locator('#mtchatt').isVisible(),await p.evaluate(()=>document.activeElement.hasAttribute('data-krmehr'))],[false,0,true,true],'✕ bringt die Knöpfe zurück'+at)
+   await tippe(plus);assert.equal(await p.locator('#mtq').inputValue(),'','Neue Suche beginnt leer');await p.keyboard.press('Escape');assert.equal(await neu.isVisible(),false,'Escape schließt'+at)
    await p.locator('#mtchatt').click();await an.first().waitFor()
    if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/freundchat-seite-'+width+'.png'})
    if(process.env.OUT)await p.locator('#mtchat').screenshot({path:process.env.OUT+'/freundchat-'+width+'.png'}).catch(()=>{})

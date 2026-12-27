@@ -14,13 +14,14 @@ function bdPanel(id, title, body, onDone, watch) {
   BD.open?.__close();
   const stale = $(id);
   if (stale && !stale.__done) stale.remove();
+  // Das Feld steht unter der ganzen Reihe, nie zwischen ihren Knöpfen.
   const box = $('bdTool'),
-    row = $(bdZen() ? 'ztools' : 'preprow');
-  const nach = bdZen() ? row : $('spKreise');
+    nach = $(bdZen() ? 'zkreise' : 'spKreise');
   if (box.previousElementSibling !== nach) nach.after(box);
   box.innerHTML = `<section class="bdIn" id="${id}" aria-labelledby="${id}-t"><div class="bdH"><b id="${id}-t" tabindex="-1">${title}</b><button type="button" class="btn" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button></div><div class="ced-b">${body}</div></section>`;
   const w = box.firstElementChild,
-    tool = opener?.closest('.mtBar') ? opener : null;
+    // Aus dem Menü „Mehr“ geöffnet: Offen ist der Knopf, für den die Zeile steht.
+    tool = KM.druck?.closest('.mtBar') ? KM.druck : opener?.closest('.mtBar') ? opener : null;
   box.classList.remove('hide');
   BD.open = w;
   BD.watch = watch;

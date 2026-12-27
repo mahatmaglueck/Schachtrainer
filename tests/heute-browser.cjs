@@ -28,7 +28,7 @@ module.exports=async function today(browser,out){
    assert.equal(new Set(ids).size,ids.length);for(const id of ['game','match-11','inbox','rival','daily','episode','week'])assert.ok(ids.includes(id),id+' fehlt')
    if(handy){
     // Neueste zuerst: Zug vor fünf Minuten, Rätsel vor drei Stunden, dann was heute dran ist, dann was Zeit hat, zuletzt Herausforderungen
-    const folge=ids.filter(i=>!/^nar-/.test(i));assert.deepEqual(folge,['match-11','inbox','train','daily','episode','game','week','trip','rival']);const zeit=id=>row(id).locator('time').innerText();assert.deepEqual([await zeit('match-11'),await zeit('inbox'),await zeit('game')],['vor 5 Min.','vor 3 Std.','vor 3 Tagen'])
+    const folge=ids.filter(i=>!/^nar-/.test(i));assert.deepEqual(folge,['match-11','inbox','train','daily','episode','game','week','trip','rival']);const zeit=id=>row(id).locator('time').innerText();assert.deepEqual([await zeit('match-11'),await zeit('inbox'),await zeit('game')],['vor 5 Min.',new Date().getHours()<3?'gestern':'vor 3 Std.','vor 3 Tagen'])
     // Kompakt: Auch auf dem kleinen Handy sind einige Meldungen zu sehen, ohne zu blättern
     const da=await p.evaluate(()=>{const u=document.querySelector('#sw').getBoundingClientRect().top;return[...document.querySelectorAll('.tdRow')].filter(r=>r.getBoundingClientRect().bottom<=u).length});assert.ok(da>=(width<390?4:5),width+': nur '+da+' Meldungen sichtbar')
     // Kommt oben etwas dazu, bleibt alles andere stehen. Erledigtes verschwindet, seine Seite steht noch hinter der Flamme.

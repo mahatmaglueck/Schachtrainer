@@ -1,6 +1,6 @@
 /* Eigener Browserkontext, damit die fünf Karten keine anderen Tests beeinflussen. */
 const assert=require('node:assert/strict')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function cards(browser){
  seed({state:{lm:{},endg:{}},hero:{done:{dorf1:1},pro:true,stgV:1,stg:6}})
  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE'})
@@ -56,13 +56,13 @@ module.exports=async function cards(browser){
   await all();await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.p?.lp?.capture&&TC.state==='try')
   for(const el of ['#board','#otitle','#otext'])assert(await p.locator(el).isVisible(),el)
-  await p.locator('#tacChat').click()
+  await tippe(p.locator('#tacChat'))
   await p.locator('#classNote textarea').fill('b7')
   await p.locator('#classNote [data-save]').click()
   await p.locator('#trainingBack').click()
   await all();await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.capture)
-  await p.locator('#tacChat').click()
+  await tippe(p.locator('#tacChat'))
   assert.equal(await p.locator('#classNote textarea').inputValue(),'b7')
   await p.keyboard.press('Escape')
   await p.evaluate(()=>lessonCapture(1))

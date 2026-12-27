@@ -303,7 +303,7 @@ function sayZu(b) {
   const e = b.parentElement;
   SAYX[e.parentElement.id || e.classList[0]] = sayText(e);
   sayMalen();
-  document.querySelector('.krMehr')?.focus({ preventScroll: true });
+  [...document.querySelectorAll('.krMehr')].find(b => b.offsetParent)?.focus({ preventScroll: true });
 }
 for (const e of [$('otext'), $('ztext')])
   new MutationObserver(sayMalen).observe(e, { childList: true, subtree: true, characterData: true });

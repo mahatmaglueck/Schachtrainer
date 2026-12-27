@@ -28,14 +28,12 @@ function botAnnotatedPgn(g, include) {
 function botToolbar() {
   const row = $('playrow'),
     box = $('botTools'),
-    end = $('botEndPanel'),
     detail = $('botDetail');
   const active = view === 'spiel' && mode === 'play' && game && !PG.over && !game.game_over();
-  const buttons = { botEnd: T('mx.end'), botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
+  const buttons = { botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
   const panel = active ? game.__panel || '' : '';
   boardTools(row, active ? 'bot' : null);
-  box.classList.toggle('hide', !panel || panel === 'botEnd');
-  end.classList.toggle('hide', panel !== 'botEnd');
+  box.classList.toggle('hide', !panel);
   for (const [id, name] of Object.entries(buttons)) {
     const b = $(id);
     b.classList.toggle('hide', !active);
@@ -46,22 +44,22 @@ function botToolbar() {
     b.onclick = () => {
       game.__panel = panel === id ? '' : id;
       botToolbar();
-      if (id === 'botEnd') krWahlFokus();
     };
   }
   const tipLabel = active && botTipReady() ? trRaw('Lösung') : trRaw('Tipp');
   $('cohint').lastElementChild.textContent = active ? tipLabel : '';
   if (active && botTipReady()) $('cohint').title = $('cohint').ariaLabel = tipLabel;
+  $('cohint').dataset.wort = tipLabel;
+  toolCaption('undo', 'undo', trRaw('Zurück'), trRaw('Zurücknehmen'));
   if (active) {
     $('undo').classList.toggle('hide', CK.tc !== 'off' || (coachOn() && !coach().take));
     for (const [id, symbol, wort] of [
-      ['undo', 'undo', trRaw('Zurücknehmen')],
       ['pdraw', 'handshake', T('mx.offer')],
       ['presign', 'flag', T('mt.resign')],
     ])
       toolCaption(id, symbol, wort);
   }
-  if (!active || !panel || panel === 'botEnd') {
+  if (!active || !panel) {
     detail.replaceChildren();
     detail.__game = null;
     if (active) $('botNotes').classList.toggle('mtDot', !!game.__notes?.[vwCur()]);

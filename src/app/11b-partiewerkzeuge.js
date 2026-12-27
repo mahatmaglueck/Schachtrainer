@@ -48,7 +48,7 @@ function mtToolbar(d) {
     clearTacticTools();
     a.insertAdjacentHTML(
       'afterend',
-      `<button type="button" id="mtchatt" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`,
+      `<button type="button" id="mtchatt" data-ic="message" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" data-ic="edit" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`,
     );
     boardTools(row, 'match');
     $('mtNotes').onclick = () => mtPanel('notes');
@@ -115,7 +115,7 @@ function mtNeu(auf = !MT.neu) {
   mtSuche(f);
   const weg = () => {
     mtNeu(false);
-    document.querySelector('[data-kr=neu]')?.focus({ preventScroll: true });
+    krFokus(document.querySelector('[data-kr=neu]'));
   };
   f.querySelector('.krZu').onclick = weg;
   f.onkeydown = e => {
