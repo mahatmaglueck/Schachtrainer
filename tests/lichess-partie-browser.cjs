@@ -55,7 +55,7 @@ async function one(browser,out,width,height,theme,lang){
  const load=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#sw').waitFor()}
  const shot=n=>out&&p.screenshot({path:path.join(out,'live-'+n+'-'+width+'-'+theme+'.jpg'),quality:84})
  const fits=async what=>assert.deepEqual(await p.evaluate(()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('Seite zu breit')
-  for(const b of document.querySelectorAll('#lgBody :is(button,a.btn,input[type=text]),#preprow button,.lgBar')){const r=b.getBoundingClientRect();if(r.width&&(r.height<43.5||r.right>innerWidth+1||r.left<-1||b.tagName==='BUTTON'&&b.scrollWidth>b.clientWidth+1))o.push((b.id||b.textContent)+' '+Math.round(r.height))}
+  for(const b of document.querySelectorAll('#lgBody :is(button,a.btn,input[type=text]),#preprow button,.lgBar')){const r=b.getBoundingClientRect();if(r.width&&(r.height<43.5||r.right>innerWidth+1||r.left<-1||b.tagName==='BUTTON'&&(b.dataset.kurz&&!b.matches('.krText')?/* Kreis: Das Wort steht darunter und darf breiter sein, aber nicht gekürzt */parseFloat(getComputedStyle(b,'::before').width)>=84:b.scrollWidth>b.clientWidth+1)))o.push((b.id||b.textContent)+' '+Math.round(r.height))}
   if(/\b(lg|li|mt|mx|ng)\.[a-z]|\{\w\}|undefined|NaN/.test(document.querySelector('main').innerText))o.push('Schlüssel statt Text')
   return o}),[],what+' passt bei '+lang+' '+width)
  const tap=async sq=>{const b=await p.locator('#board cg-board').boundingBox(),flip=await p.evaluate(()=>flip),f=sq.charCodeAt(0)-97,r=+sq[1]-1;await p.mouse.click(b.x+((flip?7-f:f)+.5)*b.width/8,b.y+((flip?r:7-r)+.5)*b.height/8)
