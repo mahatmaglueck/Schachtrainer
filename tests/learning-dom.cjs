@@ -438,7 +438,7 @@ async function checkOrientC(w){
  const keep={hero:run("JSON.stringify(HJ.s)"),lm:run("ls.get('ot-lm','{}')"),endg:run("ls.get('ot-endg','{}')"),sp:run("ls.get('ot-spsave','')")}
  // 10 · Wiederholen, freies Training in drei Gruppen, Kalender dahinter, Sprunglink bei der Planaktion
  run("HJ.s.study=HJ.s.study||{};HJ.s.study.retry={id:'r1',fen:START_FEN,line:['e2e4'],day:hjToday()};goTab('heute');goTab('train')")
- assert.equal(q('#today [data-td=study-retry]'),null,'Fälliges steht in „Heute“, nicht oben in „Trainieren“');assert.ok(run("tdPlan().tasks.some(t=>t.action==='again')||!!tdFaellig(tdPlan().tasks)"),'In „Heute“ steht es');run('trAll()');assert.ok(q('#trRules [data-td=lpProbe]')&&!q('#trRules [data-td=lpProbe]').closest('details,.stgl,.hide'),'Lernprobe bei den Lernkarten')
+ assert.equal(q(':is(.trAdvice,#trPick) [data-td*=study-retry]'),null,'Fälliges steht in „Heute“, nicht oben in „Trainieren“');assert.ok(run("tdPlan().tasks.some(t=>t.action==='again')||!!tdFaellig(tdPlan().tasks)"),'In „Heute“ steht es');run('trAll()');assert.ok(q('#trRules [data-td=lpProbe]')&&!q('#trRules [data-td=lpProbe]').closest('details,.stgl,.hide'),'Lernprobe bei den Lernkarten')
  assert.deepEqual(qa('#trRules [data-td]:not([data-td^=trip-])').map(b=>b.dataset.td),['lpStart','classRule','free-study',...(q('#trRules [data-td=lpProbe]')?['lpProbe']:[])])
  assert.equal(q(':is(#today,#trAllW) :is(details,select,[role=menu])'),null)
  for(const id of ['[data-td=lpStart]','[data-td=classRule]','[data-td=free-study]'])assert(q(id)&&!q(id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
