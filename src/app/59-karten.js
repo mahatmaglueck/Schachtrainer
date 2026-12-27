@@ -566,6 +566,19 @@ function lpFree(id, fit) {
   trainingLaunch({ action: 'lp', go: () => lpLaunch(lpFreeRound) });
 }
 let lpFreeRound = null;
+// Fällige Lernkarten, am längsten Überfälliges zuerst. Karten, die es nicht mehr gibt, zählen nicht.
+function lpFaellig() {
+  const s = lpLoad(),
+    heute = hjToday();
+  return Object.entries(s.cards)
+    .filter(([k, c]) => c.next <= heute && LP_DECK[c.id]?.some(r => r[0] === k && lpActive(c.id, r)))
+    .sort((a, b) => a[1].next.localeCompare(b[1].next))
+    .map(([key, c]) => ({ id: c.id, key, free: true }));
+}
+function lpFaelligGo(cards) {
+  lpFreeRound = { cards: cards.slice(0, 10), target: Math.min(10, cards.length), solved: 0 };
+  trainingLaunch({ action: 'lp', go: () => lpLaunch(lpFreeRound) });
+}
 function lpIntroduction(id) {
   const rule = {
     7: 1,

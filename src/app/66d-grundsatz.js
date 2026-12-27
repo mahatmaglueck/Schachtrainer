@@ -262,11 +262,6 @@ function grOpen() {
     .filter(i => i >= 0 && i < 22 && !S.r[i].ok && S.r[i].day >= hjToday(GR_DAYS) && grSteps(i).some(s => !s.done))
     .sort((a, b) => S.r[b].g - S.r[a].g || S.r[b].d - S.r[a].d);
 }
-function grAdvice() {
-  const i = grOpen()[0];
-  if (i == null) return null;
-  return { id: 'advice', art: biKraft('bulb'), t: grText(i), why: T('gr.why'), go: () => grPage(i) };
-}
 // Eine eigene Stellung oder, ohne x, die Aufgabe zur Regel. Gemeinsamer Start für Seite und Ergebniskarte.
 function grStart(i, x) {
   const back = TR.game;

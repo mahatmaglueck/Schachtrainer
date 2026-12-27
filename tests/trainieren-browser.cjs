@@ -41,17 +41,18 @@ module.exports=async function train(browser,out){
     goTab('heute')
    })
    await main()
-   // Fälliges kommt in die drei Karten, dazu Taktik. Den Lernpfad bekommt, wer eine Eröffnung begonnen hat.
-   assert.deepEqual(await picks(),['line-0','free-taktik','lernpfad']);assert.equal(await p.locator('.trAdvice [data-td=line-1]').count(),1)
+   // Drei Stufen: Fälliges steht in „Heute“, hier oben nur Zusätzliches. Den Lernpfad bekommt, wer eine Eröffnung begonnen hat.
+   assert.deepEqual(await picks(),['free-taktik','lernpfad','lpStart']);assert.equal(await p.locator('.trAdvice [data-td=advice]').count(),1);assert.equal(await p.locator('#today [data-td*=line-],#today [data-td*=study-hold]').count(),0,'Oben nichts Fälliges')
+   assert.ok(await p.evaluate(()=>{const x=tdPlan().tasks.filter(t=>t.action==='opening').map(t=>'line-'+t.lesson.rep),k=tdFaellig(tdPlan().tasks).acts.map(a=>a.t);return[0,1].every(i=>x.includes('line-'+i)||k.includes(trRaw(REP[i].line.name)))}),'Beide Eröffnungen stehen in „Heute“')
    assert.equal(await p.locator('.trStart #lpProbe').count(),0,'Fälliges geht vor');assert.equal(await p.locator('#lpProbe,.trMore').count(),0)
    assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung');assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
    // Ein Ausschnitt nur bei echten Stellungen: vier mal vier Felder, der letzte Zug ist dabei. Themen haben ein Zeichen.
-   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#trPick .tdArt')].map(a=>[a.querySelectorAll('.mb i').length,a.querySelectorAll('.mb .lm').length>0,!!a.querySelector('.ic')])),[[16,true,false],[0,false,true],[0,false,true]])
+   const arten=s=>p.evaluate(s=>[...document.querySelectorAll(s)].map(a=>[a.querySelectorAll('.mb i').length,a.querySelectorAll('.mb .lm').length>0,!!a.querySelector('.ic')]),s);assert.deepEqual(await arten('#trPick .tdArt'),[[0,false,true],[0,false,true],[0,false,true]])
    // Jeder Ausschnitt zeigt die zuletzt gezogene Figur und genug drumherum.
    if(width===390)assert.deepEqual(await p.evaluate(()=>[8,16,18,19,27].flatMap(id=>LP_DECK[id]).filter(r=>{const a=artRow(r),d=document.createElement('div');d.innerHTML=miniZoom(a.fen,a.flip,a.last);return!d.querySelector('.lm b')||d.querySelectorAll('b').length<4}).map(r=>r[0])),[])
    await p.locator('[data-td=pick-free-taktik]').click();await p.waitForFunction(()=>view==='taktik');await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'pick-free-taktik','Zurück zur gewählten Karte')
    await all();await p.locator('#trainingFree').waitFor()
-   assert.deepEqual(await ids('trRepeat'),['line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes, das Dringendste steht oben')
+   assert.deepEqual(await arten('#trRepeat [data-td=line-0] .tdArt'),[[16,true,false]]);assert.deepEqual(await ids('trRepeat'),['line-1','line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes, das Dringendste steht oben')
    if(lang==='de')assert.deepEqual([await small('line-0'),await small('study-hold')].map(t=>t.replace(/\s+/g,' ')),['Fällig','Zuletzt: gestern'])
    assert.deepEqual(await p.locator('#trAllW .tdBig b').allInnerTexts(),['12','1030','2','3','5','8','4'])
    assert.deepEqual(await bad(),[],'Alle bei '+at);await shot('alle')

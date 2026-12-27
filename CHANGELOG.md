@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.7 – 2026-12-27
+
+- „Heute“ zeigt jetzt alles, was fällig oder überfällig ist, auch wenn es nicht mehr in den Tagesplan passt: Eröffnungen, Endspiele, Bauernstrukturen, Grundsätze, Regeln, Lernkarten, eigene Fehler und Aufgaben, die zuletzt nur mit Hilfe gelangen. Alles steht zusammen auf einer Karte „Wiederholen“.
+- Ist „Heute“ leer, hast du für heute genug gelernt. Nichts steht doppelt, und „Alles erledigt“ kommt erst, wenn auch „Wiederholen“ leer ist. Von den eigenen Fehlern genügen drei am Tag.
+- „Trainieren“ ist für alle, die mehr wollen: Oben stehen nur zusätzliche Aufgaben, unter „Alle Übungen“ alles Weitere, auch das Fällige.
+- Fällige Lernkarten übst du in Runden von bis zu zehn Karten, die am längsten überfälligen zuerst.
+
 ## 1.95.6 – 2026-12-27
 
 - „Heute“ lässt sich Karte für Karte abarbeiten: Was erledigt ist, verschwindet. Ist das Training geschafft, führt der goldene Knopf oben zur nächsten Karte.

@@ -188,6 +188,7 @@ async function mistLoad() {
     grFromGames();
     mistKeep();
     if (view === 'training') trRepaint();
+    if (view === 'heute') tdListPaint();
   } catch (e) {
     MISTS.asked = '';
     stErr(e);
