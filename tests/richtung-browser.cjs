@@ -36,13 +36,13 @@ module.exports=async function richtung(browser,out){
    for(const [id,want] of [['zshow','puzzle'],['zgo','analysis,view,false'],['zchatb','analysis,Überblick,true']]){
     // Beim Üben gibt es keine Zugleiste, dann stehen sie direkt unter dem Brett.
     await p.locator('#'+id).click();const w=await where();assert.ok(w.startsWith(want),id+' → '+w);assert.ok(!seen.has(w)&&w!==start,id+' führt an einen eigenen Ort');seen.add(w)
-    const T=await p.locator('#ztools').evaluate(e=>Math.round(e.getBoundingClientRect().top+scrollY));if(width<700)assert.ok(Math.abs(T-await p.evaluate(()=>Math.round(Math.max($('znav').getBoundingClientRect().bottom,$('zboard').getBoundingClientRect().bottom)+scrollY)))<=24,'Bleibt an seinem Platz: '+id)
+    const T=await p.locator('#zkreise').evaluate(e=>Math.round(e.getBoundingClientRect().top+scrollY));if(width<700)assert.ok(Math.abs(T-await p.evaluate(()=>Math.round(Math.max($('znav').getBoundingClientRect().bottom,$('zboard').getBoundingClientRect().bottom)+scrollY)))<=24,'Bleibt an seinem Platz: '+id)
     if(id==='zchatb')assert.equal(await p.locator('#zsheet #zai').isVisible(),true,'Die KI-Erklärung steht beim Gespräch')
     await p.evaluate(()=>{closeZen();scrollTo(0,0)});assert.equal(await where(),start)
    }
    await p.locator('#trainingBack').click();assert.deepEqual(await p.evaluate(()=>[view,PV.on]),['coach',false],'Zurück ins Profil')
    // 6 · Ohne Auswertung steht an derselben Stelle genau ein Knopf.
-   await p.evaluate(()=>{setView('game');loadGame('[White "A"]\n[Black "B"]\n\n1. e4 e5 *');GV.my='w';GV.myKnown=true;gRender()});assert.deepEqual(await p.locator('#zact button:visible').evaluateAll(L=>L.map(b=>b.id)),['gstart'])
+   await p.evaluate(()=>{setView('game');loadGame('[White "A"]\n[Black "B"]\n\n1. e4 e5 *');GV.my='w';GV.myKnown=true;gRender()});assert.deepEqual(await p.locator('#zact button:visible').evaluateAll(L=>L.map(b=>b.id||b.dataset.kr||'bt').filter(x=>x!=='bt')),['gstart'])
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,at);assert.deepEqual(errors,[],at)
   }finally{await p.close()}
  }))

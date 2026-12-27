@@ -111,6 +111,7 @@ function renderEnd() {
     .forEach(
       b =>
         (b.onclick = () => {
+          ksZu();
           EG.i = +b.dataset.i;
           ls.set('ot-egi', String(EG.i));
           renderEnd();
@@ -451,37 +452,28 @@ function olStatus() {
     if (el) el.classList.add('hide');
     return;
   }
+  // Der Trainer sagt in seiner Blase unter den Kreisen, worum es geht. Was man tun kann, steht im Band (o.taten).
   if (!el) {
     el = document.createElement('section');
     el.id = 'openingLesson';
-    el.className = 'gcard';
     el.setAttribute('aria-live', 'polite');
-    const box = $('board').closest('.bbox') || $('board');
-    box.parentNode.insertBefore(el, box);
+    $('ocard').before(el);
   }
   el.classList.remove('hide');
-  el.innerHTML = '';
-  const b = document.createElement('b');
+  el.innerHTML = coBubHTML('<p class="olStufe"></p><p class="olWort"></p>');
+  el.firstElementChild.id = 'olBlase';
+  o.taten = [];
+  const [b, p] = el.querySelectorAll('.cotx>p');
   b.textContent = olStage(o);
-  el.appendChild(b);
-  const p = document.createElement('p');
-  p.className = 'hint';
   p.textContent = o.feedback || olDetail(o);
-  el.appendChild(p);
   if (o.stage === 'guide' && !o.done && myDrill()) {
     const u = line.uci[ply];
     if (!hintSq) hintSq = u.slice(0, 2);
     o.hinted.add(ply);
     b.textContent += ' · ' + u.slice(0, 2) + ' → ' + u.slice(2, 4);
   }
-  const button = (label, fn, cls = 'btn pri') => {
-    const bt = document.createElement('button');
-    bt.type = 'button';
-    bt.className = cls;
-    bt.textContent = label;
-    bt.onclick = fn;
-    el.appendChild(bt);
-  };
+  const button = (label, fn, cls = 'btn pri') =>
+    o.taten.push({ k: 'ol' + o.taten.length, gold: cls !== 'btn', ic: 'forward', t: label, f: fn });
   if (!o.done && o.stage === 'see' && ply === olLimit()) {
     const gap = Array.from({ length: ply }, (_, i) => i).find(i => !o.visited.has(i));
     if (gap != null)
@@ -706,15 +698,10 @@ function renderRepList() {
         (b.onclick = () => {
           ksZu();
           const v = b.dataset.r;
-          if (v == 'custom' && view == 'man') {
-            pickOpen(true);
-            $('manbox').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
-          }
+          if (v == 'custom' && view == 'man') return pickOpen(true);
           $('rep').value = v;
           $('rep').onchange();
-          if (v == 'custom') setTimeout(() => $('manbox').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-          else window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (v != 'custom') window.scrollTo({ top: 0, behavior: 'smooth' });
         }),
     );
   const learned = REP.filter(r => m[r.line.name] && m[r.line.name].n > 0).length;

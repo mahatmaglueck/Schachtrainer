@@ -50,7 +50,7 @@ async function capture(browser,width,height,theme){
     await page.locator('#bn').click()
     await page.locator('#rnText').fill('Ich hatte mit e5 gerechnet. Was ändert sich durch c5?')
     await page.locator('#rnSave').click()
-    await page.locator('#rnMenu summary').click()
+    await page.locator('#krSeite [data-kr=zuege]').click()
    }
    else if(tab==='freigabe'){
     await page.locator('#rnShare').click()

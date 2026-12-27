@@ -13,7 +13,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  // Jumping straight to the end does not prove that the explanations were visited.
  await page.locator('#bl').click();assert.equal(await page.evaluate(()=>OTRAIN.done),false);
- await page.locator('#openingLesson button').click();
+ await page.locator('#krGold button').click();
  assert.equal(await page.evaluate(()=>ply),1);
  await page.locator('#bf').click();for(let i=0;i<5;i++){await page.locator('#bn').click();await page.waitForTimeout(20)}
  await page.waitForFunction(()=>OTRAIN.done);assert.equal(await page.evaluate(()=>lmGet()[line.name].learning['w:3'].seen),true);
@@ -33,7 +33,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  assert.equal(await page.locator('#copy').isDisabled(),true);
  assert.doesNotMatch(await page.locator('#ocard').innerText(),/e4/);
  await playSection(true);await page.waitForFunction(()=>OTRAIN.done);assert.equal(await page.evaluate(()=>lmGet()[line.name].learning['w:3'].days.length),0);
- await page.locator('#openingLesson button').click();await playSection(false);await page.waitForFunction(()=>OTRAIN.done);assert.equal(await page.evaluate(()=>lmGet()[line.name].learning['w:3'].days.length),1);
+ await page.locator('#krGold button').click();await playSection(false);await page.waitForFunction(()=>OTRAIN.done);assert.equal(await page.evaluate(()=>lmGet()[line.name].learning['w:3'].days.length),1);
  assert.equal(await page.evaluate(()=>olSpec()),null);
  // Exact tactics theme is actually requested by the running UI, not just displayed.
  await page.evaluate(()=>{TC.state='try';tdGo({action:'tac',theme:'pin'})});await page.waitForFunction(()=>mode==='tactic'&&TC.p&&TC.p.id==='fixture');assert.ok(requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));

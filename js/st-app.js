@@ -1102,7 +1102,8 @@ if (o) o.textContent = view == 'man' ? 'Individuell: ' + line.name : 'Individuel
 function pickOpen(o) {
 repLabel();
 document.body.classList.toggle('picking', !!o);
-$('pickbody').classList.toggle('hide', !o);
+if (o) setTimeout(() => view === 'man' && ksAuf('katalog'));
+else ksZu();
 }
 function showConfirm() {
 $('confirm').classList.remove('hide');
@@ -3534,7 +3535,7 @@ el.classList.toggle('hide', !vw.includes(v));
 });
 }
 const BOARD_TOOLS = {
-bot: ['botEnd', 'cohint', 'botShare', 'botNotes'],
+bot: ['cohint', 'botEnd', 'botShare', 'botNotes'],
 match: ['prepa', 'mtchatt', 'prepb', 'mtNotes'],
 review: ['zshow', 'zchatb', 'zshare', 'zgo'],
 tactic: ['prepa', 'tacChat', 'prepshare', 'prepb'],
@@ -4938,32 +4939,34 @@ tacNext();
 function ownFilter(k) {
 return T(k === 'hang' ? 'own.material' : 'tv.l.mot.' + k);
 }
-function renderTac() {
-if (TC.p?.lp || epRun) {
-$('tacbody').replaceChildren();
-return;
-}
-if (TC.own) {
+function ownHTML() {
 const o = TC.own,
 lab = ownFilter(o.t);
-$('tacbody').innerHTML =
-`<p class="tstat"><b>${T('own.title')}</b> · ${esc(o.list ? T('own.panel', { n: o.list.length, t: lab }) : lab)}</p><div class="chips pchips" id="town">${['hang', 'mated', 'mate', 'other'].map(k => `<button type="button" class="chip pch${k == o.t ? ' on' : ''}" data-o="${k}">${esc(ownFilter(k))}</button>`).join('')}</div><p><button class="btn" id="townx">${T('own.exit')}</button></p>`;
-$('town')
-.querySelectorAll('[data-o]')
-.forEach(
+return `<p class="tstat">${esc(o.list ? T('own.panel', { n: o.list.length, t: lab }) : lab)}</p><div class="chips pchips" id="town">${['hang', 'mated', 'mate', 'other'].map(k => `<button type="button" class="chip pch${k == o.t ? ' on' : ''}" data-o="${k}">${esc(ownFilter(k))}</button>`).join('')}</div><p><button type="button" class="btn" id="townx">${T('own.exit')}</button></p>`;
+}
+function ownBind(w) {
+w.querySelectorAll('[data-o]').forEach(
 b =>
 (b.onclick = () => {
+ksZu();
 TC.own = { t: b.dataset.o, list: null, i: 0 };
 renderTac();
 tacNext();
 }),
 );
-$('townx').onclick = () => {
+w.querySelector('#townx').onclick = () => {
+ksZu();
 TC.own = null;
 renderTac();
 tacStatus();
 tacNext();
 };
+}
+function renderTac() {
+if (TC.p?.lp || epRun || TC.own) {
+$('tacbody').replaceChildren();
+ksNeu('arten');
+krPaint();
 return;
 }
 const I = TC.info;
@@ -4979,22 +4982,23 @@ h +=
 `<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
 (I.job.running
 ? `<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`
-: `<button class="btn pri" id="tload">Aufgaben laden</button>` +
-(I.job.error ? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>` : ''));
+: I.job.error
+? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`
+: '');
 } else {
 h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
 }
 }
 $('tacbody').innerHTML = h;
-if ($('tload'))
-$('tload').onclick = async () => {
+krPaint();
+}
+async function tacLoad() {
 try {
 await api('/api/tactics/load', { method: 'POST' });
 } catch (e) {
 stErr(e);
 }
 tacStatus();
-};
 }
 async function tacNext() {
 try {
@@ -8160,6 +8164,7 @@ $('endbody')
 .forEach(
 b =>
 (b.onclick = () => {
+ksZu();
 EG.i = +b.dataset.i;
 ls.set('ot-egi', String(EG.i));
 renderEnd();
@@ -8495,34 +8500,24 @@ return;
 if (!el) {
 el = document.createElement('section');
 el.id = 'openingLesson';
-el.className = 'gcard';
 el.setAttribute('aria-live', 'polite');
-const box = $('board').closest('.bbox') || $('board');
-box.parentNode.insertBefore(el, box);
+$('ocard').before(el);
 }
 el.classList.remove('hide');
-el.innerHTML = '';
-const b = document.createElement('b');
+el.innerHTML = coBubHTML('<p class="olStufe"></p><p class="olWort"></p>');
+el.firstElementChild.id = 'olBlase';
+o.taten = [];
+const [b, p] = el.querySelectorAll('.cotx>p');
 b.textContent = olStage(o);
-el.appendChild(b);
-const p = document.createElement('p');
-p.className = 'hint';
 p.textContent = o.feedback || olDetail(o);
-el.appendChild(p);
 if (o.stage === 'guide' && !o.done && myDrill()) {
 const u = line.uci[ply];
 if (!hintSq) hintSq = u.slice(0, 2);
 o.hinted.add(ply);
 b.textContent += ' · ' + u.slice(0, 2) + ' → ' + u.slice(2, 4);
 }
-const button = (label, fn, cls = 'btn pri') => {
-const bt = document.createElement('button');
-bt.type = 'button';
-bt.className = cls;
-bt.textContent = label;
-bt.onclick = fn;
-el.appendChild(bt);
-};
+const button = (label, fn, cls = 'btn pri') =>
+o.taten.push({ k: 'ol' + o.taten.length, gold: cls !== 'btn', ic: 'forward', t: label, f: fn });
 if (!o.done && o.stage === 'see' && ply === olLimit()) {
 const gap = Array.from({ length: ply }, (_, i) => i).find(i => !o.visited.has(i));
 if (gap != null)
@@ -8740,15 +8735,10 @@ b =>
 (b.onclick = () => {
 ksZu();
 const v = b.dataset.r;
-if (v == 'custom' && view == 'man') {
-pickOpen(true);
-$('manbox').scrollIntoView({ behavior: 'smooth', block: 'start' });
-return;
-}
+if (v == 'custom' && view == 'man') return pickOpen(true);
 $('rep').value = v;
 $('rep').onchange();
-if (v == 'custom') setTimeout(() => $('manbox').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-else window.scrollTo({ top: 0, behavior: 'smooth' });
+if (v != 'custom') window.scrollTo({ top: 0, behavior: 'smooth' });
 }),
 );
 const learned = REP.filter(r => m[r.line.name] && m[r.line.name].n > 0).length;
@@ -11381,7 +11371,9 @@ mode === 'tactic' ? TC.p?.id : mode === 'study' ? STUDY.i : '',
 e.textContent,
 ].join('|');
 function sayMalen() {
-for (const e of document.querySelectorAll('#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx')) {
+for (const e of document.querySelectorAll(
+'#otext .cobub>.cotx,#otext .obub>.obtx,#zcob>.cotx,#ocob>.cotx,#olBlase>.cotx',
+)) {
 const k = e.parentElement.id || e.classList[0];
 if (!e.querySelector(':scope>.sayx') && (e.parentElement.id || e.querySelector('p,.thinkQ')))
 e.insertAdjacentHTML(
@@ -32816,11 +32808,12 @@ const e = g.__end,
 out = [],
 step = hjStep(g.__step),
 done = step && !!HJ.s.done[step.k];
-const look = g.history().length >= 4 && { t: T('ge.look'), go: () => $('playan').click() };
+const look = g.history().length >= 4 && { t: T('ge.look'), ic: 'search', go: () => $('playan').click() };
 const top = e.gr?.[0],
 step2 = top && grSteps(top.i).find(s => !s.done);
 const rule = step2 && {
 t: T(step2.x ? 'gr.own' : 'gr.train'),
+ic: 'bulb',
 go: () => {
 const back = vbBack(g, '[data-ge]');
 TR.game = back;
@@ -32829,35 +32822,44 @@ grStart(top.i, step2.x);
 };
 const again = {
 t: T('ge.again'),
+ic: 'undo',
 go: () =>
 step ? hjDuel(step) : spStart(e.c, ls.get('ot-ngcol', 'w'), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined)),
 };
-if (e.exam) return { gold: null, more: look ? [look] : [], rest: [] };
+if (e.exam) return { gold: null, more: look ? [look] : [] };
 if (g.__story && done)
-return { gold: { t: T('ge.story'), go: () => hjStory(g.__story) }, more: [rule, look].filter(Boolean), rest: [] };
+return { gold: { t: T('ge.story'), go: () => hjStory(g.__story) }, more: [rule, look].filter(Boolean) };
 const play = rule && NA_EASY() && naFor(top.i);
 if (play)
 out.push({
 t: T('na.play', { t: mgT(MG[play].t) }),
+ic: 'puzzle',
 go: () => naPlay(play, { t: T('gmv.back'), go: vbBack(g, '[data-ge]') }),
 });
 if (rule && look) out.push(look);
-const from = g.__story ? { t: T('today.tostory'), go: () => hjStory(g.__story) } : TDL.run ? trainingHome() : null;
+const from = g.__story
+? { t: T('today.tostory'), ic: 'map', go: () => hjStory(g.__story) }
+: TDL.run
+? { ic: 'cal', ...trainingHome() }
+: null;
 if (rule && from) out.push(from);
 if (look) out.push(again);
 if (!rule && from) out.push(from);
 if (!e.won && !g.__start && e.c.id !== 'schatten')
-out.push({ t: stT(['Gegen {n} trainieren', 'Train against {n}']).replace('{n}', e.c.n), go: () => gtOpenFor(e.c) });
-return { gold: rule || look || again, more: out.slice(0, 2), rest: out.slice(2) };
+out.push({
+t: stT(['Gegen {n} trainieren', 'Train against {n}']).replace('{n}', e.c.n),
+ic: 'target',
+go: () => gtOpenFor(e.c),
+});
+return { gold: rule || look || again, more: out };
 }
 function gePaint() {
 const g = game,
 e = view === 'spiel' && mode === 'play' && !SPV.sel && g?.__end;
 document.body.classList.toggle('gameEnd', !!e);
 if (!e) return;
-const { gold, more, rest } = geSteps(g),
-list = [...(gold ? [gold] : []), ...more, ...rest],
-shown = list.length - rest.length,
+const { gold, more } = geSteps(g),
+list = [...(gold ? [gold] : []), ...more],
 n = Math.ceil(g.history().length / 2);
 const why = {
 mate: trRaw('Matt'),
@@ -32866,8 +32868,18 @@ agreed: trRaw('Remis vereinbart'),
 time: T('ge.time'),
 }[e.why];
 const said = e.gr?.[0],
-second = e.gr?.[1],
-btn = (x, i) => `<button type="button" class="btn${gold && !i ? ' pri' : ''}" data-ge="${i}">${esc(x.t)}</button>`;
+second = e.gr?.[1];
+g.__schritte = [
+...list.map((x, i) => ({
+k: 'ge' + i,
+attr: `data-ge="${i}"`,
+gold: !!gold && !i,
+ic: x.ic || 'forward',
+t: x.t,
+f: x.go,
+})),
+SAMPLE && { k: 'frage', ic: 'message', t: trRaw('Trainer fragen'), f: () => coChat() },
+];
 const ask =
 !said && gold && !(g.__story && gold.t === T('ge.story')) && g.history().length >= 4
 ? T(e.won ? 'ge.q.won' : e.draw ? 'ge.q.draw' : 'ge.q.lost')
@@ -32881,10 +32893,6 @@ second
 vbHTML(g),
 g.__bs
 ? `<div class="geGm"><span aria-hidden="true">${icon('pawn')}</span><div><p>${esc(T('bs.end', { s: T('bs.' + g.__bs.k) }))}</p><button type="button" class="pvlink" id="geBs">${esc(T('bs.plan'))} ${icon('chevron', 'tdRight')}</button></div></div>`
-: '',
-rest.length ? `<div class="geGo">${rest.map((x, i) => btn(x, shown + i)).join('')}</div>` : '',
-SAMPLE
-? `<button type="button" class="pvlink geChat">${icon('message')} ${esc(trRaw('Trainer fragen'))}</button>`
 : '',
 ].join('');
 $('otext').innerHTML =
@@ -32901,7 +32909,6 @@ return `<li>${L.ic || icon('check')} <span>${esc(L.t)}</span></li>`;
 : ''
 }
  ${said ? `<div class="geCo geRule"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p><b>${esc(grText(said.i))}</b><small>${esc(said.say)}</small></p></div>` : e.exam || !(g.__say || word) ? '' : `<div class="geCo">${g.__say || coachOn() ? `<span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span>` : ''}<p>${g.__say ? esc(g.__say) + ' ' : ''}${word ? `<b>${esc(word)}</b>` : ''}</p></div>`}
- <div class="geGo">${list.slice(0, shown).map(btn).join('')}</div>
  ${extra ? `<button type="button" class="geMore" id="geMore" aria-expanded="${!!g.__open}" aria-controls="geExtra"><span>${esc(T('ge.more'))}</span>${icon('chevron', 'tdDown')}</button><div id="geExtra"${g.__open ? '' : ' hidden'}>${extra}</div>` : ''}</section>`;
 if ($('geMore'))
 $('geMore').onclick = () => {
@@ -32910,13 +32917,8 @@ draw();
 $('geMore')?.focus({ preventScroll: true });
 };
 if ($('geRule2')) $('geRule2').onclick = () => grPage(second.i, T('gmv.back'));
-$('otext')
-.querySelectorAll('[data-ge]')
-.forEach(b => (b.onclick = () => list[+b.dataset.ge].go()));
 if ($('geBs')) $('geBs').onclick = () => bsOpen(g.__bs.k, { back: T('gmv.back'), home: vbBack(g, '#geBs') });
 if ($('vbGame')) $('vbGame').onclick = () => vbOpen(g);
-const chat = $('otext').querySelector('.geChat');
-if (chat) chat.onclick = () => coChat();
 }
 {
 const d0 = draw;
@@ -36513,43 +36515,51 @@ esc(T('rn.private')) +
 '</label><textarea rows="3" maxlength="2000" id="rnText" placeholder="' +
 esc(T('rn.prompt')) +
 '"></textarea>' +
-'<div class="rnActions">' +
-rnButton('rnSave', 'tour.save', true) +
-(notes[i] ? rnButton('rnDelete', 'rn.delete') : '') +
-rnButton('rnShare', 'rn.share') +
-'</div><small role="status" id="rnStatus"></small>'
+'<small role="status" id="rnStatus"></small>'
 : '<div class="rnText">' +
 esc(d.opponent || '') +
-'</div><button class="btn" type="button" data-rn="' +
-d.ply +
-'">' +
-esc(labels[d.ply]) +
-'</button><div class="rnText">' +
+'</div><div class="rnText">' +
 esc(d.question || T(d.ply ? 'think.step1' : 'think.step2')) +
 '</div>';
-$('otext').innerHTML =
-'<section id="rnPanel">' +
-body +
-'<details id="rnMenu"><summary>' +
-esc(T('rn.moves')) +
-'</summary><div class="rnActions rnMoves">' +
-moves +
-'</div></details></section>';
-const menu = $('rnMenu');
-menu.open = !!r.open;
-menu.ontoggle = () => {
-if (menu.isConnected) r.open = menu.open;
-};
-$('rnPanel')
-.querySelectorAll('[data-rn]')
-.forEach(
+$('otext').innerHTML = '<section id="rnPanel">' + body + '</section>';
+let write;
+r.taten = [
+privateView && { k: 'teilen', id: 'rnShare', ic: 'link', t: T('rn.share'), f: () => rnShare(r, i) },
+privateView &&
+notes[i] && {
+k: 'weg',
+id: 'rnDelete',
+ic: 'trash',
+t: T('rn.delete'),
+f: () =>
+askBox(T('rn.delete') + '?', {
+yes: T('mk.del'),
+danger: true,
+done: () => {
+if (RN === r && r.i === i) write('delete');
+},
+}),
+},
+{
+k: 'zuege',
+ic: 'steps',
+t: T('rn.moves'),
+feld: () => '<div class="rnActions rnMoves">' + moves + '</div>',
+bind: w =>
+w.querySelectorAll('[data-rn]').forEach(
 b =>
 (b.onclick = () => {
-r.open = menu.open;
 rnGo(+b.dataset.rn);
-if (r.open) document.querySelector('.rnMoves [aria-current=true]')?.focus();
+document.querySelector('.rnMoves [aria-current=true]')?.focus();
 }),
-);
+),
+},
+privateView
+? { k: 'sichern', id: 'rnSave', gold: true, t: T('tour.save'), f: () => write('save') }
+: { k: 'stelle', gold: true, attr: 'data-rn="' + d.ply + '"', t: labels[d.ply], f: () => rnGo(d.ply) },
+];
+krPaint();
+ksNeu('zuege');
 if (!privateView) return;
 const input = $('rnText');
 input.value = r.drafts.get(i) ?? notes[i] ?? '';
@@ -36563,7 +36573,7 @@ $('rnStatus').textContent = changed ? T('rn.draft') : '';
 };
 input.oninput = sync;
 sync();
-const write = async action => {
+write = async action => {
 if (r.pending.has(i)) return;
 const raw = input.value;
 r.pending.add(i);
@@ -36587,17 +36597,6 @@ $('rnStatus').textContent = T('rn.fail');
 }
 }
 };
-$('rnSave').onclick = () => write('save');
-if ($('rnDelete'))
-$('rnDelete').onclick = () =>
-askBox(T('rn.delete') + '?', {
-yes: T('mk.del'),
-danger: true,
-done: () => {
-if (RN === r && r.i === i) write('delete');
-},
-});
-$('rnShare').onclick = () => rnShare(r, i);
 }
 function rnWrite(r, payload) {
 return api('/api/review/' + r.key, {
@@ -45495,17 +45494,36 @@ preventScroll: true,
 true,
 );
 const KS = { L: [] };
-function ksListe() {
-if (['auto', 'man'].includes(view) && ['learn', 'drill', 'play'].includes(mode)) return ksEroeffnung();
-if (view === 'gegner' && mode === 'prep' && PR.c) return ksGegner();
-if (mode === 'endg' && !timedEnd) return [{ k: 'weg', ic: 'route', t: T('end.way'), feld: () => endWay(ENDG[EG.i]) }];
-if (mode === 'gm' && GMR) return GMR.taten || [];
-return [];
+const KS_BAND = [
+[() => document.body.classList.contains('gameEnd') && game?.__schritte, () => game.__schritte],
+[() => ['auto', 'man'].includes(view) && ['learn', 'drill', 'play'].includes(mode), () => ksEroeffnung()],
+[() => view === 'gegner' && mode === 'prep' && PR.c, () => ksGegner()],
+[() => mode === 'endg' && !timedEnd, () => ksEndspiel()],
+[() => mode === 'gm' && GMR, () => GMR.taten || []],
+[() => mode === 'discuss' && RN, () => RN.taten || []],
+[() => mode === 'tactic', () => ksTaktik()],
+];
+const ksListe = () => KS_BAND.find(([wann]) => wann())?.[1]() || [];
+const ksEndspiel = () => [
+{ k: 'weg', ic: 'route', t: T('end.way'), feld: () => endWay(ENDG[EG.i]) },
+{ k: 'liste', ic: 'rook', t: trRaw('Grundendspiele'), feld: 'endbody' },
+];
+function ksTaktik() {
+if (TC.p?.lp || epRun) return [];
+if (TC.own)
+return [
+{ k: 'arten', ic: 'target', t: T('own.title') + ' · ' + ownFilter(TC.own.t), feld: ownHTML, bind: ownBind },
+];
+return [
+TC.info &&
+!TC.info.count &&
+!TC.info.job.running && { k: 'laden', gold: true, t: trRaw('Aufgaben laden'), f: tacLoad },
+];
 }
 function ksEroeffnung() {
 const selbst = mode === 'drill',
 kurs = olActive(),
-neu = !kurs && !$('olNext').classList.contains('hide'),
+neu = mode !== 'play' && !kurs && !$('olNext').classList.contains('hide'),
 farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
 return [
 {
@@ -45529,18 +45547,8 @@ $('col')
 .click(),
 },
 { k: 'rep', ic: 'book', t: T('train.repertoire'), n: srsCount(), feld: 'repFeld' },
-view === 'man' && {
-k: 'katalog',
-ic: 'edit',
-t: trRaw('Individuell') + ' · ' + trRaw('Ändern'),
-an: !$('pickbody').classList.contains('hide'),
-f: () => {
-const auf = $('pickbody').classList.contains('hide');
-pickOpen(auf);
-krPaint();
-if (auf) $('manbox').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-},
-},
+view === 'man' && { k: 'katalog', ic: 'edit', t: trRaw('Individuell') + ' · ' + trRaw('Ändern'), feld: 'pickbody' },
+...(kurs?.taten || []),
 neu && { k: 'weiter', gold: true, t: $('olNext').textContent, f: () => $('olNext').click() },
 ];
 }
@@ -45586,6 +45594,7 @@ KS.L.filter(x => x.gold)
 function ksKnopf(x) {
 const zustand =
 (x.id ? ` id="${x.id}"` : '') +
+(x.attr ? ' ' + x.attr : '') +
 (x.feld ? ` aria-expanded="${BD.open?.id === 'ks-' + x.k}" aria-controls="bdTool"` : '') +
 ('an' in x ? ` aria-pressed="${!!x.an}"` : ''),
 wort = x.t + (x.n ? ` (${x.n})` : ''),
@@ -45616,15 +45625,23 @@ if (!still && document.activeElement === document.body)
 document.querySelector(`#spKreise [data-kr="${x.k}"]`)?.focus({ preventScroll: true });
 });
 if (teil) w.querySelector('.ced-b').append(teil);
+x.bind?.(w);
 krPaint();
 bdShow();
+}
+function ksAuf(k) {
+ksPaint();
+const x = !BD.open && KS.L.find(x => x.k === k);
+if (x) ksFeld(x);
 }
 function ksZu() {
 if (BD.open?.id.startsWith('ks-')) BD.open.__close();
 }
 function ksNeu(k) {
 const x = BD.open?.id === 'ks-' + k && KS.L.find(x => x.k === k);
-if (x && typeof x.feld === 'function') BD.open.querySelector('.ced-b').innerHTML = x.feld();
+if (!x || typeof x.feld !== 'function') return;
+BD.open.querySelector('.ced-b').innerHTML = x.feld();
+x.bind?.(BD.open);
 }
 {
 const k0 = krPaint;
@@ -45764,7 +45781,6 @@ $('prepa').disabled = false;
 $('prepb').disabled = false;
 document.body.classList.toggle('spielv', sp || ['study', 'taktik', 'endspiel', 'mini'].includes(v));
 $('autobox').classList.add('hide');
-$('manbox').classList.toggle('hide', v != 'man');
 if (v == 'man') {
 $('rep').value = 'custom';
 const pk = ls.get('ot-pick', '');
@@ -45783,7 +45799,6 @@ line = l;
 }
 }
 }
-$('manbox').dataset.init = 1;
 } else if (v == 'auto' && $('rep').value == 'custom') $('rep').value = '0';
 $('gmain').classList.toggle('hide', !gm);
 $('zen').classList.toggle('hide', !gm);
@@ -46057,6 +46072,7 @@ lgResume();
 const BL = {
 ids: [
 'spKreise',
+'openingLesson',
 'ocard',
 'spAlt',
 'bdTool',

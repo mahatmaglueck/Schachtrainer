@@ -2710,7 +2710,7 @@ async function checkPlaySelection(w){
   }finally{if(SP.look)SP.look();ls.set('ot-fx',saved)}
  })()`),true)
  // Botpartie mit Uhr: vier Werkzeuge, konkret ausgewählter Halbzug und privater Export.
- assert.deepEqual([...q('#playrow').querySelectorAll('button:not(.hide)')].map(b=>b.id),['botEnd','cohint','botShare','botNotes'])
+ assert.deepEqual([...q('#playrow').querySelectorAll('button:not(.hide)')].map(b=>b.id),['cohint','botEnd','botShare','botNotes'])
  q('#botEnd').click()
  assert.ok(!hidden('#botEndPanel')&&hidden('#undo')&&!hidden('#presign')&&!hidden('#pdraw'))
  q('#presign').click();assert.ok(!hidden('#askw'));q('#askw [data-no]').click()

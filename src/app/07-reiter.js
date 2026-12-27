@@ -186,7 +186,7 @@ function infoBlocks(v) {
 }
 // DOM-Reihenfolge ist auch die Tab-Reihenfolge. Bestehende Handler und Fokus bewahren.
 const BOARD_TOOLS = {
-  bot: ['botEnd', 'cohint', 'botShare', 'botNotes'],
+  bot: ['cohint', 'botEnd', 'botShare', 'botNotes'],
   match: ['prepa', 'mtchatt', 'prepb', 'mtNotes'],
   review: ['zshow', 'zchatb', 'zshare', 'zgo'],
   tactic: ['prepa', 'tacChat', 'prepshare', 'prepb'],
