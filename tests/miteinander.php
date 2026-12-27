@@ -2,7 +2,6 @@
 declare(strict_types=1);
 
 // Miteinander: Wer sich in der Rangliste nicht zeigt, steht auch nicht in der Tagesliste. Was andere benachrichtigt, hat eine Grenze je Stunde.
-namespace OCA\Schachtrainer\AppInfo { class Application { public const APP_ID = 'schachtrainer'; } }
 namespace OCA\Schachtrainer\Service { class Puzzles { public const THEMES = []; public function daily(string $d) { return null; } } }
 namespace OCP {
 	class IUserSession { public function getUser() { return new class { public function getUID(): string { return 'anna'; } }; } }

@@ -221,7 +221,8 @@ n = ersetze(n, "new Worker('stockfish-19-lite-single.js')", "new Worker(window._
 # Nur die eigenständige Variante braucht ein Einstellungsmenü im Profil.
 n = re.sub(r' <button type="button" id="zmenub".*?</button>\n', '', n)
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
-n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
+# Nach der Zeichenkodierung: Sie muss in den ersten 1024 Zeichen der Seite stehen.
+n = n.replace('<head><meta charset="utf-8">', '<head><meta charset="utf-8">\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
 n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)
 assert n.count("__NONCE__") == 9 and "__NCCFG__" in n
 
