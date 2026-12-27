@@ -112,10 +112,11 @@ class SocialController extends Controller {
 
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'POST', url: '/api/daily')]
-	public function dailyResult(bool $ok = false, int $ms = 0, bool $help = false): JSONResponse {
+	public function dailyResult(bool $ok = false, int $ms = 0, bool $help = false, string $date = ''): JSONResponse {
 		$day = date('Y-m-d');
 		$prev = $this->pref($this->uid, 'daily');
-		if (($prev['d'] ?? '') === $day) {
+		// Ohne Netz gelöst und erst später angekommen: Das Rätsel von gestern zählt nicht für heute.
+		if (($prev['d'] ?? '') === $day || ($date !== '' && $date !== $day)) {
 			return new JSONResponse(['ok' => true, 'already' => true]);
 		}
 		$cont = ($prev['d'] ?? '') === date('Y-m-d', time() - 86400) && !empty($prev['ok']);

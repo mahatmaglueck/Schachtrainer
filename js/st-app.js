@@ -501,6 +501,17 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 };
 document.head.append(s);
 }
+function mehrPasst(bau) {
+if (bau === 'ee2c1871c5') return;
+try {
+if (sessionStorage.getItem('ot-bau') === bau) return;
+sessionStorage.setItem('ot-bau', bau);
+} catch (e) {
+return;
+}
+location.reload();
+throw Error('Neue Version, die Seite lädt neu');
+}
 function mehrDa(karten) {
 for (const id in karten) karten[id].forEach((k, i) => Object.assign(LP_DECK[id][i], k));
 MEHR.da = true;
@@ -4102,9 +4113,14 @@ vwBuild(MT.g);
 VW.k = shown;
 }
 MT.msg = '';
+MT.aus = false;
 flip = (d.my || d.seat) == 'b';
 draw();
 mtList();
+} else if (MT.aus) {
+MT.aus = false;
+MT.msg = '';
+draw();
 }
 } catch (e) {
 stErr(e);
@@ -4136,6 +4152,7 @@ try {
 const nd = await api('/api/matches/' + d.id + '/move', {
 method: 'POST',
 body: JSON.stringify({ uci: u, n: n0 }),
+signal: AbortSignal.timeout?.(20000),
 });
 if (MT.id !== d.id || mode !== 'match') return;
 MT.d = nd;
@@ -4149,8 +4166,14 @@ if (MT.id !== d.id || mode !== 'match') return;
 MT.g = new Chess();
 nd.uci.forEach(u => mvUci(MT.g, u));
 MT.d = nd;
+} catch (x) {
+if (MT.id !== d.id || mode !== 'match') return;
+MT.g = new Chess();
+d.uci.forEach(u => mvUci(MT.g, u));
+MT.d = d;
+MT.aus = true;
+}
 prevKey = null;
-} catch (x) {}
 }
 MT.busy = false;
 draw();
@@ -11931,7 +11954,9 @@ if (last && !GV.loaded && !loadGame(last)) GV.showImport = false;
 }
 const L={offset:0,total:0,source:'',busy:false,rows:[],show:3};
 async function api(path,opt){
-const r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}));
+let r
+try{r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}))}
+catch(e){throw e.name==='AbortError'?e:new Error(T('sp.offline'))}
 if(r.status==401){window.top.location.reload();throw new Error('nicht angemeldet')}
 const j=await r.json().catch(()=>({}));
 if(r.status===429)throw Object.assign(new Error(T('limit.wait')),{status:429});
@@ -12099,7 +12124,7 @@ try{
 for(const key of Object.keys(localStorage)){
 if(!key.startsWith(L.pendingPrefix))continue
 const data=JSON.parse(localStorage.getItem(key))
-if(data?.pgn&&!gameWrites.has(data.pgn))gameWrites.set(data.pgn,{key,data,error:T('game.noConfirmation')})
+if(data?.pgn&&!gameWrites.has(data.pgn))gameWrites.set(data.pgn,{key,data,error:T('game.noConfirmation'),netz:true})
 }
 }catch(e){stErr(e)}
 srvPendingUI()
@@ -12125,6 +12150,8 @@ if(item.key)try{localStorage.removeItem(item.key)}catch(e){stErr(e)}
 return j
 }catch(e){
 item.error=e.message||T('game.noConfirmation')
+item.netz=nrNetz(e)
+if(item.netz)nrWarte()
 log('Speichern',item.error)
 if(view==='spiel')msg(T('game.unsaved',{n:gameWrites.size}),'bad')
 return null
@@ -12163,19 +12190,24 @@ if(!GV.an.length&&g.analysis?.an?.length===GV.fens.length){GV.an=g.analysis.an;G
 await loadList(true)
 }
 async function srvUsage(){try{const j=await api('api/me');$('glogn').textContent=`Claude heute: ${j.claude.used}/${j.claude.limit} Anfragen · ${j.claude.tokens_in} Token rein · ${j.claude.tokens_out} Token raus`}catch(e){stErr(e)}}
+async function srvRetry(auto){
+let n=0
+for(const {data,error,netz,current,sending} of [...gameWrites.values()]){
+if(!error||sending||(auto&&!netz))continue
+const saved=await srvStoreGame(data)
+if(!saved){if(auto)break;continue}
+n++
+srvShowSource(data.source)
+if(data.source==='pgn'&&current===GV.fens)await srvAddCurrent(data.source,data.pgn,saved)
+}
+if(n||!auto)await loadList(true)
+}
 async function srvInit(){
 const retry=$('glpending').querySelector('button')
 retry.onclick=async()=>{
 retry.disabled=true
 try{
-for(const {data,error,current} of [...gameWrites.values()]){
-if(!error)continue
-const saved=await srvStoreGame(data)
-if(!saved)continue
-srvShowSource(data.source)
-if(data.source==='pgn'&&current===GV.fens)await srvAddCurrent(data.source,data.pgn,saved)
-}
-await loadList(true)
+await srvRetry(false)
 }finally{retry.disabled=false}
 }
 $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide')
@@ -12657,16 +12689,23 @@ ls.set('ot-hero', JSON.stringify(HJ.s));
 if (window.__SERVER && typeof api == 'function') {
 clearTimeout(hjSaveT);
 const pending = setTimeout(async () => {
-try {
-const sent = JSON.stringify(HJ.s);
-hjTake(await api('/api/hero', { method: 'PUT', body: JSON.stringify({ ...HJ.s, was: HJ.srv }) }), sent);
-} catch (e) {
-stErr(e);
-} finally {
+await hjSend();
 if (hjSaveT === pending) hjSaveT = 0;
-}
 }, 700);
 hjSaveT = pending;
+}
+}
+async function hjSend() {
+const sent = JSON.stringify(HJ.s);
+ls.set('ot-hero-offen', '1');
+try {
+const r = await api('/api/hero', { method: 'PUT', body: JSON.stringify({ ...HJ.s, was: HJ.srv }) });
+ls.set('ot-hero-offen', '0');
+hjTake(r, sent);
+} catch (e) {
+if (nrNetz(e)) nrWarte();
+else ls.set('ot-hero-offen', '0');
+stErr(e);
 }
 }
 const HJ_SUM = [
@@ -12755,7 +12794,15 @@ ls.set('ot-hero', JSON.stringify(HJ.s));
 const sx = s => (s.ngp || 0) * 1e9 + (s.xp || 0) + (s.eloN || 0);
 const fresher =
 h && (h.rst || 0) === (HJ.s.rst || 0) && sx(h) === sx(HJ.s) && !hjSaveT && (h.last || 0) > (HJ.s.last || 0);
-if (h && typeof h == 'object' && ((h.rst || 0) > (HJ.s.rst || 0) || sx(h) > sx(HJ.s) || fresher)) {
+const reset = h && (h.rst || 0) > (HJ.s.rst || 0);
+if (reset) {
+ls.set('ot-lm', '{}');
+ls.set('ot-endg', '{}');
+ls.set('ot-hero-offen', '0');
+}
+if (h && !hjSaveT && (h.rst || 0) === (HJ.s.rst || 0) && ls.get('ot-hero-offen', '0') === '1')
+return await hjSend();
+if (h && typeof h == 'object' && (reset || sx(h) > sx(HJ.s) || fresher)) {
 HJ.s = hjNorm(h);
 hjFix();
 ls.set('ot-hero', JSON.stringify(HJ.s));
@@ -15400,16 +15447,48 @@ take();
 function stPush(k) {
 if (!window.__SERVER || typeof api != 'function') return;
 clearTimeout(stPushT[k]);
-stPushT[k] = setTimeout(() => {
-if (k === 'lp') return lpSend().catch(stErr);
-let v = {};
+stPushT[k] = setTimeout(() => stSend(k), 800);
+}
+async function stSend(k) {
 try {
-v = JSON.parse(ls.get(k == 'lm' ? 'ot-lm' : 'ot-endg', '{}')) || {};
+if (k === 'lp') await lpSend();
+else {
+stJoin(k, (await api('/api/state'))?.[k]);
+const v = k === 'lm' ? lmGet() : egRes();
+await api('/api/state', { method: 'PUT', body: JSON.stringify({ k, v }) });
+}
+NR.st.delete(k);
+} catch (e) {
+if (nrNetz(e)) {
+NR.st.add(k);
+nrWarte();
+} else NR.st.delete(k);
+stErr(e);
+}
+}
+function stJoin(k, server) {
+const mine = k === 'lm' ? lmGet() : egRes(),
+theirs = server || {},
+merge = k === 'lm' ? ST_LEARNING.merge : ST_LEARNING.endgameMerge;
+let changed = false,
+ahead = false;
+for (const id of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
+const x = JSON.stringify(merge(mine[id], theirs[id]));
+if (x !== JSON.stringify(theirs[id])) ahead = true;
+if (x === JSON.stringify(mine[id])) continue;
+mine[id] = JSON.parse(x);
+changed = true;
+}
+if (changed) {
+ls.set('ot-' + k, JSON.stringify(mine));
+try {
+if (k === 'lm') olNextPaint();
+else if (view == 'endspiel') renderEnd();
 } catch (e) {
 stErr(e);
 }
-api('/api/state', { method: 'PUT', body: JSON.stringify({ k, v }) }).catch(() => {});
-}, 800);
+}
+return ahead;
 }
 async function stPull() {
 if (!window.__SERVER || typeof api != 'function') return;
@@ -15421,48 +15500,7 @@ return;
 }
 if (!j) return;
 lpPull(j.lp);
-const lm = lmGet(),
-sl = j.lm || {};
-let chg = false,
-up = false;
-for (const k of new Set([...Object.keys(lm), ...Object.keys(sl)])) {
-const merged = ST_LEARNING.merge(lm[k], sl[k]);
-if (JSON.stringify(merged) !== JSON.stringify(lm[k])) {
-lm[k] = merged;
-chg = true;
-}
-if (JSON.stringify(merged) !== JSON.stringify(sl[k])) up = true;
-}
-if (chg) {
-ls.set('ot-lm', JSON.stringify(lm));
-try {
-olNextPaint();
-} catch (e) {
-stErr(e);
-}
-}
-if (up) stPush('lm');
-const R = egRes(),
-sr = j.endg || {};
-let ch2 = false,
-up2 = false;
-for (const k of new Set([...Object.keys(R), ...Object.keys(sr)])) {
-const x = JSON.stringify(ST_LEARNING.endgameMerge(R[k], sr[k]));
-if (x !== JSON.stringify(R[k])) {
-R[k] = JSON.parse(x);
-ch2 = true;
-}
-if (x !== JSON.stringify(sr[k])) up2 = true;
-}
-if (ch2) {
-ls.set('ot-endg', JSON.stringify(R));
-try {
-if (view == 'endspiel') renderEnd();
-} catch (e) {
-stErr(e);
-}
-}
-if (up2) stPush('endg');
+for (const k of ['lm', 'endg']) if (stJoin(k, j[k])) stPush(k);
 }
 setTimeout(stPull, 1500);
 const HJ_PLACE = GESCHICHTEN.orte;
@@ -15607,6 +15645,61 @@ return `\n--- Heldenreise ---\nDer Spieler ist auf der Heldenreise: Kapitel „$
 return '';
 }
 }
+const NR = { t: 0, n: 0, los: null, st: new Set() };
+const nrNetz = e => !e?.status || e.status >= 500;
+const nrKey = () => 'ot-post:' + encodeURIComponent(window.__NC?.uid || '');
+function nrList() {
+try {
+const l = JSON.parse(ls.get(nrKey(), '[]'));
+return Array.isArray(l) ? l : [];
+} catch (e) {
+return [];
+}
+}
+async function nrPost(path, body) {
+try {
+return await api(path, { method: 'POST', body: JSON.stringify(body) });
+} catch (e) {
+if (!nrNetz(e)) throw e;
+ls.set(nrKey(), JSON.stringify([...nrList(), { path, body }].slice(-50)));
+nrWarte();
+return null;
+}
+}
+function nrWarte() {
+NR.t ||= setTimeout(nrLos, Math.min(300000, 15000 * 2 ** NR.n++));
+}
+function nrLos() {
+return (NR.los ||= nrSenden()
+.catch(stErr)
+.finally(() => (NR.los = null)));
+}
+async function nrSenden() {
+if (!window.__SERVER || typeof api != 'function') return;
+clearTimeout(NR.t);
+NR.t = 0;
+const post = nrList();
+for (const x of post) {
+try {
+await api(x.path, { method: 'POST', body: JSON.stringify(x.body) });
+} catch (e) {
+if (nrNetz(e)) return nrWarte();
+stErr(e);
+}
+const k = JSON.stringify(x);
+ls.set(nrKey(), JSON.stringify(nrList().filter(y => JSON.stringify(y) !== k)));
+}
+if (post.length) soLoad();
+if (ls.get('ot-hero-offen', '0') === '1' && HJ.synced && !hjSaveT) await hjSend();
+for (const k of [...NR.st]) await stSend(k);
+if (typeof srvRetry === 'function') await srvRetry(true);
+if (!NR.t) NR.n = 0;
+}
+window.addEventListener('online', nrLos);
+document.addEventListener('visibilitychange', () => {
+if (!document.hidden && NR.t) nrLos();
+});
+setTimeout(nrLos, 4000);
 const WM_T = {
 hang: {
 ico: '🛡️',
@@ -17333,10 +17426,7 @@ p.sent = 1;
 if (p.daily) {
 const ms = TC.t0 ? Date.now() - TC.t0 : 0;
 try {
-const r = await api('/api/daily', {
-method: 'POST',
-body: JSON.stringify({ ok, ms, help: !!(TC.help || TC.hinted) }),
-});
+const r = (await nrPost('/api/daily', { ok, ms, help: !!(TC.help || TC.hinted), date: p.daily })) || {};
 if (!r.already)
 hjToast(
 ok
@@ -17361,7 +17451,7 @@ soLoad();
 }
 if (p.share) {
 try {
-await api('/api/inbox/' + p.share + '/result', { method: 'POST', body: JSON.stringify({ ok }) });
+await nrPost('/api/inbox/' + p.share + '/result', { ok });
 } catch (e) {
 stErr(e);
 }

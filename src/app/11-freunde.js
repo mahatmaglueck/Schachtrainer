@@ -273,9 +273,14 @@ function mtPoll() {
               VW.k = shown;
             }
             MT.msg = '';
+            MT.aus = false;
             flip = (d.my || d.seat) == 'b';
             draw();
             mtList();
+          } else if (MT.aus) {
+            MT.aus = false;
+            MT.msg = '';
+            draw();
           }
         } catch (e) {
           stErr(e);
@@ -308,6 +313,7 @@ async function mtZug(u) {
     const nd = await api('/api/matches/' + d.id + '/move', {
       method: 'POST',
       body: JSON.stringify({ uci: u, n: n0 }),
+      signal: AbortSignal.timeout?.(20000),
     });
     if (MT.id !== d.id || mode !== 'match') return;
     MT.d = nd;
@@ -321,8 +327,15 @@ async function mtZug(u) {
       MT.g = new Chess();
       nd.uci.forEach(u => mvUci(MT.g, u));
       MT.d = nd;
-      prevKey = null;
-    } catch (x) {}
+    } catch (x) {
+      if (MT.id !== d.id || mode !== 'match') return;
+      // Kein Netz: Der Zug steht wieder auf seinem Feld und lässt sich noch einmal ziehen. Kam er doch an, zeigt ihn die nächste Abfrage.
+      MT.g = new Chess();
+      d.uci.forEach(u => mvUci(MT.g, u));
+      MT.d = d;
+      MT.aus = true;
+    }
+    prevKey = null;
   }
   MT.busy = false;
   draw();

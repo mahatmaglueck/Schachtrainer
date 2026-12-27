@@ -4954,6 +4954,19 @@ function mehrHolen() {
   };
   document.head.append(s);
 }
+/* Erste Zeile des zweiten Teils: Gehört er zum selben Bau wie der erste? Nach einem Update liegt auf dem Server schon der neue.
+   Dann lädt sich die Seite einmal neu. Bleibt es dabei, geht es ohne Neuladen weiter. */
+function mehrPasst(bau) {
+  if (bau === '__BAU__') return;
+  try {
+    if (sessionStorage.getItem('ot-bau') === bau) return;
+    sessionStorage.setItem('ot-bau', bau);
+  } catch (e) {
+    return;
+  }
+  location.reload();
+  throw Error('Neue Version, die Seite lädt neu');
+}
 // Letzte Zeile des zweiten Teils
 function mehrDa(karten) {
   for (const id in karten) karten[id].forEach((k, i) => Object.assign(LP_DECK[id][i], k));
@@ -8670,9 +8683,14 @@ function mtPoll() {
               VW.k = shown;
             }
             MT.msg = '';
+            MT.aus = false;
             flip = (d.my || d.seat) == 'b';
             draw();
             mtList();
+          } else if (MT.aus) {
+            MT.aus = false;
+            MT.msg = '';
+            draw();
           }
         } catch (e) {
           stErr(e);
@@ -8705,6 +8723,7 @@ async function mtZug(u) {
     const nd = await api('/api/matches/' + d.id + '/move', {
       method: 'POST',
       body: JSON.stringify({ uci: u, n: n0 }),
+      signal: AbortSignal.timeout?.(20000),
     });
     if (MT.id !== d.id || mode !== 'match') return;
     MT.d = nd;
@@ -8718,8 +8737,15 @@ async function mtZug(u) {
       MT.g = new Chess();
       nd.uci.forEach(u => mvUci(MT.g, u));
       MT.d = nd;
-      prevKey = null;
-    } catch (x) {}
+    } catch (x) {
+      if (MT.id !== d.id || mode !== 'match') return;
+      // Kein Netz: Der Zug steht wieder auf seinem Feld und lässt sich noch einmal ziehen. Kam er doch an, zeigt ihn die nächste Abfrage.
+      MT.g = new Chess();
+      d.uci.forEach(u => mvUci(MT.g, u));
+      MT.d = d;
+      MT.aus = true;
+    }
+    prevKey = null;
   }
   MT.busy = false;
   draw();
@@ -16715,7 +16741,9 @@ function gInit() {
 /* ===== Server-Modus: Meine Partien (Liste, Import, Speichern) ===== */
 const L={offset:0,total:0,source:'',busy:false,rows:[],show:3};
 async function api(path,opt){
- const r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}));
+ let r
+ try{r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}))}
+ catch(e){throw e.name==='AbortError'?e:new Error(T('sp.offline'))}
  if(r.status==401){location.href='login';throw new Error('nicht angemeldet')}
  const j=await r.json().catch(()=>({}));
  // 1.76.0: Statuscode mitgeben, damit Aufrufer Eingabefehler, Limits und fehlende Einrichtung unterscheiden.
@@ -16890,7 +16918,7 @@ function srvPendingInit(user){
   for(const key of Object.keys(localStorage)){
    if(!key.startsWith(L.pendingPrefix))continue
    const data=JSON.parse(localStorage.getItem(key))
-   if(data?.pgn&&!gameWrites.has(data.pgn))gameWrites.set(data.pgn,{key,data,error:T('game.noConfirmation')})
+   if(data?.pgn&&!gameWrites.has(data.pgn))gameWrites.set(data.pgn,{key,data,error:T('game.noConfirmation'),netz:true})
   }
  }catch(e){stErr(e)}
  srvPendingUI()
@@ -16916,6 +16944,8 @@ function srvStoreGame(data){
    return j
   }catch(e){
    item.error=e.message||T('game.noConfirmation')
+   item.netz=nrNetz(e)
+   if(item.netz)nrWarte()
    log('Speichern',item.error)
    if(view==='spiel')msg(T('game.unsaved',{n:gameWrites.size}),'bad')
    return null
@@ -16955,19 +16985,25 @@ async function srvAddCurrent(source,pgn,saved){
  await loadList(true)
 }
 async function srvUsage(){try{const j=await api('api/me');$('glogn').textContent=`Claude heute: ${j.claude.used}/${j.claude.limit} Anfragen · ${j.claude.tokens_in} Token rein · ${j.claude.tokens_out} Token raus`}catch(e){stErr(e)}}
+// auto: von selbst nur, was am Netz oder am Server lag. Was der Server ablehnt, wartet auf „Erneut speichern“.
+async function srvRetry(auto){
+ let n=0
+ for(const {data,error,netz,current,sending} of [...gameWrites.values()]){
+  if(!error||sending||(auto&&!netz))continue
+  const saved=await srvStoreGame(data)
+  if(!saved){if(auto)break;continue}
+  n++
+  srvShowSource(data.source)
+  if(data.source==='pgn'&&current===GV.fens)await srvAddCurrent(data.source,data.pgn,saved)
+ }
+ if(n||!auto)await loadList(true)
+}
 async function srvInit(){
  const retry=$('glpending').querySelector('button')
  retry.onclick=async()=>{
   retry.disabled=true
   try{
-   for(const {data,error,current} of [...gameWrites.values()]){
-    if(!error)continue
-    const saved=await srvStoreGame(data)
-    if(!saved)continue
-    srvShowSource(data.source)
-    if(data.source==='pgn'&&current===GV.fens)await srvAddCurrent(data.source,data.pgn,saved)
-   }
-   await loadList(true)
+   await srvRetry(false)
   }finally{retry.disabled=false}
  }
  $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide')
@@ -17472,16 +17508,25 @@ function hjSave() {
   if (window.__SERVER && typeof api == 'function') {
     clearTimeout(hjSaveT);
     const pending = setTimeout(async () => {
-      try {
-        const sent = JSON.stringify(HJ.s);
-        hjTake(await api('/api/hero', { method: 'PUT', body: JSON.stringify({ ...HJ.s, was: HJ.srv }) }), sent);
-      } catch (e) {
-        stErr(e);
-      } finally {
-        if (hjSaveT === pending) hjSaveT = 0;
-      }
+      await hjSend();
+      if (hjSaveT === pending) hjSaveT = 0;
     }, 700);
     hjSaveT = pending;
+  }
+}
+// ot-hero-offen merkt sich auch über ein Neuladen, dass hier noch etwas liegt, das der Server nicht kennt (32c-nachreichen.js).
+async function hjSend() {
+  const sent = JSON.stringify(HJ.s);
+  ls.set('ot-hero-offen', '1');
+  try {
+    const r = await api('/api/hero', { method: 'PUT', body: JSON.stringify({ ...HJ.s, was: HJ.srv }) });
+    // Vor hjTake: Das gleicht unter Umständen neu ab und soll dann nicht noch einmal schicken.
+    ls.set('ot-hero-offen', '0');
+    hjTake(r, sent);
+  } catch (e) {
+    if (nrNetz(e)) nrWarte();
+    else ls.set('ot-hero-offen', '0');
+    stErr(e);
   }
 }
 /* HJ.srv: Serverstand, auf dem dieses Fenster aufbaut. Hat inzwischen ein anderes Gerät gespeichert, führt der Server zusammen (Progress.php)
@@ -17576,7 +17621,17 @@ async function hjSync() {
     // Gleich viele Punkte, aber der Server ist neuer: Dort steckt schon, was andere Geräte dazugelernt haben.
     const fresher =
       h && (h.rst || 0) === (HJ.s.rst || 0) && sx(h) === sx(HJ.s) && !hjSaveT && (h.last || 0) > (HJ.s.last || 0);
-    if (h && typeof h == 'object' && ((h.rst || 0) > (HJ.s.rst || 0) || sx(h) > sx(HJ.s) || fresher)) {
+    const reset = h && (h.rst || 0) > (HJ.s.rst || 0);
+    // Zurückgesetzt wird überall, sonst brächte dieses Gerät die alten Eröffnungen und Endspiele wieder mit.
+    if (reset) {
+      ls.set('ot-lm', '{}');
+      ls.set('ot-endg', '{}');
+      ls.set('ot-hero-offen', '0');
+    }
+    // Hier liegt noch Ungesendetes: erst abschicken, der Server führt beides zusammen.
+    if (h && !hjSaveT && (h.rst || 0) === (HJ.s.rst || 0) && ls.get('ot-hero-offen', '0') === '1')
+      return await hjSend();
+    if (h && typeof h == 'object' && (reset || sx(h) > sx(HJ.s) || fresher)) {
       HJ.s = hjNorm(h);
       hjFix();
       ls.set('ot-hero', JSON.stringify(HJ.s));
@@ -20378,16 +20433,50 @@ function lpPull(v) {
 function stPush(k) {
   if (!window.__SERVER || typeof api != 'function') return;
   clearTimeout(stPushT[k]);
-  stPushT[k] = setTimeout(() => {
-    if (k === 'lp') return lpSend().catch(stErr);
-    let v = {};
+  stPushT[k] = setTimeout(() => stSend(k), 800);
+}
+async function stSend(k) {
+  try {
+    if (k === 'lp') await lpSend();
+    else {
+      // Erst dazunehmen, was ein anderes Gerät inzwischen gespeichert hat, dann schicken
+      stJoin(k, (await api('/api/state'))?.[k]);
+      const v = k === 'lm' ? lmGet() : egRes();
+      await api('/api/state', { method: 'PUT', body: JSON.stringify({ k, v }) });
+    }
+    NR.st.delete(k);
+  } catch (e) {
+    if (nrNetz(e)) {
+      NR.st.add(k);
+      nrWarte();
+    } else NR.st.delete(k);
+    stErr(e);
+  }
+}
+/* Eröffnungen (lm) und Endspiele (endg) vom Server in den eigenen Stand nehmen. true: Hier steht etwas, das der Server noch nicht hat. */
+function stJoin(k, server) {
+  const mine = k === 'lm' ? lmGet() : egRes(),
+    theirs = server || {},
+    merge = k === 'lm' ? ST_LEARNING.merge : ST_LEARNING.endgameMerge;
+  let changed = false,
+    ahead = false;
+  for (const id of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
+    const x = JSON.stringify(merge(mine[id], theirs[id]));
+    if (x !== JSON.stringify(theirs[id])) ahead = true;
+    if (x === JSON.stringify(mine[id])) continue;
+    mine[id] = JSON.parse(x);
+    changed = true;
+  }
+  if (changed) {
+    ls.set('ot-' + k, JSON.stringify(mine));
     try {
-      v = JSON.parse(ls.get(k == 'lm' ? 'ot-lm' : 'ot-endg', '{}')) || {};
+      if (k === 'lm') olNextPaint();
+      else if (view == 'endspiel') renderEnd();
     } catch (e) {
       stErr(e);
     }
-    api('/api/state', { method: 'PUT', body: JSON.stringify({ k, v }) }).catch(() => {});
-  }, 800);
+  }
+  return ahead;
 }
 async function stPull() {
   if (!window.__SERVER || typeof api != 'function') return;
@@ -20399,48 +20488,7 @@ async function stPull() {
   }
   if (!j) return;
   lpPull(j.lp);
-  const lm = lmGet(),
-    sl = j.lm || {};
-  let chg = false,
-    up = false;
-  for (const k of new Set([...Object.keys(lm), ...Object.keys(sl)])) {
-    const merged = ST_LEARNING.merge(lm[k], sl[k]);
-    if (JSON.stringify(merged) !== JSON.stringify(lm[k])) {
-      lm[k] = merged;
-      chg = true;
-    }
-    if (JSON.stringify(merged) !== JSON.stringify(sl[k])) up = true;
-  }
-  if (chg) {
-    ls.set('ot-lm', JSON.stringify(lm));
-    try {
-      olNextPaint();
-    } catch (e) {
-      stErr(e);
-    }
-  }
-  if (up) stPush('lm');
-  const R = egRes(),
-    sr = j.endg || {};
-  let ch2 = false,
-    up2 = false;
-  for (const k of new Set([...Object.keys(R), ...Object.keys(sr)])) {
-    const x = JSON.stringify(ST_LEARNING.endgameMerge(R[k], sr[k]));
-    if (x !== JSON.stringify(R[k])) {
-      R[k] = JSON.parse(x);
-      ch2 = true;
-    }
-    if (x !== JSON.stringify(sr[k])) up2 = true;
-  }
-  if (ch2) {
-    ls.set('ot-endg', JSON.stringify(R));
-    try {
-      if (view == 'endspiel') renderEnd();
-    } catch (e) {
-      stErr(e);
-    }
-  }
-  if (up2) stPush('endg');
+  for (const k of ['lm', 'endg']) if (stJoin(k, j[k])) stPush(k);
 }
 setTimeout(stPull, 1500);
 
@@ -20591,6 +20639,68 @@ function hjAiCtx() {
     return '';
   }
 }
+/* ================= Nachreichen =================
+   Was ohne Netz oder während eines Updates nicht ankam, geht von selbst raus, sobald der Server wieder antwortet: gelöste Rätsel (ot-post:<Konto>),
+   Spielstand, Lernstand und fertige Partien. Der Server zählt jedes Rätsel nur einmal, doppelt geschickt schadet also nicht. */
+const NR = { t: 0, n: 0, los: null, st: new Set() };
+// Ohne Statuscode kam keine Antwort. Ab 500 hat der Server gerade ein Problem oder ein Update läuft.
+const nrNetz = e => !e?.status || e.status >= 500;
+const nrKey = () => 'ot-post:' + encodeURIComponent(window.__NC?.uid || '');
+function nrList() {
+  try {
+    const l = JSON.parse(ls.get(nrKey(), '[]'));
+    return Array.isArray(l) ? l : [];
+  } catch (e) {
+    return [];
+  }
+}
+/* Ergebnis melden. Ohne Verbindung wird es gemerkt, die Antwort ist dann null. */
+async function nrPost(path, body) {
+  try {
+    return await api(path, { method: 'POST', body: JSON.stringify(body) });
+  } catch (e) {
+    if (!nrNetz(e)) throw e;
+    ls.set(nrKey(), JSON.stringify([...nrList(), { path, body }].slice(-50)));
+    nrWarte();
+    return null;
+  }
+}
+// Nächster Versuch: erst nach 15 Sekunden, dann immer seltener, höchstens alle fünf Minuten
+function nrWarte() {
+  NR.t ||= setTimeout(nrLos, Math.min(300000, 15000 * 2 ** NR.n++));
+}
+function nrLos() {
+  return (NR.los ||= nrSenden()
+    .catch(stErr)
+    .finally(() => (NR.los = null)));
+}
+async function nrSenden() {
+  if (!window.__SERVER || typeof api != 'function') return;
+  clearTimeout(NR.t);
+  NR.t = 0;
+  const post = nrList();
+  for (const x of post) {
+    try {
+      await api(x.path, { method: 'POST', body: JSON.stringify(x.body) });
+    } catch (e) {
+      if (nrNetz(e)) return nrWarte();
+      stErr(e);
+    }
+    const k = JSON.stringify(x);
+    ls.set(nrKey(), JSON.stringify(nrList().filter(y => JSON.stringify(y) !== k)));
+  }
+  if (post.length) soLoad();
+  // Jeder dieser Wege meldet sich bei einem neuen Fehler selbst wieder an.
+  if (ls.get('ot-hero-offen', '0') === '1' && HJ.synced && !hjSaveT) await hjSend();
+  for (const k of [...NR.st]) await stSend(k);
+  if (typeof srvRetry === 'function') await srvRetry(true);
+  if (!NR.t) NR.n = 0;
+}
+window.addEventListener('online', nrLos);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && NR.t) nrLos();
+});
+setTimeout(nrLos, 4000);
 /* ================= Weekly Mission, Errungenschaften ================= */
 const WM_T = {
   hang: {
@@ -22387,10 +22497,8 @@ async function soDone(ok) {
   if (p.daily) {
     const ms = TC.t0 ? Date.now() - TC.t0 : 0;
     try {
-      const r = await api('/api/daily', {
-        method: 'POST',
-        body: JSON.stringify({ ok, ms, help: !!(TC.help || TC.hinted) }),
-      });
+      // Der Tag geht mit: Kommt das Ergebnis erst morgen an, zählt es nicht für das nächste Rätsel.
+      const r = (await nrPost('/api/daily', { ok, ms, help: !!(TC.help || TC.hinted), date: p.daily })) || {};
       if (!r.already)
         hjToast(
           ok
@@ -22415,7 +22523,7 @@ async function soDone(ok) {
   }
   if (p.share) {
     try {
-      await api('/api/inbox/' + p.share + '/result', { method: 'POST', body: JSON.stringify({ ok }) });
+      await nrPost('/api/inbox/' + p.share + '/result', { ok });
     } catch (e) {
       stErr(e);
     }
@@ -43405,10 +43513,8 @@ async function tacDone(ok, from) {
   }
   let rr = null;
   try {
-    rr = await api('/api/tactics/result', {
-      method: 'POST',
-      body: JSON.stringify({ id: TC.p.id, ok, help: TC.help || TC.hinted, outcome: tacOutcome(ok), miss: !!TC.help }),
-    });
+    const b = { id: TC.p.id, ok, help: TC.help || TC.hinted, outcome: tacOutcome(ok), miss: !!TC.help };
+    rr = await nrPost('/api/tactics/result', b);
   } catch (e) {
     stErr(e);
   }
@@ -45168,6 +45274,7 @@ function charMove() {
           ? Object.assign({ moves, bot: c.bot }, CUST[c.id] && CUST[c.id].elo ? { elo: c.elo } : {})
           : { moves, elo: c.elo },
       ),
+      signal: AbortSignal.timeout?.(30000),
     })
       .then(j => {
         if (!active()) return;

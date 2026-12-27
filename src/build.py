@@ -247,7 +247,8 @@ app_css = "\n".join(css)
 # Kommentare und Einrückungen braucht der Browser nicht, das spart ein Siebtel der Ladezeit
 from knapp import knapp
 app_js, app_mehr = app_js[:app_js.index(MEHR_AN)] + app_js[app_js.index(MEHR_AB) + len(MEHR_AB):], app_js[app_js.index(MEHR_AN) + len(MEHR_AN):app_js.index(MEHR_AB)]
-app_js, app_mehr = knapp(app_js), knapp('"use strict";\n' + app_mehr)
+bau = hashlib.sha1((app_js + app_mehr).encode()).hexdigest()[:10]
+app_js, app_mehr = knapp(app_js.replace("__BAU__", bau)), knapp(f'"use strict";\nmehrPasst("{bau}");\n' + app_mehr)
 hm = hashlib.sha1(app_mehr.encode()).hexdigest()[:10]
 wr("js/st-mehr.js", app_mehr)
 hj = hashlib.sha1(app_js.encode()).hexdigest()[:10]

@@ -5,6 +5,9 @@
 - Teilen sich zwei Leute einen Browser, bleibt jeder Lernstand bei seinem Konto. Bisher konnte er ins andere rutschen, wenn sich niemand abgemeldet hatte.
 - **Partien gegen Freunde**: Der Server prüft jetzt selbst, ob ein Zug erlaubt ist und wann die Partie zu Ende ist.
 - **Tagesrätsel**: Wer „Meine Reise in der Rangliste zeigen“ ausschaltet, steht auch nicht mehr in der Tagesliste.
+- **Ohne Netz**: Gelöste Rätsel, dein Spielstand und fertige Partien gehen von selbst raus, sobald die Verbindung wieder da ist. Reißt sie mitten in einem Zug gegen einen Freund ab, kannst du ihn danach noch einmal ziehen. Bisher hing das Brett.
+- **Zwei Geräte**: Geübte Eröffnungen und Endspiele beider Geräte bleiben erhalten. „Fortschritt zurücksetzen“ gilt auch dafür auf allen Geräten.
+- Kommt ein Update, während die App lädt, lädt sie sich einmal neu und mischt nicht alte und neue Teile.
 - Rätsel, Herausforderungen und Meldungen lassen sich nur noch in vernünftiger Menge verschicken: 10 Rätsel, 20 Herausforderungen und 20 Meldungen je Stunde.
 
 ## 1.95.10 – 2026-12-27

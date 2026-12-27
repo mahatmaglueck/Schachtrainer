@@ -251,16 +251,25 @@ function hjSave() {
   if (window.__SERVER && typeof api == 'function') {
     clearTimeout(hjSaveT);
     const pending = setTimeout(async () => {
-      try {
-        const sent = JSON.stringify(HJ.s);
-        hjTake(await api('/api/hero', { method: 'PUT', body: JSON.stringify({ ...HJ.s, was: HJ.srv }) }), sent);
-      } catch (e) {
-        stErr(e);
-      } finally {
-        if (hjSaveT === pending) hjSaveT = 0;
-      }
+      await hjSend();
+      if (hjSaveT === pending) hjSaveT = 0;
     }, 700);
     hjSaveT = pending;
+  }
+}
+// ot-hero-offen merkt sich auch über ein Neuladen, dass hier noch etwas liegt, das der Server nicht kennt (32c-nachreichen.js).
+async function hjSend() {
+  const sent = JSON.stringify(HJ.s);
+  ls.set('ot-hero-offen', '1');
+  try {
+    const r = await api('/api/hero', { method: 'PUT', body: JSON.stringify({ ...HJ.s, was: HJ.srv }) });
+    // Vor hjTake: Das gleicht unter Umständen neu ab und soll dann nicht noch einmal schicken.
+    ls.set('ot-hero-offen', '0');
+    hjTake(r, sent);
+  } catch (e) {
+    if (nrNetz(e)) nrWarte();
+    else ls.set('ot-hero-offen', '0');
+    stErr(e);
   }
 }
 /* HJ.srv: Serverstand, auf dem dieses Fenster aufbaut. Hat inzwischen ein anderes Gerät gespeichert, führt der Server zusammen (Progress.php)
@@ -355,7 +364,17 @@ async function hjSync() {
     // Gleich viele Punkte, aber der Server ist neuer: Dort steckt schon, was andere Geräte dazugelernt haben.
     const fresher =
       h && (h.rst || 0) === (HJ.s.rst || 0) && sx(h) === sx(HJ.s) && !hjSaveT && (h.last || 0) > (HJ.s.last || 0);
-    if (h && typeof h == 'object' && ((h.rst || 0) > (HJ.s.rst || 0) || sx(h) > sx(HJ.s) || fresher)) {
+    const reset = h && (h.rst || 0) > (HJ.s.rst || 0);
+    // Zurückgesetzt wird überall, sonst brächte dieses Gerät die alten Eröffnungen und Endspiele wieder mit.
+    if (reset) {
+      ls.set('ot-lm', '{}');
+      ls.set('ot-endg', '{}');
+      ls.set('ot-hero-offen', '0');
+    }
+    // Hier liegt noch Ungesendetes: erst abschicken, der Server führt beides zusammen.
+    if (h && !hjSaveT && (h.rst || 0) === (HJ.s.rst || 0) && ls.get('ot-hero-offen', '0') === '1')
+      return await hjSend();
+    if (h && typeof h == 'object' && (reset || sx(h) > sx(HJ.s) || fresher)) {
       HJ.s = hjNorm(h);
       hjFix();
       ls.set('ot-hero', JSON.stringify(HJ.s));

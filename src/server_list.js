@@ -1,7 +1,9 @@
 /* ===== Server-Modus: Meine Partien (Liste, Import, Speichern) ===== */
 const L={offset:0,total:0,source:'',busy:false,rows:[],show:3};
 async function api(path,opt){
- const r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}));
+ let r
+ try{r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}))}
+ catch(e){throw e.name==='AbortError'?e:new Error(T('sp.offline'))}
  if(r.status==401){location.href='login';throw new Error('nicht angemeldet')}
  const j=await r.json().catch(()=>({}));
  // 1.76.0: Statuscode mitgeben, damit Aufrufer Eingabefehler, Limits und fehlende Einrichtung unterscheiden.
@@ -176,7 +178,7 @@ function srvPendingInit(user){
   for(const key of Object.keys(localStorage)){
    if(!key.startsWith(L.pendingPrefix))continue
    const data=JSON.parse(localStorage.getItem(key))
-   if(data?.pgn&&!gameWrites.has(data.pgn))gameWrites.set(data.pgn,{key,data,error:T('game.noConfirmation')})
+   if(data?.pgn&&!gameWrites.has(data.pgn))gameWrites.set(data.pgn,{key,data,error:T('game.noConfirmation'),netz:true})
   }
  }catch(e){stErr(e)}
  srvPendingUI()
@@ -202,6 +204,8 @@ function srvStoreGame(data){
    return j
   }catch(e){
    item.error=e.message||T('game.noConfirmation')
+   item.netz=nrNetz(e)
+   if(item.netz)nrWarte()
    log('Speichern',item.error)
    if(view==='spiel')msg(T('game.unsaved',{n:gameWrites.size}),'bad')
    return null
@@ -241,19 +245,25 @@ async function srvAddCurrent(source,pgn,saved){
  await loadList(true)
 }
 async function srvUsage(){try{const j=await api('api/me');$('glogn').textContent=`Claude heute: ${j.claude.used}/${j.claude.limit} Anfragen · ${j.claude.tokens_in} Token rein · ${j.claude.tokens_out} Token raus`}catch(e){stErr(e)}}
+// auto: von selbst nur, was am Netz oder am Server lag. Was der Server ablehnt, wartet auf „Erneut speichern“.
+async function srvRetry(auto){
+ let n=0
+ for(const {data,error,netz,current,sending} of [...gameWrites.values()]){
+  if(!error||sending||(auto&&!netz))continue
+  const saved=await srvStoreGame(data)
+  if(!saved){if(auto)break;continue}
+  n++
+  srvShowSource(data.source)
+  if(data.source==='pgn'&&current===GV.fens)await srvAddCurrent(data.source,data.pgn,saved)
+ }
+ if(n||!auto)await loadList(true)
+}
 async function srvInit(){
  const retry=$('glpending').querySelector('button')
  retry.onclick=async()=>{
   retry.disabled=true
   try{
-   for(const {data,error,current} of [...gameWrites.values()]){
-    if(!error)continue
-    const saved=await srvStoreGame(data)
-    if(!saved)continue
-    srvShowSource(data.source)
-    if(data.source==='pgn'&&current===GV.fens)await srvAddCurrent(data.source,data.pgn,saved)
-   }
-   await loadList(true)
+   await srvRetry(false)
   }finally{retry.disabled=false}
  }
  $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide')

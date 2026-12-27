@@ -1,4 +1,5 @@
 "use strict";
+mehrPasst("ee2c1871c5");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -2071,10 +2072,8 @@ return;
 }
 let rr = null;
 try {
-rr = await api('/api/tactics/result', {
-method: 'POST',
-body: JSON.stringify({ id: TC.p.id, ok, help: TC.help || TC.hinted, outcome: tacOutcome(ok), miss: !!TC.help }),
-});
+const b = { id: TC.p.id, ok, help: TC.help || TC.hinted, outcome: tacOutcome(ok), miss: !!TC.help };
+rr = await nrPost('/api/tactics/result', b);
 } catch (e) {
 stErr(e);
 }
@@ -3783,6 +3782,7 @@ c.bot
 ? Object.assign({ moves, bot: c.bot }, CUST[c.id] && CUST[c.id].elo ? { elo: c.elo } : {})
 : { moves, elo: c.elo },
 ),
+signal: AbortSignal.timeout?.(30000),
 })
 .then(j => {
 if (!active()) return;
