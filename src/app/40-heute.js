@@ -829,7 +829,7 @@ function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', reihe
    Die Karten darunter bleiben ohne Knöpfe. Ist alles geschafft, steht hier nur das. */
 function tdKopfHTML(tasks, first) {
   if (!first) return `<p class="tdsub">${esc(tasks.length ? T('today.alldone') : '')}</p>`;
-  return `<p class="tdsub"${tdHandy() ? ' id="tdnext"' : ''}>${esc([first.t, tdTaskMin(first)].filter(Boolean).join(' · '))}</p><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
+  return `<p class="tdsub"><span${tdHandy() ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
 }
 function tdRender() {
   const el = $('today');
