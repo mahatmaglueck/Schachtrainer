@@ -7,6 +7,7 @@ const BL = {
   ids: [
     'spKreise',
     'ocard',
+    'spAlt',
     'bdTool',
     'mtTools',
     'mtchat',

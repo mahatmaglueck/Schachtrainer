@@ -352,7 +352,7 @@ body .bdBack.hide{display:none}
 #bdTitle ~ #trainingLabel:empty,body:has(#bdTitle) .bwrap>:is(.otop,.zeval){display:none}
 body.brett2 .bdHead{max-width:var(--bk,560px);margin-left:0}
 /* Die linke Achse aus der Mitte herausrechnen. Chessground rastert in acht Feldern. */
-body.tacticView .bwrap>.bbox{left:calc(var(--axis) / -2)}
+body.tacticView .bwrap>.bbox{translate:calc(var(--axis) / -2)}
 @supports (width:round(down,100%,8px)){
  body.tacticView .bwrap>.bbox{--squares:round(down,calc(100% - var(--axis)),8px)}
  body.tacticView #board.cgb{width:calc(var(--squares) + var(--axis));margin-inline:auto}

@@ -95,6 +95,7 @@ function setMode(m, keepSide, practice) {
           });
           if (R.notes && R.owner === (window.__NC?.uid || ''))
             game.__notes = botValidNotes(R.notes, game.history().length);
+          if (R.owner === (window.__NC?.uid || '')) game.__alt = svLesen(R.alt);
           if (R.ck && CK.tc == R.tc) {
             if (Array.isArray(R.times)) game.__times = R.times.slice(0, R.m.length);
             CK.t = R.ck;
@@ -211,6 +212,7 @@ function spSave() {
         ck: { w: ckLeft('w'), b: ckLeft('b') },
         tc: CK.tc,
         say: SP.say || '',
+        alt: svSichern(),
         rv: typeof RV != 'undefined' && RV.active == SP.c ? 1 : 0,
         rvb: typeof RV != 'undefined' && RV.id == SP.c ? RV.b : 0,
         ts: Date.now(),

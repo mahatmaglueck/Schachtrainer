@@ -395,7 +395,7 @@ function coTypeScan() {
   if (NOMO) return;
   const all = [...document.querySelectorAll('.cotx,.obtx')];
   all.forEach(b => {
-    if (b.dataset.typing || !b.offsetParent) return;
+    if (b.dataset.typing || !b.offsetParent || b.closest('#spAlt')) return;
     const ps = [...b.querySelectorAll(':scope>p')];
     if (!ps.length) return;
     const sig = ps.map(p => p.textContent).join('|'),

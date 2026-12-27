@@ -1,12 +1,14 @@
 # Changelog
 
-## 1.93.0 – 2026-12-26
+## 1.93.0 – 2026-12-27
 
 - Echtes Brett: Steht eine Figur falsch, siehst du das jetzt auf dem Bildschirm. Rot ist sie dort, wo sie gerade steht, golden das Feld, auf das sie gehört, und ein Pfeil verbindet beide. Darunter steht der Weg in Worten.
 - Echtes Brett: Der dunkle Bildschirm liegt jetzt auf dem Knopf oben rechts. Ein Klick zeigt nur das Brett, der zweite macht dunkel, ein Tipp führt zurück. Der Mond in den runden Knöpfen entfällt. Steht im Dunkeln eine Figur falsch, wird das Logo dort rot und bekommt ein Ausrufezeichen.
 - Echtes Brett: Neben Chessnut stehen jetzt Millennium (ChessLink, eONE) und Square Off (Pro, Kingdom Set) zur Wahl. Sie sind nach öffentlichen Beschreibungen gebaut und noch an keinem echten Brett ausprobiert. Deshalb steht „ungeprüft“ dabei. Geprüft ist bisher das Chessnut Go.
 - Square Off meldet nur, welche Felder besetzt sind. Beim Schlagen nimmst du deshalb die fremde Figur vom Feld, bevor deine dort steht. Eine Umwandlung wird auf diesem Brett immer eine Dame.
 - Echtes Brett: Endet die Partie mit dem Zug des Gegners, etwa durch Matt, leuchtet auch dieser letzte Zug.
+- Am Handy und am hochkanten Tablet bleibt das Brett jetzt stehen, wenn du scrollst. Die Sprechblasen gleiten dahinter weg. Am Rechner steht es neben den Sprechblasen still. Tippst du in ein Feld, macht das Brett Platz für die Tastatur. Auf sehr kleinen Bildschirmen scrollt es weiter mit.
+- Im Spiel gegen Bots und in den Minispielen verschwindet keine Sprechblase mehr von selbst. Was Gegner und Trainer früher gesagt haben, steht darunter, das Neueste oben, mit der Zugnummer. Weg geht es nur über das ✕. Auch in einer fortgesetzten Partie ist alles noch da.
 - Geschichten: Das Titelbild bleibt beim Lesen oben stehen, und der Text gleitet ganz langsam dahinter weg. Wer selbst scrollt, übernimmt.
 - Geschichten: Tippe auf einen Absatz, und ab dort wird vorgelesen. Ein Tonzeichen zeigt die Stelle, der Text wandert mit der Stimme mit. Noch ein Tipp macht Pause.
 - „Spielen“: Ganz oben stehen jetzt deine offenen Partien, jede mit ihrer Stellung. Zuerst die, in denen du am Zug bist, dann die angefangene Botpartie, dann die, in denen du wartest. Auch Einladungen stehen dort. Ist nichts offen, fehlt die Reihe.
@@ -15,6 +17,7 @@
 - „Spielen“: Die Reihe „Gegner“ ist immer da. Bisher fehlte sie, bis man in der Reise weit genug war. Freunde herausfordern geht jetzt von Anfang an.
 - Kommst du aus einer Partie zurück und forderst gleich den Nächsten heraus, ist das Suchfeld wieder da.
 - Vom Brett zurück auf „Spielen“ landest du am Rechner wieder genau an der alten Stelle.
+- Beim Nachspielen einer Partie steht in der Zugleiste wieder „Start“ statt eines Kürzels.
 - Läuft eine Uhr ab, endet die Partie jetzt remis, wenn der andere gar nicht mehr mattsetzen kann, zum Beispiel nur noch mit dem König.
 
 ## 1.92.2 – 2026-12-26
