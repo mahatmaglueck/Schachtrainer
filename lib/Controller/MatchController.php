@@ -9,6 +9,7 @@ use OCA\Schachtrainer\Service\Matches;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\DataDisplayResponse;
 use OCP\AppFramework\Http\JSONResponse;
@@ -59,6 +60,7 @@ class MatchController extends Controller {
 	}
 
 	#[NoAdminRequired]
+	#[UserRateLimit(limit: 20, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/matches')]
 	public function create(): JSONResponse {
 		$b = $this->body();
@@ -142,7 +144,7 @@ class MatchController extends Controller {
 		}
 		$b = $this->body();
 		try {
-			return new JSONResponse($this->matches->move($m, $this->uid, (string)($b['uci'] ?? ''), (int)($b['n'] ?? -1), (string)($b['fen'] ?? ''), is_array($b['end'] ?? null) ? $b['end'] : null));
+			return new JSONResponse($this->matches->move($m, $this->uid, (string)($b['uci'] ?? ''), (int)($b['n'] ?? -1)));
 		} catch (\DomainException $e) {
 			return $this->err(409, $e->getMessage());
 		} catch (\Throwable $e) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.11 – 2026-12-27
+
+- Teilen sich zwei Leute einen Browser, bleibt jeder Lernstand bei seinem Konto. Bisher konnte er ins andere rutschen, wenn sich niemand abgemeldet hatte.
+- **Partien gegen Freunde**: Der Server prüft jetzt selbst, ob ein Zug erlaubt ist und wann die Partie zu Ende ist.
+- **Tagesrätsel**: Wer „Meine Reise in der Rangliste zeigen“ ausschaltet, steht auch nicht mehr in der Tagesliste.
+- Rätsel, Herausforderungen und Meldungen lassen sich nur noch in vernünftiger Menge verschicken: 10 Rätsel, 20 Herausforderungen und 20 Meldungen je Stunde.
+
 ## 1.95.10 – 2026-12-27
 
 - Drei Zwischenfenster sind weg. **Neue Partie**: Du tippst auf „Spielen“ und spielst, mit der Farbe und Zeit von der Karte. **Elektronisches Brett**: Der Bluetooth-Kreis verbindet sofort und klappt danach daneben auf, mit Lichter testen, Protokoll kopieren und Trennen. **Exportieren**: „PGN kopieren“ und die Pfeile sind Kreise am Brett, die Lichess-Studie steht bei „Eröffnungen“.

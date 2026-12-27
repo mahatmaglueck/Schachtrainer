@@ -298,10 +298,6 @@ async function mtZug(u) {
   if (!d || d.status != 'active' || !d.myTurn || MT.busy) return;
   const t = new Chess(MT.g.fen());
   if (!mvUci(t, u)) return;
-  let end = null;
-  if (t.in_checkmate()) end = { result: d.my == 'w' ? '1-0' : '0-1', reason: 'mate' };
-  else if (t.in_stalemate()) end = { result: '1/2-1/2', reason: 'stalemate' };
-  else if (t.in_draw() || t.in_threefold_repetition()) end = { result: '1/2-1/2', reason: 'draw' };
   const n0 = MT.g.history().length;
   mvUci(MT.g, u);
   MT.busy = true;
@@ -311,7 +307,7 @@ async function mtZug(u) {
   try {
     const nd = await api('/api/matches/' + d.id + '/move', {
       method: 'POST',
-      body: JSON.stringify({ uci: u, n: n0, fen: t.fen(), end }),
+      body: JSON.stringify({ uci: u, n: n0 }),
     });
     if (MT.id !== d.id || mode !== 'match') return;
     MT.d = nd;

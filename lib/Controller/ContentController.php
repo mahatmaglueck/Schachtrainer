@@ -6,6 +6,7 @@ use OCA\Schachtrainer\AppInfo\Application;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\Group\ISubAdmin;
 use OCP\IDBConnection;
@@ -53,6 +54,7 @@ final class ContentController extends Controller {
   return $this->response(['groups'=>$read,'items'=>$items,'manage'=>$admin||count($write)>0]);
  }
  #[NoAdminRequired]
+ #[UserRateLimit(limit:20,period:3600)]
  #[FrontpageRoute(verb:'POST',url:'/api/content')]
  public function report(string $scope,string $fen,string $move,string $text,string $version): JSONResponse {
   [$read]=$this->scopes();

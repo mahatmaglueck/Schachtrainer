@@ -7,11 +7,11 @@ namespace OCA\Schachtrainer\Service;
 final class PgnPosition {
 	private const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
-	private static function square(string $name): int {
+	public static function square(string $name): int {
 		return ord($name[0]) - 97 + 8 * ((int)$name[1] - 1);
 	}
 
-	private static function reaches(array $board, int $from, int $to, bool $take): bool {
+	public static function reaches(array $board, int $from, int $to, bool $take): bool {
 		$x = $to % 8 - $from % 8;
 		$y = intdiv($to,8) - intdiv($from,8);
 		$dx = abs($x);
@@ -44,7 +44,7 @@ final class PgnPosition {
 		return true;
 	}
 
-	private static function safe(array $b, bool $white): bool {
+	public static function safe(array $b, bool $white): bool {
 		$king = array_search($white ? 'K' : 'k', $b, true);
 		if ($king === false) return false;
 		foreach ($b as $sq=>$p) {

@@ -9,6 +9,7 @@ use OCA\Schachtrainer\Service\Puzzles;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IConfig;
 use OCP\IDBConnection;
@@ -95,6 +96,10 @@ class SocialController extends Controller {
 			if (!is_array($d) || ($d['d'] ?? '') !== $day || !$this->visible((string)$r['userid'])) {
 				continue;
 			}
+			// „Meine Reise in der Rangliste zeigen“ gilt auch hier.
+			if ($r['userid'] !== $this->uid && ($this->pref((string)$r['userid'], 'hero')['pub'] ?? true) === false) {
+				continue;
+			}
 			$board[] = ['name' => $this->name((string)$r['userid']), 'me' => $r['userid'] === $this->uid, 'ok' => (bool)($d['ok'] ?? false),
 				'help' => (bool)($d['help'] ?? false), 'ms' => (int)($d['ms'] ?? 0), 'streak' => (int)($d['streak'] ?? 0)];
 		}
@@ -138,6 +143,7 @@ class SocialController extends Controller {
 	}
 
 	#[NoAdminRequired]
+	#[UserRateLimit(limit: 10, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/share')]
 	public function share(array $to = [], string $fen = '', string $moves = '', string $note = ''): JSONResponse {
 		$to = array_values(array_unique(array_filter(array_map('strval', $to), fn ($u) => $u !== $this->uid && $this->visible($u))));

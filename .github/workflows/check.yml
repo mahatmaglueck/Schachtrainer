@@ -73,6 +73,10 @@ jobs:
         run: php tests/calendar.php && php tests/progress.php
       - name: Nutzer gelöscht, Daten weg
         run: php tests/user_deleted.php
+      - name: Partien zwischen Freunden, der Server kennt die Regeln selbst
+        run: node tests/zugregeln.cjs > /tmp/zugregeln.json && php tests/zugregeln.php < /tmp/zugregeln.json
+      - name: Tagesliste und Grenzen beim Verschicken
+        run: php tests/miteinander.php
       - name: Freigabe von Lichess verschlüsselt je Benutzer
         run: php tests/lichess.php
       - name: Neue Adressen nach dem Einspielen derselben Version

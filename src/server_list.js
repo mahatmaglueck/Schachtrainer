@@ -5,6 +5,7 @@ async function api(path,opt){
  if(r.status==401){location.href='login';throw new Error('nicht angemeldet')}
  const j=await r.json().catch(()=>({}));
  // 1.76.0: Statuscode mitgeben, damit Aufrufer Eingabefehler, Limits und fehlende Einrichtung unterscheiden.
+ if(r.status===429)throw Object.assign(new Error(T('limit.wait')),{status:429});
  if(!r.ok)throw Object.assign(new Error(j.detail||j.message||('Fehler '+r.status)),{status:r.status});
  return j;
 }

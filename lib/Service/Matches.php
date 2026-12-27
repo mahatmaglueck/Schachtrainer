@@ -22,8 +22,7 @@ class Matches {
 	public const OPEN = '*';
 	/** Platz eines gelöschten Nutzers (UserDeletedListener). Wie „*“ kein erlaubter Name in Nextcloud. */
 	public const GONE = '?';
-	private const UCI = '/^[a-h][1-8][a-h][1-8][qrbn]?$/';
-	private const FEN = '#^[pnbrqkPNBRQK1-8/]{15,90} [wb] [KQkq-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#';
+	private const UCI = '/^[a-h][1-8][a-h][1-8][qrbn]?$/D';
 
 	public function __construct(
 		private IDBConnection $db,
@@ -204,7 +203,7 @@ class Matches {
 	}
 
 	/** Zug speichern. $n = Zahl der Züge vor diesem Zug (Schutz gegen doppelte oder veraltete Züge). */
-	public function move(array $m, string $uid, string $uci, int $n, string $fen, ?array $end): array {
+	public function move(array $m, string $uid, string $uci, int $n): array {
 		if ($m['status'] !== 'active') {
 			throw new \DomainException('Die Partie ist beendet.');
 		}
@@ -215,15 +214,15 @@ class Matches {
 		if ($n !== count($mv)) {
 			throw new \DomainException('Die Partie hat sich geändert – bitte neu laden.');
 		}
-		if (!preg_match(self::UCI, $uci) || !preg_match(self::FEN, $fen)) {
+		if (!preg_match(self::UCI, $uci)) {
 			throw new \InvalidArgumentException('Ungültiger Zug');
 		}
 		$mv[] = $uci;
-		$set = ['uci' => implode(' ', $mv), 'fen' => $fen, 'updated' => time()];
-		if ($end && in_array($end['result'] ?? '', ['1-0', '0-1', '1/2-1/2'], true)) {
-			$set['status'] = 'done';
-			$set['result'] = $end['result'];
-			$set['reason'] = in_array($end['reason'] ?? '', ['mate', 'stalemate', 'draw'], true) ? $end['reason'] : 'draw';
+		// Stellung und Ergebnis rechnet der Server selbst. Was der Browser behauptet, zählt nicht.
+		$now = MatchRules::play($mv);
+		$set = ['uci' => implode(' ', $mv), 'fen' => $now['fen'], 'updated' => time()];
+		if ($now['end']) {
+			$set += ['status' => 'done'] + $now['end'];
 		}
 		if (($m['draw_side'] ?? '-') !== ($m['white'] === $uid ? 'w' : 'b')) {
 			$set['draw_side'] = '-';
