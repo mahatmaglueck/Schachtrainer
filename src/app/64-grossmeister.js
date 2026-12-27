@@ -1044,6 +1044,12 @@ function gmFrame(r) {
   $('olabel').textContent = gmName(r.d.white) + ' – ' + gmName(r.d.black);
   $('preprow').classList.add('hide');
 }
+// Kreise für Großmeisterpartien und KI-Erklärung: [Kennung, Textschlüssel, Hauptknopf]
+const GM_ZEICHEN = { gmAi: 'sparkle', gmShow: 'eye', gmKeep: 'archive', aiPgnCopy: 'link', aiLeave: 'undo' };
+function gmTaten(r, L, tat) {
+  r.taten = L.map(([id, wort, gold]) => ({ k: id, id, gold, ic: GM_ZEICHEN[id], t: T(wort), f: el => tat[id](el) }));
+  krPaint();
+}
 function gmCard() {
   const r = GMR;
   if (r.study) {
@@ -1062,14 +1068,19 @@ function gmCard() {
   const p = t => '<p>' + esc(t) + '</p>',
     hint = t => '<p class="hint">' + esc(t) + '</p>',
     h = t => '<h4 class="ngl" tabindex="-1">' + esc(t) + '</h4>';
-  const act = (...b) => '<div class="rnActions">' + b.filter(Boolean).join('') + '</div>';
+  // Knöpfe stehen in der runden Reihe unter dem Brett (gmTaten).
+  let taten = [];
+  const act = (...b) => {
+    taten = b.filter(Boolean);
+    return '';
+  };
   let body = '';
   if (s === 'prep') body = '<p role="status">' + esc(T('gm.prep', { p: r.pct || 0 })) + '</p>';
   else if (s === 'intro')
     body =
       h([d.event, gmWhen(d.date)].filter(Boolean).join(' · ')) +
       p(total ? gmT(r, 'intro', { n, k: total }) : T('gp.nokey')) +
-      act(rnButton('gmNext', 'gm.start', true), rnButton('gmAi', 'ai.title')) +
+      act(['gmNext', 'gm.start', true], ['gmAi', 'ai.title']) +
       hint(source);
   else if (s === 'run') body = hint(T('gm.run'));
   else if (s === 'ask' || s === 'think')
@@ -1078,13 +1089,13 @@ function gmCard() {
       p(T('gm.ask')) +
       (s === 'think'
         ? '<p class="hint" role="status">' + esc(T('own.check')) + '</p>'
-        : hint(T(r.keys[r.k].err ? 'think.step1' : 'think.q4')) + act(rnButton('gmShow', 'gm.show')));
+        : hint(T(r.keys[r.k].err ? 'think.step1' : 'think.q4')) + act(['gmShow', 'gm.show']));
   else if (s === 'told')
     body =
       h(r.told.head) +
       (r.told.reply ? p(r.told.reply) : '') +
       r.told.out.map(p).join('') +
-      act(rnButton('gmNext', 'gm.next', true), rnButton('gmAi', 'ai.title')) +
+      act(['gmNext', 'gm.next', true], ['gmAi', 'ai.title']) +
       hint(gmT(r, 'auto', { n }));
   else
     body =
@@ -1095,9 +1106,9 @@ function gmCard() {
       esc(gmRule(r)) +
       '</p>' +
       act(
-        rnButton('gmAgain', 'gm.again', true),
-        rnButton('gmAi', 'ai.title'),
-        window.__NC && r.gid && !r.kept && Object.keys(r.notes).length ? rnButton('gmKeep', 'gm.keep') : '',
+        ['gmAgain', 'gm.again', true],
+        ['gmAi', 'ai.title'],
+        window.__NC && r.gid && !r.kept && Object.keys(r.notes).length ? ['gmKeep', 'gm.keep'] : '',
       ) +
       '<p class="hint" role="status">' +
       esc(r.msg || '') +
@@ -1108,10 +1119,8 @@ function gmCard() {
         : esc(source)) +
       '</p>';
   $('otext').innerHTML = '<section id="gmPanel">' + body + '</section>';
-  const on = (id, f) => {
-    const b = $(id);
-    if (b) b.onclick = () => f(b);
-  };
+  const tat = {},
+    on = (id, f) => (tat[id] = f);
   on('gmNext', gmRun);
   on('gmAi', () => aiOpen(aiFromGm(r)));
   on('gmShow', () => gmAnswer(null));
@@ -1121,4 +1130,5 @@ function gmCard() {
     r.max = 0;
     gmRun();
   });
+  gmTaten(r, taten, tat);
 }

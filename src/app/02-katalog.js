@@ -168,9 +168,6 @@ function pickOpen(o) {
   repLabel();
   document.body.classList.toggle('picking', !!o);
   $('pickbody').classList.toggle('hide', !o);
-  $('picksum').classList.toggle('hide', o);
-  const d = DATA[W];
-  $('picksumtx').textContent = `${d.label} ${d.name} → ${line.name}`;
 }
 
 /* ---------- Bestätigung (Mensch entscheidet) ---------- */

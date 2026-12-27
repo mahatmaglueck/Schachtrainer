@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.94.0 – 2026-12-27
+
+- Eröffnungen, Gegnervorbereitung, Endspiele und Nachspielen: Unter dem Brett steht kein Menü mehr. Alles steckt in den runden Knöpfen, am Handy hinter ⋯. Der goldene Knopf für den nächsten Schritt bleibt immer zu sehen.
+- Eröffnungen: „Selbst ziehen“, deine Farbe und „Dein Repertoire“ sind runde Knöpfe. Das Repertoire öffnet sich direkt unter der Reihe und zeigt als kleine Zahl, wie viel heute zur Wiederholung ansteht.
+- Gegner vorbereiten: „Lernen · Üben“ zeigt alle Übungen gegen diesen Gegner auf einen Blick. Sein Gesicht führt zum Profil, daneben wechselst du den Gegner oder spielst gleich gegen ihn.
+- Endspiele: „So geht es“ ist ein runder Knopf. Der Schritt, der gerade dran ist, wandert beim Ziehen mit.
+
 ## 1.93.0 – 2026-12-27
 
 - Echtes Brett: Steht eine Figur falsch, siehst du das jetzt auf dem Bildschirm. Rot ist sie dort, wo sie gerade steht, golden das Feld, auf das sie gehört, und ein Pfeil verbindet beide. Darunter steht der Weg in Worten.

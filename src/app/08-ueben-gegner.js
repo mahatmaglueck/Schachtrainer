@@ -109,6 +109,7 @@ function renderTrainList() {
       b =>
         (b.onclick = () => {
           const k = b.dataset.t;
+          ksZu();
           if (k == 'explore') prepExplore();
           else if (k.startsWith('quiz')) startQuiz(k.split(':')[1]);
           else if (k.startsWith('rep')) startRep(k.split(':')[1]);
@@ -308,10 +309,7 @@ function prepCard() {
         SAMPLE && PR.data
           ? `<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`
           : '';
-    const here = h.length
-      ? `<button type="button" class="btn pri pqplay" id="pqplay">Ab hier gegen ${esc(c.n)} spielen</button>`
-      : '';
-    tx = `<div class="cobub one" data-ui="flush-left"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`;
+    tx = `<div class="cobub one" data-ui="flush-left"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${ask}</div></div>`;
   }
   $('onum').textContent = num;
   $('olabel').textContent = lb;
@@ -344,15 +342,9 @@ function prepCard() {
         );
     }
   }
+  // Was man hier tun kann, steht in den Kreisen (ksGegner).
   extRow('Trainer fragen', 'Spielen ab hier');
-  if (CO.on && PR.data) {
-    $('preprow').classList.add('hide');
-    if ($('pqplay'))
-      $('pqplay').onclick = e => {
-        e.stopPropagation();
-        prepB();
-      };
-  }
+  $('preprow').classList.add('hide');
 }
 function prepPush(u) {
   if (mvUci(PR.g, u)) {
@@ -981,67 +973,14 @@ function prepSummary() {
 function prepGreet() {
   renderPrepInfo();
   const c = PR.c,
-    co = coach(),
-    st = PR.greet,
-    both = hasCol('w') && hasCol('b');
-  let q, btns;
-  if (st == 1) {
-    q = `Möchtest du typische Züge lernen oder dagegen üben?`;
-    btns = [
-      ['l', 'Lernen', 1],
-      ['u', 'Üben', 0],
-    ];
-  } else {
-    q = `Welche Farbe hat ${esc(c.n)}?`;
-    btns = [
-      ...(hasCol('w') ? [['w', `${esc(c.n)} hat Weiß`, 1]] : []),
-      ...(hasCol('b') ? [['b', `${esc(c.n)} hat Schwarz`, 0]] : []),
-      ['x', '← Zurück', 0],
-    ];
-  }
+    co = coach();
   const body =
-    `<p>${st == 1 ? esc(co.intro.replace('{n}', c.n)) + ' ' : ''}${st == 1 ? prepSummary() : ''}</p>`.replace(
-      '<p></p>',
-      '',
-    ) +
-    `<p>${q}</p><div class="cobtns">${btns.map(([k, t, pri]) => `<button class="btn${pri ? ' pri' : ''}" data-cta="${k}">${t}</button>`).join('')}</div>` +
-    (st == 1 ? `<details class="cdet"><summary>Alle Zahlen</summary>${$('prepinfo').innerHTML}</details>` : '');
+    `<p>${esc(co.intro.replace('{n}', c.n))} ${prepSummary()}</p>` +
+    `<details class="cdet"><summary>Alle Zahlen</summary>${$('prepinfo').innerHTML}</details>`;
   return CO.on ? body : `<div class="pgreet">${body}</div>`;
 }
 function bindGreet() {
-  const el = $('otext');
-  bindRep(el);
-  el.querySelectorAll('[data-cta]').forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        const k = b.dataset.cta;
-        if (k == 'l' || k == 'u') {
-          PR.gact = k;
-          const cols = ['w', 'b'].filter(hasCol);
-          if (cols.length == 1) {
-            go(cols[0]);
-            return;
-          }
-          PR.greet = 2;
-          draw();
-          return;
-        }
-        if (k == 'x') {
-          PR.greet = 1;
-          draw();
-          return;
-        }
-        go(k);
-      }),
-  );
-  function go(his) {
-    PR.greet = 0;
-    if (PR.gact == 'l') startQuiz(his);
-    else startRep(his == 'w' ? 'b' : 'w');
-    renderGegner();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  bindRep($('otext'));
 }
 function repVsHim() {
   if (!PR.data) return '';

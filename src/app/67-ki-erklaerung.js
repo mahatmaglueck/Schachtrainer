@@ -620,23 +620,23 @@ function aiCard(r) {
     h = t => '<h4 class="ngl" tabindex="-1">' + esc(t) + '</h4>',
     p = t => '<p>' + esc(t) + '</p>',
     mark = '<p class="hint aiMark">' + icon('warn') + ' ' + esc(T('ai.mark')) + '</p>';
-  let body;
+  let body, taten, weiter;
   if (r.vr) {
     const v = s.vars[r.vr.k];
     body =
-      h(aiFrom(v)) +
-      '<p><b>' +
-      esc(sanNum(r.fens[v.i], v.san)) +
-      '</b></p>' +
-      (v.text ? p(v.text) + mark : '') +
-      '<div class="rnActions">' +
-      rnButton('aiVarBack', 'ai.varback', true) +
-      '</div>';
+      h(aiFrom(v)) + '<p><b>' + esc(sanNum(r.fens[v.i], v.san)) + '</b></p>' + (v.text ? p(v.text) + mark : '') + '';
+    taten = [['aiVarBack', 'ai.varback', true]];
   } else {
     const vars = s.vars.map((v, k) => ({ ...v, k })).filter(v => v.i === r.i - 1),
       next = [...new Set([...Object.keys(s.notes).map(Number), ...s.vars.map(v => v.i + 1)])]
         .sort((a, b) => a - b)
         .find(i => i > r.i);
+    weiter = next;
+    taten = [
+      ['aiPgnCopy', 'ai.pgn'],
+      r.before && ['aiLeave', 'ai.leave'],
+      next !== undefined && ['aiNext', 'ai.next', true],
+    ].filter(Boolean);
     body =
       h(r.labels[r.i]) +
       (s.notes[r.i] ? p(s.notes[r.i]) : '<p class="hint">' + esc(T('ai.nonote')) + '</p>') +
@@ -654,13 +654,6 @@ function aiCard(r) {
             '</small></button>',
         )
         .join('') +
-      '<div class="rnActions">' +
-      (next !== undefined
-        ? '<button type="button" class="btn pri" data-ainext="' + next + '">' + esc(T('ai.next')) + '</button>'
-        : '') +
-      rnButton('aiPgnCopy', 'ai.pgn') +
-      (r.before ? rnButton('aiLeave', 'ai.leave') : '') +
-      '</div>' +
       (s.end < r.uci.length ? '<p class="hint">' + esc(T('ai.short', { m: r.labels[s.end] })) + '</p>' : '') +
       (s.bad ? '<p class="hint">' + esc(T('ai.bad', { n: s.bad })) + '</p>' : '') +
       '<p class="hint" role="status" id="aiMsg">' +
@@ -678,19 +671,17 @@ function aiCard(r) {
         gmFocus();
       }),
   );
-  el.querySelectorAll('[data-ainext]').forEach(
-    b =>
-      (b.onclick = () => {
-        gmGo(+b.dataset.ainext);
-        $('gmPanel').querySelector('[data-ainext]')?.focus({ preventScroll: true }) || gmFocus();
-      }),
-  );
-  if ($('aiVarBack')) $('aiVarBack').onclick = () => aiVarGo('f');
-  if ($('aiLeave')) $('aiLeave').onclick = () => aiLeave(r);
-  if ($('aiPgnCopy'))
-    $('aiPgnCopy').onclick = () =>
+  gmTaten(r, taten, {
+    aiVarBack: () => aiVarGo('f'),
+    aiLeave: () => aiLeave(r),
+    aiNext: () => {
+      gmGo(weiter);
+      if (!$('aiNext')) gmFocus();
+    },
+    aiPgnCopy: () =>
       aiCopy(aiPgn(r.G, s), null, t => {
         r.msg = t;
         if ($('aiMsg')) $('aiMsg').textContent = t;
-      });
+      }),
+  });
 }
