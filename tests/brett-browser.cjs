@@ -49,7 +49,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
   // Ohne Brett ist die Fehlermeldung eine Seite mit Rückweg
   await p.evaluate(()=>rnError());assert.ok(await p.locator('#rnError.pg').isVisible());assert.equal(await open(),0)
-  await p.locator('#rnError [data-x]').click();assert.ok(await p.locator('#tdgo').isVisible())
+  await p.locator('#rnError [data-x]').click();assert.ok(await p.locator('#tdLos').isVisible())
 
   // Chat: zweiter Druck und Escape schließen, der Fokus kehrt zurück
   await p.evaluate(()=>{SAMPLE=async()=>({text:'Schau auf den Bauern.'})})
