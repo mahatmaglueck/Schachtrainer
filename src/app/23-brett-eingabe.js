@@ -451,8 +451,9 @@ function gInit() {
     if (Z.st == 'view' && e.key == 'ArrowRight') goPos(Z.i + 1);
     if (Z.st == 'view' && e.key == 'ArrowLeft') goPos(Z.i - 1);
   });
-  const last = ls.get('ot-lastpgn', '');
-  if (last && !loadGame(last)) {
-    GV.showImport = false;
-  }
+  // Die zuletzt geöffnete Partie wartet auf den zweiten Teil des Programms (00-nachladen.js): Er liest ihre Notizen und Uhren.
+  mehrDanach(() => {
+    const last = ls.get('ot-lastpgn', '');
+    if (last && !GV.loaded && !loadGame(last)) GV.showImport = false;
+  });
 }

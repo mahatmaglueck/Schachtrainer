@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.1 – 2026-12-27
+
+- Behoben: Wer schon einmal eine Partie geöffnet hatte, sah seit 1.95.0 nur noch das Startbild. „Heute“ kommt jetzt wieder sofort, die letzte Partie lädt danach.
+- Geht beim Start doch einmal etwas schief, sagt das Startbild es und bietet „Neu laden“ an, statt stehen zu bleiben.
+
 ## 1.95.0 – 2026-12-27
 
 - „Heute“ ist beim ersten Öffnen und nach jedem Update schneller da. Das Programm kommt jetzt in zwei Teilen: erst, was „Heute“ braucht, gleich danach alles Übrige. Beim ersten Mal lädt der Browser dafür ein Viertel weniger.

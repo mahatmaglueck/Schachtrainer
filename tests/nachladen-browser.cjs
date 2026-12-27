@@ -9,10 +9,12 @@ const STAND={
  erfahren:[{xp:9000,done:kapitel(12),pro:true,stgV:1,stg:99,elo:1500,eloN:60,study:{intro:'2026-01-01',sched:{take:{next:'2026-01-02'},hold:{next:'2026-01-02'}}},riv:{ben:{lv:0,next:1}}},{'ot-spsave':JSON.stringify({c:'lotte',side:'w',m:['e2e4','e7e5'],tc:'off',ts:Date.now(),ck:{w:0,b:0}})}],
  // Hier rechnet der Tagesplan mit fälligen Lernkarten
  lernplan:[{xp:900,done:kapitel(6),pro:true,stgV:1,stg:99,elo:1000,eloN:20},{'ot-lp':JSON.stringify({v:1,minutes:20,cards:Object.fromEntries(deck[16].slice(0,3).map(k=>[k[0],{id:16,day:'2026-01-01',first:'2026-01-01',next:'2026-01-02'}])),skills:{},notes:{},strategy:{},lessons:{},rules:{},familiar:{},probe:{finished:'2026-01-01',top:1000,level:1000}})}],
+ // Eine früher geöffnete Partie liegt im Browser. Daran blieb der Start in 1.95.0 für immer hängen
+ geoeffnet:[{xp:900,done:kapitel(4),pro:true,stgV:1,stg:99,elo:1000,eloN:20},{'ot-lastpgn':pgn,'ot-myname':'René'}],
  eigenerGegner:[{xp:900,done:kapitel(4),pro:true,stgV:1,stg:99,elo:1000,eloN:20},{bots:true}],
  letztePartie:[{xp:900,done:kapitel(4),pro:true,stgV:1,stg:99,elo:1000,eloN:20},{'ot-lastsrv':'7',partie:true}]}
 module.exports=async function nachladen(browser,out){
- await staende(browser,out);await bedienen(browser);await ausfall(browser);await links(browser)
+ await staende(browser,out);await gespeichert(browser);await rettung(browser);await bedienen(browser);await ausfall(browser);await links(browser)
  const kb=f=>fs.statSync(path.join(__dirname,'..',f)).size/1024,a=kb('js/st-app.js'),b=kb('js/st-mehr.js');assert.ok(b>400,'Der zweite Teil nimmt dem ersten etwas ab: '+Math.round(b)+' KB');assert.ok(a<1550,'Der erste Teil wächst: '+Math.round(a)+' KB. Was davon braucht „Heute“?')
  console.log('PASS: „Heute“ steht vor dem zweiten Teil, frühe Tipps warten, ohne Netz wird es noch einmal versucht, Links warten')
 }
@@ -42,6 +44,23 @@ async function staende(browser,out){
    if(ls.partie)await p.waitForFunction(()=>GV.srvId===7);assert.deepEqual([errors,await fehler(p)],[[],[]],'Danach auch'+at)
   }catch(e){throw Object.assign(e,{message:e.message+at+' '+errors.join('\n').slice(0,600)})}finally{await p.close()}
  }
+}
+// Was sonst noch im Browser liegen kann, wenn jemand die App lange benutzt: jeder Schlüssel, den das Programm liest, muss hier vorkommen
+const ALT={'ot-view':'spiel','ot-char':'ben','ot-gegner':'ben','ot-usub':'gegner','ot-lsub':'taktik','ot-rep':'custom','ot-pick':'e4|Spanisch (Ruy Lopez)','ot-chars':JSON.stringify([{id:'c1',n:'Max',e:'🙂',elo:1200,ow:[],ob:[]}]),'ot-coach':'theo','ot-coach-on':'0','ot-tth':'fork','ot-egi':'3','ot-endg':'{"kqk":{"help":1}}','ot-tc':'5+3','ot-ngcol':'b','ot-kreise':'0','ot-zen':'0','ot-arrows':'1','ot-pieces':'1','ot-sound':'1','ot-talk-open':'1','ot-tvf':'alle','ot-tdh':'1','ot-today':'null','ot-openmode':'drill','ot-of-spiel':'alle','ot-of-gegner':'alle','ot-my':'w','ot-imp':'{"li":{"auto":1,"try":0}}','ot-implock':'1','ot-hjname':'René','ot-l10o':'{"de":{}}','ot-gmlist':'[]','ot-game-offer':'{"d":"2026-12-01","n":1}','ot-training-events':'{"seq":1,"items":[{"seq":1,"kind":"tac","t":1,"themes":[],"result":"clean","puzzle":"a"}]}','ot-lm':'{"Italienisch (Giuoco Piano)":{"n":2}}','ot-lp-cause':'rush','ot-tvr':'null','ot-gt-ben':'{"quiz:w":{"ok":1,"n":2}}','ot-gta':'{}','ot-journey-motion':'0','ot-nartest':'','ot-hero':'null'}
+async function gespeichert(browser){
+ const quelle=fs.readdirSync(path.join(__dirname,'../src/app')).map(f=>fs.readFileSync(path.join(__dirname,'../src/app',f),'utf8')).join('\n')+fs.readFileSync(path.join(__dirname,'../src/server_list.js'),'utf8'),liest=[...new Set([...quelle.matchAll(/ls\.get\(\s*'(ot-[a-z0-9-]+)'/g)].map(m=>m[1]))],kennt=new Set([...Object.keys(ALT),...Object.values(STAND).flatMap(([,l])=>Object.keys(l)),'ot-lang','ot-fx','ot-hjlock','ot-stgall','ot-cm2-','ot-an-','ot-pz-','ot-gt-','ot-gtg-','ot-spsave'])
+ assert.deepEqual(liest.filter(k=>!kennt.has(k)),[],'Neuer gespeicherter Wert: hier eintragen, damit der Start auch damit geprüft ist')
+ const {p,errors,los}=await seite(browser,{hero:STAND.unterwegs[0],ls:{...ALT,'ot-lastpgn':pgn}});try{
+  await heute(p);await p.waitForTimeout(900);assert.deepEqual([errors,await fehler(p)],[[],[]],'Mit allem, was gespeichert sein kann');los();await p.waitForFunction(()=>MEHR.da);await p.waitForFunction(()=>GV.loaded);assert.equal(await p.evaluate(()=>GV.san.length),8,'Die letzte Partie ist wieder da');assert.deepEqual([errors,await fehler(p)],[[],[]])
+ }finally{await p.close()}
+}
+// Bricht der Start trotzdem einmal ab, bleibt das Startbild nicht stumm
+async function rettung(browser){
+ for(const art of ['kaputt','fehlt']){seed({state:{lm:{},endg:{}},hero:STAND.unterwegs[0]});const p=await browser.newPage({viewport:{width:390,height:844},locale:'de-DE'});try{
+  await p.route('**/js/st-app.js*',async r=>{if(art==='fehlt')return r.fulfill({status:404,body:''});const a=await r.fetch();return r.fulfill({response:a,body:(await a.text()).replace('\ngInit();\n','\ngibtEsNicht();\n')})})
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?mehr=spaet',{waitUntil:'commit'});const k=p.locator('#ladeBild button');await k.waitFor({timeout:4000});assert.equal(await k.innerText(),'Neu laden');assert.equal(await p.locator('#ladeBild [role=alert]').innerText(),'Der Start hat nicht geklappt.');assert.equal((await k.boundingBox()).height>=43.5,true)
+  await p.unroute('**/js/st-app.js*');await k.click();await heute(p)
+ }finally{await p.close()}}
 }
 async function bedienen(browser){
  const {p,errors,los}=await seite(browser,{hero:STAND.unterwegs[0]});try{
