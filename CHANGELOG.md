@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.96.0 – 2026-12-27
+## 1.95.2 – 2026-12-27
 
 - „Heute“ nennt oben einen nächsten Schritt mit Dauer und einem goldenen Knopf. Ein Tipp, und die Übung beginnt. Die Karten darunter bleiben ohne Knöpfe.
 - Beim ersten Brett ist das Menüband offen, damit Tipp und Hilfe zu sehen sind. Danach liegt es wie gewohnt hinter ⋯, und die eigene Wahl gilt.

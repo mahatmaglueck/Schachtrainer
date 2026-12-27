@@ -131,9 +131,10 @@ krAuf(KR_ERST.offen || ls.get('ot-kreise', '0') === '1', true);
 function krErst() {
   if (!KR_ERST.offen) return;
   if (ls.get('ot-kreise', null) != null) return (KR_ERST.offen = false);
-  const da = [$('spKreise'), $('zkreise')].some(e => e.getClientRects().length);
-  if (da) KR_ERST.brett = true;
-  else if (KR_ERST.brett) {
+  // Verlassen entscheidet die Ansicht: Zwischen zwei Brettern ist die Reihe kurz leer und damit unsichtbar.
+  if (!['heute', 'training', 'held', 'coach'].includes(view)) {
+    if ([$('spKreise'), $('zkreise')].some(e => e.getClientRects().length)) KR_ERST.brett = true;
+  } else if (KR_ERST.brett) {
     KR_ERST.offen = false;
     krAuf(false);
   }

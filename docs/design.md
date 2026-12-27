@@ -286,7 +286,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Verbindliche Regeln für Heute
 
-- **Ein nächster Schritt** (`tdKopfHTML`, seit 1.96.0): Der Kopf nennt die nächste offene Übung mit Dauer und trägt den einzigen goldenen Knopf (`#tdLos`). Ist alles geschafft, steht dort nur ein Satz. Geprüft in `tests/fuehrung-browser.cjs`.
+- **Ein nächster Schritt** (`tdKopfHTML`, seit 1.95.2): Der Kopf nennt die nächste offene Übung mit Dauer und trägt den einzigen goldenen Knopf (`#tdLos`). Ist alles geschafft, steht dort nur ein Satz. Geprüft in `tests/fuehrung-browser.cjs`.
 - **Keine Knöpfe auf den Karten von „Heute“** (Entscheidung von René, 26.12.2026). Jede Meldung ist gleich gebaut (`tdRowHTML`): Gesicht, wer spricht, Titel, eine Angabe und ein Satz.
 - **Handy, bis 850 px: ein Feed** (Entscheidung von René, 26.12.2026, `tdFeedPaint`). Jede Meldung ist eine eigene weiße Karte mit wenig Abstand. **Alle Karten sind gleich hoch und gleich gebaut:** Gesicht, daneben: wer und rechts wann (oder eine Angabe), Titel, ein Satz in höchstens zwei Zeilen. Langes wird gekürzt. Die kleinen Kacheln sind genauso hoch wie die Karten, deshalb springt beim Öffnen nichts (Wunsch von René, 26.12.2026). Keine Gruppenüberschriften. Auf einem Handy mit 390 px sind mindestens fünf Meldungen ohne Blättern zu sehen. Die Begrüßung behält ihre volle Höhe.
 - **Das Neueste steht oben** (`tdRang`): erst was gerade passiert ist, neueste zuerst (Zug eines Freundes, Rätsel von Freunden, Revanche, Neues), dann was heute dran ist (Training, Tagesrätsel, Kalendertag, Episode), dann was Zeit hat (angefangene Partie, Wochenziel, Reise). Erledigtes rutscht ans Ende. Zeiten nur, wo es eine echte gibt (`tdAgo`).
