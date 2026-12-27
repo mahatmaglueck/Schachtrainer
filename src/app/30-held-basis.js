@@ -296,6 +296,7 @@ const HJ_SUM = [
   'bestStreak',
   'pro',
   'pro0',
+  'wc',
 ];
 function hjTake(r, sent) {
   const m = r?.merged;

@@ -50,7 +50,7 @@ function checkHome(w,lang){
  const q=s=>w.document.querySelector(s)
  assert.ok(q('#today .tdhero .tdhead'),lang+' greeting')
  assert.ok(q('#tdTrain #tdgo'))
- assert.equal(q('#tdnext').textContent,w.eval("tdPlan().tasks.find(t=>!t.done)?.t||T('today.alldone')"))
+ assert.equal(q('#tdnext').textContent,w.eval("tdPlan().tasks.find(t=>!t.done).t"))
  assert.equal(q('#tdcoach').closest('button'),null)
  assert.equal(w.document.querySelectorAll('.tdco button').length,1)
  const portrait=q('#tdcoach').style.getPropertyValue('--ui-background-image')
@@ -69,7 +69,7 @@ function checkHome(w,lang){
  assert.equal(w.eval("spInvitation({id:'schatten'})"),'')
  assert.equal(w.eval("spInvitation({id:'lotte',bot:true})"),'')
  assert.equal(q('#tdgo .tdtx b').textContent,w.eval("tdPlan().tasks.some(t=>!t.done)?(tdPlan().tasks.some(t=>t.done)||tdPlan().tasks.find(t=>!t.done).solved?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train')"))
- assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,w.eval("tdPlan().tasks.length-(tdPlan().tasks.some(t=>!t.done)?1:0)"),'Alle weiteren Aufgaben stehen auf Heute')
+ assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,w.eval("tdPlan().tasks.filter(t=>!t.done).length-1"),'Alle weiteren offenen Aufgaben stehen auf Heute')
  q('#sw [data-v="train"]').click()
  assert.equal(w.eval('view'),'training')
  // Trainieren: Auswahl in Reihen, ohne zweiten Tagesplan, zweite Begrüßung oder zweite Bildfläche
@@ -1249,10 +1249,9 @@ function checkTodayTrain170(w){
  const fallback=look()
  assert.ok(fallback.h.next)
  // Planabschluss: keine nächste Aufgabe, keine Restzeit
- setPlan([tac(5,true),end(true)]);const {h}=look()
- assert.equal(h.next,run("T('today.alldone')"));assert.equal(h.dur,'')
- // Nach dem Plan führt der Knopf zur freien Auswahl
- run("goTab('heute')");q('#tdgo').click();assert.equal(run('view'),'training');assert.equal(w.document.activeElement,q('#today .trHead h2'))
+ setPlan([tac(5,true),end(true)]);run("goTab('spielen');goTab('heute')");assert.equal(q('#tdRow-train,#tddur'),null,'Das fertige Training verschwindet')
+ // Der Knopf nennt die nächste Karte. Ohne Karten ist alles erledigt.
+ const karte=run('TDL.karte&&[TDL.karte.t,TDL.karte.acts[0].t]');if(karte)assert.deepEqual([q('#tdnext').textContent,q('#tdLos').textContent],karte);else assert.equal(q('#tdLos'),null)
  // Ohne Vorgeschichte neutral: kein „gestern“
  assert.equal(run("tdReason({action:'study',set:'later'})"),'')
  }finally{run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)}

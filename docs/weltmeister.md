@@ -43,3 +43,16 @@ Grundlage sind 4.719 Turnierpartien aus Übertragungen auf Lichess.
 ## Als Gegner nachbauen
 
 Die Nextcloud schickt bis zu 150 Partien an die eigene Engine (`site: wm`). Daraus entstehen Eröffnungsbuch und Stil wie bei Spielern von Lichess und Chess.com. Weil es für die ersten Weltmeister keine Elo gibt, gilt für alle 2700. Der Bot eröffnet wie sein Vorbild, er rechnet aber nicht wie es.
+
+## Herausforderung nach der Geschichte
+
+Nach der letzten Szene von „Heimkehr“ fordern die Weltmeister der Reihe nach heraus, von Steinitz bis Sindarov (`src/app/47b-herausforderung.js`, Wunsch von René, 27.12.2026).
+
+- **Seiten, Partien und „Du spielst wie …“ sind für alle offen.** Nur die Herausforderung gehört ans Ende der Geschichte.
+- **Einmal pro Woche** meldet sich der, der dran ist, in „Heute“, als allerletzte Karte (Entscheidung von René, 27.12.2026). „Jetzt nicht“ verschiebt nur die nächste Meldung. Unter „Spielen → Bots“ wartet er immer.
+- **Stärke:** eigene Elo aus dem Schachtrainer plus 100, je weitere Runde 50 dazu, gerundet auf 50, zwischen 400 und 2800. Während einer Partie bleibt sie gleich. Wer verliert, trifft ihn danach etwas schwächer.
+- **Eröffnung:** Zuerst zählen seine geladenen WM-Partien, bis zum zwölften Zug. Passt keine mehr, gelten zwei bis drei Lieblingseröffnungen aus `WC_ALL`. Sie sind von Hand gewählt und nicht gemessen. Für Sindarov gibt es noch keine Partien, dort steht nur Allgemeines.
+- Nach der Eröffnung rechnet dieselbe Engine wie bei den Figuren der Reise. Wer seinen Stil in der ganzen Partie will, baut ihn nach (Abschnitt „Als Gegner nachbauen“).
+- Mit Vorgabe oder im Lernmodus gewonnen zählt nicht. Die Sammlung steht im Profil. Nach allen 23 beginnt die nächste Runde.
+- Gespeichert in `HJ.s.wc`, der Server führt zwei Geräte zusammen (`Progress.php`). Eine neue Reise ändert daran nichts.
+- „Du spielst wie …“ steht nur im Profil, nicht in „Heute“.

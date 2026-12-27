@@ -1091,6 +1091,10 @@ function prBind(w, D, B) {
   on('[data-pract]', b => {
     const k = b.dataset.pract;
     if (k === 'chpbuild') return chpBuild(D);
+    if (k === 'wcgo') {
+      close();
+      return wcReady(D.key);
+    }
     if (k === 'look') {
       // Erst die letzten Partien holen und auswerten, danach führt „Analyse“ in die Liste.
       if (prPublic(D.c) && !PR_GAMES.get(D.key)?.games) prLoad(D);
@@ -1281,6 +1285,7 @@ function prMineBody() {
         () => [$('tvBreakdown'), $('tvrate')],
       ],
       ...chpCard(CHP.me, true),
+      ...wcTile(),
       [
         'open',
         T('sub.openings'),

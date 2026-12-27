@@ -2,6 +2,7 @@
 """Geschichten in inhalte/: Alle sind in Ordnung, die Vorlage geht, und jeder Fehler wird mit Datei und Grund genannt."""
 import json
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -83,6 +84,19 @@ class Inhalte(unittest.TestCase):
             with self.subTest(satz), self.assertRaisesRegex(I.Mangel, satz):
                 self.lesen()
             (self.d / name).unlink()
+
+    def test_weltmeister_in_app_und_server_gleich(self):
+        """Namen und Jahre stehen in Champions.php und in 47b-herausforderung.js. Jede Eröffnung muss es in der Auswahl geben."""
+        lies = lambda p: (R / p).read_text(encoding="utf-8")
+        php = re.findall(r"'([a-z]+)' => \['([^']+)', (\d{4})", lies("lib/Service/Champions.php"))
+        block = re.search(r"const WC_ALL = \[(.*?)\n\]\.map", lies("src/app/47b-herausforderung.js"), re.S)[1]
+        app = re.findall(r"\[\s*'([a-z]+)',\s*'([^']+)',\s*(\d{4}),\s*'([^']+)',\s*'([^']+)',?\s*\]", block)
+        self.assertEqual([x[:3] for x in app], php)
+        self.assertEqual(len(app), 23)
+        auswahl = lies("src/app/07-reiter.js")
+        for x in app:
+            for name in (x[3] + "|" + x[4]).split("|"):
+                self.assertRegex(auswahl, r"\[\s*'" + re.escape(name) + "'", x[0])
 
     def test_uebersetzung_passt_zum_deutschen_text(self):
         t = (self.d / "text-de.txt").read_text(encoding="utf-8")

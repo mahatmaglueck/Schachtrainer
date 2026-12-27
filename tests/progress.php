@@ -128,6 +128,12 @@ namespace {
 	// Ältere Fenster setzen mit einem leeren Stand zurück.
 	$send('putState', ['k' => 'lp', 'v' => new stdClass()]);
 	check($store->v['st_lp'] === '{}', 'leerer Stand');
+	// Besiegte Weltmeister: beide Geräte zählen.
+	$hero(['xp' => 10, 'last' => 6000, 'was' => $now()->last, 'rst' => 5000, 'wc' => ['won' => ['steinitz' => 1], 'next' => 70]]);
+	$at = $now()->last;
+	$hero(['xp' => 20, 'last' => 6001, 'was' => $at, 'rst' => 5000, 'wc' => ['won' => ['steinitz' => 2, 'lasker' => 1], 'next' => 80]]);
+	$hero(['xp' => 30, 'last' => 6002, 'was' => $at, 'rst' => 5000, 'wc' => ['won' => ['steinitz' => 1, 'tal' => 1], 'next' => 60]]);
+	check($now()->wc == json_decode('{"won":{"steinitz":2,"tal":1,"lasker":1},"next":80}'), 'besiegte Weltmeister');
 	// 7 · Ungültiges ändert nichts.
 	$keep = $store->v;
 	foreach ([['put', [1]], ['put', ['xp' => 'x']], ['put', null], ['putState', ['k' => 'fremd', 'v' => new stdClass()]], ['putState', ['k' => 'lp', 'v' => 'x']], ['putState', ['k' => ['lp'], 'v' => new stdClass()]]] as [$what, $body]) {

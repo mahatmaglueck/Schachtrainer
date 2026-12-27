@@ -4,7 +4,18 @@
    am rechten Rand oder Wischen holt die kleine Kachel, und die startet. Dort ist „Heute“ ein Feed mit dem Neuesten oben (tdFeedPaint). Am Rechner: ein Bild, daneben stehen die Befehle offen.
    Gibt es mehr zu lesen, öffnet die Kachel eine ganze Seite (#tdZoom). Das ist eine Seite mit Rückweg, kein Fenster.
    Hierher gehören Tagesrätsel, Wochenziel, Tagesziel und Rätsel von Freunden. */
-const TDL = { open: null, run: false, task: null, items: new Map(), acts: new Map(), y: 0, html: '', gezeigt: null };
+const TDL = {
+  open: null,
+  run: false,
+  task: null,
+  items: new Map(),
+  acts: new Map(),
+  y: 0,
+  html: '',
+  gezeigt: null,
+  karte: null,
+  da: false,
+};
 // Aus „Heute“ gestartet: Der Rückweg am Brett führt wieder hierher (trainingBar).
 function tdRun(go) {
   TDL.run = true;
@@ -99,17 +110,21 @@ function tdAct(key, c) {
 const tdFace = x =>
   x.av
     ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
-    : HJ_PORT.includes(x.who)
-      ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}');--ui-klein:url('${esc(hjKlein('p-' + x.who))}')" aria-hidden="true"></span>`
-      : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
+    : hjWcPic(x.who)
+      ? `<span class="tdav" data-av="${esc(x.who)}" data-ui="background-image" style="--ui-background-image:url('${esc(hjWcPic(x.who))}');--ui-klein:url('${esc(hjWcPic(x.who))}')" aria-hidden="true"></span>`
+      : HJ_PORT.includes(x.who)
+        ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}');--ui-klein:url('${esc(hjKlein('p-' + x.who))}')" aria-hidden="true"></span>`
+        : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
 function tdRowHTML(x, over) {
   return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${tdFace(x)}
- <div class="tdsay">${x.lineHTML || (x.line ? `<span class="tdWho">${esc(x.line)}</span>` : '')}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${over ? '' : x.done ? `<span class="tdmin tdFertig">${icon('check')}</span>` : x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || x.done || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
+ <div class="tdsay">${x.lineHTML || (x.line ? `<span class="tdWho">${esc(x.line)}</span>` : '')}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${!over && x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
  <button type="button" class="tdMore" aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}">${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}${(x.mehr || []).map(tdCard).join('')}</ul>`;
 }
 /* ---------- Feed am Handy (Wunsch von René, 26.12.2026): dieselben Karten wie bisher, nur enger, das Neueste oben ---------- */
-/* rang 1: gerade passiert, neueste zuerst (at) · 2: heute dran · 3: hat Zeit · 4: erledigt. Innerhalb von 2 bis 4 gilt die Reihenfolge der Liste. */
-const tdRang = x => (x.done ? 4 : x.rang || 2);
+/* rang 1: gerade passiert, neueste zuerst (at) · 2: heute dran · 3: hat Zeit · 4: Herausforderungen · 5: Weltmeister · Erledigtes steht nicht mehr da. Innerhalb von 2 bis 5 gilt die Reihenfolge der Liste. */
+const tdRang = x => x.rang || 2;
+const tdSort = list =>
+  list.slice().sort((a, b) => tdRang(a) - tdRang(b) || (tdRang(a) === 1 ? (b.at || 0) - (a.at || 0) : 0));
 function tdAgo(ts) {
   const min = Math.max(1, Math.round((Date.now() - ts) / 6e4)),
     tage = Math.round((new Date().setHours(12, 0, 0, 0) - new Date(ts).setHours(12, 0, 0, 0)) / 864e5);
@@ -129,9 +144,7 @@ function tdFeedPaint(list) {
     alt = new Map([...box.children].map(n => [n.dataset.id, n])),
     neu = [];
   let vor = null;
-  for (const x of list
-    .slice()
-    .sort((a, b) => tdRang(a) - tdRang(b) || (tdRang(a) === 1 ? (b.at || 0) - (a.at || 0) : 0))) {
+  for (const x of tdSort(list)) {
     const html = tdRowHTML(x.at ? { ...x, p: x.p || x.r } : x, '');
     let n = alt.get(x.id);
     if (n?.__html !== html) {
@@ -180,7 +193,7 @@ tdSchmal.addEventListener?.('change', () => {
 });
 /* Wohin der Fokus geht, wenn „Heute“ aufgeht: am Handy auf den Pfeil, denn die Startkachel liegt noch dahinter. */
 function tdStart() {
-  if ($('tdLos')) return $('tdLos');
+  if ($('tdLos') || $('tdAlles')) return $('tdLos') || $('tdAlles');
   const go = $('tdgo'),
     more = go?.closest('.tdRow').querySelector('.tdMore');
   return more?.getClientRects().length && !go.closest('.tdRow').scrollLeft ? more : go;
@@ -210,37 +223,65 @@ function tdRowBind(ul) {
   if (wahl) wahl.onclick = openCoaches;
 }
 
-// Der nächste Schritt, vom Kopfbild oder aus der Reihe „Dein Training“
+// Der nächste Schritt, vom Kopfbild oder aus der Reihe „Dein Training“: erst das Training, danach die oberste Karte
 function tdLos() {
   const task = tdPlan().tasks.find(t => !t.done);
-  if (!task) {
-    goTab('train');
-    return $('today').querySelector('.trHead h2').focus({ preventScroll: true });
-  }
   // Der Kopf bleibt beim Nachladen stehen. Ist inzwischen etwas anderes dran, zeigt er das erst.
-  if (task.id !== TDL.gezeigt) return tdRender();
-  tdRun(() => trainingLaunch(task));
+  if ((task || TDL.karte)?.id !== TDL.gezeigt) return tdRender();
+  if (task) tdRun(() => trainingLaunch(task));
+  else
+    $('tdRow-' + TDL.karte.id)
+      .querySelector('.tdFix>.tdCard')
+      .click();
+}
+/* Ist das Training geschafft, wechselt der goldene Knopf zur obersten Karte, bis keine mehr da ist (Wunsch von René, 27.12.2026).
+   Er tut dasselbe wie die erste kleine Kachel dieser Karte. */
+function tdWeiter(list) {
+  const x = (TDL.karte = list[0]),
+    alt = $('tdLos'),
+    html = x
+      ? `<p class="tdsub"><span id="tdnext">${esc(x.t)}</span>${x.r ? ' · ' + esc(x.r) : ''}</p><button type="button" class="btn pri" id="tdLos">${esc(x.acts[0].t)}</button>`
+      : '<p class="tdsub"></p>',
+    kopf = $('today').querySelector('.tdMorgen');
+  if (kopf.__html !== html) {
+    const fokus = alt && document.activeElement === alt;
+    kopf.__html = html;
+    kopf.querySelectorAll('.tdsub,#tdLos').forEach(n => n.remove());
+    kopf.querySelector('.tdhead').insertAdjacentHTML('afterend', html);
+    if (x) $('tdLos').onclick = tdLos;
+    if (fokus) tdStart()?.focus({ preventScroll: true });
+  }
+  TDL.gezeigt = x?.id;
+}
+/* Alles erledigt: Die Seite ist leer, dahinter steht groß das Zeichen der App mit einem Haken. Erst wenn auch der Server geantwortet hat. */
+function tdEnde(leer) {
+  const html =
+    leer && TDL.da
+      ? `<section class="tdEnde" id="tdAlles" tabindex="-1"><svg viewBox="0 0 28 27" aria-hidden="true"><path d="${APP_SPRINGER}"/><circle cx="21" cy="20" r="5.5"/><path class="tdHaken" d="m18.6 20.2 1.7 1.7 3.2-3.6"/></svg><h3>${esc(T('today.alldone'))}</h3></section>`
+      : '';
+  if ($('tdEnde').__html !== html) $('tdEnde').innerHTML = $('tdEnde').__html = html;
 }
 /* ---------- Dein Training: die nächste Aufgabe, dahinter die übrigen ---------- */
 function tdTrain(tasks, first) {
+  if (!first) return null;
   const co = tdMethod(),
     weak = tdWeak(),
     bild = 'p-' + co.id,
     mins = tdMinsLeft(tasks.filter(t => !t.done)),
     n = tasks.filter(t => t.done).length,
-    of = tasks.length ? T('today.of', { n, m: tasks.length }) : '',
+    of = T('today.of', { n, m: tasks.length }),
     dur = mins ? T('today.duration', { m: mins }) : '',
     acts = [
       {
         id: 'tdgo',
         by: 'tdnext',
-        t: first ? tdGoText(first, first.solved || n) : T('tab.train'),
+        t: tdGoText(first, first.solved || n),
         r: tdTaskMin(first),
-        art: first ? tdTaskArt(first) : { ic: 'book' },
+        art: tdTaskArt(first),
         go: tdLos,
       },
     ];
-  if (first?.action === 'game' && !spRaw())
+  if (first.action === 'game' && !spRaw())
     acts.push({
       id: 'tdOther',
       t: T('sp.other'),
@@ -252,30 +293,29 @@ function tdTrain(tasks, first) {
     });
   return {
     id: 'train',
-    done: !!tasks.length && !first,
     av: `data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${bild}-${tdMood(tasks, weak)}.jpg),url(${HJ_IMG}${bild}.jpg);--ui-klein:url(${hjKlein(BILD_KLEIN.includes(bild + '-' + tdMood(tasks, weak)) ? bild + '-' + tdMood(tasks, weak) : bild)})"`,
     lineHTML: `<button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button>`,
     tid: 'tdnext',
-    t: first ? first.t : T('today.alldone'),
+    t: first.t,
     r: tdTaskMin(first),
-    p: first
-      ? tdFocusInfo(first).text || tdWelcome(co.id, weak, first)
-      : tasks.length
-        ? stT(TD_DONE[co.id] || TD_DONE.gustav)
-        : tdWelcome(co.id, weak, first),
+    p: tdFocusInfo(first).text || tdWelcome(co.id, weak, first),
     pic: 'dorf1',
     titel: T('today.training'),
     note: [of, dur].filter(Boolean).join(' · '),
-    noteHTML: of ? `<span id="tdcount">${esc(of)}</span>${dur ? ` · <span id="tddur">${esc(dur)}</span>` : ''}` : '',
+    noteHTML: `<span id="tdcount">${esc(of)}</span>${dur ? ` · <span id="tddur">${esc(dur)}</span>` : ''}`,
     acts,
     dur,
   };
 }
 const tdTrainHTML = x => tdHome('tdTrain', x.titel, [x], x.note, x.noteHTML);
-/* Deine Reise: weiterlesen oder zur Karte */
+// Von diesen Szenen heute schon eine geschafft. Übersprungene zählen nicht.
+const tdHeute = steps =>
+  steps.some(s => HJ.s.done[s.k] && !HJ.s.skip?.[s.k] && trainingDay(HJ.s.done[s.k]) === trainingDay(Date.now()));
+/* Deine Reise: weiterlesen oder zur Karte. Eine Szene am Tag genügt, dann ist die Karte bis morgen weg. */
 function tdTrip() {
-  const a = hjActive(),
-    i = a ? HCH.findIndex(c => c.id == a.ch) : -1,
+  const a = hjActive();
+  if (!a || tdHeute(HCH.flatMap(c => c.steps))) return null;
+  const i = HCH.findIndex(c => c.id == a.ch),
     m = tdMentor();
   const map = {
     id: 'tdreise',
@@ -290,11 +330,11 @@ function tdTrip() {
   return {
     id: 'trip',
     rang: 3,
-    who: a ? m.id : 'gustav',
-    line: a ? HJT('chapter') + ' ' + (i + 1) + ' · ' + HL(HCH[i], 't') : '',
-    t: a ? HL(a, 't') : HJT('fin'),
-    pic: a ? a.k : 'atlas-s',
-    acts: a ? [{ t: T('today.tostory'), art: { scene: a.k }, go: () => hjStory(a.ch) }, map] : [map],
+    who: m.id,
+    line: HJT('chapter') + ' ' + (i + 1) + ' · ' + HL(HCH[i], 't'),
+    t: HL(a, 't'),
+    pic: a.k,
+    acts: [{ t: T('today.tostory'), art: { scene: a.k }, go: () => hjStory(a.ch) }, map],
   };
 }
 /* ---------- Dein Training: die Aufgaben nach der nächsten ---------- */
@@ -331,23 +371,20 @@ function tdTaskArt(t) {
 }
 function tdTasks(tasks, first) {
   return tasks
-    .filter(t => t !== first)
+    .filter(t => t !== first && !t.done)
     .map(t => ({
       id: 'task-' + t.id,
       art: tdTaskArt(t),
-      done: t.done,
       t: t.t,
       // Die kleine Kachel am Handy nennt nur die Eröffnung, der volle Titel braucht dort drei Zeilen.
       tk: t.lesson && tdHandy() ? trRaw(t.lesson.name) : '',
-      r: t.done ? '' : tdTaskMin(t),
+      r: tdTaskMin(t),
       s: t.s,
-      body: t.done
-        ? ''
-        : [tdReason(t)]
-            .filter(x => x && x !== t.s)
-            .map(x => `<p>${esc(x)}</p>`)
-            .join(''),
-      main: t.done ? stT(['Nochmal', 'Again']) : tdGoText(t, t.solved),
+      body: [tdReason(t)]
+        .filter(x => x && x !== t.s)
+        .map(x => `<p>${esc(x)}</p>`)
+        .join(''),
+      main: tdGoText(t, t.solved),
       go: () => trainingLaunch(t),
     }));
 }
@@ -390,7 +427,7 @@ function tdWaiting(tasks) {
       out.push({
         id: 'match-' + d.id,
         art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
-        rang: 1,
+        rang: open ? 4 : 1,
         at: (d.updated || 0) * 1000,
         line: open ? T('today.new') : T('mt.yourturn'),
         t: T(open ? 'today.invite' : 'today.moved', { n: d.oppName || T('mt.open.short') }),
@@ -426,7 +463,9 @@ function tdWaiting(tasks) {
         id: 'inbox',
         art: p ? { bild: 'puzzle', ic: 'mail' } : { ic: 'mail' },
         ic: 'mail',
-        rang: p ? 1 : 3,
+        // Eigene verschickte Rätsel sind keine Aufgabe. Wie sie ausgehen, steht hinter der Flamme.
+        done: !p,
+        rang: 1,
         at: p ? p.ts * 1000 : 0,
         pic: 'prolog',
         line: p?.fromName || '',
@@ -445,7 +484,7 @@ function tdWaiting(tasks) {
       id: 'rival',
       art: { face: id },
       who: id,
-      rang: 1,
+      rang: 4,
       line: T('rv.tag'),
       pic: HJ_GATE[id],
       t: T('rv.back', { n: spOpp(id).n }),
@@ -463,6 +502,7 @@ function tdWaiting(tasks) {
 }
 
 /* ---------- Nur für kurze Zeit: läuft heute, diese Woche oder in wenigen Tagen ab ---------- */
+const TD_KURZ = /^(daily|nar-.*|episode|week)$/;
 const tdLeft = n => (n <= 1 ? T('today.last') : T('today.left', { n }));
 function tdBrief(tasks) {
   const out = [],
@@ -481,7 +521,8 @@ function tdBrief(tasks) {
       pic: 'nb1',
       p: me ? (me.ok ? '' : T('today.failed')) : T('today.same'),
       more: T('today.board'),
-      done: !!me?.ok,
+      // Gewertet wird nur der erste Versuch, danach ist es für heute erledigt.
+      done: !!me,
       t: stT(['Tagesrätsel', 'Daily puzzle']),
       r: me
         ? me.ok
@@ -497,7 +538,7 @@ function tdBrief(tasks) {
   // Aktionstage versteht erst, wer angekommen ist: ab der ersten Partie.
   if (stage >= 1)
     for (const c of hjSideOpen().filter(c => c.nar && !narHave(c)))
-      if (!tasks.some(t => t.nar === c.id && !t.done))
+      if (!tasks.some(t => t.nar === c.id && !t.done) && (narLeft(c) <= 1 || !tdHeute(c.steps)))
         out.push({
           id: 'nar-' + c.id,
           art: { scene: c.steps[0].k },
@@ -529,6 +570,7 @@ function tdBrief(tasks) {
       go: () => epStart(e),
     });
   }
+  // Das Wochenziel zählt beim Spielen mit. Nach einer Partie ist es für heute erledigt.
   const M = stage >= 4 && wmEnsure();
   if (M)
     out.push({
@@ -539,11 +581,14 @@ function tdBrief(tasks) {
       rang: 3,
       p: wmL(M.type, 1).replace('{n}', M.target),
       pic: 'dorf3',
-      done: M.done,
+      done: M.done || tdCnt().games > tdPlan().P.base.games,
       t: T('today.week'),
       r: T('today.of', { n: M.p, m: M.target }),
       s: wmL(M.type, 1).replace('{n}', M.target),
       body: wmMisHTML(M),
+      more: T('today.look'),
+      main: M.done ? '' : trRaw('Spielen'),
+      go: () => goTab('spielen'),
     });
   return out;
 }
@@ -564,7 +609,12 @@ function tdStreakHTML(days, today) {
   const week = `<button type="button" class="trainingHero" id="classWeek"><span>${esc(T('class.calendar'))}</span><span class="trWeek">${trainingWeek(today, days)}</span></button>`;
   return (
     week +
-    `<dl>${row('target', HJT('goal'), T('today.of', { n: Math.min(n, HJ_GOAL), m: HJ_GOAL }))}${row('trophy', stT(['Beste Serie', 'Best streak']), list(best))}${row('flame', stT(['Tagesziel-Serie', 'Daily goal streak']), list(hjStreak()))}${stage >= 6 ? row('puzzle', stT(['Tagesrätsel-Serie', 'Daily puzzle streak']), list(SO.daily?.streak || 0)) : ''}${stage >= 4 ? row('shield', stT(['Missionen in Folge', 'Missions in a row']), String(wmWeekStreak())) : ''}</dl><p>${esc(T('profile.goalHint', { g: HJ_GOAL }))}</p>`
+    `<dl>${row('target', HJT('goal'), T('today.of', { n: Math.min(n, HJ_GOAL), m: HJ_GOAL }))}${row('trophy', stT(['Beste Serie', 'Best streak']), list(best))}${row('flame', stT(['Tagesziel-Serie', 'Daily goal streak']), list(hjStreak()))}${stage >= 6 ? row('puzzle', stT(['Tagesrätsel-Serie', 'Daily puzzle streak']), list(SO.daily?.streak || 0)) : ''}${stage >= 4 ? row('shield', stT(['Missionen in Folge', 'Missions in a row']), String(wmWeekStreak())) : ''}</dl><p>${esc(T('profile.goalHint', { g: HJ_GOAL }))}</p>` +
+    // Von „Heute“ verschwunden, hier noch nachzulesen: Rangliste, Wochenziel, verschickte Rätsel
+    `<div class="btnrow">${[...TDL.items.values()]
+      .filter(x => x.done)
+      .map(x => `<button type="button" class="btn" data-td="${esc(x.id)}">${esc(x.t)}</button>`)
+      .join('')}</div>`
   );
 }
 function tdStreakBind() {
@@ -578,7 +628,8 @@ function tdStreakBind() {
         box.innerHTML = tdStreakHTML(trainingHistory(day), day);
         $('classWeek').onclick = () =>
           trainingCalendar(hjPage('classYear', esc(T('class.calendar')), trainingHero(), null, T('tab.today')));
-      }
+      } else box.innerHTML = '';
+      box.querySelectorAll('[data-td]').forEach(x => (x.onclick = () => tdOpenCard(x.dataset.td)));
       box.hidden = !open;
       b.setAttribute('aria-expanded', String(open));
     };
@@ -878,12 +929,22 @@ function tdListPaint() {
   const { tasks } = tdPlan(),
     first = tasks.find(t => !t.done),
     K = tdTasks(tasks, first),
-    W = tdWaiting(tasks).map(tdActs),
-    B = tdBrief(tasks).map(tdActs),
-    J = [tdTrip()],
-    H = tdTrain(tasks, first);
-  TDL.items = new Map([...K, ...W, ...B].map(x => [x.id, x]));
-  TDL.acts = new Map([H, ...W, ...B, ...J].flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])));
+    alle = [...tdWaiting(tasks), ...tdBrief(tasks)].map(tdActs),
+    wc = [wcCard()].filter(Boolean).map(tdActs)[0],
+    // Was erledigt ist, verschwindet. Seine Seite bleibt über die Flamme erreichbar (tdStreakHTML).
+    offen = alle.filter(x => !x.done),
+    B = offen.filter(x => TD_KURZ.test(x.id)),
+    // Herausforderungen kommen zuletzt, die der Weltmeister ganz am Ende (Entscheidung von René, 27.12.2026).
+    D = tdSort([...offen, wc].filter(x => x && tdRang(x) > 3)),
+    W = offen.filter(x => !B.includes(x) && !D.includes(x)),
+    J = [tdTrip()].filter(Boolean),
+    H = tdTrain(tasks, first),
+    N = tdNews(),
+    karten = [N, ...W, ...B, ...J, ...D].filter(Boolean);
+  TDL.items = new Map([...K, ...alle, ...D].map(x => [x.id, x]));
+  TDL.acts = new Map(
+    [H, ...W, ...B, ...J, ...D].filter(Boolean).flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])),
+  );
   // Unveränderte Meldungen bleiben stehen. Sonst ginge ein Tipp verloren, der gerade beim Nachladen kommt.
   const paint = (
     box,
@@ -899,20 +960,21 @@ function tdListPaint() {
   };
   let news, fresh;
   if (feed) {
-    const N = tdNews();
     fresh = tdFeedPaint(
       [
         N,
         // Was jetzt dran ist, nennt schon der Kopf. Die Karte steht für den ganzen Plan.
-        {
+        H && {
           ...H,
-          ...(first ? { t: H.titel, tid: '' } : {}),
+          t: H.titel,
+          tid: '',
           ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}),
           mehr: K,
         },
         ...W,
         ...B,
         ...J,
+        ...D,
       ].filter(Boolean),
     );
     news = fresh.some(n => n.dataset.id === 'news');
@@ -921,17 +983,23 @@ function tdListPaint() {
     const plan = $('tdRow-train');
     fresh = [
       news && $('tdNew'),
-      paint(plan, K.map(tdCard).join(''), h => {
-        plan.querySelectorAll('li:not(.tdNow,.tdFix)').forEach(x => x.remove());
-        plan.insertAdjacentHTML('beforeend', h);
-        plan.style.setProperty('--td-n', plan.children.length - 1);
-      }) && $('tdTrain'),
+      plan &&
+        paint(plan, K.map(tdCard).join(''), h => {
+          plan.querySelectorAll('li:not(.tdNow,.tdFix)').forEach(x => x.remove());
+          plan.insertAdjacentHTML('beforeend', h);
+          plan.style.setProperty('--td-n', plan.children.length - 1);
+        }) &&
+        $('tdTrain'),
       paint(wait, tdHome('tdWaiting', T('today.waiting'), W)) && wait,
       paint(brief, tdHome('tdBrief', T('today.brief'), B)) && brief,
       paint($('tdTripBox'), tdHome('tdTrip', stT(['Deine Reise', 'Your journey']), J)) && $('tdTripBox'),
+      paint($('tdDuell'), tdHome('tdDuelle', T('train.challenges'), D)) && $('tdDuell'),
     ].filter(Boolean);
-    // Am Rechner stehen je zwei nebeneinander. Bleibt eine übrig, nimmt die Reise die ganze Breite.
-    $('tdRow-trip').classList.toggle('tdWide', (W.length + B.length) % 2 === 0);
+    // Am Rechner stehen je zwei nebeneinander. Bleibt eine übrig, nimmt die letzte die ganze Breite.
+    const paare = [...W, ...B, ...J, ...D];
+    paare.forEach((x, i) =>
+      $('tdRow-' + x.id).classList.toggle('tdWide', i === paare.length - 1 && paare.length % 2 === 1),
+    );
   }
   for (const g of fresh) {
     g.querySelectorAll('[data-td]').forEach(b => (b.onclick = () => tdOpenCard(b.dataset.td)));
@@ -941,6 +1009,12 @@ function tdListPaint() {
     });
   }
   if (news) tdNewsBind();
+  if (!first) {
+    // Eine Karte vom Morgen kann noch stehen, wenn das Training gerade erst fertig wurde.
+    $('tdTrain')?.remove();
+    tdWeiter(feed ? tdSort(karten) : karten);
+  }
+  tdEnde(!first && !karten.length);
   if ((a || act) && document.activeElement !== at)
     el.querySelector(a ? `[data-td="${CSS.escape(a)}"]` : `[data-act="${CSS.escape(act)}"]`)?.focus({
       preventScroll: true,
@@ -964,6 +1038,7 @@ async function tdLoad() {
         .catch(stErr),
     );
   await Promise.all(jobs);
+  TDL.da = true;
   tdListPaint();
 }
 function tdShow(id) {

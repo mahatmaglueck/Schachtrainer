@@ -42,8 +42,17 @@ function hjLockTx(id) {
   i.onload = () => HJ_PORT.forEach(id => document.documentElement.classList.add('av-' + id));
   i.src = HJ_IMG + 'p-held.jpg';
 }
+// Weltmeister haben kein eigenes Porträt. Ihr Gesicht ist ein Ausschnitt aus ihrem Bild (reise.css).
+const hjWcPic = id => (/^wc:/.test(id) && BILD_WM.includes(id.slice(3)) ? hjKlein('wm-' + id.slice(3)) : '');
 function hjAvEl(el, id) {
-  const p = id == 'schatten' ? 'held' : id;
+  const p = id == 'schatten' ? 'held' : id,
+    wc = hjWcPic(id);
+  if (el && wc) {
+    el.dataset.av = id;
+    el.style.backgroundImage = `url(${wc})`;
+    el.style.filter = '';
+    return;
+  }
   if (el && HJ_PORT.includes(p)) {
     el.dataset.av = p;
     el.style.backgroundImage = `url(${hjPic('p-' + p)})`;
@@ -65,6 +74,8 @@ function hjUseMentor(s) {
 function hjAv(id) {
   const p = id == 'schatten' ? 'held' : id,
     cp = ` data-cp="${esc(String(id))}"`;
+  const wc = hjWcPic(id);
+  if (wc) return cp + ` data-av="${esc(id)}" data-ui="background-image" style="--ui-background-image:url(${wc})"`;
   if (!HJ_PORT.includes(p)) return cp;
   return cp + ` data-av="${p}" data-ui="background-image" style="--ui-background-image:url(${hjPic('p-' + p)})"`;
 }

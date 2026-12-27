@@ -17,6 +17,7 @@ function spMemory(c) {
 }
 // Nur das Bild, kein verknüpftes Porträt: Die ganze Karte öffnet die Einrichtung, nicht das Profil.
 function spArt(c) {
+  if (c.wc) return wcArt(c.wc);
   if (c.id === 'schatten') return { scene: 'p-held', shade: true };
   if (HJ_PORT.includes(c.id)) return { face: c.id };
   return c.bot ? { ic: 'user', n: (Array.from(c.n || '')[0] || '').toUpperCase() } : { n: c.e || '♟' };
@@ -113,6 +114,8 @@ function spBots(nur) {
     out.push({ id: 'bot-' + c.id, art: spArt(c), t: c.n, r, k, hot, go });
   };
   for (const id of due) add(spOpp(id), T('rv.tag'), true, () => rvChallenge(id), T('kz.rematch'));
+  const master = wcNow();
+  if (master) add(spOpp('wc:' + master.id), T('wc.tag'), false, () => wcReady('wc:' + master.id), T('wc.kurz'));
   for (const k of SP.recent || []) {
     const c = all.find(x => spKey(x) == k),
       g = (SP.last || {})[k];

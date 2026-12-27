@@ -3781,9 +3781,9 @@ if (!active()) return;
 if (bk) {
 setTimeout(() => {
 if (!active()) return;
-const nm = bk.l.name;
+const nm = bk.l?.name;
 let say = '';
-if (game.history().length >= 2 && !SP.said[nm]) {
+if (nm && game.history().length >= 2 && !SP.said[nm]) {
 SP.said[nm] = 1;
 say = `${nm} – meine Lieblingseröffnung.`;
 }
@@ -7388,7 +7388,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.5', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.6', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7399,7 +7399,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.5';
+const draft = fen + '\n' + move + '\n1.95.6';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -10186,6 +10186,10 @@ playerFind();
 on('[data-pract]', b => {
 const k = b.dataset.pract;
 if (k === 'chpbuild') return chpBuild(D);
+if (k === 'wcgo') {
+close();
+return wcReady(D.key);
+}
 if (k === 'look') {
 if (prPublic(D.c) && !PR_GAMES.get(D.key)?.games) prLoad(D);
 else {
@@ -10365,6 +10369,7 @@ sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? 'Elo' : T('pr.none.y
 () => [$('tvBreakdown'), $('tvrate')],
 ],
 ...chpCard(CHP.me, true),
+...wcTile(),
 [
 'open',
 T('sub.openings'),
@@ -10796,7 +10801,14 @@ stErr(err);
 hjToast(T('find.err'), '');
 }
 }
-const CHP = { at: 0, wait: null, list: [], me: null, need: 20, games: new Map() };
+const CHP = {
+at: 0,
+wait: null,
+list: WC_ALL.map(c => ({ id: c.id, n: c.n, y: c.y, games: 0 })),
+me: null,
+need: 20,
+games: new Map(),
+};
 function chpLoad() {
 if (!window.__SERVER || typeof api !== 'function') return Promise.resolve();
 if (Date.now() - CHP.at > 3e5) {
@@ -10815,7 +10827,6 @@ w = chpLoad();
 if (CHP.at !== at) w.then(done);
 }
 const chpOf = id => CHP.list.find(c => c.id === id);
-const chpShort = id => id[0].toUpperCase() + id.slice(1);
 const chpBot = id => pfBot({ site: 'wm', name: id });
 const chpFacts = c => [T('chp.since', { y: c.y }), c.games ? gmCount(c.games) : ''].filter(Boolean).join(' · ');
 const chpRows = q => {
@@ -10840,7 +10851,7 @@ return [
 'like',
 T(mine ? 'chp.like' : 'chp.other'),
 esc(c.n),
-pic ? pct + ' · ' + chpShort(c.id) : c.n,
+pic ? pct + ' · ' + wcShort(c.id) : c.n,
 pic ? { scene: 'wm-' + c.id } : { ic: 'crown', n: pct },
 null,
 () => cpOpen('wc:' + c.id),
@@ -10864,8 +10875,10 @@ if (!c) return null;
 const b = chpBot(c.id),
 ready = b?.status === 'ready',
 acts = [];
-if (ready) acts.push(['play', T('pr.play'), true]);
-if (c.games >= 10 && (!b || b.status === 'error')) acts.push(['chpbuild', T('find.build'), true]);
+const duel = wcNow()?.id === c.id;
+if (duel) acts.push(['wcgo', T('rv.see'), true]);
+if (ready) acts.push(['play', T('pr.play'), !duel]);
+if (c.games >= 10 && (!b || b.status === 'error')) acts.push(['chpbuild', T('find.build'), !duel]);
 return {
 key,
 id: c.id,
@@ -10972,7 +10985,7 @@ stErr(e);
 }
 }
 async function chpBuild(D) {
-if (!(await makeBot('wm', chpShort(D.id)))) hjToast($('bmsg').textContent, '', 1);
+if (!(await makeBot('wm', wcShort(D.id)))) hjToast($('bmsg').textContent, '', 1);
 }
 function chpTick() {
 if (prKey?.startsWith('wc:')) prPaint(prKey);

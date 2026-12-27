@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.95.6 – 2026-12-27
+
+- „Heute“ lässt sich Karte für Karte abarbeiten: Was erledigt ist, verschwindet. Ist das Training geschafft, führt der goldene Knopf oben zur nächsten Karte.
+- Herausforderungen stehen in „Heute“ jetzt ganz unten: erst Einladungen und Revanchen, zuletzt die Weltmeister.
+- Ist nichts mehr offen, steht dort „Alles erledigt“ mit dem Zeichen der App und einem Haken.
+- Rangliste des Tagesrätsels, Wochenziel und verschickte Rätsel stehen danach noch hinter der Flamme oben rechts.
+- Neu nach der Geschichte: Die Weltmeister fordern dich heraus, der Reihe nach von Steinitz bis Sindarov. Etwa einmal pro Woche meldet sich der Nächste in „Heute“, unter „Spielen → Bots“ wartet er immer. „Jetzt nicht“ kostet nichts.
+- Jeder ist nur etwas stärker als du und eröffnet wie sein Vorbild, wenn möglich mit Zügen aus seinen echten WM-Partien. Sind alle 23 besiegt, kommen sie stärker wieder.
+- Wen du besiegt hast, zeigt die Sammlung „Weltmeister“ im Profil.
+
 ## 1.95.5 – 2026-12-27
 
 - Neu: „Du spielst wie …“. Ab 20 Partien vergleicht die App deinen Stil mit dem aller Weltmeister. Im Profil steht, wem du am nächsten kommst und wie nah, zum Beispiel „82 % · Fischer“.

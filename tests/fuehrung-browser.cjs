@@ -21,8 +21,16 @@ async function heute(browser,out,width,height,lang){
   if(out)await p.screenshot({path:path.join(out,`fuehrung-heute-${lang}-${width}.png`)})
   // Ein Tipp genügt
   await los.click();await p.waitForFunction(()=>[...document.querySelectorAll('cg-board')].some(e=>e.checkVisibility()));assert.notEqual(await p.evaluate(()=>view),'heute')
-  // Alles geschafft: kein Knopf, ein Satz
-  await p.evaluate(()=>{const t=tdPlan();t.tasks.forEach(x=>(x.done=true));tdPlan=()=>t;goTab('heute');tdRender()});await p.waitForTimeout(300);assert.equal(await p.locator('#tdLos').count(),0);assert.equal(await p.locator('.tdMorgen .tdsub').innerText(),await p.evaluate(()=>T('today.alldone')));assert.deepEqual(errors,[])
+  // Training geschafft: Die Karte ist weg, der Knopf nennt die nächste. Karte für Karte, bis nur das Zeichen mit dem Haken bleibt.
+  await p.evaluate(()=>{const t=tdPlan();t.tasks.forEach(x=>(x.done=true));tdPlan=()=>t;goTab('heute');tdRender()});await p.waitForFunction(()=>TDL.da);assert.equal(await p.locator('#tdRow-train,#tdAlles').count(),0,'Es ist noch etwas offen'+at)
+  const oben=()=>p.evaluate(()=>{const u=[...document.querySelectorAll('#today .tdRow')];return{karten:u.map(x=>x.dataset.row),titel:u[0]?.querySelector('h4').textContent,tut:u[0]?.querySelector('.tdFix b').textContent,kopf:document.querySelector('#tdnext')?.textContent,knopf:document.querySelector('#tdLos')?.textContent}})
+  let o=await oben(),n=o.karten.length;assert(n>=2,'Mehrere Karten: '+o.karten+at);const start=n
+  while(n){assert.deepEqual([o.kopf,o.knopf],[o.titel,o.tut],'Der Knopf gehört zur obersten Karte'+at)
+   await p.evaluate(id=>{const E=epTasks,B=tdBrief,W=tdWaiting,N=tdNews,T=tdTrip,weg=L=>L.map(x=>x.id===id?{...x,done:true}:x);if(id==='news')tdNews=()=>null;else if(id==='trip')tdTrip=()=>null;else{tdBrief=t=>weg(B(t));tdWaiting=t=>weg(W(t))}tdListPaint()},o.karten[0])
+   o=await oben();assert.equal(o.karten.length,--n,'Erledigtes verschwindet'+at)}
+  assert.equal(await p.locator('#tdLos').count(),0);const ende=p.locator('#tdAlles');assert.equal(await ende.innerText(),await p.evaluate(()=>T('today.alldone')));assert.equal(await ende.locator('svg .tdHaken').count(),1)
+  assert.deepEqual(await ende.evaluate(e=>{const a=e.getBoundingClientRect(),s=e.querySelector('svg').getBoundingClientRect(),h=e.querySelector('h3').getBoundingClientRect(),u=document.querySelector('#sw').getBoundingClientRect(),unten=u.top>innerHeight/2?u.top:innerHeight;return[Math.abs((s.left+s.right)/2-innerWidth/2)<30,s.width>150,innerHeight<700||h.bottom<=unten,document.documentElement.scrollWidth<=innerWidth]}),[true,true,true,true],'Zeichen mittig und ganz zu sehen'+at)
+  if(out)await p.screenshot({path:path.join(out,`fuehrung-fertig-${lang}-${width}.png`)});assert(start>=2);assert.deepEqual(errors,[])
  }catch(e){throw Object.assign(e,{message:e.message+at+' '+errors.join('\n')})}finally{await p.close()}
 }
 async function band(browser){

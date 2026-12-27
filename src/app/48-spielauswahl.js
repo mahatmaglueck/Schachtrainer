@@ -255,16 +255,25 @@ function spCard() {
   });
 }
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
+const spReise = id => G_REISE.includes(id) || String(id).startsWith('wc:');
 function spLists() {
   const all = gegnerList();
   const R = G_REISE.map(id => all.find(c => c.id == id) || CHARS.find(c => c.id == id)).filter(
     c => c && (!c.hid || !hjLocked(c.id)) && !(c.id == 'frost' && typeof HJ_SEASON == 'function' && !HJ_SEASON()),
   );
-  return { reise: R.filter(c => !hjLocked(c.id)).concat(R.filter(c => hjLocked(c.id))), ...spOwn(all) };
+  // Wer dich gerade herausfordert, steht hinter den Gegnern der Reise.
+  const W = all.filter(c => c.wc && !c.hid);
+  return {
+    reise: R.filter(c => !hjLocked(c.id)).concat(
+      W,
+      R.filter(c => hjLocked(c.id)),
+    ),
+    ...spOwn(all),
+  };
 }
 /* Favoriten stehen in „Spezial“ zuerst. Archivierte fehlen überall außer im aufgeklappten Archiv. */
 function spOwn(all) {
-  const S = all.filter(c => !G_REISE.includes(c.id) && !c.hid),
+  const S = all.filter(c => !spReise(c.id) && !c.hid),
     live = S.filter(c => !ARCH.has(c.id)),
     fav = c => FAVS.has(c.id);
   return {
@@ -415,7 +424,7 @@ function spSetup(id) {
       ? document.activeElement.dataset?.sp || null
       : null;
   SPV.d = { c: c ? c.id : null, col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
-  SPV.grp = c && !G_REISE.includes(c.id) ? 'spezial' : 'reise';
+  SPV.grp = c && !spReise(c.id) ? 'spezial' : 'reise';
   if (c) SPV.last[SPV.grp] = c.id;
   // 05: Ausdrücklich geöffnet auf dem Handy – Überschrift und Kategorie ins Sichtfeld.
   SPV.focus = spMobile() && id == null ? 2 : 1;
