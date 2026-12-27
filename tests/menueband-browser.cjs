@@ -36,7 +36,7 @@ async function one(browser,out,width,height,colorScheme,lang,namen){
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
    await p.evaluate(`(async()=>{const warte=ms=>new Promise(r=>setTimeout(r,ms));${ANSICHT[n]}})()`);await p.waitForFunction(()=>[...document.querySelectorAll('#board cg-board,#zboard cg-board')].some(e=>e.getClientRects().length));await p.waitForTimeout(150)
-   const r=await p.evaluate(()=>{
+   const r=await p.evaluate(n=>{
     const v=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().width>1,band=[...document.querySelectorAll('#spKreise,#zkreise')].find(v);if(!band)return{band:false}
     const B=[...band.querySelectorAll('button')].filter(v),box=e=>e.getBoundingClientRect(),mitte=e=>(box(e).top+box(e).bottom)/2,lies=[...B].sort((a,b)=>Math.abs(mitte(a)-mitte(b))>20?mitte(a)-mitte(b):box(a).left-box(b).left),wort=e=>(e.ariaLabel||e.innerText).trim()
     const tipp=[trRaw('Tipp'),stT(['Tipp','Hint']),T('open.help'),T('lesson.piece')],unten=box(band).bottom
@@ -44,11 +44,11 @@ async function one(browser,out,width,height,colorScheme,lang,namen){
      klein:B.filter(e=>Math.min(box(e).width,box(e).height)<43.5).map(wort),stumm:B.filter(e=>!wort(e)).length,doppelt:lies.map(wort).filter((x,i,L)=>L.indexOf(x)!==i),
      unten:[...document.querySelectorAll('main :is(button,summary,select,input,a)')].filter(e=>v(e)&&box(e).top>=unten-1&&!e.closest('nav,#nav,#znav,.cobub,.obub,#bdTool,#spKreise,#zkreise,.geMore')).map(e=>(e.id||wort(e)).slice(0,40)),
      oben:[...document.querySelectorAll('.bwrap button,#zen button')].filter(e=>v(e)&&box(e).bottom<=box(document.querySelector('#zboard')?.getClientRects().length?document.querySelector('#zboard'):document.querySelector('#board')).top+1&&!e.closest('#spKreise,#zkreise,.otop,.ztop,.bdHead,#bdTitle')).map(e=>(e.id||wort(e)).slice(0,40)),
-     breit:document.documentElement.scrollWidth>innerWidth+1}})
+     lage:Math.round(box([...document.querySelectorAll('#board,#zboard')].find(v)).top+scrollY),kopf:v($('bdTitle'))?Math.round(box($('bdTitle')).bottom+scrollY):0,raet:n==='fehlerPuzzle'&&v($('zevaltx')),breit:document.documentElement.scrollWidth>innerWidth+1}},n)
    assert.ok(r.band,'Menüband fehlt');assert.deepEqual([r.klein,r.stumm,r.doppelt,r.breit],[[],0,[],false],'Groß genug, benannt, nichts doppelt')
    const vorn=[r.trainer,r.brett,r.hilfe].filter(i=>i>=0);assert.deepEqual(vorn,vorn.map((_,i)=>i),'Vorn Trainer, elektronisches Brett, Hilfe: '+r.namen)
    assert.ok(r.gold.length<=1,'Höchstens ein goldener Knopf: '+r.namen);if(r.gold.length)assert.equal(r.gold[0],r.namen.length-1,'Der goldene Knopf steht zuletzt: '+r.namen)
-   assert.deepEqual(r.unten,[],'Darunter kein Menü');assert.deepEqual(r.oben,[],'Darüber kein Menü');assert.deepEqual(errors,[])
+   assert.deepEqual(r.unten,[],'Darunter kein Menü');assert.deepEqual(r.oben,[],'Darüber kein Menü');assert.ok(r.lage-r.kopf>=0&&r.lage-r.kopf<=16,'Das Brett beginnt direkt unter dem Titel: '+r.kopf+' bis '+r.lage);assert.equal(r.raet,false,'Die Bewertung verrät nichts');assert.deepEqual(errors,[])
    if(out&&handy)await p.screenshot({path:path.join(out,`menueband-${n}.png`)})
   }catch(e){fehler.push(at+': '+e.message.replace(/\s+/g,' ').slice(0,260)+' '+errors.join(' ').slice(0,200))}finally{await p.close()}
  }

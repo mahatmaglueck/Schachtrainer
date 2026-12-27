@@ -30,7 +30,7 @@ const FORMEN=[
  ['umschalter',p=>p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spSetup('lotte')}),'#spsetup .ngseg'],
  ['gegnerliste',kuerzen('#spsetup .sprow',3),'#spsetup .sprow',1],
  ['leer',p=>p.evaluate(()=>{const b=SP.bots,e=SPV.eng;SP.bots=[];SPV.eng='off';spRender();document.querySelector('[data-spg=spezial]').click();SP.bots=b;SPV.eng=e}),'#spsetup .spcfg'],
- ['brettkopf',taktik,'#trainingBar'],['schachbrett',taktik,'#board'],['trainer',taktik,'#ocard'],['werkzeuge',taktik,'#preprow'],
+ ['brettkopf',taktik,'#trainingBar'],['schachbrett',taktik,'#board'],['trainer',taktik,'#ocard'],['werkzeuge',taktik,'#spKreise'],
  ['tafel',async p=>{await taktik(p);await p.evaluate(()=>tacticDialog())},'#bdTool'],
  ['gegner',async p=>{await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';game.load_pgn('1. e4 e5 2. Nf3 Nc6');SP.say='Ha! Den Springer hab ich schon lange gesehen!';draw()});await p.waitForTimeout(200)},'#ocard'],
  ['partieende',async p=>{await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';game.load_pgn('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6');draw();CO.stats={acc:[],praise:0,inacc:0};PG.over={res:'1-0',why:'resign'};finishTrainerGame()});await p.locator('.geCard').waitFor()},'.geCard'],

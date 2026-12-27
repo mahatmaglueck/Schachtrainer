@@ -21727,6 +21727,7 @@ document.querySelector('.bwrap .otop').prepend($('otitle'));
 if ($('zmore')) document.querySelector('.bwrap .otop').append($('zmore'));
 document.querySelector('.bwrap .zeval').append($('oprogtx'));
 document.querySelector('#zen .ztop').append($('ztitletx'));
+$('zeval').append($('zevaltx'));
 title.remove();
 }
 function bdHead(back) {
@@ -21734,7 +21735,7 @@ if ($('bdTitle')?.previousElementSibling === back) return;
 bdHeadClear();
 const title = document.createElement('div');
 title.id = 'bdTitle';
-title.append(...(view === 'game' ? [$('ztitletx')] : [$('otitle'), $('oprogtx')]));
+title.append(...(view === 'game' ? [$('ztitletx'), $('zevaltx')] : [$('otitle'), $('oprogtx')]));
 back.after(title);
 }
 bdBack($('spsetx'), trRaw('Zur Übersicht'));
