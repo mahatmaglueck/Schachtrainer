@@ -45,6 +45,17 @@ style('schachtrainer', 'settings');
 		<span id="st-gm-res" role="status"></span>
 	</p>
 
+	<h4 id="st-wm">Weltmeisterschaften</h4>
+	<p class="settings-hint">
+		Fast 3.000 Partien der Weltmeisterschaften von 1886 bis 2024 zum Nachspielen, ohne Engine. Dieser Server holt sie einmal bei
+		<a href="https://www.pgnmentor.com/files.html" target="_blank" rel="noreferrer noopener">PGN Mentor</a>, zusammen etwa 2 MB.
+		Danach stehen sie für alle unter „Trainieren“ bereit. Übertragen wird nichts über euch.
+	</p>
+	<p>
+		<button id="st-wm-load">WM-Partien laden</button>
+		<span id="st-wm-res" role="status"></span>
+	</p>
+
 	<h3>Partien auswerten</h3>
 	<p class="settings-hint">
 		„Deine Fehler“ und das Profil brauchen ausgewertete Partien. Das übernimmt eine Hintergrundaufgabe

@@ -126,7 +126,7 @@ APP = sorted(f for f in os.listdir(os.path.join(SRC, "app")) if f.endswith(".js"
 SPAET = [f + ".js" for f in """08-ueben-gegner 10-taktik 10b-unterricht 11b-partiewerkzeuge 11c-teilen 14b-spielersuche 15-schatten 15b-botwerkzeuge
 18b-meine-partien 33f-lernweg 38-held-trainerseite 42-kartenwelt 43b-nebenabenteuer 44-gegnertraining 46-vorgabe
 48c-partieende 48d-vorbild 55-nachbesprechung 57-inhalte 60-transfer 61-unterricht 62-zeitendspiel
-64-grossmeister 65-profil 65c-geschafft 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise""".split()]
+64-grossmeister 65-profil 65c-geschafft 66e-weltmeister 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise""".split()]
 for f in SPAET:
     if f not in APP:
         raise SystemExit(f"SPAET nennt {f}, die Datei gibt es nicht")

@@ -37,6 +37,7 @@
 - **Eröffnungen**, 59 Varianten in kurzen Abschnitten, mit Wiederholung nach Tagen.
 - **Endspiele**, Schritt für Schritt gelehrt, mit exaktem Urteil.
 - **Bauernstrukturen, Grundsätze und Lernpfad** für alles dazwischen.
+- **Weltmeisterschaften seit 1886** zum Nachspielen.
 
 | Alle Übungen | Dein Profil |
 | --- | --- |
@@ -239,6 +240,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 - [qrcode-generator 1.4.4](src/vendor/qrcode.js) von Kazuhiko Arase steht unter der MIT-Lizenz.
 - Die Taktikaufgaben stammen aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0). Einmal im Monat kommen 2.000 frische dazu, ohne App-Update ([raetsel.yml](.github/workflows/raetsel.yml)).
 - Die Großmeisterpartien stammen aus den [Turnierübertragungen von Lichess](https://database.lichess.org/#broadcasts) (CC BY-SA 4.0), die Spielerliste von der [FIDE](https://ratings.fide.com/).
+- Die Partien der Weltmeisterschaften bietet [PGN Mentor](https://www.pgnmentor.com/files.html) kostenlos zum Herunterladen an. Eine Erlaubnis zum Weitergeben steht dort nicht. Deshalb liegen sie nicht in der App: Deine Nextcloud holt sie dort selbst, wenn die Administration es auslöst.
 - Die Kartenreihen in „Heute“ und die Vorschaukarten im Profil sind vom [Drag-to-Scroll Carousel](https://codepen.io/editor/IreneMariyamPrince/pen/019f6480-1869-7182-a7e6-cd72ec683642) von **Irene Mariyam Prince** auf CodePen inspiriert. Danke! Übernommen haben wir die Idee, der Code ist eigener.
 - Von welchen freien Schachprojekten wir lernen, steht unter [Vorbilder und Ideenspeicher](docs/vorbilder.md).
 
