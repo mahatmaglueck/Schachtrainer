@@ -1713,6 +1713,8 @@ piece.fading {
 .tdFeed .tdNow h4{grid-area:2/1/auto/span 2;font-size:var(--fs-m);line-height:1.3}.tdFeed .tdNow :is(.tdWho,#tdcoachname span,h4){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdFeed .tdNow .tdsay p{grid-area:3/1/auto/span 2;margin:0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* Kleine Kachel: hochkant wie überall, nur im Ganzen kleiner. Bild oben, darunter Befehl und Angabe. */
 #today .tdFeed .tdRow>li:not(.tdNow){flex-basis:80px}#today .tdFeed .tdRow .tdArt{aspect-ratio:auto;height:66px}.tdFeed .tdArt>.mb{width:66px;height:66px;margin:auto}.tdFeed .tdArt .mb b{font-size:0}
+/* Kleine Kacheln laden nur die Vorschau (hjKlein). Der Browser holt immer bloß das Bild, das wirklich gilt. */
+#today .tdFeed :is(.tdPic,.tdav[data-ui]){background-image:var(--ui-klein)}
 .tdFeed .tdSign>.ic{width:38px;height:38px;padding:var(--sp-2)}.tdFeed .tdBild .biK{width:38px;height:38px}.tdFeed .tdBild .biK .ic{width:22px;height:22px}.tdFeed .tdBild .biM{display:none}.tdFeed .tdBig b{font-size:var(--fs-xl)}
 .tdFeed .tdCard .tdtx{--td-z:15px;margin:var(--sp-1) calc(var(--sp-1) * 1.5) 0}.tdFeed .tdCard .tdtx :is(b,small){font-size:var(--fs-xs)}
 .tdFeed .tdDone{top:var(--sp-1);right:var(--sp-1);width:22px;height:22px}.tdFeed .tdDone .ic{width:14px;height:14px}

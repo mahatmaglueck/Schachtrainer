@@ -2,6 +2,10 @@
 
 <!-- Weg -->
 [Schachtrainer](../../README.md) › [img](../README.md)
+
+| Ordner | Was |
+|---|---|
+| [klein/](klein/README.md) | Vorschaubilder (erzeugt) |
 <!-- /Weg -->
 
 - **Sinn:** Figuren, Orte und Karten der Geschichte, flach für die App. Keine Symbole für Knöpfe.

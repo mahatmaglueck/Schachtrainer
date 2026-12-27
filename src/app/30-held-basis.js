@@ -3,6 +3,8 @@ const HJ_IMG = (window.__NC && window.__NC.img) || 'img/hero/';
 // Bilder nachgeladener Geschichten: Name → Adresse (34b-geschichtenpakete.js). Alle übrigen liegen der App bei.
 const HJ_PICS = {};
 const hjPic = n => HJ_PICS[n] || HJ_IMG + n + '.jpg';
+// Für kleine Kacheln: die Vorschau, wenn es eine gibt (tools/vorschau.cjs)
+const hjKlein = n => (!HJ_PICS[n] && BILD_KLEIN.includes(n) ? HJ_IMG + 'klein/' + n + '.jpg' : hjPic(n));
 const HJ = { s: null, me: null, open: null, board: null, read: null, det: null, mgIntro: null };
 const HJ_XP = { tac: 5, own: 8, end: 10, line: 5 };
 const HJ_GOAL = 3,

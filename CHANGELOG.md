@@ -3,6 +3,7 @@
 ## 1.95.0 – 2026-12-27
 
 - „Heute“ ist beim ersten Öffnen und nach jedem Update schneller da. Das Programm kommt jetzt in zwei Teilen: erst, was „Heute“ braucht, gleich danach alles Übrige. Beim ersten Mal lädt der Browser dafür ein Viertel weniger.
+- Am Handy lädt „Heute“ für seine kleinen Kacheln jetzt kleine Bilder. Das spart beim ersten Öffnen noch einmal rund 150 KB.
 - Tippst du schon, während der Rest noch lädt, merkt sich die App den Tipp und führt ihn gleich danach aus. Reißt das Netz dabei ab, versucht sie es von selbst wieder.
 
 ## 1.94.0 – 2026-12-27

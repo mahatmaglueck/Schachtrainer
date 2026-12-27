@@ -176,6 +176,16 @@ for name, p in SZENENBILDER.items():
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", name + ".jpg"))
 for p in glob.glob(os.path.join(ROOT, "inhalte/geschichten/bilder", "*.jpg")):
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", os.path.basename(p)))
+# Vorschaubilder (tools/vorschau.cjs): nur solche, die zum heutigen Stand des großen Bilds gehören
+import hashlib as _s
+klein = json.load(open(os.path.join(ROOT, "img/hero/klein/quellen.json"), encoding="utf-8"))
+def _stand(n):
+    return _s.sha1(open(os.path.join(ROOT, "img/hero", n + ".jpg"), "rb").read()).hexdigest()[:12]
+KLEIN = sorted(n for n, sha in klein.items() if all(os.path.exists(os.path.join(ROOT, "img/hero", d, n + ".jpg")) for d in ("", "klein")) and _stand(n) == sha)
+fehlt = sorted({os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "img/hero", "*.jpg"))} - set(KLEIN))
+if fehlt:
+    print("Ohne Vorschau, die App nimmt das große Bild (node tools/vorschau.cjs):", ", ".join(fehlt))
+learning += "const BILD_KLEIN=" + json.dumps(KLEIN, separators=(",", ":")) + ";\n"
 MEHR_AN, MEHR_AB = "\n/*<mehr>*/\n", "\n/*</mehr>*/\n"
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP if f not in SPAET and f != LOS)
                   + MEHR_AN + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + ");\n" + MEHR_AB + rd("app/" + LOS))
