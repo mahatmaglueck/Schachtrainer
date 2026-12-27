@@ -1482,6 +1482,8 @@ piece.fading {
  body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox)~*,body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox)~* :is(button,summary,a,select,input,textarea,.cobub,.obub){scroll-margin-top:min(100vw,660px)}
 }
 @media(min-height:600px){body.brett2 .bwrap,body.zen2 .zen.inline .zbbox{position:sticky;top:var(--sp-2)}}
+/* Analyse: Das Brett sitzt an derselben Stelle wie überall. Die Bewertung steht als Zahl im Titel, ihr Balken in der Fuge darüber. Beim Rätseln verrät beides nichts. */
+.zen.inline .ztl{margin-top:var(--sp-1)}.gwrap .zen.inline .zeval{position:relative;height:0;margin-block:0}.zen.inline .zevalbar{position:absolute;inset:auto 0 2px;height:4px}#bdTitle #zevaltx{min-width:0;text-align:left}#bdTitle #zevaltx:empty,body:has(#zeval[style*=hidden]) #zevaltx{display:none}
 /* Früher Gesagtes (71f-sprechverlauf.js): das Neueste oben. Wartet die Partie auf eine Antwort, steht nur die Warnung da. */
 #spAlt:not(.hide){display:grid;gap:var(--sp-2)}#spAlt>*{margin-block:0}#spAlt p{font-size:var(--fs-s)}#spAlt small{font-weight:var(--fw-r);margin-left:var(--sp-1)}.ocard:has(>.cobub.wait:not(.hide))~#spAlt{display:none}
 /* Rückmeldung bei einem richtigen Zug */
@@ -26814,6 +26816,7 @@ function bdHeadClear() {
   if ($('zmore')) document.querySelector('.bwrap .otop').append($('zmore'));
   document.querySelector('.bwrap .zeval').append($('oprogtx'));
   document.querySelector('#zen .ztop').append($('ztitletx'));
+  $('zeval').append($('zevaltx'));
   title.remove();
 }
 function bdHead(back) {
@@ -26821,7 +26824,7 @@ function bdHead(back) {
   bdHeadClear();
   const title = document.createElement('div');
   title.id = 'bdTitle';
-  title.append(...(view === 'game' ? [$('ztitletx')] : [$('otitle'), $('oprogtx')]));
+  title.append(...(view === 'game' ? [$('ztitletx'), $('zevaltx')] : [$('otitle'), $('oprogtx')]));
   back.after(title);
 }
 bdBack($('spsetx'), trRaw('Zur Übersicht'));
