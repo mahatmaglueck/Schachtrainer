@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Calendar;
+use OCA\Schachtrainer\Service\Humanness;
 use OCA\Schachtrainer\Service\Progress;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
@@ -29,6 +30,7 @@ class HeroController extends Controller {
 		private IDBConnection $db,
 		private IUserManager $users,
 		private IGroupManager $groups,
+		private Humanness $humanness,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 		$u = $session->getUser();
@@ -251,7 +253,7 @@ class HeroController extends Controller {
 			->andWhere($qb->expr()->eq('configkey', $qb->createNamedParameter('hero')))
 			->setMaxResults(500);
 		$res = $qb->executeQuery();
-		$out = [];
+		$out = $ids = [];
 		while ($row = $res->fetch()) {
 			$id = (string)$row['userid'];
 			$h = json_decode((string)$row['configvalue'], true);
@@ -288,13 +290,28 @@ class HeroController extends Controller {
 				'cnt' => array_map(fn ($v) => max(0, (int)$v), array_intersect_key(is_array($h['cnt'] ?? null) ? $h['cnt'] : [], array_flip(['tac', 'own', 'end', 'line']))),
 			];
 			$i = count($out) - 1;
+			$ids[$i] = $id;
 			if ($isMe || ($h['prof'] ?? false) === true) {
 				$out[$i]['prof'] = $this->profile($h);
 				$out[$i]['uid'] = $id;
 			}
 		}
 		$res->closeCursor();
+		// Die Menschlichkeit sehen alle, auch bei Spielern ohne freigegebene Charakterseite.
+		$human = $this->humanness->shown($ids);
+		foreach ($ids as $i => $id) {
+			if (isset($human[$id])) {
+				$out[$i]['human'] = $human[$id];
+			}
+		}
 		usort($out, fn ($a, $b) => [$b['elo'], $b['xp']] <=> [$a['elo'], $a['xp']]);
 		return new JSONResponse(['list' => array_slice($out, 0, 50)]);
+	}
+
+	/** Menschlichkeit: eigener Verlauf, die Bots und der Wert der Mitspieler. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/human')]
+	public function human(): JSONResponse {
+		return new JSONResponse($this->humanness->own($this->uid));
 	}
 }

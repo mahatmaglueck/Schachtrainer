@@ -412,6 +412,36 @@ async def tb_ask(client, board, uci):
             return None
 
 
+async def human_uci(moves, t=0.12):
+    """Menschlichkeit einer Partie: je Seite [schwierige Stellungen, erste Wahl der Engine, Rückschläge möglich, geschlagen].
+    Dieselbe Zählung wie Humanness::count in der Nextcloud-App."""
+    b = chess.Board()
+    out = {"w": [0, 0, 0, 0], "b": [0, 0, 0, 0]}
+    try:
+        line = [b.push_uci(m) for m in list(moves)]
+    except ValueError:
+        return None
+    b = chess.Board()
+
+    def chance(info):
+        s = info["score"].relative
+        if s.is_mate():
+            return 1.0 if s.mate() > 0 else -1.0
+        return 2 / (1 + math.exp(-0.00368208 * max(-2000, min(2000, s.score())))) - 1
+
+    for i, m in enumerate(line[:86]):
+        if i >= 16:
+            infos = [x for x in await SF_JOB.analyse(b, t, 4) if x.get("pv")]
+            if len(infos) >= 4 and abs(chance(infos[0])) <= 0.75 and chance(infos[0]) - chance(infos[1]) >= 0.02:
+                best = infos[0]["pv"][0]
+                k = 2 if best.to_square == line[i - 1].to_square else 0
+                side = out["w" if i % 2 == 0 else "b"]
+                side[k] += 1
+                side[k + 1] += best == m
+        b.push(m)
+    return out
+
+
 async def analyse_uci(moves, color, t=0.12, tb=False):
     """Eine Partie (UCI-Züge) aus Sicht von color auswerten – Fehler je Spielphase und Genauigkeit."""
     me = chess.WHITE if color == "w" else chess.BLACK

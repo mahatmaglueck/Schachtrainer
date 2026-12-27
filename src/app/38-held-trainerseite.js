@@ -543,8 +543,11 @@ function cpNcAv(r, i) {
       .slice(0, 1)
       .toUpperCase(),
   );
-  if (r.me) return `<span class="cprav hjav"${hjAv('held')}>${ini}</span>`;
-  return `<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`;
+  const pct = x => `<span class="hmFace">${x}${hmPct(r.human)}</span>`;
+  if (r.me) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
+  return pct(
+    `<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`,
+  );
 }
 function cpAchTop(S, max) {
   const de = HJ_DE(),
@@ -735,6 +738,7 @@ document.addEventListener(
 .cptag{font-size:var(--fs-xs);padding:var(--sp-1) calc(var(--sp-1) * 2.5);border-radius:var(--r-m);background:color-mix(in srgb,var(--art-sky55) 16%,transparent)}
 .cptag.ok{background:color-mix(in srgb,var(--art-pine40) 18%,transparent)}
 .cptag.bad{background:color-mix(in srgb,var(--art-red60b) 18%,transparent)}
+.cptag.human{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
 .cptag.hot{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
 .cpedit{display:flex;gap:calc(var(--sp-1) * 1.5);margin:calc(var(--sp-1) * 2.5) 0}
 .cpedit input{flex:1;min-width:0}`;

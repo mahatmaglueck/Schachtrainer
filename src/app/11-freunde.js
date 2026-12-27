@@ -75,7 +75,7 @@ function mtRender() {
       `<div class="charlist">` +
       L.map(
         d =>
-          `<button class="chr${d.status == 'active' && d.myTurn ? ' turn' : ''}${d.id == MT.id && mode == 'match' ? ' on' : ''}" data-m="${d.id}"><span class="ce">${d.my == 'w' ? '♔' : '♚'}</span><span><b>${esc(d.oppName || T('mt.open.short'))}</b><span class="mts">${esc(mtStatus(d))} · ${esc(T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }))}</span></span></button>`,
+          `<button class="chr${d.status == 'active' && d.myTurn ? ' turn' : ''}${d.id == MT.id && mode == 'match' ? ' on' : ''}" data-m="${d.id}">${d.oppName ? hmFace(d.opp) : `<span class="ce">${d.my == 'w' ? '♔' : '♚'}</span>`}<span><b>${esc(d.oppName || T('mt.open.short'))}</b><span class="mts">${d.my == 'w' ? '♔' : '♚'} ${esc(mtStatus(d))} · ${esc(T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }))}</span></span></button>`,
       ).join('') +
       `</div>`
     : `<p class="hint">${esc(T('mt.none'))}</p>`;
@@ -223,6 +223,12 @@ async function mtOpen(id, d) {
   draw();
   mtPoll();
   if (MT.list) mtRender();
+  hmLoad(mtHuman);
+}
+// Die Prozentzahlen der Mitspieler kommen nach, Brett und Liste stehen schon.
+function mtHuman() {
+  if (MT.list) mtRender();
+  if (mode === 'match' && MT.d) draw();
 }
 function oTabOnly() {
   ['so-list', 'so-add'].forEach(x => $(x) && $(x).classList.add('hide'));
@@ -423,7 +429,7 @@ function mtCard() {
     tchSync();
     return;
   }
-  $('otitle').textContent = '♟ ' + T('mt.vs', { n: d.oppName });
+  $('otitle').innerHTML = hmFace(d.opp) + esc(T('mt.vs', { n: d.oppName }));
   $('oprogtx').textContent = T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 });
   $('otrack').innerHTML = '';
   $('onum').textContent = '';

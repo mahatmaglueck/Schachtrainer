@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\BackgroundJob;
 
 use OCA\Schachtrainer\Service\Analyser;
+use OCA\Schachtrainer\Service\Humanness;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
 
@@ -14,6 +15,7 @@ class AnalyseGames extends TimedJob {
 		ITimeFactory $time,
 		private Analyser $analyser,
 		private \OCA\Schachtrainer\Service\PgnSync $pgnSync,
+		private Humanness $humanness,
 	) {
 		parent::__construct($time);
 		$this->setInterval(300);
@@ -32,8 +34,13 @@ class AnalyseGames extends TimedJob {
 			}
 			$r = $this->analyser->step((string)$uid, 100, $left);
 			if ($r['error'] === 'engine') {
-				break;
+				return;
 			}
+		}
+		// Was an Zeit übrig bleibt, gehört der Menschlichkeit. Neue Partien gehen immer vor.
+		$left = $end - microtime(true);
+		if ($left > 20) {
+			$this->humanness->step($left);
 		}
 	}
 }

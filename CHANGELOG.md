@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.4 – 2026-12-27
+
+- Neu: Menschlichkeit. Der Server prüft Partien leise im Hintergrund. Wie menschlich jemand gegen andere auf dieser Nextcloud spielt, steht als Prozentzahl am Profilbild, für alle sichtbar: im Profil, in der Rangliste, in der Partieliste und am Brett. Bei 100 % gibt es den Orden „100 % menschlich“.
+- Dein Profil und die der Bots haben dafür eine Karte mit Zahl und Verlauf. Spielt ein Bot besonders menschlich, lobt ihn die App.
+- Gerechnet wird nur, wenn der Server eine Engine hat und gerade keine neue Partie auf ihre Auswertung wartet. Die Zahl erscheint ab sechs Partien.
+
 ## 1.95.3 – 2026-12-27
 
 - Neu unter „Trainieren“: Weltmeisterschaften. Fast 3.000 Partien von 1886 bis 2024 zum Nachspielen. An den Schlüsselstellen ziehst du zuerst selbst.
