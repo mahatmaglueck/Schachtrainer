@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'ee2c1871c5') return;
+if (bau === 'd551953691') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -12153,7 +12153,8 @@ item.error=e.message||T('game.noConfirmation')
 item.netz=nrNetz(e)
 if(item.netz)nrWarte()
 log('Speichern',item.error)
-if(view==='spiel')msg(T('game.unsaved',{n:gameWrites.size}),'bad')
+if(view==='spiel'&&!item.gesagt)msg(T('game.unsaved',{n:gameWrites.size}),'bad')
+item.gesagt=true
 return null
 }finally{
 item.sending=null
@@ -12194,6 +12195,7 @@ async function srvRetry(auto){
 let n=0
 for(const {data,error,netz,current,sending} of [...gameWrites.values()]){
 if(!error||sending||(auto&&!netz))continue
+if(!auto)gameWrites.get(data.pgn).gesagt=false
 const saved=await srvStoreGame(data)
 if(!saved){if(auto)break;continue}
 n++

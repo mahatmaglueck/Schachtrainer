@@ -207,7 +207,9 @@ function srvStoreGame(data){
    item.netz=nrNetz(e)
    if(item.netz)nrWarte()
    log('Speichern',item.error)
-   if(view==='spiel')msg(T('game.unsaved',{n:gameWrites.size}),'bad')
+   // Nur einmal sagen: Die Versuche danach laufen still im Hintergrund.
+   if(view==='spiel'&&!item.gesagt)msg(T('game.unsaved',{n:gameWrites.size}),'bad')
+   item.gesagt=true
    return null
   }finally{
    item.sending=null
@@ -250,6 +252,7 @@ async function srvRetry(auto){
  let n=0
  for(const {data,error,netz,current,sending} of [...gameWrites.values()]){
   if(!error||sending||(auto&&!netz))continue
+  if(!auto)gameWrites.get(data.pgn).gesagt=false
   const saved=await srvStoreGame(data)
   if(!saved){if(auto)break;continue}
   n++
