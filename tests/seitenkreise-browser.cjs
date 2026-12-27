@@ -22,15 +22,26 @@ async function one(browser,out,width,height,colorScheme,lang){
   await p.evaluate(()=>{tvGo('open');setMode('learn')})
   // Bei geschlossenem ⋯ bleibt am Handy nur der goldene Knopf
   if(handy){assert.equal(await kr('rep').isVisible(),false);assert.equal(await kr('weiter').isVisible(),true,'Goldener Knopf bleibt'+at);await p.locator('#nav .krMehr').click()}
-  assert.deepEqual(await namen(),['selbst','rep','pfeile','pgn','weiter']);await leer('eroeffnung')
+  assert.deepEqual(await namen(),['selbst','erklaert','rep','pfeile','pgn','weiter']);await leer('eroeffnung')
   assert.equal(await kr('selbst').getAttribute('aria-pressed'),'false');await kr('selbst').click();assert.equal(await p.evaluate(()=>mode),'drill');assert.equal(await kr('selbst').getAttribute('aria-pressed'),'true')
-  assert.deepEqual(await namen(),['selbst','farbe','rep','pfeile','pgn','weiter']);if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Weiß');await kr('farbe').click();assert.equal(await p.evaluate(()=>side),'b');if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Schwarz');await leer('eroeffnungSelbst')
+  assert.deepEqual(await namen(),['selbst','erklaert','farbe','rep','pfeile','pgn','weiter']);if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Weiß');await kr('farbe').click();assert.equal(await p.evaluate(()=>side),'b');if(de)assert.equal(await kr('farbe').getAttribute('title'),'Deine Farbe: Schwarz');await leer('eroeffnungSelbst')
   await kr('selbst').click();assert.equal(await p.evaluate(()=>mode),'learn')
   // Eröffnungen: derselbe Ort wie in „Trainieren“. Zurück steht das Brett wieder da, der Fokus auf dem Kreis
   await kr('rep').click();await p.locator('#lwW .lwList>li').first().waitFor();assert.deepEqual(await p.evaluate(()=>[document.querySelectorAll('#lwW .lwList>li').length,REP.findIndex(r=>r.line===line)===[...document.querySelectorAll('#lwW details')].findIndex(d=>d.open)]),[4,true],'Die Eröffnung am Brett steht schon offen'+at)
   await p.keyboard.press('Escape');await p.locator('#board').waitFor();assert.equal(await p.evaluate(()=>document.activeElement.dataset.kr),'rep','Fokus zurück'+at)
   await kr('rep').click();await p.locator('#lwKat').click();await p.waitForFunction(()=>view==='man');await feld('katalog').waitFor();assert.equal(await p.locator('#pickbody').isVisible(),true,'Der Katalog öffnet sich von selbst'+at);assert.ok(await feld('katalog').locator('.notex').isVisible(),'Angaben zu den Daten bleiben erreichbar'+at);await kr('katalog').click();assert.equal(await p.locator('#pickbody').isVisible(),false);await leer('individuell')
   await p.evaluate(()=>setView('auto'))
+  // Den Pfeilen sieht man an, ob sie an sind, auch wenn auf dem Brett gerade keine stehen. In der Prüfung zeigt das Brett nie welche, dort fehlt der Knopf.
+  await p.evaluate(()=>setMode('learn'));const pf=()=>p.evaluate(()=>{const b=document.querySelector('#spKreise [data-kr=pfeile]');return[b.ariaPressed,getComputedStyle(b).color,b.title]});assert.equal(await p.evaluate(()=>ply),0)
+  const an=await pf();await kr('pfeile').click();await p.mouse.move(2,2);const aus=await pf();assert.deepEqual([an[0],aus[0],an[2]===aus[2]],['true','false',true]);assert.notEqual(an[1],aus[1],'Man sieht, ob die Pfeile an sind'+at);await kr('pfeile').click()
+  for(const [stage,da] of [['see',true],['guide',true],['recall',false]]){await p.evaluate(stage=>olStart({rep:0,count:3,stage}),stage);assert.deepEqual([(await namen()).includes('pfeile'),(await namen()).includes('pgn')],[da,da],stage+at)}
+  // Ziehen ⇄ Erklären: genau einer ist an, jeder Tipp darauf wechselt, auch der auf den Pfeil dazwischen. In der Lektion geht es in dieselbe Stufe zurück.
+  const sch=()=>p.evaluate(()=>[olActive()?.stage||'frei',mode,...['selbst','erklaert'].map(k=>document.querySelector(`#spKreise [data-kr=${k}]`).ariaPressed)].join())
+  for(const [stage,hin] of [['guide','guide'],['recall','recall'],['see','guide']]){await p.evaluate(stage=>olStart({rep:0,count:3,stage}),stage);const a='see,learn,false,true',b=hin+',drill,true,false',folge=stage==='see'?[a,b,a,b]:[b,a,b,a],ist=[await sch()]
+   for(const wo of ['[data-kr=selbst]','.krPaar>.ic','[data-kr=erklaert]']){await p.locator('#spKreise '+wo).click();ist.push(await sch())}assert.deepEqual(ist,folge,stage+at)}
+  await p.evaluate(()=>{OTRAIN=null;setMode('learn')});assert.equal(await sch(),'frei,learn,false,true');await kr('erklaert').click();assert.equal(await sch(),'frei,drill,true,false');await kr('erklaert').click();assert.equal(await sch(),'frei,learn,false,true')
+  // Zwei Aufgaben, zwei Zeichen
+  assert.equal(await p.evaluate(()=>new Set([...document.querySelectorAll('#spKreise [data-kr] .ic,#restart .ic,#undo .ic')].map(e=>e.innerHTML)).size===document.querySelectorAll('#spKreise [data-kr] .ic,#restart .ic,#undo .ic').length),true,'Kein Zeichen steht für zweierlei'+at)
   // Der goldene Knopf startet die Lektion. Darin gibt es ihn und die Farbe nicht
   await los(kr('weiter'));assert.equal(await p.evaluate(()=>!!olActive()),true);assert.ok(!(await namen()).some(k=>['weiter','farbe'].includes(k)));await leer('lektion')
   // Gegner vorbereiten

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.13 – 2026-12-27
+
+- **Ziehen ⇄ Erklären**: Unter dem Brett der Eröffnungen wechselst du jetzt mit einem Schalter zwischen selbst ziehen und erklären lassen. Der goldene Ring zeigt, was gerade gilt. In einer Lektion kommst du so auch wieder zurück.
+- **Klarere Zeichen**: Die Pfeile auf dem Brett und „Neu starten“ haben jetzt eigene Zeichen. Beim selbstständigen Spielen ist der Knopf für die Pfeile weg, denn dort tat er nichts.
+- **Partie beenden**: Remis und Aufgeben liegen jetzt direkt über den runden Knöpfen, mit einem Kreuz zum Schließen. Zurücknehmen hat einen eigenen Knopf.
+
 ## 1.95.12 – 2026-12-27
 
 - **Eröffnungen**: Beim selbstständigen Spielen redet der Trainer jetzt mit dir. Er sagt, dass du dran bist, und lobt richtige Züge. Die Lösung verrät er nicht. Bei einem falschen Zug meldet er sich jetzt in jeder Übung.

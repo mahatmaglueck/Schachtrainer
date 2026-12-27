@@ -10,8 +10,7 @@ freies Spiel,free play,jeu libre,juego libre,jogo livre,свободная иг�
 Zug {0} · {1},Move {0} · {1},Coup {0} · {1},Jugada {0} · {1},Lance {0} · {1},Ход {0} · {1},Zet {0} · {1},Mossa {0} · {1},Ruch {0} · {1},手 {0} · {1},第 {0} 步 · {1}
 Weiß,White,Blancs,Blancas,Brancas,Белые,Wit,Bianco,Białe,白,白方
 Merksätze,Key points,À retenir,Claves,Pontos-chave,Главное,Onthouden,Da ricordare,Do zapamiętania,ポイント,要点
-Pfeile aus,Arrows off,Flèches désactivées,Flechas desactivadas,Setas desligadas,Стрелки выкл.,Pijlen uit,Frecce spente,Strzałki wył.,矢印オフ,箭头关
-Pfeile an,Arrows on,Flèches activées,Flechas activadas,Setas ligadas,Стрелки вкл.,Pijlen aan,Frecce accese,Strzałki wł.,矢印オン,箭头开
+Pfeile,Arrows,Flèches,Flechas,Setas,Стрелки,Pijlen,Frecce,Strzałki,矢印,箭头
 Gegner wählen,Choose opponent,Choisir un adversaire,Elegir rival,Escolher adversário,Выбрать соперника,Tegenstander kiezen,Scegli avversario,Wybierz przeciwnika,相手を選ぶ,选择对手
 Tipp auf „Gegner wählen“ – dann geht es los.,Tap “Choose opponent” – then off you go.,Touche « Choisir un adversaire » – et c’est parti.,Toca «Elegir rival» – y a jugar.,Toque em “Escolher adversário” – e pronto.,Нажми «Выбрать соперника» – и вперёд.,Tik op „Tegenstander kiezen” – en daar ga je.,Tocca «Scegli avversario» – e si parte.,Dotknij „Wybierz przeciwnika” – i zaczynamy.,「相手を選ぶ」をタップして始めましょう。,点击“选择对手”– 开始吧。
 {0} Gegen {1} (≈ {2}),{0} Against {1} (≈ {2}),{0} Contre {1} (≈ {2}),{0} Contra {1} (≈ {2}),{0} Contra {1} (≈ {2}),{0} Против {1} (≈ {2}),{0} Tegen {1} (≈ {2}),{0} Contro {1} (≈ {2}),{0} Przeciw {1} (≈ {2}),{0} 対 {1}（≈ {2}）,{0} 对 {1}（≈ {2}）

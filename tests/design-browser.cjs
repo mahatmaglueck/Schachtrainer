@@ -234,7 +234,7 @@ async function capture(browser,width,height,theme){
     if(new Set(actions.map(b=>Math.round(b.getBoundingClientRect().top))).size>1)problems.push('Mehrzeilige Partieaktionen')
     for(const b of actions)if(!b.querySelector('svg.ic')||!b.title||!b.getAttribute('aria-label'))problems.push('Fehlendes Symbol oder Name '+b.id)
     if(window.__TAB==='spielpartie'){
-     if(actions.map(b=>b.id).join()!=='cohint,botEnd,botShare,botNotes')problems.push('Werkzeugleiste der Botpartie')
+     if(actions.map(b=>b.id).join()!=='cohint,botEnd,botShare,botNotes,undo')problems.push('Werkzeugleiste der Botpartie')
      if(actions.some(b=>!b.lastElementChild.textContent.trim()))problems.push('Fehlende Beschriftung der Botaktion')
     }
     if(window.__TAB==='freundchat'){

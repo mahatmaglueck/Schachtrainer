@@ -422,7 +422,8 @@ body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden>.krZei{display:grid!im
 :is(.hintCount,.krZahl){position:absolute;top:0;right:0;min-width:16px;height:16px;border-radius:50%;background:var(--card);color:var(--acc);font-size:var(--fs-xs);line-height:16px;text-align:center}.hintCount:empty{display:none}
 .krG,.krCo{cursor:pointer}.krMehr{position:relative}@media(min-width:700px){.krMehr{display:none}}
 /* Kreise der Seite (71g-seitenkreise.js). Der goldene Knopf steht am Ende der Reihe. */
-.krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}#krSeite>[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}/* Eine kurze Wahl liegt über den Kreisen statt darunter: Antworten links und rechts, ganz rechts ✕. */#spKreise:has(>.krWahl:not(.hide))>:not(.krWahl),.krWahl.hide{display:none}.krWahl{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:stretch;gap:var(--sp-2);min-width:0}.krWahl>:is(.btn,span):not(.krZu,.hide){display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:var(--sp-1);min-width:0;min-height:44px;margin:0;padding:var(--sp-1) var(--sp-2);white-space:normal;overflow-wrap:anywhere}.krWahl>.krZu{flex:0 0 44px;min-width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}.krWahl>:is(#presign,[data-mx=resign]){color:var(--bad)}.krWahl>small{flex:1 0 100%}.krWahl>small:empty{display:none}
+#krSeite .krPaar{display:flex;align-items:center;flex:0 0 auto;border-radius:var(--r-pill);background:var(--surf2);cursor:pointer}#krSeite .krPaar>.ic.ic{width:14px;height:14px;color:var(--mute)}#krSeite [aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 .krFarbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.krFarbe.b{background:var(--art-black)}.krFarbe.r{background:linear-gradient(90deg,var(--art-white) 50%,var(--art-black) 50%)}.krWer{font-size:var(--fs-xl);line-height:44px;text-align:center}
 /* Am Handy (Wunsch von René, 26.12.2026) steht statt des Reglers ⋯. Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg. Der goldene Knopf bleibt immer da. */
 @media(max-width:699px){
@@ -453,7 +454,7 @@ body #playrow.row .btn{flex:1 1 0;min-width:var(--tap);min-height:44px;padding:0
 body #playrow.row.hide,body #playrow.row .btn.hide{display:none}
 #playrow [data-symbol]{display:inline-flex}
 #playrow .ic{width:21px;height:21px;flex:none}
-#playrow #presign{color:var(--bad)}
+
 #playrow .btn:disabled{opacity:.45}
 
 .obst{display:block;margin-top:var(--sp-1);font-size:var(--fs-s);color:var(--mute)}.obst.me{color:var(--ink);font-weight:var(--fw-b)}.obst.me::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:var(--sp-1);vertical-align:1px}
@@ -1935,7 +1936,6 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 :is(#mtTools,#botTools) textarea,:is(#mtTools,#botTools) select,:is(#mtTools,#botTools) input[type=text],.mxEntry{font:inherit;width:100%;padding:var(--sp-2);background:var(--surf);color:var(--ink);border-radius:var(--r-m);border:1px solid var(--line)}
 :is(#mtTools,#botTools) textarea{height:auto;resize:vertical;margin-block:var(--sp-2)}
 .mxEntry{text-align:left;cursor:pointer}
-:is(#mtTools,#botTools) [data-mx=resign]{color:var(--bad)}
 .mtCheck input[type=checkbox]{width:18px;height:18px;margin:0}
 :is(#mtTools,#botTools) .mxMoves{max-height:30vh;overflow:auto}
 :is(#mtTools,#botTools) .mxMoves svg{color:var(--acc)}
@@ -1944,10 +1944,7 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 
 /* Gemeinsame Werkzeugleiste für laufende Bot- und Freundespartien. */
 #playrow:not(.mtBar) .botHintLabel,body:has(#playrow.hide) #botTools,body.spsel #botTools,#botDetail:empty{display:none}
-#botTools #presign{color:var(--bad)}
 #botTools label{display:block}
-#botTools #botEndPanel .btn{display:flex;align-items:center;gap:var(--sp-1);padding:var(--sp-2)}
-#botTools #botEndPanel .ic{width:20px;height:20px}
 #botTools #botStatus{display:block;margin-top:var(--sp-1)}
 #botTools #botStatus:empty{display:none}
 
@@ -2372,20 +2369,24 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="ztl vnav trk" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="zarr krMehr" aria-expanded="false" aria-controls="spKreise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4" stroke-linecap="round"/></svg></button><div class="ztrack" id="ntrack"></div><div class="hide" id="otrack"></div><span class="vlbl" id="vlbl"></span><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button><button class="zarr" id="bflip" aria-label="Brett drehen" title="Brett drehen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg></button></div>
   <div id="spKreise" role="group"><span id="krVorn"></span>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button class="pri" id="prepb">Spielen ab hier</button></div>
-  <div class="row hide" id="drillrow"><button class="btn" id="hint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span>Tipp</span></button><button class="btn" id="restart" aria-label="Neu starten" title="Neu starten"><span data-symbol="undo"></span><span>Neu starten</span></button><button class="btn" id="rnd" aria-label="Zufällig" title="Zufällig"><span data-symbol="sparkle"></span><span>Zufällig</span></button></div>
+  <div class="row hide" id="drillrow"><button class="btn" id="hint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span>Tipp</span></button><button class="btn" id="restart" aria-label="Neu starten" title="Neu starten"><span data-symbol="neustart"></span><span>Neu starten</span></button><button class="btn" id="rnd" aria-label="Zufällig" title="Zufällig"><span data-symbol="sparkle"></span><span>Zufällig</span></button></div>
   <div class="row hide" id="playrow" role="group" aria-label="Spielen">
-   <button type="button" class="btn hide" id="botEnd" aria-controls="botTools"><span data-symbol="flag"></span><span></span></button>
+   <button type="button" class="btn hide" id="botEnd" aria-controls="botEndPanel"><span data-symbol="flag"></span><span></span></button>
    <button type="button" class="btn hide" id="cohint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span class="hintCount" aria-hidden="true"></span><span class="botHintLabel"></span></button>
    <button type="button" class="btn hide" id="botNotes" aria-controls="botTools"><span data-symbol="edit"></span><span></span></button>
    <button type="button" class="btn hide" id="botShare" aria-controls="botTools"><span data-symbol="link"></span><span></span></button>
    <button type="button" class="btn" id="undo" aria-label="Zurücknehmen" title="Zurücknehmen"><span data-symbol="undo"></span></button>
-   <button type="button" class="btn hide" id="pdraw" aria-label="½ Remis anbieten" title="½ Remis anbieten"><span data-symbol="handshake"></span></button>
-   <button type="button" class="btn hide" id="presign" aria-label="Aufgeben" title="Aufgeben"><span data-symbol="flag"></span></button>
    <button type="button" class="btn" id="newgame" aria-label="Neue Partie" title="Neue Partie"><span data-symbol="plus"></span></button>
    <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
   </div>
-  <span id="krSeite"></span><span id="krGold"></span><span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form></div>
+  <span id="krSeite"></span><span id="krGold"></span><span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form>
+  <div id="botEndPanel" class="krWahl hide" role="group">
+   <button type="button" class="btn hide" id="pdraw" aria-label="½ Remis anbieten" title="½ Remis anbieten"><span data-symbol="handshake"></span></button>
+   <button type="button" class="btn hide" id="presign" aria-label="Aufgeben" title="Aufgeben"><span data-symbol="flag"></span></button>
+   <button type="button" class="btn krZu" data-krzu aria-label="Schließen" title="Schließen"><span data-symbol="x"></span></button>
+  </div>
+  <div id="mtEnde" class="krWahl hide" role="group"></div></div>
   <p class="tagesziel hide" id="tagesziel" role="status"></p>
   <p class="bsSagt hide" id="bsSagt" role="status"><i data-symbol="bluetooth"></i><span></span></p>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="cobub mini" id="ocob"><span class="coav" id="ocoav"></span><div class="cotx"><b id="studyco"></b><div class="ztext" id="otext"></div></div></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
@@ -2396,7 +2397,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
   <div id="botTools" class="hide">
-   <div id="botEndPanel" class="hide"></div>
    <section id="botDetail"></section>
   </div>
   <div class="row hide" id="promo"></div>
@@ -5074,7 +5074,7 @@ const L10D = (() => {
   try {
     const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
     const x = new XMLHttpRequest();
-    x.open('GET', b + 'lang-' + LANG + '.js?v=5d9c668b4c', false);
+    x.open('GET', b + 'lang-' + LANG + '.js?v=4b079cdc76', false);
     x.send();
     if (x.status == 200) {
       const r = x.responseText;
@@ -5413,6 +5413,10 @@ const ICN = {
     '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9 9 0 0 1 12 5c5 0 9 5 10 7a13 13 0 0 1-3 3.9M6.6 6.6C4.3 8 2.8 10.2 2 12c1 2 5 7 10 7a9 9 0 0 0 4-.9"/>',
   mountain: '<path d="m3 20 6-11 4 6 2-3 6 8z"/>',
   undo: '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  // Von vorn ist ein Kreis, zurücknehmen (undo) ein Pfeil nach links.
+  neustart: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/>',
+  wechsel: '<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>',
+  pfeil: '<circle cx="6" cy="18" r="2.5"/><path d="M8 16 19 5M11 5h8v8"/>',
   excl: '<path d="M12 4v11M12 19.5h.01"/>',
   excl2: '<path d="M9 4v11M9 19.5h.01M15 4v11M15 19.5h.01"/>',
   crown: '<path d="m3 7 4 4 5-6 5 6 4-4-2 12H5zM5 21h14"/>',
@@ -15934,7 +15938,7 @@ function renderPuzzle() {
   $('zbetter').classList.toggle('on', !done && !$('zsheet').classList.contains('hide'));
   $('zgo').disabled = P.busy;
   $('zgo').classList.toggle('pri', !t || done);
-  zTools(done ? 'undo' : 'bulb', done ? 'x' : t ? 'skip' : 'forward', done);
+  zTools(done ? 'neustart' : 'bulb', done ? 'x' : t ? 'skip' : 'forward', done);
 }
 // Erst nach bestätigtem Matt. Beim Königszug wird das Ausgangsfeld frei.
 function mateExplanation(fen) {
@@ -40245,8 +40249,30 @@ function krSetzen(el, h) {
   el.innerHTML = el.__h = h;
   if (f) el.querySelector(`[data-kr="${f}"]`)?.focus({ preventScroll: true });
 }
+/* Eine kurze Wahl (.krWahl), etwa Remis oder Aufgeben, legt sich über die Kreise. ✕ und Escape bringen sie zurück. */
+const krZuKnopf = () =>
+  `<button type="button" class="btn krZu" data-krzu aria-label="${esc(trRaw('Schließen'))}" title="${esc(trRaw('Schließen'))}">${icon('x')}</button>`;
+function krWahlFokus() {
+  document.querySelector('.krWahl:not(.hide)>button:not(:disabled,.hide)')?.focus({ preventScroll: true });
+}
+function krWahlZu() {
+  const match = !$('mtEnde').classList.contains('hide');
+  if (match) mtPanel('');
+  else {
+    game.__panel = '';
+    botToolbar();
+  }
+  $(match ? 'prepa' : 'botEnd').focus({ preventScroll: true });
+}
+$('spKreise').addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !e.target.closest('.krWahl')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  krWahlZu();
+});
 $('spKreise').onclick = e => {
-  const k = e.target.closest('[data-kr]')?.dataset.kr;
+  if (e.target.closest('[data-krzu]')) return krWahlZu();
+  const k = (e.target.closest('[data-kr]') || e.target.closest('.krPaar')?.firstElementChild)?.dataset.kr;
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
   if (k === 'neu') return mtNeu();
@@ -40264,14 +40290,14 @@ $('spKreise').onclick = e => {
 const KR_ZEICHEN = () => ({
   bulb: ['Tipp', 'Hint', trRaw('Tipp'), stT(['Tipp', 'Hint']), T('open.help'), T('lesson.piece')],
   eye: ['Lösung', trRaw('Lösung'), stT(['Lösung', 'Solution']), T('learn.showsol')],
-  undo: [
+  neustart: [
     'Neu starten',
     'Nochmal',
     trRaw('Neu starten'),
     stT(['Neu starten', 'Restart']),
     stT(['Nochmal', 'Again']),
-    trRaw('Zurücknehmen'),
   ],
+  undo: [trRaw('Zurücknehmen')],
   message: ['Trainer fragen', trRaw('Trainer fragen')],
   flag: ['Aufgeben', trRaw('Aufgeben'), T('mt.resign'), T('lg.abort')],
   handshake: [T('mx.offer'), T('mx.offered')],
@@ -44267,8 +44293,10 @@ function mtToolsReset() {
   MT.neu = false;
   $('so-friends').classList.remove('mtZu');
   $('krSuche').classList.add('hide');
-  $('mtTools').classList.add('hide');
-  $('mtTools').replaceChildren();
+  for (const id of ['mtTools', 'mtEnde']) {
+    $(id).classList.add('hide');
+    $(id).replaceChildren();
+  }
   clearTacticTools();
   boardTools($('preprow'), null);
   for (const id of ['mtchatt', 'mtNotes']) $(id)?.remove();
@@ -44313,7 +44341,7 @@ function mtToolbar(d) {
     a.removeAttribute('aria-expanded');
     a.removeAttribute('aria-controls');
   } else {
-    a.setAttribute('aria-controls', 'mtTools');
+    a.setAttribute('aria-controls', 'mtEnde');
     a.setAttribute('aria-expanded', String(MTool.panel === 'end'));
   }
   const k = mtPly();
@@ -44375,6 +44403,7 @@ function mtPanel(panel) {
   MTool.key = null;
   MT.msg = '';
   mtToolbar(MT.d);
+  if (MTool.panel === 'end') krWahlFokus();
 }
 async function mtLoad() {
   const state = MTool,
@@ -44402,11 +44431,15 @@ function mtButton(action, label) {
   return `<button type="button" class="btn" data-mx="${action}">${esc(label)}</button>`;
 }
 function mtContent() {
-  const box = $('mtTools'),
-    s = MTool,
+  const s = MTool,
+    ende = s.panel === 'end',
+    box = $(ende ? 'mtEnde' : 'mtTools'),
+    zu = $(ende ? 'mtTools' : 'mtEnde'),
     d = MT.d,
     k = mtPly(),
     button = mtButton;
+  zu.classList.add('hide');
+  zu.replaceChildren();
   box.classList.toggle('hide', !s.panel);
   if (!s.panel) {
     box.replaceChildren();
@@ -44415,13 +44448,15 @@ function mtContent() {
   const noteKey = JSON.stringify([window.__NC.uid, d.id, k]),
     label = mtReplay().labels[k];
   let html = '';
-  if (s.panel === 'end') {
+  if (ende) {
     html =
       (!d.draw || d.draw === '-'
         ? button('offer', T('mx.offer'))
         : d.draw === d.my
           ? `<span>${esc(T('mx.offered'))}</span>`
-          : button('accept', T('mx.accept')) + button('decline', T('mx.decline'))) + button('resign', T('mt.resign'));
+          : button('accept', T('mx.accept')) + button('decline', T('mx.decline'))) +
+      button('resign', T('mt.resign')) +
+      krZuKnopf();
   } else if (!s.notes && !s.loading && s.error && s.panel === 'notes') {
     html = button('reload', T('rn.fail'));
   } else if (s.panel === 'notes') {
@@ -46017,7 +46052,7 @@ function botToolbar() {
   const buttons = { botEnd: T('mx.end'), botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
   const panel = active ? game.__panel || '' : '';
   boardTools(row, active ? 'bot' : null);
-  box.classList.toggle('hide', !panel);
+  box.classList.toggle('hide', !panel || panel === 'botEnd');
   end.classList.toggle('hide', panel !== 'botEnd');
   for (const [id, name] of Object.entries(buttons)) {
     const b = $(id);
@@ -46029,24 +46064,20 @@ function botToolbar() {
     b.onclick = () => {
       game.__panel = panel === id ? '' : id;
       botToolbar();
+      if (id === 'botEnd') krWahlFokus();
     };
   }
   const tipLabel = active && botTipReady() ? trRaw('Lösung') : trRaw('Tipp');
   $('cohint').lastElementChild.textContent = active ? tipLabel : '';
   if (active && botTipReady()) $('cohint').title = $('cohint').ariaLabel = tipLabel;
-  const undo = $('undo');
   if (active) {
-    if (undo.parentNode !== end) end.append($('pdraw'), $('presign'), undo);
-    undo.classList.toggle('hide', CK.tc !== 'off' || (coachOn() && !coach().take));
-    for (const id of ['pdraw', 'presign', 'undo']) {
-      const b = $(id);
-      if (b.children.length === 1) b.append(document.createElement('span'));
-      b.lastElementChild.textContent =
-        id === 'pdraw' ? T('mx.offer') : id === 'presign' ? T('mt.resign') : trRaw('Zurücknehmen');
-    }
-  } else if (undo.parentNode === end) {
-    if (undo.children.length > 1) undo.lastElementChild.remove();
-    row.insertBefore(undo, $('newgame'));
+    $('undo').classList.toggle('hide', CK.tc !== 'off' || (coachOn() && !coach().take));
+    for (const [id, symbol, wort] of [
+      ['undo', 'undo', trRaw('Zurücknehmen')],
+      ['pdraw', 'handshake', T('mx.offer')],
+      ['presign', 'flag', T('mt.resign')],
+    ])
+      toolCaption(id, symbol, wort);
   }
   if (!active || !panel || panel === 'botEnd') {
     detail.replaceChildren();
@@ -48410,7 +48441,7 @@ function geSteps(g) {
   };
   const again = {
     t: T('ge.again'),
-    ic: 'undo',
+    ic: 'neustart',
     go: () => (step ? hjDuel(step) : spStart(e.c, ngFarbe(), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined))),
   };
   if (e.exam) return { gold: null, more: look ? [look] : [] };
@@ -49169,7 +49200,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.12', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.13', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -49180,7 +49211,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.12';
+    const draft = fen + '\n' + move + '\n1.95.13';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -53771,6 +53802,7 @@ document.addEventListener(
    Feste Plätze vorn: Trainer, elektronisches Brett, Hilfe. Danach die Werkzeuge und das Eigene der Seite, sie rücken auf.
    Am Ende höchstens ein goldener Knopf mit Text. Darunter stehen nur noch Sprechblasen, Rückmeldung und die Aufgabe selbst.
    KS_BAND ist die eine Liste dafür. Ein Eintrag im Band:
+   paar 1 und 2 rücken zwei Kreise zu einem Umschalter mit Pfeil dazwischen zusammen.
    k Name, ic Zeichen oder bild, t Wort, an gewählt, n kleine Zahl, gold Hauptknopf, f was geschieht, attr weitere Merkmale.
    feld öffnet stattdessen ein Feld unter der Reihe (33c-brettfeld.js): eine Funktion mit HTML (dazu bind für ihre Knöpfe)
    oder die Kennung eines Bausteins aus dem Gerüst (.krHeim). Der wird hineingesetzt und kommt danach an seinen Platz zurück. */
@@ -53802,22 +53834,24 @@ function ksTaktik() {
       !TC.info.job.running && { k: 'laden', gold: true, ic: 'download', t: trRaw('Aufgaben laden'), f: tacLoad },
   ];
 }
+// In einer Lektion bleibt sie dabei bestehen: zurück geht es in die Stufe, aus der man kam.
+function ksWechsel() {
+  const o = olActive(),
+    zu = mode === 'learn' ? 'drill' : 'learn';
+  if (!o) return $('mode').querySelector(`[data-m=${zu}]`).click();
+  const stage = zu === 'learn' ? 'see' : o.zurueck || (hjMis('line')?.task.count ? 'recall' : 'guide');
+  olStart({ ...o, stage, zurueck: zu === 'learn' ? o.stage : undefined }, !!HJ.train);
+}
 function ksEroeffnung() {
-  const selbst = mode === 'drill',
+  const selbst = mode !== 'learn',
     kurs = olActive(),
+    pruefung = kurs?.stage === 'recall' && !kurs.done,
     neu = mode !== 'play' && !kurs && !$('olNext').classList.contains('hide'),
     farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
   return [
-    {
-      k: 'selbst',
-      ic: 'pawn',
-      t: trRaw('Selbst ziehen'),
-      an: selbst,
-      f: () =>
-        $('mode')
-          .querySelector(`[data-m=${selbst ? 'learn' : 'drill'}]`)
-          .click(),
-    },
+    // Ziehen ⇄ Erklären: ein Umschalter. Genau einer der beiden ist an, ein Tipp irgendwo darauf wechselt.
+    { k: 'selbst', paar: 1, ic: 'pawn', t: trRaw('Selbst ziehen'), an: selbst, f: ksWechsel },
+    { k: 'erklaert', paar: 2, ic: 'route', t: trRaw('Erklärt'), an: !selbst, f: ksWechsel },
     mode !== 'learn' &&
       !kurs && {
         k: 'farbe',
@@ -53839,9 +53873,9 @@ function ksEroeffnung() {
           null,
         ),
     },
-    line.ann && { k: 'pfeile', ic: 'route', t: trRaw(arrowsOn ? 'Pfeile aus' : 'Pfeile an'), f: pfeileUm },
-    // In der Prüfung verriete die PGN die Lösung.
-    !(kurs?.stage === 'recall' && !kurs.done) && {
+    // In der Prüfung zeigt das Brett keine Pfeile, und die PGN verriete die Lösung. Knöpfe ohne Wirkung gibt es nicht.
+    !pruefung && line.ann && { k: 'pfeile', ic: 'pfeil', t: trRaw('Pfeile'), an: arrowsOn, f: pfeileUm },
+    !pruefung && {
       k: 'pgn',
       ic: 'copy',
       t: trRaw('PGN kopieren'),
@@ -53882,7 +53916,12 @@ function ksPaint() {
   krSetzen(
     $('krSeite'),
     KS.L.filter(x => !x.gold)
-      .map(ksKnopf)
+      .map(
+        x =>
+          (x.paar === 1 ? '<span class="krPaar">' : x.paar ? icon('wechsel') : '') +
+          ksKnopf(x) +
+          (x.paar === 2 ? '</span>' : ''),
+      )
       .join(''),
   );
   krSetzen(

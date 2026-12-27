@@ -511,7 +511,7 @@ function renderPuzzle() {
   $('zbetter').classList.toggle('on', !done && !$('zsheet').classList.contains('hide'));
   $('zgo').disabled = P.busy;
   $('zgo').classList.toggle('pri', !t || done);
-  zTools(done ? 'undo' : 'bulb', done ? 'x' : t ? 'skip' : 'forward', done);
+  zTools(done ? 'neustart' : 'bulb', done ? 'x' : t ? 'skip' : 'forward', done);
 }
 // Erst nach bestätigtem Matt. Beim Königszug wird das Ausgangsfeld frei.
 function mateExplanation(fen) {

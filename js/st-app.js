@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'f73f56c595') return;
+if (bau === '6ed3991bb4') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -595,7 +595,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=5d9c668b4c', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=4b079cdc76', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -920,6 +920,9 @@ eyeoff:
 '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9 9 0 0 1 12 5c5 0 9 5 10 7a13 13 0 0 1-3 3.9M6.6 6.6C4.3 8 2.8 10.2 2 12c1 2 5 7 10 7a9 9 0 0 0 4-.9"/>',
 mountain: '<path d="m3 20 6-11 4 6 2-3 6 8z"/>',
 undo: '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+neustart: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/>',
+wechsel: '<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>',
+pfeil: '<circle cx="6" cy="18" r="2.5"/><path d="M8 16 19 5M11 5h8v8"/>',
 excl: '<path d="M12 4v11M12 19.5h.01"/>',
 excl2: '<path d="M9 4v11M9 19.5h.01M15 4v11M15 19.5h.01"/>',
 crown: '<path d="m3 7 4 4 5-6 5 6 4-4-2 12H5zM5 21h14"/>',
@@ -11144,7 +11147,7 @@ $('zbetter').disabled = !done && !SAMPLE;
 $('zbetter').classList.toggle('on', !done && !$('zsheet').classList.contains('hide'));
 $('zgo').disabled = P.busy;
 $('zgo').classList.toggle('pri', !t || done);
-zTools(done ? 'undo' : 'bulb', done ? 'x' : t ? 'skip' : 'forward', done);
+zTools(done ? 'neustart' : 'bulb', done ? 'x' : t ? 'skip' : 'forward', done);
 }
 function mateExplanation(fen) {
 const g = new Chess();
@@ -34190,8 +34193,29 @@ const f = el.contains(document.activeElement) ? document.activeElement.dataset.k
 el.innerHTML = el.__h = h;
 if (f) el.querySelector(`[data-kr="${f}"]`)?.focus({ preventScroll: true });
 }
+const krZuKnopf = () =>
+`<button type="button" class="btn krZu" data-krzu aria-label="${esc(trRaw('Schließen'))}" title="${esc(trRaw('Schließen'))}">${icon('x')}</button>`;
+function krWahlFokus() {
+document.querySelector('.krWahl:not(.hide)>button:not(:disabled,.hide)')?.focus({ preventScroll: true });
+}
+function krWahlZu() {
+const match = !$('mtEnde').classList.contains('hide');
+if (match) mtPanel('');
+else {
+game.__panel = '';
+botToolbar();
+}
+$(match ? 'prepa' : 'botEnd').focus({ preventScroll: true });
+}
+$('spKreise').addEventListener('keydown', e => {
+if (e.key !== 'Escape' || !e.target.closest('.krWahl')) return;
+e.preventDefault();
+e.stopPropagation();
+krWahlZu();
+});
 $('spKreise').onclick = e => {
-const k = e.target.closest('[data-kr]')?.dataset.kr;
+if (e.target.closest('[data-krzu]')) return krWahlZu();
+const k = (e.target.closest('[data-kr]') || e.target.closest('.krPaar')?.firstElementChild)?.dataset.kr;
 if (k === 'co') return $('coon').click();
 if (k === 'neu') return mtNeu();
 if (ksTipp(k, e.target.closest('button'))) return;
@@ -34205,14 +34229,14 @@ if (spRaw()) spResume();
 const KR_ZEICHEN = () => ({
 bulb: ['Tipp', 'Hint', trRaw('Tipp'), stT(['Tipp', 'Hint']), T('open.help'), T('lesson.piece')],
 eye: ['Lösung', trRaw('Lösung'), stT(['Lösung', 'Solution']), T('learn.showsol')],
-undo: [
+neustart: [
 'Neu starten',
 'Nochmal',
 trRaw('Neu starten'),
 stT(['Neu starten', 'Restart']),
 stT(['Nochmal', 'Again']),
-trRaw('Zurücknehmen'),
 ],
+undo: [trRaw('Zurücknehmen')],
 message: ['Trainer fragen', trRaw('Trainer fragen')],
 flag: ['Aufgeben', trRaw('Aufgeben'), T('mt.resign'), T('lg.abort')],
 handshake: [T('mx.offer'), T('mx.offered')],

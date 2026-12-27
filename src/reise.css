@@ -439,7 +439,6 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 :is(#mtTools,#botTools) textarea,:is(#mtTools,#botTools) select,:is(#mtTools,#botTools) input[type=text],.mxEntry{font:inherit;width:100%;padding:var(--sp-2);background:var(--surf);color:var(--ink);border-radius:var(--r-m);border:1px solid var(--line)}
 :is(#mtTools,#botTools) textarea{height:auto;resize:vertical;margin-block:var(--sp-2)}
 .mxEntry{text-align:left;cursor:pointer}
-:is(#mtTools,#botTools) [data-mx=resign]{color:var(--bad)}
 .mtCheck input[type=checkbox]{width:18px;height:18px;margin:0}
 :is(#mtTools,#botTools) .mxMoves{max-height:30vh;overflow:auto}
 :is(#mtTools,#botTools) .mxMoves svg{color:var(--acc)}
@@ -448,10 +447,7 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 
 /* Gemeinsame Werkzeugleiste für laufende Bot- und Freundespartien. */
 #playrow:not(.mtBar) .botHintLabel,body:has(#playrow.hide) #botTools,body.spsel #botTools,#botDetail:empty{display:none}
-#botTools #presign{color:var(--bad)}
 #botTools label{display:block}
-#botTools #botEndPanel .btn{display:flex;align-items:center;gap:var(--sp-1);padding:var(--sp-2)}
-#botTools #botEndPanel .ic{width:20px;height:20px}
 #botTools #botStatus{display:block;margin-top:var(--sp-1)}
 #botTools #botStatus:empty{display:none}
 

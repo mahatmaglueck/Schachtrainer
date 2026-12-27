@@ -3,6 +3,7 @@
    Feste Plätze vorn: Trainer, elektronisches Brett, Hilfe. Danach die Werkzeuge und das Eigene der Seite, sie rücken auf.
    Am Ende höchstens ein goldener Knopf mit Text. Darunter stehen nur noch Sprechblasen, Rückmeldung und die Aufgabe selbst.
    KS_BAND ist die eine Liste dafür. Ein Eintrag im Band:
+   paar 1 und 2 rücken zwei Kreise zu einem Umschalter mit Pfeil dazwischen zusammen.
    k Name, ic Zeichen oder bild, t Wort, an gewählt, n kleine Zahl, gold Hauptknopf, f was geschieht, attr weitere Merkmale.
    feld öffnet stattdessen ein Feld unter der Reihe (33c-brettfeld.js): eine Funktion mit HTML (dazu bind für ihre Knöpfe)
    oder die Kennung eines Bausteins aus dem Gerüst (.krHeim). Der wird hineingesetzt und kommt danach an seinen Platz zurück. */
@@ -34,22 +35,24 @@ function ksTaktik() {
       !TC.info.job.running && { k: 'laden', gold: true, ic: 'download', t: trRaw('Aufgaben laden'), f: tacLoad },
   ];
 }
+// In einer Lektion bleibt sie dabei bestehen: zurück geht es in die Stufe, aus der man kam.
+function ksWechsel() {
+  const o = olActive(),
+    zu = mode === 'learn' ? 'drill' : 'learn';
+  if (!o) return $('mode').querySelector(`[data-m=${zu}]`).click();
+  const stage = zu === 'learn' ? 'see' : o.zurueck || (hjMis('line')?.task.count ? 'recall' : 'guide');
+  olStart({ ...o, stage, zurueck: zu === 'learn' ? o.stage : undefined }, !!HJ.train);
+}
 function ksEroeffnung() {
-  const selbst = mode === 'drill',
+  const selbst = mode !== 'learn',
     kurs = olActive(),
+    pruefung = kurs?.stage === 'recall' && !kurs.done,
     neu = mode !== 'play' && !kurs && !$('olNext').classList.contains('hide'),
     farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
   return [
-    {
-      k: 'selbst',
-      ic: 'pawn',
-      t: trRaw('Selbst ziehen'),
-      an: selbst,
-      f: () =>
-        $('mode')
-          .querySelector(`[data-m=${selbst ? 'learn' : 'drill'}]`)
-          .click(),
-    },
+    // Ziehen ⇄ Erklären: ein Umschalter. Genau einer der beiden ist an, ein Tipp irgendwo darauf wechselt.
+    { k: 'selbst', paar: 1, ic: 'pawn', t: trRaw('Selbst ziehen'), an: selbst, f: ksWechsel },
+    { k: 'erklaert', paar: 2, ic: 'route', t: trRaw('Erklärt'), an: !selbst, f: ksWechsel },
     mode !== 'learn' &&
       !kurs && {
         k: 'farbe',
@@ -71,9 +74,9 @@ function ksEroeffnung() {
           null,
         ),
     },
-    line.ann && { k: 'pfeile', ic: 'route', t: trRaw(arrowsOn ? 'Pfeile aus' : 'Pfeile an'), f: pfeileUm },
-    // In der Prüfung verriete die PGN die Lösung.
-    !(kurs?.stage === 'recall' && !kurs.done) && {
+    // In der Prüfung zeigt das Brett keine Pfeile, und die PGN verriete die Lösung. Knöpfe ohne Wirkung gibt es nicht.
+    !pruefung && line.ann && { k: 'pfeile', ic: 'pfeil', t: trRaw('Pfeile'), an: arrowsOn, f: pfeileUm },
+    !pruefung && {
       k: 'pgn',
       ic: 'copy',
       t: trRaw('PGN kopieren'),
@@ -114,7 +117,12 @@ function ksPaint() {
   krSetzen(
     $('krSeite'),
     KS.L.filter(x => !x.gold)
-      .map(ksKnopf)
+      .map(
+        x =>
+          (x.paar === 1 ? '<span class="krPaar">' : x.paar ? icon('wechsel') : '') +
+          ksKnopf(x) +
+          (x.paar === 2 ? '</span>' : ''),
+      )
       .join(''),
   );
   krSetzen(

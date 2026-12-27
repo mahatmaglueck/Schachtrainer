@@ -422,7 +422,8 @@ body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden>.krZei{display:grid!im
 :is(.hintCount,.krZahl){position:absolute;top:0;right:0;min-width:16px;height:16px;border-radius:50%;background:var(--card);color:var(--acc);font-size:var(--fs-xs);line-height:16px;text-align:center}.hintCount:empty{display:none}
 .krG,.krCo{cursor:pointer}.krMehr{position:relative}@media(min-width:700px){.krMehr{display:none}}
 /* Kreise der Seite (71g-seitenkreise.js). Der goldene Knopf steht am Ende der Reihe. */
-.krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}#krSeite>[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}/* Eine kurze Wahl liegt über den Kreisen statt darunter: Antworten links und rechts, ganz rechts ✕. */#spKreise:has(>.krWahl:not(.hide))>:not(.krWahl),.krWahl.hide{display:none}.krWahl{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:stretch;gap:var(--sp-2);min-width:0}.krWahl>:is(.btn,span):not(.krZu,.hide){display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:var(--sp-1);min-width:0;min-height:44px;margin:0;padding:var(--sp-1) var(--sp-2);white-space:normal;overflow-wrap:anywhere}.krWahl>.krZu{flex:0 0 44px;min-width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}.krWahl>:is(#presign,[data-mx=resign]){color:var(--bad)}.krWahl>small{flex:1 0 100%}.krWahl>small:empty{display:none}
+#krSeite .krPaar{display:flex;align-items:center;flex:0 0 auto;border-radius:var(--r-pill);background:var(--surf2);cursor:pointer}#krSeite .krPaar>.ic.ic{width:14px;height:14px;color:var(--mute)}#krSeite [aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 .krFarbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.krFarbe.b{background:var(--art-black)}.krFarbe.r{background:linear-gradient(90deg,var(--art-white) 50%,var(--art-black) 50%)}.krWer{font-size:var(--fs-xl);line-height:44px;text-align:center}
 /* Am Handy (Wunsch von René, 26.12.2026) steht statt des Reglers ⋯. Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg. Der goldene Knopf bleibt immer da. */
 @media(max-width:699px){
@@ -453,7 +454,7 @@ body #playrow.row .btn{flex:1 1 0;min-width:var(--tap);min-height:44px;padding:0
 body #playrow.row.hide,body #playrow.row .btn.hide{display:none}
 #playrow [data-symbol]{display:inline-flex}
 #playrow .ic{width:21px;height:21px;flex:none}
-#playrow #presign{color:var(--bad)}
+
 #playrow .btn:disabled{opacity:.45}
 
 .obst{display:block;margin-top:var(--sp-1);font-size:var(--fs-s);color:var(--mute)}.obst.me{color:var(--ink);font-weight:var(--fw-b)}.obst.me::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:var(--sp-1);vertical-align:1px}
@@ -1390,20 +1391,24 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="ztl vnav trk" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="zarr krMehr" aria-expanded="false" aria-controls="spKreise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4" stroke-linecap="round"/></svg></button><div class="ztrack" id="ntrack"></div><div class="hide" id="otrack"></div><span class="vlbl" id="vlbl"></span><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button><button class="zarr" id="bflip" aria-label="Brett drehen" title="Brett drehen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg></button></div>
   <div id="spKreise" role="group"><span id="krVorn"></span>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button class="pri" id="prepb">Spielen ab hier</button></div>
-  <div class="row hide" id="drillrow"><button class="btn" id="hint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span>Tipp</span></button><button class="btn" id="restart" aria-label="Neu starten" title="Neu starten"><span data-symbol="undo"></span><span>Neu starten</span></button><button class="btn" id="rnd" aria-label="Zufällig" title="Zufällig"><span data-symbol="sparkle"></span><span>Zufällig</span></button></div>
+  <div class="row hide" id="drillrow"><button class="btn" id="hint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span>Tipp</span></button><button class="btn" id="restart" aria-label="Neu starten" title="Neu starten"><span data-symbol="neustart"></span><span>Neu starten</span></button><button class="btn" id="rnd" aria-label="Zufällig" title="Zufällig"><span data-symbol="sparkle"></span><span>Zufällig</span></button></div>
   <div class="row hide" id="playrow" role="group" aria-label="Spielen">
-   <button type="button" class="btn hide" id="botEnd" aria-controls="botTools"><span data-symbol="flag"></span><span></span></button>
+   <button type="button" class="btn hide" id="botEnd" aria-controls="botEndPanel"><span data-symbol="flag"></span><span></span></button>
    <button type="button" class="btn hide" id="cohint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span class="hintCount" aria-hidden="true"></span><span class="botHintLabel"></span></button>
    <button type="button" class="btn hide" id="botNotes" aria-controls="botTools"><span data-symbol="edit"></span><span></span></button>
    <button type="button" class="btn hide" id="botShare" aria-controls="botTools"><span data-symbol="link"></span><span></span></button>
    <button type="button" class="btn" id="undo" aria-label="Zurücknehmen" title="Zurücknehmen"><span data-symbol="undo"></span></button>
-   <button type="button" class="btn hide" id="pdraw" aria-label="½ Remis anbieten" title="½ Remis anbieten"><span data-symbol="handshake"></span></button>
-   <button type="button" class="btn hide" id="presign" aria-label="Aufgeben" title="Aufgeben"><span data-symbol="flag"></span></button>
    <button type="button" class="btn" id="newgame" aria-label="Neue Partie" title="Neue Partie"><span data-symbol="plus"></span></button>
    <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
   </div>
-  <span id="krSeite"></span><span id="krGold"></span><span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form></div>
+  <span id="krSeite"></span><span id="krGold"></span><span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form>
+  <div id="botEndPanel" class="krWahl hide" role="group">
+   <button type="button" class="btn hide" id="pdraw" aria-label="½ Remis anbieten" title="½ Remis anbieten"><span data-symbol="handshake"></span></button>
+   <button type="button" class="btn hide" id="presign" aria-label="Aufgeben" title="Aufgeben"><span data-symbol="flag"></span></button>
+   <button type="button" class="btn krZu" data-krzu aria-label="Schließen" title="Schließen"><span data-symbol="x"></span></button>
+  </div>
+  <div id="mtEnde" class="krWahl hide" role="group"></div></div>
   <p class="tagesziel hide" id="tagesziel" role="status"></p>
   <p class="bsSagt hide" id="bsSagt" role="status"><i data-symbol="bluetooth"></i><span></span></p>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="cobub mini" id="ocob"><span class="coav" id="ocoav"></span><div class="cotx"><b id="studyco"></b><div class="ztext" id="otext"></div></div></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
@@ -1414,7 +1419,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
   <div id="botTools" class="hide">
-   <div id="botEndPanel" class="hide"></div>
    <section id="botDetail"></section>
   </div>
   <div class="row hide" id="promo"></div>

@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("f73f56c595");
+mehrPasst("6ed3991bb4");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -2595,8 +2595,10 @@ MTool = { panel: '' };
 MT.neu = false;
 $('so-friends').classList.remove('mtZu');
 $('krSuche').classList.add('hide');
-$('mtTools').classList.add('hide');
-$('mtTools').replaceChildren();
+for (const id of ['mtTools', 'mtEnde']) {
+$(id).classList.add('hide');
+$(id).replaceChildren();
+}
 clearTacticTools();
 boardTools($('preprow'), null);
 for (const id of ['mtchatt', 'mtNotes']) $(id)?.remove();
@@ -2641,7 +2643,7 @@ if (done) {
 a.removeAttribute('aria-expanded');
 a.removeAttribute('aria-controls');
 } else {
-a.setAttribute('aria-controls', 'mtTools');
+a.setAttribute('aria-controls', 'mtEnde');
 a.setAttribute('aria-expanded', String(MTool.panel === 'end'));
 }
 const k = mtPly();
@@ -2702,6 +2704,7 @@ MTool.panel = panel === MTool.panel ? '' : panel;
 MTool.key = null;
 MT.msg = '';
 mtToolbar(MT.d);
+if (MTool.panel === 'end') krWahlFokus();
 }
 async function mtLoad() {
 const state = MTool,
@@ -2729,11 +2732,15 @@ function mtButton(action, label) {
 return `<button type="button" class="btn" data-mx="${action}">${esc(label)}</button>`;
 }
 function mtContent() {
-const box = $('mtTools'),
-s = MTool,
+const s = MTool,
+ende = s.panel === 'end',
+box = $(ende ? 'mtEnde' : 'mtTools'),
+zu = $(ende ? 'mtTools' : 'mtEnde'),
 d = MT.d,
 k = mtPly(),
 button = mtButton;
+zu.classList.add('hide');
+zu.replaceChildren();
 box.classList.toggle('hide', !s.panel);
 if (!s.panel) {
 box.replaceChildren();
@@ -2742,13 +2749,15 @@ return;
 const noteKey = JSON.stringify([window.__NC.uid, d.id, k]),
 label = mtReplay().labels[k];
 let html = '';
-if (s.panel === 'end') {
+if (ende) {
 html =
 (!d.draw || d.draw === '-'
 ? button('offer', T('mx.offer'))
 : d.draw === d.my
 ? `<span>${esc(T('mx.offered'))}</span>`
-: button('accept', T('mx.accept')) + button('decline', T('mx.decline'))) + button('resign', T('mt.resign'));
+: button('accept', T('mx.accept')) + button('decline', T('mx.decline'))) +
+button('resign', T('mt.resign')) +
+krZuKnopf();
 } else if (!s.notes && !s.loading && s.error && s.panel === 'notes') {
 html = button('reload', T('rn.fail'));
 } else if (s.panel === 'notes') {
@@ -4308,7 +4317,7 @@ const active = view === 'spiel' && mode === 'play' && game && !PG.over && !game.
 const buttons = { botEnd: T('mx.end'), botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
 const panel = active ? game.__panel || '' : '';
 boardTools(row, active ? 'bot' : null);
-box.classList.toggle('hide', !panel);
+box.classList.toggle('hide', !panel || panel === 'botEnd');
 end.classList.toggle('hide', panel !== 'botEnd');
 for (const [id, name] of Object.entries(buttons)) {
 const b = $(id);
@@ -4320,24 +4329,20 @@ b.setAttribute('aria-expanded', String(panel === id));
 b.onclick = () => {
 game.__panel = panel === id ? '' : id;
 botToolbar();
+if (id === 'botEnd') krWahlFokus();
 };
 }
 const tipLabel = active && botTipReady() ? trRaw('Lösung') : trRaw('Tipp');
 $('cohint').lastElementChild.textContent = active ? tipLabel : '';
 if (active && botTipReady()) $('cohint').title = $('cohint').ariaLabel = tipLabel;
-const undo = $('undo');
 if (active) {
-if (undo.parentNode !== end) end.append($('pdraw'), $('presign'), undo);
-undo.classList.toggle('hide', CK.tc !== 'off' || (coachOn() && !coach().take));
-for (const id of ['pdraw', 'presign', 'undo']) {
-const b = $(id);
-if (b.children.length === 1) b.append(document.createElement('span'));
-b.lastElementChild.textContent =
-id === 'pdraw' ? T('mx.offer') : id === 'presign' ? T('mt.resign') : trRaw('Zurücknehmen');
-}
-} else if (undo.parentNode === end) {
-if (undo.children.length > 1) undo.lastElementChild.remove();
-row.insertBefore(undo, $('newgame'));
+$('undo').classList.toggle('hide', CK.tc !== 'off' || (coachOn() && !coach().take));
+for (const [id, symbol, wort] of [
+['undo', 'undo', trRaw('Zurücknehmen')],
+['pdraw', 'handshake', T('mx.offer')],
+['presign', 'flag', T('mt.resign')],
+])
+toolCaption(id, symbol, wort);
 }
 if (!active || !panel || panel === 'botEnd') {
 detail.replaceChildren();
@@ -6620,7 +6625,7 @@ grStart(top.i, step2.x);
 };
 const again = {
 t: T('ge.again'),
-ic: 'undo',
+ic: 'neustart',
 go: () => (step ? hjDuel(step) : spStart(e.c, ngFarbe(), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined))),
 };
 if (e.exam) return { gold: null, more: look ? [look] : [] };
@@ -7354,7 +7359,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.12', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.13', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7365,7 +7370,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.12';
+const draft = fen + '\n' + move + '\n1.95.13';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -11796,22 +11801,22 @@ TC.info &&
 !TC.info.job.running && { k: 'laden', gold: true, ic: 'download', t: trRaw('Aufgaben laden'), f: tacLoad },
 ];
 }
+function ksWechsel() {
+const o = olActive(),
+zu = mode === 'learn' ? 'drill' : 'learn';
+if (!o) return $('mode').querySelector(`[data-m=${zu}]`).click();
+const stage = zu === 'learn' ? 'see' : o.zurueck || (hjMis('line')?.task.count ? 'recall' : 'guide');
+olStart({ ...o, stage, zurueck: zu === 'learn' ? o.stage : undefined }, !!HJ.train);
+}
 function ksEroeffnung() {
-const selbst = mode === 'drill',
+const selbst = mode !== 'learn',
 kurs = olActive(),
+pruefung = kurs?.stage === 'recall' && !kurs.done,
 neu = mode !== 'play' && !kurs && !$('olNext').classList.contains('hide'),
 farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
 return [
-{
-k: 'selbst',
-ic: 'pawn',
-t: trRaw('Selbst ziehen'),
-an: selbst,
-f: () =>
-$('mode')
-.querySelector(`[data-m=${selbst ? 'learn' : 'drill'}]`)
-.click(),
-},
+{ k: 'selbst', paar: 1, ic: 'pawn', t: trRaw('Selbst ziehen'), an: selbst, f: ksWechsel },
+{ k: 'erklaert', paar: 2, ic: 'route', t: trRaw('Erklärt'), an: !selbst, f: ksWechsel },
 mode !== 'learn' &&
 !kurs && {
 k: 'farbe',
@@ -11833,8 +11838,8 @@ REP.findIndex(r => r.line === line),
 null,
 ),
 },
-line.ann && { k: 'pfeile', ic: 'route', t: trRaw(arrowsOn ? 'Pfeile aus' : 'Pfeile an'), f: pfeileUm },
-!(kurs?.stage === 'recall' && !kurs.done) && {
+!pruefung && line.ann && { k: 'pfeile', ic: 'pfeil', t: trRaw('Pfeile'), an: arrowsOn, f: pfeileUm },
+!pruefung && {
 k: 'pgn',
 ic: 'copy',
 t: trRaw('PGN kopieren'),
@@ -11874,7 +11879,12 @@ KS.L = ksListe().filter(Boolean);
 krSetzen(
 $('krSeite'),
 KS.L.filter(x => !x.gold)
-.map(ksKnopf)
+.map(
+x =>
+(x.paar === 1 ? '<span class="krPaar">' : x.paar ? icon('wechsel') : '') +
+ksKnopf(x) +
+(x.paar === 2 ? '</span>' : ''),
+)
 .join(''),
 );
 krSetzen(

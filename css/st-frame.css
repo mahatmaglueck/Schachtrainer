@@ -416,7 +416,8 @@ body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden>.krZei{display:grid!im
 :is(.hintCount,.krZahl){position:absolute;top:0;right:0;min-width:16px;height:16px;border-radius:50%;background:var(--card);color:var(--acc);font-size:var(--fs-xs);line-height:16px;text-align:center}.hintCount:empty{display:none}
 .krG,.krCo{cursor:pointer}.krMehr{position:relative}@media(min-width:700px){.krMehr{display:none}}
 /* Kreise der Seite (71g-seitenkreise.js). Der goldene Knopf steht am Ende der Reihe. */
-.krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}#krSeite>[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.krHeim{display:none}#gtrain .tl{display:inline-flex;align-items:center;justify-content:center}/* Eine kurze Wahl liegt über den Kreisen statt darunter: Antworten links und rechts, ganz rechts ✕. */#spKreise:has(>.krWahl:not(.hide))>:not(.krWahl),.krWahl.hide{display:none}.krWahl{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:stretch;gap:var(--sp-2);min-width:0}.krWahl>:is(.btn,span):not(.krZu,.hide){display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:var(--sp-1);min-width:0;min-height:44px;margin:0;padding:var(--sp-1) var(--sp-2);white-space:normal;overflow-wrap:anywhere}.krWahl>.krZu{flex:0 0 44px;min-width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}.krWahl>:is(#presign,[data-mx=resign]){color:var(--bad)}.krWahl>small{flex:1 0 100%}.krWahl>small:empty{display:none}
+#krSeite .krPaar{display:flex;align-items:center;flex:0 0 auto;border-radius:var(--r-pill);background:var(--surf2);cursor:pointer}#krSeite .krPaar>.ic.ic{width:14px;height:14px;color:var(--mute)}#krSeite [aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 .krFarbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.krFarbe.b{background:var(--art-black)}.krFarbe.r{background:linear-gradient(90deg,var(--art-white) 50%,var(--art-black) 50%)}.krWer{font-size:var(--fs-xl);line-height:44px;text-align:center}
 /* Am Handy (Wunsch von René, 26.12.2026) steht statt des Reglers ⋯. Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg. Der goldene Knopf bleibt immer da. */
 @media(max-width:699px){
@@ -447,7 +448,7 @@ body #playrow.row .btn{flex:1 1 0;min-width:var(--tap);min-height:44px;padding:0
 body #playrow.row.hide,body #playrow.row .btn.hide{display:none}
 #playrow [data-symbol]{display:inline-flex}
 #playrow .ic{width:21px;height:21px;flex:none}
-#playrow #presign{color:var(--bad)}
+
 #playrow .btn:disabled{opacity:.45}
 
 .obst{display:block;margin-top:var(--sp-1);font-size:var(--fs-s);color:var(--mute)}.obst.me{color:var(--ink);font-weight:var(--fw-b)}.obst.me::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:var(--sp-1);vertical-align:1px}
@@ -1931,7 +1932,6 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 :is(#mtTools,#botTools) textarea,:is(#mtTools,#botTools) select,:is(#mtTools,#botTools) input[type=text],.mxEntry{font:inherit;width:100%;padding:var(--sp-2);background:var(--surf);color:var(--ink);border-radius:var(--r-m);border:1px solid var(--line)}
 :is(#mtTools,#botTools) textarea{height:auto;resize:vertical;margin-block:var(--sp-2)}
 .mxEntry{text-align:left;cursor:pointer}
-:is(#mtTools,#botTools) [data-mx=resign]{color:var(--bad)}
 .mtCheck input[type=checkbox]{width:18px;height:18px;margin:0}
 :is(#mtTools,#botTools) .mxMoves{max-height:30vh;overflow:auto}
 :is(#mtTools,#botTools) .mxMoves svg{color:var(--acc)}
@@ -1940,10 +1940,7 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 
 /* Gemeinsame Werkzeugleiste für laufende Bot- und Freundespartien. */
 #playrow:not(.mtBar) .botHintLabel,body:has(#playrow.hide) #botTools,body.spsel #botTools,#botDetail:empty{display:none}
-#botTools #presign{color:var(--bad)}
 #botTools label{display:block}
-#botTools #botEndPanel .btn{display:flex;align-items:center;gap:var(--sp-1);padding:var(--sp-2)}
-#botTools #botEndPanel .ic{width:20px;height:20px}
 #botTools #botStatus{display:block;margin-top:var(--sp-1)}
 #botTools #botStatus:empty{display:none}
 

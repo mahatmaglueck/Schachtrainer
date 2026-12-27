@@ -70,8 +70,30 @@ function krSetzen(el, h) {
   el.innerHTML = el.__h = h;
   if (f) el.querySelector(`[data-kr="${f}"]`)?.focus({ preventScroll: true });
 }
+/* Eine kurze Wahl (.krWahl), etwa Remis oder Aufgeben, legt sich über die Kreise. ✕ und Escape bringen sie zurück. */
+const krZuKnopf = () =>
+  `<button type="button" class="btn krZu" data-krzu aria-label="${esc(trRaw('Schließen'))}" title="${esc(trRaw('Schließen'))}">${icon('x')}</button>`;
+function krWahlFokus() {
+  document.querySelector('.krWahl:not(.hide)>button:not(:disabled,.hide)')?.focus({ preventScroll: true });
+}
+function krWahlZu() {
+  const match = !$('mtEnde').classList.contains('hide');
+  if (match) mtPanel('');
+  else {
+    game.__panel = '';
+    botToolbar();
+  }
+  $(match ? 'prepa' : 'botEnd').focus({ preventScroll: true });
+}
+$('spKreise').addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !e.target.closest('.krWahl')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  krWahlZu();
+});
 $('spKreise').onclick = e => {
-  const k = e.target.closest('[data-kr]')?.dataset.kr;
+  if (e.target.closest('[data-krzu]')) return krWahlZu();
+  const k = (e.target.closest('[data-kr]') || e.target.closest('.krPaar')?.firstElementChild)?.dataset.kr;
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
   if (k === 'neu') return mtNeu();
@@ -89,14 +111,14 @@ $('spKreise').onclick = e => {
 const KR_ZEICHEN = () => ({
   bulb: ['Tipp', 'Hint', trRaw('Tipp'), stT(['Tipp', 'Hint']), T('open.help'), T('lesson.piece')],
   eye: ['Lösung', trRaw('Lösung'), stT(['Lösung', 'Solution']), T('learn.showsol')],
-  undo: [
+  neustart: [
     'Neu starten',
     'Nochmal',
     trRaw('Neu starten'),
     stT(['Neu starten', 'Restart']),
     stT(['Nochmal', 'Again']),
-    trRaw('Zurücknehmen'),
   ],
+  undo: [trRaw('Zurücknehmen')],
   message: ['Trainer fragen', trRaw('Trainer fragen')],
   flag: ['Aufgeben', trRaw('Aufgeben'), T('mt.resign'), T('lg.abort')],
   handshake: [T('mx.offer'), T('mx.offered')],
