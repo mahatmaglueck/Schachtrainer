@@ -5069,21 +5069,27 @@ end: ['Endspiel', 'Endgame'],
 tac: ['Taktik', 'Tactics'],
 safe: ['Sicherheit', 'Safety'],
 };
-function cpBase() {
-return location.pathname.split('/index.php')[0] || '';
-}
-function cpNcAv(r, i) {
-const ini = esc(
-String(r.name || '?')
-.trim()
-.slice(0, 1)
-.toUpperCase(),
+const ncAvatar = (uid, size) =>
+`${window.__NC?.webroot || ''}/index.php/avatar/${encodeURIComponent(uid).replace(/'/g, '%27')}/${size}`;
+const ncIni = name => [...String(name || '?').trim()][0]?.toUpperCase() || '?';
+const ncBild = (uid, name, size) => `<img alt="" data-nc="${esc(ncIni(name))}" src="${esc(ncAvatar(uid, size))}">`;
+document.addEventListener(
+'error',
+e => {
+const i = e.target;
+if (!i.dataset?.nc) return;
+if (i.closest('#tvgrid') && window.__NC?.photo) {
+window.__NC.photo = false;
+prMine();
+} else i.replaceWith(i.dataset.nc);
+},
+true,
 );
+function cpNcAv(r, i) {
+const ini = esc(ncIni(r.name));
 const pct = x => `<span class="hmFace">${x}${hmPct(r.human)}</span>`;
 if (r.me && !window.__NC?.photo) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
-return pct(
-`<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`,
-);
+return pct(`<span class="cprav" data-cp="nc:${i}">${r.uid ? ncBild(r.uid, r.name, 64) : ini}</span>`);
 }
 function cpAchTop(S, max) {
 const de = HJ_DE(),
@@ -5161,7 +5167,7 @@ if (r.ch) tg.push(['', (de ? 'Kapitel ' : 'Chapter ') + Math.min(r.ch + 1, HCH.l
 return {
 kind: 'nc',
 badge: de ? 'Spieler' : 'Player',
-av: `<span class="cpav">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/128">` : esc(String(r.name).slice(0, 1))}</span>`,
+av: `<span class="cpav">${r.uid ? ncBild(r.uid, r.name, 128) : esc(ncIni(r.name))}</span>`,
 n: r.name,
 sub: r.title || HJT('appr2'),
 q: P ? P.q : '',
@@ -7397,7 +7403,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.6', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.7', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7408,7 +7414,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.6';
+const draft = fen + '\n' + move + '\n1.95.7';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -9202,7 +9208,7 @@ attr = src?.url
 : '';
 const main = D.acts.find(a => a[2]) || D.acts[0],
 side = prCanFav(D) ? mkStar(D.key, D.n) : '';
-return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
+return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
@@ -9535,11 +9541,8 @@ pic: '',
 tags: [],
 p,
 url,
-hm: p.src === 'nc' ? hmOf(p.id) : undefined,
-face:
-p.src === 'nc' && p.id
-? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(p.id)}/256">`
-: icon('user'),
+hm: p.src === 'nc' ? (hmOf(p.id) ?? null) : undefined,
+face: p.src === 'nc' && p.id ? ncBild(p.id, p.name, 256) : icon('user'),
 source: { n: SP_SRC[p.src], url: url || undefined },
 c: { id: key, n: p.name, site: p.src, plat: plat },
 ready: false,
@@ -9571,11 +9574,9 @@ const row = HJ.board.list[+key.slice(3)];
 return {
 ...base,
 pic: '',
-face: row.uid
-? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(row.uid)}/256">`
-: esc(String(row.name).slice(0, 1)),
+face: row.uid ? ncBild(row.uid, row.name, 256) : esc(String(row.name).slice(0, 1)),
 source: { n: 'Nextcloud' },
-hm: row.human,
+hm: row.human ?? null,
 like: row.like,
 scene: chpScene(row.like?.id),
 tot: D.tot,
@@ -9613,7 +9614,7 @@ source,
 acts: D.lock ? [] : [...(D.acts.length ? [['play', T('pr.play'), true]] : []), ['look', T('pr.look')]],
 ready: !!D.acts.length,
 real: !!c.bot && pfIsGm(c),
-hm: hmBot(c)?.now,
+hm: hmBot(c)?.now ?? null,
 };
 }
 const prChance = e =>
@@ -10316,14 +10317,13 @@ q: HJ.s.q || '',
 elo: hjEloShown(),
 eloMix: hjEloMix(),
 pic: window.__NC?.photo ? '' : hjAv('held'),
-face: window.__NC?.photo ? prPhoto(window.__NC.uid) : '',
+face: window.__NC?.photo ? ncBild(window.__NC.uid, hjName(), 256) : '',
 scene: chpScene(CHP.me?.id),
-hm: hmMine(),
+hm: hmMine() ?? null,
 source: { n: src || T('pr.accounts'), act: 'accounts' },
 acts: [],
 };
 }
-const prPhoto = uid => `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(uid)}/256">`;
 const prMineHead = () => prHead(prMineData());
 function prTacRating() {
 const tac = TV.data?.tac,

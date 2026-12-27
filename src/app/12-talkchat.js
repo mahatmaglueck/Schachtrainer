@@ -216,7 +216,7 @@ async function tchSend() {
 }
 // Profilbild aus der Nextcloud über dem Zeichen: Lädt es nicht, bleibt das Zeichen stehen.
 const tchBild = (uid, me) =>
-  `<span class="${me ? 'coav' : 'obav'} tchAv" aria-hidden="true">${icon('user')}${uid ? `<span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(cpBase() + '/index.php/avatar/' + encodeURIComponent(uid).replace(/'/g, '%27') + '/64')}')"></span>` : ''}</span>`;
+  `<span class="${me ? 'coav' : 'obav'} tchAv" aria-hidden="true">${icon('user')}${uid ? `<span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(ncAvatar(uid, 64))}')"></span>` : ''}</span>`;
 function tchRender(scroll) {
   const el = $('mtchat');
   if (!el || el.classList.contains('hide')) return;

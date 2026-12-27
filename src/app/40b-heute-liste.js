@@ -389,6 +389,103 @@ function tdTasks(tasks, first) {
     }));
 }
 
+/* ---------- Wiederholen: was unter „Trainieren“ fällig ist, aber nicht im Tagesplan steht ---------- */
+/* Der Plan hat höchstens drei Aufgaben und eine Eröffnung am Tag. Alles andere Fällige fehlte hier (Hinweis von René, 27.12.2026).
+   Grundsatz: „Heute“ ist die Pflicht, hier steht alles Fällige und Überfällige. Ist die Liste leer, hat man laut Trainer genug gelernt.
+   „Trainieren“ ist die Kür (trAdvice, trPicks). Eine Karte für alles: aus jedem Bereich zuerst eine Aufgabe, dann die übrigen. Was nach einem Versuch heute offen bliebe, kommt erst morgen wieder,
+   sonst käme „Alles erledigt“ nie. Nur eine Eröffnung bleibt stehen, bis sie einmal sitzt. Die eigenen Fehler haben kein Datum, davon genügen drei am Tag. */
+const TD_FAELLIG = 4;
+function tdFaellig(tasks) {
+  const heute = hjToday(),
+    offen = tasks.filter(t => !t.done),
+    im = a => offen.some(t => t.action === a),
+    s = lpLoad(),
+    ends = egRes(),
+    rest = trRepeats(true),
+    art = k => rest.filter(x => x.id.startsWith(k)),
+    lines = offen.filter(t => t.action === 'opening').map(t => 'line-' + t.lesson.rep),
+    review = HJ.s.study?.review || {};
+  const plan = new Set(offen.flatMap(t => (t.action === 'lp' ? t.cards.map(c => c.key) : []))),
+    karten = lpFaellig().filter(c => !plan.has(c.key)),
+    regeln = Object.keys(s.rules || {})
+      .filter(k => +k >= 0 && +k < 22 && s.rules[k].next <= heute)
+      .sort((a, b) => s.rules[a].next.localeCompare(s.rules[b].next)),
+    eigene = tdEvents().items.filter(e => e.kind === 'tac' && e.own && hjDayOf(e.t) === heute).length,
+    fehler = im('own') ? 0 : Math.min(3 - eigene, tdMine());
+  const grund = grOpen().flatMap(i => {
+    const n = grSteps(i).find(x => !x.done && !(x.x && mistState().at[mistKey(x.x)] === heute));
+    return n
+      ? [{ id: 'gr-' + i, t: grText(i), r: T('class.rule'), art: biKraft('bulb'), go: () => grStart(i, n.x) }]
+      : [];
+  });
+  const faellig = T('kz.due'),
+    eins = (id, t, bild, n, go, r = faellig) => (n ? [{ id, t, r, art: bild, n, go }] : []);
+  // Der eigene Partiefehler nach seiner Pause (54-kette.js). Eine Lernkarten-Runde im Plan kann ihn schon enthalten.
+  const own = chainCur(),
+    schritt = own && !im('own') && ['rep', 'again'].includes(chainNext(own)) && chainCheck(own, own.color),
+    imPlan = [...plan].some(k => String(k).startsWith('own:'));
+  // Schlagen oder warten: die Runde nach Plan und die beiden Stellungen aus dem Unterricht
+  const runde = HJ.s.study?.intro && HJ.s.study.intro < heute && !im('study') ? studyDue().length : 0,
+    turm = Object.entries(s.lessons || {})
+      .filter(([k, v]) => /^capture-[01]$/.test(k) && v.next <= heute)
+      .sort((a, b) => a[1].next.localeCompare(b[1].next));
+  // Strategiekarten gibt es nur auf Deutsch.
+  const strategie = strategyDue();
+  // Gelöste Endspiele kommen nach ein paar Tagen wieder.
+  const alt = stgCur() >= 4 ? endDue().filter(e => !offen.some(t => t.action === 'end' && t.eg === e.id)) : [];
+  const reihen = [
+      im('again') ? [] : art('study-retry'),
+      art('line-').filter(x => !lines.includes(x.id)),
+      art('study-').filter(x => review[x.id.slice(6)]?.day < heute),
+      grund,
+      eins('kette', own ? T('chain.title.' + own.t) : '', biKraft(), schritt && !imPlan ? 1 : 0, () =>
+        chainRun(chainNext(own)),
+      ),
+      eins(
+        'own',
+        T('mist.t'),
+        biKraft(),
+        Math.max(0, fehler),
+        () => mistPlan({ target: fehler }),
+        T('today.open', { n: fehler }),
+      ),
+      art('bs-'),
+      eins('regel', T('class.rule'), { ic: 'bulb', n: regeln.length }, regeln.length, () => lpExample(+regeln[0])),
+      eins('karten', T('class.cards'), { ic: 'book', n: karten.length }, karten.length, () => lpFaelligGo(karten)),
+      eins('strategie', T('lp.deck'), { ic: 'book' }, strategie, () => strategyStart(1, Math.min(3, strategie))),
+      eins('runde', T('learn.title'), ART_TAKE, runde, () => studyStart('due')),
+      eins('turm', T('class.capture'), ART_TAKE, turm.length, () => lessonCapture(0, +turm[0][0].slice(-1))),
+      alt.map(e => ({
+        id: 'end-' + e.id,
+        t: trRaw(e.t),
+        r: faellig,
+        art: biEnd(e.fen),
+        go: () => tdGo({ action: 'end', eg: e.id }),
+      })),
+      art('end-').filter(
+        x => ends[x.id.slice(4)]?.day !== heute && !offen.some(t => t.action === 'end' && 'end-' + t.eg === x.id),
+      ),
+    ],
+    alle = [...reihen.map(l => l[0]).filter(Boolean), ...reihen.flatMap(l => l.slice(1))],
+    n = alle.reduce((sum, x) => sum + (x.n || 1), 0);
+  if (!n) return null;
+  return {
+    id: 'faellig',
+    who: tdMethod().id,
+    line: tdMethod().n,
+    pic: 'gew1',
+    t: T('train.repeat'),
+    r: T(n === 1 ? 'again.due1' : 'again.due', { n }),
+    p: alle
+      .slice(0, TD_FAELLIG)
+      .map(x => tdKurz(x.t))
+      .join(' · '),
+    acts: alle
+      .slice(0, TD_FAELLIG)
+      .map(x => ({ t: x.t, r: x.k || x.r, art: x.art, go: () => tdRun(() => trainingLaunch({ go: x.go })) })),
+  };
+}
+
 /* ---------- Wartet auf dich: Menschen und angefangene Partien ---------- */
 function tdWaiting(tasks) {
   const out = [],
@@ -936,7 +1033,7 @@ function tdListPaint() {
     B = offen.filter(x => TD_KURZ.test(x.id)),
     // Herausforderungen kommen zuletzt, die der Weltmeister ganz am Ende (Entscheidung von René, 27.12.2026).
     D = tdSort([...offen, wc].filter(x => x && tdRang(x) > 3)),
-    W = offen.filter(x => !B.includes(x) && !D.includes(x)),
+    W = [tdFaellig(tasks), ...offen.filter(x => !B.includes(x) && !D.includes(x))].filter(Boolean),
     J = [tdTrip()].filter(Boolean),
     H = tdTrain(tasks, first),
     N = tdNews(),

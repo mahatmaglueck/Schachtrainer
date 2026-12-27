@@ -533,21 +533,30 @@ const CP_SK = {
   tac: ['Taktik', 'Tactics'],
   safe: ['Sicherheit', 'Safety'],
 };
-function cpBase() {
-  return location.pathname.split('/index.php')[0] || '';
-}
+/* Profilbilder aus der Nextcloud. Die Adresse kommt vom Server: Aus der eigenen Seitenadresse lässt sie sich nicht ablesen,
+   weil viele Nextclouds dort kein index.php zeigen. */
+const ncAvatar = (uid, size) =>
+  `${window.__NC?.webroot || ''}/index.php/avatar/${encodeURIComponent(uid).replace(/'/g, '%27')}/${size}`;
+const ncIni = name => [...String(name || '?').trim()][0]?.toUpperCase() || '?';
+const ncBild = (uid, name, size) => `<img alt="" data-nc="${esc(ncIni(name))}" src="${esc(ncAvatar(uid, size))}">`;
+// Lädt ein Bild nicht, steht dort der Anfangsbuchstabe, bei dir der Held der Geschichte.
+document.addEventListener(
+  'error',
+  e => {
+    const i = e.target;
+    if (!i.dataset?.nc) return;
+    if (i.closest('#tvgrid') && window.__NC?.photo) {
+      window.__NC.photo = false;
+      prMine();
+    } else i.replaceWith(i.dataset.nc);
+  },
+  true,
+);
 function cpNcAv(r, i) {
-  const ini = esc(
-    String(r.name || '?')
-      .trim()
-      .slice(0, 1)
-      .toUpperCase(),
-  );
+  const ini = esc(ncIni(r.name));
   const pct = x => `<span class="hmFace">${x}${hmPct(r.human)}</span>`;
   if (r.me && !window.__NC?.photo) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
-  return pct(
-    `<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`,
-  );
+  return pct(`<span class="cprav" data-cp="nc:${i}">${r.uid ? ncBild(r.uid, r.name, 64) : ini}</span>`);
 }
 function cpAchTop(S, max) {
   const de = HJ_DE(),
@@ -625,7 +634,7 @@ function cpData(key) {
     return {
       kind: 'nc',
       badge: de ? 'Spieler' : 'Player',
-      av: `<span class="cpav">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/128">` : esc(String(r.name).slice(0, 1))}</span>`,
+      av: `<span class="cpav">${r.uid ? ncBild(r.uid, r.name, 128) : esc(ncIni(r.name))}</span>`,
       n: r.name,
       sub: r.title || HJT('appr2'),
       q: P ? P.q : '',

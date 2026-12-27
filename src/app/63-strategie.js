@@ -11,6 +11,12 @@ function strategyPick(skip = [], lang = LANG) {
     ? ST_LEARNING.strategyNext(STRATEGY_CARDS, lpLoad().strategy, hjToday(), strategyElo(), skip)
     : null;
 }
+// Wie viele Prinzipien heute wieder dran sind
+function strategyDue() {
+  const seen = [];
+  for (let x; (x = strategyPick(seen)) && x.review;) seen.push(x.card.archetype_id);
+  return seen.length;
+}
 function strategyStart(number = 1, total = 0, skip = []) {
   const next = strategyPick(skip);
   if (!next) return false;

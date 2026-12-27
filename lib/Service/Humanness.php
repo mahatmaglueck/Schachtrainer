@@ -24,8 +24,12 @@ class Humanness {
 	public const WINDOW = 10;
 	public const NEED = 6;
 	private const NEED_MOVES = 40;
+	/** Bei Bots steht kein Ruf auf dem Spiel, dort reichen drei. Die Mindestzahl an Stellungen gilt auch hier. */
+	public const NEED_BOT = 3;
 	/** So viele der neuesten Partien je Benutzer werden geprüft. */
 	private const KEEP = 40;
+	/** Dazu die neuesten Partien gegen jeden Bot, auch wenn sie länger her sind. */
+	private const KEEP_BOT = 5;
 
 	public function __construct(
 		private IDBConnection $db,
@@ -84,7 +88,7 @@ class Humanness {
 	 * @param list<array> $rows Zeilen aus st_human
 	 * @return array{games:int,now:?int,line:int[]}
 	 */
-	public static function course(array $rows): array {
+	public static function course(array $rows, int $need = self::NEED): array {
 		$g = [];
 		foreach ($rows as $r) {
 			$v = [(int)$r['n'], (int)$r['hit'], (int)$r['rn'], (int)$r['rhit']];
@@ -97,8 +101,18 @@ class Humanness {
 			$line[] = self::percent(array_slice($g, max(0, $i - self::WINDOW), min($i, self::WINDOW)));
 		}
 		$last = array_slice($g, -self::WINDOW);
-		$enough = count($g) >= self::NEED && array_sum(array_column($last, 0)) + array_sum(array_column($last, 2)) >= self::NEED_MOVES;
+		$enough = count($g) >= $need && array_sum(array_column($last, 0)) + array_sum(array_column($last, 2)) >= self::NEED_MOVES;
 		return ['games' => count($g), 'now' => $enough ? end($line) : null, 'line' => array_slice($line, -30)];
+	}
+
+	/**
+	 * Eine Zahl je Spieler, für ihn und alle anderen dieselbe: aus den Partien gegen andere hier. Reichen die nicht, zählen alle
+	 * eigenen Partien. Wer genug Partien gegen andere hat, kann damit also keine Partien mit Hilfe überdecken.
+	 * @param list<array> $rows Zeilen aus st_human mit src, älteste zuerst
+	 */
+	public static function player(array $rows): array {
+		$m = self::course(array_values(array_filter($rows, fn ($r) => $r['src'] === 'm')));
+		return $m['now'] !== null ? $m : self::course($rows);
 	}
 
 	/** Name des Bots aus „Lotte (≈1050)“. Andere Gegner sind keine Bots. */
@@ -111,22 +125,21 @@ class Humanness {
 	/** Eigener Verlauf, der jedes Bots aus den eigenen Partien und der Wert aller Mitspieler. */
 	public function own(string $uid): array {
 		$q = $this->db->getQueryBuilder();
-		$q->select('who', 'n', 'hit', 'rn', 'rhit')->from('st_human')
+		$q->select('who', 'src', 'n', 'hit', 'rn', 'rhit')->from('st_human')
 			->where($q->expr()->eq('user_id', $q->createNamedParameter($uid)))
 			->orderBy('played', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(1000);
 		$by = [];
 		foreach (array_reverse($q->executeQuery()->fetchAll()) as $r) {
 			$by[(string)$r['who']][] = $r;
 		}
-		$me = self::course($by[''] ?? []);
+		$me = self::player($by[''] ?? []);
 		unset($by['']);
-		return ['need' => self::NEED, 'me' => $me, 'bots' => (object)array_map(fn ($rows) => self::course($rows), $by),
+		return ['need' => self::NEED, 'needBot' => self::NEED_BOT, 'me' => $me, 'bots' => (object)array_map(fn ($rows) => self::course($rows, self::NEED_BOT), $by),
 			'people' => (object)$this->shown($this->partners($uid))];
 	}
 
 	/**
-	 * Der Wert, den alle sehen: Prozent aus den Partien gegen andere auf dieser Nextcloud. Botpartien zählen hier nicht,
-	 * sonst könnte man damit Partien mit Hilfe überdecken. Wer noch zu wenig Partien hat, fehlt.
+	 * Der Wert, den alle sehen, siehe player(). Wer noch zu wenig Partien hat, fehlt.
 	 * @param string[] $uids
 	 * @return array<string,int>
 	 */
@@ -134,18 +147,19 @@ class Humanness {
 		$out = [];
 		foreach (array_chunk(array_values(array_unique($uids)), 200) as $part) {
 			$q = $this->db->getQueryBuilder();
-			$q->select('user_id', 'n', 'hit', 'rn', 'rhit')->from('st_human')
+			$q->select('user_id', 'src', 'n', 'hit', 'rn', 'rhit')->from('st_human')
 				->where($q->expr()->in('user_id', $q->createNamedParameter($part, IQueryBuilder::PARAM_STR_ARRAY)))
-				->andWhere($q->expr()->eq('src', $q->createNamedParameter('m')))
-				->orderBy('played', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(20000);
-			$by = [];
+				->andWhere($q->expr()->eq('who', $q->createNamedParameter('')))
+				->orderBy('played', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(40000);
+			$by = $n = [];
 			foreach ($q->executeQuery()->fetchAll() as $r) {
-				if (count($by[$r['user_id']] ?? []) < self::KEEP) {
+				$k = $r['user_id'] . ' ' . $r['src'];
+				if (($n[$k] = ($n[$k] ?? 0) + 1) <= self::KEEP) {
 					$by[$r['user_id']][] = $r;
 				}
 			}
 			foreach ($by as $uid => $rows) {
-				$now = self::course(array_reverse($rows))['now'];
+				$now = self::player(array_reverse($rows))['now'];
 				if ($now !== null) {
 					$out[(string)$uid] = $now;
 				}
@@ -257,6 +271,7 @@ class Humanness {
 				->andWhere($q->expr()->neq('source', $q->createNamedParameter('pgn')))
 				->orderBy('played_at', 'DESC')->setMaxResults(self::KEEP);
 			$games = $q->executeQuery()->fetchAll();
+			$games = array_merge($games, $this->botGames((string)$uid, array_column($games, 'id')));
 			$q = $this->db->getQueryBuilder();
 			$q->select('ref')->from('st_human')->where($q->expr()->eq('user_id', $q->createNamedParameter($uid)))
 				->andWhere($q->expr()->eq('src', $q->createNamedParameter('g')))
@@ -273,6 +288,25 @@ class Humanness {
 				yield ['src' => 'g', 'ref' => (int)$g['id'], 'played' => (int)$g['played_at'], 'uci' => (string)$g['uci'], 'sides' => $sides];
 			}
 		}
+	}
+
+	/** Ältere Partien, bis jeder Bot KEEP_BOT hat. Sonst käme ein Bot unter vielen Gegnern nie auf eine Zahl. */
+	private function botGames(string $uid, array $have): array {
+		$q = $this->db->getQueryBuilder();
+		$q->select('id', 'uci', 'source', 'white', 'black', 'my_color', 'played_at')->from('st_games')
+			->where($q->expr()->eq('user_id', $q->createNamedParameter($uid)))
+			->andWhere($q->expr()->isNotNull('uci'))->andWhere($q->expr()->isNotNull('my_color'))
+			->andWhere($q->expr()->eq('source', $q->createNamedParameter('trainer')))
+			->orderBy('played_at', 'DESC')->setMaxResults(500);
+		$have = array_flip(array_map('intval', $have));
+		$n = $out = [];
+		foreach ($q->executeQuery()->fetchAll() as $g) {
+			$bot = self::bot($g);
+			if ($bot !== null && ($n[$bot] = ($n[$bot] ?? 0) + 1) <= self::KEEP_BOT && !isset($have[(int)$g['id']])) {
+				$out[] = $g;
+			}
+		}
+		return $out;
 	}
 
 	private function save(string $uid, string $who, array $job, array $c): void {
