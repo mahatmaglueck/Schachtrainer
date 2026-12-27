@@ -1897,8 +1897,8 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
 async function checkPlaySide(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
  run("ls.set('ot-spsave','');RV.active=null;SP.recent=[];HJ.s.riv={};setView('spiel')")
- // Drei Reihen statt Reiter. Ohne Rivalen fragt niemand nach einer Revanche.
- assert.deepEqual(all('#spside .tdGroup').map(g=>g.id),['spBots','spFriends','spPlat']);assert.equal(q('#sotabs'),null);assert.equal(q('#spBots small.hot'),null)
+ // Vier Reihen statt Reiter. Ohne Rivalen fragt niemand nach einer Revanche.
+ assert.deepEqual(all('#spside .tdGroup').map(g=>g.id),['spBots','spFriends','spMini','spPlat']);assert.equal(q('#sotabs'),null);assert.equal(q('#spBots small.hot'),null)
  const id=run("RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)))||''")
  if(id){
   run(`HJ.s.riv[${JSON.stringify(id)}]={lv:0,next:0};renderChars()`)
@@ -2612,9 +2612,9 @@ async function checkPlaySelection(w){
  q('#spback').click()
  assert.ok(sel()&&!run('ckOn()'))
  assert.equal(q('#scur .spInvitation'),null)
- assert.equal(q('#spside .tdCard').dataset.td,'resume','Laufende Partie steht vorn bei den Bots');assert.ok(q('#scur [data-sp=next]')&&!q('#scur [data-sp=setup]'))
- assert.match(q('#spside [data-td=resume] .tdtx').textContent,/^LotteDu bist am Zug$/,'Zwei Zeilen: Gegner und wer dran ist');assert.match(run("spBots().find(x=>x.id==='resume').r"),/Du bist am Zug · 3\. Zug/)
- assert.match(run("spBots().find(x=>x.id==='resume').r"),/9:42 verbleibend/)
+ assert.equal(q('#spside .tdCard').dataset.td,'resume','Laufende Partie steht ganz oben unter „Offene Partien“');assert.ok(q('#scur [data-sp=next]')&&!q('#scur [data-sp=setup]'))
+ assert.match(q('#spside [data-td=resume] .tdtx').textContent,/^LotteDu bist am Zug$/,'Zwei Zeilen: Gegner und wer dran ist');assert.match(run("spOpen().find(x=>x.id==='resume').r"),/Du bist am Zug · 3\. Zug/)
+ assert.match(run("spOpen().find(x=>x.id==='resume').r"),/9:42 verbleibend/)
  // Einrichtung ansehen, Gegner, Farbe und Zeit ändern und abbrechen: Stand bleibt
  q('#spside [data-td=more],#scur [data-sp=setup]').click()
  assert.ok(!hidden('#spsetup')&&hidden('#scur')&&!hidden('#spsetx'))
@@ -3438,12 +3438,12 @@ function checkAtlas(w,lang){
  const url='http://127.0.0.1:'+server.address().port+'/frame';dom=await JSDOM.fromURL(url,options('de'));
  const w=dom.window,ev=s=>w.eval(s),click=id=>{const e=w.document.querySelector(id);assert.ok(e,'Missing '+id);e.click()};
  await wait(()=>w.document.querySelector('#tdgo'));assert.equal(errors.length,0,errors.join('\n'));
- assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['lichess','chesscom','tournament']);
- assert.equal(ev('spPlats()[2].t'),'Turnier');
- assert.equal(ev('spPlats()[2].u'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
+ assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['tournament','lichess','chesscom','nextcloud']);
+ assert.equal(ev('spPlats()[0].t'),'Turnier');
+ assert.equal(ev('spPlats()[0].u'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
  // Eigene Links: nur https, keine Zugangsdaten in der Adresse, kaputte Einträge entfallen
  assert.equal(ev("['javascript:alert(1)','http://x.de','https://a:b@x.de','data:text/html,x','localhost',''].filter(spUrl).length"),0);assert.equal(ev("spUrl('mein-verein.de/schach').href"),'https://mein-verein.de/schach');
- ev("HJ.s.plat={o:['own1','chesscom'],own:[{id:'own1',t:'Verein',u:'https://v.de'},{id:'own2',t:'Böse',u:'javascript:1'},{id:'x\"',t:'x',u:'https://v.de'},null]}");assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['own1','chesscom','lichess','tournament']);ev('delete HJ.s.plat');
+ ev("HJ.s.plat={o:['own1','chesscom'],own:[{id:'own1',t:'Verein',u:'https://v.de'},{id:'own2',t:'Böse',u:'javascript:1'},{id:'x\"',t:'x',u:'https://v.de'},null]}");assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['own1','chesscom','tournament','lichess','nextcloud']);ev('delete HJ.s.plat');
  w.localStorage.setItem('ot-fx','aus')
  // Neulinge beginnen mit der kurzen Probe. Der übrige Ablauf hier gilt danach.
  assert.equal(ev('tdPlan().tasks[0].action'),'probe');ev("(()=>{const s=lpLoad();s.probe={cards:[],solved:0,finished:hjToday()};lpStore(s);ls.set('ot-today','null');tdRender()})()");assert.notEqual(ev('tdPlan().tasks[0].action'),'probe')
@@ -3625,7 +3625,7 @@ function checkAtlas(w,lang){
    assert.ok(d.t[key]&&d.t[key]!==key,lang+' '+key)
    assert.equal(lw.eval('T('+JSON.stringify(key)+')'),d.t[key])
   }
-  assert.equal(lw.eval('spPlats()[2].t'),d.t['tour.title']||'Turnier');
+  assert.equal(lw.eval('spPlats()[0].t'),d.t['tour.title']||'Turnier');
   // Die nächste offene Aufgabe steht zuerst, auch nach einem bereits erledigten Planpunkt.
   const expected=lw.eval('tdPlan().tasks')
   assert.equal(lw.document.querySelector('#tdnext').textContent,expected.find(t=>!t.done).t)

@@ -422,7 +422,7 @@ function coFly(mood, sq, o) {
             : o.text
           : quiet
             ? ''
-            : pool[Math.floor(Math.random() * pool.length)]; // noText: bei gelösten Aufgaben keine Sprechblase über der Stellung – das Lob steht unter dem Brett
+            : (SV.flug = pool[Math.floor(Math.random() * pool.length)]); // noText: bei gelösten Aufgaben keine Sprechblase über der Stellung – das Lob steht unter dem Brett
     const br = bw.getBoundingClientRect(),
       hr = host.getBoundingClientRect(),
       [x, y] =

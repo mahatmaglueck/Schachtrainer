@@ -54,7 +54,14 @@ function bdPanel(id, title, body, onDone, watch) {
   return w;
 }
 // Nur so weit rollen, dass das Feld über der Navigation steht. Auch, wenn eine Antwort es wachsen lässt.
+// Ist es höher als der Platz unter dem stehenden Brett, scrollt das Brett solange mit.
 function bdShow() {
+  const w = BD.open,
+    b = w && [$('board'), $('zboard')].find(e => e?.offsetParent);
+  if (b && w.offsetHeight > innerHeight - b.offsetHeight - 110) {
+    w.classList.add('bdHoch');
+    blFrei();
+  }
   BD.open?.scrollIntoView?.({ block: 'nearest' });
 }
 // Dasselbe Werkzeug noch einmal: schließen statt neu öffnen.

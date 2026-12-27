@@ -455,6 +455,9 @@ function spReturn() {
     card = from && $('spside')?.querySelector(`[data-td="${CSS.escape(from.td)}"]`);
   SPV.back = null;
   if (!from) return false;
+  // Vom Brett zurück stünde die Brettansicht (91-brettlayout.js) sonst noch ein Bild lang, und die Stelle rutschte danach weg.
+  cancelAnimationFrame(BL.raf);
+  blLayout();
   window.scrollTo(0, from.y);
   card?.focus({ preventScroll: true });
   return !!card;

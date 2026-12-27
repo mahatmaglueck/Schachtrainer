@@ -49,6 +49,7 @@ except inhalte.Mangel as e:
 
 # --- Übersetzungstabelle l10n/texts.csv: eine Zeile je Text, eine Spalte je Sprache ---
 import csv
+import glob
 with open(os.path.join(ROOT, "l10n", "texts.csv"), encoding="utf-8") as f:
     rows = list(csv.reader(f))
 LANGS = rows[0][1:]
@@ -70,7 +71,12 @@ for r in rows[1:]:
 TOUR = {k[5:]: v for k, v in TEXTS.items() if k.startswith("tour.")}
 for key in ("own.white", "own.black", "mt.draw", "ng.time"):
     TOUR[key] = TEXTS[key]
-TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save","tour.back")}
+TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save","tour.back","tour.start")}
+# Fehlt ein Text der Turnierseite in der App, stünde dort nur sein Kürzel.
+for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "app", "*.js"))):
+    for k in re.findall(r"\bT\('(tour\.[\w.]+)'", open(f, encoding="utf-8").read()):
+        if k not in TEXTS:
+            raise SystemExit(f"Text {k} fehlt in der App ({os.path.basename(f)})")
 L10N = json.dumps({"langs": LANGS, "t": TEXTS}, ensure_ascii=False, separators=(",", ":"))
 wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
 
@@ -142,7 +148,6 @@ wr("stimmen/de/reise/texte.txt", abschrift())
 bereinigen()
 
 # Figuren und Szenenbilder: Originale liegen in inhalte/, die App liest img/hero/
-import glob
 from liste import figuren
 for ordner, f in figuren().items():
     d = os.path.join(ROOT, "inhalte/figuren", ordner)

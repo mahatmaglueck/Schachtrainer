@@ -330,8 +330,9 @@ body:not(.spsel) #so-friends.mtZu{display:none}.mtAlle{display:block;margin:var(
 /* Solange das Programm lädt: ein ruhiges Bild statt der halbfertigen Seite. 91-brettlayout.js nimmt es weg. */
 body.laedt{overflow:hidden}body.laedt>main{visibility:hidden}#ladeBild{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:var(--sp-3);background:var(--bg);color:var(--ink)}#ladeBild svg{width:64px;height:64px;fill:none;stroke:var(--acc);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}#ladeBild b{font:var(--fw-r) var(--fs-2xl)/1.2 var(--font-story)}#ladeBild i{position:relative;overflow:hidden;width:160px;height:4px;border-radius:var(--r-pill);background:var(--surf2)}#ladeBild i::after{content:'';position:absolute;inset:0;width:40%;border-radius:inherit;background:var(--acc);animation:ladeBild 1.2s ease-in-out infinite alternate}@keyframes ladeBild{to{transform:translateX(150%)}}@media(prefers-reduced-motion:reduce){#ladeBild i::after{animation:none;width:100%;opacity:.5}}
 /* Dunkler Bildschirm beim Spielen auf dem Brett (71d-brettdunkel.js) */
-#ebDunkel{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;width:100%;height:100%;padding:var(--sp-6);border:0;border-radius:0;background:var(--art-black);color:var(--art-amber92);cursor:pointer;-webkit-tap-highlight-color:transparent}#ebDunkel:focus-visible{outline:0}#ebDunkel>span{display:grid;gap:var(--sp-3);max-width:420px;text-align:center;opacity:.38}#ebDunkel b{text-wrap:balance;font:var(--fw-r) var(--fs-xl)/1.35 var(--font-story);overflow-wrap:anywhere}#ebDunkel i{font-style:normal;font-variant-numeric:tabular-nums;font-size:var(--fs-l)}#ebDunkel i:empty{display:none}#ebDunkel small{font-size:var(--fs-s)}#ebDunkel[data-platz="1"]{place-items:start center}#ebDunkel[data-platz="2"]{place-items:end center}#ebDunkel[data-platz="3"]{place-items:center end}
+#ebDunkel{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;width:100%;height:100%;padding:var(--sp-6);border:0;border-radius:0;background:var(--art-black);color:var(--art-amber92);cursor:pointer;-webkit-tap-highlight-color:transparent}#ebDunkel:focus-visible{outline:0}#ebDunkel>span>*{opacity:.38}#ebDunkel.falsch>span>*{opacity:.8}#ebDunkel .edLogo{width:96px;height:90px;margin:0 auto var(--sp-2);fill:currentColor}#ebDunkel .edLogo g{display:none;stroke:var(--art-black);stroke-width:1.2}#ebDunkel .edLogo g path{fill:none;stroke:var(--art-white);stroke-width:1.8;stroke-linecap:round}#ebDunkel.falsch .edLogo{opacity:1;fill:var(--bad)}#ebDunkel.falsch .edLogo g{display:block}#ebDunkel>span{display:grid;gap:var(--sp-3);max-width:420px;text-align:center}#ebDunkel b{text-wrap:balance;font:var(--fw-r) var(--fs-xl)/1.35 var(--font-story);overflow-wrap:anywhere}#ebDunkel i{font-style:normal;font-variant-numeric:tabular-nums;font-size:var(--fs-l)}#ebDunkel i:empty{display:none}#ebDunkel small{font-size:var(--fs-s)}#ebDunkel[data-platz="1"]{place-items:start center}#ebDunkel[data-platz="2"]{place-items:end center}#ebDunkel[data-platz="3"]{place-items:center end}
 /* Was auf dem elektronischen Brett zu tun ist (71c-brettspiel.js) */
+.ebFehl{position:absolute;inset:0;z-index:3;pointer-events:none}.ebFehl span{position:absolute;left:var(--ui-left);top:var(--ui-top);width:12.5%;height:12.5%;border-radius:var(--r-s)}.ebFehl .efHin{box-shadow:inset 0 0 0 3px var(--gold)}.ebFehl .efHin .pc{opacity:.55}.ebFehl .efWeg{box-shadow:inset 0 0 0 3px var(--bad);background:var(--b-err)}.ebFehl .efKlein{box-shadow:none;background:none}.ebFehl .efKlein .pc{inset:0 0 50% 50%;border-radius:var(--r-s);background-color:var(--bad)}.ebFehl svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--bad);stroke-width:.12;stroke-linecap:round}.ebFehl marker{fill:var(--bad);stroke:none}
 .bsSagt{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0 0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-l);background:var(--acc-soft);font-weight:var(--fw-b);overflow-wrap:anywhere}.bsSagt.hide{display:none}.bsSagt .ic{flex:none;width:18px;height:18px;color:var(--acc)}
 /* Neben einer Partie (Wunsch von René, 26.12.2026): Am Handy legt sich das Suchfeld über die ganze Knopfreihe, ab 700 px öffnet es sich darunter. Links die Lupe, rechts ein kleines ✕. */
 .krSuche.hide{display:none}.krSuche{position:relative;flex:1 1 100%;min-width:0;margin:0;animation:krSuche .2s ease-out}.krSuche input{padding:0 var(--tap)}.krSuche input::-webkit-search-cancel-button{display:none}.krSuche .btn{position:absolute;top:0;left:0;background:none;box-shadow:none;color:var(--mute)}.krSuche .krZu{left:auto;right:0}.krSuche .krZu .ic.ic{width:14px;height:14px}
@@ -1469,6 +1470,17 @@ piece.fading {
 :is(#board,#zboard,#hjpboard).cgb coords.ranks{left:calc(-1 * var(--axis));top:0;width:var(--axis)}
 :is(#board,#zboard,#hjpboard).cgb coords.files{bottom:calc(-1 * var(--axis));left:0;height:var(--axis);text-transform:none}
 .cgb coords.ranks coord{transform:none}
+/* Das Brett bleibt stehen, Sprechblasen und Chat gleiten dahinter weg (Wunsch von René, 27.12.2026). Am Handy und hochkant am Tablet, solange darunter
+   genug Platz zum Lesen ist. Wer tippt, bekommt den ganzen Platz über der Tastatur, ein hohes Feld (33c-brettfeld.js) den ganzen Bildschirm (body.brettFrei, blFrei in 91-brettlayout.js). Am Rechner steht das Brett links neben den Sprechblasen. */
+@media(max-aspect-ratio:3/4) and (min-height:600px){
+ body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox){position:sticky;top:0;z-index:3}
+ :is(.bwrap>.bbox,.zen.inline .zbbox)::before{content:'';position:absolute;inset:0 calc(var(--sp-4) * -1);z-index:-1;background:var(--bg)}
+ /* Was angesprungen oder mit der Tastatur erreicht wird, landet unter dem Brett statt dahinter. */
+ body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox)~*,body:not(.brettFrei) :is(.bwrap>.bbox,.zen.inline .zbbox)~* :is(button,summary,a,select,input,textarea,.cobub,.obub){scroll-margin-top:min(100vw,660px)}
+}
+@media(min-height:600px){body.brett2 .bwrap,body.zen2 .zen.inline .zbbox{position:sticky;top:var(--sp-2)}}
+/* Früher Gesagtes (71f-sprechverlauf.js): das Neueste oben. Wartet die Partie auf eine Antwort, steht nur die Warnung da. */
+#spAlt:not(.hide){display:grid;gap:var(--sp-2)}#spAlt>*{margin-block:0}#spAlt p{font-size:var(--fs-s)}#spAlt small{font-weight:var(--fw-r);margin-left:var(--sp-1)}.ocard:has(>.cobub.wait:not(.hide))~#spAlt{display:none}
 /* Rückmeldung bei einem richtigen Zug */
 .botLook>span{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center}
 .botTouch{position:absolute;inset:0;pointer-events:none;border-radius:var(--r-s);box-shadow:inset 0 0 0 3px var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
@@ -1840,7 +1852,7 @@ body .bdBack.hide{display:none}
 #bdTitle ~ #trainingLabel:empty,body:has(#bdTitle) .bwrap>:is(.otop,.zeval){display:none}
 body.brett2 .bdHead{max-width:var(--bk,560px);margin-left:0}
 /* Die linke Achse aus der Mitte herausrechnen. Chessground rastert in acht Feldern. */
-body.tacticView .bwrap>.bbox{left:calc(var(--axis) / -2)}
+body.tacticView .bwrap>.bbox{translate:calc(var(--axis) / -2)}
 @supports (width:round(down,100%,8px)){
  body.tacticView .bwrap>.bbox{--squares:round(down,calc(100% - var(--axis)),8px)}
  body.tacticView #board.cgb{width:calc(var(--squares) + var(--axis));margin-inline:auto}
@@ -2066,6 +2078,10 @@ body.pgOn #zentop{display:none}
 :is(#hview,#jrScene,#hjpro) .vlBtn{min-height:var(--tap)}
 /* Die untere Navigation verdeckt den gelesenen Absatz nicht. */
 [data-vl]{scroll-margin-block:calc(2 * var(--tap))}
+/* Mitlesen (31d-mitlesen.js): Das Bild der Szene bleibt stehen, der Text gleitet dahinter weg und wird am Rand weich */
+.mitB{position:sticky;top:0;z-index:3;margin-inline:calc(var(--sp-1) * -1);padding:var(--sp-2) var(--sp-1) 0;background:var(--bg)}.mitB::after{content:'';position:absolute;inset:100% 0 auto;height:var(--sp-4);background:linear-gradient(var(--bg),transparent);pointer-events:none}.hjsc .mitB{background:var(--surf)}.hjsc .mitB::after{background:linear-gradient(var(--surf),transparent)}
+.mitB .hjscn,.mitB .hjimg.big{width:100%;max-height:36dvh;margin-top:0;margin-bottom:0}.mitB img{object-position:50% 35%}.mitB+*{margin-top:var(--sp-4)}
+.vlKann{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}.vlHier{position:absolute;top:-17px;right:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--acc-ink);pointer-events:none}.vlHier .ic{width:14px;height:14px}
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}
 /* Mit Lichess verbinden (69-lichess.js) */
 #liBox{display:grid;justify-items:start;gap:var(--sp-2)}#liBox p,#liMsg{margin:0}#liBox .btn,#liLink:not(.hide){display:inline-flex;align-items:center;min-height:44px}#liMsg:not(:empty){margin-top:var(--sp-2);color:var(--ink)}#liLink{margin-top:var(--sp-2);text-decoration:none}#gliautoRow{margin-top:var(--sp-2)}#gliautoRow+label{margin-top:var(--sp-4)}

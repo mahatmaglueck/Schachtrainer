@@ -47,9 +47,7 @@ function krPaint() {
     $('krVorn'),
     (c || (view === 'gegner' && mode === 'prep')
       ? `<button type="button" class="kr krCo${CO.on ? ' on' : ''}" data-kr="co" aria-pressed="${!!CO.on}" aria-label="${esc(wort)}" title="${esc(wort)}"><span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + t.id))}')" aria-hidden="true"></span><span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
-      : '') +
-      bgKnopf('kr', 'menue') +
-      edKnopf(),
+      : '') + bgKnopf('kr', 'menue'),
   );
   krSetzen($('krVornZ'), bgKnopf('kr', 'menue'));
   // Partie gegen Freunde: „Neue Partie“ und deine anderen Partien stecken hinter dem Pluszeichen (mtNeu).
@@ -77,7 +75,6 @@ $('spKreise').onclick = e => {
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
   if (k === 'neu') return mtNeu();
-  if (k === 'dunkel') return edAuf();
   if (!+k) return;
   pvAnalyse(+k);
   // Zurück geht es in die laufende Partie. Ist noch kein Zug gespielt, gibt es sie noch nicht.

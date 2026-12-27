@@ -1,5 +1,5 @@
 /* ================= Spielen: Bots · Gegner · Plattformen =================
-   Drei Reihen unter der Startkarte statt drei Reitern. Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js).
+   Bis zu fünf Reihen unter der Startkarte statt drei Reitern. Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js).
    Bots: wer zurück ist, dann zuletzt gespielte, dann weitere. Gegner: echte Menschen, die zuletzt gespielten vorn.
    Der Stern rechts im Titel zeigt je Reihe nur die Favoriten (Wunsch von René, 26.12.2026), SPV.nur merkt sich das bis zum Neuladen.
    Plattformen: feste und eigene Links, Reihenfolge und eigene Einträge in HJ.s.plat (gleicht sich mit dem Spielstand ab). */
@@ -54,6 +54,53 @@ const spResTx = (r, me) => {
 const spProfile = key => cpOpen(key, 'over', SPV.back);
 
 /* ---------- Bots ---------- */
+/* ---------- Offene Partien (Wunsch von René, 26.12.2026) ----------
+   Alles, was noch läuft: jede Partie gegen jemanden aus der Nextcloud, Einladungen und die angefangene Botpartie. Zuerst, was auf dich wartet.
+   Ist nichts offen, fehlt die Reihe. */
+// Die Partie, die eben auf dem Brett lag, kennt die App genauer als die zuletzt geladene Liste.
+const spMatches = () =>
+  (Array.isArray(MT.list) ? MT.list : []).filter(Boolean).map(d => (MT.d?.id === d.id ? { ...d, ...MT.d } : d));
+function spResumeCard() {
+  const R = spRaw(),
+    c = R && spOpp(R.c);
+  if (!R || !spOk(c)) return null;
+  const n = R.m.length,
+    ich = (n % 2 ? 'b' : 'w') === R.side,
+    left = R.tc && R.tc !== 'off' && R.ck?.[R.side] != null ? ckFmt(R.ck[R.side]) : '';
+  return {
+    id: 'resume',
+    art: { fen: tdFen('', R.m), flip: R.side === 'b', last: R.m.at(-1) },
+    t: T('today.game', { n: c.n }),
+    tk: c.n,
+    k: ich ? stT(['Du bist am Zug', 'Your move']) : '',
+    hot: true,
+    r: [
+      ich ? stT(['Du bist am Zug', 'Your move']) : spS('{n} ist am Zug', '{n} to move', { n: c.n }),
+      spS('{n}. Zug', 'move {n}', { n: Math.floor(n / 2) + 1 }),
+      left && spS('{t} verbleibend', '{t} left', { t: left }),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    go: spResume,
+  };
+}
+function spOpen() {
+  const wartet = d => (d.status === 'active' ? !!d.myTurn : !!d.canJoin),
+    karte = d => ({
+      id: 'match-' + d.id,
+      art: { fen: tdFen('', d.uci || []), flip: d.my === 'b', last: d.uci?.at(-1) },
+      t: d.oppName || T('mt.open.short'),
+      r: [mtStatus(d), spWhen(d.updated || d.created)].filter(Boolean).join(' · '),
+      k: mtStatus(d),
+      hot: wartet(d),
+      go: () => mtOpen(d.id),
+    }),
+    L = spMatches()
+      .filter(d => d.status === 'active' || (d.status === 'open' && (d.canJoin || d.my)))
+      .sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0)),
+    bot = spResumeCard();
+  return [...L.filter(wartet).map(karte), ...(bot ? [bot] : []), ...L.filter(d => !wartet(d)).map(karte)];
+}
 function spBots(nur) {
   const all = allOpp(),
     L = spLists(),
@@ -65,31 +112,6 @@ function spBots(nur) {
     seen.add(c.id);
     out.push({ id: 'bot-' + c.id, art: spArt(c), t: c.n, r, k, hot, go });
   };
-  // Die laufende Partie steht vorn. Ohne nächsten Gegner zeigt sie schon die Startkachel (spCard).
-  const R = spRaw(),
-    rc = R && spOpp(R.c);
-  if (!nur && R && spOk(rc) && spNext()) {
-    const n = R.m.length,
-      left = R.tc && R.tc !== 'off' && R.ck?.[R.side] != null ? ckFmt(R.ck[R.side]) : '';
-    out.push({
-      id: 'resume',
-      art: { fen: tdFen('', R.m), flip: R.side === 'b', last: R.m.at(-1) },
-      t: T('today.game', { n: rc.n }),
-      tk: rc.n,
-      k: (n % 2 ? 'b' : 'w') === R.side ? stT(['Du bist am Zug', 'Your move']) : '',
-      hot: true,
-      r: [
-        (n % 2 ? 'b' : 'w') === R.side
-          ? stT(['Du bist am Zug', 'Your move'])
-          : spS('{n} ist am Zug', '{n} to move', { n: rc.n }),
-        spS('{n}. Zug', 'move {n}', { n: Math.floor(n / 2) + 1 }),
-        left && spS('{t} verbleibend', '{t} left', { t: left }),
-      ]
-        .filter(Boolean)
-        .join(' · '),
-      go: spResume,
-    });
-  }
   for (const id of due) add(spOpp(id), T('rv.tag'), true, () => rvChallenge(id), T('kz.rematch'));
   for (const k of SP.recent || []) {
     const c = all.find(x => spKey(x) == k),
@@ -123,7 +145,7 @@ async function spPeopleLoad() {
         return [];
       }),
   );
-  if (stgCur() >= 6)
+  if (mtOK())
     jobs.push(
       api('/api/matches')
         .then(l => {
@@ -151,28 +173,27 @@ function spPeople() {
     p.games.push({ r, me, at });
     if (at > p.at) p.at = at;
   };
-  if (stgCur() >= 6)
-    for (const d of Array.isArray(MT.list) ? MT.list : []) {
-      if (!d || (d.status === 'open' && !d.canJoin && !d.my)) continue;
-      const at = d.updated || d.created || 0;
-      if (d.status === 'open') {
-        P.set('open:' + d.id, {
-          k: 'open:' + d.id,
-          src: 'nc',
-          name: d.oppName || T('mt.open.short'),
-          at,
-          match: d,
-          hot: !!d.canJoin,
-        });
-        continue;
-      }
-      const p = person('nc', d.opp || d.oppName, d.oppName);
-      if (d.status === 'active') {
-        if (!p.match || (d.myTurn && !p.match.myTurn)) p.match = d;
-        p.hot = !!p.match.myTurn;
-        if (at > p.at) p.at = at;
-      } else if (d.result) count(p, d.result, d.my, at);
+  for (const d of spMatches()) {
+    if (d.status === 'open' && !d.canJoin && !d.my) continue;
+    const at = d.updated || d.created || 0;
+    if (d.status === 'open') {
+      P.set('open:' + d.id, {
+        k: 'open:' + d.id,
+        src: 'nc',
+        name: d.oppName || T('mt.open.short'),
+        at,
+        match: d,
+        hot: !!d.canJoin,
+      });
+      continue;
     }
+    const p = person('nc', d.opp || d.oppName, d.oppName);
+    if (d.status === 'active') {
+      if (!p.match || (d.myTurn && !p.match.myTurn)) p.match = d;
+      p.hot = !!p.match.myTurn;
+      if (at > p.at) p.at = at;
+    } else if (d.result) count(p, d.result, d.my, at);
+  }
   for (const g of SP.games || []) {
     const name = g.my_color === 'w' ? g.black : g.my_color === 'b' ? g.white : '';
     if (name && SP_SRC[g.source]) count(person(g.source, name, name), g.result, g.my_color, g.played_at || 0);
@@ -186,43 +207,52 @@ function spPersonKey(p) {
 }
 function spFriends(nur) {
   const out = spPeople()
-    .filter(p => !nur || FAVS.has(spPersonKey(p)))
+    // Was noch läuft, steht unter „Offene Partien“. Hier stehen Leute, gegen die schon eine Partie zu Ende ging.
+    .filter(p => p.games?.length && (!nur || FAVS.has(spPersonKey(p))))
     .slice(0, nur ? undefined : SP_PEOPLE)
     .map(p => {
-      const g = p.games?.slice().sort((a, b) => b.at - a.at)[0];
-      const r = p.match
-        ? mtStatus(p.match)
-        : [p.src === 'nc' ? '' : SP_SRC[p.src], g && spResTx(g.r, g.me), g && spWhen(g.at)].filter(Boolean).join(' · ');
+      const g = p.games.slice().sort((a, b) => b.at - a.at)[0];
+      const r = [p.src === 'nc' ? '' : SP_SRC[p.src], spResTx(g.r, g.me), spWhen(g.at)].filter(Boolean).join(' · ');
       return {
         id: 'friend-' + p.k,
         art: { ic: p.src === 'nc' ? 'user' : 'globe', n: (Array.from(p.name || '')[0] || '').toUpperCase() },
         t: p.name,
         r,
-        k: p.match ? '' : g ? spResTx(g.r, g.me) : SP_SRC[p.src],
-        hot: !!p.hot,
-        go: () => {
-          if (p.match) return mtOpen(p.match.id);
-          spProfile(spPersonKey(p));
-        },
+        k: spResTx(g.r, g.me),
+        go: () => spProfile(spPersonKey(p)),
       };
     });
-  // Herausfordern geht nur innerhalb der Nextcloud und ab derselben Stufe wie bisher.
-  if (mtOK() && stgCur() >= 6)
-    out.push({
-      id: 'invite',
-      art: { ic: 'plus' },
-      t: T('sp.invite'),
-      go: () => {
-        MT.newOpen = true;
-        oTab('spiel', 'friends');
-        spRender();
-        window.scrollTo(0, 0);
-        setTimeout(() => $('mtq')?.focus({ preventScroll: true }), 0);
-      },
-    });
+  // Herausfordern geht nur innerhalb der Nextcloud. Die Karte steht immer da, damit die Reihe nie fehlt (Wunsch von René, 26.12.2026).
+  if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
   return out;
 }
+// Suche nach Leuten in der Nextcloud, darunter die laufenden Partien
+function spInvite() {
+  MT.newOpen = true;
+  oTab('spiel', 'friends');
+  spRender();
+  window.scrollTo(0, 0);
+  setTimeout(() => $('mtq')?.focus({ preventScroll: true }), 0);
+}
+/* ---------- Minispiele: dieselben wie in der Reise, hier geht es direkt ans Brett ---------- */
+const spMinis = () =>
+  jrMinis().map(x => ({
+    ...x,
+    go: () => {
+      const back = SPV.back;
+      SPV.back = null;
+      mgStart(x.id.slice(5), {
+        t: T('tab.play'),
+        go: () => {
+          SPV.back = back;
+          goTab('spielen');
+          spReturn();
+        },
+      });
+    },
+  }));
 /* ---------- Plattformen ---------- */
+// Reihenfolge von René, 26.12.2026: Turnier, Lichess, Chess.com, Nextcloud, danach eigene Links, das elektronische Brett und das Plus.
 function spFixed() {
   const out = [
     {
@@ -246,7 +276,7 @@ function spFixed() {
     try {
       const u = new URL(window.__NC.tournament, location.origin);
       u.searchParams.set('lang', LANG);
-      out.push({
+      out.unshift({
         id: 'tournament',
         t: T('tour.title'),
         u: u.href,
@@ -257,6 +287,8 @@ function spFixed() {
     } catch (e) {
       stErr(e);
     }
+  if (window.__NC && mtOK())
+    out.push({ id: 'nextcloud', t: 'Nextcloud', ic: 'cloud', r: T('sp.p.nc'), k: T('kz.nc'), go: spInvite });
   return out;
 }
 // Eigene Einträge kommen aus dem Spielstand. Nur https, sonst entfällt der Eintrag.
@@ -282,7 +314,8 @@ function spPlats() {
         own: true,
       }));
   const all = spFixed().concat(own),
-    o = Array.isArray(S.o) ? S.o : [],
+    // Wer nie selbst geordnet hat, bekommt die neue Reihenfolge. Bis 1.92 speicherte schon ein eigener Link die alte mit.
+    o = Array.isArray(S.o) && !/^lichess,chesscom,tournament(,own\w+)*$/.test(S.o.join()) ? S.o : [],
     at = x => {
       const i = o.indexOf(x.id);
       return i < 0 ? o.length + all.indexOf(x) : i;
@@ -312,7 +345,9 @@ const spPlatCards = () =>
       t: x.t,
       r: x.r,
       k: x.k,
-      go: () => (x.id === 'lichess' && window.__NC ? lgPage() : window.open(x.u, '_blank', 'noopener,noreferrer')),
+      go:
+        x.go ||
+        (() => (x.id === 'lichess' && window.__NC ? lgPage() : window.open(x.u, '_blank', 'noopener,noreferrer'))),
     }))
     .concat({
       id: 'brett',
@@ -520,8 +555,10 @@ function spSide() {
       ];
     };
   const G = [
+    ['spOpen', T('sp.open'), spOpen()],
     reihe('spBots', 'Bots', spBots),
     reihe('spFriends', T('mt.tab'), spFriends),
+    ['spMini', T('jr.mini'), spMinis()],
     ['spPlat', T('sp.plat'), spPlatCards()],
   ];
   const html = G.map(([id, t, items, stern, leer]) => tdGroup(id, t, items, true, '', stern, leer)).join('');
@@ -543,7 +580,7 @@ function spSide() {
         go.get(id)();
         if (SPV.d) tdGrow($('spsetup').querySelector('.spcfg'), a);
         // Seite, Dialog oder fremder Link: Wir sind noch hier, es gibt keinen Rückweg zu merken.
-        else if (view === 'spiel' && SPV.sel && SPV.tab === 'list' && !id.startsWith('friend-')) SPV.back = null;
+        else if (view === 'spiel' && SPV.sel && SPV.tab === 'list' && !/^(friend|match)-/.test(id)) SPV.back = null;
       }),
   );
   el.querySelectorAll('[data-spnur]').forEach(

@@ -7,6 +7,7 @@ const BL = {
   ids: [
     'spKreise',
     'ocard',
+    'spAlt',
     'bdTool',
     'mtTools',
     'mtchat',
@@ -131,7 +132,10 @@ function blLayout() {
   blMeasure(two);
   try {
     const b = $('board');
-    if (b && b.__cg) b.__cg.redrawAll();
+    if (b && b.__cg) {
+      b.__cg.redrawAll();
+      efMalen();
+    }
   } catch (e) {
     stErr(e);
   }
@@ -176,7 +180,10 @@ function bzLayout() {
   document.body.style.setProperty('--zk', k + 'px');
   try {
     const b = $('zboard');
-    if (b && b.__cg) b.__cg.redrawAll();
+    if (b && b.__cg) {
+      b.__cg.redrawAll();
+      efMalen();
+    }
   } catch (e) {
     stErr(e);
   }
@@ -192,6 +199,25 @@ function blQueue() {
   });
 }
 window.addEventListener('resize', blQueue);
+/* Das stehende Brett (trainer.html) scrollt mit, solange jemand darunter tippt oder ein hohes Feld offen ist. Zurück geht es
+   erst, wenn das Brett ohnehin an seinem Platz zu sehen ist. Sonst spränge es über den Knopf, den man gerade antippt. */
+function blFrei() {
+  document.body.classList.add('brettFrei');
+}
+function blTippt() {
+  const e = document.activeElement;
+  return (
+    !!e?.closest?.('.bwrap,.zen.inline') && e.matches('textarea,input:not([type=checkbox],[type=radio],[type=range])')
+  );
+}
+function blHalt() {
+  if (!document.body.classList.contains('brettFrei') || blTippt() || document.querySelector('.bdHoch')) return;
+  const b = [...document.querySelectorAll('.bwrap>.bbox,#zen .zbbox')].find(e => e.offsetParent);
+  if (!b || b.getBoundingClientRect().top >= 0) document.body.classList.remove('brettFrei');
+}
+document.addEventListener('focusin', () => blTippt() && blFrei());
+document.addEventListener('focusout', () => setTimeout(blHalt));
+window.addEventListener('scroll', blHalt, { passive: true });
 try {
   window.visualViewport && window.visualViewport.addEventListener('resize', blQueue);
 } catch (e) {
@@ -221,6 +247,7 @@ try {
   draw = function () {
     const r = d0.apply(this, arguments);
     bdCheck();
+    blHalt();
     return r;
   };
 }

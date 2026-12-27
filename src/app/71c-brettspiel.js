@@ -13,10 +13,12 @@ const EB = {
   sperre: '',
   gedreht: false,
   bauer: new Set(),
+  leer: new Set(),
   licht: '',
   takt: 0,
   worauf: '',
   text: '',
+  fehl: null,
 };
 const EB_RUHE = 500,
   EB_LANG = 2500;
@@ -27,6 +29,16 @@ function ebStellung(fen) {
     .split(' ')[0]
     .replace(/\//g, '')
     .replace(/\d/g, n => '.'.repeat(+n));
+}
+/* Mit dem letzten Zug des Gegners ist die Partie vorbei, auf dem Brett fehlt er aber noch. Er leuchtet wie jeder andere.
+   Das gilt nur für die Partie, in der das Brett eben mitspielte. */
+function ebSchluss() {
+  if (view !== 'spiel' || SPV.sel) return null;
+  const g = mode === 'play' ? game : mode === 'match' ? MT.g : null,
+    id = mode === 'play' ? game : 'freund-' + MT.d?.id;
+  return g?.game_over() && EB.id === id && EB.da
+    ? { id, g, ich: mode === 'play' ? side : MT.d.my, schluss: true }
+    : null;
 }
 // Die laufende Partie, in der das Brett mitspielt. dran: Du darfst jetzt ziehen.
 function ebSpiel() {
@@ -70,6 +82,8 @@ function ebSoll(g, zusatz) {
   for (const [f, p] of wo) s[ebFeldNr(f)] += p;
   return s;
 }
+// Dieses Brett meldet nur, ob ein Feld besetzt ist.
+const ebBlind = ist => ist.includes('?') && !/[a-z]/i.test(ist);
 // Felder, auf denen Brett und Partie sich unterscheiden. „?“ heißt besetzt, ohne zu wissen, womit.
 const ebAnders = (ist, soll) =>
   [...ist].flatMap((p, i) => (soll[i].includes(p) || (p === '?' && soll[i] !== '.') ? [] : [i]));
@@ -80,21 +94,23 @@ function ebZuege(S) {
     return { m, fen: t.fen() };
   });
 }
-/* Was hat der Spieler getan? { zug } fertig gezogen, { fehlt } eine Rochade oder ein Schlagen im Vorübergehen,
+/* Was hat der Spieler getan? { zug } fertig gezogen, { felder, soll } eine Rochade oder ein Schlagen im Vorübergehen,
    bei dem noch eine Figur zu bewegen ist, sonst null. */
 function ebDeuten(S, ist) {
   const n = S.g.history().length,
     dame = z => z.m.promotion === 'q';
   let fehlt = null;
   for (const z of ebZuege(S)) {
+    // Beim Schlagen bleibt das Zielfeld besetzt. Ein Brett ohne Figurenkenntnis zeigt es nur daran, dass es kurz leer war.
+    if (ebBlind(ist) && z.m.flags.includes('c') && !EB.leer.has(ebFeldNr(z.m.to))) continue;
     const a = ebAnders(ist, ebSoll(S.g, z));
     if (!a.length) return { zug: z.m, ruhe: ebTurmZuerst(S, z.m) ? EB_LANG : S.ruhe };
     if (dame(z) && a.length === 1 && a[0] === ebFeldNr(z.m.to) && ist[a[0]] === (S.ich === 'w' ? 'P' : 'p'))
       return { zug: z.m, ruhe: EB_LANG, bauer: n };
     if (/[kqe]/.test(z.m.flags) && a.length <= 2 && ist[ebFeldNr(z.m.to)] !== '.' && ist[ebFeldNr(z.m.from)] === '.')
-      fehlt = a;
+      fehlt = { felder: a, soll: ebSoll(S.g, z) };
   }
-  return fehlt && { fehlt };
+  return fehlt;
 }
 // Der Turm zog zuerst: Das kann noch eine Rochade werden, also länger warten.
 function ebTurmZuerst(S, m) {
@@ -108,7 +124,10 @@ function ebTurmZuerst(S, m) {
         (x.flags.includes('q') && m.from + m.to === 'a' + r + 'd' + r),
     );
 }
-function ebSagen(text) {
+// fehl: was auf dem Bildschirm markiert wird (71e-brettfehler.js). Es kommt und geht mit dem Satz.
+function ebSagen(text, fehl = null) {
+  EB.fehl = fehl;
+  efMalen();
   if (EB.text === text) return;
   EB.text = text;
   $('bsSagt').querySelector('span').textContent = text;
@@ -143,7 +162,7 @@ function ebWarten(worauf, ms, fn) {
   }, ms);
 }
 function ebPruefen() {
-  const S = BG.zustand === 'an' && BG.stellung ? ebSpiel() : null;
+  const S = BG.zustand === 'an' && BG.stellung ? ebSpiel() || ebSchluss() : null;
   if (!S) {
     ebRuhe();
     ebSagen('');
@@ -151,7 +170,16 @@ function ebPruefen() {
     return;
   }
   if (EB.id !== S.id)
-    Object.assign(EB, { id: S.id, da: false, bis: -1, zahl: 0, sperre: '', gedreht: false, bauer: new Set() });
+    Object.assign(EB, {
+      id: S.id,
+      da: false,
+      bis: -1,
+      zahl: 0,
+      sperre: '',
+      gedreht: false,
+      bauer: new Set(),
+      leer: new Set(),
+    });
   // Zurückgenommen: Auf dem Brett steht der Zug noch. Er darf nicht gleich noch einmal gespielt werden.
   const H = S.g.history({ verbose: true }),
     letzter = H[H.length - 1];
@@ -160,19 +188,34 @@ function ebPruefen() {
     EB.da = false;
     for (const i of EB.bauer) if (i >= H.length) EB.bauer.delete(i);
   }
+  if (H.length !== EB.zahl) EB.leer.clear();
   EB.zahl = H.length;
   let ist = BG.stellung;
   const stand = BG.stellung + S.g.fen() + S.dran,
     drehen = s => [...s].reverse().join('');
   let soll = ebSoll(S.g);
-  // Liegt das Brett andersherum, passt die Stellung erst gedreht. Das zeigt sich beim Aufbauen.
-  if (!EB.da) {
+  // Liegt das Brett andersherum, passt die Stellung erst gedreht. Das zeigt sich beim Aufbauen, wenn es die Figuren kennt.
+  if (!EB.da && !ebBlind(ist)) {
     const a = ebAnders(ist, soll).length,
       b = ebAnders(drehen(ist), soll).length;
     EB.gedreht = b < a && b <= 4;
   }
   if (EB.gedreht) ist = drehen(ist);
   let falsch = ebAnders(ist, soll);
+  if (ebBlind(ist)) {
+    for (const i of falsch) if (ist[i] === '.') EB.leer.add(i);
+    // Schlägt der Gegner, sieht das Feld danach aus wie vorher. Nachgestellt ist es erst, wenn deine Figur wirklich weg war.
+    const ziel = letzter && ebFeldNr(letzter.to);
+    if (
+      !falsch.length &&
+      EB.da &&
+      EB.bis < H.length &&
+      letzter?.color !== S.ich &&
+      letzter.flags.includes('c') &&
+      !EB.leer.has(ziel)
+    )
+      falsch = [ziel];
+  }
   // Der Gegner wandelt um und auf dem Brett bleibt der Bauer stehen: Das zählt.
   if (falsch.length === 1 && letzter?.promotion && bgFeld(falsch[0]) === letzter.to && /p/i.test(ist[falsch[0]])) {
     EB.bauer.add(H.length - 1);
@@ -182,6 +225,7 @@ function ebPruefen() {
     EB.da = true;
     EB.bis = H.length;
     EB.sperre = '';
+    EB.leer.clear();
     ebRuhe();
     if (S.warnung && letzter) return ebWarnen(letzter);
     ebSagen('');
@@ -223,22 +267,41 @@ function ebPruefen() {
     ebSagen(T('bs.nach', { m: de(letzter.san) + ' (' + letzter.from + ' → ' + letzter.to + ')' }));
     return ebLicht(nach);
   }
+  // Nach der Partie räumst du auf. Dazu gibt es nichts zu sagen.
+  if (S.schluss) {
+    ebRuhe();
+    ebSagen('');
+    return ebLicht([]);
+  }
   // Fehlen nur Figuren, hält sie jemand in der Hand, etwa beim Schlagen. Dazu gibt es nichts zu sagen.
-  if (EB.da && falsch.every(i => ist[i] === '.') && falsch.length <= 3) {
+  // Wird gerade eine falsche Figur umgestellt, bleibt ihr Ziel markiert.
+  if (EB.da && !EB.fehl && falsch.every(i => ist[i] === '.') && falsch.length <= 3) {
     ebRuhe();
     ebSagen('');
     return ebLicht([]);
   }
   const melden = () => {
-    const F = d?.fehlt || falsch;
-    ebSagen(F.length > 6 ? T('bs.auf') : T(d?.fehlt ? 'bs.noch' : 'bs.falsch', { f: F.map(bgFeld).sort().join(', ') }));
+    const F = d?.felder || falsch,
+      ziel = d?.soll || soll,
+      bild = ebStellung(S.g.fen()),
+      P = efPaare(F, ist, ziel),
+      // Hat jede falsche Figur ihr Feld und fehlt sonst keine, sagt der Satz den Weg.
+      um = P.paare.length && P.paare.length === P.falsch.length && P.paare.length === P.ziele.length;
+    ebSagen(
+      F.length > 6
+        ? T('bs.auf')
+        : um && !d?.felder
+          ? T('bs.um', { m: P.paare.map(([a, b]) => efName(ist[a], bgFeld(a)) + ' → ' + bgFeld(b)).join(', ') })
+          : T(d?.felder ? 'bs.noch' : 'bs.falsch', { f: F.map(bgFeld).sort().join(', ') }),
+      { ...P, ist, soll: ziel, bild, offen: !!d?.felder },
+    );
     ebLicht(F);
   };
-  // Beim Aufbauen sofort zeigen, was fehlt. Mitten im Zug erst, wenn eine Weile nichts mehr geschieht.
-  if (!EB.da) {
+  // Beim Aufbauen sofort zeigen, was fehlt. Mitten im Zug erst, wenn eine Weile nichts mehr geschieht. Steht der Hinweis schon da, geht er mit.
+  if (!EB.da || EB.fehl) {
     ebRuhe();
     melden();
-  } else ebWarten('mahnen ' + stand, d?.fehlt ? EB_RUHE : EB_LANG, melden);
+  } else ebWarten('mahnen ' + stand, d?.felder ? EB_RUHE : EB_LANG, melden);
 }
 // Der Trainer rät, deinen Zug zurückzunehmen: Woher und wohin leuchten, bis du dich entscheidest.
 function ebWarnen(m) {
@@ -297,6 +360,7 @@ BG.hoeren((art, x) => {
     const r = d0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
     ebWach();
+    edOben();
     edMalen();
     return r;
   };
@@ -305,6 +369,7 @@ BG.hoeren((art, x) => {
     const r = v0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
     ebWach();
+    edOben();
     return r;
   };
 }
