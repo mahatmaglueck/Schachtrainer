@@ -716,3 +716,5 @@ body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){d
 /* Der König steht in den Weltmeisterbildern rechts. Auf seiner eigenen Seite ist das Bild schon sein Porträt. */
 .tdCard[data-prcard=like] .tdPic{background-position:86% 12%}.prScene.cp-wc .prPic{display:none}
 @media(max-width:630px){.prHead.prScene:after{background:linear-gradient(90deg,var(--art-grey12a205),transparent 82%),linear-gradient(0deg,var(--art-grey12a205) 6%,transparent 70%)}}
+/* Niedriges Handy: Bild, Spruch und „Das hast du geschafft“ bleiben zusammen auf einem Bildschirm. */
+@media(max-width:630px) and (max-height:720px){.prHead.prScene{min-height:0;align-items:center;padding-block:var(--sp-2) 0}}

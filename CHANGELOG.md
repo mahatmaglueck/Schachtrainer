@@ -6,6 +6,7 @@
 - Alle 23 Weltmeister von Steinitz bis Sindarov stehen jetzt in der Großmeisterliste und in der Suche, auch die, die in der FIDE-Liste fehlen. Jeder hat eine eigene Seite: oben der Überblick, darunter je Wettkampf eine Reihe mit allen Partien, der neueste zuerst.
 - Weltmeister nachbauen: Aus ihren WM-Partien entsteht ein Gegner, der eröffnet wie sie. Dafür braucht der Server die Engine in Version 1.95.5.
 - Dein Profil hat einen Kopf wie „Heute“: erst mit dem Helden der Geschichte, später mit dem Bild deines Weltmeisters. Hast du in der Nextcloud ein eigenes Profilbild, steht es davor.
+- Behoben: Beim Nachspielen stand bei einem Angriff auf mehrere Figuren „why.forkFrom“ statt eines Satzes.
 
 ## 1.95.4 – 2026-12-27
 
