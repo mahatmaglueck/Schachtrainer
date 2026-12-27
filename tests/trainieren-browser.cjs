@@ -1,6 +1,6 @@
 /* „Trainieren“ im echten Browser: eine Empfehlung, drei Karten zur Wahl, alle Übungen auf eigener Seite, Rückweg zur selben Karte. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {alleUebungen,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function train(browser,out){
  const runs=[];for(const s of [[320,568],[390,844],[768,1024],[1280,800]])for(const theme of ['light','dark'])runs.push([...s,theme,'de'])
  runs.push([320,568,'light','ru'])
@@ -9,7 +9,7 @@ module.exports=async function train(browser,out){
   const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=lang+' '+width
   p.setDefaultTimeout(8000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   const card=id=>p.locator(`#trAllW [data-td="${id}"]`),ids=g=>p.locator(`#${g} [data-td]`).evaluateAll(b=>b.map(x=>x.dataset.td)),small=id=>card(id).locator('small').innerText()
-  const main=()=>p.locator('#sw [data-v="train"]').click(),all=()=>p.locator('#trAll').click(),train=async()=>{await main();await all();await p.locator('#trainingFree').waitFor()},picks=()=>p.locator('#trPick [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td.slice(5)))
+  const main=()=>p.locator('#sw [data-v="train"]').click(),all=()=>alleUebungen(p),train=async()=>{await main();await all();await p.locator('#trainingFree').waitFor()},picks=()=>p.locator('#trPick [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td.slice(5)))
   const shot=n=>out&&p.screenshot({path:path.join(out,`trainieren-${n}-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
   const bad=()=>p.evaluate(()=>{
    const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
@@ -23,13 +23,13 @@ module.exports=async function train(browser,out){
    // 1 · Ohne Daten: keine leere Reihe, die Lernprobe hat Vorrang, jede Karte sagt, worum es geht
    await main();assert.equal(await p.locator('.trStart #lpProbe').count(),1);assert.equal(await p.locator('#lpProbe').count(),1)
    // Wer neu ist, hat drei Karten zur Wahl, nichts Schweres. Alles Übrige ist einen Tipp entfernt und nicht gesperrt.
-   assert.deepEqual(await picks(),['free-taktik','lpStart','classRule']);assert.equal(await p.locator('#today .tdCard').count(),3);assert.equal(await p.locator('#trainingFree').count(),0);assert.equal(await p.locator('#today .btn.pri').count(),1);assert.ok(await p.locator('#trPick .tdCard').evaluateAll(c=>c.every(x=>x.getBoundingClientRect().right<=innerWidth+1)),'Ohne Wischen')
+   assert.deepEqual(await picks(),['free-taktik','lpStart','classRule']);assert.equal(await p.locator('#today .tdCard:not(#trAllW *)').count(),3);assert.equal(await p.locator('#trainingFree').count(),width>850?1:0,'Am Rechner steht alles offen da');assert.equal(await p.locator('#today .btn.pri').count(),1);assert.ok(await p.locator('#trPick .tdCard').evaluateAll(c=>c.every(x=>x.getBoundingClientRect().right<=innerWidth+1)),'Ohne Wischen')
    assert.deepEqual(await bad(),[],'Neu bei '+at);await shot('neu');await all();await p.locator('#trainingFree').waitFor();assert.equal(await p.locator('#trAllW .stgl').count(),0)
    assert.deepEqual(await p.locator('#trainingFree .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['trGames','trTactics','trPhases','trRules'])
    assert.ok(await p.locator('#trAllW .tdCard').evaluateAll(c=>c.every(x=>x.querySelector('small')?.textContent.trim())))
    assert.deepEqual(await bad(),[],'Leer bei '+at);await shot('leer')
    // Zurück führt zum Einstieg
-   assert.equal(await p.locator('#trAll').getAttribute('aria-expanded'),'true');assert.equal(await p.evaluate(()=>SEITEN.stack.length),0,'Keine neue Seite');assert.ok(await p.locator('#trPick').isVisible());{const y=await p.evaluate(()=>scrollY);await p.locator('#trAll').click();assert.equal(await p.locator('#trainingFree').count(),0);assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelector('#trAll').getAttribute('aria-expanded'),document.querySelector('#trAllW').hidden]),['trAll','false',true]);assert.equal(await p.locator('#trAll~:not(#trAllW)').count(),0,'Darunter steht kein weiterer Link')}
+   assert.equal(await p.locator('#trAll').getAttribute('aria-expanded'),'true');assert.equal(await p.evaluate(()=>SEITEN.stack.length),0,'Keine neue Seite');assert.ok(await p.locator('#trPick').isVisible());if(p.viewportSize().width>850)assert.ok(!await p.locator('#trAll').isVisible(),'Am Rechner ist alles offen, ohne Zeile zum Aufklappen');else{const y=await p.evaluate(()=>scrollY);await p.locator('#trAll').click();assert.equal(await p.locator('#trainingFree').count(),0);assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelector('#trAll').getAttribute('aria-expanded'),document.querySelector('#trAllW').hidden]),['trAll','false',true]);assert.equal(await p.locator('#trAll~:not(#trAllW)').count(),0,'Darunter steht kein weiterer Link')}
    // 2 · Mit Daten: Fälliges steht vorn, am längsten Fälliges zuerst. Zahlen stammen aus dem gespeicherten Stand.
    await p.evaluate(()=>{
     const D=864e5,now=Date.now(),lm={}
@@ -42,7 +42,7 @@ module.exports=async function train(browser,out){
    })
    await main()
    // Drei Stufen: Fälliges steht in „Heute“, hier oben nur Zusätzliches. Den Lernpfad bekommt, wer eine Eröffnung begonnen hat.
-   assert.deepEqual(await picks(),['free-taktik','lernpfad','lpStart']);assert.equal(await p.locator('.trAdvice [data-td=advice]').count(),1);assert.equal(await p.locator('#today [data-td*=line-],#today [data-td*=study-hold]').count(),0,'Oben nichts Fälliges')
+   assert.deepEqual(await picks(),['free-taktik','lernpfad','lpStart']);assert.equal(await p.locator('.trAdvice [data-td=advice]').count(),1);assert.equal(await p.locator('#today :is([data-td*=line-],[data-td*=study-hold]):not(#trAllW *)').count(),0,'Oben nichts Fälliges')
    assert.ok(await p.evaluate(()=>{const x=tdPlan().tasks.filter(t=>t.action==='opening').map(t=>'line-'+t.lesson.rep),k=tdFaellig(tdPlan().tasks).acts.map(a=>a.t);return[0,1].every(i=>x.includes('line-'+i)||k.includes(trRaw(REP[i].line.name)))}),'Beide Eröffnungen stehen in „Heute“')
    assert.equal(await p.locator('.trStart #lpProbe').count(),0,'Fälliges geht vor');assert.equal(await p.locator('#lpProbe,.trMore').count(),0)
    assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung');assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
@@ -93,7 +93,7 @@ module.exports=async function train(browser,out){
    // 5 · Eine Erinnerung hat Vorrang vor der Lernprobe. Rivalen führen zu ihrer Karte.
    await p.evaluate(()=>{const s=lpLoad();s.minutes=0;lpStore(s);return bellGo('goalhold')})
    assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelectorAll('#today .btn.pri').length,!!document.querySelector('.trMore')]),['bellPractice',1,false])
-   if(await p.locator('#trainingFree').isVisible())await all()
+   if(width<=850&&await p.locator('#trainingFree').isVisible())await p.locator('#trAll').click()
    assert.deepEqual(await bad(),[],'Erinnerung bei '+at)
    await p.locator('#bellPractice').click();await p.waitForFunction(()=>view==='study');await p.locator('#trainingBack').click();assert.equal(await p.locator('#bellPractice').count(),0)
    await p.evaluate(()=>{HJ.s.riv={kai:{lv:0,next:1}};return bellGo('rivalkai')})

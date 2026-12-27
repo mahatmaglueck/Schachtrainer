@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("8989a914f9");
+mehrPasst("c1d054c8ba");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -7357,7 +7357,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.14', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.15', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7368,7 +7368,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.14';
+const draft = fen + '\n' + move + '\n1.95.15';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -7868,12 +7868,9 @@ return {
 id: 'clock',
 art: biEnd(fen),
 t: saved ? trRaw('Partie fortsetzen') : trRaw(setup.label),
-r:
-(saved ? trRaw(setup.label) : T(setup.fen.includes(' w ') ? 'own.white' : 'own.black')) +
-' · ' +
-setup.seconds / 60 +
-'+' +
-setup.inc,
+r: saved
+? trRaw(setup.label)
+: T(setup.fen.includes(' w ') ? 'own.white' : 'own.black') + ' · ' + setup.seconds / 60 + '+' + setup.inc,
 go: () => {
 const x = timedRead() || { ...setup, w: setup.seconds * 1000, b: setup.seconds * 1000, moves: [] };
 timedEnd = { x, me: new Chess(x.fen).turn(), last: Date.now(), result: '' };
@@ -10300,7 +10297,7 @@ makeBot(D.c?.plat ? D.c.site : 'chesscom', D.c?.plat ? D.n : D.acc);
 return;
 }
 guard(async () => {
-if (view === 'training') TR.back = { td: 'free-gegner', y: window.scrollY, all: TR.offen, cp: D.key };
+if (view === 'training') TR.back = { td: 'free-gegner', y: window.scrollY, all: trOffen(), cp: D.key };
 ls.set('ot-gegner', D.c.id);
 ls.set('ot-usub', 'gegner');
 setView('gegner');
@@ -10385,8 +10382,8 @@ cards: prCardList([
 T('pr.strength'),
 ext.map(([n, r]) => prRow(n, String(r.r || r))).join('') +
 (sk.kpi && sk.kpi.a !== '–' ? prRow(T('pr.acc'), sk.kpi.a + ' %', +sk.kpi.a) : ''),
-sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? 'Elo' : T('pr.none.yet'),
-{ ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : hjEloShown() || '' },
+sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? trRaw('Verlauf') : T('pr.none.yet'),
+{ ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : '' },
 () => [$('tvBreakdown'), $('tvrate')],
 ],
 ...chpCard(CHP.me, true),
@@ -10588,8 +10585,7 @@ month: 'long',
 }),
 }),
 );
-else if (games)
-add('games', games, T(games === 1 ? 'grow.games1' : 'grow.games'), hjEloShown() ? 'Elo ' + hjEloShown() : '');
+else if (games) add('games', games, T(games === 1 ? 'grow.games1' : 'grow.games'), '');
 const chapters = HCH.filter(hjChDone);
 if (chapters.length)
 add('story', chapters.length, T(chapters.length === 1 ? 'grow.story1' : 'grow.story'), HL(chapters.at(-1), 't'));

@@ -36,12 +36,10 @@ function timedTile() {
     id: 'clock',
     art: biEnd(fen),
     t: saved ? trRaw('Partie fortsetzen') : trRaw(setup.label),
-    r:
-      (saved ? trRaw(setup.label) : T(setup.fen.includes(' w ') ? 'own.white' : 'own.black')) +
-      ' · ' +
-      setup.seconds / 60 +
-      '+' +
-      setup.inc,
+    // Neben dem Namen des Endspiels ist auf der Karte kein Platz für die Bedenkzeit. Sie läuft ohnehin schon.
+    r: saved
+      ? trRaw(setup.label)
+      : T(setup.fen.includes(' w ') ? 'own.white' : 'own.black') + ' · ' + setup.seconds / 60 + '+' + setup.inc,
     go: () => {
       const x = timedRead() || { ...setup, w: setup.seconds * 1000, b: setup.seconds * 1000, moves: [] };
       timedEnd = { x, me: new Chess(x.fen).turn(), last: Date.now(), result: '' };

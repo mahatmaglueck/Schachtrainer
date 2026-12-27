@@ -1,6 +1,6 @@
 /* Weltmeisterschaften: Karte unter „Trainieren“, Liste nach Zeiten, Partien, Nachspielen und zurück an dieselbe Stelle. Die Partien hier sind erfunden. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {alleUebungen,server,seed}=require('./browser-fixture.cjs')
 const E=[{id:'worldchamp2024',y:'2024',g:2,p:2,two:[['Sieger, Anna',7.5],['Zweiter, Bodo',6.5]]},{id:'fidechamp1998',y:'1997–1998',g:95,p:98},{id:'worldchamp1972',y:'1972',g:1,p:2,two:[['Alt, A',0.5],['Neu, B',0]]},{id:'worldchamp1886',y:'1886',g:1,p:2,two:[['Früh, C',10],['Spät, D',10]]}]
 const G=(n,r='1-0')=>({w:'Sieger, Anna',b:'Zweiter, Bodo',r,d:'2024.??.??',n:String(n),e:'C50',s:'e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6'})
 module.exports=async function weltmeister(browser,out){
@@ -14,7 +14,7 @@ async function seite(browser,width,height,lang,nc){
  await p.route('**/frame*',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replace('"rt":"test"','"rt":"test",'+JSON.stringify(nc).slice(1,-1))})})
  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);return{p,errors}
 }
-const karte=async p=>{await p.locator('#sw [data-v=train]').click();await p.locator('#trAll').click();await p.locator('#trPhases [data-td=lernpfad]').waitFor();return p.locator('#trPhases [data-td=wm]')}
+const karte=async p=>{await p.locator('#sw [data-v=train]').click();await alleUebungen(p);await p.locator('#trPhases [data-td=lernpfad]').waitFor();return p.locator('#trPhases [data-td=wm]')}
 async function one(browser,out,width,height,lang){
  const at=' bei '+lang+' '+width,{p,errors}=await seite(browser,width,height,lang,{wm:59});let kaputt=true
  const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),shot=x=>out&&p.screenshot({path:path.join(out,`weltmeister-${x}-${lang}-${width}.png`),fullPage:true})

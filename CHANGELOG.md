@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.95.15 – 2026-12-28
+
+- **Besser lesbar am Handy**: Sätze sind größer. Ganz kleine Schrift gibt es nur noch für kurze Angaben.
+- **Eine Art Überschrift**: Auf jeder Unterseite steht zuerst die Überschrift, immer in derselben Schrift. „Meine Partien“ beginnt jetzt oben.
+- **Der goldene Ring heißt „an“**: Er steht nicht mehr für „offen“ oder für die Stelle, an der die Tastatur gerade ist.
+- **Heute**: Rechts schaut kein halber Bildstreifen mehr herein. Der Name deines Trainers lässt sich leichter antippen.
+- **Profil**: Deine Elo steht nur noch einmal da, ganz oben. Geübte Tage sind braun statt grün.
+- **Am Rechner**: „Trainieren“ und „Spielen“ nutzen die ganze Breite. Alle Übungen stehen dort gleich offen.
+
 ## 1.95.14 – 2026-12-27
 
 - **Aufgeräumt unter jedem Brett**: Statt bis zu elf Zeichen stehen dort nur noch höchstens drei Knöpfe, jeder mit einem Wort darunter, dazu der goldene. Alles andere findest du unter **Mehr** als Liste mit Wörtern: Teilen, Notizen, frühere Partien, Trainer, elektronisches Brett, Remis und Aufgeben. Das gilt an allen Brettern, am Handy und am Rechner.

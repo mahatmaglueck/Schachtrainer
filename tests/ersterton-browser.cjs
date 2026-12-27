@@ -1,7 +1,7 @@
 /* Der erste Satz ist zu hören, auch auf iPhone und iPad. Dort darf ein Audio-Element erst dann von selbst sprechen,
    wenn play() einmal direkt in touchend oder click lief. pointerup zählt nicht. Der Test stellt diese Regel nach. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {alleUebungen,server,seed}=require('./browser-fixture.cjs')
 function ios(){
  const echt=HTMLMediaElement.prototype.play,L=window.__laut=[];let tipp=false
  for(const t of ['touchend','click']){addEventListener(t,e=>{if(e.isTrusted){tipp=true;setTimeout(()=>{tipp=false})}},true);addEventListener(t,()=>{tipp=false})}
@@ -21,7 +21,7 @@ module.exports=async function firstVoice(browser,out){
    const load=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent('{"sound":"0","voices":"1"}'));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);assert.equal(await p.evaluate(()=>vlCoachOn()),true)}
    const laut=()=>p.evaluate(()=>__laut.slice())
    // 1 · App öffnen, Lernkarten antippen: Schon die erste Karte spricht, ohne noch eine Berührung.
-   await load();await p.evaluate(()=>goTab('train'));await p.locator('#trAll').tap();await p.locator('#trAllW [data-td=lpStart]').tap();await p.waitForFunction(()=>Object.keys(VLB.seen).length)
+   await load();await p.evaluate(()=>goTab('train'));await alleUebungen(p);await p.locator('#trAllW [data-td=lpStart]').tap();await p.waitForFunction(()=>Object.keys(VLB.seen).length)
    await p.waitForFunction(()=>__laut.some(x=>x!=='zu früh'),null,{timeout:4000}).catch(()=>{});const L=await laut();assert.ok(L.length&&!L.includes('zu früh'),'Die erste Karte spricht sofort'+at+': '+JSON.stringify(L));if(out)await p.screenshot({path:path.join(out,`ersterton-${width}-${theme}.jpg`),quality:84})
    // 2 · Spricht jemand, bevor du etwas berührt hast, holt die erste Berührung den Satz nach. Genau einmal.
    await load();await p.evaluate(()=>{goTab('spielen');spStart(spOpp('lotte'),'w','off');SP.say=SAY_CHAR.lotte.start[0];draw()});await p.waitForFunction(()=>__laut.includes('zu früh'));assert.deepEqual((await laut()).filter(x=>x!=='zu früh'),[])

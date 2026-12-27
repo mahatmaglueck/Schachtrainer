@@ -301,7 +301,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - **Keine Knöpfe auf den Karten von „Heute“** (Entscheidung von René, 26.12.2026). Jede Meldung ist gleich gebaut (`tdRowHTML`): Gesicht, wer spricht, Titel, eine Angabe und ein Satz.
 - **Handy, bis 850 px: ein Feed** (Entscheidung von René, 26.12.2026, `tdFeedPaint`). Jede Meldung ist eine eigene weiße Karte mit wenig Abstand. **Alle Karten sind gleich hoch und gleich gebaut:** Gesicht, daneben: wer und rechts wann (oder eine Angabe), Titel, ein Satz in höchstens zwei Zeilen. Langes wird gekürzt. Die kleinen Kacheln sind genauso hoch wie die Karten, deshalb springt beim Öffnen nichts (Wunsch von René, 26.12.2026). Keine Gruppenüberschriften. Auf einem Handy mit 390 px sind mindestens fünf Meldungen ohne Blättern zu sehen. Die Begrüßung behält ihre volle Höhe.
 - **Das Neueste steht oben** (`tdRang`): erst was gerade passiert ist, neueste zuerst (Zug eines Freundes, Rätsel von Freunden, Neues), dann was heute dran ist (Training, Tagesrätsel, Kalendertag, Episode), dann was Zeit hat (angefangene Partie, Wochenziel, Reise). **Herausforderungen kommen zuletzt** (Entscheidung von René, 27.12.2026): erst Einladungen und Revanchen, ganz am Ende die Weltmeister. Am Rechner gilt dieselbe Reihenfolge der Gruppen. Zeiten nur, wo es eine echte gibt (`tdAgo`).
-- Am rechten Rand sitzt ein kleiner Pfeil (`.tdMore`). Er oder Wischen holt die kleine Kachel, und die startet (`#tdgo` beim Training). Sie bleibt immer eine Kachel: Bild oben, darunter Befehl und Angabe, hochkant wie die Karten auf den anderen Seiten, nie breiter als hoch und nie ein Streifen. Geschlossen sieht man nur ihren Rand. Noch ein Tipp schiebt sie wieder weg. Ein Tipp auf die Karte tut dasselbe wie der Pfeil. Der Fokus landet auf dem Pfeil, solange die Kachel verdeckt ist (`tdStart`).
+- Am rechten Rand sitzt ein kleiner Pfeil (`.tdMore`). Er oder Wischen holt die kleine Kachel, und die startet (`#tdgo` beim Training). Sie bleibt immer eine Kachel: Bild oben, darunter Befehl und Angabe, hochkant wie die Karten auf den anderen Seiten, nie breiter als hoch und nie ein Streifen. Geschlossen sieht man nichts von ihr. Noch ein Tipp schiebt sie wieder weg. Ein Tipp auf die Karte tut dasselbe wie der Pfeil. Der Fokus landet auf dem Pfeil, solange die Kachel verdeckt ist (`tdStart`).
 - **Rechner, ab 851 px:** dieselben Meldungen als Bildkachel, die Befehle stehen offen daneben, der erste in Akzentfarbe. Diese Ansicht erscheint nie am Handy. Nur die Darstellung unterscheidet sich, der Inhalt ist derselbe.
 - Die übrigen offenen Aufgaben des Tages folgen als weitere Kacheln.
 - Daneben die Restdauer (`tdMinsLeft`): Summe der offenen `min`, angefangene Taktik anteilig nach `target`/`solved`, einmal aufgerundet. Bei unbekannter Dauer keine Schätzung, nach Abschluss keine Dauer.
@@ -560,6 +560,17 @@ Das Bild der offenen Szene bleibt oben stehen (`.mitB`), der Text gleitet dahint
 - Gesucht wird nach Namen **und** Herstellerkennung (`hersteller`), weil manche Bretter ihren Namen nicht mitsenden. Der zweite Tipp nach einem Abbruch sucht ganz ohne Filter. Ob das gewählte Gerät ein Brett ist, entscheiden seine Dienste, nicht sein Name.
 - Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst fehlt der Knopf, und die Kachel erklärt, was zu tun ist.
 
+### Feinschliff (Entscheidung von René, 27.12.2026)
+
+- **Unterseiten beginnen mit ihrer Überschrift**, vor jedem Bild, in `--font-story` und `--fs-page`. Abschnitte darunter tragen dieselbe Schrift eine Stufe kleiner, nie Großbuchstaben.
+- **Der goldene Ring heißt „an“**, sonst nichts. Offen (`aria-expanded`) zeigt eine Fläche in `--acc-soft`, der Tastaturfokus eine Linie in `--ink`, auf Bildern in der Schriftfarbe. Der nächste Schritt einer Liste liegt auf `--acc-soft`.
+- **Jede Zahl steht einmal.** Die eigene Elo gehört in den Profilkopf.
+- **Nichts schaut halb herein.** Im Feed von „Heute“ sieht man von der kleinen Kachel erst etwas, wenn man sie holt.
+- **Am Rechner stehen die Reihen von „Trainieren“ und „Spielen“ nebeneinander**, jede so breit wie ihre Karten, zusammen so breit wie der Kopf. Auf „Spielen“ folgen die Plattformen dort direkt auf die Gegner. Die Karten behalten ihre Größe. „Alle Übungen“ sind dort immer offen (`trOffen`), die Zeile zum Aufklappen gibt es nur am Handy.
+- Grün gehört nicht zum Design, auch nicht für geübte Tage.
+
+Geprüft in `tests/feinschliff-browser.cjs`.
+
 ### Verlauf und Stärken im Profil
 
 - Woche, Kurven, Stärken und Fortschritte stehen zusammen in der Karte „Verlauf“. Die sieben lokalen Kalendertage einschließlich heute verwenden dieselbe Quelle wie der Trainingskalender. Haken zeigen Aktivität, keine Spielstärke. Eine Kurve braucht zwei Messpunkte. Elo umfasst bis zu 40 Partien, Genauigkeit bis zu zwölf erfasste Wochen, Taktik bis zu 90 erfasste Tage. Start- und Endwert, Zeitraum und Details bleiben lesbar. Ohne Vergleichswerte folgt ein Hinweis, wie der erste Vergleich entsteht.
@@ -686,7 +697,7 @@ Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemein
 
 ## 3. Grundwerte und Sprache
 
-- Gold (`--action` mit `--action-ink`) kennzeichnet die sichtbare Hauptaktion einer Gruppe. Braun im hellen und der warme Akzent im dunklen Schema (`--acc`) kennzeichnen Auswahl, Fokus, Symbole und Kurven. Nebenabenteuer und gleichwertige Alternativen bleiben neutral.
+- Gold (`--action` mit `--action-ink`) kennzeichnet die sichtbare Hauptaktion einer Gruppe. Braun im hellen und der warme Akzent im dunklen Schema (`--acc`) kennzeichnen Auswahl, Symbole und Kurven, der Tastaturfokus trägt `--ink`. Nebenabenteuer und gleichwertige Alternativen bleiben neutral.
 - `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Am Anfang stehen `-apple-system` für Safari und `BlinkMacSystemFont` für Chrome am Mac, beide sind nötig. Die Liste nennt feste Schriften vor `system-ui`: Unter Linux wäre das oft eine sehr breite Schrift, mit der Kacheltitel drei Zeilen bräuchten. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
 
 Die gemeinsame Quelle ist der Abschnitt „Designsystem“ in [trainer.html](../src/trainer.html). Der Build übernimmt die Grundwerte auch für die Turnierseite.
@@ -694,7 +705,7 @@ Die gemeinsame Quelle ist der Abschnitt „Designsystem“ in [trainer.html](../
 | Eigenschaft | Vorgaben |
 |---|---|
 | Schrift | `--fs-xs` 12, `--fs-s` 14, `--fs-m` 16, `--fs-l` 18, `--fs-xl` 22, `--fs-2xl` 28, `--fs-3xl` 34 px |
-| Hierarchie | Begrüßung 3xl, Seite 2xl, Abschnitt xl, Kartentitel l, Text m, Zusatz s, Beschriftung xs |
+| Hierarchie | Begrüßung 3xl, Seite 2xl, Abschnitt xl, Kartentitel l, Text m, Zusatz s, Beschriftung xs. Ganze Sätze sind auch am Handy mindestens `--fs-s` groß, `--fs-xs` gehört kurzen Angaben |
 | Gewicht | `--fw-r`, `--fw-m`, `--fw-b`, `--fw-x` |
 | Abstände | `--sp-1` bis `--sp-6` für 4, 8, 12, 16, 24 und 32 px |
 | Rundungen | `--r-xs`, `--r-s`, `--r-m`, `--r-l`, `--r-xl`, `--r-pill` |

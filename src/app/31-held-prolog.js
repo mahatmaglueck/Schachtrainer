@@ -647,7 +647,7 @@ function hjRenderCh(el, c) {
   const lesen = c.steps.find(s => HJ.read === s.k) || (a && c.steps.find(s => s.k === a.k)),
     kopf = hjImg(c.steps[0].k, c.ico, c.g, 'big'),
     bild = lesen === c.steps[0] ? `<div class="mitB">${kopf}</div>` : kopf;
-  let h = `${pgBack('id="hjback"', HJ.diary ? T('journey.diary') : T('tab.hero'))}${bild}<p class="hjact">${esc(HL(c, 'act'))} · ${c.side ? esc(hjSideLbl(c)) : HJT('chapter') + ' ' + (HCH.indexOf(c) + 1)}</p><h2 class="hjtitle">${esc(HL(c, 't'))}</h2>${hjChapterSkills(c)}`;
+  let h = `${pgBack('id="hjback"', HJ.diary ? T('journey.diary') : T('tab.hero'))}<p class="hjact">${esc(HL(c, 'act'))} · ${c.side ? esc(hjSideLbl(c)) : HJT('chapter') + ' ' + (HCH.indexOf(c) + 1)}</p><h2 class="hjtitle">${esc(HL(c, 't'))}</h2>${bild}${hjChapterSkills(c)}`;
   c.steps.forEach(s => {
     const done = HJ.s.done[s.k],
       cur = a && a.k == s.k,

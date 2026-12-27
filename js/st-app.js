@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '8989a914f9') return;
+if (bau === 'c1d054c8ba') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -14085,7 +14085,7 @@ const a = c.side ? hjSideActive(c) : hjActive();
 const lesen = c.steps.find(s => HJ.read === s.k) || (a && c.steps.find(s => s.k === a.k)),
 kopf = hjImg(c.steps[0].k, c.ico, c.g, 'big'),
 bild = lesen === c.steps[0] ? `<div class="mitB">${kopf}</div>` : kopf;
-let h = `${pgBack('id="hjback"', HJ.diary ? T('journey.diary') : T('tab.hero'))}${bild}<p class="hjact">${esc(HL(c, 'act'))} · ${c.side ? esc(hjSideLbl(c)) : HJT('chapter') + ' ' + (HCH.indexOf(c) + 1)}</p><h2 class="hjtitle">${esc(HL(c, 't'))}</h2>${hjChapterSkills(c)}`;
+let h = `${pgBack('id="hjback"', HJ.diary ? T('journey.diary') : T('tab.hero'))}<p class="hjact">${esc(HL(c, 'act'))} · ${c.side ? esc(hjSideLbl(c)) : HJT('chapter') + ' ' + (HCH.indexOf(c) + 1)}</p><h2 class="hjtitle">${esc(HL(c, 't'))}</h2>${bild}${hjChapterSkills(c)}`;
 c.steps.forEach(s => {
 const done = HJ.s.done[s.k],
 cur = a && a.k == s.k,
@@ -26664,6 +26664,7 @@ reihe('spFriends', T('mt.tab'), spFriends),
 ['spMini', T('jr.mini'), spMinis()],
 ['spPlat', T('sp.plat'), spPlatCards()],
 ];
+if (trWeit().matches) G.splice(3, 0, G.pop());
 const html = G.map(([id, t, items, stern, leer]) => tdGroup(id, t, items, true, '', stern, leer)).join('');
 if (old?.__html === html) return;
 const an = old?.contains(document.activeElement) ? document.activeElement.dataset : {},
@@ -27395,6 +27396,8 @@ lwCard(),
 }
 const TR_ALL = { first: '' };
 const trFrom = () => T('tab.train');
+const trWeit = () => matchMedia('(min-width:851px)');
+const trOffen = () => TR.offen || trWeit().matches;
 function trAll(from) {
 TR.offen = true;
 trAllPaint();
@@ -27413,9 +27416,10 @@ function trAllPaint() {
 const w = $('trAllW'),
 b = $('trAll');
 if (!w || !b) return;
-b.setAttribute('aria-expanded', String(!!TR.offen));
-w.hidden = !TR.offen;
-if (!TR.offen) {
+const offen = trOffen();
+b.setAttribute('aria-expanded', String(offen));
+w.hidden = !offen;
+if (!offen) {
 w.innerHTML = '';
 return;
 }
@@ -27466,7 +27470,7 @@ T(running ? 'lp.resume' : 'prof.begin'),
 ]
 : null;
 TR_ALL.first = first?.[0] || '';
-if (TR.offen && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
+if (trOffen() && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
 const content = trContent(TR_ALL.first),
 advice = content.advice,
 picks = trPicks(content).map(x => ({ ...x, id: 'pick-' + x.id }));
@@ -27487,7 +27491,7 @@ el.innerHTML = `${seitenKopf(kopf)}
  <button type="button" class="geMore" id="trAll" aria-expanded="false" aria-controls="trAllW"><span>${esc(T('tr.all'))}</span>${icon('chevron', 'tdDown')}</button><div id="trAllW" hidden></div>`;
 trBind(el, [...picks, ...(advice ? [advice] : [])], false);
 $('trAll').onclick = () => {
-if (!TR.offen) return trAll();
+if (!trOffen()) return trAll();
 trAllZu();
 };
 trAllPaint();
@@ -35246,6 +35250,7 @@ b.onclick = () => $('zflip').click();
 zn.appendChild(b);
 }
 }
+trWeit().addEventListener?.('change', () => trAllPaint());
 const BL = {
 ids: [
 'spKreise',

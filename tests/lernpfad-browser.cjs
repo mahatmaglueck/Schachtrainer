@@ -1,6 +1,6 @@
 /* Lernpfad: Eröffnung, Taktik, Plan und Endspiel gehören zusammen. Stand aus echten Übungen, Empfehlung nach einer gelernten Eröffnung, Rückweg. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {los,server,seed}=require('./browser-fixture.cjs')
+const {alleUebungen,los,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function way(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:1200,eloN:14}})
  const runs=[[320,568,'dark','ru'],[390,844,'light','de'],[1280,800,'dark','en']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
@@ -24,7 +24,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(await p.evaluate(()=>LW.map((x,i)=>[!!REP[i],LP_DECK[x.skill].filter(r=>lpActive(x.skill,r)).length>=LW_CARDS,!!bsOf(x.bs),ENDG.some(e=>e.id===x.eg),lwSteps(i).every(s=>lwWhy(s)&&!lwWhy(s).startsWith('lw.')&&s.t&&s.art)])),Array(4).fill(Array(5).fill(true)))
   assert.equal(await p.evaluate(()=>LW.length===REP.length),true)
   // 2 · Zugang unter „Trainieren“, dritte Karte der Reihe, ohne Wischen
-  await p.locator('#sw [data-v=train]').click();await p.locator('#trAll').click();const card=p.locator('#trPhases [data-td=lernpfad]');await card.waitFor();assert.equal(await p.evaluate(()=>new Set(['free-endspiel','lernpfad'].map(k=>document.querySelector('[data-td='+k+'] .tdArt').innerHTML)).size),2,'Jede Karte hat ihr eigenes Bild');assert.ok(await card.evaluate(b=>b.getBoundingClientRect().right<=innerWidth+1));assert.ok((await card.innerText()).includes(await T('kz.path')))
+  await p.locator('#sw [data-v=train]').click();await alleUebungen(p);const card=p.locator('#trPhases [data-td=lernpfad]');await card.waitFor();assert.equal(await p.evaluate(()=>new Set(['free-endspiel','lernpfad'].map(k=>document.querySelector('[data-td='+k+'] .tdArt').innerHTML)).size),2,'Jede Karte hat ihr eigenes Bild');assert.ok(await card.evaluate(b=>b.getBoundingClientRect().right<=innerWidth+1));assert.ok((await card.innerText()).includes(await T('kz.path')))
   assert.equal(await p.evaluate(()=>lwAdvice()),null,'Ohne gelernte Eröffnung keine Empfehlung');await card.click();await p.locator('.lwList>li').first().waitFor();assert.equal(await p.locator('.lwList>li').count(),4);await fits('Liste');await shot('liste')
   // 3 · Ein Weg: vier Schritte, einer davon golden, zuerst die Eröffnung
   await p.locator('[data-lw="0"]>summary').click();await p.locator('[open] .lwSteps li').first().waitFor();assert.equal(await p.locator('.lwSteps li:visible').count(),4);assert.equal(await gold().count(),1);assert.equal(await gold().getAttribute('data-lws'),'0');assert.equal(await p.locator('.lwSteps [aria-current=step]:visible').count(),1);await fits('Weg')

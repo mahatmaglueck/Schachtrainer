@@ -46,4 +46,6 @@ const los=async l=>{if(await l.evaluate(b=>{const r=b.closest('#spKreise,#zkreis
 // Unter dem Brett stehen höchstens drei Knöpfe, der Rest ist eine Zeile im Menü „Mehr“ (71h-mehr.js). Drückt den Knopf dort, wo man ihn findet.
 const tippe=async l=>{const p=l.page(),im=await l.evaluate(b=>b.classList.contains('krIm'));if(!im)return l.click()
  const m=p.locator('#'+await l.evaluate(b=>b.closest('#spKreise,#zkreise').id)+' [data-krmehr]');if(await m.getAttribute('aria-expanded')!=='true')await m.click();await p.locator(`#krMenue [data-km="${await l.evaluate(b=>kmListe(KM.row).indexOf(b))}"]`).click()}
-module.exports={los,tippe,server,requests,calendarPuts,seed(data){seiten.clear();hero=data.hero;state=data.state;calendar=data.calendar??null;calendarPuts.length=0}};
+/* „Alle Übungen“: am Handy hinter der Zeile, am Rechner (ab 851 px) stehen sie ohne Zeile offen da. */
+const alleUebungen=async p=>{const b=p.locator('#trAll');await b.waitFor({state:'attached'});if(p.viewportSize().width<=850)await b.click();else if(await b.isVisible())throw Error('Am Rechner gibt es die Zeile nicht');await p.locator('#trainingFree').waitFor()}
+module.exports={los,tippe,alleUebungen,server,requests,calendarPuts,seed(data){seiten.clear();hero=data.hero;state=data.state;calendar=data.calendar??null;calendarPuts.length=0}};

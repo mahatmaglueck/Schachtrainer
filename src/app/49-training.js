@@ -737,7 +737,10 @@ function trPicks({ options, advice }) {
 }
 const TR_ALL = { first: '' };
 const trFrom = () => T('tab.train');
-/* „Alle Übungen“ klappt auf der Seite auf (Wunsch von René, 26.12.2026). TR.offen gilt, bis man „Trainieren“ in der Leiste antippt. */
+/* „Alle Übungen“ klappt auf der Seite auf (Wunsch von René, 26.12.2026). TR.offen gilt, bis man „Trainieren“ in der Leiste antippt.
+   Am Rechner ist immer alles offen, dort ist der Platz da (reise.css, ab 851 px). */
+const trWeit = () => matchMedia('(min-width:851px)');
+const trOffen = () => TR.offen || trWeit().matches;
 function trAll(from) {
   TR.offen = true;
   trAllPaint();
@@ -756,9 +759,10 @@ function trAllPaint() {
   const w = $('trAllW'),
     b = $('trAll');
   if (!w || !b) return;
-  b.setAttribute('aria-expanded', String(!!TR.offen));
-  w.hidden = !TR.offen;
-  if (!TR.offen) {
+  const offen = trOffen();
+  b.setAttribute('aria-expanded', String(offen));
+  w.hidden = !offen;
+  if (!offen) {
     w.innerHTML = '';
     return;
   }
@@ -813,7 +817,7 @@ function trainingRender(el, av) {
         ]
       : null;
   TR_ALL.first = first?.[0] || '';
-  if (TR.offen && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
+  if (trOffen() && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
   const content = trContent(TR_ALL.first),
     advice = content.advice,
     picks = trPicks(content).map(x => ({ ...x, id: 'pick-' + x.id }));
@@ -835,7 +839,7 @@ function trainingRender(el, av) {
  <button type="button" class="geMore" id="trAll" aria-expanded="false" aria-controls="trAllW"><span>${esc(T('tr.all'))}</span>${icon('chevron', 'tdDown')}</button><div id="trAllW" hidden></div>`;
   trBind(el, [...picks, ...(advice ? [advice] : [])], false);
   $('trAll').onclick = () => {
-    if (!TR.offen) return trAll();
+    if (!trOffen()) return trAll();
     trAllZu();
   };
   trAllPaint();

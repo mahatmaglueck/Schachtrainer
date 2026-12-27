@@ -26,7 +26,7 @@ module.exports=async function play(browser,out){
    },DAY)
    await card('match-11').waitFor();await p.waitForFunction(()=>document.querySelector('[data-td="bot-lotte"] small')?.textContent===T('mt.won'))
    // 1 · Fünf Reihen, keine Reiter, eine Hauptaktion, ohne Scrollen erreichbar
-   assert.deepEqual(await p.locator('#spside .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['spOpen','spBots','spFriends','spMini','spPlat']);assert.equal(await p.locator('#spielbox .seg.tabs:visible').count(),0)
+   assert.deepEqual(await p.locator('#spside .tdGroup').evaluateAll(g=>g.map(x=>x.id)),width>850?['spOpen','spBots','spFriends','spPlat','spMini']:['spOpen','spBots','spFriends','spMini','spPlat']);assert.equal(await p.locator('#spielbox .seg.tabs:visible').count(),0)
    const bots=await ids('spBots');assert.deepEqual(bots.slice(0,5),['bot-kai','bot-ben','bot-lotte','bot-vera','bot-b7'],'Erst wer zurück ist, dann zuletzt gespielte');assert.equal(bots.at(-1),'more');assert.equal(new Set(bots).size,bots.length)
    assert.deepEqual(await ids('spOpen'),['match-11','match-13'],'Erst wo du am Zug bist, dann wo du wartest');assert.equal(await card('match-13').locator('.mb b').count(),32,'Die Karte zeigt die Stellung')
    assert.deepEqual(await ids('spFriends'),['friend-lichess:schachfuchs','friend-chesscom:knightrider88','friend-nc:bernd','friend-pgn:<b>karl</b>','invite'],'Die zuletzt gespielten zuerst. Wer nur eine laufende Partie hat, steht oben')

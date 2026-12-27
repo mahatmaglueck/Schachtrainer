@@ -1,6 +1,6 @@
 // Snapshot-Matrix mit ausschließlich synthetischen Daten. Keine echte Nextcloud nötig.
 const {chromium}=require('playwright')
-const {tippe,server,seed}=require('./browser-fixture.cjs')
+const {alleUebungen,tippe,server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const {pick}=require('./gruppen.cjs'),zugang=require('./zugang.cjs')
 // node tests/design-browser.cjs [Ordner] [--teil 2/4]
@@ -98,7 +98,7 @@ async function capture(browser,width,height,theme){
    }
    else if(tab==='board'){
     await page.locator('#trainingBack').click()
-    await page.locator('#trAll').click();await page.locator('[data-td=lernpfad]').click();await page.locator('#lwW summary').first().click();await page.locator('#lwW [data-lws="0"]').first().click()
+    await alleUebungen(page);await page.locator('[data-td=lernpfad]').click();await page.locator('#lwW summary').first().click();await page.locator('#lwW [data-lws="0"]').first().click()
    }
    else if(tab==='stationen')await page.locator('#jrSpecial [data-td=ep-episode]').click()
    // Die Ansicht davor zeigt ein geöffnetes Kapitel. Hier geht es um die Übersicht.
@@ -521,7 +521,7 @@ async function capture(browser,width,height,theme){
    // 1.64.0: Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
    if(tab==='training'){
     if(await page.locator('#trPick .tdCard').count()!==3)issues.push('Nicht genau drei Karten zur Wahl')
-    await page.locator('#trAll').click()
+    await alleUebungen(page)
     for(const w of width<600?[320,390,430]:[width]){
      await page.setViewportSize({width:w,height})
      const bad=await page.evaluate(()=>{
@@ -537,7 +537,7 @@ async function capture(browser,width,height,theme){
      })
      if(bad.length)issues.push('Unterricht '+w+' '+JSON.stringify(bad))
     }
-    await page.setViewportSize({width,height});await page.locator('#trAll').click()
+    await page.setViewportSize({width,height});await alleUebungen(page)
    }
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
