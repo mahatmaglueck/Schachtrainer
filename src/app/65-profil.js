@@ -72,6 +72,7 @@ function prHead(D) {
   const frage = D.c && SPV.ask === D.c.id && rvDue().includes(D.c.id),
     main = !frage && (D.acts.find(a => a[2]) || D.acts[0]),
     start = main && D.acts.some(a => a[0] === 'play') && spOk(D.c),
+    fern = main?.[0] === 'match',
     rest = D.acts.filter(a => a !== main && !(frage && a[0] === 'play')),
     // Wie am Brett: oben Knöpfe mit Wort und runden Ecken, darunter alles andere als runde Kreise in einer Reihe (René, 27.12.2026).
     zeile =
@@ -85,8 +86,8 @@ function prHead(D) {
         .map(a => `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`)
         .join(''),
     kreise =
-      (start ? prWahl(D.c) : '') +
-      (main?.[0] === 'play' ? bgKnopf('kr') : '') +
+      (start ? prWahl(D.c) : fern ? prFarbe() : '') +
+      (main?.[0] === 'play' ? bgKnopf() : '') +
       rest
         .filter(a => a[0] === 'look')
         .map(
@@ -103,26 +104,31 @@ function prHead(D) {
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
  ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
- ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : ''}`;
+ ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : fern ? `<p class="hint" id="prStand" role="status">${esc(prFern())}</p>` : ''}`;
 }
 // Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt: zwei Kreise, jeder Tipp schaltet weiter, darunter der Stand in einer Zeile (René, 27.12.2026).
 const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
   prNach = (L, x) => L[(L.indexOf(x) + 1) % L.length];
-function prWahl(c) {
-  const s = prSettings(),
-    uhr = spUhr(c.id, s.tc) || 'off',
-    ohne = uhr === 'off',
-    knopf = (id, attr, name, bild) =>
-      `<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`;
-  return (
-    knopf(
+const prKreis = (id, attr, name, bild) =>
+    `<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`,
+  prFarbe = () => {
+    const { col } = prSettings();
+    return prKreis(
       'prFarbe',
-      `data-spcol="${prNach(['w', 'b', 'r'], s.col)}"`,
-      stT(['Deine Farbe', 'Your colour']) + ': ' + spColTx(s.col),
-      `<span class="krFarbe ${s.col}" aria-hidden="true"></span>`,
-    ) +
+      `data-spcol="${prNach(['w', 'b', 'r'], col)}"`,
+      stT(['Deine Farbe', 'Your colour']) + ': ' + spColTx(col),
+      `<span class="krFarbe ${col}" aria-hidden="true"></span>`,
+    );
+  },
+  // Gegen Menschen auf Nextcloud gibt es keine Uhr.
+  prFern = () => spColTx(prSettings().col) + ' · ' + T('ng.corr');
+function prWahl(c) {
+  const uhr = spUhr(c.id, prSettings().tc) || 'off',
+    ohne = uhr === 'off';
+  return (
+    prFarbe() +
     // In der Reise steht die Bedenkzeit fest.
-    knopf(
+    prKreis(
       'prUhr',
       spStep(c.id) ? 'disabled' : `data-sptc="${prNach(['off', '5+3', '10+5', '15+10'], uhr)}"`,
       stT(['Bedenkzeit', 'Time control']) + ': ' + (ohne ? spTcTx(uhr) : spTcHint(uhr)),
@@ -1180,7 +1186,7 @@ function prBind(w, D, B) {
     }
     if (k === 'match') {
       close();
-      mtChallenge({ id: D.p.id, name: D.p.name });
+      mtCreate(D.p);
       return;
     }
     if (k === 'analyse') {

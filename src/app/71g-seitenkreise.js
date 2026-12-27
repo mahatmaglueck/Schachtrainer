@@ -31,7 +31,7 @@ function ksTaktik() {
   return [
     TC.info &&
       !TC.info.count &&
-      !TC.info.job.running && { k: 'laden', gold: true, t: trRaw('Aufgaben laden'), f: tacLoad },
+      !TC.info.job.running && { k: 'laden', gold: true, ic: 'download', t: trRaw('Aufgaben laden'), f: tacLoad },
   ];
 }
 function ksEroeffnung() {
@@ -71,6 +71,14 @@ function ksEroeffnung() {
           null,
         ),
     },
+    line.ann && { k: 'pfeile', ic: 'route', t: trRaw(arrowsOn ? 'Pfeile aus' : 'Pfeile an'), f: pfeileUm },
+    // In der Prüfung verriete die PGN die Lösung.
+    !(kurs?.stage === 'recall' && !kurs.done) && {
+      k: 'pgn',
+      ic: 'copy',
+      t: trRaw('PGN kopieren'),
+      f: () => pgnKopie(pgn(), trRaw('Kopiert ✓')),
+    },
     view === 'man' && { k: 'katalog', ic: 'edit', t: trRaw('Individuell') + ' · ' + trRaw('Ändern'), feld: 'pickbody' },
     ...(kurs?.taten || []),
     neu && { k: 'weiter', gold: true, t: $('olNext').textContent, f: () => $('olNext').click() },
@@ -98,7 +106,7 @@ function ksGegner() {
       },
     },
     { k: 'ueben', gold: frei && !zug, ic: 'target', t: lernen, feld: 'gtrain' },
-    zug && { k: 'abhier', gold: true, t: trRaw('Spielen ab hier'), f: prepB },
+    zug && { k: 'abhier', gold: true, ic: 'swords', t: trRaw('Spielen ab hier'), f: prepB },
   ];
 }
 function ksPaint() {
@@ -128,7 +136,8 @@ function ksKnopf(x) {
       (x.bild
         ? `<span class="krBild krWer"${hjAv(x.bild.id).replace(/ data-cp="[^"]*"/, '')}>${esc(x.bild.e)}</span>`
         : icon(x.ic));
-  if (x.gold) return `<button type="button" class="btn pri krText" data-kr="${x.k}"${zustand}>${esc(x.t)}</button>`;
+  if (x.gold)
+    return `<button type="button" class="btn pri krText" data-kr="${x.k}"${zustand}>${esc(x.t)}<span class="krZei" aria-hidden="true">${icon(x.ic || 'forward')}</span></button>`;
   return `<button type="button" class="kr" data-kr="${x.k}"${zustand} aria-label="${esc(wort)}" title="${esc(wort)}">${bild}${x.n ? `<span class="krZahl" aria-hidden="true">${x.n}</span>` : ''}</button>`;
 }
 function ksTipp(k, el) {

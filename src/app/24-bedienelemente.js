@@ -16,8 +16,7 @@ $('ntrack').onclick = e => {
     n = +$('ntrack').dataset.n || 0;
   if (n) navZu(Math.max(0, Math.min(n, Math.round(((e.clientX - r.left) / r.width) * n))));
 };
-$('bflip').onclick = () => $('flip').click();
-$('flip').onclick = () => {
+$('bflip').onclick = () => {
   flip = !flip;
   draw();
 };

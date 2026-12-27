@@ -95,12 +95,13 @@ function lwPage(offen = -1, back = trFrom()) {
     w = hjPage(
       'lwW',
       esc(T('sub.openings')),
-      `<p class="hint">${esc(T('lw.why'))}</p><ul class="lwList" id="lwBox"></ul><p class="trMore"><button type="button" class="pvlink" id="lwBs">${esc(T('bs.t'))} ${icon('chevron', 'tdRight')}</button></p><p class="trMore"><button type="button" class="pvlink" id="lwKat">${esc(trRaw('Katalog') + ' · ' + lines)} ${icon('chevron', 'tdRight')}</button></p>`,
+      `<p class="hint">${esc(T('lw.why'))}</p><ul class="lwList" id="lwBox"></ul><p class="trMore"><button type="button" class="pvlink" id="lwBs">${esc(T('bs.t'))} ${icon('chevron', 'tdRight')}</button></p><p class="trMore"><button type="button" class="pvlink" id="lwKat">${esc(trRaw('Katalog') + ' · ' + lines)} ${icon('chevron', 'tdRight')}</button></p><p class="trMore"><button type="button" class="pvlink" id="lwStudie">${esc(trRaw('Lichess-Studie kopieren'))} ${icon('copy')}</button></p>`,
       null,
       back,
     );
   lwPaint(null, offen);
   w.querySelector('#lwBs').onclick = () => bsPage();
+  w.querySelector('#lwStudie').onclick = pgnStudie;
   w.querySelector('#lwKat').onclick = () => {
     pgClear();
     TR.back = { td: 'lernpfad', y: 0, lw: -1 };

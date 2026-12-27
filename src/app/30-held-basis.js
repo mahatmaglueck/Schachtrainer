@@ -50,9 +50,7 @@ const HJT_ = {
     lost: 'Verloren – aber jeder Meister hat mal verloren.',
     toj: 'Zur Reise',
     close: 'Schließen',
-    duelto: 'Zum Duell',
     tc: 'Bedenkzeit {t} – vom Mentor festgelegt.',
-    notc: 'Ohne Uhr.',
     rlonly: 'Die Rangliste gibt es in der Nextcloud-App.',
     load: 'Lade …',
     alone: 'Noch bist du allein unterwegs. Sobald jemand aus deiner Cloud die Heldenreise startet, erscheint er hier.',
@@ -123,9 +121,7 @@ const HJT_ = {
     lost: 'Lost – but every master has lost before.',
     toj: 'To the journey',
     close: 'Close',
-    duelto: 'Start duel',
     tc: 'Time control {t} – set by your mentor.',
-    notc: 'No clock.',
     rlonly: 'The leaderboard is available in the Nextcloud app.',
     load: 'Loading …',
     alone: 'You are travelling alone so far. As soon as someone in your cloud starts the journey, they appear here.',
@@ -653,40 +649,28 @@ function hjNgp() {
 }
 
 /* ---------- Duelle ---------- */
-// direct: aus „Spielen“ ohne Zwischenfenster, mit der zuletzt gewählten Farbe. Ein Duell mit Uhr kündigt seine Zeit immer an.
-function hjDuel(s, again, direct) {
+// Beginnt sofort mit der zuletzt gewählten Farbe. Eine Bedenkzeit gibt die Geschichte vor. Sie läuft erst mit dem ersten Zug.
+function hjDuel(s, again) {
   const c = allOpp().find(x => x.id == s.task.bot) || CHARS.find(x => x.id == s.task.bot);
   if (!c) return;
   const prev = CK.tc,
-    quick = direct && (s.task.tc || 'off') === 'off';
-  const go = col =>
-    spGuard(() => {
-      if (quick) CK.tc = 'off';
-      HJ.s.duel = { k: s.k, bot: c.id, prevTc: prev, again: !!again };
-      hjSave();
-      hjUseMentor(s);
-      SP.c = c.id;
-      ls.set('ot-char', c.id);
-      side = col;
-      if (view != 'spiel') setView('spiel');
-      setMode('play', true);
-      hjCoachStart();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  if (quick) {
-    const col = ls.get('ot-ngcol', 'w');
-    return go(col === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : col);
-  }
-  CK.tc = s.task.tc || 'off';
-  ngOpen({
-    title: `${HL(s, 't')} – ${c.n}`,
-    noTime: true,
-    btn: HJT('duelto'),
-    hint: s.task.tc && s.task.tc != 'off' ? HJT('tc', { t: s.task.tc.replace('+', ' + ') }) : HJT('notc'),
-    go,
+    tc = s.task.tc || 'off';
+  spGuard(() => {
+    CK.tc = tc;
+    HJ.s.duel = { k: s.k, bot: c.id, prevTc: prev, again: !!again };
+    hjSave();
+    hjUseMentor(s);
+    SP.c = c.id;
+    ls.set('ot-char', c.id);
+    side = ngSeite(ngFarbe());
+    if (view != 'spiel') setView('spiel');
+    setMode('play', true);
+    hjCoachStart();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (tc !== 'off') hjToast(hjUhr(s), '', true);
   });
-  CK.tc = prev;
 }
+const hjUhr = s => HJT('tc', { t: s.task.tc.replace('+', ' + ') });
 function hjEnd() {
   const d = HJ.s.duel;
   if (!d || view != 'spiel' || SP.c != d.bot || !game) return;

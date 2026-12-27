@@ -6405,17 +6405,11 @@ const why = stT([
 '{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.',
 '{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.',
 ]).replace('{n}', c.n);
-ngOpen({
-title: T('ng.vs', { n: c.n }),
-hint: k === 'learn' ? name : name + ' · ' + why,
-go: (col, choice) => {
-if (!valid()) return;
 spGuard(() => {
 if (!valid() || !HAS_CHESS) return;
 setView('spiel');
-spStart(c, choice || col, CK.tc, k);
-});
-},
+spStart(c, ngFarbe(), CK.tc, k);
+hjToast(k === 'learn' ? name : name + ' · ' + why, '', true);
 });
 };
 const done = oddsDone(c.id),
@@ -6627,8 +6621,7 @@ grStart(top.i, step2.x);
 const again = {
 t: T('ge.again'),
 ic: 'undo',
-go: () =>
-step ? hjDuel(step) : spStart(e.c, ls.get('ot-ngcol', 'w'), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined)),
+go: () => (step ? hjDuel(step) : spStart(e.c, ngFarbe(), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined))),
 };
 if (e.exam) return { gold: null, more: look ? [look] : [] };
 if (g.__story && done)
@@ -7361,7 +7354,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.9', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.10', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7372,7 +7365,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.9';
+const draft = fen + '\n' + move + '\n1.95.10';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -9167,6 +9160,7 @@ attr = src?.url
 const frage = D.c && SPV.ask === D.c.id && rvDue().includes(D.c.id),
 main = !frage && (D.acts.find(a => a[2]) || D.acts[0]),
 start = main && D.acts.some(a => a[0] === 'play') && spOk(D.c),
+fern = main?.[0] === 'match',
 rest = D.acts.filter(a => a !== main && !(frage && a[0] === 'play')),
 zeile =
 (frage
@@ -9179,8 +9173,8 @@ rest
 .map(a => `<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`)
 .join(''),
 kreise =
-(start ? prWahl(D.c) : '') +
-(main?.[0] === 'play' ? bgKnopf('kr') : '') +
+(start ? prWahl(D.c) : fern ? prFarbe() : '') +
+(main?.[0] === 'play' ? bgKnopf() : '') +
 rest
 .filter(a => a[0] === 'look')
 .map(
@@ -9197,24 +9191,28 @@ return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
  ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
- ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : ''}`;
+ ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : fern ? `<p class="hint" id="prStand" role="status">${esc(prFern())}</p>` : ''}`;
 }
 const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
 prNach = (L, x) => L[(L.indexOf(x) + 1) % L.length];
-function prWahl(c) {
-const s = prSettings(),
-uhr = spUhr(c.id, s.tc) || 'off',
-ohne = uhr === 'off',
-knopf = (id, attr, name, bild) =>
-`<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`;
-return (
-knopf(
+const prKreis = (id, attr, name, bild) =>
+`<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`,
+prFarbe = () => {
+const { col } = prSettings();
+return prKreis(
 'prFarbe',
-`data-spcol="${prNach(['w', 'b', 'r'], s.col)}"`,
-stT(['Deine Farbe', 'Your colour']) + ': ' + spColTx(s.col),
-`<span class="krFarbe ${s.col}" aria-hidden="true"></span>`,
-) +
-knopf(
+`data-spcol="${prNach(['w', 'b', 'r'], col)}"`,
+stT(['Deine Farbe', 'Your colour']) + ': ' + spColTx(col),
+`<span class="krFarbe ${col}" aria-hidden="true"></span>`,
+);
+},
+prFern = () => spColTx(prSettings().col) + ' · ' + T('ng.corr');
+function prWahl(c) {
+const uhr = spUhr(c.id, prSettings().tc) || 'off',
+ohne = uhr === 'off';
+return (
+prFarbe() +
+prKreis(
 'prUhr',
 spStep(c.id) ? 'disabled' : `data-sptc="${prNach(['off', '5+3', '10+5', '15+10'], uhr)}"`,
 stT(['Bedenkzeit', 'Time control']) + ': ' + (ohne ? spTcTx(uhr) : spTcHint(uhr)),
@@ -10240,7 +10238,7 @@ return;
 }
 if (k === 'match') {
 close();
-mtChallenge({ id: D.p.id, name: D.p.name });
+mtCreate(D.p);
 return;
 }
 if (k === 'analyse') {
@@ -11795,7 +11793,7 @@ return [
 return [
 TC.info &&
 !TC.info.count &&
-!TC.info.job.running && { k: 'laden', gold: true, t: trRaw('Aufgaben laden'), f: tacLoad },
+!TC.info.job.running && { k: 'laden', gold: true, ic: 'download', t: trRaw('Aufgaben laden'), f: tacLoad },
 ];
 }
 function ksEroeffnung() {
@@ -11835,6 +11833,13 @@ REP.findIndex(r => r.line === line),
 null,
 ),
 },
+line.ann && { k: 'pfeile', ic: 'route', t: trRaw(arrowsOn ? 'Pfeile aus' : 'Pfeile an'), f: pfeileUm },
+!(kurs?.stage === 'recall' && !kurs.done) && {
+k: 'pgn',
+ic: 'copy',
+t: trRaw('PGN kopieren'),
+f: () => pgnKopie(pgn(), trRaw('Kopiert ✓')),
+},
 view === 'man' && { k: 'katalog', ic: 'edit', t: trRaw('Individuell') + ' · ' + trRaw('Ändern'), feld: 'pickbody' },
 ...(kurs?.taten || []),
 neu && { k: 'weiter', gold: true, t: $('olNext').textContent, f: () => $('olNext').click() },
@@ -11861,7 +11866,7 @@ renderGegner();
 },
 },
 { k: 'ueben', gold: frei && !zug, ic: 'target', t: lernen, feld: 'gtrain' },
-zug && { k: 'abhier', gold: true, t: trRaw('Spielen ab hier'), f: prepB },
+zug && { k: 'abhier', gold: true, ic: 'swords', t: trRaw('Spielen ab hier'), f: prepB },
 ];
 }
 function ksPaint() {
@@ -11891,7 +11896,8 @@ x.html ||
 (x.bild
 ? `<span class="krBild krWer"${hjAv(x.bild.id).replace(/ data-cp="[^"]*"/, '')}>${esc(x.bild.e)}</span>`
 : icon(x.ic));
-if (x.gold) return `<button type="button" class="btn pri krText" data-kr="${x.k}"${zustand}>${esc(x.t)}</button>`;
+if (x.gold)
+return `<button type="button" class="btn pri krText" data-kr="${x.k}"${zustand}>${esc(x.t)}<span class="krZei" aria-hidden="true">${icon(x.ic || 'forward')}</span></button>`;
 return `<button type="button" class="kr" data-kr="${x.k}"${zustand} aria-label="${esc(wort)}" title="${esc(wort)}">${bild}${x.n ? `<span class="krZahl" aria-hidden="true">${x.n}</span>` : ''}</button>`;
 }
 function ksTipp(k, el) {

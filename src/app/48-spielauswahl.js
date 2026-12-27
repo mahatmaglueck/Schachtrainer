@@ -338,7 +338,7 @@ function spPendRow(b) {
   const err = b.status === 'error',
     busy = !!SPV.retry[b.site + ':' + String(b.name).toLowerCase()];
   (SPV.botState ||= {})[b.id] = b.status;
-  return `<div class="trow sprow sppend${err ? ' sperr' : ''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err ? 'warn' : 'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err && b.msg ? `<br><span class="spwhy">${esc(String(b.msg).slice(0, 200))}</span>` : ''}</small></span>${err && spTemp(b) ? `<button type="button" class="btn spretry" data-spretry="${esc(String(b.id))}"${busy ? ' disabled aria-busy="true"' : ''}>${esc(T('sp.retry'))}</button>` : ''}${err ? `<button type="button" class="btn spretry" data-mkdel="b${esc(String(b.id))}" aria-label="${esc(T('mk.del') + ': ' + b.name)}">${icon('trash')}</button>` : ''}</div>`;
+  return `<div class="trow sprow sppend${err ? ' sperr' : ''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err ? 'warn' : 'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err && b.msg ? `<br><span class="spwhy">${esc(String(b.msg).slice(0, 200))}</span>` : ''}</small></span>${err && spTemp(b) ? `<button type="button" class="btn kr" data-spretry="${esc(String(b.id))}"${busy ? ' disabled aria-busy="true"' : ''} aria-label="${esc(T('sp.retry') + ': ' + b.name)}" title="${esc(T('sp.retry'))}">${icon('undo')}</button>` : ''}${err ? `<button type="button" class="btn kr" data-mkdel="b${esc(String(b.id))}" aria-label="${esc(T('mk.del') + ': ' + b.name)}" title="${esc(T('mk.del'))}">${icon('trash')}</button>` : ''}</div>`;
 }
 function spCanBuild() {
   return stgCur() >= STG_EL['.tsub [data-u="gegner"]'];
@@ -492,7 +492,7 @@ function spBindCard(el) {
         SPV.back = null;
         if (k == 'next') {
           const n = spNext();
-          if (n) n.now ? hjDuel(n.duel, false, true) : hjStory(n.ch.id);
+          if (n) n.now ? hjDuel(n.duel) : hjStory(n.ch.id);
         } else if (k == 'resume') spResume();
         else if (k == 'reise') goTab('held');
         else if (k == 'quick') {

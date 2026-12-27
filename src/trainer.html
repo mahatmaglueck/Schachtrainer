@@ -405,7 +405,6 @@ body.zen-on{overflow:hidden}
 .zicon{min-width:30px;height:30px;padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-s);color:var(--art-white);font-weight:var(--fw-x);display:flex;align-items:center;justify-content:center}
 .znum{color:var(--mute);font-variant-numeric:tabular-nums}#spKreise,#zkreise{display:flex;align-items:center;gap:var(--sp-2);min-width:0;margin:var(--sp-1) calc(var(--sp-1) * -1) 0;padding:var(--sp-1);overflow-x:auto;scrollbar-width:none}:is(#spKreise,#zkreise)::-webkit-scrollbar{display:none}:is(#spKreise,#zkreise)>span{display:contents}#zkreise:has(>#bdTool:not(.hide)){flex-wrap:wrap;overflow:visible}#zkreise>#bdTool{order:10;flex:1 1 100%;min-width:0;max-width:100%}
 #spKreise:not(:has(>span>button,>:is(.row,.zbtns):not(.hide))){display:none}
-:is(#spKreise,#zkreise):has(>:is(#preprow,#ztools):not(.hide)>.krText:not(.hide),>#krGold>*,>.krText:not(.hide)){flex-wrap:wrap;overflow:visible}
 /* Botpartie: Farbe und Zug sieht man am Brett, Vorleser hören sie weiter. Die Uhr bleibt sichtbar. */
 #spKreise.bot~#ocard>.zhead #olabel,#spKreise.bot~#ocard>.zhead:not(:has(#oside:not(:empty))){position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :is(#spKreise,#zkreise)>:is(.row,.zbtns):not(.hide){display:contents}/* Ein Band aus einem Guss: Die Reihen lösen sich darin auf, Knöpfe mit Text stehen am Ende, der goldene zuletzt. */:is(#spKreise,#zkreise) .krText{order:8}:is(#spKreise,#zkreise) .pri{order:9}
@@ -413,7 +412,13 @@ body.zen-on{overflow:hidden}
 body :is(#spKreise>.row,#spKreise>.zbtns,#zkreise>#ztools)>button:not(.krText)>span:not([data-symbol],.hintCount,.krZahl,.mtunread){display:none}
 :where(#spKreise,#zkreise) .ic.ic{width:20px;height:20px}:where(#spKreise,#zkreise) :is(.krA,.bgOk) .ic.ic{width:11px;height:11px}
 body :is(#spKreise>#preprow,#zkreise>#ztools)>button.pri:not(.hide){background:var(--action);color:var(--action-ink)}body :is(#spKreise,#zkreise) button[aria-expanded=true]:not(.hide){background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
-body :is(#spKreise>:is(#preprow,#krGold),#zkreise)>button.krText:not(.hide){flex:1 1 180px;width:auto;margin:0;min-height:44px;padding:var(--sp-2) var(--sp-4);border-radius:var(--r-pill);font-size:var(--fs-m);overflow-wrap:anywhere}
+body :is(#spKreise>:is(#preprow,#krGold),#zkreise)>button.krText:not(.hide){flex:1 0 auto;width:auto;max-width:100%;margin:0;min-height:44px;padding:var(--sp-2) var(--sp-4);border-radius:var(--r-pill);font-size:var(--fs-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Der goldene Knopf bleibt in der Reihe und einzeilig (René, 27.12.2026). Reicht der Platz nicht, ist er ein goldener Kreis (krPlatz in 71b-partiekreise.js). */
+.krZei{display:none!important}:is(#spKreise,#zkreise).krMass .krGolden.krGolden.krGolden{flex:0 0 auto!important}
+:is(#spKreise,#zkreise) .krGolden{position:sticky;right:0;z-index:1;box-shadow:0 0 0 var(--sp-1) var(--bg)}
+body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden.krGolden.krGolden:not(.hide){flex:0 0 44px!important;width:44px!important;min-width:44px;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;font-size:0!important;line-height:0}
+body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden>.krZei{display:grid!important;position:absolute;inset:0;place-items:center}.krEng:not(.krVoll) .krGolden>:not(.krZei){display:none!important}
+.krEng.krVoll>span>:not(.krGolden),.krEng.krVoll>:is(.row,.zbtns)>:not(.krGolden){display:none!important}
 :is(.hintCount,.krZahl){position:absolute;top:0;right:0;min-width:16px;height:16px;border-radius:50%;background:var(--card);color:var(--acc);font-size:var(--fs-xs);line-height:16px;text-align:center}.hintCount:empty{display:none}
 .krG,.krCo{cursor:pointer}.krMehr{position:relative}@media(min-width:700px){.krMehr{display:none}}
 /* Kreise der Seite (71g-seitenkreise.js). Der goldene Knopf steht am Ende der Reihe. */
@@ -541,7 +546,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 #scur .sprec{margin:var(--sp-2) 0 0;border-top:1px solid var(--line);padding-top:var(--sp-3)}
 .spbtns{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-4)}.spbtns .btn{min-height:var(--tap);width:100%}
 /* 1.76.0: Importaufträge in Spezial, leere Kategorie, fokussierte Aktionen nicht unter der festen Navigation */
-.sppend{cursor:default;flex-wrap:wrap}.sppend .oav .ic{width:18px;height:18px;color:var(--mute)}.sperr .oav .ic{color:var(--bad)}.sppend .spwhy{color:var(--ink)}.sppend .spretry{min-height:var(--tap);margin-left:auto}
+.sppend{cursor:default}.sppend .oav .ic{width:18px;height:18px;color:var(--mute)}.sperr .oav .ic{color:var(--bad)}.sppend .spwhy{color:var(--ink)}.sppend .kr .ic{width:20px;height:20px;color:inherit}
 .spempty{margin:var(--sp-2) 0 0}.sph3:focus-visible,.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 @media(max-width:780px){#spsetup :is(button,.sph3,.spn){scroll-margin-top:var(--sp-4);scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}}
 #prStand{margin:var(--sp-2) 0 0}.bgBtn{flex:0 0 48px;padding:0;display:grid;place-items:center}.bgBtn{position:relative}.bgBtn>.ic{width:22px;height:22px}.bgOk{position:absolute;top:var(--sp-1);right:var(--sp-1);width:15px;height:15px;border-radius:50%;display:none;place-items:center;background:var(--acc);color:var(--card)}.bgBtn.on .bgOk{display:grid}.bgOk .ic{width:10px;height:10px;stroke-width:4}.btn.bgBtn.on,:is(.pg,#spsetup) .btn.bgBtn.on{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.bgBtn[aria-busy=true]{opacity:.5}.sprv{margin:var(--sp-3) 0 0}.sprv .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
@@ -651,7 +656,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .prWho{display:grid;gap:calc(var(--sp-1) * .5);min-width:0;justify-items:start;overflow-wrap:anywhere}.prWho .cpname{margin:0;font:var(--fw-r) var(--fs-page)/1.2 var(--font-story);outline:0}.prWho small{color:var(--mute);font-size:var(--fs-s)}.prElo{color:var(--mute);font-size:var(--fs-s)}.prElo b{font-size:var(--fs-xl);color:var(--ink)}#prQ .cpq{display:block;margin:var(--sp-3) 0 0;font-family:var(--font-story)}
 #bfound [data-gmhits]{margin-top:var(--sp-2)}#bfound .gmFed{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0}#gmFed{flex:1 1 12em;min-width:0;max-width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:0 var(--sp-3)}
 .prSource{text-decoration:none;display:inline-flex;align-items:center;gap:var(--sp-1);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-s);color:var(--mute);text-align:start;min-width:0}button.prSource,a.prSource{min-height:44px;color:var(--acc);cursor:pointer}.prSource .ic{flex:none;width:16px;height:16px}
-.prActs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4);max-width:420px}.prActs>.btn{flex:1 1 auto;min-height:44px}.prKreise{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:var(--sp-2)}.prKreise .mkStar{font-size:0}.prKreise .ic{width:20px;height:20px}.prKreise .bgOk .ic{width:11px;height:11px}.krZeit{font-size:var(--fs-xs)}:is(#cpw,#tview) :is(.prSec,.prPanel,#prMine) .btn{min-height:44px}
+.prActs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4);max-width:420px}.prActs>.btn{flex:1 1 auto;min-height:44px}.prKreise{flex:1 0 100%;min-width:0;display:flex;gap:var(--sp-2);margin:calc(var(--sp-1) * -1) 0 calc(var(--sp-1) * -1) calc(var(--sp-1) * -1);padding:var(--sp-1);overflow-x:auto;scrollbar-width:none}.prKreise::-webkit-scrollbar{display:none}.prKreise .mkStar{font-size:0}.prKreise .ic{width:20px;height:20px}.prKreise .bgOk .ic{width:11px;height:11px}.krZeit{font-size:var(--fs-xs)}:is(#cpw,#tview) :is(.prSec,.prPanel,#prMine) .btn{min-height:44px}
 .prSec{min-width:0}.prSec .gl-h{margin:0 0 var(--sp-2)}.prSec .ngl{margin:var(--sp-3) 0 var(--sp-2)}.prSec .btn{white-space:normal}.prGrid{display:grid;gap:var(--sp-3);align-items:start}.prGrid:empty{display:none}.prGrid .prSec{padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
 .prRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) 0;overflow-wrap:anywhere}.prRow+.prRow{border-top:1px solid var(--line)}.prRow>b{text-align:end}.prRow .bar{grid-column:1/-1;height:var(--sp-1);border-radius:var(--r-xs);background:var(--line);overflow:hidden}.prRow .bar i{display:block;height:100%;background:var(--acc)}
 .prList{margin:0;padding-inline-start:var(--sp-5);line-height:1.5}
@@ -988,7 +993,7 @@ body .top #sw button.hjpOn{color:var(--ink)}
 .hjprol{text-align:center;margin:calc(var(--sp-1) * 4.5) 0 calc(var(--sp-1) * 1.5)}
 .hjagain{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-1) 0 calc(var(--sp-1) * 3.5)}.hjagain small{color:var(--mute);font-size:var(--fs-xs);line-height:1.35}.hjagain .btn{flex:0 0 auto}
 .tdc.up{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.tdc.dn{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
-.ngd{width:min(420px,100%)}.ngl{margin:var(--sp-1) 0 calc(var(--sp-1) * 1.5);font-size:var(--fs-s);color:var(--mute)}.ngseg{display:flex;margin-bottom:calc(var(--sp-1) * 3.5)}.ngseg button{flex:1;padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 1.5)}.ngd .ced-h,.ngd .ced-f{border:0}
+.ngl{margin:var(--sp-1) 0 calc(var(--sp-1) * 1.5);font-size:var(--fs-s);color:var(--mute)}.ngseg{display:flex;margin-bottom:calc(var(--sp-1) * 3.5)}.ngseg button{flex:1;padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 1.5)}
 .zzen{display:flex;align-items:center;gap:var(--sp-2)}.zzen input{width:16px;height:16px;accent-color:var(--acc)}
 
 /* ===== Heldenreise ===== */
@@ -1282,7 +1287,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 <div class="head" id="head">
  <div class="top">
   <nav class="seg" id="sw" aria-label="Navigation"><button data-v="heute"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="tab.today">Heute</span></button><button data-v="train"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 9h6M8 13h8M8 17h5"/></svg><span data-i18n="tab.train">Trainieren</span></button><button data-v="spielen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M9.5 9.5 9 13h6l-.5-3.5M8 13h8l1 5H7zM6 21h12"/></svg><span data-i18n="tab.play">Spielen</span></button><button data-v="held"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span data-i18n="tab.hero">Reise</span></button><button data-v="trainer" id="swtr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tab.profile">Profil</span></button></nav><span id="boardAction"><button type="button" class="ztopb hide" id="zentop" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></span></div>
-<div class="zmenu hide" id="zmenu"><button type="button" id="zjourney" data-i18n="tab.hero">Reise</button><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang zzen"><input type="checkbox" id="zhjlock"> <span data-i18n="menu.hjlock">Gegner &amp; Trainer über die Reise freischalten</span></label><label class="zlang zzen"><input type="checkbox" id="zstgall"> <span>Alle Funktionen sofort anzeigen</span></label><button id="zreset">Fortschritt zurücksetzen …</button><label class="zlang"><span data-symbol="globe"></span> <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
+<div class="zmenu hide" id="zmenu"><button type="button" id="zjourney" data-i18n="tab.hero">Reise</button><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang zzen"><input type="checkbox" id="zhjlock"> <span data-i18n="menu.hjlock">Gegner &amp; Trainer über die Reise freischalten</span></label><label class="zlang zzen"><input type="checkbox" id="zstgall"> <span>Alle Funktionen sofort anzeigen</span></label><button id="zreset">Fortschritt zurücksetzen …</button><label class="zlang"><span data-symbol="globe"></span> <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
 </div>
 
 <div id="trainingBar" class="bdHead hide"></div>
@@ -1518,31 +1523,12 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  </div>
  </div>
 </div></section>
-<div id="ngw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="ngtitle"><div class="ced ngd">
- <div class="ced-h"><b id="ngtitle">Neue Partie</b><button class="btn" id="ngx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
- <div class="ced-b">
-  <p class="ngl" data-i18n="ng.color">Deine Farbe</p><div class="seg ngseg" id="ngcol"><button data-c="w">Weiß</button><button data-c="r">Zufall</button><button data-c="b">Schwarz</button></div>
-  <div id="ngtime"><p class="ngl" data-i18n="ng.time">Bedenkzeit</p><div class="seg ngseg" id="ngtc"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
-  <p class="hint" id="nghint"></p>
- </div>
- <div class="ced-f"><button class="btn" id="ngno">Abbrechen</button><button class="btn pri" id="nggo" data-ui="grow">Los geht's</button></div>
-</div></div>
 <div class="hide"><div id="pkbody">
  <div id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
  <div class="hide" id="pkadd"><button class="moreb" id="pkback" data-ui="note">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
  <div class="askBtns" id="pkfoot"><button type="button" class="btn" id="pknew">+ Eigenen Gegner</button><button type="button" class="btn" id="pkbot">+ Spieler nachbauen</button></div>
 </div></div>
 <div class="hide"><div id="cobody"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div><div class="askBtns"><button type="button" class="btn" id="cowoff">Ohne Trainer</button></div></div></div>
-<section id="expw" class="pg hide" aria-labelledby="expwt"><div class="pgIn">
- <button type="button" class="btn pgBack" id="expx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pgH" id="expwt">Eröffnung exportieren &amp; Optionen</h2>
- <div class="ced-b">
-   <div class="row" data-ui="caption"><button class="btn pri" id="copy">PGN kopieren</button><button class="btn" id="show">PGN anzeigen</button><button class="btn" id="flip">Brett drehen</button><button class="btn" id="arrows">Pfeile aus</button></div>
-   <p class="hint" id="pgnhint"></p>
-   <div class="row" data-ui="space"><button class="btn" id="study">Lichess-Studie kopieren (4 Kapitel)</button></div>
-   <p class="hint">Lichess: Studie öffnen → „Kapitel hinzufügen“ → Reiter „PGN“ → einfügen. Jede Variante wird ein eigenes Kapitel, mit Erklärungen und Pfeilen.</p>
-   <textarea id="pgn" readonly class="hide"></textarea>
- </div>
-</div></section>
 <section id="ced" class="pg hide" aria-labelledby="cedtitle"><div class="pgIn">
  <button type="button" class="btn pgBack" id="cedx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pgH" id="cedtitle">Gegner bearbeiten</h2>
  <div class="ced-b">

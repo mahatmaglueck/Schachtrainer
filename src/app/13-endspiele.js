@@ -445,8 +445,6 @@ function olStatus() {
   $('grid').classList.toggle('ol-active', !!o);
   const testing = !!o && o.stage === 'recall' && !o.done;
   $('grid').classList.toggle('ol-test', testing);
-  for (const id of ['show', 'copy', 'study']) $(id).disabled = testing;
-  if (testing) $('pgn').classList.add('hide');
   let el = $('openingLesson');
   if (!o) {
     if (el) el.classList.add('hide');

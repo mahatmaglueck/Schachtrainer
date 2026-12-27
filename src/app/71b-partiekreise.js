@@ -47,9 +47,9 @@ function krPaint() {
     $('krVorn'),
     (c || (view === 'gegner' && mode === 'prep')
       ? `<button type="button" class="kr krCo${CO.on ? ' on' : ''}" data-kr="co" aria-pressed="${!!CO.on}" aria-label="${esc(wort)}" title="${esc(wort)}"><span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + t.id))}')" aria-hidden="true"></span><span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
-      : '') + bgKnopf('kr', 'menue'),
+      : '') + bgKnopf(),
   );
-  krSetzen($('krVornZ'), bgKnopf('kr', 'menue'));
+  krSetzen($('krVornZ'), bgKnopf());
   // Partie gegen Freunde: „Neue Partie“ und deine anderen Partien stecken hinter dem Pluszeichen (mtNeu).
   const freund = mode === 'match',
     neu = T('mt.new');
@@ -111,6 +111,62 @@ function krKnopf(id, wort, gold) {
   b.textContent = wort;
   b.removeAttribute('aria-label');
   b.removeAttribute('title');
+}
+
+/* Goldener Knopf und Kreise teilen sich immer eine Reihe, und sein Text bleibt einzeilig (Wunsch von René, 27.12.2026). Passt er nicht
+   neben zwei Kreise, ist er ein goldener Kreis mit Zeichen. Der erste Tipp klappt ihn zur vollen Schrift auf, der zweite geht los. */
+function krPlatz(row) {
+  const gold = [...row.querySelectorAll('.pri')].find(b => b.getClientRects().length && b.textContent.trim());
+  row.querySelectorAll('.krGolden').forEach(b => b !== gold && b.classList.remove('krGolden'));
+  row.classList.remove('krEng');
+  if (!gold) return row.classList.remove('krVoll');
+  const wort = gold.textContent.trim();
+  if (row.__wort !== wort) row.classList.remove('krVoll');
+  row.__wort = wort;
+  gold.classList.add('krGolden');
+  if (!gold.querySelector('.krZei'))
+    gold.insertAdjacentHTML('beforeend', `<span class="krZei" aria-hidden="true">${icon('forward')}</span>`);
+  const offen = row.classList.contains('krVoll');
+  row.classList.remove('krVoll');
+  row.classList.add('krMass');
+  const B = [...row.querySelectorAll('button')].filter(b => !b.closest('#bdTool') && b.getClientRects().length),
+    luecke = parseFloat(getComputedStyle(row).columnGap) || 0,
+    innen = row.clientWidth - 2 * (parseFloat(getComputedStyle(row).paddingLeft) || 0),
+    breit = B.reduce((n, b) => n + b.getBoundingClientRect().width, 0) + luecke * (B.length - 1),
+    // Lässt der Text wenigstens zwei Kreise frei, bleibt er stehen und die Kreise werden gewischt. So kostet „Weiter“ nie zwei Tipps.
+    lang = gold.getBoundingClientRect().width > innen - 2 * (44 + luecke);
+  row.classList.remove('krMass');
+  const eng = B.length > 1 && lang && breit > innen + 1;
+  // Wird ein verdeckter Kreis angesprungen, rückt er neben den goldenen Knopf statt darunter.
+  row.style.scrollPaddingRight = (eng ? 44 : gold.offsetWidth) + luecke + 'px';
+  row.classList.toggle('krEng', eng);
+  row.classList.toggle('krVoll', eng && offen);
+}
+for (const row of [$('spKreise'), $('zkreise')]) {
+  const was = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] },
+    neu = () => {
+      krPlatz(row);
+      wache.takeRecords();
+    },
+    wache = new MutationObserver(neu);
+  wache.observe(row, was);
+  // Das ⋯ am Handy blendet die Kreise über eine Klasse am body ein.
+  new MutationObserver(neu).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  if (window.ResizeObserver) new ResizeObserver(neu).observe(row);
+  row.addEventListener(
+    'click',
+    e => {
+      if (!e.target.closest('.krGolden') || !row.classList.contains('krEng')) return;
+      // Der zweite Tipp geht los, danach stehen die Kreise wieder da.
+      if (row.classList.contains('krVoll')) return void setTimeout(() => row.classList.remove('krVoll'));
+      e.stopPropagation();
+      row.classList.add('krVoll');
+    },
+    true,
+  );
+  document.addEventListener('pointerdown', e => {
+    if (row.classList.contains('krVoll') && !row.contains(e.target)) row.classList.remove('krVoll');
+  });
 }
 
 /* ⋯ in der Zugleiste, nur am Handy: Kreise zeigen oder wegschieben. Das Gerät merkt sich die Wahl, jedes Brett folgt ihr. */

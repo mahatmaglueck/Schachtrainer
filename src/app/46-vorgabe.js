@@ -37,17 +37,11 @@ function vgCards() {
       '{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.',
       '{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.',
     ]).replace('{n}', c.n);
-    ngOpen({
-      title: T('ng.vs', { n: c.n }),
-      hint: k === 'learn' ? name : name + ' · ' + why,
-      go: (col, choice) => {
-        if (!valid()) return;
-        spGuard(() => {
-          if (!valid() || !HAS_CHESS) return;
-          setView('spiel');
-          spStart(c, choice || col, CK.tc, k);
-        });
-      },
+    spGuard(() => {
+      if (!valid() || !HAS_CHESS) return;
+      setView('spiel');
+      spStart(c, ngFarbe(), CK.tc, k);
+      hjToast(k === 'learn' ? name : name + ' · ' + why, '', true);
     });
   };
   const done = oddsDone(c.id),

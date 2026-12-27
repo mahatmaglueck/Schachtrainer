@@ -693,6 +693,7 @@ function hjRenderCh(el, c) {
                 ? `<p class="hint">${esc(HJT('requnk'))}</p>`
                 : `<p class="hint">${icon('check')} ${esc(HJT('reqok'))}</p>`;
           }
+          if ((t.tc || 'off') !== 'off') rq += `<p class="hint">${icon('clock')} ${esc(hjUhr(s))}</p>`;
           btn = `<button class="btn pri" data-hjduel="${s.k}">${esc(HJT('duel', { n: b.n || t.bot }))}</button>`;
           if (wayOpen(s)) {
             rq += `<p class="hint" id="wayHint">${esc(T('way.offer', { n: b.n || t.bot, a: WAY.cards, c: WAY.pass }))}</p>`;

@@ -1,6 +1,6 @@
 /* Ergebniskarte: Vergleich der Eröffnung mit Partien von Großmeistern. Nur nach der Partie, nur Belegtes, ohne Urteil. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {los,server,seed}=require('./browser-fixture.cjs')
 const G=(id,w,b)=>({id,white:w,black:b,white_id:1,black_id:2,white_elo:2830,black_elo:2790,result:'1-0',date:'2024.05.01',event:'Norway Chess',eco:'C50',opening:'Italian Game',speed:'classical',plies:12,url:'https://lichess.org/x',evals:true,gm:[true,true]})
 const P=(n,own,top,san,topn,gid='italgame',owngid='italgame')=>({n,own,top,san,topn,gid,owngid})
 // Italienisch: drei eigene Züge wie Großmeister, im vierten zogen sie c3
@@ -37,7 +37,7 @@ async function one(browser,out,width,height,theme,lang){
   // 2 · Nachspielen aus Sicht dessen, der den Zug fand. Zurück steht die eigene Karte unverändert da und funktioniert weiter.
   const before=await p.locator('.geCard').innerText();await p.locator('#vbGame').click();await p.waitForFunction(()=>mode==='gm'&&GMR?.gid==='carlcaru');assert.equal(await p.evaluate(()=>GMR.side),'w');assert.equal(await p.evaluate(()=>$('spback').title),await T('gmv.back'));assert.equal(await p.evaluate(()=>document.body.classList.contains('gameEnd')),false)
   await p.locator('#spback').click();await card();assert.equal(await p.locator('.geCard').innerText(),before);assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,mode,side,game.history().length,PG.over.res,$('board').getClientRects().length>0]),['vbGame','play','w',8,'0-1',true]);assert.equal(asked.length,1,'Nicht noch einmal gefragt')
-  await p.locator('[data-ge="0"]').click();await p.waitForFunction(()=>view==='game')
+  await los(p.locator('[data-ge="0"]'));await p.waitForFunction(()=>view==='game')
   // 3 · Schwarz: gezählt werden nur die eigenen Züge, das Lob nennt den eigenen letzten.
   answer={ready:true,plies:[P(9,9,'e2e4','e4',9),P(9,9,'e7e5','e5',9),P(9,9,'g1f3','Nf3',9),P(9,8,'b8c6','Nc6',8),P(9,0,'f1b5','Bb5',9),P(9,7,'f8c5','Bc5',7)],games:{italgame:G('italgame','Anand, V','Gukesh, D')}}
   await play(LINE,'b');await end('1-0');await card();await more();await box.waitFor();assert.equal(await box.locator('p').innerText(),await T('gmv.like',{n:3}));assert.match(await p.locator('#vbGame').innerText(),/Anand – Gukesh/)

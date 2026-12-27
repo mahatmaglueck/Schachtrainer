@@ -37,7 +37,7 @@ function losLink() {
           } else if (['sync', 'exp'].includes(g)) {
             if (view != 'game') setView('game');
             setTimeout(() => $(g == 'sync' ? 'zsync' : 'zexp').click(), 200);
-          } else if (g == 'expo') $('zexpo').click();
+          } else if (g == 'expo') lwPage();
           else if (g == 'reset') {
             try {
               stgResetAsk();

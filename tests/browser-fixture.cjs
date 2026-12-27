@@ -42,4 +42,6 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
  const f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}
  res.writeHead(200,{'Content-Type':f.endsWith('.wasm')?'application/wasm':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':'application/octet-stream'});fs.createReadStream(f).pipe(res);
 });
-module.exports={server,requests,calendarPuts,seed(data){seiten.clear();hero=data.hero;state=data.state;calendar=data.calendar??null;calendarPuts.length=0}};
+// Passt der goldene Knopf am Brett nur als Kreis neben die anderen, klappt ihn der erste Tipp auf, der zweite geht los (krPlatz)
+const los=async l=>{if(await l.evaluate(b=>{const r=b.closest('#spKreise,#zkreise');return!!r?.classList.contains('krEng')&&!r.classList.contains('krVoll')}))await l.click();await l.click()}
+module.exports={los,server,requests,calendarPuts,seed(data){seiten.clear();hero=data.hero;state=data.state;calendar=data.calendar??null;calendarPuts.length=0}};

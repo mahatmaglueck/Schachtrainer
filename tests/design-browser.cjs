@@ -668,7 +668,8 @@ return''});if(r)issues.push(r)}
   if(await page.locator('#trOdds [data-td^=vg-]').count()!==4)throw Error('Vorgaben fehlen unter Trainieren')
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Trainieren zu breit')
   await page.locator('#trOdds [data-td=vg-n]').click()
-  await page.locator('#ngno').click()
+  if(await page.evaluate(()=>view!=='spiel'||game?.__odds!=='n'))throw Error('Vorgabe beginnt nicht sofort')
+  await page.evaluate(()=>{ls.set('ot-spsave','');spSelEnter()})
   await page.evaluate(()=>{goTab('spielen');renderChars()})
   if(await page.locator('#scur [data-vg],#spside [data-td^=vg-]').count())throw Error('Übung nach Rückkehr in Spielen')
   await page.evaluate(async()=>{

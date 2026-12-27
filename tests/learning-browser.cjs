@@ -29,8 +29,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   await page.waitForFunction(n=>OTRAIN.solved.size===n,i+1,{timeout:3500});await page.waitForTimeout(620)}}
  await playSection(false);await page.waitForFunction(()=>OTRAIN.done);assert.equal(await page.evaluate(()=>lmGet()[line.name].learning['w:3'].guided),true);assert.equal(await page.evaluate(()=>lmGet()[line.name].clean||false),false);
  await page.evaluate(()=>{CO.id='theo';olStart(olSpec())});assert.equal(await page.evaluate(()=>OTRAIN.stage),'recall');
- assert.equal(await page.locator('#pgn').inputValue(),'');
- assert.equal(await page.locator('#copy').isDisabled(),true);
+ assert.equal(await page.locator('[data-kr=pgn]').count(),0,'Die PGN verriete die Lösung');
  assert.doesNotMatch(await page.locator('#ocard').innerText(),/e4/);
  await playSection(true);await page.waitForFunction(()=>OTRAIN.done);assert.equal(await page.evaluate(()=>lmGet()[line.name].learning['w:3'].days.length),0);
  await page.locator('#krGold button').click();await playSection(false);await page.waitForFunction(()=>OTRAIN.done);assert.equal(await page.evaluate(()=>lmGet()[line.name].learning['w:3'].days.length),1);

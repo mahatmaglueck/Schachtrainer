@@ -38,9 +38,9 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{side='w';['e4','e5','Qh5','Nc6','Bc4','Nf6','Qxf7#'].forEach(m=>game.move(m));hjGameEnd();rvAfter()});assert.deepEqual(await p.evaluate(()=>[!!HJ.s.done.bru2,HJ.s.riv.ben.lv]),[true,1],'Sieg zählt für Reise und Revanche'+at)
   // Neue Reise: Karte, Liste und Partie nennen dieselbe Stärke. Eine Übung bleibt bei der gewohnten.
   assert.deepEqual(await p.evaluate(()=>{bis('bru2');HJ.s.ngp=1;const vorher=spOpp('ben').elo;spStart(spOpp('ben'),'w','off');const partie=curChar().elo;bis('bru2');HJ.s.ngp=1;spStart(spOpp('ben'),'w','off','learn');return[vorher,partie,curChar().elo]}),[ohne+150,ohne+150,ohne],'Neue Reise'+at)
-  // 5 · Von „Heute“: Ohne Uhr geht es sofort los, mit Uhr steht die Zeit vorher da
+  // 5 · Von „Heute“: Ohne Uhr geht es sofort los, mit Uhr nennt ein Hinweis die Zeit, und sie läuft erst mit dem ersten Zug
   await p.evaluate(()=>{bis('bru2');window.tdOpp=()=>spOpp('ben');tdPlay()});assert.equal((await stand())[0],'bru2')
-  await p.evaluate(()=>{bis('gew2');window.tdOpp=()=>spOpp('kai');tdPlay()});await p.locator('#nggo').waitFor();assert.ok((await p.locator('#nghint').innerText()).includes('10 + 5'));await p.locator('#nggo').click();await p.waitForFunction(()=>HJ.s.duel?.k==='gew2'&&mode==='play');assert.equal((await stand())[2],'10+5')
+  await p.evaluate(()=>{bis('gew2');window.tdOpp=()=>spOpp('kai');tdPlay()});await p.waitForFunction(()=>document.querySelector('#hjtoast.on')?.innerText.includes('10 + 5'));await p.waitForFunction(()=>HJ.s.duel?.k==='gew2'&&mode==='play');assert.equal((await stand())[2],'10+5')
   assert.deepEqual(errors,[])
  }finally{await p.close()}
 }
