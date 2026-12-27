@@ -10,6 +10,8 @@ here=$(cd "$(dirname "$0")" && pwd); out=/tmp/nextcloud-bericht; mkdir -p "$out"
 export NC_PASS="Probe-$(openssl rand -hex 12)" NC_OUT=$out
 occ() { docker exec -u www-data "$@"; }
 O() { occ nc php occ "$@"; }
+rot=0; pruefe() { "$@" || rot=1; } # weitermachen, damit ein Lauf alle Fehler zeigt
+trap 'docker exec nc cat /var/www/html/data/nextcloud.log > "$out/nextcloud.log" 2>/dev/null || true; docker logs nc > "$out/apache.txt" 2>&1 || true' EXIT
 docker network create probe >/dev/null
 env=(-e NEXTCLOUD_ADMIN_USER=chef -e NEXTCLOUD_ADMIN_PASSWORD="$NC_PASS" -e "NEXTCLOUD_TRUSTED_DOMAINS=localhost schach.test")
 case $db in
@@ -47,17 +49,18 @@ fi
 einspielen /tmp/paket/schachtrainer
 [ "$art" = update ] && O upgrade
 O app:enable schachtrainer
-node "$here/echte-nextcloud.cjs" ${art:+"$art"}
+pruefe node "$here/echte-nextcloud.cjs" ${art:+"$art"}
 # Hintergrundaufgaben. Die Stimmen (rund 70 MB) lädt LoadVoices, die lässt diese Probe weg.
 O background-job:list --output=json --limit=500 > "$out/aufgaben.json"
 n=0
-for id in $(python3 -c "import json;print(*[j['id'] for j in json.load(open('$out/aufgaben.json')) if 'chachtrainer' in j['class'] and 'LoadVoices' not in j['class']])"); do O background-job:execute --force-execute "$id" >/dev/null; n=$((n+1)); done
+for id in $(python3 -c "import json;print(*[j['id'] for j in json.load(open('$out/aufgaben.json')) if 'chachtrainer' in j['class'] and 'LoadVoices' not in j['class']])"); do pruefe O background-job:execute --force-execute "$id" >"$out/aufgabe-$id.txt"; n=$((n+1)); done
 [ "$n" -ge 3 ] || { echo "Nur $n Hintergrundaufgaben angemeldet"; exit 1; }
 # Nutzer löschen, danach aus- und wieder einschalten
 O user:delete bodo
-node "$here/echte-nextcloud.cjs" geloescht
+pruefe node "$here/echte-nextcloud.cjs" geloescht
 O app:disable schachtrainer; O app:enable schachtrainer
 # Was die App ins Protokoll schreibt, darf nichts Unerwartetes sein.
 docker exec nc cat /var/www/html/data/nextcloud.log > "$out/nextcloud.log" 2>/dev/null || true
-python3 "$here/echte-nextcloud-protokoll.py" "$out/nextcloud.log"
+pruefe python3 "$here/echte-nextcloud-protokoll.py" "$out/nextcloud.log"
+[ "$rot" = 0 ] || { echo "Nextcloud $nc mit $db: nicht in Ordnung"; exit 1; }
 echo "Nextcloud $nc mit $db${art:+, $art}: alles in Ordnung"
