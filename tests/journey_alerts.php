@@ -47,8 +47,9 @@ checkAlert(eventsAt('2026-03-08', ['done'=>['dorf1'=>1]]) === [], 'champions wai
 checkAlert(eventsAt('2026-03-08', ['done'=>['heim1'=>1]]) === ['champion-steinitz-0'=>['champion','steinitz',0]], 'first champion');
 checkAlert(eventsAt('2026-03-08', ['done'=>['heim1'=>1], 'wc'=>['won'=>['steinitz'=>1], 'next'=>$t+1]]) === [], 'next champion waits');
 checkAlert(array_keys(eventsAt('2026-03-08', ['wc'=>['won'=>['steinitz'=>1], 'next'=>$t]])) === ["champion-lasker-$t"], 'next champion');
-$all = array_fill_keys(array_keys(OCA\Schachtrainer\Service\Champions::ALL), 1);
+$all = array_fill_keys(OCA\Schachtrainer\Service\Champions::LEGENDS, 1);
 checkAlert(Plan::champion(['wc'=>['won'=>$all]]) === ['steinitz', 0] && Plan::champion(['ngp'=>1, 'wc'=>['won'=>['steinitz'=>2]+$all]]) === ['lasker', 0], 'second round');
+checkAlert(count($all) === 10 && Plan::champion(['wc'=>['won'=>array_diff_key($all, ['fischer'=>1])]]) === ['fischer', 0], 'only the ten legends challenge');
 checkAlert(isset(eventsAt('2026-03-08', ['riv'=>['schatten'=>['lv'=>0,'next'=>123]]])['rival-schatten-123']), 'shadow');
 checkAlert(Plan::priority(['rival','ben',0],[]) < Plan::priority(['goal','take',0],[]) && Plan::priority(['champion','tal',0],[]) > Plan::priority(['end','winter',0],['done'=>['win1'=>1]]), 'challenges before learning, after a last day');
 checkAlert(Plan::pref('champion') === 'rival' && Plan::pref('story') === 'event' && Plan::pref('goal') === 'goal', 'one box for all challenges');

@@ -52,20 +52,22 @@ async function one(browser,out,width,height,theme,lang){
   // Mit Vorgabe gewonnen zählt nicht, ehrlich gewonnen einmal.
   const neu=()=>p.evaluate(()=>{SP.c='wc:steinitz';side='w';SP.resume=null;SPV.d=null;setMode('play',true)})
   await neu();await p.evaluate(()=>{game.__odds='q'});await ende(true);await p.waitForTimeout(150);assert.equal(await p.evaluate(()=>wcBeaten()),0,'Vorgabe zählt nicht'+at)
-  await neu();await ende(true);await p.waitForFunction(()=>wcBeaten()===1);const satz=await T('wc.won',{n:'Steinitz',k:1,m:23});await p.waitForFunction(t=>document.body.innerText.includes(t),satz);await shot('sieg')
+  await neu();await ende(true);await p.waitForFunction(()=>wcBeaten()===1);const satz=await T('wc.won',{n:'Steinitz',k:1,m:10});await p.waitForFunction(t=>document.body.innerText.includes(t),satz);await shot('sieg')
   assert.deepEqual(await p.evaluate(()=>{wcAfter();return[HJ.s.wc.won,wcNow().id,curChar().n,!!wcCard()]}),[{steinitz:1},'lasker','Wilhelm Steinitz',false],'Einmal gezählt, der Nächste ist Lasker'+at)
   // Sammlung im Profil
-  await p.evaluate(()=>goTab('trainer'));const kachel=p.locator('#prMine [data-prcard=wc]');await kachel.waitFor();assert((await kachel.innerText()).includes(await T('today.of',{n:1,m:23})),'Kachel'+at);await kachel.scrollIntoViewIfNeeded();await shot('profil');await kachel.click()
-  const S=p.locator('#wcSet');await S.locator('[data-wcset]').first().waitFor();assert.deepEqual(await S.evaluate(w=>[w.querySelectorAll('[data-wcset]').length,w.querySelectorAll('.tdCard.done').length,w.querySelectorAll('.tdLock').length]),[23,1,21],'Besiegt, dran, verschlossen'+at);await fits('#wcSet','Sammlung');await shot('sammlung')
+  await p.evaluate(()=>goTab('trainer'));const kachel=p.locator('#prMine [data-prcard=wc]');await kachel.waitFor();assert((await kachel.innerText()).includes(await T('today.of',{n:1,m:10})),'Kachel'+at);await kachel.scrollIntoViewIfNeeded();await shot('profil');await kachel.click()
+  const S=p.locator('#wcSet');await S.locator('[data-wcset]').first().waitFor();assert.deepEqual(await S.evaluate(w=>[w.querySelectorAll('[data-wcset]').length,w.querySelectorAll('.tdCard.done').length,w.querySelectorAll('.tdLock').length]),[10,1,8],'Besiegt, dran, verschlossen'+at);await fits('#wcSet','Sammlung');await shot('sammlung')
   assert.equal(await S.locator('[data-wcset=alekhine] b').innerText(),'Alekhine','Der Name wird nicht als Eröffnung übersetzt'+at)
   const hoch=await S.locator('.tdCard').evaluateAll(L=>[...new Set(L.map(x=>Math.round(x.getBoundingClientRect().height)))]);assert.equal(hoch.length,1,'Alle Kacheln gleich hoch: '+hoch+at)
   await S.locator('[data-wcset=fischer]').click();await p.waitForFunction(()=>document.querySelector('#cpw .cpname')?.textContent==='Bobby Fischer');assert.equal(await p.locator('#cpw [data-pract=wcgo]').count(),0);await p.evaluate(()=>document.querySelector('#cpw').__close())
   // Von der Seite dessen, der dran ist, führt ein Weg zur Partie.
   await p.evaluate(()=>cpOpen('wc:lasker'));await p.locator('#cpw [data-pract=wcgo]').click();await p.waitForFunction(()=>SPV.d?.c==='wc:lasker'&&view==='spiel');
   // Zweite Runde: wieder Steinitz, 50 Elo stärker als in der ersten
-  assert.deepEqual(await p.evaluate(()=>{for(const c of WC_ALL)HJ.s.wc.won[c.id]=1;HJ.s.elo=1200;return[wcNow().id,spOpp('wc:steinitz').elo,wcBeaten()]}),['steinitz',1350,23],'Zweite Runde'+at)
+  assert.deepEqual(await p.evaluate(()=>{for(const c of WC_DUEL)HJ.s.wc.won[c.id]=1;HJ.s.elo=1200;return[wcNow().id,spOpp('wc:steinitz').elo,wcBeaten()]}),['steinitz',1350,10],'Zweite Runde'+at)
+  // Nur die zehn Legenden fordern heraus. Ein alter Sieg gegen einen anderen Weltmeister zählt nicht mit und stört nicht.
+  assert.deepEqual(await p.evaluate(()=>{HJ.s.wc.won={karpov:3};const r=[wcNow().id,wcBeaten(),allOpp().filter(c=>c.wc).map(c=>c.wc)],reihe=[];while(reihe.length<10){reihe.push(wcNow().id);HJ.s.wc.won[wcNow().id]=1}for(const c of WC_DUEL)HJ.s.wc.won[c.id]=1;delete HJ.s.wc.won.karpov;return[...r,reihe]}),['steinitz',0,['steinitz'],['steinitz','lasker','capablanca','alekhine','euwe','botvinnik','smyslov','tal','petrosian','fischer']],'Zehn Legenden'+at)
   // Neue Reise: Die Sammlung bleibt.
-  assert.deepEqual(await p.evaluate(()=>{const d=HJ.s.done;HJ.s.done={};HJ.s.ngp=1;const r=[wcOn(),wcBeaten()];HJ.s.done=d;HJ.s.ngp=0;return r}),[true,23],'Neue Reise'+at)
+  assert.deepEqual(await p.evaluate(()=>{const d=HJ.s.done;HJ.s.done={};HJ.s.ngp=1;const r=[wcOn(),wcBeaten()];HJ.s.done=d;HJ.s.ngp=0;return r}),[true,10],'Neue Reise'+at)
   assert.deepEqual(errors,[])
  }catch(e){if(out)await p.screenshot({path:path.join(out,`wcduell-fehler-${width}.png`)}).catch(()=>{});throw Object.assign(e,{message:e.message+at+' '+errors.join('\n')})}finally{await p.close()}
 }

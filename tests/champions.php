@@ -75,6 +75,7 @@ namespace {
 	check(array_column($c->matches('euwe'), 'y') === ['1972', '1935'], 'Neuester Wettkampf zuerst');
 	$bot = $c->forBot('fischer');
 	check(count($bot) === 12 && $bot[1]['color'] === 'b' && str_contains($bot[0]['pgn'], '[Date "1972.07.11"]') && str_ends_with($bot[0]['pgn'], ' 1-0'), 'Partien für die Engine');
+	check($c->forBot('spassky') === null && $c->forBot('carlsen') === null && $c->forBot('hikaru') === null && count(Champions::LEGENDS) === 10, 'Nur die zehn Legenden lassen sich nachbauen');
 	check(isset($data->dirs['wm']->files['weltmeister.json']), 'Einmal gerechnet, dann abgelegt');
 
 	// 5 · Du spielst wie …: erst ab 20 Partien, aus eigenen und gemeinsamen, importierte fremde zählen nicht

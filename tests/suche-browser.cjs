@@ -11,7 +11,7 @@ module.exports=async function search(browser,out){
    const u=route.request().url();urls.push(u)
    if(u.includes('autocomplete'))return json(route,{result:[{id:'carlsen_fan',name:'Carlsen_Fan'},{id:'carlsenschueler',name:'CarlsenSchueler_aus_Berlin_2026',title:'WFM'}]})
    if(u.endsWith('/api/users'))return json(route,[{id:'carlsen_fan',username:'Carlsen_Fan',perfs:{rapid:{rating:1540}},seenAt:1766300000000},{id:'carlsenschueler',username:'CarlsenSchueler_aus_Berlin_2026',title:'WFM',perfs:{blitz:{rating:2105}},seenAt:1766200000000}])
-   if(u.endsWith('/titled/GM'))return json(route,{players:['magnuscarlsen','hikaru']})
+   if(u.endsWith('/titled/GM'))return json(route,{players:['magnuscarlsen','carlsson_gm','hikaru']})
    return json(route,{},404)
   })
   try{
@@ -21,7 +21,7 @@ module.exports=async function search(browser,out){
    await p.evaluate(()=>{engHint=()=>{SPV.eng='ok'};goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';spRender()})
    await p.evaluate(()=>{SPV.eng='ok';spEngPaint();spBuildOpen(document.querySelector('[data-spbuild=import]'))})
    const field=p.locator('#personw #bname')
-   await field.pressSequentially('carlsen')
+   await field.pressSequentially('carls')
    assert.equal(urls.length,0,'Tippen fragt keinen Anbieter ab')
    await field.press('Enter')
    await p.waitForFunction(()=>PF.groups&&Object.keys(PF.groups).length===3&&Object.values(PF.groups).every(g=>g.done))

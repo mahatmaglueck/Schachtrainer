@@ -3009,11 +3009,9 @@ const PF_SITES = [
 ['gm', ''],
 ];
 const PF_GM = {
-MagnusCarlsen: 'Magnus Carlsen',
 Hikaru: 'Hikaru Nakamura',
 FabianoCaruana: 'Fabiano Caruana',
 Firouzja2003: 'Alireza Firouzja',
-GukeshDommaraju: 'Gukesh Dommaraju',
 lachesisQ: 'Ian Nepomniachtchi',
 GHANDEEVAM2003: 'Arjun Erigaisi',
 ChessWarrior7197: 'Nodirbek Abdusattorov',
@@ -3032,6 +3030,7 @@ jefferyx: 'Jeffery Xiong',
 Grandelicious: 'Nils Grandelius',
 legendisback1: 'Yagiz Kaan Erdogmus',
 };
+const PF_NOT = ['magnuscarlsen', 'gukeshdommaraju'];
 const pfFold = s =>
 String(s)
 .normalize('NFD')
@@ -3140,6 +3139,7 @@ const words = pfFold(q).split(/\s+/).filter(Boolean),
 names = new Map(Object.entries(PF_GM).map(([k, v]) => [k.toLowerCase(), [k, v]])),
 hits = [];
 for (const id of list) {
+if (PF_NOT.includes(id)) continue;
 const known = names.get(id),
 text = pfFold((known ? known[1] + ' ' : '') + id);
 if (words.every(w => text.includes(w)))
@@ -3193,6 +3193,15 @@ pfFold(s)
 .filter(Boolean)
 .sort()
 .join(' ');
+function pfIsGm(c) {
+if (c.site !== 'chesscom') return c.site === 'wm';
+const id = String(c.n).toLowerCase();
+let list = null;
+try {
+list = JSON.parse(ls.get('ot-gmlist', 'null'))?.p;
+} catch (e) {}
+return PF_NOT.includes(id) || Object.keys(PF_GM).some(k => k.toLowerCase() === id) || !!list?.includes?.(id);
+}
 function pfAccount(name) {
 const hit = Object.entries(PF_GM).find(([, real]) => pfWords(real) === pfWords(name));
 let list = null;
@@ -9198,6 +9207,7 @@ return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
+ ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
  ${D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
  ${
@@ -9416,6 +9426,7 @@ pic: '',
 face: icon('user'),
 source: { n: 'FIDE', url: 'https://ratings.fide.com/profile/' + id },
 acts: games ? [['analyse', T('pr.replay'), true]] : [],
+real: !!acc,
 };
 }
 function prGmBody(D) {
@@ -9601,6 +9612,7 @@ face: HJ_PORT.includes(key === 'schatten' ? 'held' : key) ? '' : c.bot ? icon('u
 source,
 acts: D.lock ? [] : [...(D.acts.length ? [['play', T('pr.play'), true]] : []), ['look', T('pr.look')]],
 ready: !!D.acts.length,
+real: !!c.bot && pfIsGm(c),
 hm: hmBot(c)?.now,
 };
 }
@@ -10878,7 +10890,8 @@ acts = [];
 const duel = wcNow()?.id === c.id;
 if (duel) acts.push(['wcgo', T('rv.see'), true]);
 if (ready) acts.push(['play', T('pr.play'), !duel]);
-if (c.games >= 10 && (!b || b.status === 'error')) acts.push(['chpbuild', T('find.build'), !duel]);
+if (WC_DUEL.some(x => x.id === c.id) && c.games >= 10 && (!b || b.status === 'error'))
+acts.push(['chpbuild', T('find.build'), !duel]);
 return {
 key,
 id: c.id,
@@ -10895,6 +10908,7 @@ state: b && !ready && b.status !== 'error' ? spBotState(b) : '',
 c: ready ? allOpp().find(x => x.id === 'b' + b.id) : undefined,
 source: c.games ? { n: 'PGN Mentor' } : null,
 acts,
+real: !!b || acts.length > 0,
 };
 }
 function chpArt(g) {

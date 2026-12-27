@@ -8,11 +8,9 @@ const PF_SITES = [
 ];
 // Echte Namen zu Chess.com-Konten, belegt durch Turniertabellen. Angezeigt nur, wenn das Konto in der aktuellen GM-Liste steht.
 const PF_GM = {
-  MagnusCarlsen: 'Magnus Carlsen',
   Hikaru: 'Hikaru Nakamura',
   FabianoCaruana: 'Fabiano Caruana',
   Firouzja2003: 'Alireza Firouzja',
-  GukeshDommaraju: 'Gukesh Dommaraju',
   lachesisQ: 'Ian Nepomniachtchi',
   GHANDEEVAM2003: 'Arjun Erigaisi',
   ChessWarrior7197: 'Nodirbek Abdusattorov',
@@ -31,6 +29,8 @@ const PF_GM = {
   Grandelicious: 'Nils Grandelius',
   legendisback1: 'Yagiz Kaan Erdogmus',
 };
+// Lebende Weltmeister schlägt die App nicht als Gegner vor (47b-herausforderung.js).
+const PF_NOT = ['magnuscarlsen', 'gukeshdommaraju'];
 const pfFold = s =>
   String(s)
     .normalize('NFD')
@@ -142,6 +142,7 @@ function pfGm(q, list) {
     names = new Map(Object.entries(PF_GM).map(([k, v]) => [k.toLowerCase(), [k, v]])),
     hits = [];
   for (const id of list) {
+    if (PF_NOT.includes(id)) continue;
     const known = names.get(id),
       text = pfFold((known ? known[1] + ' ' : '') + id);
     if (words.every(w => text.includes(w)))
@@ -197,6 +198,16 @@ const pfWords = s =>
     .filter(Boolean)
     .sort()
     .join(' ');
+// Ist dieser nachgebaute Gegner ein Großmeister? Dann steht auf seiner Seite, dass er nicht mitmacht.
+function pfIsGm(c) {
+  if (c.site !== 'chesscom') return c.site === 'wm';
+  const id = String(c.n).toLowerCase();
+  let list = null;
+  try {
+    list = JSON.parse(ls.get('ot-gmlist', 'null'))?.p;
+  } catch (e) {}
+  return PF_NOT.includes(id) || Object.keys(PF_GM).some(k => k.toLowerCase() === id) || !!list?.includes?.(id);
+}
 function pfAccount(name) {
   const hit = Object.entries(PF_GM).find(([, real]) => pfWords(real) === pfWords(name));
   let list = null;

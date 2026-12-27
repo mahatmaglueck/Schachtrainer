@@ -40,7 +40,7 @@ class Notifier implements INotifier {
 			$type = $n->getSubject();
 			$p = $n->getSubjectParameters();
 			$id = $p['id'] ?? '';
-			if (!in_array($type, ['story', 'duels'], true) && !in_array($type, JourneyPlan::TYPES, true) && !($type === 'champion' && isset(Champions::ALL[$id]))) {
+			if (!in_array($type, ['story', 'duels'], true) && !in_array($type, JourneyPlan::TYPES, true) && !($type === 'champion' && in_array($id, Champions::LEGENDS, true))) {
 				throw new UnknownNotificationException();
 			}
 			if (!empty($p['expires']) && $p['expires'] <= time()) {

@@ -90,9 +90,14 @@ class Inhalte(unittest.TestCase):
         lies = lambda p: (R / p).read_text(encoding="utf-8")
         php = re.findall(r"'([a-z]+)' => \['([^']+)', (\d{4})", lies("lib/Service/Champions.php"))
         block = re.search(r"const WC_ALL = \[(.*?)\n\]\.map", lies("src/app/47b-herausforderung.js"), re.S)[1]
-        app = re.findall(r"\[\s*'([a-z]+)',\s*'([^']+)',\s*(\d{4}),\s*'([^']+)',\s*'([^']+)',?\s*\]", block)
-        self.assertEqual([x[:3] for x in app], php)
-        self.assertEqual(len(app), 23)
+        alle = re.findall(r"\['([a-z]+)', '([^']+)', (\d{4})", block)
+        self.assertEqual(alle, php)
+        self.assertEqual(len(alle), 23)
+        app = re.findall(r"\['([a-z]+)', '([^']+)', (\d{4}), '([^']+)', '([^']+)'\]", block)
+        # Entscheidung von René, 27.12.2026: Als Gegner nur, wer seit mehr als zehn Jahren tot ist. Kein Lebender, nicht Spasski.
+        zehn = re.search(r"LEGENDS = \[(.*?)\];", lies("lib/Service/Champions.php"))[1]
+        self.assertEqual([x[0] for x in app], re.findall(r"'([a-z]+)'", zehn))
+        self.assertEqual([x[0] for x in app], "steinitz lasker capablanca alekhine euwe botvinnik smyslov tal petrosian fischer".split())
         auswahl = lies("src/app/07-reiter.js")
         for x in app:
             for name in (x[3] + "|" + x[4]).split("|"):

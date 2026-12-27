@@ -38,7 +38,7 @@
 - **Endspiele**, Schritt für Schritt gelehrt, mit exaktem Urteil.
 - **Bauernstrukturen, Grundsätze und Lernpfad** für alles dazwischen.
 - **Weltmeisterschaften seit 1886** zum Nachspielen.
-- **Du spielst wie …** Welchem der 23 Weltmeister ähnelt dein Stil? Jeder hat eine eigene Seite und lässt sich als Gegner nachbauen (mit der Engine).
+- **Du spielst wie …** Welchem der 23 Weltmeister ähnelt dein Stil? Jeder hat eine eigene Seite mit seinen Partien. Zehn Legenden von Steinitz bis Fischer lassen sich als Gegner nachbauen (mit der Engine).
 
 | Alle Übungen | Dein Profil |
 | --- | --- |

@@ -29,6 +29,8 @@ class Champions {
 		'topalov' => ['Veselin Topalov', 2005], 'carlsen' => ['Magnus Carlsen', 2013], 'ding' => ['Ding Liren', 2023],
 		'gukesh' => ['Gukesh Dommaraju', 2024], 'sindarov' => ['Javokhir Sindarov', 2026],
 	];
+	/** Nur sie treten als Gegner auf (WC_DUEL in 47b-herausforderung.js): Wer lebt oder erst kurz tot ist, wird weder Herausforderer noch nachgebaut. */
+	public const LEGENDS = ['steinitz', 'lasker', 'capablanca', 'alekhine', 'euwe', 'botvinnik', 'smyslov', 'tal', 'petrosian', 'fischer'];
 	/** So viele Partien braucht der Vergleich, so viele der neuesten zählen. */
 	public const NEED = 20;
 	private const KEEP = 100;
@@ -257,7 +259,10 @@ class Champions {
 	}
 
 	/** Partien zum Nachbauen als Gegner, für die Engine. */
-	public function forBot(string $id): array {
+	public function forBot(string $id): ?array {
+		if (!in_array($id, self::LEGENDS, true)) {
+			return null;
+		}
 		return array_map(function (array $g): array {
 			$date = preg_match('/^\d{4}(\.\d\d\.\d\d)?$/D', $g['d']) ? $g['d'] : '????.??.??';
 			return ['pgn' => "[Date \"$date\"]\n[Result \"{$g['r']}\"]\n\n{$g['s']} {$g['r']}", 'color' => $g['me']];

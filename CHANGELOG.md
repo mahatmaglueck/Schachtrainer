@@ -6,11 +6,13 @@
 - Herausforderungen stehen in „Heute“ jetzt ganz unten: erst Einladungen und Revanchen, zuletzt die Weltmeister.
 - Ist nichts mehr offen, steht dort „Alles erledigt“ mit dem Zeichen der App und einem Haken.
 - Rangliste des Tagesrätsels, Wochenziel und verschickte Rätsel stehen danach noch hinter der Flamme oben rechts.
-- Neu nach der Geschichte: Die Weltmeister fordern dich heraus, der Reihe nach von Steinitz bis Sindarov. Etwa einmal pro Woche meldet sich der Nächste in „Heute“, unter „Spielen → Bots“ wartet er immer. „Jetzt nicht“ kostet nichts.
-- Jeder ist nur etwas stärker als du und eröffnet wie sein Vorbild, wenn möglich mit Zügen aus seinen echten WM-Partien. Sind alle 23 besiegt, kommen sie stärker wieder.
+- Neu nach der Geschichte: Zehn Legenden fordern dich heraus, der Reihe nach von Steinitz bis Fischer. Etwa einmal pro Woche meldet sich der Nächste in „Heute“, unter „Spielen → Bots“ wartet er immer. „Jetzt nicht“ kostet nichts.
+- Jeder ist nur etwas stärker als du und eröffnet wie sein Vorbild, wenn möglich mit Zügen aus seinen echten WM-Partien. Sind alle zehn besiegt, kommen sie stärker wieder.
 - Im Zen-Modus bleibt das Brett am Handy stehen. Der Knopf mit dem Mond liegt nicht mehr darauf.
 - Beim Vorlesen einer Geschichte bleibt das Display an. Bei Pause und am Ende gilt wieder die Einstellung deines Geräts.
 - Fordert dich ein Bot oder ein Weltmeister heraus, meldet das die Nextcloud. Es bleibt bei höchstens einer Meldung am Tag, mehrere Herausforderungen stehen zusammen darin. Einschalten: Persönliche Einstellungen → Schachtrainer → Nextcloud-Benachrichtigungen → Spielen → „Herausforderungen und Revanchen“.
+- Lebende Weltmeister und der 2025 verstorbene Boris Spasski sind keine Computergegner mehr: Sie fordern nicht heraus und lassen sich nicht neu nachbauen. Ihre Seiten, ihre Partien und „Du spielst wie …“ bleiben. Wen du schon nachgebaut hast, behältst du.
+- Auf der Seite nachgebauter Großmeister steht jetzt: „Computergegner. Kein Spieler ist an dieser App beteiligt.“
 - Wen du besiegt hast, zeigt die Sammlung „Weltmeister“ im Profil.
 - Ist ein Gegner in der Reise gerade dran, zählt jetzt jede normale Partie gegen ihn für die Reise, auch wenn du sie unter „Spielen“ oder „Heute“ beginnst: mit den Texten, der Bedenkzeit und dem Weg zurück ins Kapitel. Karte und Einrichtung sagen es vorher.
 - Schläge und Züge sind jetzt auch dann gut zu hören, wenn dein Gegner oder dein Trainer spricht.

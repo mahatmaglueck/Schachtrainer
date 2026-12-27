@@ -31,9 +31,9 @@ final class JourneyPlan {
 		if (empty($h['done']['heim1']) && empty($h['ngp']) && !array_filter($won)) {
 			return null;
 		}
-		$wins = array_map(fn ($id) => (int)($won[$id] ?? 0), array_keys(Champions::ALL));
+		$wins = array_map(fn ($id) => (int)($won[$id] ?? 0), Champions::LEGENDS);
 		$next = $h['wc']['next'] ?? 0;
-		return [array_keys(Champions::ALL)[array_search(min($wins), $wins, true)], is_int($next) || is_float($next) ? (int)$next : 0];
+		return [Champions::LEGENDS[array_search(min($wins), $wins, true)], is_int($next) || is_float($next) ? (int)$next : 0];
 	}
 
 	public static function settings(array $input): ?array {

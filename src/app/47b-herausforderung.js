@@ -1,10 +1,12 @@
 /* ================= Die Weltmeister fordern dich heraus =================
-   Wunsch von René, 27.12.2026: Wer die Geschichte zu Ende gespielt hat, trifft die Weltmeister der Reihe nach, von Steinitz bis Sindarov.
+   Wunsch von René, 27.12.2026: Wer die Geschichte zu Ende gespielt hat, trifft zehn Weltmeister der Reihe nach, von Steinitz bis Fischer.
+   Entscheidung von René, 27.12.2026: Nur wer seit mehr als zehn Jahren tot ist, tritt als Gegner auf. Lebende und Spasski (gestorben 2025)
+   behalten ihre Seite und ihre Partien, fordern aber nicht heraus und lassen sich nicht nachbauen.
    Etwa einmal pro Woche meldet sich der Nächste in „Heute“, als allerletzte Karte. „Jetzt nicht“ kostet nichts. Unter „Spielen → Bots“ wartet er immer.
    Er ist nur etwas stärker als du, eröffnet aber wie sein Vorbild. Sind alle besiegt, beginnt die nächste Runde, etwas stärker.
    Zustand: HJ.s.wc = {won: {tal: Siege}, next: ab wann der Nächste fragt}. WCD.run hält die Stärke der laufenden Partie fest. */
-/* Kennung, Name, Jahr des ersten Titels wie in lib/Service/Champions.php (tests/inhalte_test.py vergleicht beides), dann
-   Eröffnungen mit Weiß und Schwarz. Sie gelten nur, solange seine echten Partien nicht geladen sind (wcBook). */
+/* Kennung, Name, Jahr des ersten Titels wie in lib/Service/Champions.php (tests/inhalte_test.py vergleicht beides), bei den
+   zehn Gegnern dazu Eröffnungen mit Weiß und Schwarz. Sie gelten nur, solange seine echten Partien nicht geladen sind (wcBook). */
 const WC_ALL = [
   ['steinitz', 'Wilhelm Steinitz', 1886, 'Wiener Partie|Königsgambit', 'Offene Spiele (1…e5)|Damengambit abgelehnt'],
   ['lasker', 'Emanuel Lasker', 1894, 'Spanisch', 'Offene Spiele (1…e5)|Damengambit abgelehnt'],
@@ -15,33 +17,22 @@ const WC_ALL = [
   ['smyslov', 'Vasily Smyslov', 1957, 'Spanisch|Englisch (1.c4)', 'Offene Spiele (1…e5)|Grünfeld|Slawisch'],
   ['tal', 'Mikhail Tal', 1960, 'Königsbauer (1.e4) allgemein', 'Sizilianisch|Benoni|Nimzo-Indisch'],
   ['petrosian', 'Tigran Petrosian', 1963, 'Damengambit|Englisch (1.c4)', 'Französisch|Caro-Kann|Damengambit abgelehnt'],
-  ['spassky', 'Boris Spassky', 1969, 'Königsgambit|Spanisch', 'Offene Spiele (1…e5)|Damengambit abgelehnt'],
+  ['spassky', 'Boris Spassky', 1969],
   ['fischer', 'Bobby Fischer', 1972, 'Spanisch|Königsbauer (1.e4) allgemein', 'Sizilianisch|Königsindisch|Grünfeld'],
-  ['karpov', 'Anatoly Karpov', 1975, 'Spanisch|Damengambit', 'Caro-Kann|Damenindisch|Nimzo-Indisch'],
-  ['kasparov', 'Garry Kasparov', 1985, 'Damengambit|Schottisch', 'Sizilianisch|Königsindisch|Grünfeld'],
-  [
-    'khalifman',
-    'Alexander Khalifman',
-    1999,
-    'Königsbauer (1.e4) allgemein|Réti (1.Sf3)',
-    'Sizilianisch|Damengambit abgelehnt',
-  ],
-  ['kramnik', 'Vladimir Kramnik', 2000, 'Réti (1.Sf3)|Katalanisch', 'Russisch (Petrow)|Slawisch'],
-  ['anand', 'Viswanathan Anand', 2000, 'Spanisch|Königsbauer (1.e4) allgemein', 'Sizilianisch|Slawisch'],
-  ['ponomariov', 'Ruslan Ponomariov', 2002, 'Königsbauer (1.e4) allgemein', 'Offene Spiele (1…e5)|Damenindisch'],
-  ['kasimdzhanov', 'Rustam Kasimdzhanov', 2004, 'Königsbauer (1.e4) allgemein|Damengambit', 'Sizilianisch|Slawisch'],
-  ['topalov', 'Veselin Topalov', 2005, 'Damengambit|Katalanisch', 'Sizilianisch|Slawisch'],
-  ['carlsen', 'Magnus Carlsen', 2013, 'Spanisch|Damengambit', 'Offene Spiele (1…e5)|Damengambit abgelehnt'],
-  ['ding', 'Ding Liren', 2023, 'Damengambit|London-System', 'Offene Spiele (1…e5)|Nimzo-Indisch'],
-  ['gukesh', 'Gukesh Dommaraju', 2024, 'Damengambit|Katalanisch', 'Offene Spiele (1…e5)|Grünfeld'],
-  [
-    'sindarov',
-    'Javokhir Sindarov',
-    2026,
-    'Königsbauer (1.e4) allgemein|Damenbauer (1.d4) allgemein',
-    'Offene Spiele (1…e5)|Damengambit abgelehnt',
-  ],
-].map(([id, n, y, w, b]) => ({ id, n, y, ow: w.split('|'), ob: b.split('|') }));
+  ['karpov', 'Anatoly Karpov', 1975],
+  ['kasparov', 'Garry Kasparov', 1985],
+  ['khalifman', 'Alexander Khalifman', 1999],
+  ['kramnik', 'Vladimir Kramnik', 2000],
+  ['anand', 'Viswanathan Anand', 2000],
+  ['ponomariov', 'Ruslan Ponomariov', 2002],
+  ['kasimdzhanov', 'Rustam Kasimdzhanov', 2004],
+  ['topalov', 'Veselin Topalov', 2005],
+  ['carlsen', 'Magnus Carlsen', 2013],
+  ['ding', 'Ding Liren', 2023],
+  ['gukesh', 'Gukesh Dommaraju', 2024],
+  ['sindarov', 'Javokhir Sindarov', 2026],
+].map(([id, n, y, w, b]) => ({ id, n, y, ow: w?.split('|'), ob: b?.split('|') }));
+const WC_DUEL = WC_ALL.filter(c => c.ow);
 const WCD = { run: null, games: new Map() },
   WC_WAIT = 7 * 864e5;
 const wcShort = id => id[0].toUpperCase() + id.slice(1);
@@ -55,11 +46,11 @@ function wcState() {
   return S.wc;
 }
 const wcWins = id => HJ.s.wc?.won?.[id] || 0;
-const wcBeaten = () => WC_ALL.filter(c => wcWins(c.id)).length;
+const wcBeaten = () => WC_DUEL.filter(c => wcWins(c.id)).length;
 // Erst nach der letzten Szene der Geschichte. In einer neuen Reise bleibt es dabei.
 const wcOn = () => !!(HJ.s.done?.heim1 || HJ.s.ngp || wcBeaten());
-const wcRound = () => Math.min(...WC_ALL.map(c => wcWins(c.id)));
-const wcNow = () => (wcOn() ? WC_ALL.find(c => wcWins(c.id) === wcRound()) : null);
+const wcRound = () => Math.min(...WC_DUEL.map(c => wcWins(c.id)));
+const wcNow = () => (wcOn() ? WC_DUEL.find(c => wcWins(c.id) === wcRound()) : null);
 /* 100 Elo mehr als du, je weitere Runde 50 dazu. Verlierst du, sinkt deine Zahl und damit auch seine. */
 function wcElo(id) {
   if (WCD.run?.id === id && view === 'spiel' && mode === 'play' && !SPV.sel) return WCD.run.e;
@@ -70,7 +61,7 @@ function wcElo(id) {
 function wcChars() {
   const now = wcNow();
   if (!now) return [];
-  return WC_ALL.filter(c => c === now || wcWins(c.id)).map(c => {
+  return WC_DUEL.filter(c => c === now || wcWins(c.id)).map(c => {
     const elo = wcElo(c.id);
     return {
       id: 'wc:' + c.id,
@@ -159,7 +150,7 @@ function wcAfter() {
   hjSave();
   const last = wcWins(id) === wcRound();
   hjToast(
-    last ? T('wc.all', { m: WC_ALL.length }) : T('wc.won', { n: wcShort(id), k: wcBeaten(), m: WC_ALL.length }),
+    last ? T('wc.all', { m: WC_DUEL.length }) : T('wc.won', { n: wcShort(id), k: wcBeaten(), m: WC_DUEL.length }),
     25,
   );
 }
@@ -171,7 +162,7 @@ function wcCard() {
   if (!c || spRaw()?.c === id) return null;
   const k = wcBeaten(),
     elo = spElo(spOpp(id)),
-    p = k ? T('wc.next', { k, m: WC_ALL.length }) : T('wc.first'),
+    p = k ? T('wc.next', { k, m: WC_DUEL.length }) : T('wc.first'),
     later = () => {
       wcState().next = Date.now() + WC_WAIT;
       hjSave();
@@ -213,13 +204,13 @@ function wcReady(id) {
 /* ---------- Sammlung im Profil ---------- */
 function wcTile() {
   if (!wcOn()) return [];
-  const last = WC_ALL.filter(c => wcWins(c.id)).at(-1);
+  const last = WC_DUEL.filter(c => wcWins(c.id)).at(-1);
   return [
     [
       'wc',
       T('chp.title'),
       '1',
-      T('today.of', { n: wcBeaten(), m: WC_ALL.length }),
+      T('today.of', { n: wcBeaten(), m: WC_DUEL.length }),
       last ? wcArt(last.id) : { ic: 'crown', n: '0' },
       null,
       () => wcPage(),
@@ -231,7 +222,7 @@ function wcPage() {
     w = hjPage(
       'wcSet',
       esc(T('chp.title')),
-      `<p class="hint">${esc(T('today.of', { n: wcBeaten(), m: WC_ALL.length }))}</p><ul class="tdShelf tdAll">${WC_ALL.map(
+      `<p class="hint">${esc(T('today.of', { n: wcBeaten(), m: WC_DUEL.length }))}</p><ul class="tdShelf tdAll">${WC_DUEL.map(
         c => {
           const won = wcWins(c.id);
           return tdCard({

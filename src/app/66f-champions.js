@@ -1,6 +1,6 @@
 /* ================= Alle Weltmeister =================
    Die Großmeisterliste der FIDE kennt nur, wen sie heute führt. Fischer, Tal oder Capablanca fehlen dort. Hier stehen alle Weltmeister
-   (lib/Service/Champions.php) mit ihren WM-Partien, zum Nachspielen und zum Nachbauen als Gegner.
+   (lib/Service/Champions.php) mit ihren WM-Partien, zum Nachspielen. Nachbauen lassen sich nur die zehn aus WC_DUEL.
    „Du spielst wie …“ ist ein Link zu dem, dessen Stil deinem am nächsten kommt. Nur Name und Zahl, keine Erklärung. */
 const CHP = {
   at: 0,
@@ -86,7 +86,8 @@ function chpData(key) {
   const duel = wcNow()?.id === c.id;
   if (duel) acts.push(['wcgo', T('rv.see'), true]);
   if (ready) acts.push(['play', T('pr.play'), !duel]);
-  if (c.games >= 10 && (!b || b.status === 'error')) acts.push(['chpbuild', T('find.build'), !duel]);
+  if (WC_DUEL.some(x => x.id === c.id) && c.games >= 10 && (!b || b.status === 'error'))
+    acts.push(['chpbuild', T('find.build'), !duel]);
   return {
     key,
     id: c.id,
@@ -103,6 +104,7 @@ function chpData(key) {
     c: ready ? allOpp().find(x => x.id === 'b' + b.id) : undefined,
     source: c.games ? { n: 'PGN Mentor' } : null,
     acts,
+    real: !!b || acts.length > 0,
   };
 }
 // Die Stellung nach zwölf Halbzügen zeigt, was eröffnet wurde.

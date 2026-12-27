@@ -489,6 +489,9 @@ class ApiController extends Controller {
 		if ($site === 'wm') {
 			// Weltmeister: Die Partien liegen auf dieser Nextcloud, die Engine bekommt sie mitgeschickt.
 			$job['games'] = $this->champions->forBot(strtolower($name));
+			if ($job['games'] === null) {
+				return $this->err(400, 'Dieser Weltmeister lässt sich nicht nachbauen.');
+			}
 			if (count($job['games']) < 10) {
 				return $this->err(400, 'Von diesem Weltmeister sind zu wenig Partien geladen.');
 			}
