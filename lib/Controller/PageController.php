@@ -137,6 +137,12 @@ class PageController extends Controller {
 			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Neuigkeiten nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
 			$news = null;
 		}
+		try {
+			$world = \OCP\Server::get(\OCA\Schachtrainer\Service\WorldMatches::class)->count();
+		} catch (\Throwable $e) {
+			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: WM-Partien nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
+			$world = null;
+		}
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
@@ -149,6 +155,8 @@ class PageController extends Controller {
 			// Nachgeladene Geschichten, Bilder und Aufnahmen unter pack/<Kennung>/<Datei>
 			'packs' => $packs,
 			'news' => $news,
+			// Geladene Weltmeisterschaften, null, wenn sich das nicht lesen lässt
+			'wm' => $world,
 			'pack' => substr($this->urls->linkToRoute('schachtrainer.story.file', ['id' => 'abc', 'name' => 'abc.jpg']), 0, -11),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'ui' => ['planMinutes' => \OCA\Schachtrainer\Service\PlanMinutes::of($ui, $saved('st_lp'))] + (is_array($ui) ? $ui : []),

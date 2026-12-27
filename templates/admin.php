@@ -123,7 +123,7 @@ style('schachtrainer', 'settings');
 		<span id="st-voice-res" role="status"></span>
 	</p>
 
-	<h3>Rätsel und Geschichten</h3>
+	<h3>Rätsel, Geschichten und WM-Partien</h3>
 	<p class="settings-hint">
 		Einmal am Tag sieht diese Nextcloud auf github.com nach, ob es Neues gibt. Frische Rätsel aus der freien Sammlung von Lichess kommen
 		etwa einmal im Monat von selbst dazu (deutlich unter 1 MB), ohne dass die App ein Update braucht. Neue Geschichten für Gustavs Narrenkalender lädst du
@@ -135,6 +135,17 @@ style('schachtrainer', 'settings');
 		<p id="stp-packs-state" role="status"></p>
 	</div>
 	<p><strong><?php p($_['puzzles'] ? '✓ Zusätzliche Rätsel: ' . number_format($_['puzzles']['count'], 0, ',', '.') . ', Stand ' . implode('/', array_reverse(explode('-', $_['puzzles']['stand']))) : 'Bisher nur die Rätsel aus dem App-Paket.'); ?></strong></p>
+
+	<h4 id="st-wm">Weltmeisterschaften</h4>
+	<p class="settings-hint">
+		Fast 3.000 Partien der Weltmeisterschaften von 1886 bis 2024 zum Nachspielen, ohne Engine. Dieser Server holt sie einmal bei
+		<a href="https://www.pgnmentor.com/files.html" target="_blank" rel="noreferrer noopener">PGN Mentor</a>, zusammen etwa 2 MB.
+		Danach stehen sie für alle unter „Trainieren“ bereit. Übertragen wird nichts über euch.
+	</p>
+	<p>
+		<button id="st-wm-load">WM-Partien laden</button>
+		<span id="st-wm-res" role="status"></span>
+	</p>
 
 	<h3>Übersetzungen</h3>
 	<p class="settings-hint">

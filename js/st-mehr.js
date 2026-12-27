@@ -7371,7 +7371,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.2', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.3', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7382,7 +7382,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.2';
+const draft = fen + '\n' + move + '\n1.95.3';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -10592,6 +10592,134 @@ const b = el.querySelector('#growWeek');
 if (b)
 b.onclick = () =>
 trainingCalendar(hjPage('classYear', esc(T('class.calendar')), trainingHero(), null, T('pr.title')));
+}
+const WM = { games: new Map(), shown: 40 };
+const WM_ERAS = [2006, 1993, 1948, 0];
+const wmPts = n => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
+const wmTitle = e => (e.two ? e.two.map(([n]) => vbName(n)).join(' – ') : T('wm.tour', { n: e.p }));
+const wmFacts = e =>
+[e.y, e.two ? e.two.map(([, n]) => wmPts(n)).join(' : ') : '', gmCount(e.g)].filter(Boolean).join(' · ');
+async function wmPage(back = trFrom()) {
+const w = hjPage(
+'wmW',
+esc(T('wm.t')),
+`<p class="hint">${esc(T('wm.intro'))}</p><div id="wmList" aria-live="polite"><p class="hint" role="status">${esc(T('find.busy'))}</p></div>`,
+null,
+back,
+);
+const el = w.querySelector('#wmList');
+let l;
+try {
+l = await api('/api/wm');
+} catch (e) {
+stErr(e);
+el.innerHTML = `<p class="hint" role="status">${esc(T('find.err'))}</p>`;
+return;
+}
+if (!el.isConnected) return;
+const manage = window.__NC?.manage,
+open =
+l.have >= l.total
+? ''
+: manage
+? `<p><a class="btn" href="${esc(manage)}#st-wm" target="_top">${esc(T('wm.load'))}</a></p>`
+: l.have
+? ''
+: `<p class="hint">${esc(T('wm.need'))}</p>`,
+era = e => WM_ERAS.findIndex(y => +e.y.slice(0, 4) >= y);
+el.innerHTML =
+open +
+WM_ERAS.map((_, i) => l.events.filter(e => era(e) === i))
+.filter(g => g.length)
+.map(
+g =>
+`<h3 class="bsLv">${esc([...new Set([g.at(-1).y.slice(0, 4), g[0].y.slice(-4)])].join('–'))}</h3><ul class="bsGames">${g
+.map(
+e =>
+`<li><button type="button" class="btn" data-wm="${esc(e.id)}"><b>${esc(wmTitle(e))}</b><small>${esc(wmFacts(e))}</small></button></li>`,
+)
+.join('')}</ul>`,
+)
+.join('') +
+(l.have ? `<p class="hint">${esc(T('gp.source', { n: 'PGN Mentor' }))}</p>` : '');
+el.querySelectorAll('[data-wm]').forEach(b => (b.onclick = () => wmOpen(l.events.find(e => e.id === b.dataset.wm))));
+}
+async function wmOpen(e, { n = WM.shown, at = null } = {}) {
+const w = hjPage(
+'wmOne',
+esc(wmTitle(e)),
+`<p class="hint">${esc(wmFacts(e))}</p><ul class="bsGames" id="wmGames"></ul><p class="hint" id="wmState" role="status">${esc(T('find.busy'))}</p><button type="button" class="btn hide" id="wmMore">${esc(T('gm.more'))}</button>`,
+null,
+T('wm.t'),
+),
+ul = w.querySelector('#wmGames'),
+more = w.querySelector('#wmMore');
+let L = WM.games.get(e.id);
+try {
+if (!L) WM.games.set(e.id, (L = (await api('/api/wm/' + e.id)).games));
+} catch (err) {
+stErr(err);
+w.querySelector('#wmState').textContent = T('find.err');
+return;
+}
+if (!ul.isConnected) return;
+w.querySelector('#wmState').remove();
+const paint = () => {
+const from = ul.children.length;
+ul.insertAdjacentHTML(
+'beforeend',
+L.slice(from, n)
+.map((g, i) => {
+const facts = [
+g.n && g.n !== '?' ? T(e.two ? 'wm.game' : 'wm.round', { n: g.n }) : '',
+g.r.replace(/1\/2/g, '½'),
+g.e,
+];
+return `<li><button type="button" class="btn" data-wmg="${from + i}"><b>${esc(vbName(g.w) + ' – ' + vbName(g.b))}</b><small>${esc(facts.filter(Boolean).join(' · '))}</small></button></li>`;
+})
+.join(''),
+);
+for (const b of [...ul.querySelectorAll('[data-wmg]')].slice(from))
+b.onclick = () => wmGame(e, L[+b.dataset.wmg], { n, at: +b.dataset.wmg });
+more.classList.toggle('hide', n >= L.length);
+return ul.children[from]?.firstChild;
+};
+paint();
+more.onclick = () => {
+n += WM.shown;
+paint()?.focus();
+};
+if (at != null) ul.querySelector(`[data-wmg="${at}"]`)?.focus();
+}
+async function wmGame(e, g, seen) {
+try {
+pgClear();
+await gmPlay(
+{
+white: g.w,
+black: g.b,
+result: g.r,
+date: g.d,
+event: wmTitle(e),
+san: g.s.split(' '),
+eval: [],
+plain: 'PGN Mentor',
+url: '',
+},
+{
+side: g.r === '0-1' ? 'b' : 'w',
+label: T('wm.t'),
+back: async () => {
+TR.back = { td: 'wm', y: 0 };
+goTab('train');
+wmOpen(e, seen);
+},
+},
+);
+} catch (err) {
+stErr(err);
+hjToast(T('find.err'), '');
+}
 }
 const AI = { run: 0, lines: new Map() },
 AI_STORE = 'ot-aistudies',

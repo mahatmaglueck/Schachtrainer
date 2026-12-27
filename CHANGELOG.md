@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.3 – 2026-12-27
+
+- Neu unter „Trainieren“: Weltmeisterschaften. Fast 3.000 Partien von 1886 bis 2024 zum Nachspielen. An den Schlüsselstellen ziehst du zuerst selbst.
+- Die Partien lädt die Administration einmal unter „Einstellungen → Schachtrainer“. Der Server holt sie bei PGN Mentor, eine Engine braucht es dafür nicht.
+
 ## 1.95.2 – 2026-12-27
 
 - „Heute“ nennt oben einen nächsten Schritt mit Dauer und einem goldenen Knopf. Ein Tipp, und die Übung beginnt. Die Karten darunter bleiben ohne Knöpfe.

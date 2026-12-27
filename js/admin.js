@@ -61,6 +61,35 @@ document.addEventListener('DOMContentLoaded', () => {
 	if ($('st-gm-load')) $('st-gm-load').addEventListener('click', () => gmShow('all'))
 	if ($('st-gm-players')) $('st-gm-players').addEventListener('click', () => gmShow('players'))
 	gmShow(false)
+	// --- Weltmeisterschaften: Der Server holt je Aufruf ein paar Dateien, die Seite fragt weiter, bis alles da ist ---
+	const wmLoad = async start => {
+		const el = $('st-wm-res'), b = $('st-wm-load'); if (!el || !b) return
+		const say = (j, busy) => {
+			b.hidden = j.have >= j.total
+			b.disabled = busy
+			el.textContent = j.have >= j.total ? `✓ ${j.have} Weltmeisterschaften`
+				: busy ? `Wird geladen … ${j.have} von ${j.total}`
+					: j.offline ? '✗ Dieser Server darf nicht ins Internet.'
+						: start ? `✗ ${j.have} von ${j.total} geladen. PGN Mentor antwortet gerade nicht. Ein neuer Start macht dort weiter.`
+							: j.have ? `${j.have} von ${j.total} geladen.` : 'Noch nicht geladen.'
+		}
+		const ask = async o => {
+			const r = await fetch(OC.generateUrl('/apps/schachtrainer/api/' + (o ? 'admin/wm' : 'wm')), { ...o, headers: { requesttoken: OC.requestToken } })
+			if (!r.ok) throw new Error('Fehler ' + r.status)
+			return r.json()
+		}
+		try {
+			let j = await ask()
+			while (start && j.have < j.total) {
+				say(j, true)
+				j = await ask({ method: 'POST' })
+				if (!j.loaded) break
+			}
+			say(j, false)
+		} catch (err) { b.disabled = false; el.textContent = '✗ ' + err.message }
+	}
+	if ($('st-wm-load')) $('st-wm-load').addEventListener('click', () => wmLoad(true))
+	wmLoad(false)
 
 	// --- Stimmen: Stand beider Teile, auf Wunsch sofort laden ---
 	const voicePart = (name, j, later) => {

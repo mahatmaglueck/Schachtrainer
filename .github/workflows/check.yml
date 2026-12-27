@@ -81,12 +81,14 @@ jobs:
         run: python3 tools/geschichten/paket.py && python3 tests/geschichten_test.py && php tests/stories.php
       - name: Frische Rätsel packen, prüfen und ergänzen, neue Geschichten melden
         run: python3 tests/raetsel_test.py && php tests/puzzle_pack.php
+      - name: WM-Partien lesen und in Schritten laden
+        run: php tests/weltmeister.php
       - name: Paket klein genug für den App Store
         run: bash tools/paket.sh /tmp/paket
       - name: Voreingestellte Lernzeit
         run: php tests/plan_minutes.php
       - name: Notfall-Engine
-        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs tests/endspiel-tabelle.test.cjs tests/admin-stimmen.test.cjs tests/gliederung.test.cjs
+        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs tests/endspiel-tabelle.test.cjs tests/admin-stimmen.test.cjs tests/admin-weltmeister.test.cjs tests/gliederung.test.cjs
       # Lernkarten: Auswahl, Schwierigkeit und ein gerechnetes Jahr mit fünf, zehn und zwanzig Minuten
       - name: Lernkarten und Lernverlauf
         run: node tests/cards184.cjs && node tests/plan185.cjs

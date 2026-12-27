@@ -14,18 +14,18 @@ test('Persönliche Einstellungen',()=>{
 // Was für alle auf der Nextcloud gilt, braucht Adminrechte. Nextcloud prüft sie, solange weder NoAdminRequired noch PublicPage dabeisteht.
 test('Nur die Verwaltung lädt und ändert für alle',()=>{
  const dir=path.join(__dirname,'../lib/Controller'),methods=php=>[...php.matchAll(/((?:^[ \t]*#\[[^\n]*\n)+)[ \t]*public function (\w+)\([\s\S]*?(?=^[ \t]*(?:\/\*\*|#\[|p\w+ function)|(?![\s\S]))/gm)].map(m=>({head:m[1],name:m[2],body:m[0]}))
- const offen=m=>/NoAdminRequired|PublicPage/.test(m.head),fuerAlle=m=>/->askStories\(|stories->load\(|order->load\(|->config->(?:set(?:App)?Value|delete(?:Key|AppValue))/.test(m.body)
+ const offen=m=>/NoAdminRequired|PublicPage/.test(m.head),fuerAlle=m=>/->askStories\(|stories->load\(|order->load\(|matches->load\(|->config->(?:set(?:App)?Value|delete(?:Key|AppValue))/.test(m.body)
  const verstoss=php=>methods(php).filter(m=>offen(m)&&(/\/api\/admin\//.test(m.head)||fuerAlle(m))).map(m=>m.name)
  for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('Controller.php')))assert.deepEqual(verstoss(read('lib/Controller/'+f)),[],f)
- const story=read('lib/Controller/StoryController.php'),voice=read('lib/Controller/VoiceController.php')
- assert.deepEqual([story,voice].map(s=>methods(s).filter(fuerAlle).map(m=>m.name)),[['load'],['load']])
+ const story=read('lib/Controller/StoryController.php'),voice=read('lib/Controller/VoiceController.php'),world=read('lib/Controller/WorldController.php')
+ assert.deepEqual([story,voice,world].map(s=>methods(s).filter(fuerAlle).map(m=>m.name)),[['load'],['load'],['load']])
  // Gegenprobe: Ein Attribut zu viel, und jeder könnte laden.
  assert.deepEqual(verstoss(story.replace("\t#[FrontpageRoute(verb: 'POST'","\t#[NoAdminRequired]\n\t#[FrontpageRoute(verb: 'POST'")),['load'])
  assert.doesNotMatch(read('js/personal.js')+read('templates/personal.php'),/stp-stories-load|method: 'POST'|api\/admin/)
 })
 test('Verwaltung',()=>{
  const html=read('templates/admin.php'),O=outline(html,/<(?:input|button|select) id="st-([\w-]+)"/g).map(([h,...k])=>[h,k.join(' ')])
- assert.deepEqual(O,[['Engine (optional)','engine-url engine-key engine-test gm-players gm-load'],['Partien auswerten','an tb sf ms budget'],['KI-Trainer','ai-test ai ai-limit save'],['Stimmen','voice-load'],['Rätsel und Geschichten',''],['Übersetzungen','l10n-lang l10n-q l10n-only l10n-save l10n-csv']])
+ assert.deepEqual(O,[['Engine (optional)','engine-url engine-key engine-test gm-players gm-load'],['Partien auswerten','an tb sf ms budget'],['KI-Trainer','ai-test ai ai-limit save'],['Stimmen','voice-load'],['Rätsel, Geschichten und WM-Partien','wm-load'],['Übersetzungen','l10n-lang l10n-q l10n-only l10n-save l10n-csv']])
  // Alles, was der Knopf speichert, steht über ihm.
  const js=read('js/admin.js'),body=/const body = \{([\s\S]*?)\}\n/.exec(js)[1],at=html.indexOf('id="st-save"')
  for(const [,id] of body.matchAll(/\$\('(st-[\w-]+)'\)/g))assert.ok(html.indexOf(`id="${id}"`)<at&&html.includes(`id="${id}"`),id+' steht über „Speichern“')

@@ -681,6 +681,19 @@ function trContent(first) {
           ...options.filter(o => o.group === 'basics'),
           lwCard(),
           { id: 'bauern', art: bsArt('iso'), t: T('bs.t'), r: T('bs.why'), k: T('kz.pawns'), go: () => bsPage() },
+          // Erst zu sehen, wenn die Partien da sind. Die Verwaltung sieht die Karte vorher und kommt von dort zum Laden.
+          ...(window.__NC?.wm || (window.__NC?.manage && window.__NC.wm === 0)
+            ? [
+                {
+                  id: 'wm',
+                  art: { fen: 'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b - - 0 1' },
+                  t: T('wm.t'),
+                  r: T('wm.why'),
+                  k: '1886–2024',
+                  go: () => wmPage(),
+                },
+              ]
+            : []),
           ...free.filter(x => x.row === 'phases'),
         ],
       ],
@@ -831,6 +844,7 @@ function trainingRender(el, av) {
     (card || $('trAll')).focus({ preventScroll: true });
   }
   if (from?.td === 'bauern') bsPage();
+  if (from?.td === 'wm') wmPage();
   if (from?.td === 'mist') mistPage();
   if (from?.gr != null) grPage(from.gr);
   if (from?.lw != null) {
