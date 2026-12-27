@@ -69,7 +69,10 @@ async function schnittstellen(){
   const x=(await gut('chef','GET','/api/content')).items[0];await gut('chef','PUT','/api/content',{id:x.id,scope:x.scope_id,revision:x.revision,text:'Antwort'})
  })
  await teil('Turnier und Seiten',async()=>{
-  const tu=await ruf('anna','POST','/turnier/leitung',{op:'state'},{'X-Tournament':'1'});assert([200,400].includes(tu.code),'Turnier '+tu.code+' '+tu.s.slice(0,200))
+  // Leitung lädt ein, ein Gast ohne Konto tritt bei
+  const X={'X-Tournament':'1'},an=await gut('anna','POST','/turnier/leitung',{op:'sync'},X),ein=await gut('anna','POST','/turnier/leitung',{op:'invite',v:an.state.v},X)
+  const gast=await gut('','POST','/turnier/spiel',{op:'join',room:ein.room,token:ein.state.join,name:'Zoë ♟'},X);assert(gast.ticket,'Gast bekommt sein Ticket')
+  assert((await gut('anna','POST','/turnier/leitung',{op:'sync'},X)).state.players.some(p=>p.name==='Zoë ♟'))
   for(const p of ['/turnier','/turnier/gast','/watch','/pgn','/frame','/']){const r=await ruf('anna','GET',p,undefined,{Accept:'text/html'});assert.equal(r.code,200,p)}
  })
 }
@@ -78,12 +81,12 @@ async function browser(){
  const fehler=[]
  try{
   const seite=async(wer,groesse)=>{
-   const c=await b.newContext({viewport:groesse,locale:'de-DE'}),p=await c.newPage();p.setDefaultTimeout(30000)
+   const c=await b.newContext({viewport:groesse,locale:'de-DE'}),p=await c.newPage();p.setDefaultTimeout(30000);const netz=[];p.on('response',r=>netz.push(r.status()+' '+r.request().method()+' '+r.url().slice(0,110)));p.on('requestfailed',r=>netz.push('X '+r.failure()?.errorText+' '+r.url().slice(0,110)));p.on('console',m=>m.type()==='error'&&netz.push('K '+m.text().slice(0,160)))
    const eigen=s=>/schachtrainer/.test(s)
    p.on('pageerror',e=>eigen(e.stack||'')&&fehler.push('Fehler im Programm: '+(e.stack||e.message).slice(0,400)))
    p.on('console',m=>{const wo=m.location().url||'';if(m.type()==='error'&&(eigen(wo)||eigen(m.text())))fehler.push('Konsole: '+m.text().slice(0,300)+' '+wo.slice(-80))})
    p.on('response',r=>{if(r.status()>=400&&eigen(r.url()))fehler.push(r.status()+' '+r.request().method()+' '+r.url())})
-   await p.goto(URL0+'/index.php/login');await p.locator('#user').fill(wer);await p.locator('#password').fill(PASS);await p.locator('button[type=submit]').first().click();await p.waitForURL(u=>!/\/login/.test(u.pathname));return p
+   await p.goto(URL0+'/index.php/login');await p.locator('#user').fill(wer);await p.locator('#password').fill(PASS);await p.locator('button[type=submit]').first().click();await p.waitForURL(u=>!/\/login/.test(u.pathname),{waitUntil:'commit'}).catch(async e=>{await p.screenshot({path:path.join(OUT,'anmeldung.png')});throw Error('Anmeldung bleibt bei '+p.url()+' | '+(await p.locator('body').innerText()).replace(/\s+/g,' ').slice(0,500)+' | '+netz.slice(-12).join(' ; '))});return p
   }
   for(const [name,g] of [['rechner',{width:1280,height:900}],['handy',{width:390,height:844}]]){
    const p=await seite('anna',g),t=Date.now();await p.goto(URL0+'/index.php/apps/schachtrainer/')

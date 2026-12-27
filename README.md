@@ -112,6 +112,12 @@ Das Skript prüft das Paket, erhält die vorhandene Aufgabensammlung und sichert
 
 Für Tests akzeptiert das Skript als zweites Argument auch `main`, eine Commit-ID oder ein lokales Quellarchiv mit dem Stammordner `schachtrainer/`. Die Beispiele oben laden Skript und Quellcode vom selben Git-Tag.
 
+### Geräte und Server
+
+- **Handys und Browser**: iPhone und iPad ab iOS 15.4, sonst jeder aktuelle Browser. Eine Android- oder iOS-App brauchst du nicht.
+- **Lädt die App lange?** Schalte am Webserver die Komprimierung für JavaScript, CSS und JSON ein (`gzip`). Das erste Öffnen braucht dann statt 2,6 MB nur 0,8 MB, im langsamen Mobilfunk 5 statt 14 Sekunden.
+- **Ohne HTTPS** läuft fast alles. Nur die Anmeldung bei Lichess, das elektronische Brett und ein Display, das beim Vorlesen anbleibt, brauchen eine sichere Adresse. Das verlangen die Browser.
+
 ### Partieanalyse einrichten
 
 1. Installiere für die Hintergrundanalyse Stockfish auf dem Server, unter Debian oder Ubuntu mit `apt install stockfish`. Alternativ kann die Schachtrainer Engine die Berechnung übernehmen. Ohne Server-Engine rechnet der Browser bei geöffneter App.

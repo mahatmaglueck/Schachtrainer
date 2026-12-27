@@ -47,7 +47,11 @@ if [ "$art" = update ]; then
   node "$here/echte-nextcloud.cjs" vorher
 fi
 einspielen /tmp/paket/schachtrainer
-[ "$art" = update ] && O upgrade
+if [ "$art" = update ]; then
+  O upgrade
+  # PHP behält den alten Code bis zu eine Minute im Speicher (opcache.revalidate_freq). Darauf wartet die Probe nicht.
+  docker exec nc apache2ctl graceful 2>/dev/null; sleep 2
+fi
 O app:enable schachtrainer
 pruefe node "$here/echte-nextcloud.cjs" ${art:+"$art"}
 # Hintergrundaufgaben. Die Stimmen (rund 70 MB) lädt LoadVoices, die lässt diese Probe weg.
