@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.95.7 – 2026-12-27
+
+- „Heute“ zeigt jetzt alles, was fällig oder überfällig ist, auch wenn es nicht mehr in den Tagesplan passt: Eröffnungen, Endspiele, Bauernstrukturen, Grundsätze, Regeln, Lernkarten, eigene Fehler und Aufgaben, die zuletzt nur mit Hilfe gelangen. Alles steht zusammen auf einer Karte „Wiederholen“.
+- Ist „Heute“ leer, hast du für heute genug gelernt. Nichts steht doppelt, und „Alles erledigt“ kommt erst, wenn auch „Wiederholen“ leer ist. Von den eigenen Fehlern genügen drei am Tag.
+- „Trainieren“ ist für alle, die mehr wollen: Oben stehen nur zusätzliche Aufgaben, unter „Alle Übungen“ alles Weitere, auch das Fällige.
+- Fällige Lernkarten übst du in Runden von bis zu zehn Karten, die am längsten überfälligen zuerst.
+- Die Prozentzahl „Menschlichkeit“ steht jetzt an jedem Profilbild: bei dir, bei Mitspielern und bei allen Bots. Fehlen noch Partien, steht dort „– %“.
+- Jeder hat nur noch eine Zahl, und alle sehen dieselbe. Reichen die Partien gegen andere auf dieser Nextcloud nicht, zählen alle deine Partien, auch die gegen Bots. Bei Bots genügen drei Partien statt sechs.
+- Behoben: Profilbilder aus der Nextcloud luden nicht, wenn die Adresse deiner Nextcloud kein „index.php“ enthält. Betroffen waren Profil, Rangliste, Partien und Chat.
+
 ## 1.95.6 – 2026-12-27
 
 - „Heute“ lässt sich Karte für Karte abarbeiten: Was erledigt ist, verschwindet. Ist das Training geschafft, führt der goldene Knopf oben zur nächsten Karte.

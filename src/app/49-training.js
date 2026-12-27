@@ -376,7 +376,7 @@ const TR = { back: null, game: null, shelf: {} };
 const trFen = fen => ({ fen, flip: fen.split(' ')[1] === 'b', zoom: 1 });
 const trDay = day => spWhen(Date.parse(day + 'T12:00') / 1000);
 // Alles, was fällig ist oder zuletzt nur mit Hilfe gelang. Am längsten Fälliges zuerst.
-function trRepeats() {
+function trRepeats(alle) {
   const out = [],
     seen = new Set(),
     ends = egRes();
@@ -397,6 +397,8 @@ function trRepeats() {
       });
   }
   studyExtras(out);
+  // Misslungenes zuerst
+  out.sort((a, b) => (b.id === 'study-retry') - (a.id === 'study-retry'));
   for (const { k } of BS)
     if (lqDue(k))
       out.push({
@@ -407,7 +409,11 @@ function trRepeats() {
         r: T('tr.due', { d: spWhen(Date.now() / 1000) }),
         k: T('kz.due'),
         hot: true,
-        go: () => lqOpen(k, { back: T('tab.train'), done: () => trRepaint() }),
+        go: () =>
+          lqOpen(k, {
+            back: T(view === 'heute' ? 'tab.today' : 'tab.train'),
+            done: () => (view === 'heute' ? tdListPaint() : trRepaint()),
+          }),
       });
   for (const e of ENDG)
     if (ends[e.id]?.help)
@@ -423,12 +429,13 @@ function trRepeats() {
           tvGo('end');
         },
       });
-  return out.slice(0, 10);
+  return alle ? out : out.slice(0, 10);
 }
 // Die drei Unterrichtsformen. Der Trainer wählt die Aufgabe, die Karte zeigt den Stand.
-function trLessons() {
+// kuer: für die Auswahl oben, dort steht nichts als fällig (das zeigt „Heute“)
+function trLessons(kuer) {
   const s = lpLoad(),
-    due = l => Object.values(l).filter(x => x?.next <= hjToday()).length;
+    due = l => (kuer ? 0 : Object.values(l).filter(x => x?.next <= hjToday()).length);
   const cards = due(s.cards),
     rules = Object.fromEntries(Object.entries(s.rules || {}).filter(([k]) => +k >= 0 && +k < 22)),
     known = Object.keys(rules).length,
@@ -589,24 +596,27 @@ async function tmGm() {
     if (view === 'training') hjToast(T('find.err'), '');
   }
 }
-/* Eine Empfehlung mit Grund, das Dringendste zuerst: Misslungenes, Fälliges, der eigene Partiefehler, eine belegte Schwäche, neuer Stoff.
-   Jeder Grund stammt aus gespeicherten Ergebnissen. Fälliges steht dann nur hier, nicht noch einmal in „Wiederholen“. */
-function trAdvice(repeats, options) {
-  const due = repeats.find(x => x.id === 'study-retry') || repeats[0];
-  if (due) return { ...due, why: due.why || due.r, note: due.why ? due.r : '' };
-  // Der Grundsatz aus der letzten Partie leitet das Training ein.
-  const gr = grAdvice();
-  if (gr) return gr;
+/* Drei Stufen (Entscheidung von René, 27.12.2026): „Heute“ ist die Pflicht mit allem Fälligen (tdFaellig), hier oben steht die Kür,
+   und „Alle Übungen“ enthält den Rest. Fälliges und Aufgaben, die im Tagesplan noch offen sind, empfiehlt diese Seite deshalb nicht.
+   Der Reihe nach: der eigene Partiefehler, eine belegte Schwäche, neuer Stoff. Jeder Grund stammt aus gespeicherten Ergebnissen. */
+function trAdvice(options) {
+  // Nur lesen: Der Besuch hier legt keinen Tagesplan an.
+  let P = null;
+  try {
+    P = JSON.parse(ls.get('ot-today', 'null'));
+  } catch (e) {}
+  const plan = P?.d === hjToday() && Array.isArray(P.tasks) ? P.tasks.filter(t => !t.done) : [],
+    frei = a => !plan.some(t => t.action === a);
   const opt = id => options.find(o => o.id === 'free-' + id),
     own = chainCur();
-  if (own && ['orig', 'cmp', 'rep', 'again'].includes(chainNext(own)) && chainCheck(own, own.color))
+  if (own && frei('own') && ['orig', 'cmp'].includes(chainNext(own)) && chainCheck(own, own.color))
     return {
       ...opt('own'),
       id: 'advice',
       why: T('chain.source', { d: new Date(own.at * 1000).toLocaleDateString(LANG) }) + '. ' + T('own.goal') + '.',
     };
   const p = stgCur() >= 2 && tdPractice();
-  if (p) {
+  if (p && !plan.some(t => t.action === 'tac' && t.theme === p.theme)) {
     const theme = tvTheme(p.theme);
     return {
       id: 'advice',
@@ -628,17 +638,17 @@ function trAdvice(repeats, options) {
       why: T('lw.after', { o: trRaw(REP[way.rep].line.name) }) + ' ' + lwWhy(way),
       go: () => (way.k === 'plan' ? way.go() : lwGo(way)),
     };
-  const e = stgCur() >= 4 && endNext();
+  const e = stgCur() >= 4 && frei('end') && ENDG.length && endNew();
   if (e)
     return {
       id: 'advice',
       art: biEnd(e.fen),
       t: trRaw(e.t),
-      why: T(egRes()[e.id] ? 'reason.end.help' : 'reason.end.new'),
+      why: T('reason.end.new'),
       go: () => tdGo({ action: 'end', eg: e.id }),
     };
-  const line = olSpec(undefined, tdMethod().id, true);
-  if (line)
+  const line = frei('opening') && olSpec(undefined, tdMethod().id, true);
+  if (line && !line.review)
     return {
       id: 'advice',
       art: tdTaskArt({ action: 'opening', lesson: line }),
@@ -646,20 +656,20 @@ function trAdvice(repeats, options) {
       why: tdReason({ action: 'opening', lesson: line }) || T('path.next') + '.',
       go: () => olStart(line),
     };
-  return { ...trLessons()[0], id: 'advice', why: T('path.next') + '.' };
+  return { ...trLessons(true)[0], id: 'advice', why: T('path.next') + '.' };
 }
 // Was es gerade gibt: Empfehlung und alle Reihen. Feste Zugänge stehen in jeder Reihe vorn.
 function trContent(first) {
   const repeats = trRepeats(),
     options = trOptions(),
     free = lessonFree(),
-    advice = first ? null : trAdvice(repeats, options);
+    advice = first ? null : trAdvice(options);
   return {
     repeats,
     options,
     advice,
     groups: [
-      ['trRepeat', T('train.repeat'), repeats.filter(x => x.id !== advice?.id)],
+      ['trRepeat', T('train.repeat'), repeats],
       [
         'trGames',
         T('tr.g.games'),
@@ -702,15 +712,14 @@ function trContent(first) {
     ],
   };
 }
-/* Drei Karten zur Wahl: erst Offenes (Fälliges, eigene Fehler), dann Taktik, dann was zur Spielstärke passt.
+/* Drei Karten zur Wahl: erst die eigenen Fehler, dann Taktik, dann was zur Spielstärke passt. Fälliges steht in „Heute“.
    Den Lernpfad bekommt, wer eine Eröffnung begonnen hat oder etwa 1000 Elo spielt. Davor kommen Lernkarten und Grundsätze. */
-function trPicks({ repeats, options, advice }) {
+function trPicks({ options, advice }) {
   const opt = id => options.find(o => o.id === 'free-' + id),
     open = mistGroups().reduce((n, g) => n + g.open, 0),
-    lessons = trLessons();
+    lessons = trLessons(true);
   const elo = (typeof strategyElo === 'function' ? strategyElo() : null) ?? lpLoad().probe?.level ?? 0;
   return [
-    repeats.find(x => x.id !== advice?.id),
     open > 0 && { ...opt('own'), ...mistCard(), r: T('tr.open', { n: open }) },
     opt('taktik'),
     (elo >= 1000 || REP.some((_, i) => lwSteps(i)[0].n > 0)) && lwCard(),
@@ -811,9 +820,7 @@ function trainingRender(el, av) {
       szene: 'gew1',
       klein: `<h2 tabindex="-1">${esc(T('tab.train'))}</h2><span class="trBy"><span class="trFace" aria-hidden="true" ${av}></span>${esc(first ? tdMethod().n : T('adv.by', { n: tdMethod().n }))}</span>`,
       titel: first ? first[1] : advice.t,
-      text: first
-        ? esc(first[2])
-        : esc(advice.why) + (advice.note ? ` <small class="trDue">${esc(advice.note)}</small>` : ''),
+      text: first ? esc(first[2]) : esc(advice.why),
       knopf: first
         ? `<button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button>`
         : `<button type="button" class="btn pri" data-td="${esc(advice.id)}">${esc(start)}</button>`,

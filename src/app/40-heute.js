@@ -112,6 +112,22 @@ function tdMentor() {
   return step?.m ? hjMentor(step.m) : coach();
 }
 // Was im Endspiel als Nächstes dran ist. Ohne fälligen Stoff null, mit any die Stellung, die am längsten zurückliegt.
+// Endspiele, die ohne Hilfe gelangen und nach ihrer Pause wieder dran sind
+function endDue() {
+  const elo = typeof strategyElo === 'function' ? strategyElo() : null,
+    R = egRes(),
+    out = [];
+  let rest = ENDG.filter(e => R[e.id]?.day && !R[e.id].help);
+  for (let e; (e = ST_LEARNING.endgamePick(rest, R, elo, hjToday())); rest = rest.filter(x => x !== e)) out.push(e);
+  return out;
+}
+// Das nächste Endspiel, das noch ganz neu ist
+function endNew() {
+  const elo = typeof strategyElo === 'function' ? strategyElo() : null,
+    R = egRes(),
+    neu = ENDG.filter(e => !R[e.id]);
+  return ST_LEARNING.endgamePick(neu, R, elo, hjToday(), hjActive()?.task?.eg);
+}
 function endNext(any) {
   const elo = typeof strategyElo === 'function' ? strategyElo() : null,
     R = egRes(),

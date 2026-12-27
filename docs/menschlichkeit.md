@@ -8,11 +8,12 @@ Der Server prüft Partien leise im Hintergrund (`lib/Service/Humanness.php`, in 
 
 ## Regeln
 
-- **Alle sehen die Zahl** (René, 27.12.2026): am Profilbild, in der Rangliste, in der Partieliste und am Brett einer Partie zwischen zwei Benutzern. Sie zählt nur Partien gegen andere auf derselben Nextcloud. Botpartien zählen nicht, sonst könnte man damit Partien mit Hilfe überdecken.
-- **Nur die Zahl, keine Erklärung in der App.** Bei vollen 100 kommt im Profil der Orden „100 % menschlich“ dazu. Wer zu wenig Partien hat, hat keine Zahl.
-- **Der eigene Verlauf** nimmt auch Botpartien und Partien von Lichess und Chess.com dazu. Ihn sieht nur der Spieler selbst.
-- **Bots** zeigen Zahl und Verlauf aus den eigenen Partien gegen sie. Ab 90 lobt die App sie.
-- **Nie nach einer Partie urteilen.** Der Wert gilt für die letzten zehn Partien, frühestens nach sechs Partien mit zusammen 40 gezählten Stellungen.
+- **Alle sehen die Zahl** (René, 27.12.2026): am Profilbild, in der Rangliste, in der Partieliste und am Brett einer Partie zwischen zwei Benutzern.
+- **Eine Zahl je Spieler.** Der Spieler selbst sieht dieselbe wie alle anderen. Sie kommt aus den Partien gegen andere auf derselben Nextcloud. Erst wenn die nicht reichen, zählen alle eigenen Partien, auch gegen Bots und von Lichess und Chess.com. Wer genug Partien gegen andere hat, kann also mit Botpartien keine Partien mit Hilfe überdecken.
+- **Nur die Zahl, keine Erklärung in der App.** Bei vollen 100 kommt im Profil der Orden „100 % menschlich“ dazu. Im Profil steht ohne genug Partien „– %“, an kleinen Bildern nichts.
+- **Den Verlauf** sieht nur der Spieler selbst.
+- **Bots** zeigen Zahl und Verlauf aus den eigenen Partien gegen sie. Ab 90 lobt die App sie. Drei Partien reichen, denn bei ihnen steht kein Ruf auf dem Spiel. Damit jeder Bot auf eine Zahl kommt, prüft der Server je Bot auch die fünf neuesten Partien, wenn sie länger her sind.
+- **Nie nach einer Partie urteilen.** Der Wert gilt für die letzten zehn Partien, bei Spielern frühestens nach sechs Partien, immer mit zusammen mindestens 40 gezählten Stellungen.
 
 ## Zählung
 
