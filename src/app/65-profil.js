@@ -75,6 +75,7 @@ function prHead(D) {
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
+ ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
  ${D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
  ${
@@ -88,13 +89,13 @@ function prHead(D) {
          )
          .join('')}${side}</nav>`
      : ''
- }${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink() : ''}`;
+ }${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink(D.c.id) : ''}`;
 }
 // Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt. Hier geht es zur Einrichtung.
 const prSettings = () => (view === 'spiel' && SPV.d) || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
-function prSetupLink() {
+function prSetupLink(id) {
   const s = prSettings(),
-    now = spColTx(s.col) + ' · ' + spTcTx(s.tc);
+    now = [spStep(id) && T('tab.hero'), spColTx(s.col), spTcTx(spUhr(id, s.tc))].filter(Boolean).join(' · ');
   return `<button type="button" class="pvlink prSetup" data-pract="setup" aria-label="${esc(now + '. ' + spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}">${esc(now)} ${icon('chevron', 'tdRight')}</button>`;
 }
 const prCanFav = D =>
@@ -307,6 +308,7 @@ function prGm(key) {
     face: icon('user'),
     source: { n: 'FIDE', url: 'https://ratings.fide.com/profile/' + id },
     acts: games ? [['analyse', T('pr.replay'), true]] : [],
+    real: !!acc,
   };
 }
 function prGmBody(D) {
@@ -495,6 +497,7 @@ function prOther(key) {
     source,
     acts: D.lock ? [] : [...(D.acts.length ? [['play', T('pr.play'), true]] : []), ['look', T('pr.look')]],
     ready: !!D.acts.length,
+    real: !!c.bot && pfIsGm(c),
     hm: hmBot(c)?.now,
   };
 }
@@ -1091,6 +1094,10 @@ function prBind(w, D, B) {
   on('[data-pract]', b => {
     const k = b.dataset.pract;
     if (k === 'chpbuild') return chpBuild(D);
+    if (k === 'wcgo') {
+      close();
+      return wcReady(D.key);
+    }
     if (k === 'look') {
       // Erst die letzten Partien holen und auswerten, danach führt „Analyse“ in die Liste.
       if (prPublic(D.c) && !PR_GAMES.get(D.key)?.games) prLoad(D);
@@ -1281,6 +1288,7 @@ function prMineBody() {
         () => [$('tvBreakdown'), $('tvrate')],
       ],
       ...chpCard(CHP.me, true),
+      ...wcTile(),
       [
         'open',
         T('sub.openings'),

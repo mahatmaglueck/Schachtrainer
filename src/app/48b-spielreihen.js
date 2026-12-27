@@ -17,6 +17,7 @@ function spMemory(c) {
 }
 // Nur das Bild, kein verknüpftes Porträt: Die ganze Karte öffnet die Einrichtung, nicht das Profil.
 function spArt(c) {
+  if (c.wc) return wcArt(c.wc);
   if (c.id === 'schatten') return { scene: 'p-held', shade: true };
   if (HJ_PORT.includes(c.id)) return { face: c.id };
   return c.bot ? { ic: 'user', n: (Array.from(c.n || '')[0] || '').toUpperCase() } : { n: c.e || '♟' };
@@ -113,6 +114,10 @@ function spBots(nur) {
     out.push({ id: 'bot-' + c.id, art: spArt(c), t: c.n, r, k, hot, go });
   };
   for (const id of due) add(spOpp(id), T('rv.tag'), true, () => rvChallenge(id), T('kz.rematch'));
+  // Der Weltmeister, der dran ist, steht wie in „Heute“ ganz am Ende, auch wenn die Reihe voll ist.
+  const master = wcNow() && 'wc:' + wcNow().id;
+  if (master) add(spOpp(master), T('wc.tag'), false, () => wcReady(master), T('wc.kurz'));
+  const letzter = master && out.at(-1)?.id === 'bot-' + master ? [out.pop()] : [];
   for (const k of SP.recent || []) {
     const c = all.find(x => spKey(x) == k),
       g = (SP.last || {})[k];
@@ -128,8 +133,8 @@ function spBots(nur) {
   for (const c of L.fav.concat(L.reise, L.spezial)) add(c, spElo(c) || spPlace(c), false, () => spProfile(c.id));
   // Rückkehrer stehen immer da, auch wenn es viele sind.
   return out
-    .slice(0, nur ? out.length : Math.max(SP_BOTS, due.length + 1))
-    .concat({ id: 'more', art: { scene: 'figuren' }, t: T('sp.allbots'), go: () => spSetup(null) });
+    .slice(0, nur ? out.length : Math.max(SP_BOTS, due.length + 1) - letzter.length)
+    .concat(letzter, { id: 'more', art: { scene: 'figuren' }, t: T('sp.allbots'), go: () => spSetup(null) });
 }
 
 /* ---------- Gegner: Nextcloud, Lichess, Chess.com und importierte Partien ---------- */

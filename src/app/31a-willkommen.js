@@ -86,7 +86,7 @@ function welOpen(step = 'ask', arg = '') {
     },
     chesscom() {
       show(
-        `<p>${esc(T('wel.cc.t'))}</p><label for="welName">Chess.com</label><input id="welName" value="${esc(L.names?.chesscom || '')}" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(trRaw('Benutzername'))}">` +
+        `<p>${esc(T('wel.cc.t'))}</p><label for="welName">Chess.com</label><input id="welName" value="${esc(L.names?.chesscom || '')}" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(trRaw('Benutzername'))}"><p class="hint">${esc(T('find.free'))}</p>` +
           note,
         [back, [trRaw('Weiter'), save, true]],
         '#welName',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\Notification;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\Champions;
 use OCA\Schachtrainer\Service\Matches;
 use OCA\Schachtrainer\Service\JourneyPlan;
 use OCA\Schachtrainer\Service\Rights;
@@ -39,7 +40,7 @@ class Notifier implements INotifier {
 			$type = $n->getSubject();
 			$p = $n->getSubjectParameters();
 			$id = $p['id'] ?? '';
-			if ($type !== 'story' && !in_array($type, JourneyPlan::TYPES, true)) {
+			if (!in_array($type, ['story', 'duels'], true) && !in_array($type, JourneyPlan::TYPES, true) && !($type === 'champion' && in_array($id, Champions::LEGENDS, true))) {
 				throw new UnknownNotificationException();
 			}
 			if (!empty($p['expires']) && $p['expires'] <= time()) {
@@ -50,6 +51,8 @@ class Notifier implements INotifier {
 				'review' => ['review'=>$id, 'ply'=>$p['ply']],
 				'event', 'end', 'story' => ['go'=>'event'.$id],
 				'rival', 'coach' => ['go'=>$type.$id],
+				'champion' => ['go'=>'wc'.$id],
+				'duels' => ['go'=>'duels'],
 				'goal' => ['go'=>in_array($id, JourneyPlan::SKILLS, true) ? 'goal'.$id : 'goal'],
 				default => ['go'=>$type],
 			};
@@ -60,10 +63,13 @@ class Notifier implements INotifier {
 			$t = fn(string $k, array $vars = []) => $this->texts->t($languageCode, $k, $vars);
 			$voice = JourneyPlan::NAMES[$mentor].' · ';
 			$cue = $t($mentor === 'fridolin' ? 'think.fridolin' : 'lesson.'.$mentor);
+			$who = fn(string $x) => $x === 'schatten' ? $t('bell.shadow') : Champions::ALL[$x][0] ?? JourneyPlan::NAMES[$x] ?? $x;
 			// Auch bei bereits zugestellten Einladungen die private Frage nur am Brett zeigen.
 			$text = match ($key) {
 				'review' => $t('bell.msg.review'),
-				'rival' => $t('mentor.rival', ['n'=>JourneyPlan::NAMES[$id] ?? $id]).' '.$cue,
+				'champion' => $t('bell.msg.champion', ['n'=>$who($id)]),
+				'duels' => $t('bell.msg.duels', ['n'=>implode(', ', array_map($who, $p['who'] ?? []))]),
+				'rival' => $id === 'schatten' ? $t('bell.msg.shadow') : $t('mentor.rival', ['n'=>JourneyPlan::NAMES[$id] ?? $id]).' '.$cue,
 				'event' => $t('mentor.event'),
 				'story' => $t('bell.msg.story', ['t'=>(string)($p['title'] ?? '')]),
 				'pause' => $id === 'cards' ? $t('lp.due') : $voice.$t('mentor.warm').'. '.$cue,

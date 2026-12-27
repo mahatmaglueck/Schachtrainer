@@ -86,7 +86,7 @@ function rvAsks(id) {
       try {
         const id = SP.c,
           R = resume ? SP.resume : null,
-          story = HJ.s?.duel?.bot === id;
+          story = HJ.s?.duel?.bot === id && !HJ.s.duel.rv;
         RV.id = id;
         RV.b = R
           ? Number.isFinite(R.rvb)

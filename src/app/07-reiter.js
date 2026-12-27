@@ -97,6 +97,8 @@ CHARS.forEach(c => {
   c.ob = (c.ob || []).map(normPref);
 });
 function charBook(c) {
+  const own = c.wc && wcBook(c.wc);
+  if (own) return own;
   const h = game.history({ verbose: true }).map(m => m.from + m.to),
     prefs = side == 'w' ? c.ob : c.ow,
     cands = [];

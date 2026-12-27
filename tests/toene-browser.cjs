@@ -80,6 +80,10 @@ async function one(browser,out,width,height,theme,lang,fx){
   // 8 · Abgeschaltet wird in den persönlichen Einstellungen (persoenlich-browser.cjs), ganz unabhängig von den Effekten.
   const plays=v=>p.evaluate(v=>{localStorage.setItem('ot-sound',v);let n=0;const f=TONE.zug;TONE.zug=()=>n++;try{ton('zug');return n}finally{TONE.zug=f}},v)
   assert.equal(await plays('0'),0);assert.equal(await plays('1'),1)
+  // 9 · Spricht eine Figur, bleiben die Schläge gleich laut. Hält die Stimme den Tonausgang an, kommt der Ton gleich danach, aber nur einmal.
+  const laut=await p.evaluate(async()=>{const au=VL.au,o=[],g=TON.out.gain,set=g.setValueAtTime,f=TONE.schlag;let n=0;TONE.schlag=()=>n++;g.setValueAtTime=(v,t)=>{o.push(v);return set.call(g,v,t)}
+   try{VL.au=null;ton('schlag');VL.au={paused:false,muted:false};ton('schlag');await TON.ctx.suspend();ton('schlag');for(let i=0;i<40&&n<3;i++)await new Promise(r=>setTimeout(r,25));await new Promise(r=>setTimeout(r,60));return[o,n]}finally{VL.au=au;TONE.schlag=f;delete g.setValueAtTime}})
+  assert.deepEqual(laut,[Array(3).fill(fx==='voll'?.55:.34),3],'Schläge beim Sprechen '+at)
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}
 }

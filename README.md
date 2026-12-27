@@ -38,7 +38,7 @@
 - **Endspiele**, Schritt für Schritt gelehrt, mit exaktem Urteil.
 - **Bauernstrukturen, Grundsätze und Lernpfad** für alles dazwischen.
 - **Weltmeisterschaften seit 1886** zum Nachspielen.
-- **Du spielst wie …** Welchem der 23 Weltmeister ähnelt dein Stil? Jeder hat eine eigene Seite und lässt sich als Gegner nachbauen (mit der Engine).
+- **Du spielst wie …** Welchem der 23 Weltmeister ähnelt dein Stil? Jeder hat eine eigene Seite mit seinen Partien. Zehn Legenden von Steinitz bis Fischer lassen sich als Gegner nachbauen (mit der Engine).
 
 | Alle Übungen | Dein Profil |
 | --- | --- |
@@ -220,7 +220,7 @@ Der [Release-Workflow](.github/workflows/release.yml) startet bei einem Tag wie 
 
 ## Fair Play und Datenschutz
 
-Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und Chess.com bezeichnen die jeweiligen Plattformen. Nutze die Analyse zur Vorbereitung und Nachbesprechung. Verzichte während laufender Partien gegen Menschen auf Engine-Hilfe.
+Schachtrainer ist ein unabhängiges Open-Source-Projekt und gehört nicht zu Lichess oder Chess.com. Die Namen bezeichnen nur die jeweiligen Plattformen. Nutze die Analyse zur Vorbereitung und Nachbesprechung. Verzichte während laufender Partien gegen Menschen auf Engine-Hilfe.
 
 - **Training und Partien.** Die Nextcloud-App speichert Partien, Auswertungen und Fortschritte in deiner Nextcloud. Der Browser speichert auch lokale Einstellungen und Trainingsstände.
 - **Menschlichkeit.** Der Server zählt in Partien leise mit, wie oft ein Zug genau der ersten Wahl der Engine entspricht. Gespeichert werden je Partie vier Zahlen. Das Ergebnis aus Partien gegen andere auf derselben Nextcloud steht als Prozentzahl am Profilbild, für alle sichtbar. Es ist ein Hinweis, kein Beweis: Auch ehrliche Spieler liegen manchmal unter 100. Mehr in [docs/menschlichkeit.md](docs/menschlichkeit.md).

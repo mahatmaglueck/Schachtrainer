@@ -50,7 +50,7 @@ function checkHome(w,lang){
  const q=s=>w.document.querySelector(s)
  assert.ok(q('#today .tdhero .tdhead'),lang+' greeting')
  assert.ok(q('#tdTrain #tdgo'))
- assert.equal(q('#tdnext').textContent,w.eval("tdPlan().tasks.find(t=>!t.done)?.t||T('today.alldone')"))
+ assert.equal(q('#tdnext').textContent,w.eval("tdPlan().tasks.find(t=>!t.done).t"))
  assert.equal(q('#tdcoach').closest('button'),null)
  assert.equal(w.document.querySelectorAll('.tdco button').length,1)
  const portrait=q('#tdcoach').style.getPropertyValue('--ui-background-image')
@@ -69,7 +69,7 @@ function checkHome(w,lang){
  assert.equal(w.eval("spInvitation({id:'schatten'})"),'')
  assert.equal(w.eval("spInvitation({id:'lotte',bot:true})"),'')
  assert.equal(q('#tdgo .tdtx b').textContent,w.eval("tdPlan().tasks.some(t=>!t.done)?(tdPlan().tasks.some(t=>t.done)||tdPlan().tasks.find(t=>!t.done).solved?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train')"))
- assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,w.eval("tdPlan().tasks.length-(tdPlan().tasks.some(t=>!t.done)?1:0)"),'Alle weiteren Aufgaben stehen auf Heute')
+ assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,w.eval("tdPlan().tasks.filter(t=>!t.done).length-1"),'Alle weiteren offenen Aufgaben stehen auf Heute')
  q('#sw [data-v="train"]').click()
  assert.equal(w.eval('view'),'training')
  // Trainieren: Auswahl in Reihen, ohne zweiten Tagesplan, zweite Begrüßung oder zweite Bildfläche
@@ -1249,10 +1249,9 @@ function checkTodayTrain170(w){
  const fallback=look()
  assert.ok(fallback.h.next)
  // Planabschluss: keine nächste Aufgabe, keine Restzeit
- setPlan([tac(5,true),end(true)]);const {h}=look()
- assert.equal(h.next,run("T('today.alldone')"));assert.equal(h.dur,'')
- // Nach dem Plan führt der Knopf zur freien Auswahl
- run("goTab('heute')");q('#tdgo').click();assert.equal(run('view'),'training');assert.equal(w.document.activeElement,q('#today .trHead h2'))
+ setPlan([tac(5,true),end(true)]);run("goTab('spielen');goTab('heute')");assert.equal(q('#tdRow-train,#tddur'),null,'Das fertige Training verschwindet')
+ // Der Knopf nennt die nächste Karte. Ohne Karten ist alles erledigt.
+ const karte=run('TDL.karte&&[TDL.karte.t,TDL.karte.acts[0].t]');if(karte)assert.deepEqual([q('#tdnext').textContent,q('#tdLos').textContent],[...karte]);else assert.equal(q('#tdLos'),null)
  // Ohne Vorgeschichte neutral: kein „gestern“
  assert.equal(run("tdReason({action:'study',set:'later'})"),'')
  }finally{run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)}
@@ -2407,6 +2406,8 @@ async function checkTalk177(w){
   run("try{setMode('learn')}catch(e){};TCH.open=null;api=__keep177.api;window.__SERVER=__keep177.srv;window.__NC=__keep177.nc;window.fetch=__keep177.fetch;window.matchMedia=__keep177.mm;MT.d=__keep177.MTd;MT.id=__keep177.MTid;MT.list=__keep177.list;mtStop();setView(__keep177.view)")
  }
 }
+// Freie Partien: Schließt ab, was gegen diesen Gegner in der Geschichte oder im Kalender gerade dran ist, und nennt die Szenen.
+function freiVon(w,id){const dran=[];for(let k;(k=w.eval(`spStep('${id}')?.k`));){dran.push(k);w.eval(`HJ.s.done[${JSON.stringify(k)}]=4`)}return dran}
 async function checkSpecial176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)],txt=s=>(q(s)||{}).textContent||''
  const keep={save:run("ls.get('ot-spsave','')"),cust:run("ls.get('ot-chars','{}')"),stg:run('stgAllOn()'),col:run("ls.get('ot-ngcol','w')"),tc:run('CK.tc'),hero:run('JSON.stringify(HJ.s)'),co:run('JSON.stringify({id:CO.id,on:CO.on})'),sc:run('SP.c'),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')")}
@@ -2422,7 +2423,7 @@ async function checkSpecial176(w){
  assert.equal(run('SPV.eng'),'ok')
  const V=run("spPick('reise').id")
  // 01: leere Spezial-Kategorie – keine fremde Figur, kein Start
- run(`spSetup('${V}')`);q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sptc="5+3"]').click()
+ freiVon(w,V);run(`spSetup('${V}')`);q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sptc="5+3"]').click()
  q('[data-spg=spezial]').click()
  assert.equal(run('SPV.d.c'),null);assert.equal(q('#spsetup [data-sp=go]'),null,'kein Start gegen eine fremde Figur')
  assert.equal(txt('#spsetup .spempty'),run("T('sp.emptySpecial')"));assert.ok(q('[data-spbuild=import]')&&q('[data-spbuild=create]'))
@@ -2493,14 +2494,14 @@ async function checkSpecial176(w){
  const GM={'titled/GM':{players:['magnuscarlsen','hikaru','carlsson_gm']}}
  q('#bname').value='Neu';q('#bname').dispatchEvent(new w.Event('input',{bubbles:true}));await flush();assert.equal(run('__urls.join()'),'','Tippen löst keine Abfrage aus')
  await find('x',{});assert.equal(run('__urls.length'),0);assert.equal(txt('#bmsg'),run("T('find.short')"))
- await find('Magnus Carlsen',{...GM,autocomplete:{result:[]}})
+ await find('Hikaru Nakamura',{...GM,autocomplete:{result:[]}})
  assert.deepEqual(all('#bfound h4').map(e=>e.textContent),['Lichess','Chess.com',run("T('find.gm')")])
- assert.deepEqual(all('#bfound [data-find]').map(e=>e.dataset.find),['chesscom:MagnusCarlsen'],'echter Name findet das Konto')
+ assert.deepEqual(all('#bfound [data-find]').map(e=>e.dataset.find),['chesscom:Hikaru'],'echter Name findet das Konto')
  await find('carls',{...GM,autocomplete:{result:[{id:'carls1',name:'Carls1',title:'FM'},{id:'zu',name:'CarlsZu'}]},'api/users':[{id:'carls1',username:'Carls1',title:'FM',perfs:{rapid:{rating:2210},bullet:{rating:2900}},seenAt:1766000000000},{id:'zu',username:'CarlsZu',disabled:true}]})
  assert.deepEqual(all('#pf-lichess ~ .tbox .pfrow').length,1,'geschlossene Konten fehlen')
  assert.ok(txt('#pf-lichess ~ .tbox').includes('Rapid 2210')&&txt('#pf-lichess ~ .tbox .pftitle')==='FM')
  assert.equal(txt('#pf-chesscom ~ .hint'),run("T('find.exact')"))
- assert.deepEqual(all('#pf-gm ~ .tbox [data-find]').map(e=>e.dataset.find),['chesscom:MagnusCarlsen','chesscom:carlsson_gm'])
+ assert.deepEqual(all('#pf-gm ~ .tbox [data-find]').map(e=>e.dataset.find),['chesscom:carlsson_gm'],'Lebende Weltmeister schlägt die Großmeisterliste nicht vor')
  assert.equal(run("__urls.filter(u=>u.includes('titled')).length"),0,'GM-Liste kommt aus dem Wochenspeicher')
  await find('carls',{});assert.equal(run('__urls.join()'),'','gleiche Suche innerhalb von zehn Minuten ohne Abfrage')
  await find('hikaru',{...GM,autocomplete:{result:[]},'hikaru/stats':{chess_blitz:{last:{rating:3200}}},'player/hikaru':{username:'hikaru',url:'https://www.chess.com/member/Hikaru',name:'Hikaru Nakamura',title:'GM',status:'premium'}})
@@ -2559,6 +2560,8 @@ async function checkSpecial176(w){
 async function checkPlaySelection(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide'),sel=()=>w.document.body.classList.contains('spsel')
  const esc=()=>q('#askw').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ // Freie Partien: Lotte ist weder in der Geschichte noch im Kalender dran, sonst gilt bei ihr die Uhr der Geschichte (reisepartie-browser.cjs).
+ const dran=freiVon(w,'lotte')
  run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')")
  // Vera wie auf dem Handy, auch bei erneutem Zeichnen und nach Abbruch.
  const old=run('({id:SP.c,elo:HJ.s.elo,char:ls.get("ot-char","")})')
@@ -2743,6 +2746,7 @@ async function checkPlaySelection(w){
  run(`rvChallenge(${JSON.stringify(id)})`);q('.rvAsk [data-rvyes]').click();q('#spsetup [data-sp=go]').click()
  assert.equal(run('RV.active'),id)
  run("RV.active=null;ls.set('ot-spsave','');setView('coach')")
+ for(const k of dran)run(`delete HJ.s.done[${JSON.stringify(k)}]`)
 }
 async function checkReview(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
@@ -3447,7 +3451,7 @@ function checkAtlas(w,lang){
  w.localStorage.setItem('ot-fx','aus')
  // Neulinge beginnen mit der kurzen Probe. Der übrige Ablauf hier gilt danach.
  assert.equal(ev('tdPlan().tasks[0].action'),'probe');ev("(()=>{const s=lpLoad();s.probe={cards:[],solved:0,finished:hjToday()};lpStore(s);ls.set('ot-today','null');tdRender()})()");assert.notEqual(ev('tdPlan().tasks[0].action'),'probe')
- checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,ev('tdPlan().tasks.length-1'));assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
+ checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,ev('tdPlan().tasks.filter(t=>!t.done).length-1'));assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
  assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));assert.equal(w.document.querySelector('#trainingBack').textContent,ev("T('today.back')"));click('#trainingBack');assert.equal(ev('view'),'heute','Rückweg führt dorthin, wo die Übung begann');assert.equal(w.document.querySelector('#tdcount').textContent,'1 von 3');await wait(()=>w.document.querySelector('#tdnext'));assert.ok(ev('tdPlan().tasks[0].done'));
  assert.equal(w.document.querySelector('#tdnext')?.textContent,ev('tdPlan().tasks.find(t=>!t.done)?.t'))
@@ -3539,7 +3543,7 @@ function checkAtlas(w,lang){
  assert.equal(ev("tdPlan().P.coach"),'theo')
  assert.equal(ev("tdCands().find(t=>t.id==='tac').target"),5)
  assert.equal(ev("CO.id"),'gustav')
- assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,ev('tdPlan().tasks.length-1'))
+ assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,ev('tdPlan().tasks.filter(t=>!t.done).length-1'))
  assert.match(w.document.querySelector('#tdcoachname').textContent,/Theo/)
  assert.match(w.document.querySelector('.tdhero').getAttribute('style'),/gew1/)
  ev("setView('held')")

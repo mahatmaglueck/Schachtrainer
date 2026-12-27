@@ -432,9 +432,9 @@ function charMove() {
     if (bk) {
       setTimeout(() => {
         if (!active()) return;
-        const nm = bk.l.name;
+        const nm = bk.l?.name;
         let say = '';
-        if (game.history().length >= 2 && !SP.said[nm]) {
+        if (nm && game.history().length >= 2 && !SP.said[nm]) {
           SP.said[nm] = 1;
           say = `${nm} – meine Lieblingseröffnung.`;
         }

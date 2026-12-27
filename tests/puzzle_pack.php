@@ -53,7 +53,7 @@ namespace {
     use OCA\Schachtrainer\Service\Stories;
     use OCA\Schachtrainer\Service\StoryFormat;
     require __DIR__ . '/nextcloud-stubs.php';
-    foreach (['Service/Depot', 'Service/SignedIndex', 'Service/StoryFormat', 'Service/Stories', 'Service/PuzzlePack', 'Service/Puzzles', 'Service/JourneyPlan', 'Service/Rights', 'BackgroundJob/LoadNews', 'BackgroundJob/JourneyAlerts'] as $f) { require __DIR__ . "/../lib/$f.php"; }
+    foreach (['Service/Depot', 'Service/SignedIndex', 'Service/StoryFormat', 'Service/Stories', 'Service/PuzzlePack', 'Service/Puzzles', 'Service/JourneyPlan', 'Service/Champions', 'Service/Rights', 'BackgroundJob/LoadNews', 'BackgroundJob/JourneyAlerts'] as $f) { require __DIR__ . "/../lib/$f.php"; }
     function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Neues ohne Update: ' . $what); } }
 
     $tmp = sys_get_temp_dir() . '/st-news-' . getmypid();
@@ -113,7 +113,7 @@ namespace {
 
     // Glocke: nur wer Abenteuer-Hinweise eingeschaltet hat, einmal, nicht rückwirkend und nicht in der Ruhezeit
     $time->now = time(); $cfg->v['stories_seen'] = json_encode(['markt' => time() - 60, 'morgen' => time()]);
-    $user = function (array $alerts, bool $admin = true) use ($time, $stories, $db, $log): array {
+    $user = function (array $alerts, bool $admin = true, array $hero = [], array $sent = []) use ($time, $stories, $db, $log): array {
         $conf = new class extends OCP\IConfig {
             public array $u = [];
             public function getUsersForUserValue(string $a, string $k, string $v): array { return ['anna']; }
@@ -123,7 +123,8 @@ namespace {
         $hour = (int)gmdate('G');
         $conf->u['alerts'] = json_encode($alerts + ['types' => ['event'], 'zone' => 'UTC', 'from' => ($hour + 2) % 24, 'until' => ($hour + 3) % 24, 'since' => ['event' => time() - 3600], 'baseline' => ['event' => []]]);
         // Alle eingebauten Kalenderblätter gelten als erledigt, sonst käme je nach Tag eines dazwischen.
-        $conf->u['hero'] = json_encode(['done' => ['win2' => 1], 'nar' => array_fill_keys(['quak', 'pulli', 'putz', 'narr', 'kissen', 'kroete', 'panik', 'schlaf', 'welt', 'faul', 'pirat', 'drachen', 'angst', 'einhorn', 'socke', 'bett', 'neujahr', 'winter'], (time() + 400 * 86400) * 1000)]);
+        $conf->u['hero'] = json_encode(array_replace_recursive(['done' => ['win2' => 1], 'nar' => array_fill_keys(['quak', 'pulli', 'putz', 'narr', 'kissen', 'kroete', 'panik', 'schlaf', 'welt', 'faul', 'pirat', 'drachen', 'angst', 'einhorn', 'socke', 'bett', 'neujahr', 'winter'], (time() + 400 * 86400) * 1000)], $hero));
+        $conf->u['alert_sent'] = json_encode($sent);
         $m = new OCP\Notification\IManager(); $j = new OCA\Schachtrainer\BackgroundJob\JourneyAlerts($time, $conf, $db, $m, new OCP\IUserManager(), $log, $stories,
             new OCA\Schachtrainer\Service\Rights(new OCP\IGroupManager($admin), new OCP\IURLGenerator()));
         $j->go(); $j->go(); return $m->sent;
@@ -132,6 +133,19 @@ namespace {
     check($user([], false) === [], 'was noch zu laden ist, erfährt nur die Verwaltung');
     check($user(['since' => ['event' => time()]]) === [], 'nicht rückwirkend');
     check($user(['types' => ['rival'], 'since' => ['rival' => 1], 'baseline' => ['rival' => []]]) === [], 'nur mit Häkchen bei neuen Abenteuern');
+    // Eine Meldung am Tag: Alle offenen Herausforderungen stehen zusammen darin, vor dem neuen Trainer. Ohne Häkchen keine.
+    $duel = ['done' => ['heim1' => 1], 'exam' => ['theo' => 'ok', 'erna' => 'ok'], 'riv' => ['ben' => ['lv' => 0, 'next' => 123], 'schatten' => ['lv' => 0, 'next' => 124]]];
+    $both = ['types' => ['rival', 'coach'], 'since' => ['rival' => 1, 'coach' => 1], 'baseline' => []];
+    $got = $user($both, true, $duel);
+    check(count($got) === 1 && $got[0]['setSubject'][0] === 'duels' && $got[0]['setSubject'][1]['who'] === ['ben', 'schatten', 'steinitz'], 'Herausforderungen gebündelt: ' . json_encode($got));
+    $got = $user($both, true, ['riv' => []] + $duel);
+    check(count($got) === 1 && $got[0]['setSubject'][0] === 'champion' && $got[0]['setSubject'][1]['id'] === 'steinitz', 'Ein Einzelner bekommt seinen eigenen Satz');
+    // Am nächsten Tag ist der Trainer dran, die Herausforderungen kommen nicht noch einmal.
+    $sent = ['daily-' . gmdate('Y-m-d', time() - 86400) => 1, 'rival-ben-123' => 0, 'rival-schatten-124' => 0, 'champion-steinitz-0' => 0];
+    $got = $user($both, true, $duel, $sent);
+    check(count($got) === 1 && $got[0]['setSubject'][0] === 'coach', 'Nichts doppelt, der Trainer kommt am nächsten Tag');
+    check($user($both, true, $duel, ['daily-' . gmdate('Y-m-d') => time() + 9999]) === [], 'Höchstens eine Meldung am Tag');
+    check($user(['types' => ['goal'], 'since' => ['goal' => 1], 'baseline' => []], true, $duel) === [], 'Herausforderungen nur mit Häkchen');
     $h = (int)gmdate('G'); check($user(['from' => $h, 'until' => ($h + 1) % 24]) === [], 'Ruhezeit');
 
     exec('rm -rf ' . escapeshellarg($tmp));

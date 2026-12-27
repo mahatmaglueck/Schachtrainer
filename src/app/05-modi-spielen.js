@@ -214,6 +214,7 @@ function spSave() {
         alt: svSichern(),
         rv: typeof RV != 'undefined' && RV.active == SP.c ? 1 : 0,
         rvb: typeof RV != 'undefined' && RV.id == SP.c ? RV.b : 0,
+        wce: WCD.run?.e,
         ts: Date.now(),
       }),
     );
@@ -451,7 +452,14 @@ function botChar(b) {
     ob: [],
   };
 }
-const allOpp = () => [...SP.bots.map(botChar).map(mergeChar), ...customChars().map(mergeChar), ...CHARS.map(mergeChar)];
+// Weitere Gegner, zum Beispiel die Weltmeister nach der Geschichte (47b-herausforderung.js)
+const OPP_MORE = [];
+const allOpp = () => [
+  ...SP.bots.map(botChar).map(mergeChar),
+  ...customChars().map(mergeChar),
+  ...CHARS.map(mergeChar),
+  ...OPP_MORE.flatMap(f => f()),
+];
 const chosen = () => !!SP.c && allOpp().some(c => c.id == SP.c && (!c.bot || c.status == 'ready') && !hjLocked(c.id));
 const curChar = () =>
   allOpp().find(c => c.id == SP.c && (!c.bot || c.status == 'ready') && !hjLocked(c.id)) ||

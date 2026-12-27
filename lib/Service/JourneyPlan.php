@@ -17,6 +17,25 @@ final class JourneyPlan {
 		'kroete'=>'05-23', 'panik'=>'06-18', 'schlaf'=>'06-27', 'welt'=>'07-20', 'faul'=>'08-10', 'pirat'=>'09-19',
 		'drachen'=>'10-05', 'angst'=>'10-13', 'einhorn'=>'11-01', 'socke'=>'12-04', 'bett'=>'12-21', 'neujahr'=>'12-29', 'winter'=>'12-01'];
 
+	/** Häkchen, an dem eine Meldung hängt: neue Geschichten an neuen Abenteuern, Weltmeister an den Herausforderungen. */
+	public static function pref(string $type): string {
+		return ['story' => 'event', 'champion' => 'rival'][$type] ?? $type;
+	}
+
+	/**
+	 * Welcher Weltmeister ist dran? Erst nach der letzten Szene der Geschichte, der Erste mit den wenigsten Niederlagen (47b-herausforderung.js).
+	 * [Kennung, ab wann er fragt in Millisekunden]
+	 */
+	public static function champion(array $h): ?array {
+		$won = is_array($h['wc']['won'] ?? null) ? $h['wc']['won'] : [];
+		if (empty($h['done']['heim1']) && empty($h['ngp']) && !array_filter($won)) {
+			return null;
+		}
+		$wins = array_map(fn ($id) => (int)($won[$id] ?? 0), Champions::LEGENDS);
+		$next = $h['wc']['next'] ?? 0;
+		return [Champions::LEGENDS[array_search(min($wins), $wins, true)], is_int($next) || is_float($next) ? (int)$next : 0];
+	}
+
 	public static function settings(array $input): ?array {
 		$types = $input['types'] ?? null;
 		$tz = $input['zone'] ?? '';
@@ -73,7 +92,7 @@ final class JourneyPlan {
 				}
 			}
 		}
-		foreach (['lotte','ben','mira','kai','vera'] as $id) {
+		foreach (['lotte','ben','mira','kai','vera','schatten'] as $id) {
 			$r = $h['riv'][$id] ?? [];
 			$next = $r['next'] ?? 0;
 			$level = $r['lv'] ?? -1;
@@ -81,6 +100,10 @@ final class JourneyPlan {
 				&& is_int($level) && $level >= 0 && $level < 3 && empty($r['locked']) && (int)($r['on'] ?? 0) <= $level) {
 				$out["rival-$id-$next"] = ['rival', $id, 0];
 			}
+		}
+		$c = self::champion($h);
+		if ($c && $c[1] <= $now->getTimestamp() * 1000) {
+			$out["champion-$c[0]-$c[1]"] = ['champion', $c[0], 0];
 		}
 		foreach (['erna','theo','fridolin','irina'] as $id) {
 			if (($h['exam'][$id] ?? '') === 'ok') {
@@ -112,7 +135,7 @@ final class JourneyPlan {
 		return $out;
 	}
 
-	/** Begonnene Kapitel am letzten Tag bevorzugen. Sonst hat persönlicher Fortschritt Vorrang. */
+	/** Begonnene Kapitel am letzten Tag zuerst, sie verfallen. Dann Herausforderungen, danach persönlicher Fortschritt. */
 	public static function priority(array $event, array $hero): int {
 		[$type, $id] = $event;
 		if ($type === 'end') {
@@ -124,6 +147,6 @@ final class JourneyPlan {
 			// Nachgeladene Geschichten zählen ihre Abschnitte durch: <Kennung>1, <Kennung>2 …
 			return !empty($hero['done'][$first[$id] ?? $id . '1']) ? 0 : 5;
 		}
-		return ['goal'=>1, 'coach'=>2, 'pause'=>3, 'rival'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
+		return ['rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
 	}
 }

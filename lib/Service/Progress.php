@@ -44,6 +44,12 @@ class Progress {
 		self::each($out, $b, ['mg'], fn ($x, $y) => self::num($y, 'w') > self::num($x, 'w') ? $y : $x);
 		$games = fn ($o) => self::num($o, 'w') + self::num($o, 'd') + self::num($o, 'l');
 		self::each($out, $b, ['opp'], fn ($x, $y) => $games($y) > $games($x) ? $y : $x);
+		// Besiegte Weltmeister: je Name die meisten Siege, die nächste Herausforderung zum späteren Termin.
+		if (self::map($b->wc ?? null)) {
+			$out->wc = self::map($out->wc ?? null) ?? new \stdClass();
+			self::each($out->wc, $b->wc, ['won'], fn ($x, $y) => max($x, $y));
+			$out->wc->next = max(self::num($out->wc, 'next'), self::num($b->wc, 'next'));
+		}
 		if (self::map($b->study ?? null)) {
 			$out->study = self::map($out->study ?? null) ?? new \stdClass();
 			foreach (get_object_vars($b->study) as $k => $v) {

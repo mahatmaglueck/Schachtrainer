@@ -20,13 +20,6 @@ const TD_HI = {
   fridolin: ['Sie sind da. Gut. Der Plan:', 'You’re here. Good. The plan:'],
   irina: ['Training. Jetzt.', 'Training. Now.'],
 };
-const TD_DONE = {
-  gustav: ['Alles geschafft für heute – das sah prima aus!', 'All done for today – that looked great!'],
-  erna: ['Alles erledigt, mein Schatz. Nimm dir einen Keks.', 'All done, my dear. Have a biscuit.'],
-  theo: ['Alles erledigt. Sauber gearbeitet.', 'All done. Clean work.'],
-  fridolin: ['Erledigt. Akzeptabel.', 'Done. Acceptable.'],
-  irina: ['Erledigt. Morgen mehr.', 'Done. More tomorrow.'],
-};
 function tdName() {
   const n = String(hjName() || '')
     .trim()
@@ -432,6 +425,9 @@ function tdPlay() {
   // Von hier führt der Rückweg nach „Heute“, auch aus der Analyse danach.
   TDL.run = run;
   if (R && R.c === c.id) return spResume();
+  // Ein Duell der Reise mit Uhr kündigt seine Zeit an.
+  const s = spStep(c.id);
+  if (s && spUhr(c.id) !== 'off') return hjDuel(s, false, true);
   spGuard(() => spStart(c, ls.get('ot-ngcol', 'w'), CK.tc));
 }
 // Der Startknopf sagt, was gleich passiert.
@@ -825,10 +821,13 @@ function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', reihe
   const satz = text ? `<p class="tdsub">${text}</p>` : '';
   return `<section class="tdhero kopf ${cls}" style="--td-scene:url('${esc(hjPic(szene))}')"><header class="tdhead ${kopf}"><div class="tddate">${klein}</div><div class="tdTitel"><h3 class="tdhi">${esc(titel)}</h3>${reihe ? satz : ''}</div></header>${reihe || satz}${knopf}</section>`;
 }
+// Der Springer aus img/app.svg, als Pfad für größere Zeichen
+const APP_SPRINGER =
+  'M9 20h10v-2.2c0-1.2-.6-2.3-1.6-3l-1.4-1c-.4-.3-.5-.8-.3-1.2l2.9-5.4c.3-.6.2-1.3-.3-1.7L14.6 2.6c-.4-.4-1-.5-1.5-.3L11 3.4 9.2 2.2c-.4-.3-1-.1-1.1.4L7.6 5 5.3 7.6c-.5.6-.6 1.4-.2 2l.6 1c.4.6 1.2.8 1.8.4L10 9.5l-2.2 4c-.5 1-.6 2.1-.2 3.1L9 20zm-1 1a1 1 0 0 0-1 1v1h14v-1a1 1 0 0 0-1-1H8z';
 /* Der eine nächste Schritt steht im Kopfbild, golden wie auf Trainieren und Spielen (Wunsch von René, 27.12.2026).
-   Die Karten darunter bleiben ohne Knöpfe. Ist alles geschafft, steht hier nur das. */
+   Die Karten darunter bleiben ohne Knöpfe. Nach dem Training führt er Karte für Karte weiter (tdWeiter). */
 function tdKopfHTML(tasks, first) {
-  if (!first) return `<p class="tdsub">${esc(tasks.length ? T('today.alldone') : '')}</p>`;
+  if (!first) return '<p class="tdsub"></p>';
   return `<p class="tdsub"><span${tdHandy() ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
 }
 function tdRender() {
@@ -875,10 +874,11 @@ ${
   tdHandy()
     ? `<h3 class="vh">${esc(T('tab.today'))}</h3><div class="tdFeed" id="tdFeed"></div>`
     : `<div class="tdcolumns tdHome"><div id="tdNew"></div>
-${tdTrainHTML(tdTrain(tasks, first))}
-<div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div>
+${first ? tdTrainHTML(tdTrain(tasks, first)) : ''}
+<div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div><div id="tdDuell"></div>
 </div>`
 }
+<div id="tdEnde"></div>
 <article id="tdZoom" aria-labelledby="tdZoomH" hidden></article>
 `;
   TDL.gezeigt = first?.id;

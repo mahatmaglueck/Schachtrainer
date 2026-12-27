@@ -168,6 +168,19 @@ function spLearningResult(g, my, goal) {
   }
   return '';
 }
+/* Ist dieser Gegner in der Reise gerade dran? Dann ist jede Partie gegen ihn die Partie der Geschichte, egal wo sie beginnt
+   (René, 27.12.2026). Die Hauptgeschichte geht vor Saison und Kalender. */
+const spStep = id =>
+  [hjActive(), ...hjSideAll()].find(s => s?.task.type === 'duel' && s.task.bot === id && !HJ.s.done[s.k]) || null;
+// Wie in der Reise gilt dann die Bedenkzeit der Geschichte.
+const spUhr = (id, tc) => {
+  const s = spStep(id);
+  return s ? s.task.tc || 'off' : tc;
+};
+function spReiseHTML(s) {
+  const ch = [...HCH, ...HSIDE].find(c => c.id === s.ch);
+  return `<p class="hint" data-spstep="${esc(s.k)}">${icon('map')} ${esc([T('tab.hero'), ch && HL(ch, 't'), HL(s, 't')].filter(Boolean).join(' · '))}</p>`;
+}
 /* Der nächste Gegner der Hauptgeschichte: das erste offene Duell ab der Szene, die gerade dran ist. */
 function spNext() {
   const now = hjActive();
@@ -249,22 +262,31 @@ function spCard() {
     c,
     klein: stT(['Neue Partie', 'New game']),
     titel: c.n,
-    text: [spElo(c), pl, spColTx(col), spTcTx(CK.tc)].filter(Boolean).join(' · '),
+    text: [spElo(c), pl, spColTx(col), spTcTx(spUhr(c.id, CK.tc))].filter(Boolean).join(' · '),
     sp: 'quick',
     knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
   });
 }
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
+const spReise = id => G_REISE.includes(id) || String(id).startsWith('wc:');
 function spLists() {
   const all = gegnerList();
   const R = G_REISE.map(id => all.find(c => c.id == id) || CHARS.find(c => c.id == id)).filter(
     c => c && (!c.hid || !hjLocked(c.id)) && !(c.id == 'frost' && typeof HJ_SEASON == 'function' && !HJ_SEASON()),
   );
-  return { reise: R.filter(c => !hjLocked(c.id)).concat(R.filter(c => hjLocked(c.id))), ...spOwn(all) };
+  // Wer dich gerade herausfordert, steht hinter den Gegnern der Reise.
+  const W = all.filter(c => c.wc && !c.hid);
+  return {
+    reise: R.filter(c => !hjLocked(c.id)).concat(
+      W,
+      R.filter(c => hjLocked(c.id)),
+    ),
+    ...spOwn(all),
+  };
 }
 /* Favoriten stehen in „Spezial“ zuerst. Archivierte fehlen überall außer im aufgeklappten Archiv. */
 function spOwn(all) {
-  const S = all.filter(c => !G_REISE.includes(c.id) && !c.hid),
+  const S = all.filter(c => !spReise(c.id) && !c.hid),
     live = S.filter(c => !ARCH.has(c.id)),
     fav = c => FAVS.has(c.id);
   return {
@@ -393,7 +415,9 @@ function spSetupHTML() {
     L = spLists(),
     list = L[SPV.grp],
     arch = SPV.grp === 'spezial' ? L.archiv : [],
-    c = list.concat(SPV.arch ? arch : []).some(x => x.id == d.c) && spOk(spOpp(d.c)) ? spOpp(d.c) : null;
+    c = list.concat(SPV.arch ? arch : []).some(x => x.id == d.c) && spOk(spOpp(d.c)) ? spOpp(d.c) : null,
+    reise = c && spStep(c.id),
+    uhr = c && spUhr(c.id, d.tc);
   const cfg = c
     ? `<div class="gcard spcfg"><div class="ocur">${spAv(c, 1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c), spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>` +
       (SPV.ask === c.id && rvDue().includes(c.id)
@@ -401,9 +425,10 @@ function spSetupHTML() {
         : (rvLive(c.id) ? '' : spInvitation(c)) +
           spRec(c) +
           spRival(c) +
+          (reise ? spReiseHTML(reise) : '') +
           `<p class="ngl">${esc(stT(['Deine Farbe', 'Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe', 'Your colour']))}">${['w', 'r', 'b'].map(k => `<button type="button" data-spcol="${k}" aria-pressed="${d.col == k}"${d.col == k ? ' class="on"' : ''}>${esc(spColTx(k))}</button>`).join('')}</div>` +
-          `<p class="ngl">${esc(stT(['Bedenkzeit', 'Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit', 'Time control']))}">${['off', '5+3', '10+5', '15+10'].map(k => `<button type="button" data-sptc="${k}" aria-pressed="${d.tc == k}"${d.tc == k ? ' class="on"' : ''}>${esc(k == 'off' ? stT(['Ohne', 'None']) : k)}</button>`).join('')}</div>` +
-          `<p class="hint">${esc(spTcHint(d.tc))}</p><div class="spGo"><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button>${bgKnopf()}</div><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
+          `<p class="ngl">${esc(stT(['Bedenkzeit', 'Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit', 'Time control']))}">${(reise ? [uhr] : ['off', '5+3', '10+5', '15+10']).map(k => `<button type="button" data-sptc="${k}" aria-pressed="${uhr == k}"${uhr == k ? ' class="on"' : ''}>${esc(k == 'off' ? stT(['Ohne', 'None']) : k)}</button>`).join('')}</div>` +
+          `<p class="hint">${esc(spTcHint(uhr))}</p><div class="spGo"><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button>${bgKnopf()}</div><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
     : `<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecialH' : 'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecial' : 'sp.emptyJourney'))}</p>${SPV.grp === 'spezial' && spCanBuild() ? `<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>` : `<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise', 'To the journey'))}</button>`}</div>`;
   const rows = `<div class="tbox">${SPV.grp === 'spezial' ? spBuildRows() + spPending().map(spPendRow).join('') : ''}${list.map(x => spRow(x, d.c)).join('')}</div>`;
   return `<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen', 'Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise', 'spezial', ...(L.fav.length || SPV.grp === 'fav' ? ['fav'] : [])].map(k => `<button type="button" data-spg="${k}" aria-pressed="${SPV.grp == k}"${SPV.grp == k ? ' class="on"' : ''}>${esc(k == 'reise' ? stT(['Reise', 'Journey']) : k === 'fav' ? T('mk.favs') : stT(['Spezial', 'Special']))}</button>`).join('')}</div>${rows}${spArchive(arch, d.c)}</div></div>`;
@@ -415,7 +440,7 @@ function spSetup(id) {
       ? document.activeElement.dataset?.sp || null
       : null;
   SPV.d = { c: c ? c.id : null, col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
-  SPV.grp = c && !G_REISE.includes(c.id) ? 'spezial' : 'reise';
+  SPV.grp = c && !spReise(c.id) ? 'spezial' : 'reise';
   if (c) SPV.last[SPV.grp] = c.id;
   // 05: Ausdrücklich geöffnet auf dem Handy – Überschrift und Kategorie ins Sichtfeld.
   SPV.focus = spMobile() && id == null ? 2 : 1;
@@ -759,19 +784,27 @@ function spGuard(fn) {
 
 /* Start, Fortsetzen, Rückweg */
 function spStart(c, col, tc, practice) {
+  // Vorgaben und Lernpartien bleiben Übung. Sonst zählt die Partie für die Reise, wenn er dort gerade dran ist.
+  const s = practice ? null : spStep(c.id),
+    prevTc = CK.tc;
   ls.set('ot-ngcol', col);
-  CK.tc = tc;
-  ls.set('ot-tc', tc);
+  CK.tc = s ? s.task.tc || 'off' : tc;
+  if (!s) ls.set('ot-tc', tc);
   SP.c = c.id;
   ls.set('ot-char', c.id);
   side = col == 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : col;
   SP.resume = null;
   SP.startMoves = null;
   SPV.d = null;
-  // Eine frei gestartete Revanche zählt nicht für eine früher abgebrochene Station.
-  if (rvBonus(c.id) && HJ.s?.duel?.bot === c.id) HJ.s.duel = null;
+  // Eine früher abgebrochene Station zählt hier nicht mehr. Wer eine Revanche angenommen hat, spielt gegen die höhere Stärke (rv).
+  if (s || HJ.s.duel) {
+    HJ.s.duel = s ? { k: s.k, bot: c.id, prevTc, again: false, rv: rvBonus(c.id) > 0 } : null;
+    hjSave();
+  }
+  if (s) hjUseMentor(s);
   SPV.y = window.scrollY || 0;
   setMode('play', true, practice);
+  if (s) hjCoachStart();
   window.scrollTo(0, 0);
 }
 function spResume() {

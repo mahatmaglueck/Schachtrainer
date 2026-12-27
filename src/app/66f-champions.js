@@ -1,8 +1,15 @@
 /* ================= Alle Weltmeister =================
    Die Großmeisterliste der FIDE kennt nur, wen sie heute führt. Fischer, Tal oder Capablanca fehlen dort. Hier stehen alle Weltmeister
-   (lib/Service/Champions.php) mit ihren WM-Partien, zum Nachspielen und zum Nachbauen als Gegner.
+   (lib/Service/Champions.php) mit ihren WM-Partien, zum Nachspielen. Nachbauen lassen sich nur die zehn aus WC_DUEL.
    „Du spielst wie …“ ist ein Link zu dem, dessen Stil deinem am nächsten kommt. Nur Name und Zahl, keine Erklärung. */
-const CHP = { at: 0, wait: null, list: [], me: null, need: 20, games: new Map() };
+const CHP = {
+  at: 0,
+  wait: null,
+  list: WC_ALL.map(c => ({ id: c.id, n: c.n, y: c.y, games: 0 })),
+  me: null,
+  need: 20,
+  games: new Map(),
+};
 function chpLoad() {
   if (!window.__SERVER || typeof api !== 'function') return Promise.resolve();
   if (Date.now() - CHP.at > 3e5) {
@@ -22,7 +29,6 @@ function chpFresh(done) {
   if (CHP.at !== at) w.then(done);
 }
 const chpOf = id => CHP.list.find(c => c.id === id);
-const chpShort = id => id[0].toUpperCase() + id.slice(1);
 const chpBot = id => pfBot({ site: 'wm', name: id });
 const chpFacts = c => [T('chp.since', { y: c.y }), c.games ? gmCount(c.games) : ''].filter(Boolean).join(' · ');
 // Suche nach Namen, ohne Eingabe alle
@@ -51,7 +57,7 @@ function chpCard(like, mine) {
         'like',
         T(mine ? 'chp.like' : 'chp.other'),
         esc(c.n),
-        pic ? pct + ' · ' + chpShort(c.id) : c.n,
+        pic ? pct + ' · ' + wcShort(c.id) : c.n,
         pic ? { scene: 'wm-' + c.id } : { ic: 'crown', n: pct },
         null,
         () => cpOpen('wc:' + c.id),
@@ -77,8 +83,11 @@ function chpData(key) {
   const b = chpBot(c.id),
     ready = b?.status === 'ready',
     acts = [];
-  if (ready) acts.push(['play', T('pr.play'), true]);
-  if (c.games >= 10 && (!b || b.status === 'error')) acts.push(['chpbuild', T('find.build'), true]);
+  const duel = wcNow()?.id === c.id;
+  if (duel) acts.push(['wcgo', T('rv.see'), true]);
+  if (ready) acts.push(['play', T('pr.play'), !duel]);
+  if (WC_DUEL.some(x => x.id === c.id) && c.games >= 10 && (!b || b.status === 'error'))
+    acts.push(['chpbuild', T('find.build'), !duel]);
   return {
     key,
     id: c.id,
@@ -95,6 +104,7 @@ function chpData(key) {
     c: ready ? allOpp().find(x => x.id === 'b' + b.id) : undefined,
     source: c.games ? { n: 'PGN Mentor' } : null,
     acts,
+    real: !!b || acts.length > 0,
   };
 }
 // Die Stellung nach zwölf Halbzügen zeigt, was eröffnet wurde.
@@ -192,7 +202,7 @@ async function chpOpen(id) {
 }
 async function chpBuild(D) {
   // Der Stand steht auf der Seite. Eine Meldung gibt es nur, wenn es nicht geklappt hat.
-  if (!(await makeBot('wm', chpShort(D.id)))) hjToast($('bmsg').textContent, '', 1);
+  if (!(await makeBot('wm', wcShort(D.id)))) hjToast($('bmsg').textContent, '', 1);
 }
 function chpTick() {
   if (prKey?.startsWith('wc:')) prPaint(prKey);

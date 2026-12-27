@@ -2,6 +2,7 @@
 """Geschichten in inhalte/: Alle sind in Ordnung, die Vorlage geht, und jeder Fehler wird mit Datei und Grund genannt."""
 import json
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -83,6 +84,24 @@ class Inhalte(unittest.TestCase):
             with self.subTest(satz), self.assertRaisesRegex(I.Mangel, satz):
                 self.lesen()
             (self.d / name).unlink()
+
+    def test_weltmeister_in_app_und_server_gleich(self):
+        """Namen und Jahre stehen in Champions.php und in 47b-herausforderung.js. Jede Eröffnung muss es in der Auswahl geben."""
+        lies = lambda p: (R / p).read_text(encoding="utf-8")
+        php = re.findall(r"'([a-z]+)' => \['([^']+)', (\d{4})", lies("lib/Service/Champions.php"))
+        block = re.search(r"const WC_ALL = \[(.*?)\n\]\.map", lies("src/app/47b-herausforderung.js"), re.S)[1]
+        alle = re.findall(r"\['([a-z]+)', '([^']+)', (\d{4})", block)
+        self.assertEqual(alle, php)
+        self.assertEqual(len(alle), 23)
+        app = re.findall(r"\['([a-z]+)', '([^']+)', (\d{4}), '([^']+)', '([^']+)'\]", block)
+        # Entscheidung von René, 27.12.2026: Als Gegner nur, wer seit mehr als zehn Jahren tot ist. Kein Lebender, nicht Spasski.
+        zehn = re.search(r"LEGENDS = \[(.*?)\];", lies("lib/Service/Champions.php"))[1]
+        self.assertEqual([x[0] for x in app], re.findall(r"'([a-z]+)'", zehn))
+        self.assertEqual([x[0] for x in app], "steinitz lasker capablanca alekhine euwe botvinnik smyslov tal petrosian fischer".split())
+        auswahl = lies("src/app/07-reiter.js")
+        for x in app:
+            for name in (x[3] + "|" + x[4]).split("|"):
+                self.assertRegex(auswahl, r"\[\s*'" + re.escape(name) + "'", x[0])
 
     def test_uebersetzung_passt_zum_deutschen_text(self):
         t = (self.d / "text-de.txt").read_text(encoding="utf-8")

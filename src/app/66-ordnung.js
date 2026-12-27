@@ -66,7 +66,7 @@ function mkLeave(id) {
 }
 function mkRefresh() {
   if (SPV.grp === 'fav' && !spLists().fav.length) {
-    SPV.grp = SPV.d && !G_REISE.includes(SPV.d.c) ? 'spezial' : 'reise';
+    SPV.grp = SPV.d && !spReise(SPV.d.c) ? 'spezial' : 'reise';
   }
   if (view === 'spiel') spRender();
   pfPaint();

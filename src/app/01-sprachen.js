@@ -148,6 +148,8 @@ function trNode(n) {
     return;
   }
   if (n.nodeType != 1 || /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName) || n.isContentEditable) return;
+  // Namen bleiben stehen: „Alekhine“ ist hier ein Mensch, keine Eröffnung.
+  if (n.getAttribute('translate') === 'no') return;
   for (const a of TRA) {
     const v = n.getAttribute(a);
     if (v) {

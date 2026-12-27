@@ -296,7 +296,7 @@ function hjProShow() {
   if (sc.board)
     h += `<div class="hjpbw"><div class="hjpboard board" id="hjpboard"></div></div><div class="cobub mini hjpsay hide" id="hjpsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>Gustav</b><p id="hjpsayt"></p></div></div>`;
   if (sc.acc)
-    h += `<div class="hjpacc"><label>Chess.com<input id="hjpcc" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername', 'username')}"></label></div><p class="hint">${window.__NC ? esc(T('li.later')) : ''}</p>`;
+    h += `<div class="hjpacc"><label>Chess.com<input id="hjpcc" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername', 'username')}"></label></div><p class="hint">${window.__NC ? esc(T('li.later')) + ' ' : ''}${esc(T('find.free'))}</p>`;
   h += `<div class="hjpbtns">${sc.later ? `<button class="btn" id="hjplater">${esc(sc.later)}</button>` : ''}${sc.btn ? `<button class="btn pri" id="hjpnext"${sc.board ? ' disabled' : ''}>${esc(sc.btn)}</button>` : ''}</div><div class="hjpdots">${dots}</div></div></div>`;
   ov.innerHTML = h;
   vlBind(ov);
