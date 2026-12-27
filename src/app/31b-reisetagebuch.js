@@ -16,13 +16,11 @@ function hjOverview(el) {
     return;
   }
   const a = hjActive(),
-    index = a ? HCH.findIndex(c => c.id === a.ch) : HCH.length - 1,
-    sk = HCH.find(hjCanSkip);
+    index = a ? HCH.findIndex(c => c.id === a.ch) : HCH.length - 1;
   const title = esc(HJ.s.title || HJT('appr')) + (HJ.s.ngp ? ' · ' + esc(HJT('ngptag', { n: HJ.s.ngp + 1 })) : '');
   el.innerHTML = `<div class="trHead"><h2 tabindex="-1">${esc(T('tab.hero'))}</h2><p>${title} · ${esc(HL(HCH[index], 'act'))}</p></div>
  ${a ? '' : `<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn" id="hjngpb">${esc(HJT('ngp', { n: (HJ.s.ngp || 0) + 2 }))}</button></div></section>`}
- <section id="hjAtlas" class="hjAtlas"></section>
- ${sk ? `<p class="hint">${esc(HJT('canskip', { t: HL(sk, 't') }))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>` : ''}`;
+ <section id="hjAtlas" class="hjAtlas"></section>`;
   // Zuerst die Karte: Käme sie später, schöbe sie die Reihen unter dem Finger weg.
   JourneyAtlas.mount();
   jrShelves(el, [
@@ -32,8 +30,6 @@ function hjOverview(el) {
   ]);
   hjImgs(el);
   hjBind(el);
-  const skip = el.querySelector('[data-hjskip]');
-  if (skip) skip.onclick = () => hjSkip(HCH.find(c => c.id === skip.dataset.hjskip));
   if ($('hjngpb')) $('hjngpb').onclick = hjNgp;
 }
 

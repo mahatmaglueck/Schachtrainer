@@ -80,7 +80,7 @@ function checkHome(w,lang){
  q('#trAll').click();assert.deepEqual([...w.document.querySelectorAll('#trRules [data-td]:not([data-td^=trip-])')].map(b=>b.dataset.td),['lpStart','classRule','free-study',...(q('#trRules [data-td=lpProbe]')?['lpProbe']:[])])
  assert.equal(q('#trainingFree select'),null)
  // Vom Profil zum Plan: Heute, mit dem Fokus auf dem Start
- w.eval('tdGoPlan()');assert.equal(w.eval('view'),'heute');assert.equal(w.document.activeElement.id,'tdgo');assert.ok(portrait)
+ w.eval('tdGoPlan()');assert.equal(w.eval('view'),'heute');assert.equal(w.document.activeElement.id,'tdLos');assert.ok(portrait)
  assert.ok(q('#today .tdGroupH').textContent.includes(w.eval("T('today.duration',{m:tdPlan().tasks.filter(t=>!t.done).reduce((a,t)=>a+t.min,0)})")))
  // Kalender: unter der Serie auf Heute
  if(q('#tdStreak')){
@@ -362,7 +362,7 @@ async function checkDevObservation(w){
  run(`ls.set('ot-today',${JSON.stringify(plan)})`);show(G)
  assert.ok(q('#devPlan'))
  assert.equal(run("ls.get('ot-today','')"),plan)
- q('#devPlan').click();assert.deepEqual([run('view'),w.document.activeElement.id],['heute','tdgo'],'Der Tagesplan steht auf Heute');run("goTab('coach')")
+ q('#devPlan').click();assert.deepEqual([run('view'),w.document.activeElement.id],['heute','tdLos'],'Der Tagesplan steht auf Heute');run("goTab('coach')")
  // Widersprüchliche Zahlen im offenen Plan: Beobachtung ausblenden
  const bad=JSON.parse(plan);bad.tasks[0].practice.hits=3
  run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(bad))})`)

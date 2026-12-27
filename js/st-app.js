@@ -13016,6 +13016,7 @@ D.d = t;
 D.n = 0;
 }
 D.n++;
+HJ.tz = D.n <= HJ_GOAL ? { n: D.n, wo: tzWo() } : null;
 if (D.n == HJ_GOAL) {
 const S = HJ.s.streak;
 if (S.last == t) return;
@@ -14192,7 +14193,10 @@ const winter = HSIDE.find(x => x.id === 'winter');
 if (winter && !hjChDone(winter))
 h += `<button class="btn hjnext" data-hjch="winter">${esc(HL(winter, 't'))}</button>`;
 }
+if (HCH.includes(c) && hjCanSkip(c))
+h += `<p class="hint">${esc(HJT('canskip', { t: HL(c, 't') }))}</p><button type="button" class="btn" id="hjskip">${esc(HJT('skip'))}</button>`;
 el.innerHTML = h;
+if ($('hjskip')) $('hjskip').onclick = () => hjSkip(c);
 hjImgs(el);
 hjBind(el);
 vlBind(el);
@@ -14550,13 +14554,11 @@ hjDiaryBind(el);
 return;
 }
 const a = hjActive(),
-index = a ? HCH.findIndex(c => c.id === a.ch) : HCH.length - 1,
-sk = HCH.find(hjCanSkip);
+index = a ? HCH.findIndex(c => c.id === a.ch) : HCH.length - 1;
 const title = esc(HJ.s.title || HJT('appr')) + (HJ.s.ngp ? ' · ' + esc(HJT('ngptag', { n: HJ.s.ngp + 1 })) : '');
 el.innerHTML = `<div class="trHead"><h2 tabindex="-1">${esc(T('tab.hero'))}</h2><p>${title} · ${esc(HL(HCH[index], 'act'))}</p></div>
  ${a ? '' : `<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn" id="hjngpb">${esc(HJT('ngp', { n: (HJ.s.ngp || 0) + 2 }))}</button></div></section>`}
- <section id="hjAtlas" class="hjAtlas"></section>
- ${sk ? `<p class="hint">${esc(HJT('canskip', { t: HL(sk, 't') }))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>` : ''}`;
+ <section id="hjAtlas" class="hjAtlas"></section>`;
 JourneyAtlas.mount();
 jrShelves(el, [
 ['jrChapters', T('jr.main'), jrChapters(), T('today.of', { n: HCH.filter(hjChDone).length, m: HCH.length })],
@@ -14565,8 +14567,6 @@ jrShelves(el, [
 ]);
 hjImgs(el);
 hjBind(el);
-const skip = el.querySelector('[data-hjskip]');
-if (skip) skip.onclick = () => hjSkip(HCH.find(c => c.id === skip.dataset.hjskip));
 if ($('hjngpb')) $('hjngpb').onclick = hjNgp;
 }
 function hjStepSkill(s) {
@@ -17344,6 +17344,21 @@ back.after(title);
 }
 bdBack($('spsetx'), trRaw('Zur Übersicht'));
 bdBack($('spback'), trRaw('Zur Spielauswahl'));
+function bdDoppelt() {
+const l = $('trainingLabel'),
+farbe = $('oside').textContent.trim(),
+sagt = $('otext').querySelector('.cotx p,[data-say]')?.textContent.trim() || '';
+if (l?.textContent && $('otitle').textContent.startsWith(l.textContent)) l.textContent = '';
+if (farbe && sagt.startsWith(farbe)) $('oside').textContent = '';
+}
+{
+const d0 = draw;
+draw = function () {
+const r = d0.apply(this, arguments);
+bdDoppelt();
+return r;
+};
+}
 const SO = { daily: null, inbox: null };
 async function soLoad() {
 if (!window.__SERVER || typeof api != 'function') return;
@@ -20374,6 +20389,10 @@ function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', reihe
 const satz = text ? `<p class="tdsub">${text}</p>` : '';
 return `<section class="tdhero kopf ${cls}" style="--td-scene:url('${esc(hjPic(szene))}')"><header class="tdhead ${kopf}"><div class="tddate">${klein}</div><div class="tdTitel"><h3 class="tdhi">${esc(titel)}</h3>${reihe ? satz : ''}</div></header>${reihe || satz}${knopf}</section>`;
 }
+function tdKopfHTML(tasks, first) {
+if (!first) return `<p class="tdsub">${esc(tasks.length ? T('today.alldone') : '')}</p>`;
+return `<p class="tdsub"${tdHandy() ? ' id="tdnext"' : ''}>${esc([first.t, tdTaskMin(first)].filter(Boolean).join(' · '))}</p><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
+}
 function tdRender() {
 const el = $('today');
 if (!el || !HJ.s || !['heute', 'training'].includes(view)) return;
@@ -20407,9 +20426,10 @@ const chip = streak
 ? streak + ' ' + (streak === 1 ? stT(['Tag in Folge', 'day in a row']) : stT(['Tage in Folge', 'days in a row']))
 : HJT('goal') + ' ' + Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL;
 el.innerHTML = `
-<section class="tdhero" style="--td-scene:url('${esc(hjPic(scene))}')">
+<section class="tdhero kopf tdMorgen" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
- ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
+ ${tdKopfHTML(tasks, first)}
+ ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span class="tzLang">${esc(chip)}</span><span class="tzKurz" aria-hidden="true">${esc(streak ? String(streak) : Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
 ${
@@ -20424,6 +20444,7 @@ ${tdTrainHTML(tdTrain(tasks, first))}
 `;
 TDL.gezeigt = first?.id;
 tdStreakBind();
+if ($('tdLos')) $('tdLos').onclick = tdLos;
 tdListPaint();
 stgApply();
 }
@@ -20460,6 +20481,32 @@ stErr(e);
 if (view === 'heute' || (view === 'training' && !$('trainingFree'))) tdRender();
 if (view === 'heute') tdLoad().catch(stErr);
 startCheck();
+}
+const tzWo = () =>
+[
+view,
+mode,
+mode === 'tactic' ? TC.p?.id : mode === 'study' ? STUDY?.i : mode === 'endg' ? EG.i + '/' + EG.v : '',
+].join();
+function tzPaint() {
+const el = $('tagesziel'),
+z = HJ.tz && HJ.tz.wo === tzWo() ? HJ.tz : null;
+if (!z) HJ.tz = null;
+el.classList.toggle('hide', !z);
+const text = z ? HJT('goal') + ' · ' + T('today.of', { n: z.n, m: HJ_GOAL }) : '';
+if (el.__t === text) return;
+el.__t = text;
+el.innerHTML = z
+? `${icon('flame')}<span>${esc(text)}</span><i aria-hidden="true">${Array.from({ length: HJ_GOAL }, (_, i) => `<b${i < z.n ? ' class="on"' : ''}></b>`).join('')}</i>`
+: '';
+}
+{
+const d0 = draw;
+draw = function () {
+const r = d0.apply(this, arguments);
+tzPaint();
+return r;
+};
 }
 const TDL = { open: null, run: false, task: null, items: new Map(), acts: new Map(), y: 0, html: '', gezeigt: null };
 function tdRun(go) {
@@ -20615,6 +20662,7 @@ tdSchmal.addEventListener?.('change', () => {
 if (view === 'heute' && $('today')?.childElementCount) tdRender();
 });
 function tdStart() {
+if ($('tdLos')) return $('tdLos');
 const go = $('tdgo'),
 more = go?.closest('.tdRow').querySelector('.tdMore');
 return more?.getClientRects().length && !go.closest('.tdRow').scrollLeft ? more : go;
@@ -20642,6 +20690,15 @@ b.onclick = () => TDL.acts.get(b.dataset.act)?.();
 const wahl = ul.querySelector('#tdcoachname');
 if (wahl) wahl.onclick = openCoaches;
 }
+function tdLos() {
+const task = tdPlan().tasks.find(t => !t.done);
+if (!task) {
+goTab('train');
+return $('today').querySelector('.trHead h2').focus({ preventScroll: true });
+}
+if (task.id !== TDL.gezeigt) return tdRender();
+tdRun(() => trainingLaunch(task));
+}
 function tdTrain(tasks, first) {
 const co = tdMethod(),
 weak = tdWeak(),
@@ -20657,15 +20714,7 @@ by: 'tdnext',
 t: first ? tdGoText(first, first.solved || n) : T('tab.train'),
 r: tdTaskMin(first),
 art: first ? tdTaskArt(first) : { ic: 'book' },
-go: () => {
-const task = tdPlan().tasks.find(t => !t.done);
-if (!task) {
-goTab('train');
-return $('today').querySelector('.trHead h2').focus({ preventScroll: true });
-}
-if (!$('tdFeed') && task.id !== TDL.gezeigt) return tdRender();
-tdRun(() => trainingLaunch(task));
-},
+go: tdLos,
 },
 ];
 if (first?.action === 'game' && !spRaw())
@@ -21301,7 +21350,12 @@ const N = tdNews();
 fresh = tdFeedPaint(
 [
 N,
-{ ...H, ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}), mehr: K },
+{
+...H,
+...(first ? { t: H.titel, tid: '' } : {}),
+...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}),
+mehr: K,
+},
 ...W,
 ...B,
 ...J,
@@ -21529,8 +21583,7 @@ const map = `<div class="atlas ${expanded ? 'wide' : ''}">
 `;
 return (
 map +
-`</div><p class="hint mapSay" role="status">${s.open ? esc(T('journey.tap')) : `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths.lock}"/></svg> ${s.label} · ${esc(statusOf(s))}`}</p>
- <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st => st.route === 'frost') ? '<span><i></i>' + tr('Winterpfad') + '</span>' : ''}<span>${icon('lock', 16)}${esc(HJT('locked'))}</span></div>`
+`</div><p class="hint mapSay" role="status">${s.open ? `<span${Object.keys(HJ.s.done).length > 4 ? ' class="vh"' : ''}>${esc(T('journey.tap'))}</span>` : `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths.lock}"/></svg> ${s.label} · ${esc(statusOf(s))}`}</p>`
 );
 }
 let observer,
@@ -33730,10 +33783,34 @@ b.ariaLabel = b.title = T('kr.mehr');
 });
 if (!still) ls.set('ot-kreise', auf ? '1' : '0');
 }
-krAuf(ls.get('ot-kreise', '0') === '1', true);
+const KR_ERST = { offen: ls.get('ot-kreise', null) == null, brett: false };
+krAuf(KR_ERST.offen || ls.get('ot-kreise', '0') === '1', true);
+function krErst() {
+if (!KR_ERST.offen) return;
+if (ls.get('ot-kreise', null) != null) return (KR_ERST.offen = false);
+const da = [$('spKreise'), $('zkreise')].some(e => e.getClientRects().length);
+if (da) KR_ERST.brett = true;
+else if (KR_ERST.brett) {
+KR_ERST.offen = false;
+krAuf(false);
+}
+}
 document
 .querySelectorAll('.krMehr')
 .forEach(b => (b.onclick = () => krAuf(!document.body.classList.contains('krAuf'))));
+{
+const v0 = setView,
+p0 = krPaint;
+setView = function () {
+const r = v0.apply(this, arguments);
+krErst();
+return r;
+};
+krPaint = function () {
+p0.apply(this, arguments);
+krErst();
+};
+}
 const EB = {
 id: null,
 da: false,
@@ -34487,6 +34564,7 @@ zn.appendChild(b);
 const BL = {
 ids: [
 'spKreise',
+'tagesziel',
 'openingLesson',
 'ocard',
 'spAlt',

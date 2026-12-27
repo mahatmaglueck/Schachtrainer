@@ -1479,6 +1479,8 @@ piece.fading {
 @media(min-height:600px){body.brett2 .bwrap,body.zen2 .zen.inline .zbbox{position:sticky;top:var(--sp-2)}}
 /* Analyse: Das Brett sitzt an derselben Stelle wie überall. Die Bewertung steht als Zahl im Titel, ihr Balken in der Fuge darüber. Beim Rätseln verrät beides nichts. */
 .zen.inline .ztl{margin-top:var(--sp-1)}.gwrap .zen.inline .zeval{position:relative;height:0;margin-block:0}.zen.inline .zevalbar{position:absolute;inset:auto 0 2px;height:4px}#bdTitle #zevaltx{min-width:0;text-align:left}#bdTitle #zevaltx:empty,body:has(#zeval[style*=hidden]) #zevaltx{display:none}
+/* Tagesziel am Brett (tzPaint) */
+.tagesziel:not(.hide){display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0 0;font-size:var(--fs-s);font-weight:var(--fw-b);color:var(--acc)}.tagesziel .ic{width:18px;height:18px}.tagesziel i{display:flex;gap:var(--sp-1)}.tagesziel i b{width:var(--sp-2);height:var(--sp-2);border-radius:50%;box-shadow:inset 0 0 0 1px var(--acc)}.tagesziel i .on{background:var(--acc)}
 /* Früher Gesagtes (71f-sprechverlauf.js): das Neueste oben. Wartet die Partie auf eine Antwort, steht nur die Warnung da. */
 #spAlt:not(.hide){display:grid;gap:var(--sp-2)}#spAlt>*{margin-block:0}#spAlt p{font-size:var(--fs-s)}#spAlt small{font-weight:var(--fw-r);margin-left:var(--sp-1)}.ocard:has(>.cobub.wait:not(.hide))~#spAlt{display:none}
 /* Rückmeldung bei einem richtigen Zug */
@@ -1508,6 +1510,7 @@ piece.fading {
 #hjAtlas .mapTools :is(.directions,.zoom){display:flex;flex:1 0 calc(4 * var(--tap));max-width:calc(5 * var(--tap));background:var(--surf);border-radius:var(--r-m)}
 /* Schieben geht per Geste; die Richtungstasten bleiben als kompakte Gruppe, Zoom, Standort und Vollbild bekommen den Platz. */
 #hjAtlas .mapTools .directions{flex:0 0 auto;max-width:none}#hjAtlas .mapTools .directions button{flex:0 0 var(--tap);width:var(--tap)}#hjAtlas .mapTools .directions button+button{border-left:1px solid var(--line)}
+#hjAtlas .block,#hjAtlas .zoom{display:flex;align-items:center}
 #hjAtlas .mapTools button{flex:1;min-width:var(--tap);height:var(--tap);border-radius:var(--r-m);color:var(--ink)}
 #hjAtlas .mapTools button:disabled{opacity:.42;cursor:default}
 #hjAtlas .mapTools button:enabled:is(:hover,:active,:focus-visible){background:var(--acc-soft);color:var(--acc)}
@@ -1518,8 +1521,6 @@ piece.fading {
 #hjAtlas .pan.up svg{transform:rotate(-90deg)}
 #hjAtlas .pan.down svg{transform:rotate(90deg)}
 #hjAtlas .stop{color:var(--art-amber93b)}
-#hjAtlas .key{color:var(--mute)}
-#hjAtlas .key,#hjAtlas .key span,#hjAtlas .block,#hjAtlas .zoom{display:flex;align-items:center}
 #hjAtlas .landscape{position:relative;border-radius:var(--r-xl);box-shadow:0 5px 25px var(--art-grey0a51b);overflow:hidden;background:var(--art-amber24bb);isolation:isolate}
 #hjAtlas .mapScroll{width:100%;aspect-ratio:1.5;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 #hjAtlas .canvas{isolation:isolate;position:relative;aspect-ratio:1.5;container-type:inline-size}
@@ -1556,15 +1557,8 @@ piece.fading {
 #hjAtlas .block{align-items:flex-start;gap:calc(var(--sp-1) * 2.25);font-size:var(--fs-s);margin:0 0 calc(var(--sp-1) * 4.25)}
 #hjAtlas .block svg{flex:none;margin-top:calc(var(--sp-1) * 0.5)}
 #hjAtlas .block{color:var(--art-amber70bb)}
-#hjAtlas .key{gap:calc(var(--sp-1) * 5);margin-top:var(--sp-4);flex-wrap:wrap}
-#hjAtlas .key span,#hjAtlas .key .link{gap:calc(var(--sp-1) * 1.75);color:var(--mute);font-size:var(--fs-s)}
-#hjAtlas .key i{height:4px;width:23px;border-radius:var(--r-m);background:var(--art-amber73b)}
-#hjAtlas .key span:nth-child(2) i{background:var(--art-teal81)}
-#hjAtlas .key .link{margin-left:auto}
-#hjAtlas .key .link:hover{color:var(--ink)}
 @media(max-width:975px){
 #hjAtlas .atlas{display:block}
-#hjAtlas .key{gap:calc(var(--sp-1) * 3.25)}
 }
 
 #hjAtlas .atlas{gap:calc(var(--sp-1) * 5)}
@@ -1621,10 +1615,6 @@ piece.fading {
 #hjAtlas .stop:after{content:'';position:absolute;inset:-4px}
 #hjAtlas .overview{display:none}
 #hjAtlas .mapTools{padding:var(--sp-1);gap:var(--sp-1)}
-#hjAtlas .key{gap:calc(var(--sp-1) * 2.5);justify-content:center}
-#hjAtlas .key .link{margin:calc(var(--sp-1) * 1.25) auto 0}
-#hjAtlas .key span{font-size:var(--fs-xs)}
-#hjAtlas .key i{width:15px}
 }
 @media(max-width:355px){.tdhero.kopf{padding-top:calc(var(--sp-1) * 6)}.tdhero.kopf .btn{max-width:132px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 
@@ -1643,6 +1633,8 @@ piece.fading {
 .kopf .tddate{text-shadow:0 0 4px var(--art-grey12),0 0 10px var(--art-grey12);display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-1)}.kopf .tddate>:not(:last-child)::after{content:'·';margin-left:var(--sp-1)}.kopf .tddate h2{margin:0;font:inherit;letter-spacing:inherit;color:inherit;outline:0}
 .kopf .tdsub{margin:var(--sp-1) 0 0;font-size:var(--fs-s);line-height:1.35;color:var(--art-amber92);overflow-wrap:anywhere}.kopf .trDue{color:var(--art-amber70bb);font-size:inherit}
 .tdhero.kopf .trBy{display:inline-flex;align-items:center;gap:0;font-size:inherit}.kopf .trFace{flex:0 0 18px;height:18px;margin-block:calc(var(--sp-1) * -1);margin-right:var(--sp-1)}
+/* „Heute“: Tagesziel oben rechts im Bild, unten der nächste Schritt neben dem goldenen Knopf */
+.tdMorgen .tdStreak{position:absolute;top:var(--sp-2);right:var(--sp-2);margin:0}.tzKurz{display:none}@media(max-width:850px){.tdMorgen .tzLang{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.tzKurz{display:inline}.tdMorgen .tddate{padding-right:calc(var(--sp-1) * 20)}}.tdMorgen .tdhi{text-shadow:0 0 10px var(--art-grey12)}
 .tdStreak{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);background:var(--art-grey12a205);color:inherit;font:inherit;font-size:var(--fs-s);font-weight:var(--fw-b);cursor:pointer}
 .tdStreakBox{background:var(--card);border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4)}.tdStreakBox[hidden]{display:none}
 .tdStreakBox dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 var(--sp-5)}
@@ -1744,7 +1736,6 @@ piece.fading {
 .jrPage button,.jrSeals button{min-width:0;display:flex;align-items:center;gap:var(--sp-2);color:var(--ink);border:0;cursor:pointer;background:transparent;font:inherit;overflow-wrap:anywhere}
 #hjAtlas .atlas{display:block}
 #hjAtlas .atlas:not(.wide) .mapScroll{height:clamp(320px,52dvh,560px)}
-#hjAtlas .key{gap:var(--sp-3);font-size:var(--fs-xs);justify-content:center;margin-top:var(--sp-2)}
 .jrPages,.jrSeals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:var(--sp-3)}
 /* 1.70.0: Kapitelabschluss – geübt und selbst gelöst getrennt, knapp in der vorhandenen Kapitelansicht. */
 .jrSkills{display:grid;gap:var(--sp-1);margin-top:var(--sp-1)}

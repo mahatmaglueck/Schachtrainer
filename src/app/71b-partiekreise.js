@@ -124,7 +124,33 @@ function krAuf(auf, still) {
   });
   if (!still) ls.set('ot-kreise', auf ? '1' : '0');
 }
-krAuf(ls.get('ot-kreise', '0') === '1', true);
+/* Wer noch nie ein Brett offen hatte, sieht das Band einmal aufgeklappt (Wunsch von René, 27.12.2026). Verlässt er das Brett, ist es
+   zu und ⋯ kennt er dann. Wer selbst auf ⋯ tippt, hat entschieden. */
+const KR_ERST = { offen: ls.get('ot-kreise', null) == null, brett: false };
+krAuf(KR_ERST.offen || ls.get('ot-kreise', '0') === '1', true);
+function krErst() {
+  if (!KR_ERST.offen) return;
+  if (ls.get('ot-kreise', null) != null) return (KR_ERST.offen = false);
+  const da = [$('spKreise'), $('zkreise')].some(e => e.getClientRects().length);
+  if (da) KR_ERST.brett = true;
+  else if (KR_ERST.brett) {
+    KR_ERST.offen = false;
+    krAuf(false);
+  }
+}
 document
   .querySelectorAll('.krMehr')
   .forEach(b => (b.onclick = () => krAuf(!document.body.classList.contains('krAuf'))));
+{
+  const v0 = setView,
+    p0 = krPaint;
+  setView = function () {
+    const r = v0.apply(this, arguments);
+    krErst();
+    return r;
+  };
+  krPaint = function () {
+    p0.apply(this, arguments);
+    krErst();
+  };
+}

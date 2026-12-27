@@ -825,6 +825,12 @@ function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', reihe
   const satz = text ? `<p class="tdsub">${text}</p>` : '';
   return `<section class="tdhero kopf ${cls}" style="--td-scene:url('${esc(hjPic(szene))}')"><header class="tdhead ${kopf}"><div class="tddate">${klein}</div><div class="tdTitel"><h3 class="tdhi">${esc(titel)}</h3>${reihe ? satz : ''}</div></header>${reihe || satz}${knopf}</section>`;
 }
+/* Der eine nächste Schritt steht im Kopfbild, golden wie auf Trainieren und Spielen (Wunsch von René, 27.12.2026).
+   Die Karten darunter bleiben ohne Knöpfe. Ist alles geschafft, steht hier nur das. */
+function tdKopfHTML(tasks, first) {
+  if (!first) return `<p class="tdsub">${esc(tasks.length ? T('today.alldone') : '')}</p>`;
+  return `<p class="tdsub"${tdHandy() ? ' id="tdnext"' : ''}>${esc([first.t, tdTaskMin(first)].filter(Boolean).join(' · '))}</p><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
+}
 function tdRender() {
   const el = $('today');
   if (!el || !HJ.s || !['heute', 'training'].includes(view)) return;
@@ -859,9 +865,10 @@ function tdRender() {
     ? streak + ' ' + (streak === 1 ? stT(['Tag in Folge', 'day in a row']) : stT(['Tage in Folge', 'days in a row']))
     : HJT('goal') + ' ' + Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL;
   el.innerHTML = `
-<section class="tdhero" style="--td-scene:url('${esc(hjPic(scene))}')">
+<section class="tdhero kopf tdMorgen" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
- ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
+ ${tdKopfHTML(tasks, first)}
+ ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span class="tzLang">${esc(chip)}</span><span class="tzKurz" aria-hidden="true">${esc(streak ? String(streak) : Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
 ${
@@ -876,6 +883,7 @@ ${tdTrainHTML(tdTrain(tasks, first))}
 `;
   TDL.gezeigt = first?.id;
   tdStreakBind();
+  if ($('tdLos')) $('tdLos').onclick = tdLos;
   tdListPaint();
   stgApply();
 }
@@ -912,4 +920,33 @@ async function tdOpen() {
   if (view === 'heute' || (view === 'training' && !$('trainingFree'))) tdRender();
   if (view === 'heute') tdLoad().catch(stErr);
   startCheck();
+}
+
+/* Tagesziel am Brett (Wunsch von René, 27.12.2026): Nach jeder Aufgabe, die zählt, steht unter dem Menüband, wie weit man heute ist.
+   Es bleibt stehen, bis die nächste Aufgabe kommt. Ist das Ziel erreicht, sagt es danach nichts mehr. */
+const tzWo = () =>
+  [
+    view,
+    mode,
+    mode === 'tactic' ? TC.p?.id : mode === 'study' ? STUDY?.i : mode === 'endg' ? EG.i + '/' + EG.v : '',
+  ].join();
+function tzPaint() {
+  const el = $('tagesziel'),
+    z = HJ.tz && HJ.tz.wo === tzWo() ? HJ.tz : null;
+  if (!z) HJ.tz = null;
+  el.classList.toggle('hide', !z);
+  const text = z ? HJT('goal') + ' · ' + T('today.of', { n: z.n, m: HJ_GOAL }) : '';
+  if (el.__t === text) return;
+  el.__t = text;
+  el.innerHTML = z
+    ? `${icon('flame')}<span>${esc(text)}</span><i aria-hidden="true">${Array.from({ length: HJ_GOAL }, (_, i) => `<b${i < z.n ? ' class="on"' : ''}></b>`).join('')}</i>`
+    : '';
+}
+{
+  const d0 = draw;
+  draw = function () {
+    const r = d0.apply(this, arguments);
+    tzPaint();
+    return r;
+  };
 }

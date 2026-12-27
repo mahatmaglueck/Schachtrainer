@@ -49,11 +49,11 @@ module.exports=async function today(browser,out){
     if(document.documentElement.scrollWidth>innerWidth)bad.push('Seite scrollt seitlich')
     return {bad,gold:[...document.querySelectorAll('#today .btn.pri')].filter(v).map(e=>e.id||Object.keys(e.dataset)[0]),start:tdStart().getBoundingClientRect().bottom<=(innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight)}
    })
-   assert.deepEqual(await measure(),{bad:[],gold:[],start:true},'Breite '+width)
+   assert.deepEqual(await measure(),{bad:[],gold:['tdLos'],start:true},'Breite '+width)
    await shot('reihen')
    // Gegenprobe: zweiter goldener Knopf und überlaufender Text fallen auf
    await p.evaluate(()=>{document.querySelector('#tdStreak').classList.add('btn','pri');document.querySelector('#tdStreak').style.cssText='min-height:0;height:40px';document.querySelector('[data-row=week] h4').style.cssText='display:block;transform:translateX(2000px)'})
-   const broken=await measure();assert.ok(broken.gold.length===1&&broken.bad.length>=2,'Die Messung erkennt Fehler');await p.evaluate(()=>{document.querySelector('#tdStreak').classList.remove('btn','pri');document.querySelector('#tdStreak').style.cssText='';document.querySelector('[data-row=week] h4').style.cssText=''})
+   const broken=await measure();assert.ok(broken.gold.length===2&&broken.bad.length>=2,'Die Messung erkennt Fehler');await p.evaluate(()=>{document.querySelector('#tdStreak').classList.remove('btn','pri');document.querySelector('#tdStreak').style.cssText='';document.querySelector('[data-row=week] h4').style.cssText=''})
    // 2 · Aufbau. Handy: Karte in voller Breite, nur ein Pfeil am rechten Rand. Er holt die kleine Kachel ganz ins Bild und schiebt sie wieder weg.
    const bau=id=>p.evaluate(id=>{const u=document.querySelector(`[data-row="${id}"]`),m=u.querySelector('.tdMore'),c=u.children[0].getBoundingClientRect(),k=u.children[1].getBoundingClientRect(),q=m.getBoundingClientRect(),h=document.querySelector('.tdhero').getBoundingClientRect();return{pfeil:!!m.getClientRects().length,voll:Math.abs(c.width-h.width)<2,rand:Math.abs(c.right-q.right)<12,auf:m.getAttribute('aria-expanded'),drin:k.left>=0&&k.right<=innerWidth+1&&k.width>70,neben:k.left>=c.right-1&&k.top>=c.top-1,knopf:u.children[0].querySelectorAll('.btn').length}},id)
    const zuH=new Set,aufH=new Set
@@ -130,7 +130,7 @@ module.exports=async function today(browser,out){
  try{
   await t.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
   await t.goto('http://127.0.0.1:'+server.address().port+'/frame?zeit=0');await t.locator('#tdgo').waitFor();await t.waitForFunction(()=>HJ.synced)
-  assert.equal(await t.evaluate(()=>matchMedia('(hover:none)').matches),true);assert.equal(await t.evaluate(()=>{tdGoPlan();return document.activeElement.className}),'tdMore','Der Fokus steht auf etwas Sichtbarem')
+  assert.equal(await t.evaluate(()=>matchMedia('(hover:none)').matches),true);assert.equal(await t.evaluate(()=>{tdGoPlan();const e=document.activeElement;return e.checkVisibility()&&e.id}),'tdLos','Der Fokus steht auf etwas Sichtbarem')
   await t.locator('#tdRow-train .tdMore').tap();await t.waitForFunction(()=>document.querySelector('#tdRow-train').scrollLeft>60);await t.locator('#tdgo').tap();await t.waitForFunction(()=>view==='taktik'&&!!TC.p)
  }finally{await ctx.close()}
  console.log('PASS: Heute zeigt alles Offene ohne Fenster, vier Breiten und zwei Farbschemata')

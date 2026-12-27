@@ -1484,6 +1484,8 @@ piece.fading {
 @media(min-height:600px){body.brett2 .bwrap,body.zen2 .zen.inline .zbbox{position:sticky;top:var(--sp-2)}}
 /* Analyse: Das Brett sitzt an derselben Stelle wie überall. Die Bewertung steht als Zahl im Titel, ihr Balken in der Fuge darüber. Beim Rätseln verrät beides nichts. */
 .zen.inline .ztl{margin-top:var(--sp-1)}.gwrap .zen.inline .zeval{position:relative;height:0;margin-block:0}.zen.inline .zevalbar{position:absolute;inset:auto 0 2px;height:4px}#bdTitle #zevaltx{min-width:0;text-align:left}#bdTitle #zevaltx:empty,body:has(#zeval[style*=hidden]) #zevaltx{display:none}
+/* Tagesziel am Brett (tzPaint) */
+.tagesziel:not(.hide){display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0 0;font-size:var(--fs-s);font-weight:var(--fw-b);color:var(--acc)}.tagesziel .ic{width:18px;height:18px}.tagesziel i{display:flex;gap:var(--sp-1)}.tagesziel i b{width:var(--sp-2);height:var(--sp-2);border-radius:50%;box-shadow:inset 0 0 0 1px var(--acc)}.tagesziel i .on{background:var(--acc)}
 /* Früher Gesagtes (71f-sprechverlauf.js): das Neueste oben. Wartet die Partie auf eine Antwort, steht nur die Warnung da. */
 #spAlt:not(.hide){display:grid;gap:var(--sp-2)}#spAlt>*{margin-block:0}#spAlt p{font-size:var(--fs-s)}#spAlt small{font-weight:var(--fw-r);margin-left:var(--sp-1)}.ocard:has(>.cobub.wait:not(.hide))~#spAlt{display:none}
 /* Rückmeldung bei einem richtigen Zug */
@@ -1512,6 +1514,7 @@ piece.fading {
 #hjAtlas .mapTools :is(.directions,.zoom){display:flex;flex:1 0 calc(4 * var(--tap));max-width:calc(5 * var(--tap));background:var(--surf);border-radius:var(--r-m)}
 /* Schieben geht per Geste; die Richtungstasten bleiben als kompakte Gruppe, Zoom, Standort und Vollbild bekommen den Platz. */
 #hjAtlas .mapTools .directions{flex:0 0 auto;max-width:none}#hjAtlas .mapTools .directions button{flex:0 0 var(--tap);width:var(--tap)}#hjAtlas .mapTools .directions button+button{border-left:1px solid var(--line)}
+#hjAtlas .block,#hjAtlas .zoom{display:flex;align-items:center}
 #hjAtlas .mapTools button{flex:1;min-width:var(--tap);height:var(--tap);border-radius:var(--r-m);color:var(--ink)}
 #hjAtlas .mapTools button:disabled{opacity:.42;cursor:default}
 #hjAtlas .mapTools button:enabled:is(:hover,:active,:focus-visible){background:var(--acc-soft);color:var(--acc)}
@@ -1522,8 +1525,6 @@ piece.fading {
 #hjAtlas .pan.up svg{transform:rotate(-90deg)}
 #hjAtlas .pan.down svg{transform:rotate(90deg)}
 #hjAtlas .stop{color:var(--art-amber93b)}
-#hjAtlas .key{color:var(--mute)}
-#hjAtlas .key,#hjAtlas .key span,#hjAtlas .block,#hjAtlas .zoom{display:flex;align-items:center}
 #hjAtlas .landscape{position:relative;border-radius:var(--r-xl);box-shadow:0 5px 25px var(--art-grey0a51b);overflow:hidden;background:var(--art-amber24bb);isolation:isolate}
 #hjAtlas .mapScroll{width:100%;aspect-ratio:1.5;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 #hjAtlas .canvas{isolation:isolate;position:relative;aspect-ratio:1.5;container-type:inline-size}
@@ -1560,15 +1561,8 @@ piece.fading {
 #hjAtlas .block{align-items:flex-start;gap:calc(var(--sp-1) * 2.25);font-size:var(--fs-s);margin:0 0 calc(var(--sp-1) * 4.25)}
 #hjAtlas .block svg{flex:none;margin-top:calc(var(--sp-1) * 0.5)}
 #hjAtlas .block{color:var(--art-amber70bb)}
-#hjAtlas .key{gap:calc(var(--sp-1) * 5);margin-top:var(--sp-4);flex-wrap:wrap}
-#hjAtlas .key span,#hjAtlas .key .link{gap:calc(var(--sp-1) * 1.75);color:var(--mute);font-size:var(--fs-s)}
-#hjAtlas .key i{height:4px;width:23px;border-radius:var(--r-m);background:var(--art-amber73b)}
-#hjAtlas .key span:nth-child(2) i{background:var(--art-teal81)}
-#hjAtlas .key .link{margin-left:auto}
-#hjAtlas .key .link:hover{color:var(--ink)}
 @media(max-width:975px){
 #hjAtlas .atlas{display:block}
-#hjAtlas .key{gap:calc(var(--sp-1) * 3.25)}
 }
 
 #hjAtlas .atlas{gap:calc(var(--sp-1) * 5)}
@@ -1625,10 +1619,6 @@ piece.fading {
 #hjAtlas .stop:after{content:'';position:absolute;inset:-4px}
 #hjAtlas .overview{display:none}
 #hjAtlas .mapTools{padding:var(--sp-1);gap:var(--sp-1)}
-#hjAtlas .key{gap:calc(var(--sp-1) * 2.5);justify-content:center}
-#hjAtlas .key .link{margin:calc(var(--sp-1) * 1.25) auto 0}
-#hjAtlas .key span{font-size:var(--fs-xs)}
-#hjAtlas .key i{width:15px}
 }
 @media(max-width:355px){.tdhero.kopf{padding-top:calc(var(--sp-1) * 6)}.tdhero.kopf .btn{max-width:132px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 
@@ -1647,6 +1637,8 @@ piece.fading {
 .kopf .tddate{text-shadow:0 0 4px var(--art-grey12),0 0 10px var(--art-grey12);display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-1)}.kopf .tddate>:not(:last-child)::after{content:'·';margin-left:var(--sp-1)}.kopf .tddate h2{margin:0;font:inherit;letter-spacing:inherit;color:inherit;outline:0}
 .kopf .tdsub{margin:var(--sp-1) 0 0;font-size:var(--fs-s);line-height:1.35;color:var(--art-amber92);overflow-wrap:anywhere}.kopf .trDue{color:var(--art-amber70bb);font-size:inherit}
 .tdhero.kopf .trBy{display:inline-flex;align-items:center;gap:0;font-size:inherit}.kopf .trFace{flex:0 0 18px;height:18px;margin-block:calc(var(--sp-1) * -1);margin-right:var(--sp-1)}
+/* „Heute“: Tagesziel oben rechts im Bild, unten der nächste Schritt neben dem goldenen Knopf */
+.tdMorgen .tdStreak{position:absolute;top:var(--sp-2);right:var(--sp-2);margin:0}.tzKurz{display:none}@media(max-width:850px){.tdMorgen .tzLang{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.tzKurz{display:inline}.tdMorgen .tddate{padding-right:calc(var(--sp-1) * 20)}}.tdMorgen .tdhi{text-shadow:0 0 10px var(--art-grey12)}
 .tdStreak{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);background:var(--art-grey12a205);color:inherit;font:inherit;font-size:var(--fs-s);font-weight:var(--fw-b);cursor:pointer}
 .tdStreakBox{background:var(--card);border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4)}.tdStreakBox[hidden]{display:none}
 .tdStreakBox dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 var(--sp-5)}
@@ -1748,7 +1740,6 @@ piece.fading {
 .jrPage button,.jrSeals button{min-width:0;display:flex;align-items:center;gap:var(--sp-2);color:var(--ink);border:0;cursor:pointer;background:transparent;font:inherit;overflow-wrap:anywhere}
 #hjAtlas .atlas{display:block}
 #hjAtlas .atlas:not(.wide) .mapScroll{height:clamp(320px,52dvh,560px)}
-#hjAtlas .key{gap:var(--sp-3);font-size:var(--fs-xs);justify-content:center;margin-top:var(--sp-2)}
 .jrPages,.jrSeals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:var(--sp-3)}
 /* 1.70.0: Kapitelabschluss – geübt und selbst gelöst getrennt, knapp in der vorhandenen Kapitelansicht. */
 .jrSkills{display:grid;gap:var(--sp-1);margin-top:var(--sp-1)}
@@ -2365,6 +2356,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
   </div>
   <span id="krSeite"></span><span id="krGold"></span><span id="krSpiele"></span><form class="mtsuche krSuche hide" id="krSuche" role="search"></form></div>
+  <p class="tagesziel hide" id="tagesziel" role="status"></p>
   <p class="bsSagt hide" id="bsSagt" role="status"><i data-symbol="bluetooth"></i><span></span></p>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="cobub mini" id="ocob"><span class="coav" id="ocoav"></span><div class="cotx"><b id="studyco"></b><div class="ztext" id="otext"></div></div></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <section id="spAlt" class="hide" aria-label="Frühere Sprechblasen"></section>
@@ -17835,6 +17827,8 @@ function hjTick() {
     D.n = 0;
   }
   D.n++;
+  // Am Brett steht gleich darunter, was die Aufgabe gebracht hat (tzPaint in 40-heute.js).
+  HJ.tz = D.n <= HJ_GOAL ? { n: D.n, wo: tzWo() } : null;
   if (D.n == HJ_GOAL) {
     const S = HJ.s.streak;
     if (S.last == t) return;
@@ -19057,7 +19051,11 @@ function hjRenderCh(el, c) {
     if (winter && !hjChDone(winter))
       h += `<button class="btn hjnext" data-hjch="winter">${esc(HL(winter, 't'))}</button>`;
   }
+  // Überspringen gehört zum Kapitel, nicht auf die Karte. Geschichten außerhalb der Reise lassen sich nicht überspringen.
+  if (HCH.includes(c) && hjCanSkip(c))
+    h += `<p class="hint">${esc(HJT('canskip', { t: HL(c, 't') }))}</p><button type="button" class="btn" id="hjskip">${esc(HJT('skip'))}</button>`;
   el.innerHTML = h;
+  if ($('hjskip')) $('hjskip').onclick = () => hjSkip(c);
   hjImgs(el);
   hjBind(el);
   vlBind(el);
@@ -19427,13 +19425,11 @@ function hjOverview(el) {
     return;
   }
   const a = hjActive(),
-    index = a ? HCH.findIndex(c => c.id === a.ch) : HCH.length - 1,
-    sk = HCH.find(hjCanSkip);
+    index = a ? HCH.findIndex(c => c.id === a.ch) : HCH.length - 1;
   const title = esc(HJ.s.title || HJT('appr')) + (HJ.s.ngp ? ' · ' + esc(HJT('ngptag', { n: HJ.s.ngp + 1 })) : '');
   el.innerHTML = `<div class="trHead"><h2 tabindex="-1">${esc(T('tab.hero'))}</h2><p>${title} · ${esc(HL(HCH[index], 'act'))}</p></div>
  ${a ? '' : `<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn" id="hjngpb">${esc(HJT('ngp', { n: (HJ.s.ngp || 0) + 2 }))}</button></div></section>`}
- <section id="hjAtlas" class="hjAtlas"></section>
- ${sk ? `<p class="hint">${esc(HJT('canskip', { t: HL(sk, 't') }))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>` : ''}`;
+ <section id="hjAtlas" class="hjAtlas"></section>`;
   // Zuerst die Karte: Käme sie später, schöbe sie die Reihen unter dem Finger weg.
   JourneyAtlas.mount();
   jrShelves(el, [
@@ -19443,8 +19439,6 @@ function hjOverview(el) {
   ]);
   hjImgs(el);
   hjBind(el);
-  const skip = el.querySelector('[data-hjskip]');
-  if (skip) skip.onclick = () => hjSkip(HCH.find(c => c.id === skip.dataset.hjskip));
   if ($('hjngpb')) $('hjngpb').onclick = hjNgp;
 }
 
@@ -22370,6 +22364,22 @@ function bdHead(back) {
 }
 bdBack($('spsetx'), trRaw('Zur Übersicht'));
 bdBack($('spback'), trRaw('Zur Spielauswahl'));
+/* Nichts zweimal sagen: Steht der Name der Aufgabe schon im Titel oder beginnt der Trainer mit der Farbe am Zug, entfällt die Zeile. */
+function bdDoppelt() {
+  const l = $('trainingLabel'),
+    farbe = $('oside').textContent.trim(),
+    sagt = $('otext').querySelector('.cotx p,[data-say]')?.textContent.trim() || '';
+  if (l?.textContent && $('otitle').textContent.startsWith(l.textContent)) l.textContent = '';
+  if (farbe && sagt.startsWith(farbe)) $('oside').textContent = '';
+}
+{
+  const d0 = draw;
+  draw = function () {
+    const r = d0.apply(this, arguments);
+    bdDoppelt();
+    return r;
+  };
+}
 /* ================= Tagesrätsel, „Löse meine Stellung“, Saison-Kapitel ================= */
 const SO = { daily: null, inbox: null };
 async function soLoad() {
@@ -25522,6 +25532,12 @@ function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', reihe
   const satz = text ? `<p class="tdsub">${text}</p>` : '';
   return `<section class="tdhero kopf ${cls}" style="--td-scene:url('${esc(hjPic(szene))}')"><header class="tdhead ${kopf}"><div class="tddate">${klein}</div><div class="tdTitel"><h3 class="tdhi">${esc(titel)}</h3>${reihe ? satz : ''}</div></header>${reihe || satz}${knopf}</section>`;
 }
+/* Der eine nächste Schritt steht im Kopfbild, golden wie auf Trainieren und Spielen (Wunsch von René, 27.12.2026).
+   Die Karten darunter bleiben ohne Knöpfe. Ist alles geschafft, steht hier nur das. */
+function tdKopfHTML(tasks, first) {
+  if (!first) return `<p class="tdsub">${esc(tasks.length ? T('today.alldone') : '')}</p>`;
+  return `<p class="tdsub"${tdHandy() ? ' id="tdnext"' : ''}>${esc([first.t, tdTaskMin(first)].filter(Boolean).join(' · '))}</p><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
+}
 function tdRender() {
   const el = $('today');
   if (!el || !HJ.s || !['heute', 'training'].includes(view)) return;
@@ -25556,9 +25572,10 @@ function tdRender() {
     ? streak + ' ' + (streak === 1 ? stT(['Tag in Folge', 'day in a row']) : stT(['Tage in Folge', 'days in a row']))
     : HJT('goal') + ' ' + Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL;
   el.innerHTML = `
-<section class="tdhero" style="--td-scene:url('${esc(hjPic(scene))}')">
+<section class="tdhero kopf tdMorgen" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
- ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
+ ${tdKopfHTML(tasks, first)}
+ ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span class="tzLang">${esc(chip)}</span><span class="tzKurz" aria-hidden="true">${esc(streak ? String(streak) : Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
 ${
@@ -25573,6 +25590,7 @@ ${tdTrainHTML(tdTrain(tasks, first))}
 `;
   TDL.gezeigt = first?.id;
   tdStreakBind();
+  if ($('tdLos')) $('tdLos').onclick = tdLos;
   tdListPaint();
   stgApply();
 }
@@ -25609,6 +25627,35 @@ async function tdOpen() {
   if (view === 'heute' || (view === 'training' && !$('trainingFree'))) tdRender();
   if (view === 'heute') tdLoad().catch(stErr);
   startCheck();
+}
+
+/* Tagesziel am Brett (Wunsch von René, 27.12.2026): Nach jeder Aufgabe, die zählt, steht unter dem Menüband, wie weit man heute ist.
+   Es bleibt stehen, bis die nächste Aufgabe kommt. Ist das Ziel erreicht, sagt es danach nichts mehr. */
+const tzWo = () =>
+  [
+    view,
+    mode,
+    mode === 'tactic' ? TC.p?.id : mode === 'study' ? STUDY?.i : mode === 'endg' ? EG.i + '/' + EG.v : '',
+  ].join();
+function tzPaint() {
+  const el = $('tagesziel'),
+    z = HJ.tz && HJ.tz.wo === tzWo() ? HJ.tz : null;
+  if (!z) HJ.tz = null;
+  el.classList.toggle('hide', !z);
+  const text = z ? HJT('goal') + ' · ' + T('today.of', { n: z.n, m: HJ_GOAL }) : '';
+  if (el.__t === text) return;
+  el.__t = text;
+  el.innerHTML = z
+    ? `${icon('flame')}<span>${esc(text)}</span><i aria-hidden="true">${Array.from({ length: HJ_GOAL }, (_, i) => `<b${i < z.n ? ' class="on"' : ''}></b>`).join('')}</i>`
+    : '';
+}
+{
+  const d0 = draw;
+  draw = function () {
+    const r = d0.apply(this, arguments);
+    tzPaint();
+    return r;
+  };
 }
 /* ================= Heute: alles, was heute möglich ist =================
    Dein Training · Wartet auf dich · Nur für kurze Zeit · Deine Reise. Leere Gruppen entfallen.
@@ -25791,6 +25838,7 @@ tdSchmal.addEventListener?.('change', () => {
 });
 /* Wohin der Fokus geht, wenn „Heute“ aufgeht: am Handy auf den Pfeil, denn die Startkachel liegt noch dahinter. */
 function tdStart() {
+  if ($('tdLos')) return $('tdLos');
   const go = $('tdgo'),
     more = go?.closest('.tdRow').querySelector('.tdMore');
   return more?.getClientRects().length && !go.closest('.tdRow').scrollLeft ? more : go;
@@ -25820,6 +25868,17 @@ function tdRowBind(ul) {
   if (wahl) wahl.onclick = openCoaches;
 }
 
+// Der nächste Schritt, vom Kopfbild oder aus der Reihe „Dein Training“
+function tdLos() {
+  const task = tdPlan().tasks.find(t => !t.done);
+  if (!task) {
+    goTab('train');
+    return $('today').querySelector('.trHead h2').focus({ preventScroll: true });
+  }
+  // Der Kopf bleibt beim Nachladen stehen. Ist inzwischen etwas anderes dran, zeigt er das erst.
+  if (task.id !== TDL.gezeigt) return tdRender();
+  tdRun(() => trainingLaunch(task));
+}
 /* ---------- Dein Training: die nächste Aufgabe, dahinter die übrigen ---------- */
 function tdTrain(tasks, first) {
   const co = tdMethod(),
@@ -25836,16 +25895,7 @@ function tdTrain(tasks, first) {
         t: first ? tdGoText(first, first.solved || n) : T('tab.train'),
         r: tdTaskMin(first),
         art: first ? tdTaskArt(first) : { ic: 'book' },
-        go: () => {
-          const task = tdPlan().tasks.find(t => !t.done);
-          if (!task) {
-            goTab('train');
-            return $('today').querySelector('.trHead h2').focus({ preventScroll: true });
-          }
-          // Am Rechner bleibt die Karte beim Nachladen stehen. Ist inzwischen etwas anderes dran, zeigt sie das erst.
-          if (!$('tdFeed') && task.id !== TDL.gezeigt) return tdRender();
-          tdRun(() => trainingLaunch(task));
-        },
+        go: tdLos,
       },
     ];
   if (first?.action === 'game' && !spRaw())
@@ -26511,7 +26561,13 @@ function tdListPaint() {
     fresh = tdFeedPaint(
       [
         N,
-        { ...H, ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}), mehr: K },
+        // Was jetzt dran ist, nennt schon der Kopf. Die Karte steht für den ganzen Plan.
+        {
+          ...H,
+          ...(first ? { t: H.titel, tid: '' } : {}),
+          ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}),
+          mehr: K,
+        },
         ...W,
         ...B,
         ...J,
@@ -26750,8 +26806,7 @@ const JourneyAtlas = (() => {
     // Wer auf einen offenen Ort tippt, landet direkt in seiner Geschichte. Nur ein verschlossener braucht eine Auskunft.
     return (
       map +
-      `</div><p class="hint mapSay" role="status">${s.open ? esc(T('journey.tap')) : `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths.lock}"/></svg> ${s.label} · ${esc(statusOf(s))}`}</p>
- <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st => st.route === 'frost') ? '<span><i></i>' + tr('Winterpfad') + '</span>' : ''}<span>${icon('lock', 16)}${esc(HJT('locked'))}</span></div>`
+      `</div><p class="hint mapSay" role="status">${s.open ? `<span${Object.keys(HJ.s.done).length > 4 ? ' class="vh"' : ''}>${esc(T('journey.tap'))}</span>` : `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths.lock}"/></svg> ${s.label} · ${esc(statusOf(s))}`}</p>`
     );
   }
   let observer,
@@ -39645,10 +39700,36 @@ function krAuf(auf, still) {
   });
   if (!still) ls.set('ot-kreise', auf ? '1' : '0');
 }
-krAuf(ls.get('ot-kreise', '0') === '1', true);
+/* Wer noch nie ein Brett offen hatte, sieht das Band einmal aufgeklappt (Wunsch von René, 27.12.2026). Verlässt er das Brett, ist es
+   zu und ⋯ kennt er dann. Wer selbst auf ⋯ tippt, hat entschieden. */
+const KR_ERST = { offen: ls.get('ot-kreise', null) == null, brett: false };
+krAuf(KR_ERST.offen || ls.get('ot-kreise', '0') === '1', true);
+function krErst() {
+  if (!KR_ERST.offen) return;
+  if (ls.get('ot-kreise', null) != null) return (KR_ERST.offen = false);
+  const da = [$('spKreise'), $('zkreise')].some(e => e.getClientRects().length);
+  if (da) KR_ERST.brett = true;
+  else if (KR_ERST.brett) {
+    KR_ERST.offen = false;
+    krAuf(false);
+  }
+}
 document
   .querySelectorAll('.krMehr')
   .forEach(b => (b.onclick = () => krAuf(!document.body.classList.contains('krAuf'))));
+{
+  const v0 = setView,
+    p0 = krPaint;
+  setView = function () {
+    const r = v0.apply(this, arguments);
+    krErst();
+    return r;
+  };
+  krPaint = function () {
+    p0.apply(this, arguments);
+    krErst();
+  };
+}
 /* ================= Spielen auf dem elektronischen Brett (Wunsch von René, 26.12.2026) =================
    Dein Zug kommt vom Brett, der Zug des Gegners leuchtet dort auf, bis er nachgestellt ist. Das gilt in Partien gegen
    Bots und in Partien gegen Freunde (ebSpiel). Das Brett tippt nicht, es nimmt denselben Weg wie ein Zug auf dem Bildschirm.
@@ -40467,6 +40548,7 @@ if (window.__NC) {
 const BL = {
   ids: [
     'spKreise',
+    'tagesziel',
     'openingLesson',
     'ocard',
     'spAlt',
@@ -41981,7 +42063,8 @@ function renderTac() {
             ? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`
             : '');
     } else {
-      h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
+      // Wie gewertet wird, steht nur bei den ersten Aufgaben da.
+      if ((I.me?.n ?? 0) < 3) h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
     }
   }
   $('tacbody').innerHTML = h;
@@ -48311,7 +48394,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.1', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.96.0', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -48322,7 +48405,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.1';
+    const draft = fen + '\n' + move + '\n1.96.0';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

@@ -175,8 +175,7 @@ const JourneyAtlas = (() => {
     // Wer auf einen offenen Ort tippt, landet direkt in seiner Geschichte. Nur ein verschlossener braucht eine Auskunft.
     return (
       map +
-      `</div><p class="hint mapSay" role="status">${s.open ? esc(T('journey.tap')) : `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths.lock}"/></svg> ${s.label} · ${esc(statusOf(s))}`}</p>
- <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st => st.route === 'frost') ? '<span><i></i>' + tr('Winterpfad') + '</span>' : ''}<span>${icon('lock', 16)}${esc(HJT('locked'))}</span></div>`
+      `</div><p class="hint mapSay" role="status">${s.open ? `<span${Object.keys(HJ.s.done).length > 4 ? ' class="vh"' : ''}>${esc(T('journey.tap'))}</span>` : `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths.lock}"/></svg> ${s.label} · ${esc(statusOf(s))}`}</p>`
     );
   }
   let observer,

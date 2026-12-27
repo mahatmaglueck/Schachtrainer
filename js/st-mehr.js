@@ -1216,7 +1216,7 @@ h +=
 ? `<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`
 : '');
 } else {
-h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
+if ((I.me?.n ?? 0) < 3) h += `<p class="hint">${esc(T('tac.rule'))}</p>`;
 }
 }
 $('tacbody').innerHTML = h;
@@ -7371,7 +7371,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.1', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.96.0', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7382,7 +7382,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.1';
+const draft = fen + '\n' + move + '\n1.96.0';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

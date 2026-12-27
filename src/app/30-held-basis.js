@@ -518,6 +518,8 @@ function hjTick() {
     D.n = 0;
   }
   D.n++;
+  // Am Brett steht gleich darunter, was die Aufgabe gebracht hat (tzPaint in 40-heute.js).
+  HJ.tz = D.n <= HJ_GOAL ? { n: D.n, wo: tzWo() } : null;
   if (D.n == HJ_GOAL) {
     const S = HJ.s.streak;
     if (S.last == t) return;
