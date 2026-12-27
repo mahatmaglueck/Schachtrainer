@@ -6,8 +6,8 @@
 
 | Teil | Aufgenommen | Texte | Verzeichnis | Herunterladen |
 |---|---|---|---|---|
-| [Vorlesen](reise/README.md) | 278 von 278 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [19 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-fr-geschichten-b32b7d3343e3.bin) |
-| [Am Brett](brett/README.md) | 2034 von 4331 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [29 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-fr-brett-5a27c7d74cbe.bin) |
+| [Vorlesen](reise/README.md) | 278 von 306 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [19 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-fr-geschichten-b32b7d3343e3.bin) |
+| [Am Brett](brett/README.md) | 2034 von 4343 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [29 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-fr-brett-5a27c7d74cbe.bin) |
 
 ## Vorlesen, nach Geschichte
 
@@ -25,18 +25,22 @@
 | <a id="winter"></a>[Der gefrorene See](../../inhalte/geschichten/saison/der-gefrorene-see/README.md) | Saison | 9 von 9 |
 | <a id="quak"></a>[Tag des Quietscheentchens](../../inhalte/geschichten/narrenkalender/tag-des-quietscheentchens/README.md) | Narrenkalender | 6 von 6 |
 | <a id="pulli"></a>[Dicker-Pulli-Tag](../../inhalte/geschichten/narrenkalender/dicker-pulli-tag/README.md) | Narrenkalender | 6 von 6 |
+| <a id="maerchen"></a>[Erzähl-ein-Märchen-Tag](../../inhalte/geschichten/narrenkalender/erzaehl-ein-maerchen-tag/README.md) | Narrenkalender | 0 von 7 |
 | <a id="putz"></a>[Frühjahrsputz](../../inhalte/geschichten/narrenkalender/fruehjahrsputz/README.md) | Narrenkalender | 8 von 8 |
 | <a id="narr"></a>[Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../../inhalte/geschichten/narrenkalender/einmal-am-tag-etwas-verruecktes-tun-tag/README.md) | Narrenkalender | 6 von 6 |
 | <a id="kissen"></a>[Kissenschlacht-Tag](../../inhalte/geschichten/narrenkalender/kissenschlacht-tag/README.md) | Narrenkalender | 6 von 6 |
+| <a id="lachen"></a>[Weltlachtag](../../inhalte/geschichten/narrenkalender/weltlachtag/README.md) | Narrenkalender | 0 von 7 |
 | <a id="kroete"></a>[Weltschildkrötentag](../../inhalte/geschichten/narrenkalender/weltschildkroetentag/README.md) | Narrenkalender | 6 von 6 |
 | <a id="panik"></a>[Internationaler Panik-Tag](../../inhalte/geschichten/narrenkalender/internationaler-panik-tag/README.md) | Narrenkalender | 6 von 6 |
 | <a id="schlaf"></a>[Siebenschläfertag](../../inhalte/geschichten/narrenkalender/siebenschlaefertag/README.md) | Narrenkalender | 8 von 8 |
+| <a id="ufo"></a>[Welt-UFO-Tag](../../inhalte/geschichten/narrenkalender/welt-ufo-tag/README.md) | Narrenkalender | 0 von 7 |
 | <a id="welt"></a>[Weltschachtag](../../inhalte/geschichten/narrenkalender/weltschachtag/README.md) | Narrenkalender | 7 von 7 |
 | <a id="faul"></a>[Faulpelz-Tag](../../inhalte/geschichten/narrenkalender/faulpelz-tag/README.md) | Narrenkalender | 6 von 6 |
 | <a id="pirat"></a>[Sprich-wie-ein-Pirat-Tag](../../inhalte/geschichten/narrenkalender/sprich-wie-ein-pirat-tag/README.md) | Narrenkalender | 6 von 6 |
 | <a id="drachen"></a>[Drachenfest](../../inhalte/geschichten/narrenkalender/drachenfest/README.md) | Narrenkalender | 8 von 8 |
 | <a id="angst"></a>[Stell-dich-deinen-Ängsten-Tag](../../inhalte/geschichten/narrenkalender/stell-dich-deinen-aengsten-tag/README.md) | Narrenkalender | 7 von 7 |
 | <a id="einhorn"></a>[Tag des Einhorns](../../inhalte/geschichten/narrenkalender/tag-des-einhorns/README.md) | Narrenkalender | 6 von 6 |
+| <a id="hallo"></a>[Welt-Hallo-Tag](../../inhalte/geschichten/narrenkalender/welt-hallo-tag/README.md) | Narrenkalender | 0 von 7 |
 | <a id="socke"></a>[Tag der Socke](../../inhalte/geschichten/narrenkalender/tag-der-socke/README.md) | Narrenkalender | 6 von 6 |
 | <a id="bett"></a>[Nicht-das-Bett-machen-Tag](../../inhalte/geschichten/narrenkalender/nicht-das-bett-machen-tag/README.md) | Narrenkalender | 9 von 9 |
 | <a id="neujahr"></a>[Der zwölfte Schlag](../../inhalte/geschichten/narrenkalender/der-zwoelfte-schlag/README.md) | Narrenkalender | 8 von 8 |
@@ -69,18 +73,18 @@
 
 | Figur | Aufgenommen |
 |---|---|
-| <a id="ben"></a>[Ben](../../inhalte/figuren/ben/README.md) | 49 von 49 |
+| <a id="ben"></a>[Ben](../../inhalte/figuren/ben/README.md) | 49 von 52 |
 | <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 780 von 780 |
 | <a id="fridolin"></a>[Fridolin](../../inhalte/figuren/fridolin/README.md) | 0 von 785 |
 | <a id="frostine"></a>[Frostine](../../inhalte/figuren/frostine/README.md) | 44 von 44 |
 | <a id="gustav"></a>[Gustav](../../inhalte/figuren/gustav/README.md) | 788 von 788 |
 | <a id="irina"></a>[Irina](../../inhalte/figuren/irina/README.md) | 0 von 733 |
 | <a id="kai"></a>[Kai](../../inhalte/figuren/kai/README.md) | 43 von 43 |
-| <a id="kasimir"></a>[Gaukler Kasimir](../../inhalte/figuren/kasimir/README.md) | 44 von 44 |
-| <a id="krummbein"></a>[Käpt’n Krummbein](../../inhalte/figuren/krummbein/README.md) | 44 von 44 |
+| <a id="kasimir"></a>[Gaukler Kasimir](../../inhalte/figuren/kasimir/README.md) | 44 von 47 |
+| <a id="krummbein"></a>[Käpt’n Krummbein](../../inhalte/figuren/krummbein/README.md) | 44 von 47 |
 | <a id="lotte"></a>[Lotte](../../inhalte/figuren/lotte/README.md) | 57 von 57 |
 | <a id="mira"></a>[Mira](../../inhalte/figuren/mira/README.md) | 50 von 50 |
-| <a id="paul"></a>[Pullunder-Paul](../../inhalte/figuren/paul/README.md) | 44 von 44 |
+| <a id="paul"></a>[Pullunder-Paul](../../inhalte/figuren/paul/README.md) | 44 von 47 |
 | <a id="theo"></a>[Theo](../../inhalte/figuren/theo/README.md) | 0 von 779 |
 | <a id="turmalin"></a>[Turmalin](../../inhalte/figuren/turmalin/README.md) | 42 von 42 |
 | <a id="vera"></a>[Vera](../../inhalte/figuren/vera/README.md) | 49 von 49 |

@@ -1,0 +1,47 @@
+TITEL
+Dia de contar um conto
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+O livro sem fim
+
+GESCHICHTE
+O Gustav arranca uma folha do calendário: «Dia de contar um conto.» O Fridolin já está sentado à lareira com o livro mais grosso da biblioteca nos joelhos.
+
+«Era uma vez um peão», lê ele, «tão pequeno que o rei nunca o via. Mesmo assim, pôs-se a caminho, casa a casa. E quando chegou ao outro lado do mundo…» O Fridolin vira a página. Falta a última.
+
+AUFTRAG
+Dois desafios, por favor. Descubra em que se transforma um peão do outro lado.
+
+KNOPF
+Resolver dois desafios
+
+DANACH
+«Numa dama!», grita a Lotte. «Transforma-se numa dama!» O Fridolin pigarreia. «De facto. Agora só falta alguém representá-lo.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+O dragão está constipado
+
+GESCHICHTE
+«Um conto sem dragão não é conto!», grita o Ben. Pousa a espada de madeira e embrulha-se na cortina verde. «Hoje o dragão sou eu!» Ruge o mais alto que pode. Depois espirra.
+
+AUFTRAG
+Leve um peão até ao outro lado e vença o dragão. Eu vou tomando nota.
+
+REGEL
+Ganhar e promover um peão pelo caminho.
+
+DANACH
+O Fridolin escreve a última frase e cola a página no livro. «E se o dragão já não espirra», lê ele, «ainda hoje está a jogar.» Recebes o autocolante do conto.
+
+GEGNER AM ANFANG
+Eu sou o dragão! Grrr! Grr… atchim!
+
+GEGNER GEWINNT
+O dragão come os peões todos. Fim!
+
+GEGNER VERLIERT
+Está bem. Então sou um dragão bonzinho.

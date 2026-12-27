@@ -18,7 +18,7 @@ Holzfäller im dicksten Pullover der Welt.
 
 ## Kommt vor in
 
-- **Narrenkalender:** [Dicker-Pulli-Tag](../../geschichten/narrenkalender/dicker-pulli-tag/README.md) (Gegner)
+- **Narrenkalender:** [Dicker-Pulli-Tag](../../geschichten/narrenkalender/dicker-pulli-tag/README.md) (Gegner) · [Welt-Hallo-Tag](../../geschichten/narrenkalender/welt-hallo-tag/README.md) (Gegner)
 
 ## Stimme
 

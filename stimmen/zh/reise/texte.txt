@@ -482,6 +482,43 @@ erzaehler: 保罗脱下一件毛衣送给你。大得不得了。你获得了毛
 [np2-say]
 gustav: 战胜保罗 – 并且最迟在第 10 步易位。没穿毛衣的王会着凉。
 
+[maerchen1-1]
+erzaehler: 古斯塔夫从日历上撕下一页：
+gustav: [warmly] 讲童话日。
+erzaehler: 弗里多林早就坐在壁炉边，膝上放着图书馆里最厚的一本书。
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] 从前有一个兵，
+erzaehler: 他念道，
+fridolin: [reading aloud, mysteriously] 他太小了，国王总是看不见他。可他还是出发了，一格又一格。等他走到世界的另一头……
+erzaehler: 弗里多林翻过一页。最后一页不见了。
+
+[maerchen1-out]
+lotte: [excited] 变成后！
+erzaehler: 洛特喊道，
+lotte: [excited] 他会变成后！
+erzaehler: 弗里多林轻咳一声。
+fridolin: [dryly] 正是。现在只差有人把它演出来。
+
+[maerchen1-say]
+fridolin: [politely] 请您解两道题。看看兵走到另一头会变成什么。
+
+[maerchen2-1]
+ben: [indignant] 没有龙的童话不算童话！
+erzaehler: 本喊道。他放下木剑，把绿色的窗帘披在身上。
+ben: [proudly] 今天我就是龙！
+erzaehler: 他使出全力大吼一声。然后打了个喷嚏。
+
+[maerchen2-out]
+erzaehler: 弗里多林写下最后一句，把那一页贴进书里。
+fridolin: [reading aloud, warmly] 如果龙不再打喷嚏，
+erzaehler: 他念道，
+fridolin: [reading aloud, warmly] 那么它今天还在下棋。
+erzaehler: 你获得了童话贴纸。
+
+[maerchen2-say]
+fridolin: [politely] 请您把一个兵送到另一头，并战胜恶龙。我来记录。
+
 [nz1-1]
 erzaehler: 一夜之间，春天来了。埃尔娜把酒馆的窗户全都推开，又啪地翻开《兵谷村通讯》，灰尘都飞了起来。
 
@@ -561,6 +598,38 @@ erzaehler: 本躺在一堆羽毛下面哈哈大笑。你获得了枕头贴纸。
 
 [nk2-say]
 erna: 战胜本，并且至少吃子六次。但只吃值得吃的！
+
+[lachen1-1]
+erzaehler: 世界欢笑日这天，整个兵谷村都在笑。洛特咯咯笑，古斯塔夫呵呵笑，连酒馆的门都吱呀吱呀地乐。只有伊琳娜喝着茶，面无表情。
+
+[lachen1-2]
+kasimir: [playfully] 我来逗她笑！
+erzaehler: 杂耍艺人卡西米尔喊道。他抛接着三个象，被自己的鞋子绊了一下，一头栽进洗衣篮里。伊琳娜搅了搅茶。
+irina: [coolly] 他想引开我的注意力，
+erzaehler: 她说，
+irina: [coolly] 这可以学。看穿它也可以学。
+
+[lachen1-out]
+erzaehler: 伊琳娜点点头。
+irina: [calmly] 你没有分心。
+erzaehler: 洗衣篮里有一只袜子在挥手。
+
+[lachen1-say]
+irina: [calmly] 解两道引离题。把防守的棋子引开，路就通了。
+
+[lachen2-1]
+erzaehler: 卡西米尔把袜子从耳朵上扯下来，坐到棋盘前。
+kasimir: [mischievously] 那我就逗你的国王笑！
+erzaehler: 伊琳娜向你俯过身来。
+irina: [whispers] 国王要保持严肃，
+erzaehler: 她低声说，
+irina: [whispers] 而且要坐着不动。
+
+[lachen2-out]
+erzaehler: 卡西米尔深深一鞠躬，铃铛帽掉进了茶里。扑通。伊琳娜噗嗤笑了出来。只有一小会儿，可是大家都听见了。你获得了欢笑贴纸。
+
+[lachen2-say]
+irina: [firmly] 和卡西米尔下一盘。第12步之前你的国王一动也不动，只允许王车易位。结果不重要。
 
 [ns1-1]
 erzaehler: 池塘边有一只老乌龟在晒太阳。西奥看了它很久。
@@ -643,6 +712,44 @@ erzaehler: 洛特尽量小声地欢呼。睡鼠睁开一只眼睛，酒馆上空
 
 [ny2-say]
 gustav: [warmly] 战胜洛特，并在途中升变一个兵。这样太阳就会照耀七个星期。
+
+[ufo1-1]
+theo: [excited] 号外！
+erzaehler: 西奥举起《兵谷村通讯》。
+theo: [reading aloud, excited] 村子上空出现不明飞行物！圆圆的，白白的，镶着金边。它转了三圈，消失在池塘后面。
+
+[ufo1-2]
+erzaehler: 半个村子的人都盯着天空。埃尔娜盯着她的碗柜。六只杯子，五只茶碟。
+erna: [muttering] 圆圆的，白白的，镶着金边，
+erzaehler: 她嘟囔着，
+erna: [dryly] 孩子，飞在天上的是我的好餐具啊。
+
+[ufo1-out]
+erzaehler: 埃尔娜点点头。
+erna: [warmly] 现在没什么能轻易吓到你了。
+erzaehler: 这时池塘那边有人喊：
+krummbein: [shouting] 啊哈！
+
+[ufo1-say]
+erna: [warmly] 有时候一个棋子让开，攻击就从它后面来了。找出两次，宝贝。
+
+[ufo2-1]
+erzaehler: 村里的池塘上漂着一只木筏，瘸腿船长把茶碟当帽子戴在头上。
+krummbein: [proudly] 一艘会飞的船！
+erzaehler: 他喊道，
+krummbein: [proudly] 被我俘获了！
+erzaehler: 埃尔娜双手叉腰。
+erna: [sternly] 那不是船。那上面该放一只杯子。
+
+[ufo2-out]
+erzaehler: 埃尔娜用围裙擦了擦茶碟。
+theo: [curious] 它到底是怎么飞起来的？
+erzaehler: 西奥问。埃尔娜脸红了。
+erna: [embarrassed, chuckles] 今天早上我抖了抖桌布。劲儿用得有点大。
+erzaehler: 你获得了茶碟贴纸。
+
+[ufo2-say]
+erna: [determined] 把战利品拿回来，孩子。战胜船长，并且至少吃子五次。
 
 [nw1-1]
 erzaehler: 世界国际象棋日这天，一辆马车停在酒馆门前。走下来的是黑塔的大师图尔马林。
@@ -799,6 +906,41 @@ erzaehler: 洛特送你一只纸角。你获得了独角兽贴纸。
 
 [ne2-say]
 gustav: 战胜洛特，并且至少用独角兽 – 也就是马 – 吃子两次。
+
+[hallo1-1]
+erzaehler: 今天是世界问候日。参加的人要问候十个人。古斯塔夫从早上起就站在酒馆门口，掰着手指数。
+
+[hallo1-2]
+gustav: [warmly] 埃尔娜的问候像暖和的炉子，
+erzaehler: 他说，
+gustav: [smiling] 本像骑士一样大喊。弗里多林总要先咳一声。
+erzaehler: 他听声音就认得每一个人。只剩下小拇指了。
+gustav: [thoughtfully] 九个。还差一个。一个不敢开口的人。
+
+[hallo1-out]
+erzaehler: 古斯塔夫侧着头。
+gustav: [quietly] 你听见了吗？沉重的靴子。走来走去，就是不进来。
+
+[hallo1-say]
+gustav: [warmly] 开局也是一声问候：每个棋子都来介绍自己。走一个吧，我听着。
+
+[hallo2-1]
+erzaehler: 门外站着毛衣保罗，比门框还高，脸比帽子还红。
+paul: [shyly, rumbling] 在山里，我们只向树问好，
+erzaehler: 他嘟囔道，
+paul: [shyly, rumbling] 树不会回答。那样简单些。
+erzaehler: 古斯塔夫给他推过去一把椅子。
+gustav: [warmly] 那我们就从棋盘开始。
+
+[hallo2-out]
+erzaehler: 保罗站起来，深吸一口气，说：
+paul: [very loud] 你好。
+erzaehler: 声音大得碗柜里的杯子叮当响。古斯塔夫伸出小拇指。
+gustav: [contentedly] 十个。
+erzaehler: 你获得了问候贴纸。
+
+[hallo2-say]
+gustav: [warmly] 和保罗下一盘，在第 12 步之前（含）让两匹马和两只象都打声招呼。结果不重要。
 
 [no1-1]
 erzaehler: 埃尔娜在给全村织袜子。

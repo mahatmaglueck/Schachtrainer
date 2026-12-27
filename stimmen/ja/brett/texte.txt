@@ -1856,6 +1856,15 @@ paul: [calmly] ブルル – 君のキングは凍えたぞ。来年はマフラ
 [paul-k3b07c4d4]
 paul: [calmly] 暖かくて安全だ。たいしたもんだ、小さな木こり。
 
+[ben-k11f0aec5]
+ben: [proudly] 僕はドラゴンだ！ガオー！ガオ……ハクション！
+
+[ben-k78adc3dc]
+ben: [proudly] ドラゴンがポーンを全部食べちゃった。おしまい！
+
+[ben-kda829a36]
+ben: [sighs] わかったよ。じゃあ、やさしいドラゴンになる。
+
 [mira-ke3a02eac]
 mira: [calmly] 冬じゅう待っていたの。今日は待たない。
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] じゃじゃーん！バカさの勝ち！
 [kasimir-k57938dbc]
 kasimir: [playfully] おお！君は僕よりもっとバカだ – まともなんだから！
 
+[kasimir-kd5a3d658]
+kasimir: [playfully] ナイトが宿屋に入ってきた。もちろん、角を曲がってね！
+
+[kasimir-k7d67b471]
+kasimir: [playfully] ジャジャーン！今日最後に笑うのは俺だ！
+
+[kasimir-k8959a5c9]
+kasimir: [playfully] 君のキング、にやりともしなかったぞ！
+
 [lotte-k6daadee7]
 lotte: [excited] しーっ！そんなに音を立てて指さないで、寝てるんだから！
 
@@ -1882,6 +1900,15 @@ lotte: [excited] 勝った！あっ、起きちゃった。
 
 [lotte-kb03e5135]
 lotte: [sighs] しょうがないな。じゃあ、お天気は君が決めて。
+
+[krummbein-k2be8cf15]
+krummbein: [proudly] アホイ！俺の船は飛べるぞ。お前のはどうだ？
+
+[krummbein-k0e1a79b7]
+krummbein: [laughing] ほっほー！獲物は船の上だ！
+
+[krummbein-k621e766c]
+krummbein: [sighs] この義足にかけて！持っていけ、どうせ帽子には向いていない。
 
 [turmalin-k4eb9540b]
 turmalin: [quietly] 世界チェスの日には誰もが誰とでも指す。私ともだ。
@@ -1909,6 +1936,15 @@ vera: [warmly] あなたの糸、切れてしまったわね。そういうこ�
 
 [vera-k643f9ba9]
 vera: [warmly] 最後まで糸を離さなかったのね。すてき。
+
+[paul-ka35eda4b]
+paul: [calmly] ふむ。……こんにちは、盤。
+
+[paul-k4685cc4c]
+paul: [calmly] お前の駒はまだ恥ずかしがっていたな。わかるぞ。
+
+[paul-k4b08fc6d]
+paul: [calmly] こんなにたくさんのこんにちは。いいものだな。
 
 [lotte-kd0a30313]
 lotte: [excited] パジャマで指すんだから、二倍の価値があるよ！

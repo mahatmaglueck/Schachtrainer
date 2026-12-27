@@ -17,7 +17,7 @@ Dunkelblauer Mantel, silberne Brosche, silbern gefärbtes Haar. Sieht aus wie 25
 ## Kommt vor in
 
 - **Hauptgeschichte:** [Der Turm](../../geschichten/hauptgeschichte/07-der-turm/README.md) (Lehrer)
-- **Narrenkalender:** [Weltschachtag](../../geschichten/narrenkalender/weltschachtag/README.md) (Lehrer)
+- **Narrenkalender:** [Weltlachtag](../../geschichten/narrenkalender/weltlachtag/README.md) (Lehrer) · [Weltschachtag](../../geschichten/narrenkalender/weltschachtag/README.md) (Lehrer)
 
 ## Stimme
 

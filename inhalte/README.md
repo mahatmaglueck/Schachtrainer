@@ -8,7 +8,7 @@ Alles, was sich ohne Programmieren pflegen lässt.
 
 | Ordner | Was |
 |---|---|
-| [Geschichten](geschichten/README.md) | 52 Geschichten und Minispiele |
+| [Geschichten](geschichten/README.md) | 56 Geschichten und Minispiele |
 | [Figuren](figuren/README.md) | 17 Figuren mit Bildern und Stimme |
 | [Lernkarten](lernkarten/README.md) | Strategiekarten |
 | [Weltmeister](weltmeister/README.md) | Ein Bild je Weltmeister |

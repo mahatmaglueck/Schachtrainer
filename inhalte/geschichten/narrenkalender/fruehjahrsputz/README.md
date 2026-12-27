@@ -48,4 +48,4 @@ Zum Herunterladen: [Release „stimmen“](https://github.com/mahatmaglueck/Scha
 
 ## Weiter
 
-← [Dicker-Pulli-Tag](../dicker-pulli-tag/README.md) · [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../einmal-am-tag-etwas-verruecktes-tun-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)
+← [Erzähl-ein-Märchen-Tag](../erzaehl-ein-maerchen-tag/README.md) · [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../einmal-am-tag-etwas-verruecktes-tun-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)

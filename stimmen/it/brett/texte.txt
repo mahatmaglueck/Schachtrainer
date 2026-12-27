@@ -1856,6 +1856,15 @@ paul: [calmly] Brrr – il tuo re è congelato. L’anno prossimo porta una scia
 [paul-k3080e6dd]
 paul: [calmly] Caldo e al sicuro. Rispetto, piccolo boscaiolo.
 
+[ben-k5e29364d]
+ben: [proudly] Sono il drago! Grrr! Grr… etciù!
+
+[ben-kc2665a22]
+ben: [proudly] Il drago mangia tutti i pedoni. Fine!
+
+[ben-kddef5dab]
+ben: [sighs] E va bene. Allora sarò un drago buono.
+
 [mira-kb8e13107]
 mira: [calmly] Ho aspettato tutto l’inverno. Oggi no.
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] Ta-daa! Vince la follia!
 [kasimir-k734f6241]
 kasimir: [playfully] Oh! Sei ancora più matto di me – sei ragionevole!
 
+[kasimir-k4e2e5487]
+kasimir: [playfully] Un cavallo entra in una locanda. Girando l’angolo, naturalmente!
+
+[kasimir-k2d52d1cd]
+kasimir: [playfully] Ta-daa! Oggi l’ultimo a ridere sono io!
+
+[kasimir-kabd37286]
+kasimir: [playfully] Il tuo re non ha fatto nemmeno un sorrisino!
+
 [lotte-k9c06be77]
 lotte: [excited] Sst! Non muovere così forte, sta dormendo!
 
@@ -1882,6 +1900,15 @@ lotte: [excited] Ho vinto! Ops, adesso è sveglio.
 
 [lotte-k13081942]
 lotte: [sighs] E va bene. Allora il tempo lo decidi tu.
+
+[krummbein-k2347976d]
+krummbein: [proudly] Arrr! La mia nave sa volare. E la tua?
+
+[krummbein-k909ade62]
+krummbein: [laughing] Oh-oh! Il bottino resta a bordo!
+
+[krummbein-ke97602d2]
+krummbein: [sighs] Per la mia gamba di legno! Prendilo, tanto come cappello non vale niente.
 
 [turmalin-ke6cccb48]
 turmalin: [quietly] Nella Giornata mondiale degli scacchi tutti giocano contro tutti. Anche contro di me.
@@ -1909,6 +1936,15 @@ vera: [warmly] Il tuo filo si è spezzato. Succede.
 
 [vera-k4c286183]
 vera: [warmly] Non hai mollato il filo. Bello.
+
+[paul-k2cf84880]
+paul: [calmly] Hm. … Ciao, scacchiera.
+
+[paul-kc5eccfdf]
+paul: [calmly] I tuoi pezzi erano ancora timidi. So come ci si sente.
+
+[paul-ke67f407b]
+paul: [calmly] Quanti ciao tutti insieme. È stato bello.
 
 [lotte-k41f71aa3]
 lotte: [excited] Gioco in pigiama. Vale doppio!

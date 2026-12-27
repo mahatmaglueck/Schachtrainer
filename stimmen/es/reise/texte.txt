@@ -482,6 +482,43 @@ erzaehler: Paul se quita uno de sus jerséis y te lo regala. Es enorme. Recibes 
 [np2-say]
 gustav: Gana a Paul – y enroca como muy tarde en la jugada 10. Un rey sin jersey se resfría.
 
+[maerchen1-1]
+erzaehler: Gustav arranca una hoja del calendario:
+gustav: [warmly] Día de contar un cuento
+erzaehler: Fridolin ya está sentado junto a la chimenea con el libro más gordo de la biblioteca en las rodillas.
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] Érase una vez un peón
+erzaehler: lee,
+fridolin: [reading aloud, mysteriously] tan pequeño que el rey nunca lo veía. Aun así echó a andar, casilla a casilla. Y cuando llegó al otro extremo del mundo…
+erzaehler: Fridolin pasa la página. Falta la última.
+
+[maerchen1-out]
+lotte: [excited] ¡En una dama!
+erzaehler: grita Lotte.
+lotte: [excited] ¡Se convierte en una dama!
+erzaehler: Fridolin carraspea.
+fridolin: [dryly] En efecto. Ahora solo falta que alguien lo represente.
+
+[maerchen1-say]
+fridolin: [politely] Dos acertijos, por favor. Averigüe en qué se convierte un peón al llegar al otro extremo.
+
+[maerchen2-1]
+ben: [indignant] ¡Un cuento sin dragón no es un cuento!
+erzaehler: grita Ben. Deja su espada de madera y se echa por encima la cortina verde.
+ben: [proudly] ¡Hoy el dragón soy yo!
+erzaehler: Ruge tan fuerte como puede. Y entonces estornuda.
+
+[maerchen2-out]
+erzaehler: Fridolin escribe la última frase y pega la página en el libro.
+fridolin: [reading aloud, warmly] Y si el dragón ya no estornuda
+erzaehler: lee,
+fridolin: [reading aloud, warmly] sigue jugando todavía hoy.
+erzaehler: Recibes la pegatina del cuento.
+
+[maerchen2-say]
+fridolin: [politely] Lleve un peón hasta el otro extremo y gane al dragón. Yo tomo nota.
+
 [nz1-1]
 erzaehler: La primavera ha llegado durante la noche. Erna abre de par en par todas las ventanas de la taberna y despliega el Heraldo de Peonilla con tanto brío que vuela el polvo.
 
@@ -561,6 +598,38 @@ erzaehler: Ben está bajo una montaña de plumas, riéndose. Recibes la pegatina
 
 [nk2-say]
 erna: Gana a Ben y captura al menos seis veces. ¡Pero solo lo que valga la pena!
+
+[lachen1-1]
+erzaehler: En el Día Mundial de la Risa se ríe toda Peonilla. Lotte suelta risitas, Gustav se ríe por lo bajo y hasta la puerta de la taberna chirría de gusto. Solo Irina bebe su té sin mover un músculo.
+
+[lachen1-2]
+kasimir: [playfully] ¡Yo la haré reír!
+erzaehler: grita Kasimir el malabarista. Hace malabares con tres alfiles, tropieza con sus propios zapatos y aterriza en el cesto de la ropa. Irina remueve su té.
+irina: [coolly] Quiere distraerme
+erzaehler: dice.
+irina: [coolly] Eso se puede aprender. Y también a no caer en la trampa.
+
+[lachen1-out]
+erzaehler: Irina asiente.
+irina: [calmly] No te has dejado distraer.
+erzaehler: Desde el cesto de la ropa saluda un calcetín.
+
+[lachen1-say]
+irina: [calmly] Resuelve dos desviaciones. Aleja al defensor y tendrás el camino libre.
+
+[lachen2-1]
+erzaehler: Kasimir se quita el calcetín de la oreja y se sienta ante el tablero.
+kasimir: [mischievously] ¡Pues entonces haré reír a tu rey!
+erzaehler: Irina se inclina hacia ti.
+irina: [whispers] Un rey se mantiene serio
+erzaehler: susurra.
+irina: [whispers] Y se queda sentado.
+
+[lachen2-out]
+erzaehler: Kasimir hace una reverencia tan profunda que el gorro de cascabeles se le cae en el té. Plaf. Irina suelta una carcajada. Muy corta, pero todos la han oído. Recibes la pegatina de la risa.
+
+[lachen2-say]
+irina: [firmly] Juega contra Kasimir. Tu rey no se mueve de su sitio hasta la jugada 12, solo puede enrocar. El resultado da igual.
 
 [ns1-1]
 erzaehler: Una vieja tortuga toma el sol junto al estanque. Theo la observa un buen rato.
@@ -643,6 +712,44 @@ erzaehler: Lotte celebra tan bajito como puede. El lirón abre un ojo, y la nube
 
 [ny2-say]
 gustav: [warmly] Gana a Lotte y corona un peón por el camino. Entonces brillará el sol durante siete semanas.
+
+[ufo1-1]
+theo: [excited] ¡Edición especial!
+erzaehler: Theo levanta el Heraldo de Peonilla.
+theo: [reading aloud, excited] ¡Objeto volador no identificado sobre el pueblo! Redondo, blanco, con el borde dorado. Dio tres vueltas y desapareció detrás del estanque.
+
+[ufo1-2]
+erzaehler: Medio pueblo mira al cielo. Erna mira en su armario de la cocina. Seis tazas, cinco platillos.
+erna: [muttering] Redondo, blanco, con el borde dorado
+erzaehler: murmura.
+erna: [dryly] Criatura, lo que vuela por ahí es mi vajilla buena.
+
+[ufo1-out]
+erzaehler: Erna asiente.
+erna: [warmly] Ahora ya no te sorprenden tan fácilmente.
+erzaehler: Entonces alguien grita desde el estanque:
+krummbein: [shouting] ¡Arrr!
+
+[ufo1-say]
+erna: [warmly] A veces una pieza se aparta y el ataque llega desde detrás. Búscalo dos veces, tesoro.
+
+[ufo2-1]
+erzaehler: En el estanque del pueblo se mece una balsa, y el capitán Patatuerta lleva el platillo de sombrero.
+krummbein: [proudly] ¡Un barco que vuela!
+erzaehler: grita.
+krummbein: [proudly] ¡Lo he capturado!
+erzaehler: Erna pone los brazos en jarras.
+erna: [sternly] Eso no es un barco. Eso va debajo de una taza.
+
+[ufo2-out]
+erzaehler: Erna limpia el platillo en el delantal.
+theo: [curious] Pero ¿cómo ha volado?
+erzaehler: pregunta Theo. Erna se pone colorada.
+erna: [embarrassed, chuckles] Esta mañana sacudí el mantel. Con ganas.
+erzaehler: Recibes la pegatina del platillo.
+
+[ufo2-say]
+erna: [determined] Recupera el botín, criatura. Gana al capitán y captura al menos cinco veces.
 
 [nw1-1]
 erzaehler: En el Día mundial del ajedrez, un carruaje se detiene ante la taberna. De él baja Turmalin, el maestro de la torre negra.
@@ -799,6 +906,41 @@ erzaehler: Lotte te regala un cuerno de papel. Recibes la pegatina del unicornio
 
 [ne2-say]
 gustav: Gana a Lotte y captura al menos dos veces con un unicornio – es decir, un caballo.
+
+[hallo1-1]
+erzaehler: Hoy es el Día Mundial del Hola. Quien participa saluda a diez personas. Gustav está desde la mañana delante de la taberna y va contando con los dedos.
+
+[hallo1-2]
+gustav: [warmly] Erna dice hola como una estufa calentita
+erzaehler: dice.
+gustav: [smiling] Ben lo grita como un caballero. Y Fridolin carraspea antes.
+erzaehler: Reconoce a todos por la voz. Solo le queda el meñique.
+gustav: [thoughtfully] Nueve. Falta uno. Uno que no se atreve.
+
+[hallo1-out]
+erzaehler: Gustav ladea la cabeza.
+gustav: [quietly] ¿Oyes eso? Botas pesadas. Van de un lado a otro y no entran.
+
+[hallo1-say]
+gustav: [warmly] Una apertura también es un hola: cada pieza se presenta. Juega una, yo escucho.
+
+[hallo2-1]
+erzaehler: Delante de la puerta está Paul el Jersey, más alto que el marco y más rojo que su gorro.
+paul: [shyly, rumbling] En las montañas solo se saluda a los árboles
+erzaehler: gruñe.
+paul: [shyly, rumbling] No contestan. Es más fácil.
+erzaehler: Gustav le acerca una silla.
+gustav: [warmly] Entonces empezamos por el tablero.
+
+[hallo2-out]
+erzaehler: Paul se levanta, respira hondo y dice:
+paul: [very loud] Hola
+erzaehler: Tan fuerte que tintinean las tazas en el armario. Gustav estira el meñique.
+gustav: [contentedly] Diez.
+erzaehler: Recibes la pegatina del hola.
+
+[hallo2-say]
+gustav: [warmly] Juega contra Paul y haz que los dos caballos y los dos alfiles digan hola antes de terminar la jugada 12. El resultado da igual.
 
 [no1-1]
 erzaehler: Erna teje calcetines para todo el pueblo.

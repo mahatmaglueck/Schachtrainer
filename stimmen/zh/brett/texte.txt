@@ -1856,6 +1856,15 @@ paul: [calmly] 呼呼 – 你的王冻僵了。明年记得带围巾！
 [paul-k5f79a4eb]
 paul: [calmly] 又暖和又安全。佩服，小樵夫。
 
+[ben-kfce0293c]
+ben: [proudly] 我是龙！吼！吼……阿嚏！
+
+[ben-k48b61a1e]
+ben: [proudly] 龙把所有的兵都吃掉了。完！
+
+[ben-ke639ed7f]
+ben: [sighs] 好吧。那我就当一条善良的龙。
+
 [mira-k2e16ce23]
 mira: [calmly] 我等了整个冬天。今天不等了。
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] 哒哒！疯狂获胜！
 [kasimir-kf4985e78]
 kasimir: [playfully] 哦！你比我还疯 – 你居然很理智！
 
+[kasimir-k58f1ac5f]
+kasimir: [playfully] 一匹马走进酒馆。当然是拐着弯进来的！
+
+[kasimir-k494ee66f]
+kasimir: [playfully] 哒哒！今天笑到最后的是我！
+
+[kasimir-k4a734997]
+kasimir: [playfully] 你的国王连嘴角都没动一下！
+
 [lotte-kfcd753b9]
 lotte: [excited] 嘘！走棋别那么大声，它在睡觉！
 
@@ -1882,6 +1900,15 @@ lotte: [excited] 我赢了！哎呀，它醒了。
 
 [lotte-kbbda7044]
 lotte: [sighs] 好吧。那就由你来决定天气。
+
+[krummbein-kb5d014ef]
+krummbein: [proudly] 啊哈！我的船会飞。你的呢？
+
+[krummbein-kc896534f]
+krummbein: [laughing] 哈哈！战利品留在船上！
+
+[krummbein-k883f2aad]
+krummbein: [sighs] 以我的木腿发誓！拿去吧，反正当帽子也不好戴。
 
 [turmalin-k0013cb76]
 turmalin: [quietly] 世界国际象棋日，每个人都和每个人下。也和我下。
@@ -1909,6 +1936,15 @@ vera: [warmly] 你的线断了。难免的。
 
 [vera-kec54b3d1]
 vera: [warmly] 你一直没有松开线。真好。
+
+[paul-k9dc6c5f1]
+paul: [calmly] 嗯。……你好，棋盘。
+
+[paul-k819c8b8e]
+paul: [calmly] 你的棋子还有点害羞。我懂。
+
+[paul-k839c5cd3]
+paul: [calmly] 一下子这么多问候。真好。
 
 [lotte-kfbf2de02]
 lotte: [excited] 我穿着睡衣下棋，这可要算双倍！

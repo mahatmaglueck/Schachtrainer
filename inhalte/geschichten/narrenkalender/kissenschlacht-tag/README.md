@@ -47,4 +47,4 @@ Zum Herunterladen: [Release „stimmen“](https://github.com/mahatmaglueck/Scha
 
 ## Weiter
 
-← [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../einmal-am-tag-etwas-verruecktes-tun-tag/README.md) · [Weltschildkrötentag](../weltschildkroetentag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)
+← [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../einmal-am-tag-etwas-verruecktes-tun-tag/README.md) · [Weltlachtag](../weltlachtag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)

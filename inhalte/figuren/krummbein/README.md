@@ -18,7 +18,7 @@ Pirat mit Holzbein.
 
 ## Kommt vor in
 
-- **Narrenkalender:** [Sprich-wie-ein-Pirat-Tag](../../geschichten/narrenkalender/sprich-wie-ein-pirat-tag/README.md) (Gegner)
+- **Narrenkalender:** [Welt-UFO-Tag](../../geschichten/narrenkalender/welt-ufo-tag/README.md) (Gegner) · [Sprich-wie-ein-Pirat-Tag](../../geschichten/narrenkalender/sprich-wie-ein-pirat-tag/README.md) (Gegner)
 
 ## Stimme
 

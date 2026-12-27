@@ -4,7 +4,7 @@
 
 # Geschichtenkalender 2027
 
-18 Geschichten aus Gustavs Narrenkalender. Ein Zeichen im Kalender heißt: An diesem Tag ist die Geschichte offen. Jede kehrt jedes Jahr wieder.
+22 Geschichten aus Gustavs Narrenkalender. Ein Zeichen im Kalender heißt: An diesem Tag ist die Geschichte offen. Jede kehrt jedes Jahr wieder.
 
 **In deinem eigenen Kalender:** Abonniere diese Adresse, zum Beispiel in der Nextcloud unter „Kalender“ → „Neuer Kalender“ → „Neues Abonnement“.
 
@@ -35,21 +35,23 @@ https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/inhalte/gesch
 | 1 🧩 | 2 🧩 | 3 🧩 | 4 🧩 | 5 | 6 | 7 |
 | 8 | 9 | 10 | 11 | 12 🧶 | 13 🧶 | 14 🧶 |
 | 15 🧶 | 16 🧶 | 17 🧶 | 18 🧶 | 19 | 20 | 21 |
-| 22 | 23 | 24 | 25 | 26 | 27 | 28 |
+| 22 | 23 | 24 | 25 | 26 📖 | 27 📖 | 28 📖 |
 
 - 🧩 **29. Januar – 4. Februar:** [Tag des Puzzles](tag-des-puzzles/README.md), Übung mit Theo, Duell gegen Kai
 - 🧶 **12.–18. Februar:** [Dicker-Pulli-Tag](dicker-pulli-tag/README.md), Übung mit Gustav, Duell gegen Pullunder-Paul
+- 📖 **26. Februar – 4. März:** [Erzähl-ein-Märchen-Tag](erzaehl-ein-maerchen-tag/README.md), Übung mit Fridolin, Duell gegen Ben
 
 ## März
 
 | Mo | Di | Mi | Do | Fr | Sa | So |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| 1 📖 | 2 📖 | 3 📖 | 4 📖 | 5 | 6 | 7 |
 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 | 15 | 16 | 17 | 18 | 19 | 20 🌷 | 21 🌷 |
 | 22 🌷 | 23 🌷 | 24 🌷 | 25 🌷 | 26 🌷 | 27 | 28 |
 | 29 🤹 | 30 🤹 | 31 🤹 |  |  |  |  |
 
+- 📖 **26. Februar – 4. März:** [Erzähl-ein-Märchen-Tag](erzaehl-ein-maerchen-tag/README.md), Übung mit Fridolin, Duell gegen Ben
 - 🌷 **20.–26. März:** [Frühjahrsputz](fruehjahrsputz/README.md), Übung mit Oma Erna, Duell gegen Mira
 - 🤹 **29. März – 4. April:** [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](einmal-am-tag-etwas-verruecktes-tun-tag/README.md), Übung mit Fridolin, Duell gegen Gaukler Kasimir
 
@@ -70,13 +72,14 @@ https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/inhalte/gesch
 
 | Mo | Di | Mi | Do | Fr | Sa | So |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|  |  |  |  |  | 1 | 2 |
-| 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|  |  |  |  |  | 1 | 2 😄 |
+| 3 😄 | 4 😄 | 5 😄 | 6 😄 | 7 😄 | 8 😄 | 9 |
 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
 | 17 | 18 | 19 | 20 | 21 | 22 | 23 🐢 |
 | 24 🐢 | 25 🐢 | 26 🐢 | 27 🐢 | 28 🐢 | 29 🐢 | 30 |
 | 31 |  |  |  |  |  |  |
 
+- 😄 **2.–8. Mai:** [Weltlachtag](weltlachtag/README.md), Übung mit Irina, Duell gegen Gaukler Kasimir
 - 🐢 **23.–29. Mai:** [Weltschildkrötentag](weltschildkroetentag/README.md), Übung mit Theo, Duell gegen Vera
 
 ## Juni
@@ -96,13 +99,14 @@ https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/inhalte/gesch
 
 | Mo | Di | Mi | Do | Fr | Sa | So |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|  |  |  | 1 🐿️ | 2 🐿️ | 3 🐿️ | 4 |
-| 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|  |  |  | 1 🐿️ | 2 🐿️ 🛸 | 3 🐿️ 🛸 | 4 🛸 |
+| 5 🛸 | 6 🛸 | 7 🛸 | 8 🛸 | 9 | 10 | 11 |
 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
 | 19 | 20 ♟️ | 21 ♟️ | 22 ♟️ | 23 ♟️ | 24 ♟️ | 25 ♟️ |
 | 26 ♟️ | 27 | 28 | 29 | 30 | 31 |  |
 
 - 🐿️ **27. Juni – 3. Juli:** [Siebenschläfertag](siebenschlaefertag/README.md), Übung mit Gustav, Duell gegen Lotte
+- 🛸 **2.–8. Juli:** [Welt-UFO-Tag](welt-ufo-tag/README.md), Übung mit Oma Erna, Duell gegen Käpt’n Krummbein
 - ♟️ **20.–26. Juli:** [Weltschachtag](weltschachtag/README.md), Übung mit Irina, Duell gegen Turmalin
 
 ## August
@@ -149,11 +153,12 @@ https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/inhalte/gesch
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 1 🦄 | 2 🦄 | 3 🦄 | 4 🦄 | 5 🦄 | 6 🦄 | 7 🦄 |
 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
-| 15 | 16 | 17 | 18 | 19 | 20 | 21 |
-| 22 | 23 | 24 | 25 | 26 | 27 | 28 |
+| 15 | 16 | 17 | 18 | 19 | 20 | 21 👋 |
+| 22 👋 | 23 👋 | 24 👋 | 25 👋 | 26 👋 | 27 👋 | 28 |
 | 29 | 30 |  |  |  |  |  |
 
 - 🦄 **1.–7. November:** [Tag des Einhorns](tag-des-einhorns/README.md), Übung mit Gustav, Duell gegen Lotte
+- 👋 **21.–27. November:** [Welt-Hallo-Tag](welt-hallo-tag/README.md), Übung mit Gustav, Duell gegen Pullunder-Paul
 
 ## Dezember
 
@@ -171,4 +176,4 @@ https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/inhalte/gesch
 
 ## Noch frei
 
-In 35 Kalenderwochen beginnt noch keine Geschichte: 1, 3, 5, 7, 8, 9, 10, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23, 26, 27, 28, 30, 31, 33, 34, 35, 36, 38, 39, 42, 43, 45, 46, 47, 49, 50.
+In 31 Kalenderwochen beginnt noch keine Geschichte: 1, 3, 5, 7, 9, 10, 12, 14, 15, 16, 18, 19, 21, 22, 23, 27, 28, 30, 31, 33, 34, 35, 36, 38, 39, 42, 43, 45, 47, 49, 50.

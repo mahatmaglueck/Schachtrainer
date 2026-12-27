@@ -1,0 +1,17 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: hallo
+ZEICHEN: 👋
+FARBEN: amber74, amber43
+BEGINN: 21. November
+
+--------------- ABSCHNITT 1 ---------------
+LEHRER: Gustav
+AUFGABE: Eröffnung
+ANZAHL: 1
+
+--------------- ABSCHNITT 2 ---------------
+LEHRER: Gustav
+AUFGABE: Duell
+GEGNER: Pullunder-Paul
+ZIEL: spielen
+BEDINGUNG: Figuren draußen bis Zug 12

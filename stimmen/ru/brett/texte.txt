@@ -1856,6 +1856,15 @@ paul: [calmly] Брр – твой король замёрз. В следующ�
 [paul-kf79f16e3]
 paul: [calmly] Тепло и надёжно. Уважаю, маленький лесоруб.
 
+[ben-k53ad15df]
+ben: [proudly] Я дракон! Р-р-р! Р-р… апчхи!
+
+[ben-kd9addd6a]
+ben: [proudly] Дракон съедает все пешки. Конец!
+
+[ben-k9d1071cb]
+ben: [sighs] Ну ладно. Тогда я буду добрым драконом.
+
 [mira-ke06122f2]
 mira: [calmly] Я ждала всю зиму. Но не сегодня.
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] Та-дам! Безумие побеждает!
 [kasimir-kbb4969ad]
 kasimir: [playfully] О! Ты ещё безумнее меня – ты благоразумен!
 
+[kasimir-k6d1a4292]
+kasimir: [playfully] Заходит конь в трактир. Из-за угла, конечно!
+
+[kasimir-k63edebbd]
+kasimir: [playfully] Та-дам! Сегодня последним смеюсь я!
+
+[kasimir-kdac6c0b5]
+kasimir: [playfully] Твой король даже не улыбнулся!
+
 [lotte-kac6423f1]
 lotte: [excited] Тсс! Не ходи так громко, он спит!
 
@@ -1882,6 +1900,15 @@ lotte: [excited] Выиграла! Ой, теперь он проснулся.
 
 [lotte-k0255f92e]
 lotte: [sighs] Ну ладно. Тогда погоду решаешь ты.
+
+[krummbein-k7069dfe3]
+krummbein: [proudly] Аррр! Мой корабль умеет летать. А твой?
+
+[krummbein-k65cd51ea]
+krummbein: [laughing] Хо-хо! Добыча остаётся на борту!
+
+[krummbein-k826b572a]
+krummbein: [sighs] Клянусь деревянной ногой! Забирай, шляпа из него всё равно никудышная.
 
 [turmalin-k927aba67]
 turmalin: [quietly] Во Всемирный день шахмат все играют со всеми. Даже со мной.
@@ -1909,6 +1936,15 @@ vera: [warmly] Твоя нить порвалась. Бывает.
 
 [vera-k4be89aa4]
 vera: [warmly] Ты не выпустил нить из рук. Прекрасно.
+
+[paul-k2dd07f9e]
+paul: [calmly] Хм. … Привет, доска.
+
+[paul-ka0137713]
+paul: [calmly] Твои фигуры ещё стеснялись. Мне это знакомо.
+
+[paul-kdea3ad89]
+paul: [calmly] Столько приветов сразу. Это было приятно.
 
 [lotte-ka79be38c]
 lotte: [excited] Я играю в пижаме. Это считается вдвойне!

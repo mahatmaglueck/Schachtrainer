@@ -47,4 +47,4 @@ Zum Herunterladen: [Release „stimmen“](https://github.com/mahatmaglueck/Scha
 
 ## Weiter
 
-← [Stell-dich-deinen-Ängsten-Tag](../stell-dich-deinen-aengsten-tag/README.md) · [Tag der Socke](../tag-der-socke/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)
+← [Stell-dich-deinen-Ängsten-Tag](../stell-dich-deinen-aengsten-tag/README.md) · [Welt-Hallo-Tag](../welt-hallo-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)

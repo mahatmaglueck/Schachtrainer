@@ -1,0 +1,39 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[ufo1-1]
+theo: [excited] Extrablatt!
+erzaehler: Theo hält den Bauernhainer Boten hoch.
+theo: [reading aloud, excited] Unbekanntes Flugobjekt über dem Dorf! Rund, weiß, mit goldenem Rand. Es drehte sich dreimal und verschwand hinter dem Teich.
+
+[ufo1-2]
+erzaehler: Das halbe Dorf starrt in den Himmel. Erna starrt in ihren Küchenschrank. Sechs Tassen, fünf Untertassen.
+erna: [muttering] Rund, weiß, mit goldenem Rand,
+erzaehler: murmelt sie.
+erna: [dryly] Kind, da fliegt mein gutes Geschirr.
+
+[ufo1-out]
+erzaehler: Erna nickt.
+erna: [warmly] Jetzt überrascht dich so schnell nichts mehr.
+erzaehler: Da ruft jemand vom Teich her:
+krummbein: [shouting] Arrr!
+
+[ufo1-say]
+erna: [warmly] Manchmal geht einer zur Seite, und von dahinter kommt der Angriff. Such das zweimal, mein Schatz.
+
+[ufo2-1]
+erzaehler: Auf dem Dorfteich schaukelt ein Floß, und Käpt’n Krummbein trägt die Untertasse als Hut.
+krummbein: [proudly] Ein Schiff, das fliegt!
+erzaehler: ruft er.
+krummbein: [proudly] Ich habe es gekapert!
+erzaehler: Erna stemmt die Hände in die Hüften.
+erna: [sternly] Das ist kein Schiff. Da gehört eine Tasse drauf.
+
+[ufo2-out]
+erzaehler: Erna wischt die Untertasse an der Schürze ab.
+theo: [curious] Wie ist sie nur geflogen?
+erzaehler: fragt Theo. Erna wird rot.
+erna: [embarrassed, chuckles] Ich habe heute früh das Tischtuch ausgeschüttelt. Mit Schwung.
+erzaehler: Du bekommst den Untertassen-Sticker.
+
+[ufo2-say]
+erna: [determined] Hol die Beute zurück, Kind. Gewinn gegen den Käpt’n und schlag dabei mindestens fünfmal.

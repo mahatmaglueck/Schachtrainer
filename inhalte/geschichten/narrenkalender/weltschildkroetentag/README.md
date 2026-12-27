@@ -47,4 +47,4 @@ Zum Herunterladen: [Release „stimmen“](https://github.com/mahatmaglueck/Scha
 
 ## Weiter
 
-← [Kissenschlacht-Tag](../kissenschlacht-tag/README.md) · [Internationaler Panik-Tag](../internationaler-panik-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)
+← [Weltlachtag](../weltlachtag/README.md) · [Internationaler Panik-Tag](../internationaler-panik-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)

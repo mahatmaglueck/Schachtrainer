@@ -1,0 +1,38 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[maerchen1-1]
+erzaehler: Gustav reißt ein Blatt vom Kalender:
+gustav: [warmly] Erzähl-ein-Märchen-Tag.
+erzaehler: Fridolin hat schon das dickste Buch der Bibliothek auf den Knien und sitzt am Kaminfeuer.
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] Es war einmal ein Bauer,
+erzaehler: liest er,
+fridolin: [reading aloud, mysteriously] der war so klein, dass ihn der König ständig übersah. Er ging trotzdem los, Feld für Feld. Und als er am anderen Ende der Welt ankam …
+erzaehler: Fridolin blättert um. Die letzte Seite fehlt.
+
+[maerchen1-out]
+lotte: [excited] Eine Dame!
+erzaehler: ruft Lotte.
+lotte: [excited] Er wird eine Dame!
+erzaehler: Fridolin hüstelt.
+fridolin: [dryly] In der Tat. Nun muss es nur noch jemand vorspielen.
+
+[maerchen1-say]
+fridolin: [politely] Zwei Rätsel, bitte. Finden Sie heraus, was am anderen Ende aus einem Bauern wird.
+
+[maerchen2-1]
+ben: [indignant] Ein Märchen ohne Drachen ist keins!
+erzaehler: ruft Ben. Er legt sein Holzschwert weg und wirft sich den grünen Vorhang um.
+ben: [proudly] Heute bin ich der Drache!
+erzaehler: Er faucht, so laut er kann. Dann muss er niesen.
+
+[maerchen2-out]
+erzaehler: Fridolin schreibt den letzten Satz und klebt die Seite ins Buch.
+fridolin: [reading aloud, warmly] Und wenn der Drache nicht mehr niest,
+erzaehler: liest er vor,
+fridolin: [reading aloud, warmly] dann spielt er noch heute.
+erzaehler: Du bekommst den Märchen-Sticker.
+
+[maerchen2-say]
+fridolin: [politely] Bringen Sie einen Bauern bis ans andere Ende, und gewinnen Sie gegen den Drachen. Ich schreibe mit.

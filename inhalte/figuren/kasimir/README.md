@@ -18,7 +18,7 @@ Schellenkappe, jongliert mit Läufern.
 
 ## Kommt vor in
 
-- **Narrenkalender:** [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../../geschichten/narrenkalender/einmal-am-tag-etwas-verruecktes-tun-tag/README.md) (Gegner)
+- **Narrenkalender:** [Einmal-am-Tag-etwas-Verrücktes-tun-Tag](../../geschichten/narrenkalender/einmal-am-tag-etwas-verruecktes-tun-tag/README.md) (Gegner) · [Weltlachtag](../../geschichten/narrenkalender/weltlachtag/README.md) (Gegner)
 - **Minispiele:** [Königslauf](../../geschichten/minispiele/koenigslauf/README.md)
 
 ## Stimme

@@ -47,4 +47,4 @@ Zum Herunterladen: [Release „stimmen“](https://github.com/mahatmaglueck/Scha
 
 ## Weiter
 
-← [Siebenschläfertag](../siebenschlaefertag/README.md) · [Faulpelz-Tag](../faulpelz-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)
+← [Welt-UFO-Tag](../welt-ufo-tag/README.md) · [Faulpelz-Tag](../faulpelz-tag/README.md) → · [Anleitung](../../../ANLEITUNG.txt) · [Story-Bibel](../../../../docs/story-bibel.md)

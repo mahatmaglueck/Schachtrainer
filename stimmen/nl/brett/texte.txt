@@ -1856,6 +1856,15 @@ paul: [calmly] Brrr – je koning is bevroren. Volgend jaar een sjaal meenemen!
 [paul-ka7561817]
 paul: [calmly] Warm en veilig. Respect, kleine houthakker.
 
+[ben-k1f75ddb0]
+ben: [proudly] Ik ben de draak! Grrr! Grr… hatsjoe!
+
+[ben-k47007f36]
+ben: [proudly] De draak eet alle pionnen op. Einde!
+
+[ben-k4a458a55]
+ben: [sighs] Nou goed. Dan ben ik wel een lieve draak.
+
 [mira-k783ff606]
 mira: [calmly] Ik heb de hele winter gewacht. Vandaag niet.
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] Ta-daa! Gekte wint!
 [kasimir-k0871e32c]
 kasimir: [playfully] Oh! Jij bent nog gekker dan ik – jij bent verstandig!
 
+[kasimir-kac91b213]
+kasimir: [playfully] Komt een paard een herberg binnen. Om de hoek, natuurlijk!
+
+[kasimir-k1df21896]
+kasimir: [playfully] Ta-da! Vandaag lach ik het laatst!
+
+[kasimir-k9ef491c3]
+kasimir: [playfully] Jouw koning heeft niet eens geglimlacht!
+
 [lotte-kb6e6d6ad]
 lotte: [excited] Sst! Niet zo hard zetten, hij slaapt!
 
@@ -1882,6 +1900,15 @@ lotte: [excited] Gewonnen! Oeps, nu is hij wakker.
 
 [lotte-k16d1366a]
 lotte: [sighs] Goed dan. Dan bepaal jij het weer.
+
+[krummbein-k2202016d]
+krummbein: [proudly] Arrr! Mijn schip kan vliegen. En het jouwe?
+
+[krummbein-k4124b048]
+krummbein: [laughing] Ho-ho! De buit blijft aan boord!
+
+[krummbein-kff5c8509]
+krummbein: [sighs] Bij mijn houten been! Neem dat ding maar, als hoed deugt het toch niet.
 
 [turmalin-k64110d97]
 turmalin: [quietly] Op Wereldschaakdag speelt iedereen tegen iedereen. Zelfs tegen mij.
@@ -1909,6 +1936,15 @@ vera: [warmly] Je touw is geknapt. Dat gebeurt.
 
 [vera-kade36df1]
 vera: [warmly] Je hebt het touw niet losgelaten. Mooi.
+
+[paul-kf6874c5d]
+paul: [calmly] Hm. … Hallo, bord.
+
+[paul-k8b1eedf9]
+paul: [calmly] Je stukken waren nog verlegen. Dat ken ik.
+
+[paul-k664c06e9]
+paul: [calmly] Zoveel hallo’s tegelijk. Dat was mooi.
 
 [lotte-k2e033fcc]
 lotte: [excited] Ik speel in mijn pyjama. Dat telt dubbel!

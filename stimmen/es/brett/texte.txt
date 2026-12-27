@@ -1856,6 +1856,15 @@ paul: [calmly] Brrr – tu rey se ha congelado. ¡El año que viene trae bufanda
 [paul-kcf64c7c4]
 paul: [calmly] Calentito y seguro. Respeto, pequeño leñador.
 
+[ben-k289ec725]
+ben: [proudly] ¡Soy el dragón! ¡Grrr! ¡Grr… achís!
+
+[ben-kf08309a3]
+ben: [proudly] El dragón se come todos los peones. ¡Fin!
+
+[ben-k2fa37e42]
+ben: [sighs] Bueno, vale. Entonces seré un dragón bueno.
+
 [mira-k40d31c22]
 mira: [calmly] He esperado todo el invierno. Hoy no.
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] ¡Ta-chán! ¡Gana la locura!
 [kasimir-kb3efa0ba]
 kasimir: [playfully] ¡Oh! Estás aún más loco que yo – ¡eres sensato!
 
+[kasimir-kf8c5ab55]
+kasimir: [playfully] Entra un caballo en una taberna. ¡Doblando la esquina, claro!
+
+[kasimir-k69e290ad]
+kasimir: [playfully] ¡Tachán! ¡Hoy el último en reír soy yo!
+
+[kasimir-k0d2a4e2b]
+kasimir: [playfully] ¡Tu rey ni siquiera ha sonreído!
+
 [lotte-kf4c5d291]
 lotte: [excited] ¡Chis! No muevas tan fuerte, ¡está durmiendo!
 
@@ -1882,6 +1900,15 @@ lotte: [excited] ¡He ganado! Uy, ahora se ha despertado.
 
 [lotte-k649f71c6]
 lotte: [sighs] Vale. Entonces el tiempo lo decides tú.
+
+[krummbein-k088bfde1]
+krummbein: [proudly] ¡Arrr! Mi barco puede volar. ¿Y el tuyo?
+
+[krummbein-kfcdff7bc]
+krummbein: [laughing] ¡Jo, jo! ¡El botín se queda a bordo!
+
+[krummbein-k3037dc00]
+krummbein: [sighs] ¡Por mi pata de palo! Llévatelo, de todas formas no sirve de sombrero.
 
 [turmalin-k8442f082]
 turmalin: [quietly] En el Día mundial del ajedrez todos juegan contra todos. Incluso contra mí.
@@ -1909,6 +1936,15 @@ vera: [warmly] Se te ha roto el hilo. A veces pasa.
 
 [vera-kf0740bda]
 vera: [warmly] No has soltado el hilo. Qué bonito.
+
+[paul-k56f51ae1]
+paul: [calmly] Hm. … Hola, tablero.
+
+[paul-k1be23392]
+paul: [calmly] Tus piezas todavía eran tímidas. Sé lo que es eso.
+
+[paul-k2ce12a05]
+paul: [calmly] Cuántos holas de golpe. Ha sido bonito.
 
 [lotte-kc55c8c35]
 lotte: [excited] Juego en pijama. ¡Eso cuenta doble!

@@ -482,6 +482,43 @@ erzaehler: Paul trekt een van zijn truien uit en geeft hem aan jou. Hij is enorm
 [np2-say]
 gustav: Versla Paul – en rokeer uiterlijk in zet 10. Een koning zonder trui wordt verkouden.
 
+[maerchen1-1]
+erzaehler: Gustav scheurt een blaadje van de kalender:
+gustav: [warmly] Vertel-een-sprookje-dag.
+erzaehler: Fridolin zit al bij het haardvuur met het dikste boek van de bibliotheek op zijn knieën.
+
+[maerchen1-2]
+fridolin: [reading aloud, slowly] Er was eens een pion,
+erzaehler: leest hij,
+fridolin: [reading aloud, mysteriously] die was zo klein dat de koning hem steeds over het hoofd zag. Toch ging hij op pad, veld voor veld. En toen hij aan de andere kant van de wereld kwam …
+erzaehler: Fridolin slaat de bladzijde om. De laatste ontbreekt.
+
+[maerchen1-out]
+lotte: [excited] Een dame!
+erzaehler: roept Lotte.
+lotte: [excited] Hij wordt een dame!
+erzaehler: Fridolin kucht.
+fridolin: [dryly] Inderdaad. Nu moet iemand het alleen nog naspelen.
+
+[maerchen1-say]
+fridolin: [politely] Twee puzzels, alstublieft. Zoek uit wat er aan de overkant van een pion wordt.
+
+[maerchen2-1]
+ben: [indignant] Een sprookje zonder draak is geen sprookje!
+erzaehler: roept Ben. Hij legt zijn houten zwaard weg en slaat het groene gordijn om.
+ben: [proudly] Vandaag ben ik de draak!
+erzaehler: Hij brult zo hard als hij kan. Dan moet hij niezen.
+
+[maerchen2-out]
+erzaehler: Fridolin schrijft de laatste zin en plakt de bladzijde in het boek.
+fridolin: [reading aloud, warmly] En als de draak niet meer niest,
+erzaehler: leest hij voor,
+fridolin: [reading aloud, warmly] dan speelt hij nu nog.
+erzaehler: Je krijgt de sprookjessticker.
+
+[maerchen2-say]
+fridolin: [politely] Breng een pion helemaal naar de overkant en win van de draak. Ik schrijf mee.
+
 [nz1-1]
 erzaehler: Vannacht is de lente gekomen. Erna gooit in de herberg alle ramen open en slaat de Pionhovense Bode zo ferm open dat het stof opvliegt.
 
@@ -561,6 +598,38 @@ erzaehler: Ben ligt lachend onder een berg veren. Je krijgt de kussensticker.
 
 [nk2-say]
 erna: Versla Ben en sla minstens zes keer. Maar alleen wat de moeite waard is!
+
+[lachen1-1]
+erzaehler: Op Wereldlachdag lacht heel Pionhoven. Lotte giechelt, Gustav grinnikt, zelfs de deur van de herberg piept vergenoegd. Alleen Irina drinkt haar thee en vertrekt geen spier.
+
+[lachen1-2]
+kasimir: [playfully] Ik krijg haar wel aan het lachen!
+erzaehler: roept Kasimir de jongleur. Hij jongleert met drie lopers, struikelt over zijn eigen schoenen en belandt in de wasmand. Irina roert in haar thee.
+irina: [coolly] Hij wil me afleiden,
+erzaehler: zegt ze.
+irina: [coolly] Dat kun je leren. En doorzien ook.
+
+[lachen1-out]
+erzaehler: Irina knikt.
+irina: [calmly] Je hebt je niet laten afleiden.
+erzaehler: Uit de wasmand zwaait een sok.
+
+[lachen1-say]
+irina: [calmly] Los twee afleidingen op. Lok de verdediger weg, dan is de weg vrij.
+
+[lachen2-1]
+erzaehler: Kasimir trekt de sok van zijn oor en gaat aan het bord zitten.
+kasimir: [mischievously] Dan maak ik jouw koning wel aan het lachen!
+erzaehler: Irina buigt zich naar je toe.
+irina: [whispers] Een koning blijft ernstig,
+erzaehler: fluistert ze.
+irina: [whispers] En hij blijft zitten.
+
+[lachen2-out]
+erzaehler: Kasimir buigt zo diep dat zijn narrenkap in de thee valt. Plons. Irina schiet in de lach. Heel even maar, maar iedereen heeft het gehoord. Je krijgt de lachsticker.
+
+[lachen2-say]
+irina: [firmly] Speel tegen Kasimir. Je koning komt tot zet 12 niet van zijn plaats, alleen rokeren mag. De uitslag maakt niet uit.
 
 [ns1-1]
 erzaehler: Bij de vijver ligt een oude schildpad in de zon. Theo kijkt lang naar haar.
@@ -643,6 +712,44 @@ erzaehler: Lotte juicht zo zacht als ze kan. De relmuis doet één oog open, en 
 
 [ny2-say]
 gustav: [warmly] Win van Lotte en laat daarbij een pion promoveren. Dan schijnt zeven weken de zon.
+
+[ufo1-1]
+theo: [excited] Extra editie!
+erzaehler: Theo houdt de Pionhovense Bode omhoog.
+theo: [reading aloud, excited] Onbekend vliegend object boven het dorp! Rond, wit, met een gouden rand. Het draaide drie keer rond en verdween achter de vijver.
+
+[ufo1-2]
+erzaehler: Het halve dorp tuurt naar de lucht. Erna tuurt in haar keukenkast. Zes kopjes, vijf schoteltjes.
+erna: [muttering] Rond, wit, met een gouden rand,
+erzaehler: mompelt ze.
+erna: [dryly] Kind, daar vliegt mijn goede servies.
+
+[ufo1-out]
+erzaehler: Erna knikt.
+erna: [warmly] Nu verrast niets je meer zo snel.
+erzaehler: Dan roept er iemand vanaf de vijver:
+krummbein: [shouting] Arrr!
+
+[ufo1-say]
+erna: [warmly] Soms gaat er eentje opzij en komt de aanval van daarachter. Zoek dat twee keer, mijn schat.
+
+[ufo2-1]
+erzaehler: Op de dorpsvijver dobbert een vlot, en kapitein Kromdenbeen draagt het schoteltje als hoed.
+krummbein: [proudly] Een schip dat vliegt!
+erzaehler: roept hij.
+krummbein: [proudly] Ik heb het gekaapt!
+erzaehler: Erna zet haar handen in haar zij.
+erna: [sternly] Dat is geen schip. Daar hoort een kopje op.
+
+[ufo2-out]
+erzaehler: Erna veegt het schoteltje af aan haar schort.
+theo: [curious] Maar hoe kon het vliegen?
+erzaehler: vraagt Theo. Erna wordt rood.
+erna: [embarrassed, chuckles] Ik heb vanochtend het tafelkleed uitgeklopt. Met een flinke zwaai.
+erzaehler: Je krijgt de schotelsticker.
+
+[ufo2-say]
+erna: [determined] Haal de buit terug, kind. Win van de kapitein en sla daarbij minstens vijf keer.
 
 [nw1-1]
 erzaehler: Op Wereldschaakdag stopt er een koets voor de herberg. Turmalin stapt uit, de meester uit de zwarte toren.
@@ -799,6 +906,41 @@ erzaehler: Lotte geeft je een papieren hoorn. Je krijgt de eenhoornsticker.
 
 [ne2-say]
 gustav: Versla Lotte en sla minstens twee keer met een eenhoorn – dus een paard.
+
+[hallo1-1]
+erzaehler: Vandaag is het Wereld-hallo-dag. Wie meedoet, groet tien mensen. Gustav staat al sinds de ochtend voor de herberg en telt mee op zijn vingers.
+
+[hallo1-2]
+gustav: [warmly] Erna zegt hallo als een warme kachel,
+erzaehler: zegt hij.
+gustav: [smiling] Ben roept het als een ridder. En Fridolin kucht eerst.
+erzaehler: Hij herkent iedereen aan de stem. Alleen de pink is nog over.
+gustav: [thoughtfully] Negen. Er ontbreekt er één. Eentje die niet durft.
+
+[hallo1-out]
+erzaehler: Gustav houdt zijn hoofd scheef.
+gustav: [quietly] Hoor je dat? Zware laarzen. Ze lopen heen en weer en komen niet binnen.
+
+[hallo1-say]
+gustav: [warmly] Een opening is ook een hallo: elk stuk stelt zich voor. Speel er een, ik luister.
+
+[hallo2-1]
+erzaehler: Voor de deur staat Paul Pullover, groter dan het deurkozijn en roder dan zijn muts.
+paul: [shyly, rumbling] In de bergen groet je alleen de bomen,
+erzaehler: bromt hij.
+paul: [shyly, rumbling] Die zeggen niets terug. Dat is makkelijker.
+erzaehler: Gustav schuift hem een stoel toe.
+gustav: [warmly] Dan beginnen we met het bord.
+
+[hallo2-out]
+erzaehler: Paul staat op, haalt diep adem en zegt:
+paul: [very loud] Hallo.
+erzaehler: Zo hard dat de kopjes in de kast rinkelen. Gustav steekt zijn pink uit.
+gustav: [contentedly] Tien.
+erzaehler: Je krijgt de hallosticker.
+
+[hallo2-say]
+gustav: [warmly] Speel tegen Paul en laat uiterlijk op zet 12 beide paarden en beide lopers hallo zeggen. De uitslag maakt niet uit.
 
 [no1-1]
 erzaehler: Erna breit sokken voor het hele dorp.

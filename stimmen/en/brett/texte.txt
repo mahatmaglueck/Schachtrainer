@@ -1856,6 +1856,15 @@ paul: [calmly] Brrr – your king froze. Bring a scarf next year!
 [paul-k857f1fba]
 paul: [calmly] Warm and safe. Respect, little woodcutter.
 
+[ben-k2042c754]
+ben: [proudly] I’m the dragon! Roar! Roa… achoo!
+
+[ben-kde6b8baf]
+ben: [proudly] The dragon eats all the pawns. The end!
+
+[ben-kc19dc461]
+ben: [sighs] Oh, all right. Then I’ll be a nice dragon.
+
 [mira-k7bca4b89]
 mira: [calmly] I waited all winter. Not today.
 
@@ -1874,6 +1883,15 @@ kasimir: [playfully] Ta-daa! Craziness wins!
 [kasimir-kd92ec9f3]
 kasimir: [playfully] Oh! You’re even crazier than me – you’re sensible!
 
+[kasimir-k85d124e3]
+kasimir: [playfully] A knight walks into an inn. Around the corner, of course!
+
+[kasimir-ke9067db8]
+kasimir: [playfully] Ta-da! Today I have the last laugh!
+
+[kasimir-kc3609602]
+kasimir: [playfully] Your king didn’t even smirk!
+
 [lotte-k167f90b5]
 lotte: [excited] Shh! Don’t move so loudly, he’s asleep!
 
@@ -1882,6 +1900,15 @@ lotte: [excited] I won! Oops, now he’s awake.
 
 [lotte-k538c9b28]
 lotte: [sighs] Fine. Then you decide the weather.
+
+[krummbein-k9579afb3]
+krummbein: [proudly] Arrr! My ship can fly. Can yours?
+
+[krummbein-kc77e4d82]
+krummbein: [laughing] Ho-ho! The loot stays on board!
+
+[krummbein-kd5f21969]
+krummbein: [sighs] By my wooden leg! Take the thing, it’s no good as a hat anyway.
 
 [turmalin-k6623b375]
 turmalin: [quietly] On World Chess Day everyone plays everyone. Even me.
@@ -1909,6 +1936,15 @@ vera: [warmly] Your string snapped. It happens.
 
 [vera-k7932799b]
 vera: [warmly] You never let go of the string. Lovely.
+
+[paul-kecba3cba]
+paul: [calmly] Hm. … Hello, board.
+
+[paul-k6359890d]
+paul: [calmly] Your pieces were still shy. I know the feeling.
+
+[paul-ka376119a]
+paul: [calmly] So many hellos at once. That was nice.
 
 [lotte-k1537ff7d]
 lotte: [excited] I’m playing in my pyjamas. That counts double!
