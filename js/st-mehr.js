@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("eb43537bac");
+mehrPasst("8eb2b0b8b9");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';

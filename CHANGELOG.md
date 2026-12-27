@@ -11,6 +11,7 @@
 - **Vorleser**: Ist das Brett ausgewählt, sagt der Vorleser jeden Zug an, deinen und den des Gegners, dazu Schach und was geschlagen wurde. Auch neue Sprechblasen des Trainers liest er vor.
 - **Tastatur**: Öffnet ein Knopf eine neue Seite, geht es genau dort weiter und nicht wieder ganz oben. Gesichter und die Zeilen der Rangliste lassen sich jetzt auch mit der Tastatur öffnen.
 - **Pfeile**: Rote Pfeile sind gepunktet. So lassen sie sich auch ohne Farbe von den grünen unterscheiden.
+- **Ältere iPhones**: Die App startet jetzt auch dort, wo iOS 15.4 bis 16.3 läuft, zum Beispiel auf dem iPhone 7. Bisher blieb sie beim Laden stehen.
 - Rätsel, Herausforderungen und Meldungen lassen sich nur noch in vernünftiger Menge verschicken: 10 Rätsel, 20 Herausforderungen und 20 Meldungen je Stunde.
 
 ## 1.95.10 – 2026-12-27

@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'eb43537bac') return;
+if (bau === '8eb2b0b8b9') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -14957,11 +14957,29 @@ Object.values(PL)
 .sort((a, b) => b.length - a.length)
 .join('|') +
 ')';
-const VL_ZUG = new RegExp(`O-O(-O)?[+#]?|(?<!\\w)${VL_L}?[a-h]?[1-8]?x?[a-h][1-8](=${VL_L})?[+#]?|\\d+`, 'g');
+const VL_FELD = `${VL_L}?[a-h]?[1-8]?x?[a-h][1-8]`,
+VL_ZUG = new RegExp(`O-O(?:-O)?[+#]?|(${VL_FELD}(?:=${VL_L})?[+#]?)|\\d+`, 'g');
+function vlLuecken(t) {
+let out = '',
+at = 0,
+m;
+VL_ZUG.lastIndex = 0;
+while ((m = VL_ZUG.exec(t))) {
+let s = m[0];
+if (m[1] && /\w/.test(t[m.index - 1] || ' ')) s = /^\d*/.exec(t.slice(m.index))[0];
+if (!s) {
+VL_ZUG.lastIndex = m.index + 1;
+continue;
+}
+out += t.slice(at, m.index) + '#';
+at = VL_ZUG.lastIndex = m.index + s.length;
+}
+return out + t.slice(at);
+}
 const VL_ENG = LANG === 'zh' || LANG === 'ja',
 vlDicht = t => {
 t = t.replace(/[\s·]+/g, ' ').trim();
-return VL_ENG ? t.replace(/(?<=[。！？…]) /g, '') : t;
+return VL_ENG ? t.replace(/([。！？…]) /g, '$1') : t;
 };
 const VL_LUECKE =
 LANG === 'de'
@@ -14978,7 +14996,7 @@ if (VL_ENG) t = vlDicht(t);
 for (const [re, to] of VL_LUECKE) t = t.replace(re, () => to);
 for (const n of CHARS.flatMap(c => [c.n, TRX.raw.get(c.n) || c.n]).sort((a, b) => b.length - a.length))
 if (!VL_ENG || n.length > 1)
-t = t.replace(new RegExp(VL_ENG ? vlEsc(n) : '(?<!\\p{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '#');
+t = VL_ENG ? t.split(n).join('#') : t.replace(new RegExp('(^|\\P{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '$1#');
 t = t
 .replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./, '$1: #.')
 .replace(/(die Hauptvariante) [^.]+\./, '$1 #.')
@@ -14987,8 +15005,7 @@ t = t
 .replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/, '$1 # $2')
 .replace(/(Denk an deine Partie gegen|Denken Sie an Ihre Partie gegen) .+?\.(?=\s|$)/, '$1 #.');
 return vlDicht(
-t
-.replace(VL_ZUG, '#')
+vlLuecken(t)
 .replace(/[\s·]+/g, ' ')
 .replace(/#(?:\.|…) ?#/g, '#'),
 );
@@ -15050,10 +15067,30 @@ if (end) out.push(end === '#' ? 'Matt' : 'Schach');
 }
 return out;
 }
-const VL_SATZ = new RegExp(
-`(?<=[.!?…])(?<!(?:^|[\\s：（])\\d+[.…](?=\\s+(?:O-O|${VL_L}?[a-h]?[1-8]?x?[a-h][1-8])))\\s+|\\n|\\s·\\s` +
-(VL_ENG ? '|(?<=[。！？])\\s*(?![」』）])' : ''),
-);
+const VL_NUMMER = /(?:^|[\s：（])\d+[.…]$/,
+VL_NACHZUG = new RegExp(`^\\s+(?:O-O|${VL_FELD})`);
+function vlEnde(t, q) {
+const vor = t[q - 1] || '',
+leer = /^\s*/.exec(t.slice(q))[0].length;
+if (leer && /[.!?…]/.test(vor) && !(VL_NUMMER.test(t.slice(0, q)) && VL_NACHZUG.test(t.slice(q)))) return leer;
+if (t[q] === '\n') return 1;
+if (/^\s·\s/.test(t.slice(q, q + 3))) return 3;
+if (!VL_ENG || !/[。！？]/.test(vor)) return -1;
+return /[」』）]/.test(t[q + leer] || '') ? leer - 1 : leer;
+}
+function vlSaetze(t) {
+const out = [];
+let von = 0;
+for (let q = 0; q < t.length;) {
+const n = vlEnde(t, q);
+if (n < 0 || q + n === von) q++;
+else {
+out.push(t.slice(von, q));
+von = q += n;
+}
+}
+return [...out, t.slice(von)];
+}
 function vlOhne(t, name) {
 const n = vlEsc(name);
 if (LANG === 'de') return t.replace(new RegExp(',? ' + n + '(?!\\p{L})', 'gu'), '');
@@ -15066,8 +15103,7 @@ const vlGenau = (who, t) => vlTeil(who, '=' + vlDicht(t));
 const vlHas = (who, t) => [vlGenau(who, t), vlKey(who, t)].find(k => VL_FILES[k]) || '';
 function vlFind(who, t, miss) {
 const me = hjName(),
-L = t
-.split(VL_SATZ)
+L = vlSaetze(t)
 .map(x => x.trim())
 .filter(Boolean),
 out = [];
@@ -20615,7 +20651,7 @@ function artRule(i) {
 const t = lpRuleTask(i);
 return artRow([, t.fen, t.moves]);
 }
-const tdKurz = s => String(s ?? '').replace(/(?<=\S)\s*[(（][^()（）]*[)）]$/, '');
+const tdKurz = s => String(s ?? '').replace(/(\S)\s*[(（][^()（）]*[)）]$/, '$1');
 function tdCard(x) {
 const r = tdKurz(x.k || x.r);
 return `<li><button type="button" class="tdCard${x.done ? ' done' : ''}" data-td="${esc(x.id)}"${x.attr ? ' ' + x.attr : ''}${x.off ? ' disabled' : ''}>${tdArt(x.art)}${x.done ? `<span class="tdDone">${icon('check')}</span>` : ''}<span class="tdtx"><b>${esc(tdKurz(x.tk || x.t))}</b>${r ? `<small${x.hot ? ' class="hot"' : ''}>${esc(r)}</small>` : ''}</span></button></li>`;
@@ -35313,7 +35349,7 @@ ansage(t + (schach ? ', ' + T('zg.schach') : ''));
 const sagen = () => {
 const t = ['otext', 'msg']
 .map($)
-.filter(e => e.checkVisibility?.())
+.filter(zgDa)
 .map(e => e.innerText.replace(/\s+/g, ' ').trim())
 .filter(Boolean)
 .join(' ')
@@ -35328,7 +35364,8 @@ ZG.t = setTimeout(sagen, 300);
 });
 for (const id of ['otext', 'msg']) o.observe($(id), { childList: true, characterData: true, subtree: true });
 }
-const zgDa = e => !!e?.isConnected && (e.checkVisibility?.({ visibilityProperty: true }) ?? true);
+const zgDa = e =>
+!!e?.isConnected && (e.checkVisibility?.({ visibilityProperty: true }) ?? e.getClientRects().length > 0);
 function fokusHalten(von, name) {
 const a = document.activeElement;
 if ((zgDa(von) && !von.disabled) || (a && a !== document.body && zgDa(a))) return;

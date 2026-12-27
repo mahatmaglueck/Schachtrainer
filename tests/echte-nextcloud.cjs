@@ -1,0 +1,104 @@
+/* Benutzt die App in einer echten Nextcloud: erst über die Schnittstellen mit zwei Nutzern, dann im Browser mit Anmeldung.
+   Aufruf durch echte-nextcloud.sh. „vorher“ legt mit dem alten Release Daten an, „geloescht“ prüft nach dem Löschen eines Nutzers. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const URL0=process.env.NC_URL,PASS=process.env.NC_PASS,OUT=process.env.NC_OUT,art=process.argv[2]||'',MERK=path.join(OUT,'merker.json')
+// schach.test zeigt auf diesen Rechner. fetch fragt localhost und nennt den Namen im Host.
+const u0=new URL(URL0),http=require('node:http')
+const ruf=(wer,m,p,body,h={})=>new Promise((ok,nein)=>{
+ const d=body===undefined?null:JSON.stringify(body)
+ const q=http.request({host:'127.0.0.1',port:u0.port,method:m,path:u0.pathname.replace(/\/$/,'')+'/index.php/apps/schachtrainer'+p,
+  headers:{Host:u0.host,'OCS-APIRequest':'true',Accept:'application/json',...(wer?{Authorization:'Basic '+Buffer.from(wer+':'+PASS).toString('base64')}:{}),...(d?{'Content-Type':'application/json','Content-Length':Buffer.byteLength(d)}:{}),...h}},r=>{
+   let s='';r.setEncoding('utf8');r.on('data',c=>s+=c);r.on('end',()=>{let j=null;try{j=JSON.parse(s)}catch{}ok({code:r.statusCode,j,s})})})
+ q.on('error',nein);if(d)q.write(d);q.end()})
+const gut=async(wer,m,p,b,h)=>{const r=await ruf(wer,m,p,b,h);assert.equal(r.code,200,`${m} ${p} als ${wer}: ${r.code} ${r.s.slice(0,300)}`);return r.j}
+const PGN='[Event "Prüfung"]\n[White "Ännchen Müller"]\n[Black "Борис 王"]\n[Result "1-0"]\n\n1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0'
+const partie=(ext,x={})=>({source:'pgn',ext_id:ext,pgn:PGN,white:'Ännchen Müller',black:'Борис 王',result:'1-0',my_color:'w',played_at:1766000000,uci:'e2e4 e7e5 f1c4 b8c6 d1h5 g8f6 h5f7',...x})
+const HELD={xp:120,name:'Änna ♞',done:{dorf1:1,dorf2:2},stars:{},pro:true,stgV:1,stg:6,last:1766000000,ngp:0}
+
+async function anlegen(){
+ const g=(await gut('anna','POST','/api/games/bulk',{records:[partie('alt-1')]}))
+ await gut('anna','PUT','/api/hero',HELD)
+ const m=await gut('anna','POST','/api/matches',{opponent:'bodo',color:'w'})
+ await gut('anna','POST',`/api/matches/${m.id}/move`,{uci:'e2e4',n:0})
+ fs.writeFileSync(MERK,JSON.stringify({match:m.id,g}))
+ console.log('Altes Release: Partie, Reise und Freundespartie angelegt')
+}
+async function schnittstellen(){
+ if(art==='update'){
+  const {match}=JSON.parse(fs.readFileSync(MERK,'utf8')),l=await gut('anna','GET','/api/games')
+  assert.equal(l.total,1,'Die Partie von vor dem Update ist noch da');assert.equal(l.games[0].black,'Борис 王')
+  assert.equal((await gut('anna','GET','/api/hero')).hero.xp,120);const m=await gut('bodo','GET','/api/matches/'+match);assert.deepEqual(m.uci,['e2e4'])
+  await gut('bodo','POST',`/api/matches/${match}/move`,{uci:'e7e5',n:1})
+ }
+ // Alles, was die App beim Öffnen und in ihren Bereichen liest
+ for(const p of ['/api/me','/api/state','/api/hero','/api/hero/board','/api/human','/api/calendar','/api/games','/api/games/pending','/api/mistakes','/api/insights','/api/imports','/api/shadow','/api/bots','/api/chars','/api/engines','/api/tactics/status','/api/daily','/api/inbox','/api/matches','/api/players?q=bodo','/api/alerts','/api/content','/api/champions','/api/stories','/api/voices/stories','/api/wm','/api/lichess','/api/l10n?lang=fr'])await gut('anna','GET',p)
+ for(const p of ['/api/admin/voices','/api/admin/ai-status'])await gut('chef','GET',p)
+ for(const p of ['/api/admin/voices','/api/admin/ai-status'])assert.equal((await ruf('anna','GET',p)).code,403,p+' nur für die Verwaltung')
+ assert.equal((await ruf('','GET','/api/hero')).code,401,'Ohne Anmeldung kein Stand')
+ // Partien: neu, doppelt, ändern, ausführen, löschen
+ const neu=await gut('anna','POST','/api/games/bulk',{records:[partie('n-1'),partie('n-2',{played_at:1766000500}),partie('n-1')]});console.log('Partien:',JSON.stringify(neu))
+ const l=await gut('anna','GET','/api/games?limit=2'),vor=art==='update'?1:0;assert.equal(l.total,2+vor);assert.equal(l.games[0].played_at,1766000500);assert.equal(l.games[0].white,'Ännchen Müller')
+ const id=l.games[0].id;assert((await gut('anna','GET','/api/games/'+id)).pgn.includes('Борис 王'));assert.equal((await ruf('bodo','GET','/api/games/'+id)).code,404,'Fremde Partie')
+ const ex=await ruf('anna','GET','/api/export.pgn');assert.equal(ex.code,200);assert(ex.s.includes('Ännchen Müller'))
+ await gut('anna','DELETE','/api/games/'+id);assert.equal((await gut('anna','GET','/api/games')).total,1+vor)
+ // Spielstand mit Zeichen außerhalb des Alphabets
+ await gut('anna','PUT','/api/hero',{...HELD,xp:150});assert.equal((await gut('anna','GET','/api/hero')).hero.name,'Änna ♞')
+ await gut('anna','PUT','/api/state',{k:'lm',v:{'ital':{b:1,d:5}}});assert.deepEqual((await gut('anna','GET','/api/state')).lm,{ital:{b:1,d:5}})
+ await gut('anna','PUT','/api/ui',{lang:'de'})
+ await gut('anna','PUT','/api/calendar',{})
+ // Partie unter Freunden bis zum Matt
+ const m=await gut('anna','POST','/api/matches',{opponent:'bodo',color:'w'}),zuege=['f2f3','e7e5','g2g4','d8h4']
+ assert([400,409].includes((await ruf('anna','POST',`/api/matches/${m.id}/move`,{uci:'e2e5',n:0})).code),'Unerlaubter Zug')
+ for(let i=0;i<4;i++)await gut(i%2?'bodo':'anna','POST',`/api/matches/${m.id}/move`,{uci:zuege[i],n:i})
+ const ende=await gut('anna','GET','/api/matches/'+m.id);assert.deepEqual([ende.status,ende.result],['done','0-1'],JSON.stringify(ende).slice(0,300))
+ const bild=await ruf('anna','GET',`/match/${m.id}/board.svg`);assert.equal(bild.code,200)
+ // Offene Herausforderung annehmen
+ const o=await gut('anna','POST','/api/matches',{});await gut('bodo','POST',`/api/matches/${o.id}/join`,{})
+ // Rätsel verschicken und lösen, Tagesrätsel
+ await gut('anna','POST','/api/share',{to:['bodo'],fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',moves:'d1d8 g8h8',note:'Grüße ♜'})
+ const post=(await gut('bodo','GET','/api/inbox')).in[0];assert.equal(post.note,'Grüße ♜');await gut('bodo','POST',`/api/inbox/${post.id}/result`,{ok:true})
+ await gut('anna','POST','/api/daily',{ok:true,ms:5000});assert.equal((await gut('bodo','GET','/api/daily')).board.length,1)
+ // Taktik: Das mitgelieferte Paket einlesen, eine Aufgabe lösen
+ await gut('chef','POST','/api/tactics/load',{});const t=await gut('anna','GET','/api/tactics/next');assert(t.fen&&t.moves,JSON.stringify(t));await gut('anna','POST','/api/tactics/result',{id:t.id,ok:true})
+ // Meldungen, Anmerkungen, Turnier
+ await gut('anna','GET','/api/alerts');await gut('anna','POST','/api/content',{scope:'@',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',move:'e2e4',text:'Prüfung ä',version:'1.0'})
+ const x=(await gut('chef','GET','/api/content')).items[0];await gut('chef','PUT','/api/content',{id:x.id,scope:x.scope_id,revision:x.revision,text:'Antwort'})
+ const tu=await ruf('anna','POST','/turnier/leitung',{action:'state'},{'X-Tournament':'1'});assert([200,400].includes(tu.code),'Turnier '+tu.code+' '+tu.s.slice(0,200))
+ for(const p of ['/turnier','/turnier/gast','/watch','/pgn','/frame','/'])assert.equal((await ruf('anna','GET',p,undefined,{Accept:'text/html'})).code,200,p)
+ console.log('Schnittstellen: alles beantwortet')
+}
+async function browser(){
+ const {chromium}=require('playwright'),b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--host-resolver-rules=MAP schach.test 127.0.0.1']})
+ const fehler=[]
+ try{
+  const seite=async(wer,groesse)=>{
+   const c=await b.newContext({viewport:groesse,locale:'de-DE'}),p=await c.newPage();p.setDefaultTimeout(30000)
+   const eigen=s=>/schachtrainer/.test(s)
+   p.on('pageerror',e=>eigen(e.stack||'')&&fehler.push('Fehler im Programm: '+(e.stack||e.message).slice(0,400)))
+   p.on('console',m=>{const wo=m.location().url||'';if(m.type()==='error'&&(eigen(wo)||eigen(m.text())))fehler.push('Konsole: '+m.text().slice(0,300)+' '+wo.slice(-80))})
+   p.on('response',r=>{if(r.status()>=400&&eigen(r.url()))fehler.push(r.status()+' '+r.request().method()+' '+r.url())})
+   await p.goto(URL0+'/index.php/login');await p.locator('#user').fill(wer);await p.locator('#password').fill(PASS);await p.locator('button[type=submit]').first().click();await p.waitForURL(u=>!/\/login/.test(u.pathname));return p
+  }
+  for(const [name,g] of [['rechner',{width:1280,height:900}],['handy',{width:390,height:844}]]){
+   const p=await seite('anna',g),t=Date.now();await p.goto(URL0+'/index.php/apps/schachtrainer/')
+   const rahmen=p.frameLocator('iframe[src*="schachtrainer"]')
+   await rahmen.locator('#sw').waitFor();const f=p.frames().find(f=>/schachtrainer\/frame/.test(f.url()));assert(f,'Rahmen der App')
+   await f.waitForFunction(()=>HJ.synced);await f.waitForFunction(()=>!!document.querySelector('#ladeBild')===false||getComputedStyle(document.querySelector('#ladeBild')).display==='none');console.log(name,'offen nach',Date.now()-t,'ms, sicher:',await f.evaluate(()=>isSecureContext))
+   await p.screenshot({path:path.join(OUT,name+'-heute.png')})
+   assert.equal(await f.evaluate(()=>HJ.s.xp),150,'Spielstand vom Server')
+   // Partie gegen einen Bot: Stockfish läuft im Browser, wenn der Server keine Engine hat
+   await f.evaluate(()=>{setView('spiel');spStart(spOpp('lotte'),'w','off');const m=game.move('e4');draw();return m});
+   await f.evaluate(()=>{window.__zug=game.history().length})
+   await p.screenshot({path:path.join(OUT,name+'-brett.png')})
+   await p.context().close()
+  }
+  const a=await seite('chef',{width:1280,height:900});await a.goto(URL0+'/index.php/settings/admin/schachtrainer');await a.locator('#st-save').waitFor();await a.waitForTimeout(1500);await a.screenshot({path:path.join(OUT,'verwaltung.png'),fullPage:true})
+  await a.goto(URL0+'/index.php/settings/user/schachtrainer');await a.waitForTimeout(1500);assert(/schachtrainer/i.test(await a.locator('#app-content,main').first().innerText()));await a.screenshot({path:path.join(OUT,'persoenlich.png')})
+ }finally{await b.close()}
+ assert.deepEqual([...new Set(fehler)],[],'Meldungen im Browser');console.log('Im Browser geöffnet, ohne Fehler')
+}
+;(async()=>{
+ if(art==='vorher')return anlegen()
+ if(art==='geloescht'){const l=await gut('anna','GET','/api/matches');assert(l.length);assert(!JSON.stringify(l).includes('bodo'),'Name des gelöschten Nutzers');await gut('anna','GET','/api/hero/board');await gut('anna','GET','/api/inbox');return console.log('Nutzer gelöscht, Partien bleiben ohne Namen')}
+ await schnittstellen();await browser()
+})().catch(e=>{console.error(e.stack||e);process.exit(1)})

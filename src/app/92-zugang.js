@@ -33,7 +33,7 @@ function zugAnsage(el, vorher, [a, b], schach) {
   const sagen = () => {
     const t = ['otext', 'msg']
       .map($)
-      .filter(e => e.checkVisibility?.())
+      .filter(zgDa)
       .map(e => e.innerText.replace(/\s+/g, ' ').trim())
       .filter(Boolean)
       .join(' ')
@@ -50,7 +50,9 @@ function zugAnsage(el, vorher, [a, b], schach) {
 }
 /* Verschwindet der gedrückte Knopf mit seiner Seite, stünde der Fokus wieder ganz am Anfang. Er geht deshalb auf denselben Knopf der neu
    gezeichneten Seite, sonst mit der Tastatur auf das Brett und zuletzt auf die Überschrift. */
-const zgDa = e => !!e?.isConnected && (e.checkVisibility?.({ visibilityProperty: true }) ?? true);
+// Ältere Browser kennen checkVisibility nicht, dort zählt, ob das Element Platz einnimmt.
+const zgDa = e =>
+  !!e?.isConnected && (e.checkVisibility?.({ visibilityProperty: true }) ?? e.getClientRects().length > 0);
 function fokusHalten(von, name) {
   const a = document.activeElement;
   if ((zgDa(von) && !von.disabled) || (a && a !== document.body && zgDa(a))) return;

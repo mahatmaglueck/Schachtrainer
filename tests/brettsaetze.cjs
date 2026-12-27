@@ -39,7 +39,7 @@ const GESPROCHEN={
 }
 // Läuft im Browser. In anderen Sprachen gilt der übersetzte Text, so wie ihn die Sprechblase zeigt. Ergibt [Figur, Art, Text auf dem Bildschirm, Schlüssel]
 function sammeln(){
- const out=[],F=c=>vlWho(c.id),fremd=LANG!=='de',P=(de,en)=>stT([de,en]),satz=t=>t.split(VL_SATZ).filter(Boolean),add=(who,art,t,k)=>{if(art==='mini')t=lehrSie(t);if(fremd){t=TRX.raw.get(t.trim())||t;t=vlOhne(t,'{n}').replace(/\{\w+\}/g,'#');t=trS(t)||t}t=t.replace(/,? \{n\}/g,'').replace(/\{\w+\}/g,'#');if(t)out.push([who,art,t,k||''])},t0=(k,o)=>T(k,new Proxy(o||{},{get:(o,x)=>o[x]??'#',has:()=>true}))
+ const out=[],F=c=>vlWho(c.id),fremd=LANG!=='de',P=(de,en)=>stT([de,en]),satz=t=>vlSaetze(t).filter(Boolean),add=(who,art,t,k)=>{if(art==='mini')t=lehrSie(t);if(fremd){t=TRX.raw.get(t.trim())||t;t=vlOhne(t,'{n}').replace(/\{\w+\}/g,'#');t=trS(t)||t}t=t.replace(/,? \{n\}/g,'').replace(/\{\w+\}/g,'#');if(t)out.push([who,art,t,k||''])},t0=(k,o)=>T(k,new Proxy(o||{},{get:(o,x)=>o[x]??'#',has:()=>true}))
  // Gegner
  for(const c of CHARS){
   const x=mergeChar0(c),who=F(c),one=(k,sub)=>sayList0(x,k,sub).forEach(t=>add(who,k,t))
