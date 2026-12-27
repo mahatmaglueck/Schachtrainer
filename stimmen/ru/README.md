@@ -6,14 +6,14 @@
 
 | Teil | Aufgenommen | Texte | Verzeichnis | Herunterladen |
 |---|---|---|---|---|
-| [Vorlesen](reise/README.md) | 278 von 278 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [20 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-ru-geschichten-19491508e3e7.bin) |
-| [Am Brett](brett/README.md) | 2032 von 4326 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [31 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-ru-brett-fa98e1d46736.bin) |
+| [Vorlesen](reise/README.md) | 277 von 278 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [20 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-ru-geschichten-19491508e3e7.bin) |
+| [Am Brett](brett/README.md) | 1942 von 4326 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [31 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-ru-brett-fa98e1d46736.bin) |
 
 ## Vorlesen, nach Geschichte
 
 | Geschichte | Bereich | Aufgenommen |
 |---|---|---|
-| <a id="prolog"></a>[Prolog](../../inhalte/geschichten/prolog/README.md) | Prolog | 6 von 6 |
+| <a id="prolog"></a>[Prolog](../../inhalte/geschichten/prolog/README.md) | Prolog | 5 von 6 |
 | <a id="dorf"></a>[Aufbruch](../../inhalte/geschichten/hauptgeschichte/01-aufbruch/README.md) | Hauptgeschichte | 26 von 26 |
 | <a id="bruecke"></a>[Die Gambit-Brücke](../../inhalte/geschichten/hauptgeschichte/02-die-gambit-bruecke/README.md) | Hauptgeschichte | 10 von 10 |
 | <a id="festung"></a>[Die geduldige Festung](../../inhalte/geschichten/hauptgeschichte/03-die-geduldige-festung/README.md) | Hauptgeschichte | 10 von 10 |
@@ -70,10 +70,10 @@
 | Figur | Aufgenommen |
 |---|---|
 | <a id="ben"></a>[Ben](../../inhalte/figuren/ben/README.md) | 49 von 49 |
-| <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 779 von 779 |
+| <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 734 von 779 |
 | <a id="fridolin"></a>[Fridolin](../../inhalte/figuren/fridolin/README.md) | 0 von 784 |
 | <a id="frostine"></a>[Frostine](../../inhalte/figuren/frostine/README.md) | 44 von 44 |
-| <a id="gustav"></a>[Gustav](../../inhalte/figuren/gustav/README.md) | 787 von 787 |
+| <a id="gustav"></a>[Gustav](../../inhalte/figuren/gustav/README.md) | 742 von 787 |
 | <a id="irina"></a>[Irina](../../inhalte/figuren/irina/README.md) | 0 von 732 |
 | <a id="kai"></a>[Kai](../../inhalte/figuren/kai/README.md) | 43 von 43 |
 | <a id="kasimir"></a>[Gaukler Kasimir](../../inhalte/figuren/kasimir/README.md) | 44 von 44 |

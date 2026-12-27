@@ -20,7 +20,7 @@ TITEL
 Pierwszy ruch
 
 GESCHICHTE
-Przesuń pionka królewskiego o dwa pola – z <b>e2</b> to <b>e4</b>. Dotknij najpierw figury, potem pola docelowego. Albo przesuń palcem.
+Przesuń pionka królewskiego o dwa pola – z <b>e2</b> na <b>e4</b>. Dotknij najpierw figury, potem pola docelowego. Albo przesuń palcem.
 
 KNOPF
 Dalej ›

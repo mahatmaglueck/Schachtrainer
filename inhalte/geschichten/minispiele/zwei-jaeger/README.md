@@ -32,7 +32,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 1 von 1 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#mini-jagd) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 1 von 1 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#mini-jagd) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 1 von 1 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#mini-jagd) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 1 von 1 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#mini-jagd) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 0 von 1 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#mini-jagd) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 1 von 1 | [Stimmen Russisch](../../../../stimmen/ru/README.md#mini-jagd) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 1 von 1 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#mini-jagd) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

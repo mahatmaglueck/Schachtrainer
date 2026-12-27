@@ -1,5 +1,5 @@
 TITEL
-Prolog
+Prólogo
 
 --------------- ABSCHNITT 1 ---------------
 
@@ -20,7 +20,7 @@ TITEL
 La primera jugada
 
 GESCHICHTE
-Avanza tu peón de rey dos casillas – de <b>e2</b> to <b>e4</b>. Toca la pieza y luego la casilla de destino. O desliza con el dedo.
+Avanza tu peón de rey dos casillas – de <b>e2</b> a <b>e4</b>. Toca la pieza y luego la casilla de destino. O desliza con el dedo.
 
 KNOPF
 Siguiente ›

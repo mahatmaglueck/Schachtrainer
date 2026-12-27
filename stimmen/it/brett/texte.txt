@@ -8070,9 +8070,9 @@ gustav: Il Bianco riprende. Il cavallo sta forte al centro.
 zeigt: Sviluppo con attacco a e4 – il Bianco deve difendere il pedone.
 gustav: Sviluppo con attacco a E quattro – il Bianco deve difendere il pedone.
 
-[gustav-k4e69de32]
-zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già quattro pezzi al centro.
-gustav: Il Bianco difende E quattro e intanto sviluppa. Ha già quattro pezzi al centro.
+[gustav-kd5af1c15]
+zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
+gustav: Il Bianco difende E quattro e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
 
 [gustav-kd8f5cbea]
 zeigt: La famosa mossa Najdorf. Toglie la casa b5 a cavallo e alfiere, prepara …b5 (contrattacco sull’ala di donna) e lascia aperto se poi verrà …e5 o …e6.
@@ -8086,9 +8086,9 @@ gustav: Attacco inglese: l’alfiere difende D quattro. Il piano è F tre, Donna
 zeigt: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa d5 diventa un buco e il pedone d6 arretrato. È il conflitto di fondo di questa variante.
 gustav: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa D cinque diventa un buco e il pedone D sei arretrato. È il conflitto di fondo di questa variante.
 
-[gustav-k810eb8f0]
-zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 verrebbe semplicemente catturato.)
-gustav: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque verrebbe semplicemente catturato.)
+[gustav-k9bd0bddf]
+zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 l’alfiere c8 lo cambierebbe.)
+gustav: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque l’alfiere C otto lo cambierebbe.)
 
 [gustav-k20db69bb]
 zeigt: Il Nero sviluppa l’alfiere proprio dove sorveglia il buco d5. Ricorda: chi controlla d5 controlla questa variante.
@@ -8101,9 +8101,9 @@ gustav: Una mossa versatile: sostiene E quattro, impedisce Cavallo G quattro (at
 [gustav-k3b5a0cbd]
 gustav: Sviluppo e preparazione dell’arrocco.
 
-[gustav-k297ec781]
-zeigt: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Ah6.
-gustav: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Alfiere H sei.
+[gustav-kbc031ef9]
+zeigt: La donna difende l’alfiere e3 e libera la strada per l’arrocco lungo.
+gustav: La donna difende l’alfiere E tre e libera la strada per l’arrocco lungo.
 
 [gustav-k73c71d4c]
 gustav: Il re nero si mette al sicuro – sull’ala di re.
@@ -8237,9 +8237,9 @@ gustav: La torre va sulla colonna e: sostiene E quattro e la futura spinta D qua
 zeigt: Un’importante mossa profilattica: il Nero crea la casa di ritirata a7 per l’alfiere c5. Senza a6 il Bianco potrebbe scacciare l’alfiere con b4 o d4 e guadagnare tempo.
 gustav: Un’importante mossa profilattica: il Nero crea la casa di ritirata A sette per l’alfiere C cinque. Senza A sei il Bianco potrebbe scacciare l’alfiere con B quattro o D quattro e guadagnare tempo.
 
-[gustav-k16a0c5b4]
-zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 è al riparo da …d5 e …Ca5, ma punta sempre su f7.
-gustav: Anche il Bianco ritira il suo alfiere per prudenza. In B tre è al riparo da D cinque e Cavallo A cinque, ma punta sempre su F sette.
+[gustav-k8dc52d04]
+zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 punta sempre su f7. Se arriva …Ca5, grazie a c3 ha la casa c2.
+gustav: Anche il Bianco ritira il suo alfiere per prudenza. In B tre punta sempre su F sette. Se arriva Cavallo A cinque, grazie a C tre ha la casa C due.
 
 [gustav-k7c2bee7d]
 zeigt: L’alfiere esce dalla linea di tiro di d4 e b4, ma resta sulla sua diagonale verso f2. Molto tipico: alfiere in b3 contro alfiere in a7.
@@ -8269,9 +8269,9 @@ gustav: Il Nero rifiuta e sostiene D cinque saldamente. Svantaggio: l’alfiere 
 zeigt: Il Bianco aumenta la pressione su d5.
 gustav: Il Bianco aumenta la pressione su D cinque.
 
-[gustav-kb9e673b9]
-zeigt: Il Nero difende d5 una seconda volta e intanto sviluppa.
-gustav: Il Nero difende D cinque una seconda volta e intanto sviluppa.
+[gustav-k95e1e17e]
+zeigt: Il Nero difende d5 ancora una volta e intanto sviluppa.
+gustav: Il Nero difende D cinque ancora una volta e intanto sviluppa.
 
 [gustav-ka8afb2ce]
 zeigt: L’alfiere inchioda il cavallo f6 alla donna. Così il cavallo difende d5 solo in parte – pressione indiretta su d5.
@@ -8291,8 +8291,9 @@ gustav: Sviluppo, controllo di E cinque.
 [gustav-k5f6ed6f1]
 gustav: Il Nero pone la domanda all’alfiere: cambiare o ritirarsi? Intanto il re ottiene una via di fuga contro futuri matti sull’ultima traversa.
 
-[gustav-k26a1bcd3]
-gustav: Il Bianco mantiene l’inchiodatura.
+[gustav-k711b54dd]
+zeigt: Il Bianco conserva l’alfiere e la pressione su f6.
+gustav: Il Bianco conserva l’alfiere e la pressione su F sei.
 
 [gustav-kb02a1650]
 zeigt: Variante Tartakower: il Nero risolve il suo problema principale. L’alfiere c8 entra in gioco via b7 e punta al centro. Più tardi il Nero spesso si libera con …c5.
@@ -8574,8 +8575,8 @@ gustav: Re esposto
 [gustav-k3cdb01e1]
 gustav: Piano di apertura
 
-[gustav-k74a363db]
-gustav: Finale di torri
+[gustav-k2f91bedc]
+gustav: Torre e pedone passato
 
 [gustav-k286297c9]
 gustav: Sacrificio
@@ -8607,8 +8608,8 @@ gustav: Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bord
 [gustav-k223b8600]
 gustav: Il tuo pezzo è in gioco. In torneo il pezzo toccato va mosso, quindi decidi prima di prenderlo.
 
-[gustav-k6eb1a577]
-gustav: Nota: Avvisa prima di aggiustare
+[gustav-k6ea52ad8]
+gustav: Nota: Se vuoi solo sistemare un pezzo, dillo prima.
 
 [gustav-k8534e1ac]
 zeigt: Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
@@ -8618,8 +8619,8 @@ gustav: Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattr
 zeigt: Hai visto la minaccia su e5. La tua mossa difende il pedone oppure attacca e4.
 gustav: Hai visto la minaccia su E cinque. La tua mossa difende il pedone oppure attacca E quattro.
 
-[gustav-k8f07d453]
-gustav: Nota: Un’inchiodatura può impedirla
+[gustav-kbda5e955]
+gustav: Nota: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [gustav-kcc9d8ae3]
 zeigt: La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
@@ -8629,8 +8630,8 @@ gustav: La tua donna attacca E cinque, F sette e H sette. Quale pedone è indife
 zeigt: Nessuno difende il pedone e5. La tua donna lo guadagna e dà anche scacco.
 gustav: Nessuno difende il pedone E cinque. La tua donna lo guadagna e dà anche scacco.
 
-[gustav-kc01a2225]
-gustav: Nota: Possono essere al sicuro
+[gustav-k7c0d7f53]
+gustav: Nota: Un pezzo indifeso non è sempre in pericolo.
 
 [gustav-k4e1a7078]
 zeigt: Attacca il pedone in d5 con un tuo pedone.
@@ -8640,8 +8641,8 @@ gustav: Attacca il pedone in D cinque con un tuo pedone.
 zeigt: Il tuo pedone attacca d5. Ora il Nero deve occuparsi del centro.
 gustav: Il tuo pedone attacca D cinque. Ora il Nero deve occuparsi del centro.
 
-[gustav-k0110001d]
-gustav: Nota: Conta la pressione da lontano
+[gustav-k973d7396]
+gustav: Nota: Anche i pezzi lontani possono premere sul centro.
 
 [gustav-k1a387cee]
 gustav: Metti in gioco un altro pezzo minore verso il centro.
@@ -8649,8 +8650,8 @@ gustav: Metti in gioco un altro pezzo minore verso il centro.
 [gustav-k7dc6e5d2]
 gustav: Ora hai due pezzi in gioco. Un attacco con un solo pezzo si respinge facilmente.
 
-[gustav-kd24b2405]
-gustav: Nota: Sfrutta una vittoria immediata
+[gustav-k91d4582d]
+gustav: Nota: Se puoi vincere subito qualcosa, fallo.
 
 [gustav-k97ed5cbb]
 zeigt: Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
@@ -8659,8 +8660,8 @@ gustav: Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore ve
 [gustav-kbced18f7]
 gustav: Ora hai sviluppato due pezzi. Muovere ancora il cavallo ti avrebbe tolto questo progresso.
 
-[gustav-ke12342e3]
-gustav: Nota: Salva un pezzo attaccato
+[gustav-k971c5420]
+gustav: Nota: Se il pezzo è attaccato, può muovere ancora.
 
 [gustav-k56c87395]
 zeigt: La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
@@ -8670,8 +8671,8 @@ gustav: La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavall
 zeigt: Qui né d4, né Cf3, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 gustav: Qui né D quattro, né Cavallo F tre, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 
-[gustav-k4cb02c7d]
-gustav: Nota: Ripresa nella scandinava
+[gustav-k359e3ae1]
+gustav: Nota: Nella difesa scandinava la donna riprende presto. Va bene così.
 
 [gustav-k544bcd96]
 gustav: Quale mossa mette al sicuro il tuo re?
@@ -8679,8 +8680,8 @@ gustav: Quale mossa mette al sicuro il tuo re?
 [gustav-kd41cc1a0]
 gustav: Il re sta dietro i suoi pedoni. Con la stessa mossa anche la torre si avvicina al gioco.
 
-[gustav-k0db21dce]
-gustav: Nota: Controlla gli attacchi sul lato scelto
+[gustav-k3fc3f379]
+gustav: Nota: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [gustav-k9418de97]
 zeigt: Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
@@ -8690,8 +8691,8 @@ gustav: Metti un cavallo in modo che attacchi due delle case D quattro, E quattr
 zeigt: Da qui il cavallo controlla due case centrali. In a3 o h3 non ne raggiungerebbe nessuna.
 gustav: Da qui il cavallo controlla due case centrali. In A tre o H tre non ne raggiungerebbe nessuna.
 
-[gustav-k7bcd06a2]
-gustav: Nota: Al bordo può esserci una forchetta
+[gustav-kf9a29e81]
+gustav: Nota: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [gustav-k9c4d1678]
 gustav: Non restano quasi pezzi. Porta avanti il re.
@@ -8699,8 +8700,8 @@ gustav: Non restano quasi pezzi. Porta avanti il re.
 [gustav-k532c76f6]
 gustav: Il re ora aiuta e può scortare il pedone. Il Nero non ha più pezzi per dargli matto.
 
-[gustav-k0d6da00e]
-gustav: Nota: Attenzione al matto con pezzi pesanti
+[gustav-k747c43e9]
+gustav: Nota: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [gustav-k8493d593]
 gustav: Il re è al bordo. Dagli matto in una mossa.
@@ -8709,8 +8710,8 @@ gustav: Il re è al bordo. Dagli matto in una mossa.
 zeigt: La torre dà scacco sull’ottava traversa. Il tuo re in g6 controlla g7 e h7: nessuna fuga.
 gustav: La torre dà scacco sull’ottava traversa. Il tuo re in G sei controlla G sette e H sette: nessuna fuga.
 
-[gustav-k31ae2382]
-gustav: Nota: Evita lo stallo
+[gustav-ke617fa69]
+gustav: Nota: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [gustav-kfeb3c4bd]
 gustav: Guarda prima tutti gli scacchi. Quale dà matto?
@@ -8719,8 +8720,8 @@ gustav: Guarda prima tutti gli scacchi. Quale dà matto?
 zeigt: La donna cattura in f7 e dà matto. L’alfiere in c4 la protegge, quindi il re non può prenderla.
 gustav: La donna cattura in F sette e dà matto. L’alfiere in C quattro la protegge, quindi il re non può prenderla.
 
-[gustav-kf9756d71]
-gustav: Nota: Una mossa tranquilla può vincere
+[gustav-ka7dbff0b]
+gustav: Nota: A volte vince anche una mossa molto tranquilla.
 
 [gustav-k8a808e5f]
 zeigt: Il Bianco ha catturato in d5. Riprendi subito il pedone.
@@ -8730,8 +8731,8 @@ gustav: Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
 zeigt: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cc3 la donna deve muovere ancora.
 gustav: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cavallo C tre la donna deve muovere ancora.
 
-[gustav-k351473ca]
-gustav: Nota: Attenzione alle intermedie
+[gustav-k4de49bd0]
+gustav: Nota: Una mossa intermedia può cambiare tutto il calcolo.
 
 [gustav-kebe8c476]
 gustav: Quale cavallo sviluppi senza metterlo al bordo?
@@ -8739,8 +8740,8 @@ gustav: Quale cavallo sviluppi senza metterlo al bordo?
 [gustav-k5a0232be]
 gustav: Il cavallo è in gioco. Avanza lentamente, quindi conviene partire presto.
 
-[gustav-k65f86102]
-gustav: Nota: Un alfiere può avere una minaccia urgente
+[gustav-ke114ee43]
+gustav: Nota: Se il tuo alfiere minaccia qualcosa, può muovere per primo.
 
 [gustav-kdb55594f]
 gustav: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
@@ -8748,8 +8749,8 @@ gustav: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
 [gustav-k039df311]
 gustav: C’è un pezzo in più in gioco. I pedoni non tornano indietro: ogni spinta richiede un buon motivo.
 
-[gustav-k47afe851]
-gustav: Nota: I gambetti possono giustificarle
+[gustav-k2a249e2d]
+gustav: Nota: In alcune aperture una mossa di pedone precoce fa parte del piano.
 
 [gustav-k3f7f4efe]
 zeigt: Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
@@ -8758,8 +8759,8 @@ gustav: Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
 [gustav-k54af2c94]
 gustav: Un altro pezzo aiuta. I tre pedoni davanti al re restano uniti e non lasciano varchi.
 
-[gustav-ke5926c87]
-gustav: Nota: Crea una via di fuga se serve
+[gustav-k4bd7c022]
+gustav: Nota: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [gustav-kdd387e14]
 gustav: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
@@ -8767,8 +8768,8 @@ gustav: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
 [gustav-k8b35a7d9]
 gustav: Ora le torri si proteggono a vicenda. Ognuna può occupare una colonna centrale.
 
-[gustav-k518fc209]
-gustav: Nota: Rispondi alle minacce urgenti
+[gustav-ke8220b3e]
+gustav: Nota: Se l’avversario minaccia qualcosa, viene prima quello.
 
 [gustav-k70e512f5]
 gustav: Metti la torre su una colonna senza pedoni.
@@ -8776,8 +8777,8 @@ gustav: Metti la torre su una colonna senza pedoni.
 [gustav-kc4f548f4]
 gustav: Nessun pedone blocca la torre. Ora agisce fino in fondo alla posizione avversaria.
 
-[gustav-k500d789b]
-gustav: Nota: Una semiaperta può offrire un obiettivo
+[gustav-kff029fd7]
+gustav: Nota: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [gustav-k05116e0a]
 gustav: Hai un cavallo in più. Cambia ora le torri.
@@ -8785,8 +8786,8 @@ gustav: Hai un cavallo in più. Cambia ora le torri.
 [gustav-k2ad7682a]
 gustav: Il Nero riprende, le torri spariscono e il cavallo resta. Meno pezzi ci sono, più conta.
 
-[gustav-k9b786f78]
-gustav: Nota: Evita un finale patto
+[gustav-k120b780c]
+gustav: Nota: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [gustav-ke0241f86]
 zeigt: Metti un cavallo in modo che difenda la casa h2.
@@ -8796,8 +8797,8 @@ gustav: Metti un cavallo in modo che difenda la casa H due.
 zeigt: Da f3 il cavallo controlla h2. Dopo l’arrocco corto protegge lì il tuo re.
 gustav: Da F tre il cavallo controlla H due. Dopo l’arrocco corto protegge lì il tuo re.
 
-[gustav-k3ba3a17d]
-gustav: Nota: Se inchiodato può non poter catturare
+[gustav-k5ade8e52]
+gustav: Nota: Se il cavallo è inchiodato, non difende davvero il pedone.
 
 [gustav-k481a92fd]
 gustav: Al tuo pedone passato manca una casa. Portalo a destinazione.
@@ -8805,8 +8806,8 @@ gustav: Al tuo pedone passato manca una casa. Portalo a destinazione.
 [gustav-ke1464910]
 gustav: Il tuo pedone è promosso. Il re nero era troppo lontano per fermarlo.
 
-[gustav-kfa698977]
-gustav: Nota: Calcola blocchi e corse
+[gustav-k9b332c4c]
+gustav: Nota: Conta prima se l’avversario è più veloce.
 
 [gustav-k4f2974f4]
 zeigt: Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
@@ -8816,92 +8817,92 @@ gustav: Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
 zeigt: Il re è nel quadrato b4, e4, e1, b1. Se il pedone corre, lo raggiungi in tempo.
 gustav: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone corre, lo raggiungi in tempo.
 
-[gustav-kf865998a]
-gustav: Nota: Considera doppi passi e ostacoli
+[gustav-keee58aec]
+gustav: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [gustav-k0a70906f]
 gustav: Controlla la minaccia avversaria
 
-[gustav-k5525043d]
-gustav: Un’inchiodatura può impedirla
+[gustav-ke99ddbff]
+gustav: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [gustav-ka4208d9f]
 gustav: Controlla i pezzi indifesi
 
-[gustav-k70299177]
-gustav: Possono essere al sicuro
+[gustav-kc8d9efe9]
+gustav: Un pezzo indifeso non è sempre in pericolo.
 
 [gustav-kf021a68e]
 gustav: Cerca le mosse forzanti
 
-[gustav-k48359833]
-gustav: Una mossa tranquilla può vincere
+[gustav-k8649f96d]
+gustav: A volte vince anche una mossa molto tranquilla.
 
 [gustav-k03be3303]
 gustav: Arrocca presto
 
-[gustav-k8e5def38]
-gustav: Controlla gli attacchi sul lato scelto
+[gustav-kd613268f]
+gustav: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [gustav-k11b7bd30]
 gustav: Calcola tutto il cambio
 
-[gustav-kb9ce51b8]
-gustav: Attenzione alle intermedie
+[gustav-k47d56812]
+gustav: Una mossa intermedia può cambiare tutto il calcolo.
 
 [gustav-ke8802ee5]
 gustav: Centralizza i cavalli
 
-[gustav-kad561410]
-gustav: Al bordo può esserci una forchetta
+[gustav-k229e7e03]
+gustav: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [gustav-kfc44f02f]
 gustav: Mantieni lo scudo di pedoni
 
-[gustav-k2f2a9cf1]
-gustav: Crea una via di fuga se serve
+[gustav-k0eb74d74]
+gustav: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [gustav-k0eca7244]
 gustav: Attiva il re nel finale
 
-[gustav-kda378768]
-gustav: Attenzione al matto con pezzi pesanti
+[gustav-k773de3c3]
+gustav: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [gustav-k599b1861]
 gustav: Usa la regola del quadrato
 
-[gustav-k97a61988]
-gustav: Considera doppi passi e ostacoli
+[gustav-k2d650292]
+gustav: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [gustav-k955fdfd4]
 gustav: Spingi il re al bordo
 
-[gustav-kd5db0adc]
-gustav: Evita lo stallo
+[gustav-kb98a74d3]
+gustav: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [gustav-k7e116401]
 gustav: Torri sulle colonne aperte
 
-[gustav-k41c4dadd]
-gustav: Una semiaperta può offrire un obiettivo
+[gustav-kd5ba31c5]
+gustav: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [gustav-k19717bd7]
 gustav: Avanza i pedoni passati
 
-[gustav-k2af368cd]
-gustav: Calcola blocchi e corse
+[gustav-ke22786d6]
+gustav: Conta prima se l’avversario è più veloce.
 
 [gustav-kca36fa89]
 gustav: Controlla il centro
 
-[gustav-k492b0467]
-gustav: Conta la pressione da lontano
+[gustav-ka93e4c24]
+gustav: Anche i pezzi lontani possono premere sul centro.
 
 [gustav-kb4af142f]
 gustav: Semplifica in vantaggio
 
-[gustav-k143084f6]
-gustav: Evita un finale patto
+[gustav-k55759166]
+gustav: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [gustav-k130f4281]
 gustav: A corto di tempo
@@ -9261,9 +9262,9 @@ gustav: Italiana: Maestri italiani del XVI e XVII secolo – soprattutto Gioachi
 zeigt: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con d3 (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 gustav: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con D tre (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 
-[gustav-k8ee80909]
-zeigt: Nero: La risposta 3…Ac5 non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
-gustav: Nero: La risposta Alfiere C cinque non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
+[gustav-k44bc0bc9]
+zeigt: Nero: 3…Ac5 si chiama Giuoco Piano; se il Nero gioca invece 3…Cf6, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
+gustav: Nero: Alfiere C cinque si chiama Giuoco Piano; se il Nero gioca invece Cavallo F sei, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
 
 [gustav-kfea4f563]
 gustav: Gambetto viene dall’italiano «gambetto» – fare lo sgambetto. Il senso: offri materiale per ottenere altro (tempo, centro, attacco).
@@ -9354,9 +9355,9 @@ erna: Il Bianco riprende. Il cavallo sta forte al centro.
 zeigt: Sviluppo con attacco a e4 – il Bianco deve difendere il pedone.
 erna: Sviluppo con attacco a E quattro – il Bianco deve difendere il pedone.
 
-[erna-kf8abe2f8]
-zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già quattro pezzi al centro.
-erna: Il Bianco difende E quattro e intanto sviluppa. Ha già quattro pezzi al centro.
+[erna-k1a1e0053]
+zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
+erna: Il Bianco difende E quattro e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
 
 [erna-k1d4a1f60]
 zeigt: La famosa mossa Najdorf. Toglie la casa b5 a cavallo e alfiere, prepara …b5 (contrattacco sull’ala di donna) e lascia aperto se poi verrà …e5 o …e6.
@@ -9370,9 +9371,9 @@ erna: Attacco inglese: l’alfiere difende D quattro. Il piano è F tre, Donna D
 zeigt: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa d5 diventa un buco e il pedone d6 arretrato. È il conflitto di fondo di questa variante.
 erna: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa D cinque diventa un buco e il pedone D sei arretrato. È il conflitto di fondo di questa variante.
 
-[erna-k40c9ebca]
-zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 verrebbe semplicemente catturato.)
-erna: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque verrebbe semplicemente catturato.)
+[erna-kc5ebdb65]
+zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 l’alfiere c8 lo cambierebbe.)
+erna: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque l’alfiere C otto lo cambierebbe.)
 
 [erna-kd9ce5361]
 zeigt: Il Nero sviluppa l’alfiere proprio dove sorveglia il buco d5. Ricorda: chi controlla d5 controlla questa variante.
@@ -9385,9 +9386,9 @@ erna: Una mossa versatile: sostiene E quattro, impedisce Cavallo G quattro (atta
 [erna-ke5dd2e4f]
 erna: Sviluppo e preparazione dell’arrocco.
 
-[erna-k380e0cab]
-zeigt: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Ah6.
-erna: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Alfiere H sei.
+[erna-k3f4e4a43]
+zeigt: La donna difende l’alfiere e3 e libera la strada per l’arrocco lungo.
+erna: La donna difende l’alfiere E tre e libera la strada per l’arrocco lungo.
 
 [erna-kcff9e21a]
 erna: Il re nero si mette al sicuro – sull’ala di re.
@@ -9521,9 +9522,9 @@ erna: La torre va sulla colonna e: sostiene E quattro e la futura spinta D quatt
 zeigt: Un’importante mossa profilattica: il Nero crea la casa di ritirata a7 per l’alfiere c5. Senza a6 il Bianco potrebbe scacciare l’alfiere con b4 o d4 e guadagnare tempo.
 erna: Un’importante mossa profilattica: il Nero crea la casa di ritirata A sette per l’alfiere C cinque. Senza A sei il Bianco potrebbe scacciare l’alfiere con B quattro o D quattro e guadagnare tempo.
 
-[erna-kb2224872]
-zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 è al riparo da …d5 e …Ca5, ma punta sempre su f7.
-erna: Anche il Bianco ritira il suo alfiere per prudenza. In B tre è al riparo da D cinque e Cavallo A cinque, ma punta sempre su F sette.
+[erna-kefa19dca]
+zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 punta sempre su f7. Se arriva …Ca5, grazie a c3 ha la casa c2.
+erna: Anche il Bianco ritira il suo alfiere per prudenza. In B tre punta sempre su F sette. Se arriva Cavallo A cinque, grazie a C tre ha la casa C due.
 
 [erna-k39af9aab]
 zeigt: L’alfiere esce dalla linea di tiro di d4 e b4, ma resta sulla sua diagonale verso f2. Molto tipico: alfiere in b3 contro alfiere in a7.
@@ -9553,9 +9554,9 @@ erna: Il Nero rifiuta e sostiene D cinque saldamente. Svantaggio: l’alfiere C 
 zeigt: Il Bianco aumenta la pressione su d5.
 erna: Il Bianco aumenta la pressione su D cinque.
 
-[erna-k26c401f7]
-zeigt: Il Nero difende d5 una seconda volta e intanto sviluppa.
-erna: Il Nero difende D cinque una seconda volta e intanto sviluppa.
+[erna-k0ea34100]
+zeigt: Il Nero difende d5 ancora una volta e intanto sviluppa.
+erna: Il Nero difende D cinque ancora una volta e intanto sviluppa.
 
 [erna-k4b1937b8]
 zeigt: L’alfiere inchioda il cavallo f6 alla donna. Così il cavallo difende d5 solo in parte – pressione indiretta su d5.
@@ -9575,8 +9576,9 @@ erna: Sviluppo, controllo di E cinque.
 [erna-k47d0e717]
 erna: Il Nero pone la domanda all’alfiere: cambiare o ritirarsi? Intanto il re ottiene una via di fuga contro futuri matti sull’ultima traversa.
 
-[erna-k36ad3d21]
-erna: Il Bianco mantiene l’inchiodatura.
+[erna-k071015a3]
+zeigt: Il Bianco conserva l’alfiere e la pressione su f6.
+erna: Il Bianco conserva l’alfiere e la pressione su F sei.
 
 [erna-ke0302baa]
 zeigt: Variante Tartakower: il Nero risolve il suo problema principale. L’alfiere c8 entra in gioco via b7 e punta al centro. Più tardi il Nero spesso si libera con …c5.
@@ -9858,8 +9860,8 @@ erna: Re esposto
 [erna-kd353f8ab]
 erna: Piano di apertura
 
-[erna-k824982a1]
-erna: Finale di torri
+[erna-kf5851662]
+erna: Torre e pedone passato
 
 [erna-kc2035cbf]
 erna: Sacrificio
@@ -9891,8 +9893,8 @@ erna: Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bordo?
 [erna-kd2263706]
 erna: Il tuo pezzo è in gioco. In torneo il pezzo toccato va mosso, quindi decidi prima di prenderlo.
 
-[erna-k48ea1501]
-erna: Nota: Avvisa prima di aggiustare
+[erna-k8b79e07e]
+erna: Nota: Se vuoi solo sistemare un pezzo, dillo prima.
 
 [erna-kef9f2dba]
 zeigt: Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
@@ -9902,8 +9904,8 @@ erna: Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattro 
 zeigt: Hai visto la minaccia su e5. La tua mossa difende il pedone oppure attacca e4.
 erna: Hai visto la minaccia su E cinque. La tua mossa difende il pedone oppure attacca E quattro.
 
-[erna-k199ae199]
-erna: Nota: Un’inchiodatura può impedirla
+[erna-kfa275c23]
+erna: Nota: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [erna-kaec9175d]
 zeigt: La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
@@ -9913,8 +9915,8 @@ erna: La tua donna attacca E cinque, F sette e H sette. Quale pedone è indifeso
 zeigt: Nessuno difende il pedone e5. La tua donna lo guadagna e dà anche scacco.
 erna: Nessuno difende il pedone E cinque. La tua donna lo guadagna e dà anche scacco.
 
-[erna-k414ce413]
-erna: Nota: Possono essere al sicuro
+[erna-k34370edd]
+erna: Nota: Un pezzo indifeso non è sempre in pericolo.
 
 [erna-k57dc0daa]
 zeigt: Attacca il pedone in d5 con un tuo pedone.
@@ -9924,8 +9926,8 @@ erna: Attacca il pedone in D cinque con un tuo pedone.
 zeigt: Il tuo pedone attacca d5. Ora il Nero deve occuparsi del centro.
 erna: Il tuo pedone attacca D cinque. Ora il Nero deve occuparsi del centro.
 
-[erna-k270aced3]
-erna: Nota: Conta la pressione da lontano
+[erna-k7ec08cb0]
+erna: Nota: Anche i pezzi lontani possono premere sul centro.
 
 [erna-k47ff8bbc]
 erna: Metti in gioco un altro pezzo minore verso il centro.
@@ -9933,8 +9935,8 @@ erna: Metti in gioco un altro pezzo minore verso il centro.
 [erna-k00d7341c]
 erna: Ora hai due pezzi in gioco. Un attacco con un solo pezzo si respinge facilmente.
 
-[erna-k13a85be3]
-erna: Nota: Sfrutta una vittoria immediata
+[erna-k1790da2f]
+erna: Nota: Se puoi vincere subito qualcosa, fallo.
 
 [erna-k18c225c9]
 zeigt: Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
@@ -9943,8 +9945,8 @@ erna: Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore vers
 [erna-ka040f7dd]
 erna: Ora hai sviluppato due pezzi. Muovere ancora il cavallo ti avrebbe tolto questo progresso.
 
-[erna-k956c08e1]
-erna: Nota: Salva un pezzo attaccato
+[erna-k5693600a]
+erna: Nota: Se il pezzo è attaccato, può muovere ancora.
 
 [erna-ka640fa7b]
 zeigt: La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
@@ -9954,8 +9956,8 @@ erna: La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavallo 
 zeigt: Qui né d4, né Cf3, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 erna: Qui né D quattro, né Cavallo F tre, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 
-[erna-k179528b3]
-erna: Nota: Ripresa nella scandinava
+[erna-k7019f743]
+erna: Nota: Nella difesa scandinava la donna riprende presto. Va bene così.
 
 [erna-k5f96962c]
 erna: Quale mossa mette al sicuro il tuo re?
@@ -9963,8 +9965,8 @@ erna: Quale mossa mette al sicuro il tuo re?
 [erna-k78ad431a]
 erna: Il re sta dietro i suoi pedoni. Con la stessa mossa anche la torre si avvicina al gioco.
 
-[erna-k3e58c90c]
-erna: Nota: Controlla gli attacchi sul lato scelto
+[erna-kd1debf3b]
+erna: Nota: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [erna-kea067581]
 zeigt: Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
@@ -9974,8 +9976,8 @@ erna: Metti un cavallo in modo che attacchi due delle case D quattro, E quattro,
 zeigt: Da qui il cavallo controlla due case centrali. In a3 o h3 non ne raggiungerebbe nessuna.
 erna: Da qui il cavallo controlla due case centrali. In A tre o H tre non ne raggiungerebbe nessuna.
 
-[erna-kcd129b64]
-erna: Nota: Al bordo può esserci una forchetta
+[erna-k49ae7daf]
+erna: Nota: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [erna-kf0922f22]
 erna: Non restano quasi pezzi. Porta avanti il re.
@@ -9983,8 +9985,8 @@ erna: Non restano quasi pezzi. Porta avanti il re.
 [erna-kfbc8aaa8]
 erna: Il re ora aiuta e può scortare il pedone. Il Nero non ha più pezzi per dargli matto.
 
-[erna-k3535c68c]
-erna: Nota: Attenzione al matto con pezzi pesanti
+[erna-kd60c7c67]
+erna: Nota: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [erna-k0733dfa5]
 erna: Il re è al bordo. Dagli matto in una mossa.
@@ -9993,8 +9995,8 @@ erna: Il re è al bordo. Dagli matto in una mossa.
 zeigt: La torre dà scacco sull’ottava traversa. Il tuo re in g6 controlla g7 e h7: nessuna fuga.
 erna: La torre dà scacco sull’ottava traversa. Il tuo re in G sei controlla G sette e H sette: nessuna fuga.
 
-[erna-keda38e68]
-erna: Nota: Evita lo stallo
+[erna-k50805137]
+erna: Nota: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [erna-kf30a8f3b]
 erna: Guarda prima tutti gli scacchi. Quale dà matto?
@@ -10003,8 +10005,8 @@ erna: Guarda prima tutti gli scacchi. Quale dà matto?
 zeigt: La donna cattura in f7 e dà matto. L’alfiere in c4 la protegge, quindi il re non può prenderla.
 erna: La donna cattura in F sette e dà matto. L’alfiere in C quattro la protegge, quindi il re non può prenderla.
 
-[erna-k4ececc37]
-erna: Nota: Una mossa tranquilla può vincere
+[erna-kaa305229]
+erna: Nota: A volte vince anche una mossa molto tranquilla.
 
 [erna-k92ff9255]
 zeigt: Il Bianco ha catturato in d5. Riprendi subito il pedone.
@@ -10014,8 +10016,8 @@ erna: Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
 zeigt: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cc3 la donna deve muovere ancora.
 erna: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cavallo C tre la donna deve muovere ancora.
 
-[erna-k89be0aac]
-erna: Nota: Attenzione alle intermedie
+[erna-k036f883e]
+erna: Nota: Una mossa intermedia può cambiare tutto il calcolo.
 
 [erna-k05bb7564]
 erna: Quale cavallo sviluppi senza metterlo al bordo?
@@ -10023,8 +10025,8 @@ erna: Quale cavallo sviluppi senza metterlo al bordo?
 [erna-kd4bef530]
 erna: Il cavallo è in gioco. Avanza lentamente, quindi conviene partire presto.
 
-[erna-ka62ae60c]
-erna: Nota: Un alfiere può avere una minaccia urgente
+[erna-kf35ab411]
+erna: Nota: Se il tuo alfiere minaccia qualcosa, può muovere per primo.
 
 [erna-k9bdab3f9]
 erna: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
@@ -10032,8 +10034,8 @@ erna: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
 [erna-k30bcf493]
 erna: C’è un pezzo in più in gioco. I pedoni non tornano indietro: ogni spinta richiede un buon motivo.
 
-[erna-kbe109207]
-erna: Nota: I gambetti possono giustificarle
+[erna-k63b936b7]
+erna: Nota: In alcune aperture una mossa di pedone precoce fa parte del piano.
 
 [erna-ka59e4aa8]
 zeigt: Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
@@ -10042,8 +10044,8 @@ erna: Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
 [erna-k96936252]
 erna: Un altro pezzo aiuta. I tre pedoni davanti al re restano uniti e non lasciano varchi.
 
-[erna-kd16a9435]
-erna: Nota: Crea una via di fuga se serve
+[erna-k4aabd210]
+erna: Nota: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [erna-kad23aa66]
 erna: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
@@ -10051,8 +10053,8 @@ erna: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
 [erna-k00ed0eeb]
 erna: Ora le torri si proteggono a vicenda. Ognuna può occupare una colonna centrale.
 
-[erna-k924867a7]
-erna: Nota: Rispondi alle minacce urgenti
+[erna-k665d354c]
+erna: Nota: Se l’avversario minaccia qualcosa, viene prima quello.
 
 [erna-k74e1782f]
 erna: Metti la torre su una colonna senza pedoni.
@@ -10060,8 +10062,8 @@ erna: Metti la torre su una colonna senza pedoni.
 [erna-k3caf7092]
 erna: Nessun pedone blocca la torre. Ora agisce fino in fondo alla posizione avversaria.
 
-[erna-k6b9a8261]
-erna: Nota: Una semiaperta può offrire un obiettivo
+[erna-k001dff41]
+erna: Nota: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [erna-k1f7c2734]
 erna: Hai un cavallo in più. Cambia ora le torri.
@@ -10069,8 +10071,8 @@ erna: Hai un cavallo in più. Cambia ora le torri.
 [erna-k0adb628c]
 erna: Il Nero riprende, le torri spariscono e il cavallo resta. Meno pezzi ci sono, più conta.
 
-[erna-k0a1332aa]
-erna: Nota: Evita un finale patto
+[erna-kf366cbda]
+erna: Nota: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [erna-k4b8bbcd8]
 zeigt: Metti un cavallo in modo che difenda la casa h2.
@@ -10080,8 +10082,8 @@ erna: Metti un cavallo in modo che difenda la casa H due.
 zeigt: Da f3 il cavallo controlla h2. Dopo l’arrocco corto protegge lì il tuo re.
 erna: Da F tre il cavallo controlla H due. Dopo l’arrocco corto protegge lì il tuo re.
 
-[erna-k3fb497cb]
-erna: Nota: Se inchiodato può non poter catturare
+[erna-k7459b264]
+erna: Nota: Se il cavallo è inchiodato, non difende davvero il pedone.
 
 [erna-kecbb13c3]
 erna: Al tuo pedone passato manca una casa. Portalo a destinazione.
@@ -10089,8 +10091,8 @@ erna: Al tuo pedone passato manca una casa. Portalo a destinazione.
 [erna-k4dade99a]
 erna: Il tuo pedone è promosso. Il re nero era troppo lontano per fermarlo.
 
-[erna-kad1ef281]
-erna: Nota: Calcola blocchi e corse
+[erna-kae4a3cea]
+erna: Nota: Conta prima se l’avversario è più veloce.
 
 [erna-k396410c2]
 zeigt: Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
@@ -10100,92 +10102,92 @@ erna: Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
 zeigt: Il re è nel quadrato b4, e4, e1, b1. Se il pedone corre, lo raggiungi in tempo.
 erna: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone corre, lo raggiungi in tempo.
 
-[erna-k55abc3fc]
-erna: Nota: Considera doppi passi e ostacoli
+[erna-kcb95f9a6]
+erna: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [erna-k4759b3e9]
 erna: Controlla la minaccia avversaria
 
-[erna-k1346170f]
-erna: Un’inchiodatura può impedirla
+[erna-k7f3b9f09]
+erna: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [erna-kafac0005]
 erna: Controlla i pezzi indifesi
 
-[erna-k2f493611]
-erna: Possono essere al sicuro
+[erna-ke3bde4a7]
+erna: Un pezzo indifeso non è sempre in pericolo.
 
 [erna-k7d1386bc]
 erna: Cerca le mosse forzanti
 
-[erna-k560e0a75]
-erna: Una mossa tranquilla può vincere
+[erna-k2c6585f7]
+erna: A volte vince anche una mossa molto tranquilla.
 
 [erna-kdd434fb1]
 erna: Arrocca presto
 
-[erna-k9541f8a2]
-erna: Controlla gli attacchi sul lato scelto
+[erna-kdcb216e5]
+erna: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [erna-keadfd056]
 erna: Calcola tutto il cambio
 
-[erna-kd4f3b09e]
-erna: Attenzione alle intermedie
+[erna-k1e47456c]
+erna: Una mossa intermedia può cambiare tutto il calcolo.
 
 [erna-k41630c53]
 erna: Centralizza i cavalli
 
-[erna-k9e7ce6f6]
-erna: Al bordo può esserci una forchetta
+[erna-ke341e7dd]
+erna: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [erna-k56d7bc51]
 erna: Mantieni lo scudo di pedoni
 
-[erna-k5d9fe60b]
-erna: Crea una via di fuga se serve
+[erna-k05575ede]
+erna: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [erna-k4519469a]
 erna: Attiva il re nel finale
 
-[erna-k064c5852]
-erna: Attenzione al matto con pezzi pesanti
+[erna-kb0e4667d]
+erna: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [erna-k011485df]
 erna: Usa la regola del quadrato
 
-[erna-kce2bb88e]
-erna: Considera doppi passi e ostacoli
+[erna-k657e8dc0]
+erna: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [erna-k80441a56]
 erna: Spingi il re al bordo
 
-[erna-k083ee53e]
-erna: Evita lo stallo
+[erna-k462d146d]
+erna: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [erna-k76023e87]
 erna: Torri sulle colonne aperte
 
-[erna-k058e013f]
-erna: Una semiaperta può offrire un obiettivo
+[erna-kd30fc1c3]
+erna: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [erna-k81a27d35]
 erna: Avanza i pedoni passati
 
-[erna-ke213e27b]
-erna: Calcola blocchi e corse
+[erna-k0aa46480]
+erna: Conta prima se l’avversario è più veloce.
 
 [erna-ke3fa4917]
 erna: Controlla il centro
 
-[erna-k882b45b9]
-erna: Conta la pressione da lontano
+[erna-ka27bcc32]
+erna: Anche i pezzi lontani possono premere sul centro.
 
 [erna-k20d9b59d]
 erna: Semplifica in vantaggio
 
-[erna-kf1404a0c]
-erna: Evita un finale patto
+[erna-k8ac0dff0]
+erna: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [erna-kc3b4092b]
 erna: A corto di tempo
@@ -10545,9 +10547,9 @@ erna: Italiana: Maestri italiani del XVI e XVII secolo – soprattutto Gioachino
 zeigt: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con d3 (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 erna: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con D tre (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 
-[erna-k825aa8fb]
-zeigt: Nero: La risposta 3…Ac5 non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
-erna: Nero: La risposta Alfiere C cinque non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
+[erna-k09696c63]
+zeigt: Nero: 3…Ac5 si chiama Giuoco Piano; se il Nero gioca invece 3…Cf6, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
+erna: Nero: Alfiere C cinque si chiama Giuoco Piano; se il Nero gioca invece Cavallo F sei, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
 
 [erna-k89040655]
 erna: Gambetto viene dall’italiano «gambetto» – fare lo sgambetto. Il senso: offri materiale per ottenere altro (tempo, centro, attacco).
@@ -10638,9 +10640,9 @@ theo: Il Bianco riprende. Il cavallo sta forte al centro.
 zeigt: Sviluppo con attacco a e4 – il Bianco deve difendere il pedone.
 theo: Sviluppo con attacco a E quattro – il Bianco deve difendere il pedone.
 
-[theo-k908256aa]
-zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già quattro pezzi al centro.
-theo: Il Bianco difende E quattro e intanto sviluppa. Ha già quattro pezzi al centro.
+[theo-k2c55c33d]
+zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
+theo: Il Bianco difende E quattro e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
 
 [theo-k1b9ef4c2]
 zeigt: La famosa mossa Najdorf. Toglie la casa b5 a cavallo e alfiere, prepara …b5 (contrattacco sull’ala di donna) e lascia aperto se poi verrà …e5 o …e6.
@@ -10654,9 +10656,9 @@ theo: Attacco inglese: l’alfiere difende D quattro. Il piano è F tre, Donna D
 zeigt: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa d5 diventa un buco e il pedone d6 arretrato. È il conflitto di fondo di questa variante.
 theo: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa D cinque diventa un buco e il pedone D sei arretrato. È il conflitto di fondo di questa variante.
 
-[theo-kd9573b38]
-zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 verrebbe semplicemente catturato.)
-theo: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque verrebbe semplicemente catturato.)
+[theo-kaac39827]
+zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 l’alfiere c8 lo cambierebbe.)
+theo: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque l’alfiere C otto lo cambierebbe.)
 
 [theo-k50804703]
 zeigt: Il Nero sviluppa l’alfiere proprio dove sorveglia il buco d5. Ricorda: chi controlla d5 controlla questa variante.
@@ -10669,9 +10671,9 @@ theo: Una mossa versatile: sostiene E quattro, impedisce Cavallo G quattro (atta
 [theo-kd1cb3f15]
 theo: Sviluppo e preparazione dell’arrocco.
 
-[theo-kc0f751c9]
-zeigt: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Ah6.
-theo: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Alfiere H sei.
+[theo-k69a5fb81]
+zeigt: La donna difende l’alfiere e3 e libera la strada per l’arrocco lungo.
+theo: La donna difende l’alfiere E tre e libera la strada per l’arrocco lungo.
 
 [theo-k0d36bc64]
 theo: Il re nero si mette al sicuro – sull’ala di re.
@@ -10805,9 +10807,9 @@ theo: La torre va sulla colonna e: sostiene E quattro e la futura spinta D quatt
 zeigt: Un’importante mossa profilattica: il Nero crea la casa di ritirata a7 per l’alfiere c5. Senza a6 il Bianco potrebbe scacciare l’alfiere con b4 o d4 e guadagnare tempo.
 theo: Un’importante mossa profilattica: il Nero crea la casa di ritirata A sette per l’alfiere C cinque. Senza A sei il Bianco potrebbe scacciare l’alfiere con B quattro o D quattro e guadagnare tempo.
 
-[theo-k8d9bcafc]
-zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 è al riparo da …d5 e …Ca5, ma punta sempre su f7.
-theo: Anche il Bianco ritira il suo alfiere per prudenza. In B tre è al riparo da D cinque e Cavallo A cinque, ma punta sempre su F sette.
+[theo-k6bac12cc]
+zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 punta sempre su f7. Se arriva …Ca5, grazie a c3 ha la casa c2.
+theo: Anche il Bianco ritira il suo alfiere per prudenza. In B tre punta sempre su F sette. Se arriva Cavallo A cinque, grazie a C tre ha la casa C due.
 
 [theo-ke3b26705]
 zeigt: L’alfiere esce dalla linea di tiro di d4 e b4, ma resta sulla sua diagonale verso f2. Molto tipico: alfiere in b3 contro alfiere in a7.
@@ -10837,9 +10839,9 @@ theo: Il Nero rifiuta e sostiene D cinque saldamente. Svantaggio: l’alfiere C 
 zeigt: Il Bianco aumenta la pressione su d5.
 theo: Il Bianco aumenta la pressione su D cinque.
 
-[theo-kb8d9d401]
-zeigt: Il Nero difende d5 una seconda volta e intanto sviluppa.
-theo: Il Nero difende D cinque una seconda volta e intanto sviluppa.
+[theo-kca230556]
+zeigt: Il Nero difende d5 ancora una volta e intanto sviluppa.
+theo: Il Nero difende D cinque ancora una volta e intanto sviluppa.
 
 [theo-k6dbbe036]
 zeigt: L’alfiere inchioda il cavallo f6 alla donna. Così il cavallo difende d5 solo in parte – pressione indiretta su d5.
@@ -10859,8 +10861,9 @@ theo: Sviluppo, controllo di E cinque.
 [theo-kb9d2f8a9]
 theo: Il Nero pone la domanda all’alfiere: cambiare o ritirarsi? Intanto il re ottiene una via di fuga contro futuri matti sull’ultima traversa.
 
-[theo-kaec241bb]
-theo: Il Bianco mantiene l’inchiodatura.
+[theo-k62799505]
+zeigt: Il Bianco conserva l’alfiere e la pressione su f6.
+theo: Il Bianco conserva l’alfiere e la pressione su F sei.
 
 [theo-k4e57ae58]
 zeigt: Variante Tartakower: il Nero risolve il suo problema principale. L’alfiere c8 entra in gioco via b7 e punta al centro. Più tardi il Nero spesso si libera con …c5.
@@ -11142,8 +11145,8 @@ theo: Re esposto
 [theo-k34688f69]
 theo: Piano di apertura
 
-[theo-kcf0cf863]
-theo: Finale di torri
+[theo-k9722b854]
+theo: Torre e pedone passato
 
 [theo-k12b4c7c1]
 theo: Sacrificio
@@ -11175,8 +11178,8 @@ theo: Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bordo?
 [theo-ka533ebe8]
 theo: Il tuo pezzo è in gioco. In torneo il pezzo toccato va mosso, quindi decidi prima di prenderlo.
 
-[theo-k3e03242f]
-theo: Nota: Avvisa prima di aggiustare
+[theo-k3515fde0]
+theo: Nota: Se vuoi solo sistemare un pezzo, dillo prima.
 
 [theo-k196b9ff4]
 zeigt: Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
@@ -11186,8 +11189,8 @@ theo: Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattro 
 zeigt: Hai visto la minaccia su e5. La tua mossa difende il pedone oppure attacca e4.
 theo: Hai visto la minaccia su E cinque. La tua mossa difende il pedone oppure attacca E quattro.
 
-[theo-kc6581cab]
-theo: Nota: Un’inchiodatura può impedirla
+[theo-k16347c4d]
+theo: Nota: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [theo-k837b002b]
 zeigt: La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
@@ -11197,8 +11200,8 @@ theo: La tua donna attacca E cinque, F sette e H sette. Quale pedone è indifeso
 zeigt: Nessuno difende il pedone e5. La tua donna lo guadagna e dà anche scacco.
 theo: Nessuno difende il pedone E cinque. La tua donna lo guadagna e dà anche scacco.
 
-[theo-k8049835d]
-theo: Nota: Possono essere al sicuro
+[theo-k84606b1b]
+theo: Nota: Un pezzo indifeso non è sempre in pericolo.
 
 [theo-ka5a75370]
 zeigt: Attacca il pedone in d5 con un tuo pedone.
@@ -11208,8 +11211,8 @@ theo: Attacca il pedone in D cinque con un tuo pedone.
 zeigt: Il tuo pedone attacca d5. Ora il Nero deve occuparsi del centro.
 theo: Il tuo pedone attacca D cinque. Ora il Nero deve occuparsi del centro.
 
-[theo-k104362a5]
-theo: Nota: Conta la pressione da lontano
+[theo-k01b64fae]
+theo: Nota: Anche i pezzi lontani possono premere sul centro.
 
 [theo-kb6a03166]
 theo: Metti in gioco un altro pezzo minore verso il centro.
@@ -11217,8 +11220,8 @@ theo: Metti in gioco un altro pezzo minore verso il centro.
 [theo-k592f8aba]
 theo: Ora hai due pezzi in gioco. Un attacco con un solo pezzo si respinge facilmente.
 
-[theo-ka41d04ad]
-theo: Nota: Sfrutta una vittoria immediata
+[theo-ka43b0a15]
+theo: Nota: Se puoi vincere subito qualcosa, fallo.
 
 [theo-k9521b983]
 zeigt: Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
@@ -11227,8 +11230,8 @@ theo: Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore vers
 [theo-kdd761e7f]
 theo: Ora hai sviluppato due pezzi. Muovere ancora il cavallo ti avrebbe tolto questo progresso.
 
-[theo-ke9160dcb]
-theo: Nota: Salva un pezzo attaccato
+[theo-ke44f8ab8]
+theo: Nota: Se il pezzo è attaccato, può muovere ancora.
 
 [theo-k2f2c12dd]
 zeigt: La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
@@ -11238,8 +11241,8 @@ theo: La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavallo 
 zeigt: Qui né d4, né Cf3, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 theo: Qui né D quattro, né Cavallo F tre, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 
-[theo-k0309e635]
-theo: Nota: Ripresa nella scandinava
+[theo-k4aabba39]
+theo: Nota: Nella difesa scandinava la donna riprende presto. Va bene così.
 
 [theo-kb5313a1e]
 theo: Quale mossa mette al sicuro il tuo re?
@@ -11247,8 +11250,8 @@ theo: Quale mossa mette al sicuro il tuo re?
 [theo-kb6c90388]
 theo: Il re sta dietro i suoi pedoni. Con la stessa mossa anche la torre si avvicina al gioco.
 
-[theo-kddcb34f6]
-theo: Nota: Controlla gli attacchi sul lato scelto
+[theo-kca79c4c1]
+theo: Nota: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [theo-kc14b069f]
 zeigt: Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
@@ -11258,8 +11261,8 @@ theo: Metti un cavallo in modo che attacchi due delle case D quattro, E quattro,
 zeigt: Da qui il cavallo controlla due case centrali. In a3 o h3 non ne raggiungerebbe nessuna.
 theo: Da qui il cavallo controlla due case centrali. In A tre o H tre non ne raggiungerebbe nessuna.
 
-[theo-k9ca4390a]
-theo: Nota: Al bordo può esserci una forchetta
+[theo-k5ae3e269]
+theo: Nota: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [theo-k90ebb810]
 theo: Non restano quasi pezzi. Porta avanti il re.
@@ -11267,8 +11270,8 @@ theo: Non restano quasi pezzi. Porta avanti il re.
 [theo-kb191e7ce]
 theo: Il re ora aiuta e può scortare il pedone. Il Nero non ha più pezzi per dargli matto.
 
-[theo-k523b7376]
-theo: Nota: Attenzione al matto con pezzi pesanti
+[theo-ked682fb1]
+theo: Nota: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [theo-k053b0f3b]
 theo: Il re è al bordo. Dagli matto in una mossa.
@@ -11277,8 +11280,8 @@ theo: Il re è al bordo. Dagli matto in una mossa.
 zeigt: La torre dà scacco sull’ottava traversa. Il tuo re in g6 controlla g7 e h7: nessuna fuga.
 theo: La torre dà scacco sull’ottava traversa. Il tuo re in G sei controlla G sette e H sette: nessuna fuga.
 
-[theo-kc4333c5a]
-theo: Nota: Evita lo stallo
+[theo-k9abe0ef1]
+theo: Nota: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [theo-kf8e79475]
 theo: Guarda prima tutti gli scacchi. Quale dà matto?
@@ -11287,8 +11290,8 @@ theo: Guarda prima tutti gli scacchi. Quale dà matto?
 zeigt: La donna cattura in f7 e dà matto. L’alfiere in c4 la protegge, quindi il re non può prenderla.
 theo: La donna cattura in F sette e dà matto. L’alfiere in C quattro la protegge, quindi il re non può prenderla.
 
-[theo-k44afa3b9]
-theo: Nota: Una mossa tranquilla può vincere
+[theo-k963911e3]
+theo: Nota: A volte vince anche una mossa molto tranquilla.
 
 [theo-k8932d6e7]
 zeigt: Il Bianco ha catturato in d5. Riprendi subito il pedone.
@@ -11298,8 +11301,8 @@ theo: Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
 zeigt: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cc3 la donna deve muovere ancora.
 theo: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cavallo C tre la donna deve muovere ancora.
 
-[theo-k87b68c02]
-theo: Nota: Attenzione alle intermedie
+[theo-kc214e3c8]
+theo: Nota: Una mossa intermedia può cambiare tutto il calcolo.
 
 [theo-kd4caee3e]
 theo: Quale cavallo sviluppi senza metterlo al bordo?
@@ -11307,8 +11310,8 @@ theo: Quale cavallo sviluppi senza metterlo al bordo?
 [theo-kb77b0726]
 theo: Il cavallo è in gioco. Avanza lentamente, quindi conviene partire presto.
 
-[theo-k5a4af67a]
-theo: Nota: Un alfiere può avere una minaccia urgente
+[theo-ka5cdef6b]
+theo: Nota: Se il tuo alfiere minaccia qualcosa, può muovere per primo.
 
 [theo-k3b7205f7]
 theo: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
@@ -11316,8 +11319,8 @@ theo: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
 [theo-k2fd52739]
 theo: C’è un pezzo in più in gioco. I pedoni non tornano indietro: ogni spinta richiede un buon motivo.
 
-[theo-k0ab0d1a9]
-theo: Nota: I gambetti possono giustificarle
+[theo-kaa89b9d5]
+theo: Nota: In alcune aperture una mossa di pedone precoce fa parte del piano.
 
 [theo-k4a5c4dc6]
 zeigt: Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
@@ -11326,8 +11329,8 @@ theo: Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
 [theo-ka07bddfc]
 theo: Un altro pezzo aiuta. I tre pedoni davanti al re restano uniti e non lasciano varchi.
 
-[theo-kf8382def]
-theo: Nota: Crea una via di fuga se serve
+[theo-kbfffc9ba]
+theo: Nota: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [theo-kb577e14c]
 theo: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
@@ -11335,8 +11338,8 @@ theo: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
 [theo-k4ea517a1]
 theo: Ora le torri si proteggono a vicenda. Ognuna può occupare una colonna centrale.
 
-[theo-kc46e0831]
-theo: Nota: Rispondi alle minacce urgenti
+[theo-kcfa7bdd6]
+theo: Nota: Se l’avversario minaccia qualcosa, viene prima quello.
 
 [theo-k7bc5763d]
 theo: Metti la torre su una colonna senza pedoni.
@@ -11344,8 +11347,8 @@ theo: Metti la torre su una colonna senza pedoni.
 [theo-kc183ae5c]
 theo: Nessun pedone blocca la torre. Ora agisce fino in fondo alla posizione avversaria.
 
-[theo-kc6d08e03]
-theo: Nota: Una semiaperta può offrire un obiettivo
+[theo-k6e23ccdf]
+theo: Nota: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [theo-k986ccac2]
 theo: Hai un cavallo in più. Cambia ora le torri.
@@ -11353,8 +11356,8 @@ theo: Hai un cavallo in più. Cambia ora le torri.
 [theo-kcd032a32]
 theo: Il Nero riprende, le torri spariscono e il cavallo resta. Meno pezzi ci sono, più conta.
 
-[theo-kf9c6da30]
-theo: Nota: Evita un finale patto
+[theo-kc1d85d84]
+theo: Nota: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [theo-kc5c406ee]
 zeigt: Metti un cavallo in modo che difenda la casa h2.
@@ -11364,8 +11367,8 @@ theo: Metti un cavallo in modo che difenda la casa H due.
 zeigt: Da f3 il cavallo controlla h2. Dopo l’arrocco corto protegge lì il tuo re.
 theo: Da F tre il cavallo controlla H due. Dopo l’arrocco corto protegge lì il tuo re.
 
-[theo-kcfc5f405]
-theo: Nota: Se inchiodato può non poter catturare
+[theo-k40b648ca]
+theo: Nota: Se il cavallo è inchiodato, non difende davvero il pedone.
 
 [theo-k73182115]
 theo: Al tuo pedone passato manca una casa. Portalo a destinazione.
@@ -11373,8 +11376,8 @@ theo: Al tuo pedone passato manca una casa. Portalo a destinazione.
 [theo-kaa404de8]
 theo: Il tuo pedone è promosso. Il re nero era troppo lontano per fermarlo.
 
-[theo-k0e9ff04f]
-theo: Nota: Calcola blocchi e corse
+[theo-k82a1ef84]
+theo: Nota: Conta prima se l’avversario è più veloce.
 
 [theo-ka64e4fbc]
 zeigt: Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
@@ -11384,92 +11387,92 @@ theo: Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
 zeigt: Il re è nel quadrato b4, e4, e1, b1. Se il pedone corre, lo raggiungi in tempo.
 theo: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone corre, lo raggiungi in tempo.
 
-[theo-k86a017b2]
-theo: Nota: Considera doppi passi e ostacoli
+[theo-kf7f59c84]
+theo: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [theo-k6fa20c97]
 theo: Controlla la minaccia avversaria
 
-[theo-k96f9cdc5]
-theo: Un’inchiodatura può impedirla
+[theo-ka420cb67]
+theo: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [theo-k253ae407]
 theo: Controlla i pezzi indifesi
 
-[theo-k862b5c1f]
-theo: Possono essere al sicuro
+[theo-k8ad62be1]
+theo: Un pezzo indifeso non è sempre in pericolo.
 
 [theo-k95b1b866]
 theo: Cerca le mosse forzanti
 
-[theo-kb2e9fcab]
-theo: Una mossa tranquilla può vincere
+[theo-k55722ab5]
+theo: A volte vince anche una mossa molto tranquilla.
 
 [theo-k5253d27b]
 theo: Arrocca presto
 
-[theo-k33cb1ef0]
-theo: Controlla gli attacchi sul lato scelto
+[theo-kc1600fc7]
+theo: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [theo-k1766d168]
 theo: Calcola tutto il cambio
 
-[theo-k9b77e0a0]
-theo: Attenzione alle intermedie
+[theo-kb31d067a]
+theo: Una mossa intermedia può cambiare tutto il calcolo.
 
 [theo-kef04615d]
 theo: Centralizza i cavalli
 
-[theo-kdc040a68]
-theo: Al bordo può esserci una forchetta
+[theo-k7d5ea99b]
+theo: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [theo-kb7926697]
 theo: Mantieni lo scudo di pedoni
 
-[theo-kbb5343c9]
-theo: Crea una via di fuga se serve
+[theo-k05ac0d1c]
+theo: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [theo-k0c0080ac]
 theo: Attiva il re nel finale
 
-[theo-k077c4c00]
-theo: Attenzione al matto con pezzi pesanti
+[theo-k2271a71b]
+theo: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [theo-k7bc287a9]
 theo: Usa la regola del quadrato
 
-[theo-k238e9820]
-theo: Considera doppi passi e ostacoli
+[theo-k10fa0a7a]
+theo: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [theo-kaba24ddc]
 theo: Spingi il re al bordo
 
-[theo-kec961424]
-theo: Evita lo stallo
+[theo-k0e450acb]
+theo: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [theo-k8cfcbae9]
 theo: Torri sulle colonne aperte
 
-[theo-kc6c23075]
-theo: Una semiaperta può offrire un obiettivo
+[theo-k14056b1d]
+theo: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [theo-ka555c12f]
 theo: Avanza i pedoni passati
 
-[theo-ke163fff5]
-theo: Calcola blocchi e corse
+[theo-k00bbef3e]
+theo: Conta prima se l’avversario è più veloce.
 
 [theo-kfbb51ee1]
 theo: Controlla il centro
 
-[theo-kac0f315f]
-theo: Conta la pressione da lontano
+[theo-kebd8d4cc]
+theo: Anche i pezzi lontani possono premere sul centro.
 
 [theo-kf5231647]
 theo: Semplifica in vantaggio
 
-[theo-kb525c89e]
-theo: Evita un finale patto
+[theo-k5659482e]
+theo: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [theo-kfafbd029]
 theo: A corto di tempo
@@ -11829,9 +11832,9 @@ theo: Italiana: Maestri italiani del XVI e XVII secolo – soprattutto Gioachino
 zeigt: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con d3 (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 theo: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con D tre (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 
-[theo-k9a233941]
-zeigt: Nero: La risposta 3…Ac5 non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
-theo: Nero: La risposta Alfiere C cinque non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
+[theo-kf1c857c1]
+zeigt: Nero: 3…Ac5 si chiama Giuoco Piano; se il Nero gioca invece 3…Cf6, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
+theo: Nero: Alfiere C cinque si chiama Giuoco Piano; se il Nero gioca invece Cavallo F sei, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
 
 [theo-kc756cc3b]
 theo: Gambetto viene dall’italiano «gambetto» – fare lo sgambetto. Il senso: offri materiale per ottenere altro (tempo, centro, attacco).
@@ -11922,9 +11925,9 @@ fridolin: Il Bianco riprende. Il cavallo sta forte al centro.
 zeigt: Sviluppo con attacco a e4 – il Bianco deve difendere il pedone.
 fridolin: Sviluppo con attacco a E quattro – il Bianco deve difendere il pedone.
 
-[fridolin-k8f03028d]
-zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già quattro pezzi al centro.
-fridolin: Il Bianco difende E quattro e intanto sviluppa. Ha già quattro pezzi al centro.
+[fridolin-kabe3ad56]
+zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
+fridolin: Il Bianco difende E quattro e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
 
 [fridolin-kfdd125a7]
 zeigt: La famosa mossa Najdorf. Toglie la casa b5 a cavallo e alfiere, prepara …b5 (contrattacco sull’ala di donna) e lascia aperto se poi verrà …e5 o …e6.
@@ -11938,9 +11941,9 @@ fridolin: Attacco inglese: l’alfiere difende D quattro. Il piano è F tre, Don
 zeigt: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa d5 diventa un buco e il pedone d6 arretrato. È il conflitto di fondo di questa variante.
 fridolin: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa D cinque diventa un buco e il pedone D sei arretrato. È il conflitto di fondo di questa variante.
 
-[fridolin-k94302485]
-zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 verrebbe semplicemente catturato.)
-fridolin: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque verrebbe semplicemente catturato.)
+[fridolin-ka4a9c096]
+zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 l’alfiere c8 lo cambierebbe.)
+fridolin: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque l’alfiere C otto lo cambierebbe.)
 
 [fridolin-k8e4a1518]
 zeigt: Il Nero sviluppa l’alfiere proprio dove sorveglia il buco d5. Ricorda: chi controlla d5 controlla questa variante.
@@ -11953,9 +11956,9 @@ fridolin: Una mossa versatile: sostiene E quattro, impedisce Cavallo G quattro (
 [fridolin-k1ff45ff0]
 fridolin: Sviluppo e preparazione dell’arrocco.
 
-[fridolin-kd74ae010]
-zeigt: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Ah6.
-fridolin: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Alfiere H sei.
+[fridolin-k7c1e45ca]
+zeigt: La donna difende l’alfiere e3 e libera la strada per l’arrocco lungo.
+fridolin: La donna difende l’alfiere E tre e libera la strada per l’arrocco lungo.
 
 [fridolin-k960d46a1]
 fridolin: Il re nero si mette al sicuro – sull’ala di re.
@@ -12089,9 +12092,9 @@ fridolin: La torre va sulla colonna e: sostiene E quattro e la futura spinta D q
 zeigt: Un’importante mossa profilattica: il Nero crea la casa di ritirata a7 per l’alfiere c5. Senza a6 il Bianco potrebbe scacciare l’alfiere con b4 o d4 e guadagnare tempo.
 fridolin: Un’importante mossa profilattica: il Nero crea la casa di ritirata A sette per l’alfiere C cinque. Senza A sei il Bianco potrebbe scacciare l’alfiere con B quattro o D quattro e guadagnare tempo.
 
-[fridolin-k8ef1f8d1]
-zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 è al riparo da …d5 e …Ca5, ma punta sempre su f7.
-fridolin: Anche il Bianco ritira il suo alfiere per prudenza. In B tre è al riparo da D cinque e Cavallo A cinque, ma punta sempre su F sette.
+[fridolin-k04462c57]
+zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 punta sempre su f7. Se arriva …Ca5, grazie a c3 ha la casa c2.
+fridolin: Anche il Bianco ritira il suo alfiere per prudenza. In B tre punta sempre su F sette. Se arriva Cavallo A cinque, grazie a C tre ha la casa C due.
 
 [fridolin-kbc35deb6]
 zeigt: L’alfiere esce dalla linea di tiro di d4 e b4, ma resta sulla sua diagonale verso f2. Molto tipico: alfiere in b3 contro alfiere in a7.
@@ -12121,9 +12124,9 @@ fridolin: Il Nero rifiuta e sostiene D cinque saldamente. Svantaggio: l’alfier
 zeigt: Il Bianco aumenta la pressione su d5.
 fridolin: Il Bianco aumenta la pressione su D cinque.
 
-[fridolin-kffc70320]
-zeigt: Il Nero difende d5 una seconda volta e intanto sviluppa.
-fridolin: Il Nero difende D cinque una seconda volta e intanto sviluppa.
+[fridolin-k131993b5]
+zeigt: Il Nero difende d5 ancora una volta e intanto sviluppa.
+fridolin: Il Nero difende D cinque ancora una volta e intanto sviluppa.
 
 [fridolin-kac676b6d]
 zeigt: L’alfiere inchioda il cavallo f6 alla donna. Così il cavallo difende d5 solo in parte – pressione indiretta su d5.
@@ -12143,8 +12146,9 @@ fridolin: Sviluppo, controllo di E cinque.
 [fridolin-k30b854d6]
 fridolin: Il Nero pone la domanda all’alfiere: cambiare o ritirarsi? Intanto il re ottiene una via di fuga contro futuri matti sull’ultima traversa.
 
-[fridolin-k5a003ef0]
-fridolin: Il Bianco mantiene l’inchiodatura.
+[fridolin-k8f9277c0]
+zeigt: Il Bianco conserva l’alfiere e la pressione su f6.
+fridolin: Il Bianco conserva l’alfiere e la pressione su F sei.
 
 [fridolin-ke6f63693]
 zeigt: Variante Tartakower: il Nero risolve il suo problema principale. L’alfiere c8 entra in gioco via b7 e punta al centro. Più tardi il Nero spesso si libera con …c5.
@@ -12426,8 +12430,8 @@ fridolin: Re esposto
 [fridolin-k30cb017c]
 fridolin: Piano di apertura
 
-[fridolin-kdc767492]
-fridolin: Finale di torri
+[fridolin-kadb2f4df]
+fridolin: Torre e pedone passato
 
 [fridolin-kddbd14a6]
 fridolin: Sacrificio
@@ -12459,8 +12463,8 @@ fridolin: Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bo
 [fridolin-kd4400217]
 fridolin: Il tuo pezzo è in gioco. In torneo il pezzo toccato va mosso, quindi decidi prima di prenderlo.
 
-[fridolin-kd3a36630]
-fridolin: Nota: Avvisa prima di aggiustare
+[fridolin-k4429c9f1]
+fridolin: Nota: Se vuoi solo sistemare un pezzo, dillo prima.
 
 [fridolin-k544b98d7]
 zeigt: Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
@@ -12470,8 +12474,8 @@ fridolin: Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quat
 zeigt: Hai visto la minaccia su e5. La tua mossa difende il pedone oppure attacca e4.
 fridolin: Hai visto la minaccia su E cinque. La tua mossa difende il pedone oppure attacca E quattro.
 
-[fridolin-k8c8a917c]
-fridolin: Nota: Un’inchiodatura può impedirla
+[fridolin-kc0d76624]
+fridolin: Nota: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [fridolin-kbd656eac]
 zeigt: La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
@@ -12481,8 +12485,8 @@ fridolin: La tua donna attacca E cinque, F sette e H sette. Quale pedone è indi
 zeigt: Nessuno difende il pedone e5. La tua donna lo guadagna e dà anche scacco.
 fridolin: Nessuno difende il pedone E cinque. La tua donna lo guadagna e dà anche scacco.
 
-[fridolin-kb5697ee2]
-fridolin: Nota: Possono essere al sicuro
+[fridolin-k9fc8c060]
+fridolin: Nota: Un pezzo indifeso non è sempre in pericolo.
 
 [fridolin-k31dad191]
 zeigt: Attacca il pedone in d5 con un tuo pedone.
@@ -12492,8 +12496,8 @@ fridolin: Attacca il pedone in D cinque con un tuo pedone.
 zeigt: Il tuo pedone attacca d5. Ora il Nero deve occuparsi del centro.
 fridolin: Il tuo pedone attacca D cinque. Ora il Nero deve occuparsi del centro.
 
-[fridolin-k046acb70]
-fridolin: Nota: Conta la pressione da lontano
+[fridolin-k931c2ddb]
+fridolin: Nota: Anche i pezzi lontani possono premere sul centro.
 
 [fridolin-kd843ece3]
 fridolin: Metti in gioco un altro pezzo minore verso il centro.
@@ -12501,8 +12505,8 @@ fridolin: Metti in gioco un altro pezzo minore verso il centro.
 [fridolin-k94b2f6ed]
 fridolin: Ora hai due pezzi in gioco. Un attacco con un solo pezzo si respinge facilmente.
 
-[fridolin-k32974aca]
-fridolin: Nota: Sfrutta una vittoria immediata
+[fridolin-k141e5d1c]
+fridolin: Nota: Se puoi vincere subito qualcosa, fallo.
 
 [fridolin-kaa94469c]
 zeigt: Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
@@ -12511,8 +12515,8 @@ fridolin: Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore 
 [fridolin-k552c275c]
 fridolin: Ora hai sviluppato due pezzi. Muovere ancora il cavallo ti avrebbe tolto questo progresso.
 
-[fridolin-k5a10f6c8]
-fridolin: Nota: Salva un pezzo attaccato
+[fridolin-k4bacb693]
+fridolin: Nota: Se il pezzo è attaccato, può muovere ancora.
 
 [fridolin-k111ef452]
 zeigt: La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
@@ -12522,8 +12526,8 @@ fridolin: La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cava
 zeigt: Qui né d4, né Cf3, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 fridolin: Qui né D quattro, né Cavallo F tre, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 
-[fridolin-kcfc53cae]
-fridolin: Nota: Ripresa nella scandinava
+[fridolin-k6f3e73ce]
+fridolin: Nota: Nella difesa scandinava la donna riprende presto. Va bene così.
 
 [fridolin-k150a2e81]
 fridolin: Quale mossa mette al sicuro il tuo re?
@@ -12531,8 +12535,8 @@ fridolin: Quale mossa mette al sicuro il tuo re?
 [fridolin-k4889bd6f]
 fridolin: Il re sta dietro i suoi pedoni. Con la stessa mossa anche la torre si avvicina al gioco.
 
-[fridolin-k6c67c4cd]
-fridolin: Nota: Controlla gli attacchi sul lato scelto
+[fridolin-k4b866e2a]
+fridolin: Nota: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [fridolin-k0a29c1ec]
 zeigt: Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
@@ -12542,8 +12546,8 @@ fridolin: Metti un cavallo in modo che attacchi due delle case D quattro, E quat
 zeigt: Da qui il cavallo controlla due case centrali. In a3 o h3 non ne raggiungerebbe nessuna.
 fridolin: Da qui il cavallo controlla due case centrali. In A tre o H tre non ne raggiungerebbe nessuna.
 
-[fridolin-k5b084cf3]
-fridolin: Nota: Al bordo può esserci una forchetta
+[fridolin-kfed8c494]
+fridolin: Nota: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [fridolin-kb8cb51d7]
 fridolin: Non restano quasi pezzi. Porta avanti il re.
@@ -12551,8 +12555,8 @@ fridolin: Non restano quasi pezzi. Porta avanti il re.
 [fridolin-kd335366d]
 fridolin: Il re ora aiuta e può scortare il pedone. Il Nero non ha più pezzi per dargli matto.
 
-[fridolin-k7dc29863]
-fridolin: Nota: Attenzione al matto con pezzi pesanti
+[fridolin-kb0365fe4]
+fridolin: Nota: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [fridolin-kd7b2d418]
 fridolin: Il re è al bordo. Dagli matto in una mossa.
@@ -12561,8 +12565,8 @@ fridolin: Il re è al bordo. Dagli matto in una mossa.
 zeigt: La torre dà scacco sull’ottava traversa. Il tuo re in g6 controlla g7 e h7: nessuna fuga.
 fridolin: La torre dà scacco sull’ottava traversa. Il tuo re in G sei controlla G sette e H sette: nessuna fuga.
 
-[fridolin-kcd700d03]
-fridolin: Nota: Evita lo stallo
+[fridolin-kd3e511a6]
+fridolin: Nota: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [fridolin-kd79f7bb2]
 fridolin: Guarda prima tutti gli scacchi. Quale dà matto?
@@ -12571,8 +12575,8 @@ fridolin: Guarda prima tutti gli scacchi. Quale dà matto?
 zeigt: La donna cattura in f7 e dà matto. L’alfiere in c4 la protegge, quindi il re non può prenderla.
 fridolin: La donna cattura in F sette e dà matto. L’alfiere in C quattro la protegge, quindi il re non può prenderla.
 
-[fridolin-kfac88e10]
-fridolin: Nota: Una mossa tranquilla può vincere
+[fridolin-k9714ab3a]
+fridolin: Nota: A volte vince anche una mossa molto tranquilla.
 
 [fridolin-kf5027f06]
 zeigt: Il Bianco ha catturato in d5. Riprendi subito il pedone.
@@ -12582,8 +12586,8 @@ fridolin: Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
 zeigt: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cc3 la donna deve muovere ancora.
 fridolin: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cavallo C tre la donna deve muovere ancora.
 
-[fridolin-k1febfdbd]
-fridolin: Nota: Attenzione alle intermedie
+[fridolin-kbcd6c8ff]
+fridolin: Nota: Una mossa intermedia può cambiare tutto il calcolo.
 
 [fridolin-k39d98fd7]
 fridolin: Quale cavallo sviluppi senza metterlo al bordo?
@@ -12591,8 +12595,8 @@ fridolin: Quale cavallo sviluppi senza metterlo al bordo?
 [fridolin-kc3f07df5]
 fridolin: Il cavallo è in gioco. Avanza lentamente, quindi conviene partire presto.
 
-[fridolin-k721cf94d]
-fridolin: Nota: Un alfiere può avere una minaccia urgente
+[fridolin-k265ad47c]
+fridolin: Nota: Se il tuo alfiere minaccia qualcosa, può muovere per primo.
 
 [fridolin-kd6d65472]
 fridolin: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
@@ -12600,8 +12604,8 @@ fridolin: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
 [fridolin-k3be09d58]
 fridolin: C’è un pezzo in più in gioco. I pedoni non tornano indietro: ogni spinta richiede un buon motivo.
 
-[fridolin-ka8be04c2]
-fridolin: Nota: I gambetti possono giustificarle
+[fridolin-k85bd3f5e]
+fridolin: Nota: In alcune aperture una mossa di pedone precoce fa parte del piano.
 
 [fridolin-k2c4a9207]
 zeigt: Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
@@ -12610,8 +12614,8 @@ fridolin: Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
 [fridolin-k1e957089]
 fridolin: Un altro pezzo aiuta. I tre pedoni davanti al re restano uniti e non lasciano varchi.
 
-[fridolin-k48dea27a]
-fridolin: Nota: Crea una via di fuga se serve
+[fridolin-k9c9a0fb1]
+fridolin: Nota: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [fridolin-k18d9b887]
 fridolin: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
@@ -12619,8 +12623,8 @@ fridolin: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
 [fridolin-ke93ff212]
 fridolin: Ora le torri si proteggono a vicenda. Ognuna può occupare una colonna centrale.
 
-[fridolin-k53913a84]
-fridolin: Nota: Rispondi alle minacce urgenti
+[fridolin-k59d23f39]
+fridolin: Nota: Se l’avversario minaccia qualcosa, viene prima quello.
 
 [fridolin-k833ed290]
 fridolin: Metti la torre su una colonna senza pedoni.
@@ -12628,8 +12632,8 @@ fridolin: Metti la torre su una colonna senza pedoni.
 [fridolin-k45019c9f]
 fridolin: Nessun pedone blocca la torre. Ora agisce fino in fondo alla posizione avversaria.
 
-[fridolin-k21a9fa3c]
-fridolin: Nota: Una semiaperta può offrire un obiettivo
+[fridolin-kd00b7ea8]
+fridolin: Nota: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [fridolin-k42023829]
 fridolin: Hai un cavallo in più. Cambia ora le torri.
@@ -12637,8 +12641,8 @@ fridolin: Hai un cavallo in più. Cambia ora le torri.
 [fridolin-kdc05b1f3]
 fridolin: Il Nero riprende, le torri spariscono e il cavallo resta. Meno pezzi ci sono, più conta.
 
-[fridolin-kf73f82a9]
-fridolin: Nota: Evita un finale patto
+[fridolin-k21500d35]
+fridolin: Nota: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [fridolin-k9c4bcfaf]
 zeigt: Metti un cavallo in modo che difenda la casa h2.
@@ -12648,8 +12652,8 @@ fridolin: Metti un cavallo in modo che difenda la casa H due.
 zeigt: Da f3 il cavallo controlla h2. Dopo l’arrocco corto protegge lì il tuo re.
 fridolin: Da F tre il cavallo controlla H due. Dopo l’arrocco corto protegge lì il tuo re.
 
-[fridolin-k7c5dc8de]
-fridolin: Nota: Se inchiodato può non poter catturare
+[fridolin-k7b757b7f]
+fridolin: Nota: Se il cavallo è inchiodato, non difende davvero il pedone.
 
 [fridolin-k7e02b04c]
 fridolin: Al tuo pedone passato manca una casa. Portalo a destinazione.
@@ -12657,8 +12661,8 @@ fridolin: Al tuo pedone passato manca una casa. Portalo a destinazione.
 [fridolin-ke5dc111b]
 fridolin: Il tuo pedone è promosso. Il re nero era troppo lontano per fermarlo.
 
-[fridolin-k0280bb8a]
-fridolin: Nota: Calcola blocchi e corse
+[fridolin-k5918ccb5]
+fridolin: Nota: Conta prima se l’avversario è più veloce.
 
 [fridolin-kc3e26c89]
 zeigt: Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
@@ -12668,92 +12672,92 @@ fridolin: Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re
 zeigt: Il re è nel quadrato b4, e4, e1, b1. Se il pedone corre, lo raggiungi in tempo.
 fridolin: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone corre, lo raggiungi in tempo.
 
-[fridolin-k928b571d]
-fridolin: Nota: Considera doppi passi e ostacoli
+[fridolin-k93145763]
+fridolin: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [fridolin-k02d9a2f4]
 fridolin: Controlla la minaccia avversaria
 
-[fridolin-k931a5f06]
-fridolin: Un’inchiodatura può impedirla
+[fridolin-k1f4d5a7e]
+fridolin: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [fridolin-kf791bfd8]
 fridolin: Controlla i pezzi indifesi
 
-[fridolin-k90a7669c]
-fridolin: Possono essere al sicuro
+[fridolin-kd4a37e0e]
+fridolin: Un pezzo indifeso non è sempre in pericolo.
 
 [fridolin-k923e82df]
 fridolin: Cerca le mosse forzanti
 
-[fridolin-kcadc7be2]
-fridolin: Una mossa tranquilla può vincere
+[fridolin-k5531f484]
+fridolin: A volte vince anche una mossa molto tranquilla.
 
 [fridolin-k7b3606f4]
 fridolin: Arrocca presto
 
-[fridolin-k0b247777]
-fridolin: Controlla gli attacchi sul lato scelto
+[fridolin-k136239f8]
+fridolin: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [fridolin-k78150405]
 fridolin: Calcola tutto il cambio
 
-[fridolin-k78aa0a23]
-fridolin: Attenzione alle intermedie
+[fridolin-kc4ae51c9]
+fridolin: Una mossa intermedia può cambiare tutto il calcolo.
 
 [fridolin-k754628c4]
 fridolin: Centralizza i cavalli
 
-[fridolin-kc4d509f1]
-fridolin: Al bordo può esserci una forchetta
+[fridolin-k95e393b6]
+fridolin: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [fridolin-kf0f4af76]
 fridolin: Mantieni lo scudo di pedoni
 
-[fridolin-k1b41e2ec]
-fridolin: Crea una via di fuga se serve
+[fridolin-k937a4d33]
+fridolin: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [fridolin-kf682c8fd]
 fridolin: Attiva il re nel finale
 
-[fridolin-k8f85627d]
-fridolin: Attenzione al matto con pezzi pesanti
+[fridolin-k7631fa4e]
+fridolin: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [fridolin-kbac0089e]
 fridolin: Usa la regola del quadrato
 
-[fridolin-k5fc60743]
-fridolin: Considera doppi passi e ostacoli
+[fridolin-k59c8ed31]
+fridolin: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [fridolin-k2036c419]
 fridolin: Spingi il re al bordo
 
-[fridolin-kc913aaa5]
-fridolin: Evita lo stallo
+[fridolin-ke831e6b8]
+fridolin: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [fridolin-k3b95285e]
 fridolin: Torri sulle colonne aperte
 
-[fridolin-k31f7d4c6]
-fridolin: Una semiaperta può offrire un obiettivo
+[fridolin-kdf97ea7e]
+fridolin: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [fridolin-k9aa62b4e]
 fridolin: Avanza i pedoni passati
 
-[fridolin-k7c0a6778]
-fridolin: Calcola blocchi e corse
+[fridolin-k8817316f]
+fridolin: Conta prima se l’avversario è più veloce.
 
 [fridolin-k16b057d0]
 fridolin: Controlla il centro
 
-[fridolin-k779aa01a]
-fridolin: Conta la pressione da lontano
+[fridolin-k119681f1]
+fridolin: Anche i pezzi lontani possono premere sul centro.
 
 [fridolin-k29f302ca]
 fridolin: Semplifica in vantaggio
 
-[fridolin-kc78f1fbf]
-fridolin: Evita un finale patto
+[fridolin-k6e00167f]
+fridolin: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [fridolin-k1bd49586]
 fridolin: A corto di tempo
@@ -13113,9 +13117,9 @@ fridolin: Italiana: Maestri italiani del XVI e XVII secolo – soprattutto Gioac
 zeigt: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con d3 (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 fridolin: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con D tre (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 
-[fridolin-kba9bc7f0]
-zeigt: Nero: La risposta 3…Ac5 non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
-fridolin: Nero: La risposta Alfiere C cinque non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
+[fridolin-k2028f6e2]
+zeigt: Nero: 3…Ac5 si chiama Giuoco Piano; se il Nero gioca invece 3…Cf6, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
+fridolin: Nero: Alfiere C cinque si chiama Giuoco Piano; se il Nero gioca invece Cavallo F sei, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
 
 [fridolin-k0b3bba2e]
 fridolin: Gambetto viene dall’italiano «gambetto» – fare lo sgambetto. Il senso: offri materiale per ottenere altro (tempo, centro, attacco).
@@ -13206,9 +13210,9 @@ irina: Il Bianco riprende. Il cavallo sta forte al centro.
 zeigt: Sviluppo con attacco a e4 – il Bianco deve difendere il pedone.
 irina: Sviluppo con attacco a E quattro – il Bianco deve difendere il pedone.
 
-[irina-kd51e0f05]
-zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già quattro pezzi al centro.
-irina: Il Bianco difende E quattro e intanto sviluppa. Ha già quattro pezzi al centro.
+[irina-k831a0e5e]
+zeigt: Il Bianco difende e4 e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
+irina: Il Bianco difende E quattro e intanto sviluppa. Ha già entrambi i cavalli in gioco, il Nero solo uno.
 
 [irina-k0ace1eff]
 zeigt: La famosa mossa Najdorf. Toglie la casa b5 a cavallo e alfiere, prepara …b5 (contrattacco sull’ala di donna) e lascia aperto se poi verrà …e5 o …e6.
@@ -13222,9 +13226,9 @@ irina: Attacco inglese: l’alfiere difende D quattro. Il piano è F tre, Donna 
 zeigt: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa d5 diventa un buco e il pedone d6 arretrato. È il conflitto di fondo di questa variante.
 irina: Il Nero scaccia il cavallo con guadagno di tempo e conquista spazio. Il prezzo: la casa D cinque diventa un buco e il pedone D sei arretrato. È il conflitto di fondo di questa variante.
 
-[irina-k630e178d]
-zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 verrebbe semplicemente catturato.)
-irina: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque verrebbe semplicemente catturato.)
+[irina-k1a92399e]
+zeigt: Il cavallo si ritira. In b3 è al sicuro e controlla c5 e d4. (In f5 l’alfiere c8 lo cambierebbe.)
+irina: Il cavallo si ritira. In B tre è al sicuro e controlla C cinque e D quattro. (In F cinque l’alfiere C otto lo cambierebbe.)
 
 [irina-k9e884660]
 zeigt: Il Nero sviluppa l’alfiere proprio dove sorveglia il buco d5. Ricorda: chi controlla d5 controlla questa variante.
@@ -13237,9 +13241,9 @@ irina: Una mossa versatile: sostiene E quattro, impedisce Cavallo G quattro (att
 [irina-k283741a8]
 irina: Sviluppo e preparazione dell’arrocco.
 
-[irina-k76f843f8]
-zeigt: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Ah6.
-irina: La donna collega i pezzi, prepara l’arrocco lungo e più tardi può fare pressione con Alfiere H sei.
+[irina-kd8dc46d2]
+zeigt: La donna difende l’alfiere e3 e libera la strada per l’arrocco lungo.
+irina: La donna difende l’alfiere E tre e libera la strada per l’arrocco lungo.
 
 [irina-kee1d1e19]
 irina: Il re nero si mette al sicuro – sull’ala di re.
@@ -13373,9 +13377,9 @@ irina: La torre va sulla colonna e: sostiene E quattro e la futura spinta D quat
 zeigt: Un’importante mossa profilattica: il Nero crea la casa di ritirata a7 per l’alfiere c5. Senza a6 il Bianco potrebbe scacciare l’alfiere con b4 o d4 e guadagnare tempo.
 irina: Un’importante mossa profilattica: il Nero crea la casa di ritirata A sette per l’alfiere C cinque. Senza A sei il Bianco potrebbe scacciare l’alfiere con B quattro o D quattro e guadagnare tempo.
 
-[irina-k17772459]
-zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 è al riparo da …d5 e …Ca5, ma punta sempre su f7.
-irina: Anche il Bianco ritira il suo alfiere per prudenza. In B tre è al riparo da D cinque e Cavallo A cinque, ma punta sempre su F sette.
+[irina-kd6ffa8bf]
+zeigt: Anche il Bianco ritira il suo alfiere per prudenza. In b3 punta sempre su f7. Se arriva …Ca5, grazie a c3 ha la casa c2.
+irina: Anche il Bianco ritira il suo alfiere per prudenza. In B tre punta sempre su F sette. Se arriva Cavallo A cinque, grazie a C tre ha la casa C due.
 
 [irina-k43cc00fe]
 zeigt: L’alfiere esce dalla linea di tiro di d4 e b4, ma resta sulla sua diagonale verso f2. Molto tipico: alfiere in b3 contro alfiere in a7.
@@ -13405,9 +13409,9 @@ irina: Il Nero rifiuta e sostiene D cinque saldamente. Svantaggio: l’alfiere C
 zeigt: Il Bianco aumenta la pressione su d5.
 irina: Il Bianco aumenta la pressione su D cinque.
 
-[irina-k6a60b648]
-zeigt: Il Nero difende d5 una seconda volta e intanto sviluppa.
-irina: Il Nero difende D cinque una seconda volta e intanto sviluppa.
+[irina-ka7a562ed]
+zeigt: Il Nero difende d5 ancora una volta e intanto sviluppa.
+irina: Il Nero difende D cinque ancora una volta e intanto sviluppa.
 
 [irina-k0619c1d5]
 zeigt: L’alfiere inchioda il cavallo f6 alla donna. Così il cavallo difende d5 solo in parte – pressione indiretta su d5.
@@ -13427,8 +13431,9 @@ irina: Sviluppo, controllo di E cinque.
 [irina-kac1842ee]
 irina: Il Nero pone la domanda all’alfiere: cambiare o ritirarsi? Intanto il re ottiene una via di fuga contro futuri matti sull’ultima traversa.
 
-[irina-k26fb18d8]
-irina: Il Bianco mantiene l’inchiodatura.
+[irina-k0fa796e8]
+zeigt: Il Bianco conserva l’alfiere e la pressione su f6.
+irina: Il Bianco conserva l’alfiere e la pressione su F sei.
 
 [irina-k49ccb71b]
 zeigt: Variante Tartakower: il Nero risolve il suo problema principale. L’alfiere c8 entra in gioco via b7 e punta al centro. Più tardi il Nero spesso si libera con …c5.
@@ -13710,8 +13715,8 @@ irina: Re esposto
 [irina-k7e5a8944]
 irina: Piano di apertura
 
-[irina-k601d6b9a]
-irina: Finale di torri
+[irina-ka89a7c17]
+irina: Torre e pedone passato
 
 [irina-k16a2331e]
 irina: Sacrificio
@@ -13743,8 +13748,8 @@ irina: Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bordo
 [irina-k531da1bf]
 irina: Il tuo pezzo è in gioco. In torneo il pezzo toccato va mosso, quindi decidi prima di prenderlo.
 
-[irina-k332ccf68]
-irina: Nota: Avvisa prima di aggiustare
+[irina-k86ba1fd9]
+irina: Nota: Se vuoi solo sistemare un pezzo, dillo prima.
 
 [irina-kfb35a6bf]
 zeigt: Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
@@ -13754,8 +13759,8 @@ irina: Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattro
 zeigt: Hai visto la minaccia su e5. La tua mossa difende il pedone oppure attacca e4.
 irina: Hai visto la minaccia su E cinque. La tua mossa difende il pedone oppure attacca E quattro.
 
-[irina-ka19531d4]
-irina: Nota: Un’inchiodatura può impedirla
+[irina-ka10aa17c]
+irina: Nota: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [irina-ka41e9374]
 zeigt: La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
@@ -13765,8 +13770,8 @@ irina: La tua donna attacca E cinque, F sette e H sette. Quale pedone è indifes
 zeigt: Nessuno difende il pedone e5. La tua donna lo guadagna e dà anche scacco.
 irina: Nessuno difende il pedone E cinque. La tua donna lo guadagna e dà anche scacco.
 
-[irina-kba72af7a]
-irina: Nota: Possono essere al sicuro
+[irina-k6cb8f1a8]
+irina: Nota: Un pezzo indifeso non è sempre in pericolo.
 
 [irina-k52496729]
 zeigt: Attacca il pedone in d5 con un tuo pedone.
@@ -13776,8 +13781,8 @@ irina: Attacca il pedone in D cinque con un tuo pedone.
 zeigt: Il tuo pedone attacca d5. Ora il Nero deve occuparsi del centro.
 irina: Il tuo pedone attacca D cinque. Ora il Nero deve occuparsi del centro.
 
-[irina-k7c054f38]
-irina: Nota: Conta la pressione da lontano
+[irina-k28edaa53]
+irina: Nota: Anche i pezzi lontani possono premere sul centro.
 
 [irina-k610c945b]
 irina: Metti in gioco un altro pezzo minore verso il centro.
@@ -13785,8 +13790,8 @@ irina: Metti in gioco un altro pezzo minore verso il centro.
 [irina-k0297ac35]
 irina: Ora hai due pezzi in gioco. Un attacco con un solo pezzo si respinge facilmente.
 
-[irina-k579030f2]
-irina: Nota: Sfrutta una vittoria immediata
+[irina-kcc6aca24]
+irina: Nota: Se puoi vincere subito qualcosa, fallo.
 
 [irina-k6675e8a4]
 zeigt: Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
@@ -13795,8 +13800,8 @@ irina: Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore ver
 [irina-k9edb4024]
 irina: Ora hai sviluppato due pezzi. Muovere ancora il cavallo ti avrebbe tolto questo progresso.
 
-[irina-k94882ab0]
-irina: Nota: Salva un pezzo attaccato
+[irina-kf6c9f20b]
+irina: Nota: Se il pezzo è attaccato, può muovere ancora.
 
 [irina-k8a12955a]
 zeigt: La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
@@ -13806,8 +13811,8 @@ irina: La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavallo
 zeigt: Qui né d4, né Cf3, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 irina: Qui né D quattro, né Cavallo F tre, né un alfiere colpiscono la donna. Se dovesse fuggire ancora, perderesti una mossa di sviluppo.
 
-[irina-k56688ae6]
-irina: Nota: Ripresa nella scandinava
+[irina-k15268466]
+irina: Nota: Nella difesa scandinava la donna riprende presto. Va bene così.
 
 [irina-ka0137569]
 irina: Quale mossa mette al sicuro il tuo re?
@@ -13815,8 +13820,8 @@ irina: Quale mossa mette al sicuro il tuo re?
 [irina-kf4a0f657]
 irina: Il re sta dietro i suoi pedoni. Con la stessa mossa anche la torre si avvicina al gioco.
 
-[irina-k8494e715]
-irina: Nota: Controlla gli attacchi sul lato scelto
+[irina-k3b9b3832]
+irina: Nota: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [irina-k312b1654]
 zeigt: Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
@@ -13826,8 +13831,8 @@ irina: Metti un cavallo in modo che attacchi due delle case D quattro, E quattro
 zeigt: Da qui il cavallo controlla due case centrali. In a3 o h3 non ne raggiungerebbe nessuna.
 irina: Da qui il cavallo controlla due case centrali. In A tre o H tre non ne raggiungerebbe nessuna.
 
-[irina-k19943a5b]
-irina: Nota: Al bordo può esserci una forchetta
+[irina-k5ac09d3c]
+irina: Nota: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [irina-k1d0e8d4f]
 irina: Non restano quasi pezzi. Porta avanti il re.
@@ -13835,8 +13840,8 @@ irina: Non restano quasi pezzi. Porta avanti il re.
 [irina-k443bebe5]
 irina: Il re ora aiuta e può scortare il pedone. Il Nero non ha più pezzi per dargli matto.
 
-[irina-k9670660b]
-irina: Nota: Attenzione al matto con pezzi pesanti
+[irina-k44bc10ec]
+irina: Nota: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [irina-kd42db500]
 irina: Il re è al bordo. Dagli matto in una mossa.
@@ -13845,8 +13850,8 @@ irina: Il re è al bordo. Dagli matto in una mossa.
 zeigt: La torre dà scacco sull’ottava traversa. Il tuo re in g6 controlla g7 e h7: nessuna fuga.
 irina: La torre dà scacco sull’ottava traversa. Il tuo re in G sei controlla G sette e H sette: nessuna fuga.
 
-[irina-k0b6e333b]
-irina: Nota: Evita lo stallo
+[irina-k9fc623ee]
+irina: Nota: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [irina-k5fae624a]
 irina: Guarda prima tutti gli scacchi. Quale dà matto?
@@ -13855,8 +13860,8 @@ irina: Guarda prima tutti gli scacchi. Quale dà matto?
 zeigt: La donna cattura in f7 e dà matto. L’alfiere in c4 la protegge, quindi il re non può prenderla.
 irina: La donna cattura in F sette e dà matto. L’alfiere in C quattro la protegge, quindi il re non può prenderla.
 
-[irina-k3f7fe6b8]
-irina: Nota: Una mossa tranquilla può vincere
+[irina-k1409e692]
+irina: Nota: A volte vince anche una mossa molto tranquilla.
 
 [irina-kb812756e]
 zeigt: Il Bianco ha catturato in d5. Riprendi subito il pedone.
@@ -13866,8 +13871,8 @@ irina: Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
 zeigt: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cc3 la donna deve muovere ancora.
 irina: Ognuno ha perso un pedone: materiale pari. Continua a calcolare: dopo Cavallo C tre la donna deve muovere ancora.
 
-[irina-k37b64555]
-irina: Nota: Attenzione alle intermedie
+[irina-k2a6aecd7]
+irina: Nota: Una mossa intermedia può cambiare tutto il calcolo.
 
 [irina-k6cbb1f5f]
 irina: Quale cavallo sviluppi senza metterlo al bordo?
@@ -13875,8 +13880,8 @@ irina: Quale cavallo sviluppi senza metterlo al bordo?
 [irina-k977e561d]
 irina: Il cavallo è in gioco. Avanza lentamente, quindi conviene partire presto.
 
-[irina-k76214ba5]
-irina: Nota: Un alfiere può avere una minaccia urgente
+[irina-kf6d23444]
+irina: Nota: Se il tuo alfiere minaccia qualcosa, può muovere per primo.
 
 [irina-k822727da]
 irina: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
@@ -13884,8 +13889,8 @@ irina: Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
 [irina-k98009120]
 irina: C’è un pezzo in più in gioco. I pedoni non tornano indietro: ogni spinta richiede un buon motivo.
 
-[irina-kf9bd5a9a]
-irina: Nota: I gambetti possono giustificarle
+[irina-kfa081a26]
+irina: Nota: In alcune aperture una mossa di pedone precoce fa parte del piano.
 
 [irina-k0df0aeef]
 zeigt: Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
@@ -13894,8 +13899,8 @@ irina: Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
 [irina-k06d897f1]
 irina: Un altro pezzo aiuta. I tre pedoni davanti al re restano uniti e non lasciano varchi.
 
-[irina-kb7562502]
-irina: Nota: Crea una via di fuga se serve
+[irina-k09ee8389]
+irina: Nota: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [irina-k5d4fec9f]
 irina: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
@@ -13903,8 +13908,8 @@ irina: C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
 [irina-kcfbc485a]
 irina: Ora le torri si proteggono a vicenda. Ognuna può occupare una colonna centrale.
 
-[irina-k3f75b2ac]
-irina: Nota: Rispondi alle minacce urgenti
+[irina-kd531b8f1]
+irina: Nota: Se l’avversario minaccia qualcosa, viene prima quello.
 
 [irina-k5a899d78]
 irina: Metti la torre su una colonna senza pedoni.
@@ -13912,8 +13917,8 @@ irina: Metti la torre su una colonna senza pedoni.
 [irina-k579ca827]
 irina: Nessun pedone blocca la torre. Ora agisce fino in fondo alla posizione avversaria.
 
-[irina-k209890c4]
-irina: Nota: Una semiaperta può offrire un obiettivo
+[irina-kb40299d0]
+irina: Nota: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [irina-k9503a561]
 irina: Hai un cavallo in più. Cambia ora le torri.
@@ -13921,8 +13926,8 @@ irina: Hai un cavallo in più. Cambia ora le torri.
 [irina-kccf9ffbb]
 irina: Il Nero riprende, le torri spariscono e il cavallo resta. Meno pezzi ci sono, più conta.
 
-[irina-k8f3f8e21]
-irina: Nota: Evita un finale patto
+[irina-kedd044ad]
+irina: Nota: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [irina-k0b2ae097]
 zeigt: Metti un cavallo in modo che difenda la casa h2.
@@ -13932,8 +13937,8 @@ irina: Metti un cavallo in modo che difenda la casa H due.
 zeigt: Da f3 il cavallo controlla h2. Dopo l’arrocco corto protegge lì il tuo re.
 irina: Da F tre il cavallo controlla H due. Dopo l’arrocco corto protegge lì il tuo re.
 
-[irina-kd12d4b26]
-irina: Nota: Se inchiodato può non poter catturare
+[irina-ke7eba557]
+irina: Nota: Se il cavallo è inchiodato, non difende davvero il pedone.
 
 [irina-ka80e87c4]
 irina: Al tuo pedone passato manca una casa. Portalo a destinazione.
@@ -13941,8 +13946,8 @@ irina: Al tuo pedone passato manca una casa. Portalo a destinazione.
 [irina-kb054f153]
 irina: Il tuo pedone è promosso. Il re nero era troppo lontano per fermarlo.
 
-[irina-kaf969902]
-irina: Nota: Calcola blocchi e corse
+[irina-k95ecdfad]
+irina: Nota: Conta prima se l’avversario è più veloce.
 
 [irina-k0f198e31]
 zeigt: Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
@@ -13952,92 +13957,92 @@ irina: Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
 zeigt: Il re è nel quadrato b4, e4, e1, b1. Se il pedone corre, lo raggiungi in tempo.
 irina: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone corre, lo raggiungi in tempo.
 
-[irina-kc3ad2725]
-irina: Nota: Considera doppi passi e ostacoli
+[irina-k905594bb]
+irina: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [irina-k21dfb1bc]
 irina: Controlla la minaccia avversaria
 
-[irina-kd253a4ee]
-irina: Un’inchiodatura può impedirla
+[irina-k017eea66]
+irina: A volte sembra solo un attacco, perché il pezzo è inchiodato.
 
 [irina-kfd201340]
 irina: Controlla i pezzi indifesi
 
-[irina-k93a8d044]
-irina: Possono essere al sicuro
+[irina-kafd4adc6]
+irina: Un pezzo indifeso non è sempre in pericolo.
 
 [irina-k88336b77]
 irina: Cerca le mosse forzanti
 
-[irina-k8fc1ec9a]
-irina: Una mossa tranquilla può vincere
+[irina-k2288bd8c]
+irina: A volte vince anche una mossa molto tranquilla.
 
 [irina-kc7d3270c]
 irina: Arrocca presto
 
-[irina-k34b4a2cf]
-irina: Controlla gli attacchi sul lato scelto
+[irina-kbf56c5f0]
+irina: Guarda prima se il lato del tuo arrocco è già sotto attacco.
 
 [irina-k5bacda9d]
 irina: Calcola tutto il cambio
 
-[irina-kb5861cab]
-irina: Attenzione alle intermedie
+[irina-k4cd60e71]
+irina: Una mossa intermedia può cambiare tutto il calcolo.
 
 [irina-kba215dbc]
 irina: Centralizza i cavalli
 
-[irina-k4d5f60e9]
-irina: Al bordo può esserci una forchetta
+[irina-k3cf7b12e]
+irina: Sul bordo il cavallo è buono se lì minaccia qualcosa.
 
 [irina-k28c8999e]
 irina: Mantieni lo scudo di pedoni
 
-[irina-ke300a744]
-irina: Crea una via di fuga se serve
+[irina-ke88a8dbb]
+irina: A volte serve una piccola mossa di pedone per dare al re una casa di fuga.
 
 [irina-k9a691445]
 irina: Attiva il re nel finale
 
-[irina-k1659ac95]
-irina: Attenzione al matto con pezzi pesanti
+[irina-k7725ecc6]
+irina: Finché ci sono donne o torri sulla scacchiera, attento al matto.
 
 [irina-k9ecdd466]
 irina: Usa la regola del quadrato
 
-[irina-k7c31a05b]
-irina: Considera doppi passi e ostacoli
+[irina-kef67d419]
+irina: Guarda a chi tocca e se il pedone può avanzare di due case.
 
 [irina-ka028e241]
 irina: Spingi il re al bordo
 
-[irina-k7c94adad]
-irina: Evita lo stallo
+[irina-k4b23c830]
+irina: Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco.
 
 [irina-ke7632706]
 irina: Torri sulle colonne aperte
 
-[irina-k9f1bf13e]
-irina: Una semiaperta può offrire un obiettivo
+[irina-kc8577336]
+irina: Anche una colonna con solo un pedone avversario è buona per la torre.
 
 [irina-k519c5e26]
 irina: Avanza i pedoni passati
 
-[irina-k0ff864a0]
-irina: Calcola blocchi e corse
+[irina-k2b246e17]
+irina: Conta prima se l’avversario è più veloce.
 
 [irina-k0108db08]
 irina: Controlla il centro
 
-[irina-kcdac0792]
-irina: Conta la pressione da lontano
+[irina-k604c9e19]
+irina: Anche i pezzi lontani possono premere sul centro.
 
 [irina-k99a258a2]
 irina: Semplifica in vantaggio
 
-[irina-k8a2c53c7]
-irina: Evita un finale patto
+[irina-kb9ebf1c7]
+irina: Non cambiare i pezzi per finire in un finale che è solo patta.
 
 [irina-k809c0c8e]
 irina: A corto di tempo
@@ -14381,9 +14386,9 @@ irina: Italiana: Maestri italiani del XVI e XVII secolo – soprattutto Gioachin
 zeigt: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con d3 (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 irina: Giuoco Piano significa in italiano «gioco tranquillo». La forma particolarmente tranquilla con D tre (come qui) si chiama Giuoco Pianissimo – «gioco tranquillissimo».
 
-[irina-kcb825048]
-zeigt: Nero: La risposta 3…Ac5 non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
-irina: Nero: La risposta Alfiere C cinque non ha un nome proprio. È semplicemente la risposta classica nella Partita Italiana. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
+[irina-ka88a755a]
+zeigt: Nero: 3…Ac5 si chiama Giuoco Piano; se il Nero gioca invece 3…Cf6, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo 1.e4 e5 è «aperture aperte».
+irina: Nero: Alfiere C cinque si chiama Giuoco Piano; se il Nero gioca invece Cavallo F sei, è la difesa dei due cavalli. Il termine generale per tutte le partite dopo E quattro E cinque è «aperture aperte».
 
 [irina-k74575dc6]
 irina: Gambetto viene dall’italiano «gambetto» – fare lo sgambetto. Il senso: offri materiale per ottenere altro (tempo, centro, attacco).

@@ -2,13 +2,13 @@ TITEL
 Caça aos ursinhos
 
 GEGNER ZUR BEGRÜSSUNG
-Aposto que petisco mais depressa do que tu!
+Aposto que petisco mais rápido do que você!
 
 EINLEITUNG
-Alguém entornou um saco de ursinhos sobre o tabuleiro. Duas peças olham uma para a outra. Depois ambas olham para os ursinhos.
+Alguém derramou um saco de ursinhos sobre o tabuleiro. Duas peças olham uma para a outra. Depois as duas olham para os ursinhos.
 
 REGEL
-Cavalo contra cavalo: quem come mais ursinhos? Podes capturar.
+Cavalo contra cavalo: quem come mais ursinhos? Você pode capturar.
 
 TIPP
 O cavalo muda de cor de casa a cada lance.

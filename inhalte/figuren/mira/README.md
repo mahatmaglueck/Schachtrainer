@@ -26,7 +26,7 @@ Großer runder Holzschild, brauner Zopf über der Schulter. Ruhig, wenige Worte.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#mira) 51 · [Englisch](../../../stimmen/en/README.md#mira) 50 · [Spanisch](../../../stimmen/es/README.md#mira) 50 · [Französisch](../../../stimmen/fr/README.md#mira) 50 · [Italienisch](../../../stimmen/it/README.md#mira) 50 · [Japanisch](../../../stimmen/ja/README.md#mira) 50 · [Niederländisch](../../../stimmen/nl/README.md#mira) 50 · [Polnisch](../../../stimmen/pl/README.md#mira) 50 · [Portugiesisch](../../../stimmen/pt/README.md#mira) 50 · [Russisch](../../../stimmen/ru/README.md#mira) 50 · [Chinesisch](../../../stimmen/zh/README.md#mira) 50
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#mira) 51 · [Englisch](../../../stimmen/en/README.md#mira) 50 · [Spanisch](../../../stimmen/es/README.md#mira) 50 · [Französisch](../../../stimmen/fr/README.md#mira) 50 · [Italienisch](../../../stimmen/it/README.md#mira) 50 · [Japanisch](../../../stimmen/ja/README.md#mira) 50 · [Niederländisch](../../../stimmen/nl/README.md#mira) 50 · [Polnisch](../../../stimmen/pl/README.md#mira) 50 · [Portugiesisch](../../../stimmen/pt/README.md#mira) 44 · [Russisch](../../../stimmen/ru/README.md#mira) 50 · [Chinesisch](../../../stimmen/zh/README.md#mira) 50
 
 - ElevenLabs-Kennung: `KGr0MAYEQatA0hievGW4`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

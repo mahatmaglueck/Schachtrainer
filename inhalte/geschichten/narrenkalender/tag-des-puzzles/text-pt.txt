@@ -1,5 +1,5 @@
 TITEL
-Dia do Quebra-Cabeças
+Dia do Quebra-Cabeça
 
 --------------- ABSCHNITT 1 ---------------
 
@@ -7,20 +7,20 @@ TITEL
 A peça que falta
 
 GESCHICHTE
-Lá fora neva, e na taberna meia aldeia anda há três dias a fazer um quebra-cabeças. Mil peças, toda a Vila Peão, cada telhado e cada lanterna. Só no meio falta ainda um bocado.
+Lá fora neva, e na taverna meia aldeia monta há três dias um quebra-cabeça. Mil peças, toda a Vila Peão, cada telhado e cada lanterna. Só no meio ainda falta um pedaço.
 
-«Edição especial», lê o Theo em voz alta. «Falta ao presidente da câmara a última peça. Procurou-se debaixo de todos os tapetes. Encontraram-se três meias, uma sandes de queijo e um bispo. A peça continua desaparecida.»
+«Edição especial», lê o Theo em voz alta. «Falta ao prefeito a última peça. Procuraram debaixo de todos os tapetes. Encontraram três meias, um sanduíche de queijo e um bispo. A peça continua desaparecida.»
 
-Por baixo há uma adivinha: «Moro no canto e ando sempre a direito. Só uma vez no jogo salto por cima do meu rei. Quem sou eu?» O Theo põe o lápis atrás da orelha. «Primeiro procuras a falha, depois a resposta.»
+Embaixo há uma adivinha: «Moro no canto e ando sempre em linha reta. Só uma vez no jogo salto por cima do meu rei. Quem sou eu?» O Theo põe o lápis atrás da orelha. «Primeiro você procura a falha, depois a resposta.»
 
 AUFTRAG
-Encontra duas vezes o mate na última fileira. Se não houver nenhuma abertura à frente do rei, ele não consegue sair.
+Encontre duas vezes o mate na última fileira. Se não houver nenhuma abertura à frente do rei, ele não consegue sair.
 
 KNOPF
 Resolver dois problemas
 
 DANACH
-«É a torre», diz o Theo. «E o rei precisa de uma abertura, senão fica preso.» Nisto abre-se a porta, e entra um vento frio.
+«É a torre», diz o Theo. «E o rei precisa de uma abertura, senão fica preso.» Nesse momento a porta se abre, e entra um vento frio.
 
 --------------- ABSCHNITT 2 ---------------
 
@@ -28,24 +28,24 @@ TITEL
 Duas peças que encaixam
 
 GESCHICHTE
-O Kai está à porta, com neve na capa cinzenta. Entre dois dedos segura uma peça do quebra-cabeças. «Estava lá em cima, no Passo do Trovão», diz. «O vento.»
+O Kai está na porta, com neve na capa cinzenta. Entre dois dedos segura uma peça do quebra-cabeça. «Estava lá em cima, no Passo do Trovão», diz. «O vento.»
 
-Senta-se ao tabuleiro. «O rei e a torre também são duas peças», diz. «Mostra-me que as sabes juntar. Então é vossa.»
+Ele se senta ao tabuleiro. «O rei e a torre também são duas peças», diz. «Mostre que você sabe juntá-las. Então ela é de vocês.»
 
 AUFTRAG
-Joga contra o Kai e roca o mais tardar no 10.º lance. O Kai ataca cedo, por isso põe o teu rei em segurança a tempo. O resultado não importa.
+Jogue contra o Kai e faça o roque no máximo no 10.º lance. O Kai ataca cedo, por isso coloque o seu rei em segurança a tempo. O resultado não importa.
 
 REGEL
-Rocar o mais tardar no 10.º lance.
+Fazer o roque no máximo no 10.º lance.
 
 DANACH
-O Kai encaixa a peça na falha. Faz clique. Nela vê-se alguém de capuz verde, mesmo no meio da praça da aldeia. «És tu!», diz o Theo. «Agora estamos completos.» Recebes o autocolante do quebra-cabeças.
+O Kai encaixa a peça na falha. Faz clique. Nela se vê alguém de capuz verde, bem no meio da praça da aldeia. «É você!», diz o Theo. «Agora estamos completos.» Você recebe o adesivo do quebra-cabeça.
 
 GEGNER AM ANFANG
-Eu ataco. Onde está o teu rei?
+Eu ataco. Onde está o seu rei?
 
 GEGNER GEWINNT
-Lento demais. Da próxima vez, constrói mais depressa.
+Lento demais. Da próxima vez, construa mais rápido.
 
 GEGNER VERLIERT
 Trabalho limpo. Todas as peças encaixaram.

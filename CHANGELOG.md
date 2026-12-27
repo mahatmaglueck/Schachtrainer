@@ -13,6 +13,9 @@
 - **Pfeile**: Rote Pfeile sind gepunktet. So lassen sie sich auch ohne Farbe von den grünen unterscheiden.
 - **Ältere iPhones**: Die App startet jetzt auch dort, wo iOS 15.4 bis 16.3 läuft, zum Beispiel auf dem iPhone 7. Bisher blieb sie beim Laden stehen.
 - **Langsame Handys**: Nimmst du den ersten Zug schnell zurück, redet der Trainer nicht mehr mit seiner Begrüßung dazwischen.
+- **Lernkarten**: Alle 30 Karten zur Opposition sind neu. Bei 12 davon galt bisher ein Zug als richtig, der den Sieg verschenkt. Auch 23 Karten zur Entwicklung und zu Bauernzügen sind ersetzt, weil dort ein anderer Zug viel besser war. Wehrst du ein Matt ab oder hältst ein Remis, zählt jetzt jeder Zug, der das schafft.
+- **Eröffnungen**: 14 Erklärungen sind berichtigt, zum Beispiel die Falle im Englund-Gambit und der Name von 3…Lc5.
+- **Sprachen**: Die Hinweise zu den Grundsätzen sind in allen Sprachen ganze Sätze. Portugiesisch ist durchgehend brasilianisch. Im ersten Satz der Geschichte stand in neun Sprachen ein englisches Wort. Die Namen der Trainer stehen jetzt überall in deiner Sprache, und auf kleinen Handys passen die Menünamen ganz in die Leiste.
 - Rätsel, Herausforderungen und Meldungen lassen sich nur noch in vernünftiger Menge verschicken: 10 Rätsel, 20 Herausforderungen und 20 Meldungen je Stunde.
 
 ## 1.95.10 – 2026-12-27

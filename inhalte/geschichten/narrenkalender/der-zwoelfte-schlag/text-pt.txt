@@ -7,20 +7,20 @@ TITEL
 O relógio que contou mal
 
 GESCHICHTE
-O Theo sacode a neve do gorro e põe o Arauto de Vila Peão na mesa do Gustav. «Edição especial!», exclama. «O relógio da torre enganou-se a contar.»
+O Theo sacode a neve do gorro e põe o Arauto de Vila Peão na mesa do Gustav. «Edição especial!», exclama. «O relógio da torre errou a conta.»
 
-«No ensaio para a passagem de ano, o relógio da aldeia só bateu onze vezes. Esqueceu-se da décima segunda badalada. Desde ontem que o presidente da câmara espera à frente dele com um copo de sumo de maçã. Quem ajuda o ano velho a acabar bem?»
+«No ensaio para a virada do ano, o relógio da aldeia só bateu onze vezes. Esqueceu a décima segunda badalada. Desde ontem o prefeito espera na frente dele com um copo de suco de maçã. Quem ajuda o ano velho a acabar bem?»
 
-Mesmo em baixo há uma adivinha: «Sou o mais pequeno e nunca ando para trás. Quando chego à meta, fico de repente muito grande. Quem sou eu?» O Theo sorri. «Digo-te a resposta depois do treino.»
+Bem embaixo há uma adivinha: «Sou o menor e nunca ando para trás. Quando chego à meta, fico de repente muito grande. Quem sou eu?» O Theo sorri. «Conto a resposta depois do treino.»
 
 AUFTRAG
-Um bom final precisa de um último lance exato. Encontra o mate duas vezes.
+Um bom final precisa de um último lance exato. Encontre o mate duas vezes.
 
 KNOPF
 Resolver dois desafios
 
 DANACH
-«É o peão», diz o Theo. «Nunca anda para trás, e no fim da viagem torna-se dama.» Lá fora range o relógio da torre.
+«É o peão», diz o Theo. «Ele nunca anda para trás, e no fim da viagem vira dama.» Lá fora range o relógio da torre.
 
 --------------- ABSCHNITT 2 ---------------
 
@@ -28,19 +28,19 @@ TITEL
 A última badalada
 
 GESCHICHTE
-O Ben está no alto da torre do relógio e segura a corda do sino. «A última badalada é minha!», grita. «A não ser que me venças antes de o ano acabar.»
+O Ben está no alto da torre do relógio e segura a corda do sino. «A última badalada é minha!», grita. «A não ser que você me vença antes de o ano acabar.»
 
 AUFTRAG
-Ganha ao Ben em 35 lances no máximo. O ano velho não espera.
+Vença o Ben em no máximo 35 lances. O ano velho não espera.
 
 REGEL
 Ganhar em 35 lances no máximo.
 
 DANACH
-O Ben dá-te lugar, e tocam os dois juntos. Doze! A aldeia inteira festeja, e o presidente da câmara bebe finalmente o seu sumo de maçã. Recebes o autocolante do sino.
+O Ben abre espaço para você, e vocês dois tocam juntos. Doze! A aldeia inteira comemora, e o prefeito finalmente bebe seu suco de maçã. Você recebe o adesivo do sino.
 
 GEGNER AM ANFANG
-O relógio já deu onze. A décima segunda dou eu!
+O relógio já bateu onze. A décima segunda quem dá sou eu!
 
 GEGNER GEWINNT
 Dong! Essa foi a minha badalada.

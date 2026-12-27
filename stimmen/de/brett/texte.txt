@@ -7944,9 +7944,9 @@ gustav: Weiß schlägt zurück. Der Springer steht stark in der Mitte.
 zeigt: Entwicklung mit Angriff auf e4 – Weiß muss den Bauern decken.
 gustav: Entwicklung mit Angriff auf E vier – Weiß muss den Bauern decken.
 
-[gustav-k29f30629]
-zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
-gustav: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
+[gustav-ka68cdb7a]
+zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
+gustav: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
 
 [gustav-k05eae38a]
 zeigt: Der berühmte Najdorf-Zug. Er nimmt Springer und Läufer das Feld b5 weg, bereitet …b5 (Gegenangriff am Damenflügel) vor und hält offen, ob später …e5 oder …e6 kommt.
@@ -7960,9 +7960,9 @@ gustav: Englischer Angriff: Der Läufer deckt D vier. Der Plan heißt F drei, Da
 zeigt: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld d5 wird zum Loch und der Bauer d6 rückständig. Das ist der Grundkonflikt dieser Variante.
 gustav: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld D fünf wird zum Loch und der Bauer D sechs rückständig. Das ist der Grundkonflikt dieser Variante.
 
-[gustav-k315e307c]
-zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde er einfach geschlagen.)
-gustav: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. Auf F fünf würde er einfach geschlagen.
+[gustav-k17e7599c]
+zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde ihn der Läufer c8 abtauschen.)
+gustav: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. (Auf F fünf würde ihn der Läufer C acht abtauschen.)
 
 [gustav-k60890f10]
 zeigt: Schwarz entwickelt den Läufer genau dorthin, wo er das Loch d5 bewacht. Merke: Wer d5 kontrolliert, kontrolliert diese Variante.
@@ -7975,9 +7975,9 @@ gustav: Ein vielseitiger Zug: stützt E vier, verhindert den Springer auf G vier
 [gustav-ka950566e]
 gustav: Entwicklung und Vorbereitung der Rochade.
 
-[gustav-k41803983]
-zeigt: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit Lh6 Druck machen.
-gustav: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit dem Läufer auf H sechs Druck machen.
+[gustav-ke3470d76]
+zeigt: Die Dame deckt den Läufer e3 und macht den Weg frei für die lange Rochade.
+gustav: Die Dame deckt den Läufer E drei und macht den Weg frei für die lange Rochade.
 
 [gustav-kc1e3ffd2]
 gustav: Der schwarze König geht in Sicherheit – auf den Königsflügel.
@@ -8112,9 +8112,9 @@ gustav: Der Turm geht auf die E-Linie: Er stützt E vier und den späteren Vorst
 zeigt: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld a7 für den Läufer c5. Ohne a6 könnte Weiß den Läufer mit b4 oder d4 vertreiben und Tempo gewinnen.
 gustav: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld A sieben für den Läufer C fünf. Ohne A sechs könnte Weiß den Läufer mit B vier oder D vier vertreiben und Tempo gewinnen.
 
-[gustav-k81d7ab0f]
-zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 ist er sicher vor …d5 und …Sa5, zielt aber weiter auf f7.
-gustav: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei ist er sicher vor D fünf und Springer A fünf, zielt aber weiter auf F sieben.
+[gustav-k8903de91]
+zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 zielt er weiter auf f7. Kommt …Sa5, hat er dank c3 das Feld c2.
+gustav: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei zielt er weiter auf F sieben. Kommt Springer A fünf, hat er dank C drei das Feld C zwei.
 
 [gustav-kf1310b34]
 zeigt: Der Läufer geht aus der Schusslinie von d4 und b4, bleibt aber auf seiner Diagonale Richtung f2. Sehr typisch: Läufer auf b3 gegen Läufer auf a7.
@@ -8144,9 +8144,9 @@ gustav: Schwarz lehnt ab und stützt D fünf fest. Nachteil: Der Läufer C acht 
 zeigt: Weiß erhöht den Druck auf d5.
 gustav: Weiß erhöht den Druck auf D fünf.
 
-[gustav-k3b2e70e5]
-zeigt: Schwarz deckt d5 ein zweites Mal und entwickelt gleichzeitig.
-gustav: Schwarz deckt D fünf ein zweites Mal und entwickelt gleichzeitig.
+[gustav-k6c9ec61c]
+zeigt: Schwarz deckt d5 noch einmal und entwickelt gleichzeitig.
+gustav: Schwarz deckt D fünf noch einmal und entwickelt gleichzeitig.
 
 [gustav-k2db2365a]
 zeigt: Der Läufer fesselt den Springer f6 an die Dame. Damit verteidigt der Springer d5 nur noch eingeschränkt – indirekter Druck auf d5.
@@ -8166,8 +8166,9 @@ gustav: Entwicklung, Kontrolle über E fünf.
 [gustav-kaa033eed]
 gustav: Schwarz stellt dem Läufer die Frage: tauschen oder zurückziehen? Gleichzeitig bekommt der König ein Luftloch gegen spätere Grundreihenmatts.
 
-[gustav-k90e6b5db]
-gustav: Weiß hält die Fesselung aufrecht.
+[gustav-k3d7a771e]
+zeigt: Weiß behält den Läufer und den Druck auf f6.
+gustav: Weiß behält den Läufer und den Druck auf F sechs.
 
 [gustav-k5063d1a4]
 zeigt: Tartakower-Variante: Schwarz löst sein Hauptproblem. Der Läufer c8 kommt über b7 ins Spiel und zielt auf das Zentrum. Später befreit Schwarz sich oft mit …c5.
@@ -9145,9 +9146,9 @@ gustav: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhu
 zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
 gustav: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
 
-[gustav-kf92e7cf8]
-zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
-gustav: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+[gustav-k6805df8b]
+zeigt: Schwarz: 3…Lc5 heißt Giuoco Piano, zieht Schwarz stattdessen 3…Sf6, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+gustav: Schwarz: Läufer C fünf heißt Giuoco Piano, zieht Schwarz stattdessen Springer F sechs, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
 
 [gustav-kab0dbe45]
 zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
@@ -9239,9 +9240,9 @@ erna: Weiß schlägt zurück. Der Springer steht stark in der Mitte.
 zeigt: Entwicklung mit Angriff auf e4 – Weiß muss den Bauern decken.
 erna: Entwicklung mit Angriff auf E vier – Weiß muss den Bauern decken.
 
-[erna-k3a673ef7]
-zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
-erna: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
+[erna-k03478af4]
+zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
+erna: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
 
 [erna-k18fbdf24]
 zeigt: Der berühmte Najdorf-Zug. Er nimmt Springer und Läufer das Feld b5 weg, bereitet …b5 (Gegenangriff am Damenflügel) vor und hält offen, ob später …e5 oder …e6 kommt.
@@ -9255,9 +9256,9 @@ erna: Englischer Angriff: Der Läufer deckt D vier. Der Plan heißt F drei, Dame
 zeigt: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld d5 wird zum Loch und der Bauer d6 rückständig. Das ist der Grundkonflikt dieser Variante.
 erna: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld D fünf wird zum Loch und der Bauer D sechs rückständig. Das ist der Grundkonflikt dieser Variante.
 
-[erna-k5f1649ae]
-zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde er einfach geschlagen.)
-erna: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. Auf F fünf würde er einfach geschlagen.
+[erna-k4cf59806]
+zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde ihn der Läufer c8 abtauschen.)
+erna: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. (Auf F fünf würde ihn der Läufer C acht abtauschen.)
 
 [erna-k944d393a]
 zeigt: Schwarz entwickelt den Läufer genau dorthin, wo er das Loch d5 bewacht. Merke: Wer d5 kontrolliert, kontrolliert diese Variante.
@@ -9270,9 +9271,9 @@ erna: Ein vielseitiger Zug: stützt E vier, verhindert den Springer auf G vier u
 [erna-k5f1b17cc]
 erna: Entwicklung und Vorbereitung der Rochade.
 
-[erna-k7227107d]
-zeigt: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit Lh6 Druck machen.
-erna: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit dem Läufer auf H sechs Druck machen.
+[erna-k123facfc]
+zeigt: Die Dame deckt den Läufer e3 und macht den Weg frei für die lange Rochade.
+erna: Die Dame deckt den Läufer E drei und macht den Weg frei für die lange Rochade.
 
 [erna-k13857710]
 erna: Der schwarze König geht in Sicherheit – auf den Königsflügel.
@@ -9407,9 +9408,9 @@ erna: Der Turm geht auf die E-Linie: Er stützt E vier und den späteren Vorsto�
 zeigt: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld a7 für den Läufer c5. Ohne a6 könnte Weiß den Läufer mit b4 oder d4 vertreiben und Tempo gewinnen.
 erna: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld A sieben für den Läufer C fünf. Ohne A sechs könnte Weiß den Läufer mit B vier oder D vier vertreiben und Tempo gewinnen.
 
-[erna-k13166cfd]
-zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 ist er sicher vor …d5 und …Sa5, zielt aber weiter auf f7.
-erna: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei ist er sicher vor D fünf und Springer A fünf, zielt aber weiter auf F sieben.
+[erna-k780c932f]
+zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 zielt er weiter auf f7. Kommt …Sa5, hat er dank c3 das Feld c2.
+erna: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei zielt er weiter auf F sieben. Kommt Springer A fünf, hat er dank C drei das Feld C zwei.
 
 [erna-k1a89e10e]
 zeigt: Der Läufer geht aus der Schusslinie von d4 und b4, bleibt aber auf seiner Diagonale Richtung f2. Sehr typisch: Läufer auf b3 gegen Läufer auf a7.
@@ -9439,9 +9440,9 @@ erna: Schwarz lehnt ab und stützt D fünf fest. Nachteil: Der Läufer C acht is
 zeigt: Weiß erhöht den Druck auf d5.
 erna: Weiß erhöht den Druck auf D fünf.
 
-[erna-kb11c3a33]
-zeigt: Schwarz deckt d5 ein zweites Mal und entwickelt gleichzeitig.
-erna: Schwarz deckt D fünf ein zweites Mal und entwickelt gleichzeitig.
+[erna-kcce7feba]
+zeigt: Schwarz deckt d5 noch einmal und entwickelt gleichzeitig.
+erna: Schwarz deckt D fünf noch einmal und entwickelt gleichzeitig.
 
 [erna-k42c7a168]
 zeigt: Der Läufer fesselt den Springer f6 an die Dame. Damit verteidigt der Springer d5 nur noch eingeschränkt – indirekter Druck auf d5.
@@ -9461,8 +9462,9 @@ erna: Entwicklung, Kontrolle über E fünf.
 [erna-k7898ecdb]
 erna: Schwarz stellt dem Läufer die Frage: tauschen oder zurückziehen? Gleichzeitig bekommt der König ein Luftloch gegen spätere Grundreihenmatts.
 
-[erna-k202d5ce9]
-erna: Weiß hält die Fesselung aufrecht.
+[erna-kf78f9730]
+zeigt: Weiß behält den Läufer und den Druck auf f6.
+erna: Weiß behält den Läufer und den Druck auf F sechs.
 
 [erna-k4031c6f6]
 zeigt: Tartakower-Variante: Schwarz löst sein Hauptproblem. Der Läufer c8 kommt über b7 ins Spiel und zielt auf das Zentrum. Später befreit Schwarz sich oft mit …c5.
@@ -10440,9 +10442,9 @@ erna: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhund
 zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
 erna: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
 
-[erna-k8e853806]
-zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
-erna: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+[erna-kdc5bde69]
+zeigt: Schwarz: 3…Lc5 heißt Giuoco Piano, zieht Schwarz stattdessen 3…Sf6, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+erna: Schwarz: Läufer C fünf heißt Giuoco Piano, zieht Schwarz stattdessen Springer F sechs, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
 
 [erna-k42fd31c3]
 zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
@@ -10534,9 +10536,9 @@ theo: Weiß schlägt zurück. Der Springer steht stark in der Mitte.
 zeigt: Entwicklung mit Angriff auf e4 – Weiß muss den Bauern decken.
 theo: Entwicklung mit Angriff auf E vier – Weiß muss den Bauern decken.
 
-[theo-k82db9bb1]
-zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
-theo: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
+[theo-k7ce9ee12]
+zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
+theo: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
 
 [theo-k56d68342]
 zeigt: Der berühmte Najdorf-Zug. Er nimmt Springer und Läufer das Feld b5 weg, bereitet …b5 (Gegenangriff am Damenflügel) vor und hält offen, ob später …e5 oder …e6 kommt.
@@ -10550,9 +10552,9 @@ theo: Englischer Angriff: Der Läufer deckt D vier. Der Plan heißt F drei, Dame
 zeigt: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld d5 wird zum Loch und der Bauer d6 rückständig. Das ist der Grundkonflikt dieser Variante.
 theo: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld D fünf wird zum Loch und der Bauer D sechs rückständig. Das ist der Grundkonflikt dieser Variante.
 
-[theo-k5f0c5344]
-zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde er einfach geschlagen.)
-theo: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. Auf F fünf würde er einfach geschlagen.
+[theo-kb516bbd4]
+zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde ihn der Läufer c8 abtauschen.)
+theo: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. (Auf F fünf würde ihn der Läufer C acht abtauschen.)
 
 [theo-k4f666f38]
 zeigt: Schwarz entwickelt den Läufer genau dorthin, wo er das Loch d5 bewacht. Merke: Wer d5 kontrolliert, kontrolliert diese Variante.
@@ -10565,9 +10567,9 @@ theo: Ein vielseitiger Zug: stützt E vier, verhindert den Springer auf G vier u
 [theo-kf469ed16]
 theo: Entwicklung und Vorbereitung der Rochade.
 
-[theo-k0412dbab]
-zeigt: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit Lh6 Druck machen.
-theo: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit dem Läufer auf H sechs Druck machen.
+[theo-k9c1554ee]
+zeigt: Die Dame deckt den Läufer e3 und macht den Weg frei für die lange Rochade.
+theo: Die Dame deckt den Läufer E drei und macht den Weg frei für die lange Rochade.
 
 [theo-k25459aca]
 theo: Der schwarze König geht in Sicherheit – auf den Königsflügel.
@@ -10702,9 +10704,9 @@ theo: Der Turm geht auf die E-Linie: Er stützt E vier und den späteren Vorsto�
 zeigt: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld a7 für den Läufer c5. Ohne a6 könnte Weiß den Läufer mit b4 oder d4 vertreiben und Tempo gewinnen.
 theo: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld A sieben für den Läufer C fünf. Ohne A sechs könnte Weiß den Läufer mit B vier oder D vier vertreiben und Tempo gewinnen.
 
-[theo-k680ad5c7]
-zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 ist er sicher vor …d5 und …Sa5, zielt aber weiter auf f7.
-theo: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei ist er sicher vor D fünf und Springer A fünf, zielt aber weiter auf F sieben.
+[theo-k1a9a5319]
+zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 zielt er weiter auf f7. Kommt …Sa5, hat er dank c3 das Feld c2.
+theo: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei zielt er weiter auf F sieben. Kommt Springer A fünf, hat er dank C drei das Feld C zwei.
 
 [theo-k740ba85c]
 zeigt: Der Läufer geht aus der Schusslinie von d4 und b4, bleibt aber auf seiner Diagonale Richtung f2. Sehr typisch: Läufer auf b3 gegen Läufer auf a7.
@@ -10734,9 +10736,9 @@ theo: Schwarz lehnt ab und stützt D fünf fest. Nachteil: Der Läufer C acht is
 zeigt: Weiß erhöht den Druck auf d5.
 theo: Weiß erhöht den Druck auf D fünf.
 
-[theo-k70b981ed]
-zeigt: Schwarz deckt d5 ein zweites Mal und entwickelt gleichzeitig.
-theo: Schwarz deckt D fünf ein zweites Mal und entwickelt gleichzeitig.
+[theo-k9c97f8d4]
+zeigt: Schwarz deckt d5 noch einmal und entwickelt gleichzeitig.
+theo: Schwarz deckt D fünf noch einmal und entwickelt gleichzeitig.
 
 [theo-k6ebf8682]
 zeigt: Der Läufer fesselt den Springer f6 an die Dame. Damit verteidigt der Springer d5 nur noch eingeschränkt – indirekter Druck auf d5.
@@ -10756,8 +10758,9 @@ theo: Entwicklung, Kontrolle über E fünf.
 [theo-k1115ac15]
 theo: Schwarz stellt dem Läufer die Frage: tauschen oder zurückziehen? Gleichzeitig bekommt der König ein Luftloch gegen spätere Grundreihenmatts.
 
-[theo-k6bcd19b3]
-theo: Weiß hält die Fesselung aufrecht.
+[theo-k0f80d4d6]
+zeigt: Weiß behält den Läufer und den Druck auf f6.
+theo: Weiß behält den Läufer und den Druck auf F sechs.
 
 [theo-k2b13bffc]
 zeigt: Tartakower-Variante: Schwarz löst sein Hauptproblem. Der Läufer c8 kommt über b7 ins Spiel und zielt auf das Zentrum. Später befreit Schwarz sich oft mit …c5.
@@ -11735,9 +11738,9 @@ theo: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhund
 zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
 theo: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
 
-[theo-k59733dc0]
-zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
-theo: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+[theo-kfda61443]
+zeigt: Schwarz: 3…Lc5 heißt Giuoco Piano, zieht Schwarz stattdessen 3…Sf6, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+theo: Schwarz: Läufer C fünf heißt Giuoco Piano, zieht Schwarz stattdessen Springer F sechs, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
 
 [theo-k5321749d]
 zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
@@ -11829,9 +11832,9 @@ fridolin: Weiß schlägt zurück. Der Springer steht stark in der Mitte.
 zeigt: Entwicklung mit Angriff auf e4 – Weiß muss den Bauern decken.
 fridolin: Entwicklung mit Angriff auf E vier – Weiß muss den Bauern decken.
 
-[fridolin-k9746412c]
-zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
-fridolin: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
+[fridolin-kc95179cb]
+zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
+fridolin: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
 
 [fridolin-k473a7e73]
 zeigt: Der berühmte Najdorf-Zug. Er nimmt Springer und Läufer das Feld b5 weg, bereitet …b5 (Gegenangriff am Damenflügel) vor und hält offen, ob später …e5 oder …e6 kommt.
@@ -11845,9 +11848,9 @@ fridolin: Englischer Angriff: Der Läufer deckt D vier. Der Plan heißt F drei, 
 zeigt: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld d5 wird zum Loch und der Bauer d6 rückständig. Das ist der Grundkonflikt dieser Variante.
 fridolin: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld D fünf wird zum Loch und der Bauer D sechs rückständig. Das ist der Grundkonflikt dieser Variante.
 
-[fridolin-kf64c813d]
-zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde er einfach geschlagen.)
-fridolin: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. Auf F fünf würde er einfach geschlagen.
+[fridolin-k8dfc5a93]
+zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde ihn der Läufer c8 abtauschen.)
+fridolin: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. (Auf F fünf würde ihn der Läufer C acht abtauschen.)
 
 [fridolin-kecbd000d]
 zeigt: Schwarz entwickelt den Läufer genau dorthin, wo er das Loch d5 bewacht. Merke: Wer d5 kontrolliert, kontrolliert diese Variante.
@@ -11860,9 +11863,9 @@ fridolin: Ein vielseitiger Zug: stützt E vier, verhindert den Springer auf G vi
 [fridolin-k277e4d1f]
 fridolin: Entwicklung und Vorbereitung der Rochade.
 
-[fridolin-k70d10e62]
-zeigt: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit Lh6 Druck machen.
-fridolin: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit dem Läufer auf Ha sechs Druck machen.
+[fridolin-kc7c7365b]
+zeigt: Die Dame deckt den Läufer e3 und macht den Weg frei für die lange Rochade.
+fridolin: Die Dame deckt den Läufer E drei und macht den Weg frei für die lange Rochade.
 
 [fridolin-k2f885765]
 fridolin: Der schwarze König geht in Sicherheit – auf den Königsflügel.
@@ -11997,9 +12000,9 @@ fridolin: Der Turm geht auf die E-Linie: Er stützt E vier und den späteren Vor
 zeigt: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld a7 für den Läufer c5. Ohne a6 könnte Weiß den Läufer mit b4 oder d4 vertreiben und Tempo gewinnen.
 fridolin: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld A sieben für den Läufer C fünf. Ohne A sechs könnte Weiß den Läufer mit B vier oder D vier vertreiben und Tempo gewinnen.
 
-[fridolin-kc36aa47c]
-zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 ist er sicher vor …d5 und …Sa5, zielt aber weiter auf f7.
-fridolin: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei ist er sicher vor D fünf und Springer A fünf, zielt aber weiter auf F sieben.
+[fridolin-k12c08020]
+zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 zielt er weiter auf f7. Kommt …Sa5, hat er dank c3 das Feld c2.
+fridolin: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei zielt er weiter auf F sieben. Kommt Springer A fünf, hat er dank C drei das Feld C zwei.
 
 [fridolin-k4edfd2f5]
 zeigt: Der Läufer geht aus der Schusslinie von d4 und b4, bleibt aber auf seiner Diagonale Richtung f2. Sehr typisch: Läufer auf b3 gegen Läufer auf a7.
@@ -12029,9 +12032,9 @@ fridolin: Schwarz lehnt ab und stützt D fünf fest. Nachteil: Der Läufer C ach
 zeigt: Weiß erhöht den Druck auf d5.
 fridolin: Weiß erhöht den Druck auf D fünf.
 
-[fridolin-kf74053a6]
-zeigt: Schwarz deckt d5 ein zweites Mal und entwickelt gleichzeitig.
-fridolin: Schwarz deckt D fünf ein zweites Mal und entwickelt gleichzeitig.
+[fridolin-k2ed4f833]
+zeigt: Schwarz deckt d5 noch einmal und entwickelt gleichzeitig.
+fridolin: Schwarz deckt D fünf noch einmal und entwickelt gleichzeitig.
 
 [fridolin-k8f554a1f]
 zeigt: Der Läufer fesselt den Springer f6 an die Dame. Damit verteidigt der Springer d5 nur noch eingeschränkt – indirekter Druck auf d5.
@@ -12051,8 +12054,9 @@ fridolin: Entwicklung, Kontrolle über E fünf.
 [fridolin-k967147a2]
 fridolin: Schwarz stellt dem Läufer die Frage: tauschen oder zurückziehen? Gleichzeitig bekommt der König ein Luftloch gegen spätere Grundreihenmatts.
 
-[fridolin-kec51fe52]
-fridolin: Weiß hält die Fesselung aufrecht.
+[fridolin-k0584016d]
+zeigt: Weiß behält den Läufer und den Druck auf f6.
+fridolin: Weiß behält den Läufer und den Druck auf F sechs.
 
 [fridolin-kce7c7635]
 zeigt: Tartakower-Variante: Schwarz löst sein Hauptproblem. Der Läufer c8 kommt über b7 ins Spiel und zielt auf das Zentrum. Später befreit Schwarz sich oft mit …c5.
@@ -13030,9 +13034,9 @@ fridolin: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahr
 zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
 fridolin: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
 
-[fridolin-kfe9c5f67]
-zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
-fridolin: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+[fridolin-k4aae36a2]
+zeigt: Schwarz: 3…Lc5 heißt Giuoco Piano, zieht Schwarz stattdessen 3…Sf6, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+fridolin: Schwarz: Läufer C fünf heißt Giuoco Piano, zieht Schwarz stattdessen Springer F sechs, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
 
 [fridolin-k883f9a72]
 zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
@@ -13124,9 +13128,9 @@ irina: Weiß schlägt zurück. Der Springer steht stark in der Mitte.
 zeigt: Entwicklung mit Angriff auf e4 – Weiß muss den Bauern decken.
 irina: Entwicklung mit Angriff auf E vier – Weiß muss den Bauern decken.
 
-[irina-ka052ca74]
-zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
-irina: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt steht Weiß schon mit vier Zentrumsfiguren da.
+[irina-k16d4bc83]
+zeigt: Weiß deckt e4 und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
+irina: Weiß deckt E vier und entwickelt gleichzeitig. Jetzt hat Weiß schon beide Springer im Spiel, Schwarz erst einen.
 
 [irina-k93eda42b]
 zeigt: Der berühmte Najdorf-Zug. Er nimmt Springer und Läufer das Feld b5 weg, bereitet …b5 (Gegenangriff am Damenflügel) vor und hält offen, ob später …e5 oder …e6 kommt.
@@ -13140,9 +13144,9 @@ irina: Englischer Angriff: Der Läufer deckt D vier. Der Plan heißt F drei, Dam
 zeigt: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld d5 wird zum Loch und der Bauer d6 rückständig. Das ist der Grundkonflikt dieser Variante.
 irina: Schwarz vertreibt den Springer mit Tempo und gewinnt Raum. Der Preis: Das Feld D fünf wird zum Loch und der Bauer D sechs rückständig. Das ist der Grundkonflikt dieser Variante.
 
-[irina-k0955f785]
-zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde er einfach geschlagen.)
-irina: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. Auf F fünf würde er einfach geschlagen.
+[irina-kd987786b]
+zeigt: Der Springer zieht zurück. Auf b3 ist er sicher und kontrolliert c5 und d4. (Auf f5 würde ihn der Läufer c8 abtauschen.)
+irina: Der Springer zieht zurück. Auf B drei ist er sicher und kontrolliert C fünf und D vier. (Auf F fünf würde ihn der Läufer C acht abtauschen.)
 
 [irina-k840b6a55]
 zeigt: Schwarz entwickelt den Läufer genau dorthin, wo er das Loch d5 bewacht. Merke: Wer d5 kontrolliert, kontrolliert diese Variante.
@@ -13155,9 +13159,9 @@ irina: Ein vielseitiger Zug: stützt E vier, verhindert den Springer auf G vier 
 [irina-k1e0bcc67]
 irina: Entwicklung und Vorbereitung der Rochade.
 
-[irina-ka4c4cf2a]
-zeigt: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit Lh6 Druck machen.
-irina: Die Dame verbindet die Figuren, bereitet die lange Rochade vor und kann später mit dem Läufer auf H sechs Druck machen.
+[irina-k547af813]
+zeigt: Die Dame deckt den Läufer e3 und macht den Weg frei für die lange Rochade.
+irina: Die Dame deckt den Läufer E drei und macht den Weg frei für die lange Rochade.
 
 [irina-kdbdb08fd]
 irina: Der schwarze König geht in Sicherheit – auf den Königsflügel.
@@ -13292,9 +13296,9 @@ irina: Der Turm geht auf die E-Linie: Er stützt E vier und den späteren Vorsto
 zeigt: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld a7 für den Läufer c5. Ohne a6 könnte Weiß den Läufer mit b4 oder d4 vertreiben und Tempo gewinnen.
 irina: Ein wichtiger Vorbeugezug: Schwarz schafft das Rückzugsfeld A sieben für den Läufer C fünf. Ohne A sechs könnte Weiß den Läufer mit B vier oder D vier vertreiben und Tempo gewinnen.
 
-[irina-kd3856614]
-zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 ist er sicher vor …d5 und …Sa5, zielt aber weiter auf f7.
-irina: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei ist er sicher vor D fünf und Springer A fünf, zielt aber weiter auf F sieben.
+[irina-kdaa3efa8]
+zeigt: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf b3 zielt er weiter auf f7. Kommt …Sa5, hat er dank c3 das Feld c2.
+irina: Auch Weiß zieht seinen Läufer vorsorglich zurück. Auf B drei zielt er weiter auf F sieben. Kommt Springer A fünf, hat er dank C drei das Feld C zwei.
 
 [irina-k7e03f7dd]
 zeigt: Der Läufer geht aus der Schusslinie von d4 und b4, bleibt aber auf seiner Diagonale Richtung f2. Sehr typisch: Läufer auf b3 gegen Läufer auf a7.
@@ -13324,9 +13328,9 @@ irina: Schwarz lehnt ab und stützt D fünf fest. Nachteil: Der Läufer C acht i
 zeigt: Weiß erhöht den Druck auf d5.
 irina: Weiß erhöht den Druck auf D fünf.
 
-[irina-k8436120e]
-zeigt: Schwarz deckt d5 ein zweites Mal und entwickelt gleichzeitig.
-irina: Schwarz deckt D fünf ein zweites Mal und entwickelt gleichzeitig.
+[irina-k8e6815cb]
+zeigt: Schwarz deckt d5 noch einmal und entwickelt gleichzeitig.
+irina: Schwarz deckt D fünf noch einmal und entwickelt gleichzeitig.
 
 [irina-kf2e42f47]
 zeigt: Der Läufer fesselt den Springer f6 an die Dame. Damit verteidigt der Springer d5 nur noch eingeschränkt – indirekter Druck auf d5.
@@ -13346,8 +13350,9 @@ irina: Entwicklung, Kontrolle über E fünf.
 [irina-k883fcd2a]
 irina: Schwarz stellt dem Läufer die Frage: tauschen oder zurückziehen? Gleichzeitig bekommt der König ein Luftloch gegen spätere Grundreihenmatts.
 
-[irina-k37deaa4a]
-irina: Weiß hält die Fesselung aufrecht.
+[irina-ke780b205]
+zeigt: Weiß behält den Läufer und den Druck auf f6.
+irina: Weiß behält den Läufer und den Druck auf F sechs.
 
 [irina-k3163cb2d]
 zeigt: Tartakower-Variante: Schwarz löst sein Hauptproblem. Der Läufer c8 kommt über b7 ins Spiel und zielt auf das Zentrum. Später befreit Schwarz sich oft mit …c5.
@@ -14309,9 +14314,9 @@ irina: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhun
 zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
 irina: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
 
-[irina-k6044396f]
-zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
-irina: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+[irina-k77d1a17a]
+zeigt: Schwarz: 3…Lc5 heißt Giuoco Piano, zieht Schwarz stattdessen 3…Sf6, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+irina: Schwarz: Läufer C fünf heißt Giuoco Piano, zieht Schwarz stattdessen Springer F sechs, ist es das Zweispringerspiel. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
 
 [irina-k2cbfb4ca]
 zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).

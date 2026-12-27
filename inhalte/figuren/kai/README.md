@@ -25,7 +25,7 @@ Sturmgrauer Umhang, Schachuhr. Knapp, elektrisch.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#kai) 43 · [Englisch](../../../stimmen/en/README.md#kai) 43 · [Spanisch](../../../stimmen/es/README.md#kai) 43 · [Französisch](../../../stimmen/fr/README.md#kai) 43 · [Italienisch](../../../stimmen/it/README.md#kai) 43 · [Japanisch](../../../stimmen/ja/README.md#kai) 43 · [Niederländisch](../../../stimmen/nl/README.md#kai) 43 · [Polnisch](../../../stimmen/pl/README.md#kai) 43 · [Portugiesisch](../../../stimmen/pt/README.md#kai) 43 · [Russisch](../../../stimmen/ru/README.md#kai) 43 · [Chinesisch](../../../stimmen/zh/README.md#kai) 43
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#kai) 43 · [Englisch](../../../stimmen/en/README.md#kai) 43 · [Spanisch](../../../stimmen/es/README.md#kai) 43 · [Französisch](../../../stimmen/fr/README.md#kai) 43 · [Italienisch](../../../stimmen/it/README.md#kai) 43 · [Japanisch](../../../stimmen/ja/README.md#kai) 43 · [Niederländisch](../../../stimmen/nl/README.md#kai) 43 · [Polnisch](../../../stimmen/pl/README.md#kai) 43 · [Portugiesisch](../../../stimmen/pt/README.md#kai) 39 · [Russisch](../../../stimmen/ru/README.md#kai) 43 · [Chinesisch](../../../stimmen/zh/README.md#kai) 43
 
 - ElevenLabs-Kennung: `XLJaoNbr768ugNy0Sewp`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

@@ -1,5 +1,5 @@
 TITEL
-Prolog
+Prologue
 
 --------------- ABSCHNITT 1 ---------------
 
@@ -20,7 +20,7 @@ TITEL
 Le premier coup
 
 GESCHICHTE
-Avance ton pion roi de deux cases – de <b>e2</b> to <b>e4</b>. Touche la pièce, puis la case d’arrivée. Ou fais-la glisser avec le doigt.
+Avance ton pion roi de deux cases – de <b>e2</b> à <b>e4</b>. Touche la pièce, puis la case d’arrivée. Ou fais-la glisser avec le doigt.
 
 KNOPF
 Suivant ›

@@ -8070,9 +8070,9 @@ gustav: Wit slaat terug. Het paard staat sterk in het midden.
 zeigt: Ontwikkeling met aanval op e4 – wit moet de pion dekken.
 gustav: Ontwikkeling met aanval op E vier – wit moet de pion dekken.
 
-[gustav-k1dc17646]
-zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
-gustav: Wit dekt E vier en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
+[gustav-kfadabe4e]
+zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
+gustav: Wit dekt E vier en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
 
 [gustav-k7075e376]
 zeigt: De beroemde Najdorf-zet. Hij neemt paard en loper het veld b5 af, bereidt …b5 voor (tegenaanval op de damevleugel) en houdt open of later …e5 of …e6 komt.
@@ -8086,9 +8086,9 @@ gustav: Engelse aanval: de loper dekt D vier. Het plan is F drie, Dame D twee, l
 zeigt: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld d5 wordt een gat en de pion d6 achtergebleven. Dat is het basisconflict van deze variant.
 gustav: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld D vijf wordt een gat en de pion D zes achtergebleven. Dat is het basisconflict van deze variant.
 
-[gustav-kfd84ace9]
-zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou het gewoon geslagen worden.)
-gustav: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou het gewoon geslagen worden.)
+[gustav-kde8e6486]
+zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou de loper van c8 het afruilen.)
+gustav: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou de loper van C acht het afruilen.)
 
 [gustav-kffb734dc]
 zeigt: Zwart ontwikkelt de loper precies daar waar hij het gat d5 bewaakt. Onthoud: wie d5 controleert, controleert deze variant.
@@ -8101,9 +8101,9 @@ gustav: Een veelzijdige zet: steunt E vier, verhindert Paard G vier (aanval op d
 [gustav-kab90824f]
 gustav: Ontwikkeling en voorbereiding van de rokade.
 
-[gustav-k90dabada]
-zeigt: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Lh6 druk zetten.
-gustav: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Loper H zes druk zetten.
+[gustav-k732b15f4]
+zeigt: De dame dekt de loper op e3 en maakt de weg vrij voor de lange rokade.
+gustav: De dame dekt de loper op E drie en maakt de weg vrij voor de lange rokade.
 
 [gustav-k965014fb]
 gustav: De zwarte koning gaat in veiligheid – op de koningsvleugel.
@@ -8237,9 +8237,9 @@ gustav: De toren gaat naar de e-lijn: hij steunt E vier en de latere opmars D vi
 zeigt: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld a7 voor de loper c5. Zonder a6 zou wit de loper met b4 of d4 kunnen verjagen en tempo winnen.
 gustav: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld A zeven voor de loper C vijf. Zonder A zes zou wit de loper met B vier of D vier kunnen verjagen en tempo winnen.
 
-[gustav-kdad91db1]
-zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 is hij veilig voor …d5 en …Pa5, maar mikt hij nog steeds op f7.
-gustav: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie is hij veilig voor D vijf en Paard A vijf, maar mikt hij nog steeds op F zeven.
+[gustav-k31c88b05]
+zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 mikt hij nog steeds op f7. Komt …Pa5, dan heeft hij dankzij c3 het veld c2.
+gustav: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie mikt hij nog steeds op F zeven. Komt Paard A vijf, dan heeft hij dankzij C drie het veld C twee.
 
 [gustav-k4c4d358c]
 zeigt: De loper gaat uit de schootslijn van d4 en b4, maar blijft op zijn diagonaal richting f2. Heel typisch: loper op b3 tegen loper op a7.
@@ -8269,9 +8269,9 @@ gustav: Zwart weigert en steunt D vijf stevig. Nadeel: de loper C acht zit achte
 zeigt: Wit verhoogt de druk op d5.
 gustav: Wit verhoogt de druk op D vijf.
 
-[gustav-k94a6e8cf]
-zeigt: Zwart dekt d5 een tweede keer en ontwikkelt tegelijk.
-gustav: Zwart dekt D vijf een tweede keer en ontwikkelt tegelijk.
+[gustav-ka2704063]
+zeigt: Zwart dekt d5 nog een keer en ontwikkelt tegelijk.
+gustav: Zwart dekt D vijf nog een keer en ontwikkelt tegelijk.
 
 [gustav-k45ac7657]
 zeigt: De loper pent het paard f6 aan de dame. Daardoor verdedigt het paard d5 nog maar beperkt – indirecte druk op d5.
@@ -8291,8 +8291,9 @@ gustav: Ontwikkeling, controle over E vijf.
 [gustav-k3e10d2ce]
 gustav: Zwart stelt de loper de vraag: ruilen of terugtrekken? Tegelijk krijgt de koning een luchtgat tegen latere achterlijnmatten.
 
-[gustav-k3adb58f1]
-gustav: Wit houdt de penning vast.
+[gustav-k2e50dff8]
+zeigt: Wit houdt de loper en de druk op f6.
+gustav: Wit houdt de loper en de druk op F zes.
 
 [gustav-kce95441d]
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
@@ -8532,8 +8533,8 @@ gustav: Mat met zwaar stuk
 [gustav-k0a2a43e1]
 gustav: Relatieve penning
 
-[gustav-k29c6b8c5]
-gustav: Röntgenaanval
+[gustav-kfd2d9bcf]
+gustav: Spies
 
 [gustav-k357e6f05]
 gustav: Aftrekaanval
@@ -8574,8 +8575,8 @@ gustav: Blootgestelde koning
 [gustav-kfd7efe91]
 gustav: Openingsplan
 
-[gustav-k692770c1]
-gustav: Toreneindspel
+[gustav-kccbc3877]
+gustav: Toren en vrijpion
 
 [gustav-k947769f3]
 gustav: Offer
@@ -8607,8 +8608,8 @@ gustav: Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de
 [gustav-kadede2df]
 gustav: Je stuk doet mee. Op een toernooi moet je een aangeraakt stuk zetten, dus beslis voordat je het pakt.
 
-[gustav-kea7ca685]
-gustav: Let op: Kondig rechtzetten aan
+[gustav-k32ff61ed]
+gustav: Let op: Wil je een stuk alleen rechtzetten, zeg dat dan vooraf.
 
 [gustav-kab429f57]
 zeigt: Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
@@ -8618,8 +8619,8 @@ gustav: Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je
 zeigt: Je zag de dreiging tegen e5. Je zet dekt de pion of valt zelf e4 aan.
 gustav: Je zag de dreiging tegen E vijf. Je zet dekt de pion of valt zelf E vier aan.
 
-[gustav-k786e8ee6]
-gustav: Let op: Een penning kan die verhinderen
+[gustav-k7f375728]
+gustav: Let op: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [gustav-ka893443a]
 zeigt: Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
@@ -8629,8 +8630,8 @@ gustav: Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
 zeigt: Niemand dekt de pion op e5. Je dame wint hem en geeft meteen schaak.
 gustav: Niemand dekt de pion op E vijf. Je dame wint hem en geeft meteen schaak.
 
-[gustav-k881558cf]
-gustav: Let op: Ongedekt kan veilig zijn
+[gustav-kac724708]
+gustav: Let op: Een ongedekt stuk is niet altijd in gevaar.
 
 [gustav-kada18cc7]
 zeigt: Val de pion op d5 aan met een eigen pion.
@@ -8640,8 +8641,8 @@ gustav: Val de pion op D vijf aan met een eigen pion.
 zeigt: Je pion valt d5 aan. Zwart moet nu iets met zijn centrum doen.
 gustav: Je pion valt D vijf aan. Zwart moet nu iets met zijn centrum doen.
 
-[gustav-k1c44e74f]
-gustav: Let op: Druk van ver telt mee
+[gustav-k7932af6b]
+gustav: Let op: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [gustav-k22e77759]
 gustav: Breng nog een licht stuk richting het centrum in het spel.
@@ -8649,8 +8650,8 @@ gustav: Breng nog een licht stuk richting het centrum in het spel.
 [gustav-k89fa2def]
 gustav: Twee van je stukken doen nu mee. Een aanval met één stuk is makkelijk af te slaan.
 
-[gustav-kc1427be6]
-gustav: Let op: Pak directe winst
+[gustav-k48d217f3]
+gustav: Let op: Kun je meteen iets winnen, doe het.
 
 [gustav-k0badcf13]
 zeigt: Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
@@ -8659,8 +8660,8 @@ gustav: Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richtin
 [gustav-k5a051ea1]
 gustav: Er zijn nu twee stukken ontwikkeld. Een tweede paardzet had je die voortgang gekost.
 
-[gustav-kc6abfbd5]
-gustav: Let op: Red een aangevallen stuk
+[gustav-ka8c8fd13]
+gustav: Let op: Wordt het stuk aangevallen, dan mag het nog een keer zetten.
 
 [gustav-kd335f3db]
 zeigt: Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
@@ -8670,8 +8671,8 @@ gustav: Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard 
 zeigt: Hier raken d4, Pf3 en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 gustav: Hier raken D vier, Paard F drie en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 
-[gustav-k74ee53cd]
-gustav: Let op: Terugslaan in het Scandinavisch
+[gustav-ka9af9b85]
+gustav: Let op: In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima.
 
 [gustav-k965887bb]
 gustav: Welke zet brengt je koning in veiligheid?
@@ -8679,8 +8680,8 @@ gustav: Welke zet brengt je koning in veiligheid?
 [gustav-k813a70e4]
 gustav: Je koning staat achter zijn pionnen. Met dezelfde zet komt ook de toren dichter bij het spel.
 
-[gustav-k8492ea36]
-gustav: Let op: Controleer de gekozen vleugel
+[gustav-k93a76e88]
+gustav: Let op: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [gustav-k821eab8a]
 zeigt: Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
@@ -8690,8 +8691,8 @@ gustav: Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf 
 zeigt: Vanaf hier bestrijkt je paard twee centrumvelden. Op a3 of h3 zou het er geen bereiken.
 gustav: Vanaf hier bestrijkt je paard twee centrumvelden. Op A drie of H drie zou het er geen bereiken.
 
-[gustav-ke98e3595]
-gustav: Let op: Aan de rand kan een vork
+[gustav-ke67ffcd6]
+gustav: Let op: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [gustav-kee53fbd1]
 gustav: Er zijn bijna geen stukken meer. Breng je koning naar voren.
@@ -8699,8 +8700,8 @@ gustav: Er zijn bijna geen stukken meer. Breng je koning naar voren.
 [gustav-k7fdbd4c1]
 gustav: Je koning helpt nu mee en kan de pion begeleiden. Zwart heeft geen stukken meer om hem mat te zetten.
 
-[gustav-k5afb044e]
-gustav: Let op: Pas op voor mat door zware stukken
+[gustav-kc2f8c75b]
+gustav: Let op: Staan er nog dames of torens op het bord, let dan op mat.
 
 [gustav-k8e4e1612]
 gustav: De koning staat aan de rand. Zet hem in één zet mat.
@@ -8709,8 +8710,8 @@ gustav: De koning staat aan de rand. Zet hem in één zet mat.
 zeigt: De toren geeft schaak op de achtste rij. Je koning op g6 bewaakt g7 en h7. Er is geen vluchtveld meer.
 gustav: De toren geeft schaak op de achtste rij. Je koning op G zes bewaakt G zeven en H zeven. Er is geen vluchtveld meer.
 
-[gustav-k27eaa4cf]
-gustav: Let op: Vermijd pat
+[gustav-k761160f0]
+gustav: Let op: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [gustav-ke7a96d33]
 gustav: Bekijk eerst alle schaakzetten. Welke zet mat?
@@ -8719,8 +8720,8 @@ gustav: Bekijk eerst alle schaakzetten. Welke zet mat?
 zeigt: De dame slaat op f7 en geeft mat. De loper op c4 dekt haar, dus de koning mag niet slaan.
 gustav: De dame slaat op F zeven en geeft mat. De loper op C vier dekt haar, dus de koning mag niet slaan.
 
-[gustav-k41354c54]
-gustav: Let op: Een stille zet kan winnen
+[gustav-k8c0a6642]
+gustav: Let op: Soms wint ook een heel rustige zet.
 
 [gustav-k496d7f3f]
 zeigt: Wit heeft op d5 geslagen. Win de pion meteen terug.
@@ -8730,8 +8731,8 @@ gustav: Wit heeft op D vijf geslagen. Win de pion meteen terug.
 zeigt: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Pc3 moet je dame weer zetten.
 gustav: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Paard C drie moet je dame weer zetten.
 
-[gustav-k7c971dcb]
-gustav: Let op: Let op tussenzetten
+[gustav-kdd1404bd]
+gustav: Let op: Een tussenzet kan de hele berekening veranderen.
 
 [gustav-k4456fb50]
 gustav: Welk paard ontwikkel je zonder het aan de rand te zetten?
@@ -8739,8 +8740,8 @@ gustav: Welk paard ontwikkel je zonder het aan de rand te zetten?
 [gustav-k1a6897be]
 gustav: Je paard doet mee. Het komt maar langzaam vooruit, dus vroeg beginnen loont.
 
-[gustav-k1aaa6e52]
-gustav: Let op: Een loper kan dringend dreigen
+[gustav-k5834282c]
+gustav: Let op: Dreigt je loper iets, dan mag hij eerst.
 
 [gustav-kef6e875b]
 gustav: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
@@ -8748,8 +8749,8 @@ gustav: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
 [gustav-ke9bcc476]
 gustav: Er doet een stuk meer mee. Pionnen kunnen nooit terug, dus elke pionzet heeft een goede reden nodig.
 
-[gustav-ka9046c8a]
-gustav: Let op: Gambieten kunnen ze rechtvaardigen
+[gustav-k0062dfc8]
+gustav: Let op: In sommige openingen hoort een vroege pionzet bij het plan.
 
 [gustav-k73e8ad90]
 zeigt: Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
@@ -8758,8 +8759,8 @@ gustav: Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijv
 [gustav-kf7a3eb2e]
 gustav: Er helpt een stuk meer mee. De drie pionnen voor je koning blijven bij elkaar en laten geen gat.
 
-[gustav-k8a1e995a]
-gustav: Let op: Maak zo nodig een vluchtveld
+[gustav-kf4f276b7]
+gustav: Let op: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [gustav-k45cbd0fa]
 gustav: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
@@ -8767,8 +8768,8 @@ gustav: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
 [gustav-k4c49e691]
 gustav: Je torens dekken elkaar nu. Elk van beide kan een lijn in het midden bezetten.
 
-[gustav-k2613e853]
-gustav: Let op: Beantwoord eerst directe dreigingen
+[gustav-k64f6207b]
+gustav: Let op: Dreigt je tegenstander iets, dan gaat dat voor.
 
 [gustav-k3b853a4e]
 gustav: Zet je toren op een lijn zonder pionnen.
@@ -8776,8 +8777,8 @@ gustav: Zet je toren op een lijn zonder pionnen.
 [gustav-k07ed03d3]
 gustav: Geen pion staat de toren in de weg. Hij werkt nu tot diep in de vijandelijke stelling.
 
-[gustav-k49a4f8aa]
-gustav: Let op: Een halfopen lijn kan een doel bieden
+[gustav-k2e908dfe]
+gustav: Let op: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [gustav-kcb38608c]
 gustav: Je staat een paard voor. Ruil nu de torens.
@@ -8785,8 +8786,8 @@ gustav: Je staat een paard voor. Ruil nu de torens.
 [gustav-k5f96bc94]
 gustav: Zwart slaat terug, de torens zijn weg en je paard blijft over. Hoe minder stukken, hoe zwaarder het telt.
 
-[gustav-k6892ddb2]
-gustav: Let op: Vermijd een remise-eindspel
+[gustav-kd2c287a5]
+gustav: Let op: Ruil niet af naar een eindspel dat maar remise is.
 
 [gustav-k01970a61]
 zeigt: Zet een paard zo neer dat het veld h2 dekt.
@@ -8796,8 +8797,8 @@ gustav: Zet een paard zo neer dat het veld H twee dekt.
 zeigt: Vanaf f3 bewaakt het paard h2. Na de korte rokade beschermt het daar je koning.
 gustav: Vanaf F drie bewaakt het paard H twee. Na de korte rokade beschermt het daar je koning.
 
-[gustav-k94cf321d]
-gustav: Let op: Een gepend paard kan soms niet slaan
+[gustav-kdaeadfcc]
+gustav: Let op: Is het paard gepend, dan dekt het de pion niet echt.
 
 [gustav-k6169fa2e]
 gustav: Je vrijpion moet nog één veld. Breng hem naar de overkant.
@@ -8805,8 +8806,8 @@ gustav: Je vrijpion moet nog één veld. Breng hem naar de overkant.
 [gustav-k983d3788]
 gustav: Je pion is gepromoveerd. De zwarte koning stond te ver weg om hem te stoppen.
 
-[gustav-k10052b54]
-gustav: Let op: Bereken blokkades en wedlopen
+[gustav-kf36f4133]
+gustav: Let op: Tel eerst na of je tegenstander sneller is.
 
 [gustav-k20c2c7a8]
 zeigt: De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
@@ -8816,92 +8817,92 @@ gustav: De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
 zeigt: Je koning staat in het vierkant b4, e4, e1, b1. Gaat de pion lopen, dan haal je hem op tijd in.
 gustav: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat de pion lopen, dan haal je hem op tijd in.
 
-[gustav-kb52815a4]
-gustav: Let op: Tel dubbele stappen en obstakels mee
+[gustav-k3df9bdf6]
+gustav: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [gustav-k61edb9e6]
 gustav: Controleer de dreiging
 
-[gustav-k071e3284]
-gustav: Een penning kan die verhinderen
+[gustav-kfbd0fbbe]
+gustav: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [gustav-ka6e83449]
 gustav: Controleer losse stukken
 
-[gustav-k5e577e0d]
-gustav: Ongedekt kan veilig zijn
+[gustav-k87296a02]
+gustav: Een ongedekt stuk is niet altijd in gevaar.
 
 [gustav-kbe947f23]
 gustav: Bekijk dwingende zetten eerst
 
-[gustav-k0ba1f126]
-gustav: Een stille zet kan winnen
+[gustav-k820d2990]
+gustav: Soms wint ook een heel rustige zet.
 
 [gustav-ka2bb4b12]
 gustav: Rokeer vroeg
 
-[gustav-kf89d9990]
-gustav: Controleer de gekozen vleugel
+[gustav-k2163f902]
+gustav: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [gustav-kfecca602]
 gustav: Bereken de hele ruil
 
-[gustav-ka3c6c161]
-gustav: Let op tussenzetten
+[gustav-kf4126b93]
+gustav: Een tussenzet kan de hele berekening veranderen.
 
 [gustav-k6eb1dbbb]
 gustav: Centraliseer paarden
 
-[gustav-kf5ec8217]
-gustav: Aan de rand kan een vork
+[gustav-k33cb4e30]
+gustav: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [gustav-kd8178911]
 gustav: Behoud het pionnenschild
 
-[gustav-ka2d8065c]
-gustav: Maak zo nodig een vluchtveld
+[gustav-k7035dfc9]
+gustav: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [gustav-k806d019b]
 gustav: Activeer de koning in het eindspel
 
-[gustav-kcb65ce80]
-gustav: Pas op voor mat door zware stukken
+[gustav-k67836ad9]
+gustav: Staan er nog dames of torens op het bord, let dan op mat.
 
 [gustav-k7050815e]
 gustav: Gebruik de vierkantregel
 
-[gustav-kdc7ab55e]
-gustav: Tel dubbele stappen en obstakels mee
+[gustav-k2b6b78f4]
+gustav: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [gustav-k23de73cf]
 gustav: Drijf de koning naar de rand
 
-[gustav-kf89ab4a9]
-gustav: Vermijd pat
+[gustav-k70a28632]
+gustav: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [gustav-k1ddd986f]
 gustav: Torens op open lijnen
 
-[gustav-k236f4188]
-gustav: Een halfopen lijn kan een doel bieden
+[gustav-kcd8e2280]
+gustav: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [gustav-kc7d85c46]
 gustav: Schuif vrijpionnen op
 
-[gustav-k940ca8c6]
-gustav: Bereken blokkades en wedlopen
+[gustav-kb0eaf389]
+gustav: Tel eerst na of je tegenstander sneller is.
 
 [gustav-k5df66de4]
 gustav: Beheers het centrum
 
-[gustav-k200507cd]
-gustav: Druk van ver telt mee
+[gustav-kade9dafd]
+gustav: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [gustav-k72aa4568]
 gustav: Vereenvoudig bij voorsprong
 
-[gustav-k7f360698]
-gustav: Vermijd een remise-eindspel
+[gustav-k1176c28b]
+gustav: Ruil niet af naar een eindspel dat maar remise is.
 
 [gustav-ke736fd86]
 gustav: Tijdnood
@@ -9261,9 +9262,9 @@ gustav: Italiaans: Italiaanse meesters uit de 16e en 17e eeuw – vooral Gioachi
 zeigt: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met d3 (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 gustav: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met D drie (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 
-[gustav-k9afabf2a]
-zeigt: Zwart: Het antwoord 3…Lc5 heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
-gustav: Zwart: Het antwoord Loper C vijf heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
+[gustav-k7caac480]
+zeigt: Zwart: 3…Lc5 heet Giuoco Piano; speelt zwart in plaats daarvan 3…Pf6, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
+gustav: Zwart: Loper C vijf heet Giuoco Piano; speelt zwart in plaats daarvan Paard F zes, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
 
 [gustav-k61b8f1a5]
 gustav: Gambiet komt van het Italiaanse „gambetto” – iemand pootje haken. Bedoeld is: je biedt materiaal aan om iets anders te krijgen (tijd, centrum, aanval).
@@ -9354,9 +9355,9 @@ erna: Wit slaat terug. Het paard staat sterk in het midden.
 zeigt: Ontwikkeling met aanval op e4 – wit moet de pion dekken.
 erna: Ontwikkeling met aanval op E vier – wit moet de pion dekken.
 
-[erna-k247f4ddc]
-zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
-erna: Wit dekt E vier en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
+[erna-k2598ccd0]
+zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
+erna: Wit dekt E vier en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
 
 [erna-k25b93f50]
 zeigt: De beroemde Najdorf-zet. Hij neemt paard en loper het veld b5 af, bereidt …b5 voor (tegenaanval op de damevleugel) en houdt open of later …e5 of …e6 komt.
@@ -9370,9 +9371,9 @@ erna: Engelse aanval: de loper dekt D vier. Het plan is F drie, Dame D twee, lan
 zeigt: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld d5 wordt een gat en de pion d6 achtergebleven. Dat is het basisconflict van deze variant.
 erna: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld D vijf wordt een gat en de pion D zes achtergebleven. Dat is het basisconflict van deze variant.
 
-[erna-k13c6c0cf]
-zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou het gewoon geslagen worden.)
-erna: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou het gewoon geslagen worden.)
+[erna-k688d4184]
+zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou de loper van c8 het afruilen.)
+erna: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou de loper van C acht het afruilen.)
 
 [erna-k058e227a]
 zeigt: Zwart ontwikkelt de loper precies daar waar hij het gat d5 bewaakt. Onthoud: wie d5 controleert, controleert deze variant.
@@ -9385,9 +9386,9 @@ erna: Een veelzijdige zet: steunt E vier, verhindert Paard G vier (aanval op de 
 [erna-k83edce5d]
 erna: Ontwikkeling en voorbereiding van de rokade.
 
-[erna-kc055f6e0]
-zeigt: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Lh6 druk zetten.
-erna: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Loper H zes druk zetten.
+[erna-k9aaef526]
+zeigt: De dame dekt de loper op e3 en maakt de weg vrij voor de lange rokade.
+erna: De dame dekt de loper op E drie en maakt de weg vrij voor de lange rokade.
 
 [erna-k1fcdf6ed]
 erna: De zwarte koning gaat in veiligheid – op de koningsvleugel.
@@ -9521,9 +9522,9 @@ erna: De toren gaat naar de e-lijn: hij steunt E vier en de latere opmars D vier
 zeigt: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld a7 voor de loper c5. Zonder a6 zou wit de loper met b4 of d4 kunnen verjagen en tempo winnen.
 erna: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld A zeven voor de loper C vijf. Zonder A zes zou wit de loper met B vier of D vier kunnen verjagen en tempo winnen.
 
-[erna-kf8470523]
-zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 is hij veilig voor …d5 en …Pa5, maar mikt hij nog steeds op f7.
-erna: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie is hij veilig voor D vijf en Paard A vijf, maar mikt hij nog steeds op F zeven.
+[erna-k184df77b]
+zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 mikt hij nog steeds op f7. Komt …Pa5, dan heeft hij dankzij c3 het veld c2.
+erna: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie mikt hij nog steeds op F zeven. Komt Paard A vijf, dan heeft hij dankzij C drie het veld C twee.
 
 [erna-k7c5467de]
 zeigt: De loper gaat uit de schootslijn van d4 en b4, maar blijft op zijn diagonaal richting f2. Heel typisch: loper op b3 tegen loper op a7.
@@ -9553,9 +9554,9 @@ erna: Zwart weigert en steunt D vijf stevig. Nadeel: de loper C acht zit achter 
 zeigt: Wit verhoogt de druk op d5.
 erna: Wit verhoogt de druk op D vijf.
 
-[erna-ke1d06f51]
-zeigt: Zwart dekt d5 een tweede keer en ontwikkelt tegelijk.
-erna: Zwart dekt D vijf een tweede keer en ontwikkelt tegelijk.
+[erna-k2d5cba91]
+zeigt: Zwart dekt d5 nog een keer en ontwikkelt tegelijk.
+erna: Zwart dekt D vijf nog een keer en ontwikkelt tegelijk.
 
 [erna-k053c3a75]
 zeigt: De loper pent het paard f6 aan de dame. Daardoor verdedigt het paard d5 nog maar beperkt – indirecte druk op d5.
@@ -9575,8 +9576,9 @@ erna: Ontwikkeling, controle over E vijf.
 [erna-kb29186b8]
 erna: Zwart stelt de loper de vraag: ruilen of terugtrekken? Tegelijk krijgt de koning een luchtgat tegen latere achterlijnmatten.
 
-[erna-keffac1d3]
-erna: Wit houdt de penning vast.
+[erna-kad88713a]
+zeigt: Wit houdt de loper en de druk op f6.
+erna: Wit houdt de loper en de druk op F zes.
 
 [erna-ka4c143ff]
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
@@ -9816,8 +9818,8 @@ erna: Mat met zwaar stuk
 [erna-k82b33eb3]
 erna: Relatieve penning
 
-[erna-ke87f75e3]
-erna: Röntgenaanval
+[erna-k3308bf61]
+erna: Spies
 
 [erna-k041309cf]
 erna: Aftrekaanval
@@ -9858,8 +9860,8 @@ erna: Blootgestelde koning
 [erna-k59e9becf]
 erna: Openingsplan
 
-[erna-k1e62aaff]
-erna: Toreneindspel
+[erna-ka9674bad]
+erna: Toren en vrijpion
 
 [erna-k51e650ad]
 erna: Offer
@@ -9891,8 +9893,8 @@ erna: Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de r
 [erna-kce572ef9]
 erna: Je stuk doet mee. Op een toernooi moet je een aangeraakt stuk zetten, dus beslis voordat je het pakt.
 
-[erna-kcaeb2a8f]
-erna: Let op: Kondig rechtzetten aan
+[erna-k86e9f72b]
+erna: Let op: Wil je een stuk alleen rechtzetten, zeg dat dan vooraf.
 
 [erna-k7021e1b5]
 zeigt: Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
@@ -9902,8 +9904,8 @@ erna: Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je k
 zeigt: Je zag de dreiging tegen e5. Je zet dekt de pion of valt zelf e4 aan.
 erna: Je zag de dreiging tegen E vijf. Je zet dekt de pion of valt zelf E vier aan.
 
-[erna-kd4de69f0]
-erna: Let op: Een penning kan die verhinderen
+[erna-k52627a6a]
+erna: Let op: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [erna-k71a8edd4]
 zeigt: Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
@@ -9913,8 +9915,8 @@ erna: Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
 zeigt: Niemand dekt de pion op e5. Je dame wint hem en geeft meteen schaak.
 erna: Niemand dekt de pion op E vijf. Je dame wint hem en geeft meteen schaak.
 
-[erna-k627d24b9]
-erna: Let op: Ongedekt kan veilig zijn
+[erna-k88994006]
+erna: Let op: Een ongedekt stuk is niet altijd in gevaar.
 
 [erna-k4fce8e95]
 zeigt: Val de pion op d5 aan met een eigen pion.
@@ -9924,8 +9926,8 @@ erna: Val de pion op D vijf aan met een eigen pion.
 zeigt: Je pion valt d5 aan. Zwart moet nu iets met zijn centrum doen.
 erna: Je pion valt D vijf aan. Zwart moet nu iets met zijn centrum doen.
 
-[erna-kd5edb5b1]
-erna: Let op: Druk van ver telt mee
+[erna-kfad62751]
+erna: Let op: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [erna-ka8400363]
 erna: Breng nog een licht stuk richting het centrum in het spel.
@@ -9933,8 +9935,8 @@ erna: Breng nog een licht stuk richting het centrum in het spel.
 [erna-kdb069881]
 erna: Twee van je stukken doen nu mee. Een aanval met één stuk is makkelijk af te slaan.
 
-[erna-k7b69b898]
-erna: Let op: Pak directe winst
+[erna-kf17a1741]
+erna: Let op: Kun je meteen iets winnen, doe het.
 
 [erna-k30f51849]
 zeigt: Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
@@ -9943,8 +9945,8 @@ erna: Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richting 
 [erna-k1164461b]
 erna: Er zijn nu twee stukken ontwikkeld. Een tweede paardzet had je die voortgang gekost.
 
-[erna-k0f80f4eb]
-erna: Let op: Red een aangevallen stuk
+[erna-k74fbabd1]
+erna: Let op: Wordt het stuk aangevallen, dan mag het nog een keer zetten.
 
 [erna-k1518104d]
 zeigt: Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
@@ -9954,8 +9956,8 @@ erna: Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard F 
 zeigt: Hier raken d4, Pf3 en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 erna: Hier raken D vier, Paard F drie en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 
-[erna-k4c8d619f]
-erna: Let op: Terugslaan in het Scandinavisch
+[erna-kd10bdad7]
+erna: Let op: In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima.
 
 [erna-k78f6ceb1]
 erna: Welke zet brengt je koning in veiligheid?
@@ -9963,8 +9965,8 @@ erna: Welke zet brengt je koning in veiligheid?
 [erna-ka08f38b6]
 erna: Je koning staat achter zijn pionnen. Met dezelfde zet komt ook de toren dichter bij het spel.
 
-[erna-k977af3e4]
-erna: Let op: Controleer de gekozen vleugel
+[erna-k530b3bc6]
+erna: Let op: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [erna-kff8a5828]
 zeigt: Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
@@ -9974,8 +9976,8 @@ erna: Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf en
 zeigt: Vanaf hier bestrijkt je paard twee centrumvelden. Op a3 of h3 zou het er geen bereiken.
 erna: Vanaf hier bestrijkt je paard twee centrumvelden. Op A drie of H drie zou het er geen bereiken.
 
-[erna-kc2ece2d3]
-erna: Let op: Aan de rand kan een vork
+[erna-k11958c04]
+erna: Let op: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [erna-ka10fb9df]
 erna: Er zijn bijna geen stukken meer. Breng je koning naar voren.
@@ -9983,8 +9985,8 @@ erna: Er zijn bijna geen stukken meer. Breng je koning naar voren.
 [erna-k7d775ebf]
 erna: Je koning helpt nu mee en kan de pion begeleiden. Zwart heeft geen stukken meer om hem mat te zetten.
 
-[erna-k7778c76c]
-erna: Let op: Pas op voor mat door zware stukken
+[erna-ka16de7d5]
+erna: Let op: Staan er nog dames of torens op het bord, let dan op mat.
 
 [erna-k8665a9e4]
 erna: De koning staat aan de rand. Zet hem in één zet mat.
@@ -9993,8 +9995,8 @@ erna: De koning staat aan de rand. Zet hem in één zet mat.
 zeigt: De toren geeft schaak op de achtste rij. Je koning op g6 bewaakt g7 en h7. Er is geen vluchtveld meer.
 erna: De toren geeft schaak op de achtste rij. Je koning op G zes bewaakt G zeven en H zeven. Er is geen vluchtveld meer.
 
-[erna-k127ccddd]
-erna: Let op: Vermijd pat
+[erna-ka67e02e6]
+erna: Let op: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [erna-k5df429f9]
 erna: Bekijk eerst alle schaakzetten. Welke zet mat?
@@ -10003,8 +10005,8 @@ erna: Bekijk eerst alle schaakzetten. Welke zet mat?
 zeigt: De dame slaat op f7 en geeft mat. De loper op c4 dekt haar, dus de koning mag niet slaan.
 erna: De dame slaat op F zeven en geeft mat. De loper op C vier dekt haar, dus de koning mag niet slaan.
 
-[erna-k42d9567a]
-erna: Let op: Een stille zet kan winnen
+[erna-k006dbc4c]
+erna: Let op: Soms wint ook een heel rustige zet.
 
 [erna-k02ec3439]
 zeigt: Wit heeft op d5 geslagen. Win de pion meteen terug.
@@ -10014,8 +10016,8 @@ erna: Wit heeft op D vijf geslagen. Win de pion meteen terug.
 zeigt: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Pc3 moet je dame weer zetten.
 erna: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Paard C drie moet je dame weer zetten.
 
-[erna-k658e0b65]
-erna: Let op: Let op tussenzetten
+[erna-k7eaa8edf]
+erna: Let op: Een tussenzet kan de hele berekening veranderen.
 
 [erna-kbaeb1a0e]
 erna: Welk paard ontwikkel je zonder het aan de rand te zetten?
@@ -10023,8 +10025,8 @@ erna: Welk paard ontwikkel je zonder het aan de rand te zetten?
 [erna-kc533a074]
 erna: Je paard doet mee. Het komt maar langzaam vooruit, dus vroeg beginnen loont.
 
-[erna-k6b4ee298]
-erna: Let op: Een loper kan dringend dreigen
+[erna-k7e9a7cda]
+erna: Let op: Dreigt je loper iets, dan mag hij eerst.
 
 [erna-k44ad83a1]
 erna: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
@@ -10032,8 +10034,8 @@ erna: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
 [erna-k319318b0]
 erna: Er doet een stuk meer mee. Pionnen kunnen nooit terug, dus elke pionzet heeft een goede reden nodig.
 
-[erna-kdea11180]
-erna: Let op: Gambieten kunnen ze rechtvaardigen
+[erna-k01f82952]
+erna: Let op: In sommige openingen hoort een vroege pionzet bij het plan.
 
 [erna-k1827adfe]
 zeigt: Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
@@ -10042,8 +10044,8 @@ erna: Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijven
 [erna-k226f3fb0]
 erna: Er helpt een stuk meer mee. De drie pionnen voor je koning blijven bij elkaar en laten geen gat.
 
-[erna-k4932af38]
-erna: Let op: Maak zo nodig een vluchtveld
+[erna-kebbb5a85]
+erna: Let op: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [erna-k053aacd4]
 erna: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
@@ -10051,8 +10053,8 @@ erna: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
 [erna-kdfcccc93]
 erna: Je torens dekken elkaar nu. Elk van beide kan een lijn in het midden bezetten.
 
-[erna-kce784099]
-erna: Let op: Beantwoord eerst directe dreigingen
+[erna-k042755cd]
+erna: Let op: Dreigt je tegenstander iets, dan gaat dat voor.
 
 [erna-k2758bd74]
 erna: Zet je toren op een lijn zonder pionnen.
@@ -10060,8 +10062,8 @@ erna: Zet je toren op een lijn zonder pionnen.
 [erna-k2d7f8561]
 erna: Geen pion staat de toren in de weg. Hij werkt nu tot diep in de vijandelijke stelling.
 
-[erna-k2d0f8c94]
-erna: Let op: Een halfopen lijn kan een doel bieden
+[erna-kfa9f5b24]
+erna: Let op: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [erna-k6b8b5cf6]
 erna: Je staat een paard voor. Ruil nu de torens.
@@ -10069,8 +10071,8 @@ erna: Je staat een paard voor. Ruil nu de torens.
 [erna-kf0a85d9e]
 erna: Zwart slaat terug, de torens zijn weg en je paard blijft over. Hoe minder stukken, hoe zwaarder het telt.
 
-[erna-k62462354]
-erna: Let op: Vermijd een remise-eindspel
+[erna-kca78a31f]
+erna: Let op: Ruil niet af naar een eindspel dat maar remise is.
 
 [erna-kdedfc03b]
 zeigt: Zet een paard zo neer dat het veld h2 dekt.
@@ -10080,8 +10082,8 @@ erna: Zet een paard zo neer dat het veld H twee dekt.
 zeigt: Vanaf f3 bewaakt het paard h2. Na de korte rokade beschermt het daar je koning.
 erna: Vanaf F drie bewaakt het paard H twee. Na de korte rokade beschermt het daar je koning.
 
-[erna-k7ca11683]
-erna: Let op: Een gepend paard kan soms niet slaan
+[erna-k7217c8a6]
+erna: Let op: Is het paard gepend, dan dekt het de pion niet echt.
 
 [erna-k3e98ddd8]
 erna: Je vrijpion moet nog één veld. Breng hem naar de overkant.
@@ -10089,8 +10091,8 @@ erna: Je vrijpion moet nog één veld. Breng hem naar de overkant.
 [erna-kc8200b96]
 erna: Je pion is gepromoveerd. De zwarte koning stond te ver weg om hem te stoppen.
 
-[erna-kfb7f669a]
-erna: Let op: Bereken blokkades en wedlopen
+[erna-k00f1d3ad]
+erna: Let op: Tel eerst na of je tegenstander sneller is.
 
 [erna-k6d6d8f36]
 zeigt: De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
@@ -10100,92 +10102,92 @@ erna: De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
 zeigt: Je koning staat in het vierkant b4, e4, e1, b1. Gaat de pion lopen, dan haal je hem op tijd in.
 erna: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat de pion lopen, dan haal je hem op tijd in.
 
-[erna-k9601e702]
-erna: Let op: Tel dubbele stappen en obstakels mee
+[erna-kcf5adcd8]
+erna: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [erna-ke55c68e4]
 erna: Controleer de dreiging
 
-[erna-k2e7589de]
-erna: Een penning kan die verhinderen
+[erna-k5d3413f0]
+erna: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [erna-kabcb7cc3]
 erna: Controleer losse stukken
 
-[erna-k56416217]
-erna: Ongedekt kan veilig zijn
+[erna-kde6e3f40]
+erna: Een ongedekt stuk is niet altijd in gevaar.
 
 [erna-ka6e2f4d5]
 erna: Bekijk dwingende zetten eerst
 
-[erna-ke070b51c]
-erna: Een stille zet kan winnen
+[erna-k0d66ae2a]
+erna: Soms wint ook een heel rustige zet.
 
 [erna-k441852a8]
 erna: Rokeer vroeg
 
-[erna-k2d94890e]
-erna: Controleer de gekozen vleugel
+[erna-ke533bb90]
+erna: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [erna-k94aab07c]
 erna: Bereken de hele ruil
 
-[erna-k2585f813]
-erna: Let op tussenzetten
+[erna-k484f2545]
+erna: Een tussenzet kan de hele berekening veranderen.
 
 [erna-kf59eac65]
 erna: Centraliseer paarden
 
-[erna-kee6a420d]
-erna: Aan de rand kan een vork
+[erna-k70c9a52e]
+erna: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [erna-k121fcaff]
 erna: Behoud het pionnenschild
 
-[erna-kf5ea1192]
-erna: Maak zo nodig een vluchtveld
+[erna-kaa7ea21f]
+erna: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [erna-k229f7a2d]
 erna: Activeer de koning in het eindspel
 
-[erna-k57ad9636]
-erna: Pas op voor mat door zware stukken
+[erna-k03692133]
+erna: Staan er nog dames of torens op het bord, let dan op mat.
 
 [erna-k00755624]
 erna: Gebruik de vierkantregel
 
-[erna-k627e534c]
-erna: Tel dubbele stappen en obstakels mee
+[erna-k6f78e89e]
+erna: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [erna-k8f2cc3a5]
 erna: Drijf de koning naar de rand
 
-[erna-k9a3a33f7]
-erna: Vermijd pat
+[erna-kb62fd0c8]
+erna: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [erna-ka61ecb41]
 erna: Torens op open lijnen
 
-[erna-k5524f642]
-erna: Een halfopen lijn kan een doel bieden
+[erna-ke4dac3c6]
+erna: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [erna-k8ebb3e64]
 erna: Schuif vrijpionnen op
 
-[erna-k64d7eaec]
-erna: Bereken blokkades en wedlopen
+[erna-k67e36a3b]
+erna: Tel eerst na of je tegenstander sneller is.
 
 [erna-kee621d66]
 erna: Beheers het centrum
 
-[erna-k88b86b47]
-erna: Druk van ver telt mee
+[erna-k7bdea3a3]
+erna: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [erna-kac736a2e]
 erna: Vereenvoudig bij voorsprong
 
-[erna-k28252daa]
-erna: Vermijd een remise-eindspel
+[erna-k315e27cd]
+erna: Ruil niet af naar een eindspel dat maar remise is.
 
 [erna-k49174c44]
 erna: Tijdnood
@@ -10545,9 +10547,9 @@ erna: Italiaans: Italiaanse meesters uit de 16e en 17e eeuw – vooral Gioachino
 zeigt: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met d3 (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 erna: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met D drie (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 
-[erna-k7a16aa98]
-zeigt: Zwart: Het antwoord 3…Lc5 heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
-erna: Zwart: Het antwoord Loper C vijf heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
+[erna-k23d46262]
+zeigt: Zwart: 3…Lc5 heet Giuoco Piano; speelt zwart in plaats daarvan 3…Pf6, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
+erna: Zwart: Loper C vijf heet Giuoco Piano; speelt zwart in plaats daarvan Paard F zes, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
 
 [erna-kf81db8bf]
 erna: Gambiet komt van het Italiaanse „gambetto” – iemand pootje haken. Bedoeld is: je biedt materiaal aan om iets anders te krijgen (tijd, centrum, aanval).
@@ -10638,9 +10640,9 @@ theo: Wit slaat terug. Het paard staat sterk in het midden.
 zeigt: Ontwikkeling met aanval op e4 – wit moet de pion dekken.
 theo: Ontwikkeling met aanval op E vier – wit moet de pion dekken.
 
-[theo-kc3a566ee]
-zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
-theo: Wit dekt E vier en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
+[theo-kaa58db46]
+zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
+theo: Wit dekt E vier en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
 
 [theo-k8ff32c9e]
 zeigt: De beroemde Najdorf-zet. Hij neemt paard en loper het veld b5 af, bereidt …b5 voor (tegenaanval op de damevleugel) en houdt open of later …e5 of …e6 komt.
@@ -10654,9 +10656,9 @@ theo: Engelse aanval: de loper dekt D vier. Het plan is F drie, Dame D twee, lan
 zeigt: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld d5 wordt een gat en de pion d6 achtergebleven. Dat is het basisconflict van deze variant.
 theo: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld D vijf wordt een gat en de pion D zes achtergebleven. Dat is het basisconflict van deze variant.
 
-[theo-k01634d81]
-zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou het gewoon geslagen worden.)
-theo: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou het gewoon geslagen worden.)
+[theo-kf48044be]
+zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou de loper van c8 het afruilen.)
+theo: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou de loper van C acht het afruilen.)
 
 [theo-k28430264]
 zeigt: Zwart ontwikkelt de loper precies daar waar hij het gat d5 bewaakt. Onthoud: wie d5 controleert, controleert deze variant.
@@ -10669,9 +10671,9 @@ theo: Een veelzijdige zet: steunt E vier, verhindert Paard G vier (aanval op de 
 [theo-k31d3e507]
 theo: Ontwikkeling en voorbereiding van de rokade.
 
-[theo-kb87af7f2]
-zeigt: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Lh6 druk zetten.
-theo: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Loper H zes druk zetten.
+[theo-kc43c5bec]
+zeigt: De dame dekt de loper op e3 en maakt de weg vrij voor de lange rokade.
+theo: De dame dekt de loper op E drie en maakt de weg vrij voor de lange rokade.
 
 [theo-k8ef26483]
 theo: De zwarte koning gaat in veiligheid – op de koningsvleugel.
@@ -10805,9 +10807,9 @@ theo: De toren gaat naar de e-lijn: hij steunt E vier en de latere opmars D vier
 zeigt: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld a7 voor de loper c5. Zonder a6 zou wit de loper met b4 of d4 kunnen verjagen en tempo winnen.
 theo: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld A zeven voor de loper C vijf. Zonder A zes zou wit de loper met B vier of D vier kunnen verjagen en tempo winnen.
 
-[theo-kff092d99]
-zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 is hij veilig voor …d5 en …Pa5, maar mikt hij nog steeds op f7.
-theo: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie is hij veilig voor D vijf en Paard A vijf, maar mikt hij nog steeds op F zeven.
+[theo-k4813938d]
+zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 mikt hij nog steeds op f7. Komt …Pa5, dan heeft hij dankzij c3 het veld c2.
+theo: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie mikt hij nog steeds op F zeven. Komt Paard A vijf, dan heeft hij dankzij C drie het veld C twee.
 
 [theo-ke91709c4]
 zeigt: De loper gaat uit de schootslijn van d4 en b4, maar blijft op zijn diagonaal richting f2. Heel typisch: loper op b3 tegen loper op a7.
@@ -10837,9 +10839,9 @@ theo: Zwart weigert en steunt D vijf stevig. Nadeel: de loper C acht zit achter 
 zeigt: Wit verhoogt de druk op d5.
 theo: Wit verhoogt de druk op D vijf.
 
-[theo-k840007a7]
-zeigt: Zwart dekt d5 een tweede keer en ontwikkelt tegelijk.
-theo: Zwart dekt D vijf een tweede keer en ontwikkelt tegelijk.
+[theo-kb6fdd18b]
+zeigt: Zwart dekt d5 nog een keer en ontwikkelt tegelijk.
+theo: Zwart dekt D vijf nog een keer en ontwikkelt tegelijk.
 
 [theo-kabf462cf]
 zeigt: De loper pent het paard f6 aan de dame. Daardoor verdedigt het paard d5 nog maar beperkt – indirecte druk op d5.
@@ -10859,8 +10861,9 @@ theo: Ontwikkeling, controle over E vijf.
 [theo-k3ea3c226]
 theo: Zwart stelt de loper de vraag: ruilen of terugtrekken? Tegelijk krijgt de koning een luchtgat tegen latere achterlijnmatten.
 
-[theo-k36bc4be9]
-theo: Wit houdt de penning vast.
+[theo-kf9c86b30]
+zeigt: Wit houdt de loper en de druk op f6.
+theo: Wit houdt de loper en de druk op F zes.
 
 [theo-k329591d5]
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
@@ -11100,8 +11103,8 @@ theo: Mat met zwaar stuk
 [theo-k46d83009]
 theo: Relatieve penning
 
-[theo-ka392107d]
-theo: Röntgenaanval
+[theo-kb44bf8a7]
+theo: Spies
 
 [theo-kb943a80d]
 theo: Aftrekaanval
@@ -11142,8 +11145,8 @@ theo: Blootgestelde koning
 [theo-ke698daa9]
 theo: Openingsplan
 
-[theo-k12a5bed9]
-theo: Toreneindspel
+[theo-k66410a5f]
+theo: Toren en vrijpion
 
 [theo-k4680294b]
 theo: Offer
@@ -11175,8 +11178,8 @@ theo: Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de r
 [theo-k303d0fa7]
 theo: Je stuk doet mee. Op een toernooi moet je een aangeraakt stuk zetten, dus beslis voordat je het pakt.
 
-[theo-k63ee146d]
-theo: Let op: Kondig rechtzetten aan
+[theo-k0b21b5b5]
+theo: Let op: Wil je een stuk alleen rechtzetten, zeg dat dan vooraf.
 
 [theo-k8ce0b38f]
 zeigt: Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
@@ -11186,8 +11189,8 @@ theo: Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je k
 zeigt: Je zag de dreiging tegen e5. Je zet dekt de pion of valt zelf e4 aan.
 theo: Je zag de dreiging tegen E vijf. Je zet dekt de pion of valt zelf E vier aan.
 
-[theo-k49cde63e]
-theo: Let op: Een penning kan die verhinderen
+[theo-k8d451f50]
+theo: Let op: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [theo-kc027f712]
 zeigt: Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
@@ -11197,8 +11200,8 @@ theo: Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
 zeigt: Niemand dekt de pion op e5. Je dame wint hem en geeft meteen schaak.
 theo: Niemand dekt de pion op E vijf. Je dame wint hem en geeft meteen schaak.
 
-[theo-k1dfe8177]
-theo: Let op: Ongedekt kan veilig zijn
+[theo-k966442a0]
+theo: Let op: Een ongedekt stuk is niet altijd in gevaar.
 
 [theo-kb7e69a1f]
 zeigt: Val de pion op d5 aan met een eigen pion.
@@ -11208,8 +11211,8 @@ theo: Val de pion op D vijf aan met een eigen pion.
 zeigt: Je pion valt d5 aan. Zwart moet nu iets met zijn centrum doen.
 theo: Je pion valt D vijf aan. Zwart moet nu iets met zijn centrum doen.
 
-[theo-k700aaa27]
-theo: Let op: Druk van ver telt mee
+[theo-kf7bd9003]
+theo: Let op: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [theo-k68fb8ed1]
 theo: Breng nog een licht stuk richting het centrum in het spel.
@@ -11217,8 +11220,8 @@ theo: Breng nog een licht stuk richting het centrum in het spel.
 [theo-k62088117]
 theo: Twee van je stukken doen nu mee. Een aanval met één stuk is makkelijk af te slaan.
 
-[theo-kdb667b7e]
-theo: Let op: Pak directe winst
+[theo-k917e188b]
+theo: Let op: Kun je meteen iets winnen, doe het.
 
 [theo-k799224ab]
 zeigt: Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
@@ -11227,8 +11230,8 @@ theo: Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richting 
 [theo-k21c74079]
 theo: Er zijn nu twee stukken ontwikkeld. Een tweede paardzet had je die voortgang gekost.
 
-[theo-k2251cb5d]
-theo: Let op: Red een aangevallen stuk
+[theo-kc15110db]
+theo: Let op: Wordt het stuk aangevallen, dan mag het nog een keer zetten.
 
 [theo-k5ff55aa3]
 zeigt: Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
@@ -11238,8 +11241,8 @@ theo: Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard F 
 zeigt: Hier raken d4, Pf3 en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 theo: Hier raken D vier, Paard F drie en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 
-[theo-k009a2065]
-theo: Let op: Terugslaan in het Scandinavisch
+[theo-k24248fbd]
+theo: Let op: In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima.
 
 [theo-k27b6f143]
 theo: Welke zet brengt je koning in veiligheid?
@@ -11247,8 +11250,8 @@ theo: Welke zet brengt je koning in veiligheid?
 [theo-k1e9a152c]
 theo: Je koning staat achter zijn pionnen. Met dezelfde zet komt ook de toren dichter bij het spel.
 
-[theo-kec57c9ee]
-theo: Let op: Controleer de gekozen vleugel
+[theo-kab1b0570]
+theo: Let op: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [theo-ka7d08232]
 zeigt: Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
@@ -11258,8 +11261,8 @@ theo: Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf en
 zeigt: Vanaf hier bestrijkt je paard twee centrumvelden. Op a3 of h3 zou het er geen bereiken.
 theo: Vanaf hier bestrijkt je paard twee centrumvelden. Op A drie of H drie zou het er geen bereiken.
 
-[theo-kd79b0d6d]
-theo: Let op: Aan de rand kan een vork
+[theo-k488aca0e]
+theo: Let op: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [theo-k6e410ee9]
 theo: Er zijn bijna geen stukken meer. Breng je koning naar voren.
@@ -11267,8 +11270,8 @@ theo: Er zijn bijna geen stukken meer. Breng je koning naar voren.
 [theo-k75d91599]
 theo: Je koning helpt nu mee en kan de pion begeleiden. Zwart heeft geen stukken meer om hem mat te zetten.
 
-[theo-k7fa51a16]
-theo: Let op: Pas op voor mat door zware stukken
+[theo-k547be193]
+theo: Let op: Staan er nog dames of torens op het bord, let dan op mat.
 
 [theo-k51626cda]
 theo: De koning staat aan de rand. Zet hem in één zet mat.
@@ -11277,8 +11280,8 @@ theo: De koning staat aan de rand. Zet hem in één zet mat.
 zeigt: De toren geeft schaak op de achtste rij. Je koning op g6 bewaakt g7 en h7. Er is geen vluchtveld meer.
 theo: De toren geeft schaak op de achtste rij. Je koning op G zes bewaakt G zeven en H zeven. Er is geen vluchtveld meer.
 
-[theo-k230550d7]
-theo: Let op: Vermijd pat
+[theo-k7138ed68]
+theo: Let op: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [theo-k6cb20f6b]
 theo: Bekijk eerst alle schaakzetten. Welke zet mat?
@@ -11287,8 +11290,8 @@ theo: Bekijk eerst alle schaakzetten. Welke zet mat?
 zeigt: De dame slaat op f7 en geeft mat. De loper op c4 dekt haar, dus de koning mag niet slaan.
 theo: De dame slaat op F zeven en geeft mat. De loper op C vier dekt haar, dus de koning mag niet slaan.
 
-[theo-k952db27c]
-theo: Let op: Een stille zet kan winnen
+[theo-kf354f78a]
+theo: Let op: Soms wint ook een heel rustige zet.
 
 [theo-k56b54fb7]
 zeigt: Wit heeft op d5 geslagen. Win de pion meteen terug.
@@ -11298,8 +11301,8 @@ theo: Wit heeft op D vijf geslagen. Win de pion meteen terug.
 zeigt: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Pc3 moet je dame weer zetten.
 theo: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Paard C drie moet je dame weer zetten.
 
-[theo-k9a484973]
-theo: Let op: Let op tussenzetten
+[theo-k5baa1525]
+theo: Let op: Een tussenzet kan de hele berekening veranderen.
 
 [theo-k371c7f98]
 theo: Welk paard ontwikkel je zonder het aan de rand te zetten?
@@ -11307,8 +11310,8 @@ theo: Welk paard ontwikkel je zonder het aan de rand te zetten?
 [theo-kca3401a6]
 theo: Je paard doet mee. Het komt maar langzaam vooruit, dus vroeg beginnen loont.
 
-[theo-k9a556c9a]
-theo: Let op: Een loper kan dringend dreigen
+[theo-kf9fad274]
+theo: Let op: Dreigt je loper iets, dan mag hij eerst.
 
 [theo-k3ae63473]
 theo: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
@@ -11316,8 +11319,8 @@ theo: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
 [theo-k170417ee]
 theo: Er doet een stuk meer mee. Pionnen kunnen nooit terug, dus elke pionzet heeft een goede reden nodig.
 
-[theo-kde74dfe2]
-theo: Let op: Gambieten kunnen ze rechtvaardigen
+[theo-k4cabd800]
+theo: Let op: In sommige openingen hoort een vroege pionzet bij het plan.
 
 [theo-kf68b1c88]
 zeigt: Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
@@ -11326,8 +11329,8 @@ theo: Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijven
 [theo-ka3bdc0e6]
 theo: Er helpt een stuk meer mee. De drie pionnen voor je koning blijven bij elkaar en laten geen gat.
 
-[theo-ka6ba60f2]
-theo: Let op: Maak zo nodig een vluchtveld
+[theo-k7de4b4ff]
+theo: Let op: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [theo-k56eaff62]
 theo: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
@@ -11335,8 +11338,8 @@ theo: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
 [theo-k85d61b49]
 theo: Je torens dekken elkaar nu. Elk van beide kan een lijn in het midden bezetten.
 
-[theo-kc56955cb]
-theo: Let op: Beantwoord eerst directe dreigingen
+[theo-k5a1c7d53]
+theo: Let op: Dreigt je tegenstander iets, dan gaat dat voor.
 
 [theo-kbb02dc76]
 theo: Zet je toren op een lijn zonder pionnen.
@@ -11344,8 +11347,8 @@ theo: Zet je toren op een lijn zonder pionnen.
 [theo-kef6e900b]
 theo: Geen pion staat de toren in de weg. Hij werkt nu tot diep in de vijandelijke stelling.
 
-[theo-k924e8d22]
-theo: Let op: Een halfopen lijn kan een doel bieden
+[theo-k5ae08526]
+theo: Let op: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [theo-k059e00c4]
 theo: Je staat een paard voor. Ruil nu de torens.
@@ -11353,8 +11356,8 @@ theo: Je staat een paard voor. Ruil nu de torens.
 [theo-k7c1c36cc]
 theo: Zwart slaat terug, de torens zijn weg en je paard blijft over. Hoe minder stukken, hoe zwaarder het telt.
 
-[theo-k3b6d408a]
-theo: Let op: Vermijd een remise-eindspel
+[theo-k6962452d]
+theo: Let op: Ruil niet af naar een eindspel dat maar remise is.
 
 [theo-k5855eae9]
 zeigt: Zet een paard zo neer dat het veld h2 dekt.
@@ -11364,8 +11367,8 @@ theo: Zet een paard zo neer dat het veld H twee dekt.
 zeigt: Vanaf f3 bewaakt het paard h2. Na de korte rokade beschermt het daar je koning.
 theo: Vanaf F drie bewaakt het paard H twee. Na de korte rokade beschermt het daar je koning.
 
-[theo-kc3690e05]
-theo: Let op: Een gepend paard kan soms niet slaan
+[theo-k055b7734]
+theo: Let op: Is het paard gepend, dan dekt het de pion niet echt.
 
 [theo-k0898ba16]
 theo: Je vrijpion moet nog één veld. Breng hem naar de overkant.
@@ -11373,8 +11376,8 @@ theo: Je vrijpion moet nog één veld. Breng hem naar de overkant.
 [theo-k8ce6d990]
 theo: Je pion is gepromoveerd. De zwarte koning stond te ver weg om hem te stoppen.
 
-[theo-k1591854c]
-theo: Let op: Bereken blokkades en wedlopen
+[theo-k3140001b]
+theo: Let op: Tel eerst na of je tegenstander sneller is.
 
 [theo-k3c169e80]
 zeigt: De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
@@ -11384,92 +11387,92 @@ theo: De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
 zeigt: Je koning staat in het vierkant b4, e4, e1, b1. Gaat de pion lopen, dan haal je hem op tijd in.
 theo: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat de pion lopen, dan haal je hem op tijd in.
 
-[theo-kc0ce6aac]
-theo: Let op: Tel dubbele stappen en obstakels mee
+[theo-ka906f97e]
+theo: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [theo-k7b445c2e]
 theo: Controleer de dreiging
 
-[theo-k9512640c]
-theo: Een penning kan die verhinderen
+[theo-k07ed95b6]
+theo: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [theo-k2e5c0d91]
 theo: Controleer losse stukken
 
-[theo-k2fcc7c25]
-theo: Ongedekt kan veilig zijn
+[theo-ke867e1ea]
+theo: Een ongedekt stuk is niet altijd in gevaar.
 
 [theo-k8557eb5b]
 theo: Bekijk dwingende zetten eerst
 
-[theo-k6e24053e]
-theo: Een stille zet kan winnen
+[theo-k833113a8]
+theo: Soms wint ook een heel rustige zet.
 
 [theo-k007e8bfa]
 theo: Rokeer vroeg
 
-[theo-k11ef3b18]
-theo: Controleer de gekozen vleugel
+[theo-kc766575a]
+theo: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [theo-kc0aa8cda]
 theo: Bereken de hele ruil
 
-[theo-k05d3d359]
-theo: Let op tussenzetten
+[theo-k7112fe8b]
+theo: Een tussenzet kan de hele berekening veranderen.
 
 [theo-kc414b953]
 theo: Centraliseer paarden
 
-[theo-kb2e1795f]
-theo: Aan de rand kan een vork
+[theo-kf95a1c98]
+theo: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [theo-ka977d199]
 theo: Behoud het pionnenschild
 
-[theo-ka1e8dfe4]
-theo: Maak zo nodig een vluchtveld
+[theo-k062d81e1]
+theo: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [theo-k5cf4d393]
 theo: Activeer de koning in het eindspel
 
-[theo-k9ddd99f8]
-theo: Pas op voor mat door zware stukken
+[theo-k01476e81]
+theo: Staan er nog dames of torens op het bord, let dan op mat.
 
 [theo-k9da3d0b6]
 theo: Gebruik de vierkantregel
 
-[theo-k7122b916]
-theo: Tel dubbele stappen en obstakels mee
+[theo-k51d2984c]
+theo: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [theo-kb1b20dd7]
 theo: Drijf de koning naar de rand
 
-[theo-k2306c8c1]
-theo: Vermijd pat
+[theo-k75fcfc1a]
+theo: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [theo-k32c501d7]
 theo: Torens op open lijnen
 
-[theo-k7dd32310]
-theo: Een halfopen lijn kan een doel bieden
+[theo-ked82af58]
+theo: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [theo-kcebb8cce]
 theo: Schuif vrijpionnen op
 
-[theo-k4c74200e]
-theo: Bereken blokkades en wedlopen
+[theo-kb10c1a21]
+theo: Tel eerst na of je tegenstander sneller is.
 
 [theo-kc2a8a90c]
 theo: Beheers het centrum
 
-[theo-kc3988b35]
-theo: Druk van ver telt mee
+[theo-ke1ef21a5]
+theo: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [theo-k9a376ea0]
 theo: Vereenvoudig bij voorsprong
 
-[theo-k8c38df00]
-theo: Vermijd een remise-eindspel
+[theo-kfdc65543]
+theo: Ruil niet af naar een eindspel dat maar remise is.
 
 [theo-k9f97fa4e]
 theo: Tijdnood
@@ -11829,9 +11832,9 @@ theo: Italiaans: Italiaanse meesters uit de 16e en 17e eeuw – vooral Gioachino
 zeigt: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met d3 (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 theo: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met D drie (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 
-[theo-ke0ab3a02]
-zeigt: Zwart: Het antwoord 3…Lc5 heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
-theo: Zwart: Het antwoord Loper C vijf heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
+[theo-k17c04438]
+zeigt: Zwart: 3…Lc5 heet Giuoco Piano; speelt zwart in plaats daarvan 3…Pf6, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
+theo: Zwart: Loper C vijf heet Giuoco Piano; speelt zwart in plaats daarvan Paard F zes, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
 
 [theo-k67be70ad]
 theo: Gambiet komt van het Italiaanse „gambetto” – iemand pootje haken. Bedoeld is: je biedt materiaal aan om iets anders te krijgen (tijd, centrum, aanval).
@@ -11922,9 +11925,9 @@ fridolin: Wit slaat terug. Het paard staat sterk in het midden.
 zeigt: Ontwikkeling met aanval op e4 – wit moet de pion dekken.
 fridolin: Ontwikkeling met aanval op E vier – wit moet de pion dekken.
 
-[fridolin-ke5a4cb3f]
-zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
-fridolin: Wit dekt E vier en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
+[fridolin-kba0c9949]
+zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
+fridolin: Wit dekt E vier en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
 
 [fridolin-k2bb400e5]
 zeigt: De beroemde Najdorf-zet. Hij neemt paard en loper het veld b5 af, bereidt …b5 voor (tegenaanval op de damevleugel) en houdt open of later …e5 of …e6 komt.
@@ -11938,9 +11941,9 @@ fridolin: Engelse aanval: de loper dekt D vier. Het plan is F drie, Dame D twee,
 zeigt: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld d5 wordt een gat en de pion d6 achtergebleven. Dat is het basisconflict van deze variant.
 fridolin: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld D vijf wordt een gat en de pion D zes achtergebleven. Dat is het basisconflict van deze variant.
 
-[fridolin-ka02514da]
-zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou het gewoon geslagen worden.)
-fridolin: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou het gewoon geslagen worden.)
+[fridolin-k6078fefb]
+zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou de loper van c8 het afruilen.)
+fridolin: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou de loper van C acht het afruilen.)
 
 [fridolin-k21b31db7]
 zeigt: Zwart ontwikkelt de loper precies daar waar hij het gat d5 bewaakt. Onthoud: wie d5 controleert, controleert deze variant.
@@ -11953,9 +11956,9 @@ fridolin: Een veelzijdige zet: steunt E vier, verhindert Paard G vier (aanval op
 [fridolin-ka24b8ea8]
 fridolin: Ontwikkeling en voorbereiding van de rokade.
 
-[fridolin-k4289d2b7]
-zeigt: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Lh6 druk zetten.
-fridolin: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Loper H zes druk zetten.
+[fridolin-kea5bef11]
+zeigt: De dame dekt de loper op e3 en maakt de weg vrij voor de lange rokade.
+fridolin: De dame dekt de loper op E drie en maakt de weg vrij voor de lange rokade.
 
 [fridolin-kfef639aa]
 fridolin: De zwarte koning gaat in veiligheid – op de koningsvleugel.
@@ -12089,9 +12092,9 @@ fridolin: De toren gaat naar de e-lijn: hij steunt E vier en de latere opmars D 
 zeigt: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld a7 voor de loper c5. Zonder a6 zou wit de loper met b4 of d4 kunnen verjagen en tempo winnen.
 fridolin: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld A zeven voor de loper C vijf. Zonder A zes zou wit de loper met B vier of D vier kunnen verjagen en tempo winnen.
 
-[fridolin-k6e0390fe]
-zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 is hij veilig voor …d5 en …Pa5, maar mikt hij nog steeds op f7.
-fridolin: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie is hij veilig voor D vijf en Paard A vijf, maar mikt hij nog steeds op F zeven.
+[fridolin-ka4fbc764]
+zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 mikt hij nog steeds op f7. Komt …Pa5, dan heeft hij dankzij c3 het veld c2.
+fridolin: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie mikt hij nog steeds op F zeven. Komt Paard A vijf, dan heeft hij dankzij C drie het veld C twee.
 
 [fridolin-kada5a73d]
 zeigt: De loper gaat uit de schootslijn van d4 en b4, maar blijft op zijn diagonaal richting f2. Heel typisch: loper op b3 tegen loper op a7.
@@ -12121,9 +12124,9 @@ fridolin: Zwart weigert en steunt D vijf stevig. Nadeel: de loper C acht zit ach
 zeigt: Wit verhoogt de druk op d5.
 fridolin: Wit verhoogt de druk op D vijf.
 
-[fridolin-k4c703aa4]
-zeigt: Zwart dekt d5 een tweede keer en ontwikkelt tegelijk.
-fridolin: Zwart dekt D vijf een tweede keer en ontwikkelt tegelijk.
+[fridolin-ke6c336b6]
+zeigt: Zwart dekt d5 nog een keer en ontwikkelt tegelijk.
+fridolin: Zwart dekt D vijf nog een keer en ontwikkelt tegelijk.
 
 [fridolin-k69626a7e]
 zeigt: De loper pent het paard f6 aan de dame. Daardoor verdedigt het paard d5 nog maar beperkt – indirecte druk op d5.
@@ -12143,8 +12146,9 @@ fridolin: Ontwikkeling, controle over E vijf.
 [fridolin-k320882a9]
 fridolin: Zwart stelt de loper de vraag: ruilen of terugtrekken? Tegelijk krijgt de koning een luchtgat tegen latere achterlijnmatten.
 
-[fridolin-k1424704e]
-fridolin: Wit houdt de penning vast.
+[fridolin-k34325cd1]
+zeigt: Wit houdt de loper en de druk op f6.
+fridolin: Wit houdt de loper en de druk op F zes.
 
 [fridolin-kd0c00972]
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
@@ -12384,8 +12388,8 @@ fridolin: Mat met zwaar stuk
 [fridolin-kc882a2f0]
 fridolin: Relatieve penning
 
-[fridolin-k87ea62ee]
-fridolin: Röntgenaanval
+[fridolin-k30ee5d5e]
+fridolin: Spies
 
 [fridolin-kd5596f72]
 fridolin: Aftrekaanval
@@ -12426,8 +12430,8 @@ fridolin: Blootgestelde koning
 [fridolin-ka8e1ede6]
 fridolin: Openingsplan
 
-[fridolin-ka1d281d0]
-fridolin: Toreneindspel
+[fridolin-k190f32b6]
+fridolin: Toren en vrijpion
 
 [fridolin-kb4f83906]
 fridolin: Offer
@@ -12459,8 +12463,8 @@ fridolin: Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan 
 [fridolin-kd90b2242]
 fridolin: Je stuk doet mee. Op een toernooi moet je een aangeraakt stuk zetten, dus beslis voordat je het pakt.
 
-[fridolin-k49e2f7f2]
-fridolin: Let op: Kondig rechtzetten aan
+[fridolin-k1cfb2e8c]
+fridolin: Let op: Wil je een stuk alleen rechtzetten, zeg dat dan vooraf.
 
 [fridolin-k92b9eb70]
 zeigt: Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
@@ -12470,8 +12474,8 @@ fridolin: Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder 
 zeigt: Je zag de dreiging tegen e5. Je zet dekt de pion of valt zelf e4 aan.
 fridolin: Je zag de dreiging tegen E vijf. Je zet dekt de pion of valt zelf E vier aan.
 
-[fridolin-kda94315b]
-fridolin: Let op: Een penning kan die verhinderen
+[fridolin-k193d0c25]
+fridolin: Let op: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [fridolin-k640a8977]
 zeigt: Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
@@ -12481,8 +12485,8 @@ fridolin: Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
 zeigt: Niemand dekt de pion op e5. Je dame wint hem en geeft meteen schaak.
 fridolin: Niemand dekt de pion op E vijf. Je dame wint hem en geeft meteen schaak.
 
-[fridolin-k745e8c84]
-fridolin: Let op: Ongedekt kan veilig zijn
+[fridolin-keee827a9]
+fridolin: Let op: Een ongedekt stuk is niet altijd in gevaar.
 
 [fridolin-k622f79a0]
 zeigt: Val de pion op d5 aan met een eigen pion.
@@ -12492,8 +12496,8 @@ fridolin: Val de pion op D vijf aan met een eigen pion.
 zeigt: Je pion valt d5 aan. Zwart moet nu iets met zijn centrum doen.
 fridolin: Je pion valt D vijf aan. Zwart moet nu iets met zijn centrum doen.
 
-[fridolin-kf4c95ad6]
-fridolin: Let op: Druk van ver telt mee
+[fridolin-k7a900590]
+fridolin: Let op: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [fridolin-kaccf5b16]
 fridolin: Breng nog een licht stuk richting het centrum in het spel.
@@ -12501,8 +12505,8 @@ fridolin: Breng nog een licht stuk richting het centrum in het spel.
 [fridolin-k3a32e538]
 fridolin: Twee van je stukken doen nu mee. Een aanval met één stuk is makkelijk af te slaan.
 
-[fridolin-k9119464b]
-fridolin: Let op: Pak directe winst
+[fridolin-k353509f6]
+fridolin: Let op: Kun je meteen iets winnen, doe het.
 
 [fridolin-k83a7c77a]
 zeigt: Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
@@ -12511,8 +12515,8 @@ fridolin: Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richt
 [fridolin-k8d9a4072]
 fridolin: Er zijn nu twee stukken ontwikkeld. Een tweede paardzet had je die voortgang gekost.
 
-[fridolin-k2d6aa386]
-fridolin: Let op: Red een aangevallen stuk
+[fridolin-k3d1f52cc]
+fridolin: Let op: Wordt het stuk aangevallen, dan mag het nog een keer zetten.
 
 [fridolin-kd66e22b0]
 zeigt: Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
@@ -12522,8 +12526,8 @@ fridolin: Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paar
 zeigt: Hier raken d4, Pf3 en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 fridolin: Hier raken D vier, Paard F drie en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 
-[fridolin-kb51e90fc]
-fridolin: Let op: Terugslaan in het Scandinavisch
+[fridolin-k8437b828]
+fridolin: Let op: In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima.
 
 [fridolin-k615fef06]
 fridolin: Welke zet brengt je koning in veiligheid?
@@ -12531,8 +12535,8 @@ fridolin: Welke zet brengt je koning in veiligheid?
 [fridolin-k2b463cd1]
 fridolin: Je koning staat achter zijn pionnen. Met dezelfde zet komt ook de toren dichter bij het spel.
 
-[fridolin-k5bfa33a7]
-fridolin: Let op: Controleer de gekozen vleugel
+[fridolin-k01686523]
+fridolin: Let op: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [fridolin-kfb6279f9]
 zeigt: Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
@@ -12542,8 +12546,8 @@ fridolin: Zet een paard zo neer dat het twee van de velden D vier, E vier, D vij
 zeigt: Vanaf hier bestrijkt je paard twee centrumvelden. Op a3 of h3 zou het er geen bereiken.
 fridolin: Vanaf hier bestrijkt je paard twee centrumvelden. Op A drie of H drie zou het er geen bereiken.
 
-[fridolin-k549c664a]
-fridolin: Let op: Aan de rand kan een vork
+[fridolin-k64542a69]
+fridolin: Let op: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [fridolin-k0f351f0a]
 fridolin: Er zijn bijna geen stukken meer. Breng je koning naar voren.
@@ -12551,8 +12555,8 @@ fridolin: Er zijn bijna geen stukken meer. Breng je koning naar voren.
 [fridolin-k4f569878]
 fridolin: Je koning helpt nu mee en kan de pion begeleiden. Zwart heeft geen stukken meer om hem mat te zetten.
 
-[fridolin-k400f9b71]
-fridolin: Let op: Pas op voor mat door zware stukken
+[fridolin-k9209f3f6]
+fridolin: Let op: Staan er nog dames of torens op het bord, let dan op mat.
 
 [fridolin-k1afd8c6d]
 fridolin: De koning staat aan de rand. Zet hem in één zet mat.
@@ -12561,8 +12565,8 @@ fridolin: De koning staat aan de rand. Zet hem in één zet mat.
 zeigt: De toren geeft schaak op de achtste rij. Je koning op g6 bewaakt g7 en h7. Er is geen vluchtveld meer.
 fridolin: De toren geeft schaak op de achtste rij. Je koning op G zes bewaakt G zeven en H zeven. Er is geen vluchtveld meer.
 
-[fridolin-kc2774b9a]
-fridolin: Let op: Vermijd pat
+[fridolin-kf79e712f]
+fridolin: Let op: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [fridolin-ka75fb5e0]
 fridolin: Bekijk eerst alle schaakzetten. Welke zet mat?
@@ -12571,8 +12575,8 @@ fridolin: Bekijk eerst alle schaakzetten. Welke zet mat?
 zeigt: De dame slaat op f7 en geeft mat. De loper op c4 dekt haar, dus de koning mag niet slaan.
 fridolin: De dame slaat op F zeven en geeft mat. De loper op C vier dekt haar, dus de koning mag niet slaan.
 
-[fridolin-k8edd8105]
-fridolin: Let op: Een stille zet kan winnen
+[fridolin-kc84a7e5b]
+fridolin: Let op: Soms wint ook een heel rustige zet.
 
 [fridolin-k558289d4]
 zeigt: Wit heeft op d5 geslagen. Win de pion meteen terug.
@@ -12582,8 +12586,8 @@ fridolin: Wit heeft op D vijf geslagen. Win de pion meteen terug.
 zeigt: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Pc3 moet je dame weer zetten.
 fridolin: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Paard C drie moet je dame weer zetten.
 
-[fridolin-k28513ef2]
-fridolin: Let op: Let op tussenzetten
+[fridolin-k49b719d6]
+fridolin: Let op: Een tussenzet kan de hele berekening veranderen.
 
 [fridolin-k5ca819a5]
 fridolin: Welk paard ontwikkel je zonder het aan de rand te zetten?
@@ -12591,8 +12595,8 @@ fridolin: Welk paard ontwikkel je zonder het aan de rand te zetten?
 [fridolin-kb6e7f4bd]
 fridolin: Je paard doet mee. Het komt maar langzaam vooruit, dus vroeg beginnen loont.
 
-[fridolin-k9a633669]
-fridolin: Let op: Een loper kan dringend dreigen
+[fridolin-kfaba2023]
+fridolin: Let op: Dreigt je loper iets, dan mag hij eerst.
 
 [fridolin-kcfe6e034]
 fridolin: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
@@ -12600,8 +12604,8 @@ fridolin: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
 [fridolin-k7d08b801]
 fridolin: Er doet een stuk meer mee. Pionnen kunnen nooit terug, dus elke pionzet heeft een goede reden nodig.
 
-[fridolin-kdd79ec69]
-fridolin: Let op: Gambieten kunnen ze rechtvaardigen
+[fridolin-k67544585]
+fridolin: Let op: In sommige openingen hoort een vroege pionzet bij het plan.
 
 [fridolin-k621183f7]
 zeigt: Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
@@ -12610,8 +12614,8 @@ fridolin: Breng een stuk in het spel. De pionnen op F twee, G twee en H twee bli
 [fridolin-k996875a1]
 fridolin: Er helpt een stuk meer mee. De drie pionnen voor je koning blijven bij elkaar en laten geen gat.
 
-[fridolin-k8ed7a33d]
-fridolin: Let op: Maak zo nodig een vluchtveld
+[fridolin-k1bee412a]
+fridolin: Let op: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [fridolin-kb31c86e7]
 fridolin: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
@@ -12619,8 +12623,8 @@ fridolin: Er staat nog één stuk tussen je torens. Haal het van de onderste rij
 [fridolin-k5e0fb7de]
 fridolin: Je torens dekken elkaar nu. Elk van beide kan een lijn in het midden bezetten.
 
-[fridolin-k8d24b932]
-fridolin: Let op: Beantwoord eerst directe dreigingen
+[fridolin-k4a1b6f4a]
+fridolin: Let op: Dreigt je tegenstander iets, dan gaat dat voor.
 
 [fridolin-k73b3adf9]
 fridolin: Zet je toren op een lijn zonder pionnen.
@@ -12628,8 +12632,8 @@ fridolin: Zet je toren op een lijn zonder pionnen.
 [fridolin-kc9130024]
 fridolin: Geen pion staat de toren in de weg. Hij werkt nu tot diep in de vijandelijke stelling.
 
-[fridolin-kd4c58d9f]
-fridolin: Let op: Een halfopen lijn kan een doel bieden
+[fridolin-k3a0eb7c9]
+fridolin: Let op: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [fridolin-k38675651]
 fridolin: Je staat een paard voor. Ruil nu de torens.
@@ -12637,8 +12641,8 @@ fridolin: Je staat een paard voor. Ruil nu de torens.
 [fridolin-kb68a5f79]
 fridolin: Zwart slaat terug, de torens zijn weg en je paard blijft over. Hoe minder stukken, hoe zwaarder het telt.
 
-[fridolin-k06561dff]
-fridolin: Let op: Vermijd een remise-eindspel
+[fridolin-k2ea95b0a]
+fridolin: Let op: Ruil niet af naar een eindspel dat maar remise is.
 
 [fridolin-k336ea396]
 zeigt: Zet een paard zo neer dat het veld h2 dekt.
@@ -12648,8 +12652,8 @@ fridolin: Zet een paard zo neer dat het veld H twee dekt.
 zeigt: Vanaf f3 bewaakt het paard h2. Na de korte rokade beschermt het daar je koning.
 fridolin: Vanaf F drie bewaakt het paard H twee. Na de korte rokade beschermt het daar je koning.
 
-[fridolin-k1b36a9de]
-fridolin: Let op: Een gepend paard kan soms niet slaan
+[fridolin-kaf017d37]
+fridolin: Let op: Is het paard gepend, dan dekt het de pion niet echt.
 
 [fridolin-k16e258f5]
 fridolin: Je vrijpion moet nog één veld. Breng hem naar de overkant.
@@ -12657,8 +12661,8 @@ fridolin: Je vrijpion moet nog één veld. Breng hem naar de overkant.
 [fridolin-k4c343219]
 fridolin: Je pion is gepromoveerd. De zwarte koning stond te ver weg om hem te stoppen.
 
-[fridolin-kdae88ba9]
-fridolin: Let op: Bereken blokkades en wedlopen
+[fridolin-k78fe2616]
+fridolin: Let op: Tel eerst na of je tegenstander sneller is.
 
 [fridolin-k3149d111]
 zeigt: De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
@@ -12668,92 +12672,92 @@ fridolin: De pion op B vier wil naar B één. Stap met je koning in zijn vierkan
 zeigt: Je koning staat in het vierkant b4, e4, e1, b1. Gaat de pion lopen, dan haal je hem op tijd in.
 fridolin: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat de pion lopen, dan haal je hem op tijd in.
 
-[fridolin-kb6b3df8f]
-fridolin: Let op: Tel dubbele stappen en obstakels mee
+[fridolin-k4a8c5d9b]
+fridolin: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [fridolin-k329ccad5]
 fridolin: Controleer de dreiging
 
-[fridolin-k4a9ff8e5]
-fridolin: Een penning kan die verhinderen
+[fridolin-k619edbaf]
+fridolin: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [fridolin-k3d85ceb2]
 fridolin: Controleer losse stukken
 
-[fridolin-ka3b1bb66]
-fridolin: Ongedekt kan veilig zijn
+[fridolin-k017aac9f]
+fridolin: Een ongedekt stuk is niet altijd in gevaar.
 
 [fridolin-k2ed425f6]
 fridolin: Bekijk dwingende zetten eerst
 
-[fridolin-kab8959b3]
-fridolin: Een stille zet kan winnen
+[fridolin-kd63249a5]
+fridolin: Soms wint ook een heel rustige zet.
 
 [fridolin-kdd3b00a1]
 fridolin: Rokeer vroeg
 
-[fridolin-k567b02d5]
-fridolin: Controleer de gekozen vleugel
+[fridolin-k6d0411b1]
+fridolin: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [fridolin-kff6e693d]
 fridolin: Bereken de hele ruil
 
-[fridolin-k26c1bdf4]
-fridolin: Let op tussenzetten
+[fridolin-k6a3f3fc0]
+fridolin: Een tussenzet kan de hele berekening veranderen.
 
 [fridolin-k1c20ecdc]
 fridolin: Centraliseer paarden
 
-[fridolin-kb5c3c8c8]
-fridolin: Aan de rand kan een vork
+[fridolin-k4d2bf967]
+fridolin: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [fridolin-k3a86f0c2]
 fridolin: Behoud het pionnenschild
 
-[fridolin-k8a9ba87b]
-fridolin: Maak zo nodig een vluchtveld
+[fridolin-kbdeaa708]
+fridolin: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [fridolin-k702f07c4]
 fridolin: Activeer de koning in het eindspel
 
-[fridolin-k4de22e8f]
-fridolin: Pas op voor mat door zware stukken
+[fridolin-k4bfca9f8]
+fridolin: Staan er nog dames of torens op het bord, let dan op mat.
 
 [fridolin-k301a4651]
 fridolin: Gebruik de vierkantregel
 
-[fridolin-k83687e5d]
-fridolin: Tel dubbele stappen en obstakels mee
+[fridolin-k4981981d]
+fridolin: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [fridolin-k38421138]
 fridolin: Drijf de koning naar de rand
 
-[fridolin-k3e5dd538]
-fridolin: Vermijd pat
+[fridolin-k3a0f5305]
+fridolin: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [fridolin-ke940d2fa]
 fridolin: Torens op open lijnen
 
-[fridolin-k32f24551]
-fridolin: Een halfopen lijn kan een doel bieden
+[fridolin-k18742d3f]
+fridolin: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [fridolin-kd4d8101b]
 fridolin: Schuif vrijpionnen op
 
-[fridolin-k9b7ec437]
-fridolin: Bereken blokkades en wedlopen
+[fridolin-kb719fe50]
+fridolin: Tel eerst na of je tegenstander sneller is.
 
 [fridolin-kfe07fc8d]
 fridolin: Beheers het centrum
 
-[fridolin-k3287a8a8]
-fridolin: Druk van ver telt mee
+[fridolin-k6e9bbd76]
+fridolin: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [fridolin-k3e28e3dd]
 fridolin: Vereenvoudig bij voorsprong
 
-[fridolin-kfc2c2a21]
-fridolin: Vermijd een remise-eindspel
+[fridolin-k1e5a45ac]
+fridolin: Ruil niet af naar een eindspel dat maar remise is.
 
 [fridolin-k2bbb5edd]
 fridolin: Tijdnood
@@ -13113,9 +13117,9 @@ fridolin: Italiaans: Italiaanse meesters uit de 16e en 17e eeuw – vooral Gioac
 zeigt: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met d3 (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 fridolin: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met D drie (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 
-[fridolin-k09f77a91]
-zeigt: Zwart: Het antwoord 3…Lc5 heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
-fridolin: Zwart: Het antwoord Loper C vijf heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
+[fridolin-ka4c7b165]
+zeigt: Zwart: 3…Lc5 heet Giuoco Piano; speelt zwart in plaats daarvan 3…Pf6, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
+fridolin: Zwart: Loper C vijf heet Giuoco Piano; speelt zwart in plaats daarvan Paard F zes, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
 
 [fridolin-k25a180c4]
 fridolin: Gambiet komt van het Italiaanse „gambetto” – iemand pootje haken. Bedoeld is: je biedt materiaal aan om iets anders te krijgen (tijd, centrum, aanval).
@@ -13206,9 +13210,9 @@ irina: Wit slaat terug. Het paard staat sterk in het midden.
 zeigt: Ontwikkeling met aanval op e4 – wit moet de pion dekken.
 irina: Ontwikkeling met aanval op E vier – wit moet de pion dekken.
 
-[irina-kf2a91b07]
-zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
-irina: Wit dekt E vier en ontwikkelt tegelijk. Wit staat nu al met vier stukken in het centrum.
+[irina-k18cf6721]
+zeigt: Wit dekt e4 en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
+irina: Wit dekt E vier en ontwikkelt tegelijk. Wit heeft nu al beide paarden in het spel, zwart pas één.
 
 [irina-k7a4758ad]
 zeigt: De beroemde Najdorf-zet. Hij neemt paard en loper het veld b5 af, bereidt …b5 voor (tegenaanval op de damevleugel) en houdt open of later …e5 of …e6 komt.
@@ -13222,9 +13226,9 @@ irina: Engelse aanval: de loper dekt D vier. Het plan is F drie, Dame D twee, la
 zeigt: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld d5 wordt een gat en de pion d6 achtergebleven. Dat is het basisconflict van deze variant.
 irina: Zwart verjaagt het paard met tempo en wint ruimte. De prijs: het veld D vijf wordt een gat en de pion D zes achtergebleven. Dat is het basisconflict van deze variant.
 
-[irina-kc85c5512]
-zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou het gewoon geslagen worden.)
-irina: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou het gewoon geslagen worden.)
+[irina-k592307b3]
+zeigt: Het paard trekt terug. Op b3 staat het veilig en controleert het c5 en d4. (Op f5 zou de loper van c8 het afruilen.)
+irina: Het paard trekt terug. Op B drie staat het veilig en controleert het C vijf en D vier. (Op F vijf zou de loper van C acht het afruilen.)
 
 [irina-k1031e87f]
 zeigt: Zwart ontwikkelt de loper precies daar waar hij het gat d5 bewaakt. Onthoud: wie d5 controleert, controleert deze variant.
@@ -13237,9 +13241,9 @@ irina: Een veelzijdige zet: steunt E vier, verhindert Paard G vier (aanval op de
 [irina-k13c63320]
 irina: Ontwikkeling en voorbereiding van de rokade.
 
-[irina-k9eea95ef]
-zeigt: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Lh6 druk zetten.
-irina: De dame verbindt de stukken, bereidt de lange rokade voor en kan later met Loper H zes druk zetten.
+[irina-ka2c6efc9]
+zeigt: De dame dekt de loper op e3 en maakt de weg vrij voor de lange rokade.
+irina: De dame dekt de loper op E drie en maakt de weg vrij voor de lange rokade.
 
 [irina-k3462aa92]
 irina: De zwarte koning gaat in veiligheid – op de koningsvleugel.
@@ -13373,9 +13377,9 @@ irina: De toren gaat naar de e-lijn: hij steunt E vier en de latere opmars D vie
 zeigt: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld a7 voor de loper c5. Zonder a6 zou wit de loper met b4 of d4 kunnen verjagen en tempo winnen.
 irina: Een belangrijke voorbeugende zet: zwart schept het terugtrekveld A zeven voor de loper C vijf. Zonder A zes zou wit de loper met B vier of D vier kunnen verjagen en tempo winnen.
 
-[irina-k6a71c026]
-zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 is hij veilig voor …d5 en …Pa5, maar mikt hij nog steeds op f7.
-irina: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie is hij veilig voor D vijf en Paard A vijf, maar mikt hij nog steeds op F zeven.
+[irina-kc91a658c]
+zeigt: Ook wit trekt zijn loper voor de zekerheid terug. Op b3 mikt hij nog steeds op f7. Komt …Pa5, dan heeft hij dankzij c3 het veld c2.
+irina: Ook wit trekt zijn loper voor de zekerheid terug. Op B drie mikt hij nog steeds op F zeven. Komt Paard A vijf, dan heeft hij dankzij C drie het veld C twee.
 
 [irina-k973eb655]
 zeigt: De loper gaat uit de schootslijn van d4 en b4, maar blijft op zijn diagonaal richting f2. Heel typisch: loper op b3 tegen loper op a7.
@@ -13405,9 +13409,9 @@ irina: Zwart weigert en steunt D vijf stevig. Nadeel: de loper C acht zit achter
 zeigt: Wit verhoogt de druk op d5.
 irina: Wit verhoogt de druk op D vijf.
 
-[irina-k3e9fa09c]
-zeigt: Zwart dekt d5 een tweede keer en ontwikkelt tegelijk.
-irina: Zwart dekt D vijf een tweede keer en ontwikkelt tegelijk.
+[irina-k209a13be]
+zeigt: Zwart dekt d5 nog een keer en ontwikkelt tegelijk.
+irina: Zwart dekt D vijf nog een keer en ontwikkelt tegelijk.
 
 [irina-kd8bd8996]
 zeigt: De loper pent het paard f6 aan de dame. Daardoor verdedigt het paard d5 nog maar beperkt – indirecte druk op d5.
@@ -13427,8 +13431,9 @@ irina: Ontwikkeling, controle over E vijf.
 [irina-k9cb1cc81]
 irina: Zwart stelt de loper de vraag: ruilen of terugtrekken? Tegelijk krijgt de koning een luchtgat tegen latere achterlijnmatten.
 
-[irina-k32782f86]
-irina: Wit houdt de penning vast.
+[irina-keb99b389]
+zeigt: Wit houdt de loper en de druk op f6.
+irina: Wit houdt de loper en de druk op F zes.
 
 [irina-k5cd6cdaa]
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
@@ -13668,8 +13673,8 @@ irina: Mat met zwaar stuk
 [irina-k3f4704d8]
 irina: Relatieve penning
 
-[irina-kcb2cb046]
-irina: Röntgenaanval
+[irina-k2e00e356]
+irina: Spies
 
 [irina-kd93d74ba]
 irina: Aftrekaanval
@@ -13710,8 +13715,8 @@ irina: Blootgestelde koning
 [irina-k3080591e]
 irina: Openingsplan
 
-[irina-k300f7c68]
-irina: Toreneindspel
+[irina-k48d74e5e]
+irina: Toren en vrijpion
 
 [irina-k2ee087be]
 irina: Offer
@@ -13743,8 +13748,8 @@ irina: Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de 
 [irina-k2a3bc20a]
 irina: Je stuk doet mee. Op een toernooi moet je een aangeraakt stuk zetten, dus beslis voordat je het pakt.
 
-[irina-kbbed3bda]
-irina: Let op: Kondig rechtzetten aan
+[irina-k01835f74]
+irina: Let op: Wil je een stuk alleen rechtzetten, zeg dat dan vooraf.
 
 [irina-k9d864c08]
 zeigt: Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
@@ -13754,8 +13759,8 @@ irina: Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je 
 zeigt: Je zag de dreiging tegen e5. Je zet dekt de pion of valt zelf e4 aan.
 irina: Je zag de dreiging tegen E vijf. Je zet dekt de pion of valt zelf E vier aan.
 
-[irina-k6f6b0553]
-irina: Let op: Een penning kan die verhinderen
+[irina-k46854e0d]
+irina: Let op: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [irina-kcc003e4f]
 zeigt: Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
@@ -13765,8 +13770,8 @@ irina: Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
 zeigt: Niemand dekt de pion op e5. Je dame wint hem en geeft meteen schaak.
 irina: Niemand dekt de pion op E vijf. Je dame wint hem en geeft meteen schaak.
 
-[irina-k87cf0dac]
-irina: Let op: Ongedekt kan veilig zijn
+[irina-k73e53681]
+irina: Let op: Een ongedekt stuk is niet altijd in gevaar.
 
 [irina-k8240bd78]
 zeigt: Val de pion op d5 aan met een eigen pion.
@@ -13776,8 +13781,8 @@ irina: Val de pion op D vijf aan met een eigen pion.
 zeigt: Je pion valt d5 aan. Zwart moet nu iets met zijn centrum doen.
 irina: Je pion valt D vijf aan. Zwart moet nu iets met zijn centrum doen.
 
-[irina-kdb07600e]
-irina: Let op: Druk van ver telt mee
+[irina-kcd286728]
+irina: Let op: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [irina-k9df6f02e]
 irina: Breng nog een licht stuk richting het centrum in het spel.
@@ -13785,8 +13790,8 @@ irina: Breng nog een licht stuk richting het centrum in het spel.
 [irina-k2231a120]
 irina: Twee van je stukken doen nu mee. Een aanval met één stuk is makkelijk af te slaan.
 
-[irina-k5f8aa4c3]
-irina: Let op: Pak directe winst
+[irina-k2061c3ae]
+irina: Let op: Kun je meteen iets winnen, doe het.
 
 [irina-k1af062b2]
 zeigt: Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
@@ -13795,8 +13800,8 @@ irina: Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richting
 [irina-k2f7394ca]
 irina: Er zijn nu twee stukken ontwikkeld. Een tweede paardzet had je die voortgang gekost.
 
-[irina-k8b60036e]
-irina: Let op: Red een aangevallen stuk
+[irina-ka136e854]
+irina: Let op: Wordt het stuk aangevallen, dan mag het nog een keer zetten.
 
 [irina-k3e3a7758]
 zeigt: Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
@@ -13806,8 +13811,8 @@ irina: Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard F
 zeigt: Hier raken d4, Pf3 en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 irina: Hier raken D vier, Paard F drie en de lopers je dame niet. Moest ze meteen weer vluchten, dan miste je een zet voor je ontwikkeling.
 
-[irina-kd8401b34]
-irina: Let op: Terugslaan in het Scandinavisch
+[irina-kc6411340]
+irina: Let op: In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima.
 
 [irina-kf2553a6e]
 irina: Welke zet brengt je koning in veiligheid?
@@ -13815,8 +13820,8 @@ irina: Welke zet brengt je koning in veiligheid?
 [irina-k26f9f8b9]
 irina: Je koning staat achter zijn pionnen. Met dezelfde zet komt ook de toren dichter bij het spel.
 
-[irina-kc0e023bf]
-irina: Let op: Controleer de gekozen vleugel
+[irina-kcb86244b]
+irina: Let op: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [irina-k70f29741]
 zeigt: Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
@@ -13826,8 +13831,8 @@ irina: Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf e
 zeigt: Vanaf hier bestrijkt je paard twee centrumvelden. Op a3 of h3 zou het er geen bereiken.
 irina: Vanaf hier bestrijkt je paard twee centrumvelden. Op A drie of H drie zou het er geen bereiken.
 
-[irina-kd379c2a2]
-irina: Let op: Aan de rand kan een vork
+[irina-k022ed301]
+irina: Let op: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [irina-k39ae7902]
 irina: Er zijn bijna geen stukken meer. Breng je koning naar voren.
@@ -13835,8 +13840,8 @@ irina: Er zijn bijna geen stukken meer. Breng je koning naar voren.
 [irina-k05898b50]
 irina: Je koning helpt nu mee en kan de pion begeleiden. Zwart heeft geen stukken meer om hem mat te zetten.
 
-[irina-ka276cdb9]
-irina: Let op: Pas op voor mat door zware stukken
+[irina-kb232c98e]
+irina: Let op: Staan er nog dames of torens op het bord, let dan op mat.
 
 [irina-kcfe45f55]
 irina: De koning staat aan de rand. Zet hem in één zet mat.
@@ -13845,8 +13850,8 @@ irina: De koning staat aan de rand. Zet hem in één zet mat.
 zeigt: De toren geeft schaak op de achtste rij. Je koning op g6 bewaakt g7 en h7. Er is geen vluchtveld meer.
 irina: De toren geeft schaak op de achtste rij. Je koning op G zes bewaakt G zeven en H zeven. Er is geen vluchtveld meer.
 
-[irina-kb6c6f422]
-irina: Let op: Vermijd pat
+[irina-k0d6b9107]
+irina: Let op: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [irina-k79e9d398]
 irina: Bekijk eerst alle schaakzetten. Welke zet mat?
@@ -13855,8 +13860,8 @@ irina: Bekijk eerst alle schaakzetten. Welke zet mat?
 zeigt: De dame slaat op f7 en geeft mat. De loper op c4 dekt haar, dus de koning mag niet slaan.
 irina: De dame slaat op F zeven en geeft mat. De loper op C vier dekt haar, dus de koning mag niet slaan.
 
-[irina-ka5846a6d]
-irina: Let op: Een stille zet kan winnen
+[irina-kfec59763]
+irina: Let op: Soms wint ook een heel rustige zet.
 
 [irina-k7bfd702c]
 zeigt: Wit heeft op d5 geslagen. Win de pion meteen terug.
@@ -13866,8 +13871,8 @@ irina: Wit heeft op D vijf geslagen. Win de pion meteen terug.
 zeigt: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Pc3 moet je dame weer zetten.
 irina: Beide partijen zijn een pion kwijt, het materiaal is gelijk. Reken verder: na Paard C drie moet je dame weer zetten.
 
-[irina-k861b20ba]
-irina: Let op: Let op tussenzetten
+[irina-keaf1169e]
+irina: Let op: Een tussenzet kan de hele berekening veranderen.
 
 [irina-k76d8e36d]
 irina: Welk paard ontwikkel je zonder het aan de rand te zetten?
@@ -13875,8 +13880,8 @@ irina: Welk paard ontwikkel je zonder het aan de rand te zetten?
 [irina-kcaa037c5]
 irina: Je paard doet mee. Het komt maar langzaam vooruit, dus vroeg beginnen loont.
 
-[irina-kdbad9351]
-irina: Let op: Een loper kan dringend dreigen
+[irina-k42b95f2b]
+irina: Let op: Dreigt je loper iets, dan mag hij eerst.
 
 [irina-ke2ef37cc]
 irina: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
@@ -13884,8 +13889,8 @@ irina: Je pion staat in het centrum. Ontwikkel nu een paard of loper.
 [irina-k9f1a97d9]
 irina: Er doet een stuk meer mee. Pionnen kunnen nooit terug, dus elke pionzet heeft een goede reden nodig.
 
-[irina-k4db13521]
-irina: Let op: Gambieten kunnen ze rechtvaardigen
+[irina-kbec0ba7d]
+irina: Let op: In sommige openingen hoort een vroege pionzet bij het plan.
 
 [irina-kf4338def]
 zeigt: Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
@@ -13894,8 +13899,8 @@ irina: Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijve
 [irina-kd1707499]
 irina: Er helpt een stuk meer mee. De drie pionnen voor je koning blijven bij elkaar en laten geen gat.
 
-[irina-k567731d5]
-irina: Let op: Maak zo nodig een vluchtveld
+[irina-k757fc3b2]
+irina: Let op: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [irina-kebc89e4f]
 irina: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
@@ -13903,8 +13908,8 @@ irina: Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
 [irina-kbc51e316]
 irina: Je torens dekken elkaar nu. Elk van beide kan een lijn in het midden bezetten.
 
-[irina-k52ece8ca]
-irina: Let op: Beantwoord eerst directe dreigingen
+[irina-kfeec9b62]
+irina: Let op: Dreigt je tegenstander iets, dan gaat dat voor.
 
 [irina-k656a4541]
 irina: Zet je toren op een lijn zonder pionnen.
@@ -13912,8 +13917,8 @@ irina: Zet je toren op een lijn zonder pionnen.
 [irina-k81a47c9c]
 irina: Geen pion staat de toren in de weg. Hij werkt nu tot diep in de vijandelijke stelling.
 
-[irina-k9d3b0d77]
-irina: Let op: Een halfopen lijn kan een doel bieden
+[irina-k25660851]
+irina: Let op: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [irina-kcc85eba9]
 irina: Je staat een paard voor. Ruil nu de torens.
@@ -13921,8 +13926,8 @@ irina: Je staat een paard voor. Ruil nu de torens.
 [irina-k010cdf91]
 irina: Zwart slaat terug, de torens zijn weg en je paard blijft over. Hoe minder stukken, hoe zwaarder het telt.
 
-[irina-kb0c7e157]
-irina: Let op: Vermijd een remise-eindspel
+[irina-kd8446f72]
+irina: Let op: Ruil niet af naar een eindspel dat maar remise is.
 
 [irina-k9fff66de]
 zeigt: Zet een paard zo neer dat het veld h2 dekt.
@@ -13932,8 +13937,8 @@ irina: Zet een paard zo neer dat het veld H twee dekt.
 zeigt: Vanaf f3 bewaakt het paard h2. Na de korte rokade beschermt het daar je koning.
 irina: Vanaf F drie bewaakt het paard H twee. Na de korte rokade beschermt het daar je koning.
 
-[irina-k8fe9a066]
-irina: Let op: Een gepend paard kan soms niet slaan
+[irina-kfe12f11f]
+irina: Let op: Is het paard gepend, dan dekt het de pion niet echt.
 
 [irina-k57cc555d]
 irina: Je vrijpion moet nog één veld. Breng hem naar de overkant.
@@ -13941,8 +13946,8 @@ irina: Je vrijpion moet nog één veld. Breng hem naar de overkant.
 [irina-k9b4da881]
 irina: Je pion is gepromoveerd. De zwarte koning stond te ver weg om hem te stoppen.
 
-[irina-k0986f4a1]
-irina: Let op: Bereken blokkades en wedlopen
+[irina-k382cc35e]
+irina: Let op: Tel eerst na of je tegenstander sneller is.
 
 [irina-ke5266c09]
 zeigt: De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
@@ -13952,92 +13957,92 @@ irina: De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
 zeigt: Je koning staat in het vierkant b4, e4, e1, b1. Gaat de pion lopen, dan haal je hem op tijd in.
 irina: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat de pion lopen, dan haal je hem op tijd in.
 
-[irina-kdfbae297]
-irina: Let op: Tel dubbele stappen en obstakels mee
+[irina-k5ec8b863]
+irina: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [irina-k86b4d45d]
 irina: Controleer de dreiging
 
-[irina-k73c363ed]
-irina: Een penning kan die verhinderen
+[irina-k1fbd3f47]
+irina: Soms lijkt het alleen een aanval, omdat het stuk gepend is.
 
 [irina-k5c4dd1ba]
 irina: Controleer losse stukken
 
-[irina-kff35281e]
-irina: Ongedekt kan veilig zijn
+[irina-k44252dc7]
+irina: Een ongedekt stuk is niet altijd in gevaar.
 
 [irina-kc9b6c30e]
 irina: Bekijk dwingende zetten eerst
 
-[irina-kd2bfd80b]
-irina: Een stille zet kan winnen
+[irina-kb6790edd]
+irina: Soms wint ook een heel rustige zet.
 
 [irina-k99001d29]
 irina: Rokeer vroeg
 
-[irina-k4f9155dd]
-irina: Controleer de gekozen vleugel
+[irina-k08324c89]
+irina: Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen.
 
 [irina-k3fdfc635]
 irina: Bereken de hele ruil
 
-[irina-kf7bfbe2c]
-irina: Let op tussenzetten
+[irina-k72441cd8]
+irina: Een tussenzet kan de hele berekening veranderen.
 
 [irina-k5a6d9814]
 irina: Centraliseer paarden
 
-[irina-k3c793b50]
-irina: Aan de rand kan een vork
+[irina-k535b906f]
+irina: Aan de rand staat een paard goed als het daar iets dreigt.
 
 [irina-k39a4a88a]
 irina: Behoud het pionnenschild
 
-[irina-kd9b85983]
-irina: Maak zo nodig een vluchtveld
+[irina-kf5ecaaa0]
+irina: Soms is een kleine pionzet nodig als vluchtveld voor de koning.
 
 [irina-kc8c68c9c]
 irina: Activeer de koning in het eindspel
 
-[irina-k149425e7]
-irina: Pas op voor mat door zware stukken
+[irina-k74b6caa0]
+irina: Staan er nog dames of torens op het bord, let dan op mat.
 
 [irina-k78b95c49]
 irina: Gebruik de vierkantregel
 
-[irina-k002bcd75]
-irina: Tel dubbele stappen en obstakels mee
+[irina-kd83b59d5]
+irina: Let op wie aan zet is en of de pion twee velden kan gaan.
 
 [irina-k534011a0]
 irina: Drijf de koning naar de rand
 
-[irina-ka65b8a50]
-irina: Vermijd pat
+[irina-k5221020d]
+irina: Let voor de laatste zet op pat. Bij mat hoort altijd schaak.
 
 [irina-k55a58ea2]
 irina: Torens op open lijnen
 
-[irina-k5d382579]
-irina: Een halfopen lijn kan een doel bieden
+[irina-kafac0697]
+irina: Ook een lijn met alleen een vijandelijke pion is goed voor de toren.
 
 [irina-k32784cc3]
 irina: Schuif vrijpionnen op
 
-[irina-k0163c9ff]
-irina: Bereken blokkades en wedlopen
+[irina-kd06c7be8]
+irina: Tel eerst na of je tegenstander sneller is.
 
 [irina-k60a367d5]
 irina: Beheers het centrum
 
-[irina-k24a37dd0]
-irina: Druk van ver telt mee
+[irina-k7526487e]
+irina: Ook stukken van ver weg kunnen druk op het centrum zetten.
 
 [irina-k80bd4455]
 irina: Vereenvoudig bij voorsprong
 
-[irina-k1fca93e9]
-irina: Vermijd een remise-eindspel
+[irina-k1efd7184]
+irina: Ruil niet af naar een eindspel dat maar remise is.
 
 [irina-k418b27c5]
 irina: Tijdnood
@@ -14381,9 +14386,9 @@ irina: Italiaans: Italiaanse meesters uit de 16e en 17e eeuw – vooral Gioachin
 zeigt: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met d3 (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 irina: Giuoco Piano is Italiaans voor „rustig spel”. De bijzonder rustige vorm met D drie (zoals hier) heet Giuoco Pianissimo – „heel rustig spel”.
 
-[irina-k2c81aca9]
-zeigt: Zwart: Het antwoord 3…Lc5 heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
-irina: Zwart: Het antwoord Loper C vijf heeft geen eigen naam. Het is gewoon het klassieke antwoord binnen de Italiaanse partij. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
+[irina-kc1212c3d]
+zeigt: Zwart: 3…Lc5 heet Giuoco Piano; speelt zwart in plaats daarvan 3…Pf6, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na 1.e4 e5 is „open spelen”.
+irina: Zwart: Loper C vijf heet Giuoco Piano; speelt zwart in plaats daarvan Paard F zes, dan is het het tweepaardenspel. De verzamelnaam voor alle partijen na E vier E vijf is „open spelen”.
 
 [irina-ke5e91b0c]
 irina: Gambiet komt van het Italiaanse „gambetto” – iemand pootje haken. Bedoeld is: je biedt materiaal aan om iets anders te krijgen (tijd, centrum, aanval).

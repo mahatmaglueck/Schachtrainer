@@ -26,7 +26,7 @@ Das schnellste Mädchen im Dorf, frech, schnell, ehrgeizig. Ein Kind, gesprochen
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#lotte) 58 · [Englisch](../../../stimmen/en/README.md#lotte) 57 · [Spanisch](../../../stimmen/es/README.md#lotte) 57 · [Französisch](../../../stimmen/fr/README.md#lotte) 57 · [Italienisch](../../../stimmen/it/README.md#lotte) 57 · [Japanisch](../../../stimmen/ja/README.md#lotte) 57 · [Niederländisch](../../../stimmen/nl/README.md#lotte) 57 · [Polnisch](../../../stimmen/pl/README.md#lotte) 57 · [Portugiesisch](../../../stimmen/pt/README.md#lotte) 57 · [Russisch](../../../stimmen/ru/README.md#lotte) 57 · [Chinesisch](../../../stimmen/zh/README.md#lotte) 57
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#lotte) 58 · [Englisch](../../../stimmen/en/README.md#lotte) 57 · [Spanisch](../../../stimmen/es/README.md#lotte) 57 · [Französisch](../../../stimmen/fr/README.md#lotte) 57 · [Italienisch](../../../stimmen/it/README.md#lotte) 57 · [Japanisch](../../../stimmen/ja/README.md#lotte) 57 · [Niederländisch](../../../stimmen/nl/README.md#lotte) 57 · [Polnisch](../../../stimmen/pl/README.md#lotte) 57 · [Portugiesisch](../../../stimmen/pt/README.md#lotte) 44 · [Russisch](../../../stimmen/ru/README.md#lotte) 57 · [Chinesisch](../../../stimmen/zh/README.md#lotte) 57
 
 - ElevenLabs-Kennung: `k9PJdX68G1zLohG46Ipi`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

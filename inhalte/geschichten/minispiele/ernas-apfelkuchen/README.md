@@ -32,7 +32,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 3 von 3 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#mini-kuchen) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 3 von 3 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#mini-kuchen) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 3 von 3 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#mini-kuchen) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 3 von 3 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#mini-kuchen) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 1 von 3 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#mini-kuchen) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 3 von 3 | [Stimmen Russisch](../../../../stimmen/ru/README.md#mini-kuchen) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 3 von 3 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#mini-kuchen) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

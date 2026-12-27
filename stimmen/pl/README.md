@@ -6,14 +6,14 @@
 
 | Teil | Aufgenommen | Texte | Verzeichnis | Herunterladen |
 |---|---|---|---|---|
-| [Vorlesen](reise/README.md) | 278 von 278 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [21 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-pl-geschichten-16bcee436d28.bin) |
-| [Am Brett](brett/README.md) | 1246 von 4331 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [19 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-pl-brett-6425a7d3a64a.bin) |
+| [Vorlesen](reise/README.md) | 277 von 278 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [21 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-pl-geschichten-16bcee436d28.bin) |
+| [Am Brett](brett/README.md) | 1201 von 4331 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [19 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-pl-brett-6425a7d3a64a.bin) |
 
 ## Vorlesen, nach Geschichte
 
 | Geschichte | Bereich | Aufgenommen |
 |---|---|---|
-| <a id="prolog"></a>[Prolog](../../inhalte/geschichten/prolog/README.md) | Prolog | 6 von 6 |
+| <a id="prolog"></a>[Prolog](../../inhalte/geschichten/prolog/README.md) | Prolog | 5 von 6 |
 | <a id="dorf"></a>[Aufbruch](../../inhalte/geschichten/hauptgeschichte/01-aufbruch/README.md) | Hauptgeschichte | 26 von 26 |
 | <a id="bruecke"></a>[Die Gambit-Brücke](../../inhalte/geschichten/hauptgeschichte/02-die-gambit-bruecke/README.md) | Hauptgeschichte | 10 von 10 |
 | <a id="festung"></a>[Die geduldige Festung](../../inhalte/geschichten/hauptgeschichte/03-die-geduldige-festung/README.md) | Hauptgeschichte | 10 von 10 |
@@ -70,7 +70,7 @@
 | Figur | Aufgenommen |
 |---|---|
 | <a id="ben"></a>[Ben](../../inhalte/figuren/ben/README.md) | 49 von 49 |
-| <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 780 von 780 |
+| <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 735 von 780 |
 | <a id="fridolin"></a>[Fridolin](../../inhalte/figuren/fridolin/README.md) | 0 von 785 |
 | <a id="frostine"></a>[Frostine](../../inhalte/figuren/frostine/README.md) | 44 von 44 |
 | <a id="gustav"></a>[Gustav](../../inhalte/figuren/gustav/README.md) | 0 von 788 |

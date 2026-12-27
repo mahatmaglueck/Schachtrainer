@@ -26,7 +26,7 @@ Dunkler Bob, olivgrüne Wanderjacke, Karte und Kompass. Freundlich, geduldig.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#vera) 50 · [Englisch](../../../stimmen/en/README.md#vera) 49 · [Spanisch](../../../stimmen/es/README.md#vera) 49 · [Französisch](../../../stimmen/fr/README.md#vera) 49 · [Italienisch](../../../stimmen/it/README.md#vera) 49 · [Japanisch](../../../stimmen/ja/README.md#vera) 49 · [Niederländisch](../../../stimmen/nl/README.md#vera) 49 · [Polnisch](../../../stimmen/pl/README.md#vera) 49 · [Portugiesisch](../../../stimmen/pt/README.md#vera) 49 · [Russisch](../../../stimmen/ru/README.md#vera) 49 · [Chinesisch](../../../stimmen/zh/README.md#vera) 49
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#vera) 50 · [Englisch](../../../stimmen/en/README.md#vera) 49 · [Spanisch](../../../stimmen/es/README.md#vera) 49 · [Französisch](../../../stimmen/fr/README.md#vera) 49 · [Italienisch](../../../stimmen/it/README.md#vera) 49 · [Japanisch](../../../stimmen/ja/README.md#vera) 49 · [Niederländisch](../../../stimmen/nl/README.md#vera) 49 · [Polnisch](../../../stimmen/pl/README.md#vera) 49 · [Portugiesisch](../../../stimmen/pt/README.md#vera) 44 · [Russisch](../../../stimmen/ru/README.md#vera) 49 · [Chinesisch](../../../stimmen/zh/README.md#vera) 49
 
 - ElevenLabs-Kennung: `SFR9AW6xkvWJlcNFx5ug`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

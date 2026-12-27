@@ -39,7 +39,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 6 von 6 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#pulli) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 6 von 6 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#pulli) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 6 von 6 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#pulli) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 6 von 6 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#pulli) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 0 von 6 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#pulli) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 6 von 6 | [Stimmen Russisch](../../../../stimmen/ru/README.md#pulli) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 6 von 6 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#pulli) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

@@ -8070,9 +8070,9 @@ gustav: 白方吃回。马在中心站得很稳。
 zeigt: 出子同时攻击 e4 – 白方必须保护这个兵。
 gustav: 出子同时攻击 E四 – 白方必须保护这个兵。
 
-[gustav-kf992f48d]
-zeigt: 白方保护 e4 并出子。白方已有四个子在中心。
-gustav: 白方保护 E四 并出子。白方已有四个子在中心。
+[gustav-k6622e831]
+zeigt: 白方保护 e4 并出子。白方双马已经出动，黑方只出了一个。
+gustav: 白方保护 E四 并出子。白方双马已经出动，黑方只出了一个。
 
 [gustav-k3e4636fa]
 zeigt: 著名的纳道尔夫着法。夺走马和象的 b5 格，准备 …b5（后翼反击），并保留之后走 …e5 还是 …e6 的选择。
@@ -8086,9 +8086,9 @@ gustav: 英国式攻击：象保护 D四。计划是 F三、后D二、长易位�
 zeigt: 黑方以先手驱赶马并获得空间。代价：d5 成为空洞，d6 兵成为落后兵。这是该变化的根本矛盾。
 gustav: 黑方以先手驱赶马并获得空间。代价：D五 成为空洞，D六 兵成为落后兵。这是该变化的根本矛盾。
 
-[gustav-k62f80d7a]
-zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被直接吃掉。）
-gustav: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被直接吃掉。）
+[gustav-k45d459a9]
+zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被 c8 象兑掉。）
+gustav: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被 C八 象兑掉。）
 
 [gustav-k88551944]
 zeigt: 黑方把象出到正好能看守 d5 空洞的位置。记住：谁控制 d5，谁就控制这个变化。
@@ -8101,9 +8101,9 @@ gustav: 多用途的一步：支持 E四，防止 马G四（攻击 E三 象）�
 [gustav-kf92dd455]
 gustav: 出子并准备易位。
 
-[gustav-kc61a0cec]
-zeigt: 后连接棋子，准备长易位，之后可通过 Bh6 施压。
-gustav: 后连接棋子，准备长易位，之后可通过 象H六 施压。
+[gustav-k3d2cc61b]
+zeigt: 后保护 e3 象，并为长易位让出道路。
+gustav: 后保护 E三 象，并为长易位让出道路。
 
 [gustav-ke171e6ad]
 gustav: 黑王去安全的地方 – 王翼。
@@ -8237,9 +8237,9 @@ gustav: 车到 e 线：支持 E四 和之后的 D四。此外 F一 空出来 –
 zeigt: 重要的预防着法：黑方为 c5 象制造退路 a7。没有 a6，白方可以用 b4 或 d4 驱赶象并赢得先手。
 gustav: 重要的预防着法：黑方为 C五 象制造退路 A七。没有 A六，白方可以用 B四 或 D四 驱赶象并赢得先手。
 
-[gustav-keed8c469]
-zeigt: 白方也稳妥地把象后撤。在 b3 不怕 …d5 和 …Na5，同时继续瞄准 f7。
-gustav: 白方也稳妥地把象后撤。在 B三 不怕 D五 和 马A五，同时继续瞄准 F七。
+[gustav-k2d0fb700]
+zeigt: 白方也稳妥地把象后撤。在 b3 仍瞄准 f7。若走 …Na5，因为有 c3，象可以退到 c2。
+gustav: 白方也稳妥地把象后撤。在 B三 仍瞄准 F七。若走 马A五，因为有 C三，象可以退到 C二。
 
 [gustav-kbe19777d]
 zeigt: 象离开 d4 和 b4 的火线，但仍留在指向 f2 的斜线上。非常典型：b3 象对 a7 象。
@@ -8269,9 +8269,9 @@ gustav: 黑方拒绝，牢牢支撑 D五。缺点：C八 象被关在 E六 后�
 zeigt: 白方加大对 d5 的压力。
 gustav: 白方加大对 D五 的压力。
 
-[gustav-k5dec6292]
-zeigt: 黑方第二次保护 d5，同时出子。
-gustav: 黑方第二次保护 D五，同时出子。
+[gustav-k51c00915]
+zeigt: 黑方再次保护 d5，同时出子。
+gustav: 黑方再次保护 D五，同时出子。
 
 [gustav-k0f4cc75a]
 zeigt: 象把 f6 马牵制在后上。这样马只能部分保护 d5 – 对 d5 的间接压力。
@@ -8291,8 +8291,9 @@ gustav: 出子，控制 E五。
 [gustav-kc0e9de85]
 gustav: 黑方向象发问：兑换还是后撤？同时王得到一个“气孔”，防止之后的底线杀。
 
-[gustav-kdab2cf93]
-gustav: 白方保持牵制。
+[gustav-k17672a8e]
+zeigt: 白方保留象，并保持对 f6 的压力。
+gustav: 白方保留象，并保持对 F六 的压力。
 
 [gustav-k7656e05f]
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
@@ -8574,8 +8575,8 @@ gustav: 暴露的王
 [gustav-k3c0a3bee]
 gustav: 开局计划
 
-[gustav-ke9dbae7f]
-gustav: 车残局
+[gustav-k056c52ba]
+gustav: 车与通路兵
 
 [gustav-k8faffa73]
 gustav: 弃子
@@ -8607,8 +8608,8 @@ gustav: 先在心里决定：出哪个轻子，而且不走到边线？
 [gustav-k92140c0e]
 gustav: 你的棋子已经出动。比赛中摸子必须走子，所以伸手前就要想好。
 
-[gustav-ke4c8f118]
-gustav: 注意：摆正棋子前先声明
+[gustav-kbe27b972]
+gustav: 注意：如果只是想摆正棋子，请先说明。
 
 [gustav-kd5392ce5]
 zeigt: 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
@@ -8618,8 +8619,8 @@ gustav: 白马正在攻击E五。保护这个兵或攻击E四，同时不要削�
 zeigt: 你发现了对e5的威胁。这步棋保护了兵，或者反过来攻击e4。
 gustav: 你发现了对E五的威胁。这步棋保护了兵，或者反过来攻击E四。
 
-[gustav-k422ab846]
-gustav: 注意：牵制可能阻止威胁
+[gustav-kfa14b282]
+gustav: 注意：有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [gustav-kd79c64ec]
 zeigt: 你的后攻击e5、f7和h7。哪个兵没有保护？
@@ -8628,8 +8629,8 @@ gustav: 你的后攻击E五、F七和H七。哪个兵没有保护？
 [gustav-k1a8b590e]
 gustav: E5的兵没有保护。你的后吃掉它，同时还将军。
 
-[gustav-k2676e61e]
-gustav: 注意：无保护也可能安全
+[gustav-kb3308bdb]
+gustav: 注意：没有保护的棋子不一定有危险。
 
 [gustav-k5c69a6a9]
 zeigt: 用你自己的兵攻击d5的兵。
@@ -8639,8 +8640,8 @@ gustav: 用你自己的兵攻击D五的兵。
 zeigt: 你的兵攻击d5，黑方现在必须处理中心。
 gustav: 你的兵攻击D五，黑方现在必须处理中心。
 
-[gustav-kc676d446]
-gustav: 注意：远程施压也有效
+[gustav-kefd272a8]
+gustav: 注意：远处的棋子也能对中心施压。
 
 [gustav-k7906817b]
 gustav: 再出一个轻子，朝中心方向。
@@ -8648,8 +8649,8 @@ gustav: 再出一个轻子，朝中心方向。
 [gustav-k8a0993ea]
 gustav: 你已有两个子出动。只用一个子进攻很容易被挡住。
 
-[gustav-kcc084362]
-gustav: 注意：有直接胜机就抓住
+[gustav-kb6d1922d]
+gustav: 注意：如果能马上得利，就去做。
 
 [gustav-k38d31ae0]
 zeigt: 你的马在f3已经很好。朝中心方向出另一个轻子。
@@ -8658,8 +8659,8 @@ gustav: 你的马在F三已经很好。朝中心方向出另一个轻子。
 [gustav-ka37590a9]
 gustav: 现在已出动两个子。如果再走一次马，就得不到这个进展。
 
-[gustav-k6336e860]
-gustav: 注意：先救被攻击的棋子
+[gustav-k87f0159a]
+gustav: 注意：如果棋子受到攻击，可以再走一次。
 
 [gustav-k623d28ad]
 zeigt: 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
@@ -8669,8 +8670,8 @@ gustav: 你的后受到攻击。它走到哪里才安全，连D四、马F三和�
 zeigt: 在这里，d4、Nf3和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 gustav: 在这里，D四、马F三和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 
-[gustav-k35d1b527]
-gustav: 注意：斯堪的纳维亚防御可用后回吃
+[gustav-kfe7b04f0]
+gustav: 注意：在斯堪的纳维亚防御中，后很早就吃回。这没有问题。
 
 [gustav-kfd742570]
 gustav: 哪步棋能让你的王安全？
@@ -8678,8 +8679,8 @@ gustav: 哪步棋能让你的王安全？
 [gustav-k921a3611]
 gustav: 王躲在兵的后面，同一步棋也让车更接近战场。
 
-[gustav-k80e63e9e]
-gustav: 注意：检查易位方向是否受攻击
+[gustav-k21a14115]
+gustav: 注意：先看看你要易位的一侧是否已经受到攻击。
 
 [gustav-ke244ba45]
 zeigt: 走一个马，让它控制d4、e4、d5、e5中的两个格子。
@@ -8689,8 +8690,8 @@ gustav: 走一个马，让它控制D四、E四、D五、E五中的两个格子�
 zeigt: 马在这里控制两个中心格。在a3或h3则一个也控制不到。
 gustav: 马在这里控制两个中心格。在A三或H三则一个也控制不到。
 
-[gustav-k28f32f8d]
-gustav: 注意：边线也可能双攻
+[gustav-k3e37b498]
+gustav: 注意：马在边线上如果有威胁，就是好位置。
 
 [gustav-k3015e1fd]
 gustav: 棋子所剩无几。让你的王向前走。
@@ -8698,8 +8699,8 @@ gustav: 棋子所剩无几。让你的王向前走。
 [gustav-k34858b57]
 gustav: 王现在参与战斗，可以护送兵。黑方已没有能将死它的棋子。
 
-[gustav-ka899a055]
-gustav: 注意：小心重子杀王
+[gustav-k6217f61f]
+gustav: 注意：棋盘上还有后或车时，要小心被将死。
 
 [gustav-k9806f088]
 gustav: 王在边线上。一步将死它。
@@ -8708,8 +8709,8 @@ gustav: 王在边线上。一步将死它。
 zeigt: 车在第八横线将军。你的王在g6守住g7和h7，对方无路可逃。
 gustav: 车在第八横线将军。你的王在G六守住G七和H七，对方无路可逃。
 
-[gustav-k3a4c0252]
-gustav: 注意：避免逼和
+[gustav-k74276f52]
+gustav: 注意：走最后一步前注意逼和。将死一定要有将军。
 
 [gustav-kaa79e529]
 gustav: 先看所有的将军。哪一个能将死？
@@ -8718,8 +8719,8 @@ gustav: 先看所有的将军。哪一个能将死？
 zeigt: 后吃f7将死。c4的象保护它，所以王不能吃。
 gustav: 后吃F七将死。C四的象保护它，所以王不能吃。
 
-[gustav-k8086dd00]
-gustav: 注意：静着也能赢
+[gustav-kd7dfe637]
+gustav: 注意：有时一步很安静的棋也能赢。
 
 [gustav-k8567520f]
 zeigt: 白方在d5吃了兵。马上把兵吃回来。
@@ -8729,8 +8730,8 @@ gustav: 白方在D五吃了兵。马上把兵吃回来。
 zeigt: 双方各失一兵，子力相等。继续计算：Nc3之后你的后还得再走。
 gustav: 双方各失一兵，子力相等。继续计算：马C三之后你的后还得再走。
 
-[gustav-k4792827d]
-gustav: 注意：注意中间着
+[gustav-kf070b2ca]
+gustav: 注意：一步中间着可能改变整个计算。
 
 [gustav-k7ca781f6]
 gustav: 出哪个马，而且不走到边线？
@@ -8738,8 +8739,8 @@ gustav: 出哪个马，而且不走到边线？
 [gustav-k59728689]
 gustav: 马已出动。它走得慢，所以早点出发很值得。
 
-[gustav-k45fa372e]
-gustav: 注意：象可能有更紧迫的威胁
+[gustav-kfc84c770]
+gustav: 注意：如果你的象正有威胁，可以先走象。
 
 [gustav-kb21033ad]
 gustav: 你的兵已在中心。现在出一个马或象。
@@ -8747,8 +8748,8 @@ gustav: 你的兵已在中心。现在出一个马或象。
 [gustav-kbe93b746]
 gustav: 又有一个子出动。兵不能后退，所以每步兵都要有充分理由。
 
-[gustav-kb23e84c1]
-gustav: 注意：弃兵开局可能例外
+[gustav-k77fe0d4e]
+gustav: 注意：在有些开局中，早走兵是计划的一部分。
 
 [gustav-k46eea85c]
 zeigt: 出一个子。f2、g2和h2的兵保持不动。
@@ -8757,8 +8758,8 @@ gustav: 出一个子。F二、G二和H二的兵保持不动。
 [gustav-ke94ce29d]
 gustav: 又一个子参与战斗。王前的三个兵连在一起，没有缺口。
 
-[gustav-k796b5104]
-gustav: 注意：必要时留逃生格
+[gustav-k3bd80a19]
+gustav: 注意：有时需要走一步小兵，为王留出逃生格。
 
 [gustav-kcbfe39d9]
 gustav: 两车之间还有一个子。把它移离底线。
@@ -8766,8 +8767,8 @@ gustav: 两车之间还有一个子。把它移离底线。
 [gustav-kea92f872]
 gustav: 现在两车互相保护，任何一个都能占据中间的直线。
 
-[gustav-kf7a678fe]
-gustav: 注意：先应对紧迫威胁
+[gustav-k3c5a1e99]
+gustav: 注意：如果对手有威胁，先处理威胁。
 
 [gustav-k62810fb8]
 gustav: 把车放到没有兵的直线上。
@@ -8775,8 +8776,8 @@ gustav: 把车放到没有兵的直线上。
 [gustav-k6d1f902b]
 gustav: 没有兵挡住车的路，它能直达对方阵地深处。
 
-[gustav-ka987d200]
-gustav: 注意：半开放线也可能有目标
+[gustav-k4c2510f8]
+gustav: 注意：只有对方兵的线对车也很好。
 
 [gustav-kbe262034]
 gustav: 你多一个马。现在兑换车。
@@ -8784,8 +8785,8 @@ gustav: 你多一个马。现在兑换车。
 [gustav-k1a3cddbe]
 gustav: 黑方吃回，双车消失，你的马还在。棋子越少，它的作用越大。
 
-[gustav-k64ef708d]
-gustav: 注意：避免换成和棋残局
+[gustav-k56ac19df]
+gustav: 注意：不要兑换进入只能和棋的残局。
 
 [gustav-k75df3b02]
 zeigt: 走一个马，让它保护h2格。
@@ -8795,8 +8796,8 @@ gustav: 走一个马，让它保护H二格。
 zeigt: 马在f3守住h2。短易位之后，它在那里保护你的王。
 gustav: 马在F三守住H二。短易位之后，它在那里保护你的王。
 
-[gustav-ke704c8ce]
-gustav: 注意：被牵制时可能无法吃子
+[gustav-k65d5f37f]
+gustav: 注意：如果马被牵制，它就没有真正保护那个兵。
 
 [gustav-k1c553aca]
 gustav: 你的通路兵只差一格。送它到底。
@@ -8804,8 +8805,8 @@ gustav: 你的通路兵只差一格。送它到底。
 [gustav-ked7e1d75]
 gustav: 你的兵升变了。黑王离得太远，拦不住它。
 
-[gustav-k2e352dac]
-gustav: 注意：算清封锁和竞速
+[gustav-kbd1dfa7c]
+gustav: 注意：先数一数对手是否更快。
 
 [gustav-ke6716e9f]
 zeigt: B4的兵想走到b1。让你的王进入它的正方形。
@@ -8815,92 +8816,92 @@ gustav: B4的兵想走到B一。让你的王进入它的正方形。
 zeigt: 你的王在b4、e4、e1、b1组成的正方形内。兵向前跑，你也来得及追上。
 gustav: 你的王在B四、E四、E一、B一组成的正方形内。兵向前跑，你也来得及追上。
 
-[gustav-kb9410de3]
-gustav: 注意：考虑兵走两格和障碍
+[gustav-k19266a6f]
+gustav: 注意：注意轮到谁走，以及兵能不能走两格。
 
 [gustav-ked3efe55]
 gustav: 检查对手威胁
 
-[gustav-kdfdb263f]
-gustav: 牵制可能阻止威胁
+[gustav-k84584c83]
+gustav: 有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [gustav-k67bf331c]
 gustav: 检查无保护的棋子
 
-[gustav-ke0dcbba7]
-gustav: 无保护也可能安全
+[gustav-k47fa3276]
+gustav: 没有保护的棋子不一定有危险。
 
 [gustav-k6cd70af7]
 gustav: 先算强制着法
 
-[gustav-kaa58139f]
-gustav: 静着也能赢
+[gustav-ka1c23f3c]
+gustav: 有时一步很安静的棋也能赢。
 
 [gustav-k44256ed6]
 gustav: 尽早易位
 
-[gustav-k47abae39]
-gustav: 检查易位方向是否受攻击
+[gustav-k1b123f76]
+gustav: 先看看你要易位的一侧是否已经受到攻击。
 
 [gustav-k3be08887]
 gustav: 算清完整交换
 
-[gustav-ka7702522]
-gustav: 注意中间着
+[gustav-k699efbcb]
+gustav: 一步中间着可能改变整个计算。
 
 [gustav-ka364f27e]
 gustav: 马向中心走
 
-[gustav-kc1b335fe]
-gustav: 边线也可能双攻
+[gustav-k5dbb76e3]
+gustav: 马在边线上如果有威胁，就是好位置。
 
 [gustav-kda6a4baa]
 gustav: 保持王前兵屏障
 
-[gustav-k27bcdcdb]
-gustav: 必要时留逃生格
+[gustav-kd48761d8]
+gustav: 有时需要走一步小兵，为王留出逃生格。
 
 [gustav-kebd9f9a4]
 gustav: 残局激活王
 
-[gustav-k32ac638c]
-gustav: 小心重子杀王
+[gustav-k7c9cb360]
+gustav: 棋盘上还有后或车时，要小心被将死。
 
 [gustav-kab8eb207]
 gustav: 使用正方形法则
 
-[gustav-k2c7bb4bc]
-gustav: 考虑兵走两格和障碍
+[gustav-k008d3830]
+gustav: 注意轮到谁走，以及兵能不能走两格。
 
 [gustav-k730156d8]
 gustav: 把王逼到边线
 
-[gustav-k09518f3f]
-gustav: 避免逼和
+[gustav-k549f12bf]
+gustav: 走最后一步前注意逼和。将死一定要有将军。
 
 [gustav-kddcb8199]
 gustav: 车占开放线
 
-[gustav-k2c1d0441]
-gustav: 半开放线也可能有目标
+[gustav-k72b0e17f]
+gustav: 只有对方兵的线对车也很好。
 
 [gustav-k5fe7b3f9]
 gustav: 推进通路兵
 
-[gustav-k1fd468df]
-gustav: 算清封锁和竞速
+[gustav-k4a8d9adf]
+gustav: 先数一数对手是否更快。
 
 [gustav-k98a02a49]
 gustav: 控制中心
 
-[gustav-k25bfe94d]
-gustav: 远程施压也有效
+[gustav-k9bfd39a3]
+gustav: 远处的棋子也能对中心施压。
 
 [gustav-k6f48b362]
 gustav: 优势时简化
 
-[gustav-kf36572a4]
-gustav: 避免换成和棋残局
+[gustav-k1efb6486]
+gustav: 不要兑换进入只能和棋的残局。
 
 [gustav-kdb28cf61]
 gustav: 时间紧张练习
@@ -9253,9 +9254,9 @@ gustav: 意大利开局： 16、17 世纪的意大利大师 – 尤其是焦阿�
 zeigt: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 d3 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 gustav: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 D三 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 
-[gustav-k90459a60]
-zeigt: 黑方： 3…Bc5 这一应着没有专门的名字，只是意大利开局中的经典应着。1.e4 e5 之后所有对局的总称是“开放性开局”。
-gustav: 黑方： 象C五 这一应着没有专门的名字，只是意大利开局中的经典应着。E四 E五 之后所有对局的总称是“开放性开局”。
+[gustav-kdb5fd91b]
+zeigt: 黑方： 3…Bc5 称为 Giuoco Piano（慢棋）；若黑方改走 3…Nf6，则是双马防御。1.e4 e5 之后所有对局的总称是“开放性开局”。
+gustav: 黑方： 象C五 称为 Giuoco Piano（慢棋）；若黑方改走 马F六，则是双马防御。E四 E五 之后所有对局的总称是“开放性开局”。
 
 [gustav-kfe1fafe4]
 gustav: 弃兵 来自意大利语“gambetto”– 使绊子。意思是：献出子力，换取别的东西（时间、中心、进攻）。
@@ -9346,9 +9347,9 @@ erna: 白方吃回。马在中心站得很稳。
 zeigt: 出子同时攻击 e4 – 白方必须保护这个兵。
 erna: 出子同时攻击 E四 – 白方必须保护这个兵。
 
-[erna-kee593be7]
-zeigt: 白方保护 e4 并出子。白方已有四个子在中心。
-erna: 白方保护 E四 并出子。白方已有四个子在中心。
+[erna-k5b09aefb]
+zeigt: 白方保护 e4 并出子。白方双马已经出动，黑方只出了一个。
+erna: 白方保护 E四 并出子。白方双马已经出动，黑方只出了一个。
 
 [erna-k0da7d000]
 zeigt: 著名的纳道尔夫着法。夺走马和象的 b5 格，准备 …b5（后翼反击），并保留之后走 …e5 还是 …e6 的选择。
@@ -9362,9 +9363,9 @@ erna: 英国式攻击：象保护 D四。计划是 F三、后D二、长易位，
 zeigt: 黑方以先手驱赶马并获得空间。代价：d5 成为空洞，d6 兵成为落后兵。这是该变化的根本矛盾。
 erna: 黑方以先手驱赶马并获得空间。代价：D五 成为空洞，D六 兵成为落后兵。这是该变化的根本矛盾。
 
-[erna-k87d2582c]
-zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被直接吃掉。）
-erna: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被直接吃掉。）
+[erna-ka57304bb]
+zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被 c8 象兑掉。）
+erna: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被 C八 象兑掉。）
 
 [erna-kb3944036]
 zeigt: 黑方把象出到正好能看守 d5 空洞的位置。记住：谁控制 d5，谁就控制这个变化。
@@ -9377,9 +9378,9 @@ erna: 多用途的一步：支持 E四，防止 马G四（攻击 E三 象），�
 [erna-k708a7c3b]
 erna: 出子并准备易位。
 
-[erna-kc51aa796]
-zeigt: 后连接棋子，准备长易位，之后可通过 Bh6 施压。
-erna: 后连接棋子，准备长易位，之后可通过 象H六 施压。
+[erna-ka2a6c555]
+zeigt: 后保护 e3 象，并为长易位让出道路。
+erna: 后保护 E三 象，并为长易位让出道路。
 
 [erna-k5d6d17cb]
 erna: 黑王去安全的地方 – 王翼。
@@ -9513,9 +9514,9 @@ erna: 车到 e 线：支持 E四 和之后的 D四。此外 F一 空出来 – �
 zeigt: 重要的预防着法：黑方为 c5 象制造退路 a7。没有 a6，白方可以用 b4 或 d4 驱赶象并赢得先手。
 erna: 重要的预防着法：黑方为 C五 象制造退路 A七。没有 A六，白方可以用 B四 或 D四 驱赶象并赢得先手。
 
-[erna-k031051c3]
-zeigt: 白方也稳妥地把象后撤。在 b3 不怕 …d5 和 …Na5，同时继续瞄准 f7。
-erna: 白方也稳妥地把象后撤。在 B三 不怕 D五 和 马A五，同时继续瞄准 F七。
+[erna-k65f84682]
+zeigt: 白方也稳妥地把象后撤。在 b3 仍瞄准 f7。若走 …Na5，因为有 c3，象可以退到 c2。
+erna: 白方也稳妥地把象后撤。在 B三 仍瞄准 F七。若走 马A五，因为有 C三，象可以退到 C二。
 
 [erna-k7bc60e3b]
 zeigt: 象离开 d4 和 b4 的火线，但仍留在指向 f2 的斜线上。非常典型：b3 象对 a7 象。
@@ -9545,9 +9546,9 @@ erna: 黑方拒绝，牢牢支撑 D五。缺点：C八 象被关在 E六 后面�
 zeigt: 白方加大对 d5 的压力。
 erna: 白方加大对 D五 的压力。
 
-[erna-ke3d80da4]
-zeigt: 黑方第二次保护 d5，同时出子。
-erna: 黑方第二次保护 D五，同时出子。
+[erna-kca98cea7]
+zeigt: 黑方再次保护 d5，同时出子。
+erna: 黑方再次保护 D五，同时出子。
 
 [erna-k8fba04cc]
 zeigt: 象把 f6 马牵制在后上。这样马只能部分保护 d5 – 对 d5 的间接压力。
@@ -9567,8 +9568,9 @@ erna: 出子，控制 E五。
 [erna-k4384ddab]
 erna: 黑方向象发问：兑换还是后撤？同时王得到一个“气孔”，防止之后的底线杀。
 
-[erna-k94143b21]
-erna: 白方保持牵制。
+[erna-k9e1080c4]
+zeigt: 白方保留象，并保持对 f6 的压力。
+erna: 白方保留象，并保持对 F六 的压力。
 
 [erna-kb77e5291]
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
@@ -9850,8 +9852,8 @@ erna: 暴露的王
 [erna-k153ebe6c]
 erna: 开局计划
 
-[erna-k9c495829]
-erna: 车残局
+[erna-k74ca62c8]
+erna: 车与通路兵
 
 [erna-k58473b45]
 erna: 弃子
@@ -9883,8 +9885,8 @@ erna: 先在心里决定：出哪个轻子，而且不走到边线？
 [erna-k04d25768]
 erna: 你的棋子已经出动。比赛中摸子必须走子，所以伸手前就要想好。
 
-[erna-kd4842462]
-erna: 注意：摆正棋子前先声明
+[erna-ka303a898]
+erna: 注意：如果只是想摆正棋子，请先说明。
 
 [erna-k41d62d67]
 zeigt: 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
@@ -9894,8 +9896,8 @@ erna: 白马正在攻击E五。保护这个兵或攻击E四，同时不要削弱
 zeigt: 你发现了对e5的威胁。这步棋保护了兵，或者反过来攻击e4。
 erna: 你发现了对E五的威胁。这步棋保护了兵，或者反过来攻击E四。
 
-[erna-k760b498c]
-erna: 注意：牵制可能阻止威胁
+[erna-kdcaea1b0]
+erna: 注意：有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [erna-k91a6145a]
 zeigt: 你的后攻击e5、f7和h7。哪个兵没有保护？
@@ -9904,8 +9906,8 @@ erna: 你的后攻击E五、F七和H七。哪个兵没有保护？
 [erna-k15e59d00]
 erna: E5的兵没有保护。你的后吃掉它，同时还将军。
 
-[erna-k9d955af8]
-erna: 注意：无保护也可能安全
+[erna-k72a6c665]
+erna: 注意：没有保护的棋子不一定有危险。
 
 [erna-k560e9903]
 zeigt: 用你自己的兵攻击d5的兵。
@@ -9915,8 +9917,8 @@ erna: 用你自己的兵攻击D五的兵。
 zeigt: 你的兵攻击d5，黑方现在必须处理中心。
 erna: 你的兵攻击D五，黑方现在必须处理中心。
 
-[erna-k619baf0c]
-erna: 注意：远程施压也有效
+[erna-k38d4802a]
+erna: 注意：远处的棋子也能对中心施压。
 
 [erna-k7e18b6f1]
 erna: 再出一个轻子，朝中心方向。
@@ -9924,8 +9926,8 @@ erna: 再出一个轻子，朝中心方向。
 [erna-k742b4750]
 erna: 你已有两个子出动。只用一个子进攻很容易被挡住。
 
-[erna-k8c5fae24]
-erna: 注意：有直接胜机就抓住
+[erna-k169fc22f]
+erna: 注意：如果能马上得利，就去做。
 
 [erna-k738e228e]
 zeigt: 你的马在f3已经很好。朝中心方向出另一个轻子。
@@ -9934,8 +9936,8 @@ erna: 你的马在F三已经很好。朝中心方向出另一个轻子。
 [erna-kc28d3213]
 erna: 现在已出动两个子。如果再走一次马，就得不到这个进展。
 
-[erna-k7cf35ed2]
-erna: 注意：先救被攻击的棋子
+[erna-k8daedd88]
+erna: 注意：如果棋子受到攻击，可以再走一次。
 
 [erna-k8d036f03]
 zeigt: 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
@@ -9945,8 +9947,8 @@ erna: 你的后受到攻击。它走到哪里才安全，连D四、马F三和象
 zeigt: 在这里，d4、Nf3和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 erna: 在这里，D四、马F三和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 
-[erna-k2e24998d]
-erna: 注意：斯堪的纳维亚防御可用后回吃
+[erna-k2af9b122]
+erna: 注意：在斯堪的纳维亚防御中，后很早就吃回。这没有问题。
 
 [erna-k8834ea62]
 erna: 哪步棋能让你的王安全？
@@ -9954,8 +9956,8 @@ erna: 哪步棋能让你的王安全？
 [erna-ka4407683]
 erna: 王躲在兵的后面，同一步棋也让车更接近战场。
 
-[erna-k80b19250]
-erna: 注意：检查易位方向是否受攻击
+[erna-k946039b7]
+erna: 注意：先看看你要易位的一侧是否已经受到攻击。
 
 [erna-k0e23ace7]
 zeigt: 走一个马，让它控制d4、e4、d5、e5中的两个格子。
@@ -9965,8 +9967,8 @@ erna: 走一个马，让它控制D四、E四、D五、E五中的两个格子。
 zeigt: 马在这里控制两个中心格。在a3或h3则一个也控制不到。
 erna: 马在这里控制两个中心格。在A三或H三则一个也控制不到。
 
-[erna-kde4e0627]
-erna: 注意：边线也可能双攻
+[erna-kabd95c9e]
+erna: 注意：马在边线上如果有威胁，就是好位置。
 
 [erna-kbcf3d783]
 erna: 棋子所剩无几。让你的王向前走。
@@ -9974,8 +9976,8 @@ erna: 棋子所剩无几。让你的王向前走。
 [erna-k72108105]
 erna: 王现在参与战斗，可以护送兵。黑方已没有能将死它的棋子。
 
-[erna-kf2f2ec5f]
-erna: 注意：小心重子杀王
+[erna-kc5bde8a9]
+erna: 注意：棋盘上还有后或车时，要小心被将死。
 
 [erna-k614a762e]
 erna: 王在边线上。一步将死它。
@@ -9984,8 +9986,8 @@ erna: 王在边线上。一步将死它。
 zeigt: 车在第八横线将军。你的王在g6守住g7和h7，对方无路可逃。
 erna: 车在第八横线将军。你的王在G六守住G七和H七，对方无路可逃。
 
-[erna-kd7376fa4]
-erna: 注意：避免逼和
+[erna-k5cecb314]
+erna: 注意：走最后一步前注意逼和。将死一定要有将军。
 
 [erna-k9373a3eb]
 erna: 先看所有的将军。哪一个能将死？
@@ -9994,8 +9996,8 @@ erna: 先看所有的将军。哪一个能将死？
 zeigt: 后吃f7将死。c4的象保护它，所以王不能吃。
 erna: 后吃F七将死。C四的象保护它，所以王不能吃。
 
-[erna-k8423db16]
-erna: 注意：静着也能赢
+[erna-k7f0beec9]
+erna: 注意：有时一步很安静的棋也能赢。
 
 [erna-k4ca6d431]
 zeigt: 白方在d5吃了兵。马上把兵吃回来。
@@ -10005,8 +10007,8 @@ erna: 白方在D五吃了兵。马上把兵吃回来。
 zeigt: 双方各失一兵，子力相等。继续计算：Nc3之后你的后还得再走。
 erna: 双方各失一兵，子力相等。继续计算：马C三之后你的后还得再走。
 
-[erna-kd1b92813]
-erna: 注意：注意中间着
+[erna-kcffdaa54]
+erna: 注意：一步中间着可能改变整个计算。
 
 [erna-ka95ca498]
 erna: 出哪个马，而且不走到边线？
@@ -10014,8 +10016,8 @@ erna: 出哪个马，而且不走到边线？
 [erna-k8b915337]
 erna: 马已出动。它走得慢，所以早点出发很值得。
 
-[erna-ka13f0f74]
-erna: 注意：象可能有更紧迫的威胁
+[erna-k361f7962]
+erna: 注意：如果你的象正有威胁，可以先走象。
 
 [erna-k9872182b]
 erna: 你的兵已在中心。现在出一个马或象。
@@ -10023,8 +10025,8 @@ erna: 你的兵已在中心。现在出一个马或象。
 [erna-k13312270]
 erna: 又有一个子出动。兵不能后退，所以每步兵都要有充分理由。
 
-[erna-k05301f57]
-erna: 注意：弃兵开局可能例外
+[erna-kf01abfe0]
+erna: 注意：在有些开局中，早走兵是计划的一部分。
 
 [erna-kef8a8252]
 zeigt: 出一个子。f2、g2和h2的兵保持不动。
@@ -10033,8 +10035,8 @@ erna: 出一个子。F二、G二和H二的兵保持不动。
 [erna-k9119dbdf]
 erna: 又一个子参与战斗。王前的三个兵连在一起，没有缺口。
 
-[erna-kce4d81ca]
-erna: 注意：必要时留逃生格
+[erna-k9f031647]
+erna: 注意：有时需要走一步小兵，为王留出逃生格。
 
 [erna-k1e5d67c7]
 erna: 两车之间还有一个子。把它移离底线。
@@ -10042,8 +10044,8 @@ erna: 两车之间还有一个子。把它移离底线。
 [erna-kff221d8c]
 erna: 现在两车互相保护，任何一个都能占据中间的直线。
 
-[erna-k6f1e8770]
-erna: 注意：先应对紧迫威胁
+[erna-k3995483f]
+erna: 注意：如果对手有威胁，先处理威胁。
 
 [erna-kec7fea5a]
 erna: 把车放到没有兵的直线上。
@@ -10051,8 +10053,8 @@ erna: 把车放到没有兵的直线上。
 [erna-k5bfd064d]
 erna: 没有兵挡住车的路，它能直达对方阵地深处。
 
-[erna-k4d11855a]
-erna: 注意：半开放线也可能有目标
+[erna-ka047215a]
+erna: 注意：只有对方兵的线对车也很好。
 
 [erna-k42bf7a46]
 erna: 你多一个马。现在兑换车。
@@ -10060,8 +10062,8 @@ erna: 你多一个马。现在兑换车。
 [erna-kc0d044e0]
 erna: 黑方吃回，双车消失，你的马还在。棋子越少，它的作用越大。
 
-[erna-kac1864f3]
-erna: 注意：避免换成和棋残局
+[erna-k03f0a9bd]
+erna: 注意：不要兑换进入只能和棋的残局。
 
 [erna-k78ff1b28]
 zeigt: 走一个马，让它保护h2格。
@@ -10071,8 +10073,8 @@ erna: 走一个马，让它保护H二格。
 zeigt: 马在f3守住h2。短易位之后，它在那里保护你的王。
 erna: 马在F三守住H二。短易位之后，它在那里保护你的王。
 
-[erna-k3205ef24]
-erna: 注意：被牵制时可能无法吃子
+[erna-ke7bef94d]
+erna: 注意：如果马被牵制，它就没有真正保护那个兵。
 
 [erna-k087e8288]
 erna: 你的通路兵只差一格。送它到底。
@@ -10080,8 +10082,8 @@ erna: 你的通路兵只差一格。送它到底。
 [erna-kd6ba2007]
 erna: 你的兵升变了。黑王离得太远，拦不住它。
 
-[erna-kc61871c6]
-erna: 注意：算清封锁和竞速
+[erna-k3dd68472]
+erna: 注意：先数一数对手是否更快。
 
 [erna-kb66b3f25]
 zeigt: B4的兵想走到b1。让你的王进入它的正方形。
@@ -10091,92 +10093,92 @@ erna: B4的兵想走到B一。让你的王进入它的正方形。
 zeigt: 你的王在b4、e4、e1、b1组成的正方形内。兵向前跑，你也来得及追上。
 erna: 你的王在B四、E四、E一、B一组成的正方形内。兵向前跑，你也来得及追上。
 
-[erna-kb8457921]
-erna: 注意：考虑兵走两格和障碍
+[erna-k9bed6365]
+erna: 注意：注意轮到谁走，以及兵能不能走两格。
 
 [erna-k4914a58b]
 erna: 检查对手威胁
 
-[erna-k3bfe5b29]
-erna: 牵制可能阻止威胁
+[erna-k1e43a93d]
+erna: 有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [erna-kbdd234e2]
 erna: 检查无保护的棋子
 
-[erna-k5e65c43d]
-erna: 无保护也可能安全
+[erna-k1718097c]
+erna: 没有保护的棋子不一定有危险。
 
 [erna-k3e3b7c5d]
 erna: 先算强制着法
 
-[erna-kde83fdc1]
-erna: 静着也能赢
+[erna-kfebd9d6a]
+erna: 有时一步很安静的棋也能赢。
 
 [erna-k12666eac]
 erna: 尽早易位
 
-[erna-k2c43b73f]
-erna: 检查易位方向是否受攻击
+[erna-k191b13d4]
+erna: 先看看你要易位的一侧是否已经受到攻击。
 
 [erna-k5038d851]
 erna: 算清完整交换
 
-[erna-kfca212cc]
-erna: 注意中间着
+[erna-k75903a79]
+erna: 一步中间着可能改变整个计算。
 
 [erna-k33b54b38]
 erna: 马向中心走
 
-[erna-kcb1468fc]
-erna: 边线也可能双攻
+[erna-kd5dfe7d5]
+erna: 马在边线上如果有威胁，就是好位置。
 
 [erna-k1d178420]
 erna: 保持王前兵屏障
 
-[erna-k819278ad]
-erna: 必要时留逃生格
+[erna-k6390e1aa]
+erna: 有时需要走一步小兵，为王留出逃生格。
 
 [erna-ke7153e7e]
 erna: 残局激活王
 
-[erna-kb33ae602]
-erna: 小心重子杀王
+[erna-ke7817326]
+erna: 棋盘上还有后或车时，要小心被将死。
 
 [erna-k49b09505]
 erna: 使用正方形法则
 
-[erna-k3c06aa96]
-erna: 考虑兵走两格和障碍
+[erna-k5fac3722]
+erna: 注意轮到谁走，以及兵能不能走两格。
 
 [erna-ke013722e]
 erna: 把王逼到边线
 
-[erna-k91a4a65d]
-erna: 避免逼和
+[erna-k3a2fa4cd]
+erna: 走最后一步前注意逼和。将死一定要有将军。
 
 [erna-k3bfde14b]
 erna: 车占开放线
 
-[erna-k8b8cce57]
-erna: 半开放线也可能有目标
+[erna-k273ccf1d]
+erna: 只有对方兵的线对车也很好。
 
 [erna-ke4fadfd7]
 erna: 推进通路兵
 
-[erna-k0076f605]
-erna: 算清封锁和竞速
+[erna-ke0797751]
+erna: 先数一数对手是否更快。
 
 [erna-ka4d1b947]
 erna: 控制中心
 
-[erna-k6028b8df]
-erna: 远程施压也有效
+[erna-k1b359fa1]
+erna: 远处的棋子也能对中心施压。
 
 [erna-k19b7916c]
 erna: 优势时简化
 
-[erna-k9b32d226]
-erna: 避免换成和棋残局
+[erna-kf3755670]
+erna: 不要兑换进入只能和棋的残局。
 
 [erna-k2e745f33]
 erna: 时间紧张练习
@@ -10529,9 +10531,9 @@ erna: 意大利开局： 16、17 世纪的意大利大师 – 尤其是焦阿基
 zeigt: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 d3 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 erna: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 D三 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 
-[erna-k889a270a]
-zeigt: 黑方： 3…Bc5 这一应着没有专门的名字，只是意大利开局中的经典应着。1.e4 e5 之后所有对局的总称是“开放性开局”。
-erna: 黑方： 象C五 这一应着没有专门的名字，只是意大利开局中的经典应着。E四 E五 之后所有对局的总称是“开放性开局”。
+[erna-k94280ff1]
+zeigt: 黑方： 3…Bc5 称为 Giuoco Piano（慢棋）；若黑方改走 3…Nf6，则是双马防御。1.e4 e5 之后所有对局的总称是“开放性开局”。
+erna: 黑方： 象C五 称为 Giuoco Piano（慢棋）；若黑方改走 马F六，则是双马防御。E四 E五 之后所有对局的总称是“开放性开局”。
 
 [erna-ke1bef012]
 erna: 弃兵 来自意大利语“gambetto”– 使绊子。意思是：献出子力，换取别的东西（时间、中心、进攻）。
@@ -10622,9 +10624,9 @@ theo: 白方吃回。马在中心站得很稳。
 zeigt: 出子同时攻击 e4 – 白方必须保护这个兵。
 theo: 出子同时攻击 E四 – 白方必须保护这个兵。
 
-[theo-kc34f5845]
-zeigt: 白方保护 e4 并出子。白方已有四个子在中心。
-theo: 白方保护 E四 并出子。白方已有四个子在中心。
+[theo-k3a0c1c59]
+zeigt: 白方保护 e4 并出子。白方双马已经出动，黑方只出了一个。
+theo: 白方保护 E四 并出子。白方双马已经出动，黑方只出了一个。
 
 [theo-k01750362]
 zeigt: 著名的纳道尔夫着法。夺走马和象的 b5 格，准备 …b5（后翼反击），并保留之后走 …e5 还是 …e6 的选择。
@@ -10638,9 +10640,9 @@ theo: 英国式攻击：象保护 D四。计划是 F三、后D二、长易位，
 zeigt: 黑方以先手驱赶马并获得空间。代价：d5 成为空洞，d6 兵成为落后兵。这是该变化的根本矛盾。
 theo: 黑方以先手驱赶马并获得空间。代价：D五 成为空洞，D六 兵成为落后兵。这是该变化的根本矛盾。
 
-[theo-k9f989922]
-zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被直接吃掉。）
-theo: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被直接吃掉。）
+[theo-k77c904c1]
+zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被 c8 象兑掉。）
+theo: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被 C八 象兑掉。）
 
 [theo-k3258355c]
 zeigt: 黑方把象出到正好能看守 d5 空洞的位置。记住：谁控制 d5，谁就控制这个变化。
@@ -10653,9 +10655,9 @@ theo: 多用途的一步：支持 E四，防止 马G四（攻击 E三 象），�
 [theo-ke4625b2d]
 theo: 出子并准备易位。
 
-[theo-k12ff3f94]
-zeigt: 后连接棋子，准备长易位，之后可通过 Bh6 施压。
-theo: 后连接棋子，准备长易位，之后可通过 象H六 施压。
+[theo-k4bf60bc3]
+zeigt: 后保护 e3 象，并为长易位让出道路。
+theo: 后保护 E三 象，并为长易位让出道路。
 
 [theo-kdaabee45]
 theo: 黑王去安全的地方 – 王翼。
@@ -10789,9 +10791,9 @@ theo: 车到 e 线：支持 E四 和之后的 D四。此外 F一 空出来 – �
 zeigt: 重要的预防着法：黑方为 c5 象制造退路 a7。没有 a6，白方可以用 b4 或 d4 驱赶象并赢得先手。
 theo: 重要的预防着法：黑方为 C五 象制造退路 A七。没有 A六，白方可以用 B四 或 D四 驱赶象并赢得先手。
 
-[theo-keb5dd271]
-zeigt: 白方也稳妥地把象后撤。在 b3 不怕 …d5 和 …Na5，同时继续瞄准 f7。
-theo: 白方也稳妥地把象后撤。在 B三 不怕 D五 和 马A五，同时继续瞄准 F七。
+[theo-kf230fd28]
+zeigt: 白方也稳妥地把象后撤。在 b3 仍瞄准 f7。若走 …Na5，因为有 c3，象可以退到 c2。
+theo: 白方也稳妥地把象后撤。在 B三 仍瞄准 F七。若走 马A五，因为有 C三，象可以退到 C二。
 
 [theo-k01c3c065]
 zeigt: 象离开 d4 和 b4 的火线，但仍留在指向 f2 的斜线上。非常典型：b3 象对 a7 象。
@@ -10821,9 +10823,9 @@ theo: 黑方拒绝，牢牢支撑 D五。缺点：C八 象被关在 E六 后面�
 zeigt: 白方加大对 d5 的压力。
 theo: 白方加大对 D五 的压力。
 
-[theo-k7b87714a]
-zeigt: 黑方第二次保护 d5，同时出子。
-theo: 黑方第二次保护 D五，同时出子。
+[theo-kc8563e0d]
+zeigt: 黑方再次保护 d5，同时出子。
+theo: 黑方再次保护 D五，同时出子。
 
 [theo-ke1ee1dd2]
 zeigt: 象把 f6 马牵制在后上。这样马只能部分保护 d5 – 对 d5 的间接压力。
@@ -10843,8 +10845,9 @@ theo: 出子，控制 E五。
 [theo-k8ce42a7d]
 theo: 黑方向象发问：兑换还是后撤？同时王得到一个“气孔”，防止之后的底线杀。
 
-[theo-k98ef8cfb]
-theo: 白方保持牵制。
+[theo-k27326906]
+zeigt: 白方保留象，并保持对 f6 的压力。
+theo: 白方保留象，并保持对 F六 的压力。
 
 [theo-kcb0e8b67]
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
@@ -11126,8 +11129,8 @@ theo: 暴露的王
 [theo-k02a3eec6]
 theo: 开局计划
 
-[theo-kb5917a47]
-theo: 车残局
+[theo-k43d59002]
+theo: 车与通路兵
 
 [theo-k69971acb]
 theo: 弃子
@@ -11159,8 +11162,8 @@ theo: 先在心里决定：出哪个轻子，而且不走到边线？
 [theo-kcc1cf536]
 theo: 你的棋子已经出动。比赛中摸子必须走子，所以伸手前就要想好。
 
-[theo-k93a01210]
-theo: 注意：摆正棋子前先声明
+[theo-kdfbad20a]
+theo: 注意：如果只是想摆正棋子，请先说明。
 
 [theo-k09acb74d]
 zeigt: 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
@@ -11170,8 +11173,8 @@ theo: 白马正在攻击E五。保护这个兵或攻击E四，同时不要削弱
 zeigt: 你发现了对e5的威胁。这步棋保护了兵，或者反过来攻击e4。
 theo: 你发现了对E五的威胁。这步棋保护了兵，或者反过来攻击E四。
 
-[theo-k9b41bc1e]
-theo: 注意：牵制可能阻止威胁
+[theo-k1e385bca]
+theo: 注意：有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [theo-ka4d76e44]
 zeigt: 你的后攻击e5、f7和h7。哪个兵没有保护？
@@ -11180,8 +11183,8 @@ theo: 你的后攻击E五、F七和H七。哪个兵没有保护？
 [theo-k2e86a006]
 theo: E5的兵没有保护。你的后吃掉它，同时还将军。
 
-[theo-k55ae2436]
-theo: 注意：无保护也可能安全
+[theo-k283a2c03]
+theo: 注意：没有保护的棋子不一定有危险。
 
 [theo-kc9877f21]
 zeigt: 用你自己的兵攻击d5的兵。
@@ -11191,8 +11194,8 @@ theo: 用你自己的兵攻击D五的兵。
 zeigt: 你的兵攻击d5，黑方现在必须处理中心。
 theo: 你的兵攻击D五，黑方现在必须处理中心。
 
-[theo-kd890cb3e]
-theo: 注意：远程施压也有效
+[theo-k78b0c0d0]
+theo: 注意：远处的棋子也能对中心施压。
 
 [theo-k4fd49a23]
 theo: 再出一个轻子，朝中心方向。
@@ -11200,8 +11203,8 @@ theo: 再出一个轻子，朝中心方向。
 [theo-ke6158ac2]
 theo: 你已有两个子出动。只用一个子进攻很容易被挡住。
 
-[theo-k1c4bec0a]
-theo: 注意：有直接胜机就抓住
+[theo-keb2504c5]
+theo: 注意：如果能马上得利，就去做。
 
 [theo-kbc2016a8]
 zeigt: 你的马在f3已经很好。朝中心方向出另一个轻子。
@@ -11210,8 +11213,8 @@ theo: 你的马在F三已经很好。朝中心方向出另一个轻子。
 [theo-kd6802c21]
 theo: 现在已出动两个子。如果再走一次马，就得不到这个进展。
 
-[theo-k46177918]
-theo: 注意：先救被攻击的棋子
+[theo-k84e427f2]
+theo: 注意：如果棋子受到攻击，可以再走一次。
 
 [theo-k74bd7d75]
 zeigt: 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
@@ -11221,8 +11224,8 @@ theo: 你的后受到攻击。它走到哪里才安全，连D四、马F三和象
 zeigt: 在这里，d4、Nf3和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 theo: 在这里，D四、马F三和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 
-[theo-kd43b090f]
-theo: 注意：斯堪的纳维亚防御可用后回吃
+[theo-k6686c3a8]
+theo: 注意：在斯堪的纳维亚防御中，后很早就吃回。这没有问题。
 
 [theo-k74d97f98]
 theo: 哪步棋能让你的王安全？
@@ -11230,8 +11233,8 @@ theo: 哪步棋能让你的王安全？
 [theo-k81ab07b9]
 theo: 王躲在兵的后面，同一步棋也让车更接近战场。
 
-[theo-kb9469e46]
-theo: 注意：检查易位方向是否受攻击
+[theo-k87fd68ed]
+theo: 注意：先看看你要易位的一侧是否已经受到攻击。
 
 [theo-k5804ef4d]
 zeigt: 走一个马，让它控制d4、e4、d5、e5中的两个格子。
@@ -11241,8 +11244,8 @@ theo: 走一个马，让它控制D四、E四、D五、E五中的两个格子。
 zeigt: 马在这里控制两个中心格。在a3或h3则一个也控制不到。
 theo: 马在这里控制两个中心格。在A三或H三则一个也控制不到。
 
-[theo-k359bf535]
-theo: 注意：边线也可能双攻
+[theo-k61de0540]
+theo: 注意：马在边线上如果有威胁，就是好位置。
 
 [theo-k0a5c2775]
 theo: 棋子所剩无几。让你的王向前走。
@@ -11250,8 +11253,8 @@ theo: 棋子所剩无几。让你的王向前走。
 [theo-k737bed0f]
 theo: 王现在参与战斗，可以护送兵。黑方已没有能将死它的棋子。
 
-[theo-kb470608d]
-theo: 注意：小心重子杀王
+[theo-k99167427]
+theo: 注意：棋盘上还有后或车时，要小心被将死。
 
 [theo-k66b42680]
 theo: 王在边线上。一步将死它。
@@ -11260,8 +11263,8 @@ theo: 王在边线上。一步将死它。
 zeigt: 车在第八横线将军。你的王在g6守住g7和h7，对方无路可逃。
 theo: 车在第八横线将军。你的王在G六守住G七和H七，对方无路可逃。
 
-[theo-kb2e0746a]
-theo: 注意：避免逼和
+[theo-k54b0a6ba]
+theo: 注意：走最后一步前注意逼和。将死一定要有将军。
 
 [theo-kee265b61]
 theo: 先看所有的将军。哪一个能将死？
@@ -11270,8 +11273,8 @@ theo: 先看所有的将军。哪一个能将死？
 zeigt: 后吃f7将死。c4的象保护它，所以王不能吃。
 theo: 后吃F七将死。C四的象保护它，所以王不能吃。
 
-[theo-k882e5438]
-theo: 注意：静着也能赢
+[theo-ka3ae377f]
+theo: 注意：有时一步很安静的棋也能赢。
 
 [theo-k432f09e7]
 zeigt: 白方在d5吃了兵。马上把兵吃回来。
@@ -11281,8 +11284,8 @@ theo: 白方在D五吃了兵。马上把兵吃回来。
 zeigt: 双方各失一兵，子力相等。继续计算：Nc3之后你的后还得再走。
 theo: 双方各失一兵，子力相等。继续计算：马C三之后你的后还得再走。
 
-[theo-k45264ce5]
-theo: 注意：注意中间着
+[theo-kb2716482]
+theo: 注意：一步中间着可能改变整个计算。
 
 [theo-k5c70ee6e]
 theo: 出哪个马，而且不走到边线？
@@ -11290,8 +11293,8 @@ theo: 出哪个马，而且不走到边线？
 [theo-k749fcea1]
 theo: 马已出动。它走得慢，所以早点出发很值得。
 
-[theo-k4f74b686]
-theo: 注意：象可能有更紧迫的威胁
+[theo-kb7b8cbf8]
+theo: 注意：如果你的象正有威胁，可以先走象。
 
 [theo-k67534ce5]
 theo: 你的兵已在中心。现在出一个马或象。
@@ -11299,8 +11302,8 @@ theo: 你的兵已在中心。现在出一个马或象。
 [theo-kba7b149e]
 theo: 又有一个子出动。兵不能后退，所以每步兵都要有充分理由。
 
-[theo-kecd1ad19]
-theo: 注意：弃兵开局可能例外
+[theo-k60d51926]
+theo: 注意：在有些开局中，早走兵是计划的一部分。
 
 [theo-k34da16c4]
 zeigt: 出一个子。f2、g2和h2的兵保持不动。
@@ -11309,8 +11312,8 @@ theo: 出一个子。F二、G二和H二的兵保持不动。
 [theo-k0d5d2e15]
 theo: 又一个子参与战斗。王前的三个兵连在一起，没有缺口。
 
-[theo-kc498e36c]
-theo: 注意：必要时留逃生格
+[theo-kefbc5301]
+theo: 注意：有时需要走一步小兵，为王留出逃生格。
 
 [theo-k96f0f891]
 theo: 两车之间还有一个子。把它移离底线。
@@ -11318,8 +11321,8 @@ theo: 两车之间还有一个子。把它移离底线。
 [theo-k179767ea]
 theo: 现在两车互相保护，任何一个都能占据中间的直线。
 
-[theo-k58a7b4d6]
-theo: 注意：先应对紧迫威胁
+[theo-k26a25f11]
+theo: 注意：如果对手有威胁，先处理威胁。
 
 [theo-kb4ce07b0]
 theo: 把车放到没有兵的直线上。
@@ -11327,8 +11330,8 @@ theo: 把车放到没有兵的直线上。
 [theo-ka9554203]
 theo: 没有兵挡住车的路，它能直达对方阵地深处。
 
-[theo-k1bd44878]
-theo: 注意：半开放线也可能有目标
+[theo-ka59df930]
+theo: 注意：只有对方兵的线对车也很好。
 
 [theo-kfdb52ecc]
 theo: 你多一个马。现在兑换车。
@@ -11336,8 +11339,8 @@ theo: 你多一个马。现在兑换车。
 [theo-k0b4e43d6]
 theo: 黑方吃回，双车消失，你的马还在。棋子越少，它的作用越大。
 
-[theo-ke52414f5]
-theo: 注意：避免换成和棋残局
+[theo-kfb3c1257]
+theo: 注意：不要兑换进入只能和棋的残局。
 
 [theo-k73d99afa]
 zeigt: 走一个马，让它保护h2格。
@@ -11347,8 +11350,8 @@ theo: 走一个马，让它保护H二格。
 zeigt: 马在f3守住h2。短易位之后，它在那里保护你的王。
 theo: 马在F三守住H二。短易位之后，它在那里保护你的王。
 
-[theo-k618abb76]
-theo: 注意：被牵制时可能无法吃子
+[theo-kfa4a0567]
+theo: 注意：如果马被牵制，它就没有真正保护那个兵。
 
 [theo-kfe767502]
 theo: 你的通路兵只差一格。送它到底。
@@ -11356,8 +11359,8 @@ theo: 你的通路兵只差一格。送它到底。
 [theo-k54f8f58d]
 theo: 你的兵升变了。黑王离得太远，拦不住它。
 
-[theo-kb4b34074]
-theo: 注意：算清封锁和竞速
+[theo-kf0ac1674]
+theo: 注意：先数一数对手是否更快。
 
 [theo-k590d3a27]
 zeigt: B4的兵想走到b1。让你的王进入它的正方形。
@@ -11367,92 +11370,92 @@ theo: B4的兵想走到B一。让你的王进入它的正方形。
 zeigt: 你的王在b4、e4、e1、b1组成的正方形内。兵向前跑，你也来得及追上。
 theo: 你的王在B四、E四、E一、B一组成的正方形内。兵向前跑，你也来得及追上。
 
-[theo-k02f9b09b]
-theo: 注意：考虑兵走两格和障碍
+[theo-kfd6efea7]
+theo: 注意：注意轮到谁走，以及兵能不能走两格。
 
 [theo-k3893833d]
 theo: 检查对手威胁
 
-[theo-kb40531b7]
-theo: 牵制可能阻止威胁
+[theo-k6ffb110b]
+theo: 有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [theo-ka14895e4]
 theo: 检查无保护的棋子
 
-[theo-k0a7599ff]
-theo: 无保护也可能安全
+[theo-kcb8fcd3e]
+theo: 没有保护的棋子不一定有危险。
 
 [theo-k20a7922f]
 theo: 先算强制着法
 
-[theo-k42fe2ab7]
-theo: 静着也能赢
+[theo-kc4320824]
+theo: 有时一步很安静的棋也能赢。
 
 [theo-kd12d973e]
 theo: 尽早易位
 
-[theo-kd610bde1]
-theo: 检查易位方向是否受攻击
+[theo-k9482954e]
+theo: 先看看你要易位的一侧是否已经受到攻击。
 
 [theo-k89697f7f]
 theo: 算清完整交换
 
-[theo-ke5e49d0a]
-theo: 注意中间着
+[theo-k47c45d63]
+theo: 一步中间着可能改变整个计算。
 
 [theo-kcff11856]
 theo: 马向中心走
 
-[theo-k0e9c02e6]
-theo: 边线也可能双攻
+[theo-k57c020eb]
+theo: 马在边线上如果有威胁，就是好位置。
 
 [theo-kb7b684c2]
 theo: 保持王前兵屏障
 
-[theo-k0a9826a3]
-theo: 必要时留逃生格
+[theo-k59eaf9a0]
+theo: 有时需要走一步小兵，为王留出逃生格。
 
 [theo-k566859cc]
 theo: 残局激活王
 
-[theo-kc7e36044]
-theo: 小心重子杀王
+[theo-k5c198d68]
+theo: 棋盘上还有后或车时，要小心被将死。
 
 [theo-k6cba75af]
 theo: 使用正方形法则
 
-[theo-k4d3b8a34]
-theo: 考虑兵走两格和障碍
+[theo-kaf5e2a48]
+theo: 注意轮到谁走，以及兵能不能走两格。
 
 [theo-k43807650]
 theo: 把王逼到边线
 
-[theo-kcfa059f7]
-theo: 避免逼和
+[theo-kcef85c07]
+theo: 走最后一步前注意逼和。将死一定要有将军。
 
 [theo-kcbc5fad1]
 theo: 车占开放线
 
-[theo-kedb2f439]
-theo: 半开放线也可能有目标
+[theo-kf118c0b7]
+theo: 只有对方兵的线对车也很好。
 
 [theo-k82dbea71]
 theo: 推进通路兵
 
-[theo-kee0513c7]
-theo: 算清封锁和竞速
+[theo-k28718977]
+theo: 先数一数对手是否更快。
 
 [theo-kf5354031]
 theo: 控制中心
 
-[theo-kfde72485]
-theo: 远程施压也有效
+[theo-k08403c2b]
+theo: 远处的棋子也能对中心施压。
 
 [theo-k4a11b4ea]
 theo: 优势时简化
 
-[theo-k9a83002c]
-theo: 避免换成和棋残局
+[theo-kd7f6999e]
+theo: 不要兑换进入只能和棋的残局。
 
 [theo-k315e2b59]
 theo: 时间紧张练习
@@ -11805,9 +11808,9 @@ theo: 意大利开局： 16、17 世纪的意大利大师 – 尤其是焦阿基
 zeigt: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 d3 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 theo: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 D三 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 
-[theo-kadeb5d98]
-zeigt: 黑方： 3…Bc5 这一应着没有专门的名字，只是意大利开局中的经典应着。1.e4 e5 之后所有对局的总称是“开放性开局”。
-theo: 黑方： 象C五 这一应着没有专门的名字，只是意大利开局中的经典应着。E四 E五 之后所有对局的总称是“开放性开局”。
+[theo-kaf008b53]
+zeigt: 黑方： 3…Bc5 称为 Giuoco Piano（慢棋）；若黑方改走 3…Nf6，则是双马防御。1.e4 e5 之后所有对局的总称是“开放性开局”。
+theo: 黑方： 象C五 称为 Giuoco Piano（慢棋）；若黑方改走 马F六，则是双马防御。E四 E五 之后所有对局的总称是“开放性开局”。
 
 [theo-ke030bdac]
 theo: 弃兵 来自意大利语“gambetto”– 使绊子。意思是：献出子力，换取别的东西（时间、中心、进攻）。
@@ -11898,9 +11901,9 @@ fridolin: 白方吃回。马在中心站得很稳。
 zeigt: 出子同时攻击 e4 – 白方必须保护这个兵。
 fridolin: 出子同时攻击 E四 – 白方必须保护这个兵。
 
-[fridolin-kf898547e]
-zeigt: 白方保护 e4 并出子。白方已有四个子在中心。
-fridolin: 白方保护 E四 并出子。白方已有四个子在中心。
+[fridolin-k884f8b1e]
+zeigt: 白方保护 e4 并出子。白方双马已经出动，黑方只出了一个。
+fridolin: 白方保护 E四 并出子。白方双马已经出动，黑方只出了一个。
 
 [fridolin-k8cc1856b]
 zeigt: 著名的纳道尔夫着法。夺走马和象的 b5 格，准备 …b5（后翼反击），并保留之后走 …e5 还是 …e6 的选择。
@@ -11914,9 +11917,9 @@ fridolin: 英国式攻击：象保护 D四。计划是 F三、后D二、长易�
 zeigt: 黑方以先手驱赶马并获得空间。代价：d5 成为空洞，d6 兵成为落后兵。这是该变化的根本矛盾。
 fridolin: 黑方以先手驱赶马并获得空间。代价：D五 成为空洞，D六 兵成为落后兵。这是该变化的根本矛盾。
 
-[fridolin-kb23e7d7b]
-zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被直接吃掉。）
-fridolin: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被直接吃掉。）
+[fridolin-k4f743480]
+zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被 c8 象兑掉。）
+fridolin: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被 C八 象兑掉。）
 
 [fridolin-k0cb30efb]
 zeigt: 黑方把象出到正好能看守 d5 空洞的位置。记住：谁控制 d5，谁就控制这个变化。
@@ -11929,9 +11932,9 @@ fridolin: 多用途的一步：支持 E四，防止 马G四（攻击 E三 象）
 [fridolin-k00fc16aa]
 fridolin: 出子并准备易位。
 
-[fridolin-kdb254509]
-zeigt: 后连接棋子，准备长易位，之后可通过 Bh6 施压。
-fridolin: 后连接棋子，准备长易位，之后可通过 象H六 施压。
+[fridolin-k7caf69cc]
+zeigt: 后保护 e3 象，并为长易位让出道路。
+fridolin: 后保护 E三 象，并为长易位让出道路。
 
 [fridolin-k1539fe06]
 fridolin: 黑王去安全的地方 – 王翼。
@@ -12065,9 +12068,9 @@ fridolin: 车到 e 线：支持 E四 和之后的 D四。此外 F一 空出来 �
 zeigt: 重要的预防着法：黑方为 c5 象制造退路 a7。没有 a6，白方可以用 b4 或 d4 驱赶象并赢得先手。
 fridolin: 重要的预防着法：黑方为 C五 象制造退路 A七。没有 A六，白方可以用 B四 或 D四 驱赶象并赢得先手。
 
-[fridolin-k1e7d2394]
-zeigt: 白方也稳妥地把象后撤。在 b3 不怕 …d5 和 …Na5，同时继续瞄准 f7。
-fridolin: 白方也稳妥地把象后撤。在 B三 不怕 D五 和 马A五，同时继续瞄准 F七。
+[fridolin-ka99e7379]
+zeigt: 白方也稳妥地把象后撤。在 b3 仍瞄准 f7。若走 …Na5，因为有 c3，象可以退到 c2。
+fridolin: 白方也稳妥地把象后撤。在 B三 仍瞄准 F七。若走 马A五，因为有 C三，象可以退到 C二。
 
 [fridolin-ka8beb76a]
 zeigt: 象离开 d4 和 b4 的火线，但仍留在指向 f2 的斜线上。非常典型：b3 象对 a7 象。
@@ -12097,9 +12100,9 @@ fridolin: 黑方拒绝，牢牢支撑 D五。缺点：C八 象被关在 E六 后
 zeigt: 白方加大对 d5 的压力。
 fridolin: 白方加大对 D五 的压力。
 
-[fridolin-kd16e7c3f]
-zeigt: 黑方第二次保护 d5，同时出子。
-fridolin: 黑方第二次保护 D五，同时出子。
+[fridolin-k295634b6]
+zeigt: 黑方再次保护 d5，同时出子。
+fridolin: 黑方再次保护 D五，同时出子。
 
 [fridolin-kef362a8d]
 zeigt: 象把 f6 马牵制在后上。这样马只能部分保护 d5 – 对 d5 的间接压力。
@@ -12119,8 +12122,9 @@ fridolin: 出子，控制 E五。
 [fridolin-k01890998]
 fridolin: 黑方向象发问：兑换还是后撤？同时王得到一个“气孔”，防止之后的底线杀。
 
-[fridolin-kc299c8fa]
-fridolin: 白方保持牵制。
+[fridolin-k7fc5c81f]
+zeigt: 白方保留象，并保持对 f6 的压力。
+fridolin: 白方保留象，并保持对 F六 的压力。
 
 [fridolin-kfa75962c]
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
@@ -12402,8 +12406,8 @@ fridolin: 暴露的王
 [fridolin-k795d1b99]
 fridolin: 开局计划
 
-[fridolin-ke994a32e]
-fridolin: 车残局
+[fridolin-k6fb78123]
+fridolin: 车与通路兵
 
 [fridolin-k877b6cfc]
 fridolin: 弃子
@@ -12435,8 +12439,8 @@ fridolin: 先在心里决定：出哪个轻子，而且不走到边线？
 [fridolin-kd77dbccf]
 fridolin: 你的棋子已经出动。比赛中摸子必须走子，所以伸手前就要想好。
 
-[fridolin-ke84a9061]
-fridolin: 注意：摆正棋子前先声明
+[fridolin-k27a95765]
+fridolin: 注意：如果只是想摆正棋子，请先说明。
 
 [fridolin-kdcf2d32e]
 zeigt: 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
@@ -12446,8 +12450,8 @@ fridolin: 白马正在攻击E五。保护这个兵或攻击E四，同时不要�
 zeigt: 你发现了对e5的威胁。这步棋保护了兵，或者反过来攻击e4。
 fridolin: 你发现了对E五的威胁。这步棋保护了兵，或者反过来攻击E四。
 
-[fridolin-k39d095ff]
-fridolin: 注意：牵制可能阻止威胁
+[fridolin-k490dfa43]
+fridolin: 注意：有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [fridolin-kf20a1abd]
 zeigt: 你的后攻击e5、f7和h7。哪个兵没有保护？
@@ -12456,8 +12460,8 @@ fridolin: 你的后攻击E五、F七和H七。哪个兵没有保护？
 [fridolin-k88300089]
 fridolin: E5的兵没有保护。你的后吃掉它，同时还将军。
 
-[fridolin-kdb577467]
-fridolin: 注意：无保护也可能安全
+[fridolin-ke3b39636]
+fridolin: 注意：没有保护的棋子不一定有危险。
 
 [fridolin-kb69bc5e6]
 zeigt: 用你自己的兵攻击d5的兵。
@@ -12467,8 +12471,8 @@ fridolin: 用你自己的兵攻击D五的兵。
 zeigt: 你的兵攻击d5，黑方现在必须处理中心。
 fridolin: 你的兵攻击D五，黑方现在必须处理中心。
 
-[fridolin-kb3027f0d]
-fridolin: 注意：远程施压也有效
+[fridolin-k1c875e63]
+fridolin: 注意：远处的棋子也能对中心施压。
 
 [fridolin-k7ed02712]
 fridolin: 再出一个轻子，朝中心方向。
@@ -12476,8 +12480,8 @@ fridolin: 再出一个轻子，朝中心方向。
 [fridolin-k44ec4057]
 fridolin: 你已有两个子出动。只用一个子进攻很容易被挡住。
 
-[fridolin-kba18b3ef]
-fridolin: 注意：有直接胜机就抓住
+[fridolin-kbefcdb4c]
+fridolin: 注意：如果能马上得利，就去做。
 
 [fridolin-k737a266f]
 zeigt: 你的马在f3已经很好。朝中心方向出另一个轻子。
@@ -12486,8 +12490,8 @@ fridolin: 你的马在F三已经很好。朝中心方向出另一个轻子。
 [fridolin-k51b1045e]
 fridolin: 现在已出动两个子。如果再走一次马，就得不到这个进展。
 
-[fridolin-k7ec7dbbd]
-fridolin: 注意：先救被攻击的棋子
+[fridolin-ke6b23cd7]
+fridolin: 注意：如果棋子受到攻击，可以再走一次。
 
 [fridolin-k4d1fc922]
 zeigt: 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
@@ -12497,8 +12501,8 @@ fridolin: 你的后受到攻击。它走到哪里才安全，连D四、马F三�
 zeigt: 在这里，d4、Nf3和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 fridolin: 在这里，D四、马F三和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 
-[fridolin-k8cd86e3c]
-fridolin: 注意：斯堪的纳维亚防御可用后回吃
+[fridolin-kfa491b25]
+fridolin: 注意：在斯堪的纳维亚防御中，后很早就吃回。这没有问题。
 
 [fridolin-k37888e6d]
 fridolin: 哪步棋能让你的王安全？
@@ -12506,8 +12510,8 @@ fridolin: 哪步棋能让你的王安全？
 [fridolin-k56962854]
 fridolin: 王躲在兵的后面，同一步棋也让车更接近战场。
 
-[fridolin-k83d064f9]
-fridolin: 注意：检查易位方向是否受攻击
+[fridolin-kd1665b36]
+fridolin: 注意：先看看你要易位的一侧是否已经受到攻击。
 
 [fridolin-k041490a4]
 zeigt: 走一个马，让它控制d4、e4、d5、e5中的两个格子。
@@ -12517,8 +12521,8 @@ fridolin: 走一个马，让它控制D四、E四、D五、E五中的两个格子
 zeigt: 马在这里控制两个中心格。在a3或h3则一个也控制不到。
 fridolin: 马在这里控制两个中心格。在A三或H三则一个也控制不到。
 
-[fridolin-kf9f169be]
-fridolin: 注意：边线也可能双攻
+[fridolin-kb05666a3]
+fridolin: 注意：马在边线上如果有威胁，就是好位置。
 
 [fridolin-kd3d2e360]
 fridolin: 棋子所剩无几。让你的王向前走。
@@ -12526,8 +12530,8 @@ fridolin: 棋子所剩无几。让你的王向前走。
 [fridolin-k855c34f2]
 fridolin: 王现在参与战斗，可以护送兵。黑方已没有能将死它的棋子。
 
-[fridolin-k5937cc4c]
-fridolin: 注意：小心重子杀王
+[fridolin-k0952aa20]
+fridolin: 注意：棋盘上还有后或车时，要小心被将死。
 
 [fridolin-kd8d8c79f]
 fridolin: 王在边线上。一步将死它。
@@ -12536,8 +12540,8 @@ fridolin: 王在边线上。一步将死它。
 zeigt: 车在第八横线将军。你的王在g6守住g7和h7，对方无路可逃。
 fridolin: 车在第八横线将军。你的王在G六守住G七和H七，对方无路可逃。
 
-[fridolin-k6c1ed4ff]
-fridolin: 注意：避免逼和
+[fridolin-k4bce807f]
+fridolin: 注意：走最后一步前注意逼和。将死一定要有将军。
 
 [fridolin-k1e051110]
 fridolin: 先看所有的将军。哪一个能将死？
@@ -12546,8 +12550,8 @@ fridolin: 先看所有的将军。哪一个能将死？
 zeigt: 后吃f7将死。c4的象保护它，所以王不能吃。
 fridolin: 后吃F七将死。C四的象保护它，所以王不能吃。
 
-[fridolin-kc54e135f]
-fridolin: 注意：静着也能赢
+[fridolin-k7af2affc]
+fridolin: 注意：有时一步很安静的棋也能赢。
 
 [fridolin-k0f7d70d0]
 zeigt: 白方在d5吃了兵。马上把兵吃回来。
@@ -12557,8 +12561,8 @@ fridolin: 白方在D五吃了兵。马上把兵吃回来。
 zeigt: 双方各失一兵，子力相等。继续计算：Nc3之后你的后还得再走。
 fridolin: 双方各失一兵，子力相等。继续计算：马C三之后你的后还得再走。
 
-[fridolin-k833e1fe2]
-fridolin: 注意：注意中间着
+[fridolin-k3806158b]
+fridolin: 注意：一步中间着可能改变整个计算。
 
 [fridolin-k8c491edb]
 fridolin: 出哪个马，而且不走到边线？
@@ -12566,8 +12570,8 @@ fridolin: 出哪个马，而且不走到边线？
 [fridolin-kb8f33e16]
 fridolin: 马已出动。它走得慢，所以早点出发很值得。
 
-[fridolin-k9c74cdb7]
-fridolin: 注意：象可能有更紧迫的威胁
+[fridolin-k794b8c41]
+fridolin: 注意：如果你的象正有威胁，可以先走象。
 
 [fridolin-k5f6e5ecc]
 fridolin: 你的兵已在中心。现在出一个马或象。
@@ -12575,8 +12579,8 @@ fridolin: 你的兵已在中心。现在出一个马或象。
 [fridolin-k2ae9e45f]
 fridolin: 又有一个子出动。兵不能后退，所以每步兵都要有充分理由。
 
-[fridolin-k20b5e638]
-fridolin: 注意：弃兵开局可能例外
+[fridolin-k8d2fe6a3]
+fridolin: 注意：在有些开局中，早走兵是计划的一部分。
 
 [fridolin-kb97d1071]
 zeigt: 出一个子。f2、g2和h2的兵保持不动。
@@ -12585,8 +12589,8 @@ fridolin: 出一个子。F二、G二和H二的兵保持不动。
 [fridolin-kfb5b4660]
 fridolin: 又一个子参与战斗。王前的三个兵连在一起，没有缺口。
 
-[fridolin-kd893ee9b]
-fridolin: 注意：必要时留逃生格
+[fridolin-k58e8f298]
+fridolin: 注意：有时需要走一步小兵，为王留出逃生格。
 
 [fridolin-ked79acd4]
 fridolin: 两车之间还有一个子。把它移离底线。
@@ -12594,8 +12598,8 @@ fridolin: 两车之间还有一个子。把它移离底线。
 [fridolin-k489006a7]
 fridolin: 现在两车互相保护，任何一个都能占据中间的直线。
 
-[fridolin-ke9bf82fd]
-fridolin: 注意：先应对紧迫威胁
+[fridolin-k9bc80eec]
+fridolin: 注意：如果对手有威胁，先处理威胁。
 
 [fridolin-k61154c8f]
 fridolin: 把车放到没有兵的直线上。
@@ -12603,8 +12607,8 @@ fridolin: 把车放到没有兵的直线上。
 [fridolin-k9b75f2ac]
 fridolin: 没有兵挡住车的路，它能直达对方阵地深处。
 
-[fridolin-k94ac8301]
-fridolin: 注意：半开放线也可能有目标
+[fridolin-kd7bc703f]
+fridolin: 注意：只有对方兵的线对车也很好。
 
 [fridolin-k7ede4247]
 fridolin: 你多一个马。现在兑换车。
@@ -12612,8 +12616,8 @@ fridolin: 你多一个马。现在兑换车。
 [fridolin-kcd445225]
 fridolin: 黑方吃回，双车消失，你的马还在。棋子越少，它的作用越大。
 
-[fridolin-k27769464]
-fridolin: 注意：避免换成和棋残局
+[fridolin-k9e650346]
+fridolin: 注意：不要兑换进入只能和棋的残局。
 
 [fridolin-kba082dd9]
 zeigt: 走一个马，让它保护h2格。
@@ -12623,8 +12627,8 @@ fridolin: 走一个马，让它保护H二格。
 zeigt: 马在f3守住h2。短易位之后，它在那里保护你的王。
 fridolin: 马在F三守住H二。短易位之后，它在那里保护你的王。
 
-[fridolin-kae8be693]
-fridolin: 注意：被牵制时可能无法吃子
+[fridolin-k799eec1c]
+fridolin: 注意：如果马被牵制，它就没有真正保护那个兵。
 
 [fridolin-ke4770e47]
 fridolin: 你的通路兵只差一格。送它到底。
@@ -12632,8 +12636,8 @@ fridolin: 你的通路兵只差一格。送它到底。
 [fridolin-k95198a94]
 fridolin: 你的兵升变了。黑王离得太远，拦不住它。
 
-[fridolin-k205deb9f]
-fridolin: 注意：算清封锁和竞速
+[fridolin-ka0a18f9f]
+fridolin: 注意：先数一数对手是否更快。
 
 [fridolin-k21c8b402]
 zeigt: B4的兵想走到b1。让你的王进入它的正方形。
@@ -12643,92 +12647,92 @@ fridolin: B4的兵想走到B一。让你的王进入它的正方形。
 zeigt: 你的王在b4、e4、e1、b1组成的正方形内。兵向前跑，你也来得及追上。
 fridolin: 你的王在B四、E四、E一、B一组成的正方形内。兵向前跑，你也来得及追上。
 
-[fridolin-kc6ade87c]
-fridolin: 注意：考虑兵走两格和障碍
+[fridolin-k1c1feaf0]
+fridolin: 注意：注意轮到谁走，以及兵能不能走两格。
 
 [fridolin-k288cbc0e]
 fridolin: 检查对手威胁
 
-[fridolin-k4a302420]
-fridolin: 牵制可能阻止威胁
+[fridolin-k04bf4c5c]
+fridolin: 有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [fridolin-k71b2bebb]
 fridolin: 检查无保护的棋子
 
-[fridolin-k68743c2c]
-fridolin: 无保护也可能安全
+[fridolin-k45fd5521]
+fridolin: 没有保护的棋子不一定有危险。
 
 [fridolin-k1d11de08]
 fridolin: 先算强制着法
 
-[fridolin-k83140f02]
-fridolin: 静着也能赢
+[fridolin-kd0dd4815]
+fridolin: 有时一步很安静的棋也能赢。
 
 [fridolin-kcd0d3f3d]
 fridolin: 尽早易位
 
-[fridolin-kb862dab4]
-fridolin: 检查易位方向是否受攻击
+[fridolin-k4d581353]
+fridolin: 先看看你要易位的一侧是否已经受到攻击。
 
 [fridolin-k8f6d3434]
 fridolin: 算清完整交换
 
-[fridolin-k7be16567]
-fridolin: 注意中间着
+[fridolin-k3b938b10]
+fridolin: 一步中间着可能改变整个计算。
 
 [fridolin-k5dd46d4b]
 fridolin: 马向中心走
 
-[fridolin-k719c60cb]
-fridolin: 边线也可能双攻
+[fridolin-k73f01862]
+fridolin: 马在边线上如果有威胁，就是好位置。
 
 [fridolin-kfd974c4f]
 fridolin: 保持王前兵屏障
 
-[fridolin-k33e6281e]
-fridolin: 必要时留逃生格
+[fridolin-k683d18d3]
+fridolin: 有时需要走一步小兵，为王留出逃生格。
 
 [fridolin-k6e34881d]
 fridolin: 残局激活王
 
-[fridolin-kf5952fbb]
-fridolin: 小心重子杀王
+[fridolin-kcbddaab5]
+fridolin: 棋盘上还有后或车时，要小心被将死。
 
 [fridolin-kb2bdb4aa]
 fridolin: 使用正方形法则
 
-[fridolin-k8da9b66d]
-fridolin: 考虑兵走两格和障碍
+[fridolin-ka3d14721]
+fridolin: 注意轮到谁走，以及兵能不能走两格。
 
 [fridolin-k9ddebabf]
 fridolin: 把王逼到边线
 
-[fridolin-kd03b0678]
-fridolin: 避免逼和
+[fridolin-kb98ecf40]
+fridolin: 走最后一步前注意逼和。将死一定要有将军。
 
 [fridolin-k81ffaa60]
 fridolin: 车占开放线
 
-[fridolin-kf926008e]
-fridolin: 半开放线也可能有目标
+[fridolin-k995bf7ae]
+fridolin: 只有对方兵的线对车也很好。
 
 [fridolin-kaa82fcb8]
 fridolin: 推进通路兵
 
-[fridolin-ke86213fa]
-fridolin: 算清封锁和竞速
+[fridolin-kbdc6b6c6]
+fridolin: 先数一数对手是否更快。
 
 [fridolin-kdc2b437a]
 fridolin: 控制中心
 
-[fridolin-kf33173d0]
-fridolin: 远程施压也有效
+[fridolin-k3ea7d8ce]
+fridolin: 远处的棋子也能对中心施压。
 
 [fridolin-kb514f857]
 fridolin: 优势时简化
 
-[fridolin-kdf80b3c7]
-fridolin: 避免换成和棋残局
+[fridolin-k38a77109]
+fridolin: 不要兑换进入只能和棋的残局。
 
 [fridolin-k1632e6ce]
 fridolin: 时间紧张练习
@@ -13081,9 +13085,9 @@ fridolin: 意大利开局： 16、17 世纪的意大利大师 – 尤其是焦�
 zeigt: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 d3 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 fridolin: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 D三 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 
-[fridolin-k192f2c73]
-zeigt: 黑方： 3…Bc5 这一应着没有专门的名字，只是意大利开局中的经典应着。1.e4 e5 之后所有对局的总称是“开放性开局”。
-fridolin: 黑方： 象C五 这一应着没有专门的名字，只是意大利开局中的经典应着。E四 E五 之后所有对局的总称是“开放性开局”。
+[fridolin-kdd090bd6]
+zeigt: 黑方： 3…Bc5 称为 Giuoco Piano（慢棋）；若黑方改走 3…Nf6，则是双马防御。1.e4 e5 之后所有对局的总称是“开放性开局”。
+fridolin: 黑方： 象C五 称为 Giuoco Piano（慢棋）；若黑方改走 马F六，则是双马防御。E四 E五 之后所有对局的总称是“开放性开局”。
 
 [fridolin-k7020e915]
 fridolin: 弃兵 来自意大利语“gambetto”– 使绊子。意思是：献出子力，换取别的东西（时间、中心、进攻）。
@@ -13174,9 +13178,9 @@ irina: 白方吃回。马在中心站得很稳。
 zeigt: 出子同时攻击 e4 – 白方必须保护这个兵。
 irina: 出子同时攻击 E四 – 白方必须保护这个兵。
 
-[irina-kd352a416]
-zeigt: 白方保护 e4 并出子。白方已有四个子在中心。
-irina: 白方保护 E四 并出子。白方已有四个子在中心。
+[irina-kbf3c6846]
+zeigt: 白方保护 e4 并出子。白方双马已经出动，黑方只出了一个。
+irina: 白方保护 E四 并出子。白方双马已经出动，黑方只出了一个。
 
 [irina-k55b3f5f3]
 zeigt: 著名的纳道尔夫着法。夺走马和象的 b5 格，准备 …b5（后翼反击），并保留之后走 …e5 还是 …e6 的选择。
@@ -13190,9 +13194,9 @@ irina: 英国式攻击：象保护 D四。计划是 F三、后D二、长易位�
 zeigt: 黑方以先手驱赶马并获得空间。代价：d5 成为空洞，d6 兵成为落后兵。这是该变化的根本矛盾。
 irina: 黑方以先手驱赶马并获得空间。代价：D五 成为空洞，D六 兵成为落后兵。这是该变化的根本矛盾。
 
-[irina-k6f52e4a3]
-zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被直接吃掉。）
-irina: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被直接吃掉。）
+[irina-kba8251f8]
+zeigt: 马后撤。在 b3 很安全，并控制 c5 和 d4。（在 f5 会被 c8 象兑掉。）
+irina: 马后撤。在 B三 很安全，并控制 C五 和 D四。（在 F五 会被 C八 象兑掉。）
 
 [irina-k124a4a93]
 zeigt: 黑方把象出到正好能看守 d5 空洞的位置。记住：谁控制 d5，谁就控制这个变化。
@@ -13205,9 +13209,9 @@ irina: 多用途的一步：支持 E四，防止 马G四（攻击 E三 象），
 [irina-k255b9362]
 irina: 出子并准备易位。
 
-[irina-k59f63fd1]
-zeigt: 后连接棋子，准备长易位，之后可通过 Bh6 施压。
-irina: 后连接棋子，准备长易位，之后可通过 象H六 施压。
+[irina-kdacb8874]
+zeigt: 后保护 e3 象，并为长易位让出道路。
+irina: 后保护 E三 象，并为长易位让出道路。
 
 [irina-k41ed8cde]
 irina: 黑王去安全的地方 – 王翼。
@@ -13341,9 +13345,9 @@ irina: 车到 e 线：支持 E四 和之后的 D四。此外 F一 空出来 – 
 zeigt: 重要的预防着法：黑方为 c5 象制造退路 a7。没有 a6，白方可以用 b4 或 d4 驱赶象并赢得先手。
 irina: 重要的预防着法：黑方为 C五 象制造退路 A七。没有 A六，白方可以用 B四 或 D四 驱赶象并赢得先手。
 
-[irina-k698eb33c]
-zeigt: 白方也稳妥地把象后撤。在 b3 不怕 …d5 和 …Na5，同时继续瞄准 f7。
-irina: 白方也稳妥地把象后撤。在 B三 不怕 D五 和 马A五，同时继续瞄准 F七。
+[irina-kc30f9ea1]
+zeigt: 白方也稳妥地把象后撤。在 b3 仍瞄准 f7。若走 …Na5，因为有 c3，象可以退到 c2。
+irina: 白方也稳妥地把象后撤。在 B三 仍瞄准 F七。若走 马A五，因为有 C三，象可以退到 C二。
 
 [irina-k69c4b972]
 zeigt: 象离开 d4 和 b4 的火线，但仍留在指向 f2 的斜线上。非常典型：b3 象对 a7 象。
@@ -13373,9 +13377,9 @@ irina: 黑方拒绝，牢牢支撑 D五。缺点：C八 象被关在 E六 后面
 zeigt: 白方加大对 d5 的压力。
 irina: 白方加大对 D五 的压力。
 
-[irina-k1133f2f7]
-zeigt: 黑方第二次保护 d5，同时出子。
-irina: 黑方第二次保护 D五，同时出子。
+[irina-ka774f86e]
+zeigt: 黑方再次保护 d5，同时出子。
+irina: 黑方再次保护 D五，同时出子。
 
 [irina-ka6195ba5]
 zeigt: 象把 f6 马牵制在后上。这样马只能部分保护 d5 – 对 d5 的间接压力。
@@ -13395,8 +13399,9 @@ irina: 出子，控制 E五。
 [irina-ka0d7b7f0]
 irina: 黑方向象发问：兑换还是后撤？同时王得到一个“气孔”，防止之后的底线杀。
 
-[irina-kb0d93262]
-irina: 白方保持牵制。
+[irina-k7cbcced7]
+zeigt: 白方保留象，并保持对 f6 的压力。
+irina: 白方保留象，并保持对 F六 的压力。
 
 [irina-ka6bce1b4]
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
@@ -13678,8 +13683,8 @@ irina: 暴露的王
 [irina-kc900fdb1]
 irina: 开局计划
 
-[irina-kd9f41976]
-irina: 车残局
+[irina-k3dd30a0b]
+irina: 车与通路兵
 
 [irina-k4ff0d0f4]
 irina: 弃子
@@ -13711,8 +13716,8 @@ irina: 先在心里决定：出哪个轻子，而且不走到边线？
 [irina-ke7e8d2d7]
 irina: 你的棋子已经出动。比赛中摸子必须走子，所以伸手前就要想好。
 
-[irina-ke8db9c19]
-irina: 注意：摆正棋子前先声明
+[irina-kb212801d]
+irina: 注意：如果只是想摆正棋子，请先说明。
 
 [irina-kd1083f96]
 zeigt: 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
@@ -13722,8 +13727,8 @@ irina: 白马正在攻击E五。保护这个兵或攻击E四，同时不要削�
 zeigt: 你发现了对e5的威胁。这步棋保护了兵，或者反过来攻击e4。
 irina: 你发现了对E五的威胁。这步棋保护了兵，或者反过来攻击E四。
 
-[irina-k7c7bbc57]
-irina: 注意：牵制可能阻止威胁
+[irina-k111ea1ab]
+irina: 注意：有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [irina-kdd597fb5]
 zeigt: 你的后攻击e5、f7和h7。哪个兵没有保护？
@@ -13732,8 +13737,8 @@ irina: 你的后攻击E五、F七和H七。哪个兵没有保护？
 [irina-k051bc921]
 irina: E5的兵没有保护。你的后吃掉它，同时还将军。
 
-[irina-k3f6ba69f]
-irina: 注意：无保护也可能安全
+[irina-k43c2de1e]
+irina: 注意：没有保护的棋子不一定有危险。
 
 [irina-k4f8902fe]
 zeigt: 用你自己的兵攻击d5的兵。
@@ -13743,8 +13748,8 @@ irina: 用你自己的兵攻击D五的兵。
 zeigt: 你的兵攻击d5，黑方现在必须处理中心。
 irina: 你的兵攻击D五，黑方现在必须处理中心。
 
-[irina-ka8ecd525]
-irina: 注意：远程施压也有效
+[irina-ka32bcacb]
+irina: 注意：远处的棋子也能对中心施压。
 
 [irina-k1865a4da]
 irina: 再出一个轻子，朝中心方向。
@@ -13752,8 +13757,8 @@ irina: 再出一个轻子，朝中心方向。
 [irina-keb8b08cf]
 irina: 你已有两个子出动。只用一个子进攻很容易被挡住。
 
-[irina-k9eb168d7]
-irina: 注意：有直接胜机就抓住
+[irina-k574e31e4]
+irina: 注意：如果能马上得利，就去做。
 
 [irina-k949717f7]
 zeigt: 你的马在f3已经很好。朝中心方向出另一个轻子。
@@ -13762,8 +13767,8 @@ irina: 你的马在F三已经很好。朝中心方向出另一个轻子。
 [irina-k35739536]
 irina: 现在已出动两个子。如果再走一次马，就得不到这个进展。
 
-[irina-k7fc80ff5]
-irina: 注意：先救被攻击的棋子
+[irina-k161ab92f]
+irina: 注意：如果棋子受到攻击，可以再走一次。
 
 [irina-kab118e0a]
 zeigt: 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
@@ -13773,8 +13778,8 @@ irina: 你的后受到攻击。它走到哪里才安全，连D四、马F三和�
 zeigt: 在这里，d4、Nf3和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 irina: 在这里，D四、马F三和象都打不到你的后。如果它又得逃走，你就少了一步出子的机会。
 
-[irina-k3c241d64]
-irina: 注意：斯堪的纳维亚防御可用后回吃
+[irina-k2c2febfd]
+irina: 注意：在斯堪的纳维亚防御中，后很早就吃回。这没有问题。
 
 [irina-kbb3c6235]
 irina: 哪步棋能让你的王安全？
@@ -13782,8 +13787,8 @@ irina: 哪步棋能让你的王安全？
 [irina-k2f84505c]
 irina: 王躲在兵的后面，同一步棋也让车更接近战场。
 
-[irina-k85fe7901]
-irina: 注意：检查易位方向是否受攻击
+[irina-kaa4d8e2e]
+irina: 注意：先看看你要易位的一侧是否已经受到攻击。
 
 [irina-kd883172c]
 zeigt: 走一个马，让它控制d4、e4、d5、e5中的两个格子。
@@ -13793,8 +13798,8 @@ irina: 走一个马，让它控制D四、E四、D五、E五中的两个格子。
 zeigt: 马在这里控制两个中心格。在a3或h3则一个也控制不到。
 irina: 马在这里控制两个中心格。在A三或H三则一个也控制不到。
 
-[irina-keff49f06]
-irina: 注意：边线也可能双攻
+[irina-kb97465cb]
+irina: 注意：马在边线上如果有威胁，就是好位置。
 
 [irina-kc8033998]
 irina: 棋子所剩无几。让你的王向前走。
@@ -13802,8 +13807,8 @@ irina: 棋子所剩无几。让你的王向前走。
 [irina-k4371976a]
 irina: 王现在参与战斗，可以护送兵。黑方已没有能将死它的棋子。
 
-[irina-k6366ca24]
-irina: 注意：小心重子杀王
+[irina-k49a47248]
+irina: 注意：棋盘上还有后或车时，要小心被将死。
 
 [irina-k2be951f7]
 irina: 王在边线上。一步将死它。
@@ -13812,8 +13817,8 @@ irina: 王在边线上。一步将死它。
 zeigt: 车在第八横线将军。你的王在g6守住g7和h7，对方无路可逃。
 irina: 车在第八横线将军。你的王在G六守住G七和H七，对方无路可逃。
 
-[irina-k7958b717]
-irina: 注意：避免逼和
+[irina-kba2145e7]
+irina: 注意：走最后一步前注意逼和。将死一定要有将军。
 
 [irina-k0371bf68]
 irina: 先看所有的将军。哪一个能将死？
@@ -13822,8 +13827,8 @@ irina: 先看所有的将军。哪一个能将死？
 zeigt: 后吃f7将死。c4的象保护它，所以王不能吃。
 irina: 后吃F七将死。C四的象保护它，所以王不能吃。
 
-[irina-ke49779d7]
-irina: 注意：静着也能赢
+[irina-k92425b04]
+irina: 注意：有时一步很安静的棋也能赢。
 
 [irina-k50654aa8]
 zeigt: 白方在d5吃了兵。马上把兵吃回来。
@@ -13833,8 +13838,8 @@ irina: 白方在D五吃了兵。马上把兵吃回来。
 zeigt: 双方各失一兵，子力相等。继续计算：Nc3之后你的后还得再走。
 irina: 双方各失一兵，子力相等。继续计算：马C三之后你的后还得再走。
 
-[irina-k36dcf46a]
-irina: 注意：注意中间着
+[irina-kfff57543]
+irina: 注意：一步中间着可能改变整个计算。
 
 [irina-k941bd913]
 irina: 出哪个马，而且不走到边线？
@@ -13842,8 +13847,8 @@ irina: 出哪个马，而且不走到边线？
 [irina-kff45900e]
 irina: 马已出动。它走得慢，所以早点出发很值得。
 
-[irina-k7768590f]
-irina: 注意：象可能有更紧迫的威胁
+[irina-kd674ffa9]
+irina: 注意：如果你的象正有威胁，可以先走象。
 
 [irina-kc3b83f24]
 irina: 你的兵已在中心。现在出一个马或象。
@@ -13851,8 +13856,8 @@ irina: 你的兵已在中心。现在出一个马或象。
 [irina-k9d189df7]
 irina: 又有一个子出动。兵不能后退，所以每步兵都要有充分理由。
 
-[irina-k8b5078b0]
-irina: 注意：弃兵开局可能例外
+[irina-kc1db8e3b]
+irina: 注意：在有些开局中，早走兵是计划的一部分。
 
 [irina-k1bdcc459]
 zeigt: 出一个子。f2、g2和h2的兵保持不动。
@@ -13861,8 +13866,8 @@ irina: 出一个子。F二、G二和H二的兵保持不动。
 [irina-k71fd56f8]
 irina: 又一个子参与战斗。王前的三个兵连在一起，没有缺口。
 
-[irina-ke2267703]
-irina: 注意：必要时留逃生格
+[irina-kfa9cf600]
+irina: 注意：有时需要走一步小兵，为王留出逃生格。
 
 [irina-ked9ef9ac]
 irina: 两车之间还有一个子。把它移离底线。
@@ -13870,8 +13875,8 @@ irina: 两车之间还有一个子。把它移离底线。
 [irina-k956e4b9f]
 irina: 现在两车互相保护，任何一个都能占据中间的直线。
 
-[irina-k767badf5]
-irina: 注意：先应对紧迫威胁
+[irina-keca54364]
+irina: 注意：如果对手有威胁，先处理威胁。
 
 [irina-k2d99e027]
 irina: 把车放到没有兵的直线上。
@@ -13879,8 +13884,8 @@ irina: 把车放到没有兵的直线上。
 [irina-k4b360464]
 irina: 没有兵挡住车的路，它能直达对方阵地深处。
 
-[irina-ka84add19]
-irina: 注意：半开放线也可能有目标
+[irina-k58b55997]
+irina: 注意：只有对方兵的线对车也很好。
 
 [irina-kdc91e27f]
 irina: 你多一个马。现在兑换车。
@@ -13888,8 +13893,8 @@ irina: 你多一个马。现在兑换车。
 [irina-k609cc7fd]
 irina: 黑方吃回，双车消失，你的马还在。棋子越少，它的作用越大。
 
-[irina-kd084438c]
-irina: 注意：避免换成和棋残局
+[irina-k852ad2be]
+irina: 注意：不要兑换进入只能和棋的残局。
 
 [irina-ka3998331]
 zeigt: 走一个马，让它保护h2格。
@@ -13899,8 +13904,8 @@ irina: 走一个马，让它保护H二格。
 zeigt: 马在f3守住h2。短易位之后，它在那里保护你的王。
 irina: 马在F三守住H二。短易位之后，它在那里保护你的王。
 
-[irina-k0ec0b07b]
-irina: 注意：被牵制时可能无法吃子
+[irina-kb2b52384]
+irina: 注意：如果马被牵制，它就没有真正保护那个兵。
 
 [irina-k7a48ddff]
 irina: 你的通路兵只差一格。送它到底。
@@ -13908,8 +13913,8 @@ irina: 你的通路兵只差一格。送它到底。
 [irina-kc7ef2dec]
 irina: 你的兵升变了。黑王离得太远，拦不住它。
 
-[irina-k9f2984e7]
-irina: 注意：算清封锁和竞速
+[irina-kdefc5a17]
+irina: 注意：先数一数对手是否更快。
 
 [irina-k203b254a]
 zeigt: B4的兵想走到b1。让你的王进入它的正方形。
@@ -13919,92 +13924,92 @@ irina: B4的兵想走到B一。让你的王进入它的正方形。
 zeigt: 你的王在b4、e4、e1、b1组成的正方形内。兵向前跑，你也来得及追上。
 irina: 你的王在B四、E四、E一、B一组成的正方形内。兵向前跑，你也来得及追上。
 
-[irina-k8aa01cd4]
-irina: 注意：考虑兵走两格和障碍
+[irina-k444b4c28]
+irina: 注意：注意轮到谁走，以及兵能不能走两格。
 
 [irina-k0a623276]
 irina: 检查对手威胁
 
-[irina-k717c5cd8]
-irina: 牵制可能阻止威胁
+[irina-k8cee5124]
+irina: 有时只是看起来像进攻，因为那个棋子被牵制了。
 
 [irina-k31670983]
 irina: 检查无保护的棋子
 
-[irina-k079602c4]
-irina: 无保护也可能安全
+[irina-k1b7adc89]
+irina: 没有保护的棋子不一定有危险。
 
 [irina-k49793be0]
 irina: 先算强制着法
 
-[irina-k78a2941a]
-irina: 静着也能赢
+[irina-k5c2e64bd]
+irina: 有时一步很安静的棋也能赢。
 
 [irina-kf51320c5]
 irina: 尽早易位
 
-[irina-k7fc5efbc]
-irina: 检查易位方向是否受攻击
+[irina-k5e2bfd8b]
+irina: 先看看你要易位的一侧是否已经受到攻击。
 
 [irina-k4833d68c]
 irina: 算清完整交换
 
-[irina-k8e15c18f]
-irina: 注意中间着
+[irina-k79aa1f68]
+irina: 一步中间着可能改变整个计算。
 
 [irina-k9d8e70c3]
 irina: 马向中心走
 
-[irina-k5e74bbd3]
-irina: 边线也可能双攻
+[irina-k2f35eb2a]
+irina: 马在边线上如果有威胁，就是好位置。
 
 [irina-kdea78c67]
 irina: 保持王前兵屏障
 
-[irina-kf737eb26]
-irina: 必要时留逃生格
+[irina-kd7771f9b]
+irina: 有时需要走一步小兵，为王留出逃生格。
 
 [irina-k4d3afe05]
 irina: 残局激活王
 
-[irina-k0edcd193]
-irina: 小心重子杀王
+[irina-k4fae55fd]
+irina: 棋盘上还有后或车时，要小心被将死。
 
 [irina-k4cb68c52]
 irina: 使用正方形法则
 
-[irina-k3fa6d0c5]
-irina: 考虑兵走两格和障碍
+[irina-kcae6a259]
+irina: 注意轮到谁走，以及兵能不能走两格。
 
 [irina-kaccca117]
 irina: 把王逼到边线
 
-[irina-k0d906970]
-irina: 避免逼和
+[irina-k20251068]
+irina: 走最后一步前注意逼和。将死一定要有将军。
 
 [irina-kd40614d8]
 irina: 车占开放线
 
-[irina-k8ef13546]
-irina: 半开放线也可能有目标
+[irina-kdb48cf06]
+irina: 只有对方兵的线对车也很好。
 
 [irina-keff7cff0]
 irina: 推进通路兵
 
-[irina-k15cab3a2]
-irina: 算清封锁和竞速
+[irina-k2278753e]
+irina: 先数一数对手是否更快。
 
 [irina-k9f8dbca2]
 irina: 控制中心
 
-[irina-k3c9a7b28]
-irina: 远程施压也有效
+[irina-k227d2336]
+irina: 远处的棋子也能对中心施压。
 
 [irina-kb5d2c63f]
 irina: 优势时简化
 
-[irina-k1b7d542f]
-irina: 避免换成和棋残局
+[irina-k4c83e3e1]
+irina: 不要兑换进入只能和棋的残局。
 
 [irina-kff72ff66]
 irina: 时间紧张练习
@@ -14341,9 +14346,9 @@ irina: 意大利开局： 16、17 世纪的意大利大师 – 尤其是焦阿�
 zeigt: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 d3 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 irina: Giuoco Piano 在意大利语中意为“安静的对局”。特别安静的 D三 形式（如本例）称为 极慢意大利 –“非常安静的对局”。
 
-[irina-k6e8c546b]
-zeigt: 黑方： 3…Bc5 这一应着没有专门的名字，只是意大利开局中的经典应着。1.e4 e5 之后所有对局的总称是“开放性开局”。
-irina: 黑方： 象C五 这一应着没有专门的名字，只是意大利开局中的经典应着。E四 E五 之后所有对局的总称是“开放性开局”。
+[irina-k2052abae]
+zeigt: 黑方： 3…Bc5 称为 Giuoco Piano（慢棋）；若黑方改走 3…Nf6，则是双马防御。1.e4 e5 之后所有对局的总称是“开放性开局”。
+irina: 黑方： 象C五 称为 Giuoco Piano（慢棋）；若黑方改走 马F六，则是双马防御。E四 E五 之后所有对局的总称是“开放性开局”。
 
 [irina-k6d91883d]
 irina: 弃兵 来自意大利语“gambetto”– 使绊子。意思是：献出子力，换取别的东西（时间、中心、进攻）。

@@ -25,7 +25,7 @@ Nachtblaue Kapuzenrobe, Ring mit dunkelrotem Stein. Leise, feierlich.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#turmalin) 43 · [Englisch](../../../stimmen/en/README.md#turmalin) 42 · [Spanisch](../../../stimmen/es/README.md#turmalin) 42 · [Französisch](../../../stimmen/fr/README.md#turmalin) 42 · [Italienisch](../../../stimmen/it/README.md#turmalin) 42 · [Japanisch](../../../stimmen/ja/README.md#turmalin) 42 · [Niederländisch](../../../stimmen/nl/README.md#turmalin) 42 · [Polnisch](../../../stimmen/pl/README.md#turmalin) 42 · [Portugiesisch](../../../stimmen/pt/README.md#turmalin) 42 · [Russisch](../../../stimmen/ru/README.md#turmalin) 42 · [Chinesisch](../../../stimmen/zh/README.md#turmalin) 42
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#turmalin) 43 · [Englisch](../../../stimmen/en/README.md#turmalin) 42 · [Spanisch](../../../stimmen/es/README.md#turmalin) 42 · [Französisch](../../../stimmen/fr/README.md#turmalin) 42 · [Italienisch](../../../stimmen/it/README.md#turmalin) 42 · [Japanisch](../../../stimmen/ja/README.md#turmalin) 42 · [Niederländisch](../../../stimmen/nl/README.md#turmalin) 42 · [Polnisch](../../../stimmen/pl/README.md#turmalin) 42 · [Portugiesisch](../../../stimmen/pt/README.md#turmalin) 38 · [Russisch](../../../stimmen/ru/README.md#turmalin) 42 · [Chinesisch](../../../stimmen/zh/README.md#turmalin) 42
 
 - ElevenLabs-Kennung: `a9qRB27DeMLo9eslrh2L`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

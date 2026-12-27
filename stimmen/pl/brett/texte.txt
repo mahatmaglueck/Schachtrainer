@@ -8070,9 +8070,9 @@ gustav: Białe odbijają. Skoczek stoi mocno w centrum.
 zeigt: Rozwój z atakiem na e4 – białe muszą bronić pionka.
 gustav: Rozwój z atakiem na E cztery – białe muszą bronić pionka.
 
-[gustav-kd25ce0b9]
-zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
-gustav: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
+[gustav-k5f87dcca]
+zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
+gustav: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
 
 [gustav-k14dc3e37]
 zeigt: Słynny ruch Najdorfa. Odbiera skoczkowi i gońcowi pole b5, przygotowuje …b5 (kontratak na skrzydle hetmańskim) i zostawia otwarte, czy później przyjdzie …e5 czy …e6.
@@ -8086,9 +8086,9 @@ gustav: Atak angielski: goniec broni D cztery. Plan to F trzy, Hetman D dwa, dł
 zeigt: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole d5 staje się dziurą, a pionek d6 – zacofany. To podstawowy konflikt tego wariantu.
 gustav: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole D pięć staje się dziurą, a pionek D sześć – zacofany. To podstawowy konflikt tego wariantu.
 
-[gustav-k23396eb3]
-zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 zostałby po prostu zbity.)
-gustav: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć zostałby po prostu zbity.)
+[gustav-k12342fea]
+zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 wymieniłby go goniec z c8.)
+gustav: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć wymieniłby go goniec z C osiem.)
 
 [gustav-ka7d30de3]
 zeigt: Czarne rozwijają gońca dokładnie tam, gdzie pilnuje dziury d5. Zapamiętaj: kto kontroluje d5, ten kontroluje ten wariant.
@@ -8101,9 +8101,9 @@ gustav: Wszechstronny ruch: wspiera E cztery, zapobiega Skoczek G cztery (atak n
 [gustav-kc70195fe]
 gustav: Rozwój i przygotowanie roszady.
 
-[gustav-k385d20bc]
-zeigt: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Gh6.
-gustav: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Goniec H sześć.
+[gustav-k08ad1ef5]
+zeigt: Hetman broni gońca e3 i otwiera drogę do długiej roszady.
+gustav: Hetman broni gońca E trzy i otwiera drogę do długiej roszady.
 
 [gustav-k36a36524]
 gustav: Czarny król idzie w bezpieczne miejsce – na skrzydło królewskie.
@@ -8237,9 +8237,9 @@ gustav: Wieża idzie na linię e: wspiera E cztery i późniejsze D cztery. Poza
 zeigt: Ważny ruch profilaktyczny: czarne tworzą gońcowi c5 pole odwrotu a7. Bez a6 białe mogłyby przegonić gońca ruchem b4 lub d4 i zyskać tempo.
 gustav: Ważny ruch profilaktyczny: czarne tworzą gońcowi C pięć pole odwrotu A siedem. Bez A sześć białe mogłyby przegonić gońca ruchem B cztery lub D cztery i zyskać tempo.
 
-[gustav-kafff6670]
-zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 jest bezpieczny przed …d5 i …Sa5, ale dalej celuje w f7.
-gustav: Białe też na wszelki wypadek cofają gońca. Na B trzy jest bezpieczny przed D pięć i Skoczek A pięć, ale dalej celuje w F siedem.
+[gustav-kb6fb3be7]
+zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 dalej celuje w f7. Po …Sa5 ma dzięki c3 pole c2.
+gustav: Białe też na wszelki wypadek cofają gońca. Na B trzy dalej celuje w F siedem. Po Skoczek A pięć ma dzięki C trzy pole C dwa.
 
 [gustav-k0ababbc2]
 zeigt: Goniec schodzi z linii ognia d4 i b4, ale zostaje na swojej przekątnej w stronę f2. Bardzo typowe: goniec na b3 przeciw gońcowi na a7.
@@ -8269,9 +8269,9 @@ gustav: Czarne odmawiają i mocno wspierają D pięć. Wada: goniec C osiem jest
 zeigt: Białe zwiększają nacisk na d5.
 gustav: Białe zwiększają nacisk na D pięć.
 
-[gustav-k37869d43]
-zeigt: Czarne drugi raz bronią d5 i jednocześnie się rozwijają.
-gustav: Czarne drugi raz bronią D pięć i jednocześnie się rozwijają.
+[gustav-k7a0f225c]
+zeigt: Czarne jeszcze raz bronią d5 i jednocześnie się rozwijają.
+gustav: Czarne jeszcze raz bronią D pięć i jednocześnie się rozwijają.
 
 [gustav-kc3898afd]
 zeigt: Goniec wiąże skoczka f6 z hetmanem. Przez to skoczek broni d5 tylko częściowo – pośredni nacisk na d5.
@@ -8291,8 +8291,9 @@ gustav: Rozwój, kontrola nad E pięć.
 [gustav-k9d82acf0]
 gustav: Czarne stawiają gońcowi pytanie: wymienić się czy wycofać? Jednocześnie król dostaje „okienko” przed późniejszymi matami na ostatniej linii.
 
-[gustav-ke3e86236]
-gustav: Białe utrzymują związanie.
+[gustav-k74ad3486]
+zeigt: Białe zachowują gońca i nacisk na f6.
+gustav: Białe zachowują gońca i nacisk na F sześć.
 
 [gustav-k8322f787]
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
@@ -8574,8 +8575,8 @@ gustav: Odsłonięty król
 [gustav-k299bcc3c]
 gustav: Plan debiutowy
 
-[gustav-k7c3ec616]
-gustav: Wieżówka
+[gustav-k1f9b9930]
+gustav: Wieża i wolny pion
 
 [gustav-k1d3a58fd]
 gustav: Ofiara
@@ -8607,8 +8608,8 @@ gustav: Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie staw
 [gustav-ka5dd9c8c]
 gustav: Twoja figura jest w grze. Na turnieju dotkniętą figurą trzeba zagrać, więc zdecyduj, zanim po nią sięgniesz.
 
-[gustav-k54d28450]
-gustav: Pamiętaj: Zapowiedz poprawienie figury
+[gustav-ka8077a6a]
+gustav: Pamiętaj: Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej.
 
 [gustav-kdccfef30]
 zeigt: Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
@@ -8618,8 +8619,8 @@ gustav: Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, n
 zeigt: Widzisz groźbę na e5. Twój ruch broni pionka albo sam atakuje e4.
 gustav: Widzisz groźbę na E pięć. Twój ruch broni pionka albo sam atakuje E cztery.
 
-[gustav-kca3b1714]
-gustav: Pamiętaj: Związanie może ją zatrzymać
+[gustav-k349b93d0]
+gustav: Pamiętaj: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [gustav-k415b9503]
 zeigt: Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
@@ -8629,8 +8630,8 @@ gustav: Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest n
 zeigt: Nikt nie broni pionka e5. Twój hetman go zdobywa i jednocześnie daje szacha.
 gustav: Nikt nie broni pionka E pięć. Twój hetman go zdobywa i jednocześnie daje szacha.
 
-[gustav-k977975d1]
-gustav: Pamiętaj: Mogą być bezpieczne
+[gustav-k73f8be78]
+gustav: Pamiętaj: Niebroniona figura nie zawsze jest zagrożona.
 
 [gustav-k84aa08a2]
 zeigt: Zaatakuj pionka na d5 własnym pionkiem.
@@ -8640,8 +8641,8 @@ gustav: Zaatakuj pionka na D pięć własnym pionkiem.
 zeigt: Twój pionek atakuje d5. Czarne muszą teraz zająć się centrum.
 gustav: Twój pionek atakuje D pięć. Czarne muszą teraz zająć się centrum.
 
-[gustav-k02f4c5f5]
-gustav: Pamiętaj: Liczy się nacisk z daleka
+[gustav-k96ebd22e]
+gustav: Pamiętaj: Figury mogą naciskać na centrum także z daleka.
 
 [gustav-kd200ef33]
 gustav: Wprowadź do gry kolejną lekką figurę w stronę centrum.
@@ -8649,8 +8650,8 @@ gustav: Wprowadź do gry kolejną lekką figurę w stronę centrum.
 [gustav-k9794b27d]
 gustav: Masz już dwie figury w grze. Atak jedną figurą łatwo odeprzeć.
 
-[gustav-k97d12358]
-gustav: Pamiętaj: Wykorzystaj natychmiastową wygraną
+[gustav-kcf972ed6]
+gustav: Pamiętaj: Jeśli możesz od razu coś zyskać, zrób to.
 
 [gustav-kfde5426b]
 zeigt: Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
@@ -8659,8 +8660,8 @@ gustav: Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w
 [gustav-k8bfc4066]
 gustav: Masz teraz rozwinięte dwie figury. Drugi ruch skoczkiem pozbawiłby cię tego postępu.
 
-[gustav-kc7a0ff84]
-gustav: Pamiętaj: Uratuj atakowaną figurę
+[gustav-ke9808f39]
+gustav: Pamiętaj: Jeśli figura jest atakowana, może ruszyć się jeszcze raz.
 
 [gustav-k52ecba46]
 zeigt: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
@@ -8670,8 +8671,8 @@ gustav: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D czter
 zeigt: Tutaj ani d4, ani Sf3, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 gustav: Tutaj ani D cztery, ani Skoczek F trzy, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 
-[gustav-k4cffbffe]
-gustav: Pamiętaj: Odbicie w obronie skandynawskiej
+[gustav-k71651106]
+gustav: Pamiętaj: W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku.
 
 [gustav-keaba9093]
 gustav: Który ruch zapewni królowi bezpieczeństwo?
@@ -8679,8 +8680,8 @@ gustav: Który ruch zapewni królowi bezpieczeństwo?
 [gustav-kd320154d]
 gustav: Król stoi za swoimi pionkami. Tym samym ruchem wieża zbliża się do gry.
 
-[gustav-k7eedf9a6]
-gustav: Pamiętaj: Sprawdź ataki na wybrane skrzydło
+[gustav-k0f0a0f25]
+gustav: Pamiętaj: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [gustav-kfc6f3286]
 zeigt: Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
@@ -8690,8 +8691,8 @@ gustav: Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć 
 zeigt: Stąd skoczek kontroluje dwa pola centralne. Z a3 lub h3 nie sięgałby żadnego.
 gustav: Stąd skoczek kontroluje dwa pola centralne. Z A trzy lub H trzy nie sięgałby żadnego.
 
-[gustav-k01f90e78]
-gustav: Pamiętaj: Na brzegu możliwe są widełki
+[gustav-kfb973572]
+gustav: Pamiętaj: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [gustav-k4d737f90]
 gustav: Prawie nie ma już figur. Poprowadź króla do przodu.
@@ -8699,8 +8700,8 @@ gustav: Prawie nie ma już figur. Poprowadź króla do przodu.
 [gustav-k0649909d]
 gustav: Król już pomaga i może eskortować pionka. Czarne nie mają figur, by go zamatować.
 
-[gustav-kbec70874]
-gustav: Pamiętaj: Uważaj na mat ciężkimi figurami
+[gustav-k4e338563]
+gustav: Pamiętaj: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [gustav-k2de57bee]
 gustav: Król stoi na brzegu. Zamatuj go jednym ruchem.
@@ -8709,8 +8710,8 @@ gustav: Król stoi na brzegu. Zamatuj go jednym ruchem.
 zeigt: Wieża daje szacha na ósmej linii. Twój król na g6 pilnuje g7 i h7. Nie ma dokąd uciec.
 gustav: Wieża daje szacha na ósmej linii. Twój król na G sześć pilnuje G siedem i H siedem. Nie ma dokąd uciec.
 
-[gustav-kd28dece2]
-gustav: Pamiętaj: Unikaj pata
+[gustav-kfa66273c]
+gustav: Pamiętaj: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [gustav-kfab3089a]
 gustav: Najpierw sprawdź wszystkie szachy. Który daje mata?
@@ -8719,8 +8720,8 @@ gustav: Najpierw sprawdź wszystkie szachy. Który daje mata?
 zeigt: Hetman bije na f7 i daje mata. Broni go goniec z c4, więc król nie może bić.
 gustav: Hetman bije na F siedem i daje mata. Broni go goniec z C cztery, więc król nie może bić.
 
-[gustav-k6412c46b]
-gustav: Pamiętaj: Cichy ruch może wygrać
+[gustav-kfd7fb6e8]
+gustav: Pamiętaj: Czasem wygrywa też zupełnie cichy ruch.
 
 [gustav-k6c7cac2d]
 zeigt: Białe zbiły na d5. Odbij pionka od razu.
@@ -8730,8 +8731,8 @@ gustav: Białe zbiły na D pięć. Odbij pionka od razu.
 zeigt: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Sc3 hetman musi znów się ruszyć.
 gustav: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Skoczek C trzy hetman musi znów się ruszyć.
 
-[gustav-k5a73015f]
-gustav: Pamiętaj: Uważaj na ruch pośredni
+[gustav-k4d1e3116]
+gustav: Pamiętaj: Ruch pośredni może zmienić całe obliczenie.
 
 [gustav-kff00cbcb]
 gustav: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
@@ -8739,8 +8740,8 @@ gustav: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
 [gustav-k92743557]
 gustav: Skoczek jest w grze. Porusza się powoli, więc warto zacząć wcześnie.
 
-[gustav-k12280845]
-gustav: Pamiętaj: Goniec może mieć pilną groźbę
+[gustav-kfb950b07]
+gustav: Pamiętaj: Jeśli twój goniec czymś grozi, może ruszyć pierwszy.
 
 [gustav-k8ab22002]
 gustav: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
@@ -8748,8 +8749,8 @@ gustav: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
 [gustav-kb5945795]
 gustav: W grze jest o jedną figurę więcej. Pionki się nie cofają, więc każdy ich ruch wymaga dobrego powodu.
 
-[gustav-k1f55d1be]
-gustav: Pamiętaj: Gambit może je uzasadniać
+[gustav-kf20cf1b3]
+gustav: Pamiętaj: W niektórych debiutach wczesny ruch pionem należy do planu.
 
 [gustav-k1ad5da9e]
 zeigt: Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
@@ -8758,8 +8759,8 @@ gustav: Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejsc
 [gustav-kd00e3124]
 gustav: Pomaga kolejna figura. Trzy pionki przed królem trzymają się razem i nie zostawiają luki.
 
-[gustav-kd86e353c]
-gustav: Pamiętaj: W razie potrzeby zrób furtkę
+[gustav-k16152d3b]
+gustav: Pamiętaj: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [gustav-k70c9dbd3]
 gustav: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
@@ -8767,8 +8768,8 @@ gustav: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej lini
 [gustav-k982f67ae]
 gustav: Wieże bronią się teraz nawzajem. Każda może zająć linię w centrum.
 
-[gustav-k1d22fb7a]
-gustav: Pamiętaj: Odpowiedz na pilne groźby
+[gustav-kdd044d0a]
+gustav: Pamiętaj: Jeśli przeciwnik czymś grozi, najpierw zajmij się tym.
 
 [gustav-k7715a355]
 gustav: Ustaw wieżę na linii bez pionków.
@@ -8776,8 +8777,8 @@ gustav: Ustaw wieżę na linii bez pionków.
 [gustav-kf7e8af17]
 gustav: Żaden pionek nie blokuje wieży. Działa teraz w głąb pozycji przeciwnika.
 
-[gustav-k84064d12]
-gustav: Pamiętaj: Półotwarta linia może dać cel
+[gustav-k625d29bb]
+gustav: Pamiętaj: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [gustav-k671f21bf]
 gustav: Masz o skoczka więcej. Wymień teraz wieże.
@@ -8785,8 +8786,8 @@ gustav: Masz o skoczka więcej. Wymień teraz wieże.
 [gustav-k604c2452]
 gustav: Czarne odbijają, wieże znikają, a skoczek zostaje. Im mniej figur, tym więcej znaczy.
 
-[gustav-k16be5ffe]
-gustav: Pamiętaj: Unikaj remisowej końcówki
+[gustav-kfea56783]
+gustav: Pamiętaj: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [gustav-kd92d138e]
 zeigt: Ustaw skoczka tak, by bronił pola h2.
@@ -8796,8 +8797,8 @@ gustav: Ustaw skoczka tak, by bronił pola H dwa.
 zeigt: Z f3 skoczek pilnuje h2. Po krótkiej roszadzie chroni tam króla.
 gustav: Z F trzy skoczek pilnuje H dwa. Po krótkiej roszadzie chroni tam króla.
 
-[gustav-kff2ea9cb]
-gustav: Pamiętaj: Związany skoczek może nie móc bić
+[gustav-k7bb9bd01]
+gustav: Pamiętaj: Jeśli skoczek jest związany, tak naprawdę nie broni pionka.
 
 [gustav-kf77fe4f4]
 gustav: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
@@ -8805,8 +8806,8 @@ gustav: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
 [gustav-kdc937faf]
 gustav: Twój pionek awansował. Czarny król był za daleko, by go zatrzymać.
 
-[gustav-k925650f2]
-gustav: Pamiętaj: Oblicz blokady i wyścigi
+[gustav-kab83d737]
+gustav: Pamiętaj: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [gustav-k483af5e4]
 zeigt: Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
@@ -8816,92 +8817,92 @@ gustav: Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
 zeigt: Król stoi w kwadracie b4, e4, e1, b1. Jeśli pionek ruszy, dogonisz go na czas.
 gustav: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pionek ruszy, dogonisz go na czas.
 
-[gustav-kf8f29f4c]
-gustav: Pamiętaj: Uwzględnij podwójny ruch i przeszkody
+[gustav-k8fc8dd1c]
+gustav: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [gustav-kba856c48]
 gustav: Sprawdź groźbę przeciwnika
 
-[gustav-kd8aa263b]
-gustav: Związanie może ją zatrzymać
+[gustav-k98f848d7]
+gustav: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [gustav-k6331b4c3]
 gustav: Sprawdź niebronione figury
 
-[gustav-k6ff899da]
-gustav: Mogą być bezpieczne
+[gustav-k081ee6f5]
+gustav: Niebroniona figura nie zawsze jest zagrożona.
 
 [gustav-kc577a84f]
 gustav: Sprawdź ruchy wymuszające
 
-[gustav-k1fdb7b52]
-gustav: Cichy ruch może wygrać
+[gustav-k33d75007]
+gustav: Czasem wygrywa też zupełnie cichy ruch.
 
 [gustav-kd72d27de]
 gustav: Zrób wczesną roszadę
 
-[gustav-kc8f8c515]
-gustav: Sprawdź ataki na wybrane skrzydło
+[gustav-k5b071274]
+gustav: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [gustav-kc58bc136]
 gustav: Policz całą wymianę
 
-[gustav-k335261e4]
-gustav: Uważaj na ruch pośredni
+[gustav-k5e5db4cd]
+gustav: Ruch pośredni może zmienić całe obliczenie.
 
 [gustav-kf4d0d35e]
 gustav: Centralizuj skoczki
 
-[gustav-kd79783a7]
-gustav: Na brzegu możliwe są widełki
+[gustav-k18afa77f]
+gustav: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [gustav-k0068d266]
 gustav: Zachowaj osłonę pionową
 
-[gustav-kafb6edad]
-gustav: W razie potrzeby zrób furtkę
+[gustav-kff7ea9ec]
+gustav: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [gustav-k97528cb9]
 gustav: Aktywizuj króla w końcówce
 
-[gustav-kdb630385]
-gustav: Uważaj na mat ciężkimi figurami
+[gustav-ke2c95424]
+gustav: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [gustav-k4d0159c3]
 gustav: Stosuj regułę kwadratu
 
-[gustav-k4312d2a3]
-gustav: Uwzględnij podwójny ruch i przeszkody
+[gustav-kbfeb3bdf]
+gustav: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [gustav-k53e4bd0d]
 gustav: Zepchnij króla na brzeg
 
-[gustav-k250dd9ed]
-gustav: Unikaj pata
+[gustav-k1aa11f85]
+gustav: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [gustav-k90cbe36e]
 gustav: Wieże na otwarte linie
 
-[gustav-k93ee94f1]
-gustav: Półotwarta linia może dać cel
+[gustav-k083e3262]
+gustav: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [gustav-k0a74536b]
 gustav: Pchaj wolne piony
 
-[gustav-k7785bedd]
-gustav: Oblicz blokady i wyścigi
+[gustav-kff0ea778]
+gustav: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [gustav-k2c49cfc9]
 gustav: Kontroluj centrum
 
-[gustav-k0d4a1e34]
-gustav: Liczy się nacisk z daleka
+[gustav-k80db3c3b]
+gustav: Figury mogą naciskać na centrum także z daleka.
 
 [gustav-kec281ff9]
 gustav: Upraszczaj z przewagą
 
-[gustav-kc7810b31]
-gustav: Unikaj remisowej końcówki
+[gustav-ke6fa0c48]
+gustav: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [gustav-k694c1a99]
 gustav: Niedoczas
@@ -9261,9 +9262,9 @@ gustav: Włoska: Włoscy mistrzowie XVI i XVII wieku – przede wszystkim Gioach
 zeigt: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z d3 (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 gustav: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z D trzy (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 
-[gustav-k6d115a98]
-zeigt: Czarne: Odpowiedź 3…Gc5 nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
-gustav: Czarne: Odpowiedź Goniec C pięć nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
+[gustav-k33c2d99b]
+zeigt: Czarne: 3…Gc5 nazywa się Giuoco Piano; jeśli czarne zagrają 3…Sf6, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
+gustav: Czarne: Goniec C pięć nazywa się Giuoco Piano; jeśli czarne zagrają Skoczek F sześć, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
 
 [gustav-ka9025bf5]
 gustav: Gambit pochodzi od włoskiego „gambetto” – podstawić komuś nogę. Chodzi o to: oferujesz materiał, by dostać coś innego (czas, centrum, atak).
@@ -9286,8 +9287,8 @@ gustav: Motyw: Podwójny szach. Dwie figury dają szacha naraz. Pomaga tylko ruc
 [gustav-k222a4e7c]
 gustav: Motyw: Widełki. Jedna figura atakuje dwa cele naraz. Często uratować można tylko jeden.
 
-[gustav-kb8f9bbd8]
-gustav: Motyw: Przeszycie. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
+[gustav-k77420305]
+gustav: Motyw: Szpila. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
 
 [gustav-ka7b7ee5b]
 gustav: Motyw: Związanie. Figura nie może spokojnie odejść, bo za nią stoi coś cenniejszego.
@@ -9354,9 +9355,9 @@ erna: Białe odbijają. Skoczek stoi mocno w centrum.
 zeigt: Rozwój z atakiem na e4 – białe muszą bronić pionka.
 erna: Rozwój z atakiem na E cztery – białe muszą bronić pionka.
 
-[erna-k7353f9ab]
-zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
-erna: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
+[erna-kf7b377a0]
+zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
+erna: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
 
 [erna-k94e6c6a1]
 zeigt: Słynny ruch Najdorfa. Odbiera skoczkowi i gońcowi pole b5, przygotowuje …b5 (kontratak na skrzydle hetmańskim) i zostawia otwarte, czy później przyjdzie …e5 czy …e6.
@@ -9370,9 +9371,9 @@ erna: Atak angielski: goniec broni D cztery. Plan to F trzy, Hetman D dwa, dług
 zeigt: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole d5 staje się dziurą, a pionek d6 – zacofany. To podstawowy konflikt tego wariantu.
 erna: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole D pięć staje się dziurą, a pionek D sześć – zacofany. To podstawowy konflikt tego wariantu.
 
-[erna-k64ea41a1]
-zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 zostałby po prostu zbity.)
-erna: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć zostałby po prostu zbity.)
+[erna-kb3a375bc]
+zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 wymieniłby go goniec z c8.)
+erna: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć wymieniłby go goniec z C osiem.)
 
 [erna-kb1a13289]
 zeigt: Czarne rozwijają gońca dokładnie tam, gdzie pilnuje dziury d5. Zapamiętaj: kto kontroluje d5, ten kontroluje ten wariant.
@@ -9385,9 +9386,9 @@ erna: Wszechstronny ruch: wspiera E cztery, zapobiega Skoczek G cztery (atak na 
 [erna-ka5b15188]
 erna: Rozwój i przygotowanie roszady.
 
-[erna-k38528ef6]
-zeigt: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Gh6.
-erna: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Goniec H sześć.
+[erna-k6cf71c7f]
+zeigt: Hetman broni gońca e3 i otwiera drogę do długiej roszady.
+erna: Hetman broni gońca E trzy i otwiera drogę do długiej roszady.
 
 [erna-k6c1913e2]
 erna: Czarny król idzie w bezpieczne miejsce – na skrzydło królewskie.
@@ -9521,9 +9522,9 @@ erna: Wieża idzie na linię e: wspiera E cztery i późniejsze D cztery. Poza t
 zeigt: Ważny ruch profilaktyczny: czarne tworzą gońcowi c5 pole odwrotu a7. Bez a6 białe mogłyby przegonić gońca ruchem b4 lub d4 i zyskać tempo.
 erna: Ważny ruch profilaktyczny: czarne tworzą gońcowi C pięć pole odwrotu A siedem. Bez A sześć białe mogłyby przegonić gońca ruchem B cztery lub D cztery i zyskać tempo.
 
-[erna-k2c295ab6]
-zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 jest bezpieczny przed …d5 i …Sa5, ale dalej celuje w f7.
-erna: Białe też na wszelki wypadek cofają gońca. Na B trzy jest bezpieczny przed D pięć i Skoczek A pięć, ale dalej celuje w F siedem.
+[erna-k5d0c35f9]
+zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 dalej celuje w f7. Po …Sa5 ma dzięki c3 pole c2.
+erna: Białe też na wszelki wypadek cofają gońca. Na B trzy dalej celuje w F siedem. Po Skoczek A pięć ma dzięki C trzy pole C dwa.
 
 [erna-k9ce91e50]
 zeigt: Goniec schodzi z linii ognia d4 i b4, ale zostaje na swojej przekątnej w stronę f2. Bardzo typowe: goniec na b3 przeciw gońcowi na a7.
@@ -9553,9 +9554,9 @@ erna: Czarne odmawiają i mocno wspierają D pięć. Wada: goniec C osiem jest z
 zeigt: Białe zwiększają nacisk na d5.
 erna: Białe zwiększają nacisk na D pięć.
 
-[erna-k221c1e1d]
-zeigt: Czarne drugi raz bronią d5 i jednocześnie się rozwijają.
-erna: Czarne drugi raz bronią D pięć i jednocześnie się rozwijają.
+[erna-kd775c42a]
+zeigt: Czarne jeszcze raz bronią d5 i jednocześnie się rozwijają.
+erna: Czarne jeszcze raz bronią D pięć i jednocześnie się rozwijają.
 
 [erna-kf2d7284b]
 zeigt: Goniec wiąże skoczka f6 z hetmanem. Przez to skoczek broni d5 tylko częściowo – pośredni nacisk na d5.
@@ -9575,8 +9576,9 @@ erna: Rozwój, kontrola nad E pięć.
 [erna-k4872568a]
 erna: Czarne stawiają gońcowi pytanie: wymienić się czy wycofać? Jednocześnie król dostaje „okienko” przed późniejszymi matami na ostatniej linii.
 
-[erna-k2e01eb80]
-erna: Białe utrzymują związanie.
+[erna-ka8f74024]
+zeigt: Białe zachowują gońca i nacisk na f6.
+erna: Białe zachowują gońca i nacisk na F sześć.
 
 [erna-k291ca74d]
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
@@ -9858,8 +9860,8 @@ erna: Odsłonięty król
 [erna-k71146062]
 erna: Plan debiutowy
 
-[erna-kef957cf8]
-erna: Wieżówka
+[erna-k3eaa160a]
+erna: Wieża i wolny pion
 
 [erna-k84e5f687]
 erna: Ofiara
@@ -9891,8 +9893,8 @@ erna: Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie stawia
 [erna-kb6de446a]
 erna: Twoja figura jest w grze. Na turnieju dotkniętą figurą trzeba zagrać, więc zdecyduj, zanim po nią sięgniesz.
 
-[erna-k06bcbed6]
-erna: Pamiętaj: Zapowiedz poprawienie figury
+[erna-k95b39920]
+erna: Pamiętaj: Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej.
 
 [erna-k24601bfe]
 zeigt: Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
@@ -9902,8 +9904,8 @@ erna: Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, nie
 zeigt: Widzisz groźbę na e5. Twój ruch broni pionka albo sam atakuje e4.
 erna: Widzisz groźbę na E pięć. Twój ruch broni pionka albo sam atakuje E cztery.
 
-[erna-kb2c3011a]
-erna: Pamiętaj: Związanie może ją zatrzymać
+[erna-kb0218a26]
+erna: Pamiętaj: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [erna-k521af3e9]
 zeigt: Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
@@ -9913,8 +9915,8 @@ erna: Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest nie
 zeigt: Nikt nie broni pionka e5. Twój hetman go zdobywa i jednocześnie daje szacha.
 erna: Nikt nie broni pionka E pięć. Twój hetman go zdobywa i jednocześnie daje szacha.
 
-[erna-k5988aa63]
-erna: Pamiętaj: Mogą być bezpieczne
+[erna-ka1f92372]
+erna: Pamiętaj: Niebroniona figura nie zawsze jest zagrożona.
 
 [erna-k6b38151c]
 zeigt: Zaatakuj pionka na d5 własnym pionkiem.
@@ -9924,8 +9926,8 @@ erna: Zaatakuj pionka na D pięć własnym pionkiem.
 zeigt: Twój pionek atakuje d5. Czarne muszą teraz zająć się centrum.
 erna: Twój pionek atakuje D pięć. Czarne muszą teraz zająć się centrum.
 
-[erna-k8581988b]
-erna: Pamiętaj: Liczy się nacisk z daleka
+[erna-ke909ea78]
+erna: Pamiętaj: Figury mogą naciskać na centrum także z daleka.
 
 [erna-kec0402c5]
 erna: Wprowadź do gry kolejną lekką figurę w stronę centrum.
@@ -9933,8 +9935,8 @@ erna: Wprowadź do gry kolejną lekką figurę w stronę centrum.
 [erna-k6663252f]
 erna: Masz już dwie figury w grze. Atak jedną figurą łatwo odeprzeć.
 
-[erna-k1becdaa2]
-erna: Pamiętaj: Wykorzystaj natychmiastową wygraną
+[erna-kc5719538]
+erna: Pamiętaj: Jeśli możesz od razu coś zyskać, zrób to.
 
 [erna-kf6ab8db1]
 zeigt: Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
@@ -9943,8 +9945,8 @@ erna: Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w s
 [erna-k3bc2a76c]
 erna: Masz teraz rozwinięte dwie figury. Drugi ruch skoczkiem pozbawiłby cię tego postępu.
 
-[erna-k9f3cd5ee]
-erna: Pamiętaj: Uratuj atakowaną figurę
+[erna-k99af8563]
+erna: Pamiętaj: Jeśli figura jest atakowana, może ruszyć się jeszcze raz.
 
 [erna-k4750baa0]
 zeigt: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
@@ -9954,8 +9956,8 @@ erna: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D cztery,
 zeigt: Tutaj ani d4, ani Sf3, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 erna: Tutaj ani D cztery, ani Skoczek F trzy, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 
-[erna-ke45d7f34]
-erna: Pamiętaj: Odbicie w obronie skandynawskiej
+[erna-ke53b01d4]
+erna: Pamiętaj: W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku.
 
 [erna-kccd89221]
 erna: Który ruch zapewni królowi bezpieczeństwo?
@@ -9963,8 +9965,8 @@ erna: Który ruch zapewni królowi bezpieczeństwo?
 [erna-kd4202a0b]
 erna: Król stoi za swoimi pionkami. Tym samym ruchem wieża zbliża się do gry.
 
-[erna-kb0db7264]
-erna: Pamiętaj: Sprawdź ataki na wybrane skrzydło
+[erna-kfbd6764b]
+erna: Pamiętaj: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [erna-kebf3e7f4]
 zeigt: Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
@@ -9974,8 +9976,8 @@ erna: Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć i 
 zeigt: Stąd skoczek kontroluje dwa pola centralne. Z a3 lub h3 nie sięgałby żadnego.
 erna: Stąd skoczek kontroluje dwa pola centralne. Z A trzy lub H trzy nie sięgałby żadnego.
 
-[erna-ke553dbda]
-erna: Pamiętaj: Na brzegu możliwe są widełki
+[erna-k40c624c4]
+erna: Pamiętaj: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [erna-ka447309e]
 erna: Prawie nie ma już figur. Poprowadź króla do przodu.
@@ -9983,8 +9985,8 @@ erna: Prawie nie ma już figur. Poprowadź króla do przodu.
 [erna-k8cd6d43f]
 erna: Król już pomaga i może eskortować pionka. Czarne nie mają figur, by go zamatować.
 
-[erna-k343ea8ce]
-erna: Pamiętaj: Uważaj na mat ciężkimi figurami
+[erna-k7a04b809]
+erna: Pamiętaj: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [erna-kdde05284]
 erna: Król stoi na brzegu. Zamatuj go jednym ruchem.
@@ -9993,8 +9995,8 @@ erna: Król stoi na brzegu. Zamatuj go jednym ruchem.
 zeigt: Wieża daje szacha na ósmej linii. Twój król na g6 pilnuje g7 i h7. Nie ma dokąd uciec.
 erna: Wieża daje szacha na ósmej linii. Twój król na G sześć pilnuje G siedem i H siedem. Nie ma dokąd uciec.
 
-[erna-kc687459c]
-erna: Pamiętaj: Unikaj pata
+[erna-kaa97b3a2]
+erna: Pamiętaj: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [erna-k5439b170]
 erna: Najpierw sprawdź wszystkie szachy. Który daje mata?
@@ -10003,8 +10005,8 @@ erna: Najpierw sprawdź wszystkie szachy. Który daje mata?
 zeigt: Hetman bije na f7 i daje mata. Broni go goniec z c4, więc król nie może bić.
 erna: Hetman bije na F siedem i daje mata. Broni go goniec z C cztery, więc król nie może bić.
 
-[erna-k965a04b1]
-erna: Pamiętaj: Cichy ruch może wygrać
+[erna-k97bfe60a]
+erna: Pamiętaj: Czasem wygrywa też zupełnie cichy ruch.
 
 [erna-k6270335f]
 zeigt: Białe zbiły na d5. Odbij pionka od razu.
@@ -10014,8 +10016,8 @@ erna: Białe zbiły na D pięć. Odbij pionka od razu.
 zeigt: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Sc3 hetman musi znów się ruszyć.
 erna: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Skoczek C trzy hetman musi znów się ruszyć.
 
-[erna-k39c0dc99]
-erna: Pamiętaj: Uważaj na ruch pośredni
+[erna-k6b938cb4]
+erna: Pamiętaj: Ruch pośredni może zmienić całe obliczenie.
 
 [erna-kfb22cfb5]
 erna: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
@@ -10023,8 +10025,8 @@ erna: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
 [erna-k98d714f9]
 erna: Skoczek jest w grze. Porusza się powoli, więc warto zacząć wcześnie.
 
-[erna-k1646b5f7]
-erna: Pamiętaj: Goniec może mieć pilną groźbę
+[erna-kd2f3e4e9]
+erna: Pamiętaj: Jeśli twój goniec czymś grozi, może ruszyć pierwszy.
 
 [erna-ke816b644]
 erna: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
@@ -10032,8 +10034,8 @@ erna: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
 [erna-k0d595cb7]
 erna: W grze jest o jedną figurę więcej. Pionki się nie cofają, więc każdy ich ruch wymaga dobrego powodu.
 
-[erna-k7b023974]
-erna: Pamiętaj: Gambit może je uzasadniać
+[erna-kad4d5851]
+erna: Pamiętaj: W niektórych debiutach wczesny ruch pionem należy do planu.
 
 [erna-k2c4b8f90]
 zeigt: Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
@@ -10042,8 +10044,8 @@ erna: Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejscu.
 [erna-k9c7a04a2]
 erna: Pomaga kolejna figura. Trzy pionki przed królem trzymają się razem i nie zostawiają luki.
 
-[erna-kc010a442]
-erna: Pamiętaj: W razie potrzeby zrób furtkę
+[erna-kfc3fa11d]
+erna: Pamiętaj: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [erna-k13d1f391]
 erna: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
@@ -10051,8 +10053,8 @@ erna: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
 [erna-kdf161aac]
 erna: Wieże bronią się teraz nawzajem. Każda może zająć linię w centrum.
 
-[erna-k9cd07fc0]
-erna: Pamiętaj: Odpowiedz na pilne groźby
+[erna-kbec62160]
+erna: Pamiętaj: Jeśli przeciwnik czymś grozi, najpierw zajmij się tym.
 
 [erna-k07897c53]
 erna: Ustaw wieżę na linii bez pionków.
@@ -10060,8 +10062,8 @@ erna: Ustaw wieżę na linii bez pionków.
 [erna-kbc183c1d]
 erna: Żaden pionek nie blokuje wieży. Działa teraz w głąb pozycji przeciwnika.
 
-[erna-k94de3a88]
-erna: Pamiętaj: Półotwarta linia może dać cel
+[erna-k556c06e5]
+erna: Pamiętaj: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [erna-k605acd71]
 erna: Masz o skoczka więcej. Wymień teraz wieże.
@@ -10069,8 +10071,8 @@ erna: Masz o skoczka więcej. Wymień teraz wieże.
 [erna-k7d10c228]
 erna: Czarne odbijają, wieże znikają, a skoczek zostaje. Im mniej figur, tym więcej znaczy.
 
-[erna-kd3a723d0]
-erna: Pamiętaj: Unikaj remisowej końcówki
+[erna-k656afb09]
+erna: Pamiętaj: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [erna-kce1b5a38]
 zeigt: Ustaw skoczka tak, by bronił pola h2.
@@ -10080,8 +10082,8 @@ erna: Ustaw skoczka tak, by bronił pola H dwa.
 zeigt: Z f3 skoczek pilnuje h2. Po krótkiej roszadzie chroni tam króla.
 erna: Z F trzy skoczek pilnuje H dwa. Po krótkiej roszadzie chroni tam króla.
 
-[erna-kaee65c15]
-erna: Pamiętaj: Związany skoczek może nie móc bić
+[erna-k1da43d3f]
+erna: Pamiętaj: Jeśli skoczek jest związany, tak naprawdę nie broni pionka.
 
 [erna-k573574c2]
 erna: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
@@ -10089,8 +10091,8 @@ erna: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
 [erna-k68610c5d]
 erna: Twój pionek awansował. Czarny król był za daleko, by go zatrzymać.
 
-[erna-kb802192c]
-erna: Pamiętaj: Oblicz blokady i wyścigi
+[erna-k5b6f9a5d]
+erna: Pamiętaj: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [erna-k54e62246]
 zeigt: Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
@@ -10100,92 +10102,92 @@ erna: Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
 zeigt: Król stoi w kwadracie b4, e4, e1, b1. Jeśli pionek ruszy, dogonisz go na czas.
 erna: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pionek ruszy, dogonisz go na czas.
 
-[erna-kea704bfe]
-erna: Pamiętaj: Uwzględnij podwójny ruch i przeszkody
+[erna-k8b328276]
+erna: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [erna-kefc79b96]
 erna: Sprawdź groźbę przeciwnika
 
-[erna-kefdaa62d]
-erna: Związanie może ją zatrzymać
+[erna-ke1cdd919]
+erna: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [erna-k71372f65]
 erna: Sprawdź niebronione figury
 
-[erna-k0d46bf98]
-erna: Mogą być bezpieczne
+[erna-k8d107873]
+erna: Niebroniona figura nie zawsze jest zagrożona.
 
 [erna-k8a25c1ed]
 erna: Sprawdź ruchy wymuszające
 
-[erna-k724aee54]
-erna: Cichy ruch może wygrać
+[erna-k4e505b05]
+erna: Czasem wygrywa też zupełnie cichy ruch.
 
 [erna-k08614260]
 erna: Zrób wczesną roszadę
 
-[erna-k7c537fd7]
-erna: Sprawdź ataki na wybrane skrzydło
+[erna-kcac81cd6]
+erna: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [erna-k3805c028]
 erna: Policz całą wymianę
 
-[erna-kb4209ab2]
-erna: Uważaj na ruch pośredni
+[erna-k965b46a7]
+erna: Ruch pośredni może zmienić całe obliczenie.
 
 [erna-k2105e10c]
 erna: Centralizuj skoczki
 
-[erna-k407f0c0d]
-erna: Na brzegu możliwe są widełki
+[erna-kf7104acd]
+erna: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [erna-ka67b924c]
 erna: Zachowaj osłonę pionową
 
-[erna-kc404751f]
-erna: W razie potrzeby zrób furtkę
+[erna-k1b029ada]
+erna: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [erna-k367dcd6b]
 erna: Aktywizuj króla w końcówce
 
-[erna-ka1868f9b]
-erna: Uważaj na mat ciężkimi figurami
+[erna-kebcecfbe]
+erna: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [erna-k18dc6f21]
 erna: Stosuj regułę kwadratu
 
-[erna-k31195951]
-erna: Uwzględnij podwójny ruch i przeszkody
+[erna-kb65b01dd]
+erna: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [erna-k7e9891ef]
 erna: Zepchnij króla na brzeg
 
-[erna-kedae0f6b]
-erna: Unikaj pata
+[erna-k98ab52cf]
+erna: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [erna-k9039b548]
 erna: Wieże na otwarte linie
 
-[erna-k4d501703]
-erna: Półotwarta linia może dać cel
+[erna-k2c710428]
+erna: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [erna-k131eacb1]
 erna: Pchaj wolne piony
 
-[erna-kba3e9883]
-erna: Oblicz blokady i wyścigi
+[erna-kde155c5a]
+erna: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [erna-k1984d5cf]
 erna: Kontroluj centrum
 
-[erna-kbfb1bea6]
-erna: Liczy się nacisk z daleka
+[erna-ka33f6879]
+erna: Figury mogą naciskać na centrum także z daleka.
 
 [erna-k66d55cfb]
 erna: Upraszczaj z przewagą
 
-[erna-kd9d6ca57]
-erna: Unikaj remisowej końcówki
+[erna-k85ca5752]
+erna: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [erna-kaf2205b7]
 erna: Niedoczas
@@ -10545,9 +10547,9 @@ erna: Włoska: Włoscy mistrzowie XVI i XVII wieku – przede wszystkim Gioachin
 zeigt: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z d3 (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 erna: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z D trzy (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 
-[erna-k0976b87e]
-zeigt: Czarne: Odpowiedź 3…Gc5 nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
-erna: Czarne: Odpowiedź Goniec C pięć nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
+[erna-k26e614d9]
+zeigt: Czarne: 3…Gc5 nazywa się Giuoco Piano; jeśli czarne zagrają 3…Sf6, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
+erna: Czarne: Goniec C pięć nazywa się Giuoco Piano; jeśli czarne zagrają Skoczek F sześć, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
 
 [erna-k9400d897]
 erna: Gambit pochodzi od włoskiego „gambetto” – podstawić komuś nogę. Chodzi o to: oferujesz materiał, by dostać coś innego (czas, centrum, atak).
@@ -10570,8 +10572,8 @@ erna: Motyw: Podwójny szach. Dwie figury dają szacha naraz. Pomaga tylko ruch 
 [erna-ka853ea52]
 erna: Motyw: Widełki. Jedna figura atakuje dwa cele naraz. Często uratować można tylko jeden.
 
-[erna-kd9fad1a6]
-erna: Motyw: Przeszycie. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
+[erna-k1b9e09b7]
+erna: Motyw: Szpila. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
 
 [erna-k6574e485]
 erna: Motyw: Związanie. Figura nie może spokojnie odejść, bo za nią stoi coś cenniejszego.
@@ -10638,9 +10640,9 @@ theo: Białe odbijają. Skoczek stoi mocno w centrum.
 zeigt: Rozwój z atakiem na e4 – białe muszą bronić pionka.
 theo: Rozwój z atakiem na E cztery – białe muszą bronić pionka.
 
-[theo-kd02a46d1]
-zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
-theo: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
+[theo-kc4987be2]
+zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
+theo: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
 
 [theo-k2be1aabf]
 zeigt: Słynny ruch Najdorfa. Odbiera skoczkowi i gońcowi pole b5, przygotowuje …b5 (kontratak na skrzydle hetmańskim) i zostawia otwarte, czy później przyjdzie …e5 czy …e6.
@@ -10654,9 +10656,9 @@ theo: Atak angielski: goniec broni D cztery. Plan to F trzy, Hetman D dwa, dług
 zeigt: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole d5 staje się dziurą, a pionek d6 – zacofany. To podstawowy konflikt tego wariantu.
 theo: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole D pięć staje się dziurą, a pionek D sześć – zacofany. To podstawowy konflikt tego wariantu.
 
-[theo-k1af9293b]
-zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 zostałby po prostu zbity.)
-theo: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć zostałby po prostu zbity.)
+[theo-k34d10ca2]
+zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 wymieniłby go goniec z c8.)
+theo: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć wymieniłby go goniec z C osiem.)
 
 [theo-k640ce86b]
 zeigt: Czarne rozwijają gońca dokładnie tam, gdzie pilnuje dziury d5. Zapamiętaj: kto kontroluje d5, ten kontroluje ten wariant.
@@ -10669,9 +10671,9 @@ theo: Wszechstronny ruch: wspiera E cztery, zapobiega Skoczek G cztery (atak na 
 [theo-k79b76e16]
 theo: Rozwój i przygotowanie roszady.
 
-[theo-kfecf47c4]
-zeigt: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Gh6.
-theo: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Goniec H sześć.
+[theo-k2f700d4d]
+zeigt: Hetman broni gońca e3 i otwiera drogę do długiej roszady.
+theo: Hetman broni gońca E trzy i otwiera drogę do długiej roszady.
 
 [theo-k4ef98ebc]
 theo: Czarny król idzie w bezpieczne miejsce – na skrzydło królewskie.
@@ -10805,9 +10807,9 @@ theo: Wieża idzie na linię e: wspiera E cztery i późniejsze D cztery. Poza t
 zeigt: Ważny ruch profilaktyczny: czarne tworzą gońcowi c5 pole odwrotu a7. Bez a6 białe mogłyby przegonić gońca ruchem b4 lub d4 i zyskać tempo.
 theo: Ważny ruch profilaktyczny: czarne tworzą gońcowi C pięć pole odwrotu A siedem. Bez A sześć białe mogłyby przegonić gońca ruchem B cztery lub D cztery i zyskać tempo.
 
-[theo-k573bc4d8]
-zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 jest bezpieczny przed …d5 i …Sa5, ale dalej celuje w f7.
-theo: Białe też na wszelki wypadek cofają gońca. Na B trzy jest bezpieczny przed D pięć i Skoczek A pięć, ale dalej celuje w F siedem.
+[theo-k7ec89d8f]
+zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 dalej celuje w f7. Po …Sa5 ma dzięki c3 pole c2.
+theo: Białe też na wszelki wypadek cofają gońca. Na B trzy dalej celuje w F siedem. Po Skoczek A pięć ma dzięki C trzy pole C dwa.
 
 [theo-ke975229a]
 zeigt: Goniec schodzi z linii ognia d4 i b4, ale zostaje na swojej przekątnej w stronę f2. Bardzo typowe: goniec na b3 przeciw gońcowi na a7.
@@ -10837,9 +10839,9 @@ theo: Czarne odmawiają i mocno wspierają D pięć. Wada: goniec C osiem jest z
 zeigt: Białe zwiększają nacisk na d5.
 theo: Białe zwiększają nacisk na D pięć.
 
-[theo-kd286851b]
-zeigt: Czarne drugi raz bronią d5 i jednocześnie się rozwijają.
-theo: Czarne drugi raz bronią D pięć i jednocześnie się rozwijają.
+[theo-k41cd40d4]
+zeigt: Czarne jeszcze raz bronią d5 i jednocześnie się rozwijają.
+theo: Czarne jeszcze raz bronią D pięć i jednocześnie się rozwijają.
 
 [theo-k01431cb5]
 zeigt: Goniec wiąże skoczka f6 z hetmanem. Przez to skoczek broni d5 tylko częściowo – pośredni nacisk na d5.
@@ -10859,8 +10861,9 @@ theo: Rozwój, kontrola nad E pięć.
 [theo-kc0510068]
 theo: Czarne stawiają gońcowi pytanie: wymienić się czy wycofać? Jednocześnie król dostaje „okienko” przed późniejszymi matami na ostatniej linii.
 
-[theo-kc599456e]
-theo: Białe utrzymują związanie.
+[theo-k043ea12e]
+zeigt: Białe zachowują gońca i nacisk na f6.
+theo: Białe zachowują gońca i nacisk na F sześć.
 
 [theo-k8d57b33f]
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
@@ -11142,8 +11145,8 @@ theo: Odsłonięty król
 [theo-kcc7cbf64]
 theo: Plan debiutowy
 
-[theo-k6411009e]
-theo: Wieżówka
+[theo-k82c7d458]
+theo: Wieża i wolny pion
 
 [theo-kf3948595]
 theo: Ofiara
@@ -11175,8 +11178,8 @@ theo: Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie stawia
 [theo-k28123714]
 theo: Twoja figura jest w grze. Na turnieju dotkniętą figurą trzeba zagrać, więc zdecyduj, zanim po nią sięgniesz.
 
-[theo-k5cd088a8]
-theo: Pamiętaj: Zapowiedz poprawienie figury
+[theo-k8cf2be22]
+theo: Pamiętaj: Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej.
 
 [theo-kb6dfb638]
 zeigt: Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
@@ -11186,8 +11189,8 @@ theo: Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, nie
 zeigt: Widzisz groźbę na e5. Twój ruch broni pionka albo sam atakuje e4.
 theo: Widzisz groźbę na E pięć. Twój ruch broni pionka albo sam atakuje E cztery.
 
-[theo-ka19d384c]
-theo: Pamiętaj: Związanie może ją zatrzymać
+[theo-k54dc3298]
+theo: Pamiętaj: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [theo-k9472708b]
 zeigt: Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
@@ -11197,8 +11200,8 @@ theo: Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest nie
 zeigt: Nikt nie broni pionka e5. Twój hetman go zdobywa i jednocześnie daje szacha.
 theo: Nikt nie broni pionka E pięć. Twój hetman go zdobywa i jednocześnie daje szacha.
 
-[theo-kb1ae4ec9]
-theo: Pamiętaj: Mogą być bezpieczne
+[theo-kfe587280]
+theo: Pamiętaj: Niebroniona figura nie zawsze jest zagrożona.
 
 [theo-ka378d4aa]
 zeigt: Zaatakuj pionka na d5 własnym pionkiem.
@@ -11208,8 +11211,8 @@ theo: Zaatakuj pionka na D pięć własnym pionkiem.
 zeigt: Twój pionek atakuje d5. Czarne muszą teraz zająć się centrum.
 theo: Twój pionek atakuje D pięć. Czarne muszą teraz zająć się centrum.
 
-[theo-k86b3e8cd]
-theo: Pamiętaj: Liczy się nacisk z daleka
+[theo-kf9015026]
+theo: Pamiętaj: Figury mogą naciskać na centrum także z daleka.
 
 [theo-kceab64bb]
 theo: Wprowadź do gry kolejną lekką figurę w stronę centrum.
@@ -11217,8 +11220,8 @@ theo: Wprowadź do gry kolejną lekką figurę w stronę centrum.
 [theo-k1a0a2275]
 theo: Masz już dwie figury w grze. Atak jedną figurą łatwo odeprzeć.
 
-[theo-k03281ef0]
-theo: Pamiętaj: Wykorzystaj natychmiastową wygraną
+[theo-kac35571e]
+theo: Pamiętaj: Jeśli możesz od razu coś zyskać, zrób to.
 
 [theo-kad1e8623]
 zeigt: Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
@@ -11227,8 +11230,8 @@ theo: Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w s
 [theo-k60d40b4e]
 theo: Masz teraz rozwinięte dwie figury. Drugi ruch skoczkiem pozbawiłby cię tego postępu.
 
-[theo-k3307e9ec]
-theo: Pamiętaj: Uratuj atakowaną figurę
+[theo-k24b30081]
+theo: Pamiętaj: Jeśli figura jest atakowana, może ruszyć się jeszcze raz.
 
 [theo-k2f0c9c0e]
 zeigt: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
@@ -11238,8 +11241,8 @@ theo: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D cztery,
 zeigt: Tutaj ani d4, ani Sf3, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 theo: Tutaj ani D cztery, ani Skoczek F trzy, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 
-[theo-k3d7e22d6]
-theo: Pamiętaj: Odbicie w obronie skandynawskiej
+[theo-k8ab3057e]
+theo: Pamiętaj: W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku.
 
 [theo-k381191cb]
 theo: Który ruch zapewni królowi bezpieczeństwo?
@@ -11247,8 +11250,8 @@ theo: Który ruch zapewni królowi bezpieczeństwo?
 [theo-kcf0a0d15]
 theo: Król stoi za swoimi pionkami. Tym samym ruchem wieża zbliża się do gry.
 
-[theo-kcb85e70e]
-theo: Pamiętaj: Sprawdź ataki na wybrane skrzydło
+[theo-k56e62a5d]
+theo: Pamiętaj: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [theo-k022e3d1e]
 zeigt: Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
@@ -11258,8 +11261,8 @@ theo: Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć i 
 zeigt: Stąd skoczek kontroluje dwa pola centralne. Z a3 lub h3 nie sięgałby żadnego.
 theo: Stąd skoczek kontroluje dwa pola centralne. Z A trzy lub H trzy nie sięgałby żadnego.
 
-[theo-k2fbcabc0]
-theo: Pamiętaj: Na brzegu możliwe są widełki
+[theo-ke6fd715a]
+theo: Pamiętaj: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [theo-k3c1edc98]
 theo: Prawie nie ma już figur. Poprowadź króla do przodu.
@@ -11267,8 +11270,8 @@ theo: Prawie nie ma już figur. Poprowadź króla do przodu.
 [theo-k8d0a3525]
 theo: Król już pomaga i może eskortować pionka. Czarne nie mają figur, by go zamatować.
 
-[theo-k24bac02c]
-theo: Pamiętaj: Uważaj na mat ciężkimi figurami
+[theo-ke58f6c9b]
+theo: Pamiętaj: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [theo-k6d3c01b6]
 theo: Król stoi na brzegu. Zamatuj go jednym ruchem.
@@ -11277,8 +11280,8 @@ theo: Król stoi na brzegu. Zamatuj go jednym ruchem.
 zeigt: Wieża daje szacha na ósmej linii. Twój król na g6 pilnuje g7 i h7. Nie ma dokąd uciec.
 theo: Wieża daje szacha na ósmej linii. Twój król na G sześć pilnuje G siedem i H siedem. Nie ma dokąd uciec.
 
-[theo-k1e64022a]
-theo: Pamiętaj: Unikaj pata
+[theo-kca8a29b4]
+theo: Pamiętaj: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [theo-k1e5d46f2]
 theo: Najpierw sprawdź wszystkie szachy. Który daje mata?
@@ -11287,8 +11290,8 @@ theo: Najpierw sprawdź wszystkie szachy. Który daje mata?
 zeigt: Hetman bije na f7 i daje mata. Broni go goniec z c4, więc król nie może bić.
 theo: Hetman bije na F siedem i daje mata. Broni go goniec z C cztery, więc król nie może bić.
 
-[theo-k5ea549a3]
-theo: Pamiętaj: Cichy ruch może wygrać
+[theo-k399275c0]
+theo: Pamiętaj: Czasem wygrywa też zupełnie cichy ruch.
 
 [theo-ke4543e95]
 zeigt: Białe zbiły na d5. Odbij pionka od razu.
@@ -11298,8 +11301,8 @@ theo: Białe zbiły na D pięć. Odbij pionka od razu.
 zeigt: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Sc3 hetman musi znów się ruszyć.
 theo: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Skoczek C trzy hetman musi znów się ruszyć.
 
-[theo-k4e0c4567]
-theo: Pamiętaj: Uważaj na ruch pośredni
+[theo-k504126de]
+theo: Pamiętaj: Ruch pośredni może zmienić całe obliczenie.
 
 [theo-k7f8ced03]
 theo: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
@@ -11307,8 +11310,8 @@ theo: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
 [theo-k1a31f63f]
 theo: Skoczek jest w grze. Porusza się powoli, więc warto zacząć wcześnie.
 
-[theo-ke5ba08dd]
-theo: Pamiętaj: Goniec może mieć pilną groźbę
+[theo-k5cdc349f]
+theo: Pamiętaj: Jeśli twój goniec czymś grozi, może ruszyć pierwszy.
 
 [theo-kd6ddb84a]
 theo: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
@@ -11316,8 +11319,8 @@ theo: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
 [theo-k1eff11fd]
 theo: W grze jest o jedną figurę więcej. Pionki się nie cofają, więc każdy ich ruch wymaga dobrego powodu.
 
-[theo-k80dde2f6]
-theo: Pamiętaj: Gambit może je uzasadniać
+[theo-k3289618b]
+theo: Pamiętaj: W niektórych debiutach wczesny ruch pionem należy do planu.
 
 [theo-k271704f6]
 zeigt: Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
@@ -11326,8 +11329,8 @@ theo: Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejscu.
 [theo-k04d9641c]
 theo: Pomaga kolejna figura. Trzy pionki przed królem trzymają się razem i nie zostawiają luki.
 
-[theo-kfc1f05b4]
-theo: Pamiętaj: W razie potrzeby zrób furtkę
+[theo-ka94ece43]
+theo: Pamiętaj: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [theo-ka4f6ed4b]
 theo: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
@@ -11335,8 +11338,8 @@ theo: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
 [theo-k80fe25a6]
 theo: Wieże bronią się teraz nawzajem. Każda może zająć linię w centrum.
 
-[theo-k66aaee42]
-theo: Pamiętaj: Odpowiedz na pilne groźby
+[theo-k9b5a9772]
+theo: Pamiętaj: Jeśli przeciwnik czymś grozi, najpierw zajmij się tym.
 
 [theo-k44323e3d]
 theo: Ustaw wieżę na linii bez pionków.
@@ -11344,8 +11347,8 @@ theo: Ustaw wieżę na linii bez pionków.
 [theo-k8a1b78bf]
 theo: Żaden pionek nie blokuje wieży. Działa teraz w głąb pozycji przeciwnika.
 
-[theo-k167933ca]
-theo: Pamiętaj: Półotwarta linia może dać cel
+[theo-kc88eebc3]
+theo: Pamiętaj: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [theo-kb354a647]
 theo: Masz o skoczka więcej. Wymień teraz wieże.
@@ -11353,8 +11356,8 @@ theo: Masz o skoczka więcej. Wymień teraz wieże.
 [theo-k1b05602a]
 theo: Czarne odbijają, wieże znikają, a skoczek zostaje. Im mniej figur, tym więcej znaczy.
 
-[theo-k2833f206]
-theo: Pamiętaj: Unikaj remisowej końcówki
+[theo-k0fc7094b]
+theo: Pamiętaj: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [theo-k4a5c3b06]
 zeigt: Ustaw skoczka tak, by bronił pola h2.
@@ -11364,8 +11367,8 @@ theo: Ustaw skoczka tak, by bronił pola H dwa.
 zeigt: Z f3 skoczek pilnuje h2. Po krótkiej roszadzie chroni tam króla.
 theo: Z F trzy skoczek pilnuje H dwa. Po krótkiej roszadzie chroni tam króla.
 
-[theo-kcfb479f3]
-theo: Pamiętaj: Związany skoczek może nie móc bić
+[theo-k19c7b479]
+theo: Pamiętaj: Jeśli skoczek jest związany, tak naprawdę nie broni pionka.
 
 [theo-k6f0bd8bc]
 theo: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
@@ -11373,8 +11376,8 @@ theo: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
 [theo-k740dfe17]
 theo: Twój pionek awansował. Czarny król był za daleko, by go zatrzymać.
 
-[theo-k4a737f8a]
-theo: Pamiętaj: Oblicz blokady i wyścigi
+[theo-k95dec6cf]
+theo: Pamiętaj: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [theo-k783ac5ac]
 zeigt: Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
@@ -11384,92 +11387,92 @@ theo: Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
 zeigt: Król stoi w kwadracie b4, e4, e1, b1. Jeśli pionek ruszy, dogonisz go na czas.
 theo: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pionek ruszy, dogonisz go na czas.
 
-[theo-k1665ac64]
-theo: Pamiętaj: Uwzględnij podwójny ruch i przeszkody
+[theo-k99b54494]
+theo: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [theo-k1a507f60]
 theo: Sprawdź groźbę przeciwnika
 
-[theo-k853676b3]
-theo: Związanie może ją zatrzymać
+[theo-kccf811ff]
+theo: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [theo-k567592eb]
 theo: Sprawdź niebronione figury
 
-[theo-k51c93372]
-theo: Mogą być bezpieczne
+[theo-k12bffd7d]
+theo: Niebroniona figura nie zawsze jest zagrożona.
 
 [theo-k4d1a0a27]
 theo: Sprawdź ruchy wymuszające
 
-[theo-k64e719aa]
-theo: Cichy ruch może wygrać
+[theo-k2b52acbf]
+theo: Czasem wygrywa też zupełnie cichy ruch.
 
 [theo-k24616f66]
 theo: Zrób wczesną roszadę
 
-[theo-k2ad7957d]
-theo: Sprawdź ataki na wybrane skrzydło
+[theo-k8717f2ac]
+theo: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [theo-k1161a91e]
 theo: Policz całą wymianę
 
-[theo-k91cee14c]
-theo: Uważaj na ruch pośredni
+[theo-keda971d5]
+theo: Ruch pośredni może zmienić całe obliczenie.
 
 [theo-kdd08c446]
 theo: Centralizuj skoczki
 
-[theo-kbd7fe5ef]
-theo: Na brzegu możliwe są widełki
+[theo-kb4e2e847]
+theo: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [theo-kc100f65e]
 theo: Zachowaj osłonę pionową
 
-[theo-k77efca65]
-theo: W razie potrzeby zrób furtkę
+[theo-k0cf7adf4]
+theo: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [theo-k1e680191]
 theo: Aktywizuj króla w końcówce
 
-[theo-k4c17e5bd]
-theo: Uważaj na mat ciężkimi figurami
+[theo-kfae226bc]
+theo: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [theo-kd5c5a59b]
 theo: Stosuj regułę kwadratu
 
-[theo-ke0bee1bb]
-theo: Uwzględnij podwójny ruch i przeszkody
+[theo-kcdc5de97]
+theo: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [theo-kc60ea9d5]
 theo: Zepchnij króla na brzeg
 
-[theo-k637279b5]
-theo: Unikaj pata
+[theo-k5dadb89d]
+theo: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [theo-k933a5d56]
 theo: Wieże na otwarte linie
 
-[theo-k48309be9]
-theo: Półotwarta linia może dać cel
+[theo-k914e4e8a]
+theo: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [theo-k2ac70583]
 theo: Pchaj wolne piony
 
-[theo-k28e5eff5]
-theo: Oblicz blokady i wyścigi
+[theo-k3eab6cf0]
+theo: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [theo-k67a3e331]
 theo: Kontroluj centrum
 
-[theo-k83ae23ac]
-theo: Liczy się nacisk z daleka
+[theo-k98b27433]
+theo: Figury mogą naciskać na centrum także z daleka.
 
 [theo-k766f7c41]
 theo: Upraszczaj z przewagą
 
-[theo-kf31a17d9]
-theo: Unikaj remisowej końcówki
+[theo-kceba1b30]
+theo: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [theo-kc6e66641]
 theo: Niedoczas
@@ -11829,9 +11832,9 @@ theo: Włoska: Włoscy mistrzowie XVI i XVII wieku – przede wszystkim Gioachin
 zeigt: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z d3 (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 theo: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z D trzy (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 
-[theo-k36d02ba0]
-zeigt: Czarne: Odpowiedź 3…Gc5 nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
-theo: Czarne: Odpowiedź Goniec C pięć nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
+[theo-k44ce8b13]
+zeigt: Czarne: 3…Gc5 nazywa się Giuoco Piano; jeśli czarne zagrają 3…Sf6, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
+theo: Czarne: Goniec C pięć nazywa się Giuoco Piano; jeśli czarne zagrają Skoczek F sześć, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
 
 [theo-k309ee05d]
 theo: Gambit pochodzi od włoskiego „gambetto” – podstawić komuś nogę. Chodzi o to: oferujesz materiał, by dostać coś innego (czas, centrum, atak).
@@ -11854,8 +11857,8 @@ theo: Motyw: Podwójny szach. Dwie figury dają szacha naraz. Pomaga tylko ruch 
 [theo-k9ddedbc4]
 theo: Motyw: Widełki. Jedna figura atakuje dwa cele naraz. Często uratować można tylko jeden.
 
-[theo-kb7a442e0]
-theo: Motyw: Przeszycie. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
+[theo-kec1f915d]
+theo: Motyw: Szpila. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
 
 [theo-k71a01883]
 theo: Motyw: Związanie. Figura nie może spokojnie odejść, bo za nią stoi coś cenniejszego.
@@ -11922,9 +11925,9 @@ fridolin: Białe odbijają. Skoczek stoi mocno w centrum.
 zeigt: Rozwój z atakiem na e4 – białe muszą bronić pionka.
 fridolin: Rozwój z atakiem na E cztery – białe muszą bronić pionka.
 
-[fridolin-kf3dd3afa]
-zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
-fridolin: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
+[fridolin-ka8aa85db]
+zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
+fridolin: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
 
 [fridolin-kca7de708]
 zeigt: Słynny ruch Najdorfa. Odbiera skoczkowi i gońcowi pole b5, przygotowuje …b5 (kontratak na skrzydle hetmańskim) i zostawia otwarte, czy później przyjdzie …e5 czy …e6.
@@ -11938,9 +11941,9 @@ fridolin: Atak angielski: goniec broni D cztery. Plan to F trzy, Hetman D dwa, d
 zeigt: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole d5 staje się dziurą, a pionek d6 – zacofany. To podstawowy konflikt tego wariantu.
 fridolin: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole D pięć staje się dziurą, a pionek D sześć – zacofany. To podstawowy konflikt tego wariantu.
 
-[fridolin-k621ae26e]
-zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 zostałby po prostu zbity.)
-fridolin: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć zostałby po prostu zbity.)
+[fridolin-ke8c8ab7f]
+zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 wymieniłby go goniec z c8.)
+fridolin: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć wymieniłby go goniec z C osiem.)
 
 [fridolin-k1b04dd06]
 zeigt: Czarne rozwijają gońca dokładnie tam, gdzie pilnuje dziury d5. Zapamiętaj: kto kontroluje d5, ten kontroluje ten wariant.
@@ -11953,9 +11956,9 @@ fridolin: Wszechstronny ruch: wspiera E cztery, zapobiega Skoczek G cztery (atak
 [fridolin-k0072a735]
 fridolin: Rozwój i przygotowanie roszady.
 
-[fridolin-ke7f5e405]
-zeigt: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Gh6.
-fridolin: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Goniec H sześć.
+[fridolin-k1c9af574]
+zeigt: Hetman broni gońca e3 i otwiera drogę do długiej roszady.
+fridolin: Hetman broni gońca E trzy i otwiera drogę do długiej roszady.
 
 [fridolin-kc245fda5]
 fridolin: Czarny król idzie w bezpieczne miejsce – na skrzydło królewskie.
@@ -12089,9 +12092,9 @@ fridolin: Wieża idzie na linię e: wspiera E cztery i późniejsze D cztery. Po
 zeigt: Ważny ruch profilaktyczny: czarne tworzą gońcowi c5 pole odwrotu a7. Bez a6 białe mogłyby przegonić gońca ruchem b4 lub d4 i zyskać tempo.
 fridolin: Ważny ruch profilaktyczny: czarne tworzą gońcowi C pięć pole odwrotu A siedem. Bez A sześć białe mogłyby przegonić gońca ruchem B cztery lub D cztery i zyskać tempo.
 
-[fridolin-k5e080b93]
-zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 jest bezpieczny przed …d5 i …Sa5, ale dalej celuje w f7.
-fridolin: Białe też na wszelki wypadek cofają gońca. Na B trzy jest bezpieczny przed D pięć i Skoczek A pięć, ale dalej celuje w F siedem.
+[fridolin-ka8ffe580]
+zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 dalej celuje w f7. Po …Sa5 ma dzięki c3 pole c2.
+fridolin: Białe też na wszelki wypadek cofają gońca. Na B trzy dalej celuje w F siedem. Po Skoczek A pięć ma dzięki C trzy pole C dwa.
 
 [fridolin-kae5cbb95]
 zeigt: Goniec schodzi z linii ognia d4 i b4, ale zostaje na swojej przekątnej w stronę f2. Bardzo typowe: goniec na b3 przeciw gońcowi na a7.
@@ -12121,9 +12124,9 @@ fridolin: Czarne odmawiają i mocno wspierają D pięć. Wada: goniec C osiem je
 zeigt: Białe zwiększają nacisk na d5.
 fridolin: Białe zwiększają nacisk na D pięć.
 
-[fridolin-kc90bca32]
-zeigt: Czarne drugi raz bronią d5 i jednocześnie się rozwijają.
-fridolin: Czarne drugi raz bronią D pięć i jednocześnie się rozwijają.
+[fridolin-k00f0f27d]
+zeigt: Czarne jeszcze raz bronią d5 i jednocześnie się rozwijają.
+fridolin: Czarne jeszcze raz bronią D pięć i jednocześnie się rozwijają.
 
 [fridolin-kd3bd679e]
 zeigt: Goniec wiąże skoczka f6 z hetmanem. Przez to skoczek broni d5 tylko częściowo – pośredni nacisk na d5.
@@ -12143,8 +12146,9 @@ fridolin: Rozwój, kontrola nad E pięć.
 [fridolin-k1e928951]
 fridolin: Czarne stawiają gońcowi pytanie: wymienić się czy wycofać? Jednocześnie król dostaje „okienko” przed późniejszymi matami na ostatniej linii.
 
-[fridolin-kc2780f37]
-fridolin: Białe utrzymują związanie.
+[fridolin-k0437014f]
+zeigt: Białe zachowują gońca i nacisk na f6.
+fridolin: Białe zachowują gońca i nacisk na F sześć.
 
 [fridolin-k9727ab18]
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
@@ -12426,8 +12430,8 @@ fridolin: Odsłonięty król
 [fridolin-k6fcfca7f]
 fridolin: Plan debiutowy
 
-[fridolin-kb3e8def9]
-fridolin: Wieżówka
+[fridolin-ke82a4a9d]
+fridolin: Wieża i wolny pion
 
 [fridolin-k7f4ff9ce]
 fridolin: Ofiara
@@ -12459,8 +12463,8 @@ fridolin: Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie st
 [fridolin-ka5df16e5]
 fridolin: Twoja figura jest w grze. Na turnieju dotkniętą figurą trzeba zagrać, więc zdecyduj, zanim po nią sięgniesz.
 
-[fridolin-k72dbec0d]
-fridolin: Pamiętaj: Zapowiedz poprawienie figury
+[fridolin-k0783c7f5]
+fridolin: Pamiętaj: Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej.
 
 [fridolin-k3c8408e9]
 zeigt: Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
@@ -12470,8 +12474,8 @@ fridolin: Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery,
 zeigt: Widzisz groźbę na e5. Twój ruch broni pionka albo sam atakuje e4.
 fridolin: Widzisz groźbę na E pięć. Twój ruch broni pionka albo sam atakuje E cztery.
 
-[fridolin-kf26ae6df]
-fridolin: Pamiętaj: Związanie może ją zatrzymać
+[fridolin-kd3a3a793]
+fridolin: Pamiętaj: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [fridolin-k1cb75a94]
 zeigt: Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
@@ -12481,8 +12485,8 @@ fridolin: Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest
 zeigt: Nikt nie broni pionka e5. Twój hetman go zdobywa i jednocześnie daje szacha.
 fridolin: Nikt nie broni pionka E pięć. Twój hetman go zdobywa i jednocześnie daje szacha.
 
-[fridolin-k9a347116]
-fridolin: Pamiętaj: Mogą być bezpieczne
+[fridolin-k46362f01]
+fridolin: Pamiętaj: Niebroniona figura nie zawsze jest zagrożona.
 
 [fridolin-k10170067]
 zeigt: Zaatakuj pionka na d5 własnym pionkiem.
@@ -12492,8 +12496,8 @@ fridolin: Zaatakuj pionka na D pięć własnym pionkiem.
 zeigt: Twój pionek atakuje d5. Czarne muszą teraz zająć się centrum.
 fridolin: Twój pionek atakuje D pięć. Czarne muszą teraz zająć się centrum.
 
-[fridolin-k2ff00a50]
-fridolin: Pamiętaj: Liczy się nacisk z daleka
+[fridolin-kff5c2eff]
+fridolin: Pamiętaj: Figury mogą naciskać na centrum także z daleka.
 
 [fridolin-ked503ef2]
 fridolin: Wprowadź do gry kolejną lekką figurę w stronę centrum.
@@ -12501,8 +12505,8 @@ fridolin: Wprowadź do gry kolejną lekką figurę w stronę centrum.
 [fridolin-kafcfde70]
 fridolin: Masz już dwie figury w grze. Atak jedną figurą łatwo odeprzeć.
 
-[fridolin-k8c3b20e5]
-fridolin: Pamiętaj: Wykorzystaj natychmiastową wygraną
+[fridolin-kd92fe0c7]
+fridolin: Pamiętaj: Jeśli możesz od razu coś zyskać, zrób to.
 
 [fridolin-kd502c318]
 zeigt: Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
@@ -12511,8 +12515,8 @@ fridolin: Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę
 [fridolin-k1f6f93c9]
 fridolin: Masz teraz rozwinięte dwie figury. Drugi ruch skoczkiem pozbawiłby cię tego postępu.
 
-[fridolin-k000bbb9f]
-fridolin: Pamiętaj: Uratuj atakowaną figurę
+[fridolin-kc4b503a6]
+fridolin: Pamiętaj: Jeśli figura jest atakowana, może ruszyć się jeszcze raz.
 
 [fridolin-k3bc6c10b]
 zeigt: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
@@ -12522,8 +12526,8 @@ fridolin: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D czt
 zeigt: Tutaj ani d4, ani Sf3, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 fridolin: Tutaj ani D cztery, ani Skoczek F trzy, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 
-[fridolin-kc9f2929f]
-fridolin: Pamiętaj: Odbicie w obronie skandynawskiej
+[fridolin-k5ba19573]
+fridolin: Pamiętaj: W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku.
 
 [fridolin-ka36ba686]
 fridolin: Który ruch zapewni królowi bezpieczeństwo?
@@ -12531,8 +12535,8 @@ fridolin: Który ruch zapewni królowi bezpieczeństwo?
 [fridolin-kb47a7530]
 fridolin: Król stoi za swoimi pionkami. Tym samym ruchem wieża zbliża się do gry.
 
-[fridolin-k0f3d8231]
-fridolin: Pamiętaj: Sprawdź ataki na wybrane skrzydło
+[fridolin-k8aca86e8]
+fridolin: Pamiętaj: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [fridolin-k0da9bbb7]
 zeigt: Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
@@ -12542,8 +12546,8 @@ fridolin: Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pię�
 zeigt: Stąd skoczek kontroluje dwa pola centralne. Z a3 lub h3 nie sięgałby żadnego.
 fridolin: Stąd skoczek kontroluje dwa pola centralne. Z A trzy lub H trzy nie sięgałby żadnego.
 
-[fridolin-k496127f3]
-fridolin: Pamiętaj: Na brzegu możliwe są widełki
+[fridolin-k41f95a43]
+fridolin: Pamiętaj: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [fridolin-k896123f3]
 fridolin: Prawie nie ma już figur. Poprowadź króla do przodu.
@@ -12551,8 +12555,8 @@ fridolin: Prawie nie ma już figur. Poprowadź króla do przodu.
 [fridolin-k9bfa4288]
 fridolin: Król już pomaga i może eskortować pionka. Czarne nie mają figur, by go zamatować.
 
-[fridolin-ke3b6d399]
-fridolin: Pamiętaj: Uważaj na mat ciężkimi figurami
+[fridolin-kfb884308]
+fridolin: Pamiętaj: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [fridolin-kdc9bc5ff]
 fridolin: Król stoi na brzegu. Zamatuj go jednym ruchem.
@@ -12561,8 +12565,8 @@ fridolin: Król stoi na brzegu. Zamatuj go jednym ruchem.
 zeigt: Wieża daje szacha na ósmej linii. Twój król na g6 pilnuje g7 i h7. Nie ma dokąd uciec.
 fridolin: Wieża daje szacha na ósmej linii. Twój król na G sześć pilnuje G siedem i H siedem. Nie ma dokąd uciec.
 
-[fridolin-k89899c89]
-fridolin: Pamiętaj: Unikaj pata
+[fridolin-k6c663281]
+fridolin: Pamiętaj: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [fridolin-k2f203757]
 fridolin: Najpierw sprawdź wszystkie szachy. Który daje mata?
@@ -12571,8 +12575,8 @@ fridolin: Najpierw sprawdź wszystkie szachy. Który daje mata?
 zeigt: Hetman bije na f7 i daje mata. Broni go goniec z c4, więc król nie może bić.
 fridolin: Hetman bije na F siedem i daje mata. Broni go goniec z C cztery, więc król nie może bić.
 
-[fridolin-k50d49bce]
-fridolin: Pamiętaj: Cichy ruch może wygrać
+[fridolin-k9d71432b]
+fridolin: Pamiętaj: Czasem wygrywa też zupełnie cichy ruch.
 
 [fridolin-kc55728fc]
 zeigt: Białe zbiły na d5. Odbij pionka od razu.
@@ -12582,8 +12586,8 @@ fridolin: Białe zbiły na D pięć. Odbij pionka od razu.
 zeigt: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Sc3 hetman musi znów się ruszyć.
 fridolin: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Skoczek C trzy hetman musi znów się ruszyć.
 
-[fridolin-k060e28a0]
-fridolin: Pamiętaj: Uważaj na ruch pośredni
+[fridolin-k2e3f2681]
+fridolin: Pamiętaj: Ruch pośredni może zmienić całe obliczenie.
 
 [fridolin-ka5fa6eba]
 fridolin: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
@@ -12591,8 +12595,8 @@ fridolin: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
 [fridolin-k397e83ae]
 fridolin: Skoczek jest w grze. Porusza się powoli, więc warto zacząć wcześnie.
 
-[fridolin-k916dcc60]
-fridolin: Pamiętaj: Goniec może mieć pilną groźbę
+[fridolin-k66aa574c]
+fridolin: Pamiętaj: Jeśli twój goniec czymś grozi, może ruszyć pierwszy.
 
 [fridolin-k5a84e6fd]
 fridolin: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
@@ -12600,8 +12604,8 @@ fridolin: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
 [fridolin-k0e77b5d8]
 fridolin: W grze jest o jedną figurę więcej. Pionki się nie cofają, więc każdy ich ruch wymaga dobrego powodu.
 
-[fridolin-kba0ae4cd]
-fridolin: Pamiętaj: Gambit może je uzasadniać
+[fridolin-k94f73aa4]
+fridolin: Pamiętaj: W niektórych debiutach wczesny ruch pionem należy do planu.
 
 [fridolin-k8f11ccd5]
 zeigt: Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
@@ -12610,8 +12614,8 @@ fridolin: Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miej
 [fridolin-kd83dda0d]
 fridolin: Pomaga kolejna figura. Trzy pionki przed królem trzymają się razem i nie zostawiają luki.
 
-[fridolin-kc5ef5a21]
-fridolin: Pamiętaj: W razie potrzeby zrób furtkę
+[fridolin-kb7c67070]
+fridolin: Pamiętaj: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [fridolin-kcbdb6da4]
 fridolin: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
@@ -12619,8 +12623,8 @@ fridolin: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej li
 [fridolin-k898d1521]
 fridolin: Wieże bronią się teraz nawzajem. Każda może zająć linię w centrum.
 
-[fridolin-kc9ec1dd3]
-fridolin: Pamiętaj: Odpowiedz na pilne groźby
+[fridolin-k119d6c5d]
+fridolin: Pamiętaj: Jeśli przeciwnik czymś grozi, najpierw zajmij się tym.
 
 [fridolin-k408c4e9a]
 fridolin: Ustaw wieżę na linii bez pionków.
@@ -12628,8 +12632,8 @@ fridolin: Ustaw wieżę na linii bez pionków.
 [fridolin-k77a4757a]
 fridolin: Żaden pionek nie blokuje wieży. Działa teraz w głąb pozycji przeciwnika.
 
-[fridolin-k4f3784ad]
-fridolin: Pamiętaj: Półotwarta linia może dać cel
+[fridolin-k5a7e627e]
+fridolin: Pamiętaj: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [fridolin-kf8f1b81e]
 fridolin: Masz o skoczka więcej. Wymień teraz wieże.
@@ -12637,8 +12641,8 @@ fridolin: Masz o skoczka więcej. Wymień teraz wieże.
 [fridolin-k16cf4c5f]
 fridolin: Czarne odbijają, wieże znikają, a skoczek zostaje. Im mniej figur, tym więcej znaczy.
 
-[fridolin-kda186ead]
-fridolin: Pamiętaj: Unikaj remisowej końcówki
+[fridolin-k4551094c]
+fridolin: Pamiętaj: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [fridolin-kbf701d4b]
 zeigt: Ustaw skoczka tak, by bronił pola h2.
@@ -12648,8 +12652,8 @@ fridolin: Ustaw skoczka tak, by bronił pola H dwa.
 zeigt: Z f3 skoczek pilnuje h2. Po krótkiej roszadzie chroni tam króla.
 fridolin: Z F trzy skoczek pilnuje H dwa. Po krótkiej roszadzie chroni tam króla.
 
-[fridolin-k617a12e0]
-fridolin: Pamiętaj: Związany skoczek może nie móc bić
+[fridolin-kea13023c]
+fridolin: Pamiętaj: Jeśli skoczek jest związany, tak naprawdę nie broni pionka.
 
 [fridolin-k09a23e31]
 fridolin: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
@@ -12657,8 +12661,8 @@ fridolin: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
 [fridolin-kc722571a]
 fridolin: Twój pionek awansował. Czarny król był za daleko, by go zatrzymać.
 
-[fridolin-k4f04d271]
-fridolin: Pamiętaj: Oblicz blokady i wyścigi
+[fridolin-k71172c3c]
+fridolin: Pamiętaj: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [fridolin-kf3f8938d]
 zeigt: Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
@@ -12668,92 +12672,92 @@ fridolin: Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
 zeigt: Król stoi w kwadracie b4, e4, e1, b1. Jeśli pionek ruszy, dogonisz go na czas.
 fridolin: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pionek ruszy, dogonisz go na czas.
 
-[fridolin-ked27493f]
-fridolin: Pamiętaj: Uwzględnij podwójny ruch i przeszkody
+[fridolin-kc6e9dd0b]
+fridolin: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [fridolin-k6ba29c09]
 fridolin: Sprawdź groźbę przeciwnika
 
-[fridolin-kd206e8fa]
-fridolin: Związanie może ją zatrzymać
+[fridolin-kc5bec546]
+fridolin: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [fridolin-k9e898872]
 fridolin: Sprawdź niebronione figury
 
-[fridolin-k0eda6483]
-fridolin: Mogą być bezpieczne
+[fridolin-kfeae9352]
+fridolin: Niebroniona figura nie zawsze jest zagrożona.
 
 [fridolin-kfb84b386]
 fridolin: Sprawdź ruchy wymuszające
 
-[fridolin-k37c8d011]
-fridolin: Cichy ruch może wygrać
+[fridolin-k4046bd6a]
+fridolin: Czasem wygrywa też zupełnie cichy ruch.
 
 [fridolin-k7449fb87]
 fridolin: Zrób wczesną roszadę
 
-[fridolin-k94f57944]
-fridolin: Sprawdź ataki na wybrane skrzydło
+[fridolin-ke50eca6b]
+fridolin: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [fridolin-kad72e551]
 fridolin: Policz całą wymianę
 
-[fridolin-k1b921179]
-fridolin: Uważaj na ruch pośredni
+[fridolin-k63c5cf94]
+fridolin: Ruch pośredni może zmienić całe obliczenie.
 
 [fridolin-kef6ed4c3]
 fridolin: Centralizuj skoczki
 
-[fridolin-kfd9c6aba]
-fridolin: Na brzegu możliwe są widełki
+[fridolin-k0cc275e4]
+fridolin: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [fridolin-k38f57f29]
 fridolin: Zachowaj osłonę pionową
 
-[fridolin-k922acd22]
-fridolin: W razie potrzeby zrób furtkę
+[fridolin-k2b257bbd]
+fridolin: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [fridolin-k417e256c]
 fridolin: Aktywizuj króla w końcówce
 
-[fridolin-k0ae700ee]
-fridolin: Uważaj na mat ciężkimi figurami
+[fridolin-k3d1514e9]
+fridolin: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [fridolin-k98a2e028]
 fridolin: Stosuj regułę kwadratu
 
-[fridolin-kf16e5b5e]
-fridolin: Uwzględnij podwójny ruch i przeszkody
+[fridolin-kfccc44d6]
+fridolin: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [fridolin-k4bda33c2]
 fridolin: Zepchnij króla na brzeg
 
-[fridolin-k9e7333bc]
-fridolin: Unikaj pata
+[fridolin-ke27cd882]
+fridolin: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [fridolin-kc33c9f6b]
 fridolin: Wieże na otwarte linie
 
-[fridolin-kfe27f828]
-fridolin: Półotwarta linia może dać cel
+[fridolin-k31266cc5]
+fridolin: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [fridolin-k20138812]
 fridolin: Pchaj wolne piony
 
-[fridolin-kfaf2294c]
-fridolin: Oblicz blokady i wyścigi
+[fridolin-k8c337c7d]
+fridolin: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [fridolin-k119c35bc]
 fridolin: Kontroluj centrum
 
-[fridolin-kd905972b]
-fridolin: Liczy się nacisk z daleka
+[fridolin-k7f4cd758]
+fridolin: Figury mogą naciskać na centrum także z daleka.
 
 [fridolin-kc0ae71c2]
 fridolin: Upraszczaj z przewagą
 
-[fridolin-k4bd89fb0]
-fridolin: Unikaj remisowej końcówki
+[fridolin-k9ccfe429]
+fridolin: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [fridolin-k09c3d6a0]
 fridolin: Niedoczas
@@ -13113,9 +13117,9 @@ fridolin: Włoska: Włoscy mistrzowie XVI i XVII wieku – przede wszystkim Gioa
 zeigt: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z d3 (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 fridolin: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z D trzy (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 
-[fridolin-k0050d203]
-zeigt: Czarne: Odpowiedź 3…Gc5 nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
-fridolin: Czarne: Odpowiedź Goniec C pięć nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
+[fridolin-k333fbfc2]
+zeigt: Czarne: 3…Gc5 nazywa się Giuoco Piano; jeśli czarne zagrają 3…Sf6, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
+fridolin: Czarne: Goniec C pięć nazywa się Giuoco Piano; jeśli czarne zagrają Skoczek F sześć, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
 
 [fridolin-kd5ebc938]
 fridolin: Gambit pochodzi od włoskiego „gambetto” – podstawić komuś nogę. Chodzi o to: oferujesz materiał, by dostać coś innego (czas, centrum, atak).
@@ -13138,8 +13142,8 @@ fridolin: Motyw: Podwójny szach. Dwie figury dają szacha naraz. Pomaga tylko r
 [fridolin-k5ca9fd79]
 fridolin: Motyw: Widełki. Jedna figura atakuje dwa cele naraz. Często uratować można tylko jeden.
 
-[fridolin-k0beb86d5]
-fridolin: Motyw: Przeszycie. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
+[fridolin-ke5d612dc]
+fridolin: Motyw: Szpila. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
 
 [fridolin-k582973c8]
 fridolin: Motyw: Związanie. Figura nie może spokojnie odejść, bo za nią stoi coś cenniejszego.
@@ -13206,9 +13210,9 @@ irina: Białe odbijają. Skoczek stoi mocno w centrum.
 zeigt: Rozwój z atakiem na e4 – białe muszą bronić pionka.
 irina: Rozwój z atakiem na E cztery – białe muszą bronić pionka.
 
-[irina-kf1b77b72]
-zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
-irina: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już cztery figury w centrum.
+[irina-k36fd81b3]
+zeigt: Białe bronią e4 i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
+irina: Białe bronią E cztery i jednocześnie się rozwijają. Białe mają już w grze oba skoczki, czarne tylko jednego.
 
 [irina-k385180f0]
 zeigt: Słynny ruch Najdorfa. Odbiera skoczkowi i gońcowi pole b5, przygotowuje …b5 (kontratak na skrzydle hetmańskim) i zostawia otwarte, czy później przyjdzie …e5 czy …e6.
@@ -13222,9 +13226,9 @@ irina: Atak angielski: goniec broni D cztery. Plan to F trzy, Hetman D dwa, dłu
 zeigt: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole d5 staje się dziurą, a pionek d6 – zacofany. To podstawowy konflikt tego wariantu.
 irina: Czarne z tempem przeganiają skoczka i zyskują przestrzeń. Cena: pole D pięć staje się dziurą, a pionek D sześć – zacofany. To podstawowy konflikt tego wariantu.
 
-[irina-k064f4e96]
-zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 zostałby po prostu zbity.)
-irina: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć zostałby po prostu zbity.)
+[irina-ke58fcff7]
+zeigt: Skoczek się cofa. Na b3 jest bezpieczny i kontroluje c5 i d4. (Na f5 wymieniłby go goniec z c8.)
+irina: Skoczek się cofa. Na B trzy jest bezpieczny i kontroluje C pięć i D cztery. (Na F pięć wymieniłby go goniec z C osiem.)
 
 [irina-kd185cfce]
 zeigt: Czarne rozwijają gońca dokładnie tam, gdzie pilnuje dziury d5. Zapamiętaj: kto kontroluje d5, ten kontroluje ten wariant.
@@ -13237,9 +13241,9 @@ irina: Wszechstronny ruch: wspiera E cztery, zapobiega Skoczek G cztery (atak na
 [irina-ka9a136cd]
 irina: Rozwój i przygotowanie roszady.
 
-[irina-kbe6e896d]
-zeigt: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Gh6.
-irina: Hetman łączy figury, przygotowuje długą roszadę i może później naciskać przez Goniec H sześć.
+[irina-k9b4210cc]
+zeigt: Hetman broni gońca e3 i otwiera drogę do długiej roszady.
+irina: Hetman broni gońca E trzy i otwiera drogę do długiej roszady.
 
 [irina-k58402e1d]
 irina: Czarny król idzie w bezpieczne miejsce – na skrzydło królewskie.
@@ -13373,9 +13377,9 @@ irina: Wieża idzie na linię e: wspiera E cztery i późniejsze D cztery. Poza 
 zeigt: Ważny ruch profilaktyczny: czarne tworzą gońcowi c5 pole odwrotu a7. Bez a6 białe mogłyby przegonić gońca ruchem b4 lub d4 i zyskać tempo.
 irina: Ważny ruch profilaktyczny: czarne tworzą gońcowi C pięć pole odwrotu A siedem. Bez A sześć białe mogłyby przegonić gońca ruchem B cztery lub D cztery i zyskać tempo.
 
-[irina-k2cf4129b]
-zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 jest bezpieczny przed …d5 i …Sa5, ale dalej celuje w f7.
-irina: Białe też na wszelki wypadek cofają gońca. Na B trzy jest bezpieczny przed D pięć i Skoczek A pięć, ale dalej celuje w F siedem.
+[irina-k6ca58928]
+zeigt: Białe też na wszelki wypadek cofają gońca. Na b3 dalej celuje w f7. Po …Sa5 ma dzięki c3 pole c2.
+irina: Białe też na wszelki wypadek cofają gońca. Na B trzy dalej celuje w F siedem. Po Skoczek A pięć ma dzięki C trzy pole C dwa.
 
 [irina-k27a88ead]
 zeigt: Goniec schodzi z linii ognia d4 i b4, ale zostaje na swojej przekątnej w stronę f2. Bardzo typowe: goniec na b3 przeciw gońcowi na a7.
@@ -13405,9 +13409,9 @@ irina: Czarne odmawiają i mocno wspierają D pięć. Wada: goniec C osiem jest 
 zeigt: Białe zwiększają nacisk na d5.
 irina: Białe zwiększają nacisk na D pięć.
 
-[irina-k1589072a]
-zeigt: Czarne drugi raz bronią d5 i jednocześnie się rozwijają.
-irina: Czarne drugi raz bronią D pięć i jednocześnie się rozwijają.
+[irina-kf2b9a5b5]
+zeigt: Czarne jeszcze raz bronią d5 i jednocześnie się rozwijają.
+irina: Czarne jeszcze raz bronią D pięć i jednocześnie się rozwijają.
 
 [irina-kee986b56]
 zeigt: Goniec wiąże skoczka f6 z hetmanem. Przez to skoczek broni d5 tylko częściowo – pośredni nacisk na d5.
@@ -13427,8 +13431,9 @@ irina: Rozwój, kontrola nad E pięć.
 [irina-k8441d769]
 irina: Czarne stawiają gońcowi pytanie: wymienić się czy wycofać? Jednocześnie król dostaje „okienko” przed późniejszymi matami na ostatniej linii.
 
-[irina-ke7907c8f]
-irina: Białe utrzymują związanie.
+[irina-k94832577]
+zeigt: Białe zachowują gońca i nacisk na f6.
+irina: Białe zachowują gońca i nacisk na F sześć.
 
 [irina-ke93f7d70]
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
@@ -13710,8 +13715,8 @@ irina: Odsłonięty król
 [irina-k6e8828a7]
 irina: Plan debiutowy
 
-[irina-k021b5a81]
-irina: Wieżówka
+[irina-k6e009485]
+irina: Wieża i wolny pion
 
 [irina-k53139e26]
 irina: Ofiara
@@ -13743,8 +13748,8 @@ irina: Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie stawi
 [irina-k51cc55ed]
 irina: Twoja figura jest w grze. Na turnieju dotkniętą figurą trzeba zagrać, więc zdecyduj, zanim po nią sięgniesz.
 
-[irina-kf11de925]
-irina: Pamiętaj: Zapowiedz poprawienie figury
+[irina-k0e0853ad]
+irina: Pamiętaj: Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej.
 
 [irina-k3d838dd1]
 zeigt: Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
@@ -13754,8 +13759,8 @@ irina: Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, ni
 zeigt: Widzisz groźbę na e5. Twój ruch broni pionka albo sam atakuje e4.
 irina: Widzisz groźbę na E pięć. Twój ruch broni pionka albo sam atakuje E cztery.
 
-[irina-kd610ac77]
-irina: Pamiętaj: Związanie może ją zatrzymać
+[irina-ke151415b]
+irina: Pamiętaj: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [irina-k00f72bdc]
 zeigt: Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
@@ -13765,8 +13770,8 @@ irina: Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest ni
 zeigt: Nikt nie broni pionka e5. Twój hetman go zdobywa i jednocześnie daje szacha.
 irina: Nikt nie broni pionka E pięć. Twój hetman go zdobywa i jednocześnie daje szacha.
 
-[irina-k756b832e]
-irina: Pamiętaj: Mogą być bezpieczne
+[irina-kde616769]
+irina: Pamiętaj: Niebroniona figura nie zawsze jest zagrożona.
 
 [irina-kaa6a81cf]
 zeigt: Zaatakuj pionka na d5 własnym pionkiem.
@@ -13776,8 +13781,8 @@ irina: Zaatakuj pionka na D pięć własnym pionkiem.
 zeigt: Twój pionek atakuje d5. Czarne muszą teraz zająć się centrum.
 irina: Twój pionek atakuje D pięć. Czarne muszą teraz zająć się centrum.
 
-[irina-k69417328]
-irina: Pamiętaj: Liczy się nacisk z daleka
+[irina-k88b04637]
+irina: Pamiętaj: Figury mogą naciskać na centrum także z daleka.
 
 [irina-kf85e907a]
 irina: Wprowadź do gry kolejną lekką figurę w stronę centrum.
@@ -13785,8 +13790,8 @@ irina: Wprowadź do gry kolejną lekką figurę w stronę centrum.
 [irina-k0e189648]
 irina: Masz już dwie figury w grze. Atak jedną figurą łatwo odeprzeć.
 
-[irina-ka6b8eb7d]
-irina: Pamiętaj: Wykorzystaj natychmiastową wygraną
+[irina-k8b9c344f]
+irina: Pamiętaj: Jeśli możesz od razu coś zyskać, zrób to.
 
 [irina-k389207b0]
 zeigt: Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
@@ -13795,8 +13800,8 @@ irina: Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w 
 [irina-kfe941e11]
 irina: Masz teraz rozwinięte dwie figury. Drugi ruch skoczkiem pozbawiłby cię tego postępu.
 
-[irina-kf963aa47]
-irina: Pamiętaj: Uratuj atakowaną figurę
+[irina-k626386ce]
+irina: Pamiętaj: Jeśli figura jest atakowana, może ruszyć się jeszcze raz.
 
 [irina-k620a6d53]
 zeigt: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
@@ -13806,8 +13811,8 @@ irina: Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D cztery
 zeigt: Tutaj ani d4, ani Sf3, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 irina: Tutaj ani D cztery, ani Skoczek F trzy, ani goniec nie trafiają w hetmana. Gdyby znów musiał uciekać, zabrakłoby ci ruchu na rozwój.
 
-[irina-k7ad26797]
-irina: Pamiętaj: Odbicie w obronie skandynawskiej
+[irina-k64642dab]
+irina: Pamiętaj: W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku.
 
 [irina-kf3782fde]
 irina: Który ruch zapewni królowi bezpieczeństwo?
@@ -13815,8 +13820,8 @@ irina: Który ruch zapewni królowi bezpieczeństwo?
 [irina-k2fb42a38]
 irina: Król stoi za swoimi pionkami. Tym samym ruchem wieża zbliża się do gry.
 
-[irina-k263e82d9]
-irina: Pamiętaj: Sprawdź ataki na wybrane skrzydło
+[irina-kd1058200]
+irina: Pamiętaj: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [irina-k634eaf8f]
 zeigt: Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
@@ -13826,8 +13831,8 @@ irina: Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć i
 zeigt: Stąd skoczek kontroluje dwa pola centralne. Z a3 lub h3 nie sięgałby żadnego.
 irina: Stąd skoczek kontroluje dwa pola centralne. Z A trzy lub H trzy nie sięgałby żadnego.
 
-[irina-k2488371b]
-irina: Pamiętaj: Na brzegu możliwe są widełki
+[irina-k437e2c0b]
+irina: Pamiętaj: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [irina-k294fdbdb]
 irina: Prawie nie ma już figur. Poprowadź króla do przodu.
@@ -13835,8 +13840,8 @@ irina: Prawie nie ma już figur. Poprowadź króla do przodu.
 [irina-kbeafe710]
 irina: Król już pomaga i może eskortować pionka. Czarne nie mają figur, by go zamatować.
 
-[irina-k29dcd051]
-irina: Pamiętaj: Uważaj na mat ciężkimi figurami
+[irina-k2a455040]
+irina: Pamiętaj: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [irina-k0db7b2e7]
 irina: Król stoi na brzegu. Zamatuj go jednym ruchem.
@@ -13845,8 +13850,8 @@ irina: Król stoi na brzegu. Zamatuj go jednym ruchem.
 zeigt: Wieża daje szacha na ósmej linii. Twój król na g6 pilnuje g7 i h7. Nie ma dokąd uciec.
 irina: Wieża daje szacha na ósmej linii. Twój król na G sześć pilnuje G siedem i H siedem. Nie ma dokąd uciec.
 
-[irina-kee3ac771]
-irina: Pamiętaj: Unikaj pata
+[irina-k8eb9ad99]
+irina: Pamiętaj: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [irina-k59119d2f]
 irina: Najpierw sprawdź wszystkie szachy. Który daje mata?
@@ -13855,8 +13860,8 @@ irina: Najpierw sprawdź wszystkie szachy. Który daje mata?
 zeigt: Hetman bije na f7 i daje mata. Broni go goniec z c4, więc król nie może bić.
 irina: Hetman bije na F siedem i daje mata. Broni go goniec z C cztery, więc król nie może bić.
 
-[irina-kb40ae846]
-irina: Pamiętaj: Cichy ruch może wygrać
+[irina-kbc250f63]
+irina: Pamiętaj: Czasem wygrywa też zupełnie cichy ruch.
 
 [irina-k83295004]
 zeigt: Białe zbiły na d5. Odbij pionka od razu.
@@ -13866,8 +13871,8 @@ irina: Białe zbiły na D pięć. Odbij pionka od razu.
 zeigt: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Sc3 hetman musi znów się ruszyć.
 irina: Każda strona straciła pionka, materiał jest równy. Licz dalej: po Skoczek C trzy hetman musi znów się ruszyć.
 
-[irina-kffef00c8]
-irina: Pamiętaj: Uważaj na ruch pośredni
+[irina-k2189a349]
+irina: Pamiętaj: Ruch pośredni może zmienić całe obliczenie.
 
 [irina-k260b4d32]
 irina: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
@@ -13875,8 +13880,8 @@ irina: Którego skoczka rozwiniesz, nie stawiając go na brzegu?
 [irina-ke2e692b6]
 irina: Skoczek jest w grze. Porusza się powoli, więc warto zacząć wcześnie.
 
-[irina-k699d41b8]
-irina: Pamiętaj: Goniec może mieć pilną groźbę
+[irina-kd484ce84]
+irina: Pamiętaj: Jeśli twój goniec czymś grozi, może ruszyć pierwszy.
 
 [irina-k90659e05]
 irina: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
@@ -13884,8 +13889,8 @@ irina: Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
 [irina-k81d47980]
 irina: W grze jest o jedną figurę więcej. Pionki się nie cofają, więc każdy ich ruch wymaga dobrego powodu.
 
-[irina-k022c4385]
-irina: Pamiętaj: Gambit może je uzasadniać
+[irina-k854bd2bc]
+irina: Pamiętaj: W niektórych debiutach wczesny ruch pionem należy do planu.
 
 [irina-kee01d7ed]
 zeigt: Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
@@ -13894,8 +13899,8 @@ irina: Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejscu
 [irina-k99c3da05]
 irina: Pomaga kolejna figura. Trzy pionki przed królem trzymają się razem i nie zostawiają luki.
 
-[irina-kb3933f59]
-irina: Pamiętaj: W razie potrzeby zrób furtkę
+[irina-kc5d91f38]
+irina: Pamiętaj: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [irina-k3cb1a79c]
 irina: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
@@ -13903,8 +13908,8 @@ irina: Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii
 [irina-k3a7a03f9]
 irina: Wieże bronią się teraz nawzajem. Każda może zająć linię w centrum.
 
-[irina-kb150f09b]
-irina: Pamiętaj: Odpowiedz na pilne groźby
+[irina-kb5dc94e5]
+irina: Pamiętaj: Jeśli przeciwnik czymś grozi, najpierw zajmij się tym.
 
 [irina-kc2bef6c2]
 irina: Ustaw wieżę na linii bez pionków.
@@ -13912,8 +13917,8 @@ irina: Ustaw wieżę na linii bez pionków.
 [irina-kaff28822]
 irina: Żaden pionek nie blokuje wieży. Działa teraz w głąb pozycji przeciwnika.
 
-[irina-kc8c71c05]
-irina: Pamiętaj: Półotwarta linia może dać cel
+[irina-k5de53e06]
+irina: Pamiętaj: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [irina-k284c67c6]
 irina: Masz o skoczka więcej. Wymień teraz wieże.
@@ -13921,8 +13926,8 @@ irina: Masz o skoczka więcej. Wymień teraz wieże.
 [irina-k9857b257]
 irina: Czarne odbijają, wieże znikają, a skoczek zostaje. Im mniej figur, tym więcej znaczy.
 
-[irina-k68b99d55]
-irina: Pamiętaj: Unikaj remisowej końcówki
+[irina-kea577ff4]
+irina: Pamiętaj: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [irina-k5e888d23]
 zeigt: Ustaw skoczka tak, by bronił pola h2.
@@ -13932,8 +13937,8 @@ irina: Ustaw skoczka tak, by bronił pola H dwa.
 zeigt: Z f3 skoczek pilnuje h2. Po krótkiej roszadzie chroni tam króla.
 irina: Z F trzy skoczek pilnuje H dwa. Po krótkiej roszadzie chroni tam króla.
 
-[irina-kb8fe3928]
-irina: Pamiętaj: Związany skoczek może nie móc bić
+[irina-k1547dbb4]
+irina: Pamiętaj: Jeśli skoczek jest związany, tak naprawdę nie broni pionka.
 
 [irina-kff4970f9]
 irina: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
@@ -13941,8 +13946,8 @@ irina: Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
 [irina-k48e09742]
 irina: Twój pionek awansował. Czarny król był za daleko, by go zatrzymać.
 
-[irina-k373b7ce9]
-irina: Pamiętaj: Oblicz blokady i wyścigi
+[irina-kfa46a6d4]
+irina: Pamiętaj: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [irina-k47ed88f5]
 zeigt: Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
@@ -13952,92 +13957,92 @@ irina: Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
 zeigt: Król stoi w kwadracie b4, e4, e1, b1. Jeśli pionek ruszy, dogonisz go na czas.
 irina: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pionek ruszy, dogonisz go na czas.
 
-[irina-k5cbe2957]
-irina: Pamiętaj: Uwzględnij podwójny ruch i przeszkody
+[irina-k0051d9a3]
+irina: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [irina-k17669be1]
 irina: Sprawdź groźbę przeciwnika
 
-[irina-kd47337f2]
-irina: Związanie może ją zatrzymać
+[irina-k0745e3ee]
+irina: Czasem to tylko wygląda na atak, bo figura jest związana.
 
 [irina-ke645047a]
 irina: Sprawdź niebronione figury
 
-[irina-k678ea7db]
-irina: Mogą być bezpieczne
+[irina-k59e09d9a]
+irina: Niebroniona figura nie zawsze jest zagrożona.
 
 [irina-k26315e9e]
 irina: Sprawdź ruchy wymuszające
 
-[irina-kde759a09]
-irina: Cichy ruch może wygrać
+[irina-k3b2e4ac2]
+irina: Czasem wygrywa też zupełnie cichy ruch.
 
 [irina-k2659a38f]
 irina: Zrób wczesną roszadę
 
-[irina-k6efd712c]
-irina: Sprawdź ataki na wybrane skrzydło
+[irina-ke3b929c3]
+irina: Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane.
 
 [irina-kf69888f9]
 irina: Policz całą wymianę
 
-[irina-k85d37261]
-irina: Uważaj na ruch pośredni
+[irina-kaa9549bc]
+irina: Ruch pośredni może zmienić całe obliczenie.
 
 [irina-k84301bcb]
 irina: Centralizuj skoczki
 
-[irina-k2a44dde2]
-irina: Na brzegu możliwe są widełki
+[irina-ka96a712c]
+irina: Na brzegu skoczek jest dobry, jeśli czymś tam grozi.
 
 [irina-k19a8e741]
 irina: Zachowaj osłonę pionową
 
-[irina-k5759121a]
-irina: W razie potrzeby zrób furtkę
+[irina-kd6451125]
+irina: Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki.
 
 [irina-kb3711b24]
 irina: Aktywizuj króla w końcówce
 
-[irina-k299d7b66]
-irina: Uważaj na mat ciężkimi figurami
+[irina-ka78e4d41]
+irina: Dopóki na szachownicy są hetmany lub wieże, uważaj na mata.
 
 [irina-kbe32c2a0]
 irina: Stosuj regułę kwadratu
 
-[irina-k03a2fc16]
-irina: Uwzględnij podwójny ruch i przeszkody
+[irina-kf77aafee]
+irina: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
 
 [irina-k85b7204a]
 irina: Zepchnij króla na brzeg
 
-[irina-keef5c0c4]
-irina: Unikaj pata
+[irina-kb5bb9e9a]
+irina: Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach.
 
 [irina-k15781bd3]
 irina: Wieże na otwarte linie
 
-[irina-ke61bb740]
-irina: Półotwarta linia może dać cel
+[irina-k60369fad]
+irina: Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży.
 
 [irina-ke8ec0c6a]
 irina: Pchaj wolne piony
 
-[irina-k1c3ccdc4]
-irina: Oblicz blokady i wyścigi
+[irina-kace92b55]
+irina: Najpierw policz, czy przeciwnik nie jest szybszy.
 
 [irina-kcb102a44]
 irina: Kontroluj centrum
 
-[irina-k019db0e3]
-irina: Liczy się nacisk z daleka
+[irina-k677f00f0]
+irina: Figury mogą naciskać na centrum także z daleka.
 
 [irina-kc0c6c2aa]
 irina: Upraszczaj z przewagą
 
-[irina-kcb5c70b8]
-irina: Unikaj remisowej końcówki
+[irina-k51c380d1]
+irina: Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem.
 
 [irina-kc4887328]
 irina: Niedoczas
@@ -14381,9 +14386,9 @@ irina: Włoska: Włoscy mistrzowie XVI i XVII wieku – przede wszystkim Gioachi
 zeigt: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z d3 (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 irina: Giuoco Piano to po włosku „spokojna gra”. Szczególnie spokojna forma z D trzy (jak tutaj) nazywa się Giuoco Pianissimo – „bardzo spokojna gra”.
 
-[irina-k0fbf2ceb]
-zeigt: Czarne: Odpowiedź 3…Gc5 nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
-irina: Czarne: Odpowiedź Goniec C pięć nie ma własnej nazwy. To po prostu klasyczna odpowiedź w partii włoskiej. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
+[irina-k4ff5e35a]
+zeigt: Czarne: 3…Gc5 nazywa się Giuoco Piano; jeśli czarne zagrają 3…Sf6, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po 1.e4 e5 to „debiuty otwarte”.
+irina: Czarne: Goniec C pięć nazywa się Giuoco Piano; jeśli czarne zagrają Skoczek F sześć, jest to obrona dwóch skoczków. Ogólna nazwa wszystkich partii po E cztery E pięć to „debiuty otwarte”.
 
 [irina-k3c93e600]
 irina: Gambit pochodzi od włoskiego „gambetto” – podstawić komuś nogę. Chodzi o to: oferujesz materiał, by dostać coś innego (czas, centrum, atak).
@@ -14406,8 +14411,8 @@ irina: Motyw: Podwójny szach. Dwie figury dają szacha naraz. Pomaga tylko ruch
 [irina-k2b4e5ea1]
 irina: Motyw: Widełki. Jedna figura atakuje dwa cele naraz. Często uratować można tylko jeden.
 
-[irina-ka63bc23d]
-irina: Motyw: Przeszycie. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
+[irina-k80d70c94]
+irina: Motyw: Szpila. Cenniejsza figura stoi z przodu i musi odejść. Wtedy ginie figura za nią.
 
 [irina-k4b9ea170]
 irina: Motyw: Związanie. Figura nie może spokojnie odejść, bo za nią stoi coś cenniejszego.

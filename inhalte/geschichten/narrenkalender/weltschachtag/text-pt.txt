@@ -7,16 +7,16 @@ TITEL
 Visita da torre
 
 GESCHICHTE
-No Dia mundial do xadrez, uma carruagem para em frente à taberna. Dela sai o Turmalin, o mestre da torre negra. «Uma vez por ano», diz ele, «jogo contra quem se atrever.» A Irina já está ao teu lado.
+No Dia mundial do xadrez, uma carruagem para na frente da taverna. Dela sai o Turmalin, o mestre da torre negra. «Uma vez por ano», diz ele, «jogo contra quem se atrever.» A Irina já está ao seu lado.
 
 AUFTRAG
-Dois mates em dois para aquecer. Contra o Turmalin precisas da cabeça fresca.
+Dois mates em dois para aquecer. Contra o Turmalin você precisa da cabeça fresca.
 
 KNOPF
 Resolver dois desafios
 
 DANACH
-A Irina acena uma vez. Chega.
+A Irina acena uma vez. Basta.
 
 --------------- ABSCHNITT 2 ---------------
 
@@ -24,22 +24,22 @@ TITEL
 A simultânea da aldeia
 
 GESCHICHTE
-O Turmalin joga em doze tabuleiros ao mesmo tempo. No teu fica um pouco mais.
+O Turmalin joga em doze tabuleiros ao mesmo tempo. No seu ele fica um pouco mais.
 
 AUFTRAG
-Joga contra o Turmalin. Não tens de ganhar – mas dá tudo.
+Jogue contra o Turmalin. Você não precisa ganhar – mas dê tudo.
 
 DANACH
-O Turmalin aperta-te a mão. «Até ao próximo ano.» Recebes o autocolante do Dia mundial do xadrez.
+O Turmalin aperta a sua mão. «Até o ano que vem.» Você recebe o adesivo do Dia mundial do xadrez.
 
 DANACH BEI NIEDERLAGE
-O Turmalin aperta-te a mão na mesma. «Atreveste-te. Até ao próximo ano.» Recebes o autocolante do Dia mundial do xadrez.
+O Turmalin aperta a sua mão mesmo assim. «Você se atreveu. Até o ano que vem.» Você recebe o adesivo do Dia mundial do xadrez.
 
 GEGNER AM ANFANG
 No Dia mundial do xadrez todos jogam contra todos. Até contra mim.
 
 GEGNER GEWINNT
-Bem jogado. Outra vez para o ano?
+Bem jogado. De novo no ano que vem?
 
 GEGNER VERLIERT
 Notável. Verdadeiramente notável.

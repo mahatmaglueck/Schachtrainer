@@ -8070,9 +8070,9 @@ gustav: Les Blancs reprennent. Le cavalier est fort au centre.
 zeigt: Développement avec attaque sur e4 – les Blancs doivent protéger le pion.
 gustav: Développement avec attaque sur E quatre – les Blancs doivent protéger le pion.
 
-[gustav-k79967547]
-zeigt: Les Blancs protègent e4 tout en se développant. Ils ont déjà quatre pièces au centre.
-gustav: Les Blancs protègent E quatre tout en se développant. Ils ont déjà quatre pièces au centre.
+[gustav-k16f9dec7]
+zeigt: Les Blancs protègent e4 tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
+gustav: Les Blancs protègent E quatre tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
 
 [gustav-k1681cfd3]
 zeigt: Le fameux coup Najdorf. Il prive le cavalier et le fou de la case b5, prépare …b5 (contre-attaque à l’aile dame) et laisse ouvert si …e5 ou …e6 viendra plus tard.
@@ -8086,9 +8086,9 @@ gustav: Attaque anglaise : le fou protège D quatre. Le plan : F trois, Dame D d
 zeigt: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case d5 devient un trou et le pion d6 est arriéré. C’est le conflit de base de cette variante.
 gustav: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case D cinq devient un trou et le pion D six est arriéré. C’est le conflit de base de cette variante.
 
-[gustav-ka64ef72e]
-zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, il serait simplement pris.)
-gustav: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, il serait simplement pris.)
+[gustav-kdddc6d24]
+zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, le fou c8 l’échangerait.)
+gustav: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, le fou C huit l’échangerait.)
 
 [gustav-k20db4137]
 zeigt: Les Noirs développent le fou exactement là où il surveille le trou d5. Retiens : qui contrôle d5 contrôle cette variante.
@@ -8101,9 +8101,9 @@ gustav: Un coup polyvalent : soutient E quatre, empêche Cavalier G quatre (atta
 [gustav-k884590f6]
 gustav: Développement et préparation du roque.
 
-[gustav-kbf85733d]
-zeigt: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fh6.
-gustav: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fou H six.
+[gustav-k33d6dca1]
+zeigt: La dame protège le fou e3 et ouvre la voie au grand roque.
+gustav: La dame protège le fou E trois et ouvre la voie au grand roque.
 
 [gustav-k1d669b44]
 gustav: Le roi noir se met à l’abri – à l’aile roi.
@@ -8237,9 +8237,9 @@ gustav: La tour va sur la colonne e : elle soutient E quatre et la future pouss�
 zeigt: Un coup prophylactique important : les Noirs créent la case de retraite a7 pour le fou c5. Sans a6, les Blancs pourraient chasser le fou avec b4 ou d4 et gagner du temps.
 gustav: Un coup prophylactique important : les Noirs créent la case de retraite A sept pour le fou C cinq. Sans A six, les Blancs pourraient chasser le fou avec B quatre ou D quatre et gagner du temps.
 
-[gustav-k44e40b82]
-zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il est à l’abri de …d5 et …Ca5, mais vise toujours f7.
-gustav: Les Blancs replient aussi leur fou par précaution. En B trois, il est à l’abri de D cinq et Cavalier A cinq, mais vise toujours F sept.
+[gustav-kf7176ddd]
+zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il vise toujours f7. Après …Ca5, il dispose de la case c2 grâce à c3.
+gustav: Les Blancs replient aussi leur fou par précaution. En B trois, il vise toujours F sept. Après Cavalier A cinq, il dispose de la case C deux grâce à C trois.
 
 [gustav-kaeae61d7]
 zeigt: Le fou sort de la ligne de tir de d4 et b4, mais reste sur sa diagonale vers f2. Très typique : fou en b3 contre fou en a7.
@@ -8269,9 +8269,9 @@ gustav: Les Noirs refusent et soutiennent fermement D cinq. Inconvénient : le f
 zeigt: Les Blancs augmentent la pression sur d5.
 gustav: Les Blancs augmentent la pression sur D cinq.
 
-[gustav-ka5d66eda]
-zeigt: Les Noirs protègent d5 une deuxième fois tout en se développant.
-gustav: Les Noirs protègent D cinq une deuxième fois tout en se développant.
+[gustav-k51be4753]
+zeigt: Les Noirs protègent encore d5 tout en se développant.
+gustav: Les Noirs protègent encore D cinq tout en se développant.
 
 [gustav-k95e2d172]
 zeigt: Le fou cloue le cavalier f6 sur la dame. Ainsi le cavalier ne protège d5 que partiellement – pression indirecte sur d5.
@@ -8291,8 +8291,9 @@ gustav: Développement, contrôle de E cinq.
 [gustav-ka03b2738]
 gustav: Les Noirs posent la question au fou : échanger ou reculer ? En même temps, le roi obtient une case de fuite contre les futurs mats du couloir.
 
-[gustav-k6c382997]
-gustav: Les Blancs maintiennent le clouage.
+[gustav-k941150ee]
+zeigt: Les Blancs gardent le fou et la pression sur f6.
+gustav: Les Blancs gardent le fou et la pression sur F six.
 
 [gustav-k8078c2cb]
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
@@ -8574,8 +8575,8 @@ gustav: Roi exposé
 [gustav-k67b68b7c]
 gustav: Plan d’ouverture
 
-[gustav-k9f4df5b4]
-gustav: Finale de tours
+[gustav-k8ae096f5]
+gustav: Tour et pion passé
 
 [gustav-kc37f5128]
 gustav: Sacrifice
@@ -8607,8 +8608,8 @@ gustav: Décide d’abord de tête. Quelle pièce mineure développes-tu sans la
 [gustav-k9eec1769]
 gustav: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[gustav-kedabc430]
-gustav: À noter : Annonce le déplacement pour ajuster
+[gustav-k87a74061]
+gustav: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
 
 [gustav-k8cbceefc]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -8618,8 +8619,8 @@ gustav: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre s
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 gustav: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[gustav-kf19b975e]
-gustav: À noter : Un clouage peut la bloquer
+[gustav-kdf1b0417]
+gustav: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [gustav-k3eddfc37]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -8629,8 +8630,8 @@ gustav: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 gustav: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[gustav-k55eb996d]
-gustav: À noter : Elles peuvent être en sécurité
+[gustav-kd6d8e5c0]
+gustav: À noter : Une pièce sans défense n’est pas toujours en danger.
 
 [gustav-k416974cc]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -8640,8 +8641,8 @@ gustav: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 gustav: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[gustav-kc1f9dbfc]
-gustav: À noter : La pression à distance compte
+[gustav-k37d19008]
+gustav: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [gustav-kcc5200bb]
 gustav: Mets en jeu une autre pièce mineure vers le centre.
@@ -8649,8 +8650,8 @@ gustav: Mets en jeu une autre pièce mineure vers le centre.
 [gustav-kbb9ea44a]
 gustav: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[gustav-k2176e735]
-gustav: À noter : Saisis un gain immédiat
+[gustav-kf24ae3b3]
+gustav: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [gustav-k335c5fa3]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -8659,8 +8660,8 @@ gustav: Ton cavalier est déjà bien placé en F trois. Développe une autre pi�
 [gustav-k10d2c749]
 gustav: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[gustav-kf83bff03]
-gustav: À noter : Sauve une pièce attaquée
+[gustav-k274d941e]
+gustav: À noter : Si la pièce est attaquée, elle peut rejouer.
 
 [gustav-ked33d969]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -8670,8 +8671,8 @@ gustav: Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 gustav: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[gustav-k722949c8]
-gustav: À noter : Reprise scandinave
+[gustav-ke1bc1dd2]
+gustav: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [gustav-ka969354a]
 gustav: Quel coup met ton roi en sécurité ?
@@ -8679,8 +8680,8 @@ gustav: Quel coup met ton roi en sécurité ?
 [gustav-k30f962f7]
 gustav: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[gustav-kc74e0b70]
-gustav: À noter : Vérifie les attaques à l’arrivée
+[gustav-k5fedc313]
+gustav: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [gustav-kb3f4a1ca]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -8690,8 +8691,8 @@ gustav: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq 
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 gustav: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[gustav-kdf5f266d]
-gustav: À noter : Une fourchette est possible au bord
+[gustav-k837027a1]
+gustav: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [gustav-k25da8474]
 gustav: Il ne reste presque plus de pièces. Avance ton roi.
@@ -8699,8 +8700,8 @@ gustav: Il ne reste presque plus de pièces. Avance ton roi.
 [gustav-k570a4abf]
 gustav: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[gustav-k239dca3a]
-gustav: À noter : Attention au mat par pièces lourdes
+[gustav-k8494a4b5]
+gustav: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
 
 [gustav-k0f5a1e73]
 gustav: Le roi est au bord. Mate-le en un coup.
@@ -8709,8 +8710,8 @@ gustav: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 gustav: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[gustav-kc6ef7d50]
-gustav: À noter : Évite le pat
+[gustav-kad76ac78]
+gustav: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [gustav-kc658df7a]
 gustav: Examine d’abord tous les échecs. Lequel mate ?
@@ -8719,8 +8720,8 @@ gustav: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 gustav: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[gustav-k9398cdec]
-gustav: À noter : Un coup calme peut gagner
+[gustav-k25b009c7]
+gustav: À noter : Parfois, un coup tout calme gagne aussi.
 
 [gustav-k2ad167da]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -8730,8 +8731,8 @@ gustav: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 gustav: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[gustav-kb7ddab76]
-gustav: À noter : Attention aux coups intermédiaires
+[gustav-kee02ce64]
+gustav: À noter : Un coup intermédiaire peut changer tout le calcul.
 
 [gustav-k0e28f902]
 gustav: Quel cavalier développes-tu sans le mettre au bord ?
@@ -8739,8 +8740,8 @@ gustav: Quel cavalier développes-tu sans le mettre au bord ?
 [gustav-k4d437fc1]
 gustav: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[gustav-kbd064db6]
-gustav: À noter : Un fou peut créer une menace urgente
+[gustav-k4d816357]
+gustav: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [gustav-kcbaebb78]
 gustav: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -8748,8 +8749,8 @@ gustav: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [gustav-k4db000ee]
 gustav: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[gustav-ka7cb74e8]
-gustav: À noter : Un gambit peut les justifier
+[gustav-k42de5072]
+gustav: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [gustav-k302335c5]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -8758,8 +8759,8 @@ gustav: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pa
 [gustav-kb538dc66]
 gustav: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[gustav-kccd82bc9]
-gustav: À noter : Crée une case de fuite si nécessaire
+[gustav-k31df9192]
+gustav: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [gustav-kde67137b]
 gustav: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -8767,8 +8768,8 @@ gustav: Une pièce sépare encore tes tours. Fais-la quitter la première rangé
 [gustav-k38768031]
 gustav: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[gustav-k07a42289]
-gustav: À noter : Réponds aux menaces urgentes
+[gustav-ka6438629]
+gustav: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [gustav-k9fca6a02]
 gustav: Place ta tour sur une colonne sans pion.
@@ -8776,8 +8777,8 @@ gustav: Place ta tour sur une colonne sans pion.
 [gustav-k841a79d5]
 gustav: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[gustav-k8a52509a]
-gustav: À noter : Une colonne semi-ouverte peut offrir une cible
+[gustav-k10a0f961]
+gustav: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [gustav-k086edeb3]
 gustav: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -8785,8 +8786,8 @@ gustav: Tu as un cavalier de plus. Échange maintenant les tours.
 [gustav-kee2becd8]
 gustav: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[gustav-k2ba46507]
-gustav: À noter : Évite une finale nulle
+[gustav-ka6d8e075]
+gustav: À noter : N’échange pas vers une finale qui n’est que nulle.
 
 [gustav-ka4aeccca]
 zeigt: Place un cavalier qui défend la case h2.
@@ -8796,8 +8797,8 @@ gustav: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 gustav: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[gustav-kc3433709]
-gustav: À noter : Cloué, il ne peut parfois pas prendre
+[gustav-k34ef8192]
+gustav: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [gustav-kbd9a9d98]
 gustav: Il manque une case à ton pion passé. Mène-le au but.
@@ -8805,8 +8806,8 @@ gustav: Il manque une case à ton pion passé. Mène-le au but.
 [gustav-kc105f37d]
 gustav: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[gustav-k7be0de90]
-gustav: À noter : Calcule les blocages et les courses
+[gustav-k58ae531f]
+gustav: À noter : Compte d’abord si ton adversaire est plus rapide.
 
 [gustav-kd38cfe83]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -8816,92 +8817,92 @@ gustav: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 gustav: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[gustav-k1e7e5439]
-gustav: À noter : Compte les doubles pas et les obstacles
+[gustav-k7005983b]
+gustav: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [gustav-k0bef363a]
 gustav: Vérifie la menace adverse
 
-[gustav-k2d3ed901]
-gustav: Un clouage peut la bloquer
+[gustav-ke6a37756]
+gustav: Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [gustav-kcef828b1]
 gustav: Repère les pièces sans défense
 
-[gustav-k895a2bb4]
-gustav: Elles peuvent être en sécurité
+[gustav-k6258baab]
+gustav: Une pièce sans défense n’est pas toujours en danger.
 
 [gustav-ka7fb4ba3]
 gustav: Vérifie les coups forcés
 
-[gustav-k3f4c7651]
-gustav: Un coup calme peut gagner
+[gustav-kc554cc0c]
+gustav: Parfois, un coup tout calme gagne aussi.
 
 [gustav-ke4df3ca6]
 gustav: Roque tôt
 
-[gustav-kd961f4e5]
-gustav: Vérifie les attaques à l’arrivée
+[gustav-kc6d84468]
+gustav: Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [gustav-k07772337]
 gustav: Calcule tout l’échange
 
-[gustav-kc7d96503]
-gustav: Attention aux coups intermédiaires
+[gustav-k158d53e1]
+gustav: Un coup intermédiaire peut changer tout le calcul.
 
 [gustav-k856fe4f9]
 gustav: Centralise les cavaliers
 
-[gustav-kb89c46a8]
-gustav: Une fourchette est possible au bord
+[gustav-k25b1f27c]
+gustav: Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [gustav-k89e1492e]
 gustav: Garde le bouclier de pions
 
-[gustav-k1849df26]
-gustav: Crée une case de fuite si nécessaire
+[gustav-kf0c1e223]
+gustav: Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [gustav-ka4eb9b64]
 gustav: Active le roi en finale
 
-[gustav-k854d74cd]
-gustav: Attention au mat par pièces lourdes
+[gustav-k2a76eefe]
+gustav: Tant qu’il reste des dames ou des tours, attention au mat.
 
 [gustav-ka75f7b23]
 gustav: Utilise la règle du carré
 
-[gustav-kae45648c]
-gustav: Compte les doubles pas et les obstacles
+[gustav-k94720a94]
+gustav: Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [gustav-k0c895843]
 gustav: Repousse le roi au bord
 
-[gustav-kd9b803a5]
-gustav: Évite le pat
+[gustav-k7fb1b2a9]
+gustav: Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [gustav-k723010da]
 gustav: Tours sur colonnes ouvertes
 
-[gustav-k3fe75685]
-gustav: Une colonne semi-ouverte peut offrir une cible
+[gustav-kba803d14]
+gustav: Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [gustav-ka1abfb6e]
 gustav: Avance les pions passés
 
-[gustav-k62f1cf7d]
-gustav: Calcule les blocages et les courses
+[gustav-k6193b952]
+gustav: Compte d’abord si ton adversaire est plus rapide.
 
 [gustav-k9c8dbbed]
 gustav: Contrôle le centre
 
-[gustav-kbba21d37]
-gustav: La pression à distance compte
+[gustav-kb4765ab5]
+gustav: Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [gustav-k0ec17bbc]
 gustav: Simplifie avec l’avantage
 
-[gustav-ke7cbb5a6]
-gustav: Évite une finale nulle
+[gustav-k63160eb8]
+gustav: N’échange pas vers une finale qui n’est que nulle.
 
 [gustav-ka71eb91c]
 gustav: Zeitnot
@@ -9261,9 +9262,9 @@ gustav: Italienne : Des maîtres italiens des XVIe et XVIIe siècles – surtout
 zeigt: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec d3 (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 gustav: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec D trois (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 
-[gustav-ka83f4975]
-zeigt: Noirs : La réponse 3…Fc5 n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
-gustav: Noirs : La réponse Fou C cinq n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
+[gustav-k3e340ef3]
+zeigt: Noirs : 3…Fc5 s’appelle Giuoco Piano ; si les Noirs jouent 3…Cf6, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
+gustav: Noirs : Fou C cinq s’appelle Giuoco Piano ; si les Noirs jouent Cavalier F six, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
 
 [gustav-k1a3fcccf]
 gustav: Gambit vient de l’italien « gambetto » – faire un croche-pied. L’idée : on offre du matériel pour obtenir autre chose (temps, centre, attaque).
@@ -9354,9 +9355,9 @@ erna: Les Blancs reprennent. Le cavalier est fort au centre.
 zeigt: Développement avec attaque sur e4 – les Blancs doivent protéger le pion.
 erna: Développement avec attaque sur E quatre – les Blancs doivent protéger le pion.
 
-[erna-k8b9ca2ed]
-zeigt: Les Blancs protègent e4 tout en se développant. Ils ont déjà quatre pièces au centre.
-erna: Les Blancs protègent E quatre tout en se développant. Ils ont déjà quatre pièces au centre.
+[erna-k74fe7a0d]
+zeigt: Les Blancs protègent e4 tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
+erna: Les Blancs protègent E quatre tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
 
 [erna-k5842e2a9]
 zeigt: Le fameux coup Najdorf. Il prive le cavalier et le fou de la case b5, prépare …b5 (contre-attaque à l’aile dame) et laisse ouvert si …e5 ou …e6 viendra plus tard.
@@ -9370,9 +9371,9 @@ erna: Attaque anglaise : le fou protège D quatre. Le plan : F trois, Dame D deu
 zeigt: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case d5 devient un trou et le pion d6 est arriéré. C’est le conflit de base de cette variante.
 erna: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case D cinq devient un trou et le pion D six est arriéré. C’est le conflit de base de cette variante.
 
-[erna-k8e9a7db4]
-zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, il serait simplement pris.)
-erna: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, il serait simplement pris.)
+[erna-k16f63e76]
+zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, le fou c8 l’échangerait.)
+erna: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, le fou C huit l’échangerait.)
 
 [erna-k68d120c9]
 zeigt: Les Noirs développent le fou exactement là où il surveille le trou d5. Retiens : qui contrôle d5 contrôle cette variante.
@@ -9385,9 +9386,9 @@ erna: Un coup polyvalent : soutient E quatre, empêche Cavalier G quatre (attaqu
 [erna-k81c9d1bc]
 erna: Développement et préparation du roque.
 
-[erna-k8b2b30b3]
-zeigt: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fh6.
-erna: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fou H six.
+[erna-k6dfdf39f]
+zeigt: La dame protège le fou e3 et ouvre la voie au grand roque.
+erna: La dame protège le fou E trois et ouvre la voie au grand roque.
 
 [erna-k68a60172]
 erna: Le roi noir se met à l’abri – à l’aile roi.
@@ -9521,9 +9522,9 @@ erna: La tour va sur la colonne e : elle soutient E quatre et la future poussée
 zeigt: Un coup prophylactique important : les Noirs créent la case de retraite a7 pour le fou c5. Sans a6, les Blancs pourraient chasser le fou avec b4 ou d4 et gagner du temps.
 erna: Un coup prophylactique important : les Noirs créent la case de retraite A sept pour le fou C cinq. Sans A six, les Blancs pourraient chasser le fou avec B quatre ou D quatre et gagner du temps.
 
-[erna-k59aaee6c]
-zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il est à l’abri de …d5 et …Ca5, mais vise toujours f7.
-erna: Les Blancs replient aussi leur fou par précaution. En B trois, il est à l’abri de D cinq et Cavalier A cinq, mais vise toujours F sept.
+[erna-k18385487]
+zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il vise toujours f7. Après …Ca5, il dispose de la case c2 grâce à c3.
+erna: Les Blancs replient aussi leur fou par précaution. En B trois, il vise toujours F sept. Après Cavalier A cinq, il dispose de la case C deux grâce à C trois.
 
 [erna-k25bbe4bd]
 zeigt: Le fou sort de la ligne de tir de d4 et b4, mais reste sur sa diagonale vers f2. Très typique : fou en b3 contre fou en a7.
@@ -9553,9 +9554,9 @@ erna: Les Noirs refusent et soutiennent fermement D cinq. Inconvénient : le fou
 zeigt: Les Blancs augmentent la pression sur d5.
 erna: Les Blancs augmentent la pression sur D cinq.
 
-[erna-ka277dc90]
-zeigt: Les Noirs protègent d5 une deuxième fois tout en se développant.
-erna: Les Noirs protègent D cinq une deuxième fois tout en se développant.
+[erna-k7d4e47a5]
+zeigt: Les Noirs protègent encore d5 tout en se développant.
+erna: Les Noirs protègent encore D cinq tout en se développant.
 
 [erna-kb7c7998c]
 zeigt: Le fou cloue le cavalier f6 sur la dame. Ainsi le cavalier ne protège d5 que partiellement – pression indirecte sur d5.
@@ -9575,8 +9576,9 @@ erna: Développement, contrôle de E cinq.
 [erna-k6f622e62]
 erna: Les Noirs posent la question au fou : échanger ou reculer ? En même temps, le roi obtient une case de fuite contre les futurs mats du couloir.
 
-[erna-k95e667d5]
-erna: Les Blancs maintiennent le clouage.
+[erna-k3e8889dc]
+zeigt: Les Blancs gardent le fou et la pression sur f6.
+erna: Les Blancs gardent le fou et la pression sur F six.
 
 [erna-k64af38d1]
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
@@ -9858,8 +9860,8 @@ erna: Roi exposé
 [erna-k62b8f98a]
 erna: Plan d’ouverture
 
-[erna-kcf7e1fea]
-erna: Finale de tours
+[erna-kc16ddd0b]
+erna: Tour et pion passé
 
 [erna-k600fd0e6]
 erna: Sacrifice
@@ -9891,8 +9893,8 @@ erna: Décide d’abord de tête. Quelle pièce mineure développes-tu sans la m
 [erna-k56b35077]
 erna: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[erna-k1ce2e372]
-erna: À noter : Annonce le déplacement pour ajuster
+[erna-k3cde9b43]
+erna: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
 
 [erna-k60ae690a]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -9902,8 +9904,8 @@ erna: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre san
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 erna: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[erna-k00c7dbf8]
-erna: À noter : Un clouage peut la bloquer
+[erna-k50ff4b21]
+erna: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [erna-k5782a0b9]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -9913,8 +9915,8 @@ erna: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 erna: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[erna-k8dfb2a0f]
-erna: À noter : Elles peuvent être en sécurité
+[erna-k8cd8b4e6]
+erna: À noter : Une pièce sans défense n’est pas toujours en danger.
 
 [erna-k4dfdc792]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -9924,8 +9926,8 @@ erna: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 erna: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[erna-k8b3476a6]
-erna: À noter : La pression à distance compte
+[erna-k47a607b6]
+erna: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [erna-k9d7d02c1]
 erna: Mets en jeu une autre pièce mineure vers le centre.
@@ -9933,8 +9935,8 @@ erna: Mets en jeu une autre pièce mineure vers le centre.
 [erna-kfa6fedd8]
 erna: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[erna-kc86fb8f7]
-erna: À noter : Saisis un gain immédiat
+[erna-k27d0d7a9]
+erna: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [erna-kb5cd3765]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -9943,8 +9945,8 @@ erna: Ton cavalier est déjà bien placé en F trois. Développe une autre pièc
 [erna-kc3bc7627]
 erna: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[erna-k45042f41]
-erna: À noter : Sauve une pièce attaquée
+[erna-k9aa26154]
+erna: À noter : Si la pièce est attaquée, elle peut rejouer.
 
 [erna-k7a2799b3]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -9954,8 +9956,8 @@ erna: Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, 
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 erna: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[erna-k3fdd2da6]
-erna: À noter : Reprise scandinave
+[erna-k0e88dd54]
+erna: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [erna-k99acdef8]
 erna: Quel coup met ton roi en sécurité ?
@@ -9963,8 +9965,8 @@ erna: Quel coup met ton roi en sécurité ?
 [erna-kd937b2f9]
 erna: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[erna-k27620192]
-erna: À noter : Vérifie les attaques à l’arrivée
+[erna-kbb3a4715]
+erna: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [erna-k1a05e510]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -9974,8 +9976,8 @@ erna: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 erna: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[erna-k4938f00b]
-erna: À noter : Une fourchette est possible au bord
+[erna-k26fbabd3]
+erna: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [erna-k532a7c02]
 erna: Il ne reste presque plus de pièces. Avance ton roi.
@@ -9983,8 +9985,8 @@ erna: Il ne reste presque plus de pièces. Avance ton roi.
 [erna-k03d39361]
 erna: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[erna-ka8462a08]
-erna: À noter : Attention au mat par pièces lourdes
+[erna-k93b4c9a7]
+erna: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
 
 [erna-k8455c445]
 erna: Le roi est au bord. Mate-le en un coup.
@@ -9993,8 +9995,8 @@ erna: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 erna: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[erna-kad648e3a]
-erna: À noter : Évite le pat
+[erna-k1afa39fe]
+erna: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [erna-k25a2ff94]
 erna: Examine d’abord tous les échecs. Lequel mate ?
@@ -10003,8 +10005,8 @@ erna: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 erna: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[erna-kd7892ea6]
-erna: À noter : Un coup calme peut gagner
+[erna-k4675f4e1]
+erna: À noter : Parfois, un coup tout calme gagne aussi.
 
 [erna-ka50f3540]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -10014,8 +10016,8 @@ erna: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 erna: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[erna-kcfc02ffc]
-erna: À noter : Attention aux coups intermédiaires
+[erna-k30b2e7fa]
+erna: À noter : Un coup intermédiaire peut changer tout le calcul.
 
 [erna-kf133fb40]
 erna: Quel cavalier développes-tu sans le mettre au bord ?
@@ -10023,8 +10025,8 @@ erna: Quel cavalier développes-tu sans le mettre au bord ?
 [erna-k50c04a1b]
 erna: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[erna-k01c554fc]
-erna: À noter : Un fou peut créer une menace urgente
+[erna-k00d19ac1]
+erna: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [erna-kefc55b7e]
 erna: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -10032,8 +10034,8 @@ erna: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [erna-k46a40d64]
 erna: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[erna-k1f7e47f6]
-erna: À noter : Un gambit peut les justifier
+[erna-kc01d9dec]
+erna: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [erna-k6012a263]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -10042,8 +10044,8 @@ erna: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
 [erna-k712a7320]
 erna: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[erna-ke558c95f]
-erna: À noter : Crée une case de fuite si nécessaire
+[erna-k14e59460]
+erna: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [erna-ke24629c9]
 erna: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -10051,8 +10053,8 @@ erna: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
 [erna-kaa4c1ee3]
 erna: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[erna-k34b6ffb3]
-erna: À noter : Réponds aux menaces urgentes
+[erna-kc392fe67]
+erna: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [erna-kdd655384]
 erna: Place ta tour sur une colonne sans pion.
@@ -10060,8 +10062,8 @@ erna: Place ta tour sur une colonne sans pion.
 [erna-ka5f0c2f3]
 erna: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[erna-k26f87740]
-erna: À noter : Une colonne semi-ouverte peut offrir une cible
+[erna-k22eedd0f]
+erna: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [erna-k12937c29]
 erna: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -10069,8 +10071,8 @@ erna: Tu as un cavalier de plus. Échange maintenant les tours.
 [erna-k6effe68e]
 erna: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[erna-kf3055ff9]
-erna: À noter : Évite une finale nulle
+[erna-kb0e49597]
+erna: À noter : N’échange pas vers une finale qui n’est que nulle.
 
 [erna-k66fb2fe0]
 zeigt: Place un cavalier qui défend la case h2.
@@ -10080,8 +10082,8 @@ erna: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 erna: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[erna-kcf637e87]
-erna: À noter : Cloué, il ne peut parfois pas prendre
+[erna-k4d299934]
+erna: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [erna-k54a2854e]
 erna: Il manque une case à ton pion passé. Mène-le au but.
@@ -10089,8 +10091,8 @@ erna: Il manque une case à ton pion passé. Mène-le au but.
 [erna-k57913863]
 erna: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[erna-kdb353bd2]
-erna: À noter : Calcule les blocages et les courses
+[erna-kd15ccd15]
+erna: À noter : Compte d’abord si ton adversaire est plus rapide.
 
 [erna-kd9d00921]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -10100,92 +10102,92 @@ erna: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 erna: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[erna-kb30fd62f]
-erna: À noter : Compte les doubles pas et les obstacles
+[erna-k1a93d5ed]
+erna: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [erna-k6c2764a4]
 erna: Vérifie la menace adverse
 
-[erna-k6a8ab6e3]
-erna: Un clouage peut la bloquer
+[erna-ka97e0cf0]
+erna: Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [erna-k06300be3]
 erna: Repère les pièces sans défense
 
-[erna-k466307ee]
-erna: Elles peuvent être en sécurité
+[erna-kd9c72fb1]
+erna: Une pièce sans défense n’est pas toujours en danger.
 
 [erna-kd947eb31]
 erna: Vérifie les coups forcés
 
-[erna-k6dbe0f43]
-erna: Un coup calme peut gagner
+[erna-k7b3b1e6e]
+erna: Parfois, un coup tout calme gagne aussi.
 
 [erna-kccb59a18]
 erna: Roque tôt
 
-[erna-k32b42167]
-erna: Vérifie les attaques à l’arrivée
+[erna-k830ba072]
+erna: Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [erna-k5e1193f1]
 erna: Calcule tout l’échange
 
-[erna-k72ee6ff1]
-erna: Attention aux coups intermédiaires
+[erna-k4f73886f]
+erna: Un coup intermédiaire peut changer tout le calcul.
 
 [erna-kc96fab1b]
 erna: Centralise les cavaliers
 
-[erna-k4c9792b6]
-erna: Une fourchette est possible au bord
+[erna-kd94ccd86]
+erna: Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [erna-k848b0350]
 erna: Garde le bouclier de pions
 
-[erna-k866d4aa4]
-erna: Crée une case de fuite si nécessaire
+[erna-kfa6be029]
+erna: Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [erna-k607d5c6a]
 erna: Active le roi en finale
 
-[erna-k694ac013]
-erna: Attention au mat par pièces lourdes
+[erna-k89e951f8]
+erna: Tant qu’il reste des dames ou des tours, attention au mat.
 
 [erna-ked896a2d]
 erna: Utilise la règle du carré
 
-[erna-k625d54ba]
-erna: Compte les doubles pas et les obstacles
+[erna-k258a2b46]
+erna: Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [erna-k98636ae9]
 erna: Repousse le roi au bord
 
-[erna-kb40eb527]
-erna: Évite le pat
+[erna-kb35ee1af]
+erna: Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [erna-k035ab190]
 erna: Tours sur colonnes ouvertes
 
-[erna-kaea6fef3]
-erna: Une colonne semi-ouverte peut offrir une cible
+[erna-k17a4a1da]
+erna: Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [erna-k4dc7d450]
 erna: Avance les pions passés
 
-[erna-k9f6e1a4f]
-erna: Calcule les blocages et les courses
+[erna-k1a379450]
+erna: Compte d’abord si ton adversaire est plus rapide.
 
 [erna-kba43990f]
 erna: Contrôle le centre
 
-[erna-ke61fc721]
-erna: La pression à distance compte
+[erna-ke9268153]
+erna: Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [erna-kfe17bbbe]
 erna: Simplifie avec l’avantage
 
-[erna-k8aa93738]
-erna: Évite une finale nulle
+[erna-ke973888a]
+erna: N’échange pas vers une finale qui n’est que nulle.
 
 [erna-k76919b0a]
 erna: Zeitnot
@@ -10545,9 +10547,9 @@ erna: Italienne : Des maîtres italiens des XVIe et XVIIe siècles – surtout G
 zeigt: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec d3 (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 erna: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec D trois (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 
-[erna-k8592c973]
-zeigt: Noirs : La réponse 3…Fc5 n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
-erna: Noirs : La réponse Fou C cinq n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
+[erna-kabeaee95]
+zeigt: Noirs : 3…Fc5 s’appelle Giuoco Piano ; si les Noirs jouent 3…Cf6, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
+erna: Noirs : Fou C cinq s’appelle Giuoco Piano ; si les Noirs jouent Cavalier F six, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
 
 [erna-ka9ff0bcd]
 erna: Gambit vient de l’italien « gambetto » – faire un croche-pied. L’idée : on offre du matériel pour obtenir autre chose (temps, centre, attaque).
@@ -10638,9 +10640,9 @@ theo: Les Blancs reprennent. Le cavalier est fort au centre.
 zeigt: Développement avec attaque sur e4 – les Blancs doivent protéger le pion.
 theo: Développement avec attaque sur E quatre – les Blancs doivent protéger le pion.
 
-[theo-kf4b68e9f]
-zeigt: Les Blancs protègent e4 tout en se développant. Ils ont déjà quatre pièces au centre.
-theo: Les Blancs protègent E quatre tout en se développant. Ils ont déjà quatre pièces au centre.
+[theo-ka6a31cdf]
+zeigt: Les Blancs protègent e4 tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
+theo: Les Blancs protègent E quatre tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
 
 [theo-k5880996b]
 zeigt: Le fameux coup Najdorf. Il prive le cavalier et le fou de la case b5, prépare …b5 (contre-attaque à l’aile dame) et laisse ouvert si …e5 ou …e6 viendra plus tard.
@@ -10654,9 +10656,9 @@ theo: Attaque anglaise : le fou protège D quatre. Le plan : F trois, Dame D deu
 zeigt: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case d5 devient un trou et le pion d6 est arriéré. C’est le conflit de base de cette variante.
 theo: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case D cinq devient un trou et le pion D six est arriéré. C’est le conflit de base de cette variante.
 
-[theo-kcc609026]
-zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, il serait simplement pris.)
-theo: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, il serait simplement pris.)
+[theo-kf610a1cc]
+zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, le fou c8 l’échangerait.)
+theo: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, le fou C huit l’échangerait.)
 
 [theo-k6310be5f]
 zeigt: Les Noirs développent le fou exactement là où il surveille le trou d5. Retiens : qui contrôle d5 contrôle cette variante.
@@ -10669,9 +10671,9 @@ theo: Un coup polyvalent : soutient E quatre, empêche Cavalier G quatre (attaqu
 [theo-k454fc5be]
 theo: Développement et préparation du roque.
 
-[theo-kfad6f395]
-zeigt: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fh6.
-theo: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fou H six.
+[theo-kced510a9]
+zeigt: La dame protège le fou e3 et ouvre la voie au grand roque.
+theo: La dame protège le fou E trois et ouvre la voie au grand roque.
 
 [theo-k27db923c]
 theo: Le roi noir se met à l’abri – à l’aile roi.
@@ -10805,9 +10807,9 @@ theo: La tour va sur la colonne e : elle soutient E quatre et la future poussée
 zeigt: Un coup prophylactique important : les Noirs créent la case de retraite a7 pour le fou c5. Sans a6, les Blancs pourraient chasser le fou avec b4 ou d4 et gagner du temps.
 theo: Un coup prophylactique important : les Noirs créent la case de retraite A sept pour le fou C cinq. Sans A six, les Blancs pourraient chasser le fou avec B quatre ou D quatre et gagner du temps.
 
-[theo-k8202147a]
-zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il est à l’abri de …d5 et …Ca5, mais vise toujours f7.
-theo: Les Blancs replient aussi leur fou par précaution. En B trois, il est à l’abri de D cinq et Cavalier A cinq, mais vise toujours F sept.
+[theo-ke74b0c75]
+zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il vise toujours f7. Après …Ca5, il dispose de la case c2 grâce à c3.
+theo: Les Blancs replient aussi leur fou par précaution. En B trois, il vise toujours F sept. Après Cavalier A cinq, il dispose de la case C deux grâce à C trois.
 
 [theo-kf89b1daf]
 zeigt: Le fou sort de la ligne de tir de d4 et b4, mais reste sur sa diagonale vers f2. Très typique : fou en b3 contre fou en a7.
@@ -10837,9 +10839,9 @@ theo: Les Noirs refusent et soutiennent fermement D cinq. Inconvénient : le fou
 zeigt: Les Blancs augmentent la pression sur d5.
 theo: Les Blancs augmentent la pression sur D cinq.
 
-[theo-kf36665e2]
-zeigt: Les Noirs protègent d5 une deuxième fois tout en se développant.
-theo: Les Noirs protègent D cinq une deuxième fois tout en se développant.
+[theo-kc850e18b]
+zeigt: Les Noirs protègent encore d5 tout en se développant.
+theo: Les Noirs protègent encore D cinq tout en se développant.
 
 [theo-kc244494a]
 zeigt: Le fou cloue le cavalier f6 sur la dame. Ainsi le cavalier ne protège d5 que partiellement – pression indirecte sur d5.
@@ -10859,8 +10861,9 @@ theo: Développement, contrôle de E cinq.
 [theo-k8b155700]
 theo: Les Noirs posent la question au fou : échanger ou reculer ? En même temps, le roi obtient une case de fuite contre les futurs mats du couloir.
 
-[theo-kfb36bf7f]
-theo: Les Blancs maintiennent le clouage.
+[theo-k42ac28c6]
+zeigt: Les Blancs gardent le fou et la pression sur f6.
+theo: Les Blancs gardent le fou et la pression sur F six.
 
 [theo-k723c0e83]
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
@@ -11142,8 +11145,8 @@ theo: Roi exposé
 [theo-k1353a2b4]
 theo: Plan d’ouverture
 
-[theo-k565c63fc]
-theo: Finale de tours
+[theo-k950c108d]
+theo: Tour et pion passé
 
 [theo-kfb2022d0]
 theo: Sacrifice
@@ -11175,8 +11178,8 @@ theo: Décide d’abord de tête. Quelle pièce mineure développes-tu sans la m
 [theo-k6121e941]
 theo: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[theo-k1c242358]
-theo: À noter : Annonce le déplacement pour ajuster
+[theo-k154b41b9]
+theo: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
 
 [theo-k354a6d94]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -11186,8 +11189,8 @@ theo: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre san
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 theo: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[theo-k131bf5f6]
-theo: À noter : Un clouage peut la bloquer
+[theo-kcc6a434f]
+theo: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [theo-k7794df1f]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -11197,8 +11200,8 @@ theo: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 theo: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[theo-k9d83b4f5]
-theo: À noter : Elles peuvent être en sécurité
+[theo-ke1822d58]
+theo: À noter : Une pièce sans défense n’est pas toujours en danger.
 
 [theo-k3efea5e4]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -11208,8 +11211,8 @@ theo: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 theo: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[theo-k376f4e54]
-theo: À noter : La pression à distance compte
+[theo-kd7477de0]
+theo: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [theo-k3fa41613]
 theo: Mets en jeu une autre pièce mineure vers le centre.
@@ -11217,8 +11220,8 @@ theo: Mets en jeu une autre pièce mineure vers le centre.
 [theo-k7b16e8f2]
 theo: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[theo-k8ef6e0ed]
-theo: À noter : Saisis un gain immédiat
+[theo-kebb98a6b]
+theo: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [theo-ke900da4b]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -11227,8 +11230,8 @@ theo: Ton cavalier est déjà bien placé en F trois. Développe une autre pièc
 [theo-k35601211]
 theo: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[theo-k401f53bb]
-theo: À noter : Sauve une pièce attaquée
+[theo-k06d3b486]
+theo: À noter : Si la pièce est attaquée, elle peut rejouer.
 
 [theo-k591ac0e1]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -11238,8 +11241,8 @@ theo: Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, 
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 theo: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[theo-kf0dac900]
-theo: À noter : Reprise scandinave
+[theo-k41c0386a]
+theo: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [theo-k89a42952]
 theo: Quel coup met ton roi en sécurité ?
@@ -11247,8 +11250,8 @@ theo: Quel coup met ton roi en sécurité ?
 [theo-k2c4a84cf]
 theo: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[theo-kf4a89178]
-theo: À noter : Vérifie les attaques à l’arrivée
+[theo-k9ec0e5eb]
+theo: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [theo-k8d516bf2]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -11258,8 +11261,8 @@ theo: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 theo: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[theo-ka0073745]
-theo: À noter : Une fourchette est possible au bord
+[theo-kd81ea339]
+theo: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [theo-k13e2ab9c]
 theo: Il ne reste presque plus de pièces. Avance ton roi.
@@ -11267,8 +11270,8 @@ theo: Il ne reste presque plus de pièces. Avance ton roi.
 [theo-k7651e5a7]
 theo: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[theo-k77b503a2]
-theo: À noter : Attention au mat par pièces lourdes
+[theo-k2baab24d]
+theo: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
 
 [theo-k2e004f7b]
 theo: Le roi est au bord. Mate-le en un coup.
@@ -11277,8 +11280,8 @@ theo: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 theo: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[theo-k01557b28]
-theo: À noter : Évite le pat
+[theo-k41fbdf80]
+theo: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [theo-kc280c2d2]
 theo: Examine d’abord tous les échecs. Lequel mate ?
@@ -11287,8 +11290,8 @@ theo: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 theo: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[theo-k43612a44]
-theo: À noter : Un coup calme peut gagner
+[theo-k7763fecf]
+theo: À noter : Parfois, un coup tout calme gagne aussi.
 
 [theo-ke15e1c62]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -11298,8 +11301,8 @@ theo: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 theo: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[theo-k5738a41e]
-theo: À noter : Attention aux coups intermédiaires
+[theo-kabc1aebc]
+theo: À noter : Un coup intermédiaire peut changer tout le calcul.
 
 [theo-kf658ff2a]
 theo: Quel cavalier développes-tu sans le mettre au bord ?
@@ -11307,8 +11310,8 @@ theo: Quel cavalier développes-tu sans le mettre au bord ?
 [theo-k0b37b0b9]
 theo: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[theo-k6501250e]
-theo: À noter : Un fou peut créer une menace urgente
+[theo-kd8f8443f]
+theo: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [theo-kc8443230]
 theo: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -11316,8 +11319,8 @@ theo: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [theo-kdbec5276]
 theo: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[theo-k744eb370]
-theo: À noter : Un gambit peut les justifier
+[theo-k16e82cda]
+theo: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [theo-kd12e518d]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -11326,8 +11329,8 @@ theo: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
 [theo-kcafd7d9e]
 theo: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[theo-k02e39331]
-theo: À noter : Crée une case de fuite si nécessaire
+[theo-k7ce93bba]
+theo: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [theo-k4a1671e3]
 theo: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -11335,8 +11338,8 @@ theo: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
 [theo-k9f4044a9]
 theo: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[theo-k92d33b41]
-theo: À noter : Réponds aux menaces urgentes
+[theo-kbf684cf1]
+theo: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [theo-k9526f9ca]
 theo: Place ta tour sur une colonne sans pion.
@@ -11344,8 +11347,8 @@ theo: Place ta tour sur une colonne sans pion.
 [theo-kd64e893d]
 theo: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[theo-ka38c7fe2]
-theo: À noter : Une colonne semi-ouverte peut offrir une cible
+[theo-k4ef6a729]
+theo: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [theo-kdae1fadb]
 theo: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -11353,8 +11356,8 @@ theo: Tu as un cavalier de plus. Échange maintenant les tours.
 [theo-k5c6bd5c0]
 theo: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[theo-kee10971f]
-theo: À noter : Évite une finale nulle
+[theo-ke059eedd]
+theo: À noter : N’échange pas vers une finale qui n’est que nulle.
 
 [theo-kb12a3372]
 zeigt: Place un cavalier qui défend la case h2.
@@ -11364,8 +11367,8 @@ theo: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 theo: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[theo-k1e91e741]
-theo: À noter : Cloué, il ne peut parfois pas prendre
+[theo-kf7f71cea]
+theo: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [theo-k41e841c0]
 theo: Il manque une case à ton pion passé. Mène-le au but.
@@ -11373,8 +11376,8 @@ theo: Il manque une case à ton pion passé. Mène-le au but.
 [theo-kac74f2c5]
 theo: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[theo-k77ad4648]
-theo: À noter : Calcule les blocages et les courses
+[theo-k50731c77]
+theo: À noter : Compte d’abord si ton adversaire est plus rapide.
 
 [theo-k1ed317ab]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -11384,92 +11387,92 @@ theo: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 theo: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[theo-k2f990081]
-theo: À noter : Compte les doubles pas et les obstacles
+[theo-kbb3fe103]
+theo: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [theo-k5b2fba32]
 theo: Vérifie la menace adverse
 
-[theo-k5ac0f9f9]
-theo: Un clouage peut la bloquer
+[theo-k0d0496ae]
+theo: Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [theo-k7ad1f109]
 theo: Repère les pièces sans défense
 
-[theo-k4b92b2bc]
-theo: Elles peuvent être en sécurité
+[theo-k9a37cba3]
+theo: Une pièce sans défense n’est pas toujours en danger.
 
 [theo-k95795f0b]
 theo: Vérifie les coups forcés
 
-[theo-k6398c509]
-theo: Un coup calme peut gagner
+[theo-k93c66f54]
+theo: Parfois, un coup tout calme gagne aussi.
 
 [theo-k95de5eae]
 theo: Roque tôt
 
-[theo-k5373606d]
-theo: Vérifie les attaques à l’arrivée
+[theo-k7785e580]
+theo: Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [theo-k342005ff]
 theo: Calcule tout l’échange
 
-[theo-kf81807cb]
-theo: Attention aux coups intermédiaires
+[theo-k0f88a679]
+theo: Un coup intermédiaire peut changer tout le calcul.
 
 [theo-k96b03c71]
 theo: Centralise les cavaliers
 
-[theo-k0ae2f400]
-theo: Une fourchette est possible au bord
+[theo-kddf60774]
+theo: Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [theo-k3f3cd8f6]
 theo: Garde le bouclier de pions
 
-[theo-k5e8eb18e]
-theo: Crée une case de fuite si nécessaire
+[theo-kf8d66a0b]
+theo: Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [theo-k5d46f26c]
 theo: Active le roi en finale
 
-[theo-kc1e58655]
-theo: Attention au mat par pièces lourdes
+[theo-k09b7ff96]
+theo: Tant qu’il reste des dames ou des tours, attention au mat.
 
 [theo-k197ebedb]
 theo: Utilise la règle du carré
 
-[theo-k03ed3814]
-theo: Compte les doubles pas et les obstacles
+[theo-kbce3c43c]
+theo: Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [theo-k5044bf3b]
 theo: Repousse le roi au bord
 
-[theo-k3642c29d]
-theo: Évite le pat
+[theo-k23de4411]
+theo: Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [theo-k4eee5b72]
 theo: Tours sur colonnes ouvertes
 
-[theo-kbb99b00d]
-theo: Une colonne semi-ouverte peut offrir une cible
+[theo-kdda4781c]
+theo: Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [theo-k923b1906]
 theo: Avance les pions passés
 
-[theo-ke18c0815]
-theo: Calcule les blocages et les courses
+[theo-k9d2b774a]
+theo: Compte d’abord si ton adversaire est plus rapide.
 
 [theo-kb95aaec5]
 theo: Contrôle le centre
 
-[theo-k6660702f]
-theo: La pression à distance compte
+[theo-k3fbd5d6d]
+theo: Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [theo-kf791b5a4]
 theo: Simplifie avec l’avantage
 
-[theo-k42183bbe]
-theo: Évite une finale nulle
+[theo-k71c5dae0]
+theo: N’échange pas vers une finale qui n’est que nulle.
 
 [theo-kac808724]
 theo: Zeitnot
@@ -11829,9 +11832,9 @@ theo: Italienne : Des maîtres italiens des XVIe et XVIIe siècles – surtout G
 zeigt: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec d3 (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 theo: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec D trois (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 
-[theo-k903c9bbd]
-zeigt: Noirs : La réponse 3…Fc5 n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
-theo: Noirs : La réponse Fou C cinq n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
+[theo-kddb6448b]
+zeigt: Noirs : 3…Fc5 s’appelle Giuoco Piano ; si les Noirs jouent 3…Cf6, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
+theo: Noirs : Fou C cinq s’appelle Giuoco Piano ; si les Noirs jouent Cavalier F six, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
 
 [theo-k691936f7]
 theo: Gambit vient de l’italien « gambetto » – faire un croche-pied. L’idée : on offre du matériel pour obtenir autre chose (temps, centre, attaque).
@@ -11922,9 +11925,9 @@ fridolin: Les Blancs reprennent. Le cavalier est fort au centre.
 zeigt: Développement avec attaque sur e4 – les Blancs doivent protéger le pion.
 fridolin: Développement avec attaque sur E quatre – les Blancs doivent protéger le pion.
 
-[fridolin-k606c2806]
-zeigt: Les Blancs protègent e4 tout en se développant. Ils ont déjà quatre pièces au centre.
-fridolin: Les Blancs protègent E quatre tout en se développant. Ils ont déjà quatre pièces au centre.
+[fridolin-k3769014e]
+zeigt: Les Blancs protègent e4 tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
+fridolin: Les Blancs protègent E quatre tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
 
 [fridolin-k557d3838]
 zeigt: Le fameux coup Najdorf. Il prive le cavalier et le fou de la case b5, prépare …b5 (contre-attaque à l’aile dame) et laisse ouvert si …e5 ou …e6 viendra plus tard.
@@ -11938,9 +11941,9 @@ fridolin: Attaque anglaise : le fou protège D quatre. Le plan : F trois, Dame D
 zeigt: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case d5 devient un trou et le pion d6 est arriéré. C’est le conflit de base de cette variante.
 fridolin: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case D cinq devient un trou et le pion D six est arriéré. C’est le conflit de base de cette variante.
 
-[fridolin-k246b6379]
-zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, il serait simplement pris.)
-fridolin: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, il serait simplement pris.)
+[fridolin-kf0efb11f]
+zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, le fou c8 l’échangerait.)
+fridolin: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, le fou C huit l’échangerait.)
 
 [fridolin-kedbe9170]
 zeigt: Les Noirs développent le fou exactement là où il surveille le trou d5. Retiens : qui contrôle d5 contrôle cette variante.
@@ -11953,9 +11956,9 @@ fridolin: Un coup polyvalent : soutient E quatre, empêche Cavalier G quatre (at
 [fridolin-k8fa02049]
 fridolin: Développement et préparation du roque.
 
-[fridolin-kc083f9b8]
-zeigt: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fh6.
-fridolin: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fou H six.
+[fridolin-k3e982ad2]
+zeigt: La dame protège le fou e3 et ouvre la voie au grand roque.
+fridolin: La dame protège le fou E trois et ouvre la voie au grand roque.
 
 [fridolin-kd25356d9]
 fridolin: Le roi noir se met à l’abri – à l’aile roi.
@@ -12089,9 +12092,9 @@ fridolin: La tour va sur la colonne e : elle soutient E quatre et la future pous
 zeigt: Un coup prophylactique important : les Noirs créent la case de retraite a7 pour le fou c5. Sans a6, les Blancs pourraient chasser le fou avec b4 ou d4 et gagner du temps.
 fridolin: Un coup prophylactique important : les Noirs créent la case de retraite A sept pour le fou C cinq. Sans A six, les Blancs pourraient chasser le fou avec B quatre ou D quatre et gagner du temps.
 
-[fridolin-k8446059f]
-zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il est à l’abri de …d5 et …Ca5, mais vise toujours f7.
-fridolin: Les Blancs replient aussi leur fou par précaution. En B trois, il est à l’abri de D cinq et Cavalier A cinq, mais vise toujours F sept.
+[fridolin-k04727074]
+zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il vise toujours f7. Après …Ca5, il dispose de la case c2 grâce à c3.
+fridolin: Les Blancs replient aussi leur fou par précaution. En B trois, il vise toujours F sept. Après Cavalier A cinq, il dispose de la case C deux grâce à C trois.
 
 [fridolin-kd85ae056]
 zeigt: Le fou sort de la ligne de tir de d4 et b4, mais reste sur sa diagonale vers f2. Très typique : fou en b3 contre fou en a7.
@@ -12121,9 +12124,9 @@ fridolin: Les Noirs refusent et soutiennent fermement D cinq. Inconvénient : le
 zeigt: Les Blancs augmentent la pression sur d5.
 fridolin: Les Blancs augmentent la pression sur D cinq.
 
-[fridolin-kaaeb56c1]
-zeigt: Les Noirs protègent d5 une deuxième fois tout en se développant.
-fridolin: Les Noirs protègent D cinq une deuxième fois tout en se développant.
+[fridolin-kf7daea98]
+zeigt: Les Noirs protègent encore d5 tout en se développant.
+fridolin: Les Noirs protègent encore D cinq tout en se développant.
 
 [fridolin-k3adc077b]
 zeigt: Le fou cloue le cavalier f6 sur la dame. Ainsi le cavalier ne protège d5 que partiellement – pression indirecte sur d5.
@@ -12143,8 +12146,9 @@ fridolin: Développement, contrôle de E cinq.
 [fridolin-ka66a5c5b]
 fridolin: Les Noirs posent la question au fou : échanger ou reculer ? En même temps, le roi obtient une case de fuite contre les futurs mats du couloir.
 
-[fridolin-k3dc43926]
-fridolin: Les Blancs maintiennent le clouage.
+[fridolin-k0ece700b]
+zeigt: Les Blancs gardent le fou et la pression sur f6.
+fridolin: Les Blancs gardent le fou et la pression sur F six.
 
 [fridolin-kfb8d63a8]
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
@@ -12426,8 +12430,8 @@ fridolin: Roi exposé
 [fridolin-k4fad3573]
 fridolin: Plan d’ouverture
 
-[fridolin-kc946ea01]
-fridolin: Finale de tours
+[fridolin-k474863f4]
+fridolin: Tour et pion passé
 
 [fridolin-k621f8609]
 fridolin: Sacrifice
@@ -12459,8 +12463,8 @@ fridolin: Décide d’abord de tête. Quelle pièce mineure développes-tu sans 
 [fridolin-kf2789810]
 fridolin: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[fridolin-k6e80a89d]
-fridolin: À noter : Annonce le déplacement pour ajuster
+[fridolin-kd3285866]
+fridolin: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
 
 [fridolin-kaa921b3f]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -12470,8 +12474,8 @@ fridolin: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 fridolin: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[fridolin-kcbd64627]
-fridolin: À noter : Un clouage peut la bloquer
+[fridolin-ke77eac24]
+fridolin: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [fridolin-kade28052]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -12481,8 +12485,8 @@ fridolin: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défen
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 fridolin: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[fridolin-k71003072]
-fridolin: À noter : Elles peuvent être en sécurité
+[fridolin-kc13e2aa5]
+fridolin: À noter : Une pièce sans défense n’est pas toujours en danger.
 
 [fridolin-k2beb96f9]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -12492,8 +12496,8 @@ fridolin: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 fridolin: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[fridolin-kb2474e5d]
-fridolin: À noter : La pression à distance compte
+[fridolin-ka8afd2e7]
+fridolin: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [fridolin-kac717474]
 fridolin: Mets en jeu une autre pièce mineure vers le centre.
@@ -12501,8 +12505,8 @@ fridolin: Mets en jeu une autre pièce mineure vers le centre.
 [fridolin-k9879c6dd]
 fridolin: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[fridolin-k4f834964]
-fridolin: À noter : Saisis un gain immédiat
+[fridolin-k0aa25498]
+fridolin: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [fridolin-kb81bade6]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -12511,8 +12515,8 @@ fridolin: Ton cavalier est déjà bien placé en F trois. Développe une autre p
 [fridolin-ke53d7d96]
 fridolin: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[fridolin-kea8cff52]
-fridolin: À noter : Sauve une pièce attaquée
+[fridolin-k950c7f87]
+fridolin: À noter : Si la pièce est attaquée, elle peut rejouer.
 
 [fridolin-kd5badb06]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -12522,8 +12526,8 @@ fridolin: Ta dame est attaquée. Où est-elle en sécurité, même contre D quat
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 fridolin: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[fridolin-k59eb3659]
-fridolin: À noter : Reprise scandinave
+[fridolin-kf33485cf]
+fridolin: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [fridolin-k2e2218fb]
 fridolin: Quel coup met ton roi en sécurité ?
@@ -12531,8 +12535,8 @@ fridolin: Quel coup met ton roi en sécurité ?
 [fridolin-k6f88c1fc]
 fridolin: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[fridolin-kdbfa19eb]
-fridolin: À noter : Vérifie les attaques à l’arrivée
+[fridolin-keab9c00e]
+fridolin: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [fridolin-kfc1d4a11]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -12542,8 +12546,8 @@ fridolin: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cin
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 fridolin: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[fridolin-k5a6e393a]
-fridolin: À noter : Une fourchette est possible au bord
+[fridolin-k016b1caa]
+fridolin: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [fridolin-k51361f6f]
 fridolin: Il ne reste presque plus de pièces. Avance ton roi.
@@ -12551,8 +12555,8 @@ fridolin: Il ne reste presque plus de pièces. Avance ton roi.
 [fridolin-kc181faf4]
 fridolin: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[fridolin-k306ebd3f]
-fridolin: À noter : Attention au mat par pièces lourdes
+[fridolin-k5988ec34]
+fridolin: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
 
 [fridolin-k03f33302]
 fridolin: Le roi est au bord. Mate-le en un coup.
@@ -12561,8 +12565,8 @@ fridolin: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 fridolin: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[fridolin-kc7a7586b]
-fridolin: À noter : Évite le pat
+[fridolin-k3d74b13b]
+fridolin: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [fridolin-ka8edb563]
 fridolin: Examine d’abord tous les échecs. Lequel mate ?
@@ -12571,8 +12575,8 @@ fridolin: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 fridolin: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[fridolin-k829d0637]
-fridolin: À noter : Un coup calme peut gagner
+[fridolin-kd9eba35a]
+fridolin: À noter : Parfois, un coup tout calme gagne aussi.
 
 [fridolin-k856179fb]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -12582,8 +12586,8 @@ fridolin: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 fridolin: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[fridolin-k139aece5]
-fridolin: À noter : Attention aux coups intermédiaires
+[fridolin-kd3a36913]
+fridolin: À noter : Un coup intermédiaire peut changer tout le calcul.
 
 [fridolin-kce4961cf]
 fridolin: Quel cavalier développes-tu sans le mettre au bord ?
@@ -12591,8 +12595,8 @@ fridolin: Quel cavalier développes-tu sans le mettre au bord ?
 [fridolin-kaa76fecc]
 fridolin: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[fridolin-k32f29585]
-fridolin: À noter : Un fou peut créer une menace urgente
+[fridolin-ka6e33e42]
+fridolin: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [fridolin-k70818b2b]
 fridolin: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -12600,8 +12604,8 @@ fridolin: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [fridolin-k10dcf147]
 fridolin: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[fridolin-k79e4e2c1]
-fridolin: À noter : Un gambit peut les justifier
+[fridolin-kdb009237]
+fridolin: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [fridolin-ke1a26064]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -12610,8 +12614,8 @@ fridolin: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent 
 [fridolin-k84d3b5f5]
 fridolin: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[fridolin-kb1686fd0]
-fridolin: À noter : Crée une case de fuite si nécessaire
+[fridolin-k030a4cfd]
+fridolin: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [fridolin-kad13052c]
 fridolin: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -12619,8 +12623,8 @@ fridolin: Une pièce sépare encore tes tours. Fais-la quitter la première rang
 [fridolin-ke15696e6]
 fridolin: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[fridolin-k72600a0a]
-fridolin: À noter : Réponds aux menaces urgentes
+[fridolin-k177fe3c4]
+fridolin: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [fridolin-k53c839bd]
 fridolin: Place ta tour sur une colonne sans pion.
@@ -12628,8 +12632,8 @@ fridolin: Place ta tour sur une colonne sans pion.
 [fridolin-k59182204]
 fridolin: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[fridolin-ke1f3dd27]
-fridolin: À noter : Une colonne semi-ouverte peut offrir une cible
+[fridolin-k92bfc656]
+fridolin: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [fridolin-kc63ea15a]
 fridolin: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -12637,8 +12641,8 @@ fridolin: Tu as un cavalier de plus. Échange maintenant les tours.
 [fridolin-kef842a89]
 fridolin: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[fridolin-kfb90cea4]
-fridolin: À noter : Évite une finale nulle
+[fridolin-k30a05ff6]
+fridolin: À noter : N’échange pas vers une finale qui n’est que nulle.
 
 [fridolin-k4bc50dad]
 zeigt: Place un cavalier qui défend la case h2.
@@ -12648,8 +12652,8 @@ fridolin: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 fridolin: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[fridolin-k1d663954]
-fridolin: À noter : Cloué, il ne peut parfois pas prendre
+[fridolin-k60f01bbd]
+fridolin: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [fridolin-k93505039]
 fridolin: Il manque une case à ton pion passé. Mène-le au but.
@@ -12657,8 +12661,8 @@ fridolin: Il manque une case à ton pion passé. Mène-le au but.
 [fridolin-ka1cce1d0]
 fridolin: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[fridolin-kfb2bf4bb]
-fridolin: À noter : Calcule les blocages et les courses
+[fridolin-kf17a3bec]
+fridolin: À noter : Compte d’abord si ton adversaire est plus rapide.
 
 [fridolin-k95a7263a]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -12668,92 +12672,92 @@ fridolin: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 fridolin: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[fridolin-k7523f346]
-fridolin: À noter : Compte les doubles pas et les obstacles
+[fridolin-k30c0e362]
+fridolin: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [fridolin-kfb8cdd29]
 fridolin: Vérifie la menace adverse
 
-[fridolin-ka230fa7e]
-fridolin: Un clouage peut la bloquer
+[fridolin-k7adb0737]
+fridolin: Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [fridolin-k922b5e24]
 fridolin: Repère les pièces sans défense
 
-[fridolin-k74d3a34d]
-fridolin: Elles peuvent être en sécurité
+[fridolin-k01751ce0]
+fridolin: Une pièce sans défense n’est pas toujours en danger.
 
 [fridolin-k6b98a57c]
 fridolin: Vérifie les coups forcés
 
-[fridolin-k8958328c]
-fridolin: Un coup calme peut gagner
+[fridolin-k574ab167]
+fridolin: Parfois, un coup tout calme gagne aussi.
 
 [fridolin-kd7a7c7a9]
 fridolin: Roque tôt
 
-[fridolin-k6beef6d0]
-fridolin: Vérifie les attaques à l’arrivée
+[fridolin-k14d5e6f3]
+fridolin: Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [fridolin-k82bfd192]
 fridolin: Calcule tout l’échange
 
-[fridolin-k364703d6]
-fridolin: Attention aux coups intermédiaires
+[fridolin-kb48221c4]
+fridolin: Un coup intermédiaire peut changer tout le calcul.
 
 [fridolin-kfd4af546]
 fridolin: Centralise les cavaliers
 
-[fridolin-kb4f3028d]
-fridolin: Une fourchette est possible au bord
+[fridolin-kc6d16041]
+fridolin: Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [fridolin-kb5d9b6cd]
 fridolin: Garde le bouclier de pions
 
-[fridolin-k916d31e9]
-fridolin: Crée une case de fuite si nécessaire
+[fridolin-kefc07a72]
+fridolin: Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [fridolin-k9a118f85]
 fridolin: Active le roi en finale
 
-[fridolin-kfca3da1a]
-fridolin: Attention au mat par pièces lourdes
+[fridolin-k386872d5]
+fridolin: Tant qu’il reste des dames ou des tours, attention au mat.
 
 [fridolin-kc22b8786]
 fridolin: Utilise la règle du carré
 
-[fridolin-k83597359]
-fridolin: Compte les doubles pas et les obstacles
+[fridolin-ka19bf1db]
+fridolin: Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [fridolin-k7358b896]
 fridolin: Repousse le roi au bord
 
-[fridolin-k2abd4d30]
-fridolin: Évite le pat
+[fridolin-k39973c18]
+fridolin: Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [fridolin-k4cb5730f]
 fridolin: Tours sur colonnes ouvertes
 
-[fridolin-k41dfc6ba]
-fridolin: Une colonne semi-ouverte peut offrir une cible
+[fridolin-k3e6ab7c1]
+fridolin: Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [fridolin-k46482491]
 fridolin: Avance les pions passés
 
-[fridolin-k668b35b0]
-fridolin: Calcule les blocages et les courses
+[fridolin-k129eff3f]
+fridolin: Compte d’abord si ton adversaire est plus rapide.
 
 [fridolin-k36cefdf4]
 fridolin: Contrôle le centre
 
-[fridolin-kb4cac7dc]
-fridolin: La pression à distance compte
+[fridolin-kaa561a68]
+fridolin: Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [fridolin-k8fb2596d]
 fridolin: Simplifie avec l’avantage
 
-[fridolin-kc7312467]
-fridolin: Évite une finale nulle
+[fridolin-k66200a55]
+fridolin: N’échange pas vers une finale qui n’est que nulle.
 
 [fridolin-kf7bfb775]
 fridolin: Zeitnot
@@ -13113,9 +13117,9 @@ fridolin: Italienne : Des maîtres italiens des XVIe et XVIIe siècles – surto
 zeigt: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec d3 (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 fridolin: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec D trois (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 
-[fridolin-k10051984]
-zeigt: Noirs : La réponse 3…Fc5 n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
-fridolin: Noirs : La réponse Fou C cinq n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
+[fridolin-k902e4512]
+zeigt: Noirs : 3…Fc5 s’appelle Giuoco Piano ; si les Noirs jouent 3…Cf6, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
+fridolin: Noirs : Fou C cinq s’appelle Giuoco Piano ; si les Noirs jouent Cavalier F six, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
 
 [fridolin-k8978ed3a]
 fridolin: Gambit vient de l’italien « gambetto » – faire un croche-pied. L’idée : on offre du matériel pour obtenir autre chose (temps, centre, attaque).
@@ -13206,9 +13210,9 @@ irina: Les Blancs reprennent. Le cavalier est fort au centre.
 zeigt: Développement avec attaque sur e4 – les Blancs doivent protéger le pion.
 irina: Développement avec attaque sur E quatre – les Blancs doivent protéger le pion.
 
-[irina-k50a946be]
-zeigt: Les Blancs protègent e4 tout en se développant. Ils ont déjà quatre pièces au centre.
-irina: Les Blancs protègent E quatre tout en se développant. Ils ont déjà quatre pièces au centre.
+[irina-kbf930906]
+zeigt: Les Blancs protègent e4 tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
+irina: Les Blancs protègent E quatre tout en se développant. Leurs deux cavaliers sont déjà en jeu, un seul chez les Noirs.
 
 [irina-k96fb64b0]
 zeigt: Le fameux coup Najdorf. Il prive le cavalier et le fou de la case b5, prépare …b5 (contre-attaque à l’aile dame) et laisse ouvert si …e5 ou …e6 viendra plus tard.
@@ -13222,9 +13226,9 @@ irina: Attaque anglaise : le fou protège D quatre. Le plan : F trois, Dame D de
 zeigt: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case d5 devient un trou et le pion d6 est arriéré. C’est le conflit de base de cette variante.
 irina: Les Noirs chassent le cavalier avec gain de temps et gagnent de l’espace. Le prix : la case D cinq devient un trou et le pion D six est arriéré. C’est le conflit de base de cette variante.
 
-[irina-kf5f1cfb1]
-zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, il serait simplement pris.)
-irina: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, il serait simplement pris.)
+[irina-k84485f47]
+zeigt: Le cavalier recule. En b3, il est à l’abri et contrôle c5 et d4. (En f5, le fou c8 l’échangerait.)
+irina: Le cavalier recule. En B trois, il est à l’abri et contrôle C cinq et D quatre. (En F cinq, le fou C huit l’échangerait.)
 
 [irina-k8b967a98]
 zeigt: Les Noirs développent le fou exactement là où il surveille le trou d5. Retiens : qui contrôle d5 contrôle cette variante.
@@ -13237,9 +13241,9 @@ irina: Un coup polyvalent : soutient E quatre, empêche Cavalier G quatre (attaq
 [irina-k54a70711]
 irina: Développement et préparation du roque.
 
-[irina-k4f18e630]
-zeigt: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fh6.
-irina: La dame relie les pièces, prépare le grand roque et pourra plus tard faire pression avec Fou H six.
+[irina-kd396205a]
+zeigt: La dame protège le fou e3 et ouvre la voie au grand roque.
+irina: La dame protège le fou E trois et ouvre la voie au grand roque.
 
 [irina-k6b920851]
 irina: Le roi noir se met à l’abri – à l’aile roi.
@@ -13373,9 +13377,9 @@ irina: La tour va sur la colonne e : elle soutient E quatre et la future poussé
 zeigt: Un coup prophylactique important : les Noirs créent la case de retraite a7 pour le fou c5. Sans a6, les Blancs pourraient chasser le fou avec b4 ou d4 et gagner du temps.
 irina: Un coup prophylactique important : les Noirs créent la case de retraite A sept pour le fou C cinq. Sans A six, les Blancs pourraient chasser le fou avec B quatre ou D quatre et gagner du temps.
 
-[irina-k5f716257]
-zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il est à l’abri de …d5 et …Ca5, mais vise toujours f7.
-irina: Les Blancs replient aussi leur fou par précaution. En B trois, il est à l’abri de D cinq et Cavalier A cinq, mais vise toujours F sept.
+[irina-kf8119bec]
+zeigt: Les Blancs replient aussi leur fou par précaution. En b3, il vise toujours f7. Après …Ca5, il dispose de la case c2 grâce à c3.
+irina: Les Blancs replient aussi leur fou par précaution. En B trois, il vise toujours F sept. Après Cavalier A cinq, il dispose de la case C deux grâce à C trois.
 
 [irina-k2517ddce]
 zeigt: Le fou sort de la ligne de tir de d4 et b4, mais reste sur sa diagonale vers f2. Très typique : fou en b3 contre fou en a7.
@@ -13405,9 +13409,9 @@ irina: Les Noirs refusent et soutiennent fermement D cinq. Inconvénient : le fo
 zeigt: Les Blancs augmentent la pression sur d5.
 irina: Les Blancs augmentent la pression sur D cinq.
 
-[irina-kec5caee9]
-zeigt: Les Noirs protègent d5 une deuxième fois tout en se développant.
-irina: Les Noirs protègent D cinq une deuxième fois tout en se développant.
+[irina-kb965da10]
+zeigt: Les Noirs protègent encore d5 tout en se développant.
+irina: Les Noirs protègent encore D cinq tout en se développant.
 
 [irina-k7e4ac573]
 zeigt: Le fou cloue le cavalier f6 sur la dame. Ainsi le cavalier ne protège d5 que partiellement – pression indirecte sur d5.
@@ -13427,8 +13431,9 @@ irina: Développement, contrôle de E cinq.
 [irina-k48905243]
 irina: Les Noirs posent la question au fou : échanger ou reculer ? En même temps, le roi obtient une case de fuite contre les futurs mats du couloir.
 
-[irina-k5a9eb5ee]
-irina: Les Blancs maintiennent le clouage.
+[irina-k5c193aa3]
+zeigt: Les Blancs gardent le fou et la pression sur f6.
+irina: Les Blancs gardent le fou et la pression sur F six.
 
 [irina-k857be960]
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
@@ -13710,8 +13715,8 @@ irina: Roi exposé
 [irina-k98162f6b]
 irina: Plan d’ouverture
 
-[irina-kd75d3409]
-irina: Finale de tours
+[irina-k17c65acc]
+irina: Tour et pion passé
 
 [irina-k2a10f191]
 irina: Sacrifice
@@ -13743,8 +13748,8 @@ irina: Décide d’abord de tête. Quelle pièce mineure développes-tu sans la 
 [irina-k31fa5f68]
 irina: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[irina-k51b604e5]
-irina: À noter : Annonce le déplacement pour ajuster
+[irina-k1a5f8d1e]
+irina: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
 
 [irina-k361dcf17]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -13754,8 +13759,8 @@ irina: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre sa
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 irina: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[irina-kef34dbdf]
-irina: À noter : Un clouage peut la bloquer
+[irina-k38508cdc]
+irina: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [irina-kf63f687a]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -13765,8 +13770,8 @@ irina: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu 
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 irina: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[irina-k769d60ba]
-irina: À noter : Elles peuvent être en sécurité
+[irina-ke118849d]
+irina: À noter : Une pièce sans défense n’est pas toujours en danger.
 
 [irina-kab52b4d1]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -13776,8 +13781,8 @@ irina: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 irina: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[irina-k82682135]
-irina: À noter : La pression à distance compte
+[irina-k08e44cbf]
+irina: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [irina-k479e340c]
 irina: Mets en jeu une autre pièce mineure vers le centre.
@@ -13785,8 +13790,8 @@ irina: Mets en jeu une autre pièce mineure vers le centre.
 [irina-k810c80e5]
 irina: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[irina-kdb9e8e1c]
-irina: À noter : Saisis un gain immédiat
+[irina-kfcecb330]
+irina: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [irina-kafb48c8e]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -13795,8 +13800,8 @@ irina: Ton cavalier est déjà bien placé en F trois. Développe une autre piè
 [irina-k2469fc5e]
 irina: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[irina-k6d5af32a]
-irina: À noter : Sauve une pièce attaquée
+[irina-k9dc66c2f]
+irina: À noter : Si la pièce est attaquée, elle peut rejouer.
 
 [irina-k6f61135e]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -13806,8 +13811,8 @@ irina: Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre,
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 irina: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[irina-kd78c8931]
-irina: À noter : Reprise scandinave
+[irina-kc7bf0b87]
+irina: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [irina-kebb394a3]
 irina: Quel coup met ton roi en sécurité ?
@@ -13815,8 +13820,8 @@ irina: Quel coup met ton roi en sécurité ?
 [irina-k11cf9814]
 irina: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[irina-k03b1bbb3]
-irina: À noter : Vérifie les attaques à l’arrivée
+[irina-kaef42dc6]
+irina: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [irina-k4d036ed9]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -13826,8 +13831,8 @@ irina: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq e
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 irina: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[irina-k21c64c92]
-irina: À noter : Une fourchette est possible au bord
+[irina-k90a0f062]
+irina: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [irina-kb0679bd7]
 irina: Il ne reste presque plus de pièces. Avance ton roi.
@@ -13835,8 +13840,8 @@ irina: Il ne reste presque plus de pièces. Avance ton roi.
 [irina-kc55b705c]
 irina: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[irina-k40b1fd07]
-irina: À noter : Attention au mat par pièces lourdes
+[irina-kfee5d82c]
+irina: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
 
 [irina-k60228bea]
 irina: Le roi est au bord. Mate-le en un coup.
@@ -13845,8 +13850,8 @@ irina: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 irina: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[irina-kace38a83]
-irina: À noter : Évite le pat
+[irina-kdd9bc723]
+irina: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [irina-k7b589ddb]
 irina: Examine d’abord tous les échecs. Lequel mate ?
@@ -13855,8 +13860,8 @@ irina: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 irina: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[irina-kac20be2f]
-irina: À noter : Un coup calme peut gagner
+[irina-k5c0771c2]
+irina: À noter : Parfois, un coup tout calme gagne aussi.
 
 [irina-k39d185e3]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -13866,8 +13871,8 @@ irina: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 irina: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[irina-k1c3474cd]
-irina: À noter : Attention aux coups intermédiaires
+[irina-k8a32912b]
+irina: À noter : Un coup intermédiaire peut changer tout le calcul.
 
 [irina-k95ca7657]
 irina: Quel cavalier développes-tu sans le mettre au bord ?
@@ -13875,8 +13880,8 @@ irina: Quel cavalier développes-tu sans le mettre au bord ?
 [irina-k1bd9c944]
 irina: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[irina-k46a5dadd]
-irina: À noter : Un fou peut créer une menace urgente
+[irina-k5c28088a]
+irina: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [irina-k40ade203]
 irina: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -13884,8 +13889,8 @@ irina: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [irina-k0473520f]
 irina: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[irina-k3b7e6c89]
-irina: À noter : Un gambit peut les justifier
+[irina-kbb7cab7f]
+irina: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [irina-kad530d0c]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -13894,8 +13899,8 @@ irina: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas
 [irina-k6d3cb88d]
 irina: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[irina-kbeeba518]
-irina: À noter : Crée une case de fuite si nécessaire
+[irina-k038ac4a5]
+irina: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [irina-ke5874d54]
 irina: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -13903,8 +13908,8 @@ irina: Une pièce sépare encore tes tours. Fais-la quitter la première rangée
 [irina-k16989ede]
 irina: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[irina-k41176302]
-irina: À noter : Réponds aux menaces urgentes
+[irina-kf6e268ac]
+irina: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [irina-k1d2ffb25]
 irina: Place ta tour sur une colonne sans pion.
@@ -13912,8 +13917,8 @@ irina: Place ta tour sur une colonne sans pion.
 [irina-k71f2bb6c]
 irina: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[irina-k067eaf8f]
-irina: À noter : Une colonne semi-ouverte peut offrir une cible
+[irina-ka92769be]
+irina: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [irina-k8076f342]
 irina: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -13921,8 +13926,8 @@ irina: Tu as un cavalier de plus. Échange maintenant les tours.
 [irina-k775840f1]
 irina: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[irina-k4cf1de5c]
-irina: À noter : Évite une finale nulle
+[irina-k781b777e]
+irina: À noter : N’échange pas vers une finale qui n’est que nulle.
 
 [irina-k2c810d75]
 zeigt: Place un cavalier qui défend la case h2.
@@ -13932,8 +13937,8 @@ irina: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 irina: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[irina-k2afda9cc]
-irina: À noter : Cloué, il ne peut parfois pas prendre
+[irina-kfe6f87f5]
+irina: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [irina-k8fe1b221]
 irina: Il manque une case à ton pion passé. Mène-le au but.
@@ -13941,8 +13946,8 @@ irina: Il manque une case à ton pion passé. Mène-le au but.
 [irina-kc158f1d8]
 irina: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[irina-k892921b3]
-irina: À noter : Calcule les blocages et les courses
+[irina-k74abeac4]
+irina: À noter : Compte d’abord si ton adversaire est plus rapide.
 
 [irina-k4b3c3702]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -13952,92 +13957,92 @@ irina: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 irina: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[irina-ke5f5adae]
-irina: À noter : Compte les doubles pas et les obstacles
+[irina-k7e9c3a2a]
+irina: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [irina-k6c295121]
 irina: Vérifie la menace adverse
 
-[irina-k0864b7f6]
-irina: Un clouage peut la bloquer
+[irina-k7511c94f]
+irina: Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [irina-k3e86a1dc]
 irina: Repère les pièces sans défense
 
-[irina-kab91eaf5]
-irina: Elles peuvent être en sécurité
+[irina-k35799f58]
+irina: Une pièce sans défense n’est pas toujours en danger.
 
 [irina-kcd04c884]
 irina: Vérifie les coups forcés
 
-[irina-k51f6a044]
-irina: Un coup calme peut gagner
+[irina-k48baf0cf]
+irina: Parfois, un coup tout calme gagne aussi.
 
 [irina-k68d5a931]
 irina: Roque tôt
 
-[irina-kaae42778]
-irina: Vérifie les attaques à l’arrivée
+[irina-k76f497eb]
+irina: Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [irina-kda50a6fa]
 irina: Calcule tout l’échange
 
-[irina-k4cc8ca1e]
-irina: Attention aux coups intermédiaires
+[irina-kbaa754bc]
+irina: Un coup intermédiaire peut changer tout le calcul.
 
 [irina-ka7cabb7e]
 irina: Centralise les cavaliers
 
-[irina-k95975d45]
-irina: Une fourchette est possible au bord
+[irina-ke2530939]
+irina: Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [irina-ka73740f5]
 irina: Garde le bouclier de pions
 
-[irina-ke2b0b531]
-irina: Crée une case de fuite si nécessaire
+[irina-k5799e1ba]
+irina: Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [irina-k785a770d]
 irina: Active le roi en finale
 
-[irina-k09a0d5a2]
-irina: Attention au mat par pièces lourdes
+[irina-k3c27444d]
+irina: Tant qu’il reste des dames ou des tours, attention au mat.
 
 [irina-k26d5cf5e]
 irina: Utilise la règle du carré
 
-[irina-k7f858681]
-irina: Compte les doubles pas et les obstacles
+[irina-k93739303]
+irina: Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [irina-k12c9b84e]
 irina: Repousse le roi au bord
 
-[irina-k244ad128]
-irina: Évite le pat
+[irina-keaa36580]
+irina: Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [irina-k09690f07]
 irina: Tours sur colonnes ouvertes
 
-[irina-k7e9be1e2]
-irina: Une colonne semi-ouverte peut offrir une cible
+[irina-k7a31fd29]
+irina: Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [irina-k1630c749]
 irina: Avance les pions passés
 
-[irina-k6d3d6c48]
-irina: Calcule les blocages et les courses
+[irina-k5f58c277]
+irina: Compte d’abord si ton adversaire est plus rapide.
 
 [irina-kbdee86ec]
 irina: Contrôle le centre
 
-[irina-kc1023054]
-irina: La pression à distance compte
+[irina-k3fe2a3e0]
+irina: Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [irina-ka6a2e4b5]
 irina: Simplifie avec l’avantage
 
-[irina-k132f9d1f]
-irina: Évite une finale nulle
+[irina-ke973f4dd]
+irina: N’échange pas vers une finale qui n’est que nulle.
 
 [irina-k8afc47fd]
 irina: Zeitnot
@@ -14381,9 +14386,9 @@ irina: Italienne : Des maîtres italiens des XVIe et XVIIe siècles – surtout 
 zeigt: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec d3 (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 irina: Giuoco Piano signifie en italien « jeu tranquille ». La forme particulièrement calme avec D trois (comme ici) s’appelle Giuoco Pianissimo – « jeu très tranquille ».
 
-[irina-k55afac2c]
-zeigt: Noirs : La réponse 3…Fc5 n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
-irina: Noirs : La réponse Fou C cinq n’a pas de nom propre. C’est simplement la réponse classique dans la partie italienne. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
+[irina-k9c22eaaa]
+zeigt: Noirs : 3…Fc5 s’appelle Giuoco Piano ; si les Noirs jouent 3…Cf6, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après 1.e4 e5 est « parties ouvertes ».
+irina: Noirs : Fou C cinq s’appelle Giuoco Piano ; si les Noirs jouent Cavalier F six, c’est la défense des deux cavaliers. Le terme général pour toutes les parties après E quatre E cinq est « parties ouvertes ».
 
 [irina-kb78fb4a2]
 irina: Gambit vient de l’italien « gambetto » – faire un croche-pied. L’idée : on offre du matériel pour obtenir autre chose (temps, centre, attaque).

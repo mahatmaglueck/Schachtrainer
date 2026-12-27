@@ -1,5 +1,5 @@
 TITEL
-Dia da camisola grossa
+Dia do suéter grosso
 
 --------------- ABSCHNITT 1 ---------------
 
@@ -7,16 +7,16 @@ TITEL
 O aquecimento fica desligado
 
 GESCHICHTE
-Hoje o aquecimento da taberna fica desligado – Dia da camisola grossa. Entra pela porta um gigante com uma camisola tão grossa como um colchão: Paul Camisola, lenhador das montanhas. «Quem passa frio contra mim», resmunga, «não agasalhou bem o seu rei.»
+Hoje o aquecimento da taverna fica desligado – Dia do suéter grosso. Entra pela porta um gigante com um suéter tão grosso quanto um colchão: Paul Suéter, lenhador das montanhas. «Quem passa frio contra mim», resmunga, «não agasalhou bem o seu rei.»
 
 AUFTRAG
-Aquece com uma abertura, {n}. Desenvolver, rocar – e ficas quentinho.
+Aqueça-se com uma abertura, {n}. Desenvolver, rocar – e você fica quentinho.
 
 KNOPF
 Jogar uma abertura
 
 DANACH
-Já estás quente. O Paul dá umas palmadinhas na cadeira à frente dele.
+Você já está quente. O Paul dá umas batidinhas na cadeira à frente dele.
 
 --------------- ABSCHNITT 2 ---------------
 
@@ -24,22 +24,22 @@ TITEL
 Bem agasalhado
 
 GESCHICHTE
-O Paul senta-se e a cadeira range. A Erna pôs-te um cachecol. «Agasalha-o», sussurra o Gustav, «antes que venha o vento.»
+O Paul se senta e a cadeira range. A Erna pôs um cachecol em você. «Agasalhe o rei», sussurra o Gustav, «antes que venha o vento.»
 
 AUFTRAG
-Vence o Paul – e roca o mais tardar no 10.º lance. Um rei sem camisola constipa-se.
+Vença o Paul – e faça o roque no máximo no 10.º lance. Um rei sem suéter pega um resfriado.
 
 REGEL
-Ganhar e rocar o mais tardar no 10.º lance.
+Ganhar e fazer o roque no máximo no 10.º lance.
 
 DANACH
-O Paul tira uma das camisolas e oferece-ta. É enorme. Recebes o autocolante da camisola.
+O Paul tira um dos suéteres e o dá a você. É enorme. Você recebe o adesivo do suéter.
 
 GEGNER AM ANFANG
 Então, bem agasalhado?
 
 GEGNER GEWINNT
-Brrr – o teu rei congelou. Para o ano traz cachecol!
+Brrr – o seu rei congelou. No ano que vem, traga um cachecol!
 
 GEGNER VERLIERT
 Quentinho e seguro. Respeito, pequeno lenhador.

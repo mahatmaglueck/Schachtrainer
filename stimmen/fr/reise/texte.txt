@@ -883,7 +883,7 @@ erzaehler: grogne Gustav l’aveugle.
 gustav: Je veux d’abord voir comment tu joues.
 
 [pro2-1]
-erzaehler: Avance ton pion roi de deux cases – de E deux to E quatre. Touche la pièce, puis la case d’arrivée. Ou fais-la glisser avec le doigt.
+erzaehler: Avance ton pion roi de deux cases – de E deux à E quatre. Touche la pièce, puis la case d’arrivée. Ou fais-la glisser avec le doigt.
 
 [pro5-1]
 gustav: Tu as déjà joué quelque part ?

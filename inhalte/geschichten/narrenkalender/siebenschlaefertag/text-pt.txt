@@ -7,20 +7,20 @@ TITEL
 O convidado no tabuleiro
 
 GESCHICHTE
-No jardim da taberna zumbem as abelhas. No tabuleiro do Gustav, mesmo onde devia estar o rei, está deitado um animalzinho cinzento a ressonar. «Um arganaz», sussurra o Gustav.
+No jardim da taverna zumbem as abelhas. No tabuleiro do Gustav, bem onde devia estar o rei, um bichinho cinzento está deitado, roncando. «Um arganaz», sussurra o Gustav.
 
-«Edição especial», lê a Lotte em voz alta. «Se hoje fizer sol, o tempo fica bom durante sete semanas. Se hoje chover, chove durante sete semanas. É o que dizem os antigos. Por favor, não acordem o arganaz, ele tem o tempo na pata!»
+«Edição especial», lê a Lotte em voz alta. «Se hoje fizer sol, o tempo fica bom por sete semanas. Se hoje chover, chove por sete semanas. É o que dizem os antigos. Por favor, não acordem o arganaz, ele tem o tempo na pata!»
 
-Por baixo há uma adivinha: «Todos tomam conta de mim. No início escondo-me, no fim precisam de mim. Quem sou eu?» O Gustav sorri. «A melhor maneira de resolver isso é com um final.»
+Embaixo há uma adivinha: «Todos tomam conta de mim. No início me escondo, no fim precisam de mim. Quem sou eu?» O Gustav sorri. «A melhor maneira de resolver isso é com um final.»
 
 AUFTRAG
-Um final com a torre. Acorda o teu rei, porque a torre sozinha não consegue.
+Um final com a torre. Acorde o seu rei, porque a torre sozinha não consegue.
 
 KNOPF
 Jogar um final
 
 DANACH
-O animalzinho cinzento boceja, espreguiça-se e sai do tabuleiro. «É o rei», diz o Gustav. «No final, até ele tem de se levantar.»
+O bichinho cinzento boceja, se espreguiça e sai do tabuleiro. «É o rei», diz o Gustav. «No final, até ele precisa se levantar.»
 
 --------------- ABSCHNITT 2 ---------------
 
@@ -28,22 +28,22 @@ TITEL
 Sete semanas de sol
 
 GESCHICHTE
-O arganaz instalou-se no ombro da Lotte. «Chiu», faz ela. «Jogamos muito baixinho. E quem levar um peão até ao fim decide o tempo.»
+O arganaz se instalou no ombro da Lotte. «Psiu», faz ela. «Jogamos bem baixinho. E quem levar um peão até o fim decide o tempo.»
 
 AUFTRAG
-Ganha à Lotte e promove um peão pelo caminho. Então o sol vai brilhar durante sete semanas.
+Vença a Lotte e promova um peão pelo caminho. Então o sol vai brilhar por sete semanas.
 
 REGEL
 Ganhar e promover um peão pelo caminho.
 
 DANACH
-A Lotte festeja o mais baixinho que consegue. O arganaz abre um olho, e a nuvem por cima da taberna desfaz-se. Recebes o autocolante do sol.
+A Lotte comemora o mais baixinho que consegue. O arganaz abre um olho, e a nuvem em cima da taverna se desfaz. Você recebe o adesivo do sol.
 
 GEGNER AM ANFANG
-Chiu! Não jogues tão alto, ele está a dormir!
+Psiu! Não jogue tão alto, ele está dormindo!
 
 GEGNER GEWINNT
 Ganhei! Ups, agora ele acordou.
 
 GEGNER VERLIERT
-Está bem. Então és tu que decides o tempo.
+Está bem. Então é você que decide o tempo.

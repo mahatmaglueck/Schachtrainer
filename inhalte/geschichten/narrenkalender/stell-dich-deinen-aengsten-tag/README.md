@@ -39,7 +39,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 7 von 7 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#angst) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 7 von 7 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#angst) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 7 von 7 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#angst) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 7 von 7 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#angst) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 2 von 7 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#angst) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 7 von 7 | [Stimmen Russisch](../../../../stimmen/ru/README.md#angst) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 7 von 7 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#angst) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

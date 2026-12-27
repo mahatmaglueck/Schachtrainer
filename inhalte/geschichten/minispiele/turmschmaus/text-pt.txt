@@ -2,10 +2,10 @@ TITEL
 Banquete das torres
 
 GEGNER ZUR BEGRÜSSUNG
-A minha torre só teme a barriga vazia!
+Minha torre só teme a barriga vazia!
 
 REGEL
-Torre contra torre: quem come mais? Cuidado, podem capturar-se.
+Torre contra torre: quem come mais? Cuidado, elas podem se capturar.
 
 TIPP
-Antes de cada lance, olha toda a fila e toda a coluna.
+Antes de cada lance, olhe a fila inteira e a coluna inteira.

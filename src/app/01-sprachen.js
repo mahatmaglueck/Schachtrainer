@@ -48,7 +48,7 @@ const L10D = (() => {
 function T(k, v) {
   const o = L10O[LANG];
   let s = (o && o[k]) || L10D.t[k] || L10N.de[k] || k;
-  if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => (v[x] != null ? v[x] : m));
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => (v[x] != null ? trName(v[x]) : m));
   return s;
 }
 const NF = v =>
@@ -114,6 +114,10 @@ function trRaw(x) {
     })
     .join('');
 }
+// Setzt ein Satz den Namen eines Trainers oder Gegners ein, steht er dort in der eigenen Sprache. Alle anderen Werte bleiben, wie sie sind.
+function trName(x) {
+  return TRX.on && TRX.raw.has(x) && [...COACHES, ...CHARS].some(c => c.n === x) ? trRaw(x) : x;
+}
 function trS(s) {
   if (!TRX.on || !s) return null;
   const t = s.trim();
@@ -135,6 +139,12 @@ function trS(s) {
       });
       break;
     }
+  // „Oma Erna · Zieh auf dem Brett.“: Zusammengesetzte Zeilen Teil für Teil
+  if (r == null && t.includes(' · '))
+    r = t
+      .split(' · ')
+      .map(x => trS(x) || x)
+      .join(' · ');
   return r == null || r === t ? null : s.replace(t, r);
 }
 const TRA = ['title', 'placeholder', 'aria-label'];

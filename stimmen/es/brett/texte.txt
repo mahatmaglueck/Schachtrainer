@@ -8070,9 +8070,9 @@ gustav: Las blancas recapturan. El caballo está fuerte en el centro.
 zeigt: Desarrollo con ataque a e4 – las blancas deben defender el peón.
 gustav: Desarrollo con ataque a E cuatro – las blancas deben defender el peón.
 
-[gustav-k4da0eb41]
-zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
-gustav: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
+[gustav-k77bd41b9]
+zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
+gustav: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
 
 [gustav-kf6c3f1ee]
 zeigt: La famosa jugada Najdorf. Quita la casilla b5 al caballo y al alfil, prepara …b5 (contraataque en el flanco de dama) y deja abierto si luego vendrá …e5 o …e6.
@@ -8086,9 +8086,9 @@ gustav: Ataque inglés: el alfil defiende D cuatro. El plan es F tres, Dama D do
 zeigt: Las negras expulsan al caballo ganando tiempo y espacio. El precio: d5 se convierte en un agujero y el peón d6 queda retrasado. Es el conflicto básico de esta variante.
 gustav: Las negras expulsan al caballo ganando tiempo y espacio. El precio: D cinco se convierte en un agujero y el peón D seis queda retrasado. Es el conflicto básico de esta variante.
 
-[gustav-k56d41f81]
-zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 simplemente lo capturarían.)
-gustav: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco simplemente lo capturarían.)
+[gustav-k2b76c6ae]
+zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 el alfil de c8 lo cambiaría.)
+gustav: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco el alfil de C ocho lo cambiaría.)
 
 [gustav-kde29eb63]
 zeigt: Las negras desarrollan el alfil justo donde vigila el agujero de d5. Recuerda: quien controla d5 controla esta variante.
@@ -8101,9 +8101,9 @@ gustav: Una jugada versátil: apoya E cuatro, impide Caballo G cuatro (ataque al
 [gustav-k74d32500]
 gustav: Desarrollo y preparación del enroque.
 
-[gustav-k6df0158e]
-zeigt: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Ah6.
-gustav: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Alfil H seis.
+[gustav-kf422929e]
+zeigt: La dama defiende el alfil de e3 y deja libre el camino para el enroque largo.
+gustav: La dama defiende el alfil de E tres y deja libre el camino para el enroque largo.
 
 [gustav-kaaa32680]
 gustav: El rey negro se pone a salvo – en el flanco de rey.
@@ -8237,9 +8237,9 @@ gustav: La torre va a la columna e: apoya E cuatro y el futuro avance D cuatro. 
 zeigt: Una importante jugada profiláctica: las negras crean la casilla de retirada a7 para el alfil de c5. Sin a6, las blancas podrían expulsar el alfil con b4 o d4 y ganar tiempo.
 gustav: Una importante jugada profiláctica: las negras crean la casilla de retirada A siete para el alfil de C cinco. Sin A seis, las blancas podrían expulsar el alfil con B cuatro o D cuatro y ganar tiempo.
 
-[gustav-k89be49f3]
-zeigt: También las blancas retiran su alfil por precaución. En b3 está a salvo de …d5 y …Ca5, pero sigue apuntando a f7.
-gustav: También las blancas retiran su alfil por precaución. En B tres está a salvo de D cinco y Caballo A cinco, pero sigue apuntando a F siete.
+[gustav-k34c76529]
+zeigt: También las blancas retiran su alfil por precaución. En b3 sigue apuntando a f7. Si llega …Ca5, gracias a c3 tiene la casilla c2.
+gustav: También las blancas retiran su alfil por precaución. En B tres sigue apuntando a F siete. Si llega Caballo A cinco, gracias a C tres tiene la casilla C dos.
 
 [gustav-k9872bc41]
 zeigt: El alfil sale de la línea de tiro de d4 y b4, pero sigue en su diagonal hacia f2. Muy típico: alfil en b3 contra alfil en a7.
@@ -8269,9 +8269,9 @@ gustav: Las negras rechazan y apoyan D cinco con firmeza. Inconveniente: el alfi
 zeigt: Las blancas aumentan la presión sobre d5.
 gustav: Las blancas aumentan la presión sobre D cinco.
 
-[gustav-k9e81a5e0]
-zeigt: Las negras defienden d5 por segunda vez y se desarrollan a la vez.
-gustav: Las negras defienden D cinco por segunda vez y se desarrollan a la vez.
+[gustav-k3c09e6c4]
+zeigt: Las negras defienden d5 una vez más y se desarrollan a la vez.
+gustav: Las negras defienden D cinco una vez más y se desarrollan a la vez.
 
 [gustav-ka0f454d6]
 zeigt: El alfil clava al caballo de f6 contra la dama. Así el caballo solo defiende d5 de forma limitada – presión indirecta sobre d5.
@@ -8291,8 +8291,9 @@ gustav: Desarrollo, control de E cinco.
 [gustav-k8015accb]
 gustav: Las negras le plantean la pregunta al alfil: ¿cambiar o retirarse? A la vez el rey obtiene un respiro contra futuros mates de pasillo.
 
-[gustav-k5183ab4f]
-gustav: Las blancas mantienen la clavada.
+[gustav-k0182d3d6]
+zeigt: Las blancas conservan el alfil y la presión sobre f6.
+gustav: Las blancas conservan el alfil y la presión sobre F seis.
 
 [gustav-k86b2984a]
 zeigt: Variante Tartakower: las negras resuelven su problema principal. El alfil de c8 entra en juego por b7 y apunta al centro. Más tarde las negras suelen liberarse con …c5.
@@ -8574,8 +8575,8 @@ gustav: Rey expuesto
 [gustav-k98623329]
 gustav: Plan de apertura
 
-[gustav-k79554779]
-gustav: Final de torres
+[gustav-kb7b9f28f]
+gustav: Torre y peón pasado
 
 [gustav-k286297c9]
 gustav: Sacrificio
@@ -8607,8 +8608,8 @@ gustav: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla 
 [gustav-kab5ab536]
 gustav: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[gustav-kef796e15]
-gustav: Ten en cuenta: Avisa antes de ajustar
+[gustav-k919e946f]
+gustav: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
 
 [gustav-kc96af1ff]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -8618,8 +8619,8 @@ gustav: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin 
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 gustav: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[gustav-kb4b7645b]
-gustav: Ten en cuenta: Una clavada puede impedirla
+[gustav-k9b82b27d]
+gustav: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
 
 [gustav-k52eda834]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -8629,8 +8630,8 @@ gustav: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 gustav: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[gustav-k0363c40f]
-gustav: Ten en cuenta: Una pieza sin defensa puede estar segura
+[gustav-k9c0ec211]
+gustav: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
 
 [gustav-k02208d8a]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -8640,8 +8641,8 @@ gustav: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 gustav: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[gustav-kc017c13a]
-gustav: Ten en cuenta: Cuenta la presión a distancia
+[gustav-k506e1224]
+gustav: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
 
 [gustav-kd33f5e47]
 gustav: Pon en juego otra pieza menor hacia el centro.
@@ -8649,8 +8650,8 @@ gustav: Pon en juego otra pieza menor hacia el centro.
 [gustav-kcb557bcb]
 gustav: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[gustav-k6c359ae5]
-gustav: Ten en cuenta: Aprovecha una victoria inmediata
+[gustav-ka6e057d6]
+gustav: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
 
 [gustav-k2eba891b]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -8659,8 +8660,8 @@ gustav: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el
 [gustav-k76d3c7ab]
 gustav: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[gustav-kdc321180]
-gustav: Ten en cuenta: Salva una pieza atacada
+[gustav-kf98203f2]
+gustav: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
 
 [gustav-k121d154b]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -8670,8 +8671,8 @@ gustav: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F 
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 gustav: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[gustav-k2cea74f3]
-gustav: Ten en cuenta: Recaptura escandinava
+[gustav-k08629a2c]
+gustav: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [gustav-ke3f1a69f]
 gustav: ¿Qué jugada pone a salvo a tu rey?
@@ -8679,8 +8680,8 @@ gustav: ¿Qué jugada pone a salvo a tu rey?
 [gustav-k4abab21b]
 gustav: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[gustav-k50b54f3c]
-gustav: Ten en cuenta: Comprueba los ataques al destino
+[gustav-kb9b374f4]
+gustav: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [gustav-k70d6cf6f]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -8690,8 +8691,8 @@ gustav: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D c
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 gustav: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[gustav-k1a910e1b]
-gustav: Ten en cuenta: En el borde puede haber horquilla
+[gustav-k8ee632c8]
+gustav: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
 
 [gustav-kc0325522]
 gustav: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -8699,8 +8700,8 @@ gustav: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [gustav-ke6cf7f7f]
 gustav: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[gustav-ka9aaf7e5]
-gustav: Ten en cuenta: Cuidado con el mate de piezas mayores
+[gustav-k84f1dd36]
+gustav: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [gustav-kb1321df5]
 gustav: El rey está en el borde. Da mate en una jugada.
@@ -8709,8 +8710,8 @@ gustav: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 gustav: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[gustav-k6e75d118]
-gustav: Ten en cuenta: Evita el ahogado
+[gustav-k7f7ed338]
+gustav: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [gustav-ka3a9f66d]
 gustav: Mira primero todos los jaques. ¿Cuál es mate?
@@ -8719,8 +8720,8 @@ gustav: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 gustav: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[gustav-k4ff39a30]
-gustav: Ten en cuenta: Una jugada tranquila puede ganar
+[gustav-kb4c7a2a4]
+gustav: Ten en cuenta: A veces también gana una jugada muy tranquila.
 
 [gustav-k8cae588b]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -8730,8 +8731,8 @@ gustav: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 gustav: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[gustav-k6effefb1]
-gustav: Ten en cuenta: Atención a las intermedias
+[gustav-kf28e8440]
+gustav: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
 
 [gustav-k2cdbf131]
 gustav: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -8739,8 +8740,8 @@ gustav: ¿Qué caballo desarrollas sin llevarlo al borde?
 [gustav-k9aabab1a]
 gustav: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[gustav-k6a68b732]
-gustav: Ten en cuenta: El alfil puede tener una amenaza urgente
+[gustav-k2457c6f8]
+gustav: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
 
 [gustav-k920a6615]
 gustav: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -8748,8 +8749,8 @@ gustav: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [gustav-ka2058a19]
 gustav: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[gustav-ke48d54f8]
-gustav: Ten en cuenta: Los gambitos pueden justificarlos
+[gustav-k588e15b6]
+gustav: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [gustav-kff922e74]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -8758,8 +8759,8 @@ gustav: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
 [gustav-k763babba]
 gustav: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[gustav-ke9bfaecf]
-gustav: Ten en cuenta: Crea una salida si hace falta
+[gustav-ke38d84bb]
+gustav: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [gustav-k2964edbd]
 gustav: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -8767,8 +8768,8 @@ gustav: Queda una pieza entre tus torres. Sácala de la primera fila.
 [gustav-kac58cd02]
 gustav: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[gustav-k397fab19]
-gustav: Ten en cuenta: Responde a amenazas urgentes
+[gustav-k965ce980]
+gustav: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
 
 [gustav-k993568bb]
 gustav: Pon tu torre en una columna sin peones.
@@ -8776,8 +8777,8 @@ gustav: Pon tu torre en una columna sin peones.
 [gustav-keae3a890]
 gustav: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[gustav-k41231ebf]
-gustav: Ten en cuenta: Una semiabierta puede ofrecer un objetivo
+[gustav-kc26910dc]
+gustav: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
 
 [gustav-k1c190948]
 gustav: Tienes un caballo de más. Cambia ahora las torres.
@@ -8785,8 +8786,8 @@ gustav: Tienes un caballo de más. Cambia ahora las torres.
 [gustav-ka6ab3651]
 gustav: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[gustav-k27d187cb]
-gustav: Ten en cuenta: Evita llegar a tablas
+[gustav-k93500910]
+gustav: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
 
 [gustav-ka2d06907]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -8796,8 +8797,8 @@ gustav: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 gustav: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[gustav-k9da4dcb8]
-gustav: Ten en cuenta: Clavado quizá no pueda capturar
+[gustav-ke5c38d74]
+gustav: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
 
 [gustav-ka0cce0a5]
 gustav: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -8805,8 +8806,8 @@ gustav: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [gustav-k6f7b8c24]
 gustav: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[gustav-k2355567c]
-gustav: Ten en cuenta: Calcula bloqueos y carreras
+[gustav-kaa9a1a17]
+gustav: Ten en cuenta: Cuenta antes si tu rival es más rápido.
 
 [gustav-kf82833aa]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -8816,92 +8817,92 @@ gustav: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu 
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 gustav: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[gustav-kf0335c11]
-gustav: Ten en cuenta: Cuenta dobles pasos y obstáculos
+[gustav-ke8e5e62c]
+gustav: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [gustav-ka79d86a1]
 gustav: Comprueba la amenaza rival
 
-[gustav-k6a4b4161]
-gustav: Una clavada puede impedirla
+[gustav-ka9b1f1df]
+gustav: A veces solo parece un ataque, porque la pieza está clavada.
 
 [gustav-kac64db72]
 gustav: Revisa piezas sueltas
 
-[gustav-k08085f89]
-gustav: Una pieza sin defensa puede estar segura
+[gustav-k103a1a7b]
+gustav: Una pieza sin defensa no siempre está en peligro.
 
 [gustav-k42fb49d6]
 gustav: Busca jugadas forzadas
 
-[gustav-k822ea102]
-gustav: Una jugada tranquila puede ganar
+[gustav-k25c93db2]
+gustav: A veces también gana una jugada muy tranquila.
 
 [gustav-k6503402b]
 gustav: Enroca pronto
 
-[gustav-kb0097dee]
-gustav: Comprueba los ataques al destino
+[gustav-k0b109eba]
+gustav: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [gustav-k4cc957f6]
 gustav: Calcula todo el cambio
 
-[gustav-k699b7d3b]
-gustav: Atención a las intermedias
+[gustav-kc52dee02]
+gustav: Una jugada intermedia puede cambiar todo el cálculo.
 
 [gustav-k12793667]
 gustav: Centraliza los caballos
 
-[gustav-k9ec86809]
-gustav: En el borde puede haber horquilla
+[gustav-kcee74f8e]
+gustav: En el borde, el caballo es bueno si allí amenaza algo.
 
 [gustav-k185a0471]
 gustav: Conserva el escudo de peones
 
-[gustav-k33775771]
-gustav: Crea una salida si hace falta
+[gustav-k524a3175]
+gustav: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [gustav-k4a39179e]
 gustav: Activa el rey en el final
 
-[gustav-k56677e7b]
-gustav: Cuidado con el mate de piezas mayores
+[gustav-k4642ec60]
+gustav: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [gustav-k3e522656]
 gustav: Usa la regla del cuadrado
 
-[gustav-kd7b62123]
-gustav: Cuenta dobles pasos y obstáculos
+[gustav-kf4f62b06]
+gustav: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [gustav-k777914f5]
 gustav: Lleva al rey al borde
 
-[gustav-k26b0485a]
-gustav: Evita el ahogado
+[gustav-k56f042ea]
+gustav: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [gustav-ka5081d78]
 gustav: Torres en columnas abiertas
 
-[gustav-k61fb04c1]
-gustav: Una semiabierta puede ofrecer un objetivo
+[gustav-k44d89866]
+gustav: También es buena para la torre una columna donde solo hay un peón rival.
 
 [gustav-k973d6251]
 gustav: Avanza los peones pasados
 
-[gustav-k69039956]
-gustav: Calcula bloqueos y carreras
+[gustav-k21911e3d]
+gustav: Cuenta antes si tu rival es más rápido.
 
 [gustav-k6a1ed461]
 gustav: Controla el centro
 
-[gustav-k130041bc]
-gustav: Cuenta la presión a distancia
+[gustav-k78160b02]
+gustav: También las piezas lejanas pueden presionar el centro.
 
 [gustav-k0e3e428b]
 gustav: Simplifica con ventaja
 
-[gustav-k62f72f9d]
-gustav: Evita llegar a tablas
+[gustav-ke9cd73ba]
+gustav: No cambies piezas para llegar a un final que solo es tablas.
 
 [gustav-kaa0e3243]
 gustav: Apuro de tiempo
@@ -9261,9 +9262,9 @@ gustav: Italiana: Maestros italianos de los siglos XVI y XVII – sobre todo Gio
 zeigt: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con d3 (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 gustav: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con D tres (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 
-[gustav-k4a35f575]
-zeigt: Negras: La respuesta 3…Ac5 no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
-gustav: Negras: La respuesta Alfil C cinco no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
+[gustav-k47fb7a36]
+zeigt: Negras: 3…Ac5 se llama Giuoco Piano; si las negras juegan 3…Cf6, es la defensa de los dos caballos. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
+gustav: Negras: Alfil C cinco se llama Giuoco Piano; si las negras juegan Caballo F seis, es la defensa de los dos caballos. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
 
 [gustav-k868132f8]
 gustav: Gambito viene del italiano «gambetto» – poner la zancadilla. Significa: ofreces material para conseguir otra cosa (tiempo, centro, ataque).
@@ -9354,9 +9355,9 @@ erna: Las blancas recapturan. El caballo está fuerte en el centro.
 zeigt: Desarrollo con ataque a e4 – las blancas deben defender el peón.
 erna: Desarrollo con ataque a E cuatro – las blancas deben defender el peón.
 
-[erna-k893dd123]
-zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
-erna: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
+[erna-k01264ccb]
+zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
+erna: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
 
 [erna-k074e9cd4]
 zeigt: La famosa jugada Najdorf. Quita la casilla b5 al caballo y al alfil, prepara …b5 (contraataque en el flanco de dama) y deja abierto si luego vendrá …e5 o …e6.
@@ -9370,9 +9371,9 @@ erna: Ataque inglés: el alfil defiende D cuatro. El plan es F tres, Dama D dos,
 zeigt: Las negras expulsan al caballo ganando tiempo y espacio. El precio: d5 se convierte en un agujero y el peón d6 queda retrasado. Es el conflicto básico de esta variante.
 erna: Las negras expulsan al caballo ganando tiempo y espacio. El precio: D cinco se convierte en un agujero y el peón D seis queda retrasado. Es el conflicto básico de esta variante.
 
-[erna-ka1b52a0b]
-zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 simplemente lo capturarían.)
-erna: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco simplemente lo capturarían.)
+[erna-ka9fd4dc4]
+zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 el alfil de c8 lo cambiaría.)
+erna: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco el alfil de C ocho lo cambiaría.)
 
 [erna-k29637e2d]
 zeigt: Las negras desarrollan el alfil justo donde vigila el agujero de d5. Recuerda: quien controla d5 controla esta variante.
@@ -9385,9 +9386,9 @@ erna: Una jugada versátil: apoya E cuatro, impide Caballo G cuatro (ataque al a
 [erna-k22a4a752]
 erna: Desarrollo y preparación del enroque.
 
-[erna-kd0df5e7c]
-zeigt: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Ah6.
-erna: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Alfil H seis.
+[erna-kbd0c07e4]
+zeigt: La dama defiende el alfil de e3 y deja libre el camino para el enroque largo.
+erna: La dama defiende el alfil de E tres y deja libre el camino para el enroque largo.
 
 [erna-k40dcefb2]
 erna: El rey negro se pone a salvo – en el flanco de rey.
@@ -9521,9 +9522,9 @@ erna: La torre va a la columna e: apoya E cuatro y el futuro avance D cuatro. Ad
 zeigt: Una importante jugada profiláctica: las negras crean la casilla de retirada a7 para el alfil de c5. Sin a6, las blancas podrían expulsar el alfil con b4 o d4 y ganar tiempo.
 erna: Una importante jugada profiláctica: las negras crean la casilla de retirada A siete para el alfil de C cinco. Sin A seis, las blancas podrían expulsar el alfil con B cuatro o D cuatro y ganar tiempo.
 
-[erna-k47ca770d]
-zeigt: También las blancas retiran su alfil por precaución. En b3 está a salvo de …d5 y …Ca5, pero sigue apuntando a f7.
-erna: También las blancas retiran su alfil por precaución. En B tres está a salvo de D cinco y Caballo A cinco, pero sigue apuntando a F siete.
+[erna-k15edfa8b]
+zeigt: También las blancas retiran su alfil por precaución. En b3 sigue apuntando a f7. Si llega …Ca5, gracias a c3 tiene la casilla c2.
+erna: También las blancas retiran su alfil por precaución. En B tres sigue apuntando a F siete. Si llega Caballo A cinco, gracias a C tres tiene la casilla C dos.
 
 [erna-k877dab73]
 zeigt: El alfil sale de la línea de tiro de d4 y b4, pero sigue en su diagonal hacia f2. Muy típico: alfil en b3 contra alfil en a7.
@@ -9553,9 +9554,9 @@ erna: Las negras rechazan y apoyan D cinco con firmeza. Inconveniente: el alfil 
 zeigt: Las blancas aumentan la presión sobre d5.
 erna: Las blancas aumentan la presión sobre D cinco.
 
-[erna-k48c86116]
-zeigt: Las negras defienden d5 por segunda vez y se desarrollan a la vez.
-erna: Las negras defienden D cinco por segunda vez y se desarrollan a la vez.
+[erna-kd73294f6]
+zeigt: Las negras defienden d5 una vez más y se desarrollan a la vez.
+erna: Las negras defienden D cinco una vez más y se desarrollan a la vez.
 
 [erna-k891bde64]
 zeigt: El alfil clava al caballo de f6 contra la dama. Así el caballo solo defiende d5 de forma limitada – presión indirecta sobre d5.
@@ -9575,8 +9576,9 @@ erna: Desarrollo, control de E cinco.
 [erna-k1a2dfcdd]
 erna: Las negras le plantean la pregunta al alfil: ¿cambiar o retirarse? A la vez el rey obtiene un respiro contra futuros mates de pasillo.
 
-[erna-k162b2925]
-erna: Las blancas mantienen la clavada.
+[erna-kb4486860]
+zeigt: Las blancas conservan el alfil y la presión sobre f6.
+erna: Las blancas conservan el alfil y la presión sobre F seis.
 
 [erna-k5bee0298]
 zeigt: Variante Tartakower: las negras resuelven su problema principal. El alfil de c8 entra en juego por b7 y apunta al centro. Más tarde las negras suelen liberarse con …c5.
@@ -9858,8 +9860,8 @@ erna: Rey expuesto
 [erna-k39fdcc8b]
 erna: Plan de apertura
 
-[erna-k884aed0b]
-erna: Final de torres
+[erna-k67dd11dd]
+erna: Torre y peón pasado
 
 [erna-kc2035cbf]
 erna: Sacrificio
@@ -9891,8 +9893,8 @@ erna: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al
 [erna-k3c9291d4]
 erna: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[erna-ke528d757]
-erna: Ten en cuenta: Avisa antes de ajustar
+[erna-k2676d965]
+erna: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
 
 [erna-kbdecc2ed]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -9902,8 +9904,8 @@ erna: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin de
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 erna: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[erna-k0246d535]
-erna: Ten en cuenta: Una clavada puede impedirla
+[erna-k1b4877a3]
+erna: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
 
 [erna-k4c96d9f2]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -9913,8 +9915,8 @@ erna: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 erna: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[erna-k5802a9bd]
-erna: Ten en cuenta: Una pieza sin defensa puede estar segura
+[erna-kfdc65737]
+erna: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
 
 [erna-kc565b1a4]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -9924,8 +9926,8 @@ erna: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 erna: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[erna-k02e812d0]
-erna: Ten en cuenta: Cuenta la presión a distancia
+[erna-k88907706]
+erna: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
 
 [erna-k1e3b595d]
 erna: Pon en juego otra pieza menor hacia el centro.
@@ -9933,8 +9935,8 @@ erna: Pon en juego otra pieza menor hacia el centro.
 [erna-kae7dbb4d]
 erna: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[erna-ka5bcf123]
-erna: Ten en cuenta: Aprovecha una victoria inmediata
+[erna-k740459f8]
+erna: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
 
 [erna-k2f5a9c6d]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -9943,8 +9945,8 @@ erna: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el c
 [erna-k1d0f0345]
 erna: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[erna-kfd47dbfe]
-erna: Ten en cuenta: Salva una pieza atacada
+[erna-kec5a81b8]
+erna: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
 
 [erna-ke7323769]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -9954,8 +9956,8 @@ erna: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tr
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 erna: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[erna-k1ec5e16d]
-erna: Ten en cuenta: Recaptura escandinava
+[erna-k623355c6]
+erna: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [erna-kb87c7de5]
 erna: ¿Qué jugada pone a salvo a tu rey?
@@ -9963,8 +9965,8 @@ erna: ¿Qué jugada pone a salvo a tu rey?
 [erna-kb4b4bed9]
 erna: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[erna-k64fac8da]
-erna: Ten en cuenta: Comprueba los ataques al destino
+[erna-k61ef941e]
+erna: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [erna-kf6338f1d]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -9974,8 +9976,8 @@ erna: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cin
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 erna: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[erna-k0bdd3ae5]
-erna: Ten en cuenta: En el borde puede haber horquilla
+[erna-k710b8bda]
+erna: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
 
 [erna-k8920a330]
 erna: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -9983,8 +9985,8 @@ erna: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [erna-kac6e0225]
 erna: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[erna-k7c1172af]
-erna: Ten en cuenta: Cuidado con el mate de piezas mayores
+[erna-k5cb858c4]
+erna: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [erna-k0a786e3f]
 erna: El rey está en el borde. Da mate en una jugada.
@@ -9993,8 +9995,8 @@ erna: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 erna: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[erna-k5c7c68d6]
-erna: Ten en cuenta: Evita el ahogado
+[erna-k317d3b26]
+erna: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [erna-k43e9263b]
 erna: Mira primero todos los jaques. ¿Cuál es mate?
@@ -10003,8 +10005,8 @@ erna: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 erna: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[erna-k38444c8e]
-erna: Ten en cuenta: Una jugada tranquila puede ganar
+[erna-k59dfbcce]
+erna: Ten en cuenta: A veces también gana una jugada muy tranquila.
 
 [erna-ka3ddbb29]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -10014,8 +10016,8 @@ erna: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 erna: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[erna-kf4eb942f]
-erna: Ten en cuenta: Atención a las intermedias
+[erna-ke51dc0f6]
+erna: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
 
 [erna-k0402d0cb]
 erna: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -10023,8 +10025,8 @@ erna: ¿Qué caballo desarrollas sin llevarlo al borde?
 [erna-kc8d97588]
 erna: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[erna-k3ca4ffe4]
-erna: Ten en cuenta: El alfil puede tener una amenaza urgente
+[erna-kbeaa0ece]
+erna: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
 
 [erna-ka4effb5f]
 erna: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -10032,8 +10034,8 @@ erna: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [erna-k48a9453b]
 erna: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[erna-k2fed92f2]
-erna: Ten en cuenta: Los gambitos pueden justificarlos
+[erna-kc6b744f4]
+erna: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [erna-k1df09766]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -10042,8 +10044,8 @@ erna: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
 [erna-kcbd4d2b8]
 erna: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[erna-k7a49df55]
-erna: Ten en cuenta: Crea una salida si hace falta
+[erna-ke70af3b1]
+erna: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [erna-k24b270c3]
 erna: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -10051,8 +10053,8 @@ erna: Queda una pieza entre tus torres. Sácala de la primera fila.
 [erna-k100e0910]
 erna: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[erna-k0a7567db]
-erna: Ten en cuenta: Responde a amenazas urgentes
+[erna-k4b94b292]
+erna: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
 
 [erna-k85f200fd]
 erna: Pon tu torre en una columna sin peones.
@@ -10060,8 +10062,8 @@ erna: Pon tu torre en una columna sin peones.
 [erna-kea427612]
 erna: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[erna-k63469495]
-erna: Ten en cuenta: Una semiabierta puede ofrecer un objetivo
+[erna-k9a202902]
+erna: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
 
 [erna-k18ef803e]
 erna: Tienes un caballo de más. Cambia ahora las torres.
@@ -10069,8 +10071,8 @@ erna: Tienes un caballo de más. Cambia ahora las torres.
 [erna-kbd0d405b]
 erna: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[erna-ke3e4d861]
-erna: Ten en cuenta: Evita llegar a tablas
+[erna-k7ed3cb56]
+erna: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
 
 [erna-k3d80a325]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -10080,8 +10082,8 @@ erna: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 erna: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[erna-k174052fe]
-erna: Ten en cuenta: Clavado quizá no pueda capturar
+[erna-ke23c16f6]
+erna: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
 
 [erna-k4f0044e7]
 erna: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -10089,8 +10091,8 @@ erna: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [erna-kbc1f4d42]
 erna: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[erna-k69a516ca]
-erna: Ten en cuenta: Calcula bloqueos y carreras
+[erna-k443ba139]
+erna: Ten en cuenta: Cuenta antes si tu rival es más rápido.
 
 [erna-kb0ce0998]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -10100,92 +10102,92 @@ erna: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu re
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 erna: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[erna-kd3334d9f]
-erna: Ten en cuenta: Cuenta dobles pasos y obstáculos
+[erna-k9cd764a2]
+erna: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [erna-k2003304f]
 erna: Comprueba la amenaza rival
 
-[erna-kae58c3a3]
-erna: Una clavada puede impedirla
+[erna-k3798e535]
+erna: A veces solo parece un ataque, porque la pieza está clavada.
 
 [erna-kcee28f08]
 erna: Revisa piezas sueltas
 
-[erna-k32879d27]
-erna: Una pieza sin defensa puede estar segura
+[erna-k5377f599]
+erna: Una pieza sin defensa no siempre está en peligro.
 
 [erna-k17a94938]
 erna: Busca jugadas forzadas
 
-[erna-k7e1811a8]
-erna: Una jugada tranquila puede ganar
+[erna-k8e2bffdc]
+erna: A veces también gana una jugada muy tranquila.
 
 [erna-k6702f98d]
 erna: Enroca pronto
 
-[erna-k8bd6e514]
-erna: Comprueba los ataques al destino
+[erna-kc017812c]
+erna: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [erna-k1d925bf0]
 erna: Calcula todo el cambio
 
-[erna-k1cbd33f9]
-erna: Atención a las intermedias
+[erna-ka28ff4f8]
+erna: Una jugada intermedia puede cambiar todo el cálculo.
 
 [erna-k6b618a69]
 erna: Centraliza los caballos
 
-[erna-kcb595e53]
-erna: En el borde puede haber horquilla
+[erna-k03341350]
+erna: En el borde, el caballo es bueno si allí amenaza algo.
 
 [erna-kd5ccc8cf]
 erna: Conserva el escudo de peones
 
-[erna-k47a19c57]
-erna: Crea una salida si hace falta
+[erna-ka3f1af83]
+erna: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [erna-k820e7a68]
 erna: Activa el rey en el final
 
-[erna-k77cf95fd]
-erna: Cuidado con el mate de piezas mayores
+[erna-kbbf7ecde]
+erna: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [erna-k7979b840]
 erna: Usa la regla del cuadrado
 
-[erna-k917e9239]
-erna: Cuenta dobles pasos y obstáculos
+[erna-kfcf4b714]
+erna: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [erna-k7f57916b]
 erna: Lleva al rey al borde
 
-[erna-kd39dbb00]
-erna: Evita el ahogado
+[erna-ka6eea310]
+erna: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [erna-kb7b1b4ca]
 erna: Torres en columnas abiertas
 
-[erna-k053714e7]
-erna: Una semiabierta puede ofrecer un objetivo
+[erna-k58d28c34]
+erna: También es buena para la torre una columna donde solo hay un peón rival.
 
 [erna-k014fbbbf]
 erna: Avanza los peones pasados
 
-[erna-kb4b79384]
-erna: Calcula bloqueos y carreras
+[erna-k6b31f18f]
+erna: Cuenta antes si tu rival es más rápido.
 
 [erna-kc1f92143]
 erna: Controla el centro
 
-[erna-ke550dc62]
-erna: Cuenta la presión a distancia
+[erna-kb310f46c]
+erna: También las piezas lejanas pueden presionar el centro.
 
 [erna-kc89811cd]
 erna: Simplifica con ventaja
 
-[erna-ke1c84133]
-erna: Evita llegar a tablas
+[erna-k4d2f6178]
+erna: No cambies piezas para llegar a un final que solo es tablas.
 
 [erna-k01e52f69]
 erna: Apuro de tiempo
@@ -10545,9 +10547,9 @@ erna: Italiana: Maestros italianos de los siglos XVI y XVII – sobre todo Gioac
 zeigt: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con d3 (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 erna: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con D tres (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 
-[erna-k4422c573]
-zeigt: Negras: La respuesta 3…Ac5 no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
-erna: Negras: La respuesta Alfil C cinco no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
+[erna-k3bf54944]
+zeigt: Negras: 3…Ac5 se llama Giuoco Piano; si las negras juegan 3…Cf6, es la defensa de los dos caballos. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
+erna: Negras: Alfil C cinco se llama Giuoco Piano; si las negras juegan Caballo F seis, es la defensa de los dos caballos. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
 
 [erna-kaab6e07e]
 erna: Gambito viene del italiano «gambetto» – poner la zancadilla. Significa: ofreces material para conseguir otra cosa (tiempo, centro, ataque).
@@ -10638,9 +10640,9 @@ theo: Las blancas recapturan. El caballo está fuerte en el centro.
 zeigt: Desarrollo con ataque a e4 – las blancas deben defender el peón.
 theo: Desarrollo con ataque a E cuatro – las blancas deben defender el peón.
 
-[theo-k0dfb2359]
-zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
-theo: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
+[theo-k702e6f71]
+zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
+theo: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
 
 [theo-k5743cda6]
 zeigt: La famosa jugada Najdorf. Quita la casilla b5 al caballo y al alfil, prepara …b5 (contraataque en el flanco de dama) y deja abierto si luego vendrá …e5 o …e6.
@@ -10654,9 +10656,9 @@ theo: Ataque inglés: el alfil defiende D cuatro. El plan es F tres, Dama D dos,
 zeigt: Las negras expulsan al caballo ganando tiempo y espacio. El precio: d5 se convierte en un agujero y el peón d6 queda retrasado. Es el conflicto básico de esta variante.
 theo: Las negras expulsan al caballo ganando tiempo y espacio. El precio: D cinco se convierte en un agujero y el peón D seis queda retrasado. Es el conflicto básico de esta variante.
 
-[theo-kd82eafc9]
-zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 simplemente lo capturarían.)
-theo: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco simplemente lo capturarían.)
+[theo-ka5958dd6]
+zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 el alfil de c8 lo cambiaría.)
+theo: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco el alfil de C ocho lo cambiaría.)
 
 [theo-kd0f8b68b]
 zeigt: Las negras desarrollan el alfil justo donde vigila el agujero de d5. Recuerda: quien controla d5 controla esta variante.
@@ -10669,9 +10671,9 @@ theo: Una jugada versátil: apoya E cuatro, impide Caballo G cuatro (ataque al a
 [theo-k4728eb88]
 theo: Desarrollo y preparación del enroque.
 
-[theo-k56769336]
-zeigt: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Ah6.
-theo: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Alfil H seis.
+[theo-kf73d7b06]
+zeigt: La dama defiende el alfil de e3 y deja libre el camino para el enroque largo.
+theo: La dama defiende el alfil de E tres y deja libre el camino para el enroque largo.
 
 [theo-k7f606038]
 theo: El rey negro se pone a salvo – en el flanco de rey.
@@ -10805,9 +10807,9 @@ theo: La torre va a la columna e: apoya E cuatro y el futuro avance D cuatro. Ad
 zeigt: Una importante jugada profiláctica: las negras crean la casilla de retirada a7 para el alfil de c5. Sin a6, las blancas podrían expulsar el alfil con b4 o d4 y ganar tiempo.
 theo: Una importante jugada profiláctica: las negras crean la casilla de retirada A siete para el alfil de C cinco. Sin A seis, las blancas podrían expulsar el alfil con B cuatro o D cuatro y ganar tiempo.
 
-[theo-kdc76716b]
-zeigt: También las blancas retiran su alfil por precaución. En b3 está a salvo de …d5 y …Ca5, pero sigue apuntando a f7.
-theo: También las blancas retiran su alfil por precaución. En B tres está a salvo de D cinco y Caballo A cinco, pero sigue apuntando a F siete.
+[theo-kfc4d49b1]
+zeigt: También las blancas retiran su alfil por precaución. En b3 sigue apuntando a f7. Si llega …Ca5, gracias a c3 tiene la casilla c2.
+theo: También las blancas retiran su alfil por precaución. En B tres sigue apuntando a F siete. Si llega Caballo A cinco, gracias a C tres tiene la casilla C dos.
 
 [theo-k5f1b39b9]
 zeigt: El alfil sale de la línea de tiro de d4 y b4, pero sigue en su diagonal hacia f2. Muy típico: alfil en b3 contra alfil en a7.
@@ -10837,9 +10839,9 @@ theo: Las negras rechazan y apoyan D cinco con firmeza. Inconveniente: el alfil 
 zeigt: Las blancas aumentan la presión sobre d5.
 theo: Las blancas aumentan la presión sobre D cinco.
 
-[theo-k582e8368]
-zeigt: Las negras defienden d5 por segunda vez y se desarrollan a la vez.
-theo: Las negras defienden D cinco por segunda vez y se desarrollan a la vez.
+[theo-k2329dd7c]
+zeigt: Las negras defienden d5 una vez más y se desarrollan a la vez.
+theo: Las negras defienden D cinco una vez más y se desarrollan a la vez.
 
 [theo-ke49e49fe]
 zeigt: El alfil clava al caballo de f6 contra la dama. Así el caballo solo defiende d5 de forma limitada – presión indirecta sobre d5.
@@ -10859,8 +10861,9 @@ theo: Desarrollo, control de E cinco.
 [theo-kf8ff71f3]
 theo: Las negras le plantean la pregunta al alfil: ¿cambiar o retirarse? A la vez el rey obtiene un respiro contra futuros mates de pasillo.
 
-[theo-kf6f1b407]
-theo: Las blancas mantienen la clavada.
+[theo-k180cda3e]
+zeigt: Las blancas conservan el alfil y la presión sobre f6.
+theo: Las blancas conservan el alfil y la presión sobre F seis.
 
 [theo-k902e8d02]
 zeigt: Variante Tartakower: las negras resuelven su problema principal. El alfil de c8 entra en juego por b7 y apunta al centro. Más tarde las negras suelen liberarse con …c5.
@@ -11142,8 +11145,8 @@ theo: Rey expuesto
 [theo-kf76a6de1]
 theo: Plan de apertura
 
-[theo-kca3d13e1]
-theo: Final de torres
+[theo-kbfaa4d27]
+theo: Torre y peón pasado
 
 [theo-k12b4c7c1]
 theo: Sacrificio
@@ -11175,8 +11178,8 @@ theo: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al
 [theo-k2aeeeabe]
 theo: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[theo-k9daf27cd]
-theo: Ten en cuenta: Avisa antes de ajustar
+[theo-kf536cff7]
+theo: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
 
 [theo-kf288ce37]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -11186,8 +11189,8 @@ theo: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin de
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 theo: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[theo-k6f339db3]
-theo: Ten en cuenta: Una clavada puede impedirla
+[theo-k6727fd85]
+theo: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
 
 [theo-ke3c3917c]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -11197,8 +11200,8 @@ theo: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 theo: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[theo-k09cffa37]
-theo: Ten en cuenta: Una pieza sin defensa puede estar segura
+[theo-k71195d09]
+theo: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
 
 [theo-kbdb1fbf2]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -11208,8 +11211,8 @@ theo: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 theo: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[theo-kd1fc7412]
-theo: Ten en cuenta: Cuenta la presión a distancia
+[theo-kc59e3e7c]
+theo: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
 
 [theo-kb53f656f]
 theo: Pon en juego otra pieza menor hacia el centro.
@@ -11217,8 +11220,8 @@ theo: Pon en juego otra pieza menor hacia el centro.
 [theo-k7d9e0343]
 theo: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[theo-k2e5788cd]
-theo: Ten en cuenta: Aprovecha una victoria inmediata
+[theo-kbb5395fe]
+theo: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
 
 [theo-kfd4686d3]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -11227,8 +11230,8 @@ theo: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el c
 [theo-kd9d5aec3]
 theo: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[theo-ka8cf3198]
-theo: Ten en cuenta: Salva una pieza atacada
+[theo-k98a9513a]
+theo: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
 
 [theo-kb4001033]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -11238,8 +11241,8 @@ theo: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tr
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 theo: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[theo-kb0a39afb]
-theo: Ten en cuenta: Recaptura escandinava
+[theo-ke67e8564]
+theo: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [theo-k5b0173a7]
 theo: ¿Qué jugada pone a salvo a tu rey?
@@ -11247,8 +11250,8 @@ theo: ¿Qué jugada pone a salvo a tu rey?
 [theo-kf7e54d43]
 theo: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[theo-kf2323204]
-theo: Ten en cuenta: Comprueba los ataques al destino
+[theo-kf35336dc]
+theo: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [theo-k62cb2937]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -11258,8 +11261,8 @@ theo: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cin
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 theo: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[theo-k206fd603]
-theo: Ten en cuenta: En el borde puede haber horquilla
+[theo-k05657f80]
+theo: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
 
 [theo-kf5f263ea]
 theo: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -11267,8 +11270,8 @@ theo: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [theo-kb80bfa87]
 theo: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[theo-k2e3e800d]
-theo: Ten en cuenta: Cuidado con el mate de piezas mayores
+[theo-k05f6cf0e]
+theo: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [theo-ked0d1e1d]
 theo: El rey está en el borde. Da mate en una jugada.
@@ -11277,8 +11280,8 @@ theo: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 theo: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[theo-k2cccaf30]
-theo: Ten en cuenta: Evita el ahogado
+[theo-k511ed140]
+theo: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [theo-k750db875]
 theo: Mira primero todos los jaques. ¿Cuál es mate?
@@ -11287,8 +11290,8 @@ theo: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 theo: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[theo-k217382b8]
-theo: Ten en cuenta: Una jugada tranquila puede ganar
+[theo-k896686cc]
+theo: Ten en cuenta: A veces también gana una jugada muy tranquila.
 
 [theo-k0a2d1b73]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -11298,8 +11301,8 @@ theo: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 theo: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[theo-k48b8c749]
-theo: Ten en cuenta: Atención a las intermedias
+[theo-k31df5ea8]
+theo: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
 
 [theo-k2d2b01e9]
 theo: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -11307,8 +11310,8 @@ theo: ¿Qué caballo desarrollas sin llevarlo al borde?
 [theo-ka56a47e2]
 theo: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[theo-k7bb2985a]
-theo: Ten en cuenta: El alfil puede tener una amenaza urgente
+[theo-k07bfa800]
+theo: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
 
 [theo-k1d0caa7d]
 theo: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -11316,8 +11319,8 @@ theo: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [theo-k6bd36d01]
 theo: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[theo-k5ccf2b00]
-theo: Ten en cuenta: Los gambitos pueden justificarlos
+[theo-kc59093ce]
+theo: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [theo-k5a191ccc]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -11326,8 +11329,8 @@ theo: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
 [theo-kbae4fee2]
 theo: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[theo-k66fc0dc7]
-theo: Ten en cuenta: Crea una salida si hace falta
+[theo-k33d11053]
+theo: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [theo-k32193135]
 theo: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -11335,8 +11338,8 @@ theo: Queda una pieza entre tus torres. Sácala de la primera fila.
 [theo-k6bd5488a]
 theo: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[theo-ka9352ee1]
-theo: Ten en cuenta: Responde a amenazas urgentes
+[theo-k9f077cd8]
+theo: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
 
 [theo-k3f2fff43]
 theo: Pon tu torre en una columna sin peones.
@@ -11344,8 +11347,8 @@ theo: Pon tu torre en una columna sin peones.
 [theo-kf49149f8]
 theo: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[theo-kf132f097]
-theo: Ten en cuenta: Una semiabierta puede ofrecer un objetivo
+[theo-kb53ef6c4]
+theo: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
 
 [theo-k02badf60]
 theo: Tienes un caballo de más. Cambia ahora las torres.
@@ -11353,8 +11356,8 @@ theo: Tienes un caballo de más. Cambia ahora las torres.
 [theo-k25944789]
 theo: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[theo-kb040d263]
-theo: Ten en cuenta: Evita llegar a tablas
+[theo-kdfc83da8]
+theo: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
 
 [theo-k1efbacdf]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -11364,8 +11367,8 @@ theo: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 theo: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[theo-kbd5d8a00]
-theo: Ten en cuenta: Clavado quizá no pueda capturar
+[theo-k2b91f6cc]
+theo: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
 
 [theo-k47838bdd]
 theo: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -11373,8 +11376,8 @@ theo: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [theo-k4d6863ac]
 theo: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[theo-k9e63db74]
-theo: Ten en cuenta: Calcula bloqueos y carreras
+[theo-k997dc07f]
+theo: Ten en cuenta: Cuenta antes si tu rival es más rápido.
 
 [theo-ked0836c2]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -11384,92 +11387,92 @@ theo: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu re
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 theo: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[theo-k44921929]
-theo: Ten en cuenta: Cuenta dobles pasos y obstáculos
+[theo-ka681e144]
+theo: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [theo-k8830ebf9]
 theo: Comprueba la amenaza rival
 
-[theo-k73faee69]
-theo: Una clavada puede impedirla
+[theo-kecb95957]
+theo: A veces solo parece un ataque, porque la pieza está clavada.
 
 [theo-k2e93de9a]
 theo: Revisa piezas sueltas
 
-[theo-k3a575f01]
-theo: Una pieza sin defensa puede estar segura
+[theo-k6fc25f03]
+theo: Una pieza sin defensa no siempre está en peligro.
 
 [theo-k47e2369e]
 theo: Busca jugadas forzadas
 
-[theo-k391ec0da]
-theo: Una jugada tranquila puede ganar
+[theo-k3baf090a]
+theo: A veces también gana una jugada muy tranquila.
 
 [theo-k3579a483]
 theo: Enroca pronto
 
-[theo-kce42c466]
-theo: Comprueba los ataques al destino
+[theo-k548b7032]
+theo: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [theo-kd4a6cf6e]
 theo: Calcula todo el cambio
 
-[theo-k3d710523]
-theo: Atención a las intermedias
+[theo-k8d2c54da]
+theo: Una jugada intermedia puede cambiar todo el cálculo.
 
 [theo-k4d202edf]
 theo: Centraliza los caballos
 
-[theo-k3fb70de1]
-theo: En el borde puede haber horquilla
+[theo-kd8cc3196]
+theo: En el borde, el caballo es bueno si allí amenaza algo.
 
 [theo-kf03a7d29]
 theo: Conserva el escudo de peones
 
-[theo-k3a514639]
-theo: Crea una salida si hace falta
+[theo-k4f1b99dd]
+theo: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [theo-k39d23406]
 theo: Activa el rey en el final
 
-[theo-k46aa7ad3]
-theo: Cuidado con el mate de piezas mayores
+[theo-k140aaf68]
+theo: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [theo-k07f3911e]
 theo: Usa la regla del cuadrado
 
-[theo-k5ebbc88b]
-theo: Cuenta dobles pasos y obstáculos
+[theo-k5083c8ae]
+theo: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [theo-k7f6f621d]
 theo: Lleva al rey al borde
 
-[theo-kbae9f042]
-theo: Evita el ahogado
+[theo-kac497922]
+theo: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [theo-ka6eddcb0]
 theo: Torres en columnas abiertas
 
-[theo-ka42cc629]
-theo: Una semiabierta puede ofrecer un objetivo
+[theo-ke2159c5e]
+theo: También es buena para la torre una columna donde solo hay un peón rival.
 
 [theo-k6a595c69]
 theo: Avanza los peones pasados
 
-[theo-k54df4fbe]
-theo: Calcula bloqueos y carreras
+[theo-ka17eafd5]
+theo: Cuenta antes si tu rival es más rápido.
 
 [theo-ka1f0d309]
 theo: Controla el centro
 
-[theo-kc6d23764]
-theo: Cuenta la presión a distancia
+[theo-k35ed6d6a]
+theo: También las piezas lejanas pueden presionar el centro.
 
 [theo-kf1ba5ad3]
 theo: Simplifica con ventaja
 
-[theo-k32d33225]
-theo: Evita llegar a tablas
+[theo-kf5561182]
+theo: No cambies piezas para llegar a un final que solo es tablas.
 
 [theo-k4140094b]
 theo: Apuro de tiempo
@@ -11829,9 +11832,9 @@ theo: Italiana: Maestros italianos de los siglos XVI y XVII – sobre todo Gioac
 zeigt: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con d3 (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 theo: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con D tres (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 
-[theo-kb96776ed]
-zeigt: Negras: La respuesta 3…Ac5 no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
-theo: Negras: La respuesta Alfil C cinco no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
+[theo-k22822a1e]
+zeigt: Negras: 3…Ac5 se llama Giuoco Piano; si las negras juegan 3…Cf6, es la defensa de los dos caballos. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
+theo: Negras: Alfil C cinco se llama Giuoco Piano; si las negras juegan Caballo F seis, es la defensa de los dos caballos. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
 
 [theo-k54bb3980]
 theo: Gambito viene del italiano «gambetto» – poner la zancadilla. Significa: ofreces material para conseguir otra cosa (tiempo, centro, ataque).
@@ -11922,9 +11925,9 @@ fridolin: Las blancas recapturan. El caballo está fuerte en el centro.
 zeigt: Desarrollo con ataque a e4 – las blancas deben defender el peón.
 fridolin: Desarrollo con ataque a E cuatro – las blancas deben defender el peón.
 
-[fridolin-kaa5ad9ca]
-zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
-fridolin: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
+[fridolin-k8eed2fae]
+zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
+fridolin: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
 
 [fridolin-k4148fb73]
 zeigt: La famosa jugada Najdorf. Quita la casilla b5 al caballo y al alfil, prepara …b5 (contraataque en el flanco de dama) y deja abierto si luego vendrá …e5 o …e6.
@@ -11938,9 +11941,9 @@ fridolin: Ataque inglés: el alfil defiende D cuatro. El plan es F tres, Dama D 
 zeigt: Las negras expulsan al caballo ganando tiempo y espacio. El precio: d5 se convierte en un agujero y el peón d6 queda retrasado. Es el conflicto básico de esta variante.
 fridolin: Las negras expulsan al caballo ganando tiempo y espacio. El precio: D cinco se convierte en un agujero y el peón D seis queda retrasado. Es el conflicto básico de esta variante.
 
-[fridolin-ka2c6a12a]
-zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 simplemente lo capturarían.)
-fridolin: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco simplemente lo capturarían.)
+[fridolin-ka52cf2dd]
+zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 el alfil de c8 lo cambiaría.)
+fridolin: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco el alfil de C ocho lo cambiaría.)
 
 [fridolin-k42a1ecf4]
 zeigt: Las negras desarrollan el alfil justo donde vigila el agujero de d5. Recuerda: quien controla d5 controla esta variante.
@@ -11953,9 +11956,9 @@ fridolin: Una jugada versátil: apoya E cuatro, impide Caballo G cuatro (ataque 
 [fridolin-kc8139987]
 fridolin: Desarrollo y preparación del enroque.
 
-[fridolin-kc27e4315]
-zeigt: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Ah6.
-fridolin: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Alfil H seis.
+[fridolin-k4bb32a89]
+zeigt: La dama defiende el alfil de e3 y deja libre el camino para el enroque largo.
+fridolin: La dama defiende el alfil de E tres y deja libre el camino para el enroque largo.
 
 [fridolin-k328055f1]
 fridolin: El rey negro se pone a salvo – en el flanco de rey.
@@ -12089,9 +12092,9 @@ fridolin: La torre va a la columna e: apoya E cuatro y el futuro avance D cuatro
 zeigt: Una importante jugada profiláctica: las negras crean la casilla de retirada a7 para el alfil de c5. Sin a6, las blancas podrían expulsar el alfil con b4 o d4 y ganar tiempo.
 fridolin: Una importante jugada profiláctica: las negras crean la casilla de retirada A siete para el alfil de C cinco. Sin A seis, las blancas podrían expulsar el alfil con B cuatro o D cuatro y ganar tiempo.
 
-[fridolin-kd19e6182]
-zeigt: También las blancas retiran su alfil por precaución. En b3 está a salvo de …d5 y …Ca5, pero sigue apuntando a f7.
-fridolin: También las blancas retiran su alfil por precaución. En B tres está a salvo de D cinco y Caballo A cinco, pero sigue apuntando a F siete.
+[fridolin-k7a563878]
+zeigt: También las blancas retiran su alfil por precaución. En b3 sigue apuntando a f7. Si llega …Ca5, gracias a c3 tiene la casilla c2.
+fridolin: También las blancas retiran su alfil por precaución. En B tres sigue apuntando a F siete. Si llega Caballo A cinco, gracias a C tres tiene la casilla C dos.
 
 [fridolin-k1362d2ca]
 zeigt: El alfil sale de la línea de tiro de d4 y b4, pero sigue en su diagonal hacia f2. Muy típico: alfil en b3 contra alfil en a7.
@@ -12121,9 +12124,9 @@ fridolin: Las negras rechazan y apoyan D cinco con firmeza. Inconveniente: el al
 zeigt: Las blancas aumentan la presión sobre d5.
 fridolin: Las blancas aumentan la presión sobre D cinco.
 
-[fridolin-k1799da71]
-zeigt: Las negras defienden d5 por segunda vez y se desarrollan a la vez.
-fridolin: Las negras defienden D cinco por segunda vez y se desarrollan a la vez.
+[fridolin-k946a37a3]
+zeigt: Las negras defienden d5 una vez más y se desarrollan a la vez.
+fridolin: Las negras defienden D cinco una vez más y se desarrollan a la vez.
 
 [fridolin-kc79be171]
 zeigt: El alfil clava al caballo de f6 contra la dama. Así el caballo solo defiende d5 de forma limitada – presión indirecta sobre d5.
@@ -12143,8 +12146,9 @@ fridolin: Desarrollo, control de E cinco.
 [fridolin-kf23d49d6]
 fridolin: Las negras le plantean la pregunta al alfil: ¿cambiar o retirarse? A la vez el rey obtiene un respiro contra futuros mates de pasillo.
 
-[fridolin-kc21ff9e6]
-fridolin: Las blancas mantienen la clavada.
+[fridolin-k89c234df]
+zeigt: Las blancas conservan el alfil y la presión sobre f6.
+fridolin: Las blancas conservan el alfil y la presión sobre F seis.
 
 [fridolin-k7d334fa1]
 zeigt: Variante Tartakower: las negras resuelven su problema principal. El alfil de c8 entra en juego por b7 y apunta al centro. Más tarde las negras suelen liberarse con …c5.
@@ -12426,8 +12430,8 @@ fridolin: Rey expuesto
 [fridolin-k835c50e6]
 fridolin: Plan de apertura
 
-[fridolin-k35c11180]
-fridolin: Final de torres
+[fridolin-k9fd6f910]
+fridolin: Torre y peón pasado
 
 [fridolin-kddbd14a6]
 fridolin: Sacrificio
@@ -12459,8 +12463,8 @@ fridolin: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarl
 [fridolin-ke3b7e839]
 fridolin: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[fridolin-k4298f9f0]
-fridolin: Ten en cuenta: Avisa antes de ajustar
+[fridolin-k9f0712d0]
+fridolin: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
 
 [fridolin-kcd8123ac]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -12470,8 +12474,8 @@ fridolin: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro si
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 fridolin: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[fridolin-k476602f0]
-fridolin: Ten en cuenta: Una clavada puede impedirla
+[fridolin-kfd49dd96]
+fridolin: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
 
 [fridolin-k3e46d0cb]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -12481,8 +12485,8 @@ fridolin: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defens
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 fridolin: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[fridolin-kbb077e3a]
-fridolin: Ten en cuenta: Una pieza sin defensa puede estar segura
+[fridolin-kc8ddcf4c]
+fridolin: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
 
 [fridolin-kbeecb2b5]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -12492,8 +12496,8 @@ fridolin: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 fridolin: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[fridolin-k8654e893]
-fridolin: Ten en cuenta: Cuenta la presión a distancia
+[fridolin-k274aefb7]
+fridolin: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
 
 [fridolin-ka4cc3d60]
 fridolin: Pon en juego otra pieza menor hacia el centro.
@@ -12501,8 +12505,8 @@ fridolin: Pon en juego otra pieza menor hacia el centro.
 [fridolin-kec5aad16]
 fridolin: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[fridolin-k31fa3cf0]
-fridolin: Ten en cuenta: Aprovecha una victoria inmediata
+[fridolin-kc2fba5af]
+fridolin: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
 
 [fridolin-k2e62bf9a]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -12511,8 +12515,8 @@ fridolin: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia 
 [fridolin-k5e08b81a]
 fridolin: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[fridolin-k7b450db7]
-fridolin: Ten en cuenta: Salva una pieza atacada
+[fridolin-kacce43a1]
+fridolin: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
 
 [fridolin-k7e735a02]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -12522,8 +12526,8 @@ fridolin: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo 
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 fridolin: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[fridolin-ka3241e90]
-fridolin: Ten en cuenta: Recaptura escandinava
+[fridolin-kf1082c7b]
+fridolin: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [fridolin-k65824a84]
 fridolin: ¿Qué jugada pone a salvo a tu rey?
@@ -12531,8 +12535,8 @@ fridolin: ¿Qué jugada pone a salvo a tu rey?
 [fridolin-k99a88fd2]
 fridolin: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[fridolin-kc6cd9f11]
-fridolin: Ten en cuenta: Comprueba los ataques al destino
+[fridolin-kfcfe685f]
+fridolin: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [fridolin-k2003f382]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -12542,8 +12546,8 @@ fridolin: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 fridolin: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[fridolin-k58664164]
-fridolin: Ten en cuenta: En el borde puede haber horquilla
+[fridolin-kaa6a941b]
+fridolin: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
 
 [fridolin-k608cb921]
 fridolin: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -12551,8 +12555,8 @@ fridolin: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [fridolin-k3650f142]
 fridolin: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[fridolin-kb54058f6]
-fridolin: Ten en cuenta: Cuidado con el mate de piezas mayores
+[fridolin-k8387fc2b]
+fridolin: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [fridolin-kd3ae896e]
 fridolin: El rey está en el borde. Da mate en una jugada.
@@ -12561,8 +12565,8 @@ fridolin: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 fridolin: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[fridolin-kb77dce2d]
-fridolin: Ten en cuenta: Evita el ahogado
+[fridolin-k3116c727]
+fridolin: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [fridolin-k1ee937be]
 fridolin: Mira primero todos los jaques. ¿Cuál es mate?
@@ -12571,8 +12575,8 @@ fridolin: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 fridolin: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[fridolin-kcc3be471]
-fridolin: Ten en cuenta: Una jugada tranquila puede ganar
+[fridolin-kb02ea49f]
+fridolin: Ten en cuenta: A veces también gana una jugada muy tranquila.
 
 [fridolin-k24de6e68]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -12582,8 +12586,8 @@ fridolin: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 fridolin: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[fridolin-k3a912272]
-fridolin: Ten en cuenta: Atención a las intermedias
+[fridolin-ka528c91b]
+fridolin: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
 
 [fridolin-ke859f49c]
 fridolin: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -12591,8 +12595,8 @@ fridolin: ¿Qué caballo desarrollas sin llevarlo al borde?
 [fridolin-k80dff39d]
 fridolin: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[fridolin-kbd125b77]
-fridolin: Ten en cuenta: El alfil puede tener una amenaza urgente
+[fridolin-ka3e7b439]
+fridolin: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
 
 [fridolin-kee831872]
 fridolin: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -12600,8 +12604,8 @@ fridolin: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [fridolin-k8f14c836]
 fridolin: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[fridolin-kda317df7]
-fridolin: Ten en cuenta: Los gambitos pueden justificarlos
+[fridolin-ka8328b91]
+fridolin: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [fridolin-k623589f7]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -12610,8 +12614,8 @@ fridolin: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueve
 [fridolin-k7a8fb261]
 fridolin: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[fridolin-kf398cc64]
-fridolin: Ten en cuenta: Crea una salida si hace falta
+[fridolin-kf1d96f30]
+fridolin: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [fridolin-ka156528c]
 fridolin: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -12619,8 +12623,8 @@ fridolin: Queda una pieza entre tus torres. Sácala de la primera fila.
 [fridolin-k24c6dff9]
 fridolin: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[fridolin-k4c111888]
-fridolin: Ten en cuenta: Responde a amenazas urgentes
+[fridolin-k53fc022f]
+fridolin: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
 
 [fridolin-kb85ab90e]
 fridolin: Pon tu torre en una columna sin peones.
@@ -12628,8 +12632,8 @@ fridolin: Pon tu torre en una columna sin peones.
 [fridolin-kd6e8f4d9]
 fridolin: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[fridolin-kf067fdbc]
-fridolin: Ten en cuenta: Una semiabierta puede ofrecer un objetivo
+[fridolin-kcbdbd935]
+fridolin: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
 
 [fridolin-k23f54155]
 fridolin: Tienes un caballo de más. Cambia ahora las torres.
@@ -12637,8 +12641,8 @@ fridolin: Tienes un caballo de más. Cambia ahora las torres.
 [fridolin-k390c4032]
 fridolin: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[fridolin-k3088e5b4]
-fridolin: Ten en cuenta: Evita llegar a tablas
+[fridolin-kf169faf1]
+fridolin: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
 
 [fridolin-k73c1df78]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -12648,8 +12652,8 @@ fridolin: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 fridolin: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[fridolin-k11673035]
-fridolin: Ten en cuenta: Clavado quizá no pueda capturar
+[fridolin-kf46c6ee5]
+fridolin: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
 
 [fridolin-kc2cb3fd4]
 fridolin: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -12657,8 +12661,8 @@ fridolin: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [fridolin-keae01ad1]
 fridolin: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[fridolin-k959a4323]
-fridolin: Ten en cuenta: Calcula bloqueos y carreras
+[fridolin-k90625160]
+fridolin: Ten en cuenta: Cuenta antes si tu rival es más rápido.
 
 [fridolin-k7725f447]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -12668,92 +12672,92 @@ fridolin: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con t
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 fridolin: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[fridolin-k4a5ca842]
-fridolin: Ten en cuenta: Cuenta dobles pasos y obstáculos
+[fridolin-k2fde9347]
+fridolin: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [fridolin-k561e7fae]
 fridolin: Comprueba la amenaza rival
 
-[fridolin-k69b5393c]
-fridolin: Una clavada puede impedirla
+[fridolin-k1b0bb682]
+fridolin: A veces solo parece un ataque, porque la pieza está clavada.
 
 [fridolin-kf2b2719b]
 fridolin: Revisa piezas sueltas
 
-[fridolin-k53de40c6]
-fridolin: Una pieza sin defensa puede estar segura
+[fridolin-kb5123f30]
+fridolin: Una pieza sin defensa no siempre está en peligro.
 
 [fridolin-k80902929]
 fridolin: Busca jugadas forzadas
 
-[fridolin-k7e2c9e75]
-fridolin: Una jugada tranquila puede ganar
+[fridolin-kcd423133]
+fridolin: A veces también gana una jugada muy tranquila.
 
 [fridolin-k57c57a7e]
 fridolin: Enroca pronto
 
-[fridolin-k61d4d485]
-fridolin: Comprueba los ataques al destino
+[fridolin-kc44aee4b]
+fridolin: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [fridolin-k030b3205]
 fridolin: Calcula todo el cambio
 
-[fridolin-k1621291e]
-fridolin: Atención a las intermedias
+[fridolin-k10ee2737]
+fridolin: Una jugada intermedia puede cambiar todo el cálculo.
 
 [fridolin-k4ba14bf6]
 fridolin: Centraliza los caballos
 
-[fridolin-kdbe2f458]
-fridolin: En el borde puede haber horquilla
+[fridolin-k92b474cf]
+fridolin: En el borde, el caballo es bueno si allí amenaza algo.
 
 [fridolin-kd6990afa]
 fridolin: Conserva el escudo de peones
 
-[fridolin-ke3284240]
-fridolin: Crea una salida si hace falta
+[fridolin-k9b36e2b4]
+fridolin: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [fridolin-kf759874f]
 fridolin: Activa el rey en el final
 
-[fridolin-ka6b84c72]
-fridolin: Cuidado con el mate de piezas mayores
+[fridolin-k9ff36aa7]
+fridolin: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [fridolin-kdf58e56b]
 fridolin: Usa la regla del cuadrado
 
-[fridolin-k6b0f95d6]
-fridolin: Cuenta dobles pasos y obstáculos
+[fridolin-kab1b2aab]
+fridolin: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [fridolin-k9e8ffb7c]
 fridolin: Lleva al rey al borde
 
-[fridolin-kd34a5601]
-fridolin: Evita el ahogado
+[fridolin-k77e2681b]
+fridolin: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [fridolin-kdbed9359]
 fridolin: Torres en columnas abiertas
 
-[fridolin-k006e3738]
-fridolin: Una semiabierta puede ofrecer un objetivo
+[fridolin-k23640b79]
+fridolin: También es buena para la torre una columna donde solo hay un peón rival.
 
 [fridolin-ke0d4ead8]
 fridolin: Avanza los peones pasados
 
-[fridolin-k79d55e6f]
-fridolin: Calcula bloqueos y carreras
+[fridolin-k4a95bb14]
+fridolin: Cuenta antes si tu rival es más rápido.
 
 [fridolin-k7f3d8582]
 fridolin: Controla el centro
 
-[fridolin-k30b75ddf]
-fridolin: Cuenta la presión a distancia
+[fridolin-kbc5ea113]
+fridolin: También las piezas lejanas pueden presionar el centro.
 
 [fridolin-k87fd91d4]
 fridolin: Simplifica con ventaja
 
-[fridolin-k774d4950]
-fridolin: Evita llegar a tablas
+[fridolin-k3aa08285]
+fridolin: No cambies piezas para llegar a un final que solo es tablas.
 
 [fridolin-k910162a6]
 fridolin: Apuro de tiempo
@@ -13113,9 +13117,9 @@ fridolin: Italiana: Maestros italianos de los siglos XVI y XVII – sobre todo G
 zeigt: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con d3 (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 fridolin: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con D tres (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 
-[fridolin-kbe3fa36c]
-zeigt: Negras: La respuesta 3…Ac5 no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
-fridolin: Negras: La respuesta Alfil C cinco no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
+[fridolin-k476d58c9]
+zeigt: Negras: 3…Ac5 se llama Giuoco Piano; si las negras juegan 3…Cf6, es la defensa de los dos caballos. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
+fridolin: Negras: Alfil C cinco se llama Giuoco Piano; si las negras juegan Caballo F seis, es la defensa de los dos caballos. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
 
 [fridolin-k7f5f79ad]
 fridolin: Gambito viene del italiano «gambetto» – poner la zancadilla. Significa: ofreces material para conseguir otra cosa (tiempo, centro, ataque).
@@ -13206,9 +13210,9 @@ irina: Las blancas recapturan. El caballo está fuerte en el centro.
 zeigt: Desarrollo con ataque a e4 – las blancas deben defender el peón.
 irina: Desarrollo con ataque a E cuatro – las blancas deben defender el peón.
 
-[irina-kdd690102]
-zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
-irina: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen cuatro piezas en el centro.
+[irina-k9a1565c6]
+zeigt: Las blancas defienden e4 y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
+irina: Las blancas defienden E cuatro y se desarrollan a la vez. Ya tienen los dos caballos en juego, las negras solo uno.
 
 [irina-k8d5ba9eb]
 zeigt: La famosa jugada Najdorf. Quita la casilla b5 al caballo y al alfil, prepara …b5 (contraataque en el flanco de dama) y deja abierto si luego vendrá …e5 o …e6.
@@ -13222,9 +13226,9 @@ irina: Ataque inglés: el alfil defiende D cuatro. El plan es F tres, Dama D dos
 zeigt: Las negras expulsan al caballo ganando tiempo y espacio. El precio: d5 se convierte en un agujero y el peón d6 queda retrasado. Es el conflicto básico de esta variante.
 irina: Las negras expulsan al caballo ganando tiempo y espacio. El precio: D cinco se convierte en un agujero y el peón D seis queda retrasado. Es el conflicto básico de esta variante.
 
-[irina-kd637be52]
-zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 simplemente lo capturarían.)
-irina: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco simplemente lo capturarían.)
+[irina-ka4888de5]
+zeigt: El caballo se retira. En b3 está a salvo y controla c5 y d4. (En f5 el alfil de c8 lo cambiaría.)
+irina: El caballo se retira. En B tres está a salvo y controla C cinco y D cuatro. (En F cinco el alfil de C ocho lo cambiaría.)
 
 [irina-k16e931dc]
 zeigt: Las negras desarrollan el alfil justo donde vigila el agujero de d5. Recuerda: quien controla d5 controla esta variante.
@@ -13237,9 +13241,9 @@ irina: Una jugada versátil: apoya E cuatro, impide Caballo G cuatro (ataque al 
 [irina-k24f2480f]
 irina: Desarrollo y preparación del enroque.
 
-[irina-k8bb9e61d]
-zeigt: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Ah6.
-irina: La dama conecta las piezas, prepara el enroque largo y más tarde puede presionar con Alfil H seis.
+[irina-k0c4374d1]
+zeigt: La dama defiende el alfil de e3 y deja libre el camino para el enroque largo.
+irina: La dama defiende el alfil de E tres y deja libre el camino para el enroque largo.
 
 [irina-k87827769]
 irina: El rey negro se pone a salvo – en el flanco de rey.
@@ -13373,9 +13377,9 @@ irina: La torre va a la columna e: apoya E cuatro y el futuro avance D cuatro. A
 zeigt: Una importante jugada profiláctica: las negras crean la casilla de retirada a7 para el alfil de c5. Sin a6, las blancas podrían expulsar el alfil con b4 o d4 y ganar tiempo.
 irina: Una importante jugada profiláctica: las negras crean la casilla de retirada A siete para el alfil de C cinco. Sin A seis, las blancas podrían expulsar el alfil con B cuatro o D cuatro y ganar tiempo.
 
-[irina-k0256ab1a]
-zeigt: También las blancas retiran su alfil por precaución. En b3 está a salvo de …d5 y …Ca5, pero sigue apuntando a f7.
-irina: También las blancas retiran su alfil por precaución. En B tres está a salvo de D cinco y Caballo A cinco, pero sigue apuntando a F siete.
+[irina-k8abaa620]
+zeigt: También las blancas retiran su alfil por precaución. En b3 sigue apuntando a f7. Si llega …Ca5, gracias a c3 tiene la casilla c2.
+irina: También las blancas retiran su alfil por precaución. En B tres sigue apuntando a F siete. Si llega Caballo A cinco, gracias a C tres tiene la casilla C dos.
 
 [irina-k6e3e3162]
 zeigt: El alfil sale de la línea de tiro de d4 y b4, pero sigue en su diagonal hacia f2. Muy típico: alfil en b3 contra alfil en a7.
@@ -13405,9 +13409,9 @@ irina: Las negras rechazan y apoyan D cinco con firmeza. Inconveniente: el alfil
 zeigt: Las blancas aumentan la presión sobre d5.
 irina: Las blancas aumentan la presión sobre D cinco.
 
-[irina-kaca76159]
-zeigt: Las negras defienden d5 por segunda vez y se desarrollan a la vez.
-irina: Las negras defienden D cinco por segunda vez y se desarrollan a la vez.
+[irina-kefcc827b]
+zeigt: Las negras defienden d5 una vez más y se desarrollan a la vez.
+irina: Las negras defienden D cinco una vez más y se desarrollan a la vez.
 
 [irina-k668482f9]
 zeigt: El alfil clava al caballo de f6 contra la dama. Así el caballo solo defiende d5 de forma limitada – presión indirecta sobre d5.
@@ -13427,8 +13431,9 @@ irina: Desarrollo, control de E cinco.
 [irina-kdef2dcbe]
 irina: Las negras le plantean la pregunta al alfil: ¿cambiar o retirarse? A la vez el rey obtiene un respiro contra futuros mates de pasillo.
 
-[irina-kbbd9055e]
-irina: Las blancas mantienen la clavada.
+[irina-ka8b11987]
+zeigt: Las blancas conservan el alfil y la presión sobre f6.
+irina: Las blancas conservan el alfil y la presión sobre F seis.
 
 [irina-ke5d32a79]
 zeigt: Variante Tartakower: las negras resuelven su problema principal. El alfil de c8 entra en juego por b7 y apunta al centro. Más tarde las negras suelen liberarse con …c5.
@@ -13710,8 +13715,8 @@ irina: Rey expuesto
 [irina-k8b79559e]
 irina: Plan de apertura
 
-[irina-kd70c56c8]
-irina: Final de torres
+[irina-kdf709188]
+irina: Torre y peón pasado
 
 [irina-k16a2331e]
 irina: Sacrificio
@@ -13743,8 +13748,8 @@ irina: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla a
 [irina-k44071941]
 irina: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[irina-k156a1ac8]
-irina: Ten en cuenta: Avisa antes de ajustar
+[irina-k0d6a3f18]
+irina: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
 
 [irina-kc936f0c4]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -13754,8 +13759,8 @@ irina: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin d
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 irina: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[irina-k9577d1e8]
-irina: Ten en cuenta: Una clavada puede impedirla
+[irina-k8f2ca93e]
+irina: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
 
 [irina-k8160fc13]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -13765,8 +13770,8 @@ irina: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 irina: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[irina-k05e81a02]
-irina: Ten en cuenta: Una pieza sin defensa puede estar segura
+[irina-k3e3ea404]
+irina: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
 
 [irina-k7804ce5d]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -13776,8 +13781,8 @@ irina: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 irina: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[irina-k7e837a4b]
-irina: Ten en cuenta: Cuenta la presión a distancia
+[irina-k0856fa0f]
+irina: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
 
 [irina-k17a56728]
 irina: Pon en juego otra pieza menor hacia el centro.
@@ -13785,8 +13790,8 @@ irina: Pon en juego otra pieza menor hacia el centro.
 [irina-kede5852e]
 irina: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[irina-k745885d8]
-irina: Ten en cuenta: Aprovecha una victoria inmediata
+[irina-k0e5d7ad7]
+irina: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
 
 [irina-k35197952]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -13795,8 +13800,8 @@ irina: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el 
 [irina-ka374ec32]
 irina: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[irina-k65cabd4f]
-irina: Ten en cuenta: Salva una pieza atacada
+[irina-kd0de4889]
+irina: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
 
 [irina-ka1911c6a]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -13806,8 +13811,8 @@ irina: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F t
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 irina: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[irina-k87ecec38]
-irina: Ten en cuenta: Recaptura escandinava
+[irina-k30d6c2f3]
+irina: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [irina-k05d4730c]
 irina: ¿Qué jugada pone a salvo a tu rey?
@@ -13815,8 +13820,8 @@ irina: ¿Qué jugada pone a salvo a tu rey?
 [irina-k367aa4ba]
 irina: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[irina-k31b62179]
-irina: Ten en cuenta: Comprueba los ataques al destino
+[irina-k4476bde7]
+irina: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [irina-kc9fb4aca]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -13826,8 +13831,8 @@ irina: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D ci
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 irina: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[irina-k733dd02c]
-irina: Ten en cuenta: En el borde puede haber horquilla
+[irina-ka83986d3]
+irina: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
 
 [irina-kaa5e9b09]
 irina: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -13835,8 +13840,8 @@ irina: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [irina-k5e9e81aa]
 irina: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[irina-k7ac6be3e]
-irina: Ten en cuenta: Cuidado con el mate de piezas mayores
+[irina-k2f8ec3e3]
+irina: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [irina-kf7415296]
 irina: El rey está en el borde. Da mate en una jugada.
@@ -13845,8 +13850,8 @@ irina: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 irina: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[irina-k76bed6c5]
-irina: Ten en cuenta: Evita el ahogado
+[irina-k438bde6f]
+irina: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [irina-k20ae6466]
 irina: Mira primero todos los jaques. ¿Cuál es mate?
@@ -13855,8 +13860,8 @@ irina: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 irina: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[irina-kcce2c079]
-irina: Ten en cuenta: Una jugada tranquila puede ganar
+[irina-k3ff0af47]
+irina: Ten en cuenta: A veces también gana una jugada muy tranquila.
 
 [irina-kbaf324d0]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -13866,8 +13871,8 @@ irina: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 irina: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[irina-k7a0fce6a]
-irina: Ten en cuenta: Atención a las intermedias
+[irina-kd075c3c3]
+irina: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
 
 [irina-k08fa6994]
 irina: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -13875,8 +13880,8 @@ irina: ¿Qué caballo desarrollas sin llevarlo al borde?
 [irina-kfdf3f1c5]
 irina: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[irina-k2737ea3f]
-irina: Ten en cuenta: El alfil puede tener una amenaza urgente
+[irina-k8f7f2b21]
+irina: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
 
 [irina-k9826eb1a]
 irina: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -13884,8 +13889,8 @@ irina: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [irina-kb354491e]
 irina: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[irina-ka4ba90df]
-irina: Ten en cuenta: Los gambitos pueden justificarlos
+[irina-ke7ea8b89]
+irina: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [irina-k67273daf]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -13894,8 +13899,8 @@ irina: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
 [irina-k031539e9]
 irina: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[irina-k12e5a03c]
-irina: Ten en cuenta: Crea una salida si hace falta
+[irina-k198f4948]
+irina: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [irina-kd68f0204]
 irina: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -13903,8 +13908,8 @@ irina: Queda una pieza entre tus torres. Sácala de la primera fila.
 [irina-kb790be61]
 irina: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[irina-kf9046630]
-irina: Ten en cuenta: Responde a amenazas urgentes
+[irina-ke9cee5a7]
+irina: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
 
 [irina-kdcc071b6]
 irina: Pon tu torre en una columna sin peones.
@@ -13912,8 +13917,8 @@ irina: Pon tu torre en una columna sin peones.
 [irina-k05953061]
 irina: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[irina-kc81d20b4]
-irina: Ten en cuenta: Una semiabierta puede ofrecer un objetivo
+[irina-k2f6cbd3d]
+irina: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
 
 [irina-kdb8b608d]
 irina: Tienes un caballo de más. Cambia ahora las torres.
@@ -13921,8 +13926,8 @@ irina: Tienes un caballo de más. Cambia ahora las torres.
 [irina-kca3ea5aa]
 irina: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[irina-k2cca8b6c]
-irina: Ten en cuenta: Evita llegar a tablas
+[irina-k56ee23e9]
+irina: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
 
 [irina-kd3eac450]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -13932,8 +13937,8 @@ irina: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 irina: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[irina-kf10e579d]
-irina: Ten en cuenta: Clavado quizá no pueda capturar
+[irina-k6ac1a19d]
+irina: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
 
 [irina-k0b0693ec]
 irina: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -13941,8 +13946,8 @@ irina: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [irina-kca91a7b9]
 irina: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[irina-k76882ffb]
-irina: Ten en cuenta: Calcula bloqueos y carreras
+[irina-k519deac8]
+irina: Ten en cuenta: Cuenta antes si tu rival es más rápido.
 
 [irina-k23d504df]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -13952,92 +13957,92 @@ irina: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu r
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 irina: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[irina-kaa9d649a]
-irina: Ten en cuenta: Cuenta dobles pasos y obstáculos
+[irina-kd8c9fc9f]
+irina: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [irina-k07eb9326]
 irina: Comprueba la amenaza rival
 
-[irina-kd9996f64]
-irina: Una clavada puede impedirla
+[irina-k079dbcda]
+irina: A veces solo parece un ataque, porque la pieza está clavada.
 
 [irina-k39ed8c63]
 irina: Revisa piezas sueltas
 
-[irina-k7b08519e]
-irina: Una pieza sin defensa puede estar segura
+[irina-k180bfd18]
+irina: Una pieza sin defensa no siempre está en peligro.
 
 [irina-ka687f7d1]
 irina: Busca jugadas forzadas
 
-[irina-k80c8424d]
-irina: Una jugada tranquila puede ganar
+[irina-k9d536b0b]
+irina: A veces también gana una jugada muy tranquila.
 
 [irina-k50203536]
 irina: Enroca pronto
 
-[irina-k7056f75d]
-irina: Comprueba los ataques al destino
+[irina-kb968cd23]
+irina: Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [irina-k43e772fd]
 irina: Calcula todo el cambio
 
-[irina-ka7de6786]
-irina: Atención a las intermedias
+[irina-ke976becf]
+irina: Una jugada intermedia puede cambiar todo el cálculo.
 
 [irina-k947bed8e]
 irina: Centraliza los caballos
 
-[irina-k3be8aa90]
-irina: En el borde puede haber horquilla
+[irina-k6d7030b7]
+irina: En el borde, el caballo es bueno si allí amenaza algo.
 
 [irina-k8aa76732]
 irina: Conserva el escudo de peones
 
-[irina-k971368c8]
-irina: Crea una salida si hace falta
+[irina-k7e4c6a5c]
+irina: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [irina-k764f80f7]
 irina: Activa el rey en el final
 
-[irina-kc568b28a]
-irina: Cuidado con el mate de piezas mayores
+[irina-kd4569c4f]
+irina: Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [irina-k1b6a3f33]
 irina: Usa la regla del cuadrado
 
-[irina-kde85c2fe]
-irina: Cuenta dobles pasos y obstáculos
+[irina-ke7243993]
+irina: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [irina-k837830c4]
 irina: Lleva al rey al borde
 
-[irina-k628a64a9]
-irina: Evita el ahogado
+[irina-k83eb3df3]
+irina: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [irina-k57f58bd1]
 irina: Torres en columnas abiertas
 
-[irina-k9bb97720]
-irina: Una semiabierta puede ofrecer un objetivo
+[irina-k8062a531]
+irina: También es buena para la torre una columna donde solo hay un peón rival.
 
 [irina-k5b079690]
 irina: Avanza los peones pasados
 
-[irina-k942b0c57]
-irina: Calcula bloqueos y carreras
+[irina-k0618a76c]
+irina: Cuenta antes si tu rival es más rápido.
 
 [irina-k8fcb0e8a]
 irina: Controla el centro
 
-[irina-k782213c7]
-irina: Cuenta la presión a distancia
+[irina-k1c6b973b]
+irina: También las piezas lejanas pueden presionar el centro.
 
 [irina-k59cc6ddc]
 irina: Simplifica con ventaja
 
-[irina-k6dd3e458]
-irina: Evita llegar a tablas
+[irina-k70f19b8d]
+irina: No cambies piezas para llegar a un final que solo es tablas.
 
 [irina-k09b5202e]
 irina: Apuro de tiempo
@@ -14381,9 +14386,9 @@ irina: Italiana: Maestros italianos de los siglos XVI y XVII – sobre todo Gioa
 zeigt: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con d3 (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 irina: Giuoco Piano significa en italiano «juego tranquilo». La forma especialmente tranquila con D tres (como aquí) se llama Giuoco Pianissimo – «juego muy tranquilo».
 
-[irina-k9bf39ce4]
-zeigt: Negras: La respuesta 3…Ac5 no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
-irina: Negras: La respuesta Alfil C cinco no tiene nombre propio. Es simplemente la respuesta clásica dentro de la partida italiana. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
+[irina-kf8a04771]
+zeigt: Negras: 3…Ac5 se llama Giuoco Piano; si las negras juegan 3…Cf6, es la defensa de los dos caballos. El término general para todas las partidas tras 1.e4 e5 es «juegos abiertos».
+irina: Negras: Alfil C cinco se llama Giuoco Piano; si las negras juegan Caballo F seis, es la defensa de los dos caballos. El término general para todas las partidas tras E cuatro E cinco es «juegos abiertos».
 
 [irina-k47f5e815]
 irina: Gambito viene del italiano «gambetto» – poner la zancadilla. Significa: ofreces material para conseguir otra cosa (tiempo, centro, ataque).
