@@ -287,6 +287,10 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 ### Brett per Tastatur
 
 - Jedes Brett aus `cgRender` hat einen Tabstopp (`cgKbd`). Pfeile bewegen den Cursor `.cgkbc` passend zur Drehung, Eingabe/Leertaste wirken wie ein Tipp, Escape hebt die Auswahl auf. Eine Live-Region liest Feld, Figur, Auswahl und Zugrecht vor. Tastenereignisse am Brett gehen nicht an die Zugnavigation weiter.
+- `92-zugang.js` sagt jeden Zug an, solange das Brett den Fokus hat, und liest neue Texte aus `#otext` und `#msg` vor (`#ansage`). Verschwindet ein gedrückter Knopf mit seiner Seite, setzt `fokusHalten` den Fokus auf denselben Knopf der neuen Seite, sonst aufs Brett oder auf die Überschrift.
+- Ein Gesicht mit `data-cp` öffnet überall das Profil. `92-zugang.js` macht es zum Knopf mit Namen, außer es steckt schon in einem.
+- Rote Pfeile sind gepunktet, grüne durchgezogen, der Plan ist gestrichelt. Farbe allein trägt nie die Bedeutung.
+- `tests/zugang.cjs` prüft in jeder Ansicht die Namen für Vorleser, den Kontrast (4,5 : 1, große Schrift 3 : 1) und ob alles Tippbare auch mit der Tastatur geht.
 
 ### Verbindliche Regeln für Heute
 

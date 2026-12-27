@@ -2,7 +2,7 @@
 const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
-const {pick}=require('./gruppen.cjs')
+const {pick}=require('./gruppen.cjs'),zugang=require('./zugang.cjs')
 // node tests/design-browser.cjs [Ordner] [--teil 2/4]
 const args=process.argv.slice(2),at=args.indexOf('--teil'),part=at<0?null:args.splice(at,2)[1]??'fehlt'
 const out=path.resolve(args[0]||'design-report')
@@ -29,7 +29,7 @@ async function capture(browser,width,height,theme){
   try{
    if(tab==='freundchat')await page.evaluate(async()=>{
     // 1.77.0: Freundespartie mit Talk-Chat daneben (Talk-Antworten im Test nachgebildet)
-    window.__SERVER=true;window.__NC=Object.assign({},window.__NC,{talk:true,uid:'rene',webroot:''})
+    window.__SERVER=true;localStorage.setItem('ot-konto','rene');window.__NC=Object.assign({},window.__NC,{talk:true,uid:'rene',webroot:''})
     const d={id:41,my:'w',opp:'anna',oppName:'Anna Bergmann',white:'René',black:'Anna Bergmann',uci:['e2e4','e7e5','g1f3'],status:'active',myTurn:false,link:'https://cloud.example/apps/schachtrainer/match/41'}
     window.api=async u=>u==='/api/matches'?[d]:u.startsWith('/api/matches/')?d:{}
     const ok=data=>Promise.resolve({ok:true,status:200,json:async()=>({ocs:{data}})}),f0=window.fetch
@@ -548,6 +548,7 @@ async function capture(browser,width,height,theme){
      if([...document.querySelectorAll('#hjAtlas .directions button')].map(b=>b.dataset.a).join()!=='pan-left,pan-up,pan-down,pan-right')return'Richtungstasten nicht in Tastaturreihenfolge';
      const a=document.querySelector('#hjAtlas .stop.hero');if(!a)return'Held fehlt';{const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}
 return''});if(r)issues.push(r)}
+   issues.push(...await zugang(page))
    if(issues.length)failures.push([file,issues])
    // Kopfzeile: Navigation und Platz für den Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
    heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#boardAction')})])

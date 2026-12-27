@@ -50,7 +50,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.equal(await p.locator('#tvgrid .prPic .hmPct').innerText(),'100 %','Zahl im eigenen Bild'+at)
   const ich=await karte('#prMine','ich');assert.equal(ich.bild[0].n,12);assert.equal(ich.t.split('\n').filter(x=>x.length>40).length,0,'Kein erklärender Satz'+at);assert.equal(asked,1,'Ein Abruf reicht für alle Profile'+at);await shot('profil')
   // Partie gegen einen Benutzer: sein Bild mit der Zahl im Brettkopf und in der Partieliste. Kommt sie später, zeichnet sich beides nach.
-  await p.evaluate(()=>{window.__SERVER=true;window.__NC=Object.assign({},window.__NC,{uid:'tester',webroot:''});hmAt=0;HM=null;HJ.board=null
+  await p.evaluate(()=>{window.__SERVER=true;localStorage.setItem('ot-konto','tester');window.__NC=Object.assign({},window.__NC,{uid:'tester',webroot:''});hmAt=0;HM=null;HJ.board=null
    const m=(id,opp,oppName)=>({id,my:'w',opp,oppName,white:'René',black:oppName,uci:['e2e4','e7e5'],status:'active',myTurn:true,link:'https://cloud.example/m/'+id}),L=[m(41,'anna','Anna'),m(42,'cleo','Cleo')],ask=api
    api=async(u,o)=>u==='/api/matches'?L:u.startsWith('/api/matches/')?L.find(d=>u.endsWith('/'+d.id))||{}:ask(u,o);setView('spiel');mtOpen(41,L[0])})
   await p.waitForFunction(()=>document.querySelector('#otitle .hmPct')&&document.querySelectorAll('#so-friends [data-m]').length===2)

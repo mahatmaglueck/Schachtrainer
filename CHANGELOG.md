@@ -8,6 +8,9 @@
 - **Ohne Netz**: Gelöste Rätsel, dein Spielstand und fertige Partien gehen von selbst raus, sobald die Verbindung wieder da ist. Reißt sie mitten in einem Zug gegen einen Freund ab, kannst du ihn danach noch einmal ziehen. Bisher hing das Brett.
 - **Zwei Geräte**: Geübte Eröffnungen und Endspiele beider Geräte bleiben erhalten. „Fortschritt zurücksetzen“ gilt auch dafür auf allen Geräten.
 - Kommt ein Update, während die App lädt, lädt sie sich einmal neu und mischt nicht alte und neue Teile.
+- **Vorleser**: Ist das Brett ausgewählt, sagt der Vorleser jeden Zug an, deinen und den des Gegners, dazu Schach und was geschlagen wurde. Auch neue Sprechblasen des Trainers liest er vor.
+- **Tastatur**: Öffnet ein Knopf eine neue Seite, geht es genau dort weiter und nicht wieder ganz oben. Gesichter und die Zeilen der Rangliste lassen sich jetzt auch mit der Tastatur öffnen.
+- **Pfeile**: Rote Pfeile sind gepunktet. So lassen sie sich auch ohne Farbe von den grünen unterscheiden.
 - Rätsel, Herausforderungen und Meldungen lassen sich nur noch in vernünftiger Menge verschicken: 10 Rätsel, 20 Herausforderungen und 20 Meldungen je Stunde.
 
 ## 1.95.10 – 2026-12-27

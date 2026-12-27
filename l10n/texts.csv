@@ -2257,3 +2257,6 @@ chp.since,Weltmeister ab {y},World champion from {y},Campeón del mundo desde {y
 chp.like,Du spielst wie,You play like,Juegas como,Tu joues comme,Você joga como,你的棋风像,Ты играешь как,Jij speelt als,Giochi come,Grasz jak,あなたの棋風
 chp.other,Spielt wie,Plays like,Juega como,Joue comme,Joga como,棋风像,Играет как,Speelt als,Gioca come,Gra jak,棋風
 limit.wait,Das war viel auf einmal. Versuch es in einer Stunde noch einmal.,That was a lot at once. Try again in an hour.,Eso ha sido mucho de golpe. Inténtalo de nuevo en una hora.,Ça fait beaucoup d’un coup. Réessaie dans une heure.,Foi muita coisa de uma vez. Tente de novo em uma hora.,一次操作太多了，请一小时后再试。,Слишком много за один раз. Попробуй снова через час.,Dat was veel in één keer. Probeer het over een uur opnieuw.,Troppo in una volta. Riprova tra un’ora.,To było dużo naraz. Spróbuj ponownie za godzinę.,一度にたくさん送りすぎました。1時間後にもう一度試してください。
+zg.zug,{p} von {a} nach {b},{p} from {a} to {b},{p} de {a} a {b},{p} de {a} à {b},{p} de {a} para {b},{p}从{a}到{b},{p} с {a} на {b},{p} van {a} naar {b},{p} da {a} a {b},{p} z {a} na {b},{p}が{a}から{b}へ
+zg.schlag,schlägt {p},captures {p},captura {p},prend {p},captura {p},吃{p},взятие: {p},slaat {p},cattura {p},bije: {p},{p}を取る
+zg.schach,Schach,check,jaque,échec,xeque,将军,шах,schaak,scacco,szach,チェック

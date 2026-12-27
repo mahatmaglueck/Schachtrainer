@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("d551953691");
+mehrPasst("eb43537bac");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -5226,7 +5226,7 @@ true,
 );
 {
 const st = document.createElement('style');
-st.textContent = `[data-cp]{cursor:pointer}
+st.textContent = `[data-cp]{cursor:pointer}.prHead [data-cp],.fxsc [data-cp],#hjtoast [data-cp]{cursor:default}
 .cprav{flex:0 0 32px;width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--line);font-weight:var(--fw-x);font-size:var(--fs-s);margin-right:var(--sp-2);background-size:cover;background-position:center}
 .cprav img{width:100%;height:100%;object-fit:cover}
 .cprav.hjav[data-av]{font-size:0}
