@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Geschichten in inhalte/: Alle sind in Ordnung, die Vorlage geht, und jeder Fehler wird mit Datei und Grund genannt."""
+import calendar
+import datetime
 import json
 import pathlib
 import re
@@ -11,6 +13,7 @@ import unittest
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / "tools"))
 import inhalte as I  # noqa: E402
+import kalender as K  # noqa: E402
 
 VORLAGE = I.ORT / "narrenkalender/_vorlage"
 
@@ -110,6 +113,40 @@ class Inhalte(unittest.TestCase):
             (self.d / "text-en.txt").write_text(neu, encoding="utf-8")
             with self.subTest(satz), self.assertRaisesRegex(I.Mangel, satz):
                 self.lesen()
+
+
+class Kalender(unittest.TestCase):
+    """Der Jahreskalender sagt dasselbe wie die App (narTag und narStart in 35-held-narrenkalender.js)."""
+
+    def test_beginn(self):
+        for d, j, tag in (([1, 13], 2027, "2027-01-13"), ([2, 5, 2], 2027, "2027-02-12"), ([2, 5, 2], 2030, "2030-02-08"), ([5, 0, 1], 2027, "2027-05-02"), ([5, 0, 1], 2033, "2033-05-01")):
+            with self.subTest(d=d, j=j):
+                self.assertEqual(K.beginn(d, j).isoformat(), tag)
+
+    def test_jede_geschichte_steht_an_jedem_offenen_tag(self):
+        B, j = K.blaetter(I.alle("narrenkalender")), K.jahr()
+        monate = re.split(r"^## (\w+)$", (K.R / K.D / "kalender.md").read_text(encoding="utf-8"), flags=re.M)
+        felder = {}
+        for m, name in enumerate(I.MONATE, 1):
+            for tag, zeichen in re.findall(r"\| (\d+)((?: [^\s|]+)*)", monate[monate.index(name) + 1].split("\n\n- ")[0]):
+                felder[m, int(tag)] = zeichen.split()
+        self.assertEqual(len(felder), 366 if calendar.isleap(j) else 365)
+        for b in B:
+            soll = {(t.month, t.day) for y in (j - 1, j) for t in (K.beginn(b.d, y) + K.TAG * i for i in range(b.tage)) if t.year == j}
+            self.assertEqual({t for t, z in felder.items() if b.zeichen in z}, soll, b.name)
+
+    def test_kalender_zum_abonnieren(self):
+        roh = (K.R / K.D / "kalender.ics").read_bytes()
+        self.assertNotIn(b"\n", roh.replace(b"\r\n", b""))
+        self.assertLessEqual(max(map(len, roh.split(b"\r\n"))), 75)
+        text = roh.decode().replace("\r\n ", "")
+        B = K.blaetter(I.alle("narrenkalender"))
+        self.assertEqual(text.count("BEGIN:VEVENT"), len(B))
+        self.assertIn(f"DTSTART;VALUE=DATE:{K.jahr() - 1}1229", text)
+        for b in B:
+            a, e = b.zeit(K.jahr() - b.offen(datetime.date(K.jahr(), 1, 1)))
+            self.assertIn(f"DTSTART;VALUE=DATE:{a:%Y%m%d}\r\nDTEND;VALUE=DATE:{e + K.TAG:%Y%m%d}\r\nRRULE:FREQ=YEARLY", text)
+            self.assertIn(b.name, text)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ import sys
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(R / "tools"), str(R / "tools/stimmen")]
 import inhalte as I  # noqa: E402
+import kalender as K  # noqa: E402
 import liste as L  # noqa: E402
 
 GITHUB = "https://github.com/mahatmaglueck/Schachtrainer"
@@ -187,6 +188,8 @@ class Netz:
                     mitte = g.kopf.get("BEGINN", "") if a == "narrenkalender" else " · ".join(self.figur(d, o) for o in dict.fromkeys(o for o, _ in self.besetzung(g)) if o != "erzaehler")
                     y.append(f"| {link(d, relativ(g.ordner), self.titel(g))} | {mitte} | {f'{n} von {von}' if von else '–'} |")
                 if a == "narrenkalender":
+                    K.bauen(G, [ERZEUGT, "", weg(d) + " › " + link(d, d, "Narrenkalender"), ""])
+                    y[6:6] = [f"**Wann ist welche Geschichte offen?** {link(d, d + '/kalender.md', f'Geschichtenkalender {K.jahr()}')}", ""]
                     y += ["", f"**Neues Blatt anlegen:** mit dem {link(d, 'tools/storymaker.html', 'Storymaker')} oder von Hand mit dem Ordner {link(d, d + '/_vorlage', '_vorlage')}. Alles Weitere steht in der {link(d, 'inhalte/ANLEITUNG.txt', 'Anleitung')}."]
                 schreiben(d, y)
         z += ["", f"{link('inhalte/geschichten', 'inhalte/geschichten/bilder', 'Bilder')}: Karte, Figurenblatt und Vorlagen für die Bild-KI", "",

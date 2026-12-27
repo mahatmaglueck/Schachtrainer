@@ -4,6 +4,8 @@
 
 # Narrenkalender
 
+**Wann ist welche Geschichte offen?** [Geschichtenkalender 2027](kalender.md)
+
 Verrückte Feiertage, einer je Ordner.
 
 | Geschichte | Beginnt | Deutsch gesprochen |

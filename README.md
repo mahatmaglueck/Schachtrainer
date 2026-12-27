@@ -46,7 +46,7 @@
 
 ## Die Reise
 
-Du ziehst vom Dorf Bauernhain bis zum Meister im Turm. Acht Kapitel, fünf Mentoren, Gegner mit Charakter. Dazu eine Saison mit **Gustavs Narrenkalender**, 24 Minispiele und ein Reisetagebuch zum Nachlesen. Neue Geschichten erscheinen ohne App-Update, „Heute“ sagt dir Bescheid.
+Du ziehst vom Dorf Bauernhain bis zum Meister im Turm. Acht Kapitel, fünf Mentoren, Gegner mit Charakter. Dazu eine Saison mit **Gustavs Narrenkalender**, 24 Minispiele und ein Reisetagebuch zum Nachlesen. Neue Geschichten erscheinen ohne App-Update, „Heute“ sagt dir Bescheid. Wann welche offen ist, zeigt der [Geschichtenkalender](inhalte/geschichten/narrenkalender/kalender.md).
 
 ![Karte der Reise mit Hauptgeschichte und Saison](screenshots/store-3-journey.jpg)
 
