@@ -13120,8 +13120,10 @@ hjRender();
 }
 function hjBoost(id) {
 try {
-const d = HJ.s.duel;
-return d && d.bot == id ? 150 * (HJ.s.ngp || 0) + (d.rev ? 100 : 0) : 0;
+const d = HJ.s.duel,
+n = 150 * (HJ.s.ngp || 0);
+if (d && d.bot == id) return n + (d.rev ? 100 : 0);
+return n && !(view === 'spiel' && mode === 'play' && !SPV.sel) && spStep(id) ? n : 0;
 } catch (e) {
 return 0;
 }
@@ -19241,10 +19243,17 @@ const TON_FIG = { b: 'schnitt', p: 'bauern', r: 'turm', n: 'springer', q: 'dame'
 const TON_BOOM = { r: 1, k: 0.8, q: 0.65, n: 0.35, b: 0.3, p: 0.3 };
 function ton(name, o = {}) {
 if (!tonOn() || document.hidden || !TON.ctx || !TONE[name]) return;
-if (TON.ctx.state !== 'running') return tonWake();
+if (TON.ctx.state !== 'running') {
+const t = performance.now();
+if (!o.spaet)
+TON.ctx
+.resume?.()
+.then(() => performance.now() - t < 200 && ton(name, { ...o, spaet: true }))
+.catch(() => {});
+return;
+}
 try {
-const talk = VL.au && !VL.au.paused && !VL.au.muted;
-TON.out.gain.setValueAtTime((fxLevel() === 'voll' ? 0.55 : 0.34) * (talk ? 0.35 : 1), TON.ctx.currentTime);
+TON.out.gain.setValueAtTime(fxLevel() === 'voll' ? 0.55 : 0.34, TON.ctx.currentTime);
 TONE[name](TON.ctx.currentTime + 0.005 + (o.after || 0) / 1000, o);
 } catch (e) {
 stErr(e, 'Töne');
@@ -20056,6 +20065,8 @@ goTab('spielen');
 if (!c) return;
 TDL.run = run;
 if (R && R.c === c.id) return spResume();
+const s = spStep(c.id);
+if (s && spUhr(c.id) !== 'off') return hjDuel(s, false, true);
 spGuard(() => spStart(c, ls.get('ot-ngcol', 'w'), CK.tc));
 }
 function tdGoText(t, going) {
@@ -24533,7 +24544,7 @@ if (start)
 try {
 const id = SP.c,
 R = resume ? SP.resume : null,
-story = HJ.s?.duel?.bot === id;
+story = HJ.s?.duel?.bot === id && !HJ.s.duel.rv;
 RV.id = id;
 RV.b = R
 ? Number.isFinite(R.rvb)
@@ -25314,6 +25325,16 @@ prev = m;
 }
 return '';
 }
+const spStep = id =>
+[hjActive(), ...hjSideAll()].find(s => s?.task.type === 'duel' && s.task.bot === id && !HJ.s.done[s.k]) || null;
+const spUhr = (id, tc) => {
+const s = spStep(id);
+return s ? s.task.tc || 'off' : tc;
+};
+function spReiseHTML(s) {
+const ch = [...HCH, ...HSIDE].find(c => c.id === s.ch);
+return `<p class="hint" data-spstep="${esc(s.k)}">${icon('map')} ${esc([T('tab.hero'), ch && HL(ch, 't'), HL(s, 't')].filter(Boolean).join(' · '))}</p>`;
+}
 function spNext() {
 const now = hjActive();
 if (!now) return null;
@@ -25391,7 +25412,7 @@ return spKopf({
 c,
 klein: stT(['Neue Partie', 'New game']),
 titel: c.n,
-text: [spElo(c), pl, spColTx(col), spTcTx(CK.tc)].filter(Boolean).join(' · '),
+text: [spElo(c), pl, spColTx(col), spTcTx(spUhr(c.id, CK.tc))].filter(Boolean).join(' · '),
 sp: 'quick',
 knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
 });
@@ -25533,7 +25554,9 @@ const d = SPV.d,
 L = spLists(),
 list = L[SPV.grp],
 arch = SPV.grp === 'spezial' ? L.archiv : [],
-c = list.concat(SPV.arch ? arch : []).some(x => x.id == d.c) && spOk(spOpp(d.c)) ? spOpp(d.c) : null;
+c = list.concat(SPV.arch ? arch : []).some(x => x.id == d.c) && spOk(spOpp(d.c)) ? spOpp(d.c) : null,
+reise = c && spStep(c.id),
+uhr = c && spUhr(c.id, d.tc);
 const cfg = c
 ? `<div class="gcard spcfg"><div class="ocur">${spAv(c, 1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c), spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>` +
 (SPV.ask === c.id && rvDue().includes(c.id)
@@ -25541,9 +25564,10 @@ const cfg = c
 : (rvLive(c.id) ? '' : spInvitation(c)) +
 spRec(c) +
 spRival(c) +
+(reise ? spReiseHTML(reise) : '') +
 `<p class="ngl">${esc(stT(['Deine Farbe', 'Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe', 'Your colour']))}">${['w', 'r', 'b'].map(k => `<button type="button" data-spcol="${k}" aria-pressed="${d.col == k}"${d.col == k ? ' class="on"' : ''}>${esc(spColTx(k))}</button>`).join('')}</div>` +
-`<p class="ngl">${esc(stT(['Bedenkzeit', 'Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit', 'Time control']))}">${['off', '5+3', '10+5', '15+10'].map(k => `<button type="button" data-sptc="${k}" aria-pressed="${d.tc == k}"${d.tc == k ? ' class="on"' : ''}>${esc(k == 'off' ? stT(['Ohne', 'None']) : k)}</button>`).join('')}</div>` +
-`<p class="hint">${esc(spTcHint(d.tc))}</p><div class="spGo"><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button>${bgKnopf()}</div><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
+`<p class="ngl">${esc(stT(['Bedenkzeit', 'Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit', 'Time control']))}">${(reise ? [uhr] : ['off', '5+3', '10+5', '15+10']).map(k => `<button type="button" data-sptc="${k}" aria-pressed="${uhr == k}"${uhr == k ? ' class="on"' : ''}>${esc(k == 'off' ? stT(['Ohne', 'None']) : k)}</button>`).join('')}</div>` +
+`<p class="hint">${esc(spTcHint(uhr))}</p><div class="spGo"><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button>${bgKnopf()}</div><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
 : `<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecialH' : 'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecial' : 'sp.emptyJourney'))}</p>${SPV.grp === 'spezial' && spCanBuild() ? `<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>` : `<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise', 'To the journey'))}</button>`}</div>`;
 const rows = `<div class="tbox">${SPV.grp === 'spezial' ? spBuildRows() + spPending().map(spPendRow).join('') : ''}${list.map(x => spRow(x, d.c)).join('')}</div>`;
 return `<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen', 'Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise', 'spezial', ...(L.fav.length || SPV.grp === 'fav' ? ['fav'] : [])].map(k => `<button type="button" data-spg="${k}" aria-pressed="${SPV.grp == k}"${SPV.grp == k ? ' class="on"' : ''}>${esc(k == 'reise' ? stT(['Reise', 'Journey']) : k === 'fav' ? T('mk.favs') : stT(['Spezial', 'Special']))}</button>`).join('')}</div>${rows}${spArchive(arch, d.c)}</div></div>`;
@@ -25880,18 +25904,25 @@ text: spS(
 });
 }
 function spStart(c, col, tc, practice) {
+const s = practice ? null : spStep(c.id),
+prevTc = CK.tc;
 ls.set('ot-ngcol', col);
-CK.tc = tc;
-ls.set('ot-tc', tc);
+CK.tc = s ? s.task.tc || 'off' : tc;
+if (!s) ls.set('ot-tc', tc);
 SP.c = c.id;
 ls.set('ot-char', c.id);
 side = col == 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : col;
 SP.resume = null;
 SP.startMoves = null;
 SPV.d = null;
-if (rvBonus(c.id) && HJ.s?.duel?.bot === c.id) HJ.s.duel = null;
+if (s || HJ.s.duel) {
+HJ.s.duel = s ? { k: s.k, bot: c.id, prevTc, again: false, rv: rvBonus(c.id) > 0 } : null;
+hjSave();
+}
+if (s) hjUseMentor(s);
 SPV.y = window.scrollY || 0;
 setMode('play', true, practice);
+if (s) hjCoachStart();
 window.scrollTo(0, 0);
 }
 function spResume() {

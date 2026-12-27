@@ -1,7 +1,8 @@
 /* Nach der Partie: eine Karte mit Ergebnis, Gesicht des Gegners und genau einem goldenen Schritt, der zur Lage passt. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
-const HERO={xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:800,eloN:14,eloH:[{t:Date.now()-9*864e5,r:800,d:5,o:'lotte',s:1}]}
+// Lottes Duell ist geschafft. Sonst wäre jede Partie gegen sie eine Partie der Reise (reisepartie-browser.cjs).
+const HERO={xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4},pro:1,stgV:1,stg:99,elo:800,eloN:14,eloH:[{t:Date.now()-9*864e5,r:800,d:5,o:'lotte',s:1}]}
 module.exports=async function ending(browser,out){
  seed({state:{lm:{},endg:{}},hero:HERO})
  const runs=[[320,568,'dark','ru'],[390,844,'light','de'],[768,1024,'light','en'],[1280,800,'dark','de']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)

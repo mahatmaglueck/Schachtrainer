@@ -425,6 +425,9 @@ function tdPlay() {
   // Von hier führt der Rückweg nach „Heute“, auch aus der Analyse danach.
   TDL.run = run;
   if (R && R.c === c.id) return spResume();
+  // Ein Duell der Reise mit Uhr kündigt seine Zeit an.
+  const s = spStep(c.id);
+  if (s && spUhr(c.id) !== 'off') return hjDuel(s, false, true);
   spGuard(() => spStart(c, ls.get('ot-ngcol', 'w'), CK.tc));
 }
 // Der Startknopf sagt, was gleich passiert.

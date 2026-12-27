@@ -9211,12 +9211,12 @@ a[0] === 'look'
 )
 .join('')}${side}</nav>`
 : ''
-}${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink() : ''}`;
+}${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink(D.c.id) : ''}`;
 }
 const prSettings = () => (view === 'spiel' && SPV.d) || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
-function prSetupLink() {
+function prSetupLink(id) {
 const s = prSettings(),
-now = spColTx(s.col) + ' · ' + spTcTx(s.tc);
+now = [spStep(id) && T('tab.hero'), spColTx(s.col), spTcTx(spUhr(id, s.tc))].filter(Boolean).join(' · ');
 return `<button type="button" class="pvlink prSetup" data-pract="setup" aria-label="${esc(now + '. ' + spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}">${esc(now)} ${icon('chevron', 'tdRight')}</button>`;
 }
 const prCanFav = D =>

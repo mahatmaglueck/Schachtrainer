@@ -2406,6 +2406,8 @@ async function checkTalk177(w){
   run("try{setMode('learn')}catch(e){};TCH.open=null;api=__keep177.api;window.__SERVER=__keep177.srv;window.__NC=__keep177.nc;window.fetch=__keep177.fetch;window.matchMedia=__keep177.mm;MT.d=__keep177.MTd;MT.id=__keep177.MTid;MT.list=__keep177.list;mtStop();setView(__keep177.view)")
  }
 }
+// Freie Partien: Schließt ab, was gegen diesen Gegner in der Geschichte oder im Kalender gerade dran ist, und nennt die Szenen.
+function freiVon(w,id){const dran=[];for(let k;(k=w.eval(`spStep('${id}')?.k`));){dran.push(k);w.eval(`HJ.s.done[${JSON.stringify(k)}]=4`)}return dran}
 async function checkSpecial176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)],txt=s=>(q(s)||{}).textContent||''
  const keep={save:run("ls.get('ot-spsave','')"),cust:run("ls.get('ot-chars','{}')"),stg:run('stgAllOn()'),col:run("ls.get('ot-ngcol','w')"),tc:run('CK.tc'),hero:run('JSON.stringify(HJ.s)'),co:run('JSON.stringify({id:CO.id,on:CO.on})'),sc:run('SP.c'),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')")}
@@ -2421,7 +2423,7 @@ async function checkSpecial176(w){
  assert.equal(run('SPV.eng'),'ok')
  const V=run("spPick('reise').id")
  // 01: leere Spezial-Kategorie – keine fremde Figur, kein Start
- run(`spSetup('${V}')`);q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sptc="5+3"]').click()
+ freiVon(w,V);run(`spSetup('${V}')`);q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sptc="5+3"]').click()
  q('[data-spg=spezial]').click()
  assert.equal(run('SPV.d.c'),null);assert.equal(q('#spsetup [data-sp=go]'),null,'kein Start gegen eine fremde Figur')
  assert.equal(txt('#spsetup .spempty'),run("T('sp.emptySpecial')"));assert.ok(q('[data-spbuild=import]')&&q('[data-spbuild=create]'))
@@ -2558,6 +2560,8 @@ async function checkSpecial176(w){
 async function checkPlaySelection(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide'),sel=()=>w.document.body.classList.contains('spsel')
  const esc=()=>q('#askw').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ // Freie Partien: Lotte ist weder in der Geschichte noch im Kalender dran, sonst gilt bei ihr die Uhr der Geschichte (reisepartie-browser.cjs).
+ const dran=freiVon(w,'lotte')
  run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')")
  // Vera wie auf dem Handy, auch bei erneutem Zeichnen und nach Abbruch.
  const old=run('({id:SP.c,elo:HJ.s.elo,char:ls.get("ot-char","")})')
@@ -2742,6 +2746,7 @@ async function checkPlaySelection(w){
  run(`rvChallenge(${JSON.stringify(id)})`);q('.rvAsk [data-rvyes]').click();q('#spsetup [data-sp=go]').click()
  assert.equal(run('RV.active'),id)
  run("RV.active=null;ls.set('ot-spsave','');setView('coach')")
+ for(const k of dran)run(`delete HJ.s.done[${JSON.stringify(k)}]`)
 }
 async function checkReview(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)

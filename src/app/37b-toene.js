@@ -172,11 +172,19 @@ const TON_BOOM = { r: 1, k: 0.8, q: 0.65, n: 0.35, b: 0.3, p: 0.3 };
 /* after: Millisekunden bis zum Bild */
 function ton(name, o = {}) {
   if (!tonOn() || document.hidden || !TON.ctx || !TONE[name]) return;
-  if (TON.ctx.state !== 'running') return tonWake();
+  if (TON.ctx.state !== 'running') {
+    // Am Handy kann eine Stimme den Tonausgang anhalten. Ist er gleich wieder da, kommt der Ton noch zum Bild.
+    const t = performance.now();
+    if (!o.spaet)
+      TON.ctx
+        .resume?.()
+        .then(() => performance.now() - t < 200 && ton(name, { ...o, spaet: true }))
+        .catch(() => {});
+    return;
+  }
   try {
-    // Spricht gerade jemand, treten die Töne zurück.
-    const talk = VL.au && !VL.au.paused && !VL.au.muted;
-    TON.out.gain.setValueAtTime((fxLevel() === 'voll' ? 0.55 : 0.34) * (talk ? 0.35 : 1), TON.ctx.currentTime);
+    // Auch wenn gerade jemand spricht: Züge und Schläge bleiben gleich laut (René, 27.12.2026).
+    TON.out.gain.setValueAtTime(fxLevel() === 'voll' ? 0.55 : 0.34, TON.ctx.currentTime);
     TONE[name](TON.ctx.currentTime + 0.005 + (o.after || 0) / 1000, o);
   } catch (e) {
     stErr(e, 'Töne');

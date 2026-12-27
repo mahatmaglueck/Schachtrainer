@@ -6,7 +6,7 @@ const P=(n,own,top,san,topn,gid='italgame',owngid='italgame')=>({n,own,top,san,t
 // Italienisch: drei eigene Züge wie Großmeister, im vierten zogen sie c3
 const ITAL=[P(2761,1272,'e2e4','e4',1272),P(500,480,'e7e5','e5',480),P(462,429,'g1f3','Nf3',429),P(408,353,'b8c6','Nc6',353),P(364,103,'f1b5','Bb5',207),P(93,33,'g8f6','Nf6',54),P(38,1,'c2c3','c3',19,'carlcaru','')]
 module.exports=async function models(browser,out){
- seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:800,eloN:14}})
+ seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4},pro:1,stgV:1,stg:99,elo:800,eloN:14}})
  const runs=[[320,568,'dark','ru'],[390,844,'light','de'],[1280,800,'dark','en']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  await Promise.all((await Promise.all(runs.map(r=>one(browser,out,...r)))).map(f=>f()))
  console.log('PASS: Vergleich mit Großmeistern nach der Partie, Nachspielen und Rückweg, zwei Sätze vom Trainer, stumm ohne Belege, drei Breiten und drei Sprachen')

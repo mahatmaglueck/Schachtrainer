@@ -12,6 +12,8 @@
 - Beim Vorlesen einer Geschichte bleibt das Display an. Bei Pause und am Ende gilt wieder die Einstellung deines Geräts.
 - Fordert dich ein Bot oder ein Weltmeister heraus, meldet das die Nextcloud. Es bleibt bei höchstens einer Meldung am Tag, mehrere Herausforderungen stehen zusammen darin. Einschalten: Persönliche Einstellungen → Schachtrainer → Nextcloud-Benachrichtigungen → Spielen → „Herausforderungen und Revanchen“.
 - Wen du besiegt hast, zeigt die Sammlung „Weltmeister“ im Profil.
+- Ist ein Gegner in der Reise gerade dran, zählt jetzt jede normale Partie gegen ihn für die Reise, auch wenn du sie unter „Spielen“ oder „Heute“ beginnst: mit den Texten, der Bedenkzeit und dem Weg zurück ins Kapitel. Karte und Einrichtung sagen es vorher.
+- Schläge und Züge sind jetzt auch dann gut zu hören, wenn dein Gegner oder dein Trainer spricht.
 
 ## 1.95.5 – 2026-12-27
 

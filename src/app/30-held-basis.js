@@ -613,8 +613,11 @@ function hjSkip(c) {
 // d.rev: Kapitelrevanchen aus älteren Ständen zu Ende spielen. Neue Revanchen laufen über 47-rivalen.js.
 function hjBoost(id) {
   try {
-    const d = HJ.s.duel;
-    return d && d.bot == id ? 150 * (HJ.s.ngp || 0) + (d.rev ? 100 : 0) : 0;
+    const d = HJ.s.duel,
+      n = 150 * (HJ.s.ngp || 0);
+    if (d && d.bot == id) return n + (d.rev ? 100 : 0);
+    // In einer neuen Reise zeigt schon die Auswahl die Stärke, mit der die Partie der Geschichte beginnt (spStep).
+    return n && !(view === 'spiel' && mode === 'play' && !SPV.sel) && spStep(id) ? n : 0;
   } catch (e) {
     return 0;
   }

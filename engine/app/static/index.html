@@ -17974,8 +17974,11 @@ function hjSkip(c) {
 // d.rev: Kapitelrevanchen aus älteren Ständen zu Ende spielen. Neue Revanchen laufen über 47-rivalen.js.
 function hjBoost(id) {
   try {
-    const d = HJ.s.duel;
-    return d && d.bot == id ? 150 * (HJ.s.ngp || 0) + (d.rev ? 100 : 0) : 0;
+    const d = HJ.s.duel,
+      n = 150 * (HJ.s.ngp || 0);
+    if (d && d.bot == id) return n + (d.rev ? 100 : 0);
+    // In einer neuen Reise zeigt schon die Auswahl die Stärke, mit der die Partie der Geschichte beginnt (spStep).
+    return n && !(view === 'spiel' && mode === 'play' && !SPV.sel) && spStep(id) ? n : 0;
   } catch (e) {
     return 0;
   }
@@ -24367,11 +24370,19 @@ const TON_BOOM = { r: 1, k: 0.8, q: 0.65, n: 0.35, b: 0.3, p: 0.3 };
 /* after: Millisekunden bis zum Bild */
 function ton(name, o = {}) {
   if (!tonOn() || document.hidden || !TON.ctx || !TONE[name]) return;
-  if (TON.ctx.state !== 'running') return tonWake();
+  if (TON.ctx.state !== 'running') {
+    // Am Handy kann eine Stimme den Tonausgang anhalten. Ist er gleich wieder da, kommt der Ton noch zum Bild.
+    const t = performance.now();
+    if (!o.spaet)
+      TON.ctx
+        .resume?.()
+        .then(() => performance.now() - t < 200 && ton(name, { ...o, spaet: true }))
+        .catch(() => {});
+    return;
+  }
   try {
-    // Spricht gerade jemand, treten die Töne zurück.
-    const talk = VL.au && !VL.au.paused && !VL.au.muted;
-    TON.out.gain.setValueAtTime((fxLevel() === 'voll' ? 0.55 : 0.34) * (talk ? 0.35 : 1), TON.ctx.currentTime);
+    // Auch wenn gerade jemand spricht: Züge und Schläge bleiben gleich laut (René, 27.12.2026).
+    TON.out.gain.setValueAtTime(fxLevel() === 'voll' ? 0.55 : 0.34, TON.ctx.currentTime);
     TONE[name](TON.ctx.currentTime + 0.005 + (o.after || 0) / 1000, o);
   } catch (e) {
     stErr(e, 'Töne');
@@ -25224,6 +25235,9 @@ function tdPlay() {
   // Von hier führt der Rückweg nach „Heute“, auch aus der Analyse danach.
   TDL.run = run;
   if (R && R.c === c.id) return spResume();
+  // Ein Duell der Reise mit Uhr kündigt seine Zeit an.
+  const s = spStep(c.id);
+  if (s && spUhr(c.id) !== 'off') return hjDuel(s, false, true);
   spGuard(() => spStart(c, ls.get('ot-ngcol', 'w'), CK.tc));
 }
 // Der Startknopf sagt, was gleich passiert.
@@ -29937,7 +29951,7 @@ function rvAsks(id) {
       try {
         const id = SP.c,
           R = resume ? SP.resume : null,
-          story = HJ.s?.duel?.bot === id;
+          story = HJ.s?.duel?.bot === id && !HJ.s.duel.rv;
         RV.id = id;
         RV.b = R
           ? Number.isFinite(R.rvb)
@@ -30762,6 +30776,19 @@ function spLearningResult(g, my, goal) {
   }
   return '';
 }
+/* Ist dieser Gegner in der Reise gerade dran? Dann ist jede Partie gegen ihn die Partie der Geschichte, egal wo sie beginnt
+   (René, 27.12.2026). Die Hauptgeschichte geht vor Saison und Kalender. */
+const spStep = id =>
+  [hjActive(), ...hjSideAll()].find(s => s?.task.type === 'duel' && s.task.bot === id && !HJ.s.done[s.k]) || null;
+// Wie in der Reise gilt dann die Bedenkzeit der Geschichte.
+const spUhr = (id, tc) => {
+  const s = spStep(id);
+  return s ? s.task.tc || 'off' : tc;
+};
+function spReiseHTML(s) {
+  const ch = [...HCH, ...HSIDE].find(c => c.id === s.ch);
+  return `<p class="hint" data-spstep="${esc(s.k)}">${icon('map')} ${esc([T('tab.hero'), ch && HL(ch, 't'), HL(s, 't')].filter(Boolean).join(' · '))}</p>`;
+}
 /* Der nächste Gegner der Hauptgeschichte: das erste offene Duell ab der Szene, die gerade dran ist. */
 function spNext() {
   const now = hjActive();
@@ -30843,7 +30870,7 @@ function spCard() {
     c,
     klein: stT(['Neue Partie', 'New game']),
     titel: c.n,
-    text: [spElo(c), pl, spColTx(col), spTcTx(CK.tc)].filter(Boolean).join(' · '),
+    text: [spElo(c), pl, spColTx(col), spTcTx(spUhr(c.id, CK.tc))].filter(Boolean).join(' · '),
     sp: 'quick',
     knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
   });
@@ -30996,7 +31023,9 @@ function spSetupHTML() {
     L = spLists(),
     list = L[SPV.grp],
     arch = SPV.grp === 'spezial' ? L.archiv : [],
-    c = list.concat(SPV.arch ? arch : []).some(x => x.id == d.c) && spOk(spOpp(d.c)) ? spOpp(d.c) : null;
+    c = list.concat(SPV.arch ? arch : []).some(x => x.id == d.c) && spOk(spOpp(d.c)) ? spOpp(d.c) : null,
+    reise = c && spStep(c.id),
+    uhr = c && spUhr(c.id, d.tc);
   const cfg = c
     ? `<div class="gcard spcfg"><div class="ocur">${spAv(c, 1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c), spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>` +
       (SPV.ask === c.id && rvDue().includes(c.id)
@@ -31004,9 +31033,10 @@ function spSetupHTML() {
         : (rvLive(c.id) ? '' : spInvitation(c)) +
           spRec(c) +
           spRival(c) +
+          (reise ? spReiseHTML(reise) : '') +
           `<p class="ngl">${esc(stT(['Deine Farbe', 'Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe', 'Your colour']))}">${['w', 'r', 'b'].map(k => `<button type="button" data-spcol="${k}" aria-pressed="${d.col == k}"${d.col == k ? ' class="on"' : ''}>${esc(spColTx(k))}</button>`).join('')}</div>` +
-          `<p class="ngl">${esc(stT(['Bedenkzeit', 'Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit', 'Time control']))}">${['off', '5+3', '10+5', '15+10'].map(k => `<button type="button" data-sptc="${k}" aria-pressed="${d.tc == k}"${d.tc == k ? ' class="on"' : ''}>${esc(k == 'off' ? stT(['Ohne', 'None']) : k)}</button>`).join('')}</div>` +
-          `<p class="hint">${esc(spTcHint(d.tc))}</p><div class="spGo"><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button>${bgKnopf()}</div><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
+          `<p class="ngl">${esc(stT(['Bedenkzeit', 'Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit', 'Time control']))}">${(reise ? [uhr] : ['off', '5+3', '10+5', '15+10']).map(k => `<button type="button" data-sptc="${k}" aria-pressed="${uhr == k}"${uhr == k ? ' class="on"' : ''}>${esc(k == 'off' ? stT(['Ohne', 'None']) : k)}</button>`).join('')}</div>` +
+          `<p class="hint">${esc(spTcHint(uhr))}</p><div class="spGo"><button type="button" class="btn pri" data-sp="go"${spOk(c) ? '' : ' disabled'}>${esc(spS('Gegen {n} spielen', 'Play {n}', { n: c.n }))}</button>${bgKnopf()}</div><div class="rnActions spmanage">${mkStar(c.id, c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
     : `<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecialH' : 'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp === 'spezial' ? 'sp.emptySpecial' : 'sp.emptyJourney'))}</p>${SPV.grp === 'spezial' && spCanBuild() ? `<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>` : `<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise', 'To the journey'))}</button>`}</div>`;
   const rows = `<div class="tbox">${SPV.grp === 'spezial' ? spBuildRows() + spPending().map(spPendRow).join('') : ''}${list.map(x => spRow(x, d.c)).join('')}</div>`;
   return `<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen', 'Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise', 'spezial', ...(L.fav.length || SPV.grp === 'fav' ? ['fav'] : [])].map(k => `<button type="button" data-spg="${k}" aria-pressed="${SPV.grp == k}"${SPV.grp == k ? ' class="on"' : ''}>${esc(k == 'reise' ? stT(['Reise', 'Journey']) : k === 'fav' ? T('mk.favs') : stT(['Spezial', 'Special']))}</button>`).join('')}</div>${rows}${spArchive(arch, d.c)}</div></div>`;
@@ -31362,19 +31392,27 @@ function spGuard(fn) {
 
 /* Start, Fortsetzen, Rückweg */
 function spStart(c, col, tc, practice) {
+  // Vorgaben und Lernpartien bleiben Übung. Sonst zählt die Partie für die Reise, wenn er dort gerade dran ist.
+  const s = practice ? null : spStep(c.id),
+    prevTc = CK.tc;
   ls.set('ot-ngcol', col);
-  CK.tc = tc;
-  ls.set('ot-tc', tc);
+  CK.tc = s ? s.task.tc || 'off' : tc;
+  if (!s) ls.set('ot-tc', tc);
   SP.c = c.id;
   ls.set('ot-char', c.id);
   side = col == 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : col;
   SP.resume = null;
   SP.startMoves = null;
   SPV.d = null;
-  // Eine frei gestartete Revanche zählt nicht für eine früher abgebrochene Station.
-  if (rvBonus(c.id) && HJ.s?.duel?.bot === c.id) HJ.s.duel = null;
+  // Eine früher abgebrochene Station zählt hier nicht mehr. Wer eine Revanche angenommen hat, spielt gegen die höhere Stärke (rv).
+  if (s || HJ.s.duel) {
+    HJ.s.duel = s ? { k: s.k, bot: c.id, prevTc, again: false, rv: rvBonus(c.id) > 0 } : null;
+    hjSave();
+  }
+  if (s) hjUseMentor(s);
   SPV.y = window.scrollY || 0;
   setMode('play', true, practice);
+  if (s) hjCoachStart();
   window.scrollTo(0, 0);
 }
 function spResume() {
@@ -50819,13 +50857,13 @@ function prHead(D) {
          )
          .join('')}${side}</nav>`
      : ''
- }${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink() : ''}`;
+ }${D.acts.some(a => a[0] === 'play') && spOk(D.c) ? prSetupLink(D.c.id) : ''}`;
 }
 // Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt. Hier geht es zur Einrichtung.
 const prSettings = () => (view === 'spiel' && SPV.d) || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc };
-function prSetupLink() {
+function prSetupLink(id) {
   const s = prSettings(),
-    now = spColTx(s.col) + ' · ' + spTcTx(s.tc);
+    now = [spStep(id) && T('tab.hero'), spColTx(s.col), spTcTx(spUhr(id, s.tc))].filter(Boolean).join(' · ');
   return `<button type="button" class="pvlink prSetup" data-pract="setup" aria-label="${esc(now + '. ' + spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}">${esc(now)} ${icon('chevron', 'tdRight')}</button>`;
 }
 const prCanFav = D =>

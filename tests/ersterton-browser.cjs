@@ -11,7 +11,7 @@ function ios(){
 }
 function stille(){const n=2000,b=Buffer.alloc(44+n,128);b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(8000,28);b.writeUInt16LE(1,32);b.writeUInt16LE(8,34);b.write('data',36);b.writeUInt32LE(n,40);return b}
 module.exports=async function firstVoice(browser,out){
- seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:900,eloN:14}})
+ seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4},pro:1,stgV:1,stg:99,elo:900,eloN:14}})
  await Promise.all([[320,'dark'],[390,'light'],[820,'light']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR).map(async([width,theme])=>{
   const c=await browser.newContext({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE',hasTouch:true}),p=await c.newPage(),errors=[],at=' bei '+width
   p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message))

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
 module.exports=async function snack(browser,out){
- seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:800,eloN:14}})
+ seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4},pro:1,stgV:1,stg:99,elo:800,eloN:14}})
  const runs=[[320,568,'dark','ru'],[390,844,'light','de'],[1280,800,'dark','en']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  await Promise.all((await Promise.all(runs.map(r=>one(browser,out,...r)))).map(f=>f()))
  console.log('PASS: Naschspiele allein und gegeneinander, Trainer warnt und empfiehlt, Rückweg zur selben Seite, drei Breiten und drei Sprachen')
