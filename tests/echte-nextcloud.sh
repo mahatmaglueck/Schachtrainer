@@ -37,7 +37,8 @@ export NC_URL=http://localhost:8080
 if [ "$art" = unterordner ]; then
   docker exec nc bash -c "echo 'Alias /cloud /var/www/html' > /etc/apache2/conf-enabled/cloud.conf; apache2ctl graceful" 2>/dev/null
   O config:system:set overwritewebroot --value /cloud >/dev/null
-  O config:system:set htaccess.RewriteBase --value /cloud >/dev/null
+  # Diese Datei des Containers geht vor config.php.
+  docker exec nc sed -i "s#=> '/'#=> '/cloud'#" /var/www/html/config/apache-pretty-urls.config.php
   O config:system:set overwrite.cli.url --value http://schach.test:8080/cloud >/dev/null
   O maintenance:update:htaccess; docker exec nc grep -n 'RewriteBase\|front_controller\|ErrorDocument' /var/www/html/.htaccess
   export NC_URL=http://schach.test:8080/cloud
