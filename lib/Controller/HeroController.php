@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Calendar;
+use OCA\Schachtrainer\Service\Champions;
 use OCA\Schachtrainer\Service\Humanness;
 use OCA\Schachtrainer\Service\Progress;
 use OCP\AppFramework\Controller;
@@ -31,6 +32,7 @@ class HeroController extends Controller {
 		private IUserManager $users,
 		private IGroupManager $groups,
 		private Humanness $humanness,
+		private Champions $champions,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 		$u = $session->getUser();
@@ -294,6 +296,7 @@ class HeroController extends Controller {
 			if ($isMe || ($h['prof'] ?? false) === true) {
 				$out[$i]['prof'] = $this->profile($h);
 				$out[$i]['uid'] = $id;
+				$out[$i]['like'] = $this->champions->saved([$id])[$id] ?? null;
 			}
 		}
 		$res->closeCursor();

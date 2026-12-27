@@ -230,9 +230,13 @@ const gmNote = state =>
   '</p>';
 function gmDirHTML(l) {
   const feds = (l.feds || []).map(([f, n]) => [f, gmLand(f), n]).sort((a, b) => a[1].localeCompare(b[1], LANG || 'de'));
+  const chp = l.fed || l.fav ? [] : chpRows(l.q);
   return (
     '<section aria-labelledby="gmh">' +
     (PF.groups ? '<button type="button" class="btn" data-gmhits>' + esc(T('gm.hits')) + '</button>' : '') +
+    (chp.length
+      ? '<h4 class="ngl">' + esc(T('chp.title')) + '</h4><div class="tbox">' + chp.map(pfRow).join('') + '</div>'
+      : '') +
     '<h4 class="ngl" id="gmh" tabindex="-1">' +
     esc(
       T('gm.dir') +
@@ -298,6 +302,7 @@ function gmDirPaint() {
     $('bname').focus();
   });
   on('[data-gm]', b => cpOpen('gm:' + b.dataset.gm));
+  chpBind(el);
   on('[data-find]', b => {
     const [site, name] = b.dataset.find.split(':');
     makeBot(site, name);
@@ -350,7 +355,9 @@ async function gmDirMore(l) {
 function gmDirOpen(q = '', fed = '', feds = [], fav = false) {
   PF.list = { q, fed, feds, fav, rows: [], more: false };
   $('bmsg').textContent = '';
-  const done = gmDirMore(PF.list);
+  const l = PF.list,
+    done = gmDirMore(l);
+  chpFresh(() => PF.list === l && gmDirPaint());
   $('gmh').focus({ preventScroll: true });
   return done;
 }

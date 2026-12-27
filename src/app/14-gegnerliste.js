@@ -328,7 +328,7 @@ function renderBuild() {
       b
         .map(
           x =>
-            `<div class="bb"><b>${esc(x.name)}</b> <small>${x.site == 'lichess' ? 'Lichess' : 'Chess.com'}</small><br><small>${x.status == 'error' ? icon('warn') + ' ' + esc(x.msg || 'Fehler') : esc(x.msg || 'Wartet …')}</small>${x.status == 'error' ? '' : `<div class="bprog"><i data-ui="width" style="--ui-width:${x.progress || 0}%"></i></div>`}</div>`,
+            `<div class="bb"><b>${esc(x.name)}</b> <small>${spSite(x.site)}</small><br><small>${x.status == 'error' ? icon('warn') + ' ' + esc(x.msg || 'Fehler') : esc(x.msg || 'Wartet …')}</small>${x.status == 'error' ? '' : `<div class="bprog"><i data-ui="width" style="--ui-width:${x.progress || 0}%"></i></div>`}</div>`,
         )
         .join('')
     : '';

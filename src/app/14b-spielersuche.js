@@ -161,6 +161,8 @@ function pfGm(q, list) {
 const PF_HITS = 8;
 async function pfFide(q) {
   let r;
+  await chpLoad();
+  const chp = chpRows(q);
   try {
     r = await api('/api/gm?q=' + encodeURIComponent(q));
   } catch (e) {
@@ -174,14 +176,20 @@ async function pfFide(q) {
     } catch (e) {
       if (e.pause) throw e;
     }
-    return Object.assign(rows, { state: r.state || 'off' });
+    return Object.assign(chp.concat(rows), { state: r.state || 'off' });
   }
   let accounts = [];
   try {
     accounts = pfGm(q, await pfGmList());
   } catch (e) {}
   const rows = r.players.slice(0, PF_HITS).map(p => pfGmRow(p));
-  return Object.assign(rows.concat(accounts.filter(a => !rows.some(x => x.acc === a.name))), { total: r.total, q });
+  return Object.assign(
+    chp.concat(
+      rows,
+      accounts.filter(a => !rows.some(x => x.acc === a.name)),
+    ),
+    { total: r.total, q },
+  );
 }
 const pfWords = s =>
   pfFold(s)
@@ -214,6 +222,7 @@ function pfBot(r) {
   return (SP.bots || []).find(b => b.site === r.site && String(b.name).toLowerCase() === r.name.toLowerCase());
 }
 function pfRow(r) {
+  if (r.chp) return chpRow(r);
   if (r.gm) {
     const build = r.acc ? pfAction({ site: 'chesscom', name: r.acc }, r.real) : '';
     return `<div class="trow pfrow"><span class="tgh"><b>${mkSign('gm:' + r.gm.id)}<span class="pftitle">GM</span> ${esc(r.real)}</b><small>${esc(r.rating)}</small></span>${build}<button type="button" class="btn" data-gm="${r.gm.id}" aria-label="${esc(T('pr.title') + ': ' + r.real)}">${esc(T('pr.title'))}</button></div>`;
@@ -274,6 +283,7 @@ function pfPaint() {
         cpOpen('gm:' + b.dataset.gm);
       }),
   );
+  chpBind(el);
   const all = el.querySelector('[data-gmall]');
   if (all) all.onclick = () => gmDirOpen(PF.groups.gm.q);
   if (active) el.querySelector('[data-find="' + CSS.escape(active) + '"]')?.focus();
@@ -282,7 +292,10 @@ function pfPaint() {
 function pfUnique(groups) {
   const exact = new Set((groups.chesscom?.rows || []).map(r => r.name.toLowerCase()));
   return groups.gm?.rows
-    ? { ...groups, gm: { ...groups.gm, rows: groups.gm.rows.filter(r => r.gm || !exact.has(r.name.toLowerCase())) } }
+    ? {
+        ...groups,
+        gm: { ...groups.gm, rows: groups.gm.rows.filter(r => r.gm || r.chp || !exact.has(r.name.toLowerCase())) },
+      }
     : groups;
 }
 async function playerFind(raw) {

@@ -51,7 +51,12 @@ namespace OCP\BackgroundJob {
     }
 }
 namespace OCP {
-    class IConfig { public bool $net = true; public function getSystemValueBool(string $k, bool $d = false): bool { return $this->net; } }
+    class IConfig {
+        public bool $net = true; public array $user = [];
+        public function getSystemValueBool(string $k, bool $d = false): bool { return $this->net; }
+        public function getUserValue(string $u, string $a, string $k, string $d = ''): string { return $this->user[$u][$k] ?? $d; }
+        public function setUserValue(string $u, string $a, string $k, string $v): void { $this->user[$u][$k] = $v; }
+    }
     class IAppConfig {
         public array $v = [];
         public function getValueInt(string $a, string $k, int $d = 0): int { return $this->v[$k] ?? $d; }

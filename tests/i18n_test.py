@@ -37,6 +37,13 @@ for f in [os.path.join(ROOT, 'src', 'trainer.html')] + sorted(glob.glob(os.path.
     t = re.sub(r'/\*.*?\*/|<!--.*?-->', '', open(f, encoding='utf-8').read(), flags=re.S)
     for m in re.finditer(r'Üben\s*→|Practice\s*→', t):
         err(f'{os.path.relpath(f, ROOT)}: veralteter Pfad {m.group(0)!r}')
+# Jede fest geschriebene Kennung hat einen Text. Sonst steht sie selbst auf dem Bildschirm, so wie „why.forkFrom“ bis 1.95.4.
+da = {r[0] for r in csv.reader(open(os.path.join(ROOT, 'l10n', 'texts.csv'), encoding='utf-8')) if r}
+bereiche = {k.split('.')[0] for k in da}
+for f in sorted(glob.glob(os.path.join(ROOT, 'src', 'app', '*.js'))):
+    for m in re.finditer(r"'([a-z]+\.[A-Za-z0-9_.]*[A-Za-z0-9_])'(?!\s*\+)", open(f, encoding='utf-8').read()):
+        if m[1].split('.')[0] in bereiche and re.search(r'(?:\bT|\bsay)\([^()]*$', m.string[max(0, m.start() - 160):m.start()]) and m[1] not in da:
+            err(f'{os.path.relpath(f, ROOT)}: Text {m[1]!r} fehlt in l10n/texts.csv')
 if bad:
     print(f'{bad} Übersetzungsfehler'); sys.exit(1)
 print('Alle Übersetzungen vollständig')

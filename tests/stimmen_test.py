@@ -95,6 +95,7 @@ class Ordner(unittest.TestCase):
         for n, f in L.figuren().items():
             for p in (L.FIGUREN / n).glob("*.jpg"):
                 soll[f"p-{f['id']}" + ("" if p.stem == "portrait" else "-" + p.stem) + ".jpg"] = p
+        soll.update({f"wm-{p.name}": p for p in (R / "inhalte/weltmeister").glob("*.jpg")})
         ist = {p.name: p for p in (R / "img/hero").glob("*.jpg")}
         self.assertEqual(set(ist), set(soll))
         for name, p in soll.items():

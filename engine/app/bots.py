@@ -256,8 +256,28 @@ async def fetch_chesscom(client, base, ua, name, progress):
     return out[:MAX_FETCH]
 
 
+CHAMPION_ELO = 2700      # Wer Weltmeister war, bevor es Elo gab, hat keine Zahl. Alle bekommen dieselbe.
+
+
+def given_games(raw, name):
+    """Mitgeschickte Partien eines Weltmeisters, geprüft. None, wenn etwas nicht stimmt."""
+    if not isinstance(raw, list) or not 10 <= len(raw) <= 200:
+        return None
+    out = []
+    for g in raw:
+        if not isinstance(g, dict) or g.get("color") not in ("w", "b") or not isinstance(g.get("pgn"), str) or len(g["pgn"]) > 8000:
+            return None
+        year = re.search(r'\[Date "(\d{4})', g["pgn"])
+        out.append({"pgn": g["pgn"], "color": g["color"], "rating": CHAMPION_ELO, "speed": "classical", "ts": 0,
+                    "year": int(year.group(1)) if year else None, "opening": None, "name": name})
+    return out
+
+
 def select_games(games):
     """Letztes Jahr; spielt jemand selten, gehen wir weiter zurück (mind. MIN_GAMES, wenn vorhanden)."""
+    years = sorted({g["year"] for g in games if g.get("year")})
+    if years:
+        return games, str(years[0]) if len(years) == 1 else f"{years[0]}–{years[-1]}"
     games = sorted(games, key=lambda g: g["ts"], reverse=True)
     year_ago = time.time() - 365 * 86400
     recent = [g for g in games if g["ts"] >= year_ago]

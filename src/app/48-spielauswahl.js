@@ -315,7 +315,7 @@ function spPick(grp) {
 function spPending() {
   return (SP.bots || []).filter(b => b && b.status !== 'ready');
 }
-const spSite = s => (s === 'lichess' ? 'Lichess' : 'Chess.com');
+const spSite = s => ({ lichess: 'Lichess', wm: 'PGN Mentor' })[s] || 'Chess.com';
 function spBotState(b) {
   if (b.status === 'error') return T('sp.failed');
   if (b.status === 'running') {

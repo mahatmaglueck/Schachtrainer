@@ -4,9 +4,9 @@ const WM = { games: new Map(), shown: 40 };
 // Vier Abschnitte. Die Jahre stehen als Überschrift, das braucht keine Übersetzung.
 const WM_ERAS = [2006, 1993, 1948, 0];
 const wmPts = n => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
-const wmTitle = e => (e.two ? e.two.map(([n]) => vbName(n)).join(' – ') : T('wm.tour', { n: e.p }));
+const wmTitle = e => e.title || (e.two ? e.two.map(([n]) => vbName(n)).join(' – ') : T('wm.tour', { n: e.p }));
 const wmFacts = e =>
-  [e.y, e.two ? e.two.map(([, n]) => wmPts(n)).join(' : ') : '', gmCount(e.g)].filter(Boolean).join(' · ');
+  e.facts || [e.y, e.two ? e.two.map(([, n]) => wmPts(n)).join(' : ') : '', gmCount(e.g)].filter(Boolean).join(' · ');
 async function wmPage(back = trFrom()) {
   const w = hjPage(
     'wmW',
@@ -59,11 +59,11 @@ async function wmOpen(e, { n = WM.shown, at = null } = {}) {
       esc(wmTitle(e)),
       `<p class="hint">${esc(wmFacts(e))}</p><ul class="bsGames" id="wmGames"></ul><p class="hint" id="wmState" role="status">${esc(T('find.busy'))}</p><button type="button" class="btn hide" id="wmMore">${esc(T('gm.more'))}</button>`,
       null,
-      T('wm.t'),
+      e.chp ? chpOf(e.chp).n : T('wm.t'),
     ),
     ul = w.querySelector('#wmGames'),
     more = w.querySelector('#wmMore');
-  let L = WM.games.get(e.id);
+  let L = e.games || WM.games.get(e.id);
   try {
     if (!L) WM.games.set(e.id, (L = (await api('/api/wm/' + e.id)).games));
   } catch (err) {
@@ -80,7 +80,7 @@ async function wmOpen(e, { n = WM.shown, at = null } = {}) {
       L.slice(from, n)
         .map((g, i) => {
           const facts = [
-            g.n && g.n !== '?' ? T(e.two ? 'wm.game' : 'wm.round', { n: g.n }) : '',
+            e.chp ? g.d.slice(0, 4) : g.n && g.n !== '?' ? T(e.two ? 'wm.game' : 'wm.round', { n: g.n }) : '',
             g.r.replace(/1\/2/g, '½'),
             g.e,
           ];
@@ -101,6 +101,7 @@ async function wmOpen(e, { n = WM.shown, at = null } = {}) {
   if (at != null) ul.querySelector(`[data-wmg="${at}"]`)?.focus();
 }
 async function wmGame(e, g, seen) {
+  const from = view;
   try {
     pgClear();
     await gmPlay(
@@ -116,10 +117,20 @@ async function wmGame(e, g, seen) {
         url: '',
       },
       {
-        // Aus Sicht des Gewinners, bei Remis aus der von Weiß
-        side: g.r === '0-1' ? 'b' : 'w',
-        label: T('wm.t'),
+        // Aus Sicht des Weltmeisters, dem die Liste gehört, sonst des Gewinners, bei Remis aus der von Weiß
+        side: g.me || (g.r === '0-1' ? 'b' : 'w'),
+        label: e.chp ? e.title : T('wm.t'),
         back: async () => {
+          if (e.chp) {
+            // Hinter der Seite liegt wieder, was vorher da war: das eigene Profil oder „Spielen“, nie das leere Brett.
+            if (from === 'coach') goTab('trainer');
+            else spSelEnter('list');
+            cpOpen('wc:' + e.chp);
+            // Aus einer Reihe gestartet führt der Weg zur selben Kachel zurück, aus einer Liste in die Liste.
+            if (seen) wmOpen(e, seen);
+            else document.querySelector(`#cpw [data-chpgame="${CHP.games.get(e.chp).games.indexOf(g)}"]`)?.focus();
+            return;
+          }
           TR.back = { td: 'wm', y: 0 };
           goTab('train');
           wmOpen(e, seen);

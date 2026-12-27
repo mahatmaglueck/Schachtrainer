@@ -87,6 +87,10 @@ jobs:
         run: python3 tests/raetsel_test.py && php tests/puzzle_pack.php
       - name: WM-Partien lesen und in Schritten laden
         run: php tests/weltmeister.php
+      - name: Alle Weltmeister, Stilvergleich und Partien zum Nachbauen
+        run: |
+          php tests/champions.php
+          python3 tests/champions_test.py
       - name: Paket klein genug für den App Store
         run: bash tools/paket.sh /tmp/paket
       - name: Voreingestellte Lernzeit

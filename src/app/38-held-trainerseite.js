@@ -544,7 +544,7 @@ function cpNcAv(r, i) {
       .toUpperCase(),
   );
   const pct = x => `<span class="hmFace">${x}${hmPct(r.human)}</span>`;
-  if (r.me) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
+  if (r.me && !window.__NC?.photo) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
   return pct(
     `<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`,
   );

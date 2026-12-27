@@ -3158,6 +3158,8 @@ return hits.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name)).slic
 const PF_HITS = 8;
 async function pfFide(q) {
 let r;
+await chpLoad();
+const chp = chpRows(q);
 try {
 r = await api('/api/gm?q=' + encodeURIComponent(q));
 } catch (e) {
@@ -3170,14 +3172,20 @@ rows = pfGm(q, await pfGmList());
 } catch (e) {
 if (e.pause) throw e;
 }
-return Object.assign(rows, { state: r.state || 'off' });
+return Object.assign(chp.concat(rows), { state: r.state || 'off' });
 }
 let accounts = [];
 try {
 accounts = pfGm(q, await pfGmList());
 } catch (e) {}
 const rows = r.players.slice(0, PF_HITS).map(p => pfGmRow(p));
-return Object.assign(rows.concat(accounts.filter(a => !rows.some(x => x.acc === a.name))), { total: r.total, q });
+return Object.assign(
+chp.concat(
+rows,
+accounts.filter(a => !rows.some(x => x.acc === a.name)),
+),
+{ total: r.total, q },
+);
 }
 const pfWords = s =>
 pfFold(s)
@@ -3210,6 +3218,7 @@ function pfBot(r) {
 return (SP.bots || []).find(b => b.site === r.site && String(b.name).toLowerCase() === r.name.toLowerCase());
 }
 function pfRow(r) {
+if (r.chp) return chpRow(r);
 if (r.gm) {
 const build = r.acc ? pfAction({ site: 'chesscom', name: r.acc }, r.real) : '';
 return `<div class="trow pfrow"><span class="tgh"><b>${mkSign('gm:' + r.gm.id)}<span class="pftitle">GM</span> ${esc(r.real)}</b><small>${esc(r.rating)}</small></span>${build}<button type="button" class="btn" data-gm="${r.gm.id}" aria-label="${esc(T('pr.title') + ': ' + r.real)}">${esc(T('pr.title'))}</button></div>`;
@@ -3270,6 +3279,7 @@ b =>
 cpOpen('gm:' + b.dataset.gm);
 }),
 );
+chpBind(el);
 const all = el.querySelector('[data-gmall]');
 if (all) all.onclick = () => gmDirOpen(PF.groups.gm.q);
 if (active) el.querySelector('[data-find="' + CSS.escape(active) + '"]')?.focus();
@@ -3277,7 +3287,10 @@ if (active) el.querySelector('[data-find="' + CSS.escape(active) + '"]')?.focus(
 function pfUnique(groups) {
 const exact = new Set((groups.chesscom?.rows || []).map(r => r.name.toLowerCase()));
 return groups.gm?.rows
-? { ...groups, gm: { ...groups.gm, rows: groups.gm.rows.filter(r => r.gm || !exact.has(r.name.toLowerCase())) } }
+? {
+...groups,
+gm: { ...groups.gm, rows: groups.gm.rows.filter(r => r.gm || r.chp || !exact.has(r.name.toLowerCase())) },
+}
 : groups;
 }
 async function playerFind(raw) {
@@ -5058,7 +5071,7 @@ String(r.name || '?')
 .toUpperCase(),
 );
 const pct = x => `<span class="hmFace">${x}${hmPct(r.human)}</span>`;
-if (r.me) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
+if (r.me && !window.__NC?.photo) return pct(`<span class="cprav hjav"${hjAv('held')}>${ini}</span>`);
 return pct(
 `<span class="cprav" data-cp="nc:${i}">${r.uid ? `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/64">` : ini}</span>`,
 );
@@ -7375,7 +7388,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.4', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.5', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7386,7 +7399,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.4';
+const draft = fen + '\n' + move + '\n1.95.5';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -8235,9 +8248,13 @@ esc(T({ old: 'gm.old', empty: 'gm.need' }[state] || 'gm.off')) +
 '</p>';
 function gmDirHTML(l) {
 const feds = (l.feds || []).map(([f, n]) => [f, gmLand(f), n]).sort((a, b) => a[1].localeCompare(b[1], LANG || 'de'));
+const chp = l.fed || l.fav ? [] : chpRows(l.q);
 return (
 '<section aria-labelledby="gmh">' +
 (PF.groups ? '<button type="button" class="btn" data-gmhits>' + esc(T('gm.hits')) + '</button>' : '') +
+(chp.length
+? '<h4 class="ngl">' + esc(T('chp.title')) + '</h4><div class="tbox">' + chp.map(pfRow).join('') + '</div>'
+: '') +
 '<h4 class="ngl" id="gmh" tabindex="-1">' +
 esc(
 T('gm.dir') +
@@ -8303,6 +8320,7 @@ pfPaint();
 $('bname').focus();
 });
 on('[data-gm]', b => cpOpen('gm:' + b.dataset.gm));
+chpBind(el);
 on('[data-find]', b => {
 const [site, name] = b.dataset.find.split(':');
 makeBot(site, name);
@@ -8354,7 +8372,9 @@ if (PF.list === l) gmDirPaint();
 function gmDirOpen(q = '', fed = '', feds = [], fav = false) {
 PF.list = { q, fed, feds, fav, rows: [], more: false };
 $('bmsg').textContent = '';
-const done = gmDirMore(PF.list);
+const l = PF.list,
+done = gmDirMore(l);
+chpFresh(() => PF.list === l && gmDirPaint());
 $('gmh').focus({ preventScroll: true });
 return done;
 }
@@ -9173,9 +9193,9 @@ attr = src?.url
 : '';
 const main = D.acts.find(a => a[2]) || D.acts[0],
 side = prCanFav(D) ? mkStar(D.key, D.n) : '';
-return `<header class="prHead cp-${D.kind}"><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
+return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmPct(D.hm)}</span>
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
- ${D.elo || D.kind !== 'coach' ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
+ ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
@@ -9199,7 +9219,8 @@ const s = prSettings(),
 now = spColTx(s.col) + ' · ' + spTcTx(s.tc);
 return `<button type="button" class="pvlink prSetup" data-pract="setup" aria-label="${esc(now + '. ' + spS('Gegner, Farbe und Zeit wählen', 'Choose opponent, colour and time'))}">${esc(now)} ${icon('chevron', 'tdRight')}</button>`;
 }
-const prCanFav = D => D.kind === 'gm' || D.key.startsWith('pp:') || (!!D.c && !D.c.plat && !D.lock);
+const prCanFav = D =>
+D.kind !== 'wc' && (D.kind === 'gm' || D.key.startsWith('pp:') || (!!D.c && !D.c.plat && !D.lock));
 const prPublic = c => !!c && (!!c.bot || !!c.plat) && ['lichess', 'chesscom'].includes(c.site);
 const PR_NAMES = {
 italian: 'italienisch',
@@ -9234,7 +9255,7 @@ return { ic: 'sunrise' };
 const prCardList = list =>
 list
 .filter(x => x[2] || x[5])
-.map(([id, t, body, r, art, nodes]) => ({
+.map(([id, t, body, r, art, nodes, go]) => ({
 id,
 t,
 body,
@@ -9242,6 +9263,7 @@ r: r || '',
 k: { [T('profile.stats')]: T('kz.stats'), [T('pr.acc')]: T('kz.acc') }[r],
 art,
 nodes,
+go,
 }));
 function prRows(root, B) {
 const cards = B.cards.map(x => ({ ...x, attr: 'data-prcard="' + x.id + '"' }));
@@ -9251,6 +9273,7 @@ return `<div class="tdcolumns prRows">${[
 ['Train', 'pr.tab.train', B.tasks || []],
 ]
 .map(([id, t, items]) => tdGroup(root + id, T(t), items, true))
+.concat((B.rows || []).map(r => tdGroup(root + r.id, r.t, r.items, true, r.note)))
 .join('')}</div>`;
 }
 const prPos = el => {
@@ -9318,6 +9341,7 @@ if (mine.length + theirs.length) out.push(prAll(mine.length + theirs.length));
 return out;
 }
 function prCardOpen(D, x, from) {
+if (x.go) return x.go();
 const back = [],
 w = hjPage(
 'prCard',
@@ -9514,6 +9538,7 @@ acts: [...(play ? [[play, T('pr.play'), true]] : []), ['look', T('pr.look')]],
 function prOther(key) {
 if (key.startsWith('gm:')) return prGm(key);
 if (key.startsWith('pp:')) return prPerson(key);
+if (key.startsWith('wc:')) return chpData(key);
 const D = cpData(key);
 if (!D || D.kind === 'me') return null;
 const base = {
@@ -9540,6 +9565,8 @@ face: row.uid
 : esc(String(row.name).slice(0, 1)),
 source: { n: 'Nextcloud' },
 hm: row.human,
+like: row.like,
+scene: chpScene(row.like?.id),
 tot: D.tot,
 eh: D.eh,
 best: D.best,
@@ -9561,7 +9588,7 @@ acts: D.acts.map(([k, t]) => [k, t, true]),
 };
 const c = allOpp().find(x => x.id === key) || CHARS.find(x => x.id === key);
 const source = c.bot
-? { n: c.site === 'lichess' ? 'Lichess' : 'Chess.com', act: 'find' }
+? { n: spSite(c.site), act: c.site === 'wm' ? '' : 'find' }
 : c.custom
 ? { n: T('pr.custom'), act: 'edit' }
 : { n: T('pr.story') };
@@ -9623,6 +9650,7 @@ return S;
 }
 function prOtherBody(D) {
 if (D.kind === 'gm') return prGmBody(D);
+if (D.kind === 'wc') return chpBody(D);
 const c = D.c;
 if (!c) {
 const t = D.tot,
@@ -9642,6 +9670,7 @@ rows + seen,
 rows ? T('pr.record') : '',
 { ic: 'medal', n: rows ? t[0] + ' : ' + t[2] : '' },
 ],
+...chpCard(D.like),
 ]),
 games: '',
 };
@@ -10059,6 +10088,11 @@ if (key.startsWith('gm:')) {
 prGmLoad(+key.slice(3));
 return;
 }
+if (key.startsWith('wc:')) {
+chpOpen(key.slice(3));
+return;
+}
+chpFresh(() => prPaint(key));
 hmLoad(() => prPaint(key));
 if (!TV.data && window.__SERVER && typeof api === 'function')
 api('/api/insights')
@@ -10089,6 +10123,12 @@ B.cards.find(x => x.id === b.dataset.prcard),
 b,
 ),
 );
+on('[data-chpgame]', b => {
+const i = +b.dataset.chpgame;
+close();
+wmGame(chpEvent(D.id), CHP.games.get(D.id).games[i]);
+});
+if (D.kind === 'wc') chpArts(w, D.id);
 on('[data-prtrain]', b => prTrain(D, b.dataset.prtrain, w));
 on('[data-prload]', () => prLoad(D));
 on('[data-prgame]', b => {
@@ -10145,6 +10185,7 @@ playerFind();
 });
 on('[data-pract]', b => {
 const k = b.dataset.pract;
+if (k === 'chpbuild') return chpBuild(D);
 if (k === 'look') {
 if (prPublic(D.c) && !PR_GAMES.get(D.key)?.games) prLoad(D);
 else {
@@ -10258,12 +10299,15 @@ sub: (HJ.s.title || HJT('appr')) + (HJ.s.ngp ? ' · ' + HJT('ngptag', { n: HJ.s.
 q: HJ.s.q || '',
 elo: hjEloShown(),
 eloMix: hjEloMix(),
-pic: hjAv('held'),
+pic: window.__NC?.photo ? '' : hjAv('held'),
+face: window.__NC?.photo ? prPhoto(window.__NC.uid) : '',
+scene: chpScene(CHP.me?.id),
 hm: hmMine(),
 source: { n: src || T('pr.accounts'), act: 'accounts' },
 acts: [],
 };
 }
+const prPhoto = uid => `<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(uid)}/256">`;
 const prMineHead = () => prHead(prMineData());
 function prTacRating() {
 const tac = TV.data?.tac,
@@ -10320,6 +10364,7 @@ sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? 'Elo' : T('pr.none.y
 { ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : hjEloShown() || '' },
 () => [$('tvBreakdown'), $('tvrate')],
 ],
+...chpCard(CHP.me, true),
 [
 'open',
 T('sub.openings'),
@@ -10449,6 +10494,7 @@ const g = $('tvgrid'),
 el = $('prMine');
 if (!g || !el) return;
 hmLoad(prMine);
+chpFresh(prMine);
 const D = prMineData(),
 B = prMineBody(),
 all = TV.data?.games || [],
@@ -10616,9 +10662,9 @@ trainingCalendar(hjPage('classYear', esc(T('class.calendar')), trainingHero(), n
 const WM = { games: new Map(), shown: 40 };
 const WM_ERAS = [2006, 1993, 1948, 0];
 const wmPts = n => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
-const wmTitle = e => (e.two ? e.two.map(([n]) => vbName(n)).join(' – ') : T('wm.tour', { n: e.p }));
+const wmTitle = e => e.title || (e.two ? e.two.map(([n]) => vbName(n)).join(' – ') : T('wm.tour', { n: e.p }));
 const wmFacts = e =>
-[e.y, e.two ? e.two.map(([, n]) => wmPts(n)).join(' : ') : '', gmCount(e.g)].filter(Boolean).join(' · ');
+e.facts || [e.y, e.two ? e.two.map(([, n]) => wmPts(n)).join(' : ') : '', gmCount(e.g)].filter(Boolean).join(' · ');
 async function wmPage(back = trFrom()) {
 const w = hjPage(
 'wmW',
@@ -10670,11 +10716,11 @@ const w = hjPage(
 esc(wmTitle(e)),
 `<p class="hint">${esc(wmFacts(e))}</p><ul class="bsGames" id="wmGames"></ul><p class="hint" id="wmState" role="status">${esc(T('find.busy'))}</p><button type="button" class="btn hide" id="wmMore">${esc(T('gm.more'))}</button>`,
 null,
-T('wm.t'),
+e.chp ? chpOf(e.chp).n : T('wm.t'),
 ),
 ul = w.querySelector('#wmGames'),
 more = w.querySelector('#wmMore');
-let L = WM.games.get(e.id);
+let L = e.games || WM.games.get(e.id);
 try {
 if (!L) WM.games.set(e.id, (L = (await api('/api/wm/' + e.id)).games));
 } catch (err) {
@@ -10691,7 +10737,7 @@ ul.insertAdjacentHTML(
 L.slice(from, n)
 .map((g, i) => {
 const facts = [
-g.n && g.n !== '?' ? T(e.two ? 'wm.game' : 'wm.round', { n: g.n }) : '',
+e.chp ? g.d.slice(0, 4) : g.n && g.n !== '?' ? T(e.two ? 'wm.game' : 'wm.round', { n: g.n }) : '',
 g.r.replace(/1\/2/g, '½'),
 g.e,
 ];
@@ -10712,6 +10758,7 @@ paint()?.focus();
 if (at != null) ul.querySelector(`[data-wmg="${at}"]`)?.focus();
 }
 async function wmGame(e, g, seen) {
+const from = view;
 try {
 pgClear();
 await gmPlay(
@@ -10727,9 +10774,17 @@ plain: 'PGN Mentor',
 url: '',
 },
 {
-side: g.r === '0-1' ? 'b' : 'w',
-label: T('wm.t'),
+side: g.me || (g.r === '0-1' ? 'b' : 'w'),
+label: e.chp ? e.title : T('wm.t'),
 back: async () => {
+if (e.chp) {
+if (from === 'coach') goTab('trainer');
+else spSelEnter('list');
+cpOpen('wc:' + e.chp);
+if (seen) wmOpen(e, seen);
+else document.querySelector(`#cpw [data-chpgame="${CHP.games.get(e.chp).games.indexOf(g)}"]`)?.focus();
+return;
+}
 TR.back = { td: 'wm', y: 0 };
 goTab('train');
 wmOpen(e, seen);
@@ -10740,6 +10795,187 @@ wmOpen(e, seen);
 stErr(err);
 hjToast(T('find.err'), '');
 }
+}
+const CHP = { at: 0, wait: null, list: [], me: null, need: 20, games: new Map() };
+function chpLoad() {
+if (!window.__SERVER || typeof api !== 'function') return Promise.resolve();
+if (Date.now() - CHP.at > 3e5) {
+CHP.at = Date.now();
+CHP.wait = api('/api/champions')
+.then(d => {
+if (Array.isArray(d?.list)) Object.assign(CHP, { list: d.list, me: d.me, need: d.need });
+})
+.catch(stErr);
+}
+return CHP.wait;
+}
+function chpFresh(done) {
+const at = CHP.at,
+w = chpLoad();
+if (CHP.at !== at) w.then(done);
+}
+const chpOf = id => CHP.list.find(c => c.id === id);
+const chpShort = id => id[0].toUpperCase() + id.slice(1);
+const chpBot = id => pfBot({ site: 'wm', name: id });
+const chpFacts = c => [T('chp.since', { y: c.y }), c.games ? gmCount(c.games) : ''].filter(Boolean).join(' · ');
+const chpRows = q => {
+const words = pfFold(q)
+.split(/[\s,]+/)
+.filter(Boolean);
+return CHP.list
+.filter(c => words.every(w => pfFold(c.n).includes(w)))
+.map(c => ({ chp: c, name: c.id, real: c.n, rating: chpFacts(c) }));
+};
+const chpRow = r =>
+`<div class="trow pfrow"><span class="tgh"><b>${esc(r.real)}</b><small>${esc(r.rating)}</small></span><button type="button" class="btn" data-chp="${r.chp.id}" aria-label="${esc(T('pr.title') + ': ' + r.real)}">${esc(T('pr.title'))}</button></div>`;
+const chpBind = el => el.querySelectorAll('[data-chp]').forEach(b => (b.onclick = () => cpOpen('wc:' + b.dataset.chp)));
+const chpScene = id => (id && BILD_WM.includes(id) ? 'wm-' + id : 'bru1');
+function chpCard(like, mine) {
+const c = like?.id && chpOf(like.id);
+if (c) {
+const pct = like.pct + ' %',
+pic = BILD_WM.includes(c.id);
+return [
+[
+'like',
+T(mine ? 'chp.like' : 'chp.other'),
+esc(c.n),
+pic ? pct + ' · ' + chpShort(c.id) : c.n,
+pic ? { scene: 'wm-' + c.id } : { ic: 'crown', n: pct },
+null,
+() => cpOpen('wc:' + c.id),
+],
+];
+}
+if (!mine || !like?.games || like.games >= CHP.need || CHP.list.filter(x => x.games >= 10).length < 4) return [];
+return [
+[
+'like',
+T('chp.like'),
+`<p>${esc(T('hm.wait', { n: CHP.need - like.games }))}</p>`,
+T('pr.games'),
+{ ic: 'crown', n: like.games + ' / ' + CHP.need },
+],
+];
+}
+function chpData(key) {
+const c = chpOf(key.slice(3));
+if (!c) return null;
+const b = chpBot(c.id),
+ready = b?.status === 'ready',
+acts = [];
+if (ready) acts.push(['play', T('pr.play'), true]);
+if (c.games >= 10 && (!b || b.status === 'error')) acts.push(['chpbuild', T('find.build'), true]);
+return {
+key,
+id: c.id,
+kind: 'wc',
+n: c.n,
+sub: T('chp.since', { y: c.y }),
+elo: 0,
+pic: '',
+face: icon('crown'),
+scene: BILD_WM.includes(c.id) ? 'wm-' + c.id : '',
+tags: [],
+games: c.games,
+state: b && !ready && b.status !== 'error' ? spBotState(b) : '',
+c: ready ? allOpp().find(x => x.id === 'b' + b.id) : undefined,
+source: c.games ? { n: 'PGN Mentor' } : null,
+acts,
+};
+}
+function chpArt(g) {
+try {
+const b = new Chess();
+let m;
+for (const s of g.s.split(' ').slice(0, 12)) m = b.move(s);
+return { fen: b.fen(), last: m.from + m.to, flip: g.me === 'b' };
+} catch (e) {
+return { ic: 'swords' };
+}
+}
+const chpScore = g => (g.r === '1/2-1/2' ? 'mt.draw' : (g.r === '1-0') === (g.me === 'w') ? 'mt.won' : 'mt.lost');
+const chpName = m => (m.vs ? T('mt.vs', { n: vbName(m.vs) }) : T('wm.tour', { n: m.p })) + ' · ' + m.y;
+const chpNo = g => (/^\d+$/.test(g.n) ? T('wm.game', { n: g.n }) : vbName(g.me === 'w' ? g.b : g.w));
+const chpEvent = (id, k) => ({
+id: 'chp-' + id + k,
+chp: id,
+title: k ? T(k) : chpOf(id).n,
+facts: chpOf(id).n,
+games: CHP.games.get(id).games.filter(g => chpScore(g) === k),
+});
+function chpBody(D) {
+const d = CHP.games.get(D.id),
+L = d?.games || [];
+return {
+over:
+(D.games ? '' : `<p class="hint">${esc(T('gm.nogames'))}</p>`) +
+(D.state ? `<p class="hint" role="status">${esc(D.state)}</p>` : ''),
+cards: prCardList(
+['mt.won', 'mt.draw', 'mt.lost'].map(k => {
+const n = L.filter(g => chpScore(g) === k).length;
+return [
+k,
+T(k),
+n ? '1' : '',
+Math.round((100 * n) / L.length) + ' %',
+{ n },
+null,
+() => wmOpen(chpEvent(D.id, k)),
+];
+}),
+),
+games: '',
+rows: (d?.matches || []).map(m => ({
+id: 'M' + m.id,
+t: chpName(m),
+note: m.pts ? m.pts.map(wmPts).join(' : ') : '',
+items: L.flatMap((g, i) =>
+g.m === m.id
+? {
+id: 'chp-' + i,
+attr: `data-chpgame="${i}"`,
+art: { later: 1 },
+t: m.vs ? chpNo(g) : vbName(g.me === 'w' ? g.b : g.w),
+r: T(chpScore(g)),
+}
+: [],
+),
+})),
+};
+}
+function chpArts(w, id) {
+const L = CHP.games.get(id)?.games,
+draw = b => (b.querySelector('.tdArt').outerHTML = tdArt(chpArt(L[+b.dataset.chpgame]))),
+tiles = w.querySelectorAll('[data-chpgame]');
+if (!window.IntersectionObserver) return tiles.forEach(draw);
+const see = new IntersectionObserver(
+seen => {
+for (const { target, isIntersecting } of seen)
+if (isIntersecting) {
+see.unobserve(target);
+draw(target);
+}
+},
+{ rootMargin: '300px' },
+);
+tiles.forEach(b => see.observe(b));
+}
+async function chpOpen(id) {
+if (!SP.bots?.length) loadBots();
+if (CHP.games.has(id) || !chpOf(id)?.games) return;
+try {
+CHP.games.set(id, await api('/api/champions/' + id));
+prPaint('wc:' + id);
+} catch (e) {
+stErr(e);
+}
+}
+async function chpBuild(D) {
+if (!(await makeBot('wm', chpShort(D.id)))) hjToast($('bmsg').textContent, '', 1);
+}
+function chpTick() {
+if (prKey?.startsWith('wc:')) prPaint(prKey);
 }
 const AI = { run: 0, lines: new Map() },
 AI_STORE = 'ot-aistudies',

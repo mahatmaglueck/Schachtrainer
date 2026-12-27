@@ -38,6 +38,7 @@
 - **Endspiele**, Schritt für Schritt gelehrt, mit exaktem Urteil.
 - **Bauernstrukturen, Grundsätze und Lernpfad** für alles dazwischen.
 - **Weltmeisterschaften seit 1886** zum Nachspielen.
+- **Du spielst wie …** Welchem der 23 Weltmeister ähnelt dein Stil? Jeder hat eine eigene Seite und lässt sich als Gegner nachbauen (mit der Engine).
 
 | Alle Übungen | Dein Profil |
 | --- | --- |
@@ -223,6 +224,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 
 - **Training und Partien.** Die Nextcloud-App speichert Partien, Auswertungen und Fortschritte in deiner Nextcloud. Der Browser speichert auch lokale Einstellungen und Trainingsstände.
 - **Menschlichkeit.** Der Server zählt in Partien leise mit, wie oft ein Zug genau der ersten Wahl der Engine entspricht. Gespeichert werden je Partie vier Zahlen. Das Ergebnis aus Partien gegen andere auf derselben Nextcloud steht als Prozentzahl am Profilbild, für alle sichtbar. Es ist ein Hinweis, kein Beweis: Auch ehrliche Spieler liegen manchmal unter 100. Mehr in [docs/menschlichkeit.md](docs/menschlichkeit.md).
+- **Du spielst wie …** Der Server zählt in deinen neuesten 100 Partien, wie du eröffnest, rochierst und welche Figuren du ziehst, und vergleicht das mit den Weltmeistern. Gespeichert werden nur der Name und die Nähe in Prozent. Andere sehen beides, wenn du deine Charakterseite freigegeben hast. Mehr in [docs/weltmeister.md](docs/weltmeister.md).
 - **Turniere.** Gastnamen und Turnierwertungen sind im Turnierraum sichtbar. Gäste erhalten kein Nextcloud-Konto. Teile Gast- und TV-Link nur mit den vorgesehenen Personen. Bei offener Anmeldung zeigt auch die TV-Ansicht den QR-Code.
 - **Externe Schachplattformen.** Für den Import und die Anzeige öffentlicher Wertungen verwendet die App die Schnittstellen von Lichess und Chess.com. Zum Nachbilden eines Spielstils kann die Engine öffentliche Partien abrufen.
 - **Anmeldung bei Lichess (freiwillig).** Du meldest dich auf lichess.org an, der Schachtrainer sieht dein Passwort nie. Die Freigabe liegt verschlüsselt in deiner Nextcloud, damit du auf allen Geräten verbunden bist. Den Schlüssel dazu verwaltet der Server, die Administration könnte sie also technisch entschlüsseln. Dein Browser spricht direkt mit Lichess, die Engine erhält die Freigabe nie. Unter **Spielkonten** trennst du die Verbindung, dabei wird die Freigabe auch bei Lichess gelöscht.
@@ -242,6 +244,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 - Die Taktikaufgaben stammen aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0). Einmal im Monat kommen 2.000 frische dazu, ohne App-Update ([raetsel.yml](.github/workflows/raetsel.yml)).
 - Die Großmeisterpartien stammen aus den [Turnierübertragungen von Lichess](https://database.lichess.org/#broadcasts) (CC BY-SA 4.0), die Spielerliste von der [FIDE](https://ratings.fide.com/).
 - Die Partien der Weltmeisterschaften bietet [PGN Mentor](https://www.pgnmentor.com/files.html) kostenlos zum Herunterladen an. Eine Erlaubnis zum Weitergeben steht dort nicht. Deshalb liegen sie nicht in der App: Deine Nextcloud holt sie dort selbst, wenn die Administration es auslöst.
+- Die Bilder der Weltmeister sind mit Google Gemini nach eigenen Vorgaben erzeugt ([prompts.md](inhalte/weltmeister/prompts.md)). Sie zeigen hölzerne Schachkönige, keine Fotos.
 - Die Kartenreihen in „Heute“ und die Vorschaukarten im Profil sind vom [Drag-to-Scroll Carousel](https://codepen.io/editor/IreneMariyamPrince/pen/019f6480-1869-7182-a7e6-cd72ec683642) von **Irene Mariyam Prince** auf CodePen inspiriert. Danke! Übernommen haben wir die Idee, der Code ist eigener.
 - Von welchen freien Schachprojekten wir lernen, steht unter [Vorbilder und Ideenspeicher](docs/vorbilder.md).
 
