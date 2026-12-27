@@ -912,7 +912,7 @@ function hjBoardHTML() {
         c = r.cnt || {};
       const where = cs && cc ? `${HL(cc, 't')} – ${HL(cs, 't')}` : r.ch >= HCH.length ? HJT('finished') : '–';
       return (
-        `<li class="${r.me ? 'me' : ''}${HJ.det === i ? ' open' : ''}" data-hjrow="${i}"><div class="hjrl"><span class="hjrk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>${cpNcAv(r, i)}<span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title || HJT('appr2'))} ${r.ngp ? ' · ✦' + (r.ngp + 1) : ''}${st ? ' · 🔥' + st : ''}</small></span><span class="hjrx">${r.elo || '–'} ${HJT('elo')}${r.stars ? `<small>★ ${r.stars}</small>` : ''}</span></div>` +
+        `<li class="${r.me ? 'me' : ''}${HJ.det === i ? ' open' : ''}" data-hjrow="${i}"><div class="hjrl"><span class="hjrk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>${cpNcAv(r, i)}<button type="button" class="hjrn" aria-expanded="${HJ.det === i}"><b>${esc(r.name)}</b><small>${esc(r.title || HJT('appr2'))} ${r.ngp ? ' · ✦' + (r.ngp + 1) : ''}${st ? ' · 🔥' + st : ''}</small></button><span class="hjrx">${r.elo || '–'} ${HJT('elo')}${r.stars ? `<small>★ ${r.stars}</small>` : ''}</span></div>` +
         (HJ.det === i
           ? `<div class="hjdet"><p><b>${esc(HJT('now'))}:</b> ${esc(where)}</p><p>${esc(HJT('stats', { t: c.tac || 0, o: c.own || 0, e: c.end || 0, l: c.line || 0 }))}</p><p><b>${esc(HJT('last'))}:</b> ${esc(hjAgo(r.last))}${r.dayn != null ? ` · ${esc(HJT('goalx', { n: Math.min(r.dayn, HJ_GOAL), g: HJ_GOAL }))}` : ''}</p></div>`
           : '') +

@@ -887,7 +887,7 @@ erzaehler: mruczy ślepy Gustav.
 gustav: Najpierw chcę zobaczyć, jak grasz.
 
 [pro2-1]
-erzaehler: Przesuń pionka królewskiego o dwa pola – z E dwa to E cztery. Dotknij najpierw figury, potem pola docelowego. Albo przesuń palcem.
+erzaehler: Przesuń pionka królewskiego o dwa pola – z E dwa na E cztery. Dotknij najpierw figury, potem pola docelowego. Albo przesuń palcem.
 
 [pro5-1]
 gustav: Grałeś już gdzieś?

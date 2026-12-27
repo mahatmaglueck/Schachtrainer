@@ -2290,7 +2290,7 @@ async function checkTalk177(w){
  const flush=()=>new Promise(r=>setTimeout(r,0)),until=async f=>{for(let i=0;i<80&&!f();i++)await new Promise(r=>setTimeout(r,10));assert.ok(f(),'Zustand nicht erreicht')}
  run("window.__keep177={api,srv:window.__SERVER,nc:window.__NC,fetch:window.fetch,mm:window.matchMedia,view,MTd:MT.d,MTid:MT.id,list:MT.list}")
  try{
- run(`window.__SERVER=true;window.__NC=Object.assign({},window.__NC,{talk:true,uid:'tester',webroot:'/nc'});window.matchMedia=undefined
+ run(`window.__SERVER=true;localStorage.setItem('ot-konto','tester');window.__NC=Object.assign({},window.__NC,{talk:true,uid:'tester',webroot:'/nc'});window.matchMedia=undefined
   window.__mreq=[];window.__mdata={};api=async(u,o)=>{__mreq.push([u,o&&o.method||'GET']);if(u==='/api/matches')return[];const m=u.match(/^\\/api\\/matches\\/(\\d+)(\\/\\w+)?$/);if(m){if(window.__mfail&&m[2])throw Object.assign(new Error(window.__mfail),{status:409});return __mdata[m[1]+(m[2]||'')]||__mdata[m[1]]}return{}}
   window.__treq=[];window.__tpoll=null;window.__tfail=false
   window.fetch=(u,o)=>{u=String(u);if(!u.includes('/spreed/'))return __keep177.fetch.call(window,u,o);const body=o&&o.body?JSON.parse(o.body):null;__treq.push({u,method:o&&o.method||'GET',body})

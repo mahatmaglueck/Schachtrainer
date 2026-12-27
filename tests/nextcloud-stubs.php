@@ -58,6 +58,7 @@ namespace OCP {
         public function setUserValue(string $u, string $a, string $k, string $v): void { $this->user[$u][$k] = $v; }
     }
     class IAppConfig {
+        public function clearCache(bool $reload = false): void {}
         public array $v = [];
         public function getValueInt(string $a, string $k, int $d = 0): int { return $this->v[$k] ?? $d; }
         public function setValueInt(string $a, string $k, int $n): bool { $this->v[$k] = $n; return true; }

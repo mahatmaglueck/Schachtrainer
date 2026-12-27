@@ -9,6 +9,7 @@ use OCA\Schachtrainer\Service\Puzzles;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IConfig;
 use OCP\IDBConnection;
@@ -95,6 +96,10 @@ class SocialController extends Controller {
 			if (!is_array($d) || ($d['d'] ?? '') !== $day || !$this->visible((string)$r['userid'])) {
 				continue;
 			}
+			// „Meine Reise in der Rangliste zeigen“ gilt auch hier.
+			if ($r['userid'] !== $this->uid && ($this->pref((string)$r['userid'], 'hero')['pub'] ?? true) === false) {
+				continue;
+			}
 			$board[] = ['name' => $this->name((string)$r['userid']), 'me' => $r['userid'] === $this->uid, 'ok' => (bool)($d['ok'] ?? false),
 				'help' => (bool)($d['help'] ?? false), 'ms' => (int)($d['ms'] ?? 0), 'streak' => (int)($d['streak'] ?? 0)];
 		}
@@ -107,10 +112,11 @@ class SocialController extends Controller {
 
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'POST', url: '/api/daily')]
-	public function dailyResult(bool $ok = false, int $ms = 0, bool $help = false): JSONResponse {
+	public function dailyResult(bool $ok = false, int $ms = 0, bool $help = false, string $date = ''): JSONResponse {
 		$day = date('Y-m-d');
 		$prev = $this->pref($this->uid, 'daily');
-		if (($prev['d'] ?? '') === $day) {
+		// Ohne Netz gelöst und erst später angekommen: Das Rätsel von gestern zählt nicht für heute.
+		if (($prev['d'] ?? '') === $day || ($date !== '' && $date !== $day)) {
 			return new JSONResponse(['ok' => true, 'already' => true]);
 		}
 		$cont = ($prev['d'] ?? '') === date('Y-m-d', time() - 86400) && !empty($prev['ok']);
@@ -138,6 +144,7 @@ class SocialController extends Controller {
 	}
 
 	#[NoAdminRequired]
+	#[UserRateLimit(limit: 10, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/share')]
 	public function share(array $to = [], string $fen = '', string $moves = '', string $note = ''): JSONResponse {
 		$to = array_values(array_unique(array_filter(array_map('strval', $to), fn ($u) => $u !== $this->uid && $this->visible($u))));

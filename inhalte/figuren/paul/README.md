@@ -24,7 +24,7 @@ Holzfäller im dicksten Pullover der Welt.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#paul) 44 · [Englisch](../../../stimmen/en/README.md#paul) 44 · [Spanisch](../../../stimmen/es/README.md#paul) 44 · [Französisch](../../../stimmen/fr/README.md#paul) 44 · [Italienisch](../../../stimmen/it/README.md#paul) 44 · [Japanisch](../../../stimmen/ja/README.md#paul) 44 · [Niederländisch](../../../stimmen/nl/README.md#paul) 44 · [Polnisch](../../../stimmen/pl/README.md#paul) 44 · [Portugiesisch](../../../stimmen/pt/README.md#paul) 44 · [Russisch](../../../stimmen/ru/README.md#paul) 44 · [Chinesisch](../../../stimmen/zh/README.md#paul) 44
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#paul) 44 · [Englisch](../../../stimmen/en/README.md#paul) 44 · [Spanisch](../../../stimmen/es/README.md#paul) 44 · [Französisch](../../../stimmen/fr/README.md#paul) 44 · [Italienisch](../../../stimmen/it/README.md#paul) 44 · [Japanisch](../../../stimmen/ja/README.md#paul) 44 · [Niederländisch](../../../stimmen/nl/README.md#paul) 44 · [Polnisch](../../../stimmen/pl/README.md#paul) 44 · [Portugiesisch](../../../stimmen/pt/README.md#paul) 43 · [Russisch](../../../stimmen/ru/README.md#paul) 44 · [Chinesisch](../../../stimmen/zh/README.md#paul) 44
 
 - ElevenLabs-Kennung: `V55ViVeZoPw9M3ZtQj1O`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

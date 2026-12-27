@@ -221,7 +221,8 @@ n = ersetze(n, "new Worker('stockfish-19-lite-single.js')", "new Worker(window._
 # Nur die eigenständige Variante braucht ein Einstellungsmenü im Profil.
 n = re.sub(r' <button type="button" id="zmenub".*?</button>\n', '', n)
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
-n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
+# Nach der Zeichenkodierung: Sie muss in den ersten 1024 Zeichen der Seite stehen.
+n = n.replace('<head><meta charset="utf-8">', '<head><meta charset="utf-8">\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
 n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)
 assert n.count("__NONCE__") == 9 and "__NCCFG__" in n
 
@@ -246,7 +247,8 @@ app_css = "\n".join(css)
 # Kommentare und Einrückungen braucht der Browser nicht, das spart ein Siebtel der Ladezeit
 from knapp import knapp
 app_js, app_mehr = app_js[:app_js.index(MEHR_AN)] + app_js[app_js.index(MEHR_AB) + len(MEHR_AB):], app_js[app_js.index(MEHR_AN) + len(MEHR_AN):app_js.index(MEHR_AB)]
-app_js, app_mehr = knapp(app_js), knapp('"use strict";\n' + app_mehr)
+bau = hashlib.sha1((app_js + app_mehr).encode()).hexdigest()[:10]
+app_js, app_mehr = knapp(app_js.replace("__BAU__", bau)), knapp(f'"use strict";\nmehrPasst("{bau}");\n' + app_mehr)
 hm = hashlib.sha1(app_mehr.encode()).hexdigest()[:10]
 wr("js/st-mehr.js", app_mehr)
 hj = hashlib.sha1(app_js.encode()).hexdigest()[:10]

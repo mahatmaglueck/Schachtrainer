@@ -38,6 +38,19 @@ function mehrHolen() {
   };
   document.head.append(s);
 }
+/* Erste Zeile des zweiten Teils: Gehört er zum selben Bau wie der erste? Nach einem Update liegt auf dem Server schon der neue.
+   Dann lädt sich die Seite einmal neu. Bleibt es dabei, geht es ohne Neuladen weiter. */
+function mehrPasst(bau) {
+  if (bau === '__BAU__') return;
+  try {
+    if (sessionStorage.getItem('ot-bau') === bau) return;
+    sessionStorage.setItem('ot-bau', bau);
+  } catch (e) {
+    return;
+  }
+  location.reload();
+  throw Error('Neue Version, die Seite lädt neu');
+}
 // Letzte Zeile des zweiten Teils
 function mehrDa(karten) {
   for (const id in karten) karten[id].forEach((k, i) => Object.assign(LP_DECK[id][i], k));

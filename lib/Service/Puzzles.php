@@ -81,6 +81,8 @@ class Puzzles {
 			$this->db->rollBack();
 			throw $e;
 		}
+		// Das Einlesen hat gedauert, inzwischen kann ein anderer Aufruf geschrieben haben.
+		$this->config->clearCache();
 		$this->config->setValueString('schachtrainer', $key, $ver);
 	}
 
@@ -99,6 +101,7 @@ class Puzzles {
 				$this->insert($rows, []);
 			});
 			// Die Nachgeladenen standen in derselben Tabelle und kommen gleich wieder dazu.
+			$this->config->clearCache();
 			$this->config->setValueString('schachtrainer', 'puzzles_pack', '');
 		}
 		// Monatlich frische Rätsel: nur ergänzen, was fehlt
@@ -165,6 +168,7 @@ class Puzzles {
 	/** Gemerktes Tagesrätsel „JJJJ-MM-TT:Kennung“, mit $set neu gesetzt. */
 	protected function dailyNote(?string $set = null): string {
 		if ($set !== null) {
+			$this->config->clearCache();
 			$this->config->setValueString('schachtrainer', 'daily_puzzle', $set);
 			return $set;
 		}

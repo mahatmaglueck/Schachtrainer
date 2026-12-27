@@ -2,10 +2,10 @@ TITEL
 A viagem do cavalo
 
 GEGNER ZUR BEGRÜSSUNG
-O meu avô deu assim uma vez a volta à aldeia.
+Meu avô deu uma vez a volta na aldeia assim.
 
 REGEL
-Move o cavalo e pisa cada casa exatamente uma vez. Não podes voltar onde já estiveste.
+Mova o cavalo e pise em cada casa exatamente uma vez. Você não pode voltar para onde já esteve.
 
 TIPP
-Vai primeiro onde restam poucas saídas.
+Vá primeiro para onde restam poucas saídas.

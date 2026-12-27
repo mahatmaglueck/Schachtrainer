@@ -5,7 +5,7 @@ GEGNER ZUR BEGRÜSSUNG
 Ordem no tabuleiro, ordem na cabeça.
 
 REGEL
-Leva cada peça à casa com o seu símbolo. Usa o mínimo de lances.
+Leve cada peça à casa com o símbolo dela. Use o mínimo de lances.
 
 TIPP
 Às vezes uma peça tem de se desviar primeiro.

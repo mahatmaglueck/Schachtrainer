@@ -979,10 +979,8 @@ async function tacDone(ok, from) {
   }
   let rr = null;
   try {
-    rr = await api('/api/tactics/result', {
-      method: 'POST',
-      body: JSON.stringify({ id: TC.p.id, ok, help: TC.help || TC.hinted, outcome: tacOutcome(ok), miss: !!TC.help }),
-    });
+    const b = { id: TC.p.id, ok, help: TC.help || TC.hinted, outcome: tacOutcome(ok), miss: !!TC.help };
+    rr = await nrPost('/api/tactics/result', b);
   } catch (e) {
     stErr(e);
   }

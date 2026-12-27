@@ -26,7 +26,7 @@ Junge mit struppigen blonden Haaren, roter Weste und Holzschwert. Ein Kind, gesp
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#ben) 50 · [Englisch](../../../stimmen/en/README.md#ben) 49 · [Spanisch](../../../stimmen/es/README.md#ben) 49 · [Französisch](../../../stimmen/fr/README.md#ben) 49 · [Italienisch](../../../stimmen/it/README.md#ben) 49 · [Japanisch](../../../stimmen/ja/README.md#ben) 49 · [Niederländisch](../../../stimmen/nl/README.md#ben) 49 · [Polnisch](../../../stimmen/pl/README.md#ben) 49 · [Portugiesisch](../../../stimmen/pt/README.md#ben) 49 · [Russisch](../../../stimmen/ru/README.md#ben) 49 · [Chinesisch](../../../stimmen/zh/README.md#ben) 49
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#ben) 50 · [Englisch](../../../stimmen/en/README.md#ben) 49 · [Spanisch](../../../stimmen/es/README.md#ben) 49 · [Französisch](../../../stimmen/fr/README.md#ben) 49 · [Italienisch](../../../stimmen/it/README.md#ben) 49 · [Japanisch](../../../stimmen/ja/README.md#ben) 49 · [Niederländisch](../../../stimmen/nl/README.md#ben) 49 · [Polnisch](../../../stimmen/pl/README.md#ben) 49 · [Portugiesisch](../../../stimmen/pt/README.md#ben) 41 · [Russisch](../../../stimmen/ru/README.md#ben) 49 · [Chinesisch](../../../stimmen/zh/README.md#ben) 49
 
 - ElevenLabs-Kennung: `MkEcrsJVmxlINzoNlusb`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

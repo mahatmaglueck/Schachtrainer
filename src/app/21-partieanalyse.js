@@ -656,7 +656,7 @@ function renderZen() {
   renderAnalysisBoard({ fen, flip: Z.flip, last, sel: Z.sel, marks: mk, badges: bdg, onTap: zTap });
   const zb = $('zboard');
   zAnimate();
-  // Pfeile
+  // Pfeile: Rot ist gepunktet, damit sich beide auch ohne Farbe unterscheiden
   let arrows = [];
   if (Z.st == 'show' && Z.k !== null)
     arrows = [
@@ -685,7 +685,7 @@ function renderZen() {
             dx = x2 - x1,
             dy = y2 - y1,
             L = Math.hypot(dx, dy);
-          return `<line x1="${x1}" y1="${y1}" x2="${x2 - (dx / L) * 0.3}" y2="${y2 - (dy / L) * 0.3}" stroke="${COL[k]}" stroke-width=".14" stroke-linecap="round" opacity=".85" marker-end="url(#z${k})"/>`;
+          return `<line x1="${x1}" y1="${y1}" x2="${x2 - (dx / L) * 0.3}" y2="${y2 - (dy / L) * 0.3}" stroke="${COL[k]}" stroke-width=".14" stroke-linecap="round" opacity=".85" ${k === 'x' ? 'stroke-dasharray="0 .21"' : ''} marker-end="url(#z${k})"/>`;
         })
         .join('')
     : '';

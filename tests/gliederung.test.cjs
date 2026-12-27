@@ -50,11 +50,17 @@ test('Jede Bauernstruktur erreicht die Engine',()=>{
 })
 // Der Server verlangte immer Deutsch, die App die eigene Sprache.
 test('Die KI antwortet in der Sprache der App',()=>{
- const list=s=>Object.fromEntries([...s.matchAll(/["']?(\w\w)["']?(?: =>|:) ?["']([A-ZÄÖÜa-zäöüß]+)["']/g)].map(m=>[m[1],m[2]]))
+ const list=s=>Object.fromEntries([...s.matchAll(/["']?(\w\w)["']?(?: =>|:) ?["']([A-ZÄÖÜa-zäöüß ()]+)["']/g)].map(m=>[m[1],m[2]]))
  const app=list(/const AILN = \{([^}]+)\}/.exec(read('src/app/01-sprachen.js'))[1]),php=read('lib/Controller/ApiController.php'),py=read('engine/app/main.py')
  assert.equal(Object.keys(app).length,10);assert.deepEqual(list(/AI_LANGS = \[([^\]]+)\]/.exec(php)[1]),app);assert.deepEqual(list(/AI_LANGS = \{([^}]+)\}/.exec(py)[1]),app)
  for(const s of [php,py])assert.doesNotMatch(s,/"Antworte auf Deutsch/)
  assert.match(read('src/server_shim.js'),/tools, lang: /)
+})
+// Nextcloud merkt sich Einstellungen einige Sekunden. Wer beim Laden nebenbei schreibt, ohne frisch nachzusehen, trifft einen Eintrag, den ein anderer Aufruf gerade angelegt hat.
+test('Dienste sehen frisch nach, bevor sie eine Einstellung schreiben',()=>{
+ const blind=s=>s.split(/\n\t(?=(?:public|protected|private|abstract|static)\b)/).filter(f=>/config->setValue\w+\(/.test(f)&&!/clearCache\(\)[^]*config->setValue\w+\(/.test(f)).map(f=>f.split('\n')[0])
+ const dir=path.join(__dirname,'../lib/Service');for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.php')))assert.deepEqual(blind(fs.readFileSync(path.join(dir,f),'utf8')),[],f)
+ assert.equal(blind('\n\tpublic function x(): void {\n\t\t$this->config->setValueInt(1);').length,1)
 })
 // Wer Auswahl, Tipp und Fehlerfeld einzeln löscht, vergisst leicht eins. Dann bleibt ein Feld der alten Stellung markiert.
 test('Das Brett wird mit boardClear geleert, nicht Stück für Stück',()=>{

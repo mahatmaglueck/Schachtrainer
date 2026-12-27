@@ -9,7 +9,7 @@ Was Trainer und Gegner am Brett und beim Lernen sagen.
 - [texte.txt](texte.txt): wer sagt was
 - [aufnahmen.json](aufnahmen.json): was aufgenommen ist und wo es in der Datei liegt
 - [trainer.txt](trainer.txt): Lob, Kritik und Schlusswort der Trainer, von Hand gepflegt
-- [Alle Aufnahmen herunterladen](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-de-brett-318d935c6323.bin): eine Datei, die MP3 hintereinander
+- [Alle Aufnahmen herunterladen](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-de-brett-cdace714d996.bin): eine Datei, die MP3 hintereinander
 
 ## Was darf ich ändern?
 

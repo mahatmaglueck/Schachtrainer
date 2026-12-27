@@ -6,8 +6,9 @@ async function page(answers){
  const w=new JSDOM(`<button id="st-save"></button>${part}`,{runScripts:'outside-only',url:'https://cloud.example/'}).window,calls=[]
  w.OC={generateUrl:u=>u,requestToken:'t'}
  w.fetch=async(u,o={})=>{if(!u.endsWith('/api/admin/voices'))return{ok:true,json:async()=>({})};const m=o.method||'GET';calls.push(m);const a=answers[m].shift();if(a instanceof Error)throw a;return{ok:true,json:async()=>a}}
- w.eval(code);const wait=()=>new Promise(r=>setTimeout(r,25));await wait()
- const b=w.document.getElementById('st-voice-load'),t=()=>w.document.getElementById('st-voice-res').textContent
+ w.eval(code); const b=w.document.getElementById('st-voice-load'),t=()=>w.document.getElementById('st-voice-res').textContent
+ // Warten, bis der Stand da ist, statt eine feste Zeit
+ const wait=async()=>{for(let i=0;i<200;i++){await new Promise(r=>setTimeout(r,10));if(t()&&!t().startsWith('Lade'))break}await new Promise(r=>setTimeout(r,10))};await wait()
  return{b,t,calls,click:async()=>{b.click();const during=[b.disabled,t()];await wait();return during}}
 }
 const both=(a,b,x)=>({board:{state:a,count:1131,mb:15},stories:{state:b,count:246,mb:19},...x})

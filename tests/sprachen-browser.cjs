@@ -27,6 +27,9 @@ module.exports=async function sprachen(browser){
   const R=await p.evaluate(A.stellungen,{puzzles:A.AUFGABEN.filter((x,i)=>i%5===0),coach:'erna'});assert.deepEqual(R.bad,[],l);assert.ok(R.n>=100&&R.k>=15,JSON.stringify(R))
   // Namen: der eigene fällt weg, fremde sind eine Lücke. Mehrere Sätze hintereinander werden alle gefunden.
   assert.deepEqual(await p.evaluate(()=>[vlFind('erna',T('na.bridge',{n:'Magnus',s:T('gr.s2',{m:PL.N+'f3',n:'x',s:'e4',t:'e4'})})).length,vlFind('erna',T('think.q2')+' '+T('think.q3')).length,vlFind('erna','Xyz.').length,vlFind('erna',T('kn.frieden.r',{k:3,l:T('kn.p.r')+', '+T('kn.p.q')})).length]),[3,2,0,1],l)
+  // Trainernamen stehen auch in zusammengesetzten Zeilen und Sätzen in der eigenen Sprache. Keine Übersetzung führt im Kreis, sonst friert die Seite ein.
+  assert.deepEqual(await p.evaluate(()=>{const n=[...COACHES,...CHARS].map(c=>c.n).filter(n=>trRaw(n)!==n);return{n:n.length>0,zeile:n.filter(x=>trS(x+' · ♞')!==trRaw(x)+' · ♞'),satz:n.filter(x=>T('adv.by',{n:x})!==T('adv.by',{n:trRaw(x)})),sicht:document.body.innerText.split('\n').filter(z=>n.some(x=>z.includes(x))),
+   kreis:[...TRX.ex.keys()].filter(k=>{let t=k+' · '+k,i=0;for(let r;i<6&&(r=trS(t));i++)t=r;return i>5})}}),{n:true,zeile:[],satz:[],sicht:[],kreis:[]},l)
   if(l==='en')assert.deepEqual(await p.evaluate(()=>[vlOhne('Rosa, look at this.','Rosa'),vlOhne('Well done, Rosa!','Rosa'),vlOhne('Rosamunde wins.','Rosa')]),['Look at this.','Well done!','Rosamunde wins.'])
   assert.deepEqual(errors,[])
  }finally{await p.close()}}

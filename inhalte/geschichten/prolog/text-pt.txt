@@ -1,5 +1,5 @@
 TITEL
-Prolog
+Prólogo
 
 --------------- ABSCHNITT 1 ---------------
 
@@ -20,7 +20,7 @@ TITEL
 O primeiro lance
 
 GESCHICHTE
-Avance seu peão do rei duas casas – de <b>e2</b> to <b>e4</b>. Toque na peça, depois na casa de destino. Ou arraste com o dedo.
+Avance seu peão do rei duas casas – de <b>e2</b> para <b>e4</b>. Toque na peça, depois na casa de destino. Ou arraste com o dedo.
 
 KNOPF
 Próximo ›
@@ -33,7 +33,7 @@ Seus rastros
 GESCHICHTE
 “Você já jogou em algum lugar?” Gustav inclina a cabeça. “Me diga seus nomes – vou conhecer suas partidas, e sua sombra também.”
 
-Podes obter as tuas partidas mais tarde no perfil, em «Minhas partidas». Mesmo sem conta podes colar um PGN ou abrir um ficheiro.
+Você pode buscar suas partidas mais tarde no perfil, em “Minhas partidas”. Mesmo sem conta você pode colar um PGN ou abrir um arquivo.
 
 KNOPF
 Próximo ›

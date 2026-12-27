@@ -402,6 +402,7 @@ function charMove() {
           ? Object.assign({ moves, bot: c.bot }, CUST[c.id] && CUST[c.id].elo ? { elo: c.elo } : {})
           : { moves, elo: c.elo },
       ),
+      signal: AbortSignal.timeout?.(30000),
     })
       .then(j => {
         if (!active()) return;

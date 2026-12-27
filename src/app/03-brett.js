@@ -389,7 +389,8 @@ function cgKbd(el) {
   el.appendChild(live);
   el.addEventListener('focus', () => {
     el.__kbOn = 1;
-    if (!el.__kbSq) {
+    // Solange niemand den Cursor bewegt hat, richtet er sich nach der Stellung, auch in einer neuen Partie.
+    if (!el.__kbEigen) {
       const cfg = el.__cgCfg || {};
       el.__kbSq = cfg.selected || (cfg.lastMove && cfg.lastMove[1]) || (el.__cgFlip ? 'e7' : 'e2');
     }
@@ -412,6 +413,7 @@ function cgKbd(el) {
         f = Math.max(0, Math.min(7, k.charCodeAt(0) - 97 + d[0] * s)),
         r = Math.max(1, Math.min(8, +k[1] + d[1] * s));
       el.__kbSq = String.fromCharCode(97 + f) + r;
+      el.__kbEigen = 1;
       cgKbdDraw(el);
       cgSayKbd(el);
       return;
@@ -521,6 +523,7 @@ function cgRender(el, o) {
       : [o.last.from || o.last[0], o.last.to || o.last[1]]
     : undefined;
   const can = !!o.onTap && o.move !== false;
+  const vorher = el.__cgB;
   el.__cgCfg = {
     fen: place,
     orientation: o.flip ? 'black' : 'white',
@@ -539,6 +542,7 @@ function cgRender(el, o) {
   if (el.__kbOn)
     try {
       cgKbdDraw(el);
+      if (last && prev && prev !== place) zugAnsage(el, vorher, last, I.check);
     } catch (e) {
       stErr(e);
     }
@@ -1021,7 +1025,7 @@ function overlay() {
       e = 0.3;
     const ex = x2 - (dx / L) * e,
       ey = y2 - (dy / L) * e;
-    h += `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${colOf(k)}" stroke-width="${w || 0.14}" stroke-linecap="round" opacity="${k == 'l' ? 0.7 : 0.85}" ${k == 'l' ? 'stroke-dasharray=".22 .16"' : ''} marker-end="url(#m${k})"/>`;
+    h += `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${colOf(k)}" stroke-width="${w || 0.14}" stroke-linecap="round" opacity="${k == 'l' ? 0.7 : 0.85}" ${k == 'l' ? 'stroke-dasharray=".22 .16"' : k == 'x' || k == 'a' ? 'stroke-dasharray="0 .21"' : ''} marker-end="url(#m${k})"/>`;
   });
   sv.innerHTML = h;
 }

@@ -911,7 +911,7 @@ erzaehler: gruñe Gustav el ciego.
 gustav: Primero quiero ver cómo juegas.
 
 [pro2-1]
-erzaehler: Avanza tu peón de rey dos casillas – de E dos to E cuatro. Toca la pieza y luego la casilla de destino. O desliza con el dedo.
+erzaehler: Avanza tu peón de rey dos casillas – de E dos a E cuatro. Toca la pieza y luego la casilla de destino. O desliza con el dedo.
 
 [pro5-1]
 gustav: ¿Ya has jugado en algún sitio?

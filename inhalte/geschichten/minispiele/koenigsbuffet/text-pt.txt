@@ -1,11 +1,11 @@
 TITEL
-Bufete real
+Bufê real
 
 GEGNER ZUR BEGRÜSSUNG
-O meu rei ainda não tomou o pequeno-almoço!
+Meu rei ainda não tomou café da manhã!
 
 REGEL
-Rei contra rei: quem come mais? Os reis não podem tocar-se.
+Rei contra rei: quem come mais? Os reis não podem se tocar.
 
 TIPP
-Coloca-te de forma a que o outro rei não passe. Chama-se oposição.
+Fique de um jeito que o outro rei não passe. Isso se chama oposição.

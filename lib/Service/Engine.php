@@ -148,6 +148,8 @@ class Engine {
 			? ['remote' => true, 'mode' => $this->url() === '' ? 'local' : 'remote', 'maia' => (bool)($j['engines']['maia'] ?? false), 'stockfish' => (bool)($j['engines']['stockfish'] ?? false),
 				'limits' => $j['limits'] ?? null, 'today' => $j['today'] ?? null, 'privacy' => $j['privacy'] ?? '']
 			: ['remote' => false, 'maia' => false, 'stockfish' => false, 'error' => $j['detail'] ?? ('Fehler ' . $code)];
+		// Die Antwort hat gedauert, inzwischen kann ein anderer Aufruf geschrieben haben.
+		$this->config->clearCache();
 		$this->config->setValueString('schachtrainer', 'engine_status', json_encode(['t' => time(), 's' => $s]));
 		return $s;
 	}

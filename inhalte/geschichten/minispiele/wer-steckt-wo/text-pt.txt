@@ -2,13 +2,13 @@ TITEL
 Quem se esconde onde?
 
 GEGNER ZUR BEGRÜSSUNG
-Escondi-as bem. Mas não demasiado.
+Escondi bem todas elas. Mas não demais.
 
 EINLEITUNG
-A avó Erna passa-te um tabuleiro vazio. «Hoje não precisas de dedos rápidos, {n}, só de bons olhos. Leva o teu tempo.»
+A vovó Erna passa um tabuleiro vazio para você. «Hoje você não precisa de dedos rápidos, {n}, só de bons olhos. Não tenha pressa.»
 
 REGEL
-Há peças escondidas: {l}. Toca numa casa: o número diz quantas a atacam. Encontra-as todas com poucas perguntas.
+Há peças escondidas: {l}. Toque numa casa: o número diz quantas a atacam. Encontre todas com poucas perguntas.
 
 TIPP
 Um zero também ajuda: ali ninguém ataca.

@@ -112,6 +112,12 @@ Das Skript prüft das Paket, erhält die vorhandene Aufgabensammlung und sichert
 
 Für Tests akzeptiert das Skript als zweites Argument auch `main`, eine Commit-ID oder ein lokales Quellarchiv mit dem Stammordner `schachtrainer/`. Die Beispiele oben laden Skript und Quellcode vom selben Git-Tag.
 
+### Geräte und Server
+
+- **Handys und Browser**: iPhone und iPad ab iOS 15.4, sonst jeder aktuelle Browser. Eine Android- oder iOS-App brauchst du nicht.
+- **Lädt die App lange?** Schalte am Webserver die Komprimierung für JavaScript, CSS und JSON ein (`gzip`). Das erste Öffnen braucht dann statt 2,6 MB nur 0,8 MB, im langsamen Mobilfunk 5 statt 14 Sekunden.
+- **Ohne HTTPS** läuft fast alles. Nur die Anmeldung bei Lichess, das elektronische Brett und ein Display, das beim Vorlesen anbleibt, brauchen eine sichere Adresse. Das verlangen die Browser.
+
 ### Partieanalyse einrichten
 
 1. Installiere für die Hintergrundanalyse Stockfish auf dem Server, unter Debian oder Ubuntu mit `apt install stockfish`. Alternativ kann die Schachtrainer Engine die Berechnung übernehmen. Ohne Server-Engine rechnet der Browser bei geöffneter App.
@@ -159,7 +165,7 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
 
 ## Sprachen und Übersetzungen
 
-Die App ist komplett übersetzt in **11 Sprachen**: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch,
+Die App ist komplett übersetzt in **11 Sprachen**: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch (Brasilien), Russisch,
 Niederländisch, Italienisch, Polnisch, Chinesisch (vereinfacht) und Japanisch – inklusive Geschichte, Eröffnungs-Erklärungen
 und Trainer-Sprüchen. Figurenkürzel folgen der jeweiligen Landesnotation; der KI-Trainer antwortet in der Sprache der Oberfläche.
 
@@ -225,6 +231,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt und gehört nicht zu Lic
 - **Training und Partien.** Die Nextcloud-App speichert Partien, Auswertungen und Fortschritte in deiner Nextcloud. Der Browser speichert auch lokale Einstellungen und Trainingsstände.
 - **Menschlichkeit.** Der Server zählt in Partien leise mit, wie oft ein Zug genau der ersten Wahl der Engine entspricht. Gespeichert werden je Partie vier Zahlen. Das Ergebnis steht als Prozentzahl am Profilbild, für alle auf derselben Nextcloud sichtbar. Es kommt aus Partien gegen andere dort. Reichen die nicht, zählen alle deine Partien, auch gegen Bots und importierte. Es ist ein Hinweis, kein Beweis: Auch ehrliche Spieler liegen manchmal unter 100. Mehr in [docs/menschlichkeit.md](docs/menschlichkeit.md).
 - **Du spielst wie …** Der Server zählt in deinen neuesten 100 Partien, wie du eröffnest, rochierst und welche Figuren du ziehst, und vergleicht das mit den Weltmeistern. Gespeichert werden nur der Name und die Nähe in Prozent. Andere sehen beides, wenn du deine Charakterseite freigegeben hast. Mehr in [docs/weltmeister.md](docs/weltmeister.md).
+- **Rangliste.** Name, Punkte, Elo und Fortschritt sehen alle auf derselben Nextcloud, mit denen du teilen darfst. Unter **Einstellungen → Schachtrainer** schaltest du das aus, dann fehlst du auch in der Liste zum Tagesrätsel.
 - **Turniere.** Gastnamen und Turnierwertungen sind im Turnierraum sichtbar. Gäste erhalten kein Nextcloud-Konto. Teile Gast- und TV-Link nur mit den vorgesehenen Personen. Bei offener Anmeldung zeigt auch die TV-Ansicht den QR-Code.
 - **Externe Schachplattformen.** Für den Import und die Anzeige öffentlicher Wertungen verwendet die App die Schnittstellen von Lichess und Chess.com. Zum Nachbilden eines Spielstils kann die Engine öffentliche Partien abrufen.
 - **Anmeldung bei Lichess (freiwillig).** Du meldest dich auf lichess.org an, der Schachtrainer sieht dein Passwort nie. Die Freigabe liegt verschlüsselt in deiner Nextcloud, damit du auf allen Geräten verbunden bist. Den Schlüssel dazu verwaltet der Server, die Administration könnte sie also technisch entschlüsseln. Dein Browser spricht direkt mit Lichess, die Engine erhält die Freigabe nie. Unter **Spielkonten** trennst du die Verbindung, dabei wird die Freigabe auch bei Lichess gelöscht.

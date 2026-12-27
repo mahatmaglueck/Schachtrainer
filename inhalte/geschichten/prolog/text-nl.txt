@@ -1,5 +1,5 @@
 TITEL
-Prolog
+Proloog
 
 --------------- ABSCHNITT 1 ---------------
 
@@ -20,7 +20,7 @@ TITEL
 De eerste zet
 
 GESCHICHTE
-Zet je koningspion twee velden naar voren – van <b>e2</b> to <b>e4</b>. Tik op het stuk, dan op het doelveld. Of schuif het met je vinger.
+Zet je koningspion twee velden naar voren – van <b>e2</b> naar <b>e4</b>. Tik op het stuk, dan op het doelveld. Of schuif het met je vinger.
 
 KNOPF
 Verder ›

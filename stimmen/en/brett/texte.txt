@@ -8070,9 +8070,9 @@ gustav: White recaptures. The knight stands strongly in the centre.
 zeigt: Development with an attack on e4 – White has to defend the pawn.
 gustav: Development with an attack on E four – White has to defend the pawn.
 
-[gustav-k2695f275]
-zeigt: White defends e4 and develops at the same time. White already has four pieces in the centre.
-gustav: White defends E four and develops at the same time. White already has four pieces in the centre.
+[gustav-k93ff3d14]
+zeigt: White defends e4 and develops at the same time. White now has both knights in play, Black only one.
+gustav: White defends E four and develops at the same time. White now has both knights in play, Black only one.
 
 [gustav-kc5f7474b]
 zeigt: The famous Najdorf move. It takes the b5 square away from knight and bishop, prepares …b5 (counter-attack on the queenside) and leaves open whether …e5 or …e6 comes later.
@@ -8086,9 +8086,9 @@ gustav: English Attack: the bishop defends D four. The plan is F three, Queen D 
 zeigt: Black drives the knight away with tempo and gains space. The price: the d5 square becomes a hole and the d6 pawn backward. That is the basic conflict of this line.
 gustav: Black drives the knight away with tempo and gains space. The price: the D five square becomes a hole and the D six pawn backward. That is the basic conflict of this line.
 
-[gustav-k9354ae35]
-zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 it would simply be captured.)
-gustav: The knight retreats. On B three it is safe and controls C five and D four. (On F five it would simply be captured.)
+[gustav-kce7bc09e]
+zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 the c8 bishop would trade it off.)
+gustav: The knight retreats. On B three it is safe and controls C five and D four. (On F five the C eight bishop would trade it off.)
 
 [gustav-kb01257c5]
 zeigt: Black develops the bishop exactly where it guards the hole on d5. Remember: whoever controls d5 controls this line.
@@ -8101,9 +8101,9 @@ gustav: A versatile move: supports E four, prevents Knight G four (attacking the
 [gustav-k10cc8d1c]
 gustav: Development and preparation for castling.
 
-[gustav-ke4a857ef]
-zeigt: The queen connects the pieces, prepares long castling and can later put on pressure with Bh6.
-gustav: The queen connects the pieces, prepares long castling and can later put on pressure with Bishop H six.
+[gustav-k8f08b6a4]
+zeigt: The queen protects the e3 bishop and clears the way for long castling.
+gustav: The queen protects the E three bishop and clears the way for long castling.
 
 [gustav-k08539804]
 gustav: The black king goes to safety – on the kingside.
@@ -8237,9 +8237,9 @@ gustav: The rook goes to the e-file: it supports E four and the later D four pus
 zeigt: An important prophylactic move: Black creates the retreat square a7 for the c5 bishop. Without a6, White could drive the bishop away with b4 or d4 and gain tempo.
 gustav: An important prophylactic move: Black creates the retreat square Ay seven for the C five bishop. Without Ay six, White could drive the bishop away with B four or D four and gain tempo.
 
-[gustav-kd797ae81]
-zeigt: White too withdraws his bishop as a precaution. On b3 it is safe from …d5 and …Na5, but still aims at f7.
-gustav: White too withdraws his bishop as a precaution. On B three it is safe from D five and Knight Ay five, but still aims at F seven.
+[gustav-k399773db]
+zeigt: White too withdraws his bishop as a precaution. On b3 it still aims at f7. If …Na5 comes, c3 has left it the c2 square.
+gustav: White too withdraws his bishop as a precaution. On B three it still aims at F seven. If Knight Ay five comes, C three has left it the C two square.
 
 [gustav-k39050e74]
 zeigt: The bishop gets out of the line of fire of d4 and b4 but stays on its diagonal towards f2. Very typical: bishop on b3 against bishop on a7.
@@ -8269,9 +8269,9 @@ gustav: Black declines and supports D five firmly. Drawback: the C eight bishop 
 zeigt: White increases the pressure on d5.
 gustav: White increases the pressure on D five.
 
-[gustav-kf263d608]
-zeigt: Black defends d5 a second time and develops at the same time.
-gustav: Black defends D five a second time and develops at the same time.
+[gustav-kb2106f00]
+zeigt: Black defends d5 once more and develops at the same time.
+gustav: Black defends D five once more and develops at the same time.
 
 [gustav-k643c116e]
 zeigt: The bishop pins the f6 knight to the queen. So the knight only defends d5 to a limited extent – indirect pressure on d5.
@@ -8291,8 +8291,9 @@ gustav: Development, control of E five.
 [gustav-k28b51ee1]
 gustav: Black puts the question to the bishop: trade or retreat? At the same time the king gets an escape square against later back-rank mates.
 
-[gustav-k0751681c]
-gustav: White maintains the pin.
+[gustav-k1e99605d]
+zeigt: White keeps the bishop and the pressure on f6.
+gustav: White keeps the bishop and the pressure on F six.
 
 [gustav-k30a36a9d]
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
@@ -8574,8 +8575,8 @@ gustav: Exposed king
 [gustav-k1605bae0]
 gustav: Opening plan
 
-[gustav-ka52312c5]
-gustav: Rook ending
+[gustav-k400692d9]
+gustav: Rook and passed pawn
 
 [gustav-kc37f5128]
 gustav: Sacrifice
@@ -8607,8 +8608,8 @@ gustav: Decide in your head first. Which minor piece do you develop without putt
 [gustav-ka73e9073]
 gustav: Your piece is in play. At a tournament board you must move a piece you touch, so decide before you reach for it.
 
-[gustav-k70826e8c]
-gustav: Note: Announce adjustments first
+[gustav-ka1bea4dd]
+gustav: Note: If you only want to adjust a piece, say so first.
 
 [gustav-ke92d58a6]
 zeigt: The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
@@ -8618,8 +8619,8 @@ gustav: The white knight attacks E five. Defend the pawn or attack E four withou
 zeigt: You saw the threat to e5. Your move defends the pawn or attacks e4 in return.
 gustav: You saw the threat to E five. Your move defends the pawn or attacks E four in return.
 
-[gustav-kd255cd3f]
-gustav: Note: A pin may stop it
+[gustav-k280120f1]
+gustav: Note: Sometimes it only looks like an attack because the piece is pinned.
 
 [gustav-k4f5d06ef]
 zeigt: Your queen attacks e5, f7 and h7. Which pawn is undefended?
@@ -8629,8 +8630,8 @@ gustav: Your queen attacks E five, F seven and H seven. Which pawn is undefended
 zeigt: Nobody defends the e5 pawn. Your queen wins it and gives check at the same time.
 gustav: Nobody defends the E five pawn. Your queen wins it and gives check at the same time.
 
-[gustav-k6d9903ae]
-gustav: Note: An unprotected piece may still be safe
+[gustav-k82f9f0d4]
+gustav: Note: An undefended piece is not always in danger.
 
 [gustav-kfcafc229]
 zeigt: Attack the pawn on d5 with one of your own pawns.
@@ -8640,8 +8641,8 @@ gustav: Attack the pawn on D five with one of your own pawns.
 zeigt: Your pawn attacks d5. Black now has to deal with the centre.
 gustav: Your pawn attacks D five. Black now has to deal with the centre.
 
-[gustav-kd22d8eb6]
-gustav: Note: Pressure from afar counts
+[gustav-k557a3781]
+gustav: Note: Pieces can press on the centre from far away too.
 
 [gustav-kcba33449]
 gustav: Bring another minor piece into play towards the centre.
@@ -8649,8 +8650,8 @@ gustav: Bring another minor piece into play towards the centre.
 [gustav-kb77a2898]
 gustav: Two of your pieces are now in play. An attack with a single piece is easy to fend off.
 
-[gustav-ke507db22]
-gustav: Note: Take a clear win
+[gustav-k0ab65c4f]
+gustav: Note: If you can win something right away, do it.
 
 [gustav-k9bb63741]
 zeigt: Your knight already stands well on f3. Develop another minor piece towards the centre.
@@ -8659,8 +8660,8 @@ gustav: Your knight already stands well on F three. Develop another minor piece 
 [gustav-k22a81b5a]
 gustav: Two pieces are developed now. A second knight move would have cost you that progress.
 
-[gustav-kad56c9c6]
-gustav: Note: Save an attacked piece
+[gustav-k5a2d9487]
+gustav: Note: If the piece is attacked, it may move again.
 
 [gustav-ka79009bd]
 zeigt: Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
@@ -8670,8 +8671,8 @@ gustav: Your queen is attacked. Where is it safe, even from D four, Knight F thr
 zeigt: Here neither d4 nor Nf3 nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 gustav: Here neither D four nor Knight F three nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 
-[gustav-kdc9aa05d]
-gustav: Note: Scandinavian recapture
+[gustav-kb7dbe9c3]
+gustav: Note: In the Scandinavian Defence the queen recaptures early. That is fine.
 
 [gustav-k9aaf937a]
 gustav: Which move brings your king to safety?
@@ -8679,8 +8680,8 @@ gustav: Which move brings your king to safety?
 [gustav-k32d9b59c]
 gustav: Your king is behind its pawns. The same move also brings the rook closer to the action.
 
-[gustav-ka16c6eb6]
-gustav: Note: Check the destination for attacks
+[gustav-k35dd4350]
+gustav: Note: First look whether the side you want to castle to is already under attack.
 
 [gustav-kfe5169a8]
 zeigt: Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
@@ -8690,8 +8691,8 @@ gustav: Place a knight so that it attacks two of the squares D four, E four, D f
 zeigt: From here your knight covers two central squares. On a3 or h3 it would reach none of them.
 gustav: From here your knight covers two central squares. On Ay three or H three it would reach none of them.
 
-[gustav-k3f2ad68a]
-gustav: Note: An edge square can give a fork
+[gustav-kc7b6c767]
+gustav: Note: On the edge a knight is good if it threatens something there.
 
 [gustav-kb8f55c30]
 gustav: Hardly any pieces are left. Bring your king forward.
@@ -8699,8 +8700,8 @@ gustav: Hardly any pieces are left. Bring your king forward.
 [gustav-kb247696c]
 gustav: Your king now helps and can escort the pawn. Black has no pieces left to checkmate it.
 
-[gustav-k6ac10d72]
-gustav: Note: Beware of mate by heavy pieces
+[gustav-k725fa6c7]
+gustav: Note: While queens or rooks are still on the board, watch out for mate.
 
 [gustav-k557f45c2]
 gustav: The king is on the edge. Checkmate it in one move.
@@ -8709,8 +8710,8 @@ gustav: The king is on the edge. Checkmate it in one move.
 zeigt: The rook gives check along the eighth rank. Your king on g6 guards g7 and h7, so no escape square is left.
 gustav: The rook gives check along the eighth rank. Your king on G six guards G seven and H seven, so no escape square is left.
 
-[gustav-k9ec73a93]
-gustav: Note: Watch for stalemate
+[gustav-k95600898]
+gustav: Note: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [gustav-k39cce269]
 gustav: Look at every check first. Which one is checkmate?
@@ -8719,8 +8720,8 @@ gustav: Look at every check first. Which one is checkmate?
 zeigt: The queen captures on f7 with checkmate. The bishop on c4 protects it, so the king cannot take.
 gustav: The queen captures on F seven with checkmate. The bishop on C four protects it, so the king cannot take.
 
-[gustav-k2fd8b796]
-gustav: Note: A quiet move may win
+[gustav-kb485c302]
+gustav: Note: Sometimes a very quiet move wins too.
 
 [gustav-k2b93bfe4]
 zeigt: White captured on d5. Win the pawn back at once.
@@ -8730,8 +8731,8 @@ gustav: White captured on D five. Win the pawn back at once.
 zeigt: Each side has lost a pawn, so material is level. Keep calculating: after Nc3 your queen must move again.
 gustav: Each side has lost a pawn, so material is level. Keep calculating: after Knight C three your queen must move again.
 
-[gustav-k5e32b57e]
-gustav: Note: Watch for intermediate moves
+[gustav-k7b401497]
+gustav: Note: A move in between can change the whole calculation.
 
 [gustav-keae93216]
 gustav: Which knight do you develop without putting it on the edge?
@@ -8739,8 +8740,8 @@ gustav: Which knight do you develop without putting it on the edge?
 [gustav-k58404866]
 gustav: Your knight is in play. It travels slowly, so an early start pays off.
 
-[gustav-k0afab422]
-gustav: Note: A bishop may have an urgent threat
+[gustav-k921c7a0c]
+gustav: Note: If your bishop is threatening something, it may move first.
 
 [gustav-k60538194]
 gustav: Your pawn is in the centre. Now develop a knight or bishop.
@@ -8748,8 +8749,8 @@ gustav: Your pawn is in the centre. Now develop a knight or bishop.
 [gustav-ked5054cc]
 gustav: One more piece is in play. Pawns can never go back, so every pawn move needs a good reason.
 
-[gustav-kc86ef254]
-gustav: Note: Gambits can justify them
+[gustav-k472b3fb4]
+gustav: Note: In some openings an early pawn move is part of the plan.
 
 [gustav-k878b4075]
 zeigt: Bring a piece into play. The pawns on f2, g2 and h2 stay put.
@@ -8758,8 +8759,8 @@ gustav: Bring a piece into play. The pawns on F two, G two and H two stay put.
 [gustav-k34949f2d]
 gustav: Another piece helps out. The three pawns in front of your king stay together and leave no gap.
 
-[gustav-k437de6f4]
-gustav: Note: Make an escape square if needed
+[gustav-k90bd00a9]
+gustav: Note: Sometimes a small pawn move is needed as an escape square for the king.
 
 [gustav-k6ac457ae]
 gustav: One piece still stands between your rooks. Move it off the back rank.
@@ -8767,8 +8768,8 @@ gustav: One piece still stands between your rooks. Move it off the back rank.
 [gustav-k08a46ab9]
 gustav: Your rooks now protect each other. Either of them can take over a central file.
 
-[gustav-kc3dd510d]
-gustav: Note: Answer immediate threats first
+[gustav-k515f9903]
+gustav: Note: If your opponent threatens something, deal with that first.
 
 [gustav-kacb9bc3e]
 gustav: Put your rook on a file with no pawns.
@@ -8776,8 +8777,8 @@ gustav: Put your rook on a file with no pawns.
 [gustav-k02204031]
 gustav: No pawn blocks the rook. It now reaches deep into the opponent’s position.
 
-[gustav-k1f7c311f]
-gustav: Note: A half-open file may offer a target
+[gustav-ka8c5dbab]
+gustav: Note: A file with only an enemy pawn on it is good for the rook too.
 
 [gustav-k8c31020b]
 gustav: You are a knight up. Exchange the rooks now.
@@ -8785,8 +8786,8 @@ gustav: You are a knight up. Exchange the rooks now.
 [gustav-kaadcac41]
 gustav: Black recaptures, the rooks are gone and your knight remains. The fewer pieces left, the more it counts.
 
-[gustav-kc2b3e429]
-gustav: Note: Avoid exchanging into a draw
+[gustav-k9292cdcf]
+gustav: Note: Do not trade into an endgame that is only a draw.
 
 [gustav-k876e8ec9]
 zeigt: Place a knight so that it guards the h2 square.
@@ -8796,8 +8797,8 @@ gustav: Place a knight so that it guards the H two square.
 zeigt: From f3 the knight guards h2. After you castle short, it protects your king there.
 gustav: From F three the knight guards H two. After you castle short, it protects your king there.
 
-[gustav-ke8389b42]
-gustav: Note: A pinned knight may be unable to take
+[gustav-kcf386b86]
+gustav: Note: If the knight is pinned, it does not really protect the pawn.
 
 [gustav-k7c963a80]
 gustav: Your passed pawn is one square short. Take it home.
@@ -8805,8 +8806,8 @@ gustav: Your passed pawn is one square short. Take it home.
 [gustav-k0459803f]
 gustav: Your pawn has promoted. The black king was too far away to stop it.
 
-[gustav-kdcd09354]
-gustav: Note: Calculate blockades and races
+[gustav-k4d282018]
+gustav: Note: Count first whether your opponent is faster.
 
 [gustav-k283e2f0b]
 zeigt: The pawn on b4 is heading for b1. Step into its square with your king.
@@ -8816,92 +8817,92 @@ gustav: The pawn on B four is heading for B one. Step into its square with your 
 zeigt: Your king is inside the square b4, e4, e1, b1. If the pawn runs, you catch it in time.
 gustav: Your king is inside the square B four, E four, E one, B one. If the pawn runs, you catch it in time.
 
-[gustav-kaeb2caa8]
-gustav: Note: Account for double steps and obstacles
+[gustav-k791aa9ed]
+gustav: Note: Watch whose move it is and whether the pawn can go two squares.
 
 [gustav-k080a2f3f]
 gustav: Check the opponent’s threat
 
-[gustav-kf7ff8359]
-gustav: A pin may stop it
+[gustav-k4a773ad3]
+gustav: Sometimes it only looks like an attack because the piece is pinned.
 
 [gustav-k7eaca23a]
 gustav: Check loose pieces
 
-[gustav-ke1ab3268]
-gustav: An unprotected piece may still be safe
+[gustav-k3730b92a]
+gustav: An undefended piece is not always in danger.
 
 [gustav-k73a80ed5]
 gustav: Check forcing moves first
 
-[gustav-k577279a0]
-gustav: A quiet move may win
+[gustav-k5a5dcf34]
+gustav: Sometimes a very quiet move wins too.
 
 [gustav-k222b1a50]
 gustav: Castle early
 
-[gustav-k33d5efc0]
-gustav: Check the destination for attacks
+[gustav-kbcdc4fe6]
+gustav: First look whether the side you want to castle to is already under attack.
 
 [gustav-k24cc0124]
 gustav: Calculate the entire exchange
 
-[gustav-kf5ae42c0]
-gustav: Watch for intermediate moves
+[gustav-k679203b5]
+gustav: A move in between can change the whole calculation.
 
 [gustav-k4a22c6f1]
 gustav: Centralise knights
 
-[gustav-k657954dc]
-gustav: An edge square can give a fork
+[gustav-kaf08a055]
+gustav: On the edge a knight is good if it threatens something there.
 
 [gustav-k00a2af02]
 gustav: Keep the pawn shield
 
-[gustav-k01c4e9c2]
-gustav: Make an escape square if needed
+[gustav-kb8eef1b3]
+gustav: Sometimes a small pawn move is needed as an escape square for the king.
 
 [gustav-k4f078953]
 gustav: Activate the king in endings
 
-[gustav-k7617b7a8]
-gustav: Beware of mate by heavy pieces
+[gustav-k657bc265]
+gustav: While queens or rooks are still on the board, watch out for mate.
 
 [gustav-kb0b06932]
 gustav: Use the square rule
 
-[gustav-k7d0967e6]
-gustav: Account for double steps and obstacles
+[gustav-ka5ea4f47]
+gustav: Watch whose move it is and whether the pawn can go two squares.
 
 [gustav-ka051b466]
 gustav: Drive the king to the edge
 
-[gustav-kb92f9201]
-gustav: Watch for stalemate
+[gustav-k674e7c8a]
+gustav: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [gustav-k75890214]
 gustav: Use open files for rooks
 
-[gustav-k607ba28d]
-gustav: A half-open file may offer a target
+[gustav-k3868afed]
+gustav: A file with only an enemy pawn on it is good for the rook too.
 
 [gustav-k01288ed6]
 gustav: Advance passed pawns
 
-[gustav-k63ec29fe]
-gustav: Calculate blockades and races
+[gustav-k816e717e]
+gustav: Count first whether your opponent is faster.
 
 [gustav-kbe7a71ea]
 gustav: Control the centre
 
-[gustav-k592776c8]
-gustav: Pressure from afar counts
+[gustav-kcd2e9b9b]
+gustav: Pieces can press on the centre from far away too.
 
 [gustav-k1703380d]
 gustav: Simplify when ahead
 
-[gustav-kf00dbe1f]
-gustav: Avoid exchanging into a draw
+[gustav-k0ad52241]
+gustav: Do not trade into an endgame that is only a draw.
 
 [gustav-ke370ed0d]
 gustav: Time pressure
@@ -9258,9 +9259,9 @@ gustav: Italian: Italian masters of the 16th and 17th centuries – above all Gi
 zeigt: Giuoco Piano is Italian for “quiet game”. The especially quiet form with d3 (as here) is called Giuoco Pianissimo – “very quiet game”.
 gustav: Giuoco Piano is Italian for “quiet game”. The especially quiet form with D three (as here) is called Giuoco Pianissimo – “very quiet game”.
 
-[gustav-k1b594730]
-zeigt: Black: The reply 3…Bc5 has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after 1.e4 e5 is “Open Games”.
-gustav: Black: The reply Bishop C five has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after E four E five is “Open Games”.
+[gustav-kdba6a1ad]
+zeigt: Black: 3…Bc5 is called the Giuoco Piano; if Black plays 3…Nf6 instead, it is the Two Knights Defence. The collective term for all games after 1.e4 e5 is “Open Games”.
+gustav: Black: Bishop C five is called the Giuoco Piano; if Black plays Knight F six instead, it is the Two Knights Defence. The collective term for all games after E four E five is “Open Games”.
 
 [gustav-k96c72a7e]
 gustav: Gambit comes from the Italian “gambetto” – tripping someone up. It means: you offer material to get something else (time, centre, attack).
@@ -9351,9 +9352,9 @@ erna: White recaptures. The knight stands strongly in the centre.
 zeigt: Development with an attack on e4 – White has to defend the pawn.
 erna: Development with an attack on E four – White has to defend the pawn.
 
-[erna-k1b3a8edf]
-zeigt: White defends e4 and develops at the same time. White already has four pieces in the centre.
-erna: White defends E four and develops at the same time. White already has four pieces in the centre.
+[erna-k1c0081a6]
+zeigt: White defends e4 and develops at the same time. White now has both knights in play, Black only one.
+erna: White defends E four and develops at the same time. White now has both knights in play, Black only one.
 
 [erna-k0d15ec59]
 zeigt: The famous Najdorf move. It takes the b5 square away from knight and bishop, prepares …b5 (counter-attack on the queenside) and leaves open whether …e5 or …e6 comes later.
@@ -9367,9 +9368,9 @@ erna: English Attack: the bishop defends D four. The plan is F three, Queen D tw
 zeigt: Black drives the knight away with tempo and gains space. The price: the d5 square becomes a hole and the d6 pawn backward. That is the basic conflict of this line.
 erna: Black drives the knight away with tempo and gains space. The price: the D five square becomes a hole and the D six pawn backward. That is the basic conflict of this line.
 
-[erna-k9959e62b]
-zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 it would simply be captured.)
-erna: The knight retreats. On B three it is safe and controls C five and D four. (On F five it would simply be captured.)
+[erna-k61333a4c]
+zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 the c8 bishop would trade it off.)
+erna: The knight retreats. On B three it is safe and controls C five and D four. (On F five the C eight bishop would trade it off.)
 
 [erna-k38c835ef]
 zeigt: Black develops the bishop exactly where it guards the hole on d5. Remember: whoever controls d5 controls this line.
@@ -9382,9 +9383,9 @@ erna: A versatile move: supports E four, prevents Knight G four (attacking the E
 [erna-k8ebd97de]
 erna: Development and preparation for castling.
 
-[erna-k0aeae481]
-zeigt: The queen connects the pieces, prepares long castling and can later put on pressure with Bh6.
-erna: The queen connects the pieces, prepares long castling and can later put on pressure with Bishop H six.
+[erna-k49fffe1a]
+zeigt: The queen protects the e3 bishop and clears the way for long castling.
+erna: The queen protects the E three bishop and clears the way for long castling.
 
 [erna-k7c966cbe]
 erna: The black king goes to safety – on the kingside.
@@ -9518,9 +9519,9 @@ erna: The rook goes to the e-file: it supports E four and the later D four push.
 zeigt: An important prophylactic move: Black creates the retreat square a7 for the c5 bishop. Without a6, White could drive the bishop away with b4 or d4 and gain tempo.
 erna: An important prophylactic move: Black creates the retreat square Ay seven for the C five bishop. Without Ay six, White could drive the bishop away with B four or D four and gain tempo.
 
-[erna-k00732ac7]
-zeigt: White too withdraws his bishop as a precaution. On b3 it is safe from …d5 and …Na5, but still aims at f7.
-erna: White too withdraws his bishop as a precaution. On B three it is safe from D five and Knight Ay five, but still aims at F seven.
+[erna-k18e93855]
+zeigt: White too withdraws his bishop as a precaution. On b3 it still aims at f7. If …Na5 comes, c3 has left it the c2 square.
+erna: White too withdraws his bishop as a precaution. On B three it still aims at F seven. If Knight Ay five comes, C three has left it the C two square.
 
 [erna-kcbcd39f6]
 zeigt: The bishop gets out of the line of fire of d4 and b4 but stays on its diagonal towards f2. Very typical: bishop on b3 against bishop on a7.
@@ -9550,9 +9551,9 @@ erna: Black declines and supports D five firmly. Drawback: the C eight bishop is
 zeigt: White increases the pressure on d5.
 erna: White increases the pressure on D five.
 
-[erna-kffbc44da]
-zeigt: Black defends d5 a second time and develops at the same time.
-erna: Black defends D five a second time and develops at the same time.
+[erna-k84370926]
+zeigt: Black defends d5 once more and develops at the same time.
+erna: Black defends D five once more and develops at the same time.
 
 [erna-k32fede80]
 zeigt: The bishop pins the f6 knight to the queen. So the knight only defends d5 to a limited extent – indirect pressure on d5.
@@ -9572,8 +9573,9 @@ erna: Development, control of E five.
 [erna-kb9641dc7]
 erna: Black puts the question to the bishop: trade or retreat? At the same time the king gets an escape square against later back-rank mates.
 
-[erna-kb3686282]
-erna: White maintains the pin.
+[erna-kca95c593]
+zeigt: White keeps the bishop and the pressure on f6.
+erna: White keeps the bishop and the pressure on F six.
 
 [erna-k0892d037]
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
@@ -9855,8 +9857,8 @@ erna: Exposed king
 [erna-k3321ad52]
 erna: Opening plan
 
-[erna-ka6f14713]
-erna: Rook ending
+[erna-k3e4a565b]
+erna: Rook and passed pawn
 
 [erna-k600fd0e6]
 erna: Sacrifice
@@ -9888,8 +9890,8 @@ erna: Decide in your head first. Which minor piece do you develop without puttin
 [erna-k2b1fd50d]
 erna: Your piece is in play. At a tournament board you must move a piece you touch, so decide before you reach for it.
 
-[erna-kdb2e11c6]
-erna: Note: Announce adjustments first
+[erna-k5ca7d75f]
+erna: Note: If you only want to adjust a piece, say so first.
 
 [erna-k06551590]
 zeigt: The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
@@ -9899,8 +9901,8 @@ erna: The white knight attacks E five. Defend the pawn or attack E four without 
 zeigt: You saw the threat to e5. Your move defends the pawn or attacks e4 in return.
 erna: You saw the threat to E five. Your move defends the pawn or attacks E four in return.
 
-[erna-k1dd2a3a1]
-erna: Note: A pin may stop it
+[erna-kccc7e22b]
+erna: Note: Sometimes it only looks like an attack because the piece is pinned.
 
 [erna-k94c271b5]
 zeigt: Your queen attacks e5, f7 and h7. Which pawn is undefended?
@@ -9910,8 +9912,8 @@ erna: Your queen attacks E five, F seven and H seven. Which pawn is undefended?
 zeigt: Nobody defends the e5 pawn. Your queen wins it and gives check at the same time.
 erna: Nobody defends the E five pawn. Your queen wins it and gives check at the same time.
 
-[erna-k9275c050]
-erna: Note: An unprotected piece may still be safe
+[erna-k72286812]
+erna: Note: An undefended piece is not always in danger.
 
 [erna-k815c616b]
 zeigt: Attack the pawn on d5 with one of your own pawns.
@@ -9921,8 +9923,8 @@ erna: Attack the pawn on D five with one of your own pawns.
 zeigt: Your pawn attacks d5. Black now has to deal with the centre.
 erna: Your pawn attacks D five. Black now has to deal with the centre.
 
-[erna-kb7662b10]
-erna: Note: Pressure from afar counts
+[erna-k74f4e063]
+erna: Note: Pieces can press on the centre from far away too.
 
 [erna-k488b0dcf]
 erna: Bring another minor piece into play towards the centre.
@@ -9930,8 +9932,8 @@ erna: Bring another minor piece into play towards the centre.
 [erna-kf9b52f02]
 erna: Two of your pieces are now in play. An attack with a single piece is easy to fend off.
 
-[erna-kfc076e08]
-erna: Note: Take a clear win
+[erna-k75374789]
+erna: Note: If you can win something right away, do it.
 
 [erna-k901242df]
 zeigt: Your knight already stands well on f3. Develop another minor piece towards the centre.
@@ -9940,8 +9942,8 @@ erna: Your knight already stands well on F three. Develop another minor piece to
 [erna-kcc902af4]
 erna: Two pieces are developed now. A second knight move would have cost you that progress.
 
-[erna-kaf6b7568]
-erna: Note: Save an attacked piece
+[erna-kd3174fa1]
+erna: Note: If the piece is attacked, it may move again.
 
 [erna-ke0b1cf23]
 zeigt: Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
@@ -9951,8 +9953,8 @@ erna: Your queen is attacked. Where is it safe, even from D four, Knight F three
 zeigt: Here neither d4 nor Nf3 nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 erna: Here neither D four nor Knight F three nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 
-[erna-k4bf1d663]
-erna: Note: Scandinavian recapture
+[erna-k1001a4fd]
+erna: Note: In the Scandinavian Defence the queen recaptures early. That is fine.
 
 [erna-k4e330ad0]
 erna: Which move brings your king to safety?
@@ -9960,8 +9962,8 @@ erna: Which move brings your king to safety?
 [erna-k980bc8f6]
 erna: Your king is behind its pawns. The same move also brings the rook closer to the action.
 
-[erna-k1d2022c8]
-erna: Note: Check the destination for attacks
+[erna-k7b6956ae]
+erna: Note: First look whether the side you want to castle to is already under attack.
 
 [erna-kbcb35af2]
 zeigt: Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
@@ -9971,8 +9973,8 @@ erna: Place a knight so that it attacks two of the squares D four, E four, D fiv
 zeigt: From here your knight covers two central squares. On a3 or h3 it would reach none of them.
 erna: From here your knight covers two central squares. On Ay three or H three it would reach none of them.
 
-[erna-kfb6a8924]
-erna: Note: An edge square can give a fork
+[erna-k6ee1288d]
+erna: Note: On the edge a knight is good if it threatens something there.
 
 [erna-k8c2ca6d6]
 erna: Hardly any pieces are left. Bring your king forward.
@@ -9980,8 +9982,8 @@ erna: Hardly any pieces are left. Bring your king forward.
 [erna-kade4dfe6]
 erna: Your king now helps and can escort the pawn. Black has no pieces left to checkmate it.
 
-[erna-k0d2bcae0]
-erna: Note: Beware of mate by heavy pieces
+[erna-k3b5a351d]
+erna: Note: While queens or rooks are still on the board, watch out for mate.
 
 [erna-k4090885c]
 erna: The king is on the edge. Checkmate it in one move.
@@ -9990,8 +9992,8 @@ erna: The king is on the edge. Checkmate it in one move.
 zeigt: The rook gives check along the eighth rank. Your king on g6 guards g7 and h7, so no escape square is left.
 erna: The rook gives check along the eighth rank. Your king on G six guards G seven and H seven, so no escape square is left.
 
-[erna-k2a6febc9]
-erna: Note: Watch for stalemate
+[erna-k35a53d82]
+erna: Note: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [erna-k03e34e63]
 erna: Look at every check first. Which one is checkmate?
@@ -10000,8 +10002,8 @@ erna: Look at every check first. Which one is checkmate?
 zeigt: The queen captures on f7 with checkmate. The bishop on c4 protects it, so the king cannot take.
 erna: The queen captures on F seven with checkmate. The bishop on C four protects it, so the king cannot take.
 
-[erna-k79b1e468]
-erna: Note: A quiet move may win
+[erna-k8ea9110c]
+erna: Note: Sometimes a very quiet move wins too.
 
 [erna-kab9dc1ae]
 zeigt: White captured on d5. Win the pawn back at once.
@@ -10011,8 +10013,8 @@ erna: White captured on D five. Win the pawn back at once.
 zeigt: Each side has lost a pawn, so material is level. Keep calculating: after Nc3 your queen must move again.
 erna: Each side has lost a pawn, so material is level. Keep calculating: after Knight C three your queen must move again.
 
-[erna-kf0be83f8]
-erna: Note: Watch for intermediate moves
+[erna-kc0522a5d]
+erna: Note: A move in between can change the whole calculation.
 
 [erna-kad00d5bc]
 erna: Which knight do you develop without putting it on the edge?
@@ -10020,8 +10022,8 @@ erna: Which knight do you develop without putting it on the edge?
 [erna-k89473050]
 erna: Your knight is in play. It travels slowly, so an early start pays off.
 
-[erna-k108e9460]
-erna: Note: A bishop may have an urgent threat
+[erna-ka6155f7e]
+erna: Note: If your bishop is threatening something, it may move first.
 
 [erna-kfaa5f426]
 erna: Your pawn is in the centre. Now develop a knight or bishop.
@@ -10029,8 +10031,8 @@ erna: Your pawn is in the centre. Now develop a knight or bishop.
 [erna-k3d5b0c22]
 erna: One more piece is in play. Pawns can never go back, so every pawn move needs a good reason.
 
-[erna-kb45cee76]
-erna: Note: Gambits can justify them
+[erna-ke7dcc35e]
+erna: Note: In some openings an early pawn move is part of the plan.
 
 [erna-k137562af]
 zeigt: Bring a piece into play. The pawns on f2, g2 and h2 stay put.
@@ -10039,8 +10041,8 @@ erna: Bring a piece into play. The pawns on F two, G two and H two stay put.
 [erna-kac7f5467]
 erna: Another piece helps out. The three pawns in front of your king stay together and leave no gap.
 
-[erna-kc5a8cfda]
-erna: Note: Make an escape square if needed
+[erna-k3ad94d4b]
+erna: Note: Sometimes a small pawn move is needed as an escape square for the king.
 
 [erna-k5b3e3c80]
 erna: One piece still stands between your rooks. Move it off the back rank.
@@ -10048,8 +10050,8 @@ erna: One piece still stands between your rooks. Move it off the back rank.
 [erna-k81d23d87]
 erna: Your rooks now protect each other. Either of them can take over a central file.
 
-[erna-k10a7fbb3]
-erna: Note: Answer immediate threats first
+[erna-k9e032a55]
+erna: Note: If your opponent threatens something, deal with that first.
 
 [erna-kbe19e4c4]
 erna: Put your rook on a file with no pawns.
@@ -10057,8 +10059,8 @@ erna: Put your rook on a file with no pawns.
 [erna-kb92ab06b]
 erna: No pawn blocks the rook. It now reaches deep into the opponent’s position.
 
-[erna-kbb3b2af5]
-erna: Note: A half-open file may offer a target
+[erna-k5abc6f15]
+erna: Note: A file with only an enemy pawn on it is good for the rook too.
 
 [erna-k74e967e1]
 erna: You are a knight up. Exchange the rooks now.
@@ -10066,8 +10068,8 @@ erna: You are a knight up. Exchange the rooks now.
 [erna-kf6afcd43]
 erna: Black recaptures, the rooks are gone and your knight remains. The fewer pieces left, the more it counts.
 
-[erna-kd4b8b297]
-erna: Note: Avoid exchanging into a draw
+[erna-k524e55e9]
+erna: Note: Do not trade into an endgame that is only a draw.
 
 [erna-k5b0a3983]
 zeigt: Place a knight so that it guards the h2 square.
@@ -10077,8 +10079,8 @@ erna: Place a knight so that it guards the H two square.
 zeigt: From f3 the knight guards h2. After you castle short, it protects your king there.
 erna: From F three the knight guards H two. After you castle short, it protects your king there.
 
-[erna-k08754f28]
-erna: Note: A pinned knight may be unable to take
+[erna-k1251c614]
+erna: Note: If the knight is pinned, it does not really protect the pawn.
 
 [erna-k34beef0a]
 erna: Your passed pawn is one square short. Take it home.
@@ -10086,8 +10088,8 @@ erna: Your passed pawn is one square short. Take it home.
 [erna-kbfd31309]
 erna: Your pawn has promoted. The black king was too far away to stop it.
 
-[erna-k612f9946]
-erna: Note: Calculate blockades and races
+[erna-k7f55faa6]
+erna: Note: Count first whether your opponent is faster.
 
 [erna-k68e73691]
 zeigt: The pawn on b4 is heading for b1. Step into its square with your king.
@@ -10097,92 +10099,92 @@ erna: The pawn on B four is heading for B one. Step into its square with your ki
 zeigt: Your king is inside the square b4, e4, e1, b1. If the pawn runs, you catch it in time.
 erna: Your king is inside the square B four, E four, E one, B one. If the pawn runs, you catch it in time.
 
-[erna-k8441603e]
-erna: Note: Account for double steps and obstacles
+[erna-k1708510f]
+erna: Note: Watch whose move it is and whether the pawn can go two squares.
 
 [erna-kd392f3a1]
 erna: Check the opponent’s threat
 
-[erna-k2e6bedcf]
-erna: A pin may stop it
+[erna-kf9d0a381]
+erna: Sometimes it only looks like an attack because the piece is pinned.
 
 [erna-k305b0110]
 erna: Check loose pieces
 
-[erna-k26dce79e]
-erna: An unprotected piece may still be safe
+[erna-k3328b0c4]
+erna: An undefended piece is not always in danger.
 
 [erna-kdcd01e5b]
 erna: Check forcing moves first
 
-[erna-k05e4d086]
-erna: A quiet move may win
+[erna-k04f83232]
+erna: Sometimes a very quiet move wins too.
 
 [erna-k4df62d02]
 erna: Castle early
 
-[erna-k1053c046]
-erna: Check the destination for attacks
+[erna-ka78810e0]
+erna: First look whether the side you want to castle to is already under attack.
 
 [erna-kb43c6c6a]
 erna: Calculate the entire exchange
 
-[erna-k29a4ee6e]
-erna: Watch for intermediate moves
+[erna-k30de5f07]
+erna: A move in between can change the whole calculation.
 
 [erna-k08ba0c47]
 erna: Centralise knights
 
-[erna-k8c0841ba]
-erna: An edge square can give a fork
+[erna-k47b18ab7]
+erna: On the edge a knight is good if it threatens something there.
 
 [erna-kbeb5dde8]
 erna: Keep the pawn shield
 
-[erna-k5d6dc4c4]
-erna: Make an escape square if needed
+[erna-k5f23f459]
+erna: Sometimes a small pawn move is needed as an escape square for the king.
 
 [erna-kc9a37869]
 erna: Activate the king in endings
 
-[erna-ka7170562]
-erna: Beware of mate by heavy pieces
+[erna-k3502f857]
+erna: While queens or rooks are still on the board, watch out for mate.
 
 [erna-k85611a1c]
 erna: Use the square rule
 
-[erna-k04828c38]
-erna: Account for double steps and obstacles
+[erna-k823e72bd]
+erna: Watch whose move it is and whether the pawn can go two squares.
 
 [erna-kcfa367d0]
 erna: Drive the king to the edge
 
-[erna-k00aed6a3]
-erna: Watch for stalemate
+[erna-k2eb5be28]
+erna: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [erna-kb5e561fe]
 erna: Use open files for rooks
 
-[erna-kbce4332f]
-erna: A half-open file may offer a target
+[erna-k461fff1b]
+erna: A file with only an enemy pawn on it is good for the rook too.
 
 [erna-k1cce2c9c]
 erna: Advance passed pawns
 
-[erna-k22a9fe44]
-erna: Calculate blockades and races
+[erna-k62859988]
+erna: Count first whether your opponent is faster.
 
 [erna-k44e2aed8]
 erna: Control the centre
 
-[erna-k9441f1a6]
-erna: Pressure from afar counts
+[erna-ka49965d1]
+erna: Pieces can press on the centre from far away too.
 
 [erna-k827daa2f]
 erna: Simplify when ahead
 
-[erna-k42f3b479]
-erna: Avoid exchanging into a draw
+[erna-k0f8a14df]
+erna: Do not trade into an endgame that is only a draw.
 
 [erna-k42cf0e6f]
 erna: Time pressure
@@ -10539,9 +10541,9 @@ erna: Italian: Italian masters of the 16th and 17th centuries – above all Gioa
 zeigt: Giuoco Piano is Italian for “quiet game”. The especially quiet form with d3 (as here) is called Giuoco Pianissimo – “very quiet game”.
 erna: Giuoco Piano is Italian for “quiet game”. The especially quiet form with D three (as here) is called Giuoco Pianissimo – “very quiet game”.
 
-[erna-k049513ce]
-zeigt: Black: The reply 3…Bc5 has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after 1.e4 e5 is “Open Games”.
-erna: Black: The reply Bishop C five has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after E four E five is “Open Games”.
+[erna-k43837f9f]
+zeigt: Black: 3…Bc5 is called the Giuoco Piano; if Black plays 3…Nf6 instead, it is the Two Knights Defence. The collective term for all games after 1.e4 e5 is “Open Games”.
+erna: Black: Bishop C five is called the Giuoco Piano; if Black plays Knight F six instead, it is the Two Knights Defence. The collective term for all games after E four E five is “Open Games”.
 
 [erna-kafcec824]
 erna: Gambit comes from the Italian “gambetto” – tripping someone up. It means: you offer material to get something else (time, centre, attack).
@@ -10632,9 +10634,9 @@ theo: White recaptures. The knight stands strongly in the centre.
 zeigt: Development with an attack on e4 – White has to defend the pawn.
 theo: Development with an attack on E four – White has to defend the pawn.
 
-[theo-kbde9100d]
-zeigt: White defends e4 and develops at the same time. White already has four pieces in the centre.
-theo: White defends E four and develops at the same time. White already has four pieces in the centre.
+[theo-kc3150f4c]
+zeigt: White defends e4 and develops at the same time. White now has both knights in play, Black only one.
+theo: White defends E four and develops at the same time. White now has both knights in play, Black only one.
 
 [theo-k981eb7b3]
 zeigt: The famous Najdorf move. It takes the b5 square away from knight and bishop, prepares …b5 (counter-attack on the queenside) and leaves open whether …e5 or …e6 comes later.
@@ -10648,9 +10650,9 @@ theo: English Attack: the bishop defends D four. The plan is F three, Queen D tw
 zeigt: Black drives the knight away with tempo and gains space. The price: the d5 square becomes a hole and the d6 pawn backward. That is the basic conflict of this line.
 theo: Black drives the knight away with tempo and gains space. The price: the D five square becomes a hole and the D six pawn backward. That is the basic conflict of this line.
 
-[theo-k3019929d]
-zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 it would simply be captured.)
-theo: The knight retreats. On B three it is safe and controls C five and D four. (On F five it would simply be captured.)
+[theo-kd4f73b36]
+zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 the c8 bishop would trade it off.)
+theo: The knight retreats. On B three it is safe and controls C five and D four. (On F five the C eight bishop would trade it off.)
 
 [theo-k6b85633d]
 zeigt: Black develops the bishop exactly where it guards the hole on d5. Remember: whoever controls d5 controls this line.
@@ -10663,9 +10665,9 @@ theo: A versatile move: supports E four, prevents Knight G four (attacking the E
 [theo-k4b60a7f4]
 theo: Development and preparation for castling.
 
-[theo-k04d88a57]
-zeigt: The queen connects the pieces, prepares long castling and can later put on pressure with Bh6.
-theo: The queen connects the pieces, prepares long castling and can later put on pressure with Bishop H six.
+[theo-kc91a7d1c]
+zeigt: The queen protects the e3 bishop and clears the way for long castling.
+theo: The queen protects the E three bishop and clears the way for long castling.
 
 [theo-k27cab3cc]
 theo: The black king goes to safety – on the kingside.
@@ -10799,9 +10801,9 @@ theo: The rook goes to the e-file: it supports E four and the later D four push.
 zeigt: An important prophylactic move: Black creates the retreat square a7 for the c5 bishop. Without a6, White could drive the bishop away with b4 or d4 and gain tempo.
 theo: An important prophylactic move: Black creates the retreat square Ay seven for the C five bishop. Without Ay six, White could drive the bishop away with B four or D four and gain tempo.
 
-[theo-k02d636e9]
-zeigt: White too withdraws his bishop as a precaution. On b3 it is safe from …d5 and …Na5, but still aims at f7.
-theo: White too withdraws his bishop as a precaution. On B three it is safe from D five and Knight Ay five, but still aims at F seven.
+[theo-k991323b3]
+zeigt: White too withdraws his bishop as a precaution. On b3 it still aims at f7. If …Na5 comes, c3 has left it the c2 square.
+theo: White too withdraws his bishop as a precaution. On B three it still aims at F seven. If Knight Ay five comes, C three has left it the C two square.
 
 [theo-k094c35ec]
 zeigt: The bishop gets out of the line of fire of d4 and b4 but stays on its diagonal towards f2. Very typical: bishop on b3 against bishop on a7.
@@ -10831,9 +10833,9 @@ theo: Black declines and supports D five firmly. Drawback: the C eight bishop is
 zeigt: White increases the pressure on d5.
 theo: White increases the pressure on D five.
 
-[theo-kfc5f9fd0]
-zeigt: Black defends d5 a second time and develops at the same time.
-theo: Black defends D five a second time and develops at the same time.
+[theo-k0d202f68]
+zeigt: Black defends d5 once more and develops at the same time.
+theo: Black defends D five once more and develops at the same time.
 
 [theo-k387564a6]
 zeigt: The bishop pins the f6 knight to the queen. So the knight only defends d5 to a limited extent – indirect pressure on d5.
@@ -10853,8 +10855,9 @@ theo: Development, control of E five.
 [theo-k92a6a9a9]
 theo: Black puts the question to the bishop: trade or retreat? At the same time the king gets an escape square against later back-rank mates.
 
-[theo-k3992eda4]
-theo: White maintains the pin.
+[theo-kc0b7a545]
+zeigt: White keeps the bishop and the pressure on f6.
+theo: White keeps the bishop and the pressure on F six.
 
 [theo-k64ee22b5]
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
@@ -11136,8 +11139,8 @@ theo: Exposed king
 [theo-kbcb99b78]
 theo: Opening plan
 
-[theo-k9eaa676d]
-theo: Rook ending
+[theo-k81fa7fa1]
+theo: Rook and passed pawn
 
 [theo-kfb2022d0]
 theo: Sacrifice
@@ -11169,8 +11172,8 @@ theo: Decide in your head first. Which minor piece do you develop without puttin
 [theo-k550b336b]
 theo: Your piece is in play. At a tournament board you must move a piece you touch, so decide before you reach for it.
 
-[theo-k6b3efb54]
-theo: Note: Announce adjustments first
+[theo-k73913ad5]
+theo: Note: If you only want to adjust a piece, say so first.
 
 [theo-k47d7ed8e]
 zeigt: The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
@@ -11180,8 +11183,8 @@ theo: The white knight attacks E five. Defend the pawn or attack E four without 
 zeigt: You saw the threat to e5. Your move defends the pawn or attacks e4 in return.
 theo: You saw the threat to E five. Your move defends the pawn or attacks E four in return.
 
-[theo-ka317bb97]
-theo: Note: A pin may stop it
+[theo-k4c62d979]
+theo: Note: Sometimes it only looks like an attack because the piece is pinned.
 
 [theo-kf3d8f817]
 zeigt: Your queen attacks e5, f7 and h7. Which pawn is undefended?
@@ -11191,8 +11194,8 @@ theo: Your queen attacks E five, F seven and H seven. Which pawn is undefended?
 zeigt: Nobody defends the e5 pawn. Your queen wins it and gives check at the same time.
 theo: Nobody defends the E five pawn. Your queen wins it and gives check at the same time.
 
-[theo-k71cf2ec6]
-theo: Note: An unprotected piece may still be safe
+[theo-k63256c6c]
+theo: Note: An undefended piece is not always in danger.
 
 [theo-ka63cddc1]
 zeigt: Attack the pawn on d5 with one of your own pawns.
@@ -11202,8 +11205,8 @@ theo: Attack the pawn on D five with one of your own pawns.
 zeigt: Your pawn attacks d5. Black now has to deal with the centre.
 theo: Your pawn attacks D five. Black now has to deal with the centre.
 
-[theo-k2324264e]
-theo: Note: Pressure from afar counts
+[theo-kcd272bd9]
+theo: Note: Pieces can press on the centre from far away too.
 
 [theo-k7ecfbac1]
 theo: Bring another minor piece into play towards the centre.
@@ -11211,8 +11214,8 @@ theo: Bring another minor piece into play towards the centre.
 [theo-kcaccdcb0]
 theo: Two of your pieces are now in play. An attack with a single piece is easy to fend off.
 
-[theo-k80e8e4ca]
-theo: Note: Take a clear win
+[theo-k16afb807]
+theo: Note: If you can win something right away, do it.
 
 [theo-kefb18fe9]
 zeigt: Your knight already stands well on f3. Develop another minor piece towards the centre.
@@ -11221,8 +11224,8 @@ theo: Your knight already stands well on F three. Develop another minor piece to
 [theo-k07415422]
 theo: Two pieces are developed now. A second knight move would have cost you that progress.
 
-[theo-ke85345be]
-theo: Note: Save an attacked piece
+[theo-k4198f8cf]
+theo: Note: If the piece is attacked, it may move again.
 
 [theo-ka91705e5]
 zeigt: Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
@@ -11232,8 +11235,8 @@ theo: Your queen is attacked. Where is it safe, even from D four, Knight F three
 zeigt: Here neither d4 nor Nf3 nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 theo: Here neither D four nor Knight F three nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 
-[theo-kc6315d95]
-theo: Note: Scandinavian recapture
+[theo-k2898fbeb]
+theo: Note: In the Scandinavian Defence the queen recaptures early. That is fine.
 
 [theo-k79bc8f22]
 theo: Which move brings your king to safety?
@@ -11241,8 +11244,8 @@ theo: Which move brings your king to safety?
 [theo-k0affda24]
 theo: Your king is behind its pawns. The same move also brings the rook closer to the action.
 
-[theo-k5139172e]
-theo: Note: Check the destination for attacks
+[theo-kd06b3e88]
+theo: Note: First look whether the side you want to castle to is already under attack.
 
 [theo-k4bc1fd50]
 zeigt: Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
@@ -11252,8 +11255,8 @@ theo: Place a knight so that it attacks two of the squares D four, E four, D fiv
 zeigt: From here your knight covers two central squares. On a3 or h3 it would reach none of them.
 theo: From here your knight covers two central squares. On Ay three or H three it would reach none of them.
 
-[theo-k3403b8a2]
-theo: Note: An edge square can give a fork
+[theo-k52384f8f]
+theo: Note: On the edge a knight is good if it threatens something there.
 
 [theo-kb34ee778]
 theo: Hardly any pieces are left. Bring your king forward.
@@ -11261,8 +11264,8 @@ theo: Hardly any pieces are left. Bring your king forward.
 [theo-k06d1ce44]
 theo: Your king now helps and can escort the pawn. Black has no pieces left to checkmate it.
 
-[theo-k07cfffba]
-theo: Note: Beware of mate by heavy pieces
+[theo-k1a24b3cf]
+theo: Note: While queens or rooks are still on the board, watch out for mate.
 
 [theo-k2ff29e7a]
 theo: The king is on the edge. Checkmate it in one move.
@@ -11271,8 +11274,8 @@ theo: The king is on the edge. Checkmate it in one move.
 zeigt: The rook gives check along the eighth rank. Your king on g6 guards g7 and h7, so no escape square is left.
 theo: The rook gives check along the eighth rank. Your king on G six guards G seven and H seven, so no escape square is left.
 
-[theo-kda65b72b]
-theo: Note: Watch for stalemate
+[theo-k54315bc0]
+theo: Note: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [theo-k48d944d1]
 theo: Look at every check first. Which one is checkmate?
@@ -11281,8 +11284,8 @@ theo: Look at every check first. Which one is checkmate?
 zeigt: The queen captures on f7 with checkmate. The bishop on c4 protects it, so the king cannot take.
 theo: The queen captures on F seven with checkmate. The bishop on C four protects it, so the king cannot take.
 
-[theo-k9676cbce]
-theo: Note: A quiet move may win
+[theo-k7a6e9cca]
+theo: Note: Sometimes a very quiet move wins too.
 
 [theo-k4d3bb2fc]
 zeigt: White captured on d5. Win the pawn back at once.
@@ -11292,8 +11295,8 @@ theo: White captured on D five. Win the pawn back at once.
 zeigt: Each side has lost a pawn, so material is level. Keep calculating: after Nc3 your queen must move again.
 theo: Each side has lost a pawn, so material is level. Keep calculating: after Knight C three your queen must move again.
 
-[theo-k7df778e6]
-theo: Note: Watch for intermediate moves
+[theo-k1476178f]
+theo: Note: A move in between can change the whole calculation.
 
 [theo-k52aac7be]
 theo: Which knight do you develop without putting it on the edge?
@@ -11301,8 +11304,8 @@ theo: Which knight do you develop without putting it on the edge?
 [theo-kb1bb9d3e]
 theo: Your knight is in play. It travels slowly, so an early start pays off.
 
-[theo-ke8eec8ba]
-theo: Note: A bishop may have an urgent threat
+[theo-k7b03a4a4]
+theo: Note: If your bishop is threatening something, it may move first.
 
 [theo-k931ab6fc]
 theo: Your pawn is in the centre. Now develop a knight or bishop.
@@ -11310,8 +11313,8 @@ theo: Your pawn is in the centre. Now develop a knight or bishop.
 [theo-k2cf3c534]
 theo: One more piece is in play. Pawns can never go back, so every pawn move needs a good reason.
 
-[theo-k952f453c]
-theo: Note: Gambits can justify them
+[theo-k315f5abc]
+theo: Note: In some openings an early pawn move is part of the plan.
 
 [theo-k41db0f9d]
 zeigt: Bring a piece into play. The pawns on f2, g2 and h2 stay put.
@@ -11320,8 +11323,8 @@ theo: Bring a piece into play. The pawns on F two, G two and H two stay put.
 [theo-k46b312d5]
 theo: Another piece helps out. The three pawns in front of your king stay together and leave no gap.
 
-[theo-kaa970c3c]
-theo: Note: Make an escape square if needed
+[theo-kf006d9d1]
+theo: Note: Sometimes a small pawn move is needed as an escape square for the king.
 
 [theo-k97b15e06]
 theo: One piece still stands between your rooks. Move it off the back rank.
@@ -11329,8 +11332,8 @@ theo: One piece still stands between your rooks. Move it off the back rank.
 [theo-k6eb53291]
 theo: Your rooks now protect each other. Either of them can take over a central file.
 
-[theo-k73ed5ba5]
-theo: Note: Answer immediate threats first
+[theo-k39d3e8cb]
+theo: Note: If your opponent threatens something, deal with that first.
 
 [theo-k0af6dd46]
 theo: Put your rook on a file with no pawns.
@@ -11338,8 +11341,8 @@ theo: Put your rook on a file with no pawns.
 [theo-kea5b85c9]
 theo: No pawn blocks the rook. It now reaches deep into the opponent’s position.
 
-[theo-kec756717]
-theo: Note: A half-open file may offer a target
+[theo-kc95a5543]
+theo: Note: A file with only an enemy pawn on it is good for the rook too.
 
 [theo-kcd3abc93]
 theo: You are a knight up. Exchange the rooks now.
@@ -11347,8 +11350,8 @@ theo: You are a knight up. Exchange the rooks now.
 [theo-k5cf90309]
 theo: Black recaptures, the rooks are gone and your knight remains. The fewer pieces left, the more it counts.
 
-[theo-k6ccccf11]
-theo: Note: Avoid exchanging into a draw
+[theo-k44f33967]
+theo: Note: Do not trade into an endgame that is only a draw.
 
 [theo-ke7a83c61]
 zeigt: Place a knight so that it guards the h2 square.
@@ -11358,8 +11361,8 @@ theo: Place a knight so that it guards the H two square.
 zeigt: From f3 the knight guards h2. After you castle short, it protects your king there.
 theo: From F three the knight guards H two. After you castle short, it protects your king there.
 
-[theo-kce82932a]
-theo: Note: A pinned knight may be unable to take
+[theo-k72f7529e]
+theo: Note: If the knight is pinned, it does not really protect the pawn.
 
 [theo-kaf5b9cf8]
 theo: Your passed pawn is one square short. Take it home.
@@ -11367,8 +11370,8 @@ theo: Your passed pawn is one square short. Take it home.
 [theo-kbaaa8b77]
 theo: Your pawn has promoted. The black king was too far away to stop it.
 
-[theo-k9b137c2c]
-theo: Note: Calculate blockades and races
+[theo-k6a66e270]
+theo: Note: Count first whether your opponent is faster.
 
 [theo-k7e2b4ee3]
 zeigt: The pawn on b4 is heading for b1. Step into its square with your king.
@@ -11378,92 +11381,92 @@ theo: The pawn on B four is heading for B one. Step into its square with your ki
 zeigt: Your king is inside the square b4, e4, e1, b1. If the pawn runs, you catch it in time.
 theo: Your king is inside the square B four, E four, E one, B one. If the pawn runs, you catch it in time.
 
-[theo-k7cc48cd0]
-theo: Note: Account for double steps and obstacles
+[theo-kc3a77ea5]
+theo: Note: Watch whose move it is and whether the pawn can go two squares.
 
 [theo-k65caf8b7]
 theo: Check the opponent’s threat
 
-[theo-ka09a77c1]
-theo: A pin may stop it
+[theo-kbdf3bb4b]
+theo: Sometimes it only looks like an attack because the piece is pinned.
 
 [theo-k6dacc132]
 theo: Check loose pieces
 
-[theo-k9406cb70]
-theo: An unprotected piece may still be safe
+[theo-kf4554032]
+theo: An undefended piece is not always in danger.
 
 [theo-k93dc461d]
 theo: Check forcing moves first
 
-[theo-k47bc0288]
-theo: A quiet move may win
+[theo-kf62a922c]
+theo: Sometimes a very quiet move wins too.
 
 [theo-k61427ab8]
 theo: Castle early
 
-[theo-k7e5678e8]
-theo: Check the destination for attacks
+[theo-k233f6cce]
+theo: First look whether the side you want to castle to is already under attack.
 
 [theo-k18a3d14c]
 theo: Calculate the entire exchange
 
-[theo-kc5031d98]
-theo: Watch for intermediate moves
+[theo-k2dd345fd]
+theo: A move in between can change the whole calculation.
 
 [theo-k4a67dad9]
 theo: Centralise knights
 
-[theo-k0b8bcec4]
-theo: An edge square can give a fork
+[theo-k5f1ae9ad]
+theo: On the edge a knight is good if it threatens something there.
 
 [theo-k0a1e39fa]
 theo: Keep the pawn shield
 
-[theo-k1e098bfa]
-theo: Make an escape square if needed
+[theo-kdb44aeeb]
+theo: Sometimes a small pawn move is needed as an escape square for the king.
 
 [theo-kf3aaa48b]
 theo: Activate the king in endings
 
-[theo-kf84fd580]
-theo: Beware of mate by heavy pieces
+[theo-kbe1e783d]
+theo: While queens or rooks are still on the board, watch out for mate.
 
 [theo-k056a581a]
 theo: Use the square rule
 
-[theo-k7a05275e]
-theo: Account for double steps and obstacles
+[theo-k14b18faf]
+theo: Watch whose move it is and whether the pawn can go two squares.
 
 [theo-k072e464e]
 theo: Drive the king to the edge
 
-[theo-k3fedef69]
-theo: Watch for stalemate
+[theo-k2a3a8062]
+theo: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [theo-k1e8e92ec]
 theo: Use open files for rooks
 
-[theo-kf522ea15]
-theo: A half-open file may offer a target
+[theo-k37012335]
+theo: A file with only an enemy pawn on it is good for the rook too.
 
 [theo-k7d27832e]
 theo: Advance passed pawns
 
-[theo-ka95e0366]
-theo: Calculate blockades and races
+[theo-k523770c6]
+theo: Count first whether your opponent is faster.
 
 [theo-ka9fe36c2]
 theo: Control the centre
 
-[theo-k3c3e6d30]
-theo: Pressure from afar counts
+[theo-k27842703]
+theo: Pieces can press on the centre from far away too.
 
 [theo-k61874e15]
 theo: Simplify when ahead
 
-[theo-k7d5d3f37]
-theo: Avoid exchanging into a draw
+[theo-k22c3a809]
+theo: Do not trade into an endgame that is only a draw.
 
 [theo-k8191b715]
 theo: Time pressure
@@ -11820,9 +11823,9 @@ theo: Italian: Italian masters of the 16th and 17th centuries – above all Gioa
 zeigt: Giuoco Piano is Italian for “quiet game”. The especially quiet form with d3 (as here) is called Giuoco Pianissimo – “very quiet game”.
 theo: Giuoco Piano is Italian for “quiet game”. The especially quiet form with D three (as here) is called Giuoco Pianissimo – “very quiet game”.
 
-[theo-k9fa24238]
-zeigt: Black: The reply 3…Bc5 has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after 1.e4 e5 is “Open Games”.
-theo: Black: The reply Bishop C five has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after E four E five is “Open Games”.
+[theo-k204e0395]
+zeigt: Black: 3…Bc5 is called the Giuoco Piano; if Black plays 3…Nf6 instead, it is the Two Knights Defence. The collective term for all games after 1.e4 e5 is “Open Games”.
+theo: Black: Bishop C five is called the Giuoco Piano; if Black plays Knight F six instead, it is the Two Knights Defence. The collective term for all games after E four E five is “Open Games”.
 
 [theo-ka141b406]
 theo: Gambit comes from the Italian “gambetto” – tripping someone up. It means: you offer material to get something else (time, centre, attack).
@@ -11913,9 +11916,9 @@ fridolin: White recaptures. The knight stands strongly in the centre.
 zeigt: Development with an attack on e4 – White has to defend the pawn.
 fridolin: Development with an attack on E four – White has to defend the pawn.
 
-[fridolin-kff2d6280]
-zeigt: White defends e4 and develops at the same time. White already has four pieces in the centre.
-fridolin: White defends E four and develops at the same time. White already has four pieces in the centre.
+[fridolin-k60d37e27]
+zeigt: White defends e4 and develops at the same time. White now has both knights in play, Black only one.
+fridolin: White defends E four and develops at the same time. White now has both knights in play, Black only one.
 
 [fridolin-k44cd3eee]
 zeigt: The famous Najdorf move. It takes the b5 square away from knight and bishop, prepares …b5 (counter-attack on the queenside) and leaves open whether …e5 or …e6 comes later.
@@ -11929,9 +11932,9 @@ fridolin: English Attack: the bishop defends D four. The plan is F three, Queen 
 zeigt: Black drives the knight away with tempo and gains space. The price: the d5 square becomes a hole and the d6 pawn backward. That is the basic conflict of this line.
 fridolin: Black drives the knight away with tempo and gains space. The price: the D five square becomes a hole and the D six pawn backward. That is the basic conflict of this line.
 
-[fridolin-k1cad3016]
-zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 it would simply be captured.)
-fridolin: The knight retreats. On B three it is safe and controls C five and D four. (On F five it would simply be captured.)
+[fridolin-kb4bc2c21]
+zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 the c8 bishop would trade it off.)
+fridolin: The knight retreats. On B three it is safe and controls C five and D four. (On F five the C eight bishop would trade it off.)
 
 [fridolin-kff439258]
 zeigt: Black develops the bishop exactly where it guards the hole on d5. Remember: whoever controls d5 controls this line.
@@ -11944,9 +11947,9 @@ fridolin: A versatile move: supports E four, prevents Knight G four (attacking t
 [fridolin-k6b0d1279]
 fridolin: Development and preparation for castling.
 
-[fridolin-k4735811e]
-zeigt: The queen connects the pieces, prepares long castling and can later put on pressure with Bh6.
-fridolin: The queen connects the pieces, prepares long castling and can later put on pressure with Bishop H six.
+[fridolin-kc744dad9]
+zeigt: The queen protects the e3 bishop and clears the way for long castling.
+fridolin: The queen protects the E three bishop and clears the way for long castling.
 
 [fridolin-kec80b847]
 fridolin: The black king goes to safety – on the kingside.
@@ -12080,9 +12083,9 @@ fridolin: The rook goes to the e-file: it supports E four and the later D four p
 zeigt: An important prophylactic move: Black creates the retreat square a7 for the c5 bishop. Without a6, White could drive the bishop away with b4 or d4 and gain tempo.
 fridolin: An important prophylactic move: Black creates the retreat square Ay seven for the C five bishop. Without Ay six, White could drive the bishop away with B four or D four and gain tempo.
 
-[fridolin-k33e74906]
-zeigt: White too withdraws his bishop as a precaution. On b3 it is safe from …d5 and …Na5, but still aims at f7.
-fridolin: White too withdraws his bishop as a precaution. On B three it is safe from D five and Knight Ay five, but still aims at F seven.
+[fridolin-k442eb736]
+zeigt: White too withdraws his bishop as a precaution. On b3 it still aims at f7. If …Na5 comes, c3 has left it the c2 square.
+fridolin: White too withdraws his bishop as a precaution. On B three it still aims at F seven. If Knight Ay five comes, C three has left it the C two square.
 
 [fridolin-k3811cea7]
 zeigt: The bishop gets out of the line of fire of d4 and b4 but stays on its diagonal towards f2. Very typical: bishop on b3 against bishop on a7.
@@ -12112,9 +12115,9 @@ fridolin: Black declines and supports D five firmly. Drawback: the C eight bisho
 zeigt: White increases the pressure on d5.
 fridolin: White increases the pressure on D five.
 
-[fridolin-k3523f67f]
-zeigt: Black defends d5 a second time and develops at the same time.
-fridolin: Black defends D five a second time and develops at the same time.
+[fridolin-k8593d5db]
+zeigt: Black defends d5 once more and develops at the same time.
+fridolin: Black defends D five once more and develops at the same time.
 
 [fridolin-kb6c69c43]
 zeigt: The bishop pins the f6 knight to the queen. So the knight only defends d5 to a limited extent – indirect pressure on d5.
@@ -12134,8 +12137,9 @@ fridolin: Development, control of E five.
 [fridolin-kf6865150]
 fridolin: Black puts the question to the bishop: trade or retreat? At the same time the king gets an escape square against later back-rank mates.
 
-[fridolin-k51876fd7]
-fridolin: White maintains the pin.
+[fridolin-kb93ca740]
+zeigt: White keeps the bishop and the pressure on f6.
+fridolin: White keeps the bishop and the pressure on F six.
 
 [fridolin-k4ac3ae02]
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
@@ -12417,8 +12421,8 @@ fridolin: Exposed king
 [fridolin-k28717b03]
 fridolin: Opening plan
 
-[fridolin-kb4f653cc]
-fridolin: Rook ending
+[fridolin-k0351c03e]
+fridolin: Rook and passed pawn
 
 [fridolin-k621f8609]
 fridolin: Sacrifice
@@ -12450,8 +12454,8 @@ fridolin: Decide in your head first. Which minor piece do you develop without pu
 [fridolin-k7694a404]
 fridolin: Your piece is in play. At a tournament board you must move a piece you touch, so decide before you reach for it.
 
-[fridolin-k3f39587b]
-fridolin: Note: Announce adjustments first
+[fridolin-k7d839828]
+fridolin: Note: If you only want to adjust a piece, say so first.
 
 [fridolin-k050c3959]
 zeigt: The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
@@ -12461,8 +12465,8 @@ fridolin: The white knight attacks E five. Defend the pawn or attack E four with
 zeigt: You saw the threat to e5. Your move defends the pawn or attacks e4 in return.
 fridolin: You saw the threat to E five. Your move defends the pawn or attacks E four in return.
 
-[fridolin-k585cb432]
-fridolin: Note: A pin may stop it
+[fridolin-k427f4550]
+fridolin: Note: Sometimes it only looks like an attack because the piece is pinned.
 
 [fridolin-k972302a0]
 zeigt: Your queen attacks e5, f7 and h7. Which pawn is undefended?
@@ -12472,8 +12476,8 @@ fridolin: Your queen attacks E five, F seven and H seven. Which pawn is undefend
 zeigt: Nobody defends the e5 pawn. Your queen wins it and gives check at the same time.
 fridolin: Nobody defends the E five pawn. Your queen wins it and gives check at the same time.
 
-[fridolin-k13a59f55]
-fridolin: Note: An unprotected piece may still be safe
+[fridolin-ka3368eaf]
+fridolin: Note: An undefended piece is not always in danger.
 
 [fridolin-k9977b2e6]
 zeigt: Attack the pawn on d5 with one of your own pawns.
@@ -12483,8 +12487,8 @@ fridolin: Attack the pawn on D five with one of your own pawns.
 zeigt: Your pawn attacks d5. Black now has to deal with the centre.
 fridolin: Your pawn attacks D five. Black now has to deal with the centre.
 
-[fridolin-k37a163f7]
-fridolin: Note: Pressure from afar counts
+[fridolin-kf97a6eb0]
+fridolin: Note: Pieces can press on the centre from far away too.
 
 [fridolin-k72187f7c]
 fridolin: Bring another minor piece into play towards the centre.
@@ -12492,8 +12496,8 @@ fridolin: Bring another minor piece into play towards the centre.
 [fridolin-k60d88c97]
 fridolin: Two of your pieces are now in play. An attack with a single piece is easy to fend off.
 
-[fridolin-ke9163029]
-fridolin: Note: Take a clear win
+[fridolin-ke0067b46]
+fridolin: Note: If you can win something right away, do it.
 
 [fridolin-k3bcf3168]
 zeigt: Your knight already stands well on f3. Develop another minor piece towards the centre.
@@ -12502,8 +12506,8 @@ fridolin: Your knight already stands well on F three. Develop another minor piec
 [fridolin-ka888fc67]
 fridolin: Two pieces are developed now. A second knight move would have cost you that progress.
 
-[fridolin-k57129361]
-fridolin: Note: Save an attacked piece
+[fridolin-k1ac946f8]
+fridolin: Note: If the piece is attacked, it may move again.
 
 [fridolin-k141c693c]
 zeigt: Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
@@ -12513,8 +12517,8 @@ fridolin: Your queen is attacked. Where is it safe, even from D four, Knight F t
 zeigt: Here neither d4 nor Nf3 nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 fridolin: Here neither D four nor Knight F three nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 
-[fridolin-k4f97f6ba]
-fridolin: Note: Scandinavian recapture
+[fridolin-ke098e4e6]
+fridolin: Note: In the Scandinavian Defence the queen recaptures early. That is fine.
 
 [fridolin-kba01de1d]
 fridolin: Which move brings your king to safety?
@@ -12522,8 +12526,8 @@ fridolin: Which move brings your king to safety?
 [fridolin-k042e18d5]
 fridolin: Your king is behind its pawns. The same move also brings the rook closer to the action.
 
-[fridolin-k546a4d1f]
-fridolin: Note: Check the destination for attacks
+[fridolin-kbc4d07cb]
+fridolin: Note: First look whether the side you want to castle to is already under attack.
 
 [fridolin-kc28f09f9]
 zeigt: Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
@@ -12533,8 +12537,8 @@ fridolin: Place a knight so that it attacks two of the squares D four, E four, D
 zeigt: From here your knight covers two central squares. On a3 or h3 it would reach none of them.
 fridolin: From here your knight covers two central squares. On Ay three or H three it would reach none of them.
 
-[fridolin-kcb974601]
-fridolin: Note: An edge square can give a fork
+[fridolin-kcad5904e]
+fridolin: Note: On the edge a knight is good if it threatens something there.
 
 [fridolin-kd18c37d3]
 fridolin: Hardly any pieces are left. Bring your king forward.
@@ -12542,8 +12546,8 @@ fridolin: Hardly any pieces are left. Bring your king forward.
 [fridolin-k90a41617]
 fridolin: Your king now helps and can escort the pawn. Black has no pieces left to checkmate it.
 
-[fridolin-k7dde24ed]
-fridolin: Note: Beware of mate by heavy pieces
+[fridolin-k2fe4f6de]
+fridolin: Note: While queens or rooks are still on the board, watch out for mate.
 
 [fridolin-k7b3dd14d]
 fridolin: The king is on the edge. Checkmate it in one move.
@@ -12552,8 +12556,8 @@ fridolin: The king is on the edge. Checkmate it in one move.
 zeigt: The rook gives check along the eighth rank. Your king on g6 guards g7 and h7, so no escape square is left.
 fridolin: The rook gives check along the eighth rank. Your king on G six guards G seven and H seven, so no escape square is left.
 
-[fridolin-k70f3d366]
-fridolin: Note: Watch for stalemate
+[fridolin-k80a7e425]
+fridolin: Note: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [fridolin-kfb60625a]
 fridolin: Look at every check first. Which one is checkmate?
@@ -12562,8 +12566,8 @@ fridolin: Look at every check first. Which one is checkmate?
 zeigt: The queen captures on f7 with checkmate. The bishop on c4 protects it, so the king cannot take.
 fridolin: The queen captures on F seven with checkmate. The bishop on C four protects it, so the king cannot take.
 
-[fridolin-kcde337c1]
-fridolin: Note: A quiet move may win
+[fridolin-k70849587]
+fridolin: Note: Sometimes a very quiet move wins too.
 
 [fridolin-ke4c07571]
 zeigt: White captured on d5. Win the pawn back at once.
@@ -12573,8 +12577,8 @@ fridolin: White captured on D five. Win the pawn back at once.
 zeigt: Each side has lost a pawn, so material is level. Keep calculating: after Nc3 your queen must move again.
 fridolin: Each side has lost a pawn, so material is level. Keep calculating: after Knight C three your queen must move again.
 
-[fridolin-k162bc071]
-fridolin: Note: Watch for intermediate moves
+[fridolin-ka7f2fefe]
+fridolin: Note: A move in between can change the whole calculation.
 
 [fridolin-k16b3cd8b]
 fridolin: Which knight do you develop without putting it on the edge?
@@ -12582,8 +12586,8 @@ fridolin: Which knight do you develop without putting it on the edge?
 [fridolin-k8414f4e5]
 fridolin: Your knight is in play. It travels slowly, so an early start pays off.
 
-[fridolin-k3cf1e311]
-fridolin: Note: A bishop may have an urgent threat
+[fridolin-kd4bff7cd]
+fridolin: Note: If your bishop is threatening something, it may move first.
 
 [fridolin-kc5043fbd]
 fridolin: Your pawn is in the centre. Now develop a knight or bishop.
@@ -12591,8 +12595,8 @@ fridolin: Your pawn is in the centre. Now develop a knight or bishop.
 [fridolin-ka8ba4291]
 fridolin: One more piece is in play. Pawns can never go back, so every pawn move needs a good reason.
 
-[fridolin-kbc654a17]
-fridolin: Note: Gambits can justify them
+[fridolin-ka6728e9b]
+fridolin: Note: In some openings an early pawn move is part of the plan.
 
 [fridolin-k3aed898e]
 zeigt: Bring a piece into play. The pawns on f2, g2 and h2 stay put.
@@ -12601,8 +12605,8 @@ fridolin: Bring a piece into play. The pawns on F two, G two and H two stay put.
 [fridolin-kb4cab0ae]
 fridolin: Another piece helps out. The three pawns in front of your king stay together and leave no gap.
 
-[fridolin-kdc4d3231]
-fridolin: Note: Make an escape square if needed
+[fridolin-kb90766f4]
+fridolin: Note: Sometimes a small pawn move is needed as an escape square for the king.
 
 [fridolin-kef56ed23]
 fridolin: One piece still stands between your rooks. Move it off the back rank.
@@ -12610,8 +12614,8 @@ fridolin: One piece still stands between your rooks. Move it off the back rank.
 [fridolin-k2608865c]
 fridolin: Your rooks now protect each other. Either of them can take over a central file.
 
-[fridolin-kfaebf432]
-fridolin: Note: Answer immediate threats first
+[fridolin-k1d8ee592]
+fridolin: Note: If your opponent threatens something, deal with that first.
 
 [fridolin-k998f8a55]
 fridolin: Put your rook on a file with no pawns.
@@ -12619,8 +12623,8 @@ fridolin: Put your rook on a file with no pawns.
 [fridolin-k11d9ba66]
 fridolin: No pawn blocks the rook. It now reaches deep into the opponent’s position.
 
-[fridolin-keb17dba2]
-fridolin: Note: A half-open file may offer a target
+[fridolin-ka0956da8]
+fridolin: Note: A file with only an enemy pawn on it is good for the rook too.
 
 [fridolin-k63afc628]
 fridolin: You are a knight up. Exchange the rooks now.
@@ -12628,8 +12632,8 @@ fridolin: You are a knight up. Exchange the rooks now.
 [fridolin-kcf2c418a]
 fridolin: Black recaptures, the rooks are gone and your knight remains. The fewer pieces left, the more it counts.
 
-[fridolin-kd9af62de]
-fridolin: Note: Avoid exchanging into a draw
+[fridolin-k4a6ec846]
+fridolin: Note: Do not trade into an endgame that is only a draw.
 
 [fridolin-kae8a1f9e]
 zeigt: Place a knight so that it guards the h2 square.
@@ -12639,8 +12643,8 @@ fridolin: Place a knight so that it guards the H two square.
 zeigt: From f3 the knight guards h2. After you castle short, it protects your king there.
 fridolin: From F three the knight guards H two. After you castle short, it protects your king there.
 
-[fridolin-k377a1b67]
-fridolin: Note: A pinned knight may be unable to take
+[fridolin-k575f24df]
+fridolin: Note: If the knight is pinned, it does not really protect the pawn.
 
 [fridolin-ke1b896dd]
 fridolin: Your passed pawn is one square short. Take it home.
@@ -12648,8 +12652,8 @@ fridolin: Your passed pawn is one square short. Take it home.
 [fridolin-kcd1f2dc6]
 fridolin: Your pawn has promoted. The black king was too far away to stop it.
 
-[fridolin-kf335f781]
-fridolin: Note: Calculate blockades and races
+[fridolin-k8dd00d33]
+fridolin: Note: Count first whether your opponent is faster.
 
 [fridolin-ka42d2d00]
 zeigt: The pawn on b4 is heading for b1. Step into its square with your king.
@@ -12659,92 +12663,92 @@ fridolin: The pawn on B four is heading for B one. Step into its square with you
 zeigt: Your king is inside the square b4, e4, e1, b1. If the pawn runs, you catch it in time.
 fridolin: Your king is inside the square B four, E four, E one, B one. If the pawn runs, you catch it in time.
 
-[fridolin-k40a0837f]
-fridolin: Note: Account for double steps and obstacles
+[fridolin-k87434874]
+fridolin: Note: Watch whose move it is and whether the pawn can go two squares.
 
 [fridolin-kf99dd77e]
 fridolin: Check the opponent’s threat
 
-[fridolin-kd073b1bc]
-fridolin: A pin may stop it
+[fridolin-k3180080a]
+fridolin: Sometimes it only looks like an attack because the piece is pinned.
 
 [fridolin-k030e3131]
 fridolin: Check loose pieces
 
-[fridolin-k18343f9f]
-fridolin: An unprotected piece may still be safe
+[fridolin-k3e2ba235]
+fridolin: An undefended piece is not always in danger.
 
 [fridolin-k4deaccb8]
 fridolin: Check forcing moves first
 
-[fridolin-kdb44f243]
-fridolin: A quiet move may win
+[fridolin-k34dab309]
+fridolin: Sometimes a very quiet move wins too.
 
 [fridolin-ka888d853]
 fridolin: Castle early
 
-[fridolin-k1e8381a9]
-fridolin: Check the destination for attacks
+[fridolin-k94bb5d09]
+fridolin: First look whether the side you want to castle to is already under attack.
 
 [fridolin-k4a1d9b09]
 fridolin: Calculate the entire exchange
 
-[fridolin-kcb96cbe3]
-fridolin: Watch for intermediate moves
+[fridolin-k0929a064]
+fridolin: A move in between can change the whole calculation.
 
 [fridolin-kdef018d6]
 fridolin: Centralise knights
 
-[fridolin-k14098153]
-fridolin: An edge square can give a fork
+[fridolin-k9c7ad674]
+fridolin: On the edge a knight is good if it threatens something there.
 
 [fridolin-kf229fb51]
 fridolin: Keep the pawn shield
 
-[fridolin-k52db0607]
-fridolin: Make an escape square if needed
+[fridolin-kef2657e6]
+fridolin: Sometimes a small pawn move is needed as an escape square for the king.
 
 [fridolin-k2b9e26fc]
 fridolin: Activate the king in endings
 
-[fridolin-kf83bcb9b]
-fridolin: Beware of mate by heavy pieces
+[fridolin-kbc49fcdc]
+fridolin: While queens or rooks are still on the board, watch out for mate.
 
 [fridolin-k4eb17763]
 fridolin: Use the square rule
 
-[fridolin-kccdd9125]
-fridolin: Account for double steps and obstacles
+[fridolin-kb0cf66c6]
+fridolin: Watch whose move it is and whether the pawn can go two squares.
 
 [fridolin-k874a7dbd]
 fridolin: Drive the king to the edge
 
-[fridolin-k43bb8c84]
-fridolin: Watch for stalemate
+[fridolin-k6a208ab7]
+fridolin: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [fridolin-k588ed1c7]
 fridolin: Use open files for rooks
 
-[fridolin-kf4a50370]
-fridolin: A half-open file may offer a target
+[fridolin-k54f4129a]
+fridolin: A file with only an enemy pawn on it is good for the rook too.
 
 [fridolin-kb92225b1]
 fridolin: Advance passed pawns
 
-[fridolin-k257b2923]
-fridolin: Calculate blockades and races
+[fridolin-k83825271]
+fridolin: Count first whether your opponent is faster.
 
 [fridolin-k8b008725]
 fridolin: Control the centre
 
-[fridolin-k652f6af1]
-fridolin: Pressure from afar counts
+[fridolin-k8b96c8ea]
+fridolin: Pieces can press on the centre from far away too.
 
 [fridolin-kd2e69f8c]
 fridolin: Simplify when ahead
 
-[fridolin-k57cbc0ac]
-fridolin: Avoid exchanging into a draw
+[fridolin-ke90a4e30]
+fridolin: Do not trade into an endgame that is only a draw.
 
 [fridolin-k4cec12b0]
 fridolin: Time pressure
@@ -13101,9 +13105,9 @@ fridolin: Italian: Italian masters of the 16th and 17th centuries – above all 
 zeigt: Giuoco Piano is Italian for “quiet game”. The especially quiet form with d3 (as here) is called Giuoco Pianissimo – “very quiet game”.
 fridolin: Giuoco Piano is Italian for “quiet game”. The especially quiet form with D three (as here) is called Giuoco Pianissimo – “very quiet game”.
 
-[fridolin-k0dda5541]
-zeigt: Black: The reply 3…Bc5 has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after 1.e4 e5 is “Open Games”.
-fridolin: Black: The reply Bishop C five has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after E four E five is “Open Games”.
+[fridolin-k08252b1a]
+zeigt: Black: 3…Bc5 is called the Giuoco Piano; if Black plays 3…Nf6 instead, it is the Two Knights Defence. The collective term for all games after 1.e4 e5 is “Open Games”.
+fridolin: Black: Bishop C five is called the Giuoco Piano; if Black plays Knight F six instead, it is the Two Knights Defence. The collective term for all games after E four E five is “Open Games”.
 
 [fridolin-k23377bbd]
 fridolin: Gambit comes from the Italian “gambetto” – tripping someone up. It means: you offer material to get something else (time, centre, attack).
@@ -13194,9 +13198,9 @@ irina: White recaptures. The knight stands strongly in the centre.
 zeigt: Development with an attack on e4 – White has to defend the pawn.
 irina: Development with an attack on E four – White has to defend the pawn.
 
-[irina-k0c22c938]
-zeigt: White defends e4 and develops at the same time. White already has four pieces in the centre.
-irina: White defends E four and develops at the same time. White already has four pieces in the centre.
+[irina-ke989a1ff]
+zeigt: White defends e4 and develops at the same time. White now has both knights in play, Black only one.
+irina: White defends E four and develops at the same time. White now has both knights in play, Black only one.
 
 [irina-k972e1756]
 zeigt: The famous Najdorf move. It takes the b5 square away from knight and bishop, prepares …b5 (counter-attack on the queenside) and leaves open whether …e5 or …e6 comes later.
@@ -13210,9 +13214,9 @@ irina: English Attack: the bishop defends D four. The plan is F three, Queen D t
 zeigt: Black drives the knight away with tempo and gains space. The price: the d5 square becomes a hole and the d6 pawn backward. That is the basic conflict of this line.
 irina: Black drives the knight away with tempo and gains space. The price: the D five square becomes a hole and the D six pawn backward. That is the basic conflict of this line.
 
-[irina-kdaec5b9e]
-zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 it would simply be captured.)
-irina: The knight retreats. On B three it is safe and controls C five and D four. (On F five it would simply be captured.)
+[irina-k15b275f9]
+zeigt: The knight retreats. On b3 it is safe and controls c5 and d4. (On f5 the c8 bishop would trade it off.)
+irina: The knight retreats. On B three it is safe and controls C five and D four. (On F five the C eight bishop would trade it off.)
 
 [irina-k6e711bb0]
 zeigt: Black develops the bishop exactly where it guards the hole on d5. Remember: whoever controls d5 controls this line.
@@ -13225,9 +13229,9 @@ irina: A versatile move: supports E four, prevents Knight G four (attacking the 
 [irina-k00cb0571]
 irina: Development and preparation for castling.
 
-[irina-k281e0e06]
-zeigt: The queen connects the pieces, prepares long castling and can later put on pressure with Bh6.
-irina: The queen connects the pieces, prepares long castling and can later put on pressure with Bishop H six.
+[irina-k7c7609f1]
+zeigt: The queen protects the e3 bishop and clears the way for long castling.
+irina: The queen protects the E three bishop and clears the way for long castling.
 
 [irina-ke656698f]
 irina: The black king goes to safety – on the kingside.
@@ -13361,9 +13365,9 @@ irina: The rook goes to the e-file: it supports E four and the later D four push
 zeigt: An important prophylactic move: Black creates the retreat square a7 for the c5 bishop. Without a6, White could drive the bishop away with b4 or d4 and gain tempo.
 irina: An important prophylactic move: Black creates the retreat square Ay seven for the C five bishop. Without Ay six, White could drive the bishop away with B four or D four and gain tempo.
 
-[irina-kd479646e]
-zeigt: White too withdraws his bishop as a precaution. On b3 it is safe from …d5 and …Na5, but still aims at f7.
-irina: White too withdraws his bishop as a precaution. On B three it is safe from D five and Knight Ay five, but still aims at F seven.
+[irina-k1b13266e]
+zeigt: White too withdraws his bishop as a precaution. On b3 it still aims at f7. If …Na5 comes, c3 has left it the c2 square.
+irina: White too withdraws his bishop as a precaution. On B three it still aims at F seven. If Knight Ay five comes, C three has left it the C two square.
 
 [irina-k24af155f]
 zeigt: The bishop gets out of the line of fire of d4 and b4 but stays on its diagonal towards f2. Very typical: bishop on b3 against bishop on a7.
@@ -13393,9 +13397,9 @@ irina: Black declines and supports D five firmly. Drawback: the C eight bishop i
 zeigt: White increases the pressure on d5.
 irina: White increases the pressure on D five.
 
-[irina-kac5e2947]
-zeigt: Black defends d5 a second time and develops at the same time.
-irina: Black defends D five a second time and develops at the same time.
+[irina-kbfd3e9e3]
+zeigt: Black defends d5 once more and develops at the same time.
+irina: Black defends D five once more and develops at the same time.
 
 [irina-k6d00d2db]
 zeigt: The bishop pins the f6 knight to the queen. So the knight only defends d5 to a limited extent – indirect pressure on d5.
@@ -13415,8 +13419,9 @@ irina: Development, control of E five.
 [irina-kae3730d8]
 irina: Black puts the question to the bishop: trade or retreat? At the same time the king gets an escape square against later back-rank mates.
 
-[irina-kf384199f]
-irina: White maintains the pin.
+[irina-k551f8708]
+zeigt: White keeps the bishop and the pressure on f6.
+irina: White keeps the bishop and the pressure on F six.
 
 [irina-k1a5f1e9a]
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
@@ -13698,8 +13703,8 @@ irina: Exposed king
 [irina-ke612133b]
 irina: Opening plan
 
-[irina-k89fcf0b4]
-irina: Rook ending
+[irina-k1a32fa06]
+irina: Rook and passed pawn
 
 [irina-k2a10f191]
 irina: Sacrifice
@@ -13731,8 +13736,8 @@ irina: Decide in your head first. Which minor piece do you develop without putti
 [irina-k764103fc]
 irina: Your piece is in play. At a tournament board you must move a piece you touch, so decide before you reach for it.
 
-[irina-kee5ecda3]
-irina: Note: Announce adjustments first
+[irina-k17386900]
+irina: Note: If you only want to adjust a piece, say so first.
 
 [irina-k897c33a1]
 zeigt: The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
@@ -13742,8 +13747,8 @@ irina: The white knight attacks E five. Defend the pawn or attack E four without
 zeigt: You saw the threat to e5. Your move defends the pawn or attacks e4 in return.
 irina: You saw the threat to E five. Your move defends the pawn or attacks E four in return.
 
-[irina-k66cf548a]
-irina: Note: A pin may stop it
+[irina-k6f0febf8]
+irina: Note: Sometimes it only looks like an attack because the piece is pinned.
 
 [irina-k35864308]
 zeigt: Your queen attacks e5, f7 and h7. Which pawn is undefended?
@@ -13753,8 +13758,8 @@ irina: Your queen attacks E five, F seven and H seven. Which pawn is undefended?
 zeigt: Nobody defends the e5 pawn. Your queen wins it and gives check at the same time.
 irina: Nobody defends the E five pawn. Your queen wins it and gives check at the same time.
 
-[irina-k7835b32d]
-irina: Note: An unprotected piece may still be safe
+[irina-k757fcec7]
+irina: Note: An undefended piece is not always in danger.
 
 [irina-k9a2adbbe]
 zeigt: Attack the pawn on d5 with one of your own pawns.
@@ -13764,8 +13769,8 @@ irina: Attack the pawn on D five with one of your own pawns.
 zeigt: Your pawn attacks d5. Black now has to deal with the centre.
 irina: Your pawn attacks D five. Black now has to deal with the centre.
 
-[irina-k0285114f]
-irina: Note: Pressure from afar counts
+[irina-ka42aff08]
+irina: Note: Pieces can press on the centre from far away too.
 
 [irina-k8a92c654]
 irina: Bring another minor piece into play towards the centre.
@@ -13773,8 +13778,8 @@ irina: Bring another minor piece into play towards the centre.
 [irina-ke592084f]
 irina: Two of your pieces are now in play. An attack with a single piece is easy to fend off.
 
-[irina-kcd1614d1]
-irina: Note: Take a clear win
+[irina-k7ae5619e]
+irina: Note: If you can win something right away, do it.
 
 [irina-k06d6a910]
 zeigt: Your knight already stands well on f3. Develop another minor piece towards the centre.
@@ -13783,8 +13788,8 @@ irina: Your knight already stands well on F three. Develop another minor piece t
 [irina-kd13327af]
 irina: Two pieces are developed now. A second knight move would have cost you that progress.
 
-[irina-ka3a9fd99]
-irina: Note: Save an attacked piece
+[irina-k7496eac0]
+irina: Note: If the piece is attacked, it may move again.
 
 [irina-k7befdfc4]
 zeigt: Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
@@ -13794,8 +13799,8 @@ irina: Your queen is attacked. Where is it safe, even from D four, Knight F thre
 zeigt: Here neither d4 nor Nf3 nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 irina: Here neither D four nor Knight F three nor a bishop hits your queen. If it had to run again, you would lose a move for development.
 
-[irina-kfd81e4b2]
-irina: Note: Scandinavian recapture
+[irina-k17708b4e]
+irina: Note: In the Scandinavian Defence the queen recaptures early. That is fine.
 
 [irina-ka69ff4e5]
 irina: Which move brings your king to safety?
@@ -13803,8 +13808,8 @@ irina: Which move brings your king to safety?
 [irina-kdcc2d0fd]
 irina: Your king is behind its pawns. The same move also brings the rook closer to the action.
 
-[irina-k7a8ec377]
-irina: Note: Check the destination for attacks
+[irina-k9b7eac83]
+irina: Note: First look whether the side you want to castle to is already under attack.
 
 [irina-kd5c35cc1]
 zeigt: Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
@@ -13814,8 +13819,8 @@ irina: Place a knight so that it attacks two of the squares D four, E four, D fi
 zeigt: From here your knight covers two central squares. On a3 or h3 it would reach none of them.
 irina: From here your knight covers two central squares. On Ay three or H three it would reach none of them.
 
-[irina-kf5f1b439]
-irina: Note: An edge square can give a fork
+[irina-kba238e16]
+irina: Note: On the edge a knight is good if it threatens something there.
 
 [irina-k68a7581b]
 irina: Hardly any pieces are left. Bring your king forward.
@@ -13823,8 +13828,8 @@ irina: Hardly any pieces are left. Bring your king forward.
 [irina-k1809256f]
 irina: Your king now helps and can escort the pawn. Black has no pieces left to checkmate it.
 
-[irina-k8628da55]
-irina: Note: Beware of mate by heavy pieces
+[irina-k9786a5a6]
+irina: Note: While queens or rooks are still on the board, watch out for mate.
 
 [irina-kf1f700a5]
 irina: The king is on the edge. Checkmate it in one move.
@@ -13833,8 +13838,8 @@ irina: The king is on the edge. Checkmate it in one move.
 zeigt: The rook gives check along the eighth rank. Your king on g6 guards g7 and h7, so no escape square is left.
 irina: The rook gives check along the eighth rank. Your king on G six guards G seven and H seven, so no escape square is left.
 
-[irina-k7bf62e9e]
-irina: Note: Watch for stalemate
+[irina-kcdb533cd]
+irina: Note: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [irina-k5ad0c702]
 irina: Look at every check first. Which one is checkmate?
@@ -13843,8 +13848,8 @@ irina: Look at every check first. Which one is checkmate?
 zeigt: The queen captures on f7 with checkmate. The bishop on c4 protects it, so the king cannot take.
 irina: The queen captures on F seven with checkmate. The bishop on C four protects it, so the king cannot take.
 
-[irina-k3900eb39]
-irina: Note: A quiet move may win
+[irina-kadeb4b8f]
+irina: Note: Sometimes a very quiet move wins too.
 
 [irina-kff31f6e9]
 zeigt: White captured on d5. Win the pawn back at once.
@@ -13854,8 +13859,8 @@ irina: White captured on D five. Win the pawn back at once.
 zeigt: Each side has lost a pawn, so material is level. Keep calculating: after Nc3 your queen must move again.
 irina: Each side has lost a pawn, so material is level. Keep calculating: after Knight C three your queen must move again.
 
-[irina-k1a4cb579]
-irina: Note: Watch for intermediate moves
+[irina-k03bf3e76]
+irina: Note: A move in between can change the whole calculation.
 
 [irina-k8cb3ca13]
 irina: Which knight do you develop without putting it on the edge?
@@ -13863,8 +13868,8 @@ irina: Which knight do you develop without putting it on the edge?
 [irina-kb4a0a35d]
 irina: Your knight is in play. It travels slowly, so an early start pays off.
 
-[irina-k059de8e9]
-irina: Note: A bishop may have an urgent threat
+[irina-ka2accbc5]
+irina: Note: If your bishop is threatening something, it may move first.
 
 [irina-k74baf545]
 irina: Your pawn is in the centre. Now develop a knight or bishop.
@@ -13872,8 +13877,8 @@ irina: Your pawn is in the centre. Now develop a knight or bishop.
 [irina-k115739d9]
 irina: One more piece is in play. Pawns can never go back, so every pawn move needs a good reason.
 
-[irina-kbf6a87bf]
-irina: Note: Gambits can justify them
+[irina-k63b93943]
+irina: Note: In some openings an early pawn move is part of the plan.
 
 [irina-k799830b6]
 zeigt: Bring a piece into play. The pawns on f2, g2 and h2 stay put.
@@ -13882,8 +13887,8 @@ irina: Bring a piece into play. The pawns on F two, G two and H two stay put.
 [irina-k99599b76]
 irina: Another piece helps out. The three pawns in front of your king stay together and leave no gap.
 
-[irina-kdee9ba39]
-irina: Note: Make an escape square if needed
+[irina-kf9f6c59c]
+irina: Note: Sometimes a small pawn move is needed as an escape square for the king.
 
 [irina-k2994be3b]
 irina: One piece still stands between your rooks. Move it off the back rank.
@@ -13891,8 +13896,8 @@ irina: One piece still stands between your rooks. Move it off the back rank.
 [irina-k6c00eb74]
 irina: Your rooks now protect each other. Either of them can take over a central file.
 
-[irina-kde0c124a]
-irina: Note: Answer immediate threats first
+[irina-k935aa89a]
+irina: Note: If your opponent threatens something, deal with that first.
 
 [irina-k4054499d]
 irina: Put your rook on a file with no pawns.
@@ -13900,8 +13905,8 @@ irina: Put your rook on a file with no pawns.
 [irina-k7263b4fe]
 irina: No pawn blocks the rook. It now reaches deep into the opponent’s position.
 
-[irina-ka87f4e7a]
-irina: Note: A half-open file may offer a target
+[irina-k255f01e0]
+irina: Note: A file with only an enemy pawn on it is good for the rook too.
 
 [irina-k97f18290]
 irina: You are a knight up. Exchange the rooks now.
@@ -13909,8 +13914,8 @@ irina: You are a knight up. Exchange the rooks now.
 [irina-kaccef992]
 irina: Black recaptures, the rooks are gone and your knight remains. The fewer pieces left, the more it counts.
 
-[irina-k3aebce06]
-irina: Note: Avoid exchanging into a draw
+[irina-k4be21c3e]
+irina: Note: Do not trade into an endgame that is only a draw.
 
 [irina-kc730ad56]
 zeigt: Place a knight so that it guards the h2 square.
@@ -13920,8 +13925,8 @@ irina: Place a knight so that it guards the H two square.
 zeigt: From f3 the knight guards h2. After you castle short, it protects your king there.
 irina: From F three the knight guards H two. After you castle short, it protects your king there.
 
-[irina-kda24a74f]
-irina: Note: A pinned knight may be unable to take
+[irina-k0bbc6777]
+irina: Note: If the knight is pinned, it does not really protect the pawn.
 
 [irina-ke6d9aad5]
 irina: Your passed pawn is one square short. Take it home.
@@ -13929,8 +13934,8 @@ irina: Your passed pawn is one square short. Take it home.
 [irina-k866cc2de]
 irina: Your pawn has promoted. The black king was too far away to stop it.
 
-[irina-kad47b639]
-irina: Note: Calculate blockades and races
+[irina-k08cbd96b]
+irina: Note: Count first whether your opponent is faster.
 
 [irina-ka2f7fff8]
 zeigt: The pawn on b4 is heading for b1. Step into its square with your king.
@@ -13940,92 +13945,92 @@ irina: The pawn on B four is heading for B one. Step into its square with your k
 zeigt: Your king is inside the square b4, e4, e1, b1. If the pawn runs, you catch it in time.
 irina: Your king is inside the square B four, E four, E one, B one. If the pawn runs, you catch it in time.
 
-[irina-k06798607]
-irina: Note: Account for double steps and obstacles
+[irina-k4e2ff5ac]
+irina: Note: Watch whose move it is and whether the pawn can go two squares.
 
 [irina-k97e498b6]
 irina: Check the opponent’s threat
 
-[irina-k33639644]
-irina: A pin may stop it
+[irina-kc31538e2]
+irina: Sometimes it only looks like an attack because the piece is pinned.
 
 [irina-k766c9369]
 irina: Check loose pieces
 
-[irina-kf28768a7]
-irina: An unprotected piece may still be safe
+[irina-k2051b23d]
+irina: An undefended piece is not always in danger.
 
 [irina-kdfd2ecc0]
 irina: Check forcing moves first
 
-[irina-k7f940e2b]
-irina: A quiet move may win
+[irina-k725acd41]
+irina: Sometimes a very quiet move wins too.
 
 [irina-kb4d5d19b]
 irina: Castle early
 
-[irina-ka6cc7ad1]
-irina: Check the destination for attacks
+[irina-k0dc1ead1]
+irina: First look whether the side you want to castle to is already under attack.
 
 [irina-kf96ca3b1]
 irina: Calculate the entire exchange
 
-[irina-k447bae5b]
-irina: Watch for intermediate moves
+[irina-k769fb36c]
+irina: A move in between can change the whole calculation.
 
 [irina-k19f930be]
 irina: Centralise knights
 
-[irina-k282130db]
-irina: An edge square can give a fork
+[irina-k0743ad4c]
+irina: On the edge a knight is good if it threatens something there.
 
 [irina-k27cafd89]
 irina: Keep the pawn shield
 
-[irina-k9a37cadf]
-irina: Make an escape square if needed
+[irina-k8f8ea1be]
+irina: Sometimes a small pawn move is needed as an escape square for the king.
 
 [irina-keb1cdaf4]
 irina: Activate the king in endings
 
-[irina-k5c408713]
-irina: Beware of mate by heavy pieces
+[irina-k020cf714]
+irina: While queens or rooks are still on the board, watch out for mate.
 
 [irina-k0374756b]
 irina: Use the square rule
 
-[irina-k7cd008bd]
-irina: Account for double steps and obstacles
+[irina-k1f20aaae]
+irina: Watch whose move it is and whether the pawn can go two squares.
 
 [irina-k26990325]
 irina: Drive the king to the edge
 
-[irina-kdf069d8c]
-irina: Watch for stalemate
+[irina-k639a354f]
+irina: Before the last move, watch out for stalemate. Mate always needs a check.
 
 [irina-k4d2b99ff]
 irina: Use open files for rooks
 
-[irina-kd406d398]
-irina: A half-open file may offer a target
+[irina-ke396eaa2]
+irina: A file with only an enemy pawn on it is good for the rook too.
 
 [irina-kb5d26749]
 irina: Advance passed pawns
 
-[irina-k03f7a1ab]
-irina: Calculate blockades and races
+[irina-k905e4a39]
+irina: Count first whether your opponent is faster.
 
 [irina-k84d0be3d]
 irina: Control the centre
 
-[irina-k03de9479]
-irina: Pressure from afar counts
+[irina-k8c701d72]
+irina: Pieces can press on the centre from far away too.
 
 [irina-kca1bf2b4]
 irina: Simplify when ahead
 
-[irina-ke0bac5e4]
-irina: Avoid exchanging into a draw
+[irina-kce212b18]
+irina: Do not trade into an endgame that is only a draw.
 
 [irina-k9e1264f8]
 irina: Time pressure
@@ -14366,9 +14371,9 @@ irina: Italian: Italian masters of the 16th and 17th centuries – above all Gio
 zeigt: Giuoco Piano is Italian for “quiet game”. The especially quiet form with d3 (as here) is called Giuoco Pianissimo – “very quiet game”.
 irina: Giuoco Piano is Italian for “quiet game”. The especially quiet form with D three (as here) is called Giuoco Pianissimo – “very quiet game”.
 
-[irina-k476b1f29]
-zeigt: Black: The reply 3…Bc5 has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after 1.e4 e5 is “Open Games”.
-irina: Black: The reply Bishop C five has no name of its own. It is simply the classical reply within the Italian Game. The collective term for all games after E four E five is “Open Games”.
+[irina-k9e3bea02]
+zeigt: Black: 3…Bc5 is called the Giuoco Piano; if Black plays 3…Nf6 instead, it is the Two Knights Defence. The collective term for all games after 1.e4 e5 is “Open Games”.
+irina: Black: Bishop C five is called the Giuoco Piano; if Black plays Knight F six instead, it is the Two Knights Defence. The collective term for all games after E four E five is “Open Games”.
 
 [irina-k5de613e5]
 irina: Gambit comes from the Italian “gambetto” – tripping someone up. It means: you offer material to get something else (time, centre, attack).

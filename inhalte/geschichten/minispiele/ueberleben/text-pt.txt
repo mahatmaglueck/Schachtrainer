@@ -2,31 +2,31 @@ TITEL
 Sobreviver
 
 ORT
-Caverna no sopé das Montanhas Nebulosas
+Caverna ao pé das Montanhas Nebulosas
 
 GEGNER ZUR BEGRÜSSUNG
-A tua sombra não diz nada. Só arruma as peças.
+Sua sombra não diz nada. Só arruma as peças.
 
 EINLEITUNG
-Na caverna, a água pinga para uma taça. Ao lado do tabuleiro está um cavalo. Estendes a mão para ele. A tua sombra também. Só que, do lado dela, o cavalo já está no lugar.
+Na caverna, a água pinga numa tigela. Ao lado do tabuleiro está um cavalo. Você estende a mão para ele. Sua sombra também. Só que, do lado dela, o cavalo já está no lugar.
 
-Contas as gotas. À décima quinta, a taça soa de repente como um pequeno sino.
+Você conta as gotas. Na décima quinta, a tigela soa de repente como um pequeno sino.
 
 AUFTRAG
-Falta-te um cavalo. Aguenta 15 lances teus sem levar mate.
+Falta um cavalo a você. Aguente 15 lances seus sem levar mate.
 
 REGEL
-Falta-te um cavalo. Aguenta 15 lances teus sem levar mate – e passaste.
+Falta um cavalo a você. Aguente 15 lances seus sem levar mate – e você passou.
 
 TIPP
-Antes de cada lance, vê onde a tua sombra poderá dar xeque a seguir.
+Antes de cada lance, veja onde a sua sombra pode dar xeque a seguir.
 
 WEITERE TIPPS
 Defender significa: rei em segurança, peças protegidas, sem buracos.
 
-Troca sempre que possível – cada peça trocada tira força ao ataque.
+Troque sempre que possível – cada peça trocada tira força do ataque.
 
-Depois de cada lance do adversário pergunta: o que ameaça agora?
+Depois de cada lance do adversário, pergunte: o que ele ameaça agora?
 
 LERNZIEL
-Defender, detetar ameaças
+Defender, perceber ameaças

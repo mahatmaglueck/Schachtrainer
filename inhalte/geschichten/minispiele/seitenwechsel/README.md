@@ -32,7 +32,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 2 von 2 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#mini-tausch) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 2 von 2 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#mini-tausch) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 2 von 2 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#mini-tausch) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 2 von 2 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#mini-tausch) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 1 von 2 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#mini-tausch) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 2 von 2 | [Stimmen Russisch](../../../../stimmen/ru/README.md#mini-tausch) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 2 von 2 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#mini-tausch) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

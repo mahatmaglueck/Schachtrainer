@@ -911,7 +911,7 @@ erzaehler: brontola Gustav il cieco.
 gustav: Prima voglio vedere come muovi.
 
 [pro2-1]
-erzaehler: Muovi il pedone di re di due case – da E due to E quattro. Tocca il pezzo, poi la casa di arrivo. Oppure trascinalo col dito.
+erzaehler: Muovi il pedone di re di due case – da E due a E quattro. Tocca il pezzo, poi la casa di arrivo. Oppure trascinalo col dito.
 
 [pro5-1]
 gustav: Hai già giocato da qualche parte?

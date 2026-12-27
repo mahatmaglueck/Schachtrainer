@@ -2,10 +2,10 @@ TITEL
 Oito contra um
 
 GEGNER ZUR BEGRÜSSUNG
-Uma torre contra oito? A um cavaleiro chega!
+Uma torre contra oito? Para um cavaleiro, basta!
 
 REGEL
-Leva um dos teus oito peões à última fila. A torre quer capturá-los a todos antes.
+Leve um dos seus oito peões até a última fila. A torre quer capturar todos antes.
 
 TIPP
 A torre não pode capturar sem mais peões que se defendem.

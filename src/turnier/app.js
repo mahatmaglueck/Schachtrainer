@@ -32,7 +32,7 @@ async function request(op,body={}){
   const headers={'Content-Type':'application/json','X-Tournament':'1'};
   if(!cfg.guest)headers.requesttoken=cfg.rt;
   const r=await fetch(cfg.api,{method:'POST',headers,credentials:cfg.guest?'omit':'same-origin',
-    body:JSON.stringify({op,v:T?.v,room,token:op==='join'?pass:op==='relogin'?login:token,...body}),cache:'no-store',signal:AbortSignal.timeout(9000)});
+    body:JSON.stringify({op,v:T?.v,room,token:op==='join'?pass:op==='relogin'?login:token,...body}),cache:'no-store',signal:AbortSignal.timeout?.(9000)});
   const data=await r.json();
   if(!r.ok)throw Object.assign(new Error(data.error||'offline'),{status:r.status});
   return data;

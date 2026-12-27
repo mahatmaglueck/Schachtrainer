@@ -84,7 +84,7 @@ function artRule(i) {
   return artRow([, t.fen, t.moves]);
 }
 // Eine Kachel hat höchstens zwei Zeilen. tk und k sind Kurzfassungen von Titel und Angabe, der volle Text steht auf der Seite dahinter.
-const tdKurz = s => String(s ?? '').replace(/(?<=\S)\s*[(（][^()（）]*[)）]$/, '');
+const tdKurz = s => String(s ?? '').replace(/(\S)\s*[(（][^()（）]*[)）]$/, '$1');
 function tdCard(x) {
   const r = tdKurz(x.k || x.r);
   return `<li><button type="button" class="tdCard${x.done ? ' done' : ''}" data-td="${esc(x.id)}"${x.attr ? ' ' + x.attr : ''}${x.off ? ' disabled' : ''}>${tdArt(x.art)}${x.done ? `<span class="tdDone">${icon('check')}</span>` : ''}<span class="tdtx"><b>${esc(tdKurz(x.tk || x.t))}</b>${r ? `<small${x.hot ? ' class="hot"' : ''}>${esc(r)}</small>` : ''}</span></button></li>`;

@@ -40,7 +40,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 8 von 8 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#putz) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 8 von 8 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#putz) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 8 von 8 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#putz) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 8 von 8 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#putz) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 0 von 8 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#putz) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 8 von 8 | [Stimmen Russisch](../../../../stimmen/ru/README.md#putz) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 8 von 8 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#putz) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

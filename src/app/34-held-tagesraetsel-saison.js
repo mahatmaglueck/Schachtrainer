@@ -52,10 +52,8 @@ async function soDone(ok) {
   if (p.daily) {
     const ms = TC.t0 ? Date.now() - TC.t0 : 0;
     try {
-      const r = await api('/api/daily', {
-        method: 'POST',
-        body: JSON.stringify({ ok, ms, help: !!(TC.help || TC.hinted) }),
-      });
+      // Der Tag geht mit: Kommt das Ergebnis erst morgen an, zählt es nicht für das nächste Rätsel.
+      const r = (await nrPost('/api/daily', { ok, ms, help: !!(TC.help || TC.hinted), date: p.daily })) || {};
       if (!r.already)
         hjToast(
           ok
@@ -80,7 +78,7 @@ async function soDone(ok) {
   }
   if (p.share) {
     try {
-      await api('/api/inbox/' + p.share + '/result', { method: 'POST', body: JSON.stringify({ ok }) });
+      await nrPost('/api/inbox/' + p.share + '/result', { ok });
     } catch (e) {
       stErr(e);
     }

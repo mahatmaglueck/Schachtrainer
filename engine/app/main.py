@@ -955,7 +955,7 @@ def _flatten(msgs, system):
 
 
 # Sprachen der App, wie AILN in src/app/01-sprachen.js
-AI_LANGS = {"en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pt": "Portugiesisch", "zh": "Chinesisch", "ru": "Russisch",
+AI_LANGS = {"en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pt": "Portugiesisch (Brasilien)", "zh": "Chinesisch", "ru": "Russisch",
             "nl": "Niederländisch", "it": "Italienisch", "pl": "Polnisch", "ja": "Japanisch"}
 
 

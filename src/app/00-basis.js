@@ -94,7 +94,10 @@ if (window.__NC) {
   const s0 = ls.set;
   let tq = {},
     tt = 0;
+  // Hat sich in einem anderen Tab ein anderes Konto angemeldet, schreibt dieser Tab nichts mehr in dessen Stand.
+  const mine = () => !window.__NC.uid || ls.get('ot-konto') === window.__NC.uid;
   ls.set = (k, v) => {
+    if (!mine()) return;
     s0(k, v);
     if (UIK[k]) {
       tq[UIK[k]] = String(v);

@@ -231,12 +231,32 @@ const VL_L =
     .sort((a, b) => b.length - a.length)
     .join('|') +
   ')';
-const VL_ZUG = new RegExp(`O-O(-O)?[+#]?|(?<!\\w)${VL_L}?[a-h]?[1-8]?x?[a-h][1-8](=${VL_L})?[+#]?|\\d+`, 'g');
+// Safari vor iOS 16.4 kennt keinen Rückblick in Suchmustern und startet damit die ganze App nicht. Was davorsteht, prüft deshalb der Code.
+const VL_FELD = `${VL_L}?[a-h]?[1-8]?x?[a-h][1-8]`,
+  VL_ZUG = new RegExp(`O-O(?:-O)?[+#]?|(${VL_FELD}(?:=${VL_L})?[+#]?)|\\d+`, 'g');
+// Züge und Zahlen werden zur Lücke. Ein Zug mitten in einem Wort ist keiner, dort zählen nur die Ziffern.
+function vlLuecken(t) {
+  let out = '',
+    at = 0,
+    m;
+  VL_ZUG.lastIndex = 0;
+  while ((m = VL_ZUG.exec(t))) {
+    let s = m[0];
+    if (m[1] && /\w/.test(t[m.index - 1] || ' ')) s = /^\d*/.exec(t.slice(m.index))[0];
+    if (!s) {
+      VL_ZUG.lastIndex = m.index + 1;
+      continue;
+    }
+    out += t.slice(at, m.index) + '#';
+    at = VL_ZUG.lastIndex = m.index + s.length;
+  }
+  return out + t.slice(at);
+}
 // Chinesisch und Japanisch schreiben nach dem Punkt kein Leerzeichen.
 const VL_ENG = LANG === 'zh' || LANG === 'ja',
   vlDicht = t => {
     t = t.replace(/[\s·]+/g, ' ').trim();
-    return VL_ENG ? t.replace(/(?<=[。！？…]) /g, '') : t;
+    return VL_ENG ? t.replace(/([。！？…]) /g, '$1') : t;
   };
 // Texte, in deren Lücken Wörter stehen: Figuren, Namen, Eröffnungen. Auf Deutsch stehen dafür feste Muster in vlNorm.
 const VL_LUECKE =
@@ -255,7 +275,7 @@ function vlNorm(t) {
   // Ohne Leerzeichen lässt sich nicht erkennen, wo ein Name aufhört. Einzelne Zeichen sind dort zu häufig, um Namen zu sein.
   for (const n of CHARS.flatMap(c => [c.n, TRX.raw.get(c.n) || c.n]).sort((a, b) => b.length - a.length))
     if (!VL_ENG || n.length > 1)
-      t = t.replace(new RegExp(VL_ENG ? vlEsc(n) : '(?<!\\p{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '#');
+      t = VL_ENG ? t.split(n).join('#') : t.replace(new RegExp('(^|\\P{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '$1#');
   t = t
     .replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./, '$1: #.')
     .replace(/(die Hauptvariante) [^.]+\./, '$1 #.')
@@ -265,8 +285,7 @@ function vlNorm(t) {
     .replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/, '$1 # $2')
     .replace(/(Denk an deine Partie gegen|Denken Sie an Ihre Partie gegen) .+?\.(?=\s|$)/, '$1 #.');
   return vlDicht(
-    t
-      .replace(VL_ZUG, '#')
+    vlLuecken(t)
       .replace(/[\s·]+/g, ' ')
       .replace(/#(?:\.|…) ?#/g, '#'),
   );
@@ -332,10 +351,31 @@ function vlTeile(t) {
   }
   return out;
 }
-const VL_SATZ = new RegExp(
-  `(?<=[.!?…])(?<!(?:^|[\\s：（])\\d+[.…](?=\\s+(?:O-O|${VL_L}?[a-h]?[1-8]?x?[a-h][1-8])))\\s+|\\n|\\s·\\s` +
-    (VL_ENG ? '|(?<=[。！？])\\s*(?![」』）])' : ''),
-);
+const VL_NUMMER = /(?:^|[\s：（])\d+[.…]$/,
+  VL_NACHZUG = new RegExp(`^\\s+(?:O-O|${VL_FELD})`);
+// Wo an Stelle q ein Satz endet: Länge der Lücke bis zum nächsten, sonst -1. „1. e4“ ist kein Satzende.
+function vlEnde(t, q) {
+  const vor = t[q - 1] || '',
+    leer = /^\s*/.exec(t.slice(q))[0].length;
+  if (leer && /[.!?…]/.test(vor) && !(VL_NUMMER.test(t.slice(0, q)) && VL_NACHZUG.test(t.slice(q)))) return leer;
+  if (t[q] === '\n') return 1;
+  if (/^\s·\s/.test(t.slice(q, q + 3))) return 3;
+  if (!VL_ENG || !/[。！？]/.test(vor)) return -1;
+  return /[」』）]/.test(t[q + leer] || '') ? leer - 1 : leer;
+}
+function vlSaetze(t) {
+  const out = [];
+  let von = 0;
+  for (let q = 0; q < t.length;) {
+    const n = vlEnde(t, q);
+    if (n < 0 || q + n === von) q++;
+    else {
+      out.push(t.slice(von, q));
+      von = q += n;
+    }
+  }
+  return [...out, t.slice(von)];
+}
 // Den Namen des Spielers kennt keine Aufnahme, er fällt samt Komma weg. Anders als im Deutschen steht er oft am Satzanfang.
 function vlOhne(t, name) {
   const n = vlEsc(name);
@@ -352,8 +392,7 @@ const vlHas = (who, t) => [vlGenau(who, t), vlKey(who, t)].find(k => VL_FILES[k]
 // Mit miss sammelt die Suche statt dessen alle Sätze ohne Aufnahme (tests/stimmen-waechter.cjs).
 function vlFind(who, t, miss) {
   const me = hjName(),
-    L = t
-      .split(VL_SATZ)
+    L = vlSaetze(t)
       .map(x => x.trim())
       .filter(Boolean),
     out = [];

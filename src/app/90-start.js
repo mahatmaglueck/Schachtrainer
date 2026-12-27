@@ -347,7 +347,8 @@ if (window.__NC) {
     b.id = 'zflip2';
     b.setAttribute('aria-label', T('menu.flip'));
     b.title = T('menu.flip');
-    b.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg>';
+    b.innerHTML =
+      '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg>';
     b.onclick = () => $('zflip').click();
     zn.appendChild(b);
   }

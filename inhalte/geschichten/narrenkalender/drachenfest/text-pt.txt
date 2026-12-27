@@ -1,49 +1,49 @@
 TITEL
-Festa dos papagaios de papel
+Festa das pipas
 
 --------------- ABSCHNITT 1 ---------------
 
 TITEL
-O fio partido
+A linha arrebentada
 
 GESCHICHTE
 O vento de outono varre folhas amarelas pelo longo caminho. O Fridolin segura o monóculo e lê o jornal enquanto anda.
 
-«Edição especial», murmura ele. «Na festa dos papagaios partiu-se um fio. O papagaio do presidente da câmara sobrevoou três aldeias e foi visto pela última vez no topo de uma torre. A lição: tudo depende do fio.»
+«Edição especial», murmura ele. «Na festa das pipas arrebentou uma linha. A pipa do prefeito sobrevoou três aldeias e foi vista pela última vez no alto de uma torre. A lição: tudo depende da linha.»
 
-«E aqui uma adivinha», diz ele. «Só ando na diagonal e vejo toda a vida uma única cor. O meu irmão só vê a outra. Quem sou eu?» Dobra o jornal. «Saberá a solução depois do trabalho.»
+«E aqui uma adivinha», diz ele. «Só ando na diagonal e vejo a vida inteira uma única cor. Meu irmão só vê a outra. Quem sou eu?» Ele dobra o jornal. «O senhor saberá a solução depois do trabalho.»
 
 AUFTRAG
-Uma peça cravada fica presa como um papagaio ao fio. Encontre duas cravadas.
+Uma peça cravada fica presa como uma pipa na linha. Encontre duas cravadas.
 
 KNOPF
 Resolver dois desafios
 
 DANACH
-O Fridolin acena. «Correto. É o bispo. Na diagonal certa, é ele que segura o fio.»
+O Fridolin acena com a cabeça. «Correto. É o bispo. Na diagonal certa, é ele que segura a linha.»
 
 --------------- ABSCHNITT 2 ---------------
 
 TITEL
-O papagaio vermelho
+A pipa vermelha
 
 GESCHICHTE
-Na colina, a Vera lança um papagaio vermelho. Não tem pressa. «O vento aguenta a tarde toda», diz ela. «Jogamos até ele parar?»
+Na colina, a Vera empina uma pipa vermelha. Ela não tem pressa. «O vento aguenta a tarde toda», diz ela. «Jogamos até ele parar?»
 
 AUFTRAG
-Jogue pelo menos 25 lances contra a Vera. Segure a sua posição com firmeza, como o fio de um papagaio. O resultado é secundário.
+Jogue pelo menos 25 lances contra a Vera. Segure a sua posição com firmeza, como a linha de uma pipa. O resultado é secundário.
 
 REGEL
 Jogar pelo menos 25 lances.
 
 DANACH
-O vento para, e o papagaio vermelho pousa suavemente aos teus pés. A Vera oferece-to. Recebes o autocolante do papagaio.
+O vento para, e a pipa vermelha pousa suavemente aos seus pés. A Vera a dá a você. Você recebe o adesivo da pipa.
 
 GEGNER AM ANFANG
 O vento está bom. Vamos começar.
 
 GEGNER GEWINNT
-O teu fio partiu-se. Acontece.
+Sua linha arrebentou. Acontece.
 
 GEGNER VERLIERT
-Não largaste o fio. Que bonito.
+Você não largou a linha. Que bonito.

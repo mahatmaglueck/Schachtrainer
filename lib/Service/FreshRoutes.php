@@ -28,6 +28,11 @@ class FreshRoutes {
 		if ($this->config->getValueString(Application::APP_ID, 'routes_seen', '') === $now) {
 			return false;
 		}
+		// Nextcloud merkt sich Einstellungen einige Sekunden. War gerade ein anderer Aufruf schneller, ist schon alles erledigt.
+		$this->config->clearCache();
+		if ($this->config->getValueString(Application::APP_ID, 'routes_seen', '') === $now) {
+			return false;
+		}
 		$this->caches->createLocal('route')->clear();
 		$this->config->setValueString(Application::APP_ID, 'routes_seen', $now);
 		return true;

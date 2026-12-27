@@ -1,5 +1,5 @@
 TITEL
-Prolog
+Prologo
 
 --------------- ABSCHNITT 1 ---------------
 
@@ -20,7 +20,7 @@ TITEL
 La prima mossa
 
 GESCHICHTE
-Muovi il pedone di re di due case – da <b>e2</b> to <b>e4</b>. Tocca il pezzo, poi la casa di arrivo. Oppure trascinalo col dito.
+Muovi il pedone di re di due case – da <b>e2</b> a <b>e4</b>. Tocca il pezzo, poi la casa di arrivo. Oppure trascinalo col dito.
 
 KNOPF
 Avanti ›

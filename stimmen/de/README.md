@@ -7,7 +7,7 @@
 | Teil | Aufgenommen | Texte | Verzeichnis | Herunterladen |
 |---|---|---|---|---|
 | [Vorlesen](reise/README.md) | 287 von 287 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [21 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-de-reise-06d5a78634c6.bin) |
-| [Am Brett](brett/README.md) | 4336 von 4336 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [68 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-de-brett-318d935c6323.bin) |
+| [Am Brett](brett/README.md) | 4336 von 4336 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [68 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-de-brett-cdace714d996.bin) |
 
 ## Vorlesen, nach Geschichte
 

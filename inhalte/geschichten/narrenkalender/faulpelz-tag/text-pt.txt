@@ -7,16 +7,16 @@ TITEL
 A rede
 
 GESCHICHTE
-O Gustav está deitado numa rede à frente da taberna. «Dia do preguiçoso», murmura. «Resolve uns mates em um. Hoje é proibido trabalhar mais.»
+O Gustav está deitado numa rede na frente da taverna. «Dia do preguiçoso», murmura. «Resolva uns mates em um. Hoje é proibido trabalhar mais.»
 
 AUFTRAG
-Três mates em um. Um lance, feito, rede.
+Três mates em um. Um lance, pronto, rede.
 
 KNOPF
 Resolver três problemas
 
 DANACH
-O Gustav ressona satisfeito.
+O Gustav ronca satisfeito.
 
 --------------- ABSCHNITT 2 ---------------
 
@@ -24,13 +24,13 @@ TITEL
 Acabar cedo
 
 GESCHICHTE
-A Mira trouxe uma espreguiçadeira. «Hoje quero acabar cedo», diz ela. «E tu?»
+A Mira trouxe uma espreguiçadeira. «Hoje quero acabar cedo», diz ela. «E você?»
 
 AUFTRAG
-Vence a Mira em 30 lances no máximo. Depois, para a rede.
+Vença a Mira em no máximo 30 lances. Depois, para a rede.
 
 REGEL
-Ganhar em 30 lances no máximo.
+Ganhar em no máximo 30 lances.
 
 DANACH
-A Mira boceja. «Já acabou? Perfeito.» Recebes o autocolante do preguiçoso.
+A Mira boceja. «Já acabou? Perfeito.» Você recebe o adesivo do preguiçoso.

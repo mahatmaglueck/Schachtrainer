@@ -40,7 +40,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 8 von 8 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#neujahr) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 8 von 8 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#neujahr) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 8 von 8 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#neujahr) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 8 von 8 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#neujahr) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 0 von 8 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#neujahr) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 8 von 8 | [Stimmen Russisch](../../../../stimmen/ru/README.md#neujahr) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 8 von 8 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#neujahr) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

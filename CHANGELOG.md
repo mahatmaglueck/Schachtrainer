@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.95.11 – 2026-12-27
+
+- Teilen sich zwei Leute einen Browser, bleibt jeder Lernstand bei seinem Konto. Bisher konnte er ins andere rutschen, wenn sich niemand abgemeldet hatte.
+- **Partien gegen Freunde**: Der Server prüft jetzt selbst, ob ein Zug erlaubt ist und wann die Partie zu Ende ist.
+- **Tagesrätsel**: Wer „Meine Reise in der Rangliste zeigen“ ausschaltet, steht auch nicht mehr in der Tagesliste.
+- **Ohne Netz**: Gelöste Rätsel, dein Spielstand und fertige Partien gehen von selbst raus, sobald die Verbindung wieder da ist. Reißt sie mitten in einem Zug gegen einen Freund ab, kannst du ihn danach noch einmal ziehen. Bisher hing das Brett.
+- **Zwei Geräte**: Geübte Eröffnungen und Endspiele beider Geräte bleiben erhalten. „Fortschritt zurücksetzen“ gilt auch dafür auf allen Geräten.
+- Kommt ein Update, während die App lädt, lädt sie sich einmal neu und mischt nicht alte und neue Teile.
+- **Vorleser**: Ist das Brett ausgewählt, sagt der Vorleser jeden Zug an, deinen und den des Gegners, dazu Schach und was geschlagen wurde. Auch neue Sprechblasen des Trainers liest er vor.
+- **Tastatur**: Öffnet ein Knopf eine neue Seite, geht es genau dort weiter und nicht wieder ganz oben. Gesichter und die Zeilen der Rangliste lassen sich jetzt auch mit der Tastatur öffnen.
+- **Pfeile**: Rote Pfeile sind gepunktet. So lassen sie sich auch ohne Farbe von den grünen unterscheiden.
+- **Ältere iPhones**: Die App startet jetzt auch dort, wo iOS 15.4 bis 16.3 läuft, zum Beispiel auf dem iPhone 7. Bisher blieb sie beim Laden stehen.
+- **Langsame Handys**: Nimmst du den ersten Zug schnell zurück, redet der Trainer nicht mehr mit seiner Begrüßung dazwischen.
+- **Lernkarten**: Alle 30 Karten zur Opposition sind neu. Bei 12 davon galt bisher ein Zug als richtig, der den Sieg verschenkt. Auch 23 Karten zur Entwicklung und zu Bauernzügen sind ersetzt, weil dort ein anderer Zug viel besser war. Wehrst du ein Matt ab oder hältst ein Remis, zählt jetzt jeder Zug, der das schafft.
+- **Eröffnungen**: 14 Erklärungen sind berichtigt, zum Beispiel die Falle im Englund-Gambit und der Name von 3…Lc5.
+- **Sprachen**: Die Hinweise zu den Grundsätzen sind in allen Sprachen ganze Sätze. Portugiesisch ist durchgehend brasilianisch und heißt in der Auswahl „Português (Brasil)“. Im ersten Satz der Geschichte stand in neun Sprachen ein englisches Wort. Die Namen der Trainer stehen jetzt überall in deiner Sprache, und auf kleinen Handys passen die Menünamen ganz in die Leiste.
+- Rätsel, Herausforderungen und Meldungen lassen sich nur noch in vernünftiger Menge verschicken: 10 Rätsel, 20 Herausforderungen und 20 Meldungen je Stunde.
+
 ## 1.95.10 – 2026-12-27
 
 - Drei Zwischenfenster sind weg. **Neue Partie**: Du tippst auf „Spielen“ und spielst, mit der Farbe und Zeit von der Karte. **Elektronisches Brett**: Der Bluetooth-Kreis verbindet sofort und klappt danach daneben auf, mit Lichter testen, Protokoll kopieren und Trennen. **Exportieren**: „PGN kopieren“ und die Pfeile sind Kreise am Brett, die Lichess-Studie steht bei „Eröffnungen“.

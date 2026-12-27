@@ -2,10 +2,10 @@ TITEL
 Dois caçadores
 
 GEGNER ZUR BEGRÜSSUNG
-Paciência. Há sempre um que passa.
+Paciência. Sempre um acaba passando.
 
 REGEL
-Para oito peões com as tuas duas torres. Se um chegar abaixo, perdes.
+Pare oito peões com as suas duas torres. Se um chegar embaixo, você perde.
 
 TIPP
-Ataca de lado ou por trás e não ponhas nenhuma torre em perigo.
+Ataque de lado ou por trás e não coloque nenhuma torre em perigo.

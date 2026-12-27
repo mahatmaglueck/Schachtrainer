@@ -5,30 +5,30 @@ ORT
 Vila Peão
 
 GEGNER ZUR BEGRÜSSUNG
-Desta vez os meus peões passam!
+Desta vez meus peões passam!
 
 EINLEITUNG
-No Cavalo Negro algo chocalha debaixo da mesa. A Lotte tira o último cavalo do cesto do pão. «Tu ficas aí.» No tabuleiro só restam os peões.
+No Cavalo Negro algo chacoalha debaixo da mesa. A Lotte tira o último cavalo da cesta de pão. «Você fica aí.» No tabuleiro só restam os peões.
 
-«Então, {n}? Quem chega primeiro ao outro lado?» A Lotte toca na última fila. «Eu já estou a contar os meus passos.»
+«Então, {n}? Quem chega primeiro ao outro lado?» A Lotte toca na última fila. «Eu já estou contando meus passos.»
 
 AUFTRAG
-Chega antes da Lotte. Leva um peão até à última fila.
+Chegue antes da Lotte. Leve um peão até a última fila.
 
 REGEL
-Só peões! Ganha quem levar primeiro um peão à última fila. Quem ficar sem lances ou perder todos os peões, perde.
+Só peões! Ganha quem levar primeiro um peão à última fila. Quem ficar sem lances ou perder todos os peões perde.
 
 TIPP
-Conta os passos até ao fim. Que peão tem o caminho livre?
+Conte os passos até o fim. Que peão tem o caminho livre?
 
 WEITERE TIPPS
-Os peões capturam na diagonal para a frente. Um peão que nenhum peão adversário consegue travar chama-se peão passado.
+Os peões capturam na diagonal, para a frente. Um peão que nenhum peão adversário consegue parar se chama peão passado.
 
-Conta os lances até à última fila: quem precisar de menos ganha a corrida.
+Conte os lances até a última fila: quem precisar de menos ganha a corrida.
 
-Uma rutura ajuda muitas vezes: sacrifica um peão para que outro fique livre.
+Uma ruptura ajuda muitas vezes: sacrifique um peão para que outro fique livre.
 
-Mantém os teus peões juntos – lado a lado protegem-se uns aos outros.
+Mantenha seus peões juntos – lado a lado eles se protegem uns aos outros.
 
 LERNZIEL
 Jogo de peões, rupturas, promoção

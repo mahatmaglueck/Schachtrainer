@@ -154,16 +154,50 @@ function lpPull(v) {
 function stPush(k) {
   if (!window.__SERVER || typeof api != 'function') return;
   clearTimeout(stPushT[k]);
-  stPushT[k] = setTimeout(() => {
-    if (k === 'lp') return lpSend().catch(stErr);
-    let v = {};
+  stPushT[k] = setTimeout(() => stSend(k), 800);
+}
+async function stSend(k) {
+  try {
+    if (k === 'lp') await lpSend();
+    else {
+      // Erst dazunehmen, was ein anderes Gerät inzwischen gespeichert hat, dann schicken
+      stJoin(k, (await api('/api/state'))?.[k]);
+      const v = k === 'lm' ? lmGet() : egRes();
+      await api('/api/state', { method: 'PUT', body: JSON.stringify({ k, v }) });
+    }
+    NR.st.delete(k);
+  } catch (e) {
+    if (nrNetz(e)) {
+      NR.st.add(k);
+      nrWarte();
+    } else NR.st.delete(k);
+    stErr(e);
+  }
+}
+/* Eröffnungen (lm) und Endspiele (endg) vom Server in den eigenen Stand nehmen. true: Hier steht etwas, das der Server noch nicht hat. */
+function stJoin(k, server) {
+  const mine = k === 'lm' ? lmGet() : egRes(),
+    theirs = server || {},
+    merge = k === 'lm' ? ST_LEARNING.merge : ST_LEARNING.endgameMerge;
+  let changed = false,
+    ahead = false;
+  for (const id of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
+    const x = JSON.stringify(merge(mine[id], theirs[id]));
+    if (x !== JSON.stringify(theirs[id])) ahead = true;
+    if (x === JSON.stringify(mine[id])) continue;
+    mine[id] = JSON.parse(x);
+    changed = true;
+  }
+  if (changed) {
+    ls.set('ot-' + k, JSON.stringify(mine));
     try {
-      v = JSON.parse(ls.get(k == 'lm' ? 'ot-lm' : 'ot-endg', '{}')) || {};
+      if (k === 'lm') olNextPaint();
+      else if (view == 'endspiel') renderEnd();
     } catch (e) {
       stErr(e);
     }
-    api('/api/state', { method: 'PUT', body: JSON.stringify({ k, v }) }).catch(() => {});
-  }, 800);
+  }
+  return ahead;
 }
 async function stPull() {
   if (!window.__SERVER || typeof api != 'function') return;
@@ -175,48 +209,7 @@ async function stPull() {
   }
   if (!j) return;
   lpPull(j.lp);
-  const lm = lmGet(),
-    sl = j.lm || {};
-  let chg = false,
-    up = false;
-  for (const k of new Set([...Object.keys(lm), ...Object.keys(sl)])) {
-    const merged = ST_LEARNING.merge(lm[k], sl[k]);
-    if (JSON.stringify(merged) !== JSON.stringify(lm[k])) {
-      lm[k] = merged;
-      chg = true;
-    }
-    if (JSON.stringify(merged) !== JSON.stringify(sl[k])) up = true;
-  }
-  if (chg) {
-    ls.set('ot-lm', JSON.stringify(lm));
-    try {
-      olNextPaint();
-    } catch (e) {
-      stErr(e);
-    }
-  }
-  if (up) stPush('lm');
-  const R = egRes(),
-    sr = j.endg || {};
-  let ch2 = false,
-    up2 = false;
-  for (const k of new Set([...Object.keys(R), ...Object.keys(sr)])) {
-    const x = JSON.stringify(ST_LEARNING.endgameMerge(R[k], sr[k]));
-    if (x !== JSON.stringify(R[k])) {
-      R[k] = JSON.parse(x);
-      ch2 = true;
-    }
-    if (x !== JSON.stringify(sr[k])) up2 = true;
-  }
-  if (ch2) {
-    ls.set('ot-endg', JSON.stringify(R));
-    try {
-      if (view == 'endspiel') renderEnd();
-    } catch (e) {
-      stErr(e);
-    }
-  }
-  if (up2) stPush('endg');
+  for (const k of ['lm', 'endg']) if (stJoin(k, j[k])) stPush(k);
 }
 setTimeout(stPull, 1500);
 
@@ -318,7 +311,8 @@ function hjCoachStart() {
   const m = hjMentor(s.m);
   setTimeout(() => {
     try {
-      if (hjDuelCtx() === s && !game.history().length) {
+      // Ein zurückgenommener erster Zug ist kein neuer Beginn: Der Trainer redet dann schon.
+      if (hjDuelCtx() === s && !game.history().length && !CO.stats.acc.length) {
         coSay(hjNm(HL(s.task, 'say')), '', [], { force: true });
         vlSay(s.k + '-say');
       }

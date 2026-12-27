@@ -2,7 +2,7 @@
 /** @var array $_ */
 $ui = $_['ui'];
 $on = fn ($k, $d) => (string)($ui[$k] ?? $d) !== '0';
-$langs = ['' => 'Automatisch (wie die Nextcloud)', 'de' => 'Deutsch', 'en' => 'English', 'es' => 'Español', 'fr' => 'Français', 'pt' => 'Português', 'zh' => '中文', 'ru' => 'Русский', 'nl' => 'Nederlands', 'it' => 'Italiano', 'pl' => 'Polski', 'ja' => '日本語'];
+$langs = ['' => 'Automatisch (wie die Nextcloud)', 'de' => 'Deutsch', 'en' => 'English', 'es' => 'Español', 'fr' => 'Français', 'pt' => 'Português (Brasil)', 'zh' => '中文', 'ru' => 'Русский', 'nl' => 'Nederlands', 'it' => 'Italiano', 'pl' => 'Polski', 'ja' => '日本語'];
 $coaches = ['gustav' => 'Der blinde Gustav · Kreisklasse', 'erna' => 'Oma Erna · Kreisliga', 'theo' => 'Trainer Theo · Landesliga', 'fridolin' => 'Der spitzfindige Fridolin · Bundesliga', 'irina' => 'Die eiserne Irina · Großmeisterin'];
 $coach = (string)($ui['coach'] ?? 'erna');
 $coachOn = (string)($ui['coachOn'] ?? '1') !== '0';

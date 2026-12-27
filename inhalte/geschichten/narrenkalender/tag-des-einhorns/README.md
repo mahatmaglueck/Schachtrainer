@@ -39,7 +39,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 6 von 6 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#einhorn) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 6 von 6 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#einhorn) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 6 von 6 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#einhorn) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 6 von 6 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#einhorn) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 1 von 6 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#einhorn) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 6 von 6 | [Stimmen Russisch](../../../../stimmen/ru/README.md#einhorn) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 6 von 6 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#einhorn) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

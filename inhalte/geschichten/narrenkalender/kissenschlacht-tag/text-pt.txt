@@ -1,13 +1,13 @@
 TITEL
-Dia da guerra de almofadas
+Dia da guerra de travesseiros
 
 --------------- ABSCHNITT 1 ---------------
 
 TITEL
-Penas na taberna
+Penas na taverna
 
 GESCHICHTE
-O Ben entra de rompante na taberna com duas almofadas. «Guerra de almofadas! Hoje captura-se tudo o que for possível!» A Erna suspira e apanha uma pena do tabuleiro.
+O Ben entra correndo na taverna com dois travesseiros. «Guerra de travesseiros! Hoje se captura tudo o que for possível!» A Erna suspira e tira uma pena do tabuleiro.
 
 AUFTRAG
 Quem quer capturar bem tem de saber o que está desprotegido, querido. Dois problemas.
@@ -16,7 +16,7 @@ KNOPF
 Resolver dois desafios
 
 DANACH
-A Erna sacode as penas do cabelo. «Agora tu.»
+A Erna sacode as penas do cabelo. «Agora você.»
 
 --------------- ABSCHNITT 2 ---------------
 
@@ -24,13 +24,13 @@ TITEL
 A grande batalha
 
 GESCHICHTE
-O Ben arma as peças, com as almofadas à mão. «Uma almofada por cada captura!»
+O Ben arruma as peças, com os travesseiros à mão. «Um travesseiro por cada captura!»
 
 AUFTRAG
-Vence o Ben e captura pelo menos seis vezes. Mas só o que valer a pena!
+Vença o Ben e capture pelo menos seis vezes. Mas só o que valer a pena!
 
 REGEL
 Ganhar e capturar pelo menos seis vezes.
 
 DANACH
-O Ben está debaixo de uma montanha de penas, a rir. Recebes o autocolante da almofada.
+O Ben está debaixo de uma montanha de penas, rindo. Você recebe o adesivo do travesseiro.

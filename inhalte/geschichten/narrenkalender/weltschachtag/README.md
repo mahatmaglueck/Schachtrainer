@@ -39,7 +39,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 7 von 7 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#welt) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 7 von 7 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#welt) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 7 von 7 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#welt) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 7 von 7 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#welt) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 0 von 7 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#welt) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 7 von 7 | [Stimmen Russisch](../../../../stimmen/ru/README.md#welt) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 7 von 7 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#welt) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

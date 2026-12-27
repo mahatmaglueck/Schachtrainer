@@ -44,6 +44,25 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'src', 'app', '*.js'))):
     for m in re.finditer(r"'([a-z]+\.[A-Za-z0-9_.]*[A-Za-z0-9_])'(?!\s*\+)", open(f, encoding='utf-8').read()):
         if m[1].split('.')[0] in bereiche and re.search(r'(?:\bT|\bsay)\([^()]*$', m.string[max(0, m.start() - 160):m.start()]) and m[1] not in da:
             err(f'{os.path.relpath(f, ROOT)}: Text {m[1]!r} fehlt in l10n/texts.csv')
+# Züge tragen in jeder Sprache deren Figurenbuchstaben. Ausgenommen ist nur ein Satz, der selbst die deutsche Notation erklärt.
+FIG = {'de': 'KDTLS', 'en': 'KQRBN', 'es': 'RDTAC', 'fr': 'RDTFC', 'pt': 'RDTBC', 'zh': 'KQRBN', 'ru': ['Кр', 'Ф', 'Л', 'С', 'К'],
+       'nl': 'KDTLP', 'it': 'RDTAC', 'pl': 'KHWGS', 'ja': 'KQRBN'}
+ZUG = re.compile(r'(?<![^\W\d_])(Кр|[A-ZА-Я])([a-h]?x?[a-h][1-8])(?![0-9A-Za-z])')
+# Portugiesisch spricht durchgehend brasilianisch mit „você“. Beide Formen gemischt lesen sich wie zwei Übersetzer.
+TU = re.compile(r'\b(teus?|tuas?|contigo|tu|podes|tens|queres|estás|jogas|ecrã|ficheiros?|utilizador\w*|vossas?|vossos?|(?:está|estão|estou) a \w+[aei]r)\b', re.I)
+for name in ('texts.csv', 'ui.csv'):
+    for i, d in enumerate(csv.DictReader(open(os.path.join(ROOT, 'l10n', name), encoding='utf-8')), 2):
+        if TU.search(d['pt']): err(f'{name}:{i}: pt mischt „tu“ und „você“: {d["pt"][:60]!r}')
+        if 'deutsche Notation' in d['de']: continue
+        zuege = ZUG.findall(d['de'])
+        for lang, fig in FIG.items():
+            soll = {fig['KDTLS'.index(a)] + b for a, b in zuege if a in 'KDTLS'}
+            ist = {a + b for a, b in ZUG.findall(d[lang])}
+            if ist - soll: err(f'{name}:{i}: {lang} Zug {sorted(ist - soll)} statt {sorted(soll)}')
+for f in sorted(glob.glob(os.path.join(ROOT, 'inhalte', 'geschichten', '**', 'text-*.txt'), recursive=True)):
+    t, lang = open(f, encoding='utf-8').read(), f[-6:-4]
+    if lang == 'pt' and TU.search(t): err(f'{os.path.relpath(f, ROOT)}: pt mischt „tu“ und „você“: {TU.search(t)[0]!r}')
+    if lang != 'en' and re.search(r'</b> (?:to|and|or|the) <b>', t): err(f'{os.path.relpath(f, ROOT)}: englisches Wort im Satz')
 if bad:
     print(f'{bad} Übersetzungsfehler'); sys.exit(1)
 print('Alle Übersetzungen vollständig')

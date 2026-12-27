@@ -7,16 +7,16 @@ TITEL
 Olá, marinheiro de água doce!
 
 GESCHICHTE
-No lago da aldeia baloiça uma jangada com bandeira de caveira. Um homem de perna de pau grita: «Olá! Capitão Pernatorta! Abordo todos os tabuleiros e saqueio todas as peças!» O Theo suspira: «Só joga gambitos. Aprende onde estão os garfos.»
+No lago da aldeia balança uma jangada com bandeira de caveira. Um homem de perna de pau grita: «Olá! Capitão Pernatorta! Abordo todos os tabuleiros e saqueio todas as peças!» O Theo suspira: «Ele só joga gambitos. Aprenda onde estão os garfos.»
 
 AUFTRAG
-Encontra dois garfos. Um pirata deixa sempre algo a descoberto.
+Encontre dois garfos. Um pirata sempre deixa algo descoberto.
 
 KNOPF
 Resolver dois desafios
 
 DANACH
-«Arrr», diz o Theo. Olhas para ele. Ele finge que não disse nada.
+«Arrr», diz o Theo. Você olha para ele. Ele finge que não disse nada.
 
 --------------- ABSCHNITT 2 ---------------
 
@@ -24,19 +24,19 @@ TITEL
 Abordar!
 
 GESCHICHTE
-O Pernatorta arma as peças em cima de um barril. «Quem perder esfrega o convés!»
+O Pernatorta arruma as peças em cima de um barril. «Quem perder esfrega o convés!»
 
 AUFTRAG
-Vence o capitão. Aceita à vontade os peões do gambito – mas continua a desenvolver.
+Vença o capitão. Aceite à vontade os peões do gambito – mas continue desenvolvendo.
 
 DANACH
-O Pernatorta esfrega o convés a praguejar. Recebes o autocolante do pirata.
+O Pernatorta esfrega o convés praguejando. Você recebe o adesivo do pirata.
 
 GEGNER AM ANFANG
 Arrr! Prontos para a abordagem!
 
 GEGNER GEWINNT
-Ho-ho! Para o bote contigo, marinheiro de água doce!
+Ho-ho! Para o bote com você, marinheiro de água doce!
 
 GEGNER VERLIERT
-Pela minha perna de pau … és um verdadeiro lobo do mar!
+Pela minha perna de pau … você é um verdadeiro lobo do mar!

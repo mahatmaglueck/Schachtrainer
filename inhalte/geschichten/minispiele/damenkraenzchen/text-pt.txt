@@ -5,7 +5,7 @@ GEGNER ZUR BEGRÜSSUNG
 Eu espero. Os ursinhos não fogem.
 
 REGEL
-Dama contra dama: quem come mais? Nunca fiques onde a outra te possa capturar.
+Dama contra dama: quem come mais? Nunca fique onde a outra possa capturar você.
 
 TIPP
-A dama move-se a direito e na diagonal. Não esqueças as diagonais.
+A dama se move em linha reta e na diagonal. Não esqueça as diagonais.

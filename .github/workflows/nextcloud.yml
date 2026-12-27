@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Spielt das App-Paket in echte Nextclouds ein, in jede unterstützte Hauptversion und auf alle drei Datenbanken (tests/echte-nextcloud.sh).
+# Alle anderen Prüfungen bilden Nextcloud nur nach.
+name: Echte Nextcloud
+on:
+  pull_request:
+    paths: ['appinfo/**', 'lib/**', 'templates/**', 'js/**', 'css/**', 'tests/echte-nextcloud.*', '.github/workflows/nextcloud.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nextcloud-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  nextcloud:
+    name: Nextcloud ${{ matrix.nc }}, ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nc: 30, db: sqlite, name: SQLite }
+          - { nc: 31, db: mysql, name: MariaDB }
+          - { nc: 32, db: pgsql, name: PostgreSQL }
+          - { nc: 33, db: sqlite, art: unterordner, name: im Unterordner ohne HTTPS }
+          - { nc: 34, db: mysql, art: update, name: MariaDB mit Update }
+          - { nc: 35, db: pgsql, art: update, name: PostgreSQL mit Update }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Paket bauen
+        run: bash tools/paket.sh /tmp/paket
+      - name: Letztes Release für das Update holen
+        if: matrix.art == 'update'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --pattern 'schachtrainer.tar.gz' --dir /tmp/alt
+          tar -xzf /tmp/alt/schachtrainer.tar.gz -C /tmp/alt
+      - name: Testwerkzeuge
+        run: |
+          npm ci --prefix tests --ignore-scripts --no-audit --no-fund
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Einspielen, benutzen, öffnen
+        run: bash tests/echte-nextcloud.sh ${{ matrix.nc }} ${{ matrix.db }} ${{ matrix.art }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nextcloud-${{ matrix.nc }}
+          path: /tmp/nextcloud-bericht/
+          retention-days: 7

@@ -911,7 +911,7 @@ erzaehler: bromt de blinde Gustav.
 gustav: Eerst wil ik zien hoe je zet.
 
 [pro2-1]
-erzaehler: Zet je koningspion twee velden naar voren – van E twee to E vier. Tik op het stuk, dan op het doelveld. Of schuif het met je vinger.
+erzaehler: Zet je koningspion twee velden naar voren – van E twee naar E vier. Tik op het stuk, dan op het doelveld. Of schuif het met je vinger.
 
 [pro5-1]
 gustav: Heb je al ergens gespeeld?

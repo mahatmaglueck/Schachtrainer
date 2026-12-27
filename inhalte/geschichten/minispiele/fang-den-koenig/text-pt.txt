@@ -1,11 +1,11 @@
 TITEL
-Apanha o rei
+Pegue o rei
 
 GEGNER ZUR BEGRÜSSUNG
-Nunca vais apanhar o meu rei!
+Você nunca vai pegar o meu rei!
 
 REGEL
-Prende o rei com a tua dama até não ter casas. Se chegar à fila de baixo ou capturar a dama, fica livre.
+Prenda o rei com a sua dama até ele não ter mais casas. Se ele chegar à fila de baixo ou capturar a dama, fica livre.
 
 TIPP
-Tira-lhe primeiro uma fila inteira e não te aproximes demasiado.
+Tire dele primeiro uma fila inteira e não se aproxime demais.

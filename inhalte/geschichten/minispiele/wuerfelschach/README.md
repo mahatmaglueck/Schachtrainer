@@ -32,7 +32,7 @@ Die Aufnahmen liegen nicht hier, sondern gesammelt je Sprache:
 | Japanisch | 4 von 4 | [Stimmen Japanisch](../../../../stimmen/ja/README.md#mini-wuerfel) | [Sprechliste](../../../../stimmen/ja/reise/texte.txt) |
 | Niederländisch | 4 von 4 | [Stimmen Niederländisch](../../../../stimmen/nl/README.md#mini-wuerfel) | [Sprechliste](../../../../stimmen/nl/reise/texte.txt) |
 | Polnisch | 4 von 4 | [Stimmen Polnisch](../../../../stimmen/pl/README.md#mini-wuerfel) | [Sprechliste](../../../../stimmen/pl/reise/texte.txt) |
-| Portugiesisch | 4 von 4 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#mini-wuerfel) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
+| Portugiesisch | 0 von 4 | [Stimmen Portugiesisch](../../../../stimmen/pt/README.md#mini-wuerfel) | [Sprechliste](../../../../stimmen/pt/reise/texte.txt) |
 | Russisch | 4 von 4 | [Stimmen Russisch](../../../../stimmen/ru/README.md#mini-wuerfel) | [Sprechliste](../../../../stimmen/ru/reise/texte.txt) |
 | Chinesisch | 4 von 4 | [Stimmen Chinesisch](../../../../stimmen/zh/README.md#mini-wuerfel) | [Sprechliste](../../../../stimmen/zh/reise/texte.txt) |
 

@@ -25,7 +25,7 @@ Schellenkappe, jongliert mit Läufern.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#kasimir) 44 · [Englisch](../../../stimmen/en/README.md#kasimir) 44 · [Spanisch](../../../stimmen/es/README.md#kasimir) 44 · [Französisch](../../../stimmen/fr/README.md#kasimir) 44 · [Italienisch](../../../stimmen/it/README.md#kasimir) 44 · [Japanisch](../../../stimmen/ja/README.md#kasimir) 44 · [Niederländisch](../../../stimmen/nl/README.md#kasimir) 44 · [Polnisch](../../../stimmen/pl/README.md#kasimir) 44 · [Portugiesisch](../../../stimmen/pt/README.md#kasimir) 44 · [Russisch](../../../stimmen/ru/README.md#kasimir) 44 · [Chinesisch](../../../stimmen/zh/README.md#kasimir) 44
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#kasimir) 44 · [Englisch](../../../stimmen/en/README.md#kasimir) 44 · [Spanisch](../../../stimmen/es/README.md#kasimir) 44 · [Französisch](../../../stimmen/fr/README.md#kasimir) 44 · [Italienisch](../../../stimmen/it/README.md#kasimir) 44 · [Japanisch](../../../stimmen/ja/README.md#kasimir) 44 · [Niederländisch](../../../stimmen/nl/README.md#kasimir) 44 · [Polnisch](../../../stimmen/pl/README.md#kasimir) 44 · [Portugiesisch](../../../stimmen/pt/README.md#kasimir) 42 · [Russisch](../../../stimmen/ru/README.md#kasimir) 44 · [Chinesisch](../../../stimmen/zh/README.md#kasimir) 44
 
 - ElevenLabs-Kennung: `Z32YY1OKQSm75kTRLAIy`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:
