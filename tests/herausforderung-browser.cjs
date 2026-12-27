@@ -34,7 +34,10 @@ async function one(browser,out,width,height,theme,lang){
   // Absagen: Die Karte geht, er wartet weiter unter den Bots, nach einer Woche fragt er wieder.
   await p.evaluate(()=>tdOpenCard('wc'));await p.locator('[data-wcno]').waitFor();await fits('#tdZoom','Frage');await shot('frage');await p.locator('[data-wcno]').click();await karte.waitFor({state:'detached'})
   assert.deepEqual(await p.evaluate(()=>[Math.round((HJ.s.wc.next-Date.now())/864e5),spLists().reise.some(c=>c.wc==='steinitz'),spLists().spezial.some(c=>c.wc),wcBeaten()]),[7,true,false,0],'Absage kostet nichts'+at)
+  assert.deepEqual(await p.evaluate(()=>{const r=SP.recent;SP.recent=allOpp().filter(c=>!c.wc).map(spKey);const ids=spBots().map(x=>x.id);SP.recent=r;return[ids.slice(-2),ids.length<=SP_BOTS+1]}),[['bot-wc:steinitz','more'],true],'Auch unter den Bots ganz am Ende'+at)
   await p.evaluate(()=>{HJ.s.wc.next=Date.now()-1});await heute();await karte.waitFor()
+  // Aus der Mitteilung der Nextcloud: seine Frage auf „Heute“. Ist sie beantwortet, die Einrichtung. Ein anderer Name führt nirgendwohin.
+  assert.deepEqual(await p.evaluate(async()=>{const wo=()=>[view,TDL.open,SPV.d?.c||null],r=[];goTab('trainer');await bellGo('wclasker');r.push(wo());await bellGo('wcsteinitz');r.push(wo());HJ.s.wc.next=Date.now()+9e8;goTab('trainer');await bellGo('wcsteinitz');r.push(wo());HJ.s.wc.next=Date.now()-1;SPV.d=null;goTab('trainer');await bellGo('duels');const d=$('today').querySelector('[data-td="wc"]').getBoundingClientRect();r.push([view,d.height>0&&d.top<innerHeight&&d.bottom>0]);return r}),[['coach',null,null],['heute','wc',null],['spiel',null,'wc:steinitz'],['heute',true]],'Weg aus der Mitteilung'+at);await heute();await karte.waitFor()
   // Annehmen: Einrichtung mit ihm, 100 Elo über der eigenen Zahl
   await p.evaluate(()=>tdOpenCard('wc'));await p.locator('[data-wcyes]').click();const los=p.locator('#spsetup [data-sp=go]');await los.waitFor();await p.waitForFunction(()=>document.activeElement?.dataset.sp==='go')
   assert.deepEqual(await p.evaluate(()=>[SPV.d.c,spOpp(SPV.d.c).elo]),['wc:steinitz',1300],'Etwas stärker als 1200'+at);await fits('#spsetup','Einrichtung')

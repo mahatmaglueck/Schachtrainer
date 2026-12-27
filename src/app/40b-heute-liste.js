@@ -575,7 +575,7 @@ function tdBrief(tasks) {
   if (M)
     out.push({
       id: 'week',
-      art: { ic: 'cal' },
+      art: { face: coach().id },
       who: coach().id,
       line: coach().n,
       rang: 3,

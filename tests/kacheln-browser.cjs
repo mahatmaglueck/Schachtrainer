@@ -6,7 +6,7 @@ const DATA={daily:{date:'2026-12-24',streak:3,me:null,p:{id:'d1',fen:FEN,moves:'
 // Die verbindlichen Regeln: Kennung der Kachel → Bildart. Eine neue Kachel ohne Regel lässt diesen Test scheitern.
 const RULES=[
  // Heute: Meldung und Nummer ihres Befehls (tdRow)
- [/^(game|match-\d+):0$/,'brett'],[/^(daily:0|week:0|game:1|train:1|news:1)$/,'zeichen'],[/^(episode|rival):0$/,'portrait'],[/^(trip:[01]|news:0|nar-.*:0)$/,'szene'],
+ [/^(game|match-\d+):0$/,'brett'],[/^(daily:0|game:1|train:1|news:1)$/,'zeichen'],[/^(episode|rival|week):0$/,'portrait'],[/^(trip:[01]|news:0|nar-.*:0)$/,'szene'],
  [/^(match-|game$|resume$|vg-(n|p|pp|q|r)$|g\d|pg)/,'brett'],
  [/^(task-opening|line-|advice-line|study-retry|study-game|trip-(?![1-6]$)|free-study|lw\d|lws-(open|tac)|train-tac|open$|end$)/,'ausschnitt'],
  [/^(bauern|bs-|lws-plan)/,'bauern'],

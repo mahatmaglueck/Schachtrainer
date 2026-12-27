@@ -45,7 +45,7 @@ class AlertController extends Controller {
 		foreach ($s['types'] as $type) {
 			// Keine rückwirkenden Meldungen beim Aktivieren einer Kategorie.
 			$s['since'][$type] = $old['since'][$type] ?? $now->getTimestamp();
-			$s['baseline'][$type] = $old['baseline'][$type] ?? array_keys(array_filter($events, fn($e) => $e[0] === $type));
+			$s['baseline'][$type] = $old['baseline'][$type] ?? array_keys(array_filter($events, fn($e) => JourneyPlan::pref($e[0]) === $type));
 		}
 		$this->config->setUserValue($uid, $app, 'alerts', json_encode($s));
 		$this->config->setUserValue($uid, $app, 'alerts_on', $s['types'] ? '1' : '0');

@@ -103,22 +103,30 @@ class JourneyAlerts extends TimedJob {
 		// Höchstens ein Lernimpuls pro lokalem Tag. Persönliche Einladungen separat.
 		$today = 'daily-'.$now->format('Y-m-d');
 		uasort($events, static fn($a, $b) => JourneyPlan::priority($a, $hero) <=> JourneyPlan::priority($b, $hero));
+		$events = array_filter($events, static function ($e, $key) use ($s, $sent) {
+			$pref = JourneyPlan::pref($e[0]);
+			return isset($s['since'][$pref]) && !in_array($key, $s['baseline'][$pref] ?? [], true) && !isset($sent[$key]);
+		}, ARRAY_FILTER_USE_BOTH);
+		// Alle offenen Herausforderungen teilen sich die eine Meldung des Tages, so geht keine verloren.
+		$duels = array_filter($events, static fn($e) => JourneyPlan::pref($e[0]) === 'rival');
 		foreach ($events as $key => $event) {
 			[$type, $id, $expires] = $event;
-			// Neue Geschichten hängen am selben Häkchen wie neue Abenteuer.
-			$pref = $type === 'story' ? 'event' : $type;
-			if (($type !== 'review' && isset($sent[$today])) || !isset($s['since'][$pref]) || in_array($key, $s['baseline'][$pref] ?? [], true) || isset($sent[$key])) {
+			if (($type !== 'review' && isset($sent[$today])) || isset($sent[$key])) {
 				continue;
 			}
+			$all = isset($duels[$key]) ? $duels : [$key => $event];
 			$n = $this->notes->createNotification();
 			$n->setApp(Application::APP_ID)->setUser($uid)->setDateTime(\DateTime::createFromImmutable($now))
 				->setObject('journey', hash('sha256', $key))
-				->setSubject($type, ['id'=>$id, 'mentor'=>$mentor, 'expires'=>$expires, 'ply'=>$event[3] ?? 0] + ($type === 'story' ? ['title'=>$event[4], 'ready'=>$event[5]] : []));
+				->setSubject(count($all) > 1 ? 'duels' : $type, ['id'=>$id, 'mentor'=>$mentor, 'expires'=>$expires, 'ply'=>$event[3] ?? 0]
+					+ (count($all) > 1 ? ['who'=>array_column($all, 1)] : []) + ($type === 'story' ? ['title'=>$event[4], 'ready'=>$event[5]] : []));
 			$this->notes->notify($n);
 			if ($type !== 'review') {
 				$sent[$today] = $now->modify('tomorrow')->getTimestamp();
 			}
-			$sent[$key] = $type === 'pause' ? time()+30*86400 : $expires;
+			foreach ($all as $k => $e) {
+				$sent[$k] = $type === 'pause' ? time()+30*86400 : $e[2];
+			}
 			$this->config->setUserValue($uid, Application::APP_ID, 'alert_sent', json_encode($sent));
 		}
 	}

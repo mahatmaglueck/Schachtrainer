@@ -49,6 +49,9 @@ async function one(browser,out,width,height,colorScheme,lang,namen){
    const vorn=[r.trainer,r.brett,r.hilfe].filter(i=>i>=0);assert.deepEqual(vorn,vorn.map((_,i)=>i),'Vorn Trainer, elektronisches Brett, Hilfe: '+r.namen)
    assert.ok(r.gold.length<=1,'Höchstens ein goldener Knopf: '+r.namen);if(r.gold.length)assert.equal(r.gold[0],r.namen.length-1,'Der goldene Knopf steht zuletzt: '+r.namen)
    assert.deepEqual(r.unten,[],'Darunter kein Menü');assert.deepEqual(r.oben,[],'Darüber kein Menü');assert.ok(r.lage-r.kopf>=0&&r.lage-r.kopf<=16,'Das Brett beginnt direkt unter dem Titel: '+r.kopf+' bis '+r.lage);assert.equal(r.raet,false,'Die Bewertung verrät nichts');assert.deepEqual(errors,[])
+   // Zen macht nur unsichtbar: Das Brett bleibt überall auf den Pixel stehen, der Knopf liegt nie darauf (René, 27.12.2026)
+   if(await p.locator('#zentop').isVisible()){const ort=()=>p.evaluate(()=>{const b=[...document.querySelectorAll('#board,#zboard')].find(e=>e.getClientRects().length).getBoundingClientRect(),z=$('zentop').getBoundingClientRect();return[[b.left,b.top,b.width].map(Math.round).join(),z.bottom<=b.top+1||z.left>=b.right-1]}),vor=await ort();assert.equal(vor[1],true,'Knopf neben dem Brett')
+    await p.locator('#zentop').click();await p.waitForTimeout(450);assert.equal(await p.evaluate(()=>ZEN.on),true,'Zen an');assert.deepEqual(await ort(),vor,'Brett bleibt im Zen stehen');await p.locator('#zentop').click();await p.waitForTimeout(450);assert.deepEqual(await ort(),vor,'Brett bleibt nach Zen stehen')}else fehler.push(at+': kein Zen-Knopf')
    if(out&&handy)await p.screenshot({path:path.join(out,`menueband-${n}.png`)})
   }catch(e){fehler.push(at+': '+e.message.replace(/\s+/g,' ').slice(0,260)+' '+errors.join(' ').slice(0,200))}finally{await p.close()}
  }

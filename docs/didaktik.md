@@ -65,7 +65,7 @@ Die gespeicherte Trainerwahl prägt die Einladung und den Wiedereinstieg. Bei de
 
 ## Reihenfolge und Grenzen
 
-Pro lokalem Tag höchstens ein automatischer Lernimpuls. Ein begonnenes Abenteuer am letzten Tag hat Vorrang. Danach folgen neu belegter Lernfortschritt, Trainerfreischaltung, Wiedereinstieg, Revanche, letzter Tag eines unberührten Abenteuers und neue Abenteuer. Nicht mehr passende Anlässe entfallen. Persönliche Einladungen zur Nachbesprechung werden getrennt zugestellt. Auch sie beachten die Ruhezeit.
+Pro lokalem Tag höchstens ein automatischer Lernimpuls. Ein begonnenes Abenteuer am letzten Tag hat Vorrang. Danach folgen Herausforderungen (alle offenen in einer Meldung), neu belegter Lernfortschritt, Trainerfreischaltung, Wiedereinstieg, letzter Tag eines unberührten Abenteuers und neue Abenteuer. Nicht mehr passende Anlässe entfallen. Persönliche Einladungen zur Nachbesprechung werden getrennt zugestellt. Auch sie beachten die Ruhezeit.
 
 Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kann innerhalb von sieben Kalendertagen gemeldet werden, je Motiv nur einmal. Die Pausenerinnerung ist vom siebten bis zum dreizehnten Tag möglich. Eine erneute Trainingseinheit beendet die Pause.
 

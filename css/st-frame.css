@@ -1853,7 +1853,8 @@ body.tacticView .bwrap>.bbox{translate:calc(var(--axis) / -2)}
  body.tacticView #board.cgb{width:calc(var(--squares) + var(--axis));margin-inline:auto}
  body.tacticView #board.cgb + .ov{left:calc((100% - var(--squares) + var(--axis)) / 2);width:var(--squares)}
 }
-.zfocus .bdHead{display:none}
+/* Der Platz bleibt. Sonst rutscht das Brett am Handy unter den Knopf oben rechts. */
+.zfocus .bdHead{visibility:hidden}
 @media(max-width:760px){
  #hview .trHead small{display:none}
  #trainingLabel:not(:empty){flex-basis:100%;order:3}

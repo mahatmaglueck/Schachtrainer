@@ -2,6 +2,7 @@
 declare(strict_types=1);
 use OCA\Schachtrainer\Service\JourneyPlan as Plan;
 require __DIR__.'/../lib/Service/JourneyPlan.php';
+require __DIR__.'/../lib/Service/Champions.php';
 function checkAlert(bool $ok, string $msg): void {
 	if (!$ok) {
 		throw new RuntimeException($msg);
@@ -40,6 +41,17 @@ $on['riv']['ben']['on'] = 2;
 checkAlert(!isset(eventsAt('2026-03-08',$on)['rival-ben-123']), 'accepted rematch does not ask again');
 $on['riv']['ben']['on'] = 1;
 checkAlert(isset(eventsAt('2026-03-08',$on)['rival-ben-123']), 'next level asks again');
+// Weltmeister: erst nach der Geschichte, der Erste mit den wenigsten Niederlagen, jedes Mal ein neuer Schlüssel.
+$t = (new DateTimeImmutable('2026-03-08', new DateTimeZone('Europe/Berlin')))->getTimestamp() * 1000;
+checkAlert(eventsAt('2026-03-08', ['done'=>['dorf1'=>1]]) === [], 'champions wait for the end of the story');
+checkAlert(eventsAt('2026-03-08', ['done'=>['heim1'=>1]]) === ['champion-steinitz-0'=>['champion','steinitz',0]], 'first champion');
+checkAlert(eventsAt('2026-03-08', ['done'=>['heim1'=>1], 'wc'=>['won'=>['steinitz'=>1], 'next'=>$t+1]]) === [], 'next champion waits');
+checkAlert(array_keys(eventsAt('2026-03-08', ['wc'=>['won'=>['steinitz'=>1], 'next'=>$t]])) === ["champion-lasker-$t"], 'next champion');
+$all = array_fill_keys(array_keys(OCA\Schachtrainer\Service\Champions::ALL), 1);
+checkAlert(Plan::champion(['wc'=>['won'=>$all]]) === ['steinitz', 0] && Plan::champion(['ngp'=>1, 'wc'=>['won'=>['steinitz'=>2]+$all]]) === ['lasker', 0], 'second round');
+checkAlert(isset(eventsAt('2026-03-08', ['riv'=>['schatten'=>['lv'=>0,'next'=>123]]])['rival-schatten-123']), 'shadow');
+checkAlert(Plan::priority(['rival','ben',0],[]) < Plan::priority(['goal','take',0],[]) && Plan::priority(['champion','tal',0],[]) > Plan::priority(['end','winter',0],['done'=>['win1'=>1]]), 'challenges before learning, after a last day');
+checkAlert(Plan::pref('champion') === 'rival' && Plan::pref('story') === 'event' && Plan::pref('goal') === 'goal', 'one box for all challenges');
 $hero['lp'] = ['minutes'=>5, 'cards'=>[['next'=>'2026-03-08']]];
 checkAlert(isset(eventsAt('2026-03-08',$hero)['cards-2026-03-08']), 'due learning cards');
 checkAlert(!isset(eventsAt('2026-03-07',$hero)['cards-2026-03-08']), 'future cards');
