@@ -1103,9 +1103,6 @@ function pickOpen(o) {
 repLabel();
 document.body.classList.toggle('picking', !!o);
 $('pickbody').classList.toggle('hide', !o);
-$('picksum').classList.toggle('hide', o);
-const d = DATA[W];
-$('picksumtx').textContent = `${d.label} ${d.name} → ${line.name}`;
 }
 function showConfirm() {
 $('confirm').classList.remove('hide');
@@ -2439,7 +2436,6 @@ $('mode')
 .querySelectorAll('button')
 .forEach(b => b.classList.toggle('on', b.dataset.m == m));
 VW.k = null;
-$('colrow').classList.toggle('hide', m == 'learn');
 $('drillrow').classList.toggle('hide', m != 'drill');
 $('playrow').classList.toggle('hide', m != 'play');
 $('rnd').classList.toggle('hide', view != 'auto');
@@ -3830,6 +3826,7 @@ $('gtrain')
 b =>
 (b.onclick = () => {
 const k = b.dataset.t;
+ksZu();
 if (k == 'explore') prepExplore();
 else if (k.startsWith('quiz')) startQuiz(k.split(':')[1]);
 else if (k.startsWith('rep')) startRep(k.split(':')[1]);
@@ -4029,10 +4026,7 @@ ask =
 SAMPLE && PR.data
 ? `<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`
 : '';
-const here = h.length
-? `<button type="button" class="btn pri pqplay" id="pqplay">Ab hier gegen ${esc(c.n)} spielen</button>`
-: '';
-tx = `<div class="cobub one" data-ui="flush-left"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`;
+tx = `<div class="cobub one" data-ui="flush-left"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${ask}</div></div>`;
 }
 $('onum').textContent = num;
 $('olabel').textContent = lb;
@@ -4066,14 +4060,7 @@ coChat(
 }
 }
 extRow('Trainer fragen', 'Spielen ab hier');
-if (CO.on && PR.data) {
 $('preprow').classList.add('hide');
-if ($('pqplay'))
-$('pqplay').onclick = e => {
-e.stopPropagation();
-prepB();
-};
-}
 }
 function prepPush(u) {
 if (mvUci(PR.g, u)) {
@@ -4698,67 +4685,14 @@ return out.filter(Boolean).map(esc).join(' ');
 function prepGreet() {
 renderPrepInfo();
 const c = PR.c,
-co = coach(),
-st = PR.greet,
-both = hasCol('w') && hasCol('b');
-let q, btns;
-if (st == 1) {
-q = `Möchtest du typische Züge lernen oder dagegen üben?`;
-btns = [
-['l', 'Lernen', 1],
-['u', 'Üben', 0],
-];
-} else {
-q = `Welche Farbe hat ${esc(c.n)}?`;
-btns = [
-...(hasCol('w') ? [['w', `${esc(c.n)} hat Weiß`, 1]] : []),
-...(hasCol('b') ? [['b', `${esc(c.n)} hat Schwarz`, 0]] : []),
-['x', '← Zurück', 0],
-];
-}
+co = coach();
 const body =
-`<p>${st == 1 ? esc(co.intro.replace('{n}', c.n)) + ' ' : ''}${st == 1 ? prepSummary() : ''}</p>`.replace(
-'<p></p>',
-'',
-) +
-`<p>${q}</p><div class="cobtns">${btns.map(([k, t, pri]) => `<button class="btn${pri ? ' pri' : ''}" data-cta="${k}">${t}</button>`).join('')}</div>` +
-(st == 1 ? `<details class="cdet"><summary>Alle Zahlen</summary>${$('prepinfo').innerHTML}</details>` : '');
+`<p>${esc(co.intro.replace('{n}', c.n))} ${prepSummary()}</p>` +
+`<details class="cdet"><summary>Alle Zahlen</summary>${$('prepinfo').innerHTML}</details>`;
 return CO.on ? body : `<div class="pgreet">${body}</div>`;
 }
 function bindGreet() {
-const el = $('otext');
-bindRep(el);
-el.querySelectorAll('[data-cta]').forEach(
-b =>
-(b.onclick = e => {
-e.stopPropagation();
-const k = b.dataset.cta;
-if (k == 'l' || k == 'u') {
-PR.gact = k;
-const cols = ['w', 'b'].filter(hasCol);
-if (cols.length == 1) {
-go(cols[0]);
-return;
-}
-PR.greet = 2;
-draw();
-return;
-}
-if (k == 'x') {
-PR.greet = 1;
-draw();
-return;
-}
-go(k);
-}),
-);
-function go(his) {
-PR.greet = 0;
-if (PR.gact == 'l') startQuiz(his);
-else startRep(his == 'w' ? 'b' : 'w');
-renderGegner();
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+bindRep($('otext'));
 }
 function repVsHim() {
 if (!PR.data) return '';
@@ -8259,7 +8193,7 @@ return EG.arrow ? [['b', EG.arrow.slice(0, 4)]] : [];
 const endCanBack = () => ['miss', 'lost'].includes(EG.state) && EG.g.history({ verbose: true }).at(-1)?.color === EG.my;
 function endWay(e) {
 const now = ['try', 'think'].includes(EG.state) ? endStep(e.id, EG.g) : null;
-return `<details class="openingMore endWay"${EG.way ? ' open' : ''}><summary>${esc(T('end.way'))}</summary><ol>${[0, 1, 2].map(i => `<li${i === now ? ' aria-current="step"' : ''}>${esc(endStepText(e.id, i))}</li>`).join('')}</ol></details>`;
+return `<ol class="endWay">${[0, 1, 2].map(i => `<li${i === now ? ' aria-current="step"' : ''}>${esc(endStepText(e.id, i))}</li>`).join('')}</ol>`;
 }
 function endCard() {
 if (timedEnd) return timedCard();
@@ -8281,14 +8215,11 @@ EG.state == 'win'
 ? 'Wandle den Bauern um'
 : 'Halte Remis';
 $('oside').textContent = EG.my == 'w' ? 'du Weiß' : 'du Schwarz';
-const t =
-`<span class="thinkQ" data-say role="status">${lehrSie(EG.msg || esc(T('end.' + e.id + '.q')))}</span>` + endWay(e);
+const t = `<span class="thinkQ" data-say role="status">${lehrSie(EG.msg || esc(T('end.' + e.id + '.q')))}</span>`;
 $('otext').innerHTML = coOnL()
 ? coBubHTML(t, EG.state == 'win' ? 'praise' : ['lost', 'miss'].includes(EG.state) ? 'crit' : '')
 : t;
-$('otext').querySelector('.endWay').ontoggle = x => {
-EG.way = x.target.open;
-};
+ksNeu('weg');
 const back = endCanBack(),
 next = EG.state === 'win';
 extRow(
@@ -8519,7 +8450,7 @@ olT('Die ersten {n} eigenen Züge', 'Your first {n} moves').replace('{n}', o.cou
 );
 }
 function olStart(spec, story) {
-$('repChoice').open = false;
+ksZu();
 guard(() => {
 const r = REP[spec.rep];
 if (!r) return;
@@ -8807,7 +8738,7 @@ $('replist')
 .forEach(
 b =>
 (b.onclick = () => {
-$('repChoice').open = false;
+ksZu();
 const v = b.dataset.r;
 if (v == 'custom' && view == 'man') {
 pickOpen(true);
@@ -16990,7 +16921,6 @@ info();
 setMode(mode, true);
 });
 };
-$('pickedit').onclick = () => pickOpen(true);
 const HJ_IMG = (window.__NC && window.__NC.img) || 'img/hero/';
 const HJ_PICS = {};
 const hjPic = n => HJ_PICS[n] || HJ_IMG + n + '.jpg';
@@ -29817,6 +29747,7 @@ box.querySelectorAll('[data-gt]').forEach(
 b =>
 (b.onclick = () => {
 const k = b.dataset.gt;
+ksZu();
 if (k == 'plan') gtPlanOpen();
 else gtDrill(k);
 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -36990,7 +36921,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.93.0', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.94.0', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -37001,7 +36932,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.93.0';
+const draft = fen + '\n' + move + '\n1.94.0';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -39702,6 +39633,11 @@ $('oside').textContent = '';
 $('olabel').textContent = gmName(r.d.white) + ' – ' + gmName(r.d.black);
 $('preprow').classList.add('hide');
 }
+const GM_ZEICHEN = { gmAi: 'sparkle', gmShow: 'eye', gmKeep: 'archive', aiPgnCopy: 'link', aiLeave: 'undo' };
+function gmTaten(r, L, tat) {
+r.taten = L.map(([id, wort, gold]) => ({ k: id, id, gold, ic: GM_ZEICHEN[id], t: T(wort), f: el => tat[id](el) }));
+krPaint();
+}
 function gmCard() {
 const r = GMR;
 if (r.study) {
@@ -39720,14 +39656,18 @@ s === 'prep' || s === 'intro' ? '' : s === 'end' ? total + ' / ' + total : Math.
 const p = t => '<p>' + esc(t) + '</p>',
 hint = t => '<p class="hint">' + esc(t) + '</p>',
 h = t => '<h4 class="ngl" tabindex="-1">' + esc(t) + '</h4>';
-const act = (...b) => '<div class="rnActions">' + b.filter(Boolean).join('') + '</div>';
+let taten = [];
+const act = (...b) => {
+taten = b.filter(Boolean);
+return '';
+};
 let body = '';
 if (s === 'prep') body = '<p role="status">' + esc(T('gm.prep', { p: r.pct || 0 })) + '</p>';
 else if (s === 'intro')
 body =
 h([d.event, gmWhen(d.date)].filter(Boolean).join(' · ')) +
 p(total ? gmT(r, 'intro', { n, k: total }) : T('gp.nokey')) +
-act(rnButton('gmNext', 'gm.start', true), rnButton('gmAi', 'ai.title')) +
+act(['gmNext', 'gm.start', true], ['gmAi', 'ai.title']) +
 hint(source);
 else if (s === 'run') body = hint(T('gm.run'));
 else if (s === 'ask' || s === 'think')
@@ -39736,13 +39676,13 @@ h(T('gm.key', { a: r.k + 1, b: total })) +
 p(T('gm.ask')) +
 (s === 'think'
 ? '<p class="hint" role="status">' + esc(T('own.check')) + '</p>'
-: hint(T(r.keys[r.k].err ? 'think.step1' : 'think.q4')) + act(rnButton('gmShow', 'gm.show')));
+: hint(T(r.keys[r.k].err ? 'think.step1' : 'think.q4')) + act(['gmShow', 'gm.show']));
 else if (s === 'told')
 body =
 h(r.told.head) +
 (r.told.reply ? p(r.told.reply) : '') +
 r.told.out.map(p).join('') +
-act(rnButton('gmNext', 'gm.next', true), rnButton('gmAi', 'ai.title')) +
+act(['gmNext', 'gm.next', true], ['gmAi', 'ai.title']) +
 hint(gmT(r, 'auto', { n }));
 else
 body =
@@ -39753,9 +39693,9 @@ esc(T('gm.rule')) +
 esc(gmRule(r)) +
 '</p>' +
 act(
-rnButton('gmAgain', 'gm.again', true),
-rnButton('gmAi', 'ai.title'),
-window.__NC && r.gid && !r.kept && Object.keys(r.notes).length ? rnButton('gmKeep', 'gm.keep') : '',
+['gmAgain', 'gm.again', true],
+['gmAi', 'ai.title'],
+window.__NC && r.gid && !r.kept && Object.keys(r.notes).length ? ['gmKeep', 'gm.keep'] : '',
 ) +
 '<p class="hint" role="status">' +
 esc(r.msg || '') +
@@ -39766,10 +39706,8 @@ esc(r.msg || '') +
 : esc(source)) +
 '</p>';
 $('otext').innerHTML = '<section id="gmPanel">' + body + '</section>';
-const on = (id, f) => {
-const b = $(id);
-if (b) b.onclick = () => f(b);
-};
+const tat = {},
+on = (id, f) => (tat[id] = f);
 on('gmNext', gmRun);
 on('gmAi', () => aiOpen(aiFromGm(r)));
 on('gmShow', () => gmAnswer(null));
@@ -39779,6 +39717,7 @@ Object.assign(r, { k: -1, hits: 0, seen: [], msg: '', told: null });
 r.max = 0;
 gmRun();
 });
+gmTaten(r, taten, tat);
 }
 const PR_GAMES = new Map(),
 PR_MAX = 25;
@@ -42844,23 +42783,23 @@ const s = r.study,
 h = t => '<h4 class="ngl" tabindex="-1">' + esc(t) + '</h4>',
 p = t => '<p>' + esc(t) + '</p>',
 mark = '<p class="hint aiMark">' + icon('warn') + ' ' + esc(T('ai.mark')) + '</p>';
-let body;
+let body, taten, weiter;
 if (r.vr) {
 const v = s.vars[r.vr.k];
 body =
-h(aiFrom(v)) +
-'<p><b>' +
-esc(sanNum(r.fens[v.i], v.san)) +
-'</b></p>' +
-(v.text ? p(v.text) + mark : '') +
-'<div class="rnActions">' +
-rnButton('aiVarBack', 'ai.varback', true) +
-'</div>';
+h(aiFrom(v)) + '<p><b>' + esc(sanNum(r.fens[v.i], v.san)) + '</b></p>' + (v.text ? p(v.text) + mark : '') + '';
+taten = [['aiVarBack', 'ai.varback', true]];
 } else {
 const vars = s.vars.map((v, k) => ({ ...v, k })).filter(v => v.i === r.i - 1),
 next = [...new Set([...Object.keys(s.notes).map(Number), ...s.vars.map(v => v.i + 1)])]
 .sort((a, b) => a - b)
 .find(i => i > r.i);
+weiter = next;
+taten = [
+['aiPgnCopy', 'ai.pgn'],
+r.before && ['aiLeave', 'ai.leave'],
+next !== undefined && ['aiNext', 'ai.next', true],
+].filter(Boolean);
 body =
 h(r.labels[r.i]) +
 (s.notes[r.i] ? p(s.notes[r.i]) : '<p class="hint">' + esc(T('ai.nonote')) + '</p>') +
@@ -42878,13 +42817,6 @@ esc(aiFrom(v)) +
 '</small></button>',
 )
 .join('') +
-'<div class="rnActions">' +
-(next !== undefined
-? '<button type="button" class="btn pri" data-ainext="' + next + '">' + esc(T('ai.next')) + '</button>'
-: '') +
-rnButton('aiPgnCopy', 'ai.pgn') +
-(r.before ? rnButton('aiLeave', 'ai.leave') : '') +
-'</div>' +
 (s.end < r.uci.length ? '<p class="hint">' + esc(T('ai.short', { m: r.labels[s.end] })) + '</p>' : '') +
 (s.bad ? '<p class="hint">' + esc(T('ai.bad', { n: s.bad })) + '</p>' : '') +
 '<p class="hint" role="status" id="aiMsg">' +
@@ -42902,20 +42834,18 @@ aiVarOpen(+b.dataset.aivar);
 gmFocus();
 }),
 );
-el.querySelectorAll('[data-ainext]').forEach(
-b =>
-(b.onclick = () => {
-gmGo(+b.dataset.ainext);
-$('gmPanel').querySelector('[data-ainext]')?.focus({ preventScroll: true }) || gmFocus();
-}),
-);
-if ($('aiVarBack')) $('aiVarBack').onclick = () => aiVarGo('f');
-if ($('aiLeave')) $('aiLeave').onclick = () => aiLeave(r);
-if ($('aiPgnCopy'))
-$('aiPgnCopy').onclick = () =>
+gmTaten(r, taten, {
+aiVarBack: () => aiVarGo('f'),
+aiLeave: () => aiLeave(r),
+aiNext: () => {
+gmGo(weiter);
+if (!$('aiNext')) gmFocus();
+},
+aiPgnCopy: () =>
 aiCopy(aiPgn(r.G, s), null, t => {
 r.msg = t;
 if ($('aiMsg')) $('aiMsg').textContent = t;
+}),
 });
 }
 const jcKey = () => 'ot-kalender' + (window.__NC?.uid ? ':' + window.__NC.uid : '');
@@ -44946,6 +44876,7 @@ $('spKreise').onclick = e => {
 const k = e.target.closest('[data-kr]')?.dataset.kr;
 if (k === 'co') return $('coon').click();
 if (k === 'neu') return mtNeu();
+if (ksTipp(k, e.target.closest('button'))) return;
 if (!+k) return;
 pvAnalyse(+k);
 pvBackTo(() => {
@@ -45563,6 +45494,156 @@ preventScroll: true,
 },
 true,
 );
+const KS = { L: [] };
+function ksListe() {
+if (['auto', 'man'].includes(view) && ['learn', 'drill', 'play'].includes(mode)) return ksEroeffnung();
+if (view === 'gegner' && mode === 'prep' && PR.c) return ksGegner();
+if (mode === 'endg' && !timedEnd) return [{ k: 'weg', ic: 'route', t: T('end.way'), feld: () => endWay(ENDG[EG.i]) }];
+if (mode === 'gm' && GMR) return GMR.taten || [];
+return [];
+}
+function ksEroeffnung() {
+const selbst = mode === 'drill',
+kurs = olActive(),
+neu = !kurs && !$('olNext').classList.contains('hide'),
+farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
+return [
+{
+k: 'selbst',
+ic: 'pawn',
+t: trRaw('Selbst ziehen'),
+an: selbst,
+f: () =>
+$('mode')
+.querySelector(`[data-m=${selbst ? 'learn' : 'drill'}]`)
+.click(),
+},
+mode !== 'learn' &&
+!kurs && {
+k: 'farbe',
+html: `<span class="krFarbe ${side}" aria-hidden="true"></span>`,
+t: trRaw('Deine Farbe:') + ' ' + farbe(side),
+f: () =>
+$('col')
+.querySelector(`[data-c=${side === 'w' ? 'b' : 'w'}]`)
+.click(),
+},
+{ k: 'rep', ic: 'book', t: T('train.repertoire'), n: srsCount(), feld: 'repFeld' },
+view === 'man' && {
+k: 'katalog',
+ic: 'edit',
+t: trRaw('Individuell') + ' · ' + trRaw('Ändern'),
+an: !$('pickbody').classList.contains('hide'),
+f: () => {
+const auf = $('pickbody').classList.contains('hide');
+pickOpen(auf);
+krPaint();
+if (auf) $('manbox').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+},
+},
+neu && { k: 'weiter', gold: true, t: $('olNext').textContent, f: () => $('olNext').click() },
+];
+}
+function ksGegner() {
+const c = PR.c,
+frei = PR.mode === 'explore' && !PR.drill && !PR.gtPlan,
+zug = frei && PR.data && PR.g.history().length,
+lernen = trRaw('Lernen') + ' · ' + trRaw('Üben');
+return [
+{ k: 'profil', bild: c, t: T('pr.title') + ' · ' + c.n, f: () => cpOpen(c.id) },
+{ k: 'wahl', ic: 'user', t: trRaw('Gegner wechseln'), f: () => openPicker('gegner') },
+{ k: 'spiel', ic: 'swords', t: trRaw('Spielen'), f: () => newBotGame(c) },
+frei && !CO.on && { k: 'frage', ic: 'message', t: trRaw('Trainer fragen'), f: () => coChat() },
+!frei && {
+k: 'erkunden',
+ic: 'compass',
+t: trRaw('Erkunden'),
+f: () => {
+PR.gtPlan = false;
+prepExplore();
+renderGegner();
+},
+},
+{ k: 'ueben', gold: frei && !zug, ic: 'target', t: lernen, feld: 'gtrain' },
+zug && { k: 'abhier', gold: true, t: trRaw('Spielen ab hier'), f: prepB },
+];
+}
+function ksPaint() {
+KS.L = ksListe().filter(Boolean);
+krSetzen(
+$('krSeite'),
+KS.L.filter(x => !x.gold)
+.map(ksKnopf)
+.join(''),
+);
+krSetzen(
+$('krGold'),
+KS.L.filter(x => x.gold)
+.map(ksKnopf)
+.join(''),
+);
+}
+function ksKnopf(x) {
+const zustand =
+(x.id ? ` id="${x.id}"` : '') +
+(x.feld ? ` aria-expanded="${BD.open?.id === 'ks-' + x.k}" aria-controls="bdTool"` : '') +
+('an' in x ? ` aria-pressed="${!!x.an}"` : ''),
+wort = x.t + (x.n ? ` (${x.n})` : ''),
+bild =
+x.html ||
+(x.bild
+? `<span class="krBild krWer"${hjAv(x.bild.id).replace(/ data-cp="[^"]*"/, '')}>${esc(x.bild.e)}</span>`
+: icon(x.ic));
+if (x.gold) return `<button type="button" class="btn pri krText" data-kr="${x.k}"${zustand}>${esc(x.t)}</button>`;
+return `<button type="button" class="kr" data-kr="${x.k}"${zustand} aria-label="${esc(wort)}" title="${esc(wort)}">${bild}${x.n ? `<span class="krZahl" aria-hidden="true">${x.n}</span>` : ''}</button>`;
+}
+function ksTipp(k, el) {
+const x = KS.L.find(x => x.k === k);
+if (!x) return false;
+if (x.feld) ksFeld(x);
+else x.f(el);
+return true;
+}
+function ksFeld(x) {
+const id = 'ks-' + x.k;
+if (bdToggle(id)) return;
+const teil = typeof x.feld === 'string' ? $(x.feld) : null,
+heim = teil?.parentElement;
+const w = bdPanel(id, esc(x.t), teil ? '' : x.feld(), still => {
+if (teil) heim.append(teil);
+krPaint();
+if (!still && document.activeElement === document.body)
+document.querySelector(`#spKreise [data-kr="${x.k}"]`)?.focus({ preventScroll: true });
+});
+if (teil) w.querySelector('.ced-b').append(teil);
+krPaint();
+bdShow();
+}
+function ksZu() {
+if (BD.open?.id.startsWith('ks-')) BD.open.__close();
+}
+function ksNeu(k) {
+const x = BD.open?.id === 'ks-' + k && KS.L.find(x => x.k === k);
+if (x && typeof x.feld === 'function') BD.open.querySelector('.ced-b').innerHTML = x.feld();
+}
+{
+const k0 = krPaint;
+krPaint = function () {
+k0.apply(this, arguments);
+ksPaint();
+};
+for (const name of ['draw', 'renderRepList', 'renderGegner']) {
+const f0 = { draw, renderRepList, renderGegner }[name],
+f = function () {
+const r = f0.apply(this, arguments);
+ksPaint();
+return r;
+};
+if (name === 'draw') draw = f;
+else if (name === 'renderRepList') renderRepList = f;
+else renderGegner = f;
+}
+}
 {
 const b = document.getElementById('zshare');
 if (b && window.__SERVER) {

@@ -75,6 +75,7 @@ $('spKreise').onclick = e => {
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
   if (k === 'neu') return mtNeu();
+  if (ksTipp(k, e.target.closest('button'))) return;
   if (!+k) return;
   pvAnalyse(+k);
   // Zurück geht es in die laufende Partie. Ist noch kein Zug gespielt, gibt es sie noch nicht.

@@ -36,7 +36,6 @@ function setMode(m, keepSide, practice) {
     .querySelectorAll('button')
     .forEach(b => b.classList.toggle('on', b.dataset.m == m));
   VW.k = null;
-  $('colrow').classList.toggle('hide', m == 'learn');
   $('drillrow').classList.toggle('hide', m != 'drill');
   $('playrow').classList.toggle('hide', m != 'play');
   $('rnd').classList.toggle('hide', view != 'auto');

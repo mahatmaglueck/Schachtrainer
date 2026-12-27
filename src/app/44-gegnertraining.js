@@ -326,6 +326,7 @@ function gtTrainRows() {
     b =>
       (b.onclick = () => {
         const k = b.dataset.gt;
+        ksZu();
         if (k == 'plan') gtPlanOpen();
         else gtDrill(k);
         window.scrollTo({ top: 0, behavior: 'smooth' });

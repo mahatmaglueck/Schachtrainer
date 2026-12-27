@@ -146,7 +146,7 @@ function endArrows() {
 const endCanBack = () => ['miss', 'lost'].includes(EG.state) && EG.g.history({ verbose: true }).at(-1)?.color === EG.my;
 function endWay(e) {
   const now = ['try', 'think'].includes(EG.state) ? endStep(e.id, EG.g) : null;
-  return `<details class="openingMore endWay"${EG.way ? ' open' : ''}><summary>${esc(T('end.way'))}</summary><ol>${[0, 1, 2].map(i => `<li${i === now ? ' aria-current="step"' : ''}>${esc(endStepText(e.id, i))}</li>`).join('')}</ol></details>`;
+  return `<ol class="endWay">${[0, 1, 2].map(i => `<li${i === now ? ' aria-current="step"' : ''}>${esc(endStepText(e.id, i))}</li>`).join('')}</ol>`;
 }
 function endCard() {
   if (timedEnd) return timedCard();
@@ -168,14 +168,11 @@ function endCard() {
             ? 'Wandle den Bauern um'
             : 'Halte Remis';
   $('oside').textContent = EG.my == 'w' ? 'du Weiß' : 'du Schwarz';
-  const t =
-    `<span class="thinkQ" data-say role="status">${lehrSie(EG.msg || esc(T('end.' + e.id + '.q')))}</span>` + endWay(e);
+  const t = `<span class="thinkQ" data-say role="status">${lehrSie(EG.msg || esc(T('end.' + e.id + '.q')))}</span>`;
   $('otext').innerHTML = coOnL()
     ? coBubHTML(t, EG.state == 'win' ? 'praise' : ['lost', 'miss'].includes(EG.state) ? 'crit' : '')
     : t;
-  $('otext').querySelector('.endWay').ontoggle = x => {
-    EG.way = x.target.open;
-  };
+  ksNeu('weg');
   const back = endCanBack(),
     next = EG.state === 'win';
   extRow(
@@ -412,7 +409,7 @@ function olDetail(o) {
   );
 }
 function olStart(spec, story) {
-  $('repChoice').open = false;
+  ksZu();
   guard(() => {
     const r = REP[spec.rep];
     if (!r) return;
@@ -707,7 +704,7 @@ function renderRepList() {
     .forEach(
       b =>
         (b.onclick = () => {
-          $('repChoice').open = false;
+          ksZu();
           const v = b.dataset.r;
           if (v == 'custom' && view == 'man') {
             pickOpen(true);

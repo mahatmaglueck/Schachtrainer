@@ -34,14 +34,14 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(await p.evaluate(()=>ENDG.filter(e=>{const l=endList(e);return l.length!==4||new Set(l).size!==4||l.some(f=>{const g=new Chess(f);return g.fen()!==f||g.game_over()||g.turn()!==(e.goal==='draw'?'b':'w')||endStep(e.id,g)==null})}).map(e=>e.id)),[])
   // 3 · Zuerst nur die Frage, der Weg bleibt zu und verrät nichts. Kopf in der Sprache des Nutzers.
   for(const id of ['kqk','krk','krrk','kpk','kpkd','lucena','philidor']){
-   await go(id);assert.equal(await say(),await T('end.'+id+'.q'));assert.equal(await p.locator('#otext .endWay li').first().isVisible(),false);assert.equal(await p.locator('#otext .endWay li[aria-current]').count(),1);await fits()
+   await go(id);assert.equal(await say(),await T('end.'+id+'.q'));assert.equal(await p.locator('.endWay').count(),0,'Der Weg steckt im runden Knopf');assert.equal(await p.evaluate(()=>(endWay(ENDG[EG.i]).match(/aria-current/g)||[]).length),1);await fits()
    if(!de)assert.doesNotMatch(await p.locator('#bdTitle').innerText(),/Dame|König|Turm|Bauer|Zug|Stellung/)
   }
   // 4 · Drei Tipps: Schritt (zählt nicht als Hilfe), Figur, Zug. Danach bringt der Zug den nächsten Schritt.
-  await go('lucena');await p.locator('#otext .endWay summary').click();await p.locator('#otext .endWay li').first().waitFor();await shot('weg')
-  await hint();assert.equal(await say(),await T('end.lucena.1'));assert.deepEqual(await p.evaluate(()=>[EG.hinted,hintSq,EG.arrow]),[false,null,null]);assert.ok(await p.locator('#otext .endWay li').first().isVisible(),'Der Weg bleibt offen')
+  await go('lucena');await p.locator('#krSeite [data-kr=weg]').click();await p.locator('#bdTool .endWay li').first().waitFor();const dran=()=>p.evaluate(()=>[...document.querySelectorAll('#bdTool .endWay li')].findIndex(e=>e.hasAttribute('aria-current')));assert.equal(await dran(),0);await shot('weg')
+  await hint();assert.equal(await say(),await T('end.lucena.1'));assert.deepEqual(await p.evaluate(()=>[EG.hinted,hintSq,EG.arrow]),[false,null,null]);assert.ok(await p.locator('#bdTool .endWay li').first().isVisible(),'Der Weg bleibt offen')
   await hint();assert.deepEqual(await p.evaluate(()=>[EG.hinted,hintSq,EG.arrow]),[true,'c1',null]);await hint();assert.equal(await p.evaluate(()=>EG.arrow),'c1d1');assert.match(await say(),de?/Td1\+ passt zum Plan/:/Лd1\+/);await shot('tipp')
-  await move('c1d1');assert.equal(await p.evaluate(()=>[EG.state,EG.tip,endStep('lucena',EG.g)].join()),'try,0,1');await fits()
+  await move('c1d1');assert.equal(await p.evaluate(()=>[EG.state,EG.tip,endStep('lucena',EG.g)].join()),'try,0,1');assert.equal(await dran(),1,'Der Weg zeigt den nächsten Schritt');await p.locator('#krSeite [data-kr=weg]').click();assert.equal(await p.locator('.endWay').count(),0);await fits()
   // 5 · Verschenkt: sofort gesagt, mit dem passenden Schritt. Zurücknehmen stellt die Stellung wieder her, gelöst gilt dann als „mit Hilfe“.
   for(const [id,bad,good,key] of [['kpk','e6d5','e6d6','end.misswin'],['kpkd','e8d7','e8e7','end.missdraw']]){
    await go(id);const fen=await p.evaluate(()=>EG.g.fen());await move(bad);assert.equal(await p.evaluate(()=>EG.state),'miss',id)
