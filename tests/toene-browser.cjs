@@ -62,7 +62,9 @@ async function one(browser,out,width,height,theme,lang,fx){
   await p.evaluate(()=>{fxClear();mgStart('kuchen');MGS.set={solo:true,par:2,men:[{q:naSq('a1'),c:'w',t:'r'}],food:[[naSq('a4'),'f'],[naSq('d4'),'f']]};MGS.g=naGame(MGS.set);draw()});await wait(400);await heard()
   // Auf den Ton warten, nicht auf die Uhr: Ein belasteter Rechner braucht länger. Danach darf keiner mehr nachkommen.
   const next=async()=>{let h=[];for(let i=0;i<60&&!h.length;i++){await wait(50);h=await heard()}await wait(250);return[...h,...await heard()]}
-  await tap('a1');await tap('b1');assert.deepEqual(await next(),['zug'],'Leeres Feld '+at);await tap('b1');await tap('a1');assert.deepEqual(await next(),['zug'],'Zurück '+at);await tap('a1');await tap('a4');assert.deepEqual(await next(),['schlag'],'Kuchen '+at)
+  // Erst weitertippen, wenn die Figur gewählt ist. Sonst sagt ein Fehler nicht, welcher Tipp fehlte.
+  const zieh=async(a,b)=>{await tap(a);await p.waitForFunction(a=>sel===a,a);await tap(b)}
+  await zieh('a1','b1');assert.deepEqual(await next(),['zug'],'Leeres Feld '+at);await zieh('b1','a1');assert.deepEqual(await next(),['zug'],'Zurück '+at);await zieh('a1','a4');assert.deepEqual(await next(),['schlag'],'Kuchen '+at)
   // 6 · Der Klang selbst: hörbar, nie übersteuert, und der stärkste Moment liegt auf dem Bild.
   if(fx==='voll'){
    const wave=await p.evaluate(async()=>{const old={...TON},o={};try{for(const n of Object.keys(TONE))for(const full of [false,true]){const c=new OfflineAudioContext(1,22050*2.6,22050);tonUse(c);TON.out.gain.value=.55;TONE[n](.005,{full,val:3,col:3})
