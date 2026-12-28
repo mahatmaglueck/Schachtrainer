@@ -2,6 +2,7 @@
    Holt jeden Baustein aus der laufenden App, dazu nur die Stile, die er braucht. Was es gibt und wofür, steht in tools/baukasten/bausteine.json. */
 const fs=require('node:fs'),path=require('node:path'),R=path.join(__dirname,'..'),ORT=path.join(R,'tools/baukasten'),ZIEL=path.join(R,'tools/baukasten.html')
 const plan=()=>JSON.parse(fs.readFileSync(path.join(ORT,'bausteine.json'),'utf8'))
+const {tippe}=require('./browser-fixture.cjs')
 const SEITE={heute:'heute',trainieren:'train',spielen:'spielen',reise:'held',profil:'trainer'}
 // Formen, die erst nach einem Handgriff zu sehen sind: Kennung, was zu tun ist, wo sie steht. Jede wird in der App wirklich geöffnet.
 const kuerzen=(sel,n)=>p=>p.evaluate(([sel,n])=>[...document.querySelectorAll(sel)].slice(n).forEach(x=>x.remove()),[sel,n])
@@ -35,13 +36,13 @@ const FORMEN=[
  ['partieende',async p=>{await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';game.load_pgn('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6');draw();CO.stats={acc:[],praise:0,inacc:0};PG.over={res:'1-0',why:'resign'};finishTrainerGame()});await p.locator('.geCard').waitFor()},'.geCard'],
  ['zugleiste',p=>p.evaluate(require('./review-fixture.cjs')),'#znav'],
  ['auswertung',async()=>{},'#zen .zcard'],
- ['teilen',p=>p.locator('#zshare').click(),'#sow .ced']
+ ['teilen',p=>tippe(p.locator('#zshare')),'#sow .ced']
 ]
 async function sammeln(browser,port){
  const P=plan(),p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE',colorScheme:'light'});p.setDefaultTimeout(6000);try{
   // Fester Tag, damit Datum und Tagesplan immer gleich sind
   await p.clock.setFixedTime(new Date('2027-03-08T10:00:00'));await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+port+'/frame');await p.waitForFunction(()=>HJ.synced);await p.locator('#tdgo').waitFor();await p.evaluate(()=>{HJ.me={...HJ.me,name:'Alex'};window.BK={teile:{},css:new Map}})
+  await p.goto('http://127.0.0.1:'+port+'/frame');await p.waitForFunction(()=>HJ.synced);await p.locator('#tdLos').waitFor();await p.evaluate(()=>{const s=lpLoad();s.probe={cards:[],solved:0,finished:hjToday()};lpStore(s);ls.set('ot-today','null');tdRender();HJ.me={...HJ.me,name:'Alex'};window.BK={teile:{},css:new Map}})
   await p.evaluate(()=>{
    // Regeln, die auf ein Element des Bausteins oder seine Umgebung passen
    const ohne=x=>x.trim().replace(/::?(before|after|hover|active|focus(-visible|-within)?|disabled|first-letter|marker|placeholder|selection|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?/g,'')||'*'

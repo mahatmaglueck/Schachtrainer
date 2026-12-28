@@ -46,7 +46,7 @@ async function chesscom(browser){
  await p.locator('#welName').fill('Springerfan');await p.locator('#welw .btn.pri').click();await p.waitForFunction(()=>/: 3/.test(document.querySelector('#welGames')?.textContent));assert.match(await p.locator('.welRate').innerText(),/Springerfan.*1420/s);assert.deepEqual([a.names,a.saved],[{chesscom:'Springerfan'},[3]])
  await p.locator('#welw .btn.pri').click();await a.probe();assert.deepEqual(await a.stand(),['chesscom',true,1420,0])
  // Neu laden: weder das Fenster noch Gustavs Anfang kommen wieder.
- await p.waitForFunction(()=>true);await p.waitForTimeout(900);assert.equal(a.hero().from,'chesscom');await p.evaluate(()=>goTab('heute'));await p.reload();await p.locator('#tdgo').waitFor();await p.waitForTimeout(700);assert.equal(await p.locator('#welw,#hjpro').count(),0);await a.end()
+ await p.waitForFunction(()=>true);await p.waitForTimeout(900);assert.equal(a.hero().from,'chesscom');await p.evaluate(()=>goTab('heute'));await p.reload();await p.locator('#tdLos').waitFor();await p.waitForTimeout(700);assert.equal(await p.locator('#welw,#hjpro').count(),0);await a.end()
  // Wenige Partien: keine Wertung übernehmen. „Später“ führt nach „Heute“, nicht zu Gustav.
  const b=await open(browser,{wins:4});await b.win();await b.p.locator('[data-from=chesscom]').click();await b.p.locator('#welName').fill('Springerfan');await b.p.keyboard.press('Enter');await b.p.locator('.welRate').waitFor();assert.doesNotMatch(await b.p.locator('.welRate').innerText(),/1420/)
  await b.p.locator('#welw [data-wel="0"]').click();await b.p.waitForTimeout(300);assert.deepEqual(await b.stand(),['chesscom',true,800,0]);assert.equal(await b.p.evaluate(()=>view),'heute');await b.end()
@@ -72,12 +72,12 @@ async function lichess(browser){
 // „Fortschritt zurücksetzen“: Partien und Konten bleiben, trotzdem beginnt alles von vorn. Das Fenster kommt wieder, ohne neue Anmeldung.
 async function again(browser){
  const games=[{id:1,played_at:Date.now()/1000-9e4,result:'1-0',mot:{}}],old={xp:400,done:{dorf1:1},pro:1,stgV:1,stg:6,elo:900,eloN:9,eloH:[],from:'new',news:{'s-x':1}}
- const a=await open(browser,{hero:old,games,names:{lichess:'Turmfan',chesscom:'Springerfan'}}),{p}=a;await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);await p.waitForTimeout(400);assert.equal(await p.locator('#welw').count(),0,'vorher nicht')
+ const a=await open(browser,{hero:old,games,names:{lichess:'Turmfan',chesscom:'Springerfan'}}),{p}=a;await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced);await p.waitForTimeout(400);assert.equal(await p.locator('#welw').count(),0,'vorher nicht')
  await p.evaluate(()=>stgResetAsk());await p.locator('#askw [data-yes]').click();await a.win();assert.deepEqual([a.hero().xp||0,a.hero().from],[0,undefined])
  await p.locator('[data-from=chesscom]').click();assert.equal(await p.locator('#welName').inputValue(),'Springerfan');await p.locator('#welw [data-wel="0"]').click()
  await p.locator('[data-from=lichess]').click();await p.locator('.welRate').waitFor();assert.match(await p.locator('.welRate').innerText(),/Turmfan.*1650/s);await p.locator('#welw .btn.pri').click();await a.probe();assert.deepEqual(await a.stand(),['lichess',true,1650,0]);await a.end()
 }
 // Erst das Profil, dann das Konto: Die Elo folgt der Wertung, solange hier noch keine Partie gewertet ist. Danach nie mehr.
 async function elo(browser){
- for(const [n,want] of [[0,1420],[3,900]]){const a=await open(browser,{hero:{xp:40,done:{dorf1:1},pro:1,stgV:1,stg:1,...(n?{elo:900,eloN:n,eloH:[{e:900}]}:{})}}),{p}=a;await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);await p.evaluate(()=>goTab('trainer'));await p.waitForFunction(e=>HJ.s.elo===e,n?900:800);await p.evaluate(()=>accSave({chesscom:'Springerfan'}));await p.waitForFunction(()=>TV.rt?.cc?.rapid?.r===1420);await p.waitForTimeout(100);assert.equal(await p.evaluate(()=>HJ.s.elo),want);await a.end()}
+ for(const [n,want] of [[0,1420],[3,900]]){const a=await open(browser,{hero:{xp:40,done:{dorf1:1},pro:1,stgV:1,stg:1,...(n?{elo:900,eloN:n,eloH:[{e:900}]}:{})}}),{p}=a;await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced);await p.evaluate(()=>goTab('trainer'));await p.waitForFunction(e=>HJ.s.elo===e,n?900:800);await p.evaluate(()=>accSave({chesscom:'Springerfan'}));await p.waitForFunction(()=>TV.rt?.cc?.rapid?.r===1420);await p.waitForTimeout(100);assert.equal(await p.evaluate(()=>HJ.s.elo),want);await a.end()}
 }

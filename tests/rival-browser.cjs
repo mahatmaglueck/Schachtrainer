@@ -8,7 +8,7 @@ module.exports=async function rivals(browser,out){
   p.setDefaultTimeout(8000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor()
    const elo=await p.evaluate(()=>{HJ.s.riv={};['kai','ben','mira'].forEach((id,i)=>HJ.s.riv[id]={lv:0,next:i+1});goTab('spielen');return spOpp('ben').elo})
    assert.deepEqual(await p.locator('#spBots [data-td]:has(.hot)').evaluateAll(b=>b.map(x=>x.dataset.td)),['bot-kai','bot-ben','bot-mira'],'Alle Rückkehrer stehen vorn')
    if(out)await p.screenshot({path:path.join(out,'rival-auswahl-'+width+'-'+theme+'.jpg'),quality:84})

@@ -17,7 +17,7 @@ async function one(browser,out,width,height,theme,lang,fx){
  let k=0;await p.route('**/api/tactics/next**',r=>r.fulfill({json:PZ[Math.min(k++,PZ.length-1)]}))
  await p.route('**/api/tactics/result**',r=>r.fulfill({json:{delta:0,rating:1000}}))
  await p.addInitScript(([l,fx])=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx}))localStorage.setItem('ot-'+k,v)},[lang,fx])
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
  const shot=n=>out&&p.screenshot({path:path.join(out,`toene-${n}-${width}-${theme}.jpg`),quality:84})
  const xy=async s=>{const r=await p.locator('#board cg-board').boundingBox(),f=await p.evaluate(()=>flip),x=s.charCodeAt(0)-97,y=+s[1]-1;return[r.x+((f?7-x:x)+.5)*r.width/8,r.y+((f?y:7-y)+.5)*r.height/8]}
  const tap=async s=>p.mouse.click(...await xy(s)),drag=async(a,b)=>{await p.mouse.move(...await xy(a));await p.mouse.down();await p.mouse.move(...await xy('d4'),{steps:4});await p.mouse.move(...await xy(b),{steps:4});await p.mouse.up()}
@@ -62,7 +62,9 @@ async function one(browser,out,width,height,theme,lang,fx){
   await p.evaluate(()=>{fxClear();mgStart('kuchen');MGS.set={solo:true,par:2,men:[{q:naSq('a1'),c:'w',t:'r'}],food:[[naSq('a4'),'f'],[naSq('d4'),'f']]};MGS.g=naGame(MGS.set);draw()});await wait(400);await heard()
   // Auf den Ton warten, nicht auf die Uhr: Ein belasteter Rechner braucht länger. Danach darf keiner mehr nachkommen.
   const next=async()=>{let h=[];for(let i=0;i<60&&!h.length;i++){await wait(50);h=await heard()}await wait(250);return[...h,...await heard()]}
-  await tap('a1');await tap('b1');assert.deepEqual(await next(),['zug'],'Leeres Feld '+at);await tap('b1');await tap('a1');assert.deepEqual(await next(),['zug'],'Zurück '+at);await tap('a1');await tap('a4');assert.deepEqual(await next(),['schlag'],'Kuchen '+at)
+  // Erst weitertippen, wenn die Figur gewählt ist. Sonst sagt ein Fehler nicht, welcher Tipp fehlte.
+  const zieh=async(a,b)=>{await tap(a);await p.waitForFunction(a=>sel===a,a);await tap(b)}
+  await zieh('a1','b1');assert.deepEqual(await next(),['zug'],'Leeres Feld '+at);await zieh('b1','a1');assert.deepEqual(await next(),['zug'],'Zurück '+at);await zieh('a1','a4');assert.deepEqual(await next(),['schlag'],'Kuchen '+at)
   // 6 · Der Klang selbst: hörbar, nie übersteuert, und der stärkste Moment liegt auf dem Bild.
   if(fx==='voll'){
    const wave=await p.evaluate(async()=>{const old={...TON},o={};try{for(const n of Object.keys(TONE))for(const full of [false,true]){const c=new OfflineAudioContext(1,22050*2.6,22050);tonUse(c);TON.out.gain.value=.55;TONE[n](.005,{full,val:3,col:3})

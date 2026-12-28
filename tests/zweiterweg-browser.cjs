@@ -21,7 +21,7 @@ async function one(browser,out,width,height,theme,lang){
   while(TC.state==='try'){if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4));document.querySelector('#lessonPromotion [data-promote=q]')?.click()}await new Promise(r=>setTimeout(r,30))}},how)
  const round=async hows=>{for(const [i,h] of hows.entries()){await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try'&&!TC.busy);await solve(h);await p.waitForFunction(()=>TC.done);await p.evaluate(()=>tacB())}}
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
  return async()=>{try{
   // 1 · Schnell aufgegebene Partien zählen nicht. Remis und Niederlage ohne Sieg zählen, beim dritten Mal kommt der Hinweis.
   assert.deepEqual((await game(6,'0-1')).slice(0,2),[0,false]);assert.deepEqual((await game(12,'0-1')).slice(0,2),[1,false]);assert.deepEqual((await game(12,'1/2-1/2')).slice(0,2),[2,false])

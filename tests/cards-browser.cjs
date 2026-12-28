@@ -1,6 +1,6 @@
 /* Eigener Browserkontext, damit die fünf Karten keine anderen Tests beeinflussen. */
 const assert=require('node:assert/strict')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function cards(browser){
  seed({state:{lm:{},endg:{}},hero:{done:{dorf1:1},pro:true,stgV:1,stg:6}})
  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE'})
@@ -26,7 +26,7 @@ module.exports=async function cards(browser){
   // Der Jahreskalender öffnet unter der Serie auf „Heute“ und führt dorthin zurück
   await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdStreak').click();await p.locator('#classWeek').click()
   assert.equal(await p.locator('#classYear .trainingScroll [data-day][data-heat]').count(),365)
-  await p.keyboard.press('Escape');assert(await p.locator('#tdgo').isVisible());await p.locator('#sw [data-v="train"]').click();await all();assert(await p.locator('#lpProbe,[data-td=lpProbe]').first().isVisible())
+  await p.keyboard.press('Escape');assert(await p.locator('#tdLos').isVisible());await p.locator('#sw [data-v="train"]').click();await all();assert.equal(await p.locator('#lpProbe,[data-td=lpProbe]').count(),await p.evaluate(()=>+!tdProbeHeute()),'Die Lernprobe startet an genau einer Stelle')
   for(const width of [320,390,430,1280]){
    await p.setViewportSize({width,height:844})
    for(const selector of [...['lpStart','classRule','free-study','lernpfad','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
@@ -56,13 +56,13 @@ module.exports=async function cards(browser){
   await all();await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.p?.lp?.capture&&TC.state==='try')
   for(const el of ['#board','#otitle','#otext'])assert(await p.locator(el).isVisible(),el)
-  await p.locator('#tacChat').click()
+  await tippe(p.locator('#tacChat'))
   await p.locator('#classNote textarea').fill('b7')
   await p.locator('#classNote [data-save]').click()
   await p.locator('#trainingBack').click()
   await all();await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.capture)
-  await p.locator('#tacChat').click()
+  await tippe(p.locator('#tacChat'))
   assert.equal(await p.locator('#classNote textarea').inputValue(),'b7')
   await p.keyboard.press('Escape')
   await p.evaluate(()=>lessonCapture(1))
@@ -224,7 +224,7 @@ module.exports.gallery=async function(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
    await p.locator('#sw [data-v="train"]').click()
    const all=async()=>{if(!await p.locator('#trainingFree').isVisible())await p.locator('#trAll').click()}
-   await p.locator('#trAll').waitFor();await shot('1-plan');await all();await p.locator('[data-td=free-study]').waitFor()
+   await p.locator('#trAll').waitFor({state:'attached'});await shot('1-plan');await all();await p.locator('[data-td=free-study]').waitFor()
    assert.equal(await p.locator('#trainingFree .stgl').count(),0)
    await all();await p.locator('[data-td=free-study]').click()
    await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.pair===0)
@@ -267,7 +267,7 @@ module.exports.gallery=async function(browser,out){
    assert.equal(await free.locator('.tdCard:is([data-td^=trip-],[data-td=speed],[data-td=clock],[data-td^=vg-])').count(),10)
    assert.equal(await odds.locator('.tdGroupH small').textContent(),'ohne Wertung')
    assert(await free.evaluate(el=>[...el.querySelectorAll('.tdCard')].every(b=>b.scrollWidth<=b.clientWidth+1)))
-   await free.screenshot({path:path.join(out,'unterricht-'+width+'-'+theme+'-reise.jpg'),quality:84})
+   await p.locator('#today').screenshot({path:path.join(out,'unterricht-'+width+'-'+theme+'-reise.jpg'),quality:84})
   }finally{await p.close()}
  }
 }

@@ -353,3 +353,5 @@ if (window.__NC) {
     zn.appendChild(b);
   }
 }
+// Fenster schmaler oder breiter gezogen: „Alle Übungen“ ist am Rechner offen, am Handy hinter der Zeile (49-training.js).
+trWeit().addEventListener?.('change', () => trAllPaint());

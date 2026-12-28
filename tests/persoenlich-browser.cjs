@@ -9,7 +9,7 @@ module.exports=async function personal(browser,out){
  const app=async(ui,local)=>{
   const p=await browser.newPage({viewport:{width:390,height:844},locale:'de-DE'});p.setDefaultTimeout(9000)
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',...l}))localStorage.setItem('ot-'+k,v)},local||{})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent(JSON.stringify(ui)));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);return p}
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent(JSON.stringify(ui)));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced);return p}
  // Die Wahl gilt in der App, auch wenn das Gerät noch etwas anderes gespeichert hat
  for(const [ui,want,local] of [[{},['geschnitzt',true,true]],[{pieces:'klar',voices:'0'},['klar',true,false],{pieces:'bauernhain'}],[{sound:'0'},['geschnitzt',false,false]],[{sound:'0',voices:'1'},['geschnitzt',false,true]]]){
   const p=await app(ui,local);try{assert.deepEqual(await p.evaluate(()=>[document.documentElement.dataset.pieces,tonOn(),vlCoachOn()]),want,JSON.stringify(ui))}finally{await p.close()}}

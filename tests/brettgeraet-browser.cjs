@@ -1,7 +1,7 @@
 /* Elektronisches Brett: verbinden, Stellung mitlesen, Lichter, Abbruch und Ausfall. Das Brett ist nachgebildet,
    die Bytes der Grundstellung stammen aus einem Mitschnitt an einem echten Chessnut Air. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function board(browser,out){
  const runs=[[320,640,'light','de'],[390,844,'dark','de'],[1280,900,'light','de'],[390,844,'light','ru']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  await Promise.all(runs.map(r=>one(browser,out,...r)))
@@ -47,7 +47,7 @@ async function one(browser,out,width,height,theme,lang){
  const fits=async what=>assert.deepEqual(await p.evaluate(()=>{const o=[],w=document.querySelector('#askw:not(.hide)')||document.querySelector('#cpw');if(document.documentElement.scrollWidth>innerWidth+1)o.push('Seite zu breit');for(const b of w.querySelectorAll('.askBtns .btn,.prKreise>.btn')){const r=b.getBoundingClientRect();if(r.height<43.5||!b.closest('.prKreise')&&r.right>innerWidth+1||b.scrollWidth>b.clientWidth+1)o.push(b.textContent||b.ariaLabel)}if(/\b(bg|kz)\.[a-z]+\b/.test(w.innerText))o.push('Schlüssel statt Text');return o}),[],what+' bei '+at)
  try{
   await p.addInitScript(fake);await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
   const karte=async()=>{await p.evaluate(()=>cpOpen('lotte'));await kreis.waitFor()},an=async()=>{await p.waitForFunction(()=>BG.zustand==='an'&&BG.akku!=null);assert.equal(await p.locator('#cpw [data-pract=play]').isVisible(),true,'Beim Gegner geblieben '+at)},verbinden=async()=>{await kreis.click();await an()},trennen=async()=>{if(await kreis.getAttribute('aria-expanded')!=='true')await kreis.click();await tat('aus').click();await p.waitForFunction(()=>BG.zustand==='aus')}
   // Ein Fenster gibt es nur, wenn etwas nicht klappt. Es sagt, was hilft, und bietet das Protokoll an
   const hilfe=async(...k)=>{const t=(await Promise.all(k.map(x=>T(x)))).join(' ');await p.waitForFunction(t=>document.querySelector('#askw:not(.hide) .ced-b p')?.textContent===t,t);await fits('Hilfe '+k)},zu=async()=>{await p.locator('#askw [data-no]').click();await p.locator('#askw').waitFor({state:'hidden'})}
@@ -92,7 +92,7 @@ async function one(browser,out,width,height,theme,lang){
   // 8 · Kachel: verbinden, dann von selbst weiter zur Gegnerwahl
   await p.evaluate(()=>goTab('spielen'));const kachel=p.locator('#spPlat [data-td=brett]');assert.equal(await p.evaluate(()=>document.querySelector('#spPlat [data-td=brett] .ic').innerHTML===new DOMParser().parseFromString(icon('bluetooth'),'text/html').querySelector('.ic').innerHTML),true,'Bluetooth-Zeichen auf der Kachel');await kachel.click();await p.waitForFunction(()=>BG.zustand==='an');await hinweis(await T('bg.choose',{n:'Chessnut GO'}));assert.deepEqual(await p.evaluate(()=>[view,scrollY]),['spiel',0]);assert.equal(await kachel.locator('small').textContent(),await T('kz.bt1'));assert.equal(await p.locator('#hjtoast.on #hjtgo').count(),0,'Keine Reise in dieser Meldung');await shot('gegner')
   // 8a · Unter dem Brett klappt derselbe Kreis auf und bleibt es, wenn neu gezeichnet wird
-  await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off');krAuf(true)});await p.locator('#krVorn [data-bgan]').click();assert.equal(await p.locator('#krVorn [data-bgtat]').count(),3);await p.evaluate(()=>draw());assert.equal(await p.locator('#krVorn [data-bgtat]').count(),3);await shot('partie');await p.locator('#krVorn [data-bgtat=aus]').click();await p.evaluate(()=>krPaint());assert.deepEqual(await p.evaluate(()=>[document.querySelectorAll('[data-bgtat]').length,BG.zustand]),[0,'aus'])
+  await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off')});await tippe(p.locator('#krVorn [data-bgan]'));assert.equal(await p.locator('#krVorn [data-bgtat]').count(),3);await p.evaluate(()=>draw());assert.equal(await p.locator('#krVorn [data-bgtat]').count(),3);await shot('partie');await tippe(p.locator('#krVorn [data-bgtat=aus]'));await p.evaluate(()=>krPaint());assert.deepEqual(await p.evaluate(()=>[document.querySelectorAll('[data-bgtat]').length,BG.zustand]),[0,'aus'])
   // 8b · Opera am Android: Der Knopf ist da, der Browser lehnt aber ab. Dann steht da, dass er es nicht kann, und nichts von Berechtigungen
   await karte();await p.evaluate(()=>{FB.mode='opera'});await kreis.click();await hilfe('bg.nobt');assert.deepEqual(await p.evaluate(()=>[!!document.querySelector('#askw [data-yes]'),bgKann()]),[true,false]);await zu();await p.evaluate(()=>{BG.unfaehig=false;FB.mode='none'})
   // 9 · Ohne Bluetooth im Browser: kein Knopf beim Gegner, die Kachel erklärt es

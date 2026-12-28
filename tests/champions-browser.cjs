@@ -25,7 +25,7 @@ async function one(browser,out,width,height,theme,lang){
  const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),shot=x=>out&&p.screenshot({path:path.join(out,`champions-${x}-${lang}-${width}.png`)}),zu=()=>p.evaluate(()=>document.querySelectorAll('#cpw').forEach(w=>w.__close?.()))
  const fits=async(sel,was)=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,was+' passt'+at);const t=await p.locator(sel).innerText();assert.doesNotMatch(t,/\b(chp|gm|hm|pr|find)\.\w|\{\w\}|undefined|NaN|null/,was+': Texte vorhanden'+at);assert.deepEqual(await p.locator(sel).evaluate(el=>[...el.querySelectorAll('.btn')].filter(b=>b.getClientRects().length&&(b.getBoundingClientRect().height<43.5||b.scrollWidth>b.clientWidth+1)).map(b=>b.textContent)),[],was+': Knöpfe'+at)}
  try{
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced&&typeof cpOpen==='function'&&typeof chpLoad==='function');await p.evaluate(()=>hjBoard())
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&typeof cpOpen==='function'&&typeof chpLoad==='function');await p.evaluate(()=>hjBoard())
   assert.equal(asked,0,'Erst ein Profil oder die Suche fragt den Server'+at)
   // Profil: zu wenig Partien, also steht da, wie viele fehlen. Im Kopf der Held der Geschichte.
   await p.evaluate(()=>goTab('trainer'));const kachel=p.locator('#prMine [data-prcard=like]');await kachel.waitFor()

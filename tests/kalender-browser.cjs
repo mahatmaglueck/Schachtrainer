@@ -4,7 +4,7 @@ const {server,seed,calendarPuts}=require('./browser-fixture.cjs')
 module.exports=async function calendar(browser,out){
  const at=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d},key=n=>{const d=at(n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
  const hero=()=>({pro:true,stgV:1,stg:99,xp:900,elo:900,eloN:3,rst:0,done:{dorf1:at(7).getTime(),dorf2:1,bru1:at(7).getTime()},stars:{},skip:{},cnt:{tac:3,own:0,end:0,line:0},th:{fork:2},
-  opp:{ben:{w:3,g:4,l:1,d:0,last:at(7).getTime()}},eloH:[{t:at(7).getTime(),r:880,o:'ben',s:1},{t:at(8).getTime(),r:870,o:'ben',s:0}],badges:[{wk:'2026-W50',type:'fork',ts:at(7).getTime()}],exam:{erna:'alt',fridolin:'ok'}})
+  opp:{ben:{w:3,g:4,l:1,d:0,last:at(7).getTime()}},eloH:[{t:at(7).getTime(),r:880,o:'ben',s:1},{t:at(7).getTime()-36e5,r:870,o:'ben',s:0}],badges:[{wk:'2026-W50',type:'fork',ts:at(7).getTime()}],exam:{erna:'alt',fridolin:'ok'}})
  async function open(width,theme,data){
   seed({state:{lm:{},endg:{kpk:{help:false}}},hero:hero(),...data})
   const p=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[]

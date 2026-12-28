@@ -7,7 +7,7 @@ module.exports=async function elo(browser,out){
   const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=lang+' '+width;p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
    const mit=(rt,s={})=>p.evaluate(([rt,s])=>{TV.rt=rt;Object.assign(HJ.s,{elo:1050,eloN:14,eloH:[{t:1,r:1050}]},s);return[hjEloShown(),hjEloMix(),hjEloText()]},[rt,s]),w=(r,n=20)=>({r,n}),mix=l=>p.evaluate(l=>T('pr.mix',{l}),l)
    // Jede Quelle zählt gleich viel. Schnellschach vor Blitz, erst ab zehn Partien.
    assert.deepEqual(await mit({li:{rapid:w(1200),blitz:w(1500)},cc:{rapid:w(900)}}),[1050,await mix('Lichess 1200 · Chess.com 900 · Schachtrainer 1050'),'1050'],at)
@@ -26,7 +26,7 @@ module.exports=async function elo(browser,out){
  }))
  // Antwortet eine Plattform nicht, gilt ihr letzter Wert, solange das Konto dasselbe ist
  {seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1},pro:1,stgV:1,stg:99,elo:1000,eloN:3}});const p=await browser.newPage({viewport:{width:390,height:844},locale:'de-DE'});try{
-  await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)});await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
+  await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)});await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor()
   const nach=konto=>p.evaluate(async konto=>{window.__SERVER=true;ls.set('ot-tvr',JSON.stringify({t:0,li:{rapid:{r:1234,n:50}},cc:null,liName:'anna',ccName:''}));api=async()=>({user:{lichess:konto}});window.fetch=async()=>{throw Error('offline')};await tvRatings(true);return TV.rt.li?.rapid.r??null},konto)
   assert.equal(await nach('anna'),1234);assert.equal(await nach('bernd'),null,'Kein Wert von einem anderen Konto')
  }finally{await p.close()}}

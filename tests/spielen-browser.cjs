@@ -13,7 +13,7 @@ module.exports=async function play(browser,out){
   const card=id=>p.locator(`#spside [data-td="${id}"]`),ids=g=>p.locator(`#${g} [data-td]`).evaluateAll(b=>b.map(x=>x.dataset.td)),shelf=g=>p.locator(`#${g} .tdShelf`),left=g=>shelf(g).evaluate(e=>e.scrollLeft)
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
    await p.evaluate(DAY=>{
     const now=Math.floor(Date.now()/1000),G=(source,opp,result,my_color,d)=>({id:d,source,white:my_color==='w'?'tester':opp,black:my_color==='w'?opp:'tester',result,my_color,played_at:now-d*DAY,summary:{}}),a0=api
     const games={trainer:[G('trainer','Lotte (≈600)','1-0','w',1),G('trainer','Lotte (≈600)','0-1','w',2),G('trainer','Vera','1-0','b',3),G('trainer','MeisterMuster-Bot','1/2-1/2','w',5),G('trainer','Unbekannt','1-0','w',21)],
@@ -26,7 +26,7 @@ module.exports=async function play(browser,out){
    },DAY)
    await card('match-11').waitFor();await p.waitForFunction(()=>document.querySelector('[data-td="bot-lotte"] small')?.textContent===T('mt.won'))
    // 1 · Fünf Reihen, keine Reiter, eine Hauptaktion, ohne Scrollen erreichbar
-   assert.deepEqual(await p.locator('#spside .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['spOpen','spBots','spFriends','spMini','spPlat']);assert.equal(await p.locator('#spielbox .seg.tabs:visible').count(),0)
+   assert.deepEqual(await p.locator('#spside .tdGroup').evaluateAll(g=>g.map(x=>x.id)),width>850?['spOpen','spBots','spFriends','spPlat','spMini']:['spOpen','spBots','spFriends','spMini','spPlat']);assert.equal(await p.locator('#spielbox .seg.tabs:visible').count(),0)
    const bots=await ids('spBots');assert.deepEqual(bots.slice(0,5),['bot-kai','bot-ben','bot-lotte','bot-vera','bot-b7'],'Erst wer zurück ist, dann zuletzt gespielte');assert.equal(bots.at(-1),'more');assert.equal(new Set(bots).size,bots.length)
    assert.deepEqual(await ids('spOpen'),['match-11','match-13'],'Erst wo du am Zug bist, dann wo du wartest');assert.equal(await card('match-13').locator('.mb b').count(),32,'Die Karte zeigt die Stellung')
    assert.deepEqual(await ids('spFriends'),['friend-lichess:schachfuchs','friend-chesscom:knightrider88','friend-nc:bernd','friend-pgn:<b>karl</b>','invite'],'Die zuletzt gespielten zuerst. Wer nur eine laufende Partie hat, steht oben')

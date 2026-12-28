@@ -44,6 +44,7 @@ const ICN = {
   baer: '<circle cx="12" cy="7.800" r="3.900"/><circle cx="8.400" cy="4.400" r="1.600"/><circle cx="15.600" cy="4.400" r="1.600"/><path d="M8.900 10.700C7.600 12 7 13.700 7 15.500c0 3 2 5 5 5s5-2 5-5c0-1.800-.6-3.500-1.900-4.800M7.200 13.600c-1.700-.1-2.700.8-2.700 2M16.800 13.600c1.700-.1 2.700.8 2.700 2"/>',
   zugr: '<path d="M4 12h15m-5-5 5 5-5 5"/>',
   zugu: '<path d="M12 20V5m-5 5 5-5 5 5"/>',
+  mehr: '<path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4" stroke-linecap="round"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
   cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
   map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
@@ -62,6 +63,10 @@ const ICN = {
     '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9 9 0 0 1 12 5c5 0 9 5 10 7a13 13 0 0 1-3 3.9M6.6 6.6C4.3 8 2.8 10.2 2 12c1 2 5 7 10 7a9 9 0 0 0 4-.9"/>',
   mountain: '<path d="m3 20 6-11 4 6 2-3 6 8z"/>',
   undo: '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  // Von vorn ist ein Kreis, zurücknehmen (undo) ein Pfeil nach links.
+  neustart: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/>',
+  wechsel: '<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>',
+  pfeil: '<circle cx="6" cy="18" r="2.5"/><path d="M8 16 19 5M11 5h8v8"/>',
   excl: '<path d="M12 4v11M12 19.5h.01"/>',
   excl2: '<path d="M9 4v11M9 19.5h.01M15 4v11M15 19.5h.01"/>',
   crown: '<path d="m3 7 4 4 5-6 5 6 4-4-2 12H5zM5 21h14"/>',

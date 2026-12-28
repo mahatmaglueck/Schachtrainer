@@ -3,7 +3,7 @@ const {server,requests}=require('./browser-fixture.cjs');
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
 (async()=>{let browser;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{localStorage.setItem('ot-stgall','1');localStorage.setItem('ot-hjlock','0');localStorage.setItem('ot-coach','erna');localStorage.setItem('ot-lang','de')});
- await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdgo').waitFor();
+ await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdLos').waitFor();
  assert.match(await page.locator('#today').innerText(),/Kennenlernen/);assert.doesNotMatch(await page.locator('#today').innerText(),/4.*fällig/);
  await page.locator('#sw [data-v="train"]').click();await page.locator('#sw [data-v="train"].on').waitFor();
  await page.locator('#trainingStart').click();await page.locator('#openingLesson').waitFor({state:'visible'});
@@ -48,7 +48,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  await page.evaluate(()=>goTab('train'))
  await page.locator('[data-lpmin="0"]').evaluate(b=>b.click())
  // Progress round trip survives reload; snapshot task titles do not disappear after completion.
- await page.waitForTimeout(900);await page.reload();await page.locator('#tdgo').waitFor();assert.equal(await page.evaluate(()=>Object.values(lmGet())[0].learning['w:3'].days.length),1);
+ await page.waitForTimeout(900);await page.reload();await page.locator('#tdLos').waitFor();assert.equal(await page.evaluate(()=>Object.values(lmGet())[0].learning['w:3'].days.length),1);
  // Die Hauptaktion muss bei Theo auch oberhalb der mobilen Navigation Platz finden.
  await page.evaluate(()=>{
   HJ.s=hjNorm({pro:true,xp:500})

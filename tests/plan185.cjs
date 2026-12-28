@@ -352,7 +352,7 @@ console.log('Unterricht · fünf Mentoren, Reise, Stellungspaare, Import, Rochad
 {
  let stamp=0,stored=null
  const clock={window:{addEventListener(){}},Chess,Date:{now:()=>stamp},
-  ENDG:[{t:'Dame'},{t:'Turm'}],T:k=>k,trRaw:k=>k,draw:()=>{},boardClear(){},$:()=>({}),
+  ENDG:[{t:'Dame'},{t:'Turm'}],T:k=>k,trRaw:k=>k,draw:()=>{},boardClear(){},$:()=>({classList:{toggle(){}},querySelector:()=>null}),
   mvUci:ctx.mvUci,lpStorageKey:()=> 'account',EG:{},clearInterval(){},
   ls:{set:(k,v)=>{stored=v},get:()=>stored}}
  vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/62-zeitendspiel.js','utf8'),clock)

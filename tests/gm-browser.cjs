@@ -1,6 +1,6 @@
 /* Großmeisterpartien im echten Browser: Suche, Liste, Nachspielen, Rückweg, Breiten und Farbschemata. Die Engine ist nachgestellt. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs'),game=require('./gm-fixture.json')
+const {tippe,server,seed}=require('./browser-fixture.cjs'),game=require('./gm-fixture.json')
 module.exports=async function grandmasters(browser,out){
  for(const width of [320,390,430,1280])for(const theme of ['light','dark']){
   const full=width===390&&theme==='light'
@@ -18,7 +18,7 @@ module.exports=async function grandmasters(browser,out){
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
-   await p.locator('#tdgo').waitFor()
+   await p.locator('#tdLos').waitFor()
    await p.evaluate(g=>{
     window.gmCalls=[]
     const real=api,row=({san,eval:_,pgn,...x})=>x
@@ -150,7 +150,7 @@ module.exports=async function grandmasters(browser,out){
     if(process.env.SHOW)console.log(await p.locator('#gmPanel').innerText())
     await fits('#gmPanel','Abschluss');await words()
     if(await p.locator('#gmKeep').count()){
-     await p.locator('#gmKeep').click();await p.waitForFunction(()=>GMR.kept)
+     await tippe(p.locator('#gmKeep'));await p.waitForFunction(()=>GMR.kept)
      const notes=JSON.parse((await p.evaluate(()=>gmCalls.at(-1)))[1])
      assert.equal(notes.side,'w');assert.deepEqual(Object.keys(notes.notes).map(Number),keys.map(i=>i+1),'Kommentar gehört zum Zug des Großmeisters')
     }

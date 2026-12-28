@@ -1250,7 +1250,7 @@ function prTrain(D, k, w) {
   }
   guard(async () => {
     // Aus „Trainieren“ geöffnet: Zurück führt es wieder auf diese Seite.
-    if (view === 'training') TR.back = { td: 'free-gegner', y: window.scrollY, all: TR.offen, cp: D.key };
+    if (view === 'training') TR.back = { td: 'free-gegner', y: window.scrollY, all: trOffen(), cp: D.key };
     ls.set('ot-gegner', D.c.id);
     ls.set('ot-usub', 'gegner');
     setView('gegner');
@@ -1339,8 +1339,9 @@ function prMineBody() {
         T('pr.strength'),
         ext.map(([n, r]) => prRow(n, String(r.r || r))).join('') +
           (sk.kpi && sk.kpi.a !== '–' ? prRow(T('pr.acc'), sk.kpi.a + ' %', +sk.kpi.a) : ''),
-        sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? 'Elo' : T('pr.none.yet'),
-        { ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : hjEloShown() || '' },
+        sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? trRaw('Verlauf') : T('pr.none.yet'),
+        // Die Elo steht groß im Kopf des Profils und nur dort.
+        { ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : '' },
         () => [$('tvBreakdown'), $('tvrate')],
       ],
       ...chpCard(CHP.me, true),

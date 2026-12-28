@@ -468,11 +468,11 @@ function trLessons(kuer) {
     },
   ];
 }
-// Die Lernprobe steht bei den Lernkarten, außer sie steht schon ganz oben.
-function trProbe(first) {
+// Die Lernprobe startet nur an einer Stelle: oben auf „Heute“, solange sie dort dran ist, sonst hier bei den Lernkarten.
+function trProbe() {
   const s = lpLoad(),
     running = s.probe && !s.probe.finished;
-  if (first === 'lpProbe' || !(running || lpPlacement(s))) return [];
+  if (tdProbeHeute() || !(running || lpPlacement(s))) return [];
   return [
     {
       id: 'lpProbe',
@@ -712,7 +712,7 @@ function trContent(first) {
           ...free.filter(x => x.row === 'phases'),
         ],
       ],
-      ['trRules', T('tr.g.rules'), [...trLessons(), ...trProbe(first), ...free.filter(x => x.row === 'rules')]],
+      ['trRules', T('tr.g.rules'), [...trLessons(), ...trProbe(), ...free.filter(x => x.row === 'rules')]],
       ['trOdds', T('tr.g.odds'), free.filter(x => x.row === 'odds'), T('jr.unrated')],
     ],
   };
@@ -737,7 +737,10 @@ function trPicks({ options, advice }) {
 }
 const TR_ALL = { first: '' };
 const trFrom = () => T('tab.train');
-/* „Alle Übungen“ klappt auf der Seite auf (Wunsch von René, 26.12.2026). TR.offen gilt, bis man „Trainieren“ in der Leiste antippt. */
+/* „Alle Übungen“ klappt auf der Seite auf (Wunsch von René, 26.12.2026). TR.offen gilt, bis man „Trainieren“ in der Leiste antippt.
+   Am Rechner ist immer alles offen, dort ist der Platz da (reise.css, ab 851 px). */
+const trWeit = () => matchMedia('(min-width:851px)');
+const trOffen = () => TR.offen || trWeit().matches;
 function trAll(from) {
   TR.offen = true;
   trAllPaint();
@@ -756,9 +759,10 @@ function trAllPaint() {
   const w = $('trAllW'),
     b = $('trAll');
   if (!w || !b) return;
-  b.setAttribute('aria-expanded', String(!!TR.offen));
-  w.hidden = !TR.offen;
-  if (!TR.offen) {
+  const offen = trOffen();
+  b.setAttribute('aria-expanded', String(offen));
+  w.hidden = !offen;
+  if (!offen) {
     w.innerHTML = '';
     return;
   }
@@ -792,28 +796,14 @@ function trainingRender(el, av) {
   tmGmLoad();
   mistLoad();
   const bell = bellPractice,
-    repeats = trRepeats(),
     at = document.activeElement;
   // Beim Nachladen im Hintergrund bleibt der Fokus auf derselben Karte.
   if (!TR.back && el.contains(at) && (at.dataset.td || at.id === 'trAll'))
     TR.back = { td: at.dataset.td || '', y: window.scrollY, all: !!at.closest('#trAllW') };
-  const state = lpLoad(),
-    probe = state.probe,
-    running = probe && !probe.finished,
-    offer = running || lpPlacement(state);
-  // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
-  const first = bell
-    ? ['bellPractice', bell.t, bell.s, stT(['Training beginnen', 'Start training'])]
-    : offer && (running || (!probe && !repeats.length))
-      ? [
-          'lpProbe',
-          T('lp.probe'),
-          running && probe.solved ? T('path.count', { n: probe.solved, m: probe.cards.length }) : T('lp.aim'),
-          T(running ? 'lp.resume' : 'prof.begin'),
-        ]
-      : null;
+  // Vorrang hat nur der Übungslink einer Erinnerung. Die Lernprobe startet auf „Heute“ (tdProbe, 40-heute.js).
+  const first = bell ? ['bellPractice', bell.t, bell.s, stT(['Training beginnen', 'Start training'])] : null;
   TR_ALL.first = first?.[0] || '';
-  if (TR.offen && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
+  if (trOffen() && $('trAllW')) tdShelfSave($('trAllW'), TR.shelf);
   const content = trContent(TR_ALL.first),
     advice = content.advice,
     picks = trPicks(content).map(x => ({ ...x, id: 'pick-' + x.id }));
@@ -823,7 +813,7 @@ function trainingRender(el, av) {
       cls: first ? 'trStart' : 'trStart trAdvice',
       kopf: 'trHead',
       szene: 'gew1',
-      klein: `<h2 tabindex="-1">${esc(T('tab.train'))}</h2><span class="trBy"><span class="trFace" aria-hidden="true" ${av}></span>${esc(first ? tdMethod().n : T('adv.by', { n: tdMethod().n }))}</span>`,
+      klein: `<h2 tabindex="-1">${esc(T('tab.train'))}</h2><span class="trBy"><span class="trFace" aria-hidden="true" ${av}></span><span>${esc(first ? tdMethod().n : T('adv.by', { n: tdMethod().n }))}</span></span>`,
       titel: first ? first[1] : advice.t,
       text: first ? esc(first[2]) : esc(advice.why),
       knopf: first
@@ -835,7 +825,7 @@ function trainingRender(el, av) {
  <button type="button" class="geMore" id="trAll" aria-expanded="false" aria-controls="trAllW"><span>${esc(T('tr.all'))}</span>${icon('chevron', 'tdDown')}</button><div id="trAllW" hidden></div>`;
   trBind(el, [...picks, ...(advice ? [advice] : [])], false);
   $('trAll').onclick = () => {
-    if (!TR.offen) return trAll();
+    if (!trOffen()) return trAll();
     trAllZu();
   };
   trAllPaint();
@@ -845,7 +835,6 @@ function trainingRender(el, av) {
       bellPractice = null;
       trainingLaunch({ go: () => studyStart('review', null, bell.position, true) });
     };
-  if ($('lpProbe')) $('lpProbe').onclick = lpProbeGo;
   // Vom Brett zurück: dieselbe Karte, dieselbe Stelle.
   const from = TR.back,
     card = from && el.querySelector(`[data-td="${CSS.escape(from.td)}"]`);

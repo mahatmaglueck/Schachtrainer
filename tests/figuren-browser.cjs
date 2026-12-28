@@ -18,7 +18,7 @@ async function one(browser,out,width,height,theme,lang){
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v);if(!localStorage.getItem('ot-pieces'))localStorage.setItem('ot-pieces','quatsch')},lang)
  // img.decode() scheitert in Chrome bei Seiten im Hintergrund gelegentlich, das Ladeereignis nicht
  await p.addInitScript(()=>{window.load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error('Bild lädt nicht: '+src.slice(0,60)+' … '+src.length));i.src=src})})
- await p.goto(url);await p.locator('#tdgo').waitFor()
+ await p.goto(url);await p.locator('#tdLos').waitFor()
  const start=()=>p.evaluate(()=>{pgClear();goTab('spielen');spStart(spOpp('lotte'),'w','off');draw()})
  const king=()=>p.evaluate(()=>getComputedStyle(document.querySelector('#board piece.white.king')).backgroundImage)
  try{
@@ -53,7 +53,7 @@ async function one(browser,out,width,height,theme,lang){
   low('kontrast',.07);low('gleich',.07)
   // 3 · Gewählt wird nur in den persönlichen Einstellungen (persoenlich-browser.cjs). Beim nächsten Öffnen gilt der Satz überall.
   const before=await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pc-wk'))
-  await p.goto(url+(url.includes('?')?'&':'?')+'ui='+encodeURIComponent('{"pieces":"klar"}'));await p.locator('#tdgo').waitFor();await start()
+  await p.goto(url+(url.includes('?')?'&':'?')+'ui='+encodeURIComponent('{"pieces":"klar"}'));await p.locator('#tdLos').waitFor();await start()
   assert.notEqual(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pc-wk')),before)
   assert.equal(await p.evaluate(()=>document.documentElement.dataset.pieces),'klar');assert.equal(await king(),await p.evaluate(()=>{const d=document.createElement('span');d.className='pc w pk';document.body.append(d);const b=getComputedStyle(d).backgroundImage;d.remove();return b}));await shot('klar')
   assert.deepEqual(errors,[],at)

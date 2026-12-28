@@ -1,6 +1,6 @@
 /* Nach der Partie: eine Karte mit Ergebnis, Gesicht des Gegners und genau einem goldenen Schritt, der zur Lage passt. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {los,server,seed}=require('./browser-fixture.cjs')
+const {tippe,los,server,seed}=require('./browser-fixture.cjs')
 // Lottes Duell ist geschafft. Sonst wäre jede Partie gegen sie eine Partie der Reise (reisepartie-browser.cjs).
 const HERO={xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4},pro:1,stgV:1,stg:99,elo:800,eloN:14,eloH:[{t:Date.now()-9*864e5,r:800,d:5,o:'lotte',s:1}]}
 module.exports=async function ending(browser,out){
@@ -13,7 +13,7 @@ async function one(browser,out,width,height,theme,lang){
  const de=lang==='de',at=lang+' '+width,p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[]
  p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0','coach-on':'1',coach:'erna'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
  // Hier fallen viele Partien in wenige Sekunden. Errungenschaften meldet die App verzögert, je nach Tempo mitten in eine andere Prüfung. Sie sind hier nicht Thema.
  await p.evaluate(()=>{hjAchCheck=()=>{}})
  const shot=x=>out&&p.screenshot({path:path.join(out,`partieende-${x}-${lang}-${width}-${theme}.jpg`),quality:84}),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o])
@@ -26,7 +26,7 @@ async function one(browser,out,width,height,theme,lang){
   game.load_pgn(o.moves||LINE);draw();if(o.stats)CO.stats={praise:0,inacc:0,...o.stats};PG.over={res,why:o.why||'resign'};finishTrainerGame()},[res,o,LINE])
  const card=async()=>{await p.waitForFunction(()=>game?.__end&&document.querySelector('.geCard'));return p.evaluate(()=>{const v=e=>!!e&&e.getClientRects().length>0,c=document.querySelector('.geCard')
   return{h:c.querySelector('h3').textContent,sub:c.querySelector('.geSub').textContent.replace(/\u00a0/g,' '),co:c.querySelector('.geCo')?.textContent.trim()||'',art:c.querySelector('.tdArt').getAttribute('style')||'',notes:[...c.querySelectorAll('.geNotes li')].map(x=>x.textContent.trim()),
-   btns:[...document.querySelectorAll('#spKreise [data-ge]')].filter(b=>b.getClientRects().length).sort((a,b)=>a.dataset.ge-b.dataset.ge).map(b=>b.ariaLabel||b.textContent),mehr:c.querySelectorAll('[data-ge]').length,gold:[...document.querySelectorAll('.btn.pri')].filter(b=>v(b)&&!b.closest('.hjtoast:not(.on)')).map(b=>b.textContent.trim()),toast:!!document.querySelector('#hjtoast.on'),old:['playrow','corow','msg','cobub'].filter(i=>v($(i)))}})}
+   btns:[...document.querySelectorAll('#spKreise [data-ge]')].filter(b=>b.getClientRects().length||b.matches('.krIm')).sort((a,b)=>a.dataset.ge-b.dataset.ge).map(b=>b.ariaLabel||b.textContent),mehr:c.querySelectorAll('[data-ge]').length,gold:[...document.querySelectorAll('.btn.pri')].filter(b=>v(b)&&!b.closest('.hjtoast:not(.on)')).map(b=>b.textContent.trim()),toast:!!document.querySelector('#hjtoast.on'),old:['playrow','corow','msg','cobub'].filter(i=>v($(i)))}})}
  const fits=async w=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,w+' passt bei '+at);assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.geCard :is(h3,p,.btn,q)')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)),[],w+' '+at)
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.geCard button')].filter(b=>b.getBoundingClientRect().height<44).map(b=>b.textContent)),[],'Trefferflächen '+at);assert.doesNotMatch(await p.locator('.geCard').innerText(),/\bge\.|\{\w\}|undefined/,at)}
  return async()=>{try{
@@ -39,19 +39,19 @@ async function one(browser,out,width,height,theme,lang){
   await p.locator('#bp').click();assert.equal(await p.locator('.geCard h3').innerText(),c.h);await los(p.locator('[data-ge="0"]'));await p.waitForFunction(()=>view==='game');assert.equal(await p.evaluate(()=>document.body.classList.contains('gameEnd')&&!!document.querySelector('.geCard')?.getClientRects().length),false)
   // 2 · Niederlage: Lotte jubelt. Der Trainer nennt, was er gesehen hat, und lobt nicht. Üben gegen Lotte steht daneben.
   await play('0-1',{stats:{acc:[90,80,70,95,60],blun:2,mist:1}});c=await card();assert.equal(c.h,await T('mt.lost'));assert.match(c.art,/p-lotte-jubel/);assert.equal(c.co,await T('ge.blun',{n:2})+' '+await T('ge.q.lost'));assert.deepEqual(c.btns,[look,again,train]);assert.equal(c.gold.length,1);await fits('Niederlage');await shot('niederlage')
-  await p.locator('[data-ge="2"]').click();await p.waitForFunction(()=>view==='gegner')
+  await tippe(p.locator('[data-ge="2"]'));await p.waitForFunction(()=>view==='gegner')
   // Aussagen nur mit genug bewerteten Zügen
   for(const [stats,want] of [[{acc:[90,90,90,90,90],blun:0,mist:0},await T('ge.clean')],[{acc:[90,90,90,90,90],blun:0,mist:3},await T('ge.mist',{n:3})],[{acc:[90],blun:1,mist:0},'']]){await play('0-1',{stats});assert.equal((await card()).co,[want,await T('ge.q.lost')].filter(Boolean).join(' '))}
   // 3 · Remis: neutrales Bild, eigene Frage. „Nochmal spielen“ beginnt sofort, die alten Knöpfe sind wieder da.
   await play('1/2-1/2',{why:'agreed'});c=await card();assert.equal(c.h,await T('mt.draw'));assert.match(c.art,/p-lotte\.jpg/);assert.ok(c.co.includes(await T('ge.q.draw')))
-  await p.locator('[data-ge="1"]').click();await p.waitForFunction(()=>game&&!game.__end&&!game.history().length);assert.deepEqual(await p.evaluate(()=>[SP.c,mode,!!document.querySelector('.geCard'),$('cohint').getClientRects().length>0,document.body.classList.contains('gameEnd')]),['lotte','play',false,true,false])
+  await tippe(p.locator('[data-ge="1"]'));await p.waitForFunction(()=>game&&!game.__end&&!game.history().length);assert.deepEqual(await p.evaluate(()=>[SP.c,mode,!!document.querySelector('.geCard'),$('cohint').getClientRects().length>0,document.body.classList.contains('gameEnd')]),['lotte','play',false,true,false])
   // 4 · Zu kurz für eine Analyse: Gold ist die neue Partie.
   await play('0-1',{moves:'1. e4'});c=await card();assert.deepEqual([c.gold,c.btns],[[again],[again,train]]);assert.ok(!c.co.includes(await T('ge.q.lost')))
   // 5 · Übungspartie behält ihre Vorgabe, der Trainer aus bleibt still.
-  await play('1-0',{practice:'n',stats:{acc:[]}});c=await card();const odds=await p.evaluate(()=>game.__odds);assert.equal(odds,'n');await p.locator('[data-ge="1"]').click();await p.waitForFunction(()=>!game.__end);assert.equal(await p.evaluate(()=>game.__odds),odds)
+  await play('1-0',{practice:'n',stats:{acc:[]}});c=await card();const odds=await p.evaluate(()=>game.__odds);assert.equal(odds,'n');await tippe(p.locator('[data-ge="1"]'));await p.waitForFunction(()=>!game.__end);assert.equal(await p.evaluate(()=>game.__odds),odds)
   await p.evaluate(()=>{window.on=CO.on;CO.on=false});await play('0-1');c=await card();assert.equal(c.co,await T('ge.q.lost'));assert.equal(await p.locator('.geFace').count(),0);await p.evaluate(()=>{CO.on=window.on})
   // 6 · Aus dem Tagesplan: Der Weg nach „Heute“ steht mit in der Karte.
-  await p.evaluate(()=>{ls.set('ot-spsave','');setView('coach');setView('heute');TDL.run=true;tdPlay()});await play('0-1',{keep:true});c=await card();assert.deepEqual([c.btns,c.mehr],[[look,again,await T('today.back'),train],0],'Alle Schritte im Band, keiner in der Karte');assert.deepEqual(c.gold,[look]);await p.locator('#spKreise [data-ge="2"]').click();assert.equal(await p.evaluate(()=>view),'heute')
+  await p.evaluate(()=>{ls.set('ot-spsave','');setView('coach');setView('heute');TDL.run=true;tdPlay()});await play('0-1',{keep:true});c=await card();assert.deepEqual([c.btns,c.mehr],[[look,again,await T('today.back'),train],0],'Alle Schritte im Band, keiner in der Karte');assert.deepEqual(c.gold,[look]);await tippe(p.locator('#spKreise [data-ge="2"]'));assert.equal(await p.evaluate(()=>view),'heute')
   // 7 · Duell verloren: aus der Partie lernen, nochmal oder zur Geschichte. Gewonnen: Die Geschichte geht weiter, mit dem Satz des Mentors.
   await p.evaluate(()=>{delete HJ.s.done.dorf4;HJ.s.done.dorf3=3});await play('0-1',{duel:true});c=await card();const story=await T('ge.story')
   if(await p.evaluate(()=>!HJ.s.done.dorf4)){assert.deepEqual(c.gold,[look]);assert.equal(c.btns.at(-1),await T('today.tostory'))}else assert.deepEqual(c.gold,[story])

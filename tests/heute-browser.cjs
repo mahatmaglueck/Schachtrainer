@@ -16,11 +16,12 @@ module.exports=async function today(browser,out){
    matches:[{id:11,status:'active',myTurn:true,oppName:'Mira Berger-Hohenstein',uci:['e2e4','c7c5','g1f3','d7d6'],my:'w',updated:now-300},{id:12,status:'active',myTurn:false,oppName:'Wartet selbst',uci:[],my:'b'}]}
   await p.route(/\/api\/(daily|inbox|matches)(\?.*)?$/,r=>server500?r.fulfill({status:500,body:'{}'}):r.fulfill({contentType:'application/json',body:JSON.stringify(data[/(daily|inbox|matches)/.exec(new URL(r.request().url()).pathname)[1]])}))
   const shot=name=>out&&p.screenshot({path:path.join(out,'heute-'+name+'-'+width+'-'+theme+'.jpg'),type:'jpeg',quality:80,fullPage:true})
-  const handy=width<=850,row=id=>p.locator(`[data-row="${id}"]`),mehr=id=>p.locator(`[data-td="${id}"]`),los=id=>p.locator(`[data-act="${id}:0"]`),home=async()=>{await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdgo').waitFor()}
+  const handy=width<=850,row=id=>p.locator(`[data-row="${id}"]`),mehr=id=>p.locator(`[data-td="${id}"]`),los=id=>p.locator(`[data-act="${id}:0"]`),home=async()=>{await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdLos').waitFor()}
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
-   await p.evaluate(()=>{HJ.s.riv={kai:{lv:0,next:1}};HJ.s.opp={kai:{w:1,last:1}};ls.set('ot-spsave',JSON.stringify({c:'lotte',m:['e2e4','e7e5','g1f3','b8c6'],side:'w',ts:Date.now()-3*864e5}));tdPlan();const P=JSON.parse(ls.get('ot-today','null'));P.tasks=P.tasks.filter(t=>t.action!=='resume');ls.set('ot-today',JSON.stringify(P));goTab('spielen')})
+   // Die Lernprobe ist gemacht. Vorher steht sie allein oben im Kopf (tests/trainieren-browser.cjs).
+   await p.evaluate(()=>{const s=lpLoad();s.probe={cards:[],solved:0,finished:hjToday()};lpStore(s);ls.set('ot-today','null');HJ.s.riv={kai:{lv:0,next:1}};HJ.s.opp={kai:{w:1,last:1}};ls.set('ot-spsave',JSON.stringify({c:'lotte',m:['e2e4','e7e5','g1f3','b8c6'],side:'w',ts:Date.now()-3*864e5}));tdPlan();const P=JSON.parse(ls.get('ot-today','null'));P.tasks=P.tasks.filter(t=>t.action!=='resume');ls.set('ot-today',JSON.stringify(P));goTab('spielen')})
    await home();await row('match-11').waitFor()
    // 1 · Gruppen in fester Reihenfolge, alles Offene genau einmal, echte Stellungen als Vorschau
    if(!handy)assert.deepEqual(await p.locator('#today .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['tdTrain','tdWaiting','tdBrief','tdTrip','tdDuelle'])
@@ -28,7 +29,7 @@ module.exports=async function today(browser,out){
    assert.equal(new Set(ids).size,ids.length);for(const id of ['game','match-11','inbox','rival','daily','episode','week'])assert.ok(ids.includes(id),id+' fehlt')
    if(handy){
     // Neueste zuerst: Zug vor fünf Minuten, Rätsel vor drei Stunden, dann was heute dran ist, dann was Zeit hat, zuletzt Herausforderungen
-    const folge=ids.filter(i=>!/^nar-/.test(i));assert.deepEqual(folge,['match-11','inbox','train','daily','episode','game','week','trip','rival']);const zeit=id=>row(id).locator('time').innerText();assert.deepEqual([await zeit('match-11'),await zeit('inbox'),await zeit('game')],['vor 5 Min.','vor 3 Std.','vor 3 Tagen'])
+    const folge=ids.filter(i=>!/^nar-/.test(i));assert.deepEqual(folge,['match-11','inbox','train','daily','episode','game','week','trip','rival']);const zeit=id=>row(id).locator('time').innerText();assert.deepEqual([await zeit('match-11'),await zeit('inbox'),await zeit('game')],['vor 5 Min.',new Date().getHours()<3?'gestern':'vor 3 Std.','vor 3 Tagen'])
     // Kompakt: Auch auf dem kleinen Handy sind einige Meldungen zu sehen, ohne zu blättern
     const da=await p.evaluate(()=>{const u=document.querySelector('#sw').getBoundingClientRect().top;return[...document.querySelectorAll('.tdRow')].filter(r=>r.getBoundingClientRect().bottom<=u).length});assert.ok(da>=(width<390?4:5),width+': nur '+da+' Meldungen sichtbar')
     // Kommt oben etwas dazu, bleibt alles andere stehen. Erledigtes verschwindet, seine Seite steht noch hinter der Flamme.
@@ -133,9 +134,10 @@ module.exports=async function today(browser,out){
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',locale:'de-DE'}),t=await ctx.newPage()
  try{
   await t.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-  await t.goto('http://127.0.0.1:'+server.address().port+'/frame?zeit=0');await t.locator('#tdgo').waitFor();await t.waitForFunction(()=>HJ.synced)
+  await t.goto('http://127.0.0.1:'+server.address().port+'/frame?zeit=0');await t.locator('#tdLos').waitFor();await t.waitForFunction(()=>HJ.synced)
   assert.equal(await t.evaluate(()=>matchMedia('(hover:none)').matches),true);assert.equal(await t.evaluate(()=>{tdGoPlan();const e=document.activeElement;return e.checkVisibility()&&e.id}),'tdLos','Der Fokus steht auf etwas Sichtbarem')
-  await t.locator('#tdRow-train .tdMore').tap();await t.waitForFunction(()=>document.querySelector('#tdRow-train').scrollLeft>60);await t.locator('#tdgo').tap();await t.waitForFunction(()=>view==='taktik'&&!!TC.p)
+  await t.evaluate(()=>{const s=lpLoad();s.probe={cards:[],solved:0,finished:hjToday()};lpStore(s);ls.set('ot-today','null');tdRender()})
+  await t.locator('#tdRow-train .tdMore').tap();await t.waitForFunction(()=>document.querySelector('#tdRow-train').scrollLeft>60);await t.locator('#tdgo').tap();await t.waitForFunction(()=>view!=='heute'&&document.querySelector('#board').checkVisibility())
  }finally{await ctx.close()}
  console.log('PASS: Heute zeigt alles Offene ohne Fenster, vier Breiten und zwei Farbschemata')
 }

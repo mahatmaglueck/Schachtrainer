@@ -7,7 +7,7 @@ module.exports=async function marks(browser){
  try{
   p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',sound:'0','coach-on':'1',coach:'erna'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   // Was wirklich auf dem Brett zu sehen ist: Tippfeld und gewählte Figur
   const seen=(hint,sel,w)=>p.waitForFunction(([h,s])=>document.querySelectorAll('#board square.hint').length===h&&document.querySelectorAll('#board square.selected').length===s,[hint,sel],{timeout:4000}).catch(async()=>assert.fail(w+': '+await p.evaluate(()=>`Tipp ${hintSq}, Auswahl ${sel}, Züge ${game?.history().join(' ')}`)))
   const start=side=>p.evaluate(side=>{pgClear();ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),side,'off');draw()},side)

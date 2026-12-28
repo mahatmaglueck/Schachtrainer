@@ -8,7 +8,7 @@ module.exports=async function geschichten(browser,out){
   await p.clock.setFixedTime(new Date(day+'T10:00:00'))
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
   if(change)await p.route('**/frame*',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replace(/"packs":\[.*?\],"pack":/s,m=>'"packs":'+JSON.stringify(change(JSON.parse(m.slice(8,-8))))+',"pack":')})})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?packs=1');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);return{p,errors}}
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?packs=1');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced);return{p,errors}}
  const scene=p=>p.evaluate(()=>{HJ.open='muster';HJ.read=null;goTab('held');hjRender()})
  await Promise.all([[390,'de'],[1280,'de'],[320,'fr']].map(async([width,lang])=>{
   const {p,errors}=await open('2027-04-24',lang,width),at=lang+' '+width,fr=lang==='fr';try{

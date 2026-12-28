@@ -263,7 +263,7 @@ function tdEnde(leer) {
 }
 /* ---------- Dein Training: die nächste Aufgabe, dahinter die übrigen ---------- */
 function tdTrain(tasks, first) {
-  if (!first) return null;
+  if (!first || tdProbe(first)) return null;
   const co = tdMethod(),
     weak = tdWeak(),
     bild = 'p-' + co.id,
@@ -294,7 +294,7 @@ function tdTrain(tasks, first) {
   return {
     id: 'train',
     av: `data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${bild}-${tdMood(tasks, weak)}.jpg),url(${HJ_IMG}${bild}.jpg);--ui-klein:url(${hjKlein(BILD_KLEIN.includes(bild + '-' + tdMood(tasks, weak)) ? bild + '-' + tdMood(tasks, weak) : bild)})"`,
-    lineHTML: `<button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button>`,
+    lineHTML: tdCoachHTML(tdGuide()),
     tid: 'tdnext',
     t: first.t,
     r: tdTaskMin(first),

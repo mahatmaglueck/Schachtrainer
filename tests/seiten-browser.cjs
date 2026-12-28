@@ -18,7 +18,7 @@ async function one(browser,out,width,height,theme,lang){
  await p.clock.setFixedTime(new Date(2026,11,27,14))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
  const shot=n=>out&&p.screenshot({path:path.join(out,`seiten-${n}-${width}-${theme}.jpg`),quality:82})
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
  try{
   // 0 · Trainieren und Spielen tragen den Kopf von „Heute“: gleiche Lage, Höhe und Schrift, Text und Knopf lesbar darin (René, 26.12.2026)
   const kopf={};for(const t of ['heute','train','spielen']){await p.evaluate(t=>{goTab(t);scrollTo(0,0)},t);await p.waitForTimeout(250)
@@ -32,13 +32,14 @@ async function one(browser,out,width,height,theme,lang){
    seen[t]=await p.evaluate(t=>{scrollTo(0,0);const v=e=>e.getClientRects().length,h=[...document.querySelectorAll('main h2')].filter(v)[0],top=(document.querySelector({heute:'.tdhero',train:'.tdhero',spielen:'.spHero',trainer:'.prHead'}[t]||'x')||h).getBoundingClientRect().top,nav=document.querySelector('#sw').getBoundingClientRect()
     const box=[...document.querySelectorAll('main :is(.tdhero,.atlas,.tdGroup,.spHero,.gcard,.prHead)')].filter(v).map(e=>e.getBoundingClientRect()).filter(r=>r.width>200)
     return{size:getComputedStyle(h).fontSize,top:Math.round(top),nav:Math.round(nav.left)+'/'+Math.round(nav.top),left:Math.round(Math.min(...box.map(r=>r.left))),right:Math.round(Math.max(...box.map(r=>r.right))),fits:document.documentElement.scrollWidth<=innerWidth+1,
-     signs:[...document.querySelectorAll('main .tdSign')].filter(v).map(e=>e.closest('[data-td]')?.dataset.td||'?')}},t)
+     signs:[...document.querySelectorAll('main .tdSign')].filter(e=>v(e)&&!e.closest('#trAllW')).map(e=>e.closest('[data-td]')?.dataset.td||'?')}},t)
    await shot(t)
   }
   const same=k=>assert.equal(new Set(TABS.map(t=>seen[t][k])).size,1,k+' bei '+at+': '+TABS.map(t=>t+' '+seen[t][k]).join(', '))
   same('nav');same('left');same('top')
   if(width>=900)same('right')
   assert.deepEqual([...new Set(['held','trainer'].map(t=>seen[t].size))],[width<700?'28px':'34px'],at)
+  // „Alle Übungen“ steht am Rechner offen (28.12.2026). Geprüft wird wie bisher die Auswahl darüber.
   for(const t of TABS){assert.equal(seen[t].fits,true,t+' '+at);assert.deepEqual(seen[t].signs.filter(x=>!SIGNS.test(x)),[],'Nur ein Zeichen: '+t)}
   // Auch am Brett bleibt die Navigation stehen.
   await p.evaluate(()=>{pgClear();goTab('spielen');spStart(spOpp('lotte'),'w','off')});await p.waitForTimeout(400);const board=await p.evaluate(()=>{scrollTo(0,0);const n=document.querySelector('#sw').getBoundingClientRect(),b=document.querySelector('#board').getBoundingClientRect();return[Math.round(n.left)+'/'+Math.round(n.top),Math.round(b.width),b.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth+1,Math.round(b.right),document.documentElement.scrollWidth,innerWidth]});assert.equal(board[0],seen.heute.nav,'Navigation am Brett '+at);assert.ok(board[1]>=Math.min(280,width*.8)&&board[2],'Brett passt bei '+at+': '+board.join(' '));await shot('brett');await p.evaluate(()=>ls.set('ot-spsave',''))

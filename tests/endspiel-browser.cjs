@@ -1,6 +1,6 @@
 /* Endspiele: Leitfrage, Lösungsweg mit laufendem Schritt, drei Tipps, Rückmeldung bei verschenktem Ziel, wechselnde Stellungen. Mit echtem Stockfish. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 // Stellung und erwarteter Schritt (0 bis 2, null ohne Aussage)
 const STEPS=[
  ['kqk','8/8/8/4k3/8/8/8/4K2Q w',0],['kqk','4k3/1Q6/8/8/8/8/8/4K3 w',1],['kqk','7k/8/5K2/6Q1/8/8/8/8 w',2],
@@ -27,7 +27,7 @@ async function one(browser,out,width,height,theme,lang){
  const fits=async()=>{assert.doesNotMatch(await p.locator('main').innerText(),/\bend\.[a-z]|\{\w\}|undefined/,at);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Passt bei '+at)}
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.evaluate(()=>setView('endspiel'))
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.evaluate(()=>setView('endspiel'))
   // 1 · Die App erkennt, welcher Schritt dran ist
   assert.deepEqual(await p.evaluate(l=>l.map(([id,f])=>endStep(id,new Chess(f+' - - 0 1'))),STEPS),STEPS.map(x=>x[2]))
   // 2 · Je Endspiel vier verschiedene, regelgerechte Stellungen derselben Farbe
@@ -38,10 +38,10 @@ async function one(browser,out,width,height,theme,lang){
    if(!de)assert.doesNotMatch(await p.locator('#bdTitle').innerText(),/Dame|König|Turm|Bauer|Zug|Stellung/)
   }
   // 4 · Drei Tipps: Schritt (zählt nicht als Hilfe), Figur, Zug. Danach bringt der Zug den nächsten Schritt.
-  await go('lucena');await p.locator('#krSeite [data-kr=weg]').click();await p.locator('#bdTool .endWay li').first().waitFor();const dran=()=>p.evaluate(()=>[...document.querySelectorAll('#bdTool .endWay li')].findIndex(e=>e.hasAttribute('aria-current')));assert.equal(await dran(),0);await shot('weg')
+  await go('lucena');await tippe(p.locator('#krSeite [data-kr=weg]'));await p.locator('#bdTool .endWay li').first().waitFor();const dran=()=>p.evaluate(()=>[...document.querySelectorAll('#bdTool .endWay li')].findIndex(e=>e.hasAttribute('aria-current')));assert.equal(await dran(),0);await shot('weg')
   await hint();assert.equal(await say(),await T('end.lucena.1'));assert.deepEqual(await p.evaluate(()=>[EG.hinted,hintSq,EG.arrow]),[false,null,null]);assert.ok(await p.locator('#bdTool .endWay li').first().isVisible(),'Der Weg bleibt offen')
   await hint();assert.deepEqual(await p.evaluate(()=>[EG.hinted,hintSq,EG.arrow]),[true,'c1',null]);await hint();assert.equal(await p.evaluate(()=>EG.arrow),'c1d1');assert.match(await say(),de?/Td1\+ passt zum Plan/:/Лd1\+/);await shot('tipp')
-  await move('c1d1');assert.equal(await p.evaluate(()=>[EG.state,EG.tip,endStep('lucena',EG.g)].join()),'try,0,1');assert.equal(await dran(),1,'Der Weg zeigt den nächsten Schritt');await p.locator('#krSeite [data-kr=weg]').click();assert.equal(await p.locator('.endWay').count(),0);await fits()
+  await move('c1d1');assert.equal(await p.evaluate(()=>[EG.state,EG.tip,endStep('lucena',EG.g)].join()),'try,0,1');assert.equal(await dran(),1,'Der Weg zeigt den nächsten Schritt');await tippe(p.locator('#krSeite [data-kr=weg]'));assert.equal(await p.locator('.endWay').count(),0);await fits()
   // 5 · Verschenkt: sofort gesagt, mit dem passenden Schritt. Zurücknehmen stellt die Stellung wieder her, gelöst gilt dann als „mit Hilfe“.
   for(const [id,bad,good,key] of [['kpk','e6d5','e6d6','end.misswin'],['kpkd','e8d7','e8e7','end.missdraw']]){
    await go(id);const fen=await p.evaluate(()=>EG.g.fen());await move(bad);assert.equal(await p.evaluate(()=>EG.state),'miss',id)

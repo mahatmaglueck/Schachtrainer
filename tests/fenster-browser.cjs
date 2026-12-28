@@ -1,6 +1,6 @@
 /* Die vier Fenster: Neue Partie, Person wählen, Bestätigen, Teilen. Gleiches Verhalten, nichts geht versehentlich verloren. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function windows(browser,out){
  const runs=[[320,568,'light','de'],[390,844,'dark','de'],[768,1024,'light','de'],[1280,800,'light','de'],[320,568,'dark','ru']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  await Promise.all(runs.map(r=>one(browser,out,...r)))
@@ -27,7 +27,7 @@ async function one(browser,out,width,height,theme,lang){
  const back=async what=>{assert.ok(await shut(),what+' ist zu bei '+at);assert.equal(await p.evaluate(()=>document.activeElement.id),'probe',what+': Fokus zurück bei '+at)}
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
 
   // 1 · Bestätigen: Abbrechen, Kreuz und Escape ändern nichts. Der Fokus steht nie auf der Aktion.
   const ask=o=>p.evaluate(o=>{window.res=[];askBox('Titel?',{text:'Text',yes:'Ja',danger:true,done:()=>res.push('done'),...o}).then(x=>res.push(x))},o||{})
@@ -82,7 +82,7 @@ async function one(browser,out,width,height,theme,lang){
   // 4 · Teilen, darüber eine Rückfrage: erst schließt die Rückfrage, dann Teilen
   await from();await p.evaluate(()=>shareBox('Teilen','<p>Inhalt</p>'));await fits('sow');await ask();await fits('askw');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>!$('sow').classList.contains('hide')&&!$('sow').inert&&$('askw').classList.contains('hide')),true,'Teilen bleibt offen');await p.keyboard.press('Escape');await back('Teilen')
   // Exportieren braucht keine Seite: PGN und Pfeile sind Kreise am Brett, die Studie steht bei den Eröffnungen
-  await p.evaluate(()=>{navigator.clipboard.writeText=async t=>{window.kopie=t};setView('auto')});await p.evaluate(()=>krAuf(true));await p.locator('#krSeite [data-kr=pgn]').click();await p.waitForFunction(()=>window.kopie===pgn());const pf=await p.evaluate(()=>arrowsOn);await p.locator('#krSeite [data-kr=pfeile]').click();assert.equal(await p.evaluate(()=>arrowsOn),!pf);await p.locator('#krSeite [data-kr=pfeile]').click()
+  await p.evaluate(()=>{navigator.clipboard.writeText=async t=>{window.kopie=t};setView('auto')});await tippe(p.locator('#krSeite [data-kr=pgn]'));await p.waitForFunction(()=>window.kopie===pgn());const pf=await p.evaluate(()=>arrowsOn);await tippe(p.locator('#krSeite [data-kr=pfeile]'));assert.equal(await p.evaluate(()=>arrowsOn),!pf);await tippe(p.locator('#krSeite [data-kr=pfeile]'))
   await p.evaluate(()=>lwPage());await p.locator('#lwStudie').click();await p.waitForFunction(()=>window.kopie.split('[Event ').length-1===REP.length);assert.ok(await shut());await p.keyboard.press('Escape')
   assert.deepEqual(native,[],'Keine Rückfrage des Browsers');assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}

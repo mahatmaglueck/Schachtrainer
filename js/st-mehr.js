@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("f73f56c595");
+mehrPasst("18f90e32a4");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -2595,8 +2595,10 @@ MTool = { panel: '' };
 MT.neu = false;
 $('so-friends').classList.remove('mtZu');
 $('krSuche').classList.add('hide');
-$('mtTools').classList.add('hide');
-$('mtTools').replaceChildren();
+for (const id of ['mtTools', 'mtEnde']) {
+$(id).classList.add('hide');
+$(id).replaceChildren();
+}
 clearTacticTools();
 boardTools($('preprow'), null);
 for (const id of ['mtchatt', 'mtNotes']) $(id)?.remove();
@@ -2615,7 +2617,7 @@ if (!mtHasBar()) {
 clearTacticTools();
 a.insertAdjacentHTML(
 'afterend',
-`<button type="button" id="mtchatt" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`,
+`<button type="button" id="mtchatt" data-ic="message" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" data-ic="edit" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`,
 );
 boardTools(row, 'match');
 $('mtNotes').onclick = () => mtPanel('notes');
@@ -2641,7 +2643,7 @@ if (done) {
 a.removeAttribute('aria-expanded');
 a.removeAttribute('aria-controls');
 } else {
-a.setAttribute('aria-controls', 'mtTools');
+a.setAttribute('aria-controls', 'mtEnde');
 a.setAttribute('aria-expanded', String(MTool.panel === 'end'));
 }
 const k = mtPly();
@@ -2681,7 +2683,7 @@ if (!auf) return;
 mtSuche(f);
 const weg = () => {
 mtNeu(false);
-document.querySelector('[data-kr=neu]')?.focus({ preventScroll: true });
+krFokus(document.querySelector('[data-kr=neu]'));
 };
 f.querySelector('.krZu').onclick = weg;
 f.onkeydown = e => {
@@ -2702,6 +2704,7 @@ MTool.panel = panel === MTool.panel ? '' : panel;
 MTool.key = null;
 MT.msg = '';
 mtToolbar(MT.d);
+if (MTool.panel === 'end') krWahlFokus();
 }
 async function mtLoad() {
 const state = MTool,
@@ -2729,11 +2732,15 @@ function mtButton(action, label) {
 return `<button type="button" class="btn" data-mx="${action}">${esc(label)}</button>`;
 }
 function mtContent() {
-const box = $('mtTools'),
-s = MTool,
+const s = MTool,
+ende = s.panel === 'end',
+box = $(ende ? 'mtEnde' : 'mtTools'),
+zu = $(ende ? 'mtTools' : 'mtEnde'),
 d = MT.d,
 k = mtPly(),
 button = mtButton;
+zu.classList.add('hide');
+zu.replaceChildren();
 box.classList.toggle('hide', !s.panel);
 if (!s.panel) {
 box.replaceChildren();
@@ -2742,13 +2749,15 @@ return;
 const noteKey = JSON.stringify([window.__NC.uid, d.id, k]),
 label = mtReplay().labels[k];
 let html = '';
-if (s.panel === 'end') {
+if (ende) {
 html =
 (!d.draw || d.draw === '-'
 ? button('offer', T('mx.offer'))
 : d.draw === d.my
 ? `<span>${esc(T('mx.offered'))}</span>`
-: button('accept', T('mx.accept')) + button('decline', T('mx.decline'))) + button('resign', T('mt.resign'));
+: button('accept', T('mx.accept')) + button('decline', T('mx.decline'))) +
+button('resign', T('mt.resign')) +
+krZuKnopf();
 } else if (!s.notes && !s.loading && s.error && s.panel === 'notes') {
 html = button('reload', T('rn.fail'));
 } else if (s.panel === 'notes') {
@@ -4302,14 +4311,12 @@ return pgn.slice(0, pgn.indexOf('\n\n') + 2) + body + (hjEloRes() || '*') + '\n'
 function botToolbar() {
 const row = $('playrow'),
 box = $('botTools'),
-end = $('botEndPanel'),
 detail = $('botDetail');
 const active = view === 'spiel' && mode === 'play' && game && !PG.over && !game.game_over();
-const buttons = { botEnd: T('mx.end'), botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
+const buttons = { botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
 const panel = active ? game.__panel || '' : '';
 boardTools(row, active ? 'bot' : null);
 box.classList.toggle('hide', !panel);
-end.classList.toggle('hide', panel !== 'botEnd');
 for (const [id, name] of Object.entries(buttons)) {
 const b = $(id);
 b.classList.toggle('hide', !active);
@@ -4325,21 +4332,17 @@ botToolbar();
 const tipLabel = active && botTipReady() ? trRaw('Lösung') : trRaw('Tipp');
 $('cohint').lastElementChild.textContent = active ? tipLabel : '';
 if (active && botTipReady()) $('cohint').title = $('cohint').ariaLabel = tipLabel;
-const undo = $('undo');
+$('cohint').dataset.wort = tipLabel;
+toolCaption('undo', 'undo', trRaw('Zurück'), trRaw('Zurücknehmen'));
 if (active) {
-if (undo.parentNode !== end) end.append($('pdraw'), $('presign'), undo);
-undo.classList.toggle('hide', CK.tc !== 'off' || (coachOn() && !coach().take));
-for (const id of ['pdraw', 'presign', 'undo']) {
-const b = $(id);
-if (b.children.length === 1) b.append(document.createElement('span'));
-b.lastElementChild.textContent =
-id === 'pdraw' ? T('mx.offer') : id === 'presign' ? T('mt.resign') : trRaw('Zurücknehmen');
+$('undo').classList.toggle('hide', CK.tc !== 'off' || (coachOn() && !coach().take));
+for (const [id, symbol, wort] of [
+['pdraw', 'handshake', T('mx.offer')],
+['presign', 'flag', T('mt.resign')],
+])
+toolCaption(id, symbol, wort);
 }
-} else if (undo.parentNode === end) {
-if (undo.children.length > 1) undo.lastElementChild.remove();
-row.insertBefore(undo, $('newgame'));
-}
-if (!active || !panel || panel === 'botEnd') {
+if (!active || !panel) {
 detail.replaceChildren();
 detail.__game = null;
 if (active) $('botNotes').classList.toggle('mtDot', !!game.__notes?.[vwCur()]);
@@ -6620,7 +6623,7 @@ grStart(top.i, step2.x);
 };
 const again = {
 t: T('ge.again'),
-ic: 'undo',
+ic: 'neustart',
 go: () => (step ? hjDuel(step) : spStart(e.c, ngFarbe(), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined))),
 };
 if (e.exam) return { gold: null, more: look ? [look] : [] };
@@ -7354,7 +7357,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.12', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.15', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -7365,7 +7368,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.12';
+const draft = fen + '\n' + move + '\n1.95.15';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -7865,12 +7868,9 @@ return {
 id: 'clock',
 art: biEnd(fen),
 t: saved ? trRaw('Partie fortsetzen') : trRaw(setup.label),
-r:
-(saved ? trRaw(setup.label) : T(setup.fen.includes(' w ') ? 'own.white' : 'own.black')) +
-' · ' +
-setup.seconds / 60 +
-'+' +
-setup.inc,
+r: saved
+? trRaw(setup.label)
+: T(setup.fen.includes(' w ') ? 'own.white' : 'own.black') + ' · ' + setup.seconds / 60 + '+' + setup.inc,
 go: () => {
 const x = timedRead() || { ...setup, w: setup.seconds * 1000, b: setup.seconds * 1000, moves: [] };
 timedEnd = { x, me: new Chess(x.fen).turn(), last: Date.now(), result: '' };
@@ -7890,10 +7890,32 @@ EG.state = 'clock';
 flip = t.me === 'b';
 t.last = Date.now();
 t.timer = setInterval(() => timedTick(t), 200);
+timedUhren(t);
 draw();
 timedTick(t);
 timedSave();
 if (EG.g.turn() !== t.me) timedReply(t);
+}
+function timedUhren(t) {
+for (const [id, c] of [
+['lgTop', t.me === 'w' ? 'b' : 'w'],
+['lgBot', t.me],
+]) {
+$(id).innerHTML = uhrHTML(c, c === t.me ? T('chat.you') : T(c === 'w' ? 'own.white' : 'own.black'));
+$(id).classList.remove('hide');
+}
+blLayout();
+}
+function timedStand(t) {
+const an = c => !t.result && EG.g.turn() === c;
+for (const [id, c] of [
+['lgTop', t.me === 'w' ? 'b' : 'w'],
+['lgBot', t.me],
+]) {
+$(id).classList.toggle('run', an(c));
+const e = $(id).querySelector('.lgClock');
+if (e) uhrStand(e, t.x[c], !t.result);
+}
 }
 function timedSave() {
 if (!timedEnd) return;
@@ -7907,6 +7929,7 @@ timedTick(t);
 timedSave();
 clearInterval(t.timer);
 timedEnd = null;
+uhrWeg();
 }
 window.addEventListener('pagehide', () => {
 if (timedEnd) {
@@ -7928,8 +7951,7 @@ const side = EG.g.turn(),
 now = Date.now();
 t.x[side] = Math.max(0, t.x[side] - Math.max(0, now - t.last));
 t.last = now;
-const show = c => T(c === 'w' ? 'own.white' : 'own.black') + ' ' + Math.ceil(t.x[c] / 1000) + ' s';
-$('oprogtx').textContent = show('w') + ' · ' + show('b');
+timedStand(t);
 if (t.x[side] > 0) return true;
 timedFinish(t, side === t.me ? trRaw('Remis') : trRaw('Zeit abgelaufen – du gewinnst!'));
 return false;
@@ -7938,6 +7960,8 @@ function timedCard() {
 const t = timedEnd;
 $('otitle').textContent = trRaw(t.x.label);
 $('otrack').replaceChildren();
+$('oprogtx').textContent = '';
+timedStand(t);
 $('onum').textContent = '';
 $('olabel').textContent = t.result || trRaw('Setz matt');
 $('oside').textContent = T(t.me === 'w' ? 'own.white' : 'own.black');
@@ -10297,7 +10321,7 @@ makeBot(D.c?.plat ? D.c.site : 'chesscom', D.c?.plat ? D.n : D.acc);
 return;
 }
 guard(async () => {
-if (view === 'training') TR.back = { td: 'free-gegner', y: window.scrollY, all: TR.offen, cp: D.key };
+if (view === 'training') TR.back = { td: 'free-gegner', y: window.scrollY, all: trOffen(), cp: D.key };
 ls.set('ot-gegner', D.c.id);
 ls.set('ot-usub', 'gegner');
 setView('gegner');
@@ -10382,8 +10406,8 @@ cards: prCardList([
 T('pr.strength'),
 ext.map(([n, r]) => prRow(n, String(r.r || r))).join('') +
 (sk.kpi && sk.kpi.a !== '–' ? prRow(T('pr.acc'), sk.kpi.a + ' %', +sk.kpi.a) : ''),
-sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? 'Elo' : T('pr.none.yet'),
-{ ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : hjEloShown() || '' },
+sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? trRaw('Verlauf') : T('pr.none.yet'),
+{ ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : '' },
 () => [$('tvBreakdown'), $('tvrate')],
 ],
 ...chpCard(CHP.me, true),
@@ -10585,8 +10609,7 @@ month: 'long',
 }),
 }),
 );
-else if (games)
-add('games', games, T(games === 1 ? 'grow.games1' : 'grow.games'), hjEloShown() ? 'Elo ' + hjEloShown() : '');
+else if (games) add('games', games, T(games === 1 ? 'grow.games1' : 'grow.games'), '');
 const chapters = HCH.filter(hjChDone);
 if (chapters.length)
 add('story', chapters.length, T(chapters.length === 1 ? 'grow.story1' : 'grow.story'), HL(chapters.at(-1), 't'));
@@ -11761,7 +11784,8 @@ i = SV.L.findIndex(y => 'sv' + y.n === x.id);
 SV.L.splice(i, 1);
 svMalen(true);
 (
-$('spAlt').children[Math.min(i, SV.L.length - 1)]?.querySelector('.sayx') || document.querySelector('.krMehr')
+$('spAlt').children[Math.min(i, SV.L.length - 1)]?.querySelector('.sayx') ||
+[...document.querySelectorAll('.krMehr')].find(b => b.offsetParent)
 )?.focus({
 preventScroll: true,
 });
@@ -11796,22 +11820,22 @@ TC.info &&
 !TC.info.job.running && { k: 'laden', gold: true, ic: 'download', t: trRaw('Aufgaben laden'), f: tacLoad },
 ];
 }
+function ksWechsel() {
+const o = olActive(),
+zu = mode === 'learn' ? 'drill' : 'learn';
+if (!o) return $('mode').querySelector(`[data-m=${zu}]`).click();
+const stage = zu === 'learn' ? 'see' : o.zurueck || (hjMis('line')?.task.count ? 'recall' : 'guide');
+olStart({ ...o, stage, zurueck: zu === 'learn' ? o.stage : undefined }, !!HJ.train);
+}
 function ksEroeffnung() {
-const selbst = mode === 'drill',
+const selbst = mode !== 'learn',
 kurs = olActive(),
+pruefung = kurs?.stage === 'recall' && !kurs.done,
 neu = mode !== 'play' && !kurs && !$('olNext').classList.contains('hide'),
 farbe = c => trRaw(c === 'b' ? 'Schwarz' : 'Weiß');
 return [
-{
-k: 'selbst',
-ic: 'pawn',
-t: trRaw('Selbst ziehen'),
-an: selbst,
-f: () =>
-$('mode')
-.querySelector(`[data-m=${selbst ? 'learn' : 'drill'}]`)
-.click(),
-},
+{ k: 'selbst', paar: 1, ic: 'pawn', t: trRaw('Ziehen'), an: selbst, f: ksWechsel },
+{ k: 'erklaert', paar: 2, ic: 'route', t: T('review.explain'), an: !selbst, f: ksWechsel },
 mode !== 'learn' &&
 !kurs && {
 k: 'farbe',
@@ -11833,8 +11857,8 @@ REP.findIndex(r => r.line === line),
 null,
 ),
 },
-line.ann && { k: 'pfeile', ic: 'route', t: trRaw(arrowsOn ? 'Pfeile aus' : 'Pfeile an'), f: pfeileUm },
-!(kurs?.stage === 'recall' && !kurs.done) && {
+!pruefung && line.ann && { k: 'pfeile', ic: 'pfeil', t: trRaw('Pfeile'), an: arrowsOn, f: pfeileUm },
+!pruefung && {
 k: 'pgn',
 ic: 'copy',
 t: trRaw('PGN kopieren'),
@@ -11874,7 +11898,7 @@ KS.L = ksListe().filter(Boolean);
 krSetzen(
 $('krSeite'),
 KS.L.filter(x => !x.gold)
-.map(ksKnopf)
+.map(x => (x.paar === 1 ? '<span class="krPaar">' : '') + ksKnopf(x) + (x.paar === 2 ? '</span>' : ''))
 .join(''),
 );
 krSetzen(
@@ -11887,6 +11911,7 @@ KS.L.filter(x => x.gold)
 function ksKnopf(x) {
 const zustand =
 (x.id ? ` id="${x.id}"` : '') +
+(x.ic ? ` data-ic="${x.ic}"` : '') +
 (x.attr ? ' ' + x.attr : '') +
 (x.feld ? ` aria-expanded="${BD.open?.id === 'ks-' + x.k}" aria-controls="bdTool"` : '') +
 ('an' in x ? ` aria-pressed="${!!x.an}"` : ''),
@@ -11896,6 +11921,7 @@ x.html ||
 (x.bild
 ? `<span class="krBild krWer"${hjAv(x.bild.id).replace(/ data-cp="[^"]*"/, '')}>${esc(x.bild.e)}</span>`
 : icon(x.ic));
+if (x.paar) return `<button type="button" class="krSeg" data-kr="${x.k}"${zustand}>${esc(x.t)}</button>`;
 if (x.gold)
 return `<button type="button" class="btn pri krText" data-kr="${x.k}"${zustand}>${esc(x.t)}<span class="krZei" aria-hidden="true">${icon(x.ic || 'forward')}</span></button>`;
 return `<button type="button" class="kr" data-kr="${x.k}"${zustand} aria-label="${esc(wort)}" title="${esc(wort)}">${bild}${x.n ? `<span class="krZahl" aria-hidden="true">${x.n}</span>` : ''}</button>`;
@@ -11916,7 +11942,7 @@ const w = bdPanel(id, esc(x.t), teil ? '' : x.feld(), still => {
 if (teil) heim.append(teil);
 krPaint();
 if (!still && document.activeElement === document.body)
-document.querySelector(`#spKreise [data-kr="${x.k}"]`)?.focus({ preventScroll: true });
+krFokus(document.querySelector(`#spKreise [data-kr="${x.k}"]`));
 });
 if (teil) w.querySelector('.ced-b').append(teil);
 x.bind?.(w);

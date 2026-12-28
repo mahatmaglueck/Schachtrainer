@@ -1,6 +1,6 @@
 /* „Trainieren → Taktik“: 2, 3, 5 und 8 Züge finden, dazu GM-Züge, wenn Partien geladen sind. Mit echten Aufgaben aus der App. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs'),gm=require('./gm-fixture.json')
+const {alleUebungen,server,seed}=require('./browser-fixture.cjs'),gm=require('./gm-fixture.json')
 const pool=[...require('../data/puzzles.json'),...require('../data/puzzles-lang.json')]
 module.exports=async function tactics(browser,out){
  const runs=[[320,568,'light','de'],[390,844,'dark','de'],[768,1024,'light','de'],[1280,800,'light','de'],[320,568,'dark','ru']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
@@ -28,12 +28,12 @@ async function one(browser,out,width,height,theme,lang){
   if(u.pathname.endsWith('/games'))return json(r,{games:[{id:'kaspTopa',evals:true},{id:'ohneBewe',evals:false}],total:3})
   return json(r,{...gm,white_id:4100018})
  })
- const row=()=>p.locator('#trTactics [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),card=id=>p.locator('#trTactics [data-td="'+id+'"]'),train=async()=>{await p.locator('#sw [data-v="train"]').click();if(!await p.locator('#trainingFree').count())await p.locator('#trAll').click()}
+ const row=()=>p.locator('#trTactics [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),card=id=>p.locator('#trTactics [data-td="'+id+'"]'),train=async()=>{await p.locator('#sw [data-v="train"]').click();if(!await p.locator('#trainingFree').count())await alleUebungen(p)}
  const fits=()=>p.evaluate(()=>{const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit');for(const c of document.querySelectorAll('#trTactics .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){if(e.matches('small')&&e.getBoundingClientRect().top>=e.parentElement.getBoundingClientRect().bottom-1)continue/* Zwei-Zeilen-Regel: Der Titel braucht beide, die Angabe entfällt ganz */;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}if(/\btm\.\w+/.test(document.querySelector('#trTactics').innerText))out.push('Schlüssel statt Text');return out})
  const ready=n=>p.waitForFunction(n=>mode==='tactic'&&TC.state==='try'&&!TC.busy&&TC.sol.length===2*n,n)
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
   await p.evaluate(async()=>{TV.data=await api('/api/insights')});await train();await p.locator('#trTactics').waitFor()
   // 1 · Eigene Reihe, aufsteigend. Ohne geladene Großmeisterpartien keine leere Karte.
   assert.deepEqual((await row()).slice(0,5),['free-taktik','moves-2','moves-3','moves-5','moves-8']);assert.ok((await row()).slice(5).every(x=>/^trip-|^speed$/.test(x)));assert.equal(await p.locator('[data-td=free-taktik]').count(),1);assert.deepEqual(await fits(),[],at)

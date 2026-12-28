@@ -55,7 +55,7 @@ async function one(browser,out,width,height,theme){
  })
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor()
   // 1 · Überall derselbe Pfeil an derselben Stelle, genau ein Rückweg, Titel daneben
   let place=null
   for(const [name,[open,label,to]] of Object.entries(VIEWS)){
@@ -90,8 +90,8 @@ async function one(browser,out,width,height,theme){
   for(let i=0;i<2;i++){await p.waitForFunction(i=>TC.state==='try'&&!TC.busy&&TC.step===2*i+1,i);await p.evaluate(()=>{const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})}
   await p.waitForFunction(()=>TC.state==='solved'&&!TC.busy);await p.waitForTimeout(200);await shot('geloest')
   const done=()=>p.evaluate(()=>{const seen=e=>e.getClientRects().length>0,q=s=>[...document.querySelectorAll(s)].filter(seen),x=document.querySelector('#otext .cotx p')
-   return{bars:q('#nav .zarr:not(.krMehr)').length,own:q('#otext [data-sv]').length,cut:x.scrollHeight>x.clientHeight+2&&!document.querySelector('#otext .comore'),why:x.innerText.length>60,next:q('#prepb').map(e=>e.id),tools:q('#preprow button').map(e=>e.id),gold:q('main .pri').length,moves:q('#otext [data-sk]').length,now:q('#otext [aria-current]').map(e=>e.dataset.sk)}})
-  assert.deepEqual(await done(),{bars:5,own:0,cut:false,why:true,next:['prepb'],tools:['tacChat','prepshare','prepb'],gold:1,moves:4,now:['4']},'Gelöst '+at)
+   return{bars:q('#nav .zarr').length,own:q('#otext [data-sv]').length,cut:x.scrollHeight>x.clientHeight+2&&!document.querySelector('#otext .comore'),why:x.innerText.length>60,next:q('#prepb').map(e=>e.id),tools:q('#preprow button').map(e=>e.id),gold:q('main .pri').length,moves:q('#otext [data-sk]').length,now:q('#otext [aria-current]').map(e=>e.dataset.sk)}})
+  assert.deepEqual(await done(),{bars:5,own:0,cut:false,why:true,next:['prepb'],tools:['tacChat','prepb'],gold:1,moves:4,now:['4']},'Gelöst '+at)
   assert.deepEqual(await p.evaluate(measure),[],'Gelöst '+at)
   // Blättern über die Zugleiste und über die Zugfolge zeigt dieselbe Stellung
   await p.locator('#bp').click();assert.deepEqual((await done()).now,['3']);await p.locator('#otext [data-sk="1"]').click();assert.deepEqual(await p.evaluate(()=>[TC.vi,document.querySelector('#bp').disabled]),[1,false])

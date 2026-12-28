@@ -15,7 +15,7 @@ async function open(browser,o,lang,hero,news,manage='/settings/admin/schachtrain
  // So wie PageController die Neuigkeiten mitgibt
  await p.route('**/frame*',async r=>{const a=await r.fetch();return r.fulfill({response:a,body:(await a.text()).replace('window.__NC={',()=>'window.__NC={"settings":"/settings/user/schachtrainer","manage":'+JSON.stringify(manage)+',"news":'+JSON.stringify(news)+',')})})
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({lang:l,view:'heute',fx:'aus',hjlock:'0'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced&&TV.data);p.hero=()=>hero;return p
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&TV.data);p.hero=()=>hero;return p
 }
 const old=()=>({xp:400,done:{dorf1:1},pro:1,stgV:1,stg:6,elo:900,eloN:9,eloH:[],news:{'s-uralt':1}})
 async function cards(browser,out,width,height,theme,lang){
@@ -30,7 +30,7 @@ async function cards(browser,out,width,height,theme,lang){
   // 3 · Rätsel: Der Knopf führt zur Taktik und gilt als gelesen.
   assert.match(await box.locator('h4').innerText(),/2.?000/);await fits('raetsel');await p.locator('#tdFreshGo').click();await p.waitForFunction(()=>view!=='heute');await p.evaluate(()=>goTab('heute'));assert.equal(await box.count(),0)
   // Gemerkt wird es auf dem Server, Altes fällt heraus.
-  await p.waitForTimeout(900);assert.deepEqual(Object.keys(p.hero().news).sort(),['r-2027-01','s-markt','s-muster-da']);await p.reload();await p.locator('#tdgo').waitFor();await p.waitForTimeout(400);assert.equal(await box.count(),0)
+  await p.waitForTimeout(900);assert.deepEqual(Object.keys(p.hero().news).sort(),['r-2027-01','s-markt','s-muster-da']);await p.reload();await p.locator('#tdLos').waitFor();await p.waitForTimeout(400);assert.equal(await box.count(),0)
   // Lädt später jemand die gemeldete Geschichte, gibt es dazu noch eine Karte. Freischaltungen gehen vor.
   await p.evaluate(()=>{__NC.news.stories[0].ready=true;HJ.s.stgQ=[3];tdRender()});assert.equal(await p.locator('#stggo').count(),1);assert.equal(await p.locator('#tdFreshOk').count(),0);await p.evaluate(()=>{HJ.s.stgQ=[];tdRender()});assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}))
   await p.locator('#tdFreshGo').click();await p.locator('.nargrid').waitFor();assert.equal(await p.evaluate(()=>!!HJ.s.news['s-markt-da']),true,'Zum Kalender')

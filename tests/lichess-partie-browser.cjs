@@ -2,7 +2,7 @@
    Vor allem Fair Play: Solange die Partie läuft, öffnet sich kein anderer Bereich und am Brett gibt es keine Hilfe.
    Lichess ist als kleiner Server auf der Loopback-Adresse nachgestellt, weil die Kanäle offen bleiben müssen. */
 const assert=require('node:assert/strict'),path=require('node:path'),http=require('node:http')
-const {server,seed}=require('./browser-fixture.cjs')
+const {tippe,server,seed}=require('./browser-fixture.cjs')
 function fake(){
  const S={log:[],ev:null,seek:null,game:null,moves:[],status:'started',winner:null,extra:{},clock:{w:600000,b:600000},fail:'',ask:null,me:'white',held:new Set()}
  const nd=(res,j)=>res&&!res.writableEnded&&res.write(j?JSON.stringify(j)+'\n':'\n')
@@ -55,7 +55,7 @@ async function one(browser,out,width,height,theme,lang){
  const load=async()=>{await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#sw').waitFor()}
  const shot=n=>out&&p.screenshot({path:path.join(out,'live-'+n+'-'+width+'-'+theme+'.jpg'),quality:84})
  const fits=async what=>assert.deepEqual(await p.evaluate(()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('Seite zu breit')
-  for(const b of document.querySelectorAll('#lgBody :is(button,a.btn,input[type=text]),#preprow button,.lgBar')){const r=b.getBoundingClientRect();if(r.width&&(r.height<43.5||r.right>innerWidth+1||r.left<-1||b.tagName==='BUTTON'&&b.scrollWidth>b.clientWidth+1))o.push((b.id||b.textContent)+' '+Math.round(r.height))}
+  for(const b of document.querySelectorAll('#lgBody :is(button,a.btn,input[type=text]),#preprow button,.lgBar')){const r=b.getBoundingClientRect();if(r.width&&(r.height<43.5||r.right>innerWidth+1||r.left<-1||b.tagName==='BUTTON'&&(b.dataset.kurz&&!b.matches('.krText')?/* Kreis: Das Wort steht darunter und darf breiter sein, aber nicht gekürzt */parseFloat(getComputedStyle(b,'::before').width)>=84:b.scrollWidth>b.clientWidth+1)))o.push((b.id||b.textContent)+' '+Math.round(r.height))}
   if(/\b(lg|li|mt|mx|ng)\.[a-z]|\{\w\}|undefined|NaN/.test(document.querySelector('main').innerText))o.push('Schlüssel statt Text')
   return o}),[],what+' passt bei '+lang+' '+width)
  const tap=async sq=>{const b=await p.locator('#board cg-board').boundingBox(),flip=await p.evaluate(()=>flip),f=sq.charCodeAt(0)-97,r=+sq[1]-1;await p.mouse.click(b.x+((flip?7-f:f)+.5)*b.width/8,b.y+((flip?r:7-r)+.5)*b.height/8)
@@ -97,14 +97,14 @@ async function one(browser,out,width,height,theme,lang){
   F.fail='stream';F.moves.push('g1f3','b8c6');F.game.destroy();await p.waitForFunction(()=>LG.lost);await shot('verbindung');assert.equal(await p.evaluate(()=>lgLive()),true,'Auch ohne Netz bleibt gesperrt')
   F.fail='';await p.waitForFunction(()=>!LG.lost&&LG.moves.length===4);assert.match(await fen(),/^r1bqkbnr/)
   // Remis: angeboten, dann Angebot des Gegners
-  await p.locator('#prepb').click();await waitLog(/draw\/yes/);await p.waitForFunction(()=>document.getElementById('prepb').disabled);F.extra={bdraw:true};F.push();await p.waitForFunction(()=>!document.getElementById('prepb').disabled);await fits('Remisangebot')
+  await tippe(p.locator('#prepb'));await waitLog(/draw\/yes/);await p.waitForFunction(()=>document.getElementById('prepb').disabled);F.extra={bdraw:true};F.push();await p.waitForFunction(()=>!document.getElementById('prepb').disabled);await fits('Remisangebot');assert.equal(await p.locator('#prepb').isVisible(),true,'Ein Remisangebot steht offen da')
   if(de){assert.match(await p.locator('#otext').innerText(),/<b>Fuchs<\/b> bietet Remis an/);assert.equal(await p.locator('#prepb').innerText(),'Remis annehmen')}
   // Neu laden: dieselbe Partie, wieder gesperrt
   await load();await p.waitForFunction(()=>typeof LG!=='undefined'&&LG.on&&LG.moves.length===4);assert.deepEqual(await p.evaluate(()=>[view,mode]),['spiel','lichess'])
   // Rochade in beiden Schreibweisen
   F.extra={};F.moves.push('f1c4','f8c5','e1h1','g8f6');F.push();await p.waitForFunction(()=>LG.moves.length===8);assert.match(await fen(),/RNBQ1RK1$/)
   // Aufgeben fragt nach. Danach ist alles wieder offen.
-  await p.locator('#prepa').click();assert.equal(F.log.filter(x=>/resign/.test(x.p)).length,0);await p.locator('#prepa').click();await waitLog(/resign/);await p.waitForFunction(()=>!LG.on);if(de)assert.equal(await label(),'Verloren · Aufgabe')
+  await tippe(p.locator('#prepa'));assert.equal(F.log.filter(x=>/resign/.test(x.p)).length,0);await tippe(p.locator('#prepa'));await waitLog(/resign/);await p.waitForFunction(()=>!LG.on);if(de)assert.equal(await label(),'Verloren · Aufgabe')
   await fits('Ende');await shot('ende');assert.equal(await p.evaluate(()=>ls.get('ot-lg')),'null');await p.locator('#sw [data-v="heute"]').click();assert.equal(await p.evaluate(()=>view),'heute');assert.equal(await p.locator('.lgBar:visible').count(),0)
   if(width===390){
    const fresh=()=>Object.assign(F,{moves:[],status:'started',winner:null,extra:{},clock:{w:600000,b:600000},fail:''})
@@ -119,13 +119,13 @@ async function one(browser,out,width,height,theme,lang){
    F.moves=['e2e4','e7e5','g1f3'];F.push();F.push({type:'opponentGone',gone:true,claimWinInSeconds:2});await p.locator('#otext').filter({hasText:/In \d Sekunden/}).waitFor();assert.notEqual(await p.locator('#prepb').innerText(),'Sieg beanspruchen')
    await p.locator('#prepb').filter({hasText:/Sieg beanspruchen/}).click();await waitLog(/claim-victory/);await p.waitForFunction(()=>!LG.on);assert.equal(await label(),'Gewonnen · Partie verlassen')
    // Abbrechen vor dem ersten Zug zählt nicht
-   fresh();F.me='white';await p.evaluate(()=>lgOpen('abcd1234'));await p.waitForFunction(()=>LG.on);await p.locator('#prepa').click();await waitLog(/abort/);await p.waitForFunction(()=>!LG.on);assert.match(await label(),/abgebrochen/)
+   fresh();F.me='white';await p.evaluate(()=>lgOpen('abcd1234'));await p.waitForFunction(()=>LG.on);await tippe(p.locator('#prepa'));await waitLog(/abort/);await p.waitForFunction(()=>!LG.on);assert.match(await label(),/abgebrochen/)
    // Analyse erst nach dem Ende, über den vorhandenen Import
    await p.evaluate(()=>{window.did=[];L.names={lichess:'Mahatma'};const a=api;api=(u,o)=>u==='api/import'?(did.push(o.body),Promise.resolve({})):/api\/games\?source=lichess/.test(u)?Promise.resolve({games:[{id:77,white:'Mahatma',black:'<b>Fuchs</b>'}]}):a(u,o);pvAnalyse=async id=>did.push(id)})
-   await p.locator('#prepa').click();await p.waitForFunction(()=>did.length===2);assert.deepEqual(await p.evaluate(()=>did),['{"sources":["lichess"]}',77])
-   await p.evaluate(()=>{L.names={lichess:'anderer'}});await p.locator('#prepa').click();await p.locator('#lgSite').waitFor();assert.match(await p.locator('#lgSite').getAttribute('href'),/lichess\.org\/abcd1234$/)
+   await tippe(p.locator('#prepa'));await p.waitForFunction(()=>did.length===2);assert.deepEqual(await p.evaluate(()=>did),['{"sources":["lichess"]}',77])
+   await p.evaluate(()=>{L.names={lichess:'anderer'}});await tippe(p.locator('#prepa'));await p.locator('#lgSite').waitFor();assert.match(await p.locator('#lgSite').getAttribute('href'),/lichess\.org\/abcd1234$/)
    // Zu viele Anfragen: verständlich und ohne Dauerschleife
-   F.fail='seek';await p.locator('#prepb').click();await p.locator('#lgWho0').click();await p.locator('#lgGo').click();await p.locator('#lgNote').filter({hasText:/Zu viele Anfragen/}).waitFor()
+   F.fail='seek';await tippe(p.locator('#prepb'));await p.locator('#lgWho0').click();await p.locator('#lgGo').click();await p.locator('#lgNote').filter({hasText:/Zu viele Anfragen/}).waitFor()
    // Beendete oder fremde Partie nach dem Neuladen sperrt nichts
    await p.evaluate(()=>ls.set('ot-lg','{"id":"../../x","at":'+Date.now()+'}'));await load();await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>lgLive()),false)
    // Ohne Spielrecht: erst fragen

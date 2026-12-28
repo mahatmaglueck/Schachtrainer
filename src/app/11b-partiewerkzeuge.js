@@ -26,8 +26,10 @@ function mtToolsReset() {
   MT.neu = false;
   $('so-friends').classList.remove('mtZu');
   $('krSuche').classList.add('hide');
-  $('mtTools').classList.add('hide');
-  $('mtTools').replaceChildren();
+  for (const id of ['mtTools', 'mtEnde']) {
+    $(id).classList.add('hide');
+    $(id).replaceChildren();
+  }
   clearTacticTools();
   boardTools($('preprow'), null);
   for (const id of ['mtchatt', 'mtNotes']) $(id)?.remove();
@@ -46,7 +48,7 @@ function mtToolbar(d) {
     clearTacticTools();
     a.insertAdjacentHTML(
       'afterend',
-      `<button type="button" id="mtchatt" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`,
+      `<button type="button" id="mtchatt" data-ic="message" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" data-ic="edit" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`,
     );
     boardTools(row, 'match');
     $('mtNotes').onclick = () => mtPanel('notes');
@@ -72,7 +74,7 @@ function mtToolbar(d) {
     a.removeAttribute('aria-expanded');
     a.removeAttribute('aria-controls');
   } else {
-    a.setAttribute('aria-controls', 'mtTools');
+    a.setAttribute('aria-controls', 'mtEnde');
     a.setAttribute('aria-expanded', String(MTool.panel === 'end'));
   }
   const k = mtPly();
@@ -113,7 +115,7 @@ function mtNeu(auf = !MT.neu) {
   mtSuche(f);
   const weg = () => {
     mtNeu(false);
-    document.querySelector('[data-kr=neu]')?.focus({ preventScroll: true });
+    krFokus(document.querySelector('[data-kr=neu]'));
   };
   f.querySelector('.krZu').onclick = weg;
   f.onkeydown = e => {
@@ -134,6 +136,7 @@ function mtPanel(panel) {
   MTool.key = null;
   MT.msg = '';
   mtToolbar(MT.d);
+  if (MTool.panel === 'end') krWahlFokus();
 }
 async function mtLoad() {
   const state = MTool,
@@ -161,11 +164,15 @@ function mtButton(action, label) {
   return `<button type="button" class="btn" data-mx="${action}">${esc(label)}</button>`;
 }
 function mtContent() {
-  const box = $('mtTools'),
-    s = MTool,
+  const s = MTool,
+    ende = s.panel === 'end',
+    box = $(ende ? 'mtEnde' : 'mtTools'),
+    zu = $(ende ? 'mtTools' : 'mtEnde'),
     d = MT.d,
     k = mtPly(),
     button = mtButton;
+  zu.classList.add('hide');
+  zu.replaceChildren();
   box.classList.toggle('hide', !s.panel);
   if (!s.panel) {
     box.replaceChildren();
@@ -174,13 +181,15 @@ function mtContent() {
   const noteKey = JSON.stringify([window.__NC.uid, d.id, k]),
     label = mtReplay().labels[k];
   let html = '';
-  if (s.panel === 'end') {
+  if (ende) {
     html =
       (!d.draw || d.draw === '-'
         ? button('offer', T('mx.offer'))
         : d.draw === d.my
           ? `<span>${esc(T('mx.offered'))}</span>`
-          : button('accept', T('mx.accept')) + button('decline', T('mx.decline'))) + button('resign', T('mt.resign'));
+          : button('accept', T('mx.accept')) + button('decline', T('mx.decline'))) +
+      button('resign', T('mt.resign')) +
+      krZuKnopf();
   } else if (!s.notes && !s.loading && s.error && s.panel === 'notes') {
     html = button('reload', T('rn.fail'));
   } else if (s.panel === 'notes') {

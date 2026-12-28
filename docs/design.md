@@ -9,7 +9,7 @@
 | Reihenfolge | Inhalt | Verhalten |
 |---|---|---|
 | **Alle Übungen** (`trAll`, klappt auf der Seite auf) | Die Reihen 1 bis 6 dieser Tabelle | Von „Trainieren“ einen Tipp entfernt, nach Themen sortiert, nichts gesperrt. Zurück von einer Übung führt zur selben Karte. |
-| Oben, nur wenn etwas Vorrang hat | Übungslink einer Erinnerung, sonst eine angefangene Lernprobe, sonst die erste Lernprobe, solange nichts fällig ist | Der Seitenkopf mit Trainerbild und genau einer goldenen Aktion (`.trStart`). Sonst steht dort nichts, die Lernprobe liegt als Karte bei den Lernkarten (`trProbe`). |
+| Oben, nur wenn etwas Vorrang hat | Übungslink einer Erinnerung | Der Seitenkopf mit Trainerbild und genau einer goldenen Aktion (`.trStart`). Sonst steht dort die Empfehlung (`trAdvice`). Die Lernprobe startet auf „Heute“; nur wenn sie dort nicht dran ist, liegt sie als Karte bei den Lernkarten (`trProbe`). |
 | 1 · Wiederholen (`#trRepeat`) | Fällige Eröffnungen, Stellungen mit Hilfe, wieder aufgenommene Aufgaben, Endspiele mit Hilfe | Höchstens zehn, am längsten Fälliges zuerst. Jede Karte zeigt ihre Stellung und öffnet sie direkt. Ohne fällige Wiederholung entfällt die Reihe. |
 | 2 · Aus deinen Partien (`#trGames`) | **Deine Fehler**, Partieanalyse, **Gegner** | Mit ausgewerteten Partien öffnet „Deine Fehler“ die Sammlung als Seite (`mistPage`), sonst wie bisher die Übung mit Hinweis. Die Partieanalyse öffnet „Partien“ im Profil. „Gegner“ fragt zuerst, gegen wen, und öffnet dessen Seite mit der Reihe „Üben“. |
 | 3 · Taktik (`#trTactics`) | Bunt gemischt, 2 bis 8 Züge, GM-Züge, freie Motive, Zeitdruck | Wertung nach dem ersten gewerteten Versuch, gelöste Aufgaben je Länge. |
@@ -52,7 +52,7 @@ Das Verbot umfasst auch `details/summary` und Schaltflächen mit `aria-expanded`
 | Schlagen oder warten? | Ein angegriffenes Ziel, den eigenen Auftrag und das spielbare Brett | Schlagen oder einen sicheren Alternativzug **auf dem Brett** ausführen. Die Antwort des Gegners zeigt die Konsequenz. Kein Passen, keine konkurrierenden Antworttasten. |
 | Wochenleiste (Heute, unter der Serie) | Den Jahreskalender als Seite mit Rückweg | Escape oder „Heute“ führt zum Auslöser zurück. |
 
-Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen Bildschirmen steht links das Brett und rechts die Unterrichtskarte mit Trainer. Auf dem Handy steht unmittelbar am Brett die Kreisreihe mit den Aktionen, darunter Titel, Auftrag und Rückmeldung. Keine zweite Brettkopie, keine leere Zwischenansicht. „Zurück“ führt zur auslösenden Kachel oder zur begonnenen Einheit. Auf der Reise bleibt der Rückweg beim jeweiligen Mentor.
+Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen Bildschirmen steht links das Brett und rechts die Unterrichtskarte mit Trainer. Auf dem Handy steht unmittelbar am Brett die Leiste mit den Aktionen, darunter Titel, Auftrag und Rückmeldung. Keine zweite Brettkopie, keine leere Zwischenansicht. „Zurück“ führt zur auslösenden Kachel oder zur begonnenen Einheit. Auf der Reise bleibt der Rückweg beim jeweiligen Mentor.
 
 **Werkzeugleiste für Lernkarten und Grundsätze**
 
@@ -116,7 +116,7 @@ Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen
 
 | Ansicht | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Bot | Ende | Tipp | Teilen | Notizen |
+| Bot | Tipp | Zurück | Teilen | Notizen |
 | Nextcloud | Ende | Chat | Teilen | Notizen |
 | Fehleranalyse am Fehler | Lösen | Chat | Teilen | Weiter |
 | Lernkarte und Grundsatz | Tipp | Notiz | Teilen | Weiter |
@@ -135,12 +135,12 @@ Unter 600 px stehen die Vorschaukarten des Profils in zwei Spalten. Zeitreihen i
 
 ### Laufende Botpartien
 
-Tipp, Ende, Teilen und Notizen stehen in den Kreisen unter dem Brett (siehe „Kreise unter dem Brett“), immer in dieser Reihenfolge. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
+Unter dem Brett stehen Tipp, Zurück und „Mehr“ (siehe „Mehr: ein Menü unter jedem Brett“). Zurück gibt es nur ohne Uhr und mit Erlaubnis des Trainers. Teilen, Notizen, frühere Partien, Remis und Aufgeben stehen im Menü, Aufgeben fragt nach. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
 Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme in die PGN ausdrücklich zu wählen. Die automatische Ablage erfolgt nach dem Speichern auf dem Server. Cron ergänzt ältere Partien auch ohne geöffneten Browser. Ablagefehler stehen im Nextcloud-Protokoll und ändern den Importstatus nicht. Automatische Fernpartien (Match-ID.pgn) enthalten keine privaten Notizen. Bewusste Exporte (Export-ID.pgn) bleiben getrennt.
 
 ### Freundespartien in Nextcloud
 
-Unter dem Spielstatus steht eine einzige Zeile mit Ende, Chat (bei aktivem Talk), Teilen und Notizen. Nur ein Werkzeug ist geöffnet. Nach Abschluss ersetzt die Analyse das Ende, wenn Züge vorhanden sind. Die Aufgabe erfordert eine Bestätigung. Zugbezüge verwenden Partie-ID und Halbzug. Der private Talk öffnet sich erst auf Wunsch. Die Zugliste unter Notizen zeigt Notizen und geladene Chatverweise.
+Unter dem Brett stehen der Chat (bei aktivem Talk) und „Mehr“ mit Teilen, Notizen, Neue Partie und Ende. Bietet der Gegner Remis an, steht „Ende“ offen in der Leiste. Nur ein Werkzeug ist geöffnet. Nach Abschluss ersetzt die Analyse das Ende, wenn Züge vorhanden sind. Die Aufgabe erfordert eine Bestätigung. Zugbezüge verwenden Partie-ID und Halbzug. Der private Talk öffnet sich erst auf Wunsch. Die Zugliste unter Notizen zeigt Notizen und geladene Chatverweise.
 Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Züge und Ergebnis. Die Verzögerung hält zwei Halbzüge und nach Ende 60 Sekunden zurück. Freigaben können beide Seiten entziehen. Ein kopierter Stellungslink ist eine statische Kopie einschließlich des bewusst eingegebenen Kommentars. Private Notizen verlassen die App nur nach ausdrücklicher Auswahl. Dateien sind Exporte, externe Änderungen haben Vorrang.
 
 ## 1. Aufgaben und Reihenfolge
@@ -148,7 +148,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |
 |---|---|---|---|
 | Heute | Was kann ich heute tun? | Begrüßung und nächste Übung mit Start | Weitere Aufgaben des Tages, „Wartet auf dich“, „Nur für kurze Zeit“, Reise |
-| Trainieren | Was möchte ich verbessern? | Fällige Wiederholungen, sonst die Lernprobe | Reihen: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Gewählte Übung am Brett |
+| Trainieren | Was möchte ich verbessern? | Eine Empfehlung mit Grund | Reihen: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Spielbereiter Gegner oder laufende Partie | Reihen: Bots, Gegner, Plattformen. Farbe, Bedenkzeit, Fernschach und Turnier |
 | Reise | Wie geht es weiter? | Karte und nächster Schritt mit der einzigen goldenen Aktion | Reihen: Hauptgeschichte (am Ende das Reisetagebuch), Saison, Minispiele |
 | Profil | Was kann diese Person? | Kopf mit einer Hauptaktion, Reihen Überblick und Partien, bei allen anderen auch Üben | Karten: Spielstärke, Eröffnungen, Taktik, Endspiele, Verlauf, Erfolge |
@@ -248,7 +248,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - **Menschlichkeit** (`65d-menschlich.js`, `/api/human`, `lib/Service/Humanness.php`): Prozentzahl am Profilbild (`hmPct`), im Profil als Streifen im Bild (`hmStrip`, ohne genug Partien „– %“), sonst als Schild am unteren Rand. Nur die Zahl, keine Erklärung. Karte mit Zahl und Verlauf auf fester Skala von 0 bis 100 im eigenen Profil und bei Bots. Kein Knopf, keine Meldung.
 - **Eröffnungen** (`66c-lernpfad.js`, eine Seite seit 1.95.9): die vier Repertoire-Eröffnungen, jede klappt an Ort und Stelle auf und zeigt vier Schritte mit einem Satz Begründung. Golden ist nur der nächste, alle anderen bleiben frei wählbar. Der Stand kommt aus gespeicherten Übungen. Gezeigte Lösungen und Endspiele mit Hilfe zählen nicht. Darunter führen zwei Zeilen zu den Bauernstrukturen und zum Katalog. Dieselbe Seite öffnet der Kreis am Brett (`rep`) und klappt dort die Eröffnung auf, die gerade am Brett steht. Eine zweite Liste gibt es nicht. Prüfung: `tests/lernpfad-browser.cjs`.
 - **Grundsätze zu Fehlern** (`66d-grundsatz.js`): Genannt wird eine Grundsatz nur, wenn der Zug mindestens 20 Prozentpunkte Gewinnchance gekostet hat und die Stellung den Verstoß zeigt. Sonst schweigt der Trainer. Höchstens zwei je Partie, die teuersten zuerst, statt der Zahl der Patzer. Auf der Ergebniskarte steht nur der teuerste, der zweite unter „Mehr“. Zurückgenommene Züge zählen nicht, Partien ohne Trainer und Prüfungen auch nicht. Prüfung: `tests/grundsatz-browser.cjs` mit `tests/grundsatz-fixture.json`.
-- **Empfehlung auf „Trainieren“** (`trAdvice`): Oben steht genau ein Vorschlag mit Bild, Grund und dem einzigen goldenen Knopf. Eine Erinnerung, eine angefangene oder die erste Lernprobe gehen vor. Sonst in dieser Reihenfolge: Misslungenes, Fälliges, eigener Partiefehler, belegte Schwäche (`tdPractice`), offenes Endspiel, Eröffnung, Lernkarten. Jeder Grund stammt aus gespeicherten Ergebnissen. Was oben steht, fehlt in „Wiederholen“. Die Bretter der Auswahl darunter sind gedämpft, Texte nicht.
+- **Empfehlung auf „Trainieren“** (`trAdvice`): Oben steht genau ein Vorschlag mit Bild, Grund und dem einzigen goldenen Knopf. Eine Erinnerung geht vor. Sonst in dieser Reihenfolge: Misslungenes, Fälliges, eigener Partiefehler, belegte Schwäche (`tdPractice`), offenes Endspiel, Eröffnung, Lernkarten. Jeder Grund stammt aus gespeicherten Ergebnissen. Was oben steht, fehlt in „Wiederholen“. Die Bretter der Auswahl darunter sind gedämpft, Texte nicht.
 - **Schritt im Kapitel** (`.hjbtns`): Der Knopf der laufenden Szene haftet am unteren Rand der Szene, auf dem Handy über der Navigation. Es gibt ihn nur einmal.
 - **Profil** (`prNextCard`): Oben steht nur, was geschafft ist, ohne Aufforderung. Die nächste Aufgabe des Tagesplans ist die erste Karte unter „Üben“. Das Profil liest den Plan nur, angelegt wird er auf „Heute“. Nach dem letzten Schritt entfällt die Karte.
 - **Reiter öffnen oben**, unabhängig vom Scrollstand der vorigen Seite. Prüfung für alle vier Punkte: `tests/empfehlung-browser.cjs`.
@@ -301,7 +301,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - **Keine Knöpfe auf den Karten von „Heute“** (Entscheidung von René, 26.12.2026). Jede Meldung ist gleich gebaut (`tdRowHTML`): Gesicht, wer spricht, Titel, eine Angabe und ein Satz.
 - **Handy, bis 850 px: ein Feed** (Entscheidung von René, 26.12.2026, `tdFeedPaint`). Jede Meldung ist eine eigene weiße Karte mit wenig Abstand. **Alle Karten sind gleich hoch und gleich gebaut:** Gesicht, daneben: wer und rechts wann (oder eine Angabe), Titel, ein Satz in höchstens zwei Zeilen. Langes wird gekürzt. Die kleinen Kacheln sind genauso hoch wie die Karten, deshalb springt beim Öffnen nichts (Wunsch von René, 26.12.2026). Keine Gruppenüberschriften. Auf einem Handy mit 390 px sind mindestens fünf Meldungen ohne Blättern zu sehen. Die Begrüßung behält ihre volle Höhe.
 - **Das Neueste steht oben** (`tdRang`): erst was gerade passiert ist, neueste zuerst (Zug eines Freundes, Rätsel von Freunden, Neues), dann was heute dran ist (Training, Tagesrätsel, Kalendertag, Episode), dann was Zeit hat (angefangene Partie, Wochenziel, Reise). **Herausforderungen kommen zuletzt** (Entscheidung von René, 27.12.2026): erst Einladungen und Revanchen, ganz am Ende die Weltmeister. Am Rechner gilt dieselbe Reihenfolge der Gruppen. Zeiten nur, wo es eine echte gibt (`tdAgo`).
-- Am rechten Rand sitzt ein kleiner Pfeil (`.tdMore`). Er oder Wischen holt die kleine Kachel, und die startet (`#tdgo` beim Training). Sie bleibt immer eine Kachel: Bild oben, darunter Befehl und Angabe, hochkant wie die Karten auf den anderen Seiten, nie breiter als hoch und nie ein Streifen. Geschlossen sieht man nur ihren Rand. Noch ein Tipp schiebt sie wieder weg. Ein Tipp auf die Karte tut dasselbe wie der Pfeil. Der Fokus landet auf dem Pfeil, solange die Kachel verdeckt ist (`tdStart`).
+- Am rechten Rand sitzt ein kleiner Pfeil (`.tdMore`). Er oder Wischen holt die kleine Kachel, und die startet (`#tdgo` beim Training). Sie bleibt immer eine Kachel: Bild oben, darunter Befehl und Angabe, hochkant wie die Karten auf den anderen Seiten, nie breiter als hoch und nie ein Streifen. Geschlossen sieht man nichts von ihr. Noch ein Tipp schiebt sie wieder weg. Ein Tipp auf die Karte tut dasselbe wie der Pfeil. Der Fokus landet auf dem Pfeil, solange die Kachel verdeckt ist (`tdStart`).
 - **Rechner, ab 851 px:** dieselben Meldungen als Bildkachel, die Befehle stehen offen daneben, der erste in Akzentfarbe. Diese Ansicht erscheint nie am Handy. Nur die Darstellung unterscheidet sich, der Inhalt ist derselbe.
 - Die übrigen offenen Aufgaben des Tages folgen als weitere Kacheln.
 - Daneben die Restdauer (`tdMinsLeft`): Summe der offenen `min`, angefangene Taktik anteilig nach `target`/`solved`, einmal aufgerundet. Bei unbekannter Dauer keine Schätzung, nach Abschluss keine Dauer.
@@ -473,27 +473,31 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Zugleiste unter jedem Brett
 
-**Verbindlich für alle Bretter** (René, 26.12.2026): Direkt unter dem Brett steht immer dieselbe Zugleiste (`#nav`, in der Analyse `#znav`): Anfang, zurück, Regler, Zug, vor, Ende, Brett drehen. **Am Handy, bis 699 px, steht statt des Reglers ⋯** (`.krMehr`, `krAuf`): Ein Tipp lässt die Kreise herausgleiten, noch einer schiebt sie weg, damit darunter Platz bleibt. Beim ersten Mal ist das Menü zu, danach merkt sich das Gerät die Wahl (`ot-kreise`). Der goldene Knopf bleibt auch dann sichtbar, sonst käme man nicht weiter. Wartet hinter ⋯ eine Nachricht oder ein Remisangebot, trägt es einen Punkt. In der Analyse erscheint mit den Kreisen auch der Regler mit den wichtigen Momenten. Ab 700 px gibt es kein ⋯, Regler und Kreise stehen immer da. Gibt es nichts zu blättern, bleibt sie stehen und die Pfeile sind blass (`navUi`). Der Regler lässt sich antippen (`navZu`). In der Zugleiste steht nie etwas anderes, der goldene Knopf zum Weitergehen gehört in die Kreise. `tests/design-browser.cjs` prüft beides an jedem Brett.
+**Verbindlich für alle Bretter** (René, 26.12.2026): Direkt unter dem Brett steht immer dieselbe Zugleiste (`#nav`, in der Analyse `#znav`): Anfang, zurück, Regler, Zug, vor, Ende, Brett drehen. Am Handy, bis 699 px, fehlt der Regler, in der Analyse steht er in einer eigenen Zeile darunter, denn dort zeigt er die wichtigen Momente. Gibt es nichts zu blättern, bleibt sie stehen und die Pfeile sind blass (`navUi`). Der Regler lässt sich antippen (`navZu`). In der Zugleiste steht nie etwas anderes, der goldene Knopf zum Weitergehen gehört in die Kreise. `tests/design-browser.cjs` prüft beides an jedem Brett.
 
 ### Ein Brett, ein Menüband je Titel
 
 **Verbindlich** (René, 27.12.2026): Es gibt nur einen Aufbau für alle Bretter: Titel, Brett, Zugleiste, Menüband, goldener Knopf, Sprechblasen. Was sich ändert, ist allein das Band, und das richtet sich nach dem Titel (`KS_BAND` in `71g-seitenkreise.js`).
 
-- **Feste Plätze vorn:** Trainer, elektronisches Brett, Hilfe. Fehlt eins, rücken die anderen auf. Danach die Werkzeuge, dann das Eigene der Seite, zuletzt der goldene Knopf.
+- **Feste Plätze:** links die Hilfe, in der Mitte das Wichtigste der Seite, dann der goldene Knopf, ganz rechts „Mehr“.
 - **Kein Menü über oder unter dem Band.** Listen und Auswahlen öffnen sich als Feld darunter. Erlaubt sind Sprechblasen, die Aufgabe selbst und „Mehr zu dieser Partie“.
 - **Eine neue Brettseite** bekommt einen Eintrag in `KS_BAND` und eine Zeile in `tests/menueband-browser.cjs`. Der Test prüft die Regel an jeder Ansicht.
 - **Ausnahme:** Das kleine Brett im Prolog hat kein Band, dort zieht jemand zum ersten Mal.
 
-### Kreise unter jedem Brett
+### Mehr: ein Menü unter jedem Brett
 
-**Verbindlich für alle Bretter** (René, 26.12.2026): Direkt unter dem Brett, nach der Zugleiste, steht genau eine Reihe runder Knöpfe von 44 px (`#spKreise`, in der Analyse `#zkreise`, `71b-partiekreise.js`). Ein neues Brett bekommt keine eigene Leiste. Darunter folgen Auftrag, Sprechblase und Rückmeldung.
+**Verbindlich für alle Bretter** (René, 27.12.2026, `71h-mehr.js`): Direkt unter der Zugleiste steht genau eine Reihe (`#spKreise`, in der Analyse `#zkreise`). Sie zeigt **höchstens drei Knöpfe, jeden mit einem Wort darunter**, dazu den goldenen, wenn es weitergeht. Am Handy und am Rechner ist sie gleich. Ein neues Brett bekommt keine eigene Leiste.
 
-- **Reihenfolge:** Trainer, elektronisches Brett, Hilfe, Werkzeuge, in Botpartien zuletzt die bisherigen Partien. Passt nicht alles, wird gewischt.
-- **Werkzeuge** sind Zeichen ohne Text, ihr Name steht in `title` und `aria-label` (`toolCaption`, `krKnopf`). Neues Wort, neues Zeichen: in `KR_ZEICHEN` eintragen. Ein offenes Werkzeug trägt den braunen Rand.
-- **Höchstens ein goldener Knopf, immer in derselben Reihe und immer einzeilig** (René, 27.12.2026). Führt er zum nächsten Schritt, trägt er seinen Text und füllt den Rest der Reihe. Bei vielen Kreisen bleibt er rechts stehen, die Kreise werden darunter gewischt. Nur wenn sein Text nicht einmal zwei Kreise frei lässt, wird er selbst ein goldener Kreis mit Zeichen (`krPlatz`, `krEng`). Der erste Tipp klappt ihn zur vollen Schrift auf, die Kreise machen so lange Platz, der zweite Tipp geht los. Ein Tipp daneben klappt ihn zu. Eine eigene Reihe bekommt er am Brett nie.
+- **Wer zu sehen ist,** entscheidet `krOrdnen`: die Hilfe (`KM_HILFE`), sonst das Erste aus `KM_MITTE`. Alles Übrige steht im Menü. Die Knöpfe bleiben im Gerüst, wo sie sind, eine Zeile im Menü drückt ihren Knopf. So geht nichts verloren und nichts steht doppelt.
+- **Im Menü** hat jede Zeile Zeichen und Wort, was an ist, trägt einen Haken. Vier Gruppen mit Linien dazwischen: das Eigene der Seite mit Teilen und Notizen, frühere Partien, Trainer und elektronisches Brett, ganz unten Remis und Aufgeben. Aufgeben ist rot und fragt nach.
+- **„Mehr“ steht immer ganz rechts.** Es öffnet sich darunter, bei wenig Platz darüber. Escape, ein Tipp daneben und jede Wahl schließen es. Pfeiltasten gehen durch die Zeilen. Wartet darin eine Nachricht, trägt es einen Punkt. Bliebe nur eine einzige Sache übrig, steht sie selbst in der Leiste, außer dem elektronischen Brett.
+- **Höchstens ein goldener Knopf, immer in derselben Reihe und einzeilig** (René, 27.12.2026), direkt vor „Mehr“. Reicht der Platz nicht, weicht zuerst der mittlere Knopf ins Menü. Erst dann wird der goldene ein Kreis (`krPlatz`, `krEng`): Der erste Tipp klappt ihn zur vollen Schrift auf, der zweite geht los.
 - **Trainer:** nur wo man ihn abschalten kann, also in Botpartien und in der Vorbereitung auf einen Gegner. Ein Tipp schaltet ihn aus, der nächste führt zur Auswahl. Beim Lernen führt er immer, gegen echte Gegner hilft er nie.
-- **Kreise der Seite** (`71g-seitenkreise.js`, René, 27.12.2026): Was eine Seite außer dem Brett anbietet, steht hier und nirgends darunter. Eröffnungen: Selbst ziehen, Farbe, Eröffnungen (öffnet die Seite), Katalog ändern, Pfeile, PGN kopieren (nicht während einer Abfrage, es verriete die Lösung). Gegner vorbereiten: Gesicht (Profil), wechseln, spielen, erkunden, „Lernen · Üben“. Endspiele: „So geht es“ und die Liste. Nachspielen, KI-Erklärung, Nachbesprechung und Partieende: ihre Schritte. Eigene Fehler: die Arten. Der Hauptknopf (`gold`) steht am Ende (`#krGold`). Längeres öffnet ein Feld unter der Reihe (`feld`).
-- **Elektronisches Brett:** ohne Verbindung verbindet der Kreis sofort. Verbunden trägt er braunen Rand und Häkchen, ein Tipp klappt daneben „Lichter testen“, „Protokoll kopieren“ und „Trennen“ auf. Kann der Browser kein Bluetooth, fehlt er.
+- **Das Eigene der Seite** (`71g-seitenkreise.js`, René, 27.12.2026): Was eine Seite außer dem Brett anbietet, steht hier und nirgends darunter. Eröffnungen: der Umschalter „Ziehen | Erklären“, Farbe, Eröffnungen (öffnet die Seite), Katalog ändern, Pfeile, PGN kopieren (nicht während einer Abfrage, es verriete die Lösung). Gegner vorbereiten: Gesicht (Profil), wechseln, spielen, erkunden, „Lernen · Üben“. Endspiele: „So geht es“ und die Liste. Nachspielen, KI-Erklärung, Nachbesprechung und Partieende: ihre Schritte. Eigene Fehler: die Arten. Der Hauptknopf (`gold`) steht am Ende (`#krGold`). Längeres öffnet ein Feld unter der Reihe (`feld`).
+- **Umschalter** (`paar`): Zwei Möglichkeiten, die sich ausschließen, stehen als Wörter in einer Pille, etwa „Ziehen | Erklären“. Der braune Ring zeigt, was gilt, ein Tipp irgendwo darauf wechselt. Eine Lektion bleibt dabei bestehen.
+- **Kurze Wahl** (`.krWahl`): Remis annehmen, ablehnen oder aufgeben legt sich in Freundespartien über die Reihe. Rechts schließt ✕, ebenso Escape.
+- **Ein Zeichen, eine Bedeutung:** Neues Wort, neues Zeichen, eingetragen in `KR_ZEICHEN`. Was nichts bewirkt, fehlt.
+- **Elektronisches Brett:** Ohne Verbindung verbindet die Zeile sofort. Verbunden trägt sie einen Haken und klappt im Menü „Lichter testen“, „Protokoll kopieren“ und „Trennen“ auf. Kann der Browser kein Bluetooth, fehlt sie.
 - **Bisherige Partien** gegen diesen Bot, neueste zuerst, höchstens zwölf: 1, ½ oder 0 aus deiner Sicht, die kleine Lupe heißt ausgewertet. Ein Tipp öffnet die Analyse, zurück geht es in die laufende Partie. Gewonnen braun gefüllt, remis neutral, verloren als Umriss. Kein Rot, kein Grün.
 - „Du spielst Weiß“ entfällt sichtbar in Botpartien, das zeigt das Brett. Die Zugzahl steht neben dem Titel.
 
@@ -503,7 +507,7 @@ Was der Trainer an einem Brett sagt, steht nie als bloßer Text da, sondern in s
 
 ### „Neue Partie“ gegen Freunde
 
-Neben einer Partie gegen Freunde stehen „Neue Partie“ und die anderen Partien nicht unter dem Brett, sondern hinter dem Pluszeichen in der runden Reihe (`mtNeu`, René, 26.12.2026). Ein Tipp öffnet das Suchfeld (`#krSuche`): am Handy über der ganzen Knopfreihe, ab 700 px direkt darunter. Rechts darin schließt ein kleines ✕. Treffer und Partien stehen darunter, ein Tipp auf einen Namen klappt „Herausfordern“ mit dem Farbkreis auf. Offen ist immer nur eins: Chat, Werkzeug oder „Neue Partie“.
+Neben einer Partie gegen Freunde stehen „Neue Partie“ und die anderen Partien nicht unter dem Brett, sondern hinter „Neue Partie“ im Menü „Mehr“ (`mtNeu`, René, 26.12.2026). Ein Tipp öffnet das Suchfeld (`#krSuche`): am Handy über der ganzen Knopfreihe, ab 700 px direkt darunter. Rechts darin schließt ein kleines ✕. Treffer und Partien stehen darunter, ein Tipp auf einen Namen klappt „Herausfordern“ mit dem Farbkreis auf. Offen ist immer nur eins: Chat, Werkzeug oder „Neue Partie“.
 
 ### Höchstens drei Zeilen
 
@@ -539,7 +543,7 @@ Das Bild der offenen Szene bleibt oben stehen (`.mitB`), der Text gleitet dahint
 - Die App spricht nur mit `BG` (`71-brettgeraet.js`). Was eine Marke besonders macht, steht in ihrem Treiber (`BG_TREIBER`): Namen, Merkmale, Startbefehle, `lesen` und `licht`. Eine neue Marke ist ein neuer Eintrag, sonst ändert sich nichts.
 - **Ungeprüfte Marken** (`71a-brettmarken.js`, René, 26.12.2026): Millennium und Square Off sind nach offenen Beschreibungen gebaut. Lief eine Marke noch an keinem echten Brett, fehlt ihr `geprueft`, und nach dem Verbinden steht da, dass sie ungeprüft ist. Geprüft wird sie erst mit einem Protokoll von einem echten Brett. DGT Pegasus (Schlüssel vom Hersteller nötig), ChessUp (führt seine eigene Partie) sowie Certabo und Tabutronic (Kabel) sind nicht dabei.
 - Eine Stellung ist immer eine Zeile aus 64 Zeichen, a8 bis h1. „?“ heißt besetzt, für Bretter, die nur Belegung melden (`ebBlind`). Dort zählt ein Schlagzug erst, wenn das Zielfeld kurz leer war (`EB.leer`), eine Umwandlung ist immer eine Dame, und das Brett muss richtig herum liegen.
-- Eine eigene Seite hat das Brett nicht (René, 27.12.2026). Alles geht über den **Bluetooth-Kreis** (`bgKnopf`) auf der Karte des Gegners und unter jedem Brett. Er verbindet sofort, man bleibt, wo man ist. Verbunden trägt er den braunen Rand und ein kleines Häkchen, nie Grün, und klappt daneben auf (`bgTaten`). Name und Akku stehen in der kurzen Meldung.
+- Eine eigene Seite hat das Brett nicht (René, 27.12.2026). Alles geht über den **Bluetooth-Kreis** (`bgKnopf`) auf der Karte des Gegners und im Menü „Mehr“ unter jedem Brett. Er verbindet sofort, man bleibt, wo man ist. Verbunden trägt er den braunen Rand und ein kleines Häkchen, nie Grün, und klappt daneben auf (`bgTaten`). Name und Akku stehen in der kurzen Meldung.
 - Welche Marke es ist, erkennt die App am Namen, sonst an den Diensten. Nur wenn beides nicht reicht, fragt sie einmal „Welches Brett hast du?“ und merkt es sich bis zum Trennen von Hand.
 - Wer das Auswahlfenster schließt, bekommt eine kurze Meldung, der nächste Tipp zeigt alle Geräte. Klappt etwas nicht, erklärt ein Fenster in einem Satz, was hilft, und bietet das Protokoll zum Kopieren an (`bgHilfe`).
 - **Kachel „E-Brett“** (`brett`) in der Reihe Plattformen, vor der Pluskarte: Ein Tipp verbindet, dann geht es von selbst oben auf „Spielen“ weiter zur Gegnerwahl.
@@ -555,6 +559,19 @@ Das Bild der offenen Szene bleibt oben stehen (`.mitB`), der Text gleitet dahint
 - In einer Partie mit dem Brett bleibt das Display an (`ebWach`), denn bei dunklem Display friert der Browser die Seite ein. Reißt die Verbindung ab, versucht es `bgWieder` von selbst in wachsenden Abständen, und sofort, sobald die Seite wieder zu sehen ist. Von Hand getrennt bleibt getrennt.
 - Gesucht wird nach Namen **und** Herstellerkennung (`hersteller`), weil manche Bretter ihren Namen nicht mitsenden. Der zweite Tipp nach einem Abbruch sucht ganz ohne Filter. Ob das gewählte Gerät ein Brett ist, entscheiden seine Dienste, nicht sein Name.
 - Verbinden geht nur aus einem Tipp und nur über https in Chrome oder Edge, nicht auf dem iPhone. Sonst fehlt der Knopf, und die Kachel erklärt, was zu tun ist.
+
+### Feinschliff (Entscheidung von René, 27.12.2026)
+
+- **Unterseiten beginnen mit ihrer Überschrift**, vor jedem Bild, in `--font-story` und `--fs-page`. Abschnitte darunter tragen dieselbe Schrift eine Stufe kleiner, nie Großbuchstaben.
+- **Der goldene Ring heißt „an“**, sonst nichts. Offen (`aria-expanded`) zeigt eine Fläche in `--acc-soft`, der Tastaturfokus eine Linie in `--ink`, auf Bildern in der Schriftfarbe. Der nächste Schritt einer Liste liegt auf `--acc-soft`.
+- **Jede Zahl steht einmal.** Die eigene Elo gehört in den Profilkopf.
+- **Nichts schaut halb herein.** Im Feed von „Heute“ sieht man von der kleinen Kachel erst etwas, wenn man sie holt.
+- **Am Rechner stehen die Reihen von „Trainieren“ und „Spielen“ nebeneinander**, jede so breit wie ihre Karten, zusammen so breit wie der Kopf. Auf „Spielen“ folgen die Plattformen dort direkt auf die Gegner. Die Karten behalten ihre Größe. „Alle Übungen“ sind dort immer offen (`trOffen`), die Zeile zum Aufklappen gibt es nur am Handy.
+- Grün gehört nicht zum Design, auch nicht für geübte Tage.
+- **Die Lernprobe startet an genau einer Stelle** (Entscheidung von René, 28.12.2026): oben auf „Heute“ (`tdProbe`). So lange entfällt „Dein Training“, der Trainer lässt sich im Kopf wählen. „Trainieren“ zeigt sie nicht noch einmal (`tdProbeHeute`).
+- **Uhren stehen groß am Brett** (Entscheidung von René, 28.12.2026): oben der Gegner, unten du, die laufende in Gold, unter 20 Sekunden mit rotem Rand. Partien auf Lichess und das Endspiel mit Uhr nutzen dieselbe Leiste (`uhrHTML`). Unter dem Titel steht keine Zeit.
+
+Geprüft in `tests/feinschliff-browser.cjs`.
 
 ### Verlauf und Stärken im Profil
 
@@ -682,7 +699,7 @@ Zum Ansehen und Kopieren: [Design-Baukasten](../tools/baukasten.html): Allgemein
 
 ## 3. Grundwerte und Sprache
 
-- Gold (`--action` mit `--action-ink`) kennzeichnet die sichtbare Hauptaktion einer Gruppe. Braun im hellen und der warme Akzent im dunklen Schema (`--acc`) kennzeichnen Auswahl, Fokus, Symbole und Kurven. Nebenabenteuer und gleichwertige Alternativen bleiben neutral.
+- Gold (`--action` mit `--action-ink`) kennzeichnet die sichtbare Hauptaktion einer Gruppe. Braun im hellen und der warme Akzent im dunklen Schema (`--acc`) kennzeichnen Auswahl, Symbole und Kurven, der Tastaturfokus trägt `--ink`. Nebenabenteuer und gleichwertige Alternativen bleiben neutral.
 - `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Am Anfang stehen `-apple-system` für Safari und `BlinkMacSystemFont` für Chrome am Mac, beide sind nötig. Die Liste nennt feste Schriften vor `system-ui`: Unter Linux wäre das oft eine sehr breite Schrift, mit der Kacheltitel drei Zeilen bräuchten. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
 
 Die gemeinsame Quelle ist der Abschnitt „Designsystem“ in [trainer.html](../src/trainer.html). Der Build übernimmt die Grundwerte auch für die Turnierseite.
@@ -690,7 +707,7 @@ Die gemeinsame Quelle ist der Abschnitt „Designsystem“ in [trainer.html](../
 | Eigenschaft | Vorgaben |
 |---|---|
 | Schrift | `--fs-xs` 12, `--fs-s` 14, `--fs-m` 16, `--fs-l` 18, `--fs-xl` 22, `--fs-2xl` 28, `--fs-3xl` 34 px |
-| Hierarchie | Begrüßung 3xl, Seite 2xl, Abschnitt xl, Kartentitel l, Text m, Zusatz s, Beschriftung xs |
+| Hierarchie | Begrüßung 3xl, Seite 2xl, Abschnitt xl, Kartentitel l, Text m, Zusatz s, Beschriftung xs. Ganze Sätze sind auch am Handy mindestens `--fs-s` groß, `--fs-xs` gehört kurzen Angaben |
 | Gewicht | `--fw-r`, `--fw-m`, `--fw-b`, `--fw-x` |
 | Abstände | `--sp-1` bis `--sp-6` für 4, 8, 12, 16, 24 und 32 px |
 | Rundungen | `--r-xs`, `--r-s`, `--r-m`, `--r-l`, `--r-xl`, `--r-pill` |
@@ -800,7 +817,7 @@ Vorgaben und Lernpartie stehen ausschließlich unter „Trainieren“ → „Üb
 - Ein erreichter Meilenstein behält sein Datum. Für die spätere Anwendung nur belegte Chancen aus den letzten fünf auswertbaren Partien innerhalb von 28 Tagen zeigen. Ohne spätere Gelegenheit keine Quote anzeigen.
 
 ### Freie Lernkarten und Nachweise
-- Die drei Unterrichtstasten und beide Kartengruppen bleiben auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar. Eine angefangene Lernprobe steht oben auf Trainieren und im Tagesplan auf „Heute“.
+- Die drei Unterrichtstasten und beide Kartengruppen bleiben auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar. Eine angefangene Lernprobe steht oben auf „Heute“ und nur dort.
 - Freie Runden verwenden das Hauptbrett. Zurück führt zum Training. Eine freie Runde ändert weder die Taktikwertung noch die Position einer pausierten Lernprobe. Eigene Aufgaben aus Partien haben weiterhin ihren eigenen Einstieg.
 - Eine vorläufige Einordnung öffnet Folgeübungen. Für aktuelle Sicherheit zählen die letzten Versuche einschließlich Wiederholungen. Bei Auffrischungsbedarf bleiben frühere Freischaltungen erhalten. Kein Nachweis aus vorgegebenen Zielfeldern.
 - Vergleiche aus Partien nur für tatsächlich erkannte Motive und hinreichend viele Gelegenheiten auf beiden Seiten des Vergleichs. Fehlende Daten explizit kennzeichnen.

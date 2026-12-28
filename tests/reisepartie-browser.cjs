@@ -12,7 +12,7 @@ async function one(browser,out,width,height,theme,lang){
  p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1',tc:'5+3'}))localStorage.setItem('ot-'+k,v)},lang)
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   await p.evaluate(()=>{charMove=()=>{};window.__alt=JSON.stringify(HJ.s);window.bis=k=>{const all=HCH.flatMap(c=>c.steps);HJ.s=JSON.parse(__alt);HJ.s.done={};for(const s of all.slice(0,all.findIndex(s=>s.k===k)))HJ.s.done[s.k]=1;HJ.s.duel=null;ls.set('ot-spsave','');CK.tc='5+3';setView('coach');goTab('spielen')}})
   const stand=()=>p.evaluate(()=>[HJ.s.duel?.k||null,SP.c,CK.tc,curChar().elo]),fits=async w=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),w+' passt'+at)
   // 1 · Von der Karte des Gegners: Ben ist dran, die Karte sagt es, die Partie beginnt mit den Sätzen der Geschichte

@@ -1,12 +1,12 @@
 /* Noch einmal auf den Hauptknopf des Bereichs, in dem man ist: Man landet auf dessen erster Seite, ganz oben. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {alleUebungen,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function hauptknopf(browser,out){
  for(const [width,theme] of [[320,'dark'],[390,'light'],[1280,'dark']]){
   seed({state:{lm:{},endg:{}},hero:{pro:true,stgV:1,stg:99,xp:900,done:{dorf1:1,dorf2:2}}})
   const p=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus','coach-on':'0'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   const tab=t=>p.locator(`#sw [data-v=${t}]`).click(),top=()=>p.evaluate(()=>scrollY),shot=n=>out?p.screenshot({path:path.join(out,`hauptknopf-${n}-${width}-${theme}.jpg`),quality:84}):null
   const auswahl=async was=>{await p.waitForFunction(()=>view==='spiel'&&SPV.sel&&!SPV.d&&SPV.tab==='list');assert.ok(await p.locator('#scur').isVisible(),was);assert.equal(await p.locator('#spsetup').isVisible(),false,was);assert.equal(await p.locator('#spcrumb').isVisible(),false,was);assert.equal(await top(),0,was)}
   try{
@@ -26,7 +26,7 @@ module.exports=async function hauptknopf(browser,out){
    await p.evaluate(()=>{HJ.diary=true;hjRender()});await tab('held');await reise('vom Tagebuch')
    await p.evaluate(()=>{jrOpen('dorf');mgStart('bauern')});await p.waitForFunction(()=>view==='mini');await tab('held');await reise('vom Minispiel')
    // Die übrigen Bereiche konnten es schon.
-   await tab('train');await p.locator('#trAll').click();await p.locator('#trainingFree').waitFor();await tab('train');await p.locator('#trainingFree').waitFor({state:'detached'});assert.ok(await p.locator('#trAll').isVisible())
+   await tab('train');await alleUebungen(p);await p.locator('#trainingFree').waitFor();await tab('train');if(p.viewportSize().width>850)assert.ok(await p.locator('#trainingFree').isVisible(),'Am Rechner bleibt alles offen');else{await p.locator('#trainingFree').waitFor({state:'detached'});assert.ok(await p.locator('#trAll').isVisible())}
    await tab('trainer');await p.locator('#prMine [data-prtab=games]').click();await tab('trainer');await p.waitForFunction(()=>PRT.me==='over')
    assert.deepEqual(errors,[])
   }finally{await p.close()}

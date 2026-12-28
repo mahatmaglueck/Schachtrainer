@@ -566,6 +566,8 @@ function spSide() {
     ['spMini', T('jr.mini'), spMinis()],
     ['spPlat', T('sp.plat'), spPlatCards()],
   ];
+  // Am Rechner stehen die Plattformen neben den Gegnern, beide Reihen sind kurz und füllen zusammen eine Zeile.
+  if (trWeit().matches) G.splice(3, 0, G.pop());
   const html = G.map(([id, t, items, stern, leer]) => tdGroup(id, t, items, true, '', stern, leer)).join('');
   // Unverändertes bleibt stehen. Sonst ginge beim Nachladen ein Tipp oder der Stand der Reihe verloren.
   if (old?.__html === html) return;

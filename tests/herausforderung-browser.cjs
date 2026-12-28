@@ -24,7 +24,7 @@ async function one(browser,out,width,height,theme,lang){
  // Der Gegner steht vor dem Matt, der eigene Turm setzt es
  const ende=won=>p.evaluate(won=>{game.load(won===(side==='w')?'6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1':'r3k3/8/8/8/8/8/5PPP/6K1 b - - 0 1');game.move(won===(side==='w')?'Ra8':'Ra1');thinking=false;afterMove()},won)
  try{
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced&&MEHR.da&&typeof cpOpen==='function')
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&MEHR.da&&typeof cpOpen==='function')
   // Vor dem Ende der Geschichte weiß niemand davon.
   assert.deepEqual([await karte.count(),await p.evaluate(()=>[allOpp().filter(c=>c.wc).length,wcTile().length,'wc' in HJ.s])],[0,[0,0,false]],'Erst nach der Geschichte'+at)
   await p.evaluate(()=>{HJ.s.done.heim1=Date.now()-3*864e5;hjSave()});await heute();await karte.waitFor()
@@ -55,7 +55,7 @@ async function one(browser,out,width,height,theme,lang){
   await neu();await ende(true);await p.waitForFunction(()=>wcBeaten()===1);const satz=await T('wc.won',{n:'Steinitz',k:1,m:10});await p.waitForFunction(t=>document.body.innerText.includes(t),satz);await shot('sieg')
   assert.deepEqual(await p.evaluate(()=>{wcAfter();return[HJ.s.wc.won,wcNow().id,curChar().n,!!wcCard()]}),[{steinitz:1},'lasker','Wilhelm Steinitz',false],'Einmal gezählt, der Nächste ist Lasker'+at)
   // Sammlung im Profil
-  await p.evaluate(()=>goTab('trainer'));const kachel=p.locator('#prMine [data-prcard=wc]');await kachel.waitFor();assert((await kachel.innerText()).includes(await T('today.of',{n:1,m:10})),'Kachel'+at);await kachel.scrollIntoViewIfNeeded();await shot('profil');await kachel.click()
+  await p.evaluate(()=>goTab('trainer'));const kachel=p.locator('#prMine [data-prcard=wc]');await kachel.waitFor();assert((await kachel.innerText()).includes(await T('today.of',{n:1,m:10})),'Kachel'+at);/* Das Profil zeichnet sich beim Nachladen neu, deshalb suchen und rollen in einem Schritt */await p.waitForFunction(()=>{const e=document.querySelector('#prMine [data-prcard=wc]');e?.scrollIntoView({block:'center'});return !!e});await shot('profil');await kachel.click()
   const S=p.locator('#wcSet');await S.locator('[data-wcset]').first().waitFor();assert.deepEqual(await S.evaluate(w=>[w.querySelectorAll('[data-wcset]').length,w.querySelectorAll('.tdCard.done').length,w.querySelectorAll('.tdLock').length]),[10,1,8],'Besiegt, dran, verschlossen'+at);await fits('#wcSet','Sammlung');await shot('sammlung')
   assert.equal(await S.locator('[data-wcset=alekhine] b').innerText(),'Alekhine','Der Name wird nicht als Eröffnung übersetzt'+at)
   const hoch=await S.locator('.tdCard').evaluateAll(L=>[...new Set(L.map(x=>Math.round(x.getBoundingClientRect().height)))]);assert.equal(hoch.length,1,'Alle Kacheln gleich hoch: '+hoch+at)

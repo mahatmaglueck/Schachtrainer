@@ -54,8 +54,7 @@ function growFacts(now = Date.now()) {
         }),
       }),
     );
-  else if (games)
-    add('games', games, T(games === 1 ? 'grow.games1' : 'grow.games'), hjEloShown() ? 'Elo ' + hjEloShown() : '');
+  else if (games) add('games', games, T(games === 1 ? 'grow.games1' : 'grow.games'), '');
   const chapters = HCH.filter(hjChDone);
   if (chapters.length)
     add('story', chapters.length, T(chapters.length === 1 ? 'grow.story1' : 'grow.story'), HL(chapters.at(-1), 't'));

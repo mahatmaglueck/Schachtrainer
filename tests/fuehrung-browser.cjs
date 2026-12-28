@@ -6,10 +6,10 @@ module.exports=async function fuehrung(browser,out){
  await Promise.all([[390,844,'de'],[320,568,'ru'],[1280,900,'de']].map(s=>heute(browser,out,...s)));await band(browser);await ziel(browser,out);await reise(browser)
  console.log('PASS: Ein nächster Schritt auf „Heute“, Menüband beim ersten Brett offen, Tagesziel am Brett, Überspringen im Kapitel, nichts doppelt')
 }
-async function seite(browser,{width=390,height=844,lang='de',hero=HERO,kreise='zu'}={}){
+async function seite(browser,{width=390,height=844,lang='de',hero=HERO}={}){
  seed({state:{lm:{},endg:{}},hero});const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',locale:'de-DE'}),errors=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message));await p.clock.setFixedTime(new Date(2026,11,27,14))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame?kreise='+kreise+(lang==='de'?'':'&lang='+lang));await p.locator('#tdgo').waitFor({state:'attached'});await p.waitForFunction(()=>HJ.synced);await p.waitForTimeout(250);return{p,errors}
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor({state:'attached'});await p.waitForFunction(()=>HJ.synced);await p.waitForTimeout(250);return{p,errors}
 }
 async function heute(browser,out,width,height,lang){
  const at=` bei ${lang} ${width}`,{p,errors}=await seite(browser,{width,height,lang});try{
@@ -35,10 +35,9 @@ async function heute(browser,out,width,height,lang){
 }
 async function band(browser){
  const {p,errors}=await seite(browser);try{
-  const auf=()=>p.evaluate(()=>document.body.classList.contains('krAuf')),bot=()=>p.evaluate(()=>{goTab('spielen');spStart(spOpp('lotte'),'w','off')})
-  await bot();assert.equal(await p.locator('#cohint').isVisible(),true,'Beim ersten Brett ist der Tipp zu sehen');await p.evaluate(()=>{const k=document.getElementById('spKreise');k.style.display='none';krPaint();k.style.display=''});assert.equal(await auf(),true,'Kurz leere Reihe schließt es nicht');await p.evaluate(()=>tvGo('end'));assert.equal(await auf(),true,'Von Brett zu Brett bleibt es offen')
-  await p.evaluate(()=>goTab('heute'));assert.deepEqual([await auf(),await p.evaluate(()=>ls.get('ot-kreise'))],[false,'0']);await bot();assert.equal(await p.locator('#cohint').isVisible(),false,'Danach hinter ⋯')
-  await p.locator('#nav .krMehr').click();await p.evaluate(()=>goTab('heute'));await bot();assert.equal(await auf(),true,'Die eigene Wahl gilt');assert.deepEqual(errors,[])
+  const da=()=>p.evaluate(()=>[...document.querySelectorAll('#spKreise button')].filter(b=>b.checkVisibility()).map(b=>b.id||'mehr')),bot=()=>p.evaluate(()=>{goTab('spielen');spStart(spOpp('lotte'),'w','off')})
+  // Die Leiste ist immer da, beim ersten Brett wie bei jedem weiteren: Tipp, Zurück, Mehr
+  for(let i=0;i<2;i++){await bot();await p.waitForTimeout(60);assert.deepEqual(await da(),['cohint','undo','mehr']);await p.evaluate(()=>goTab('heute'))}assert.deepEqual(errors,[])
  }finally{await p.close()}
 }
 async function ziel(browser,out){

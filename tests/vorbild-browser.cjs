@@ -17,7 +17,7 @@ async function one(browser,out,width,height,theme,lang){
  await p.route('**/api/gm/line**',async r=>{asked.push(new URL(r.request().url()).searchParams.get('moves'));if(hold)await hold;return answer===500?r.fulfill({status:502,json:{}}):r.fulfill({json:answer})})
  await p.route('**/api/gm/game/**',r=>r.fulfill({json:{...G('carlcaru','Carlsen, Magnus','Caruana, Fabiano'),san:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O'.split(' '),eval:[20,20,25,20,20,20,20,20,20,20,20,20],pgn:'',source:{}}}))
  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0','coach-on':'1',coach:'erna'}))localStorage.setItem('ot-'+k,v)},lang)
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+ await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
  const shot=x=>out&&p.screenshot({path:path.join(out,`vorbild-${x}-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true}),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),box=p.locator('.geGm')
  const play=(moves,my='w',practice)=>p.evaluate(([moves,my,practice])=>{$('hjtoast')?.classList.remove('on');ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),my,'off',practice);if(!practice)game.load_pgn(moves);draw()},[moves,my,practice])
  const end=(res='0-1')=>p.evaluate(res=>{PG.over={res,why:'resign'};finishTrainerGame()},res),card=()=>p.waitForFunction(()=>!!document.querySelector('.geCard')),settled=async n=>{for(let i=0;i<100&&asked.length<n;i++)await p.waitForTimeout(20);await p.waitForTimeout(120)}

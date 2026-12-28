@@ -17,7 +17,7 @@ async function one(browser,out,hero,width,height,theme,lang){
  const open=async()=>{
   const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'});p.errors=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>p.errors.push(e.stack||e.message))
   await p.addInitScript(([l,neu])=>{for(const [k,v] of Object.entries({lang:l,view:'heute',fx:'aus',...(neu?{}:{stgall:'1',hjlock:'0'})}))localStorage.setItem('ot-'+k,v)},[lang,!hero])
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdgo').waitFor();return p}
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();return p}
  const shot=(p,n)=>out&&p.screenshot({path:path.join(out,`tagesplan-${n}-${lang}-${width}-${theme}.jpg`),quality:84})
  const fits=async p=>{assert.doesNotMatch(await p.locator('main').innerText(),/\b(plan|lp|tac|learn|end)\.[a-z]|\{\w\}|undefined/,at);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Passt bei '+at)}
  // Plan mit gesetzten Spieltagen (Tage zurück) und gelösten Endspielen
@@ -89,7 +89,7 @@ async function one(browser,out,hero,width,height,theme,lang){
  // 6 · Neuling: zehn Minuten ohne eigene Wahl. Löst alles: Die Probe geht mit schwereren Stellungen weiter und endet beim ersten Fehler. Danach kein Anfängerstoff.
  return async()=>{try{
   assert.equal(await p.evaluate(()=>window.__NC.ui.planMinutes),'10')
-  await p.locator('#tdgo').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
+  await p.locator('#tdLos').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
   const solve=wrong=>p.evaluate(w=>{if(w)TC.help=true;const go=()=>{if(TC.state!=='try')return;if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))}setTimeout(go,40)};go()},wrong)
   for(let i=0;i<8;i++){
    await p.waitForFunction(n=>TC.p?.lp?.probe&&TC.state==='try'&&TC.p.lp.number===n,i+1)
