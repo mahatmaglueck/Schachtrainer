@@ -1615,7 +1615,7 @@ piece.fading {
 #hjAtlas .overview{display:none}
 #hjAtlas .mapTools{padding:var(--sp-1);gap:var(--sp-1)}
 }
-@media(max-width:355px){.tdhero.kopf{padding-top:calc(var(--sp-1) * 6)}.tdhero.kopf .btn{max-width:132px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
+@media(max-width:355px){.tdhero.kopf{padding-top:calc(var(--sp-1) * 6);column-gap:var(--sp-2)}.tdhero.kopf .btn{max-width:124px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 
 /* Tagesplan und Reise teilen sich dieselbe Bildsprache. */
 #today{grid-column:1/-1;width:100%;min-width:0;max-width:var(--page);gap:var(--sp-5)}
@@ -1729,7 +1729,7 @@ piece.fading {
 #hjAtlas .stop b{overflow-wrap:anywhere}
 @media(max-width:620px){#hjAtlas .stop b{max-width:108px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 #tdcoachname{position:relative}#tdcoachname::after{content:'';position:absolute;inset:calc(var(--sp-3) * -1) 0}
-.kopf .tdsub>p{margin:0}.kopf #tdcoachname{color:var(--art-amber70bb);font-weight:var(--fw-r);max-width:100%}.kopf #tdcoachname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kopf .tdsub>p{margin:0}.tdhero.kopf .trBy{min-width:0}.trBy>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trStart .tddate{flex-wrap:nowrap}.trStart .tddate h2{flex:none}.kopf #tdcoachname{min-height:0;line-height:1.35;color:var(--art-amber70bb);font-weight:var(--fw-r);max-width:100%}.kopf #tdcoachname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tdcoachname svg{flex:none;width:16px;height:16px;vertical-align:middle;transform:rotate(90deg)}
 #today .tdco #tdcoachname.stgl{opacity:1;filter:none;cursor:default}
 #today .tdco .stgl:after,#today .tdco .stgl svg{display:none}

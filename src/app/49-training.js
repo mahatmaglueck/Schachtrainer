@@ -813,7 +813,7 @@ function trainingRender(el, av) {
       cls: first ? 'trStart' : 'trStart trAdvice',
       kopf: 'trHead',
       szene: 'gew1',
-      klein: `<h2 tabindex="-1">${esc(T('tab.train'))}</h2><span class="trBy"><span class="trFace" aria-hidden="true" ${av}></span>${esc(first ? tdMethod().n : T('adv.by', { n: tdMethod().n }))}</span>`,
+      klein: `<h2 tabindex="-1">${esc(T('tab.train'))}</h2><span class="trBy"><span class="trFace" aria-hidden="true" ${av}></span><span>${esc(first ? tdMethod().n : T('adv.by', { n: tdMethod().n }))}</span></span>`,
       titel: first ? first[1] : advice.t,
       text: first ? esc(first[2]) : esc(advice.why),
       knopf: first

@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '8193b88785') return;
+if (bau === '18f90e32a4') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -27480,7 +27480,7 @@ kopf = {
 cls: first ? 'trStart' : 'trStart trAdvice',
 kopf: 'trHead',
 szene: 'gew1',
-klein: `<h2 tabindex="-1">${esc(T('tab.train'))}</h2><span class="trBy"><span class="trFace" aria-hidden="true" ${av}></span>${esc(first ? tdMethod().n : T('adv.by', { n: tdMethod().n }))}</span>`,
+klein: `<h2 tabindex="-1">${esc(T('tab.train'))}</h2><span class="trBy"><span class="trFace" aria-hidden="true" ${av}></span><span>${esc(first ? tdMethod().n : T('adv.by', { n: tdMethod().n }))}</span></span>`,
 titel: first ? first[1] : advice.t,
 text: first ? esc(first[2]) : esc(advice.why),
 knopf: first
