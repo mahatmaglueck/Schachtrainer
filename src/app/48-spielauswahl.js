@@ -4,11 +4,11 @@
    nur gelesen; ersetzt wird er erst nach Bestätigung („Partie ersetzen“) und erfolgreichem Start. */
 const SPV = {
   sel: true,
-  d: null, // „Alle Bots“ ist offen
   w: null, // Farbe und Zeit, auf einer Gegnerkarte gewählt und noch nicht gespielt
   ask: null, // Dieser Gegner fragt gerade nach einer Revanche.
+  frei: null, // Über den Knopf „Gegner“ gewählt und noch nicht gespielt
+  zweck: '', // Was ein Tipp auf der Seite „Gegner“ tut: '' öffnet die Karte, 'wahl' wählt für die nächste Partie, 'ueben' übt gegen ihn
   grp: 'reise',
-  tab: 'list',
   y: 0,
   eng: 'checking',
   retry: {},
@@ -66,6 +66,24 @@ function spFit() {
   return (
     spLists()
       .reise.filter(c => spOk(c) && c.elo)
+      .sort((a, b) => gap(a) - gap(b))[0] || last
+  );
+}
+/* Freie Partie: gewählt oder zuletzt gespielt, sonst der nächste passende. Wer in der Geschichte gerade dran ist, bleibt außen vor,
+   denn gegen ihn zählt jede Partie als Duell (spStep). Kennt jemand erst diesen einen, geht es trotzdem mit einem Tipp los. */
+function spFrei() {
+  const w = spOpp(SPV.frei);
+  if (spOk(w)) return w;
+  const ok = c => spOk(c) && !c.wc && !spStep(c.id),
+    last = spCand(),
+    elo = hjEloShown() || last?.elo || 0,
+    gap = c => Math.abs((c.elo || elo) - elo),
+    L = spLists();
+  if (chosen() && ok(last) && gap(last) <= 300) return last;
+  return (
+    L.reise
+      .concat(L.spezial)
+      .filter(ok)
       .sort((a, b) => gap(a) - gap(b))[0] || last
   );
 }
@@ -201,18 +219,6 @@ function spSzene(c) {
   return HCH.flatMap(x => x.steps).find(s => s.task.type === 'duel' && s.task.bot === c?.id)?.k || 'dorf1';
 }
 function spCard() {
-  const next = spNext();
-  if (next)
-    // Ein Vorschlag genügt: der nächste Gegner der Geschichte. Alle anderen stehen darunter in den Reihen, im Bild auch die Partien gegen ihn.
-    return spKopf({
-      c: next.c,
-      szene: next.duel.k,
-      klein: T('sp.next'),
-      titel: next.c.n,
-      text: HJT('chapter') + ' ' + next.no + ' · ' + HL(next.ch, 't'),
-      sp: 'next',
-      knopf: next.now ? T('sp.duel', { n: next.c.n }) : spS('Zur Reise', 'To the journey'),
-    });
   const R = spRaw(),
     rc = R && spOpp(R.c);
   if (R && spOk(rc)) {
@@ -236,7 +242,7 @@ function spCard() {
       knopf: spS('Partie fortsetzen', 'Resume your game'),
     });
   }
-  const c = spCand();
+  const c = spFrei();
   if (!c)
     return spKopf({
       szene: 'heim1',
@@ -249,17 +255,35 @@ function spCard() {
       sp: 'reise',
       knopf: spS('Zur Reise', 'To the journey'),
     });
-  const s = prSettings();
-  return spKopf({
-    c,
-    klein: stT(['Neue Partie', 'New game']),
-    titel: c.n,
-    text: [spElo(c), spPlace(c), spColTx(s.col), spTcTx(spUhr(c.id, s.tc))].filter(Boolean).join(' · '),
-    sp: 'quick',
-    knopf: spS('Gegen {n} spielen', 'Play {n}', { n: c.n }),
-  });
+  const elo = hjEloShown(),
+    reise = spStep(c.id);
+  return (
+    spKopf({
+      c,
+      klein: stT(['Neue Partie', 'New game']),
+      titel: c.n,
+      text: [spElo(c), reise ? T('tab.hero') : elo && c.elo && Math.abs(c.elo - elo) <= 300 && T('sp.fit')]
+        .filter(Boolean)
+        .join(' · '),
+      sp: 'quick',
+      knopf: T('tab.play'),
+    }) + spWahl(c)
+  );
 }
-/* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
+// Gegner, Farbe und Bedenkzeit der nächsten Partie. Farbe und Zeit schalten beim Tippen weiter, wie auf der Karte des Gegners.
+function spWahl(c) {
+  const { col, tc } = prSettings(),
+    uhr = spUhr(c.id, tc) || 'off',
+    b = (attr, name, bild, t) =>
+      `<button type="button" class="btn" ${attr} aria-label="${esc(name + ': ' + t)}">${bild}<span>${esc(t)}</span></button>`;
+  return `<div class="spW" role="group" aria-label="${esc(T('mt.new'))}">${b('data-spw', T('kz.opp'), spAv(c), c.n)}${b(
+    `data-spcol="${prNach(['w', 'b', 'r'], col)}"`,
+    stT(['Deine Farbe', 'Your colour']),
+    `<span class="krFarbe ${col}" aria-hidden="true"></span>`,
+    spColTx(col),
+  )}${b(spStep(c.id) ? 'disabled' : `data-sptc="${prNach(PR_ZEIT, uhr)}"`, stT(['Bedenkzeit', 'Time control']), icon('clock'), spTcTx(uhr))}</div>`;
+}
+/* ---------- Gegner aussuchen: eine Seite für alle Wege (René, 29.12.2026) ---------- */
 const spReise = id => G_REISE.includes(id) || String(id).startsWith('wc:');
 function spLists() {
   const all = gegnerList();
@@ -291,7 +315,7 @@ function spArchive(rows) {
   if (!rows.length) return '';
   return (
     `<button type="button" class="btn sparch" data-sparch aria-expanded="${!!SPV.arch}">${icon('archive')} ${esc(T('mk.archive', { n: rows.length }))}</button>` +
-    (SPV.arch ? `<div class="tbox">${rows.map(spRow).join('')}</div>` : '')
+    (SPV.arch ? `<div class="spG">${rows.map(spRow).join('')}</div>` : '')
   );
 }
 /* Stand der Revanche beim gewählten Gegner: offene Frage oder angenommene Stärke mit Rückweg */
@@ -311,11 +335,23 @@ function spRival(c) {
         : '')
   );
 }
+// Bild, Name und eine kurze Zeile. Jede Auswahl eines Gegners besteht aus diesen Karten.
+const spKarteHTML = (attr, bild, name, klein, cls = '') =>
+  `<button type="button" class="sprow${cls}" ${attr}>${bild}<span class="tgh"><b>${name}</b><small${klein.hot ? ' class="rvTag"' : ''}>${esc(klein.t ?? klein)}</small></span></button>`;
 function spRow(c) {
-  if (hjLocked(c.id))
-    return `<div class="trow sprow lockd" aria-disabled="true"><span class="oav">${icon('lock')}</span><span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Gesperrt', 'Locked'))} · ${esc(String(hjLockTx(c.id)).replace(/^🔒\s*/, ''))}</small></span></div>`;
-  const busy = c.bot && c.status != 'ready';
-  return `<button type="button" class="trow sprow" data-spc="${esc(c.id)}"${busy ? ' disabled' : ''}>${spAv(c)}<span class="tgh"><b>${mkSign(c.id)}${esc(c.n)}</b><small>${busy ? esc(c.status == 'error' ? c.msg || spS('Fehler beim Bauen', 'Build failed') : c.msg || spS('Wird noch gebaut …', 'Still being built …')) : esc([spPlace(c), spElo(c)].filter(Boolean).join(' · '))}</small>${rvDue().includes(c.id) ? `<small class="rvTag">${icon('swords')} ${esc(T('rv.tag'))}</small>` : rvBonus(c.id) ? `<small class="rvTag">${esc(T('rv.on', { e: rvBonus(c.id) }))}</small>` : ''}</span></button>`;
+  const av = `<span class="oav"${hjAv(c.id)}>${HJ_PORT.includes(c.id) || c.wc || c.id === 'schatten' ? '' : esc(c.e)}</span>`;
+  if (hjLocked(c.id)) {
+    const i = HCH.findIndex(x => x.id === hjStep(HJ_GATE[c.id])?.ch) + 1;
+    return `<div class="sprow lockd" aria-disabled="true">${av}<span class="tgh"><b>${esc(c.n)}</b><small><span class="vh">${esc(spS('Gesperrt', 'Locked'))} · </span>${esc(i ? HJT('chapter') + ' ' + i : HJT('later'))}</small></span></div>`;
+  }
+  const busy = c.bot && c.status != 'ready',
+    due = rvDue().includes(c.id);
+  return spKarteHTML(
+    `data-spc="${esc(c.id)}"${busy ? ' disabled' : ''}`,
+    av,
+    mkSign(c.id) + esc(c.n),
+    due ? { hot: 1, t: T('rv.tag') } : busy ? spBotState(c) : spElo(c) || spPlace(c),
+  );
 }
 // Unfertige Importe (Spezial): wartend, im Bau oder fehlgeschlagen. Fertige erscheinen als normale Zeile.
 function spPending() {
@@ -338,7 +374,7 @@ function spPendRow(b) {
   const err = b.status === 'error',
     busy = !!SPV.retry[b.site + ':' + String(b.name).toLowerCase()];
   (SPV.botState ||= {})[b.id] = b.status;
-  return `<div class="trow sprow sppend${err ? ' sperr' : ''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err ? 'warn' : 'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err && b.msg ? `<br><span class="spwhy">${esc(String(b.msg).slice(0, 200))}</span>` : ''}</small></span>${err && spTemp(b) ? `<button type="button" class="btn kr" data-spretry="${esc(String(b.id))}"${busy ? ' disabled aria-busy="true"' : ''} aria-label="${esc(T('sp.retry') + ': ' + b.name)}" title="${esc(T('sp.retry'))}">${icon('undo')}</button>` : ''}${err ? `<button type="button" class="btn kr" data-mkdel="b${esc(String(b.id))}" aria-label="${esc(T('mk.del') + ': ' + b.name)}" title="${esc(T('mk.del'))}">${icon('trash')}</button>` : ''}</div>`;
+  return `<div class="sprow sppend${err ? ' sperr' : ''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err ? 'warn' : 'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err && b.msg ? `<br><span class="spwhy">${esc(String(b.msg).slice(0, 200))}</span>` : ''}</small></span>${err && spTemp(b) ? `<button type="button" class="btn kr" data-spretry="${esc(String(b.id))}"${busy ? ' disabled aria-busy="true"' : ''} aria-label="${esc(T('sp.retry') + ': ' + b.name)}" title="${esc(T('sp.retry'))}">${icon('undo')}</button>` : ''}${err ? `<button type="button" class="btn kr" data-mkdel="b${esc(String(b.id))}" aria-label="${esc(T('mk.del') + ': ' + b.name)}" title="${esc(T('mk.del'))}">${icon('trash')}</button>` : ''}</div>`;
 }
 // Anlegen und Nachbauen geht vom ersten Tag an, hier wie unter „Trainieren“.
 function spBuildRows() {
@@ -346,9 +382,13 @@ function spBuildRows() {
     ['import', 'link'],
     ['create', 'plus'],
   ]
-    .map(
-      ([key, symbol]) =>
-        `<button type="button" class="trow sprow" data-spbuild="${key}"${key === 'import' ? ' aria-haspopup="dialog"' : ''}><span class="oav">${icon(symbol)}</span><span class="tgh"><b>${esc(T('sp.' + key))}</b><small>${esc(key === 'import' ? spEngNote() : T('sp.createHint'))}</small></span></button>`,
+    .map(([key, symbol]) =>
+      spKarteHTML(
+        `data-spbuild="${key}"${key === 'import' ? ' aria-haspopup="dialog"' : ''}`,
+        `<span class="oav">${icon(symbol)}</span>`,
+        esc(T('sp.' + key)),
+        key === 'import' ? spEngNote() : '',
+      ),
     )
     .join('');
 }
@@ -360,15 +400,17 @@ function spEngNote() {
       ? T('sp.engCheck')
       : SPV.eng === 'fail'
         ? T('sp.engFail')
-        : 'Lichess · Chess.com';
+        : '';
 }
 function spBuildOpen(button) {
-  if (SPV.grp !== 'spezial' || !SPV.d) return;
+  if (SPV.grp !== 'spezial' || !spSeite()) return;
   const action = button.dataset.spbuild;
+  // Safari fokussiert Knöpfe beim Antippen nicht. Ohne Fokus führte Escape zum Zurück-Pfeil statt zur Kachel.
+  button.focus({ preventScroll: true });
   const back = () => {
     if (!button.isConnected)
-      $('spsetup')
-        .querySelector('[data-spbuild="' + action + '"]')
+      spSeite()
+        ?.querySelector('[data-spbuild="' + action + '"]')
         ?.focus();
   };
   // Bestätigt fehlende Engine: Erklärung statt Formular, kein Startversuch.
@@ -391,34 +433,78 @@ function spBuildOpen(button) {
   if (SPV.eng === 'fail') engHint(true);
   if (window.__SERVER) $('bname').focus();
 }
-// „Alle Bots“ ist nur eine Liste. Farbe, Zeit und Revanche stehen auf der Karte des Gegners (prEinst, 65-profil.js; René, 27.12.2026).
+// Farbe, Zeit und Revanche stehen auf der Karte des Gegners (prWahl, 65-profil.js; René, 27.12.2026).
+const spSeite = () => ($('spsetup')?.__done ? $('spsetup').querySelector('.ced-b') : null);
 function spSetupHTML() {
   const L = spLists(),
-    list = L[SPV.grp],
-    own = SPV.grp === 'spezial',
+    k = SPV.grp,
+    own = k === 'spezial',
+    list = L[k] || [],
+    tabs = [
+      ['reise', stT(['Reise', 'Journey'])],
+      ['spezial', stT(['Spezial', 'Special'])],
+      ...(mtOK() ? [['freunde', T('kz.nc')]] : []),
+    ]
+      .map(
+        ([id, t]) =>
+          `<button type="button" data-spg="${id}" aria-pressed="${k === id}"${k === id ? ' class="on"' : ''}>${esc(t)}</button>`,
+      )
+      .join(''),
     leer = list.some(spOk)
       ? ''
       : `<p class="hint spempty">${esc(T(own ? 'sp.emptySpecial' : 'sp.emptyJourney'))}</p>` +
         (own
           ? ''
-          : `<button type="button" class="btn pri" data-spfirst>${esc(spS('Zur Reise', 'To the journey'))}</button>`),
-    rows = `<div class="tbox">${own ? spBuildRows() + spPending().map(spPendRow).join('') : ''}${list.map(spRow).join('')}</div>`;
-  return `<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen', 'Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise', 'spezial', ...(L.fav.length || SPV.grp === 'fav' ? ['fav'] : [])].map(k => `<button type="button" data-spg="${k}" aria-pressed="${SPV.grp == k}"${SPV.grp == k ? ' class="on"' : ''}>${esc(k == 'reise' ? stT(['Reise', 'Journey']) : k === 'fav' ? T('mk.favs') : stT(['Spezial', 'Special']))}</button>`).join('')}</div>${leer}${rows}${spArchive(own ? L.archiv : [])}</div>`;
+          : `<button type="button" class="btn pri" data-spfirst>${esc(spS('Zur Reise', 'To the journey'))}</button>`);
+  return `<div class="splist"><div class="seg tabs" role="group" aria-label="${esc(T('mt.tab'))}">${tabs}</div>${
+    k === 'freunde'
+      ? (SPV.zweck === 'ueben'
+          ? ''
+          : `<form class="mtsuche" id="mtsuche" role="search">${mtFeld()}</form><div class="mtres" id="mtres" aria-live="polite"></div>`) +
+        '<div id="so-friends"></div>'
+      : `${leer}<div class="spG">${own ? spBuildRows() + spPending().map(spPendRow).join('') : ''}${list.map(spRow).join('')}</div>${spArchive(own ? L.archiv : [])}`
+  }</div>`;
 }
-function spSetup() {
+/* Liegt als Seite über allem. Zurück führt deshalb immer genau dorthin, woher man kam.
+   grp: Reiter ('reise', 'spezial', 'freunde'), sonst der des zuletzt gewählten Gegners. zweck: siehe SPV. */
+function spSetup(grp, zweck = '') {
   const c = spCand();
-  SPV.d = true;
-  SPV.grp = c && !spReise(c.id) ? 'spezial' : 'reise';
+  SPV.zweck = zweck;
+  SPV.grp = grp || (c && !spReise(c.id) ? 'spezial' : 'reise');
+  MT.q = '';
+  MT.res = [];
+  MT.wen = null;
+  hjPage('spsetup', esc(T(zweck === 'ueben' ? 'kz.opp' : 'mt.tab')), '', quiet => {
+    if (!quiet) SPV.back = null;
+  });
+  spSeitePaint();
+}
+function spSeitePaint() {
+  const st = spSeite();
+  if (!st) return;
+  // Nachgeladene Gegner zeichnen neu. Der Fokus bleibt auf demselben Bedienelement.
+  const f = st.contains(document.activeElement) ? document.activeElement : null,
+    key = f && (f.id ? '#' + f.id : Object.entries(f.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`)[0]);
+  st.innerHTML = spSetupHTML();
+  spBindSetup(st);
+  if (key && !st.contains(document.activeElement)) st.querySelector(key)?.focus({ preventScroll: true });
+  if (SPV.grp !== 'freunde') return;
+  if ($('mtsuche')) mtSuche($('mtsuche'));
+  mtRender();
+  mtList();
+  spPeopleLoad();
+  hmLoad(mtHuman);
+}
+function spSeiteZu() {
+  $('spsetup')?.__done && $('spsetup').__close();
+}
+// Der Knopf „Gegner“ neben „Spielen“: gewählt ist gewählt, gestartet wird mit dem goldenen Knopf.
+function spNimm(id) {
+  SPV.frei = id;
+  spSeiteZu();
   spRender();
   window.scrollTo(0, 0);
-  $('splisth')?.focus({ preventScroll: true });
-}
-// „Zur Übersicht“ führt zur angetippten Karte zurück, mit demselben Scrollstand.
-function spSetupClose() {
-  SPV.d = SPV.ask = null;
-  if (SPV.tab === 'friends') oTab('spiel', 'list');
-  spRender();
-  if (!spReturn()) $('sph')?.focus();
+  $('scur').querySelector('[data-spw]')?.focus({ preventScroll: true });
 }
 function spReturn() {
   const from = SPV.back,
@@ -435,13 +521,13 @@ function spReturn() {
 
 /* Auswahl darstellen */
 function spRender() {
+  spSeitePaint();
   if (view != 'spiel') return;
   renderChars();
 }
 function spPaint() {
-  const el = $('scur'),
-    st = $('spsetup');
-  if (!el || !st) return;
+  const el = $('scur');
+  if (!el) return;
   try {
     spSide();
   } catch (e) {
@@ -450,29 +536,10 @@ function spPaint() {
   if (!SPV.sel) {
     el.innerHTML = '';
     krPaint();
-    st.classList.add('hide');
-    st.innerHTML = '';
-    el.classList.remove('hide');
-    $('spsetx').classList.add('hide');
     return;
   }
-  const setup = !!SPV.d;
-  el.classList.toggle('hide', setup);
-  st.classList.toggle('hide', !setup);
-  $('spsetx').classList.toggle('hide', !setup && SPV.tab !== 'friends');
-  $('so-list').classList.toggle('spsetting', setup);
-  if (setup) {
-    // Nachgeladene Gegner zeichnen neu. Der Fokus bleibt auf demselben Bedienelement.
-    const f = st.contains(document.activeElement) ? document.activeElement : null,
-      key = f && (f.id ? '#' + f.id : Object.entries(f.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`)[0]);
-    st.innerHTML = spSetupHTML();
-    spBindSetup(st);
-    if (key && !st.contains(document.activeElement)) st.querySelector(key)?.focus({ preventScroll: true });
-  } else {
-    st.innerHTML = '';
-    el.innerHTML = spCard();
-    spBindCard(el);
-  }
+  el.innerHTML = spCard();
+  spBindCard(el);
 }
 function spBindCard(el) {
   spKreiseBind(el);
@@ -482,15 +549,25 @@ function spBindCard(el) {
     bild.onclick = e => {
       if (!e.target.closest('button')) bild.querySelector('.btn').click();
     };
+  const on = (sel, f) =>
+    el.querySelectorAll(sel).forEach(
+      b =>
+        (b.onclick = () => {
+          f(b);
+          if (sel === '[data-spw]') return;
+          spPaint();
+          el.querySelector(sel)?.focus({ preventScroll: true });
+        }),
+    );
+  on('[data-spw]', () => spSetup('', 'wahl'));
+  on('[data-spcol]', b => (SPV.w = { ...prSettings(), col: b.dataset.spcol }));
+  on('[data-sptc]', b => (SPV.w = { ...prSettings(), tc: b.dataset.sptc }));
   el.querySelectorAll('[data-sp]').forEach(
     b =>
       (b.onclick = () => {
         const k = b.dataset.sp;
         SPV.back = null;
-        if (k == 'next') {
-          const n = spNext();
-          if (n) n.now ? hjDuel(n.duel) : hjStory(n.ch.id);
-        } else if (k == 'resume') spResume();
+        if (k == 'resume') spResume();
         else if (k == 'reise') goTab('held');
         else if (k == 'quick') {
           const c = spOpp(b.dataset.spc);
@@ -501,8 +578,8 @@ function spBindCard(el) {
 }
 function spBindSetup(st) {
   const keep = a => {
-    spRender();
-    $('spsetup').querySelector(a)?.focus();
+    spSeitePaint();
+    spSeite().querySelector(a)?.focus({ preventScroll: true });
   };
   st.querySelectorAll('[data-spbuild]').forEach(b => (b.onclick = () => spBuildOpen(b)));
   st.querySelectorAll('[data-spg]').forEach(
@@ -521,16 +598,26 @@ function spBindSetup(st) {
   );
   st.querySelectorAll('[data-spretry]').forEach(b => (b.onclick = () => spRetry(b.dataset.spretry)));
   st.querySelectorAll('[data-spfirst]').forEach(b => (b.onclick = () => goTab('held')));
-  // Eine Zeile öffnet die Karte des Gegners. Wer dich gerade herausfordert, fragt dort zuerst.
+  // Ein Tipp öffnet die Karte des Gegners. Wer dich gerade herausfordert, fragt dort zuerst.
   st.querySelectorAll('[data-spc]').forEach(
-    b => (b.onclick = () => (rvAsks(b.dataset.spc) ? rvChallenge : cpOpen)(b.dataset.spc)),
+    b =>
+      (b.onclick = () => {
+        const id = b.dataset.spc;
+        if (SPV.zweck === 'wahl') return spNimm(id);
+        if (SPV.zweck !== 'ueben') return (rvAsks(id) ? rvChallenge : cpOpen)(id);
+        // Auf „Trainieren“ stehen die Übungen auf der Karte des Gegners. In der Vorbereitung wechselt er gleich.
+        if (view !== 'gegner') return cpOpen(id);
+        spSeiteZu();
+        guard(() => openPrep(id));
+        window.scrollTo(0, 0);
+      }),
   );
 }
 /* 02: Laufende Importe aktualisieren, ohne Auswahl, Fokus oder Scrollposition zu verlieren.
    Gleiche Zeilen werden anhand der Bot-ID ersetzt; Statuswechsel (nicht jeder Prozentpunkt) werden angesagt. */
 function spBotsUpdate() {
-  const st = $('spsetup');
-  if (view !== 'spiel' || !SPV.d || !st || st.classList.contains('hide')) return renderChars();
+  const st = spSeite();
+  if (!st || SPV.grp === 'freunde') return renderChars();
   const prev = SPV.botState || {},
     now = {},
     say = [];
@@ -573,7 +660,7 @@ function spBotsUpdate() {
           .map(k => (a.dataset?.[k] != null ? `[data-${k}="${CSS.escape(a.dataset[k])}"]` : ''))
           .find(Boolean);
     const y = window.scrollY;
-    spRender();
+    spSeitePaint();
     window.scrollTo(0, y);
     const f = key && $('spsetup')?.querySelector(key);
     if (f) f.focus({ preventScroll: true });
@@ -594,8 +681,11 @@ function spSay(t) {
 }
 // 04: Hinweis am Importeintrag und im Formular nach dem Engine-Zustand.
 function spEngPaint() {
-  const r = $('spsetup')?.querySelector('[data-spbuild=import] small');
-  if (r) r.textContent = spEngNote();
+  // Läuft alles, steht auf der Kachel nur der Name.
+  const name = spSeite()?.querySelector('[data-spbuild=import] b'),
+    note = spEngNote();
+  name?.parentElement.querySelector('small')?.remove();
+  if (note) name?.insertAdjacentHTML('afterend', `<small>${esc(note)}</small>`);
   const h = $('botengoff');
   if (h) h.classList.toggle('hide', SPV.eng !== 'off');
   const g = $('bgo');
@@ -662,7 +752,7 @@ function spStart(c, col, tc, practice) {
   side = col == 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : col;
   SP.resume = null;
   SP.startMoves = null;
-  SPV.d = SPV.w = SPV.ask = null;
+  SPV.w = SPV.ask = SPV.frei = null;
   // Eine früher abgebrochene Station zählt hier nicht mehr. Wer eine Revanche angenommen hat, spielt gegen die höhere Stärke (rv).
   if (s || HJ.s.duel) {
     HJ.s.duel = s ? { k: s.k, bot: c.id, prevTc, again: false, rv: rvBonus(c.id) > 0 } : null;
@@ -693,7 +783,7 @@ function spResume() {
   }
   window.scrollTo(0, 0);
 }
-function spSelEnter(tab) {
+function spSelEnter() {
   TDL.run = false;
   if (SP.look) SP.look();
   vgRestore();
@@ -729,8 +819,7 @@ function spSelEnter(tab) {
   }
   CK.run = null;
   SPV.sel = true;
-  if (tab) SPV.tab = tab;
-  oTab('spiel', SPV.tab);
+  oTab('spiel', 'list');
   spSync();
   renderChars();
   spPeopleLoad();
@@ -747,8 +836,8 @@ function spBack() {
   const from = spFrom();
   if (from) return from.go();
   const y = SPV.y;
-  spSelEnter(SPV.tab);
-  if (SPV.tab === 'list' && spReturn()) return;
+  spSelEnter();
+  if (spReturn()) return;
   try {
     $('sph').focus({ preventScroll: true });
   } catch (e) {
@@ -771,13 +860,12 @@ function spSync() {
   }
   if (sp) {
     $('sphead').classList.toggle('hide', !sel);
-    $('sph').textContent = T(SPV.tab === 'friends' ? 'mt.tab' : 'tab.play');
+    $('sph').textContent = T('tab.play');
     if (!sel) {
       $('so-list').classList.toggle(
         'hide',
         mode == 'match' || mode === 'discuss' || mode === 'gm' || mode === 'lichess',
       );
-      $('so-friends').classList.toggle('hide', mode != 'match');
       $('so-add').classList.add('hide');
     }
   }
@@ -788,7 +876,6 @@ function spSync() {
   }
 }
 $('spback').onclick = spBack;
-$('spsetx').onclick = spSetupClose;
 
 /* Einhängen: Brett nur nach Start; Uhr ruht in der Auswahl; Rivalen öffnen die Einrichtung */
 {
@@ -833,7 +920,6 @@ $('spsetx').onclick = spSetupClose;
     const r = o0.apply(this, arguments);
     try {
       if (ctx == 'spiel' && view == 'spiel') {
-        if (SPV.sel) SPV.tab = t;
         spSync();
       }
     } catch (e) {

@@ -8,14 +8,14 @@ module.exports=async function hauptknopf(browser,out){
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus','coach-on':'0'}))localStorage.setItem('ot-'+k,v)})
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
   const tab=t=>p.locator(`#sw [data-v=${t}]`).click(),top=()=>p.evaluate(()=>scrollY),shot=n=>out?p.screenshot({path:path.join(out,`hauptknopf-${n}-${width}-${theme}.jpg`),quality:84}):null
-  const auswahl=async was=>{await p.waitForFunction(()=>view==='spiel'&&SPV.sel&&!SPV.d&&SPV.tab==='list');assert.ok(await p.locator('#scur').isVisible(),was);assert.equal(await p.locator('#spsetup').isVisible(),false,was);assert.equal(await p.locator('#spcrumb').isVisible(),false,was);assert.equal(await top(),0,was)}
+  const auswahl=async was=>{await p.waitForFunction(()=>view==='spiel'&&SPV.sel&&!SEITEN.stack.length);assert.ok(await p.locator('#scur').isVisible(),was);assert.equal(await p.locator('#spsetup').isVisible(),false,was);assert.equal(await p.locator('#spcrumb').isVisible(),false,was);assert.equal(await top(),0,was)}
   try{
    // Spielen: vom Gegner und vom Brett zurück zur Auswahl
    await tab('spielen');await p.evaluate(()=>spSetup());await p.locator('#spsetup').waitFor();await shot('gegner');await tab('spielen');await auswahl('vom Gegner');await shot('auswahl')
    await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off')});await p.waitForFunction(()=>!SPV.sel);await p.evaluate(()=>{game.move('e4');spSave()});await tab('spielen');await auswahl('vom Brett')
    // Die angefangene Partie ist noch da.
    await p.evaluate(()=>spResume());assert.equal(await p.evaluate(()=>game.history()[0]),'e4');await tab('spielen')
-   await p.evaluate(()=>oTab('spiel','friends'));await p.waitForFunction(()=>SPV.tab==='friends');await tab('spielen');await auswahl('von den Freunden')
+   await p.evaluate(()=>spSetup('freunde'));await p.locator('#spsetup #so-friends').waitFor();await tab('spielen');await auswahl('von den Freunden')
    // Auf der ersten Seite wird nichts neu geladen, nur nach oben gerollt.
    await p.evaluate(()=>{window.__e=rnEpoch;scrollTo(0,200)});await tab('spielen');assert.deepEqual(await p.evaluate(()=>[rnEpoch===__e,scrollY]),[true,0])
    // Eine Live-Partie auf Lichess verlässt man so nicht.

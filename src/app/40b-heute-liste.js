@@ -108,21 +108,24 @@ function tdAct(key, c) {
     inner = `${tdArt(c.art)}<span class="tdtx"><b>${esc(tdKurz(c.t))}</b>${c.r ? `<small>${esc(tdKurz(c.r))}</small>` : ''}</span>`;
   return `<li class="tdFix">${c.href ? `<a ${at} href="${esc(c.href)}" target="_top">${inner}</a>` : `<button type="button" ${at}>${inner}</button>`}</li>`;
 }
-/* x: id, who (Gesicht) oder ic, line (wer spricht), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
+/* direkt: ein Tipp startet gleich, auch am Handy. Neben der Karte liegt dort dann nichts mehr.
+   x: id, who (Gesicht) oder ic, line (wer spricht), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
 const tdFace = x =>
-  x.nc
-    ? `<span class="tdav tdNc" aria-hidden="true">${ncBild(x.nc.uid, x.nc.name, 64)}</span>`
-    : x.av
-      ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
-      : hjWcPic(x.who)
-        ? `<span class="tdav" data-av="${esc(x.who)}" data-ui="background-image" style="--ui-background-image:url('${esc(hjWcPic(x.who))}');--ui-klein:url('${esc(hjWcPic(x.who))}')" aria-hidden="true"></span>`
-        : HJ_PORT.includes(x.who)
-          ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}');--ui-klein:url('${esc(hjKlein('p-' + x.who))}')" aria-hidden="true"></span>`
-          : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
+  x.brett
+    ? `<span class="tdav tdBrett" aria-hidden="true">${miniBoard(x.brett.fen, x.brett.flip, x.brett.last)}</span>`
+    : x.nc
+      ? `<span class="tdav tdNc" aria-hidden="true">${ncBild(x.nc.uid, x.nc.name, 64)}</span>`
+      : x.av
+        ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
+        : hjWcPic(x.who)
+          ? `<span class="tdav" data-av="${esc(x.who)}" data-ui="background-image" style="--ui-background-image:url('${esc(hjWcPic(x.who))}');--ui-klein:url('${esc(hjWcPic(x.who))}')" aria-hidden="true"></span>`
+          : HJ_PORT.includes(x.who)
+            ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}');--ui-klein:url('${esc(hjKlein('p-' + x.who))}')" aria-hidden="true"></span>`
+            : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
 function tdRowHTML(x, over) {
-  return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${tdFace(x)}
+  return `<ul class="tdShelf tdRow${x.direkt ? ' tdDirekt' : ''}" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${tdFace(x)}
  <div class="tdsay">${x.line ? `<span class="tdWho">${esc(x.line)}</span>` : ''}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${!over && x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
- <button type="button" class="tdMore" aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}">${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}${(x.mehr || []).map(tdCard).join('')}</ul>`;
+ <button type="button" class="tdMore" ${x.direkt ? `aria-label="${esc(x.t + ' · ' + x.p)}"` : `aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}"`}>${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}${(x.mehr || []).map(tdCard).join('')}</ul>`;
 }
 /* ---------- Feed am Handy (Wunsch von René, 26.12.2026): dieselben Karten wie bisher, nur enger, das Neueste oben ---------- */
 /* rang unter 1: Aufgabe vom Dozenten, ganz oben · 1: gerade passiert, neueste zuerst (at) · 2: heute dran · 3: hat Zeit · 4: Herausforderungen · 5: Weltmeister · Erledigtes steht nicht mehr da. Innerhalb von 2 bis 5 gilt die Reihenfolge der Liste. */
@@ -205,20 +208,25 @@ function tdStart() {
 function tdRowBind(ul) {
   const more = ul.querySelector('.tdMore'),
     card = ul.querySelector('.tdNow'),
+    direkt = ul.classList.contains('tdDirekt'),
+    los = () => ul.querySelector('.tdFix>.tdCard').click(),
     open = () => ul.scrollLeft > 20,
     sync = () => more.setAttribute('aria-expanded', String(open()));
   more.onclick = () => {
+    if (direkt) return los();
     const a = card.getBoundingClientRect(),
       b = ul.children[1].getBoundingClientRect();
     ul.scrollTo({ left: open() ? 0 : b.right - a.right, behavior: REDUCED ? 'auto' : 'smooth' });
   };
-  ul.onscroll = sync;
-  sync();
+  if (!direkt) {
+    ul.onscroll = sync;
+    sync();
+  }
   // Ein Tipp auf die Karte selbst tut dasselbe wie der Pfeil. Am Rechner startet er den ersten Befehl, der steht offen daneben.
   card.onclick = e => {
     if (e.target.closest('button')) return;
     if (tdHandy()) more.click();
-    else ul.querySelector('.tdFix>.tdCard').click();
+    else los();
   };
   ul.querySelectorAll('[data-act]').forEach(b => {
     b.onclick = () => TDL.acts.get(b.dataset.act)?.();
@@ -289,7 +297,6 @@ function tdTrain(tasks, first) {
       t: T('sp.other'),
       art: { ic: 'swords' },
       go: () => {
-        goTab('spielen');
         spSetup();
       },
     });
@@ -396,8 +403,10 @@ function tdTasks(tasks, first) {
    Grundsatz: „Heute“ ist die Pflicht, hier steht alles Fällige und Überfällige. Ist die Liste leer, hat man laut Trainer genug gelernt.
    „Trainieren“ ist die Kür (trAdvice, trPicks). Eine Karte für alles: aus jedem Bereich zuerst eine Aufgabe, dann die übrigen. Was nach einem Versuch heute offen bliebe, kommt erst morgen wieder,
    sonst käme „Alles erledigt“ nie. Nur eine Eröffnung bleibt stehen, bis sie einmal sitzt. Die eigenen Fehler haben kein Datum, davon genügen drei am Tag. */
-const TD_FAELLIG = 4;
-function tdFaellig(tasks) {
+const TD_FAELLIG = 4,
+  // Diese Gruppen haben ihre eigene Karte (tdKarten).
+  TD_KARTEN = ['karten', 'regel', 'strategie'];
+function tdFaelligAlle(tasks) {
   const heute = hjToday(),
     offen = tasks.filter(t => !t.done),
     im = a => offen.some(t => t.action === a),
@@ -452,8 +461,12 @@ function tdFaellig(tasks) {
         T('today.open', { n: fehler }),
       ),
       art('bs-'),
-      eins('regel', T('class.rule'), { ic: 'bulb', n: regeln.length }, regeln.length, () => lpExample(+regeln[0])),
-      eins('karten', T('class.cards'), { ic: 'book', n: karten.length }, karten.length, () => lpFaelligGo(karten)),
+      eins('regel', T('class.rule'), { ic: 'bulb', n: regeln.length }, regeln.length, () => lpExample(+regeln[0])).map(
+        x => ({ ...x, i: +regeln[0] }),
+      ),
+      eins('karten', T('class.cards'), { ic: 'book', n: karten.length }, karten.length, () => lpFaelligGo(karten)).map(
+        x => ({ ...x, c: karten[0] }),
+      ),
       eins('strategie', T('lp.deck'), { ic: 'book' }, strategie, () => strategyStart(1, Math.min(3, strategie))),
       eins('runde', T('learn.title'), ART_TAKE, runde, () => studyStart('due')),
       eins('turm', T('class.capture'), ART_TAKE, turm.length, () => lessonCapture(0, +turm[0][0].slice(-1))),
@@ -468,7 +481,57 @@ function tdFaellig(tasks) {
         x => ends[x.id.slice(4)]?.day !== heute && !offen.some(t => t.action === 'end' && 'end-' + t.eg === x.id),
       ),
     ],
-    alle = [...reihen.map(l => l[0]).filter(Boolean), ...reihen.flatMap(l => l.slice(1))],
+    alle = [...reihen.map(l => l[0]).filter(Boolean), ...reihen.flatMap(l => l.slice(1))];
+  return alle;
+}
+// Der kurze Name eines Themas („Gabel“ statt „Springergabel erkennen“), wo es einen gibt
+const lessonKurz = id => {
+  const label = LP_SKILLS[id - 1].label,
+    k = TAC_CARD[label] || { 8: 'hangingPiece', 9: 'mateIn1', 19: 'backRankMate', 20: 'mateIn2', 37: 'mateIn3' }[id];
+  return T(k ? 'theme.' + k : label);
+};
+const lessonZeile = c => ({ art: artCard(c), t: lessonKurz(c.id) });
+const lessonStrategie = x => ({
+  art: artRow([0, x.card.fen, x.card.moves]),
+  t: T(LP_SKILLS.find(k => k.id === x.card.skill).label),
+});
+const lessonRegel = i => {
+  // Beim ersten Mal führt der Trainer den Grundsatz an seinem Beispiel vor (lpExample).
+  const row = lpLoad().rules?.[i] && lpRulePick(i),
+    { fen, moves } = row ? { fen: row[1], moves: row[2] } : lpRuleTask(i);
+  return { art: artRow([0, fen, moves]), t: T('lp.rule' + i), regel: 1 };
+};
+/* Womit eine fällige Gruppe beginnt: Stellung und Thema. Die Stellungen kommen erst mit dem zweiten Teil (00-nachladen.js),
+   bis dahin steht dort ein Zeichen. */
+function lessonBild(x) {
+  const b =
+    x.id === 'karten' ? lessonZeile(x.c) : x.id === 'regel' ? lessonRegel(x.i) : lessonStrategie(strategyPick());
+  if (MEHR.da) return b;
+  MEHR.bild = true;
+  return { t: b.t, regel: b.regel };
+}
+/* Lernkarten und Grundsätze, die dran sind, bekommen eine eigene Karte mit der nächsten Stellung (Wunsch von René, 29.12.2026).
+   Danach läuft „Weiter“ durch alles, was heute sonst noch fällig ist. */
+function tdKarten(alle) {
+  const L = TD_KARTEN.map(id => alle.find(x => x.id === id)).filter(Boolean),
+    n = L.reduce((sum, x) => sum + x.n, 0),
+    bild = n && lessonBild(L[0]);
+  if (!n) return null;
+  const t = T(n === 1 ? 'today.card1' : 'today.cards', { n });
+  return {
+    id: 'karten',
+    line: T('class.cards'),
+    ic: 'book',
+    brett: bild.art,
+    t,
+    r: '',
+    p: T('today.cardnext', { t: bild.t }),
+    direkt: 1,
+    acts: [{ t: T('start.go'), art: bild.art || { ic: 'book' }, go: () => tdRun(() => trainingDueGo(L[0])) }],
+  };
+}
+function tdFaellig(alles) {
+  const alle = alles.filter(x => !TD_KARTEN.includes(x.id)),
     n = alle.reduce((sum, x) => sum + (x.n || 1), 0);
   if (!n) return null;
   return {
@@ -479,7 +542,6 @@ function tdFaellig(tasks) {
     t: T('train.repeat'),
     r: T(n === 1 ? 'again.due1' : 'again.due', { n }),
     n,
-    alle,
     p: alle
       .slice(0, TD_FAELLIG)
       .map(x => tdKurz(x.t))
@@ -513,7 +575,6 @@ function tdWaiting(tasks) {
         t: T('sp.other'),
         art: { ic: 'swords' },
         go: () => {
-          goTab('spielen');
           spSetup();
         },
       },
@@ -552,8 +613,7 @@ function tdWaiting(tasks) {
       t: T('today.games', { n: all.length - 6 }),
       main: T('today.togame'),
       go: () => {
-        goTab('spielen');
-        oTab('spiel', 'friends');
+        spSetup('freunde');
       },
     });
   const I = SO.inbox,
@@ -885,6 +945,17 @@ function tdShelfBind(group) {
     pager = group.querySelector('.tdPager');
   if (!el) return;
   const ends = () => {
+    // Liegt gerade eine Seite darüber (hjPage), hat die Reihe keine Breite. Gemessen wird, sobald sie wieder zu sehen ist.
+    if (!el.clientWidth && window.ResizeObserver) {
+      pager.hidden = false;
+      const o = new ResizeObserver(() => {
+        if (!el.clientWidth) return;
+        o.disconnect();
+        ends();
+      });
+      o.observe(el);
+      return;
+    }
     const max = el.scrollWidth - el.clientWidth;
     pager.hidden = max < 4;
     pager.querySelector('[data-shelf="-1"]').disabled = el.scrollLeft < 4;
@@ -1044,14 +1115,16 @@ function tdListPaint() {
     D = tdSort([...offen, wc].filter(x => x && tdRang(x) > 3)),
     // Aufgaben vom Dozenten stehen über allem, auch über dem eigenen Training
     Z = offen.filter(x => x.dz),
-    W = [tdFaellig(tasks), ...offen.filter(x => !x.dz && !B.includes(x) && !D.includes(x))].filter(Boolean),
+    F = tdFaelligAlle(tasks),
+    L = tdKarten(F),
+    W = [tdFaellig(F), ...offen.filter(x => !x.dz && !B.includes(x) && !D.includes(x))].filter(Boolean),
     J = [tdTrip()].filter(Boolean),
     H = tdTrain(tasks, first),
     N = tdNews(),
-    karten = [N, ...Z, ...W, ...B, ...J, ...D].filter(Boolean);
+    karten = [N, ...Z, L, ...W, ...B, ...J, ...D].filter(Boolean);
   TDL.items = new Map([...K, ...alle, ...D].map(x => [x.id, x]));
   TDL.acts = new Map(
-    [H, ...Z, ...W, ...B, ...J, ...D].filter(Boolean).flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])),
+    [H, ...Z, L, ...W, ...B, ...J, ...D].filter(Boolean).flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])),
   );
   // Unveränderte Meldungen bleiben stehen. Sonst ginge ein Tipp verloren, der gerade beim Nachladen kommt.
   const paint = (
@@ -1079,6 +1152,8 @@ function tdListPaint() {
           ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}),
           mehr: K,
         },
+        // Direkt unter dem Training, damit man sie am Handy ohne Scrollen sieht
+        L,
         ...Z,
         ...W,
         ...B,
@@ -1100,13 +1175,13 @@ function tdListPaint() {
         }) &&
         $('tdTrain'),
       paint($('tdDozent'), tdHome('tdDoz', T('dz.from'), Z)) && $('tdDozent'),
-      paint(wait, tdHome('tdWaiting', T('today.waiting'), W)) && wait,
+      paint(wait, tdHome('tdWaiting', T('today.waiting'), [L, ...W].filter(Boolean))) && wait,
       paint(brief, tdHome('tdBrief', T('today.brief'), B)) && brief,
       paint($('tdTripBox'), tdHome('tdTrip', stT(['Deine Reise', 'Your journey']), J)) && $('tdTripBox'),
       paint($('tdDuell'), tdHome('tdDuelle', T('train.challenges'), D)) && $('tdDuell'),
     ].filter(Boolean);
     // Am Rechner stehen je zwei nebeneinander. Bleibt eine übrig, nimmt die letzte die ganze Breite.
-    const paare = [...W, ...B, ...J, ...D];
+    const paare = [...(L ? [L] : []), ...W, ...B, ...J, ...D];
     paare.forEach((x, i) =>
       $('tdRow-' + x.id).classList.toggle('tdWide', i === paare.length - 1 && paare.length % 2 === 1),
     );

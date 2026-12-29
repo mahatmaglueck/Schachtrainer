@@ -17,7 +17,7 @@ function kmAlle(row) {
   const weg = [...row.children].filter(e => e.classList.contains('hide') || getComputedStyle(e).display === 'none'),
     zu = b => weg.some(e => e !== b && e.contains(b)) || b.classList.contains('hide');
   return [...row.querySelectorAll('button')].filter(
-    b => !b.hasAttribute('data-krmehr') && !b.closest('.krWahl,.krSuche,#bdTool') && !zu(b),
+    b => !b.hasAttribute('data-krmehr') && !b.closest('.krWahl,#bdTool') && !zu(b),
   );
 }
 function krOrdnen(row, eng) {

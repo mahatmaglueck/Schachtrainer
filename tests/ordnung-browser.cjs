@@ -27,17 +27,16 @@ module.exports=async function order(browser,out){
    })
    // Eine Zeile öffnet die Karte des Gegners, dort sitzen Stern, Archiv und Löschen. Escape führt zur selben Zeile zurück.
    const open=async id=>{await p.locator('#spsetup [data-spc='+id+']').click();await p.locator('#cpw .prHead').waitFor()},back=async()=>{await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#cpw').classList.contains('hide'))}
-   assert.deepEqual((await names()).slice(0,3),['b1','b2','b3']);assert.equal(await p.locator('[data-spg=fav]').count(),0,'Ohne Favoriten kein leerer Reiter')
-   // Favorit: zuerst in der Liste und eigener Reiter
+   assert.deepEqual((await names()).slice(0,3),['b1','b2','b3']);const reiter=()=>p.locator('#spsetup [data-spg]').evaluateAll(L=>L.map(b=>b.dataset.spg+(b.getAttribute('aria-pressed')==='true'?'!':'')));assert.deepEqual(await reiter(),await p.evaluate(()=>mtOK())?['reise','spezial!','freunde']:['reise','spezial!'])
+   // Favorit: zuerst in der Liste, ohne eigenen Reiter
    await open('b3');await p.locator('#cpw [data-mkfav=b3]').click()
    assert.equal(await p.evaluate(()=>document.activeElement.dataset.mkfav),'b3','Fokus bleibt am Knopf')
    assert.equal(await p.locator('#cpw [data-mkfav=b3]').getAttribute('aria-pressed'),'true');assert.equal((await p.locator('#cpw [data-mkdel=b3]').innerText()).trim(),'Löschen')
    await back();await p.waitForFunction(()=>document.activeElement.dataset.spc==='b3');assert.equal((await names())[0],'b3')
    await fits('#spsetup','Liste');await fits('#spsetup .sppend','Gescheiterter Import');await shot('favorit')
    assert.notEqual(await p.locator('.favOn').first().evaluate(e=>getComputedStyle(e).fill),'none','Stern in der Liste gefüllt')
-   await p.locator('[data-spg=fav]').click();assert.deepEqual(await names(),['b3'])
-   await open('b3');await p.locator('#cpw [data-mkfav=b3]').click();await back();assert.equal(await p.locator('[data-spg=fav]').count(),0,'Letzter Favorit weg, Reiter weg')
-   assert.equal(await p.locator('[data-spg=reise]').getAttribute('aria-pressed'),'true');await p.locator('[data-spg=spezial]').click()
+   const mit=await reiter();assert.equal(mit.some(x=>x.startsWith('fav')),false)
+   await open('b3');await p.locator('#cpw [data-mkfav=b3]').click();await back();assert.deepEqual(await reiter(),mit,'Der Reiter bleibt stehen')
    // Archiv: ausgeblendet, aufklappbar, zurückholbar
    await open('b2');await p.locator('#cpw [data-mkarch=b2]').click();await back()
    assert.ok(!(await names()).includes('b2'))

@@ -50,7 +50,7 @@ async function one(browser,out,width,height,theme,lang){
   // Niederlage: Er bleibt dran.
   await ende(false);await p.waitForFunction(()=>game.__wc===1);assert.deepEqual(await p.evaluate(()=>[wcBeaten(),wcNow().id]),[0,'steinitz'],'Niederlage'+at)
   // Mit Vorgabe gewonnen zählt nicht, ehrlich gewonnen einmal.
-  const neu=()=>p.evaluate(()=>{SP.c='wc:steinitz';side='w';SP.resume=null;SPV.d=null;setMode('play',true)})
+  const neu=()=>p.evaluate(()=>{SP.c='wc:steinitz';side='w';SP.resume=null;setMode('play',true)})
   await neu();await p.evaluate(()=>{game.__odds='q'});await ende(true);await p.waitForTimeout(150);assert.equal(await p.evaluate(()=>wcBeaten()),0,'Vorgabe zählt nicht'+at)
   await neu();await ende(true);await p.waitForFunction(()=>wcBeaten()===1);const satz=await T('wc.won',{n:'Steinitz',k:1,m:10});await p.waitForFunction(t=>document.body.innerText.includes(t),satz);await shot('sieg')
   assert.deepEqual(await p.evaluate(()=>{wcAfter();return[HJ.s.wc.won,wcNow().id,curChar().n,!!wcCard()]}),[{steinitz:1},'lasker','Wilhelm Steinitz',false],'Einmal gezählt, der Nächste ist Lasker'+at)

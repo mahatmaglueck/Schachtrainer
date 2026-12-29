@@ -118,6 +118,25 @@ function spBots(nur) {
     seen.add(c.id);
     out.push({ id: 'bot-' + c.id, art: spArt(c), t: c.n, r, k, hot, go });
   };
+  // Das nächste Duell der Geschichte steht vorn, erkennbar am Kapitel. Fehlt davor noch eine Szene, führt es dorthin.
+  const n = !nur && spNext();
+  if (n) {
+    seen.add(n.c.id);
+    const k = HJT('chapter') + ' ' + n.no;
+    out.push({
+      id: 'next',
+      art: { scene: n.duel.k },
+      t: n.c.n,
+      r: k + ' · ' + HL(n.ch, 't'),
+      k,
+      hot: true,
+      // Erst beim Tippen nachsehen: Inzwischen kann die Szene davor geschafft sein.
+      go: () => {
+        const x = spNext();
+        if (x) x.now ? hjDuel(x.duel) : hjStory(x.ch.id);
+      },
+    });
+  }
   for (const id of due) add(spOpp(id), T('rv.tag'), true, () => rvChallenge(id), T('kz.rematch'));
   // Der Weltmeister, der dran ist, steht wie in „Heute“ ganz am Ende, auch wenn die Reihe voll ist.
   const master = wcNow() && 'wc:' + wcNow().id;
@@ -138,7 +157,7 @@ function spBots(nur) {
   for (const c of L.fav.concat(L.reise, L.spezial)) add(c, spElo(c) || spPlace(c), false, () => spProfile(c.id));
   // Rückkehrer stehen immer da, auch wenn es viele sind.
   return out
-    .slice(0, nur ? out.length : Math.max(SP_BOTS, due.length + 1) - letzter.length)
+    .slice(0, nur ? out.length : Math.max(SP_BOTS, due.length + 2) - letzter.length)
     .concat(letzter, { id: 'more', art: { scene: 'figuren' }, t: T('sp.allbots'), go: () => spSetup() });
 }
 
@@ -168,7 +187,8 @@ async function spPeopleLoad() {
         }),
     );
   SP.games = (await Promise.all(jobs)).flat();
-  if (view === 'spiel' && SPV.sel && !SPV.d) spSide();
+  if (view === 'spiel' && SPV.sel) spSide();
+  mtRender();
 }
 function spPeople() {
   const P = new Map(),
@@ -236,13 +256,11 @@ function spFriends(nur) {
   if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
   return out;
 }
-// Suche nach Leuten in der Nextcloud, darunter die laufenden Partien
+// Der Reiter „Freunde“: Suche nach Leuten in der Nextcloud, darunter laufende Partien und frühere Gegner
 function spInvite() {
-  MT.newOpen = true;
-  oTab('spiel', 'friends');
-  spRender();
-  window.scrollTo(0, 0);
-  setTimeout(() => $('mtq')?.focus({ preventScroll: true }), 0);
+  spSetup('freunde');
+  // Am Handy verdeckte die Tastatur sofort die Karten darunter.
+  if (!tchSmall()) $('mtq')?.focus({ preventScroll: true });
 }
 /* ---------- Minispiele: dieselben wie in der Reise, hier geht es direkt ans Brett ---------- */
 const spMinis = () =>
@@ -542,7 +560,7 @@ function spSide() {
       old.remove();
     }
   };
-  if (view != 'spiel' || !SPV.sel || SPV.d || SPV.tab !== 'list') return drop();
+  if (view != 'spiel' || !SPV.sel) return drop();
   const nur = (SPV.nur ||= {}),
     // Den Stern gibt es, sobald die Reihe jemanden zeigt. „Alle Bots“ und „Freund herausfordern“ zählen nicht.
     reihe = (id, t, f) => {
@@ -584,10 +602,11 @@ function spSide() {
         const a = b.getBoundingClientRect(),
           id = b.dataset.td;
         SPV.back = { td: id, y: window.scrollY };
+        b.focus({ preventScroll: true });
         go.get(id)();
-        if (SPV.d) tdGrow($('spsetup').firstElementChild, a);
+        if ($('spsetup')?.__done) tdGrow(spSeite(), a);
         // Seite, Dialog oder fremder Link: Wir sind noch hier, es gibt keinen Rückweg zu merken.
-        else if (view === 'spiel' && SPV.sel && SPV.tab === 'list' && !/^(friend|match)-/.test(id)) SPV.back = null;
+        else if (view === 'spiel' && SPV.sel && !/^(friend|match)-/.test(id)) SPV.back = null;
       }),
   );
   el.querySelectorAll('[data-spnur]').forEach(

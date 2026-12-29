@@ -309,7 +309,7 @@ function grPage(i, back = T('tab.train')) {
       (b.onclick = () => {
         const s = steps[+b.dataset.gr];
         pgClear();
-        TR.back = { td: 'classRule', y: 0, gr: i };
+        TR.back = { td: 'lpStart', y: 0, gr: i };
         grStart(i, s.x);
       }),
   );
@@ -319,7 +319,7 @@ function grPage(i, back = T('tab.train')) {
       naPlay(game, {
         t: T('train.back'),
         go: () => {
-          TR.back = { td: 'classRule', y: 0, gr: i };
+          TR.back = { td: 'lpStart', y: 0, gr: i };
           goTab('train');
         },
       });

@@ -28,11 +28,7 @@ function mtStatus(d) {
   );
 }
 async function mtList() {
-  const el = $('so-friends');
-  if (!mtOK()) {
-    el.innerHTML = `<p class="hint">${esc(T('mt.server'))}</p>`;
-    return;
-  }
+  if (!mtOK()) return;
   try {
     MT.list = await api('/api/matches');
     MT.err = false;
@@ -43,59 +39,60 @@ async function mtList() {
   }
   mtRender();
 }
-function mtRank(d) {
-  return d.status == 'active' ? (d.myTurn ? 0 : 1) : d.status == 'open' ? 1 : 2;
-}
+/* Der Reiter „Freunde“ (spSetup, 48-spielauswahl.js): was noch läuft, dann alle, gegen die schon eine Partie zu Ende ging.
+   Beim Üben zählen nur die früheren Partien, dort startet niemand eine neue. */
 function mtRender() {
   const el = $('so-friends');
   if (!el) return;
-  const L = (MT.list || [])
-    .map((d, i) => [d, i])
-    .sort((a, b) => mtRank(a[0]) - mtRank(b[0]) || a[1] - b[1])
-    .map(x => x[0]);
-  if (MT.err && !L.length) {
-    el.innerHTML = `<div class="gcard mterr" role="status"><p class="hint">${esc(stT(['Deine Partien konnten gerade nicht geladen werden.', 'Your games could not be loaded right now.']))}</p><button type="button" class="btn" id="mtretry">${esc(stT(['Erneut versuchen', 'Try again']))}</button></div><p class="mthint">${esc(T('mt.fair'))}</p>`;
+  const ueben = SPV.zweck === 'ueben',
+    offen = ueben ? [] : spMatches().filter(d => d.status === 'active' || (d.status === 'open' && (d.canJoin || d.my))),
+    wartet = d => !!(d.status === 'active' ? d.myTurn : d.canJoin),
+    da = new Set(offen.map(d => d.opp).filter(Boolean)),
+    leute = spPeople().filter(p => p.games?.length && !(p.src === 'nc' && da.has(p.id)));
+  if (MT.err && !offen.length && !leute.length) {
+    el.innerHTML = `<div class="gcard mterr" role="status"><p class="hint">${esc(stT(['Deine Partien konnten gerade nicht geladen werden.', 'Your games could not be loaded right now.']))}</p><button type="button" class="btn" id="mtretry">${esc(stT(['Erneut versuchen', 'Try again']))}</button></div>`;
     $('mtretry').onclick = () => {
       $('mtretry').disabled = true;
       mtList();
     };
     return;
   }
-  // Neben einer Partie liegt das Suchfeld über den runden Knöpfen (mtNeu), hier stehen nur Treffer und Partien.
-  // In der Auswahl gibt es die Knöpfe nicht, auch wenn man gerade aus einer Partie kommt.
-  const freund = mode === 'match' && !SPV.sel,
-    open = !freund && (MT.newOpen || !L.length);
-  let h = freund
-    ? '<div class="mtres" id="mtres" aria-live="polite"></div>'
-    : !open
-      ? `<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`
-      : `<div class="mtnew"><b>${esc(T('mt.new'))}</b><form class="mtsuche" id="mtsuche">${mtFeld()}</form><div class="mtres" id="mtres" aria-live="polite"></div></div>`;
-  h += L.length
-    ? (freund ? `<b class="mtAlle">${esc(trRaw('Deine Partien'))}</b>` : '') +
-      `<div class="charlist">` +
-      L.map(
-        d =>
-          `<button class="chr${d.status == 'active' && d.myTurn ? ' turn' : ''}${d.id == MT.id && mode == 'match' ? ' on' : ''}" data-m="${d.id}">${d.oppName ? hmFace(d.opp) : `<span class="ce">${d.my == 'w' ? '♔' : '♚'}</span>`}<span><b>${esc(d.oppName || T('mt.open.short'))}</b><span class="mts">${d.my == 'w' ? '♔' : '♚'} ${esc(mtStatus(d))} · ${esc(T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }))}</span></span></button>`,
-      ).join('') +
-      `</div>`
-    : `<p class="hint">${esc(T('mt.none'))}</p>`;
-  h += `<p class="mthint">${esc(T('mt.fair'))}</p>`;
-  el.innerHTML = h;
-  if ($('mtplus'))
-    $('mtplus').onclick = () => {
-      MT.newOpen = true;
-      mtRender();
-      $('mtq').focus();
-    };
-  el.querySelectorAll('[data-m]').forEach(
-    b =>
-      (b.onclick = () => {
-        mtOpen(+b.dataset.m);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }),
-  );
-  if (open) mtSuche($('mtsuche'));
-  mtRes();
+  const gesicht = (uid, name) =>
+      uid ? hmFace(uid) : `<span class="oav">${esc((Array.from(name || '')[0] || '♟').toUpperCase())}</span>`,
+    html =
+      offen
+        .sort((a, b) => wartet(b) - wartet(a) || (b.updated || 0) - (a.updated || 0))
+        .map(d =>
+          spKarteHTML(
+            `data-m="${d.id}"`,
+            gesicht(d.oppName && d.opp, d.oppName),
+            esc(d.oppName || T('mt.open.short')),
+            { hot: wartet(d), t: mtStatus(d) },
+          ),
+        )
+        .join('') +
+      leute
+        .map(p => {
+          const g = p.games.slice().sort((a, b) => b.at - a.at)[0];
+          return spKarteHTML(
+            `data-p="${esc(spPersonKey(p))}"`,
+            gesicht(p.src === 'nc' && p.id, p.name),
+            esc(p.name),
+            [p.src === 'nc' ? '' : SP_SRC[p.src], spResTx(g.r, g.me)].filter(Boolean).join(' · '),
+          );
+        })
+        .join('');
+  // Unverändertes bleibt stehen, sonst ginge beim Nachladen ein Tipp oder der Fokus verloren.
+  const neu =
+    (html ? `<div class="spG">${html}</div>` : `<p class="hint">${esc(T('mt.none'))}</p>`) +
+    (ueben ? '' : `<p class="mthint">${esc(T('mt.fair'))}</p>`);
+  if (el.__html === neu) return;
+  const an = el.contains(document.activeElement) ? document.activeElement.dataset : {},
+    f = an.m ? `[data-m="${an.m}"]` : an.p ? `[data-p="${CSS.escape(an.p)}"]` : '';
+  el.innerHTML = el.__html = neu;
+  el.querySelectorAll('[data-m]').forEach(b => (b.onclick = () => mtOpen(+b.dataset.m)));
+  el.querySelectorAll('[data-p]').forEach(b => (b.onclick = () => cpOpen(b.dataset.p)));
+  if (f) el.querySelector(f)?.focus({ preventScroll: true });
 }
 function mtFeld() {
   const suche = T('mt.search').replace(/\s*…$/, '');
@@ -117,8 +114,6 @@ function mtSuche(form) {
     if (v !== MT.q.trim()) return;
     MT.res = res;
     mtRes(v.length >= 2);
-    // Am Handy verdeckt die Tastatur die untere Hälfte: Die Suche rückt nach oben, die Treffer bleiben zu sehen.
-    if (v.length >= 2 && form.id === 'krSuche' && tchSmall()) $('spKreise').scrollIntoView?.({ block: 'start' });
   };
   q.oninput = () => {
     MT.q = q.value;
@@ -139,9 +134,14 @@ function mtRes(gesucht) {
   const wen = MT.res.find(u => u.id === MT.wen);
   r.innerHTML =
     MT.res
-      .map(
-        u =>
-          `<button type="button" class="chip pch${u === wen ? ' on' : ''}" data-u="${esc(u.id)}" aria-expanded="${u === wen}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}">${icon('swords')} ${esc(u.name)}</button>`,
+      .map(u =>
+        spKarteHTML(
+          `data-u="${esc(u.id)}" aria-expanded="${u === wen}" aria-label="${esc(T('mt.start', { n: u.name }))}" title="${esc(T('mt.start', { n: u.name }))}"`,
+          hmFace(u.id),
+          esc(u.name),
+          '',
+          u === wen ? ' on' : '',
+        ),
       )
       .join('') +
       (wen
@@ -175,7 +175,6 @@ async function mtCreate(u) {
     MT.wen = null;
     MT.res = [];
     MT.list = null;
-    MT.newOpen = false;
     mtOpen(d.id, d);
     MT.msg = '';
     mtList();
@@ -215,9 +214,10 @@ async function mtOpen(id, d) {
       return;
     }
   }
-  if (view != 'spiel') {
-    setView('spiel');
-  }
+  // Die Seite „Gegner“ oder die Karte einer Person schließt sich, die Partie steht am Brett.
+  pgClear();
+  if (view != 'spiel') setView('spiel');
+  window.scrollTo(0, 0);
   oTabOnly();
   extEnter('match');
   mtToolsReset();
@@ -243,7 +243,6 @@ function mtHuman() {
 }
 function oTabOnly() {
   ['so-list', 'so-add'].forEach(x => $(x) && $(x).classList.add('hide'));
-  $('so-friends').classList.remove('hide');
   if (!MT.list) mtList();
 }
 function mtStop() {

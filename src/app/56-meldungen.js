@@ -13,7 +13,6 @@ async function bellGo(g) {
     HJ.read = null;
     goTab('held');
   } else if (g.startsWith('rival') && RV_IDS.includes(g.slice(5))) {
-    SPV.tab = 'list';
     goTab('spielen');
     const row = document.querySelector('#spBots [data-td="bot-' + g.slice(5) + '"]');
     // Fragt die Figur heute nicht mehr, öffnet sich ihre Karte ohne ungefragte Herausforderung.

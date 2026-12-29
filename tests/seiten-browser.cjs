@@ -4,7 +4,7 @@ const {server,seed}=require('./browser-fixture.cjs')
 const TABS=['heute','train','spielen','held','trainer']
 // Nur Knöpfe, Plattformen und noch fehlende Werte dürfen ein bloßes Zeichen zeigen.
 // Themen unter „Trainieren“ haben ein eigenes Zeichen, denn sie beginnen nicht mit einer bestimmten Stellung.
-const SIGNS=/^(plat-|brett$|plus$|invite$|all$|course$|strength$|open$|tac$|matches$|inbox$|daily$|week$)|^pick-(free-(taktik|own|auto)|lernpfad|lpStart|classRule)$|^train-own$/
+const SIGNS=/^(plat-|brett$|plus$|invite$|all$|course$|strength$|open$|tac$|matches$|inbox$|daily$|week$)|^pick-(free-(taktik|own|auto)|lernpfad)$|^train-own$/
 module.exports=async function pages(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14,opp:{lotte:{w:3,d:0,l:1}}}})
  const runs=[[320,568,'dark','de'],[390,844,'light','de'],[820,1100,'light','ru'],[1280,900,'light','de'],[1680,950,'dark','de']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
@@ -48,11 +48,11 @@ async function one(browser,out,width,height,theme,lang){
   assert.equal(await p.locator('#hjAtlas button:not(.stop)').count(),0,at);await shot('karte')
   assert.equal(await p.locator('#hview .tdLock:visible').count()>=1,true,'Verschlossenes Kapitel im Dunkeln')
   // 3 · Spielen: ein Vorschlag, ein goldener Knopf, der andere führt zur Auswahl.
-  await p.evaluate(()=>goTab('spielen'));await p.locator('.spHero').waitFor();assert.equal(await p.locator('#scur [data-sp=quick]').count(),0);assert.equal(await p.locator('#scur .btn.pri:visible').count(),1)
-  assert.deepEqual(await p.evaluate(()=>[...document.querySelector('#scur').children].filter(e=>e.getClientRects().length).map(e=>e.classList.contains('spHero')||e.className)),[true],'Unter dem Bild steht nichts, solange es keine Partien gibt');await p.locator('#spside [data-td=more]').click();await p.locator('#spsetup').waitFor()
+  await p.evaluate(()=>goTab('spielen'));await p.locator('.spHero').waitFor();assert.deepEqual(await p.locator('#scur .btn.pri:visible').evaluateAll(L=>L.map(b=>b.dataset.sp)),['quick'])
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelector('#scur').children].filter(e=>e.getClientRects().length).map(e=>e.classList[0]+(e.matches('.spHero')?' spHero':''))),['tdhero spHero','spW'],'Unter dem Bild stehen nur Gegner, Farbe und Zeit');await p.locator('#spside [data-td=more]').click();await p.locator('#spsetup').waitFor()
   // 4 · Jede Übung hat ihr eigenes Bild. Wo eine Stellung steht, ist sie spielbar.
   const art=await p.evaluate(()=>{const o={};for(const [k,a] of [...trLessons().map(x=>[x.id,x.art]),...trOptions().map(x=>[x.id,x.art])])if(a.fen){const g=new Chess();o[k]=[a.fen.split(' ')[0],g.load(a.fen.includes(' ')?a.fen:a.fen+' w - - 0 1')&&g.moves().length>0]}return o})
-  assert.ok(Object.values(art).every(x=>x[1]),'Legale Stellungen');assert.ok(art['free-study'],'„Schlagen oder warten?“ beginnt mit einer festen Stellung');const pics=await p.evaluate(()=>[...trLessons(),...trOptions()].map(x=>tdArt(x.art)));assert.equal(pics.length,8);assert.equal(new Set(pics).size,8,'Jede Karte hat ihr eigenes Bild')
+  assert.ok(Object.values(art).every(x=>x[1]),'Legale Stellungen');assert.ok(art['free-study'],'„Schlagen oder warten?“ beginnt mit einer festen Stellung');const pics=await p.evaluate(()=>[...trLessons(),...trOptions()].map(x=>tdArt(x.art)));assert.equal(pics.length,7);assert.equal(new Set(pics).size,7,'Jede Karte hat ihr eigenes Bild')
   assert.equal(await p.evaluate(()=>LP_RULES.every((_,i)=>{const a=artRule(i),g=new Chess();return g.load(a.fen)&&/^[a-h][1-8][a-h][1-8]$/.test(a.last)})),true,'Alle 22 Grundsätze')
   assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}

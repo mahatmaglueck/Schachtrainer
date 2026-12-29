@@ -95,7 +95,7 @@ function ksGegner() {
   return [
     // Ein Gesicht führt überall in der App zum Profil.
     { k: 'profil', bild: c, t: T('pr.title') + ' · ' + c.n, f: () => cpOpen(c.id) },
-    { k: 'wahl', ic: 'user', t: trRaw('Gegner wechseln'), f: () => openPicker('gegner') },
+    { k: 'wahl', ic: 'user', t: trRaw('Gegner wechseln'), f: () => spSetup('', 'ueben') },
     { k: 'spiel', ic: 'swords', t: trRaw('Spielen'), f: () => newBotGame(c) },
     frei && !CO.on && { k: 'frage', ic: 'message', t: trRaw('Trainer fragen'), f: () => coChat() },
     !frei && {

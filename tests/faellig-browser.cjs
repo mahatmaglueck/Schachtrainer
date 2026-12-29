@@ -25,7 +25,8 @@ module.exports=async function faellig(browser,out){
     s.cards.weg={id,s:1,d:5,day:tag,next:tag,first:tag};s.rules={4:{s:1,d:5,day:tag,next:tag}};lpStore(s)
     ls.set('ot-today','null');tdRender();return{runde:studyDue().length,strategie:strategyDue(),karten2:LANG==='de'&&STRATEGY_CARDS.length?1:0,alt:endDue().length,karten:lpFaellig().length,ids:trRepeats(true).map(x=>x.id),namen:[0,1,2].map(i=>trRaw(REP[i].line.name))}})
    assert.deepEqual([soll.ids.filter(x=>x.startsWith('line-')).length,soll.ids.includes('bs-iso'),soll.ids.some(x=>x.startsWith('end-')),soll.ids.includes('study-take')],[3,true,true,true],at)
-   const stand=()=>p.evaluate(()=>{const x=tdFaellig(tdPlan().tasks);return x&&{n:+(/\d+/.exec(x.r)||[0])[0],t:x.acts.map(a=>a.t),plan:tdPlan().tasks.filter(t=>!t.done).map(t=>t.lesson?trRaw(REP[t.lesson.rep].line.name):t.action)}})
+   // Lernkarten, Grundsätze und Strategie stehen auf ihrer eigenen Karte, alles andere auf „Wiederholen“. Zusammen ist es alles
+   const stand=()=>p.evaluate(()=>{const alle=tdFaelligAlle(tdPlan().tasks),x=tdFaellig(alle),k=tdKarten(alle);if(x?.acts.some(a=>[T('class.cards'),T('class.rule'),T('lp.deck')].includes(a.t)))throw Error('doppelt');return(x||k)&&{n:(x?+(/\d+/.exec(x.r)||[0])[0]:0)+(k?+(/\d+/.exec(k.t)||[1])[0]:0),t:[...(x?x.acts.map(a=>a.t):[]),...(k?[k.line]:[])],plan:tdPlan().tasks.filter(t=>!t.done).map(t=>t.lesson?trRaw(REP[t.lesson.rep].line.name):t.action)}})
    const a=await stand();assert.ok(a,at+': Karte fehlt')
    // Drei Eröffnungen, Struktur, Grundsatz, Lernkarten, Übung, Endspiel, dazu alle weiteren Bereiche. Was davon im Plan steht, zählt hier nicht noch einmal.
    assert.deepEqual([soll.runde>0,soll.strategie,soll.alt,soll.karten],[true,soll.karten2,1,2],at)
@@ -42,12 +43,12 @@ module.exports=async function faellig(browser,out){
    if(out){await row.evaluate(e=>e.scrollIntoView({block:'center'}));await p.screenshot({path:path.join(out,`faellig-${lang}-${width}-${theme}.jpg`),quality:84});if(width<=850){await row.locator('.tdMore').click();await p.waitForTimeout(100);await p.screenshot({path:path.join(out,`faellig-offen-${lang}-${width}-${theme}.jpg`),quality:84})}}
    // Eine Eröffnung von hier beginnen, der Rückweg führt nach „Heute“
    if(width!==390||lang!=='de')return assert.deepEqual(errors,[],at)
-   await p.evaluate(()=>{const x=tdFaellig(tdPlan().tasks);x.acts[x.acts.findIndex(a=>REP.some(r=>trRaw(r.line.name)===a.t))].go()})
+   await p.evaluate(()=>{const x=tdFaellig(tdFaelligAlle(tdPlan().tasks));x.acts[x.acts.findIndex(a=>REP.some(r=>trRaw(r.line.name)===a.t))].go()})
    await p.waitForFunction(()=>view==='auto');await p.locator('#trainingBack').click();await p.waitForFunction(()=>view==='heute')
    // Bauernstruktur: Die Frage öffnet sich über „Heute“, danach ist sie weg
    const vor=(await stand()).n;await p.evaluate(()=>trRepeats(true).find(x=>x.id==='bs-iso').go());await p.locator('#lqList [data-lq=iso]').click();await p.locator('#lqGo').click();assert.equal(await p.evaluate(()=>view),'heute');assert.equal((await stand()).n,vor-1)
    // Eigene Fehler: höchstens drei am Tag, jede gelöste Stellung zählt herunter
-   const eigene=()=>p.evaluate(()=>{const alle=tdFaellig(tdPlan().tasks);return +(/\d+/.exec(alle.r)||[0])[0]}),ohne=await eigene()
+   const eigene=()=>p.evaluate(()=>{const alle=tdFaellig(tdFaelligAlle(tdPlan().tasks));return +(/\d+/.exec(alle.r)||[0])[0]}),ohne=await eigene()
    await p.evaluate(()=>{MISTS.by={hang:[1,2,3,4,5].map(i=>({t:'hang',game:i,ply:4,fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',pre:'abcde'[i-1]+'2'+'abcde'[i-1]+'4',best:'e7e5',mine:'a7a6',opp:'Test',at:1.7e9+i}))}})
    assert.equal(await p.evaluate(()=>tdMine()),5);assert.equal(await eigene(),ohne+3);await p.evaluate(()=>tdEvent('tac',{own:true}));assert.equal(await eigene(),ohne+2);await p.evaluate(()=>{tdEvent('tac',{own:true});tdEvent('tac',{own:true})});assert.equal(await eigene(),ohne);await p.evaluate(()=>{MISTS.by={}})
    // Heute schon daran gewesen, auch ohne Erfolg: Die Karte leert sich, dann steht „Alles erledigt“ da. Gegenprobe: vorher nicht.

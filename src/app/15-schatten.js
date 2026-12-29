@@ -544,7 +544,8 @@ function lotteZug(t) {
 function playTap(n) {
   if (PG.over) return;
   if (view == 'spiel' && !chosen()) {
-    openPicker('spiel');
+    spSelEnter();
+    spSetup();
     return;
   }
   if (coachOn() && CO.wait && game && !game.game_over()) {

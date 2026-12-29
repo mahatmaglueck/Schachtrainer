@@ -5,6 +5,9 @@
 - **Die Reisekarte kommt ohne Knöpfe aus**: Sie ist immer gleich klein, und die Quest, die dran ist, steht in der Mitte. Du kannst dich mit Finger, Maus oder Tastatur umsehen. Lässt du los, gleitet die Karte von selbst zu deiner Quest zurück. Orte und Held bleiben antippbar.
 - **Trainer haben auf der Reise eine eigene Reihe**: Sie steht direkt unter der Hauptgeschichte. Wer schon da ist, lässt sich dort ansehen und wählen. Wer noch fehlt, zeigt seine Mission, zum Beispiel „Lies „Der Ruf““ oder „Trainerprüfung“, und ein Tipp führt gleich hin.
 - **Neue Reise, alte Freunde**: Beginnst du die Reise von vorn, bleiben alle Trainer, die du schon hast.
+- **Spielen beginnt sofort**: Der goldene Knopf startet gleich eine freie Partie. Gegner, Farbe und Zeit änderst du direkt darunter. Das nächste Duell deiner Reise ist die erste Kachel bei den Bots. Läuft schon eine Partie, setzt der Knopf sie fort.
+- **Eine Seite für alle Gegner**: Reise, Spezial und Freunde stehen als Reiter nebeneinander, zwei Karten pro Reihe mit Bild, Name und Stärke. Auch „Freund herausfordern“, „Trainieren“ und „Neue Partie“ am Brett führen dorthin. Zurück kommst du genau an die Stelle, an der du warst. Favoriten stehen vorn, der eigene Reiter dafür ist weg.
+- **Lernkarten stehen auf „Heute“**: Sind welche dran, siehst du oben die nächste Stellung, das Thema und wie viele es sind. Ein Tipp startet sie. Die Grundsätze gehören jetzt zu den Lernkarten, und auf „Trainieren“ zeigen Lernkarten und Endspiele ihre nächste Stellung.
 
 ## 1.95.17 – 2026-12-29
 

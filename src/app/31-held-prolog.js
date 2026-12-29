@@ -767,7 +767,7 @@ function hjRenderCh(el, c) {
           goTab('spielen');
           setTimeout(() => {
             try {
-              oTab('spiel', 'friends');
+              spSetup('freunde');
             } catch (e) {
               stErr(e);
             }

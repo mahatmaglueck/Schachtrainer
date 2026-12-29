@@ -73,11 +73,12 @@ async function one(browser,out,width,height,theme,lang){
   await from();await p.evaluate(()=>openCoaches());await fits('personw');assert.equal(await p.evaluate(()=>$('personw').dataset.kind),'coach');await shot('trainer')
   await p.keyboard.press('Escape');await back('Trainer');assert.equal(await p.evaluate(()=>!!$('cobody').closest('#personw')),false)
   await p.evaluate(()=>openCoaches());const other=await p.evaluate(()=>[...document.querySelectorAll('#colist [data-co]')].find(b=>b.dataset.co!==CO.id).dataset.co);await p.locator('#colist [data-co="'+other+'"]').click();assert.equal(await p.evaluate(()=>CO.id),other);assert.ok(await shut())
-  await from();await p.evaluate(()=>openPicker('gegner'));await fits('personw');assert.ok(await p.locator('#pklist [data-g2]').count()>=8);await shot('gegner')
-  await p.locator('#pkbot').click();assert.ok(await p.locator('#personw #addopp').isVisible());assert.equal(await p.evaluate(()=>$('personw').contains(document.activeElement)),true,'Fokus bleibt beim Wechsel im Fenster');await p.locator('#pkback').click();assert.ok(await p.locator('#pklist').isVisible());await p.locator('#pkbot').click();await p.keyboard.press('Escape');await back('Gegner')
-  assert.deepEqual(await p.evaluate(()=>[$('addopp').parentElement.id,!!$('pkbody').closest('#personw'),PK.open]),['addstore',false,false])
+  // „Von Lichess nachbauen“ auf der Gegnerseite. Escape schließt nur das Fenster, der Fokus liegt wieder auf der Kachel
+  await p.evaluate(()=>{window.__SERVER=true;engHint=()=>{SPV.eng='ok'};goTab('spielen');spSetup('spezial');SPV.eng='ok';spRender()});await p.locator('#spsetup [data-spbuild=import]').click();await fits('personw');await shot('gegner')
+  assert.ok(await p.locator('#personw #bname').isVisible());await p.keyboard.press('Escape');assert.ok(await shut(),'Nachbauen ist zu bei '+at);assert.deepEqual(await p.evaluate(()=>[document.activeElement.dataset.spbuild,!!spSeite(),$('botmake').parentElement.parentElement.id]),['import',true,'addopp'])
+  await p.evaluate(()=>{pgClear();goTab('heute')})
   // Trainer direkt nach Gegner: nichts vom einen steht im anderen
-  await p.evaluate(()=>{openPicker('gegner');openCoaches()});assert.deepEqual(await p.evaluate(()=>[$('personw').contains($('cobody')),$('personw').contains($('pkbody')),PK.open,document.querySelectorAll('.cedw:not(.hide)').length]),[true,false,false,1]);await p.keyboard.press('Escape');assert.ok(await shut())
+  await p.evaluate(()=>{personBox('import',T('sp.import'),[$('botmake').parentElement]);openCoaches()});assert.deepEqual(await p.evaluate(()=>[$('personw').contains($('cobody')),$('personw').contains($('botmake')),document.querySelectorAll('.cedw:not(.hide)').length]),[true,false,1]);await p.keyboard.press('Escape');assert.ok(await shut())
 
   // 4 · Auswahl, darüber eine Rückfrage: erst schließt die Rückfrage, dann die Auswahl
   await from();await p.evaluate(()=>personBox('probe','Wählen',[]));await fits('personw');await ask();await fits('askw');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>!$('personw').classList.contains('hide')&&!$('personw').inert&&$('askw').classList.contains('hide')),true,'Auswahl bleibt offen');await p.keyboard.press('Escape');await back('Auswahl')

@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("7ee91d5d88");
+mehrPasst("e84f895a70");
 Object.assign(L10N.de,{"gl.t":"Gemeinsam lösen","gl.sub":"jetzt, in der Stunde","gl.on":"läuft gerade","gl.from":"Woher kommt die Stellung?","gl.tac":"nach Thema","gl.game":"Partie","gl.game.sub":"dir gezeigt","gl.lv1":"Leicht","gl.lv2":"Mittel","gl.lv3":"Schwer","gl.other":"Andere Stellung","gl.load":"Eine Stellung wird geholt …","gl.none":"Dazu gibt es gerade keine Stellung. Wähle etwas anderes.","gl.need":"Trage noch die Lösung ein.","gl.go":"Allen zeigen","gl.w":"Weiß am Zug","gl.b":"Schwarz am Zug","gl.of":"von {m} haben gezogen","gl.of1":"von {m} hat gezogen","gl.show":"Auflösen","gl.mate":"{m} setzt matt","gl.rest":"andere","gl.mine":"dein Zug","gl.next":"Nächste Stellung","gl.end":"Beenden","gl.over":"Die Runde ist vorbei.","gl.now":"{n} zeigt euch gerade eine Stellung.","gl.ask.w":"Weiß am Zug. Was spielst du?","gl.ask.b":"Schwarz am Zug. Was spielst du?","gl.sent":"{m} ist angekommen. Du kannst noch ändern, bis ich auflöse.","gl.wait":"{m} wird geschickt …","gl.change":"Anderer Zug","cup.new":"Neues Turnier","cup.all":"Deine Turniere","cup.sub":"der Gruppe","cup.t.group":"Turnier {n}","cup.t.mine":"Dein Turnier","cup.t.by":"Turnier von {n}","cup.where":"Wo?","cup.on":"Online","cup.on.r":"in der App","cup.ort.r":"am Brett","cup.when":"Wann?","cup.when.self":"Ohne Termin","cup.when.now":"Jetzt gleich","cup.time":"Uhrzeit","cup.cal":"Der Termin steht bei allen im Nextcloud-Kalender.","cup.cal.on":"Es beginnt an diesem Tag von selbst und steht bei allen im Nextcloud-Kalender.","cup.how":"Wer spielt gegen wen?","cup.swiss":"Nach Punkten","cup.rounds":"Wie viele Runden?","cup.days":"Wie lange je Runde?","cup.d1":"1 Tag","cup.d3":"3 Tage","cup.d7":"1 Woche","cup.invite":"{n} Personen einladen","cup.invite0":"Personen einladen","cup.invite1":"{n} einladen","cup.names":"Die gewählten Namen sind dort schon eingetragen.","cup.open":"Turnier öffnen","cup.many":"Du leitest schon fünf Turniere. Beende zuerst eines davon.","cup.new.ask":"Einladung","cup.ready.in":"{n} dabei","cup.from":"ab {d}","cup.over":"Beendet","cup.round":"Runde {a} von {b}","cup.card.ask":"{n} lädt dich ein. Bist du dabei?","cup.card.go":"Alle haben geantwortet. Es kann losgehen.","cup.today":"Heute um {t} am Brett.","cup.say.swiss":"Wir spielen {n} Runden.","cup.say.rr":"Jeder spielt einmal gegen jeden.","cup.say.d1":"Für jede Partie habt ihr einen Tag Zeit.","cup.say.d3":"Für jede Partie habt ihr drei Tage Zeit.","cup.say.d7":"Für jede Partie habt ihr eine Woche Zeit.","cup.say.from":"Los geht es am {d}.","cup.say.ort":"Wir spielen am Brett: {d}.","cup.say.ask":"Bist du dabei?","cup.join":"Mitmachen","cup.no":"Diesmal nicht","cup.in":"Schon dabei","cup.joined":"Schön, dass du dabei bist. Sobald es losgeht, steht deine Partie auf „Heute“.","cup.joined.on":"Schön, dass du dabei bist. Los geht es am {d}. Der Termin steht auch in deinem Nextcloud-Kalender.","cup.undo":"Doch nicht","cup.privacy":"Alle im Turnier sehen deinen Namen, deine Ergebnisse und deine Turnierpartien.","cup.privacy.ort":"Alle, die dabei sind, sehen deinen Namen.","cup.asked":"Eingeladen","cup.s.in":"dabei","cup.s.ask":"noch keine Antwort","cup.s.no":"diesmal nicht","cup.s.out":"ausgestiegen","cup.start":"Turnier starten","cup.need":"Sobald zwei dabei sind, kannst du starten.","cup.open.ask":"Du kannst starten oder auf die übrigen Antworten warten.","cup.start.q":"Jetzt schon starten?","cup.start.x":"Wer noch nicht geantwortet hat, spielt dann nicht mit.","cup.plan":"Termin festlegen","cup.move":"Verschieben","cup.move.q":"Termin ändern?","cup.move.x":"Alle werden dann noch einmal gefragt, ob sie dabei sind.","cup.cancel":"Turnier absagen","cup.cancel.q":"Turnier absagen?","cup.cancel.x":"Die Einladungen verschwinden bei allen.","cup.ready":"{a} von {b} Partien fertig","cup.runs":"läuft","cup.free":"spielfrei","cup.wait":"Deine Partie ist fertig. Die nächste Runde beginnt, sobald alle gespielt haben.","cup.wait.last":"Deine Partie ist fertig. Die anderen spielen noch.","cup.bye":"In dieser Runde hast du frei.","cup.table":"Tabelle","cup.tie":"Bei gleichen Punkten zählt, wie stark die Gegner waren.","cup.longer":"Einen Tag mehr Zeit","cup.score":"Werten","cup.score.q":"Mit {r} werten?","cup.score.x":"Die Partie {a} gegen {b} ist damit beendet.","cup.end":"Turnier beenden","cup.end.q":"Turnier beenden?","cup.end.x":"Es gilt der Stand von jetzt.","cup.leave":"Aussteigen","cup.leave.q":"Aus dem Turnier aussteigen?","cup.leave.x":"Deine laufende Turnierpartie ist dann verloren.","cup.gone":"Dieses Turnier gibt es nicht mehr.","cup.load":"Turnier wird geladen …","cup.load.g":"Partie wird geladen …","cup.nomoves":"In dieser Partie gab es keinen Zug."});
 function prepKey(g) {
 const f = g.fen().split(' ');
@@ -3557,9 +3557,6 @@ return `<button type="button" class="pvlink" data-jump="${+m[2]}">${esc(mtReplay
 }
 function mtToolsReset() {
 MTool = { panel: '' };
-MT.neu = false;
-$('so-friends').classList.remove('mtZu');
-$('krSuche').classList.add('hide');
 for (const id of ['mtTools', 'mtEnde']) {
 $(id).classList.add('hide');
 $(id).replaceChildren();
@@ -3627,40 +3624,7 @@ mtContent();
 }
 if (!MTool.loading && !MTool.error && !MT.busy && d.rev != null && MTool.loadedPly !== d.uci.length) mtLoad();
 }
-function mtNeu(auf = !MT.neu) {
-if (auf && mtHasBar()) mtPanel('');
-if (auf && TCH.open) {
-TCH.open = false;
-tchRender();
-}
-MT.neu = auf;
-MT.q = '';
-MT.res = [];
-const f = $('krSuche'),
-zu = trRaw('Schließen');
-f.innerHTML = auf
-? mtFeld() +
-`<button type="button" class="btn krZu" aria-label="${esc(zu)}" title="${esc(zu)}">${icon('x')}</button>`
-: '';
-mtRender();
-krPaint();
-if (!auf) return;
-mtSuche(f);
-const weg = () => {
-mtNeu(false);
-krFokus(document.querySelector('[data-kr=neu]'));
-};
-f.querySelector('.krZu').onclick = weg;
-f.onkeydown = e => {
-if (e.key !== 'Escape') return;
-e.preventDefault();
-e.stopPropagation();
-weg();
-};
-$('mtq').focus({ preventScroll: true });
-}
 function mtPanel(panel) {
-if (MT.neu) mtNeu(false);
 if (panel && TCH.open) {
 TCH.open = false;
 tchRender();
@@ -4895,7 +4859,8 @@ SP.say = T('lotte.' + t);
 function playTap(n) {
 if (PG.over) return;
 if (view == 'spiel' && !chosen()) {
-openPicker('spiel');
+spSelEnter();
+spSetup();
 return;
 }
 if (coachOn() && CO.wait && game && !game.game_over()) {
@@ -7924,7 +7889,8 @@ if (key.startsWith('game-')) {
 goPartien();
 document.querySelector('#glrows [data-del="' + key.slice(5) + '"]')?.focus({ preventScroll: true });
 } else {
-spSelEnter('friends');
+spSelEnter();
+spSetup('freunde');
 document.querySelector('#so-friends [data-m="' + key.slice(6) + '"]')?.focus({ preventScroll: true });
 }
 window.scrollTo(0, y);
@@ -8548,27 +8514,33 @@ function lessonTopics() {
 const ids = LESSON_TOPICS[tdMethod().id] || LESSON_TOPICS.erna;
 return ids.filter(id => LP_DECK[id]?.length);
 }
-function lessonCards() {
+const lessonCards = () => lessonWahl().go();
+function lessonWahl() {
 const s = lpLoad(),
 task = tdPlan().tasks.find(t => t.action === 'lp' && !t.done);
-if (task?.probe) return trainingLaunch(task);
+if (task?.probe) return { t: T('lp.probe'), go: () => trainingLaunch(task) };
 const repeat = Object.entries(s.lessons || {})
 .filter(([k, v]) => /^capture-[01]$/.test(k) && v.next <= hjToday())
 .sort((a, b) => a[1].next.localeCompare(b[1].next))[0];
-if (repeat) return lessonCapture(0, Number(repeat[0].slice(-1)));
+if (repeat) return { t: T('class.capture'), go: () => lessonCapture(0, Number(repeat[0].slice(-1))) };
 const ids = lessonTopics(),
 due = Object.values(s.cards)
 .filter(c => c.next <= hjToday() && ids.includes(c.id))
 .sort((a, b) => a.next.localeCompare(b.next))[0];
 const own = chainCur();
-if (own && chainNext(own) === 'cmp') return chainRun('cmp');
+if (own && chainNext(own) === 'cmp') return { t: T('chain.title.' + own.t), go: () => chainRun('cmp') };
 const position = own && chainCheck(own, own.color);
 if (position && ['orig', 'rep', 'again'].includes(chainNext(own))) {
-const id = { hang: 8, mate: 9, mated: 21 }[own.t] || 43;
-return lessonStart({
+const id = { hang: 8, mate: 9, mated: 21 }[own.t] || 43,
+moves = own.pre + ' ' + own.best;
+return {
+art: artRow([0, own.fen, moves]),
+t: T('chain.title.' + own.t),
+go: () =>
+lessonStart({
 id: 'own-' + own.game + '-' + position.fen().split(' ')[5],
 fen: own.fen,
-moves: own.pre + ' ' + own.best,
+moves,
 lp: {
 id,
 privateCard: true,
@@ -8583,30 +8555,61 @@ mine: own.mine,
 number: 1,
 total: 1,
 },
-});
+}),
+};
 }
-if (task) return trainingLaunch(task);
+if (task) {
+const c = task.cards?.[task.solved || 0] || task.cards?.[0];
+return { ...(c ? lessonZeile(c) : {}), go: () => trainingLaunch(task) };
+}
+const weiter = f => () => {
+const x = lpLoad();
+x.mix = (x.mix || 0) + 1;
+f?.(x);
+lpStore(x);
+};
+if ((s.mix || 0) % 2) {
+const i = lessonRule();
+return {
+...lessonBild({ id: 'regel', i }),
+go: () => {
+weiter()();
+lpExample(i);
+},
+};
+}
 const strategy = strategyPick();
-if (strategy && (strategy.review || !((s.turn || 0) % 2))) {
-s.turn = (s.turn || 0) + 1;
-lpStore(s);
-return trainingLaunch({ action: 'lp', go: () => strategyStart() });
-}
-if (strategy) {
-s.turn++;
-lpStore(s);
-}
+if (strategy && (strategy.review || !((s.turn || 0) % 2)))
+return {
+...lessonStrategie(strategy),
+go: () => {
+weiter(x => (x.turn = (x.turn || 0) + 1))();
+trainingLaunch({ action: 'lp', go: () => strategyStart() });
+},
+};
+const dreh = weiter(x => {
+if (strategy) x.turn++;
+if (x.personal?.length && !due) x.cursor = (x.cursor || 0) + 1;
+});
 if (!due && s.personal?.length && !((s.cursor || 0) % 2)) {
 const card = s.personal[((s.cursor || 0) / 2) % s.personal.length];
-s.cursor = (s.cursor || 0) + 1;
-lpStore(s);
-return lessonStart(card);
+return {
+art: artRow([0, card.fen, card.moves]),
+t: lessonTitle(card),
+go: () => {
+dreh();
+lessonStart(card);
+},
+};
 }
-if (s.personal?.length && !due) {
-s.cursor++;
-lpStore(s);
-}
-lpFree(due?.id || ids.find(id => lpRefresh(s.skills[id])) || ids.find(id => !lpReady(s.skills[id])) || ids[0]);
+const id = due?.id || ids.find(id => lpRefresh(s.skills[id])) || ids.find(id => !lpReady(s.skills[id])) || ids[0];
+return {
+...lessonZeile({ id, key: lpFreeRows(id)[0]?.[0] }),
+go: () => {
+dreh();
+lpFree(id);
+},
+};
 }
 function lessonRule() {
 const s = lpLoad(),
@@ -9803,8 +9806,8 @@ label: T('pr.back'),
 back: () => gmBackTo(from, search, list, key, gid),
 ready: () => {
 say('');
-$('cpw').__close();
-if (search) dialog.__close();
+pgClear();
+if (search && dialog.__done) dialog.__close();
 },
 });
 } catch (e) {
@@ -9896,11 +9899,9 @@ back();
 function gmBackTo(from, search, list, key, gid) {
 if (from === 'gegner') setView('gegner');
 else {
-spSelEnter('list');
+spSelEnter();
 if (search) {
-spSetup();
-SPV.grp = 'spezial';
-spRender();
+spSetup('spezial');
 const b = document.querySelector('[data-spbuild=import]');
 if (b) spBuildOpen(b);
 }
@@ -10396,6 +10397,7 @@ return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene
  ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : fern ? `<p class="hint" id="prStand" role="status">${esc(prFern())}</p>` : ''}`;
 }
 const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
+PR_ZEIT = ['off', '5+3', '10+5', '15+10'],
 prNach = (L, x) => L[(L.indexOf(x) + 1) % L.length];
 const prKreis = (id, attr, name, bild) =>
 `<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`,
@@ -10416,7 +10418,7 @@ return (
 prFarbe() +
 prKreis(
 'prUhr',
-spStep(c.id) ? 'disabled' : `data-sptc="${prNach(['off', '5+3', '10+5', '15+10'], uhr)}"`,
+spStep(c.id) ? 'disabled' : `data-sptc="${prNach(PR_ZEIT, uhr)}"`,
 stT(['Bedenkzeit', 'Time control']) + ': ' + (ohne ? spTcTx(uhr) : spTcHint(uhr)),
 ohne ? icon('clock') : `<span class="krZeit">${esc(uhr)}</span>`,
 )
@@ -11307,8 +11309,8 @@ if (prSeq === seq) prKey = SPV.ask = null;
 if (row)
 setTimeout(() => {
 if (document.activeElement === document.body || document.activeElement?.closest('#cpw'))
-$('spsetup')
-.querySelector(`[data-spc="${CSS.escape(row)}"]`)
+spSeite()
+?.querySelector(`[data-spc="${CSS.escape(row)}"]`)
 ?.focus({ preventScroll: true });
 }, 0);
 },
@@ -11408,10 +11410,8 @@ openEditor(D.c.id);
 return;
 }
 goTab('spielen');
-spSelEnter('list');
-spSetup();
-SPV.grp = 'spezial';
-spRender();
+spSelEnter();
+spSetup('spezial');
 const open = document.querySelector('[data-spbuild=import]');
 if (!open) return;
 spBuildOpen(open);
@@ -11451,7 +11451,7 @@ return;
 if (k === 'play' && rvAsks(D.c.id)) return rvAsk(D.c.id);
 close();
 try {
-closePicker();
+spSeiteZu();
 } catch (e) {
 stErr(e);
 }
@@ -11490,11 +11490,7 @@ else prShow(D.key, 'games', 'games');
 return;
 }
 w.__close();
-try {
-closePicker();
-} catch (e) {
-stErr(e);
-}
+spSeiteZu();
 if (k === 'build') {
 makeBot(D.c?.plat ? D.c.site : 'chesscom', D.c?.plat ? D.n : D.acc);
 return;
@@ -15613,7 +15609,7 @@ zug = frei && PR.data && PR.g.history().length,
 lernen = trRaw('Lernen') + ' · ' + trRaw('Üben');
 return [
 { k: 'profil', bild: c, t: T('pr.title') + ' · ' + c.n, f: () => cpOpen(c.id) },
-{ k: 'wahl', ic: 'user', t: trRaw('Gegner wechseln'), f: () => openPicker('gegner') },
+{ k: 'wahl', ic: 'user', t: trRaw('Gegner wechseln'), f: () => spSetup('', 'ueben') },
 { k: 'spiel', ic: 'swords', t: trRaw('Spielen'), f: () => newBotGame(c) },
 frei && !CO.on && { k: 'frage', ic: 'message', t: trRaw('Trainer fragen'), f: () => coChat() },
 !frei && {

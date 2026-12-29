@@ -6,7 +6,7 @@ const {pick}=require('./gruppen.cjs'),zugang=require('./zugang.cjs')
 // node tests/design-browser.cjs [Ordner] [--teil 2/4]
 const args=process.argv.slice(2),at=args.indexOf('--teil'),part=at<0?null:args.splice(at,2)[1]??'fehlt'
 const out=path.resolve(args[0]||'design-report')
-const views={heute:'#tdLos',training:'#trPick',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#splisth',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#tvDevelopment .tvNeedWhy',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepa',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepa',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdLos',training:'#trPick',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#spsetup .sprow',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#tvDevelopment .tvNeedWhy',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepa',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepa',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -245,10 +245,10 @@ async function capture(browser,width,height,theme){
      const talk=document.querySelector('a.mtchatx');if(talk){const r=talk.getBoundingClientRect();if(talk.textContent.trim()||!talk.querySelector('.ic')||!talk.ariaLabel||!talk.title||r.width<43.5||r.height<43.5)problems.push('Weg zu Talk ist kein benanntes Zeichen')}
      const li=[...document.querySelectorAll('#mtmsgs>li:not(.mtnone)')],lage=e=>{const a=e.querySelector('.tchAv').getBoundingClientRect(),t=e.querySelector('.cotx,.obtx').getBoundingClientRect();return a.width<30?'':a.right<=t.left?'links':a.left>=t.right?'rechts':''}
      if(!li.length||li.some(e=>lage(e)!==(e.classList.contains('me')?'rechts':'links'))||document.querySelector('#mtchatf').getBoundingClientRect().top<document.querySelector('#mtmsgs').getBoundingClientRect().bottom)problems.push('Chat mit Freunden: Gegner links, du rechts, Eingabe darunter')
-     {const plus=document.querySelector('#krSpiele [data-kr=neu]'),box=$('so-friends');if(!plus?.title||visible(box))problems.push('„Neue Partie“ gehört hinter das Pluszeichen');plus?.click();if(!visible(box)||!visible($('mtq'))||visible(document.querySelector('#mtmsgs')))problems.push('Pluszeichen öffnet „Neue Partie“ nicht');document.querySelector('#krSuche .krZu').click();if(visible(box)||visible($('krSuche')))problems.push('✕ schließt die Suche nicht');document.querySelector('#mtchatt').click()}
+     {const plus=document.querySelector('#krSpiele [data-kr=neu]'),box=()=>document.querySelector('#spsetup #so-friends');if(!plus?.title||box())problems.push('„Neue Partie“ gehört hinter das Pluszeichen');plus?.click();if(!visible(box())||!visible($('mtq'))||visible(document.querySelector('#mtmsgs')))problems.push('Pluszeichen öffnet „Neue Partie“ nicht');document.querySelector('#spsetup .pgBack').click();if(visible(box())||!visible(document.querySelector('#board')))problems.push('Zurück führt nicht ans Brett');if(!visible(document.querySelector('#mtmsgs')))document.querySelector('#mtchatt').click()}
      const chat=document.querySelector('#mtchat');document.querySelector('#mtchatzu').click();if(!chat.classList.contains('mtClosed')||visible(document.querySelector('#mtmsgs')))problems.push('✕ schließt den Chat nicht');document.querySelector('#mtchatt').click();if(chat.classList.contains('mtClosed'))problems.push('Chat öffnet nicht wieder');window.scrollTo(0,0)
     }
-    const controls='.mtBar>button,#tvDevelopment .tvPart>summary,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.prActs .btn,.splist .seg button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='.mtBar>button,#tvDevelopment .tvPart>summary,#playrow button,#spback,.spbtns .btn,.sprow,.prActs .btn,.splist .seg button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -327,9 +327,9 @@ async function capture(browser,width,height,theme){
      if(visible(document.querySelector('#board'))||visible(document.querySelector('#playrow'))||visible(document.querySelector('#spcrumb')))problems.push('Brett in der Spielauswahl')
      if(!document.querySelector('#sw [data-v="spielen"].on'))problems.push('Spielauswahl außerhalb von Spielen')
      const host=visible(document.querySelector('#spsetup'))?document.querySelector('#spsetup'):document.querySelector('#scur')
-     // „Alle Bots“ ist nur eine Liste, der Start steht auf der Karte des Gegners.
+     // „Gegner“ ist nur eine Auswahl, der Start steht auf der Karte des Gegners.
      if([...host.querySelectorAll('.btn.pri')].filter(visible).length!==(host.id==='spsetup'?0:1))problems.push('Spielauswahl mit falscher Zahl an Hauptaktionen')
-     for(const el of document.querySelectorAll('#spielbox .sprow,#scur .ocur'))if(visible(el)&&el.scrollWidth>el.clientWidth+1)problems.push('Spielzeile überläuft')
+     for(const el of document.querySelectorAll('#spsetup .sprow,#scur .ocur'))if(visible(el)&&el.scrollWidth>el.clientWidth+1)problems.push('Spielzeile überläuft')
      const pri=[...host.querySelectorAll('.btn.pri')].find(visible)
      if(pri&&innerWidth<=400&&!visible(document.querySelector('#spsetup'))&&pri.getBoundingClientRect().bottom>innerHeight)problems.push('Hauptaktion nicht ohne Scrollen erreichbar')
     }
@@ -460,7 +460,7 @@ async function capture(browser,width,height,theme){
     const parts=await page.locator('#tvDevelopment .tvPart').evaluateAll(e=>e.map(x=>x.dataset.part).join())
     if(!/^(skills,)?(gains,)?need$/.test(parts))issues.push('Reihenfolge im Profil: '+parts)
    }
-   if(tab==='spimport'){const r=await page.evaluate(()=>{const rows=[...document.querySelectorAll('#spsetup .tbox > *')].map(e=>e.dataset.spbuild||e.dataset.spbot||e.dataset.spc)
+   if(tab==='spimport'){const r=await page.evaluate(()=>{const rows=[...document.querySelectorAll('#spsetup .spG > *')].map(e=>e.dataset.spbuild||e.dataset.spbot||e.dataset.spc)
      if(rows.slice(0,2).join()!=='import,create')return'Aktionen oben';if(!['9002','9003','9004'].every(id=>rows.indexOf(id)>=2&&rows.indexOf(id)<5))return'Aufträge direkt unter den Aktionen'
      if(document.querySelectorAll('[data-spc="b9001"]').length!==1)return'fertiger Gegner genau einmal';const b=document.querySelector('[data-spretry]').getBoundingClientRect();if(b.height<40||b.right>innerWidth+1)return'Wiederholen-Schaltfläche'
      if(document.querySelectorAll('#spsetup .btn.pri').length)return'Hauptaktion in der Liste';return''});if(r)issues.push('Spezial: '+r)}
@@ -516,9 +516,9 @@ async function capture(browser,width,height,theme){
     for(const w of width<600?[320,390,430]:[width]){
      await page.setViewportSize({width:w,height})
      const bad=await page.evaluate(()=>{
-      const tiles=[...document.querySelectorAll('#trRules :is([data-td=lpStart],[data-td=classRule],[data-td=free-study]),#trPhases [data-td^=free-],#trGames [data-td]')]
+      const tiles=[...document.querySelectorAll('#trRules :is([data-td=lpStart],[data-td=free-study]),#trPhases [data-td^=free-],#trGames [data-td]')]
       const defects=[]
-      if(tiles.length!==7)defects.push('Kacheln '+tiles.length)
+      if(tiles.length!==6)defects.push('Kacheln '+tiles.length)
       for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
       if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
       // Alle sieben stehen fest da, keine ist nur durch Wischen erreichbar

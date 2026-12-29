@@ -8,16 +8,16 @@ const RULES=[
  // Heute: Meldung und Nummer ihres Befehls (tdRow)
  [/^(game|match-\d+):0$/,'brett'],[/^(daily:0|game:1|train:1|news:1)$/,'zeichen'],[/^(episode|rival|week):0$/,'portrait'],[/^(trip:[01]|news:0|nar-.*:0)$/,'szene'],
  [/^(match-|game$|resume$|vg-(n|p|pp|q|r)$|g\d|pg)/,'brett'],
- [/^(task-opening|line-|advice-line|study-retry|study-game|trip-(?![1-6]$)|free-study|lw\d|lws-(open|tac)|train-tac|open$|end$)/,'ausschnitt'],
+ [/^(task-opening|line-|advice-line|study-retry|study-game|trip-(?![1-6]$)|free-study|lpStart|free-endspiel|lw\d|lws-(open|tac)|train-tac|open$|end$)/,'ausschnitt'],
  [/^(bauern|bs-|lws-plan)/,'bauern'],
  [/^(inbox|study-(take|hold|mate)$|end-|trip-[1-6]$|clock|train-end|lws-end|task-end)/,'puzzle'],
  [/^(free-own|train-own|mist-|gr-|pick-free-own)/,'kraft'],
- [/^(free-(endspiel|gegner)|lernpfad|lpStart|lpProbe|classRule|moves-gm|speed|daily|week|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
- [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|lpStart-due|course-n|g-(alone|elo|foes|skills|games|story))$/,'zahl'],
+ [/^(free-gegner|lernpfad|lpProbe|moves-gm|speed|daily|week|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
+ [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|course-n|g-(alone|elo|foes|skills|games|story))$/,'zahl'],
  [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch|suche|reise|frieden|wache)$/,'ziel'],
  [/^(rival|episode|ep-|bot-|co-|coach|dev|vg-learn|mini-|calendar$)/,'portrait'],
  [/^friend-/,'buchstabe'],
- [/^(nar-|ev-|soon-|ch-|chp$|diary|more$)/,'szene']
+ [/^(nar-|ev-|soon-|ch-|chp$|diary|more$|next$)/,'szene']
 ]
 const SIGN={}
 module.exports=async function tiles(browser,out){
@@ -61,13 +61,13 @@ async function one(browser,out,width,height,theme){
   await p.evaluate(()=>goTab('held'));await p.locator('#jrSide').waitFor();await p.locator('#hview .tdCard .tdArt').first().waitFor();await grab('Reise','#hview .tdCard');await gleich('Reise','#hview .tdCard')
   await p.evaluate(()=>goTab('trainer'));await p.locator('#prMine .tdCard').first().waitFor();await p.waitForTimeout(700);await grab('Profil','#tview .tdCard');await gleich('Profil','#tview .tdCard');await shot('profil')
   assert.equal(masse.size,1,'Trainieren, Spielen, Reise und Profil haben dieselbe Kachel bei '+width+': '+[...masse])
-  // 1 · Bildart je Kachel. lws nennt die Schritte beim Namen, fällige Lernkarten zeigen ihre Anzahl.
+  // 1 · Bildart je Kachel. lws nennt die Schritte beim Namen.
   const step=['open','tac','plan','end'],wrong=[]
   for(const x of seen){
    let id=String(x.id).replace(/^pick-/,'');if(/^lws-\d/.test(id))id='lws-'+step[+id.slice(4)];if(/^task-/.test(id)&&!/^task-(opening|end)/.test(id))continue
    // „Als Nächstes“ im Profil trägt das Bild seiner Aufgabe, wie auf „Heute“.
    if(id==='train-next'||id==='train:0')continue
-   if(id==='lpStart'&&x.art==='zahl')id='lpStart-due';if(id==='course'&&x.art==='zahl')id='course-n';if(x.ort==='Profil'&&/^(g(?!-)|pg|\d)/.test(id))id='game'
+   if(id==='course'&&x.art==='zahl')id='course-n';if(x.ort==='Profil'&&/^(g(?!-)|pg|\d)/.test(id))id='game'
    const want=RULES.find(([re])=>re.test(id))?.[1];if(want!==x.art)wrong.push(`${x.ort}: ${x.t} (${x.id}) ist ${x.art}, nicht ${want||'geregelt'}`)
   }
   assert.deepEqual(wrong,[]);assert.ok(seen.length>=70,'Zu wenige Kacheln gefunden: '+seen.length)

@@ -108,6 +108,7 @@ function prHead(D) {
 }
 // Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt: zwei Kreise, jeder Tipp schaltet weiter, darunter der Stand in einer Zeile (René, 27.12.2026).
 const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
+  PR_ZEIT = ['off', '5+3', '10+5', '15+10'],
   prNach = (L, x) => L[(L.indexOf(x) + 1) % L.length];
 const prKreis = (id, attr, name, bild) =>
     `<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`,
@@ -130,7 +131,7 @@ function prWahl(c) {
     // In der Reise steht die Bedenkzeit fest.
     prKreis(
       'prUhr',
-      spStep(c.id) ? 'disabled' : `data-sptc="${prNach(['off', '5+3', '10+5', '15+10'], uhr)}"`,
+      spStep(c.id) ? 'disabled' : `data-sptc="${prNach(PR_ZEIT, uhr)}"`,
       stT(['Bedenkzeit', 'Time control']) + ': ' + (ohne ? spTcTx(uhr) : spTcHint(uhr)),
       ohne ? icon('clock') : `<span class="krZeit">${esc(uhr)}</span>`,
     )
@@ -1050,8 +1051,8 @@ function cpOpen(key, tab = 'over', from = null) {
       if (row)
         setTimeout(() => {
           if (document.activeElement === document.body || document.activeElement?.closest('#cpw'))
-            $('spsetup')
-              .querySelector(`[data-spc="${CSS.escape(row)}"]`)
+            spSeite()
+              ?.querySelector(`[data-spc="${CSS.escape(row)}"]`)
               ?.focus({ preventScroll: true });
         }, 0);
     },
@@ -1153,10 +1154,8 @@ function prBind(w, D, B) {
       return;
     }
     goTab('spielen');
-    spSelEnter('list');
-    spSetup();
-    SPV.grp = 'spezial';
-    spRender();
+    spSelEnter();
+    spSetup('spezial');
     const open = document.querySelector('[data-spbuild=import]');
     if (!open) return;
     spBuildOpen(open);
@@ -1198,7 +1197,7 @@ function prBind(w, D, B) {
     if (k === 'play' && rvAsks(D.c.id)) return rvAsk(D.c.id);
     close();
     try {
-      closePicker();
+      spSeiteZu();
     } catch (e) {
       stErr(e);
     }
@@ -1240,11 +1239,7 @@ function prTrain(D, k, w) {
     return;
   }
   w.__close();
-  try {
-    closePicker();
-  } catch (e) {
-    stErr(e);
-  }
+  spSeiteZu();
   if (k === 'build') {
     makeBot(D.c?.plat ? D.c.site : 'chesscom', D.c?.plat ? D.n : D.acc);
     return;

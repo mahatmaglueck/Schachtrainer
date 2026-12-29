@@ -363,11 +363,11 @@ function saveEditor() {
   if (isCustom) o.custom = true;
   CUST[id] = o;
   saveCust();
-  const select = $('ced').__done && view === 'spiel' && SPV.d && SPV.grp === 'spezial';
+  const select = $('ced').__done && !!spSeite() && SPV.grp === 'spezial';
   closeEditor();
-  renderChars();
+  spRender();
   if (select)
-    $('spsetup')
+    spSeite()
       .querySelector('[data-spc="' + id + '"]')
       ?.focus();
   if (view == 'gegner') {
