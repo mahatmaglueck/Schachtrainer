@@ -816,8 +816,9 @@ async function gmOpen(gid, pid) {
       back: () => gmBackTo(from, search, list, key, gid),
       ready: () => {
         say('');
-        $('cpw').__close();
-        if (search) dialog.__close();
+        // Unter der Karte können Gegnerseite und Suche warten. Am Brett ist alles zu.
+        pgClear();
+        if (search && dialog.__done) dialog.__close();
       },
     });
   } catch (e) {
@@ -914,11 +915,9 @@ function gmLeave() {
 function gmBackTo(from, search, list, key, gid) {
   if (from === 'gegner') setView('gegner');
   else {
-    spSelEnter('list');
+    spSelEnter();
     if (search) {
-      spSetup();
-      SPV.grp = 'spezial';
-      spRender();
+      spSetup('spezial');
       const b = document.querySelector('[data-spbuild=import]');
       if (b) spBuildOpen(b);
     }

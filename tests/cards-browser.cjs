@@ -29,7 +29,7 @@ module.exports=async function cards(browser){
   await p.keyboard.press('Escape');assert(await p.locator('#tdLos').isVisible());await p.locator('#sw [data-v="train"]').click();await all();assert.equal(await p.locator('#lpProbe,[data-td=lpProbe]').count(),await p.evaluate(()=>+!tdProbeHeute()),'Die Lernprobe startet an genau einer Stelle')
   for(const width of [320,390,430,1280]){
    await p.setViewportSize({width,height:844})
-   for(const selector of [...['lpStart','classRule','free-study','lernpfad','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
+   for(const selector of [...['lpStart','free-study','lernpfad','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
     const el=p.locator(selector)
     assert(await el.isVisible(),selector)
     assert(await el.evaluate(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1),selector+' passt bei '+width)
@@ -48,7 +48,8 @@ module.exports=async function cards(browser){
   await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
   assert.equal(await p.evaluate(()=>lpLoad().minutes),0)
   await p.locator('#trainingBack').click()
-  await all();await p.locator('[data-td=classRule]').click()
+  // Jede zweite freie Karte ist ein Grundsatz. Die Kachel zeigt schon seine Stellung
+  await all();assert.equal(await p.locator('[data-td=lpStart] small').innerText(),await p.evaluate(()=>{const t=T('lp.rule'+lessonRule());return trPasst(t)?t:T('class.rule')}));await p.locator('[data-td=lpStart]').click()
   // Beim ersten Mal zeigt der Trainer ein Beispiel, danach ist man selbst dran.
   await p.waitForFunction(()=>TC.p?.lp?.demo&&TC.done);await p.evaluate(()=>tacB())
   await p.waitForFunction(()=>TC.p?.lp?.rule!=null&&TC.state==='try'&&!TC.busy)
@@ -162,7 +163,7 @@ module.exports=async function cards(browser){
    await p.mouse.click(box.x+((flipped?7-x:x)+.5)*box.width/8,box.y+((flipped?7-y:y)+.5)*box.height/8)
   }
   const ready=id=>p.waitForFunction(id=>TC.state==='try'&&TC.p?.id===id,id)
-  await p.evaluate(()=>{const s=lpLoad();s.turn=0;lpStore(s)})
+  await p.evaluate(()=>{const s=lpLoad();s.turn=0;s.mix=0;lpStore(s);goTab('heute');goTab('train')})
   await all();await p.locator('[data-td=lpStart]').click()
   await ready('strategie-01a')
   assert.equal(await p.locator('#otitle').textContent(),'Der isolierte Bauer')

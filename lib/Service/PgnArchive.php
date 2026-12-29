@@ -21,7 +21,7 @@ final class PgnArchive {
 			$name = preg_replace('/[^\p{L}\p{N} _.-]+/u', '', (string)$row[$side]);
 			$names[] = mb_substr(trim($name ?? '', ' .'), 0, 22) ?: '–';
 		}
-		return ($row['source'] === 'trainer' ? 'Partien/' : 'Importe/') . $date . ' ' . implode(' – ', $names) . ' (' . (int)$row['id'] . ').pgn';
+		return (in_array($row['source'], ['trainer', 'duo'], true) ? 'Partien/' : 'Importe/') . $date . ' ' . implode(' – ', $names) . ' (' . (int)$row['id'] . ').pgn';
 	}
 
 	private static function stamp(int $ts, ?\DateTimeZone $zone): string {

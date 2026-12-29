@@ -50,17 +50,15 @@ function krPaint() {
       : '') + bgKnopf(),
   );
   krSetzen($('krVornZ'), bgKnopf());
-  // Partie gegen Freunde: „Neue Partie“ und deine anderen Partien stecken hinter dem Pluszeichen (mtNeu).
+  // Partie gegen Freunde: „Neue Partie“ öffnet dieselbe Seite wie „Freund herausfordern“ (spSetup).
   const freund = mode === 'match',
     neu = T('mt.new');
-  $('so-friends').classList.toggle('mtZu', freund && !MT.neu);
-  $('krSuche').classList.toggle('hide', !freund || !MT.neu);
   krSetzen(
     $('krSpiele'),
     c
       ? krPartien(c).join('')
       : freund
-        ? `<button type="button" class="kr" data-kr="neu" aria-expanded="${!!MT.neu}" aria-controls="so-friends" aria-label="${esc(neu)}" title="${esc(neu)}">${icon('plus')}</button>`
+        ? `<button type="button" class="kr" data-kr="neu" aria-label="${esc(neu)}" title="${esc(neu)}">${icon('plus')}</button>`
         : '',
   );
 }
@@ -77,7 +75,8 @@ function krWahlFokus() {
   document.querySelector('.krWahl:not(.hide)>button:not(:disabled,.hide)')?.focus({ preventScroll: true });
 }
 function krWahlZu() {
-  mtPanel('');
+  if (mode === 'duo') zzWahl(false);
+  else mtPanel('');
   krFokus($('prepa'));
 }
 $('spKreise').addEventListener('keydown', e => {
@@ -91,7 +90,7 @@ $('spKreise').onclick = e => {
   const k = (e.target.closest('[data-kr]') || e.target.closest('.krPaar')?.firstElementChild)?.dataset.kr;
   // Derselbe Schalter wie bisher: an → aus, aus → Trainer wählen.
   if (k === 'co') return $('coon').click();
-  if (k === 'neu') return mtNeu();
+  if (k === 'neu') return spSetup('freunde');
   if (ksTipp(k, e.target.closest('button'))) return;
   if (!+k) return;
   pvAnalyse(+k);

@@ -1,0 +1,88 @@
+<?php
+declare(strict_types=1);
+
+// Gemeinsam üben über Nextcloud: einladen, zusagen, abwechselnd ziehen, Pause, nächste Stufe. Vor allem: Fehler und Tipps der anderen Person verrät der Server nie.
+namespace OCP {
+	class IUserSession { public function __construct(private ?string $uid) {} public function getUser() { return $this->uid === null ? null : new \Mensch($this->uid); } }
+	class IUserManager { public array $off = []; public array $gone = [];
+		public function get(string $uid) { return $uid === '' || in_array($uid, $this->gone, true) ? null : new \Mensch($uid, !in_array($uid, $this->off, true)); } }
+	class IGroupManager { public array $of = []; public function getUserGroupIds($u): array { return $this->of[$u->getUID()] ?? []; } }
+}
+namespace {
+	class Mensch {
+		public function __construct(private string $uid, private bool $on = true) {}
+		public function getUID(): string { return $this->uid; }
+		public function getDisplayName(): string { return ucfirst($this->uid); }
+		public function isEnabled(): bool { return $this->on; }
+	}
+	require __DIR__ . '/nextcloud-stubs.php';
+	require __DIR__ . '/db-stubs.php';
+	foreach (['PgnPosition', 'MatchRules', 'Tasks', 'Reach', 'Pairs'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
+	require __DIR__ . '/../lib/Controller/PairController.php';
+	use OCA\Schachtrainer\Service\Pairs;
+	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Gemeinsam üben: ' . $what); } }
+	$db = new OCP\IDBConnection();
+	$db->pdo->exec("CREATE TABLE st_pairs (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uid TEXT, other_uid TEXT, side TEXT, line TEXT, half INTEGER, stage TEXT, status TEXT, moves TEXT, owner_note TEXT, other_note TEXT, run INTEGER, rev INTEGER, since INTEGER, updated INTEGER)");
+	$users = new OCP\IUserManager(); $nc = new OCP\IGroupManager();
+	$conf = new class extends OCP\IConfig { public string $nur = 'no'; public function getAppValue(string $a, string $k, string $d = ''): string { return $k === 'shareapi_only_share_with_group_members' ? $this->nur : $d; } };
+	$pairs = new Pairs($db, $users, $nc, $conf);
+	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\PairController(new OCP\IRequest(), new OCP\IUserSession($uid), $pairs);
+	$zahl = fn (): int => (int)$db->pdo->query('SELECT COUNT(*) FROM st_pairs')->fetchColumn();
+	$note = fn (array $x): array => json_decode(json_encode($x['note']), true);
+	$linie = 'e4|Italienisch (Giuoco Piano)'; $U = ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5'];
+
+	// Einladen: nur mit sinnvollen Angaben und nur, wen man auch sonst einladen dürfte
+	foreach ([['ada', $linie, 6, 'see', 'w'], ['', $linie, 6, 'see', 'w'], ['ben', 'ohne Strich', 6, 'see', 'w'], ['ben', "e4|x\n", 6, 'see', 'w'], ['ben', 'e4|' . str_repeat('x', 111), 6, 'see', 'w'], ['ben', $linie, 1, 'see', 'w'], ['ben', $linie, 41, 'see', 'w'], ['ben', $linie, 6, 'free', 'w'], ['ben', $linie, 6, 'see', 'x']] as $x) {
+		check($als('ada')->create(...$x)->status === 400, 'ungültig: ' . substr(json_encode($x), 0, 80));
+	}
+	check($als(null)->create('ben', $linie, 6, 'see', 'w')->status === 400 && $als(null)->index()->data['pairs'] === [], 'ohne Konto');
+	$users->gone = ['ben']; check($als('ada')->create('ben', $linie, 6, 'see', 'w')->status === 400, 'gibt es nicht'); $users->gone = []; $users->off = ['ben']; check($als('ada')->create('ben', $linie, 6, 'see', 'w')->status === 400, 'gesperrt'); $users->off = [];
+	$conf->nur = 'yes'; $nc->of = ['ada' => ['x'], 'ben' => ['y'], 'cem' => ['x']]; check($als('ada')->create('ben', $linie, 6, 'see', 'w')->status === 400 && $als('ada')->create('cem', $linie, 6, 'see', 'w')->status === 200, 'nur innerhalb der Gruppe'); $conf->nur = 'no';
+	check($als('ada')->end(1)->status === 200 && $zahl() === 0, 'zurückgezogen');
+
+	$x = $als('ada')->create('ben', $linie, 6, 'guide', 'w')->data; $id = $x['id'];
+	check([$x['status'], $x['own'], $x['my'], $x['turn'], $x['with'], $x['moves'], $x['stage'], $x['half']] === ['ask', true, 'w', false, ['uid' => 'ben', 'name' => 'Ben'], [], 'guide', 6], 'eingeladen: ' . json_encode($x));
+	$b = $als('ben')->index()->data['pairs']; check(count($b) === 1 && [$b[0]['own'], $b[0]['my'], $b[0]['with']['name'], $b[0]['line']] === [false, 'b', 'Ada', $linie], 'Ben sieht sie');
+	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1) => $als($u)->move($id, $m, $run, $n, $nt);
+	check($zug('ada', 'e2e4', 0)->status === 409, 'vor der Zusage zieht niemand');
+	// Fremde sehen und ändern nichts, und niemand sagt für sich selbst zu.
+	foreach (['cem', null] as $f) { $k = $als($f); check([$k->look($id)->status, $k->answer($id, true)->status, $k->move($id, 'e2e4', 1, 0)->status, $k->remember($id, 1)->status, $k->next($id, 'see', false, 1)->status, $k->end($id)->status] === [404, 404, 404, 404, 404, 404], 'Fremde'); }
+	check($als('ada')->answer($id, true)->status === 404 && $als('ben')->answer($id, true)->data['status'] === 'on', 'nur Ben sagt zu');
+
+	// Wer nicht dran ist, zieht nicht. Unerlaubtes und Veraltetes gilt nicht.
+	foreach ([['ben', 'e2e4', 0], ['ada', 'e2e5', 0], ['ada', 'quatsch', 0], ['ada', 'e2e4', 1], ['ada', 'e2e4', 0, [], 2]] as $z) { check($zug(...$z)->status === 409, 'geht nicht: ' . json_encode($z)); }
+	// Ada verzieht sich und schaut nach. Ben erfährt davon nichts, in keinem Feld und auch nicht am Zähler.
+	$vor = json_encode($als('ben')->look($id)->data);
+	check($als('ada')->remember($id, 1, ['f' => ['0' => 2, '1' => 5, '99' => 1, 'x' => 1], 't' => [0, 1, 'y']])->status === 200, 'gemerkt');
+	check($note($als('ada')->look($id)->data) === ['f' => ['0' => 2], 't' => [0]], 'nur an eigenen Zügen: ' . json_encode($als('ada')->look($id)->data));
+	check(json_encode($als('ben')->look($id)->data) === $vor && json_encode($als('ben')->index()->data['pairs'][0]) === $vor, 'Ben merkt nichts');
+	$x = $zug('ada', 'e2e4', 0, ['f' => ['0' => 2], 't' => [0]])->data; check([$x['moves'], $x['turn'], $note($x)] === [['e2e4'], false, ['f' => ['0' => 2], 't' => [0]]], 'erster Zug');
+	$x = $als('ben')->look($id)->data; check([$x['moves'], $x['turn'], $note($x)] === [['e2e4'], true, []], 'Ben sieht den Zug, sonst nichts: ' . json_encode($x));
+	check($als('ada')->next($id, 'recall', false, $x['rev'])->status === 409, 'mittendrin geht es nicht weiter');
+	$x = $zug('ben', 'e7e5', 1, ['f' => ['1' => 1], 't' => []])->data; check($note($x) === ['f' => ['1' => 1], 't' => []] && $note($als('ada')->look($id)->data)['f'] === ['0' => 2], 'jeder nur das Eigene');
+	foreach (array_slice($U, 2, null, true) as $n => $u) { check($zug($n % 2 ? 'ben' : 'ada', $u, $n)->status === 200, 'Zug ' . $n); }
+	$x = $als('ada')->look($id)->data; check($x['moves'] === $U && !$x['turn'] && $zug('ada', 'd2d3', 6)->status === 409, 'am Ende der Variante ist Schluss');
+
+	// Weiter geht es für beide zugleich. Drücken beide, gilt nur eines.
+	$rev = $x['rev']; $x = $als('ben')->next($id, 'recall', true, $rev)->data;
+	check([$x['stage'], $x['moves'], $x['run'], $x['my'], $x['turn'], $note($x)] === ['recall', [], 2, 'w', true, []], 'getauscht: ' . json_encode($x)); check($als('ada')->next($id, 'see', false, $rev)->status === 409 && $als('ada')->remember($id, 1, ['f' => ['0' => 1]])->status === 404, 'zu spät');
+	foreach ($U as $n => $u) { check($zug($n % 2 ? 'ada' : 'ben', $u, $n, [], 2)->status === 200, 'zweiter Durchgang'); }
+	// Weiterspielen ab der Stellung, bis die Partie zu Ende ist
+	$x = $als('ada')->next($id, 'free', false, $als('ada')->look($id)->data['rev'])->data; check([$x['stage'], count($x['moves']), $x['run']] === ['free', 6, 2] && $als('ada')->next($id, 'free', false, $x['rev'])->status === 409, 'frei');
+	foreach (['e1g1', 'd8h4', 'a2a3', 'h4f2'] as $i => $u) { if ($i < 3) { check($zug($i % 2 ? 'ada' : 'ben', $u, 6 + $i, [], 2)->status === 200, 'freier Zug ' . $u); } }
+	check($als('ben')->remember($id, 2, ['f' => ['0' => 1]])->status === 404, 'in der freien Partie gibt es nichts zu merken');
+	$x = $als('ada')->next($id, 'see', false, $als('ada')->look($id)->data['rev'])->data; check([$x['stage'], $x['moves'], $x['run']] === ['see', [], 3], 'von vorn');
+	// Nach einem Matt zieht niemand mehr.
+	$db->pdo->exec("UPDATE st_pairs SET stage = 'free', moves = 'f2f3 e7e5 g2g4 d8h4' WHERE id = $id"); check($zug('ben', 'a2a3', 4, [], 3)->status === 409, 'Matt');
+
+	// Beenden: Es verschwindet bei beiden aus der Liste, wer es offen hat, sieht das Ende.
+	check($als('ben')->end($id)->status === 200 && $als('ada')->index()->data['pairs'] === [] && $als('ada')->look($id)->data['status'] === 'end', 'beendet');
+	// Ablehnen: Nur wer eingeladen hat, sieht es noch, bis er es wegräumt. Eine neue Einladung ersetzt die alte.
+	$n1 = $als('ada')->create('ben', $linie, 6, 'see', 'b')->data['id']; $n2 = $als('ada')->create('ben', $linie, 8, 'see', 'b')->data['id']; check($als('ada')->look($n1)->status === 404 && count($als('ben')->index()->data['pairs']) === 1, 'ersetzt');
+	check($als('ben')->end($n2)->status === 200 && $als('ben')->index()->data['pairs'] === [] && $als('ada')->index()->data['pairs'][0]['status'] === 'no' && $als('ben')->answer($n2, true)->status === 404, 'abgelehnt'); $als('ada')->end($n2); check($als('ada')->index()->data['pairs'] === [], 'weggeräumt');
+	for ($i = 0; $i < Pairs::OPEN; $i++) { check($als('dora')->create('p' . $i, $linie, 6, 'see', 'w')->status === 200, 'Einladung ' . $i); } check($als('dora')->create('zuviel', $linie, 6, 'see', 'w')->status === 400, 'nicht beliebig viele');
+	// Aufräumen: Einladungen nach einem Monat, laufende Übungen erst nach einem halben Jahr
+	$db->pdo->exec('DELETE FROM st_pairs'); $jetzt = time(); $alt = $als('ada')->create('ben', $linie, 6, 'see', 'w')->data['id']; $an = $als('ada')->create('cem', $linie, 6, 'see', 'w')->data['id']; $als('cem')->answer($an, true);
+	$pairs->clean($jetzt); check($zahl() === 2, 'Frisches bleibt'); $pairs->clean($jetzt + 40 * 86400); check($als('ada')->look($alt)->status === 404 && $als('cem')->look($an)->status === 200, 'nach 40 Tagen'); $pairs->clean($jetzt + 200 * 86400); check($zahl() === 0, 'nach 200 Tagen');
+	echo "Gemeinsam üben: Einladung, Züge und Stufen für beide gleich, Fehler und Tipps bleiben bei jedem selbst\n";
+}

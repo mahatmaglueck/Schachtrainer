@@ -23,9 +23,6 @@ function mtMessage(text) {
 }
 function mtToolsReset() {
   MTool = { panel: '' };
-  MT.neu = false;
-  $('so-friends').classList.remove('mtZu');
-  $('krSuche').classList.add('hide');
   for (const id of ['mtTools', 'mtEnde']) {
     $(id).classList.add('hide');
     $(id).replaceChildren();
@@ -93,41 +90,8 @@ function mtToolbar(d) {
   }
   if (!MTool.loading && !MTool.error && !MT.busy && d.rev != null && MTool.loadedPly !== d.uci.length) mtLoad();
 }
-// Immer nur eins offen: Chat, Werkzeug oder „Neue Partie“.
-function mtNeu(auf = !MT.neu) {
-  if (auf && mtHasBar()) mtPanel('');
-  if (auf && TCH.open) {
-    TCH.open = false;
-    tchRender();
-  }
-  MT.neu = auf;
-  MT.q = '';
-  MT.res = [];
-  const f = $('krSuche'),
-    zu = trRaw('Schließen');
-  f.innerHTML = auf
-    ? mtFeld() +
-      `<button type="button" class="btn krZu" aria-label="${esc(zu)}" title="${esc(zu)}">${icon('x')}</button>`
-    : '';
-  mtRender();
-  krPaint();
-  if (!auf) return;
-  mtSuche(f);
-  const weg = () => {
-    mtNeu(false);
-    krFokus(document.querySelector('[data-kr=neu]'));
-  };
-  f.querySelector('.krZu').onclick = weg;
-  f.onkeydown = e => {
-    if (e.key !== 'Escape') return;
-    e.preventDefault();
-    e.stopPropagation();
-    weg();
-  };
-  $('mtq').focus({ preventScroll: true });
-}
+// Immer nur eins offen: Chat oder Werkzeug.
 function mtPanel(panel) {
-  if (MT.neu) mtNeu(false);
   if (panel && TCH.open) {
     TCH.open = false;
     tchRender();

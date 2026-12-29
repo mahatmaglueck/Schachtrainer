@@ -1,0 +1,229 @@
+<?php
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\Service;
+
+use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IConfig;
+use OCP\IDBConnection;
+use OCP\IGroupManager;
+use OCP\IUserManager;
+
+/**
+ * Gemeinsam üben: Zwei Konten lernen dieselbe Eröffnung, jeder am eigenen Gerät und mit seiner Farbe. Es beginnt erst, wenn die andere Person zusagt.
+ * Das ist keine Partie: Es steht nicht in st_matches, zählt für keine Wertung, und nur hier hilft der Trainer. In Partien bleibt er still.
+ * Beide sehen alle Züge. Was jemand falsch gemacht oder nachgesehen hat (note), bekommt nur die Person selbst zurück, sonst niemand.
+ * stage: see, guide, recall, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
+ */
+class Pairs {
+	public const STAGES = ['see', 'guide', 'recall'];
+	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
+	public const OPEN = 20;
+	private const PLIES = 400;
+	/** Wie lange etwas liegen bleibt: Einladungen und Abgelehntes, dann laufende Übungen */
+	private const KEEP = 30 * 86400;
+	private const REST = 180 * 86400;
+
+	public function __construct(private IDBConnection $db, private IUserManager $users, private IGroupManager $groups, private IConfig $config) {
+	}
+
+	/** Einladen. Eine eigene Einladung, auf die dieselbe Person noch nicht geantwortet hat, ist damit ersetzt. */
+	public function create(string $uid, string $to, string $line, int $half, string $stage, string $side, int $now): ?array {
+		if ($uid === '' || $uid === $to || !in_array($stage, self::STAGES, true) || !in_array($side, ['w', 'b'], true) || $half < 2 || $half > 40
+			|| preg_match('/^[^\x00-\x1f|]{1,40}\|[^\x00-\x1f]{1,110}$/Du', $line) !== 1 || !Reach::may($this->users, $this->groups, $this->config, $uid, $to)) {
+			return null;
+		}
+		foreach ($this->fetch(['owner_uid' => $uid, 'other_uid' => $to]) as $r) {
+			if ($r['status'] === 'ask' || $r['status'] === 'no') {
+				$this->drop((int)$r['id']);
+			}
+		}
+		if (count(array_filter($this->fetch(['owner_uid' => $uid]), fn (array $r) => in_array($r['status'], ['ask', 'on'], true))) >= self::OPEN) {
+			return null;
+		}
+		$q = $this->db->getQueryBuilder();
+		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
+			'stage' => $stage, 'status' => 'ask', 'moves' => '', 'owner_note' => '', 'other_note' => '', 'run' => 1, 'rev' => 1, 'since' => $now, 'updated' => $now]));
+		$q->executeStatement();
+		return $this->look($uid, (int)$q->getLastInsertId());
+	}
+
+	/** Einladungen und laufende Übungen, das Neueste zuerst. Eine abgelehnte sieht nur noch, wer eingeladen hat. */
+	public function mine(string $uid): array {
+		if ($uid === '') {
+			return [];
+		}
+		$rows = array_filter([...$this->fetch(['owner_uid' => $uid]), ...$this->fetch(['other_uid' => $uid])],
+			fn (array $r) => in_array($r['status'], ['ask', 'on'], true) || ($r['status'] === 'no' && $r['owner_uid'] === $uid));
+		usort($rows, fn (array $a, array $b) => [(int)$b['updated'], (int)$b['id']] <=> [(int)$a['updated'], (int)$a['id']]);
+		return array_map(fn (array $r) => $this->view($r, $uid), $rows);
+	}
+
+	public function look(string $uid, int $id): ?array {
+		$r = $this->row($uid, $id);
+		return $r ? $this->view($r, $uid) : null;
+	}
+
+	/** Zusagen oder ablehnen */
+	public function answer(string $uid, int $id, bool $join, int $now): ?array {
+		$r = $this->row($uid, $id);
+		if (!$r || $r['other_uid'] !== $uid || !in_array($r['status'], ['ask', 'on'], true)) {
+			return null;
+		}
+		if ($r['status'] === 'ask') {
+			$this->change($r, ['status' => $join ? 'on' : 'no', 'updated' => $now]);
+		}
+		return $this->look($uid, $id);
+	}
+
+	/** Ein Zug. Er zählt nur, wenn man dran ist und beide denselben Stand haben. note: was die Person dabei gebraucht hat */
+	public function move(string $uid, int $id, string $move, int $run, int $n, array $note, int $now): ?array {
+		$r = $this->row($uid, $id);
+		if (!$r) {
+			return null;
+		}
+		$moves = $this->moves($r);
+		$free = $r['stage'] === 'free';
+		if ($r['status'] !== 'on' || $run !== (int)$r['run'] || $n !== count($moves) || !$this->turn($r, $uid, $n) || (!$free && $n >= (int)$r['half']) || $n >= self::PLIES
+			|| preg_match('/^' . Tasks::MOVE . '$/D', $move) !== 1 || ($free && MatchRules::play($moves)['end'])) {
+			throw new \DomainException('Der Zug passt nicht mehr');
+		}
+		$moves[] = $move;
+		MatchRules::play($moves);
+		$this->change($r, ['moves' => implode(' ', $moves), 'updated' => $now] + ($free ? [] : [$this->own($r, $uid) => $this->note($r, $uid, $note)]));
+		return $this->look($uid, $id);
+	}
+
+	/** Ein falscher Zug oder ein Tipp, bevor der richtige Zug da ist. Die andere Person merkt davon nichts, auch nicht am Stand. */
+	public function remember(string $uid, int $id, int $run, array $note): bool {
+		$r = $this->row($uid, $id);
+		if (!$r || $r['status'] !== 'on' || $r['stage'] === 'free' || $run !== (int)$r['run']) {
+			return false;
+		}
+		$q = $this->db->getQueryBuilder();
+		$q->update('st_pairs')->set($this->own($r, $uid), $this->param($q, $this->note($r, $uid, $note)));
+		return $this->only($q, ['id' => $id, 'run' => $run])->executeStatement() === 1;
+	}
+
+	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. free: ab hier weiterspielen */
+	public function next(string $uid, int $id, string $stage, bool $swap, int $rev, int $now): ?array {
+		$r = $this->row($uid, $id);
+		if (!$r) {
+			return null;
+		}
+		$free = $stage === 'free';
+		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || (!$free && !in_array($stage, self::STAGES, true))
+			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < (int)$r['half'])) {
+			throw new \DomainException('Die Übung ist schon weiter');
+		}
+		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($free ? [] : ['moves' => '', 'owner_note' => '', 'other_note' => '', 'run' => (int)$r['run'] + 1,
+			'side' => $swap ? ($r['side'] === 'w' ? 'b' : 'w') : $r['side']]));
+		return $this->look($uid, $id);
+	}
+
+	/** Beenden, eine Einladung zurückziehen oder eine abgelehnte wegräumen */
+	public function end(string $uid, int $id, int $now): bool {
+		$r = $this->row($uid, $id);
+		if (!$r) {
+			return false;
+		}
+		if ($r['status'] === 'on') {
+			$this->change($r, ['status' => 'end', 'updated' => $now]);
+		} elseif ($r['status'] === 'ask' && $r['other_uid'] === $uid) {
+			$this->answer($uid, $id, false, $now);
+		} elseif ($r['owner_uid'] === $uid) {
+			$this->drop($id);
+		}
+		return true;
+	}
+
+	/** Einmal am Tag (LoadNews): Beendetes und lange Liegengebliebenes löschen. */
+	public function clean(int $now): void {
+		foreach ($this->fetch([]) as $r) {
+			if ((int)$r['updated'] < $now - ($r['status'] === 'on' ? self::REST : self::KEEP)) {
+				$this->drop((int)$r['id']);
+			}
+		}
+	}
+
+	private function view(array $r, string $uid): array {
+		$own = $r['owner_uid'] === $uid;
+		$with = (string)($own ? $r['other_uid'] : $r['owner_uid']);
+		$moves = $this->moves($r);
+		return ['id' => (int)$r['id'], 'status' => $r['status'], 'own' => $own, 'with' => ['uid' => $with, 'name' => $this->users->get($with)?->getDisplayName() ?? $with],
+			'my' => $this->side($r, $uid), 'line' => $r['line'], 'half' => (int)$r['half'], 'stage' => $r['stage'], 'moves' => $moves,
+			'turn' => $r['status'] === 'on' && $this->turn($r, $uid, count($moves)) && ($r['stage'] === 'free' || count($moves) < (int)$r['half']),
+			'note' => json_decode((string)$r[$this->own($r, $uid)]) ?: new \stdClass(), 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']];
+	}
+
+	/** Falsche Züge je Halbzug (f) und Halbzüge mit Tipp (t), nur an den eigenen Zügen dieser Variante */
+	private function note(array $r, string $uid, array $note): string {
+		$mine = fn ($i) => is_numeric($i) && (int)$i >= 0 && (int)$i < (int)$r['half'] && $this->turn($r, $uid, (int)$i);
+		$f = [];
+		foreach (is_array($note['f'] ?? null) ? $note['f'] : [] as $i => $n) {
+			if ($mine($i) && is_int($n) && $n > 0) {
+				$f[(int)$i] = min($n, 99);
+			}
+		}
+		$t = array_values(array_unique(array_map('intval', array_filter(is_array($note['t'] ?? null) ? $note['t'] : [], $mine))));
+		return json_encode(['f' => (object)$f, 't' => $t]);
+	}
+
+	private function own(array $r, string $uid): string {
+		return $r['owner_uid'] === $uid ? 'owner_note' : 'other_note';
+	}
+
+	private function side(array $r, string $uid): string {
+		return ($r['owner_uid'] === $uid) === ($r['side'] === 'w') ? 'w' : 'b';
+	}
+
+	private function turn(array $r, string $uid, int $n): bool {
+		return $this->side($r, $uid) === ($n % 2 ? 'b' : 'w');
+	}
+
+	private function moves(array $r): array {
+		return (string)$r['moves'] === '' ? [] : explode(' ', (string)$r['moves']);
+	}
+
+	private function row(string $uid, int $id): ?array {
+		$r = $uid === '' ? null : ($this->fetch(['id' => $id])[0] ?? null);
+		return $r && in_array($uid, [$r['owner_uid'], $r['other_uid']], true) ? $r : null;
+	}
+
+	/** Ändern beide im selben Augenblick etwas, gilt nur eines. */
+	private function change(array $r, array $set): void {
+		$q = $this->db->getQueryBuilder();
+		$q->update('st_pairs');
+		foreach (['rev' => (int)$r['rev'] + 1] + $set as $k => $v) {
+			$q->set($k, $this->param($q, $v));
+		}
+		if ($this->only($q, ['id' => (int)$r['id'], 'rev' => (int)$r['rev']])->executeStatement() !== 1) {
+			throw new \DomainException('Die Übung hat sich gerade geändert');
+		}
+	}
+
+	private function drop(int $id): void {
+		$q = $this->db->getQueryBuilder();
+		$this->only($q->delete('st_pairs'), ['id' => $id])->executeStatement();
+	}
+
+	private function fetch(array $where): array {
+		$q = $this->db->getQueryBuilder();
+		$q->select('*')->from('st_pairs')->orderBy('id', 'ASC');
+		$result = $this->only($q, $where)->executeQuery();
+		$rows = $result->fetchAll();
+		$result->closeCursor();
+		return $rows;
+	}
+
+	private function only(IQueryBuilder $q, array $where): IQueryBuilder {
+		foreach ($where as $k => $v) {
+			$q->andWhere($q->expr()->eq($k, $this->param($q, $v)));
+		}
+		return $q;
+	}
+
+	private function param(IQueryBuilder $q, string|int $v) {
+		return $q->createNamedParameter($v, is_int($v) ? IQueryBuilder::PARAM_INT : IQueryBuilder::PARAM_STR);
+	}
+}

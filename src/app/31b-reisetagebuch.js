@@ -23,6 +23,7 @@ function hjOverview(el) {
   JourneyAtlas.mount();
   jrShelves(el, [
     ['jrChapters', T('jr.main'), jrChapters(), T('today.of', { n: HCH.filter(hjChDone).length, m: HCH.length })],
+    ['jrTrainer', T('jc.teach'), jrTrainer()],
     ['jrSpecial', T('jr.season'), jrSeason()],
     ['jrSide', T('jr.mini'), jrMinis()],
   ]);

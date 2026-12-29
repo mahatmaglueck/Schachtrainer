@@ -72,7 +72,8 @@ function rnBack() {
     goPartien();
     document.querySelector('#glrows [data-del="' + key.slice(5) + '"]')?.focus({ preventScroll: true });
   } else {
-    spSelEnter('friends');
+    spSelEnter();
+    spSetup('freunde');
     document.querySelector('#so-friends [data-m="' + key.slice(6) + '"]')?.focus({ preventScroll: true });
   }
   window.scrollTo(0, y);

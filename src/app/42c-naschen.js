@@ -472,7 +472,7 @@ function naBridge(S) {
 function naOwn() {
   const i = MGS.bridge;
   if (i == null) return;
-  TR.back = { td: 'classRule', y: 0, gr: i };
+  TR.back = { td: 'lpStart', y: 0, gr: i };
   grStart(i, grState().r[i].x[0]);
 }
 // Liegt auf dem Zielfeld ein Stück, oder hat der letzte Zug es eben genommen?

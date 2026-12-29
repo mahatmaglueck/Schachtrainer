@@ -47,7 +47,7 @@ namespace {
 	$long = implode(' ', array_slice($uci, 0, 40));
 	$pdo->exec("INSERT INTO st_matches VALUES (1,'anna','ben','$long','done',10), (2,'anna','ben','$long','active',11), (3,'anna','?','$long','done',12)");
 	$pdo->exec("INSERT INTO st_games VALUES (1,'anna','trainer','anna','Lotte (≈1050)','w','$long',20), (2,'anna','lichess','fremd','anna','b','$long',21),
-		(3,'anna','pgn','anna','fremd','w','$long',22), (4,'anna','trainer','MeisterX-Bot (≈2105)','anna','b','e2e4 e7e5',23), (5,'anna','trainer','anna','x','w',NULL,24)");
+		(3,'anna','pgn','anna','fremd','w','$long',22), (4,'anna','trainer','MeisterX-Bot (≈2105)','anna','b','e2e4 e7e5',23), (5,'anna','trainer','anna','x','w',NULL,24), (6,'anna','duo','anna','Mila','w','$long',25)");
 	$h = new Humanness($db, $log, $an, $en);
 	$an->b = 'off'; check($h->step(100) === 0 && !$en->asked, 'Auswertung aus: keine Prüfung');
 	$an->b = 'engine'; $en->code = 404; check($h->step(100) === 0 && count($en->asked) === 1 && !$log->m, 'alte Engine: einmal fragen, still bleiben');

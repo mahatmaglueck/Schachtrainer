@@ -794,7 +794,7 @@ function draw() {
     sel,
     marks: mk,
     dests: mini ? mgDests() : undefined,
-    move: !strategyField(),
+    move: !strategyField() && (mode !== 'duo' || zzDarf()),
     onTap: n => tap(n, parse(curFen())),
   });
   animate(B);
@@ -931,7 +931,9 @@ function moveNow() {
                 ? MT.id
                 : mode === 'lichess'
                   ? LG.id
-                  : PR.mode),
+                  : mode === 'duo'
+                    ? ZZ.id
+                    : PR.mode),
         n: seq.length,
         u: seq[seq.length - 1] || null,
         seq,

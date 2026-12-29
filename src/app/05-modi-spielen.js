@@ -519,9 +519,8 @@ async function loadBots() {
     $('bmsg').textContent = 'Bots nicht verfügbar: ' + e.message;
   }
   if (view == 'spiel') {
-    if (SPV.d) spBotsUpdate();
-    else renderChars();
-  }
+    spBotsUpdate();
+  } else if (spSeite()) spBotsUpdate();
   if (view == 'gegner') {
     const w = ls.get('ot-gegner', '');
     if (w && (!PR.c || PR.c.id != w) && gegnerList().some(c => c.id == w)) openPrep(w);

@@ -34,7 +34,7 @@ namespace {
 	}
 	require __DIR__ . '/nextcloud-stubs.php';
 	require __DIR__ . '/db-stubs.php';
-	foreach (['PgnPosition', 'MatchRules', 'Zughilfe', 'Broadcast', 'Matches', 'Groups', 'CupPlan', 'Cups', 'Texts', 'CupDates'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
+	foreach (['PgnPosition', 'MatchRules', 'Zughilfe', 'Broadcast', 'Matches', 'Groups', 'CupPlan', 'Reach', 'Cups', 'Texts', 'CupDates'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
 	require __DIR__ . '/../lib/Controller/CupController.php';
 	use OCA\Schachtrainer\Service\CupPlan;
 	use OCA\Schachtrainer\Service\Cups;

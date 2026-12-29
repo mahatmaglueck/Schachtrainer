@@ -34,10 +34,10 @@ function ebStellung(fen) {
    Das gilt nur für die Partie, in der das Brett eben mitspielte. */
 function ebSchluss() {
   if (view !== 'spiel' || SPV.sel) return null;
-  const g = mode === 'play' ? game : mode === 'match' ? MT.g : null,
-    id = mode === 'play' ? game : 'freund-' + MT.d?.id;
+  const g = mode === 'play' ? game : mode === 'match' ? MT.g : mode === 'duo' ? ZZ.g : null,
+    id = mode === 'play' ? game : mode === 'duo' ? 'duo-' + ZZ.id : 'freund-' + MT.d?.id;
   return g?.game_over() && EB.id === id && EB.da
-    ? { id, g, ich: mode === 'play' ? side : MT.d.my, schluss: true }
+    ? { id, g, ich: mode === 'play' ? side : mode === 'duo' ? g.turn() : MT.d.my, schluss: true }
     : null;
 }
 // Die laufende Partie, in der das Brett mitspielt. dran: Du darfst jetzt ziehen.
@@ -52,6 +52,27 @@ function ebSpiel() {
       warnung: coachOn() && CO.wait,
       ruhe: EB_RUHE,
       zug: m => doHuman({ from: m.from, to: m.to, promotion: m.promotion }),
+    };
+  // Gemeinsam üben, jeder am eigenen Gerät: Von hier kommen nur die eigenen Züge, die anderen leuchten zum Nachstellen.
+  if (mode === 'duo' && ZZ.fern && zzLive())
+    return {
+      id: 'duo-' + ZZ.id,
+      g: ZZ.g,
+      ich: ZZ.ich,
+      dran: zzDarf(),
+      ruhe: EB_RUHE,
+      zug: m => zzZug(m.from + m.to + (m.promotion || '')),
+    };
+  // Zu zweit am Brett kommen die Züge beider Farben von dort. Wer am Zug ist, ist „ich“.
+  if (mode === 'duo' && zzLive())
+    return {
+      id: 'duo-' + ZZ.id,
+      g: ZZ.g,
+      ich: ZZ.g.turn(),
+      dran: !ZZ.lern?.fertig,
+      beide: true,
+      ruhe: EB_RUHE,
+      zug: (m, ms) => zzZug(m.from + m.to + (m.promotion || ''), ms),
     };
   const d = MT.d;
   if (mode === 'match' && MT.g && d?.status === 'active')
@@ -110,7 +131,28 @@ function ebDeuten(S, ist) {
     if (/[kqe]/.test(z.m.flags) && a.length <= 2 && ist[ebFeldNr(z.m.to)] !== '.' && ist[ebFeldNr(z.m.from)] === '.')
       fehlt = { felder: a, soll: ebSoll(S.g, z) };
   }
-  return fehlt;
+  return (S.beide && !ebBlind(ist) && ebSchonWeiter(S, ist)) || fehlt;
+}
+/* Zu zweit wartet niemand auf den Bildschirm: Der Gegner greift schon zu oder hat schon geantwortet, bevor der Zug galt.
+   Dann gilt der Zug, nach dem nur noch eine Figur des Gegners fehlt oder nach dem seine Antwort genau passt. */
+function ebSchonWeiter(S, ist) {
+  for (const z of ebZuege(S)) {
+    const soll = ebSoll(S.g, z),
+      a = ebAnders(ist, soll);
+    if (a.length > 4) continue;
+    if (a.length === 1 && ist[a[0]] === '.' && a[0] !== ebFeldNr(z.m.to)) {
+      const p = ebStellung(z.fen)[a[0]];
+      if ((p === p.toUpperCase()) !== (z.m.color === 'w')) return { zug: z.m, ruhe: S.ruhe };
+    }
+    const g = new Chess(z.fen);
+    for (const m of g.moves({ verbose: true })) {
+      g.move(m);
+      const passt = !ebAnders(ist, [...ebStellung(g.fen())]).length;
+      g.undo();
+      if (passt) return { zug: z.m, ruhe: S.ruhe };
+    }
+  }
+  return null;
 }
 // Der Turm zog zuerst: Das kann noch eine Rochade werden, also länger warten.
 function ebTurmZuerst(S, m) {
@@ -230,7 +272,10 @@ function ebPruefen() {
     if (S.warnung && letzter) return ebWarnen(letzter);
     ebSagen('');
     // Ein Tipp des Trainers leuchtet auch auf dem Brett: erst die Figur, dann der ganze Zug.
-    const tipp = mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
+    const tipp =
+      mode === 'duo'
+        ? ZZ.lern?.pfeil || hintSq
+        : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
     return ebLicht(tipp ? tipp.slice(0, 4).match(/../g) : []);
   }
   // Warnt der Trainer und du stellst den Zug auf dem Brett zurück, ist er zurückgenommen.
@@ -256,7 +301,7 @@ function ebPruefen() {
       EB.da = true;
       VW.k = null;
       sel = null;
-      jetzt.zug(d.zug);
+      jetzt.zug(d.zug, d.ruhe);
     });
     return;
   }

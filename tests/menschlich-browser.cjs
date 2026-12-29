@@ -53,9 +53,11 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{window.__SERVER=true;localStorage.setItem('ot-konto','tester');window.__NC=Object.assign({},window.__NC,{uid:'tester',webroot:''});hmAt=0;HM=null;HJ.board=null
    const m=(id,opp,oppName)=>({id,my:'w',opp,oppName,white:'René',black:oppName,uci:['e2e4','e7e5'],status:'active',myTurn:true,link:'https://cloud.example/m/'+id}),L=[m(41,'anna','Anna'),m(42,'cleo','Cleo')],ask=api
    api=async(u,o)=>u==='/api/matches'?L:u.startsWith('/api/matches/')?L.find(d=>u.endsWith('/'+d.id))||{}:ask(u,o);setView('spiel');mtOpen(41,L[0])})
-  await p.waitForFunction(()=>document.querySelector('#otitle .hmPct')&&document.querySelectorAll('#so-friends [data-m]').length===2)
-  const brett=await p.evaluate(()=>{const o=document.querySelector('#otitle'),b=o.querySelector('.hmPct').getBoundingClientRect(),r=document.querySelector('#bdTitle').getBoundingClientRect();return{t:o.innerText.replace(/\s+/g,' ').trim(),hoch:b.height>=14&&b.width>=24,drin:b.top>=r.top-1&&b.left>=0&&b.right<=innerWidth,liste:[...document.querySelectorAll('#so-friends [data-m]')].map(x=>x.querySelector('.hmPct')?.textContent||''),passt:document.documentElement.scrollWidth<=innerWidth+1}})
-  assert.deepEqual({...brett,t:brett.t.startsWith('88 %')&&brett.t.includes('Anna')},{t:true,hoch:true,drin:true,liste:['88 %',''],passt:true},'Partie gegeneinander'+at+' '+brett.t);await shot('brett')
+  await p.waitForFunction(()=>document.querySelector('#otitle .hmPct'))
+  const brett=await p.evaluate(()=>{const o=document.querySelector('#otitle'),b=o.querySelector('.hmPct').getBoundingClientRect(),r=document.querySelector('#bdTitle').getBoundingClientRect();return{t:o.innerText.replace(/\s+/g,' ').trim(),hoch:b.height>=14&&b.width>=24,drin:b.top>=r.top-1&&b.left>=0&&b.right<=innerWidth,passt:document.documentElement.scrollWidth<=innerWidth+1}})
+  assert.deepEqual({...brett,t:brett.t.startsWith('88 %')&&brett.t.includes('Anna')},{t:true,hoch:true,drin:true,passt:true},'Partie gegeneinander'+at+' '+brett.t);await shot('brett')
+  // Die Karten unter „Freunde“ zeigen Bild und Zahl genauso
+  await p.evaluate(()=>spSetup('freunde'));await p.waitForFunction(()=>document.querySelectorAll('#so-friends [data-m]').length===2);assert.deepEqual(await p.locator('#so-friends [data-m]').evaluateAll(L=>L.map(x=>x.querySelector('.hmPct')?.textContent||'')),['88 %',''],'Freunde'+at);await shot('freunde')
   await p.evaluate(()=>{mtStop();goTab('trainer')})
   // Server ohne Engine oder noch ohne Partien: keine Karte, kein Orden, kein Fehler
   human={need:6,me:{games:0,now:null,line:[]},bots:{}};await p.evaluate(()=>{HJ.board=null;HM=null;hmAt=0;prMine()});await p.waitForFunction(()=>HM);assert.equal(await p.locator(':is(#prHuman,#prMine .cptag.human)').count(),0,'Ohne Werte kein Verlauf'+at);assert.equal(await p.locator('#tvgrid .prPic .hmPct').innerText(),'– %','Ohne Werte ein Strich'+at)

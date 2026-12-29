@@ -3,21 +3,8 @@
 #hjAtlas button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #hjAtlas h2{font-family:var(--font-story);font-weight:var(--fw-r);line-height:1.13;margin:0}
 #hjAtlas .face{border-radius:50%;object-fit:cover;border:1px solid var(--art-amber70bb);display:block}
-#hjAtlas .stop span,#hjAtlas .zoom{display:flex;align-items:center;justify-content:center}
-#hjAtlas .mapTools{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-2);background:var(--card);border-top:1px solid var(--line);padding:var(--sp-2)}
-#hjAtlas .mapTools :is(.directions,.zoom){display:flex;flex:1 0 calc(4 * var(--tap));max-width:calc(5 * var(--tap));background:var(--surf);border-radius:var(--r-m)}
-/* Schieben geht per Geste; die Richtungstasten bleiben als kompakte Gruppe, Zoom, Standort und Vollbild bekommen den Platz. */
-#hjAtlas .mapTools .directions{flex:0 0 auto;max-width:none}#hjAtlas .mapTools .directions button{flex:0 0 var(--tap);width:var(--tap)}#hjAtlas .mapTools .directions button+button{border-left:1px solid var(--line)}
-#hjAtlas .block,#hjAtlas .zoom{display:flex;align-items:center}
-#hjAtlas .mapTools button{flex:1;min-width:var(--tap);height:var(--tap);border-radius:var(--r-m);color:var(--ink)}
-#hjAtlas .mapTools button:disabled{opacity:.42;cursor:default}
-#hjAtlas .mapTools button:enabled:is(:hover,:active,:focus-visible){background:var(--acc-soft);color:var(--acc)}
-#hjAtlas .mapTools button:focus-visible{outline-offset:-3px}
-#hjAtlas .mapTools svg{width:19px}
-#hjAtlas .overview img{z-index:0;opacity:.65}
-#hjAtlas .pan.left svg{transform:rotate(180deg)}
-#hjAtlas .pan.up svg{transform:rotate(-90deg)}
-#hjAtlas .pan.down svg{transform:rotate(90deg)}
+#hjAtlas .stop span{display:flex;align-items:center;justify-content:center}
+#hjAtlas .block{display:flex;align-items:center}
 #hjAtlas .stop{color:var(--art-amber93b)}
 #hjAtlas .landscape{position:relative;border-radius:var(--r-xl);box-shadow:0 5px 25px var(--art-grey0a51b);overflow:hidden;background:var(--art-amber24bb);isolation:isolate}
 #hjAtlas .mapScroll{width:100%;aspect-ratio:1.5;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
@@ -60,8 +47,6 @@
 }
 
 #hjAtlas .atlas{gap:calc(var(--sp-1) * 5)}
-#hjAtlas .atlas.wide{display:block}
-#hjAtlas .atlas.wide .mapScroll{height:clamp(420px,76dvh,920px);aspect-ratio:auto}
 #hjAtlas .mapScroll{width:100%;height:clamp(520px,66dvh,780px);aspect-ratio:auto;cursor:grab;user-select:none;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;overflow-anchor:none}
 #hjAtlas .mapScroll::-webkit-scrollbar{display:none}
 #hjAtlas .mapScroll.dragging,#hjAtlas .mapScroll.dragging *{cursor:grabbing}
@@ -93,26 +78,17 @@
  @keyframes driftAbove{to{transform:translate(40px,8px)}}
  @keyframes windowLight{to{opacity:.68}}
 }
-#hjAtlas .overview{width:calc(var(--tap) * 1.5);aspect-ratio:1.5;position:relative;pointer-events:none;z-index:2;background:var(--art-sky18);border-radius:var(--r-s);overflow:hidden;border:1px solid var(--art-gold84a204);box-shadow:0 3px 12px var(--art-grey0a102)}
-#hjAtlas .overview div{position:absolute;background:var(--art-gold90a68);border:2px solid var(--art-amber80b);border-radius:var(--r-xs)}
-#hjAtlas .mapScroll.small .stop{--size:var(--tap)}
-#hjAtlas .mapScroll.small .stop.hero{--size:44px}
-#hjAtlas .mapScroll.small .stop:not(.focus) b{display:none}
-#hjAtlas .mapScroll.small .stop span svg{width:15px}
 @media(max-width:975px){
 #hjAtlas .mapScroll{height:clamp(380px,58dvh,600px)}
 }
 @media(max-width:620px){
 #hjAtlas .landscape{border-radius:var(--r-l)}
 #hjAtlas .mapScroll{height:clamp(345px,47dvh,475px)}
-#hjAtlas .atlas.wide .mapScroll{height:70dvh}
 #hjAtlas .stop{--size:var(--tap)}
 #hjAtlas .stop.hero{--size:46px}
 #hjAtlas .stop b{font-size:var(--fs-xs);padding:calc(var(--sp-1) * 0.75) calc(var(--sp-1) * 1.75)}
 #hjAtlas .stop span svg{width:16px}
 #hjAtlas .stop:after{content:'';position:absolute;inset:-4px}
-#hjAtlas .overview{display:none}
-#hjAtlas .mapTools{padding:var(--sp-1);gap:var(--sp-1)}
 }
 @media(max-width:355px){.tdhero.kopf{padding-top:calc(var(--sp-1) * 6);column-gap:var(--sp-2)}.tdhero.kopf .btn{max-width:124px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 
@@ -194,8 +170,9 @@
 /* Eine Meldung auf „Heute“ (tdRow). Handy: Karte in voller Breite, der Pfeil am rechten Rand holt die kleine Kachel mit dem Befehl. */
 .tdRow{scroll-snap-type:x mandatory}.tdRow>.tdNow{flex-direction:row;align-items:center;gap:var(--sp-1);cursor:pointer}.tdRow>.tdFix,.tdRow>.tdFix~li{scroll-snap-align:end;scroll-margin:0 var(--sp-4) 0 0}
 .tdRow .tdco{flex:1;min-width:0}.tdRow .tdOver{display:none}.tdRow :is(.tdPic,.tdSign,.tdBild,.tdBig):not(.tdav){aspect-ratio:4/3}.tdRow a.tdCard{text-decoration:none}.tdHome .tdRow+.tdRow{margin-top:var(--sp-2)}
-.tdWho{display:block;color:var(--acc);font-size:var(--fs-s);font-weight:var(--fw-m);overflow-wrap:anywhere}.tdIcon{display:grid;place-items:center;background:var(--surf2);color:var(--acc)}.tdIcon .ic{width:52%;height:52%}
+.tdWho{display:block;color:var(--acc);font-size:var(--fs-s);font-weight:var(--fw-m);overflow-wrap:anywhere}.tdBrett{overflow:hidden;border-radius:var(--r-m)}.tdBrett .mb{width:100%;height:100%;margin:0;border:0;border-radius:0}.tdIcon{display:grid;place-items:center;background:var(--surf2);color:var(--acc)}.tdIcon .ic{width:52%;height:52%}
 #today .tdMore{flex:0 0 44px;align-self:stretch;min-height:44px;margin-right:calc(-1 * var(--sp-2));padding:0;border:0;border-radius:var(--r-m);background:none;color:var(--acc);display:grid;place-items:center;cursor:pointer}.tdMore .ic{width:22px;height:22px;transition:transform var(--dur) var(--ease)}#today .tdMore[aria-expanded="true"] .ic{transform:rotate(90deg)}
+@media(max-width:850px){.tdDirekt>.tdFix{display:none}#today .tdFeed .tdNow .tdBrett{flex-basis:72px;height:72px;border-radius:var(--r-m)}}
 /* Feed am Handy. Karte und Kachel haben dieselbe feste Höhe (--td-h), deshalb springt beim Öffnen nichts. */
 .tdFeed{--td-h:104px;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}#today .tdFeed .tdRow{padding-block:calc(var(--sp-1) * .5)}#today .tdFeed .tdRow>li{height:var(--td-h)}
 #today .tdFeed .tdNow{padding:var(--sp-2) var(--sp-3)}.tdFeed .tdNow .tdco{gap:var(--sp-3);align-items:center}.tdFeed .tdNow .tdav{flex:0 0 44px;height:44px}
@@ -239,7 +216,7 @@
 .jrPerson .hjav{margin:0;width:48px;height:48px;box-shadow:0 0 0 2px var(--acc)}
 .jrPage button,.jrSeals button{min-width:0;display:flex;align-items:center;gap:var(--sp-2);color:var(--ink);border:0;cursor:pointer;background:transparent;font:inherit;overflow-wrap:anywhere}
 #hjAtlas .atlas{display:block}
-#hjAtlas .atlas:not(.wide) .mapScroll{height:clamp(320px,52dvh,560px)}
+#hjAtlas .atlas .mapScroll{height:clamp(320px,52dvh,560px)}
 .jrPages,.jrSeals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:var(--sp-3)}
 /* 1.70.0: Kapitelabschluss – geübt und selbst gelöst getrennt, knapp in der vorhandenen Kapitelansicht. */
 .jrSkills{display:grid;gap:var(--sp-1);margin-top:var(--sp-1)}
@@ -267,7 +244,7 @@
 .jrCloud #hjboard{width:100%}
 #jrPrefs .hjpub{min-height:44px;cursor:pointer}
 @media(max-width:620px){
- #hjAtlas .atlas:not(.wide) .mapScroll{height:clamp(260px,42dvh,420px)}
+ #hjAtlas .atlas .mapScroll{height:clamp(260px,42dvh,420px)}
 }
 #hjAtlas .jrSmoke{opacity:.42}
 @media(prefers-reduced-motion:no-preference){
@@ -373,7 +350,7 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 /* Am Rechner hat jede Reihe ihre eigene Fläche. Eine angeschnittene Karte endet an ihrem Rand, nicht an der Nachbarreihe. */
 @media(min-width:851px){.tdcolumns{gap:var(--sp-5);align-items:stretch}.tdcolumns:not(.tdHome) .tdGroup{background:var(--surf);border-radius:var(--r-xl);padding:var(--sp-3) var(--sp-4) var(--sp-4)}.tdcolumns>.tdGroup:last-child:nth-child(odd){grid-column:1/-1}.tdcolumns>div>.tdGroup{height:100%;box-sizing:border-box}}
 /* „Trainieren“ und „Spielen“ am Rechner: Die Reihen stehen nebeneinander, jede so breit wie ihre Karten, und füllen zusammen die Seite. Alle Übungen sind offen. */
-@media(min-width:851px){:is(#today:has(>#trPick),#spside){display:flex;flex-flow:row wrap;gap:var(--sp-5);align-items:stretch}:is(#today:has(>#trPick),#spside)>*{flex:1 0 100%;min-width:0;box-sizing:border-box}:is(#today:has(>#trPick),#spside) .tdFew>li{flex-shrink:0}#trAll{display:none}#trAllW,#trainingFree{display:contents}:is(#today:has(>#trPick),#spside) .tdGroup{flex:1 1 auto;max-width:100%;margin:0;box-sizing:border-box;padding:var(--sp-3) var(--sp-4) var(--sp-4);border-radius:var(--r-xl);background:var(--surf)}}
+@media(min-width:851px){:is(#today:has(>#trPick),#spside){display:flex;flex-flow:row wrap;gap:var(--sp-4);align-items:stretch}:is(#today:has(>#trPick),#spside)>*{flex:1 0 100%;min-width:0;box-sizing:border-box}:is(#today:has(>#trPick),#spside) .tdShelf{gap:var(--sp-2)}:is(#today:has(>#trPick),#spside) .tdFew>li{flex-shrink:0}#trAll{display:none}#trAllW,#trainingFree{display:contents}:is(#today:has(>#trPick),#spside) .tdGroup{flex:1 1 auto;max-width:100%;margin:0;box-sizing:border-box;padding:var(--sp-3) var(--sp-4) var(--sp-4);border-radius:var(--r-xl);background:var(--surf)}}
 /* Plattformen: Karten lassen sich ziehen */
 #spPlat .tdShelf li{touch-action:pan-x pan-y;-webkit-touch-callout:none;user-select:none}.tdShelf.sorting{scroll-snap-type:none;cursor:grabbing}.tdShelf .lift{opacity:.75;transform:scale(1.04);z-index:1}
 .spOrder,.spGames{list-style:none;margin:var(--sp-3) 0;padding:0;display:grid;gap:var(--sp-2)}.spOrder li{display:flex;align-items:center;gap:var(--sp-2);background:var(--card);border-radius:var(--r-l);padding:var(--sp-2) var(--sp-3);box-shadow:var(--sh-1)}.spOrder li>span{flex:1;min-width:0;overflow-wrap:anywhere}.spOrder small{display:block;color:var(--mute)}
@@ -398,9 +375,6 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 .nbGo{margin-top:var(--sp-4)}
 .nbGo .btn{width:100%;min-height:var(--tap)}
 .nbIntro .hjtitle:focus-visible{outline:2px solid var(--ink);outline-offset:var(--sp-1)}
-/* Kartenwerkzeuge: Name bei Tastaturfokus sichtbar (zusätzlich zu aria-label/title) */
-.landscape .zoom button,.landscape .pan{position:relative}
-.landscape .zoom button:focus-visible::after,.landscape .pan:focus-visible::after{content:attr(aria-label);position:absolute;left:50%;bottom:calc(100% + var(--sp-1));transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:var(--fs-xs);font-weight:var(--fw-b);padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);pointer-events:none;z-index:5}
 /* 1.64.0 Orientierung: Gruppen im freien Training, Figurenzeile der Minispiele, Mentor neben der Lernprobe */
 .nbLineD{font-style:italic}
 body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
@@ -506,7 +480,7 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 @media(max-width:599px){
  :is(#today,#hview) .trHead{gap:var(--sp-1)}
  #today .trainingHero{padding:var(--sp-2)}
- #hjAtlas .atlas:not(.wide) .mapScroll{height:clamp(220px,40dvh,390px)}
+ #hjAtlas .atlas .mapScroll{height:clamp(220px,40dvh,390px)}
 }
 
 /* Lokale Trainerfragen teilen sich den vorhandenen Chat und die Rückmeldung. */
@@ -586,6 +560,10 @@ body.pgOn #zentop{display:none}
 #lgSite{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-2);text-decoration:none}
 body:has(#lgBot:not(.hide)) #preprow button{min-height:44px}
 .bwrap:has(>#lgTop:not(.hide))>.zeval{display:none}
+/* Zu zweit an einem Brett (73-zuzweit.js) */
+.zzForm{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);max-width:480px}.zzForm :is(p,.seg){margin:0}.zzForm :is(.btn,.chip,.seg button){min-height:44px}.zzForm .seg button{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zzTeil{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}.zzTeil.hide{display:none}.lgName select{min-height:44px;min-width:0;width:100%;font:inherit;font-size:var(--fs-m);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:0 var(--sp-3)}.zzForm .btn.pri{min-height:48px;margin-top:var(--sp-2)}
+#zfWer .dzLeute:empty,#zfM:empty,#zfE:empty{display:none}#zfw .ced-b{max-width:640px}#zfw .cupMein{margin-top:var(--sp-3)}
+.zzSagt{margin:0 0 var(--sp-2)}.zzZuege{max-height:112px;overflow-y:auto}.krWahl>:is([data-zz=w],[data-zz=b]){color:var(--bad)}
 .prGet{display:grid;justify-items:start;gap:var(--sp-1);margin-bottom:var(--sp-4)}.prGet p{margin:0}.prGet .btn{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px}.prGet .ic{width:20px;height:20px}
 /* Fertige Aufgabe: Die übrigen Werkzeuge teilen sich die ganze Zeile. */
 #preprow.mtBar:has(>#prepa.hide){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
@@ -598,18 +576,12 @@ body.zen2 .bdHead{max-width:var(--zk,560px);margin-left:0}
 .endWay{margin:0}
 .endWay li{padding-block:var(--sp-1)}
 
-/* Die Karte zeigt klein nur Standort und Vollbild, in der Ecke auf dem Bild. Pfeile, Zoom und Übersicht gehören zum Vollbild. */
-#hjAtlas .atlas:not(.wide) .landscape{position:relative}
-#hjAtlas .atlas:not(.wide) .mapTools{position:absolute;right:var(--sp-2);bottom:var(--sp-2);padding:0;border:0;background:none}
-#hjAtlas .atlas:not(.wide) .mapTools :is(.directions,.overview,[data-a=minus],[data-a=plus]){display:none}
-#hjAtlas .atlas:not(.wide) .mapTools .zoom{flex:none;max-width:none;gap:var(--sp-2);background:none}#hjAtlas .atlas:not(.wide) .mapTools .zoom button{border-radius:50%}
-#hjAtlas .atlas:not(.wide) .mapTools button{flex:none;width:var(--tap);background:var(--card);box-shadow:var(--sh-2)}
 /* Verschlossene Kapitel zeigen ihr Bild im Dunkeln, statt eines leeren Feldes mit Schloss */
 .tdLock{position:relative;display:grid;place-items:center;color:var(--art-white)}.tdLock::before{content:'';position:absolute;inset:0;background:var(--art-black);opacity:.62}.tdLock .ic{position:relative;width:32px;height:32px}
 /* Ein Vorschlag, ein Bild über die ganze Breite */
 body.spsel #so-list>#scur:has(.spHero){display:block;max-width:none;width:100%;padding:0;background:none;box-shadow:none}#scur:has(.spHero)>.spbtns{margin-top:var(--sp-3)}body.spsel #so-list:has(.spHero){margin-top:var(--sp-2)}
 /* Der Kopf nennt die Seite schon. Die Überschrift bleibt für Vorleser und als Ziel beim Seitenwechsel. */
-body.spsel:has(#scur .spHero) #sphead:has(#spsetx.hide){position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+body.spsel:has(#scur .spHero) #sphead{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 /* Partien gegen den Gegner: im Kopf neben dem Knopf, nur Rand und Zeichen. So bleibt das Bild so hoch wie auf „Heute“ (René, 26.12.2026). */
 .spKr{display:flex;gap:var(--sp-2);min-width:0;margin-top:var(--sp-2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.spKr::-webkit-scrollbar{display:none}.spKr .kr.kr{background:none;box-shadow:inset 0 0 0 1px var(--art-amber70bb);color:var(--art-amber92)}.spKr .kr .ic.ic{width:20px;height:20px}.spKr .krA{display:none}
 .kopf .tdTitel{display:flex;align-items:baseline;gap:0 var(--sp-3);min-width:0}.kopf .tdTitel .tdhi{flex:none;max-width:100%}.kopf .tdTitel .tdsub{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:630px){.spKr{margin-top:0}.kopf .tdTitel .tdsub{align-self:baseline}}

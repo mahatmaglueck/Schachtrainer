@@ -36,7 +36,7 @@ function pgBind(w, opener, onDone, dismiss = w.querySelector('[data-x]')) {
     y = window.scrollY,
     click = dismiss.onclick;
   // Ein offenes Fenster (Gegnersuche) wartet unsichtbar, bis die Seite geschlossen ist.
-  const wait = under ? [] : [...document.querySelectorAll('.cedw:not(.hide)')],
+  const wait = [...document.querySelectorAll('.cedw:not(.hide):not(.pgWait)')],
     inert = wait.length ? [...document.querySelectorAll('[inert]')] : [];
   wait.forEach(x => x.classList.add('pgWait'));
   inert.forEach(x => {

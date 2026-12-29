@@ -51,8 +51,16 @@ function edMalen() {
       const x = el.querySelector(wo);
       if (x.textContent !== t) x.textContent = t;
     },
-    uhr = mode === 'play' && ckOn() ? ckFmt(ckLeft(side)) + ' · ' + ckFmt(ckLeft(side === 'w' ? 'b' : 'w')) : '';
-  sag('b', EB.text || (S.g.turn() === S.ich ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte')));
+    uhr =
+      mode === 'play' && ckOn()
+        ? ckFmt(ckLeft(side)) + ' · ' + ckFmt(ckLeft(side === 'w' ? 'b' : 'w'))
+        : mode === 'duo' && ZZ.tc !== 'off'
+          ? ['w', 'b'].map(c => ckFmt(zzRest(c))).join(' · ')
+          : '';
+  sag(
+    'b',
+    EB.text || (S.beide ? zzStand() : S.g.turn() === S.ich ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte')),
+  );
   sag('i', uhr);
   // Steht eine Figur falsch, sieht man das rote Logo auch aus dem Augenwinkel. Ein halb gespielter Zug ist kein Fehler.
   el.classList.toggle('falsch', !!EB.fehl && !EB.fehl.offen);

@@ -95,12 +95,18 @@ function lwPage(offen = -1, back = trFrom()) {
     w = hjPage(
       'lwW',
       esc(T('sub.openings')),
-      `<p class="hint">${esc(T('lw.why'))}</p><ul class="lwList" id="lwBox"></ul><p class="trMore"><button type="button" class="pvlink" id="lwBs">${esc(T('bs.t'))} ${icon('chevron', 'tdRight')}</button></p><p class="trMore"><button type="button" class="pvlink" id="lwKat">${esc(trRaw('Katalog') + ' · ' + lines)} ${icon('chevron', 'tdRight')}</button></p><p class="trMore"><button type="button" class="pvlink" id="lwStudie">${esc(trRaw('Lichess-Studie kopieren'))} ${icon('copy')}</button></p>`,
+      `<p class="hint">${esc(T('lw.why'))}</p><ul class="lwList" id="lwBox"></ul><p class="trMore"><button type="button" class="pvlink" id="lwBs">${esc(T('bs.t'))} ${icon('chevron', 'tdRight')}</button></p><p class="trMore"><button type="button" class="pvlink" id="lwKat">${esc(trRaw('Katalog') + ' · ' + lines)} ${icon('chevron', 'tdRight')}</button></p><p class="trMore"><button type="button" class="pvlink" id="lwDuo">${esc(T('lw.duo'))} ${icon('chevron', 'tdRight')}</button></p><p class="trMore"><button type="button" class="pvlink" id="lwStudie">${esc(trRaw('Lichess-Studie kopieren'))} ${icon('copy')}</button></p>`,
       null,
       back,
     );
   lwPaint(null, offen);
   w.querySelector('#lwBs').onclick = () => bsPage();
+  // Steht eine Eröffnung aufgeklappt da, ist sie schon gewählt.
+  w.querySelector('#lwDuo').onclick = () => {
+    const r = w.querySelector('[data-lw][open]')?.dataset.lw;
+    if (r) ls.set('ot-duo-l', zlSchluessel(REP[r].line));
+    zzSeite(undefined, 'lernen');
+  };
   w.querySelector('#lwStudie').onclick = pgnStudie;
   w.querySelector('#lwKat').onclick = () => {
     pgClear();

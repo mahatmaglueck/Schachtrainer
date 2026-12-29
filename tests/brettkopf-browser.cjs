@@ -80,7 +80,7 @@ async function one(browser,out,width,height,theme){
    const z=await auf(f);assert.deepEqual(z,brett,name+' bei '+at)
   }
   await p.evaluate(()=>{pgClear();goTab('spielen');spSetup()});assert.deepEqual(await p.evaluate(measure),[],'Alle Bots '+at);await shot('alle-bots')
-  await p.locator('#spsetx').click();assert.equal(await p.locator('#spsetx').isVisible(),false)
+  await p.locator('#spsetup .pgBack').click();assert.equal(await p.locator('#spsetup').isVisible(),false)
   // Der Rahmen erscheint nur mit der Tastatur, nie nach einem Tipp, auch wenn die App den Fokus selbst setzt (Safari)
   const rahmen=()=>p.evaluate(()=>{document.activeElement.blur();cpOpen('lotte');const s=getComputedStyle(document.activeElement);return[document.activeElement.className,s.outlineStyle]})
   await p.keyboard.press('Shift');assert.deepEqual(await rahmen(),['btn pgBack','solid'],'Tastatur '+at);await p.mouse.click(2,2);assert.deepEqual(await rahmen(),['btn pgBack','none'],'Tipp '+at);await p.evaluate(()=>pgClear())

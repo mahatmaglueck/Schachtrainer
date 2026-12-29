@@ -570,8 +570,8 @@ function lpBudget(tasks, first) {
     );
   return result.length ? result : tasks.filter(t => t.done);
 }
-// fit: Aufgaben nahe der belegten Spielstärke statt der leichtesten zuerst
-function lpFree(id, fit) {
+// Die Karten eines Themas, in der Reihenfolge, in der sie drankommen. fit: Aufgaben nahe der belegten Spielstärke statt der leichtesten zuerst
+function lpFreeRows(id, fit) {
   const s = lpLoad(),
     day = hjToday();
   const excluded = new Set(
@@ -591,8 +591,12 @@ function lpFree(id, fit) {
   // In Themen mit Leiter zählt zuerst die eigene Stufe, danach was neu oder fällig ist.
   const stufe = lpStufe(s, id),
     weit = r => (stufe ? Math.abs(lpTiefe(id, r[0]) - stufe) : 0);
-  rows.sort((a, b) => weit(a) - weit(b) || priority(a) - priority(b) || far(a) - far(b));
-  const cards = rows.slice(0, tdMethod().id === 'erna' ? 1 : 3).map(r => ({ id, key: r[0], free: true }));
+  return rows.sort((a, b) => weit(a) - weit(b) || priority(a) - priority(b) || far(a) - far(b));
+}
+function lpFree(id, fit) {
+  const cards = lpFreeRows(id, fit)
+    .slice(0, tdMethod().id === 'erna' ? 1 : 3)
+    .map(r => ({ id, key: r[0], free: true }));
   if (!cards.length) {
     const task = tdPlan().tasks.find(t => t.action === 'lp' && !t.done);
     return task ? trainingLaunch(task) : goTab('train');

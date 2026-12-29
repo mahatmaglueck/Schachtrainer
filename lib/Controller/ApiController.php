@@ -30,6 +30,8 @@ use Psr\Log\LoggerInterface;
 class ApiController extends Controller {
 	private const MAX_GAMES = 5000;
 	private const NAME_RE = '/^[A-Za-z0-9_-]{2,30}$/';
+	/** Quellen einer Partie. „duo“: zu zweit an einem Gerät gespielt. Das zählt nicht zur Spielstärke. */
+	private const SOURCES = ['lichess', 'chesscom', 'pgn', 'trainer', 'duo'];
 	private const LIST_COLS = ['id', 'source', 'white', 'black', 'white_elo', 'black_elo', 'result', 'played_at', 'time_control', 'opening', 'my_color', 'summary', 'thumb'];
 
 	private string $uid;
@@ -152,11 +154,16 @@ class ApiController extends Controller {
 		return Analyser::clean($s);
 	}
 
+	/** Partien zu zweit an einem Gerät zählen nicht zu Leistung, Reise und Schatten. Sehr alte Zeilen haben keine Quelle. */
+	private function ohneDuo(IQueryBuilder $qb) {
+		return $qb->expr()->orX($qb->expr()->isNull('source'), $qb->expr()->neq('source', $qb->createNamedParameter('duo')));
+	}
+
 	private function storeRecord(array $r): array {
 		$s = fn ($k, $len) => isset($r[$k]) && $r[$k] !== '' && $r[$k] !== null ? mb_substr((string)$r[$k], 0, $len) : null;
 		$pgn = (string)($r['pgn'] ?? '');
 		$ext = $s('ext_id', 160);
-		$src = in_array($r['source'] ?? '', ['lichess', 'chesscom', 'pgn', 'trainer'], true) ? $r['source'] : 'pgn';
+		$src = in_array($r['source'] ?? '', self::SOURCES, true) ? $r['source'] : 'pgn';
 		if ($pgn === '' || strlen($pgn) > 60000 || !$ext) {
 			return [null, 'bad'];
 		}
@@ -216,7 +223,7 @@ class ApiController extends Controller {
 		$limit = max(1, min($limit, 100));
 		$where = function (IQueryBuilder $qb) use ($source) {
 			$qb->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
-			if (in_array($source, ['lichess', 'chesscom', 'pgn', 'trainer'], true)) {
+			if (in_array($source, self::SOURCES, true)) {
 				$qb->andWhere($qb->expr()->eq('source', $qb->createNamedParameter($source)));
 			}
 		};
@@ -741,6 +748,7 @@ class ApiController extends Controller {
 		$qb->select('uci', 'my_color', 'result', 'summary')->from('st_games')
 			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
 			->andWhere($qb->expr()->isNotNull('my_color'))->andWhere($qb->expr()->isNotNull('uci'))
+			->andWhere($this->ohneDuo($qb))
 			->orderBy('played_at', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(300);
 		$out = [];
 		foreach ($qb->executeQuery()->fetchAll() as $r) {
@@ -768,6 +776,7 @@ class ApiController extends Controller {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('id', 'source', 'white', 'black', 'result', 'my_color', 'played_at', 'opening', 'summary', 'time_control')->from('st_games')
 			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+			->andWhere($this->ohneDuo($qb))
 			->orderBy('played_at', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(300);
 		$games = $qb->executeQuery()->fetchAll();
 		foreach ($games as &$g) {

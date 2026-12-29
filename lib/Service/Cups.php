@@ -40,7 +40,7 @@ class Cups {
 			return null;
 		}
 		foreach ($to as $x) {
-			if (!($group ? $this->groups->member($group, $x) : $this->may($uid, $x))) {
+			if (!($group ? $this->groups->member($group, $x) : Reach::may($this->users, $this->all, $this->config, $uid, $x))) {
 				return null;
 			}
 		}
@@ -113,16 +113,6 @@ class Cups {
 
 	private function title(array $c): string {
 		return (string)$c['group_id'] === '' ? '' : ($this->all->get((string)$c['group_id'])?->getDisplayName() ?? '');
-	}
-
-	/** Wen darf jemand einladen? Dieselbe Regel wie bei einer Herausforderung: die Freigabe-Einstellungen der Nextcloud (MatchController). */
-	private function may(string $uid, string $other): bool {
-		[$a, $b] = [$this->users->get($uid), $this->users->get($other)];
-		if (!$a || !$b?->isEnabled()) {
-			return false;
-		}
-		return $this->config->getAppValue('core', 'shareapi_only_share_with_group_members', 'no') !== 'yes'
-			|| array_intersect($this->all->getUserGroupIds($a), $this->all->getUserGroupIds($b)) !== [];
 	}
 
 	/** Alle Turniere, die jemand leitet, mitspielt oder zu denen er eingeladen ist. Das neueste zuerst. */

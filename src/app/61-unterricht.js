@@ -10,66 +10,106 @@ function lessonTopics() {
   const ids = LESSON_TOPICS[tdMethod().id] || LESSON_TOPICS.erna;
   return ids.filter(id => LP_DECK[id]?.length);
 }
-function lessonCards() {
+const lessonCards = () => lessonWahl().go();
+/* Was als Nächstes drankommt, wenn nichts fällig ist. Kachel und Start fragen dieselbe Stelle, deshalb stimmt das Bild. */
+function lessonWahl() {
   const s = lpLoad(),
     task = tdPlan().tasks.find(t => t.action === 'lp' && !t.done);
-  if (task?.probe) return trainingLaunch(task);
+  if (task?.probe) return { t: T('lp.probe'), go: () => trainingLaunch(task) };
   const repeat = Object.entries(s.lessons || {})
     .filter(([k, v]) => /^capture-[01]$/.test(k) && v.next <= hjToday())
     .sort((a, b) => a[1].next.localeCompare(b[1].next))[0];
-  if (repeat) return lessonCapture(0, Number(repeat[0].slice(-1)));
+  if (repeat) return { t: T('class.capture'), go: () => lessonCapture(0, Number(repeat[0].slice(-1))) };
   const ids = lessonTopics(),
     due = Object.values(s.cards)
       .filter(c => c.next <= hjToday() && ids.includes(c.id))
       .sort((a, b) => a.next.localeCompare(b.next))[0];
   const own = chainCur();
-  if (own && chainNext(own) === 'cmp') return chainRun('cmp');
+  if (own && chainNext(own) === 'cmp') return { t: T('chain.title.' + own.t), go: () => chainRun('cmp') };
   const position = own && chainCheck(own, own.color);
   if (position && ['orig', 'rep', 'again'].includes(chainNext(own))) {
-    const id = { hang: 8, mate: 9, mated: 21 }[own.t] || 43;
-    return lessonStart({
-      id: 'own-' + own.game + '-' + position.fen().split(' ')[5],
-      fen: own.fen,
-      moves: own.pre + ' ' + own.best,
-      lp: {
-        id,
-        privateCard: true,
-        chain: { sig: HJ.s.chain.cur, step: chainNext(own) },
-        source:
-          T('chain.source', { d: new Date(own.at * 1000).toLocaleDateString(LANG) }) +
-          ' · #' +
-          own.game +
-          ' · ' +
-          T('mt.card.move', { n: position.fen().split(' ')[5] }),
-        mine: own.mine,
-        number: 1,
-        total: 1,
+    const id = { hang: 8, mate: 9, mated: 21 }[own.t] || 43,
+      moves = own.pre + ' ' + own.best;
+    return {
+      art: artRow([0, own.fen, moves]),
+      t: T('chain.title.' + own.t),
+      go: () =>
+        lessonStart({
+          id: 'own-' + own.game + '-' + position.fen().split(' ')[5],
+          fen: own.fen,
+          moves,
+          lp: {
+            id,
+            privateCard: true,
+            chain: { sig: HJ.s.chain.cur, step: chainNext(own) },
+            source:
+              T('chain.source', { d: new Date(own.at * 1000).toLocaleDateString(LANG) }) +
+              ' · #' +
+              own.game +
+              ' · ' +
+              T('mt.card.move', { n: position.fen().split(' ')[5] }),
+            mine: own.mine,
+            number: 1,
+            total: 1,
+          },
+        }),
+    };
+  }
+  if (task) {
+    const c = task.cards?.[task.solved || 0] || task.cards?.[0];
+    return { ...(c ? lessonZeile(c) : {}), go: () => trainingLaunch(task) };
+  }
+  // Weiterzählen erst beim Start, nicht schon beim Ansehen der Kachel
+  const weiter = f => () => {
+    const x = lpLoad();
+    x.mix = (x.mix || 0) + 1;
+    f?.(x);
+    lpStore(x);
+  };
+  // Jede zweite freie Karte ist ein Grundsatz.
+  if ((s.mix || 0) % 2) {
+    const i = lessonRule();
+    return {
+      ...lessonBild({ id: 'regel', i }),
+      go: () => {
+        weiter()();
+        lpExample(i);
       },
-    });
+    };
   }
-  if (task) return trainingLaunch(task);
-  // Fällige Prinzipien zuerst. Neue Strategiekarten wechseln sich mit den übrigen Lernkarten ab.
+  // Neue Strategiekarten wechseln sich mit den übrigen Lernkarten ab.
   const strategy = strategyPick();
-  if (strategy && (strategy.review || !((s.turn || 0) % 2))) {
-    s.turn = (s.turn || 0) + 1;
-    lpStore(s);
-    return trainingLaunch({ action: 'lp', go: () => strategyStart() });
-  }
-  if (strategy) {
-    s.turn++;
-    lpStore(s);
-  }
+  if (strategy && (strategy.review || !((s.turn || 0) % 2)))
+    return {
+      ...lessonStrategie(strategy),
+      go: () => {
+        weiter(x => (x.turn = (x.turn || 0) + 1))();
+        trainingLaunch({ action: 'lp', go: () => strategyStart() });
+      },
+    };
+  const dreh = weiter(x => {
+    if (strategy) x.turn++;
+    if (x.personal?.length && !due) x.cursor = (x.cursor || 0) + 1;
+  });
   if (!due && s.personal?.length && !((s.cursor || 0) % 2)) {
     const card = s.personal[((s.cursor || 0) / 2) % s.personal.length];
-    s.cursor = (s.cursor || 0) + 1;
-    lpStore(s);
-    return lessonStart(card);
+    return {
+      art: artRow([0, card.fen, card.moves]),
+      t: lessonTitle(card),
+      go: () => {
+        dreh();
+        lessonStart(card);
+      },
+    };
   }
-  if (s.personal?.length && !due) {
-    s.cursor++;
-    lpStore(s);
-  }
-  lpFree(due?.id || ids.find(id => lpRefresh(s.skills[id])) || ids.find(id => !lpReady(s.skills[id])) || ids[0]);
+  const id = due?.id || ids.find(id => lpRefresh(s.skills[id])) || ids.find(id => !lpReady(s.skills[id])) || ids[0];
+  return {
+    ...lessonZeile({ id, key: lpFreeRows(id)[0]?.[0] }),
+    go: () => {
+      dreh();
+      lpFree(id);
+    },
+  };
 }
 function lessonRule() {
   const s = lpLoad(),

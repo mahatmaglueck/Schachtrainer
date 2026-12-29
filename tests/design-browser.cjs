@@ -6,7 +6,7 @@ const {pick}=require('./gruppen.cjs'),zugang=require('./zugang.cjs')
 // node tests/design-browser.cjs [Ordner] [--teil 2/4]
 const args=process.argv.slice(2),at=args.indexOf('--teil'),part=at<0?null:args.splice(at,2)[1]??'fehlt'
 const out=path.resolve(args[0]||'design-report')
-const views={heute:'#tdLos',training:'#trPick',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#splisth',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#tvDevelopment .tvNeedWhy',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepa',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepa',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdLos',training:'#trPick',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#spsetup .seg.tabs',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#tvDevelopment .tvNeedWhy',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepa',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepa',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -216,7 +216,7 @@ async function capture(browser,width,height,theme){
    const issues=await page.evaluate(()=>{
     const problems=[]
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
-    const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
+    const visible=e=>!!e?.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     if(view==='study'&&(![$('prepa'),$('prepb')].some(visible)||!visible($('board'))||$('spKreise').getBoundingClientRect().bottom>(innerWidth===390?$('sw').getBoundingClientRect().top:innerHeight)))problems.push('Lernprobe oder Aktionen verdeckt')
     if(view==='study'){const lb=$('olabel').textContent,tx=$('otext').textContent,want={pruefungshilfe:()=>STUDY.help&&$('otitle').textContent===T('exam.practice')&&tx.includes(T('exam.again')),lernfehler:()=>STUDY.help&&!STUDY.done&&tx===T('why.reply',{t:'a6'}),lernfrage:()=>!STUDY.done&&tx===T('err.free',{t:'a6'})&&!tx.includes(T('why.pawn',{t:'a6'})),lernantwort:()=>STUDY.help&&!STUDY.done&&tx===T('err.free',{t:'a6'}),offen:()=>!STUDY.done&&lb===T('open.ask')&&tx===''&&!hintSq&&STUDY.goal==='open',offenzug:()=>STUDY.follow&&STUDY.g.in_checkmate(),tausch:()=>!STUDY.done&&tx.startsWith(T('why.trade',{d:'b7'}))&&lb===T('learn.ask.trade')&&$('prepa').textContent===trRaw('Tipp')&&$('prepb').classList.contains('hide'),tabu:()=>STUDY.follow&&STUDY.g.in_checkmate()&&tx==='a8 → a6 · d1 → d8'&&flip,fehlerfolge:()=>STUDY.follow&&tx==='a1 → a6 · b7 → a6'&&$('prepb').textContent===T('err.back'),vergleich:()=>STUDY.id==='openB'&&lb===T('learn.win2')&&tx.includes(T('exam.rule'))&&flip,lernfolge:()=>STUDY.done&&lb===T('learn.clean'),lerntipp:()=>!STUDY.done&&tx===T('learn.tip.cover.k',{sq:'f6'})&&STUDY.g.fen().startsWith('7k/8/5KQ1'),lernloesung:()=>STUDY.shown&&lb===T('learn.shown'),lernabschluss:()=>STUDY.done&&tx.startsWith(T('learn.sol.mate.k.b',{to:'g7'}))&&!!document.querySelector('#otext .studyOffer')&&lb===trRaw('Gelöst – mit Hilfe.')}[window.__TAB]
      if(want&&!want())problems.push('Lernprobe-Zustand falsch: '+lb+' / '+tx)}
@@ -245,10 +245,10 @@ async function capture(browser,width,height,theme){
      const talk=document.querySelector('a.mtchatx');if(talk){const r=talk.getBoundingClientRect();if(talk.textContent.trim()||!talk.querySelector('.ic')||!talk.ariaLabel||!talk.title||r.width<43.5||r.height<43.5)problems.push('Weg zu Talk ist kein benanntes Zeichen')}
      const li=[...document.querySelectorAll('#mtmsgs>li:not(.mtnone)')],lage=e=>{const a=e.querySelector('.tchAv').getBoundingClientRect(),t=e.querySelector('.cotx,.obtx').getBoundingClientRect();return a.width<30?'':a.right<=t.left?'links':a.left>=t.right?'rechts':''}
      if(!li.length||li.some(e=>lage(e)!==(e.classList.contains('me')?'rechts':'links'))||document.querySelector('#mtchatf').getBoundingClientRect().top<document.querySelector('#mtmsgs').getBoundingClientRect().bottom)problems.push('Chat mit Freunden: Gegner links, du rechts, Eingabe darunter')
-     {const plus=document.querySelector('#krSpiele [data-kr=neu]'),box=$('so-friends');if(!plus?.title||visible(box))problems.push('„Neue Partie“ gehört hinter das Pluszeichen');plus?.click();if(!visible(box)||!visible($('mtq'))||visible(document.querySelector('#mtmsgs')))problems.push('Pluszeichen öffnet „Neue Partie“ nicht');document.querySelector('#krSuche .krZu').click();if(visible(box)||visible($('krSuche')))problems.push('✕ schließt die Suche nicht');document.querySelector('#mtchatt').click()}
+     {const plus=document.querySelector('#krSpiele [data-kr=neu]'),box=()=>document.querySelector('#spsetup #so-friends');if(!plus?.title||box())problems.push('„Neue Partie“ gehört hinter das Pluszeichen');plus?.click();if(!visible(box())||!visible($('mtq'))||visible(document.querySelector('#mtmsgs')))problems.push('Pluszeichen öffnet „Neue Partie“ nicht');document.querySelector('#spsetup .pgBack').click();if(visible(box())||!visible(document.querySelector('#board')))problems.push('Zurück führt nicht ans Brett');if(!visible(document.querySelector('#mtmsgs')))document.querySelector('#mtchatt').click()}
      const chat=document.querySelector('#mtchat');document.querySelector('#mtchatzu').click();if(!chat.classList.contains('mtClosed')||visible(document.querySelector('#mtmsgs')))problems.push('✕ schließt den Chat nicht');document.querySelector('#mtchatt').click();if(chat.classList.contains('mtClosed'))problems.push('Chat öffnet nicht wieder');window.scrollTo(0,0)
     }
-    const controls='.mtBar>button,#tvDevelopment .tvPart>summary,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.prActs .btn,.splist .seg button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='.mtBar>button,#tvDevelopment .tvPart>summary,#playrow button,#spback,.spbtns .btn,.sprow,.prActs .btn,.splist .seg button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -327,9 +327,9 @@ async function capture(browser,width,height,theme){
      if(visible(document.querySelector('#board'))||visible(document.querySelector('#playrow'))||visible(document.querySelector('#spcrumb')))problems.push('Brett in der Spielauswahl')
      if(!document.querySelector('#sw [data-v="spielen"].on'))problems.push('Spielauswahl außerhalb von Spielen')
      const host=visible(document.querySelector('#spsetup'))?document.querySelector('#spsetup'):document.querySelector('#scur')
-     // „Alle Bots“ ist nur eine Liste, der Start steht auf der Karte des Gegners.
+     // „Gegner“ ist nur eine Auswahl, der Start steht auf der Karte des Gegners.
      if([...host.querySelectorAll('.btn.pri')].filter(visible).length!==(host.id==='spsetup'?0:1))problems.push('Spielauswahl mit falscher Zahl an Hauptaktionen')
-     for(const el of document.querySelectorAll('#spielbox .sprow,#scur .ocur'))if(visible(el)&&el.scrollWidth>el.clientWidth+1)problems.push('Spielzeile überläuft')
+     for(const el of document.querySelectorAll('#spsetup .sprow,#scur .ocur'))if(visible(el)&&el.scrollWidth>el.clientWidth+1)problems.push('Spielzeile überläuft')
      const pri=[...host.querySelectorAll('.btn.pri')].find(visible)
      if(pri&&innerWidth<=400&&!visible(document.querySelector('#spsetup'))&&pri.getBoundingClientRect().bottom>innerHeight)problems.push('Hauptaktion nicht ohne Scrollen erreichbar')
     }
@@ -348,7 +348,7 @@ async function capture(browser,width,height,theme){
      if(journey.querySelector('.mgreise,.mgtoggle,.mgcard'))problems.push('Alte Minispiel-Leiste')
      if(journey.querySelector('#hjAtlas')){
       const ids=g=>[...journey.querySelectorAll('#'+g+' [data-td]')].map(b=>b.dataset.td)
-      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
+      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrTrainer,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
       if(ids('jrSpecial').filter(x=>x==='ep-episode').length!==1||ids('jrSide').some(x=>!x.startsWith('mini-'))||ids('jrChapters').at(-1)!=='diary')problems.push('Sonderaufgaben falsch einsortiert')
       const minis=ids('jrSide').filter(x=>x.startsWith('mini-')).map(x=>x.slice(5))
       if(minis.join()!=='bauern,kuchen,baeren,koenig,lauf,kaefig,mauer,suche,wuerfel,meins,turm,herde,schafe,platz,reise,huegel,dame,zwei,jagd,tausch,frieden,wache,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
@@ -431,16 +431,7 @@ async function capture(browser,width,height,theme){
     if(document.querySelector('.prGrow')&&visible(document.querySelector('.prGrow'))&&document.querySelectorAll('#growWeek .trWeek>span').length!==7)problems.push('Trainingswoche unvollständig')
     if(visible(document.querySelector('#tvStats'))&&document.querySelectorAll('#prCard .trainingHero').length!==1)problems.push('Der Kalender steht nicht genau einmal im Verlauf')
     if(visible(pv)&&visible(dev))problems.push('Entwicklung neben Partienliste sichtbar')
-    const pan=document.querySelector('#hjAtlas .pan.down'),zoom=document.querySelector('#hjAtlas .zoom')
-    if(pan&&zoom&&visible(pan)&&visible(zoom)){
-     {
-      const edge=document.querySelector('#hjAtlas .mapScroll').getBoundingClientRect().bottom
-      const buttons=[...document.querySelectorAll('#hjAtlas .mapTools button')]
-      if(buttons.length!==8||buttons.some(el=>el.getBoundingClientRect().top<edge))problems.push('Steuerung verdeckt die Reisekarte')
-     }
-     const a=pan.getBoundingClientRect(),b=zoom.getBoundingClientRect()
-     if(a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom)problems.push('Kartensteuerung überlappt')
-    }
+    if(document.querySelector('#hjAtlas button:not(.stop)'))problems.push('Auf der Reisekarte liegt ein Knopf')
     return problems
    })
    if(tab==='entwicklung'){
@@ -469,7 +460,7 @@ async function capture(browser,width,height,theme){
     const parts=await page.locator('#tvDevelopment .tvPart').evaluateAll(e=>e.map(x=>x.dataset.part).join())
     if(!/^(skills,)?(gains,)?need$/.test(parts))issues.push('Reihenfolge im Profil: '+parts)
    }
-   if(tab==='spimport'){const r=await page.evaluate(()=>{const rows=[...document.querySelectorAll('#spsetup .tbox > *')].map(e=>e.dataset.spbuild||e.dataset.spbot||e.dataset.spc)
+   if(tab==='spimport'){const r=await page.evaluate(()=>{const rows=[...document.querySelectorAll('#spsetup .spG > *')].map(e=>e.dataset.spbuild||e.dataset.spbot||e.dataset.spc)
      if(rows.slice(0,2).join()!=='import,create')return'Aktionen oben';if(!['9002','9003','9004'].every(id=>rows.indexOf(id)>=2&&rows.indexOf(id)<5))return'Aufträge direkt unter den Aktionen'
      if(document.querySelectorAll('[data-spc="b9001"]').length!==1)return'fertiger Gegner genau einmal';const b=document.querySelector('[data-spretry]').getBoundingClientRect();if(b.height<40||b.right>innerWidth+1)return'Wiederholen-Schaltfläche'
      if(document.querySelectorAll('#spsetup .btn.pri').length)return'Hauptaktion in der Liste';return''});if(r)issues.push('Spezial: '+r)}
@@ -525,9 +516,9 @@ async function capture(browser,width,height,theme){
     for(const w of width<600?[320,390,430]:[width]){
      await page.setViewportSize({width:w,height})
      const bad=await page.evaluate(()=>{
-      const tiles=[...document.querySelectorAll('#trRules :is([data-td=lpStart],[data-td=classRule],[data-td=free-study]),#trPhases [data-td^=free-],#trGames [data-td]')]
+      const tiles=[...document.querySelectorAll('#trRules :is([data-td=lpStart],[data-td=free-study]),#trPhases [data-td^=free-],#trGames [data-td]')]
       const defects=[]
-      if(tiles.length!==7)defects.push('Kacheln '+tiles.length)
+      if(tiles.length!==6)defects.push('Kacheln '+tiles.length)
       for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
       if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
       // Alle sieben stehen fest da, keine ist nur durch Wischen erreichbar
@@ -544,8 +535,7 @@ async function capture(browser,width,height,theme){
      if(STUDY.id==='take'&&!STUDY.done&&$('prepa').textContent!==trRaw('Tipp'))return'Tipp fehlt'
      if(!!$('otext').textContent.trim()!==!!vis(co))return'Name des Mentors gehört genau dann ans Brett, wenn er etwas sagt';if(document.querySelectorAll('#board').length!==1)return'zweites Brett';
      if(two){const bd=$('board').getBoundingClientRect(),c=(vis(co)?co:$('olabel')).getBoundingClientRect(),pr=$('spKreise').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
-   if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
-     if([...document.querySelectorAll('#hjAtlas .directions button')].map(b=>b.dataset.a).join()!=='pan-left,pan-up,pan-down,pan-right')return'Richtungstasten nicht in Tastaturreihenfolge';
+   if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);
      const a=document.querySelector('#hjAtlas .stop.hero');if(!a)return'Held fehlt';{const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}
 return''});if(r)issues.push(r)}
    issues.push(...await zugang(page))
@@ -565,20 +555,10 @@ return''});if(r)issues.push(r)}
   }
   if(tab==='held'){
    try{
-    const center=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>(el.scrollLeft+el.clientWidth/2)/el.scrollWidth)
-    // Zoom gibt es in der ausgeklappten Karte, die Vergrößerung bleibt danach erhalten.
-    await page.locator('#hjAtlas [data-a=expand]').click();await page.locator('#hjAtlas [data-a=plus]').click();await page.locator('#hjAtlas [data-a=reduce]').click()
-    await page.locator('#hjAtlas .mapScroll').evaluate(el=>{el.scrollLeft=el.scrollWidth*.44-el.clientWidth/2})
-    const before=await center()
-    await page.locator('#hjAtlas [data-a=expand]').click()
-    if(Math.abs(await center()-before)>.01)failures.push([file,'Ausschnitt beim Aufklappen verschoben'])
-    await page.keyboard.press('Escape')
-    if(await page.evaluate(()=>document.activeElement?.dataset.a)!=='expand'||Math.abs(await center()-before)>.01)failures.push([file,'Rückkehr zur Karte fehlerhaft'])
-    // Tastatur, Maus und Geste verschieben dieselbe Karte
-    const sl=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>el.scrollLeft)
-    await page.locator('#hjAtlas .mapScroll').focus();let x0=await sl();await page.keyboard.press('ArrowLeft');await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Pfeiltaste verschiebt die Karte nicht'])
-    await page.locator('#hjAtlas [data-a=expand]').click();x0=await sl();await page.locator('#hjAtlas [data-a=pan-right]').click();await page.waitForTimeout(700);if(!(await sl()>x0))failures.push([file,'Richtungstaste verschiebt die Karte nicht']);await page.locator('#hjAtlas [data-a=reduce]').click()
-    {const b=await page.locator('#hjAtlas .mapScroll').boundingBox();x0=await sl();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+80,b.y+b.height/2,{steps:6});await page.mouse.up();await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Ziehen verschiebt die Karte nicht'])}
+    // Tastatur und Maus verschieben dieselbe Karte, danach steht wieder die Quest im Bild (ausführlich: tests/reisekarte-browser.cjs).
+    const sl=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>el.scrollLeft),zurueck=x=>page.waitForFunction(x=>Math.abs(document.querySelector('#hjAtlas .mapScroll').scrollLeft-x)<2,x,{timeout:5000}).catch(()=>failures.push([file,'Die Karte kommt nicht zurück']))
+    await page.locator('#hjAtlas .mapScroll').focus();const x0=await sl();await page.keyboard.press('ArrowLeft');await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Pfeiltaste verschiebt die Karte nicht']);await zurueck(x0)
+    {const b=await page.locator('#hjAtlas .mapScroll').boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+80,b.y+b.height/2,{steps:6});if(!(await sl()<x0))failures.push([file,'Ziehen verschiebt die Karte nicht']);await page.mouse.up();await zurueck(x0)}
    }catch(e){failures.push([file,e.message])}
   }
   if(tab==='erststart'){

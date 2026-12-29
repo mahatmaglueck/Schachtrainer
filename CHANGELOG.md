@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.95.21 – 2026-12-29
+
+- **Gemeinsam üben, jeder am eigenen Gerät**: Eine Eröffnung lernt ihr jetzt auch dann zu zweit, wenn ihr nicht nebeneinander sitzt. Unter **Spielen → Zu zweit am Brett → Eröffnung lernen** wählst du „An zwei Geräten“ und lädst jemanden aus eurer Nextcloud ein. Los geht es, wenn die andere Person zusagt.
+- **Gleichzeitig oder mit Pausen**: Der Stand bleibt erhalten. Bist du dran, steht es auf **Heute** und unter **Offene Partien**.
+- **Jeder lernt für sich**: Deine Fehler und Tipps siehst nur du, und in deinen Lernstand kommen nur deine Züge.
+- **Mit elektronischem Brett**: Die Züge der anderen Person leuchten auf deinem Brett, deine eigenen spielst du dort.
+- Das ist eine Übung und keine Partie. In Partien gegen andere hilft der Trainer weiterhin nicht.
+
+## 1.95.20 – 2026-12-29
+
+- **Eröffnung zu zweit lernen**: Zwei Menschen lernen dieselbe Eröffnung an einem Brett, jeder mit seiner Farbe. Du findest es unter **Spielen → Zu zweit am Brett** und auf der Seite **Eröffnungen**. Zur Wahl stehen alle Eröffnungen der App und wie viele Züge ihr üben wollt.
+- **Drei Stufen**: Beim **Ansehen** zeigt ein Pfeil den Zug, und der Trainer erklärt die Züge beider Seiten. **Abwechselnd** findet jeder seine Züge selbst und bekommt bei Bedarf einen Hinweis. **Auswendig** geht es ohne Hilfe.
+- **Danach** spielt ihr aus der Stellung weiter oder tauscht die Farben.
+- **Auf dem elektronischen Brett** leuchtet der gezeigte Zug, und nach einem falschen Zug die richtige Figur.
+- In deinen Lernstand kommen nur deine eigenen Züge.
+
+## 1.95.19 – 2026-12-29
+
+- **Zu zweit am Brett**: Unter **Spielen**, Reihe „Gegner“, spielst du gegen jemanden, der neben dir sitzt. Du trägst den Namen ein und wählst, wer Weiß hat und ob eine Uhr läuft. Ein eigenes Konto braucht die andere Person nicht.
+- **Auch auf dem elektronischen Brett**: Ihr zieht einfach beide, die App schreibt mit. Der Bildschirm zeigt Uhr, Züge und wer dran ist. Steht etwas falsch, leuchtet es auf dem Brett.
+- **Gleiche Bedingungen für beide**: Während der Partie gibt es keine Tipps und keine Bewertung. Ihr könnt einen Zug gemeinsam zurücknehmen, euch auf Remis einigen oder aufgeben.
+- **Danach** steht die Partie mit beiden Namen unter „Partien“ und lässt sich nachspielen und auswerten. Sie ändert weder Elo noch Reise noch Spielstärke. Geht ihr mittendrin hinaus, hält die Uhr an, und es geht unter „Offene Partien“ weiter.
+
+## 1.95.18 – 2026-12-29
+
+- **Die Reisekarte kommt ohne Knöpfe aus**: Sie ist immer gleich klein, und die Quest, die dran ist, steht in der Mitte. Du kannst dich mit Finger, Maus oder Tastatur umsehen. Lässt du los, gleitet die Karte von selbst zu deiner Quest zurück. Orte und Held bleiben antippbar.
+- **Trainer haben auf der Reise eine eigene Reihe**: Sie steht direkt unter der Hauptgeschichte. Wer schon da ist, lässt sich dort ansehen und wählen. Wer noch fehlt, zeigt seine Mission, zum Beispiel „Lies „Der Ruf““ oder „Trainerprüfung“, und ein Tipp führt gleich hin.
+- **Neue Reise, alte Freunde**: Beginnst du die Reise von vorn, bleiben alle Trainer, die du schon hast.
+- **Spielen beginnt sofort**: Der goldene Knopf startet gleich eine freie Partie. Gegner, Farbe und Zeit änderst du direkt darunter. Das nächste Duell deiner Reise ist die erste Kachel bei den Bots. Läuft schon eine Partie, setzt der Knopf sie fort.
+- **Eine Seite für alle Gegner**: Reise, Spezial und Freunde stehen als Reiter nebeneinander, zwei Karten pro Reihe mit Bild, Name und Stärke. Auch „Freund herausfordern“, „Trainieren“ und „Neue Partie“ am Brett führen dorthin. Zurück kommst du genau an die Stelle, an der du warst. Favoriten stehen vorn, der eigene Reiter dafür ist weg.
+- **Lernkarten stehen auf „Heute“**: Sind welche dran, siehst du oben die nächste Stellung, das Thema und wie viele es sind. Ein Tipp startet sie. Die Grundsätze gehören jetzt zu den Lernkarten, und auf „Trainieren“ zeigen Lernkarten und Endspiele ihre nächste Stellung.
+
 ## 1.95.17 – 2026-12-29
 
 - **Aufgaben für die Gruppe**: Wer eine Gruppe leitet, gibt im Dozenten-Bereich Aufgaben auf: eine Partie mit Fragen, Taktik, Eröffnung, Endspiel, Lernkarte oder eine eigene Stellung. Vier Fragen, ein Knopf: was, wie viele, für wen, bis wann. Zur eigenen Stellung schlägt die App die Lösung vor.

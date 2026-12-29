@@ -1,0 +1,405 @@
+/* ================= Gemeinsam üben, jeder am eigenen Gerät (Wunsch von René, 28.12.2026) =================
+   Dieselbe Lektion wie in 73b-zuzweitlernen.js, nur zieht hier jeder seine Farbe am eigenen Gerät. Beide müssen zugesagt haben.
+   Den gemeinsamen Stand hält der Server (Pairs.php): Züge und Stufe sehen beide, Fehler und Tipps nur die Person selbst.
+   Wer hinausgeht, macht eine Pause. Es ist eine Übung und keine Partie: keine Wertung, nichts unter „Partien“.
+   In Partien gegen Menschen (Modus „match“) bleibt der Trainer still, daran ändert sich nichts.
+   SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t}, run, rev, since, updated}
+   ZZ.fern: {id, run, offen, notiz, …}. offen ist der eigene Zug, bis der Server ihn hat, notiz ein Fehler oder Tipp dazu. */
+const ZF_TAKT = 2500,
+  ZF_RUHE = 10000;
+const zfRuf = (id, p, body, method = 'POST') =>
+  api('/api/pairs/' + id + p, {
+    method,
+    ...(body ? { body: JSON.stringify(body) } : {}),
+    signal: AbortSignal.timeout?.(20000),
+  });
+const zfDran = () => !ZZ.fern.zu && ZZ.g.turn() === ZZ.ich;
+const zfZuege = () => ZZ.g.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
+const zfName = d => dzVor(d.with.name);
+const zfTitel = d => tdKurz(trRaw(zlLinie(d.line).name));
+// Eine Variante, die es in dieser Fassung der App nicht mehr gibt, lässt sich nur noch beenden.
+const zfKennt = d => zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half;
+const zfNotiz = () => ({ f: ZZ.lern?.fehl || {}, t: [...(ZZ.lern?.tipps || [])] });
+
+function zfMerk(d) {
+  const L = (SO.pairs || []).filter(x => x.id !== d.id);
+  SO.pairs = ['ask', 'on'].includes(d.status) || (d.status === 'no' && d.own) ? [d, ...L] : L;
+  if (mode !== 'duo') cpMalen();
+}
+
+/* ---------- Am Brett ---------- */
+function zfAuf(d) {
+  zfMerk(d);
+  if (!zfKennt(d)) return zfEnde(d);
+  const frei = d.stage === 'free',
+    l = zlLinie(d.line),
+    g = new Chess(),
+    letzter = d.half - 1 - ((d.half - 1 - (d.my === 'b' ? 1 : 0)) % 2);
+  for (const u of d.moves) mvUci(g, u);
+  zzAuf({
+    n: d.with.name,
+    ich: d.my,
+    tc: 'off',
+    g,
+    t: { w: 0, b: 0 },
+    uhr: [],
+    // letzter: der eigene letzte Zug der Variante. Hat der Server ihn, zählt der Durchgang, genau einmal.
+    fern: {
+      id: d.id,
+      d,
+      run: d.run,
+      rev: d.rev,
+      seit: Date.now(),
+      letzter,
+      gezaehlt: frei || d.moves.length > letzter,
+    },
+    lern: frei
+      ? null
+      : {
+          k: d.line,
+          z: Math.ceil(d.half / 2),
+          st: d.stage,
+          l,
+          halb: d.half,
+          fehl: { ...d.note.f },
+          tipps: new Set(d.note.t),
+          versuch: 0,
+          wort: d.moves.length ? '' : T('zw.s.' + d.stage),
+          pfeil: '',
+          fertig: false,
+        },
+  });
+  if (mode !== 'duo') return;
+  if (!zfZiel()) draw();
+  zfTakt(ZF_TAKT);
+}
+// Was nach einem Zug gilt: der Pfeil für den nächsten eigenen, das Ende der Variante oder der Partie danach
+function zfZiel() {
+  const L = ZZ.lern;
+  if (!L) return zzVorbei();
+  if (zzZahl() < L.halb) L.pfeil = L.st === 'see' && zfDran() ? L.l.uci[zzZahl()] : '';
+  else if (!L.fertig) zlFertig(L);
+  return false;
+}
+function zfFrei(u) {
+  if (!mvUci(ZZ.g, u)) return;
+  VW.k = null;
+  zfSenden(u);
+  if (!zzVorbei()) draw();
+}
+function zfSenden(u) {
+  const F = ZZ.fern;
+  F.offen = { move: u, run: F.run, n: zzZahl() - 1 };
+  F.seit = Date.now();
+  zfTakt(0);
+}
+function zfTakt(ms) {
+  const F = ZZ.fern;
+  clearTimeout(F.tm);
+  F.tm = setTimeout(() => zfRunde(F), ms);
+}
+// Immer eines nach dem anderen: der eigene Zug, dann ein Fehler oder Tipp, sonst der Stand der anderen Person.
+async function zfRunde(F) {
+  const da = () => ZZ.on && ZZ.fern === F && !F.zu;
+  if (!da()) return;
+  if (F.laeuft) return void (F.gleich = true);
+  if (F.wahl || (document.hidden && !F.offen && !F.notiz)) return zfTakt(ZF_TAKT);
+  const zug = F.offen,
+    notiz = !zug && F.notiz;
+  let aus = false,
+    gleich = false;
+  F.laeuft = true;
+  F.gleich = F.notiz = false;
+  try {
+    const d = zug
+      ? await zfRuf(F.id, '/move', { ...zug, note: zfNotiz() })
+      : notiz
+        ? await zfRuf(F.id, '/note', { run: F.run, note: zfNotiz() })
+        : await zfRuf(F.id, '', null, 'GET');
+    F.laeuft = false;
+    if (!da()) return;
+    if (zug) F.offen = null;
+    if (!notiz && !F.offen && !F.wahl) zfStand(d);
+  } catch (e) {
+    stErr(e);
+    F.laeuft = false;
+    if (!da()) return;
+    if (zug && e.status === 409) {
+      // Der Stand ist ein anderer, vielleicht vom zweiten Gerät. Es gilt, was der Server hat.
+      F.offen = null;
+      gleich = true;
+    } else if (e.status === 404 && !notiz) return zfZu();
+    else if (!e.status || e.status >= 500) {
+      aus = true;
+      if (notiz) F.notiz = true;
+    }
+  }
+  if (!da()) return;
+  if (!!F.aus !== aus) {
+    F.aus = aus;
+    draw();
+  }
+  zfTakt(gleich || F.gleich ? 0 : Date.now() - F.seit < 300000 ? ZF_TAKT : ZF_RUHE);
+}
+function zfStand(d) {
+  const F = ZZ.fern,
+    H = zfZuege(),
+    neu = d.moves.slice(H.length);
+  if (d.status !== 'on') return zfZu();
+  F.rev = d.rev;
+  if (d.run !== F.run || d.stage !== (ZZ.lern?.st || 'free') || H.some((u, i) => u !== d.moves[i])) return zfAuf(d);
+  zfMerk(d);
+  F.d = d;
+  for (const u of neu) mvUci(ZZ.g, u);
+  if (!F.gezaehlt && d.moves.length > F.letzter) {
+    F.gezaehlt = true;
+    zlMerken(ZZ.lern);
+  }
+  if (!neu.length) return krPaint();
+  F.seit = Date.now();
+  hintSq = null;
+  if (ZZ.lern) Object.assign(ZZ.lern, { versuch: 0, wort: '' });
+  if (!zfZiel()) draw();
+}
+// Die andere Person hat die Übung beendet.
+function zfZu() {
+  const { fern: F, lern: L } = ZZ;
+  F.zu = true;
+  zfMerk({ id: F.id });
+  hintSq = null;
+  if (L) L.pfeil = '';
+  boardClear();
+  draw();
+}
+// Die nächste Stufe gilt für beide. Drücken beide zugleich, zählt nur einer.
+async function zfWeiter(stage, swap = false) {
+  const F = ZZ.fern;
+  if (F.wahl) return;
+  F.wahl = true;
+  try {
+    const d = await zfRuf(F.id, '/next', { stage, swap, rev: F.rev });
+    if (ZZ.fern === F) zfAuf(d);
+  } catch (e) {
+    stErr(e);
+  }
+  F.wahl = false;
+  if (ZZ.fern === F) zfTakt(0);
+}
+function zfEnde(d) {
+  askBox(T('zf.ende'), {
+    danger: true,
+    yes: T('zz.ende'),
+    text: T('zf.ende.t', { n: zfName(d) }),
+    run: async () => {
+      const F = ZZ.fern?.id === d.id ? ZZ.fern : {};
+      // Solange es läuft, fragt niemand nach dem Stand. Sonst hieße es, die andere Person habe beendet.
+      F.wahl = true;
+      try {
+        await zfRuf(d.id, '', null, 'DELETE');
+      } catch (e) {
+        F.wahl = false;
+        if (e.status !== 404) throw e;
+      }
+    },
+    done: () => {
+      if (ZZ.fern?.id === d.id) spSelEnter();
+      zfMerk({ id: d.id });
+    },
+  });
+}
+const zfTatEnde = () => ({ k: 'ende', ic: 'flag', t: T('zf.ende'), f: () => zfEnde(ZZ.fern.d) });
+const zfTaten = () =>
+  ZZ.fern.zu
+    ? [{ k: 'raus', gold: true, t: trRaw('Zur Spielauswahl'), f: () => spSelEnter() }]
+    : [
+        // Mitten im Spiel steht es unter „Mehr“: Es fängt für beide neu an.
+        {
+          k: 'nochmal',
+          gold: !!ZZ.res,
+          ic: ZZ.res ? 'neustart' : 'route',
+          t: stT(['Nochmal', 'Again']),
+          f: () => zfWeiter('see'),
+        },
+        { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zfWeiter('see', true) },
+        zfTatEnde(),
+      ];
+KS_BAND.unshift([() => mode === 'duo' && ZZ.fern && (ZZ.fern.zu || !ZZ.lern), zfTaten]);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && ZZ.on && ZZ.fern) zfTakt(0);
+});
+
+/* ---------- Einladen ---------- */
+// Auf der Startseite (zzSeite): An zwei Geräten sucht man die andere Person in der Nextcloud.
+const zfFelder = () =>
+  `<label class="lgName">${esc(T('zz.wer'))}<input type="search" id="zfQ" autocomplete="off" placeholder="${esc(T('mt.search'))}"></label><div class="dzLeute" id="zfF"></div><div class="dzLeute" id="zfL"></div><p class="hint" id="zfM" role="status"></p>`;
+function zfWahl(p, w, malen) {
+  const leute = new Map(),
+    offen = glOffen(p),
+    zeig = () => {
+      $('zfL').innerHTML = [...leute]
+        .map(([uid, name]) => dzKopf({ uid, name }, `data-zfto="${esc(uid)}"`, w.to?.uid === uid))
+        .join('');
+    },
+    nimm = (uid, name) => {
+      leute.set(uid, name);
+      w.to = { uid, name };
+      zeig();
+      malen();
+    },
+    bekannt = L => {
+      for (const d of Array.isArray(L) ? L : [])
+        if (d.opp && !/^[*?]$/.test(d.opp) && leute.size < 8 && !leute.has(d.opp)) leute.set(d.opp, d.oppName);
+      zeig();
+    };
+  $('zfL').onclick = e => {
+    const u = e.target.closest('[data-zfto]')?.dataset.zfto;
+    if (u) nimm(u, leute.get(u));
+  };
+  cpSuche('zfQ', 'zfF', 'zfM', offen, x => x.id === window.__NC?.uid || x.id === w.to?.uid, nimm);
+  bekannt(MT.list);
+  if (!Array.isArray(MT.list))
+    api('/api/matches')
+      .then(L => offen() && bekannt(L))
+      .catch(stErr);
+}
+const zfLaden = (w, ich) =>
+  api('/api/pairs', {
+    method: 'POST',
+    body: JSON.stringify({
+      to: w.to.uid,
+      line: w.k,
+      half: Math.min(zlLinie(w.k).uci.length, 2 * w.z, 40),
+      stage: w.st,
+      side: ich,
+    }),
+  });
+
+/* Vor dem Beginn: eine Einladung beantworten, auf die Zusage warten oder eine Absage lesen */
+function zfSeite(d) {
+  let tm = null,
+    busy = false;
+  const s = hjPage('zfw', esc(T('zf.t')), '<div id="zfB"></div><p class="hint" id="zfE" role="alert"></p>', () =>
+      clearTimeout(tm),
+    ),
+    offen = glOffen(s),
+    warte = d.own && d.status === 'ask',
+    knopf = (id, t, art = '') => `<button type="button" class="btn${art}" id="${id}">${esc(t)}</button>`,
+    zu = () => {
+      s.__close();
+      zfMerk({ id: d.id });
+    },
+    tu = async (f, dann) => {
+      if (busy) return;
+      busy = true;
+      $('zfE').textContent = '';
+      try {
+        const x = await f();
+        if (offen()) dann(x);
+      } catch (e) {
+        stErr(e);
+        if (!offen()) return;
+        if (e.status === 404) zu();
+        else $('zfE').textContent = T('rn.fail');
+      }
+      busy = false;
+    },
+    los = x => {
+      if (x.status === 'on') zfAuf(x);
+      else if (x.status !== 'ask') {
+        s.__close();
+        zfSeite(x);
+      }
+    },
+    // Wer wartet, ist dabei, sobald die andere Person zusagt.
+    lauschen = () => {
+      tm = setTimeout(async () => {
+        try {
+          const x = !document.hidden && !busy && (await zfRuf(d.id, '', null, 'GET'));
+          if (x && offen()) los(x);
+        } catch (e) {
+          stErr(e);
+          if (e.status === 404 && offen()) zu();
+        }
+        if (offen()) lauschen();
+      }, 5000);
+    };
+  $('zfB').innerHTML = `${
+    d.own
+      ? `<p class="hint">${esc(T(warte ? 'zf.wartet' : 'zf.nein', { n: d.with.name }))}</p>`
+      : pbSagt(d.with, T('zf.sagt'))
+  }<div class="cupMein">${tdArt(zfArt(d))}<span><b>${esc(zfTitel(d))}</b><small>${esc([T('zw.n', { n: Math.ceil(d.half / 2) }), T(d.my === 'w' ? 'mt.youw' : 'mt.youb')].join(' · '))}</small></span></div>
+<div class="cupTun">${
+    d.own
+      ? warte
+        ? knopf('zfWeg', T('mt.open.withdraw'))
+        : ''
+      : knopf('zfJa', T('cup.join'), ' pri') + knopf('zfNein', T('cup.no'))
+  }</div>${d.status === 'no' ? '' : `<p class="hint">${esc(T('zf.nur'))}</p>`}`;
+  if ($('zfJa')) $('zfJa').onclick = () => tu(() => zfRuf(d.id, '/me', { join: true }), los);
+  if ($('zfNein')) $('zfNein').onclick = () => tu(() => zfRuf(d.id, '/me', { join: false }), zu);
+  if ($('zfWeg')) $('zfWeg').onclick = () => tu(() => zfRuf(d.id, '', null, 'DELETE'), zu);
+  if (warte) lauschen();
+  // Eine Absage ist mit dem Lesen erledigt.
+  if (d.own && !warte)
+    zfRuf(d.id, '', null, 'DELETE')
+      .then(() => zfMerk({ id: d.id }))
+      .catch(stErr);
+}
+async function zfGo(d) {
+  if (d.status !== 'on') return zfSeite(d);
+  try {
+    d = await zfRuf(d.id, '', null, 'GET');
+  } catch (e) {
+    stErr(e);
+    if (e.status === 404) return zfMerk({ id: d.id });
+  }
+  if (d.status === 'on') zfAuf(d);
+  else zfMerk(d);
+}
+
+/* ---------- Karten auf „Heute“, Kacheln unter „Spielen“ ---------- */
+// Vor dem Beginn die Stellung, auf die es hinausläuft, danach die, die gerade am Brett steht
+const zfArt = d => {
+  const U = d.status === 'on' ? d.moves : zlLinie(d.line).uci.slice(0, d.half);
+  return { fen: tdFen('', U), flip: d.my === 'b', last: U.at(-1) };
+};
+const zfFertig = d => d.stage !== 'free' && d.moves.length >= d.half;
+const zfStatus = d =>
+  d.status === 'ask'
+    ? T(d.own ? 'zf.ask' : 'cup.new.ask')
+    : d.status === 'no'
+      ? T('zf.nein', { n: zfName(d) })
+      : d.turn
+        ? T('mt.yourturn')
+        : zfFertig(d)
+          ? T('zw.' + d.stage)
+          : T('mt.theirturn', { n: zfName(d) });
+const zfKacheln = () =>
+  (SO.pairs || []).map(d => ({
+    id: 'pair-' + d.id,
+    art: zfArt(d),
+    t: zfName(d),
+    // Zwischen den offenen Partien steht dabei, dass es eine Übung ist.
+    r: T('zf.kurz') + ' · ' + zfStatus(d),
+    k: T('zf.kurz'),
+    hot: d.turn || (d.status === 'ask' && !d.own),
+    go: () => zfGo(d),
+  }));
+const zfCards = () =>
+  (SO.pairs || [])
+    .filter(d => d.turn || (d.status === 'ask' && !d.own))
+    .map(d => ({
+      id: 'pair-' + d.id,
+      ic: 'users',
+      pic: 'dorf3',
+      nc: d.with,
+      art: zfArt(d),
+      rang: d.turn ? 1 : 0.6,
+      at: d.updated * 1000,
+      line: d.turn ? T('mt.yourturn') : d.with.name,
+      t: T('zf.mit', { n: zfName(d) }),
+      r: zfTitel(d),
+      p: d.turn ? '' : T('cup.card.ask', { n: zfName(d) }),
+      main: T(d.turn ? 'today.resume' : 'today.look'),
+      go: () => zfGo(d),
+    }));

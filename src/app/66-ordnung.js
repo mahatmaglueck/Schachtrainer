@@ -61,8 +61,7 @@ function mkLeave(id) {
   }
 }
 function mkRefresh() {
-  if (SPV.grp === 'fav' && !spLists().fav.length) SPV.grp = 'reise';
-  if (view === 'spiel') spRender();
+  spRender();
   pfPaint();
   if (prKey) prPaint(prKey);
 }
@@ -72,7 +71,7 @@ function mkArchive(id) {
   if (!mkOwn(c)) return;
   mkArch(id, on);
   if (on) mkLeave(id);
-  else if (SPV.d) SPV.grp = 'spezial';
+  else SPV.grp = 'spezial';
   mkRefresh();
   spSay(T(on ? 'mk.archived' : 'mk.restored', { n: c.n }));
 }
@@ -102,7 +101,7 @@ function mkDelete(id) {
       mkLeave(id);
       if (prKey === id) $('cpw').__close();
       mkRefresh();
-      $('splisth')?.focus({ preventScroll: true });
+      spSeite()?.querySelector('[data-spg=spezial]')?.focus({ preventScroll: true });
       spSay(T('mk.deleted', { n: c.n }));
     },
   });
@@ -123,5 +122,5 @@ document.addEventListener('click', e => {
     d.mkfav ? '[data-mkfav="' + CSS.escape(d.mkfav) + '"]' : '[data-mkarch="' + CSS.escape(d.mkarch) + '"]',
   );
   if (same) same.focus({ preventScroll: true });
-  else if (box?.id === 'spsetup') $('splisth')?.focus({ preventScroll: true });
+  else if (box?.id === 'spsetup') box.querySelector('[data-spg=spezial]')?.focus({ preventScroll: true });
 });

@@ -544,7 +544,8 @@ function lotteZug(t) {
 function playTap(n) {
   if (PG.over) return;
   if (view == 'spiel' && !chosen()) {
-    openPicker('spiel');
+    spSelEnter();
+    spSetup();
     return;
   }
   if (coachOn() && CO.wait && game && !game.game_over()) {
@@ -881,7 +882,10 @@ $('playan').onclick = () => {
     saved = game.__archive.saved;
   // Die Analyse führt dorthin zurück, wo die Partie begann, nicht nach „Trainieren“.
   GV.from = spFrom() || { t: trRaw('Zur Spielauswahl'), go: () => goTab('spielen') };
-  const mySide = side;
+  partieAnalysieren(pgnTxt, side, 'trainer', saved);
+};
+// Eine eben gespielte Partie auswerten. saved: So liegt sie schon auf dem Server.
+function partieAnalysieren(pgnTxt, mySide, quelle, saved) {
   mode = 'learn';
   game = null;
   setView('game');
@@ -895,7 +899,7 @@ $('playan').onclick = () => {
   GV.showImport = false;
   $('gpgn').value = pgnTxt;
   log('Import', 'Partie aus „Spielen“ übernommen');
-  if (window.__SERVER) srvAddCurrent('trainer', pgnTxt, saved);
+  if (window.__SERVER) srvAddCurrent(quelle, pgnTxt, saved);
   if (GV.an.length) classify();
   gRender();
   if (GV.cls.length) {
@@ -904,5 +908,5 @@ $('playan').onclick = () => {
   }
   GV.intent = 'analysis';
   analyse();
-};
+}
 $('playchat').onclick = () => coChat();

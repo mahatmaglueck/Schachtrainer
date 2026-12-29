@@ -194,7 +194,7 @@ function setView0(v) {
       setMode('play', true);
       return;
     }
-    spSelEnter('list');
+    spSelEnter();
     return;
   }
   if (v == 'gegner') {
@@ -243,16 +243,14 @@ function setView0(v) {
    nur eine Live-Partie auf Lichess hält einen fest (setView). */
 function tabAgain(t) {
   const deep =
-    t === 'spielen'
-      ? view === 'spiel' && (!SPV.sel || SPV.d || SPV.tab !== 'list')
-      : t === 'held' && (HJ.open || HJ.diary);
+    t === 'spielen' ? view === 'spiel' && (!SPV.sel || SEITEN.stack.length) : t === 'held' && (HJ.open || HJ.diary);
   if (!deep) return;
   if (t === 'held') {
     HJ.open = HJ.read = null;
     HJ.diary = false;
     JR.at = {};
   } else {
-    SPV.d = SPV.ask = SPV.back = null;
+    SPV.ask = SPV.back = null;
     SP.startMoves = null;
   }
   if (view === 'spiel' || view === 'held') setView(view);

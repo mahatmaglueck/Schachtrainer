@@ -25,7 +25,9 @@ const prList = rows => (rows.length ? `<ul class="prList">${rows.map(x => `<li>$
 /* Deine gespeicherten Partien gegen eine Figur, neueste zuerst */
 function prVersus(c) {
   const name = c.n.toLowerCase();
-  return (TV.data?.games || []).filter(
+  // Partien zu zweit an einem Gerät zählen nicht zur Leistung und stehen deshalb nur in der Partienliste.
+  const L = c.site === 'duo' ? (SP.games || []).filter(g => g.source === 'duo') : TV.data?.games || [];
+  return L.filter(
     g =>
       g.my_color &&
       String((g.my_color === 'w' ? g.black : g.white) || '')
@@ -108,6 +110,7 @@ function prHead(D) {
 }
 // Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt: zwei Kreise, jeder Tipp schaltet weiter, darunter der Stand in einer Zeile (René, 27.12.2026).
 const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
+  PR_ZEIT = ['off', '5+3', '10+5', '15+10'],
   prNach = (L, x) => L[(L.indexOf(x) + 1) % L.length];
 const prKreis = (id, attr, name, bild) =>
     `<button type="button" class="btn kr" id="${id}" ${attr} aria-label="${esc(name)}" title="${esc(name)}">${bild}</button>`,
@@ -130,7 +133,7 @@ function prWahl(c) {
     // In der Reise steht die Bedenkzeit fest.
     prKreis(
       'prUhr',
-      spStep(c.id) ? 'disabled' : `data-sptc="${prNach(['off', '5+3', '10+5', '15+10'], uhr)}"`,
+      spStep(c.id) ? 'disabled' : `data-sptc="${prNach(PR_ZEIT, uhr)}"`,
       stT(['Bedenkzeit', 'Time control']) + ': ' + (ohne ? spTcTx(uhr) : spTcHint(uhr)),
       ohne ? icon('clock') : `<span class="krZeit">${esc(uhr)}</span>`,
     )
@@ -467,7 +470,9 @@ function prPerson(key) {
         ? 'match'
         : p.src === 'chesscom'
           ? 'site'
-          : '';
+          : p.src === 'duo'
+            ? 'duo'
+            : '';
   return {
     key,
     kind: 'plat',
@@ -1050,8 +1055,8 @@ function cpOpen(key, tab = 'over', from = null) {
       if (row)
         setTimeout(() => {
           if (document.activeElement === document.body || document.activeElement?.closest('#cpw'))
-            $('spsetup')
-              .querySelector(`[data-spc="${CSS.escape(row)}"]`)
+            spSeite()
+              ?.querySelector(`[data-spc="${CSS.escape(row)}"]`)
               ?.focus({ preventScroll: true });
         }, 0);
     },
@@ -1153,10 +1158,8 @@ function prBind(w, D, B) {
       return;
     }
     goTab('spielen');
-    spSelEnter('list');
-    spSetup();
-    SPV.grp = 'spezial';
-    spRender();
+    spSelEnter();
+    spSetup('spezial');
     const open = document.querySelector('[data-spbuild=import]');
     if (!open) return;
     spBuildOpen(open);
@@ -1184,6 +1187,11 @@ function prBind(w, D, B) {
       lgPage(D.n);
       return;
     }
+    if (k === 'duo') {
+      close();
+      zzSeite(D.n);
+      return;
+    }
     if (k === 'match') {
       close();
       mtCreate(D.p);
@@ -1198,7 +1206,7 @@ function prBind(w, D, B) {
     if (k === 'play' && rvAsks(D.c.id)) return rvAsk(D.c.id);
     close();
     try {
-      closePicker();
+      spSeiteZu();
     } catch (e) {
       stErr(e);
     }
@@ -1215,6 +1223,7 @@ function prBind(w, D, B) {
         stErr(e);
       }
       hjToast(stT(['Dein Trainer: ', 'Your coach: ']) + D.n);
+      if (view === 'held') hjRender();
       return;
     }
     if (k === 'play') {
@@ -1239,11 +1248,7 @@ function prTrain(D, k, w) {
     return;
   }
   w.__close();
-  try {
-    closePicker();
-  } catch (e) {
-    stErr(e);
-  }
+  spSeiteZu();
   if (k === 'build') {
     makeBot(D.c?.plat ? D.c.site : 'chesscom', D.c?.plat ? D.n : D.acc);
     return;

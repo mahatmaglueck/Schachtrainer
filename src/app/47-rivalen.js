@@ -179,7 +179,7 @@ function rvAnswer(id, yes) {
 }
 // Die Karte des Gegners öffnen. Der Fokus liegt auf dem Start.
 function spKarte(id) {
-  if (view !== 'spiel') goTab('spielen');
+  if (view !== 'spiel' && !spSeite()) goTab('spielen');
   cpOpen(id, 'over', SPV.back);
   prPlayFocus();
 }
@@ -190,7 +190,7 @@ function rvReady(id) {
     prPaint(id);
     prPlayFocus();
   } else spKarte(id);
-  if (SPV.d) spRender();
+  spSeitePaint();
   const c = spOpp(id);
   spSay(T('rv.done', { n: c.n, e: Number(c.elo).toLocaleString(LANG || 'de') }));
 }
@@ -212,7 +212,7 @@ function rvNormal(id) {
   r.on = 0;
   rvAnswer(id, false);
   prPaint(id);
-  if (SPV.d) spRender();
+  spSeitePaint();
   $('cpw').querySelector('[data-rvgo],[data-pract=play]')?.focus();
 }
 /* Rivalen erscheinen unter „Spielen → Bots“ in der rechten Spalte (spSide, 48-spielauswahl.js) */

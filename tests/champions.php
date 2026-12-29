@@ -78,10 +78,10 @@ namespace {
 	check($c->forBot('spassky') === null && $c->forBot('carlsen') === null && $c->forBot('hikaru') === null && count(Champions::LEGENDS) === 10, 'Nur die zehn Legenden lassen sich nachbauen');
 	check(isset($data->dirs['wm']->files['weltmeister.json']), 'Einmal gerechnet, dann abgelegt');
 
-	// 5 · Du spielst wie …: erst ab 20 Partien, aus eigenen und gemeinsamen, importierte fremde zählen nicht
+	// 5 · Du spielst wie …: erst ab 20 Partien, aus eigenen und gemeinsamen, importierte fremde und Partien zu zweit an einem Gerät zählen nicht
 	$add = function (string $uci, string $side, int $n, string $src = 'trainer') use ($db): void { for ($i = 0; $i < $n; $i++) { $db->pdo->prepare('INSERT INTO st_games VALUES (?,?,?,?,?)')->execute(['rene', $uci, $side, $i, $src]); } };
 	$ital = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1g1 g8f6 d2d3 d7d6 c2c3 e8g8 b1d2 a7a6 c4b3 c5a7 h2h3 h7h6 f1e1 f8e8 d2f1 c8e6';
-	$add($ital, 'w', 10); $add($ital, 'b', 9); $add($ital, 'w', 30, 'pgn'); $add('e2e4 e7e5', 'w', 5);
+	$add($ital, 'w', 10); $add($ital, 'b', 9); $add($ital, 'w', 30, 'pgn'); $add($ital, 'w', 30, 'duo'); $add('e2e4 e7e5', 'w', 5);
 	check($c->like('rene') === ['games' => 19] && $c->saved(['rene']) === [], 'Neunzehn reichen nicht: ' . json_encode($c->like('rene')));
 	$db->pdo->prepare('INSERT INTO st_matches VALUES (?,?,?,?,?)')->execute(['anna', 'rene', $ital, 'done', 99]);
 	$r = $c->like('rene');

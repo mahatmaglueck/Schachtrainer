@@ -11,7 +11,7 @@ async function api(path,opt){
  if(!r.ok)throw Object.assign(new Error(j.detail||j.message||('Fehler '+r.status)),{status:r.status});
  return j;
 }
-const SRC={lichess:'Lichess',chesscom:'Chess.com',pgn:'PGN',trainer:'Trainer'};
+const SRC={lichess:'Lichess',chesscom:'Chess.com',pgn:'PGN',trainer:'Trainer',get duo(){return T('zz.kurz')}};
 function rowHTML(g){
  const me=g.my_color,opp=me=='w'?[g.black,g.black_elo]:me=='b'?[g.white,g.white_elo]:null;
  const title=opp?stT(['Gegen {n}','Against {n}']).replace('{n}',(opp[0]||'?')+(opp[1]?' ('+opp[1]+')':'')):`${g.white||stT(['Weiß','White'])} – ${g.black||stT(['Schwarz','Black'])}`;

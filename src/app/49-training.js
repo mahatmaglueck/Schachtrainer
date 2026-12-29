@@ -213,7 +213,7 @@ function trainingOptions() {
       () => guard(() => goPartien()),
       'apply',
     ],
-    ['gegner', 'search', T('class.opponent'), T('class.style'), () => openPicker('gegner'), 'apply'],
+    ['gegner', 'search', T('class.opponent'), T('class.style'), () => spSetup('', 'ueben'), 'apply'],
   ];
 }
 // Zurück geht es dorthin, wo die Übung begann.
@@ -243,7 +243,7 @@ function trainingOn() {
    die noch nicht sitzt, im Kreis. Danach folgt, was im Tagesplan noch offen ist. */
 const TR_PLAN = ['opening', 'tac', 'end', 'study', 'lp', 'again', 'own'];
 function trainingDueRest() {
-  return tdFaellig(tdPlan().tasks)?.alle.filter(x => !(TDL.due?.[x.id] <= (x.n || 1))) || [];
+  return tdFaelligAlle(tdPlan().tasks).filter(x => !(TDL.due?.[x.id] <= (x.n || 1)));
 }
 function trainingDue() {
   const x = trainingDueRest()[0];
@@ -464,33 +464,28 @@ function trRepeats(alle) {
       });
   return alle ? out : out.slice(0, 10);
 }
-// Die drei Unterrichtsformen. Der Trainer wählt die Aufgabe, die Karte zeigt den Stand.
-// kuer: für die Auswahl oben, dort steht nichts als fällig (das zeigt „Heute“)
-function trLessons(kuer) {
-  const s = lpLoad(),
-    due = l => (kuer ? 0 : Object.values(l).filter(x => x?.next <= hjToday()).length);
-  const cards = due(s.cards),
-    rules = Object.fromEntries(Object.entries(s.rules || {}).filter(([k]) => +k >= 0 && +k < 22)),
-    known = Object.values(rules).filter(lpRuleFest).length,
-    late = due(rules);
+/* Die Unterrichtsformen. Lernkarten und Grundsätze gehören zusammen: Was dran ist, kommt zuerst, sonst wählt der Trainer.
+   Die Kachel zeigt die Stellung, mit der es losgeht, dazu Thema und Anzahl (Wunsch von René, 29.12.2026). */
+// Eine Zeile auf der schmalsten Kachel. Chinesische und japanische Zeichen sind doppelt so breit.
+const trPasst = s => [...s].reduce((a, c) => a + (c > '\u2e80' ? 2 : 1), 0) <= 15;
+// „3 · Gabel“. Was abgeschnitten würde, bekommt das kurze Wort.
+function trThema(n, { t, regel }) {
+  const mit = x => [n || '', x].filter(Boolean).join(' · ');
+  return t && trPasst(mit(t)) ? mit(t) : mit(T(regel ? 'class.rule' : n ? 'kz.due' : 'kz.you'));
+}
+function trLessons() {
+  const F = TD_KARTEN.map(id => tdFaelligAlle(tdPlan().tasks).find(x => x.id === id)).filter(Boolean),
+    n = F.reduce((sum, x) => sum + x.n, 0),
+    naechste = n ? null : lessonWahl(),
+    bild = n ? lessonBild(F[0]) : naechste;
   return [
     {
       id: 'lpStart',
-      art: cards ? { ic: 'book', n: cards } : { ic: 'book' },
+      art: bild.art || { ic: 'book' },
       t: T('class.cards'),
-      r: cards ? T('tr.due', { d: spWhen(Date.now() / 1000) }) : T('tr.chosen'),
-      k: T(cards ? 'kz.due' : 'kz.you'),
-      hot: !!cards,
-      go: lessonCards,
-    },
-    {
-      id: 'classRule',
-      art: late ? { ic: 'bulb', n: late } : { ic: 'bulb' },
-      t: T('class.rule'),
-      r: late ? T('tr.due', { d: spWhen(Date.now() / 1000) }) : T('today.of', { n: known, m: 22 }),
-      k: late ? T('kz.due') : '',
-      hot: !!late,
-      go: () => lpExample(lessonRule()),
+      // Stehen die fälligen Karten schon im Plan von „Heute“, zählen sie hier trotzdem.
+      r: trThema(n || lpFaellig().length, bild),
+      go: n ? F[0].go : naechste.go,
     },
     {
       id: 'free-study',
@@ -525,7 +520,8 @@ function trProbe() {
 // Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
 function trOptions() {
   const ends = egRes(),
-    solved = ENDG.filter(e => ends[e.id]?.help === false).length;
+    solved = ENDG.filter(e => ends[e.id]?.help === false).length,
+    ziel = ENDG.find(e => ends[e.id]?.help !== false);
   const rating = prTacRating(),
     n = TV.data?.games?.length || 0,
     mot = TV.sk?.W?.mot || {};
@@ -533,7 +529,11 @@ function trOptions() {
     kind = own?.t || ['hang', 'mate', 'mated'].filter(k => mot[k] > 0).sort((a, b) => mot[b] - mot[a])[0];
   const state = {
     taktik: rating ? { art: { ic: 'puzzle', n: rating }, r: T('pr.rating') } : { art: { ic: 'puzzle' } },
-    endspiel: { art: { ic: 'king' }, r: solved ? T('today.of', { n: solved, m: ENDG.length }) : null },
+    // Das nächste ungelöste Endspiel im Bild. Es öffnet sich auch.
+    endspiel: {
+      art: ziel ? { fen: ziel.fen, flip: ziel.fen.split(' ')[1] === 'b', zoom: 1 } : { ic: 'king' },
+      r: ziel && trPasst(trRaw(ziel.t)) ? trRaw(ziel.t) : T('today.of', { n: solved, m: ENDG.length }),
+    },
     own: { art: biKraft(), r: kind ? T('tv.l.mot.' + kind) : null },
     game: n ? { art: { ic: 'chart', n: n >= 300 ? '300+' : n }, r: T('sub.mygames') } : { art: { ic: 'chart' } },
     gegner: { art: { ic: 'search' } },
@@ -695,7 +695,7 @@ function trAdvice(options) {
       why: tdReason({ action: 'opening', lesson: line }) || T('path.next') + '.',
       go: () => olStart(line),
     };
-  return { ...trLessons(true)[0], id: 'advice', why: T('path.next') + '.' };
+  return { ...trLessons()[0], id: 'advice', why: T('path.next') + '.' };
 }
 // Was es gerade gibt: Empfehlung und alle Reihen. Feste Zugänge stehen in jeder Reihe vorn.
 function trContent(first) {
@@ -756,18 +756,21 @@ function trContent(first) {
 function trPicks({ options, advice }) {
   const opt = id => options.find(o => o.id === 'free-' + id),
     open = mistGroups().reduce((n, g) => n + g.open, 0),
-    lessons = trLessons(true);
+    lessons = trLessons();
   const elo = (typeof strategyElo === 'function' ? strategyElo() : null) ?? lpLoad().probe?.level ?? 0;
-  return [
-    open > 0 && { ...opt('own'), ...mistCard(), r: T('tr.open', { n: open }) },
-    opt('taktik'),
-    (elo >= 1000 || REP.some((_, i) => lwSteps(i)[0].n > 0)) && lwCard(),
-    lessons[0],
-    !grOpen().length && lessons[1],
-    lwCard(),
-  ]
-    .filter((x, i, L) => x && x.t !== advice?.t && L.findIndex(y => y?.id === x.id) === i)
-    .slice(0, 3);
+  return (
+    [
+      open > 0 && { ...opt('own'), ...mistCard(), r: T('tr.open', { n: open }) },
+      opt('taktik'),
+      (elo >= 1000 || REP.some((_, i) => lwSteps(i)[0].n > 0)) && lwCard(),
+      lessons[0],
+      opt('endspiel'),
+      lessons.find(x => x.id === 'free-study'),
+    ]
+      // Was oben schon empfohlen wird, steht hier nicht noch einmal.
+      .filter((x, i, L) => x && ![x.t, x.r].includes(advice?.t) && L.findIndex(y => y?.id === x.id) === i)
+      .slice(0, 3)
+  );
 }
 const TR_ALL = { first: '' };
 const trFrom = () => T('tab.train');

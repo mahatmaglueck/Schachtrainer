@@ -23,6 +23,8 @@ async function dzLoad() {
   SO.live = j?.live || [];
   // Turniere (65h-turnier.js)
   SO.cups = j?.cups || [];
+  // Gemeinsam üben (73c-zuzweitfern.js)
+  SO.pairs = j?.pairs || [];
   const vorher = JSON.stringify(SO.teachers || []);
   SO.teachers = j?.teachers || [];
   if (view === 'coach' && vorher !== JSON.stringify(SO.teachers)) prMine();
@@ -65,7 +67,7 @@ function dzfArt(q, at) {
 
 const dzCards = () => [
   // Was gerade läuft und was zu lesen ist, zeigt der zweite Teil
-  ...(MEHR.da ? [...glCards(), ...pbCards(), ...cpCards()] : []),
+  ...(MEHR.da ? [...glCards(), ...pbCards(), ...cpCards(), ...zfCards()] : []),
   ...(SO.tasks || [])
     .filter(t => t.n < t.goal)
     .map(t => ({
