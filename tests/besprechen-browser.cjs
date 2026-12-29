@@ -19,8 +19,10 @@ module.exports=async function besprechen(browser,out){
  await Promise.all([[390,'light','de'],[320,'dark','ru'],[1280,'light','de']].map(async([width,theme,lang])=>{
   const S=neuerServer(),x=await browser.newContext({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce'}),errors=[],at=` ${lang} ${width}`
   const auf=async uid=>{const p=await x.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(uid+' '+(e.stack||e.message)));await S.route(p,uid)
+   // Der Testserver kennt nur René. Sonst steht sein Name da, sobald die App den Spielstand nachlädt.
+   await p.route(/\/api\/hero$/,async r=>{const a=await r.fetch(),j=await a.json();return r.fulfill({response:a,json:{...j,me:{id:uid,name:uid==='ada'?'Ada Muster':'Jana Muster'}}})})
    await p.addInitScript(([l,uid])=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v);let c;Object.defineProperty(window,'__NC',{get:()=>c,set:v=>{c={...v,teach:uid==='jana',uid,name:uid==='ada'?'Ada Muster':'Jana Muster'}},configurable:true})},[lang,uid])
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.waitForFunction(()=>MEHR.da&&HJ.synced&&TDL.da);await p.evaluate(()=>{HJ.me=null;askTrainer=async()=>{}});return p}
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.waitForFunction(()=>MEHR.da&&HJ.synced&&TDL.da);await p.evaluate(()=>{askTrainer=async()=>{}});return p}
   const T=(p,k,o)=>p.evaluate(([k,o])=>T(k,o),[k,o]),shot=(p,n)=>out&&p.waitForTimeout(150).then(()=>p.screenshot({path:path.join(out,`besprechen-${n}-${lang}-${width}.png`),fullPage:true}))
   const gut=async p=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Querrollen'+at);for(const b of await p.locator('#pbw button:visible:not(:disabled)').all())assert.ok((await b.boundingBox()).height>=43.5,'Knopf hoch genug: '+await b.innerText()+at)},zu=p=>p.locator('#pbw .pgBack').click()
   try{

@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '2d2550e8df') return;
+if (bau === '73bf2dcc61') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -21966,35 +21966,6 @@ const dzMein = () =>
 SO.teachers?.length
 ? `<button type="button" class="btn" id="prSieht">${icon('eye')} ${esc(T('dz.sees.t'))}</button>`
 : '';
-function dzSieht(L) {
-const s = hjPage('dzsw', esc(T('dz.sees.t')), ''),
-zeig = i => {
-s.querySelector('.ced-b').innerHTML =
-(L.length > 1
-? `<div class="dzLeute">${L.map((x, k) => dzKopf(x, `data-dzsee="${k}"`, k === i)).join('')}</div>`
-: '') + dzSiehtText(L[i]);
-pbReihe(s.querySelector('#pbMeine'), L[i]);
-s.querySelectorAll('[data-dzsee]').forEach(
-b =>
-(b.onclick = () => {
-zeig(+b.dataset.dzsee);
-s.querySelector(`[data-dzsee="${b.dataset.dzsee}"]`).focus();
-}),
-);
-};
-zeig(0);
-}
-const dzKopf = (m, attr, an) =>
-`<button type="button" ${attr} aria-pressed="${an}"><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></button>`;
-function dzSiehtText(from) {
-const n = dzVor(from.name),
-liste = (keys, ic, art) =>
-`<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
-return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
-<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div>
-<h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
-<p class="hint">${esc(T('dz.leave', { n }))}</p>`;
-}
 const JourneyAtlas = (() => {
 const regions = [{ x: 0, y: 0, w: 1536, h: 1024, image: HJ_IMG + 'atlas.jpg' }];
 const points = {

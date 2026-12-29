@@ -147,7 +147,7 @@ final class JourneyPlan {
 			// Nachgeladene Geschichten zählen ihre Abschnitte durch: <Kennung>1, <Kennung>2 …
 			return !empty($hero['done'][$first[$id] ?? $id . '1']) ? 0 : 5;
 		}
-		// Eine Aufgabe vom Dozenten hat einen Termin und geht vor.
-		return ['task'=>0, 'talk'=>1, 'rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
+		// Was vom Dozenten kommt, geht vor, zuerst die Aufgabe, denn sie hat einen Termin (Reihenfolge in JourneyAlerts).
+		return ['task'=>0, 'talk'=>0, 'rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
 	}
 }
