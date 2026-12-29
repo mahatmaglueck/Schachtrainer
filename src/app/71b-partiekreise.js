@@ -134,7 +134,12 @@ function krKnopf(id, wort, gold) {
 
 /* Goldener Knopf und Kreise teilen sich immer eine Reihe, und sein Text bleibt einzeilig (Wunsch von René, 27.12.2026). Passt er nicht
    neben zwei Kreise, ist er ein goldener Kreis mit Zeichen. Der erste Tipp klappt ihn zur vollen Schrift auf, der zweite geht los. */
-function krPlatz(row, knapp) {
+// Das offene Menü folgt erst, wenn die Knöpfe endgültig verteilt sind. Beim Messen ist es kurz leer und ginge sonst von selbst zu.
+function krPlatz(row) {
+  krVerteilen(row);
+  if (KM.row === row) kmListe(row).length ? kmMalen() : kmZu();
+}
+function krVerteilen(row, knapp) {
   krOrdnen(row, knapp);
   const gold = [...row.querySelectorAll('.pri')].find(b => b.getClientRects().length && b.textContent.trim());
   row.querySelectorAll('.krGolden').forEach(b => b !== gold && b.classList.remove('krGolden'));
@@ -169,7 +174,7 @@ function krPlatz(row, knapp) {
     krOrdnen(row, true);
     if (kmAlle(row).filter(b => !b.classList.contains('krIm')).length + 1 < vorher) {
       row.classList.toggle('krVoll', offen);
-      return krPlatz(row, true);
+      return krVerteilen(row, true);
     }
   }
   const eng = zuBreit;

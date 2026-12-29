@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'c8ca904969') return;
+if (bau === '30af0271ee') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -34552,7 +34552,11 @@ delete b.dataset.wort;
 b.removeAttribute('aria-label');
 b.removeAttribute('title');
 }
-function krPlatz(row, knapp) {
+function krPlatz(row) {
+krVerteilen(row);
+if (KM.row === row) kmListe(row).length ? kmMalen() : kmZu();
+}
+function krVerteilen(row, knapp) {
 krOrdnen(row, knapp);
 const gold = [...row.querySelectorAll('.pri')].find(b => b.getClientRects().length && b.textContent.trim());
 row.querySelectorAll('.krGolden').forEach(b => b !== gold && b.classList.remove('krGolden'));
@@ -34585,7 +34589,7 @@ if (zuBreit && !knapp) {
 krOrdnen(row, true);
 if (kmAlle(row).filter(b => !b.classList.contains('krIm')).length + 1 < vorher) {
 row.classList.toggle('krVoll', offen);
-return krPlatz(row, true);
+return krVerteilen(row, true);
 }
 }
 const eng = zuBreit;
@@ -35071,7 +35075,6 @@ m.classList.toggle(
 rest.some(b => b.classList.contains('mtDot') || b.querySelector('.mtunread')),
 );
 if (m.dataset.kurz !== T('kr.mehr')) m.dataset.kurz = m.ariaLabel = m.title = T('kr.mehr');
-if (KM.row === row) rest.length ? kmMalen() : kmZu();
 }
 function kmZeile(b, i) {
 const co = b.dataset.kr === 'co',

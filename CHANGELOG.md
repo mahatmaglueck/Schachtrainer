@@ -18,6 +18,7 @@
 - **Alle Weltmeister auf einen Blick**: Unter „Trainieren“ gibt es eine neue Kachel mit allen 23.
 - **Schnell wechseln ohne Fehlermeldung**: Wer eine Aufgabe verlässt, während der Gegner noch zieht, landet nicht mehr bei einem Fehler.
 - **„Ziehen | Erklären“ steht in der Mitte** und springt nicht mehr, wenn der goldene Knopf dazukommt.
+- **Das Menü „Mehr“ bleibt offen**: Auf dem iPhone ging es unter manchen Brettern sofort wieder zu.
 
 ## 1.95.15 – 2026-12-28
 
