@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("3ed67a350f");
+mehrPasst("33d9b6c597");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -11454,7 +11454,8 @@ B.list = [
 all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.none.yet') },
 ];
 tdShelfSave(el, pos);
-el.innerHTML = prMineGroups(B);
+el.innerHTML = prMineGroups(B) + dzMein();
+if (!SO.teachers) dzLoad().catch(stErr);
 tdShelfOpen(el, pos);
 for (const b of [...el.querySelectorAll('[data-prcard]'), $('growWeek')])
 b.onclick = () => prMineCard(b.dataset.prcard, b);
@@ -11476,6 +11477,7 @@ prTab(PV.on ? 'games' : 'over');
 g.querySelector('[data-prsrc]').onclick = () => gTab('acc');
 $('prTrainer').onclick = openCoaches;
 if ($('prDozent')) $('prDozent').onclick = dzOpen;
+if ($('prSieht')) $('prSieht').onclick = () => dzSieht(SO.teachers);
 }
 const GROW_MAX = 4;
 const growShown = rec => !!rec && ((rec.probe && rec.placed) || (rec.attempts || []).some(a => a.ok));
@@ -11734,10 +11736,7 @@ const s = hjPage(
 esc(T('dz.new')),
 `${tdGroup('dzKind', T('dz.what'), dzArten(), true)}<div id="dzWas"></div>
 <h3 class="gl-h">${esc(T('dz.who'))}</h3><div class="dzLeute">${g.members
-.map(
-m =>
-`<button type="button" data-dzto="${esc(m.uid)}" aria-pressed="${D.to.has(m.uid)}"><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></button>`,
-)
+.map(m => dzKopf(m, `data-dzto="${esc(m.uid)}"`, D.to.has(m.uid)))
 .join('')}</div>
 <h3 class="gl-h">${esc(T('dz.when'))}</h3><div id="dzWann"></div>
 <button type="button" class="btn pri" id="dzGeben"></button><p class="hint" id="dzMsg" role="alert"></p>`,

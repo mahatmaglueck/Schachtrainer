@@ -55,11 +55,11 @@ class GroupController extends Controller {
 		return $this->tasks->take($this->uid(), $id) ? new JSONResponse(['ok' => true]) : new JSONResponse(['detail' => 'Aufgabe nicht gefunden'], 404);
 	}
 
-	/** Die eigenen offenen Aufgaben, für „Heute“. */
+	/** Die eigenen offenen Aufgaben, für „Heute“, und wer einen im Dozenten-Bereich sieht, für „Was sieht mein Dozent?“. */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/tasks')]
 	public function mine(): JSONResponse {
-		return new JSONResponse(['tasks' => $this->tasks->mine($this->uid(), time())]);
+		return new JSONResponse(['tasks' => $this->tasks->mine($this->uid(), time()), 'teachers' => $this->groups->over($this->uid())]);
 	}
 
 	#[NoAdminRequired]

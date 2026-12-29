@@ -7,6 +7,7 @@ namespace OCP {
 	interface IGroup {}
 	interface IUser {}
 	class IUserSession { public function __construct(private ?string $uid) {} public function getUser() { return $this->uid === null ? null : new \Mensch($this->uid); } }
+	class IGroupManager {}
 	class IUserManager { public function get(string $uid) { return $uid === 'fort' ? null : new \Mensch($uid); } }
 }
 namespace OCP\Group {
@@ -33,7 +34,7 @@ namespace {
 	$many = array_map(fn (int $i) => new Mensch('u' . $i), range(1, 501));
 	// Wie in Nextcloud ist die Kennung der Gruppe der Schlüssel.
 	$sub->of = ['anna' => ['b' => new Gruppe('b', [new Mensch('zoe'), new Mensch('ben'), new Mensch('alt', false)]), 'a' => new Gruppe('a', [])], 'viel' => ['v' => new Gruppe('v', $many)]];
-	$groups = new OCA\Schachtrainer\Service\Groups($sub, new OCP\IUserManager());
+	$groups = new OCA\Schachtrainer\Service\Groups($sub, new OCP\IUserManager(), new OCP\IGroupManager());
 	$ask = fn (?string $uid) => (new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, new OCA\Schachtrainer\Service\Tasks()))->index();
 	$r = $ask('anna');
 	check($r->status === 200 && array_column($r->data['groups'], 'id') === ['a', 'b'], 'eigene Gruppen, nach Namen');

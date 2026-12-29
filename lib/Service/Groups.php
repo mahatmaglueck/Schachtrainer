@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Service;
 
 use OCP\Group\ISubAdmin;
 use OCP\IGroup;
+use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserManager;
 
@@ -14,7 +15,7 @@ class Groups {
 	/** So viele Mitglieder je Gruppe zeigt die Übersicht höchstens. */
 	public const MAX = 500;
 
-	public function __construct(private ISubAdmin $sub, private IUserManager $users) {
+	public function __construct(private ISubAdmin $sub, private IUserManager $users, private IGroupManager $groups) {
 	}
 
 	/** @return IGroup[] */
@@ -46,6 +47,25 @@ class Groups {
 	/** Zählt nur eine eingetragene Gruppenadministration. Adminrechte allein genügen nicht. */
 	public function any(string $uid): bool {
 		return $this->own($uid) !== [];
+	}
+
+	/**
+	 * Wer die eigenen Gruppen verwaltet und einen deshalb im Dozenten-Bereich sieht, je Person einmal. Man selbst zählt nicht.
+	 * @return list<array{uid:string,name:string,group:string}>
+	 */
+	public function over(string $uid): array {
+		$u = $uid === '' ? null : $this->users->get($uid);
+		$out = [];
+		foreach ($u?->isEnabled() ? $this->groups->getUserGroups($u) : [] as $g) {
+			foreach ($this->sub->getGroupsSubAdmins($g) as $t) {
+				if ($t->isEnabled() && $t->getUID() !== $uid) {
+					$out['u' . $t->getUID()][] = ['uid' => $t->getUID(), 'name' => $t->getDisplayName(), 'group' => $g->getDisplayName()];
+				}
+			}
+		}
+		$out = array_map(fn (array $l) => ['group' => implode(', ', array_column($l, 'group'))] + $l[0], array_values($out));
+		usort($out, fn (array $a, array $b) => strnatcasecmp($a['name'], $b['name']));
+		return $out;
 	}
 
 	/** @return list<array{id:string,name:string,members:list<array{uid:string,name:string}>,more:bool}> */

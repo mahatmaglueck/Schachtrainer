@@ -1,5 +1,5 @@
 /* ================= Tagesrätsel, „Löse meine Stellung“, Saison-Kapitel ================= */
-const SO = { daily: null, inbox: null, tasks: null };
+const SO = { daily: null, inbox: null, tasks: null, teachers: null };
 async function soLoad() {
   if (!window.__SERVER || typeof api != 'function') return;
   await Promise.all([

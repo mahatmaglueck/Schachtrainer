@@ -7,11 +7,11 @@ const tag=n=>{const d=new Date(Date.now()+n*864e5);return d.getFullYear()+'-'+St
 // Ein Server für alle Seiten eines Durchgangs: Aufgaben, an wen, wie weit
 const neuerServer=()=>{const L=[],posts=[],M=['ada','ben','jana','zoe'].map(u=>({uid:u,name:{ada:'Ada',ben:'Ben',jana:'Jana Muster',zoe:'Zoë Langername-Beispiel'}[u]}));let id=0
  const nur=t=>({id:t.id,kind:t.kind,item:t.item,fen:t.fen||'',moves:t.moves||'',goal:t.goal,due:t.due})
- return{L,posts,async route(p,uid){await p.route(/\/api\/(groups|tasks)/,async r=>{const q=r.request(),u=new URL(q.url()).pathname,b=q.postDataJSON?.()||{};posts.push([uid,q.method(),u,b])
+ const chefs={};return{L,posts,chefs,async route(p,uid){await p.route(/\/api\/(groups|tasks)/,async r=>{const q=r.request(),u=new URL(q.url()).pathname,b=q.postDataJSON?.()||{};posts.push([uid,q.method(),u,b])
   if(u==='/api/groups')return uid==='jana'?r.fulfill({json:{groups:[{id:'ag',name:'Schach-AG Mittwoch',more:false,members:M,tasks:L.map(t=>({...nur(t),to:t.to,done:t.to.filter(u=>(t.n[u]||0)>=t.goal),begun:t.to.filter(u=>t.n[u]&&t.n[u]<t.goal)}))}]}}):r.fulfill({status:403,json:{}})
   if(u==='/api/groups/tasks'){L.push({...b,id:++id,n:{}});return r.fulfill({json:{id}})}
   if(q.method()==='DELETE'){L.splice(L.findIndex(t=>t.id===+u.split('/').at(-1)),1);return r.fulfill({json:{ok:true}})}
-  if(u==='/api/tasks')return r.fulfill({json:{tasks:L.filter(t=>t.to.includes(uid)&&(t.n[uid]||0)<t.goal).map(t=>({...nur(t),n:t.n[uid]||0,created:1,from:{uid:'jana',name:'Jana Muster',group:'Schach-AG Mittwoch'}}))}})
+  if(u==='/api/tasks')return r.fulfill({json:{teachers:chefs[uid]||[],tasks:L.filter(t=>t.to.includes(uid)&&(t.n[uid]||0)<t.goal).map(t=>({...nur(t),n:t.n[uid]||0,created:1,from:{uid:'jana',name:'Jana Muster',group:'Schach-AG Mittwoch'}}))}})
   const t=L.find(t=>t.id===+u.split('/').at(-1));t.n[uid]=Math.max(t.n[uid]||0,b.n);return r.fulfill({json:{ok:true}})})}}}
 module.exports=async function aufgaben(browser,out){
  seed({state:{lm:{},endg:{}},hero:HERO})
@@ -74,7 +74,14 @@ module.exports=async function aufgaben(browser,out){
      // „Was sieht mein Dozent?“ nennt beides: was Jana sieht und was nicht.
      S.L.push({id:7,kind:'tac',item:'pin',goal:3,due:tag(2),to:['ada'],n:{}});await p.evaluate(()=>{goTab('heute');return soLoad()});await p.locator('#tdRow-dz-7').waitFor();await p.evaluate(()=>TDL.acts.get('dz-7:1')());await p.locator('#dzsw').waitFor()
      assert.deepEqual(await p.locator('#dzsw li').allInnerTexts(),await Promise.all(['yes.name','yes.task','yes.state','no.elo','no.games','no.human','no.rest'].map(k=>T('dz.'+k,{n:'Jana'}))));assert.ok((await p.locator('#dzsw').innerText()).includes('Jana Muster · Schach-AG Mittwoch'));assert.equal(await breit(p),true);await shot(p,'sieht')
-     await p.locator('#dzsw .pgBack').click();await p.locator('#tdRow-dz-7').waitFor()}
+     await p.locator('#dzsw .pgBack').click();await p.locator('#tdRow-dz-7').waitFor()
+     // Ohne offene Aufgabe steht die Seite unten im Profil. Ohne Dozenten ist dort nichts.
+     S.L.length=1;await p.evaluate(()=>{goTab('trainer');return soLoad()});assert.equal(await p.locator('#prSieht').count(),0,'ohne Dozenten'+at)
+     const jana={uid:'jana',name:'Jana Muster',group:'Schach-AG Mittwoch'},knopf=p.locator('#prSieht');S.chefs.ada=[jana];await p.evaluate(()=>soLoad());await knopf.waitFor();assert.equal((await knopf.innerText()).trim(),await T('dz.sees.t'));assert.ok((await knopf.boundingBox()).height>=44);await knopf.scrollIntoViewIfNeeded();assert.equal(await breit(p),true);await shot(p,'profil')
+     await knopf.click();await p.locator('#dzsw li').first().waitFor();assert.equal(await p.locator('#dzsw [data-dzsee]').count(),0,'ein Dozent, keine Wahl'+at);await p.locator('#dzsw .pgBack').click();await knopf.waitFor()
+     // Zwei Dozenten: oben die Gesichter, darunter immer der gewählte
+     S.chefs.ada=[jana,{uid:'otto',name:'Otto Probe',group:'Verein'}];await p.evaluate(()=>soLoad());await knopf.click();const zwei=p.locator('#dzsw [data-dzsee]');await zwei.nth(1).click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.dzsee),'1');assert.deepEqual(await zwei.evaluateAll(L=>L.map(b=>b.getAttribute('aria-pressed'))),['false','true'])
+     const text=await p.locator('#dzsw').innerText();assert.ok(text.includes('Otto Probe · Verein')&&text.includes(await T('dz.yes',{n:'Otto'}))&&!text.includes(await T('dz.yes',{n:'Jana'})),text);assert.equal(await breit(p),true);await shot(p,'sieht-zwei')}
    }
    assert.deepEqual(errors,[],at)
   }finally{await Promise.all(c.map(x=>x.close()))}

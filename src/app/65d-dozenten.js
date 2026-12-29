@@ -194,10 +194,7 @@ function dzNeu(g, w) {
       esc(T('dz.new')),
       `${tdGroup('dzKind', T('dz.what'), dzArten(), true)}<div id="dzWas"></div>
 <h3 class="gl-h">${esc(T('dz.who'))}</h3><div class="dzLeute">${g.members
-        .map(
-          m =>
-            `<button type="button" data-dzto="${esc(m.uid)}" aria-pressed="${D.to.has(m.uid)}"><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></button>`,
-        )
+        .map(m => dzKopf(m, `data-dzto="${esc(m.uid)}"`, D.to.has(m.uid)))
         .join('')}</div>
 <h3 class="gl-h">${esc(T('dz.when'))}</h3><div id="dzWann"></div>
 <button type="button" class="btn pri" id="dzGeben"></button><p class="hint" id="dzMsg" role="alert"></p>`,

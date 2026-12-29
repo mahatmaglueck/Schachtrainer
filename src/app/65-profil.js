@@ -1431,7 +1431,8 @@ function prMine() {
     all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.none.yet') },
   ];
   tdShelfSave(el, pos);
-  el.innerHTML = prMineGroups(B);
+  el.innerHTML = prMineGroups(B) + dzMein();
+  if (!SO.teachers) dzLoad().catch(stErr);
   tdShelfOpen(el, pos);
   for (const b of [...el.querySelectorAll('[data-prcard]'), $('growWeek')])
     b.onclick = () => prMineCard(b.dataset.prcard, b);
@@ -1453,4 +1454,5 @@ function prMine() {
   g.querySelector('[data-prsrc]').onclick = () => gTab('acc');
   $('prTrainer').onclick = openCoaches;
   if ($('prDozent')) $('prDozent').onclick = dzOpen;
+  if ($('prSieht')) $('prSieht').onclick = () => dzSieht(SO.teachers);
 }

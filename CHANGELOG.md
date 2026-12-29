@@ -5,7 +5,7 @@
 - **Aufgaben für die Gruppe**: Wer eine Gruppe leitet, gibt im Dozenten-Bereich Aufgaben auf: Taktik, Eröffnung, Endspiel, Lernkarte oder eine eigene Stellung. Vier Fragen, ein Knopf: was, wie viele, für wen, bis wann. Zur eigenen Stellung schlägt die App die Lösung vor.
 - **Sehen, wer fertig ist**: Ein Tipp auf eine laufende Aufgabe zeigt für jede Person „fertig“, „angefangen“ oder „offen“, in der Reihenfolge der Gruppe. Sind alle fertig, trägt die Kachel einen Haken. Was jemand ohne Netz gelöst hat, zählt nach, sobald es wieder da ist.
 - **Die Aufgabe steht ganz oben auf „Heute“**, mit dem Namen des Dozenten, dem Tag und deinem Stand. Es zählt alles, was du dazu löst, auch ohne Netz. Eine Benachrichtigung kommt höchstens einmal am Tag.
-- **„Was sieht mein Dozent?“** sagt dir an jeder Aufgabe, was er sieht: deinen Namen, die Aufgaben von ihm und wie weit du damit bist. Elo, Partien und alles andere bleiben bei dir. Verlässt du die Gruppe, sieht er nichts mehr.
+- **„Was sieht mein Dozent?“** steht unten in deinem Profil, sobald jemand deine Gruppe leitet, und an jeder Aufgabe. Dort liest du, was er sieht: deinen Namen, die Aufgaben von ihm und wie weit du damit bist. Elo, Partien und alles andere bleiben bei dir. Verlässt du die Gruppe, sieht er nichts mehr.
 
 ## 1.95.16 – 2026-12-29
 

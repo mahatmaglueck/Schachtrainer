@@ -5,7 +5,8 @@
    kind: tac (Thema), opening (Platz in REP), end (Kennung aus ENDG), card (Lernkarte), pos (eigene Stellung in fen und moves) */
 async function dzLoad() {
   if (!window.__SERVER || typeof api != 'function') return;
-  const neu = (await api('/api/tasks'))?.tasks || [],
+  const j = await api('/api/tasks'),
+    neu = j?.tasks || [],
     alt = SO.tasks || [],
     post = nrList();
   // Was gerade erst gelöst wurde oder noch auf das Netz wartet, kennt der Server noch nicht.
@@ -17,6 +18,9 @@ async function dzLoad() {
       ...post.filter(x => x.path === '/api/tasks/' + t.id).map(x => x.body.n),
     ),
   }));
+  const vorher = JSON.stringify(SO.teachers || []);
+  SO.teachers = j?.teachers || [];
+  if (view === 'coach' && vorher !== JSON.stringify(SO.teachers)) prMine();
 }
 const dzTitel = t =>
   t.kind === 'tac'
@@ -78,7 +82,7 @@ const dzCards = () =>
       p: T('dz.due', { d: dzTag(t.due) }),
       main: T(t.n ? 'dz.go' : 'dz.start'),
       go: () => dzGo(t),
-      also: { t: T('dz.sees', { n: dzVor(t.from.name) }), art: { ic: 'eye' }, go: () => dzSieht(t.from) },
+      also: { t: T('dz.sees', { n: dzVor(t.from.name) }), art: { ic: 'eye' }, go: () => dzSieht([t.from]) },
     }));
 
 /* Etwas ist gelöst: Jede offene Aufgabe, zu der es passt, rückt einen Schritt weiter. */
@@ -105,17 +109,39 @@ function dzEvent(kind, x) {
     dzTat(t => t.kind === 'opening' && REP[t.item].line.name === x.name && REP[t.item].side === x.side);
 }
 
-/* „Was sieht mein Dozent?“: genau das, was der Server herausgibt (Tasks.php, geprüft in tests/aufgaben.php). */
-function dzSieht(from) {
+/* „Was sieht mein Dozent?“ steht ganz unten im eigenen Profil, sobald jemand eine der eigenen Gruppen verwaltet, auch ohne Aufgabe.
+   Außerdem an jeder Aufgabe. */
+const dzMein = () =>
+  SO.teachers?.length
+    ? `<button type="button" class="btn" id="prSieht">${icon('eye')} ${esc(T('dz.sees.t'))}</button>`
+    : '';
+/* Genau das, was der Server herausgibt (Tasks.php und Groups.php, geprüft in tests/aufgaben.php). L: ein Dozent oder mehrere, dann wählt man oben. */
+function dzSieht(L) {
+  const s = hjPage('dzsw', esc(T('dz.sees.t')), ''),
+    zeig = i => {
+      s.querySelector('.ced-b').innerHTML =
+        (L.length > 1
+          ? `<div class="dzLeute">${L.map((x, k) => dzKopf(x, `data-dzsee="${k}"`, k === i)).join('')}</div>`
+          : '') + dzSiehtText(L[i]);
+      s.querySelectorAll('[data-dzsee]').forEach(
+        b =>
+          (b.onclick = () => {
+            zeig(+b.dataset.dzsee);
+            s.querySelector(`[data-dzsee="${b.dataset.dzsee}"]`).focus();
+          }),
+      );
+    };
+  zeig(0);
+}
+// Ein Gesicht mit Namen darunter, zum Antippen
+const dzKopf = (m, attr, an) =>
+  `<button type="button" ${attr} aria-pressed="${an}"><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></button>`;
+function dzSiehtText(from) {
   const n = dzVor(from.name),
     liste = (keys, ic, art) =>
       `<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
-  hjPage(
-    'dzsw',
-    esc(T('dz.sees.t')),
-    `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
+  return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
 <h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state'], 'check', '')}
 <h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
-<p class="hint">${esc(T('dz.leave', { n }))}</p>`,
-  );
+<p class="hint">${esc(T('dz.leave', { n }))}</p>`;
 }

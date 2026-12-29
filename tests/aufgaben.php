@@ -6,11 +6,14 @@ namespace OCP {
 	interface IGroup {}
 	interface IUser {}
 	class IUserSession { public function __construct(private ?string $uid) {} public function getUser() { return $this->uid === null ? null : new \Mensch($this->uid); } }
+	class IGroupManager { public array $all = []; public function getUserGroups($u): array { return array_filter($this->all, fn ($g) => $g->inGroup($u)); } }
 	class IUserManager { public array $off = []; public array $gone = [];
 		public function get(string $uid) { return in_array($uid, $this->gone, true) ? null : new \Mensch($uid, !in_array($uid, $this->off, true)); } }
 }
 namespace OCP\Group {
-	class ISubAdmin { public array $of = []; public function getSubAdminsGroups($u): array { return $this->of[$u->getUID()] ?? []; } }
+	class ISubAdmin { public array $of = []; public function getSubAdminsGroups($u): array { return $this->of[$u->getUID()] ?? []; }
+		public ?\OCP\IUserManager $users = null;
+		public function getGroupsSubAdmins($g): array { return array_values(array_filter(array_map(fn ($uid) => isset($this->of[$uid][$g->getGID()]) ? $this->users->get((string)$uid) : null, array_keys($this->of)))); } }
 }
 namespace {
 	class Mensch implements OCP\IUser {
@@ -40,7 +43,8 @@ namespace {
 	$sub = new OCP\Group\ISubAdmin(); $users = new OCP\IUserManager();
 	$ag = new Gruppe('ag', ['ada', 'ben', 'carl']);
 	$sub->of = ['jana' => ['ag' => $ag], 'otto' => ['alt' => new Gruppe('alt', ['dora'])]];
-	$groups = new OCA\Schachtrainer\Service\Groups($sub, $users); $tasks = new Tasks($db, $groups);
+	$sub->users = $users; $nc = new OCP\IGroupManager(); $nc->all = [$ag, $sub->of['otto']['alt'], $leer = new Gruppe('leer', ['ada'])];
+	$groups = new OCA\Schachtrainer\Service\Groups($sub, $users, $nc); $tasks = new Tasks($db, $groups);
 	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks);
 	$bald = gmdate('Y-m-d', time() + 7 * 86400);
 	$zahl = fn (string $t) => (int)$db->pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn();
@@ -94,9 +98,18 @@ namespace {
 	check($als('ben')->progress(1, 0)->status === 200 && $stand() === [['ben'], ['ada']], 'eine verspätete Meldung nimmt nichts weg');
 	check($als('otto')->index()->data['groups'][0]['tasks'] === [], 'Otto sieht Janas Aufgaben nicht');
 
+	// „Was sieht mein Dozent?“ geht auch ohne Aufgabe: Carl hat keine und erfährt trotzdem, wer ihn sieht. Niemand steht für sich selbst da.
+	$wer = fn (?string $uid): array => $als($uid)->mine()->data['teachers'];
+	check($wer('carl') === [['group' => 'Gruppe ag', 'uid' => 'jana', 'name' => 'Jana']] && $als('carl')->mine()->data['tasks'] === [], 'Carl: ' . json_encode($wer('carl')));
+	check($wer('jana') === [] && $wer(null) === [] && array_column($wer('dora'), 'uid') === ['otto'], 'nur wer einen wirklich sieht');
+	$zweite = new Gruppe('zwei', ['ada', 'jana']); $nc->all[] = $zweite; $sub->of['jana']['zwei'] = $zweite; $sub->of['otto']['zwei'] = $zweite;
+	check(array_map(fn ($t) => $t['uid'] . ':' . $t['group'], $wer('ada')) === ['jana:Gruppe ag, Gruppe zwei', 'otto:Gruppe zwei'] && array_column($wer('jana'), 'uid') === ['otto'], 'zwei Gruppen: ' . json_encode($wer('ada')));
+	$users->off = ['otto']; check(array_column($wer('ada'), 'uid') === ['jana'], 'gesperrter Dozent'); $users->off = [];
+	unset($sub->of['jana']['zwei'], $sub->of['otto']['zwei']); array_pop($nc->all);
+
 	// Wer die Gruppe verlässt oder gesperrt wird, verschwindet beim Dozenten und verliert die Aufgabe.
 	$ag->m = ['ada', 'carl'];
-	check($sieht()['tasks'][0]['to'] === ['ada'] && $stand() === [[], ['ada']] && $als('ben')->mine()->data['tasks'] === [] && $als('ben')->progress(1, 3)->status === 404, 'Ben hat die Gruppe verlassen');
+	check($sieht()['tasks'][0]['to'] === ['ada'] && $stand() === [[], ['ada']] && $als('ben')->mine()->data['tasks'] === [] && $als('ben')->progress(1, 3)->status === 404 && $wer('ben') === [], 'Ben hat die Gruppe verlassen');
 	$ag->m = ['ada', 'ben', 'carl']; $users->off = ['ben'];
 	check($sieht()['tasks'][0]['to'] === ['ada'], 'Ben ist gesperrt'); $users->off = [];
 	// Wer die Gruppe nicht mehr verwaltet, sieht nichts mehr, und seine Aufgaben sind weg.
