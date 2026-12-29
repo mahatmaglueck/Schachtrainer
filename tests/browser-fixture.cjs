@@ -51,7 +51,7 @@ const tippe=async l=>{const p=l.page()
   const m=p.locator('#'+await l.evaluate(b=>b.closest('#spKreise,#zkreise').id)+' [data-krmehr]');if(await m.getAttribute('aria-expanded')!=='true')await m.click()
   const km=await l.evaluate(b=>KM.row?kmListe(KM.row).indexOf(b):-1)
   if(km>=0)return p.locator(`#krMenue [data-km="${km}"]`).click()
-  if(i===5)throw Error('Der Knopf fehlt im Menü „Mehr“')
+  if(i===5)throw Error('Der Knopf fehlt im Menü „Mehr“: '+await l.evaluate(b=>{const r=b.closest('#spKreise,#zkreise');return JSON.stringify({offen:!!KM.row,knopf:b.id+' '+b.className,sichtbar:getComputedStyle(b).display,in:b.parentElement.id+' '+b.parentElement.className,view,mode,menue:$('krMenue').className,liste:kmListe(r).map(x=>x.id||x.ariaLabel),mehr:kmKnopf(r).className+' '+kmKnopf(r).ariaExpanded})}))
   await p.waitForTimeout(100)
  }}
 /* „Alle Übungen“: am Handy hinter der Zeile, am Rechner (ab 851 px) stehen sie ohne Zeile offen da. */
