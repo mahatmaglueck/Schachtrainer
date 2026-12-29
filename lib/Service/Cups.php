@@ -360,10 +360,10 @@ class Cups {
 			if (!$rr) {
 				$games = $this->games($c);
 				$order = $round === 1 ? $ids : array_column(CupPlan::table($ids, $games), 'id');
-				$this->plan($id, $round, CupPlan::swiss($order, $games, (int)$c['rounds'] - $round));
+				$this->pairings($id, $round, CupPlan::swiss($order, $games, (int)$c['rounds'] - $round));
 			} elseif ($round === 1) {
 				foreach (CupPlan::circle($ids) as $i => $pairs) {
-					$this->plan($id, $i + 1, $pairs);
+					$this->pairings($id, $i + 1, $pairs);
 				}
 			}
 			$who = [];
@@ -391,7 +391,7 @@ class Cups {
 		}
 	}
 
-	private function plan(int $id, int $round, array $pairs): void {
+	private function pairings(int $id, int $round, array $pairs): void {
 		foreach ($pairs as [$w, $b]) {
 			$this->insert('st_cup_games', ['cup_id' => $id, 'round' => $round, 'white' => $w, 'black' => $b]);
 		}
