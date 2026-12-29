@@ -428,7 +428,7 @@ async function capture(browser,width,height,theme){
      if(visible(title)&&getComputedStyle(title).fontFamily!==probeToken('fontFamily','var(--font-story)'))problems.push('Abweichende Titelschrift')
     }
     const dev=document.querySelector('#tvDevelopment')
-    if(visible(document.querySelector('.prGrow'))&&document.querySelectorAll('#growWeek .trWeek>span').length!==7)problems.push('Trainingswoche unvollständig')
+    if(document.querySelector('.prGrow')&&visible(document.querySelector('.prGrow'))&&document.querySelectorAll('#growWeek .trWeek>span').length!==7)problems.push('Trainingswoche unvollständig')
     if(visible(document.querySelector('#tvStats'))&&document.querySelectorAll('#prCard .trainingHero').length!==1)problems.push('Der Kalender steht nicht genau einmal im Verlauf')
     if(visible(pv)&&visible(dev))problems.push('Entwicklung neben Partienliste sichtbar')
     const pan=document.querySelector('#hjAtlas .pan.down'),zoom=document.querySelector('#hjAtlas .zoom')

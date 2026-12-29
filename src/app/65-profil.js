@@ -1428,7 +1428,7 @@ function prMine() {
   g.innerHTML = prHead(D);
   B.list = [
     ...all.slice(0, PR_FEW).map(prOwnCard),
-    all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.accounts') },
+    all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.none.yet') },
   ];
   tdShelfSave(el, pos);
   el.innerHTML = prMineGroups(B);

@@ -1474,7 +1474,7 @@ pr.replay,Partien nachspielen,Replay games,Repasar partidas,Rejouer les parties,
 pr.course,Verlauf,Progress,Evolución,Évolution,Evolução,历程,Динамика,Verloop,Andamento,Przebieg,推移
 pr.wins,Erfolge,Achievements,Logros,Succès,Conquistas,成就,Достижения,Successen,Successi,Sukcesy,実績
 pr.rating,Wertung,Rating,Puntuación,Classement,Classificação,等级分,Рейтинг,Rating,Punteggio,Ranking,レート
-pr.none.yet,noch keine Werte,no data yet,sin datos aún,pas encore de données,ainda sem dados,暂无数据,пока нет данных,nog geen gegevens,ancora nessun dato,brak danych,まだデータなし
+pr.none.yet,noch leer,no data yet,sin datos aún,pas encore,sem dados,暂无数据,пока пусто,nog leeg,ancora vuoto,brak danych,まだなし
 pr.guess,Rate den Zug,Guess the move,Adivina la jugada,Devine le coup,Adivinhe o lance,猜着法,Угадай ход,Raad de zet,Indovina la mossa,Zgadnij ruch,次の一手
 pr.guess.s,"Erst selbst ziehen, dann vergleichen","Move first, then compare","Primero juega tú, luego compara","Joue d’abord, compare ensuite","Jogue primeiro, compare depois",先自己走，再对比,"Сначала сделай ход, потом сравни","Zet eerst zelf, vergelijk daarna","Prima muovi tu, poi confronta","Najpierw zagraj, potem porównaj",まず自分で指し、次に比べる
 pr.build.s,Spiele gegen einen Bot im Stil von {n},Play a bot in the style of {n},Juega contra un bot al estilo de {n},Joue contre un bot dans le style de {n},Jogue contra um bot no estilo de {n},与{n}风格的机器人对弈,Играй с ботом в стиле {n},Speel tegen een bot in de stijl van {n},Gioca contro un bot nello stile di {n},Zagraj z botem w stylu {n},{n}風のボットと対局

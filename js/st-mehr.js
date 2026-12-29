@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("96c35fca3d");
+mehrPasst("d5240dd752");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -11451,7 +11451,7 @@ td = el.contains(document.activeElement) ? document.activeElement.dataset.td : n
 g.innerHTML = prHead(D);
 B.list = [
 ...all.slice(0, PR_FEW).map(prOwnCard),
-all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.accounts') },
+all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.none.yet') },
 ];
 tdShelfSave(el, pos);
 el.innerHTML = prMineGroups(B);

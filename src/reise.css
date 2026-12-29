@@ -625,7 +625,7 @@ body.spsel .sphead{margin-top:var(--sp-2)}body.spsel .sphead:has(.pgBack:not(.hi
 .growWeek{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);width:100%;min-height:var(--tap);padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
 .growSay{display:flex;align-items:center;gap:var(--sp-1);color:var(--acc);font-weight:var(--fw-b)}.growSay .ic{flex:none;width:16px;height:16px}
 .prRows>#meOver .prFind{margin-bottom:var(--sp-3)}@media(min-width:851px){#prMine .prRows>.tdGroup{grid-column:1/-1}}
-.growWeek .trWeek{margin:0}.growWeek .trWeek i:has(svg){background:var(--acc);color:var(--art-white)}.growWeek .trWeek small{color:var(--mute);font-size:var(--fs-xs)}
+.growWeek .trWeek{margin:0}.growWeek .trWeek i:has(svg){background:var(--acc);color:var(--card)}.growWeek .trWeek small{color:var(--mute);font-size:var(--fs-xs)}
 /* Nach der Partie: eine Karte statt vieler Stimmen (48c-partieende.js) */
 body.gameEnd :is(#playrow.row,#krSpiele>*,.krCo,#corow,#msg,#stat),body.gameEnd #ocard>.zhead{display:none}
 .geCard{display:grid;gap:var(--sp-3);cursor:default}
