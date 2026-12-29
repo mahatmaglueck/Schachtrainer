@@ -38,6 +38,14 @@ async function schnittstellen(){
  // Alles, was die App beim Öffnen und in ihren Bereichen liest
  for(const p of ['/api/me','/api/state','/api/hero','/api/hero/board','/api/human','/api/calendar','/api/games','/api/games/pending','/api/mistakes?type=hang','/api/insights','/api/imports','/api/shadow','/api/bots','/api/chars','/api/engines','/api/tactics/status','/api/daily','/api/inbox','/api/matches','/api/players?q=bodo','/api/alerts','/api/content','/api/champions','/api/stories','/api/voices/stories','/api/wm','/api/lichess','/api/l10n?lang=fr'])await teil('Lesen '+p,()=>gut('anna','GET',p))
  await teil('Dozenten-Bereich nur mit eigener Gruppe',async()=>{const g=(await gut('anna','GET','/api/groups')).groups;assert.deepEqual(g.map(x=>[x.id,x.members.map(m=>m.uid)]),[['klasse',['anna','bodo']]],JSON.stringify(g));for(const u of ['bodo','chef'])assert.equal((await ruf(u,'GET','/api/groups')).code,403,u);for(const [u,x] of [['anna',true],['bodo',false]])assert.match((await ruf(u,'GET','/frame',undefined,{Accept:'text/html'})).s,new RegExp('"teach":'+x),u)})
+ await teil('Aufgabe verteilen, lösen, zurücknehmen',async()=>{
+  const due=new Date(Date.now()+7*864e5).toISOString().slice(0,10),gabel={group:'klasse',to:['bodo'],kind:'tac',item:'fork',goal:3,due}
+  assert.equal((await ruf('bodo','POST','/api/groups/tasks',{...gabel,to:['anna']})).code,403,'Bodo verwaltet keine Gruppe');assert.equal((await ruf('anna','POST','/api/groups/tasks',{...gabel,to:['chef']})).code,400,'Chef ist nicht in der Gruppe')
+  const {id}=await gut('anna','POST','/api/groups/tasks',gabel),weg=(await gut('anna','POST','/api/groups/tasks',{...gabel,kind:'pos',item:'',goal:1,fen:'5k2/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1',moves:'f8g8 d1d8'})).id
+  let t=(await gut('bodo','GET','/api/tasks')).tasks;assert.deepEqual(t.map(x=>[x.id,x.kind,x.n,x.goal,x.due,x.from.uid,x.from.name]),[[id,'tac',0,3,due,'anna','Anna Probe'],[weg,'pos',0,1,due,'anna','Anna Probe']],JSON.stringify(t));assert.equal((await gut('anna','GET','/api/tasks')).tasks.length,0)
+  await gut('bodo','POST','/api/tasks/'+id,{n:2});await gut('bodo','POST','/api/tasks/'+id,{n:1});assert.equal((await gut('bodo','GET','/api/tasks')).tasks[0].n,2,'Der Stand wächst nur');assert.equal((await ruf('anna','POST','/api/tasks/'+id,{n:3})).code,404,'Annas Aufgabe ist es nicht')
+  assert.equal((await ruf('bodo','DELETE','/api/groups/tasks/'+weg)).code>=400,true,'Bodo nimmt nichts zurück');await gut('anna','DELETE','/api/groups/tasks/'+weg);t=(await gut('bodo','GET','/api/tasks')).tasks;assert.deepEqual(t.map(x=>x.id),[id]);assert.deepEqual((await gut('anna','GET','/api/groups')).groups[0].tasks.map(x=>[x.id,x.to]),[[id,['bodo']]])
+ })
  await teil('Verwaltung nur für die Verwaltung',async()=>{for(const p of ['/api/admin/voices','/api/admin/ai-status']){await gut('chef','GET',p);assert.equal((await ruf('anna','GET',p)).code,403,p)}assert.equal((await ruf('','GET','/api/hero')).code,401,'Ohne Anmeldung kein Stand')})
  await teil('Partien: neu, doppelt, lesen, ausführen, löschen',async()=>{
   const neu=await gut('anna','POST','/api/games/bulk',{records:[partie('n-1'),partie('n-2',{played_at:1766000500}),partie('n-1')]});assert.deepEqual([neu.new,neu.dup],[2,1],JSON.stringify(neu))
@@ -110,7 +118,7 @@ async function browser(){
 ;(async()=>{
  await bereit()
  if(art==='vorher')return anlegen()
- if(art==='geloescht')await teil('Nutzer gelöscht, Partien bleiben ohne Namen',async()=>{const l=await gut('anna','GET','/api/matches');assert(l.length);assert(!JSON.stringify(l).includes('bodo'),JSON.stringify(l).slice(0,600));await gut('anna','GET','/api/hero/board');await gut('anna','GET','/api/inbox')})
+ if(art==='geloescht')await teil('Nutzer gelöscht, Partien bleiben ohne Namen',async()=>{assert(!JSON.stringify(await gut('anna','GET','/api/groups')).includes('bodo'),'Bodo ist auch aus Gruppe und Aufgaben weg');const l=await gut('anna','GET','/api/matches');assert(l.length);assert(!JSON.stringify(l).includes('bodo'),JSON.stringify(l).slice(0,600));await gut('anna','GET','/api/hero/board');await gut('anna','GET','/api/inbox')})
  else{await schnittstellen();await teil('Im Browser anmelden und öffnen',browser)}
  if(mist.length){console.log('\n'+mist.length+' Abschnitte rot: '+mist.join(', '));process.exit(1)}
 })().catch(e=>{console.error(e.stack||e);process.exit(1)})
