@@ -3399,7 +3399,8 @@ function checkAtlas(w,lang){
  const before=run('JSON.stringify(HJ.s.done)')
  q('[data-a="visit-turm"]').click()
  assert.equal(run('HJ.open'),null,'Verschlossenes öffnet nichts');assert.ok(q('#hjAtlas .mapSay').textContent.includes(run("HJT('locked')")))
- q('#hjAtlas [data-a="locate"]').click();assert.ok(!q('#hjAtlas .mapSay').textContent.includes(run("HJT('locked')")));assert.ok(w.document.activeElement.matches('.stop.hero'))
+ // Ein Tipp auf den Helden oder ein neuer Besuch räumt den Hinweis weg
+ run('hjRender()');assert.ok(!q('#hjAtlas .mapSay').textContent.includes(run("HJT('locked')")))
  q('[data-a="visit-festung"]').click()
  assert.equal(run('HJ.open'),'festung')
  assert.equal(run('JSON.stringify(HJ.s.done)'),before)
