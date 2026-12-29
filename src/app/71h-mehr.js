@@ -63,7 +63,6 @@ function krOrdnen(row, eng) {
     rest.some(b => b.classList.contains('mtDot') || b.querySelector('.mtunread')),
   );
   if (m.dataset.kurz !== T('kr.mehr')) m.dataset.kurz = m.ariaLabel = m.title = T('kr.mehr');
-  if (KM.row === row) rest.length ? kmMalen() : kmZu();
 }
 /* Eine Zeile: Zeichen, Wort, dahinter ein Haken, wenn etwas an ist. Aufgeben ist rot und steht ganz unten. */
 function kmZeile(b, i) {

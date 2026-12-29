@@ -117,6 +117,13 @@ function sammeln(){
    // Lernkarten: Thema, Frage, Erklärung und was dabei zu beachten ist
    for(const s of LP_SKILLS)L(T(s.label))
    for(let i=0;i<22;i++){L(T('lp.ask'+i),'~zug');L(T('lp.why'+i),'~zug');L(T('lp.mind',{t:T('lp.limit'+i)}),'~zug')}
+   // Fragen und Erklärungen zu den weiteren Stellungen. Nennt der Satz ein Feld, wird er ohne das Feld gesprochen.
+   for(let i=0;i<22;i++){for(const k of ['lp.g'+i,'lp.w'+i])if(T(k)!==k&&T(k,{s:'a1'})===T(k,{s:'b2'}))L(T(k),'~zug');L(T('lp.aus',{t:T('lp.limit'+i)}),'~zug')}
+   L(T('lp.ausw'));for(let i=0;i<22;i++)L(T('lp.bsp')+' '+T('lp.ask'+i),'~zug')
+   L(t0('lp.g12'),'@lp.g12='+(sie?'Hier wurde gerade geschlagen. Rechnen Sie zu Ende: Womit schlagen Sie zurück?':'Hier wurde gerade geschlagen. Rechne zu Ende: Womit schlägst du zurück?'))
+   L(t0('lp.g19'),'@lp.g19='+(sie?'Stellen Sie einen Springer so, dass er den Randbauern vor dem König deckt.':'Stell einen Springer so, dass er den Randbauern vor dem König deckt.'))
+   L(t0('lp.w19'),'@lp.w19='+(sie?'Von dort deckt Ihr Springer den Randbauern. Auf dieses Feld zielen viele Angriffe gegen den König.':'Von dort deckt dein Springer den Randbauern. Auf dieses Feld zielen viele Angriffe gegen den König.'))
+   L(t0('lp.g21'),'@lp.g21='+(sie?'Der Bauer will sich umwandeln. Mit welchem Königszug holen Sie ihn noch ein?':'Der Bauer will sich umwandeln. Mit welchem Königszug holst du ihn noch ein?'))
    for(const s of LP_SKILLS)lpIntroduction(LP_SKILLS.indexOf(s)+1).split(' · ').forEach(t=>t&&L(t))
    T('lp.pace').split(' · ').forEach(t=>L(t,/\d/.test(t)?'@lp.pace2=Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.':''))
    for(const k of ['lp.take','lp.isolated','lp.hold','lp.save','lp.central','skill.retry','open.unclear','class.ask','class.rook','class.b5','class.b7','class.check','class.loss','class.count','class.look','learn.pin','learn.hold','learn.trade','learn.take','own.alt','own.check','own.empty','own.unavailable'])L(T(k),'~zug')

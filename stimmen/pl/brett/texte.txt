@@ -9497,6 +9497,18 @@ gustav: Ładnie rozwiązane! I słuchać też umiesz.
 [gustav-kfd561f79]
 gustav: Nic wielkiego. Tak by to zabrzmiało.
 
+[gustav-k8e705c9f]
+gustav: Szachownica znów pokazuje pola.
+
+[gustav-ke001362f]
+gustav: Najpierw spojrzenie na szachownicę: kropki pojawią się teraz trochę później.
+
+[gustav-k10251300]
+gustav: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
+
+[gustav-k8b9f729c]
+gustav: Od teraz daję podpowiedzi tylko na prośbę.
+
 [gustav-k0a052e76]
 gustav: Wieża
 
@@ -9858,6 +9870,252 @@ gustav: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pion
 
 [gustav-k8fc8dd1c]
 gustav: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
+
+[gustav-k9cbfaa50]
+gustav: Możesz bić na różne sposoby. Najpierw zdecyduj w głowie: które bicie jest dobre?
+
+[gustav-k13eca7ca]
+gustav: Dobra decyzja. Na turnieju dotkniętą figurą trzeba zagrać. Dlatego najpierw myślenie, potem ręka.
+
+[gustav-k93fd2ab3]
+gustav: Nie ma reguły bez wyjątku. Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej. Co zagrasz?
+
+[gustav-k4e64ce02]
+gustav: Twój przeciwnik właśnie zagrał. Co teraz grozi? Zapobiegnij temu.
+
+[gustav-k3a94baf5]
+gustav: Zamiar przeciwnika został odkryty. Teraz już się nie uda.
+
+[gustav-k94b414c1]
+gustav: Nie ma reguły bez wyjątku. Czasem to tylko wygląda na atak, bo figura jest związana. Co zagrasz?
+
+[gustav-k2be4875e]
+gustav: Jedna figura przeciwnika nie ma obrony. Znajdź ją i zbij.
+
+[gustav-kf376277d]
+gustav: Nikt nie bronił tej figury. Zdobywasz ją za darmo.
+
+[gustav-kf05a54c9]
+gustav: Nie ma reguły bez wyjątku. Niebroniona figura nie zawsze jest zagrożona. Co zagrasz?
+
+[gustav-k7c6acd2a]
+gustav: Postaw pionka w centrum albo tak, żeby atakował tam pole.
+
+[gustav-k2b7a140b]
+gustav: Twój pionek naciska na centrum. Stamtąd figury najszybciej docierają na każdą stronę.
+
+[gustav-k118b7eef]
+gustav: Nie ma reguły bez wyjątku. Figury mogą naciskać na centrum także z daleka. Co zagrasz?
+
+[gustav-k3ea84d60]
+gustav: Wprowadź do gry skoczka lub gońca, ale nie na brzeg.
+
+[gustav-k96be2a00]
+gustav: W grze jest o jedną figurę więcej. Kilkoma figurami łatwiej atakować.
+
+[gustav-k608190b7]
+gustav: Nie ma reguły bez wyjątku. Jeśli możesz od razu coś zyskać, zrób to. Co zagrasz?
+
+[gustav-k6a03dab9]
+gustav: Zostaw to, co już jest w grze. Rozwiń nowego skoczka lub gońca, ale nie na brzeg.
+
+[gustav-kd8ce9a63]
+gustav: Kolejna figura jest w grze. Drugi ruch tą samą kosztowałby czas.
+
+[gustav-k4bd04588]
+gustav: Nie ma reguły bez wyjątku. Jeśli figura jest atakowana, może ruszyć się jeszcze raz. Co zagrasz?
+
+[gustav-k44950934]
+gustav: Twój hetman jest atakowany. Postaw go tam, gdzie żadna inna figura zaraz go nie przegoni.
+
+[gustav-ka46234d4]
+gustav: Tutaj żadna inna figura nie zaatakuje zaraz hetmana. Nie tracisz czasu.
+
+[gustav-k2b352af7]
+gustav: Nie ma reguły bez wyjątku. W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku. Co zagrasz?
+
+[gustav-k4029ad14]
+gustav: Nie ma reguły bez wyjątku. Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane. Co zagrasz?
+
+[gustav-k24d6c41b]
+zeigt: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól d4, e4, d5 i e5.
+gustav: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[gustav-k3d55112d]
+gustav: Stąd skoczek działa w centrum. Na brzegu miałby najwyżej połowę pól.
+
+[gustav-k176f898b]
+gustav: Nie ma reguły bez wyjątku. Na brzegu skoczek jest dobry, jeśli czymś tam grozi. Co zagrasz?
+
+[gustav-kcfb62d7f]
+gustav: Zostało niewiele figur. Prowadź króla w stronę centrum.
+
+[gustav-kcdfb2b92]
+gustav: W końcówce król to silna figura. Z centrum wszędzie zdąży szybko.
+
+[gustav-kbc1af512]
+gustav: Nie ma reguły bez wyjątku. Dopóki na szachownicy są hetmany lub wieże, uważaj na mata. Co zagrasz?
+
+[gustav-kd3b2a64c]
+gustav: Na brzegu król ma mniej pól ucieczki. Tutaj nie zostało żadne.
+
+[gustav-kdd106165]
+gustav: Nie ma reguły bez wyjątku. Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach. Co zagrasz?
+
+[gustav-k93f0d41c]
+gustav: Na szacha przeciwnik musi odpowiedzieć. Dlatego warto najpierw obejrzeć wszystkie szachy.
+
+[gustav-kae1d6bd1]
+gustav: Nie ma reguły bez wyjątku. Czasem wygrywa też zupełnie cichy ruch. Co zagrasz?
+
+[gustav-k54bdcc41]
+gustav: Obliczenie sięga ostatniego bicia. Dopiero wtedy wiadomo, kto coś zyskał.
+
+[gustav-k106cc897]
+gustav: Nie ma reguły bez wyjątku. Ruch pośredni może zmienić całe obliczenie. Co zagrasz?
+
+[gustav-k4d0819b6]
+gustav: Nie ma reguły bez wyjątku. Jeśli twój goniec czymś grozi, może ruszyć pierwszy. Co zagrasz?
+
+[gustav-k6a5a2234]
+gustav: Nie ruszaj teraz pionków. Rozwiń skoczka lub gońca.
+
+[gustav-k653ae32a]
+gustav: Nie ma reguły bez wyjątku. W niektórych debiutach wczesny ruch pionem należy do planu. Co zagrasz?
+
+[gustav-k1ce8cb0f]
+gustav: Znajdź lepsze pole dla figury z pierwszej linii. Trzy pionki przed królem zostają na miejscu.
+
+[gustav-k22dfffea]
+gustav: Nie ma reguły bez wyjątku. Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki. Co zagrasz?
+
+[gustav-k03e6eb1b]
+gustav: Nie ma reguły bez wyjątku. Jeśli przeciwnik czymś grozi, najpierw zajmij się tym. Co zagrasz?
+
+[gustav-k28de6a72]
+gustav: Nie ma reguły bez wyjątku. Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży. Co zagrasz?
+
+[gustav-ka4938a09]
+gustav: Masz więcej materiału. Wymień figurę na równie silną.
+
+[gustav-k28ba8edf]
+gustav: Twoja przewaga zostaje, a przeciwnik ma mniej figur do ataku.
+
+[gustav-k46df32d2]
+gustav: Nie ma reguły bez wyjątku. Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem. Co zagrasz?
+
+[gustav-ke430f210]
+gustav: Nie ma reguły bez wyjątku. Jeśli skoczek jest związany, tak naprawdę nie broni pionka. Co zagrasz?
+
+[gustav-k4fea6ad8]
+gustav: Masz wolnego pionka. Posuń go naprzód.
+
+[gustav-kdb62e185]
+gustav: Każdy krok zbliża pionka do promocji. Przeciwnik musi się nim zająć.
+
+[gustav-k481fc5ae]
+gustav: Nie ma reguły bez wyjątku. Najpierw policz, czy przeciwnik nie jest szybszy. Co zagrasz?
+
+[gustav-k0372870c]
+gustav: Twój król jest teraz w kwadracie pionka. Jeśli pionek pobiegnie, zdążysz go dogonić.
+
+[gustav-k9875fd45]
+gustav: Nie ma reguły bez wyjątku. Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola. Co zagrasz?
+
+[gustav-kfbcc7454]
+gustav: Właśnie. Tutaj wyjątek był lepszy od reguły.
+
+[gustav-kceb5b383]
+gustav: Najpierw przykład. Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie stawiając jej na brzegu?
+
+[gustav-k2f537bda]
+zeigt: Najpierw przykład. Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
+gustav: Najpierw przykład. Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, nie osłabiając swojego króla.
+
+[gustav-k6d8b3135]
+zeigt: Najpierw przykład. Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
+gustav: Najpierw przykład. Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest niebroniony?
+
+[gustav-k254ee340]
+zeigt: Najpierw przykład. Zaatakuj pionka na d5 własnym pionkiem.
+gustav: Najpierw przykład. Zaatakuj pionka na D pięć własnym pionkiem.
+
+[gustav-k1eb96441]
+gustav: Najpierw przykład. Wprowadź do gry kolejną lekką figurę w stronę centrum.
+
+[gustav-kb340d325]
+zeigt: Najpierw przykład. Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
+gustav: Najpierw przykład. Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w stronę centrum.
+
+[gustav-k7fe3a31c]
+zeigt: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
+gustav: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D cztery, Skoczek F trzy i gońcami?
+
+[gustav-k812abcdd]
+gustav: Najpierw przykład. Który ruch zapewni królowi bezpieczeństwo?
+
+[gustav-kba06c8e8]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
+gustav: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[gustav-kf602a6ca]
+gustav: Najpierw przykład. Prawie nie ma już figur. Poprowadź króla do przodu.
+
+[gustav-kd37edce0]
+gustav: Najpierw przykład. Król stoi na brzegu. Zamatuj go jednym ruchem.
+
+[gustav-k09f9edc4]
+gustav: Najpierw przykład. Najpierw sprawdź wszystkie szachy. Który daje mata?
+
+[gustav-k47dbcd8b]
+zeigt: Najpierw przykład. Białe zbiły na d5. Odbij pionka od razu.
+gustav: Najpierw przykład. Białe zbiły na D pięć. Odbij pionka od razu.
+
+[gustav-kd13fd381]
+gustav: Najpierw przykład. Którego skoczka rozwiniesz, nie stawiając go na brzegu?
+
+[gustav-kc53960a0]
+gustav: Najpierw przykład. Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
+
+[gustav-kc6faab44]
+zeigt: Najpierw przykład. Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
+gustav: Najpierw przykład. Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejscu.
+
+[gustav-kbfbf4ddd]
+gustav: Najpierw przykład. Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
+
+[gustav-ka0d5a52f]
+gustav: Najpierw przykład. Ustaw wieżę na linii bez pionków.
+
+[gustav-ke4416765]
+gustav: Najpierw przykład. Masz o skoczka więcej. Wymień teraz wieże.
+
+[gustav-k8a2a7a7c]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by bronił pola h2.
+gustav: Najpierw przykład. Ustaw skoczka tak, by bronił pola H dwa.
+
+[gustav-kc53d8556]
+gustav: Najpierw przykład. Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
+
+[gustav-k4a39469a]
+zeigt: Najpierw przykład. Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
+gustav: Najpierw przykład. Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
+
+[gustav-k4bdcb1b4]
+zeigt: Na # właśnie było bicie. Policz do końca: czym odbijesz?
+gustav: Właśnie było bicie. Policz do końca: czym odbijesz?
+
+[gustav-k5ae8d6f9]
+zeigt: Postaw skoczka tak, żeby bronił pionka na #.
+gustav: Postaw skoczka tak, żeby bronił skrajnego pionka przed królem.
+
+[gustav-kb8f3bb18]
+zeigt: Stamtąd skoczek broni pionka na #. Wiele ataków na króla celuje w to pole.
+gustav: Stamtąd skoczek broni skrajnego pionka. Wiele ataków na króla celuje w to pole.
+
+[gustav-k5bc41d36]
+zeigt: Pionek na # chce się promować. Którym ruchem króla jeszcze go dogonisz?
+gustav: Pionek chce się promować. Którym ruchem króla jeszcze go dogonisz?
 
 [gustav-kba856c48]
 gustav: Sprawdź groźbę przeciwnika
@@ -11991,6 +12249,18 @@ erna: Z małą pomocą poszło cudownie.
 [erna-kb2efed9d]
 erna: Nic nie szkodzi, kochanie. Tak to szło.
 
+[erna-k33e5f32d]
+erna: Szachownica znów pokazuje pola.
+
+[erna-k91eb47a5]
+erna: Najpierw spojrzenie na szachownicę: kropki pojawią się teraz trochę później.
+
+[erna-k409546a6]
+erna: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
+
+[erna-k0e4aa996]
+erna: Od teraz daję podpowiedzi tylko na prośbę.
+
 [erna-k744ded50]
 erna: Wieża
 
@@ -12352,6 +12622,252 @@ erna: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pionek
 
 [erna-k8b328276]
 erna: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
+
+[erna-k49839f2a]
+erna: Możesz bić na różne sposoby. Najpierw zdecyduj w głowie: które bicie jest dobre?
+
+[erna-k1e374470]
+erna: Dobra decyzja. Na turnieju dotkniętą figurą trzeba zagrać. Dlatego najpierw myślenie, potem ręka.
+
+[erna-kdc0d0201]
+erna: Nie ma reguły bez wyjątku. Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej. Co zagrasz?
+
+[erna-kee658ee8]
+erna: Twój przeciwnik właśnie zagrał. Co teraz grozi? Zapobiegnij temu.
+
+[erna-k1b7e8353]
+erna: Zamiar przeciwnika został odkryty. Teraz już się nie uda.
+
+[erna-k8cc51807]
+erna: Nie ma reguły bez wyjątku. Czasem to tylko wygląda na atak, bo figura jest związana. Co zagrasz?
+
+[erna-ke0cc9724]
+erna: Jedna figura przeciwnika nie ma obrony. Znajdź ją i zbij.
+
+[erna-k6391d94b]
+erna: Nikt nie bronił tej figury. Zdobywasz ją za darmo.
+
+[erna-k89dc94bb]
+erna: Nie ma reguły bez wyjątku. Niebroniona figura nie zawsze jest zagrożona. Co zagrasz?
+
+[erna-k3ee38efc]
+erna: Postaw pionka w centrum albo tak, żeby atakował tam pole.
+
+[erna-kdd1f2185]
+erna: Twój pionek naciska na centrum. Stamtąd figury najszybciej docierają na każdą stronę.
+
+[erna-kdd9c2bc9]
+erna: Nie ma reguły bez wyjątku. Figury mogą naciskać na centrum także z daleka. Co zagrasz?
+
+[erna-k8d6770fa]
+erna: Wprowadź do gry skoczka lub gońca, ale nie na brzeg.
+
+[erna-kbc850306]
+erna: W grze jest o jedną figurę więcej. Kilkoma figurami łatwiej atakować.
+
+[erna-kd3843309]
+erna: Nie ma reguły bez wyjątku. Jeśli możesz od razu coś zyskać, zrób to. Co zagrasz?
+
+[erna-k43998bb3]
+erna: Zostaw to, co już jest w grze. Rozwiń nowego skoczka lub gońca, ale nie na brzeg.
+
+[erna-kb8ae6af9]
+erna: Kolejna figura jest w grze. Drugi ruch tą samą kosztowałby czas.
+
+[erna-kac7a9472]
+erna: Nie ma reguły bez wyjątku. Jeśli figura jest atakowana, może ruszyć się jeszcze raz. Co zagrasz?
+
+[erna-k18b15e92]
+erna: Twój hetman jest atakowany. Postaw go tam, gdzie żadna inna figura zaraz go nie przegoni.
+
+[erna-kf9dcfe76]
+erna: Tutaj żadna inna figura nie zaatakuje zaraz hetmana. Nie tracisz czasu.
+
+[erna-k8e74cf5d]
+erna: Nie ma reguły bez wyjątku. W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku. Co zagrasz?
+
+[erna-k8e27bac2]
+erna: Nie ma reguły bez wyjątku. Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane. Co zagrasz?
+
+[erna-k20f05539]
+zeigt: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól d4, e4, d5 i e5.
+erna: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[erna-kb977ccbf]
+erna: Stąd skoczek działa w centrum. Na brzegu miałby najwyżej połowę pól.
+
+[erna-ka16d176d]
+erna: Nie ma reguły bez wyjątku. Na brzegu skoczek jest dobry, jeśli czymś tam grozi. Co zagrasz?
+
+[erna-k73eb96d9]
+erna: Zostało niewiele figur. Prowadź króla w stronę centrum.
+
+[erna-k05c49c94]
+erna: W końcówce król to silna figura. Z centrum wszędzie zdąży szybko.
+
+[erna-k7bfe50f8]
+erna: Nie ma reguły bez wyjątku. Dopóki na szachownicy są hetmany lub wieże, uważaj na mata. Co zagrasz?
+
+[erna-k563c4f86]
+erna: Na brzegu król ma mniej pól ucieczki. Tutaj nie zostało żadne.
+
+[erna-kbf4e161b]
+erna: Nie ma reguły bez wyjątku. Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach. Co zagrasz?
+
+[erna-k7f91b5b2]
+erna: Na szacha przeciwnik musi odpowiedzieć. Dlatego warto najpierw obejrzeć wszystkie szachy.
+
+[erna-kf649896b]
+erna: Nie ma reguły bez wyjątku. Czasem wygrywa też zupełnie cichy ruch. Co zagrasz?
+
+[erna-k94a7b207]
+erna: Obliczenie sięga ostatniego bicia. Dopiero wtedy wiadomo, kto coś zyskał.
+
+[erna-k7ed8c14d]
+erna: Nie ma reguły bez wyjątku. Ruch pośredni może zmienić całe obliczenie. Co zagrasz?
+
+[erna-kb02c2630]
+erna: Nie ma reguły bez wyjątku. Jeśli twój goniec czymś grozi, może ruszyć pierwszy. Co zagrasz?
+
+[erna-k5b97f5ee]
+erna: Nie ruszaj teraz pionków. Rozwiń skoczka lub gońca.
+
+[erna-kcbcdd148]
+erna: Nie ma reguły bez wyjątku. W niektórych debiutach wczesny ruch pionem należy do planu. Co zagrasz?
+
+[erna-k073a9e35]
+erna: Znajdź lepsze pole dla figury z pierwszej linii. Trzy pionki przed królem zostają na miejscu.
+
+[erna-kf49f3b44]
+erna: Nie ma reguły bez wyjątku. Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki. Co zagrasz?
+
+[erna-k74ce9e89]
+erna: Nie ma reguły bez wyjątku. Jeśli przeciwnik czymś grozi, najpierw zajmij się tym. Co zagrasz?
+
+[erna-ke4a09424]
+erna: Nie ma reguły bez wyjątku. Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży. Co zagrasz?
+
+[erna-k39b615ef]
+erna: Masz więcej materiału. Wymień figurę na równie silną.
+
+[erna-k73f0deb5]
+erna: Twoja przewaga zostaje, a przeciwnik ma mniej figur do ataku.
+
+[erna-kf6bd4678]
+erna: Nie ma reguły bez wyjątku. Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem. Co zagrasz?
+
+[erna-k979cb5b6]
+erna: Nie ma reguły bez wyjątku. Jeśli skoczek jest związany, tak naprawdę nie broni pionka. Co zagrasz?
+
+[erna-kaa37f692]
+erna: Masz wolnego pionka. Posuń go naprzód.
+
+[erna-kdef8cf07]
+erna: Każdy krok zbliża pionka do promocji. Przeciwnik musi się nim zająć.
+
+[erna-k66cb2374]
+erna: Nie ma reguły bez wyjątku. Najpierw policz, czy przeciwnik nie jest szybszy. Co zagrasz?
+
+[erna-kb7b5999e]
+erna: Twój król jest teraz w kwadracie pionka. Jeśli pionek pobiegnie, zdążysz go dogonić.
+
+[erna-k7e24bc87]
+erna: Nie ma reguły bez wyjątku. Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola. Co zagrasz?
+
+[erna-k5f90c13e]
+erna: Właśnie. Tutaj wyjątek był lepszy od reguły.
+
+[erna-kdf2c3ae9]
+erna: Najpierw przykład. Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie stawiając jej na brzegu?
+
+[erna-k3f598c74]
+zeigt: Najpierw przykład. Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
+erna: Najpierw przykład. Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, nie osłabiając swojego króla.
+
+[erna-kc0aa9b07]
+zeigt: Najpierw przykład. Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
+erna: Najpierw przykład. Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest niebroniony?
+
+[erna-k44f3e0be]
+zeigt: Najpierw przykład. Zaatakuj pionka na d5 własnym pionkiem.
+erna: Najpierw przykład. Zaatakuj pionka na D pięć własnym pionkiem.
+
+[erna-k13a6c9f7]
+erna: Najpierw przykład. Wprowadź do gry kolejną lekką figurę w stronę centrum.
+
+[erna-k5bcecb77]
+zeigt: Najpierw przykład. Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
+erna: Najpierw przykład. Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w stronę centrum.
+
+[erna-ke65a888a]
+zeigt: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
+erna: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D cztery, Skoczek F trzy i gońcami?
+
+[erna-k2f14f437]
+erna: Najpierw przykład. Który ruch zapewni królowi bezpieczeństwo?
+
+[erna-kbae1cd32]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
+erna: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[erna-k282ce2e4]
+erna: Najpierw przykład. Prawie nie ma już figur. Poprowadź króla do przodu.
+
+[erna-k4d0ceeb2]
+erna: Najpierw przykład. Król stoi na brzegu. Zamatuj go jednym ruchem.
+
+[erna-kd7123636]
+erna: Najpierw przykład. Najpierw sprawdź wszystkie szachy. Który daje mata?
+
+[erna-kb3f77bb1]
+zeigt: Najpierw przykład. Białe zbiły na d5. Odbij pionka od razu.
+erna: Najpierw przykład. Białe zbiły na D pięć. Odbij pionka od razu.
+
+[erna-k35d4660f]
+erna: Najpierw przykład. Którego skoczka rozwiniesz, nie stawiając go na brzegu?
+
+[erna-k8e46f6d6]
+erna: Najpierw przykład. Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
+
+[erna-k828aa03a]
+zeigt: Najpierw przykład. Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
+erna: Najpierw przykład. Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejscu.
+
+[erna-k553f9207]
+erna: Najpierw przykład. Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
+
+[erna-k6e8c7769]
+erna: Najpierw przykład. Ustaw wieżę na linii bez pionków.
+
+[erna-k8b36211b]
+erna: Najpierw przykład. Masz o skoczka więcej. Wymień teraz wieże.
+
+[erna-k5fa44d7a]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by bronił pola h2.
+erna: Najpierw przykład. Ustaw skoczka tak, by bronił pola H dwa.
+
+[erna-k0c9777b0]
+erna: Najpierw przykład. Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
+
+[erna-kb993a0c0]
+zeigt: Najpierw przykład. Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
+erna: Najpierw przykład. Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
+
+[erna-k958f5b72]
+zeigt: Na # właśnie było bicie. Policz do końca: czym odbijesz?
+erna: Właśnie było bicie. Policz do końca: czym odbijesz?
+
+[erna-kc4673d9f]
+zeigt: Postaw skoczka tak, żeby bronił pionka na #.
+erna: Postaw skoczka tak, żeby bronił skrajnego pionka przed królem.
+
+[erna-ke1b5e56e]
+zeigt: Stamtąd skoczek broni pionka na #. Wiele ataków na króla celuje w to pole.
+erna: Stamtąd skoczek broni skrajnego pionka. Wiele ataków na króla celuje w to pole.
+
+[erna-kf46c9688]
+zeigt: Pionek na # chce się promować. Którym ruchem króla jeszcze go dogonisz?
+erna: Pionek chce się promować. Którym ruchem króla jeszcze go dogonisz?
 
 [erna-kefc79b96]
 erna: Sprawdź groźbę przeciwnika
@@ -14485,6 +15001,18 @@ theo: Rozwiązane z podpowiedzią. Następnym razem najpierw szukaj bez niej.
 [theo-k5cabed66]
 theo: Tak to idzie. Liczy się pierwszy ruch.
 
+[theo-k9556db97]
+theo: Szachownica znów pokazuje pola.
+
+[theo-k789328a7]
+theo: Najpierw spojrzenie na szachownicę: kropki pojawią się teraz trochę później.
+
+[theo-kf94e7c28]
+theo: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
+
+[theo-ka388e1e4]
+theo: Od teraz daję podpowiedzi tylko na prośbę.
+
 [theo-k913f6cae]
 theo: Wieża
 
@@ -14846,6 +15374,252 @@ theo: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pionek
 
 [theo-k99b54494]
 theo: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
+
+[theo-k9011afb8]
+theo: Możesz bić na różne sposoby. Najpierw zdecyduj w głowie: które bicie jest dobre?
+
+[theo-k255e9f82]
+theo: Dobra decyzja. Na turnieju dotkniętą figurą trzeba zagrać. Dlatego najpierw myślenie, potem ręka.
+
+[theo-k57cafb6b]
+theo: Nie ma reguły bez wyjątku. Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej. Co zagrasz?
+
+[theo-k0980a3ba]
+theo: Twój przeciwnik właśnie zagrał. Co teraz grozi? Zapobiegnij temu.
+
+[theo-kb951193d]
+theo: Zamiar przeciwnika został odkryty. Teraz już się nie uda.
+
+[theo-kbc2b7789]
+theo: Nie ma reguły bez wyjątku. Czasem to tylko wygląda na atak, bo figura jest związana. Co zagrasz?
+
+[theo-kd3a73bc6]
+theo: Jedna figura przeciwnika nie ma obrony. Znajdź ją i zbij.
+
+[theo-kce225ea5]
+theo: Nikt nie bronił tej figury. Zdobywasz ją za darmo.
+
+[theo-k89d8d5d1]
+theo: Nie ma reguły bez wyjątku. Niebroniona figura nie zawsze jest zagrożona. Co zagrasz?
+
+[theo-k712e87c2]
+theo: Postaw pionka w centrum albo tak, żeby atakował tam pole.
+
+[theo-k41372d23]
+theo: Twój pionek naciska na centrum. Stamtąd figury najszybciej docierają na każdą stronę.
+
+[theo-k6d9834e7]
+theo: Nie ma reguły bez wyjątku. Figury mogą naciskać na centrum także z daleka. Co zagrasz?
+
+[theo-k4b0d2b28]
+theo: Wprowadź do gry skoczka lub gońca, ale nie na brzeg.
+
+[theo-k933540c8]
+theo: W grze jest o jedną figurę więcej. Kilkoma figurami łatwiej atakować.
+
+[theo-k70547b1f]
+theo: Nie ma reguły bez wyjątku. Jeśli możesz od razu coś zyskać, zrób to. Co zagrasz?
+
+[theo-kd0d36c81]
+theo: Zostaw to, co już jest w grze. Rozwiń nowego skoczka lub gońca, ale nie na brzeg.
+
+[theo-ka60f19fb]
+theo: Kolejna figura jest w grze. Drugi ruch tą samą kosztowałby czas.
+
+[theo-k159c12b0]
+theo: Nie ma reguły bez wyjątku. Jeśli figura jest atakowana, może ruszyć się jeszcze raz. Co zagrasz?
+
+[theo-k4ab8f95c]
+theo: Twój hetman jest atakowany. Postaw go tam, gdzie żadna inna figura zaraz go nie przegoni.
+
+[theo-kf2423e8c]
+theo: Tutaj żadna inna figura nie zaatakuje zaraz hetmana. Nie tracisz czasu.
+
+[theo-k504cf22f]
+theo: Nie ma reguły bez wyjątku. W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku. Co zagrasz?
+
+[theo-k1614fa8c]
+theo: Nie ma reguły bez wyjątku. Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane. Co zagrasz?
+
+[theo-ke3b2dd83]
+zeigt: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól d4, e4, d5 i e5.
+theo: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[theo-ke7f2ffd5]
+theo: Stąd skoczek działa w centrum. Na brzegu miałby najwyżej połowę pól.
+
+[theo-ke92b91b3]
+theo: Nie ma reguły bez wyjątku. Na brzegu skoczek jest dobry, jeśli czymś tam grozi. Co zagrasz?
+
+[theo-k418b9fd7]
+theo: Zostało niewiele figur. Prowadź króla w stronę centrum.
+
+[theo-k18fee9ea]
+theo: W końcówce król to silna figura. Z centrum wszędzie zdąży szybko.
+
+[theo-ke7b6278a]
+theo: Nie ma reguły bez wyjątku. Dopóki na szachownicy są hetmany lub wieże, uważaj na mata. Co zagrasz?
+
+[theo-kbdfe6c44]
+theo: Na brzegu król ma mniej pól ucieczki. Tutaj nie zostało żadne.
+
+[theo-kb461eafd]
+theo: Nie ma reguły bez wyjątku. Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach. Co zagrasz?
+
+[theo-kc7627b34]
+theo: Na szacha przeciwnik musi odpowiedzieć. Dlatego warto najpierw obejrzeć wszystkie szachy.
+
+[theo-k1d1509e9]
+theo: Nie ma reguły bez wyjątku. Czasem wygrywa też zupełnie cichy ruch. Co zagrasz?
+
+[theo-k943115b9]
+theo: Obliczenie sięga ostatniego bicia. Dopiero wtedy wiadomo, kto coś zyskał.
+
+[theo-ke72ec0df]
+theo: Nie ma reguły bez wyjątku. Ruch pośredni może zmienić całe obliczenie. Co zagrasz?
+
+[theo-k3ed4e34e]
+theo: Nie ma reguły bez wyjątku. Jeśli twój goniec czymś grozi, może ruszyć pierwszy. Co zagrasz?
+
+[theo-k55bd024c]
+theo: Nie ruszaj teraz pionków. Rozwiń skoczka lub gońca.
+
+[theo-k28405a62]
+theo: Nie ma reguły bez wyjątku. W niektórych debiutach wczesny ruch pionem należy do planu. Co zagrasz?
+
+[theo-k7738f747]
+theo: Znajdź lepsze pole dla figury z pierwszej linii. Trzy pionki przed królem zostają na miejscu.
+
+[theo-kc2df95b2]
+theo: Nie ma reguły bez wyjątku. Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki. Co zagrasz?
+
+[theo-k7dc8a723]
+theo: Nie ma reguły bez wyjątku. Jeśli przeciwnik czymś grozi, najpierw zajmij się tym. Co zagrasz?
+
+[theo-k0cb43b1a]
+theo: Nie ma reguły bez wyjątku. Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży. Co zagrasz?
+
+[theo-k471a69d1]
+theo: Masz więcej materiału. Wymień figurę na równie silną.
+
+[theo-k9982ba37]
+theo: Twoja przewaga zostaje, a przeciwnik ma mniej figur do ataku.
+
+[theo-k250fd3fa]
+theo: Nie ma reguły bez wyjątku. Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem. Co zagrasz?
+
+[theo-k998b9028]
+theo: Nie ma reguły bez wyjątku. Jeśli skoczek jest związany, tak naprawdę nie broni pionka. Co zagrasz?
+
+[theo-k53bf5f10]
+theo: Masz wolnego pionka. Posuń go naprzód.
+
+[theo-k6b8cf36d]
+theo: Każdy krok zbliża pionka do promocji. Przeciwnik musi się nim zająć.
+
+[theo-k1e5e1866]
+theo: Nie ma reguły bez wyjątku. Najpierw policz, czy przeciwnik nie jest szybszy. Co zagrasz?
+
+[theo-k2d888bb4]
+theo: Twój król jest teraz w kwadracie pionka. Jeśli pionek pobiegnie, zdążysz go dogonić.
+
+[theo-kb181c79d]
+theo: Nie ma reguły bez wyjątku. Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola. Co zagrasz?
+
+[theo-kc6f0e98c]
+theo: Właśnie. Tutaj wyjątek był lepszy od reguły.
+
+[theo-keedf0bcb]
+theo: Najpierw przykład. Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie stawiając jej na brzegu?
+
+[theo-kb4197bf2]
+zeigt: Najpierw przykład. Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
+theo: Najpierw przykład. Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, nie osłabiając swojego króla.
+
+[theo-k9fb9102d]
+zeigt: Najpierw przykład. Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
+theo: Najpierw przykład. Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest niebroniony?
+
+[theo-k626e3538]
+zeigt: Najpierw przykład. Zaatakuj pionka na d5 własnym pionkiem.
+theo: Najpierw przykład. Zaatakuj pionka na D pięć własnym pionkiem.
+
+[theo-k49216719]
+theo: Najpierw przykład. Wprowadź do gry kolejną lekką figurę w stronę centrum.
+
+[theo-kd2274b2d]
+zeigt: Najpierw przykład. Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
+theo: Najpierw przykład. Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w stronę centrum.
+
+[theo-k14706c94]
+zeigt: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
+theo: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D cztery, Skoczek F trzy i gońcami?
+
+[theo-kdbeab945]
+theo: Najpierw przykład. Który ruch zapewni królowi bezpieczeństwo?
+
+[theo-k34a22ff0]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
+theo: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[theo-k56987682]
+theo: Najpierw przykład. Prawie nie ma już figur. Poprowadź króla do przodu.
+
+[theo-k887688d8]
+theo: Najpierw przykład. Król stoi na brzegu. Zamatuj go jednym ruchem.
+
+[theo-k2d2a690c]
+theo: Najpierw przykład. Najpierw sprawdź wszystkie szachy. Który daje mata?
+
+[theo-k1d15e1c3]
+zeigt: Najpierw przykład. Białe zbiły na d5. Odbij pionka od razu.
+theo: Najpierw przykład. Białe zbiły na D pięć. Odbij pionka od razu.
+
+[theo-k9893b769]
+theo: Najpierw przykład. Którego skoczka rozwiniesz, nie stawiając go na brzegu?
+
+[theo-ka3a0d698]
+theo: Najpierw przykład. Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
+
+[theo-k52ba328c]
+zeigt: Najpierw przykład. Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
+theo: Najpierw przykład. Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejscu.
+
+[theo-ke930ce85]
+theo: Najpierw przykład. Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
+
+[theo-k4acbf027]
+theo: Najpierw przykład. Ustaw wieżę na linii bez pionków.
+
+[theo-kd3cbb75d]
+theo: Najpierw przykład. Masz o skoczka więcej. Wymień teraz wieże.
+
+[theo-ka3ab5984]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by bronił pola h2.
+theo: Najpierw przykład. Ustaw skoczka tak, by bronił pola H dwa.
+
+[theo-kb6ad494e]
+theo: Najpierw przykład. Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
+
+[theo-kdba9eb12]
+zeigt: Najpierw przykład. Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
+theo: Najpierw przykład. Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
+
+[theo-kd2cb537c]
+zeigt: Na # właśnie było bicie. Policz do końca: czym odbijesz?
+theo: Właśnie było bicie. Policz do końca: czym odbijesz?
+
+[theo-k5c7700b1]
+zeigt: Postaw skoczka tak, żeby bronił pionka na #.
+theo: Postaw skoczka tak, żeby bronił skrajnego pionka przed królem.
+
+[theo-k9cd04600]
+zeigt: Stamtąd skoczek broni pionka na #. Wiele ataków na króla celuje w to pole.
+theo: Stamtąd skoczek broni skrajnego pionka. Wiele ataków na króla celuje w to pole.
+
+[theo-kf1ec568e]
+zeigt: Pionek na # chce się promować. Którym ruchem króla jeszcze go dogonisz?
+theo: Pionek chce się promować. Którym ruchem króla jeszcze go dogonisz?
 
 [theo-k1a507f60]
 theo: Sprawdź groźbę przeciwnika
@@ -16976,6 +17750,18 @@ fridolin: Rozwiązane. Część zasługi przypisuję sobie.
 [fridolin-k4106dc6a]
 fridolin: Godne ubolewania. Rozwiązanie było takie.
 
+[fridolin-k27554034]
+fridolin: Szachownica znów pokazuje pola.
+
+[fridolin-k466efdd4]
+fridolin: Najpierw spojrzenie na szachownicę: kropki pojawią się teraz trochę później.
+
+[fridolin-k194b9acf]
+fridolin: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
+
+[fridolin-ke3b0ce49]
+fridolin: Od teraz daję podpowiedzi tylko na prośbę.
+
 [fridolin-kc2be27c1]
 fridolin: Wieża
 
@@ -17337,6 +18123,252 @@ fridolin: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pi
 
 [fridolin-kc6e9dd0b]
 fridolin: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
+
+[fridolin-k3a303c6f]
+fridolin: Możesz bić na różne sposoby. Najpierw zdecyduj w głowie: które bicie jest dobre?
+
+[fridolin-ka201647b]
+fridolin: Dobra decyzja. Na turnieju dotkniętą figurą trzeba zagrać. Dlatego najpierw myślenie, potem ręka.
+
+[fridolin-k75e15df0]
+fridolin: Nie ma reguły bez wyjątku. Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej. Co zagrasz?
+
+[fridolin-k9921cf8b]
+fridolin: Twój przeciwnik właśnie zagrał. Co teraz grozi? Zapobiegnij temu.
+
+[fridolin-k36eb20fe]
+fridolin: Zamiar przeciwnika został odkryty. Teraz już się nie uda.
+
+[fridolin-ke2aa06ce]
+fridolin: Nie ma reguły bez wyjątku. Czasem to tylko wygląda na atak, bo figura jest związana. Co zagrasz?
+
+[fridolin-k342c5f5b]
+fridolin: Jedna figura przeciwnika nie ma obrony. Znajdź ją i zbij.
+
+[fridolin-ke051826e]
+fridolin: Nikt nie bronił tej figury. Zdobywasz ją za darmo.
+
+[fridolin-k92f51e84]
+fridolin: Nie ma reguły bez wyjątku. Niebroniona figura nie zawsze jest zagrożona. Co zagrasz?
+
+[fridolin-keaa79103]
+fridolin: Postaw pionka w centrum albo tak, żeby atakował tam pole.
+
+[fridolin-k5906d312]
+fridolin: Twój pionek naciska na centrum. Stamtąd figury najszybciej docierają na każdą stronę.
+
+[fridolin-ke48c2c52]
+fridolin: Nie ma reguły bez wyjątku. Figury mogą naciskać na centrum także z daleka. Co zagrasz?
+
+[fridolin-keae5c493]
+fridolin: Wprowadź do gry skoczka lub gońca, ale nie na brzeg.
+
+[fridolin-kd405ef8b]
+fridolin: W grze jest o jedną figurę więcej. Kilkoma figurami łatwiej atakować.
+
+[fridolin-k55387e8a]
+fridolin: Nie ma reguły bez wyjątku. Jeśli możesz od razu coś zyskać, zrób to. Co zagrasz?
+
+[fridolin-k824dc0ae]
+fridolin: Zostaw to, co już jest w grze. Rozwiń nowego skoczka lub gońca, ale nie na brzeg.
+
+[fridolin-k21b85ffa]
+fridolin: Kolejna figura jest w grze. Drugi ruch tą samą kosztowałby czas.
+
+[fridolin-k5e43b6b3]
+fridolin: Nie ma reguły bez wyjątku. Jeśli figura jest atakowana, może ruszyć się jeszcze raz. Co zagrasz?
+
+[fridolin-k8bf6c511]
+fridolin: Twój hetman jest atakowany. Postaw go tam, gdzie żadna inna figura zaraz go nie przegoni.
+
+[fridolin-kbda15f03]
+fridolin: Tutaj żadna inna figura nie zaatakuje zaraz hetmana. Nie tracisz czasu.
+
+[fridolin-kb4c6c17e]
+fridolin: Nie ma reguły bez wyjątku. W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku. Co zagrasz?
+
+[fridolin-k8192d9dd]
+fridolin: Nie ma reguły bez wyjątku. Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane. Co zagrasz?
+
+[fridolin-k23e53aa4]
+zeigt: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól d4, e4, d5 i e5.
+fridolin: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[fridolin-k36927e3c]
+fridolin: Stąd skoczek działa w centrum. Na brzegu miałby najwyżej połowę pól.
+
+[fridolin-k51c1181e]
+fridolin: Nie ma reguły bez wyjątku. Na brzegu skoczek jest dobry, jeśli czymś tam grozi. Co zagrasz?
+
+[fridolin-kdcab1b3e]
+fridolin: Zostało niewiele figur. Prowadź króla w stronę centrum.
+
+[fridolin-ke198e51b]
+fridolin: W końcówce król to silna figura. Z centrum wszędzie zdąży szybko.
+
+[fridolin-k13ff273d]
+fridolin: Nie ma reguły bez wyjątku. Dopóki na szachownicy są hetmany lub wieże, uważaj na mata. Co zagrasz?
+
+[fridolin-k78b60f87]
+fridolin: Na brzegu król ma mniej pól ucieczki. Tutaj nie zostało żadne.
+
+[fridolin-k589bb234]
+fridolin: Nie ma reguły bez wyjątku. Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach. Co zagrasz?
+
+[fridolin-k2160dce1]
+fridolin: Na szacha przeciwnik musi odpowiedzieć. Dlatego warto najpierw obejrzeć wszystkie szachy.
+
+[fridolin-ka44be476]
+fridolin: Nie ma reguły bez wyjątku. Czasem wygrywa też zupełnie cichy ruch. Co zagrasz?
+
+[fridolin-k05b0f9ca]
+fridolin: Obliczenie sięga ostatniego bicia. Dopiero wtedy wiadomo, kto coś zyskał.
+
+[fridolin-kabac2144]
+fridolin: Nie ma reguły bez wyjątku. Ruch pośredni może zmienić całe obliczenie. Co zagrasz?
+
+[fridolin-k8d6cdc99]
+fridolin: Nie ma reguły bez wyjątku. Jeśli twój goniec czymś grozi, może ruszyć pierwszy. Co zagrasz?
+
+[fridolin-kbabb92af]
+fridolin: Nie ruszaj teraz pionków. Rozwiń skoczka lub gońca.
+
+[fridolin-k7e68f591]
+fridolin: Nie ma reguły bez wyjątku. W niektórych debiutach wczesny ruch pionem należy do planu. Co zagrasz?
+
+[fridolin-k22dc0810]
+fridolin: Znajdź lepsze pole dla figury z pierwszej linii. Trzy pionki przed królem zostają na miejscu.
+
+[fridolin-k73fc9d75]
+fridolin: Nie ma reguły bez wyjątku. Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki. Co zagrasz?
+
+[fridolin-kac74b248]
+fridolin: Nie ma reguły bez wyjątku. Jeśli przeciwnik czymś grozi, najpierw zajmij się tym. Co zagrasz?
+
+[fridolin-ka2b50a8b]
+fridolin: Nie ma reguły bez wyjątku. Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży. Co zagrasz?
+
+[fridolin-ka1b5dbb0]
+fridolin: Masz więcej materiału. Wymień figurę na równie silną.
+
+[fridolin-k898f76fe]
+fridolin: Twoja przewaga zostaje, a przeciwnik ma mniej figur do ataku.
+
+[fridolin-k60c28a09]
+fridolin: Nie ma reguły bez wyjątku. Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem. Co zagrasz?
+
+[fridolin-k15c79869]
+fridolin: Nie ma reguły bez wyjątku. Jeśli skoczek jest związany, tak naprawdę nie broni pionka. Co zagrasz?
+
+[fridolin-kdcff07a7]
+fridolin: Masz wolnego pionka. Posuń go naprzód.
+
+[fridolin-k468a4328]
+fridolin: Każdy krok zbliża pionka do promocji. Przeciwnik musi się nim zająć.
+
+[fridolin-kb54fae49]
+fridolin: Nie ma reguły bez wyjątku. Najpierw policz, czy przeciwnik nie jest szybszy. Co zagrasz?
+
+[fridolin-kff2390d7]
+fridolin: Twój król jest teraz w kwadracie pionka. Jeśli pionek pobiegnie, zdążysz go dogonić.
+
+[fridolin-k8d22eb16]
+fridolin: Nie ma reguły bez wyjątku. Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola. Co zagrasz?
+
+[fridolin-k720dde7d]
+fridolin: Właśnie. Tutaj wyjątek był lepszy od reguły.
+
+[fridolin-k93b2cd62]
+fridolin: Najpierw przykład. Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie stawiając jej na brzegu?
+
+[fridolin-k953a7e97]
+zeigt: Najpierw przykład. Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
+fridolin: Najpierw przykład. Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, nie osłabiając swojego króla.
+
+[fridolin-k9028b1fa]
+zeigt: Najpierw przykład. Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
+fridolin: Najpierw przykład. Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest niebroniony?
+
+[fridolin-kc9627549]
+zeigt: Najpierw przykład. Zaatakuj pionka na d5 własnym pionkiem.
+fridolin: Najpierw przykład. Zaatakuj pionka na D pięć własnym pionkiem.
+
+[fridolin-kd644a504]
+fridolin: Najpierw przykład. Wprowadź do gry kolejną lekką figurę w stronę centrum.
+
+[fridolin-k91055186]
+zeigt: Najpierw przykład. Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
+fridolin: Najpierw przykład. Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w stronę centrum.
+
+[fridolin-k352ae245]
+zeigt: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
+fridolin: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D cztery, Skoczek F trzy i gońcami?
+
+[fridolin-k0ea377c4]
+fridolin: Najpierw przykład. Który ruch zapewni królowi bezpieczeństwo?
+
+[fridolin-k9327a01d]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
+fridolin: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[fridolin-kcf667ca1]
+fridolin: Najpierw przykład. Prawie nie ma już figur. Poprowadź króla do przodu.
+
+[fridolin-kfad552e5]
+fridolin: Najpierw przykład. Król stoi na brzegu. Zamatuj go jednym ruchem.
+
+[fridolin-k64e7444d]
+fridolin: Najpierw przykład. Najpierw sprawdź wszystkie szachy. Który daje mata?
+
+[fridolin-ka09af4a6]
+zeigt: Najpierw przykład. Białe zbiły na d5. Odbij pionka od razu.
+fridolin: Najpierw przykład. Białe zbiły na D pięć. Odbij pionka od razu.
+
+[fridolin-k53cabb14]
+fridolin: Najpierw przykład. Którego skoczka rozwiniesz, nie stawiając go na brzegu?
+
+[fridolin-k75778c0f]
+fridolin: Najpierw przykład. Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
+
+[fridolin-k725ebe27]
+zeigt: Najpierw przykład. Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
+fridolin: Najpierw przykład. Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejscu.
+
+[fridolin-k9a805b52]
+fridolin: Najpierw przykład. Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
+
+[fridolin-k7ec46cd0]
+fridolin: Najpierw przykład. Ustaw wieżę na linii bez pionków.
+
+[fridolin-k2a9d3a08]
+fridolin: Najpierw przykład. Masz o skoczka więcej. Wymień teraz wieże.
+
+[fridolin-k51ddfd45]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by bronił pola h2.
+fridolin: Najpierw przykład. Ustaw skoczka tak, by bronił pola H dwa.
+
+[fridolin-kc193a597]
+fridolin: Najpierw przykład. Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
+
+[fridolin-kf965e057]
+zeigt: Najpierw przykład. Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
+fridolin: Najpierw przykład. Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
+
+[fridolin-k3f4b38ff]
+zeigt: Na # właśnie było bicie. Policz do końca: czym odbijesz?
+fridolin: Właśnie było bicie. Policz do końca: czym odbijesz?
+
+[fridolin-k5a6edba6]
+zeigt: Postaw skoczka tak, żeby bronił pionka na #.
+fridolin: Postaw skoczka tak, żeby bronił skrajnego pionka przed królem.
+
+[fridolin-kf92ecba1]
+zeigt: Stamtąd skoczek broni pionka na #. Wiele ataków na króla celuje w to pole.
+fridolin: Stamtąd skoczek broni skrajnego pionka. Wiele ataków na króla celuje w to pole.
+
+[fridolin-k26e060d3]
+zeigt: Pionek na # chce się promować. Którym ruchem króla jeszcze go dogonisz?
+fridolin: Pionek chce się promować. Którym ruchem króla jeszcze go dogonisz?
 
 [fridolin-k6ba29c09]
 fridolin: Sprawdź groźbę przeciwnika
@@ -19470,6 +20502,18 @@ irina: Rozwiązane z pomocą. Na turnieju nikt nie pomoże.
 [irina-k83293947]
 irina: Nie znaleziono. Zapamiętaj ten wzór.
 
+[irina-k87d0192c]
+irina: Szachownica znów pokazuje pola.
+
+[irina-k1830b1ac]
+irina: Najpierw spojrzenie na szachownicę: kropki pojawią się teraz trochę później.
+
+[irina-k069477d7]
+irina: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
+
+[irina-k097747b1]
+irina: Od teraz daję podpowiedzi tylko na prośbę.
+
 [irina-ke99cc719]
 irina: Wieża
 
@@ -19831,6 +20875,252 @@ irina: Król stoi w kwadracie B cztery, E cztery, E jeden, B jeden. Jeśli pione
 
 [irina-k0051d9a3]
 irina: Pamiętaj: Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola.
+
+[irina-k26e26357]
+irina: Możesz bić na różne sposoby. Najpierw zdecyduj w głowie: które bicie jest dobre?
+
+[irina-k6f0f23f3]
+irina: Dobra decyzja. Na turnieju dotkniętą figurą trzeba zagrać. Dlatego najpierw myślenie, potem ręka.
+
+[irina-k4b299588]
+irina: Nie ma reguły bez wyjątku. Jeśli chcesz tylko poprawić figurę, powiedz to wcześniej. Co zagrasz?
+
+[irina-k463f2763]
+irina: Twój przeciwnik właśnie zagrał. Co teraz grozi? Zapobiegnij temu.
+
+[irina-k4ac76686]
+irina: Zamiar przeciwnika został odkryty. Teraz już się nie uda.
+
+[irina-k04747736]
+irina: Nie ma reguły bez wyjątku. Czasem to tylko wygląda na atak, bo figura jest związana. Co zagrasz?
+
+[irina-kfc874803]
+irina: Jedna figura przeciwnika nie ma obrony. Znajdź ją i zbij.
+
+[irina-k532c2eb6]
+irina: Nikt nie bronił tej figury. Zdobywasz ją za darmo.
+
+[irina-k993430ec]
+irina: Nie ma reguły bez wyjątku. Niebroniona figura nie zawsze jest zagrożona. Co zagrasz?
+
+[irina-ke471bf5b]
+irina: Postaw pionka w centrum albo tak, żeby atakował tam pole.
+
+[irina-k04bd1e2a]
+irina: Twój pionek naciska na centrum. Stamtąd figury najszybciej docierają na każdą stronę.
+
+[irina-k13dad86a]
+irina: Nie ma reguły bez wyjątku. Figury mogą naciskać na centrum także z daleka. Co zagrasz?
+
+[irina-k071ee29b]
+irina: Wprowadź do gry skoczka lub gońca, ale nie na brzeg.
+
+[irina-ke5b9a9b3]
+irina: W grze jest o jedną figurę więcej. Kilkoma figurami łatwiej atakować.
+
+[irina-k181371b2]
+irina: Nie ma reguły bez wyjątku. Jeśli możesz od razu coś zyskać, zrób to. Co zagrasz?
+
+[irina-kc54332d6]
+irina: Zostaw to, co już jest w grze. Rozwiń nowego skoczka lub gońca, ale nie na brzeg.
+
+[irina-k558dff72]
+irina: Kolejna figura jest w grze. Drugi ruch tą samą kosztowałby czas.
+
+[irina-k39424e1b]
+irina: Nie ma reguły bez wyjątku. Jeśli figura jest atakowana, może ruszyć się jeszcze raz. Co zagrasz?
+
+[irina-kf36d18b9]
+irina: Twój hetman jest atakowany. Postaw go tam, gdzie żadna inna figura zaraz go nie przegoni.
+
+[irina-k4cd28adb]
+irina: Tutaj żadna inna figura nie zaatakuje zaraz hetmana. Nie tracisz czasu.
+
+[irina-k019ed956]
+irina: Nie ma reguły bez wyjątku. W obronie skandynawskiej hetman wcześnie odbija. To jest w porządku. Co zagrasz?
+
+[irina-k7631efd5]
+irina: Nie ma reguły bez wyjątku. Najpierw sprawdź, czy skrzydło twojej roszady nie jest już atakowane. Co zagrasz?
+
+[irina-k2b26e7cc]
+zeigt: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól d4, e4, d5 i e5.
+irina: Postaw skoczka w centrum albo tak, żeby atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[irina-k00b1f364]
+irina: Stąd skoczek działa w centrum. Na brzegu miałby najwyżej połowę pól.
+
+[irina-k227e3406]
+irina: Nie ma reguły bez wyjątku. Na brzegu skoczek jest dobry, jeśli czymś tam grozi. Co zagrasz?
+
+[irina-kab35c5b6]
+irina: Zostało niewiele figur. Prowadź króla w stronę centrum.
+
+[irina-kb72a24f3]
+irina: W końcówce król to silna figura. Z centrum wszędzie zdąży szybko.
+
+[irina-kbf51beb5]
+irina: Nie ma reguły bez wyjątku. Dopóki na szachownicy są hetmany lub wieże, uważaj na mata. Co zagrasz?
+
+[irina-k9e75a6ff]
+irina: Na brzegu król ma mniej pól ucieczki. Tutaj nie zostało żadne.
+
+[irina-k67a9fc6c]
+irina: Nie ma reguły bez wyjątku. Przed ostatnim ruchem uważaj na pata. Mat to zawsze także szach. Co zagrasz?
+
+[irina-k4a5dd159]
+irina: Na szacha przeciwnik musi odpowiedzieć. Dlatego warto najpierw obejrzeć wszystkie szachy.
+
+[irina-k35a8c92e]
+irina: Nie ma reguły bez wyjątku. Czasem wygrywa też zupełnie cichy ruch. Co zagrasz?
+
+[irina-k1271cca2]
+irina: Obliczenie sięga ostatniego bicia. Dopiero wtedy wiadomo, kto coś zyskał.
+
+[irina-k4e3e5f6c]
+irina: Nie ma reguły bez wyjątku. Ruch pośredni może zmienić całe obliczenie. Co zagrasz?
+
+[irina-k8e7253d1]
+irina: Nie ma reguły bez wyjątku. Jeśli twój goniec czymś grozi, może ruszyć pierwszy. Co zagrasz?
+
+[irina-k4e7a9ce7]
+irina: Nie ruszaj teraz pionków. Rozwiń skoczka lub gońca.
+
+[irina-k1ad4f2e9]
+irina: Nie ma reguły bez wyjątku. W niektórych debiutach wczesny ruch pionem należy do planu. Co zagrasz?
+
+[irina-k69906048]
+irina: Znajdź lepsze pole dla figury z pierwszej linii. Trzy pionki przed królem zostają na miejscu.
+
+[irina-kbcd9209d]
+irina: Nie ma reguły bez wyjątku. Czasem potrzebny jest mały ruch pionem, żeby król miał pole ucieczki. Co zagrasz?
+
+[irina-ka6c1c770]
+irina: Nie ma reguły bez wyjątku. Jeśli przeciwnik czymś grozi, najpierw zajmij się tym. Co zagrasz?
+
+[irina-k13569753]
+irina: Nie ma reguły bez wyjątku. Linia, na której stoi tylko pion przeciwnika, też jest dobra dla wieży. Co zagrasz?
+
+[irina-ka0ce4c78]
+irina: Masz więcej materiału. Wymień figurę na równie silną.
+
+[irina-ka11069b6]
+irina: Twoja przewaga zostaje, a przeciwnik ma mniej figur do ataku.
+
+[irina-kaddd79d1]
+irina: Nie ma reguły bez wyjątku. Nie wymieniaj figur, by trafić do końcówki, która jest tylko remisem. Co zagrasz?
+
+[irina-k10ce7ce1]
+irina: Nie ma reguły bez wyjątku. Jeśli skoczek jest związany, tak naprawdę nie broni pionka. Co zagrasz?
+
+[irina-k8108521f]
+irina: Masz wolnego pionka. Posuń go naprzód.
+
+[irina-kb6c29030]
+irina: Każdy krok zbliża pionka do promocji. Przeciwnik musi się nim zająć.
+
+[irina-ke3dd45e1]
+irina: Nie ma reguły bez wyjątku. Najpierw policz, czy przeciwnik nie jest szybszy. Co zagrasz?
+
+[irina-k6fb786ff]
+irina: Twój król jest teraz w kwadracie pionka. Jeśli pionek pobiegnie, zdążysz go dogonić.
+
+[irina-kf1acb9ce]
+irina: Nie ma reguły bez wyjątku. Zwróć uwagę, kto jest na ruchu i czy pion może pójść o dwa pola. Co zagrasz?
+
+[irina-k7f9e6e35]
+irina: Właśnie. Tutaj wyjątek był lepszy od reguły.
+
+[irina-kf91d190a]
+irina: Najpierw przykład. Najpierw zdecyduj w głowie. Którą lekką figurę rozwiniesz, nie stawiając jej na brzegu?
+
+[irina-kd6c4822f]
+zeigt: Najpierw przykład. Biały skoczek atakuje e5. Obroń pionka albo zaatakuj e4, nie osłabiając swojego króla.
+irina: Najpierw przykład. Biały skoczek atakuje E pięć. Obroń pionka albo zaatakuj E cztery, nie osłabiając swojego króla.
+
+[irina-kfb503912]
+zeigt: Najpierw przykład. Twój hetman atakuje e5, f7 i h7. Który pionek jest niebroniony?
+irina: Najpierw przykład. Twój hetman atakuje E pięć, F siedem i H siedem. Który pionek jest niebroniony?
+
+[irina-k67ebf7c1]
+zeigt: Najpierw przykład. Zaatakuj pionka na d5 własnym pionkiem.
+irina: Najpierw przykład. Zaatakuj pionka na D pięć własnym pionkiem.
+
+[irina-k44d1cd7c]
+irina: Najpierw przykład. Wprowadź do gry kolejną lekką figurę w stronę centrum.
+
+[irina-k64504d2e]
+zeigt: Najpierw przykład. Twój skoczek stoi już dobrze na f3. Rozwiń inną lekką figurę w stronę centrum.
+irina: Najpierw przykład. Twój skoczek stoi już dobrze na F trzy. Rozwiń inną lekką figurę w stronę centrum.
+
+[irina-k921fc11d]
+zeigt: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed d4, Sf3 i gońcami?
+irina: Najpierw przykład. Twój hetman jest atakowany. Gdzie jest bezpieczny, także przed D cztery, Skoczek F trzy i gońcami?
+
+[irina-k9dea51ac]
+irina: Najpierw przykład. Który ruch zapewni królowi bezpieczeństwo?
+
+[irina-k0ae38ae5]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól d4, e4, d5 i e5.
+irina: Najpierw przykład. Ustaw skoczka tak, by atakował dwa z pól D cztery, E cztery, D pięć i E pięć.
+
+[irina-kff2fd179]
+irina: Najpierw przykład. Prawie nie ma już figur. Poprowadź króla do przodu.
+
+[irina-k8b7c6f3d]
+irina: Najpierw przykład. Król stoi na brzegu. Zamatuj go jednym ruchem.
+
+[irina-kcccd3655]
+irina: Najpierw przykład. Najpierw sprawdź wszystkie szachy. Który daje mata?
+
+[irina-k33b5c8be]
+zeigt: Najpierw przykład. Białe zbiły na d5. Odbij pionka od razu.
+irina: Najpierw przykład. Białe zbiły na D pięć. Odbij pionka od razu.
+
+[irina-k68f22d3c]
+irina: Najpierw przykład. Którego skoczka rozwiniesz, nie stawiając go na brzegu?
+
+[irina-kbb94b6c7]
+irina: Najpierw przykład. Twój pionek stoi w centrum. Teraz rozwiń skoczka lub gońca.
+
+[irina-k7a26f80f]
+zeigt: Najpierw przykład. Wprowadź figurę do gry. Pionki f2, g2 i h2 zostają na miejscu.
+irina: Najpierw przykład. Wprowadź figurę do gry. Pionki F dwa, G dwa i H dwa zostają na miejscu.
+
+[irina-kc4e2333a]
+irina: Najpierw przykład. Między wieżami stoi jeszcze jedna figura. Zabierz ją z pierwszej linii.
+
+[irina-k2244a248]
+irina: Najpierw przykład. Ustaw wieżę na linii bez pionków.
+
+[irina-k0bb5c260]
+irina: Najpierw przykład. Masz o skoczka więcej. Wymień teraz wieże.
+
+[irina-k6faf4fcd]
+zeigt: Najpierw przykład. Ustaw skoczka tak, by bronił pola h2.
+irina: Najpierw przykład. Ustaw skoczka tak, by bronił pola H dwa.
+
+[irina-k81dca10f]
+irina: Najpierw przykład. Twojemu wolnemu pionkowi brakuje jednego pola. Doprowadź go do celu.
+
+[irina-k01eaff8f]
+zeigt: Najpierw przykład. Pionek z b4 zmierza na b1. Wejdź królem w jego kwadrat.
+irina: Najpierw przykład. Pionek z B cztery zmierza na B jeden. Wejdź królem w jego kwadrat.
+
+[irina-k0eb1dc87]
+zeigt: Na # właśnie było bicie. Policz do końca: czym odbijesz?
+irina: Właśnie było bicie. Policz do końca: czym odbijesz?
+
+[irina-kf7a5d15e]
+zeigt: Postaw skoczka tak, żeby bronił pionka na #.
+irina: Postaw skoczka tak, żeby bronił skrajnego pionka przed królem.
+
+[irina-k2d2198c9]
+zeigt: Stamtąd skoczek broni pionka na #. Wiele ataków na króla celuje w to pole.
+irina: Stamtąd skoczek broni skrajnego pionka. Wiele ataków na króla celuje w to pole.
+
+[irina-kce26c26b]
+zeigt: Pionek na # chce się promować. Którym ruchem króla jeszcze go dogonisz?
+irina: Pionek chce się promować. Którym ruchem króla jeszcze go dogonisz?
 
 [irina-k17669be1]
 irina: Sprawdź groźbę przeciwnika

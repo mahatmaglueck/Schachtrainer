@@ -9497,6 +9497,18 @@ gustav: Mooi opgelost! En luisteren kun je ook.
 [gustav-k1d790089]
 gustav: Niets aan de hand. Zo had het geklonken.
 
+[gustav-k3df6f481]
+gustav: Het bord toont de velden weer.
+
+[gustav-kd6593fe0]
+gustav: Eerst zelf kijken: de stippen komen voortaan iets later.
+
+[gustav-kc7ca14e0]
+gustav: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
+
+[gustav-k53252550]
+gustav: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
+
 [gustav-k7ba8d8b3]
 gustav: Toren
 
@@ -9858,6 +9870,252 @@ gustav: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat d
 
 [gustav-k3df9bdf6]
 gustav: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
+
+[gustav-k907dfcdc]
+gustav: Je kunt op verschillende manieren slaan. Beslis eerst in je hoofd: welke slagzet is goed?
+
+[gustav-kedd339cb]
+gustav: Goed gekozen. Op een toernooi moet je een aangeraakt stuk zetten. Daarom eerst denken en dan pas pakken.
+
+[gustav-k9834fcc2]
+gustav: Geen regel zonder uitzondering. Wil je een stuk alleen rechtzetten, zeg dat dan vooraf. Wat speel je?
+
+[gustav-k56827446]
+gustav: Je tegenstander heeft net gezet. Wat dreigt er nu? Voorkom het.
+
+[gustav-k474e9ad7]
+gustav: Je zag wat je tegenstander van plan was. Nu lukt het niet meer.
+
+[gustav-k99cade43]
+gustav: Geen regel zonder uitzondering. Soms lijkt het alleen een aanval, omdat het stuk gepend is. Wat speel je?
+
+[gustav-kdb8b1d6d]
+gustav: Een stuk van je tegenstander is ongedekt. Zoek het en pak het.
+
+[gustav-k56876c3e]
+gustav: Niemand dekte dat stuk. Je wint het zonder er iets voor te geven.
+
+[gustav-k5ff4f7f7]
+gustav: Geen regel zonder uitzondering. Een ongedekt stuk is niet altijd in gevaar. Wat speel je?
+
+[gustav-k9a1250dc]
+gustav: Zet een pion in het centrum, of zo dat hij daar een veld aanvalt.
+
+[gustav-k9b46c407]
+gustav: Je pion drukt op het centrum. Van daaruit zijn je stukken het snelst aan elke kant.
+
+[gustav-k24b52fb0]
+gustav: Geen regel zonder uitzondering. Ook stukken van ver weg kunnen druk op het centrum zetten. Wat speel je?
+
+[gustav-k22e49b5b]
+gustav: Breng een paard of loper in het spel, maar niet aan de rand.
+
+[gustav-k9886c300]
+gustav: Er is een stuk meer in het spel. Met meer stukken val je makkelijker aan.
+
+[gustav-k7af0db60]
+gustav: Geen regel zonder uitzondering. Kun je meteen iets winnen, doe het. Wat speel je?
+
+[gustav-k586b3196]
+gustav: Laat staan wat al in het spel is. Ontwikkel een nieuw paard of een nieuwe loper, maar niet aan de rand.
+
+[gustav-k9c1dd16b]
+gustav: Weer een stuk meer in het spel. Twee keer met hetzelfde stuk zetten had tijd gekost.
+
+[gustav-k0b15e550]
+gustav: Geen regel zonder uitzondering. Wordt het stuk aangevallen, dan mag het nog een keer zetten. Wat speel je?
+
+[gustav-kdd0a4008]
+gustav: Je dame wordt aangevallen. Zet haar neer waar geen ander stuk haar meteen weer opjaagt.
+
+[gustav-k440de986]
+gustav: Hier kan geen ander stuk je dame meteen weer aanvallen. Zo verlies je geen tijd.
+
+[gustav-k42211b56]
+gustav: Geen regel zonder uitzondering. In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima. Wat speel je?
+
+[gustav-k49f386f7]
+gustav: Geen regel zonder uitzondering. Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen. Wat speel je?
+
+[gustav-k5c8d1cd7]
+zeigt: Zet een paard in het centrum, of zo dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+gustav: Zet een paard in het centrum, of zo dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[gustav-k76b92d4c]
+gustav: Hier werkt je paard in het centrum. Aan de rand had het hooguit half zoveel velden.
+
+[gustav-k43756795]
+gustav: Geen regel zonder uitzondering. Aan de rand staat een paard goed als het daar iets dreigt. Wat speel je?
+
+[gustav-kfab85f7e]
+gustav: Er zijn nog maar weinig stukken. Breng je koning naar het centrum.
+
+[gustav-k5c1f1783]
+gustav: In het eindspel is je koning een sterk stuk. Vanuit het centrum is hij overal snel bij.
+
+[gustav-k2f0e1cac]
+gustav: Geen regel zonder uitzondering. Staan er nog dames of torens op het bord, let dan op mat. Wat speel je?
+
+[gustav-k7de9419a]
+gustav: Aan de rand heeft de koning minder vluchtvelden. Hier is er geen meer over.
+
+[gustav-k5e5ce197]
+gustav: Geen regel zonder uitzondering. Let voor de laatste zet op pat. Bij mat hoort altijd schaak. Wat speel je?
+
+[gustav-k2536c5f5]
+gustav: Op een schaak moet je tegenstander antwoorden. Daarom loont het om eerst elk schaak te bekijken.
+
+[gustav-k199b58ad]
+gustav: Geen regel zonder uitzondering. Soms wint ook een heel rustige zet. Wat speel je?
+
+[gustav-k1e034493]
+gustav: Je hebt tot de laatste slagzet gerekend. Pas dan staat vast wie iets gewonnen heeft.
+
+[gustav-k2388b9ce]
+gustav: Geen regel zonder uitzondering. Een tussenzet kan de hele berekening veranderen. Wat speel je?
+
+[gustav-kaf7af293]
+gustav: Geen regel zonder uitzondering. Dreigt je loper iets, dan mag hij eerst. Wat speel je?
+
+[gustav-k4915767f]
+gustav: Zet nu geen pion. Ontwikkel een paard of loper.
+
+[gustav-kbbbb3b3b]
+gustav: Geen regel zonder uitzondering. In sommige openingen hoort een vroege pionzet bij het plan. Wat speel je?
+
+[gustav-k346219d1]
+gustav: Geef een stuk op je onderste rij een betere plek. De drie pionnen voor je koning blijven staan.
+
+[gustav-k2d0ed13c]
+gustav: Geen regel zonder uitzondering. Soms is een kleine pionzet nodig als vluchtveld voor de koning. Wat speel je?
+
+[gustav-k090e3cd4]
+gustav: Geen regel zonder uitzondering. Dreigt je tegenstander iets, dan gaat dat voor. Wat speel je?
+
+[gustav-kd37cdc95]
+gustav: Geen regel zonder uitzondering. Ook een lijn met alleen een vijandelijke pion is goed voor de toren. Wat speel je?
+
+[gustav-kc922e87e]
+gustav: Je hebt meer materiaal. Ruil een stuk tegen een even sterk stuk.
+
+[gustav-k02062a18]
+gustav: Je voorsprong blijft, en je tegenstander heeft minder stukken om mee aan te vallen.
+
+[gustav-kc92e39ae]
+gustav: Geen regel zonder uitzondering. Ruil niet af naar een eindspel dat maar remise is. Wat speel je?
+
+[gustav-k2f9920d7]
+gustav: Geen regel zonder uitzondering. Is het paard gepend, dan dekt het de pion niet echt. Wat speel je?
+
+[gustav-k9f755281]
+gustav: Je hebt een vrijpion. Schuif hem op.
+
+[gustav-kb24dc5ce]
+gustav: Elke stap brengt de pion dichter bij promotie. Je tegenstander moet er iets aan doen.
+
+[gustav-k13b8d454]
+gustav: Geen regel zonder uitzondering. Tel eerst na of je tegenstander sneller is. Wat speel je?
+
+[gustav-kb40d32e0]
+gustav: Je koning staat nu in het vierkant van de pion. Loopt de pion door, dan haal je hem op tijd in.
+
+[gustav-k1eea5f91]
+gustav: Geen regel zonder uitzondering. Let op wie aan zet is en of de pion twee velden kan gaan. Wat speel je?
+
+[gustav-k8940ee67]
+gustav: Precies. Hier was de uitzondering beter dan de regel.
+
+[gustav-k40b4825f]
+gustav: Eerst een voorbeeld. Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de rand te zetten?
+
+[gustav-k1636cdc6]
+zeigt: Eerst een voorbeeld. Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
+gustav: Eerst een voorbeeld. Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je koning te verzwakken.
+
+[gustav-k66695909]
+zeigt: Eerst een voorbeeld. Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
+gustav: Eerst een voorbeeld. Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
+
+[gustav-kbdda5636]
+zeigt: Eerst een voorbeeld. Val de pion op d5 aan met een eigen pion.
+gustav: Eerst een voorbeeld. Val de pion op D vijf aan met een eigen pion.
+
+[gustav-kc1fdb4c0]
+gustav: Eerst een voorbeeld. Breng nog een licht stuk richting het centrum in het spel.
+
+[gustav-k38d71bf8]
+zeigt: Eerst een voorbeeld. Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
+gustav: Eerst een voorbeeld. Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richting het centrum.
+
+[gustav-k408d731a]
+zeigt: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
+gustav: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard F drie en de lopers?
+
+[gustav-kb43a618c]
+gustav: Eerst een voorbeeld. Welke zet brengt je koning in veiligheid?
+
+[gustav-kd1e1c1bf]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+gustav: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[gustav-kc575b788]
+gustav: Eerst een voorbeeld. Er zijn bijna geen stukken meer. Breng je koning naar voren.
+
+[gustav-kd9871137]
+gustav: Eerst een voorbeeld. De koning staat aan de rand. Zet hem in één zet mat.
+
+[gustav-kc56caf6e]
+gustav: Eerst een voorbeeld. Bekijk eerst alle schaakzetten. Welke zet mat?
+
+[gustav-k4beb44ae]
+zeigt: Eerst een voorbeeld. Wit heeft op d5 geslagen. Win de pion meteen terug.
+gustav: Eerst een voorbeeld. Wit heeft op D vijf geslagen. Win de pion meteen terug.
+
+[gustav-k9608dd73]
+gustav: Eerst een voorbeeld. Welk paard ontwikkel je zonder het aan de rand te zetten?
+
+[gustav-kad76a4aa]
+gustav: Eerst een voorbeeld. Je pion staat in het centrum. Ontwikkel nu een paard of loper.
+
+[gustav-k74b81245]
+zeigt: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
+gustav: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijven staan.
+
+[gustav-k2cd275d9]
+gustav: Eerst een voorbeeld. Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
+
+[gustav-k735286b7]
+gustav: Eerst een voorbeeld. Zet je toren op een lijn zonder pionnen.
+
+[gustav-kdf64220b]
+gustav: Eerst een voorbeeld. Je staat een paard voor. Ruil nu de torens.
+
+[gustav-ka54f5a48]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het veld h2 dekt.
+gustav: Eerst een voorbeeld. Zet een paard zo neer dat het veld H twee dekt.
+
+[gustav-kcd75ff87]
+gustav: Eerst een voorbeeld. Je vrijpion moet nog één veld. Breng hem naar de overkant.
+
+[gustav-ka16864f7]
+zeigt: Eerst een voorbeeld. De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
+gustav: Eerst een voorbeeld. De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
+
+[gustav-ka2cc49ab]
+zeigt: Op # is net geslagen. Reken het uit: waarmee sla je terug?
+gustav: Er is net geslagen. Reken het uit: waarmee sla je terug?
+
+[gustav-kbbd8769e]
+zeigt: Zet een paard zo dat het de pion op # dekt.
+gustav: Zet een paard zo dat het de randpion voor de koning dekt.
+
+[gustav-kdc8b9f30]
+zeigt: Van daar dekt je paard de pion op #. Veel aanvallen op de koning mikken op dat veld.
+gustav: Van daar dekt je paard de randpion. Veel aanvallen op de koning mikken op dat veld.
+
+[gustav-kb885bab2]
+zeigt: De pion op # wil promoveren. Met welke koningszet haal je hem nog in?
+gustav: De pion wil promoveren. Met welke koningszet haal je hem nog in?
 
 [gustav-k61edb9e6]
 gustav: Controleer de dreiging
@@ -11991,6 +12249,18 @@ erna: Met een klein duwtje ging het prachtig.
 [erna-ka8e05bd5]
 erna: Geeft niks, schat. Zo had het gekund.
 
+[erna-ka46ea593]
+erna: Het bord toont de velden weer.
+
+[erna-k11b7549e]
+erna: Eerst zelf kijken: de stippen komen voortaan iets later.
+
+[erna-ke36e9ec6]
+erna: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
+
+[erna-kd197db52]
+erna: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
+
 [erna-k6404b8a1]
 erna: Toren
 
@@ -12352,6 +12622,252 @@ erna: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat de 
 
 [erna-kcf5adcd8]
 erna: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
+
+[erna-ka9fcb76a]
+erna: Je kunt op verschillende manieren slaan. Beslis eerst in je hoofd: welke slagzet is goed?
+
+[erna-k8eb4636d]
+erna: Goed gekozen. Op een toernooi moet je een aangeraakt stuk zetten. Daarom eerst denken en dan pas pakken.
+
+[erna-k828153e4]
+erna: Geen regel zonder uitzondering. Wil je een stuk alleen rechtzetten, zeg dat dan vooraf. Wat speel je?
+
+[erna-kdf7ed8c0]
+erna: Je tegenstander heeft net gezet. Wat dreigt er nu? Voorkom het.
+
+[erna-k719be1cd]
+erna: Je zag wat je tegenstander van plan was. Nu lukt het niet meer.
+
+[erna-kab1b6271]
+erna: Geen regel zonder uitzondering. Soms lijkt het alleen een aanval, omdat het stuk gepend is. Wat speel je?
+
+[erna-k112a0337]
+erna: Een stuk van je tegenstander is ongedekt. Zoek het en pak het.
+
+[erna-kbb206a0c]
+erna: Niemand dekte dat stuk. Je wint het zonder er iets voor te geven.
+
+[erna-k6785a091]
+erna: Geen regel zonder uitzondering. Een ongedekt stuk is niet altijd in gevaar. Wat speel je?
+
+[erna-k39da9a1a]
+erna: Zet een pion in het centrum, of zo dat hij daar een veld aanvalt.
+
+[erna-kb208823d]
+erna: Je pion drukt op het centrum. Van daaruit zijn je stukken het snelst aan elke kant.
+
+[erna-kfee8a292]
+erna: Geen regel zonder uitzondering. Ook stukken van ver weg kunnen druk op het centrum zetten. Wat speel je?
+
+[erna-k245add61]
+erna: Breng een paard of loper in het spel, maar niet aan de rand.
+
+[erna-k8f69945e]
+erna: Er is een stuk meer in het spel. Met meer stukken val je makkelijker aan.
+
+[erna-k99d2f80a]
+erna: Geen regel zonder uitzondering. Kun je meteen iets winnen, doe het. Wat speel je?
+
+[erna-k9e5709e4]
+erna: Laat staan wat al in het spel is. Ontwikkel een nieuw paard of een nieuwe loper, maar niet aan de rand.
+
+[erna-k49aa9991]
+erna: Weer een stuk meer in het spel. Twee keer met hetzelfde stuk zetten had tijd gekost.
+
+[erna-kd32c636a]
+erna: Geen regel zonder uitzondering. Wordt het stuk aangevallen, dan mag het nog een keer zetten. Wat speel je?
+
+[erna-kde753116]
+erna: Je dame wordt aangevallen. Zet haar neer waar geen ander stuk haar meteen weer opjaagt.
+
+[erna-kfb971f48]
+erna: Hier kan geen ander stuk je dame meteen weer aanvallen. Zo verlies je geen tijd.
+
+[erna-k2f2c7a4c]
+erna: Geen regel zonder uitzondering. In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima. Wat speel je?
+
+[erna-k87b37791]
+erna: Geen regel zonder uitzondering. Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen. Wat speel je?
+
+[erna-kda6a2b2d]
+zeigt: Zet een paard in het centrum, of zo dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+erna: Zet een paard in het centrum, of zo dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[erna-kbcd82fc6]
+erna: Hier werkt je paard in het centrum. Aan de rand had het hooguit half zoveel velden.
+
+[erna-k6cf897b7]
+erna: Geen regel zonder uitzondering. Aan de rand staat een paard goed als het daar iets dreigt. Wat speel je?
+
+[erna-k084f28fc]
+erna: Er zijn nog maar weinig stukken. Breng je koning naar het centrum.
+
+[erna-k18906525]
+erna: In het eindspel is je koning een sterk stuk. Vanuit het centrum is hij overal snel bij.
+
+[erna-ke63219e2]
+erna: Geen regel zonder uitzondering. Staan er nog dames of torens op het bord, let dan op mat. Wat speel je?
+
+[erna-kaca5acdc]
+erna: Aan de rand heeft de koning minder vluchtvelden. Hier is er geen meer over.
+
+[erna-kccd01069]
+erna: Geen regel zonder uitzondering. Let voor de laatste zet op pat. Bij mat hoort altijd schaak. Wat speel je?
+
+[erna-kb942c30f]
+erna: Op een schaak moet je tegenstander antwoorden. Daarom loont het om eerst elk schaak te bekijken.
+
+[erna-kebc7705b]
+erna: Geen regel zonder uitzondering. Soms wint ook een heel rustige zet. Wat speel je?
+
+[erna-ka6990fbd]
+erna: Je hebt tot de laatste slagzet gerekend. Pas dan staat vast wie iets gewonnen heeft.
+
+[erna-kc7d766d4]
+erna: Geen regel zonder uitzondering. Een tussenzet kan de hele berekening veranderen. Wat speel je?
+
+[erna-k46386a3d]
+erna: Geen regel zonder uitzondering. Dreigt je loper iets, dan mag hij eerst. Wat speel je?
+
+[erna-kb57dcffd]
+erna: Zet nu geen pion. Ontwikkel een paard of loper.
+
+[erna-k7149f4d1]
+erna: Geen regel zonder uitzondering. In sommige openingen hoort een vroege pionzet bij het plan. Wat speel je?
+
+[erna-k1a67e82b]
+erna: Geef een stuk op je onderste rij een betere plek. De drie pionnen voor je koning blijven staan.
+
+[erna-k4e0989a6]
+erna: Geen regel zonder uitzondering. Soms is een kleine pionzet nodig als vluchtveld voor de koning. Wat speel je?
+
+[erna-kba5e0e42]
+erna: Geen regel zonder uitzondering. Dreigt je tegenstander iets, dan gaat dat voor. Wat speel je?
+
+[erna-k8ee4530f]
+erna: Geen regel zonder uitzondering. Ook een lijn met alleen een vijandelijke pion is goed voor de toren. Wat speel je?
+
+[erna-k6dcd023c]
+erna: Je hebt meer materiaal. Ruil een stuk tegen een even sterk stuk.
+
+[erna-k4de73aaa]
+erna: Je voorsprong blijft, en je tegenstander heeft minder stukken om mee aan te vallen.
+
+[erna-kd68d53ac]
+erna: Geen regel zonder uitzondering. Ruil niet af naar een eindspel dat maar remise is. Wat speel je?
+
+[erna-k13110b1d]
+erna: Geen regel zonder uitzondering. Is het paard gepend, dan dekt het de pion niet echt. Wat speel je?
+
+[erna-keb2f645f]
+erna: Je hebt een vrijpion. Schuif hem op.
+
+[erna-kac49b6c4]
+erna: Elke stap brengt de pion dichter bij promotie. Je tegenstander moet er iets aan doen.
+
+[erna-kac41464a]
+erna: Geen regel zonder uitzondering. Tel eerst na of je tegenstander sneller is. Wat speel je?
+
+[erna-k6b93aaa6]
+erna: Je koning staat nu in het vierkant van de pion. Loopt de pion door, dan haal je hem op tijd in.
+
+[erna-k1c6c4197]
+erna: Geen regel zonder uitzondering. Let op wie aan zet is en of de pion twee velden kan gaan. Wat speel je?
+
+[erna-k56d50415]
+erna: Precies. Hier was de uitzondering beter dan de regel.
+
+[erna-k5dc3f99d]
+erna: Eerst een voorbeeld. Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de rand te zetten?
+
+[erna-k9552370c]
+zeigt: Eerst een voorbeeld. Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
+erna: Eerst een voorbeeld. Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je koning te verzwakken.
+
+[erna-kfd1b148b]
+zeigt: Eerst een voorbeeld. Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
+erna: Eerst een voorbeeld. Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
+
+[erna-k872fb5e4]
+zeigt: Eerst een voorbeeld. Val de pion op d5 aan met een eigen pion.
+erna: Eerst een voorbeeld. Val de pion op D vijf aan met een eigen pion.
+
+[erna-kfc96ca6a]
+erna: Eerst een voorbeeld. Breng nog een licht stuk richting het centrum in het spel.
+
+[erna-kb709952e]
+zeigt: Eerst een voorbeeld. Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
+erna: Eerst een voorbeeld. Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richting het centrum.
+
+[erna-k4cb2710c]
+zeigt: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
+erna: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard F drie en de lopers?
+
+[erna-k85631972]
+erna: Eerst een voorbeeld. Welke zet brengt je koning in veiligheid?
+
+[erna-k3f1b95dd]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+erna: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[erna-ke61ee54e]
+erna: Eerst een voorbeeld. Er zijn bijna geen stukken meer. Breng je koning naar voren.
+
+[erna-kb2c5a881]
+erna: Eerst een voorbeeld. De koning staat aan de rand. Zet hem in één zet mat.
+
+[erna-k47a34a9c]
+erna: Eerst een voorbeeld. Bekijk eerst alle schaakzetten. Welke zet mat?
+
+[erna-k49f234c8]
+zeigt: Eerst een voorbeeld. Wit heeft op d5 geslagen. Win de pion meteen terug.
+erna: Eerst een voorbeeld. Wit heeft op D vijf geslagen. Win de pion meteen terug.
+
+[erna-kc35933d9]
+erna: Eerst een voorbeeld. Welk paard ontwikkel je zonder het aan de rand te zetten?
+
+[erna-k6474e3f0]
+erna: Eerst een voorbeeld. Je pion staat in het centrum. Ontwikkel nu een paard of loper.
+
+[erna-k6c6d0583]
+zeigt: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
+erna: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijven staan.
+
+[erna-k3c4bfd73]
+erna: Eerst een voorbeeld. Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
+
+[erna-kcce504ad]
+erna: Eerst een voorbeeld. Zet je toren op een lijn zonder pionnen.
+
+[erna-ka2ce7415]
+erna: Eerst een voorbeeld. Je staat een paard voor. Ruil nu de torens.
+
+[erna-k79681342]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het veld h2 dekt.
+erna: Eerst een voorbeeld. Zet een paard zo neer dat het veld H twee dekt.
+
+[erna-k3c9bd7f9]
+erna: Eerst een voorbeeld. Je vrijpion moet nog één veld. Breng hem naar de overkant.
+
+[erna-k3dc9112d]
+zeigt: Eerst een voorbeeld. De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
+erna: Eerst een voorbeeld. De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
+
+[erna-k6a4a4559]
+zeigt: Op # is net geslagen. Reken het uit: waarmee sla je terug?
+erna: Er is net geslagen. Reken het uit: waarmee sla je terug?
+
+[erna-k2c8a8844]
+zeigt: Zet een paard zo dat het de pion op # dekt.
+erna: Zet een paard zo dat het de randpion voor de koning dekt.
+
+[erna-kc65e507a]
+zeigt: Van daar dekt je paard de pion op #. Veel aanvallen op de koning mikken op dat veld.
+erna: Van daar dekt je paard de randpion. Veel aanvallen op de koning mikken op dat veld.
+
+[erna-kf89663c0]
+zeigt: De pion op # wil promoveren. Met welke koningszet haal je hem nog in?
+erna: De pion wil promoveren. Met welke koningszet haal je hem nog in?
 
 [erna-ke55c68e4]
 erna: Controleer de dreiging
@@ -14485,6 +15001,18 @@ theo: Opgelost, met een hint. Zoek de volgende keer eerst zelf.
 [theo-k0d105716]
 theo: Zo gaat het. Het draait om de eerste zet.
 
+[theo-k1fd590b9]
+theo: Het bord toont de velden weer.
+
+[theo-k74ea6858]
+theo: Eerst zelf kijken: de stippen komen voortaan iets later.
+
+[theo-ka6977738]
+theo: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
+
+[theo-k495f4298]
+theo: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
+
 [theo-k2891971b]
 theo: Toren
 
@@ -14846,6 +15374,252 @@ theo: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat de 
 
 [theo-ka906f97e]
 theo: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
+
+[theo-k95c175a4]
+theo: Je kunt op verschillende manieren slaan. Beslis eerst in je hoofd: welke slagzet is goed?
+
+[theo-k54caf823]
+theo: Goed gekozen. Op een toernooi moet je een aangeraakt stuk zetten. Daarom eerst denken en dan pas pakken.
+
+[theo-k7fcf34ca]
+theo: Geen regel zonder uitzondering. Wil je een stuk alleen rechtzetten, zeg dat dan vooraf. Wat speel je?
+
+[theo-kd6ee955e]
+theo: Je tegenstander heeft net gezet. Wat dreigt er nu? Voorkom het.
+
+[theo-k3c162c0f]
+theo: Je zag wat je tegenstander van plan was. Nu lukt het niet meer.
+
+[theo-k03b9964b]
+theo: Geen regel zonder uitzondering. Soms lijkt het alleen een aanval, omdat het stuk gepend is. Wat speel je?
+
+[theo-k6cd39115]
+theo: Een stuk van je tegenstander is ongedekt. Zoek het en pak het.
+
+[theo-kaf32a516]
+theo: Niemand dekte dat stuk. Je wint het zonder er iets voor te geven.
+
+[theo-kd67d57cf]
+theo: Geen regel zonder uitzondering. Een ongedekt stuk is niet altijd in gevaar. Wat speel je?
+
+[theo-k4a122de4]
+theo: Zet een pion in het centrum, of zo dat hij daar een veld aanvalt.
+
+[theo-k5c3bc11f]
+theo: Je pion drukt op het centrum. Van daaruit zijn je stukken het snelst aan elke kant.
+
+[theo-kad705e48]
+theo: Geen regel zonder uitzondering. Ook stukken van ver weg kunnen druk op het centrum zetten. Wat speel je?
+
+[theo-k6aa15f13]
+theo: Breng een paard of loper in het spel, maar niet aan de rand.
+
+[theo-k5a166fb8]
+theo: Er is een stuk meer in het spel. Met meer stukken val je makkelijker aan.
+
+[theo-k34e96058]
+theo: Geen regel zonder uitzondering. Kun je meteen iets winnen, doe het. Wat speel je?
+
+[theo-k268578ae]
+theo: Laat staan wat al in het spel is. Ontwikkel een nieuw paard of een nieuwe loper, maar niet aan de rand.
+
+[theo-k5e833463]
+theo: Weer een stuk meer in het spel. Twee keer met hetzelfde stuk zetten had tijd gekost.
+
+[theo-k3fb71058]
+theo: Geen regel zonder uitzondering. Wordt het stuk aangevallen, dan mag het nog een keer zetten. Wat speel je?
+
+[theo-ke0103330]
+theo: Je dame wordt aangevallen. Zet haar neer waar geen ander stuk haar meteen weer opjaagt.
+
+[theo-kf4be4d0e]
+theo: Hier kan geen ander stuk je dame meteen weer aanvallen. Zo verlies je geen tijd.
+
+[theo-ka718d06e]
+theo: Geen regel zonder uitzondering. In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima. Wat speel je?
+
+[theo-kf381a93f]
+theo: Geen regel zonder uitzondering. Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen. Wat speel je?
+
+[theo-k01c9c67f]
+zeigt: Zet een paard in het centrum, of zo dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+theo: Zet een paard in het centrum, of zo dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[theo-k65959d74]
+theo: Hier werkt je paard in het centrum. Aan de rand had het hooguit half zoveel velden.
+
+[theo-kfad63aed]
+theo: Geen regel zonder uitzondering. Aan de rand staat een paard goed als het daar iets dreigt. Wat speel je?
+
+[theo-kba409176]
+theo: Er zijn nog maar weinig stukken. Breng je koning naar het centrum.
+
+[theo-k40a1ae1b]
+theo: In het eindspel is je koning een sterk stuk. Vanuit het centrum is hij overal snel bij.
+
+[theo-kd11bf964]
+theo: Geen regel zonder uitzondering. Staan er nog dames of torens op het bord, let dan op mat. Wat speel je?
+
+[theo-kc9416492]
+theo: Aan de rand heeft de koning minder vluchtvelden. Hier is er geen meer over.
+
+[theo-k6e7f1acf]
+theo: Geen regel zonder uitzondering. Let voor de laatste zet op pat. Bij mat hoort altijd schaak. Wat speel je?
+
+[theo-k48c0bdbd]
+theo: Op een schaak moet je tegenstander antwoorden. Daarom loont het om eerst elk schaak te bekijken.
+
+[theo-kd5bf32b5]
+theo: Geen regel zonder uitzondering. Soms wint ook een heel rustige zet. Wat speel je?
+
+[theo-k74a880cb]
+theo: Je hebt tot de laatste slagzet gerekend. Pas dan staat vast wie iets gewonnen heeft.
+
+[theo-k715928d6]
+theo: Geen regel zonder uitzondering. Een tussenzet kan de hele berekening veranderen. Wat speel je?
+
+[theo-k68a2669b]
+theo: Geen regel zonder uitzondering. Dreigt je loper iets, dan mag hij eerst. Wat speel je?
+
+[theo-k4dcd4e07]
+theo: Zet nu geen pion. Ontwikkel een paard of loper.
+
+[theo-k4f6f6733]
+theo: Geen regel zonder uitzondering. In sommige openingen hoort een vroege pionzet bij het plan. Wat speel je?
+
+[theo-kdf8845d9]
+theo: Geef een stuk op je onderste rij een betere plek. De drie pionnen voor je koning blijven staan.
+
+[theo-kb0ec83e4]
+theo: Geen regel zonder uitzondering. Soms is een kleine pionzet nodig als vluchtveld voor de koning. Wat speel je?
+
+[theo-k5f758f6c]
+theo: Geen regel zonder uitzondering. Dreigt je tegenstander iets, dan gaat dat voor. Wat speel je?
+
+[theo-k97b9149d]
+theo: Geen regel zonder uitzondering. Ook een lijn met alleen een vijandelijke pion is goed voor de toren. Wat speel je?
+
+[theo-k46f549a6]
+theo: Je hebt meer materiaal. Ruil een stuk tegen een even sterk stuk.
+
+[theo-k6dea1720]
+theo: Je voorsprong blijft, en je tegenstander heeft minder stukken om mee aan te vallen.
+
+[theo-kacdf5d96]
+theo: Geen regel zonder uitzondering. Ruil niet af naar een eindspel dat maar remise is. Wat speel je?
+
+[theo-k1a9da79f]
+theo: Geen regel zonder uitzondering. Is het paard gepend, dan dekt het de pion niet echt. Wat speel je?
+
+[theo-k81fd6ac9]
+theo: Je hebt een vrijpion. Schuif hem op.
+
+[theo-k35c31fc6]
+theo: Elke stap brengt de pion dichter bij promotie. Je tegenstander moet er iets aan doen.
+
+[theo-kc8ba7d7c]
+theo: Geen regel zonder uitzondering. Tel eerst na of je tegenstander sneller is. Wat speel je?
+
+[theo-k66b460d8]
+theo: Je koning staat nu in het vierkant van de pion. Loopt de pion door, dan haal je hem op tijd in.
+
+[theo-k297ad0d9]
+theo: Geen regel zonder uitzondering. Let op wie aan zet is en of de pion twee velden kan gaan. Wat speel je?
+
+[theo-kb37d9aff]
+theo: Precies. Hier was de uitzondering beter dan de regel.
+
+[theo-k91074b67]
+theo: Eerst een voorbeeld. Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de rand te zetten?
+
+[theo-kd2c79c7e]
+zeigt: Eerst een voorbeeld. Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
+theo: Eerst een voorbeeld. Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je koning te verzwakken.
+
+[theo-k96271ca1]
+zeigt: Eerst een voorbeeld. Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
+theo: Eerst een voorbeeld. Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
+
+[theo-k6c75feee]
+zeigt: Eerst een voorbeeld. Val de pion op d5 aan met een eigen pion.
+theo: Eerst een voorbeeld. Val de pion op D vijf aan met een eigen pion.
+
+[theo-k85c8afd8]
+theo: Eerst een voorbeeld. Breng nog een licht stuk richting het centrum in het spel.
+
+[theo-kb1656570]
+zeigt: Eerst een voorbeeld. Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
+theo: Eerst een voorbeeld. Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richting het centrum.
+
+[theo-k8bbfcf42]
+zeigt: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
+theo: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard F drie en de lopers?
+
+[theo-k59fd9d54]
+theo: Eerst een voorbeeld. Welke zet brengt je koning in veiligheid?
+
+[theo-k510eb687]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+theo: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[theo-kdffa96e0]
+theo: Eerst een voorbeeld. Er zijn bijna geen stukken meer. Breng je koning naar voren.
+
+[theo-k88a22fdf]
+theo: Eerst een voorbeeld. De koning staat aan de rand. Zet hem in één zet mat.
+
+[theo-k6aa8aea6]
+theo: Eerst een voorbeeld. Bekijk eerst alle schaakzetten. Welke zet mat?
+
+[theo-k66fb0446]
+zeigt: Eerst een voorbeeld. Wit heeft op d5 geslagen. Win de pion meteen terug.
+theo: Eerst een voorbeeld. Wit heeft op D vijf geslagen. Win de pion meteen terug.
+
+[theo-k0127c39b]
+theo: Eerst een voorbeeld. Welk paard ontwikkel je zonder het aan de rand te zetten?
+
+[theo-kc72a9a62]
+theo: Eerst een voorbeeld. Je pion staat in het centrum. Ontwikkel nu een paard of loper.
+
+[theo-k3f34b1dd]
+zeigt: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
+theo: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijven staan.
+
+[theo-kd4894041]
+theo: Eerst een voorbeeld. Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
+
+[theo-k49f1ec7f]
+theo: Eerst een voorbeeld. Zet je toren op een lijn zonder pionnen.
+
+[theo-k1d8a4863]
+theo: Eerst een voorbeeld. Je staat een paard voor. Ruil nu de torens.
+
+[theo-k57890850]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het veld h2 dekt.
+theo: Eerst een voorbeeld. Zet een paard zo neer dat het veld H twee dekt.
+
+[theo-kb9606a6f]
+theo: Eerst een voorbeeld. Je vrijpion moet nog één veld. Breng hem naar de overkant.
+
+[theo-k731b4baf]
+zeigt: Eerst een voorbeeld. De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
+theo: Eerst een voorbeeld. De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
+
+[theo-k779652f3]
+zeigt: Op # is net geslagen. Reken het uit: waarmee sla je terug?
+theo: Er is net geslagen. Reken het uit: waarmee sla je terug?
+
+[theo-k9302d176]
+zeigt: Zet een paard zo dat het de pion op # dekt.
+theo: Zet een paard zo dat het de randpion voor de koning dekt.
+
+[theo-k30a27ed8]
+zeigt: Van daar dekt je paard de pion op #. Veel aanvallen op de koning mikken op dat veld.
+theo: Van daar dekt je paard de randpion. Veel aanvallen op de koning mikken op dat veld.
+
+[theo-k18f5b31a]
+zeigt: De pion op # wil promoveren. Met welke koningszet haal je hem nog in?
+theo: De pion wil promoveren. Met welke koningszet haal je hem nog in?
 
 [theo-k7b445c2e]
 theo: Controleer de dreiging
@@ -16979,6 +17753,18 @@ fridolin: Opgelost. Een deel daarvan reken ik mezelf aan.
 [fridolin-k94975c1d]
 fridolin: Betreurenswaardig. Dit was de oplossing geweest.
 
+[fridolin-kcf9da6aa]
+fridolin: Het bord toont de velden weer.
+
+[fridolin-k3ff96177]
+fridolin: Eerst zelf kijken: de stippen komen voortaan iets later.
+
+[fridolin-k6a0009c1]
+fridolin: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
+
+[fridolin-kf42cafcf]
+fridolin: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
+
 [fridolin-k93d961f6]
 fridolin: Toren
 
@@ -17340,6 +18126,252 @@ fridolin: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat
 
 [fridolin-k4a8c5d9b]
 fridolin: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
+
+[fridolin-kd4c191a1]
+fridolin: Je kunt op verschillende manieren slaan. Beslis eerst in je hoofd: welke slagzet is goed?
+
+[fridolin-k508193ac]
+fridolin: Goed gekozen. Op een toernooi moet je een aangeraakt stuk zetten. Daarom eerst denken en dan pas pakken.
+
+[fridolin-k598927a7]
+fridolin: Geen regel zonder uitzondering. Wil je een stuk alleen rechtzetten, zeg dat dan vooraf. Wat speel je?
+
+[fridolin-kf250d1b3]
+fridolin: Je tegenstander heeft net gezet. Wat dreigt er nu? Voorkom het.
+
+[fridolin-kfd695536]
+fridolin: Je zag wat je tegenstander van plan was. Nu lukt het niet meer.
+
+[fridolin-kb007340a]
+fridolin: Geen regel zonder uitzondering. Soms lijkt het alleen een aanval, omdat het stuk gepend is. Wat speel je?
+
+[fridolin-k76928d82]
+fridolin: Een stuk van je tegenstander is ongedekt. Zoek het en pak het.
+
+[fridolin-ka28c7f47]
+fridolin: Niemand dekte dat stuk. Je wint het zonder er iets voor te geven.
+
+[fridolin-kdf10afb2]
+fridolin: Geen regel zonder uitzondering. Een ongedekt stuk is niet altijd in gevaar. Wat speel je?
+
+[fridolin-ka9a6e8b5]
+fridolin: Zet een pion in het centrum, of zo dat hij daar een veld aanvalt.
+
+[fridolin-k787043d2]
+fridolin: Je pion drukt op het centrum. Van daaruit zijn je stukken het snelst aan elke kant.
+
+[fridolin-kf0a5dd2b]
+fridolin: Geen regel zonder uitzondering. Ook stukken van ver weg kunnen druk op het centrum zetten. Wat speel je?
+
+[fridolin-k513ff64c]
+fridolin: Breng een paard of loper in het spel, maar niet aan de rand.
+
+[fridolin-k31c03c0d]
+fridolin: Er is een stuk meer in het spel. Met meer stukken val je makkelijker aan.
+
+[fridolin-kccba1c01]
+fridolin: Geen regel zonder uitzondering. Kun je meteen iets winnen, doe het. Wat speel je?
+
+[fridolin-k84a85e87]
+fridolin: Laat staan wat al in het spel is. Ontwikkel een nieuw paard of een nieuwe loper, maar niet aan de rand.
+
+[fridolin-k0e8b1d68]
+fridolin: Weer een stuk meer in het spel. Twee keer met hetzelfde stuk zetten had tijd gekost.
+
+[fridolin-k69522927]
+fridolin: Geen regel zonder uitzondering. Wordt het stuk aangevallen, dan mag het nog een keer zetten. Wat speel je?
+
+[fridolin-k0281ad75]
+fridolin: Je dame wordt aangevallen. Zet haar neer waar geen ander stuk haar meteen weer opjaagt.
+
+[fridolin-k94754de9]
+fridolin: Hier kan geen ander stuk je dame meteen weer aanvallen. Zo verlies je geen tijd.
+
+[fridolin-k86ba06df]
+fridolin: Geen regel zonder uitzondering. In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima. Wat speel je?
+
+[fridolin-k5ccef614]
+fridolin: Geen regel zonder uitzondering. Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen. Wat speel je?
+
+[fridolin-k5549921c]
+zeigt: Zet een paard in het centrum, of zo dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+fridolin: Zet een paard in het centrum, of zo dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[fridolin-kbb41df0d]
+fridolin: Hier werkt je paard in het centrum. Aan de rand had het hooguit half zoveel velden.
+
+[fridolin-k5ceb9e0a]
+fridolin: Geen regel zonder uitzondering. Aan de rand staat een paard goed als het daar iets dreigt. Wat speel je?
+
+[fridolin-k51013d35]
+fridolin: Er zijn nog maar weinig stukken. Breng je koning naar het centrum.
+
+[fridolin-kf1981572]
+fridolin: In het eindspel is je koning een sterk stuk. Vanuit het centrum is hij overal snel bij.
+
+[fridolin-k3ec7943d]
+fridolin: Geen regel zonder uitzondering. Staan er nog dames of torens op het bord, let dan op mat. Wat speel je?
+
+[fridolin-k89197103]
+fridolin: Aan de rand heeft de koning minder vluchtvelden. Hier is er geen meer over.
+
+[fridolin-k292e6910]
+fridolin: Geen regel zonder uitzondering. Let voor de laatste zet op pat. Bij mat hoort altijd schaak. Wat speel je?
+
+[fridolin-k9915e34e]
+fridolin: Op een schaak moet je tegenstander antwoorden. Daarom loont het om eerst elk schaak te bekijken.
+
+[fridolin-kec4c3f78]
+fridolin: Geen regel zonder uitzondering. Soms wint ook een heel rustige zet. Wat speel je?
+
+[fridolin-kdfa30990]
+fridolin: Je hebt tot de laatste slagzet gerekend. Pas dan staat vast wie iets gewonnen heeft.
+
+[fridolin-kde697115]
+fridolin: Geen regel zonder uitzondering. Een tussenzet kan de hele berekening veranderen. Wat speel je?
+
+[fridolin-k408d207c]
+fridolin: Geen regel zonder uitzondering. Dreigt je loper iets, dan mag hij eerst. Wat speel je?
+
+[fridolin-k52383a9e]
+fridolin: Zet nu geen pion. Ontwikkel een paard of loper.
+
+[fridolin-kecfeedfa]
+fridolin: Geen regel zonder uitzondering. In sommige openingen hoort een vroege pionzet bij het plan. Wat speel je?
+
+[fridolin-k68e21568]
+fridolin: Geef een stuk op je onderste rij een betere plek. De drie pionnen voor je koning blijven staan.
+
+[fridolin-ka8fa1c4d]
+fridolin: Geen regel zonder uitzondering. Soms is een kleine pionzet nodig als vluchtveld voor de koning. Wat speel je?
+
+[fridolin-k647cdda1]
+fridolin: Geen regel zonder uitzondering. Dreigt je tegenstander iets, dan gaat dat voor. Wat speel je?
+
+[fridolin-k881dcd32]
+fridolin: Geen regel zonder uitzondering. Ook een lijn met alleen een vijandelijke pion is goed voor de toren. Wat speel je?
+
+[fridolin-kfc1b020d]
+fridolin: Je hebt meer materiaal. Ruil een stuk tegen een even sterk stuk.
+
+[fridolin-kba758cb5]
+fridolin: Je voorsprong blijft, en je tegenstander heeft minder stukken om mee aan te vallen.
+
+[fridolin-k1d7dc5c1]
+fridolin: Geen regel zonder uitzondering. Ruil niet af naar een eindspel dat maar remise is. Wat speel je?
+
+[fridolin-kfccece4c]
+fridolin: Geen regel zonder uitzondering. Is het paard gepend, dan dekt het de pion niet echt. Wat speel je?
+
+[fridolin-k2a3e1cbe]
+fridolin: Je hebt een vrijpion. Schuif hem op.
+
+[fridolin-k79e7d643]
+fridolin: Elke stap brengt de pion dichter bij promotie. Je tegenstander moet er iets aan doen.
+
+[fridolin-k09ff667d]
+fridolin: Geen regel zonder uitzondering. Tel eerst na of je tegenstander sneller is. Wat speel je?
+
+[fridolin-k36f024cd]
+fridolin: Je koning staat nu in het vierkant van de pion. Loopt de pion door, dan haal je hem op tijd in.
+
+[fridolin-k0d6b91b8]
+fridolin: Geen regel zonder uitzondering. Let op wie aan zet is en of de pion twee velden kan gaan. Wat speel je?
+
+[fridolin-k3f13dade]
+fridolin: Precies. Hier was de uitzondering beter dan de regel.
+
+[fridolin-k22ad1bfa]
+fridolin: Eerst een voorbeeld. Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de rand te zetten?
+
+[fridolin-k567ed8c7]
+zeigt: Eerst een voorbeeld. Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
+fridolin: Eerst een voorbeeld. Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je koning te verzwakken.
+
+[fridolin-kb591c34a]
+zeigt: Eerst een voorbeeld. Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
+fridolin: Eerst een voorbeeld. Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
+
+[fridolin-k3ab86b37]
+zeigt: Eerst een voorbeeld. Val de pion op d5 aan met een eigen pion.
+fridolin: Eerst een voorbeeld. Val de pion op D vijf aan met een eigen pion.
+
+[fridolin-k727d5569]
+fridolin: Eerst een voorbeeld. Breng nog een licht stuk richting het centrum in het spel.
+
+[fridolin-k07e53c63]
+zeigt: Eerst een voorbeeld. Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
+fridolin: Eerst een voorbeeld. Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richting het centrum.
+
+[fridolin-k8592ac0b]
+zeigt: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
+fridolin: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard F drie en de lopers?
+
+[fridolin-ke493ee4b]
+fridolin: Eerst een voorbeeld. Welke zet brengt je koning in veiligheid?
+
+[fridolin-k36fe531a]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+fridolin: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[fridolin-kbcca0b21]
+fridolin: Eerst een voorbeeld. Er zijn bijna geen stukken meer. Breng je koning naar voren.
+
+[fridolin-k84811742]
+fridolin: Eerst een voorbeeld. De koning staat aan de rand. Zet hem in één zet mat.
+
+[fridolin-k99fa3bc3]
+fridolin: Eerst een voorbeeld. Bekijk eerst alle schaakzetten. Welke zet mat?
+
+[fridolin-ka3a4406f]
+zeigt: Eerst een voorbeeld. Wit heeft op d5 geslagen. Win de pion meteen terug.
+fridolin: Eerst een voorbeeld. Wit heeft op D vijf geslagen. Win de pion meteen terug.
+
+[fridolin-kdf173580]
+fridolin: Eerst een voorbeeld. Welk paard ontwikkel je zonder het aan de rand te zetten?
+
+[fridolin-keb4cd38b]
+fridolin: Eerst een voorbeeld. Je pion staat in het centrum. Ontwikkel nu een paard of loper.
+
+[fridolin-k8b753ca0]
+zeigt: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
+fridolin: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijven staan.
+
+[fridolin-k0fcc88aa]
+fridolin: Eerst een voorbeeld. Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
+
+[fridolin-k77065d5e]
+fridolin: Eerst een voorbeeld. Zet je toren op een lijn zonder pionnen.
+
+[fridolin-k64b6575c]
+fridolin: Eerst een voorbeeld. Je staat een paard voor. Ruil nu de torens.
+
+[fridolin-ke8f87231]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het veld h2 dekt.
+fridolin: Eerst een voorbeeld. Zet een paard zo neer dat het veld H twee dekt.
+
+[fridolin-kd6d826be]
+fridolin: Eerst een voorbeeld. Je vrijpion moet nog één veld. Breng hem naar de overkant.
+
+[fridolin-kc922a7d8]
+zeigt: Eerst een voorbeeld. De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
+fridolin: Eerst een voorbeeld. De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
+
+[fridolin-k8fc386e4]
+zeigt: Op # is net geslagen. Reken het uit: waarmee sla je terug?
+fridolin: Er is net geslagen. Reken het uit: waarmee sla je terug?
+
+[fridolin-kd46d4c97]
+zeigt: Zet een paard zo dat het de pion op # dekt.
+fridolin: Zet een paard zo dat het de randpion voor de koning dekt.
+
+[fridolin-k4296842f]
+zeigt: Van daar dekt je paard de pion op #. Veel aanvallen op de koning mikken op dat veld.
+fridolin: Van daar dekt je paard de randpion. Veel aanvallen op de koning mikken op dat veld.
+
+[fridolin-k2f9ca36b]
+zeigt: De pion op # wil promoveren. Met welke koningszet haal je hem nog in?
+fridolin: De pion wil promoveren. Met welke koningszet haal je hem nog in?
 
 [fridolin-k329ccad5]
 fridolin: Controleer de dreiging
@@ -19473,6 +20505,18 @@ irina: Opgelost, met hulp. Op een toernooi helpt niemand.
 [irina-k77eee645]
 irina: Niet gevonden. Prent je het patroon in.
 
+[irina-kde4aa022]
+irina: Het bord toont de velden weer.
+
+[irina-kc191aacf]
+irina: Eerst zelf kijken: de stippen komen voortaan iets later.
+
+[irina-k72eb1719]
+irina: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
+
+[irina-k4adc8637]
+irina: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
+
 [irina-kfcb9341e]
 irina: Toren
 
@@ -19834,6 +20878,252 @@ irina: Je koning staat in het vierkant B vier, E vier, E één, B één. Gaat de
 
 [irina-k5ec8b863]
 irina: Let op: Let op wie aan zet is en of de pion twee velden kan gaan.
+
+[irina-kd1c4e3e9]
+irina: Je kunt op verschillende manieren slaan. Beslis eerst in je hoofd: welke slagzet is goed?
+
+[irina-k6d66e444]
+irina: Goed gekozen. Op een toernooi moet je een aangeraakt stuk zetten. Daarom eerst denken en dan pas pakken.
+
+[irina-kc706308f]
+irina: Geen regel zonder uitzondering. Wil je een stuk alleen rechtzetten, zeg dat dan vooraf. Wat speel je?
+
+[irina-k3127bf6b]
+irina: Je tegenstander heeft net gezet. Wat dreigt er nu? Voorkom het.
+
+[irina-kf058d3ee]
+irina: Je zag wat je tegenstander van plan was. Nu lukt het niet meer.
+
+[irina-kb6325632]
+irina: Geen regel zonder uitzondering. Soms lijkt het alleen een aanval, omdat het stuk gepend is. Wat speel je?
+
+[irina-k19cbbd8a]
+irina: Een stuk van je tegenstander is ongedekt. Zoek het en pak het.
+
+[irina-k7210f55f]
+irina: Niemand dekte dat stuk. Je wint het zonder er iets voor te geven.
+
+[irina-kbfff95ea]
+irina: Geen regel zonder uitzondering. Een ongedekt stuk is niet altijd in gevaar. Wat speel je?
+
+[irina-k1fb846bd]
+irina: Zet een pion in het centrum, of zo dat hij daar een veld aanvalt.
+
+[irina-kc0e6fa2a]
+irina: Je pion drukt op het centrum. Van daaruit zijn je stukken het snelst aan elke kant.
+
+[irina-ke6752503]
+irina: Geen regel zonder uitzondering. Ook stukken van ver weg kunnen druk op het centrum zetten. Wat speel je?
+
+[irina-k4c890e44]
+irina: Breng een paard of loper in het spel, maar niet aan de rand.
+
+[irina-k97cb09a5]
+irina: Er is een stuk meer in het spel. Met meer stukken val je makkelijker aan.
+
+[irina-k47d6a519]
+irina: Geen regel zonder uitzondering. Kun je meteen iets winnen, doe het. Wat speel je?
+
+[irina-kd54a93df]
+irina: Laat staan wat al in het spel is. Ontwikkel een nieuw paard of een nieuwe loper, maar niet aan de rand.
+
+[irina-kcc1be220]
+irina: Weer een stuk meer in het spel. Twee keer met hetzelfde stuk zetten had tijd gekost.
+
+[irina-k1f7ee14f]
+irina: Geen regel zonder uitzondering. Wordt het stuk aangevallen, dan mag het nog een keer zetten. Wat speel je?
+
+[irina-k032aed3d]
+irina: Je dame wordt aangevallen. Zet haar neer waar geen ander stuk haar meteen weer opjaagt.
+
+[irina-kcfa7e111]
+irina: Hier kan geen ander stuk je dame meteen weer aanvallen. Zo verlies je geen tijd.
+
+[irina-k9ad96fb7]
+irina: Geen regel zonder uitzondering. In de Scandinavische verdediging slaat de dame vroeg terug. Dat is prima. Wat speel je?
+
+[irina-k3b7b75dc]
+irina: Geen regel zonder uitzondering. Kijk eerst of de kant waar je wilt rokeren al wordt aangevallen. Wat speel je?
+
+[irina-k727ad2c4]
+zeigt: Zet een paard in het centrum, of zo dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+irina: Zet een paard in het centrum, of zo dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[irina-k7a29a935]
+irina: Hier werkt je paard in het centrum. Aan de rand had het hooguit half zoveel velden.
+
+[irina-k3252ec42]
+irina: Geen regel zonder uitzondering. Aan de rand staat een paard goed als het daar iets dreigt. Wat speel je?
+
+[irina-k4b397c0d]
+irina: Er zijn nog maar weinig stukken. Breng je koning naar het centrum.
+
+[irina-k22d11fea]
+irina: In het eindspel is je koning een sterk stuk. Vanuit het centrum is hij overal snel bij.
+
+[irina-k9ff00a35]
+irina: Geen regel zonder uitzondering. Staan er nog dames of torens op het bord, let dan op mat. Wat speel je?
+
+[irina-k4157abdb]
+irina: Aan de rand heeft de koning minder vluchtvelden. Hier is er geen meer over.
+
+[irina-k425ddcc8]
+irina: Geen regel zonder uitzondering. Let voor de laatste zet op pat. Bij mat hoort altijd schaak. Wat speel je?
+
+[irina-ka43f99b6]
+irina: Op een schaak moet je tegenstander antwoorden. Daarom loont het om eerst elk schaak te bekijken.
+
+[irina-kf5e2e880]
+irina: Geen regel zonder uitzondering. Soms wint ook een heel rustige zet. Wat speel je?
+
+[irina-k4c455dc8]
+irina: Je hebt tot de laatste slagzet gerekend. Pas dan staat vast wie iets gewonnen heeft.
+
+[irina-kfea8239d]
+irina: Geen regel zonder uitzondering. Een tussenzet kan de hele berekening veranderen. Wat speel je?
+
+[irina-ka332aa84]
+irina: Geen regel zonder uitzondering. Dreigt je loper iets, dan mag hij eerst. Wat speel je?
+
+[irina-k7aaebee6]
+irina: Zet nu geen pion. Ontwikkel een paard of loper.
+
+[irina-k4a4bf432]
+irina: Geen regel zonder uitzondering. In sommige openingen hoort een vroege pionzet bij het plan. Wat speel je?
+
+[irina-k1d313190]
+irina: Geef een stuk op je onderste rij een betere plek. De drie pionnen voor je koning blijven staan.
+
+[irina-k240704b5]
+irina: Geen regel zonder uitzondering. Soms is een kleine pionzet nodig als vluchtveld voor de koning. Wat speel je?
+
+[irina-kf2c09519]
+irina: Geen regel zonder uitzondering. Dreigt je tegenstander iets, dan gaat dat voor. Wat speel je?
+
+[irina-k0f23cdda]
+irina: Geen regel zonder uitzondering. Ook een lijn met alleen een vijandelijke pion is goed voor de toren. Wat speel je?
+
+[irina-kd368f095]
+irina: Je hebt meer materiaal. Ruil een stuk tegen een even sterk stuk.
+
+[irina-k2f2ab39d]
+irina: Je voorsprong blijft, en je tegenstander heeft minder stukken om mee aan te vallen.
+
+[irina-kb6147de9]
+irina: Geen regel zonder uitzondering. Ruil niet af naar een eindspel dat maar remise is. Wat speel je?
+
+[irina-k249d8954]
+irina: Geen regel zonder uitzondering. Is het paard gepend, dan dekt het de pion niet echt. Wat speel je?
+
+[irina-ka8e5d3a6]
+irina: Je hebt een vrijpion. Schuif hem op.
+
+[irina-k162b9fbb]
+irina: Elke stap brengt de pion dichter bij promotie. Je tegenstander moet er iets aan doen.
+
+[irina-kc86fbc85]
+irina: Geen regel zonder uitzondering. Tel eerst na of je tegenstander sneller is. Wat speel je?
+
+[irina-kd5ab3b25]
+irina: Je koning staat nu in het vierkant van de pion. Loopt de pion door, dan haal je hem op tijd in.
+
+[irina-kf2f624a0]
+irina: Geen regel zonder uitzondering. Let op wie aan zet is en of de pion twee velden kan gaan. Wat speel je?
+
+[irina-k01d9d156]
+irina: Precies. Hier was de uitzondering beter dan de regel.
+
+[irina-k33f34fe2]
+irina: Eerst een voorbeeld. Beslis eerst in je hoofd. Welk licht stuk ontwikkel je zonder het aan de rand te zetten?
+
+[irina-kac93a2ff]
+zeigt: Eerst een voorbeeld. Het witte paard valt e5 aan. Dek de pion of val e4 aan zonder je koning te verzwakken.
+irina: Eerst een voorbeeld. Het witte paard valt E vijf aan. Dek de pion of val E vier aan zonder je koning te verzwakken.
+
+[irina-ka05ec3a2]
+zeigt: Eerst een voorbeeld. Je dame valt e5, f7 en h7 aan. Welke pion is ongedekt?
+irina: Eerst een voorbeeld. Je dame valt E vijf, F zeven en H zeven aan. Welke pion is ongedekt?
+
+[irina-kfd64e90f]
+zeigt: Eerst een voorbeeld. Val de pion op d5 aan met een eigen pion.
+irina: Eerst een voorbeeld. Val de pion op D vijf aan met een eigen pion.
+
+[irina-k90b1cca1]
+irina: Eerst een voorbeeld. Breng nog een licht stuk richting het centrum in het spel.
+
+[irina-kf8734a3b]
+zeigt: Eerst een voorbeeld. Je paard staat al goed op f3. Ontwikkel een ander licht stuk richting het centrum.
+irina: Eerst een voorbeeld. Je paard staat al goed op F drie. Ontwikkel een ander licht stuk richting het centrum.
+
+[irina-k85d2a793]
+zeigt: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor d4, Pf3 en de lopers?
+irina: Eerst een voorbeeld. Je dame wordt aangevallen. Waar staat ze veilig, ook voor D vier, Paard F drie en de lopers?
+
+[irina-k073b1bd3]
+irina: Eerst een voorbeeld. Welke zet brengt je koning in veiligheid?
+
+[irina-k65d5eec2]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden d4, e4, d5 en e5 aanvalt.
+irina: Eerst een voorbeeld. Zet een paard zo neer dat het twee van de velden D vier, E vier, D vijf en E vijf aanvalt.
+
+[irina-kce04a439]
+irina: Eerst een voorbeeld. Er zijn bijna geen stukken meer. Breng je koning naar voren.
+
+[irina-ke87336ca]
+irina: Eerst een voorbeeld. De koning staat aan de rand. Zet hem in één zet mat.
+
+[irina-kc2ce477b]
+irina: Eerst een voorbeeld. Bekijk eerst alle schaakzetten. Welke zet mat?
+
+[irina-k1600abe7]
+zeigt: Eerst een voorbeeld. Wit heeft op d5 geslagen. Win de pion meteen terug.
+irina: Eerst een voorbeeld. Wit heeft op D vijf geslagen. Win de pion meteen terug.
+
+[irina-ka864ee48]
+irina: Eerst een voorbeeld. Welk paard ontwikkel je zonder het aan de rand te zetten?
+
+[irina-k0932b3a3]
+irina: Eerst een voorbeeld. Je pion staat in het centrum. Ontwikkel nu een paard of loper.
+
+[irina-k4b544c58]
+zeigt: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op f2, g2 en h2 blijven staan.
+irina: Eerst een voorbeeld. Breng een stuk in het spel. De pionnen op F twee, G twee en H twee blijven staan.
+
+[irina-k4dda5852]
+irina: Eerst een voorbeeld. Er staat nog één stuk tussen je torens. Haal het van de onderste rij.
+
+[irina-k22aaef46]
+irina: Eerst een voorbeeld. Zet je toren op een lijn zonder pionnen.
+
+[irina-k00520cd4]
+irina: Eerst een voorbeeld. Je staat een paard voor. Ruil nu de torens.
+
+[irina-k6c525839]
+zeigt: Eerst een voorbeeld. Zet een paard zo neer dat het veld h2 dekt.
+irina: Eerst een voorbeeld. Zet een paard zo neer dat het veld H twee dekt.
+
+[irina-kc8ae89e6]
+irina: Eerst een voorbeeld. Je vrijpion moet nog één veld. Breng hem naar de overkant.
+
+[irina-kf5fb6b70]
+zeigt: Eerst een voorbeeld. De pion op b4 wil naar b1. Stap met je koning in zijn vierkant.
+irina: Eerst een voorbeeld. De pion op B vier wil naar B één. Stap met je koning in zijn vierkant.
+
+[irina-kabc6346c]
+zeigt: Op # is net geslagen. Reken het uit: waarmee sla je terug?
+irina: Er is net geslagen. Reken het uit: waarmee sla je terug?
+
+[irina-k72b6b62f]
+zeigt: Zet een paard zo dat het de pion op # dekt.
+irina: Zet een paard zo dat het de randpion voor de koning dekt.
+
+[irina-k44f837b7]
+zeigt: Van daar dekt je paard de pion op #. Veel aanvallen op de koning mikken op dat veld.
+irina: Van daar dekt je paard de randpion. Veel aanvallen op de koning mikken op dat veld.
+
+[irina-ke46e94f3]
+zeigt: De pion op # wil promoveren. Met welke koningszet haal je hem nog in?
+irina: De pion wil promoveren. Met welke koningszet haal je hem nog in?
 
 [irina-k86b4d45d]
 irina: Controleer de dreiging

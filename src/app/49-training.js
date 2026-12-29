@@ -471,7 +471,7 @@ function trLessons(kuer) {
     due = l => (kuer ? 0 : Object.values(l).filter(x => x?.next <= hjToday()).length);
   const cards = due(s.cards),
     rules = Object.fromEntries(Object.entries(s.rules || {}).filter(([k]) => +k >= 0 && +k < 22)),
-    known = Object.keys(rules).length,
+    known = Object.values(rules).filter(lpRuleFest).length,
     late = due(rules);
   return [
     {

@@ -9497,6 +9497,18 @@ gustav: Nicely solved! And you know how to listen.
 [gustav-k35e7cd58]
 gustav: No harm done. This is how it would have sounded.
 
+[gustav-k47099ee3]
+gustav: The board shows the squares again now.
+
+[gustav-k1ea37d84]
+gustav: Look first: from now on the dots appear a little later.
+
+[gustav-k8b6bdf4a]
+gustav: The squares are familiar by now. I will leave the dots out from here on.
+
+[gustav-kf05a1d6a]
+gustav: From now on I give hints only when asked.
+
 [gustav-kc8d1e5b2]
 gustav: Rook
 
@@ -9858,6 +9870,252 @@ gustav: Your king is inside the square B four, E four, E one, B one. If the pawn
 
 [gustav-k791aa9ed]
 gustav: Note: Watch whose move it is and whether the pawn can go two squares.
+
+[gustav-k5412db90]
+gustav: You can capture in several ways. Decide in your head first: which capture is good?
+
+[gustav-k877c8f73]
+gustav: Good decision. At a tournament board you must move a piece you touch. So thinking comes first, then the hand.
+
+[gustav-k34f32714]
+gustav: There is an exception to every rule. If you only want to adjust a piece, say so first. What do you play?
+
+[gustav-kcaf96b19]
+gustav: Your opponent has just moved. What is the threat now? Stop it.
+
+[gustav-k7fe23efd]
+gustav: You saw what your opponent was up to. Now it no longer works.
+
+[gustav-k1a216b90]
+gustav: There is an exception to every rule. Sometimes it only looks like an attack because the piece is pinned. What do you play?
+
+[gustav-kbbfaf8da]
+gustav: One of your opponent’s pieces is undefended. Find it and take it.
+
+[gustav-k88e69dae]
+gustav: Nobody was defending that piece. You win it and give nothing in return.
+
+[gustav-k630c0579]
+gustav: There is an exception to every rule. An undefended piece is not always in danger. What do you play?
+
+[gustav-k5f137e67]
+gustav: Move a pawn into the centre, or so that it attacks a square there.
+
+[gustav-k41c2c001]
+gustav: Your pawn puts pressure on the centre. From there your pieces reach either side fastest.
+
+[gustav-k5ebb4268]
+gustav: There is an exception to every rule. Pieces can press on the centre from far away too. What do you play?
+
+[gustav-k8005587c]
+gustav: Bring a knight or bishop into play, but not to the edge.
+
+[gustav-ke8e697b9]
+gustav: One more piece is in play. Attacking is easier with several pieces.
+
+[gustav-k6b2ba86e]
+gustav: There is an exception to every rule. If you can win something right away, do it. What do you play?
+
+[gustav-kb61cd830]
+gustav: Leave alone what is already in play. Develop a new knight or bishop, but not to the edge.
+
+[gustav-k2f1a69da]
+gustav: Once again one more piece is in play. Moving the same piece twice would have cost time.
+
+[gustav-k4cbbda26]
+gustav: There is an exception to every rule. If the piece is attacked, it may move again. What do you play?
+
+[gustav-keceb0a31]
+gustav: Your queen is attacked. Move it to a square where no other piece can chase it again at once.
+
+[gustav-k4ab9fa87]
+gustav: Here no other piece can attack your queen again at once. You lose no time.
+
+[gustav-ke99c8d72]
+gustav: There is an exception to every rule. In the Scandinavian Defence the queen recaptures early. That is fine. What do you play?
+
+[gustav-kfe7a12e5]
+gustav: There is an exception to every rule. First look whether the side you want to castle to is already under attack. What do you play?
+
+[gustav-k8f30b686]
+zeigt: Place a knight in the centre, or so that it attacks two of the squares d4, e4, d5 and e5.
+gustav: Place a knight in the centre, or so that it attacks two of the squares D four, E four, D five and E five.
+
+[gustav-k01208491]
+gustav: From here your knight works in the centre. On the edge it would have half as many squares at most.
+
+[gustav-kb919cb22]
+gustav: There is an exception to every rule. On the edge a knight is good if it threatens something there. What do you play?
+
+[gustav-k229249ef]
+gustav: Only a few pieces are left. Move your king towards the centre.
+
+[gustav-k6e3587a0]
+gustav: In the endgame your king is a strong piece. From the centre it gets everywhere quickly.
+
+[gustav-k21cb9ed2]
+gustav: There is an exception to every rule. While queens or rooks are still on the board, watch out for mate. What do you play?
+
+[gustav-k87a4f87b]
+gustav: At the edge the king has fewer escape squares. Here none is left.
+
+[gustav-kf169a739]
+gustav: There is an exception to every rule. Before the last move, watch out for stalemate. Mate always needs a check. What do you play?
+
+[gustav-kdade8668]
+gustav: Your opponent has to answer a check. That is why it pays to look at every check first.
+
+[gustav-k281977ab]
+gustav: There is an exception to every rule. Sometimes a very quiet move wins too. What do you play?
+
+[gustav-ke9f1a67d]
+gustav: You calculated to the last capture. Only then is it clear who has won something.
+
+[gustav-k320be6e2]
+gustav: There is an exception to every rule. A move in between can change the whole calculation. What do you play?
+
+[gustav-k1f2a8c35]
+gustav: There is an exception to every rule. If your bishop is threatening something, it may move first. What do you play?
+
+[gustav-kca2a7fce]
+gustav: No pawn move now. Develop a knight or bishop.
+
+[gustav-kd5696905]
+gustav: There is an exception to every rule. In some openings an early pawn move is part of the plan. What do you play?
+
+[gustav-ke3cd5bb9]
+gustav: Give a piece on your back rank a better square. The three pawns in front of your king stay put.
+
+[gustav-kdebebc50]
+gustav: There is an exception to every rule. Sometimes a small pawn move is needed as an escape square for the king. What do you play?
+
+[gustav-kfe34befa]
+gustav: There is an exception to every rule. If your opponent threatens something, deal with that first. What do you play?
+
+[gustav-k0fd47fca]
+gustav: There is an exception to every rule. A file with only an enemy pawn on it is good for the rook too. What do you play?
+
+[gustav-ka4c83f16]
+gustav: You are ahead in material. Exchange a piece for one of equal value.
+
+[gustav-ke2952ef6]
+gustav: Your lead stays, and your opponent has fewer pieces to attack with.
+
+[gustav-k609befae]
+gustav: There is an exception to every rule. Do not trade into an endgame that is only a draw. What do you play?
+
+[gustav-k2c5374f3]
+gustav: There is an exception to every rule. If the knight is pinned, it does not really protect the pawn. What do you play?
+
+[gustav-k6d92e4a6]
+gustav: You have a passed pawn. Push it.
+
+[gustav-kcd6555fa]
+gustav: Every step brings the pawn closer to promotion. Your opponent has to deal with it.
+
+[gustav-kedcb312d]
+gustav: There is an exception to every rule. Count first whether your opponent is faster. What do you play?
+
+[gustav-kda2224d2]
+gustav: Your king is now inside the pawn’s square. If the pawn runs, you catch it in time.
+
+[gustav-k3ae29404]
+gustav: There is an exception to every rule. Watch whose move it is and whether the pawn can go two squares. What do you play?
+
+[gustav-k79d9fce0]
+gustav: Exactly. Here the exception was better than the rule.
+
+[gustav-k41f8046f]
+gustav: First, an example. Decide in your head first. Which minor piece do you develop without putting it on the edge?
+
+[gustav-kedc18445]
+zeigt: First, an example. The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
+gustav: First, an example. The white knight attacks E five. Defend the pawn or attack E four without weakening your king.
+
+[gustav-kb456279c]
+zeigt: First, an example. Your queen attacks e5, f7 and h7. Which pawn is undefended?
+gustav: First, an example. Your queen attacks E five, F seven and H seven. Which pawn is undefended?
+
+[gustav-k393193ca]
+zeigt: First, an example. Attack the pawn on d5 with one of your own pawns.
+gustav: First, an example. Attack the pawn on D five with one of your own pawns.
+
+[gustav-k4f57c730]
+gustav: First, an example. Bring another minor piece into play towards the centre.
+
+[gustav-k60f6598c]
+zeigt: First, an example. Your knight already stands well on f3. Develop another minor piece towards the centre.
+gustav: First, an example. Your knight already stands well on F three. Develop another minor piece towards the centre.
+
+[gustav-k38ca2610]
+zeigt: First, an example. Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
+gustav: First, an example. Your queen is attacked. Where is it safe, even from D four, Knight F three and the bishops?
+
+[gustav-k536d49e1]
+gustav: First, an example. Which move brings your king to safety?
+
+[gustav-kb3597015]
+zeigt: First, an example. Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
+gustav: First, an example. Place a knight so that it attacks two of the squares D four, E four, D five and E five.
+
+[gustav-k7684d04f]
+gustav: First, an example. Hardly any pieces are left. Bring your king forward.
+
+[gustav-k4f652091]
+gustav: First, an example. The king is on the edge. Checkmate it in one move.
+
+[gustav-kcc887686]
+gustav: First, an example. Look at every check first. Which one is checkmate?
+
+[gustav-kde92929d]
+zeigt: First, an example. White captured on d5. Win the pawn back at once.
+gustav: First, an example. White captured on D five. Win the pawn back at once.
+
+[gustav-k70aa8ddf]
+gustav: First, an example. Which knight do you develop without putting it on the edge?
+
+[gustav-kd9131019]
+gustav: First, an example. Your pawn is in the centre. Now develop a knight or bishop.
+
+[gustav-ke9adcd6a]
+zeigt: First, an example. Bring a piece into play. The pawns on f2, g2 and h2 stay put.
+gustav: First, an example. Bring a piece into play. The pawns on F two, G two and H two stay put.
+
+[gustav-k7e1a2737]
+gustav: First, an example. One piece still stands between your rooks. Move it off the back rank.
+
+[gustav-ka36861f1]
+gustav: First, an example. Put your rook on a file with no pawns.
+
+[gustav-k87031a94]
+gustav: First, an example. You are a knight up. Exchange the rooks now.
+
+[gustav-k34e0b622]
+zeigt: First, an example. Place a knight so that it guards the h2 square.
+gustav: First, an example. Place a knight so that it guards the H two square.
+
+[gustav-k79f07cc9]
+gustav: First, an example. Your passed pawn is one square short. Take it home.
+
+[gustav-k18c2fc0c]
+zeigt: First, an example. The pawn on b4 is heading for b1. Step into its square with your king.
+gustav: First, an example. The pawn on B four is heading for B one. Step into its square with your king.
+
+[gustav-kd3fae5b0]
+zeigt: There was just a capture on #. Calculate to the end: what do you recapture with?
+gustav: There was just a capture. Calculate to the end: what do you recapture with?
+
+[gustav-ka675dc40]
+zeigt: Place a knight so that it defends the pawn on #.
+gustav: Place a knight so that it defends the rook pawn in front of the king.
+
+[gustav-k43b50da8]
+zeigt: From there your knight defends the pawn on #. Many attacks on the king aim at that square.
+gustav: From there your knight defends the rook pawn. Many attacks on the king aim at that square.
+
+[gustav-k94877cb8]
+zeigt: The pawn on # wants to promote. Which king move still catches it?
+gustav: The pawn wants to promote. Which king move still catches it?
 
 [gustav-k080a2f3f]
 gustav: Check the opponent’s threat
@@ -11988,6 +12246,18 @@ erna: With a little nudge it went beautifully.
 [erna-k6b5703d6]
 erna: Never mind, dear. This is how it goes.
 
+[erna-k8ff60751]
+erna: The board shows the squares again now.
+
+[erna-k47bda03e]
+erna: Look first: from now on the dots appear a little later.
+
+[erna-kae153b74]
+erna: The squares are familiar by now. I will leave the dots out from here on.
+
+[erna-k487a6128]
+erna: From now on I give hints only when asked.
+
 [erna-k31d51a78]
 erna: Rook
 
@@ -12349,6 +12619,252 @@ erna: Your king is inside the square B four, E four, E one, B one. If the pawn r
 
 [erna-k1708510f]
 erna: Note: Watch whose move it is and whether the pawn can go two squares.
+
+[erna-k8b942132]
+erna: You can capture in several ways. Decide in your head first: which capture is good?
+
+[erna-k58483621]
+erna: Good decision. At a tournament board you must move a piece you touch. So thinking comes first, then the hand.
+
+[erna-k525eb392]
+erna: There is an exception to every rule. If you only want to adjust a piece, say so first. What do you play?
+
+[erna-k4109f40f]
+erna: Your opponent has just moved. What is the threat now? Stop it.
+
+[erna-kadcba5bb]
+erna: You saw what your opponent was up to. Now it no longer works.
+
+[erna-k5ceb8f66]
+erna: There is an exception to every rule. Sometimes it only looks like an attack because the piece is pinned. What do you play?
+
+[erna-k3159521c]
+erna: One of your opponent’s pieces is undefended. Find it and take it.
+
+[erna-k87e0065c]
+erna: Nobody was defending that piece. You win it and give nothing in return.
+
+[erna-kd32705e3]
+erna: There is an exception to every rule. An undefended piece is not always in danger. What do you play?
+
+[erna-kfe95865d]
+erna: Move a pawn into the centre, or so that it attacks a square there.
+
+[erna-k03110e13]
+erna: Your pawn puts pressure on the centre. From there your pieces reach either side fastest.
+
+[erna-k52dee106]
+erna: There is an exception to every rule. Pieces can press on the centre from far away too. What do you play?
+
+[erna-k8202491a]
+erna: Bring a knight or bishop into play, but not to the edge.
+
+[erna-kf5f4abcb]
+erna: One more piece is in play. Attacking is easier with several pieces.
+
+[erna-k6519bbb4]
+erna: There is an exception to every rule. If you can win something right away, do it. What do you play?
+
+[erna-k51bec582]
+erna: Leave alone what is already in play. Develop a new knight or bishop, but not to the edge.
+
+[erna-k20a3d964]
+erna: Once again one more piece is in play. Moving the same piece twice would have cost time.
+
+[erna-ka6d69d2c]
+erna: There is an exception to every rule. If the piece is attacked, it may move again. What do you play?
+
+[erna-k3fa168cb]
+erna: Your queen is attacked. Move it to a square where no other piece can chase it again at once.
+
+[erna-kcf21e889]
+erna: Here no other piece can attack your queen again at once. You lose no time.
+
+[erna-k9fa70b88]
+erna: There is an exception to every rule. In the Scandinavian Defence the queen recaptures early. That is fine. What do you play?
+
+[erna-k984d6bef]
+erna: There is an exception to every rule. First look whether the side you want to castle to is already under attack. What do you play?
+
+[erna-kda2ea578]
+zeigt: Place a knight in the centre, or so that it attacks two of the squares d4, e4, d5 and e5.
+erna: Place a knight in the centre, or so that it attacks two of the squares D four, E four, D five and E five.
+
+[erna-kead0cbaf]
+erna: From here your knight works in the centre. On the edge it would have half as many squares at most.
+
+[erna-kb8aea46c]
+erna: There is an exception to every rule. On the edge a knight is good if it threatens something there. What do you play?
+
+[erna-k80d01ed5]
+erna: Only a few pieces are left. Move your king towards the centre.
+
+[erna-kd4d8aa4e]
+erna: In the endgame your king is a strong piece. From the centre it gets everywhere quickly.
+
+[erna-kac72002c]
+erna: There is an exception to every rule. While queens or rooks are still on the board, watch out for mate. What do you play?
+
+[erna-k6d32a4c1]
+erna: At the edge the king has fewer escape squares. Here none is left.
+
+[erna-ka46fc6f7]
+erna: There is an exception to every rule. Before the last move, watch out for stalemate. Mate always needs a check. What do you play?
+
+[erna-k3b1b5eae]
+erna: Your opponent has to answer a check. That is why it pays to look at every check first.
+
+[erna-kd92c8ae9]
+erna: There is an exception to every rule. Sometimes a very quiet move wins too. What do you play?
+
+[erna-kc6847fd7]
+erna: You calculated to the last capture. Only then is it clear who has won something.
+
+[erna-k5b5e74ec]
+erna: There is an exception to every rule. A move in between can change the whole calculation. What do you play?
+
+[erna-k70ea3a4b]
+erna: There is an exception to every rule. If your bishop is threatening something, it may move first. What do you play?
+
+[erna-k3d57882c]
+erna: No pawn move now. Develop a knight or bishop.
+
+[erna-k7d7007d3]
+erna: There is an exception to every rule. In some openings an early pawn move is part of the plan. What do you play?
+
+[erna-k483191ab]
+erna: Give a piece on your back rank a better square. The three pawns in front of your king stay put.
+
+[erna-k50efd4ce]
+erna: There is an exception to every rule. Sometimes a small pawn move is needed as an escape square for the king. What do you play?
+
+[erna-k82f82d68]
+erna: There is an exception to every rule. If your opponent threatens something, deal with that first. What do you play?
+
+[erna-kf4579fd0]
+erna: There is an exception to every rule. A file with only an enemy pawn on it is good for the rook too. What do you play?
+
+[erna-k7fed9558]
+erna: You are ahead in material. Exchange a piece for one of equal value.
+
+[erna-kf52d5888]
+erna: Your lead stays, and your opponent has fewer pieces to attack with.
+
+[erna-k6e6b54d4]
+erna: There is an exception to every rule. Do not trade into an endgame that is only a draw. What do you play?
+
+[erna-k11a31fdd]
+erna: There is an exception to every rule. If the knight is pinned, it does not really protect the pawn. What do you play?
+
+[erna-kb336c380]
+erna: You have a passed pawn. Push it.
+
+[erna-k14a6ce94]
+erna: Every step brings the pawn closer to promotion. Your opponent has to deal with it.
+
+[erna-k01e7b507]
+erna: There is an exception to every rule. Count first whether your opponent is faster. What do you play?
+
+[erna-k3fd70ab4]
+erna: Your king is now inside the pawn’s square. If the pawn runs, you catch it in time.
+
+[erna-k50e45c42]
+erna: There is an exception to every rule. Watch whose move it is and whether the pawn can go two squares. What do you play?
+
+[erna-kfcfdf836]
+erna: Exactly. Here the exception was better than the rule.
+
+[erna-k877fff89]
+erna: First, an example. Decide in your head first. Which minor piece do you develop without putting it on the edge?
+
+[erna-kb3cca7a7]
+zeigt: First, an example. The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
+erna: First, an example. The white knight attacks E five. Defend the pawn or attack E four without weakening your king.
+
+[erna-k98b597fa]
+zeigt: First, an example. Your queen attacks e5, f7 and h7. Which pawn is undefended?
+erna: First, an example. Your queen attacks E five, F seven and H seven. Which pawn is undefended?
+
+[erna-k4b5c7dfc]
+zeigt: First, an example. Attack the pawn on d5 with one of your own pawns.
+erna: First, an example. Attack the pawn on D five with one of your own pawns.
+
+[erna-ke280c046]
+erna: First, an example. Bring another minor piece into play towards the centre.
+
+[erna-k42ae45ba]
+zeigt: First, an example. Your knight already stands well on f3. Develop another minor piece towards the centre.
+erna: First, an example. Your knight already stands well on F three. Develop another minor piece towards the centre.
+
+[erna-kac4a7646]
+zeigt: First, an example. Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
+erna: First, an example. Your queen is attacked. Where is it safe, even from D four, Knight F three and the bishops?
+
+[erna-k46ce170f]
+erna: First, an example. Which move brings your king to safety?
+
+[erna-kb321ba2f]
+zeigt: First, an example. Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
+erna: First, an example. Place a knight so that it attacks two of the squares D four, E four, D five and E five.
+
+[erna-k44723e8d]
+erna: First, an example. Hardly any pieces are left. Bring your king forward.
+
+[erna-ka3060a7b]
+erna: First, an example. The king is on the edge. Checkmate it in one move.
+
+[erna-kd98e8290]
+erna: First, an example. Look at every check first. Which one is checkmate?
+
+[erna-k0d640497]
+zeigt: First, an example. White captured on d5. Win the pawn back at once.
+erna: First, an example. White captured on D five. Win the pawn back at once.
+
+[erna-k7b4ebd7d]
+erna: First, an example. Which knight do you develop without putting it on the edge?
+
+[erna-kf5ec840b]
+erna: First, an example. Your pawn is in the centre. Now develop a knight or bishop.
+
+[erna-k21f965bc]
+zeigt: First, an example. Bring a piece into play. The pawns on f2, g2 and h2 stay put.
+erna: First, an example. Bring a piece into play. The pawns on F two, G two and H two stay put.
+
+[erna-k694823a9]
+erna: First, an example. One piece still stands between your rooks. Move it off the back rank.
+
+[erna-k04bed01f]
+erna: First, an example. Put your rook on a file with no pawns.
+
+[erna-kd3399f12]
+erna: First, an example. You are a knight up. Exchange the rooks now.
+
+[erna-k35870f14]
+zeigt: First, an example. Place a knight so that it guards the h2 square.
+erna: First, an example. Place a knight so that it guards the H two square.
+
+[erna-k3fac86f3]
+erna: First, an example. Your passed pawn is one square short. Take it home.
+
+[erna-k76fe907a]
+zeigt: First, an example. The pawn on b4 is heading for b1. Step into its square with your king.
+erna: First, an example. The pawn on B four is heading for B one. Step into its square with your king.
+
+[erna-k594fa8e6]
+zeigt: There was just a capture on #. Calculate to the end: what do you recapture with?
+erna: There was just a capture. Calculate to the end: what do you recapture with?
+
+[erna-k60eb30c2]
+zeigt: Place a knight so that it defends the pawn on #.
+erna: Place a knight so that it defends the rook pawn in front of the king.
+
+[erna-k8b5dfd3e]
+zeigt: From there your knight defends the pawn on #. Many attacks on the king aim at that square.
+erna: From there your knight defends the rook pawn. Many attacks on the king aim at that square.
+
+[erna-k97e57016]
+zeigt: The pawn on # wants to promote. Which king move still catches it?
+erna: The pawn wants to promote. Which king move still catches it?
 
 [erna-kd392f3a1]
 erna: Check the opponent’s threat
@@ -14479,6 +14995,18 @@ theo: Solved, with a hint. Next time, search on your own first.
 [theo-k39239054]
 theo: This is how it works. The first move is what matters.
 
+[theo-k51a13f9b]
+theo: The board shows the squares again now.
+
+[theo-k9e4d78dc]
+theo: Look first: from now on the dots appear a little later.
+
+[theo-kdc1a6c12]
+theo: The squares are familiar by now. I will leave the dots out from here on.
+
+[theo-ka7457dc2]
+theo: From now on I give hints only when asked.
+
 [theo-k24d52cfa]
 theo: Rook
 
@@ -14840,6 +15368,252 @@ theo: Your king is inside the square B four, E four, E one, B one. If the pawn r
 
 [theo-kc3a77ea5]
 theo: Note: Watch whose move it is and whether the pawn can go two squares.
+
+[theo-kb3282218]
+theo: You can capture in several ways. Decide in your head first: which capture is good?
+
+[theo-k83343e7b]
+theo: Good decision. At a tournament board you must move a piece you touch. So thinking comes first, then the hand.
+
+[theo-k24aafa4c]
+theo: There is an exception to every rule. If you only want to adjust a piece, say so first. What do you play?
+
+[theo-k3e1a42a1]
+theo: Your opponent has just moved. What is the threat now? Stop it.
+
+[theo-k08235325]
+theo: You saw what your opponent was up to. Now it no longer works.
+
+[theo-kbde69978]
+theo: There is an exception to every rule. Sometimes it only looks like an attack because the piece is pinned. What do you play?
+
+[theo-k59ce1c22]
+theo: One of your opponent’s pieces is undefended. Find it and take it.
+
+[theo-k916b3b36]
+theo: Nobody was defending that piece. You win it and give nothing in return.
+
+[theo-kbe0e57d1]
+theo: There is an exception to every rule. An undefended piece is not always in danger. What do you play?
+
+[theo-k1301a5ff]
+theo: Move a pawn into the centre, or so that it attacks a square there.
+
+[theo-k429a0549]
+theo: Your pawn puts pressure on the centre. From there your pieces reach either side fastest.
+
+[theo-kd3cdc1e0]
+theo: There is an exception to every rule. Pieces can press on the centre from far away too. What do you play?
+
+[theo-kfbea7624]
+theo: Bring a knight or bishop into play, but not to the edge.
+
+[theo-k528910b1]
+theo: One more piece is in play. Attacking is easier with several pieces.
+
+[theo-k78dcaa46]
+theo: There is an exception to every rule. If you can win something right away, do it. What do you play?
+
+[theo-k1e0af658]
+theo: Leave alone what is already in play. Develop a new knight or bishop, but not to the edge.
+
+[theo-k066469a2]
+theo: Once again one more piece is in play. Moving the same piece twice would have cost time.
+
+[theo-k699f650e]
+theo: There is an exception to every rule. If the piece is attacked, it may move again. What do you play?
+
+[theo-kdd5a1369]
+theo: Your queen is attacked. Move it to a square where no other piece can chase it again at once.
+
+[theo-k2d560a2f]
+theo: Here no other piece can attack your queen again at once. You lose no time.
+
+[theo-ka64e86da]
+theo: There is an exception to every rule. In the Scandinavian Defence the queen recaptures early. That is fine. What do you play?
+
+[theo-k476a57fd]
+theo: There is an exception to every rule. First look whether the side you want to castle to is already under attack. What do you play?
+
+[theo-kf6f3d9ae]
+zeigt: Place a knight in the centre, or so that it attacks two of the squares d4, e4, d5 and e5.
+theo: Place a knight in the centre, or so that it attacks two of the squares D four, E four, D five and E five.
+
+[theo-ke9d3fc19]
+theo: From here your knight works in the centre. On the edge it would have half as many squares at most.
+
+[theo-k01ba71ea]
+theo: There is an exception to every rule. On the edge a knight is good if it threatens something there. What do you play?
+
+[theo-k0d2a2827]
+theo: Only a few pieces are left. Move your king towards the centre.
+
+[theo-kb50fc7d8]
+theo: In the endgame your king is a strong piece. From the centre it gets everywhere quickly.
+
+[theo-k8010ffda]
+theo: There is an exception to every rule. While queens or rooks are still on the board, watch out for mate. What do you play?
+
+[theo-kda58ce03]
+theo: At the edge the king has fewer escape squares. Here none is left.
+
+[theo-k2e3d1cc1]
+theo: There is an exception to every rule. Before the last move, watch out for stalemate. Mate always needs a check. What do you play?
+
+[theo-k8844eae0]
+theo: Your opponent has to answer a check. That is why it pays to look at every check first.
+
+[theo-kbb008793]
+theo: There is an exception to every rule. Sometimes a very quiet move wins too. What do you play?
+
+[theo-k191a7195]
+theo: You calculated to the last capture. Only then is it clear who has won something.
+
+[theo-kb93e9d7a]
+theo: There is an exception to every rule. A move in between can change the whole calculation. What do you play?
+
+[theo-k3405ba4d]
+theo: There is an exception to every rule. If your bishop is threatening something, it may move first. What do you play?
+
+[theo-k33f38c06]
+theo: No pawn move now. Develop a knight or bishop.
+
+[theo-k4d1b0c6d]
+theo: There is an exception to every rule. In some openings an early pawn move is part of the plan. What do you play?
+
+[theo-k98026d71]
+theo: Give a piece on your back rank a better square. The three pawns in front of your king stay put.
+
+[theo-kb6eb0278]
+theo: There is an exception to every rule. Sometimes a small pawn move is needed as an escape square for the king. What do you play?
+
+[theo-k93f83922]
+theo: There is an exception to every rule. If your opponent threatens something, deal with that first. What do you play?
+
+[theo-ka6bdc722]
+theo: There is an exception to every rule. A file with only an enemy pawn on it is good for the rook too. What do you play?
+
+[theo-k798933de]
+theo: You are ahead in material. Exchange a piece for one of equal value.
+
+[theo-k2569b84e]
+theo: Your lead stays, and your opponent has fewer pieces to attack with.
+
+[theo-kfe274726]
+theo: There is an exception to every rule. Do not trade into an endgame that is only a draw. What do you play?
+
+[theo-kd51689cb]
+theo: There is an exception to every rule. If the knight is pinned, it does not really protect the pawn. What do you play?
+
+[theo-kee535dde]
+theo: You have a passed pawn. Push it.
+
+[theo-k05300d32]
+theo: Every step brings the pawn closer to promotion. Your opponent has to deal with it.
+
+[theo-k5146c965]
+theo: There is an exception to every rule. Count first whether your opponent is faster. What do you play?
+
+[theo-kb54536da]
+theo: Your king is now inside the pawn’s square. If the pawn runs, you catch it in time.
+
+[theo-k5a5ec3dc]
+theo: There is an exception to every rule. Watch whose move it is and whether the pawn can go two squares. What do you play?
+
+[theo-k6256a398]
+theo: Exactly. Here the exception was better than the rule.
+
+[theo-k7fb42427]
+theo: First, an example. Decide in your head first. Which minor piece do you develop without putting it on the edge?
+
+[theo-k20b74a0d]
+zeigt: First, an example. The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
+theo: First, an example. The white knight attacks E five. Defend the pawn or attack E four without weakening your king.
+
+[theo-k111453c4]
+zeigt: First, an example. Your queen attacks e5, f7 and h7. Which pawn is undefended?
+theo: First, an example. Your queen attacks E five, F seven and H seven. Which pawn is undefended?
+
+[theo-k8204e702]
+zeigt: First, an example. Attack the pawn on d5 with one of your own pawns.
+theo: First, an example. Attack the pawn on D five with one of your own pawns.
+
+[theo-k473b0d68]
+theo: First, an example. Bring another minor piece into play towards the centre.
+
+[theo-ka0107c74]
+zeigt: First, an example. Your knight already stands well on f3. Develop another minor piece towards the centre.
+theo: First, an example. Your knight already stands well on F three. Develop another minor piece towards the centre.
+
+[theo-kf46d5e78]
+zeigt: First, an example. Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
+theo: First, an example. Your queen is attacked. Where is it safe, even from D four, Knight F three and the bishops?
+
+[theo-k6589e589]
+theo: First, an example. Which move brings your king to safety?
+
+[theo-ka6cf0b7d]
+zeigt: First, an example. Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
+theo: First, an example. Place a knight so that it attacks two of the squares D four, E four, D five and E five.
+
+[theo-k3c5868f7]
+theo: First, an example. Hardly any pieces are left. Bring your king forward.
+
+[theo-kb758af89]
+theo: First, an example. The king is on the edge. Checkmate it in one move.
+
+[theo-kcbf3608e]
+theo: First, an example. Look at every check first. Which one is checkmate?
+
+[theo-k589bb1b5]
+zeigt: First, an example. White captured on d5. Win the pawn back at once.
+theo: First, an example. White captured on D five. Win the pawn back at once.
+
+[theo-k301d5147]
+theo: First, an example. Which knight do you develop without putting it on the edge?
+
+[theo-k9f97a1e1]
+theo: First, an example. Your pawn is in the centre. Now develop a knight or bishop.
+
+[theo-k7fb41f52]
+zeigt: First, an example. Bring a piece into play. The pawns on f2, g2 and h2 stay put.
+theo: First, an example. Bring a piece into play. The pawns on F two, G two and H two stay put.
+
+[theo-k2985326f]
+theo: First, an example. One piece still stands between your rooks. Move it off the back rank.
+
+[theo-k55db5659]
+theo: First, an example. Put your rook on a file with no pawns.
+
+[theo-kc271331c]
+theo: First, an example. You are a knight up. Exchange the rooks now.
+
+[theo-k2de2455a]
+zeigt: First, an example. Place a knight so that it guards the h2 square.
+theo: First, an example. Place a knight so that it guards the H two square.
+
+[theo-kf1cc29e1]
+theo: First, an example. Your passed pawn is one square short. Take it home.
+
+[theo-kf10fda04]
+zeigt: First, an example. The pawn on b4 is heading for b1. Step into its square with your king.
+theo: First, an example. The pawn on B four is heading for B one. Step into its square with your king.
+
+[theo-k235276e8]
+zeigt: There was just a capture on #. Calculate to the end: what do you recapture with?
+theo: There was just a capture. Calculate to the end: what do you recapture with?
+
+[theo-k44d20f58]
+zeigt: Place a knight so that it defends the pawn on #.
+theo: Place a knight so that it defends the rook pawn in front of the king.
+
+[theo-kecaec370]
+zeigt: From there your knight defends the pawn on #. Many attacks on the king aim at that square.
+theo: From there your knight defends the rook pawn. Many attacks on the king aim at that square.
+
+[theo-k1741b9e0]
+zeigt: The pawn on # wants to promote. Which king move still catches it?
+theo: The pawn wants to promote. Which king move still catches it?
 
 [theo-k65caf8b7]
 theo: Check the opponent’s threat
@@ -16967,6 +17741,18 @@ fridolin: Solved. Part of the credit I claim myself.
 [fridolin-k913fc800]
 fridolin: Regrettable. This would have been the solution.
 
+[fridolin-ka184f4f4]
+fridolin: The board shows the squares again now.
+
+[fridolin-k9c06ad6d]
+fridolin: Look first: from now on the dots appear a little later.
+
+[fridolin-k53baccf5]
+fridolin: The squares are familiar by now. I will leave the dots out from here on.
+
+[fridolin-kb43a5dd7]
+fridolin: From now on I give hints only when asked.
+
 [fridolin-kb15f1c05]
 fridolin: Rook
 
@@ -17328,6 +18114,252 @@ fridolin: Your king is inside the square B four, E four, E one, B one. If the pa
 
 [fridolin-k87434874]
 fridolin: Note: Watch whose move it is and whether the pawn can go two squares.
+
+[fridolin-k38364c37]
+fridolin: You can capture in several ways. Decide in your head first: which capture is good?
+
+[fridolin-k2939c3b6]
+fridolin: Good decision. At a tournament board you must move a piece you touch. So thinking comes first, then the hand.
+
+[fridolin-k9576740f]
+fridolin: There is an exception to every rule. If you only want to adjust a piece, say so first. What do you play?
+
+[fridolin-k84e08cd2]
+fridolin: Your opponent has just moved. What is the threat now? Stop it.
+
+[fridolin-k275bf8b4]
+fridolin: You saw what your opponent was up to. Now it no longer works.
+
+[fridolin-k1a2a4be7]
+fridolin: There is an exception to every rule. Sometimes it only looks like an attack because the piece is pinned. What do you play?
+
+[fridolin-k3317af1f]
+fridolin: One of your opponent’s pieces is undefended. Find it and take it.
+
+[fridolin-k3b884ebb]
+fridolin: Nobody was defending that piece. You win it and give nothing in return.
+
+[fridolin-ke509410c]
+fridolin: There is an exception to every rule. An undefended piece is not always in danger. What do you play?
+
+[fridolin-k07239d14]
+fridolin: Move a pawn into the centre, or so that it attacks a square there.
+
+[fridolin-k35430e22]
+fridolin: Your pawn puts pressure on the centre. From there your pieces reach either side fastest.
+
+[fridolin-k7ba47407]
+fridolin: There is an exception to every rule. Pieces can press on the centre from far away too. What do you play?
+
+[fridolin-kd4016fdf]
+fridolin: Bring a knight or bishop into play, but not to the edge.
+
+[fridolin-k673bd544]
+fridolin: One more piece is in play. Attacking is easier with several pieces.
+
+[fridolin-k8ffa48b5]
+fridolin: There is an exception to every rule. If you can win something right away, do it. What do you play?
+
+[fridolin-k32ecbb25]
+fridolin: Leave alone what is already in play. Develop a new knight or bishop, but not to the edge.
+
+[fridolin-k416a5b9f]
+fridolin: Once again one more piece is in play. Moving the same piece twice would have cost time.
+
+[fridolin-ka7c6fbff]
+fridolin: There is an exception to every rule. If the piece is attacked, it may move again. What do you play?
+
+[fridolin-kd99d21e2]
+fridolin: Your queen is attacked. Move it to a square where no other piece can chase it again at once.
+
+[fridolin-kebe28760]
+fridolin: Here no other piece can attack your queen again at once. You lose no time.
+
+[fridolin-k6dece855]
+fridolin: There is an exception to every rule. In the Scandinavian Defence the queen recaptures early. That is fine. What do you play?
+
+[fridolin-k72cc2ca8]
+fridolin: There is an exception to every rule. First look whether the side you want to castle to is already under attack. What do you play?
+
+[fridolin-k137577cf]
+zeigt: Place a knight in the centre, or so that it attacks two of the squares d4, e4, d5 and e5.
+fridolin: Place a knight in the centre, or so that it attacks two of the squares D four, E four, D five and E five.
+
+[fridolin-k9aa99ff6]
+fridolin: From here your knight works in the centre. On the edge it would have half as many squares at most.
+
+[fridolin-ka7eefe6d]
+fridolin: There is an exception to every rule. On the edge a knight is good if it threatens something there. What do you play?
+
+[fridolin-k22b7917c]
+fridolin: Only a few pieces are left. Move your king towards the centre.
+
+[fridolin-k7d256e19]
+fridolin: In the endgame your king is a strong piece. From the centre it gets everywhere quickly.
+
+[fridolin-k6fd55a5d]
+fridolin: There is an exception to every rule. While queens or rooks are still on the board, watch out for mate. What do you play?
+
+[fridolin-kd18c6a6a]
+fridolin: At the edge the king has fewer escape squares. Here none is left.
+
+[fridolin-k96f75842]
+fridolin: There is an exception to every rule. Before the last move, watch out for stalemate. Mate always needs a check. What do you play?
+
+[fridolin-k84aecffb]
+fridolin: Your opponent has to answer a check. That is why it pays to look at every check first.
+
+[fridolin-k19fcf1f4]
+fridolin: There is an exception to every rule. Sometimes a very quiet move wins too. What do you play?
+
+[fridolin-kaaa0e4ee]
+fridolin: You calculated to the last capture. Only then is it clear who has won something.
+
+[fridolin-k0de9afbd]
+fridolin: There is an exception to every rule. A move in between can change the whole calculation. What do you play?
+
+[fridolin-kfcf36e3a]
+fridolin: There is an exception to every rule. If your bishop is threatening something, it may move first. What do you play?
+
+[fridolin-kecb4c3eb]
+fridolin: No pawn move now. Develop a knight or bishop.
+
+[fridolin-k241f6e98]
+fridolin: There is an exception to every rule. In some openings an early pawn move is part of the plan. What do you play?
+
+[fridolin-k972bb3a4]
+fridolin: Give a piece on your back rank a better square. The three pawns in front of your king stay put.
+
+[fridolin-k268e18bb]
+fridolin: There is an exception to every rule. Sometimes a small pawn move is needed as an escape square for the king. What do you play?
+
+[fridolin-k21ee73c1]
+fridolin: There is an exception to every rule. If your opponent threatens something, deal with that first. What do you play?
+
+[fridolin-k0a3ff70f]
+fridolin: There is an exception to every rule. A file with only an enemy pawn on it is good for the rook too. What do you play?
+
+[fridolin-k7ff73a87]
+fridolin: You are ahead in material. Exchange a piece for one of equal value.
+
+[fridolin-kd9fc7ea3]
+fridolin: Your lead stays, and your opponent has fewer pieces to attack with.
+
+[fridolin-ked762c35]
+fridolin: There is an exception to every rule. Do not trade into an endgame that is only a draw. What do you play?
+
+[fridolin-k1271619c]
+fridolin: There is an exception to every rule. If the knight is pinned, it does not really protect the pawn. What do you play?
+
+[fridolin-ke7a9e721]
+fridolin: You have a passed pawn. Push it.
+
+[fridolin-kd1c9dd1d]
+fridolin: Every step brings the pawn closer to promotion. Your opponent has to deal with it.
+
+[fridolin-k96059de0]
+fridolin: There is an exception to every rule. Count first whether your opponent is faster. What do you play?
+
+[fridolin-kb2a2dd49]
+fridolin: Your king is now inside the pawn’s square. If the pawn runs, you catch it in time.
+
+[fridolin-kd0a8a83b]
+fridolin: There is an exception to every rule. Watch whose move it is and whether the pawn can go two squares. What do you play?
+
+[fridolin-keb856729]
+fridolin: Exactly. Here the exception was better than the rule.
+
+[fridolin-kbcbcd2ac]
+fridolin: First, an example. Decide in your head first. Which minor piece do you develop without putting it on the edge?
+
+[fridolin-kfbb76a6c]
+zeigt: First, an example. The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
+fridolin: First, an example. The white knight attacks E five. Defend the pawn or attack E four without weakening your king.
+
+[fridolin-k94b5a9e1]
+zeigt: First, an example. Your queen attacks e5, f7 and h7. Which pawn is undefended?
+fridolin: First, an example. Your queen attacks E five, F seven and H seven. Which pawn is undefended?
+
+[fridolin-k4536701f]
+zeigt: First, an example. Attack the pawn on d5 with one of your own pawns.
+fridolin: First, an example. Attack the pawn on D five with one of your own pawns.
+
+[fridolin-k0bab4fd3]
+fridolin: First, an example. Bring another minor piece into play towards the centre.
+
+[fridolin-k91bbf403]
+zeigt: First, an example. Your knight already stands well on f3. Develop another minor piece towards the centre.
+fridolin: First, an example. Your knight already stands well on F three. Develop another minor piece towards the centre.
+
+[fridolin-kb470b107]
+zeigt: First, an example. Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
+fridolin: First, an example. Your queen is attacked. Where is it safe, even from D four, Knight F three and the bishops?
+
+[fridolin-kaf245294]
+fridolin: First, an example. Which move brings your king to safety?
+
+[fridolin-k9043664e]
+zeigt: First, an example. Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
+fridolin: First, an example. Place a knight so that it attacks two of the squares D four, E four, D five and E five.
+
+[fridolin-k1412f182]
+fridolin: First, an example. Hardly any pieces are left. Bring your king forward.
+
+[fridolin-k8fd41100]
+fridolin: First, an example. The king is on the edge. Checkmate it in one move.
+
+[fridolin-k3c46b11f]
+fridolin: First, an example. Look at every check first. Which one is checkmate?
+
+[fridolin-k14357efa]
+zeigt: First, an example. White captured on d5. Win the pawn back at once.
+fridolin: First, an example. White captured on D five. Win the pawn back at once.
+
+[fridolin-k5825a450]
+fridolin: First, an example. Which knight do you develop without putting it on the edge?
+
+[fridolin-kb938de12]
+fridolin: First, an example. Your pawn is in the centre. Now develop a knight or bishop.
+
+[fridolin-k9eb941eb]
+zeigt: First, an example. Bring a piece into play. The pawns on f2, g2 and h2 stay put.
+fridolin: First, an example. Bring a piece into play. The pawns on F two, G two and H two stay put.
+
+[fridolin-k3787de64]
+fridolin: First, an example. One piece still stands between your rooks. Move it off the back rank.
+
+[fridolin-kb83f1250]
+fridolin: First, an example. Put your rook on a file with no pawns.
+
+[fridolin-kb692c0cd]
+fridolin: First, an example. You are a knight up. Exchange the rooks now.
+
+[fridolin-kbf12b907]
+zeigt: First, an example. Place a knight so that it guards the h2 square.
+fridolin: First, an example. Place a knight so that it guards the H two square.
+
+[fridolin-k2530c456]
+fridolin: First, an example. Your passed pawn is one square short. Take it home.
+
+[fridolin-k60ad72fd]
+zeigt: First, an example. The pawn on b4 is heading for b1. Step into its square with your king.
+fridolin: First, an example. The pawn on B four is heading for B one. Step into its square with your king.
+
+[fridolin-kb5e38adb]
+zeigt: There was just a capture on #. Calculate to the end: what do you recapture with?
+fridolin: There was just a capture. Calculate to the end: what do you recapture with?
+
+[fridolin-ka4b5985b]
+zeigt: Place a knight so that it defends the pawn on #.
+fridolin: Place a knight so that it defends the rook pawn in front of the king.
+
+[fridolin-k48414b0f]
+zeigt: From there your knight defends the pawn on #. Many attacks on the king aim at that square.
+fridolin: From there your knight defends the rook pawn. Many attacks on the king aim at that square.
+
+[fridolin-k381b80c1]
+zeigt: The pawn on # wants to promote. Which king move still catches it?
+fridolin: The pawn wants to promote. Which king move still catches it?
 
 [fridolin-kf99dd77e]
 fridolin: Check the opponent’s threat
@@ -19458,6 +20490,18 @@ irina: Solved, with help. No one helps you in a tournament.
 [irina-k9b8af7f9]
 irina: Not found. Memorise the pattern.
 
+[irina-ke019fbcc]
+irina: The board shows the squares again now.
+
+[irina-kf7a833a5]
+irina: Look first: from now on the dots appear a little later.
+
+[irina-kd25e607d]
+irina: The squares are familiar by now. I will leave the dots out from here on.
+
+[irina-k8542eaef]
+irina: From now on I give hints only when asked.
+
 [irina-k9019322d]
 irina: Rook
 
@@ -19819,6 +20863,252 @@ irina: Your king is inside the square B four, E four, E one, B one. If the pawn 
 
 [irina-k4e2ff5ac]
 irina: Note: Watch whose move it is and whether the pawn can go two squares.
+
+[irina-k0331d45f]
+irina: You can capture in several ways. Decide in your head first: which capture is good?
+
+[irina-k52451dfe]
+irina: Good decision. At a tournament board you must move a piece you touch. So thinking comes first, then the hand.
+
+[irina-k216dc907]
+irina: There is an exception to every rule. If you only want to adjust a piece, say so first. What do you play?
+
+[irina-ka433adda]
+irina: Your opponent has just moved. What is the threat now? Stop it.
+
+[irina-kbc51a59c]
+irina: You saw what your opponent was up to. Now it no longer works.
+
+[irina-k8d1c864f]
+irina: There is an exception to every rule. Sometimes it only looks like an attack because the piece is pinned. What do you play?
+
+[irina-k9f23da07]
+irina: One of your opponent’s pieces is undefended. Find it and take it.
+
+[irina-kdb7d35a3]
+irina: Nobody was defending that piece. You win it and give nothing in return.
+
+[irina-kbbc2ede4]
+irina: There is an exception to every rule. An undefended piece is not always in danger. What do you play?
+
+[irina-kbdc0fa8c]
+irina: Move a pawn into the centre, or so that it attacks a square there.
+
+[irina-k8b9f076a]
+irina: Your pawn puts pressure on the centre. From there your pieces reach either side fastest.
+
+[irina-k93a565bf]
+irina: There is an exception to every rule. Pieces can press on the centre from far away too. What do you play?
+
+[irina-k61f3d8e7]
+irina: Bring a knight or bishop into play, but not to the edge.
+
+[irina-k2424533c]
+irina: One more piece is in play. Attacking is easier with several pieces.
+
+[irina-k808d80ed]
+irina: There is an exception to every rule. If you can win something right away, do it. What do you play?
+
+[irina-k1f4f736d]
+irina: Leave alone what is already in play. Develop a new knight or bishop, but not to the edge.
+
+[irina-kf2d7ada7]
+irina: Once again one more piece is in play. Moving the same piece twice would have cost time.
+
+[irina-kc2d37aa7]
+irina: There is an exception to every rule. If the piece is attacked, it may move again. What do you play?
+
+[irina-k4d62e7da]
+irina: Your queen is attacked. Move it to a square where no other piece can chase it again at once.
+
+[irina-kafbb1f28]
+irina: Here no other piece can attack your queen again at once. You lose no time.
+
+[irina-keae17a5d]
+irina: There is an exception to every rule. In the Scandinavian Defence the queen recaptures early. That is fine. What do you play?
+
+[irina-kb75c82a0]
+irina: There is an exception to every rule. First look whether the side you want to castle to is already under attack. What do you play?
+
+[irina-k0feb1f57]
+zeigt: Place a knight in the centre, or so that it attacks two of the squares d4, e4, d5 and e5.
+irina: Place a knight in the centre, or so that it attacks two of the squares D four, E four, D five and E five.
+
+[irina-k46b47b9e]
+irina: From here your knight works in the centre. On the edge it would have half as many squares at most.
+
+[irina-kd86cb9b5]
+irina: There is an exception to every rule. On the edge a knight is good if it threatens something there. What do you play?
+
+[irina-ke7552df4]
+irina: Only a few pieces are left. Move your king towards the centre.
+
+[irina-k79387bf1]
+irina: In the endgame your king is a strong piece. From the centre it gets everywhere quickly.
+
+[irina-kbd344625]
+irina: There is an exception to every rule. While queens or rooks are still on the board, watch out for mate. What do you play?
+
+[irina-k0e208e52]
+irina: At the edge the king has fewer escape squares. Here none is left.
+
+[irina-k0c540b8a]
+irina: There is an exception to every rule. Before the last move, watch out for stalemate. Mate always needs a check. What do you play?
+
+[irina-k55495dd3]
+irina: Your opponent has to answer a check. That is why it pays to look at every check first.
+
+[irina-kffe6eddc]
+irina: There is an exception to every rule. Sometimes a very quiet move wins too. What do you play?
+
+[irina-kb88ac9a6]
+irina: You calculated to the last capture. Only then is it clear who has won something.
+
+[irina-k5b4e1eb5]
+irina: There is an exception to every rule. A move in between can change the whole calculation. What do you play?
+
+[irina-k1332fcd2]
+irina: There is an exception to every rule. If your bishop is threatening something, it may move first. What do you play?
+
+[irina-kf0bcde43]
+irina: No pawn move now. Develop a knight or bishop.
+
+[irina-kac0fff00]
+irina: There is an exception to every rule. In some openings an early pawn move is part of the plan. What do you play?
+
+[irina-k99f3701c]
+irina: Give a piece on your back rank a better square. The three pawns in front of your king stay put.
+
+[irina-k9684dc23]
+irina: There is an exception to every rule. Sometimes a small pawn move is needed as an escape square for the king. What do you play?
+
+[irina-k6411c8c9]
+irina: There is an exception to every rule. If your opponent threatens something, deal with that first. What do you play?
+
+[irina-k08671b87]
+irina: There is an exception to every rule. A file with only an enemy pawn on it is good for the rook too. What do you play?
+
+[irina-k19e09f6f]
+irina: You are ahead in material. Exchange a piece for one of equal value.
+
+[irina-k8b8bf35b]
+irina: Your lead stays, and your opponent has fewer pieces to attack with.
+
+[irina-ka0c1534d]
+irina: There is an exception to every rule. Do not trade into an endgame that is only a draw. What do you play?
+
+[irina-k1acca514]
+irina: There is an exception to every rule. If the knight is pinned, it does not really protect the pawn. What do you play?
+
+[irina-k2c22deb9]
+irina: You have a passed pawn. Push it.
+
+[irina-ke84e28b5]
+irina: Every step brings the pawn closer to promotion. Your opponent has to deal with it.
+
+[irina-k1d0e6d78]
+irina: There is an exception to every rule. Count first whether your opponent is faster. What do you play?
+
+[irina-k14fdc4d1]
+irina: Your king is now inside the pawn’s square. If the pawn runs, you catch it in time.
+
+[irina-k5f866f73]
+irina: There is an exception to every rule. Watch whose move it is and whether the pawn can go two squares. What do you play?
+
+[irina-k305548c1]
+irina: Exactly. Here the exception was better than the rule.
+
+[irina-kbe553984]
+irina: First, an example. Decide in your head first. Which minor piece do you develop without putting it on the edge?
+
+[irina-k6acf1374]
+zeigt: First, an example. The white knight attacks e5. Defend the pawn or attack e4 without weakening your king.
+irina: First, an example. The white knight attacks E five. Defend the pawn or attack E four without weakening your king.
+
+[irina-k051555c9]
+zeigt: First, an example. Your queen attacks e5, f7 and h7. Which pawn is undefended?
+irina: First, an example. Your queen attacks E five, F seven and H seven. Which pawn is undefended?
+
+[irina-ke0e34497]
+zeigt: First, an example. Attack the pawn on d5 with one of your own pawns.
+irina: First, an example. Attack the pawn on D five with one of your own pawns.
+
+[irina-k83da222b]
+irina: First, an example. Bring another minor piece into play towards the centre.
+
+[irina-k3727bf2b]
+zeigt: First, an example. Your knight already stands well on f3. Develop another minor piece towards the centre.
+irina: First, an example. Your knight already stands well on F three. Develop another minor piece towards the centre.
+
+[irina-k8b21554f]
+zeigt: First, an example. Your queen is attacked. Where is it safe, even from d4, Nf3 and the bishops?
+irina: First, an example. Your queen is attacked. Where is it safe, even from D four, Knight F three and the bishops?
+
+[irina-k973c745c]
+irina: First, an example. Which move brings your king to safety?
+
+[irina-k3283ce96]
+zeigt: First, an example. Place a knight so that it attacks two of the squares d4, e4, d5 and e5.
+irina: First, an example. Place a knight so that it attacks two of the squares D four, E four, D five and E five.
+
+[irina-ka3a0dd0a]
+irina: First, an example. Hardly any pieces are left. Bring your king forward.
+
+[irina-ke0501518]
+irina: First, an example. The king is on the edge. Checkmate it in one move.
+
+[irina-k164e9347]
+irina: First, an example. Look at every check first. Which one is checkmate?
+
+[irina-k66185492]
+zeigt: First, an example. White captured on d5. Win the pawn back at once.
+irina: First, an example. White captured on D five. Win the pawn back at once.
+
+[irina-k67b5ea18]
+irina: First, an example. Which knight do you develop without putting it on the edge?
+
+[irina-k7709ac9a]
+irina: First, an example. Your pawn is in the centre. Now develop a knight or bishop.
+
+[irina-k9822ced3]
+zeigt: First, an example. Bring a piece into play. The pawns on f2, g2 and h2 stay put.
+irina: First, an example. Bring a piece into play. The pawns on F two, G two and H two stay put.
+
+[irina-k7d6be17c]
+irina: First, an example. One piece still stands between your rooks. Move it off the back rank.
+
+[irina-k05765378]
+irina: First, an example. Put your rook on a file with no pawns.
+
+[irina-kbc845f55]
+irina: First, an example. You are a knight up. Exchange the rooks now.
+
+[irina-ka33c543f]
+zeigt: First, an example. Place a knight so that it guards the h2 square.
+irina: First, an example. Place a knight so that it guards the H two square.
+
+[irina-k5391fe2e]
+irina: First, an example. Your passed pawn is one square short. Take it home.
+
+[irina-kd8ff0795]
+zeigt: First, an example. The pawn on b4 is heading for b1. Step into its square with your king.
+irina: First, an example. The pawn on B four is heading for B one. Step into its square with your king.
+
+[irina-kb1565b93]
+zeigt: There was just a capture on #. Calculate to the end: what do you recapture with?
+irina: There was just a capture. Calculate to the end: what do you recapture with?
+
+[irina-k4bf9c393]
+zeigt: Place a knight so that it defends the pawn on #.
+irina: Place a knight so that it defends the rook pawn in front of the king.
+
+[irina-k2b5577b7]
+zeigt: From there your knight defends the pawn on #. Many attacks on the king aim at that square.
+irina: From there your knight defends the rook pawn. Many attacks on the king aim at that square.
+
+[irina-kcefe3489]
+zeigt: The pawn on # wants to promote. Which king move still catches it?
+irina: The pawn wants to promote. Which king move still catches it?
 
 [irina-k97e498b6]
 irina: Check the opponent’s threat

@@ -19,6 +19,8 @@
 - **Das Brett traut dir mehr zu**: Mit steigender Elo kommen die Punkte für mögliche Züge erst später und ab 1200 gar nicht mehr. Gewechselt wird erst nach drei Partien, der Trainer sagt es einmal. In Partien gegen Freunde sehen beide gleich viel. Unter **Einstellungen → Schachtrainer** kannst du die Zughilfe immer an- oder ausschalten.
 - **Schnell wechseln ohne Fehlermeldung**: Wer eine Aufgabe verlässt, während der Gegner noch zieht, landet nicht mehr bei einem Fehler.
 - **„Ziehen | Erklären“ steht in der Mitte** und springt nicht mehr, wenn der goldene Knopf dazukommt.
+- **Grundsätze mit vielen Stellungen**: Zu jedem der 22 Grundsätze gibt es jetzt mindestens acht nachgerechnete Stellungen, die meisten nicht aus der Eröffnung. Beim ersten Mal macht dir der Trainer ein Beispiel vor. Ein Grundsatz sitzt nach drei verschiedenen Stellungen, danach kommen Ausnahmen dran.
+- **Das Menü „Mehr“ bleibt offen**: Auf dem iPhone ging es unter manchen Brettern sofort wieder zu.
 
 ## 1.95.15 – 2026-12-28
 

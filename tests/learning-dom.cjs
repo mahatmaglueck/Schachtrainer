@@ -3099,7 +3099,7 @@ async function checkRules189(w,wait){
  const keep=run("JSON.stringify([ls.get(lpStorageKey()),ls.get('ot-today'),HJ.s])")
  const text=()=>q('#otext').textContent
  const play=u=>run(`tacAttempt({u:'${u}',mv:new Chess(TC.g.fen()).move({from:'${u.slice(0,2)}',to:'${u.slice(2,4)}'})})`)
- const open=async i=>{run(`goTab('train');lpExample(${i})`);await wait(()=>run(`view==='taktik'&&TC.state==='try'&&TC.p?.lp?.rule===${i}`))}
+ const open=async i=>{run(`goTab('train');LP_GS[${i}]=[];lpRuleNote(${i},()=>{});lpExample(${i})`);await wait(()=>run(`view==='taktik'&&TC.state==='try'&&TC.p?.lp?.rule===${i}`))}
  // Verrät ein Text das Zielfeld der Musterlösung?
  const leaks=(t,i)=>new RegExp('\\b'+run('TC.sol[1].slice(2,4)')+'\\b').test(t.replace(run(`T('lp.rule${i}')`),''))
  for(const i of [0,4,7,17]){

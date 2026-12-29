@@ -10,7 +10,7 @@ module.exports=async function wechseln(browser){
   await p.evaluate(()=>{
    window.warte=ms=>new Promise(r=>setTimeout(r,ms))
    window.eigen={fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2',pre:'b8c6',mine:'f3g5',best:'f1b5',reply:'d8g5',opp:'Lotte',t:'hang',ok:1,line:['f1b5']}
-   window.wege={frei:()=>tvGo('tac'),karte:()=>lpExample(2),zugzahl:()=>tmStart(2),eigener:()=>grStart(2,{...eigen}),tipp:()=>TC.state==='try'&&tacA(),weiter:()=>tacB(),weg:()=>goTab('heute')}
+   window.wege={frei:()=>tvGo('tac'),karte:()=>{lpRuleNote(2,()=>{});lpExample(2)},zugzahl:()=>tmStart(2),eigener:()=>grStart(2,{...eigen}),tipp:()=>TC.state==='try'&&tacA(),weiter:()=>tacB(),weg:()=>goTab('heute')}
   })
   // Genau der alte Fall: Die Aufgabe ist weg, bevor der Zug des Gegners kommt
   await p.evaluate(()=>tvGo('tac'));await p.waitForFunction(()=>TC.state==='try')

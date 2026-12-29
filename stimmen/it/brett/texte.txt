@@ -9497,6 +9497,18 @@ gustav: Ben risolto! E sai anche ascoltare.
 [gustav-kb377e200]
 gustav: Niente di grave. Avrebbe suonato così.
 
+[gustav-k9f1ba00b]
+gustav: La scacchiera mostra di nuovo le case.
+
+[gustav-k3445cea9]
+gustav: Prima guardare: d’ora in poi i punti compaiono un po’ più tardi.
+
+[gustav-k142793c4]
+gustav: Le case sono ormai familiari. Da ora tolgo i punti.
+
+[gustav-k6a823709]
+gustav: Da ora do indizi solo su richiesta.
+
 [gustav-k74796f79]
 gustav: Torre
 
@@ -9858,6 +9870,252 @@ gustav: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone c
 
 [gustav-keee58aec]
 gustav: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
+
+[gustav-kdcccedfb]
+gustav: Puoi catturare in vari modi. Decidi prima a mente: quale cattura è buona?
+
+[gustav-k0e34a415]
+gustav: Buona scelta. In torneo il pezzo toccato va mosso. Perciò prima si pensa e poi si tocca.
+
+[gustav-k0c7954c8]
+gustav: Non c’è regola senza eccezione. Se vuoi solo sistemare un pezzo, dillo prima. Che cosa giochi?
+
+[gustav-k37b06891]
+gustav: Il tuo avversario ha appena mosso. Che cosa minaccia? Impediscilo.
+
+[gustav-k94acd89f]
+gustav: Hai visto che cosa preparava il tuo avversario. Ora non funziona più.
+
+[gustav-k08937c2b]
+gustav: Non c’è regola senza eccezione. A volte sembra solo un attacco, perché il pezzo è inchiodato. Che cosa giochi?
+
+[gustav-kb492d259]
+gustav: Un pezzo avversario è indifeso. Trovalo e catturalo.
+
+[gustav-ke9379d77]
+gustav: Nessuno difendeva quel pezzo. Lo guadagni senza dare nulla in cambio.
+
+[gustav-k4f9f11a9]
+gustav: Non c’è regola senza eccezione. Un pezzo indifeso non è sempre in pericolo. Che cosa giochi?
+
+[gustav-k47c6ecb5]
+gustav: Porta un pedone al centro o fai in modo che attacchi una casa centrale.
+
+[gustav-k78075238]
+gustav: Il tuo pedone preme sul centro. Da lì i tuoi pezzi raggiungono più in fretta ogni lato.
+
+[gustav-k29c8b82e]
+gustav: Non c’è regola senza eccezione. Anche i pezzi lontani possono premere sul centro. Che cosa giochi?
+
+[gustav-kc8fc12a0]
+gustav: Metti in gioco un cavallo o un alfiere, ma non sul bordo.
+
+[gustav-k6758ea0c]
+gustav: Un pezzo in più è in gioco. Con più pezzi è più facile attaccare.
+
+[gustav-k71f0e5df]
+gustav: Non c’è regola senza eccezione. Se puoi vincere subito qualcosa, fallo. Che cosa giochi?
+
+[gustav-kf9c3870b]
+gustav: Lascia dov’è ciò che è già in gioco. Sviluppa un altro cavallo o alfiere, ma non sul bordo.
+
+[gustav-k37eb2165]
+gustav: Un altro pezzo è in gioco. Muovere due volte lo stesso avrebbe fatto perdere tempo.
+
+[gustav-keb1977d4]
+gustav: Non c’è regola senza eccezione. Se il pezzo è attaccato, può muovere ancora. Che cosa giochi?
+
+[gustav-k651c0005]
+gustav: La tua donna è attaccata. Portala dove nessun altro pezzo la scacci subito di nuovo.
+
+[gustav-kf5aa7da9]
+gustav: Qui nessun altro pezzo può attaccare subito la tua donna. Così non perdi tempo.
+
+[gustav-k9219657b]
+gustav: Non c’è regola senza eccezione. Nella difesa scandinava la donna riprende presto. Va bene così. Che cosa giochi?
+
+[gustav-ka49bdb9b]
+gustav: Non c’è regola senza eccezione. Guarda prima se il lato del tuo arrocco è già sotto attacco. Che cosa giochi?
+
+[gustav-k9d975478]
+zeigt: Metti un cavallo al centro o in modo che attacchi due delle case d4, e4, d5 ed e5.
+gustav: Metti un cavallo al centro o in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[gustav-kd6985606]
+gustav: Da qui il tuo cavallo agisce al centro. Sul bordo avrebbe al massimo metà delle case.
+
+[gustav-kd341d2bf]
+gustav: Non c’è regola senza eccezione. Sul bordo il cavallo è buono se lì minaccia qualcosa. Che cosa giochi?
+
+[gustav-ke04b606f]
+gustav: Restano pochi pezzi. Porta il tuo re verso il centro.
+
+[gustav-kfa394b92]
+gustav: Nel finale il tuo re è un pezzo forte. Dal centro arriva presto ovunque.
+
+[gustav-kb858ff3f]
+gustav: Non c’è regola senza eccezione. Finché ci sono donne o torri sulla scacchiera, attento al matto. Che cosa giochi?
+
+[gustav-k6055bc16]
+gustav: Sul bordo il re ha meno case di fuga. Qui non ne resta nessuna.
+
+[gustav-k30feb28f]
+gustav: Non c’è regola senza eccezione. Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco. Che cosa giochi?
+
+[gustav-k97587f8d]
+gustav: A uno scacco il tuo avversario deve rispondere. Perciò conviene guardare prima tutti gli scacchi.
+
+[gustav-k095a237d]
+gustav: Non c’è regola senza eccezione. A volte vince anche una mossa molto tranquilla. Che cosa giochi?
+
+[gustav-k23fe13d0]
+gustav: Hai calcolato fino all’ultima cattura. Solo allora si sa chi ha guadagnato qualcosa.
+
+[gustav-k8fce1a50]
+gustav: Non c’è regola senza eccezione. Una mossa intermedia può cambiare tutto il calcolo. Che cosa giochi?
+
+[gustav-kffdf9635]
+gustav: Non c’è regola senza eccezione. Se il tuo alfiere minaccia qualcosa, può muovere per primo. Che cosa giochi?
+
+[gustav-k39aefadb]
+gustav: Adesso niente mosse di pedone. Sviluppa un cavallo o un alfiere.
+
+[gustav-ka04c896f]
+gustav: Non c’è regola senza eccezione. In alcune aperture una mossa di pedone precoce fa parte del piano. Che cosa giochi?
+
+[gustav-k829b14e9]
+gustav: Dai una casa migliore a un pezzo della prima traversa. I tre pedoni davanti al tuo re restano fermi.
+
+[gustav-k96dec79e]
+gustav: Non c’è regola senza eccezione. A volte serve una piccola mossa di pedone per dare al re una casa di fuga. Che cosa giochi?
+
+[gustav-kab62b6e2]
+gustav: Non c’è regola senza eccezione. Se l’avversario minaccia qualcosa, viene prima quello. Che cosa giochi?
+
+[gustav-k16a11235]
+gustav: Non c’è regola senza eccezione. Anche una colonna con solo un pedone avversario è buona per la torre. Che cosa giochi?
+
+[gustav-k462463ee]
+gustav: Hai più materiale. Cambia un pezzo con uno di pari valore.
+
+[gustav-k40edce5c]
+gustav: Il tuo vantaggio resta e il tuo avversario ha meno pezzi per attaccare.
+
+[gustav-k419a2de4]
+gustav: Non c’è regola senza eccezione. Non cambiare i pezzi per finire in un finale che è solo patta. Che cosa giochi?
+
+[gustav-k33a97542]
+gustav: Non c’è regola senza eccezione. Se il cavallo è inchiodato, non difende davvero il pedone. Che cosa giochi?
+
+[gustav-k3905540c]
+gustav: Hai un pedone passato. Avanzalo.
+
+[gustav-k4994d478]
+gustav: Ogni passo avvicina il pedone alla promozione. Il tuo avversario deve occuparsene.
+
+[gustav-k61c2bb94]
+gustav: Non c’è regola senza eccezione. Conta prima se l’avversario è più veloce. Che cosa giochi?
+
+[gustav-kf7611d4d]
+gustav: Il tuo re è ora nel quadrato del pedone. Se il pedone corre, lo raggiungi in tempo.
+
+[gustav-k682f7750]
+gustav: Non c’è regola senza eccezione. Guarda a chi tocca e se il pedone può avanzare di due case. Che cosa giochi?
+
+[gustav-kbcf774d1]
+gustav: Esatto. Qui l’eccezione era meglio della regola.
+
+[gustav-k8dbbc92d]
+gustav: Prima un esempio. Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bordo?
+
+[gustav-k1e63eefe]
+zeigt: Prima un esempio. Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
+gustav: Prima un esempio. Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattro senza indebolire il re.
+
+[gustav-k2cfa73a9]
+zeigt: Prima un esempio. La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
+gustav: Prima un esempio. La tua donna attacca E cinque, F sette e H sette. Quale pedone è indifeso?
+
+[gustav-k76940ade]
+zeigt: Prima un esempio. Attacca il pedone in d5 con un tuo pedone.
+gustav: Prima un esempio. Attacca il pedone in D cinque con un tuo pedone.
+
+[gustav-k04a853b0]
+gustav: Prima un esempio. Metti in gioco un altro pezzo minore verso il centro.
+
+[gustav-kcc7429d5]
+zeigt: Prima un esempio. Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
+gustav: Prima un esempio. Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore verso il centro.
+
+[gustav-k00d5ffaf]
+zeigt: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
+gustav: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavallo F tre e dagli alfieri?
+
+[gustav-kd1630850]
+gustav: Prima un esempio. Quale mossa mette al sicuro il tuo re?
+
+[gustav-kae68bf5d]
+zeigt: Prima un esempio. Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
+gustav: Prima un esempio. Metti un cavallo in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[gustav-kfc9c2fae]
+gustav: Prima un esempio. Non restano quasi pezzi. Porta avanti il re.
+
+[gustav-k3661c551]
+gustav: Prima un esempio. Il re è al bordo. Dagli matto in una mossa.
+
+[gustav-k89865ad7]
+gustav: Prima un esempio. Guarda prima tutti gli scacchi. Quale dà matto?
+
+[gustav-ke48ec011]
+zeigt: Prima un esempio. Il Bianco ha catturato in d5. Riprendi subito il pedone.
+gustav: Prima un esempio. Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
+
+[gustav-k8be69f18]
+gustav: Prima un esempio. Quale cavallo sviluppi senza metterlo al bordo?
+
+[gustav-kf32be935]
+gustav: Prima un esempio. Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
+
+[gustav-k7dc5a114]
+zeigt: Prima un esempio. Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
+gustav: Prima un esempio. Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
+
+[gustav-ka3ce2c4a]
+gustav: Prima un esempio. C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
+
+[gustav-kff1f282b]
+gustav: Prima un esempio. Metti la torre su una colonna senza pedoni.
+
+[gustav-kffecef48]
+gustav: Prima un esempio. Hai un cavallo in più. Cambia ora le torri.
+
+[gustav-kccddc7c4]
+zeigt: Prima un esempio. Metti un cavallo in modo che difenda la casa h2.
+gustav: Prima un esempio. Metti un cavallo in modo che difenda la casa H due.
+
+[gustav-k5285a597]
+gustav: Prima un esempio. Al tuo pedone passato manca una casa. Portalo a destinazione.
+
+[gustav-k053b9606]
+zeigt: Prima un esempio. Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
+gustav: Prima un esempio. Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
+
+[gustav-k76e44ae3]
+zeigt: Hanno appena catturato in #. Calcola fino in fondo: con che cosa riprendi?
+gustav: Hanno appena catturato. Calcola fino in fondo: con che cosa riprendi?
+
+[gustav-k6bc36a8c]
+zeigt: Metti un cavallo in modo che difenda il pedone in #.
+gustav: Metti un cavallo in modo che difenda il pedone di torre davanti al re.
+
+[gustav-kdbb1f1e4]
+zeigt: Da lì il tuo cavallo difende il pedone in #. Molti attacchi al re mirano a quella casa.
+gustav: Da lì il tuo cavallo difende il pedone di torre. Molti attacchi al re mirano a quella casa.
+
+[gustav-ked45fc88]
+zeigt: Il pedone in # vuole promuovere. Con quale mossa di re lo raggiungi ancora?
+gustav: Il pedone vuole promuovere. Con quale mossa di re lo raggiungi ancora?
 
 [gustav-k0a70906f]
 gustav: Controlla la minaccia avversaria
@@ -11991,6 +12249,18 @@ erna: Con una spintarella è andata benissimo.
 [erna-k92c20646]
 erna: Non importa, tesoro. Si faceva così.
 
+[erna-k74aea9bd]
+erna: La scacchiera mostra di nuovo le case.
+
+[erna-k8faa951b]
+erna: Prima guardare: d’ora in poi i punti compaiono un po’ più tardi.
+
+[erna-k36d5bc4e]
+erna: Le case sono ormai familiari. Da ora tolgo i punti.
+
+[erna-k9242445f]
+erna: Da ora do indizi solo su richiesta.
+
 [erna-k38ca895f]
 erna: Torre
 
@@ -12352,6 +12622,252 @@ erna: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone cor
 
 [erna-kcb95f9a6]
 erna: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
+
+[erna-ke1490b91]
+erna: Puoi catturare in vari modi. Decidi prima a mente: quale cattura è buona?
+
+[erna-kfbdc4177]
+erna: Buona scelta. In torneo il pezzo toccato va mosso. Perciò prima si pensa e poi si tocca.
+
+[erna-k588e4a8a]
+erna: Non c’è regola senza eccezione. Se vuoi solo sistemare un pezzo, dillo prima. Che cosa giochi?
+
+[erna-k271ac8eb]
+erna: Il tuo avversario ha appena mosso. Che cosa minaccia? Impediscilo.
+
+[erna-kb0c00865]
+erna: Hai visto che cosa preparava il tuo avversario. Ora non funziona più.
+
+[erna-k483ccbad]
+erna: Non c’è regola senza eccezione. A volte sembra solo un attacco, perché il pezzo è inchiodato. Che cosa giochi?
+
+[erna-k4bec4983]
+erna: Un pezzo avversario è indifeso. Trovalo e catturalo.
+
+[erna-k9f674571]
+erna: Nessuno difendeva quel pezzo. Lo guadagni senza dare nulla in cambio.
+
+[erna-ke9506a67]
+erna: Non c’è regola senza eccezione. Un pezzo indifeso non è sempre in pericolo. Che cosa giochi?
+
+[erna-kf8705177]
+erna: Porta un pedone al centro o fai in modo che attacchi una casa centrale.
+
+[erna-k23fbe8f6]
+erna: Il tuo pedone preme sul centro. Da lì i tuoi pezzi raggiungono più in fretta ogni lato.
+
+[erna-k487a809c]
+erna: Non c’è regola senza eccezione. Anche i pezzi lontani possono premere sul centro. Che cosa giochi?
+
+[erna-k4f0a0442]
+erna: Metti in gioco un cavallo o un alfiere, ma non sul bordo.
+
+[erna-k148bea4e]
+erna: Un pezzo in più è in gioco. Con più pezzi è più facile attaccare.
+
+[erna-ke47592d5]
+erna: Non c’è regola senza eccezione. Se puoi vincere subito qualcosa, fallo. Che cosa giochi?
+
+[erna-k9499c7e1]
+erna: Lascia dov’è ciò che è già in gioco. Sviluppa un altro cavallo o alfiere, ma non sul bordo.
+
+[erna-kc8c8222f]
+erna: Un altro pezzo è in gioco. Muovere due volte lo stesso avrebbe fatto perdere tempo.
+
+[erna-k0b7bd942]
+erna: Non c’è regola senza eccezione. Se il pezzo è attaccato, può muovere ancora. Che cosa giochi?
+
+[erna-kb12f0427]
+erna: La tua donna è attaccata. Portala dove nessun altro pezzo la scacci subito di nuovo.
+
+[erna-ke48b6c47]
+erna: Qui nessun altro pezzo può attaccare subito la tua donna. Così non perdi tempo.
+
+[erna-kb166a669]
+erna: Non c’è regola senza eccezione. Nella difesa scandinava la donna riprende presto. Va bene così. Che cosa giochi?
+
+[erna-ke0436431]
+erna: Non c’è regola senza eccezione. Guarda prima se il lato del tuo arrocco è già sotto attacco. Che cosa giochi?
+
+[erna-ka3b5b3f6]
+zeigt: Metti un cavallo al centro o in modo che attacchi due delle case d4, e4, d5 ed e5.
+erna: Metti un cavallo al centro o in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[erna-k92dfc8d4]
+erna: Da qui il tuo cavallo agisce al centro. Sul bordo avrebbe al massimo metà delle case.
+
+[erna-k990f4579]
+erna: Non c’è regola senza eccezione. Sul bordo il cavallo è buono se lì minaccia qualcosa. Che cosa giochi?
+
+[erna-kb2273ec1]
+erna: Restano pochi pezzi. Porta il tuo re verso il centro.
+
+[erna-kacbe2734]
+erna: Nel finale il tuo re è un pezzo forte. Dal centro arriva presto ovunque.
+
+[erna-k94fb5801]
+erna: Non c’è regola senza eccezione. Finché ci sono donne o torri sulla scacchiera, attento al matto. Che cosa giochi?
+
+[erna-k30c3b7b8]
+erna: Sul bordo il re ha meno case di fuga. Qui non ne resta nessuna.
+
+[erna-kb06de841]
+erna: Non c’è regola senza eccezione. Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco. Che cosa giochi?
+
+[erna-kd4a3d473]
+erna: A uno scacco il tuo avversario deve rispondere. Perciò conviene guardare prima tutti gli scacchi.
+
+[erna-k033f05ef]
+erna: Non c’è regola senza eccezione. A volte vince anche una mossa molto tranquilla. Che cosa giochi?
+
+[erna-k45e8d8ea]
+erna: Hai calcolato fino all’ultima cattura. Solo allora si sa chi ha guadagnato qualcosa.
+
+[erna-kf966a9f2]
+erna: Non c’è regola senza eccezione. Una mossa intermedia può cambiare tutto il calcolo. Che cosa giochi?
+
+[erna-k4b26a257]
+erna: Non c’è regola senza eccezione. Se il tuo alfiere minaccia qualcosa, può muovere per primo. Che cosa giochi?
+
+[erna-k81b10b21]
+erna: Adesso niente mosse di pedone. Sviluppa un cavallo o un alfiere.
+
+[erna-k3263e395]
+erna: Non c’è regola senza eccezione. In alcune aperture una mossa di pedone precoce fa parte del piano. Che cosa giochi?
+
+[erna-k6a6f1917]
+erna: Dai una casa migliore a un pezzo della prima traversa. I tre pedoni davanti al tuo re restano fermi.
+
+[erna-k9c471ae8]
+erna: Non c’è regola senza eccezione. A volte serve una piccola mossa di pedone per dare al re una casa di fuga. Che cosa giochi?
+
+[erna-ke40715a4]
+erna: Non c’è regola senza eccezione. Se l’avversario minaccia qualcosa, viene prima quello. Che cosa giochi?
+
+[erna-k0e7312fb]
+erna: Non c’è regola senza eccezione. Anche una colonna con solo un pedone avversario è buona per la torre. Che cosa giochi?
+
+[erna-k080242fc]
+erna: Hai più materiale. Cambia un pezzo con uno di pari valore.
+
+[erna-kad41b6a6]
+erna: Il tuo vantaggio resta e il tuo avversario ha meno pezzi per attaccare.
+
+[erna-k8401ec3e]
+erna: Non c’è regola senza eccezione. Non cambiare i pezzi per finire in un finale che è solo patta. Che cosa giochi?
+
+[erna-k178b2c58]
+erna: Non c’è regola senza eccezione. Se il cavallo è inchiodato, non difende davvero il pedone. Che cosa giochi?
+
+[erna-k0d91c62a]
+erna: Hai un pedone passato. Avanzalo.
+
+[erna-ke9141946]
+erna: Ogni passo avvicina il pedone alla promozione. Il tuo avversario deve occuparsene.
+
+[erna-k25a9853e]
+erna: Non c’è regola senza eccezione. Conta prima se l’avversario è più veloce. Che cosa giochi?
+
+[erna-k77d268f7]
+erna: Il tuo re è ora nel quadrato del pedone. Se il pedone corre, lo raggiungi in tempo.
+
+[erna-k716a743e]
+erna: Non c’è regola senza eccezione. Guarda a chi tocca e se il pedone può avanzare di due case. Che cosa giochi?
+
+[erna-k1099b5ef]
+erna: Esatto. Qui l’eccezione era meglio della regola.
+
+[erna-k84d2f5cf]
+erna: Prima un esempio. Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bordo?
+
+[erna-ka0f05ac0]
+zeigt: Prima un esempio. Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
+erna: Prima un esempio. Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattro senza indebolire il re.
+
+[erna-k97d0c03f]
+zeigt: Prima un esempio. La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
+erna: Prima un esempio. La tua donna attacca E cinque, F sette e H sette. Quale pedone è indifeso?
+
+[erna-k5d32490c]
+zeigt: Prima un esempio. Attacca il pedone in d5 con un tuo pedone.
+erna: Prima un esempio. Attacca il pedone in D cinque con un tuo pedone.
+
+[erna-kefa6fb12]
+erna: Prima un esempio. Metti in gioco un altro pezzo minore verso il centro.
+
+[erna-kb5e764a7]
+zeigt: Prima un esempio. Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
+erna: Prima un esempio. Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore verso il centro.
+
+[erna-kdfc2a5a9]
+zeigt: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
+erna: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavallo F tre e dagli alfieri?
+
+[erna-kf7efc5ca]
+erna: Prima un esempio. Quale mossa mette al sicuro il tuo re?
+
+[erna-kb1dc27f3]
+zeigt: Prima un esempio. Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
+erna: Prima un esempio. Metti un cavallo in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[erna-ke5abe8b4]
+erna: Prima un esempio. Non restano quasi pezzi. Porta avanti il re.
+
+[erna-k4422113f]
+erna: Prima un esempio. Il re è al bordo. Dagli matto in una mossa.
+
+[erna-k4e626439]
+erna: Prima un esempio. Guarda prima tutti gli scacchi. Quale dà matto?
+
+[erna-ke584427b]
+zeigt: Prima un esempio. Il Bianco ha catturato in d5. Riprendi subito il pedone.
+erna: Prima un esempio. Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
+
+[erna-ke1dc43aa]
+erna: Prima un esempio. Quale cavallo sviluppi senza metterlo al bordo?
+
+[erna-k1123c4eb]
+erna: Prima un esempio. Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
+
+[erna-k9daa276a]
+zeigt: Prima un esempio. Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
+erna: Prima un esempio. Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
+
+[erna-k1e624c98]
+erna: Prima un esempio. C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
+
+[erna-kec38a9c1]
+erna: Prima un esempio. Metti la torre su una colonna senza pedoni.
+
+[erna-kcbcbb31e]
+erna: Prima un esempio. Hai un cavallo in più. Cambia ora le torri.
+
+[erna-kb26bf8e2]
+zeigt: Prima un esempio. Metti un cavallo in modo che difenda la casa h2.
+erna: Prima un esempio. Metti un cavallo in modo che difenda la casa H due.
+
+[erna-kaf6993d1]
+erna: Prima un esempio. Al tuo pedone passato manca una casa. Portalo a destinazione.
+
+[erna-k02382a18]
+zeigt: Prima un esempio. Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
+erna: Prima un esempio. Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
+
+[erna-k7817d05d]
+zeigt: Hanno appena catturato in #. Calcola fino in fondo: con che cosa riprendi?
+erna: Hanno appena catturato. Calcola fino in fondo: con che cosa riprendi?
+
+[erna-kf57226ae]
+zeigt: Metti un cavallo in modo che difenda il pedone in #.
+erna: Metti un cavallo in modo che difenda il pedone di torre davanti al re.
+
+[erna-kb86afa62]
+zeigt: Da lì il tuo cavallo difende il pedone in #. Molti attacchi al re mirano a quella casa.
+erna: Da lì il tuo cavallo difende il pedone di torre. Molti attacchi al re mirano a quella casa.
+
+[erna-k03ff2c6a]
+zeigt: Il pedone in # vuole promuovere. Con quale mossa di re lo raggiungi ancora?
+erna: Il pedone vuole promuovere. Con quale mossa di re lo raggiungi ancora?
 
 [erna-k4759b3e9]
 erna: Controlla la minaccia avversaria
@@ -14485,6 +15001,18 @@ theo: Risolto, con un indizio. La prossima volta cerca prima da te.
 [theo-k57c7da34]
 theo: Si fa così. Conta la prima mossa.
 
+[theo-k54f36bb3]
+theo: La scacchiera mostra di nuovo le case.
+
+[theo-k78159ce1]
+theo: Prima guardare: d’ora in poi i punti compaiono un po’ più tardi.
+
+[theo-k3bdf381c]
+theo: Le case sono ormai familiari. Da ora tolgo i punti.
+
+[theo-k61db15f1]
+theo: Da ora do indizi solo su richiesta.
+
 [theo-k11b1c691]
 theo: Torre
 
@@ -14846,6 +15374,252 @@ theo: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone cor
 
 [theo-kf7f59c84]
 theo: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
+
+[theo-kc50e6d43]
+theo: Puoi catturare in vari modi. Decidi prima a mente: quale cattura è buona?
+
+[theo-k0f36d0bd]
+theo: Buona scelta. In torneo il pezzo toccato va mosso. Perciò prima si pensa e poi si tocca.
+
+[theo-ka36ac6b0]
+theo: Non c’è regola senza eccezione. Se vuoi solo sistemare un pezzo, dillo prima. Che cosa giochi?
+
+[theo-k73f1dbf9]
+theo: Il tuo avversario ha appena mosso. Che cosa minaccia? Impediscilo.
+
+[theo-kd641b1b7]
+theo: Hai visto che cosa preparava il tuo avversario. Ora non funziona più.
+
+[theo-k617428c3]
+theo: Non c’è regola senza eccezione. A volte sembra solo un attacco, perché il pezzo è inchiodato. Che cosa giochi?
+
+[theo-k3396a521]
+theo: Un pezzo avversario è indifeso. Trovalo e catturalo.
+
+[theo-k25574e4f]
+theo: Nessuno difendeva quel pezzo. Lo guadagni senza dare nulla in cambio.
+
+[theo-ke162f0d1]
+theo: Non c’è regola senza eccezione. Un pezzo indifeso non è sempre in pericolo. Che cosa giochi?
+
+[theo-kab6fcaad]
+theo: Porta un pedone al centro o fai in modo che attacchi una casa centrale.
+
+[theo-k09586610]
+theo: Il tuo pedone preme sul centro. Da lì i tuoi pezzi raggiungono più in fretta ogni lato.
+
+[theo-kdee2d3c6]
+theo: Non c’è regola senza eccezione. Anche i pezzi lontani possono premere sul centro. Che cosa giochi?
+
+[theo-kf8847ba8]
+theo: Metti in gioco un cavallo o un alfiere, ma non sul bordo.
+
+[theo-k98a95304]
+theo: Un pezzo in più è in gioco. Con più pezzi è più facile attaccare.
+
+[theo-kd066c707]
+theo: Non c’è regola senza eccezione. Se puoi vincere subito qualcosa, fallo. Che cosa giochi?
+
+[theo-ke6728643]
+theo: Lascia dov’è ciò che è già in gioco. Sviluppa un altro cavallo o alfiere, ma non sul bordo.
+
+[theo-k614a317d]
+theo: Un altro pezzo è in gioco. Muovere due volte lo stesso avrebbe fatto perdere tempo.
+
+[theo-k832331ec]
+theo: Non c’è regola senza eccezione. Se il pezzo è attaccato, può muovere ancora. Che cosa giochi?
+
+[theo-k4b597e3d]
+theo: La tua donna è attaccata. Portala dove nessun altro pezzo la scacci subito di nuovo.
+
+[theo-k2aa78cf1]
+theo: Qui nessun altro pezzo può attaccare subito la tua donna. Così non perdi tempo.
+
+[theo-k9466b373]
+theo: Non c’è regola senza eccezione. Nella difesa scandinava la donna riprende presto. Va bene così. Che cosa giochi?
+
+[theo-kbefb5663]
+theo: Non c’è regola senza eccezione. Guarda prima se il lato del tuo arrocco è già sotto attacco. Che cosa giochi?
+
+[theo-k8e78ce60]
+zeigt: Metti un cavallo al centro o in modo che attacchi due delle case d4, e4, d5 ed e5.
+theo: Metti un cavallo al centro o in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[theo-k480e5fde]
+theo: Da qui il tuo cavallo agisce al centro. Sul bordo avrebbe al massimo metà delle case.
+
+[theo-ka912d727]
+theo: Non c’è regola senza eccezione. Sul bordo il cavallo è buono se lì minaccia qualcosa. Che cosa giochi?
+
+[theo-k71ad7e07]
+theo: Restano pochi pezzi. Porta il tuo re verso il centro.
+
+[theo-kb2ac90ea]
+theo: Nel finale il tuo re è un pezzo forte. Dal centro arriva presto ovunque.
+
+[theo-k33f5a727]
+theo: Non c’è regola senza eccezione. Finché ci sono donne o torri sulla scacchiera, attento al matto. Che cosa giochi?
+
+[theo-k416a736e]
+theo: Sul bordo il re ha meno case di fuga. Qui non ne resta nessuna.
+
+[theo-k7989b6b7]
+theo: Non c’è regola senza eccezione. Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco. Che cosa giochi?
+
+[theo-k7ee74375]
+theo: A uno scacco il tuo avversario deve rispondere. Perciò conviene guardare prima tutti gli scacchi.
+
+[theo-k50c5dff5]
+theo: Non c’è regola senza eccezione. A volte vince anche una mossa molto tranquilla. Che cosa giochi?
+
+[theo-k0afbb2b8]
+theo: Hai calcolato fino all’ultima cattura. Solo allora si sa chi ha guadagnato qualcosa.
+
+[theo-k558a0668]
+theo: Non c’è regola senza eccezione. Una mossa intermedia può cambiare tutto il calcolo. Che cosa giochi?
+
+[theo-k4d7223bd]
+theo: Non c’è regola senza eccezione. Se il tuo alfiere minaccia qualcosa, può muovere per primo. Che cosa giochi?
+
+[theo-kaa6783e3]
+theo: Adesso niente mosse di pedone. Sviluppa un cavallo o un alfiere.
+
+[theo-kcf53d817]
+theo: Non c’è regola senza eccezione. In alcune aperture una mossa di pedone precoce fa parte del piano. Che cosa giochi?
+
+[theo-kd5ca5e91]
+theo: Dai una casa migliore a un pezzo della prima traversa. I tre pedoni davanti al tuo re restano fermi.
+
+[theo-ka5cbf176]
+theo: Non c’è regola senza eccezione. A volte serve una piccola mossa di pedone per dare al re una casa di fuga. Che cosa giochi?
+
+[theo-kb417fc3a]
+theo: Non c’è regola senza eccezione. Se l’avversario minaccia qualcosa, viene prima quello. Che cosa giochi?
+
+[theo-k1410689d]
+theo: Non c’è regola senza eccezione. Anche una colonna con solo un pedone avversario è buona per la torre. Che cosa giochi?
+
+[theo-k633ee726]
+theo: Hai più materiale. Cambia un pezzo con uno di pari valore.
+
+[theo-kec06d0f4]
+theo: Il tuo vantaggio resta e il tuo avversario ha meno pezzi per attaccare.
+
+[theo-kedf3715c]
+theo: Non c’è regola senza eccezione. Non cambiare i pezzi per finire in un finale che è solo patta. Che cosa giochi?
+
+[theo-kec71963a]
+theo: Non c’è regola senza eccezione. Se il cavallo è inchiodato, non difende davvero il pedone. Che cosa giochi?
+
+[theo-kdb232e24]
+theo: Hai un pedone passato. Avanzalo.
+
+[theo-k7c2599e0]
+theo: Ogni passo avvicina il pedone alla promozione. Il tuo avversario deve occuparsene.
+
+[theo-k40bf4ccc]
+theo: Non c’è regola senza eccezione. Conta prima se l’avversario è più veloce. Che cosa giochi?
+
+[theo-k285cd8e5]
+theo: Il tuo re è ora nel quadrato del pedone. Se il pedone corre, lo raggiungi in tempo.
+
+[theo-k5732cde8]
+theo: Non c’è regola senza eccezione. Guarda a chi tocca e se il pedone può avanzare di due case. Che cosa giochi?
+
+[theo-k43aa7489]
+theo: Esatto. Qui l’eccezione era meglio della regola.
+
+[theo-k9eab63c5]
+theo: Prima un esempio. Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bordo?
+
+[theo-kaf7194f6]
+zeigt: Prima un esempio. Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
+theo: Prima un esempio. Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattro senza indebolire il re.
+
+[theo-k48764e41]
+zeigt: Prima un esempio. La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
+theo: Prima un esempio. La tua donna attacca E cinque, F sette e H sette. Quale pedone è indifeso?
+
+[theo-k618c9e46]
+zeigt: Prima un esempio. Attacca il pedone in d5 con un tuo pedone.
+theo: Prima un esempio. Attacca il pedone in D cinque con un tuo pedone.
+
+[theo-ke4195278]
+theo: Prima un esempio. Metti in gioco un altro pezzo minore verso il centro.
+
+[theo-k9ce85ecd]
+zeigt: Prima un esempio. Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
+theo: Prima un esempio. Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore verso il centro.
+
+[theo-k3858ab87]
+zeigt: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
+theo: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavallo F tre e dagli alfieri?
+
+[theo-k7ee875e8]
+theo: Prima un esempio. Quale mossa mette al sicuro il tuo re?
+
+[theo-k216fac95]
+zeigt: Prima un esempio. Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
+theo: Prima un esempio. Metti un cavallo in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[theo-ka18a9e56]
+theo: Prima un esempio. Non restano quasi pezzi. Porta avanti il re.
+
+[theo-k3658c2a9]
+theo: Prima un esempio. Il re è al bordo. Dagli matto in una mossa.
+
+[theo-k1ec38d1f]
+theo: Prima un esempio. Guarda prima tutti gli scacchi. Quale dà matto?
+
+[theo-k81961709]
+zeigt: Prima un esempio. Il Bianco ha catturato in d5. Riprendi subito il pedone.
+theo: Prima un esempio. Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
+
+[theo-kc5d00910]
+theo: Prima un esempio. Quale cavallo sviluppi senza metterlo al bordo?
+
+[theo-ka6d2c74d]
+theo: Prima un esempio. Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
+
+[theo-k195ac44c]
+zeigt: Prima un esempio. Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
+theo: Prima un esempio. Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
+
+[theo-kf6f05072]
+theo: Prima un esempio. C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
+
+[theo-k42497983]
+theo: Prima un esempio. Metti la torre su una colonna senza pedoni.
+
+[theo-k148b0dd0]
+theo: Prima un esempio. Hai un cavallo in più. Cambia ora le torri.
+
+[theo-k98d49a7c]
+zeigt: Prima un esempio. Metti un cavallo in modo che difenda la casa h2.
+theo: Prima un esempio. Metti un cavallo in modo che difenda la casa H due.
+
+[theo-ke3f4009f]
+theo: Prima un esempio. Al tuo pedone passato manca una casa. Portalo a destinazione.
+
+[theo-kfe197ffe]
+zeigt: Prima un esempio. Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
+theo: Prima un esempio. Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
+
+[theo-k6b9b648b]
+zeigt: Hanno appena catturato in #. Calcola fino in fondo: con che cosa riprendi?
+theo: Hanno appena catturato. Calcola fino in fondo: con che cosa riprendi?
+
+[theo-k0f7a6134]
+zeigt: Metti un cavallo in modo che difenda il pedone in #.
+theo: Metti un cavallo in modo che difenda il pedone di torre davanti al re.
+
+[theo-kfb40a7ac]
+zeigt: Da lì il tuo cavallo difende il pedone in #. Molti attacchi al re mirano a quella casa.
+theo: Da lì il tuo cavallo difende il pedone di torre. Molti attacchi al re mirano a quella casa.
+
+[theo-k1b49dff0]
+zeigt: Il pedone in # vuole promuovere. Con quale mossa di re lo raggiungi ancora?
+theo: Il pedone vuole promuovere. Con quale mossa di re lo raggiungi ancora?
 
 [theo-k6fa20c97]
 theo: Controlla la minaccia avversaria
@@ -16976,6 +17750,18 @@ fridolin: Risolto. Parte del merito me la prendo io.
 [fridolin-kbd9b61b7]
 fridolin: Deplorevole. La soluzione era questa.
 
+[fridolin-k7ead5c2c]
+fridolin: La scacchiera mostra di nuovo le case.
+
+[fridolin-k66855258]
+fridolin: Prima guardare: d’ora in poi i punti compaiono un po’ più tardi.
+
+[fridolin-k7a4add25]
+fridolin: Le case sono ormai familiari. Da ora tolgo i punti.
+
+[fridolin-k8d4f62b4]
+fridolin: Da ora do indizi solo su richiesta.
+
 [fridolin-k9aae8bf4]
 fridolin: Torre
 
@@ -17337,6 +18123,252 @@ fridolin: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone
 
 [fridolin-k93145763]
 fridolin: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
+
+[fridolin-k242c4a08]
+fridolin: Puoi catturare in vari modi. Decidi prima a mente: quale cattura è buona?
+
+[fridolin-k6db72ff8]
+fridolin: Buona scelta. In torneo il pezzo toccato va mosso. Perciò prima si pensa e poi si tocca.
+
+[fridolin-k69d973f5]
+fridolin: Non c’è regola senza eccezione. Se vuoi solo sistemare un pezzo, dillo prima. Che cosa giochi?
+
+[fridolin-k4f95c84a]
+fridolin: Il tuo avversario ha appena mosso. Che cosa minaccia? Impediscilo.
+
+[fridolin-k630e757c]
+fridolin: Hai visto che cosa preparava il tuo avversario. Ora non funziona più.
+
+[fridolin-k50690932]
+fridolin: Non c’è regola senza eccezione. A volte sembra solo un attacco, perché il pezzo è inchiodato. Che cosa giochi?
+
+[fridolin-kc4ac95d4]
+fridolin: Un pezzo avversario è indifeso. Trovalo e catturalo.
+
+[fridolin-kd732e2e6]
+fridolin: Nessuno difendeva quel pezzo. Lo guadagni senza dare nulla in cambio.
+
+[fridolin-kf0287b0e]
+fridolin: Non c’è regola senza eccezione. Un pezzo indifeso non è sempre in pericolo. Che cosa giochi?
+
+[fridolin-k2d4d46e8]
+fridolin: Porta un pedone al centro o fai in modo che attacchi una casa centrale.
+
+[fridolin-kf94ee709]
+fridolin: Il tuo pedone preme sul centro. Da lì i tuoi pezzi raggiungono più in fretta ogni lato.
+
+[fridolin-kdfcca8b3]
+fridolin: Non c’è regola senza eccezione. Anche i pezzi lontani possono premere sul centro. Che cosa giochi?
+
+[fridolin-kb3ca4b75]
+fridolin: Metti in gioco un cavallo o un alfiere, ma non sul bordo.
+
+[fridolin-k0fb67083]
+fridolin: Un pezzo in più è in gioco. Con più pezzi è più facile attaccare.
+
+[fridolin-k851e5412]
+fridolin: Non c’è regola senza eccezione. Se puoi vincere subito qualcosa, fallo. Che cosa giochi?
+
+[fridolin-k3ada8f5a]
+fridolin: Lascia dov’è ciò che è già in gioco. Sviluppa un altro cavallo o alfiere, ma non sul bordo.
+
+[fridolin-kd5384116]
+fridolin: Un altro pezzo è in gioco. Muovere due volte lo stesso avrebbe fatto perdere tempo.
+
+[fridolin-keb747923]
+fridolin: Non c’è regola senza eccezione. Se il pezzo è attaccato, può muovere ancora. Che cosa giochi?
+
+[fridolin-k204a96a0]
+fridolin: La tua donna è attaccata. Portala dove nessun altro pezzo la scacci subito di nuovo.
+
+[fridolin-kf3c3881c]
+fridolin: Qui nessun altro pezzo può attaccare subito la tua donna. Così non perdi tempo.
+
+[fridolin-k74f83a40]
+fridolin: Non c’è regola senza eccezione. Nella difesa scandinava la donna riprende presto. Va bene così. Che cosa giochi?
+
+[fridolin-kfb201d84]
+fridolin: Non c’è regola senza eccezione. Guarda prima se il lato del tuo arrocco è già sotto attacco. Che cosa giochi?
+
+[fridolin-k10fe8923]
+zeigt: Metti un cavallo al centro o in modo che attacchi due delle case d4, e4, d5 ed e5.
+fridolin: Metti un cavallo al centro o in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[fridolin-ka22712c5]
+fridolin: Da qui il tuo cavallo agisce al centro. Sul bordo avrebbe al massimo metà delle case.
+
+[fridolin-k47bcd97a]
+fridolin: Non c’è regola senza eccezione. Sul bordo il cavallo è buono se lì minaccia qualcosa. Che cosa giochi?
+
+[fridolin-k9ad5aa12]
+fridolin: Restano pochi pezzi. Porta il tuo re verso il centro.
+
+[fridolin-k25abf51f]
+fridolin: Nel finale il tuo re è un pezzo forte. Dal centro arriva presto ovunque.
+
+[fridolin-k4da2c2b2]
+fridolin: Non c’è regola senza eccezione. Finché ci sono donne o torri sulla scacchiera, attento al matto. Che cosa giochi?
+
+[fridolin-k29f87897]
+fridolin: Sul bordo il re ha meno case di fuga. Qui non ne resta nessuna.
+
+[fridolin-k4701f558]
+fridolin: Non c’è regola senza eccezione. Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco. Che cosa giochi?
+
+[fridolin-kafcd7e42]
+fridolin: A uno scacco il tuo avversario deve rispondere. Perciò conviene guardare prima tutti gli scacchi.
+
+[fridolin-k641669e4]
+fridolin: Non c’è regola senza eccezione. A volte vince anche una mossa molto tranquilla. Che cosa giochi?
+
+[fridolin-k5a2eebd3]
+fridolin: Hai calcolato fino all’ultima cattura. Solo allora si sa chi ha guadagnato qualcosa.
+
+[fridolin-kedfeedc7]
+fridolin: Non c’è regola senza eccezione. Una mossa intermedia può cambiare tutto il calcolo. Che cosa giochi?
+
+[fridolin-k7c4812d2]
+fridolin: Non c’è regola senza eccezione. Se il tuo alfiere minaccia qualcosa, può muovere per primo. Che cosa giochi?
+
+[fridolin-kfc835e98]
+fridolin: Adesso niente mosse di pedone. Sviluppa un cavallo o un alfiere.
+
+[fridolin-ke3b92090]
+fridolin: Non c’è regola senza eccezione. In alcune aperture una mossa di pedone precoce fa parte del piano. Che cosa giochi?
+
+[fridolin-k09a5bdc2]
+fridolin: Dai una casa migliore a un pezzo della prima traversa. I tre pedoni davanti al tuo re restano fermi.
+
+[fridolin-kc3713b4d]
+fridolin: Non c’è regola senza eccezione. A volte serve una piccola mossa di pedone per dare al re una casa di fuga. Che cosa giochi?
+
+[fridolin-k392d7fad]
+fridolin: Non c’è regola senza eccezione. Se l’avversario minaccia qualcosa, viene prima quello. Che cosa giochi?
+
+[fridolin-k0e39155e]
+fridolin: Non c’è regola senza eccezione. Anche una colonna con solo un pedone avversario è buona per la torre. Che cosa giochi?
+
+[fridolin-k67f7ad43]
+fridolin: Hai più materiale. Cambia un pezzo con uno di pari valore.
+
+[fridolin-k76b45995]
+fridolin: Il tuo vantaggio resta e il tuo avversario ha meno pezzi per attaccare.
+
+[fridolin-k29d4e149]
+fridolin: Non c’è regola senza eccezione. Non cambiare i pezzi per finire in un finale che è solo patta. Che cosa giochi?
+
+[fridolin-k59299aa7]
+fridolin: Non c’è regola senza eccezione. Se il cavallo è inchiodato, non difende davvero il pedone. Che cosa giochi?
+
+[fridolin-k47335aa3]
+fridolin: Hai un pedone passato. Avanzalo.
+
+[fridolin-kb06b676f]
+fridolin: Ogni passo avvicina il pedone alla promozione. Il tuo avversario deve occuparsene.
+
+[fridolin-k44661ce9]
+fridolin: Non c’è regola senza eccezione. Conta prima se l’avversario è più veloce. Che cosa giochi?
+
+[fridolin-k967012aa]
+fridolin: Il tuo re è ora nel quadrato del pedone. Se il pedone corre, lo raggiungi in tempo.
+
+[fridolin-k76ceacd3]
+fridolin: Non c’è regola senza eccezione. Guarda a chi tocca e se il pedone può avanzare di due case. Che cosa giochi?
+
+[fridolin-k0ad668ce]
+fridolin: Esatto. Qui l’eccezione era meglio della regola.
+
+[fridolin-kbd3adf72]
+fridolin: Prima un esempio. Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bordo?
+
+[fridolin-k362464f9]
+zeigt: Prima un esempio. Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
+fridolin: Prima un esempio. Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattro senza indebolire il re.
+
+[fridolin-k45651b8a]
+zeigt: Prima un esempio. La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
+fridolin: Prima un esempio. La tua donna attacca E cinque, F sette e H sette. Quale pedone è indifeso?
+
+[fridolin-k4df8ff2f]
+zeigt: Prima un esempio. Attacca il pedone in d5 con un tuo pedone.
+fridolin: Prima un esempio. Attacca il pedone in D cinque con un tuo pedone.
+
+[fridolin-kfcbe98ad]
+fridolin: Prima un esempio. Metti in gioco un altro pezzo minore verso il centro.
+
+[fridolin-kead65cd6]
+zeigt: Prima un esempio. Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
+fridolin: Prima un esempio. Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore verso il centro.
+
+[fridolin-kcbfafbdc]
+zeigt: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
+fridolin: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavallo F tre e dagli alfieri?
+
+[fridolin-k711f8aeb]
+fridolin: Prima un esempio. Quale mossa mette al sicuro il tuo re?
+
+[fridolin-ka4df2f82]
+zeigt: Prima un esempio. Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
+fridolin: Prima un esempio. Metti un cavallo in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[fridolin-k1200814d]
+fridolin: Prima un esempio. Non restano quasi pezzi. Porta avanti il re.
+
+[fridolin-k2f070d4e]
+fridolin: Prima un esempio. Il re è al bordo. Dagli matto in una mossa.
+
+[fridolin-kf0376584]
+fridolin: Prima un esempio. Guarda prima tutti gli scacchi. Quale dà matto?
+
+[fridolin-ke93a5290]
+zeigt: Prima un esempio. Il Bianco ha catturato in d5. Riprendi subito il pedone.
+fridolin: Prima un esempio. Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
+
+[fridolin-k692a7979]
+fridolin: Prima un esempio. Quale cavallo sviluppi senza metterlo al bordo?
+
+[fridolin-k45c644c0]
+fridolin: Prima un esempio. Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
+
+[fridolin-k8b089175]
+zeigt: Prima un esempio. Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
+fridolin: Prima un esempio. Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
+
+[fridolin-kf81d0935]
+fridolin: Prima un esempio. C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
+
+[fridolin-k362641ee]
+fridolin: Prima un esempio. Metti la torre su una colonna senza pedoni.
+
+[fridolin-ka2c4bf67]
+fridolin: Prima un esempio. Hai un cavallo in più. Cambia ora le torri.
+
+[fridolin-k1bc87b65]
+zeigt: Prima un esempio. Metti un cavallo in modo che difenda la casa h2.
+fridolin: Prima un esempio. Metti un cavallo in modo che difenda la casa H due.
+
+[fridolin-k789ade56]
+fridolin: Prima un esempio. Al tuo pedone passato manca una casa. Portalo a destinazione.
+
+[fridolin-kb6f7bbd3]
+zeigt: Prima un esempio. Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
+fridolin: Prima un esempio. Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
+
+[fridolin-kf95d874c]
+zeigt: Hanno appena catturato in #. Calcola fino in fondo: con che cosa riprendi?
+fridolin: Hanno appena catturato. Calcola fino in fondo: con che cosa riprendi?
+
+[fridolin-k1db9537f]
+zeigt: Metti un cavallo in modo che difenda il pedone in #.
+fridolin: Metti un cavallo in modo che difenda il pedone di torre davanti al re.
+
+[fridolin-k757dc3e3]
+zeigt: Da lì il tuo cavallo difende il pedone in #. Molti attacchi al re mirano a quella casa.
+fridolin: Da lì il tuo cavallo difende il pedone di torre. Molti attacchi al re mirano a quella casa.
+
+[fridolin-k5af580fd]
+zeigt: Il pedone in # vuole promuovere. Con quale mossa di re lo raggiungi ancora?
+fridolin: Il pedone vuole promuovere. Con quale mossa di re lo raggiungi ancora?
 
 [fridolin-k02d9a2f4]
 fridolin: Controlla la minaccia avversaria
@@ -19470,6 +20502,18 @@ irina: Risolto, con un aiuto. In torneo non aiuta nessuno.
 [irina-kd69157c6]
 irina: Non trovato. Memorizza lo schema.
 
+[irina-ke674bcb4]
+irina: La scacchiera mostra di nuovo le case.
+
+[irina-k03d46ed0]
+irina: Prima guardare: d’ora in poi i punti compaiono un po’ più tardi.
+
+[irina-kcf64d89d]
+irina: Le case sono ormai familiari. Da ora tolgo i punti.
+
+[irina-k2736385c]
+irina: Da ora do indizi solo su richiesta.
+
 [irina-kf3ddf6cc]
 irina: Torre
 
@@ -19831,6 +20875,252 @@ irina: Il re è nel quadrato B quattro, E quattro, E uno, B uno. Se il pedone co
 
 [irina-k905594bb]
 irina: Nota: Guarda a chi tocca e se il pedone può avanzare di due case.
+
+[irina-k2d2a5dd0]
+irina: Puoi catturare in vari modi. Decidi prima a mente: quale cattura è buona?
+
+[irina-k77283100]
+irina: Buona scelta. In torneo il pezzo toccato va mosso. Perciò prima si pensa e poi si tocca.
+
+[irina-kc0bef11d]
+irina: Non c’è regola senza eccezione. Se vuoi solo sistemare un pezzo, dillo prima. Che cosa giochi?
+
+[irina-keae79692]
+irina: Il tuo avversario ha appena mosso. Che cosa minaccia? Impediscilo.
+
+[irina-kdfdf5f94]
+irina: Hai visto che cosa preparava il tuo avversario. Ora non funziona più.
+
+[irina-kc831fe6a]
+irina: Non c’è regola senza eccezione. A volte sembra solo un attacco, perché il pezzo è inchiodato. Che cosa giochi?
+
+[irina-k75de919c]
+irina: Un pezzo avversario è indifeso. Trovalo e catturalo.
+
+[irina-kac71bc5e]
+irina: Nessuno difendeva quel pezzo. Lo guadagni senza dare nulla in cambio.
+
+[irina-k5cceda16]
+irina: Non c’è regola senza eccezione. Un pezzo indifeso non è sempre in pericolo. Che cosa giochi?
+
+[irina-k3387aa80]
+irina: Porta un pedone al centro o fai in modo che attacchi una casa centrale.
+
+[irina-k9c2c1521]
+irina: Il tuo pedone preme sul centro. Da lì i tuoi pezzi raggiungono più in fretta ogni lato.
+
+[irina-kda08136b]
+irina: Non c’è regola senza eccezione. Anche i pezzi lontani possono premere sul centro. Che cosa giochi?
+
+[irina-kfb94847d]
+irina: Metti in gioco un cavallo o un alfiere, ma non sul bordo.
+
+[irina-k1d47143b]
+irina: Un pezzo in più è in gioco. Con più pezzi è più facile attaccare.
+
+[irina-k07a86e5a]
+irina: Non c’è regola senza eccezione. Se puoi vincere subito qualcosa, fallo. Che cosa giochi?
+
+[irina-kb5a89ad2]
+irina: Lascia dov’è ciò che è già in gioco. Sviluppa un altro cavallo o alfiere, ma non sul bordo.
+
+[irina-k20374b6e]
+irina: Un altro pezzo è in gioco. Muovere due volte lo stesso avrebbe fatto perdere tempo.
+
+[irina-kdbd4ba9b]
+irina: Non c’è regola senza eccezione. Se il pezzo è attaccato, può muovere ancora. Che cosa giochi?
+
+[irina-kb8df80b8]
+irina: La tua donna è attaccata. Portala dove nessun altro pezzo la scacci subito di nuovo.
+
+[irina-k7ef50164]
+irina: Qui nessun altro pezzo può attaccare subito la tua donna. Così non perdi tempo.
+
+[irina-k639df598]
+irina: Non c’è regola senza eccezione. Nella difesa scandinava la donna riprende presto. Va bene così. Che cosa giochi?
+
+[irina-kec238fac]
+irina: Non c’è regola senza eccezione. Guarda prima se il lato del tuo arrocco è già sotto attacco. Che cosa giochi?
+
+[irina-k6cb0382b]
+zeigt: Metti un cavallo al centro o in modo che attacchi due delle case d4, e4, d5 ed e5.
+irina: Metti un cavallo al centro o in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[irina-k706d5c9d]
+irina: Da qui il tuo cavallo agisce al centro. Sul bordo avrebbe al massimo metà delle case.
+
+[irina-k32bea342]
+irina: Non c’è regola senza eccezione. Sul bordo il cavallo è buono se lì minaccia qualcosa. Che cosa giochi?
+
+[irina-k5cec43ca]
+irina: Restano pochi pezzi. Porta il tuo re verso il centro.
+
+[irina-kd868f057]
+irina: Nel finale il tuo re è un pezzo forte. Dal centro arriva presto ovunque.
+
+[irina-kc8ad4c1a]
+irina: Non c’è regola senza eccezione. Finché ci sono donne o torri sulla scacchiera, attento al matto. Che cosa giochi?
+
+[irina-k62d01f6f]
+irina: Sul bordo il re ha meno case di fuga. Qui non ne resta nessuna.
+
+[irina-ked6a1ee0]
+irina: Non c’è regola senza eccezione. Prima dell’ultima mossa, attento allo stallo. Il matto è sempre anche uno scacco. Che cosa giochi?
+
+[irina-k5509d0ca]
+irina: A uno scacco il tuo avversario deve rispondere. Perciò conviene guardare prima tutti gli scacchi.
+
+[irina-k4d77915c]
+irina: Non c’è regola senza eccezione. A volte vince anche una mossa molto tranquilla. Che cosa giochi?
+
+[irina-ka34cf7bb]
+irina: Hai calcolato fino all’ultima cattura. Solo allora si sa chi ha guadagnato qualcosa.
+
+[irina-kdf5ce19f]
+irina: Non c’è regola senza eccezione. Una mossa intermedia può cambiare tutto il calcolo. Che cosa giochi?
+
+[irina-k6927ed5a]
+irina: Non c’è regola senza eccezione. Se il tuo alfiere minaccia qualcosa, può muovere per primo. Che cosa giochi?
+
+[irina-ke07370e0]
+irina: Adesso niente mosse di pedone. Sviluppa un cavallo o un alfiere.
+
+[irina-k2791be58]
+irina: Non c’è regola senza eccezione. In alcune aperture una mossa di pedone precoce fa parte del piano. Che cosa giochi?
+
+[irina-k5337824a]
+irina: Dai una casa migliore a un pezzo della prima traversa. I tre pedoni davanti al tuo re restano fermi.
+
+[irina-k8cb6a365]
+irina: Non c’è regola senza eccezione. A volte serve una piccola mossa di pedone per dare al re una casa di fuga. Che cosa giochi?
+
+[irina-k17ce8b05]
+irina: Non c’è regola senza eccezione. Se l’avversario minaccia qualcosa, viene prima quello. Che cosa giochi?
+
+[irina-k1964c3e6]
+irina: Non c’è regola senza eccezione. Anche una colonna con solo un pedone avversario è buona per la torre. Che cosa giochi?
+
+[irina-k94aa9c1b]
+irina: Hai più materiale. Cambia un pezzo con uno di pari valore.
+
+[irina-ke41e14ed]
+irina: Il tuo vantaggio resta e il tuo avversario ha meno pezzi per attaccare.
+
+[irina-ke058b981]
+irina: Non c’è regola senza eccezione. Non cambiare i pezzi per finire in un finale che è solo patta. Che cosa giochi?
+
+[irina-k0c242bff]
+irina: Non c’è regola senza eccezione. Se il cavallo è inchiodato, non difende davvero il pedone. Che cosa giochi?
+
+[irina-k4db897db]
+irina: Hai un pedone passato. Avanzalo.
+
+[irina-k25737ed7]
+irina: Ogni passo avvicina il pedone alla promozione. Il tuo avversario deve occuparsene.
+
+[irina-k14cc97c1]
+irina: Non c’è regola senza eccezione. Conta prima se l’avversario è più veloce. Che cosa giochi?
+
+[irina-k308178c2]
+irina: Il tuo re è ora nel quadrato del pedone. Se il pedone corre, lo raggiungi in tempo.
+
+[irina-kae818b8b]
+irina: Non c’è regola senza eccezione. Guarda a chi tocca e se il pedone può avanzare di due case. Che cosa giochi?
+
+[irina-k27583746]
+irina: Esatto. Qui l’eccezione era meglio della regola.
+
+[irina-k44b2218a]
+irina: Prima un esempio. Decidi prima a mente. Quale pezzo minore sviluppi senza metterlo al bordo?
+
+[irina-k57fe9a11]
+zeigt: Prima un esempio. Il cavallo bianco attacca e5. Difendi il pedone o attacca e4 senza indebolire il re.
+irina: Prima un esempio. Il cavallo bianco attacca E cinque. Difendi il pedone o attacca E quattro senza indebolire il re.
+
+[irina-kc8287e42]
+zeigt: Prima un esempio. La tua donna attacca e5, f7 e h7. Quale pedone è indifeso?
+irina: Prima un esempio. La tua donna attacca E cinque, F sette e H sette. Quale pedone è indifeso?
+
+[irina-ke330ed57]
+zeigt: Prima un esempio. Attacca il pedone in d5 con un tuo pedone.
+irina: Prima un esempio. Attacca il pedone in D cinque con un tuo pedone.
+
+[irina-k0ce055b5]
+irina: Prima un esempio. Metti in gioco un altro pezzo minore verso il centro.
+
+[irina-k407aa0ce]
+zeigt: Prima un esempio. Il tuo cavallo sta già bene in f3. Sviluppa un altro pezzo minore verso il centro.
+irina: Prima un esempio. Il tuo cavallo sta già bene in F tre. Sviluppa un altro pezzo minore verso il centro.
+
+[irina-kc6a78134]
+zeigt: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da d4, Cf3 e dagli alfieri?
+irina: Prima un esempio. La tua donna è attaccata. Dove è al sicuro, anche da D quattro, Cavallo F tre e dagli alfieri?
+
+[irina-kf66bb163]
+irina: Prima un esempio. Quale mossa mette al sicuro il tuo re?
+
+[irina-kb36e96da]
+zeigt: Prima un esempio. Metti un cavallo in modo che attacchi due delle case d4, e4, d5 ed e5.
+irina: Prima un esempio. Metti un cavallo in modo che attacchi due delle case D quattro, E quattro, D cinque ed E cinque.
+
+[irina-kcadccab5]
+irina: Prima un esempio. Non restano quasi pezzi. Porta avanti il re.
+
+[irina-k6d39ddc6]
+irina: Prima un esempio. Il re è al bordo. Dagli matto in una mossa.
+
+[irina-k2cba594c]
+irina: Prima un esempio. Guarda prima tutti gli scacchi. Quale dà matto?
+
+[irina-k22e15988]
+zeigt: Prima un esempio. Il Bianco ha catturato in d5. Riprendi subito il pedone.
+irina: Prima un esempio. Il Bianco ha catturato in D cinque. Riprendi subito il pedone.
+
+[irina-k3a9c6911]
+irina: Prima un esempio. Quale cavallo sviluppi senza metterlo al bordo?
+
+[irina-k11eb8238]
+irina: Prima un esempio. Il tuo pedone è al centro. Ora sviluppa un cavallo o un alfiere.
+
+[irina-k41e96d2d]
+zeigt: Prima un esempio. Metti in gioco un pezzo. I pedoni f2, g2 e h2 restano fermi.
+irina: Prima un esempio. Metti in gioco un pezzo. I pedoni F due, G due e H due restano fermi.
+
+[irina-kb6bf719d]
+irina: Prima un esempio. C’è ancora un pezzo tra le tue torri. Toglilo dalla prima traversa.
+
+[irina-k8e9e83a6]
+irina: Prima un esempio. Metti la torre su una colonna senza pedoni.
+
+[irina-kab2ab20f]
+irina: Prima un esempio. Hai un cavallo in più. Cambia ora le torri.
+
+[irina-kd8982b9d]
+zeigt: Prima un esempio. Metti un cavallo in modo che difenda la casa h2.
+irina: Prima un esempio. Metti un cavallo in modo che difenda la casa H due.
+
+[irina-kbd8d4e1e]
+irina: Prima un esempio. Al tuo pedone passato manca una casa. Portalo a destinazione.
+
+[irina-kfc0a830b]
+zeigt: Prima un esempio. Il pedone in b4 punta a b1. Entra nel suo quadrato con il re.
+irina: Prima un esempio. Il pedone in B quattro punta a B uno. Entra nel suo quadrato con il re.
+
+[irina-k66791034]
+zeigt: Hanno appena catturato in #. Calcola fino in fondo: con che cosa riprendi?
+irina: Hanno appena catturato. Calcola fino in fondo: con che cosa riprendi?
+
+[irina-k365cd147]
+zeigt: Metti un cavallo in modo che difenda il pedone in #.
+irina: Metti un cavallo in modo che difenda il pedone di torre davanti al re.
+
+[irina-k6ea330cb]
+zeigt: Da lì il tuo cavallo difende il pedone in #. Molti attacchi al re mirano a quella casa.
+irina: Da lì il tuo cavallo difende il pedone di torre. Molti attacchi al re mirano a quella casa.
+
+[irina-k3c9bce85]
+zeigt: Il pedone in # vuole promuovere. Con quale mossa di re lo raggiungi ancora?
+irina: Il pedone vuole promuovere. Con quale mossa di re lo raggiungi ancora?
 
 [irina-k21dfb1bc]
 irina: Controlla la minaccia avversaria

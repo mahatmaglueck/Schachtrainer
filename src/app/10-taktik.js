@@ -267,6 +267,7 @@ async function tacNext() {
       state.familiar[TC.p.id] = true;
       lpStore(state);
     }
+    if (TC.p.lp?.demo) return lpDemo(serial);
     TC.state = 'try';
     TC.t0 = Date.now();
     TC.msg = TC.ask = tacAsk();
@@ -313,7 +314,7 @@ function tacPrompt() {
   if (card?.pace) return T('own.find', { c }) + ' · ' + (card.pace === 30 ? T('lp.pace') : card.pace + ' s');
   if (card?.directed)
     return T('lp.destination', { p: T(LP_SKILLS[card.id - 1].label), t: TC.sol[TC.step].slice(2, 4) });
-  if (card?.rule != null) return T('lp.ask' + card.rule);
+  if (card?.rule != null) return lpRuleText(TC.p, 'g');
   if (card) {
     const goal = T(LP_SKILLS[card.id - 1].label);
     if (card.kind === 'take') return goal + ' · ' + T('lp.take');
@@ -861,7 +862,7 @@ async function tacDone(ok, from) {
     if (TC.lpOutcome === 'shown') TC.lpOutcome = 'seen';
     TC.msg =
       TC.p.lp.rule != null
-        ? esc(T('lp.why' + TC.p.lp.rule))
+        ? esc(lpRuleText(TC.p, 'w'))
         : `<span data-still>${esc(T(LP_SKILLS[TC.p.lp.id - 1].label))}</span>`;
     if (TC.p.lp.pace) {
       const seconds = Math.round((Date.now() - TC.t0) / 1000);
@@ -896,11 +897,11 @@ async function tacDone(ok, from) {
         T('own.title') + ' · ' + c.source + ' · ' + c.mine + ' → ' + TC.sol[1] + ' · ' + T('think.' + tdMethod().id),
       );
     else if (c.rule != null && !c.pace) {
-      TC.msg += '<br>' + esc(T('lp.mind', { t: T('lp.limit' + c.rule) }));
+      if (c.row?.[0] !== 'x') TC.msg += '<br>' + esc(T('lp.mind', { t: T('lp.limit' + c.rule) }));
       if (ok) {
         const s = lpLoad(),
           rules = (s.rules ||= {});
-        rules[c.rule] = lpSchedule(rules[c.rule], TC.help || TC.hinted ? 1 : 3, hjToday());
+        rules[c.rule] = lpRuleNext(rules[c.rule], c.row, !TC.help && !TC.hinted);
         s.ruleIndex = ((s.ruleIndex || 0) + 1) % 22;
         lpStore(s);
       }
@@ -1133,6 +1134,7 @@ function tacEnd() {
 // Der goldene Knopf nach der Lösung sagt, was kommt.
 function tacWeiter() {
   const end = TC.p?.lp?.travel || TC.p?.lp?.capture || TC.own || epRun?.done ? null : tacEnd();
+  if (TC.p?.lp?.demo) return T('lp.du');
   return TC.p?.lp && TC.state === 'show'
     ? T('skill.retry')
     : TC.p?.lp?.travel || TC.p?.lp?.capture
@@ -1346,6 +1348,8 @@ function tacB() {
   if (TC.p?.lp) {
     tacStop();
     const c = TC.p.lp;
+    // Nach dem Beispiel und nach einer angesehenen Lösung geht es mit einer anderen Stellung zum selben Grundsatz weiter.
+    if (c.rule != null && !c.pace && TC.done && (c.demo || TC.state === 'show')) return lpExample(c.rule);
     if (TC.state === 'show' && (c.travel || c.capture || c.rule != null || c.privateCard)) return lessonStart(TC.p);
     if (c.travel) return goTab('train');
     if (c.capture) {

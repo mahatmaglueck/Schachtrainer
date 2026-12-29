@@ -765,24 +765,114 @@ function lpRuleTask(i) {
   });
   return { fen, moves: pre + ' ' + answers[0], answers };
 }
+/* Zu jedem Grundsatz gibt es viele Stellungen: die aus LP_RULES als Beispiel, dazu die gesammelten aus data/grundsaetze.json.
+   Zeile: [Kennung, Stellung, Zug des Gegners und bester Zug, alle guten Antworten]. Die Kennung beginnt mit der Art:
+   o Eröffnung, m Mittelspiel, e Endspiel, x Ausnahme (hier gilt der Grundsatz nicht). Klare Stellungen stehen vorn. */
+const LP_GS = {};
+// Ein Grundsatz sitzt nach drei verschiedenen Stellungen, die allein gelungen sind. Ältere Spielstände behalten, was sie hatten.
+const lpRuleFest = r => !!r && (r.fest || (!r.ok && !!r.next));
+function lpRulePick(i) {
+  const r = lpLoad().rules?.[i] || {},
+    last = r.last || [],
+    ok = r.ok || [],
+    // Wer heute eine Eröffnung geübt hat, bekommt hier keine Eröffnungsstellung.
+    ohne = tdEvents().items.some(e => e.kind === 'opening' && hjDayOf(e.t) === hjToday());
+  let pool = (LP_GS[i] || []).filter(x => !(ohne && /^x?o/.test(x[0])) && !(x[0][0] === 'x' && ok.length < 3));
+  // Für Stärkere kommen die schweren Stellungen und die Ausnahmen zuerst.
+  if (strategyElo() >= 1400) pool = pool.reverse();
+  const frei = pool.filter(x => !last.includes(x[0]));
+  return (
+    frei.find(x => !ok.includes(x[0])) || frei[0] || pool.sort((a, b) => last.indexOf(a[0]) - last.indexOf(b[0]))[0]
+  );
+}
+// Das Feld, um das es in der Frage geht: der Randbauer, der gegnerische Freibauer oder der letzte Schlag
+function lpRuleSq(p) {
+  const g = new Chess(p.fen);
+  mvUci(g, p.moves.split(' ')[0]);
+  const c = g.turn();
+  if (p.lp.rule === 19) return c === 'w' ? 'h2' : 'h7';
+  if (p.lp.rule === 21) return grPassed(g, c === 'w' ? 'b' : 'w')[0];
+  return p.moves.slice(2, 4);
+}
+// Frage und Erklärung: Das Beispiel hat eigene Sätze zu seiner Stellung, die anderen teilen sich einen je Grundsatz.
+function lpRuleText(p, art) {
+  const { rule: i, row } = p.lp;
+  if (row?.[0] === 'x') return art === 'g' ? T('lp.aus', { t: T('lp.limit' + i) }) : T('lp.ausw');
+  const k = 'lp.' + art + i;
+  return row && T(k) !== k ? T(k, { s: lpRuleSq(p) }) : T((art === 'g' ? 'lp.ask' : 'lp.why') + i);
+}
+// Nächster Termin: Bis drei Stellungen allein gelungen sind, kommt der Grundsatz spätestens nach zwei Tagen wieder.
+function lpRuleNext(old, row, allein) {
+  const ok = [...new Set([...(old?.ok || []), ...(allein ? [row || 'a'] : [])])].slice(-12),
+    r = {
+      ...lpSchedule(old?.s ? old : undefined, allein ? 3 : 1, hjToday()),
+      last: old?.last || [],
+      ok,
+      fest: lpRuleFest(old) || ok.length >= 3,
+    },
+    bald = hjToday(-2);
+  if (!r.fest && r.next > bald) r.next = bald;
+  return r;
+}
+// Das Beispiel vor der ersten Aufgabe: Der Trainer stellt die Frage, zieht selbst und erklärt den Zug.
+function lpDemo(serial) {
+  const p = TC.p,
+    i = p.lp.rule;
+  TC.busy = true;
+  TC.msg = esc(T('lp.bsp') + ' ' + lpRuleText(p, 'g'));
+  TC.askBy = coach().id;
+  draw();
+  setTimeout(() => {
+    if (mode !== 'tactic' || TC.request !== serial || TC.p !== p) return;
+    mvUci(TC.g, TC.sol[1]);
+    TC.step = 2;
+    TC.busy = false;
+    TC.done = TC.hinted = true;
+    TC.state = 'solved';
+    TC.lpOutcome = 'seen';
+    tacVInit();
+    TC.msg = esc(lpRuleText(p, 'w')) + '<br>' + esc(T('lp.mind', { t: T('lp.limit' + i) }));
+    lpRuleNote(i, r => (r.demo = hjToday()));
+    draw();
+  }, 2600);
+}
+function lpRuleNote(i, neu) {
+  const s = lpLoad(),
+    r = ((s.rules ||= {})[i] ||= {});
+  neu(r);
+  lpStore(s);
+}
 function lpExample(i, pace = false) {
+  // Vor der ersten eigenen Aufgabe zeigt der Trainer den Grundsatz an einem Beispiel.
+  const demo = !pace && !lpLoad().rules?.[i],
+    row = !pace && !demo && lpRulePick(i);
   let fen, moves, answers;
   if (pace) {
     const pool = LP_DECK[pace];
     [, fen, moves] = pool[Math.floor(Math.random() * pool.length)];
-  } else ({ fen, moves, answers } = lpRuleTask(i));
+  } else if (row) [, fen, moves, answers] = row;
+  else ({ fen, moves, answers } = lpRuleTask(i));
+  if (row) lpRuleNote(i, r => (r.last = [...(r.last || []).filter(k => k !== row[0]), row[0]].slice(-12)));
   TC.mt = null;
   tacLeer();
   soPlay({
-    id: 'example-' + i,
+    id: 'example-' + i + (row ? '-' + row[0] : ''),
     fen,
     moves,
-    lp: { rule: i, id: pace || 9, pace: pace === 9 ? 10 : pace ? 30 : 0, answers, number: 1, total: 1 },
+    lp: {
+      rule: i,
+      id: pace || 9,
+      pace: pace === 9 ? 10 : pace ? 30 : 0,
+      answers,
+      number: 1,
+      total: 1,
+      ...(row && { row: row[0] }),
+      ...(demo && { demo }),
+    },
     review: 1,
     themes_de: [T('lp.rule' + i)],
   });
 }
-
 // Der Entwicklungszug allein genügt im zweiten Kurs nicht. Beide vom
 // Springer kontrollierten Zentrumsfelder müssen erkannt werden.
 function lpCentre(to) {

@@ -141,6 +141,9 @@ with open(os.path.join(ROOT, "data", "learning-deck.json"), encoding="utf-8") as
 learning += ("const LP_DECK=" + json.dumps({k: [[r[0], "", "", r[3]] + ([1] if len(r) > 4 and r[4] else []) for r in v] for k, v in deck.items()},
                                          separators=(",", ":")) + ";\n")
 KARTEN = json.dumps({k: [{str(i): x for i, x in enumerate(r) if i in (1, 2, 4, 5)} for r in v] for k, v in deck.items()}, separators=(",", ":"))
+# Weitere Stellungen je Grundsatz, gesucht und nachgerechnet mit tools/grundsaetze.cjs
+with open(os.path.join(ROOT, "data", "grundsaetze.json"), encoding="utf-8") as f:
+    REGELN = json.dumps(json.load(f), separators=(",", ":"))
 # Strategiekarten: nur fachlich freigegebene Zeilen, sonst bleibt die Liste leer
 with open(os.path.join(ROOT, "inhalte/lernkarten", "lernkarten_master.csv"), encoding="utf-8") as f:
     cards = {r["card_id"]: r for r in csv.DictReader(f)}
@@ -193,7 +196,7 @@ learning += "const BILD_KLEIN=" + json.dumps(KLEIN, separators=(",", ":")) + ";\
 learning += "const BILD_WM=" + json.dumps(BILD_WM, separators=(",", ":")) + ";\n"
 MEHR_AN, MEHR_AB = "\n/*<mehr>*/\n", "\n/*</mehr>*/\n"
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP if f not in SPAET and f != LOS)
-                  + MEHR_AN + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + ");\n" + MEHR_AB + rd("app/" + LOS))
+                  + MEHR_AN + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + "," + REGELN + ");\n" + MEHR_AB + rd("app/" + LOS))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 # Chessground bringt einen fremden Figurensatz mit. Die App zeigt nur ihre eigenen Figuren.
 def chessground_css():

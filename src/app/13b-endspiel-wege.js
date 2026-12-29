@@ -109,6 +109,36 @@ Deine Figur ist im Spiel. Am Turnierbrett musst du|Ihre Figur ist im Spiel. Am T
 Decke den Bauern oder greif e4 an, ohne deinen König|Decken Sie den Bauern oder greifen Sie e4 an, ohne Ihren König
 Du hast die Drohung gegen e5 erkannt. Dein Zug|Sie haben die Drohung gegen e5 erkannt. Ihr Zug
 Deine Dame|Ihre Dame
+Du kannst auf verschiedene Arten schlagen. Entscheide dich|Sie können auf verschiedene Arten schlagen. Entscheiden Sie sich
+Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es|Ihr Gegner hat gerade gezogen. Was droht er jetzt? Verhindern Sie es
+Finde sie und hol sie dir|Finden Sie sie und holen Sie sie sich
+Zieh einen Bauern in|Ziehen Sie einen Bauern in
+Bring einen Springer oder Läufer|Bringen Sie einen Springer oder Läufer
+Lass stehen, was schon im Spiel ist. Entwickle|Lassen Sie stehen, was schon im Spiel ist. Entwickeln Sie
+Zieh sie dorthin|Ziehen Sie sie dorthin
+Stell einen Springer in|Stellen Sie einen Springer in
+Zieh deinen König Richtung|Ziehen Sie Ihren König Richtung
+Rechne zu Ende: Womit schlägst du|Rechnen Sie zu Ende: Womit schlagen Sie
+Zieh jetzt keinen Bauern. Entwickle|Ziehen Sie jetzt keinen Bauern. Entwickeln Sie
+Gib einer Figur von der Grundreihe einen besseren Platz. Die drei Bauern vor deinem|Geben Sie einer Figur von der Grundreihe einen besseren Platz. Die drei Bauern vor Ihrem
+Du hast mehr Material. Tausche eine|Sie haben mehr Material. Tauschen Sie eine
+Stell einen Springer so|Stellen Sie einen Springer so
+Du hast einen Freibauern. Schieb ihn|Sie haben einen Freibauern. Schieben Sie ihn
+Mit welchem Königszug holst du|Mit welchem Königszug holen Sie
+Am Turnierbrett musst du eine|Am Turnierbrett müssen Sie eine
+Du hast gesehen, was dein Gegner|Sie haben gesehen, was Ihr Gegner
+Du gewinnst sie, ohne|Sie gewinnen sie, ohne
+Dein Bauer macht Druck auf die Mitte. Von dort erreichen deine|Ihr Bauer macht Druck auf die Mitte. Von dort erreichen Ihre
+So verlierst du keine|So verlieren Sie keine
+wirkt dein Springer|wirkt Ihr Springer
+Im Endspiel ist dein König|Im Endspiel ist Ihr König
+Auf ein Schach muss dein Gegner|Auf ein Schach muss Ihr Gegner
+Du hast bis zum letzten Schlag|Sie haben bis zum letzten Schlag
+Dein Vorsprung bleibt, und dein Gegner|Ihr Vorsprung bleibt, und Ihr Gegner
+Von dort deckt dein Springer|Von dort deckt Ihr Springer
+Umwandlung. Dein Gegner muss|Umwandlung. Ihr Gegner muss
+Dein König steht jetzt im Quadrat des Bauern. Läuft der Bauer los, holst du|Ihr König steht jetzt im Quadrat des Bauern. Läuft der Bauer los, holen Sie
+Was ziehst du?|Was ziehen Sie?
 deine Dame|Ihre Dame
 Greif den Bauern|Greifen Sie den Bauern
 Dein Bauer|Ihr Bauer

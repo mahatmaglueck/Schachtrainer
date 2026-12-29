@@ -66,6 +66,7 @@ function ruleGap(i,lp,fen,pre){
  const want=fits.map(m=>m.from+m.to+(m.promotion||'')).sort().join(' ')
  return want===[...lp.answers].sort().join(' ')?'':'Regel '+i+': '+want+' statt '+lp.answers
 }
+a={rules:{}}
 for(let i=0;i<22;i++){
  ctx.lpExample(i)
  const {lp,fen,moves}=example,[pre,best]=moves.split(' ')
@@ -77,6 +78,7 @@ for(let i=0;i<22;i++){
  assert(ruleGap(i,{answers:[...lp.answers,'a2a3']},fen,pre))
  ctx.lpRecord(example,3,'ok')
 }
+a=undefined
 assert.equal(events.length,0)
 function answer(c,grade=3,outcome='ok'){
  const [id,,,rating]=deck[c.id][c.i]
