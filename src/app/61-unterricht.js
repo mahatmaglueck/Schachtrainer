@@ -191,6 +191,7 @@ function lessonCapture(index = 0, review = null) {
 function lessonNextLabel(c) {
   if (c.travel) return T('train.back');
   if (c.number < c.total) return T('class.again');
+  if (TDL.run) return trainingEnd().t;
   return T(c.mixed ? 'open.tile' : 'train.back');
 }
 function lessonTry(u, m, g, c) {

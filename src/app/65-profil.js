@@ -925,7 +925,7 @@ async function prFetch(c) {
     for (const line of (await r.text()).split('\n')) {
       if (!line.trim()) continue;
       const g = JSON.parse(line),
-        who = k => g.players?.[k]?.user?.name || 'Stockfish';
+        who = k => g.players?.[k]?.user?.name || 'Computer';
       if (g.variant !== 'standard' || !g.moves) continue;
       add(g.moves.split(' '), {
         white: who('white'),

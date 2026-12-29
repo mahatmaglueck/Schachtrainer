@@ -19,7 +19,6 @@ const BL = {
     'promo',
     'msg',
     'stat',
-    'trace',
   ],
   mode: '',
   raf: 0,

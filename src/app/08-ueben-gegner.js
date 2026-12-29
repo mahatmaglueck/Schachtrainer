@@ -688,7 +688,7 @@ async function repTap(n) {
     return;
   }
   if (pov(a, me) - pov(e, me) < 0.08)
-    return ok(`✓ <b>${esc(san)}</b> – kein Katalogzug, aber laut Stockfish gut (${fmtEval(e)}).`);
+    return ok(`✓ <b>${esc(san)}</b> – steht nicht im Buch, ist aber ein guter Zug (${fmtEval(e)}).`);
   q.k = 'bad';
   q.msg = `${esc(san)} ist schwächer (${fmtEval(e)}). Nochmal oder Tipp?`;
   draw();
@@ -703,7 +703,7 @@ async function repA() {
   const ex = repExpected();
   let u = ex.u;
   if (!u) {
-    q.msg = 'Frage Stockfish …';
+    q.msg = 'Moment, ich überlege …';
     draw();
     const a = await evalPos(PR.g.fen(), 500);
     u = a && a.best;
@@ -722,7 +722,7 @@ async function repA() {
   hintSq = null;
   q.arrow = u;
   q.arrowK = 'b';
-  q.msg = `Lösung: <b>${esc(de(uciSan(PR.g, u)))}</b>${ex.src == 'rep' ? ' (dein Repertoire)' : ex.src == 'theory' ? ' (Theorie)' : ' (Stockfish)'}. Zieh ihn auf dem Brett.`;
+  q.msg = `Lösung: <b>${esc(de(uciSan(PR.g, u)))}</b>${ex.src == 'rep' ? ' (dein Repertoire)' : ex.src == 'theory' ? ' (Theorie)' : ''}. Zieh ihn auf dem Brett.`;
   q.state = 'try';
   q.counted = true;
   draw();
@@ -758,8 +758,7 @@ function drillCard() {
     tx;
   if (!x) {
     lb = 'Keine Fehlerstellungen';
-    tx =
-      'Für diesen Gegner sind noch keine Fehlerstellungen gespeichert. Baue ihn unten neu, dann sammelt der Server sie bei der Analyse.';
+    tx = 'Für diesen Gegner sind noch keine Fehlerstellungen gespeichert. Baue ihn unten neu, dann kommen sie dazu.';
   } else {
     num = `${d.i + 1}/${d.list.length}`;
     lb = d.state == 'ok' ? 'Richtig!' : d.state == 'show' ? 'Lösung' : 'Nutze den Fehler';
@@ -1104,8 +1103,7 @@ async function tAsk(q) {
     });
     const r = await Promise.race([frage, ende]);
     ans.content = clip((r.text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+/g) || [r.text]).slice(0, 3).join(''), 420);
-    ans.meta = `${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls == 1 ? '' : 'n'}`;
-    log('Trainer', `Antwort · ${ans.meta}`);
+    log('Trainer', `Antwort · ${((performance.now() - t0) / 1000).toFixed(1)} s · ${GV.toolCalls} Abfragen`);
   } catch (e) {
     um.failed = true;
     ans.failed = true;

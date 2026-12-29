@@ -1428,7 +1428,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="row hide" id="promo"></div>
   <div class="msg" id="msg"></div>
   <div class="stat" id="stat"></div>
-  <div class="stat" id="trace"></div>
  </div>
 
  <div class="info" id="info">
@@ -1453,7 +1452,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div class="krHeim"><div class="cat" id="pickbody">
    <h3>1 · Erster Zug von Weiß</h3><div class="chips wchips" id="white"></div><p class="desc" id="wdesc"></p>
    <h3>2 · Antwort von Schwarz</h3><div id="black"></div>
-   <details class="note notex"><summary>Über die Daten und die Engine</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details>
+   <details class="note notex"><summary>Daten und Lizenzen</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details>
   </div>
  </div>
  </div>
@@ -1468,20 +1467,20 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 </div>
 <div id="addstore" class="hide"><div id="addopp">
  <div class="gsec"><h3 class="gl-h">Spieler von Lichess oder Chess.com nachbauen</h3>
-  <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud (noch) nicht eingerichtet – dafür braucht es die Schachtrainer Engine. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet die Engine unter Einstellungen → Schachtrainer ein (mit Verbindungstest).</p>
+  <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud noch nicht eingerichtet. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet es unter Einstellungen → Schachtrainer ein.</p>
    <div class="brow"><input id="bname" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button type="button" class="btn pri" id="bgo" data-i18n="find.go"></button></div>
    <p class="hint" id="bmsg" role="status" data-i18n="find.hint"></p>
    <button type="button" class="btn" id="bgall" data-i18n="gm.browse"></button>
    <div id="bfound"></div>
    <p class="hint" data-i18n="find.free"></p>
   </div>
-  <p class="hint" id="botmakeoff">Spieler nachbauen geht nur auf deinem Server, weil dafür Partien geladen und analysiert werden.</p>
+  <p class="hint" id="botmakeoff">Spieler nachbauen geht nur in deiner Nextcloud, weil dafür Partien geladen und ausgewertet werden.</p>
   <div id="bbuild"></div></div>
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
 <section id="zlogsheet" class="pg hide" aria-labelledby="zlogtitle"><div class="pgIn">
  <button type="button" class="btn pgBack" id="zlogx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pgH" id="zlogtitle">Protokoll</h2>
- <div class="ced-b"><p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
+ <div class="ced-b"><p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: auf deinem Gerät rechnen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern.</p>
  <p class="hint" id="glogn"></p>
  <div id="glog" class="glog"></div>
  <button type="button" class="btn" id="glogcopy">Protokoll kopieren</button></div>

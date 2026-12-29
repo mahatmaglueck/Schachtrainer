@@ -310,6 +310,33 @@ function cgRun(el, k, drop) {
     } else cgSync(el);
   }, 0);
 }
+/* Loslassen nach dem Ziehen (Wunsch von René, 28.12.2026). Läuft vor Chessground.
+   Kaum bewegt heißt angetippt: Wer am Rand der Figur ein paar Pixel verrutscht, zieht damit nicht ins Nachbarfeld.
+   Abgebrochen heißt abgewählt: Legt man die Figur zurück oder lässt sie daneben los, zöge sie sonst beim nächsten Tipp aufs Brett. */
+function cgWeit(el, e) {
+  const r = el.__cg?.state.draggable.current,
+    p = e.changedTouches?.[0] || e;
+  if (r && !r.newPiece) r.weit = Math.max(r.weit || 0, Math.hypot(p.clientX - r.origPos[0], p.clientY - r.origPos[1]));
+}
+function cgLos(el, e) {
+  cgWeit(el, e);
+  const cg = el.__cg,
+    r = cg?.state.draggable.current;
+  if (!r || r.newPiece) return;
+  const halt = el.__cgHalt === r.orig,
+    p = e.changedTouches?.[0] || e,
+    b = cg.state.dom.bounds();
+  el.__cgHalt = null;
+  if (r.weit < Math.min(12, b.width / 32)) {
+    r.started = r.keyHasChanged = false;
+    r.pos = r.origPos;
+  }
+  const tipp = !r.started || (!r.keyHasChanged && cg.getKeyAtDomPos([p.clientX, p.clientY]) === r.orig);
+  if (tipp && !halt) return;
+  setTimeout(() => {
+    if (cg.state.pieces.has(r.orig) && el.__cgTap && el.__cgCfg?.selected === r.orig) cgRun(el, r.orig);
+  }, 0);
+}
 function cgSync(el) {
   const cg = el.__cg;
   if (!cg || !el.__cgCfg) return;
@@ -482,6 +509,8 @@ function cgRender(el, o) {
       events: {
         select: k => {
           el.__cgLast = k;
+          // Schon gewählt und noch angefasst: Ob abgewählt oder gezogen wird, entscheidet das Loslassen (cgLos).
+          if (el.__cgCfg?.selected === k && cg.state.draggable.current?.orig === k) return (el.__cgHalt = k);
           cgRun(el, k);
         },
       },
@@ -507,6 +536,10 @@ function cgRender(el, o) {
         if (el.__cgPend && !el.__cgQ) cgSync(el);
       }, 60);
     ['pointerup', 'touchend', 'mouseup'].forEach(t => document.addEventListener(t, fl, true));
+    ['touchend', 'mouseup'].forEach(t => document.addEventListener(t, e => cgLos(el, e), true));
+    ['touchmove', 'mousemove'].forEach(t =>
+      document.addEventListener(t, e => cgWeit(el, e), { capture: true, passive: true }),
+    );
   }
   const full = cgFull(o.fen, o.turn),
     place = full.split(' ')[0],
@@ -985,7 +1018,7 @@ function overlay() {
           ? gOverlayItems()
           : []
         : (arrowsOn && i >= 0 && line.ann[i]) || [];
-  if (olActive() && OTRAIN.stage === 'recall' && !OTRAIN.done) items = [];
+  if (olActive() && ((OTRAIN.stage === 'recall' && !OTRAIN.done) || OTRAIN.frei)) items = [];
   if (mode == 'play' && view == 'spiel') {
     try {
       items = coachOn() ? CO.arrows : [];

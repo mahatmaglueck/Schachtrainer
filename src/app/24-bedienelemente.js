@@ -24,6 +24,7 @@ $('hint').onclick = () => {
   if (!myDrill()) return;
   openingHints++;
   if (olActive()) OTRAIN.hinted.add(ply);
+  if (olActive()?.frei) OTRAIN.frei.sauber = false;
   const m = line.uci[ply];
   hintSq = hintSq == m.slice(0, 2) ? m.slice(2, 4) : m.slice(0, 2);
   msg('Tipp: Das blau markierte Feld.');

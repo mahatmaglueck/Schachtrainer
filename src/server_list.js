@@ -113,7 +113,7 @@ function srvSave(part){
     TV.sk=null
    }
   }
-  catch(e){log('Speichern','fehlgeschlagen: '+e.message);msg('Speichern auf dem Server fehlgeschlagen – lokal bleibt alles erhalten.','bad')}
+  catch(e){log('Speichern','fehlgeschlagen: '+e.message);msg('Speichern hat nicht geklappt. Auf diesem Gerät bleibt alles erhalten.','bad')}
  },700)
 }
 // Gleiche Motive und Übungsdaten wie in der serverseitigen Analyse.

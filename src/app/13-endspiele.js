@@ -376,7 +376,76 @@ function olActive() {
 }
 function olLimit() {
   const o = olActive();
-  return o ? ST_LEARNING.limit(line, side, o.count) : line.san.length;
+  const n = o ? ST_LEARNING.limit(line, side, o.count) : line.san.length;
+  // Wer nach dem Abschnitt weiterspielt, sieht nur, was schon gezogen ist.
+  return o?.frei ? Math.max(n, ply) : n;
+}
+// Bis hierhin darf gezogen werden.
+const olEnde = () => (olActive()?.frei ? line.san.length : olLimit());
+/* Nach dem Abschnitt bleibt das Brett offen (Wunsch von René, 28.12.2026). frei: bis = eigene Züge bis zum Ende des nächsten Abschnitts,
+   sauber = bisher ohne Fehler und Tipp, knopf = der goldene Knopf ist da, wort = was der Trainer dazu sagt.
+   Wer die neuen Züge allein findet, hat den nächsten Abschnitt geschafft. Ein falscher Versuch zählt nicht, der Zug war noch nicht dran. */
+function olFrei(o, sauber) {
+  const bis = ST_LEARNING.sections(line, side).find(n => n > o.count);
+  o.frei = bis ? { bis, sauber, knopf: true, wort: '' } : null;
+}
+function olFreiGut(o) {
+  const f = o.frei;
+  f.knopf = false;
+  f.wort = f.sauber ? T('ol.known') : vlPick(coach(), 'pr');
+  if (o.solved.size < f.bis) return;
+  if (f.sauber) {
+    const m = lmGet(),
+      rec = ST_LEARNING.record(m[line.name], line, side, f.bis, 'recall', { errors: 0, hints: 0 }, Date.now());
+    m[line.name] = rec.entry;
+    ls.set('ot-lm', JSON.stringify(m));
+    stPush('lm');
+    TV.sk = null;
+    tdEvent('opening', { name: o.name, side: o.side, count: f.bis, stage: 'recall', passed: true });
+    o.feedback = T('ol.got', { n: f.bis });
+  }
+  o.count = f.bis;
+  olFrei(o, f.sauber);
+}
+function olFreiFalsch(o, von, nach) {
+  const f = o.frei,
+    pos = lineFullFen(line, ply),
+    nachZug = u => {
+      const g = new Chess(pos),
+        m = mvUci(g, u);
+      return { g, m };
+    },
+    { g, m } = nachZug(von + nach),
+    soll = nachZug(line.uci[ply]);
+  f.knopf = true;
+  f.sauber = false;
+  // Steht der Zug in einer anderen Eröffnung an derselben Stelle, ist er gut, nur hier nicht dran.
+  const auch = DATA.some(d =>
+    d.lines.some(l => l.uci[ply]?.slice(0, 4) === von + nach && l.fen[ply] === line.fen[ply]),
+  );
+  f.wort = lehrSie(
+    auch
+      ? T('ol.also', { m: de(soll.m.san) })
+      : openMate(g)
+        ? T('ol.mate', { m: de(m.san) })
+        : openWorst(g).loss > openWorst(soll.g).loss
+          ? T('ol.loses', { m: de(m.san) })
+          : T('ol.other', { m: de(m.san) }),
+  );
+}
+// Die nächste Lektion dieser Eröffnung, auch wenn der Lernplan heute keine mehr vorsieht
+function olFolge(o) {
+  const s = ST_LEARNING.state(lmGet()[line.name], line, side, o.frei.bis),
+    hilfe = (ST_LEARNING.profiles[o.mentor] || ST_LEARNING.profiles.erna).guided;
+  return {
+    rep: o.rep,
+    count: o.frei.bis,
+    stage: !s.seen ? 'see' : hilfe && !s.guided ? 'guide' : 'recall',
+    review: false,
+    mentor: o.mentor,
+    name: o.name,
+    side: o.side,
+  };
 }
 function olSpec(only, mentor = coach().id, daily = false) {
   const x = daily
@@ -433,6 +502,7 @@ function olStart(spec, story) {
       hinted: new Set(),
       mistakes: {},
       done: false,
+      frei: null,
     });
     flip = side === 'b';
     info();
@@ -464,7 +534,7 @@ function olStatus() {
   o.taten = [];
   const [b, p] = el.querySelectorAll('.cotx>p');
   b.textContent = olStage(o);
-  p.textContent = o.feedback || olDetail(o);
+  p.textContent = o.frei?.wort || o.feedback || olDetail(o);
   if (o.stage === 'guide' && !o.done && myDrill()) {
     const u = line.uci[ply];
     if (!hintSq) hintSq = u.slice(0, 2);
@@ -481,16 +551,22 @@ function olStatus() {
         draw();
       });
   }
-  if (o.done) {
+  // Wer selbst weiterzieht, braucht den Knopf nicht. Nach einem falschen Zug ist er wieder da.
+  if (o.done && o.frei?.knopf !== false) {
     const mission = hjMis('line');
-    const next = mission?.task.count && o.stage === 'see' ? { ...o, stage: 'recall' } : olSpec(o.rep, o.mentor);
+    const next =
+      mission?.task.count && o.stage === 'see'
+        ? { ...o, stage: 'recall' }
+        : olSpec(o.rep, o.mentor) || (o.frei && olFolge(o));
     // Aus dem Tagesplan geht der Plan vor, der nächste Lernschritt bleibt daneben.
     const on = o.passed && trainingOn();
     if (on) button(on.t, on.go);
     if (!o.passed) button(olT('Abschnitt wiederholen', 'Retry section'), () => olStart(o, !!HJ.train));
     else if (next)
       button(
-        olT('Nächster Lernschritt', 'Next learning step') + ' · ' + olStage(next),
+        next.count > o.count
+          ? T(next.count > o.count + 1 ? 'ol.on' : 'ol.on1', { a: o.count + 1, b: next.count })
+          : olT('Nächster Lernschritt', 'Next learning step') + ' · ' + olStage(next),
         () => olStart(next, !!mission),
         on ? 'btn' : undefined,
       );
@@ -579,6 +655,19 @@ function olFinish() {
   TV.sk = null;
   tdEvent('opening', { name: o.name, side: o.side, count: o.count, stage: o.stage, passed: rec.passed });
   if (rec.passed) hjCount('line');
+  if (o.stage !== 'see') {
+    olFrei(o, rec.passed);
+    // Kurz danach antwortet der Gegner, dann ist man wieder am Zug.
+    if (o.frei) {
+      const id = reqId;
+      busy = true;
+      setTimeout(() => {
+        if (reqId !== id) return;
+        busy = false;
+        autoDrill();
+      }, 900);
+    }
+  }
   olNextPaint();
   olStatus();
   msg('');

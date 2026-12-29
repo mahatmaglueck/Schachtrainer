@@ -58,11 +58,7 @@ function gRender() {
   }
   const ready = !!GV.cls.length;
   $('gstart').disabled = !me || GV.busy;
-  $('gstarthint').textContent = !me
-    ? ''
-    : ready
-      ? ''
-      : 'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
+  $('gstarthint').textContent = !me ? '' : ready ? '' : 'Beim ersten Öffnen wird die Partie ausgewertet (ca. 30–60 s).';
   if (ready) {
     const c = countMine();
     $('gstats').innerHTML = ['mmate', 'blun', 'mist', 'inacc']
@@ -276,7 +272,7 @@ async function claudeComment(k) {
   const bookInfo = isBook(k)
     ? `\nWICHTIG: Mit diesem Zug verlässt der Nutzer die Eröffnungs-Hauptvariante „${GV.op.line.name}“. Theoriezug wäre ${sanNum(fen, [GV.op.line.san[k]])}, Theorie-Fortsetzung ${theoryLine(k, 4)}. Erkläre die Idee des Theoriezugs; nenne ihn unter „besser“.`
     : '';
-  const data = `Zug des Nutzers: ${sanNum(fen, [GV.san[k]])} – Analyse: ${LABEL[kd]}.\nStellung vor dem Zug (FEN): ${fen}\n${asciiBoard(fen)}\nStockfish vor dem Zug: ${fmtEval(a)} (Sicht Weiß), beste Fortsetzung ${sanNum(fen, pvSan(fen, a.pv || [a.best], 5))}\nStockfish nach dem Zug: ${fmtEval(b)}, beste Antwort des Gegners ${b && b.pv ? sanNum(GV.fens[k + 1], pvSan(GV.fens[k + 1], b.pv, 3)) : '–'}\nLetzte Züge: ${sanNum(GV.fens[Math.max(0, k - 6)], GV.san.slice(Math.max(0, k - 6), k))}${bookInfo}`;
+  const data = `Zug des Nutzers: ${sanNum(fen, [GV.san[k]])} – Analyse: ${LABEL[kd]}.\nStellung vor dem Zug (FEN): ${fen}\n${asciiBoard(fen)}\nBewertung vor dem Zug: ${fmtEval(a)} (Sicht Weiß), beste Fortsetzung ${sanNum(fen, pvSan(fen, a.pv || [a.best], 5))}\nBewertung nach dem Zug: ${fmtEval(b)}, beste Antwort des Gegners ${b && b.pv ? sanNum(GV.fens[k + 1], pvSan(GV.fens[k + 1], b.pv, 3)) : '–'}\nLetzte Züge: ${sanNum(GV.fens[Math.max(0, k - 6)], GV.san.slice(Math.max(0, k - 6), k))}${bookInfo}`;
   const prompt = `${SYS}\n\nKommentiere diesen Zug für eine Partieanalyse auf dem Handy. Antworte NUR mit JSON in genau dieser Form:\n{"kurz":"…","besser":"…","warum":"…"}\n- kurz: EIN Satz, höchstens 12 Wörter, die Kernaussage (z. B. was der Zug übersieht).\n- besser: der bessere Zug mit höchstens 2 Folgezügen und einem Halbsatz zur Idee, höchstens 15 Wörter. Leer bei starken Zügen.\n- warum: höchstens 2 kurze Sätze, du-Form, die Idee dahinter.\nNenne nur Züge aus den Stockfish-Daten. Erwähne keine Rechentiefe und keine Zahlenbewertung.\n\n${data}`;
   const t0 = performance.now();
   try {
@@ -486,7 +482,7 @@ function renderPlain() {
     tx.innerHTML = `${esc(stT(['Wähle eine Partie für die Analyse.', 'Choose a game to analyse.']))} <button type="button" class="btn sm" data-pvgo="">${esc(stT(['Meine Partien', 'My games']))}</button>`;
   } else if (!GV.myKnown) {
     lb.textContent = Z.i > 0 ? de(GV.san[Z.i - 1]) : 'Welche Farbe hattest du?';
-    tx.innerHTML = `${Z.i > 0 ? 'Welche Farbe hattest du? ' : ''}Dann analysiert Stockfish deine Züge.<div class="zplainbtns"><button class="btn" data-zc="w">♔ Weiß</button><button class="btn" data-zc="b">♚ Schwarz</button></div>`;
+    tx.innerHTML = `${Z.i > 0 ? 'Welche Farbe hattest du? ' : ''}Dann schaue ich mir deine Züge an.<div class="zplainbtns"><button class="btn" data-zc="w">♔ Weiß</button><button class="btn" data-zc="b">♚ Schwarz</button></div>`;
     tx.querySelectorAll('[data-zc]').forEach(
       b =>
         (b.onclick = () => {
@@ -495,7 +491,7 @@ function renderPlain() {
         }),
     );
   } else if (GV.busy) {
-    lb.textContent = 'Stockfish analysiert …';
+    lb.textContent = 'Partie wird ausgewertet …';
     tx.textContent = 'Das dauert beim ersten Mal ca. 30–60 Sekunden. Den Fortschritt siehst du unten.';
   } else {
     lb.textContent = Z.i > 0 ? de(GV.san[Z.i - 1]) : 'Startstellung';
@@ -800,14 +796,14 @@ function zCard(lesson) {
   lpShowNotes(tx, GV.trainerNotes?.[k]);
   if (lesson && cc.besser) mentorRecap(tx, fen, GV.uci[k]);
   if (c && c.src == 'claude') {
-    src.textContent = 'Kommentar: Claude · geprüft mit Stockfish';
+    src.textContent = 'Kommentar: Claude · geprüft';
   } else {
     src.textContent =
       GV.cmPending === k
         ? 'Claude schreibt einen Kommentar …'
         : GV.cls[k] && GV.cls[k].unsure
-          ? 'Automatischer Kommentar · Bewertung unsicher'
-          : 'Automatischer Kommentar aus Stockfish-Daten';
+          ? 'Bewertung unsicher'
+          : '';
   }
 }
 // Was der Gegner nach deinem Zug tun kann. Steht immer offen da, es ist der Kern der Erklärung.

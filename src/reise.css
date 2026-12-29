@@ -637,7 +637,7 @@ body.spsel .sphead{margin-top:var(--sp-2)}body.spsel .sphead:has(.pgBack:not(.hi
 .prGrow dd{display:contents}.prGrow b{grid-column:1;grid-row:1/span 2;font:var(--fw-r) var(--fs-2xl)/1 var(--font-story)}.prGrow dt{grid-column:2;font-size:var(--fs-s);font-weight:var(--fw-b)}.prGrow dd small{grid-column:2;color:var(--mute);font-size:var(--fs-s)}.prGrow dl>div:not(:has(small)) dt{grid-row:1/span 2}
 @media(min-width:900px){.prGrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-3) var(--sp-5);padding:var(--sp-4);align-items:start}.prGrow h3{grid-column:1/-1}.prGrow dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}.prGrow dl>div{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--sp-1) * .5);padding:var(--sp-3);border:0;border-radius:var(--r-m);background:var(--surf)}.prGrow b{order:1;font-size:var(--fs-3xl)}.prGrow dt{order:2}.prGrow dd small{order:3}.prGrow:not(:has(dl)){grid-template-columns:minmax(0,1fr)}}
 /* Nach der Partie: eine Karte statt vieler Stimmen (48c-partieende.js) */
-body.gameEnd :is(#playrow.row,#krSpiele>*,.krCo,#corow,#msg,#stat,#trace),body.gameEnd #ocard>.zhead{display:none}
+body.gameEnd :is(#playrow.row,#krSpiele>*,.krCo,#corow,#msg,#stat),body.gameEnd #ocard>.zhead{display:none}
 .geCard{display:grid;gap:var(--sp-3);cursor:default}
 .geTop{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--sp-4);align-items:center}
 body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){display:none}

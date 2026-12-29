@@ -472,10 +472,10 @@ function renderPuzzle() {
       if (!isBook(P.k)) mentorRecap(tx, fen0, P.pv[0]);
       src.textContent =
         c && c.src == 'claude'
-          ? 'Kommentar: Claude · geprüft mit Stockfish'
+          ? 'Kommentar: Claude · geprüft'
           : GV.cmPending === P.k
             ? 'Claude schreibt einen Kommentar …'
-            : 'Automatischer Kommentar aus Stockfish-Daten';
+            : '';
     }
   }
   // Fortschritt
@@ -635,7 +635,7 @@ function gContext() {
       ? `In der Partie folgte: ${sanNum(fen, [GV.san[i]])}${GV.cls[i] ? ' (' + CL[GV.cls[i].k][0] + ')' : ''}`
       : 'Partie zu Ende';
   const eng = a
-    ? `Stockfish: ${fmtEval(a)} (Sicht Weiß), bester Zug ${a.best ? sanNum(fen, pvSan(fen, [a.best], 1)) : '–'}, Hauptlinie ${sanNum(fen, pvSan(fen, a.pv, 6))}`
+    ? `Bewertung: ${fmtEval(a)} (Sicht Weiß), bester Zug ${a.best ? sanNum(fen, pvSan(fen, [a.best], 1)) : '–'}, Hauptlinie ${sanNum(fen, pvSan(fen, a.pv, 6))}`
     : 'Keine Engine-Bewertung vorhanden (Tool engine_analyse nutzen).';
   const from = Math.max(0, i - 10),
     moves = (from > 0 ? '… ' : '') + sanNum(GV.fens[from], GV.san.slice(from, i));
@@ -648,14 +648,14 @@ const chatTools = [
   {
     name: 'engine_analyse',
     description:
-      'Bewertet eine Schachstellung mit Stockfish. Eingabe: fen (FEN-String), optional zug (Zug in SAN oder UCI, der vorher ausgeführt wird). Liefert Bewertung aus Sicht von Weiß, besten Zug und Hauptlinie in SAN.',
+      'Bewertet eine Schachstellung. Eingabe: fen (FEN-String), optional zug (Zug in SAN oder UCI, der vorher ausgeführt wird). Liefert Bewertung aus Sicht von Weiß, besten Zug und Hauptlinie in SAN.',
     inputSchema: {
       type: 'object',
       properties: { fen: { type: 'string' }, zug: { type: 'string' } },
       required: ['fen'],
     },
     execute: async inp => {
-      if (GV.toolCalls >= 4) throw new Error('Limit: höchstens 4 Engine-Abfragen pro Frage');
+      if (GV.toolCalls >= 4) throw new Error('Limit: höchstens 4 Berechnungen pro Frage');
       const g = new Chess();
       if (!g.load(String(inp.fen || ''))) throw new Error('Ungültige FEN');
       GV.toolFens.push(g.fen());
@@ -798,13 +798,10 @@ async function ask(q) {
     const v = verifyMoves(r.text, i);
     ans.check = v;
     const dt = ((performance.now() - t0) / 1000).toFixed(1).replace('.', ',');
-    ans.meta = `${dt} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls == 1 ? '' : 'n'} · ${ctxChars} Zeichen Kontext${r.modelApplied ? ' · ' + r.modelApplied : ''}`;
-    ans.trace = [
-      ...GV.toolLog,
-      `Züge in der Antwort geprüft: ${v.ok.length} legal${v.bad.length ? ', ' + v.bad.length + ' nicht bestätigt' : ''}`,
-      'Tokenkosten: von der Seite nicht messbar',
-    ];
-    log('Claude', `Antwort · ${dt} s · ${GV.toolCalls} Tool-Aufrufe · ${v.bad.length} unbestätigte Züge`);
+    log(
+      'Claude',
+      `Antwort · ${dt} s · ${GV.toolCalls} Tool-Aufrufe · ${ctxChars} Zeichen Kontext · ${v.ok.length} legale, ${v.bad.length} unbestätigte Züge`,
+    );
   } catch (e) {
     const code = e && e.code;
     if (timedOut || code == 'aborted' || (e && e.name == 'AbortError')) {
@@ -865,21 +862,8 @@ function renderChat(streaming) {
         w.textContent =
           '⚠ Nicht bestätigt: ' +
           m.check.bad.join(', ') +
-          ' – diese Züge sind in den betrachteten Stellungen nicht legal oder nicht eindeutig. Im Zweifel gilt Stockfish.';
+          ' – diese Züge sind in den betrachteten Stellungen nicht legal oder nicht eindeutig. Im Zweifel gilt die Analyse.';
         d.appendChild(w);
-      }
-      if (m.meta) {
-        const det = document.createElement('details');
-        det.className = 'tr';
-        const s = document.createElement('summary');
-        s.textContent = m.meta;
-        det.appendChild(s);
-        (m.trace || []).forEach(x => {
-          const l = document.createElement('div');
-          l.textContent = x;
-          det.appendChild(l);
-        });
-        d.appendChild(det);
       }
       el.appendChild(w.firstChild);
     });

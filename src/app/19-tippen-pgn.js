@@ -39,10 +39,22 @@ function tap(n, B) {
     draw();
     return;
   }
+  // Ein Tipp auf ein Feld, auf das die Figur nicht kann, wählt sie nur ab.
+  if (
+    sel + n != mv.slice(0, 4) &&
+    HAS_CHESS &&
+    !new Chess(lineFullFen(line, ply)).moves({ square: sel, verbose: true }).some(m => m.to == n)
+  ) {
+    sel = null;
+    draw();
+    return;
+  }
+  const frei = olActive()?.frei;
   if (sel + n == mv.slice(0, 4)) {
     if (olActive()) OTRAIN.solved.add(ply);
     boardClear();
     ply++;
+    if (frei) olFreiGut(OTRAIN);
     drillGut();
     msg('Richtig: ' + de(line.san[ply - 1]), 'ok');
     draw();
@@ -56,6 +68,12 @@ function tap(n, B) {
       })(reqId),
       550,
     );
+  } else if (frei) {
+    olFreiFalsch(OTRAIN, sel, n);
+    errSq = n;
+    sel = null;
+    draw();
+    boardNo($('board'), n);
   } else {
     errs++;
     if (olActive()) OTRAIN.mistakes[ply] = (OTRAIN.mistakes[ply] || 0) + 1;

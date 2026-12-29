@@ -204,6 +204,6 @@ function lpTheory(el, fen, u) {
   if (!alternative) return;
   const p = document.createElement('p');
   p.className = 'hint';
-  p.textContent = trRaw('Theorie') + ' · ' + studyMove(u) + ' / Stockfish (d18) · ' + studyMove(alternative);
+  p.textContent = trRaw('Theorie') + ' · ' + studyMove(u) + ' · ' + trRaw('Besser') + ' ' + studyMove(alternative);
   el.append(p);
 }

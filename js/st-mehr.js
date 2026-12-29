@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("18f90e32a4");
+mehrPasst("9a81e6c738");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -686,7 +686,7 @@ draw();
 return;
 }
 if (pov(a, me) - pov(e, me) < 0.08)
-return ok(`✓ <b>${esc(san)}</b> – kein Katalogzug, aber laut Stockfish gut (${fmtEval(e)}).`);
+return ok(`✓ <b>${esc(san)}</b> – steht nicht im Buch, ist aber ein guter Zug (${fmtEval(e)}).`);
 q.k = 'bad';
 q.msg = `${esc(san)} ist schwächer (${fmtEval(e)}). Nochmal oder Tipp?`;
 draw();
@@ -701,7 +701,7 @@ if (q.state != 'try') return;
 const ex = repExpected();
 let u = ex.u;
 if (!u) {
-q.msg = 'Frage Stockfish …';
+q.msg = 'Moment, ich überlege …';
 draw();
 const a = await evalPos(PR.g.fen(), 500);
 u = a && a.best;
@@ -720,7 +720,7 @@ q.k = 'show';
 hintSq = null;
 q.arrow = u;
 q.arrowK = 'b';
-q.msg = `Lösung: <b>${esc(de(uciSan(PR.g, u)))}</b>${ex.src == 'rep' ? ' (dein Repertoire)' : ex.src == 'theory' ? ' (Theorie)' : ' (Stockfish)'}. Zieh ihn auf dem Brett.`;
+q.msg = `Lösung: <b>${esc(de(uciSan(PR.g, u)))}</b>${ex.src == 'rep' ? ' (dein Repertoire)' : ex.src == 'theory' ? ' (Theorie)' : ''}. Zieh ihn auf dem Brett.`;
 q.state = 'try';
 q.counted = true;
 draw();
@@ -755,8 +755,7 @@ sd = '',
 tx;
 if (!x) {
 lb = 'Keine Fehlerstellungen';
-tx =
-'Für diesen Gegner sind noch keine Fehlerstellungen gespeichert. Baue ihn unten neu, dann sammelt der Server sie bei der Analyse.';
+tx = 'Für diesen Gegner sind noch keine Fehlerstellungen gespeichert. Baue ihn unten neu, dann kommen sie dazu.';
 } else {
 num = `${d.i + 1}/${d.list.length}`;
 lb = d.state == 'ok' ? 'Richtig!' : d.state == 'show' ? 'Lösung' : 'Nutze den Fehler';
@@ -1098,8 +1097,7 @@ tRender();
 });
 const r = await Promise.race([frage, ende]);
 ans.content = clip((r.text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+/g) || [r.text]).slice(0, 3).join(''), 420);
-ans.meta = `${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls == 1 ? '' : 'n'}`;
-log('Trainer', `Antwort · ${ans.meta}`);
+log('Trainer', `Antwort · ${((performance.now() - t0) / 1000).toFixed(1)} s · ${GV.toolCalls} Abfragen`);
 } catch (e) {
 um.failed = true;
 ans.failed = true;
@@ -1204,13 +1202,13 @@ const I = TC.info;
 let h = '';
 if (!window.__SERVER) {
 h =
-'<p class="hint">Taktik-Aufgaben gibt es auf deinem Server: dort lädt die App die freie Puzzle-Datenbank von Lichess.</p>';
+'<p class="hint">Taktik-Aufgaben gibt es in deiner Nextcloud. Dort lädt die App die freie Sammlung von Lichess.</p>';
 } else if (!I) {
-h = '<p class="hint">Taktik-Server nicht erreichbar.</p>';
+h = '<p class="hint">Die Taktik-Aufgaben sind gerade nicht erreichbar.</p>';
 } else {
 if (!I.count) {
 h +=
-`<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
+`<p>Noch keine Aufgaben da. Die freie Sammlung von Lichess (ca. 250 MB) wird einmal geladen. Behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
 (I.job.running
 ? `<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`
 : I.job.error
@@ -1288,7 +1286,7 @@ renderTac();
 if (!x) {
 TC.p = null;
 TC.state = o.list.length ? 'ownDone' : 'ownEmpty';
-TC.msg = o.list.length ? T('own.done', { n: o.list.length }) : T('own.empty');
+TC.msg = o.list.length ? T('own.done') + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
 draw();
 return;
 }
@@ -1596,7 +1594,7 @@ $('oprogtx').textContent = p?.lp
 $('otrack').innerHTML = '';
 let lb = 'Taktik',
 tx = TC.msg || '';
-if (TC.state == 'off') tx = 'Taktik-Aufgaben gibt es auf deinem Server.';
+if (TC.state == 'off') tx = 'Taktik-Aufgaben gibt es in deiner Nextcloud.';
 if (p && (TC.state == 'solved' || TC.state == 'show' || TC.theme))
 lb = (p.themes_de || []).slice(0, 3).join(' · ') || 'Taktik';
 if (p?.own) lb = TC.done ? T('own.compare') : T('own.goal');
@@ -1644,6 +1642,8 @@ TC.state === 'ownError'
 ? stT(['Erneut versuchen', 'Try again'])
 : TC.state === 'ownEmpty'
 ? stT(['Meine Partien', 'My games'])
+: TDL.run
+? trainingEnd().t
 : T('train.back');
 if (hjMis('own')?.k === 'hoe1') {
 extRow(T('learn.examples'), action, 'a');
@@ -2015,6 +2015,7 @@ const [a, b] = ['c3', 'f6'].includes(t) ? ['e4', 'd5'] : ['d4', 'e5'];
 TC.msg += '<br>' + esc(T('lp.aims', { s: t, a, b }));
 }
 draw();
+if (TDL.due) trainingResult();
 return;
 }
 tacRecord(ok, from);
@@ -2135,6 +2136,7 @@ if (hs) TC.msg += ' <span data-still>' + hs + '</span>';
 }
 draw();
 tacStatus();
+if (TDL.due) trainingResult();
 }
 function tacA() {
 if (TC.own && ['off', 'ownError', 'ownEmpty', 'ownDone'].includes(TC.state) && hjMis('own')?.k === 'hoe1')
@@ -2206,8 +2208,9 @@ tacPlay(s0);
 });
 }
 function tacEnd() {
-const c = TC.p?.lp,
-on = trainingOn();
+const c = TC.p?.lp;
+if (TDL.due && (TC.own || (c && c.number < c.total))) return null;
+const on = trainingOn();
 if (on || !c) return on;
 if (c.free && lpFreeRound?.way) return null;
 if (c.free || c.rule != null ? !(c.number < c.total) : tdPlan().P.tasks.find(t => t.action === 'lp')?.done)
@@ -2423,17 +2426,18 @@ if (c.travel) return goTab('train');
 if (c.capture) {
 if (!TC.done) return goTab('train');
 if (c.number < c.total) return lessonCapture(c.number);
+if (TDL.run) return trainingEnd().go();
 if (c.mixed) return trainingLaunch({ action: 'study', go: () => studyStart('open') });
 return goTab('train');
 }
 if (c.strategy && TC.done && c.number < c.total && strategyStart(c.number + 1, c.total, c.skip)) return;
-if (c.privateCard) return goTab('train');
+if (c.privateCard) return TDL.run ? trainingEnd().go() : goTab('train');
 if (TC.p.lp.free && lpFreeRound?.way && TC.done) return wayNext();
 if (TC.p.lp.free && lpFreeRound && TC.done) {
 if (TC.state !== 'show') lpFreeRound.solved++;
 if (lpFreeRound.solved < lpFreeRound.target) return lpLaunch(lpFreeRound);
 }
-if (TC.p.lp.free || TC.p.lp.rule != null) return trainingHome().go();
+if (TC.p.lp.free || TC.p.lp.rule != null) return (TC.done ? trainingEnd() : trainingHome()).go();
 const task = tdPlan().tasks.find(t => t.action === 'lp');
 if (TC.done && c.probe && task?.done) return goTab('heute');
 if (!TC.done || !task || task.done) return (TC.done ? trainingEnd() : trainingHome()).go();
@@ -2441,8 +2445,8 @@ return lpLaunch(task);
 }
 if (epRun?.done) return epBack();
 if (TC.own && TC.state === 'ownEmpty') return goPartien();
-if (TC.own && TC.state === 'ownDone') return TC.own.plan ? trainingEnd().go() : goTab('train');
-const on = TC.done && trainingOn();
+if (TC.own && TC.state === 'ownDone') return TDL.run ? trainingEnd().go() : goTab('train');
+const on = TC.done && tacEnd();
 if (on) return on.go();
 tacNext();
 }
@@ -3571,7 +3575,7 @@ if (elo >= 1800 && !GV.busy) {
 const sk = Math.max(0, Math.min(20, Math.round((elo - 1500) / 45)));
 return sfMove(fen, sk, 800).then(u => {
 if (u) play(u, `Schatten: spielt auf deiner Stärke (≈ ${elo})`);
-else think(fen, 800, mv => play(mv, $('trace').textContent));
+else think(fen, 800, mv => play(mv, TRACE));
 });
 }
 think(fen, Math.min(1500, Math.max(150, (elo - 400) / 1.5)), mv =>
@@ -3846,15 +3850,17 @@ if (c.sf && !GV.busy) {
 sfMove(fen, c.sf, c.ms).then(u => {
 if (!active()) return;
 if (u) play(u, `${c.n}: Stockfish-Stufe ${c.sf} · ${Math.round(performance.now() - t0)} ms`);
-else think(fen, c.ms, mv => play(mv, $('trace').textContent));
+else think(fen, c.ms, mv => play(mv, TRACE));
 });
 return;
 }
-think(fen, c.ms || Math.min(1500, Math.max(150, (c.elo - 400) / 1.5)), mv => play(mv, $('trace').textContent));
+think(fen, c.ms || Math.min(1500, Math.max(150, (c.elo - 400) / 1.5)), mv => play(mv, TRACE));
 }
 }
+let TRACE = '';
 function trace(t) {
-$('trace').textContent = t;
+TRACE = t;
+if (t) log('Spiel', t);
 }
 function fallbackMove(fen, why) {
 const g = new Chess(fen),
@@ -3875,7 +3881,7 @@ trace(info);
 cb(mv);
 };
 const to = setTimeout(() => {
-finish(fallbackMove(fen, 'Zeitüberschreitung'), $('trace').textContent);
+finish(fallbackMove(fen, 'Zeitüberschreitung'), TRACE);
 }, ms + 3000);
 if (!HAS_ENG) {
 finish(fallbackMove(fen, 'Engine nicht geladen'), 'Computer: Notfallzug (Engine nicht geladen)');
@@ -3898,7 +3904,7 @@ worker.onmessage = e => {
 const r = e.data.r;
 if (!r) {
 const m = fallbackMove(fen, 'kein Ergebnis');
-finish(m, $('trace').textContent);
+finish(m, TRACE);
 return;
 }
 finish(r, `Computer: berechnet · Tiefe ${r.depth} · ${r.nodes} Stellungen · ${r.ms} ms`);
@@ -4485,7 +4491,7 @@ srvPvRender();
 return;
 }
 $('pvnames').innerHTML =
-`<p class="hint">${esc(stT(['Ohne deinen Server kannst du eine PGN-Datei ohne Konto öffnen.', 'Without your server you can open a PGN file without an account.']))}</p>`;
+`<p class="hint">${esc(stT(['Ohne deine Nextcloud kannst du eine PGN-Datei ohne Konto öffnen.', 'Without your server you can open a PGN file without an account.']))}</p>`;
 $('pvgo').classList.add('hide');
 $('pvacct').classList.add('hide');
 }
@@ -7426,7 +7432,7 @@ const alternative = LP_THEORY[fen + ' ' + u];
 if (!alternative) return;
 const p = document.createElement('p');
 p.className = 'hint';
-p.textContent = trRaw('Theorie') + ' · ' + studyMove(u) + ' / Stockfish (d18) · ' + studyMove(alternative);
+p.textContent = trRaw('Theorie') + ' · ' + studyMove(u) + ' · ' + trRaw('Besser') + ' ' + studyMove(alternative);
 el.append(p);
 }
 function lpCompare(games, id, start) {
@@ -7726,6 +7732,7 @@ lp: { id: 14, pair: n, capture, reply, mixed: advanced, number: index + 1, total
 function lessonNextLabel(c) {
 if (c.travel) return T('train.back');
 if (c.number < c.total) return T('class.again');
+if (TDL.run) return trainingEnd().t;
 return T(c.mixed ? 'open.tile' : 'train.back');
 }
 function lessonTry(u, m, g, c) {
@@ -10010,7 +10017,7 @@ if (!r.ok) throw Error(String(r.status));
 for (const line of (await r.text()).split('\n')) {
 if (!line.trim()) continue;
 const g = JSON.parse(line),
-who = k => g.players?.[k]?.user?.name || 'Stockfish';
+who = k => g.players?.[k]?.user?.name || 'Computer';
 if (g.variant !== 'standard' || !g.moves) continue;
 add(g.moves.split(' '), {
 white: who('white'),
@@ -11091,7 +11098,7 @@ aiEval(a) +
 ' -> ' +
 aiEval(b) +
 ' | ' +
-(a.best === G.uci[i] ? '= Stockfish' : '') +
+(a.best === G.uci[i] ? '= bester Zug / best move' : '') +
 (line.length ? ' ' + aiSan(G.fens[i], line) : '')
 );
 })
@@ -11107,8 +11114,8 @@ some
 ? '3. Kommentiere jeden mit * markierten Zug direkt nach dem Zug in { }. Dazu ein Satz vor dem ersten Zug und ein Fazit nach dem letzten.'
 : '3. Kommentiere jeden Zug direkt nach dem Zug in { }: Was will der Zug, was ändert er, was sollte man sich merken?',
 '4. Höchstens drei Sätze je Kommentar. Keine geschweiften Klammern im Text.',
-'5. Bewertungen und Varianten nur aus den Stockfish-Daten unten. Rechne nichts selbst und erfinde keine Züge.',
-'6. Wo ein anderer Zug klar besser war, zeige die Stockfish-Linie als Variante in ( ) mit bis zu ' +
+'5. Bewertungen und Varianten nur aus den geprüften Daten unten. Rechne nichts selbst und erfinde keine Züge.',
+'6. Wo ein anderer Zug klar besser war, zeige die geprüfte Linie als Variante in ( ) mit bis zu ' +
 depth +
 ' Zügen und erkläre die Idee dahinter.',
 '7. Behaupte nicht zu wissen, was die Spieler gedacht haben. Wenn du etwas nicht sicher sagen kannst, lass es weg.',
@@ -11127,8 +11134,8 @@ some
 ? '3. Comment on every move marked with * right after the move in { }. Add one sentence before the first move and a conclusion after the last.'
 : '3. Comment on every move right after it in { }: what does it want, what does it change, what should one remember?',
 '4. At most three sentences per comment. No curly braces inside the text.',
-'5. Take evaluations and variations only from the Stockfish data below. Do not calculate yourself and do not invent moves.',
-'6. Where another move was clearly better, show the Stockfish line as a variation in ( ) with up to ' +
+'5. Take evaluations and variations only from the checked data below. Do not calculate yourself and do not invent moves.',
+'6. Where another move was clearly better, show the checked line as a variation in ( ) with up to ' +
 depth +
 ' moves and explain its idea.',
 '7. Do not claim to know what the players were thinking. If you are not sure about something, leave it out.',

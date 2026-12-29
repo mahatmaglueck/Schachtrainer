@@ -12,6 +12,7 @@ function setMode(m, keepSide, practice) {
       OTRAIN.solved = new Set();
       OTRAIN.hinted = new Set();
       OTRAIN.mistakes = {};
+      OTRAIN.frei = null;
     }
   }
   openingHints = 0;
@@ -30,7 +31,7 @@ function setMode(m, keepSide, practice) {
   errs = 0;
   pendingPromo = null;
   msg('');
-  $('trace').textContent = '';
+  trace('');
   $('promo').classList.add('hide');
   $('confirm').classList.add('hide');
   $('mode')
@@ -159,11 +160,11 @@ function drillFalsch(von, nach) {
   // Auch derselbe Fehler gleich noch einmal ist zu hören.
   VLB.seen = { ...VLB.seen, coach: '' };
 }
-const myDrill = () => mode == 'drill' && ply < olLimit() && (ply % 2 == 0) == (side == 'w');
+const myDrill = () => mode == 'drill' && ply < olEnde() && (ply % 2 == 0) == (side == 'w');
 function autoDrill() {
   if (mode != 'drill') return;
   const o = olActive(),
-    end = olLimit();
+    end = olEnde();
   if (ply < end && !myDrill()) {
     ply++;
     draw();

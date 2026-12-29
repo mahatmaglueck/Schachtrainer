@@ -174,7 +174,7 @@ async function soShareOpen() {
       return;
     }
     const known = puzzle ? (isBook(i) ? GV.op.line.uci.slice(i) : GV.an[i]?.pv) : GV.an[i]?.pv;
-    w.querySelector('.ced-b').textContent = trRaw('Stockfish analysiert …');
+    w.querySelector('.ced-b').textContent = trRaw('Partie wird ausgewertet …');
     const e = known?.length ? GV.an[i] : await evalPos(fen, 1500);
     const pv = known?.length ? known : e.pv || [];
     const sol = pv.slice(0, puzzle && isBook(i) ? 1 : e.mate > 0 && e.mate <= 3 ? 2 * e.mate - 1 : 1);

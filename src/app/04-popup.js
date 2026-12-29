@@ -154,9 +154,10 @@ function pop() {
     cur = mode == 'play' && game ? Math.min(game.history().length, n) : ply;
   $('otitle').textContent = trRaw(line.name);
   if (lesson) {
-    const progress = mode === 'learn' ? Math.floor((ply + (side === 'w' ? 1 : 0)) / 2) : lesson.solved.size;
-    $('oprog').style.width = (100 * progress) / lesson.count + '%';
-    $('oprogtx').textContent = progress + '/' + lesson.count;
+    const progress = mode === 'learn' ? Math.floor((ply + (side === 'w' ? 1 : 0)) / 2) : lesson.solved.size,
+      ziel = progress > lesson.count ? lesson.frei?.bis || lesson.count : lesson.count;
+    $('oprog').style.width = (100 * progress) / ziel + '%';
+    $('oprogtx').textContent = progress + '/' + ziel;
     if (mode === 'drill') return;
   } else {
     $('oprog').style.width = (n ? (cur / n) * 100 : 0) + '%';

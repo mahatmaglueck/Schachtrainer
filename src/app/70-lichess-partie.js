@@ -423,7 +423,7 @@ const lgLeft = c => Math.max(0, LG.t[c] - (lgRun() === c ? performance.now() - L
 const lgOpp = () => (LG.me === 'w' ? 'b' : 'w');
 const lgWho = c => {
   const p = LG.full?.[c === 'w' ? 'white' : 'black'];
-  return p?.name || (p?.aiLevel ? 'Stockfish' : '?');
+  return p?.name || (p?.aiLevel ? 'Computer' : '?');
 };
 /* Uhren am Brett: oben der Gegner, unten du. Die laufende ist golden. Dieselbe Leiste trägt auch das Endspiel mit Uhr (62-zeitendspiel.js). */
 const uhrHTML = (c, name, mehr = '') =>

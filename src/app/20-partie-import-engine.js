@@ -511,11 +511,7 @@ async function analyse(force) {
     'Analyse',
     `fertig · ${src} · Ø Tiefe ${depth} · ${unsure} unsichere Bewertungen · ${Math.round((performance.now() - t0) / 1000)} s`,
   );
-  if (/eingebaut/.test(src))
-    msg(
-      'Stockfish war nicht verfügbar – Analyse mit der eingebauten Engine (eingeschränkt). Ergebnisse sind als unsicher markiert.',
-      'bad',
-    );
+  if (/eingebaut/.test(src)) msg('Die Partie wurde nur kurz geprüft. Unsichere Ergebnisse sind markiert.', 'bad');
   gRender();
   if (!/eingebaut/.test(src)) msg('');
   if (window.__SERVER) srvAfterAnalysis();

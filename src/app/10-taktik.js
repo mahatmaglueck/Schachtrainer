@@ -89,13 +89,13 @@ function renderTac() {
   let h = '';
   if (!window.__SERVER) {
     h =
-      '<p class="hint">Taktik-Aufgaben gibt es auf deinem Server: dort lädt die App die freie Puzzle-Datenbank von Lichess.</p>';
+      '<p class="hint">Taktik-Aufgaben gibt es in deiner Nextcloud. Dort lädt die App die freie Sammlung von Lichess.</p>';
   } else if (!I) {
-    h = '<p class="hint">Taktik-Server nicht erreichbar.</p>';
+    h = '<p class="hint">Die Taktik-Aufgaben sind gerade nicht erreichbar.</p>';
   } else {
     if (!I.count) {
       h +=
-        `<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
+        `<p>Noch keine Aufgaben da. Die freie Sammlung von Lichess (ca. 250 MB) wird einmal geladen. Behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
         (I.job.running
           ? `<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`
           : I.job.error
@@ -174,7 +174,7 @@ async function tacNext() {
     if (!x) {
       TC.p = null;
       TC.state = o.list.length ? 'ownDone' : 'ownEmpty';
-      TC.msg = o.list.length ? T('own.done', { n: o.list.length }) : T('own.empty');
+      TC.msg = o.list.length ? T('own.done') + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
       draw();
       return;
     }
@@ -495,7 +495,7 @@ function tacCard() {
   $('otrack').innerHTML = '';
   let lb = 'Taktik',
     tx = TC.msg || '';
-  if (TC.state == 'off') tx = 'Taktik-Aufgaben gibt es auf deinem Server.';
+  if (TC.state == 'off') tx = 'Taktik-Aufgaben gibt es in deiner Nextcloud.';
   if (p && (TC.state == 'solved' || TC.state == 'show' || TC.theme))
     lb = (p.themes_de || []).slice(0, 3).join(' · ') || 'Taktik';
   if (p?.own) lb = TC.done ? T('own.compare') : T('own.goal');
@@ -543,7 +543,9 @@ function tacCard() {
         ? stT(['Erneut versuchen', 'Try again'])
         : TC.state === 'ownEmpty'
           ? stT(['Meine Partien', 'My games'])
-          : T('train.back');
+          : TDL.run
+            ? trainingEnd().t
+            : T('train.back');
     if (hjMis('own')?.k === 'hoe1') {
       extRow(T('learn.examples'), action, 'a');
       if (TC.state === 'off') $('prepb').classList.add('hide');
@@ -922,6 +924,7 @@ async function tacDone(ok, from) {
       TC.msg += '<br>' + esc(T('lp.aims', { s: t, a, b }));
     }
     draw();
+    if (TDL.due) trainingResult();
     return;
   }
   tacRecord(ok, from);
@@ -1042,6 +1045,7 @@ async function tacDone(ok, from) {
   }
   draw();
   tacStatus();
+  if (TDL.due) trainingResult();
 }
 function tacA() {
   if (TC.own && ['off', 'ownError', 'ownEmpty', 'ownDone'].includes(TC.state) && hjMis('own')?.k === 'hoe1')
@@ -1117,8 +1121,10 @@ function tacA() {
 // Steht „Nächste Aufgabe“ in der Zugleiste unter dem Brett?
 // Womit der Hauptknopf nach der letzten Karte oder der letzten Aufgabe des Plans weitergeht, sonst null
 function tacEnd() {
-  const c = TC.p?.lp,
-    on = trainingOn();
+  const c = TC.p?.lp;
+  // Mitten in einer Gruppe aus „Wiederholen“ geht es mit ihrer nächsten Stellung weiter.
+  if (TDL.due && (TC.own || (c && c.number < c.total))) return null;
+  const on = trainingOn();
   if (on || !c) return on;
   if (c.free && lpFreeRound?.way) return null;
   if (c.free || c.rule != null ? !(c.number < c.total) : tdPlan().P.tasks.find(t => t.action === 'lp')?.done)
@@ -1341,17 +1347,18 @@ function tacB() {
     if (c.capture) {
       if (!TC.done) return goTab('train');
       if (c.number < c.total) return lessonCapture(c.number);
+      if (TDL.run) return trainingEnd().go();
       if (c.mixed) return trainingLaunch({ action: 'study', go: () => studyStart('open') });
       return goTab('train');
     }
     if (c.strategy && TC.done && c.number < c.total && strategyStart(c.number + 1, c.total, c.skip)) return;
-    if (c.privateCard) return goTab('train');
+    if (c.privateCard) return TDL.run ? trainingEnd().go() : goTab('train');
     if (TC.p.lp.free && lpFreeRound?.way && TC.done) return wayNext();
     if (TC.p.lp.free && lpFreeRound && TC.done) {
       if (TC.state !== 'show') lpFreeRound.solved++;
       if (lpFreeRound.solved < lpFreeRound.target) return lpLaunch(lpFreeRound);
     }
-    if (TC.p.lp.free || TC.p.lp.rule != null) return trainingHome().go();
+    if (TC.p.lp.free || TC.p.lp.rule != null) return (TC.done ? trainingEnd() : trainingHome()).go();
     const task = tdPlan().tasks.find(t => t.action === 'lp');
     // Nach der Lernprobe steht der Plan auf „Heute“.
     if (TC.done && c.probe && task?.done) return goTab('heute');
@@ -1360,8 +1367,8 @@ function tacB() {
   }
   if (epRun?.done) return epBack();
   if (TC.own && TC.state === 'ownEmpty') return goPartien();
-  if (TC.own && TC.state === 'ownDone') return TC.own.plan ? trainingEnd().go() : goTab('train');
-  const on = TC.done && trainingOn();
+  if (TC.own && TC.state === 'ownDone') return TDL.run ? trainingEnd().go() : goTab('train');
+  const on = TC.done && tacEnd();
   if (on) return on.go();
   // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.
   tacNext();

@@ -8,6 +8,7 @@ const TDL = {
   open: null,
   run: false,
   task: null,
+  due: null, // Gruppen aus „Wiederholen“, die in diesem Durchgang schon dran waren, mit ihrer Restzahl (trainingDue)
   items: new Map(),
   acts: new Map(),
   y: 0,
@@ -19,6 +20,7 @@ const TDL = {
 // Aus „Heute“ gestartet: Der Rückweg am Brett führt wieder hierher (trainingBar).
 function tdRun(go) {
   TDL.run = true;
+  TDL.due = null;
   go();
 }
 
@@ -476,13 +478,15 @@ function tdFaellig(tasks) {
     pic: 'gew1',
     t: T('train.repeat'),
     r: T(n === 1 ? 'again.due1' : 'again.due', { n }),
+    n,
+    alle,
     p: alle
       .slice(0, TD_FAELLIG)
       .map(x => tdKurz(x.t))
       .join(' · '),
     acts: alle
       .slice(0, TD_FAELLIG)
-      .map(x => ({ t: x.t, r: x.k || x.r, art: x.art, go: () => tdRun(() => trainingLaunch({ go: x.go })) })),
+      .map(x => ({ t: x.t, r: x.k || x.r, art: x.art, go: () => tdRun(() => trainingDueGo(x)) })),
   };
 }
 

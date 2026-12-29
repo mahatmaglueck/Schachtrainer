@@ -228,19 +228,45 @@ function trainingHome() {
 // Auf „Heute“ begonnen und erledigt: Der Hauptknopf führt zur nächsten Übung des Tages.
 // Partie und Reise bekommen ihren eigenen Start auf „Heute“, ebenso das Ende des Plans und die Lernprobe.
 function trainingOn() {
-  if (!TDL.run || !TDL.task) return null;
+  if (!TDL.run) return null;
+  if (TDL.due) return trainingDue() || trainingHome();
+  if (!TDL.task) return null;
   const { P, tasks } = tdPlan(),
     own = P.tasks.find(t => t.id === TDL.task);
   if (!own?.done) return null;
   const next = own.probe ? null : tasks.find(t => !t.done);
-  return next && ['opening', 'tac', 'end', 'study', 'lp', 'again', 'own'].includes(next.action)
+  return next && TR_PLAN.includes(next.action)
     ? { t: T('train.next'), go: () => trainingLaunch(next) }
-    : trainingHome();
+    : (!next && !own.probe && trainingDue()) || trainingHome();
+}
+/* „Wiederholen“ auf „Heute“ besteht aus mehreren Gruppen. Nach jeder geht es mit der nächsten weiter, bis nichts mehr fällig ist
+   (Wunsch von René, 28.12.2026). Dieselbe Gruppe kommt nur wieder, wenn darin etwas geschafft wurde. Sonst liefe eine Eröffnung,
+   die noch nicht sitzt, im Kreis. Danach folgt, was im Tagesplan noch offen ist. */
+const TR_PLAN = ['opening', 'tac', 'end', 'study', 'lp', 'again', 'own'];
+function trainingDueRest() {
+  return tdFaellig(tdPlan().tasks)?.alle.filter(x => !(TDL.due?.[x.id] <= (x.n || 1))) || [];
+}
+function trainingDue() {
+  const x = trainingDueRest()[0];
+  if (x) return { t: T('train.on', { t: tdKurz(x.t) }), go: () => trainingDueGo(x) };
+  const next = TDL.due && tdPlan().tasks.find(t => !t.done);
+  return next && TR_PLAN.includes(next.action) ? { t: T('train.next'), go: () => trainingLaunch(next) } : null;
+}
+function trainingDueGo(x) {
+  const due = { ...TDL.due, [x.id]: x.n || 1 };
+  trainingLaunch({ go: x.go });
+  TDL.due = due;
+}
+// Wie viel heute noch zu wiederholen ist, in einem Satz
+function trainingLeft() {
+  const n = trainingDueRest().reduce((sum, x) => sum + (x.n || 1), 0);
+  return T(n > 1 ? 'train.left' : n ? 'train.left1' : 'train.alldue', { n });
 }
 const trainingEnd = () => trainingOn() || trainingHome();
 function trainingLaunch(item) {
   HJ.train = null;
   TDL.task = (!item.done && item.id) || null;
+  if (item.id) TDL.due = null;
   hjBackHide();
   trainingPending = ['opening', 'tac', 'end', 'study', 'lp'].includes(item.action) ? tdMethod() : null;
   try {
@@ -314,6 +340,10 @@ function trainingBar(v) {
   bdHead(back);
 }
 function trainingResult() {
+  if (TDL.run && TDL.due && LVIEWS.includes(view)) {
+    $('trainingLabel').textContent = trainingLeft();
+    return;
+  }
   if (!trainingCurrent) return;
   const { tasks } = tdPlan(),
     current = tasks.find(t => t.id === trainingCurrent);
@@ -411,7 +441,13 @@ function trRepeats(alle) {
         go: () =>
           lqOpen(k, {
             back: T(view === 'heute' ? 'tab.today' : 'tab.train'),
-            done: () => (view === 'heute' ? tdListPaint() : trRepaint()),
+            // Beantwortet geht es mit dem Nächsten weiter. Der Pfeil zurück hört auf.
+            done: () =>
+              TDL.run && TDL.due
+                ? (lqDue(k) ? trainingHome() : trainingEnd()).go()
+                : view === 'heute'
+                  ? tdListPaint()
+                  : trRepaint(),
           }),
       });
   for (const e of ENDG)
