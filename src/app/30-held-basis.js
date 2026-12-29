@@ -302,6 +302,7 @@ const HJ_SUM = [
   'pro',
   'pro0',
   'wc',
+  'zh',
 ];
 function hjTake(r, sent) {
   const m = r?.merged;
@@ -961,6 +962,7 @@ function hjGameEnd() {
   let e = null;
   try {
     e = hjEloGame();
+    if (e) zhMessen();
   } catch (x) {}
   try {
     hjEnd();

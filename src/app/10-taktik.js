@@ -676,6 +676,9 @@ function tacTap(n) {
   if (TC.probe) return probeTap(n);
   if (TC.state != 'try' || TC.busy) return;
   if (strategyField()) return strategySquare(n);
+  // Neue Zughilfe-Stufe: einmal sagen, sobald man eine Figur nimmt und in der Blase noch nichts steht.
+  const neu = tacFree() && !TC.msg && !TC.tipp && TC.g.get(n)?.color === TC.g.turn() ? zhAnsage() : '';
+  if (neu) TC.msg = esc(neu);
   const r = extSel(n);
   if (!r) return;
   tacAttempt(r);

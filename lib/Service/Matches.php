@@ -7,6 +7,7 @@ namespace OCA\Schachtrainer\Service;
 use OCA\Schachtrainer\AppInfo\Application;
 use OCP\Collaboration\Reference\IReferenceManager;
 use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IConfig;
 use OCP\IDBConnection;
 use OCP\IURLGenerator;
 use OCP\IUserManager;
@@ -31,6 +32,7 @@ class Matches {
 		private IURLGenerator $urls,
 		private IReferenceManager $refs,
 		private PgnSync $pgnSync,
+		private IConfig $config,
 	) {
 	}
 
@@ -99,8 +101,14 @@ class Matches {
 			'live' => Broadcast::summary($m),
 			'uci' => $mv, 'fen' => $m['fen'] ?: self::START, 'status' => $m['status'],
 			'result' => $m['result'], 'reason' => $m['reason'], 'myTurn' => $m['status'] === 'active' && $this->toMove($m) === $uid,
-			'updated' => (int)$m['updated'], 'link' => $this->link((int)$m['id']),
+			'updated' => (int)$m['updated'], 'link' => $this->link((int)$m['id']), 'zh' => (int)($m['zh'] ?? 0),
 		];
+	}
+
+	/** Zughilfe im Duell: die niedrigere Stufe von beiden. Sie steht beim Start fest. */
+	private function zughilfe(string $a, string $b): int {
+		$hero = fn (string $uid): string => $this->config->getUserValue($uid, Application::APP_ID, 'hero', '{}');
+		return Zughilfe::duell($hero($a), $hero($b));
 	}
 
 	public function listFor(string $uid): array {
@@ -140,6 +148,7 @@ class Matches {
 			'status' => $qb->createNamedParameter($open ? 'open' : 'active'),
 			'created' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
 			'updated' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
+			'zh' => $qb->createNamedParameter($open ? 0 : $this->zughilfe($uid, $opp), IQueryBuilder::PARAM_INT),
 		])->executeStatement();
 		$id = $qb->getLastInsertId();
 		if (!$open) {
@@ -162,6 +171,7 @@ class Matches {
 		$qb->update('st_matches')
 			->set($seat, $qb->createNamedParameter($uid))
 			->set('status', $qb->createNamedParameter('active'))
+			->set('zh', $qb->createNamedParameter($this->zughilfe((string)$m['created_by'], $uid), IQueryBuilder::PARAM_INT))
 			->set('updated', $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter((int)$m['id'], IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter('open')))

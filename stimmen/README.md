@@ -8,7 +8,7 @@ Alles Gesprochene, ein Ordner je Sprache, jeder gleich aufgebaut. **Stimmen** si
 
 | Sprache | Vorlesen | Am Brett |
 |---|---|---|
-| [Deutsch](de/README.md) | 287 von 287 | 4263 von 6043 |
+| [Deutsch](de/README.md) | 287 von 287 | 4263 von 6063 |
 | [Englisch](en/README.md) | 278 von 278 | 1916 von 6034 |
 | [Spanisch](es/README.md) | 277 von 278 | 1918 von 6039 |
 | [Französisch](fr/README.md) | 277 von 278 | 1918 von 6039 |

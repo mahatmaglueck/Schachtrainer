@@ -426,11 +426,13 @@ function cgKbd(el) {
     cgSayKbd(el);
   });
   el.addEventListener('blur', () => {
-    el.__kbOn = 0;
+    el.__kbOn = el.__kbTaste = 0;
     cgKbdDraw(el);
   });
   el.addEventListener('keydown', e => {
     if (e.target !== el) return;
+    el.__kbTaste = 1;
+    el.classList.remove('zhAus');
     const k = el.__kbSq || 'e2',
       fl = el.__cgFlip;
     const d = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
@@ -573,6 +575,7 @@ function cgRender(el, o) {
   el.__cgFlip = !!o.flip;
   el.__cgFen = place;
   el.__cgLast = null;
+  zhBrett(el, o);
   if (el.__kbOn)
     try {
       cgKbdDraw(el);
@@ -747,7 +750,8 @@ function botLook(g, duration) {
   touch.setAttribute('aria-hidden', 'true');
   piece.append(touch);
   const squares = new Set(moves.filter(m => m.from === from).map(m => m.to));
-  for (const sq of squares) {
+  // Die Felder des Gegners sind dieselbe Hilfe wie die eigenen.
+  for (const sq of zhStufe() ? [] : squares) {
     const el = document.createElement('span'),
       x = sq.charCodeAt(0) - 97,
       y = 8 - Number(sq[1]);

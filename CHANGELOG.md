@@ -16,6 +16,7 @@
 - **Post von Freunden steht sofort auf „Heute“**: Rätsel, Einladungen und Züge siehst du vom ersten Tag an. Die Benachrichtigung öffnet das Rätsel gleich.
 - **Eigene Gegner vom ersten Tag an**: Anlegen und Nachbauen ist auch unter „Spielen“ nicht mehr gesperrt.
 - **Alle Weltmeister auf einen Blick**: Unter „Trainieren“ gibt es eine neue Kachel mit allen 23.
+- **Das Brett traut dir mehr zu**: Mit steigender Elo kommen die Punkte für mögliche Züge erst später und ab 1200 gar nicht mehr. Gewechselt wird erst nach drei Partien, der Trainer sagt es einmal. In Partien gegen Freunde sehen beide gleich viel. Unter **Einstellungen → Schachtrainer** kannst du die Zughilfe immer an- oder ausschalten.
 - **Schnell wechseln ohne Fehlermeldung**: Wer eine Aufgabe verlässt, während der Gegner noch zieht, landet nicht mehr bei einem Fehler.
 - **„Ziehen | Erklären“ steht in der Mitte** und springt nicht mehr, wenn der goldene Knopf dazukommt.
 

@@ -36,6 +36,15 @@ style('schachtrainer', ['look', 'settings']);
 		<span class="settings-hint">Trainer, denen du in der Heldenreise noch nicht begegnet bist, übernehmen erst, wenn du sie freigeschaltet hast.</span>
 	</p>
 	<p>
+		<label for="stp-zughilfe">Zughilfe am Brett</label><br>
+		<select id="stp-zughilfe" data-k="zughilfe">
+			<?php foreach (['auto' => 'Passt sich an', 'an' => 'Immer an', 'aus' => 'Immer aus'] as $k => $v) { ?>
+				<option value="<?php p($k); ?>" <?php if ((string)($ui['zughilfe'] ?? 'auto') === $k) { print_unescaped('selected'); } ?>><?php p($v); ?></option>
+			<?php } ?>
+		</select><br>
+		<span class="settings-hint">Punkte zeigen, wohin eine Figur ziehen kann. Je stärker du wirst, desto weniger davon. In Partien gegen Freunde sehen beide gleich viel.</span>
+	</p>
+	<p>
 		<input id="stp-solve" type="checkbox" class="checkbox" data-k="solve" <?php if ($on('solve', '0')) { print_unescaped('checked'); } ?>>
 		<label for="stp-solve">Lösen-Modus in der Partie-Analyse</label><br>
 		<span class="settings-hint">Bei deinen Fehlern zeigt die Analyse nicht sofort den besseren Zug, sondern lässt dich ihn erst selbst suchen.</span>

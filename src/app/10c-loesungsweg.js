@@ -154,7 +154,8 @@ function tippGrund(r) {
 function tippMiss(r) {
   TC.help = true;
   const grund = tippGrund(r);
-  TC.msg = esc(grund) + '<br>' + tippWeiter();
+  // In der höchsten Stufe kommt der nächste Hinweis nur auf „Tipp“.
+  TC.msg = esc(grund) + (zhStufe() === 3 ? '' : '<br>' + tippWeiter());
   draw();
   boardNo($('board'), r.u.slice(2, 4));
   // Das Trainerbild läge sonst auf dem Pfeil der Antwort.

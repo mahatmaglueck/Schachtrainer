@@ -865,6 +865,7 @@ function tdKopfHTML(tasks, first) {
 function tdRender() {
   const el = $('today');
   if (!el || !HJ.s || !['heute', 'training'].includes(view)) return;
+  if (HJ.synced) zhMessen();
   // Dieselbe Fläche dient auch Trainieren. Eine offene Karte öffnet tdListPaint bei Bedarf wieder.
   el.classList.remove('tdOpen');
   JourneyAtlas.unmount();

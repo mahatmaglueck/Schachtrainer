@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("c8ca904969");
+mehrPasst("091acc785a");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -1771,6 +1771,8 @@ function tacTap(n) {
 if (TC.probe) return probeTap(n);
 if (TC.state != 'try' || TC.busy) return;
 if (strategyField()) return strategySquare(n);
+const neu = tacFree() && !TC.msg && !TC.tipp && TC.g.get(n)?.color === TC.g.turn() ? zhAnsage() : '';
+if (neu) TC.msg = esc(neu);
 const r = extSel(n);
 if (!r) return;
 tacAttempt(r);
@@ -2684,7 +2686,7 @@ return T(TC.p?.own?.mine === r.u ? 'tipp.game' : 'tipp.no', { m });
 function tippMiss(r) {
 TC.help = true;
 const grund = tippGrund(r);
-TC.msg = esc(grund) + '<br>' + tippWeiter();
+TC.msg = esc(grund) + (zhStufe() === 3 ? '' : '<br>' + tippWeiter());
 draw();
 boardNo($('board'), r.u.slice(2, 4));
 if (TC.reply) return cofCancel();
@@ -4629,7 +4631,11 @@ return;
 const p = game.get(n);
 if (p && p.color == side) {
 sel = sel == n ? null : n;
-if (sel) lotteZug(p.type);
+if (sel) {
+lotteZug(p.type);
+const neu = zhAnsage();
+if (neu) coachOn() ? coSay(neu) : hjToast(coach().n, neu);
+}
 draw();
 return;
 }

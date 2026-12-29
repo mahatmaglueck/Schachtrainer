@@ -74,6 +74,10 @@
 	$('stp-zen').labels[0].textContent = T('menu.zen')
 	$('stp-sound').labels[0].textContent = T('sound.board')
 	$('stp-lookt').textContent = T('look.title')
+	const hilfe = $('stp-zughilfe')
+	hilfe.labels[0].textContent = T('zh.set')
+	for (const o of hilfe.options) o.textContent = T('zh.' + o.value)
+	hilfe.parentElement.querySelector('.settings-hint').textContent = T('zh.about')
 	// Hilfe in zwei Stufen: erst nachlesen, dann fragen. Die häufigen Fragen gibt es auf Deutsch und Englisch.
 	const help = $('stp-help')
 	help.querySelector('h3').textContent = T('help.title')

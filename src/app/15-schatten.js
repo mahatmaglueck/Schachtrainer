@@ -563,7 +563,11 @@ function playTap(n) {
   const p = game.get(n);
   if (p && p.color == side) {
     sel = sel == n ? null : n;
-    if (sel) lotteZug(p.type);
+    if (sel) {
+      lotteZug(p.type);
+      const neu = zhAnsage();
+      if (neu) coachOn() ? coSay(neu) : hjToast(coach().n, neu);
+    }
     draw();
     return;
   }

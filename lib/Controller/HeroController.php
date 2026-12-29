@@ -205,6 +205,12 @@ class HeroController extends Controller {
 					}
 					$ui['fx'] = $v;
 					break;
+				case 'zughilfe':
+					if (!in_array($v, ['auto', 'an', 'aus'], true)) {
+						return new JSONResponse(['detail' => 'Ungültiger Wert'], 400);
+					}
+					$ui['zughilfe'] = $v;
+					break;
 				case 'pieces':
 					if (!in_array($v, ['geschnitzt', 'klar', 'bauernhain'], true)) {
 						return new JSONResponse(['detail' => 'Ungültiger Wert'], 400);

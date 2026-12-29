@@ -495,9 +495,9 @@ piece.fading {
 .board.cgb{display:block;position:relative;overflow:visible}.board.cgb>.cg-wrap{width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .cgb cg-board{background-color:var(--light);background-image:conic-gradient(var(--dark) 0 90deg,transparent 90deg 180deg,var(--dark) 180deg 270deg,transparent 270deg);background-size:25% 25%;border-radius:var(--r-s)}
 .cgb cg-board square.last-move{background-color:var(--b-last)}.cgb cg-board square.last-move:not(.oc){box-shadow:inset 0 0 0 2px var(--art-amber44a64)}.cgb cg-board square.selected{background-color:var(--b-sel)}
-.cgb cg-board square.move-dest:not(.oc)::after{content:'';position:absolute;inset:33%;border-radius:50%;background:var(--b-dest);pointer-events:none}
-.cgb cg-board square.move-dest:hover{background:color-mix(in srgb,var(--b-good) 25%,transparent)}
-.cgb cg-board square.oc.move-dest{background:radial-gradient(transparent 0%,transparent 79%,var(--b-dest) 80%)}
+.cgb:not(.zhAus) cg-board square.move-dest:not(.oc)::after{content:'';position:absolute;inset:33%;border-radius:50%;background:var(--b-dest);pointer-events:none}
+.cgb:not(.zhAus) cg-board square.move-dest:hover{background:color-mix(in srgb,var(--b-good) 25%,transparent)}
+.cgb:not(.zhAus) cg-board square.oc.move-dest{background:radial-gradient(transparent 0%,transparent 79%,var(--b-dest) 80%)}
 .cgb cg-board square.check{background:radial-gradient(ellipse at center,var(--art-red58) 0%,var(--art-red45b) 25%,var(--art-red33a0) 89%,var(--art-red31a0) 100%)}
 .cgb cg-board square.hint{box-shadow:inset 0 0 0 4px var(--b-hint);background:color-mix(in srgb,var(--b-hint) 14%,transparent)}.cgb cg-board square.err{background-color:var(--b-err)}
 /* Beide Achsen liegen im Rahmen. Spielfläche und Markierungen behalten dieselbe Bezugsfläche. */

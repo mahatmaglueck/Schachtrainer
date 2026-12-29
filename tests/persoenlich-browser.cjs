@@ -57,6 +57,9 @@ async function page(browser,out,width,theme,lang){
   const hilfe=await p.locator('#stp-help a').evaluateAll(L=>L.map(a=>[a.textContent,decodeURI(a.href).split('/Schachtrainer/')[1],a.target,a.rel,a.getBoundingClientRect().right<=innerWidth]))
   assert.deepEqual(hilfe,[[await T('help.faq'),'wiki/'+(lang==='de'?'Häufige-Fragen':'Frequently-asked-questions'),'_blank','noopener',true],[await T('help.ask'),'discussions/categories/q-a','_blank','noopener',true]],at)
   assert.deepEqual(await p.locator('#stp-help h3,#stp-help .settings-hint').allInnerTexts(),[await T('help.title'),await T('help.faq.about'),await T('help.ask.about')],at)
+  // Zughilfe: drei Möglichkeiten in der Sprache des Nutzers, sofort gespeichert
+  const zug=p.locator('#stp-zughilfe');assert.deepEqual(await zug.locator('option').allTextContents(),[await T('zh.auto'),await T('zh.an'),await T('zh.aus')],at);assert.equal(await p.locator('label[for=stp-zughilfe]').innerText(),await T('zh.set'))
+  await zug.selectOption('aus');assert.deepEqual(await puts(),[{zughilfe:'aus'}]);await zug.selectOption('auto');assert.deepEqual(await puts(),[{zughilfe:'auto'}])
   // Antippen des Bilds speichert sofort. Ohne eigene Wahl folgen die Stimmen den Tönen, danach nicht mehr.
   await p.locator('.stp-look').nth(2).locator('.mb').click();assert.deepEqual(await puts(),[{pieces:'bauernhain'}]);assert.equal(await p.locator('[name=stp-look]:checked').inputValue(),'bauernhain')
   const sound=p.locator('#stp-sound'),voices=p.locator('#stp-voices');assert.deepEqual([await sound.isChecked(),await voices.isChecked()],[true,true])

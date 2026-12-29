@@ -9388,6 +9388,18 @@ gustav: Schön gelöst! Und zuhören kannst du auch.
 [gustav-k2c7e1872]
 gustav: Halb so wild. So hätte es geklungen.
 
+[gustav-kc0e584ea]
+gustav: Das Brett zeigt die Felder jetzt wieder.
+
+[gustav-k0c9efb40]
+gustav: Erst selbst schauen: Die Punkte kommen ab jetzt etwas später.
+
+[gustav-k2224be7f]
+gustav: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
+
+[gustav-k18be2790]
+gustav: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
+
 [gustav-k8d930ef0]
 gustav: Turm ziehen
 
@@ -11902,6 +11914,18 @@ erna: Mit einem kleinen Schubs ging es doch wunderbar.
 
 [erna-kebb0b7bc]
 erna: Macht nichts, Kind. So wäre es gegangen.
+
+[erna-k9f495470]
+erna: Das Brett zeigt die Felder jetzt wieder.
+
+[erna-kec598a6a]
+erna: Erst selbst schauen: Die Punkte kommen ab jetzt etwas später.
+
+[erna-k1b2e0631]
+erna: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
+
+[erna-kabd347aa]
+erna: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
 
 [erna-kc076a51e]
 erna: Turm ziehen
@@ -14418,6 +14442,18 @@ theo: Gelöst, mit Tipp. Beim nächsten Mal erst selbst suchen.
 [theo-k46c5548e]
 theo: So geht es. Auf den ersten Zug kommt es an.
 
+[theo-kfeb767a2]
+theo: Das Brett zeigt die Felder jetzt wieder.
+
+[theo-k8f2ffc88]
+theo: Erst selbst schauen: Die Punkte kommen ab jetzt etwas später.
+
+[theo-ka06ae2a7]
+theo: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
+
+[theo-ka8db87f8]
+theo: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
+
 [theo-k07b11788]
 theo: Turm ziehen
 
@@ -16926,6 +16962,18 @@ fridolin: Gelöst. Einen Teil davon rechne ich mir selbst an.
 
 [fridolin-kdd34a267]
 fridolin: Bedauerlich. Die Lösung wäre diese gewesen.
+
+[fridolin-k52ab8c7d]
+fridolin: Das Brett zeigt die Felder jetzt wieder.
+
+[fridolin-k24b6cf5f]
+fridolin: Erst selbst schauen: Die Punkte kommen ab jetzt etwas später.
+
+[fridolin-k70645d68]
+fridolin: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
+
+[fridolin-k9a95fa3b]
+fridolin: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
 
 [fridolin-k203baff9]
 fridolin: Turm ziehen
@@ -19441,6 +19489,18 @@ irina: Gelöst, mit Hilfe. Im Turnier hilft niemand.
 
 [irina-kd11c80d5]
 irina: Nicht gefunden. Präg dir das Muster ein.
+
+[irina-k48a35415]
+irina: Das Brett zeigt die Felder jetzt wieder.
+
+[irina-kb54740a7]
+irina: Erst selbst schauen: Die Punkte kommen ab jetzt etwas später.
+
+[irina-k0bcdc1f0]
+irina: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
+
+[irina-k1937ef83]
+irina: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
 
 [irina-kb1330b91]
 irina: Turm ziehen

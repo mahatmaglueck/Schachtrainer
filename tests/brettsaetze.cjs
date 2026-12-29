@@ -113,6 +113,7 @@ function sammeln(){
    for(const k of ['end.misswin','end.missdraw','end.piece','end.show','end.best','learn.promoted','learn.held'])L(t0(k),k)
    for(const t of ['Matt – das ist mehr als Remis!','Matt!','Du bist matt.','Remis – gut verteidigt!','Patt! Der König hatte kein Feld mehr.','Remis – das reicht hier nicht.','Der Bauer ist durch.','Zu viele Züge gebraucht.'])L(t)
    for(const k of ['glatt','miss','tipp','zu'])L(T('fin.'+w+'.'+k))
+   for(let n=0;n<4;n++)L(T('zh.'+n))
    // Lernkarten: Thema, Frage, Erklärung und was dabei zu beachten ist
    for(const s of LP_SKILLS)L(T(s.label))
    for(let i=0;i<22;i++){L(T('lp.ask'+i),'~zug');L(T('lp.why'+i),'~zug');L(T('lp.mind',{t:T('lp.limit'+i)}),'~zug')}
