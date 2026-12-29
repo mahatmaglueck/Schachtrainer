@@ -59,8 +59,8 @@ async function einer(browser,out,width,height,lang){
    liste=[gut,falsch];await p.evaluate(()=>{HJ.s.mist=null});await oeffne();assert.deepEqual(await p.evaluate(()=>[TC.p.own.best,TC.sol[1],TC.p.own.line[0],TC.own.list.length]),['d1d4','d1d4','d1d4',1]);assert.deepEqual(gemeldet.map(x=>[x.game,x.ply,x.best,x.keep]),[[10,13,'g1f1',false],[9,11,'d1d4',true]].filter(x=>x[0]===10||x[0]===9));assert.ok(await p.evaluate(()=>Object.keys(mistState().nix).length===1))
    // „Lösung stimmt nicht?“ rechnet sofort noch einmal lange nach
    await zieh('d1d4');await p.waitForFunction(()=>TC.state==='solved');const vorher=gemeldet.length;await tippe(p.locator('#tacZweifel'));await p.waitForFunction(()=>!TC.busy);assert.equal(await sagt(),await T('zwei.ok',{m:await p.evaluate(()=>de('Rxd4'))}));assert.equal(gemeldet.length,vorher+1);await shot('zweifel')
-   // Eine falsche, die schon als geprüft galt, wird auf Nachfrage berichtigt
-   liste=[{...falsch,ok:1,line:'g1f1 d4d1'}];await p.evaluate(()=>{HJ.s.mist=null});await oeffne();for(let i=0;i<5;i++)await p.evaluate(()=>tacA());await p.waitForFunction(()=>TC.weg?.on);await tippe(p.locator('#tacZweifel'));await p.waitForFunction(()=>!TC.busy);assert.equal(await sagt(),await T('zwei.neu',{m:await p.evaluate(()=>de('Rxd4'))}));assert.equal(await p.evaluate(()=>TC.weg.line[0]),'d1d4')
+   // Eine falsche, die schon als geprüft galt, wird auf Nachfrage berichtigt. Eigene Stellung, denn die von oben ist aussortiert, und das kommt beim Speichern vom Server zurück.
+   liste=[{...falsch,pre:'g8h8',ok:1,line:'g1f1 d4d1'}];await p.evaluate(()=>{HJ.s.mist=null});await oeffne();for(let i=0;i<5;i++)await p.evaluate(()=>tacA());await p.waitForFunction(()=>TC.weg?.on);await tippe(p.locator('#tacZweifel'));await p.waitForFunction(()=>!TC.busy);assert.equal(await sagt(),await T('zwei.neu',{m:await p.evaluate(()=>de('Rxd4'))}));assert.equal(await p.evaluate(()=>TC.weg.line[0]),'d1d4')
   }
   assert.deepEqual(errors,[])
  }finally{await p.close()}
