@@ -441,7 +441,9 @@ async function checkOrientC(w){
  assert.equal(q(':is(#today,#trAllW) :is(details,select,[role=menu])'),null)
  for(const id of ['[data-td=lpStart]','[data-td=free-study]'])assert(q(id)&&!q(id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
  assert.equal(q('#today :is(#classTrip,#classImport,#classFile,.lpBudget,.vgbox)'),null)
- assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trRepeat','trGames','trTactics','trPhases','trRules'],'Unter „Alle Übungen“ steht das Fällige vorn')
+ // Ohne gewählten Gegner gibt es keine Vorgabepartien, sonst kämen sie als sechste Reihe dazu.
+ const gegner=run('SP.c');run("SP.c=null;trAll()")
+ assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trRepeat','trGames','trTactics','trPhases','trRules'],'Unter „Alle Übungen“ steht das Fällige vorn');run(`SP.c=${JSON.stringify(gegner)}`)
  assert.ok(q('.trAdvice [data-td=advice]')&&q('#trRepeat [data-td=study-retry]'))
  assert.equal(q('.trStart #lpProbe'),null,'Fälliges geht vor: Die Lernprobe steht bei den Lernkarten')
  q('#trRepeat [data-td=study-retry]').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
@@ -488,7 +490,7 @@ assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
  // 13 · Bilanz oder Wertungsvergleich am gewählten Gegner, sonst keine Behauptung; Fortsetzen hat Vorrang
  run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';SP.rec={};SP.gegen={};TV.rt={};setView('spiel')")
  assert.equal(q('#scur #sprec'),null,'ohne Daten keine Aussage')
- const cand=run('(spNext()?.c||spCand()).id'),cn=run('(spNext()?.c||spCand()).n'),key=run("(c=>c.bot?c.n+'-Bot':c.n)(spNext()?.c||spCand())")
+ const cand=run('spFrei().id'),cn=run('spFrei().n'),key=run("(c=>c.bot?c.n+'-Bot':c.n)(spFrei())")
  run(`SP.rec={[${JSON.stringify(key)}]:{w:2,d:1,l:3}};renderChars()`)
  if(run('!!spNext()'))assert.ok(!q('#scur #sprec'),'Unter dem Bild steht keine Bilanz');assert.ok(!q('#scur .spKr'),'Ohne gespeicherte Partien keine Kreise')
  run(`SP.gegen={[${JSON.stringify(key)}]:[{id:7,result:'1-0',my_color:'w',played_at:1},{id:8,result:'1-0',my_color:'b',played_at:1}]};renderChars()`)
@@ -1964,7 +1966,7 @@ async function checkPlaySide(w){
  run("MT.list=[];MT.err=true;mtRender()")
  assert.ok(q('#mtretry'))
  assert.ok(!q('#so-friends').textContent.includes(run("T('mt.none')")))
- run("pgClear();MT.list=null;MT.err=false;setView('coach')")
+ run("pgClear();MT.list=null;MT.err=false;SP.c='lotte';ls.set('ot-char','lotte');setView('coach')")
 }
 async function checkTacticTeachers(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)

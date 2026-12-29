@@ -1249,18 +1249,6 @@ const TAC_MOTIFS = [
   'endgame',
   'opening',
 ];
-const TAC_CARD = {
-  'skill.fork.knight': 'fork',
-  'skill.fork.other': 'fork',
-  'skill.pin.absolute': 'pin',
-  'skill.pin.relative': 'pin',
-  'skill.skewer.line': 'skewer',
-  'skill.attack.discovered': 'discoveredAttack',
-  'skill.attack.doublecheck': 'doubleCheck',
-  'skill.trap.piece': 'trappedPiece',
-  'skill.deflect.guard': 'deflection',
-  'skill.attract.target': 'attraction',
-};
 function tacMotif(p) {
   if (p?.lp) return TAC_CARD[LP_SKILLS[p.lp.id - 1]?.label] || '';
   const t = String(p?.themes || '').split(' '),

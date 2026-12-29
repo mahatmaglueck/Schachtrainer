@@ -485,6 +485,19 @@ function tdFaelligAlle(tasks) {
   return alle;
 }
 // Der kurze Name eines Themas („Gabel“ statt „Springergabel erkennen“), wo es einen gibt
+// Kurzer Name eines Kartenthemas. Steht hier vorn, weil „Heute“ ihn schon vor dem zweiten Teil braucht.
+const TAC_CARD = {
+  'skill.fork.knight': 'fork',
+  'skill.fork.other': 'fork',
+  'skill.pin.absolute': 'pin',
+  'skill.pin.relative': 'pin',
+  'skill.skewer.line': 'skewer',
+  'skill.attack.discovered': 'discoveredAttack',
+  'skill.attack.doublecheck': 'doubleCheck',
+  'skill.trap.piece': 'trappedPiece',
+  'skill.deflect.guard': 'deflection',
+  'skill.attract.target': 'attraction',
+};
 const lessonKurz = id => {
   const label = LP_SKILLS[id - 1].label,
     k = TAC_CARD[label] || { 8: 'hangingPiece', 9: 'mateIn1', 19: 'backRankMate', 20: 'mateIn2', 37: 'mateIn3' }[id];

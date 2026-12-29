@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'e84f895a70') return;
+if (bau === 'fff677a0c9') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -20991,6 +20991,18 @@ x => ends[x.id.slice(4)]?.day !== heute && !offen.some(t => t.action === 'end' &
 alle = [...reihen.map(l => l[0]).filter(Boolean), ...reihen.flatMap(l => l.slice(1))];
 return alle;
 }
+const TAC_CARD = {
+'skill.fork.knight': 'fork',
+'skill.fork.other': 'fork',
+'skill.pin.absolute': 'pin',
+'skill.pin.relative': 'pin',
+'skill.skewer.line': 'skewer',
+'skill.attack.discovered': 'discoveredAttack',
+'skill.attack.doublecheck': 'doubleCheck',
+'skill.trap.piece': 'trappedPiece',
+'skill.deflect.guard': 'deflection',
+'skill.attract.target': 'attraction',
+};
 const lessonKurz = id => {
 const label = LP_SKILLS[id - 1].label,
 k = TAC_CARD[label] || { 8: 'hangingPiece', 9: 'mateIn1', 19: 'backRankMate', 20: 'mateIn2', 37: 'mateIn3' }[id];
