@@ -348,7 +348,7 @@ async function capture(browser,width,height,theme){
      if(journey.querySelector('.mgreise,.mgtoggle,.mgcard'))problems.push('Alte Minispiel-Leiste')
      if(journey.querySelector('#hjAtlas')){
       const ids=g=>[...journey.querySelectorAll('#'+g+' [data-td]')].map(b=>b.dataset.td)
-      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
+      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrTrainer,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
       if(ids('jrSpecial').filter(x=>x==='ep-episode').length!==1||ids('jrSide').some(x=>!x.startsWith('mini-'))||ids('jrChapters').at(-1)!=='diary')problems.push('Sonderaufgaben falsch einsortiert')
       const minis=ids('jrSide').filter(x=>x.startsWith('mini-')).map(x=>x.slice(5))
       if(minis.join()!=='bauern,kuchen,baeren,koenig,lauf,kaefig,mauer,suche,wuerfel,meins,turm,herde,schafe,platz,reise,huegel,dame,zwei,jagd,tausch,frieden,wache,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
@@ -431,16 +431,7 @@ async function capture(browser,width,height,theme){
     if(document.querySelector('.prGrow')&&visible(document.querySelector('.prGrow'))&&document.querySelectorAll('#growWeek .trWeek>span').length!==7)problems.push('Trainingswoche unvollständig')
     if(visible(document.querySelector('#tvStats'))&&document.querySelectorAll('#prCard .trainingHero').length!==1)problems.push('Der Kalender steht nicht genau einmal im Verlauf')
     if(visible(pv)&&visible(dev))problems.push('Entwicklung neben Partienliste sichtbar')
-    const pan=document.querySelector('#hjAtlas .pan.down'),zoom=document.querySelector('#hjAtlas .zoom')
-    if(pan&&zoom&&visible(pan)&&visible(zoom)){
-     {
-      const edge=document.querySelector('#hjAtlas .mapScroll').getBoundingClientRect().bottom
-      const buttons=[...document.querySelectorAll('#hjAtlas .mapTools button')]
-      if(buttons.length!==8||buttons.some(el=>el.getBoundingClientRect().top<edge))problems.push('Steuerung verdeckt die Reisekarte')
-     }
-     const a=pan.getBoundingClientRect(),b=zoom.getBoundingClientRect()
-     if(a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom)problems.push('Kartensteuerung überlappt')
-    }
+    if(document.querySelector('#hjAtlas button:not(.stop)'))problems.push('Auf der Reisekarte liegt ein Knopf')
     return problems
    })
    if(tab==='entwicklung'){
@@ -544,8 +535,7 @@ async function capture(browser,width,height,theme){
      if(STUDY.id==='take'&&!STUDY.done&&$('prepa').textContent!==trRaw('Tipp'))return'Tipp fehlt'
      if(!!$('otext').textContent.trim()!==!!vis(co))return'Name des Mentors gehört genau dann ans Brett, wenn er etwas sagt';if(document.querySelectorAll('#board').length!==1)return'zweites Brett';
      if(two){const bd=$('board').getBoundingClientRect(),c=(vis(co)?co:$('olabel')).getBoundingClientRect(),pr=$('spKreise').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
-   if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
-     if([...document.querySelectorAll('#hjAtlas .directions button')].map(b=>b.dataset.a).join()!=='pan-left,pan-up,pan-down,pan-right')return'Richtungstasten nicht in Tastaturreihenfolge';
+   if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);
      const a=document.querySelector('#hjAtlas .stop.hero');if(!a)return'Held fehlt';{const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}
 return''});if(r)issues.push(r)}
    issues.push(...await zugang(page))
@@ -565,20 +555,10 @@ return''});if(r)issues.push(r)}
   }
   if(tab==='held'){
    try{
-    const center=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>(el.scrollLeft+el.clientWidth/2)/el.scrollWidth)
-    // Zoom gibt es in der ausgeklappten Karte, die Vergrößerung bleibt danach erhalten.
-    await page.locator('#hjAtlas [data-a=expand]').click();await page.locator('#hjAtlas [data-a=plus]').click();await page.locator('#hjAtlas [data-a=reduce]').click()
-    await page.locator('#hjAtlas .mapScroll').evaluate(el=>{el.scrollLeft=el.scrollWidth*.44-el.clientWidth/2})
-    const before=await center()
-    await page.locator('#hjAtlas [data-a=expand]').click()
-    if(Math.abs(await center()-before)>.01)failures.push([file,'Ausschnitt beim Aufklappen verschoben'])
-    await page.keyboard.press('Escape')
-    if(await page.evaluate(()=>document.activeElement?.dataset.a)!=='expand'||Math.abs(await center()-before)>.01)failures.push([file,'Rückkehr zur Karte fehlerhaft'])
-    // Tastatur, Maus und Geste verschieben dieselbe Karte
-    const sl=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>el.scrollLeft)
-    await page.locator('#hjAtlas .mapScroll').focus();let x0=await sl();await page.keyboard.press('ArrowLeft');await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Pfeiltaste verschiebt die Karte nicht'])
-    await page.locator('#hjAtlas [data-a=expand]').click();x0=await sl();await page.locator('#hjAtlas [data-a=pan-right]').click();await page.waitForTimeout(700);if(!(await sl()>x0))failures.push([file,'Richtungstaste verschiebt die Karte nicht']);await page.locator('#hjAtlas [data-a=reduce]').click()
-    {const b=await page.locator('#hjAtlas .mapScroll').boundingBox();x0=await sl();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+80,b.y+b.height/2,{steps:6});await page.mouse.up();await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Ziehen verschiebt die Karte nicht'])}
+    // Tastatur und Maus verschieben dieselbe Karte, danach steht wieder die Quest im Bild (ausführlich: tests/reisekarte-browser.cjs).
+    const sl=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>el.scrollLeft),zurueck=x=>page.waitForFunction(x=>Math.abs(document.querySelector('#hjAtlas .mapScroll').scrollLeft-x)<2,x,{timeout:5000}).catch(()=>failures.push([file,'Die Karte kommt nicht zurück']))
+    await page.locator('#hjAtlas .mapScroll').focus();const x0=await sl();await page.keyboard.press('ArrowLeft');await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Pfeiltaste verschiebt die Karte nicht']);await zurueck(x0)
+    {const b=await page.locator('#hjAtlas .mapScroll').boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+80,b.y+b.height/2,{steps:6});if(!(await sl()<x0))failures.push([file,'Ziehen verschiebt die Karte nicht']);await page.mouse.up();await zurueck(x0)}
    }catch(e){failures.push([file,e.message])}
   }
   if(tab==='erststart'){

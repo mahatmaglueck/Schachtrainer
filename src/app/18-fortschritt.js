@@ -471,12 +471,14 @@ function renderCoaches() {
               stErr(e);
             }
           if (view == 'heute' || view == 'training') tdRender();
+          if (view == 'held') hjRender();
         }),
     );
 }
-function openCoaches() {
+function openCoaches(id) {
   renderCoaches();
   personBox('coach', trRaw('Trainer wählen'), [$('cobody')], coUi);
+  $('colist').children[COACHES.findIndex(c => c.id === id)]?.scrollIntoView?.({ block: 'nearest' });
 }
 function closeCoaches() {
   if (personOpen('coach')) $('personw').__close();
@@ -494,7 +496,7 @@ $('coon').onchange = e => {
     draw();
   }
 };
-$('cochg').onclick = openCoaches;
+$('cochg').onclick = () => openCoaches();
 $('zcoach').onclick = () => {
   $('zmenu').classList.add('hide');
   openCoaches();

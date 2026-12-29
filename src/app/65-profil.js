@@ -1215,6 +1215,7 @@ function prBind(w, D, B) {
         stErr(e);
       }
       hjToast(stT(['Dein Trainer: ', 'Your coach: ']) + D.n);
+      if (view === 'held') hjRender();
       return;
     }
     if (k === 'play') {

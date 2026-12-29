@@ -30,8 +30,6 @@ const JourneyAtlas = (() => {
     visited = new Set(),
     here,
     pick,
-    zoom = 1,
-    expanded = false,
     selectedRoute = 'main';
   const $ = q => root.querySelector(q);
   const available = s => s.open;
@@ -71,9 +69,6 @@ const JourneyAtlas = (() => {
   Object.assign(paths, {
     lock: 'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
     snow: 'M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-.3L6 6M18 18l-2-3.7 4-.3M4 14l4 .3L6 18M18 6l-2 3.7 4 .3',
-    plus: 'M4 12h16M12 4v16',
-    minus: 'M4 12h16',
-    locate: 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 1v5m0 12v5M1 12h5m12 0h5M12 11v2',
   });
   const at = id => stations.find(s => s.id === id);
   const nextStops = id => stations.filter(s => s.from === id);
@@ -81,13 +76,7 @@ const JourneyAtlas = (() => {
     worldTop = Math.min(...regions.map(r => r.y));
   const worldWidth = Math.max(...regions.map(r => r.x + r.w)) - worldLeft;
   const worldHeight = Math.max(...regions.map(r => r.y + r.h)) - worldTop;
-  // Reihenfolge wie auf der Tastatur: links, oben, unten, rechts.
-  const panVectors = { left: [-1, 0, 'links'], up: [0, -1, 'oben'], down: [0, 1, 'unten'], right: [1, 0, 'rechts'] };
-  Object.assign(paths, {
-    pan: 'M4 12h16M13 5l7 7-7 7',
-    expand: 'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',
-    reduce: 'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6',
-  });
+  const pfeile = { ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowRight: [1, 0] };
   function visibleWindow() {
     // Eine Wiederholung öffnet die alte Etappe, ohne den eigentlichen Fortschritt zurückzusetzen.
     const recent = [...visited].reverse().filter(id => id !== here);
@@ -147,19 +136,7 @@ const JourneyAtlas = (() => {
           `<img draggable="false" class="world" alt="" data-ui="left top width height" style="--ui-left:${(100 * (r.x - worldLeft)) / worldWidth}%;--ui-top:${(100 * (r.y - worldTop)) / worldHeight}%;--ui-width:${(r.w / worldWidth) * 100}%;--ui-height:${(r.h / worldHeight) * 100}%" src="${esc(r.image)}">`,
       )
       .join('');
-    const arrows = Object.entries(panVectors)
-      .map(
-        ([dir, [x, y, label]]) =>
-          `<button aria-label="${tr('Nach ' + label)}" title="${tr('Nach ' + label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan', 22)}</button>`,
-      )
-      .join('');
-    const controls = [
-      ['minus', 'Verkleinern'],
-      ['plus', 'Vergrößern'],
-      ['locate', 'Zum Standort'],
-      [expanded ? 'reduce' : 'expand', expanded ? 'Karte verkleinern' : 'Karte ausklappen'],
-    ];
-    const map = `<div class="atlas ${expanded ? 'wide' : ''}">
+    const map = `<div class="atlas">
  <div class="landscape"><div class="mapScroll" tabindex="0" role="region" aria-label="${tr('Deine Reise')}"><div class="canvas">
  ${backgrounds}${hjLandscape(HJ.s, [worldLeft, worldTop, worldWidth, worldHeight].join(' '))}
  <svg class="paths" viewBox="${worldLeft} ${worldTop} ${worldWidth} ${worldHeight}" aria-hidden="true">${visible
@@ -167,9 +144,6 @@ const JourneyAtlas = (() => {
    .map(n => edge(n, recent.indexOf(n.from)))
    .join('')}</svg>
  ${visible.map(n => marker(n, recent.indexOf(n.id))).join('')}</div></div>
- <div class="mapTools"><div class="directions" role="group" aria-label="${tr('Karte verschieben')}">${arrows}</div>
- <div class="overview" aria-hidden="true" data-ui="aspect-ratio" style="--ui-aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div>
- <div class="zoom" role="group" aria-label="${tr('Kartenansicht')}">${controls.map(([i, label]) => `<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i, 20)}</button>`).join('')}</div></div>
  </div>
 `;
     // Wer auf einen offenen Ort tippt, landet direkt in seiner Geschichte. Nur ein verschlossener braucht eine Auskunft.
@@ -180,97 +154,114 @@ const JourneyAtlas = (() => {
   }
   let observer,
     drag,
+    finger = 0,
+    ruhe = null,
+    gleiten = 0,
+    umsehen = 0,
     suppressClick = false;
-  const clamp = (num, lo, hi) => Math.min(hi, Math.max(lo, num));
-  function updateArrows(event) {
-    // Scroll-Ereignisse können noch nach dem Wechsel von der Karte ans Brett eintreffen.
-    if (!root?.isConnected || (event && event.currentTarget !== $('.mapScroll'))) return;
-    const area = $('.mapScroll');
-    if (!area || !area.clientWidth) return;
-    const mx = area.scrollWidth - area.clientWidth,
-      my = area.scrollHeight - area.clientHeight;
-    const values = {
-      left: area.scrollLeft,
-      right: mx - area.scrollLeft,
-      up: area.scrollTop,
-      down: my - area.scrollTop,
-    };
-    for (const [key, n] of Object.entries(values)) $('.pan.' + key).disabled = n < 2;
-    const frame = $('.overview div');
-    Object.assign(frame.style, {
-      left: `${(100 * area.scrollLeft) / area.scrollWidth}%`,
-      top: `${(100 * area.scrollTop) / area.scrollHeight}%`,
-      width: `${(100 * area.clientWidth) / area.scrollWidth}%`,
-      height: `${(100 * area.clientHeight) / area.scrollHeight}%`,
-    });
+  const still = () => !hjMapMotion() || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Ausschnitt mit diesem Ort in der Mitte. Am Kartenrand so mittig, wie es geht.
+  function ausschnitt(area, s) {
+    const soll = (n, laenge, sicht) => Math.min(Math.max(0, n * laenge - sicht / 2), Math.max(0, laenge - sicht));
+    return [
+      soll((s.x - worldLeft) / worldWidth, area.scrollWidth, area.clientWidth),
+      soll((s.y - worldTop) / worldHeight, area.scrollHeight, area.clientHeight),
+    ];
   }
-  function sizeMap(reset = false, center) {
+  // Die Karte gehört zu der Quest, die dran ist. Nur wer mit der Tastatur auf einem Ort außerhalb steht, sieht diesen.
+  function zuhause(area) {
+    const [x, y] = ausschnitt(area, at(here)),
+      f = area.querySelector('.stop:focus-visible'),
+      mitte = [area.clientWidth / 2, area.clientHeight / 2];
+    return f && (Math.abs(f.offsetLeft - x - mitte[0]) > mitte[0] || Math.abs(f.offsetTop - y - mitte[1]) > mitte[1])
+      ? ausschnitt(area, at(f.dataset.a.slice(6)))
+      : [x, y];
+  }
+  function sizeMap() {
     const area = $('.mapScroll'),
       canvas = $('.canvas');
     if (!area || !area.clientWidth) return;
     const w = area.clientWidth,
       h = area.clientHeight;
-    const min = Math.max(w / worldWidth, h / worldHeight);
     const near = [...visibleWindow().showing].map(at);
-    const span = axis => Math.max(...near.map(n => n[axis])) - Math.min(...near.map(n => n[axis]));
+    const hoch = Math.max(...near.map(n => n.y)) - Math.min(...near.map(n => n.y));
     // Platz für Markierungen und die Schilder unter den Stationen lassen.
-    const top = w < 500 ? 44 : 54,
-      bottom = w < 500 ? 88 : 98;
-    const fitY = (h - top - bottom) / Math.max(1, span('y'));
-    const normal = Math.max(min, 0.62, Math.min(Math.max(w / 735, h / 570), fitY));
-    const max = Math.max(2.2, normal * 1.55);
-    const scale = clamp(normal * zoom, min, max);
-    zoom = scale / normal;
-    const target = at(pick);
-    function frame(axis, room, margin, end = margin) {
-      const coords = near.map(n => n[axis]);
-      const low = Math.min(...coords),
-        high = Math.max(...coords);
-      const first = high - (room / 2 - end) / scale,
-        last = low + (room / 2 - margin) / scale;
-      if (first <= last) return clamp(target[axis], first, last);
-      return target[axis];
-    }
-    const x = center
-      ? center.x
-      : reset
-        ? (frame('x', w, w < 500 ? 54 : 104) - worldLeft) / worldWidth
-        : (area.scrollLeft + w / 2) / canvas.offsetWidth;
-    const y = center
-      ? center.y
-      : reset
-        ? (frame('y', h, top, bottom) - worldTop) / worldHeight
-        : (area.scrollTop + h / 2) / canvas.offsetHeight;
+    const fitY = (h - (w < 500 ? 132 : 152)) / Math.max(1, hoch);
+    const scale = Math.max(w / worldWidth, h / worldHeight, 0.62, Math.min(Math.max(w / 735, h / 570), fitY));
     canvas.style.width = Math.ceil(worldWidth * scale) + 'px';
     canvas.style.height = Math.ceil(worldHeight * scale) + 'px';
-    area.classList.toggle('small', scale < 0.62);
-    area.scrollLeft = x * canvas.offsetWidth - w / 2;
-    area.scrollTop = y * canvas.offsetHeight - h / 2;
-    $('.zoom [data-a="plus"]').disabled = scale > max - 0.001;
-    $('.zoom [data-a="minus"]').disabled = scale < min + 0.001;
-    updateArrows();
+    [area.scrollLeft, area.scrollTop] = zuhause(area);
   }
-  function centerMap(center) {
+  function anhalten() {
+    clearTimeout(ruhe);
+    cancelAnimationFrame(gleiten);
+    gleiten = 0;
+  }
+  // Losgelassen gleitet die Karte zurück, wie an einem Gummiband. Wer sie anfasst, hält sie sofort wieder.
+  function zurueck() {
+    anhalten();
+    const area = root?.isConnected && $('.mapScroll');
+    if (!area || !area.clientWidth || drag || finger) return;
+    const [x, y] = zuhause(area),
+      x0 = area.scrollLeft,
+      y0 = area.scrollTop;
+    if (Math.hypot(x - x0, y - y0) < 2) return;
+    if (still()) {
+      area.scrollLeft = x;
+      area.scrollTop = y;
+      return;
+    }
+    const los = performance.now();
+    const schritt = jetzt => {
+      if (!area.isConnected) return;
+      const t = Math.min(1, Math.max(0, (jetzt - los) / 460)),
+        e = 1 - (1 - t) ** 3;
+      area.scrollLeft = x0 + (x - x0) * e;
+      area.scrollTop = y0 + (y - y0) * e;
+      gleiten = t < 1 ? requestAnimationFrame(schritt) : 0;
+    };
+    gleiten = requestAnimationFrame(schritt);
+  }
+  // Nach dem Loslassen rollt die Karte am Handy noch aus. Zurück geht es erst, wenn sie steht.
+  function bald() {
+    if (gleiten) return;
+    clearTimeout(ruhe);
+    ruhe = setTimeout(zurueck, Math.max(160, umsehen - Date.now()));
+  }
+  function centerMap() {
     if (observer) observer.disconnect();
+    anhalten();
     const area = $('.mapScroll');
     if (!area || !area.clientWidth) return;
-    sizeMap(true, center);
-    const expected = area;
+    sizeMap();
     let w = area.clientWidth,
       h = area.clientHeight;
     if (typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(() => {
-        if (!expected.isConnected || !root || $('.mapScroll') !== expected) return;
+        if (!area.isConnected || !root || $('.mapScroll') !== area) return;
         if (w === area.clientWidth && h === area.clientHeight) return;
         w = area.clientWidth;
         h = area.clientHeight;
-        sizeMap(true);
+        sizeMap();
       });
       observer.observe(area);
     }
-    area.addEventListener('scroll', updateArrows, { passive: true });
+    area.addEventListener('scroll', () => bald(), { passive: true });
+    area.addEventListener('wheel', anhalten, { passive: true });
+    const fokus = () => {
+      anhalten();
+      bald();
+    };
+    for (const t of ['focusin', 'focusout']) area.addEventListener(t, fokus);
+    const beruehrt = e => {
+      finger = e.touches.length;
+      if (finger) anhalten();
+      else bald();
+    };
+    for (const t of ['touchstart', 'touchend', 'touchcancel']) area.addEventListener(t, beruehrt, { passive: true });
     area.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      anhalten();
       drag = { x: e.clientX, y: e.clientY, l: area.scrollLeft, t: area.scrollTop };
       suppressClick = false;
     });
@@ -286,8 +277,10 @@ const JourneyAtlas = (() => {
       area.scrollTop = drag.t - dy;
     });
     const end = () => {
+      if (!drag) return;
       drag = null;
       area.classList.remove('dragging');
+      zurueck();
     };
     area.addEventListener('pointerup', end);
     area.addEventListener('pointercancel', end);
@@ -302,21 +295,9 @@ const JourneyAtlas = (() => {
       true,
     );
   }
-  function pan(dir, keyboard = false) {
-    const area = $('.mapScroll'),
-      v = panVectors[dir];
-    const offset = keyboard ? 0.17 : 0.48;
-    area.scrollBy({
-      left: area.clientWidth * v[0] * offset,
-      top: area.clientHeight * v[1] * offset,
-      behavior:
-        keyboard || !hjMapMotion() || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    });
-  }
-  // Nur die zuletzt sichtbaren Werte merken. Ein Neuzeichnen durch Zoom
-  // oder Auswahl darf verblasste Stationen nicht wieder aufleuchten lassen.
+  // Nur die zuletzt sichtbaren Werte merken. Ein Neuzeichnen durch eine Auswahl darf verblasste Stationen nicht wieder aufleuchten lassen.
   let lastDistances = new Map();
-  function paint(center) {
+  function paint() {
     root.innerHTML = markup();
     const next = new Map();
     for (const stop of root.querySelectorAll('.stop')) {
@@ -324,7 +305,7 @@ const JourneyAtlas = (() => {
         d = Number(stop.style.getPropertyValue('--distance'));
       const from = lastDistances.get(id) ?? d;
       next.set(id, d);
-      if (hjMapMotion() && d > from && stop.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (d > from && stop.animate && !still()) {
         stop.animate([{ opacity: 1 - 0.97 * from, filter: 'blur(' + 3.2 * from + 'px)' }, {}], {
           duration: 2800,
           easing: 'ease-in-out',
@@ -332,25 +313,9 @@ const JourneyAtlas = (() => {
       }
     }
     lastDistances = next;
-    centerMap(center);
-  }
-  function expandMap(wide) {
-    const area = $('.mapScroll');
-    const center =
-      area.clientWidth && area.clientHeight
-        ? {
-            x: (area.scrollLeft + area.clientWidth / 2) / area.scrollWidth,
-            y: (area.scrollTop + area.clientHeight / 2) / area.scrollHeight,
-          }
-        : null;
-    expanded = wide;
-    paint(center);
-    $('.zoom [data-a="' + (wide ? 'reduce' : 'expand') + '"]').focus({ preventScroll: true });
-    $('.landscape').scrollIntoView({ block: 'nearest' });
+    centerMap();
   }
   function mount() {
-    expanded = false;
-    zoom = 1;
     root = document.getElementById('hjAtlas');
     if (!root) return;
     root.classList.toggle('still', !hjMapMotion());
@@ -360,20 +325,6 @@ const JourneyAtlas = (() => {
       const b = e.target.closest('button[data-a]');
       if (!b) return;
       const a = b.dataset.a;
-      if (a.startsWith('pan-')) return pan(a.slice(4));
-      if (a === 'plus' || a === 'minus') {
-        zoom *= a === 'plus' ? 1.32 : 1 / 1.32;
-        sizeMap();
-        return;
-      }
-      if (a === 'expand' || a === 'reduce') return expandMap(a === 'expand');
-      if (a === 'locate') {
-        zoom = 1;
-        pick = here;
-        paint();
-        $('.stop.hero')?.focus({ preventScroll: true });
-        return;
-      }
       if (!a.startsWith('visit-')) return;
       const n = at(a.slice(6));
       if (!n) return;
@@ -403,30 +354,30 @@ const JourneyAtlas = (() => {
         /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
       )
         return;
-      if (e.key === 'Escape' && expanded && root.contains(e.target)) {
-        e.preventDefault();
-        expandMap(false);
-        return;
-      }
-      if (!root.contains(e.target) || !e.key.startsWith('Arrow')) return;
-      const dir = e.key.slice(5).toLowerCase();
-      if (panVectors[dir]) {
-        e.preventDefault();
-        e.stopPropagation();
-        pan(dir, true);
-      }
+      const v = root.contains(e.target) && pfeile[e.key],
+        area = v && $('.mapScroll');
+      if (!area) return;
+      e.preventDefault();
+      e.stopPropagation();
+      anhalten();
+      area.scrollLeft += area.clientWidth * v[0] * 0.17;
+      area.scrollTop += area.clientHeight * v[1] * 0.17;
+      // Zwischen zwei Tasten bleibt Zeit, sich umzusehen.
+      umsehen = Date.now() + 900;
+      bald();
     },
     true,
   );
   function unmount() {
     if (observer) observer.disconnect();
+    anhalten();
     if (root) {
-      $('.mapScroll')?.removeEventListener('scroll', updateArrows);
       root.onclick = null;
       root.remove();
     }
     root = null;
     drag = null;
+    finger = 0;
     suppressClick = false;
   }
   return { mount, unmount };

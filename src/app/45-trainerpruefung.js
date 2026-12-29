@@ -117,6 +117,8 @@ function exState() {
     if (!exDef(id)) return l0.apply(this, arguments);
     const E = exState(),
       r = l0.apply(this, arguments);
+    // Beginnt die Reise von vorn, bleibt jeder Trainer, den du schon hast.
+    if (r && HJ.s.ngp && E[id]) return false;
     if (r || !hjGateOn()) return r;
     return !E[id];
   };

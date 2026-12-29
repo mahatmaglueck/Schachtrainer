@@ -1,4 +1,4 @@
-/* „Reise“ im echten Browser: Karte, drei Reihen, Tagebuch als Kachel, Seiten statt Fenster, Rückwege vom Brett. */
+/* „Reise“ im echten Browser: Karte, vier Reihen, Tagebuch als Kachel, Seiten statt Fenster, Rückwege vom Brett. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
 module.exports=async function journey(browser,out){
@@ -23,8 +23,8 @@ module.exports=async function journey(browser,out){
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)},lang)
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
    await p.evaluate(()=>{HJ.s.elo=800;SP.c='vera'});await p.locator('#sw [data-v="held"]').click();await p.locator('#hjAtlas .stop.hero').waitFor();await p.waitForTimeout(150)
-   // 1 · Karte oben, drei Reihen darunter: Hauptgeschichte, Saison, Minispiele. Keine Kachel dazwischen, der Held selbst führt weiter.
-   assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrSpecial','jrSide'])
+   // 1 · Karte oben, vier Reihen darunter: Hauptgeschichte, Trainer (mehr: tests/reisetrainer-browser.cjs), Saison, Minispiele. Keine Kachel dazwischen, der Held selbst führt weiter.
+   assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrTrainer','jrSpecial','jrSide'])
    assert.deepEqual(await ids('jrChapters'),['ch-dorf','ch-bruecke','ch-festung','ch-gewitter','diary'],'Offene Kapitel, das nächste verschlossene, am Ende das Tagebuch')
    assert.deepEqual(await p.locator('#jrChapters .tdCard').evaluateAll(c=>c.map(x=>[x.classList.contains('done'),x.disabled])),[[true,false],[true,false],[false,false],[false,true],[false,false]])
    assert.deepEqual(await ids('jrSpecial'),['ep-episode','ev-neujahr','ev-winter','soon-quak','calendar'],'Alles auf Zeit steht in der Saison, am Ende der ganze Kalender')

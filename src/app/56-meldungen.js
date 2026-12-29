@@ -36,8 +36,7 @@ async function bellGo(g) {
       ?.scrollIntoView({ block: 'center' });
   } else if (g.startsWith('coach') && exDef(g.slice(5))) {
     goTab('trainer');
-    openCoaches();
-    $('colist').children[COACHES.findIndex(c => c.id === g.slice(5))]?.scrollIntoView?.({ block: 'nearest' });
+    openCoaches(g.slice(5));
   } else if (g.startsWith('goal') || g === 'pause') {
     bellPractice = bellPracticeItem(g === 'pause' ? g : g.slice(4));
     goTab('train');

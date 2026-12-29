@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.18 – 2026-12-29
+
+- **Die Reisekarte kommt ohne Knöpfe aus**: Sie ist immer gleich klein, und die Quest, die dran ist, steht in der Mitte. Du kannst dich mit Finger, Maus oder Tastatur umsehen. Lässt du los, gleitet die Karte von selbst zu deiner Quest zurück. Orte und Held bleiben antippbar.
+- **Trainer haben auf der Reise eine eigene Reihe**: Sie steht direkt unter der Hauptgeschichte. Wer schon da ist, lässt sich dort ansehen und wählen. Wer noch fehlt, zeigt seine Mission, zum Beispiel „Lies „Der Ruf““ oder „Trainerprüfung“, und ein Tipp führt gleich hin.
+- **Neue Reise, alte Freunde**: Beginnst du die Reise von vorn, bleiben alle Trainer, die du schon hast.
+
 ## 1.95.17 – 2026-12-29
 
 - **Aufgaben für die Gruppe**: Wer eine Gruppe leitet, gibt im Dozenten-Bereich Aufgaben auf: eine Partie mit Fragen, Taktik, Eröffnung, Endspiel, Lernkarte oder eine eigene Stellung. Vier Fragen, ein Knopf: was, wie viele, für wen, bis wann. Zur eigenen Stellung schlägt die App die Lösung vor.
