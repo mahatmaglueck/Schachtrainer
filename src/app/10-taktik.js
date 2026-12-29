@@ -248,7 +248,6 @@ async function tacNext() {
   TC.hintStage = 0;
   TC.tipp = 0;
   TC.weg = TC.probe = TC.line = TC.rt = TC.ln = null;
-  TC.eigen = [];
   TC.hinted = false;
   TC.help = false;
   TC.done = false;
@@ -1175,6 +1174,8 @@ function tacVClear() {
   TC.v0 = 0;
 }
 function tacVInit(from) {
+  TC.ln = null;
+  TC.eigen = [];
   TC.vh = TC.g
     .history({ verbose: true })
     .map(m => ({ u: m.from + m.to + (m.promotion || ''), san: m.san, c: m.color }));

@@ -574,7 +574,6 @@ async function mistZweifel() {
         TC.g = new Chess(TC.p.fen);
         TC.sol.forEach(u => mvUci(TC.g, u));
         TC.step = 2;
-        TC.eigen = [];
         tacVInit(1);
         wegNeu(false);
       }

@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("26c8cd59ff");
+mehrPasst("7e46d9d37c");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -1356,7 +1356,6 @@ TC.pieceShown = false;
 TC.hintStage = 0;
 TC.tipp = 0;
 TC.weg = TC.probe = TC.line = TC.rt = TC.ln = null;
-TC.eigen = [];
 TC.hinted = false;
 TC.help = false;
 TC.done = false;
@@ -2249,6 +2248,8 @@ TC.vi = 0;
 TC.v0 = 0;
 }
 function tacVInit(from) {
+TC.ln = null;
+TC.eigen = [];
 TC.vh = TC.g
 .history({ verbose: true })
 .map(m => ({ u: m.from + m.to + (m.promotion || ''), san: m.san, c: m.color }));
@@ -3079,7 +3080,6 @@ TC.line = null;
 TC.g = new Chess(TC.p.fen);
 TC.sol.forEach(u => mvUci(TC.g, u));
 TC.step = 2;
-TC.eigen = [];
 tacVInit(1);
 wegNeu(false);
 }
