@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("de0da4246e");
+mehrPasst("f9053d24ab");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -1879,7 +1879,7 @@ if (tacFree() && rtRechnen(TC.g.fen(), r.u, wegLinie())) {
 const serial = TC.request,
 a = new Chess(TC.g.fen());
 mvUci(a, r.u);
-TC.busy = true;
+TC.help = TC.busy = true;
 evalPos(a.fen(), 300)
 .catch(() => null)
 .then(e => {
@@ -10000,7 +10000,7 @@ return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
- ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? coKnopf() : ''}</header>
+ ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? `<div class="prEcke">${dzKnopf()}${coKnopf()}</div>` : ''}</header>
  ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
  ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : fern ? `<p class="hint" id="prStand" role="status">${esc(prFern())}</p>` : ''}`;
 }
@@ -11142,7 +11142,7 @@ acts: [],
 };
 }
 const coKnopf = () =>
-`<button type="button" class="tdStreak coKnopf" id="prTrainer">${coKlein(coach().id)}${esc(T('co.change'))}</button>`;
+`<button type="button" class="tdStreak" id="prTrainer" title="${esc(T('co.change'))}">${coKlein(coach().id)}<span>${esc(T('co.change'))}</span></button>`;
 const prMineHead = () => prHead(prMineData());
 function prTacRating() {
 const tac = TV.data?.tac,
@@ -11326,6 +11326,7 @@ if (td) el.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({ preventScroll
 prTab(PV.on ? 'games' : 'over');
 g.querySelector('[data-prsrc]').onclick = () => gTab('acc');
 $('prTrainer').onclick = openCoaches;
+if ($('prDozent')) $('prDozent').onclick = dzOpen;
 $('prMotto').onclick = () => {
 const box = $('prQ'),
 label = esc(stT(['Spruch ändern', 'Edit motto']));
@@ -11424,6 +11425,28 @@ const b = el.querySelector('#growWeek');
 if (b)
 b.onclick = () =>
 trainingCalendar(hjPage('classYear', esc(T('class.calendar')), trainingHero(), null, T('pr.title')));
+}
+const dzKnopf = () =>
+window.__NC?.teach
+? `<button type="button" class="tdStreak" id="prDozent" title="${esc(T('dz.title'))}">${icon('users')}<span>${esc(T('dz.title'))}</span></button>`
+: '';
+function dzGruppe(g) {
+const n = g.members.length;
+return `<section class="dzGruppe"><h3 class="gl-h">${esc(g.name)}</h3><p class="hint">${esc(T('dz.count', { n: g.more ? n + '+' : n }))}</p>${
+n
+? `<ul class="dzListe">${g.members.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>`
+: ''
+}</section>`;
+}
+async function dzOpen() {
+const w = hjPage('dozw', esc(T('dz.title')), `<p class="hint" role="status">${esc(T('dz.load'))}</p>`),
+box = w.querySelector('.ced-b');
+try {
+const { groups } = await api('/api/groups');
+box.innerHTML = groups.map(dzGruppe).join('');
+} catch (e) {
+box.innerHTML = `<p class="hint" role="alert">${esc(T('dz.fail'))}</p>`;
+}
 }
 const WM = { games: new Map(), shown: 40 };
 const WM_ERAS = [2006, 1993, 1948, 0];

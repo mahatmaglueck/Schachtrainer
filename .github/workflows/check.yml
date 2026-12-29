@@ -80,6 +80,8 @@ jobs:
         run: node tests/zugregeln.cjs > /tmp/zugregeln.json && php tests/zugregeln.php < /tmp/zugregeln.json
       - name: Tagesliste und Grenzen beim Verschicken
         run: php tests/miteinander.php
+      - name: Dozenten-Bereich nur mit eigener Gruppe
+        run: php tests/gruppen.php
       - name: Freigabe von Lichess verschlüsselt je Benutzer
         run: php tests/lichess.php
       - name: Neue Adressen nach dem Einspielen derselben Version

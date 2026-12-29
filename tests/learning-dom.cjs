@@ -52,7 +52,8 @@ function checkHome(w,lang){
  assert.ok(q('#tdTrain #tdgo'))
  assert.equal(q('#tdnext').textContent,w.eval("tdPlan().tasks.find(t=>!t.done).t"))
  assert.equal(q('#tdcoach').closest('button'),null)
- assert.equal(w.document.querySelectorAll('.tdco button').length,1)
+ assert.equal(w.document.querySelectorAll('.tdco button').length,0)
+ assert.equal(w.document.querySelectorAll('#today .tdhero #tdcoachname').length,1)
  const portrait=q('#tdcoach').style.getPropertyValue('--ui-background-image')
  for(const key of ['lesson.hint','lesson.improved','lesson.repeat','lesson.retry','own.empty','own.unavailable']){
   const text=w.eval("T('"+key+"',{n:2,move:'e5'})")
@@ -2009,10 +2010,10 @@ async function checkTacticTeachers(w){
  const under=require('../data/puzzles.json').filter(row=>row[2].split(' ').some((u,i)=>i%2&&/[nbr]$/.test(u)))
  assert.equal(under.length,14)
  w.__under=under
- run(`(()=>{
-  const old={...TC},finish=tacDone,paint=draw,fly=coFly,mark=boardOk,selected=sel
+ await run(`(async()=>{
+  const old={...TC},finish=tacDone,paint=draw,fly=coFly,mark=boardOk,selected=sel,rechne=evalPos
   try{
-   draw=coFly=boardOk=()=>{}
+   draw=coFly=boardOk=()=>{};evalPos=async()=>null
    for(const [id,fen,line] of __under){
     const g=new Chess(fen),sol=line.split(' '),step=sol.findIndex((u,i)=>i%2&&/[nbr]$/.test(u))
     for(const u of sol.slice(0,step))mvUci(g,u)
@@ -2024,10 +2025,12 @@ async function checkTacticTeachers(w){
      sel=null;tacTap(u.slice(0,2));tacTap(u.slice(2,4))
      document.querySelector('#lessonPromotion [data-promote='+piece+']').click()
      if(piece==='q'&&(solved||!TC.help||g.fen()!==start))throw Error(id+' queen')
+     // Nach dem Fehlzug rechnet der Trainer kurz die Antwort aus, dann geht es weiter.
+     for(let i=0;TC.busy&&i<50;i++)await new Promise(r=>setTimeout(r,2))
     }
     if(!solved||g.get(u.slice(2,4)).type!==u[4])throw Error(id+' promotion')
    }
-  }finally{Object.assign(TC,old);tacDone=finish;draw=paint;coFly=fly;boardOk=mark;sel=selected}
+  }finally{Object.assign(TC,old);tacDone=finish;draw=paint;coFly=fly;boardOk=mark;sel=selected;evalPos=rechne}
  })()`)
  delete w.__under
  q('#tacChat').click()

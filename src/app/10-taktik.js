@@ -785,7 +785,7 @@ function tacAttempt(r) {
     const serial = TC.request,
       a = new Chess(TC.g.fen());
     mvUci(a, r.u);
-    TC.busy = true;
+    TC.help = TC.busy = true;
     evalPos(a.fen(), 300)
       .catch(() => null)
       .then(e => {

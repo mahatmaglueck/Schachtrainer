@@ -102,7 +102,7 @@ function prHead(D) {
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
- ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? coKnopf() : ''}</header>
+ ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? `<div class="prEcke">${dzKnopf()}${coKnopf()}</div>` : ''}</header>
  ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
  ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : fern ? `<p class="hint" id="prStand" role="status">${esc(prFern())}</p>` : ''}`;
 }
@@ -1286,9 +1286,9 @@ function prMineData() {
     acts: [],
   };
 }
-// Der eigene Trainer oben rechts im Kopf: ein Tipp öffnet die Auswahl.
+// Der eigene Trainer oben rechts im Kopf: ein Tipp öffnet die Auswahl. Am Handy bleibt nur das Gesicht, damit der Kopf nicht höher wird.
 const coKnopf = () =>
-  `<button type="button" class="tdStreak coKnopf" id="prTrainer">${coKlein(coach().id)}${esc(T('co.change'))}</button>`;
+  `<button type="button" class="tdStreak" id="prTrainer" title="${esc(T('co.change'))}">${coKlein(coach().id)}<span>${esc(T('co.change'))}</span></button>`;
 const prMineHead = () => prHead(prMineData());
 // Taktikwertung erst nach dem ersten gewerteten Versuch
 function prTacRating() {
@@ -1474,6 +1474,7 @@ function prMine() {
   prTab(PV.on ? 'games' : 'over');
   g.querySelector('[data-prsrc]').onclick = () => gTab('acc');
   $('prTrainer').onclick = openCoaches;
+  if ($('prDozent')) $('prDozent').onclick = dzOpen;
   // Antippen macht den Spruch an Ort und Stelle bearbeitbar, Escape verwirft.
   $('prMotto').onclick = () => {
     const box = $('prQ'),
