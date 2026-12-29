@@ -54,8 +54,9 @@ async function one(browser,out,width,height,colorScheme,lang,namen){
      klein:B.filter(e=>Math.min(box(e).width,box(e).height)<43.5).map(wort),stumm:B.filter(e=>!wort(e)).length,doppelt:lies.map(wort).filter((x,i,L)=>L.indexOf(x)!==i),
      unten:[...document.querySelectorAll('main :is(button,summary,select,input,a)')].filter(e=>v(e)&&box(e).top>=unten-1&&!e.closest('nav,#nav,#znav,.cobub,.obub,#bdTool,#spKreise,#zkreise,.geMore')).map(e=>(e.id||wort(e)).slice(0,40)),
      oben:[...document.querySelectorAll('.bwrap button,#zen button')].filter(e=>v(e)&&box(e).bottom<=box(document.querySelector('#zboard')?.getClientRects().length?document.querySelector('#zboard'):document.querySelector('#board')).top+1&&!e.closest('#spKreise,#zkreise,.otop,.ztop,.bdHead,#bdTitle')).map(e=>(e.id||wort(e)).slice(0,40)),
-     lage:Math.round(box([...document.querySelectorAll('#board,#zboard')].find(v)).top+scrollY),kopf:v($('bdTitle'))?Math.round((v($('lgTop'))?box($('lgTop')):box($('bdTitle'))).bottom+scrollY):0,raet:n==='fehlerPuzzle'&&v($('zevaltx')),breit:document.documentElement.scrollWidth>innerWidth+1}},n)
-   assert.ok(r.band,'Menüband fehlt');assert.deepEqual([r.klein,r.stumm,r.doppelt,r.breit],[[],0,[],false],'Groß genug, benannt, nichts doppelt')
+     lage:Math.round(box([...document.querySelectorAll('#board,#zboard')].find(v)).top+scrollY),kopf:v($('bdTitle'))?Math.round((v($('lgTop'))?box($('lgTop')):box($('bdTitle'))).bottom+scrollY):0,raet:n==='fehlerPuzzle'&&v($('zevaltx')),// Ragt etwas hinaus, steht da, was
+     breit:document.documentElement.scrollWidth<=innerWidth+1?[]:[document.documentElement.scrollWidth,...[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&box(e).right>innerWidth+1).map(e=>(e.id||e.className||e.tagName)+' '+Math.round(box(e).right)).slice(0,8)]}},n)
+   assert.ok(r.band,'Menüband fehlt');assert.deepEqual([r.klein,r.stumm,r.doppelt,r.breit],[[],0,[],[]],'Groß genug, benannt, nichts doppelt')
    // Gold und Kreise teilen sich eine Reihe, der Text bleibt in einer Zeile (René, 27.12.2026). Passt er nicht, klappt der goldene Kreis erst auf
    assert.deepEqual([r.reihe,r.zeile,r.voll],[true,true,true],'Eine Reihe, eine Zeile, aufklappbar: '+r.namen)
    // Höchstens drei Knöpfe mit einem Wort darunter, dazu der goldene. Links die Hilfe, ganz rechts „Mehr“ mit allem anderen als Liste (René, 27.12.2026).
@@ -69,7 +70,7 @@ async function one(browser,out,width,height,colorScheme,lang,namen){
    if(await p.locator('#zentop').isVisible()){const ort=()=>p.evaluate(()=>{const b=[...document.querySelectorAll('#board,#zboard')].find(e=>e.getClientRects().length).getBoundingClientRect(),z=$('zentop').getBoundingClientRect();return[[b.left,b.top,b.width].map(Math.round).join(),z.bottom<=b.top+1||z.left>=b.right-1]}),vor=await ort();assert.equal(vor[1],true,'Knopf neben dem Brett')
     await p.locator('#zentop').click();await p.waitForTimeout(450);assert.equal(await p.evaluate(()=>ZEN.on),true,'Zen an');assert.deepEqual(await ort(),vor,'Brett bleibt im Zen stehen');await p.locator('#zentop').click();await p.waitForTimeout(450);assert.deepEqual(await ort(),vor,'Brett bleibt nach Zen stehen')}else fehler.push(at+': kein Zen-Knopf')
    if(out)await p.screenshot({path:path.join(out,`menueband-${n}-${width}.png`)})
-  }catch(e){fehler.push(at+': '+e.message.replace(/\s+/g,' ').slice(0,260)+' '+errors.join(' ').slice(0,200))}finally{await p.close()}
+  }catch(e){if(out)await p.screenshot({path:path.join(out,`menueband-rot-${n}-${lang}-${width}.png`)}).catch(()=>{});fehler.push(at+': '+e.message.replace(/\s+/g,' ').slice(0,600)+' '+errors.join(' ').slice(0,200))}finally{await p.close()}
  }
  return fehler
 }
