@@ -88,7 +88,7 @@ async function openSrvGame(id){
   if(g.comments)GV.cm=g.comments;
   if(g.puzzles){P.res=g.puzzles;ls.set('ot-pz-'+GV.id,JSON.stringify(P.res))}
   if(GV.cls.length){const sm=srvSummary();if(JSON.stringify(sm)!=JSON.stringify(g.summary||null))srvSave({summary:sm})} // ältere, falsch eingeordnete Zusammenfassungen berichtigen
-  $('glmsg').textContent='';gRender();renderList();window.scrollTo({top:0,behavior:'smooth'});
+  $('glmsg').textContent='';gRender();renderList();window.scrollTo({top:0,behavior:'smooth'});pbHolen(id);
   log('Partie',`aus der Liste geöffnet (#${id})`);
  }catch(e){if(+ls.get('ot-lastsrv','0')==id)ls.set('ot-lastsrv','');$('glmsg').textContent='Partie konnte nicht geöffnet werden: '+e.message}
 }

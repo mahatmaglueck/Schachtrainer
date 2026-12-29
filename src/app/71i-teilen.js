@@ -50,7 +50,8 @@ const tlDatei = text => {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 };
 
-/* o: fen, pgn (Beschreibung für tlPgn oder ein Versprechen darauf), wort (Überschrift der PGN), raetsel (Versprechen auf {base, moves, sans} oder null) */
+/* o: fen, pgn (Beschreibung für tlPgn oder ein Versprechen darauf), wort (Überschrift der PGN), raetsel (Versprechen auf {base, moves, sans} oder null),
+   partie: die ganze eigene Partie, dann kann man sie auch seinem Dozenten zeigen (65f-partie-besprechen.js) */
 function tlOpen(o) {
   if (bdToggle('sow')) return;
   const mehr = !!navigator.share,
@@ -61,7 +62,8 @@ function tlOpen(o) {
   const w = bdPanel(
     'sow',
     icon('link') + ' ' + esc(trRaw('Teilen')),
-    (o.raetsel ? weg('tlRaetsel', esc(T('tl.send')), tlRaetselHTML()) : '') +
+    '<div id="tlPb"></div>' +
+      (o.raetsel ? weg('tlRaetsel', esc(T('tl.send')), tlRaetselHTML()) : '') +
       weg(
         'tlFen',
         esc(T('tl.fen')),
@@ -121,6 +123,7 @@ function tlOpen(o) {
     $('tlPgnMehr').onclick = () => geben('tlPgnCopy', text());
   }
   if (o.raetsel) tlRaetsel(w, o.raetsel);
+  if (o.partie) pbTeilen(w.querySelector('#tlPb'), o.partie);
 }
 const tlRaetselHTML = () =>
   `<p class="hide" id="soloes"></p><input type="text" id="soq" placeholder="${esc(T('tl.who'))}" aria-label="${esc(T('tl.who'))}" autocomplete="off"><div id="sores" class="chips"></div><div id="sosel" class="chips"></div><div class="hide" id="sorest"><input type="text" id="sonote" maxlength="200" placeholder="${esc(T('tl.note'))}" aria-label="${esc(T('tl.note'))}"><button type="button" class="btn pri" id="sogo">${esc(T('tl.go'))}</button></div><p class="hint" id="somsg" role="status"></p>`;
@@ -251,6 +254,7 @@ function soShareOpen() {
     fen,
     wort: offen ? 'tl.pos' : 'tl.game',
     pgn: offen ? { fen } : { headers: GV.headers, san: GV.san, fen: GV.fens[0], notes: GV.trainerNotes },
+    partie: !offen && GV.srvId ? pbAus(GV) : null,
     raetsel: base && pre && fen === GV.fens[i] && !new Chess(fen).game_over() ? raetsel() : null,
   });
 }

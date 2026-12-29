@@ -7,6 +7,7 @@ use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\JourneyPlan;
 use OCA\Schachtrainer\Service\Rights;
 use OCA\Schachtrainer\Service\Stories;
+use OCA\Schachtrainer\Service\Talks;
 use OCA\Schachtrainer\Service\Tasks;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
@@ -20,7 +21,7 @@ class JourneyAlerts extends TimedJob {
 	private ?array $dates = null;
 
 	public function __construct(ITimeFactory $time, private IConfig $config, private IDBConnection $db,
-		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks) {
+		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks, private Talks $talks) {
 		parent::__construct($time);
 		$this->setInterval(300);
 		$this->setAllowParallelRuns(false);
@@ -104,6 +105,12 @@ class JourneyAlerts extends TimedJob {
 			foreach ($this->tasks->mine($uid, $now->getTimestamp()) as $t) {
 				if ($t['created'] > $s['since']['task']) {
 					$events['task-'.$t['id']] = ['task', $t['from']['uid'], strtotime($t['due'].' UTC') + 8 * 86400];
+				}
+			}
+			// Neue Anmerkungen zu einer gezeigten Partie, je Partie eine Meldung am Tag.
+			foreach ($this->talks->mine($uid) as $t) {
+				if ($t['new'] && $t['noted'] > $s['since']['task']) {
+					$events['talk-'.$t['id'].'-'.gmdate('Ymd', $t['noted'])] = ['talk', $t['from']['uid'], $t['noted'] + 14 * 86400];
 				}
 			}
 		}

@@ -24,7 +24,7 @@ async function bellGo(g) {
     if (wcCard()) tdShow('wc');
     else wcReady('wc:' + g.slice(2));
   } else if (g === 'task') {
-    // Die Aufgabe vom Dozenten ist dort die oberste Karte.
+    // Aufgabe oder Anmerkung vom Dozenten ist dort die oberste Karte.
     goTab('heute');
     soLoad();
   } else if (g === 'duels') {

@@ -370,6 +370,10 @@ class ApiController extends Controller {
 					->andWhere($clean->expr()->eq('source_key', $clean->createNamedParameter('game-' . $id)));
 				$clean->executeStatement();
 			}
+			// Auch beim Dozenten ist sie damit weg.
+			$clean = $this->db->getQueryBuilder();
+			$clean->delete('st_game_talks')->where($clean->expr()->eq('user_id', $clean->createNamedParameter($this->uid)))
+				->andWhere($clean->expr()->eq('game_id', $clean->createNamedParameter($id, IQueryBuilder::PARAM_INT)))->executeStatement();
 			$this->humanness->forget($this->uid, $id);
 		}
 		return new JSONResponse(['ok' => true]);

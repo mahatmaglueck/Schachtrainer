@@ -24,7 +24,8 @@ class Tasks {
 	/** Partie mit Fragen: so viele Fragen, Halbzüge und Zeichen höchstens */
 	public const QUESTIONS = 30;
 	private const PLIES = 600;
-	private const TEXT = 1000;
+	public const TEXT = 1000;
+	private const FEN = '#^[rnbqkpRNBQKP1-8/]{15,90} [wb] [KQkq-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#D';
 	private const MOVE = '[a-h][1-8][a-h][1-8][qrbn]?';
 
 	public function __construct(private IDBConnection $db, private Groups $groups) {
@@ -39,7 +40,7 @@ class Tasks {
 			'end' => in_array($item, self::ENDS, true),
 			'opening' => preg_match('/^\d$/D', $item) === 1 && (int)$item < self::OPENINGS,
 			'card' => preg_match('/^[1-9]\d?$/D', $item) === 1 && (int)$item <= self::SKILLS,
-			'pos' => $item === '' && preg_match('#^[rnbqkpRNBQKP1-8/]{15,90} [wb] [KQkq-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#D', $fen) === 1
+			'pos' => $item === '' && preg_match(self::FEN, $fen) === 1
 				&& preg_match('/^[a-h][1-8][a-h][1-8][qrbn]?( [a-h][1-8][a-h][1-8][qrbn]?){1,7}$/D', $moves) === 1,
 			'game' => $quiz !== null,
 			default => false,
@@ -58,9 +59,26 @@ class Tasks {
 	}
 
 	/** Text ohne Steuerzeichen, höchstens so lang, oder null, wenn nichts übrig bleibt. */
-	private static function text(mixed $s, int $max): ?string {
+	public static function text(mixed $s, int $max): ?string {
 		$s = is_string($s) && mb_check_encoding($s, 'UTF-8') ? trim((string)preg_replace('/[^\P{Cc}\n]+/u', '', $s)) : '';
 		return $s === '' || mb_strlen($s) > $max ? null : $s;
+	}
+
+	/** Eine Partie, nur mit den bekannten Feldern: Züge wie „e2e4“, Namen, Ort, Datum, Ergebnis. fen nur, wenn sie nicht in der Grundstellung beginnt. */
+	public static function game(array $in): ?array {
+		$out = ['moves' => is_string($in['moves'] ?? null) ? $in['moves'] : ''];
+		if (preg_match('/^' . self::MOVE . '( ' . self::MOVE . ')*$/D', $out['moves']) !== 1 || self::plies($out) > self::PLIES) {
+			return null;
+		}
+		foreach (['white' => 80, 'black' => 80, 'event' => 120, 'date' => 10, 'result' => 7] as $k => $max) {
+			$out[$k] = self::text(is_string($in[$k] ?? null) ? mb_substr($in[$k], 0, $max) : '', $max) ?? '';
+		}
+		$fen = $in['fen'] ?? '';
+		return $fen === '' ? $out : (is_string($fen) && preg_match(self::FEN, $fen) === 1 ? $out + ['fen' => $fen] : null);
+	}
+
+	public static function plies(array $game): int {
+		return substr_count($game['moves'], ' ') + 1;
 	}
 
 	/**
@@ -68,13 +86,12 @@ class Tasks {
 	 * at: nach so vielen Halbzügen, k: pick (Auswahl), text (eigene Worte) oder move (Zug). o: Antworten mit richtig oder falsch, m: richtige Züge
 	 */
 	public static function quiz(array $in): ?array {
-		$out = ['moves' => is_string($in['moves'] ?? null) ? $in['moves'] : ''];
-		if (preg_match('/^' . self::MOVE . '( ' . self::MOVE . ')*$/D', $out['moves']) !== 1 || ($n = substr_count($out['moves'], ' ') + 1) > self::PLIES) {
+		// Fragen gibt es nur zu Partien aus der Grundstellung.
+		$out = self::game(['fen' => ''] + $in);
+		if (!$out) {
 			return null;
 		}
-		foreach (['white' => 80, 'black' => 80, 'event' => 120, 'date' => 10, 'result' => 7] as $k => $max) {
-			$out[$k] = self::text(is_string($in[$k] ?? null) ? mb_substr($in[$k], 0, $max) : '', $max) ?? '';
-		}
+		$n = self::plies($out);
 		$q = is_array($in['q'] ?? null) ? array_values($in['q']) : [];
 		if (!$q || count($q) > self::QUESTIONS) {
 			return null;

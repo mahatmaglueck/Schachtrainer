@@ -18,7 +18,7 @@ namespace OCP {
 		private ?int $max = null; private array $values = []; private array $row = [];
 		public function __construct(private \PDO $pdo) {}
 		public function select(string ...$c) { $this->verb = 'SELECT'; $this->cols = implode(', ', $c); return $this; }
-		public function selectDistinct(string $c) { $this->verb = 'SELECT DISTINCT'; $this->cols = $c; return $this; }
+		public function selectDistinct(string|array $c) { $this->verb = 'SELECT DISTINCT'; $this->cols = implode(', ', (array)$c); return $this; }
 		public function from(string $t, string $a = '') { $this->from = trim("$t $a"); return $this; }
 		public function leftJoin(string $f, string $t, string $a, string $on) { $this->from .= " LEFT JOIN $t $a ON $on"; return $this; }
 		public function innerJoin(string $f, string $t, string $a, string $on) { $this->from .= " JOIN $t $a ON $on"; return $this; }

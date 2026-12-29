@@ -17,6 +17,8 @@ async function dzLoad() {
       .sort((a, b) => b.n - a.n)[0];
     return { ...t, n: da.n, ...(t.kind === 'game' ? { answers: da.answers } : {}) };
   });
+  // Neue Anmerkungen zu gezeigten Partien (65f-partie-besprechen.js)
+  SO.talks = j?.talks || [];
   const vorher = JSON.stringify(SO.teachers || []);
   SO.teachers = j?.teachers || [];
   if (view === 'coach' && vorher !== JSON.stringify(SO.teachers)) prMine();
@@ -78,8 +80,22 @@ function dzGo(t) {
     task: t.id,
   });
 }
-const dzCards = () =>
-  (SO.tasks || [])
+const dzCards = () => [
+  ...(SO.talks || []).map(x => ({
+    id: 'pb-' + x.id,
+    dz: true,
+    nc: x.from,
+    ic: 'users',
+    rang: 0.4,
+    pic: 'dorf3',
+    art: pbArt(x),
+    line: x.from.name,
+    t: dzfTitel(x),
+    p: T('pb.wrote', { n: dzVor(x.from.name) }),
+    main: T('pb.read'),
+    go: () => pbLesen(x),
+  })),
+  ...(SO.tasks || [])
     .filter(t => t.n < t.goal)
     .map(t => ({
       id: 'dz-' + t.id,
@@ -97,7 +113,14 @@ const dzCards = () =>
       main: T(t.n ? 'dz.go' : 'dz.start'),
       go: () => dzGo(t),
       also: { t: T('dz.sees', { n: dzVor(t.from.name) }), art: { ic: 'eye' }, go: () => dzSieht([t.from]) },
-    }));
+    })),
+];
+// Eine gezeigte Partie: die Stelle der ersten Anmerkung, sonst der Schluss
+function pbArt(x) {
+  const U = x.moves.split(' '),
+    L = U.slice(0, x.notes.find(([at]) => at)?.[0] ?? U.length);
+  return { fen: tdFen(x.fen, L), last: L.at(-1).slice(0, 4), flip: x.side === 'b' };
+}
 
 /* Etwas ist gelöst: Jede offene Aufgabe, zu der es passt, rückt einen Schritt weiter. */
 async function dzTat(passt) {
@@ -129,7 +152,7 @@ const dzMein = () =>
   SO.teachers?.length
     ? `<button type="button" class="btn" id="prSieht">${icon('eye')} ${esc(T('dz.sees.t'))}</button>`
     : '';
-/* Genau das, was der Server herausgibt (Tasks.php, Groups.php und GroupWeak.php, geprüft in tests/aufgaben.php). L: ein Dozent oder mehrere, dann wählt man oben. */
+/* Genau das, was der Server herausgibt (Tasks.php, Groups.php, Talks.php und GroupWeak.php, geprüft in tests/aufgaben.php). L: ein Dozent oder mehrere, dann wählt man oben. */
 function dzSieht(L) {
   const s = hjPage('dzsw', esc(T('dz.sees.t')), ''),
     zeig = i => {
@@ -137,6 +160,7 @@ function dzSieht(L) {
         (L.length > 1
           ? `<div class="dzLeute">${L.map((x, k) => dzKopf(x, `data-dzsee="${k}"`, k === i)).join('')}</div>`
           : '') + dzSiehtText(L[i]);
+      pbReihe(s.querySelector('#pbMeine'), L[i]);
       s.querySelectorAll('[data-dzsee]').forEach(
         b =>
           (b.onclick = () => {
@@ -155,7 +179,7 @@ function dzSiehtText(from) {
     liste = (keys, ic, art) =>
       `<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
   return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
-<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.weak'], 'check', '')}
+<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div>
 <h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
 <p class="hint">${esc(T('dz.leave', { n }))}</p>`;
 }

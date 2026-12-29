@@ -72,7 +72,7 @@ const dzfNeueFrage = (at, k = 'pick', t = '') => ({
   ],
   z: '',
 });
-const dzfFen = (x, at) => tdFen('', x.moves.split(' ').slice(0, at));
+const dzfFen = (x, at) => tdFen(x.fen, x.moves.split(' ').slice(0, at));
 // Richtige Züge, mit Komma oder Leerzeichen getrennt. Null, wenn einer nicht geht.
 function dzfZuege(x, f) {
   const fen = dzfFen(x, f.at),
@@ -107,11 +107,48 @@ const dzfPaket = x => ({
   })),
 });
 function dzfNamen(x) {
-  const g = new Chess();
+  const g = new Chess(tdFen(x.fen, []));
   return x.moves.split(' ').map(u => {
     const fen = g.fen();
     return sanNum(fen, [mvUci(g, u).san]);
   });
+}
+
+/* ---------- Brett, Pfeile und Zugliste ----------
+   Links das Brett, rechts die Züge und was dazugehört. Am Handy untereinander. Auch beim Besprechen (65f-partie-besprechen.js). */
+const dzfTafel = rest =>
+  `<div class="dzfBau"><div class="dzfBrett"><div id="dzfArt"></div><div class="dzfNav"><button type="button" class="kr" id="dzfV" aria-label="${esc(T('dzf.prev'))}">${icon('chevron', 'tdLeft')}</button><b id="dzfWo" aria-live="polite"></b><button type="button" class="kr" id="dzfN" aria-label="${esc(T('dzf.next'))}">${icon('chevron', 'tdRight')}</button></div></div>
+<div class="dzfRest"><div class="dzfZuege" id="dzfZ"></div>${rest}</div></div>`;
+// geh(i, fokus) geht zum Stand nach i Halbzügen.
+function dzfTafelAn(x, N, wo, geh) {
+  const erst = dzfFen(x, 0).split(' ')[1] === 'b' ? 1 : 0;
+  $('dzfZ').innerHTML = [T('tour.start'), ...N]
+    .map(
+      (n, i) =>
+        `<button type="button" data-dzfat="${i}">${esc(i > 1 && (i + erst) % 2 === 0 ? n.replace(/^\d+[.…\s]+/, '') : n)}</button>`,
+    )
+    .join('');
+  $('dzfZ')
+    .querySelectorAll('[data-dzfat]')
+    .forEach(b => (b.onclick = () => geh(+b.dataset.dzfat)));
+  $('dzfV').onclick = () => geh(wo() - 1, '#dzfV');
+  $('dzfN').onclick = () => geh(wo() + 1, '#dzfN');
+}
+function dzfTafelMal(x, N, at) {
+  $('dzfArt').innerHTML = tdArt({
+    fen: dzfFen(x, at),
+    last: x.moves.split(' ')[at - 1]?.slice(0, 4),
+    flip: x.side === 'b',
+  });
+  $('dzfWo').textContent = at ? N[at - 1] : T('tour.start');
+  $('dzfV').disabled = !at;
+  $('dzfN').disabled = at === N.length;
+  const z = $('dzfZ');
+  z.querySelectorAll('[data-dzfat]').forEach(b =>
+    b.setAttribute('aria-current', +b.dataset.dzfat === at ? 'true' : 'false'),
+  );
+  const da = z.querySelector('[aria-current=true]');
+  z.scrollTop = da.offsetTop - z.offsetTop - z.clientHeight / 2 + da.offsetHeight / 2;
 }
 
 /* ---------- Teil von „Neue Aufgabe“ ---------- */
@@ -356,8 +393,7 @@ function dzfPgn(nimm) {
   setTimeout(() => $('dzfT')?.focus(), 0);
 }
 
-/* ---------- Fragen stellen ----------
-   Links das Brett, rechts die Züge und die Fragen zum gewählten Zug. Am Handy untereinander. */
+/* ---------- Fragen stellen, jede zum gewählten Zug ---------- */
 function dzfBauen(D, at, neu) {
   const x = D.quiz,
     N = dzfNamen(x),
@@ -366,8 +402,7 @@ function dzfBauen(D, at, neu) {
     s = hjPage(
       'dzfe',
       esc(T('dzf.edit.t')),
-      `<p class="hint">${esc(T('dzf.how'))}</p><div class="dzfBau"><div class="dzfBrett"><div id="dzfArt"></div><div class="dzfNav"><button type="button" class="kr" id="dzfV" aria-label="${esc(T('dzf.prev'))}">${icon('chevron', 'tdLeft')}</button><b id="dzfWo" aria-live="polite"></b><button type="button" class="kr" id="dzfN" aria-label="${esc(T('dzf.next'))}">${icon('chevron', 'tdRight')}</button></div></div>
-<div class="dzfRest"><div class="dzfZuege" id="dzfZ"></div><div id="dzfQ"></div><p class="hint" id="dzfMsg" role="alert"></p><div class="dzfMehr"><button type="button" class="btn" id="dzfPlus">${icon('plus')} ${esc(T('dzf.more'))}</button><button type="button" class="btn" id="dzfEnde">${icon('plus')} ${esc(T('dzf.last'))}</button></div><button type="button" class="btn pri" id="dzfFertig"></button></div></div>`,
+      `<p class="hint">${esc(T('dzf.how'))}</p>${dzfTafel(`<div id="dzfQ"></div><p class="hint" id="dzfMsg" role="alert"></p><div class="dzfMehr"><button type="button" class="btn" id="dzfPlus">${icon('plus')} ${esc(T('dzf.more'))}</button><button type="button" class="btn" id="dzfEnde">${icon('plus')} ${esc(T('dzf.last'))}</button></div><button type="button" class="btn pri" id="dzfFertig"></button>`)}`,
       () => {
         x.q = dzfFragen(x);
         dzfMerk(x);
@@ -403,16 +438,7 @@ function dzfBauen(D, at, neu) {
       if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
     },
     mal = () => {
-      $('dzfArt').innerHTML = tdArt({ fen: dzfFen(x, E.at), last: U[E.at - 1]?.slice(0, 4) });
-      $('dzfWo').textContent = E.at ? N[E.at - 1] : T('tour.start');
-      $('dzfV').disabled = !E.at;
-      $('dzfN').disabled = E.at === U.length;
-      const z = $('dzfZ');
-      z.querySelectorAll('[data-dzfat]').forEach(b =>
-        b.setAttribute('aria-current', +b.dataset.dzfat === E.at ? 'true' : 'false'),
-      );
-      const da = z.querySelector('[aria-current=true]');
-      if (da) z.scrollTop = da.offsetTop - z.offsetTop - z.clientHeight / 2 + da.offsetHeight / 2;
+      dzfTafelMal(x, N, E.at);
       $('dzfQ').innerHTML = hier().map(karte).join('');
       binde();
       zahl();
@@ -492,15 +518,7 @@ ${dzKnoepfe(
             geh(E.at, '[data-dzft]');
           };
       });
-  $('dzfZ').innerHTML = [T('tour.start'), ...N]
-    .map(
-      (n, i) =>
-        `<button type="button" data-dzfat="${i}">${esc(i && !(i % 2) ? n.replace(/^\d+[.…\s]+/, '') : n)}</button>`,
-    )
-    .join('');
-  s.querySelectorAll('[data-dzfat]').forEach(b => (b.onclick = () => geh(+b.dataset.dzfat)));
-  $('dzfV').onclick = () => geh(E.at - 1, '#dzfV');
-  $('dzfN').onclick = () => geh(E.at + 1, '#dzfN');
+  dzfTafelAn(x, N, () => E.at, geh);
   $('dzfPlus').onclick = () => {
     x.q.push(dzfNeueFrage(E.at));
     mal();

@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("d28ce50c8e");
+mehrPasst("2d2550e8df");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -11759,7 +11759,7 @@ return `<div class="dzGruppe">${
 karten.length
 ? tdGroup('dzG' + i, g.name, karten, true, zahl)
 : `<section class="tdGroup"><div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div></section>`
-}${n ? `<div data-dzweak="${i}">${dzSchwer(g, i)}</div>` : ''}${
+}${tdGroup('dzP' + i, T('pb.row'), (g.talks || []).map(pbKarte), true)}${n ? `<div data-dzweak="${i}">${dzSchwer(g, i)}</div>` : ''}${
 n
 ? `<ul class="dzListe">${g.members.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>`
 : ''
@@ -11823,7 +11823,15 @@ w,
 );
 }),
 );
-if (fokus) box.querySelector(fokus)?.focus();
+box.querySelectorAll('[data-pbd]').forEach(
+b =>
+(b.onclick = () =>
+pbSchreiben(
+DZ.groups.flatMap(g => g.talks || []).find(x => x.id === +b.dataset.pbd),
+() => dzPaint(w, `[data-pbd="${b.dataset.pbd}"]`),
+)),
+);
+if (fokus) box.querySelector(fokus)?.focus({ preventScroll: true });
 dzSchwerLoad(w);
 }
 function dzStand(g, t) {
@@ -12256,7 +12264,7 @@ o: [
 ],
 z: '',
 });
-const dzfFen = (x, at) => tdFen('', x.moves.split(' ').slice(0, at));
+const dzfFen = (x, at) => tdFen(x.fen, x.moves.split(' ').slice(0, at));
 function dzfZuege(x, f) {
 const fen = dzfFen(x, f.at),
 L = f.z
@@ -12288,11 +12296,44 @@ t: f.t.trim(),
 })),
 });
 function dzfNamen(x) {
-const g = new Chess();
+const g = new Chess(tdFen(x.fen, []));
 return x.moves.split(' ').map(u => {
 const fen = g.fen();
 return sanNum(fen, [mvUci(g, u).san]);
 });
+}
+const dzfTafel = rest =>
+`<div class="dzfBau"><div class="dzfBrett"><div id="dzfArt"></div><div class="dzfNav"><button type="button" class="kr" id="dzfV" aria-label="${esc(T('dzf.prev'))}">${icon('chevron', 'tdLeft')}</button><b id="dzfWo" aria-live="polite"></b><button type="button" class="kr" id="dzfN" aria-label="${esc(T('dzf.next'))}">${icon('chevron', 'tdRight')}</button></div></div>
+<div class="dzfRest"><div class="dzfZuege" id="dzfZ"></div>${rest}</div></div>`;
+function dzfTafelAn(x, N, wo, geh) {
+const erst = dzfFen(x, 0).split(' ')[1] === 'b' ? 1 : 0;
+$('dzfZ').innerHTML = [T('tour.start'), ...N]
+.map(
+(n, i) =>
+`<button type="button" data-dzfat="${i}">${esc(i > 1 && (i + erst) % 2 === 0 ? n.replace(/^\d+[.…\s]+/, '') : n)}</button>`,
+)
+.join('');
+$('dzfZ')
+.querySelectorAll('[data-dzfat]')
+.forEach(b => (b.onclick = () => geh(+b.dataset.dzfat)));
+$('dzfV').onclick = () => geh(wo() - 1, '#dzfV');
+$('dzfN').onclick = () => geh(wo() + 1, '#dzfN');
+}
+function dzfTafelMal(x, N, at) {
+$('dzfArt').innerHTML = tdArt({
+fen: dzfFen(x, at),
+last: x.moves.split(' ')[at - 1]?.slice(0, 4),
+flip: x.side === 'b',
+});
+$('dzfWo').textContent = at ? N[at - 1] : T('tour.start');
+$('dzfV').disabled = !at;
+$('dzfN').disabled = at === N.length;
+const z = $('dzfZ');
+z.querySelectorAll('[data-dzfat]').forEach(b =>
+b.setAttribute('aria-current', +b.dataset.dzfat === at ? 'true' : 'false'),
+);
+const da = z.querySelector('[aria-current=true]');
+z.scrollTop = da.offsetTop - z.offsetTop - z.clientHeight / 2 + da.offsetHeight / 2;
 }
 const dzfArtWort = k => T({ pick: 'dzf.k.pick', text: 'dzf.k.text', move: 'dzf.k.move' }[k]);
 function dzfWas(D) {
@@ -12536,8 +12577,7 @@ E = { at: at ?? dzfFragen(x)[0]?.at ?? 0 },
 s = hjPage(
 'dzfe',
 esc(T('dzf.edit.t')),
-`<p class="hint">${esc(T('dzf.how'))}</p><div class="dzfBau"><div class="dzfBrett"><div id="dzfArt"></div><div class="dzfNav"><button type="button" class="kr" id="dzfV" aria-label="${esc(T('dzf.prev'))}">${icon('chevron', 'tdLeft')}</button><b id="dzfWo" aria-live="polite"></b><button type="button" class="kr" id="dzfN" aria-label="${esc(T('dzf.next'))}">${icon('chevron', 'tdRight')}</button></div></div>
-<div class="dzfRest"><div class="dzfZuege" id="dzfZ"></div><div id="dzfQ"></div><p class="hint" id="dzfMsg" role="alert"></p><div class="dzfMehr"><button type="button" class="btn" id="dzfPlus">${icon('plus')} ${esc(T('dzf.more'))}</button><button type="button" class="btn" id="dzfEnde">${icon('plus')} ${esc(T('dzf.last'))}</button></div><button type="button" class="btn pri" id="dzfFertig"></button></div></div>`,
+`<p class="hint">${esc(T('dzf.how'))}</p>${dzfTafel(`<div id="dzfQ"></div><p class="hint" id="dzfMsg" role="alert"></p><div class="dzfMehr"><button type="button" class="btn" id="dzfPlus">${icon('plus')} ${esc(T('dzf.more'))}</button><button type="button" class="btn" id="dzfEnde">${icon('plus')} ${esc(T('dzf.last'))}</button></div><button type="button" class="btn pri" id="dzfFertig"></button>`)}`,
 () => {
 x.q = dzfFragen(x);
 dzfMerk(x);
@@ -12571,16 +12611,7 @@ mal();
 if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
 },
 mal = () => {
-$('dzfArt').innerHTML = tdArt({ fen: dzfFen(x, E.at), last: U[E.at - 1]?.slice(0, 4) });
-$('dzfWo').textContent = E.at ? N[E.at - 1] : T('tour.start');
-$('dzfV').disabled = !E.at;
-$('dzfN').disabled = E.at === U.length;
-const z = $('dzfZ');
-z.querySelectorAll('[data-dzfat]').forEach(b =>
-b.setAttribute('aria-current', +b.dataset.dzfat === E.at ? 'true' : 'false'),
-);
-const da = z.querySelector('[aria-current=true]');
-if (da) z.scrollTop = da.offsetTop - z.offsetTop - z.clientHeight / 2 + da.offsetHeight / 2;
+dzfTafelMal(x, N, E.at);
 $('dzfQ').innerHTML = hier().map(karte).join('');
 binde();
 zahl();
@@ -12659,15 +12690,7 @@ merk();
 geh(E.at, '[data-dzft]');
 };
 });
-$('dzfZ').innerHTML = [T('tour.start'), ...N]
-.map(
-(n, i) =>
-`<button type="button" data-dzfat="${i}">${esc(i && !(i % 2) ? n.replace(/^\d+[.…\s]+/, '') : n)}</button>`,
-)
-.join('');
-s.querySelectorAll('[data-dzfat]').forEach(b => (b.onclick = () => geh(+b.dataset.dzfat)));
-$('dzfV').onclick = () => geh(E.at - 1, '#dzfV');
-$('dzfN').onclick = () => geh(E.at + 1, '#dzfN');
+dzfTafelAn(x, N, () => E.at, geh);
 $('dzfPlus').onclick = () => {
 x.q.push(dzfNeueFrage(E.at));
 mal();
@@ -12722,6 +12745,259 @@ a == null
 }</li>`;
 })
 .join('')}</ul>`;
+}
+function pbAus(g) {
+const H = g.headers,
+rein = k => (/^[?.\s]*$/.test(H[k] || '') ? '' : H[k]),
+name = c => (g.myKnown && g.my === c ? hjName() : rein(c === 'w' ? 'White' : 'Black'));
+return {
+game: g.srvId,
+white: name('w'),
+black: name('b'),
+event: '',
+date: rein('Date').replace(/\.\?\?/g, ''),
+result: rein('Result').replace('*', ''),
+side: g.my === 'b' ? 'b' : 'w',
+moves: g.uci.join(' '),
+notes: [],
+...(g.fens[0] === new Chess().fen() ? {} : { fen: g.fens[0] }),
+};
+}
+const pbSagt = (von, text) =>
+`<div class="dzfSagt"><span class="cprav">${ncBild(von.uid, von.name, 64)}</span><p>${esc(text)}</p></div>`;
+const pbText = (x, at) => x.notes.find(([k]) => k === at)?.[1] || '';
+const pbKurz = x =>
+dzfTitel({ ...x, [x.side === 'b' ? 'black' : 'white']: dzVor(x[x.side === 'b' ? 'black' : 'white']) });
+const pbWann = x => [gmWhen(x.date), x.result.replace(/1\/2/g, '½').replace('-', ':')].filter(Boolean).join(' · ');
+async function pbHolen(id) {
+if (!window.__SERVER) return;
+try {
+if (!SO.teachers) await dzLoad();
+if (!SO.teachers?.length) return;
+const L = (await api('/api/talks')).talks.filter(x => x.game === +id);
+if (+GV.srvId !== +id) return;
+GV.talks = L;
+renderZen();
+} catch (e) {
+stErr(e);
+}
+}
+function pbZug() {
+if (Z.mode !== 'analysis' || Z.weg || ZV || Z.st === 'try') return;
+const el = $('zpb'),
+L = GV.talks.filter(x => x.notes.length);
+if (!zOverview())
+return void (el.innerHTML = L.filter(x => pbText(x, Z.i))
+.map(x => pbSagt(x.from, pbText(x, Z.i)))
+.join(''));
+el.innerHTML = L.map(
+x =>
+`<button type="button" class="btn" data-pbx="${x.id}">${icon('message')} ${esc(T('pb.all.by', { n: dzVor(x.from.name) }))}</button>`,
+).join('');
+el.querySelectorAll('[data-pbx]').forEach(b => (b.onclick = () => pbLesen(L.find(x => x.id === +b.dataset.pbx))));
+}
+async function pbTeilen(el, partie) {
+try {
+if (!SO.teachers) await dzLoad();
+if (SO.teachers?.length && !GV.talks) await pbHolen(partie.game);
+} catch (e) {
+stErr(e);
+}
+if (!SO.teachers?.length || !el.isConnected) return;
+const da = t => GV.talks?.find(x => x.from.uid === t.uid);
+el.innerHTML = `<section class="tlWeg" aria-labelledby="tlPb-t"><b id="tlPb-t">${esc(T('pb.talk'))}</b><div class="tlBtns">${SO.teachers
+.map(
+(t, i) =>
+`<button type="button" class="btn" data-pbt="${i}">${icon(da(t) ? 'check' : 'eye')} ${esc(T(da(t) ? 'pb.sees' : 'pb.show', { n: dzVor(t.name) }))}</button>`,
+)
+.join('')}</div></section>`;
+el.querySelectorAll('[data-pbt]').forEach(
+b =>
+(b.onclick = () => {
+const t = SO.teachers[+b.dataset.pbt];
+pbLesen(
+da(t) || { ...partie, from: { uid: t.uid, name: t.name } },
+() => el.isConnected && pbTeilen(el, partie),
+);
+}),
+);
+}
+function pbLesen(x, zu) {
+const N = dzfNamen(x),
+n = dzVor(x.from.name),
+s = hjPage(
+'pbw',
+esc(dzfTitel(x)),
+dzfTafel('<div id="pbSagt" aria-live="polite"></div><div id="pbTun"></div>'),
+() => zu?.(),
+),
+stellen = () => x.notes.map(([k]) => k);
+let at = x.notes.length ? stellen().find(Boolean) || 0 : N.length;
+const geh = (i, fokus) => {
+at = Math.max(0, Math.min(N.length, i));
+dzfTafelMal(x, N, at);
+const t = pbText(x, at);
+$('pbSagt').innerHTML = t ? pbSagt(x.from, t) : '';
+if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
+},
+merk = () => {
+if (+GV.srvId === x.game && GV.talks)
+GV.talks = [...GV.talks.filter(y => y.from.uid !== x.from.uid), ...(x.id ? [x] : [])];
+if (Z.open) renderZen();
+},
+mal = () => {
+pbPunkte(x);
+$('pbTun').innerHTML = !x.id
+? `<p class="hint">${esc(T('pb.show.x', { n }))}</p><p class="hint" id="pbMsg" role="alert"></p><button type="button" class="btn pri" id="pbZeig">${esc(T('pb.show', { n }))}</button>`
+: `${x.notes.length ? '' : `<p class="hint" role="status">${esc(T('pb.wait', { n }))}</p>`}${x.notes.length > 1 ? `<button type="button" class="btn pri" id="pbWeiter">${esc(T('pb.next'))}</button>` : ''}<button type="button" class="btn" id="pbWeg">${esc(T('pb.hide'))}</button>`;
+if ($('pbWeiter')) $('pbWeiter').onclick = () => geh(stellen().find(k => k > at) ?? stellen()[0]);
+if ($('pbZeig'))
+$('pbZeig').onclick = async e => {
+const b = e.currentTarget,
+{ game, from, notes, ...partie } = x;
+b.disabled = true;
+try {
+Object.assign(
+x,
+await api('/api/talks', {
+method: 'POST',
+body: JSON.stringify({ id: game, to: from.uid, game: partie }),
+}),
+);
+merk();
+mal();
+geh(at);
+$('pbWeg').focus({ preventScroll: true });
+} catch (err) {
+stErr(err);
+b.disabled = false;
+$('pbMsg').textContent = T('rn.fail');
+}
+};
+if ($('pbWeg'))
+$('pbWeg').onclick = async () => {
+const ok = await askBox(T('pb.hide') + '?', {
+text: T(x.notes.length ? 'pb.hide.notes' : 'pb.hide.x', { n }),
+yes: T('pb.hide'),
+danger: true,
+run: () => api('/api/talks/' + x.id, { method: 'DELETE' }),
+});
+if (!ok) return;
+x.id = 0;
+merk();
+s.__close();
+};
+};
+dzfTafelAn(x, N, () => at, geh);
+mal();
+geh(at);
+if (x.id && SO.talks?.some(y => y.id === x.id)) {
+SO.talks = SO.talks.filter(y => y.id !== x.id);
+nrPost('/api/talks/' + x.id + '/seen', {}).catch(stErr);
+if (view === 'heute') tdListPaint();
+}
+}
+const pbPunkte = x =>
+$('dzfZ')
+.querySelectorAll('[data-dzfat]')
+.forEach(b => b.classList.toggle('pbDa', !!pbText(x, +b.dataset.dzfat)));
+async function pbReihe(el, from) {
+try {
+const L = (await api('/api/talks')).talks.filter(x => x.from.uid === from.uid);
+if (!el.isConnected) return;
+el.innerHTML = tdGroup(
+'pbM',
+T('pb.mine', { n: dzVor(from.name) }),
+L.map(x => ({ id: 'pb' + x.id, t: pbKurz(x), r: gmWhen(x.date), art: pbArt(x), attr: `data-pbm="${x.id}"` })),
+true,
+);
+el.querySelectorAll('[data-pbm]').forEach(
+b =>
+(b.onclick = () =>
+pbLesen(
+L.find(x => x.id === +b.dataset.pbm),
+() => pbReihe(el, from),
+)),
+);
+} catch (e) {
+stErr(e);
+}
+}
+const PB_ENTWURF = new Map();
+const pbKarte = x => ({
+id: 'pb' + x.id,
+t: pbKurz(x),
+r: x.notes.length ? T('pb.done') : T('pb.new', { n: dzVor(x.by.name) }),
+art: pbArt(x),
+done: !!x.notes.length,
+attr: `data-pbd="${x.id}"`,
+});
+function pbSchreiben(x, zu) {
+const N = dzfNamen(x),
+offen = x.id + ':',
+alt = JSON.stringify(x.notes),
+s = hjPage(
+'pbw',
+esc(dzfTitel(x)),
+`<p class="hint">${esc([T('pb.from', { n: x.by.name }), pbWann(x)].filter(Boolean).join(' · '))}</p>${dzfTafel(
+`<section class="dzfFrage"><div class="tdGroupH"><h3 id="pbZu"></h3><button type="button" class="kr" id="pbDel" aria-label="${esc(T('pb.del'))}">${icon('trash')}</button></div><div class="dzfKarte"><textarea id="pbT" rows="3" maxlength="1000" aria-labelledby="pbZu"></textarea></div><p class="hint" id="pbMsg" role="status"></p><button type="button" class="btn pri" id="pbSave">${esc(T('pb.save'))}</button></section>`,
+)}`,
+() => alt !== JSON.stringify(x.notes) && zu(),
+),
+t = $('pbT');
+let at = x.notes.find(([k]) => k)?.[0] || 0,
+busy = false;
+const stand = () => {
+const da = pbText(x, at),
+neu = t.value.trim() !== da;
+if (neu) PB_ENTWURF.set(offen + at, t.value);
+else PB_ENTWURF.delete(offen + at);
+$('pbSave').disabled = busy || !neu || !t.value.trim();
+$('pbDel').classList.toggle('hide', !da);
+$('pbMsg').textContent = neu && t.value.trim() ? T('rn.draft') : '';
+},
+geh = (i, fokus) => {
+at = Math.max(0, Math.min(N.length, i));
+dzfTafelMal(x, N, at);
+$('pbZu').textContent = at ? T('pb.to', { m: N[at - 1] }) : T('pb.whole');
+t.value = PB_ENTWURF.get(offen + at) ?? pbText(x, at);
+stand();
+if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
+},
+sende = async text => {
+const ply = at;
+busy = true;
+stand();
+try {
+x.notes = (
+await api('/api/groups/talks/' + x.id, { method: 'POST', body: JSON.stringify({ ply, text }) })
+).notes;
+PB_ENTWURF.delete(offen + ply);
+busy = false;
+if (!s.isConnected) return;
+pbPunkte(x);
+if (at === ply) {
+if (!text) t.value = '';
+stand();
+if (text) $('pbMsg').textContent ||= T('rn.saved');
+}
+} catch (e) {
+stErr(e);
+busy = false;
+if (!s.isConnected) return;
+stand();
+$('pbMsg').textContent = T(e.status === 404 ? 'pb.gone' : 'rn.fail');
+}
+};
+t.oninput = stand;
+$('pbSave').onclick = () => sende(t.value.trim());
+$('pbDel').onclick = async () => {
+if (await askBox(T('pb.del') + '?', { yes: T('mk.del'), danger: true })) await sende('');
+t.focus({ preventScroll: true });
+};
+dzfTafelAn(x, N, () => at, geh);
+pbPunkte(x);
+geh(at);
 }
 const WM = { games: new Map(), shown: 40 };
 const WM_ERAS = [2006, 1993, 1948, 0];
@@ -14137,6 +14413,7 @@ weg = (id, titel, body) =>
 const w = bdPanel(
 'sow',
 icon('link') + ' ' + esc(trRaw('Teilen')),
+'<div id="tlPb"></div>' +
 (o.raetsel ? weg('tlRaetsel', esc(T('tl.send')), tlRaetselHTML()) : '') +
 weg(
 'tlFen',
@@ -14194,6 +14471,7 @@ $('tlFenMehr').onclick = () => geben('tlFenCopy', o.fen);
 $('tlPgnMehr').onclick = () => geben('tlPgnCopy', text());
 }
 if (o.raetsel) tlRaetsel(w, o.raetsel);
+if (o.partie) pbTeilen(w.querySelector('#tlPb'), o.partie);
 }
 const tlRaetselHTML = () =>
 `<p class="hide" id="soloes"></p><input type="text" id="soq" placeholder="${esc(T('tl.who'))}" aria-label="${esc(T('tl.who'))}" autocomplete="off"><div id="sores" class="chips"></div><div id="sosel" class="chips"></div><div class="hide" id="sorest"><input type="text" id="sonote" maxlength="200" placeholder="${esc(T('tl.note'))}" aria-label="${esc(T('tl.note'))}"><button type="button" class="btn pri" id="sogo">${esc(T('tl.go'))}</button></div><p class="hint" id="somsg" role="status"></p>`;
@@ -14319,6 +14597,7 @@ tlOpen({
 fen,
 wort: offen ? 'tl.pos' : 'tl.game',
 pgn: offen ? { fen } : { headers: GV.headers, san: GV.san, fen: GV.fens[0], notes: GV.trainerNotes },
+partie: !offen && GV.srvId ? pbAus(GV) : null,
 raetsel: base && pre && fen === GV.fens[i] && !new Chess(fen).game_over() ? raetsel() : null,
 });
 }

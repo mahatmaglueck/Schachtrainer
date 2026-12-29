@@ -19,7 +19,7 @@ final class JourneyPlan {
 
 	/** Häkchen, an dem eine Meldung hängt: neue Geschichten an neuen Abenteuern, Weltmeister an den Herausforderungen. */
 	public static function pref(string $type): string {
-		return ['story' => 'event', 'champion' => 'rival'][$type] ?? $type;
+		return ['story' => 'event', 'champion' => 'rival', 'talk' => 'task'][$type] ?? $type;
 	}
 
 	/**
@@ -148,6 +148,6 @@ final class JourneyPlan {
 			return !empty($hero['done'][$first[$id] ?? $id . '1']) ? 0 : 5;
 		}
 		// Eine Aufgabe vom Dozenten hat einen Termin und geht vor.
-		return ['task'=>0, 'rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
+		return ['task'=>0, 'talk'=>1, 'rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
 	}
 }

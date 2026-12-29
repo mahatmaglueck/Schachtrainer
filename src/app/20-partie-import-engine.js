@@ -114,6 +114,7 @@ function loadGame(txt) {
     chat: [],
   });
   GV.srvId = null;
+  GV.talks = null;
   GV.op = detectOpening(fens[0], uci, headers);
   if (GV.op)
     log(

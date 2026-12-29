@@ -38,6 +38,7 @@ namespace {
 	require __DIR__ . '/../lib/Service/Groups.php';
 	require __DIR__ . '/../lib/Service/Tasks.php';
 	require __DIR__ . '/../lib/Service/GroupWeak.php';
+	require __DIR__ . '/../lib/Service/Talks.php';
 	require __DIR__ . '/../lib/Controller/GroupController.php';
 	use OCA\Schachtrainer\Service\Tasks;
 	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Aufgaben: ' . $what); } }
@@ -48,8 +49,10 @@ namespace {
 	$ag = new Gruppe('ag', ['ada', 'ben', 'carl']);
 	$sub->of = ['jana' => ['ag' => $ag], 'otto' => ['alt' => new Gruppe('alt', ['dora'])]];
 	$sub->users = $users; $nc = new OCP\IGroupManager(); $nc->all = [$ag, $sub->of['otto']['alt'], $leer = new Gruppe('leer', ['ada'])];
-	$groups = new OCA\Schachtrainer\Service\Groups($sub, $users, $nc); $tasks = new Tasks($db, $groups); $merker = new Merker(); $weak = new OCA\Schachtrainer\Service\GroupWeak($db, $groups, $merker);
-	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks, $weak);
+	$groups = new OCA\Schachtrainer\Service\Groups($sub, $users, $nc); $tasks = new Tasks($db, $groups); $merker = new Merker(); $weak = new OCA\Schachtrainer\Service\GroupWeak($db, $groups, $merker); $talks = new OCA\Schachtrainer\Service\Talks($db, $groups);
+	$db->pdo->exec('CREATE TABLE st_games (id INTEGER PRIMARY KEY, user_id TEXT)'); $db->pdo->exec("INSERT INTO st_games VALUES (7,'ada'), (8,'ben'), (9,'ada')");
+	$db->pdo->exec('CREATE TABLE st_game_talks (id INTEGER PRIMARY KEY, user_id TEXT, teacher_uid TEXT, game_id INTEGER, game TEXT, notes TEXT, created INTEGER, noted INTEGER DEFAULT 0, seen INTEGER DEFAULT 0, UNIQUE(user_id, game_id, teacher_uid))');
+	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks, $weak, $talks);
 	$bald = gmdate('Y-m-d', time() + 7 * 86400);
 	$zahl = fn (string $t) => (int)$db->pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn();
 
@@ -93,7 +96,7 @@ namespace {
 	// Was der Dozent bekommt: Aufgaben und an wen. Keine Elo, keine Partien, keine Prozentzahl, keine Übungen.
 	$sieht = function () use ($als): array { return $als('jana')->index()->data['groups'][0]; };
 	$g = $sieht();
-	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
+	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks', 'talks'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
 	check(array_keys($g['tasks'][0]) === ['id', 'kind', 'item', 'fen', 'moves', 'goal', 'due', 'to', 'begun', 'done'] && $g['tasks'][0]['to'] === ['ada', 'ben'], 'Aufgabe: ' . json_encode($g['tasks']));
 	// Fertig, angefangen oder offen. Die Zahl dahinter bleibt bei der lernenden Person.
 	$stand = fn (): array => [$sieht()['tasks'][0]['begun'], $sieht()['tasks'][0]['done']];
@@ -183,5 +186,38 @@ namespace {
 	foreach (['ada', null] as $uid) { check($als($uid)->weak()->status === 403, 'nur für die eigene Gruppe: ' . $uid); }
 	check(array_column($als('otto')->weak()->data['groups'], 'id') === ['alt'] && $als('otto')->weak()->data['groups'][0]['weak'] === null, 'Otto sieht nur seine Gruppe');
 	$merker->d = ['x' => 1]; $sub->of = []; check($als('jana')->weak()->status === 403, 'Rechte weg, Zugang weg, auch mit gemerktem Wert'); $sub->of = $vorher;
+
+	// Partien besprechen: Ohne Zeigen sieht der Dozent nichts. Zeigen geht nur mit der eigenen Partie und dem eigenen Dozenten.
+	$ag->m = ['ada', 'ben', 'carl']; $zug = ['white' => 'Ada', 'black' => 'Otto', 'event' => '', 'date' => '2026.12.29', 'result' => '0-1', 'moves' => 'e2e4 e7e5 g1f3', 'side' => 'b', 'geheim' => 'Notiz'];
+	$bei = fn (string $uid = 'jana'): array => $als($uid)->index()->data['groups'][0]['talks'];
+	$neu = fn (string $uid = 'ada'): array => $als($uid)->mine()->data['talks'];
+	check($bei() === [] && $als('ada')->talks()->data['talks'] === [], 'nichts gezeigt');
+	foreach ([['ada', 8, 'jana'], ['ada', 7, 'otto'], ['ada', 7, 'ben'], ['ada', 7, 'ada'], ['dora', 7, 'jana'], [null, 7, 'jana'], ['jana', 7, 'jana']] as [$u, $g, $an]) { check($als($u)->show($g, $an, $zug)->status === 400, "zeigen: $u $g $an"); }
+	foreach ([['moves' => 'e4 e5'], ['moves' => ''], ['moves' => ['x']], ['fen' => 'kaputt'], ['moves' => implode(' ', array_fill(0, 601, 'e2e4'))]] as $x) { check($als('ada')->show(7, 'jana', $x + $zug)->status === 400, 'ungültig: ' . substr(json_encode($x), 0, 60)); }
+	check($bei() === [] && $zahl('st_game_talks') === 0, 'nichts davon ist angekommen');
+	$x = $als('ada')->show(7, 'jana', $zug)->data; $id = $x['id'];
+	check($x['notes'] === [] && $x['side'] === 'b' && $x['from'] === ['uid' => 'jana', 'name' => 'Jana'] && !isset($x['geheim']), 'gezeigt: ' . json_encode($x));
+	check($als('ada')->show(7, 'jana', $zug)->data['id'] === $id && $zahl('st_game_talks') === 1, 'zweimal zeigen ergibt eine');
+	check(count($bei()) === 1 && $bei()[0]['by'] === ['uid' => 'ada', 'name' => 'Ada'] && $bei()[0]['moves'] === 'e2e4 e7e5 g1f3' && $bei('otto') === [], 'nur Jana sieht sie');
+	// Anmerken darf nur, wem sie gezeigt wird, und nur zu Zügen, die es gibt.
+	foreach ([['otto', $id, 1, 'x'], ['ada', $id, 1, 'x'], [null, $id, 1, 'x'], ['jana', $id, 4, 'x'], ['jana', $id, -1, 'x'], ['jana', $id + 1, 1, 'x'], ['jana', $id, 1, str_repeat('x', 1001)]] as [$u, $i, $p, $t]) { check($als($u)->note($i, $p, $t)->status === 404, "anmerken: $u $i $p"); }
+	check($neu() === [], 'noch nichts zu lesen');
+	check($als('jana')->note($id, 3, ' Gut entwickelt! ')->data['notes'] === [[3, 'Gut entwickelt!']] && $als('jana')->note($id, 0, 'Schöne Partie')->data['notes'] === [[0, 'Schöne Partie'], [3, 'Gut entwickelt!']], 'nach Zügen geordnet');
+	check(count($neu()) === 1 && $neu()[0]['notes'][1] === [3, 'Gut entwickelt!'] && $neu('ben') === [], 'Ada hat etwas zu lesen');
+	$als('ben')->seen($id); check(count($neu()) === 1, 'Ben liest nicht für Ada'); $als('ada')->seen($id); check($neu() === [] && count($als('ada')->talks()->data['talks']) === 1, 'gelesen, aber noch da');
+	check($als('jana')->note($id, 3, 'Oder c4')->data['notes'][1] === [3, 'Oder c4'] && count($neu()) === 1, 'geändert ist wieder neu'); $als('ada')->seen($id);
+	check($als('jana')->note($id, 3, '')->data['notes'] === [[0, 'Schöne Partie']] && $neu() === [], 'Löschen meldet sich nicht');
+	// Noch nicht besprochene stehen vorn. Besprochene gehen beim Dozenten nach 30 Tagen, bei Ada bleiben sie.
+	$als('ada')->show(9, 'jana', $zug); check(array_column($bei(), 'game') === [9, 7], 'offene zuerst');
+	check(array_column($talks->shown('jana', time() + 31 * 86400)['ag'], 'game') === [9] && count($talks->mine('ada')) === 2, 'nach 30 Tagen');
+	check($als('jana')->note($id, 0, '')->data['notes'] === [] && array_column($talks->shown('jana', time() + 31 * 86400)['ag'], 'game') === [9, 7], 'ohne Anmerkung wieder offen'); $als('jana')->note($id, 0, 'Schöne Partie');
+	// Gruppe verlassen, Rechte weg oder gesperrt: sofort nichts mehr. Gelöscht wird beim Aufräumen, gesperrte Konten bleiben.
+	$ag->m = ['ben']; check($bei() === [] && $talks->mine('ada') === [] && $als('jana')->note($id, 1, 'x')->status === 404, 'Ada ist gegangen');
+	$users->off = ['ada']; $talks->clean(); check($zahl('st_game_talks') === 2, 'gesperrt ist nicht gegangen'); $users->off = []; $ag->m = ['ada', 'ben', 'carl']; $talks->clean(); check($zahl('st_game_talks') === 2 && count($bei()) === 2, 'wieder da');
+	$sub->of = []; check($als('jana')->note($id, 1, 'x')->status === 404 && $talks->mine('ada') === [], 'Jana verwaltet die Gruppe nicht mehr'); $sub->of = $vorher;
+	// Zurücknehmen kann nur Ada, dann ist auch die Anmerkung weg.
+	foreach (['ben', 'jana', null] as $u) { check($als($u)->hide($id)->status === 404, 'fremd zurücknehmen: ' . $u); }
+	check($als('ada')->hide($id)->status === 200 && array_column($bei(), 'game') === [9] && $als('jana')->note($id, 1, 'x')->status === 404, 'zurückgenommen');
+	$ag->m = ['ben']; $talks->clean(); check($zahl('st_game_talks') === 0, 'aufgeräumt');
 	echo "Aufgaben: nur an die eigene Gruppe, jeder sieht nur seine, wer geht, verschwindet\n";
 }

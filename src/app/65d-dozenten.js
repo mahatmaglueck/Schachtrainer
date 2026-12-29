@@ -1,6 +1,6 @@
 /* ================= Dozenten-Bereich =================
    Zugang im Kopf des eigenen Profils, nur für Gruppenadministration in Nextcloud. Der Server prüft das bei jeder Abfrage noch einmal
-   (GroupController). Je Gruppe eine Reihe: neue Aufgabe, dahinter die laufenden, darunter die Mitglieder.
+   (GroupController). Je Gruppe eine Reihe: neue Aufgabe, dahinter die laufenden. Darunter gezeigte Partien (65f-partie-besprechen.js) und die Mitglieder.
    Wie die Aufgaben bei den Lernenden ankommen, steht in 40c-aufgaben.js. Alles zur Partie mit Fragen: 65e-partie-aufgeben.js. */
 const dzKnopf = () =>
   window.__NC?.teach
@@ -27,7 +27,7 @@ function dzGruppe(g, i) {
     karten.length
       ? tdGroup('dzG' + i, g.name, karten, true, zahl)
       : `<section class="tdGroup"><div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div></section>`
-  }${n ? `<div data-dzweak="${i}">${dzSchwer(g, i)}</div>` : ''}${
+  }${tdGroup('dzP' + i, T('pb.row'), (g.talks || []).map(pbKarte), true)}${n ? `<div data-dzweak="${i}">${dzSchwer(g, i)}</div>` : ''}${
     n
       ? `<ul class="dzListe">${g.members.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>`
       : ''
@@ -94,7 +94,15 @@ async function dzPaint(w, fokus) {
         );
       }),
   );
-  if (fokus) box.querySelector(fokus)?.focus();
+  box.querySelectorAll('[data-pbd]').forEach(
+    b =>
+      (b.onclick = () =>
+        pbSchreiben(
+          DZ.groups.flatMap(g => g.talks || []).find(x => x.id === +b.dataset.pbd),
+          () => dzPaint(w, `[data-pbd="${b.dataset.pbd}"]`),
+        )),
+  );
+  if (fokus) box.querySelector(fokus)?.focus({ preventScroll: true });
   dzSchwerLoad(w);
 }
 

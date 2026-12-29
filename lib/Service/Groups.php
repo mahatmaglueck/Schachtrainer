@@ -46,6 +46,21 @@ class Groups {
 		return $u && !$group->inGroup($u);
 	}
 
+	/** Die Gruppe, über die ein Dozent jemanden jetzt sieht, sonst null. Sich selbst sieht niemand so. */
+	public function between(string $teacher, string $uid): ?IGroup {
+		foreach ($teacher === $uid ? [] : $this->own($teacher) as $g) {
+			if ($this->member($g, $uid)) {
+				return $g;
+			}
+		}
+		return null;
+	}
+
+	/** Haben beide ein aktives Konto und trotzdem nichts mehr miteinander zu tun? Ein gesperrtes Konto kann wiederkommen. */
+	public function apart(string $teacher, string $uid): bool {
+		return $this->users->get($teacher)?->isEnabled() && $this->users->get($uid)?->isEnabled() && !$this->between($teacher, $uid);
+	}
+
 	public function name(string $uid): string {
 		return $this->users->get($uid)?->getDisplayName() ?? '';
 	}
