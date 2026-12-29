@@ -2587,6 +2587,17 @@ sp.fit,passt zu dir,a good match for you,a tu medida,à ta portée,combina com v
 today.cards,{n} Lernkarten für dich,{n} flashcards for you,{n} tarjetas para ti,{n} fiches pour toi,{n} cartões para você,{n} 张学习卡等着你,Карточки для тебя: {n},{n} leerkaarten voor jou,{n} schede per te,Fiszki dla ciebie: {n},学習カードが{n}枚あります
 today.card1,1 Lernkarte für dich,1 flashcard for you,1 tarjeta para ti,1 fiche pour toi,1 cartão para você,1 张学习卡等着你,1 карточка для тебя,1 leerkaart voor jou,1 scheda per te,1 fiszka dla ciebie,学習カードが1枚あります
 today.cardnext,Als Nächstes: {t},Up next: {t},A continuación: {t},Ensuite : {t},A seguir: {t},接下来：{t},Дальше: {t},Hierna: {t},Prossima: {t},Następnie: {t},次：{t}
+zz.t,Zu zweit am Brett,Two at one board,Dos en un tablero,À deux sur un échiquier,A dois no tabuleiro,两人同盘对弈,Вдвоём за доской,Met z’n tweeën aan één bord,In due alla scacchiera,We dwoje przy szachownicy,ふたりで一つの盤
+zz.kurz,Zu zweit,Side by side,En persona,Côte à côte,Frente a frente,面对面,Вдвоём,Samen,Di persona,We dwoje,対面
+zz.wer,Wer spielt mit?,Who is playing with you?,¿Quién juega contigo?,Qui joue avec toi ?,Quem joga com você?,谁和你下？,Кто играет с тобой?,Wie speelt er mee?,Chi gioca con te?,Kto gra z tobą?,だれと指す？
+zz.gast,Gast,Guest,Invitado,Invité,Convidado,客人,Гость,Gast,Ospite,Gość,ゲスト
+zz.weiss,Weiß hat,White is,Las blancas son de,Les blancs sont pour,As brancas ficam com,执白,Белыми играет,Wit is voor,Il Bianco è di,Białymi gra,白番
+zz.los,Auslosen,Draw lots,Sorteo,Au hasard,Sortear,抽签,Жребий,Loten,A sorte,Losowanie,抽選
+zz.ende,Beenden,End game,Terminar,Terminer,Encerrar,结束对局,Закончить,Beëindigen,Termina,Zakończ,終わる
+zz.auf,{n} gibt auf,{n} resigns,{n} abandona,{n} abandonne,{n} desiste,{n} 认输,{n} сдаётся,{n} geeft op,{n} abbandona,{n} poddaje partię,{n} が投了
+zz.sieg,{n} gewinnt,{n} wins,Gana {n},{n} gagne,{n} vence,{n} 获胜,Победа: {n},{n} wint,Vince {n},Wygrywa {n},{n} の勝ち
+zz.back,Zurückgenommen: {m},Taken back: {m},Deshecha: {m},Coup repris : {m},Lance desfeito: {m},已悔棋：{m},Ход взят назад: {m},Teruggenomen: {m},Mossa ritirata: {m},Cofnięto: {m},待った：{m}
+zz.drei,dreimal dieselbe Stellung,same position three times,la misma posición tres veces,trois fois la même position,mesma posição três vezes,同一局面出现三次,троекратное повторение,driemaal dezelfde stelling,stessa posizione tre volte,trzykrotne powtórzenie,千日手（同一局面3回）
 zt.zug,1 Zug,1 move,1 jugada,1 coup,1 lance,1步,Ходов: 1,1 zet,1 mossa,Ruchy: 1,1手
 zt.zuege,{n} Züge,{n} moves,{n} jugadas,{n} coups,{n} lances,{n}步,Ходов: {n},{n} zetten,{n} mosse,Ruchy: {n},{n}手
 zt.hoch,Drei Stellungen allein gelöst. Ab jetzt brauchst du bis zum Gewinn einen Zug mehr.,Three positions solved on your own. From now on it takes one more move to win something.,Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.,"Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.",Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.,你独立解出了三个局面。从现在起，要多走一步才能得利。,Три позиции решены без помощи. Теперь до выигрыша нужен ещё один ход.,Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.,Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.,Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.,3つの局面を自力で解いた。これからは、得をするまでにもう1手必要になる。

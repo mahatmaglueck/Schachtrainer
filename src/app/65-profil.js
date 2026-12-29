@@ -25,7 +25,9 @@ const prList = rows => (rows.length ? `<ul class="prList">${rows.map(x => `<li>$
 /* Deine gespeicherten Partien gegen eine Figur, neueste zuerst */
 function prVersus(c) {
   const name = c.n.toLowerCase();
-  return (TV.data?.games || []).filter(
+  // Partien zu zweit an einem Gerät zählen nicht zur Leistung und stehen deshalb nur in der Partienliste.
+  const L = c.site === 'duo' ? (SP.games || []).filter(g => g.source === 'duo') : TV.data?.games || [];
+  return L.filter(
     g =>
       g.my_color &&
       String((g.my_color === 'w' ? g.black : g.white) || '')
@@ -468,7 +470,9 @@ function prPerson(key) {
         ? 'match'
         : p.src === 'chesscom'
           ? 'site'
-          : '';
+          : p.src === 'duo'
+            ? 'duo'
+            : '';
   return {
     key,
     kind: 'plat',
@@ -1181,6 +1185,11 @@ function prBind(w, D, B) {
     if (k === 'live') {
       close();
       lgPage(D.n);
+      return;
+    }
+    if (k === 'duo') {
+      close();
+      zzSeite(D.n);
       return;
     }
     if (k === 'match') {

@@ -274,7 +274,7 @@ class Champions {
 		$q = $this->db->getQueryBuilder();
 		$q->select('uci', 'my_color', 'played_at')->from('st_games')->where($q->expr()->eq('user_id', $q->createNamedParameter($uid)))
 			->andWhere($q->expr()->isNotNull('uci'))->andWhere($q->expr()->isNotNull('my_color'))
-			->andWhere($q->expr()->neq('source', $q->createNamedParameter('pgn')))
+			->andWhere($q->expr()->neq('source', $q->createNamedParameter('pgn')))->andWhere($q->expr()->neq('source', $q->createNamedParameter('duo')))
 			->orderBy('played_at', 'DESC')->setMaxResults(self::KEEP);
 		$rows = array_map(fn ($g) => [(int)$g['played_at'], (string)$g['uci'], (string)$g['my_color']], $q->executeQuery()->fetchAll());
 		foreach (['white' => 'w', 'black' => 'b'] as $col => $side) {

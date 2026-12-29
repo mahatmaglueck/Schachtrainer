@@ -101,7 +101,7 @@ function spOpen() {
       .sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0)),
     bot = spResumeCard();
   return [
-    ...(MEHR.da ? cpKacheln() : []),
+    ...(MEHR.da ? [...cpKacheln(), ...zzKarte()] : []),
     ...L.filter(wartet).map(karte),
     ...(bot ? [bot] : []),
     ...L.filter(d => !wartet(d)).map(karte),
@@ -162,11 +162,19 @@ function spBots(nur) {
 }
 
 /* ---------- Gegner: Nextcloud, Lichess, Chess.com und importierte Partien ---------- */
-const SP_SRC = { nc: 'Nextcloud', lichess: 'Lichess', chesscom: 'Chess.com', pgn: 'PGN' };
+const SP_SRC = {
+  nc: 'Nextcloud',
+  lichess: 'Lichess',
+  chesscom: 'Chess.com',
+  pgn: 'PGN',
+  get duo() {
+    return T('zz.kurz');
+  },
+};
 async function spPeopleLoad() {
   if (!window.__SERVER || typeof api !== 'function' || SPV.peopleAt > Date.now() - 6e4) return;
   SPV.peopleAt = Date.now();
-  const jobs = ['lichess', 'chesscom', 'pgn'].map(s =>
+  const jobs = ['lichess', 'chesscom', 'pgn', 'duo'].map(s =>
     api('/api/games?source=' + s + '&limit=100')
       .then(j => j?.games || [])
       .catch(e => {
@@ -235,6 +243,8 @@ function spPersonKey(p) {
   const bot = ['lichess', 'chesscom'].includes(p.src) ? pfBot({ site: p.src, name: p.name }) : null;
   return bot ? 'b' + bot.id : 'pp:' + p.k;
 }
+// Jemand zum Spielen, nicht „Alle“, „Zu zweit am Brett“ oder „Freund herausfordern“
+const spPerson = x => !['more', 'duo-neu', 'invite'].includes(x.id);
 function spFriends(nur) {
   const out = spPeople()
     // Was noch läuft, steht unter „Offene Partien“. Hier stehen Leute, gegen die schon eine Partie zu Ende ging.
@@ -245,13 +255,17 @@ function spFriends(nur) {
       const r = [p.src === 'nc' ? '' : SP_SRC[p.src], spResTx(g.r, g.me), spWhen(g.at)].filter(Boolean).join(' · ');
       return {
         id: 'friend-' + p.k,
-        art: { ic: p.src === 'nc' ? 'user' : 'globe', n: (Array.from(p.name || '')[0] || '').toUpperCase() },
+        art: {
+          ic: ['nc', 'duo'].includes(p.src) ? 'user' : 'globe',
+          n: (Array.from(p.name || '')[0] || '').toUpperCase(),
+        },
         t: p.name,
         r,
         k: spResTx(g.r, g.me),
         go: () => spProfile(spPersonKey(p)),
       };
     });
+  out.push({ id: 'duo-neu', art: { ic: 'users' }, t: T('zz.t'), go: () => zzSeite() });
   // Herausfordern geht nur innerhalb der Nextcloud. Die Karte steht immer da, damit die Reihe nie fehlt (Wunsch von René, 26.12.2026).
   if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
   return out;
@@ -564,7 +578,7 @@ function spSide() {
   const nur = (SPV.nur ||= {}),
     // Den Stern gibt es, sobald die Reihe jemanden zeigt. „Alle Bots“ und „Freund herausfordern“ zählen nicht.
     reihe = (id, t, f) => {
-      const da = f().some(x => x.id !== 'more' && x.id !== 'invite'),
+      const da = f().some(spPerson),
         an = da && !!nur[id],
         items = f(an);
       return [
@@ -574,7 +588,7 @@ function spSide() {
         da
           ? `<button type="button" class="btn spStern${an ? ' on' : ''}" data-spnur="${id}" aria-pressed="${an}" aria-label="${esc(T('mk.nur', { t }))}" title="${esc(T('mk.nur', { t }))}">${icon('star')}</button>`
           : '',
-        an && !items.some(x => x.id !== 'more' && x.id !== 'invite') ? T('mk.leer') : '',
+        an && !items.some(spPerson) ? T('mk.leer') : '',
       ];
     };
   const G = [

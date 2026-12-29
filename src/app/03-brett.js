@@ -931,7 +931,9 @@ function moveNow() {
                 ? MT.id
                 : mode === 'lichess'
                   ? LG.id
-                  : PR.mode),
+                  : mode === 'duo'
+                    ? ZZ.id
+                    : PR.mode),
         n: seq.length,
         u: seq[seq.length - 1] || null,
         seq,

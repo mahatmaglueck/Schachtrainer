@@ -81,6 +81,10 @@ async function schnittstellen(){
   const ex=await ruf('anna','GET','/api/export.pgn');assert.equal(ex.code,200);assert(ex.s.includes('Ännchen Müller'))
   await gut('anna','DELETE','/api/games/'+id);assert.equal((await gut('anna','GET','/api/games')).total,1+vor)
  })
+ await teil('Zu zweit am Brett: steht unter Partien, zählt aber nirgends mit',async()=>{
+  const {id}=await gut('anna','POST','/api/games',{record:partie('duo-1',{source:'duo',white:'Änna',black:'Mila',my_color:'w',played_at:1766001000})}),l=(await gut('anna','GET','/api/games?source=duo')).games;assert.deepEqual(l.map(g=>[g.id,g.source,g.black]),[[id,'duo','Mila']]);assert.ok((await gut('anna','GET','/api/games')).games.some(g=>g.id===id))
+  const i=(await gut('anna','GET','/api/insights')).games;assert.ok(i.length&&!i.some(g=>g.id===id),'nicht in der Leistung');const s=(await gut('anna','GET','/api/shadow')).games.length;await gut('anna','DELETE','/api/games/'+id);assert.equal((await gut('anna','GET','/api/shadow')).games.length,s,'nicht im Schatten')
+ })
  await teil('Spielstand mit Umlauten und Schachzeichen',async()=>{
   await gut('anna','PUT','/api/hero',{...HELD,xp:150});const h=(await gut('anna','GET','/api/hero')).hero;assert.deepEqual([h.xp,h.name],[150,'Änna ♞'])
   await gut('anna','PUT','/api/state',{k:'lm',v:{'ital':{b:1,d:5}}});assert.deepEqual((await gut('anna','GET','/api/state')).lm,{ital:{b:1,d:5}})

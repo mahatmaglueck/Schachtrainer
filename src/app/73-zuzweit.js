@@ -1,0 +1,448 @@
+/* ================= Zu zweit an einem Brett (Wunsch von René, 28.12.2026) =================
+   Zwei Menschen, ein Gerät: Wer dran ist, zieht am Bildschirm oder auf dem elektronischen Brett (ebSpiel in 71c-brettspiel.js).
+   Während der Partie gibt es keine Tipps und keine Bewertung, für beide gleich. Danach liegt sie mit beiden Namen unter „Partien“.
+   Die Quelle „duo“ zählt nirgends mit: nicht für Elo, Reise oder Spielstärke (ApiController::insights).
+   Bis zum Ende steht die Partie auch in ot-duo. Wer hinausgeht, hält die Uhr an und findet sie unter „Offene Partien“. */
+const ZZ = {
+  on: false,
+  id: 0,
+  g: null,
+  n: '',
+  ich: 'w',
+  tc: 'off',
+  t: {},
+  at: 0,
+  uhr: [],
+  res: '',
+  grund: '',
+  msg: '',
+};
+const ZZ_KEY = 'ot-duo',
+  ZZ_ZEIT = [...PR_ZEIT, '30+0'];
+EXTM.push('duo');
+const zzLive = () => ZZ.on && !ZZ.res;
+const zzAnders = c => (c === 'w' ? 'b' : 'w');
+const zzName = c => (c === ZZ.ich ? hjName() : ZZ.n);
+const zzZahl = () => ZZ.g.history().length;
+// Die Uhr läuft ab dem ersten Zug.
+const zzLaeuft = () => (zzLive() && ZZ.tc !== 'off' && zzZahl() ? ZZ.g.turn() : null);
+const zzRest = (c, jetzt = Date.now()) => Math.max(0, ZZ.t[c] - (zzLaeuft() === c ? Math.max(0, jetzt - ZZ.at) : 0));
+
+/* ---------- Vor der Partie: eine Seite ---------- */
+const zzOffen = () => {
+  try {
+    const x = JSON.parse(ls.get(ZZ_KEY, 'null'));
+    if (!x || typeof x.n !== 'string' || !Array.isArray(x.m) || !x.m.length || !ZZ_ZEIT.includes(x.tc)) return null;
+    const g = new Chess();
+    if (!x.m.every(u => mvUci(g, String(u))) || g.game_over()) return null;
+    return { ...x, g };
+  } catch (e) {
+    stErr(e);
+    return null;
+  }
+};
+function zzSeite(name) {
+  const w = {
+    n: name ?? ls.get('ot-duo-n', ''),
+    weiss: ls.get('ot-duo-w', 'ich'),
+    tc: ZZ_ZEIT.includes(ls.get('ot-duo-tc')) ? ls.get('ot-duo-tc') : 'off',
+  };
+  const wer = [
+      ['ich', hjName()],
+      ['gast', ''],
+      ['los', T('zz.los')],
+    ],
+    gast = () => w.n.trim() || T('zz.gast'),
+    p = hjPage(
+      'zzset',
+      esc(T('zz.t')),
+      `<form class="zzForm"><label class="lgName">${esc(T('zz.wer'))}<input id="zzN" maxlength="40" autocomplete="off" value="${esc(w.n)}" placeholder="${esc(T('zz.gast'))}"></label>
+  <p class="ngl" id="zzWH">${esc(T('zz.weiss'))}</p><div class="seg ngseg" role="group" aria-labelledby="zzWH">${wer.map(([k, t]) => `<button type="button" data-w="${k}">${esc(t)}</button>`).join('')}</div>
+  <p class="ngl" id="zzTH">${esc(T('ng.time'))}</p><div class="chips lgTc" role="group" aria-labelledby="zzTH">${ZZ_ZEIT.map(t => `<button type="button" class="chip" data-tc="${t}">${esc(spTcTx(t))}</button>`).join('')}</div>
+  <button class="btn pri">${esc(T('ng.go'))}</button></form>`,
+    );
+  const malen = () => {
+    p.querySelector('[data-w=gast]').textContent = gast();
+    for (const [k, v] of [
+      ['w', w.weiss],
+      ['tc', w.tc],
+    ])
+      p.querySelectorAll(`[data-${k}]`).forEach(b => {
+        b.classList.toggle('on', b.dataset[k] === v);
+        b.setAttribute('aria-pressed', b.dataset[k] === v);
+      });
+  };
+  $('zzN').oninput = e => {
+    w.n = e.target.value;
+    malen();
+  };
+  p.querySelector('form').onclick = e => {
+    const b = e.target.closest('[data-w],[data-tc]');
+    if (!b) return;
+    if (b.dataset.w) w.weiss = b.dataset.w;
+    else w.tc = b.dataset.tc;
+    malen();
+  };
+  p.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const los = () => {
+        ls.set('ot-duo-n', w.n.trim());
+        ls.set('ot-duo-w', w.weiss);
+        ls.set('ot-duo-tc', w.tc);
+        p.__close(true);
+        zzStart(gast(), w.weiss === 'los' ? (Math.random() < 0.5 ? 'w' : 'b') : w.weiss === 'ich' ? 'w' : 'b', w.tc);
+      },
+      x = zzOffen();
+    if (!x) return los();
+    askBox(spS('Laufende Partie', 'Game in progress'), {
+      danger: true,
+      yes: spS('Neue Partie', 'New game'),
+      done: los,
+      no: T('today.togame'),
+      back: zzWeiter,
+      text: spS(
+        'Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.',
+        'You are still playing {n}. If you start again, that game will be lost.',
+        { n: x.n },
+      ),
+    });
+  };
+  malen();
+}
+
+/* ---------- Partie ---------- */
+function zzStart(n, ich, tc) {
+  const ms = tc === 'off' ? 0 : tc.split('+')[0] * 60e3;
+  zzAuf({ n, ich, tc, g: new Chess(), t: { w: ms, b: ms }, uhr: [] });
+}
+function zzWeiter() {
+  const x = zzOffen();
+  if (x) zzAuf({ n: x.n, ich: x.ich === 'b' ? 'b' : 'w', tc: x.tc, g: x.g, t: x.t, uhr: x.uhr });
+}
+function zzAuf(x) {
+  if (view !== 'spiel') setView('spiel');
+  pgClear();
+  SPV.y = 0;
+  extEnter('duo');
+  if (mode !== 'duo') return;
+  Object.assign(ZZ, x, { on: true, id: ZZ.id + 1, at: Date.now(), res: '', grund: '', msg: '', pgn: '', saved: null });
+  VW.k = null;
+  prevKey = null;
+  flip = ZZ.ich === 'b';
+  if (ZZ.tc !== 'off') ZZ.iv = setInterval(zzTick, 200);
+  draw();
+  window.scrollTo(0, 0);
+}
+function zzMerken() {
+  ls.set(
+    ZZ_KEY,
+    JSON.stringify({
+      n: ZZ.n,
+      ich: ZZ.ich,
+      tc: ZZ.tc,
+      m: ZZ.g.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || '')),
+      t: ZZ.t,
+      uhr: ZZ.uhr,
+      at: Date.now(),
+    }),
+  );
+}
+// Hinaus aus der Partie: Die Uhr steht, der Stand bleibt.
+function zzWeg() {
+  if (!ZZ.on) return;
+  if (zzLive() && zzZahl()) {
+    const c = ZZ.g.turn();
+    ZZ.t[c] = zzRest(c);
+    zzMerken();
+  }
+  ZZ.on = false;
+  clearInterval(ZZ.iv);
+  zzWahl(false);
+  for (const id of ['lgTop', 'lgBot']) $(id).classList.add('hide');
+}
+// spaet: So lange stand der Zug schon auf dem elektronischen Brett, bevor er galt. Diese Zeit gehört dem Gegner.
+function zzZug(u, spaet = 0) {
+  if (!zzLive()) return;
+  const c = ZZ.g.turn(),
+    lief = zzLaeuft(),
+    jetzt = Math.max(ZZ.at, Date.now() - spaet),
+    vorher = { ...ZZ.t },
+    rest = zzRest(c, jetzt);
+  if (lief && !rest) return zzTick();
+  if (!mvUci(ZZ.g, u)) return;
+  ZZ.uhr.push(vorher);
+  ZZ.t[c] = rest + (lief ? (ZZ.tc.split('+')[1] || 0) * 1000 : 0);
+  ZZ.at = jetzt;
+  ZZ.msg = '';
+  VW.k = null;
+  zzWahl(false);
+  if (ZZ.g.game_over()) {
+    const matt = ZZ.g.in_checkmate();
+    zzEnde(
+      matt ? c : '',
+      matt
+        ? 'mt.reason.mate'
+        : ZZ.g.in_stalemate()
+          ? 'mt.reason.stalemate'
+          : ZZ.g.in_threefold_repetition()
+            ? 'zz.drei'
+            : '',
+    );
+  } else {
+    zzMerken();
+    draw();
+  }
+}
+// Gemeinsam zurücknehmen: Der Zug und die Uhr davor kommen wieder.
+function zzZurueck() {
+  if (!zzLive() || !zzZahl()) return;
+  const m = ZZ.g.undo();
+  ZZ.t = ZZ.uhr.pop() || ZZ.t;
+  ZZ.at = Date.now();
+  ZZ.msg = T('zz.back', { m: de(m.san) });
+  VW.k = null;
+  boardClear();
+  zzMerken();
+  draw();
+}
+function zzTap(n) {
+  if (!zzLive() || vwOk()) return;
+  const r = extSel(n);
+  if (r) zzZug(r.u);
+}
+function zzTick() {
+  if (!zzLive()) return;
+  const c = zzLaeuft();
+  if (c && !zzRest(c)) return zzEnde(ckKannMatt(ZZ.g, zzAnders(c)) ? zzAnders(c) : '', 'lg.time');
+  for (const [id, x] of [
+    ['lgTop', zzAnders(ZZ.ich)],
+    ['lgBot', ZZ.ich],
+  ]) {
+    const e = $(id).querySelector('.lgClock');
+    if (e) uhrStand(e, zzRest(x), !!c);
+  }
+}
+// sieger: 'w', 'b' oder '' für Remis
+function zzEnde(sieger, grund) {
+  if (!zzLive()) return;
+  const c = ZZ.g.turn();
+  ZZ.t[c] = zzRest(c);
+  ZZ.res = sieger ? (sieger === 'w' ? '1-0' : '0-1') : '1/2-1/2';
+  ZZ.grund = grund;
+  ZZ.msg = '';
+  clearInterval(ZZ.iv);
+  ls.set(ZZ_KEY, 'null');
+  boardClear();
+  zzWahl(false);
+  zenOff();
+  wachJetzt();
+  ZZ.pgn = zzPgn();
+  draw();
+  zzSpeichern().catch(stErr);
+}
+function zzPgn() {
+  const da = new Date(),
+    zwei = x => String(x).padStart(2, '0'),
+    iso = da.toISOString(),
+    kopf = {
+      Event: T('zz.t'),
+      Site: 'Schachtrainer',
+      Date: [da.getFullYear(), zwei(da.getMonth() + 1), zwei(da.getDate())].join('.'),
+      UTCDate: iso.slice(0, 10).replace(/-/g, '.'),
+      UTCTime: iso.slice(11, 19),
+      Round: '-',
+      White: zzName('w'),
+      Black: zzName('b'),
+      Result: ZZ.res,
+      GameId: crypto.randomUUID?.() || String(Date.now()),
+    };
+  if (ZZ.tc !== 'off') {
+    const [m, s] = ZZ.tc.split('+');
+    kopf.TimeControl = m * 60 + '+' + s;
+  }
+  return (
+    Object.entries(kopf)
+      .map(([k, v]) => '[' + k + ' "' + String(v).replace(/["\\\r\n\[\]]/g, ' ') + '"]')
+      .join('\n') +
+    '\n\n' +
+    ZZ.g
+      .history()
+      .map((san, i) => (i % 2 ? san : i / 2 + 1 + '. ' + san))
+      .join(' ') +
+    ' ' +
+    ZZ.res +
+    '\n'
+  );
+}
+async function zzSpeichern() {
+  if (!window.__SERVER || zzZahl() < 2) return;
+  const id = ZZ.id,
+    saved = await srvStoreGame({ pgn: ZZ.pgn, source: 'duo', my_color: ZZ.ich });
+  if (!saved) return;
+  if (id === ZZ.id) ZZ.saved = saved;
+  SPV.peopleAt = 0;
+  srvShowSource('duo');
+  await loadList(true);
+}
+
+/* ---------- Ansicht ---------- */
+function zzLeisten() {
+  const da = !$('lgTop').classList.contains('hide');
+  for (const [id, c] of [
+    ['lgTop', zzAnders(ZZ.ich)],
+    ['lgBot', ZZ.ich],
+  ]) {
+    const el = $(id);
+    el.classList.remove('hide');
+    el.classList.toggle('run', zzLive() && ZZ.g.turn() === c);
+    el.innerHTML = uhrHTML(c, zzName(c));
+    const e = el.querySelector('.lgClock');
+    if (ZZ.tc === 'off') e.remove();
+    else uhrStand(e, zzRest(c), zzLaeuft() === c);
+  }
+  if (!da) blLayout();
+}
+function zzStand() {
+  if (!ZZ.res) return T('mt.theirturn', { n: zzName(ZZ.g.turn()) });
+  const wer = ZZ.res === '1/2-1/2' ? T('mt.draw') : T('zz.sieg', { n: zzName(ZZ.res === '1-0' ? 'w' : 'b') });
+  return [wer, ZZ.grund && T(ZZ.grund)].filter(Boolean).join(' · ');
+}
+function zzCard() {
+  if (!ZZ.on) return;
+  const n = zzZahl(),
+    bis = vwCur();
+  zzLeisten();
+  $('otitle').textContent = T('zz.t');
+  for (const id of ['oprogtx', 'otrack', 'onum']) $(id).textContent = '';
+  $('olabel').textContent = zzStand();
+  $('oside').textContent = ZZ.tc === 'off' ? '' : ZZ.tc;
+  $('otext').innerHTML =
+    (ZZ.msg ? `<p data-ui="flush" role="status">${esc(ZZ.msg)}</p>` : '') +
+    (n
+      ? `<div class="zzZuege">${zlHtml(new Chess().fen(), [{ id: 'z', ab: 0, ms: ZZ.g.history({ verbose: true }).map(m => ({ u: m.from + m.to, san: m.san, c: m.color })) }], { id: 'z', i: bis })}</div>`
+      : '');
+  zlBind($('otext'), (z, i) => vwSet(i));
+  const an = $('otext').querySelector('.on'),
+    kasten = an?.closest('.zzZuege');
+  if (an) kasten.scrollTop = an.offsetTop - kasten.offsetTop - kasten.clientHeight + an.offsetHeight * 2;
+  if (ZZ.res) {
+    extRow(stT(['Nochmal', 'Again']), T('pr.analyse'));
+    $('prepb').disabled = n < 4;
+    $('prepa').disabled = false;
+  } else {
+    extRow(T('mt.resign'), trRaw('Zurücknehmen'), '');
+    toolCaption('prepa', 'flag', T('zz.ende'));
+    $('prepa').disabled = $('prepb').disabled = !n;
+  }
+  krPaint();
+}
+/* „Beenden“: Einer gibt auf, oder beide einigen sich auf Remis. Die Wahl liegt über den Kreisen (.krWahl). */
+function zzWahl(an) {
+  const el = $('mtEnde');
+  if (!an && !el.querySelector('[data-zz]')) return;
+  el.classList.toggle('hide', !an);
+  el.innerHTML = an
+    ? `<button type="button" class="btn" data-zz="">${esc(T('mt.draw'))}</button>` +
+      [ZZ.ich, zzAnders(ZZ.ich)]
+        .map(c => `<button type="button" class="btn" data-zz="${c}">${esc(T('zz.auf', { n: zzName(c) }))}</button>`)
+        .join('') +
+      krZuKnopf()
+    : '';
+  el.querySelectorAll('[data-zz]').forEach(
+    b =>
+      (b.onclick = () => {
+        const c = b.dataset.zz;
+        zzEnde(c && zzAnders(c), c ? 'mt.reason.resign' : '');
+        krFokus($('prepb'));
+      }),
+  );
+  if (an) krWahlFokus();
+}
+function zzA() {
+  if (!ZZ.res) return zzWahl(true);
+  // Noch einmal, mit getauschten Farben
+  zzStart(ZZ.n, zzAnders(ZZ.ich), ZZ.tc);
+}
+function zzB() {
+  if (!ZZ.res) return zzZurueck();
+  const { pgn, ich, saved } = ZZ;
+  zzWeg();
+  GV.from = { t: trRaw('Zur Spielauswahl'), go: () => goTab('spielen') };
+  partieAnalysieren(pgn, ich, 'duo', saved);
+}
+
+/* ---------- Karten unter „Spielen“ ---------- */
+function zzKarte() {
+  const x = zzOffen();
+  if (!x) return [];
+  const st = T('mt.theirturn', { n: x.g.turn() === x.ich ? hjName() : x.n });
+  return [
+    {
+      id: 'duo',
+      art: { fen: x.g.fen(), flip: x.ich === 'b', last: String(x.m.at(-1)) },
+      t: x.n,
+      r: [T('zz.t'), st].join(' · '),
+      k: T('zz.kurz'),
+      hot: false,
+      go: zzWeiter,
+    },
+  ];
+}
+
+/* Einhängen */
+{
+  const g0 = extG;
+  extG = () => (mode === 'duo' ? ZZ.g : g0());
+}
+{
+  const t0 = extTap;
+  extTap = n => (mode === 'duo' ? zzTap(n) : t0(n));
+}
+{
+  const c0 = extCard;
+  extCard = function () {
+    if (mode !== 'duo') return c0.apply(this, arguments);
+    $('tacrate').classList.add('hide');
+    zzCard();
+  };
+}
+for (const [id, f] of [
+  ['prepa', () => zzA()],
+  ['prepb', () => zzB()],
+]) {
+  const k0 = $(id).onclick;
+  $(id).onclick = function () {
+    return mode === 'duo' ? f() : k0.apply(this, arguments);
+  };
+}
+{
+  const e0 = extEnter;
+  extEnter = function () {
+    zzWeg();
+    return e0.apply(this, arguments);
+  };
+}
+{
+  const s0 = setMode;
+  setMode = function () {
+    zzWeg();
+    return s0.apply(this, arguments);
+  };
+}
+{
+  const s0 = spSelEnter;
+  spSelEnter = function () {
+    zzWeg();
+    return s0.apply(this, arguments);
+  };
+}
+{
+  const v0 = setView0;
+  setView0 = function (v) {
+    if (mode === 'duo') {
+      zzWeg();
+      if (v !== 'spiel') mode = 'learn';
+    }
+    return v0.apply(this, arguments);
+  };
+}

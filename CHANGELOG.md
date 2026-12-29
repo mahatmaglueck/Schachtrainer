@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.19 – 2026-12-29
+
+- **Zu zweit am Brett**: Unter **Spielen**, Reihe „Gegner“, spielst du gegen jemanden, der neben dir sitzt. Du trägst den Namen ein und wählst, wer Weiß hat und ob eine Uhr läuft. Ein eigenes Konto braucht die andere Person nicht.
+- **Auch auf dem elektronischen Brett**: Ihr zieht einfach beide, die App schreibt mit. Der Bildschirm zeigt Uhr, Züge und wer dran ist. Steht etwas falsch, leuchtet es auf dem Brett.
+- **Gleiche Bedingungen für beide**: Während der Partie gibt es keine Tipps und keine Bewertung. Ihr könnt einen Zug gemeinsam zurücknehmen, euch auf Remis einigen oder aufgeben.
+- **Danach** steht die Partie mit beiden Namen unter „Partien“ und lässt sich nachspielen und auswerten. Sie ändert weder Elo noch Reise noch Spielstärke. Geht ihr mittendrin hinaus, hält die Uhr an, und es geht unter „Offene Partien“ weiter.
+
 ## 1.95.18 – 2026-12-29
 
 - **Die Reisekarte kommt ohne Knöpfe aus**: Sie ist immer gleich klein, und die Quest, die dran ist, steht in der Mitte. Du kannst dich mit Finger, Maus oder Tastatur umsehen. Lässt du los, gleitet die Karte von selbst zu deiner Quest zurück. Orte und Held bleiben antippbar.

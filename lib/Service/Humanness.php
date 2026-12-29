@@ -268,7 +268,7 @@ class Humanness {
 			$q->select('id', 'uci', 'source', 'white', 'black', 'my_color', 'played_at')->from('st_games')
 				->where($q->expr()->eq('user_id', $q->createNamedParameter($uid)))
 				->andWhere($q->expr()->isNotNull('uci'))->andWhere($q->expr()->isNotNull('my_color'))
-				->andWhere($q->expr()->neq('source', $q->createNamedParameter('pgn')))
+				->andWhere($q->expr()->neq('source', $q->createNamedParameter('pgn')))->andWhere($q->expr()->neq('source', $q->createNamedParameter('duo')))
 				->orderBy('played_at', 'DESC')->setMaxResults(self::KEEP);
 			$games = $q->executeQuery()->fetchAll();
 			$games = array_merge($games, $this->botGames((string)$uid, array_column($games, 'id')));

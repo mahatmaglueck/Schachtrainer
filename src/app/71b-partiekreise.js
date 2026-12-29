@@ -75,7 +75,8 @@ function krWahlFokus() {
   document.querySelector('.krWahl:not(.hide)>button:not(:disabled,.hide)')?.focus({ preventScroll: true });
 }
 function krWahlZu() {
-  mtPanel('');
+  if (mode === 'duo') zzWahl(false);
+  else mtPanel('');
   krFokus($('prepa'));
 }
 $('spKreise').addEventListener('keydown', e => {

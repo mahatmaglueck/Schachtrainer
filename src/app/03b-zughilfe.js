@@ -3,6 +3,7 @@
    0 unter 800 alle Punkte · 1 ab 800 Punkte erst nach drei Sekunden · 2 ab 1200 keine Punkte · 3 ab 1600 dazu keine Hinweise ohne Nachfrage.
    Zustand: HJ.s.zh = {lv: Stufe, z: angepeilte Stufe, n: wie oft in Folge, k: letzte Messung, at: wann, neu: noch nicht angesagt}.
    Gewechselt wird erst, wenn die Elo dreimal hintereinander zur selben Stufe gehört. Die Wahl in den Einstellungen geht vor.
+   Zu zweit an einem Gerät sehen beide alle Punkte, denn vom Gast kennt die App keine Stärke.
    Im Duell mit Freunden gilt die niedrigere Stufe von beiden, sie steht beim Start fest (Matches.php). */
 const ZH_AB = [800, 1200, 1600],
   ZH_WARTE = 3000;
@@ -19,6 +20,7 @@ const zhLernt = () => {
 function zhStufe() {
   const w = zhWahl();
   if (w === 'aus') return Math.max(2, zhEigen());
+  if (mode === 'duo') return 0;
   if (mode === 'match' && MT.d) return Math.max(0, Math.min(3, +MT.d.zh || 0));
   if (w === 'an' || mode === 'mini' || zhLernt()) return 0;
   return zhEigen();

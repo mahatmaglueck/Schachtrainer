@@ -862,10 +862,7 @@ function spSync() {
     $('sphead').classList.toggle('hide', !sel);
     $('sph').textContent = T('tab.play');
     if (!sel) {
-      $('so-list').classList.toggle(
-        'hide',
-        mode == 'match' || mode === 'discuss' || mode === 'gm' || mode === 'lichess',
-      );
+      $('so-list').classList.toggle('hide', ['match', 'discuss', 'gm', 'lichess', 'duo'].includes(mode));
       $('so-add').classList.add('hide');
     }
   }
