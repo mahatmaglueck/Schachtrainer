@@ -2724,9 +2724,6 @@ fridolin: [dryly] Que répond votre adversaire à ce coup ?
 [fridolin-ke533ac28]
 fridolin: [dryly] Quels coups méritent d’être envisagés ici ?
 
-[fridolin-k19889c68]
-fridolin: [dryly] Vous êtes en échec. Comment en sortez-vous ?
-
 [fridolin-k9c0a9b8d]
 zeigt: La pièce a exactement # coups légaux. Lequel choisissez-vous ?
 fridolin: [dryly] La pièce cherchée a plusieurs coups possibles. Lequel choisissez-vous ?
@@ -8973,8 +8970,8 @@ gustav: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [gustav-k9a218ed0]
 gustav: La pièce est sans défense. Pas de reprise possible.
 
-[gustav-k9a9ad11c]
-gustav: Bien aussi – Stockfish est d’accord.
+[gustav-kb00af6d7]
+gustav: Bon, ça a l’air d’aller aussi.
 
 [gustav-kbfd560c9]
 gustav: Je vérifie ton coup …
@@ -9001,41 +8998,13 @@ gustav: Le cavalier surveille maintenant deux cases centrales.
 zeigt: # met une pièce en jeu, mais bloque ton pion d. Cherche une meilleure case.
 gustav: Cela développe une pièce, mais bloque ton pion dame. Cherche une meilleure case.
 
-[gustav-k7ab029fd]
-zeigt: Dans ta partie contre #, tu avais joué #.
-gustav: Dans ta partie, tu as joué autre chose ici.
-
 [gustav-k4305f6dd]
 zeigt: Ce n’est pas #. Encore un essai ou un indice ?
 gustav: Ce n’est pas ça. Encore, ou un indice ?
 
-[gustav-kd5361415]
-zeigt: Le meilleur coup aurait été #.
-gustav: Il y avait un meilleur coup.
-
-[gustav-ke314865b]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[gustav-k74f8b5f1]
+zeigt: Tes erreurs sont corrigées.
 gustav: C’est fait ! Tu as travaillé toutes les positions de ce type.
-
-[gustav-k825c4d0c]
-zeigt: Tu évites ainsi le mat par #.
-gustav: Ainsi, tu empêches le mat.
-
-[gustav-k7ac81b87]
-zeigt: Sur #, ton adversaire pouvait répondre par #.
-gustav: Ton adversaire avait une réponse à cela.
-
-[gustav-kf05b2659]
-zeigt: Le chemin de # à # est maintenant libre.
-gustav: Le chemin est libre pour ta pièce.
-
-[gustav-k6631ccee]
-zeigt: Depuis #, tu contrôles maintenant #.
-gustav: Avec cela, tu contrôles une case de plus.
-
-[gustav-kbd6e0b17]
-zeigt: Après #, # ne permettait pas de reprendre. Tu évites cette perte en #.
-gustav: Après le coup de ta partie, l’adversaire pouvait prendre gratuitement. Ce n’est plus possible.
 
 [gustav-k1263f3fb]
 zeigt: # met une pièce en jeu.
@@ -9044,6 +9013,204 @@ gustav: Cela met une pièce en jeu.
 [gustav-k6567fb30]
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 gustav: Compare les deux coups. Que répond ton adversaire à chacun ?
+
+[gustav-k944a8834]
+gustav: Regarde le roi. Peux-tu mater ?
+
+[gustav-kba94d75b]
+gustav: Il y a quelque chose sur l’échiquier. Quelle occasion as-tu ?
+
+[gustav-ke2f8a132]
+gustav: Oblige-le à réagir. Comment gagnes-tu un temps ?
+
+[gustav-kb3be2bdc]
+gustav: Ton adversaire prépare quelque chose. Qu’est-ce qui te menace ?
+
+[gustav-kefca583c]
+gustav: Imagine l’échiquier après. L’échange en vaut-il la peine ?
+
+[gustav-k7666017e]
+gustav: Quelle pièce n’aide pas encore vraiment ?
+
+[gustav-k2f2fc2ef]
+gustav: Regarde tes pions. Lequel passe ?
+
+[gustav-kafff9ff0]
+gustav: Commence par le début. Quels coups examinerais-tu ?
+
+[gustav-k24ab03b0]
+gustav: Regarde, tu pourrais donner échec.
+
+[gustav-k919b7765]
+gustav: Regarde, tu pourrais prendre quelque chose.
+
+[gustav-k3f8b1d0a]
+gustav: Je te montre la solution ? On la parcourt coup par coup.
+
+[gustav-kff0ff1a6]
+gustav: Compte les cases où le roi peut encore fuir.
+
+[gustav-k605abace]
+gustav: Quelle pièce de ton adversaire n’est pas défendue ?
+
+[gustav-k7ba9a46b]
+gustav: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
+
+[gustav-k94fb3398]
+gustav: Laquelle de tes pièces est attaquée ?
+
+[gustav-kf1d2f4aa]
+gustav: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
+
+[gustav-k2dfac595]
+gustav: Compte combien de fois chaque camp peut prendre sur cette case.
+
+[gustav-k683b24fb]
+gustav: Cherche la meilleure case pour chaque pièce.
+
+[gustav-ke89e4c4c]
+gustav: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
+
+[gustav-kf827b572]
+gustav: Mais il y avait un mat ici.
+
+[gustav-k9149f469]
+gustav: Tu reprends.
+
+[gustav-k6f0f288f]
+gustav: Ton pion atteint la dernière rangée et est promu.
+
+[gustav-k56a7e4c3]
+gustav: En plus, tu donnes échec.
+
+[gustav-ka9b4ef97]
+gustav: Ta pièce était attaquée de toute façon.
+
+[gustav-kb9bdaa0d]
+gustav: Ta pièce était attaquée. Maintenant elle est en sécurité.
+
+[gustav-k192204aa]
+gustav: S’il ne reprend pas, tu gardes ton gain.
+
+[gustav-k05c44b40]
+gustav: Et s’il reprend ?
+
+[gustav-k0b9cfd02]
+gustav: Et s’il prend ta pièce ?
+
+[gustav-k1e670f90]
+gustav: Il reprend.
+
+[gustav-k17e1ab74]
+gustav: On dirait un simple échange, non ?
+
+[gustav-k81aeed7d]
+gustav: À retenir :
+
+[gustav-ka707790c]
+gustav: Joue pour ton adversaire. Je te montre la meilleure réponse.
+
+[gustav-k7d3ce2df]
+gustav: Je vérifie longuement. Un instant…
+
+[gustav-kf4ece442]
+gustav: Bien vu ! Ton coup de la partie était bon. L’exercice est supprimé.
+
+[gustav-k081c5d85]
+gustav: Je ne peux pas vérifier pour l’instant. Réessaie plus tard.
+
+[gustav-k2b5cc984]
+gustav: J’ai regardé encore une fois : ce n’était pas une erreur.
+
+[gustav-k6df5b790]
+gustav: Partie passée en revue
+
+[gustav-k29a49652]
+gustav: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[gustav-k48e7b197]
+gustav: Tu prends le pion.
+
+[gustav-kf67b9eec]
+gustav: Il prend ton pion.
+
+[gustav-k15bd661a]
+gustav: Au final, tu as gagné un pion.
+
+[gustav-k91006852]
+gustav: Tu prends le cavalier.
+
+[gustav-k624fc325]
+gustav: Il prend ton cavalier.
+
+[gustav-k43df7617]
+gustav: Au final, tu as gagné le cavalier.
+
+[gustav-k8c7f3729]
+gustav: Tu prends le fou.
+
+[gustav-k42980efc]
+gustav: Il prend ton fou.
+
+[gustav-k4bc9aee6]
+gustav: Au final, tu as gagné le fou.
+
+[gustav-k0f8edbe3]
+gustav: Tu prends la tour.
+
+[gustav-k51f4a7b4]
+gustav: Il prend ta tour.
+
+[gustav-k204d55ea]
+gustav: Au final, tu as gagné la tour.
+
+[gustav-kb44f5612]
+gustav: Tu prends la dame.
+
+[gustav-k46e41d0d]
+gustav: Il prend ta dame.
+
+[gustav-kbe781283]
+gustav: Au final, tu as gagné la dame.
+
+[gustav-k259da45c]
+gustav: Au final, tu as gagné plus que tu n’as perdu.
+
+[gustav-kbc3df94a]
+gustav: Le mat est écarté.
+
+[gustav-k0cb51969]
+gustav: Ainsi, tu ne perds rien.
+
+[gustav-k351ea16f]
+gustav: Tu es mieux qu’après le coup de la partie.
+
+[gustav-kddfaa9f7]
+gustav: À chaque coup, cherche d’abord l’échec et le mat.
+
+[gustav-k82bac628]
+gustav: Cherche d’abord les pièces non défendues ou attaquées.
+
+[gustav-k69523330]
+gustav: Après la reprise, calcule encore un coup.
+
+[gustav-k0baa0866]
+gustav: Avant chaque coup, demande-toi ce que prépare ton adversaire.
+
+[gustav-k87de2212]
+gustav: Un coup avec menace laisse peu de temps à ton adversaire.
+
+[gustav-ka8540e86]
+gustav: Avant d’échanger, compte qui a le plus à la fin.
+
+[gustav-k2da3f61c]
+gustav: Si rien ne menace, améliore la pièce qui en fait le moins.
+
+[gustav-k5e2200e1]
+gustav: Un pion proche de la dernière rangée est très fort.
+
+[gustav-k2d7ca10a]
+gustav: Regarde les échecs, les prises et les menaces avant de jouer.
 
 [gustav-k6204e345]
 zeigt: Dans l’exercice : #.
@@ -10258,8 +10425,8 @@ erna: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [erna-kd4046ee2]
 erna: La pièce est sans défense. Pas de reprise possible.
 
-[erna-k9558f3ee]
-erna: Bien aussi – Stockfish est d’accord.
+[erna-k9670c121]
+erna: Bon, ça a l’air d’aller aussi.
 
 [erna-k28d42a6b]
 erna: Je vérifie ton coup …
@@ -10286,41 +10453,13 @@ erna: Le cavalier surveille maintenant deux cases centrales.
 zeigt: # met une pièce en jeu, mais bloque ton pion d. Cherche une meilleure case.
 erna: Cela développe une pièce, mais bloque ton pion dame. Cherche une meilleure case.
 
-[erna-k6b9b175f]
-zeigt: Dans ta partie contre #, tu avais joué #.
-erna: Dans ta partie, tu as joué autre chose ici.
-
 [erna-k8f898947]
 zeigt: Ce n’est pas #. Encore un essai ou un indice ?
 erna: Ce n’est pas ça. Encore, ou un indice ?
 
-[erna-keb279ebb]
-zeigt: Le meilleur coup aurait été #.
-erna: Il y avait un meilleur coup.
-
-[erna-ke8300ed9]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[erna-k013d440f]
+zeigt: Tes erreurs sont corrigées.
 erna: C’est fait ! Tu as travaillé toutes les positions de ce type.
-
-[erna-k122ee83a]
-zeigt: Tu évites ainsi le mat par #.
-erna: Ainsi, tu empêches le mat.
-
-[erna-kb4034ba9]
-zeigt: Sur #, ton adversaire pouvait répondre par #.
-erna: Ton adversaire avait une réponse à cela.
-
-[erna-k8fcef9b3]
-zeigt: Le chemin de # à # est maintenant libre.
-erna: Le chemin est libre pour ta pièce.
-
-[erna-k21907e54]
-zeigt: Depuis #, tu contrôles maintenant #.
-erna: Avec cela, tu contrôles une case de plus.
-
-[erna-k256d1c91]
-zeigt: Après #, # ne permettait pas de reprendre. Tu évites cette perte en #.
-erna: Après le coup de ta partie, l’adversaire pouvait prendre gratuitement. Ce n’est plus possible.
 
 [erna-k6824afcd]
 zeigt: # met une pièce en jeu.
@@ -10329,6 +10468,204 @@ erna: Cela met une pièce en jeu.
 [erna-kfd77bf42]
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 erna: Compare les deux coups. Que répond ton adversaire à chacun ?
+
+[erna-kc816124d]
+erna: Prends ton temps, mon petit. Peux-tu mater ?
+
+[erna-k4f7eb75a]
+erna: Quelle occasion as-tu ici, mon petit ?
+
+[erna-kb12136dc]
+erna: Avec quoi gagnes-tu un temps, mon petit ?
+
+[erna-kbe827c73]
+erna: Attention, mon petit. Qu’est-ce qui te menace ?
+
+[erna-kf6b04d22]
+erna: L’échange en vaut-il la peine, mon petit ?
+
+[erna-k44383f33]
+erna: Laquelle de tes pièces n’est pas encore bien placée, mon petit ?
+
+[erna-k2d52ad83]
+erna: Quel pion passe, mon petit ?
+
+[erna-k78dfc265]
+erna: Regarde tranquillement, mon petit. Quels coups examinerais-tu ?
+
+[erna-k99c10506]
+erna: Regarde, tu pourrais donner échec.
+
+[erna-k16be79cf]
+erna: Regarde, tu pourrais prendre quelque chose.
+
+[erna-k1071483c]
+erna: Je te montre la solution ? On la parcourt coup par coup.
+
+[erna-kfcee7724]
+erna: Compte les cases où le roi peut encore fuir.
+
+[erna-kdf5820f8]
+erna: Quelle pièce de ton adversaire n’est pas défendue ?
+
+[erna-kaa040dd5]
+erna: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
+
+[erna-k0c72780e]
+erna: Laquelle de tes pièces est attaquée ?
+
+[erna-kf5528230]
+erna: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
+
+[erna-k7011cf77]
+erna: Compte combien de fois chaque camp peut prendre sur cette case.
+
+[erna-k471d3a5d]
+erna: Cherche la meilleure case pour chaque pièce.
+
+[erna-k997b1b72]
+erna: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
+
+[erna-k563c1b38]
+erna: Mais il y avait un mat ici.
+
+[erna-k35ac300b]
+erna: Tu reprends.
+
+[erna-k3388e18d]
+erna: Ton pion atteint la dernière rangée et est promu.
+
+[erna-k4b0dd901]
+erna: En plus, tu donnes échec.
+
+[erna-kcda92365]
+erna: Ta pièce était attaquée de toute façon.
+
+[erna-kc732f953]
+erna: Ta pièce était attaquée. Maintenant elle est en sécurité.
+
+[erna-kb94df96c]
+erna: S’il ne reprend pas, tu gardes ton gain.
+
+[erna-k78a90302]
+erna: Et s’il reprend ?
+
+[erna-k384cbef8]
+erna: Et s’il prend ta pièce ?
+
+[erna-k3b0b6bfa]
+erna: Il reprend.
+
+[erna-kacc104fa]
+erna: On dirait un simple échange, non ?
+
+[erna-k94cc42b7]
+erna: À retenir :
+
+[erna-k6e266746]
+erna: Joue pour ton adversaire. Je te montre la meilleure réponse.
+
+[erna-k710234d9]
+erna: Je vérifie longuement. Un instant…
+
+[erna-k232ef0b4]
+erna: Bien vu ! Ton coup de la partie était bon. L’exercice est supprimé.
+
+[erna-k1856769f]
+erna: Je ne peux pas vérifier pour l’instant. Réessaie plus tard.
+
+[erna-k8db0fc0a]
+erna: J’ai regardé encore une fois : ce n’était pas une erreur.
+
+[erna-k3540c1e6]
+erna: Partie passée en revue
+
+[erna-k28d5e9cc]
+erna: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[erna-k02813175]
+erna: Tu prends le pion.
+
+[erna-ka068d45e]
+erna: Il prend ton pion.
+
+[erna-k377e9338]
+erna: Au final, tu as gagné un pion.
+
+[erna-kf27afdbc]
+erna: Tu prends le cavalier.
+
+[erna-ka033f5d3]
+erna: Il prend ton cavalier.
+
+[erna-k40dd89cd]
+erna: Au final, tu as gagné le cavalier.
+
+[erna-kcfa17113]
+erna: Tu prends le fou.
+
+[erna-k7d29fa7a]
+erna: Il prend ton fou.
+
+[erna-k88587204]
+erna: Au final, tu as gagné le fou.
+
+[erna-k55133471]
+erna: Tu prends la tour.
+
+[erna-kab13b4ba]
+erna: Il prend ta tour.
+
+[erna-k697eff0c]
+erna: Au final, tu as gagné la tour.
+
+[erna-k933c18f0]
+erna: Tu prends la dame.
+
+[erna-k7f26adf3]
+erna: Il prend ta dame.
+
+[erna-k78a93e25]
+erna: Au final, tu as gagné la dame.
+
+[erna-kd0a268be]
+erna: Au final, tu as gagné plus que tu n’as perdu.
+
+[erna-kfbafc580]
+erna: Le mat est écarté.
+
+[erna-k2de77c6f]
+erna: Ainsi, tu ne perds rien.
+
+[erna-kb7a7887d]
+erna: Tu es mieux qu’après le coup de la partie.
+
+[erna-kd5526061]
+erna: À chaque coup, cherche d’abord l’échec et le mat.
+
+[erna-k6828fffa]
+erna: Cherche d’abord les pièces non défendues ou attaquées.
+
+[erna-kb7653c4e]
+erna: Après la reprise, calcule encore un coup.
+
+[erna-kf5a0f3cc]
+erna: Avant chaque coup, demande-toi ce que prépare ton adversaire.
+
+[erna-k3e574968]
+erna: Un coup avec menace laisse peu de temps à ton adversaire.
+
+[erna-k45f33108]
+erna: Avant d’échanger, compte qui a le plus à la fin.
+
+[erna-ke5c72ff6]
+erna: Si rien ne menace, améliore la pièce qui en fait le moins.
+
+[erna-k6711f27f]
+erna: Un pion proche de la dernière rangée est très fort.
+
+[erna-kfc5663e0]
+erna: Regarde les échecs, les prises et les menaces avant de jouer.
 
 [erna-k05d87e6f]
 zeigt: Dans l’exercice : #.
@@ -11543,8 +11880,8 @@ theo: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [theo-k1cfa0b58]
 theo: La pièce est sans défense. Pas de reprise possible.
 
-[theo-k7e8fd354]
-theo: Bien aussi – Stockfish est d’accord.
+[theo-k508d78ef]
+theo: Bon, ça a l’air d’aller aussi.
 
 [theo-k609c4551]
 theo: Je vérifie ton coup …
@@ -11571,41 +11908,13 @@ theo: Le cavalier surveille maintenant deux cases centrales.
 zeigt: # met une pièce en jeu, mais bloque ton pion d. Cherche une meilleure case.
 theo: Cela développe une pièce, mais bloque ton pion dame. Cherche une meilleure case.
 
-[theo-k9d5ef6d5]
-zeigt: Dans ta partie contre #, tu avais joué #.
-theo: Dans ta partie, tu as joué autre chose ici.
-
 [theo-kc2d2e225]
 zeigt: Ce n’est pas #. Encore un essai ou un indice ?
 theo: Ce n’est pas ça. Encore, ou un indice ?
 
-[theo-k77ac196d]
-zeigt: Le meilleur coup aurait été #.
-theo: Il y avait un meilleur coup.
-
-[theo-k1b025923]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[theo-k9f0873e9]
+zeigt: Tes erreurs sont corrigées.
 theo: C’est fait ! Tu as travaillé toutes les positions de ce type.
-
-[theo-kc3ca7b04]
-zeigt: Tu évites ainsi le mat par #.
-theo: Ainsi, tu empêches le mat.
-
-[theo-kfd218bbf]
-zeigt: Sur #, ton adversaire pouvait répondre par #.
-theo: Ton adversaire avait une réponse à cela.
-
-[theo-k34361071]
-zeigt: Le chemin de # à # est maintenant libre.
-theo: Le chemin est libre pour ta pièce.
-
-[theo-ke1d15606]
-zeigt: Depuis #, tu contrôles maintenant #.
-theo: Avec cela, tu contrôles une case de plus.
-
-[theo-k3cbfccdf]
-zeigt: Après #, # ne permettait pas de reprendre. Tu évites cette perte en #.
-theo: Après le coup de ta partie, l’adversaire pouvait prendre gratuitement. Ce n’est plus possible.
 
 [theo-k91084d03]
 zeigt: # met une pièce en jeu.
@@ -11614,6 +11923,201 @@ theo: Cela met une pièce en jeu.
 [theo-kcad84cc8]
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 theo: Compare les deux coups. Que répond ton adversaire à chacun ?
+
+[theo-kcc29c193]
+theo: Peux-tu mater ?
+
+[theo-kcc8e65c4]
+theo: Quelle occasion as-tu ici ?
+
+[theo-k1c336138]
+theo: Comment gagnes-tu un temps ?
+
+[theo-k6a3c85c8]
+theo: L’échange en vaut-il la peine ?
+
+[theo-k1a7deb64]
+theo: Quelle pièce n’est pas encore bien placée ?
+
+[theo-ka0fe7f9f]
+theo: Quel pion passe ?
+
+[theo-k49f6d26c]
+theo: Quels coups examinerais-tu ?
+
+[theo-ke2613648]
+theo: Regarde, tu pourrais donner échec.
+
+[theo-k8d3947ed]
+theo: Regarde, tu pourrais prendre quelque chose.
+
+[theo-k46fadea2]
+theo: Je te montre la solution ? On la parcourt coup par coup.
+
+[theo-k353c66ce]
+theo: Compte les cases où le roi peut encore fuir.
+
+[theo-k791d6056]
+theo: Quelle pièce de ton adversaire n’est pas défendue ?
+
+[theo-k51b21cf3]
+theo: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
+
+[theo-k88e272d0]
+theo: Laquelle de tes pièces est attaquée ?
+
+[theo-k02fad602]
+theo: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
+
+[theo-k49860e5d]
+theo: Compte combien de fois chaque camp peut prendre sur cette case.
+
+[theo-k6fbcd863]
+theo: Cherche la meilleure case pour chaque pièce.
+
+[theo-kd3eada54]
+theo: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
+
+[theo-kec4c6f8a]
+theo: Mais il y avait un mat ici.
+
+[theo-k99a25781]
+theo: Tu reprends.
+
+[theo-k9d70d237]
+theo: Ton pion atteint la dernière rangée et est promu.
+
+[theo-k6abfac8b]
+theo: En plus, tu donnes échec.
+
+[theo-kaab243cf]
+theo: Ta pièce était attaquée de toute façon.
+
+[theo-kf9e0e765]
+theo: Ta pièce était attaquée. Maintenant elle est en sécurité.
+
+[theo-k6616a3f2]
+theo: S’il ne reprend pas, tu gardes ton gain.
+
+[theo-k82b5b198]
+theo: Et s’il reprend ?
+
+[theo-k497f29da]
+theo: Et s’il prend ta pièce ?
+
+[theo-k63df60f8]
+theo: Il reprend.
+
+[theo-kaa83563c]
+theo: On dirait un simple échange, non ?
+
+[theo-k0e39a205]
+theo: À retenir :
+
+[theo-k782d5af4]
+theo: Joue pour ton adversaire. Je te montre la meilleure réponse.
+
+[theo-k85df1c07]
+theo: Je vérifie longuement. Un instant…
+
+[theo-k8b42dfaa]
+theo: Bien vu ! Ton coup de la partie était bon. L’exercice est supprimé.
+
+[theo-kd153bcfd]
+theo: Je ne peux pas vérifier pour l’instant. Réessaie plus tard.
+
+[theo-k35a691cc]
+theo: J’ai regardé encore une fois : ce n’était pas une erreur.
+
+[theo-k8e0f3f88]
+theo: Partie passée en revue
+
+[theo-k9bcffefa]
+theo: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[theo-k5079ed2f]
+theo: Tu prends le pion.
+
+[theo-kbbfd46b4]
+theo: Il prend ton pion.
+
+[theo-ke3d44212]
+theo: Au final, tu as gagné un pion.
+
+[theo-kd672b89a]
+theo: Tu prends le cavalier.
+
+[theo-k123e153d]
+theo: Il prend ton cavalier.
+
+[theo-kd53ed13f]
+theo: Au final, tu as gagné le cavalier.
+
+[theo-k03066b91]
+theo: Tu prends le fou.
+
+[theo-k27233df4]
+theo: Il prend ton fou.
+
+[theo-k40a177ee]
+theo: Au final, tu as gagné le fou.
+
+[theo-k907e895b]
+theo: Tu prends la tour.
+
+[theo-k73f007cc]
+theo: Il prend ta tour.
+
+[theo-kb5b01482]
+theo: Au final, tu as gagné la tour.
+
+[theo-kff869c0a]
+theo: Tu prends la dame.
+
+[theo-k831a46e5]
+theo: Il prend ta dame.
+
+[theo-k28592d5b]
+theo: Au final, tu as gagné la dame.
+
+[theo-kc8ee1b54]
+theo: Au final, tu as gagné plus que tu n’as perdu.
+
+[theo-k0b60baf2]
+theo: Le mat est écarté.
+
+[theo-k0f6fe421]
+theo: Ainsi, tu ne perds rien.
+
+[theo-kb9f8aab7]
+theo: Tu es mieux qu’après le coup de la partie.
+
+[theo-k9427cc5f]
+theo: À chaque coup, cherche d’abord l’échec et le mat.
+
+[theo-kf0dc32a0]
+theo: Cherche d’abord les pièces non défendues ou attaquées.
+
+[theo-kd30f5338]
+theo: Après la reprise, calcule encore un coup.
+
+[theo-kf88f0cde]
+theo: Avant chaque coup, demande-toi ce que prépare ton adversaire.
+
+[theo-kd6a8981a]
+theo: Un coup avec menace laisse peu de temps à ton adversaire.
+
+[theo-kd68aab8e]
+theo: Avant d’échanger, compte qui a le plus à la fin.
+
+[theo-k9d27b754]
+theo: Si rien ne menace, améliore la pièce qui en fait le moins.
+
+[theo-kefa5abc9]
+theo: Un pion proche de la dernière rangée est très fort.
+
+[theo-k728bde52]
+theo: Regarde les échecs, les prises et les menaces avant de jouer.
 
 [theo-kdda76f6d]
 zeigt: Dans l’exercice : #.
@@ -12828,8 +13332,8 @@ fridolin: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [fridolin-k522f9af5]
 fridolin: La pièce est sans défense. Pas de reprise possible.
 
-[fridolin-k8b1e6983]
-fridolin: Bien aussi – Stockfish est d’accord.
+[fridolin-k2f4c603a]
+fridolin: Bon, ça a l’air d’aller aussi.
 
 [fridolin-k973f1632]
 fridolin: Je vérifie ton coup …
@@ -12856,41 +13360,13 @@ fridolin: Le cavalier surveille maintenant deux cases centrales.
 zeigt: # met une pièce en jeu, mais bloque ton pion d. Cherche une meilleure case.
 fridolin: Cela développe une pièce, mais bloque ton pion dame. Cherche une meilleure case.
 
-[fridolin-kab38a1e2]
-zeigt: Dans ta partie contre #, tu avais joué #.
-fridolin: Dans ta partie, tu as joué autre chose ici.
-
 [fridolin-k19a5cd1a]
 zeigt: Ce n’est pas #. Encore un essai ou un indice ?
 fridolin: Ce n’est pas ça. Encore, ou un indice ?
 
-[fridolin-k3e9e8202]
-zeigt: Le meilleur coup aurait été #.
-fridolin: Il y avait un meilleur coup.
-
-[fridolin-ke0c9feb4]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[fridolin-k7e1d6cf2]
+zeigt: Tes erreurs sont corrigées.
 fridolin: C’est fait ! Tu as travaillé toutes les positions de ce type.
-
-[fridolin-kee029547]
-zeigt: Tu évites ainsi le mat par #.
-fridolin: Ainsi, tu empêches le mat.
-
-[fridolin-k17f3eff8]
-zeigt: Sur #, ton adversaire pouvait répondre par #.
-fridolin: Ton adversaire avait une réponse à cela.
-
-[fridolin-ke706f78c]
-zeigt: Le chemin de # à # est maintenant libre.
-fridolin: Le chemin est libre pour ta pièce.
-
-[fridolin-k3414c80b]
-zeigt: Depuis #, tu contrôles maintenant #.
-fridolin: Avec cela, tu contrôles une case de plus.
-
-[fridolin-kc892a38c]
-zeigt: Après #, # ne permettait pas de reprendre. Tu évites cette perte en #.
-fridolin: Après le coup de ta partie, l’adversaire pouvait prendre gratuitement. Ce n’est plus possible.
 
 [fridolin-k46fdb154]
 zeigt: # met une pièce en jeu.
@@ -12899,6 +13375,204 @@ fridolin: Cela met une pièce en jeu.
 [fridolin-k0584e0cb]
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 fridolin: Compare les deux coups. Que répond ton adversaire à chacun ?
+
+[fridolin-k09bd2030]
+fridolin: Pouvez-vous mater ici ?
+
+[fridolin-kf233bff9]
+fridolin: Quelle occasion avez-vous ici ?
+
+[fridolin-ka64da743]
+fridolin: Comment gagnez-vous un temps ici ?
+
+[fridolin-k72341509]
+fridolin: Qu’est-ce qui vous menace ici ?
+
+[fridolin-kdf5ff107]
+fridolin: L’échange vous est-il favorable ?
+
+[fridolin-kba97322a]
+fridolin: Laquelle de vos pièces n’est pas encore bien placée ?
+
+[fridolin-k956c2d29]
+fridolin: Lequel de vos pions passe ?
+
+[fridolin-kf439f402]
+fridolin: Quels coups examineriez-vous ?
+
+[fridolin-k2c766009]
+fridolin: Regarde, tu pourrais donner échec.
+
+[fridolin-kedf52024]
+fridolin: Regarde, tu pourrais prendre quelque chose.
+
+[fridolin-kc1d9f21d]
+fridolin: Je te montre la solution ? On la parcourt coup par coup.
+
+[fridolin-k6d457e8f]
+fridolin: Compte les cases où le roi peut encore fuir.
+
+[fridolin-k0b01b183]
+fridolin: Quelle pièce de ton adversaire n’est pas défendue ?
+
+[fridolin-kb1ea710e]
+fridolin: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
+
+[fridolin-k78c71b09]
+fridolin: Laquelle de tes pièces est attaquée ?
+
+[fridolin-k9f9a6b85]
+fridolin: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
+
+[fridolin-k4d5f9ad4]
+fridolin: Compte combien de fois chaque camp peut prendre sur cette case.
+
+[fridolin-ka0fcacd2]
+fridolin: Cherche la meilleure case pour chaque pièce.
+
+[fridolin-kc02e572f]
+fridolin: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
+
+[fridolin-kc5f2b367]
+fridolin: Mais il y avait un mat ici.
+
+[fridolin-k9564a8c6]
+fridolin: Tu reprends.
+
+[fridolin-k44e3b41a]
+fridolin: Ton pion atteint la dernière rangée et est promu.
+
+[fridolin-k3bb0a230]
+fridolin: En plus, tu donnes échec.
+
+[fridolin-k471dd856]
+fridolin: Ta pièce était attaquée de toute façon.
+
+[fridolin-ka56498be]
+fridolin: Ta pièce était attaquée. Maintenant elle est en sécurité.
+
+[fridolin-k98a1f0d5]
+fridolin: S’il ne reprend pas, tu gardes ton gain.
+
+[fridolin-k228610f9]
+fridolin: Et s’il reprend ?
+
+[fridolin-ka945e28f]
+fridolin: Et s’il prend ta pièce ?
+
+[fridolin-kb904aee1]
+fridolin: Il reprend.
+
+[fridolin-k86f4d461]
+fridolin: On dirait un simple échange, non ?
+
+[fridolin-k350cfd62]
+fridolin: À retenir :
+
+[fridolin-kfaeb937d]
+fridolin: Joue pour ton adversaire. Je te montre la meilleure réponse.
+
+[fridolin-k1376200a]
+fridolin: Je vérifie longuement. Un instant…
+
+[fridolin-kd4979def]
+fridolin: Bien vu ! Ton coup de la partie était bon. L’exercice est supprimé.
+
+[fridolin-kff88b868]
+fridolin: Je ne peux pas vérifier pour l’instant. Réessaie plus tard.
+
+[fridolin-k5a87b9e5]
+fridolin: J’ai regardé encore une fois : ce n’était pas une erreur.
+
+[fridolin-kc5c75bfd]
+fridolin: Partie passée en revue
+
+[fridolin-k60ace49b]
+fridolin: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[fridolin-kfbc75398]
+fridolin: Tu prends le pion.
+
+[fridolin-k380212b7]
+fridolin: Il prend ton pion.
+
+[fridolin-k418a29e3]
+fridolin: Au final, tu as gagné un pion.
+
+[fridolin-kfc1e41a9]
+fridolin: Tu prends le cavalier.
+
+[fridolin-k64750b72]
+fridolin: Il prend ton cavalier.
+
+[fridolin-k6f505776]
+fridolin: Au final, tu as gagné le cavalier.
+
+[fridolin-k2a73f398]
+fridolin: Tu prends le fou.
+
+[fridolin-kbc107149]
+fridolin: Il prend ton fou.
+
+[fridolin-k27ba2865]
+fridolin: Au final, tu as gagné le fou.
+
+[fridolin-kc73cd170]
+fridolin: Tu prends la tour.
+
+[fridolin-kecd8e869]
+fridolin: Il prend ta tour.
+
+[fridolin-k5256d97f]
+fridolin: Au final, tu as gagné la tour.
+
+[fridolin-kf712cee9]
+fridolin: Tu prends la dame.
+
+[fridolin-k53801108]
+fridolin: Il prend ta dame.
+
+[fridolin-ke3601a8e]
+fridolin: Au final, tu as gagné la dame.
+
+[fridolin-k9270afaf]
+fridolin: Au final, tu as gagné plus que tu n’as perdu.
+
+[fridolin-k0f7f1b01]
+fridolin: Le mat est écarté.
+
+[fridolin-k58c1d8d2]
+fridolin: Ainsi, tu ne perds rien.
+
+[fridolin-k9c8f6b1e]
+fridolin: Tu es mieux qu’après le coup de la partie.
+
+[fridolin-kcd88740e]
+fridolin: À chaque coup, cherche d’abord l’échec et le mat.
+
+[fridolin-k148a1a21]
+fridolin: Cherche d’abord les pièces non défendues ou attaquées.
+
+[fridolin-k6a4e821f]
+fridolin: Après la reprise, calcule encore un coup.
+
+[fridolin-kd8ef56e5]
+fridolin: Avant chaque coup, demande-toi ce que prépare ton adversaire.
+
+[fridolin-keb5c13d5]
+fridolin: Un coup avec menace laisse peu de temps à ton adversaire.
+
+[fridolin-kfa4e5ef9]
+fridolin: Avant d’échanger, compte qui a le plus à la fin.
+
+[fridolin-kdb2e7f9b]
+fridolin: Si rien ne menace, améliore la pièce qui en fait le moins.
+
+[fridolin-ked6c4652]
+fridolin: Un pion proche de la dernière rangée est très fort.
+
+[fridolin-kb7fd54b5]
+fridolin: Regarde les échecs, les prises et les menaces avant de jouer.
 
 [fridolin-k7220db9a]
 zeigt: Dans l’exercice : #.
@@ -14113,8 +14787,8 @@ irina: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [irina-kfcde581d]
 irina: La pièce est sans défense. Pas de reprise possible.
 
-[irina-k027ad53b]
-irina: Bien aussi – Stockfish est d’accord.
+[irina-k42338ef2]
+irina: Bon, ça a l’air d’aller aussi.
 
 [irina-kfb590b9a]
 irina: Je vérifie ton coup …
@@ -14141,41 +14815,13 @@ irina: Le cavalier surveille maintenant deux cases centrales.
 zeigt: # met une pièce en jeu, mais bloque ton pion d. Cherche une meilleure case.
 irina: Cela développe une pièce, mais bloque ton pion dame. Cherche une meilleure case.
 
-[irina-k031a8c9a]
-zeigt: Dans ta partie contre #, tu avais joué #.
-irina: Dans ta partie, tu as joué autre chose ici.
-
 [irina-k755905e2]
 zeigt: Ce n’est pas #. Encore un essai ou un indice ?
 irina: Ce n’est pas ça. Encore, ou un indice ?
 
-[irina-k9e6ed11a]
-zeigt: Le meilleur coup aurait été #.
-irina: Il y avait un meilleur coup.
-
-[irina-k9c0c7dfc]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[irina-k464e8d6a]
+zeigt: Tes erreurs sont corrigées.
 irina: C’est fait ! Tu as travaillé toutes les positions de ce type.
-
-[irina-kedc0397f]
-zeigt: Tu évites ainsi le mat par #.
-irina: Ainsi, tu empêches le mat.
-
-[irina-k3fc81e70]
-zeigt: Sur #, ton adversaire pouvait répondre par #.
-irina: Ton adversaire avait une réponse à cela.
-
-[irina-k15f14344]
-zeigt: Le chemin de # à # est maintenant libre.
-irina: Le chemin est libre pour ta pièce.
-
-[irina-kca69f403]
-zeigt: Depuis #, tu contrôles maintenant #.
-irina: Avec cela, tu contrôles une case de plus.
-
-[irina-k6a8a68b4]
-zeigt: Après #, # ne permettait pas de reprendre. Tu évites cette perte en #.
-irina: Après le coup de ta partie, l’adversaire pouvait prendre gratuitement. Ce n’est plus possible.
 
 [irina-k4413ab3c]
 zeigt: # met une pièce en jeu.
@@ -14184,6 +14830,204 @@ irina: Cela met une pièce en jeu.
 [irina-k3f522383]
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 irina: Compare les deux coups. Que répond ton adversaire à chacun ?
+
+[irina-k633a88df]
+irina: Calcule : peux-tu mater ?
+
+[irina-k091ae90d]
+irina: Que peux-tu gagner ici ?
+
+[irina-kc0307a85]
+irina: À quoi doit-il répondre ? C’est ainsi que tu gagnes un temps.
+
+[irina-kc9c4b49f]
+irina: Que fait-il si tu ne fais rien ? Qu’est-ce qui te menace ?
+
+[irina-k0f1fc0a8]
+irina: Calcule l’échange. En vaut-il la peine ?
+
+[irina-k5dff7bec]
+irina: Quelle pièce peut faire plus qu’en ce moment ?
+
+[irina-k3acbbd10]
+irina: Compte les coups : quel pion passe ?
+
+[irina-kaf10c801]
+irina: Quels deux coups calculerais-tu ?
+
+[irina-kc92250c1]
+irina: Regarde, tu pourrais donner échec.
+
+[irina-k5afdedac]
+irina: Regarde, tu pourrais prendre quelque chose.
+
+[irina-kbe99dc95]
+irina: Je te montre la solution ? On la parcourt coup par coup.
+
+[irina-keec23877]
+irina: Compte les cases où le roi peut encore fuir.
+
+[irina-kc0926e8b]
+irina: Quelle pièce de ton adversaire n’est pas défendue ?
+
+[irina-k28cdccb6]
+irina: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
+
+[irina-k55fee6a1]
+irina: Laquelle de tes pièces est attaquée ?
+
+[irina-k7ec5949d]
+irina: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
+
+[irina-k898039bc]
+irina: Compte combien de fois chaque camp peut prendre sur cette case.
+
+[irina-ke52c545a]
+irina: Cherche la meilleure case pour chaque pièce.
+
+[irina-k3518cc37]
+irina: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
+
+[irina-k11af509f]
+irina: Mais il y avait un mat ici.
+
+[irina-k1f8e38fe]
+irina: Tu reprends.
+
+[irina-kac0d7562]
+irina: Ton pion atteint la dernière rangée et est promu.
+
+[irina-k3b6cda58]
+irina: En plus, tu donnes échec.
+
+[irina-k6e8a190e]
+irina: Ta pièce était attaquée de toute façon.
+
+[irina-k25ee0116]
+irina: Ta pièce était attaquée. Maintenant elle est en sécurité.
+
+[irina-k00fd487d]
+irina: S’il ne reprend pas, tu gardes ton gain.
+
+[irina-kdb1aa0b1]
+irina: Et s’il reprend ?
+
+[irina-k980babc7]
+irina: Et s’il prend ta pièce ?
+
+[irina-kb025f469]
+irina: Il reprend.
+
+[irina-kd1857349]
+irina: On dirait un simple échange, non ?
+
+[irina-kf45a04ea]
+irina: À retenir :
+
+[irina-k209bb4c5]
+irina: Joue pour ton adversaire. Je te montre la meilleure réponse.
+
+[irina-kd2e60872]
+irina: Je vérifie longuement. Un instant…
+
+[irina-k7ef35057]
+irina: Bien vu ! Ton coup de la partie était bon. L’exercice est supprimé.
+
+[irina-k6f732340]
+irina: Je ne peux pas vérifier pour l’instant. Réessaie plus tard.
+
+[irina-k8c21a2ed]
+irina: J’ai regardé encore une fois : ce n’était pas une erreur.
+
+[irina-k6e43fb35]
+irina: Partie passée en revue
+
+[irina-k2f27e623]
+irina: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[irina-k4263b6f0]
+irina: Tu prends le pion.
+
+[irina-k814a8c3f]
+irina: Il prend ton pion.
+
+[irina-k786c3e9b]
+irina: Au final, tu as gagné un pion.
+
+[irina-kd6df0691]
+irina: Tu prends le cavalier.
+
+[irina-ka5bc64ca]
+irina: Il prend ton cavalier.
+
+[irina-k6b849cde]
+irina: Au final, tu as gagné le cavalier.
+
+[irina-k39c8f260]
+irina: Tu prends le fou.
+
+[irina-kb1a39781]
+irina: Il prend ton fou.
+
+[irina-k9acce74d]
+irina: Au final, tu as gagné le fou.
+
+[irina-k1dba0a48]
+irina: Tu prends la tour.
+
+[irina-k06701101]
+irina: Il prend ta tour.
+
+[irina-kc286b937]
+irina: Au final, tu as gagné la tour.
+
+[irina-k4ef95101]
+irina: Tu prends la dame.
+
+[irina-kd2624320]
+irina: Il prend ta dame.
+
+[irina-k775f04c6]
+irina: Au final, tu as gagné la dame.
+
+[irina-k0ea1cb07]
+irina: Au final, tu as gagné plus que tu n’as perdu.
+
+[irina-k769232e9]
+irina: Le mat est écarté.
+
+[irina-k97e90a8a]
+irina: Ainsi, tu ne perds rien.
+
+[irina-k350ac026]
+irina: Tu es mieux qu’après le coup de la partie.
+
+[irina-k0bb8e7f6]
+irina: À chaque coup, cherche d’abord l’échec et le mat.
+
+[irina-k73ade8f9]
+irina: Cherche d’abord les pièces non défendues ou attaquées.
+
+[irina-k791ab307]
+irina: Après la reprise, calcule encore un coup.
+
+[irina-k9065d91d]
+irina: Avant chaque coup, demande-toi ce que prépare ton adversaire.
+
+[irina-k7b87637d]
+irina: Un coup avec menace laisse peu de temps à ton adversaire.
+
+[irina-k106b5c21]
+irina: Avant d’échanger, compte qui a le plus à la fin.
+
+[irina-k9c0ba5d3]
+irina: Si rien ne menace, améliore la pièce qui en fait le moins.
+
+[irina-kdf71e4ba]
+irina: Un pion proche de la dernière rangée est très fort.
+
+[irina-kcaaa8edd]
+irina: Regarde les échecs, les prises et les menaces avant de jouer.
 
 [irina-kdbdaf942]
 zeigt: Dans l’exercice : #.

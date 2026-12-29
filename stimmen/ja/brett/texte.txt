@@ -2706,9 +2706,6 @@ fridolin: [dryly] この手に相手はどう応じますか？
 [fridolin-kf271130d]
 fridolin: [dryly] ここで検討に値する手はどれでしょう？
 
-[fridolin-k546a4a14]
-fridolin: [dryly] 王手を掛けられています。どう逃れますか？
-
 [fridolin-k06836859]
 zeigt: その駒の合法手はちょうど#通りです。どれを選ばれますか？
 fridolin: [dryly] 目的の駒にはいくつか手があります。どれを選びますか？
@@ -8937,8 +8934,8 @@ gustav: 相手は取り返すが、渡すより多くを得る。
 [gustav-k0987aadc]
 gustav: 守りがないので取り返されません。
 
-[gustav-kc6de1e38]
-gustav: これも良い手。Stockfishも同意見です。
+[gustav-k0d9b7e54]
+gustav: なるほど、それでもよさそうですね。
 
 [gustav-k3b1f2b35]
 gustav: あなたの手を確認しています…
@@ -8965,41 +8962,13 @@ gustav: ナイトが中央の二マスを見張っているね。
 zeigt: # は駒を展開しますが、自分のdポーンをふさぎます。もっと良いマスを探しましょう。
 gustav: 駒は出たけれど、クイーンの前のポーンをふさいでいるよ。もっといいマスを探そう。
 
-[gustav-kf44cd885]
-zeigt: #との対局で、あなたは#と指しました。
-gustav: 君の対局では、ここで違う手を指していたよ。
-
 [gustav-k69a2e211]
 zeigt: #ではありません。もう一度挑戦するか、ヒントを見ますか？
 gustav: その手ではないよ。もう一度？それともヒント？
 
-[gustav-k88c156cf]
-zeigt: より良い手は#でした。
-gustav: もっといい手があったよ。
-
-[gustav-k8619107a]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[gustav-kc0999c2e]
+zeigt: 自分のミスの復習が終わりました。
 gustav: できたね！この種類の局面は全部終わったよ。
-
-[gustav-k3b1b953f]
-zeigt: これで#による詰みを防げます。
-gustav: これでメイトを防げるよ。
-
-[gustav-k29a4979d]
-zeigt: #には#と応じることができました。
-gustav: 相手にはその応手があったんだ。
-
-[gustav-k4a870d27]
-zeigt: #から#への道が開きました。
-gustav: これで駒の道が開いたね。
-
-[gustav-k4b450a69]
-zeigt: #から#に利いています。
-gustav: これでもう一つマスを押さえたね。
-
-[gustav-kc79e77dc]
-zeigt: #の後の#は取り返せませんでした。今は#での損失を防げます。
-gustav: 実戦の手だと、相手にただで取られていたよ。今はもう大丈夫。
 
 [gustav-k7a9c95d9]
 zeigt: #で駒を活用。
@@ -9008,6 +8977,204 @@ gustav: これで駒が一つ働き出したね。
 [gustav-k59eab55f]
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 gustav: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
+
+[gustav-k97509e60]
+gustav: キングを見てごらん。チェックメイトにできるか？
+
+[gustav-k1895baf8]
+gustav: 盤の上に何かあるぞ。どんなチャンスだ？
+
+[gustav-k2168ed7d]
+gustav: 相手に応じさせるんだ。どうやって一手得する？
+
+[gustav-k4ac4c446]
+gustav: 相手は何か企んでいる。どんな狙いだ？
+
+[gustav-kdbaf4bab]
+gustav: その後の盤を思い浮かべろ。交換は得か？
+
+[gustav-k0ea3acc9]
+gustav: まだ働いていない駒はどれだ？
+
+[gustav-k9fbb0985]
+gustav: 自分のポーンを見ろ。どれが突破できる？
+
+[gustav-k152538b7]
+gustav: 最初から考えろ。どの手を検討する？
+
+[gustav-kff81b2c3]
+gustav: よく見て。チェックをかけられます。
+
+[gustav-kc5d9283f]
+gustav: よく見て。取れる駒があります。
+
+[gustav-k72515987]
+gustav: 答えを見せましょうか？一手ずつ一緒に見ていきます。
+
+[gustav-kf333fec0]
+gustav: キングがまだ逃げられるマスを数えましょう。
+
+[gustav-kfff6767a]
+gustav: 相手のどの駒が守られていませんか？
+
+[gustav-k34614029]
+gustav: 相手のどの駒を攻撃したり取ったりできますか？
+
+[gustav-k4ef543ba]
+gustav: 自分のどの駒が攻撃されていますか？
+
+[gustav-ka5b6814d]
+gustav: 相手が必ず応じなければならない狙いを作る手はどれですか？
+
+[gustav-k0127503c]
+gustav: そのマスでお互い何回取れるか数えましょう。
+
+[gustav-kc6ff5e50]
+gustav: それぞれの駒にとって一番良いマスを探しましょう。
+
+[gustav-k2fed988d]
+gustav: ポーンが最終段まで進むのに何手必要ですか？
+
+[gustav-k7c3a2a01]
+gustav: ところがここではメイトが可能でした。
+
+[gustav-kd128da55]
+gustav: あなたが取り返します。
+
+[gustav-k0a843a5e]
+gustav: ポーンが最終段に達して昇格します。
+
+[gustav-k82449c43]
+gustav: しかもチェックです。
+
+[gustav-kfe608138]
+gustav: どのみち攻撃されていた駒です。
+
+[gustav-kb327614a]
+gustav: 攻撃されていた駒が、これで安全になりました。
+
+[gustav-k3eb6f4c2]
+gustav: 取り返してこなければ、得したままです。
+
+[gustav-k73340aa4]
+gustav: もし取り返してきたら？
+
+[gustav-k23a306e4]
+gustav: もしその駒を取ってきたら？
+
+[gustav-kb8fba36e]
+gustav: 相手が取り返します。
+
+[gustav-k2087b655]
+gustav: ただの交換に見えますよね？
+
+[gustav-kebd837f1]
+gustav: 覚えておこう：
+
+[gustav-k5a74d317]
+gustav: 相手の手を指してください。最善の応手を見せます。
+
+[gustav-kd3658d40]
+gustav: じっくり確かめます。少しお待ちください…
+
+[gustav-k423dbf5d]
+gustav: よく気づきました！対局で指した手は良い手でした。問題は削除しました。
+
+[gustav-k3807e453]
+gustav: 今は確かめられません。後でもう一度試してください。
+
+[gustav-k7fe91819]
+gustav: もう一度見直しました。ミスではありませんでした。
+
+[gustav-k977cf7c4]
+gustav: 対局のふり返り完了
+
+[gustav-kda0d5603]
+gustav: できました！次の手は分かりますか？そのまま続けましょう。
+
+[gustav-k5bd0174b]
+gustav: ポーンを取ります。
+
+[gustav-kf08029a5]
+gustav: 相手がポーンを取ります。
+
+[gustav-kfeccd6e4]
+gustav: 最終的にポーンを得しました。
+
+[gustav-k89f1093c]
+gustav: ナイトを取ります。
+
+[gustav-k16584e7e]
+gustav: 相手がナイトを取ります。
+
+[gustav-kc7ccbf8d]
+gustav: 最終的にナイトを得しました。
+
+[gustav-k31badc5b]
+gustav: ビショップを取ります。
+
+[gustav-kfda55ec5]
+gustav: 相手がビショップを取ります。
+
+[gustav-kc061ca5c]
+gustav: 最終的にビショップを得しました。
+
+[gustav-k69b0e8c4]
+gustav: ルークを取ります。
+
+[gustav-k2d8a2c22]
+gustav: 相手がルークを取ります。
+
+[gustav-k76acb4cd]
+gustav: 最終的にルークを得しました。
+
+[gustav-k00de2465]
+gustav: クイーンを取ります。
+
+[gustav-k37b40f1f]
+gustav: 相手がクイーンを取ります。
+
+[gustav-ka4472302]
+gustav: 最終的にクイーンを得しました。
+
+[gustav-k20ee0fc4]
+gustav: 最終的に、失った以上のものを得ました。
+
+[gustav-k60bf9732]
+gustav: メイトは防げました。
+
+[gustav-kb4c66c1d]
+gustav: これで何も失いません。
+
+[gustav-k102fdea0]
+gustav: 対局で指した手より良い形になりました。
+
+[gustav-k289bc6e0]
+gustav: 毎手まずチェックとメイトを探しましょう。
+
+[gustav-kae199292]
+gustav: まず、守られていない駒や攻撃されている駒を探しましょう。
+
+[gustav-k8c2a272b]
+gustav: 取り返された後、もう一手先まで読みましょう。
+
+[gustav-k1119fa2a]
+gustav: 毎手、相手の狙いを考えてから指しましょう。
+
+[gustav-k50fe75f2]
+gustav: 狙いのある手は、相手に時間を与えません。
+
+[gustav-k3723d7aa]
+gustav: 交換の前に、最後にどちらが多いか数えましょう。
+
+[gustav-k9a275714]
+gustav: 何も狙われていなければ、一番働いていない駒を良くしましょう。
+
+[gustav-kb78d3522]
+gustav: 最終段に近いポーンはとても強力です。
+
+[gustav-k50d06883]
+gustav: 指す前にチェック、駒取り、狙いを確認しましょう。
 
 [gustav-kb1ba7c35]
 zeigt: 練習での手：#。
@@ -10210,8 +10377,8 @@ erna: 相手は取り返すが、渡すより多くを得る。
 [erna-kefbe4dda]
 erna: 守りがないので取り返されません。
 
-[erna-k3efd5396]
-erna: これも良い手。Stockfishも同意見です。
+[erna-k93ee6c12]
+erna: なるほど、それでもよさそうですね。
 
 [erna-k24a2b817]
 erna: あなたの手を確認しています…
@@ -10238,41 +10405,13 @@ erna: ナイトが中央の二マスを見張っているね。
 zeigt: # は駒を展開しますが、自分のdポーンをふさぎます。もっと良いマスを探しましょう。
 erna: 駒は出たけれど、クイーンの前のポーンをふさいでいるよ。もっといいマスを探そう。
 
-[erna-kea23b60b]
-zeigt: #との対局で、あなたは#と指しました。
-erna: 君の対局では、ここで違う手を指していたよ。
-
 [erna-kaaf112bf]
 zeigt: #ではありません。もう一度挑戦するか、ヒントを見ますか？
 erna: その手ではないよ。もう一度？それともヒント？
 
-[erna-ka409bfb9]
-zeigt: より良い手は#でした。
-erna: もっといい手があったよ。
-
-[erna-k56ade52c]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[erna-kb5d2a3d0]
+zeigt: 自分のミスの復習が終わりました。
 erna: できたね！この種類の局面は全部終わったよ。
-
-[erna-k0a0a3ddd]
-zeigt: これで#による詰みを防げます。
-erna: これでメイトを防げるよ。
-
-[erna-k6a317263]
-zeigt: #には#と応じることができました。
-erna: 相手にはその応手があったんだ。
-
-[erna-k733d2b1d]
-zeigt: #から#への道が開きました。
-erna: これで駒の道が開いたね。
-
-[erna-kcedbf753]
-zeigt: #から#に利いています。
-erna: これでもう一つマスを押さえたね。
-
-[erna-kba0e6c76]
-zeigt: #の後の#は取り返せませんでした。今は#での損失を防げます。
-erna: 実戦の手だと、相手にただで取られていたよ。今はもう大丈夫。
 
 [erna-k3849cdcf]
 zeigt: #で駒を活用。
@@ -10281,6 +10420,204 @@ erna: これで駒が一つ働き出したね。
 [erna-ke42e3c15]
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 erna: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
+
+[erna-k4ed66169]
+erna: 焦らなくていいよ。チェックメイトにできるかな？
+
+[erna-k868eb745]
+erna: さあ、ここにはどんなチャンスがあるかな？
+
+[erna-k58a6074c]
+erna: どの手で一手得できるかな？
+
+[erna-kadcfeb5a]
+erna: 気をつけて。どんな狙いがあるかな？
+
+[erna-k6a359e18]
+erna: この交換は得かな？
+
+[erna-k27930682]
+erna: まだ良い位置にいない駒はどれかな？
+
+[erna-k781d054a]
+erna: どのポーンが突破できるかな？
+
+[erna-k68ebf530]
+erna: 落ち着いて見てね。どの手を考えるかな？
+
+[erna-k2c7d5d35]
+erna: よく見て。チェックをかけられます。
+
+[erna-kc341bdf9]
+erna: よく見て。取れる駒があります。
+
+[erna-k3085d76d]
+erna: 答えを見せましょうか？一手ずつ一緒に見ていきます。
+
+[erna-k5c85539a]
+erna: キングがまだ逃げられるマスを数えましょう。
+
+[erna-k5b6df6f0]
+erna: 相手のどの駒が守られていませんか？
+
+[erna-k642037a3]
+erna: 相手のどの駒を攻撃したり取ったりできますか？
+
+[erna-k0adffca8]
+erna: 自分のどの駒が攻撃されていますか？
+
+[erna-kc2281343]
+erna: 相手が必ず応じなければならない狙いを作る手はどれですか？
+
+[erna-k648d32c2]
+erna: そのマスでお互い何回取れるか数えましょう。
+
+[erna-k82f04b76]
+erna: それぞれの駒にとって一番良いマスを探しましょう。
+
+[erna-k650211a3]
+erna: ポーンが最終段まで進むのに何手必要ですか？
+
+[erna-k285539d7]
+erna: ところがここではメイトが可能でした。
+
+[erna-k0133c8a7]
+erna: あなたが取り返します。
+
+[erna-k85d527bc]
+erna: ポーンが最終段に達して昇格します。
+
+[erna-k1984aa85]
+erna: しかもチェックです。
+
+[erna-k40ea84e2]
+erna: どのみち攻撃されていた駒です。
+
+[erna-kbb1cfe34]
+erna: 攻撃されていた駒が、これで安全になりました。
+
+[erna-k29702dc4]
+erna: 取り返してこなければ、得したままです。
+
+[erna-k3185e166]
+erna: もし取り返してきたら？
+
+[erna-k02cc34ee]
+erna: もしその駒を取ってきたら？
+
+[erna-kbbceb1bc]
+erna: 相手が取り返します。
+
+[erna-kbd2ad93f]
+erna: ただの交換に見えますよね？
+
+[erna-k51c5b347]
+erna: 覚えておこう：
+
+[erna-kf8e01ca9]
+erna: 相手の手を指してください。最善の応手を見せます。
+
+[erna-kbfdd53ca]
+erna: じっくり確かめます。少しお待ちください…
+
+[erna-k54c49a9f]
+erna: よく気づきました！対局で指した手は良い手でした。問題は削除しました。
+
+[erna-k77dbb755]
+erna: 今は確かめられません。後でもう一度試してください。
+
+[erna-k89c0de57]
+erna: もう一度見直しました。ミスではありませんでした。
+
+[erna-k73ff5be2]
+erna: 対局のふり返り完了
+
+[erna-ke9f54469]
+erna: できました！次の手は分かりますか？そのまま続けましょう。
+
+[erna-k9cd06add]
+erna: ポーンを取ります。
+
+[erna-kb1971faf]
+erna: 相手がポーンを取ります。
+
+[erna-k059122d6]
+erna: 最終的にポーンを得しました。
+
+[erna-ka58c0816]
+erna: ナイトを取ります。
+
+[erna-k82559218]
+erna: 相手がナイトを取ります。
+
+[erna-kbb5792b7]
+erna: 最終的にナイトを得しました。
+
+[erna-k3302e45d]
+erna: ビショップを取ります。
+
+[erna-k3918a407]
+erna: 相手がビショップを取ります。
+
+[erna-k6ced89b6]
+erna: 最終的にビショップを得しました。
+
+[erna-kc04da92a]
+erna: ルークを取ります。
+
+[erna-k6f06aca8]
+erna: 相手がルークを取ります。
+
+[erna-k9d9fa3fb]
+erna: 最終的にルークを得しました。
+
+[erna-kfdcef527]
+erna: クイーンを取ります。
+
+[erna-k88dea859]
+erna: 相手がクイーンを取ります。
+
+[erna-k16d1187c]
+erna: 最終的にクイーンを得しました。
+
+[erna-kc16bd856]
+erna: 最終的に、失った以上のものを得ました。
+
+[erna-keace4fbc]
+erna: メイトは防げました。
+
+[erna-k24649a9b]
+erna: これで何も失いません。
+
+[erna-kb391dd46]
+erna: 対局で指した手より良い形になりました。
+
+[erna-k2a67bb0e]
+erna: 毎手まずチェックとメイトを探しましょう。
+
+[erna-kab754084]
+erna: まず、守られていない駒や攻撃されている駒を探しましょう。
+
+[erna-k737ee051]
+erna: 取り返された後、もう一手先まで読みましょう。
+
+[erna-k5c163b98]
+erna: 毎手、相手の狙いを考えてから指しましょう。
+
+[erna-k4c23b664]
+erna: 狙いのある手は、相手に時間を与えません。
+
+[erna-k95154320]
+erna: 交換の前に、最後にどちらが多いか数えましょう。
+
+[erna-kee3a08f6]
+erna: 何も狙われていなければ、一番働いていない駒を良くしましょう。
+
+[erna-k07bf9040]
+erna: 最終段に近いポーンはとても強力です。
+
+[erna-kb50ec379]
+erna: 指す前にチェック、駒取り、狙いを確認しましょう。
 
 [erna-kf25a82b3]
 zeigt: 練習での手：#。
@@ -11483,8 +11820,8 @@ theo: 相手は取り返すが、渡すより多くを得る。
 [theo-kf54d54a4]
 theo: 守りがないので取り返されません。
 
-[theo-ka7aee150]
-theo: これも良い手。Stockfishも同意見です。
+[theo-k6936835c]
+theo: なるほど、それでもよさそうですね。
 
 [theo-k5be9dc1d]
 theo: あなたの手を確認しています…
@@ -11511,41 +11848,13 @@ theo: ナイトが中央の二マスを見張っているね。
 zeigt: # は駒を展開しますが、自分のdポーンをふさぎます。もっと良いマスを探しましょう。
 theo: 駒は出たけれど、クイーンの前のポーンをふさいでいるよ。もっといいマスを探そう。
 
-[theo-k89796a7d]
-zeigt: #との対局で、あなたは#と指しました。
-theo: 君の対局では、ここで違う手を指していたよ。
-
 [theo-kbdfe8f69]
 zeigt: #ではありません。もう一度挑戦するか、ヒントを見ますか？
 theo: その手ではないよ。もう一度？それともヒント？
 
-[theo-k8aaea647]
-zeigt: より良い手は#でした。
-theo: もっといい手があったよ。
-
-[theo-k546664f2]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[theo-k775000f6]
+zeigt: 自分のミスの復習が終わりました。
 theo: できたね！この種類の局面は全部終わったよ。
-
-[theo-k80537f37]
-zeigt: これで#による詰みを防げます。
-theo: これでメイトを防げるよ。
-
-[theo-kabc2bba5]
-zeigt: #には#と応じることができました。
-theo: 相手にはその応手があったんだ。
-
-[theo-k94079aef]
-zeigt: #から#への道が開きました。
-theo: これで駒の道が開いたね。
-
-[theo-k3e200731]
-zeigt: #から#に利いています。
-theo: これでもう一つマスを押さえたね。
-
-[theo-k29d4ded4]
-zeigt: #の後の#は取り返せませんでした。今は#での損失を防げます。
-theo: 実戦の手だと、相手にただで取られていたよ。今はもう大丈夫。
 
 [theo-k452ba9b1]
 zeigt: #で駒を活用。
@@ -11554,6 +11863,204 @@ theo: これで駒が一つ働き出したね。
 [theo-k87353067]
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 theo: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
+
+[theo-kf4a683f8]
+theo: チェックメイトにできますか？
+
+[theo-k97875198]
+theo: ここにはどんなチャンスがありますか？
+
+[theo-kc404b4ce]
+theo: どうすれば一手得できますか？
+
+[theo-k42d62c12]
+theo: どんな狙いを受けていますか？
+
+[theo-kdf7479c0]
+theo: この交換は得ですか？
+
+[theo-k944d7c62]
+theo: まだ良い位置にいない駒はどれですか？
+
+[theo-kaaaaf0e3]
+theo: どのポーンが突破できますか？
+
+[theo-k4307852e]
+theo: どの手を検討しますか？
+
+[theo-kee44b60b]
+theo: よく見て。チェックをかけられます。
+
+[theo-k7598caa7]
+theo: よく見て。取れる駒があります。
+
+[theo-k0caef25f]
+theo: 答えを見せましょうか？一手ずつ一緒に見ていきます。
+
+[theo-k932a39d8]
+theo: キングがまだ逃げられるマスを数えましょう。
+
+[theo-k171365f2]
+theo: 相手のどの駒が守られていませんか？
+
+[theo-k827d4a31]
+theo: 相手のどの駒を攻撃したり取ったりできますか？
+
+[theo-k733b2b62]
+theo: 自分のどの駒が攻撃されていますか？
+
+[theo-k897c52a5]
+theo: 相手が必ず応じなければならない狙いを作る手はどれですか？
+
+[theo-k02af8114]
+theo: そのマスでお互い何回取れるか数えましょう。
+
+[theo-k79be67f8]
+theo: それぞれの駒にとって一番良いマスを探しましょう。
+
+[theo-k13a2c5e5]
+theo: ポーンが最終段まで進むのに何手必要ですか？
+
+[theo-ka41e4569]
+theo: ところがここではメイトが可能でした。
+
+[theo-k269db64d]
+theo: あなたが取り返します。
+
+[theo-k2b9581b6]
+theo: ポーンが最終段に達して昇格します。
+
+[theo-k38b2f54b]
+theo: しかもチェックです。
+
+[theo-kbfcdd080]
+theo: どのみち攻撃されていた駒です。
+
+[theo-k80e9d6a2]
+theo: 攻撃されていた駒が、これで安全になりました。
+
+[theo-k4aec8a1a]
+theo: 取り返してこなければ、得したままです。
+
+[theo-kc6caa78c]
+theo: もし取り返してきたら？
+
+[theo-k0a28d7cc]
+theo: もしその駒を取ってきたら？
+
+[theo-k81ebc9d6]
+theo: 相手が取り返します。
+
+[theo-kfa1f6d5d]
+theo: ただの交換に見えますよね？
+
+[theo-kd1d8a989]
+theo: 覚えておこう：
+
+[theo-ka255efaf]
+theo: 相手の手を指してください。最善の応手を見せます。
+
+[theo-k00c2ccd8]
+theo: じっくり確かめます。少しお待ちください…
+
+[theo-k32f15235]
+theo: よく気づきました！対局で指した手は良い手でした。問題は削除しました。
+
+[theo-kdb1e849b]
+theo: 今は確かめられません。後でもう一度試してください。
+
+[theo-k762ed631]
+theo: もう一度見直しました。ミスではありませんでした。
+
+[theo-k372c83ac]
+theo: 対局のふり返り完了
+
+[theo-kaac7664b]
+theo: できました！次の手は分かりますか？そのまま続けましょう。
+
+[theo-kbdaf7153]
+theo: ポーンを取ります。
+
+[theo-k14db772d]
+theo: 相手がポーンを取ります。
+
+[theo-k176a12bc]
+theo: 最終的にポーンを得しました。
+
+[theo-kd11353a4]
+theo: ナイトを取ります。
+
+[theo-k143fa7c6]
+theo: 相手がナイトを取ります。
+
+[theo-k347d58e5]
+theo: 最終的にナイトを得しました。
+
+[theo-k16849443]
+theo: ビショップを取ります。
+
+[theo-k602a66ed]
+theo: 相手がビショップを取ります。
+
+[theo-ked792634]
+theo: 最終的にビショップを得しました。
+
+[theo-kc25438dc]
+theo: ルークを取ります。
+
+[theo-k831b903a]
+theo: 相手がルークを取ります。
+
+[theo-k87f26655]
+theo: 最終的にルークを得しました。
+
+[theo-kddf631fd]
+theo: クイーンを取ります。
+
+[theo-k2563b377]
+theo: 相手がクイーンを取ります。
+
+[theo-k059bbb8a]
+theo: 最終的にクイーンを得しました。
+
+[theo-k68a2afcc]
+theo: 最終的に、失った以上のものを得ました。
+
+[theo-kec66380a]
+theo: メイトは防げました。
+
+[theo-k1e293605]
+theo: これで何も失いません。
+
+[theo-kb8334998]
+theo: 対局で指した手より良い形になりました。
+
+[theo-k509ac308]
+theo: 毎手まずチェックとメイトを探しましょう。
+
+[theo-k256e6fca]
+theo: まず、守られていない駒や攻撃されている駒を探しましょう。
+
+[theo-k15e6d683]
+theo: 取り返された後、もう一手先まで読みましょう。
+
+[theo-k0f61d362]
+theo: 毎手、相手の狙いを考えてから指しましょう。
+
+[theo-k3e61da5a]
+theo: 狙いのある手は、相手に時間を与えません。
+
+[theo-k3356b9b2]
+theo: 交換の前に、最後にどちらが多いか数えましょう。
+
+[theo-kbc86e79c]
+theo: 何も狙われていなければ、一番働いていない駒を良くしましょう。
+
+[theo-kda56f5ca]
+theo: 最終段に近いポーンはとても強力です。
+
+[theo-kadd8cd1b]
+theo: 指す前にチェック、駒取り、狙いを確認しましょう。
 
 [theo-k745a1c3d]
 zeigt: 練習での手：#。
@@ -12756,8 +13263,8 @@ fridolin: 相手は取り返すが、渡すより多くを得る。
 [fridolin-kc4bae1ff]
 fridolin: 守りがないので取り返されません。
 
-[fridolin-k8aba5b39]
-fridolin: これも良い手。Stockfishも同意見です。
+[fridolin-kbc9683bd]
+fridolin: なるほど、それでもよさそうですね。
 
 [fridolin-k946f03ee]
 fridolin: あなたの手を確認しています…
@@ -12784,41 +13291,13 @@ fridolin: ナイトが中央の二マスを見張っているね。
 zeigt: # は駒を展開しますが、自分のdポーンをふさぎます。もっと良いマスを探しましょう。
 fridolin: 駒は出たけれど、クイーンの前のポーンをふさいでいるよ。もっといいマスを探そう。
 
-[fridolin-k1e974204]
-zeigt: #との対局で、あなたは#と指しました。
-fridolin: 君の対局では、ここで違う手を指していたよ。
-
 [fridolin-k64cac3ce]
 zeigt: #ではありません。もう一度挑戦するか、ヒントを見ますか？
 fridolin: その手ではないよ。もう一度？それともヒント？
 
-[fridolin-kea5967f6]
-zeigt: より良い手は#でした。
-fridolin: もっといい手があったよ。
-
-[fridolin-k202a0ed7]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[fridolin-kd5a34ca5]
+zeigt: 自分のミスの復習が終わりました。
 fridolin: できたね！この種類の局面は全部終わったよ。
-
-[fridolin-kdff515b2]
-zeigt: これで#による詰みを防げます。
-fridolin: これでメイトを防げるよ。
-
-[fridolin-kadcf7750]
-zeigt: #には#と応じることができました。
-fridolin: 相手にはその応手があったんだ。
-
-[fridolin-k2b93e7e4]
-zeigt: #から#への道が開きました。
-fridolin: これで駒の道が開いたね。
-
-[fridolin-k832f49a6]
-zeigt: #から#に利いています。
-fridolin: これでもう一つマスを押さえたね。
-
-[fridolin-k387c6483]
-zeigt: #の後の#は取り返せませんでした。今は#での損失を防げます。
-fridolin: 実戦の手だと、相手にただで取られていたよ。今はもう大丈夫。
 
 [fridolin-ke9d94ccc]
 zeigt: #で駒を活用。
@@ -12827,6 +13306,204 @@ fridolin: これで駒が一つ働き出したね。
 [fridolin-k6359d9d0]
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 fridolin: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
+
+[fridolin-k27121874]
+fridolin: ここでチェックメイトにできますか？
+
+[fridolin-k958ceb4f]
+fridolin: ここにはどのようなチャンスがございますか？
+
+[fridolin-k1701a3af]
+fridolin: ここでどのように一手得なさいますか？
+
+[fridolin-k08b29aa1]
+fridolin: ここではどのような狙いがございますか？
+
+[fridolin-kfdd3ead4]
+fridolin: この交換は得になりますか？
+
+[fridolin-k21b260d7]
+fridolin: まだ良い位置にいない駒はどれでしょうか？
+
+[fridolin-k4ad449b5]
+fridolin: どのポーンが突破できるでしょうか？
+
+[fridolin-k999abf31]
+fridolin: どの手を検討なさいますか？
+
+[fridolin-k08d1175e]
+fridolin: よく見て。チェックをかけられます。
+
+[fridolin-k41ecf32a]
+fridolin: よく見て。取れる駒があります。
+
+[fridolin-k24969ca2]
+fridolin: 答えを見せましょうか？一手ずつ一緒に見ていきます。
+
+[fridolin-k28e7a45d]
+fridolin: キングがまだ逃げられるマスを数えましょう。
+
+[fridolin-k0a99a15f]
+fridolin: 相手のどの駒が守られていませんか？
+
+[fridolin-kd542f926]
+fridolin: 相手のどの駒を攻撃したり取ったりできますか？
+
+[fridolin-ke242ab97]
+fridolin: 自分のどの駒が攻撃されていますか？
+
+[fridolin-ka327d75a]
+fridolin: 相手が必ず応じなければならない狙いを作る手はどれですか？
+
+[fridolin-kf1c1bbe9]
+fridolin: そのマスでお互い何回取れるか数えましょう。
+
+[fridolin-k830e7047]
+fridolin: それぞれの駒にとって一番良いマスを探しましょう。
+
+[fridolin-k12b71290]
+fridolin: ポーンが最終段まで進むのに何手必要ですか？
+
+[fridolin-k9243f77a]
+fridolin: ところがここではメイトが可能でした。
+
+[fridolin-kb58964a0]
+fridolin: あなたが取り返します。
+
+[fridolin-k8568084f]
+fridolin: ポーンが最終段に達して昇格します。
+
+[fridolin-k9f3215c4]
+fridolin: しかもチェックです。
+
+[fridolin-ke030b2d1]
+fridolin: どのみち攻撃されていた駒です。
+
+[fridolin-kb2126d41]
+fridolin: 攻撃されていた駒が、これで安全になりました。
+
+[fridolin-k925c2de7]
+fridolin: 取り返してこなければ、得したままです。
+
+[fridolin-k31854c35]
+fridolin: もし取り返してきたら？
+
+[fridolin-ke401ae35]
+fridolin: もしその駒を取ってきたら？
+
+[fridolin-k787c3595]
+fridolin: 相手が取り返します。
+
+[fridolin-kb788c53c]
+fridolin: ただの交換に見えますよね？
+
+[fridolin-k25db63cc]
+fridolin: 覚えておこう：
+
+[fridolin-k09c08ca4]
+fridolin: 相手の手を指してください。最善の応手を見せます。
+
+[fridolin-k50cc1f73]
+fridolin: じっくり確かめます。少しお待ちください…
+
+[fridolin-ka66aa996]
+fridolin: よく気づきました！対局で指した手は良い手でした。問題は削除しました。
+
+[fridolin-k1cf45f86]
+fridolin: 今は確かめられません。後でもう一度試してください。
+
+[fridolin-kc4d92fd6]
+fridolin: もう一度見直しました。ミスではありませんでした。
+
+[fridolin-k505de965]
+fridolin: 対局のふり返り完了
+
+[fridolin-k70e1392c]
+fridolin: できました！次の手は分かりますか？そのまま続けましょう。
+
+[fridolin-ka33e1e6e]
+fridolin: ポーンを取ります。
+
+[fridolin-k6bbd2bb2]
+fridolin: 相手がポーンを取ります。
+
+[fridolin-k7433119f]
+fridolin: 最終的にポーンを得しました。
+
+[fridolin-k5903e76d]
+fridolin: ナイトを取ります。
+
+[fridolin-k9497f279]
+fridolin: 相手がナイトを取ります。
+
+[fridolin-k8a5781d6]
+fridolin: 最終的にナイトを得しました。
+
+[fridolin-k758fba1e]
+fridolin: ビショップを取ります。
+
+[fridolin-k614fbf1a]
+fridolin: 相手がビショップを取ります。
+
+[fridolin-k71c5322f]
+fridolin: 最終的にビショップを得しました。
+
+[fridolin-k1ee525f5]
+fridolin: ルークを取ります。
+
+[fridolin-k83298639]
+fridolin: 相手がルークを取ります。
+
+[fridolin-k585f6d6e]
+fridolin: 最終的にルークを得しました。
+
+[fridolin-ke9f82b7a]
+fridolin: クイーンを取ります。
+
+[fridolin-ka269a43e]
+fridolin: 相手がクイーンを取ります。
+
+[fridolin-k4a13c57b]
+fridolin: 最終的にクイーンを得しました。
+
+[fridolin-ke320d399]
+fridolin: 最終的に、失った以上のものを得ました。
+
+[fridolin-k7e2793f1]
+fridolin: メイトは防げました。
+
+[fridolin-k2d640580]
+fridolin: これで何も失いません。
+
+[fridolin-k26bf2eed]
+fridolin: 対局で指した手より良い形になりました。
+
+[fridolin-k91953533]
+fridolin: 毎手まずチェックとメイトを探しましょう。
+
+[fridolin-k46674b09]
+fridolin: まず、守られていない駒や攻撃されている駒を探しましょう。
+
+[fridolin-k2b5ba268]
+fridolin: 取り返された後、もう一手先まで読みましょう。
+
+[fridolin-kaf49d68b]
+fridolin: 毎手、相手の狙いを考えてから指しましょう。
+
+[fridolin-ke241471d]
+fridolin: 狙いのある手は、相手に時間を与えません。
+
+[fridolin-k03042b8f]
+fridolin: 交換の前に、最後にどちらが多いか数えましょう。
+
+[fridolin-k5b051f9f]
+fridolin: 何も狙われていなければ、一番働いていない駒を良くしましょう。
+
+[fridolin-kdef2fb71]
+fridolin: 最終段に近いポーンはとても強力です。
+
+[fridolin-kdd6b32e8]
+fridolin: 指す前にチェック、駒取り、狙いを確認しましょう。
 
 [fridolin-k8d25c61e]
 zeigt: 練習での手：#。
@@ -14029,8 +14706,8 @@ irina: 相手は取り返すが、渡すより多くを得る。
 [irina-kabb13627]
 irina: 守りがないので取り返されません。
 
-[irina-k2ef54e51]
-irina: これも良い手。Stockfishも同意見です。
+[irina-k0eddb6a5]
+irina: なるほど、それでもよさそうですね。
 
 [irina-k47671696]
 irina: あなたの手を確認しています…
@@ -14057,41 +14734,13 @@ irina: ナイトが中央の二マスを見張っているね。
 zeigt: # は駒を展開しますが、自分のdポーンをふさぎます。もっと良いマスを探しましょう。
 irina: 駒は出たけれど、クイーンの前のポーンをふさいでいるよ。もっといいマスを探そう。
 
-[irina-k35c3a31c]
-zeigt: #との対局で、あなたは#と指しました。
-irina: 君の対局では、ここで違う手を指していたよ。
-
 [irina-kee3efdc6]
 zeigt: #ではありません。もう一度挑戦するか、ヒントを見ますか？
 irina: その手ではないよ。もう一度？それともヒント？
 
-[irina-k1f85322e]
-zeigt: より良い手は#でした。
-irina: もっといい手があったよ。
-
-[irina-k5e05b4ef]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[irina-kfc948dad]
+zeigt: 自分のミスの復習が終わりました。
 irina: できたね！この種類の局面は全部終わったよ。
-
-[irina-k0fc6e6aa]
-zeigt: これで#による詰みを防げます。
-irina: これでメイトを防げるよ。
-
-[irina-kcad23f78]
-zeigt: #には#と応じることができました。
-irina: 相手にはその応手があったんだ。
-
-[irina-k5a5d49ac]
-zeigt: #から#への道が開きました。
-irina: これで駒の道が開いたね。
-
-[irina-k5be0782e]
-zeigt: #から#に利いています。
-irina: これでもう一つマスを押さえたね。
-
-[irina-k350562db]
-zeigt: #の後の#は取り返せませんでした。今は#での損失を防げます。
-irina: 実戦の手だと、相手にただで取られていたよ。今はもう大丈夫。
 
 [irina-k16c7e944]
 zeigt: #で駒を活用。
@@ -14100,6 +14749,204 @@ irina: これで駒が一つ働き出したね。
 [irina-k3f020c98]
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 irina: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
+
+[irina-kacb68657]
+irina: 読み切って。チェックメイトにできる？
+
+[irina-k9e660bb9]
+irina: ここで何を得られる？
+
+[irina-k06efdca9]
+irina: 相手は何に応じるしかない？それで一手得よ。
+
+[irina-k1e41496e]
+irina: 何もしなければ相手はどう来る？狙いは何？
+
+[irina-kc8c62336]
+irina: 交換を読み切って。得になる？
+
+[irina-k55ea823b]
+irina: 今以上に働ける駒はどれ？
+
+[irina-k928c471e]
+irina: 手数を数えて。どのポーンが突破できる？
+
+[irina-k88787058]
+irina: どの二手を読む？
+
+[irina-k11ba94a6]
+irina: よく見て。チェックをかけられます。
+
+[irina-k620c6552]
+irina: よく見て。取れる駒があります。
+
+[irina-kf13e1a5a]
+irina: 答えを見せましょうか？一手ずつ一緒に見ていきます。
+
+[irina-ke4a41215]
+irina: キングがまだ逃げられるマスを数えましょう。
+
+[irina-kba30f997]
+irina: 相手のどの駒が守られていませんか？
+
+[irina-k06e440ee]
+irina: 相手のどの駒を攻撃したり取ったりできますか？
+
+[irina-k53376e9f]
+irina: 自分のどの駒が攻撃されていますか？
+
+[irina-k78eaec52]
+irina: 相手が必ず応じなければならない狙いを作る手はどれですか？
+
+[irina-k80a57ba1]
+irina: そのマスでお互い何回取れるか数えましょう。
+
+[irina-kadd6ed4f]
+irina: それぞれの駒にとって一番良いマスを探しましょう。
+
+[irina-k891b4c68]
+irina: ポーンが最終段まで進むのに何手必要ですか？
+
+[irina-k0e639022]
+irina: ところがここではメイトが可能でした。
+
+[irina-k689b6218]
+irina: あなたが取り返します。
+
+[irina-k4534dd07]
+irina: ポーンが最終段に達して昇格します。
+
+[irina-k399df54c]
+irina: しかもチェックです。
+
+[irina-kcf3dcdd9]
+irina: どのみち攻撃されていた駒です。
+
+[irina-k0c8a0ab9]
+irina: 攻撃されていた駒が、これで安全になりました。
+
+[irina-k8b682f5f]
+irina: 取り返してこなければ、得したままです。
+
+[irina-kd871cf3d]
+irina: もし取り返してきたら？
+
+[irina-keb430ffd]
+irina: もしその駒を取ってきたら？
+
+[irina-kf8d1947d]
+irina: 相手が取り返します。
+
+[irina-k32102904]
+irina: ただの交換に見えますよね？
+
+[irina-k71dd8804]
+irina: 覚えておこう：
+
+[irina-k9345685c]
+irina: 相手の手を指してください。最善の応手を見せます。
+
+[irina-k95c49a0b]
+irina: じっくり確かめます。少しお待ちください…
+
+[irina-k0c56fc2e]
+irina: よく気づきました！対局で指した手は良い手でした。問題は削除しました。
+
+[irina-k151c950e]
+irina: 今は確かめられません。後でもう一度試してください。
+
+[irina-kf6dae68e]
+irina: もう一度見直しました。ミスではありませんでした。
+
+[irina-kd87d802d]
+irina: 対局のふり返り完了
+
+[irina-k6b1d0b54]
+irina: できました！次の手は分かりますか？そのまま続けましょう。
+
+[irina-kf3712336]
+irina: ポーンを取ります。
+
+[irina-kbe6c7ffa]
+irina: 相手がポーンを取ります。
+
+[irina-k8c3329b7]
+irina: 最終的にポーンを得しました。
+
+[irina-k4eaf6b95]
+irina: ナイトを取ります。
+
+[irina-kff6d4be1]
+irina: 相手がナイトを取ります。
+
+[irina-k37ec4e0e]
+irina: 最終的にナイトを得しました。
+
+[irina-k275f07c6]
+irina: ビショップを取ります。
+
+[irina-kc2dd8be2]
+irina: 相手がビショップを取ります。
+
+[irina-kdf12a167]
+irina: 最終的にビショップを得しました。
+
+[irina-k504b514d]
+irina: ルークを取ります。
+
+[irina-kf878b371]
+irina: 相手がルークを取ります。
+
+[irina-k5236dd36]
+irina: 最終的にルークを得しました。
+
+[irina-kb0bc6cf2]
+irina: クイーンを取ります。
+
+[irina-k4f114036]
+irina: 相手がクイーンを取ります。
+
+[irina-k673d0aa3]
+irina: 最終的にクイーンを得しました。
+
+[irina-k433e44a1]
+irina: 最終的に、失った以上のものを得ました。
+
+[irina-kf90c1809]
+irina: メイトは防げました。
+
+[irina-k161bbce8]
+irina: これで何も失いません。
+
+[irina-k2e492425]
+irina: 対局で指した手より良い形になりました。
+
+[irina-k882425fb]
+irina: 毎手まずチェックとメイトを探しましょう。
+
+[irina-k4dc34901]
+irina: まず、守られていない駒や攻撃されている駒を探しましょう。
+
+[irina-k1c871660]
+irina: 取り返された後、もう一手先まで読みましょう。
+
+[irina-k194e8f63]
+irina: 毎手、相手の狙いを考えてから指しましょう。
+
+[irina-k37145d45]
+irina: 狙いのある手は、相手に時間を与えません。
+
+[irina-k4ecad477]
+irina: 交換の前に、最後にどちらが多いか数えましょう。
+
+[irina-k6da30b67]
+irina: 何も狙われていなければ、一番働いていない駒を良くしましょう。
+
+[irina-k25fb82b9]
+irina: 最終段に近いポーンはとても強力です。
+
+[irina-k57344700]
+irina: 指す前にチェック、駒取り、狙いを確認しましょう。
 
 [irina-k19644046]
 zeigt: 練習での手：#。

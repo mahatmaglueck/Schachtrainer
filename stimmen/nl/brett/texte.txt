@@ -2724,9 +2724,6 @@ fridolin: [dryly] Wat antwoordt uw tegenstander op deze zet?
 [fridolin-ke343feb9]
 fridolin: [dryly] Welke zetten komen hier überhaupt in aanmerking?
 
-[fridolin-k1438bd76]
-fridolin: [dryly] U staat schaak. Hoe ontsnapt u?
-
 [fridolin-k94087ca8]
 zeigt: Dit stuk heeft precies # legale zetten. Welke kiest u?
 fridolin: [dryly] Het gezochte stuk heeft meerdere zetten. Welke kiest u?
@@ -8973,8 +8970,8 @@ gustav: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [gustav-k9aed2e27]
 gustav: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[gustav-k67e352ba]
-gustav: Ook goed – Stockfish is het ermee eens.
+[gustav-k217925c7]
+gustav: Nou goed, dat lijkt ook prima te zijn.
 
 [gustav-k9446a6a0]
 gustav: Je zet wordt gecontroleerd …
@@ -9001,41 +8998,13 @@ gustav: Het paard bewaakt nu twee centrumvelden.
 zeigt: # brengt een stuk in het spel, maar blokkeert je d-pion. Zoek een beter veld.
 gustav: Daarmee komt een stuk in het spel, maar het blokkeert je damepion. Zoek een beter veld.
 
-[gustav-k448c9771]
-zeigt: In je partij tegen # speelde je #.
-gustav: In je partij speelde je hier iets anders.
-
 [gustav-k380ce66a]
 zeigt: # is het niet. Nog eens proberen of een hint?
 gustav: Die is het niet. Nog eens of een tip?
 
-[gustav-k6a8b27b2]
-zeigt: De betere zet was # geweest.
-gustav: Er was een betere zet.
-
-[gustav-k947ae312]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[gustav-kf26b4f9d]
+zeigt: Je fouten zijn klaar.
 gustav: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
-
-[gustav-k7d16db3b]
-zeigt: Zo voorkom je mat door #.
-gustav: Zo voorkom je het mat.
-
-[gustav-kd55769c4]
-zeigt: Op # kon je tegenstander # spelen.
-gustav: Je tegenstander had daar een antwoord op.
-
-[gustav-k4acfdfb2]
-zeigt: De weg van # naar # is nu vrij.
-gustav: Daarmee is de weg vrij voor je stuk.
-
-[gustav-k62852bb7]
-zeigt: Vanaf # beheers je nu #.
-gustav: Daarmee controleer je nog een veld.
-
-[gustav-kb76c2a68]
-zeigt: Na # kon je na # niet terugslaan. Nu vermijd je dat verlies op #.
-gustav: Na de zet uit je partij kon de tegenstander gratis slaan. Dat kan nu niet meer.
 
 [gustav-k0ea03acb]
 zeigt: # brengt een stuk in het spel.
@@ -9044,6 +9013,204 @@ gustav: Daarmee komt een stuk in het spel.
 [gustav-kd428349d]
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 gustav: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
+
+[gustav-kfb545522]
+gustav: Kijk naar de koning. Kun je mat geven?
+
+[gustav-k6745a2e8]
+gustav: Er ligt iets op het bord. Welke kans heb je?
+
+[gustav-ka4579a23]
+gustav: Laat hem reageren. Hoe win je een tempo?
+
+[gustav-k6842c3d4]
+gustav: Je tegenstander is iets van plan. Wat dreigt er?
+
+[gustav-k749b1ddd]
+gustav: Stel je het bord daarna voor. Loont de ruil?
+
+[gustav-ka7a6ba1e]
+gustav: Welk stuk helpt nog niet echt mee?
+
+[gustav-k4aa7b9e9]
+gustav: Kijk naar je pionnen. Welke komt erdoor?
+
+[gustav-k20423887]
+gustav: Begin vooraan. Welke zetten zou je bekijken?
+
+[gustav-k02b72a23]
+gustav: Kijk eens, je zou schaak kunnen geven.
+
+[gustav-kebc53f69]
+gustav: Kijk eens, je zou iets kunnen slaan.
+
+[gustav-kdf9bbfaf]
+gustav: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
+
+[gustav-ka87ab5e5]
+gustav: Tel waar de koning nog heen kan vluchten.
+
+[gustav-k1555aa70]
+gustav: Welk stuk van je tegenstander staat ongedekt?
+
+[gustav-k7945f45a]
+gustav: Welke stukken van je tegenstander kun je aanvallen of slaan?
+
+[gustav-k12cee231]
+gustav: Welk stuk van jou wordt aangevallen?
+
+[gustav-k6623cb90]
+gustav: Welke zet dreigt iets waarop je tegenstander moet reageren?
+
+[gustav-k05bee076]
+gustav: Tel hoe vaak elke kant op dat veld kan slaan.
+
+[gustav-k063d52ba]
+gustav: Zoek voor elk stuk het beste veld.
+
+[gustav-k97d277fd]
+gustav: Hoeveel zetten heeft je pion nodig tot de laatste rij?
+
+[gustav-k5e09590f]
+gustav: Maar hier was mat mogelijk.
+
+[gustav-kfa11b54c]
+gustav: Je slaat terug.
+
+[gustav-k1caf10ce]
+gustav: Je pion bereikt de laatste rij en promoveert.
+
+[gustav-k2c9dc4a8]
+gustav: Bovendien geef je schaak.
+
+[gustav-kbc18bece]
+gustav: Je stuk werd toch al aangevallen.
+
+[gustav-k00451c78]
+gustav: Je stuk werd aangevallen. Nu staat het veilig.
+
+[gustav-k7499f9d4]
+gustav: Slaat hij niet terug, dan houd je je winst.
+
+[gustav-k1d45b46a]
+gustav: En als hij terugslaat?
+
+[gustav-kcbf0e723]
+gustav: En als hij je stuk slaat?
+
+[gustav-k7327b908]
+gustav: Hij slaat terug.
+
+[gustav-k6ab13d20]
+gustav: Lijkt op een gewone ruil, toch?
+
+[gustav-k33156dc0]
+gustav: Om te onthouden:
+
+[gustav-k91f4cb0e]
+gustav: Zet voor je tegenstander. Ik laat je het beste antwoord zien.
+
+[gustav-k14c4fd9c]
+gustav: Ik reken het lang na. Een moment…
+
+[gustav-k60c2868d]
+gustav: Goed gezien! Je zet uit de partij was goed. De opgave is nu weg.
+
+[gustav-kdc83737d]
+gustav: Dat kan ik nu niet narekenen. Probeer het later nog eens.
+
+[gustav-kfe23e0d9]
+gustav: Ik heb nog eens gekeken: dat was helemaal geen fout.
+
+[gustav-ke490252c]
+gustav: Partij besproken
+
+[gustav-k4d87bf22]
+gustav: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[gustav-k67c09308]
+gustav: Je slaat de pion.
+
+[gustav-k61782f02]
+gustav: Hij slaat je pion.
+
+[gustav-kb3152f14]
+gustav: Onder de streep heb je een pion gewonnen.
+
+[gustav-k6ec3e34a]
+gustav: Je slaat het paard.
+
+[gustav-ka66c47ec]
+gustav: Hij slaat je paard.
+
+[gustav-kf0d48859]
+gustav: Onder de streep heb je het paard gewonnen.
+
+[gustav-kdd9c41fa]
+gustav: Je slaat de loper.
+
+[gustav-k8e06f5c0]
+gustav: Hij slaat je loper.
+
+[gustav-kb6eb0071]
+gustav: Onder de streep heb je de loper gewonnen.
+
+[gustav-k8035d898]
+gustav: Je slaat de toren.
+
+[gustav-k84acf90a]
+gustav: Hij slaat je toren.
+
+[gustav-kb1c0ccd3]
+gustav: Onder de streep heb je de toren gewonnen.
+
+[gustav-ka1f50bcd]
+gustav: Je slaat de dame.
+
+[gustav-k49cfd33f]
+gustav: Hij slaat je dame.
+
+[gustav-ke57fb694]
+gustav: Onder de streep heb je de dame gewonnen.
+
+[gustav-k6f6013e5]
+gustav: Onder de streep heb je meer gewonnen dan verloren.
+
+[gustav-k6f3a7a93]
+gustav: Het mat is afgewend.
+
+[gustav-k9a391ef0]
+gustav: Zo verlies je niets.
+
+[gustav-ke4ba4900]
+gustav: Zo sta je beter dan na de zet uit de partij.
+
+[gustav-k53bb2b68]
+gustav: Kijk bij elke zet eerst naar schaak en mat.
+
+[gustav-ka462ee13]
+gustav: Zoek eerst naar ongedekte en aangevallen stukken.
+
+[gustav-k50d3b8b7]
+gustav: Reken na het terugslaan nog één zet verder.
+
+[gustav-k478d60b1]
+gustav: Vraag je vóór elke zet af wat je tegenstander van plan is.
+
+[gustav-kefc34354]
+gustav: Een zet met een dreiging laat je tegenstander weinig tijd.
+
+[gustav-k4698aeb5]
+gustav: Tel vóór de ruil wie er aan het eind meer heeft.
+
+[gustav-k06103d07]
+gustav: Dreigt er niets, verbeter dan het stuk dat het minst doet.
+
+[gustav-kff7ea668]
+gustav: Een pion vlak voor de laatste rij is heel sterk.
+
+[gustav-kd9fce76c]
+gustav: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
 [gustav-k62b81f21]
 zeigt: In de oefening: #.
@@ -10258,8 +10425,8 @@ erna: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [erna-ka74b2571]
 erna: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[erna-k58ef80ac]
-erna: Ook goed – Stockfish is het ermee eens.
+[erna-k9cd3bcb5]
+erna: Nou goed, dat lijkt ook prima te zijn.
 
 [erna-k969f335e]
 erna: Je zet wordt gecontroleerd …
@@ -10286,41 +10453,13 @@ erna: Het paard bewaakt nu twee centrumvelden.
 zeigt: # brengt een stuk in het spel, maar blokkeert je d-pion. Zoek een beter veld.
 erna: Daarmee komt een stuk in het spel, maar het blokkeert je damepion. Zoek een beter veld.
 
-[erna-k05413433]
-zeigt: In je partij tegen # speelde je #.
-erna: In je partij speelde je hier iets anders.
-
 [erna-k246c82a0]
 zeigt: # is het niet. Nog eens proberen of een hint?
 erna: Die is het niet. Nog eens of een tip?
 
-[erna-k909a1998]
-zeigt: De betere zet was # geweest.
-erna: Er was een betere zet.
-
-[erna-k9ea3a000]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[erna-keb8a8d4f]
+zeigt: Je fouten zijn klaar.
 erna: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
-
-[erna-k8dfcf8dd]
-zeigt: Zo voorkom je mat door #.
-erna: Zo voorkom je het mat.
-
-[erna-kcc630796]
-zeigt: Op # kon je tegenstander # spelen.
-erna: Je tegenstander had daar een antwoord op.
-
-[erna-k2270989c]
-zeigt: De weg van # naar # is nu vrij.
-erna: Daarmee is de weg vrij voor je stuk.
-
-[erna-kca224c41]
-zeigt: Vanaf # beheers je nu #.
-erna: Daarmee controleer je nog een veld.
-
-[erna-k47de835e]
-zeigt: Na # kon je na # niet terugslaan. Nu vermijd je dat verlies op #.
-erna: Na de zet uit je partij kon de tegenstander gratis slaan. Dat kan nu niet meer.
 
 [erna-k3074547d]
 zeigt: # brengt een stuk in het spel.
@@ -10329,6 +10468,204 @@ erna: Daarmee komt een stuk in het spel.
 [erna-kebbc1b77]
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 erna: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
+
+[erna-k1fbbb4eb]
+erna: Rustig aan, lieverd. Kun je mat geven?
+
+[erna-k60f0d084]
+erna: Welke kans heb je hier, lieverd?
+
+[erna-k90d8b0df]
+erna: Waarmee win je een tempo, lieverd?
+
+[erna-k3c38ab0a]
+erna: Voorzichtig, lieverd. Wat dreigt er tegen jou?
+
+[erna-k6e661624]
+erna: Loont de ruil, lieverd?
+
+[erna-kba73c933]
+erna: Welk van je stukken staat nog niet goed, lieverd?
+
+[erna-k2c424dab]
+erna: Welke pion komt erdoor, lieverd?
+
+[erna-kd7ded2db]
+erna: Kijk rustig rond, lieverd. Welke zetten zou je bekijken?
+
+[erna-k3230435d]
+erna: Kijk eens, je zou schaak kunnen geven.
+
+[erna-k7cc338e7]
+erna: Kijk eens, je zou iets kunnen slaan.
+
+[erna-kc1f7c73d]
+erna: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
+
+[erna-k73d7898b]
+erna: Tel waar de koning nog heen kan vluchten.
+
+[erna-kaf2f7882]
+erna: Welk stuk van je tegenstander staat ongedekt?
+
+[erna-ke9acdb64]
+erna: Welke stukken van je tegenstander kun je aanvallen of slaan?
+
+[erna-kdee11e17]
+erna: Welk stuk van jou wordt aangevallen?
+
+[erna-k04be330e]
+erna: Welke zet dreigt iets waarop je tegenstander moet reageren?
+
+[erna-k1bdf92ac]
+erna: Tel hoe vaak elke kant op dat veld kan slaan.
+
+[erna-k321e2850]
+erna: Zoek voor elk stuk het beste veld.
+
+[erna-k1a2db1db]
+erna: Hoeveel zetten heeft je pion nodig tot de laatste rij?
+
+[erna-k18eff4f5]
+erna: Maar hier was mat mogelijk.
+
+[erna-k158ad1f2]
+erna: Je slaat terug.
+
+[erna-k6384c790]
+erna: Je pion bereikt de laatste rij en promoveert.
+
+[erna-k32f4558a]
+erna: Bovendien geef je schaak.
+
+[erna-k7c82e248]
+erna: Je stuk werd toch al aangevallen.
+
+[erna-kf1800bca]
+erna: Je stuk werd aangevallen. Nu staat het veilig.
+
+[erna-k011bd062]
+erna: Slaat hij niet terug, dan houd je je winst.
+
+[erna-k1b2d0be4]
+erna: En als hij terugslaat?
+
+[erna-k53fa1b3d]
+erna: En als hij je stuk slaat?
+
+[erna-kf1fdb5aa]
+erna: Hij slaat terug.
+
+[erna-k3d7efeb2]
+erna: Lijkt op een gewone ruil, toch?
+
+[erna-k6e7c973e]
+erna: Om te onthouden:
+
+[erna-k44c53380]
+erna: Zet voor je tegenstander. Ik laat je het beste antwoord zien.
+
+[erna-k8ccd6c02]
+erna: Ik reken het lang na. Een moment…
+
+[erna-k9b93e133]
+erna: Goed gezien! Je zet uit de partij was goed. De opgave is nu weg.
+
+[erna-k6d9994ef]
+erna: Dat kan ik nu niet narekenen. Probeer het later nog eens.
+
+[erna-k9adfa2db]
+erna: Ik heb nog eens gekeken: dat was helemaal geen fout.
+
+[erna-k38b2038a]
+erna: Partij besproken
+
+[erna-k003ea94c]
+erna: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[erna-k207c4266]
+erna: Je slaat de pion.
+
+[erna-k1cd33498]
+erna: Hij slaat je pion.
+
+[erna-k9036cffa]
+erna: Onder de streep heb je een pion gewonnen.
+
+[erna-ke14a8cac]
+erna: Je slaat het paard.
+
+[erna-k0022de42]
+erna: Hij slaat je paard.
+
+[erna-kf3213a6b]
+erna: Onder de streep heb je het paard gewonnen.
+
+[erna-k275669b4]
+erna: Je slaat de loper.
+
+[erna-kf890f9ca]
+erna: Hij slaat je loper.
+
+[erna-kc7f202c3]
+erna: Onder de streep heb je de loper gewonnen.
+
+[erna-k09136516]
+erna: Je slaat de toren.
+
+[erna-k7df11228]
+erna: Hij slaat je toren.
+
+[erna-k68878b69]
+erna: Onder de streep heb je de toren gewonnen.
+
+[erna-k71dceffb]
+erna: Je slaat de dame.
+
+[erna-kcade293d]
+erna: Hij slaat je dame.
+
+[erna-k42bc1492]
+erna: Onder de streep heb je de dame gewonnen.
+
+[erna-k714c623f]
+erna: Onder de streep heb je meer gewonnen dan verloren.
+
+[erna-k086d44c9]
+erna: Het mat is afgewend.
+
+[erna-k4ddbd412]
+erna: Zo verlies je niets.
+
+[erna-kf1a94d56]
+erna: Zo sta je beter dan na de zet uit de partij.
+
+[erna-k0cfbf612]
+erna: Kijk bij elke zet eerst naar schaak en mat.
+
+[erna-ka352a8c9]
+erna: Zoek eerst naar ongedekte en aangevallen stukken.
+
+[erna-k1d3d7abd]
+erna: Reken na het terugslaan nog één zet verder.
+
+[erna-k89fedbf3]
+erna: Vraag je vóór elke zet af wat je tegenstander van plan is.
+
+[erna-k9895f0d2]
+erna: Een zet met een dreiging laat je tegenstander weinig tijd.
+
+[erna-kc143c5a3]
+erna: Tel vóór de ruil wie er aan het eind meer heeft.
+
+[erna-kc3ef9d0d]
+erna: Dreigt er niets, verbeter dan het stuk dat het minst doet.
+
+[erna-k510a8312]
+erna: Een pion vlak voor de laatste rij is heel sterk.
+
+[erna-k9b3ab156]
+erna: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
 [erna-k72c4f06b]
 zeigt: In de oefening: #.
@@ -11543,8 +11880,8 @@ theo: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [theo-k36699f3f]
 theo: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[theo-k85750752]
-theo: Ook goed – Stockfish is het ermee eens.
+[theo-k6683f65f]
+theo: Nou goed, dat lijkt ook prima te zijn.
 
 [theo-k1b15fda8]
 theo: Je zet wordt gecontroleerd …
@@ -11571,41 +11908,13 @@ theo: Het paard bewaakt nu twee centrumvelden.
 zeigt: # brengt een stuk in het spel, maar blokkeert je d-pion. Zoek een beter veld.
 theo: Daarmee komt een stuk in het spel, maar het blokkeert je damepion. Zoek een beter veld.
 
-[theo-k20d1bc39]
-zeigt: In je partij tegen # speelde je #.
-theo: In je partij speelde je hier iets anders.
-
 [theo-k796082f2]
 zeigt: # is het niet. Nog eens proberen of een hint?
 theo: Die is het niet. Nog eens of een tip?
 
-[theo-k2340c7aa]
-zeigt: De betere zet was # geweest.
-theo: Er was een betere zet.
-
-[theo-k55e889aa]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[theo-ka25aefa5]
+zeigt: Je fouten zijn klaar.
 theo: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
-
-[theo-k90798643]
-zeigt: Zo voorkom je mat door #.
-theo: Zo voorkom je het mat.
-
-[theo-k4c7fcefc]
-zeigt: Op # kon je tegenstander # spelen.
-theo: Je tegenstander had daar een antwoord op.
-
-[theo-kd74dd50a]
-zeigt: De weg van # naar # is nu vrij.
-theo: Daarmee is de weg vrij voor je stuk.
-
-[theo-k7cfd8d3f]
-zeigt: Vanaf # beheers je nu #.
-theo: Daarmee controleer je nog een veld.
-
-[theo-k15266690]
-zeigt: Na # kon je na # niet terugslaan. Nu vermijd je dat verlies op #.
-theo: Na de zet uit je partij kon de tegenstander gratis slaan. Dat kan nu niet meer.
 
 [theo-ka876fa83]
 zeigt: # brengt een stuk in het spel.
@@ -11614,6 +11923,204 @@ theo: Daarmee komt een stuk in het spel.
 [theo-k1f605435]
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 theo: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
+
+[theo-k2e1aeee0]
+theo: Kun je mat geven?
+
+[theo-ke256d0a9]
+theo: Welke kans heb je hier?
+
+[theo-k4cb9b3f8]
+theo: Hoe win je een tempo?
+
+[theo-k59e04fb3]
+theo: Wat dreigt er tegen jou?
+
+[theo-k395fd04d]
+theo: Loont de ruil?
+
+[theo-kd194a432]
+theo: Welk stuk staat nog niet goed?
+
+[theo-ka0684474]
+theo: Welke pion komt erdoor?
+
+[theo-ke1fc0f86]
+theo: Welke zetten zou je bekijken?
+
+[theo-kce826a2b]
+theo: Kijk eens, je zou schaak kunnen geven.
+
+[theo-k7b49e8d1]
+theo: Kijk eens, je zou iets kunnen slaan.
+
+[theo-k792f3ec7]
+theo: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
+
+[theo-k4111dbcd]
+theo: Tel waar de koning nog heen kan vluchten.
+
+[theo-kcc313f68]
+theo: Welk stuk van je tegenstander staat ongedekt?
+
+[theo-k6728edf2]
+theo: Welke stukken van je tegenstander kun je aanvallen of slaan?
+
+[theo-kfe50e329]
+theo: Welk stuk van jou wordt aangevallen?
+
+[theo-k10fb9728]
+theo: Welke zet dreigt iets waarop je tegenstander moet reageren?
+
+[theo-kf9b3532e]
+theo: Tel hoe vaak elke kant op dat veld kan slaan.
+
+[theo-k4e4b4082]
+theo: Zoek voor elk stuk het beste veld.
+
+[theo-k71eb7a95]
+theo: Hoeveel zetten heeft je pion nodig tot de laatste rij?
+
+[theo-kb6408687]
+theo: Maar hier was mat mogelijk.
+
+[theo-k51e07fc4]
+theo: Je slaat terug.
+
+[theo-ka84cffb6]
+theo: Je pion bereikt de laatste rij en promoveert.
+
+[theo-kb7254af0]
+theo: Bovendien geef je schaak.
+
+[theo-kf4745a36]
+theo: Je stuk werd toch al aangevallen.
+
+[theo-k915e8960]
+theo: Je stuk werd aangevallen. Nu staat het veilig.
+
+[theo-k2cb0dc8c]
+theo: Slaat hij niet terug, dan houd je je winst.
+
+[theo-k47969cb2]
+theo: En als hij terugslaat?
+
+[theo-kef3b411b]
+theo: En als hij je stuk slaat?
+
+[theo-k9d9c9090]
+theo: Hij slaat terug.
+
+[theo-k19022f88]
+theo: Lijkt op een gewone ruil, toch?
+
+[theo-k7b050818]
+theo: Om te onthouden:
+
+[theo-k0bf8dd26]
+theo: Zet voor je tegenstander. Ik laat je het beste antwoord zien.
+
+[theo-k1359ea24]
+theo: Ik reken het lang na. Een moment…
+
+[theo-k5466e075]
+theo: Goed gezien! Je zet uit de partij was goed. De opgave is nu weg.
+
+[theo-kb6afd0b5]
+theo: Dat kan ik nu niet narekenen. Probeer het later nog eens.
+
+[theo-kdccc4681]
+theo: Ik heb nog eens gekeken: dat was helemaal geen fout.
+
+[theo-k31686534]
+theo: Partij besproken
+
+[theo-k17c29f2a]
+theo: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[theo-k2c1c6bd0]
+theo: Je slaat de pion.
+
+[theo-k2752444a]
+theo: Hij slaat je pion.
+
+[theo-k8b807a0c]
+theo: Onder de streep heb je een pion gewonnen.
+
+[theo-k1b1ba612]
+theo: Je slaat het paard.
+
+[theo-k8b51c614]
+theo: Hij slaat je paard.
+
+[theo-kb082dc91]
+theo: Onder de streep heb je het paard gewonnen.
+
+[theo-kfeba2642]
+theo: Je slaat de loper.
+
+[theo-ke89d62c8]
+theo: Hij slaat je loper.
+
+[theo-k8b297b69]
+theo: Onder de streep heb je de loper gewonnen.
+
+[theo-k7716a420]
+theo: Je slaat de toren.
+
+[theo-k8a55cd52]
+theo: Hij slaat je toren.
+
+[theo-k750f8f6b]
+theo: Onder de streep heb je de toren gewonnen.
+
+[theo-k0d4cb6d5]
+theo: Je slaat de dame.
+
+[theo-kbf9519c7]
+theo: Hij slaat je dame.
+
+[theo-ka86258ac]
+theo: Onder de streep heb je de dame gewonnen.
+
+[theo-k2aa9e95d]
+theo: Onder de streep heb je meer gewonnen dan verloren.
+
+[theo-k4bcd911b]
+theo: Het mat is afgewend.
+
+[theo-kcffd9d48]
+theo: Zo verlies je niets.
+
+[theo-ka9462558]
+theo: Zo sta je beter dan na de zet uit de partij.
+
+[theo-kb40e0d80]
+theo: Kijk bij elke zet eerst naar schaak en mat.
+
+[theo-k356629fb]
+theo: Zoek eerst naar ongedekte en aangevallen stukken.
+
+[theo-k171db52f]
+theo: Reken na het terugslaan nog één zet verder.
+
+[theo-kf043a2a9]
+theo: Vraag je vóór elke zet af wat je tegenstander van plan is.
+
+[theo-ke282243c]
+theo: Een zet met een dreiging laat je tegenstander weinig tijd.
+
+[theo-kc296633d]
+theo: Tel vóór de ruil wie er aan het eind meer heeft.
+
+[theo-k868c56ef]
+theo: Dreigt er niets, verbeter dan het stuk dat het minst doet.
+
+[theo-k9e81ed40]
+theo: Een pion vlak voor de laatste rij is heel sterk.
+
+[theo-kcbc8eb04]
+theo: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
 [theo-k4a484019]
 zeigt: In de oefening: #.
@@ -12828,8 +13335,8 @@ fridolin: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [fridolin-kb31bac9e]
 fridolin: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[fridolin-k2d786667]
-fridolin: Ook goed – Stockfish is het ermee eens.
+[fridolin-kd0bf0bb0]
+fridolin: Nou goed, dat lijkt ook prima te zijn.
 
 [fridolin-k6df5859b]
 fridolin: Je zet wordt gecontroleerd …
@@ -12856,41 +13363,13 @@ fridolin: Het paard bewaakt nu twee centrumvelden.
 zeigt: # brengt een stuk in het spel, maar blokkeert je d-pion. Zoek een beter veld.
 fridolin: Daarmee komt een stuk in het spel, maar het blokkeert je damepion. Zoek een beter veld.
 
-[fridolin-kfafe323a]
-zeigt: In je partij tegen # speelde je #.
-fridolin: In je partij speelde je hier iets anders.
-
 [fridolin-k4ec26a57]
 zeigt: # is het niet. Nog eens proberen of een hint?
 fridolin: Die is het niet. Nog eens of een tip?
 
-[fridolin-kdfb84efd]
-zeigt: De betere zet was # geweest.
-fridolin: Er was een betere zet.
-
-[fridolin-keeb8522f]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[fridolin-k1d3befd8]
+zeigt: Je fouten zijn klaar.
 fridolin: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
-
-[fridolin-k6b7c976a]
-zeigt: Zo voorkom je mat door #.
-fridolin: Zo voorkom je het mat.
-
-[fridolin-k09fac657]
-zeigt: Op # kon je tegenstander # spelen.
-fridolin: Je tegenstander had daar een antwoord op.
-
-[fridolin-k45020f33]
-zeigt: De weg van # naar # is nu vrij.
-fridolin: Daarmee is de weg vrij voor je stuk.
-
-[fridolin-kf5cdaf84]
-zeigt: Vanaf # beheers je nu #.
-fridolin: Daarmee controleer je nog een veld.
-
-[fridolin-k179b7015]
-zeigt: Na # kon je na # niet terugslaan. Nu vermijd je dat verlies op #.
-fridolin: Na de zet uit je partij kon de tegenstander gratis slaan. Dat kan nu niet meer.
 
 [fridolin-ke5a37ba0]
 zeigt: # brengt een stuk in het spel.
@@ -12899,6 +13378,204 @@ fridolin: Daarmee komt een stuk in het spel.
 [fridolin-k8dfb722e]
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 fridolin: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
+
+[fridolin-kadec88ed]
+fridolin: Kunt u hier mat geven?
+
+[fridolin-k5b88a5c2]
+fridolin: Welke kans hebt u hier?
+
+[fridolin-k409ebf3d]
+fridolin: Hoe wint u hier een tempo?
+
+[fridolin-kd3f2ad33]
+fridolin: Wat dreigt er hier tegen u?
+
+[fridolin-k9f118933]
+fridolin: Loont de ruil voor u?
+
+[fridolin-kaaaf5d2c]
+fridolin: Welk van uw stukken staat nog niet goed?
+
+[fridolin-k1077f69f]
+fridolin: Welke van uw pionnen komt erdoor?
+
+[fridolin-ka6b12465]
+fridolin: Welke zetten zou u bekijken?
+
+[fridolin-k34bed320]
+fridolin: Kijk eens, je zou schaak kunnen geven.
+
+[fridolin-kd95ec04e]
+fridolin: Kijk eens, je zou iets kunnen slaan.
+
+[fridolin-kfc65500c]
+fridolin: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
+
+[fridolin-k838258b4]
+fridolin: Tel waar de koning nog heen kan vluchten.
+
+[fridolin-kdc905855]
+fridolin: Welk stuk van je tegenstander staat ongedekt?
+
+[fridolin-kb0164721]
+fridolin: Welke stukken van je tegenstander kun je aanvallen of slaan?
+
+[fridolin-k972bcf72]
+fridolin: Welk stuk van jou wordt aangevallen?
+
+[fridolin-kb39b4f31]
+fridolin: Welke zet dreigt iets waarop je tegenstander moet reageren?
+
+[fridolin-k66b3cabf]
+fridolin: Tel hoe vaak elke kant op dat veld kan slaan.
+
+[fridolin-kcb7446a9]
+fridolin: Zoek voor elk stuk het beste veld.
+
+[fridolin-k6b73a7aa]
+fridolin: Hoeveel zetten heeft je pion nodig tot de laatste rij?
+
+[fridolin-k7c15505a]
+fridolin: Maar hier was mat mogelijk.
+
+[fridolin-ka973b595]
+fridolin: Je slaat terug.
+
+[fridolin-kcab1edb3]
+fridolin: Je pion bereikt de laatste rij en promoveert.
+
+[fridolin-k2dc15c01]
+fridolin: Bovendien geef je schaak.
+
+[fridolin-k41ef4faf]
+fridolin: Je stuk werd toch al aangevallen.
+
+[fridolin-kedc5f57f]
+fridolin: Je stuk werd aangevallen. Nu staat het veilig.
+
+[fridolin-kd50acc19]
+fridolin: Slaat hij niet terug, dan houd je je winst.
+
+[fridolin-ke7c4d22d]
+fridolin: En als hij terugslaat?
+
+[fridolin-k50d9ec32]
+fridolin: En als hij je stuk slaat?
+
+[fridolin-ke3e10c8b]
+fridolin: Hij slaat terug.
+
+[fridolin-k62e9e4dd]
+fridolin: Lijkt op een gewone ruil, toch?
+
+[fridolin-k8bf60537]
+fridolin: Om te onthouden:
+
+[fridolin-kb4ab1a53]
+fridolin: Zet voor je tegenstander. Ik laat je het beste antwoord zien.
+
+[fridolin-k01efc761]
+fridolin: Ik reken het lang na. Een moment…
+
+[fridolin-kd57db86a]
+fridolin: Goed gezien! Je zet uit de partij was goed. De opgave is nu weg.
+
+[fridolin-k89017d0c]
+fridolin: Dat kan ik nu niet narekenen. Probeer het later nog eens.
+
+[fridolin-ke79f8632]
+fridolin: Ik heb nog eens gekeken: dat was helemaal geen fout.
+
+[fridolin-ke2636853]
+fridolin: Partij besproken
+
+[fridolin-k2899c391]
+fridolin: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[fridolin-k8c0ffe15]
+fridolin: Je slaat de pion.
+
+[fridolin-kbf8186d5]
+fridolin: Hij slaat je pion.
+
+[fridolin-k8e910781]
+fridolin: Onder de streep heb je een pion gewonnen.
+
+[fridolin-k75a843af]
+fridolin: Je slaat het paard.
+
+[fridolin-kf418e3d9]
+fridolin: Hij slaat je paard.
+
+[fridolin-k8f08799a]
+fridolin: Onder de streep heb je het paard gewonnen.
+
+[fridolin-kf247da01]
+fridolin: Je slaat de loper.
+
+[fridolin-k2a4806c1]
+fridolin: Hij slaat je loper.
+
+[fridolin-kabe30670]
+fridolin: Onder de streep heb je de loper gewonnen.
+
+[fridolin-k21079bab]
+fridolin: Je slaat de toren.
+
+[fridolin-kddff166b]
+fridolin: Hij slaat je toren.
+
+[fridolin-k5a6e063e]
+fridolin: Onder de streep heb je de toren gewonnen.
+
+[fridolin-k9dcc8074]
+fridolin: Je slaat de dame.
+
+[fridolin-ke8105534]
+fridolin: Hij slaat je dame.
+
+[fridolin-kbbb2fc0f]
+fridolin: Onder de streep heb je de dame gewonnen.
+
+[fridolin-k1629616e]
+fridolin: Onder de streep heb je meer gewonnen dan verloren.
+
+[fridolin-k95a719a0]
+fridolin: Het mat is afgewend.
+
+[fridolin-kf0cd54ff]
+fridolin: Zo verlies je niets.
+
+[fridolin-k4056bfeb]
+fridolin: Zo sta je beter dan na de zet uit de partij.
+
+[fridolin-kbc5d0525]
+fridolin: Kijk bij elke zet eerst naar schaak en mat.
+
+[fridolin-k1df02eae]
+fridolin: Zoek eerst naar ongedekte en aangevallen stukken.
+
+[fridolin-k072351b6]
+fridolin: Reken na het terugslaan nog één zet verder.
+
+[fridolin-kd3a2e506]
+fridolin: Vraag je vóór elke zet af wat je tegenstander van plan is.
+
+[fridolin-ke3ccdf2f]
+fridolin: Een zet met een dreiging laat je tegenstander weinig tijd.
+
+[fridolin-kd428f49a]
+fridolin: Tel vóór de ruil wie er aan het eind meer heeft.
+
+[fridolin-kdc9e5638]
+fridolin: Dreigt er niets, verbeter dan het stuk dat het minst doet.
+
+[fridolin-ke99b1993]
+fridolin: Een pion vlak voor de laatste rij is heel sterk.
+
+[fridolin-k0ef7d3cb]
+fridolin: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
 [fridolin-k10c1f5b2]
 zeigt: In de oefening: #.
@@ -14113,8 +14790,8 @@ irina: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [irina-k3b7b2ab6]
 irina: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[irina-k5aead03f]
-irina: Ook goed – Stockfish is het ermee eens.
+[irina-kebf1ffe8]
+irina: Nou goed, dat lijkt ook prima te zijn.
 
 [irina-ke9a7b663]
 irina: Je zet wordt gecontroleerd …
@@ -14141,41 +14818,13 @@ irina: Het paard bewaakt nu twee centrumvelden.
 zeigt: # brengt een stuk in het spel, maar blokkeert je d-pion. Zoek een beter veld.
 irina: Daarmee komt een stuk in het spel, maar het blokkeert je damepion. Zoek een beter veld.
 
-[irina-kd2448902]
-zeigt: In je partij tegen # speelde je #.
-irina: In je partij speelde je hier iets anders.
-
 [irina-k0c9c7c3f]
 zeigt: # is het niet. Nog eens proberen of een hint?
 irina: Die is het niet. Nog eens of een tip?
 
-[irina-kd3a4d355]
-zeigt: De betere zet was # geweest.
-irina: Er was een betere zet.
-
-[irina-ke0f84987]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[irina-kf81f8640]
+zeigt: Je fouten zijn klaar.
 irina: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
-
-[irina-kc9434992]
-zeigt: Zo voorkom je mat door #.
-irina: Zo voorkom je het mat.
-
-[irina-k7c8c448f]
-zeigt: Op # kon je tegenstander # spelen.
-irina: Je tegenstander had daar een antwoord op.
-
-[irina-kfc0b126b]
-zeigt: De weg van # naar # is nu vrij.
-irina: Daarmee is de weg vrij voor je stuk.
-
-[irina-k5255dc6c]
-zeigt: Vanaf # beheers je nu #.
-irina: Daarmee controleer je nog een veld.
-
-[irina-kffe745fd]
-zeigt: Na # kon je na # niet terugslaan. Nu vermijd je dat verlies op #.
-irina: Na de zet uit je partij kon de tegenstander gratis slaan. Dat kan nu niet meer.
 
 [irina-kc3c540f8]
 zeigt: # brengt een stuk in het spel.
@@ -14184,6 +14833,204 @@ irina: Daarmee komt een stuk in het spel.
 [irina-k9c1eb266]
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 irina: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
+
+[irina-k519f92e5]
+irina: Reken het uit: kun je mat geven?
+
+[irina-keab26711]
+irina: Wat kun je hier winnen?
+
+[irina-k235279fd]
+irina: Waarop moet hij antwoorden? Zo win je een tempo.
+
+[irina-k4eeb191b]
+irina: Wat doet hij als jij niets doet? Wat dreigt er?
+
+[irina-k62724359]
+irina: Reken de ruil door. Loont die?
+
+[irina-kffc9195b]
+irina: Welk stuk kan meer dan het nu doet?
+
+[irina-k22743711]
+irina: Tel de zetten: welke pion komt erdoor?
+
+[irina-k8abb1125]
+irina: Welke twee zetten zou je doorrekenen?
+
+[irina-k17330708]
+irina: Kijk eens, je zou schaak kunnen geven.
+
+[irina-k9e0ff116]
+irina: Kijk eens, je zou iets kunnen slaan.
+
+[irina-k306f8d64]
+irina: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
+
+[irina-k8571729c]
+irina: Tel waar de koning nog heen kan vluchten.
+
+[irina-kee99a46d]
+irina: Welk stuk van je tegenstander staat ongedekt?
+
+[irina-kcb346679]
+irina: Welke stukken van je tegenstander kun je aanvallen of slaan?
+
+[irina-k115583ca]
+irina: Welk stuk van jou wordt aangevallen?
+
+[irina-k1d65f589]
+irina: Welke zet dreigt iets waarop je tegenstander moet reageren?
+
+[irina-k136e6cd7]
+irina: Tel hoe vaak elke kant op dat veld kan slaan.
+
+[irina-kddbf44b1]
+irina: Zoek voor elk stuk het beste veld.
+
+[irina-k681d1f02]
+irina: Hoeveel zetten heeft je pion nodig tot de laatste rij?
+
+[irina-k3539f672]
+irina: Maar hier was mat mogelijk.
+
+[irina-kdaa1796d]
+irina: Je slaat terug.
+
+[irina-k61564e5b]
+irina: Je pion bereikt de laatste rij en promoveert.
+
+[irina-kb7bfc129]
+irina: Bovendien geef je schaak.
+
+[irina-k19f1cf37]
+irina: Je stuk werd toch al aangevallen.
+
+[irina-k44f2fde7]
+irina: Je stuk werd aangevallen. Nu staat het veilig.
+
+[irina-k0f007471]
+irina: Slaat hij niet terug, dan houd je je winst.
+
+[irina-k2c5ff5f5]
+irina: En als hij terugslaat?
+
+[irina-k854dfbca]
+irina: En als hij je stuk slaat?
+
+[irina-k48bfb813]
+irina: Hij slaat terug.
+
+[irina-k8e8d0dc5]
+irina: Lijkt op een gewone ruil, toch?
+
+[irina-k89fb790f]
+irina: Om te onthouden:
+
+[irina-kd775710b]
+irina: Zet voor je tegenstander. Ik laat je het beste antwoord zien.
+
+[irina-kfb651be9]
+irina: Ik reken het lang na. Een moment…
+
+[irina-k66ef7752]
+irina: Goed gezien! Je zet uit de partij was goed. De opgave is nu weg.
+
+[irina-kb6c748c4]
+irina: Dat kan ik nu niet narekenen. Probeer het later nog eens.
+
+[irina-k9a0745fa]
+irina: Ik heb nog eens gekeken: dat was helemaal geen fout.
+
+[irina-k2add913b]
+irina: Partij besproken
+
+[irina-k9b86ca19]
+irina: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[irina-ke601f51d]
+irina: Je slaat de pion.
+
+[irina-k5bc5d53d]
+irina: Hij slaat je pion.
+
+[irina-k71655d79]
+irina: Onder de streep heb je een pion gewonnen.
+
+[irina-k8d6168b7]
+irina: Je slaat het paard.
+
+[irina-k5e8001c1]
+irina: Hij slaat je paard.
+
+[irina-k03848df2]
+irina: Onder de streep heb je het paard gewonnen.
+
+[irina-k5fda1d89]
+irina: Je slaat de loper.
+
+[irina-kce3567a9]
+irina: Hij slaat je loper.
+
+[irina-ka89ee368]
+irina: Onder de streep heb je de loper gewonnen.
+
+[irina-k80ef8113]
+irina: Je slaat de toren.
+
+[irina-kea5446b3]
+irina: Hij slaat je toren.
+
+[irina-kaabe61d6]
+irina: Onder de streep heb je de toren gewonnen.
+
+[irina-k878aaa3c]
+irina: Je slaat de dame.
+
+[irina-kfd4e8a5c]
+irina: Hij slaat je dame.
+
+[irina-kdf4b8c87]
+irina: Onder de streep heb je de dame gewonnen.
+
+[irina-k9f250ba6]
+irina: Onder de streep heb je meer gewonnen dan verloren.
+
+[irina-ka774b4c8]
+irina: Het mat is afgewend.
+
+[irina-kae3d1b37]
+irina: Zo verlies je niets.
+
+[irina-k155e19e3]
+irina: Zo sta je beter dan na de zet uit de partij.
+
+[irina-k111deffd]
+irina: Kijk bij elke zet eerst naar schaak en mat.
+
+[irina-kf42d69b6]
+irina: Zoek eerst naar ongedekte en aangevallen stukken.
+
+[irina-k1936efce]
+irina: Reken na het terugslaan nog één zet verder.
+
+[irina-k5ed4869e]
+irina: Vraag je vóór elke zet af wat je tegenstander van plan is.
+
+[irina-kfb668057]
+irina: Een zet met een dreiging laat je tegenstander weinig tijd.
+
+[irina-kbafc2402]
+irina: Tel vóór de ruil wie er aan het eind meer heeft.
+
+[irina-k26b61300]
+irina: Dreigt er niets, verbeter dan het stuk dat het minst doet.
+
+[irina-k84f7050b]
+irina: Een pion vlak voor de laatste rij is heel sterk.
+
+[irina-k6b073ec3]
+irina: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
 [irina-k0394194a]
 zeigt: In de oefening: #.

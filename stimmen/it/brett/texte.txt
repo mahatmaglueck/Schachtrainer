@@ -2724,9 +2724,6 @@ fridolin: [dryly] Che cosa risponde il suo avversario a questa mossa?
 [fridolin-k35a61ca3]
 fridolin: [dryly] Quali mosse vale la pena considerare qui?
 
-[fridolin-k2a73f846]
-fridolin: [dryly] È sotto scacco. Come ne esce?
-
 [fridolin-k1a499ea2]
 zeigt: Il pezzo ha esattamente # mosse legali. Quale sceglie?
 fridolin: [dryly] Il pezzo cercato ha più mosse. Quale sceglie?
@@ -8973,8 +8970,8 @@ gustav: L’avversario riprende, ma vinci più di quanto dai.
 [gustav-k017fb0cb]
 gustav: Il pezzo è indifeso. Nessuno può riprendere.
 
-[gustav-kc78a3f7f]
-gustav: Anche buona – Stockfish è d’accordo.
+[gustav-kabc2531a]
+gustav: Va bene, sembra andare bene anche così.
 
 [gustav-k05562dbc]
 gustav: Controllo della tua mossa …
@@ -9001,41 +8998,13 @@ gustav: Il cavallo ora sorveglia due case centrali.
 zeigt: # mette in gioco un pezzo, ma blocca il tuo pedone d. Cerca una casa migliore.
 gustav: Così sviluppi un pezzo, ma blocchi il tuo pedone di donna. Cerca una casa migliore.
 
-[gustav-ke750b1c1]
-zeigt: Nella tua partita contro # hai giocato #.
-gustav: Nella tua partita qui hai giocato altro.
-
 [gustav-k09169fbf]
 zeigt: Non è #. Riprovi o vuoi un aiuto?
 gustav: Non è questa. Riprovi o un suggerimento?
 
-[gustav-k81cb14b7]
-zeigt: La mossa migliore sarebbe stata #.
-gustav: C’era una mossa migliore.
-
-[gustav-k92a42564]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[gustav-k55d1c8be]
+zeigt: I tuoi errori sono sistemati.
 gustav: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
-
-[gustav-k530ecc2f]
-zeigt: Così eviti il matto con #.
-gustav: Così eviti il matto.
-
-[gustav-kd7e172c3]
-zeigt: A # l’avversario poteva rispondere con #.
-gustav: Il tuo avversario aveva una risposta.
-
-[gustav-kbed7a845]
-zeigt: Ora la strada da # a # è libera.
-gustav: Così la strada è libera per il tuo pezzo.
-
-[gustav-k9048ee08]
-zeigt: Da # ora controlli #.
-gustav: Così controlli un’altra casa.
-
-[gustav-kbc9bbb31]
-zeigt: Dopo #, a # non potevi riprendere. Ora eviti la perdita in #.
-gustav: Dopo la mossa della partita l’avversario poteva catturare gratis. Ora non è più possibile.
 
 [gustav-k90be8b87]
 zeigt: # porta un pezzo in gioco.
@@ -9044,6 +9013,204 @@ gustav: Così un pezzo entra in gioco.
 [gustav-k91b52578]
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 gustav: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
+
+[gustav-kfa2781a2]
+gustav: Guarda il re. Puoi dare scacco matto?
+
+[gustav-kb99418e3]
+gustav: C’è qualcosa sulla scacchiera. Che occasione hai?
+
+[gustav-k62a1f859]
+gustav: Fallo reagire. Come guadagni un tempo?
+
+[gustav-ke85ec193]
+gustav: Il tuo avversario ha in mente qualcosa. Che cosa ti minaccia?
+
+[gustav-ke2a06475]
+gustav: Immagina la scacchiera dopo. Conviene il cambio?
+
+[gustav-kd5a55cc4]
+gustav: Quale pezzo non aiuta ancora davvero?
+
+[gustav-k64a7333b]
+gustav: Guarda i tuoi pedoni. Quale passa?
+
+[gustav-k71714917]
+gustav: Comincia dall’inizio. Quali mosse prenderesti in esame?
+
+[gustav-k27487ed5]
+gustav: Guarda, potresti dare scacco.
+
+[gustav-k6038a939]
+gustav: Guarda, potresti catturare qualcosa.
+
+[gustav-k0f016145]
+gustav: Ti mostro la soluzione? La vediamo mossa per mossa.
+
+[gustav-kceb4ea13]
+gustav: Conta dove il re può ancora scappare.
+
+[gustav-k594dc263]
+gustav: Quale pezzo del tuo avversario è indifeso?
+
+[gustav-kf327501a]
+gustav: Quali pezzi del tuo avversario puoi attaccare o catturare?
+
+[gustav-k45c39db4]
+gustav: Quale dei tuoi pezzi è attaccato?
+
+[gustav-k6c6c1e2d]
+gustav: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
+
+[gustav-k2ae824f8]
+gustav: Conta quante volte ciascuno può catturare su quella casa.
+
+[gustav-kedfe1336]
+gustav: Cerca la casa migliore per ogni pezzo.
+
+[gustav-k480e7a59]
+gustav: Quante mosse servono al tuo pedone per l’ultima traversa?
+
+[gustav-k2dc843ce]
+gustav: Ma qui c’era un matto.
+
+[gustav-k0bd16c62]
+gustav: Riprendi.
+
+[gustav-kd41bc81f]
+gustav: Il tuo pedone raggiunge l’ultima traversa e viene promosso.
+
+[gustav-ka4e2d984]
+gustav: Inoltre dai scacco.
+
+[gustav-k3383c039]
+gustav: Il tuo pezzo era comunque attaccato.
+
+[gustav-k9e724133]
+gustav: Il tuo pezzo era attaccato. Ora è al sicuro.
+
+[gustav-k07daf9ec]
+gustav: Se non riprende, ti tieni il guadagno.
+
+[gustav-k3e4c198e]
+gustav: E se riprende?
+
+[gustav-kc2a0058a]
+gustav: E se cattura il tuo pezzo?
+
+[gustav-k8a905310]
+gustav: Lui riprende.
+
+[gustav-k9eb7c150]
+gustav: Sembra un semplice cambio, vero?
+
+[gustav-k004a3e19]
+gustav: Da ricordare:
+
+[gustav-k747ffa04]
+gustav: Muovi per il tuo avversario. Ti mostro la risposta migliore.
+
+[gustav-kff70d9b8]
+gustav: Ricontrollo con calma. Un momento…
+
+[gustav-k4e72de83]
+gustav: Ben visto! La tua mossa in partita era buona. L’esercizio è stato tolto.
+
+[gustav-ke4023f8b]
+gustav: Ora non posso controllare. Riprova più tardi.
+
+[gustav-k8534d254]
+gustav: Ho ricontrollato: non era affatto un errore.
+
+[gustav-kae58388d]
+gustav: Partita commentata
+
+[gustav-k86db33ad]
+gustav: Fatto! Conosci la prossima mossa? Continua pure a giocare.
+
+[gustav-k1bffef0f]
+gustav: Catturi il pedone.
+
+[gustav-ka15c3da9]
+gustav: Lui cattura il tuo pedone.
+
+[gustav-kcab29822]
+gustav: Alla fine hai guadagnato un pedone.
+
+[gustav-k6e0531ac]
+gustav: Catturi il cavallo.
+
+[gustav-k09cdbc56]
+gustav: Lui cattura il tuo cavallo.
+
+[gustav-ka5b5e291]
+gustav: Alla fine hai guadagnato il cavallo.
+
+[gustav-k3d3f1fc0]
+gustav: Catturi l’alfiere.
+
+[gustav-k57e7334e]
+gustav: Lui cattura il tuo alfiere.
+
+[gustav-keb6eacd7]
+gustav: Alla fine hai guadagnato l’alfiere.
+
+[gustav-k0d764b88]
+gustav: Catturi la torre.
+
+[gustav-k6ee2eedc]
+gustav: Lui cattura la tua torre.
+
+[gustav-ka24831b5]
+gustav: Alla fine hai guadagnato la torre.
+
+[gustav-kcc7ed45c]
+gustav: Catturi la donna.
+
+[gustav-k884e5b58]
+gustav: Lui cattura la tua donna.
+
+[gustav-k88eb53e9]
+gustav: Alla fine hai guadagnato la donna.
+
+[gustav-ka3a72bb3]
+gustav: Alla fine hai guadagnato più di quanto hai perso.
+
+[gustav-ka84b0e5e]
+gustav: Il matto è sventato.
+
+[gustav-kfe330490]
+gustav: Così non perdi nulla.
+
+[gustav-k51fbd198]
+gustav: Così stai meglio che dopo la mossa della partita.
+
+[gustav-k4de09663]
+gustav: A ogni mossa cerca prima scacco e matto.
+
+[gustav-kce581b73]
+gustav: Cerca prima i pezzi indifesi o attaccati.
+
+[gustav-k641bb182]
+gustav: Dopo la ripresa, calcola ancora una mossa.
+
+[gustav-k7c9c2940]
+gustav: Prima di ogni mossa chiediti cosa vuole fare l’avversario.
+
+[gustav-k058d1be8]
+gustav: Una mossa con minaccia lascia poco tempo all’avversario.
+
+[gustav-k74039dc0]
+gustav: Prima del cambio, conta chi ha di più alla fine.
+
+[gustav-k1eb61398]
+gustav: Se nulla minaccia, migliora il pezzo che fa di meno.
+
+[gustav-k260bcf29]
+gustav: Un pedone vicino all’ultima traversa è molto forte.
+
+[gustav-kf245e465]
+gustav: Controlla scacchi, catture e minacce prima di muovere.
 
 [gustav-kd7769851]
 zeigt: Nell’esercizio: #.
@@ -10258,8 +10425,8 @@ erna: L’avversario riprende, ma vinci più di quanto dai.
 [erna-k7d9b2185]
 erna: Il pezzo è indifeso. Nessuno può riprendere.
 
-[erna-k4fff16f5]
-erna: Anche buona – Stockfish è d’accordo.
+[erna-k111539ac]
+erna: Va bene, sembra andare bene anche così.
 
 [erna-k990fdc7a]
 erna: Controllo della tua mossa …
@@ -10286,41 +10453,13 @@ erna: Il cavallo ora sorveglia due case centrali.
 zeigt: # mette in gioco un pezzo, ma blocca il tuo pedone d. Cerca una casa migliore.
 erna: Così sviluppi un pezzo, ma blocchi il tuo pedone di donna. Cerca una casa migliore.
 
-[erna-k78ea7903]
-zeigt: Nella tua partita contro # hai giocato #.
-erna: Nella tua partita qui hai giocato altro.
-
 [erna-k98f3cc8d]
 zeigt: Non è #. Riprovi o vuoi un aiuto?
 erna: Non è questa. Riprovi o un suggerimento?
 
-[erna-k43af0ec1]
-zeigt: La mossa migliore sarebbe stata #.
-erna: C’era una mossa migliore.
-
-[erna-k06a3e30a]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[erna-k8e1e6380]
+zeigt: I tuoi errori sono sistemati.
 erna: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
-
-[erna-k213bf935]
-zeigt: Così eviti il matto con #.
-erna: Così eviti il matto.
-
-[erna-k413fc5d5]
-zeigt: A # l’avversario poteva rispondere con #.
-erna: Il tuo avversario aveva una risposta.
-
-[erna-k70de950f]
-zeigt: Ora la strada da # a # è libera.
-erna: Così la strada è libera per il tuo pezzo.
-
-[erna-k29b6f622]
-zeigt: Da # ora controlli #.
-erna: Così controlli un’altra casa.
-
-[erna-k6f39657f]
-zeigt: Dopo #, a # non potevi riprendere. Ora eviti la perdita in #.
-erna: Dopo la mossa della partita l’avversario poteva catturare gratis. Ora non è più possibile.
 
 [erna-kab4873a1]
 zeigt: # porta un pezzo in gioco.
@@ -10329,6 +10468,204 @@ erna: Così un pezzo entra in gioco.
 [erna-kfab103ba]
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 erna: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
+
+[erna-k832b3024]
+erna: Con calma, tesoro. Puoi dare scacco matto?
+
+[erna-kf79ee367]
+erna: Che occasione hai qui, tesoro?
+
+[erna-kc1bb9422]
+erna: Con cosa guadagni un tempo, tesoro?
+
+[erna-k90254f59]
+erna: Attento, tesoro. Che cosa ti minaccia?
+
+[erna-k1d26d923]
+erna: Conviene il cambio, tesoro?
+
+[erna-kc527e83c]
+erna: Quale dei tuoi pezzi non è ancora ben piazzato, tesoro?
+
+[erna-k52245b9b]
+erna: Quale pedone passa, tesoro?
+
+[erna-k5ca469ee]
+erna: Guarda con calma, tesoro. Quali mosse prenderesti in esame?
+
+[erna-k65e971bf]
+erna: Guarda, potresti dare scacco.
+
+[erna-kad1eeb9f]
+erna: Guarda, potresti catturare qualcosa.
+
+[erna-k6c92906f]
+erna: Ti mostro la soluzione? La vediamo mossa per mossa.
+
+[erna-k77e066b1]
+erna: Conta dove il re può ancora scappare.
+
+[erna-k31fb3895]
+erna: Quale pezzo del tuo avversario è indifeso?
+
+[erna-kbae86230]
+erna: Quali pezzi del tuo avversario puoi attaccare o catturare?
+
+[erna-kea28c49a]
+erna: Quale dei tuoi pezzi è attaccato?
+
+[erna-k59bde183]
+erna: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
+
+[erna-kc3d30bd6]
+erna: Conta quante volte ciascuno può catturare su quella casa.
+
+[erna-kdf869a4c]
+erna: Cerca la casa migliore per ogni pezzo.
+
+[erna-k6eb846a3]
+erna: Quante mosse servono al tuo pedone per l’ultima traversa?
+
+[erna-kf1029c4c]
+erna: Ma qui c’era un matto.
+
+[erna-kb46fe47c]
+erna: Riprendi.
+
+[erna-kad719b41]
+erna: Il tuo pedone raggiunge l’ultima traversa e viene promosso.
+
+[erna-k289a4122]
+erna: Inoltre dai scacco.
+
+[erna-k3613af0f]
+erna: Il tuo pezzo era comunque attaccato.
+
+[erna-k0f9fd1a1]
+erna: Il tuo pezzo era attaccato. Ora è al sicuro.
+
+[erna-kcbb87cfe]
+erna: Se non riprende, ti tieni il guadagno.
+
+[erna-k215044f8]
+erna: E se riprende?
+
+[erna-k1a74d440]
+erna: E se cattura il tuo pezzo?
+
+[erna-kfeaca43a]
+erna: Lui riprende.
+
+[erna-k143f2202]
+erna: Sembra un semplice cambio, vero?
+
+[erna-k2a6d8383]
+erna: Da ricordare:
+
+[erna-k9c9c309e]
+erna: Muovi per il tuo avversario. Ti mostro la risposta migliore.
+
+[erna-k29e64b16]
+erna: Ricontrollo con calma. Un momento…
+
+[erna-kb72e66cd]
+erna: Ben visto! La tua mossa in partita era buona. L’esercizio è stato tolto.
+
+[erna-k0b8910b5]
+erna: Ora non posso controllare. Riprova più tardi.
+
+[erna-kd628aafa]
+erna: Ho ricontrollato: non era affatto un errore.
+
+[erna-kd22a78c3]
+erna: Partita commentata
+
+[erna-k6f68440b]
+erna: Fatto! Conosci la prossima mossa? Continua pure a giocare.
+
+[erna-k3acd6d01]
+erna: Catturi il pedone.
+
+[erna-k81e89e9f]
+erna: Lui cattura il tuo pedone.
+
+[erna-k169d8064]
+erna: Alla fine hai guadagnato un pedone.
+
+[erna-k9939e34e]
+erna: Catturi il cavallo.
+
+[erna-kcfe86c5c]
+erna: Lui cattura il tuo cavallo.
+
+[erna-kad276117]
+erna: Alla fine hai guadagnato il cavallo.
+
+[erna-k779ccdee]
+erna: Catturi l’alfiere.
+
+[erna-kb99690f0]
+erna: Lui cattura il tuo alfiere.
+
+[erna-k3e54efa1]
+erna: Alla fine hai guadagnato l’alfiere.
+
+[erna-k61bd129a]
+erna: Catturi la torre.
+
+[erna-k98ec4546]
+erna: Lui cattura la tua torre.
+
+[erna-k4af09b5b]
+erna: Alla fine hai guadagnato la torre.
+
+[erna-k9f85825e]
+erna: Catturi la donna.
+
+[erna-k0233e6b2]
+erna: Lui cattura la tua donna.
+
+[erna-k00285b0f]
+erna: Alla fine hai guadagnato la donna.
+
+[erna-k80e94e95]
+erna: Alla fine hai guadagnato più di quanto hai perso.
+
+[erna-k11d8abd4]
+erna: Il matto è sventato.
+
+[erna-k726e9aee]
+erna: Così non perdi nulla.
+
+[erna-k91e5d842]
+erna: Così stai meglio che dopo la mossa della partita.
+
+[erna-k0ab981ad]
+erna: A ogni mossa cerca prima scacco e matto.
+
+[erna-kfe3f9a89]
+erna: Cerca prima i pezzi indifesi o attaccati.
+
+[erna-kf5c4b71c]
+erna: Dopo la ripresa, calcola ancora una mossa.
+
+[erna-kc01967c2]
+erna: Prima di ogni mossa chiediti cosa vuole fare l’avversario.
+
+[erna-kdad41816]
+erna: Una mossa con minaccia lascia poco tempo all’avversario.
+
+[erna-k3974321a]
+erna: Prima del cambio, conta chi ha di più alla fine.
+
+[erna-k5003e1ce]
+erna: Se nulla minaccia, migliora il pezzo che fa di meno.
+
+[erna-kedbfaf03]
+erna: Un pedone vicino all’ultima traversa è molto forte.
+
+[erna-k3478e847]
+erna: Controlla scacchi, catture e minacce prima di muovere.
 
 [erna-k85b66e27]
 zeigt: Nell’esercizio: #.
@@ -11543,8 +11880,8 @@ theo: L’avversario riprende, ma vinci più di quanto dai.
 [theo-kaf6d3733]
 theo: Il pezzo è indifeso. Nessuno può riprendere.
 
-[theo-kac209577]
-theo: Anche buona – Stockfish è d’accordo.
+[theo-k1a54ae92]
+theo: Va bene, sembra andare bene anche così.
 
 [theo-keb960e24]
 theo: Controllo della tua mossa …
@@ -11571,41 +11908,13 @@ theo: Il cavallo ora sorveglia due case centrali.
 zeigt: # mette in gioco un pezzo, ma blocca il tuo pedone d. Cerca una casa migliore.
 theo: Così sviluppi un pezzo, ma blocchi il tuo pedone di donna. Cerca una casa migliore.
 
-[theo-k39572719]
-zeigt: Nella tua partita contro # hai giocato #.
-theo: Nella tua partita qui hai giocato altro.
-
 [theo-ka6c35947]
 zeigt: Non è #. Riprovi o vuoi un aiuto?
 theo: Non è questa. Riprovi o un suggerimento?
 
-[theo-k754b4ebf]
-zeigt: La mossa migliore sarebbe stata #.
-theo: C’era una mossa migliore.
-
-[theo-kf8ea3bbc]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[theo-k9579fa46]
+zeigt: I tuoi errori sono sistemati.
 theo: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
-
-[theo-ka9e284e7]
-zeigt: Così eviti il matto con #.
-theo: Così eviti il matto.
-
-[theo-k572eedfb]
-zeigt: A # l’avversario poteva rispondere con #.
-theo: Il tuo avversario aveva una risposta.
-
-[theo-kefa7014d]
-zeigt: Ora la strada da # a # è libera.
-theo: Così la strada è libera per il tuo pezzo.
-
-[theo-ke2526ff0]
-zeigt: Da # ora controlli #.
-theo: Così controlli un’altra casa.
-
-[theo-kb4f7c289]
-zeigt: Dopo #, a # non potevi riprendere. Ora eviti la perdita in #.
-theo: Dopo la mossa della partita l’avversario poteva catturare gratis. Ora non è più possibile.
 
 [theo-k82343a8f]
 zeigt: # porta un pezzo in gioco.
@@ -11614,6 +11923,201 @@ theo: Così un pezzo entra in gioco.
 [theo-kc57fb6f0]
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 theo: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
+
+[theo-k28b256e2]
+theo: Puoi dare scacco matto?
+
+[theo-k1e2960ff]
+theo: Che occasione hai qui?
+
+[theo-kd3c98b54]
+theo: Come guadagni un tempo?
+
+[theo-k1c1472f3]
+theo: Conviene il cambio?
+
+[theo-k16db628d]
+theo: Quale pezzo non è ancora ben piazzato?
+
+[theo-kcb54ed6b]
+theo: Quale pedone passa?
+
+[theo-k1655edda]
+theo: Quali mosse prenderesti in esame?
+
+[theo-k81b5d6ed]
+theo: Guarda, potresti dare scacco.
+
+[theo-k5b102871]
+theo: Guarda, potresti catturare qualcosa.
+
+[theo-k881459dd]
+theo: Ti mostro la soluzione? La vediamo mossa per mossa.
+
+[theo-k5c96e90b]
+theo: Conta dove il re può ancora scappare.
+
+[theo-kb16da1ab]
+theo: Quale pezzo del tuo avversario è indifeso?
+
+[theo-k31c3f3a2]
+theo: Quali pezzi del tuo avversario puoi attaccare o catturare?
+
+[theo-k8074d0ec]
+theo: Quale dei tuoi pezzi è attaccato?
+
+[theo-kfa2b9aa5]
+theo: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
+
+[theo-k4b310de0]
+theo: Conta quante volte ciascuno può catturare su quella casa.
+
+[theo-kf27aa47e]
+theo: Cerca la casa migliore per ogni pezzo.
+
+[theo-k5c54b4e1]
+theo: Quante mosse servono al tuo pedone per l’ultima traversa?
+
+[theo-ke066a9f6]
+theo: Ma qui c’era un matto.
+
+[theo-k0e5bc76a]
+theo: Riprendi.
+
+[theo-k16bed357]
+theo: Il tuo pedone raggiunge l’ultima traversa e viene promosso.
+
+[theo-k1f2c77bc]
+theo: Inoltre dai scacco.
+
+[theo-kd639c4e1]
+theo: Il tuo pezzo era comunque attaccato.
+
+[theo-k0c7a109b]
+theo: Il tuo pezzo era attaccato. Ora è al sicuro.
+
+[theo-kaf2a0554]
+theo: Se non riprende, ti tieni il guadagno.
+
+[theo-k1ead58d6]
+theo: E se riprende?
+
+[theo-k4cac9e92]
+theo: E se cattura il tuo pezzo?
+
+[theo-ka7f5f8a8]
+theo: Lui riprende.
+
+[theo-k700d7818]
+theo: Sembra un semplice cambio, vero?
+
+[theo-k2c573ed1]
+theo: Da ricordare:
+
+[theo-kc87046dc]
+theo: Muovi per il tuo avversario. Ti mostro la risposta migliore.
+
+[theo-k174e5950]
+theo: Ricontrollo con calma. Un momento…
+
+[theo-kcdd6341b]
+theo: Ben visto! La tua mossa in partita era buona. L’esercizio è stato tolto.
+
+[theo-kc07528c3]
+theo: Ora non posso controllare. Riprova più tardi.
+
+[theo-k599ba9dc]
+theo: Ho ricontrollato: non era affatto un errore.
+
+[theo-kc79609b5]
+theo: Partita commentata
+
+[theo-kaea148d5]
+theo: Fatto! Conosci la prossima mossa? Continua pure a giocare.
+
+[theo-k3c7c2ec7]
+theo: Catturi il pedone.
+
+[theo-k70ba0281]
+theo: Lui cattura il tuo pedone.
+
+[theo-k9143668a]
+theo: Alla fine hai guadagnato un pedone.
+
+[theo-k9a8a3764]
+theo: Catturi il cavallo.
+
+[theo-kfca93bce]
+theo: Lui cattura il tuo cavallo.
+
+[theo-k1daa76c9]
+theo: Alla fine hai guadagnato il cavallo.
+
+[theo-k9f7d2358]
+theo: Catturi l’alfiere.
+
+[theo-kdb6160d6]
+theo: Lui cattura il tuo alfiere.
+
+[theo-kcd66152f]
+theo: Alla fine hai guadagnato l’alfiere.
+
+[theo-k5b9be530]
+theo: Catturi la torre.
+
+[theo-kb5659e74]
+theo: Lui cattura la tua torre.
+
+[theo-k938bed3d]
+theo: Alla fine hai guadagnato la torre.
+
+[theo-k59ccc784]
+theo: Catturi la donna.
+
+[theo-ka34d2a90]
+theo: Lui cattura la tua donna.
+
+[theo-k423a6e51]
+theo: Alla fine hai guadagnato la donna.
+
+[theo-k36138c1b]
+theo: Alla fine hai guadagnato più di quanto hai perso.
+
+[theo-kdffa2b46]
+theo: Il matto è sventato.
+
+[theo-k24b5fac8]
+theo: Così non perdi nulla.
+
+[theo-k0e8e9860]
+theo: Così stai meglio che dopo la mossa della partita.
+
+[theo-k74734f4b]
+theo: A ogni mossa cerca prima scacco e matto.
+
+[theo-ka2ac000b]
+theo: Cerca prima i pezzi indifesi o attaccati.
+
+[theo-kd0a8ce3a]
+theo: Dopo la ripresa, calcola ancora una mossa.
+
+[theo-k624e7a18]
+theo: Prima di ogni mossa chiediti cosa vuole fare l’avversario.
+
+[theo-keee61b50]
+theo: Una mossa con minaccia lascia poco tempo all’avversario.
+
+[theo-keb127c28]
+theo: Prima del cambio, conta chi ha di più alla fine.
+
+[theo-k2d5cb470]
+theo: Se nulla minaccia, migliora il pezzo che fa di meno.
+
+[theo-k391e8661]
+theo: Un pedone vicino all’ultima traversa è molto forte.
+
+[theo-k2e6bdb4d]
+theo: Controlla scacchi, catture e minacce prima di muovere.
 
 [theo-k98d9d5a9]
 zeigt: Nell’esercizio: #.
@@ -12828,8 +13332,8 @@ fridolin: L’avversario riprende, ma vinci più di quanto dai.
 [fridolin-k514879e8]
 fridolin: Il pezzo è indifeso. Nessuno può riprendere.
 
-[fridolin-kec52d9e6]
-fridolin: Anche buona – Stockfish è d’accordo.
+[fridolin-k81974909]
+fridolin: Va bene, sembra andare bene anche così.
 
 [fridolin-k9270ba59]
 fridolin: Controllo della tua mossa …
@@ -12856,41 +13360,13 @@ fridolin: Il cavallo ora sorveglia due case centrali.
 zeigt: # mette in gioco un pezzo, ma blocca il tuo pedone d. Cerca una casa migliore.
 fridolin: Così sviluppi un pezzo, ma blocchi il tuo pedone di donna. Cerca una casa migliore.
 
-[fridolin-k0335f480]
-zeigt: Nella tua partita contro # hai giocato #.
-fridolin: Nella tua partita qui hai giocato altro.
-
 [fridolin-k394b5144]
 zeigt: Non è #. Riprovi o vuoi un aiuto?
 fridolin: Non è questa. Riprovi o un suggerimento?
 
-[fridolin-k51884de4]
-zeigt: La mossa migliore sarebbe stata #.
-fridolin: C’era una mossa migliore.
-
-[fridolin-k35530e5b]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[fridolin-k77a32487]
+zeigt: I tuoi errori sono sistemati.
 fridolin: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
-
-[fridolin-k6f0608b2]
-zeigt: Così eviti il matto con #.
-fridolin: Così eviti il matto.
-
-[fridolin-k86e5b222]
-zeigt: A # l’avversario poteva rispondere con #.
-fridolin: Il tuo avversario aveva una risposta.
-
-[fridolin-k995e94f8]
-zeigt: Ora la strada da # a # è libera.
-fridolin: Così la strada è libera per il tuo pezzo.
-
-[fridolin-kb29532d5]
-zeigt: Da # ora controlli #.
-fridolin: Così controlli un’altra casa.
-
-[fridolin-ka5e75968]
-zeigt: Dopo #, a # non potevi riprendere. Ora eviti la perdita in #.
-fridolin: Dopo la mossa della partita l’avversario poteva catturare gratis. Ora non è più possibile.
 
 [fridolin-k515546b0]
 zeigt: # porta un pezzo in gioco.
@@ -12899,6 +13375,204 @@ fridolin: Così un pezzo entra in gioco.
 [fridolin-k8675de59]
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 fridolin: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
+
+[fridolin-k7428950f]
+fridolin: Può dare scacco matto qui?
+
+[fridolin-ke4146beb]
+fridolin: Che occasione ha qui?
+
+[fridolin-ka9e43512]
+fridolin: Come guadagna un tempo qui?
+
+[fridolin-kc125abf0]
+fridolin: Che cosa La minaccia qui?
+
+[fridolin-kb32db3d5]
+fridolin: Le conviene il cambio?
+
+[fridolin-ke48ebbe4]
+fridolin: Quale dei Suoi pezzi non è ancora ben piazzato?
+
+[fridolin-k66787458]
+fridolin: Quale dei Suoi pedoni passa?
+
+[fridolin-k7f8993fa]
+fridolin: Quali mosse prenderebbe in esame?
+
+[fridolin-k8a27fda0]
+fridolin: Guarda, potresti dare scacco.
+
+[fridolin-kdfecde56]
+fridolin: Guarda, potresti catturare qualcosa.
+
+[fridolin-k222be1a0]
+fridolin: Ti mostro la soluzione? La vediamo mossa per mossa.
+
+[fridolin-kdcd700d4]
+fridolin: Conta dove il re può ancora scappare.
+
+[fridolin-kda8865aa]
+fridolin: Quale pezzo del tuo avversario è indifeso?
+
+[fridolin-k48f9c009]
+fridolin: Quali pezzi del tuo avversario puoi attaccare o catturare?
+
+[fridolin-k73f0580b]
+fridolin: Quale dei tuoi pezzi è attaccato?
+
+[fridolin-kc7b5370e]
+fridolin: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
+
+[fridolin-k7ab93667]
+fridolin: Conta quante volte ciascuno può catturare su quella casa.
+
+[fridolin-kcfe66e75]
+fridolin: Cerca la casa migliore per ogni pezzo.
+
+[fridolin-k3116fe20]
+fridolin: Quante mosse servono al tuo pedone per l’ultima traversa?
+
+[fridolin-k314ce049]
+fridolin: Ma qui c’era un matto.
+
+[fridolin-k38f54b43]
+fridolin: Riprendi.
+
+[fridolin-kf2bce3be]
+fridolin: Il tuo pedone raggiunge l’ultima traversa e viene promosso.
+
+[fridolin-kbb123e9d]
+fridolin: Inoltre dai scacco.
+
+[fridolin-kea922fb2]
+fridolin: Il tuo pezzo era comunque attaccato.
+
+[fridolin-k1b5ae9a6]
+fridolin: Il tuo pezzo era attaccato. Ora è al sicuro.
+
+[fridolin-k29019b57]
+fridolin: Se non riprende, ti tieni il guadagno.
+
+[fridolin-kd65c0519]
+fridolin: E se riprende?
+
+[fridolin-ke815b1c1]
+fridolin: E se cattura il tuo pezzo?
+
+[fridolin-kb9cedfe5]
+fridolin: Lui riprende.
+
+[fridolin-k15337163]
+fridolin: Sembra un semplice cambio, vero?
+
+[fridolin-k23d81158]
+fridolin: Da ricordare:
+
+[fridolin-kb05cade7]
+fridolin: Muovi per il tuo avversario. Ti mostro la risposta migliore.
+
+[fridolin-k84b1575b]
+fridolin: Ricontrollo con calma. Un momento…
+
+[fridolin-k9f33bbda]
+fridolin: Ben visto! La tua mossa in partita era buona. L’esercizio è stato tolto.
+
+[fridolin-k9bca53bc]
+fridolin: Ora non posso controllare. Riprova più tardi.
+
+[fridolin-k951a782f]
+fridolin: Ho ricontrollato: non era affatto un errore.
+
+[fridolin-k9fbc1afa]
+fridolin: Partita commentata
+
+[fridolin-k33c8a1c2]
+fridolin: Fatto! Conosci la prossima mossa? Continua pure a giocare.
+
+[fridolin-k076c586c]
+fridolin: Catturi il pedone.
+
+[fridolin-k912541ce]
+fridolin: Lui cattura il tuo pedone.
+
+[fridolin-k0775471f]
+fridolin: Alla fine hai guadagnato un pedone.
+
+[fridolin-k78edabe9]
+fridolin: Catturi il cavallo.
+
+[fridolin-k0f907753]
+fridolin: Lui cattura il tuo cavallo.
+
+[fridolin-k875ffbd2]
+fridolin: Alla fine hai guadagnato il cavallo.
+
+[fridolin-ka8f166cf]
+fridolin: Catturi l’alfiere.
+
+[fridolin-ke4e276a3]
+fridolin: Lui cattura il tuo alfiere.
+
+[fridolin-k670a3bda]
+fridolin: Alla fine hai guadagnato l’alfiere.
+
+[fridolin-k1bfcbe5d]
+fridolin: Catturi la torre.
+
+[fridolin-k80a862b9]
+fridolin: Lui cattura la tua torre.
+
+[fridolin-k24196706]
+fridolin: Alla fine hai guadagnato la torre.
+
+[fridolin-k9037cef1]
+fridolin: Catturi la donna.
+
+[fridolin-kab992ff5]
+fridolin: Lui cattura la tua donna.
+
+[fridolin-k8ae69f72]
+fridolin: Alla fine hai guadagnato la donna.
+
+[fridolin-kba8a7548]
+fridolin: Alla fine hai guadagnato più di quanto hai perso.
+
+[fridolin-kfaba540b]
+fridolin: Il matto è sventato.
+
+[fridolin-k57ab602f]
+fridolin: Così non perdi nulla.
+
+[fridolin-k446d698f]
+fridolin: Così stai meglio che dopo la mossa della partita.
+
+[fridolin-k37d12b28]
+fridolin: A ogni mossa cerca prima scacco e matto.
+
+[fridolin-kfe0c9522]
+fridolin: Cerca prima i pezzi indifesi o attaccati.
+
+[fridolin-k62773a55]
+fridolin: Dopo la ripresa, calcola ancora una mossa.
+
+[fridolin-k7c0ab5f7]
+fridolin: Prima di ogni mossa chiediti cosa vuole fare l’avversario.
+
+[fridolin-kb4caad37]
+fridolin: Una mossa con minaccia lascia poco tempo all’avversario.
+
+[fridolin-k5de53a9d]
+fridolin: Prima del cambio, conta chi ha di più alla fine.
+
+[fridolin-k7b987f5b]
+fridolin: Se nulla minaccia, migliora il pezzo che fa di meno.
+
+[fridolin-kba794696]
+fridolin: Un pedone vicino all’ultima traversa è molto forte.
+
+[fridolin-k23911a42]
+fridolin: Controlla scacchi, catture e minacce prima di muovere.
 
 [fridolin-k3963f11e]
 zeigt: Nell’esercizio: #.
@@ -14113,8 +14787,8 @@ irina: L’avversario riprende, ma vinci più di quanto dai.
 [irina-ka864a5b0]
 irina: Il pezzo è indifeso. Nessuno può riprendere.
 
-[irina-k8a87e2fe]
-irina: Anche buona – Stockfish è d’accordo.
+[irina-k4f890481]
+irina: Va bene, sembra andare bene anche così.
 
 [irina-k475921e1]
 irina: Controllo della tua mossa …
@@ -14141,41 +14815,13 @@ irina: Il cavallo ora sorveglia due case centrali.
 zeigt: # mette in gioco un pezzo, ma blocca il tuo pedone d. Cerca una casa migliore.
 irina: Così sviluppi un pezzo, ma blocchi il tuo pedone di donna. Cerca una casa migliore.
 
-[irina-kc6a90578]
-zeigt: Nella tua partita contro # hai giocato #.
-irina: Nella tua partita qui hai giocato altro.
-
 [irina-k3e120aac]
 zeigt: Non è #. Riprovi o vuoi un aiuto?
 irina: Non è questa. Riprovi o un suggerimento?
 
-[irina-k01d0c7ec]
-zeigt: La mossa migliore sarebbe stata #.
-irina: C’era una mossa migliore.
-
-[irina-k936057d3]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[irina-kcaec2d6f]
+zeigt: I tuoi errori sono sistemati.
 irina: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
-
-[irina-k47133b2a]
-zeigt: Così eviti il matto con #.
-irina: Così eviti il matto.
-
-[irina-kf11df3ba]
-zeigt: A # l’avversario poteva rispondere con #.
-irina: Il tuo avversario aveva una risposta.
-
-[irina-k7990afc0]
-zeigt: Ora la strada da # a # è libera.
-irina: Così la strada è libera per il tuo pezzo.
-
-[irina-kd9a1b41d]
-zeigt: Da # ora controlli #.
-irina: Così controlli un’altra casa.
-
-[irina-k94592b40]
-zeigt: Dopo #, a # non potevi riprendere. Ora eviti la perdita in #.
-irina: Dopo la mossa della partita l’avversario poteva catturare gratis. Ora non è più possibile.
 
 [irina-k57af4178]
 zeigt: # porta un pezzo in gioco.
@@ -14184,6 +14830,204 @@ irina: Così un pezzo entra in gioco.
 [irina-k1ed40c91]
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 irina: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
+
+[irina-k36e129ba]
+irina: Calcola: puoi dare scacco matto?
+
+[irina-keb70b302]
+irina: Che cosa puoi guadagnare qui?
+
+[irina-k43d73699]
+irina: A cosa deve rispondere? Così guadagni un tempo.
+
+[irina-k7ae54487]
+irina: Cosa fa se tu non fai nulla? Che cosa ti minaccia?
+
+[irina-ka76f117f]
+irina: Calcola il cambio. Conviene?
+
+[irina-kd07c17f0]
+irina: Quale pezzo può fare più di quanto fa ora?
+
+[irina-k8bc7935d]
+irina: Conta le mosse: quale pedone passa?
+
+[irina-k2410f21e]
+irina: Quali due mosse calcoleresti?
+
+[irina-k3bd3aa38]
+irina: Guarda, potresti dare scacco.
+
+[irina-kfc93c50e]
+irina: Guarda, potresti catturare qualcosa.
+
+[irina-kca527678]
+irina: Ti mostro la soluzione? La vediamo mossa per mossa.
+
+[irina-k38b8a7ec]
+irina: Conta dove il re può ancora scappare.
+
+[irina-k5db3e0d2]
+irina: Quale pezzo del tuo avversario è indifeso?
+
+[irina-kcf178f71]
+irina: Quali pezzi del tuo avversario puoi attaccare o catturare?
+
+[irina-k112101e3]
+irina: Quale dei tuoi pezzi è attaccato?
+
+[irina-k9d2a7826]
+irina: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
+
+[irina-k782c17ef]
+irina: Conta quante volte ciascuno può catturare su quella casa.
+
+[irina-k37dc5ebd]
+irina: Cerca la casa migliore per ogni pezzo.
+
+[irina-k46b58508]
+irina: Quante mosse servono al tuo pedone per l’ultima traversa?
+
+[irina-k8de818f1]
+irina: Ma qui c’era un matto.
+
+[irina-k33797acb]
+irina: Riprendi.
+
+[irina-k9fff6af6]
+irina: Il tuo pedone raggiunge l’ultima traversa e viene promosso.
+
+[irina-kc45f1035]
+irina: Inoltre dai scacco.
+
+[irina-kbff744fa]
+irina: Il tuo pezzo era comunque attaccato.
+
+[irina-kd2410aee]
+irina: Il tuo pezzo era attaccato. Ora è al sicuro.
+
+[irina-kd6d6ed5f]
+irina: Se non riprende, ti tieni il guadagno.
+
+[irina-k655edd61]
+irina: E se riprende?
+
+[irina-k5bdabb29]
+irina: E se cattura il tuo pezzo?
+
+[irina-kc64e845d]
+irina: Lui riprende.
+
+[irina-k1c5938ab]
+irina: Sembra un semplice cambio, vero?
+
+[irina-k76330e10]
+irina: Da ricordare:
+
+[irina-kef6f39df]
+irina: Muovi per il tuo avversario. Ti mostro la risposta migliore.
+
+[irina-k50590d73]
+irina: Ricontrollo con calma. Un momento…
+
+[irina-kbd312012]
+irina: Ben visto! La tua mossa in partita era buona. L’esercizio è stato tolto.
+
+[irina-k7746c774]
+irina: Ora non posso controllare. Riprova più tardi.
+
+[irina-kbae929b7]
+irina: Ho ricontrollato: non era affatto un errore.
+
+[irina-kae1d4c82]
+irina: Partita commentata
+
+[irina-kd973db8a]
+irina: Fatto! Conosci la prossima mossa? Continua pure a giocare.
+
+[irina-k2784dd44]
+irina: Catturi il pedone.
+
+[irina-kb2b28726]
+irina: Lui cattura il tuo pedone.
+
+[irina-k5f80f067]
+irina: Alla fine hai guadagnato un pedone.
+
+[irina-k76f95ec1]
+irina: Catturi il cavallo.
+
+[irina-k5ae5d86b]
+irina: Lui cattura il tuo cavallo.
+
+[irina-k6476f1ea]
+irina: Alla fine hai guadagnato il cavallo.
+
+[irina-k2f8434c7]
+irina: Catturi l’alfiere.
+
+[irina-k05c02eab]
+irina: Lui cattura il tuo alfiere.
+
+[irina-k162705b2]
+irina: Alla fine hai guadagnato l’alfiere.
+
+[irina-kef819de5]
+irina: Catturi la torre.
+
+[irina-k04626031]
+irina: Lui cattura la tua torre.
+
+[irina-k61c8f30e]
+irina: Alla fine hai guadagnato la torre.
+
+[irina-kb0fdd1b9]
+irina: Catturi la donna.
+
+[irina-kc7f1fdcd]
+irina: Lui cattura la tua donna.
+
+[irina-k63ff2dba]
+irina: Alla fine hai guadagnato la donna.
+
+[irina-ke6d38d30]
+irina: Alla fine hai guadagnato più di quanto hai perso.
+
+[irina-k525c7e73]
+irina: Il matto è sventato.
+
+[irina-kad82f007]
+irina: Così non perdi nulla.
+
+[irina-kd6e5f8d7]
+irina: Così stai meglio che dopo la mossa della partita.
+
+[irina-k43820fb0]
+irina: A ogni mossa cerca prima scacco e matto.
+
+[irina-kcadc23da]
+irina: Cerca prima i pezzi indifesi o attaccati.
+
+[irina-k1d592f8d]
+irina: Dopo la ripresa, calcola ancora una mossa.
+
+[irina-k94276a0f]
+irina: Prima di ogni mossa chiediti cosa vuole fare l’avversario.
+
+[irina-k078aadff]
+irina: Una mossa con minaccia lascia poco tempo all’avversario.
+
+[irina-k8a32a865]
+irina: Prima del cambio, conta chi ha di più alla fine.
+
+[irina-kf27e5793]
+irina: Se nulla minaccia, migliora il pezzo che fa di meno.
+
+[irina-k71c76e4e]
+irina: Un pedone vicino all’ultima traversa è molto forte.
+
+[irina-ke38804aa]
+irina: Controlla scacchi, catture e minacce prima di muovere.
 
 [irina-ka5895dd6]
 zeigt: Nell’esercizio: #.

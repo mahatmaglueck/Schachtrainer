@@ -2724,9 +2724,6 @@ fridolin: [dryly] ¿Qué responde su rival a esta jugada?
 [fridolin-k7f72885b]
 fridolin: [dryly] ¿Qué jugadas merecen considerarse aquí?
 
-[fridolin-ke67c4b66]
-fridolin: [dryly] Está usted en jaque. ¿Cómo sale?
-
 [fridolin-kc4553fa7]
 zeigt: La pieza tiene exactamente # movimientos legales. ¿Cuál elige usted?
 fridolin: [dryly] La pieza buscada tiene varias jugadas. ¿Cuál elige?
@@ -8973,8 +8970,8 @@ gustav: Tu rival recaptura, pero ganas más de lo que das.
 [gustav-k620ff2c9]
 gustav: La pieza está indefensa. No pueden recapturar.
 
-[gustav-k481aab24]
-gustav: También vale: Stockfish está de acuerdo.
+[gustav-k8f1c8e57]
+gustav: Bueno, eso también parece estar bien.
 
 [gustav-kb1b74cb8]
 gustav: Compruebo tu jugada …
@@ -9001,41 +8998,13 @@ gustav: El caballo vigila ahora dos casillas centrales.
 zeigt: # pone una pieza en juego, pero bloquea tu peón de d. Busca una casilla mejor.
 gustav: Eso desarrolla una pieza, pero bloquea tu peón de dama. Busca una casilla mejor.
 
-[gustav-k488c1102]
-zeigt: En tu partida contra # jugaste #.
-gustav: En tu partida jugaste otra cosa aquí.
-
 [gustav-kae486c30]
 zeigt: # no es. ¿Otra vez o una pista?
 gustav: Esa no es. ¿Otra vez o una pista?
 
-[gustav-k47bcf209]
-zeigt: La mejor jugada habría sido #.
-gustav: Había una jugada mejor.
-
-[gustav-k76f1c81d]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[gustav-kcbd4df43]
+zeigt: Tus errores están superados.
 gustav: ¡Hecho! Has trabajado todas las posiciones de este tipo.
-
-[gustav-k6e1552c6]
-zeigt: Así evitas el mate con #.
-gustav: Así evitas el mate.
-
-[gustav-k4d8327eb]
-zeigt: A # tu rival podía responder con #.
-gustav: Tu rival tenía respuesta para eso.
-
-[gustav-k83ba4510]
-zeigt: Ahora el camino de # a # está libre.
-gustav: Así queda libre el camino para tu pieza.
-
-[gustav-k707274ce]
-zeigt: Desde # ahora controlas #.
-gustav: Con eso controlas otra casilla.
-
-[gustav-k00e89d41]
-zeigt: Tras #, # no permitía recapturar. Ahora evitas esa pérdida en #.
-gustav: Tras la jugada de tu partida, el rival podía capturar gratis. Eso ya no es posible.
 
 [gustav-ke92a08bc]
 zeigt: # pone una pieza en juego.
@@ -9044,6 +9013,204 @@ gustav: Eso pone una pieza en juego.
 [gustav-k36aff668]
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 gustav: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
+
+[gustav-kb80ab761]
+gustav: Mira el rey. ¿Puedes dar jaque mate?
+
+[gustav-kc40f772a]
+gustav: Hay algo en el tablero. ¿Qué oportunidad tienes?
+
+[gustav-k84f92c8c]
+gustav: Oblígale a responder. ¿Cómo ganas un tiempo?
+
+[gustav-kaf15e46a]
+gustav: Tu rival trama algo. ¿Qué te amenaza?
+
+[gustav-k4052e690]
+gustav: Imagina el tablero después. ¿Vale la pena el cambio?
+
+[gustav-k8b025633]
+gustav: ¿Qué pieza todavía no ayuda de verdad?
+
+[gustav-k05b37635]
+gustav: Mira tus peones. ¿Cuál pasa?
+
+[gustav-k84f4aef7]
+gustav: Empieza por el principio. ¿Qué jugadas mirarías?
+
+[gustav-kdfac87ac]
+gustav: Mira, podrías dar jaque.
+
+[gustav-k0674a32e]
+gustav: Mira, podrías capturar algo.
+
+[gustav-kfc4f4d24]
+gustav: ¿Te enseño la solución? La vemos jugada a jugada.
+
+[gustav-k910ca58d]
+gustav: Cuenta adónde puede escapar todavía el rey.
+
+[gustav-kd80bc719]
+gustav: ¿Qué pieza de tu rival está sin defender?
+
+[gustav-k7657f80c]
+gustav: ¿Qué piezas de tu rival puedes atacar o capturar?
+
+[gustav-k77ce8123]
+gustav: ¿Cuál de tus piezas está atacada?
+
+[gustav-kd105285c]
+gustav: ¿Qué jugada amenaza algo que tu rival debe atender?
+
+[gustav-k6988dd80]
+gustav: Cuenta cuántas veces puede capturar cada bando en esa casilla.
+
+[gustav-k8dad0190]
+gustav: Busca la mejor casilla para cada pieza.
+
+[gustav-k659c532f]
+gustav: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
+
+[gustav-k903bab4e]
+gustav: Pero aquí había un mate.
+
+[gustav-k4f491705]
+gustav: Recapturas.
+
+[gustav-k392cd529]
+gustav: Tu peón llega a la última fila y corona.
+
+[gustav-kc3bf3f3f]
+gustav: Además das jaque.
+
+[gustav-k6493d106]
+gustav: De todos modos, tu pieza estaba atacada.
+
+[gustav-kbabc5900]
+gustav: Tu pieza estaba atacada. Ahora está segura.
+
+[gustav-kfc17f0c6]
+gustav: Si no recaptura, te quedas con lo ganado.
+
+[gustav-k8f8f833d]
+gustav: ¿Y si recaptura?
+
+[gustav-ka787405e]
+gustav: ¿Y si captura tu pieza?
+
+[gustav-kff98c12e]
+gustav: Él recaptura.
+
+[gustav-k7bb4fe09]
+gustav: Parece un simple cambio, ¿verdad?
+
+[gustav-k2cef2f11]
+gustav: Para recordar:
+
+[gustav-k24c1bf10]
+gustav: Juega por tu rival. Te enseño la mejor respuesta.
+
+[gustav-k66cb1df3]
+gustav: Lo reviso a fondo. Un momento…
+
+[gustav-k6eeaea7f]
+gustav: ¡Bien visto! Tu jugada de la partida era buena. He quitado el ejercicio.
+
+[gustav-kdbc6d919]
+gustav: Ahora no puedo comprobarlo. Inténtalo más tarde.
+
+[gustav-kc76ed0ba]
+gustav: Lo he mirado otra vez: no fue ningún error.
+
+[gustav-k9545f390]
+gustav: Partida comentada
+
+[gustav-k546f96a3]
+gustav: ¡Hecho! ¿Conoces la siguiente jugada? Sigue jugando.
+
+[gustav-kd53530a6]
+gustav: Capturas el peón.
+
+[gustav-k060c5653]
+gustav: Él captura tu peón.
+
+[gustav-kf2e1937a]
+gustav: Al final has ganado un peón.
+
+[gustav-k9efed077]
+gustav: Capturas el caballo.
+
+[gustav-k1ee1ae6e]
+gustav: Él captura tu caballo.
+
+[gustav-k1ae94821]
+gustav: Al final has ganado el caballo.
+
+[gustav-kc8c51041]
+gustav: Capturas el alfil.
+
+[gustav-kbe253eec]
+gustav: Él captura tu alfil.
+
+[gustav-k3eac72cb]
+gustav: Al final has ganado el alfil.
+
+[gustav-kf3568f9b]
+gustav: Capturas la torre.
+
+[gustav-ka6b99564]
+gustav: Él captura tu torre.
+
+[gustav-k3f3af22d]
+gustav: Al final has ganado la torre.
+
+[gustav-k573ca122]
+gustav: Capturas la dama.
+
+[gustav-k308477e7]
+gustav: Él captura tu dama.
+
+[gustav-k66caa254]
+gustav: Al final has ganado la dama.
+
+[gustav-keed813e0]
+gustav: Al final has ganado más de lo que has perdido.
+
+[gustav-kb916db73]
+gustav: El mate está evitado.
+
+[gustav-k5f712d1e]
+gustav: Así no pierdes nada.
+
+[gustav-kd5169d32]
+gustav: Así estás mejor que tras la jugada de la partida.
+
+[gustav-k0d29adce]
+gustav: En cada jugada, mira primero los jaques y el mate.
+
+[gustav-k1e2847bc]
+gustav: Busca primero las piezas sin defensa o atacadas.
+
+[gustav-kb9c74afa]
+gustav: Tras la recaptura, calcula una jugada más.
+
+[gustav-k9d443abf]
+gustav: Antes de cada jugada, pregúntate qué trama tu rival.
+
+[gustav-kd0080081]
+gustav: Una jugada con amenaza deja poco tiempo a tu rival.
+
+[gustav-ke64181dd]
+gustav: Antes de cambiar, cuenta quién tiene más al final.
+
+[gustav-ka45d78ce]
+gustav: Si nada amenaza, mejora la pieza que menos hace.
+
+[gustav-k8a8e1d09]
+gustav: Un peón cerca de la última fila es muy fuerte.
+
+[gustav-k295f835a]
+gustav: Mira jaques, capturas y amenazas antes de jugar.
 
 [gustav-k626aaa2f]
 zeigt: En el ejercicio: #.
@@ -10258,8 +10425,8 @@ erna: Tu rival recaptura, pero ganas más de lo que das.
 [erna-k812b6cbb]
 erna: La pieza está indefensa. No pueden recapturar.
 
-[erna-k8daf694e]
-erna: También vale: Stockfish está de acuerdo.
+[erna-kb6e8e0d1]
+erna: Bueno, eso también parece estar bien.
 
 [erna-k189f6fde]
 erna: Compruebo tu jugada …
@@ -10286,41 +10453,13 @@ erna: El caballo vigila ahora dos casillas centrales.
 zeigt: # pone una pieza en juego, pero bloquea tu peón de d. Busca una casilla mejor.
 erna: Eso desarrolla una pieza, pero bloquea tu peón de dama. Busca una casilla mejor.
 
-[erna-kcbc2b5ec]
-zeigt: En tu partida contra # jugaste #.
-erna: En tu partida jugaste otra cosa aquí.
-
 [erna-k83ff9932]
 zeigt: # no es. ¿Otra vez o una pista?
 erna: Esa no es. ¿Otra vez o una pista?
 
-[erna-k7955a48b]
-zeigt: La mejor jugada habría sido #.
-erna: Había una jugada mejor.
-
-[erna-k664c8537]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[erna-k04fc99cd]
+zeigt: Tus errores están superados.
 erna: ¡Hecho! Has trabajado todas las posiciones de este tipo.
-
-[erna-ke8afa428]
-zeigt: Así evitas el mate con #.
-erna: Así evitas el mate.
-
-[erna-kd03b3ee5]
-zeigt: A # tu rival podía responder con #.
-erna: Tu rival tenía respuesta para eso.
-
-[erna-k264889ea]
-zeigt: Ahora el camino de # a # está libre.
-erna: Así queda libre el camino para tu pieza.
-
-[erna-ka951993c]
-zeigt: Desde # ahora controlas #.
-erna: Con eso controlas otra casilla.
-
-[erna-k896f0d63]
-zeigt: Tras #, # no permitía recapturar. Ahora evitas esa pérdida en #.
-erna: Tras la jugada de tu partida, el rival podía capturar gratis. Eso ya no es posible.
 
 [erna-k7e46c82a]
 zeigt: # pone una pieza en juego.
@@ -10329,6 +10468,204 @@ erna: Eso pone una pieza en juego.
 [erna-kcee2f6b6]
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 erna: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
+
+[erna-kdcce5941]
+erna: Con calma, cariño. ¿Puedes dar jaque mate?
+
+[erna-ke70ccbe1]
+erna: ¿Qué oportunidad tienes aquí, cariño?
+
+[erna-kc9398c40]
+erna: ¿Con qué ganas un tiempo, cariño?
+
+[erna-k5f574d68]
+erna: Cuidado, cariño. ¿Qué te amenaza?
+
+[erna-k1d2395f0]
+erna: ¿Vale la pena el cambio, cariño?
+
+[erna-k85199578]
+erna: ¿Cuál de tus piezas no está bien colocada todavía, cariño?
+
+[erna-kbe43aa9b]
+erna: ¿Qué peón pasa, cariño?
+
+[erna-kd880c3ea]
+erna: Mira con calma, cariño. ¿Qué jugadas mirarías?
+
+[erna-k8f95b0aa]
+erna: Mira, podrías dar jaque.
+
+[erna-kf196b348]
+erna: Mira, podrías capturar algo.
+
+[erna-k11318656]
+erna: ¿Te enseño la solución? La vemos jugada a jugada.
+
+[erna-k78c84de3]
+erna: Cuenta adónde puede escapar todavía el rey.
+
+[erna-k743ea0ff]
+erna: ¿Qué pieza de tu rival está sin defender?
+
+[erna-k358e46b2]
+erna: ¿Qué piezas de tu rival puedes atacar o capturar?
+
+[erna-k429a0315]
+erna: ¿Cuál de tus piezas está atacada?
+
+[erna-kb4756bd2]
+erna: ¿Qué jugada amenaza algo que tu rival debe atender?
+
+[erna-k8be13876]
+erna: Cuenta cuántas veces puede capturar cada bando en esa casilla.
+
+[erna-k6f4543ba]
+erna: Busca la mejor casilla para cada pieza.
+
+[erna-k550b49d9]
+erna: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
+
+[erna-ka19ce7f0]
+erna: Pero aquí había un mate.
+
+[erna-kb976c483]
+erna: Recapturas.
+
+[erna-kcb5c3143]
+erna: Tu peón llega a la última fila y corona.
+
+[erna-k4e14b5c9]
+erna: Además das jaque.
+
+[erna-k5ce29e80]
+erna: De todos modos, tu pieza estaba atacada.
+
+[erna-k450a54d2]
+erna: Tu pieza estaba atacada. Ahora está segura.
+
+[erna-k1418fc74]
+erna: Si no recaptura, te quedas con lo ganado.
+
+[erna-k253b482b]
+erna: ¿Y si recaptura?
+
+[erna-k6c1eac40]
+erna: ¿Y si captura tu pieza?
+
+[erna-k29ca2358]
+erna: Él recaptura.
+
+[erna-kcc21db37]
+erna: Parece un simple cambio, ¿verdad?
+
+[erna-k59493bcb]
+erna: Para recordar:
+
+[erna-k8e32844e]
+erna: Juega por tu rival. Te enseño la mejor respuesta.
+
+[erna-kf877da79]
+erna: Lo reviso a fondo. Un momento…
+
+[erna-kdeb7b541]
+erna: ¡Bien visto! Tu jugada de la partida era buena. He quitado el ejercicio.
+
+[erna-k26ab937b]
+erna: Ahora no puedo comprobarlo. Inténtalo más tarde.
+
+[erna-k6bbd7190]
+erna: Lo he mirado otra vez: no fue ningún error.
+
+[erna-k396d242a]
+erna: Partida comentada
+
+[erna-k43129db1]
+erna: ¡Hecho! ¿Conoces la siguiente jugada? Sigue jugando.
+
+[erna-k82bd12b8]
+erna: Capturas el peón.
+
+[erna-kab136051]
+erna: Él captura tu peón.
+
+[erna-ka1106eb0]
+erna: Al final has ganado un peón.
+
+[erna-k27425861]
+erna: Capturas el caballo.
+
+[erna-kb23de4a4]
+erna: Él captura tu caballo.
+
+[erna-kc102adfb]
+erna: Al final has ganado el caballo.
+
+[erna-kbcf14a0b]
+erna: Capturas el alfil.
+
+[erna-kfe42a662]
+erna: Él captura tu alfil.
+
+[erna-k6af8d235]
+erna: Al final has ganado el alfil.
+
+[erna-k1edeea6d]
+erna: Capturas la torre.
+
+[erna-k94bbaeea]
+erna: Él captura tu torre.
+
+[erna-k50808577]
+erna: Al final has ganado la torre.
+
+[erna-kac09e994]
+erna: Capturas la dama.
+
+[erna-k53207895]
+erna: Él captura tu dama.
+
+[erna-k05ccf17e]
+erna: Al final has ganado la dama.
+
+[erna-k8c4b587e]
+erna: Al final has ganado más de lo que has perdido.
+
+[erna-k655adeb5]
+erna: El mate está evitado.
+
+[erna-kb97eee80]
+erna: Así no pierdes nada.
+
+[erna-kfe62201c]
+erna: Así estás mejor que tras la jugada de la partida.
+
+[erna-ke9a26a30]
+erna: En cada jugada, mira primero los jaques y el mate.
+
+[erna-k0fc46a32]
+erna: Busca primero las piezas sin defensa o atacadas.
+
+[erna-kc8e35ac0]
+erna: Tras la recaptura, calcula una jugada más.
+
+[erna-k3b3cfca1]
+erna: Antes de cada jugada, pregúntate qué trama tu rival.
+
+[erna-k4861f563]
+erna: Una jugada con amenaza deja poco tiempo a tu rival.
+
+[erna-kd56813ff]
+erna: Antes de cambiar, cuenta quién tiene más al final.
+
+[erna-k7da26478]
+erna: Si nada amenaza, mejora la pieza que menos hace.
+
+[erna-kbc2ee1af]
+erna: Un peón cerca de la última fila es muy fuerte.
+
+[erna-k007a9280]
+erna: Mira jaques, capturas y amenazas antes de jugar.
 
 [erna-kfe2e7cf5]
 zeigt: En el ejercicio: #.
@@ -11543,8 +11880,8 @@ theo: Tu rival recaptura, pero ganas más de lo que das.
 [theo-kc392a601]
 theo: La pieza está indefensa. No pueden recapturar.
 
-[theo-kcbd173dc]
-theo: También vale: Stockfish está de acuerdo.
+[theo-k4a3352bf]
+theo: Bueno, eso también parece estar bien.
 
 [theo-kdaf70780]
 theo: Compruebo tu jugada …
@@ -11571,41 +11908,13 @@ theo: El caballo vigila ahora dos casillas centrales.
 zeigt: # pone una pieza en juego, pero bloquea tu peón de d. Busca una casilla mejor.
 theo: Eso desarrolla una pieza, pero bloquea tu peón de dama. Busca una casilla mejor.
 
-[theo-k049b52aa]
-zeigt: En tu partida contra # jugaste #.
-theo: En tu partida jugaste otra cosa aquí.
-
 [theo-kfd484528]
 zeigt: # no es. ¿Otra vez o una pista?
 theo: Esa no es. ¿Otra vez o una pista?
 
-[theo-k28f46e11]
-zeigt: La mejor jugada habría sido #.
-theo: Había una jugada mejor.
-
-[theo-kf2322765]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[theo-k4c180f0b]
+zeigt: Tus errores están superados.
 theo: ¡Hecho! Has trabajado todas las posiciones de este tipo.
-
-[theo-kf240734e]
-zeigt: Así evitas el mate con #.
-theo: Así evitas el mate.
-
-[theo-k181f29f3]
-zeigt: A # tu rival podía responder con #.
-theo: Tu rival tenía respuesta para eso.
-
-[theo-k554c9eb8]
-zeigt: Ahora el camino de # a # está libre.
-theo: Así queda libre el camino para tu pieza.
-
-[theo-k694dcc16]
-zeigt: Desde # ahora controlas #.
-theo: Con eso controlas otra casilla.
-
-[theo-kc0e76e19]
-zeigt: Tras #, # no permitía recapturar. Ahora evitas esa pérdida en #.
-theo: Tras la jugada de tu partida, el rival podía capturar gratis. Eso ya no es posible.
 
 [theo-k2e877044]
 zeigt: # pone una pieza en juego.
@@ -11614,6 +11923,201 @@ theo: Eso pone una pieza en juego.
 [theo-k140067e0]
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 theo: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
+
+[theo-ke20ff00d]
+theo: ¿Puedes dar jaque mate?
+
+[theo-k79fdbad5]
+theo: ¿Qué oportunidad tienes aquí?
+
+[theo-k9fc373c1]
+theo: ¿Cómo ganas un tiempo?
+
+[theo-k877a18fe]
+theo: ¿Vale la pena el cambio?
+
+[theo-k0ecebc2e]
+theo: ¿Qué pieza no está bien colocada todavía?
+
+[theo-kf11c7c6f]
+theo: ¿Qué peón pasa?
+
+[theo-k47d7ea83]
+theo: ¿Qué jugadas mirarías?
+
+[theo-kb8f55c14]
+theo: Mira, podrías dar jaque.
+
+[theo-k7f0ba6a6]
+theo: Mira, podrías capturar algo.
+
+[theo-ka6d1614c]
+theo: ¿Te enseño la solución? La vemos jugada a jugada.
+
+[theo-ka79ae425]
+theo: Cuenta adónde puede escapar todavía el rey.
+
+[theo-k1ea029b1]
+theo: ¿Qué pieza de tu rival está sin defender?
+
+[theo-k2ef98ab4]
+theo: ¿Qué piezas de tu rival puedes atacar o capturar?
+
+[theo-kce8f99eb]
+theo: ¿Cuál de tus piezas está atacada?
+
+[theo-kcf5e2664]
+theo: ¿Qué jugada amenaza algo que tu rival debe atender?
+
+[theo-k2fdbebf8]
+theo: Cuenta cuántas veces puede capturar cada bando en esa casilla.
+
+[theo-kd8f9e8d8]
+theo: Busca la mejor casilla para cada pieza.
+
+[theo-k5ee88f57]
+theo: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
+
+[theo-k1a1cf3b6]
+theo: Pero aquí había un mate.
+
+[theo-kd4e1c23d]
+theo: Recapturas.
+
+[theo-k15eb0ff1]
+theo: Tu peón llega a la última fila y corona.
+
+[theo-k33cb9f27]
+theo: Además das jaque.
+
+[theo-kf2fcf0ae]
+theo: De todos modos, tu pieza estaba atacada.
+
+[theo-kf73f1d78]
+theo: Tu pieza estaba atacada. Ahora está segura.
+
+[theo-k71eca31e]
+theo: Si no recaptura, te quedas con lo ganado.
+
+[theo-k44ab34a5]
+theo: ¿Y si recaptura?
+
+[theo-k2e5be8f6]
+theo: ¿Y si captura tu pieza?
+
+[theo-k7440e2d6]
+theo: Él recaptura.
+
+[theo-k19e705e1]
+theo: Parece un simple cambio, ¿verdad?
+
+[theo-kbd8c8fe9]
+theo: Para recordar:
+
+[theo-k8dbdf0a8]
+theo: Juega por tu rival. Te enseño la mejor respuesta.
+
+[theo-k779b6aeb]
+theo: Lo reviso a fondo. Un momento…
+
+[theo-kecb67127]
+theo: ¡Bien visto! Tu jugada de la partida era buena. He quitado el ejercicio.
+
+[theo-ka908f241]
+theo: Ahora no puedo comprobarlo. Inténtalo más tarde.
+
+[theo-kb105b1d2]
+theo: Lo he mirado otra vez: no fue ningún error.
+
+[theo-k6c963398]
+theo: Partida comentada
+
+[theo-k241ed6db]
+theo: ¡Hecho! ¿Conoces la siguiente jugada? Sigue jugando.
+
+[theo-k9de2996e]
+theo: Capturas el peón.
+
+[theo-kccc572bb]
+theo: Él captura tu peón.
+
+[theo-k21e19582]
+theo: Al final has ganado un peón.
+
+[theo-k8ba1af1f]
+theo: Capturas el caballo.
+
+[theo-k5f802656]
+theo: Él captura tu caballo.
+
+[theo-k2ac6be09]
+theo: Al final has ganado el caballo.
+
+[theo-kc2d4e909]
+theo: Capturas el alfil.
+
+[theo-ke24dd434]
+theo: Él captura tu alfil.
+
+[theo-k1ef23713]
+theo: Al final has ganado el alfil.
+
+[theo-k177da683]
+theo: Capturas la torre.
+
+[theo-k0aa7112c]
+theo: Él captura tu torre.
+
+[theo-k122a8f15]
+theo: Al final has ganado la torre.
+
+[theo-k042ee6fa]
+theo: Capturas la dama.
+
+[theo-k808dff3f]
+theo: Él captura tu dama.
+
+[theo-kd0611f4c]
+theo: Al final has ganado la dama.
+
+[theo-k56a7bc28]
+theo: Al final has ganado más de lo que has perdido.
+
+[theo-k7f7eb7fb]
+theo: El mate está evitado.
+
+[theo-k8547b286]
+theo: Así no pierdes nada.
+
+[theo-k4eb4dd6a]
+theo: Así estás mejor que tras la jugada de la partida.
+
+[theo-kc2c24236]
+theo: En cada jugada, mira primero los jaques y el mate.
+
+[theo-k9006eaa4]
+theo: Busca primero las piezas sin defensa o atacadas.
+
+[theo-kd7499e82]
+theo: Tras la recaptura, calcula una jugada más.
+
+[theo-k70d10eb7]
+theo: Antes de cada jugada, pregúntate qué trama tu rival.
+
+[theo-k14bf7369]
+theo: Una jugada con amenaza deja poco tiempo a tu rival.
+
+[theo-k7a71fdf5]
+theo: Antes de cambiar, cuenta quién tiene más al final.
+
+[theo-k76c01596]
+theo: Si nada amenaza, mejora la pieza que menos hace.
+
+[theo-kb2b30a61]
+theo: Un peón cerca de la última fila es muy fuerte.
+
+[theo-k142349b2]
+theo: Mira jaques, capturas y amenazas antes de jugar.
 
 [theo-k472b3e57]
 zeigt: En el ejercicio: #.
@@ -12828,8 +13332,8 @@ fridolin: Tu rival recaptura, pero ganas más de lo que das.
 [fridolin-k5242db90]
 fridolin: La pieza está indefensa. No pueden recapturar.
 
-[fridolin-k1cef2883]
-fridolin: También vale: Stockfish está de acuerdo.
+[fridolin-kd587087c]
+fridolin: Bueno, eso también parece estar bien.
 
 [fridolin-k2f2885bd]
 fridolin: Compruebo tu jugada …
@@ -12856,41 +13360,13 @@ fridolin: El caballo vigila ahora dos casillas centrales.
 zeigt: # pone una pieza en juego, pero bloquea tu peón de d. Busca una casilla mejor.
 fridolin: Eso desarrolla una pieza, pero bloquea tu peón de dama. Busca una casilla mejor.
 
-[fridolin-k709cceaf]
-zeigt: En tu partida contra # jugaste #.
-fridolin: En tu partida jugaste otra cosa aquí.
-
 [fridolin-kdfb4e213]
 zeigt: # no es. ¿Otra vez o una pista?
 fridolin: Esa no es. ¿Otra vez o una pista?
 
-[fridolin-k8a00b3d8]
-zeigt: La mejor jugada habría sido #.
-fridolin: Había una jugada mejor.
-
-[fridolin-k7529e198]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[fridolin-k94678482]
+zeigt: Tus errores están superados.
 fridolin: ¡Hecho! Has trabajado todas las posiciones de este tipo.
-
-[fridolin-kfcd53ecd]
-zeigt: Así evitas el mate con #.
-fridolin: Así evitas el mate.
-
-[fridolin-k1b1829f8]
-zeigt: A # tu rival podía responder con #.
-fridolin: Tu rival tenía respuesta para eso.
-
-[fridolin-kd9ad8bcd]
-zeigt: Ahora el camino de # a # está libre.
-fridolin: Así queda libre el camino para tu pieza.
-
-[fridolin-k2e2fd3e9]
-zeigt: Desde # ahora controlas #.
-fridolin: Con eso controlas otra casilla.
-
-[fridolin-kcc456f3e]
-zeigt: Tras #, # no permitía recapturar. Ahora evitas esa pérdida en #.
-fridolin: Tras la jugada de tu partida, el rival podía capturar gratis. Eso ya no es posible.
 
 [fridolin-k75b380b7]
 zeigt: # pone una pieza en juego.
@@ -12899,6 +13375,204 @@ fridolin: Eso pone una pieza en juego.
 [fridolin-k13638311]
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 fridolin: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
+
+[fridolin-kc07c955c]
+fridolin: ¿Puede dar jaque mate aquí?
+
+[fridolin-k47a8f320]
+fridolin: ¿Qué oportunidad tiene usted aquí?
+
+[fridolin-k0cfb8ed3]
+fridolin: ¿Cómo gana usted un tiempo aquí?
+
+[fridolin-k6a4bf7e1]
+fridolin: ¿Qué le amenaza aquí?
+
+[fridolin-kbb1a1a8c]
+fridolin: ¿Le conviene a usted el cambio?
+
+[fridolin-kff74ae44]
+fridolin: ¿Cuál de sus piezas no está bien colocada todavía?
+
+[fridolin-kc9ad4591]
+fridolin: ¿Cuál de sus peones pasa?
+
+[fridolin-k5084ec06]
+fridolin: ¿Qué jugadas miraría usted?
+
+[fridolin-kd8866dab]
+fridolin: Mira, podrías dar jaque.
+
+[fridolin-k3cce0a35]
+fridolin: Mira, podrías capturar algo.
+
+[fridolin-kf6e2af57]
+fridolin: ¿Te enseño la solución? La vemos jugada a jugada.
+
+[fridolin-k37bc19f4]
+fridolin: Cuenta adónde puede escapar todavía el rey.
+
+[fridolin-k647d8056]
+fridolin: ¿Qué pieza de tu rival está sin defender?
+
+[fridolin-k78c0f751]
+fridolin: ¿Qué piezas de tu rival puedes atacar o capturar?
+
+[fridolin-k52bbc5a4]
+fridolin: ¿Cuál de tus piezas está atacada?
+
+[fridolin-k2412528d]
+fridolin: ¿Qué jugada amenaza algo que tu rival debe atender?
+
+[fridolin-k66a26a95]
+fridolin: Cuenta cuántas veces puede capturar cada bando en esa casilla.
+
+[fridolin-kc6779b75]
+fridolin: Busca la mejor casilla para cada pieza.
+
+[fridolin-k1b1bb2ce]
+fridolin: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
+
+[fridolin-ke86b7a91]
+fridolin: Pero aquí había un mate.
+
+[fridolin-ka1b4d3b0]
+fridolin: Recapturas.
+
+[fridolin-kc99ad55a]
+fridolin: Tu peón llega a la última fila y corona.
+
+[fridolin-kb8b2dcb4]
+fridolin: Además das jaque.
+
+[fridolin-k8b4c48dd]
+fridolin: De todos modos, tu pieza estaba atacada.
+
+[fridolin-k22b35eff]
+fridolin: Tu pieza estaba atacada. Ahora está segura.
+
+[fridolin-kbfb8403f]
+fridolin: Si no recaptura, te quedas con lo ganado.
+
+[fridolin-k4b911f54]
+fridolin: ¿Y si recaptura?
+
+[fridolin-k817e4db1]
+fridolin: ¿Y si captura tu pieza?
+
+[fridolin-kab0bd451]
+fridolin: Él recaptura.
+
+[fridolin-k9a08293a]
+fridolin: Parece un simple cambio, ¿verdad?
+
+[fridolin-k1813dc6e]
+fridolin: Para recordar:
+
+[fridolin-kb9a52673]
+fridolin: Juega por tu rival. Te enseño la mejor respuesta.
+
+[fridolin-k74793668]
+fridolin: Lo reviso a fondo. Un momento…
+
+[fridolin-ka31720b6]
+fridolin: ¡Bien visto! Tu jugada de la partida era buena. He quitado el ejercicio.
+
+[fridolin-k9d44dfa2]
+fridolin: Ahora no puedo comprobarlo. Inténtalo más tarde.
+
+[fridolin-k76f56921]
+fridolin: Lo he mirado otra vez: no fue ningún error.
+
+[fridolin-k9f4dee39]
+fridolin: Partida comentada
+
+[fridolin-k4fb9af1c]
+fridolin: ¡Hecho! ¿Conoces la siguiente jugada? Sigue jugando.
+
+[fridolin-k7cc05f29]
+fridolin: Capturas el peón.
+
+[fridolin-kdc378efe]
+fridolin: Él captura tu peón.
+
+[fridolin-k88512a9b]
+fridolin: Al final has ganado un peón.
+
+[fridolin-k3740fdfc]
+fridolin: Capturas el caballo.
+
+[fridolin-k3b648a2f]
+fridolin: Él captura tu caballo.
+
+[fridolin-k3002f06c]
+fridolin: Al final has ganado el caballo.
+
+[fridolin-kd1ab459a]
+fridolin: Capturas el alfil.
+
+[fridolin-kd155b559]
+fridolin: Él captura tu alfil.
+
+[fridolin-ke584c40a]
+fridolin: Al final has ganado el alfil.
+
+[fridolin-k0d0a2df8]
+fridolin: Capturas la torre.
+
+[fridolin-kf2dd3de1]
+fridolin: Él captura tu torre.
+
+[fridolin-k7176eb08]
+fridolin: Al final has ganado la torre.
+
+[fridolin-k8795c26b]
+fridolin: Capturas la dama.
+
+[fridolin-k2e8e4808]
+fridolin: Él captura tu dama.
+
+[fridolin-kde4eef7b]
+fridolin: Al final has ganado la dama.
+
+[fridolin-k4e66ecf1]
+fridolin: Al final has ganado más de lo que has perdido.
+
+[fridolin-k71ad4924]
+fridolin: El mate está evitado.
+
+[fridolin-kcaea9bdb]
+fridolin: Así no pierdes nada.
+
+[fridolin-kd870822f]
+fridolin: Así estás mejor que tras la jugada de la partida.
+
+[fridolin-k6022b9d9]
+fridolin: En cada jugada, mira primero los jaques y el mate.
+
+[fridolin-k0e3b09ef]
+fridolin: Busca primero las piezas sin defensa o atacadas.
+
+[fridolin-k4cb145b3]
+fridolin: Tras la recaptura, calcula una jugada más.
+
+[fridolin-k6dba8298]
+fridolin: Antes de cada jugada, pregúntate qué trama tu rival.
+
+[fridolin-k5e159d2c]
+fridolin: Una jugada con amenaza deja poco tiempo a tu rival.
+
+[fridolin-k07e1eb8a]
+fridolin: Antes de cambiar, cuenta quién tiene más al final.
+
+[fridolin-ka3aea585]
+fridolin: Si nada amenaza, mejora la pieza que menos hace.
+
+[fridolin-k6dd2b166]
+fridolin: Un peón cerca de la última fila es muy fuerte.
+
+[fridolin-kdda8a767]
+fridolin: Mira jaques, capturas y amenazas antes de jugar.
 
 [fridolin-k59cdd942]
 zeigt: En el ejercicio: #.
@@ -14113,8 +14787,8 @@ irina: Tu rival recaptura, pero ganas más de lo que das.
 [irina-k2e296508]
 irina: La pieza está indefensa. No pueden recapturar.
 
-[irina-k8784843b]
-irina: También vale: Stockfish está de acuerdo.
+[irina-ka90fd244]
+irina: Bueno, eso también parece estar bien.
 
 [irina-k1a767be5]
 irina: Compruebo tu jugada …
@@ -14141,41 +14815,13 @@ irina: El caballo vigila ahora dos casillas centrales.
 zeigt: # pone una pieza en juego, pero bloquea tu peón de d. Busca una casilla mejor.
 irina: Eso desarrolla una pieza, pero bloquea tu peón de dama. Busca una casilla mejor.
 
-[irina-kb2503297]
-zeigt: En tu partida contra # jugaste #.
-irina: En tu partida jugaste otra cosa aquí.
-
 [irina-kaecec1eb]
 zeigt: # no es. ¿Otra vez o una pista?
 irina: Esa no es. ¿Otra vez o una pista?
 
-[irina-kef666ae0]
-zeigt: La mejor jugada habría sido #.
-irina: Había una jugada mejor.
-
-[irina-k153e03a0]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[irina-kdce5242a]
+zeigt: Tus errores están superados.
 irina: ¡Hecho! Has trabajado todas las posiciones de este tipo.
-
-[irina-kdbb2ef15]
-zeigt: Así evitas el mate con #.
-irina: Así evitas el mate.
-
-[irina-k808effe0]
-zeigt: A # tu rival podía responder con #.
-irina: Tu rival tenía respuesta para eso.
-
-[irina-k4128bf35]
-zeigt: Ahora el camino de # a # está libre.
-irina: Así queda libre el camino para tu pieza.
-
-[irina-kb3e97f11]
-zeigt: Desde # ahora controlas #.
-irina: Con eso controlas otra casilla.
-
-[irina-kfc28bfd6]
-zeigt: Tras #, # no permitía recapturar. Ahora evitas esa pérdida en #.
-irina: Tras la jugada de tu partida, el rival podía capturar gratis. Eso ya no es posible.
 
 [irina-kc3ac55bf]
 zeigt: # pone una pieza en juego.
@@ -14184,6 +14830,204 @@ irina: Eso pone una pieza en juego.
 [irina-kb0273c49]
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 irina: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
+
+[irina-k9a4daf4e]
+irina: Calcúlalo: ¿puedes dar jaque mate?
+
+[irina-k9df2649a]
+irina: ¿Qué puedes ganar aquí?
+
+[irina-kc03c9ff1]
+irina: ¿Qué tiene que responder? Así ganas un tiempo.
+
+[irina-k3098228a]
+irina: ¿Qué hace él si no haces nada? ¿Qué te amenaza?
+
+[irina-ke61b4b6c]
+irina: Calcula el cambio. ¿Vale la pena?
+
+[irina-k33bc3b98]
+irina: ¿Qué pieza puede hacer más de lo que hace ahora?
+
+[irina-k4c43bb2d]
+irina: Cuenta las jugadas: ¿qué peón pasa?
+
+[irina-kad5484cc]
+irina: ¿Qué dos jugadas calcularías?
+
+[irina-k2e4ba6d3]
+irina: Mira, podrías dar jaque.
+
+[irina-k37b97b2d]
+irina: Mira, podrías capturar algo.
+
+[irina-k2e30429f]
+irina: ¿Te enseño la solución? La vemos jugada a jugada.
+
+[irina-kcb7aab6c]
+irina: Cuenta adónde puede escapar todavía el rey.
+
+[irina-k207d9c6e]
+irina: ¿Qué pieza de tu rival está sin defender?
+
+[irina-k4d4a10d9]
+irina: ¿Qué piezas de tu rival puedes atacar o capturar?
+
+[irina-ka77858ec]
+irina: ¿Cuál de tus piezas está atacada?
+
+[irina-k82cbb375]
+irina: ¿Qué jugada amenaza algo que tu rival debe atender?
+
+[irina-ka98ac8ed]
+irina: Cuenta cuántas veces puede capturar cada bando en esa casilla.
+
+[irina-k43779e7d]
+irina: Busca la mejor casilla para cada pieza.
+
+[irina-k335c8836]
+irina: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
+
+[irina-k3fd2d539]
+irina: Pero aquí había un mate.
+
+[irina-kd6f74d08]
+irina: Recapturas.
+
+[irina-k43cbbb22]
+irina: Tu peón llega a la última fila y corona.
+
+[irina-k563182bc]
+irina: Además das jaque.
+
+[irina-k1ced7d65]
+irina: De todos modos, tu pieza estaba atacada.
+
+[irina-k8bf11ad7]
+irina: Tu pieza estaba atacada. Ahora está segura.
+
+[irina-k5560ab57]
+irina: Si no recaptura, te quedas con lo ganado.
+
+[irina-kb0c8749c]
+irina: ¿Y si recaptura?
+
+[irina-k88645729]
+irina: ¿Y si captura tu pieza?
+
+[irina-k37f432b9]
+irina: Él recaptura.
+
+[irina-k1c9e6972]
+irina: Parece un simple cambio, ¿verdad?
+
+[irina-kfe0fc526]
+irina: Para recordar:
+
+[irina-kd3c17b6b]
+irina: Juega por tu rival. Te enseño la mejor respuesta.
+
+[irina-ka941be20]
+irina: Lo reviso a fondo. Un momento…
+
+[irina-kcbc10e3e]
+irina: ¡Bien visto! Tu jugada de la partida era buena. He quitado el ejercicio.
+
+[irina-k72f2ac6a]
+irina: Ahora no puedo comprobarlo. Inténtalo más tarde.
+
+[irina-k3ccc20b9]
+irina: Lo he mirado otra vez: no fue ningún error.
+
+[irina-k5b3c98e1]
+irina: Partida comentada
+
+[irina-k37618614]
+irina: ¡Hecho! ¿Conoces la siguiente jugada? Sigue jugando.
+
+[irina-kaaef2691]
+irina: Capturas el peón.
+
+[irina-kd85df186]
+irina: Él captura tu peón.
+
+[irina-kc3c4ed23]
+irina: Al final has ganado un peón.
+
+[irina-k65c48b64]
+irina: Capturas el caballo.
+
+[irina-kb76b2897]
+irina: Él captura tu caballo.
+
+[irina-k36157c94]
+irina: Al final has ganado el caballo.
+
+[irina-k8d3f3022]
+irina: Capturas el alfil.
+
+[irina-k1cdaf561]
+irina: Él captura tu alfil.
+
+[irina-k07998b92]
+irina: Al final has ganado el alfil.
+
+[irina-kd4fa1bc0]
+irina: Capturas la torre.
+
+[irina-k82e7eaa9]
+irina: Él captura tu torre.
+
+[irina-ke2bd4210]
+irina: Al final has ganado la torre.
+
+[irina-k06abd963]
+irina: Capturas la dama.
+
+[irina-k91787480]
+irina: Él captura tu dama.
+
+[irina-k5aba7fb3]
+irina: Al final has ganado la dama.
+
+[irina-kbf540399]
+irina: Al final has ganado más de lo que has perdido.
+
+[irina-k20c09ecc]
+irina: El mate está evitado.
+
+[irina-k473e9063]
+irina: Así no pierdes nada.
+
+[irina-k7b7549c7]
+irina: Así estás mejor que tras la jugada de la partida.
+
+[irina-k40403381]
+irina: En cada jugada, mira primero los jaques y el mate.
+
+[irina-k7f42a097]
+irina: Busca primero las piezas sin defensa o atacadas.
+
+[irina-k30ad7adb]
+irina: Tras la recaptura, calcula una jugada más.
+
+[irina-k7e56c810]
+irina: Antes de cada jugada, pregúntate qué trama tu rival.
+
+[irina-k5bb814f4]
+irina: Una jugada con amenaza deja poco tiempo a tu rival.
+
+[irina-k3ef124a2]
+irina: Antes de cambiar, cuenta quién tiene más al final.
+
+[irina-k58dcfb2d]
+irina: Si nada amenaza, mejora la pieza que menos hace.
+
+[irina-k4264307e]
+irina: Un peón cerca de la última fila es muy fuerte.
+
+[irina-kd4b5cf1f]
+irina: Mira jaques, capturas y amenazas antes de jugar.
 
 [irina-k2589260a]
 zeigt: En el ejercicio: #.

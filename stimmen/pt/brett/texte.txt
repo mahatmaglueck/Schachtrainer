@@ -2724,9 +2724,6 @@ fridolin: [dryly] O que responde o seu adversário a este lance?
 [fridolin-k1b088876]
 fridolin: [dryly] Que lances valem a pena considerar aqui?
 
-[fridolin-kad37819e]
-fridolin: [dryly] Está em xeque. Como sai?
-
 [fridolin-k59b464f0]
 zeigt: A peça tem exatamente # lances legais. Qual escolhe?
 fridolin: [dryly] A peça procurada tem vários lances. Qual escolhe?
@@ -8973,8 +8970,8 @@ gustav: O adversário recaptura, mas você ganha mais do que dá.
 [gustav-kc3e66329]
 gustav: A peça está indefesa. Não há recaptura.
 
-[gustav-k13c30a00]
-gustav: Também serve – o Stockfish concorda.
+[gustav-kaa0fde56]
+gustav: Tudo bem, isso também parece bom.
 
 [gustav-k2dbceec1]
 gustav: Verificando seu lance …
@@ -9001,41 +8998,13 @@ gustav: O cavalo vigia agora duas casas centrais.
 zeigt: # põe uma peça em jogo, mas bloqueia seu peão d. Procure uma casa melhor.
 gustav: Isso desenvolve uma peça, mas bloqueia o teu peão de dama. Procura uma casa melhor.
 
-[gustav-k5e2a7667]
-zeigt: Na partida contra # você jogou #.
-gustav: Na tua partida jogaste outra coisa aqui.
-
 [gustav-k476c6a2b]
 zeigt: Não é #. De novo ou uma dica?
 gustav: Não é esse. Outra vez ou uma pista?
 
-[gustav-k6d77ed4f]
-zeigt: O melhor lance teria sido #.
-gustav: Havia um lance melhor.
-
-[gustav-kb50cbb1c]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[gustav-k4a199fa3]
+zeigt: Seus erros foram superados.
 gustav: Feito! Trabalhaste todas as posições deste tipo.
-
-[gustav-k70f91a46]
-zeigt: Assim você evita o mate com #.
-gustav: Assim evitas o mate.
-
-[gustav-k41ae4169]
-zeigt: Após #, o adversário podia jogar #.
-gustav: O teu adversário tinha resposta para isso.
-
-[gustav-ke1e4fad9]
-zeigt: O caminho de # a # está livre.
-gustav: Assim fica livre o caminho para a tua peça.
-
-[gustav-k2160c3f9]
-zeigt: De # você agora controla #.
-gustav: Com isso controlas mais uma casa.
-
-[gustav-ka73e7bb3]
-zeigt: Após #, # não permitia recaptura. Agora você evita essa perda em #.
-gustav: Depois do lance da tua partida, o adversário podia capturar de graça. Isso já não é possível.
 
 [gustav-k1527b119]
 zeigt: # põe uma peça em jogo.
@@ -9044,6 +9013,204 @@ gustav: Isso põe uma peça em jogo.
 [gustav-kc902e4ca]
 zeigt: Compare # e #. O que o adversário responde a cada um?
 gustav: Compara os dois lances. O que responde o teu adversário a cada um?
+
+[gustav-k038ee074]
+gustav: Olhe para o rei. Você consegue dar xeque-mate?
+
+[gustav-k768e643b]
+gustav: Há algo no tabuleiro. Que chance você tem?
+
+[gustav-k7b51224d]
+gustav: Faça-o reagir. Como você ganha um tempo?
+
+[gustav-ke025d06f]
+gustav: Seu adversário está tramando algo. O que ameaça você?
+
+[gustav-k2f912f67]
+gustav: Imagine o tabuleiro depois. A troca vale a pena?
+
+[gustav-k24535f63]
+gustav: Qual peça ainda não está ajudando de verdade?
+
+[gustav-k73c20d66]
+gustav: Olhe para os seus peões. Qual passa?
+
+[gustav-k7e3676d6]
+gustav: Comece do início. Que lances você examinaria?
+
+[gustav-k1356dc35]
+gustav: Veja, você poderia dar xeque.
+
+[gustav-k2b95f5a5]
+gustav: Veja, você poderia capturar algo.
+
+[gustav-kb55910c1]
+gustav: Quer que eu mostre a solução? Vamos vê-la lance a lance.
+
+[gustav-ka2f1a3bf]
+gustav: Conte para onde o rei ainda pode fugir.
+
+[gustav-kb628b5b1]
+gustav: Qual peça do seu adversário está sem defesa?
+
+[gustav-k2b9ea0ac]
+gustav: Quais peças do seu adversário você pode atacar ou capturar?
+
+[gustav-k4328f8ff]
+gustav: Qual das suas peças está atacada?
+
+[gustav-kea3aa48e]
+gustav: Que lance cria uma ameaça que o seu adversário precisa responder?
+
+[gustav-k6096843a]
+gustav: Conte quantas vezes cada lado pode capturar naquela casa.
+
+[gustav-k6efb2a56]
+gustav: Procure a melhor casa para cada peça.
+
+[gustav-kacf76843]
+gustav: De quantos lances o seu peão precisa até a última fileira?
+
+[gustav-kec77c292]
+gustav: Mas havia um mate aqui.
+
+[gustav-k32986cbd]
+gustav: Você recaptura.
+
+[gustav-k93770c6c]
+gustav: O seu peão chega à última fileira e é promovido.
+
+[gustav-kf6302da2]
+gustav: Além disso, você dá xeque.
+
+[gustav-kfb663360]
+gustav: A sua peça já estava atacada de qualquer forma.
+
+[gustav-k772ac82d]
+gustav: A sua peça estava atacada. Agora está segura.
+
+[gustav-k2cde90ca]
+gustav: Se ele não recapturar, você fica com o que ganhou.
+
+[gustav-k2b515864]
+gustav: E se ele recapturar?
+
+[gustav-kf7485863]
+gustav: E se ele capturar a sua peça?
+
+[gustav-k1c9b19c6]
+gustav: Ele recaptura.
+
+[gustav-k2264798c]
+gustav: Parece uma simples troca, não é?
+
+[gustav-kb90fb0c6]
+gustav: Para lembrar:
+
+[gustav-kb0892d0e]
+gustav: Jogue pelo seu adversário. Eu mostro a melhor resposta.
+
+[gustav-k80a45fce]
+gustav: Estou conferindo com calma. Um momento…
+
+[gustav-k4e427e04]
+gustav: Bem observado! O seu lance da partida era bom. O exercício foi removido.
+
+[gustav-k8b8788d1]
+gustav: Não consigo conferir agora. Tente de novo mais tarde.
+
+[gustav-k36028821]
+gustav: Olhei mais uma vez: isso não foi um erro.
+
+[gustav-k9545f390]
+gustav: Partida comentada
+
+[gustav-k918f802b]
+gustav: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[gustav-k31b7f4fd]
+gustav: Você captura o peão.
+
+[gustav-k4c5af867]
+gustav: Ele captura o seu peão.
+
+[gustav-k7c29960b]
+gustav: No fim, você ganhou um peão.
+
+[gustav-k7d9e5309]
+gustav: Você captura o cavalo.
+
+[gustav-k0e4510f7]
+gustav: Ele captura o seu cavalo.
+
+[gustav-kcf51372a]
+gustav: No fim, você ganhou o cavalo.
+
+[gustav-k04508272]
+gustav: Você captura o bispo.
+
+[gustav-kbf5615a4]
+gustav: Ele captura o seu bispo.
+
+[gustav-kf831a6cf]
+gustav: No fim, você ganhou o bispo.
+
+[gustav-k731efb01]
+gustav: Você captura a torre.
+
+[gustav-k6bfd3587]
+gustav: Ele captura a sua torre.
+
+[gustav-k0d866f3c]
+gustav: No fim, você ganhou a torre.
+
+[gustav-k92cc5f28]
+gustav: Você captura a dama.
+
+[gustav-k8148aa8e]
+gustav: Ele captura a sua dama.
+
+[gustav-k52e34b8f]
+gustav: No fim, você ganhou a dama.
+
+[gustav-k298c8738]
+gustav: No fim, você ganhou mais do que perdeu.
+
+[gustav-k3da093a3]
+gustav: O mate foi evitado.
+
+[gustav-k4c181c8c]
+gustav: Assim você não perde nada.
+
+[gustav-k907b7847]
+gustav: Assim você fica melhor do que depois do lance da partida.
+
+[gustav-kab4867af]
+gustav: A cada lance, procure primeiro xeque e mate.
+
+[gustav-k5e78f52e]
+gustav: Procure primeiro peças sem defesa ou atacadas.
+
+[gustav-k7e963097]
+gustav: Depois da recaptura, calcule mais um lance.
+
+[gustav-k197fe69c]
+gustav: Antes de cada lance, pergunte-se o que o seu adversário planeja.
+
+[gustav-keb26dc98]
+gustav: Um lance com ameaça deixa pouco tempo ao seu adversário.
+
+[gustav-k952282f2]
+gustav: Antes de trocar, conte quem fica com mais no fim.
+
+[gustav-k9ab2eb15]
+gustav: Se nada ameaça, melhore a peça que menos faz.
+
+[gustav-k06bbe578]
+gustav: Um peão perto da última fileira é muito forte.
+
+[gustav-k1fab1471]
+gustav: Verifique xeques, capturas e ameaças antes de jogar.
 
 [gustav-k9b8976f7]
 zeigt: No exercício: #.
@@ -10258,8 +10425,8 @@ erna: O adversário recaptura, mas você ganha mais do que dá.
 [erna-k3ba589bf]
 erna: A peça está indefesa. Não há recaptura.
 
-[erna-kfc66851e]
-erna: Também serve – o Stockfish concorda.
+[erna-k02de8974]
+erna: Tudo bem, isso também parece bom.
 
 [erna-k4a54c717]
 erna: Verificando seu lance …
@@ -10286,41 +10453,13 @@ erna: O cavalo vigia agora duas casas centrais.
 zeigt: # põe uma peça em jogo, mas bloqueia seu peão d. Procure uma casa melhor.
 erna: Isso desenvolve uma peça, mas bloqueia o teu peão de dama. Procura uma casa melhor.
 
-[erna-kf6e8b69d]
-zeigt: Na partida contra # você jogou #.
-erna: Na tua partida jogaste outra coisa aqui.
-
 [erna-k26cb7245]
 zeigt: Não é #. De novo ou uma dica?
 erna: Não é esse. Outra vez ou uma pista?
 
-[erna-k27a456b5]
-zeigt: O melhor lance teria sido #.
-erna: Havia um lance melhor.
-
-[erna-kbf3ef40a]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[erna-ke8c18e0d]
+zeigt: Seus erros foram superados.
 erna: Feito! Trabalhaste todas as posições deste tipo.
-
-[erna-k6070a13c]
-zeigt: Assim você evita o mate com #.
-erna: Assim evitas o mate.
-
-[erna-kf5aa59c3]
-zeigt: Após #, o adversário podia jogar #.
-erna: O teu adversário tinha resposta para isso.
-
-[erna-kb3ac6367]
-zeigt: O caminho de # a # está livre.
-erna: Assim fica livre o caminho para a tua peça.
-
-[erna-kf798704f]
-zeigt: De # você agora controla #.
-erna: Com isso controlas mais uma casa.
-
-[erna-k7b583d11]
-zeigt: Após #, # não permitia recaptura. Agora você evita essa perda em #.
-erna: Depois do lance da tua partida, o adversário podia capturar de graça. Isso já não é possível.
 
 [erna-ke8801a1f]
 zeigt: # põe uma peça em jogo.
@@ -10329,6 +10468,204 @@ erna: Isso põe uma peça em jogo.
 [erna-k03b036c0]
 zeigt: Compare # e #. O que o adversário responde a cada um?
 erna: Compara os dois lances. O que responde o teu adversário a cada um?
+
+[erna-k108d699b]
+erna: Com calma, querido. Você consegue dar xeque-mate?
+
+[erna-kc26e0f9d]
+erna: Que chance você tem aqui, querido?
+
+[erna-kab0b9a4b]
+erna: Com que lance você ganha um tempo, querido?
+
+[erna-k3160634c]
+erna: Cuidado, querido. O que ameaça você?
+
+[erna-kd6600a38]
+erna: A troca vale a pena, querido?
+
+[erna-k32655575]
+erna: Qual das suas peças ainda não está bem colocada, querido?
+
+[erna-k0708c94a]
+erna: Qual peão passa, querido?
+
+[erna-k457f3659]
+erna: Olhe com calma, querido. Que lances você examinaria?
+
+[erna-kb4885e7f]
+erna: Veja, você poderia dar xeque.
+
+[erna-k2870533f]
+erna: Veja, você poderia capturar algo.
+
+[erna-kf4a64457]
+erna: Quer que eu mostre a solução? Vamos vê-la lance a lance.
+
+[erna-k8ae0fd91]
+erna: Conte para onde o rei ainda pode fugir.
+
+[erna-k4efbc8c3]
+erna: Qual peça do seu adversário está sem defesa?
+
+[erna-k80868ac6]
+erna: Quais peças do seu adversário você pode atacar ou capturar?
+
+[erna-k847b6f31]
+erna: Qual das suas peças está atacada?
+
+[erna-k7dbbe2a4]
+erna: Que lance cria uma ameaça que o seu adversário precisa responder?
+
+[erna-k381f2194]
+erna: Conte quantas vezes cada lado pode capturar naquela casa.
+
+[erna-k0381b748]
+erna: Procure a melhor casa para cada peça.
+
+[erna-kf9086d65]
+erna: De quantos lances o seu peão precisa até a última fileira?
+
+[erna-k8414bfe8]
+erna: Mas havia um mate aqui.
+
+[erna-kf1d50e27]
+erna: Você recaptura.
+
+[erna-k803281c6]
+erna: O seu peão chega à última fileira e é promovido.
+
+[erna-k63562190]
+erna: Além disso, você dá xeque.
+
+[erna-k6cda24ee]
+erna: A sua peça já estava atacada de qualquer forma.
+
+[erna-kda6b0ebf]
+erna: A sua peça estava atacada. Agora está segura.
+
+[erna-k02e337ec]
+erna: Se ele não recapturar, você fica com o que ganhou.
+
+[erna-k327961ea]
+erna: E se ele recapturar?
+
+[erna-kc598d349]
+erna: E se ele capturar a sua peça?
+
+[erna-k3dafa31c]
+erna: Ele recaptura.
+
+[erna-k9711fe86]
+erna: Parece uma simples troca, não é?
+
+[erna-k5cd56b14]
+erna: Para lembrar:
+
+[erna-kd7d17e68]
+erna: Jogue pelo seu adversário. Eu mostro a melhor resposta.
+
+[erna-kbaacdb90]
+erna: Estou conferindo com calma. Um momento…
+
+[erna-kd842aa12]
+erna: Bem observado! O seu lance da partida era bom. O exercício foi removido.
+
+[erna-kb956ebef]
+erna: Não consigo conferir agora. Tente de novo mais tarde.
+
+[erna-k09888c2f]
+erna: Olhei mais uma vez: isso não foi um erro.
+
+[erna-k396d242a]
+erna: Partida comentada
+
+[erna-k015fe6d9]
+erna: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[erna-k5e4aaa73]
+erna: Você captura o peão.
+
+[erna-k679e54cd]
+erna: Ele captura o seu peão.
+
+[erna-kdc2e81dd]
+erna: No fim, você ganhou um peão.
+
+[erna-k8801e043]
+erna: Você captura o cavalo.
+
+[erna-k55040d39]
+erna: Ele captura o seu cavalo.
+
+[erna-k6d251128]
+erna: No fim, você ganhou o cavalo.
+
+[erna-kfb692a98]
+erna: Você captura o bispo.
+
+[erna-k1c6e3662]
+erna: Ele captura o seu bispo.
+
+[erna-kf3fd73c1]
+erna: No fim, você ganhou o bispo.
+
+[erna-k9bb60c73]
+erna: Você captura a torre.
+
+[erna-kb75d7321]
+erna: Ele captura a sua torre.
+
+[erna-k84b1474a]
+erna: No fim, você ganhou a torre.
+
+[erna-kdbb7b42a]
+erna: Você captura a dama.
+
+[erna-k4d8b9e48]
+erna: Ele captura a sua dama.
+
+[erna-k13cc7175]
+erna: No fim, você ganhou a dama.
+
+[erna-kb5490a22]
+erna: No fim, você ganhou mais do que perdeu.
+
+[erna-kfd0fcb15]
+erna: O mate foi evitado.
+
+[erna-k1d9ceab2]
+erna: Assim você não perde nada.
+
+[erna-kdf490f19]
+erna: Assim você fica melhor do que depois do lance da partida.
+
+[erna-k46210871]
+erna: A cada lance, procure primeiro xeque e mate.
+
+[erna-k0093e584]
+erna: Procure primeiro peças sem defesa ou atacadas.
+
+[erna-kb366d1bd]
+erna: Depois da recaptura, calcule mais um lance.
+
+[erna-k8ab2b5ca]
+erna: Antes de cada lance, pergunte-se o que o seu adversário planeja.
+
+[erna-k781f988a]
+erna: Um lance com ameaça deixa pouco tempo ao seu adversário.
+
+[erna-k24c9534c]
+erna: Antes de trocar, conte quem fica com mais no fim.
+
+[erna-kce483c57]
+erna: Se nada ameaça, melhore a peça que menos faz.
+
+[erna-k395e1c5e]
+erna: Um peão perto da última fileira é muito forte.
+
+[erna-kd3c4fb4f]
+erna: Verifique xeques, capturas e ameaças antes de jogar.
 
 [erna-k2a1c4a99]
 zeigt: No exercício: #.
@@ -11543,8 +11880,8 @@ theo: O adversário recaptura, mas você ganha mais do que dá.
 [theo-kaaa62601]
 theo: A peça está indefesa. Não há recaptura.
 
-[theo-k0842d708]
-theo: Também serve – o Stockfish concorda.
+[theo-kf401e7de]
+theo: Tudo bem, isso também parece bom.
 
 [theo-k585bc8c9]
 theo: Verificando seu lance …
@@ -11571,41 +11908,13 @@ theo: O cavalo vigia agora duas casas centrais.
 zeigt: # põe uma peça em jogo, mas bloqueia seu peão d. Procure uma casa melhor.
 theo: Isso desenvolve uma peça, mas bloqueia o teu peão de dama. Procura uma casa melhor.
 
-[theo-kefb231ff]
-zeigt: Na partida contra # você jogou #.
-theo: Na tua partida jogaste outra coisa aqui.
-
 [theo-kd0afe7e3]
 zeigt: Não é #. De novo ou uma dica?
 theo: Não é esse. Outra vez ou uma pista?
 
-[theo-k90605cd7]
-zeigt: O melhor lance teria sido #.
-theo: Havia um lance melhor.
-
-[theo-k8dd43564]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[theo-k8ee3b0fb]
+zeigt: Seus erros foram superados.
 theo: Feito! Trabalhaste todas as posições deste tipo.
-
-[theo-k9348908e]
-zeigt: Assim você evita o mate com #.
-theo: Assim evitas o mate.
-
-[theo-k9e15a601]
-zeigt: Após #, o adversário podia jogar #.
-theo: O teu adversário tinha resposta para isso.
-
-[theo-k3885bcb1]
-zeigt: O caminho de # a # está livre.
-theo: Assim fica livre o caminho para a tua peça.
-
-[theo-k75d622f1]
-zeigt: De # você agora controla #.
-theo: Com isso controlas mais uma casa.
-
-[theo-k3b135e9b]
-zeigt: Após #, # não permitia recaptura. Agora você evita essa perda em #.
-theo: Depois do lance da tua partida, o adversário podia capturar de graça. Isso já não é possível.
 
 [theo-k80cf7281]
 zeigt: # põe uma peça em jogo.
@@ -11614,6 +11923,201 @@ theo: Isso põe uma peça em jogo.
 [theo-k286bbc32]
 zeigt: Compare # e #. O que o adversário responde a cada um?
 theo: Compara os dois lances. O que responde o teu adversário a cada um?
+
+[theo-k663441e3]
+theo: Você consegue dar xeque-mate?
+
+[theo-k5e6875ce]
+theo: Que chance você tem aqui?
+
+[theo-kb5949783]
+theo: Como você ganha um tempo?
+
+[theo-k866eb441]
+theo: A troca vale a pena?
+
+[theo-keb6a35c9]
+theo: Qual peça ainda não está bem colocada?
+
+[theo-k44a9c64b]
+theo: Qual peão passa?
+
+[theo-k4d60319b]
+theo: Que lances você examinaria?
+
+[theo-k865a936d]
+theo: Veja, você poderia dar xeque.
+
+[theo-kdf7f120d]
+theo: Veja, você poderia capturar algo.
+
+[theo-kd5330089]
+theo: Quer que eu mostre a solução? Vamos vê-la lance a lance.
+
+[theo-kb4318517]
+theo: Conte para onde o rei ainda pode fugir.
+
+[theo-k2c4420d9]
+theo: Qual peça do seu adversário está sem defesa?
+
+[theo-k7f4c50b4]
+theo: Quais peças do seu adversário você pode atacar ou capturar?
+
+[theo-ka9f94487]
+theo: Qual das suas peças está atacada?
+
+[theo-k0e77ad76]
+theo: Que lance cria uma ameaça que o seu adversário precisa responder?
+
+[theo-k85413aa2]
+theo: Conte quantas vezes cada lado pode capturar naquela casa.
+
+[theo-kce7cd58e]
+theo: Procure a melhor casa para cada peça.
+
+[theo-kb484366b]
+theo: De quantos lances o seu peão precisa até a última fileira?
+
+[theo-kedbab4ea]
+theo: Mas havia um mate aqui.
+
+[theo-k282ca405]
+theo: Você recaptura.
+
+[theo-kc557dcd4]
+theo: O seu peão chega à última fileira e é promovido.
+
+[theo-k8c51f20a]
+theo: Além disso, você dá xeque.
+
+[theo-k608033d8]
+theo: A sua peça já estava atacada de qualquer forma.
+
+[theo-k3a261d25]
+theo: A sua peça estava atacada. Agora está segura.
+
+[theo-kc12db0c2]
+theo: Se ele não recapturar, você fica com o que ganhou.
+
+[theo-kb6f8f61c]
+theo: E se ele recapturar?
+
+[theo-kd3e62f5b]
+theo: E se ele capturar a sua peça?
+
+[theo-k5ed3adde]
+theo: Ele recaptura.
+
+[theo-k4fcf5b64]
+theo: Parece uma simples troca, não é?
+
+[theo-k88bfe03e]
+theo: Para lembrar:
+
+[theo-k60c5e606]
+theo: Jogue pelo seu adversário. Eu mostro a melhor resposta.
+
+[theo-kd975eb46]
+theo: Estou conferindo com calma. Um momento…
+
+[theo-k5992586c]
+theo: Bem observado! O seu lance da partida era bom. O exercício foi removido.
+
+[theo-kb3abcc29]
+theo: Não consigo conferir agora. Tente de novo mais tarde.
+
+[theo-kc85c0dd9]
+theo: Olhei mais uma vez: isso não foi um erro.
+
+[theo-k6c963398]
+theo: Partida comentada
+
+[theo-kab74e8b3]
+theo: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[theo-kd6def965]
+theo: Você captura o peão.
+
+[theo-k73057e1f]
+theo: Ele captura o seu peão.
+
+[theo-k99793f13]
+theo: No fim, você ganhou um peão.
+
+[theo-k0cd02871]
+theo: Você captura o cavalo.
+
+[theo-kd47385af]
+theo: Ele captura o seu cavalo.
+
+[theo-ke0f24442]
+theo: No fim, você ganhou o cavalo.
+
+[theo-k4d9e73aa]
+theo: Você captura o bispo.
+
+[theo-kea07d30c]
+theo: Ele captura o seu bispo.
+
+[theo-kc8d98c37]
+theo: No fim, você ganhou o bispo.
+
+[theo-k90ea2d79]
+theo: Você captura a torre.
+
+[theo-k470e960f]
+theo: Ele captura a sua torre.
+
+[theo-ke1583fe4]
+theo: No fim, você ganhou a torre.
+
+[theo-k671da150]
+theo: Você captura a dama.
+
+[theo-k0debf926]
+theo: Ele captura a sua dama.
+
+[theo-k39dfb367]
+theo: No fim, você ganhou a dama.
+
+[theo-keeadc650]
+theo: No fim, você ganhou mais do que perdeu.
+
+[theo-kfd887a7b]
+theo: O mate foi evitado.
+
+[theo-kddeae664]
+theo: Assim você não perde nada.
+
+[theo-k42955ccf]
+theo: Assim você fica melhor do que depois do lance da partida.
+
+[theo-kb64808d7]
+theo: A cada lance, procure primeiro xeque e mate.
+
+[theo-k10c70876]
+theo: Procure primeiro peças sem defesa ou atacadas.
+
+[theo-k8d39b3af]
+theo: Depois da recaptura, calcule mais um lance.
+
+[theo-k74969484]
+theo: Antes de cada lance, pergunte-se o que o seu adversário planeja.
+
+[theo-kbdf1c150]
+theo: Um lance com ameaça deixa pouco tempo ao seu adversário.
+
+[theo-k349507ba]
+theo: Antes de trocar, conte quem fica com mais no fim.
+
+[theo-kc78b3bdd]
+theo: Se nada ameaça, melhore a peça que menos faz.
+
+[theo-k7b20fd60]
+theo: Um peão perto da última fileira é muito forte.
+
+[theo-k7f7e3589]
+theo: Verifique xeques, capturas e ameaças antes de jogar.
 
 [theo-ka6df44ff]
 zeigt: No exercício: #.
@@ -12828,8 +13332,8 @@ fridolin: O adversário recaptura, mas você ganha mais do que dá.
 [fridolin-k47e3b8ec]
 fridolin: A peça está indefesa. Não há recaptura.
 
-[fridolin-kb95fa875]
-fridolin: Também serve – o Stockfish concorda.
+[fridolin-k33b94b4d]
+fridolin: Tudo bem, isso também parece bom.
 
 [fridolin-k397fb190]
 fridolin: Verificando seu lance …
@@ -12856,41 +13360,13 @@ fridolin: O cavalo vigia agora duas casas centrais.
 zeigt: # põe uma peça em jogo, mas bloqueia seu peão d. Procure uma casa melhor.
 fridolin: Isso desenvolve uma peça, mas bloqueia o teu peão de dama. Procura uma casa melhor.
 
-[fridolin-k24906bf4]
-zeigt: Na partida contra # você jogou #.
-fridolin: Na tua partida jogaste outra coisa aqui.
-
 [fridolin-k8e41fae6]
 zeigt: Não é #. De novo ou uma dica?
 fridolin: Não é esse. Outra vez ou uma pista?
 
-[fridolin-kc3d5e67c]
-zeigt: O melhor lance teria sido #.
-fridolin: Havia um lance melhor.
-
-[fridolin-k1d30d3af]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[fridolin-kadd827fa]
+zeigt: Seus erros foram superados.
 fridolin: Feito! Trabalhaste todas as posições deste tipo.
-
-[fridolin-k521350b7]
-zeigt: Assim você evita o mate com #.
-fridolin: Assim evitas o mate.
-
-[fridolin-kb318fb78]
-zeigt: Após #, o adversário podia jogar #.
-fridolin: O teu adversário tinha resposta para isso.
-
-[fridolin-k55966520]
-zeigt: O caminho de # a # está livre.
-fridolin: Assim fica livre o caminho para a tua peça.
-
-[fridolin-k9b0aecea]
-zeigt: De # você agora controla #.
-fridolin: Com isso controlas mais uma casa.
-
-[fridolin-k759c9e9c]
-zeigt: Após #, # não permitia recaptura. Agora você evita essa perda em #.
-fridolin: Depois do lance da tua partida, o adversário podia capturar de graça. Isso já não é possível.
 
 [fridolin-k933eb62c]
 zeigt: # põe uma peça em jogo.
@@ -12899,6 +13375,204 @@ fridolin: Isso põe uma peça em jogo.
 [fridolin-keafcb135]
 zeigt: Compare # e #. O que o adversário responde a cada um?
 fridolin: Compara os dois lances. O que responde o teu adversário a cada um?
+
+[fridolin-k76466bbb]
+fridolin: O senhor consegue dar xeque-mate aqui?
+
+[fridolin-k14b9bf4e]
+fridolin: Que chance o senhor tem aqui?
+
+[fridolin-k5775da01]
+fridolin: Como o senhor ganha um tempo aqui?
+
+[fridolin-kc5b41ffe]
+fridolin: O que ameaça o senhor aqui?
+
+[fridolin-kd7c73e0c]
+fridolin: A troca vale a pena para o senhor?
+
+[fridolin-ka5cb1099]
+fridolin: Qual das peças do senhor ainda não está bem colocada?
+
+[fridolin-k3d9b34a5]
+fridolin: Qual dos peões do senhor passa?
+
+[fridolin-k1d6bb2bf]
+fridolin: Que lances o senhor examinaria?
+
+[fridolin-k4ebae2fa]
+fridolin: Veja, você poderia dar xeque.
+
+[fridolin-k571279c6]
+fridolin: Veja, você poderia capturar algo.
+
+[fridolin-k2ef01534]
+fridolin: Quer que eu mostre a solução? Vamos vê-la lance a lance.
+
+[fridolin-kbb153b26]
+fridolin: Conte para onde o rei ainda pode fugir.
+
+[fridolin-kc4c5cbdc]
+fridolin: Qual peça do seu adversário está sem defesa?
+
+[fridolin-ke5f09143]
+fridolin: Quais peças do seu adversário você pode atacar ou capturar?
+
+[fridolin-k068a101e]
+fridolin: Qual das suas peças está atacada?
+
+[fridolin-k487e836f]
+fridolin: Que lance cria uma ameaça que o seu adversário precisa responder?
+
+[fridolin-k5bf6519b]
+fridolin: Conte quantas vezes cada lado pode capturar naquela casa.
+
+[fridolin-k1afdc46d]
+fridolin: Procure a melhor casa para cada peça.
+
+[fridolin-k70639f72]
+fridolin: De quantos lances o seu peão precisa até a última fileira?
+
+[fridolin-k79d929d3]
+fridolin: Mas havia um mate aqui.
+
+[fridolin-k364f5472]
+fridolin: Você recaptura.
+
+[fridolin-k1e4da12b]
+fridolin: O seu peão chega à última fileira e é promovido.
+
+[fridolin-k676ac6d3]
+fridolin: Além disso, você dá xeque.
+
+[fridolin-kb21639bd]
+fridolin: A sua peça já estava atacada de qualquer forma.
+
+[fridolin-k9d539b58]
+fridolin: A sua peça estava atacada. Agora está segura.
+
+[fridolin-k9c52022d]
+fridolin: Se ele não recapturar, você fica com o que ganhou.
+
+[fridolin-k4349290f]
+fridolin: E se ele recapturar?
+
+[fridolin-k9a356d68]
+fridolin: E se ele capturar a sua peça?
+
+[fridolin-k877bc6a1]
+fridolin: Ele recaptura.
+
+[fridolin-k6716263f]
+fridolin: Parece uma simples troca, não é?
+
+[fridolin-k8498ff1f]
+fridolin: Para lembrar:
+
+[fridolin-k5004ec7d]
+fridolin: Jogue pelo seu adversário. Eu mostro a melhor resposta.
+
+[fridolin-kb35162b3]
+fridolin: Estou conferindo com calma. Um momento…
+
+[fridolin-kac006e5d]
+fridolin: Bem observado! O seu lance da partida era bom. O exercício foi removido.
+
+[fridolin-k2e5d7b96]
+fridolin: Não consigo conferir agora. Tente de novo mais tarde.
+
+[fridolin-k1de3a12e]
+fridolin: Olhei mais uma vez: isso não foi um erro.
+
+[fridolin-k9f4dee39]
+fridolin: Partida comentada
+
+[fridolin-kcdd086f8]
+fridolin: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[fridolin-k5eaeaaf6]
+fridolin: Você captura o peão.
+
+[fridolin-k3edb51dc]
+fridolin: Ele captura o seu peão.
+
+[fridolin-kd486e604]
+fridolin: No fim, você ganhou um peão.
+
+[fridolin-k64a6238c]
+fridolin: Você captura o cavalo.
+
+[fridolin-k0cf76a1e]
+fridolin: Ele captura o seu cavalo.
+
+[fridolin-k40a1514d]
+fridolin: No fim, você ganhou o cavalo.
+
+[fridolin-ka217726d]
+fridolin: Você captura o bispo.
+
+[fridolin-k3e44394b]
+fridolin: Ele captura o seu bispo.
+
+[fridolin-k78aa193e]
+fridolin: No fim, você ganhou o bispo.
+
+[fridolin-ka4a0021e]
+fridolin: Você captura a torre.
+
+[fridolin-ke549e980]
+fridolin: Ele captura a sua torre.
+
+[fridolin-k98e89c05]
+fridolin: No fim, você ganhou a torre.
+
+[fridolin-k65cf1ca9]
+fridolin: Você captura a dama.
+
+[fridolin-kd0106823]
+fridolin: Ele captura a sua dama.
+
+[fridolin-kfb5f0e3c]
+fridolin: No fim, você ganhou a dama.
+
+[fridolin-kf0848ebb]
+fridolin: No fim, você ganhou mais do que perdeu.
+
+[fridolin-k703707fa]
+fridolin: O mate foi evitado.
+
+[fridolin-k14b5f47b]
+fridolin: Assim você não perde nada.
+
+[fridolin-kdf6d7d00]
+fridolin: Assim você fica melhor do que depois do lance da partida.
+
+[fridolin-k3df2198c]
+fridolin: A cada lance, procure primeiro xeque e mate.
+
+[fridolin-kf2c9dc53]
+fridolin: Procure primeiro peças sem defesa ou atacadas.
+
+[fridolin-kefe906da]
+fridolin: Depois da recaptura, calcule mais um lance.
+
+[fridolin-k79be56f9]
+fridolin: Antes de cada lance, pergunte-se o que o seu adversário planeja.
+
+[fridolin-k96631033]
+fridolin: Um lance com ameaça deixa pouco tempo ao seu adversário.
+
+[fridolin-k9079ab6f]
+fridolin: Antes de trocar, conte quem fica com mais no fim.
+
+[fridolin-k994624d0]
+fridolin: Se nada ameaça, melhore a peça que menos faz.
+
+[fridolin-kea9a18c1]
+fridolin: Um peão perto da última fileira é muito forte.
+
+[fridolin-ka268aabc]
+fridolin: Verifique xeques, capturas e ameaças antes de jogar.
 
 [fridolin-ke70a0b8e]
 zeigt: No exercício: #.
@@ -14113,8 +14787,8 @@ irina: O adversário recaptura, mas você ganha mais do que dá.
 [irina-kf41ea4c4]
 irina: A peça está indefesa. Não há recaptura.
 
-[irina-k48f4d2fd]
-irina: Também serve – o Stockfish concorda.
+[irina-kc6da91f5]
+irina: Tudo bem, isso também parece bom.
 
 [irina-k86e03358]
 irina: Verificando seu lance …
@@ -14141,41 +14815,13 @@ irina: O cavalo vigia agora duas casas centrais.
 zeigt: # põe uma peça em jogo, mas bloqueia seu peão d. Procure uma casa melhor.
 irina: Isso desenvolve uma peça, mas bloqueia o teu peão de dama. Procura uma casa melhor.
 
-[irina-kef31e70c]
-zeigt: Na partida contra # você jogou #.
-irina: Na tua partida jogaste outra coisa aqui.
-
 [irina-kb44c9e1e]
 zeigt: Não é #. De novo ou uma dica?
 irina: Não é esse. Outra vez ou uma pista?
 
-[irina-k1f13ad44]
-zeigt: O melhor lance teria sido #.
-irina: Havia um lance melhor.
-
-[irina-k6657f4d7]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[irina-kefe00892]
+zeigt: Seus erros foram superados.
 irina: Feito! Trabalhaste todas as posições deste tipo.
-
-[irina-k7805231f]
-zeigt: Assim você evita o mate com #.
-irina: Assim evitas o mate.
-
-[irina-k3de49050]
-zeigt: Após #, o adversário podia jogar #.
-irina: O teu adversário tinha resposta para isso.
-
-[irina-k6dc2e798]
-zeigt: O caminho de # a # está livre.
-irina: Assim fica livre o caminho para a tua peça.
-
-[irina-kb5c74782]
-zeigt: De # você agora controla #.
-irina: Com isso controlas mais uma casa.
-
-[irina-ke04f8564]
-zeigt: Após #, # não permitia recaptura. Agora você evita essa perda em #.
-irina: Depois do lance da tua partida, o adversário podia capturar de graça. Isso já não é possível.
 
 [irina-kab3ecc54]
 zeigt: # põe uma peça em jogo.
@@ -14184,6 +14830,204 @@ irina: Isso põe uma peça em jogo.
 [irina-k898352fd]
 zeigt: Compare # e #. O que o adversário responde a cada um?
 irina: Compara os dois lances. O que responde o teu adversário a cada um?
+
+[irina-k83243f4d]
+irina: Calcule: você consegue dar xeque-mate?
+
+[irina-k4355feb7]
+irina: O que você pode ganhar aqui?
+
+[irina-k50991686]
+irina: O que ele precisa responder? Assim você ganha um tempo.
+
+[irina-k0acbd80b]
+irina: O que ele faz se você não fizer nada? O que ameaça você?
+
+[irina-k6f7b8cb7]
+irina: Calcule a troca. Vale a pena?
+
+[irina-k51616563]
+irina: Qual peça pode fazer mais do que faz agora?
+
+[irina-k1bfd0833]
+irina: Conte os lances: qual peão passa?
+
+[irina-k4ebc4971]
+irina: Que dois lances você calcularia?
+
+[irina-k0c636792]
+irina: Veja, você poderia dar xeque.
+
+[irina-k17c6180e]
+irina: Veja, você poderia capturar algo.
+
+[irina-k4bd4773c]
+irina: Quer que eu mostre a solução? Vamos vê-la lance a lance.
+
+[irina-k8a4a3fde]
+irina: Conte para onde o rei ainda pode fugir.
+
+[irina-kd7581824]
+irina: Qual peça do seu adversário está sem defesa?
+
+[irina-kcb221f8b]
+irina: Quais peças do seu adversário você pode atacar ou capturar?
+
+[irina-k56ec0be6]
+irina: Qual das suas peças está atacada?
+
+[irina-kd9812137]
+irina: Que lance cria uma ameaça que o seu adversário precisa responder?
+
+[irina-kbc92eb03]
+irina: Conte quantas vezes cada lado pode capturar naquela casa.
+
+[irina-kc461c4a5]
+irina: Procure a melhor casa para cada peça.
+
+[irina-k64427e3a]
+irina: De quantos lances o seu peão precisa até a última fileira?
+
+[irina-k0223670b]
+irina: Mas havia um mate aqui.
+
+[irina-k7a4cd9fa]
+irina: Você recaptura.
+
+[irina-k85251f13]
+irina: O seu peão chega à última fileira e é promovido.
+
+[irina-ke96df6bb]
+irina: Além disso, você dá xeque.
+
+[irina-kf05bfef5]
+irina: A sua peça já estava atacada de qualquer forma.
+
+[irina-k82aa6670]
+irina: A sua peça estava atacada. Agora está segura.
+
+[irina-k14737d65]
+irina: Se ele não recapturar, você fica com o que ganhou.
+
+[irina-k96de95a7]
+irina: E se ele recapturar?
+
+[irina-k48d83bc0]
+irina: E se ele capturar a sua peça?
+
+[irina-k2988ebf9]
+irina: Ele recaptura.
+
+[irina-kc986bdd7]
+irina: Parece uma simples troca, não é?
+
+[irina-kf46be2f7]
+irina: Para lembrar:
+
+[irina-k545bf3b5]
+irina: Jogue pelo seu adversário. Eu mostro a melhor resposta.
+
+[irina-k0b29406b]
+irina: Estou conferindo com calma. Um momento…
+
+[irina-kc2885985]
+irina: Bem observado! O seu lance da partida era bom. O exercício foi removido.
+
+[irina-kd92c104e]
+irina: Não consigo conferir agora. Tente de novo mais tarde.
+
+[irina-k7d5b5bc6]
+irina: Olhei mais uma vez: isso não foi um erro.
+
+[irina-k5b3c98e1]
+irina: Partida comentada
+
+[irina-kc4059ac0]
+irina: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[irina-kd5c4adbe]
+irina: Você captura o peão.
+
+[irina-kd6377774]
+irina: Ele captura o seu peão.
+
+[irina-ke29e736c]
+irina: No fim, você ganhou um peão.
+
+[irina-k8edc7134]
+irina: Você captura o cavalo.
+
+[irina-k696b3796]
+irina: Ele captura o seu cavalo.
+
+[irina-k2cf16fe5]
+irina: No fim, você ganhou o cavalo.
+
+[irina-k4a1ac8e5]
+irina: Você captura o bispo.
+
+[irina-kcfa9d913]
+irina: Ele captura o seu bispo.
+
+[irina-kede57ae6]
+irina: No fim, você ganhou o bispo.
+
+[irina-k001d0c76]
+irina: Você captura a torre.
+
+[irina-ke9f41668]
+irina: Ele captura a sua torre.
+
+[irina-k3102240d]
+irina: No fim, você ganhou a torre.
+
+[irina-k03807211]
+irina: Você captura a dama.
+
+[irina-ke298e4db]
+irina: Ele captura a sua dama.
+
+[irina-k78255534]
+irina: No fim, você ganhou a dama.
+
+[irina-k3479fb33]
+irina: No fim, você ganhou mais do que perdeu.
+
+[irina-k4ffe0292]
+irina: O mate foi evitado.
+
+[irina-ka33f7573]
+irina: Assim você não perde nada.
+
+[irina-kd5518328]
+irina: Assim você fica melhor do que depois do lance da partida.
+
+[irina-kc4ef1f14]
+irina: A cada lance, procure primeiro xeque e mate.
+
+[irina-k14cc14bb]
+irina: Procure primeiro peças sem defesa ou atacadas.
+
+[irina-k1566fdd2]
+irina: Depois da recaptura, calcule mais um lance.
+
+[irina-k999803c1]
+irina: Antes de cada lance, pergunte-se o que o seu adversário planeja.
+
+[irina-k463b71ab]
+irina: Um lance com ameaça deixa pouco tempo ao seu adversário.
+
+[irina-k23eef6f7]
+irina: Antes de trocar, conte quem fica com mais no fim.
+
+[irina-k126e9718]
+irina: Se nada ameaça, melhore a peça que menos faz.
+
+[irina-k9e3b3049]
+irina: Um peão perto da última fileira é muito forte.
+
+[irina-k0352e294]
+irina: Verifique xeques, capturas e ameaças antes de jogar.
 
 [irina-k12b4e896]
 zeigt: No exercício: #.

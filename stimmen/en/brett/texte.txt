@@ -2724,9 +2724,6 @@ fridolin: [dryly] How does your opponent answer this move?
 [fridolin-ke8f6cdcd]
 fridolin: [dryly] Which moves are worth considering here at all?
 
-[fridolin-k418c7967]
-fridolin: [dryly] You are in check. How do you get out?
-
 [fridolin-k4d045b0a]
 zeigt: The piece has exactly # legal moves. Which do you choose?
 fridolin: [dryly] The piece in question has several moves. Which do you choose?
@@ -8973,8 +8970,8 @@ gustav: Your opponent takes back, but you win more than you give.
 [gustav-k9a98d38e]
 gustav: The piece is undefended. No one can recapture.
 
-[gustav-k4f0c2b73]
-gustav: Also good – Stockfish agrees.
+[gustav-k9267330d]
+gustav: Fair enough, that seems fine too.
 
 [gustav-k0cdcb097]
 gustav: Checking your move …
@@ -9001,41 +8998,13 @@ gustav: The knight now watches two central squares.
 zeigt: # brings a piece into play but blocks your d-pawn. Find a better square.
 gustav: That develops a piece, but it blocks your d-pawn. Find a better square.
 
-[gustav-k8a72bf12]
-zeigt: In your game against # you played #.
-gustav: In your game you played something else here.
-
 [gustav-kf613542c]
 zeigt: # isn’t it. Try again or take a hint?
 gustav: Not that one. Again, or a hint?
 
-[gustav-k47f89e35]
-zeigt: The better move would have been #.
-gustav: There was a better move.
-
-[gustav-k14ad5e9f]
-zeigt: Done – you worked through all # positions of this mistake type.
+[gustav-kc559d15d]
+zeigt: Your mistakes are done.
 gustav: Done! You have worked through all positions of this kind.
-
-[gustav-k269812f5]
-zeigt: This stops mate by #.
-gustav: That stops the mate.
-
-[gustav-kd9064c70]
-zeigt: After #, your opponent could play #.
-gustav: Your opponent had an answer to that.
-
-[gustav-k2abf6fa4]
-zeigt: The path from # to # is now open.
-gustav: That clears the way for your piece.
-
-[gustav-kb60938a9]
-zeigt: From # you now control #.
-gustav: With that you control another square.
-
-[gustav-ke1316c63]
-zeigt: After #, # allowed no recapture. Now you avoid that loss on #.
-gustav: After the move from your game, your opponent could capture for free. That is no longer possible.
 
 [gustav-ka58ca6b6]
 zeigt: # brings a piece into play.
@@ -9044,6 +9013,204 @@ gustav: That brings a piece into play.
 [gustav-kce0fc6d5]
 zeigt: Compare # and #. How does your opponent reply to each?
 gustav: Compare the two moves. What does your opponent answer to each?
+
+[gustav-k975203d1]
+gustav: Look at the king. Can you give checkmate?
+
+[gustav-ka9ee6dec]
+gustav: There is something on the board. What chance do you have?
+
+[gustav-k3b2a9934]
+gustav: Make him respond. How do you gain a tempo?
+
+[gustav-k47b1f001]
+gustav: Your opponent is up to something. What is the threat?
+
+[gustav-k67fc47cc]
+gustav: Picture the board afterwards. Is the trade worth it?
+
+[gustav-k5f1f1f3e]
+gustav: Which piece is not really helping yet?
+
+[gustav-kea18f2a3]
+gustav: Look at your pawns. Which one gets through?
+
+[gustav-k0b32e846]
+gustav: Start from the beginning. Which moves would you consider?
+
+[gustav-k70ba0fab]
+gustav: Look, you could give check.
+
+[gustav-k5c3f5710]
+gustav: Look, there is something you could capture.
+
+[gustav-k27ee1172]
+gustav: Shall I show you the solution? We will go through it move by move.
+
+[gustav-k03cbc792]
+gustav: Count where the king can still escape.
+
+[gustav-kab3e69d9]
+gustav: Which of your opponent’s pieces is undefended?
+
+[gustav-kbd2894f9]
+gustav: Which of your opponent’s pieces can you attack or capture?
+
+[gustav-k472101ee]
+gustav: Which of your pieces is under attack?
+
+[gustav-kde09e1f3]
+gustav: Which move makes a threat your opponent must answer?
+
+[gustav-kcd50bdc1]
+gustav: Count how often each side can capture on that square.
+
+[gustav-k890684c1]
+gustav: Look for the best square for each piece.
+
+[gustav-k89a96cea]
+gustav: How many moves does your pawn need to reach the last rank?
+
+[gustav-kaea2b2e7]
+gustav: But there was a checkmate here.
+
+[gustav-kb8ec3166]
+gustav: You take back.
+
+[gustav-kae3ce1f4]
+gustav: Your pawn reaches the last rank and promotes.
+
+[gustav-kf9f021c8]
+gustav: You also give check.
+
+[gustav-k8be568aa]
+gustav: Your piece was under attack anyway.
+
+[gustav-kedd3f0d1]
+gustav: Your piece was under attack. Now it is safe.
+
+[gustav-k97a401aa]
+gustav: If he does not take back, you keep what you won.
+
+[gustav-k5caf5ed0]
+gustav: And what if he takes back?
+
+[gustav-kf0974096]
+gustav: And what if he takes your piece?
+
+[gustav-kc27193f7]
+gustav: He takes back.
+
+[gustav-kdd600d07]
+gustav: Looks like a simple trade, doesn’t it?
+
+[gustav-kea7bf706]
+gustav: Remember:
+
+[gustav-k4de9552f]
+gustav: Move for your opponent. I will show you the best answer.
+
+[gustav-kd0e530ed]
+gustav: I am checking this carefully. One moment …
+
+[gustav-k6aa5a49d]
+gustav: Well spotted! Your move from the game was fine. The puzzle is gone now.
+
+[gustav-kfcb4d5d8]
+gustav: I cannot check this right now. Please try again later.
+
+[gustav-k7ee9c88a]
+gustav: I took another look: that was no mistake at all.
+
+[gustav-k5070531e]
+gustav: Game reviewed
+
+[gustav-kaee6535c]
+gustav: Done! Do you know the next move? Just keep playing.
+
+[gustav-kf0406252]
+gustav: You take the pawn.
+
+[gustav-ke92d4ff3]
+gustav: He takes your pawn.
+
+[gustav-k980c0092]
+gustav: In the end you have won a pawn.
+
+[gustav-k52478257]
+gustav: You take the knight.
+
+[gustav-k8e0d7352]
+gustav: He takes your knight.
+
+[gustav-kb1015b97]
+gustav: In the end you have won the knight.
+
+[gustav-kc213810b]
+gustav: You take the bishop.
+
+[gustav-kf412b20e]
+gustav: He takes your bishop.
+
+[gustav-ke07c414b]
+gustav: In the end you have won the bishop.
+
+[gustav-ke724124b]
+gustav: You take the rook.
+
+[gustav-k6de85976]
+gustav: He takes your rook.
+
+[gustav-k105b7e8b]
+gustav: In the end you have won the rook.
+
+[gustav-ka2cd191e]
+gustav: You take the queen.
+
+[gustav-k59b58561]
+gustav: He takes your queen.
+
+[gustav-kaa82985e]
+gustav: In the end you have won the queen.
+
+[gustav-k8b55db8e]
+gustav: In the end you have won more than you lost.
+
+[gustav-k1075d26a]
+gustav: The checkmate is averted.
+
+[gustav-k4fccc9a9]
+gustav: This way you lose nothing.
+
+[gustav-kf64e7f03]
+gustav: You are better off than after the move from your game.
+
+[gustav-kf4190bc8]
+gustav: On every move, look for check and mate first.
+
+[gustav-k7d5afe9e]
+gustav: First look for undefended and attacked pieces.
+
+[gustav-k50440911]
+gustav: After the recapture, calculate one more move.
+
+[gustav-kff1202b5]
+gustav: Before every move, ask what your opponent is up to.
+
+[gustav-k741e81ab]
+gustav: A move with a threat leaves your opponent little time.
+
+[gustav-kfb88ac9e]
+gustav: Before trading, count who has more at the end.
+
+[gustav-k2e8bde1a]
+gustav: If nothing is threatened, improve the piece that does the least.
+
+[gustav-k09acc9cb]
+gustav: A pawn close to the last rank is very strong.
+
+[gustav-k31c4cc5d]
+gustav: Check for checks, captures and threats before you move.
 
 [gustav-kca737af0]
 zeigt: In the exercise: #.
@@ -10255,8 +10422,8 @@ erna: Your opponent takes back, but you win more than you give.
 [erna-k85ff75ac]
 erna: The piece is undefended. No one can recapture.
 
-[erna-k4cd76709]
-erna: Also good – Stockfish agrees.
+[erna-k5d15ae1f]
+erna: Fair enough, that seems fine too.
 
 [erna-k49adda31]
 erna: Checking your move …
@@ -10283,41 +10450,13 @@ erna: The knight now watches two central squares.
 zeigt: # brings a piece into play but blocks your d-pawn. Find a better square.
 erna: That develops a piece, but it blocks your d-pawn. Find a better square.
 
-[erna-k95d9ca3c]
-zeigt: In your game against # you played #.
-erna: In your game you played something else here.
-
 [erna-k0a1ab4fa]
 zeigt: # isn’t it. Try again or take a hint?
 erna: Not that one. Again, or a hint?
 
-[erna-kb6c39937]
-zeigt: The better move would have been #.
-erna: There was a better move.
-
-[erna-kc9f32941]
-zeigt: Done – you worked through all # positions of this mistake type.
+[erna-ka6836e7b]
+zeigt: Your mistakes are done.
 erna: Done! You have worked through all positions of this kind.
-
-[erna-kc65afc83]
-zeigt: This stops mate by #.
-erna: That stops the mate.
-
-[erna-k495687ea]
-zeigt: After #, your opponent could play #.
-erna: Your opponent had an answer to that.
-
-[erna-k7bcd9cca]
-zeigt: The path from # to # is now open.
-erna: That clears the way for your piece.
-
-[erna-k50198797]
-zeigt: From # you now control #.
-erna: With that you control another square.
-
-[erna-ka9475b4d]
-zeigt: After #, # allowed no recapture. Now you avoid that loss on #.
-erna: After the move from your game, your opponent could capture for free. That is no longer possible.
 
 [erna-kd2a763a8]
 zeigt: # brings a piece into play.
@@ -10326,6 +10465,204 @@ erna: That brings a piece into play.
 [erna-k6b7907a7]
 zeigt: Compare # and #. How does your opponent reply to each?
 erna: Compare the two moves. What does your opponent answer to each?
+
+[erna-kfecd59f8]
+erna: Take your time, dear. Can you give checkmate?
+
+[erna-k10ff1f66]
+erna: What chance do you have here, dear?
+
+[erna-ka4e31c67]
+erna: How could you gain a tempo, dear?
+
+[erna-k9032e10c]
+erna: Careful, dear. What is threatening you?
+
+[erna-k2a970d22]
+erna: Is the trade worth it, dear?
+
+[erna-k77cfb456]
+erna: Which of your pieces is not well placed yet, dear?
+
+[erna-kc26cab65]
+erna: Which pawn gets through, dear?
+
+[erna-k005f8906]
+erna: Have a calm look around, dear. Which moves would you consider?
+
+[erna-k4db9c05d]
+erna: Look, you could give check.
+
+[erna-kf0ccba0e]
+erna: Look, there is something you could capture.
+
+[erna-kc5044854]
+erna: Shall I show you the solution? We will go through it move by move.
+
+[erna-kfa9798f8]
+erna: Count where the king can still escape.
+
+[erna-k2ce0c303]
+erna: Which of your opponent’s pieces is undefended?
+
+[erna-k61014cff]
+erna: Which of your opponent’s pieces can you attack or capture?
+
+[erna-kcf0145e8]
+erna: Which of your pieces is under attack?
+
+[erna-kbe297235]
+erna: Which move makes a threat your opponent must answer?
+
+[erna-k9e060e37]
+erna: Count how often each side can capture on that square.
+
+[erna-k7080a977]
+erna: Look for the best square for each piece.
+
+[erna-k583d01fc]
+erna: How many moves does your pawn need to reach the last rank?
+
+[erna-kc5bf22b5]
+erna: But there was a checkmate here.
+
+[erna-kcea3f704]
+erna: You take back.
+
+[erna-k13b9efa2]
+erna: Your pawn reaches the last rank and promotes.
+
+[erna-kc5f970ca]
+erna: You also give check.
+
+[erna-k84f0a5cc]
+erna: Your piece was under attack anyway.
+
+[erna-kcee2b34b]
+erna: Your piece was under attack. Now it is safe.
+
+[erna-k462ab404]
+erna: If he does not take back, you keep what you won.
+
+[erna-kc3005a9a]
+erna: And what if he takes back?
+
+[erna-k128cd0d0]
+erna: And what if he takes your piece?
+
+[erna-kec3b6725]
+erna: He takes back.
+
+[erna-k2c75933d]
+erna: Looks like a simple trade, doesn’t it?
+
+[erna-kaf2d6518]
+erna: Remember:
+
+[erna-kde54714d]
+erna: Move for your opponent. I will show you the best answer.
+
+[erna-k65e99f03]
+erna: I am checking this carefully. One moment …
+
+[erna-k081fe237]
+erna: Well spotted! Your move from the game was fine. The puzzle is gone now.
+
+[erna-k07f71bae]
+erna: I cannot check this right now. Please try again later.
+
+[erna-k1d9e1184]
+erna: I took another look: that was no mistake at all.
+
+[erna-kbc1c3ca8]
+erna: Game reviewed
+
+[erna-k6148a6d6]
+erna: Done! Do you know the next move? Just keep playing.
+
+[erna-k403a424c]
+erna: You take the pawn.
+
+[erna-k5bf1b921]
+erna: He takes your pawn.
+
+[erna-k7628db4c]
+erna: In the end you have won a pawn.
+
+[erna-k034398c5]
+erna: You take the knight.
+
+[erna-k4494db44]
+erna: He takes your knight.
+
+[erna-k4ee98fb5]
+erna: In the end you have won the knight.
+
+[erna-k3c13f6c9]
+erna: You take the bishop.
+
+[erna-k302ba5f8]
+erna: He takes your bishop.
+
+[erna-kf36108d9]
+erna: In the end you have won the bishop.
+
+[erna-k5fb558c5]
+erna: You take the rook.
+
+[erna-k04e498cc]
+erna: He takes your rook.
+
+[erna-k11a4a575]
+erna: In the end you have won the rook.
+
+[erna-k4e91c858]
+erna: You take the queen.
+
+[erna-k0c1dd95f]
+erna: He takes your queen.
+
+[erna-k1716d708]
+erna: In the end you have won the queen.
+
+[erna-k9c493538]
+erna: In the end you have won more than you lost.
+
+[erna-kd7c81820]
+erna: The checkmate is averted.
+
+[erna-kc56649d7]
+erna: This way you lose nothing.
+
+[erna-kb69320c5]
+erna: You are better off than after the move from your game.
+
+[erna-kd036d112]
+erna: On every move, look for check and mate first.
+
+[erna-k29727124]
+erna: First look for undefended and attacked pieces.
+
+[erna-kd58e6f83]
+erna: After the recapture, calculate one more move.
+
+[erna-kba37535f]
+erna: Before every move, ask what your opponent is up to.
+
+[erna-k7be79b45]
+erna: A move with a threat leaves your opponent little time.
+
+[erna-kbe82a618]
+erna: Before trading, count who has more at the end.
+
+[erna-k9339b040]
+erna: If nothing is threatened, improve the piece that does the least.
+
+[erna-k9ca35c11]
+erna: A pawn close to the last rank is very strong.
+
+[erna-ke6fdd50f]
+erna: Check for checks, captures and threats before you move.
 
 [erna-kfac36c8e]
 zeigt: In the exercise: #.
@@ -11537,8 +11874,8 @@ theo: Your opponent takes back, but you win more than you give.
 [theo-k459577c6]
 theo: The piece is undefended. No one can recapture.
 
-[theo-k9b3205cb]
-theo: Also good – Stockfish agrees.
+[theo-ke3815f35]
+theo: Fair enough, that seems fine too.
 
 [theo-kbb29d0ef]
 theo: Checking your move …
@@ -11565,41 +11902,13 @@ theo: The knight now watches two central squares.
 zeigt: # brings a piece into play but blocks your d-pawn. Find a better square.
 theo: That develops a piece, but it blocks your d-pawn. Find a better square.
 
-[theo-k89d5ce6a]
-zeigt: In your game against # you played #.
-theo: In your game you played something else here.
-
 [theo-kec504374]
 zeigt: # isn’t it. Try again or take a hint?
 theo: Not that one. Again, or a hint?
 
-[theo-kdecdb44d]
-zeigt: The better move would have been #.
-theo: There was a better move.
-
-[theo-k16e2d847]
-zeigt: Done – you worked through all # positions of this mistake type.
+[theo-ka4820f65]
+zeigt: Your mistakes are done.
 theo: Done! You have worked through all positions of this kind.
-
-[theo-k4b0dfe5d]
-zeigt: This stops mate by #.
-theo: That stops the mate.
-
-[theo-ke0ee7088]
-zeigt: After #, your opponent could play #.
-theo: Your opponent had an answer to that.
-
-[theo-k22e2ff3c]
-zeigt: The path from # to # is now open.
-theo: That clears the way for your piece.
-
-[theo-k47676701]
-zeigt: From # you now control #.
-theo: With that you control another square.
-
-[theo-k7cde182b]
-zeigt: After #, # allowed no recapture. Now you avoid that loss on #.
-theo: After the move from your game, your opponent could capture for free. That is no longer possible.
 
 [theo-ke5d2864e]
 zeigt: # brings a piece into play.
@@ -11608,6 +11917,201 @@ theo: That brings a piece into play.
 [theo-k762563ed]
 zeigt: Compare # and #. How does your opponent reply to each?
 theo: Compare the two moves. What does your opponent answer to each?
+
+[theo-kf8521185]
+theo: Can you give checkmate?
+
+[theo-kdfac7918]
+theo: What chance do you have here?
+
+[theo-k8b57936f]
+theo: How do you gain a tempo?
+
+[theo-k319bcaf4]
+theo: Is the trade worth it?
+
+[theo-k0bd5b055]
+theo: Which piece is not well placed yet?
+
+[theo-kd58d088f]
+theo: Which pawn gets through?
+
+[theo-kac8c9a60]
+theo: Which moves would you consider?
+
+[theo-k0146e063]
+theo: Look, you could give check.
+
+[theo-k481d5cc8]
+theo: Look, there is something you could capture.
+
+[theo-k5eb6d55a]
+theo: Shall I show you the solution? We will go through it move by move.
+
+[theo-k8d62854a]
+theo: Count where the king can still escape.
+
+[theo-kd09f6ab1]
+theo: Which of your opponent’s pieces is undefended?
+
+[theo-k3a5479f1]
+theo: Which of your opponent’s pieces can you attack or capture?
+
+[theo-kb66521a6]
+theo: Which of your pieces is under attack?
+
+[theo-k9a51b81b]
+theo: Which move makes a threat your opponent must answer?
+
+[theo-kec9eb559]
+theo: Count how often each side can capture on that square.
+
+[theo-k5e7f44d9]
+theo: Look for the best square for each piece.
+
+[theo-k28493852]
+theo: How many moves does your pawn need to reach the last rank?
+
+[theo-k84f732af]
+theo: But there was a checkmate here.
+
+[theo-k8be85aae]
+theo: You take back.
+
+[theo-k2b659d4c]
+theo: Your pawn reaches the last rank and promotes.
+
+[theo-kfdd8d040]
+theo: You also give check.
+
+[theo-keb7fed02]
+theo: Your piece was under attack anyway.
+
+[theo-k2f11b219]
+theo: Your piece was under attack. Now it is safe.
+
+[theo-k1f185192]
+theo: If he does not take back, you keep what you won.
+
+[theo-ke1b1e898]
+theo: And what if he takes back?
+
+[theo-k36d30b1e]
+theo: And what if he takes your piece?
+
+[theo-k868b1baf]
+theo: He takes back.
+
+[theo-k32c20fdf]
+theo: Looks like a simple trade, doesn’t it?
+
+[theo-kbc85bd7e]
+theo: Remember:
+
+[theo-k2ab91177]
+theo: Move for your opponent. I will show you the best answer.
+
+[theo-k30d36705]
+theo: I am checking this carefully. One moment …
+
+[theo-k45bf4ca5]
+theo: Well spotted! Your move from the game was fine. The puzzle is gone now.
+
+[theo-kc76a93c0]
+theo: I cannot check this right now. Please try again later.
+
+[theo-k5bdc9772]
+theo: I took another look: that was no mistake at all.
+
+[theo-k2a757d26]
+theo: Game reviewed
+
+[theo-kbe373314]
+theo: Done! Do you know the next move? Just keep playing.
+
+[theo-k17b0ad8a]
+theo: You take the pawn.
+
+[theo-kc691f69b]
+theo: He takes your pawn.
+
+[theo-k7263a32a]
+theo: In the end you have won a pawn.
+
+[theo-k77f4eedf]
+theo: You take the knight.
+
+[theo-k6c99a60a]
+theo: He takes your knight.
+
+[theo-k77eb428f]
+theo: In the end you have won the knight.
+
+[theo-k323dc9e3]
+theo: You take the bishop.
+
+[theo-kff59f636]
+theo: He takes your bishop.
+
+[theo-k1134de33]
+theo: In the end you have won the bishop.
+
+[theo-k2b5927c3]
+theo: You take the rook.
+
+[theo-kc2a2a23e]
+theo: He takes your rook.
+
+[theo-kdea9ceb3]
+theo: In the end you have won the rook.
+
+[theo-k1c026766]
+theo: You take the queen.
+
+[theo-k73c512d9]
+theo: He takes your queen.
+
+[theo-k2b5f6fd6]
+theo: In the end you have won the queen.
+
+[theo-kcd00a516]
+theo: In the end you have won more than you lost.
+
+[theo-k50d44eb2]
+theo: The checkmate is averted.
+
+[theo-kdbba29b1]
+theo: This way you lose nothing.
+
+[theo-k34bf207b]
+theo: You are better off than after the move from your game.
+
+[theo-kb0e8b920]
+theo: On every move, look for check and mate first.
+
+[theo-kfc98f116]
+theo: First look for undefended and attacked pieces.
+
+[theo-kdcf49b29]
+theo: After the recapture, calculate one more move.
+
+[theo-k54ff8e3d]
+theo: Before every move, ask what your opponent is up to.
+
+[theo-kc807f363]
+theo: A move with a threat leaves your opponent little time.
+
+[theo-k0f16b176]
+theo: Before trading, count who has more at the end.
+
+[theo-k5b162b72]
+theo: If nothing is threatened, improve the piece that does the least.
+
+[theo-ke55562c3]
+theo: A pawn close to the last rank is very strong.
+
+[theo-kdb91ef85]
+theo: Check for checks, captures and threats before you move.
 
 [theo-kba0d9208]
 zeigt: In the exercise: #.
@@ -12819,8 +13323,8 @@ fridolin: Your opponent takes back, but you win more than you give.
 [fridolin-kde013c8d]
 fridolin: The piece is undefended. No one can recapture.
 
-[fridolin-k9aaca91a]
-fridolin: Also good – Stockfish agrees.
+[fridolin-k9adc8480]
+fridolin: Fair enough, that seems fine too.
 
 [fridolin-kfdb3c25c]
 fridolin: Checking your move …
@@ -12847,41 +13351,13 @@ fridolin: The knight now watches two central squares.
 zeigt: # brings a piece into play but blocks your d-pawn. Find a better square.
 fridolin: That develops a piece, but it blocks your d-pawn. Find a better square.
 
-[fridolin-kbe992b65]
-zeigt: In your game against # you played #.
-fridolin: In your game you played something else here.
-
 [fridolin-kb333fe91]
 zeigt: # isn’t it. Try again or take a hint?
 fridolin: Not that one. Again, or a hint?
 
-[fridolin-ke4bbb366]
-zeigt: The better move would have been #.
-fridolin: There was a better move.
-
-[fridolin-kec3a25d2]
-zeigt: Done – you worked through all # positions of this mistake type.
+[fridolin-k1f01c5a4]
+zeigt: Your mistakes are done.
 fridolin: Done! You have worked through all positions of this kind.
-
-[fridolin-k3d34700c]
-zeigt: This stops mate by #.
-fridolin: That stops the mate.
-
-[fridolin-kf2b934af]
-zeigt: After #, your opponent could play #.
-fridolin: Your opponent had an answer to that.
-
-[fridolin-k16a2a431]
-zeigt: The path from # to # is now open.
-fridolin: That clears the way for your piece.
-
-[fridolin-k42625b0c]
-zeigt: From # you now control #.
-fridolin: With that you control another square.
-
-[fridolin-k0bcf8550]
-zeigt: After #, # allowed no recapture. Now you avoid that loss on #.
-fridolin: After the move from your game, your opponent could capture for free. That is no longer possible.
 
 [fridolin-k13f7d56b]
 zeigt: # brings a piece into play.
@@ -12890,6 +13366,204 @@ fridolin: That brings a piece into play.
 [fridolin-k7203e2ae]
 zeigt: Compare # and #. How does your opponent reply to each?
 fridolin: Compare the two moves. What does your opponent answer to each?
+
+[fridolin-keae1a888]
+fridolin: Can you give checkmate here?
+
+[fridolin-k139e8369]
+fridolin: What chance do you have here, if I may ask?
+
+[fridolin-kcd124086]
+fridolin: How might you gain a tempo here?
+
+[fridolin-k3c2bd29a]
+fridolin: What is threatening you here, may I ask?
+
+[fridolin-k4b16c6bd]
+fridolin: Is the trade worth it for you, do you think?
+
+[fridolin-kc766196a]
+fridolin: Which of your pieces would you like to place better?
+
+[fridolin-kef80d7f8]
+fridolin: Which of your pawns gets through, would you say?
+
+[fridolin-kd6c8c04d]
+fridolin: Which moves would you consider, if I may ask?
+
+[fridolin-k229a09ca]
+fridolin: Look, you could give check.
+
+[fridolin-k6df1b9f5]
+fridolin: Look, there is something you could capture.
+
+[fridolin-kd276b451]
+fridolin: Shall I show you the solution? We will go through it move by move.
+
+[fridolin-k8555f159]
+fridolin: Count where the king can still escape.
+
+[fridolin-kcadc52ee]
+fridolin: Which of your opponent’s pieces is undefended?
+
+[fridolin-kaac63f1a]
+fridolin: Which of your opponent’s pieces can you attack or capture?
+
+[fridolin-kf3932317]
+fridolin: Which of your pieces is under attack?
+
+[fridolin-k7944bc54]
+fridolin: Which move makes a threat your opponent must answer?
+
+[fridolin-k1ae588c8]
+fridolin: Count how often each side can capture on that square.
+
+[fridolin-k4691ad82]
+fridolin: Look for the best square for each piece.
+
+[fridolin-k58a088fd]
+fridolin: How many moves does your pawn need to reach the last rank?
+
+[fridolin-k48df811e]
+fridolin: But there was a checkmate here.
+
+[fridolin-k1acd9d81]
+fridolin: You take back.
+
+[fridolin-k5170e615]
+fridolin: Your pawn reaches the last rank and promotes.
+
+[fridolin-kb51653af]
+fridolin: You also give check.
+
+[fridolin-ke8947683]
+fridolin: Your piece was under attack anyway.
+
+[fridolin-k9702a95a]
+fridolin: Your piece was under attack. Now it is safe.
+
+[fridolin-k98a03679]
+fridolin: If he does not take back, you keep what you won.
+
+[fridolin-k8fd4e7e7]
+fridolin: And what if he takes back?
+
+[fridolin-k886f80dd]
+fridolin: And what if he takes your piece?
+
+[fridolin-ka77d8dac]
+fridolin: He takes back.
+
+[fridolin-kca11ba88]
+fridolin: Looks like a simple trade, doesn’t it?
+
+[fridolin-k6000bf77]
+fridolin: Remember:
+
+[fridolin-k482a3f94]
+fridolin: Move for your opponent. I will show you the best answer.
+
+[fridolin-k622d139e]
+fridolin: I am checking this carefully. One moment …
+
+[fridolin-kfa488864]
+fridolin: Well spotted! Your move from the game was fine. The puzzle is gone now.
+
+[fridolin-kbb465593]
+fridolin: I cannot check this right now. Please try again later.
+
+[fridolin-k80bf5999]
+fridolin: I took another look: that was no mistake at all.
+
+[fridolin-k68e6cf3f]
+fridolin: Game reviewed
+
+[fridolin-kda8accc5]
+fridolin: Done! Do you know the next move? Just keep playing.
+
+[fridolin-k51fc8a49]
+fridolin: You take the pawn.
+
+[fridolin-kabc095c6]
+fridolin: He takes your pawn.
+
+[fridolin-k2ecc2523]
+fridolin: In the end you have won a pawn.
+
+[fridolin-k6c4420fc]
+fridolin: You take the knight.
+
+[fridolin-kae313043]
+fridolin: He takes your knight.
+
+[fridolin-kac8d6dda]
+fridolin: In the end you have won the knight.
+
+[fridolin-kf90652a0]
+fridolin: You take the bishop.
+
+[fridolin-k34a95487]
+fridolin: He takes your bishop.
+
+[fridolin-k985b1566]
+fridolin: In the end you have won the bishop.
+
+[fridolin-k351fecb4]
+fridolin: You take the rook.
+
+[fridolin-k108c148f]
+fridolin: He takes your rook.
+
+[fridolin-ka321c70e]
+fridolin: In the end you have won the rook.
+
+[fridolin-k7d9f7917]
+fridolin: You take the queen.
+
+[fridolin-k6077090a]
+fridolin: He takes your queen.
+
+[fridolin-ka6070129]
+fridolin: In the end you have won the queen.
+
+[fridolin-kb8dc6aa7]
+fridolin: In the end you have won more than you lost.
+
+[fridolin-kb7760ccb]
+fridolin: The checkmate is averted.
+
+[fridolin-k046e50a6]
+fridolin: This way you lose nothing.
+
+[fridolin-k1cefe8e0]
+fridolin: You are better off than after the move from your game.
+
+[fridolin-kcebd05bd]
+fridolin: On every move, look for check and mate first.
+
+[fridolin-k5eb61009]
+fridolin: First look for undefended and attacked pieces.
+
+[fridolin-kb2c84eb4]
+fridolin: After the recapture, calculate one more move.
+
+[fridolin-kb8cfee7c]
+fridolin: Before every move, ask what your opponent is up to.
+
+[fridolin-kac8d2074]
+fridolin: A move with a threat leaves your opponent little time.
+
+[fridolin-k5387177d]
+fridolin: Before trading, count who has more at the end.
+
+[fridolin-k251ca9b9]
+fridolin: If nothing is threatened, improve the piece that does the least.
+
+[fridolin-k3cdfc75a]
+fridolin: A pawn close to the last rank is very strong.
+
+[fridolin-k099046a4]
+fridolin: Check for checks, captures and threats before you move.
 
 [fridolin-kc5598889]
 zeigt: In the exercise: #.
@@ -14101,8 +14775,8 @@ irina: Your opponent takes back, but you win more than you give.
 [irina-k85429825]
 irina: The piece is undefended. No one can recapture.
 
-[irina-kc6f4a5b2]
-irina: Also good – Stockfish agrees.
+[irina-ka15524e8]
+irina: Fair enough, that seems fine too.
 
 [irina-kdbce9634]
 irina: Checking your move …
@@ -14129,41 +14803,13 @@ irina: The knight now watches two central squares.
 zeigt: # brings a piece into play but blocks your d-pawn. Find a better square.
 irina: That develops a piece, but it blocks your d-pawn. Find a better square.
 
-[irina-k737b8abd]
-zeigt: In your game against # you played #.
-irina: In your game you played something else here.
-
 [irina-kf49868b9]
 zeigt: # isn’t it. Try again or take a hint?
 irina: Not that one. Again, or a hint?
 
-[irina-k0d9c30fe]
-zeigt: The better move would have been #.
-irina: There was a better move.
-
-[irina-k1f102c3a]
-zeigt: Done – you worked through all # positions of this mistake type.
+[irina-keb14552c]
+zeigt: Your mistakes are done.
 irina: Done! You have worked through all positions of this kind.
-
-[irina-kc4fcf654]
-zeigt: This stops mate by #.
-irina: That stops the mate.
-
-[irina-k899af507]
-zeigt: After #, your opponent could play #.
-irina: Your opponent had an answer to that.
-
-[irina-kcc08c2c9]
-zeigt: The path from # to # is now open.
-irina: That clears the way for your piece.
-
-[irina-kb3ff9284]
-zeigt: From # you now control #.
-irina: With that you control another square.
-
-[irina-k66467478]
-zeigt: After #, # allowed no recapture. Now you avoid that loss on #.
-irina: After the move from your game, your opponent could capture for free. That is no longer possible.
 
 [irina-kc41049e3]
 zeigt: # brings a piece into play.
@@ -14172,6 +14818,204 @@ irina: That brings a piece into play.
 [irina-k8bd55e06]
 zeigt: Compare # and #. How does your opponent reply to each?
 irina: Compare the two moves. What does your opponent answer to each?
+
+[irina-k9bf914ac]
+irina: Work it out: can you give checkmate?
+
+[irina-k253a5aa6]
+irina: What can you win here?
+
+[irina-k8c84f370]
+irina: What must he answer? That is how you gain a tempo.
+
+[irina-k3e02f324]
+irina: What does he do if you do nothing? What is the threat?
+
+[irina-kc9dfd3d2]
+irina: Calculate the trade. Is it worth it?
+
+[irina-k1c8ab93f]
+irina: Which piece can do more than it is doing now?
+
+[irina-ke4a92a84]
+irina: Count the moves: which pawn gets through?
+
+[irina-k398b16d0]
+irina: Which two moves would you calculate?
+
+[irina-k9a90ae42]
+irina: Look, you could give check.
+
+[irina-k3e96352d]
+irina: Look, there is something you could capture.
+
+[irina-kda608839]
+irina: Shall I show you the solution? We will go through it move by move.
+
+[irina-k998e4411]
+irina: Count where the king can still escape.
+
+[irina-k0374d0e6]
+irina: Which of your opponent’s pieces is undefended?
+
+[irina-k72a10b12]
+irina: Which of your opponent’s pieces can you attack or capture?
+
+[irina-k594d39ef]
+irina: Which of your pieces is under attack?
+
+[irina-k6595599c]
+irina: Which move makes a threat your opponent must answer?
+
+[irina-k50525180]
+irina: Count how often each side can capture on that square.
+
+[irina-ka5751bfa]
+irina: Look for the best square for each piece.
+
+[irina-kd94ece05]
+irina: How many moves does your pawn need to reach the last rank?
+
+[irina-k6239e686]
+irina: But there was a checkmate here.
+
+[irina-k5ea5d709]
+irina: You take back.
+
+[irina-kf2cf978d]
+irina: Your pawn reaches the last rank and promotes.
+
+[irina-k1f83de07]
+irina: You also give check.
+
+[irina-k84ece4bb]
+irina: Your piece was under attack anyway.
+
+[irina-k961d0ac2]
+irina: Your piece was under attack. Now it is safe.
+
+[irina-k08e10321]
+irina: If he does not take back, you keep what you won.
+
+[irina-kf3badecf]
+irina: And what if he takes back?
+
+[irina-k246faf25]
+irina: And what if he takes your piece?
+
+[irina-kedcd7824]
+irina: He takes back.
+
+[irina-kcff7d200]
+irina: Looks like a simple trade, doesn’t it?
+
+[irina-k16ca586f]
+irina: Remember:
+
+[irina-k2e75f43c]
+irina: Move for your opponent. I will show you the best answer.
+
+[irina-kbd252d56]
+irina: I am checking this carefully. One moment …
+
+[irina-k36a4152c]
+irina: Well spotted! Your move from the game was fine. The puzzle is gone now.
+
+[irina-k6b2b81fb]
+irina: I cannot check this right now. Please try again later.
+
+[irina-k51b092a1]
+irina: I took another look: that was no mistake at all.
+
+[irina-k6e9aae47]
+irina: Game reviewed
+
+[irina-k4fa8213d]
+irina: Done! Do you know the next move? Just keep playing.
+
+[irina-k1fb8cb41]
+irina: You take the pawn.
+
+[irina-kf969bcce]
+irina: He takes your pawn.
+
+[irina-k399bbfbb]
+irina: In the end you have won a pawn.
+
+[irina-k3ac74e64]
+irina: You take the knight.
+
+[irina-k086950db]
+irina: He takes your knight.
+
+[irina-ka09abfd2]
+irina: In the end you have won the knight.
+
+[irina-k265e1918]
+irina: You take the bishop.
+
+[irina-k3f6a3b8f]
+irina: He takes your bishop.
+
+[irina-k069ffe8e]
+irina: In the end you have won the bishop.
+
+[irina-k2f5fbf6c]
+irina: You take the rook.
+
+[irina-k3eef5737]
+irina: He takes your rook.
+
+[irina-kabc4b1f6]
+irina: In the end you have won the rook.
+
+[irina-ka0fa2f7f]
+irina: You take the queen.
+
+[irina-k48bf4342]
+irina: He takes your queen.
+
+[irina-k3b94d6e1]
+irina: In the end you have won the queen.
+
+[irina-k6b398c8f]
+irina: In the end you have won more than you lost.
+
+[irina-k7c7ee9d3]
+irina: The checkmate is averted.
+
+[irina-k9f1574ee]
+irina: This way you lose nothing.
+
+[irina-kcb332778]
+irina: You are better off than after the move from your game.
+
+[irina-ka14524d5]
+irina: On every move, look for check and mate first.
+
+[irina-kb41d0bc1]
+irina: First look for undefended and attacked pieces.
+
+[irina-kc2f1270c]
+irina: After the recapture, calculate one more move.
+
+[irina-kfadece24]
+irina: Before every move, ask what your opponent is up to.
+
+[irina-k7dae29ec]
+irina: A move with a threat leaves your opponent little time.
+
+[irina-k69a000d5]
+irina: Before trading, count who has more at the end.
+
+[irina-k7edd72b1]
+irina: If nothing is threatened, improve the piece that does the least.
+
+[irina-k4ac2bc12]
+irina: A pawn close to the last rank is very strong.
+
+[irina-k2f752b6c]
+irina: Check for checks, captures and threats before you move.
 
 [irina-k7a80e8a1]
 zeigt: In the exercise: #.

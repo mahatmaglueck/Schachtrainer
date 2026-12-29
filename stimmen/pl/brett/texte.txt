@@ -2724,9 +2724,6 @@ fridolin: [dryly] Co odpowie pański przeciwnik na ten ruch?
 [fridolin-k4ad1821e]
 fridolin: [dryly] Które ruchy w ogóle warto tu rozważyć?
 
-[fridolin-k4218d180]
-fridolin: [dryly] Jest Pan w szachu. Jak się Pan wyswobodzi?
-
 [fridolin-kc2bd15ad]
 zeigt: Liczba legalnych ruchów tej bierki wynosi #. Który ruch wybrać?
 fridolin: [dryly] Szukana figura ma kilka ruchów. Który pan wybiera?
@@ -8973,8 +8970,8 @@ gustav: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [gustav-kcdc8edea]
 gustav: Figura nie jest broniona. Nie ma odbicia.
 
-[gustav-ka6a21388]
-gustav: Też dobrze – Stockfish się zgadza.
+[gustav-k2f1f8c2f]
+gustav: No dobrze, to też wygląda w porządku.
 
 [gustav-kf881c70d]
 gustav: Sprawdzam twój ruch …
@@ -9001,41 +8998,13 @@ gustav: Skoczek pilnuje teraz dwóch pól w centrum.
 zeigt: # wprowadza figurę do gry, ale blokuje twojego pionka d. Znajdź lepsze pole.
 gustav: To rozwija figurę, ale blokuje pionka przed hetmanem. Znajdź lepsze pole.
 
-[gustav-ka6cfd46c]
-zeigt: W partii z # zagrałeś #.
-gustav: W swojej partii zagrałeś tu inaczej.
-
 [gustav-k5cefbbdf]
 zeigt: To nie #. Spróbujesz jeszcze raz czy podpowiedź?
 gustav: To nie ten ruch. Jeszcze raz czy podpowiedź?
 
-[gustav-k4ecfc10c]
-zeigt: Lepszy byłby ruch #.
-gustav: Był lepszy ruch.
-
-[gustav-k70c1f000]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[gustav-kc25a1130]
+zeigt: Twoje błędy są przerobione.
 gustav: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
-
-[gustav-kc57c4f6d]
-zeigt: Tak zapobiegasz matowi przez #.
-gustav: Tak zapobiegasz matowi.
-
-[gustav-k42068821]
-zeigt: Na # przeciwnik mógł odpowiedzieć #.
-gustav: Przeciwnik miał na to odpowiedź.
-
-[gustav-k69d7dd92]
-zeigt: Droga z # na # jest teraz wolna.
-gustav: W ten sposób droga dla twojej figury jest wolna.
-
-[gustav-k05b8e1cf]
-zeigt: Z # kontrolujesz teraz #.
-gustav: W ten sposób kontrolujesz kolejne pole.
-
-[gustav-kb14b908e]
-zeigt: Po # nie można było odbić po #. Teraz unikasz tej straty na #.
-gustav: Po ruchu z partii przeciwnik mógł bić za darmo. Teraz to już niemożliwe.
 
 [gustav-kff8b1a68]
 zeigt: # wprowadza bierkę do gry.
@@ -9044,6 +9013,204 @@ gustav: To wprowadza figurę do gry.
 [gustav-k881a1de6]
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 gustav: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
+
+[gustav-kdd5bce72]
+gustav: Spójrz na króla. Czy możesz dać mata?
+
+[gustav-kf6ee3384]
+gustav: Coś leży na szachownicy. Jaką masz szansę?
+
+[gustav-k2aabcb89]
+gustav: Zmuś go do odpowiedzi. Jak zyskać tempo?
+
+[gustav-keb54c138]
+gustav: Przeciwnik coś knuje. Co ci grozi?
+
+[gustav-k782bb664]
+gustav: Wyobraź sobie szachownicę potem. Czy wymiana się opłaca?
+
+[gustav-k0d20da27]
+gustav: Która figura jeszcze naprawdę nie pomaga?
+
+[gustav-k7436d110]
+gustav: Spójrz na swoje piony. Który przejdzie?
+
+[gustav-k084e4ee0]
+gustav: Zacznij od początku. Jakie ruchy warto sprawdzić?
+
+[gustav-k55858835]
+gustav: Zobacz, możesz dać szacha.
+
+[gustav-kb3a963bf]
+gustav: Zobacz, możesz coś zbić.
+
+[gustav-ke09a1524]
+gustav: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
+
+[gustav-k7865bda1]
+gustav: Policz, dokąd król może jeszcze uciec.
+
+[gustav-k7b1fb777]
+gustav: Która figura przeciwnika jest niebroniona?
+
+[gustav-k1f60bf1d]
+gustav: Które figury przeciwnika możesz zaatakować lub zbić?
+
+[gustav-kea72c85e]
+gustav: Która z twoich figur jest atakowana?
+
+[gustav-kf3bbf443]
+gustav: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
+
+[gustav-kfca1a27c]
+gustav: Policz, ile razy każda strona może bić na tym polu.
+
+[gustav-kc4a63c27]
+gustav: Poszukaj najlepszego pola dla każdej figury.
+
+[gustav-k9e88a05b]
+gustav: Ilu ruchów potrzebuje twój pion do ostatniej linii?
+
+[gustav-k37278e98]
+gustav: A tutaj był możliwy mat.
+
+[gustav-kd9923355]
+gustav: Odbijasz.
+
+[gustav-k9db2a11e]
+gustav: Twój pion dochodzi do ostatniej linii i awansuje.
+
+[gustav-k642d817e]
+gustav: Do tego dajesz szacha.
+
+[gustav-kb898b453]
+gustav: Twoja figura i tak była atakowana.
+
+[gustav-k8c26d935]
+gustav: Twoja figura była atakowana. Teraz jest bezpieczna.
+
+[gustav-k0dc96575]
+gustav: Jeśli nie odbije, zachowasz zysk.
+
+[gustav-ka931fbf8]
+gustav: A jeśli odbije?
+
+[gustav-ke95b7178]
+gustav: A jeśli zbije twoją figurę?
+
+[gustav-k029f4715]
+gustav: On odbija.
+
+[gustav-k8c582c18]
+gustav: Wygląda na zwykłą wymianę, prawda?
+
+[gustav-kcffca203]
+gustav: Zapamiętaj:
+
+[gustav-kfc8235c7]
+gustav: Zagraj za przeciwnika. Pokażę ci najlepszą odpowiedź.
+
+[gustav-k2fb159c7]
+gustav: Sprawdzam dokładnie. Chwileczkę…
+
+[gustav-k9bd0c71c]
+gustav: Dobre oko! Twój ruch z partii był dobry. Zadanie zostało usunięte.
+
+[gustav-k550b8dc0]
+gustav: Teraz nie mogę tego sprawdzić. Spróbuj później.
+
+[gustav-k5ee26454]
+gustav: Po ponownym sprawdzeniu: to wcale nie był błąd.
+
+[gustav-k4f3695a2]
+gustav: Partia omówiona
+
+[gustav-k41f4d77c]
+gustav: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[gustav-k0233890f]
+gustav: Zbijasz piona.
+
+[gustav-kd01f67c6]
+gustav: On zbija twojego piona.
+
+[gustav-k5b3890ac]
+gustav: W sumie zyskujesz piona.
+
+[gustav-k48875972]
+gustav: Zbijasz skoczka.
+
+[gustav-ka546217b]
+gustav: On zbija twojego skoczka.
+
+[gustav-k202aacd1]
+gustav: W sumie zyskujesz skoczka.
+
+[gustav-kc1b353c1]
+gustav: Zbijasz gońca.
+
+[gustav-kb8ed66ae]
+gustav: On zbija twojego gońca.
+
+[gustav-k4293f8d4]
+gustav: W sumie zyskujesz gońca.
+
+[gustav-kfb0c380f]
+gustav: Zbijasz wieżę.
+
+[gustav-k8ac64f40]
+gustav: On zbija twoją wieżę.
+
+[gustav-k39061bd8]
+gustav: W sumie zyskujesz wieżę.
+
+[gustav-kb0c0e43a]
+gustav: Zbijasz hetmana.
+
+[gustav-ka8daa65f]
+gustav: On zbija twojego hetmana.
+
+[gustav-kbab56169]
+gustav: W sumie zyskujesz hetmana.
+
+[gustav-k931db02e]
+gustav: W sumie zyskujesz więcej, niż tracisz.
+
+[gustav-k025eef08]
+gustav: Mat jest odparty.
+
+[gustav-k4db38123]
+gustav: Tak nic nie tracisz.
+
+[gustav-kceeb7fe1]
+gustav: Tak stoisz lepiej niż po ruchu z partii.
+
+[gustav-k7c0af3a8]
+gustav: Przy każdym ruchu szukaj najpierw szacha i mata.
+
+[gustav-kf050c26a]
+gustav: Najpierw szukaj figur niebronionych i atakowanych.
+
+[gustav-kf27e4370]
+gustav: Po odbiciu policz jeszcze jeden ruch dalej.
+
+[gustav-k2fd2e658]
+gustav: Przed każdym ruchem pytaj, co planuje przeciwnik.
+
+[gustav-kb230ba60]
+gustav: Ruch z groźbą zostawia przeciwnikowi mało czasu.
+
+[gustav-k653b0f8a]
+gustav: Przed wymianą policz, kto na końcu ma więcej.
+
+[gustav-kc491eecb]
+gustav: Gdy nic nie grozi, popraw figurę, która robi najmniej.
+
+[gustav-ka1168e65]
+gustav: Pion tuż przed ostatnią linią jest bardzo silny.
+
+[gustav-k97bc4097]
+gustav: Przed ruchem sprawdź szachy, bicia i groźby.
 
 [gustav-k9e10ca4e]
 zeigt: W ćwiczeniu: #.
@@ -10258,8 +10425,8 @@ erna: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [erna-kc2260e64]
 erna: Figura nie jest broniona. Nie ma odbicia.
 
-[erna-k3c8d3d22]
-erna: Też dobrze – Stockfish się zgadza.
+[erna-k73078031]
+erna: No dobrze, to też wygląda w porządku.
 
 [erna-kd070c05b]
 erna: Sprawdzam twój ruch …
@@ -10286,41 +10453,13 @@ erna: Skoczek pilnuje teraz dwóch pól w centrum.
 zeigt: # wprowadza figurę do gry, ale blokuje twojego pionka d. Znajdź lepsze pole.
 erna: To rozwija figurę, ale blokuje pionka przed hetmanem. Znajdź lepsze pole.
 
-[erna-k12c9a5e6]
-zeigt: W partii z # zagrałeś #.
-erna: W swojej partii zagrałeś tu inaczej.
-
 [erna-k806ab57d]
 zeigt: To nie #. Spróbujesz jeszcze raz czy podpowiedź?
 erna: To nie ten ruch. Jeszcze raz czy podpowiedź?
 
-[erna-k858170e2]
-zeigt: Lepszy byłby ruch #.
-erna: Był lepszy ruch.
-
-[erna-kb4463c9e]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[erna-k1cad2ca6]
+zeigt: Twoje błędy są przerobione.
 erna: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
-
-[erna-k261e41b7]
-zeigt: Tak zapobiegasz matowi przez #.
-erna: Tak zapobiegasz matowi.
-
-[erna-kaff623af]
-zeigt: Na # przeciwnik mógł odpowiedzieć #.
-erna: Przeciwnik miał na to odpowiedź.
-
-[erna-k09d392fc]
-zeigt: Droga z # na # jest teraz wolna.
-erna: W ten sposób droga dla twojej figury jest wolna.
-
-[erna-k982b9639]
-zeigt: Z # kontrolujesz teraz #.
-erna: W ten sposób kontrolujesz kolejne pole.
-
-[erna-k2d88e538]
-zeigt: Po # nie można było odbić po #. Teraz unikasz tej straty na #.
-erna: Po ruchu z partii przeciwnik mógł bić za darmo. Teraz to już niemożliwe.
 
 [erna-kb7fb8b9e]
 zeigt: # wprowadza bierkę do gry.
@@ -10329,6 +10468,204 @@ erna: To wprowadza figurę do gry.
 [erna-k7b948440]
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 erna: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
+
+[erna-k1457804a]
+erna: Spokojnie. Czy możesz dać mata?
+
+[erna-ka9702b0b]
+erna: No proszę, jaką masz tu szansę?
+
+[erna-k8bce2c76]
+erna: Pomyśl, czym zyskasz tempo?
+
+[erna-k6a8b927d]
+erna: Ostrożnie. Co ci grozi?
+
+[erna-k8c78f977]
+erna: Pomyśl, czy wymiana się opłaca?
+
+[erna-k79f42aab]
+erna: Zobacz, która z twoich figur nie stoi jeszcze dobrze?
+
+[erna-k4cd17ff0]
+erna: Zobacz, który pion przejdzie?
+
+[erna-k49fdbe13]
+erna: Rozejrzyj się spokojnie. Jakie ruchy warto sprawdzić?
+
+[erna-k7b9fd84f]
+erna: Zobacz, możesz dać szacha.
+
+[erna-k5a98082d]
+erna: Zobacz, możesz coś zbić.
+
+[erna-k0203745a]
+erna: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
+
+[erna-kca26ce9b]
+erna: Policz, dokąd król może jeszcze uciec.
+
+[erna-k36ee5a9d]
+erna: Która figura przeciwnika jest niebroniona?
+
+[erna-k801af843]
+erna: Które figury przeciwnika możesz zaatakować lub zbić?
+
+[erna-ka6e28648]
+erna: Która z twoich figur jest atakowana?
+
+[erna-kdbaba2e9]
+erna: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
+
+[erna-k91b3ebba]
+erna: Policz, ile razy każda strona może bić na tym polu.
+
+[erna-k15e94ed1]
+erna: Poszukaj najlepszego pola dla każdej figury.
+
+[erna-k45642db9]
+erna: Ilu ruchów potrzebuje twój pion do ostatniej linii?
+
+[erna-k3b05001e]
+erna: A tutaj był możliwy mat.
+
+[erna-k8638de0f]
+erna: Odbijasz.
+
+[erna-ke0c6f9b8]
+erna: Twój pion dochodzi do ostatniej linii i awansuje.
+
+[erna-kbb38b1c4]
+erna: Do tego dajesz szacha.
+
+[erna-kef7461d5]
+erna: Twoja figura i tak była atakowana.
+
+[erna-k7cf3ed7f]
+erna: Twoja figura była atakowana. Teraz jest bezpieczna.
+
+[erna-kd975e48b]
+erna: Jeśli nie odbije, zachowasz zysk.
+
+[erna-k96454fae]
+erna: A jeśli odbije?
+
+[erna-k3d0f4046]
+erna: A jeśli zbije twoją figurę?
+
+[erna-kf3276673]
+erna: On odbija.
+
+[erna-k2a497a6e]
+erna: Wygląda na zwykłą wymianę, prawda?
+
+[erna-kd9cd738d]
+erna: Zapamiętaj:
+
+[erna-k07533161]
+erna: Zagraj za przeciwnika. Pokażę ci najlepszą odpowiedź.
+
+[erna-k297ca71d]
+erna: Sprawdzam dokładnie. Chwileczkę…
+
+[erna-k16a5d3da]
+erna: Dobre oko! Twój ruch z partii był dobry. Zadanie zostało usunięte.
+
+[erna-ke809e072]
+erna: Teraz nie mogę tego sprawdzić. Spróbuj później.
+
+[erna-kb76084b6]
+erna: Po ponownym sprawdzeniu: to wcale nie był błąd.
+
+[erna-k3d3f9ba4]
+erna: Partia omówiona
+
+[erna-k3a1dabf2]
+erna: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[erna-ke8393d1d]
+erna: Zbijasz piona.
+
+[erna-k18de66ac]
+erna: On zbija twojego piona.
+
+[erna-kabebef26]
+erna: W sumie zyskujesz piona.
+
+[erna-kdf785448]
+erna: Zbijasz skoczka.
+
+[erna-k9d2b72d1]
+erna: On zbija twojego skoczka.
+
+[erna-k476542db]
+erna: W sumie zyskujesz skoczka.
+
+[erna-kdf021c67]
+erna: Zbijasz gońca.
+
+[erna-kcea3dad4]
+erna: On zbija twojego gońca.
+
+[erna-k260b5d0e]
+erna: W sumie zyskujesz gońca.
+
+[erna-ke40f0a79]
+erna: Zbijasz wieżę.
+
+[erna-kf042e56e]
+erna: On zbija twoją wieżę.
+
+[erna-k615413e6]
+erna: W sumie zyskujesz wieżę.
+
+[erna-k3937951c]
+erna: Zbijasz hetmana.
+
+[erna-k37b62769]
+erna: On zbija twojego hetmana.
+
+[erna-k3cff833f]
+erna: W sumie zyskujesz hetmana.
+
+[erna-kb5a88ce0]
+erna: W sumie zyskujesz więcej, niż tracisz.
+
+[erna-k8c56b9ae]
+erna: Mat jest odparty.
+
+[erna-kabaaaf25]
+erna: Tak nic nie tracisz.
+
+[erna-k8d3bf01f]
+erna: Tak stoisz lepiej niż po ruchu z partii.
+
+[erna-k23890dfe]
+erna: Przy każdym ruchu szukaj najpierw szacha i mata.
+
+[erna-k91119004]
+erna: Najpierw szukaj figur niebronionych i atakowanych.
+
+[erna-kfc4f5fea]
+erna: Po odbiciu policz jeszcze jeden ruch dalej.
+
+[erna-kdb2cd18a]
+erna: Przed każdym ruchem pytaj, co planuje przeciwnik.
+
+[erna-kc367cb4a]
+erna: Ruch z groźbą zostawia przeciwnikowi mało czasu.
+
+[erna-k104216bc]
+erna: Przed wymianą policz, kto na końcu ma więcej.
+
+[erna-k89ac2fe1]
+erna: Gdy nic nie grozi, popraw figurę, która robi najmniej.
+
+[erna-kc8d0e583]
+erna: Pion tuż przed ostatnią linią jest bardzo silny.
+
+[erna-ke9cd03c9]
+erna: Przed ruchem sprawdź szachy, bicia i groźby.
 
 [erna-k40eb22b0]
 zeigt: W ćwiczeniu: #.
@@ -11543,8 +11880,8 @@ theo: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [theo-kcde2aec2]
 theo: Figura nie jest broniona. Nie ma odbicia.
 
-[theo-k8fb49d40]
-theo: Też dobrze – Stockfish się zgadza.
+[theo-k3f50ea77]
+theo: No dobrze, to też wygląda w porządku.
 
 [theo-kb2b7a765]
 theo: Sprawdzam twój ruch …
@@ -11571,41 +11908,13 @@ theo: Skoczek pilnuje teraz dwóch pól w centrum.
 zeigt: # wprowadza figurę do gry, ale blokuje twojego pionka d. Znajdź lepsze pole.
 theo: To rozwija figurę, ale blokuje pionka przed hetmanem. Znajdź lepsze pole.
 
-[theo-kfa6efb84]
-zeigt: W partii z # zagrałeś #.
-theo: W swojej partii zagrałeś tu inaczej.
-
 [theo-k0c0515c7]
 zeigt: To nie #. Spróbujesz jeszcze raz czy podpowiedź?
 theo: To nie ten ruch. Jeszcze raz czy podpowiedź?
 
-[theo-k11699a24]
-zeigt: Lepszy byłby ruch #.
-theo: Był lepszy ruch.
-
-[theo-k3032b738]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[theo-kbfdc1068]
+zeigt: Twoje błędy są przerobione.
 theo: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
-
-[theo-k2f094885]
-zeigt: Tak zapobiegasz matowi przez #.
-theo: Tak zapobiegasz matowi.
-
-[theo-k60267159]
-zeigt: Na # przeciwnik mógł odpowiedzieć #.
-theo: Przeciwnik miał na to odpowiedź.
-
-[theo-kb829811a]
-zeigt: Droga z # na # jest teraz wolna.
-theo: W ten sposób droga dla twojej figury jest wolna.
-
-[theo-kb49d9557]
-zeigt: Z # kontrolujesz teraz #.
-theo: W ten sposób kontrolujesz kolejne pole.
-
-[theo-k7f9bca96]
-zeigt: Po # nie można było odbić po #. Teraz unikasz tej straty na #.
-theo: Po ruchu z partii przeciwnik mógł bić za darmo. Teraz to już niemożliwe.
 
 [theo-k834232f0]
 zeigt: # wprowadza bierkę do gry.
@@ -11614,6 +11923,201 @@ theo: To wprowadza figurę do gry.
 [theo-k90e86e9e]
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 theo: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
+
+[theo-kd93cc1cc]
+theo: Czy możesz dać mata?
+
+[theo-k1219cb97]
+theo: Jaką masz tu szansę?
+
+[theo-k18e83c08]
+theo: Jak zyskać tempo?
+
+[theo-k75bcdbd8]
+theo: Czy wymiana się opłaca?
+
+[theo-kbb676239]
+theo: Która figura nie stoi jeszcze dobrze?
+
+[theo-kd13c2851]
+theo: Który pion przejdzie?
+
+[theo-k93c71175]
+theo: Jakie ruchy warto sprawdzić?
+
+[theo-k10870f7d]
+theo: Zobacz, możesz dać szacha.
+
+[theo-k61e2bd57]
+theo: Zobacz, możesz coś zbić.
+
+[theo-kaeb5e58c]
+theo: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
+
+[theo-kc627d799]
+theo: Policz, dokąd król może jeszcze uciec.
+
+[theo-k062b5ebf]
+theo: Która figura przeciwnika jest niebroniona?
+
+[theo-ke6286fa5]
+theo: Które figury przeciwnika możesz zaatakować lub zbić?
+
+[theo-k17367c76]
+theo: Która z twoich figur jest atakowana?
+
+[theo-kbb5c957b]
+theo: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
+
+[theo-k1c4e7be4]
+theo: Policz, ile razy każda strona może bić na tym polu.
+
+[theo-k82ea542f]
+theo: Poszukaj najlepszego pola dla każdej figury.
+
+[theo-kf0a5f4b3]
+theo: Ilu ruchów potrzebuje twój pion do ostatniej linii?
+
+[theo-k97747490]
+theo: A tutaj był możliwy mat.
+
+[theo-k8a3a1ced]
+theo: Odbijasz.
+
+[theo-ka8a6f6c6]
+theo: Twój pion dochodzi do ostatniej linii i awansuje.
+
+[theo-k7f1520c6]
+theo: Do tego dajesz szacha.
+
+[theo-kf2f540bb]
+theo: Twoja figura i tak była atakowana.
+
+[theo-k0cfb80dd]
+theo: Twoja figura była atakowana. Teraz jest bezpieczna.
+
+[theo-ka342a9ed]
+theo: Jeśli nie odbije, zachowasz zysk.
+
+[theo-k47518fd0]
+theo: A jeśli odbije?
+
+[theo-k54c67010]
+theo: A jeśli zbije twoją figurę?
+
+[theo-k862faf8d]
+theo: On odbija.
+
+[theo-k030d6a40]
+theo: Wygląda na zwykłą wymianę, prawda?
+
+[theo-kae6fb3fb]
+theo: Zapamiętaj:
+
+[theo-k6ef6e17f]
+theo: Zagraj za przeciwnika. Pokażę ci najlepszą odpowiedź.
+
+[theo-kca6ea2af]
+theo: Sprawdzam dokładnie. Chwileczkę…
+
+[theo-k77adb9a4]
+theo: Dobre oko! Twój ruch z partii był dobry. Zadanie zostało usunięte.
+
+[theo-k3bf9ed38]
+theo: Teraz nie mogę tego sprawdzić. Spróbuj później.
+
+[theo-kf2056fdc]
+theo: Po ponownym sprawdzeniu: to wcale nie był błąd.
+
+[theo-k3e97e55a]
+theo: Partia omówiona
+
+[theo-k73287e34]
+theo: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[theo-k0f5b1347]
+theo: Zbijasz piona.
+
+[theo-k5cf5b28e]
+theo: On zbija twojego piona.
+
+[theo-k8800c474]
+theo: W sumie zyskujesz piona.
+
+[theo-k8791f81a]
+theo: Zbijasz skoczka.
+
+[theo-k16c81273]
+theo: On zbija twojego skoczka.
+
+[theo-k594da949]
+theo: W sumie zyskujesz skoczka.
+
+[theo-ka3607189]
+theo: Zbijasz gońca.
+
+[theo-k2cb7f926]
+theo: On zbija twojego gońca.
+
+[theo-k480c166c]
+theo: W sumie zyskujesz gońca.
+
+[theo-k0eb4d787]
+theo: Zbijasz wieżę.
+
+[theo-kcab19fa8]
+theo: On zbija twoją wieżę.
+
+[theo-k7ab455a0]
+theo: W sumie zyskujesz wieżę.
+
+[theo-kda1426b2]
+theo: Zbijasz hetmana.
+
+[theo-k3d728cc7]
+theo: On zbija twojego hetmana.
+
+[theo-k99da3fd1]
+theo: W sumie zyskujesz hetmana.
+
+[theo-kbabf0b16]
+theo: W sumie zyskujesz więcej, niż tracisz.
+
+[theo-k2762d2a0]
+theo: Mat jest odparty.
+
+[theo-kd3d0705b]
+theo: Tak nic nie tracisz.
+
+[theo-ke386ce69]
+theo: Tak stoisz lepiej niż po ruchu z partii.
+
+[theo-k22d03870]
+theo: Przy każdym ruchu szukaj najpierw szacha i mata.
+
+[theo-k45c8a372]
+theo: Najpierw szukaj figur niebronionych i atakowanych.
+
+[theo-k4e5c00a8]
+theo: Po odbiciu policz jeszcze jeden ruch dalej.
+
+[theo-kf1a97b70]
+theo: Przed każdym ruchem pytaj, co planuje przeciwnik.
+
+[theo-keeca7f28]
+theo: Ruch z groźbą zostawia przeciwnikowi mało czasu.
+
+[theo-k32fb0162]
+theo: Przed wymianą policz, kto na końcu ma więcej.
+
+[theo-k20e77c53]
+theo: Gdy nic nie grozi, popraw figurę, która robi najmniej.
+
+[theo-k20c2b6cd]
+theo: Pion tuż przed ostatnią linią jest bardzo silny.
+
+[theo-k95b4695f]
+theo: Przed ruchem sprawdź szachy, bicia i groźby.
 
 [theo-ka24b7ae6]
 zeigt: W ćwiczeniu: #.
@@ -12828,8 +13332,8 @@ fridolin: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [fridolin-kb6526d9f]
 fridolin: Figura nie jest broniona. Nie ma odbicia.
 
-[fridolin-keb2a952f]
-fridolin: Też dobrze – Stockfish się zgadza.
+[fridolin-ke26d5704]
+fridolin: No dobrze, to też wygląda w porządku.
 
 [fridolin-k692e6aaa]
 fridolin: Sprawdzam twój ruch …
@@ -12856,41 +13360,13 @@ fridolin: Skoczek pilnuje teraz dwóch pól w centrum.
 zeigt: # wprowadza figurę do gry, ale blokuje twojego pionka d. Znajdź lepsze pole.
 fridolin: To rozwija figurę, ale blokuje pionka przed hetmanem. Znajdź lepsze pole.
 
-[fridolin-kd66b506b]
-zeigt: W partii z # zagrałeś #.
-fridolin: W swojej partii zagrałeś tu inaczej.
-
 [fridolin-k52335654]
 zeigt: To nie #. Spróbujesz jeszcze raz czy podpowiedź?
 fridolin: To nie ten ruch. Jeszcze raz czy podpowiedź?
 
-[fridolin-k3852be39]
-zeigt: Lepszy byłby ruch #.
-fridolin: Był lepszy ruch.
-
-[fridolin-k054e98bb]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[fridolin-k6d680ce7]
+zeigt: Twoje błędy są przerobione.
 fridolin: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
-
-[fridolin-k5cf1ddc4]
-zeigt: Tak zapobiegasz matowi przez #.
-fridolin: Tak zapobiegasz matowi.
-
-[fridolin-kd43d066c]
-zeigt: Na # przeciwnik mógł odpowiedzieć #.
-fridolin: Przeciwnik miał na to odpowiedź.
-
-[fridolin-kf72e0b35]
-zeigt: Droga z # na # jest teraz wolna.
-fridolin: W ten sposób droga dla twojej figury jest wolna.
-
-[fridolin-k4bd07216]
-zeigt: Z # kontrolujesz teraz #.
-fridolin: W ten sposób kontrolujesz kolejne pole.
-
-[fridolin-kba6115ff]
-zeigt: Po # nie można było odbić po #. Teraz unikasz tej straty na #.
-fridolin: Po ruchu z partii przeciwnik mógł bić za darmo. Teraz to już niemożliwe.
 
 [fridolin-k31380981]
 zeigt: # wprowadza bierkę do gry.
@@ -12899,6 +13375,204 @@ fridolin: To wprowadza figurę do gry.
 [fridolin-k39c99c3f]
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 fridolin: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
+
+[fridolin-k309d5055]
+fridolin: Czy można tu dać mata?
+
+[fridolin-k7b64cb96]
+fridolin: Jaka jest tu szansa, jeśli wolno spytać?
+
+[fridolin-kcf97577a]
+fridolin: Jak można tu zyskać tempo?
+
+[fridolin-k4fdfb63e]
+fridolin: Co tu grozi, jeśli wolno spytać?
+
+[fridolin-k91412ef9]
+fridolin: Czy ta wymiana jest korzystna?
+
+[fridolin-ked017d52]
+fridolin: Którą figurę można ustawić lepiej?
+
+[fridolin-kfa95e38d]
+fridolin: Który z pionów przejdzie?
+
+[fridolin-k54b7577b]
+fridolin: Jakie ruchy warto tu sprawdzić?
+
+[fridolin-k530a87b6]
+fridolin: Zobacz, możesz dać szacha.
+
+[fridolin-kffa51fa6]
+fridolin: Zobacz, możesz coś zbić.
+
+[fridolin-k76608c8d]
+fridolin: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
+
+[fridolin-k4e55aea8]
+fridolin: Policz, dokąd król może jeszcze uciec.
+
+[fridolin-kb370aa8a]
+fridolin: Która figura przeciwnika jest niebroniona?
+
+[fridolin-kf63c8ebe]
+fridolin: Które figury przeciwnika możesz zaatakować lub zbić?
+
+[fridolin-kd59fd90b]
+fridolin: Która z twoich figur jest atakowana?
+
+[fridolin-k2fefa682]
+fridolin: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
+
+[fridolin-k6e2f4cc3]
+fridolin: Policz, ile razy każda strona może bić na tym polu.
+
+[fridolin-k3bdb0a06]
+fridolin: Poszukaj najlepszego pola dla każdej figury.
+
+[fridolin-kfc90d47a]
+fridolin: Ilu ruchów potrzebuje twój pion do ostatniej linii?
+
+[fridolin-k4300b45b]
+fridolin: A tutaj był możliwy mat.
+
+[fridolin-kf4ce1b1c]
+fridolin: Odbijasz.
+
+[fridolin-kbb50ce0d]
+fridolin: Twój pion dochodzi do ostatniej linii i awansuje.
+
+[fridolin-k23230815]
+fridolin: Do tego dajesz szacha.
+
+[fridolin-k642e5b4e]
+fridolin: Twoja figura i tak była atakowana.
+
+[fridolin-kc7548ede]
+fridolin: Twoja figura była atakowana. Teraz jest bezpieczna.
+
+[fridolin-k8c6e0ee2]
+fridolin: Jeśli nie odbije, zachowasz zysk.
+
+[fridolin-ked52e883]
+fridolin: A jeśli odbije?
+
+[fridolin-k63c1376f]
+fridolin: A jeśli zbije twoją figurę?
+
+[fridolin-k48718a9e]
+fridolin: On odbija.
+
+[fridolin-kff6b0c6f]
+fridolin: Wygląda na zwykłą wymianę, prawda?
+
+[fridolin-k956a4958]
+fridolin: Zapamiętaj:
+
+[fridolin-kd6e66022]
+fridolin: Zagraj za przeciwnika. Pokażę ci najlepszą odpowiedź.
+
+[fridolin-k15d76f94]
+fridolin: Sprawdzam dokładnie. Chwileczkę…
+
+[fridolin-k223de3ff]
+fridolin: Dobre oko! Twój ruch z partii był dobry. Zadanie zostało usunięte.
+
+[fridolin-kd10b2fcb]
+fridolin: Teraz nie mogę tego sprawdzić. Spróbuj później.
+
+[fridolin-kda88836f]
+fridolin: Po ponownym sprawdzeniu: to wcale nie był błąd.
+
+[fridolin-kfdf487ad]
+fridolin: Partia omówiona
+
+[fridolin-k8ce225d7]
+fridolin: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[fridolin-k9c2f7d84]
+fridolin: Zbijasz piona.
+
+[fridolin-kd1e98bdb]
+fridolin: On zbija twojego piona.
+
+[fridolin-kf2523637]
+fridolin: W sumie zyskujesz piona.
+
+[fridolin-k3625deb9]
+fridolin: Zbijasz skoczka.
+
+[fridolin-kac232286]
+fridolin: On zbija twojego skoczka.
+
+[fridolin-kfac7a6ea]
+fridolin: W sumie zyskujesz skoczka.
+
+[fridolin-k0c91547c]
+fridolin: Zbijasz gońca.
+
+[fridolin-k60b5cdd5]
+fridolin: On zbija twojego gońca.
+
+[fridolin-k29dff5b9]
+fridolin: W sumie zyskujesz gońca.
+
+[fridolin-k2381c1b0]
+fridolin: Zbijasz wieżę.
+
+[fridolin-kb9cc971f]
+fridolin: On zbija twoją wieżę.
+
+[fridolin-k623f0af7]
+fridolin: W sumie zyskujesz wieżę.
+
+[fridolin-kc6370ee1]
+fridolin: Zbijasz hetmana.
+
+[fridolin-kfe9654f6]
+fridolin: On zbija twojego hetmana.
+
+[fridolin-kc9096822]
+fridolin: W sumie zyskujesz hetmana.
+
+[fridolin-k05044b71]
+fridolin: W sumie zyskujesz więcej, niż tracisz.
+
+[fridolin-ka71e7d3d]
+fridolin: Mat jest odparty.
+
+[fridolin-k0b60d464]
+fridolin: Tak nic nie tracisz.
+
+[fridolin-kae4b2758]
+fridolin: Tak stoisz lepiej niż po ruchu z partii.
+
+[fridolin-k222bb181]
+fridolin: Przy każdym ruchu szukaj najpierw szacha i mata.
+
+[fridolin-k21c3d871]
+fridolin: Najpierw szukaj figur niebronionych i atakowanych.
+
+[fridolin-k5c5d519d]
+fridolin: Po odbiciu policz jeszcze jeden ruch dalej.
+
+[fridolin-ke9bc6ff3]
+fridolin: Przed każdym ruchem pytaj, co planuje przeciwnik.
+
+[fridolin-k1ceae015]
+fridolin: Ruch z groźbą zostawia przeciwnikowi mało czasu.
+
+[fridolin-ke222ce9d]
+fridolin: Przed wymianą policz, kto na końcu ma więcej.
+
+[fridolin-k061b8ecc]
+fridolin: Gdy nic nie grozi, popraw figurę, która robi najmniej.
+
+[fridolin-kefde8d90]
+fridolin: Pion tuż przed ostatnią linią jest bardzo silny.
+
+[fridolin-k25b58774]
+fridolin: Przed ruchem sprawdź szachy, bicia i groźby.
 
 [fridolin-k36be6d71]
 zeigt: W ćwiczeniu: #.
@@ -14113,8 +14787,8 @@ irina: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [irina-keabc6f97]
 irina: Figura nie jest broniona. Nie ma odbicia.
 
-[irina-kdfa853a7]
-irina: Też dobrze – Stockfish się zgadza.
+[irina-k2fc2af0c]
+irina: No dobrze, to też wygląda w porządku.
 
 [irina-ka7bb0262]
 irina: Sprawdzam twój ruch …
@@ -14141,41 +14815,13 @@ irina: Skoczek pilnuje teraz dwóch pól w centrum.
 zeigt: # wprowadza figurę do gry, ale blokuje twojego pionka d. Znajdź lepsze pole.
 irina: To rozwija figurę, ale blokuje pionka przed hetmanem. Znajdź lepsze pole.
 
-[irina-kd55abcc3]
-zeigt: W partii z # zagrałeś #.
-irina: W swojej partii zagrałeś tu inaczej.
-
 [irina-kd6a34e9c]
 zeigt: To nie #. Spróbujesz jeszcze raz czy podpowiedź?
 irina: To nie ten ruch. Jeszcze raz czy podpowiedź?
 
-[irina-k7a4c51f1]
-zeigt: Lepszy byłby ruch #.
-irina: Był lepszy ruch.
-
-[irina-k7f58cbd3]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[irina-k34f9bbdf]
+zeigt: Twoje błędy są przerobione.
 irina: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
-
-[irina-k3416179c]
-zeigt: Tak zapobiegasz matowi przez #.
-irina: Tak zapobiegasz matowi.
-
-[irina-kc9f48324]
-zeigt: Na # przeciwnik mógł odpowiedzieć #.
-irina: Przeciwnik miał na to odpowiedź.
-
-[irina-kae8dcf1d]
-zeigt: Droga z # na # jest teraz wolna.
-irina: W ten sposób droga dla twojej figury jest wolna.
-
-[irina-kf023881e]
-zeigt: Z # kontrolujesz teraz #.
-irina: W ten sposób kontrolujesz kolejne pole.
-
-[irina-k0e586a47]
-zeigt: Po # nie można było odbić po #. Teraz unikasz tej straty na #.
-irina: Po ruchu z partii przeciwnik mógł bić za darmo. Teraz to już niemożliwe.
 
 [irina-kfe0808c9]
 zeigt: # wprowadza bierkę do gry.
@@ -14184,6 +14830,204 @@ irina: To wprowadza figurę do gry.
 [irina-k41566e37]
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 irina: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
+
+[irina-kcd5577a1]
+irina: Policz to: czy możesz dać mata?
+
+[irina-k0fbf74e0]
+irina: Co możesz tu wygrać?
+
+[irina-k38015c43]
+irina: Na co musi odpowiedzieć? Tak zyskuje się tempo.
+
+[irina-ke891c08e]
+irina: Co zrobi, jeśli nic nie zrobisz? Co ci grozi?
+
+[irina-k1070089e]
+irina: Policz wymianę. Czy się opłaca?
+
+[irina-k22ff40dc]
+irina: Która figura może więcej, niż teraz robi?
+
+[irina-k84bddd22]
+irina: Policz ruchy: który pion przejdzie?
+
+[irina-k0c2af332]
+irina: Które dwa ruchy warto policzyć?
+
+[irina-k755ef89e]
+irina: Zobacz, możesz dać szacha.
+
+[irina-k17633c3e]
+irina: Zobacz, możesz coś zbić.
+
+[irina-k70ebebb5]
+irina: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
+
+[irina-k024decc0]
+irina: Policz, dokąd król może jeszcze uciec.
+
+[irina-kc9ac1792]
+irina: Która figura przeciwnika jest niebroniona?
+
+[irina-kff309a26]
+irina: Które figury przeciwnika możesz zaatakować lub zbić?
+
+[irina-k0d4380a3]
+irina: Która z twoich figur jest atakowana?
+
+[irina-k181a133a]
+irina: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
+
+[irina-k668c01cb]
+irina: Policz, ile razy każda strona może bić na tym polu.
+
+[irina-k4e000a8e]
+irina: Poszukaj najlepszego pola dla każdej figury.
+
+[irina-k2b5dba52]
+irina: Ilu ruchów potrzebuje twój pion do ostatniej linii?
+
+[irina-kcc4a72d3]
+irina: A tutaj był możliwy mat.
+
+[irina-k833fdd94]
+irina: Odbijasz.
+
+[irina-k1700bb55]
+irina: Twój pion dochodzi do ostatniej linii i awansuje.
+
+[irina-k53c645fd]
+irina: Do tego dajesz szacha.
+
+[irina-kcb9891d6]
+irina: Twoja figura i tak była atakowana.
+
+[irina-k05a70126]
+irina: Twoja figura była atakowana. Teraz jest bezpieczna.
+
+[irina-kd48ad0ba]
+irina: Jeśli nie odbije, zachowasz zysk.
+
+[irina-kaa6c865b]
+irina: A jeśli odbije?
+
+[irina-kac91cbc7]
+irina: A jeśli zbije twoją figurę?
+
+[irina-k6baf7c96]
+irina: On odbija.
+
+[irina-k0c3b4eb7]
+irina: Wygląda na zwykłą wymianę, prawda?
+
+[irina-kc51299f0]
+irina: Zapamiętaj:
+
+[irina-kf7f14a3a]
+irina: Zagraj za przeciwnika. Pokażę ci najlepszą odpowiedź.
+
+[irina-k5b3b017c]
+irina: Sprawdzam dokładnie. Chwileczkę…
+
+[irina-kf7b68847]
+irina: Dobre oko! Twój ruch z partii był dobry. Zadanie zostało usunięte.
+
+[irina-kb588a643]
+irina: Teraz nie mogę tego sprawdzić. Spróbuj później.
+
+[irina-kadede797]
+irina: Po ponownym sprawdzeniu: to wcale nie był błąd.
+
+[irina-k05d85e45]
+irina: Partia omówiona
+
+[irina-keb6c8cef]
+irina: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[irina-kc26290fc]
+irina: Zbijasz piona.
+
+[irina-kb9f2fc23]
+irina: On zbija twojego piona.
+
+[irina-k17f74ebf]
+irina: W sumie zyskujesz piona.
+
+[irina-k35882d41]
+irina: Zbijasz skoczka.
+
+[irina-k4bd6a51e]
+irina: On zbija twojego skoczka.
+
+[irina-kc7d33e02]
+irina: W sumie zyskujesz skoczka.
+
+[irina-k45055724]
+irina: Zbijasz gońca.
+
+[irina-k1d4c94cd]
+irina: On zbija twojego gońca.
+
+[irina-kee748571]
+irina: W sumie zyskujesz gońca.
+
+[irina-kd075e168]
+irina: Zbijasz wieżę.
+
+[irina-ke8f5bc67]
+irina: On zbija twoją wieżę.
+
+[irina-k72d2e0bf]
+irina: W sumie zyskujesz wieżę.
+
+[irina-k2b4ac3b9]
+irina: Zbijasz hetmana.
+
+[irina-k7c66f7be]
+irina: On zbija twojego hetmana.
+
+[irina-k73ea882a]
+irina: W sumie zyskujesz hetmana.
+
+[irina-k58913819]
+irina: W sumie zyskujesz więcej, niż tracisz.
+
+[irina-k0adc81d5]
+irina: Mat jest odparty.
+
+[irina-k677d781c]
+irina: Tak nic nie tracisz.
+
+[irina-k41620b60]
+irina: Tak stoisz lepiej niż po ruchu z partii.
+
+[irina-k58c59789]
+irina: Przy każdym ruchu szukaj najpierw szacha i mata.
+
+[irina-k801c3759]
+irina: Najpierw szukaj figur niebronionych i atakowanych.
+
+[irina-k0daa6eb5]
+irina: Po odbiciu policz jeszcze jeden ruch dalej.
+
+[irina-k7491f1eb]
+irina: Przed każdym ruchem pytaj, co planuje przeciwnik.
+
+[irina-k995f2a7d]
+irina: Ruch z groźbą zostawia przeciwnikowi mało czasu.
+
+[irina-kd7caf5b5]
+irina: Przed wymianą policz, kto na końcu ma więcej.
+
+[irina-k90276054]
+irina: Gdy nic nie grozi, popraw figurę, która robi najmniej.
+
+[irina-k7dbb3a98]
+irina: Pion tuż przed ostatnią linią jest bardzo silny.
+
+[irina-kfe4f605c]
+irina: Przed ruchem sprawdź szachy, bicia i groźby.
 
 [irina-ke39fd549]
 zeigt: W ćwiczeniu: #.
