@@ -8,6 +8,7 @@ const TDL = {
   open: null,
   run: false,
   task: null,
+  due: null, // Gruppen aus „Wiederholen“, die in diesem Durchgang schon dran waren, mit ihrer Restzahl (trainingDue)
   items: new Map(),
   acts: new Map(),
   y: 0,
@@ -19,6 +20,7 @@ const TDL = {
 // Aus „Heute“ gestartet: Der Rückweg am Brett führt wieder hierher (trainingBar).
 function tdRun(go) {
   TDL.run = true;
+  TDL.due = null;
   go();
 }
 
@@ -92,10 +94,10 @@ function tdCard(x) {
 const tdPager = () =>
   `<span class="tdPager" hidden><button type="button" class="btn" data-shelf="-1" aria-label="${esc(T('today.prev'))}">${icon('chevron', 'tdLeft')}</button><button type="button" class="btn" data-shelf="1" aria-label="${esc(T('today.more'))}">${icon('chevron', 'tdRight')}</button></span>`;
 // few: Bis zu drei Karten stehen nebeneinander und müssen nicht gewischt werden.
-// extra: ein Knopf ganz rechts in der Titelzeile, leer: der Satz, wenn die Reihe damit nichts zeigt
-function tdGroup(id, title, items, few, note, extra = '', leer = '') {
+// extra: ein Knopf ganz rechts in der Titelzeile, leer: der Satz, wenn die Reihe damit nichts zeigt, vor: fertiges HTML über den Karten
+function tdGroup(id, title, items, few, note, extra = '', leer = '', vor = '') {
   return items.length || extra
-    ? `<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H" tabindex="-1">${esc(title)}</h3>${note ? `<small>${esc(note)}</small>` : ''}${tdPager()}${extra}</div>${leer ? `<p class="hint">${esc(leer)}</p>` : ''}<ul class="tdShelf${few && items.length < 4 ? ' tdFew' : ''}">${items.map(tdCard).join('')}</ul></section>`
+    ? `<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H" tabindex="-1">${esc(title)}</h3>${note ? `<small>${esc(note)}</small>` : ''}${tdPager()}${extra}</div>${leer ? `<p class="hint">${esc(leer)}</p>` : ''}${vor}<ul class="tdShelf${few && items.length < 4 ? ' tdFew' : ''}">${items.map(tdCard).join('')}</ul></section>`
     : '';
 }
 
@@ -106,7 +108,7 @@ function tdAct(key, c) {
     inner = `${tdArt(c.art)}<span class="tdtx"><b>${esc(tdKurz(c.t))}</b>${c.r ? `<small>${esc(tdKurz(c.r))}</small>` : ''}</span>`;
   return `<li class="tdFix">${c.href ? `<a ${at} href="${esc(c.href)}" target="_top">${inner}</a>` : `<button type="button" ${at}>${inner}</button>`}</li>`;
 }
-/* x: id, who (Gesicht) oder ic, line (wer spricht, lineHTML für einen Knopf), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
+/* x: id, who (Gesicht) oder ic, line (wer spricht), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
 const tdFace = x =>
   x.av
     ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
@@ -117,7 +119,7 @@ const tdFace = x =>
         : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
 function tdRowHTML(x, over) {
   return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${tdFace(x)}
- <div class="tdsay">${x.lineHTML || (x.line ? `<span class="tdWho">${esc(x.line)}</span>` : '')}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${!over && x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
+ <div class="tdsay">${x.line ? `<span class="tdWho">${esc(x.line)}</span>` : ''}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${!over && x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
  <button type="button" class="tdMore" aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}">${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}${(x.mehr || []).map(tdCard).join('')}</ul>`;
 }
 /* ---------- Feed am Handy (Wunsch von René, 26.12.2026): dieselben Karten wie bisher, nur enger, das Neueste oben ---------- */
@@ -219,8 +221,6 @@ function tdRowBind(ul) {
   ul.querySelectorAll('[data-act]').forEach(b => {
     b.onclick = () => TDL.acts.get(b.dataset.act)?.();
   });
-  const wahl = ul.querySelector('#tdcoachname');
-  if (wahl) wahl.onclick = openCoaches;
 }
 
 // Der nächste Schritt, vom Kopfbild oder aus der Reihe „Dein Training“: erst das Training, danach die oberste Karte
@@ -294,7 +294,7 @@ function tdTrain(tasks, first) {
   return {
     id: 'train',
     av: `data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${bild}-${tdMood(tasks, weak)}.jpg),url(${HJ_IMG}${bild}.jpg);--ui-klein:url(${hjKlein(BILD_KLEIN.includes(bild + '-' + tdMood(tasks, weak)) ? bild + '-' + tdMood(tasks, weak) : bild)})"`,
-    lineHTML: tdCoachHTML(tdGuide()),
+    line: tdGuide(),
     tid: 'tdnext',
     t: first.t,
     r: tdTaskMin(first),
@@ -476,13 +476,15 @@ function tdFaellig(tasks) {
     pic: 'gew1',
     t: T('train.repeat'),
     r: T(n === 1 ? 'again.due1' : 'again.due', { n }),
+    n,
+    alle,
     p: alle
       .slice(0, TD_FAELLIG)
       .map(x => tdKurz(x.t))
       .join(' · '),
     acts: alle
       .slice(0, TD_FAELLIG)
-      .map(x => ({ t: x.t, r: x.k || x.r, art: x.art, go: () => tdRun(() => trainingLaunch({ go: x.go })) })),
+      .map(x => ({ t: x.t, r: x.k || x.r, art: x.art, go: () => tdRun(() => trainingDueGo(x)) })),
   };
 }
 
@@ -490,8 +492,7 @@ function tdFaellig(tasks) {
 function tdWaiting(tasks) {
   const out = [],
     R = spLoad(),
-    c = R && spOpp(R.c),
-    stage = stgCur();
+    c = R && spOpp(R.c);
   if (spOk(c) && !tasks.some(t => ['resume', 'game'].includes(t.action) && !t.done))
     out.push({
       id: 'game',
@@ -515,65 +516,64 @@ function tdWaiting(tasks) {
         },
       },
     });
-  if (stage >= 6) {
-    const all = (Array.isArray(MT.list) ? MT.list : []).filter(
-      d => (d.status === 'active' && d.myTurn) || (d.status === 'open' && d.canJoin),
-    );
-    for (const d of all.slice(0, 6)) {
-      const open = d.status === 'open';
-      out.push({
-        id: 'match-' + d.id,
-        art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
-        rang: open ? 4 : 1,
-        at: (d.updated || 0) * 1000,
-        line: open ? T('today.new') : T('mt.yourturn'),
-        t: T(open ? 'today.invite' : 'today.moved', { n: d.oppName || T('mt.open.short') }),
-        r: open ? '' : T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }),
-        p: open ? T('mt.open.joinText') : '',
-        main: T('today.togame'),
-        go: () => {
-          goTab('spielen');
-          mtOpen(d.id);
-        },
-      });
-    }
-    if (all.length > 6)
-      out.push({
-        id: 'matches',
-        art: { ic: 'swords' },
-        ic: 'swords',
-        rang: 1,
-        t: T('today.games', { n: all.length - 6 }),
-        main: T('today.togame'),
-        go: () => {
-          goTab('spielen');
-          oTab('spiel', 'friends');
-        },
-      });
-    const I = SO.inbox,
-      list = (I?.in || []).filter(x => x.res == null),
-      wait = (I?.sent || []).some(x => Object.keys(x.res || {}).length < (x.toNames || []).length);
-    if (I && (list.length || wait || TDL.open === 'inbox')) {
-      const p = list[0],
-        u = p && String(p.moves).split(' ')[0];
-      out.push({
-        id: 'inbox',
-        art: p ? { bild: 'puzzle', ic: 'mail' } : { ic: 'mail' },
-        ic: 'mail',
-        // Eigene verschickte Rätsel sind keine Aufgabe. Wie sie ausgehen, steht hinter der Flamme.
-        done: !p,
-        rang: 1,
-        at: p ? p.ts * 1000 : 0,
-        pic: 'prolog',
-        line: p?.fromName || '',
-        t: T('today.puzzles'),
-        r: list.length ? T('today.open', { n: list.length }) : '',
-        p: p ? p.note : T('today.sent'),
-        s: list.length ? '' : T('today.sent'),
-        body: soInboxHTML(),
-        bind: soInboxBind,
-      });
-    }
+  // Was von Menschen kommt, wartet nicht auf eine Stufe: Es steht vom ersten Tag an hier.
+  const all = (Array.isArray(MT.list) ? MT.list : []).filter(
+    d => (d.status === 'active' && d.myTurn) || (d.status === 'open' && d.canJoin),
+  );
+  for (const d of all.slice(0, 6)) {
+    const open = d.status === 'open';
+    out.push({
+      id: 'match-' + d.id,
+      art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
+      rang: open ? 4 : 1,
+      at: (d.updated || 0) * 1000,
+      line: open ? T('today.new') : T('mt.yourturn'),
+      t: T(open ? 'today.invite' : 'today.moved', { n: d.oppName || T('mt.open.short') }),
+      r: open ? '' : T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }),
+      p: open ? T('mt.open.joinText') : '',
+      main: T('today.togame'),
+      go: () => {
+        goTab('spielen');
+        mtOpen(d.id);
+      },
+    });
+  }
+  if (all.length > 6)
+    out.push({
+      id: 'matches',
+      art: { ic: 'swords' },
+      ic: 'swords',
+      rang: 1,
+      t: T('today.games', { n: all.length - 6 }),
+      main: T('today.togame'),
+      go: () => {
+        goTab('spielen');
+        oTab('spiel', 'friends');
+      },
+    });
+  const I = SO.inbox,
+    list = (I?.in || []).filter(x => x.res == null),
+    wait = (I?.sent || []).some(x => Object.keys(x.res || {}).length < (x.toNames || []).length);
+  if (I && (list.length || wait || TDL.open === 'inbox')) {
+    const p = list[0],
+      u = p && String(p.moves).split(' ')[0];
+    out.push({
+      id: 'inbox',
+      art: p ? { bild: 'puzzle', ic: 'mail' } : { ic: 'mail' },
+      ic: 'mail',
+      // Eigene verschickte Rätsel sind keine Aufgabe. Wie sie ausgehen, steht hinter der Flamme.
+      done: !p,
+      rang: 1,
+      at: p ? p.ts * 1000 : 0,
+      pic: 'prolog',
+      line: p?.fromName || '',
+      t: T('today.puzzles'),
+      r: list.length ? T('today.open', { n: list.length }) : '',
+      p: p ? p.note : T('today.sent'),
+      s: list.length ? '' : T('today.sent'),
+      body: soInboxHTML(),
+      bind: soInboxBind,
+    });
   }
   const id = rvDue().find(k => rvAsks(k) && spOk(spOpp(k)));
   if (id)

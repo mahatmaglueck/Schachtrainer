@@ -176,7 +176,7 @@ function shadowMove(d, play) {
     const sk = Math.max(0, Math.min(20, Math.round((elo - 1500) / 45)));
     return sfMove(fen, sk, 800).then(u => {
       if (u) play(u, `Schatten: spielt auf deiner Stärke (≈ ${elo})`);
-      else think(fen, 800, mv => play(mv, $('trace').textContent));
+      else think(fen, 800, mv => play(mv, TRACE));
     });
   }
   think(fen, Math.min(1500, Math.max(150, (elo - 400) / 1.5)), mv =>
@@ -457,15 +457,18 @@ function charMove() {
       sfMove(fen, c.sf, c.ms).then(u => {
         if (!active()) return;
         if (u) play(u, `${c.n}: Stockfish-Stufe ${c.sf} · ${Math.round(performance.now() - t0)} ms`);
-        else think(fen, c.ms, mv => play(mv, $('trace').textContent));
+        else think(fen, c.ms, mv => play(mv, TRACE));
       });
       return;
     }
-    think(fen, c.ms || Math.min(1500, Math.max(150, (c.elo - 400) / 1.5)), mv => play(mv, $('trace').textContent));
+    think(fen, c.ms || Math.min(1500, Math.max(150, (c.elo - 400) / 1.5)), mv => play(mv, TRACE));
   }
 }
+// Was im Hintergrund geschah, steht nur im Protokoll. Am Brett hat es nichts zu suchen (Wunsch von René, 28.12.2026).
+let TRACE = '';
 function trace(t) {
-  $('trace').textContent = t;
+  TRACE = t;
+  if (t) log('Spiel', t);
 }
 function fallbackMove(fen, why) {
   const g = new Chess(fen),
@@ -486,7 +489,7 @@ function think(fen, ms, cb) {
     cb(mv);
   };
   const to = setTimeout(() => {
-    finish(fallbackMove(fen, 'Zeitüberschreitung'), $('trace').textContent);
+    finish(fallbackMove(fen, 'Zeitüberschreitung'), TRACE);
   }, ms + 3000);
   if (!HAS_ENG) {
     finish(fallbackMove(fen, 'Engine nicht geladen'), 'Computer: Notfallzug (Engine nicht geladen)');
@@ -509,7 +512,7 @@ function think(fen, ms, cb) {
         const r = e.data.r;
         if (!r) {
           const m = fallbackMove(fen, 'kein Ergebnis');
-          finish(m, $('trace').textContent);
+          finish(m, TRACE);
           return;
         }
         finish(r, `Computer: berechnet · Tiefe ${r.depth} · ${r.nodes} Stellungen · ${r.ms} ms`);
@@ -560,7 +563,11 @@ function playTap(n) {
   const p = game.get(n);
   if (p && p.color == side) {
     sel = sel == n ? null : n;
-    if (sel) lotteZug(p.type);
+    if (sel) {
+      lotteZug(p.type);
+      const neu = zhAnsage();
+      if (neu) coachOn() ? coSay(neu) : hjToast(coach().n, neu);
+    }
     draw();
     return;
   }

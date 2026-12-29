@@ -150,6 +150,12 @@ class PageController extends Controller {
 			// Ohne eigenes Bild steht im Profil der Held der Geschichte.
 			$photo = false;
 		}
+		try {
+			$teach = \OCP\Server::get(\OCA\Schachtrainer\Service\Groups::class)->any($this->session->getUser()?->getUID() ?? '');
+		} catch (\Throwable $e) {
+			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Gruppen nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
+			$teach = false;
+		}
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
@@ -175,6 +181,8 @@ class PageController extends Controller {
 			'uid' => $this->session->getUser()?->getUID() ?? '',
 			// Hat dieser Benutzer ein eigenes Profilbild?
 			'photo' => $photo,
+			// Verwaltet er in Nextcloud eine Gruppe? Dann steht im Profil der Zugang zum Dozenten-Bereich.
+			'teach' => $teach,
 			'talk' => $this->session->getUser() !== null && \OCP\Server::get(\OCP\App\IAppManager::class)->isEnabledForUser('spreed', $this->session->getUser()),
 			'webroot' => $this->urls->getWebroot(),
 			'tb' => $tb = \OCA\Schachtrainer\Service\Tablebase::enabled(\OCP\Server::get(\OCP\IAppConfig::class)),

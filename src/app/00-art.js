@@ -144,3 +144,21 @@ const ART = Object.freeze({
   gold74: '#ffe27a',
   white: '#fff',
 });
+
+/* Zugqualität: eine Liste für alle Bretter und Zuglisten. Zeichen → Name der Farbe (--zg-…, hell und dunkel in trainer.html) und
+   wie stark der Zug auf dem Brett gefeiert wird. Züge ohne Zeichen bleiben neutral. */
+const ZGT = Object.freeze({
+  '!!': ['brillant', 3],
+  '!': ['stark', 2],
+  '!?': ['interessant', 1],
+  '?!': ['ungenau', 1],
+  '?': ['fehler', 1],
+  '??': ['patzer', 1],
+});
+// Einstufung der Partieanalyse → Zeichen
+const ZGT_ART = Object.freeze({ great: '!', inacc: '?!', mist: '?', blun: '??', mmate: '??' });
+const zgFarbe = q => `var(--zg-${ZGT[q]?.[0] || 'neutral'})`;
+// Das Zeichen hinter dem Zug, in seiner Farbe. Vorgelesen wird das Wort dazu.
+const zgHtml = q =>
+  ZGT[q] ? ` <b class="zg" aria-hidden="true">${q}</b><span class="vh"> ${esc(T('zg.' + ZGT[q][0]))}</span>` : '';
+const zgStil = q => (ZGT[q] ? ` data-zg="${ZGT[q][0]}"` : '');

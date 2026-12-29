@@ -61,7 +61,7 @@ function sammeln(){
   const w=c.id,say=(k,art,o)=>{const t=t0(k,o);if(t!==k)add(w,art||'talk',t,k)},sie=w==='fridolin'
   for(let i=1;i<8;i++)say('think.q'+i+(sie?'.sie':''),'ask');for(let i=1;i<6;i++)say('think.step'+i,'ask')
   for(const k of ({erna:['think.erna','think.erna.r','think.erna.q','look.erna','finish.erna','lesson.erna'],gustav:['think.gustav','look.gustav','finish.gustav','help.gustav','lesson.gustav'],theo:['think.theo','think.theo2','look.theo','finish.theo','lesson.theo'],
-   fridolin:['think.fridolin','look.fridolin','look.finish','look.miss','look.mated','look.take','help.fridolin','lesson.fridolin','lesson.fridolin.check','lesson.options','lesson.options1'],irina:['think.irina','think.irina.x','look.irina','finish.irina','lesson.irina','lesson.answers','lesson.answers1','lesson.answers0']})[w])say(k,'ask')
+   fridolin:['think.fridolin','look.fridolin','look.finish','look.miss','look.mated','look.take','help.fridolin','lesson.fridolin','lesson.options','lesson.options1'],irina:['think.irina','think.irina.x','look.irina','finish.irina','lesson.irina','lesson.answers','lesson.answers1','lesson.answers0']})[w])say(k,'ask')
   if(w==='gustav')for(const f of 'abcdefgh')say('lesson.file','ask',{file:f})
   for(const k of ['lesson.check','lesson.take','lesson.quiet','lesson.square','tip.mate','tip.mate0','tip.mate1','reply.mate','reply.q','reply.r','reply.b','reply.n','gmv.leave','gmv.talk',...(sie?[]:['audit.missed'])])say(k)
   for(const f of ['white','black'])say('own.find','ask',{c:T('own.'+f)})
@@ -103,23 +103,42 @@ function sammeln(){
   for(const c of COACHES){
    trainingCoach=c;const w=c.id,sie=w==='fridolin',L=(t,k='')=>add(w,'lehre',lehrSie(t),k),plain=t=>{const d=document.createElement('div');d.innerHTML=String(t).replace(/<br>/g,' ');return d.textContent}
    for(const l of DATA.flatMap(d=>d.lines))for(const t of l.ch?.m||[])if(t)L(plain(t),'~zug')
+   // Kurze Zugerklärungen gleichen sich oft bis auf das Feld. Sie bekommen deshalb immer den genauen Wortlaut als Namen.
+   for(const l of DATA.flatMap(d=>d.lines))if(!l.ch)for(let i=0;i<l.uci.length;i++){const t=lehrSie(zugText(l,i));out.push([w,'lehre',t,'~zug',vlGenau(w,t)])}
+   // Anfang und Ende einer Eröffnungslektion
+   for(const k of ['ol.start.see','ol.start.guide','ol.free','lesson.improved','lesson.hint'])L(T(k))
+   for(const t of [P('Angesehen. Als Nächstes probierst du es selbst.','Viewed. Next, try it yourself.'),P('Mit Unterstützung geschafft. Das zählt als Fortschritt.','Completed with support. That counts as progress.'),P('Selbstständig geschafft. Wir wiederholen mit Abstand.','Completed independently. We will review after a break.'),P('Geschafft mit Unterstützung. Für den selbstständigen Nachweis versuche diesen Abschnitt erneut — dein Fortschritt bleibt erhalten.','Completed with support. Try this section again for independent recall — your progress is kept.')])L(t)
    L(P('Schau dir den ersten Zug an: Tippe auf › (nächster Zug).','Look at the first move: tap › (next move).'),'ol.first'+(sie?'.sie':''));L(P('Du spielst Weiß. Zieh den ersten Zug.','You play White. Make the first move.'));L(P('Du spielst Schwarz. Weiß zieht zuerst, dann bist du dran.','You play Black. White moves first, then it is your turn.'))
    for(const e of ENDG)for(const x of ['q','1','2','3'])L(T('end.'+e.id+'.'+x),'~zug')
    for(const k of ['end.misswin','end.missdraw','end.piece','end.show','end.best','learn.promoted','learn.held'])L(t0(k),k)
    for(const t of ['Matt – das ist mehr als Remis!','Matt!','Du bist matt.','Remis – gut verteidigt!','Patt! Der König hatte kein Feld mehr.','Remis – das reicht hier nicht.','Der Bauer ist durch.','Zu viele Züge gebraucht.'])L(t)
-   for(const t of ['Gelöst! Stark.','Das war die Lösung.',T('grade.clue'),T('grade.piece'),T('proof.corrected')])L(t)
+   for(const k of ['glatt','miss','tipp','zu'])L(T('fin.'+w+'.'+k))
+   for(let n=0;n<4;n++)L(T('zh.'+n))
+   L(T('zt.hoch'));L(T('zt.runter'))
    // Lernkarten: Thema, Frage, Erklärung und was dabei zu beachten ist
    for(const s of LP_SKILLS)L(T(s.label))
    for(let i=0;i<22;i++){L(T('lp.ask'+i),'~zug');L(T('lp.why'+i),'~zug');L(T('lp.mind',{t:T('lp.limit'+i)}),'~zug')}
+   // Fragen und Erklärungen zu den weiteren Stellungen. Nennt der Satz ein Feld, wird er ohne das Feld gesprochen.
+   for(let i=0;i<22;i++){for(const k of ['lp.g'+i,'lp.w'+i])if(T(k)!==k&&T(k,{s:'a1'})===T(k,{s:'b2'}))L(T(k),'~zug');L(T('lp.aus',{t:T('lp.limit'+i)}),'~zug')}
+   L(T('lp.ausw'));for(let i=0;i<22;i++)L(T('lp.bsp')+' '+T('lp.ask'+i),'~zug')
+   L(t0('lp.g12'),'@lp.g12='+(sie?'Hier wurde gerade geschlagen. Rechnen Sie zu Ende: Womit schlagen Sie zurück?':'Hier wurde gerade geschlagen. Rechne zu Ende: Womit schlägst du zurück?'))
+   L(t0('lp.g19'),'@lp.g19='+(sie?'Stellen Sie einen Springer so, dass er den Randbauern vor dem König deckt.':'Stell einen Springer so, dass er den Randbauern vor dem König deckt.'))
+   L(t0('lp.w19'),'@lp.w19='+(sie?'Von dort deckt Ihr Springer den Randbauern. Auf dieses Feld zielen viele Angriffe gegen den König.':'Von dort deckt dein Springer den Randbauern. Auf dieses Feld zielen viele Angriffe gegen den König.'))
+   L(t0('lp.g21'),'@lp.g21='+(sie?'Der Bauer will sich umwandeln. Mit welchem Königszug holen Sie ihn noch ein?':'Der Bauer will sich umwandeln. Mit welchem Königszug holst du ihn noch ein?'))
    for(const s of LP_SKILLS)lpIntroduction(LP_SKILLS.indexOf(s)+1).split(' · ').forEach(t=>t&&L(t))
    T('lp.pace').split(' · ').forEach(t=>L(t,/\d/.test(t)?'@lp.pace2=Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.':''))
    for(const k of ['lp.take','lp.isolated','lp.hold','lp.save','lp.central','skill.retry','open.unclear','class.ask','class.rook','class.b5','class.b7','class.check','class.loss','class.count','class.look','learn.pin','learn.hold','learn.trade','learn.take','own.alt','own.check','own.empty','own.unavailable'])L(T(k),'~zug')
    {L(t0('lp.destination').split(' · ').at(-1),sie?'@lp.ziel=Achten Sie auf das Zielfeld.':'@lp.ziel=Achte auf das Zielfeld.')}
    for(const [k,du,Sie] of [['lp.notyet','Das löst die Aufgabe noch nicht.'],['lp.aims','Der Springer wacht jetzt über zwei Zentrumsfelder.'],['lp.blockd','Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.','Damit kommt eine Figur ins Spiel, aber sie versperrt Ihrem D-Bauern den Weg. Suchen Sie ein besseres Feld.'],
-    // Eigene Fehler: der Vergleich mit der Partie. Züge sieht man auf dem Brett, nur der neue wird genannt.
-    ['own.then','In deiner Partie hast du hier anders gezogen.','In Ihrer Partie haben Sie hier anders gezogen.'],['own.wrong','Das ist es noch nicht. Nochmal oder Tipp?'],['own.show','Es gab einen besseren Zug.'],['own.done','Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.'],
-    ['own.prevent','So verhinderst du das Matt.','So verhindern Sie das Matt.'],['own.reply','Darauf hatte der Gegner eine Antwort.'],['own.opens','Damit ist der Weg für deine Figur frei.','Damit ist der Weg für Ihre Figur frei.'],['own.controls','Damit kontrollierst du ein weiteres Feld.','Damit kontrollieren Sie ein weiteres Feld.'],
-    ['own.avoids','Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.'],['open.good.develop','Damit kommt eine Figur ins Spiel.'],['help.theo','Vergleiche beide Züge. Was antwortet dein Gegner jeweils?','Vergleichen Sie beide Züge. Was antwortet Ihr Gegner jeweils?']])L(t0(k),'@'+k+'='+(sie&&Sie||du))
+    // Eigene Fehler
+    ['own.wrong','Das ist es noch nicht. Nochmal oder Tipp?'],['own.done','Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.'],
+    ['open.good.develop','Damit kommt eine Figur ins Spiel.'],['help.theo','Vergleiche beide Züge. Was antwortet dein Gegner jeweils?','Vergleichen Sie beide Züge. Was antwortet Ihr Gegner jeweils?']])L(t0(k),'@'+k+'='+(sie&&Sie||du))
+   // Hilfe in fünf Stufen und Lösungsweg (10c-loesungsweg.js), die Fragen im Ton des Trainers
+   for(const z of ['mate','win','tempo','defend','trade','improve','promote','think'])L(T('goal.'+z+(w==='theo'?'':'.'+w)))
+   for(const k of ['rt.eins','rt.zwei','rt.spaeter','rt.tausch','tipp.check','tipp.take','tipp.loes','acht.mate','acht.frei','acht.win','acht.defend','acht.tempo','acht.trade','acht.improve','acht.promote','weg.miss','weg.back','weg.promo','weg.dazu','weg.was','weg.safe','weg.sonst','weg.wenn','weg.wenn2','weg.er.back','weg.er.tausch','merk.t','probe.start','zwei.run','zwei.weg','zwei.nein','own.gut','ende.t','ol.free'])L(T(k))
+   for(const f of 'pnbrq'){L(T('weg.x.'+f));L(T('weg.er.x.'+f));L(T('weg.end.'+f))}
+   for(const k of ['mat','stop','save','better'])L(T('weg.end.'+k))
+   for(const k of ['mate','win','tief','defend','tempo','trade','improve','promote','think'])L(T('merk.'+k))
    // Endet mit Doppelpunkt, der Zug folgt aus einzelnen Aufnahmen (vlTeile)
    L(t0('own.now'),'@own.now=Jetzt gespielt:');L(T('own.ok'));L(T('tac.st.mate'));L(T('tac.st.check'))
    for(const [p,n] of Object.entries({p:'Der Bauer',n:'Der Springer',b:'Der Läufer',r:'Der Turm',q:'Die Dame',k:'Der König'}))for(const [a,b] of [['cover',' deckt das Feld.'],['att',' greift an.']]){const [x,y]=satz(t0('err.'+a+'.'+p));L(x,'@err.'+a+'.'+p+'='+n+b);if(y)L(y)}
@@ -140,7 +159,7 @@ function sammeln(){
   trainingCoach=mine}
  // Gesprochene Felder: Unterscheiden sich zwei Texte nur darin, würde einer die Aufnahme des anderen abspielen.
  const zug={}
- for(const x of out){const [w,,t,k]=x;if(k!=='~zug'&&k!=='~name'||(zug[vlKey(w,t)]??=t)===t)continue;if(!fremd)throw Error('Nur im Feld verschieden, bitte einen anders formulieren: '+t);x[4]=vlGenau(w,t)}
+ for(const x of out){const [w,,t,k,id]=x;if(id||k!=='~zug'&&k!=='~name'||(zug[vlKey(w,t)]??=t)===t)continue;if(!fremd)throw Error('Nur im Feld verschieden, bitte einen anders formulieren: '+t);x[4]=vlGenau(w,t)}
  const seen=new Set
  return out.map(([w,a,t,k,id])=>[id||vlKey(w,t),w,a,id?t:vlNorm(t),t,k]).filter(x=>!seen.has(x[0])&&seen.add(x[0]))
 }

@@ -374,7 +374,14 @@ function hjProBoard() {
   const R = () => {
     const h = HJP.g.history({ verbose: true }),
       l = h[h.length - 1];
-    cgRender(el, { fen: HJP.g.fen(), flip: false, last: l ? [l.from, l.to] : null, sel: HJP.sel, onTap: tap });
+    cgRender(el, {
+      punkte: true,
+      fen: HJP.g.fen(),
+      flip: false,
+      last: l ? [l.from, l.to] : null,
+      sel: HJP.sel,
+      onTap: tap,
+    });
   };
   const say = (t, mood) => {
     $('hjpsay').classList.remove('hide');

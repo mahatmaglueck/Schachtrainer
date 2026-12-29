@@ -39,10 +39,22 @@ function tap(n, B) {
     draw();
     return;
   }
+  // Ein Tipp auf ein Feld, auf das die Figur nicht kann, wählt sie nur ab.
+  if (
+    sel + n != mv.slice(0, 4) &&
+    HAS_CHESS &&
+    !new Chess(lineFullFen(line, ply)).moves({ square: sel, verbose: true }).some(m => m.to == n)
+  ) {
+    sel = null;
+    draw();
+    return;
+  }
+  const frei = olActive()?.frei;
   if (sel + n == mv.slice(0, 4)) {
     if (olActive()) OTRAIN.solved.add(ply);
     boardClear();
     ply++;
+    if (frei) olFreiGut(OTRAIN);
     drillGut();
     msg('Richtig: ' + de(line.san[ply - 1]), 'ok');
     draw();
@@ -56,6 +68,12 @@ function tap(n, B) {
       })(reqId),
       550,
     );
+  } else if (frei) {
+    olFreiFalsch(OTRAIN, sel, n);
+    errSq = n;
+    sel = null;
+    draw();
+    boardNo($('board'), n);
   } else {
     errs++;
     if (olActive()) OTRAIN.mistakes[ply] = (OTRAIN.mistakes[ply] || 0) + 1;
@@ -106,9 +124,9 @@ function pgnLine(l, dt) {
   let mv = '';
   l.san.forEach((s, i) => {
     if (i % 2 == 0) mv += i / 2 + 1 + '. ';
-    else if (l.ch) mv += Math.floor(i / 2) + 1 + '... ';
+    else mv += Math.floor(i / 2) + 1 + '... ';
     mv += s + ' ';
-    if (l.ch) mv += '{' + shapes(l, i) + ' ' + c(l.ch.m[i]) + '} ';
+    mv += '{' + (shapes(l, i) + ' ' + c(zugText(l, i))).trim() + '} ';
   });
   const wn = l.vs ? l.vs[0] : 'Weiß',
     bn = l.vs ? l.vs[1] : l.name;
@@ -124,7 +142,7 @@ function today() {
   return t.getFullYear() + '.' + String(t.getMonth() + 1).padStart(2, '0') + '.' + String(t.getDate()).padStart(2, '0');
 }
 // Ohne eigene Seite: „PGN kopieren“ ist ein Kreis am Brett (ksEroeffnung), die Lichess-Studie steht bei „Deine Eröffnungen“ (lwPage).
-async function pgnKopie(text, wort) {
+async function pgnKopie(text, wort, sag = t => hjToast(t, '', true)) {
   let ok = true;
   try {
     await navigator.clipboard.writeText(text);
@@ -136,7 +154,7 @@ async function pgnKopie(text, wort) {
     ok = document.execCommand('copy');
     t.remove();
   }
-  hjToast(ok ? wort : T('bg.nocopy'), '', true);
+  sag(ok ? wort : T('bg.nocopy'));
 }
 const pgnStudie = () =>
   pgnKopie(REP.map(r => pgnLine(r.line, today())).join('\n'), trRaw('Kopiert ✓ – jetzt in Lichess einfügen'));

@@ -44,6 +44,21 @@ const chpRow = r =>
   `<div class="trow pfrow"><span class="tgh"><b>${esc(r.real)}</b><small>${esc(r.rating)}</small></span><button type="button" class="btn" data-chp="${r.chp.id}" aria-label="${esc(T('pr.title') + ': ' + r.real)}">${esc(T('pr.title'))}</button></div>`;
 const chpBind = el => el.querySelectorAll('[data-chp]').forEach(b => (b.onclick = () => cpOpen('wc:' + b.dataset.chp)));
 
+/* Alle Weltmeister als Kacheln, der jüngste zuerst. Wer kein Bild hat, bekommt die Krone. */
+function chpPage(back = trFrom()) {
+  const w = hjPage('chpW', esc(T('chp.title')), '<ul class="tdShelf tdAll"></ul>', null, back),
+    paint = () => {
+      const L = [...CHP.list].sort((a, b) => b.y - a.y);
+      w.querySelector('.tdAll').innerHTML = L.map(c =>
+        tdCard({ id: 'chp-' + c.id, art: wcArt(c.id), t: c.n, r: String(c.y) }),
+      ).join('');
+      w.querySelectorAll('[data-td]').forEach(b => (b.onclick = () => cpOpen('wc:' + b.dataset.td.slice(4))));
+    };
+  paint();
+  chpFresh(() => w.isConnected && paint());
+  return w;
+}
+
 /* Hintergrund im Profil: erst der Held der Geschichte, später die Welt des Weltmeisters. Bilder: inhalte/weltmeister/ */
 const chpScene = id => (id && BILD_WM.includes(id) ? 'wm-' + id : 'bru1');
 /* Kachel im Profil, sie führt zum Weltmeister. Bis zur zwanzigsten Partie steht da, wie viele noch fehlen. */

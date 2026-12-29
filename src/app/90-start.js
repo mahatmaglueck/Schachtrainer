@@ -3,10 +3,7 @@
   if (b && window.__SERVER) {
     b.classList.remove('hide');
     b.onclick = () => {
-      soShareOpen().catch(e => {
-        stErr(e);
-        rnError();
-      });
+      soShareOpen();
     };
   }
 }
@@ -33,11 +30,7 @@ function setView0(v) {
   }
   if (view === 'taktik' && v !== 'taktik' && TC.p?.lp) {
     tacVClear();
-    TC.request++;
-    TC.busy = false;
-    TC.p = null;
-    TC.state = 'idle';
-    TC.done = false;
+    tacLeer();
     lpFreeRound = null;
   }
   if (view === 'training' && v !== 'training') bellPractice = null;

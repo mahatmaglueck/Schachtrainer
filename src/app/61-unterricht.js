@@ -85,19 +85,19 @@ function lessonRule() {
   return (start + i) % 22;
 }
 function lessonStart(p) {
-  TC.state = 'idle';
   TC.mt = null;
-  TC.p = null;
+  tacLeer();
   soPlay({ ...p, review: 1, themes_de: [lessonTitle(p)] });
 }
 function lessonTitle(p) {
   const c = p.lp;
   if (c.privateCard && c.title) return c.title;
   if (c.capture) return T('class.capture');
-  if (c.free) return T('class.example') + ' · ' + T(LP_SKILLS[c.id - 1].label);
+  // Themen mit Leiter nennen die Zugzahl, das Wort „Beispiel“ weicht dafür (59b-zugtiefe.js).
+  if (c.free) return (lpTiefe(c.id, c.key) && ztZeigen() ? '' : T('class.example') + ' · ') + lpTitel(c);
   if (c.probe) return T('lp.probe') + ' · ' + c.number;
   if (c.rule != null && !c.pace) return T('lp.rule' + c.rule);
-  return (c.pace ? T('lp.rush') + ' · ' : '') + T(LP_SKILLS[c.id - 1].label);
+  return (c.pace ? T('lp.rush') + ' · ' : '') + lpTitel(c);
 }
 // Dieselbe Auswahl für Vorschau und Start: zuerst eine noch unbekannte Stellung.
 function lessonPick(id) {
@@ -191,6 +191,7 @@ function lessonCapture(index = 0, review = null) {
 function lessonNextLabel(c) {
   if (c.travel) return T('train.back');
   if (c.number < c.total) return T('class.again');
+  if (TDL.run) return trainingEnd().t;
   return T(c.mixed ? 'open.tile' : 'train.back');
 }
 function lessonTry(u, m, g, c) {

@@ -57,36 +57,12 @@ function vlButton(k) {
       ? `<p class="hint">${esc(T('voice.wait'))}</p>`
       : '';
 }
-/* Beim Vorlesen tippt niemand. Damit das Display nicht dunkel wird, bleibt es an, solange eine Szene läuft (Wunsch von René, 27.12.2026).
-   Bei Pause, am Ende und beim Verlassen der Szene gilt wieder die Einstellung des Geräts. Zwischen zwei Absätzen steht der Ton kurz, das zählt nicht.
-   Verlässt man die Seite, gibt der Browser die Sperre selbst zurück. */
-const vlLaeuft = () => !!VL.k && (!VL.au.paused || VL.au.ended) && !document.hidden;
-async function vlWach() {
-  if (!navigator.wakeLock || VL.wacht || !!VL.wach === vlLaeuft()) return;
-  VL.wacht = true;
-  try {
-    const alt = VL.wach;
-    VL.wach = null;
-    if (alt) await alt.release();
-    else {
-      const neu = (VL.wach = await navigator.wakeLock.request('screen'));
-      neu.addEventListener('release', () => {
-        if (VL.wach === neu) VL.wach = null;
-      });
-    }
-  } catch {
-    // Etwa im Energiesparmodus. Vorgelesen wird trotzdem, der nächste Absatz versucht es wieder.
-    VL.wacht = false;
-    return;
-  }
-  VL.wacht = false;
-  // Inzwischen kann jemand auf Pause getippt haben.
-  vlWach();
-}
-document.addEventListener('visibilitychange', vlWach);
+// Beim Vorlesen tippt niemand, das Display bleibt an (00c-wach.js). Zwischen zwei Absätzen steht der Ton kurz, das zählt nicht.
+const vlLaeuft = () => !!VL.k && (!VL.au.paused || VL.au.ended);
+WACH.gruende.vorlesen = vlLaeuft;
 const vlSeen = k => [...document.querySelectorAll(`[data-vlplay="${k}"]`)].find(b => b.getClientRects().length);
 function vlPaint() {
-  vlWach();
+  wachJetzt();
   document.querySelectorAll('[data-vlplay]').forEach(b => {
     const mine = VL.k === b.dataset.vlplay,
       on = mine && !VL.au.paused,
@@ -159,12 +135,10 @@ function vlInit() {
     if (VL.k ? !vlSeen(VL.k) : VL.say && !vlTalking()) vlStop();
   };
 }
+const VLB_BLASEN = '#openingLesson [data-voice],#otext [data-voice],#cobub[data-voice],';
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
 const vlTalking = () =>
-  view === 'spiel' ||
-  [...document.querySelectorAll('#otext [data-voice],#cobub[data-voice],' + VLB_CARD)].some(
-    e => e.getClientRects().length,
-  );
+  view === 'spiel' || [...document.querySelectorAll(VLB_BLASEN + VLB_CARD)].some(e => e.getClientRects().length);
 function vlTap(b) {
   const k = b.dataset.vlplay;
   vlInit();
@@ -480,7 +454,9 @@ const VLB_CARD = '#zen .zcard[data-voice]';
 function vlRead(el) {
   let L = el.matches('q')
     ? [el]
-    : [...el.querySelectorAll(el.matches('.zcard') ? '.zk,.zlehr,.zfolge,.zbt,.zw:not(.hide)' : VLB_TEXT)];
+    : [...el.querySelectorAll(el.matches('.zcard') ? '.zk,.zlehr,.zfolge,.zbt,.zw:not(.hide)' : VLB_TEXT)].filter(
+        x => !x.matches('[data-still]'),
+      );
   if (!L.length && el.matches('.zcard')) L = [$('ztext')];
   return L.map(x => {
     // Von der Lösung nur den ersten Zug: „Besser war: 23. Sf6+.“
@@ -501,15 +477,26 @@ function vlRead(el) {
 }
 function vlBoard() {
   const now = {},
+    neu = {},
+    satz = {},
     on = vlCoachOn() && !VL.k;
-  for (const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice],' + VLB_CARD)) {
+  for (const el of document.querySelectorAll(VLB_BLASEN + VLB_CARD)) {
     if (!el.getClientRects().length) continue;
-    const role = el.matches('.cobub,.zcard') ? 'coach' : 'foe',
+    // Die Eröffnungslektion hat zwei Blasen desselben Trainers: Anfang und Ende stehen oben, der Zug darunter.
+    const role = el.id === 'olBlase' ? 'lektion' : el.matches('.cobub,.zcard') ? 'coach' : 'foe',
       who = vlWho(el.dataset.voice),
       t = vlRead(el);
     now[role] = who + '|' + t;
-    if (!on || !t || now[role] === VLB.seen[role]) continue;
-    const ids = vlFind(who, t);
+    satz[role] = () => vlFind(who, t);
+    neu[role] = on && !!t && now[role] !== VLB.seen[role];
+  }
+  if (neu.foe) sagen('foe', satz.foe());
+  // Zum Anfang gehört der erste Satz darunter, das Schlusswort kommt nach dem letzten Zug. Eine Blase redet nach der anderen.
+  const ende = olActive()?.done,
+    zug = neu.coach || (neu.lektion && !ende && satz.coach) ? satz.coach() : [],
+    lektion = neu.lektion ? satz.lektion() : [];
+  sagen('coach', ende ? [...zug, ...lektion] : [...lektion, ...zug]);
+  function sagen(role, ids) {
     if (ids.length) vlSpeak(ids, role);
   }
   VLB.seen = now;
@@ -523,7 +510,7 @@ function vlBoard() {
         vlBoard();
       });
   });
-  for (const el of [$('otext'), $('cobub'), document.querySelector('#zen .zcard')])
+  for (const el of [$('otext'), $('cobub'), $('openingLesson'), document.querySelector('#zen .zcard')])
     watch.observe(el, {
       childList: true,
       subtree: true,

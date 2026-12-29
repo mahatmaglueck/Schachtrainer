@@ -242,6 +242,7 @@ async function tvQuick(pgn, my) {
         best: a.best,
         mine: uci[i],
         reply: b.best || null,
+        ...(a.pv?.[0] === a.best ? { line: a.pv.slice(0, 12).join(' ') } : {}),
         loss: Math.round(Math.max(0, d) * 50),
       });
     if (miss) {
@@ -607,28 +608,6 @@ function tvPuzzleRating() {
 }
 function tvDefaultTheme(r) {
   return r < 1300 ? 'hangingPiece' : r < 1700 ? 'fork' : 'discoveredAttack';
-}
-function tvTacPlan(th, which) {
-  const sk = TV.sk || tvSkills(),
-    m = (sk.W && sk.W.mot) || { hang: 0, mate: 0, mated: 0, other: 0 },
-    games = sk.W ? sk.W.motG : 0;
-  const r = tvPuzzleRating();
-  if (which == 'safe') {
-    if (games >= 3 && m.hang + m.mated >= 2)
-      return m.hang >= m.mated
-        ? { theme: 'hangingPiece', why: T('tv.mot.hang', { n: m.hang }) }
-        : { theme: 'defensiveMove', why: T('tv.mot.mated', { n: m.mated }) };
-    return { theme: 'hangingPiece', why: T('tv.mot.default', { r }) };
-  }
-  if (th)
-    return {
-      theme: th[0],
-      why: T('tv.mot.app', { t: `<strong>${esc(tvTheme(th[0], th[1]))}</strong>`, ok: th[1].ok, n: th[1].n }),
-    };
-  if (games >= 3 && m.mate >= 2 && m.mate >= m.other / 2)
-    return { theme: r < 1200 ? 'mateIn1' : 'mateIn2', why: T('tv.mot.mate', { n: m.mate }) };
-  if (games >= 3 && m.other >= 2) return { theme: 'fork', why: T('tv.mot.other', { n: m.other }) };
-  return { theme: tvDefaultTheme(r), why: T('tv.mot.default', { r }) };
 }
 function tvTheme(k, o) {
   const t = T('theme.' + k);

@@ -40,6 +40,11 @@ async function one(browser,out,width,height,colorScheme,lang){
   for(const [stage,hin] of [['guide','guide'],['recall','recall'],['see','guide']]){await p.evaluate(stage=>olStart({rep:0,count:3,stage}),stage);const a='see,learn,false,true',b=hin+',drill,true,false',folge=stage==='see'?[a,b,a,b]:[b,a,b,a],ist=[await sch()]
    for(const wo of ['[data-kr=selbst]','.krPaar','[data-kr=erklaert]']){await p.locator('#spKreise '+wo).click();ist.push(await sch())}assert.deepEqual(ist,folge,stage+at)}
   await p.evaluate(()=>{OTRAIN=null;setMode('learn')});assert.equal(await sch(),'frei,learn,false,true');await kr('erklaert').click();assert.equal(await sch(),'frei,drill,true,false');await kr('erklaert').click();assert.equal(await sch(),'frei,learn,false,true')
+  // Der Umschalter springt beim Umschalten nicht. Mit genug Platz steht er in der Mitte der Reihe, und nichts überdeckt ihn.
+  const paar=()=>p.evaluate(()=>{const r=e=>e.getBoundingClientRect(),v=r(document.querySelector('.krPaar')),z=r(document.querySelector('#spKreise')),u=[...document.querySelectorAll('#spKreise button')].filter(b=>!b.closest('.krPaar')&&b.getClientRects().length).map(r);return{ort:[Math.round(v.left),Math.round(v.top),Math.round(v.width)],mitte:Math.abs(v.left+v.width/2-z.left-z.width/2),frei:u.every(b=>b.right<=v.left+.5||b.left>=v.right-.5),drin:u.every(b=>b.right<=z.right+.5)}})
+  for(const wie of ['frei','guide','recall']){await p.evaluate(w=>{if(w==='frei'){OTRAIN=null;setMode('drill')}else olStart({rep:0,count:3,stage:w})},wie);await p.waitForTimeout(80);const x=await paar();await p.evaluate(()=>ksWechsel());await p.waitForTimeout(80);const y=await paar();await p.evaluate(()=>ksWechsel())
+   assert.deepEqual(y.ort,x.ort,'Umschalter bleibt stehen: '+wie+at);for(const z of [x,y]){assert.deepEqual([z.frei,z.drin],[true,true],wie+at);if(width>=390&&de)assert.ok(z.mitte<=1.5,'mittig: '+wie+at+' '+z.mitte)}}
+  await p.evaluate(()=>{OTRAIN=null;setMode('learn')})
   // Zwei Aufgaben, zwei Zeichen
   assert.equal(await p.evaluate(()=>new Set([...document.querySelectorAll('#spKreise [data-kr] .ic,#restart .ic,#undo .ic')].map(e=>e.innerHTML)).size===document.querySelectorAll('#spKreise [data-kr] .ic,#restart .ic,#undo .ic').length),true,'Kein Zeichen steht für zweierlei'+at)
   // Der goldene Knopf startet die Lektion. Darin gibt es ihn und die Farbe nicht

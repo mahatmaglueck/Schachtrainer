@@ -21,7 +21,7 @@ async function one(browser,out,width,height,theme,lang){
  const zu=()=>p.evaluate(()=>document.querySelectorAll('#cpw').forEach(w=>w.__close?.()))
  // Das Profil zeichnet sich nach, sobald Daten kommen. click() scrollt selbst hin und sucht die Karte dabei neu.
  const karte=async(root,name)=>{
-  const c=p.locator(root+' [data-prcard=human]');await c.waitFor();const kurz=(await c.innerText()).replace(/\s*\n\s*/g,'|');await c.click();const w=p.locator('#prCard');await w.waitFor()
+  const c=p.locator(root==='#prMine'?'#prHuman':root+' [data-prcard=human]');await c.waitFor();const kurz=(await c.innerText()).replace(/\s*\n\s*/g,'|');await c.click();const w=p.locator('#prCard');await w.waitFor()
   const t=await w.innerText();assert.doesNotMatch(t,/\bhm\.|\{\w\}|undefined|NaN|null/,'Texte vorhanden'+at);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,name+' passt'+at)
   const bild=await w.locator('.hmChart').evaluateAll(L=>L.map(e=>({n:e.querySelector('polyline').getAttribute('points').split(' ').length,hoch:e.querySelector('svg').getBoundingClientRect().height>80,label:e.getAttribute('aria-label')})))
   await shot(name);await p.keyboard.press('Escape');await w.waitFor({state:'hidden'});return{kurz,t,bild}}
@@ -46,7 +46,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.equal(b.orden,0);assert(!b.t.includes(b.n+' ')&&b.kurz.includes('12 %')&&b.bild[0].n===4,'Engine erkannt, nur die Zahl'+at)
   assert(c.kurz.includes(await T('hm.wait',{n:1}))&&!c.bild.length&&!/\d %/.test(c.kurz),'Zu wenig Partien: wie viele fehlen'+at)
   // Du: Orden, Prozent, Verlauf und wer das sieht
-  await p.evaluate(()=>goTab('trainer'));await p.locator('#prMine [data-prcard=human]').waitFor();assert.equal((await p.locator('#prMine .cptag.human').innerText()).trim(),orden)
+  await p.evaluate(()=>goTab('trainer'));await p.locator('#prHuman').waitFor();assert.equal(await p.locator('#prMine [data-prcard=human]').count(),0,'Die Zahl steht nur am Bild'+at);assert.equal((await p.locator('#prMine .cptag.human').innerText()).trim(),orden)
   assert.equal(await p.locator('#tvgrid .prPic .hmPct').innerText(),'100 %','Zahl im eigenen Bild'+at)
   const ich=await karte('#prMine','ich');assert.equal(ich.bild[0].n,12);assert.equal(ich.t.split('\n').filter(x=>x.length>40).length,0,'Kein erklärender Satz'+at);assert.equal(asked,1,'Ein Abruf reicht für alle Profile'+at);await shot('profil')
   // Partie gegen einen Benutzer: sein Bild mit der Zahl im Brettkopf und in der Partieliste. Kommt sie später, zeichnet sich beides nach.
@@ -58,7 +58,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual({...brett,t:brett.t.startsWith('88 %')&&brett.t.includes('Anna')},{t:true,hoch:true,drin:true,liste:['88 %',''],passt:true},'Partie gegeneinander'+at+' '+brett.t);await shot('brett')
   await p.evaluate(()=>{mtStop();goTab('trainer')})
   // Server ohne Engine oder noch ohne Partien: keine Karte, kein Orden, kein Fehler
-  human={need:6,me:{games:0,now:null,line:[]},bots:{}};await p.evaluate(()=>{HJ.board=null;HM=null;hmAt=0;prMine()});await p.waitForFunction(()=>HM);assert.equal(await p.locator('#prMine :is([data-prcard=human],.cptag.human)').count(),0,'Ohne Werte keine Karte'+at);assert.equal(await p.locator('#tvgrid .prPic .hmPct').innerText(),'– %','Ohne Werte ein Strich'+at)
+  human={need:6,me:{games:0,now:null,line:[]},bots:{}};await p.evaluate(()=>{HJ.board=null;HM=null;hmAt=0;prMine()});await p.waitForFunction(()=>HM);assert.equal(await p.locator(':is(#prHuman,#prMine .cptag.human)').count(),0,'Ohne Werte kein Verlauf'+at);assert.equal(await p.locator('#tvgrid .prPic .hmPct').innerText(),'– %','Ohne Werte ein Strich'+at)
   // Zwei Profile kurz nacheinander: Beide zeigen die Zahl, sobald die eine Anfrage da ist.
   human={...HUMAN,me:{games:9,now:71,line:[71,71]},bots:{[namen[0][1]]:HUMAN.bots.emil}};asked=0;await p.evaluate(i=>{HM=null;hmAt=0;prMine();cpOpen(i)},namen[0][0]);await p.waitForFunction(()=>document.querySelector('#cpw .prPic .hmPct').textContent==='12 %'&&document.querySelector('#tvgrid .prPic .hmPct').textContent==='71 %');assert.equal(asked,1)
   assert.deepEqual(errors,[])

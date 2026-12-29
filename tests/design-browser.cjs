@@ -93,7 +93,8 @@ async function capture(browser,width,height,theme){
     await page.waitForFunction(()=>TC.hintStage===1&&!hintSq)
    }
    else if(tab==='figurhilfe'){
-    await page.locator('#prepa').click()
+    // Die vierte Hilfe zeigt die Figur
+    for(let i=0;i<3;i++)await page.locator('#prepa').click()
     await page.waitForFunction(()=>TC.hintStage===2&&hintSq==='e7')
    }
    else if(tab==='board'){
@@ -108,17 +109,17 @@ async function capture(browser,width,height,theme){
     // Profilwert und Verlauf aus derselben Quelle und demselben Stichtag (1.70.0).
     HJ.s.eloH=[800,816,805,834].map((r,i)=>({r,t:Date.now()-(3-i)*86400000}));HJ.s.elo=834
     TV.data={...TV.data,games:[69,76,73,78].map((acc,i)=>({played_at:Date.now()/1000-(3-i)*604800,summary:{acc}})),tac:{...TV.data?.tac,hist:{'2026-03-03':1010,'2026-03-06':990,'2026-03-09':1030}}}
-    tvProg();tvCompact();prTab('over');document.querySelector('#prMine [data-prcard=course]').click()
+    tvProg();tvCompact();prTab('over');document.querySelector('#growWeek').click()
    })
    else if(tab==='kette')await page.evaluate(()=>{
     const d=s=>new Date(Date.now()-s*864e5),day=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')
     HJ.s.chain={cur:'k',items:{k:{t:'hang',fen:'7k/5p1p/6p1/1n6/8/8/5PPP/3R2K1 b - - 0 1',pre:'b5c3',best:'d1d4',mine:'h2h3',color:'w',game:1,at:Math.floor(d(4)/1000),day:day(d(3)),
      orig:{first:'bad',day:day(d(3)),solo:false,t:+d(3)},cmp:{first:'good',day:day(d(2)),solo:true,t:+d(2)},rep:{due:day(d(0))},none:[2],raw:[3]}}}
-    tvDevelopment();prTab('over');document.querySelector('#prMine [data-prcard=course]').click();document.querySelector('#tvDevelopment .tvChain').scrollIntoView({block:'center'})
+    tvDevelopment();prTab('over');document.querySelector('#growWeek').click();document.querySelector('#tvDevelopment .tvChain').scrollIntoView({block:'center'})
    })
    else if(tab==='profleer')await page.evaluate(()=>{
     // 1.76.0 (07/08): leeres Profil – keine Aufforderung, Datenlage hinter „Wie wird das ermittelt?“
-    window.__pk={chain:HJ.s.chain,study:HJ.s.study,data:TV.data};HJ.s.chain=undefined;HJ.s.study=undefined;TV.data={games:[],tac:null};CHAIN.data=TV.data;tvDevelopment();prTab('over');document.querySelector('#prMine [data-prcard=course]').click()
+    window.__pk={chain:HJ.s.chain,study:HJ.s.study,data:TV.data};HJ.s.chain=undefined;HJ.s.study=undefined;TV.data={games:[],tac:null};CHAIN.data=TV.data;tvDevelopment();prTab('over');document.querySelector('#growWeek').click()
     document.querySelector('#tvDevelopment').scrollIntoView({block:'start'})})
    else if(tab==='kapitel')await page.evaluate(()=>{
     // Nur Nachweise eines bereits abgeschlossenen Kapitels ergänzen, der Reisefortschritt bleibt unverändert.
@@ -170,7 +171,7 @@ async function capture(browser,width,height,theme){
      const games=[g(901,1,{mate:1}),g(902,2,{mate:1}),g(903,3,{})];ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0
      const r=ST_LEARNING.tacticFocus([],Date.now(),games,tvPuzzleRating(),0)
      ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:r.theme,practice:r,target:5,solved:0,min:5}],base:tdCnt(),seq:0,started:Date.now()}))
-     TV.data=Object.assign({},TV.data||{},{games});tvProg();tvDevelopment();prTab('over');document.querySelector('#prMine [data-prcard=course]').click()})
+     TV.data=Object.assign({},TV.data||{},{games});tvProg();tvDevelopment();prTab('over');document.querySelector('#growWeek').click()})
    else if(tab==='spielseite')await page.evaluate(()=>{const id=RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)));if(id)HJ.s.riv[id]={lv:1,next:0};SP.recent=allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n);renderChars()})
    else if(tab==='spieleinrichtung')await page.locator('#spside [data-td=more]').click()
    else if(tab==='spielspezial'){
@@ -201,7 +202,7 @@ async function capture(browser,width,height,theme){
     for(const part of await page.locator('#tvDevelopment .tvPart').all()){if(!await part.evaluate(d=>d.open))await part.locator('summary').first().click();if(!await part.evaluate(d=>d.open))throw Error('Teil klappt nicht auf')}
     await page.evaluate(()=>tvDevelopment());if(await page.locator('#tvDevelopment .tvPart:not([open])').count())throw Error('Teil klappt von selbst zu')
     await page.keyboard.press('Escape');if(await page.locator('#tvDevelopment').isVisible())throw Error('Entwicklung neben den Reihen sichtbar')
-    await page.locator('#prMine [data-prcard=course]').click()
+    await page.locator('#growWeek').click()
    }
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
@@ -333,7 +334,7 @@ async function capture(browser,width,height,theme){
      if(pri&&innerWidth<=400&&!visible(document.querySelector('#spsetup'))&&pri.getBoundingClientRect().bottom>innerHeight)problems.push('Hauptaktion nicht ohne Scrollen erreichbar')
     }
     if(visible(document.querySelector('#spcrumb'))&&!visible(document.querySelector('#board')))problems.push('Rückweg ohne Brett')
-    if(visible(document.querySelector('#tview'))&&document.querySelectorAll('#tview .prRows>.tdGroup').length!==2)problems.push('Profil ohne zwei Reihen')
+    if(visible(document.querySelector('#tview'))&&[...document.querySelectorAll('#tview .prRows>.tdGroup')].map(e=>e.id).join()!=='meOver,meWay,meGames')problems.push('Profil ohne Können, Weg und Partien')
     const pv=document.querySelector('#pview')
     if(visible(pv)){
      if(!document.querySelector('#sw [data-v="trainer"].on'))problems.push('Meine Partien außerhalb des Profils')
@@ -371,7 +372,7 @@ async function capture(browser,width,height,theme){
     const chart=document.querySelector('.trainingScroll')
     if(chart&&visible(chart)){
      if(visible(document.querySelector('#board')))problems.push('Brett vor der Übung sichtbar')
-     if(!document.querySelector('#sw [data-v="train"].on'))problems.push('Falscher aktiver Reiter')
+     if(!document.querySelector('#sw [data-v="'+(chart.closest('#prCard')?'trainer':'train')+'"].on'))problems.push('Falscher aktiver Reiter')
      if(document.querySelector('.trainingFire strong').textContent!=='8')problems.push('Serie muss acht Tage anzeigen')
      const cells=chart.querySelectorAll('[data-heat]')
      const last=chart.querySelector('[aria-current="date"]')
@@ -427,7 +428,8 @@ async function capture(browser,width,height,theme){
      if(visible(title)&&getComputedStyle(title).fontFamily!==probeToken('fontFamily','var(--font-story)'))problems.push('Abweichende Titelschrift')
     }
     const dev=document.querySelector('#tvDevelopment')
-    if(visible(document.querySelector('#tvStats'))&&document.querySelectorAll('#tvStats .tvWeek>span').length!==7)problems.push('Trainingswoche unvollständig')
+    if(document.querySelector('.prGrow')&&visible(document.querySelector('.prGrow'))&&document.querySelectorAll('#growWeek .trWeek>span').length!==7)problems.push('Trainingswoche unvollständig')
+    if(visible(document.querySelector('#tvStats'))&&document.querySelectorAll('#prCard .trainingHero').length!==1)problems.push('Der Kalender steht nicht genau einmal im Verlauf')
     if(visible(pv)&&visible(dev))problems.push('Entwicklung neben Partienliste sichtbar')
     const pan=document.querySelector('#hjAtlas .pan.down'),zoom=document.querySelector('#hjAtlas .zoom')
     if(pan&&zoom&&visible(pan)&&visible(zoom)){
@@ -451,17 +453,15 @@ async function capture(browser,width,height,theme){
       const current=page.locator('#tvStats [data-tvc]:visible')
       if(await current.count()!==1||await current.getAttribute('data-curve')!==key||await page.locator('[data-series][aria-pressed=true]').count()!==1)issues.push('Kurvenwechsel '+key)
      }
-     await page.locator('#tvYear summary').click()
-     await page.locator('#tvYear .trChosen').waitFor()
-     if(await page.locator('#tvYear [data-day]').count()!==365)issues.push('Mobiler Jahreskalender')
-     await page.locator('#tvYear [data-dd="-1"]').click()
-     if(await page.locator('#tvYear .trChosen[aria-current]').count())issues.push('Kalender bleibt auf heute')
-     await page.locator('#tvYear summary').click()
+     await page.locator('#prCard .trChosen').waitFor()
+     if(await page.locator('#prCard [data-day]').count()!==365)issues.push('Mobiler Jahreskalender')
+     await page.locator('#prCard [data-dd="-1"]').click()
+     if(await page.locator('#prCard .trChosen[aria-current]').count())issues.push('Kalender bleibt auf heute')
      await page.evaluate(()=>scrollTo(0,0))
     }else if(rows!==1||await page.locator('#tvStats [data-tvc]:visible').count()!==3)issues.push('Entwicklung nicht nebeneinander: '+rows)
     if(values.length!==3||values.join('|')!=='800 → 834|69 % → 78 %|1010 → 1030')issues.push('Entwicklung unvollständig oder falscher Vergleich: '+values.join(', '))
     await page.keyboard.press('Escape')
-    if(await page.locator('#tvHistory .tvWeek').isVisible()||!await page.locator('#prMine').isVisible())issues.push('Zurück führt nicht zum Überblick')
+    if(await page.locator('#tvHistory').isVisible()||!await page.locator('#prMine').isVisible())issues.push('Zurück führt nicht zum Überblick')
     // Das Profil ist länger als der Bildschirm. Die Kopfzeile wie in allen Ansichten von oben messen.
     await page.evaluate(()=>scrollTo(0,0))
     const head=await page.evaluate(()=>{const b=document.querySelector('#tvgrid .prElo b');return b?b.textContent.trim():''})
@@ -488,7 +488,7 @@ async function capture(browser,width,height,theme){
      if([...t.querySelectorAll('#jrSide [data-td]')].map(b=>b.dataset.td).join()!=='mini-wuerfel,mini-meins,mini-turm,mini-herde,mini-schafe,mini-platz,mini-reise')return'Nur die Minispiele dieses Kapitels';if(t.querySelectorAll('.tdGroup').length!==1)return'Reihe doppelt'
      return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
-    return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||(tdProbe(first)?!!document.querySelector('#tdRow-train')||!document.querySelector('.tdMorgen #tdcoachname'):!document.querySelector('.tdsay p').textContent.includes(f.text)))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
+    return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||(!document.querySelector('.tdMorgen #tdcoachname')||tdProbe(first)?!!document.querySelector('#tdRow-train')||!document.querySelector('.tdMorgen #tdcoachname'):!document.querySelector('.tdsay p').textContent.includes(f.text)))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
    if(tab==='training'&&await page.evaluate(()=>!!document.querySelector('#today :is(.trScene,.tdNow,#tdcount,#tdStreak)')))issues.push('Trainieren: zweite Begrüßung oder zweiter Tagesplan')
    if(['lernprobe','analyseuebung'].includes(tab)){
     const bad=await page.evaluate(()=>{

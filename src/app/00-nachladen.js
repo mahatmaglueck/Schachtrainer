@@ -52,7 +52,8 @@ function mehrPasst(bau) {
   throw Error('Neue Version, die Seite lädt neu');
 }
 // Letzte Zeile des zweiten Teils
-function mehrDa(karten) {
+function mehrDa(karten, regeln) {
+  Object.assign(LP_GS, regeln);
   for (const id in karten) karten[id].forEach((k, i) => Object.assign(LP_DECK[id][i], k));
   MEHR.da = true;
   mehr();

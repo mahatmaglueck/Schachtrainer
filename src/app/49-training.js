@@ -186,8 +186,7 @@ function trainingOptions() {
         TC.inject = null;
         TC.mt = null;
         if (TC.p?.lp || TC.p?.own) {
-          TC.p = null;
-          TC.state = 'idle';
+          tacLeer();
         }
         tvGo('tac');
       },
@@ -228,19 +227,45 @@ function trainingHome() {
 // Auf „Heute“ begonnen und erledigt: Der Hauptknopf führt zur nächsten Übung des Tages.
 // Partie und Reise bekommen ihren eigenen Start auf „Heute“, ebenso das Ende des Plans und die Lernprobe.
 function trainingOn() {
-  if (!TDL.run || !TDL.task) return null;
+  if (!TDL.run) return null;
+  if (TDL.due) return trainingDue() || trainingHome();
+  if (!TDL.task) return null;
   const { P, tasks } = tdPlan(),
     own = P.tasks.find(t => t.id === TDL.task);
   if (!own?.done) return null;
   const next = own.probe ? null : tasks.find(t => !t.done);
-  return next && ['opening', 'tac', 'end', 'study', 'lp', 'again', 'own'].includes(next.action)
+  return next && TR_PLAN.includes(next.action)
     ? { t: T('train.next'), go: () => trainingLaunch(next) }
-    : trainingHome();
+    : (!next && !own.probe && trainingDue()) || trainingHome();
+}
+/* „Wiederholen“ auf „Heute“ besteht aus mehreren Gruppen. Nach jeder geht es mit der nächsten weiter, bis nichts mehr fällig ist
+   (Wunsch von René, 28.12.2026). Dieselbe Gruppe kommt nur wieder, wenn darin etwas geschafft wurde. Sonst liefe eine Eröffnung,
+   die noch nicht sitzt, im Kreis. Danach folgt, was im Tagesplan noch offen ist. */
+const TR_PLAN = ['opening', 'tac', 'end', 'study', 'lp', 'again', 'own'];
+function trainingDueRest() {
+  return tdFaellig(tdPlan().tasks)?.alle.filter(x => !(TDL.due?.[x.id] <= (x.n || 1))) || [];
+}
+function trainingDue() {
+  const x = trainingDueRest()[0];
+  if (x) return { t: T('train.on', { t: tdKurz(x.t) }), go: () => trainingDueGo(x) };
+  const next = TDL.due && tdPlan().tasks.find(t => !t.done);
+  return next && TR_PLAN.includes(next.action) ? { t: T('train.next'), go: () => trainingLaunch(next) } : null;
+}
+function trainingDueGo(x) {
+  const due = { ...TDL.due, [x.id]: x.n || 1 };
+  trainingLaunch({ go: x.go });
+  TDL.due = due;
+}
+// Wie viel heute noch zu wiederholen ist, in einem Satz
+function trainingLeft() {
+  const n = trainingDueRest().reduce((sum, x) => sum + (x.n || 1), 0);
+  return T(n > 1 ? 'train.left' : n ? 'train.left1' : 'train.alldue', { n });
 }
 const trainingEnd = () => trainingOn() || trainingHome();
 function trainingLaunch(item) {
   HJ.train = null;
   TDL.task = (!item.done && item.id) || null;
+  if (item.id) TDL.due = null;
   hjBackHide();
   trainingPending = ['opening', 'tac', 'end', 'study', 'lp'].includes(item.action) ? tdMethod() : null;
   try {
@@ -260,8 +285,7 @@ function trainingBar(v) {
   // Die Zugzahl gilt nur, solange man am Taktikbrett bleibt.
   if (v !== 'taktik' && TC.len) {
     TC.len = 0;
-    TC.p = null;
-    TC.state = 'idle';
+    tacLeer();
   }
   if (['heute', 'training', 'held', 'coach', 'spiel'].includes(v)) TDL.run = false;
   if (v !== 'heute') TDL.open = null;
@@ -314,6 +338,10 @@ function trainingBar(v) {
   bdHead(back);
 }
 function trainingResult() {
+  if (TDL.run && TDL.due && LVIEWS.includes(view)) {
+    $('trainingLabel').textContent = trainingLeft();
+    return;
+  }
   if (!trainingCurrent) return;
   const { tasks } = tdPlan(),
     current = tasks.find(t => t.id === trainingCurrent);
@@ -411,7 +439,13 @@ function trRepeats(alle) {
         go: () =>
           lqOpen(k, {
             back: T(view === 'heute' ? 'tab.today' : 'tab.train'),
-            done: () => (view === 'heute' ? tdListPaint() : trRepaint()),
+            // Beantwortet geht es mit dem Nächsten weiter. Der Pfeil zurück hört auf.
+            done: () =>
+              TDL.run && TDL.due
+                ? (lqDue(k) ? trainingHome() : trainingEnd()).go()
+                : view === 'heute'
+                  ? tdListPaint()
+                  : trRepaint(),
           }),
       });
   for (const e of ENDG)
@@ -437,7 +471,7 @@ function trLessons(kuer) {
     due = l => (kuer ? 0 : Object.values(l).filter(x => x?.next <= hjToday()).length);
   const cards = due(s.cards),
     rules = Object.fromEntries(Object.entries(s.rules || {}).filter(([k]) => +k >= 0 && +k < 22)),
-    known = Object.keys(rules).length,
+    known = Object.values(rules).filter(lpRuleFest).length,
     late = due(rules);
   return [
     {
@@ -541,8 +575,7 @@ function tmStart(n) {
   TC.own = null;
   TC.inject = null;
   TC.mt = null;
-  TC.p = null;
-  TC.state = 'idle';
+  tacLeer();
   TC.len = n;
   tvGo('tac');
 }
@@ -696,6 +729,7 @@ function trContent(first) {
         [
           lwCard(),
           ...options.filter(o => o.group === 'basics'),
+          { id: 'chp', art: wcArt('capablanca'), t: T('chp.title'), r: '1886–' + WC_ALL.at(-1).y, go: () => chpPage() },
           // Erst zu sehen, wenn die Partien da sind. Die Verwaltung sieht die Karte vorher und kommt von dort zum Laden.
           ...(window.__NC?.wm || (window.__NC?.manage && window.__NC.wm === 0)
             ? [
@@ -849,6 +883,7 @@ function trainingRender(el, av) {
     bsPage();
   }
   if (from?.td === 'wm') wmPage();
+  if (from?.td === 'chp') chpPage();
   if (from?.td === 'mist') mistPage();
   if (from?.gr != null) grPage(from.gr);
   if (from?.lw != null) lwPage(from.lw);

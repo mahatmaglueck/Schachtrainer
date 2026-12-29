@@ -205,12 +205,16 @@ function lpPlan(s, today, needs) {
     for (const [i, [key, , , level]] of LP_DECK[id].entries()) {
       if (blocked.has(key) && !s.cards[key]) continue;
       const old = s.cards[key],
+        // Themen mit Leiter (59b-zugtiefe.js): Karten der eigenen Stufe zuerst. Eine erarbeitete Stufe darf etwas schwerer sein.
+        stufe = lpStufe(s, id),
+        weit = stufe ? Math.abs(+LP_TIEFEN[id][i] - stufe) : 0,
+        mehr = skill?.stufe && !weit ? 100 : 0,
         card = {
           id,
           i,
           key,
-          diff: Math.abs(rating - level),
-          over: level - Math.max(LP_EASY, rating + LP_AIM),
+          diff: Math.abs(rating - level) + 150 * weit,
+          over: level - Math.max(LP_EASY, rating + LP_AIM) - mehr,
           next: old?.next,
         };
       if (old?.day === today || (old && old.id !== id)) continue;
@@ -227,7 +231,7 @@ function lpPlan(s, today, needs) {
         assigned.push({ ...card, source: item.source });
         priority.delete(item.source);
       } else if (card.over > LP_FAR) {
-        if (card.over <= LP_MAX(start) && rate >= 0.4 && !lpReady(skill) && !lpKnown(s, id)) reach.push(card);
+        if (card.over + mehr <= LP_MAX(start) && rate >= 0.4 && !lpReady(skill) && !lpKnown(s, id)) reach.push(card);
       } else if (
         lpRefresh(skill) ||
         needs.some(x => x.id === id) ||
@@ -238,6 +242,14 @@ function lpPlan(s, today, needs) {
     }
   }
   lpDueTrim(s, due);
+  // Eine fällige Karte bekommt nach Möglichkeit eine andere Stellung derselben Stufe.
+  const vergeben = new Set(blocked);
+  for (const c of due) {
+    const j = lpAndere(s, c.id, c.key, vergeben);
+    if (j < 0) continue;
+    Object.assign(c, { statt: c.key, i: j, key: LP_DECK[c.id][j][0] });
+    vergeben.add(c.key);
+  }
   if (s.returning && due.length) due.sort((a, b) => a.diff - b.diff);
   const shown = c => (s.skills[c.id]?.placed ? 1 : 0);
   // Zuerst Passendes. Danach lieber etwas zu Schweres als Grundzüge, die die Probe schon gezeigt hat.
@@ -260,7 +272,14 @@ function lpPlan(s, today, needs) {
     const c = group.find(x => eligible(x) && x.id !== selected.at(-1)?.id) || group.find(eligible);
     if (c && !c.next) counts[c.id] = (counts[c.id] || 0) + 1;
     if (c) {
-      selected.push({ id: c.id, i: c.i, key: c.key, source: c.source, once: group });
+      selected.push({
+        id: c.id,
+        i: c.i,
+        key: c.key,
+        source: c.source,
+        once: group,
+        ...(c.statt && { statt: c.statt }),
+      });
       done.add(c.key);
     }
   };
@@ -350,9 +369,8 @@ function lpLaunch(t) {
   const directed = scaffold || (c.id <= 6 && !kind);
   const cause = lpCause();
   const pace = !c.probe && !c.free && cause === 'rush' && t.cards.slice(0, t.solved).some(x => x.id === c.id) ? 30 : 0;
-  TC.state = 'idle';
   TC.mt = null;
-  TC.p = null;
+  tacLeer();
   soPlay({
     id,
     fen,
@@ -360,10 +378,11 @@ function lpLaunch(t) {
     rating,
     lp: { ...c, directed, kind, answers, scaffold, cause, pace, number: t.solved + 1, total: t.target },
     review: 1,
-    themes_de: [T(LP_SKILLS[c.id - 1].label)],
+    themes_de: [lpTitel(c)],
   });
 }
 function lpRecord(p, grade, outcome) {
+  TC.ztSatz = '';
   if (p.lp.travel || p.lp.rule != null) return outcome;
   if (p.lp.strategy) {
     const s = lpLoad(),
@@ -480,8 +499,17 @@ function lpRecord(p, grade, outcome) {
         rec.rating = lpRating(rec.rating || { r: lpStart(s) }, p.rating, [0, 0, 0.5, 1][grade]);
     }
   }
-  const schedule = old?.day === day ? old : lpSchedule(old, grade, day);
-  s.cards[p.id] = { ...schedule, id, first: old?.first || old?.day || day, ...(shown ? { shown: day } : {}) };
+  if (!p.lp.probe) TC.ztSatz = lpStufeNeu(s, id, p.id, outcome);
+  // Kam die Karte für eine fällige (statt), übernimmt sie deren Termin. Die alte ruht ein Jahr.
+  const vorher = old || s.cards[p.lp.statt],
+    schedule = old?.day === day ? old : lpSchedule(vorher, grade, day);
+  s.cards[p.id] = {
+    ...schedule,
+    id,
+    first: vorher?.first || vorher?.day || day,
+    ...(shown ? { shown: day } : {}),
+  };
+  if (!old && vorher) vorher.next = studyAddDay(day, 365);
   if (!shown && !p.lp.probe && (!p.lp.free || old?.day !== day || replay)) {
     if (s.summary?.day !== day) s.summary = { day, n: 0, ok: 0 };
     s.summary.n++;
@@ -559,7 +587,10 @@ function lpFree(id, fit) {
     s.cards[r[0]]?.day === day ? 3 : s.familiar?.[r[0]] ? 2 : s.cards[r[0]]?.next <= day ? 0 : s.cards[r[0]] ? 2 : 1;
   const elo = fit && ((typeof strategyElo === 'function' ? strategyElo() : null) ?? s.probe?.level),
     far = r => (elo ? Math.abs(r[3] - elo) : r[3]);
-  rows.sort((a, b) => priority(a) - priority(b) || far(a) - far(b));
+  // In Themen mit Leiter zählt zuerst die eigene Stufe, danach was neu oder fällig ist.
+  const stufe = lpStufe(s, id),
+    weit = r => (stufe ? Math.abs(lpTiefe(id, r[0]) - stufe) : 0);
+  rows.sort((a, b) => weit(a) - weit(b) || priority(a) - priority(b) || far(a) - far(b));
   const cards = rows.slice(0, tdMethod().id === 'erna' ? 1 : 3).map(r => ({ id, key: r[0], free: true }));
   if (!cards.length) {
     const task = tdPlan().tasks.find(t => t.action === 'lp' && !t.done);
@@ -766,25 +797,114 @@ function lpRuleTask(i) {
   });
   return { fen, moves: pre + ' ' + answers[0], answers };
 }
+/* Zu jedem Grundsatz gibt es viele Stellungen: die aus LP_RULES als Beispiel, dazu die gesammelten aus data/grundsaetze.json.
+   Zeile: [Kennung, Stellung, Zug des Gegners und bester Zug, alle guten Antworten]. Die Kennung beginnt mit der Art:
+   o Eröffnung, m Mittelspiel, e Endspiel, x Ausnahme (hier gilt der Grundsatz nicht). Klare Stellungen stehen vorn. */
+const LP_GS = {};
+// Ein Grundsatz sitzt nach drei verschiedenen Stellungen, die allein gelungen sind. Ältere Spielstände behalten, was sie hatten.
+const lpRuleFest = r => !!r && (r.fest || (!r.ok && !!r.next));
+function lpRulePick(i) {
+  const r = lpLoad().rules?.[i] || {},
+    last = r.last || [],
+    ok = r.ok || [],
+    // Wer heute eine Eröffnung geübt hat, bekommt hier keine Eröffnungsstellung.
+    ohne = tdEvents().items.some(e => e.kind === 'opening' && hjDayOf(e.t) === hjToday());
+  let pool = (LP_GS[i] || []).filter(x => !(ohne && /^x?o/.test(x[0])) && !(x[0][0] === 'x' && ok.length < 3));
+  // Für Stärkere kommen die schweren Stellungen und die Ausnahmen zuerst.
+  if (strategyElo() >= 1400) pool = pool.reverse();
+  const frei = pool.filter(x => !last.includes(x[0]));
+  return (
+    frei.find(x => !ok.includes(x[0])) || frei[0] || pool.sort((a, b) => last.indexOf(a[0]) - last.indexOf(b[0]))[0]
+  );
+}
+// Das Feld, um das es in der Frage geht: der Randbauer, der gegnerische Freibauer oder der letzte Schlag
+function lpRuleSq(p) {
+  const g = new Chess(p.fen);
+  mvUci(g, p.moves.split(' ')[0]);
+  const c = g.turn();
+  if (p.lp.rule === 19) return c === 'w' ? 'h2' : 'h7';
+  if (p.lp.rule === 21) return grPassed(g, c === 'w' ? 'b' : 'w')[0];
+  return p.moves.slice(2, 4);
+}
+// Frage und Erklärung: Das Beispiel hat eigene Sätze zu seiner Stellung, die anderen teilen sich einen je Grundsatz.
+function lpRuleText(p, art) {
+  const { rule: i, row } = p.lp;
+  if (row?.[0] === 'x') return art === 'g' ? T('lp.aus', { t: T('lp.limit' + i) }) : T('lp.ausw');
+  const k = 'lp.' + art + i;
+  return row && T(k) !== k ? T(k, { s: lpRuleSq(p) }) : T((art === 'g' ? 'lp.ask' : 'lp.why') + i);
+}
+// Nächster Termin: Bis drei Stellungen allein gelungen sind, kommt der Grundsatz spätestens nach zwei Tagen wieder.
+function lpRuleNext(old, row, allein) {
+  const ok = [...new Set([...(old?.ok || []), ...(allein ? [row || 'a'] : [])])].slice(-12),
+    r = {
+      ...lpSchedule(old?.s ? old : undefined, allein ? 3 : 1, hjToday()),
+      last: old?.last || [],
+      ok,
+      fest: lpRuleFest(old) || ok.length >= 3,
+    },
+    bald = hjToday(-2);
+  if (!r.fest && r.next > bald) r.next = bald;
+  return r;
+}
+// Das Beispiel vor der ersten Aufgabe: Der Trainer stellt die Frage, zieht selbst und erklärt den Zug.
+function lpDemo(serial) {
+  const p = TC.p,
+    i = p.lp.rule;
+  TC.busy = true;
+  TC.msg = esc(T('lp.bsp') + ' ' + lpRuleText(p, 'g'));
+  TC.askBy = coach().id;
+  draw();
+  setTimeout(() => {
+    if (mode !== 'tactic' || TC.request !== serial || TC.p !== p) return;
+    mvUci(TC.g, TC.sol[1]);
+    TC.step = 2;
+    TC.busy = false;
+    TC.done = TC.hinted = true;
+    TC.state = 'solved';
+    TC.lpOutcome = 'seen';
+    tacVInit();
+    TC.msg = esc(lpRuleText(p, 'w')) + '<br>' + esc(T('lp.mind', { t: T('lp.limit' + i) }));
+    lpRuleNote(i, r => (r.demo = hjToday()));
+    draw();
+  }, 2600);
+}
+function lpRuleNote(i, neu) {
+  const s = lpLoad(),
+    r = ((s.rules ||= {})[i] ||= {});
+  neu(r);
+  lpStore(s);
+}
 function lpExample(i, pace = false) {
+  // Vor der ersten eigenen Aufgabe zeigt der Trainer den Grundsatz an einem Beispiel.
+  const demo = !pace && !lpLoad().rules?.[i],
+    row = !pace && !demo && lpRulePick(i);
   let fen, moves, answers;
   if (pace) {
     const pool = LP_DECK[pace];
     [, fen, moves] = pool[Math.floor(Math.random() * pool.length)];
-  } else ({ fen, moves, answers } = lpRuleTask(i));
-  TC.state = 'idle';
+  } else if (row) [, fen, moves, answers] = row;
+  else ({ fen, moves, answers } = lpRuleTask(i));
+  if (row) lpRuleNote(i, r => (r.last = [...(r.last || []).filter(k => k !== row[0]), row[0]].slice(-12)));
   TC.mt = null;
-  TC.p = null;
+  tacLeer();
   soPlay({
-    id: 'example-' + i,
+    id: 'example-' + i + (row ? '-' + row[0] : ''),
     fen,
     moves,
-    lp: { rule: i, id: pace || 9, pace: pace === 9 ? 10 : pace ? 30 : 0, answers, number: 1, total: 1 },
+    lp: {
+      rule: i,
+      id: pace || 9,
+      pace: pace === 9 ? 10 : pace ? 30 : 0,
+      answers,
+      number: 1,
+      total: 1,
+      ...(row && { row: row[0] }),
+      ...(demo && { demo }),
+    },
     review: 1,
     themes_de: [T('lp.rule' + i)],
   });
 }
-
 // Der Entwicklungszug allein genügt im zweiten Kurs nicht. Beide vom
 // Springer kontrollierten Zentrumsfelder müssen erkannt werden.
 function lpCentre(to) {

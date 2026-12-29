@@ -68,6 +68,8 @@ const UIK = {
   'ot-pieces': 'pieces',
   'ot-lang': 'lang',
   'ot-zen': 'zen',
+  'ot-zughilfe': 'zughilfe',
+  'ot-zugtiefe': 'zugtiefe',
   'ot-zsolve': 'solve',
   'ot-hjlock': 'hjlock',
   'ot-coach': 'coach',

@@ -214,7 +214,7 @@ function parseInfo(l) {
   return sc ? { t: sc[1], v: +sc[2], pv: pv ? pv[1].trim().split(' ') : [], depth: d ? +d[1] : 0 } : null;
 }
 /* liefert Bewertung aus Sicht von Weiß: {cp|mate, best, pv, depth, src} */
-function evalPos(fen, ms) {
+function evalPos(fen, ms, tief = 16) {
   const job = SF.q.then(async () => {
     const g = new Chess(fen),
       stm = g.turn(),
@@ -265,7 +265,7 @@ function evalPos(fen, ms) {
           }
         };
         SF.w.postMessage('position fen ' + fen);
-        SF.w.postMessage('go depth 16 movetime ' + ms);
+        SF.w.postMessage(`go depth ${tief} movetime ${ms}`);
       });
     }
     if (!SF.logged) {
@@ -395,12 +395,12 @@ async function anRecheck({ fens, uci, ev, own, ms, max = 8, stop = () => false, 
 }
 /* ---- Klassifizierung ---- */
 const CL = {
-  best: ['Bester Zug', ART.success],
-  good: ['Gut', ART.leaf49],
-  inacc: ['Ungenau', ART.gold],
-  mist: ['Fehler', ART.amber55],
-  blun: ['Patzer', ART.error],
-  mmate: ['Matt verpasst', ART.error],
+  best: ['Bester Zug'],
+  good: ['Gut'],
+  inacc: ['Ungenau'],
+  mist: ['Fehler'],
+  blun: ['Patzer'],
+  mmate: ['Matt verpasst'],
 };
 function classify() {
   GV.cls = GV.san.map((s, i) => {
@@ -473,7 +473,7 @@ async function analyse(force) {
     GV.an[i] = e;
     if (e.src != 'Regel') src = e.src;
     $('gprogbar').style.width = ((i + 1) / GV.fens.length) * 100 + '%';
-    $('gprogtx').textContent = `Analysiere Stellung ${i + 1} von ${GV.fens.length} · ${src}`;
+    $('gprogtx').textContent = `Analysiere Stellung ${i + 1} von ${GV.fens.length}`;
   }
   if (!anStop)
     await anRecheck({
@@ -511,11 +511,7 @@ async function analyse(force) {
     'Analyse',
     `fertig · ${src} · Ø Tiefe ${depth} · ${unsure} unsichere Bewertungen · ${Math.round((performance.now() - t0) / 1000)} s`,
   );
-  if (/eingebaut/.test(src))
-    msg(
-      'Stockfish war nicht verfügbar – Analyse mit der eingebauten Engine (eingeschränkt). Ergebnisse sind als unsicher markiert.',
-      'bad',
-    );
+  if (/eingebaut/.test(src)) msg('Die Partie wurde nur kurz geprüft. Unsichere Ergebnisse sind markiert.', 'bad');
   gRender();
   if (!/eingebaut/.test(src)) msg('');
   if (window.__SERVER) srvAfterAnalysis();

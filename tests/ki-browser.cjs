@@ -81,7 +81,7 @@ module.exports=async function explain(browser,out){
    assert.match(await p.locator('#gmPanel').innerText(),/<b>Raum<\/b>\./,'Text bleibt Text');assert.doesNotMatch(await p.locator('#gmPanel').innerText(),/%eval/)
    assert.match(await p.locator('.aiMark').innerText(),/KI-Text, nicht geprüft/)
    await p.locator('#aiNext').click();assert.equal(await p.evaluate(()=>GMR.i),3)
-   assert.deepEqual(await p.locator('.aiVar small').allInnerTexts(),['Stockfish-Linie','Vorschlag der KI, nicht von Stockfish','Vorschlag der KI, nicht von Stockfish'])
+   assert.deepEqual(await p.locator('.aiVar small').allInnerTexts(),['Geprüfte Variante','Vorschlag der KI, nicht geprüft','Vorschlag der KI, nicht geprüft'])
    assert.match(await p.locator('#gmPanel').innerText(),/unmöglichen Zügen: 1/)
    await fits('#gmPanel','Erklärung');await shot('erklaerung')
    // Variante: vor und zurück über die Zugleiste, danach steht die Partie wieder richtig

@@ -45,7 +45,11 @@ require('../data/rettungen.json').forEach(([fen,pre,answers,level],i)=>deck[13].
 require('./leichtekarten.cjs')(deck,pool,skills,reserved,true)
 // Auch dieser Vorrat hinten: Fesselungen, die ein Einsteiger lösen kann
 require('./fesselungen.cjs')(deck,pool,reserved)
+// Karten für die höheren Stufen der Zugtiefe
+const zugtiefe=require('./zugtiefe.cjs')
+zugtiefe.anhaengen(deck)
 // Ganz zum Schluss: fachlich falsche eigene Karten ersetzen, Platz und ID bleiben
 require('./kartenpruefung.cjs').pruefen(deck)
 fs.writeFileSync('data/learning-deck.json',JSON.stringify(deck)+'\n')
+zugtiefe.schreiben(deck)
 console.log(Object.entries(deck).map(([k,a])=>k+'='+a.length).join(' '))

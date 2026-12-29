@@ -99,19 +99,24 @@ function rnCard() {
   $('oside').textContent = '';
   $('olabel').textContent = privateView ? T('rn.note', { m: labels[i] }) : T('rn.from', { n: d.from });
   $('preprow').classList.add('hide');
-  const moves = labels
-    .map(
-      (label, j) =>
-        '<button type="button" class="chip" data-rn="' +
-        j +
-        '" aria-current="' +
-        (j === i) +
-        '">' +
-        esc(label) +
-        (notes[j] ? icon('message') + '<span class="vh">' + esc(T('rn.note', { m: label })) + '</span>' : '') +
-        '</button>',
-    )
-    .join('');
+  // Ist die Partie schon ausgewertet, tragen die Züge dieselben Zeichen wie in der Partieanalyse.
+  const q = j => (j && r.key === 'game-' + GV.id && GV.cls.length === d.moves.length ? zgArt(j - 1) : ''),
+    moves = labels
+      .map(
+        (label, j) =>
+          '<button type="button" class="chip"' +
+          zgStil(q(j)) +
+          ' data-rn="' +
+          j +
+          '" aria-current="' +
+          (j === i) +
+          '">' +
+          esc(label) +
+          zgHtml(q(j)) +
+          (notes[j] ? icon('message') + '<span class="vh">' + esc(T('rn.note', { m: label })) + '</span>' : '') +
+          '</button>',
+      )
+      .join('');
   const body = privateView
     ? '<label for="rnText" class="hint">' +
       esc(T('rn.private')) +
@@ -209,8 +214,11 @@ function rnWrite(r, payload) {
   });
 }
 function rnShare(r, i) {
-  const w = shareBox(
-    T('rn.share'),
+  if (bdToggle('sow')) return;
+  // Ein Feld unter dem Brett wie jedes Teilen (71i-teilen.js). Blättert man weiter, schließt es.
+  bdPanel(
+    'sow',
+    icon('link') + ' ' + esc(T('rn.share')),
     '<div class="rnShare"><b>' +
       esc(r.labels[i]) +
       '</b><p class="hint">' +
@@ -229,6 +237,8 @@ function rnShare(r, i) {
       '</label>' +
       rnButton('rnGrant', 'rn.share', true) +
       '<p id="rnMsg" role="status"></p><div id="rnLinks"></div></div>',
+    null,
+    () => RN?.i,
   );
   const find = $('rnFind'),
     grant = $('rnGrant'),
@@ -236,7 +246,7 @@ function rnShare(r, i) {
     people = $('rnPeople'),
     links = $('rnLinks'),
     ask = $('rnAsk');
-  const current = () => RN === r && find.isConnected && !w.classList.contains('hide');
+  const current = () => RN === r && find.isConnected;
   let selected = null,
     seq = 0,
     timer,

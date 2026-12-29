@@ -33,6 +33,9 @@ einspielen() { # Paket hineinlegen, wie es beim Auspacken von Hand geschieht
 }
 O config:system:set loglevel --value 2 --type integer >/dev/null
 for u in anna bodo; do occ -e OC_PASS="$NC_PASS" nc php occ user:add --password-from-env --display-name "${u^} Probe" "$u" >/dev/null; done
+# Anna verwaltet eine Gruppe. Dafür gibt es keinen Befehl, nur die Schnittstelle von Nextcloud.
+O group:add klasse >/dev/null; for u in anna bodo; do O group:adduser klasse "$u" >/dev/null; done
+curl -fsS -o /dev/null -u "chef:$NC_PASS" -H 'OCS-APIRequest: true' -d groupid=klasse http://localhost:8080/ocs/v2.php/cloud/users/anna/subadmins
 export NC_URL=http://localhost:8080
 if [ "$art" = unterordner ]; then
   docker exec nc bash -c "echo 'Alias /cloud /var/www/html' > /etc/apache2/conf-enabled/cloud.conf; apache2ctl graceful" 2>/dev/null

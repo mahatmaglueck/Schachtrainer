@@ -201,6 +201,28 @@ def setup(app, db, log, cfg):
             raise HTTPException(422, "Partie nicht auswertbar")
         return res
 
+    @app.post("/engine/v1/check")
+    async def e_check(request: Request):
+        """Gespeicherte Lösungen einer Partie länger nachrechnen (Hintergrundaufgabe der Nextcloud-App ohne eigenes Stockfish)."""
+        key = auth(request)
+        body = await request.json()
+        uci, color, ex = body.get("uci") or "", body.get("color"), body.get("ex")
+        if color not in ("w", "b") or not isinstance(uci, str) or len(uci) > 3000 or \
+                not re.fullmatch(r"([a-h][1-8][a-h][1-8][qrbn]?)( [a-h][1-8][a-h][1-8][qrbn]?)*", uci):
+            raise HTTPException(400, "Zugfolge ungültig")
+        if not isinstance(ex, list) or len(ex) > 12 or not all(
+                isinstance(e, dict) and type(e.get("ply")) is int and re.fullmatch(r"[a-h][1-8][a-h][1-8][qrbn]?", str(e.get("best"))) for e in ex):
+            raise HTTPException(400, "Stellungen ungültig")
+        try:
+            ms = max(50, min(1000, int(body.get("ms") or 700)))
+        except (TypeError, ValueError):
+            ms = 700
+        count(key, "moves")
+        res = await B.check_uci(uci.split(), color, ex, ms / 1000)
+        if res is None:
+            raise HTTPException(422, "Partie nicht auswertbar")
+        return {"ex": res}
+
     @app.post("/engine/v1/human")
     async def e_human(request: Request):
         """Menschlichkeit einer Partie zählen (für die leise Prüfung der Nextcloud-App ohne eigenes Stockfish)."""

@@ -169,7 +169,7 @@ module.exports=async function grandmasters(browser,out){
    }
    if(full){
     // Ohne FIDE-Liste steht der Grund da, die Chess.com-Konten bleiben
-    for(const [state,text] of [['empty',/Einstellungen → Schachtrainer/],['old',/neuere Schachtrainer Engine/],['off',/nicht erreichbar/]]){
+    for(const [state,text] of [['empty',/Einstellungen → Schachtrainer/],['old',/noch nicht bereit/],['off',/nicht erreichbar/]]){
      await p.evaluate(s=>{goTab('spielen');spSetup();SPV.grp='spezial';SPV.eng='ok';spRender();window.gmState=s;PF.q='';PF.cache.clear();spBuildOpen(document.querySelector('[data-spbuild=import]'))},state)
      await p.locator('#bname').fill('hikaru');await p.locator('#bname').press('Enter')
      await p.locator('[data-gmstate='+state+']').waitFor();assert.match(await p.locator('[data-gmstate]').innerText(),text)

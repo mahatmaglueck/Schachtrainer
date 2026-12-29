@@ -3,10 +3,11 @@ const {Chess}=require('../src/vendor/chess.js')
 const deck=require('../data/learning-deck.json')
 let now=Date.UTC(2026,0,1),a,example,events=[]
 // Ohne belegte Spielstärke und ohne fällige Partie: Hier geht es allein um die Karten.
-const ctx={ST_LEARNING:require('../src/learning.js'),tdGameDue:()=>false,studyAgainDue:()=>[],tdLead:()=>null,stgCur:()=>0,Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),LP_DECK:deck,
+const ctx={ST_LEARNING:require('../src/learning.js'),HJ:{s:{}},tdGameDue:()=>false,studyAgainDue:()=>[],tdLead:()=>null,stgCur:()=>0,Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),LP_DECK:deck,LP_LEITER:require('../data/zugtiefe.json').leiter,LP_TIEFEN:require('../data/zugtiefe.json').tiefe,
  Date:class extends Date{static now(){return now}},TC:{},tdEvent:(k,e)=>events.push(e),
  soPlay:p=>example=p,T:k=>k,hjToday:()=>new Date(now).toISOString().slice(0,10),tdEvents:()=>({items:[]})}
-for(const f of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
+for(const f of ['52-wiederholung','59-karten','59b-zugtiefe'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
+vm.runInNewContext(/^function tacLeer\(\) \{[\s\S]*?^\}/m.exec(fs.readFileSync(__dirname+'/../src/app/00b-zustand.js','utf8'))[0],ctx)
 ctx.lpLoad=()=>a;ctx.lpStore=()=>{}
 // Faustregeln: Frage und angenommene Züge müssen genau übereinstimmen. `rule` prüft die Frage
 // wörtlich, `lose` nennt Züge, die sie zwar erfüllen, aber Material oder die Partie verlieren.
@@ -65,6 +66,7 @@ function ruleGap(i,lp,fen,pre){
  const want=fits.map(m=>m.from+m.to+(m.promotion||'')).sort().join(' ')
  return want===[...lp.answers].sort().join(' ')?'':'Regel '+i+': '+want+' statt '+lp.answers
 }
+a={rules:{}}
 for(let i=0;i<22;i++){
  ctx.lpExample(i)
  const {lp,fen,moves}=example,[pre,best]=moves.split(' ')
@@ -76,6 +78,7 @@ for(let i=0;i<22;i++){
  assert(ruleGap(i,{answers:[...lp.answers,'a2a3']},fen,pre))
  ctx.lpRecord(example,3,'ok')
 }
+a=undefined
 assert.equal(events.length,0)
 function answer(c,grade=3,outcome='ok'){
  const [id,,,rating]=deck[c.id][c.i]

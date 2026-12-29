@@ -1,12 +1,4 @@
 /* ================= Zugqualität, Stufen, Signaturzüge, Sterbe-Ebene, Drama-Leiste ================= */
-const FXQ = {
-  '??': [ART.red41, 1],
-  '?': [ART.red52, 1],
-  '?!': [ART.amber41, 1],
-  '': [ART.grey52, 1],
-  '!': [ART.lime25, 2],
-  '!!': [ART.pine25, 3],
-};
 function fxFen() {
   try {
     if (view == 'spiel' && mode == 'play' && game) return game.fen();
@@ -78,7 +70,7 @@ function fxBoardRect(b, l) {
 }
 function fxBadge(l, cx, cy, w, s, pulse) {
   if (!s) return;
-  const c = FXQ[s][0],
+  const c = zgFarbe(s),
     e = fxEl(l, { left: cx + w * 0.22 + 'px', top: cy - w * 0.85 + 'px', background: c }, 'fxbad');
   e.textContent = s;
   fxA(e, [{ transform: 'scale(0)' }, { transform: 'scale(1.35)', offset: 0.6 }, { transform: 'scale(1)' }], {
@@ -456,7 +448,7 @@ function fxCap(r, by, bd, q) {
     cy = R.y + w / 2,
     col = r.color == 'w' ? 'b' : 'w';
   q = q || '';
-  let tier = FXQ[q] ? FXQ[q][1] : 1;
+  let tier = ZGT[q]?.[1] || 1;
   if (lv == 'dezent' || fxBlitz()) tier = 1;
   const mine = inGame && by == 'bot',
     val = FX_V[r.captured] || 1;
@@ -633,7 +625,7 @@ function fxDrama(l, b, v, mine) {
 }
 {
   const st = document.createElement('style');
-  st.textContent = `.fxbad{position:absolute;min-width:22px;height:22px;padding:0 calc(var(--sp-1) * 1.25);border-radius:var(--r-m);font:600 var(--fs-s)/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;color:var(--art-white);border:2px solid var(--art-white);pointer-events:none;z-index:2}
+  st.textContent = `.fxbad{position:absolute;min-width:22px;height:22px;padding:0 calc(var(--sp-1) * 1.25);border-radius:var(--r-m);font:600 var(--fs-s)/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;color:var(--zg-ink);border:2px solid var(--zg-ink);pointer-events:none;z-index:2}
 .fxdr{position:absolute;display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);height:40px;padding:0 calc(var(--sp-1) * 2.5);box-sizing:border-box;border-radius:var(--r-m);background:var(--art-grey17);color:var(--art-gold93);pointer-events:none;z-index:3}
 .fxdri{position:relative;width:28px;height:28px;flex:0 0 28px;filter:grayscale(1)}.fxdri .pc{position:absolute;inset:0}
 .fxdrt{flex:1;min-width:0;font-style:italic;font-size:var(--fs-s);line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fxdrt b{font-style:normal;color:var(--art-amber72b)}`;

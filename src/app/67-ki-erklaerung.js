@@ -134,7 +134,7 @@ function aiPrompt(G, depth, scope) {
         ' -> ' +
         aiEval(b) +
         ' | ' +
-        (a.best === G.uci[i] ? '= Stockfish' : '') +
+        (a.best === G.uci[i] ? '= bester Zug / best move' : '') +
         (line.length ? ' ' + aiSan(G.fens[i], line) : '')
       );
     })
@@ -150,8 +150,8 @@ function aiPrompt(G, depth, scope) {
           ? '3. Kommentiere jeden mit * markierten Zug direkt nach dem Zug in { }. Dazu ein Satz vor dem ersten Zug und ein Fazit nach dem letzten.'
           : '3. Kommentiere jeden Zug direkt nach dem Zug in { }: Was will der Zug, was ändert er, was sollte man sich merken?',
         '4. Höchstens drei Sätze je Kommentar. Keine geschweiften Klammern im Text.',
-        '5. Bewertungen und Varianten nur aus den Stockfish-Daten unten. Rechne nichts selbst und erfinde keine Züge.',
-        '6. Wo ein anderer Zug klar besser war, zeige die Stockfish-Linie als Variante in ( ) mit bis zu ' +
+        '5. Bewertungen und Varianten nur aus den geprüften Daten unten. Rechne nichts selbst und erfinde keine Züge.',
+        '6. Wo ein anderer Zug klar besser war, zeige die geprüfte Linie als Variante in ( ) mit bis zu ' +
           depth +
           ' Zügen und erkläre die Idee dahinter.',
         '7. Behaupte nicht zu wissen, was die Spieler gedacht haben. Wenn du etwas nicht sicher sagen kannst, lass es weg.',
@@ -170,8 +170,8 @@ function aiPrompt(G, depth, scope) {
           ? '3. Comment on every move marked with * right after the move in { }. Add one sentence before the first move and a conclusion after the last.'
           : '3. Comment on every move right after it in { }: what does it want, what does it change, what should one remember?',
         '4. At most three sentences per comment. No curly braces inside the text.',
-        '5. Take evaluations and variations only from the Stockfish data below. Do not calculate yourself and do not invent moves.',
-        '6. Where another move was clearly better, show the Stockfish line as a variation in ( ) with up to ' +
+        '5. Take evaluations and variations only from the checked data below. Do not calculate yourself and do not invent moves.',
+        '6. Where another move was clearly better, show the checked line as a variation in ( ) with up to ' +
           depth +
           ' moves and explain its idea.',
         '7. Do not claim to know what the players were thinking. If you are not sure about something, leave it out.',

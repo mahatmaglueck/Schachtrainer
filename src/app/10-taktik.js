@@ -89,13 +89,13 @@ function renderTac() {
   let h = '';
   if (!window.__SERVER) {
     h =
-      '<p class="hint">Taktik-Aufgaben gibt es auf deinem Server: dort lädt die App die freie Puzzle-Datenbank von Lichess.</p>';
+      '<p class="hint">Taktik-Aufgaben gibt es in deiner Nextcloud. Dort lädt die App die freie Sammlung von Lichess.</p>';
   } else if (!I) {
-    h = '<p class="hint">Taktik-Server nicht erreichbar.</p>';
+    h = '<p class="hint">Die Taktik-Aufgaben sind gerade nicht erreichbar.</p>';
   } else {
     if (!I.count) {
       h +=
-        `<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
+        `<p>Noch keine Aufgaben da. Die freie Sammlung von Lichess (ca. 250 MB) wird einmal geladen. Behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>` +
         (I.job.running
           ? `<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`
           : I.job.error
@@ -163,7 +163,7 @@ async function tacNext() {
         draw();
         return;
       }
-      o.list = mistSort(list.map(x => ({ ...x, t: o.t })));
+      o.list = mistSort(list.map(x => mistLine({ ...x, t: o.t })).filter(x => !mistState().nix[mistKey(x)]));
       renderTac();
     }
     const x = o.list[o.i];
@@ -173,13 +173,32 @@ async function tacNext() {
     }
     if (!x) {
       TC.p = null;
-      TC.state = o.list.length ? 'ownDone' : 'ownEmpty';
-      TC.msg = o.list.length ? T('own.done', { n: o.list.length }) : T('own.empty');
+      // Blieb nach dem Nachrechnen nichts übrig, geht es genauso weiter wie nach getaner Arbeit.
+      const fertig = o.list.length ? 'own.done' : o.raus ? 'own.gut' : '';
+      TC.state = fertig ? 'ownDone' : 'ownEmpty';
+      TC.msg = fertig ? T(fertig) + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
       draw();
       return;
     }
     o.i++;
+    // Erst nachrechnen, dann zeigen. Hält die Lösung nicht, fällt die Aufgabe weg.
+    if (!(await mistBereit(x))) {
+      if (serial !== TC.request || mode !== 'tactic' || TC.own !== o) return;
+      o.list.splice(--o.i, 1);
+      o.raus = true;
+      // Im Tagesplan rückt eine andere nach, damit die versprochene Zahl stimmt.
+      if (o.plan) {
+        const da = new Set(o.list.map(mistKey)),
+          neu = mistDue().find(y => !da.has(mistKey(y)));
+        if (neu) o.list.push(neu);
+      }
+      return tacNext();
+    }
+    if (serial !== TC.request || mode !== 'tactic' || TC.own !== o) return;
     TC.p = { id: null, fen: x.fen, moves: x.pre + ' ' + x.best, rating: '', own: x };
+    // Die nächste schon prüfen, solange an dieser gearbeitet wird.
+    const nx = o.list[o.i];
+    if (nx && !nx.ok) setTimeout(() => TC.own === o && !nx.ok && mistLauf(nx), 1500);
   } else {
     const len = epRun ? 0 : TC.len;
     let mt = null;
@@ -204,8 +223,11 @@ async function tacNext() {
         try {
           TC.mt = null;
           TC.focus = null;
-          TC.p = await api(`/api/tactics/next?theme=&level=auto`);
+          const p = await api(`/api/tactics/next?theme=&level=auto`);
+          if (serial !== TC.request || mode !== 'tactic') return;
+          TC.p = p;
         } catch (e2) {
+          if (serial !== TC.request || mode !== 'tactic') return;
           TC.state = 'err';
           TC.msg = e2.message;
           draw();
@@ -224,6 +246,8 @@ async function tacNext() {
   TC.step = 0;
   TC.pieceShown = false;
   TC.hintStage = 0;
+  TC.tipp = 0;
+  TC.weg = TC.probe = TC.line = TC.rt = TC.ln = null;
   TC.hinted = false;
   TC.help = false;
   TC.done = false;
@@ -233,7 +257,7 @@ async function tacNext() {
   TC.msg = '';
   draw();
   setTimeout(() => {
-    if (mode != 'tactic' || TC.request !== serial) return;
+    if (mode != 'tactic' || TC.request !== serial || !TC.p) return;
     mvUci(TC.g, TC.sol[0]);
     TC.startFen = TC.g.fen();
     TC.step = 1;
@@ -243,6 +267,7 @@ async function tacNext() {
       state.familiar[TC.p.id] = true;
       lpStore(state);
     }
+    if (TC.p.lp?.demo) return lpDemo(serial);
     TC.state = 'try';
     TC.t0 = Date.now();
     TC.msg = TC.ask = tacAsk();
@@ -257,60 +282,6 @@ function ownHang(before, after, reply) {
     h = new Chess(after),
     color = h.turn();
   return studyFind(g, p => p.color === color).length === studyFind(h, p => p.color === color).length;
-}
-// Beide Varianten beginnen nach demselben Gegnerzug. Auch für alte Aufgaben
-// ohne gespeicherte Antwort und für akzeptierte Alternativen neu prüfen.
-function ownCompare(x, u) {
-  const g = new Chess(x.fen);
-  if (!mvUci(g, x.pre)) return '';
-  const a = new Chess(g.fen()),
-    b = new Chess(g.fen());
-  const m = mvUci(a, u || x.best),
-    old = x.mine && mvUci(b, x.mine);
-  if (!m) return '';
-  const move = de(m.san),
-    line = t => '<br>' + esc(t);
-  let out = old ? line(T('own.then', { opp: x.opp || '?', mine: de(old.san) })) : '';
-  out += line(T('own.now', { m: move }));
-  if (a.in_checkmate()) return out + ' ' + esc(T('tac.st.mate'));
-  if (!old || old.san === m.san) return out;
-  const mate = openMate(b);
-  if (mate && !openMate(a)) return out + line(T('own.prevent', { m: de(mate.san) }));
-  const replies = b.moves({ verbose: true });
-  const reply = x.reply ? replies.find(r => r.from + r.to + (r.promotion || '') === x.reply) : null;
-  const loose = r =>
-    r.captured && 'nbrq'.includes(r.captured) && ownLoose(b.fen(), r.from + r.to + (r.promotion || ''));
-  const hit = reply ? loose(reply) && reply : replies.find(loose);
-  const target = hit && hit.to === m.from ? m.to : hit?.to;
-  if (
-    hit &&
-    !old.captured &&
-    !a
-      .moves({ verbose: true })
-      .some(
-        r =>
-          (r.to === hit.to || r.to === target) && r.captured && ownLoose(a.fen(), r.from + r.to + (r.promotion || '')),
-      )
-  )
-    return out + line(T('own.avoids', { a: de(old.san), b: de(hit.san), s: hit.to }));
-  if (reply) out += line(T('own.reply', { a: de(old.san), b: de(reply.san) }));
-  if (a.in_check()) return out + line(T('tac.st.check'));
-  if ('nb'.includes(m.piece) && m.from[1] === (m.color === 'w' ? '1' : '8') && m.to[1] !== m.from[1])
-    return out + line(T('open.good.develop', { m: move }));
-  // Ein freigemachtes Feld nur nennen, wenn die Figur tatsächlich dorthin ziehen kann.
-  const next = thinkTurn(a, m.color);
-  const path = next
-    ?.moves({ verbose: true })
-    .find(
-      r =>
-        'brq'.includes(r.piece) && r.to === m.from && b.get(r.to)?.color === m.color && b.get(r.from)?.type === r.piece,
-    );
-  if (path) return out + line(T('own.opens', { a: path.from, b: path.to }));
-  const sq = ['e4', 'd4', 'e5', 'd5', 'c4', 'f4', 'c5', 'f5', ...STUDY_SQ].find(
-    s => studyHits(a, m.to, s) && !studyHits(g, m.from, s) && !studyHits(b, old.to, s),
-  );
-  if (sq) return out + line(T('own.controls', { a: m.to, b: sq }));
-  return out + line(T('help.theo', { a: de(old.san), b: move }));
 }
 // Neues Thema: erst der erklärende Satz, dann die Aufgabe. Die Probe, freie Aufgaben und Aufgaben auf Zeit bleiben ohne.
 // data-still: Dafür gibt es noch keine Aufnahmen. data-auf: Die Blase zeigt ihn ganz (coClamp).
@@ -328,7 +299,8 @@ function tacTeach() {
     ? ''
     : `<span data-still data-auf>${esc(lpMeaning(c.id))}</span><br>`;
 }
-const tacAsk = () => tacTeach() + tacPrompt();
+// Bei freien Aufgaben steht am Anfang nur, wer am Zug ist. Die Frage kommt mit dem ersten Fehlversuch oder mit „Tipp“ (10c-loesungsweg.js).
+const tacAsk = () => (tacFree() ? (TC.tipp ? esc(tippText(TC.tipp)) : tippStart()) : tacTeach() + tacPrompt());
 function tacPrompt() {
   const c = T(TC.g.turn() === 'w' ? 'own.white' : 'own.black');
   const card = TC.p?.lp;
@@ -342,7 +314,7 @@ function tacPrompt() {
   if (card?.pace) return T('own.find', { c }) + ' · ' + (card.pace === 30 ? T('lp.pace') : card.pace + ' s');
   if (card?.directed)
     return T('lp.destination', { p: T(LP_SKILLS[card.id - 1].label), t: TC.sol[TC.step].slice(2, 4) });
-  if (card?.rule != null) return T('lp.ask' + card.rule);
+  if (card?.rule != null) return lpRuleText(TC.p, 'g');
   if (card) {
     const goal = T(LP_SKILLS[card.id - 1].label);
     if (card.kind === 'take') return goal + ' · ' + T('lp.take');
@@ -357,17 +329,7 @@ function tacPrompt() {
     const question = T(cue || (method ? 'think.' + method : 'think.q4'));
     return goal + ' · ' + question;
   }
-  if (TC.p?.own) {
-    if (!coOnL()) return T('own.find', { c });
-    const id = coach().id;
-    return id === 'fridolin' && TC.g.in_check() ? T('lesson.fridolin.check') : thinkText(TC.g, id);
-  }
-  const k = thinkPick(TC.g);
-  if (thinkState().off) return '';
-  if (k === 6 || k === 7) return thinkQ(k, coOnL() ? coach().id : '');
-  if (coOnL() && !TC.mt)
-    return T(coach().id === 'fridolin' && TC.g.in_check() ? 'lesson.fridolin.check' : 'lesson.' + coach().id);
-  return (TC.g.turn() === 'w' ? 'Weiß' : 'Schwarz') + ' am Zug – finde den besten Zug.';
+  return tippStart();
 }
 function lpRuleOpen() {
   return TC.p?.lp?.rule != null && !TC.p.lp.pace;
@@ -495,11 +457,11 @@ function tacCard() {
   $('otrack').innerHTML = '';
   let lb = 'Taktik',
     tx = TC.msg || '';
-  if (TC.state == 'off') tx = 'Taktik-Aufgaben gibt es auf deinem Server.';
+  if (TC.state == 'off') tx = 'Taktik-Aufgaben gibt es in deiner Nextcloud.';
   if (p && (TC.state == 'solved' || TC.state == 'show' || TC.theme))
     lb = (p.themes_de || []).slice(0, 3).join(' · ') || 'Taktik';
-  if (p?.own) lb = TC.done ? T('own.compare') : T('own.goal');
-  if (TC.state == 'solved') lb = '✓ ' + lb;
+  if (p?.own) lb = TC.weg?.on ? T('weg.why') : T('own.goal');
+  if (TC.state == 'solved' && !(p?.own && TC.weg?.on)) lb = '✓ ' + lb;
   $('onum').textContent = '';
   $('olabel').innerHTML = p?.lp
     ? esc(T(TC.done ? 'audit.result.' + TC.lpOutcome : 'learn.unrated'))
@@ -524,8 +486,6 @@ function tacCard() {
       : tx + (st ? st.h : '');
   if (st) {
     st.bind($('otext'));
-    if (TC.own && coOnL() && TC.vi === TC.vh.length && TC.vh[1]?.c === TC.me)
-      mentorRecap($('otext'), TC.startFen, TC.vh[1].u);
   }
   if (p?.lp) {
     const c = p.lp;
@@ -543,7 +503,9 @@ function tacCard() {
         ? stT(['Erneut versuchen', 'Try again'])
         : TC.state === 'ownEmpty'
           ? stT(['Meine Partien', 'My games'])
-          : T('train.back');
+          : TDL.run
+            ? trainingEnd().t
+            : T('train.back');
     if (hjMis('own')?.k === 'hoe1') {
       extRow(T('learn.examples'), action, 'a');
       if (TC.state === 'off') $('prepb').classList.add('hide');
@@ -561,7 +523,7 @@ function tacCard() {
     label =
       active && TC.hintStage === 2
         ? trRaw('Lösung')
-        : active && TC.hintStage === 1
+        : active && TC.hintStage === 1 && (!tacFree() || TC.tipp === 3)
           ? T(lpRuleOpen() ? 'lp.target' : 'lesson.piece')
           : trRaw('Tipp');
   const next =
@@ -587,9 +549,20 @@ function tacCard() {
     chat.id = 'tacChat';
     chat.onclick = tacticDialog;
     $('preprow').append(chat);
+    for (const [id, go] of [
+      ['tacProbe', probeAuf],
+      ['tacZweifel', mistZweifel],
+    ]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = id;
+      b.onclick = go;
+      $('preprow').append(b);
+    }
   }
   boardTools($('preprow'), 'tactic');
-  toolCaption('prepa', 'bulb', label);
+  const warum = !active && !!TC.weg && (!TC.weg.on || !!TC.probe);
+  toolCaption('prepa', 'bulb', TC.probe ? T('probe.end') : warum ? T('weg.why') : label);
   $('tacChat').onclick = p?.lp ? lessonNote : tacticDialog;
   if (p?.lp) toolCaption('tacChat', 'book', T('mx.notes'));
   else toolCaption('tacChat', 'message', T('mx.chat'), trRaw('Trainer fragen'));
@@ -600,11 +573,17 @@ function tacCard() {
     next,
     active && !p?.lp ? next + ' · ' + trRaw('Überspringen') : next,
   );
+  toolCaption('tacProbe', 'wechsel', T('probe.t'));
+  toolCaption('tacZweifel', 'search', T('zwei.t'));
+  $('tacProbe').classList.toggle('hide', active || !TC.weg || !!TC.probe || TC.weg.L.gs[1].game_over());
+  $('tacZweifel').classList.toggle('hide', active || !p?.own);
+  $('tacProbe').disabled = $('tacZweifel').disabled = !!TC.busy;
   $('tacChat').disabled = $('prepshare').disabled = !!TC.busy;
   // Fertig: „Nächste Aufgabe“ steht schon groß unter dem Brett, ein Tipp hilft nicht mehr.
   if (!active) {
-    $('prepa').classList.add('hide');
-    krKnopf('prepb', tacNavNext() ? tacWeiter() : next, true);
+    $('prepa').classList.toggle('hide', !warum);
+    $('prepa').disabled = !warum || TC.busy;
+    krKnopf('prepb', !TC.probe && wegOffen() ? trRaw('Weiter') : tacNavNext() ? tacWeiter() : next, true);
     $('prepb').classList.add('pri');
   }
   if (p?.lp?.privateCard) $('prepshare').classList.add('hide');
@@ -695,8 +674,12 @@ function tacticDialog() {
   };
 }
 function tacTap(n) {
+  if (TC.probe) return probeTap(n);
   if (TC.state != 'try' || TC.busy) return;
   if (strategyField()) return strategySquare(n);
+  // Neue Zughilfe-Stufe: einmal sagen, sobald man eine Figur nimmt und in der Blase noch nichts steht.
+  const neu = tacFree() && !TC.msg && !TC.tipp && TC.g.get(n)?.color === TC.g.turn() ? zhAnsage() : '';
+  if (neu) TC.msg = esc(neu);
   const r = extSel(n);
   if (!r) return;
   tacAttempt(r);
@@ -756,6 +739,7 @@ function tacAttempt(r) {
       mvUci(TC.g, TC.sol[TC.step]);
       TC.step++;
       TC.hintStage = 0;
+      TC.tipp = 0;
       TC.msg = 'Und jetzt?';
       draw();
     }, 500);
@@ -781,19 +765,34 @@ function tacAttempt(r) {
       b = new Chess(fen);
     mvUci(a, r.u);
     mvUci(b, want);
-    Promise.all([evalPos(a.fen(), 300), evalPos(b.fen(), 300)]).then(([ea, eb]) => {
+    Promise.all([evalPos(a.fen(), 500), evalPos(b.fen(), 500)]).then(([ea, eb]) => {
       if (TC.request !== serial) return;
       TC.busy = false;
       if (mode != 'tactic' || !TC.p || !TC.p.own) return;
-      if (ea && eb && ea.src != 'keine' && pov(eb, me) - pov(ea, me) < 0.08) {
+      if (ea && eb && ea.src != 'keine' && pov(eb, me) - pov(ea, me) < WEG_GLEICH) {
         mvUci(TC.g, r.u);
         TC.step = TC.sol.length;
         TC.alt = true;
+        TC.line = [r.u, ...(ea.pv || [])];
         tacDone(true);
         return;
       }
-      tacMiss(r);
+      tacMiss({ ...r, dann: ea?.pv?.[0] });
     });
+    return;
+  }
+  if (tacFree() && rtRechnen(TC.g.fen(), r.u, wegLinie())) {
+    const serial = TC.request,
+      a = new Chess(TC.g.fen());
+    mvUci(a, r.u);
+    TC.help = TC.busy = true;
+    evalPos(a.fen(), 300)
+      .catch(() => null)
+      .then(e => {
+        if (TC.request !== serial) return;
+        TC.busy = false;
+        if (mode === 'tactic') tacMiss({ ...r, dann: e?.pv?.[0] });
+      });
     return;
   }
   tacMiss(r);
@@ -805,6 +804,7 @@ function tacMark() {
 }
 // Fehlversuch: zuerst die Antwort des Gegners nennen und am Brett zeigen. Die Frage der Lehrperson folgt nur, wenn es keine gibt.
 function tacMiss(r) {
+  if (tacFree()) return tippMiss(r);
   const fen = TC.g.fen(),
     coached = coOnL();
   let hit = null,
@@ -853,7 +853,15 @@ function tacRecord(ok, from) {
     result,
   });
 }
+/* Das Schlusswort im Ton des Trainers: glatt gelöst, nach einem Fehlversuch, mit Tipp oder gezeigt.
+   Solange es davon keine Aufnahme gibt, steht es nur da. Sonst bliebe auch die Erklärung danach stumm. */
+function tacSchluss(art) {
+  const id = coach().id,
+    t = T('fin.' + id + '.' + art);
+  return vlFind(vlWho(id), t).length ? esc(t) : `<span data-still>${esc(t)}</span>`;
+}
 async function tacDone(ok, from) {
+  TC.nach = '';
   if (TC.p?.lp) {
     if (TC.done) return;
     TC.state = ok ? 'solved' : 'show';
@@ -868,7 +876,7 @@ async function tacDone(ok, from) {
     if (TC.lpOutcome === 'shown') TC.lpOutcome = 'seen';
     TC.msg =
       TC.p.lp.rule != null
-        ? esc(T('lp.why' + TC.p.lp.rule))
+        ? esc(lpRuleText(TC.p, 'w'))
         : `<span data-still>${esc(T(LP_SKILLS[TC.p.lp.id - 1].label))}</span>`;
     if (TC.p.lp.pace) {
       const seconds = Math.round((Date.now() - TC.t0) / 1000);
@@ -903,11 +911,11 @@ async function tacDone(ok, from) {
         T('own.title') + ' · ' + c.source + ' · ' + c.mine + ' → ' + TC.sol[1] + ' · ' + T('think.' + tdMethod().id),
       );
     else if (c.rule != null && !c.pace) {
-      TC.msg += '<br>' + esc(T('lp.mind', { t: T('lp.limit' + c.rule) }));
+      if (c.row?.[0] !== 'x') TC.msg += '<br>' + esc(T('lp.mind', { t: T('lp.limit' + c.rule) }));
       if (ok) {
         const s = lpLoad(),
           rules = (s.rules ||= {});
-        rules[c.rule] = lpSchedule(rules[c.rule], TC.help || TC.hinted ? 1 : 3, hjToday());
+        rules[c.rule] = lpRuleNext(rules[c.rule], c.row, !TC.help && !TC.hinted);
         s.ruleIndex = ((s.ruleIndex || 0) + 1) % 22;
         lpStore(s);
       }
@@ -916,12 +924,15 @@ async function tacDone(ok, from) {
       const rule = lpIntroduction(c.id) || (tacMotif(TC.p) ? '' : lpMeaning(c.id));
       if (rule) TC.msg += '<br>' + esc(rule);
     }
+    // Eine Stufe höher oder zurück (59b-zugtiefe.js): Das steht vorn, damit man es ohne Aufklappen liest.
+    if (TC.ztSatz) TC.msg = esc(TC.ztSatz) + '<br>' + TC.msg;
     if (TC.p.lp.kind === 'plan' || TC.p.lp.kind === 'develop') {
       const t = TC.sol[1].slice(2, 4);
       const [a, b] = ['c3', 'f6'].includes(t) ? ['e4', 'd5'] : ['d4', 'e5'];
       TC.msg += '<br>' + esc(T('lp.aims', { s: t, a, b }));
     }
     draw();
+    if (TDL.due) trainingResult();
     return;
   }
   tacRecord(ok, from);
@@ -936,6 +947,7 @@ async function tacDone(ok, from) {
   if (special) epProgress(special, ok);
   try {
     if (!TC.hinted) thinkCount(ok && !TC.help, thinkKey(), TC.startFen);
+    if (ok) rtGeloest();
     hjSave();
   } catch (e) {
     stErr(e);
@@ -963,9 +975,10 @@ async function tacDone(ok, from) {
       stErr(e);
     }
   if (TC.p?.own) {
-    const u = TC.vh.at(-1)?.u;
-    const comparison = ownCompare(TC.p.own, u);
-    TC.msg = ok ? T(TC.alt ? 'own.alt' : 'own.ok') + comparison : comparison.replace(/^<br>/, '');
+    wegNeu(!ok);
+    // Allein gefunden: kurz sagen, was es bringt. Den ganzen Weg gibt es auf „Warum?“.
+    const kern = TC.weg?.steps.findLast(s => s.k != null)?.x;
+    TC.msg = ok ? [T(TC.alt ? 'own.alt' : 'own.ok'), ...(kern || [])].map(esc).join(' ') : '';
     if (ok)
       try {
         wmPuzzle(true, TC.own && TC.own.t);
@@ -1000,13 +1013,8 @@ async function tacDone(ok, from) {
     } catch (e) {
       stErr(e);
     }
-  TC.msg = ok
-    ? TC.hinted
-      ? T(TC.pieceShown ? 'grade.piece' : 'grade.clue')
-      : TC.help
-        ? T('proof.corrected')
-        : 'Gelöst! Stark.'
-    : 'Das war die Lösung.';
+  wegNeu(!ok, from);
+  TC.msg = tacSchluss(ok ? (TC.hinted ? 'tipp' : TC.help ? 'miss' : 'glatt') : 'zu');
   cofCancel();
   if (ok)
     try {
@@ -1014,9 +1022,10 @@ async function tacDone(ok, from) {
     } catch (e) {
       stErr(e);
     }
+  // Was mit der Wertung passiert, steht nach der Erklärung.
   if (rr && (TC.help || TC.hinted || !ok) && TC.delta)
     try {
-      TC.msg +=
+      TC.nach =
         ' <span data-still>' +
         (ok && TC.hinted
           ? stT([
@@ -1042,10 +1051,12 @@ async function tacDone(ok, from) {
   }
   draw();
   tacStatus();
+  if (TDL.due) trainingResult();
 }
 function tacA() {
   if (TC.own && ['off', 'ownError', 'ownEmpty', 'ownDone'].includes(TC.state) && hjMis('own')?.k === 'hoe1')
     return studyStart('hoe1');
+  if (TC.done && tacFree() && TC.weg && !TC.busy) return TC.probe ? probeZu() : wegGeh(0);
   if (TC.state !== 'try' || TC.busy) return;
   const want = TC.sol[TC.step];
   if (!want) return;
@@ -1053,6 +1064,12 @@ function tacA() {
   if (!TC.hinted && !TC.p?.lp?.travel) thinkOn();
   TC.reply = null;
   TC.hinted = true;
+  if (tacFree() && (TC.tipp || 0) < 4) {
+    TC.msg = tippWeiter();
+    if (TC.tipp === 4) TC.pieceShown = true;
+    draw();
+    return;
+  }
   if (!TC.hintStage) {
     // Ein Tipp sagt immer etwas Neues. Was schon als Frage in der Aufgabe steht, zählt nicht.
     const plain = x => {
@@ -1109,16 +1126,22 @@ function tacA() {
   TC.sol.slice(TC.step).forEach(u => mvUci(TC.g, u));
   if (TC.p?.lp?.capture === 'trade') mvUci(TC.g, TC.p.lp.reply);
   TC.step = TC.sol.length;
+  const serial = TC.request;
   tacDone(false, s0).then(() => {
+    // Inzwischen kann eine andere Aufgabe da sein.
+    if (TC.request !== serial) return;
     draw();
-    tacPlay(s0);
+    // Mit Erklärung geht es Zug für Zug, ohne spielt sich die Lösung von selbst ab.
+    if (!TC.weg?.on) tacPlay(s0);
   });
 }
 // Steht „Nächste Aufgabe“ in der Zugleiste unter dem Brett?
 // Womit der Hauptknopf nach der letzten Karte oder der letzten Aufgabe des Plans weitergeht, sonst null
 function tacEnd() {
-  const c = TC.p?.lp,
-    on = trainingOn();
+  const c = TC.p?.lp;
+  // Mitten in einer Gruppe aus „Wiederholen“ geht es mit ihrer nächsten Stellung weiter.
+  if (TDL.due && (TC.own || (c && c.number < c.total))) return null;
+  const on = trainingOn();
   if (on || !c) return on;
   if (c.free && lpFreeRound?.way) return null;
   if (c.free || c.rule != null ? !(c.number < c.total) : tdPlan().P.tasks.find(t => t.action === 'lp')?.done)
@@ -1128,6 +1151,7 @@ function tacEnd() {
 // Der goldene Knopf nach der Lösung sagt, was kommt.
 function tacWeiter() {
   const end = TC.p?.lp?.travel || TC.p?.lp?.capture || TC.own || epRun?.done ? null : tacEnd();
+  if (TC.p?.lp?.demo) return T('lp.du');
   return TC.p?.lp && TC.state === 'show'
     ? T('skill.retry')
     : TC.p?.lp?.travel || TC.p?.lp?.capture
@@ -1145,11 +1169,13 @@ function tacVClear() {
   clearTimeout(TC.pt);
   TC.playing = false;
   TC.vh = null;
-  TC.vg = null;
+  TC.vg = TC.ln = null;
   TC.vi = 0;
   TC.v0 = 0;
 }
 function tacVInit(from) {
+  TC.ln = null;
+  TC.eigen = [];
   TC.vh = TC.g
     .history({ verbose: true })
     .map(m => ({ u: m.from + m.to + (m.promotion || ''), san: m.san, c: m.color }));
@@ -1158,15 +1184,22 @@ function tacVInit(from) {
   TC.vg = null;
 }
 function tacView(i) {
-  const h = TC.vh;
+  const h = tacZuege();
   if (!h || !TC.p) return;
   i = Math.max(0, Math.min(h.length, i));
   TC.vi = i;
+  TC.probe = null;
+  wegBlatt(i);
   if (i < h.length) {
     const g = new Chess(TC.p.fen);
     for (let k = 0; k < i; k++) mvUci(g, h[k].u);
     TC.vg = g;
     TC.arrow = h[i].u;
+  } else if (TC.ln) {
+    const g = new Chess(TC.p.fen);
+    h.forEach(m => mvUci(g, m.u));
+    TC.vg = g;
+    TC.arrow = null;
   } else {
     TC.vg = null;
     TC.arrow = null;
@@ -1181,6 +1214,7 @@ function tacStop() {
 function tacPlay(from) {
   const h = TC.vh;
   if (!h) return;
+  TC.ln = null;
   tacStop();
   TC.playing = true;
   tacView(from != null ? from : TC.vi >= h.length ? 0 : TC.vi);
@@ -1234,20 +1268,19 @@ function tacMotif(p) {
   return ['endgame', 'opening'].includes(k) && t.some(x => x.startsWith('mateIn')) ? '' : k;
 }
 function tacStep() {
-  const h = TC.vh;
+  const h = tacZuege();
   if (mode != 'tactic' || !TC.p || !h || !h.length || !(TC.state == 'solved' || TC.state == 'show')) return null;
   const i = TC.vi,
     N = h.length,
-    f = TC.p.fen.split(' '),
-    bl = f[1] == 'b',
-    n0 = +f[5] || 1,
+    bl = TC.p.fen.split(' ')[1] == 'b',
     col = c => T(c == 'w' ? 'own.white' : 'own.black');
-  const num = k => {
-    const n = n0 + Math.floor((k + (bl ? 1 : 0)) / 2);
-    return h[k].c == 'w' ? n + '.' : n + '…';
-  };
+  const num = k => zlZahl(TC.p.fen, k),
+    neben = TC.ln && tacZeilenText(i);
   let x;
-  if (i == 0) x = T('tac.st.start', { c: col(bl ? 'b' : 'w') });
+  if (TC.probe) x = TC.msg;
+  else if (neben) x = neben;
+  else if (TC.weg?.on && !TC.ln) x = wegStep();
+  else if (i == 0) x = T('tac.st.start', { c: col(bl ? 'b' : 'w') });
   else {
     const m = h[i - 1],
       sm = `<strong>${esc(num(i - 1) + ' ' + de(m.san))}</strong>`;
@@ -1259,35 +1292,21 @@ function tacStep() {
         : /x/.test(m.san)
           ? ' · ' + T('tac.st.cap')
           : '';
-    if (i >= N) {
-      // data-still: steht da, wird aber nicht gesprochen. Sonst bliebe der Trainer schon beim Zug stehen und käme nie zur Erklärung.
-      x = TC.p.own ? TC.msg : `<span data-still>${x}</span><br>${TC.msg}`;
+    if (i >= N && !TC.ln) {
+      // Den letzten Zug zeigen schon Zugleiste und Zugkette. So ist die Erklärung zu sehen, ohne aufzuklappen.
+      x = TC.msg + (/#/.test(m.san) ? ` <span data-still>${esc(T('tac.st.mate'))}</span>` : '');
       const motif = TC.own ? '' : tacMotif(TC.p);
-      if (motif)
-        x += `<br><strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
-      if (m.san.endsWith('#')) x += '<br>' + esc(mateExplanation(TC.g.fen()));
+      if (motif) x += ` <strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
+      if (m.san.endsWith('#')) x += ' ' + esc(mateExplanation(TC.g.fen()));
+      x += TC.nach || '';
     }
   }
-  // Blättern geht über die eine Zugleiste unter dem Brett. Hier steht nur die Zugfolge zum Antippen.
-  const html =
-    '<div class="tsl">' +
-    h
-      .map(
-        (m, k) =>
-          `<button type="button" data-sk="${k + 1}"${k + 1 == i ? ' class="on" aria-current="step"' : m.c == TC.me ? '' : ' class="op"'}>${esc(num(k) + ' ' + de(m.san))}</button>`,
-      )
-      .join('') +
-    '</div>';
-  const bind = el =>
-    el.querySelectorAll('[data-sk]').forEach(
-      b =>
-        (b.onclick = e => {
-          e.stopPropagation();
-          tacStop();
-          tacView(+b.dataset.sk);
-        }),
-    );
-  return { x, h: html, bind };
+  // Blättern geht über die eine Zugleiste unter dem Brett. Hier stehen nur die Züge zum Antippen.
+  const versuch = TC.eigen.indexOf(TC.probe),
+    an = TC.probe
+      ? { id: versuch < 0 ? 'weg' : 'eigen' + versuch, i: TC.probe.us.length + 1 }
+      : { id: TC.ln?.id || 'weg', i };
+  return { x, h: zlHtml(TC.p.fen, tacZeilen(), an), bind: el => zlBind(el, tacZu) };
 }
 function tacRate() {
   const el = $('tacrate'),
@@ -1333,25 +1352,29 @@ document.addEventListener('keydown', e => {
 });
 function tacB() {
   if (TC.busy) return;
+  if (TC.done && !TC.probe && wegOffen()) return wegGeh(TC.weg.i + 1);
   if (TC.p?.lp) {
     tacStop();
     const c = TC.p.lp;
+    // Nach dem Beispiel und nach einer angesehenen Lösung geht es mit einer anderen Stellung zum selben Grundsatz weiter.
+    if (c.rule != null && !c.pace && TC.done && (c.demo || TC.state === 'show')) return lpExample(c.rule);
     if (TC.state === 'show' && (c.travel || c.capture || c.rule != null || c.privateCard)) return lessonStart(TC.p);
     if (c.travel) return goTab('train');
     if (c.capture) {
       if (!TC.done) return goTab('train');
       if (c.number < c.total) return lessonCapture(c.number);
+      if (TDL.run) return trainingEnd().go();
       if (c.mixed) return trainingLaunch({ action: 'study', go: () => studyStart('open') });
       return goTab('train');
     }
     if (c.strategy && TC.done && c.number < c.total && strategyStart(c.number + 1, c.total, c.skip)) return;
-    if (c.privateCard) return goTab('train');
+    if (c.privateCard) return TDL.run ? trainingEnd().go() : goTab('train');
     if (TC.p.lp.free && lpFreeRound?.way && TC.done) return wayNext();
     if (TC.p.lp.free && lpFreeRound && TC.done) {
       if (TC.state !== 'show') lpFreeRound.solved++;
       if (lpFreeRound.solved < lpFreeRound.target) return lpLaunch(lpFreeRound);
     }
-    if (TC.p.lp.free || TC.p.lp.rule != null) return trainingHome().go();
+    if (TC.p.lp.free || TC.p.lp.rule != null) return (TC.done ? trainingEnd() : trainingHome()).go();
     const task = tdPlan().tasks.find(t => t.action === 'lp');
     // Nach der Lernprobe steht der Plan auf „Heute“.
     if (TC.done && c.probe && task?.done) return goTab('heute');
@@ -1360,8 +1383,8 @@ function tacB() {
   }
   if (epRun?.done) return epBack();
   if (TC.own && TC.state === 'ownEmpty') return goPartien();
-  if (TC.own && TC.state === 'ownDone') return TC.own.plan ? trainingEnd().go() : goTab('train');
-  const on = TC.done && trainingOn();
+  if (TC.own && TC.state === 'ownDone') return TDL.run ? trainingEnd().go() : goTab('train');
+  const on = TC.done && tacEnd();
   if (on) return on.go();
   // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.
   tacNext();

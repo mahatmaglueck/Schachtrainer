@@ -123,10 +123,10 @@ tpl, data = rd("trainer.html").replace("/*__REISE__*/", rd("reise.css")), rd("op
 APP = sorted(f for f in os.listdir(os.path.join(SRC, "app")) if f.endswith(".js"))
 # Zweiter Teil: Was „Heute“ nie anfasst, lädt der Browser erst danach (src/app/00-nachladen.js). Vorher darf keine Datei des ersten
 # Teils etwas daraus benutzen, auch nicht beim Abgleich von Spielständen. Das prüft tests/nachladen-browser.cjs.
-SPAET = [f + ".js" for f in """08-ueben-gegner 10-taktik 10b-unterricht 11b-partiewerkzeuge 11c-teilen 14b-spielersuche 15-schatten 15b-botwerkzeuge
+SPAET = [f + ".js" for f in """08-ueben-gegner 10-taktik 10b-unterricht 10c-loesungsweg 10d-rechentiefe 10e-zugliste 11b-partiewerkzeuge 11c-teilen 14b-spielersuche 15-schatten 15b-botwerkzeuge
 18b-meine-partien 33f-lernweg 38-held-trainerseite 42-kartenwelt 43b-nebenabenteuer 44-gegnertraining 46-vorgabe
 48c-partieende 48d-vorbild 55-nachbesprechung 57-inhalte 60-transfer 61-unterricht 62-zeitendspiel
-64-grossmeister 65-profil 65c-geschafft 66e-weltmeister 66f-champions 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise""".split()]
+64-grossmeister 65-profil 65c-geschafft 65d-dozenten 66e-weltmeister 66f-champions 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise 71i-teilen""".split()]
 for f in SPAET:
     if f not in APP:
         raise SystemExit(f"SPAET nennt {f}, die Datei gibt es nicht")
@@ -140,7 +140,14 @@ with open(os.path.join(ROOT, "data", "learning-deck.json"), encoding="utf-8") as
 # „Heute“ plant mit Kennung, Stärke und Art der Karten. Stellung, Züge und Antworten kommen mit dem zweiten Teil.
 learning += ("const LP_DECK=" + json.dumps({k: [[r[0], "", "", r[3]] + ([1] if len(r) > 4 and r[4] else []) for r in v] for k, v in deck.items()},
                                          separators=(",", ":")) + ";\n")
+# Zugtiefe je Karte und Stufen je Thema (tools/zugtiefe.cjs). Danach plant schon „Heute“.
+with open(os.path.join(ROOT, "data", "zugtiefe.json"), encoding="utf-8") as f:
+    ZT = json.load(f)
+learning += "const LP_LEITER=" + json.dumps(ZT["leiter"], separators=(",", ":")) + ",LP_TIEFEN=" + json.dumps(ZT["tiefe"], separators=(",", ":")) + ";\n"
 KARTEN = json.dumps({k: [{str(i): x for i, x in enumerate(r) if i in (1, 2, 4, 5)} for r in v] for k, v in deck.items()}, separators=(",", ":"))
+# Weitere Stellungen je Grundsatz, gesucht und nachgerechnet mit tools/grundsaetze.cjs
+with open(os.path.join(ROOT, "data", "grundsaetze.json"), encoding="utf-8") as f:
+    REGELN = json.dumps(json.load(f), separators=(",", ":"))
 # Strategiekarten: nur fachlich freigegebene Zeilen, sonst bleibt die Liste leer
 with open(os.path.join(ROOT, "inhalte/lernkarten", "lernkarten_master.csv"), encoding="utf-8") as f:
     cards = {r["card_id"]: r for r in csv.DictReader(f)}
@@ -193,7 +200,7 @@ learning += "const BILD_KLEIN=" + json.dumps(KLEIN, separators=(",", ":")) + ";\
 learning += "const BILD_WM=" + json.dumps(BILD_WM, separators=(",", ":")) + ";\n"
 MEHR_AN, MEHR_AB = "\n/*<mehr>*/\n", "\n/*</mehr>*/\n"
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP if f not in SPAET and f != LOS)
-                  + MEHR_AN + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + ");\n" + MEHR_AB + rd("app/" + LOS))
+                  + MEHR_AN + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + "," + REGELN + ");\n" + MEHR_AB + rd("app/" + LOS))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 # Chessground bringt einen fremden Figurensatz mit. Die App zeigt nur ihre eigenen Figuren.
 def chessground_css():

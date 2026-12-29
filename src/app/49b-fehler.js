@@ -19,6 +19,7 @@ function mistState() {
   M.r ||= {};
   M.at ||= {};
   M.re ||= {};
+  M.nix ||= {};
   M.q ||= [];
   return M;
 }
@@ -64,7 +65,7 @@ function mistDone(x, result) {
     delete M.re[k];
   }
   M.at[k] = day;
-  for (const part of [M.ok, M.tr, M.at, M.re]) {
+  for (const part of [M.ok, M.tr, M.at, M.re, M.nix]) {
     const old = Object.keys(part);
     if (old.length > MIST_MAX) for (const k of old.slice(0, old.length - MIST_MAX)) delete part[k];
   }
@@ -86,6 +87,7 @@ function mistMerge(a, b) {
     r,
     at: late(a.at, b.at),
     re: { ...b.re, ...a.re },
+    nix: { ...b.nix, ...a.nix },
     q: a.q?.length ? a.q : b.q || [],
   };
 }
@@ -95,10 +97,11 @@ const MIST_AGAIN = 7,
   MIST_KEEP = 20;
 function mistPool() {
   const out = new Map(),
+    nix = mistState().nix,
     add = x => {
       if (x?.fen && x.pre && x.best && x.mine) {
         const k = mistKey(x);
-        if (!out.has(k)) out.set(k, x);
+        if (!out.has(k) && !nix[k]) out.set(k, x);
       }
     };
   Object.values(MISTS.by || {})
@@ -144,6 +147,8 @@ function mistKeep() {
       ply: x.ply,
       opp: x.opp || '?',
       day: mistDay(x),
+      ...(x.game ? { game: x.game } : {}),
+      ...(x.ok ? { ok: 1, line: x.line } : {}),
     }));
   hjSave();
   // Beim allerersten Mal kommen die Fehler noch in den heutigen Plan, solange nichts davon begonnen ist.
@@ -171,6 +176,17 @@ function ownLoose(fen, reply) {
     !g.moves({ verbose: true }).some(r => r.to === m.to && r.captured)
   );
 }
+// Der Server speichert die Zugfolge als Text, hier ist sie eine Liste.
+const mistLine = x => (typeof x.line === 'string' ? { ...x, line: x.line.split(' ').filter(Boolean) } : x);
+// Hält eine Lösung nicht, ist es keine Aufgabe mehr, auch nicht im Plan und auf anderen Geräten.
+function mistWeg(x) {
+  mistState().nix[mistKey(x)] = hjToday();
+  for (const l of Object.values(MISTS.by || {})) {
+    const i = l.findIndex(y => mistKey(y) === mistKey(x));
+    if (i >= 0) l.splice(i, 1);
+  }
+  mistKeep();
+}
 // Einmal je Stand der Partien laden. Ohne Server oder bei einem Fehler bleibt die bisherige Karte.
 async function mistLoad() {
   const key = (TV.data?.games || []).length + '/' + (TV.data?.games?.[0]?.id || '');
@@ -182,7 +198,11 @@ async function mistLoad() {
     MISTS.by = Object.fromEntries(
       MIST_KINDS.map((t, i) => [
         t,
-        Array.isArray(lists[i]) ? lists[i].filter(x => x?.fen && x.pre && x.best).map(x => ({ ...x, t })) : [],
+        Array.isArray(lists[i])
+          ? lists[i]
+              .filter(x => x?.fen && x.pre && x.best && !mistState().nix[mistKey(x)])
+              .map(x => mistLine({ ...x, t }))
+          : [],
       ]),
     );
     grFromGames();
@@ -202,8 +222,7 @@ function mistPlan(t) {
   hjBackHide();
   TC.inject = null;
   TC.mt = null;
-  TC.p = null;
-  TC.state = 'idle';
+  tacLeer();
   TC.own = { t: list[0].t, list, i: 0, plan: true };
   ls.set('ot-lsub', 'taktik');
   if (view === 'taktik') tacOpen();

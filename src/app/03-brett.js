@@ -117,7 +117,7 @@ function navGo(d) {
   }
   if (mode == 'tactic' && vwOwn()) {
     tacStop();
-    tacView(d == 'f' ? 0 : d == 'l' ? TC.vh.length : TC.vi + d);
+    tacView(d == 'f' ? 0 : d == 'l' ? tacZuege().length : TC.vi + d);
     return;
   }
   const g = vwG();
@@ -148,7 +148,7 @@ function navUi() {
     navSpur(shown.i, end);
     return;
   }
-  let k, n, san;
+  let k, n, san, q;
   if (mode == 'learn') {
     k = ply;
     n = olLimit();
@@ -157,6 +157,7 @@ function navUi() {
     k = GV.i;
     n = GV.san.length;
     san = GV.san;
+    if (k && GV.cls.length) q = zgArt(k - 1);
   } else if (mode == 'prep' && vwOwn()) {
     const h = PR.g.history();
     k = h.length;
@@ -168,9 +169,11 @@ function navUi() {
         .map(m => m.san),
     );
   } else if (mode == 'tactic' && vwOwn()) {
-    k = TC.vi;
-    n = TC.vh.length;
-    san = TC.vh.map(m => m.san);
+    // Beim Gegenzug-Probieren zählt die Leiste die selbst gespielten Züge mit.
+    san = TC.probe ? [TC.vh[0].san, ...TC.probe.g.history()] : tacZuege().map(m => m.san);
+    if (!TC.probe) q = tacZuege()[TC.vi - 1]?.q;
+    n = san.length;
+    k = TC.probe ? n : TC.vi;
   } else {
     // Lernstellungen und Naschspiele haben keine Züge zum Blättern. Die Leiste steht trotzdem da, damit jedes Brett gleich aussieht.
     const g = vwG();
@@ -198,7 +201,7 @@ function navUi() {
       w = bl ? mi % 2 == 1 : mi % 2 == 0;
     lbl = `${num}${w ? '.' : '…'} ${de(san[mi] || '')}`;
   }
-  $('vlbl').innerHTML = esc(lbl) + (ok ? ' <small>· ansehen</small>' : '');
+  $('vlbl').innerHTML = `<span${zgStil(q)}>${esc(lbl)}${zgHtml(q)}</span>` + (ok ? ' <small>· ansehen</small>' : '');
   $('vlbl').classList.toggle('view', ok);
   $('bf').disabled = $('bp').disabled = !k;
   $('bn').disabled = $('bl').disabled = k >= n;
@@ -310,6 +313,33 @@ function cgRun(el, k, drop) {
     } else cgSync(el);
   }, 0);
 }
+/* Loslassen nach dem Ziehen (Wunsch von René, 28.12.2026). Läuft vor Chessground.
+   Kaum bewegt heißt angetippt: Wer am Rand der Figur ein paar Pixel verrutscht, zieht damit nicht ins Nachbarfeld.
+   Abgebrochen heißt abgewählt: Legt man die Figur zurück oder lässt sie daneben los, zöge sie sonst beim nächsten Tipp aufs Brett. */
+function cgWeit(el, e) {
+  const r = el.__cg?.state.draggable.current,
+    p = e.changedTouches?.[0] || e;
+  if (r && !r.newPiece) r.weit = Math.max(r.weit || 0, Math.hypot(p.clientX - r.origPos[0], p.clientY - r.origPos[1]));
+}
+function cgLos(el, e) {
+  cgWeit(el, e);
+  const cg = el.__cg,
+    r = cg?.state.draggable.current;
+  if (!r || r.newPiece) return;
+  const halt = el.__cgHalt === r.orig,
+    p = e.changedTouches?.[0] || e,
+    b = cg.state.dom.bounds();
+  el.__cgHalt = null;
+  if (r.weit < Math.min(12, b.width / 32)) {
+    r.started = r.keyHasChanged = false;
+    r.pos = r.origPos;
+  }
+  const tipp = !r.started || (!r.keyHasChanged && cg.getKeyAtDomPos([p.clientX, p.clientY]) === r.orig);
+  if (tipp && !halt) return;
+  setTimeout(() => {
+    if (cg.state.pieces.has(r.orig) && el.__cgTap && el.__cgCfg?.selected === r.orig) cgRun(el, r.orig);
+  }, 0);
+}
 function cgSync(el) {
   const cg = el.__cg;
   if (!cg || !el.__cgCfg) return;
@@ -398,11 +428,13 @@ function cgKbd(el) {
     cgSayKbd(el);
   });
   el.addEventListener('blur', () => {
-    el.__kbOn = 0;
+    el.__kbOn = el.__kbTaste = 0;
     cgKbdDraw(el);
   });
   el.addEventListener('keydown', e => {
     if (e.target !== el) return;
+    el.__kbTaste = 1;
+    el.classList.remove('zhAus');
     const k = el.__kbSq || 'e2',
       fl = el.__cgFlip;
     const d = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
@@ -482,6 +514,8 @@ function cgRender(el, o) {
       events: {
         select: k => {
           el.__cgLast = k;
+          // Schon gewählt und noch angefasst: Ob abgewählt oder gezogen wird, entscheidet das Loslassen (cgLos).
+          if (el.__cgCfg?.selected === k && cg.state.draggable.current?.orig === k) return (el.__cgHalt = k);
           cgRun(el, k);
         },
       },
@@ -507,6 +541,10 @@ function cgRender(el, o) {
         if (el.__cgPend && !el.__cgQ) cgSync(el);
       }, 60);
     ['pointerup', 'touchend', 'mouseup'].forEach(t => document.addEventListener(t, fl, true));
+    ['touchend', 'mouseup'].forEach(t => document.addEventListener(t, e => cgLos(el, e), true));
+    ['touchmove', 'mousemove'].forEach(t =>
+      document.addEventListener(t, e => cgWeit(el, e), { capture: true, passive: true }),
+    );
   }
   const full = cgFull(o.fen, o.turn),
     place = full.split(' ')[0],
@@ -539,6 +577,7 @@ function cgRender(el, o) {
   el.__cgFlip = !!o.flip;
   el.__cgFen = place;
   el.__cgLast = null;
+  zhBrett(el, o);
   if (el.__kbOn)
     try {
       cgKbdDraw(el);
@@ -713,7 +752,8 @@ function botLook(g, duration) {
   touch.setAttribute('aria-hidden', 'true');
   piece.append(touch);
   const squares = new Set(moves.filter(m => m.from === from).map(m => m.to));
-  for (const sq of squares) {
+  // Die Felder des Gegners sind dieselbe Hilfe wie die eigenen.
+  for (const sq of zhStufe() ? [] : squares) {
     const el = document.createElement('span'),
       x = sq.charCodeAt(0) - 97,
       y = 8 - Number(sq[1]);
@@ -985,7 +1025,7 @@ function overlay() {
           ? gOverlayItems()
           : []
         : (arrowsOn && i >= 0 && line.ann[i]) || [];
-  if (olActive() && OTRAIN.stage === 'recall' && !OTRAIN.done) items = [];
+  if (olActive() && ((OTRAIN.stage === 'recall' && !OTRAIN.done) || OTRAIN.frei)) items = [];
   if (mode == 'play' && view == 'spiel') {
     try {
       items = coachOn() ? CO.arrows : [];

@@ -396,8 +396,7 @@ function tdGo(t) {
     TC.own = null;
     TC.inject = null;
     TC.mt = null;
-    TC.state = 'idle';
-    TC.p = null;
+    tacLeer();
     tvGo('tac:' + t.theme);
     return;
   }
@@ -857,15 +856,21 @@ function tdProbeHeute() {
   const { probe } = lpLoad();
   return lpFirst() || !!(probe?.active && !probe.finished);
 }
-const tdCoachHTML = name => `<button type="button" id="tdcoachname"><span>${esc(name)}</span> ${tdIc('go')}</button>`;
+// Das kleine Gesicht im Knopf. Ohne data-cp, sonst öffnete ein Tipp das Profil des Trainers.
+const coKlein = id =>
+  `<i class="coKl" aria-hidden="true" data-ui="background-image" style="--ui-background-image:url('${hjPic('p-' + id)}');--ui-klein:url('${hjKlein('p-' + id)}')"></i>`;
+// Gesicht, Name und Pfeil: Hier wechselt man den Trainer, im Profil mit coKnopf(). Er steht an jedem Tag im Kopfbild.
+const tdCoachHTML = c =>
+  `<button type="button" id="tdcoachname" aria-label="${esc(T('co.change') + ': ' + c.n)}">${coKlein(c.id)}<span>${esc(c.n)}</span> ${tdIc('go')}</button>`;
 function tdKopfHTML(tasks, first) {
-  if (!first) return '<p class="tdsub"></p>';
-  const probe = tdProbe(first);
-  return `${probe ? '<div class="tdsub">' : ''}<p${probe ? '' : ' class="tdsub"'}><span${tdHandy() || probe ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p>${probe ? tdCoachHTML(tdMethod().n) + '</div>' : ''}<button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
+  const wer = tdCoachHTML(tdMethod());
+  if (!first) return `<div class="tdsub">${wer}</div>`;
+  return `<div class="tdsub"><p><span${tdHandy() || tdProbe(first) ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p>${wer}</div><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
 }
 function tdRender() {
   const el = $('today');
   if (!el || !HJ.s || !['heute', 'training'].includes(view)) return;
+  if (HJ.synced) zhMessen();
   // Dieselbe Fläche dient auch Trainieren. Eine offene Karte öffnet tdListPaint bei Bedarf wieder.
   el.classList.remove('tdOpen');
   JourneyAtlas.unmount();
@@ -917,7 +922,7 @@ ${first && !tdProbe(first) ? tdTrainHTML(tdTrain(tasks, first)) : ''}
   TDL.gezeigt = first?.id;
   tdStreakBind();
   if ($('tdLos')) $('tdLos').onclick = tdLos;
-  if (tdProbe(first)) $('tdcoachname').onclick = openCoaches;
+  $('tdcoachname').onclick = openCoaches;
   tdListPaint();
   stgApply();
 }

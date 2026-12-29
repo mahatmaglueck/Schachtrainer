@@ -59,6 +59,14 @@ for name in ('texts.csv', 'ui.csv'):
             soll = {fig['KDTLS'.index(a)] + b for a, b in zuege if a in 'KDTLS'}
             ist = {a + b for a, b in ZUG.findall(d[lang])}
             if ist - soll: err(f'{name}:{i}: {lang} Zug {sorted(ist - soll)} statt {sorted(soll)}')
+# Spieler lesen nichts von der Technik dahinter: Der Trainer spricht als Mensch (Wunsch von René, 28.12.2026).
+# Nur der Text zu Daten und Lizenzen nennt die Programme, das verlangen deren Lizenzen.
+TECHNIK = re.compile(r'stockfish|engine|\bservers?\b|\bserver-|servidor|serveur|сервер|движ[ок]|\bmotor(?:e|es)?\b|\bmoteurs?\b|\bsilnik|serwer|引擎|服务器|エンジン|サーバ', re.I)
+def technik(d): return [l for l, t in d.items() if l != 'key' and TECHNIK.search(t)] if not re.search(r'GPL|python-chess', d['de']) else []
+assert technik({'de': 'Stockfish rechnet …'}) and technik({'de': 'x', 'ja': 'エンジンを確認中'}) and not technik({'de': 'Ich denke nach …', 'en': 'I am engaged'})
+for name in ('texts.csv', 'ui.csv'):
+    for i, d in enumerate(csv.DictReader(open(os.path.join(ROOT, 'l10n', name), encoding='utf-8')), 2):
+        if technik(d): err(f'{name}:{i}: nennt die Technik ({", ".join(technik(d))}): {d["de"][:60]!r}')
 for f in sorted(glob.glob(os.path.join(ROOT, 'inhalte', 'geschichten', '**', 'text-*.txt'), recursive=True)):
     t, lang = open(f, encoding='utf-8').read(), f[-6:-4]
     if lang == 'pt' and TU.search(t): err(f'{os.path.relpath(f, ROOT)}: pt mischt „tu“ und „você“: {TU.search(t)[0]!r}')

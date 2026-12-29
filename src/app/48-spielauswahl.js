@@ -340,18 +340,15 @@ function spPendRow(b) {
   (SPV.botState ||= {})[b.id] = b.status;
   return `<div class="trow sprow sppend${err ? ' sperr' : ''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err ? 'warn' : 'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err && b.msg ? `<br><span class="spwhy">${esc(String(b.msg).slice(0, 200))}</span>` : ''}</small></span>${err && spTemp(b) ? `<button type="button" class="btn kr" data-spretry="${esc(String(b.id))}"${busy ? ' disabled aria-busy="true"' : ''} aria-label="${esc(T('sp.retry') + ': ' + b.name)}" title="${esc(T('sp.retry'))}">${icon('undo')}</button>` : ''}${err ? `<button type="button" class="btn kr" data-mkdel="b${esc(String(b.id))}" aria-label="${esc(T('mk.del') + ': ' + b.name)}" title="${esc(T('mk.del'))}">${icon('trash')}</button>` : ''}</div>`;
 }
-function spCanBuild() {
-  return stgCur() >= STG_EL['.tsub [data-u="gegner"]'];
-}
+// Anlegen und Nachbauen geht vom ersten Tag an, hier wie unter „Trainieren“.
 function spBuildRows() {
-  const locked = !spCanBuild();
   return [
     ['import', 'link'],
     ['create', 'plus'],
   ]
     .map(
       ([key, symbol]) =>
-        `<button type="button" class="trow sprow" data-spbuild="${key}"${key === 'import' ? ' aria-haspopup="dialog"' : ''}${locked ? ' disabled' : ''}><span class="oav">${icon(symbol)}</span><span class="tgh"><b>${esc(T('sp.' + key))}</b><small>${locked ? icon('lock') + ' ' + esc(T('sp.buildLocked')) : esc(key === 'import' ? spEngNote() : T('sp.createHint'))}</small></span></button>`,
+        `<button type="button" class="trow sprow" data-spbuild="${key}"${key === 'import' ? ' aria-haspopup="dialog"' : ''}><span class="oav">${icon(symbol)}</span><span class="tgh"><b>${esc(T('sp.' + key))}</b><small>${esc(key === 'import' ? spEngNote() : T('sp.createHint'))}</small></span></button>`,
     )
     .join('');
 }
@@ -366,7 +363,7 @@ function spEngNote() {
         : 'Lichess · Chess.com';
 }
 function spBuildOpen(button) {
-  if (!spCanBuild() || SPV.grp !== 'spezial' || !SPV.d) return;
+  if (SPV.grp !== 'spezial' || !SPV.d) return;
   const action = button.dataset.spbuild;
   const back = () => {
     if (!button.isConnected)
@@ -598,7 +595,7 @@ function spSay(t) {
 // 04: Hinweis am Importeintrag und im Formular nach dem Engine-Zustand.
 function spEngPaint() {
   const r = $('spsetup')?.querySelector('[data-spbuild=import] small');
-  if (r && spCanBuild()) r.textContent = spEngNote();
+  if (r) r.textContent = spEngNote();
   const h = $('botengoff');
   if (h) h.classList.toggle('hide', SPV.eng !== 'off');
   const g = $('bgo');
@@ -740,9 +737,9 @@ function spSelEnter(tab) {
 }
 // Woher die Partie kam: vom Tagesplan, aus einem Duell der Reise oder aus der Auswahl (null)
 function spFrom() {
-  if (TDL.run) return { t: T('today.back'), go: () => goTab('heute') };
+  if (TDL.run) return { art: 'plan', t: T('today.back'), go: () => goTab('heute') };
   const ch = mode === 'play' && game?.__story;
-  return ch ? { t: T('tab.hero'), go: () => hjStory(ch) } : null;
+  return ch ? { art: 'story', t: T('tab.hero'), go: () => hjStory(ch) } : null;
 }
 function spBack() {
   if (mode === 'gm' && !SPV.sel) return gmLeave();

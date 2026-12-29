@@ -58,17 +58,13 @@ function gRender() {
   }
   const ready = !!GV.cls.length;
   $('gstart').disabled = !me || GV.busy;
-  $('gstarthint').textContent = !me
-    ? ''
-    : ready
-      ? ''
-      : 'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
+  $('gstarthint').textContent = !me ? '' : ready ? '' : 'Beim ersten Öffnen wird die Partie ausgewertet (ca. 30–60 s).';
   if (ready) {
     const c = countMine();
     $('gstats').innerHTML = ['mmate', 'blun', 'mist', 'inacc']
       .map(
         k =>
-          `<span><i data-ui="background" style="--ui-background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k] || 0}</b></span>`,
+          `<span><i data-ui="background" style="--ui-background:${BADGE[k][1]}"></i>${CL[k][0]}: <b>${c[k] || 0}</b></span>`,
       )
       .join('');
   } else $('gstats').innerHTML = '';
@@ -84,14 +80,10 @@ function countMine() {
 
 /* ---- Schlüsselmomente: deine Fehler + starke Züge ---- */
 const BADGE = {
-  book: ['T', ART.info],
-  mmate: ['#', ART.error],
-  blun: ['??', ART.error],
-  mist: ['?', ART.amber55],
-  inacc: ['?!', ART.gold],
-  great: ['!', ART.success],
-  best: ['★', ART.success],
-  good: ['✓', ART.leaf49],
+  book: ['T', 'var(--acc)'],
+  best: ['★', zgFarbe()],
+  good: ['✓', zgFarbe()],
+  ...Object.fromEntries(Object.entries(ZGT_ART).map(([k, q]) => [k, [q, zgFarbe(q)]])),
 };
 const LABEL = {
   ...Object.fromEntries(Object.entries(CL).map(([k, v]) => [k, v[0]])),
@@ -205,7 +197,7 @@ function reviewLesson(k) {
 function autoComment(k) {
   if (isBook(k)) {
     const L = GV.op.line,
-      ex = L.ch ? L.ch.m[k] : null;
+      ex = zugText(L, k);
     return {
       label: 'Theorie',
       kurz: `Hier verlässt du die Hauptvariante ${L.name}.`,
@@ -276,8 +268,8 @@ async function claudeComment(k) {
   const bookInfo = isBook(k)
     ? `\nWICHTIG: Mit diesem Zug verlässt der Nutzer die Eröffnungs-Hauptvariante „${GV.op.line.name}“. Theoriezug wäre ${sanNum(fen, [GV.op.line.san[k]])}, Theorie-Fortsetzung ${theoryLine(k, 4)}. Erkläre die Idee des Theoriezugs; nenne ihn unter „besser“.`
     : '';
-  const data = `Zug des Nutzers: ${sanNum(fen, [GV.san[k]])} – Analyse: ${LABEL[kd]}.\nStellung vor dem Zug (FEN): ${fen}\n${asciiBoard(fen)}\nStockfish vor dem Zug: ${fmtEval(a)} (Sicht Weiß), beste Fortsetzung ${sanNum(fen, pvSan(fen, a.pv || [a.best], 5))}\nStockfish nach dem Zug: ${fmtEval(b)}, beste Antwort des Gegners ${b && b.pv ? sanNum(GV.fens[k + 1], pvSan(GV.fens[k + 1], b.pv, 3)) : '–'}\nLetzte Züge: ${sanNum(GV.fens[Math.max(0, k - 6)], GV.san.slice(Math.max(0, k - 6), k))}${bookInfo}`;
-  const prompt = `${SYS}\n\nKommentiere diesen Zug für eine Partieanalyse auf dem Handy. Antworte NUR mit JSON in genau dieser Form:\n{"kurz":"…","besser":"…","warum":"…"}\n- kurz: EIN Satz, höchstens 12 Wörter, die Kernaussage (z. B. was der Zug übersieht).\n- besser: der bessere Zug mit höchstens 2 Folgezügen und einem Halbsatz zur Idee, höchstens 15 Wörter. Leer bei starken Zügen.\n- warum: höchstens 2 kurze Sätze, du-Form, die Idee dahinter.\nNenne nur Züge aus den Stockfish-Daten. Erwähne keine Rechentiefe und keine Zahlenbewertung.\n\n${data}`;
+  const data = `Zug des Nutzers: ${sanNum(fen, [GV.san[k]])} – Analyse: ${LABEL[kd]}.\nStellung vor dem Zug (FEN): ${fen}\n${asciiBoard(fen)}\nBewertung vor dem Zug: ${fmtEval(a)} (Sicht Weiß), beste Fortsetzung ${sanNum(fen, pvSan(fen, a.pv || [a.best], 5))}\nBewertung nach dem Zug: ${fmtEval(b)}, beste Antwort des Gegners ${b && b.pv ? sanNum(GV.fens[k + 1], pvSan(GV.fens[k + 1], b.pv, 3)) : '–'}\nLetzte Züge: ${sanNum(GV.fens[Math.max(0, k - 6)], GV.san.slice(Math.max(0, k - 6), k))}${bookInfo}`;
+  const prompt = `${SYS}\n\nKommentiere diesen Zug für eine Partieanalyse auf dem Handy. Antworte NUR mit JSON in genau dieser Form:\n{"kurz":"…","besser":"…","warum":"…"}\n- kurz: EIN Satz, höchstens 12 Wörter, die Kernaussage (z. B. was der Zug übersieht).\n- besser: der bessere Zug mit höchstens 2 Folgezügen und einem Halbsatz zur Idee, höchstens 15 Wörter. Leer bei starken Zügen.\n- warum: höchstens 2 kurze Sätze, du-Form, die Idee dahinter.\nNenne nur Züge aus den Daten unten. Erwähne keine Rechentiefe und keine Zahlenbewertung.\n\n${data}`;
   const t0 = performance.now();
   try {
     const ac = new AbortController(),
@@ -316,7 +308,7 @@ function zSetMode(m) {
   Z.summary = false;
   Z.busy = false;
   Z.check = null;
-  ZV = null;
+  ZV = Z.weg = null;
   $('zshow').classList.remove('hide', 'pri');
   $('zgo').classList.add('pri');
   $('zgo').disabled = false;
@@ -342,6 +334,13 @@ function openZen(passive) {
   Z.prev = null;
   const keys = keyMoves(),
     target = zReviewTarget();
+  // Schon besprochen: nicht wieder von vorn, sondern mit dem Merksatz.
+  if (P.res.ende && keys.length) {
+    Z.open = true;
+    goPos(GV.san.length, 'schon');
+    Z.open = view == 'game';
+    return;
+  }
   if (passive || !keys.length) {
     Z.open = true;
     goPos(target ?? 0, true);
@@ -360,7 +359,7 @@ function closeZen() {
   gRender();
 }
 function goMove(k) {
-  ZV = null;
+  ZV = Z.weg = null;
   Z.summary = false;
   Z.check = null;
   Z.busy = false;
@@ -381,25 +380,27 @@ function zNavLbl() {
   if (ZV) {
     $('zprev').disabled = false;
     $('zfirst').disabled = false;
-    $('znext').disabled = true;
+    $('znext').disabled = !Z.eigen?.us[ZV.g.history().length];
     $('zlast').disabled = false;
     $('zvlbl').textContent = T('var.lbl', { n: ZV.g.history().length });
     return;
   }
   $('zfirst').disabled = $('zprev').disabled;
   $('zlast').disabled = $('znext').disabled;
-  let t = '';
+  let t = '',
+    q = '';
   if (Z.mode == 'puzzle') {
     const N = (P.list || []).length;
     t = N ? `Puzzle ${P.n + 1} / ${N}` : '';
   } else {
     const i = Z.i || 0;
     t = i ? `${Math.floor((i - 1) / 2) + 1}${(i - 1) % 2 ? '…' : '.'} ${de(GV.san[i - 1] || '')}` : 'Start';
+    if (i && GV.cls.length) q = zgArt(i - 1);
   }
-  $('zvlbl').textContent = t;
+  $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}</span>`;
 }
 function goPos(i, summary = false) {
-  ZV = null;
+  ZV = Z.weg = null;
   Z.summary = summary;
   Z.check = null;
   Z.busy = false;
@@ -409,6 +410,8 @@ function goPos(i, summary = false) {
   i = Math.max(0, Math.min(GV.san.length, i));
   Z.st = 'view';
   Z.i = i;
+  // Die Zugliste zum Fehler bleibt stehen, solange man in ihren Zügen blättert.
+  if (Z.ast != null && (summary || i < zAstVor() || i > Z.ast + ZL_WEIT)) Z.ast = Z.eigen = null;
   Z.k = i > 0 ? i - 1 : null;
   Z.sel = null;
   Z.msg = '';
@@ -486,7 +489,7 @@ function renderPlain() {
     tx.innerHTML = `${esc(stT(['Wähle eine Partie für die Analyse.', 'Choose a game to analyse.']))} <button type="button" class="btn sm" data-pvgo="">${esc(stT(['Meine Partien', 'My games']))}</button>`;
   } else if (!GV.myKnown) {
     lb.textContent = Z.i > 0 ? de(GV.san[Z.i - 1]) : 'Welche Farbe hattest du?';
-    tx.innerHTML = `${Z.i > 0 ? 'Welche Farbe hattest du? ' : ''}Dann analysiert Stockfish deine Züge.<div class="zplainbtns"><button class="btn" data-zc="w">♔ Weiß</button><button class="btn" data-zc="b">♚ Schwarz</button></div>`;
+    tx.innerHTML = `${Z.i > 0 ? 'Welche Farbe hattest du? ' : ''}Dann schaue ich mir deine Züge an.<div class="zplainbtns"><button class="btn" data-zc="w">♔ Weiß</button><button class="btn" data-zc="b">♚ Schwarz</button></div>`;
     tx.querySelectorAll('[data-zc]').forEach(
       b =>
         (b.onclick = () => {
@@ -495,7 +498,7 @@ function renderPlain() {
         }),
     );
   } else if (GV.busy) {
-    lb.textContent = 'Stockfish analysiert …';
+    lb.textContent = 'Partie wird ausgewertet …';
     tx.textContent = 'Das dauert beim ersten Mal ca. 30–60 Sekunden. Den Fortschritt siehst du unten.';
   } else {
     lb.textContent = Z.i > 0 ? de(GV.san[Z.i - 1]) : 'Startstellung';
@@ -605,6 +608,8 @@ function zReviewCard(keys) {
   $('zgo').textContent = list.length ? T('review.explain') : trRaw('Weiter');
 }
 function zAdvance() {
+  if (Z.weg && zWegGeh(1)) return;
+  if (['ende', 'schon'].includes(Z.summary)) return zZiel().go();
   if (zOverview()) {
     const first = zReviewTarget() ?? keyMoves()[0];
     if (first !== undefined) goMove(first);
@@ -612,7 +617,7 @@ function zAdvance() {
     return;
   }
   const next = nextKey();
-  if (next === null) goPos(zReviewTarget() ?? GV.san.length, true);
+  if (next === null) zSchluss();
   else goMove(next);
 }
 function renderZen() {
@@ -628,6 +633,7 @@ function renderZen() {
     }
   }
   if (!Z.open) return;
+  if (Z.weg) return zWegZeig();
   if (Z.mode == 'plain') {
     renderPlain();
     return;
@@ -703,7 +709,11 @@ function renderZen() {
   }
   // Karte
   $('zen').classList.toggle('reviewSummary', zOverview());
-  if (!zOverview()) zCard(lesson);
+  if (!zOverview()) {
+    if (lesson) Z.ast = Z.k;
+    zCard(lesson);
+    zZugliste();
+  }
   // Zeitleiste
   const n = GV.san.length,
     keys = keyMoves();
@@ -722,7 +732,9 @@ function renderZen() {
   // Knöpfe
   $('zbetter').classList.add('hide');
   $('zsolvet').textContent = trRaw('Fehler-Puzzle');
-  if (zOverview()) zReviewCard(keys);
+  const ende = ['ende', 'schon'].includes(Z.summary);
+  if (ende) zEndCard();
+  else if (zOverview()) zReviewCard(keys);
   else {
     const canTry = puzzleList().includes(Z.k);
     $('zshow').classList.toggle('hide', !canTry);
@@ -730,12 +742,13 @@ function renderZen() {
     $('zshow').disabled = !canTry || !!Z.busy;
     $('zshow').textContent = trRaw('Lösen');
     $('zgo').classList.add('pri');
-    $('zgo').textContent = nextKey() === null ? T('review.title') : trRaw('Weiter');
+    $('zgo').textContent = nextKey() === null ? trRaw('Fertig') : trRaw('Weiter');
     const index = keys.indexOf(Z.k);
     if (index >= 0)
       $('znum').textContent = T('review.index', { n: index + 1, m: keys.length }) + ' · ' + $('znum').textContent;
   }
-  zTools('puzzle', 'forward');
+  zTools(ende ? 'neustart' : 'puzzle', 'forward', ende);
+  if (ende) toolCaption('zbetter', 'swords', trRaw('Neue Partie'));
   $('zprev').disabled = Z.st != 'view' || Z.i == 0;
   $('znext').disabled = Z.st != 'view' || Z.i == n;
   zNavLbl();
@@ -795,19 +808,19 @@ function zCard(lesson) {
   const c = lesson ? null : GV.cm[k],
     cc = lesson || (c && c.src == 'claude' ? { ...c, label: isBook(k) ? 'Theorie' : '' } : autoComment(k));
   if (cc.besser && isErr(k) && Z.open) pRemember(k, 'help');
-  renderComment(tx, cc);
+  // Bei einem Fehler führt „Warum?“ Zug für Zug durch die bessere Folge.
+  renderComment(tx, lesson && cc.besser ? { ...cc, liste: true, warum: '', weg: () => zWegAuf(k) } : cc);
   lpReport(tx, fen, GV.uci[k], k);
   lpShowNotes(tx, GV.trainerNotes?.[k]);
-  if (lesson && cc.besser) mentorRecap(tx, fen, GV.uci[k]);
   if (c && c.src == 'claude') {
-    src.textContent = 'Kommentar: Claude · geprüft mit Stockfish';
+    src.textContent = 'Kommentar: Claude · geprüft';
   } else {
     src.textContent =
       GV.cmPending === k
         ? 'Claude schreibt einen Kommentar …'
         : GV.cls[k] && GV.cls[k].unsure
-          ? 'Automatischer Kommentar · Bewertung unsicher'
-          : 'Automatischer Kommentar aus Stockfish-Daten';
+          ? 'Bewertung unsicher'
+          : '';
   }
 }
 // Was der Gegner nach deinem Zug tun kann. Steht immer offen da, es ist der Kern der Erklärung.
@@ -819,6 +832,15 @@ function zFolge(el, t) {
     el.append(p);
   }
 }
+function zWarum(el, go) {
+  if (!go) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'zwhy';
+  b.textContent = T('weg.why');
+  b.onclick = go;
+  el.append(b);
+}
 function renderComment(el, c) {
   el.innerHTML = '';
   c = { ...c, kurz: zAnrede(c.kurz), folge: zAnrede(c.folge), warum: zAnrede(c.warum) };
@@ -829,7 +851,8 @@ function renderComment(el, c) {
   zFolge(el, c.folge);
   if (c.besser) {
     const b = document.createElement('p');
-    b.className = 'zbt';
+    // Steht der bessere Zug schon in der Zugliste, wird der Satz nur gesprochen.
+    b.className = c.liste ? 'zbt vh' : 'zbt';
     const l = document.createElement('span');
     l.className = 'zl';
     l.textContent = c.label || 'Besser';
@@ -837,6 +860,7 @@ function renderComment(el, c) {
     b.appendChild(document.createTextNode(c.besser.replace(/^besser( war)?:?\s*/i, '')));
     el.appendChild(b);
   }
+  zWarum(el, c.weg);
   if (c.warum) {
     const open = Z.why;
     const w = document.createElement('p');
@@ -848,9 +872,7 @@ function renderComment(el, c) {
     t.textContent = open ? 'Weniger' : 'Warum?';
     t.onclick = () => {
       Z.why = !Z.why;
-      const recap = el.querySelector('.mentorRecap');
       renderComment(el, c);
-      if (recap) el.append(recap);
       el.querySelector('.zwhy')?.focus({ preventScroll: true });
     };
     if (open) {

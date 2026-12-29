@@ -49,7 +49,9 @@ module.exports=async function cards(browser){
   assert.equal(await p.evaluate(()=>lpLoad().minutes),0)
   await p.locator('#trainingBack').click()
   await all();await p.locator('[data-td=classRule]').click()
-  await p.waitForFunction(()=>TC.p?.lp?.rule!=null&&TC.state==='try')
+  // Beim ersten Mal zeigt der Trainer ein Beispiel, danach ist man selbst dran.
+  await p.waitForFunction(()=>TC.p?.lp?.demo&&TC.done);await p.evaluate(()=>tacB())
+  await p.waitForFunction(()=>TC.p?.lp?.rule!=null&&TC.state==='try'&&!TC.busy)
   // „Überspringen“ ist ein Kreis mit Zeichen, sein Name bleibt für Vorleser und als Hinweis erhalten.
   assert.deepEqual(await p.locator('#prepb').evaluate(b=>{const r=b.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),b.ariaLabel.includes(trRaw('Überspringen')),b.title===b.ariaLabel]}),[44,44,true,true])
   await p.locator('#trainingBack').click()

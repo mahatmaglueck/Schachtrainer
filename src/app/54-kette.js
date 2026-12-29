@@ -372,6 +372,7 @@ function chainEnd(s) {
     const next = tdPlan().tasks.find(t => t.action === 'lp' && !t.done);
     return next ? { t: T('train.next'), go: () => trainingLaunch(next) } : trainingEnd();
   }
+  if (TDL.run && TDL.due) return trainingEnd();
   return { t: T('chain.back'), go: () => goTab('trainer') };
 }
 // Abschluss eines Schritts. Ein Abbruch vor dem Lösen speichert nichts.

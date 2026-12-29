@@ -15,7 +15,7 @@ vm.runInContext(fs.readFileSync(process.argv[2] || path.join(root, 'src/engine.j
   ${study.slice(study.indexOf('const STUDY_SQ ='),study.indexOf('function studyHits'))}
   function studyFind(g,test){return STUDY_SQ.filter(sq=>g.get(sq)&&test(g.get(sq),sq))}
   ${read('49b-fehler.js').match(/function ownLoose\([\s\S]*?\n}\n/)[0]}
-  ${tac.slice(tac.indexOf('function ownHang'),tac.indexOf('function ownCompare'))}
+  ${tac.slice(tac.indexOf('function ownHang'),tac.indexOf('// Neues Thema: erst der erklärende Satz'))}
  `,ctx)
  const hanging=(fen,move,reply)=>{
   const g=new ctx.Chess(fen)

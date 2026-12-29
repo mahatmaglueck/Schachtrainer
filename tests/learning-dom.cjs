@@ -52,7 +52,8 @@ function checkHome(w,lang){
  assert.ok(q('#tdTrain #tdgo'))
  assert.equal(q('#tdnext').textContent,w.eval("tdPlan().tasks.find(t=>!t.done).t"))
  assert.equal(q('#tdcoach').closest('button'),null)
- assert.equal(w.document.querySelectorAll('.tdco button').length,1)
+ assert.equal(w.document.querySelectorAll('.tdco button').length,0)
+ assert.equal(w.document.querySelectorAll('#today .tdhero #tdcoachname').length,1)
  const portrait=q('#tdcoach').style.getPropertyValue('--ui-background-image')
  for(const key of ['lesson.hint','lesson.improved','lesson.repeat','lesson.retry','own.empty','own.unavailable']){
   const text=w.eval("T('"+key+"',{n:2,move:'e5'})")
@@ -104,7 +105,7 @@ function checkHome(w,lang){
  assert.match(q('#today .tdhero').getAttribute('style'),/dorf3\.jpg/)
  assert.match(q('#today .tdcolumns #tdreise .tdArt').getAttribute('style'),/atlas-s\.jpg/)
  assert.equal(q('#today .hjAtlas'),null)
- assert.equal(q('#tdcoachname').dataset.stg,'3')
+ assert.equal(q('#tdcoachname').dataset.stg,undefined)
  if(lang!=='de')assert.doesNotMatch(q('#today .tdsay').textContent,/Apfelkuchen/)
 }
 function checkSkills(w){
@@ -112,7 +113,7 @@ function checkSkills(w){
  assert.equal(w.document.querySelectorAll('#tvf [data-f]').length,5)
  assert.equal(q('#tvskills [data-f="tac"] .tvmsv'),null)
  assert.equal(q('#tvDevTitle'),null,'Stärken und Fortschritte stehen im Verlauf')
- assert.equal(w.document.querySelectorAll('.tvWeek>span').length,7)
+ assert.equal(q('#tvStats .trainingHero,#tvStats .tvWeek'),null,'Woche und Kalender stehen nicht noch einmal im Verlauf')
  assert.ok(q('#tvStats .hint'))
  assert.equal(q('#tvStats [data-tvc]'),null)
  run("TV.data.tac.hist={'2026-03-03':1000};tvProg();tvDevelopment()")
@@ -124,7 +125,7 @@ function checkSkills(w){
  assert.equal(q('#tvHistory').open,true)
  assert.equal(q('#tvStats .tvValues').textContent,'70 % → 75 %')
  // Im Profil liegt der Verlauf auf einer eigenen Seite, die Kurve darüber
- run("goTab('trainer');prMine()");q('#prMine [data-prcard=course]').click();assert.ok(q('#prCard #tvStats')&&q('#tvHistory').open)
+ run("goTab('trainer');prMine()");q('#growWeek').click();assert.ok(q('#prCard #tvStats')&&q('#tvHistory').open)
  q('#tvStats [data-tvc]').click()
  assert.match(q('#tvpw .tvpg').textContent,/70 % → 75 %/)
  q('#tvpw [data-x]').click()
@@ -1142,7 +1143,7 @@ async function checkProfile170(w){
  // Stärken und Fortschritte stehen in der Karte „Verlauf“ und kehren danach zurück
  const pos=e=>e.compareDocumentPosition(q('#tvDevelopment'))
  assert.ok(pos(q('#prMine'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
- run('prMine()');assert.equal(q('#meTrain'),null);q('#prMine [data-prcard=course]').click();assert.ok(q('#prCard #tvDevelopment'));run("$('prCard').__close()");assert.ok(q('#prStore #tvDevelopment'))
+ run('prMine()');assert.equal(q('#meTrain'),null);q('#growWeek').click();assert.ok(q('#prCard #tvDevelopment'));run("$('prCard').__close()");assert.ok(q('#prStore #tvDevelopment'))
  assert.equal(q('[data-part=skills]'),null)
  assert.ok(!q('#tvDevelopment').textContent.includes(run("T('prof.solid')")))
  run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-02',takeC:'2026-03-02'}};tvRender()")
@@ -1841,9 +1842,9 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
  run("TC.g=new Chess('7k/8/6K1/8/8/8/8/R7 w - - 0 1')")
  assert.equal(run("tacClue('a1a7')"),run("T('lesson.answers1')"))
  run("CO.id='fridolin';TC.g=new Chess('4k3/8/8/8/8/8/8/4K2r w - - 0 1')")
- assert.equal(run('tacPrompt()'),run("T('lesson.fridolin.check')"))
+ assert.match(run('tacPrompt()'),/steht im Schach/)
  run("TC.g=new Chess('4k3/8/8/8/8/8/8/R3K3 w - - 0 1')")
- assert.equal(run('tacPrompt()'),run("T('lesson.fridolin')"))
+ assert.match(run('tacPrompt()'),/Weiß ist am Zug\.</)
  run("TC.g=new Chess('4k3/8/8/8/1p6/8/1P6/4K3 w - - 0 1')")
  assert.equal(run("tacClue('b2b3')"),run("T('lesson.options1',{n:1})"))
  run("CO.id=__co[0];CO.on=__co[1];TC.p=null")
@@ -1854,14 +1855,14 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
  run("goTab('heute')")
  if(q('#tdStreak')){
   q('#tdStreak').click();q('#classWeek').click()
-  const cells=[...w.document.querySelectorAll('.trainingScroll [data-day]')],c=cells[cells.length-3]
+  const cells=[...w.document.querySelectorAll('#classYear .trainingScroll [data-day]')],c=cells[cells.length-3]
   c.click()
-  assert.ok(!q('.trDay')?.childElementCount)
+  assert.ok(!q('#classYear .trDay')?.childElementCount)
   assert.ok(c.classList.contains('trChosen'))
-  q('[data-dd="1"]').click()
+  q('#classYear [data-dd="1"]').click()
   assert.ok(cells[cells.length-2].classList.contains('trChosen'))
-  q('.trSelected').click()
-  assert.ok(q('.trDay').childElementCount)
+  q('#classYear .trSelected').click()
+  assert.ok(q('#classYear .trDay').childElementCount)
  }
  // 13: Minispieltitel ohne Gegner und Elo, Gegner steht in der Gegnerzeile
  if(run("mgOpen('bauern')")){run("mgStart('bauern')");assert.equal(q('#otitle').textContent,'Bauernlauf');assert.match(q('#otext .obtx').textContent,/≈ \d+/);run("setView('coach')")}
@@ -1971,28 +1972,34 @@ async function checkTacticTeachers(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const before=run('TC.g.fen()'),enabled=run('CO.on')
  const hint=()=>q('#prepa').click()
- const expected={gustav:/e-Linie/,erna:/e7/,theo:/kein Schach/,fridolin:/2 Zugmöglichkeiten/,irina:/29 legale Antworten/}
- for(const [id,re] of Object.entries(expected)){
-  run(`CO.on=true;trainingCoach=COACHES.find(c=>c.id==='${id}');TC.hintStage=0;TC.hinted=false;hintSq=null;TC.msg=tacPrompt();draw()`)
-  assert.equal(q('#otext p').textContent,run("T('lesson.'+coach().id)"))
+ // Am Anfang steht nur, wer am Zug ist. Dann die passende Frage, worauf es ankommt, ein klarer Hinweis und erst danach die Figur.
+ for(const id of ['gustav','erna','theo','fridolin','irina']){
+  run(`CO.on=true;trainingCoach=COACHES.find(c=>c.id==='${id}');TC.hintStage=TC.tipp=0;TC.hinted=false;hintSq=null;TC.msg=tacAsk();draw()`)
+  const said=[q('#otext p').textContent]
+  assert.equal(said[0],run("T('tipp.start',{c:T('own.black')})"))
+  for(const label of ['Tipp','Tipp','Figur zeigen']){
+   hint()
+   said.push(q('#otext p').textContent)
+   assert.equal(run("TC.hinted"),true)
+   assert.equal(run("hintSq"),null)
+   assert.equal(q('#prepa').textContent,label)
+  }
+  assert.equal(said[1],run(`T('goal.think${id==='theo'?'':'.'+id}')`))
+  assert.match(said[3],/ e/)
   hint()
-  if(id==='erna')assert.equal(q('#otext p').textContent,run("thinkText(TC.g,'erna')"))
-  else assert.match(q('#otext p').textContent,re)
-  assert.equal(run("TC.hinted"),true)
-  assert.equal(run("hintSq"),null)
-  assert.equal(q('#prepa').textContent,'Figur zeigen')
-  hint()
+  said.push(q('#otext p').textContent)
+  assert.equal(new Set(said).size,5,said.join(' | '))
   assert.equal(run('hintSq'),'e7')
   assert.equal(q('#prepa').textContent,'Lösung')
   assert.equal(run('TC.g.fen()'),before)
  }
- run("trainingCoach=null;CO.on=false;TC.hintStage=0;hintSq=null;draw()")
- hint()
+ run("trainingCoach=null;CO.on=false;TC.hintStage=TC.tipp=0;hintSq=null;draw()")
+ for(let i=0;i<3;i++)hint()
  assert.equal(run('hintSq'),null)
  hint()
  assert.equal(run('hintSq'),'e7')
  assert.equal(q('#otext .cobub'),null)
- assert.deepEqual([...q('#preprow').children].map(b=>b.id),['prepa','tacChat','prepshare','prepb'])
+ assert.deepEqual([...q('#preprow').children].map(b=>b.id),['prepa','tacChat','prepshare','prepb','tacProbe','tacZweifel'])
  run("TC.hinted=false;TC.help=false")
  run("window.__priorSample=SAMPLE;SAMPLE=async()=>{throw Error('offline')};tacticDialog()")
  q('#tacDialog input').value='?'
@@ -2003,10 +2010,10 @@ async function checkTacticTeachers(w){
  const under=require('../data/puzzles.json').filter(row=>row[2].split(' ').some((u,i)=>i%2&&/[nbr]$/.test(u)))
  assert.equal(under.length,14)
  w.__under=under
- run(`(()=>{
-  const old={...TC},finish=tacDone,paint=draw,fly=coFly,mark=boardOk,selected=sel
+ await run(`(async()=>{
+  const old={...TC},finish=tacDone,paint=draw,fly=coFly,mark=boardOk,selected=sel,rechne=evalPos
   try{
-   draw=coFly=boardOk=()=>{}
+   draw=coFly=boardOk=()=>{};evalPos=async()=>null
    for(const [id,fen,line] of __under){
     const g=new Chess(fen),sol=line.split(' '),step=sol.findIndex((u,i)=>i%2&&/[nbr]$/.test(u))
     for(const u of sol.slice(0,step))mvUci(g,u)
@@ -2018,10 +2025,12 @@ async function checkTacticTeachers(w){
      sel=null;tacTap(u.slice(0,2));tacTap(u.slice(2,4))
      document.querySelector('#lessonPromotion [data-promote='+piece+']').click()
      if(piece==='q'&&(solved||!TC.help||g.fen()!==start))throw Error(id+' queen')
+     // Nach dem Fehlzug rechnet der Trainer kurz die Antwort aus, dann geht es weiter.
+     for(let i=0;TC.busy&&i<50;i++)await new Promise(r=>setTimeout(r,2))
     }
     if(!solved||g.get(u.slice(2,4)).type!==u[4])throw Error(id+' promotion')
    }
-  }finally{Object.assign(TC,old);tacDone=finish;draw=paint;coFly=fly;boardOk=mark;sel=selected}
+  }finally{Object.assign(TC,old);tacDone=finish;draw=paint;coFly=fly;boardOk=mark;sel=selected;evalPos=rechne}
  })()`)
  delete w.__under
  q('#tacChat').click()
@@ -2055,7 +2064,7 @@ async function checkCoachRoles(w){
  if(other){
   run(`CO.id=${JSON.stringify(other)};goTab('heute')`)
   if(run('tdMentor().id!==coach().id')){
-   assert.match(q('#tdcoachname').textContent,/Mentor/)
+   assert.match(q('#tdTrain .tdWho').textContent,/Mentor/)
    const previous=run("ls.get('ot-coach','')")
    run("ls.set('ot-coach',CO.id);hjUseMentor({m:tdMentor().id})")
    assert.equal(run("ls.get('ot-coach','')"),other)
@@ -2528,9 +2537,9 @@ async function checkSpecial176(w){
  assert.equal(q('[data-spbuild=create]').disabled,false,'eigene Figuren bleiben verfügbar')
  assert.equal(await eng({engine:{remote:true}}),'ok');assert.equal(txt('[data-spbuild=import] small'),'Lichess · Chess.com')
  assert.equal(await eng(null),'fail','Abruf fehlgeschlagen ≠ nicht eingerichtet')
- // Gesperrtes Profil: Freischaltung hat Vorrang
+ // Neues Profil: Anlegen und Nachbauen sind vom ersten Tag an offen, die fehlende Engine steht dabei
  run("stgAllSet(false);stgCur=()=>0;SPV.eng='off';spRender()")
- assert.ok(q('[data-spbuild=import]').disabled);assert.ok(txt('[data-spbuild=import] small').includes(run("T('sp.buildLocked')")))
+ for(const k of ['import','create'])assert.equal(q('[data-spbuild='+k+']').disabled,false,k);assert.equal(txt('[data-spbuild=import] small'),run("T('sp.engOff')"))
  run('stgCur=window.__stg176;stgAllSet(true);api=window.__api176')
  // 05: Handy – ausdrücklich öffnen bringt „Gegner wählen“ ins Sichtfeld, eine Zeile führt zur Karte, Abbruch zum Auslöser
  run("window.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});SPV.d=null;spRender()")
@@ -2624,8 +2633,8 @@ async function checkPlaySelection(w){
  try{
   run('stgCur=()=>0')
   q('[data-spg=spezial]').click()
-  assert.ok(q(imp).disabled&&q(create).disabled)
-  q(create).click();assert.ok(hidden('#ced'))
+  // Auch ganz am Anfang der Reise offen
+  assert.equal(q(imp).disabled,false);assert.equal(q(create).disabled,false)
  }finally{w.stgCur=stage}
  run("stgAllSet(true);spRender()")
  assert.equal(w.document.querySelectorAll('.sprow[data-spbuild] .oav svg').length,2)
@@ -2809,12 +2818,17 @@ async function checkReview(w){
  assert.match(q('#ztext').textContent,/Übersprungen/)
  assert.doesNotMatch(q('#ztext').textContent,/Anhieb/)
  assert.equal(run('P.res[3]'),'ok')
+ // Nach dem Üben fasst der Trainer zusammen. „Nochmal ansehen“ beginnt beim ersten Moment, „Warum?“ erklärt auch das Matt.
  q('#zgo').click()
+ assert.equal(run('Z.summary'),'ende')
  run("Z.solve=true")
- q('#zgo').click()
+ q('#zshow').click()
  assert.equal(run('Z.st'),'view')
- assert.ok(q('#ztext .zw:not(.hide)'))
- assert.ok(q('#ztext').textContent.includes(run("T('mate.ownrest')")))
+ q('#ztext .zwhy').click()
+ const steps=[]
+ while(run('Z.weg.i<Z.weg.steps.length-1')){steps.push(q('#ztext').textContent);q('#zgo').click()}
+ assert.ok(steps.join(' ').includes(run("T('mate.ownrest')")),steps.join(' | '))
+ run('goMove(Z.k)')
  assert.equal(run('Z.i'),4)
  assert.match(q('#znum').textContent,/Moment 1 von 1/)
  run("Z.solve=false;ls.set('ot-zsolve','0')")
@@ -2902,7 +2916,9 @@ async function checkReview(w){
   run('sheet(null)')
   await solve()
   assert.equal(run('P.round[3]'),'help')
-  assert.equal(q('#ztext .mentorRecap summary').textContent,looks[ids.indexOf(id)].question)
+  // Nach der Lösung kommt keine neue Frage, nur die Erklärung auf Wunsch
+  assert.equal(q('#ztext details.mentorRecap'),null)
+  assert.equal(q('#ztext .zwhy').textContent,run("T('weg.why')"))
  }
  assert.equal(prompts.size,5)
  w.__teacher6=oldTeacher
@@ -2915,16 +2931,20 @@ async function checkReview(w){
  q('#zgo').click()
  assert.match(q('#ztext').textContent,/Lösung angesehen/)
  q('#zgo').click()
- q('#zgo').click()
+ assert.equal(run('Z.summary'),'ende')
+ q('#zshow').click()
  assert.equal(run('Z.k'),3)
  const evidence=run('JSON.stringify(P.res)')
- q('#ztext .mentorRecap summary').click()
+ q('#ztext .zwhy').click()
+ while(run('Z.weg'))q('#zgo').click()
  assert.equal(run('JSON.stringify(P.res)'),evidence)
- q('#zgo').click()
- assert.equal(run('Z.summary'),true)
- assert.equal(run('Z.i===zReviewTarget()&&zFen()===GV.fens[Z.i]'),true)
- assert.equal(q('#zlabel').textContent,'Deine Partie im Überblick')
- run("GV.cls[3].unsure=true;openZen(true)")
+ assert.equal(run('Z.summary'),'ende')
+ assert.equal(run('Z.i===GV.san.length&&zFen()===GV.fens[Z.i]'),true)
+ assert.equal(q('#zlabel').textContent,run("T('ende.t')"))
+ // Wieder geöffnet beginnt die Besprechung nicht von vorn
+ run("openZen(true)")
+ assert.equal(run('Z.summary'),'schon')
+ run("delete P.res.ende;savePRes();GV.cls[3].unsure=true;openZen(true)")
  assert.equal(run('puzzleList().length'),0)
  assert.ok(q('#zshow.hide'))
  assert.equal(q('#zen .zbtns .pri').id,'zgo')
@@ -2951,7 +2971,7 @@ async function checkReview(w){
  assert.equal(run('Z.busy'),false)
  assert.equal(run('Z.open'),false)
  assert.equal(run('P.res[3]'),'fail')
- run("GV.my='w';setView('game');openZen(true)")
+ run("delete P.res.ende;savePRes();GV.my='w';setView('game');openZen(true)")
  assert.equal(run('puzzleList().includes(3)'),false)
  assert.ok(q('#zshow.hide'))
 }
@@ -2962,7 +2982,7 @@ async function checkMyGames(w,wait){
  assert.equal(run("Object.keys(STG_EL).some(k=>k.includes('zimp'))"),false)
  // Die Karte „Alle Partien“ im Profil hält Konten und Liste
  run("PV.on=false;setView('coach');tvRender()")
- assert.deepEqual([...w.document.querySelectorAll('#prMine .prRows h3')].map(b=>b.textContent),['Überblick','Partien'],'Das Profil zeigt, Trainieren übt')
+ assert.deepEqual([...w.document.querySelectorAll('#prMine .prRows h3')].map(b=>b.textContent),['Dein Können','Dein Weg','Partien'],'Das Profil zeigt, Trainieren übt')
  assert.ok(hidden('#pview'));q('#prMine [data-prtab=games]').click()
  assert.ok(run('PV.on'))
  assert.ok(!hidden('#pview')&&q('#tview').classList.contains('pvon'))
@@ -3082,7 +3102,7 @@ async function checkRules189(w,wait){
  const keep=run("JSON.stringify([ls.get(lpStorageKey()),ls.get('ot-today'),HJ.s])")
  const text=()=>q('#otext').textContent
  const play=u=>run(`tacAttempt({u:'${u}',mv:new Chess(TC.g.fen()).move({from:'${u.slice(0,2)}',to:'${u.slice(2,4)}'})})`)
- const open=async i=>{run(`goTab('train');lpExample(${i})`);await wait(()=>run(`view==='taktik'&&TC.state==='try'&&TC.p?.lp?.rule===${i}`))}
+ const open=async i=>{run(`goTab('train');LP_GS[${i}]=[];lpRuleNote(${i},()=>{});lpExample(${i})`);await wait(()=>run(`view==='taktik'&&TC.state==='try'&&TC.p?.lp?.rule===${i}`))}
  // Verrät ein Text das Zielfeld der Musterlösung?
  const leaks=(t,i)=>new RegExp('\\b'+run('TC.sol[1].slice(2,4)')+'\\b').test(t.replace(run(`T('lp.rule${i}')`),''))
  for(const i of [0,4,7,17]){
@@ -3506,17 +3526,18 @@ function checkAtlas(w,lang){
  assert.equal(label(),ev("T('own.goal')"))
  assert.equal(ev('TC.g.history().length'),1)
  await ev("mvUci(TC.g,'g7g6');TC.step=2;tacDone(true)")
- assert.equal(label(),'✓ '+ev("T('own.compare')"))
- const comparison=w.document.querySelector('#otext').textContent
- assert.match(comparison,/a6/)
- assert.match(comparison,/g6/)
- assert.match(comparison,/f8.*g7/)
- assert.doesNotMatch(comparison,/ungedeckt|hängen/)
- assert.match(ev("ownCompare(TC.p.own,'g8f6')"),/Sf6 bringt eine Figur ins Spiel/)
- assert.ok(!ev("ownCompare(TC.p.own,'g8f6')").includes('g6'))
- assert.match(ev("ownCompare({...TC.p.own,reply:'g1f3'},'g7g6')"),/Sf3/)
- assert.doesNotMatch(ev("ownCompare({...TC.p.own,reply:'g1g5'},'g7g6')"),/Sg5/)
- assert.match(ev("ownCompare({fen:'4k3/8/8/3p4/8/8/5N2/4K3 b - - 0 1',pre:'e8f8',best:'f2d3',mine:'f2e4',reply:'d5e4'})"),/dxe4 ohne Rückschlag/)
+ // Allein gefunden: Die Aufgabe bleibt stehen, „Warum?“ erklärt den Weg. Davor steht, was in der Partie war.
+ assert.equal(label(),'✓ '+ev("T('own.goal')"))
+ assert.ok(!w.document.querySelector('#prepa').classList.contains('hide'))
+ w.document.querySelector('#prepa').click()
+ assert.equal(label(),ev("T('weg.why')"))
+ assert.match(w.document.querySelector('#otext').textContent,/Test.*a6/)
+ assert.doesNotMatch(ev("TC.weg.steps.map(s=>s.x.join(' ')).join(' ')"),/ungedeckt|hängen/)
+ // „stark“ heißt eine Antwort nur, wenn es sie wirklich gibt
+ const weg=(x)=>ev("wegBauen('4k3/8/8/3p4/8/8/5N2/4K3 w - - 0 1',['f2d3'],"+JSON.stringify({t:'other',opp:'Test',...x})+").steps.map(s=>s.x.join(' ')).join(' ')")
+ assert.match(weg({mine:'f2g4',reply:'e8e7'}),/Ke7/)
+ assert.doesNotMatch(weg({mine:'f2g4',reply:'e8e5'}),/Ke5/)
+ assert.match(weg({mine:'f2e4',reply:'d5e4'}),/dxe4\. Der Springer auf e4 geht verloren.*was dein Gegner vorhat/)
  ev("TC.theme=''")
  await ev('tacNext()')
  assert.equal(ev('TC.state'),'ownDone')

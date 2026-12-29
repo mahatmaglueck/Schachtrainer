@@ -13,11 +13,11 @@ const RULES=[
  [/^(inbox|study-(take|hold|mate)$|end-|trip-[1-6]$|clock|train-end|lws-end|task-end)/,'puzzle'],
  [/^(free-own|train-own|mist-|gr-|pick-free-own)/,'kraft'],
  [/^(free-(endspiel|gegner)|lernpfad|lpStart|lpProbe|classRule|moves-gm|speed|daily|week|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
- [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|lpStart-due|course-n)$/,'zahl'],
+ [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|lpStart-due|course-n|g-(alone|elo|foes|skills|games|story))$/,'zahl'],
  [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch|suche|reise|frieden|wache)$/,'ziel'],
  [/^(rival|episode|ep-|bot-|coach|dev|vg-learn|mini-|calendar$)/,'portrait'],
  [/^friend-/,'buchstabe'],
- [/^(nar-|ev-|soon-|ch-|diary|more$)/,'szene']
+ [/^(nar-|ev-|soon-|ch-|chp$|diary|more$)/,'szene']
 ]
 const SIGN={}
 module.exports=async function tiles(browser,out){
@@ -67,7 +67,7 @@ async function one(browser,out,width,height,theme){
    let id=String(x.id).replace(/^pick-/,'');if(/^lws-\d/.test(id))id='lws-'+step[+id.slice(4)];if(/^task-/.test(id)&&!/^task-(opening|end)/.test(id))continue
    // „Als Nächstes“ im Profil trägt das Bild seiner Aufgabe, wie auf „Heute“.
    if(id==='train-next'||id==='train:0')continue
-   if(id==='lpStart'&&x.art==='zahl')id='lpStart-due';if(id==='course'&&x.art==='zahl')id='course-n';if(x.ort==='Profil'&&/^(g|pg|\d)/.test(id))id='game'
+   if(id==='lpStart'&&x.art==='zahl')id='lpStart-due';if(id==='course'&&x.art==='zahl')id='course-n';if(x.ort==='Profil'&&/^(g(?!-)|pg|\d)/.test(id))id='game'
    const want=RULES.find(([re])=>re.test(id))?.[1];if(want!==x.art)wrong.push(`${x.ort}: ${x.t} (${x.id}) ist ${x.art}, nicht ${want||'geregelt'}`)
   }
   assert.deepEqual(wrong,[]);assert.ok(seen.length>=70,'Zu wenige Kacheln gefunden: '+seen.length)

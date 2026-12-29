@@ -272,8 +272,7 @@ function lgLeave() {
   LG.on = false;
   clearInterval(LG.iv);
   LG.iv = null;
-  LG.lock?.release().catch(() => {});
-  LG.lock = null;
+  wachJetzt();
   for (const x of ['lgTop', 'lgBot']) $(x).classList.add('hide');
 }
 function lgBlocks() {
@@ -391,39 +390,27 @@ function lgState(s) {
   LG.sure = false;
   if (LG.on) {
     if (!LG.iv) LG.iv = setInterval(lgTick, 200);
-    if (first) lgAwake();
+    if (first) wachJetzt();
   } else {
     clearInterval(LG.iv);
     LG.iv = null;
     LG.run = null;
     LG.gone = false;
     ls.set(LG_KEY, 'null');
-    LG.lock?.release().catch(() => {});
-    LG.lock = null;
+    wachJetzt();
     zenOff();
   }
   draw();
 }
-// Beim Nachdenken soll das Handy nicht ausgehen.
-function lgAwake() {
-  navigator.wakeLock
-    ?.request('screen')
-    .then(l => {
-      if (lgLive()) LG.lock = l;
-      else l.release();
-    })
-    .catch(() => {});
-}
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && lgLive()) lgAwake();
-});
+// Beim Nachdenken soll das Handy nicht ausgehen (00c-wach.js).
+WACH.gruende.lichess = lgLive;
 
 const lgRun = () => (LG.on && LG.moves.length > 1 ? LG.g.turn() : null);
 const lgLeft = c => Math.max(0, LG.t[c] - (lgRun() === c ? performance.now() - LG.at : 0));
 const lgOpp = () => (LG.me === 'w' ? 'b' : 'w');
 const lgWho = c => {
   const p = LG.full?.[c === 'w' ? 'white' : 'black'];
-  return p?.name || (p?.aiLevel ? 'Stockfish' : '?');
+  return p?.name || (p?.aiLevel ? 'Computer' : '?');
 };
 /* Uhren am Brett: oben der Gegner, unten du. Die laufende ist golden. Dieselbe Leiste trägt auch das Endspiel mit Uhr (62-zeitendspiel.js). */
 const uhrHTML = (c, name, mehr = '') =>

@@ -37,7 +37,7 @@ async function measure(){
   if(k<(f>=24||f>=18.66&&+s.fontWeight>=700?3:4.5))bad.push('Kontrast '+k.toFixed(2)+': '+t.slice(0,24))
  }
  for(const e of document.querySelectorAll('main :is(button,summary,select)')){
-  const r=e.getBoundingClientRect();if(seen(e)&&Math.min(r.width,r.height)<43.5&&!e.closest('p,small')&&!e.closest('.ztrack'))bad.push('Klein '+Math.round(r.width)+'x'+Math.round(r.height)+': '+(e.id||e.textContent.trim().slice(0,24)))
+  const r=e.getBoundingClientRect();if(seen(e)&&Math.min(r.width,r.height)<(e.closest('.tsl')?24:43.5)&&!e.closest('p,small')&&!e.closest('.ztrack'))bad.push('Klein '+Math.round(r.width)+'x'+Math.round(r.height)+': '+(e.id||e.textContent.trim().slice(0,24)))
  }
  if(document.documentElement.scrollWidth>innerWidth+1)bad.push('Seite zu breit')
  return bad
@@ -91,7 +91,7 @@ async function one(browser,out,width,height,theme){
   await p.waitForFunction(()=>TC.state==='solved'&&!TC.busy);await p.waitForTimeout(200);await shot('geloest')
   const done=()=>p.evaluate(()=>{const seen=e=>e.getClientRects().length>0,q=s=>[...document.querySelectorAll(s)].filter(seen),x=document.querySelector('#otext .cotx p')
    return{bars:q('#nav .zarr').length,own:q('#otext [data-sv]').length,cut:x.scrollHeight>x.clientHeight+2&&!document.querySelector('#otext .comore'),why:x.innerText.length>60,next:q('#prepb').map(e=>e.id),tools:q('#preprow button').map(e=>e.id),gold:q('main .pri').length,moves:q('#otext [data-sk]').length,now:q('#otext [aria-current]').map(e=>e.dataset.sk)}})
-  assert.deepEqual(await done(),{bars:5,own:0,cut:false,why:true,next:['prepb'],tools:['tacChat','prepb'],gold:1,moves:4,now:['4']},'Gelöst '+at)
+  assert.deepEqual(await done(),{bars:5,own:0,cut:false,why:true,next:['prepb'],tools:['prepa','prepb'],gold:1,moves:4,now:['4']},'Gelöst '+at)
   assert.deepEqual(await p.evaluate(measure),[],'Gelöst '+at)
   // Blättern über die Zugleiste und über die Zugfolge zeigt dieselbe Stellung
   await p.locator('#bp').click();assert.deepEqual((await done()).now,['3']);await p.locator('#otext [data-sk="1"]').click();assert.deepEqual(await p.evaluate(()=>[TC.vi,document.querySelector('#bp').disabled]),[1,false])

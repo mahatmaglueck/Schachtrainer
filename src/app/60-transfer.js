@@ -82,7 +82,11 @@ function lpGains() {
         esc(T('lp.round', { a: summary.ok, b: summary.n, c: summary.n - summary.ok })) +
         '</p>'
       : '';
+  const weit = rtWeite();
   return (
+    (weit
+      ? `<p class="tvPartNote" id="rtBild">${esc(weit === 1 ? T('rt.bild1') : T('rt.bild', { n: weit }))}</p>`
+      : '') +
     result +
     Object.entries(s.skills)
       .filter(([id, x]) => LP_SKILLS[id - 1] && (x.start || x.placed))
@@ -103,6 +107,7 @@ function lpGains() {
           esc(T(skill.label)) +
           '</b> · ' +
           esc(T(lpStatus(x))) +
+          (x.stufe ? ' · ' + esc(ztZuege(lpStufe(s, +id))) : '') +
           (history.length
             ? ' · ' + esc(T('audit.result.ok') + ' ' + history.filter(Boolean).length + '/' + history.length)
             : '') +

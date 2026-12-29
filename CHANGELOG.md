@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.95.16 – 2026-12-29
+
+- **Dein Profil ist aufgeräumt**: Direkt unter dem Banner steht immer deine Übungswoche, ein Tipp öffnet Kalender und Verlauf. Darunter kommen **Dein Können**, **Dein Weg** und **Partien**. Allein gelöste Aufgaben, gewonnene Elo, besiegte Gegner und gezeigte Themen sind jetzt Kacheln. Jede Angabe steht nur noch an einer Stelle, der eigene Spruch ist weg.
+- **Wiederholen läuft durch**: Nach einer Gruppe geht es mit der nächsten weiter. Der goldene Knopf sagt, was kommt, und darüber steht, wie viel für heute noch offen ist.
+- **Eröffnungen gehen weiter**: Nach dem geübten Abschnitt antwortet der Gegner gleich. Kennst du die nächsten Züge, spiel sie einfach. Wer sie ohne Hilfe schafft, bekommt die nächsten Abschnitte gutgeschrieben. Der Trainer sagt dir, dass du weiterspielen kannst.
+- **„Warum?“ zeigt den ganzen Weg**: Nach jeder Aufgabe und in der Partieanalyse führt dich der Trainer Zug für Zug durch die Lösung, bis man sieht, was sie bringt. Er zeigt auch, was passiert, wenn der Gegner zurückschlägt, und nennt am Ende einen Satz zum Merken.
+- **Hilfe in kleinen Schritten**: „Tipp“ beginnt mit einer Frage zur Stellung, wird dann genauer und zeigt erst danach die Figur und die Lösung. Nach einem falschen Zug kommt der nächste Schritt von selbst.
+- **Deine Fehler sind nachgeprüft**: Jede Aufgabe wird noch einmal gründlich nachgerechnet, bevor du sie bekommst. Stimmt eine Lösung nicht, wird sie berichtigt oder verschwindet. Unter **Mehr** kannst du mit **Lösung stimmt nicht?** selbst nachrechnen lassen und eigene Züge ausprobieren.
+- **Die Partieanalyse hat einen Abschluss**: Am Ende fasst der Trainer zusammen, was gut war und woran ihr arbeitet. Der goldene Knopf führt gleich weiter.
+- **Figuren ziehen nicht mehr von selbst**: Legst du eine Figur zurück oder lässt sie auf einem unmöglichen Feld los, ist sie nicht mehr gewählt. Eine angetippte Figur lässt sich jetzt auch ziehen.
+- **Der Trainer spricht als Mensch**: Kein Satz nennt mehr das Programm im Hintergrund. Die Zeile mit Rechentiefe und Zeiten unter dem Brett ist weg.
+- **Jeder Eröffnungszug wird erklärt**: In allen Eröffnungen sagt dir der Trainer zu jedem Zug, wozu er gut ist, in jeder Sprache. Bisher konnten das nur vier. Auch Anfang und Ende einer Lektion werden vorgelesen, sobald es die Aufnahmen gibt.
+- **Der Trainer hat eigene Schlussworte**: Nach einer Taktikaufgabe klingt Erna anders als Fridolin. Es zählt, ob du sie glatt, nach einem Fehlversuch, mit Tipp oder gar nicht gelöst hast.
+- **Der Bildschirm bleibt an**: Beim Nachdenken geht er nicht mehr aus, egal ob Partie, Aufgabe oder Endspiel. Nach einer Viertelstunde ohne Tipp darf er wieder.
+- **Post von Freunden steht sofort auf „Heute“**: Rätsel, Einladungen und Züge siehst du vom ersten Tag an. Die Benachrichtigung öffnet das Rätsel gleich.
+- **Eigene Gegner vom ersten Tag an**: Anlegen und Nachbauen ist auch unter „Spielen“ nicht mehr gesperrt.
+- **Alle Weltmeister auf einen Blick**: Unter „Trainieren“ gibt es eine neue Kachel mit allen 23.
+- **Das Brett traut dir mehr zu**: Mit steigender Elo kommen die Punkte für mögliche Züge erst später und ab 1200 gar nicht mehr. Gewechselt wird erst nach drei Partien, der Trainer sagt es einmal. In Partien gegen Freunde sehen beide gleich viel. Unter **Einstellungen → Schachtrainer** kannst du die Zughilfe immer an- oder ausschalten.
+- **Schnell wechseln ohne Fehlermeldung**: Wer eine Aufgabe verlässt, während der Gegner noch zieht, landet nicht mehr bei einem Fehler.
+- **„Ziehen | Erklären“ steht in der Mitte** und springt nicht mehr, wenn der goldene Knopf dazukommt.
+- **Grundsätze mit vielen Stellungen**: Zu jedem der 22 Grundsätze gibt es jetzt mindestens acht nachgerechnete Stellungen, die meisten nicht aus der Eröffnung. Beim ersten Mal macht dir der Trainer ein Beispiel vor. Ein Grundsatz sitzt nach drei verschiedenen Stellungen, danach kommen Ausnahmen dran.
+- **Lernkarten werden mit dir länger**: „Ungedeckte Figur“ gibt es jetzt von einem Zug bis zu sieben, 19 weitere Themen haben ihre eigene Leiter. Drei verschiedene Stellungen allein gelöst, und es geht eine Stufe höher. Die Zugzahl steht über dem Brett. In den Einstellungen kannst du sie verbergen.
+- **Der Trainer sieht, wie weit du rechnest**: Nimmt dein Zug etwas und dein Gegner holt es sich zurück, nennt er die Antwort. Kommt dein Zug in der Lösung erst später, sagt er, dass die Idee stimmt. Nach zehn Aufgaben steht im Profil, wie viele Züge du meist weit rechnest, und neue Themen beginnen einen Zug tiefer.
+- **Trainer leichter wechseln**: Auf „Heute“ steht er immer mit Gesicht und Pfeil im Kopf, im Profil gibt es oben rechts „Trainer wechseln“. Beides geht vom ersten Tag an.
+- **Dozenten-Bereich**: Wer in Nextcloud eine Gruppe verwaltet, findet oben im Profil den Zugang und sieht dort seine Gruppen mit ihren Mitgliedern. Alle anderen sehen davon nichts.
+- **Teilen ohne Fenster, auch als FEN und PGN**: Bei Aufgaben, „Deine Fehler“, Tagesrätsel und in der Partieanalyse öffnet „Teilen“ ein Feld unter dem Brett. Du schickst die Stellung als Rätsel, kopierst sie als FEN oder gibst die Partie als PGN weiter, am Handy über dessen Teilen-Menü. Solange eine Aufgabe offen ist, verrät nichts davon die Lösung. Namen gehen nur mit, wenn du es ankreuzt.
+- **Züge in der Farbe ihrer Qualität**: Bewertete Züge tragen überall dasselbe Zeichen und dieselbe Farbe, von „!!“ bis „??“, hell und dunkel gut lesbar.
+- **Der bessere Zug zweigt ab**: Nach der Lösung steht oben, was in der Partie geschah, und darunter der bessere Zug mit seiner Fortsetzung. Jeder Zug ist antippbar, auch eigene Versuche bleiben als Abzweigung stehen. Die Züge stehen eng wie im Schachbuch. Das gilt für „Deine Fehler“ und die Partieanalyse.
+- **Das Menü „Mehr“ bleibt offen**: Auf dem iPhone ging es unter manchen Brettern sofort wieder zu.
+
 ## 1.95.15 – 2026-12-28
 
 - **Besser lesbar am Handy**: Sätze sind größer. Ganz kleine Schrift gibt es nur noch für kurze Angaben.

@@ -29,7 +29,7 @@ function pvRender() {
     return;
   }
   $('pvnames').innerHTML =
-    `<p class="hint">${esc(stT(['Ohne deinen Server kannst du eine PGN-Datei ohne Konto öffnen.', 'Without your server you can open a PGN file without an account.']))}</p>`;
+    `<p class="hint">${esc(stT(['Ohne deine Nextcloud kannst du eine PGN-Datei ohne Konto öffnen.', 'Without your server you can open a PGN file without an account.']))}</p>`;
   $('pvgo').classList.add('hide');
   $('pvacct').classList.add('hide');
 }

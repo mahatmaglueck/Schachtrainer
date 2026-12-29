@@ -318,33 +318,11 @@ EB.nachstellen = (S, m, falsch) => {
   const N = L.map(ebFeldNr);
   return falsch.every(i => N.includes(i)) ? falsch.concat(N.slice(0, 2)).filter((x, i, a) => a.indexOf(x) === i) : null;
 };
-/* Geht das Display aus, friert der Browser die Seite ein und das Brett ist weg. In einer Partie auf dem Brett bleibt es deshalb an.
-   Der Browser gibt die Sperre zurück, wenn man die Seite verlässt. Ist sie wieder zu sehen, holen wir sie neu. */
-async function ebWach() {
-  const soll = !!ebSpiel() && (BG.zustand === 'an' || BG.versucht()) && !document.hidden;
-  if (!navigator.wakeLock || EB.wacht || !!EB.wach === soll) return;
-  EB.wacht = true;
-  try {
-    if (soll) {
-      EB.wach = await navigator.wakeLock.request('screen');
-      EB.wach.addEventListener('release', () => (EB.wach = null));
-      bgNotiz('·', 'Display bleibt an');
-    } else {
-      const w = EB.wach;
-      EB.wach = null;
-      await w.release();
-    }
-  } catch (e) {
-    // Etwa im Energiesparmodus. Gespielt wird trotzdem.
-    bgNotiz('!', 'Display: ' + e.message);
-    EB.wach = null;
-  } finally {
-    EB.wacht = false;
-  }
-}
-document.addEventListener('visibilitychange', ebWach);
+// Geht das Display aus, friert der Browser die Seite ein und das Brett ist weg. In einer Partie auf dem Brett bleibt es deshalb an (00c-wach.js).
+WACH.gruende.brett = () => !!ebSpiel() && (BG.zustand === 'an' || BG.versucht());
+WACH.notiz = (art, t) => ebSpiel() && BG.zustand !== 'aus' && bgNotiz(art, t);
 BG.hoeren((art, x) => {
-  if (art === 'zustand') ebWach();
+  if (art === 'zustand') wachJetzt();
   if (art === 'zustand' && x !== 'an' && x !== 'aus' && ebSpiel()) {
     ebRuhe();
     EB.licht = '';
@@ -359,7 +337,7 @@ BG.hoeren((art, x) => {
   draw = function () {
     const r = d0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
-    ebWach();
+    wachJetzt();
     edOben();
     edMalen();
     return r;
@@ -368,7 +346,7 @@ BG.hoeren((art, x) => {
   setView = function () {
     const r = v0.apply(this, arguments);
     if (BG.zustand === 'an') ebPruefen();
-    ebWach();
+    wachJetzt();
     edOben();
     return r;
   };

@@ -161,6 +161,19 @@ class Stockfish {
 		return $ls === null ? null : self::readLines($ls);
 	}
 
+	/** Der Weg zum besten Zug, höchstens zwölf Züge. Angaben, die nur eine Grenze nennen, sind oft abgeschnitten. */
+	public static function readWay(array $lines, ?string $best): array {
+		foreach (array_reverse($lines) as $l) {
+			if ($best !== null && !str_contains($l, 'bound ') && preg_match('/ pv ((?:[a-h][1-8][a-h][1-8][qrbn]? ?)+)/', $l, $m)) {
+				$way = explode(' ', trim($m[1]));
+				if ($way[0] === $best) {
+					return array_slice($way, 0, 12);
+				}
+			}
+		}
+		return [];
+	}
+
 	/** Je Rang zählt die letzte, tiefste Angabe. */
 	public static function readLines(array $lines): array {
 		$out = [];
@@ -174,7 +187,7 @@ class Stockfish {
 	}
 
 	/**
-	 * Bewertung aus Sicht von Weiß: ['cp' => int|null, 'mate' => int|null, 'over' => bool].
+	 * Bewertung aus Sicht von Weiß: ['cp' => int|null, 'mate' => int|null, 'over' => bool, 'pv' => bester Weg, höchstens zwölf Züge].
 	 * mate = 0 heißt: die Seite am Zug ist matt.
 	 */
 	public function evaluate(array $moves, int $ms): ?array {
@@ -206,8 +219,8 @@ class Stockfish {
 		$over = str_contains($last, 'bestmove (none)');
 		$best = preg_match('/^bestmove ([a-h][1-8][a-h][1-8][qrbn]?)/', $last, $bm) ? $bm[1] : null;
 		if ($mate === 0) {
-			return ['cp' => null, 'mate' => 0, 'over' => true, 'stm' => $sign, 'best' => null];
+			return ['cp' => null, 'mate' => 0, 'over' => true, 'stm' => $sign, 'best' => null, 'pv' => []];
 		}
-		return ['cp' => $cp === null ? null : $cp * $sign, 'mate' => $mate === null ? null : $mate * $sign, 'over' => $over, 'stm' => $sign, 'best' => $best];
+		return ['cp' => $cp === null ? null : $cp * $sign, 'mate' => $mate === null ? null : $mate * $sign, 'over' => $over, 'stm' => $sign, 'best' => $best, 'pv' => self::readWay($ls, $best)];
 	}
 }

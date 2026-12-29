@@ -97,13 +97,13 @@ module.exports=async function vorlesen(browser,out){
    await p.evaluate(art=>{window.__sperren=[];const f={request:async()=>{const w=new EventTarget();w.an=true;w.release=async()=>{w.an=false;w.dispatchEvent(new Event('release'))};__sperren.push(w);if(art==='nein')throw new DOMException('Energiesparmodus','NotAllowedError');return w}};Object.defineProperty(navigator,'wakeLock',{configurable:true,value:art==='fehlt'?undefined:f})},art)
    const b=p.locator('.hjsc.cur .vlBtn'),an=()=>p.evaluate(()=>__sperren.filter(w=>w.an).length)
    if(art==='an'){
-    await b.click();await p.waitForFunction(()=>VL.wach);await p.locator('[data-vl="dorf2-3"].vlOn').waitFor();assert.deepEqual(await p.evaluate(()=>[__sperren.length,__sperren[0].an]),[1,true],'Zwischen den Absätzen bleibt es dieselbe Sperre')
-    await b.click();await p.waitForFunction(()=>VL.au.paused&&!VL.wach);assert.equal(await an(),0,'Pause gibt das Display frei');await b.click();await p.waitForFunction(()=>VL.wach);assert.equal(await an(),1)
+    await b.click();await p.waitForFunction(()=>WACH.sperre);await p.locator('[data-vl="dorf2-3"].vlOn').waitFor();assert.deepEqual(await p.evaluate(()=>[__sperren.length,__sperren[0].an]),[1,true],'Zwischen den Absätzen bleibt es dieselbe Sperre')
+    await b.click();await p.waitForFunction(()=>VL.au.paused&&!WACH.sperre);assert.equal(await an(),0,'Pause gibt das Display frei');await b.click();await p.waitForFunction(()=>WACH.sperre);assert.equal(await an(),1)
     // Seite verdeckt und wieder da
-    await p.evaluate(()=>{window.__zu=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>__zu});VL.wach.release();document.dispatchEvent(new Event('visibilitychange'))});assert.equal(await an(),0);await p.evaluate(()=>{__zu=false;document.dispatchEvent(new Event('visibilitychange'))});await p.waitForFunction(()=>VL.wach);assert.equal(await an(),1,'Wieder da, wieder an')
-    await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!VL.k&&!VL.wach);assert.equal(await an(),0,'Verlassen gibt das Display frei');await p.evaluate(()=>{goTab('held');HJ.open='dorf';hjRender()})
+    await p.evaluate(()=>{window.__zu=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>__zu});WACH.sperre.release();document.dispatchEvent(new Event('visibilitychange'))});assert.equal(await an(),0);await p.evaluate(()=>{__zu=false;document.dispatchEvent(new Event('visibilitychange'))});await p.waitForFunction(()=>WACH.sperre);assert.equal(await an(),1,'Wieder da, wieder an')
+    await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!VL.k&&!WACH.sperre);assert.equal(await an(),0,'Verlassen gibt das Display frei');await p.evaluate(()=>{goTab('held');HJ.open='dorf';hjRender()})
    }
-   const n=names().length;await b.click();await p.waitForFunction(()=>VL.k);await p.waitForFunction(()=>!VL.k);assert.deepEqual(names().slice(n),IDS2,'Vorgelesen wird immer: '+art);await p.waitForFunction(()=>!VL.wach);if(art==='an')assert.equal(await an(),0,'Am Ende frei');assert.deepEqual(errors,[])
+   const n=names().length;await b.click();await p.waitForFunction(()=>VL.k);await p.waitForFunction(()=>!VL.k);assert.deepEqual(names().slice(n),IDS2,'Vorgelesen wird immer: '+art);await p.waitForFunction(()=>!WACH.sperre);if(art==='an')assert.equal(await an(),0,'Am Ende frei');assert.deepEqual(errors,[])
   }finally{await p.close()}
  }
  // Datei fehlt: Hinweis statt Stille, Knopf wieder bereit

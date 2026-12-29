@@ -2724,9 +2724,6 @@ fridolin: [dryly] 对手会怎样回应这步棋？
 [fridolin-keb2c8247]
 fridolin: [dryly] 这里究竟有哪些着法值得考虑？
 
-[fridolin-k6e9e189a]
-fridolin: [dryly] 您被将军了。怎样解围？
-
 [fridolin-k6c513537]
 zeigt: 这枚棋子恰好有 # 种合法走法。您选哪一种？
 fridolin: [dryly] 要走的棋子有几种走法。您选哪一种？
@@ -8299,6 +8296,1051 @@ gustav: 白方保留象，并保持对 F六 的压力。
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
 gustav: 塔塔科维尔变化：黑方解决了主要问题。C八 象经 B七 投入战斗，瞄准中心。之后黑方常用 C五 解放。
 
+[gustav-k1ba080d3]
+gustav: 白方占据中心，为后和象打开道路。
+
+[gustav-keaa88596]
+gustav: 黑方在中心对抗，同样打开后和象的道路。
+
+[gustav-k868430d4]
+zeigt: 马出动，立刻攻击e5。
+gustav: 马出动，立刻攻击E五。
+
+[gustav-kd4c06d25]
+zeigt: 马保护e5，同时出动。
+gustav: 马保护E五，同时出动。
+
+[gustav-k1d2c7ad3]
+zeigt: 这匹马也来帮忙：它保护e4。
+gustav: 这匹马也来帮忙：它保护E四。
+
+[gustav-kecc15c4d]
+gustav: 四匹马都出动了，开局因此得名。
+
+[gustav-kd512f3cc]
+zeigt: 象攻击c6的马，而这匹马保护着e5。
+gustav: 象攻击C六的马，而这匹马保护着E五。
+
+[gustav-k16bc4069]
+zeigt: 黑方如法炮制，攻击保护e4的c3马。
+gustav: 黑方如法炮制，攻击保护E四的C三马。
+
+[gustav-k69aa5756]
+gustav: 王安全了，车也更靠近中心。
+
+[gustav-k7412d59d]
+gustav: 这边的王现在也安全了。
+
+[gustav-k90e3ab0b]
+zeigt: 兵支持e4，并为c1的象打开道路。
+gustav: 兵支持E四，并为C一的象打开道路。
+
+[gustav-ka8096292]
+zeigt: 这个兵支持e5，并为c8的象让路。
+gustav: 这个兵支持E五，并为C八的象让路。
+
+[gustav-k7ff6b82d]
+zeigt: 象把f6的马牵制在后前面。
+gustav: 象把F六的马牵制在后前面。
+
+[gustav-k7512f2da]
+gustav: 象吃掉马，白方吃回之后会有叠兵。
+
+[gustav-kabe02311]
+gustav: 白方用兵吃回，b线也因此为车打开。
+
+[gustav-k3f30f94e]
+zeigt: 后让开路：马想经d8跳到e6，从那里赶走象。
+gustav: 后让开路：马想经D八跳到E六，从那里赶走象。
+
+[gustav-k2bd266ad]
+zeigt: 白方打开中心，同时攻击e5。
+gustav: 白方打开中心，同时攻击E五。
+
+[gustav-kd69a8fd1]
+zeigt: 黑方在中心兑换，不必再一直保护e5。
+gustav: 黑方在中心兑换，不必再一直保护E五。
+
+[gustav-k4418ac96]
+gustav: 马夺回兵，稳稳站在中心。
+
+[gustav-k1c220d8e]
+zeigt: 马把目标对准e4。
+gustav: 马把目标对准E四。
+
+[gustav-k2cb16cbc]
+gustav: 白方兑马，让e兵可以马上前进。
+
+[gustav-k721a1174]
+gustav: 黑方用b兵吃回，加强中心。
+
+[gustav-kda476971]
+zeigt: 兵争得空间，并攻击f6的马。
+gustav: 兵争得空间，并攻击F六的马。
+
+[gustav-ke7f3f272]
+zeigt: 后把e5的兵牵制在王前面，它不能吃马。
+gustav: 后把E五的兵牵制在王前面，它不能吃马。
+
+[gustav-k4b7e9e35]
+zeigt: 后解除牵制并保护e5，现在马必须走开。
+gustav: 后解除牵制并保护E五，现在马必须走开。
+
+[gustav-kabe1bb3b]
+gustav: 马避开，但仍留在中心。
+
+[gustav-ka4236576]
+zeigt: 兵攻击d5的马。
+gustav: 兵攻击D五的马。
+
+[gustav-k28c5c7fe]
+zeigt: 象牵制c4的兵：它后面就是后。
+gustav: 象牵制C四的兵：它后面就是后。
+
+[gustav-k03162eb1]
+zeigt: 黑方不保护e5，反而攻击e4。
+gustav: 黑方不保护E五，反而攻击E四。
+
+[gustav-k46ad9f04]
+zeigt: e5的兵没有保护，所以白方把它吃掉。
+gustav: E五的兵没有保护，所以白方把它吃掉。
+
+[gustav-k5783cf9c]
+zeigt: 先把马赶走。马上在e4吃兵是个错误。
+gustav: 先把马赶走。马上在E四吃兵是个错误。
+
+[gustav-k2eaad992]
+gustav: 马退到安全的地方。
+
+[gustav-kb9d46ff9]
+gustav: 黑方夺回兵。
+
+[gustav-kdbc5960b]
+zeigt: 兵走到中心，为c1的象让路。
+gustav: 兵走到中心，为C一的象让路。
+
+[gustav-kb2bec5cc]
+zeigt: 兵牢牢支持e4的马。
+gustav: 兵牢牢支持E四的马。
+
+[gustav-k9a581393]
+zeigt: 象攻击e4的马，并为王车易位腾出位置。
+gustav: 象攻击E四的马，并为王车易位腾出位置。
+
+[gustav-k04bc8349]
+zeigt: 马把目标对准d4。
+gustav: 马把目标对准D四。
+
+[gustav-k9ee5e81e]
+gustav: 象出动，为王车易位腾出位置。
+
+[gustav-ke09d641c]
+zeigt: 白方攻击d5，那是e4马的支撑。
+gustav: 白方攻击D五，那是E四马的支撑。
+
+[gustav-k5dc42b4c]
+zeigt: 马攻击正向e4施压的象。
+gustav: 马攻击正向E四施压的象。
+
+[gustav-kcecd2b15]
+zeigt: 黑方用兵保护e5。这很牢固，但f8的象在后面有点局促。
+gustav: 黑方用兵保护E五。这很牢固，但F八的象在后面有点局促。
+
+[gustav-k97b3a846]
+zeigt: 马保护e4，同时出动。
+gustav: 马保护E四，同时出动。
+
+[gustav-kdea3d76e]
+zeigt: 这匹马也来帮忙：它保护e5。
+gustav: 这匹马也来帮忙：它保护E五。
+
+[gustav-k7b88a8a5]
+zeigt: 象瞄准f7，黑方最薄弱的地方。
+gustav: 象瞄准F七，黑方最薄弱的地方。
+
+[gustav-kb9159ab6]
+zeigt: 白方弃兵，想引开e5，打开f线。
+gustav: 白方弃兵，想引开E五，打开f线。
+
+[gustav-k1af91c7d]
+gustav: 黑方接受弃兵，多了一个兵。
+
+[gustav-kd38004cc]
+zeigt: 马出动，防止后在h4将军。
+gustav: 马出动，防止后在H四将军。
+
+[gustav-kcc0f9324]
+zeigt: 黑方保护f4上赢来的兵。
+gustav: 黑方保护F四上赢来的兵。
+
+[gustav-k15cb36fd]
+gustav: 白方立刻攻击兵链，不让黑方来得及巩固。
+
+[gustav-k2b1493aa]
+zeigt: 兵攻击f3的马。
+gustav: 兵攻击F三的马。
+
+[gustav-k7222b442]
+zeigt: 马跳入中心，攻击g4。
+gustav: 马跳入中心，攻击G四。
+
+[gustav-kb3076406]
+zeigt: 马保护g4，同时攻击e4。
+gustav: 马保护G四，同时攻击E四。
+
+[gustav-k92001539]
+zeigt: 马出动，立刻攻击e4。
+gustav: 马出动，立刻攻击E四。
+
+[gustav-ke56f20ba]
+zeigt: 兵从侧面攻击e5。
+gustav: 兵从侧面攻击E五。
+
+[gustav-k706af668]
+zeigt: 黑方在中心对抗，并攻击e4。
+gustav: 黑方在中心对抗，并攻击E四。
+
+[gustav-ke88f53dc]
+zeigt: 白方吃兵，同时攻击f6的马。
+gustav: 白方吃兵，同时攻击F六的马。
+
+[gustav-k21325041]
+zeigt: 黑方准备推进到d5。c8的象暂时被关在后面。
+gustav: 黑方准备推进到D五。C八的象暂时被关在后面。
+
+[gustav-k32637b89]
+gustav: 白方在中心并排放上两个兵。
+
+[gustav-k36260db9]
+zeigt: 象把c3的马牵制在王前面，这样e4就失去了保护。
+gustav: 象把C三的马牵制在王前面，这样E四就失去了保护。
+
+[gustav-kb7fa268a]
+gustav: 兵前进，争得空间，压缩黑方。
+
+[gustav-k620e9bbe]
+zeigt: 黑方攻击d4，也就是白方兵链的根基。
+gustav: 黑方攻击D四，也就是白方兵链的根基。
+
+[gustav-k9386f878]
+gustav: 白方逼问黑象：吃还是退？
+
+[gustav-k5f3d873e]
+zeigt: 白方吃回，同时支持d4。
+gustav: 白方吃回，同时支持D四。
+
+[gustav-k63bbc4d2]
+zeigt: 马去f6会被兵吃掉，所以它走到e7。
+gustav: 马去F六会被兵吃掉，所以它走到E七。
+
+[gustav-k34294ada]
+zeigt: 后攻击g7，那里已没有黑象保护。
+gustav: 后攻击G七，那里已没有黑象保护。
+
+[gustav-kfb372439]
+zeigt: 王走到安全处，并保护g7。
+gustav: 王走到安全处，并保护G七。
+
+[gustav-kea85c3d6]
+zeigt: 黑方准备推进到d5，又不挡住c8的象。
+gustav: 黑方准备推进到D五，又不挡住C八的象。
+
+[gustav-k0673401d]
+gustav: 黑方在中心兑换，把马引到前面来。
+
+[gustav-kcffd9dcd]
+zeigt: 象走到兵的前面，攻击e4的马。
+gustav: 象走到兵的前面，攻击E四的马。
+
+[gustav-kf1b38891]
+zeigt: 马避开，反过来攻击f5的象。
+gustav: 马避开，反过来攻击F五的象。
+
+[gustav-ka86d0d2d]
+gustav: 象避开，仍留在同一条斜线上。
+
+[gustav-kab9840c6]
+gustav: 白方威胁下一步用兵把象困住。
+
+[gustav-k3fc29c5e]
+zeigt: 兵为象在h7准备好退路。
+gustav: 兵为象在H七准备好退路。
+
+[gustav-k75ee7dbd]
+zeigt: 马出动，接下来想去e5。
+gustav: 马出动，接下来想去E五。
+
+[gustav-k0c4feaaa]
+zeigt: 马出动，看守e5。
+gustav: 马出动，看守E五。
+
+[gustav-k6bf790aa]
+zeigt: 兵争得空间，并攻击g6的象。
+gustav: 兵争得空间，并攻击G六的象。
+
+[gustav-k1b5c5670]
+zeigt: 这样就要兑掉h7的强象。
+gustav: 这样就要兑掉H七的强象。
+
+[gustav-k11429511]
+gustav: 黑方接受兑换。
+
+[gustav-ka2cc0e18]
+gustav: 后吃回，同时出动。
+
+[gustav-kb62df8c9]
+gustav: 黑方先把中心让给白方，以后再攻击它。
+
+[gustav-kc18ce0f7]
+zeigt: 象会放在g7，从那里瞄准整条长斜线。
+gustav: 象会放在G七，从那里瞄准整条长斜线。
+
+[gustav-k824e5474]
+zeigt: 象支持d4，并为后和长易位让出道路。
+gustav: 象支持D四，并为后和长易位让出道路。
+
+[gustav-k59dca79b]
+gustav: 象在长斜线上就位，很快就可以王车易位。
+
+[gustav-k08006320]
+zeigt: 后为长易位让路，并支持象走到h6。
+gustav: 后为长易位让路，并支持象走到H六。
+
+[gustav-k01a185fc]
+zeigt: 黑方准备把兵推进到b5。
+gustav: 黑方准备把兵推进到B五。
+
+[gustav-kccd1c352]
+zeigt: 兵支持e4，又不让马跳到g4。
+gustav: 兵支持E四，又不让马跳到G四。
+
+[gustav-kc8f2dac3]
+zeigt: 黑方在后翼推进，威胁赶走c3的马。
+gustav: 黑方在后翼推进，威胁赶走C三的马。
+
+[gustav-k4310998c]
+zeigt: 象在长斜线上瞄准d4。
+gustav: 象在长斜线上瞄准D四。
+
+[gustav-kf02872ed]
+zeigt: 兵阻碍对方推进到e5。
+gustav: 兵阻碍对方推进到E五。
+
+[gustav-k8c37408d]
+zeigt: 马出动，以后帮助兵推进到c5。
+gustav: 马出动，以后帮助兵推进到C五。
+
+[gustav-k73cefefa]
+gustav: 白方吃兵，把后引出来。
+
+[gustav-k5b0516ee]
+gustav: 黑方夺回兵，但后过早地暴露在外。
+
+[gustav-ke3022806]
+zeigt: 马出动，攻击d5的后。
+gustav: 马出动，攻击D五的后。
+
+[gustav-ka0d7c77a]
+gustav: 后走到边上，在那里不容易被赶走。
+
+[gustav-ke709e181]
+zeigt: 马出动，看守d5。
+gustav: 马出动，看守D五。
+
+[gustav-k93660f07]
+zeigt: 这匹马也盯着中心，尤其是e5。
+gustav: 这匹马也盯着中心，尤其是E五。
+
+[gustav-k3ee8b143]
+gustav: 象先出来，免得被e兵挡住去路。
+
+[gustav-k35e3ca42]
+zeigt: 马攻击e4，引诱白兵前进。
+gustav: 马攻击E四，引诱白兵前进。
+
+[gustav-k0e321b9c]
+zeigt: 兵攻击e5。
+gustav: 兵攻击E五。
+
+[gustav-k47754434]
+zeigt: 象把f3的马牵制在后前面。
+gustav: 象把F三的马牵制在后前面。
+
+[gustav-k871e7859]
+gustav: 象解除牵制，并为王车易位腾出位置。
+
+[gustav-k69fdccce]
+zeigt: 兵牢牢支持d5的马。
+gustav: 兵牢牢支持D五的马。
+
+[gustav-kaf0091b8]
+zeigt: 兵争得空间，并攻击d5的马。
+gustav: 兵争得空间，并攻击D五的马。
+
+[gustav-k6bf1e749]
+zeigt: 马避开，并攻击c4。
+gustav: 马避开，并攻击C四。
+
+[gustav-k065e242b]
+gustav: 黑方先出马，暂时不表明计划。
+
+[gustav-k97bf20d6]
+zeigt: 象会放在b7，从那里瞄准整条长斜线。
+gustav: 象会放在B七，从那里瞄准整条长斜线。
+
+[gustav-k95a0da15]
+zeigt: 象瞄准e4。
+gustav: 象瞄准E四。
+
+[gustav-k1bf048e8]
+zeigt: 象保护e4，并为王车易位腾出位置。
+gustav: 象保护E四，并为王车易位腾出位置。
+
+[gustav-k74370c83]
+zeigt: 兵为f8的象让出道路。
+gustav: 兵为F八的象让出道路。
+
+[gustav-ke41b03ac]
+zeigt: 兵从侧面攻击d4。
+gustav: 兵从侧面攻击D四。
+
+[gustav-k3c004058]
+zeigt: 兵牢牢支持d4。如果那里被吃，就用兵吃回。
+gustav: 兵牢牢支持D四。如果那里被吃，就用兵吃回。
+
+[gustav-k39edc6f9]
+gustav: 白方占据中心，这个兵立刻就有后保护。
+
+[gustav-kea592da1]
+zeigt: 马出动，不让白方马上走e4。
+gustav: 马出动，不让白方马上走E四。
+
+[gustav-k5d254032]
+zeigt: 白方争得空间，并控制d5。
+gustav: 白方争得空间，并控制D五。
+
+[gustav-kc9a75924]
+zeigt: 马出动，为e4做准备。
+gustav: 马出动，为E四做准备。
+
+[gustav-kec87b886]
+zeigt: 象把c3的马牵制在王前面，这样兵还不能走到e4。
+gustav: 象把C三的马牵制在王前面，这样兵还不能走到E四。
+
+[gustav-k8c2dfdb1]
+zeigt: 后保护c3。兑换后由后吃回，不会出现叠兵。
+gustav: 后保护C三。兑换后由后吃回，不会出现叠兵。
+
+[gustav-k3d388987]
+gustav: 象在被赶走之前吃掉马。
+
+[gustav-k84162b72]
+gustav: 后吃回。白方现在有双象，对方是一象一马。
+
+[gustav-k5f596b4a]
+zeigt: 黑方在中心对抗，并攻击c4。
+gustav: 黑方在中心对抗，并攻击C四。
+
+[gustav-k43239e34]
+gustav: 黑方吃兵，把后引到前面来。
+
+[gustav-k6b38de5a]
+gustav: 后夺回兵。
+
+[gustav-k659df01c]
+zeigt: 这个象也要走上长斜线，去g2。
+gustav: 这个象也要走上长斜线，去G二。
+
+[gustav-kd409e34a]
+zeigt: 象攻击c4，干扰白方布阵。
+gustav: 象攻击C四，干扰白方布阵。
+
+[gustav-kf61d6acf]
+zeigt: 兵支持c4。
+gustav: 兵支持C四。
+
+[gustav-kc6bbf1f4]
+gustav: 将军把白象引到较差的格子。
+
+[gustav-k24818cac]
+gustav: 象挡在中间，并提出兑换。
+
+[gustav-k9443d651]
+zeigt: 象退回，而白象在d2挡住了自己的子。
+gustav: 象退回，而白象在D二挡住了自己的子。
+
+[gustav-ka232052a]
+zeigt: 黑方准备把兵推进到d5。
+gustav: 黑方准备把兵推进到D五。
+
+[gustav-k98d17e65]
+zeigt: 象找到更好的位置，把d2让给马。
+gustav: 象找到更好的位置，把D二让给马。
+
+[gustav-k70f09f04]
+zeigt: 象会放在g2，从那里瞄准整条长斜线。
+gustav: 象会放在G二，从那里瞄准整条长斜线。
+
+[gustav-k29882c2f]
+zeigt: 象瞄准d5。
+gustav: 象瞄准D五。
+
+[gustav-k6363906f]
+gustav: 黑方吃兵，同时也为白象打开了斜线。
+
+[gustav-k36ce6402]
+zeigt: 后攻击c4，想夺回兵。
+gustav: 后攻击C四，想夺回兵。
+
+[gustav-k7e8132a9]
+zeigt: 兵争得空间，并攻击c4的后。
+gustav: 兵争得空间，并攻击C四的后。
+
+[gustav-kb0451e60]
+gustav: 后避开，仍留在c线。
+
+[gustav-k3d660064]
+gustav: 象在长斜线上与白象对峙。
+
+[gustav-kd96399ad]
+gustav: 白方建立起宽阔的兵中心。
+
+[gustav-kdfe73a7b]
+zeigt: 马保护d4，同时出动。
+gustav: 马保护D四，同时出动。
+
+[gustav-kadcbbadb]
+zeigt: 黑方在中心对抗，并攻击d4。
+gustav: 黑方在中心对抗，并攻击D四。
+
+[gustav-k2f5a84c2]
+zeigt: 马加大对d4的压力。
+gustav: 马加大对D四的压力。
+
+[gustav-ka40c888e]
+zeigt: 兵争得空间，并攻击c6的马。
+gustav: 兵争得空间，并攻击C六的马。
+
+[gustav-ke5444558]
+gustav: 马避开，转向王翼，黑方想在那里进攻。
+
+[gustav-k0c9de617]
+gustav: 白方兑换，把马引到中心。
+
+[gustav-k5d818c16]
+gustav: 马不退，而是直接兑换。
+
+[gustav-k16f355c5]
+zeigt: 马在e2保护d4。如果象来到g4，f兵会把它赶走。
+gustav: 马在E二保护D四。如果象来到G四，f兵会把它赶走。
+
+[gustav-k3f15c39f]
+zeigt: 象进一步加强d4。
+gustav: 象进一步加强D四。
+
+[gustav-kd1ad7141]
+gustav: 兵从旁边挺进，压缩黑方。
+
+[gustav-k00d4af51]
+zeigt: 兵从侧面攻击d5。
+gustav: 兵从侧面攻击D五。
+
+[gustav-k615e1dac]
+zeigt: 马保护d5，同时出动。
+gustav: 马保护D五，同时出动。
+
+[gustav-kc4a2bdc8]
+gustav: 黑方兑换，打开e线。
+
+[gustav-k9fadadc2]
+gustav: 兵吃回，保持空间优势。
+
+[gustav-kbbb207f3]
+zeigt: 马出动，为e5做准备。
+gustav: 马出动，为E五做准备。
+
+[gustav-kd6b378fd]
+zeigt: 车走到e线，攻击e4。
+gustav: 车走到e线，攻击E四。
+
+[gustav-k7254af2a]
+gustav: 黑方弃兵，为的是在后翼打开线路。
+
+[gustav-kde949fbd]
+gustav: 白方接受弃兵，多了一个兵。
+
+[gustav-k1f40d544]
+gustav: 黑方紧接着再提兑换，想打开a线。
+
+[gustav-k9138df38]
+gustav: 白方把第二个兵也吃掉。
+
+[gustav-k2bc33791]
+gustav: 象夺回一个兵，并站在一条长斜线上。
+
+[gustav-k65d281cf]
+gustav: 兵占据中心，即使接下来要兑象。
+
+[gustav-k56414930]
+gustav: 兑换后白王必须吃回，不能再易位。
+
+[gustav-k23b83e4c]
+zeigt: 王吃回，以后经g2走到安全处。
+gustav: 王吃回，以后经G二走到安全处。
+
+[gustav-kefe5d2c3]
+zeigt: 黑方在中心对抗，不让白方再走e4。
+gustav: 黑方在中心对抗，不让白方再走E四。
+
+[gustav-ke0213c21]
+zeigt: 兵支持d4，并为f1的象打开道路。
+gustav: 兵支持D四，并为F一的象打开道路。
+
+[gustav-k81b51cd0]
+zeigt: 这个兵支持d5，并为f8的象让路。
+gustav: 这个兵支持D五，并为F八的象让路。
+
+[gustav-k6389eae2]
+zeigt: 这匹马支持兵推进到e4。
+gustav: 这匹马支持兵推进到E四。
+
+[gustav-k84ed03c7]
+zeigt: 这样就要兑掉f4的强象。
+gustav: 这样就要兑掉F四的强象。
+
+[gustav-ka3320f2d]
+gustav: 象避开。如果黑方吃它，h线就会为白方打开。
+
+[gustav-k7e2c00a7]
+zeigt: 象瞄准h7，就在黑王旁边。
+gustav: 象瞄准H七，就在黑王旁边。
+
+[gustav-k6a69cdf8]
+zeigt: 黑方还没布好阵，象就攻击f6的马。
+gustav: 黑方还没布好阵，象就攻击F六的马。
+
+[gustav-ka2a4b01a]
+zeigt: 马避开，反过来攻击g5的象。
+gustav: 马避开，反过来攻击G五的象。
+
+[gustav-k9d569c8d]
+gustav: 象避开，仍然保持活跃。
+
+[gustav-k91031594]
+zeigt: 兵攻击e4的马。
+gustav: 兵攻击E四的马。
+
+[gustav-ka0a32c1c]
+gustav: 将军为黑方赢得时间来安置马。
+
+[gustav-kf51784e0]
+zeigt: 兵挡在中间，并支持d4。
+gustav: 兵挡在中间，并支持D四。
+
+[gustav-kdd6ac820]
+zeigt: 兵支持d5，又不挡住c8的象。
+gustav: 兵支持D五，又不挡住C八的象。
+
+[gustav-kc4ad7b7d]
+zeigt: 马加大对d5的压力。
+gustav: 马加大对D五的压力。
+
+[gustav-kab1ccf2f]
+zeigt: 黑方吃兵，想用b5保住它。
+gustav: 黑方吃兵，想用B五保住它。
+
+[gustav-kc1bf5ca7]
+zeigt: 兵不让黑方用b5保护c4的兵。
+gustav: 兵不让黑方用B五保护C四的兵。
+
+[gustav-k18a1f6fd]
+zeigt: 白方为象打开通向c4兵的道路。
+gustav: 白方为象打开通向C四兵的道路。
+
+[gustav-k096549b1]
+gustav: 象夺回兵。
+
+[gustav-k4dae9b0a]
+gustav: 黑方吃兵，代价是把中心让给白方。
+
+[gustav-kb6bbf2c8]
+gustav: 黑方不保护，自己也送出一个兵。
+
+[gustav-k0fd28e6d]
+gustav: 兵深入推进，妨碍白方出子。
+
+[gustav-kb8276abe]
+zeigt: 马出动，立刻攻击d4。
+gustav: 马出动，立刻攻击D四。
+
+[gustav-kcb5d5f18]
+zeigt: 马保护d4，同时攻击e5。
+gustav: 马保护D四，同时攻击E五。
+
+[gustav-k1a08802a]
+zeigt: 象出动，攻击c4。
+gustav: 象出动，攻击C四。
+
+[gustav-kd1ea63cf]
+zeigt: 马出动，看守e4。
+gustav: 马出动，看守E四。
+
+[gustav-k810ddcf4]
+zeigt: f兵控制e4，为王翼的行动腾出空间。
+gustav: f兵控制E四，为王翼的行动腾出空间。
+
+[gustav-ka144eebd]
+zeigt: 这个象也要走上长斜线，去g7。
+gustav: 这个象也要走上长斜线，去G七。
+
+[gustav-k90f529ab]
+gustav: 这个象现在也在长斜线上，瞄准中心。
+
+[gustav-k77fa5001]
+zeigt: 黑方准备把兵推进到e5。
+gustav: 黑方准备把兵推进到E五。
+
+[gustav-k5f4a0e71]
+zeigt: 马在这里牢牢控制d5。
+gustav: 马在这里牢牢控制D五。
+
+[gustav-ka67799dd]
+zeigt: 后帮助推进到e5，还可以转到王翼。
+gustav: 后帮助推进到E五，还可以转到王翼。
+
+[gustav-k6cd5ac2f]
+zeigt: 马出动，以后帮助兵推进到e5。
+gustav: 马出动，以后帮助兵推进到E五。
+
+[gustav-k2c496ec6]
+gustav: 这边的象也为王车易位腾出位置。
+
+[gustav-k5ebac581]
+zeigt: 兵看守d5，并为后打开通向c7的路。
+gustav: 兵看守D五，并为后打开通向C七的路。
+
+[gustav-kef94df24]
+zeigt: 兵攻击c6的马。
+gustav: 兵攻击C六的马。
+
+[gustav-kc78f8c2b]
+zeigt: 马加大对e4的压力。
+gustav: 马加大对E四的压力。
+
+[gustav-k4daba78c]
+zeigt: 马避开。黑方很快会用c5攻击白方兵链。
+gustav: 马避开。黑方很快会用C五攻击白方兵链。
+
+[gustav-k1143bfb8]
+gustav: 黑方封闭中心，在那里稳住空间。
+
+[gustav-k312c465e]
+zeigt: 兵支持d5，并为f1的象打开道路。
+gustav: 兵支持D五，并为F一的象打开道路。
+
+[gustav-kcb682675]
+gustav: 黑方弃兵换取快速威胁。走得准确，白方占优。
+
+[gustav-k5f88b533]
+zeigt: 后再一次攻击e5。
+gustav: 后再一次攻击E五。
+
+[gustav-k2ab67821]
+zeigt: 后从中心保护e5。
+gustav: 后从中心保护E五。
+
+[gustav-k43123aed]
+gustav: 黑方彻底放弃这个兵，为子力打开线路。
+
+[gustav-k94916a73]
+zeigt: 马吃回，并攻击d5的后。
+gustav: 马吃回，并攻击D五的后。
+
+[gustav-k9c938323]
+gustav: 白方先出马，兵的走法先不决定。
+
+[gustav-k7f00ad4a]
+gustav: 黑方也先等一等，跳出马。
+
+[gustav-k9a503a5c]
+zeigt: 白方准备把兵推进到e4。
+gustav: 白方准备把兵推进到E四。
+
+[gustav-k371ee78d]
+gustav: 白王已经安全，白方现在占据中心。
+
+[gustav-k4bbac6d0]
+gustav: 黑方在中心同样对抗。
+
+[gustav-kd0a4072d]
+gustav: 黑方在中心占据空间。
+
+[gustav-k867d620b]
+zeigt: 兵支持d5。
+gustav: 兵支持D五。
+
+[gustav-kf28d6b1f]
+zeigt: 这个象也要走上长斜线，去b2。
+gustav: 这个象也要走上长斜线，去B二。
+
+[gustav-k306e3472]
+gustav: 黑方在后翼争得空间。
+
+[gustav-kdb91231c]
+zeigt: 马出动，看守d4。
+gustav: 马出动，看守D四。
+
+[gustav-k18210a54]
+zeigt: 兵不让对方的子进入d4。
+gustav: 兵不让对方的子进入D四。
+
+[gustav-kdbd22c49]
+gustav: 黑方在中心并排放上两个兵。
+
+[gustav-keb37ec1e]
+zeigt: 白方在中心反击，攻击d5。
+gustav: 白方在中心反击，攻击D五。
+
+[gustav-kf36e26ab]
+zeigt: 兵控制d4，但不急着占据中心。
+gustav: 兵控制D四，但不急着占据中心。
+
+[gustav-k02f1a9fc]
+zeigt: 应着是对称的：这个兵控制d5。
+gustav: 应着是对称的：这个兵控制D五。
+
+[gustav-kda24a668]
+zeigt: 这匹马也盯着中心，尤其是d5。
+gustav: 这匹马也盯着中心，尤其是D五。
+
+[gustav-k3e2f4307]
+gustav: 王一安全，白方就打开中心。
+
+[gustav-kb0ba6341]
+gustav: 黑方用c兵换掉一个中心兵。
+
+[gustav-k7c8e5e6d]
+gustav: 白方在中心占据空间。
+
+[gustav-k60c9dca0]
+zeigt: 兵控制d5，但不急着占据中心。
+gustav: 兵控制D五，但不急着占据中心。
+
+[gustav-k74179124]
+zeigt: 马走到e2，让f兵保持灵活。
+gustav: 马走到E二，让f兵保持灵活。
+
+[gustav-ke4f7f336]
+zeigt: 马出动，为d5做准备。
+gustav: 马出动，为D五做准备。
+
+[gustav-k6478ad81]
+gustav: 白方用c兵换掉一个中心兵。
+
+[gustav-kbd074e93]
+zeigt: 象攻击d5的马。
+gustav: 象攻击D五的马。
+
+[gustav-k6b314fc5]
+zeigt: 兵为c1的象让出道路。
+gustav: 兵为C一的象让出道路。
+
+[gustav-kdbd29161]
+zeigt: 应着是对称的：这个兵控制d4。
+gustav: 应着是对称的：这个兵控制D四。
+
+[gustav-ke0a892cd]
+zeigt: 这匹马也盯着中心，尤其是d4。
+gustav: 这匹马也盯着中心，尤其是D四。
+
+[gustav-k1272f4cc]
+zeigt: 马在这里牢牢控制d4。
+gustav: 马在这里牢牢控制D四。
+
+[gustav-k263d4e34]
+gustav: 现在四匹马都在它们自然的位置上。
+
+[gustav-k9e41d837]
+zeigt: 这个兵也为象让路，是c8的那个象。
+gustav: 这个兵也为象让路，是C八的那个象。
+
+[gustav-k00e36e21]
+zeigt: 白方准备把兵推进到b4。
+gustav: 白方准备把兵推进到B四。
+
+[gustav-k8b5312df]
+zeigt: 车帮助兵推进到b4。
+gustav: 车帮助兵推进到B四。
+
+[gustav-k326a1119]
+zeigt: 这个车也来帮忙，帮助兵推进到b5。
+gustav: 这个车也来帮忙，帮助兵推进到B五。
+
+[gustav-k91c0bff8]
+zeigt: 同样，这个兵也不让对方的子进入d5。
+gustav: 同样，这个兵也不让对方的子进入D五。
+
+[gustav-k52f11eb8]
+zeigt: 马走到e2，不挡g2象的视线。
+gustav: 马走到E二，不挡G二象的视线。
+
+[gustav-k44aec0f9]
+zeigt: 这匹马也走到e7，让g7的象视线畅通。
+gustav: 这匹马也走到E七，让G七的象视线畅通。
+
+[gustav-kda537fce]
+zeigt: 兵为f1的象打开道路，象现在保护c4。
+gustav: 兵为F一的象打开道路，象现在保护C四。
+
+[gustav-k13bec09f]
+zeigt: 兵支持d5，并为f8的象打开道路。
+gustav: 兵支持D五，并为F八的象打开道路。
+
+[gustav-ka90aaf91]
+zeigt: 象会放在b2，从那里瞄准整条长斜线。
+gustav: 象会放在B二，从那里瞄准整条长斜线。
+
+[gustav-k54dd6ba2]
+zeigt: 这匹马也盯着中心，尤其是e4。
+gustav: 这匹马也盯着中心，尤其是E四。
+
+[gustav-k27f785d2]
+zeigt: 白方平静地开局，象会放在g2。
+gustav: 白方平静地开局，象会放在G二。
+
+[gustav-k1c3c5d88]
+zeigt: 兵阻碍对方推进到e4。
+gustav: 兵阻碍对方推进到E四。
+
+[gustav-kba3bd83d]
+zeigt: 白方平静地开局，象会放在b2。
+gustav: 白方平静地开局，象会放在B二。
+
+[gustav-kb9bbb2c0]
+zeigt: 象从远处攻击e5。
+gustav: 象从远处攻击E五。
+
+[gustav-k8568354a]
+zeigt: 兵为f1的象让出道路。
+gustav: 兵为F一的象让出道路。
+
+[gustav-k379a328b]
+zeigt: 象保护e5，并为王车易位腾出位置。
+gustav: 象保护E五，并为王车易位腾出位置。
+
+[gustav-kf8db82ad]
+gustav: 将军迫使白方移动王前的兵。
+
+[gustav-k2edee7cc]
+gustav: 兵挡住将军，并攻击后。
+
+[gustav-kc10ffdf4]
+zeigt: 后退回，并保护e5。
+gustav: 后退回，并保护E五。
+
+[gustav-k8f1b5ab0]
+zeigt: 象瞄准e5。
+gustav: 象瞄准E五。
+
+[gustav-k3ec7a29b]
+zeigt: f兵控制e5，为王翼的行动腾出空间。
+gustav: f兵控制E五，为王翼的行动腾出空间。
+
+[gustav-kcac64257]
+gustav: 黑方弃兵，想快速进攻。
+
+[gustav-kb5b6b841]
+zeigt: 黑方攻击e5，想为双象打开线路。
+gustav: 黑方攻击E五，想为双象打开线路。
+
+[gustav-k52c0a5cf]
+gustav: 象吃回，瞄准白方王翼。
+
+[gustav-k35f8599d]
+zeigt: 黑方进攻，想赶走f3的马。
+gustav: 黑方进攻，想赶走F三的马。
+
+[gustav-k6c9a1b98]
+zeigt: 白方先出马，它看守d5和e4。
+gustav: 白方先出马，它看守D五和E四。
+
+[gustav-k3ec218e3]
+zeigt: 兵争得空间，并攻击c3的马。
+gustav: 兵争得空间，并攻击C三的马。
+
+[gustav-k09c6b6a1]
+zeigt: 马避开，想经g3去王翼。
+gustav: 马避开，想经G三去王翼。
+
+[gustav-kefd0a570]
+zeigt: 兵支持d4，并为f8的象打开道路。
+gustav: 兵支持D四，并为F八的象打开道路。
+
+[gustav-k59cc4c65]
+zeigt: 马为f1的象让出道路。
+gustav: 马为F一的象让出道路。
+
+[gustav-k6d7ce4d1]
+zeigt: 象出动，看守c4。
+gustav: 象出动，看守C四。
+
+[gustav-k19840daa]
+zeigt: 白方在后翼争得空间，并为象腾出b2。
+gustav: 白方在后翼争得空间，并为象腾出B二。
+
+[gustav-kc61ed255]
+zeigt: 黑方在中心对抗，并攻击b4。
+gustav: 黑方在中心对抗，并攻击B四。
+
+[gustav-kd2e42f61]
+zeigt: 黑方交换：象吃b4，白方得到e5。
+gustav: 黑方交换：象吃B四，白方得到E五。
+
+[gustav-kbe237259]
+gustav: 象吃掉一个中心兵，它比边上的兵更有价值。
+
+[gustav-kbac4a402]
+gustav: 白方出人意料地在王翼挺进，但这削弱了自己的王。
+
+[gustav-kfb0eface]
+zeigt: 黑方在中心对抗，并攻击g4。
+gustav: 黑方在中心对抗，并攻击G四。
+
+[gustav-kb6e293e7]
+zeigt: 这个兵也在保护：它支持g4。
+gustav: 这个兵也在保护：它支持G四。
+
+[gustav-ke78d4d5a]
+zeigt: 马保护d5，又不挡住f兵。
+gustav: 马保护D五，又不挡住f兵。
+
+[gustav-ka87d465f]
+gustav: 按顺序看这些着法。每一步我都会告诉你它的用处。
+
+[gustav-k4b0ab59d]
+gustav: 现在由你来走。我会指出棋子和目标格。
+
+[gustav-kbc382dd4]
+gustav: 完成了！你知道下一步吗？继续走吧。
+
+[gustav-kfa8b6d89]
+gustav: 这次没有走错，也没用提示。整段都走对了。
+
+[gustav-kf7cfdc36]
+gustav: 借助提示完成了。现在试着独立走完这一段。
+
+[gustav-k6d72f2f5]
+gustav: 已经看完了，接下来自己试试。
+
+[gustav-k4c4d137e]
+gustav: 在帮助下完成，这也是进步。
+
+[gustav-k896c6cac]
+gustav: 独立完成了，我们过一段时间再复习。
+
+[gustav-k5f98cd2d]
+gustav: 在帮助下完成。请再试一次，独立走完这段棋。你的学习进度会保留。
+
 [gustav-kcd92be5d]
 zeigt: 看看第一步：点按 ›（下一步）。
 gustav: 看第一步棋。点一下箭头。
@@ -8443,20 +9485,35 @@ gustav: 兵冲过去了。
 [gustav-k77e40449]
 gustav: 步数太多。
 
-[gustav-k678c44a0]
-gustav: 解出！厉害。
+[gustav-kbcb04231]
+gustav: 太好了！棋子一落下，声音就对了。
 
-[gustav-kba2c3d6c]
-gustav: 这就是答案。
+[gustav-k0aa5ce96]
+gustav: 成功了！坚持也是一门艺术。
 
-[gustav-kae2d93e0]
-gustav: 提示后解出
+[gustav-k20d2e0ec]
+gustav: 解得好！你还很会倾听。
 
-[gustav-k4a6caf42]
-gustav: 提示棋子后解出
+[gustav-kbeb53633]
+gustav: 没什么大不了，本来该是这个声音。
 
-[gustav-k6e623b42]
-gustav: 自行纠正
+[gustav-k87302e09]
+gustav: 棋盘现在重新显示可走的格子。
+
+[gustav-kc66b9932]
+gustav: 先自己看：从现在起，圆点会晚一点出现。
+
+[gustav-k81925d47]
+gustav: 这些格子已经很熟了。从现在起我不再显示圆点。
+
+[gustav-kda153a7d]
+gustav: 从现在起，只有问我时我才给提示。
+
+[gustav-k666ab2cf]
+gustav: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[gustav-k579b9abf]
+gustav: 一下子太多了。我们先练少一步的题。
 
 [gustav-k015cf5e2]
 gustav: 车
@@ -8819,6 +9876,252 @@ gustav: 你的王在B四、E四、E一、B一组成的正方形内。兵向前�
 [gustav-k19266a6f]
 gustav: 注意：注意轮到谁走，以及兵能不能走两格。
 
+[gustav-k9a11f1bb]
+gustav: 你有好几种吃子方法。先在心里决定：哪一种好？
+
+[gustav-k87c706d1]
+gustav: 选得好。比赛中摸到的棋子必须走，所以先想好再伸手。
+
+[gustav-kf8670028]
+gustav: 凡规则都有例外。如果只是想摆正棋子，请先说明。你走什么？
+
+[gustav-kb9e20ffc]
+gustav: 对手刚走了一步。现在有什么威胁？阻止它。
+
+[gustav-k74dc1105]
+gustav: 你看出了对手的打算。现在行不通了。
+
+[gustav-k95ba18d0]
+gustav: 凡规则都有例外。有时只是看起来像进攻，因为那个棋子被牵制了。你走什么？
+
+[gustav-k36d64906]
+gustav: 对方有一个棋子没有保护。找到它，吃掉它。
+
+[gustav-k059fb1ef]
+gustav: 这个棋子没有保护。你白白赢得了它。
+
+[gustav-k7d632727]
+gustav: 凡规则都有例外。没有保护的棋子不一定有危险。你走什么？
+
+[gustav-kdf92bdee]
+gustav: 把一个兵走到中心，或让它攻击中心的一个格子。
+
+[gustav-kb6e13645]
+gustav: 你的兵对中心施加压力。棋子从中心去哪一边都最快。
+
+[gustav-k8701a05e]
+gustav: 凡规则都有例外。远处的棋子也能对中心施压。你走什么？
+
+[gustav-k9e906d13]
+gustav: 出动一个马或象，但不要放在边线。
+
+[gustav-kc569bbc8]
+gustav: 又一个棋子投入战斗。多个棋子一起进攻更容易。
+
+[gustav-k584a91d9]
+gustav: 凡规则都有例外。如果能马上得利，就去做。你走什么？
+
+[gustav-k727554be]
+gustav: 已经出动的棋子先别动。再出一个新的马或象，但不要放在边线。
+
+[gustav-k9377d4e0]
+gustav: 又多了一个出动的棋子。同一个棋子走两次会浪费时间。
+
+[gustav-ke81ca7b0]
+gustav: 凡规则都有例外。如果棋子受到攻击，可以再走一次。你走什么？
+
+[gustav-ke384d1a1]
+gustav: 你的后受到攻击。把它走到不会马上又被别的棋子追赶的地方。
+
+[gustav-k5abe5d8e]
+gustav: 在这里，别的棋子不能马上再攻击你的后。你没有浪费时间。
+
+[gustav-kde8774f6]
+gustav: 凡规则都有例外。在斯堪的纳维亚防御中，后很早就吃回。这没有问题。你走什么？
+
+[gustav-kc58afab9]
+gustav: 凡规则都有例外。先看看你要易位的一侧是否已经受到攻击。你走什么？
+
+[gustav-kec689abb]
+zeigt: 把一个马放到中心，或让它攻击d4、e4、d5、e5中的两个格子。
+gustav: 把一个马放到中心，或让它攻击D四、E四、D五、E五中的两个格子。
+
+[gustav-keeb14337]
+gustav: 你的马在这里控制中心。在边线，它能走的格子最多只有一半。
+
+[gustav-ke7e62e3e]
+gustav: 凡规则都有例外。马在边线上如果有威胁，就是好位置。你走什么？
+
+[gustav-k97f94614]
+gustav: 棋盘上只剩很少棋子。把你的王走向中心。
+
+[gustav-k0f524d3a]
+gustav: 残局中，王是强子。在中心，它去哪里都快。
+
+[gustav-k6448c033]
+gustav: 凡规则都有例外。棋盘上还有后或车时，要小心被将死。你走什么？
+
+[gustav-ke7ca29e0]
+gustav: 在边线，王的逃跑格更少。这里一个也没有了。
+
+[gustav-kaa65d3c0]
+gustav: 凡规则都有例外。走最后一步前注意逼和。将死一定要有将军。你走什么？
+
+[gustav-k97382b20]
+gustav: 对手必须应将。所以先看所有将军很值得。
+
+[gustav-kf91bfa2b]
+gustav: 凡规则都有例外。有时一步很安静的棋也能赢。你走什么？
+
+[gustav-ke9f3735d]
+gustav: 你算到了最后一次吃子。那时才知道谁占了便宜。
+
+[gustav-kf54aa128]
+gustav: 凡规则都有例外。一步中间着可能改变整个计算。你走什么？
+
+[gustav-k9863f596]
+gustav: 凡规则都有例外。如果你的象正有威胁，可以先走象。你走什么？
+
+[gustav-k2fa9fb5c]
+gustav: 现在不要动兵。出动一个马或象。
+
+[gustav-kebfa22b4]
+gustav: 凡规则都有例外。在有些开局中，早走兵是计划的一部分。你走什么？
+
+[gustav-kf5f3c7ba]
+gustav: 给底线上的一个棋子换个更好的位置。王前的三个兵不要动。
+
+[gustav-kf6bf5755]
+gustav: 凡规则都有例外。有时需要走一步小兵，为王留出逃生格。你走什么？
+
+[gustav-k034674e5]
+gustav: 凡规则都有例外。如果对手有威胁，先处理威胁。你走什么？
+
+[gustav-k4666070e]
+gustav: 凡规则都有例外。只有对方兵的线对车也很好。你走什么？
+
+[gustav-k3ff86fd3]
+gustav: 你的子力占优。用一个棋子换掉对方等值的棋子。
+
+[gustav-ke2c029d8]
+gustav: 你的优势还在，而对手用来进攻的棋子更少了。
+
+[gustav-kc61f2333]
+gustav: 凡规则都有例外。不要兑换进入只能和棋的残局。你走什么？
+
+[gustav-k4b863e33]
+gustav: 凡规则都有例外。如果马被牵制，它就没有真正保护那个兵。你走什么？
+
+[gustav-k2ed9f7be]
+gustav: 你有一个通路兵。把它向前推进。
+
+[gustav-k30b4d279]
+gustav: 每走一步，兵就离升变更近。对手必须应付它。
+
+[gustav-k0be52bea]
+gustav: 凡规则都有例外。先数一数对手是否更快。你走什么？
+
+[gustav-k817a312e]
+gustav: 你的王现在在兵的正方形里。兵往前跑，你也来得及追上。
+
+[gustav-k56a490d3]
+gustav: 凡规则都有例外。注意轮到谁走，以及兵能不能走两格。你走什么？
+
+[gustav-k500a7c2c]
+gustav: 没错。这里例外比规则更好。
+
+[gustav-kc5f60406]
+gustav: 先看一个例子。 先在心里决定：出哪个轻子，而且不走到边线？
+
+[gustav-k002f5ebd]
+zeigt: 先看一个例子。 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
+gustav: 先看一个例子。 白马正在攻击E五。保护这个兵或攻击E四，同时不要削弱你的王。
+
+[gustav-ka0298674]
+zeigt: 先看一个例子。 你的后攻击e5、f7和h7。哪个兵没有保护？
+gustav: 先看一个例子。 你的后攻击E五、F七和H七。哪个兵没有保护？
+
+[gustav-kd2ab1591]
+zeigt: 先看一个例子。 用你自己的兵攻击d5的兵。
+gustav: 先看一个例子。 用你自己的兵攻击D五的兵。
+
+[gustav-k33fab633]
+gustav: 先看一个例子。 再出一个轻子，朝中心方向。
+
+[gustav-k8dc59db8]
+zeigt: 先看一个例子。 你的马在f3已经很好。朝中心方向出另一个轻子。
+gustav: 先看一个例子。 你的马在F三已经很好。朝中心方向出另一个轻子。
+
+[gustav-k68a744a5]
+zeigt: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
+gustav: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连D四、马F三和象都打不到？
+
+[gustav-kc9acbd08]
+gustav: 先看一个例子。 哪步棋能让你的王安全？
+
+[gustav-ka6311f7d]
+zeigt: 先看一个例子。 走一个马，让它控制d4、e4、d5、e5中的两个格子。
+gustav: 先看一个例子。 走一个马，让它控制D四、E四、D五、E五中的两个格子。
+
+[gustav-k1257a065]
+gustav: 先看一个例子。 棋子所剩无几。让你的王向前走。
+
+[gustav-k80399af0]
+gustav: 先看一个例子。 王在边线上。一步将死它。
+
+[gustav-k8abc0671]
+gustav: 先看一个例子。 先看所有的将军。哪一个能将死？
+
+[gustav-k84071bf7]
+zeigt: 先看一个例子。 白方在d5吃了兵。马上把兵吃回来。
+gustav: 先看一个例子。 白方在D五吃了兵。马上把兵吃回来。
+
+[gustav-kbe77c89e]
+gustav: 先看一个例子。 出哪个马，而且不走到边线？
+
+[gustav-kcfbb7275]
+gustav: 先看一个例子。 你的兵已在中心。现在出一个马或象。
+
+[gustav-ka599d374]
+zeigt: 先看一个例子。 出一个子。f2、g2和h2的兵保持不动。
+gustav: 先看一个例子。 出一个子。F二、G二和H二的兵保持不动。
+
+[gustav-k109bca61]
+gustav: 先看一个例子。 两车之间还有一个子。把它移离底线。
+
+[gustav-k31997a60]
+gustav: 先看一个例子。 把车放到没有兵的直线上。
+
+[gustav-kdefbb1dc]
+gustav: 先看一个例子。 你多一个马。现在兑换车。
+
+[gustav-k4c76f54a]
+zeigt: 先看一个例子。 走一个马，让它保护h2格。
+gustav: 先看一个例子。 走一个马，让它保护H二格。
+
+[gustav-kbbeb55d2]
+gustav: 先看一个例子。 你的通路兵只差一格。送它到底。
+
+[gustav-kf0b6b84f]
+zeigt: 先看一个例子。 b4的兵想走到b1。让你的王进入它的正方形。
+gustav: 先看一个例子。 B四的兵想走到B一。让你的王进入它的正方形。
+
+[gustav-kaacf9500]
+zeigt: 对方刚在#吃子。算到最后：你用什么吃回来？
+gustav: 对方刚刚吃子。算到最后：你用什么吃回来？
+
+[gustav-k8880e62e]
+zeigt: 把一个马放到能保护#兵的位置。
+gustav: 把一个马放到能保护王前边兵的位置。
+
+[gustav-k9892cf1e]
+zeigt: 你的马在那里保护#兵。许多对王的进攻都瞄准这个格子。
+gustav: 你的马在那里保护边兵。许多对王的进攻都瞄准这个格子。
+
+[gustav-kfdf49288]
+zeigt: #的兵想升变。王走哪一步还追得上？
+gustav: 这个兵想升变。王走哪一步还追得上？
+
 [gustav-ked3efe55]
 gustav: 检查对手威胁
 
@@ -8971,8 +10274,8 @@ gustav: 对手会吃回来，但你赢得的比付出的多。
 [gustav-k3eb7a9d7]
 gustav: 棋子无保护，对方无法回吃。
 
-[gustav-kf7f5f5a2]
-gustav: 也不错——Stockfish认可。
+[gustav-kcaecab1e]
+gustav: 好吧，这样看来也可以。
 
 [gustav-ke7dafc49]
 gustav: 正在检查你的着法……
@@ -8999,41 +10302,13 @@ gustav: 马现在看守着两个中心格。
 zeigt: # 出动了一个子，但挡住了你的d兵。找一个更好的格子。
 gustav: 这样出动了棋子，但挡住了你的后前兵。找个更好的格子。
 
-[gustav-k6663da4e]
-zeigt: 在对#的对局中，你走的是#。
-gustav: 在你的对局里，你这里走了别的。
-
 [gustav-k15e9f5e4]
 zeigt: 不是#。再试一次还是看提示？
 gustav: 不是这步。再试一次，还是要提示？
 
-[gustav-k0c39d455]
-zeigt: 更好的着法是#。
-gustav: 有更好的着法。
-
-[gustav-k10ada801]
-zeigt: 完成——这类失误的#个局面都练完了。
+[gustav-kcc9d0303]
+zeigt: 你的失误已经练完。
 gustav: 完成！这类错误的局面都练过了。
-
-[gustav-kd67ce2ee]
-zeigt: 这防止了#将死。
-gustav: 这样就阻止了将死。
-
-[gustav-k85b41907]
-zeigt: 走#后，对方可以应#。
-gustav: 对手对此有应对。
-
-[gustav-kad0a6555]
-zeigt: 现在从#到#的路线畅通了。
-gustav: 这样你的棋子就有路了。
-
-[gustav-kf719982f]
-zeigt: 现在从#控制了#。
-gustav: 这样你又控制了一个格子。
-
-[gustav-k8aa90983]
-zeigt: 走#后，对手可走#且无法回吃。现在避免了在#的损失。
-gustav: 按实战的走法，对手可以白吃子。现在不行了。
 
 [gustav-kf3fad1d0]
 zeigt: #出动了一个棋子。
@@ -9042,6 +10317,213 @@ gustav: 这样就出动了一个棋子。
 [gustav-k6636c68d]
 zeigt: 比较#和#。对手分别会怎么应？
 gustav: 比较这两步棋。对手分别会怎样回应？
+
+[gustav-kf98cae45]
+gustav: 看看那个王。你能将死他吗？
+
+[gustav-k01221c3f]
+gustav: 棋盘上有东西。你有什么机会？
+
+[gustav-k43b8046d]
+gustav: 让他来应付。你怎样赢得一先？
+
+[gustav-kef79b907]
+gustav: 对手有打算。你受到什么威胁？
+
+[gustav-kb1bdcc21]
+gustav: 想象一下之后的棋盘。交换值得吗？
+
+[gustav-kdfa76d30]
+gustav: 哪个棋子还没有真正出力？
+
+[gustav-k8e505716]
+gustav: 看看你的兵。哪个能冲过去？
+
+[gustav-ke4292cae]
+gustav: 从头开始。你会考虑哪些走法？
+
+[gustav-ke80676bd]
+gustav: 乍一看不错。
+
+[gustav-kc3ddd24b]
+gustav: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[gustav-k2e8a30a8]
+gustav: 思路是对的。不过之前还得先做一件事。
+
+[gustav-k32ba7820]
+gustav: 兑子也可以是开始。对方吃回之后，你能吃什么？
+
+[gustav-k97192024]
+gustav: 看看，你可以将军。
+
+[gustav-k70e3f208]
+gustav: 看看，你可以吃掉一个子。
+
+[gustav-k01d437eb]
+gustav: 要我给你看答案吗？我们一步一步来。
+
+[gustav-k94c79b6a]
+gustav: 数一数王还能逃到哪里。
+
+[gustav-k0a308cbf]
+gustav: 对手的哪个棋子没有保护？
+
+[gustav-ke443f356]
+gustav: 你能攻击或吃掉对手的哪些棋子？
+
+[gustav-kcffefcf4]
+gustav: 你的哪个棋子正被攻击？
+
+[gustav-k9b0aa790]
+gustav: 哪步棋会造成对手必须应对的威胁？
+
+[gustav-kabfbea20]
+gustav: 数一数双方在那个格子上各能吃几次。
+
+[gustav-k9e9d7659]
+gustav: 为每个棋子找最好的位置。
+
+[gustav-ka924ab62]
+gustav: 你的兵到底线还需要几步？
+
+[gustav-k70da0ce0]
+gustav: 而这里本来可以将死。
+
+[gustav-k2465dba3]
+gustav: 你吃回来。
+
+[gustav-k665df23d]
+gustav: 你的兵到达底线并升变。
+
+[gustav-kef39a9bd]
+gustav: 同时你还将军。
+
+[gustav-k35885933]
+gustav: 反正你的棋子本来就受到攻击。
+
+[gustav-kafc39461]
+gustav: 你的棋子原本受到攻击，现在安全了。
+
+[gustav-k24faf589]
+gustav: 如果他不吃回来，你就保住了战果。
+
+[gustav-k605dfff5]
+gustav: 如果他吃回来呢？
+
+[gustav-k38b0ddfc]
+gustav: 如果他吃掉你的棋子呢？
+
+[gustav-k3dcb0b0f]
+gustav: 他吃回来。
+
+[gustav-kf83f4536]
+gustav: 看起来只是简单的交换，对吧？
+
+[gustav-kf670d6cc]
+gustav: 记住：
+
+[gustav-k47d87394]
+gustav: 替对手走一步，我给你看最好的应对。
+
+[gustav-kad4d96d2]
+gustav: 我再仔细算一遍，请稍等……
+
+[gustav-k476db0ff]
+gustav: 好眼力！你对局中的走法很好。这道题已删除。
+
+[gustav-kf1446765]
+gustav: 我现在无法验算，请稍后再试。
+
+[gustav-k3df99b88]
+gustav: 我又看了一遍：那根本不是失误。
+
+[gustav-kb3b8d3b0]
+gustav: 对局已讲解
+
+[gustav-kf0d38019]
+gustav: 你吃掉兵。
+
+[gustav-k63966b75]
+gustav: 他吃掉你的兵。
+
+[gustav-k531aa7a5]
+gustav: 最终你赢得了一个兵。
+
+[gustav-k0e380a24]
+gustav: 你吃掉马。
+
+[gustav-k4e8c7ca0]
+gustav: 他吃掉你的马。
+
+[gustav-kbde1661a]
+gustav: 最终你赢得了马。
+
+[gustav-kb540b164]
+gustav: 你吃掉象。
+
+[gustav-kf72849f8]
+gustav: 他吃掉你的象。
+
+[gustav-k5ae9036a]
+gustav: 最终你赢得了象。
+
+[gustav-k6b160dff]
+gustav: 你吃掉车。
+
+[gustav-kb7a43263]
+gustav: 他吃掉你的车。
+
+[gustav-k9b52de71]
+gustav: 最终你赢得了车。
+
+[gustav-kedb21595]
+gustav: 你吃掉后。
+
+[gustav-ka9b145c9]
+gustav: 他吃掉你的后。
+
+[gustav-kdf7a8037]
+gustav: 最终你赢得了后。
+
+[gustav-k4c72f3b8]
+gustav: 最终你赢得的比失去的多。
+
+[gustav-k1e4cf121]
+gustav: 将死已被化解。
+
+[gustav-k24bdf652]
+gustav: 这样你什么都不会丢。
+
+[gustav-k176ac877]
+gustav: 这样你的局面比对局中那步之后更好。
+
+[gustav-k7f2fce63]
+gustav: 每一步都先看有没有将军和将死。
+
+[gustav-k8adca95b]
+gustav: 先寻找没有保护和受攻击的棋子。
+
+[gustav-k625df1a5]
+gustav: 对方吃回来之后，再多算一步。
+
+[gustav-k4b93ab1e]
+gustav: 每走一步之前，先想想对手的意图。
+
+[gustav-kbcecfa13]
+gustav: 带威胁的走法不给对手时间。
+
+[gustav-k84047277]
+gustav: 交换之前，先算算最后谁更多。
+
+[gustav-kebfa11b5]
+gustav: 如果没有威胁，就改善作用最小的棋子。
+
+[gustav-k05c523d9]
+gustav: 接近底线的兵非常强。
+
+[gustav-k456d250a]
+gustav: 走棋之前先看将军、吃子和威胁。
 
 [gustav-k94e51be4]
 zeigt: 本题走法：#。
@@ -9576,6 +11058,1051 @@ erna: 白方保留象，并保持对 F六 的压力。
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
 erna: 塔塔科维尔变化：黑方解决了主要问题。C八 象经 B七 投入战斗，瞄准中心。之后黑方常用 C五 解放。
 
+[erna-k6532c691]
+erna: 白方占据中心，为后和象打开道路。
+
+[erna-k15e24b14]
+erna: 黑方在中心对抗，同样打开后和象的道路。
+
+[erna-kcecbb066]
+zeigt: 马出动，立刻攻击e5。
+erna: 马出动，立刻攻击E五。
+
+[erna-k72dc64bf]
+zeigt: 马保护e5，同时出动。
+erna: 马保护E五，同时出动。
+
+[erna-k2d2020e1]
+zeigt: 这匹马也来帮忙：它保护e4。
+erna: 这匹马也来帮忙：它保护E四。
+
+[erna-kbaaf35bb]
+erna: 四匹马都出动了，开局因此得名。
+
+[erna-k71bfa11a]
+zeigt: 象攻击c6的马，而这匹马保护着e5。
+erna: 象攻击C六的马，而这匹马保护着E五。
+
+[erna-k111e0cd3]
+zeigt: 黑方如法炮制，攻击保护e4的c3马。
+erna: 黑方如法炮制，攻击保护E四的C三马。
+
+[erna-kcdd339d8]
+erna: 王安全了，车也更靠近中心。
+
+[erna-k57de0e2b]
+erna: 这边的王现在也安全了。
+
+[erna-kbe1dad2d]
+zeigt: 兵支持e4，并为c1的象打开道路。
+erna: 兵支持E四，并为C一的象打开道路。
+
+[erna-k81727c84]
+zeigt: 这个兵支持e5，并为c8的象让路。
+erna: 这个兵支持E五，并为C八的象让路。
+
+[erna-kd09b85bb]
+zeigt: 象把f6的马牵制在后前面。
+erna: 象把F六的马牵制在后前面。
+
+[erna-k43bd55fc]
+erna: 象吃掉马，白方吃回之后会有叠兵。
+
+[erna-kd2aaea37]
+erna: 白方用兵吃回，b线也因此为车打开。
+
+[erna-k55f8ba1c]
+zeigt: 后让开路：马想经d8跳到e6，从那里赶走象。
+erna: 后让开路：马想经D八跳到E六，从那里赶走象。
+
+[erna-kb535b927]
+zeigt: 白方打开中心，同时攻击e5。
+erna: 白方打开中心，同时攻击E五。
+
+[erna-kb4657d2b]
+zeigt: 黑方在中心兑换，不必再一直保护e5。
+erna: 黑方在中心兑换，不必再一直保护E五。
+
+[erna-kfbeb4ddc]
+erna: 马夺回兵，稳稳站在中心。
+
+[erna-k43d3af54]
+zeigt: 马把目标对准e4。
+erna: 马把目标对准E四。
+
+[erna-ka1a54612]
+erna: 白方兑马，让e兵可以马上前进。
+
+[erna-k027e8c92]
+erna: 黑方用b兵吃回，加强中心。
+
+[erna-k598fc747]
+zeigt: 兵争得空间，并攻击f6的马。
+erna: 兵争得空间，并攻击F六的马。
+
+[erna-k2f7da5e8]
+zeigt: 后把e5的兵牵制在王前面，它不能吃马。
+erna: 后把E五的兵牵制在王前面，它不能吃马。
+
+[erna-k6ba32477]
+zeigt: 后解除牵制并保护e5，现在马必须走开。
+erna: 后解除牵制并保护E五，现在马必须走开。
+
+[erna-kbd47bcc9]
+erna: 马避开，但仍留在中心。
+
+[erna-kb5d6c654]
+zeigt: 兵攻击d5的马。
+erna: 兵攻击D五的马。
+
+[erna-kbce66448]
+zeigt: 象牵制c4的兵：它后面就是后。
+erna: 象牵制C四的兵：它后面就是后。
+
+[erna-k4a90a703]
+zeigt: 黑方不保护e5，反而攻击e4。
+erna: 黑方不保护E五，反而攻击E四。
+
+[erna-k4593ca5a]
+zeigt: e5的兵没有保护，所以白方把它吃掉。
+erna: E五的兵没有保护，所以白方把它吃掉。
+
+[erna-k6e71d386]
+zeigt: 先把马赶走。马上在e4吃兵是个错误。
+erna: 先把马赶走。马上在E四吃兵是个错误。
+
+[erna-k7591f5b8]
+erna: 马退到安全的地方。
+
+[erna-kc9f8359f]
+erna: 黑方夺回兵。
+
+[erna-kd6f177b1]
+zeigt: 兵走到中心，为c1的象让路。
+erna: 兵走到中心，为C一的象让路。
+
+[erna-k235a1266]
+zeigt: 兵牢牢支持e4的马。
+erna: 兵牢牢支持E四的马。
+
+[erna-k3c4128dd]
+zeigt: 象攻击e4的马，并为王车易位腾出位置。
+erna: 象攻击E四的马，并为王车易位腾出位置。
+
+[erna-k8081b047]
+zeigt: 马把目标对准d4。
+erna: 马把目标对准D四。
+
+[erna-k27b7ebcc]
+erna: 象出动，为王车易位腾出位置。
+
+[erna-k74ecad92]
+zeigt: 白方攻击d5，那是e4马的支撑。
+erna: 白方攻击D五，那是E四马的支撑。
+
+[erna-kbb950592]
+zeigt: 马攻击正向e4施压的象。
+erna: 马攻击正向E四施压的象。
+
+[erna-k2198018b]
+zeigt: 黑方用兵保护e5。这很牢固，但f8的象在后面有点局促。
+erna: 黑方用兵保护E五。这很牢固，但F八的象在后面有点局促。
+
+[erna-k063b3660]
+zeigt: 马保护e4，同时出动。
+erna: 马保护E四，同时出动。
+
+[erna-k269aa17c]
+zeigt: 这匹马也来帮忙：它保护e5。
+erna: 这匹马也来帮忙：它保护E五。
+
+[erna-kb6c4ee9f]
+zeigt: 象瞄准f7，黑方最薄弱的地方。
+erna: 象瞄准F七，黑方最薄弱的地方。
+
+[erna-kd4405b68]
+zeigt: 白方弃兵，想引开e5，打开f线。
+erna: 白方弃兵，想引开E五，打开f线。
+
+[erna-k612e11eb]
+erna: 黑方接受弃兵，多了一个兵。
+
+[erna-k5a8d624a]
+zeigt: 马出动，防止后在h4将军。
+erna: 马出动，防止后在H四将军。
+
+[erna-kc8997bea]
+zeigt: 黑方保护f4上赢来的兵。
+erna: 黑方保护F四上赢来的兵。
+
+[erna-kb9f81c4f]
+erna: 白方立刻攻击兵链，不让黑方来得及巩固。
+
+[erna-kbe39e0e0]
+zeigt: 兵攻击f3的马。
+erna: 兵攻击F三的马。
+
+[erna-kb5d040fc]
+zeigt: 马跳入中心，攻击g4。
+erna: 马跳入中心，攻击G四。
+
+[erna-k61051e50]
+zeigt: 马保护g4，同时攻击e4。
+erna: 马保护G四，同时攻击E四。
+
+[erna-kc6ff938b]
+zeigt: 马出动，立刻攻击e4。
+erna: 马出动，立刻攻击E四。
+
+[erna-k9dd1f168]
+zeigt: 兵从侧面攻击e5。
+erna: 兵从侧面攻击E五。
+
+[erna-kb93c1f32]
+zeigt: 黑方在中心对抗，并攻击e4。
+erna: 黑方在中心对抗，并攻击E四。
+
+[erna-k6cd98952]
+zeigt: 白方吃兵，同时攻击f6的马。
+erna: 白方吃兵，同时攻击F六的马。
+
+[erna-k2979f577]
+zeigt: 黑方准备推进到d5。c8的象暂时被关在后面。
+erna: 黑方准备推进到D五。C八的象暂时被关在后面。
+
+[erna-kefce2a5f]
+erna: 白方在中心并排放上两个兵。
+
+[erna-ka78b376f]
+zeigt: 象把c3的马牵制在王前面，这样e4就失去了保护。
+erna: 象把C三的马牵制在王前面，这样E四就失去了保护。
+
+[erna-ke812fd80]
+erna: 兵前进，争得空间，压缩黑方。
+
+[erna-kf6681c68]
+zeigt: 黑方攻击d4，也就是白方兵链的根基。
+erna: 黑方攻击D四，也就是白方兵链的根基。
+
+[erna-kea7ab346]
+erna: 白方逼问黑象：吃还是退？
+
+[erna-kbe416620]
+zeigt: 白方吃回，同时支持d4。
+erna: 白方吃回，同时支持D四。
+
+[erna-k6c5ca260]
+zeigt: 马去f6会被兵吃掉，所以它走到e7。
+erna: 马去F六会被兵吃掉，所以它走到E七。
+
+[erna-kaa0d42b8]
+zeigt: 后攻击g7，那里已没有黑象保护。
+erna: 后攻击G七，那里已没有黑象保护。
+
+[erna-k4d7ace3f]
+zeigt: 王走到安全处，并保护g7。
+erna: 王走到安全处，并保护G七。
+
+[erna-k45ff8454]
+zeigt: 黑方准备推进到d5，又不挡住c8的象。
+erna: 黑方准备推进到D五，又不挡住C八的象。
+
+[erna-kc194103f]
+erna: 黑方在中心兑换，把马引到前面来。
+
+[erna-k1123416f]
+zeigt: 象走到兵的前面，攻击e4的马。
+erna: 象走到兵的前面，攻击E四的马。
+
+[erna-k544afff3]
+zeigt: 马避开，反过来攻击f5的象。
+erna: 马避开，反过来攻击F五的象。
+
+[erna-k3f8fe90f]
+erna: 象避开，仍留在同一条斜线上。
+
+[erna-kec8ca834]
+erna: 白方威胁下一步用兵把象困住。
+
+[erna-kbe6b51e8]
+zeigt: 兵为象在h7准备好退路。
+erna: 兵为象在H七准备好退路。
+
+[erna-k79602b67]
+zeigt: 马出动，接下来想去e5。
+erna: 马出动，接下来想去E五。
+
+[erna-k245c9f68]
+zeigt: 马出动，看守e5。
+erna: 马出动，看守E五。
+
+[erna-kf9d561c8]
+zeigt: 兵争得空间，并攻击g6的象。
+erna: 兵争得空间，并攻击G六的象。
+
+[erna-k76e7fdf6]
+zeigt: 这样就要兑掉h7的强象。
+erna: 这样就要兑掉H七的强象。
+
+[erna-k54391fd7]
+erna: 黑方接受兑换。
+
+[erna-kc031783e]
+erna: 后吃回，同时出动。
+
+[erna-kdaa3ca5f]
+erna: 黑方先把中心让给白方，以后再攻击它。
+
+[erna-kd053bf51]
+zeigt: 象会放在g7，从那里瞄准整条长斜线。
+erna: 象会放在G七，从那里瞄准整条长斜线。
+
+[erna-ke4f10d2e]
+zeigt: 象支持d4，并为后和长易位让出道路。
+erna: 象支持D四，并为后和长易位让出道路。
+
+[erna-k02cfadf5]
+erna: 象在长斜线上就位，很快就可以王车易位。
+
+[erna-k65cf7192]
+zeigt: 后为长易位让路，并支持象走到h6。
+erna: 后为长易位让路，并支持象走到H六。
+
+[erna-kb91c384a]
+zeigt: 黑方准备把兵推进到b5。
+erna: 黑方准备把兵推进到B五。
+
+[erna-kba548700]
+zeigt: 兵支持e4，又不让马跳到g4。
+erna: 兵支持E四，又不让马跳到G四。
+
+[erna-k726ce399]
+zeigt: 黑方在后翼推进，威胁赶走c3的马。
+erna: 黑方在后翼推进，威胁赶走C三的马。
+
+[erna-kbb3c296a]
+zeigt: 象在长斜线上瞄准d4。
+erna: 象在长斜线上瞄准D四。
+
+[erna-k6b29281f]
+zeigt: 兵阻碍对方推进到e5。
+erna: 兵阻碍对方推进到E五。
+
+[erna-k97b98bcb]
+zeigt: 马出动，以后帮助兵推进到c5。
+erna: 马出动，以后帮助兵推进到C五。
+
+[erna-k674766ec]
+erna: 白方吃兵，把后引出来。
+
+[erna-ke4365ae8]
+erna: 黑方夺回兵，但后过早地暴露在外。
+
+[erna-k9a68e2c4]
+zeigt: 马出动，攻击d5的后。
+erna: 马出动，攻击D五的后。
+
+[erna-kb9230d44]
+erna: 后走到边上，在那里不容易被赶走。
+
+[erna-kdd9e0807]
+zeigt: 马出动，看守d5。
+erna: 马出动，看守D五。
+
+[erna-k836fe969]
+zeigt: 这匹马也盯着中心，尤其是e5。
+erna: 这匹马也盯着中心，尤其是E五。
+
+[erna-k738a3a25]
+erna: 象先出来，免得被e兵挡住去路。
+
+[erna-k12e66238]
+zeigt: 马攻击e4，引诱白兵前进。
+erna: 马攻击E四，引诱白兵前进。
+
+[erna-k63700bea]
+zeigt: 兵攻击e5。
+erna: 兵攻击E五。
+
+[erna-k7eb72162]
+zeigt: 象把f3的马牵制在后前面。
+erna: 象把F三的马牵制在后前面。
+
+[erna-ka08bb44b]
+erna: 象解除牵制，并为王车易位腾出位置。
+
+[erna-k3246c748]
+zeigt: 兵牢牢支持d5的马。
+erna: 兵牢牢支持D五的马。
+
+[erna-k3a4a1636]
+zeigt: 兵争得空间，并攻击d5的马。
+erna: 兵争得空间，并攻击D五的马。
+
+[erna-k8024a50f]
+zeigt: 马避开，并攻击c4。
+erna: 马避开，并攻击C四。
+
+[erna-k10626e51]
+erna: 黑方先出马，暂时不表明计划。
+
+[erna-kc2f94f78]
+zeigt: 象会放在b7，从那里瞄准整条长斜线。
+erna: 象会放在B七，从那里瞄准整条长斜线。
+
+[erna-kbd55f863]
+zeigt: 象瞄准e4。
+erna: 象瞄准E四。
+
+[erna-k186e60ce]
+zeigt: 象保护e4，并为王车易位腾出位置。
+erna: 象保护E四，并为王车易位腾出位置。
+
+[erna-k6675dbcd]
+zeigt: 兵为f8的象让出道路。
+erna: 兵为F八的象让出道路。
+
+[erna-k188ab6a2]
+zeigt: 兵从侧面攻击d4。
+erna: 兵从侧面攻击D四。
+
+[erna-k3248e4ba]
+zeigt: 兵牢牢支持d4。如果那里被吃，就用兵吃回。
+erna: 兵牢牢支持D四。如果那里被吃，就用兵吃回。
+
+[erna-k8b15f183]
+erna: 白方占据中心，这个兵立刻就有后保护。
+
+[erna-kb165c67b]
+zeigt: 马出动，不让白方马上走e4。
+erna: 马出动，不让白方马上走E四。
+
+[erna-kb8eaa258]
+zeigt: 白方争得空间，并控制d5。
+erna: 白方争得空间，并控制D五。
+
+[erna-k5e555d62]
+zeigt: 马出动，为e4做准备。
+erna: 马出动，为E四做准备。
+
+[erna-k92c023b0]
+zeigt: 象把c3的马牵制在王前面，这样兵还不能走到e4。
+erna: 象把C三的马牵制在王前面，这样兵还不能走到E四。
+
+[erna-k6052e9df]
+zeigt: 后保护c3。兑换后由后吃回，不会出现叠兵。
+erna: 后保护C三。兑换后由后吃回，不会出现叠兵。
+
+[erna-k30ccfded]
+erna: 象在被赶走之前吃掉马。
+
+[erna-k6c046f1c]
+erna: 后吃回。白方现在有双象，对方是一象一马。
+
+[erna-kc88797d0]
+zeigt: 黑方在中心对抗，并攻击c4。
+erna: 黑方在中心对抗，并攻击C四。
+
+[erna-kf1830d8a]
+erna: 黑方吃兵，把后引到前面来。
+
+[erna-k518dbd74]
+erna: 后夺回兵。
+
+[erna-k26970396]
+zeigt: 这个象也要走上长斜线，去g2。
+erna: 这个象也要走上长斜线，去G二。
+
+[erna-kfd8b2194]
+zeigt: 象攻击c4，干扰白方布阵。
+erna: 象攻击C四，干扰白方布阵。
+
+[erna-kd62e2c85]
+zeigt: 兵支持c4。
+erna: 兵支持C四。
+
+[erna-k06782396]
+erna: 将军把白象引到较差的格子。
+
+[erna-kba2de0b2]
+erna: 象挡在中间，并提出兑换。
+
+[erna-kce265acf]
+zeigt: 象退回，而白象在d2挡住了自己的子。
+erna: 象退回，而白象在D二挡住了自己的子。
+
+[erna-k4ce9a29c]
+zeigt: 黑方准备把兵推进到d5。
+erna: 黑方准备把兵推进到D五。
+
+[erna-kf8d078bb]
+zeigt: 象找到更好的位置，把d2让给马。
+erna: 象找到更好的位置，把D二让给马。
+
+[erna-k1d41e196]
+zeigt: 象会放在g2，从那里瞄准整条长斜线。
+erna: 象会放在G二，从那里瞄准整条长斜线。
+
+[erna-kcccc4d95]
+zeigt: 象瞄准d5。
+erna: 象瞄准D五。
+
+[erna-kba3f9c79]
+erna: 黑方吃兵，同时也为白象打开了斜线。
+
+[erna-k22909170]
+zeigt: 后攻击c4，想夺回兵。
+erna: 后攻击C四，想夺回兵。
+
+[erna-k15638dcf]
+zeigt: 兵争得空间，并攻击c4的后。
+erna: 兵争得空间，并攻击C四的后。
+
+[erna-k8d8e5ef2]
+erna: 后避开，仍留在c线。
+
+[erna-k4857e51e]
+erna: 象在长斜线上与白象对峙。
+
+[erna-k76fa65d3]
+erna: 白方建立起宽阔的兵中心。
+
+[erna-kc6b8216d]
+zeigt: 马保护d4，同时出动。
+erna: 马保护D四，同时出动。
+
+[erna-k181704dd]
+zeigt: 黑方在中心对抗，并攻击d4。
+erna: 黑方在中心对抗，并攻击D四。
+
+[erna-k3c6ad79c]
+zeigt: 马加大对d4的压力。
+erna: 马加大对D四的压力。
+
+[erna-ka27f99e4]
+zeigt: 兵争得空间，并攻击c6的马。
+erna: 兵争得空间，并攻击C六的马。
+
+[erna-k4b5c080a]
+erna: 马避开，转向王翼，黑方想在那里进攻。
+
+[erna-ka248e591]
+erna: 白方兑换，把马引到中心。
+
+[erna-ka46490a4]
+erna: 马不退，而是直接兑换。
+
+[erna-k4ab0a2c3]
+zeigt: 马在e2保护d4。如果象来到g4，f兵会把它赶走。
+erna: 马在E二保护D四。如果象来到G四，f兵会把它赶走。
+
+[erna-kbdd0fecd]
+zeigt: 象进一步加强d4。
+erna: 象进一步加强D四。
+
+[erna-kd3ccc15f]
+erna: 兵从旁边挺进，压缩黑方。
+
+[erna-k57135a07]
+zeigt: 兵从侧面攻击d5。
+erna: 兵从侧面攻击D五。
+
+[erna-kd394524e]
+zeigt: 马保护d5，同时出动。
+erna: 马保护D五，同时出动。
+
+[erna-ke11584ea]
+erna: 黑方兑换，打开e线。
+
+[erna-k04899140]
+erna: 兵吃回，保持空间优势。
+
+[erna-k10bb1b99]
+zeigt: 马出动，为e5做准备。
+erna: 马出动，为E五做准备。
+
+[erna-k458a1a4b]
+zeigt: 车走到e线，攻击e4。
+erna: 车走到e线，攻击E四。
+
+[erna-k720a2708]
+erna: 黑方弃兵，为的是在后翼打开线路。
+
+[erna-k18db37e3]
+erna: 白方接受弃兵，多了一个兵。
+
+[erna-k8780db7a]
+erna: 黑方紧接着再提兑换，想打开a线。
+
+[erna-kd4d2d5fe]
+erna: 白方把第二个兵也吃掉。
+
+[erna-k1a68b363]
+erna: 象夺回一个兵，并站在一条长斜线上。
+
+[erna-kb95b2e89]
+erna: 兵占据中心，即使接下来要兑象。
+
+[erna-kc074ff32]
+erna: 兑换后白王必须吃回，不能再易位。
+
+[erna-kb26af0f2]
+zeigt: 王吃回，以后经g2走到安全处。
+erna: 王吃回，以后经G二走到安全处。
+
+[erna-k5cd49819]
+zeigt: 黑方在中心对抗，不让白方再走e4。
+erna: 黑方在中心对抗，不让白方再走E四。
+
+[erna-k59975c13]
+zeigt: 兵支持d4，并为f1的象打开道路。
+erna: 兵支持D四，并为F一的象打开道路。
+
+[erna-k9279bd1a]
+zeigt: 这个兵支持d5，并为f8的象让路。
+erna: 这个兵支持D五，并为F八的象让路。
+
+[erna-kfff1b418]
+zeigt: 这匹马支持兵推进到e4。
+erna: 这匹马支持兵推进到E四。
+
+[erna-k6625488d]
+zeigt: 这样就要兑掉f4的强象。
+erna: 这样就要兑掉F四的强象。
+
+[erna-kaff4ce1f]
+erna: 象避开。如果黑方吃它，h线就会为白方打开。
+
+[erna-k523a7e85]
+zeigt: 象瞄准h7，就在黑王旁边。
+erna: 象瞄准H七，就在黑王旁边。
+
+[erna-kc5d8533a]
+zeigt: 黑方还没布好阵，象就攻击f6的马。
+erna: 黑方还没布好阵，象就攻击F六的马。
+
+[erna-k6da1892c]
+zeigt: 马避开，反过来攻击g5的象。
+erna: 马避开，反过来攻击G五的象。
+
+[erna-k7b157d8b]
+erna: 象避开，仍然保持活跃。
+
+[erna-k25539b32]
+zeigt: 兵攻击e4的马。
+erna: 兵攻击E四的马。
+
+[erna-kfe49ef3a]
+erna: 将军为黑方赢得时间来安置马。
+
+[erna-keb392702]
+zeigt: 兵挡在中间，并支持d4。
+erna: 兵挡在中间，并支持D四。
+
+[erna-kdc710be2]
+zeigt: 兵支持d5，又不挡住c8的象。
+erna: 兵支持D五，又不挡住C八的象。
+
+[erna-k887d91df]
+zeigt: 马加大对d5的压力。
+erna: 马加大对D五的压力。
+
+[erna-kad7a8661]
+zeigt: 黑方吃兵，想用b5保住它。
+erna: 黑方吃兵，想用B五保住它。
+
+[erna-k0f031f51]
+zeigt: 兵不让黑方用b5保护c4的兵。
+erna: 兵不让黑方用B五保护C四的兵。
+
+[erna-kcf8ae673]
+zeigt: 白方为象打开通向c4兵的道路。
+erna: 白方为象打开通向C四兵的道路。
+
+[erna-k280ab7ef]
+erna: 象夺回兵。
+
+[erna-kd5404670]
+erna: 黑方吃兵，代价是把中心让给白方。
+
+[erna-ke2bb4a12]
+erna: 黑方不保护，自己也送出一个兵。
+
+[erna-k474c0623]
+erna: 兵深入推进，妨碍白方出子。
+
+[erna-k8a519298]
+zeigt: 马出动，立刻攻击d4。
+erna: 马出动，立刻攻击D四。
+
+[erna-k5d053656]
+zeigt: 马保护d4，同时攻击e5。
+erna: 马保护D四，同时攻击E五。
+
+[erna-k400b8178]
+zeigt: 象出动，攻击c4。
+erna: 象出动，攻击C四。
+
+[erna-k2ae08bcd]
+zeigt: 马出动，看守e4。
+erna: 马出动，看守E四。
+
+[erna-k222435d6]
+zeigt: f兵控制e4，为王翼的行动腾出空间。
+erna: f兵控制E四，为王翼的行动腾出空间。
+
+[erna-k0257fcbf]
+zeigt: 这个象也要走上长斜线，去g7。
+erna: 这个象也要走上长斜线，去G七。
+
+[erna-k937733b1]
+erna: 这个象现在也在长斜线上，瞄准中心。
+
+[erna-k442a7bab]
+zeigt: 黑方准备把兵推进到e5。
+erna: 黑方准备把兵推进到E五。
+
+[erna-k3166f99b]
+zeigt: 马在这里牢牢控制d5。
+erna: 马在这里牢牢控制D五。
+
+[erna-k5f18e86b]
+zeigt: 后帮助推进到e5，还可以转到王翼。
+erna: 后帮助推进到E五，还可以转到王翼。
+
+[erna-ke4ead641]
+zeigt: 马出动，以后帮助兵推进到e5。
+erna: 马出动，以后帮助兵推进到E五。
+
+[erna-k0d040e8c]
+erna: 这边的象也为王车易位腾出位置。
+
+[erna-ka7959fff]
+zeigt: 兵看守d5，并为后打开通向c7的路。
+erna: 兵看守D五，并为后打开通向C七的路。
+
+[erna-k224795a2]
+zeigt: 兵攻击c6的马。
+erna: 兵攻击C六的马。
+
+[erna-k45031c0d]
+zeigt: 马加大对e4的压力。
+erna: 马加大对E四的压力。
+
+[erna-kcd15d2c2]
+zeigt: 马避开。黑方很快会用c5攻击白方兵链。
+erna: 马避开。黑方很快会用C五攻击白方兵链。
+
+[erna-k3fe31cfa]
+erna: 黑方封闭中心，在那里稳住空间。
+
+[erna-kc9088a78]
+zeigt: 兵支持d5，并为f1的象打开道路。
+erna: 兵支持D五，并为F一的象打开道路。
+
+[erna-kfa7cfd97]
+erna: 黑方弃兵换取快速威胁。走得准确，白方占优。
+
+[erna-k5c6101a1]
+zeigt: 后再一次攻击e5。
+erna: 后再一次攻击E五。
+
+[erna-kae7cb63b]
+zeigt: 后从中心保护e5。
+erna: 后从中心保护E五。
+
+[erna-k4aedb56f]
+erna: 黑方彻底放弃这个兵，为子力打开线路。
+
+[erna-kc5f8c3b9]
+zeigt: 马吃回，并攻击d5的后。
+erna: 马吃回，并攻击D五的后。
+
+[erna-kddcd3c8d]
+erna: 白方先出马，兵的走法先不决定。
+
+[erna-k1522aee4]
+erna: 黑方也先等一等，跳出马。
+
+[erna-k69c9745e]
+zeigt: 白方准备把兵推进到e4。
+erna: 白方准备把兵推进到E四。
+
+[erna-ke0dc967b]
+erna: 白王已经安全，白方现在占据中心。
+
+[erna-k227d0fda]
+erna: 黑方在中心同样对抗。
+
+[erna-k55e02a9b]
+erna: 黑方在中心占据空间。
+
+[erna-kcfcbd33d]
+zeigt: 兵支持d5。
+erna: 兵支持D五。
+
+[erna-k7aba5b99]
+zeigt: 这个象也要走上长斜线，去b2。
+erna: 这个象也要走上长斜线，去B二。
+
+[erna-k4830d610]
+erna: 黑方在后翼争得空间。
+
+[erna-k9f1564a2]
+zeigt: 马出动，看守d4。
+erna: 马出动，看守D四。
+
+[erna-k4a74715a]
+zeigt: 兵不让对方的子进入d4。
+erna: 兵不让对方的子进入D四。
+
+[erna-k472f5707]
+erna: 黑方在中心并排放上两个兵。
+
+[erna-k6e9986bc]
+zeigt: 白方在中心反击，攻击d5。
+erna: 白方在中心反击，攻击D五。
+
+[erna-k1d3e9905]
+zeigt: 兵控制d4，但不急着占据中心。
+erna: 兵控制D四，但不急着占据中心。
+
+[erna-k1eb0fd52]
+zeigt: 应着是对称的：这个兵控制d5。
+erna: 应着是对称的：这个兵控制D五。
+
+[erna-kab2d3592]
+zeigt: 这匹马也盯着中心，尤其是d5。
+erna: 这匹马也盯着中心，尤其是D五。
+
+[erna-k47182d59]
+erna: 王一安全，白方就打开中心。
+
+[erna-k3be3db03]
+erna: 黑方用c兵换掉一个中心兵。
+
+[erna-k24613043]
+erna: 白方在中心占据空间。
+
+[erna-kc2568562]
+zeigt: 兵控制d5，但不急着占据中心。
+erna: 兵控制D五，但不急着占据中心。
+
+[erna-k13de9e06]
+zeigt: 马走到e2，让f兵保持灵活。
+erna: 马走到E二，让f兵保持灵活。
+
+[erna-ka25f13e4]
+zeigt: 马出动，为d5做准备。
+erna: 马出动，为D五做准备。
+
+[erna-k7799080b]
+erna: 白方用c兵换掉一个中心兵。
+
+[erna-k11489261]
+zeigt: 象攻击d5的马。
+erna: 象攻击D五的马。
+
+[erna-k6758a2df]
+zeigt: 兵为c1的象让出道路。
+erna: 兵为C一的象让出道路。
+
+[erna-ke44b7677]
+zeigt: 应着是对称的：这个兵控制d4。
+erna: 应着是对称的：这个兵控制D四。
+
+[erna-ka5dea7b7]
+zeigt: 这匹马也盯着中心，尤其是d4。
+erna: 这匹马也盯着中心，尤其是D四。
+
+[erna-k2577c036]
+zeigt: 马在这里牢牢控制d4。
+erna: 马在这里牢牢控制D四。
+
+[erna-kf12ce1c6]
+erna: 现在四匹马都在它们自然的位置上。
+
+[erna-k521777b1]
+zeigt: 这个兵也为象让路，是c8的那个象。
+erna: 这个兵也为象让路，是C八的那个象。
+
+[erna-ke2dfe087]
+zeigt: 白方准备把兵推进到b4。
+erna: 白方准备把兵推进到B四。
+
+[erna-kc3d8408d]
+zeigt: 车帮助兵推进到b4。
+erna: 车帮助兵推进到B四。
+
+[erna-k1f2a05cf]
+zeigt: 这个车也来帮忙，帮助兵推进到b5。
+erna: 这个车也来帮忙，帮助兵推进到B五。
+
+[erna-kb08a3816]
+zeigt: 同样，这个兵也不让对方的子进入d5。
+erna: 同样，这个兵也不让对方的子进入D五。
+
+[erna-kf5ea36aa]
+zeigt: 马走到e2，不挡g2象的视线。
+erna: 马走到E二，不挡G二象的视线。
+
+[erna-kd0914673]
+zeigt: 这匹马也走到e7，让g7的象视线畅通。
+erna: 这匹马也走到E七，让G七的象视线畅通。
+
+[erna-k52e705a0]
+zeigt: 兵为f1的象打开道路，象现在保护c4。
+erna: 兵为F一的象打开道路，象现在保护C四。
+
+[erna-kc4ccfe19]
+zeigt: 兵支持d5，并为f8的象打开道路。
+erna: 兵支持D五，并为F八的象打开道路。
+
+[erna-k22d42a13]
+zeigt: 象会放在b2，从那里瞄准整条长斜线。
+erna: 象会放在B二，从那里瞄准整条长斜线。
+
+[erna-k6930a6c4]
+zeigt: 这匹马也盯着中心，尤其是e4。
+erna: 这匹马也盯着中心，尤其是E四。
+
+[erna-k53017684]
+zeigt: 白方平静地开局，象会放在g2。
+erna: 白方平静地开局，象会放在G二。
+
+[erna-k5f39eeba]
+zeigt: 兵阻碍对方推进到e4。
+erna: 兵阻碍对方推进到E四。
+
+[erna-k5335f347]
+zeigt: 白方平静地开局，象会放在b2。
+erna: 白方平静地开局，象会放在B二。
+
+[erna-k5570684e]
+zeigt: 象从远处攻击e5。
+erna: 象从远处攻击E五。
+
+[erna-kdc455534]
+zeigt: 兵为f1的象让出道路。
+erna: 兵为F一的象让出道路。
+
+[erna-k4aa53b69]
+zeigt: 象保护e5，并为王车易位腾出位置。
+erna: 象保护E五，并为王车易位腾出位置。
+
+[erna-kb1e19ccf]
+erna: 将军迫使白方移动王前的兵。
+
+[erna-kb1d1e60e]
+erna: 兵挡住将军，并攻击后。
+
+[erna-kb3c945b2]
+zeigt: 后退回，并保护e5。
+erna: 后退回，并保护E五。
+
+[erna-kf7b9ec3e]
+zeigt: 象瞄准e5。
+erna: 象瞄准E五。
+
+[erna-k649a08dd]
+zeigt: f兵控制e5，为王翼的行动腾出空间。
+erna: f兵控制E五，为王翼的行动腾出空间。
+
+[erna-k65d5831d]
+erna: 黑方弃兵，想快速进攻。
+
+[erna-kd43fe9b7]
+zeigt: 黑方攻击e5，想为双象打开线路。
+erna: 黑方攻击E五，想为双象打开线路。
+
+[erna-ka6a3eeb1]
+erna: 象吃回，瞄准白方王翼。
+
+[erna-kaa0fee6f]
+zeigt: 黑方进攻，想赶走f3的马。
+erna: 黑方进攻，想赶走F三的马。
+
+[erna-k1c46b62a]
+zeigt: 白方先出马，它看守d5和e4。
+erna: 白方先出马，它看守D五和E四。
+
+[erna-k1410d879]
+zeigt: 兵争得空间，并攻击c3的马。
+erna: 兵争得空间，并攻击C三的马。
+
+[erna-ka104840b]
+zeigt: 马避开，想经g3去王翼。
+erna: 马避开，想经G三去王翼。
+
+[erna-k547b56b2]
+zeigt: 兵支持d4，并为f8的象打开道路。
+erna: 兵支持D四，并为F八的象打开道路。
+
+[erna-k74f52427]
+zeigt: 马为f1的象让出道路。
+erna: 马为F一的象让出道路。
+
+[erna-k4711ac1b]
+zeigt: 象出动，看守c4。
+erna: 象出动，看守C四。
+
+[erna-ke6ee8bd0]
+zeigt: 白方在后翼争得空间，并为象腾出b2。
+erna: 白方在后翼争得空间，并为象腾出B二。
+
+[erna-kc15b4183]
+zeigt: 黑方在中心对抗，并攻击b4。
+erna: 黑方在中心对抗，并攻击B四。
+
+[erna-k623fb833]
+zeigt: 黑方交换：象吃b4，白方得到e5。
+erna: 黑方交换：象吃B四，白方得到E五。
+
+[erna-k94162d9f]
+erna: 象吃掉一个中心兵，它比边上的兵更有价值。
+
+[erna-k92b12c0c]
+erna: 白方出人意料地在王翼挺进，但这削弱了自己的王。
+
+[erna-keb721a0c]
+zeigt: 黑方在中心对抗，并攻击g4。
+erna: 黑方在中心对抗，并攻击G四。
+
+[erna-kfbd883ed]
+zeigt: 这个兵也在保护：它支持g4。
+erna: 这个兵也在保护：它支持G四。
+
+[erna-kb7c4d4ec]
+zeigt: 马保护d5，又不挡住f兵。
+erna: 马保护D五，又不挡住f兵。
+
+[erna-k6b64a4b1]
+erna: 按顺序看这些着法。每一步我都会告诉你它的用处。
+
+[erna-k6d4c889b]
+erna: 现在由你来走。我会指出棋子和目标格。
+
+[erna-kcee6df12]
+erna: 完成了！你知道下一步吗？继续走吧。
+
+[erna-k22c240ab]
+erna: 这次没有走错，也没用提示。整段都走对了。
+
+[erna-kd4b30f68]
+erna: 借助提示完成了。现在试着独立走完这一段。
+
+[erna-k65dba22b]
+erna: 已经看完了，接下来自己试试。
+
+[erna-k482ce094]
+erna: 在帮助下完成，这也是进步。
+
+[erna-k122e94f2]
+erna: 独立完成了，我们过一段时间再复习。
+
+[erna-k4519a88b]
+erna: 在帮助下完成。请再试一次，独立走完这段棋。你的学习进度会保留。
+
 [erna-k769b6927]
 zeigt: 看看第一步：点按 ›（下一步）。
 erna: 看第一步棋。点一下箭头。
@@ -9720,20 +12247,35 @@ erna: 兵冲过去了。
 [erna-k5cc8341b]
 erna: 步数太多。
 
-[erna-k0622baa6]
-erna: 解出！厉害。
+[erna-kb5a00ae1]
+erna: 真棒，孩子！一次就对了。
 
-[erna-k10ff2d5e]
-erna: 这就是答案。
+[erna-k683129cf]
+erna: 你看，孩子，再看一眼就找到了。
 
-[erna-kdfcb23ce]
-erna: 提示后解出
+[erna-k3c9f2e56]
+erna: 轻轻推一把，就很顺利。
 
-[erna-k3c9b73b4]
-erna: 提示棋子后解出
+[erna-k050ac95d]
+erna: 没关系，孩子。应该这样走。
 
-[erna-k3847d580]
-erna: 自行纠正
+[erna-k5399199b]
+erna: 棋盘现在重新显示可走的格子。
+
+[erna-kfecf3498]
+erna: 先自己看：从现在起，圆点会晚一点出现。
+
+[erna-k54bde331]
+erna: 这些格子已经很熟了。从现在起我不再显示圆点。
+
+[erna-kc5d8963f]
+erna: 从现在起，只有问我时我才给提示。
+
+[erna-k194f9985]
+erna: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[erna-ka9bc5591]
+erna: 一下子太多了。我们先练少一步的题。
 
 [erna-k17cc1498]
 erna: 车
@@ -10096,6 +12638,252 @@ erna: 你的王在B四、E四、E一、B一组成的正方形内。兵向前跑�
 [erna-k9bed6365]
 erna: 注意：注意轮到谁走，以及兵能不能走两格。
 
+[erna-k8295d531]
+erna: 你有好几种吃子方法。先在心里决定：哪一种好？
+
+[erna-k988c1c9b]
+erna: 选得好。比赛中摸到的棋子必须走，所以先想好再伸手。
+
+[erna-k76132116]
+erna: 凡规则都有例外。如果只是想摆正棋子，请先说明。你走什么？
+
+[erna-k972b44c6]
+erna: 对手刚走了一步。现在有什么威胁？阻止它。
+
+[erna-k9e25bf63]
+erna: 你看出了对手的打算。现在行不通了。
+
+[erna-k547d6df6]
+erna: 凡规则都有例外。有时只是看起来像进攻，因为那个棋子被牵制了。你走什么？
+
+[erna-k1277f9f4]
+erna: 对方有一个棋子没有保护。找到它，吃掉它。
+
+[erna-kca8a8cb9]
+erna: 这个棋子没有保护。你白白赢得了它。
+
+[erna-k3c167491]
+erna: 凡规则都有例外。没有保护的棋子不一定有危险。你走什么？
+
+[erna-ka16b8464]
+erna: 把一个兵走到中心，或让它攻击中心的一个格子。
+
+[erna-k8eeb819b]
+erna: 你的兵对中心施加压力。棋子从中心去哪一边都最快。
+
+[erna-keefcdd68]
+erna: 凡规则都有例外。远处的棋子也能对中心施压。你走什么？
+
+[erna-kb51be0c5]
+erna: 出动一个马或象，但不要放在边线。
+
+[erna-kf4e039d6]
+erna: 又一个棋子投入战斗。多个棋子一起进攻更容易。
+
+[erna-k622613c3]
+erna: 凡规则都有例外。如果能马上得利，就去做。你走什么？
+
+[erna-k1354c4c0]
+erna: 已经出动的棋子先别动。再出一个新的马或象，但不要放在边线。
+
+[erna-k0fcb2966]
+erna: 又多了一个出动的棋子。同一个棋子走两次会浪费时间。
+
+[erna-k8b9f2c96]
+erna: 凡规则都有例外。如果棋子受到攻击，可以再走一次。你走什么？
+
+[erna-kfae7a26b]
+erna: 你的后受到攻击。把它走到不会马上又被别的棋子追赶的地方。
+
+[erna-k65a47198]
+erna: 在这里，别的棋子不能马上再攻击你的后。你没有浪费时间。
+
+[erna-k163cb780]
+erna: 凡规则都有例外。在斯堪的纳维亚防御中，后很早就吃回。这没有问题。你走什么？
+
+[erna-k6a2b1f53]
+erna: 凡规则都有例外。先看看你要易位的一侧是否已经受到攻击。你走什么？
+
+[erna-k7891993d]
+zeigt: 把一个马放到中心，或让它攻击d4、e4、d5、e5中的两个格子。
+erna: 把一个马放到中心，或让它攻击D四、E四、D五、E五中的两个格子。
+
+[erna-kc818caa1]
+erna: 你的马在这里控制中心。在边线，它能走的格子最多只有一半。
+
+[erna-k1f6358b4]
+erna: 凡规则都有例外。马在边线上如果有威胁，就是好位置。你走什么？
+
+[erna-k696ded2e]
+erna: 棋盘上只剩很少棋子。把你的王走向中心。
+
+[erna-k01640654]
+erna: 残局中，王是强子。在中心，它去哪里都快。
+
+[erna-k02c630cd]
+erna: 凡规则都有例外。棋盘上还有后或车时，要小心被将死。你走什么？
+
+[erna-k2a757042]
+erna: 在边线，王的逃跑格更少。这里一个也没有了。
+
+[erna-kec8ac672]
+erna: 凡规则都有例外。走最后一步前注意逼和。将死一定要有将军。你走什么？
+
+[erna-k66aac036]
+erna: 对手必须应将。所以先看所有将军很值得。
+
+[erna-k0793208d]
+erna: 凡规则都有例外。有时一步很安静的棋也能赢。你走什么？
+
+[erna-k3e36fa0f]
+erna: 你算到了最后一次吃子。那时才知道谁占了便宜。
+
+[erna-kcc751372]
+erna: 凡规则都有例外。一步中间着可能改变整个计算。你走什么？
+
+[erna-k05829590]
+erna: 凡规则都有例外。如果你的象正有威胁，可以先走象。你走什么？
+
+[erna-kfc24341e]
+erna: 现在不要动兵。出动一个马或象。
+
+[erna-k3064bc96]
+erna: 凡规则都有例外。在有些开局中，早走兵是计划的一部分。你走什么？
+
+[erna-kcc4d2684]
+erna: 给底线上的一个棋子换个更好的位置。王前的三个兵不要动。
+
+[erna-k50204c23]
+erna: 凡规则都有例外。有时需要走一步小兵，为王留出逃生格。你走什么？
+
+[erna-k8fb1807b]
+erna: 凡规则都有例外。如果对手有威胁，先处理威胁。你走什么？
+
+[erna-k7c35ef78]
+erna: 凡规则都有例外。只有对方兵的线对车也很好。你走什么？
+
+[erna-k525f1589]
+erna: 你的子力占优。用一个棋子换掉对方等值的棋子。
+
+[erna-k90b47f3a]
+erna: 你的优势还在，而对手用来进攻的棋子更少了。
+
+[erna-kf942c719]
+erna: 凡规则都有例外。不要兑换进入只能和棋的残局。你走什么？
+
+[erna-k2289d379]
+erna: 凡规则都有例外。如果马被牵制，它就没有真正保护那个兵。你走什么？
+
+[erna-k411970a8]
+erna: 你有一个通路兵。把它向前推进。
+
+[erna-kf0999213]
+erna: 每走一步，兵就离升变更近。对手必须应付它。
+
+[erna-k4c177a00]
+erna: 凡规则都有例外。先数一数对手是否更快。你走什么？
+
+[erna-ke047f5f4]
+erna: 你的王现在在兵的正方形里。兵往前跑，你也来得及追上。
+
+[erna-ka3f248a1]
+erna: 凡规则都有例外。注意轮到谁走，以及兵能不能走两格。你走什么？
+
+[erna-k28a3a0ee]
+erna: 没错。这里例外比规则更好。
+
+[erna-ked5d3da0]
+erna: 先看一个例子。 先在心里决定：出哪个轻子，而且不走到边线？
+
+[erna-k0b19ca8f]
+zeigt: 先看一个例子。 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
+erna: 先看一个例子。 白马正在攻击E五。保护这个兵或攻击E四，同时不要削弱你的王。
+
+[erna-k61d51fb2]
+zeigt: 先看一个例子。 你的后攻击e5、f7和h7。哪个兵没有保护？
+erna: 先看一个例子。 你的后攻击E五、F七和H七。哪个兵没有保护？
+
+[erna-k32b0ec9b]
+zeigt: 先看一个例子。 用你自己的兵攻击d5的兵。
+erna: 先看一个例子。 用你自己的兵攻击D五的兵。
+
+[erna-k19fa5d39]
+erna: 先看一个例子。 再出一个轻子，朝中心方向。
+
+[erna-k957a9ad6]
+zeigt: 先看一个例子。 你的马在f3已经很好。朝中心方向出另一个轻子。
+erna: 先看一个例子。 你的马在F三已经很好。朝中心方向出另一个轻子。
+
+[erna-k28dead2b]
+zeigt: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
+erna: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连D四、马F三和象都打不到？
+
+[erna-k02aa300a]
+erna: 先看一个例子。 哪步棋能让你的王安全？
+
+[erna-k74f28aef]
+zeigt: 先看一个例子。 走一个马，让它控制d4、e4、d5、e5中的两个格子。
+erna: 先看一个例子。 走一个马，让它控制D四、E四、D五、E五中的两个格子。
+
+[erna-ke45b465b]
+erna: 先看一个例子。 棋子所剩无几。让你的王向前走。
+
+[erna-k88dcee86]
+erna: 先看一个例子。 王在边线上。一步将死它。
+
+[erna-k5ec0c903]
+erna: 先看一个例子。 先看所有的将军。哪一个能将死？
+
+[erna-kb1208109]
+zeigt: 先看一个例子。 白方在d5吃了兵。马上把兵吃回来。
+erna: 先看一个例子。 白方在D五吃了兵。马上把兵吃回来。
+
+[erna-k022fa2d0]
+erna: 先看一个例子。 出哪个马，而且不走到边线？
+
+[erna-ke8db9f83]
+erna: 先看一个例子。 你的兵已在中心。现在出一个马或象。
+
+[erna-k6c2a943a]
+zeigt: 先看一个例子。 出一个子。f2、g2和h2的兵保持不动。
+erna: 先看一个例子。 出一个子。F二、G二和H二的兵保持不动。
+
+[erna-ka5fa56df]
+erna: 先看一个例子。 两车之间还有一个子。把它移离底线。
+
+[erna-k26efe0d2]
+erna: 先看一个例子。 把车放到没有兵的直线上。
+
+[erna-kb5ca4a1e]
+erna: 先看一个例子。 你多一个马。现在兑换车。
+
+[erna-ke269a6c0]
+zeigt: 先看一个例子。 走一个马，让它保护h2格。
+erna: 先看一个例子。 走一个马，让它保护H二格。
+
+[erna-k04059d60]
+erna: 先看一个例子。 你的通路兵只差一格。送它到底。
+
+[erna-kb37dec1d]
+zeigt: 先看一个例子。 b4的兵想走到b1。让你的王进入它的正方形。
+erna: 先看一个例子。 B四的兵想走到B一。让你的王进入它的正方形。
+
+[erna-keaa79a06]
+zeigt: 对方刚在#吃子。算到最后：你用什么吃回来？
+erna: 对方刚刚吃子。算到最后：你用什么吃回来？
+
+[erna-k242d6cb4]
+zeigt: 把一个马放到能保护#兵的位置。
+erna: 把一个马放到能保护王前边兵的位置。
+
+[erna-ke8d5db60]
+zeigt: 你的马在那里保护#兵。许多对王的进攻都瞄准这个格子。
+erna: 你的马在那里保护边兵。许多对王的进攻都瞄准这个格子。
+
+[erna-k011c0a2e]
+zeigt: #的兵想升变。王走哪一步还追得上？
+erna: 这个兵想升变。王走哪一步还追得上？
+
 [erna-k4914a58b]
 erna: 检查对手威胁
 
@@ -10248,8 +13036,8 @@ erna: 对手会吃回来，但你赢得的比付出的多。
 [erna-k46b91975]
 erna: 棋子无保护，对方无法回吃。
 
-[erna-kf71ec8d4]
-erna: 也不错——Stockfish认可。
+[erna-k34cca2b8]
+erna: 好吧，这样看来也可以。
 
 [erna-k124fb903]
 erna: 正在检查你的着法……
@@ -10276,41 +13064,13 @@ erna: 马现在看守着两个中心格。
 zeigt: # 出动了一个子，但挡住了你的d兵。找一个更好的格子。
 erna: 这样出动了棋子，但挡住了你的后前兵。找个更好的格子。
 
-[erna-k3c13f978]
-zeigt: 在对#的对局中，你走的是#。
-erna: 在你的对局里，你这里走了别的。
-
 [erna-kb849cc66]
 zeigt: 不是#。再试一次还是看提示？
 erna: 不是这步。再试一次，还是要提示？
 
-[erna-ke76e511b]
-zeigt: 更好的着法是#。
-erna: 有更好的着法。
-
-[erna-k6aebadeb]
-zeigt: 完成——这类失误的#个局面都练完了。
+[erna-kdf14e7a9]
+zeigt: 你的失误已经练完。
 erna: 完成！这类错误的局面都练过了。
-
-[erna-ke4af1944]
-zeigt: 这防止了#将死。
-erna: 这样就阻止了将死。
-
-[erna-kfe9af425]
-zeigt: 走#后，对方可以应#。
-erna: 对手对此有应对。
-
-[erna-k8cafd223]
-zeigt: 现在从#到#的路线畅通了。
-erna: 这样你的棋子就有路了。
-
-[erna-k31249001]
-zeigt: 现在从#控制了#。
-erna: 这样你又控制了一个格子。
-
-[erna-k40123fe9]
-zeigt: 走#后，对手可走#且无法回吃。现在避免了在#的损失。
-erna: 按实战的走法，对手可以白吃子。现在不行了。
 
 [erna-keb7c4faa]
 zeigt: #出动了一个棋子。
@@ -10319,6 +13079,213 @@ erna: 这样就出动了一个棋子。
 [erna-kb3b22e3f]
 zeigt: 比较#和#。对手分别会怎么应？
 erna: 比较这两步棋。对手分别会怎样回应？
+
+[erna-kd3ba0c9f]
+erna: 别急，孩子。你能将死对方吗？
+
+[erna-k5d58fd94]
+erna: 孩子，你在这里有什么机会？
+
+[erna-k92103462]
+erna: 孩子，你怎样赢得一先？
+
+[erna-k19b29126]
+erna: 小心，孩子。你受到什么威胁？
+
+[erna-kbc8825e0]
+erna: 孩子，这次交换值得吗？
+
+[erna-k4983d3de]
+erna: 孩子，你的哪个棋子位置还不好？
+
+[erna-k0dfa8739]
+erna: 孩子，哪个兵能冲过去？
+
+[erna-k5e7b2018]
+erna: 孩子，慢慢看。你会考虑哪些走法？
+
+[erna-k0179a313]
+erna: 乍一看不错。
+
+[erna-k6bf8222d]
+erna: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[erna-k53f54a72]
+erna: 思路是对的。不过之前还得先做一件事。
+
+[erna-k4274bbf6]
+erna: 兑子也可以是开始。对方吃回之后，你能吃什么？
+
+[erna-k8fedb8ba]
+erna: 看看，你可以将军。
+
+[erna-kf8644726]
+erna: 看看，你可以吃掉一个子。
+
+[erna-k3c826d95]
+erna: 要我给你看答案吗？我们一步一步来。
+
+[erna-kf144fa28]
+erna: 数一数王还能逃到哪里。
+
+[erna-k43d9f811]
+erna: 对手的哪个棋子没有保护？
+
+[erna-ke69d5eb0]
+erna: 你能攻击或吃掉对手的哪些棋子？
+
+[erna-ke7c0399e]
+erna: 你的哪个棋子正被攻击？
+
+[erna-k85163306]
+erna: 哪步棋会造成对手必须应对的威胁？
+
+[erna-kb65ec0ea]
+erna: 数一数双方在那个格子上各能吃几次。
+
+[erna-kce5a1e1b]
+erna: 为每个棋子找最好的位置。
+
+[erna-k0680a1b0]
+erna: 你的兵到底线还需要几步？
+
+[erna-kcffe23b6]
+erna: 而这里本来可以将死。
+
+[erna-k7bd5209d]
+erna: 你吃回来。
+
+[erna-kf10598c3]
+erna: 你的兵到达底线并升变。
+
+[erna-ke79025bb]
+erna: 同时你还将军。
+
+[erna-k891c1d91]
+erna: 反正你的棋子本来就受到攻击。
+
+[erna-k465bc39b]
+erna: 你的棋子原本受到攻击，现在安全了。
+
+[erna-k00c1e127]
+erna: 如果他不吃回来，你就保住了战果。
+
+[erna-k6f300727]
+erna: 如果他吃回来呢？
+
+[erna-kb92a6f2a]
+erna: 如果他吃掉你的棋子呢？
+
+[erna-kb976cb39]
+erna: 他吃回来。
+
+[erna-k62073b5c]
+erna: 看起来只是简单的交换，对吧？
+
+[erna-ke07913de]
+erna: 记住：
+
+[erna-k5d65dc4e]
+erna: 替对手走一步，我给你看最好的应对。
+
+[erna-kb1df6a54]
+erna: 我再仔细算一遍，请稍等……
+
+[erna-k2492fde5]
+erna: 好眼力！你对局中的走法很好。这道题已删除。
+
+[erna-k3783077b]
+erna: 我现在无法验算，请稍后再试。
+
+[erna-k75712202]
+erna: 我又看了一遍：那根本不是失误。
+
+[erna-k8012c0be]
+erna: 对局已讲解
+
+[erna-kec28cb17]
+erna: 你吃掉兵。
+
+[erna-k230f6b93]
+erna: 他吃掉你的兵。
+
+[erna-k86126e8f]
+erna: 最终你赢得了一个兵。
+
+[erna-k46ece79a]
+erna: 你吃掉马。
+
+[erna-k612e2916]
+erna: 他吃掉你的马。
+
+[erna-k3394bbe8]
+erna: 最终你赢得了马。
+
+[erna-k956824ea]
+erna: 你吃掉象。
+
+[erna-k8663027e]
+erna: 他吃掉你的象。
+
+[erna-k055fcf60]
+erna: 最终你赢得了象。
+
+[erna-kd5d1fff1]
+erna: 你吃掉车。
+
+[erna-ka6fa6ad5]
+erna: 他吃掉你的车。
+
+[erna-kca0b75db]
+erna: 最终你赢得了车。
+
+[erna-kf3a0b3b7]
+erna: 你吃掉后。
+
+[erna-kaa84890b]
+erna: 他吃掉你的后。
+
+[erna-k205ad591]
+erna: 最终你赢得了后。
+
+[erna-k29624bc2]
+erna: 最终你赢得的比失去的多。
+
+[erna-ke41eb5fb]
+erna: 将死已被化解。
+
+[erna-k8945ec24]
+erna: 这样你什么都不会丢。
+
+[erna-k3cdcb1c9]
+erna: 这样你的局面比对局中那步之后更好。
+
+[erna-k21dfe3ed]
+erna: 每一步都先看有没有将军和将死。
+
+[erna-k2debcfad]
+erna: 先寻找没有保护和受攻击的棋子。
+
+[erna-k48828c2b]
+erna: 对方吃回来之后，再多算一步。
+
+[erna-k85a0af28]
+erna: 每走一步之前，先想想对手的意图。
+
+[erna-k1c058a59]
+erna: 带威胁的走法不给对手时间。
+
+[erna-kaec8f025]
+erna: 交换之前，先算算最后谁更多。
+
+[erna-k7d9ee237]
+erna: 如果没有威胁，就改善作用最小的棋子。
+
+[erna-kf0e0535b]
+erna: 接近底线的兵非常强。
+
+[erna-k02392070]
+erna: 走棋之前先看将军、吃子和威胁。
 
 [erna-ke580b9f2]
 zeigt: 本题走法：#。
@@ -10853,6 +13820,1051 @@ theo: 白方保留象，并保持对 F六 的压力。
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
 theo: 塔塔科维尔变化：黑方解决了主要问题。C八 象经 B七 投入战斗，瞄准中心。之后黑方常用 C五 解放。
 
+[theo-k5523844b]
+theo: 白方占据中心，为后和象打开道路。
+
+[theo-k20957a1e]
+theo: 黑方在中心对抗，同样打开后和象的道路。
+
+[theo-k9d3e51ec]
+zeigt: 马出动，立刻攻击e5。
+theo: 马出动，立刻攻击E五。
+
+[theo-kabfc2c3d]
+zeigt: 马保护e5，同时出动。
+theo: 马保护E五，同时出动。
+
+[theo-k9f8681cb]
+zeigt: 这匹马也来帮忙：它保护e4。
+theo: 这匹马也来帮忙：它保护E四。
+
+[theo-k305fefc5]
+theo: 四匹马都出动了，开局因此得名。
+
+[theo-kfacbc764]
+zeigt: 象攻击c6的马，而这匹马保护着e5。
+theo: 象攻击C六的马，而这匹马保护着E五。
+
+[theo-kba226eb1]
+zeigt: 黑方如法炮制，攻击保护e4的c3马。
+theo: 黑方如法炮制，攻击保护E四的C三马。
+
+[theo-k1ac7bd2e]
+theo: 王安全了，车也更靠近中心。
+
+[theo-kba8fad25]
+theo: 这边的王现在也安全了。
+
+[theo-kf29c02c3]
+zeigt: 兵支持e4，并为c1的象打开道路。
+theo: 兵支持E四，并为C一的象打开道路。
+
+[theo-k83ea1a4a]
+zeigt: 这个兵支持e5，并为c8的象让路。
+theo: 这个兵支持E五，并为C八的象让路。
+
+[theo-k5ae8d755]
+zeigt: 象把f6的马牵制在后前面。
+theo: 象把F六的马牵制在后前面。
+
+[theo-k6d419772]
+theo: 象吃掉马，白方吃回之后会有叠兵。
+
+[theo-k595ec8c9]
+theo: 白方用兵吃回，b线也因此为车打开。
+
+[theo-k67a94db6]
+zeigt: 后让开路：马想经d8跳到e6，从那里赶走象。
+theo: 后让开路：马想经D八跳到E六，从那里赶走象。
+
+[theo-k09e77a05]
+zeigt: 白方打开中心，同时攻击e5。
+theo: 白方打开中心，同时攻击E五。
+
+[theo-ka4acc8b9]
+zeigt: 黑方在中心兑换，不必再一直保护e5。
+theo: 黑方在中心兑换，不必再一直保护E五。
+
+[theo-kc59f1b4e]
+theo: 马夺回兵，稳稳站在中心。
+
+[theo-k08596c26]
+zeigt: 马把目标对准e4。
+theo: 马把目标对准E四。
+
+[theo-k805db754]
+theo: 白方兑马，让e兵可以马上前进。
+
+[theo-kb5f8c74c]
+theo: 黑方用b兵吃回，加强中心。
+
+[theo-k907f9b49]
+zeigt: 兵争得空间，并攻击f6的马。
+theo: 兵争得空间，并攻击F六的马。
+
+[theo-k85d70dea]
+zeigt: 后把e5的兵牵制在王前面，它不能吃马。
+theo: 后把E五的兵牵制在王前面，它不能吃马。
+
+[theo-kcd6263fd]
+zeigt: 后解除牵制并保护e5，现在马必须走开。
+theo: 后解除牵制并保护E五，现在马必须走开。
+
+[theo-kee245683]
+theo: 马避开，但仍留在中心。
+
+[theo-k0ea087ee]
+zeigt: 兵攻击d5的马。
+theo: 兵攻击D五的马。
+
+[theo-k71ba8f06]
+zeigt: 象牵制c4的兵：它后面就是后。
+theo: 象牵制C四的兵：它后面就是后。
+
+[theo-k1076e5c9]
+zeigt: 黑方不保护e5，反而攻击e4。
+theo: 黑方不保护E五，反而攻击E四。
+
+[theo-k5aa6eb4c]
+zeigt: e5的兵没有保护，所以白方把它吃掉。
+theo: E五的兵没有保护，所以白方把它吃掉。
+
+[theo-kea4b4f94]
+zeigt: 先把马赶走。马上在e4吃兵是个错误。
+theo: 先把马赶走。马上在E四吃兵是个错误。
+
+[theo-kf2bd8fca]
+theo: 马退到安全的地方。
+
+[theo-k8ce1d991]
+theo: 黑方夺回兵。
+
+[theo-k701645f3]
+zeigt: 兵走到中心，为c1的象让路。
+theo: 兵走到中心，为C一的象让路。
+
+[theo-k74bef5c4]
+zeigt: 兵牢牢支持e4的马。
+theo: 兵牢牢支持E四的马。
+
+[theo-k068319eb]
+zeigt: 象攻击e4的马，并为王车易位腾出位置。
+theo: 象攻击E四的马，并为王车易位腾出位置。
+
+[theo-kadd10721]
+zeigt: 马把目标对准d4。
+theo: 马把目标对准D四。
+
+[theo-k67ed2e86]
+theo: 象出动，为王车易位腾出位置。
+
+[theo-k875da974]
+zeigt: 白方攻击d5，那是e4马的支撑。
+theo: 白方攻击D五，那是E四马的支撑。
+
+[theo-kdad7a594]
+zeigt: 马攻击正向e4施压的象。
+theo: 马攻击正向E四施压的象。
+
+[theo-k744d50cd]
+zeigt: 黑方用兵保护e5。这很牢固，但f8的象在后面有点局促。
+theo: 黑方用兵保护E五。这很牢固，但F八的象在后面有点局促。
+
+[theo-k58c6e71e]
+zeigt: 马保护e4，同时出动。
+theo: 马保护E四，同时出动。
+
+[theo-ka4d6a2a6]
+zeigt: 这匹马也来帮忙：它保护e5。
+theo: 这匹马也来帮忙：它保护E五。
+
+[theo-ke2cc332d]
+zeigt: 象瞄准f7，黑方最薄弱的地方。
+theo: 象瞄准F七，黑方最薄弱的地方。
+
+[theo-k99c24f0e]
+zeigt: 白方弃兵，想引开e5，打开f线。
+theo: 白方弃兵，想引开E五，打开f线。
+
+[theo-ka8ab3a25]
+theo: 黑方接受弃兵，多了一个兵。
+
+[theo-ka2703d84]
+zeigt: 马出动，防止后在h4将军。
+theo: 马出动，防止后在H四将军。
+
+[theo-k8049a9ec]
+zeigt: 黑方保护f4上赢来的兵。
+theo: 黑方保护F四上赢来的兵。
+
+[theo-k7c5c8c75]
+theo: 白方立刻攻击兵链，不让黑方来得及巩固。
+
+[theo-k4b63e4c2]
+zeigt: 兵攻击f3的马。
+theo: 兵攻击F三的马。
+
+[theo-k23a6ca8a]
+zeigt: 马跳入中心，攻击g4。
+theo: 马跳入中心，攻击G四。
+
+[theo-ke46c8bae]
+zeigt: 马保护g4，同时攻击e4。
+theo: 马保护G四，同时攻击E四。
+
+[theo-kea16fe91]
+zeigt: 马出动，立刻攻击e4。
+theo: 马出动，立刻攻击E四。
+
+[theo-k410b7e32]
+zeigt: 兵从侧面攻击e5。
+theo: 兵从侧面攻击E五。
+
+[theo-k7d8bdb30]
+zeigt: 黑方在中心对抗，并攻击e4。
+theo: 黑方在中心对抗，并攻击E四。
+
+[theo-kc36905e4]
+zeigt: 白方吃兵，同时攻击f6的马。
+theo: 白方吃兵，同时攻击F六的马。
+
+[theo-k675ab159]
+zeigt: 黑方准备推进到d5。c8的象暂时被关在后面。
+theo: 黑方准备推进到D五。C八的象暂时被关在后面。
+
+[theo-kc40ba591]
+theo: 白方在中心并排放上两个兵。
+
+[theo-k62aaf6a1]
+zeigt: 象把c3的马牵制在王前面，这样e4就失去了保护。
+theo: 象把C三的马牵制在王前面，这样E四就失去了保护。
+
+[theo-ka3369ec2]
+theo: 兵前进，争得空间，压缩黑方。
+
+[theo-kcba0e186]
+zeigt: 黑方攻击d4，也就是白方兵链的根基。
+theo: 黑方攻击D四，也就是白方兵链的根基。
+
+[theo-ka24bc690]
+theo: 白方逼问黑象：吃还是退？
+
+[theo-k57549f86]
+zeigt: 白方吃回，同时支持d4。
+theo: 白方吃回，同时支持D四。
+
+[theo-k81aaa31a]
+zeigt: 马去f6会被兵吃掉，所以它走到e7。
+theo: 马去F六会被兵吃掉，所以它走到E七。
+
+[theo-k52f43062]
+zeigt: 后攻击g7，那里已没有黑象保护。
+theo: 后攻击G七，那里已没有黑象保护。
+
+[theo-kcc235e21]
+zeigt: 王走到安全处，并保护g7。
+theo: 王走到安全处，并保护G七。
+
+[theo-k7ade50be]
+zeigt: 黑方准备推进到d5，又不挡住c8的象。
+theo: 黑方准备推进到D五，又不挡住C八的象。
+
+[theo-ka7c4ff35]
+theo: 黑方在中心兑换，把马引到前面来。
+
+[theo-kcea06025]
+zeigt: 象走到兵的前面，攻击e4的马。
+theo: 象走到兵的前面，攻击E四的马。
+
+[theo-k83ce15e9]
+zeigt: 马避开，反过来攻击f5的象。
+theo: 马避开，反过来攻击F五的象。
+
+[theo-k4b58d125]
+theo: 象避开，仍留在同一条斜线上。
+
+[theo-kde764cbe]
+theo: 白方威胁下一步用兵把象困住。
+
+[theo-keea6b476]
+zeigt: 兵为象在h7准备好退路。
+theo: 兵为象在H七准备好退路。
+
+[theo-keee0da05]
+zeigt: 马出动，接下来想去e5。
+theo: 马出动，接下来想去E五。
+
+[theo-kf522edc2]
+zeigt: 马出动，看守e5。
+theo: 马出动，看守E五。
+
+[theo-k142a8f82]
+zeigt: 兵争得空间，并攻击g6的象。
+theo: 兵争得空间，并攻击G六的象。
+
+[theo-k5fb31638]
+zeigt: 这样就要兑掉h7的强象。
+theo: 这样就要兑掉H七的强象。
+
+[theo-kd9a857d9]
+theo: 黑方接受兑换。
+
+[theo-kfa73dc20]
+theo: 后吃回，同时出动。
+
+[theo-kde0f9421]
+theo: 黑方先把中心让给白方，以后再攻击它。
+
+[theo-kbd46667f]
+zeigt: 象会放在g7，从那里瞄准整条长斜线。
+theo: 象会放在G七，从那里瞄准整条长斜线。
+
+[theo-k48cdc5bc]
+zeigt: 象支持d4，并为后和长易位让出道路。
+theo: 象支持D四，并为后和长易位让出道路。
+
+[theo-k94030313]
+theo: 象在长斜线上就位，很快就可以王车易位。
+
+[theo-k845f3478]
+zeigt: 后为长易位让路，并支持象走到h6。
+theo: 后为长易位让路，并支持象走到H六。
+
+[theo-kc5a1a464]
+zeigt: 黑方准备把兵推进到b5。
+theo: 黑方准备把兵推进到B五。
+
+[theo-ke3ec2dca]
+zeigt: 兵支持e4，又不让马跳到g4。
+theo: 兵支持E四，又不让马跳到G四。
+
+[theo-k95f80cab]
+zeigt: 黑方在后翼推进，威胁赶走c3的马。
+theo: 黑方在后翼推进，威胁赶走C三的马。
+
+[theo-kd80a4dc4]
+zeigt: 象在长斜线上瞄准d4。
+theo: 象在长斜线上瞄准D四。
+
+[theo-kf674e1e5]
+zeigt: 兵阻碍对方推进到e5。
+theo: 兵阻碍对方推进到E五。
+
+[theo-k137ee965]
+zeigt: 马出动，以后帮助兵推进到c5。
+theo: 马出动，以后帮助兵推进到C五。
+
+[theo-k50c99c62]
+theo: 白方吃兵，把后引出来。
+
+[theo-ka36a3fe6]
+theo: 黑方夺回兵，但后过早地暴露在外。
+
+[theo-ka2c7747e]
+zeigt: 马出动，攻击d5的后。
+theo: 马出动，攻击D五的后。
+
+[theo-k0e5ad222]
+theo: 后走到边上，在那里不容易被赶走。
+
+[theo-kc7bc7919]
+zeigt: 马出动，看守d5。
+theo: 马出动，看守D五。
+
+[theo-k9e3fd9ff]
+zeigt: 这匹马也盯着中心，尤其是e5。
+theo: 这匹马也盯着中心，尤其是E五。
+
+[theo-kb48f73ab]
+theo: 象先出来，免得被e兵挡住去路。
+
+[theo-k9745b5ea]
+zeigt: 马攻击e4，引诱白兵前进。
+theo: 马攻击E四，引诱白兵前进。
+
+[theo-k07c75a14]
+zeigt: 兵攻击e5。
+theo: 兵攻击E五。
+
+[theo-ke9cdd75c]
+zeigt: 象把f3的马牵制在后前面。
+theo: 象把F三的马牵制在后前面。
+
+[theo-k80514341]
+theo: 象解除牵制，并为王车易位腾出位置。
+
+[theo-kf9ebf2a6]
+zeigt: 兵牢牢支持d5的马。
+theo: 兵牢牢支持D五的马。
+
+[theo-kbf971470]
+zeigt: 兵争得空间，并攻击d5的马。
+theo: 兵争得空间，并攻击D五的马。
+
+[theo-kd9b0b4a1]
+zeigt: 马避开，并攻击c4。
+theo: 马避开，并攻击C四。
+
+[theo-k3ac6d4d3]
+theo: 黑方先出马，暂时不表明计划。
+
+[theo-k49deb85e]
+zeigt: 象会放在b7，从那里瞄准整条长斜线。
+theo: 象会放在B七，从那里瞄准整条长斜线。
+
+[theo-kcb901eed]
+zeigt: 象瞄准e4。
+theo: 象瞄准E四。
+
+[theo-k989e9650]
+zeigt: 象保护e4，并为王车易位腾出位置。
+theo: 象保护E四，并为王车易位腾出位置。
+
+[theo-k48d8756b]
+zeigt: 兵为f8的象让出道路。
+theo: 兵为F八的象让出道路。
+
+[theo-kfa1a1d64]
+zeigt: 兵从侧面攻击d4。
+theo: 兵从侧面攻击D四。
+
+[theo-k919f8ab0]
+zeigt: 兵牢牢支持d4。如果那里被吃，就用兵吃回。
+theo: 兵牢牢支持D四。如果那里被吃，就用兵吃回。
+
+[theo-k5e322041]
+theo: 白方占据中心，这个兵立刻就有后保护。
+
+[theo-kbd611d29]
+zeigt: 马出动，不让白方马上走e4。
+theo: 马出动，不让白方马上走E四。
+
+[theo-k9ccdd5aa]
+zeigt: 白方争得空间，并控制d5。
+theo: 白方争得空间，并控制D五。
+
+[theo-k329bd38c]
+zeigt: 马出动，为e4做准备。
+theo: 马出动，为E四做准备。
+
+[theo-kb0a4729e]
+zeigt: 象把c3的马牵制在王前面，这样兵还不能走到e4。
+theo: 象把C三的马牵制在王前面，这样兵还不能走到E四。
+
+[theo-kb5e9e149]
+zeigt: 后保护c3。兑换后由后吃回，不会出现叠兵。
+theo: 后保护C三。兑换后由后吃回，不会出现叠兵。
+
+[theo-k39d599ef]
+theo: 象在被赶走之前吃掉马。
+
+[theo-kb43c330a]
+theo: 后吃回。白方现在有双象，对方是一象一马。
+
+[theo-k7170b512]
+zeigt: 黑方在中心对抗，并攻击c4。
+theo: 黑方在中心对抗，并攻击C四。
+
+[theo-k0c60197c]
+theo: 黑方吃兵，把后引到前面来。
+
+[theo-kd3b17d62]
+theo: 后夺回兵。
+
+[theo-k8490bf84]
+zeigt: 这个象也要走上长斜线，去g2。
+theo: 这个象也要走上长斜线，去G二。
+
+[theo-k728914b2]
+zeigt: 象攻击c4，干扰白方布阵。
+theo: 象攻击C四，干扰白方布阵。
+
+[theo-kd2ff9867]
+zeigt: 兵支持c4。
+theo: 兵支持C四。
+
+[theo-kb6ba3e7c]
+theo: 将军把白象引到较差的格子。
+
+[theo-ka08a9a84]
+theo: 象挡在中间，并提出兑换。
+
+[theo-ka6e1e509]
+zeigt: 象退回，而白象在d2挡住了自己的子。
+theo: 象退回，而白象在D二挡住了自己的子。
+
+[theo-kafb41052]
+zeigt: 黑方准备把兵推进到d5。
+theo: 黑方准备把兵推进到D五。
+
+[theo-k490fe07d]
+zeigt: 象找到更好的位置，把d2让给马。
+theo: 象找到更好的位置，把D二让给马。
+
+[theo-ka4298a2c]
+zeigt: 象会放在g2，从那里瞄准整条长斜线。
+theo: 象会放在G二，从那里瞄准整条长斜线。
+
+[theo-k7e4f2e27]
+zeigt: 象瞄准d5。
+theo: 象瞄准D五。
+
+[theo-k57535cd7]
+theo: 黑方吃兵，同时也为白象打开了斜线。
+
+[theo-k4adc7cda]
+zeigt: 后攻击c4，想夺回兵。
+theo: 后攻击C四，想夺回兵。
+
+[theo-kd709a701]
+zeigt: 兵争得空间，并攻击c4的后。
+theo: 兵争得空间，并攻击C四的后。
+
+[theo-kdbdb5478]
+theo: 后避开，仍留在c线。
+
+[theo-k06ea237c]
+theo: 象在长斜线上与白象对峙。
+
+[theo-kda77a6e5]
+theo: 白方建立起宽阔的兵中心。
+
+[theo-kaa43e7d3]
+zeigt: 马保护d4，同时出动。
+theo: 马保护D四，同时出动。
+
+[theo-k46f66d63]
+zeigt: 黑方在中心对抗，并攻击d4。
+theo: 黑方在中心对抗，并攻击D四。
+
+[theo-k82796eea]
+zeigt: 马加大对d4的压力。
+theo: 马加大对D四的压力。
+
+[theo-k92fc4ea6]
+zeigt: 兵争得空间，并攻击c6的马。
+theo: 兵争得空间，并攻击C六的马。
+
+[theo-k294f32e0]
+theo: 马避开，转向王翼，黑方想在那里进攻。
+
+[theo-k448e277f]
+theo: 白方兑换，把马引到中心。
+
+[theo-kbb6e22de]
+theo: 马不退，而是直接兑换。
+
+[theo-k0b89205d]
+zeigt: 马在e2保护d4。如果象来到g4，f兵会把它赶走。
+theo: 马在E二保护D四。如果象来到G四，f兵会把它赶走。
+
+[theo-kb4cf8497]
+zeigt: 象进一步加强d4。
+theo: 象进一步加强D四。
+
+[theo-k096297f9]
+theo: 兵从旁边挺进，压缩黑方。
+
+[theo-k194c9f09]
+zeigt: 兵从侧面攻击d5。
+theo: 兵从侧面攻击D五。
+
+[theo-kf4939884]
+zeigt: 马保护d5，同时出动。
+theo: 马保护D五，同时出动。
+
+[theo-ke7ce95f0]
+theo: 黑方兑换，打开e线。
+
+[theo-k8afe9d7a]
+theo: 兵吃回，保持空间优势。
+
+[theo-k0e6c671b]
+zeigt: 马出动，为e5做准备。
+theo: 马出动，为E五做准备。
+
+[theo-kd12a6435]
+zeigt: 车走到e线，攻击e4。
+theo: 车走到e线，攻击E四。
+
+[theo-kd48e25b2]
+theo: 黑方弃兵，为的是在后翼打开线路。
+
+[theo-k45001665]
+theo: 白方接受弃兵，多了一个兵。
+
+[theo-k4fb5748c]
+theo: 黑方紧接着再提兑换，想打开a线。
+
+[theo-kf20c7ff0]
+theo: 白方把第二个兵也吃掉。
+
+[theo-kf21ab219]
+theo: 象夺回一个兵，并站在一条长斜线上。
+
+[theo-ke3d02377]
+theo: 兵占据中心，即使接下来要兑象。
+
+[theo-k3b8d61e8]
+theo: 兑换后白王必须吃回，不能再易位。
+
+[theo-kabffd694]
+zeigt: 王吃回，以后经g2走到安全处。
+theo: 王吃回，以后经G二走到安全处。
+
+[theo-k2b8d708b]
+zeigt: 黑方在中心对抗，不让白方再走e4。
+theo: 黑方在中心对抗，不让白方再走E四。
+
+[theo-k3e73b4f9]
+zeigt: 兵支持d4，并为f1的象打开道路。
+theo: 兵支持D四，并为F一的象打开道路。
+
+[theo-kb57fde28]
+zeigt: 这个兵支持d5，并为f8的象让路。
+theo: 这个兵支持D五，并为F八的象让路。
+
+[theo-kdfa8b6fa]
+zeigt: 这匹马支持兵推进到e4。
+theo: 这匹马支持兵推进到E四。
+
+[theo-kea78b91f]
+zeigt: 这样就要兑掉f4的强象。
+theo: 这样就要兑掉F四的强象。
+
+[theo-k35858fe5]
+theo: 象避开。如果黑方吃它，h线就会为白方打开。
+
+[theo-kfc239abf]
+zeigt: 象瞄准h7，就在黑王旁边。
+theo: 象瞄准H七，就在黑王旁边。
+
+[theo-kd0e7fcc0]
+zeigt: 黑方还没布好阵，象就攻击f6的马。
+theo: 黑方还没布好阵，象就攻击F六的马。
+
+[theo-ka2e54072]
+zeigt: 马避开，反过来攻击g5的象。
+theo: 马避开，反过来攻击G五的象。
+
+[theo-kfae47bf5]
+theo: 象避开，仍然保持活跃。
+
+[theo-k65799c6c]
+zeigt: 兵攻击e4的马。
+theo: 兵攻击E四的马。
+
+[theo-k15b62364]
+theo: 将军为黑方赢得时间来安置马。
+
+[theo-k645bdb58]
+zeigt: 兵挡在中间，并支持d4。
+theo: 兵挡在中间，并支持D四。
+
+[theo-k345ce6f8]
+zeigt: 兵支持d5，又不挡住c8的象。
+theo: 兵支持D五，又不挡住C八的象。
+
+[theo-kb4e9c925]
+zeigt: 马加大对d5的压力。
+theo: 马加大对D五的压力。
+
+[theo-k771f13b7]
+zeigt: 黑方吃兵，想用b5保住它。
+theo: 黑方吃兵，想用B五保住它。
+
+[theo-ka6c37d5f]
+zeigt: 兵不让黑方用b5保护c4的兵。
+theo: 兵不让黑方用B五保护C四的兵。
+
+[theo-k7abd6c25]
+zeigt: 白方为象打开通向c4兵的道路。
+theo: 白方为象打开通向C四兵的道路。
+
+[theo-kd40ad479]
+theo: 象夺回兵。
+
+[theo-k367817f2]
+theo: 黑方吃兵，代价是把中心让给白方。
+
+[theo-k7d173c10]
+theo: 黑方不保护，自己也送出一个兵。
+
+[theo-k2bac0225]
+theo: 兵深入推进，妨碍白方出子。
+
+[theo-k017af5d6]
+zeigt: 马出动，立刻攻击d4。
+theo: 马出动，立刻攻击D四。
+
+[theo-k4f06eb40]
+zeigt: 马保护d4，同时攻击e5。
+theo: 马保护D四，同时攻击E五。
+
+[theo-k7cbb0a82]
+zeigt: 象出动，攻击c4。
+theo: 象出动，攻击C四。
+
+[theo-k0113ba27]
+zeigt: 马出动，看守e4。
+theo: 马出动，看守E四。
+
+[theo-k57171d8c]
+zeigt: f兵控制e4，为王翼的行动腾出空间。
+theo: f兵控制E四，为王翼的行动腾出空间。
+
+[theo-kc037be25]
+zeigt: 这个象也要走上长斜线，去g7。
+theo: 这个象也要走上长斜线，去G七。
+
+[theo-k84181a23]
+theo: 这个象现在也在长斜线上，瞄准中心。
+
+[theo-k857ac829]
+zeigt: 黑方准备把兵推进到e5。
+theo: 黑方准备把兵推进到E五。
+
+[theo-kcf696b19]
+zeigt: 马在这里牢牢控制d5。
+theo: 马在这里牢牢控制D五。
+
+[theo-k13864985]
+zeigt: 后帮助推进到e5，还可以转到王翼。
+theo: 后帮助推进到E五，还可以转到王翼。
+
+[theo-k34c8ecc7]
+zeigt: 马出动，以后帮助兵推进到e5。
+theo: 马出动，以后帮助兵推进到E五。
+
+[theo-kf690b0ae]
+theo: 这边的象也为王车易位腾出位置。
+
+[theo-kbd8b4899]
+zeigt: 兵看守d5，并为后打开通向c7的路。
+theo: 兵看守D五，并为后打开通向C七的路。
+
+[theo-k5d0577fc]
+zeigt: 兵攻击c6的马。
+theo: 兵攻击C六的马。
+
+[theo-k9bfbd0b3]
+zeigt: 马加大对e4的压力。
+theo: 马加大对E四的压力。
+
+[theo-k344e1244]
+zeigt: 马避开。黑方很快会用c5攻击白方兵链。
+theo: 马避开。黑方很快会用C五攻击白方兵链。
+
+[theo-k5d25a400]
+theo: 黑方封闭中心，在那里稳住空间。
+
+[theo-ka4f963f6]
+zeigt: 兵支持d5，并为f1的象打开道路。
+theo: 兵支持D五，并为F一的象打开道路。
+
+[theo-k2917d23d]
+theo: 黑方弃兵换取快速威胁。走得准确，白方占优。
+
+[theo-kb3fc201b]
+zeigt: 后再一次攻击e5。
+theo: 后再一次攻击E五。
+
+[theo-k91aa0db9]
+zeigt: 后从中心保护e5。
+theo: 后从中心保护E五。
+
+[theo-k19c9cbf5]
+theo: 黑方彻底放弃这个兵，为子力打开线路。
+
+[theo-k014c9d5b]
+zeigt: 马吃回，并攻击d5的后。
+theo: 马吃回，并攻击D五的后。
+
+[theo-k670f0f0b]
+theo: 白方先出马，兵的走法先不决定。
+
+[theo-k1e4804f2]
+theo: 黑方也先等一等，跳出马。
+
+[theo-k7682af44]
+zeigt: 白方准备把兵推进到e4。
+theo: 白方准备把兵推进到E四。
+
+[theo-k1fe280e5]
+theo: 白王已经安全，白方现在占据中心。
+
+[theo-k35ca5ec8]
+theo: 黑方在中心同样对抗。
+
+[theo-kf825fc45]
+theo: 黑方在中心占据空间。
+
+[theo-k1f86cb63]
+zeigt: 兵支持d5。
+theo: 兵支持D五。
+
+[theo-k84c53c47]
+zeigt: 这个象也要走上长斜线，去b2。
+theo: 这个象也要走上长斜线，去B二。
+
+[theo-k01b8806a]
+theo: 黑方在后翼争得空间。
+
+[theo-kf1578db4]
+zeigt: 马出动，看守d4。
+theo: 马出动，看守D四。
+
+[theo-k035a679c]
+zeigt: 兵不让对方的子进入d4。
+theo: 兵不让对方的子进入D四。
+
+[theo-k53599751]
+theo: 黑方在中心并排放上两个兵。
+
+[theo-kcc96f646]
+zeigt: 白方在中心反击，攻击d5。
+theo: 白方在中心反击，攻击D五。
+
+[theo-k61c47903]
+zeigt: 兵控制d4，但不急着占据中心。
+theo: 兵控制D四，但不急着占据中心。
+
+[theo-k5fe6c8d4]
+zeigt: 应着是对称的：这个兵控制d5。
+theo: 应着是对称的：这个兵控制D五。
+
+[theo-k8b97a1c0]
+zeigt: 这匹马也盯着中心，尤其是d5。
+theo: 这匹马也盯着中心，尤其是D五。
+
+[theo-k3bcbc8ff]
+theo: 王一安全，白方就打开中心。
+
+[theo-k81f39d99]
+theo: 黑方用c兵换掉一个中心兵。
+
+[theo-kbb6a0085]
+theo: 白方在中心占据空间。
+
+[theo-k3ea2a818]
+zeigt: 兵控制d5，但不急着占据中心。
+theo: 兵控制D五，但不急着占据中心。
+
+[theo-kb83d038c]
+zeigt: 马走到e2，让f兵保持灵活。
+theo: 马走到E二，让f兵保持灵活。
+
+[theo-k5efb537e]
+zeigt: 马出动，为d5做准备。
+theo: 马出动，为D五做准备。
+
+[theo-k1e0c42d9]
+theo: 白方用c兵换掉一个中心兵。
+
+[theo-kc875583b]
+zeigt: 象攻击d5的马。
+theo: 象攻击D五的马。
+
+[theo-k9cf7c35d]
+zeigt: 兵为c1的象让出道路。
+theo: 兵为C一的象让出道路。
+
+[theo-k6b62ad39]
+zeigt: 应着是对称的：这个兵控制d4。
+theo: 应着是对称的：这个兵控制D四。
+
+[theo-k9711f325]
+zeigt: 这匹马也盯着中心，尤其是d4。
+theo: 这匹马也盯着中心，尤其是D四。
+
+[theo-kf9047fb4]
+zeigt: 马在这里牢牢控制d4。
+theo: 马在这里牢牢控制D四。
+
+[theo-kf4848f8c]
+theo: 现在四匹马都在它们自然的位置上。
+
+[theo-k67ce6dbf]
+zeigt: 这个兵也为象让路，是c8的那个象。
+theo: 这个兵也为象让路，是C八的那个象。
+
+[theo-k57cbb2c9]
+zeigt: 白方准备把兵推进到b4。
+theo: 白方准备把兵推进到B四。
+
+[theo-k233ea217]
+zeigt: 车帮助兵推进到b4。
+theo: 车帮助兵推进到B四。
+
+[theo-kba4074f1]
+zeigt: 这个车也来帮忙，帮助兵推进到b5。
+theo: 这个车也来帮忙，帮助兵推进到B五。
+
+[theo-k5cfd64d0]
+zeigt: 同样，这个兵也不让对方的子进入d5。
+theo: 同样，这个兵也不让对方的子进入D五。
+
+[theo-k582ee2e0]
+zeigt: 马走到e2，不挡g2象的视线。
+theo: 马走到E二，不挡G二象的视线。
+
+[theo-k92dfb9d1]
+zeigt: 这匹马也走到e7，让g7的象视线畅通。
+theo: 这匹马也走到E七，让G七的象视线畅通。
+
+[theo-k1fbb78e6]
+zeigt: 兵为f1的象打开道路，象现在保护c4。
+theo: 兵为F一的象打开道路，象现在保护C四。
+
+[theo-k3ec67467]
+zeigt: 兵支持d5，并为f8的象打开道路。
+theo: 兵支持D五，并为F八的象打开道路。
+
+[theo-kf0859e39]
+zeigt: 象会放在b2，从那里瞄准整条长斜线。
+theo: 象会放在B二，从那里瞄准整条长斜线。
+
+[theo-k5fb7369a]
+zeigt: 这匹马也盯着中心，尤其是e4。
+theo: 这匹马也盯着中心，尤其是E四。
+
+[theo-ka5b5b27a]
+zeigt: 白方平静地开局，象会放在g2。
+theo: 白方平静地开局，象会放在G二。
+
+[theo-k200e6380]
+zeigt: 兵阻碍对方推进到e4。
+theo: 兵阻碍对方推进到E四。
+
+[theo-k0b8376c5]
+zeigt: 白方平静地开局，象会放在b2。
+theo: 白方平静地开局，象会放在B二。
+
+[theo-k945d89e8]
+zeigt: 象从远处攻击e5。
+theo: 象从远处攻击E五。
+
+[theo-kd88682c2]
+zeigt: 兵为f1的象让出道路。
+theo: 兵为F一的象让出道路。
+
+[theo-k18a46673]
+zeigt: 象保护e5，并为王车易位腾出位置。
+theo: 象保护E五，并为王车易位腾出位置。
+
+[theo-k5bc9a365]
+theo: 将军迫使白方移动王前的兵。
+
+[theo-kcbb4d504]
+theo: 兵挡住将军，并攻击后。
+
+[theo-k708a0f5c]
+zeigt: 后退回，并保护e5。
+theo: 后退回，并保护E五。
+
+[theo-kf7a40988]
+zeigt: 象瞄准e5。
+theo: 象瞄准E五。
+
+[theo-k91dab593]
+zeigt: f兵控制e5，为王翼的行动腾出空间。
+theo: f兵控制E五，为王翼的行动腾出空间。
+
+[theo-k8d2bd02f]
+theo: 黑方弃兵，想快速进攻。
+
+[theo-k7fcfaaa9]
+zeigt: 黑方攻击e5，想为双象打开线路。
+theo: 黑方攻击E五，想为双象打开线路。
+
+[theo-k8b348037]
+theo: 象吃回，瞄准白方王翼。
+
+[theo-kcb893365]
+zeigt: 黑方进攻，想赶走f3的马。
+theo: 黑方进攻，想赶走F三的马。
+
+[theo-k6565f670]
+zeigt: 白方先出马，它看守d5和e4。
+theo: 白方先出马，它看守D五和E四。
+
+[theo-k6ba6e4fb]
+zeigt: 兵争得空间，并攻击c3的马。
+theo: 兵争得空间，并攻击C三的马。
+
+[theo-k872d03e9]
+zeigt: 马避开，想经g3去王翼。
+theo: 马避开，想经G三去王翼。
+
+[theo-kde546658]
+zeigt: 兵支持d4，并为f8的象打开道路。
+theo: 兵支持D四，并为F八的象打开道路。
+
+[theo-k6f957ced]
+zeigt: 马为f1的象让出道路。
+theo: 马为F一的象让出道路。
+
+[theo-kefc3e949]
+zeigt: 象出动，看守c4。
+theo: 象出动，看守C四。
+
+[theo-k642a47a2]
+zeigt: 白方在后翼争得空间，并为象腾出b2。
+theo: 白方在后翼争得空间，并为象腾出B二。
+
+[theo-kcd1cdb3d]
+zeigt: 黑方在中心对抗，并攻击b4。
+theo: 黑方在中心对抗，并攻击B四。
+
+[theo-kb681bc99]
+zeigt: 黑方交换：象吃b4，白方得到e5。
+theo: 黑方交换：象吃B四，白方得到E五。
+
+[theo-kc0313e81]
+theo: 象吃掉一个中心兵，它比边上的兵更有价值。
+
+[theo-k9c46204a]
+theo: 白方出人意料地在王翼挺进，但这削弱了自己的王。
+
+[theo-k3228deb6]
+zeigt: 黑方在中心对抗，并攻击g4。
+theo: 黑方在中心对抗，并攻击G四。
+
+[theo-kfb2ad25f]
+zeigt: 这个兵也在保护：它支持g4。
+theo: 这个兵也在保护：它支持G四。
+
+[theo-kdd500ae2]
+zeigt: 马保护d5，又不挡住f兵。
+theo: 马保护D五，又不挡住f兵。
+
+[theo-k03600c17]
+theo: 按顺序看这些着法。每一步我都会告诉你它的用处。
+
+[theo-k6622b185]
+theo: 现在由你来走。我会指出棋子和目标格。
+
+[theo-kc418a47c]
+theo: 完成了！你知道下一步吗？继续走吧。
+
+[theo-k8095b241]
+theo: 这次没有走错，也没用提示。整段都走对了。
+
+[theo-k754b587e]
+theo: 借助提示完成了。现在试着独立走完这一段。
+
+[theo-kda1d98ed]
+theo: 已经看完了，接下来自己试试。
+
+[theo-k3dc45b16]
+theo: 在帮助下完成，这也是进步。
+
+[theo-kd46f3df4]
+theo: 独立完成了，我们过一段时间再复习。
+
+[theo-k390a01f5]
+theo: 在帮助下完成。请再试一次，独立走完这段棋。你的学习进度会保留。
+
 [theo-k9075d865]
 zeigt: 看看第一步：点按 ›（下一步）。
 theo: 看第一步棋。点一下箭头。
@@ -10997,20 +15009,35 @@ theo: 兵冲过去了。
 [theo-k171c9281]
 theo: 步数太多。
 
-[theo-k4bb80548]
-theo: 解出！厉害。
+[theo-k28d9179a]
+theo: 算得清楚，就该这样。
 
-[theo-k7bed8e34]
-theo: 这就是答案。
+[theo-kd59a4dd5]
+theo: 自己纠正了错误，这很重要。
 
-[theo-k20b63cb8]
-theo: 提示后解出
+[theo-k4c61a9fe]
+theo: 借助提示解出。下次先自己找。
 
-[theo-k9a89d51a]
-theo: 提示棋子后解出
+[theo-kf99f4764]
+theo: 应该这样走，关键在第一步。
 
-[theo-k60e7c1fa]
-theo: 自行纠正
+[theo-kc3ea1bd1]
+theo: 棋盘现在重新显示可走的格子。
+
+[theo-k78fb3dea]
+theo: 先自己看：从现在起，圆点会晚一点出现。
+
+[theo-k20c974df]
+theo: 这些格子已经很熟了。从现在起我不再显示圆点。
+
+[theo-k98f14e85]
+theo: 从现在起，只有问我时我才给提示。
+
+[theo-k295494f7]
+theo: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[theo-k60abf097]
+theo: 一下子太多了。我们先练少一步的题。
 
 [theo-k3b161a4a]
 theo: 车
@@ -11373,6 +15400,252 @@ theo: 你的王在B四、E四、E一、B一组成的正方形内。兵向前跑�
 [theo-kfd6efea7]
 theo: 注意：注意轮到谁走，以及兵能不能走两格。
 
+[theo-k4ecff603]
+theo: 你有好几种吃子方法。先在心里决定：哪一种好？
+
+[theo-k0ab645d9]
+theo: 选得好。比赛中摸到的棋子必须走，所以先想好再伸手。
+
+[theo-k66458b80]
+theo: 凡规则都有例外。如果只是想摆正棋子，请先说明。你走什么？
+
+[theo-kead320b4]
+theo: 对手刚走了一步。现在有什么威胁？阻止它。
+
+[theo-k57a09cad]
+theo: 你看出了对手的打算。现在行不通了。
+
+[theo-k51487918]
+theo: 凡规则都有例外。有时只是看起来像进攻，因为那个棋子被牵制了。你走什么？
+
+[theo-kea2fb4ce]
+theo: 对方有一个棋子没有保护。找到它，吃掉它。
+
+[theo-k0443db67]
+theo: 这个棋子没有保护。你白白赢得了它。
+
+[theo-k851a0fcf]
+theo: 凡规则都有例外。没有保护的棋子不一定有危险。你走什么？
+
+[theo-k23fa5ff6]
+theo: 把一个兵走到中心，或让它攻击中心的一个格子。
+
+[theo-k2db8d4bd]
+theo: 你的兵对中心施加压力。棋子从中心去哪一边都最快。
+
+[theo-k97575f66]
+theo: 凡规则都有例外。远处的棋子也能对中心施压。你走什么？
+
+[theo-kd1a7acab]
+theo: 出动一个马或象，但不要放在边线。
+
+[theo-kc8007830]
+theo: 又一个棋子投入战斗。多个棋子一起进攻更容易。
+
+[theo-k883924d1]
+theo: 凡规则都有例外。如果能马上得利，就去做。你走什么？
+
+[theo-k7d097096]
+theo: 已经出动的棋子先别动。再出一个新的马或象，但不要放在边线。
+
+[theo-k38fadf68]
+theo: 又多了一个出动的棋子。同一个棋子走两次会浪费时间。
+
+[theo-kc8f25568]
+theo: 凡规则都有例外。如果棋子受到攻击，可以再走一次。你走什么？
+
+[theo-k9fdb92a9]
+theo: 你的后受到攻击。把它走到不会马上又被别的棋子追赶的地方。
+
+[theo-k69db62c6]
+theo: 在这里，别的棋子不能马上再攻击你的后。你没有浪费时间。
+
+[theo-kc98c3c6e]
+theo: 凡规则都有例外。在斯堪的纳维亚防御中，后很早就吃回。这没有问题。你走什么？
+
+[theo-kaf62abb1]
+theo: 凡规则都有例外。先看看你要易位的一侧是否已经受到攻击。你走什么？
+
+[theo-k019908a3]
+zeigt: 把一个马放到中心，或让它攻击d4、e4、d5、e5中的两个格子。
+theo: 把一个马放到中心，或让它攻击D四、E四、D五、E五中的两个格子。
+
+[theo-k83881fbf]
+theo: 你的马在这里控制中心。在边线，它能走的格子最多只有一半。
+
+[theo-k99677766]
+theo: 凡规则都有例外。马在边线上如果有威胁，就是好位置。你走什么？
+
+[theo-kb4e938cc]
+theo: 棋盘上只剩很少棋子。把你的王走向中心。
+
+[theo-kae99c672]
+theo: 残局中，王是强子。在中心，它去哪里都快。
+
+[theo-k1b4470fb]
+theo: 凡规则都有例外。棋盘上还有后或车时，要小心被将死。你走什么？
+
+[theo-k276b3e68]
+theo: 在边线，王的逃跑格更少。这里一个也没有了。
+
+[theo-k041c5848]
+theo: 凡规则都有例外。走最后一步前注意逼和。将死一定要有将军。你走什么？
+
+[theo-k82607698]
+theo: 对手必须应将。所以先看所有将军很值得。
+
+[theo-k97bebc53]
+theo: 凡规则都有例外。有时一步很安静的棋也能赢。你走什么？
+
+[theo-k0c491285]
+theo: 你算到了最后一次吃子。那时才知道谁占了便宜。
+
+[theo-k2b4ae6c0]
+theo: 凡规则都有例外。一步中间着可能改变整个计算。你走什么？
+
+[theo-ka785dbde]
+theo: 凡规则都有例外。如果你的象正有威胁，可以先走象。你走什么？
+
+[theo-k6cfc3b94]
+theo: 现在不要动兵。出动一个马或象。
+
+[theo-k4d667f8c]
+theo: 凡规则都有例外。在有些开局中，早走兵是计划的一部分。你走什么？
+
+[theo-k8f836ef2]
+theo: 给底线上的一个棋子换个更好的位置。王前的三个兵不要动。
+
+[theo-kc968823d]
+theo: 凡规则都有例外。有时需要走一步小兵，为王留出逃生格。你走什么？
+
+[theo-kc4d918bd]
+theo: 凡规则都有例外。如果对手有威胁，先处理威胁。你走什么？
+
+[theo-k5cd31226]
+theo: 凡规则都有例外。只有对方兵的线对车也很好。你走什么？
+
+[theo-kdb1873ab]
+theo: 你的子力占优。用一个棋子换掉对方等值的棋子。
+
+[theo-k358b45d0]
+theo: 你的优势还在，而对手用来进攻的棋子更少了。
+
+[theo-k568c46ab]
+theo: 凡规则都有例外。不要兑换进入只能和棋的残局。你走什么？
+
+[theo-kc98db17b]
+theo: 凡规则都有例外。如果马被牵制，它就没有真正保护那个兵。你走什么？
+
+[theo-k17f9d086]
+theo: 你有一个通路兵。把它向前推进。
+
+[theo-k4e3540c1]
+theo: 每走一步，兵就离升变更近。对手必须应付它。
+
+[theo-keb2f75e2]
+theo: 凡规则都有例外。先数一数对手是否更快。你走什么？
+
+[theo-k7e3c5f86]
+theo: 你的王现在在兵的正方形里。兵往前跑，你也来得及追上。
+
+[theo-k71ef5bcb]
+theo: 凡规则都有例外。注意轮到谁走，以及兵能不能走两格。你走什么？
+
+[theo-ked1acb04]
+theo: 没错。这里例外比规则更好。
+
+[theo-ka03eddbe]
+theo: 先看一个例子。 先在心里决定：出哪个轻子，而且不走到边线？
+
+[theo-k15b34905]
+zeigt: 先看一个例子。 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
+theo: 先看一个例子。 白马正在攻击E五。保护这个兵或攻击E四，同时不要削弱你的王。
+
+[theo-kdceb6ecc]
+zeigt: 先看一个例子。 你的后攻击e5、f7和h7。哪个兵没有保护？
+theo: 先看一个例子。 你的后攻击E五、F七和H七。哪个兵没有保护？
+
+[theo-k5e96f7c9]
+zeigt: 先看一个例子。 用你自己的兵攻击d5的兵。
+theo: 先看一个例子。 用你自己的兵攻击D五的兵。
+
+[theo-k6d1dff9b]
+theo: 先看一个例子。 再出一个轻子，朝中心方向。
+
+[theo-kf18b6e40]
+zeigt: 先看一个例子。 你的马在f3已经很好。朝中心方向出另一个轻子。
+theo: 先看一个例子。 你的马在F三已经很好。朝中心方向出另一个轻子。
+
+[theo-k07a2934d]
+zeigt: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
+theo: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连D四、马F三和象都打不到？
+
+[theo-k5432e810]
+theo: 先看一个例子。 哪步棋能让你的王安全？
+
+[theo-kda6012e5]
+zeigt: 先看一个例子。 走一个马，让它控制d4、e4、d5、e5中的两个格子。
+theo: 先看一个例子。 走一个马，让它控制D四、E四、D五、E五中的两个格子。
+
+[theo-k38fddb5d]
+theo: 先看一个例子。 棋子所剩无几。让你的王向前走。
+
+[theo-k1888e368]
+theo: 先看一个例子。 王在边线上。一步将死它。
+
+[theo-kae7792c9]
+theo: 先看一个例子。 先看所有的将军。哪一个能将死？
+
+[theo-ke168b0af]
+zeigt: 先看一个例子。 白方在d5吃了兵。马上把兵吃回来。
+theo: 先看一个例子。 白方在D五吃了兵。马上把兵吃回来。
+
+[theo-k978b66d6]
+theo: 先看一个例子。 出哪个马，而且不走到边线？
+
+[theo-ka85d938d]
+theo: 先看一个例子。 你的兵已在中心。现在出一个马或象。
+
+[theo-k158981bc]
+zeigt: 先看一个例子。 出一个子。f2、g2和h2的兵保持不动。
+theo: 先看一个例子。 出一个子。F二、G二和H二的兵保持不动。
+
+[theo-k0bad1739]
+theo: 先看一个例子。 两车之间还有一个子。把它移离底线。
+
+[theo-k6142c318]
+theo: 先看一个例子。 把车放到没有兵的直线上。
+
+[theo-kab399e94]
+theo: 先看一个例子。 你多一个马。现在兑换车。
+
+[theo-kf14e4fe2]
+zeigt: 先看一个例子。 走一个马，让它保护h2格。
+theo: 先看一个例子。 走一个马，让它保护H二格。
+
+[theo-k678d86ea]
+theo: 先看一个例子。 你的通路兵只差一格。送它到底。
+
+[theo-kae5d8707]
+zeigt: 先看一个例子。 b4的兵想走到b1。让你的王进入它的正方形。
+theo: 先看一个例子。 B四的兵想走到B一。让你的王进入它的正方形。
+
+[theo-k611b5e28]
+zeigt: 对方刚在#吃子。算到最后：你用什么吃回来？
+theo: 对方刚刚吃子。算到最后：你用什么吃回来？
+
+[theo-k7d0868d6]
+zeigt: 把一个马放到能保护#兵的位置。
+theo: 把一个马放到能保护王前边兵的位置。
+
+[theo-k7dcb5136]
+zeigt: 你的马在那里保护#兵。许多对王的进攻都瞄准这个格子。
+theo: 你的马在那里保护边兵。许多对王的进攻都瞄准这个格子。
+
+[theo-kacb08e70]
+zeigt: #的兵想升变。王走哪一步还追得上？
+theo: 这个兵想升变。王走哪一步还追得上？
+
 [theo-k3893833d]
 theo: 检查对手威胁
 
@@ -11525,8 +15798,8 @@ theo: 对手会吃回来，但你赢得的比付出的多。
 [theo-kd179396f]
 theo: 棋子无保护，对方无法回吃。
 
-[theo-kdfe738aa]
-theo: 也不错——Stockfish认可。
+[theo-k0dc72476]
+theo: 好吧，这样看来也可以。
 
 [theo-k312eda51]
 theo: 正在检查你的着法……
@@ -11553,41 +15826,13 @@ theo: 马现在看守着两个中心格。
 zeigt: # 出动了一个子，但挡住了你的d兵。找一个更好的格子。
 theo: 这样出动了棋子，但挡住了你的后前兵。找个更好的格子。
 
-[theo-k87cb7256]
-zeigt: 在对#的对局中，你走的是#。
-theo: 在你的对局里，你这里走了别的。
-
 [theo-k468fe48c]
 zeigt: 不是#。再试一次还是看提示？
 theo: 不是这步。再试一次，还是要提示？
 
-[theo-ka0e344ed]
-zeigt: 更好的着法是#。
-theo: 有更好的着法。
-
-[theo-k5c09ab49]
-zeigt: 完成——这类失误的#个局面都练完了。
+[theo-k6d15d32b]
+zeigt: 你的失误已经练完。
 theo: 完成！这类错误的局面都练过了。
-
-[theo-ke2010556]
-zeigt: 这防止了#将死。
-theo: 这样就阻止了将死。
-
-[theo-kc35dacaf]
-zeigt: 走#后，对方可以应#。
-theo: 对手对此有应对。
-
-[theo-kc2ce775d]
-zeigt: 现在从#到#的路线畅通了。
-theo: 这样你的棋子就有路了。
-
-[theo-kcca92957]
-zeigt: 现在从#控制了#。
-theo: 这样你又控制了一个格子。
-
-[theo-k936da40b]
-zeigt: 走#后，对手可走#且无法回吃。现在避免了在#的损失。
-theo: 按实战的走法，对手可以白吃子。现在不行了。
 
 [theo-k88826488]
 zeigt: #出动了一个棋子。
@@ -11596,6 +15841,213 @@ theo: 这样就出动了一个棋子。
 [theo-k64e90415]
 zeigt: 比较#和#。对手分别会怎么应？
 theo: 比较这两步棋。对手分别会怎样回应？
+
+[theo-ke45f1361]
+theo: 你能将死对方吗？
+
+[theo-k65812482]
+theo: 你在这里有什么机会？
+
+[theo-k868450a8]
+theo: 你怎样赢得一先？
+
+[theo-k1c4d1d34]
+theo: 你受到什么威胁？
+
+[theo-kf0a12232]
+theo: 这次交换值得吗？
+
+[theo-kf5d224c1]
+theo: 哪个棋子的位置还不好？
+
+[theo-k2d90f49b]
+theo: 哪个兵能冲过去？
+
+[theo-k0306bb0d]
+theo: 你会考虑哪些走法？
+
+[theo-k131f6105]
+theo: 乍一看不错。
+
+[theo-k445cdce3]
+theo: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[theo-ka814ea40]
+theo: 思路是对的。不过之前还得先做一件事。
+
+[theo-k4a43fe98]
+theo: 兑子也可以是开始。对方吃回之后，你能吃什么？
+
+[theo-k06c2a5cc]
+theo: 看看，你可以将军。
+
+[theo-kf7551770]
+theo: 看看，你可以吃掉一个子。
+
+[theo-kbc0d7a93]
+theo: 要我给你看答案吗？我们一步一步来。
+
+[theo-k59db4b02]
+theo: 数一数王还能逃到哪里。
+
+[theo-k00566057]
+theo: 对手的哪个棋子没有保护？
+
+[theo-kc61a364e]
+theo: 你能攻击或吃掉对手的哪些棋子？
+
+[theo-k97dd4f2c]
+theo: 你的哪个棋子正被攻击？
+
+[theo-ke4130d18]
+theo: 哪步棋会造成对手必须应对的威胁？
+
+[theo-k60c962e8]
+theo: 数一数双方在那个格子上各能吃几次。
+
+[theo-ke8269661]
+theo: 为每个棋子找最好的位置。
+
+[theo-k836cb25a]
+theo: 你的兵到底线还需要几步？
+
+[theo-k0f853c08]
+theo: 而这里本来可以将死。
+
+[theo-kfbddf1eb]
+theo: 你吃回来。
+
+[theo-k2c880fb5]
+theo: 你的兵到达底线并升变。
+
+[theo-k899ae405]
+theo: 同时你还将军。
+
+[theo-k6f3b7f4b]
+theo: 反正你的棋子本来就受到攻击。
+
+[theo-kf6794c09]
+theo: 你的棋子原本受到攻击，现在安全了。
+
+[theo-ked838231]
+theo: 如果他不吃回来，你就保住了战果。
+
+[theo-k5319223d]
+theo: 如果他吃回来呢？
+
+[theo-k349ba684]
+theo: 如果他吃掉你的棋子呢？
+
+[theo-k81302277]
+theo: 他吃回来。
+
+[theo-kc0bbc9de]
+theo: 看起来只是简单的交换，对吧？
+
+[theo-k6f478a04]
+theo: 记住：
+
+[theo-k91e310fc]
+theo: 替对手走一步，我给你看最好的应对。
+
+[theo-k1f41568a]
+theo: 我再仔细算一遍，请稍等……
+
+[theo-k6ad9e327]
+theo: 好眼力！你对局中的走法很好。这道题已删除。
+
+[theo-k22a313cd]
+theo: 我现在无法验算，请稍后再试。
+
+[theo-kb1e0e760]
+theo: 我又看了一遍：那根本不是失误。
+
+[theo-k34f2c648]
+theo: 对局已讲解
+
+[theo-k06ea90b1]
+theo: 你吃掉兵。
+
+[theo-k2b460bed]
+theo: 他吃掉你的兵。
+
+[theo-ka6641ebd]
+theo: 最终你赢得了一个兵。
+
+[theo-k2c9952cc]
+theo: 你吃掉马。
+
+[theo-kf119b9c8]
+theo: 他吃掉你的马。
+
+[theo-k303a25b2]
+theo: 最终你赢得了马。
+
+[theo-k81d5eb6c]
+theo: 你吃掉象。
+
+[theo-kf19fda40]
+theo: 他吃掉你的象。
+
+[theo-k6f2932a2]
+theo: 最终你赢得了象。
+
+[theo-k36aa4977]
+theo: 你吃掉车。
+
+[theo-k86ddb03b]
+theo: 他吃掉你的车。
+
+[theo-k85802a99]
+theo: 最终你赢得了车。
+
+[theo-k07ab1fbd]
+theo: 你吃掉后。
+
+[theo-k284b5af1]
+theo: 他吃掉你的后。
+
+[theo-k54aac42f]
+theo: 最终你赢得了后。
+
+[theo-kc432a950]
+theo: 最终你赢得的比失去的多。
+
+[theo-k4e0590e9]
+theo: 将死已被化解。
+
+[theo-kba8f546a]
+theo: 这样你什么都不会丢。
+
+[theo-kcf4cca2f]
+theo: 这样你的局面比对局中那步之后更好。
+
+[theo-k48377adb]
+theo: 每一步都先看有没有将军和将死。
+
+[theo-k57de62d3]
+theo: 先寻找没有保护和受攻击的棋子。
+
+[theo-k4b88c30d]
+theo: 对方吃回来之后，再多算一步。
+
+[theo-kd34afc46]
+theo: 每走一步之前，先想想对手的意图。
+
+[theo-k32d7debb]
+theo: 带威胁的走法不给对手时间。
+
+[theo-kcac0061f]
+theo: 交换之前，先算算最后谁更多。
+
+[theo-k0b48e64d]
+theo: 如果没有威胁，就改善作用最小的棋子。
+
+[theo-k5a8aa6d1]
+theo: 接近底线的兵非常强。
+
+[theo-ke626d512]
+theo: 走棋之前先看将军、吃子和威胁。
 
 [theo-k71c9100c]
 zeigt: 本题走法：#。
@@ -12130,6 +16582,1051 @@ fridolin: 白方保留象，并保持对 F六 的压力。
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
 fridolin: 塔塔科维尔变化：黑方解决了主要问题。C八 象经 B七 投入战斗，瞄准中心。之后黑方常用 C五 解放。
 
+[fridolin-k605877d8]
+fridolin: 白方占据中心，为后和象打开道路。
+
+[fridolin-kf59ce65b]
+fridolin: 黑方在中心对抗，同样打开后和象的道路。
+
+[fridolin-k60afdb81]
+zeigt: 马出动，立刻攻击e5。
+fridolin: 马出动，立刻攻击E五。
+
+[fridolin-kc5d43eac]
+zeigt: 马保护e5，同时出动。
+fridolin: 马保护E五，同时出动。
+
+[fridolin-k7e51d4a4]
+zeigt: 这匹马也来帮忙：它保护e4。
+fridolin: 这匹马也来帮忙：它保护E四。
+
+[fridolin-k149c162c]
+fridolin: 四匹马都出动了，开局因此得名。
+
+[fridolin-k6edcb92b]
+zeigt: 象攻击c6的马，而这匹马保护着e5。
+fridolin: 象攻击C六的马，而这匹马保护着E五。
+
+[fridolin-kedfc9c56]
+zeigt: 黑方如法炮制，攻击保护e4的c3马。
+fridolin: 黑方如法炮制，攻击保护E四的C三马。
+
+[fridolin-k4123c993]
+fridolin: 王安全了，车也更靠近中心。
+
+[fridolin-k3ee75ef8]
+fridolin: 这边的王现在也安全了。
+
+[fridolin-k33df2b0a]
+zeigt: 兵支持e4，并为c1的象打开道路。
+fridolin: 兵支持E四，并为C一的象打开道路。
+
+[fridolin-ke893bd1f]
+zeigt: 这个兵支持e5，并为c8的象让路。
+fridolin: 这个兵支持E五，并为C八的象让路。
+
+[fridolin-k637e08cc]
+zeigt: 象把f6的马牵制在后前面。
+fridolin: 象把F六的马牵制在后前面。
+
+[fridolin-k6bd2fadd]
+fridolin: 象吃掉马，白方吃回之后会有叠兵。
+
+[fridolin-kf70aa01c]
+fridolin: 白方用兵吃回，b线也因此为车打开。
+
+[fridolin-k883345f9]
+zeigt: 后让开路：马想经d8跳到e6，从那里赶走象。
+fridolin: 后让开路：马想经D八跳到E六，从那里赶走象。
+
+[fridolin-kf08e8e5a]
+zeigt: 白方打开中心，同时攻击e5。
+fridolin: 白方打开中心，同时攻击E五。
+
+[fridolin-k292b49f2]
+zeigt: 黑方在中心兑换，不必再一直保护e5。
+fridolin: 黑方在中心兑换，不必再一直保护E五。
+
+[fridolin-kf115c7d1]
+fridolin: 马夺回兵，稳稳站在中心。
+
+[fridolin-kfdc5a4ab]
+zeigt: 马把目标对准e4。
+fridolin: 马把目标对准E四。
+
+[fridolin-kf7ab65c1]
+fridolin: 白方兑马，让e兵可以马上前进。
+
+[fridolin-k98b91d45]
+fridolin: 黑方用b兵吃回，加强中心。
+
+[fridolin-ke5eded7e]
+zeigt: 兵争得空间，并攻击f6的马。
+fridolin: 兵争得空间，并攻击F六的马。
+
+[fridolin-k2bd40c4b]
+zeigt: 后把e5的兵牵制在王前面，它不能吃马。
+fridolin: 后把E五的兵牵制在王前面，它不能吃马。
+
+[fridolin-kd3bcda40]
+zeigt: 后解除牵制并保护e5，现在马必须走开。
+fridolin: 后解除牵制并保护E五，现在马必须走开。
+
+[fridolin-k1a8dca26]
+fridolin: 马避开，但仍留在中心。
+
+[fridolin-ka5e29aa1]
+zeigt: 兵攻击d5的马。
+fridolin: 兵攻击D五的马。
+
+[fridolin-kc3074dbf]
+zeigt: 象牵制c4的兵：它后面就是后。
+fridolin: 象牵制C四的兵：它后面就是后。
+
+[fridolin-k19dbfc2c]
+zeigt: 黑方不保护e5，反而攻击e4。
+fridolin: 黑方不保护E五，反而攻击E四。
+
+[fridolin-k48fd4cd3]
+zeigt: e5的兵没有保护，所以白方把它吃掉。
+fridolin: E五的兵没有保护，所以白方把它吃掉。
+
+[fridolin-kf9ae79e3]
+zeigt: 先把马赶走。马上在e4吃兵是个错误。
+fridolin: 先把马赶走。马上在E四吃兵是个错误。
+
+[fridolin-k7fbcc8e3]
+fridolin: 马退到安全的地方。
+
+[fridolin-kcaf8e72a]
+fridolin: 黑方夺回兵。
+
+[fridolin-k12ac4060]
+zeigt: 兵走到中心，为c1的象让路。
+fridolin: 兵走到中心，为C一的象让路。
+
+[fridolin-ka7d7721f]
+zeigt: 兵牢牢支持e4的马。
+fridolin: 兵牢牢支持E四的马。
+
+[fridolin-k88e391ae]
+zeigt: 象攻击e4的马，并为王车易位腾出位置。
+fridolin: 象攻击E四的马，并为王车易位腾出位置。
+
+[fridolin-kc11610b8]
+zeigt: 马把目标对准d4。
+fridolin: 马把目标对准D四。
+
+[fridolin-k3b8e6595]
+fridolin: 象出动，为王车易位腾出位置。
+
+[fridolin-k158ffb87]
+zeigt: 白方攻击d5，那是e4马的支撑。
+fridolin: 白方攻击D五，那是E四马的支撑。
+
+[fridolin-kd4a1333b]
+zeigt: 马攻击正向e4施压的象。
+fridolin: 马攻击正向E四施压的象。
+
+[fridolin-kf947a418]
+zeigt: 黑方用兵保护e5。这很牢固，但f8的象在后面有点局促。
+fridolin: 黑方用兵保护E五。这很牢固，但F八的象在后面有点局促。
+
+[fridolin-k445d5b7b]
+zeigt: 马保护e4，同时出动。
+fridolin: 马保护E四，同时出动。
+
+[fridolin-k98911749]
+zeigt: 这匹马也来帮忙：它保护e5。
+fridolin: 这匹马也来帮忙：它保护E五。
+
+[fridolin-k75c59e50]
+zeigt: 象瞄准f7，黑方最薄弱的地方。
+fridolin: 象瞄准F七，黑方最薄弱的地方。
+
+[fridolin-k04727e0d]
+zeigt: 白方弃兵，想引开e5，打开f线。
+fridolin: 白方弃兵，想引开E五，打开f线。
+
+[fridolin-kff785fc0]
+fridolin: 黑方接受弃兵，多了一个兵。
+
+[fridolin-kd45a70c1]
+zeigt: 马出动，防止后在h4将军。
+fridolin: 马出动，防止后在H四将军。
+
+[fridolin-k2834b28b]
+zeigt: 黑方保护f4上赢来的兵。
+fridolin: 黑方保护F四上赢来的兵。
+
+[fridolin-kfa7c8640]
+fridolin: 白方立刻攻击兵链，不让黑方来得及巩固。
+
+[fridolin-kd4c16101]
+zeigt: 兵攻击f3的马。
+fridolin: 兵攻击F三的马。
+
+[fridolin-k783243db]
+zeigt: 马跳入中心，攻击g4。
+fridolin: 马跳入中心，攻击G四。
+
+[fridolin-kcb8dd8a7]
+zeigt: 马保护g4，同时攻击e4。
+fridolin: 马保护G四，同时攻击E四。
+
+[fridolin-k55371d1c]
+zeigt: 马出动，立刻攻击e4。
+fridolin: 马出动，立刻攻击E四。
+
+[fridolin-k70abaeb3]
+zeigt: 兵从侧面攻击e5。
+fridolin: 兵从侧面攻击E五。
+
+[fridolin-kaad0b50f]
+zeigt: 黑方在中心对抗，并攻击e4。
+fridolin: 黑方在中心对抗，并攻击E四。
+
+[fridolin-ka734126f]
+zeigt: 白方吃兵，同时攻击f6的马。
+fridolin: 白方吃兵，同时攻击F六的马。
+
+[fridolin-k1852cfa2]
+zeigt: 黑方准备推进到d5。c8的象暂时被关在后面。
+fridolin: 黑方准备推进到D五。C八的象暂时被关在后面。
+
+[fridolin-k8793cfb4]
+fridolin: 白方在中心并排放上两个兵。
+
+[fridolin-k974decea]
+zeigt: 象把c3的马牵制在王前面，这样e4就失去了保护。
+fridolin: 象把C三的马牵制在王前面，这样E四就失去了保护。
+
+[fridolin-k7032849d]
+fridolin: 兵前进，争得空间，压缩黑方。
+
+[fridolin-k3f9346f5]
+zeigt: 黑方攻击d4，也就是白方兵链的根基。
+fridolin: 黑方攻击D四，也就是白方兵链的根基。
+
+[fridolin-k30ea1f73]
+fridolin: 白方逼问黑象：吃还是退？
+
+[fridolin-k94a5089d]
+zeigt: 白方吃回，同时支持d4。
+fridolin: 白方吃回，同时支持D四。
+
+[fridolin-k63e83bc1]
+zeigt: 马去f6会被兵吃掉，所以它走到e7。
+fridolin: 马去F六会被兵吃掉，所以它走到E七。
+
+[fridolin-k338f95f9]
+zeigt: 后攻击g7，那里已没有黑象保护。
+fridolin: 后攻击G七，那里已没有黑象保护。
+
+[fridolin-k33c0c9d0]
+zeigt: 王走到安全处，并保护g7。
+fridolin: 王走到安全处，并保护G七。
+
+[fridolin-k005c4587]
+zeigt: 黑方准备推进到d5，又不挡住c8的象。
+fridolin: 黑方准备推进到D五，又不挡住C八的象。
+
+[fridolin-k6321e7aa]
+fridolin: 黑方在中心兑换，把马引到前面来。
+
+[fridolin-kff73ae78]
+zeigt: 象走到兵的前面，攻击e4的马。
+fridolin: 象走到兵的前面，攻击E四的马。
+
+[fridolin-k96a50882]
+zeigt: 马避开，反过来攻击f5的象。
+fridolin: 马避开，反过来攻击F五的象。
+
+[fridolin-k03ca2f42]
+fridolin: 象避开，仍留在同一条斜线上。
+
+[fridolin-k12956a41]
+fridolin: 白方威胁下一步用兵把象困住。
+
+[fridolin-k24eec645]
+zeigt: 兵为象在h7准备好退路。
+fridolin: 兵为象在H七准备好退路。
+
+[fridolin-k7673992a]
+zeigt: 马出动，接下来想去e5。
+fridolin: 马出动，接下来想去E五。
+
+[fridolin-k01249a6f]
+zeigt: 马出动，看守e5。
+fridolin: 马出动，看守E五。
+
+[fridolin-kdef0ca45]
+zeigt: 兵争得空间，并攻击g6的象。
+fridolin: 兵争得空间，并攻击G六的象。
+
+[fridolin-k5700f51b]
+zeigt: 这样就要兑掉h7的强象。
+fridolin: 这样就要兑掉H七的强象。
+
+[fridolin-k4d16c074]
+fridolin: 黑方接受兑换。
+
+[fridolin-kd78f926d]
+fridolin: 后吃回，同时出动。
+
+[fridolin-k43df6e76]
+fridolin: 黑方先把中心让给白方，以后再攻击它。
+
+[fridolin-kfaf6bb34]
+zeigt: 象会放在g7，从那里瞄准整条长斜线。
+fridolin: 象会放在G七，从那里瞄准整条长斜线。
+
+[fridolin-kdd52283f]
+zeigt: 象支持d4，并为后和长易位让出道路。
+fridolin: 象支持D四，并为后和长易位让出道路。
+
+[fridolin-kbbaab2c6]
+fridolin: 象在长斜线上就位，很快就可以王车易位。
+
+[fridolin-k35f65dbd]
+zeigt: 后为长易位让路，并支持象走到h6。
+fridolin: 后为长易位让路，并支持象走到H六。
+
+[fridolin-k7d6095d3]
+zeigt: 黑方准备把兵推进到b5。
+fridolin: 黑方准备把兵推进到B五。
+
+[fridolin-ka87fdcd3]
+zeigt: 兵支持e4，又不让马跳到g4。
+fridolin: 兵支持E四，又不让马跳到G四。
+
+[fridolin-k774bfec6]
+zeigt: 黑方在后翼推进，威胁赶走c3的马。
+fridolin: 黑方在后翼推进，威胁赶走C三的马。
+
+[fridolin-k72f3af1d]
+zeigt: 象在长斜线上瞄准d4。
+fridolin: 象在长斜线上瞄准D四。
+
+[fridolin-kde28abfc]
+zeigt: 兵阻碍对方推进到e5。
+fridolin: 兵阻碍对方推进到E五。
+
+[fridolin-k0b513ec4]
+zeigt: 马出动，以后帮助兵推进到c5。
+fridolin: 马出动，以后帮助兵推进到C五。
+
+[fridolin-k8aa8e6cf]
+fridolin: 白方吃兵，把后引出来。
+
+[fridolin-k945ba799]
+fridolin: 黑方夺回兵，但后过早地暴露在外。
+
+[fridolin-k08ca552f]
+zeigt: 马出动，攻击d5的后。
+fridolin: 马出动，攻击D五的后。
+
+[fridolin-k3fea83f5]
+fridolin: 后走到边上，在那里不容易被赶走。
+
+[fridolin-k643bccf0]
+zeigt: 马出动，看守d5。
+fridolin: 马出动，看守D五。
+
+[fridolin-ka985a772]
+zeigt: 这匹马也盯着中心，尤其是e5。
+fridolin: 这匹马也盯着中心，尤其是E五。
+
+[fridolin-k11a42906]
+fridolin: 象先出来，免得被e兵挡住去路。
+
+[fridolin-k5d687a87]
+zeigt: 马攻击e4，引诱白兵前进。
+fridolin: 马攻击E四，引诱白兵前进。
+
+[fridolin-k78d3018f]
+zeigt: 兵攻击e5。
+fridolin: 兵攻击E五。
+
+[fridolin-ke9c5cb05]
+zeigt: 象把f3的马牵制在后前面。
+fridolin: 象把F三的马牵制在后前面。
+
+[fridolin-k8d2c4c98]
+fridolin: 象解除牵制，并为王车易位腾出位置。
+
+[fridolin-k4f2ac885]
+zeigt: 兵牢牢支持d5的马。
+fridolin: 兵牢牢支持D五的马。
+
+[fridolin-kadff4573]
+zeigt: 兵争得空间，并攻击d5的马。
+fridolin: 兵争得空间，并攻击D五的马。
+
+[fridolin-k69e10e46]
+zeigt: 马避开，并攻击c4。
+fridolin: 马避开，并攻击C四。
+
+[fridolin-k6ab3b8c0]
+fridolin: 黑方先出马，暂时不表明计划。
+
+[fridolin-k97a469d5]
+zeigt: 象会放在b7，从那里瞄准整条长斜线。
+fridolin: 象会放在B七，从那里瞄准整条长斜线。
+
+[fridolin-ke49223f2]
+zeigt: 象瞄准e4。
+fridolin: 象瞄准E四。
+
+[fridolin-kea13fa05]
+zeigt: 象保护e4，并为王车易位腾出位置。
+fridolin: 象保护E四，并为王车易位腾出位置。
+
+[fridolin-k34b0fa06]
+zeigt: 兵为f8的象让出道路。
+fridolin: 兵为F八的象让出道路。
+
+[fridolin-k524d5009]
+zeigt: 兵从侧面攻击d4。
+fridolin: 兵从侧面攻击D四。
+
+[fridolin-k6ea9115d]
+zeigt: 兵牢牢支持d4。如果那里被吃，就用兵吃回。
+fridolin: 兵牢牢支持D四。如果那里被吃，就用兵吃回。
+
+[fridolin-k70a3d80e]
+fridolin: 白方占据中心，这个兵立刻就有后保护。
+
+[fridolin-k809c7f82]
+zeigt: 马出动，不让白方马上走e4。
+fridolin: 马出动，不让白方马上走E四。
+
+[fridolin-k950aabd3]
+zeigt: 白方争得空间，并控制d5。
+fridolin: 白方争得空间，并控制D五。
+
+[fridolin-k9d906429]
+zeigt: 马出动，为e4做准备。
+fridolin: 马出动，为E四做准备。
+
+[fridolin-k6fc21f89]
+zeigt: 象把c3的马牵制在王前面，这样兵还不能走到e4。
+fridolin: 象把C三的马牵制在王前面，这样兵还不能走到E四。
+
+[fridolin-kb7a3e91c]
+zeigt: 后保护c3。兑换后由后吃回，不会出现叠兵。
+fridolin: 后保护C三。兑换后由后吃回，不会出现叠兵。
+
+[fridolin-k29366f3a]
+fridolin: 象在被赶走之前吃掉马。
+
+[fridolin-k2937ccb1]
+fridolin: 后吃回。白方现在有双象，对方是一象一马。
+
+[fridolin-k1d851121]
+zeigt: 黑方在中心对抗，并攻击c4。
+fridolin: 黑方在中心对抗，并攻击C四。
+
+[fridolin-k522d4505]
+fridolin: 黑方吃兵，把后引到前面来。
+
+[fridolin-kba0256ab]
+fridolin: 后夺回兵。
+
+[fridolin-k0d4ab7b9]
+zeigt: 这个象也要走上长斜线，去g2。
+fridolin: 这个象也要走上长斜线，去G二。
+
+[fridolin-kbf22a72f]
+zeigt: 象攻击c4，干扰白方布阵。
+fridolin: 象攻击C四，干扰白方布阵。
+
+[fridolin-ked610a5c]
+zeigt: 兵支持c4。
+fridolin: 兵支持C四。
+
+[fridolin-k1d47ac49]
+fridolin: 将军把白象引到较差的格子。
+
+[fridolin-k33ddae6f]
+fridolin: 象挡在中间，并提出兑换。
+
+[fridolin-kff67172a]
+zeigt: 象退回，而白象在d2挡住了自己的子。
+fridolin: 象退回，而白象在D二挡住了自己的子。
+
+[fridolin-kca91e049]
+zeigt: 黑方准备把兵推进到d5。
+fridolin: 黑方准备把兵推进到D五。
+
+[fridolin-kfbff54c6]
+zeigt: 象找到更好的位置，把d2让给马。
+fridolin: 象找到更好的位置，把D二让给马。
+
+[fridolin-kb543f3e7]
+zeigt: 象会放在g2，从那里瞄准整条长斜线。
+fridolin: 象会放在G二，从那里瞄准整条长斜线。
+
+[fridolin-k292aa0f8]
+zeigt: 象瞄准d5。
+fridolin: 象瞄准D五。
+
+[fridolin-kd0324b2a]
+fridolin: 黑方吃兵，同时也为白象打开了斜线。
+
+[fridolin-k5ce412f3]
+zeigt: 后攻击c4，想夺回兵。
+fridolin: 后攻击C四，想夺回兵。
+
+[fridolin-kcb62c6ae]
+zeigt: 兵争得空间，并攻击c4的后。
+fridolin: 兵争得空间，并攻击C四的后。
+
+[fridolin-kb2db92ef]
+fridolin: 后避开，仍留在c线。
+
+[fridolin-kcc50f227]
+fridolin: 象在长斜线上与白象对峙。
+
+[fridolin-kbebe9cda]
+fridolin: 白方建立起宽阔的兵中心。
+
+[fridolin-kfc29c946]
+zeigt: 马保护d4，同时出动。
+fridolin: 马保护D四，同时出动。
+
+[fridolin-kb6f1dd5c]
+zeigt: 黑方在中心对抗，并攻击d4。
+fridolin: 黑方在中心对抗，并攻击D四。
+
+[fridolin-kcbf412a9]
+zeigt: 马加大对d4的压力。
+fridolin: 马加大对D四的压力。
+
+[fridolin-k0b5fb621]
+zeigt: 兵争得空间，并攻击c6的马。
+fridolin: 兵争得空间，并攻击C六的马。
+
+[fridolin-k56637b3f]
+fridolin: 马避开，转向王翼，黑方想在那里进攻。
+
+[fridolin-kd2e68bb0]
+fridolin: 白方兑换，把马引到中心。
+
+[fridolin-k7149a763]
+fridolin: 马不退，而是直接兑换。
+
+[fridolin-k85e27b0c]
+zeigt: 马在e2保护d4。如果象来到g4，f兵会把它赶走。
+fridolin: 马在E二保护D四。如果象来到G四，f兵会把它赶走。
+
+[fridolin-ke168a5de]
+zeigt: 象进一步加强d4。
+fridolin: 象进一步加强D四。
+
+[fridolin-k1ca486aa]
+fridolin: 兵从旁边挺进，压缩黑方。
+
+[fridolin-k331ace64]
+zeigt: 兵从侧面攻击d5。
+fridolin: 兵从侧面攻击D五。
+
+[fridolin-k39368e25]
+zeigt: 马保护d5，同时出动。
+fridolin: 马保护D五，同时出动。
+
+[fridolin-kba82b8e3]
+fridolin: 黑方兑换，打开e线。
+
+[fridolin-k7d4fe1b3]
+fridolin: 兵吃回，保持空间优势。
+
+[fridolin-k0fedb9b2]
+zeigt: 马出动，为e5做准备。
+fridolin: 马出动，为E五做准备。
+
+[fridolin-k690d9e8c]
+zeigt: 车走到e线，攻击e4。
+fridolin: 车走到e线，攻击E四。
+
+[fridolin-k46c29d81]
+fridolin: 黑方弃兵，为的是在后翼打开线路。
+
+[fridolin-kbbf296b4]
+fridolin: 白方接受弃兵，多了一个兵。
+
+[fridolin-kd4e9f477]
+fridolin: 黑方紧接着再提兑换，想打开a线。
+
+[fridolin-k73682aa9]
+fridolin: 白方把第二个兵也吃掉。
+
+[fridolin-k0cbbbb44]
+fridolin: 象夺回一个兵，并站在一条长斜线上。
+
+[fridolin-k397c3f6a]
+fridolin: 兵占据中心，即使接下来要兑象。
+
+[fridolin-kf98a6c3f]
+fridolin: 兑换后白王必须吃回，不能再易位。
+
+[fridolin-ke0cabca9]
+zeigt: 王吃回，以后经g2走到安全处。
+fridolin: 王吃回，以后经G二走到安全处。
+
+[fridolin-ke0ffbace]
+zeigt: 黑方在中心对抗，不让白方再走e4。
+fridolin: 黑方在中心对抗，不让白方再走E四。
+
+[fridolin-k85516224]
+zeigt: 兵支持d4，并为f1的象打开道路。
+fridolin: 兵支持D四，并为F一的象打开道路。
+
+[fridolin-k2ab44de9]
+zeigt: 这个兵支持d5，并为f8的象让路。
+fridolin: 这个兵支持D五，并为F八的象让路。
+
+[fridolin-k315eee91]
+zeigt: 这匹马支持兵推进到e4。
+fridolin: 这匹马支持兵推进到E四。
+
+[fridolin-kfd21dd00]
+zeigt: 这样就要兑掉f4的强象。
+fridolin: 这样就要兑掉F四的强象。
+
+[fridolin-k273d56ac]
+fridolin: 象避开。如果黑方吃它，h线就会为白方打开。
+
+[fridolin-k6f3f97c2]
+zeigt: 象瞄准h7，就在黑王旁边。
+fridolin: 象瞄准H七，就在黑王旁边。
+
+[fridolin-k9ba20b7d]
+zeigt: 黑方还没布好阵，象就攻击f6的马。
+fridolin: 黑方还没布好阵，象就攻击F六的马。
+
+[fridolin-k50b951b9]
+zeigt: 马避开，反过来攻击g5的象。
+fridolin: 马避开，反过来攻击G五的象。
+
+[fridolin-k16ca4ca0]
+fridolin: 象避开，仍然保持活跃。
+
+[fridolin-kdc42862b]
+zeigt: 兵攻击e4的马。
+fridolin: 兵攻击E四的马。
+
+[fridolin-k45bf2107]
+fridolin: 将军为黑方赢得时间来安置马。
+
+[fridolin-k2a38d4a3]
+zeigt: 兵挡在中间，并支持d4。
+fridolin: 兵挡在中间，并支持D四。
+
+[fridolin-k598de00d]
+zeigt: 兵支持d5，又不挡住c8的象。
+fridolin: 兵支持D五，又不挡住C八的象。
+
+[fridolin-ke30485de]
+zeigt: 马加大对d5的压力。
+fridolin: 马加大对D五的压力。
+
+[fridolin-k93a86ff6]
+zeigt: 黑方吃兵，想用b5保住它。
+fridolin: 黑方吃兵，想用B五保住它。
+
+[fridolin-k77e9794e]
+zeigt: 兵不让黑方用b5保护c4的兵。
+fridolin: 兵不让黑方用B五保护C四的兵。
+
+[fridolin-ke18adfa4]
+zeigt: 白方为象打开通向c4兵的道路。
+fridolin: 白方为象打开通向C四兵的道路。
+
+[fridolin-k54d3399c]
+fridolin: 象夺回兵。
+
+[fridolin-k605518f1]
+fridolin: 黑方吃兵，代价是把中心让给白方。
+
+[fridolin-k8d111025]
+fridolin: 黑方不保护，自己也送出一个兵。
+
+[fridolin-kdf3ab7f0]
+fridolin: 兵深入推进，妨碍白方出子。
+
+[fridolin-k4b905dcf]
+zeigt: 马出动，立刻攻击d4。
+fridolin: 马出动，立刻攻击D四。
+
+[fridolin-k29430781]
+zeigt: 马保护d4，同时攻击e5。
+fridolin: 马保护D四，同时攻击E五。
+
+[fridolin-k65bfe2bb]
+zeigt: 象出动，攻击c4。
+fridolin: 象出动，攻击C四。
+
+[fridolin-k06764e4a]
+zeigt: 马出动，看守e4。
+fridolin: 马出动，看守E四。
+
+[fridolin-kb315626b]
+zeigt: f兵控制e4，为王翼的行动腾出空间。
+fridolin: f兵控制E四，为王翼的行动腾出空间。
+
+[fridolin-k6c074b90]
+zeigt: 这个象也要走上长斜线，去g7。
+fridolin: 这个象也要走上长斜线，去G七。
+
+[fridolin-k734b2872]
+fridolin: 这个象现在也在长斜线上，瞄准中心。
+
+[fridolin-kf4cb2872]
+zeigt: 黑方准备把兵推进到e5。
+fridolin: 黑方准备把兵推进到E五。
+
+[fridolin-k89012810]
+zeigt: 马在这里牢牢控制d5。
+fridolin: 马在这里牢牢控制D五。
+
+[fridolin-k9a0ccd14]
+zeigt: 后帮助推进到e5，还可以转到王翼。
+fridolin: 后帮助推进到E五，还可以转到王翼。
+
+[fridolin-kefba8232]
+zeigt: 马出动，以后帮助兵推进到e5。
+fridolin: 马出动，以后帮助兵推进到E五。
+
+[fridolin-kefc17f2f]
+fridolin: 这边的象也为王车易位腾出位置。
+
+[fridolin-kdbe6df52]
+zeigt: 兵看守d5，并为后打开通向c7的路。
+fridolin: 兵看守D五，并为后打开通向C七的路。
+
+[fridolin-k9a6c976f]
+zeigt: 兵攻击c6的马。
+fridolin: 兵攻击C六的马。
+
+[fridolin-kc984e908]
+zeigt: 马加大对e4的压力。
+fridolin: 马加大对E四的压力。
+
+[fridolin-k68a0eaad]
+zeigt: 马避开。黑方很快会用c5攻击白方兵链。
+fridolin: 马避开。黑方很快会用C五攻击白方兵链。
+
+[fridolin-k2e58ff81]
+fridolin: 黑方封闭中心，在那里稳住空间。
+
+[fridolin-ke23ac6bf]
+zeigt: 兵支持d5，并为f1的象打开道路。
+fridolin: 兵支持D五，并为F一的象打开道路。
+
+[fridolin-kb384cacc]
+fridolin: 黑方弃兵换取快速威胁。走得准确，白方占优。
+
+[fridolin-kb1992f6a]
+zeigt: 后再一次攻击e5。
+fridolin: 后再一次攻击E五。
+
+[fridolin-k2b2d7a34]
+zeigt: 后从中心保护e5。
+fridolin: 后从中心保护E五。
+
+[fridolin-kf2d8b35a]
+fridolin: 黑方彻底放弃这个兵，为子力打开线路。
+
+[fridolin-k535cf5b8]
+zeigt: 马吃回，并攻击d5的后。
+fridolin: 马吃回，并攻击D五的后。
+
+[fridolin-kc110fb06]
+fridolin: 白方先出马，兵的走法先不决定。
+
+[fridolin-kbbdf1af1]
+fridolin: 黑方也先等一等，跳出马。
+
+[fridolin-kdab1392b]
+zeigt: 白方准备把兵推进到e4。
+fridolin: 白方准备把兵推进到E四。
+
+[fridolin-k4dab776a]
+fridolin: 白王已经安全，白方现在占据中心。
+
+[fridolin-ka88cb9c7]
+fridolin: 黑方在中心同样对抗。
+
+[fridolin-kedf3c47a]
+fridolin: 黑方在中心占据空间。
+
+[fridolin-k4af455bc]
+zeigt: 兵支持d5。
+fridolin: 兵支持D五。
+
+[fridolin-kbe1c31b6]
+zeigt: 这个象也要走上长斜线，去b2。
+fridolin: 这个象也要走上长斜线，去B二。
+
+[fridolin-k57e5bb5d]
+fridolin: 黑方在后翼争得空间。
+
+[fridolin-k6d3bb555]
+zeigt: 马出动，看守d4。
+fridolin: 马出动，看守D四。
+
+[fridolin-k9157512b]
+zeigt: 兵不让对方的子进入d4。
+fridolin: 兵不让对方的子进入D四。
+
+[fridolin-k74130e58]
+fridolin: 黑方在中心并排放上两个兵。
+
+[fridolin-k41807ccb]
+zeigt: 白方在中心反击，攻击d5。
+fridolin: 白方在中心反击，攻击D五。
+
+[fridolin-k991e8936]
+zeigt: 兵控制d4，但不急着占据中心。
+fridolin: 兵控制D四，但不急着占据中心。
+
+[fridolin-k897c1d09]
+zeigt: 应着是对称的：这个兵控制d5。
+fridolin: 应着是对称的：这个兵控制D五。
+
+[fridolin-k7f4c5f49]
+zeigt: 这匹马也盯着中心，尤其是d5。
+fridolin: 这匹马也盯着中心，尤其是D五。
+
+[fridolin-k28b9bdb2]
+fridolin: 王一安全，白方就打开中心。
+
+[fridolin-k7a095500]
+fridolin: 黑方用c兵换掉一个中心兵。
+
+[fridolin-k8c1b05ce]
+fridolin: 白方在中心占据空间。
+
+[fridolin-k933269d9]
+zeigt: 兵控制d5，但不急着占据中心。
+fridolin: 兵控制D五，但不急着占据中心。
+
+[fridolin-k7ed06883]
+zeigt: 马走到e2，让f兵保持灵活。
+fridolin: 马走到E二，让f兵保持灵活。
+
+[fridolin-kf5c925ff]
+zeigt: 马出动，为d5做准备。
+fridolin: 马出动，为D五做准备。
+
+[fridolin-k4a78792c]
+fridolin: 白方用c兵换掉一个中心兵。
+
+[fridolin-k8260cc7c]
+zeigt: 象攻击d5的马。
+fridolin: 象攻击D五的马。
+
+[fridolin-k3ed903d4]
+zeigt: 兵为c1的象让出道路。
+fridolin: 兵为C一的象让出道路。
+
+[fridolin-k6a499b64]
+zeigt: 应着是对称的：这个兵控制d4。
+fridolin: 应着是对称的：这个兵控制D四。
+
+[fridolin-k650d1ca4]
+zeigt: 这匹马也盯着中心，尤其是d4。
+fridolin: 这匹马也盯着中心，尤其是D四。
+
+[fridolin-k92011075]
+zeigt: 马在这里牢牢控制d4。
+fridolin: 马在这里牢牢控制D四。
+
+[fridolin-ke760cb9b]
+fridolin: 现在四匹马都在它们自然的位置上。
+
+[fridolin-k023bf58a]
+zeigt: 这个兵也为象让路，是c8的那个象。
+fridolin: 这个兵也为象让路，是C八的那个象。
+
+[fridolin-k8eb9529a]
+zeigt: 白方准备把兵推进到b4。
+fridolin: 白方准备把兵推进到B四。
+
+[fridolin-k0b94514c]
+zeigt: 车帮助兵推进到b4。
+fridolin: 车帮助兵推进到B四。
+
+[fridolin-kb216323c]
+zeigt: 这个车也来帮忙，帮助兵推进到b5。
+fridolin: 这个车也来帮忙，帮助兵推进到B五。
+
+[fridolin-k58690d47]
+zeigt: 同样，这个兵也不让对方的子进入d5。
+fridolin: 同样，这个兵也不让对方的子进入D五。
+
+[fridolin-k8ee118b1]
+zeigt: 马走到e2，不挡g2象的视线。
+fridolin: 马走到E二，不挡G二象的视线。
+
+[fridolin-k79d1e048]
+zeigt: 这匹马也走到e7，让g7的象视线畅通。
+fridolin: 这匹马也走到E七，让G七的象视线畅通。
+
+[fridolin-kbe47f2b7]
+zeigt: 兵为f1的象打开道路，象现在保护c4。
+fridolin: 兵为F一的象打开道路，象现在保护C四。
+
+[fridolin-k9762717e]
+zeigt: 兵支持d5，并为f8的象打开道路。
+fridolin: 兵支持D五，并为F八的象打开道路。
+
+[fridolin-k540e1a32]
+zeigt: 象会放在b2，从那里瞄准整条长斜线。
+fridolin: 象会放在B二，从那里瞄准整条长斜线。
+
+[fridolin-ka1bb1d97]
+zeigt: 这匹马也盯着中心，尤其是e4。
+fridolin: 这匹马也盯着中心，尤其是E四。
+
+[fridolin-k330f5dbb]
+zeigt: 白方平静地开局，象会放在g2。
+fridolin: 白方平静地开局，象会放在G二。
+
+[fridolin-kb7099361]
+zeigt: 兵阻碍对方推进到e4。
+fridolin: 兵阻碍对方推进到E四。
+
+[fridolin-k24778520]
+zeigt: 白方平静地开局，象会放在b2。
+fridolin: 白方平静地开局，象会放在B二。
+
+[fridolin-k79947c49]
+zeigt: 象从远处攻击e5。
+fridolin: 象从远处攻击E五。
+
+[fridolin-ka9365cff]
+zeigt: 兵为f1的象让出道路。
+fridolin: 兵为F一的象让出道路。
+
+[fridolin-k89752b5a]
+zeigt: 象保护e5，并为王车易位腾出位置。
+fridolin: 象保护E五，并为王车易位腾出位置。
+
+[fridolin-k53d896bc]
+fridolin: 将军迫使白方移动王前的兵。
+
+[fridolin-kd16c7119]
+fridolin: 兵挡住将军，并攻击后。
+
+[fridolin-kd7b8d85f]
+zeigt: 后退回，并保护e5。
+fridolin: 后退回，并保护E五。
+
+[fridolin-kdcc79a17]
+zeigt: 象瞄准e5。
+fridolin: 象瞄准E五。
+
+[fridolin-k5f2e4c44]
+zeigt: f兵控制e5，为王翼的行动腾出空间。
+fridolin: f兵控制E五，为王翼的行动腾出空间。
+
+[fridolin-kbf98cee2]
+fridolin: 黑方弃兵，想快速进攻。
+
+[fridolin-k05132e4e]
+zeigt: 黑方攻击e5，想为双象打开线路。
+fridolin: 黑方攻击E五，想为双象打开线路。
+
+[fridolin-k8814b34e]
+fridolin: 象吃回，瞄准白方王翼。
+
+[fridolin-k5dc8805c]
+zeigt: 黑方进攻，想赶走f3的马。
+fridolin: 黑方进攻，想赶走F三的马。
+
+[fridolin-k52d66601]
+zeigt: 白方先出马，它看守d5和e4。
+fridolin: 白方先出马，它看守D五和E四。
+
+[fridolin-kc632652c]
+zeigt: 兵争得空间，并攻击c3的马。
+fridolin: 兵争得空间，并攻击C三的马。
+
+[fridolin-k775de90e]
+zeigt: 马避开，想经g3去王翼。
+fridolin: 马避开，想经G三去王翼。
+
+[fridolin-kc776a2c5]
+zeigt: 兵支持d4，并为f8的象打开道路。
+fridolin: 兵支持D四，并为F八的象打开道路。
+
+[fridolin-kce01bb5c]
+zeigt: 马为f1的象让出道路。
+fridolin: 马为F一的象让出道路。
+
+[fridolin-k9b753628]
+zeigt: 象出动，看守c4。
+fridolin: 象出动，看守C四。
+
+[fridolin-kf6f7f6a5]
+zeigt: 白方在后翼争得空间，并为象腾出b2。
+fridolin: 白方在后翼争得空间，并为象腾出B二。
+
+[fridolin-k780d7626]
+zeigt: 黑方在中心对抗，并攻击b4。
+fridolin: 黑方在中心对抗，并攻击B四。
+
+[fridolin-k180672c0]
+zeigt: 黑方交换：象吃b4，白方得到e5。
+fridolin: 黑方交换：象吃B四，白方得到E五。
+
+[fridolin-k8f3be8c6]
+fridolin: 象吃掉一个中心兵，它比边上的兵更有价值。
+
+[fridolin-k3cb2f2c7]
+fridolin: 白方出人意料地在王翼挺进，但这削弱了自己的王。
+
+[fridolin-k9ac60bed]
+zeigt: 黑方在中心对抗，并攻击g4。
+fridolin: 黑方在中心对抗，并攻击G四。
+
+[fridolin-k811532d8]
+zeigt: 这个兵也在保护：它支持g4。
+fridolin: 这个兵也在保护：它支持G四。
+
+[fridolin-k38319393]
+zeigt: 马保护d5，又不挡住f兵。
+fridolin: 马保护D五，又不挡住f兵。
+
+[fridolin-k361dc906]
+fridolin: 按顺序看这些着法。每一步我都会告诉你它的用处。
+
+[fridolin-k6ea0c032]
+fridolin: 现在由你来走。我会指出棋子和目标格。
+
+[fridolin-k1e436cc9]
+fridolin: 完成了！你知道下一步吗？继续走吧。
+
+[fridolin-k4ee9de52]
+fridolin: 这次没有走错，也没用提示。整段都走对了。
+
+[fridolin-ka5f79191]
+fridolin: 借助提示完成了。现在试着独立走完这一段。
+
+[fridolin-kf1fce4fa]
+fridolin: 已经看完了，接下来自己试试。
+
+[fridolin-k493a005b]
+fridolin: 在帮助下完成，这也是进步。
+
+[fridolin-kba17ae99]
+fridolin: 独立完成了，我们过一段时间再复习。
+
+[fridolin-ka0fc8d44]
+fridolin: 在帮助下完成。请再试一次，独立走完这段棋。你的学习进度会保留。
+
 [fridolin-k887e409a]
 zeigt: 看看第一步：点按 ›（下一步）。
 fridolin: 看第一步棋。点一下箭头。
@@ -12274,20 +17771,35 @@ fridolin: 兵冲过去了。
 [fridolin-kc84ce964]
 fridolin: 步数太多。
 
-[fridolin-kd6747d5b]
-fridolin: 解出！厉害。
+[fridolin-k9832e1ea]
+fridolin: 正确。这一次我竟挑不出毛病。
 
-[fridolin-k105cda53]
-fridolin: 这就是答案。
+[fridolin-kbd4df110]
+fridolin: 正确，虽然绕了点路。
 
-[fridolin-k5c3b9cd9]
-fridolin: 提示后解出
+[fridolin-k1d27ca8d]
+fridolin: 解出了。其中有我一份功劳。
 
-[fridolin-k749d7993]
-fridolin: 提示棋子后解出
+[fridolin-k292ef4db]
+fridolin: 遗憾。答案本该是这个。
 
-[fridolin-ke52ca9ed]
-fridolin: 自行纠正
+[fridolin-k20b5918e]
+fridolin: 棋盘现在重新显示可走的格子。
+
+[fridolin-k77347faf]
+fridolin: 先自己看：从现在起，圆点会晚一点出现。
+
+[fridolin-kf1626034]
+fridolin: 这些格子已经很熟了。从现在起我不再显示圆点。
+
+[fridolin-kbd8b630a]
+fridolin: 从现在起，只有问我时我才给提示。
+
+[fridolin-k45bb34fc]
+fridolin: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[fridolin-k99dcd866]
+fridolin: 一下子太多了。我们先练少一步的题。
 
 [fridolin-kd830d46b]
 fridolin: 车
@@ -12650,6 +18162,252 @@ fridolin: 你的王在B四、E四、E一、B一组成的正方形内。兵向前
 [fridolin-k1c1feaf0]
 fridolin: 注意：注意轮到谁走，以及兵能不能走两格。
 
+[fridolin-kccefaf54]
+fridolin: 你有好几种吃子方法。先在心里决定：哪一种好？
+
+[fridolin-kf82f2388]
+fridolin: 选得好。比赛中摸到的棋子必须走，所以先想好再伸手。
+
+[fridolin-k61cbef9b]
+fridolin: 凡规则都有例外。如果只是想摆正棋子，请先说明。你走什么？
+
+[fridolin-k7fa7a067]
+fridolin: 对手刚走了一步。现在有什么威胁？阻止它。
+
+[fridolin-kd80aed74]
+fridolin: 你看出了对手的打算。现在行不通了。
+
+[fridolin-k72c61041]
+fridolin: 凡规则都有例外。有时只是看起来像进攻，因为那个棋子被牵制了。你走什么？
+
+[fridolin-k20ed4b11]
+fridolin: 对方有一个棋子没有保护。找到它，吃掉它。
+
+[fridolin-ke02de94a]
+fridolin: 这个棋子没有保护。你白白赢得了它。
+
+[fridolin-k38532dd2]
+fridolin: 凡规则都有例外。没有保护的棋子不一定有危险。你走什么？
+
+[fridolin-k006fea51]
+fridolin: 把一个兵走到中心，或让它攻击中心的一个格子。
+
+[fridolin-k79597fc2]
+fridolin: 你的兵对中心施加压力。棋子从中心去哪一边都最快。
+
+[fridolin-k6c336d45]
+fridolin: 凡规则都有例外。远处的棋子也能对中心施压。你走什么？
+
+[fridolin-k3b400e88]
+fridolin: 出动一个马或象，但不要放在边线。
+
+[fridolin-k5b3ef01b]
+fridolin: 又一个棋子投入战斗。多个棋子一起进攻更容易。
+
+[fridolin-ke9a37908]
+fridolin: 凡规则都有例外。如果能马上得利，就去做。你走什么？
+
+[fridolin-k8ffa3807]
+fridolin: 已经出动的棋子先别动。再出一个新的马或象，但不要放在边线。
+
+[fridolin-k66bf17e9]
+fridolin: 又多了一个出动的棋子。同一个棋子走两次会浪费时间。
+
+[fridolin-k3becbf3d]
+fridolin: 凡规则都有例外。如果棋子受到攻击，可以再走一次。你走什么？
+
+[fridolin-k91da5b0a]
+fridolin: 你的后受到攻击。把它走到不会马上又被别的棋子追赶的地方。
+
+[fridolin-kb8373697]
+fridolin: 在这里，别的棋子不能马上再攻击你的后。你没有浪费时间。
+
+[fridolin-ka1f0d3df]
+fridolin: 凡规则都有例外。在斯堪的纳维亚防御中，后很早就吃回。这没有问题。你走什么？
+
+[fridolin-k8b9356ba]
+fridolin: 凡规则都有例外。先看看你要易位的一侧是否已经受到攻击。你走什么？
+
+[fridolin-k64ff8a4c]
+zeigt: 把一个马放到中心，或让它攻击d4、e4、d5、e5中的两个格子。
+fridolin: 把一个马放到中心，或让它攻击D四、E四、D五、E五中的两个格子。
+
+[fridolin-k9199a138]
+fridolin: 你的马在这里控制中心。在边线，它能走的格子最多只有一半。
+
+[fridolin-kbdf0fd81]
+fridolin: 凡规则都有例外。马在边线上如果有威胁，就是好位置。你走什么？
+
+[fridolin-ke4ac4b99]
+fridolin: 棋盘上只剩很少棋子。把你的王走向中心。
+
+[fridolin-kfa5ccff1]
+fridolin: 残局中，王是强子。在中心，它去哪里都快。
+
+[fridolin-k06d9ff9c]
+fridolin: 凡规则都有例外。棋盘上还有后或车时，要小心被将死。你走什么？
+
+[fridolin-k13306ae1]
+fridolin: 在边线，王的逃跑格更少。这里一个也没有了。
+
+[fridolin-kcc7e9cd1]
+fridolin: 凡规则都有例外。走最后一步前注意逼和。将死一定要有将军。你走什么？
+
+[fridolin-ka1e4f879]
+fridolin: 对手必须应将。所以先看所有将军很值得。
+
+[fridolin-k486ebbd8]
+fridolin: 凡规则都有例外。有时一步很安静的棋也能赢。你走什么？
+
+[fridolin-k5f1eb8de]
+fridolin: 你算到了最后一次吃子。那时才知道谁占了便宜。
+
+[fridolin-k7ce50825]
+fridolin: 凡规则都有例外。一步中间着可能改变整个计算。你走什么？
+
+[fridolin-kcdc58083]
+fridolin: 凡规则都有例外。如果你的象正有威胁，可以先走象。你走什么？
+
+[fridolin-ka4c80c69]
+fridolin: 现在不要动兵。出动一个马或象。
+
+[fridolin-k4b392845]
+fridolin: 凡规则都有例外。在有些开局中，早走兵是计划的一部分。你走什么？
+
+[fridolin-k03aab2d7]
+fridolin: 给底线上的一个棋子换个更好的位置。王前的三个兵不要动。
+
+[fridolin-kf0734648]
+fridolin: 凡规则都有例外。有时需要走一步小兵，为王留出逃生格。你走什么？
+
+[fridolin-ka4d5f0f4]
+fridolin: 凡规则都有例外。如果对手有威胁，先处理威胁。你走什么？
+
+[fridolin-k8ea17329]
+fridolin: 凡规则都有例外。只有对方兵的线对车也很好。你走什么？
+
+[fridolin-k0f3ad540]
+fridolin: 你的子力占优。用一个棋子换掉对方等值的棋子。
+
+[fridolin-k010d7c61]
+fridolin: 你的优势还在，而对手用来进攻的棋子更少了。
+
+[fridolin-kbe35ab0e]
+fridolin: 凡规则都有例外。不要兑换进入只能和棋的残局。你走什么？
+
+[fridolin-k10b36414]
+fridolin: 凡规则都有例外。如果马被牵制，它就没有真正保护那个兵。你走什么？
+
+[fridolin-k5630f32b]
+fridolin: 你有一个通路兵。把它向前推进。
+
+[fridolin-k1fbe3798]
+fridolin: 每走一步，兵就离升变更近。对手必须应付它。
+
+[fridolin-kb3e01645]
+fridolin: 凡规则都有例外。先数一数对手是否更快。你走什么？
+
+[fridolin-k1b44686d]
+fridolin: 你的王现在在兵的正方形里。兵往前跑，你也来得及追上。
+
+[fridolin-k0408b1a0]
+fridolin: 凡规则都有例外。注意轮到谁走，以及兵能不能走两格。你走什么？
+
+[fridolin-k367dc3d9]
+fridolin: 没错。这里例外比规则更好。
+
+[fridolin-ke6cdf87d]
+fridolin: 先看一个例子。 先在心里决定：出哪个轻子，而且不走到边线？
+
+[fridolin-kfb4a7458]
+zeigt: 先看一个例子。 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
+fridolin: 先看一个例子。 白马正在攻击E五。保护这个兵或攻击E四，同时不要削弱你的王。
+
+[fridolin-k299d51e3]
+zeigt: 先看一个例子。 你的后攻击e5、f7和h7。哪个兵没有保护？
+fridolin: 先看一个例子。 你的后攻击E五、F七和H七。哪个兵没有保护？
+
+[fridolin-kc1ee8d28]
+zeigt: 先看一个例子。 用你自己的兵攻击d5的兵。
+fridolin: 先看一个例子。 用你自己的兵攻击D五的兵。
+
+[fridolin-k5d1892f0]
+fridolin: 先看一个例子。 再出一个轻子，朝中心方向。
+
+[fridolin-k39a3d03d]
+zeigt: 先看一个例子。 你的马在f3已经很好。朝中心方向出另一个轻子。
+fridolin: 先看一个例子。 你的马在F三已经很好。朝中心方向出另一个轻子。
+
+[fridolin-kc8d85950]
+zeigt: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
+fridolin: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连D四、马F三和象都打不到？
+
+[fridolin-k142b5d67]
+fridolin: 先看一个例子。 哪步棋能让你的王安全？
+
+[fridolin-k7e64ec76]
+zeigt: 先看一个例子。 走一个马，让它控制d4、e4、d5、e5中的两个格子。
+fridolin: 先看一个例子。 走一个马，让它控制D四、E四、D五、E五中的两个格子。
+
+[fridolin-k503669d6]
+fridolin: 先看一个例子。 棋子所剩无几。让你的王向前走。
+
+[fridolin-k62bd8e6d]
+fridolin: 先看一个例子。 王在边线上。一步将死它。
+
+[fridolin-kc7961f5a]
+fridolin: 先看一个例子。 先看所有的将军。哪一个能将死？
+
+[fridolin-k0d1fc982]
+zeigt: 先看一个例子。 白方在d5吃了兵。马上把兵吃回来。
+fridolin: 先看一个例子。 白方在D五吃了兵。马上把兵吃回来。
+
+[fridolin-k53787a25]
+fridolin: 先看一个例子。 出哪个马，而且不走到边线？
+
+[fridolin-k5f71988a]
+fridolin: 先看一个例子。 你的兵已在中心。现在出一个马或象。
+
+[fridolin-k909a1997]
+zeigt: 先看一个例子。 出一个子。f2、g2和h2的兵保持不动。
+fridolin: 先看一个例子。 出一个子。F二、G二和H二的兵保持不动。
+
+[fridolin-k1601c0ba]
+fridolin: 先看一个例子。 两车之间还有一个子。把它移离底线。
+
+[fridolin-kd84097e1]
+fridolin: 先看一个例子。 把车放到没有兵的直线上。
+
+[fridolin-k909de6c1]
+fridolin: 先看一个例子。 你多一个马。现在兑换车。
+
+[fridolin-k59de0007]
+zeigt: 先看一个例子。 走一个马，让它保护h2格。
+fridolin: 先看一个例子。 走一个马，让它保护H二格。
+
+[fridolin-ke625a7ad]
+fridolin: 先看一个例子。 你的通路兵只差一格。送它到底。
+
+[fridolin-kb04c5d9a]
+zeigt: 先看一个例子。 b4的兵想走到b1。让你的王进入它的正方形。
+fridolin: 先看一个例子。 B四的兵想走到B一。让你的王进入它的正方形。
+
+[fridolin-k99b8e2fd]
+zeigt: 对方刚在#吃子。算到最后：你用什么吃回来？
+fridolin: 对方刚刚吃子。算到最后：你用什么吃回来？
+
+[fridolin-kc02316eb]
+zeigt: 把一个马放到能保护#兵的位置。
+fridolin: 把一个马放到能保护王前边兵的位置。
+
+[fridolin-k88659e5d]
+zeigt: 你的马在那里保护#兵。许多对王的进攻都瞄准这个格子。
+fridolin: 你的马在那里保护边兵。许多对王的进攻都瞄准这个格子。
+
+[fridolin-kcce7b6b5]
+zeigt: #的兵想升变。王走哪一步还追得上？
+fridolin: 这个兵想升变。王走哪一步还追得上？
+
 [fridolin-k288cbc0e]
 fridolin: 检查对手威胁
 
@@ -12802,8 +18560,8 @@ fridolin: 对手会吃回来，但你赢得的比付出的多。
 [fridolin-kfc72ba3e]
 fridolin: 棋子无保护，对方无法回吃。
 
-[fridolin-k5ea2a4c3]
-fridolin: 也不错——Stockfish认可。
+[fridolin-k6064b0b3]
+fridolin: 好吧，这样看来也可以。
 
 [fridolin-k147ff4ae]
 fridolin: 正在检查你的着法……
@@ -12830,41 +18588,13 @@ fridolin: 马现在看守着两个中心格。
 zeigt: # 出动了一个子，但挡住了你的d兵。找一个更好的格子。
 fridolin: 这样出动了棋子，但挡住了你的后前兵。找个更好的格子。
 
-[fridolin-k4cf46621]
-zeigt: 在对#的对局中，你走的是#。
-fridolin: 在你的对局里，你这里走了别的。
-
 [fridolin-k4a958c73]
 zeigt: 不是#。再试一次还是看提示？
 fridolin: 不是这步。再试一次，还是要提示？
 
-[fridolin-k80b451b2]
-zeigt: 更好的着法是#。
-fridolin: 有更好的着法。
-
-[fridolin-kf1d88ce2]
-zeigt: 完成——这类失误的#个局面都练完了。
+[fridolin-k42af7d9a]
+zeigt: 你的失误已经练完。
 fridolin: 完成！这类错误的局面都练过了。
-
-[fridolin-kee42b729]
-zeigt: 这防止了#将死。
-fridolin: 这样就阻止了将死。
-
-[fridolin-kd8e003c2]
-zeigt: 走#后，对方可以应#。
-fridolin: 对手对此有应对。
-
-[fridolin-k09d1c314]
-zeigt: 现在从#到#的路线畅通了。
-fridolin: 这样你的棋子就有路了。
-
-[fridolin-kaddbd092]
-zeigt: 现在从#控制了#。
-fridolin: 这样你又控制了一个格子。
-
-[fridolin-k9e991a48]
-zeigt: 走#后，对手可走#且无法回吃。现在避免了在#的损失。
-fridolin: 按实战的走法，对手可以白吃子。现在不行了。
 
 [fridolin-ke3640461]
 zeigt: #出动了一个棋子。
@@ -12873,6 +18603,213 @@ fridolin: 这样就出动了一个棋子。
 [fridolin-kcb32eab8]
 zeigt: 比较#和#。对手分别会怎么应？
 fridolin: 比较这两步棋。对手分别会怎样回应？
+
+[fridolin-k522665a6]
+fridolin: 您能在这里将死对方吗？
+
+[fridolin-k4c1107c6]
+fridolin: 您在这里有什么机会？
+
+[fridolin-kfd000699]
+fridolin: 您在这里怎样赢得一先？
+
+[fridolin-kcca854a1]
+fridolin: 您在这里受到什么威胁？
+
+[fridolin-k92571910]
+fridolin: 这次交换对您值得吗？
+
+[fridolin-ka6165868]
+fridolin: 您的哪个棋子位置还不好？
+
+[fridolin-kef96a337]
+fridolin: 您的哪个兵能冲过去？
+
+[fridolin-ka0a43ce9]
+fridolin: 您会考虑哪些走法？
+
+[fridolin-k7b5922d2]
+fridolin: 乍一看不错。
+
+[fridolin-k4c73e49e]
+fridolin: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[fridolin-k20f2b8bf]
+fridolin: 思路是对的。不过之前还得先做一件事。
+
+[fridolin-k595574cf]
+fridolin: 兑子也可以是开始。对方吃回之后，你能吃什么？
+
+[fridolin-k232b1099]
+fridolin: 看看，你可以将军。
+
+[fridolin-k09ffa373]
+fridolin: 看看，你可以吃掉一个子。
+
+[fridolin-k814c8b52]
+fridolin: 要我给你看答案吗？我们一步一步来。
+
+[fridolin-k4fcab363]
+fridolin: 数一数王还能逃到哪里。
+
+[fridolin-k6726073c]
+fridolin: 对手的哪个棋子没有保护？
+
+[fridolin-k5cdb691b]
+fridolin: 你能攻击或吃掉对手的哪些棋子？
+
+[fridolin-ke75a9b21]
+fridolin: 你的哪个棋子正被攻击？
+
+[fridolin-k3e76e1bb]
+fridolin: 哪步棋会造成对手必须应对的威胁？
+
+[fridolin-k106faf61]
+fridolin: 数一数双方在那个格子上各能吃几次。
+
+[fridolin-k13ee810a]
+fridolin: 为每个棋子找最好的位置。
+
+[fridolin-ke4fa0935]
+fridolin: 你的兵到底线还需要几步？
+
+[fridolin-k906237c3]
+fridolin: 而这里本来可以将死。
+
+[fridolin-k06ae3e7e]
+fridolin: 你吃回来。
+
+[fridolin-kba214c48]
+fridolin: 你的兵到达底线并升变。
+
+[fridolin-kf3a20ea4]
+fridolin: 同时你还将军。
+
+[fridolin-kf8bacb34]
+fridolin: 反正你的棋子本来就受到攻击。
+
+[fridolin-k2e7e9e64]
+fridolin: 你的棋子原本受到攻击，现在安全了。
+
+[fridolin-kbf56db9e]
+fridolin: 如果他不吃回来，你就保住了战果。
+
+[fridolin-kadaa13aa]
+fridolin: 如果他吃回来呢？
+
+[fridolin-k94938205]
+fridolin: 如果他吃掉你的棋子呢？
+
+[fridolin-k3964415e]
+fridolin: 他吃回来。
+
+[fridolin-kf73692cd]
+fridolin: 看起来只是简单的交换，对吧？
+
+[fridolin-k773b1e39]
+fridolin: 记住：
+
+[fridolin-k90948e2d]
+fridolin: 替对手走一步，我给你看最好的应对。
+
+[fridolin-k5d3699a7]
+fridolin: 我再仔细算一遍，请稍等……
+
+[fridolin-kdf60fd72]
+fridolin: 好眼力！你对局中的走法很好。这道题已删除。
+
+[fridolin-k91f96252]
+fridolin: 我现在无法验算，请稍后再试。
+
+[fridolin-kf5400d65]
+fridolin: 我又看了一遍：那根本不是失误。
+
+[fridolin-k94f5fed5]
+fridolin: 对局已讲解
+
+[fridolin-ka14f33f4]
+fridolin: 你吃掉兵。
+
+[fridolin-kaabc9e08]
+fridolin: 他吃掉你的兵。
+
+[fridolin-k76e5253e]
+fridolin: 最终你赢得了一个兵。
+
+[fridolin-k9345cf29]
+fridolin: 你吃掉马。
+
+[fridolin-k90f008ed]
+fridolin: 他吃掉你的马。
+
+[fridolin-k098e665d]
+fridolin: 最终你赢得了马。
+
+[fridolin-kf0507ae1]
+fridolin: 你吃掉象。
+
+[fridolin-k8351242d]
+fridolin: 他吃掉你的象。
+
+[fridolin-k32ddb4bd]
+fridolin: 最终你赢得了象。
+
+[fridolin-kdb2edb9a]
+fridolin: 你吃掉车。
+
+[fridolin-k8bb67266]
+fridolin: 他吃掉你的车。
+
+[fridolin-k21e1aa36]
+fridolin: 最终你赢得了车。
+
+[fridolin-ke4802504]
+fridolin: 你吃掉后。
+
+[fridolin-k4d4212b0]
+fridolin: 他吃掉你的后。
+
+[fridolin-k38120c40]
+fridolin: 最终你赢得了后。
+
+[fridolin-k5af1f3a3]
+fridolin: 最终你赢得的比失去的多。
+
+[fridolin-ke4b8c160]
+fridolin: 将死已被化解。
+
+[fridolin-k299681fd]
+fridolin: 这样你什么都不会丢。
+
+[fridolin-kd168b206]
+fridolin: 这样你的局面比对局中那步之后更好。
+
+[fridolin-kbb9034c2]
+fridolin: 每一步都先看有没有将军和将死。
+
+[fridolin-ke3802e5e]
+fridolin: 先寻找没有保护和受攻击的棋子。
+
+[fridolin-k360bbec2]
+fridolin: 对方吃回来之后，再多算一步。
+
+[fridolin-k81965949]
+fridolin: 每走一步之前，先想想对手的意图。
+
+[fridolin-k6ba84312]
+fridolin: 带威胁的走法不给对手时间。
+
+[fridolin-kf4232518]
+fridolin: 交换之前，先算算最后谁更多。
+
+[fridolin-ka59715d6]
+fridolin: 如果没有威胁，就改善作用最小的棋子。
+
+[fridolin-kdb3498f2]
+fridolin: 接近底线的兵非常强。
+
+[fridolin-k8a3e18f3]
+fridolin: 走棋之前先看将军、吃子和威胁。
 
 [fridolin-k2fc28f51]
 zeigt: 本题走法：#。
@@ -13407,6 +19344,1051 @@ irina: 白方保留象，并保持对 F六 的压力。
 zeigt: 塔塔科维尔变化：黑方解决了主要问题。c8 象经 b7 投入战斗，瞄准中心。之后黑方常用 …c5 解放。
 irina: 塔塔科维尔变化：黑方解决了主要问题。C八 象经 B七 投入战斗，瞄准中心。之后黑方常用 C五 解放。
 
+[irina-ke36ff950]
+irina: 白方占据中心，为后和象打开道路。
+
+[irina-k5221d983]
+irina: 黑方在中心对抗，同样打开后和象的道路。
+
+[irina-k90b58379]
+zeigt: 马出动，立刻攻击e5。
+irina: 马出动，立刻攻击E五。
+
+[irina-k655bbb24]
+zeigt: 马保护e5，同时出动。
+irina: 马保护E五，同时出动。
+
+[irina-k41d13a7c]
+zeigt: 这匹马也来帮忙：它保护e4。
+irina: 这匹马也来帮忙：它保护E四。
+
+[irina-k96b98e64]
+irina: 四匹马都出动了，开局因此得名。
+
+[irina-ke571d5c3]
+zeigt: 象攻击c6的马，而这匹马保护着e5。
+irina: 象攻击C六的马，而这匹马保护着E五。
+
+[irina-k2530ab9e]
+zeigt: 黑方如法炮制，攻击保护e4的c3马。
+irina: 黑方如法炮制，攻击保护E四的C三马。
+
+[irina-k2759178b]
+irina: 王安全了，车也更靠近中心。
+
+[irina-k6b5db6c0]
+irina: 这边的王现在也安全了。
+
+[irina-k7cff4742]
+zeigt: 兵支持e4，并为c1的象打开道路。
+irina: 兵支持E四，并为C一的象打开道路。
+
+[irina-k05424497]
+zeigt: 这个兵支持e5，并为c8的象让路。
+irina: 这个兵支持E五，并为C八的象让路。
+
+[irina-k10f0f154]
+zeigt: 象把f6的马牵制在后前面。
+irina: 象把F六的马牵制在后前面。
+
+[irina-k0a59b7d5]
+irina: 象吃掉马，白方吃回之后会有叠兵。
+
+[irina-k1da96234]
+irina: 白方用兵吃回，b线也因此为车打开。
+
+[irina-kdba8a501]
+zeigt: 后让开路：马想经d8跳到e6，从那里赶走象。
+irina: 后让开路：马想经D八跳到E六，从那里赶走象。
+
+[irina-kbe188b12]
+zeigt: 白方打开中心，同时攻击e5。
+irina: 白方打开中心，同时攻击E五。
+
+[irina-k50c6ff1a]
+zeigt: 黑方在中心兑换，不必再一直保护e5。
+irina: 黑方在中心兑换，不必再一直保护E五。
+
+[irina-k5419ccc9]
+irina: 马夺回兵，稳稳站在中心。
+
+[irina-k0ff4e443]
+zeigt: 马把目标对准e4。
+irina: 马把目标对准E四。
+
+[irina-k3f1355d9]
+irina: 白方兑马，让e兵可以马上前进。
+
+[irina-kc203401d]
+irina: 黑方用b兵吃回，加强中心。
+
+[irina-k7af78056]
+zeigt: 兵争得空间，并攻击f6的马。
+irina: 兵争得空间，并攻击F六的马。
+
+[irina-kd43396c3]
+zeigt: 后把e5的兵牵制在王前面，它不能吃马。
+irina: 后把E五的兵牵制在王前面，它不能吃马。
+
+[irina-k60143a88]
+zeigt: 后解除牵制并保护e5，现在马必须走开。
+irina: 后解除牵制并保护E五，现在马必须走开。
+
+[irina-kbcbad06e]
+irina: 马避开，但仍留在中心。
+
+[irina-k1c89c219]
+zeigt: 兵攻击d5的马。
+irina: 兵攻击D五的马。
+
+[irina-ka06aa907]
+zeigt: 象牵制c4的兵：它后面就是后。
+irina: 象牵制C四的兵：它后面就是后。
+
+[irina-kb75eeec4]
+zeigt: 黑方不保护e5，反而攻击e4。
+irina: 黑方不保护E五，反而攻击E四。
+
+[irina-k93b6155b]
+zeigt: e5的兵没有保护，所以白方把它吃掉。
+irina: E五的兵没有保护，所以白方把它吃掉。
+
+[irina-k3f65ce1b]
+zeigt: 先把马赶走。马上在e4吃兵是个错误。
+irina: 先把马赶走。马上在E四吃兵是个错误。
+
+[irina-k252dba5b]
+irina: 马退到安全的地方。
+
+[irina-k42ae9462]
+irina: 黑方夺回兵。
+
+[irina-k68809848]
+zeigt: 兵走到中心，为c1的象让路。
+irina: 兵走到中心，为C一的象让路。
+
+[irina-kb4c50837]
+zeigt: 兵牢牢支持e4的马。
+irina: 兵牢牢支持E四的马。
+
+[irina-kbfbcd246]
+zeigt: 象攻击e4的马，并为王车易位腾出位置。
+irina: 象攻击E四的马，并为王车易位腾出位置。
+
+[irina-k19987d90]
+zeigt: 马把目标对准d4。
+irina: 马把目标对准D四。
+
+[irina-k184b8c3d]
+irina: 象出动，为王车易位腾出位置。
+
+[irina-k9b566fdf]
+zeigt: 白方攻击d5，那是e4马的支撑。
+irina: 白方攻击D五，那是E四马的支撑。
+
+[irina-kb8add143]
+zeigt: 马攻击正向e4施压的象。
+irina: 马攻击正向E四施压的象。
+
+[irina-k5dc3f250]
+zeigt: 黑方用兵保护e5。这很牢固，但f8的象在后面有点局促。
+irina: 黑方用兵保护E五。这很牢固，但F八的象在后面有点局促。
+
+[irina-k7361c073]
+zeigt: 马保护e4，同时出动。
+irina: 马保护E四，同时出动。
+
+[irina-k4856b9e1]
+zeigt: 这匹马也来帮忙：它保护e5。
+irina: 这匹马也来帮忙：它保护E五。
+
+[irina-k274f9b98]
+zeigt: 象瞄准f7，黑方最薄弱的地方。
+irina: 象瞄准F七，黑方最薄弱的地方。
+
+[irina-k580a0ce5]
+zeigt: 白方弃兵，想引开e5，打开f线。
+irina: 白方弃兵，想引开E五，打开f线。
+
+[irina-k5316ce88]
+irina: 黑方接受弃兵，多了一个兵。
+
+[irina-k9c4cca39]
+zeigt: 马出动，防止后在h4将军。
+irina: 马出动，防止后在H四将军。
+
+[irina-ke40e5753]
+zeigt: 黑方保护f4上赢来的兵。
+irina: 黑方保护F四上赢来的兵。
+
+[irina-k015c96d8]
+irina: 白方立刻攻击兵链，不让黑方来得及巩固。
+
+[irina-kfe5db479]
+zeigt: 兵攻击f3的马。
+irina: 兵攻击F三的马。
+
+[irina-kd33d3423]
+zeigt: 马跳入中心，攻击g4。
+irina: 马跳入中心，攻击G四。
+
+[irina-k9fc52aaf]
+zeigt: 马保护g4，同时攻击e4。
+irina: 马保护G四，同时攻击E四。
+
+[irina-k87b59b14]
+zeigt: 马出动，立刻攻击e4。
+irina: 马出动，立刻攻击E四。
+
+[irina-k22e686ab]
+zeigt: 兵从侧面攻击e5。
+irina: 兵从侧面攻击E五。
+
+[irina-k08fde517]
+zeigt: 黑方在中心对抗，并攻击e4。
+irina: 黑方在中心对抗，并攻击E四。
+
+[irina-kb6efa577]
+zeigt: 白方吃兵，同时攻击f6的马。
+irina: 白方吃兵，同时攻击F六的马。
+
+[irina-kd64675fa]
+zeigt: 黑方准备推进到d5。c8的象暂时被关在后面。
+irina: 黑方准备推进到D五。C八的象暂时被关在后面。
+
+[irina-ke0f5f9bc]
+irina: 白方在中心并排放上两个兵。
+
+[irina-k13c2cef2]
+zeigt: 象把c3的马牵制在王前面，这样e4就失去了保护。
+irina: 象把C三的马牵制在王前面，这样E四就失去了保护。
+
+[irina-ka08de575]
+irina: 兵前进，争得空间，压缩黑方。
+
+[irina-kd9bef3fd]
+zeigt: 黑方攻击d4，也就是白方兵链的根基。
+irina: 黑方攻击D四，也就是白方兵链的根基。
+
+[irina-k783703cb]
+irina: 白方逼问黑象：吃还是退？
+
+[irina-k71566a85]
+zeigt: 白方吃回，同时支持d4。
+irina: 白方吃回，同时支持D四。
+
+[irina-k67d7e969]
+zeigt: 马去f6会被兵吃掉，所以它走到e7。
+irina: 马去F六会被兵吃掉，所以它走到E七。
+
+[irina-k58f34061]
+zeigt: 后攻击g7，那里已没有黑象保护。
+irina: 后攻击G七，那里已没有黑象保护。
+
+[irina-k9af46678]
+zeigt: 王走到安全处，并保护g7。
+irina: 王走到安全处，并保护G七。
+
+[irina-k99b040af]
+zeigt: 黑方准备推进到d5，又不挡住c8的象。
+irina: 黑方准备推进到D五，又不挡住C八的象。
+
+[irina-k4db75982]
+irina: 黑方在中心兑换，把马引到前面来。
+
+[irina-k18eda090]
+zeigt: 象走到兵的前面，攻击e4的马。
+irina: 象走到兵的前面，攻击E四的马。
+
+[irina-kd232d55a]
+zeigt: 马避开，反过来攻击f5的象。
+irina: 马避开，反过来攻击F五的象。
+
+[irina-k4be33c7a]
+irina: 象避开，仍留在同一条斜线上。
+
+[irina-kc5e10c99]
+irina: 白方威胁下一步用兵把象困住。
+
+[irina-k7bc12b5d]
+zeigt: 兵为象在h7准备好退路。
+irina: 兵为象在H七准备好退路。
+
+[irina-k53e61a72]
+zeigt: 马出动，接下来想去e5。
+irina: 马出动，接下来想去E五。
+
+[irina-kc1072f47]
+zeigt: 马出动，看守e5。
+irina: 马出动，看守E五。
+
+[irina-k1be2a13d]
+zeigt: 兵争得空间，并攻击g6的象。
+irina: 兵争得空间，并攻击G六的象。
+
+[irina-ka5836443]
+zeigt: 这样就要兑掉h7的强象。
+irina: 这样就要兑掉H七的强象。
+
+[irina-k594375bc]
+irina: 黑方接受兑换。
+
+[irina-kb2cc6c75]
+irina: 后吃回，同时出动。
+
+[irina-k4a52b28e]
+irina: 黑方先把中心让给白方，以后再攻击它。
+
+[irina-kdc8be31c]
+zeigt: 象会放在g7，从那里瞄准整条长斜线。
+irina: 象会放在G七，从那里瞄准整条长斜线。
+
+[irina-ka4f5fc87]
+zeigt: 象支持d4，并为后和长易位让出道路。
+irina: 象支持D四，并为后和长易位让出道路。
+
+[irina-k37d7c8de]
+irina: 象在长斜线上就位，很快就可以王车易位。
+
+[irina-k08f222b5]
+zeigt: 后为长易位让路，并支持象走到h6。
+irina: 后为长易位让路，并支持象走到H六。
+
+[irina-kd70a3e9b]
+zeigt: 黑方准备把兵推进到b5。
+irina: 黑方准备把兵推进到B五。
+
+[irina-kf2ec296b]
+zeigt: 兵支持e4，又不让马跳到g4。
+irina: 兵支持E四，又不让马跳到G四。
+
+[irina-k2e4518ce]
+zeigt: 黑方在后翼推进，威胁赶走c3的马。
+irina: 黑方在后翼推进，威胁赶走C三的马。
+
+[irina-k1082ba95]
+zeigt: 象在长斜线上瞄准d4。
+irina: 象在长斜线上瞄准D四。
+
+[irina-k21e18334]
+zeigt: 兵阻碍对方推进到e5。
+irina: 兵阻碍对方推进到E五。
+
+[irina-ke8c20bdc]
+zeigt: 马出动，以后帮助兵推进到c5。
+irina: 马出动，以后帮助兵推进到C五。
+
+[irina-k32d84157]
+irina: 白方吃兵，把后引出来。
+
+[irina-kad4888b1]
+irina: 黑方夺回兵，但后过早地暴露在外。
+
+[irina-ka153acc7]
+zeigt: 马出动，攻击d5的后。
+irina: 马出动，攻击D五的后。
+
+[irina-k0e72729d]
+irina: 后走到边上，在那里不容易被赶走。
+
+[irina-k0549caa8]
+zeigt: 马出动，看守d5。
+irina: 马出动，看守D五。
+
+[irina-k9950f48a]
+zeigt: 这匹马也盯着中心，尤其是e5。
+irina: 这匹马也盯着中心，尤其是E五。
+
+[irina-k1efcba4e]
+irina: 象先出来，免得被e兵挡住去路。
+
+[irina-k5592900f]
+zeigt: 马攻击e4，引诱白兵前进。
+irina: 马攻击E四，引诱白兵前进。
+
+[irina-k949a84c7]
+zeigt: 兵攻击e5。
+irina: 兵攻击E五。
+
+[irina-k979a574d]
+zeigt: 象把f3的马牵制在后前面。
+irina: 象把F三的马牵制在后前面。
+
+[irina-kf09724c0]
+irina: 象解除牵制，并为王车易位腾出位置。
+
+[irina-kd0c5fddd]
+zeigt: 兵牢牢支持d5的马。
+irina: 兵牢牢支持D五的马。
+
+[irina-k94bf42cb]
+zeigt: 兵争得空间，并攻击d5的马。
+irina: 兵争得空间，并攻击D五的马。
+
+[irina-k673893be]
+zeigt: 马避开，并攻击c4。
+irina: 马避开，并攻击C四。
+
+[irina-k3cdc0468]
+irina: 黑方先出马，暂时不表明计划。
+
+[irina-ke87d8bdd]
+zeigt: 象会放在b7，从那里瞄准整条长斜线。
+irina: 象会放在B七，从那里瞄准整条长斜线。
+
+[irina-kda1e71ca]
+zeigt: 象瞄准e4。
+irina: 象瞄准E四。
+
+[irina-k7165e26d]
+zeigt: 象保护e4，并为王车易位腾出位置。
+irina: 象保护E四，并为王车易位腾出位置。
+
+[irina-kb2c4e24e]
+zeigt: 兵为f8的象让出道路。
+irina: 兵为F八的象让出道路。
+
+[irina-kff935601]
+zeigt: 兵从侧面攻击d4。
+irina: 兵从侧面攻击D四。
+
+[irina-k42353b55]
+zeigt: 兵牢牢支持d4。如果那里被吃，就用兵吃回。
+irina: 兵牢牢支持D四。如果那里被吃，就用兵吃回。
+
+[irina-k7cdf7756]
+irina: 白方占据中心，这个兵立刻就有后保护。
+
+[irina-k62afb32a]
+zeigt: 马出动，不让白方马上走e4。
+irina: 马出动，不让白方马上走E四。
+
+[irina-k90410ccb]
+zeigt: 白方争得空间，并控制d5。
+irina: 白方争得空间，并控制D五。
+
+[irina-k0268bfd1]
+zeigt: 马出动，为e4做准备。
+irina: 马出动，为E四做准备。
+
+[irina-kd035a601]
+zeigt: 象把c3的马牵制在王前面，这样兵还不能走到e4。
+irina: 象把C三的马牵制在王前面，这样兵还不能走到E四。
+
+[irina-k16d364b4]
+zeigt: 后保护c3。兑换后由后吃回，不会出现叠兵。
+irina: 后保护C三。兑换后由后吃回，不会出现叠兵。
+
+[irina-kdc422382]
+irina: 象在被赶走之前吃掉马。
+
+[irina-k37e81289]
+irina: 后吃回。白方现在有双象，对方是一象一马。
+
+[irina-k7bb0ae29]
+zeigt: 黑方在中心对抗，并攻击c4。
+irina: 黑方在中心对抗，并攻击C四。
+
+[irina-kd404f48d]
+irina: 黑方吃兵，把后引到前面来。
+
+[irina-kefb23c53]
+irina: 后夺回兵。
+
+[irina-k81e2b2c1]
+zeigt: 这个象也要走上长斜线，去g2。
+irina: 这个象也要走上长斜线，去G二。
+
+[irina-kc2d7b0f7]
+zeigt: 象攻击c4，干扰白方布阵。
+irina: 象攻击C四，干扰白方布阵。
+
+[irina-k07daa9b4]
+zeigt: 兵支持c4。
+irina: 兵支持C四。
+
+[irina-k7b6e0131]
+irina: 将军把白象引到较差的格子。
+
+[irina-k7b3850a7]
+irina: 象挡在中间，并提出兑换。
+
+[irina-kddea5e42]
+zeigt: 象退回，而白象在d2挡住了自己的子。
+irina: 象退回，而白象在D二挡住了自己的子。
+
+[irina-k5623c291]
+zeigt: 黑方准备把兵推进到d5。
+irina: 黑方准备把兵推进到D五。
+
+[irina-kc3f105be]
+zeigt: 象找到更好的位置，把d2让给马。
+irina: 象找到更好的位置，把D二让给马。
+
+[irina-k9ad9c72f]
+zeigt: 象会放在g2，从那里瞄准整条长斜线。
+irina: 象会放在G二，从那里瞄准整条长斜线。
+
+[irina-k37e71670]
+zeigt: 象瞄准d5。
+irina: 象瞄准D五。
+
+[irina-k331b03d2]
+irina: 黑方吃兵，同时也为白象打开了斜线。
+
+[irina-k3cf1b94b]
+zeigt: 后攻击c4，想夺回兵。
+irina: 后攻击C四，想夺回兵。
+
+[irina-k9d5f0726]
+zeigt: 兵争得空间，并攻击c4的后。
+irina: 兵争得空间，并攻击C四的后。
+
+[irina-ka6e30547]
+irina: 后避开，仍留在c线。
+
+[irina-ka87ffa3f]
+irina: 象在长斜线上与白象对峙。
+
+[irina-ke32ba4f2]
+irina: 白方建立起宽阔的兵中心。
+
+[irina-k4d7ebcbe]
+zeigt: 马保护d4，同时出动。
+irina: 马保护D四，同时出动。
+
+[irina-kcc4fe424]
+zeigt: 黑方在中心对抗，并攻击d4。
+irina: 黑方在中心对抗，并攻击D四。
+
+[irina-k9378ab31]
+zeigt: 马加大对d4的压力。
+irina: 马加大对D四的压力。
+
+[irina-kf44bbe79]
+zeigt: 兵争得空间，并攻击c6的马。
+irina: 兵争得空间，并攻击C六的马。
+
+[irina-k1d482b87]
+irina: 马避开，转向王翼，黑方想在那里进攻。
+
+[irina-k98bc9618]
+irina: 白方兑换，把马引到中心。
+
+[irina-kf948feeb]
+irina: 马不退，而是直接兑换。
+
+[irina-k61f20384]
+zeigt: 马在e2保护d4。如果象来到g4，f兵会把它赶走。
+irina: 马在E二保护D四。如果象来到G四，f兵会把它赶走。
+
+[irina-k67edc7f6]
+zeigt: 象进一步加强d4。
+irina: 象进一步加强D四。
+
+[irina-k5c89a7a2]
+irina: 兵从旁边挺进，压缩黑方。
+
+[irina-k2ba5ad9c]
+zeigt: 兵从侧面攻击d5。
+irina: 兵从侧面攻击D五。
+
+[irina-kb350b55d]
+zeigt: 马保护d5，同时出动。
+irina: 马保护D五，同时出动。
+
+[irina-k721749eb]
+irina: 黑方兑换，打开e线。
+
+[irina-k651c4e6b]
+irina: 兵吃回，保持空间优势。
+
+[irina-k9600d21a]
+zeigt: 马出动，为e5做准备。
+irina: 马出动，为E五做准备。
+
+[irina-k77f0e3a4]
+zeigt: 车走到e线，攻击e4。
+irina: 车走到e线，攻击E四。
+
+[irina-k5ccc63a9]
+irina: 黑方弃兵，为的是在后翼打开线路。
+
+[irina-kaccacc5c]
+irina: 白方接受弃兵，多了一个兵。
+
+[irina-k8e73033f]
+irina: 黑方紧接着再提兑换，想打开a线。
+
+[irina-k9bbe5761]
+irina: 白方把第二个兵也吃掉。
+
+[irina-k2c79c28c]
+irina: 象夺回一个兵，并站在一条长斜线上。
+
+[irina-k0fc4db92]
+irina: 兵占据中心，即使接下来要兑象。
+
+[irina-kd7cc2317]
+irina: 兑换后白王必须吃回，不能再易位。
+
+[irina-k44289351]
+zeigt: 王吃回，以后经g2走到安全处。
+irina: 王吃回，以后经G二走到安全处。
+
+[irina-k85d8a8b6]
+zeigt: 黑方在中心对抗，不让白方再走e4。
+irina: 黑方在中心对抗，不让白方再走E四。
+
+[irina-k9254289c]
+zeigt: 兵支持d4，并为f1的象打开道路。
+irina: 兵支持D四，并为F一的象打开道路。
+
+[irina-k5ef03de1]
+zeigt: 这个兵支持d5，并为f8的象让路。
+irina: 这个兵支持D五，并为F八的象让路。
+
+[irina-k35229949]
+zeigt: 这匹马支持兵推进到e4。
+irina: 这匹马支持兵推进到E四。
+
+[irina-k9a534138]
+zeigt: 这样就要兑掉f4的强象。
+irina: 这样就要兑掉F四的强象。
+
+[irina-kf0240fc4]
+irina: 象避开。如果黑方吃它，h线就会为白方打开。
+
+[irina-ka333e5da]
+zeigt: 象瞄准h7，就在黑王旁边。
+irina: 象瞄准H七，就在黑王旁边。
+
+[irina-kb5e3af85]
+zeigt: 黑方还没布好阵，象就攻击f6的马。
+irina: 黑方还没布好阵，象就攻击F六的马。
+
+[irina-k3eb76bd1]
+zeigt: 马避开，反过来攻击g5的象。
+irina: 马避开，反过来攻击G五的象。
+
+[irina-kc1f808a8]
+irina: 象避开，仍然保持活跃。
+
+[irina-kc60906e3]
+zeigt: 兵攻击e4的马。
+irina: 兵攻击E四的马。
+
+[irina-kba3f2b4f]
+irina: 将军为黑方赢得时间来安置马。
+
+[irina-k916042db]
+zeigt: 兵挡在中间，并支持d4。
+irina: 兵挡在中间，并支持D四。
+
+[irina-kfdafe3c5]
+zeigt: 兵支持d5，又不挡住c8的象。
+irina: 兵支持D五，又不挡住C八的象。
+
+[irina-kbf05d266]
+zeigt: 马加大对d5的压力。
+irina: 马加大对D五的压力。
+
+[irina-kebae277e]
+zeigt: 黑方吃兵，想用b5保住它。
+irina: 黑方吃兵，想用B五保住它。
+
+[irina-keb88fe46]
+zeigt: 兵不让黑方用b5保护c4的兵。
+irina: 兵不让黑方用B五保护C四的兵。
+
+[irina-kc14d47ac]
+zeigt: 白方为象打开通向c4兵的道路。
+irina: 白方为象打开通向C四兵的道路。
+
+[irina-kb80b4024]
+irina: 象夺回兵。
+
+[irina-kccb96b79]
+irina: 黑方吃兵，代价是把中心让给白方。
+
+[irina-kaf81390d]
+irina: 黑方不保护，自己也送出一个兵。
+
+[irina-k7583a368]
+irina: 兵深入推进，妨碍白方出子。
+
+[irina-kc4639c07]
+zeigt: 马出动，立刻攻击d4。
+irina: 马出动，立刻攻击D四。
+
+[irina-k7d751c89]
+zeigt: 马保护d4，同时攻击e5。
+irina: 马保护D四，同时攻击E五。
+
+[irina-ke6e08f13]
+zeigt: 象出动，攻击c4。
+irina: 象出动，攻击C四。
+
+[irina-k827e8be2]
+zeigt: 马出动，看守e4。
+irina: 马出动，看守E四。
+
+[irina-kf7120a63]
+zeigt: f兵控制e4，为王翼的行动腾出空间。
+irina: f兵控制E四，为王翼的行动腾出空间。
+
+[irina-k9555b458]
+zeigt: 这个象也要走上长斜线，去g7。
+irina: 这个象也要走上长斜线，去G七。
+
+[irina-kc78ac3ca]
+irina: 这个象现在也在长斜线上，瞄准中心。
+
+[irina-k0821a3fa]
+zeigt: 黑方准备把兵推进到e5。
+irina: 黑方准备把兵推进到E五。
+
+[irina-k65fadb38]
+zeigt: 马在这里牢牢控制d5。
+irina: 马在这里牢牢控制D五。
+
+[irina-kd66c321c]
+zeigt: 后帮助推进到e5，还可以转到王翼。
+irina: 后帮助推进到E五，还可以转到王翼。
+
+[irina-k8a08748a]
+zeigt: 马出动，以后帮助兵推进到e5。
+irina: 马出动，以后帮助兵推进到E五。
+
+[irina-k3f433877]
+irina: 这边的象也为王车易位腾出位置。
+
+[irina-k1f879a4a]
+zeigt: 兵看守d5，并为后打开通向c7的路。
+irina: 兵看守D五，并为后打开通向C七的路。
+
+[irina-k43dca347]
+zeigt: 兵攻击c6的马。
+irina: 兵攻击C六的马。
+
+[irina-kde18a890]
+zeigt: 马加大对e4的压力。
+irina: 马加大对E四的压力。
+
+[irina-k08a5c885]
+zeigt: 马避开。黑方很快会用c5攻击白方兵链。
+irina: 马避开。黑方很快会用C五攻击白方兵链。
+
+[irina-kd1849929]
+irina: 黑方封闭中心，在那里稳住空间。
+
+[irina-kc775f037]
+zeigt: 兵支持d5，并为f1的象打开道路。
+irina: 兵支持D五，并为F一的象打开道路。
+
+[irina-kcd35acf4]
+irina: 黑方弃兵换取快速威胁。走得准确，白方占优。
+
+[irina-k287a9632]
+zeigt: 后再一次攻击e5。
+irina: 后再一次攻击E五。
+
+[irina-k97b7c86c]
+zeigt: 后从中心保护e5。
+irina: 后从中心保护E五。
+
+[irina-kda294cc2]
+irina: 黑方彻底放弃这个兵，为子力打开线路。
+
+[irina-kbe259c40]
+zeigt: 马吃回，并攻击d5的后。
+irina: 马吃回，并攻击D五的后。
+
+[irina-k2b41602e]
+irina: 白方先出马，兵的走法先不决定。
+
+[irina-k51966239]
+irina: 黑方也先等一等，跳出马。
+
+[irina-k0f5b2453]
+zeigt: 白方准备把兵推进到e4。
+irina: 白方准备把兵推进到E四。
+
+[irina-kab67fa02]
+irina: 白王已经安全，白方现在占据中心。
+
+[irina-kdf197c1f]
+irina: 黑方在中心同样对抗。
+
+[irina-kf356f532]
+irina: 黑方在中心占据空间。
+
+[irina-k6a613414]
+zeigt: 兵支持d5。
+irina: 兵支持D五。
+
+[irina-k0640c49e]
+zeigt: 这个象也要走上长斜线，去b2。
+irina: 这个象也要走上长斜线，去B二。
+
+[irina-k6a708015]
+irina: 黑方在后翼争得空间。
+
+[irina-k0e49b30d]
+zeigt: 马出动，看守d4。
+irina: 马出动，看守D四。
+
+[irina-k9bcf04d3]
+zeigt: 兵不让对方的子进入d4。
+irina: 兵不让对方的子进入D四。
+
+[irina-k763c0400]
+irina: 黑方在中心并排放上两个兵。
+
+[irina-k7d32cd13]
+zeigt: 白方在中心反击，攻击d5。
+irina: 白方在中心反击，攻击D五。
+
+[irina-kea286bee]
+zeigt: 兵控制d4，但不急着占据中心。
+irina: 兵控制D四，但不急着占据中心。
+
+[irina-k182097e1]
+zeigt: 应着是对称的：这个兵控制d5。
+irina: 应着是对称的：这个兵控制D五。
+
+[irina-k740c7e61]
+zeigt: 这匹马也盯着中心，尤其是d5。
+irina: 这匹马也盯着中心，尤其是D五。
+
+[irina-k89d302ca]
+irina: 王一安全，白方就打开中心。
+
+[irina-k2c36ac78]
+irina: 黑方用c兵换掉一个中心兵。
+
+[irina-kcfca6ce6]
+irina: 白方在中心占据空间。
+
+[irina-kdd5259b1]
+zeigt: 兵控制d5，但不急着占据中心。
+irina: 兵控制D五，但不急着占据中心。
+
+[irina-k990d1a2b]
+zeigt: 马走到e2，让f兵保持灵活。
+irina: 马走到E二，让f兵保持灵活。
+
+[irina-k21bc1b67]
+zeigt: 马出动，为d5做准备。
+irina: 马出动，为D五做准备。
+
+[irina-k7c7b0284]
+irina: 白方用c兵换掉一个中心兵。
+
+[irina-ke32a44a4]
+zeigt: 象攻击d5的马。
+irina: 象攻击D五的马。
+
+[irina-k4e6577cc]
+zeigt: 兵为c1的象让出道路。
+irina: 兵为C一的象让出道路。
+
+[irina-k119b187c]
+zeigt: 应着是对称的：这个兵控制d4。
+irina: 应着是对称的：这个兵控制D四。
+
+[irina-k9b2b96fc]
+zeigt: 这匹马也盯着中心，尤其是d4。
+irina: 这匹马也盯着中心，尤其是D四。
+
+[irina-k852eefdd]
+zeigt: 马在这里牢牢控制d4。
+irina: 马在这里牢牢控制D四。
+
+[irina-k69c8b333]
+irina: 现在四匹马都在它们自然的位置上。
+
+[irina-ka9115592]
+zeigt: 这个兵也为象让路，是c8的那个象。
+irina: 这个兵也为象让路，是C八的那个象。
+
+[irina-kc4179442]
+zeigt: 白方准备把兵推进到b4。
+irina: 白方准备把兵推进到B四。
+
+[irina-k5f509484]
+zeigt: 车帮助兵推进到b4。
+irina: 车帮助兵推进到B四。
+
+[irina-kd5d27934]
+zeigt: 这个车也来帮忙，帮助兵推进到b5。
+irina: 这个车也来帮忙，帮助兵推进到B五。
+
+[irina-k23727c1f]
+zeigt: 同样，这个兵也不让对方的子进入d5。
+irina: 同样，这个兵也不让对方的子进入D五。
+
+[irina-ka84dccf9]
+zeigt: 马走到e2，不挡g2象的视线。
+irina: 马走到E二，不挡G二象的视线。
+
+[irina-ke3b9ff40]
+zeigt: 这匹马也走到e7，让g7的象视线畅通。
+irina: 这匹马也走到E七，让G七的象视线畅通。
+
+[irina-kf213664f]
+zeigt: 兵为f1的象打开道路，象现在保护c4。
+irina: 兵为F一的象打开道路，象现在保护C四。
+
+[irina-k5c665986]
+zeigt: 兵支持d5，并为f8的象打开道路。
+irina: 兵支持D五，并为F八的象打开道路。
+
+[irina-kf79268da]
+zeigt: 象会放在b2，从那里瞄准整条长斜线。
+irina: 象会放在B二，从那里瞄准整条长斜线。
+
+[irina-k91866aaf]
+zeigt: 这匹马也盯着中心，尤其是e4。
+irina: 这匹马也盯着中心，尤其是E四。
+
+[irina-k4a04cfe3]
+zeigt: 白方平静地开局，象会放在g2。
+irina: 白方平静地开局，象会放在G二。
+
+[irina-k2ae2fe99]
+zeigt: 兵阻碍对方推进到e4。
+irina: 兵阻碍对方推进到E四。
+
+[irina-kd8aaf828]
+zeigt: 白方平静地开局，象会放在b2。
+irina: 白方平静地开局，象会放在B二。
+
+[irina-k695a0bb1]
+zeigt: 象从远处攻击e5。
+irina: 象从远处攻击E五。
+
+[irina-k435de037]
+zeigt: 兵为f1的象让出道路。
+irina: 兵为F一的象让出道路。
+
+[irina-kc39719a2]
+zeigt: 象保护e5，并为王车易位腾出位置。
+irina: 象保护E五，并为王车易位腾出位置。
+
+[irina-k2d63e194]
+irina: 将军迫使白方移动王前的兵。
+
+[irina-kb8c1bcd1]
+irina: 兵挡住将军，并攻击后。
+
+[irina-ke7d208e7]
+zeigt: 后退回，并保护e5。
+irina: 后退回，并保护E五。
+
+[irina-kcfdb11ef]
+zeigt: 象瞄准e5。
+irina: 象瞄准E五。
+
+[irina-kee7b925c]
+zeigt: f兵控制e5，为王翼的行动腾出空间。
+irina: f兵控制E五，为王翼的行动腾出空间。
+
+[irina-k82719eda]
+irina: 黑方弃兵，想快速进攻。
+
+[irina-ka121ac56]
+zeigt: 黑方攻击e5，想为双象打开线路。
+irina: 黑方攻击E五，想为双象打开线路。
+
+[irina-ka51fabd6]
+irina: 象吃回，瞄准白方王翼。
+
+[irina-k85cb3064]
+zeigt: 黑方进攻，想赶走f3的马。
+irina: 黑方进攻，想赶走F三的马。
+
+[irina-k8ccc1a59]
+zeigt: 白方先出马，它看守d5和e4。
+irina: 白方先出马，它看守D五和E四。
+
+[irina-k82ba7fe4]
+zeigt: 兵争得空间，并攻击c3的马。
+irina: 兵争得空间，并攻击C三的马。
+
+[irina-k3f4dae76]
+zeigt: 马避开，想经g3去王翼。
+irina: 马避开，想经G三去王翼。
+
+[irina-k9a8f3fcd]
+zeigt: 兵支持d4，并为f8的象打开道路。
+irina: 兵支持D四，并为F八的象打开道路。
+
+[irina-kdb4c3464]
+zeigt: 马为f1的象让出道路。
+irina: 马为F一的象让出道路。
+
+[irina-k7fdb22a0]
+zeigt: 象出动，看守c4。
+irina: 象出动，看守C四。
+
+[irina-k021e927d]
+zeigt: 白方在后翼争得空间，并为象腾出b2。
+irina: 白方在后翼争得空间，并为象腾出B二。
+
+[irina-k8d6b7cee]
+zeigt: 黑方在中心对抗，并攻击b4。
+irina: 黑方在中心对抗，并攻击B四。
+
+[irina-kbebfcab8]
+zeigt: 黑方交换：象吃b4，白方得到e5。
+irina: 黑方交换：象吃B四，白方得到E五。
+
+[irina-k348bc0ee]
+irina: 象吃掉一个中心兵，它比边上的兵更有价值。
+
+[irina-ke8588a6f]
+irina: 白方出人意料地在王翼挺进，但这削弱了自己的王。
+
+[irina-k2e057bf5]
+zeigt: 黑方在中心对抗，并攻击g4。
+irina: 黑方在中心对抗，并攻击G四。
+
+[irina-k5cdb6ad0]
+zeigt: 这个兵也在保护：它支持g4。
+irina: 这个兵也在保护：它支持G四。
+
+[irina-k0cb8bfbb]
+zeigt: 马保护d5，又不挡住f兵。
+irina: 马保护D五，又不挡住f兵。
+
+[irina-k3849767e]
+irina: 按顺序看这些着法。每一步我都会告诉你它的用处。
+
+[irina-k82bb7f7a]
+irina: 现在由你来走。我会指出棋子和目标格。
+
+[irina-k44c19f11]
+irina: 完成了！你知道下一步吗？继续走吧。
+
+[irina-k312c96ca]
+irina: 这次没有走错，也没用提示。整段都走对了。
+
+[irina-kf2d841f9]
+irina: 借助提示完成了。现在试着独立走完这一段。
+
+[irina-ka5cdc712]
+irina: 已经看完了，接下来自己试试。
+
+[irina-k4d6c03f3]
+irina: 在帮助下完成，这也是进步。
+
+[irina-k4f549421]
+irina: 独立完成了，我们过一段时间再复习。
+
+[irina-k0bb8822c]
+irina: 在帮助下完成。请再试一次，独立走完这段棋。你的学习进度会保留。
+
 [irina-k6fd87282]
 zeigt: 看看第一步：点按 ›（下一步）。
 irina: 看第一步棋。点一下箭头。
@@ -13551,20 +20533,35 @@ irina: 兵冲过去了。
 [irina-k0fd0aa9c]
 irina: 步数太多。
 
-[irina-k99e04023]
-irina: 解出！厉害。
+[irina-k3cfe111c]
+irina: 好。没有绕路。
 
-[irina-k1491b59b]
-irina: 这就是答案。
+[irina-k4a05b1a7]
+irina: 解出了。先检查，再走棋。
 
-[irina-k2ece39d1]
-irina: 提示后解出
+[irina-k9e52a8c0]
+irina: 借助帮助解出。比赛时没人帮你。
 
-[irina-k5bf9f22b]
-irina: 提示棋子后解出
+[irina-k91fdd842]
+irina: 没找到。记住这个模式。
 
-[irina-k73706ce5]
-irina: 自行纠正
+[irina-k0c7d8216]
+irina: 棋盘现在重新显示可走的格子。
+
+[irina-k5d0b2527]
+irina: 先自己看：从现在起，圆点会晚一点出现。
+
+[irina-k47cab08c]
+irina: 这些格子已经很熟了。从现在起我不再显示圆点。
+
+[irina-k10e64632]
+irina: 从现在起，只有问我时我才给提示。
+
+[irina-k55ddab24]
+irina: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[irina-k7b5c89fe]
+irina: 一下子太多了。我们先练少一步的题。
 
 [irina-k361dbd33]
 irina: 车
@@ -13927,6 +20924,252 @@ irina: 你的王在B四、E四、E一、B一组成的正方形内。兵向前跑
 [irina-k444b4c28]
 irina: 注意：注意轮到谁走，以及兵能不能走两格。
 
+[irina-k505eddbc]
+irina: 你有好几种吃子方法。先在心里决定：哪一种好？
+
+[irina-kcfc264f0]
+irina: 选得好。比赛中摸到的棋子必须走，所以先想好再伸手。
+
+[irina-k46da4ef3]
+irina: 凡规则都有例外。如果只是想摆正棋子，请先说明。你走什么？
+
+[irina-kcd4d611f]
+irina: 对手刚走了一步。现在有什么威胁？阻止它。
+
+[irina-k225d4b5c]
+irina: 你看出了对手的打算。现在行不通了。
+
+[irina-kd30e0b09]
+irina: 凡规则都有例外。有时只是看起来像进攻，因为那个棋子被牵制了。你走什么？
+
+[irina-k8bf4a599]
+irina: 对方有一个棋子没有保护。找到它，吃掉它。
+
+[irina-k39ca8a62]
+irina: 这个棋子没有保护。你白白赢得了它。
+
+[irina-kc9338dba]
+irina: 凡规则都有例外。没有保护的棋子不一定有危险。你走什么？
+
+[irina-kd1063fd9]
+irina: 把一个兵走到中心，或让它攻击中心的一个格子。
+
+[irina-k64c6ac1a]
+irina: 你的兵对中心施加压力。棋子从中心去哪一边都最快。
+
+[irina-ke0da918d]
+irina: 凡规则都有例外。远处的棋子也能对中心施压。你走什么？
+
+[irina-kfb0641a0]
+irina: 出动一个马或象，但不要放在边线。
+
+[irina-k7e23ce03]
+irina: 又一个棋子投入战斗。多个棋子一起进攻更容易。
+
+[irina-kf42b0820]
+irina: 凡规则都有例外。如果能马上得利，就去做。你走什么？
+
+[irina-kd33a051f]
+irina: 已经出动的棋子先别动。再出一个新的马或象，但不要放在边线。
+
+[irina-k8e4b1cd1]
+irina: 又多了一个出动的棋子。同一个棋子走两次会浪费时间。
+
+[irina-kbf7b3315]
+irina: 凡规则都有例外。如果棋子受到攻击，可以再走一次。你走什么？
+
+[irina-k5ec1f9d2]
+irina: 你的后受到攻击。把它走到不会马上又被别的棋子追赶的地方。
+
+[irina-k66b4622f]
+irina: 在这里，别的棋子不能马上再攻击你的后。你没有浪费时间。
+
+[irina-k6a0027f7]
+irina: 凡规则都有例外。在斯堪的纳维亚防御中，后很早就吃回。这没有问题。你走什么？
+
+[irina-k985729f2]
+irina: 凡规则都有例外。先看看你要易位的一侧是否已经受到攻击。你走什么？
+
+[irina-k76b0b294]
+zeigt: 把一个马放到中心，或让它攻击d4、e4、d5、e5中的两个格子。
+irina: 把一个马放到中心，或让它攻击D四、E四、D五、E五中的两个格子。
+
+[irina-k6f051460]
+irina: 你的马在这里控制中心。在边线，它能走的格子最多只有一半。
+
+[irina-k5700cdc9]
+irina: 凡规则都有例外。马在边线上如果有威胁，就是好位置。你走什么？
+
+[irina-kf0c1a231]
+irina: 棋盘上只剩很少棋子。把你的王走向中心。
+
+[irina-kc0576789]
+irina: 残局中，王是强子。在中心，它去哪里都快。
+
+[irina-kab6c1ac4]
+irina: 凡规则都有例外。棋盘上还有后或车时，要小心被将死。你走什么？
+
+[irina-kf2ce5929]
+irina: 在边线，王的逃跑格更少。这里一个也没有了。
+
+[irina-k78302f79]
+irina: 凡规则都有例外。走最后一步前注意逼和。将死一定要有将军。你走什么？
+
+[irina-ka9f263f1]
+irina: 对手必须应将。所以先看所有将军很值得。
+
+[irina-k9e3d6480]
+irina: 凡规则都有例外。有时一步很安静的棋也能赢。你走什么？
+
+[irina-k2d3b9586]
+irina: 你算到了最后一次吃子。那时才知道谁占了便宜。
+
+[irina-k08153c1d]
+irina: 凡规则都有例外。一步中间着可能改变整个计算。你走什么？
+
+[irina-k1b304e4b]
+irina: 凡规则都有例外。如果你的象正有威胁，可以先走象。你走什么？
+
+[irina-kcc65a361]
+irina: 现在不要动兵。出动一个马或象。
+
+[irina-kfbf60edd]
+irina: 凡规则都有例外。在有些开局中，早走兵是计划的一部分。你走什么？
+
+[irina-kdb08d08f]
+irina: 给底线上的一个棋子换个更好的位置。王前的三个兵不要动。
+
+[irina-k89aa1370]
+irina: 凡规则都有例外。有时需要走一步小兵，为王留出逃生格。你走什么？
+
+[irina-kfa32fd4c]
+irina: 凡规则都有例外。如果对手有威胁，先处理威胁。你走什么？
+
+[irina-kfd9f4301]
+irina: 凡规则都有例外。只有对方兵的线对车也很好。你走什么？
+
+[irina-k838c7c18]
+irina: 你的子力占优。用一个棋子换掉对方等值的棋子。
+
+[irina-k2ddc3c39]
+irina: 你的优势还在，而对手用来进攻的棋子更少了。
+
+[irina-k2187f406]
+irina: 凡规则都有例外。不要兑换进入只能和棋的残局。你走什么？
+
+[irina-kb87201bc]
+irina: 凡规则都有例外。如果马被牵制，它就没有真正保护那个兵。你走什么？
+
+[irina-k42939b73]
+irina: 你有一个通路兵。把它向前推进。
+
+[irina-k9dc527c0]
+irina: 每走一步，兵就离升变更近。对手必须应付它。
+
+[irina-ke9e325bd]
+irina: 凡规则都有例外。先数一数对手是否更快。你走什么？
+
+[irina-kae153505]
+irina: 你的王现在在兵的正方形里。兵往前跑，你也来得及追上。
+
+[irina-k0b4d4058]
+irina: 凡规则都有例外。注意轮到谁走，以及兵能不能走两格。你走什么？
+
+[irina-kb4fad2f1]
+irina: 没错。这里例外比规则更好。
+
+[irina-kada0aa55]
+irina: 先看一个例子。 先在心里决定：出哪个轻子，而且不走到边线？
+
+[irina-k2e4d1de0]
+zeigt: 先看一个例子。 白马正在攻击e5。保护这个兵或攻击e4，同时不要削弱你的王。
+irina: 先看一个例子。 白马正在攻击E五。保护这个兵或攻击E四，同时不要削弱你的王。
+
+[irina-kd2abc6db]
+zeigt: 先看一个例子。 你的后攻击e5、f7和h7。哪个兵没有保护？
+irina: 先看一个例子。 你的后攻击E五、F七和H七。哪个兵没有保护？
+
+[irina-kbc041ce0]
+zeigt: 先看一个例子。 用你自己的兵攻击d5的兵。
+irina: 先看一个例子。 用你自己的兵攻击D五的兵。
+
+[irina-kdd82e558]
+irina: 先看一个例子。 再出一个轻子，朝中心方向。
+
+[irina-kef7718e5]
+zeigt: 先看一个例子。 你的马在f3已经很好。朝中心方向出另一个轻子。
+irina: 先看一个例子。 你的马在F三已经很好。朝中心方向出另一个轻子。
+
+[irina-k6c418ff8]
+zeigt: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连d4、Nf3和象都打不到？
+irina: 先看一个例子。 你的后受到攻击。它走到哪里才安全，连D四、马F三和象都打不到？
+
+[irina-k7a2919cf]
+irina: 先看一个例子。 哪步棋能让你的王安全？
+
+[irina-k611e547e]
+zeigt: 先看一个例子。 走一个马，让它控制d4、e4、d5、e5中的两个格子。
+irina: 先看一个例子。 走一个马，让它控制D四、E四、D五、E五中的两个格子。
+
+[irina-k6dbe8dce]
+irina: 先看一个例子。 棋子所剩无几。让你的王向前走。
+
+[irina-k6f297885]
+irina: 先看一个例子。 王在边线上。一步将死它。
+
+[irina-k4f1d7512]
+irina: 先看一个例子。 先看所有的将军。哪一个能将死？
+
+[irina-kfd1ab39a]
+zeigt: 先看一个例子。 白方在d5吃了兵。马上把兵吃回来。
+irina: 先看一个例子。 白方在D五吃了兵。马上把兵吃回来。
+
+[irina-k124724fd]
+irina: 先看一个例子。 出哪个马，而且不走到边线？
+
+[irina-kd2dcbc82]
+irina: 先看一个例子。 你的兵已在中心。现在出一个马或象。
+
+[irina-k69c4c51f]
+zeigt: 先看一个例子。 出一个子。f2、g2和h2的兵保持不动。
+irina: 先看一个例子。 出一个子。F二、G二和H二的兵保持不动。
+
+[irina-k55e74412]
+irina: 先看一个例子。 两车之间还有一个子。把它移离底线。
+
+[irina-kd48898b9]
+irina: 先看一个例子。 把车放到没有兵的直线上。
+
+[irina-kf846e599]
+irina: 先看一个例子。 你多一个马。现在兑换车。
+
+[irina-kff3721ff]
+zeigt: 先看一个例子。 走一个马，让它保护h2格。
+irina: 先看一个例子。 走一个马，让它保护H二格。
+
+[irina-k442aaf85]
+irina: 先看一个例子。 你的通路兵只差一格。送它到底。
+
+[irina-k73d4bdf2]
+zeigt: 先看一个例子。 b4的兵想走到b1。让你的王进入它的正方形。
+irina: 先看一个例子。 B四的兵想走到B一。让你的王进入它的正方形。
+
+[irina-kd4dfcac5]
+zeigt: 对方刚在#吃子。算到最后：你用什么吃回来？
+irina: 对方刚刚吃子。算到最后：你用什么吃回来？
+
+[irina-k66705153]
+zeigt: 把一个马放到能保护#兵的位置。
+irina: 把一个马放到能保护王前边兵的位置。
+
+[irina-kaa1947b5]
+zeigt: 你的马在那里保护#兵。许多对王的进攻都瞄准这个格子。
+irina: 你的马在那里保护边兵。许多对王的进攻都瞄准这个格子。
+
+[irina-k2033859d]
+zeigt: #的兵想升变。王走哪一步还追得上？
+irina: 这个兵想升变。王走哪一步还追得上？
+
 [irina-k0a623276]
 irina: 检查对手威胁
 
@@ -14079,8 +21322,8 @@ irina: 对手会吃回来，但你赢得的比付出的多。
 [irina-kffe0abf6]
 irina: 棋子无保护，对方无法回吃。
 
-[irina-k140e670b]
-irina: 也不错——Stockfish认可。
+[irina-kd83cf5cb]
+irina: 好吧，这样看来也可以。
 
 [irina-kade75276]
 irina: 正在检查你的着法……
@@ -14107,41 +21350,13 @@ irina: 马现在看守着两个中心格。
 zeigt: # 出动了一个子，但挡住了你的d兵。找一个更好的格子。
 irina: 这样出动了棋子，但挡住了你的后前兵。找个更好的格子。
 
-[irina-k46088c29]
-zeigt: 在对#的对局中，你走的是#。
-irina: 在你的对局里，你这里走了别的。
-
 [irina-k151f02bb]
 zeigt: 不是#。再试一次还是看提示？
 irina: 不是这步。再试一次，还是要提示？
 
-[irina-k7e7fc02a]
-zeigt: 更好的着法是#。
-irina: 有更好的着法。
-
-[irina-k2b012f0a]
-zeigt: 完成——这类失误的#个局面都练完了。
+[irina-kbf29bfe2]
+zeigt: 你的失误已经练完。
 irina: 完成！这类错误的局面都练过了。
-
-[irina-k29123d31]
-zeigt: 这防止了#将死。
-irina: 这样就阻止了将死。
-
-[irina-k819d67ea]
-zeigt: 走#后，对方可以应#。
-irina: 对手对此有应对。
-
-[irina-k8c77729c]
-zeigt: 现在从#到#的路线畅通了。
-irina: 这样你的棋子就有路了。
-
-[irina-kc9978f3a]
-zeigt: 现在从#控制了#。
-irina: 这样你又控制了一个格子。
-
-[irina-k78755230]
-zeigt: 走#后，对手可走#且无法回吃。现在避免了在#的损失。
-irina: 按实战的走法，对手可以白吃子。现在不行了。
 
 [irina-k89108019]
 zeigt: #出动了一个棋子。
@@ -14150,6 +21365,213 @@ irina: 这样就出动了一个棋子。
 [irina-kae1840a0]
 zeigt: 比较#和#。对手分别会怎么应？
 irina: 比较这两步棋。对手分别会怎样回应？
+
+[irina-k39c73fd1]
+irina: 算一算：你能将死对方吗？
+
+[irina-kd63d25d3]
+irina: 你在这里能赢得什么？
+
+[irina-k00ea3d59]
+irina: 他必须应付什么？这样你就赢得一先。
+
+[irina-k7bf8b28e]
+irina: 如果你什么都不做，他会怎样？有什么威胁？
+
+[irina-k957fceb9]
+irina: 把交换算清楚。值得吗？
+
+[irina-kb2a0e3a0]
+irina: 哪个棋子还能发挥更大作用？
+
+[irina-k472d9b2a]
+irina: 数一数步数：哪个兵能冲过去？
+
+[irina-kd71d5992]
+irina: 你会计算哪两步棋？
+
+[irina-k31c1357a]
+irina: 乍一看不错。
+
+[irina-kdb4d84d6]
+irina: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[irina-k7c4ca557]
+irina: 思路是对的。不过之前还得先做一件事。
+
+[irina-k783bc247]
+irina: 兑子也可以是开始。对方吃回之后，你能吃什么？
+
+[irina-k1a678661]
+irina: 看看，你可以将军。
+
+[irina-k3a20f1db]
+irina: 看看，你可以吃掉一个子。
+
+[irina-ka872b33a]
+irina: 要我给你看答案吗？我们一步一步来。
+
+[irina-k6783b99b]
+irina: 数一数王还能逃到哪里。
+
+[irina-k83818754]
+irina: 对手的哪个棋子没有保护？
+
+[irina-kd69c9293]
+irina: 你能攻击或吃掉对手的哪些棋子？
+
+[irina-kfe778eb9]
+irina: 你的哪个棋子正被攻击？
+
+[irina-k9bd9c9e3]
+irina: 哪步棋会造成对手必须应对的威胁？
+
+[irina-k5febd649]
+irina: 数一数双方在那个格子上各能吃几次。
+
+[irina-kc9114292]
+irina: 为每个棋子找最好的位置。
+
+[irina-kca5bc3ed]
+irina: 你的兵到底线还需要几步？
+
+[irina-kdd468b6b]
+irina: 而这里本来可以将死。
+
+[irina-k5f44bca6]
+irina: 你吃回来。
+
+[irina-k3352bb20]
+irina: 你的兵到达底线并升变。
+
+[irina-kc180c5cc]
+irina: 同时你还将军。
+
+[irina-kd0f8824c]
+irina: 反正你的棋子本来就受到攻击。
+
+[irina-k29259b2c]
+irina: 你的棋子原本受到攻击，现在安全了。
+
+[irina-kf37c7606]
+irina: 如果他不吃回来，你就保住了战果。
+
+[irina-kf4f5ba52]
+irina: 如果他吃回来呢？
+
+[irina-k41d7f60d]
+irina: 如果他吃掉你的棋子呢？
+
+[irina-ke5b7d106]
+irina: 他吃回来。
+
+[irina-k5e0ee8d5]
+irina: 看起来只是简单的交换，对吧？
+
+[irina-kc824fc31]
+irina: 记住：
+
+[irina-k2b538835]
+irina: 替对手走一步，我给你看最好的应对。
+
+[irina-ka012243f]
+irina: 我再仔细算一遍，请稍等……
+
+[irina-kb327117a]
+irina: 好眼力！你对局中的走法很好。这道题已删除。
+
+[irina-k1fdca6ba]
+irina: 我现在无法验算，请稍后再试。
+
+[irina-k27b696bd]
+irina: 我又看了一遍：那根本不是失误。
+
+[irina-k4c52aded]
+irina: 对局已讲解
+
+[irina-k1787e06c]
+irina: 你吃掉兵。
+
+[irina-ke02d8460]
+irina: 他吃掉你的兵。
+
+[irina-kb9b8cd76]
+irina: 最终你赢得了一个兵。
+
+[irina-kb936b291]
+irina: 你吃掉马。
+
+[irina-kfbcb7955]
+irina: 他吃掉你的马。
+
+[irina-kf76191b5]
+irina: 最终你赢得了马。
+
+[irina-k336939a9]
+irina: 你吃掉象。
+
+[irina-kffcd88d5]
+irina: 他吃掉你的象。
+
+[irina-k005a4535]
+irina: 最终你赢得了象。
+
+[irina-k6779b912]
+irina: 你吃掉车。
+
+[irina-k199591de]
+irina: 他吃掉你的车。
+
+[irina-kf2db353e]
+irina: 最终你赢得了车。
+
+[irina-kcca40b8c]
+irina: 你吃掉后。
+
+[irina-k4d60ad98]
+irina: 他吃掉你的后。
+
+[irina-keacb8d78]
+irina: 最终你赢得了后。
+
+[irina-k7935dc1b]
+irina: 最终你赢得的比失去的多。
+
+[irina-k90db2288]
+irina: 将死已被化解。
+
+[irina-kca94a3b5]
+irina: 这样你什么都不会丢。
+
+[irina-k8357ef5e]
+irina: 这样你的局面比对局中那步之后更好。
+
+[irina-kebc060fa]
+irina: 每一步都先看有没有将军和将死。
+
+[irina-kf24e5396]
+irina: 先寻找没有保护和受攻击的棋子。
+
+[irina-k41249b8a]
+irina: 对方吃回来之后，再多算一步。
+
+[irina-k6b6608f1]
+irina: 每走一步之前，先想想对手的意图。
+
+[irina-k5926ee9a]
+irina: 带威胁的走法不给对手时间。
+
+[irina-k381b5660]
+irina: 交换之前，先算算最后谁更多。
+
+[irina-kb54e890e]
+irina: 如果没有威胁，就改善作用最小的棋子。
+
+[irina-ka232334a]
+irina: 接近底线的兵非常强。
+
+[irina-kffa3e81b]
+irina: 走棋之前先看将军、吃子和威胁。
 
 [irina-k19b4a699]
 zeigt: 本题走法：#。

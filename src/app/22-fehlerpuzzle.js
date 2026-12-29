@@ -107,6 +107,7 @@ function pCurrent(turn) {
 }
 function startP(n) {
   P.turn = {};
+  Z.weg = Z.ast = Z.eigen = null;
   const k = P.list[n];
   Object.assign(P, {
     hinted: false,
@@ -354,6 +355,7 @@ function pNext() {
 }
 function renderPuzzle() {
   if (!Z.open || Z.mode != 'puzzle') return;
+  if (Z.weg) return zWegZeig();
   setTimeout(zVoice, 0);
   if (!$('zsheet').classList.contains('hide')) renderChat();
   const done = P.state == 'done',
@@ -466,16 +468,21 @@ function renderPuzzle() {
         lehr,
         folge: cc.folge,
         besser: sanNum(fen0, pvSan(fen0, P.pv, pMate() ? P.step : 3)),
-        warum: cc.warum === lehr ? '' : cc.warum,
+        liste: !isBook(P.k),
+        warum: isBook(P.k) ? cc.warum : '',
+        weg: isBook(P.k) ? null : () => zWegAuf(P.k),
       });
+      if (!isBook(P.k)) {
+        Z.ast = P.k;
+        zZugliste();
+      }
       if (P.result !== 'skip') lpAsk(tx);
-      if (!isBook(P.k)) mentorRecap(tx, fen0, P.pv[0]);
       src.textContent =
         c && c.src == 'claude'
-          ? 'Kommentar: Claude · geprüft mit Stockfish'
+          ? 'Kommentar: Claude · geprüft'
           : GV.cmPending === P.k
             ? 'Claude schreibt einen Kommentar …'
-            : 'Automatischer Kommentar aus Stockfish-Daten';
+            : '';
     }
   }
   // Fortschritt
@@ -504,14 +511,14 @@ function renderPuzzle() {
   const t = P.state == 'try';
   $('zshow').textContent = done ? 'Alle nochmal' : P.hint ? 'Lösung' : P.hinted ? T('lesson.piece') : 'Tipp';
   $('zbetter').textContent = done ? 'Nur ungelöste' : 'Chat';
-  $('zgo').textContent = done ? 'Schließen' : trRaw('Weiter');
+  $('zgo').textContent = trRaw('Weiter');
   $('zbetter').classList.toggle('hide', !done || P.list.every(k => ['ok', 'retry', 'help'].includes(P.round[k])));
   $('zshow').disabled = !done && (!t || P.busy);
   $('zbetter').disabled = !done && !SAMPLE;
   $('zbetter').classList.toggle('on', !done && !$('zsheet').classList.contains('hide'));
   $('zgo').disabled = P.busy;
   $('zgo').classList.toggle('pri', !t || done);
-  zTools(done ? 'neustart' : 'bulb', done ? 'x' : t ? 'skip' : 'forward', done);
+  zTools(done ? 'neustart' : 'bulb', !done && t ? 'skip' : 'forward', done);
 }
 // Erst nach bestätigtem Matt. Beim Königszug wird das Ausgangsfeld frei.
 function mateExplanation(fen) {
@@ -569,7 +576,7 @@ function renderCommentP(el, c) {
   zFolge(el, c.folge);
   if (c.besser) {
     const b = document.createElement('p');
-    b.className = 'zbt';
+    b.className = c.liste ? 'zbt vh' : 'zbt';
     const l = document.createElement('span');
     l.className = 'zl';
     l.textContent = 'Lösung';
@@ -577,6 +584,7 @@ function renderCommentP(el, c) {
     b.appendChild(document.createTextNode(c.besser));
     el.appendChild(b);
   }
+  zWarum(el, c.weg);
   if (c.warum) {
     const w = document.createElement('p');
     w.className = 'zw' + (P.why ? '' : ' hide');
@@ -635,27 +643,27 @@ function gContext() {
       ? `In der Partie folgte: ${sanNum(fen, [GV.san[i]])}${GV.cls[i] ? ' (' + CL[GV.cls[i].k][0] + ')' : ''}`
       : 'Partie zu Ende';
   const eng = a
-    ? `Stockfish: ${fmtEval(a)} (Sicht Weiß), bester Zug ${a.best ? sanNum(fen, pvSan(fen, [a.best], 1)) : '–'}, Hauptlinie ${sanNum(fen, pvSan(fen, a.pv, 6))}`
+    ? `Bewertung: ${fmtEval(a)} (Sicht Weiß), bester Zug ${a.best ? sanNum(fen, pvSan(fen, [a.best], 1)) : '–'}, Hauptlinie ${sanNum(fen, pvSan(fen, a.pv, 6))}`
     : 'Keine Engine-Bewertung vorhanden (Tool engine_analyse nutzen).';
   const from = Math.max(0, i - 10),
     moves = (from > 0 ? '… ' : '') + sanNum(GV.fens[from], GV.san.slice(from, i));
   return `Spieler: Weiß ${GV.headers.White || '?'} (${GV.headers.WhiteElo || '?'}), Schwarz ${GV.headers.Black || '?'} (${GV.headers.BlackElo || '?'}). Der Nutzer spielt ${GV.my == 'w' ? 'Weiß' : 'Schwarz'}.\nLetzte Züge bis hier: ${moves || '(keine)'}\nAktuelle Stellung (FEN): ${fen}\n${asciiBoard(fen)}\n${prev}\n${nxt}\n${eng}`;
 }
 const SYS = aiLang(
-  'Du bist ein geduldiger Schachtrainer für einen Anfänger (ca. 800 Elo). Antworte auf Deutsch, sehr kurz: höchstens 2 Sätze, maximal 40 Wörter, kein Einleitungssatz, mit deutscher Notation (K, D, T, L, S, Bauernzüge ohne Buchstaben). Stütze jede Aussage über Züge und Bewertungen auf die mitgelieferten Engine-Daten oder rufe das Tool engine_analyse auf – erfinde keine Varianten. Wenn die Rechentiefe gering ist oder du dir unsicher bist, sag das ausdrücklich. Du kannst nichts auf dem Brett verändern, nur erklären. Erkläre Ideen (Drohung, Plan, Figur hängt, Matt-Muster) statt nur Züge aufzuzählen.',
+  'Du bist ein geduldiger Schachtrainer für einen Anfänger (ca. 800 Elo). Antworte auf Deutsch, sehr kurz: höchstens 2 Sätze, maximal 40 Wörter, kein Einleitungssatz, mit deutscher Notation (K, D, T, L, S, Bauernzüge ohne Buchstaben). Stütze jede Aussage über Züge und Bewertungen auf die mitgelieferten Engine-Daten oder rufe das Tool engine_analyse auf – erfinde keine Varianten. Wenn die Rechentiefe gering ist oder du dir unsicher bist, sag das ausdrücklich. Du kannst nichts auf dem Brett verändern, nur erklären. Sprich als Mensch: Nenne nie Stockfish, eine Engine, ein Tool oder deine Daten. Erkläre Ideen (Drohung, Plan, Figur hängt, Matt-Muster) statt nur Züge aufzuzählen.',
 );
 const chatTools = [
   {
     name: 'engine_analyse',
     description:
-      'Bewertet eine Schachstellung mit Stockfish. Eingabe: fen (FEN-String), optional zug (Zug in SAN oder UCI, der vorher ausgeführt wird). Liefert Bewertung aus Sicht von Weiß, besten Zug und Hauptlinie in SAN.',
+      'Bewertet eine Schachstellung. Eingabe: fen (FEN-String), optional zug (Zug in SAN oder UCI, der vorher ausgeführt wird). Liefert Bewertung aus Sicht von Weiß, besten Zug und Hauptlinie in SAN.',
     inputSchema: {
       type: 'object',
       properties: { fen: { type: 'string' }, zug: { type: 'string' } },
       required: ['fen'],
     },
     execute: async inp => {
-      if (GV.toolCalls >= 4) throw new Error('Limit: höchstens 4 Engine-Abfragen pro Frage');
+      if (GV.toolCalls >= 4) throw new Error('Limit: höchstens 4 Berechnungen pro Frage');
       const g = new Chess();
       if (!g.load(String(inp.fen || ''))) throw new Error('Ungültige FEN');
       GV.toolFens.push(g.fen());
@@ -798,13 +806,10 @@ async function ask(q) {
     const v = verifyMoves(r.text, i);
     ans.check = v;
     const dt = ((performance.now() - t0) / 1000).toFixed(1).replace('.', ',');
-    ans.meta = `${dt} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls == 1 ? '' : 'n'} · ${ctxChars} Zeichen Kontext${r.modelApplied ? ' · ' + r.modelApplied : ''}`;
-    ans.trace = [
-      ...GV.toolLog,
-      `Züge in der Antwort geprüft: ${v.ok.length} legal${v.bad.length ? ', ' + v.bad.length + ' nicht bestätigt' : ''}`,
-      'Tokenkosten: von der Seite nicht messbar',
-    ];
-    log('Claude', `Antwort · ${dt} s · ${GV.toolCalls} Tool-Aufrufe · ${v.bad.length} unbestätigte Züge`);
+    log(
+      'Claude',
+      `Antwort · ${dt} s · ${GV.toolCalls} Tool-Aufrufe · ${ctxChars} Zeichen Kontext · ${v.ok.length} legale, ${v.bad.length} unbestätigte Züge`,
+    );
   } catch (e) {
     const code = e && e.code;
     if (timedOut || code == 'aborted' || (e && e.name == 'AbortError')) {
@@ -865,21 +870,8 @@ function renderChat(streaming) {
         w.textContent =
           '⚠ Nicht bestätigt: ' +
           m.check.bad.join(', ') +
-          ' – diese Züge sind in den betrachteten Stellungen nicht legal oder nicht eindeutig. Im Zweifel gilt Stockfish.';
+          ' – diese Züge sind in den betrachteten Stellungen nicht legal oder nicht eindeutig. Im Zweifel gilt die Analyse.';
         d.appendChild(w);
-      }
-      if (m.meta) {
-        const det = document.createElement('details');
-        det.className = 'tr';
-        const s = document.createElement('summary');
-        s.textContent = m.meta;
-        det.appendChild(s);
-        (m.trace || []).forEach(x => {
-          const l = document.createElement('div');
-          l.textContent = x;
-          det.appendChild(l);
-        });
-        d.appendChild(det);
       }
       el.appendChild(w.firstChild);
     });

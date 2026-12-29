@@ -87,18 +87,6 @@ function mentorRetry(fen, u, id) {
   const look = mentorLook(fen, u, id);
   return look ? look.question : T('learn.wrong');
 }
-function mentorRecap(el, fen, u) {
-  const look = mentorLook(fen, u, coach().id);
-  if (!look) return;
-  const d = document.createElement('details'),
-    q = document.createElement('summary'),
-    a = document.createElement('p');
-  d.className = 'openingMore mentorRecap';
-  q.textContent = look.question;
-  a.textContent = look.answer;
-  d.append(q, a);
-  el.append(d);
-}
 function mentorPractice(el, fen, onHelp, turn = null) {
   const id = coach().id,
     key = id + '|' + fen + '|' + LANG + '|' + !!onHelp;

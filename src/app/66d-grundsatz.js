@@ -250,7 +250,8 @@ function grEnd(g) {
 function grSteps(i) {
   const r = grState().r[i],
     ok = mistState().ok;
-  const own = (r?.x || []).map(x => ({ x, done: !!ok[mistKey(x)] }));
+  // Was die Nachprüfung aussortiert hat, fragt der Trainer nicht noch einmal.
+  const own = (r?.x || []).filter(x => !mistState().nix[mistKey(x)]).map(x => ({ x, done: !!ok[mistKey(x)] }));
   return [...own, { done: (lpLoad().rules?.[i]?.day || '') >= (r?.day || '9') }];
 }
 // Offene Grundsätze, die jüngste Partie zuerst, darin der teuerste
@@ -270,7 +271,7 @@ function grStart(i, x) {
       if (!x) return lpExample(i);
       TC.inject = null;
       TC.mt = null;
-      TC.p = null;
+      tacLeer();
       TC.own = { t: x.t, list: [x], i: 0 };
       ls.set('ot-lsub', 'taktik');
       if (view === 'taktik') tacOpen();

@@ -112,154 +112,34 @@ function soInboxHTML() {
     `<p class="hint">${esc(T('today.sendhint'))}</p>`
   );
 }
+const soLoesen = x =>
+  tdRun(() =>
+    soPlay({
+      id: null,
+      fen: x.fen,
+      moves: x.moves,
+      rating: '',
+      themes_de: [(HJ_DE() ? 'Von ' : 'From ') + x.fromName],
+      share: x.id,
+    }),
+  );
+// Aus der Benachrichtigung: Ein einzelnes Rätsel öffnet sich gleich, bei mehreren sucht man es sich aus.
+async function soPost() {
+  goTab('heute');
+  await soLoad();
+  const offen = (SO.inbox?.in || []).filter(x => x.res == null);
+  if (offen.length === 1) soLoesen(offen[0]);
+  else tdShow('inbox');
+}
 function soInboxBind(el) {
   el.querySelectorAll('[data-sop]').forEach(
     b =>
       (b.onclick = () => {
         const x = (SO.inbox?.in || []).find(y => String(y.id) === b.dataset.sop);
-        if (x)
-          tdRun(() =>
-            soPlay({
-              id: null,
-              fen: x.fen,
-              moves: x.moves,
-              rating: '',
-              themes_de: [(HJ_DE() ? 'Von ' : 'From ') + x.fromName],
-              share: x.id,
-            }),
-          );
+        if (x) soLoesen(x);
       }),
   );
 }
-/* Aus der Analyse: aktuelle Stellung als Rätsel verschicken */
-async function soShareOpen() {
-  const de = HJ_DE();
-  if (!window.__SERVER) {
-    hjToast(de ? 'Das geht nur in der Nextcloud.' : 'Only available in Nextcloud.', '');
-    return;
-  }
-  if (!Z.open && mode == 'tactic' && TC.p && TC.p.fen && TC.p.moves) return soShareTac();
-  const puzzle = Z.mode === 'puzzle',
-    hidden = puzzle ? P.state === 'try' : Z.st === 'try';
-  // Für die Aufgabe immer die Stellung vor der Entscheidung verwenden.
-  const i = puzzle ? P.k : hidden ? Z.k : Z.i;
-  const fen = ZV ? ZV.g.fen() : puzzle ? GV.fens[i] : zFen();
-  const w = shareBox(trRaw('Teilen'), '<p class="hint">' + esc(T('mx.start')) + '</p>');
-  const base = GV.fens[i - 1],
-    pre = GV.uci[i - 1];
-  const copy = () => {
-    const area = document.createElement('textarea'),
-      b = document.createElement('button');
-    area.readOnly = true;
-    area.value = mtPGN({ created: 0 }, {}, fen);
-    area.ariaLabel = 'PGN';
-    b.type = 'button';
-    b.className = 'btn';
-    b.textContent = trRaw('PGN kopieren');
-    b.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(area.value);
-        b.textContent = T('mx.copied');
-      } catch (e) {
-        area.focus();
-        area.select();
-      }
-    };
-    w.querySelector('.ced-b').append(area, b);
-  };
-  try {
-    if (!base || !pre || fen !== GV.fens[i] || new Chess(fen).game_over()) {
-      w.querySelector('.ced-b').replaceChildren();
-      copy();
-      return;
-    }
-    const known = puzzle ? (isBook(i) ? GV.op.line.uci.slice(i) : GV.an[i]?.pv) : GV.an[i]?.pv;
-    w.querySelector('.ced-b').textContent = trRaw('Stockfish analysiert …');
-    const e = known?.length ? GV.an[i] : await evalPos(fen, 1500);
-    const pv = known?.length ? known : e.pv || [];
-    const sol = pv.slice(0, puzzle && isBook(i) ? 1 : e.mate > 0 && e.mate <= 3 ? 2 * e.mate - 1 : 1);
-    const sg = new Chess(fen),
-      sans = sol.map(u => mvUci(sg, u).san);
-    if (!sol.length) throw Error('PGN');
-    soShareDlg(w, base, [pre, ...sol], hidden ? null : sans);
-  } catch (e) {
-    w.querySelector('.ced-b').textContent = T('rn.unavailable');
-    copy();
-  }
-}
-function soShareDlg(w, base, moves, sans) {
-  const de = HJ_DE();
-  const sel = new Map();
-  w.querySelector('.ced-b').innerHTML =
-    (sans ? `<p>${de ? 'Lösung' : 'Solution'}: <b>${esc(sans.join(' '))}</b></p>` : '') +
-    `<label>${de ? 'An wen?' : 'To whom?'}<input id="soq" placeholder="${de ? 'Name suchen …' : 'Search name …'}" autocomplete="off"></label><div id="sores" class="chips"></div><div id="sosel" class="chips"></div><label>${de ? 'Nachricht (optional)' : 'Message (optional)'}<input id="sonote" maxlength="200" placeholder="${de ? 'Findest du den Zug, den ich übersehen habe?' : 'Can you find the move I missed?'}"></label><div class="cobtns opbtns"><button class="btn pri" id="sogo" disabled>${de ? 'Verschicken' : 'Send'}</button></div><p class="hint" id="somsg"></p>`;
-  const draw2 = () => {
-    $('sosel').innerHTML = [...sel]
-      .map(([id, n]) => `<button class="chip on" data-rm="${esc(id)}">${esc(n)} ${icon('x')}</button>`)
-      .join('');
-    $('sosel')
-      .querySelectorAll('[data-rm]')
-      .forEach(
-        b =>
-          (b.onclick = () => {
-            sel.delete(b.dataset.rm);
-            draw2();
-          }),
-      );
-    $('sogo').disabled = !sel.size;
-  };
-  let qt = 0;
-  $('soq').oninput = () => {
-    clearTimeout(qt);
-    qt = setTimeout(async () => {
-      const q = $('soq').value.trim();
-      if (q.length < 2) {
-        $('sores').innerHTML = '';
-        return;
-      }
-      let L = [];
-      try {
-        L = await api('/api/players?q=' + encodeURIComponent(q));
-      } catch (x) {}
-      $('sores').innerHTML = L.map(
-        u => `<button class="chip" data-u="${esc(u.id)}" data-n="${esc(u.name)}">+ ${esc(u.name)}</button>`,
-      ).join('');
-      $('sores')
-        .querySelectorAll('[data-u]')
-        .forEach(
-          b =>
-            (b.onclick = () => {
-              sel.set(b.dataset.u, b.dataset.n);
-              $('soq').value = '';
-              $('sores').innerHTML = '';
-              draw2();
-            }),
-        );
-    }, 300);
-  };
-  $('sogo').onclick = async () => {
-    $('sogo').disabled = true;
-    try {
-      await api('/api/share', {
-        method: 'POST',
-        body: JSON.stringify({ to: [...sel.keys()], fen: base, moves: moves.join(' '), note: $('sonote').value }),
-      });
-      try {
-        hjAcc('share');
-      } catch (x) {}
-      $('somsg').textContent = de ? 'Verschickt ✓ – du bekommst Bescheid, wenn es gelöst ist.' : 'Sent ✓';
-      soLoad();
-      setTimeout(() => {
-        const x = w.querySelector('[data-x]');
-        if (x) x.click();
-      }, 1200);
-    } catch (x) {
-      $('somsg').textContent = x.message;
-      $('sogo').disabled = false;
-    }
-  };
-}
-
 /* ---------- Saison-Kapitel: Winter ---------- */
 const HJ_SEASON = () => [11, 0, 1].includes(new Date().getMonth());
 const HJ_WLBL = () => {

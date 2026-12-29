@@ -119,7 +119,6 @@ class HeroController extends Controller {
 			'eh' => $eh,
 			'wdl' => [$w, $d, $l],
 			'ac' => $ac ?: new \stdClass(),
-			'q' => mb_substr(trim((string)($h['q'] ?? '')), 0, 80),
 			'best' => max(0, min(4000, (int)($h['eloBest'] ?? 0))),
 		];
 	}
@@ -204,6 +203,18 @@ class HeroController extends Controller {
 						return new JSONResponse(['detail' => 'Ungültiger Wert'], 400);
 					}
 					$ui['fx'] = $v;
+					break;
+				case 'zughilfe':
+					if (!in_array($v, ['auto', 'an', 'aus'], true)) {
+						return new JSONResponse(['detail' => 'Ungültiger Wert'], 400);
+					}
+					$ui['zughilfe'] = $v;
+					break;
+				case 'zugtiefe':
+					if (!in_array($v, ['an', 'zu'], true)) {
+						return new JSONResponse(['detail' => 'Ungültiger Wert'], 400);
+					}
+					$ui['zugtiefe'] = $v;
 					break;
 				case 'pieces':
 					if (!in_array($v, ['geschnitzt', 'klar', 'bauernhain'], true)) {

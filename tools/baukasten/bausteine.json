@@ -68,8 +68,8 @@
   ]},
   {"id": "profil", "name": "Profil", "was": "Für dich und für alle anderen gleich aufgebaut.", "teile": [
    {"id": "person", "name": "Kopf mit Person", "wo": "#tvgrid .prHead", "wofuer": "Bild, Name, Stärke und woher sie stammt.", "regeln": ["Gleich für dich, Gegner, Freunde und Großmeister"]},
-   {"id": "geschafft", "name": "Das hast du geschafft", "wo": "#prMine .prGrow", "wofuer": "Zeigt ab dem ersten Tag einen Fortschritt.", "regeln": ["Nur Belegtes, keine leeren Kästen", "Höchstens drei Zahlen"]},
-   {"id": "ueberblick", "name": "Überblick", "wo": "#meOver", "wofuer": "Zahlen als Karten, Antippen zeigt die Einzelheiten.", "regeln": ["Eine Zahl je Karte, groß", "Darunter, was sie bedeutet"], "mit": "karte"}
+   {"id": "geschafft", "name": "Deine Woche", "wo": "#tvgrid .prGrow", "wofuer": "Zeigt, an welchen Tagen geübt wurde.", "regeln": ["Steht immer direkt unter dem Banner", "Ein Tipp öffnet Kalender und Verlauf"]},
+   {"id": "ueberblick", "name": "Dein Können", "wo": "#meOver", "wofuer": "Zahlen als Karten, Antippen zeigt die Einzelheiten.", "regeln": ["Eine Zahl je Karte, groß", "Darunter, was sie bedeutet"], "mit": "karte"}
   ]}
  ]
 }

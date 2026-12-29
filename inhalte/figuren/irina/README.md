@@ -23,7 +23,7 @@ Dunkelblauer Mantel, silberne Brosche, silbern gefärbtes Haar. Sieht aus wie 25
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#irina) 733
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#irina) 719
 
 - ElevenLabs-Kennung: `MIVmZUX4WjGh5HA5IfXo`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

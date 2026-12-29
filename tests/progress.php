@@ -20,7 +20,7 @@ namespace OCA\Schachtrainer\AppInfo { class Application { public const APP_ID = 
 namespace OCA\Schachtrainer\Service { class Humanness {} class Champions {} }
 
 namespace {
-	foreach (['Service/Calendar', 'Service/PlanMinutes', 'Service/Progress', 'Controller/HeroController'] as $f) {
+	foreach (['Service/Calendar', 'Service/PlanMinutes', 'Service/Progress', 'Service/Zughilfe', 'Controller/HeroController'] as $f) {
 		require __DIR__ . '/../lib/' . $f . '.php';
 	}
 	use OCA\Schachtrainer\Controller\HeroController;
@@ -134,6 +134,13 @@ namespace {
 	$hero(['xp' => 20, 'last' => 6001, 'was' => $at, 'rst' => 5000, 'wc' => ['won' => ['steinitz' => 2, 'lasker' => 1], 'next' => 80]]);
 	$hero(['xp' => 30, 'last' => 6002, 'was' => $at, 'rst' => 5000, 'wc' => ['won' => ['steinitz' => 1, 'tal' => 1], 'next' => 60]]);
 	check($now()->wc == json_decode('{"won":{"steinitz":2,"tal":1,"lasker":1},"next":80}'), 'besiegte Weltmeister');
+	// Zughilfe: Die spätere Messung zählt. Im Duell gilt die niedrigere Stufe, ohne Stand die unterste.
+	$at = $now()->last;
+	$hero(['xp' => 40, 'last' => 6010, 'was' => $at, 'rst' => 5000, 'zh' => ['lv' => 2, 'at' => 90]]);
+	$hero(['xp' => 50, 'last' => 6011, 'was' => $at, 'rst' => 5000, 'zh' => ['lv' => 1, 'at' => 80]]);
+	check($now()->zh->lv === 2, 'Zughilfe: spätere Messung');
+	$duell = fn (string ...$h): int => \OCA\Schachtrainer\Service\Zughilfe::duell(...$h);
+	check($duell('{"zh":{"lv":3}}', '{"zh":{"lv":1}}') === 1 && $duell('{"zh":{"lv":3}}', '{}') === 0 && $duell('{"zh":{"lv":9}}', '{"zh":{"lv":3}}') === 3 && $duell('{"zh":[]}', 'kaputt') === 0, 'Zughilfe im Duell');
 	// 7 · Ungültiges ändert nichts.
 	$keep = $store->v;
 	foreach ([['put', [1]], ['put', ['xp' => 'x']], ['put', null], ['putState', ['k' => 'fremd', 'v' => new stdClass()]], ['putState', ['k' => 'lp', 'v' => 'x']], ['putState', ['k' => ['lp'], 'v' => new stdClass()]]] as [$what, $body]) {

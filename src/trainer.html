@@ -241,9 +241,11 @@
  --page:1160px;--fs-page:var(--fs-2xl);
  /* Brett */
  --b-last:#d9b44a73;--b-sel:#2f7d4f66;--b-hint:#3a7dd6;--b-err:#b23b3b80;--b-dest:#00000080;--b-good:#2f7d4f;--b-bad:#c0392b;--b-plan:#6b6b6b;
+ /* Zugqualität (Liste ZGT in 00-art.js) */
+ --zg-brillant:#0f6e56;--zg-stark:#3b6d11;--zg-interessant:#2a5a8a;--zg-ungenau:#8a5a00;--zg-fehler:#8a3a10;--zg-patzer:#a32d2d;--zg-neutral:var(--mute);--zg-ink:#fff;
  color-scheme:light}
-:root.th-dark{--bg:#18181a;--card:#222224;--surf:#212123;--surf2:#2b2b2e;--ink:#ececec;--mute:#a0a0a0;--line:#333336;--hair:#ffffff0d;--acc:#d6a670;--acc-ink:#1b1b1b;--acc-soft:#d6a67014;--light:#d4cab8;--dark:#93887a;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not(.th-light){--bg:#18181a;--card:#222224;--surf:#212123;--surf2:#2b2b2e;--ink:#ececec;--mute:#a0a0a0;--line:#333336;--hair:#ffffff0d;--acc:#d6a670;--acc-ink:#1b1b1b;--acc-soft:#d6a67014;--light:#d4cab8;--dark:#93887a;color-scheme:dark}}
+:root.th-dark{--bg:#18181a;--card:#222224;--surf:#212123;--surf2:#2b2b2e;--ink:#ececec;--mute:#a0a0a0;--line:#333336;--hair:#ffffff0d;--acc:#d6a670;--acc-ink:#1b1b1b;--acc-soft:#d6a67014;--light:#d4cab8;--dark:#93887a;--zg-brillant:#5dcaa5;--zg-stark:#a3c47a;--zg-interessant:#7fa7c9;--zg-ungenau:#c9b25a;--zg-fehler:#dc9763;--zg-patzer:#e8a3a3;--zg-ink:#1a1a1a;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not(.th-light){--bg:#18181a;--card:#222224;--surf:#212123;--surf2:#2b2b2e;--ink:#ececec;--mute:#a0a0a0;--line:#333336;--hair:#ffffff0d;--acc:#d6a670;--acc-ink:#1b1b1b;--acc-soft:#d6a67014;--light:#d4cab8;--dark:#93887a;--zg-brillant:#5dcaa5;--zg-stark:#a3c47a;--zg-interessant:#7fa7c9;--zg-ungenau:#c9b25a;--zg-fehler:#dc9763;--zg-patzer:#e8a3a3;--zg-ink:#1a1a1a;color-scheme:dark}}
 @media(min-width:700px){body{--fs-page:var(--fs-3xl)}}
 *{box-sizing:border-box}
 body{margin:0;font:var(--fs-m)/1.5 var(--font-ui);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -327,9 +329,12 @@ textarea{width:100%;height:150px;margin-top:var(--sp-2);font:var(--fs-xs)/1.4 ui
 .cat h3{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:calc(var(--sp-1) * 6.5) 0 var(--sp-2);font-weight:var(--fw-b)}
 .chips{display:flex;gap:calc(var(--sp-1) * 1.5);overflow-x:auto;padding-bottom:var(--sp-1)}
 .tacrate{margin:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 0.5) 0;font-size:var(--fs-s);color:var(--mute)}.tacrate b{color:var(--ink);font-size:var(--fs-m)}.tacrate .up{color:var(--ok)}.tacrate .dn{color:var(--bad)}
-.tsl{display:flex;flex-wrap:wrap;gap:var(--sp-1);align-items:center;margin-top:var(--sp-2)}
-.tsl button{flex:0 0 auto;width:auto;min-width:var(--tap);min-height:var(--tap);margin:0;border:1px solid var(--line);background:transparent;color:inherit;border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.75) var(--sp-2);cursor:pointer;font:inherit;font-size:var(--fs-s)}
-.tsl button.op{color:var(--mute)}body .tsl button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:var(--fw-b)}.tsl i{font-style:normal;font-size:var(--fs-xs);color:var(--mute);margin-left:var(--sp-1)}
+/* Zugfolgen stehen eng wie im Schachbuch, ohne Kästchen: Hier zählt, wie viele Züge man auf einmal sieht. --zugh ist die Zeilenhöhe. */
+.tsl{--zugh:24px;margin-top:var(--sp-1);font-size:var(--fs-s);line-height:var(--zugh)}
+/* Abzweigung: Linie von der Zeile darüber zum ersten Zug */.tslz.ast{position:relative;padding-left:var(--sp-4)}.tslz.ast::before{content:'';position:absolute;left:var(--sp-1);top:0;width:var(--sp-2);height:calc(var(--zugh) / 2);border:solid var(--mute);border-width:0 0 1px 1px;border-bottom-left-radius:var(--r-xs)}/* Die Linie läuft an umbrochenen Zeilen vorbei bis zum nächsten Zweig */.tslz.ast:not(:last-child)::after{content:'';position:absolute;left:var(--sp-1);top:0;bottom:0;border-left:1px solid var(--mute)}
+[data-zg=brillant]{--zg:var(--zg-brillant)}[data-zg=stark]{--zg:var(--zg-stark)}[data-zg=interessant]{--zg:var(--zg-interessant)}[data-zg=ungenau]{--zg:var(--zg-ungenau)}[data-zg=fehler]{--zg:var(--zg-fehler)}[data-zg=patzer]{--zg:var(--zg-patzer)}[data-zg]{color:var(--zg)}.zg{font-weight:var(--fw-x)}
+.tsl button{display:inline-block;width:auto;min-width:var(--zugh);height:var(--zugh);margin:0;border:0;background:none;color:inherit;border-radius:var(--r-xs);padding:0 calc(var(--sp-1) / 2);cursor:pointer;font:inherit;white-space:nowrap}
+body :is(.tsl button[data-zg]:not(.on),.rnMoves .chip[data-zg]:not([aria-current=true])){color:var(--zg);font-weight:var(--fw-b)}body .tsl button.on{background:var(--acc);color:var(--acc-ink);font-weight:var(--fw-b)}.tsl i{font-style:normal;font-weight:var(--fw-r);color:var(--mute)}.tsl .on i{color:inherit}
 .fairhint{margin-top:var(--sp-3);font-size:var(--fs-xs)}
 body:not(.spsel) #so-friends.mtZu{display:none}.mtAlle{display:block;margin:var(--sp-3) 0 var(--sp-2)}
 .mtnew{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3);margin:0 0 var(--sp-3);background:var(--card)}.mtsuche{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-2)}.mtsuche input{flex:1;min-width:0;box-sizing:border-box;height:var(--tap);margin:0;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg);color:var(--ink);font:var(--fs-m) var(--font-ui)}.mtsuche .btn{flex:0 0 44px;width:44px;height:44px;min-height:var(--tap);padding:0;border-radius:50%;display:grid;place-items:center}.mtsuche .ic{width:20px;height:20px}
@@ -391,7 +396,7 @@ body.zen-on{overflow:hidden}
 .zevalbar{flex:1;height:6px;border-radius:var(--r-xs);background:var(--line);overflow:hidden}.zevalbar i{display:block;height:100%;background:var(--ink);width:50%;transition:width .3s}
 #zevaltx{font-size:var(--fs-s);font-variant-numeric:tabular-nums;min-width:40px;text-align:right;color:var(--mute)}
 .zbbox{position:relative;flex:0 0 auto;width:min(calc(100vw - 32px),calc(100dvh - 330px),560px);margin:0 auto}
-.badge{position:absolute;top:-2%;right:-2%;z-index:6;min-width:44%;height:44%;padding:0 3%;border-radius:22%;color:var(--art-white);font:700 3.6cqw/1 var(--font-ui);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px var(--art-grey0a85);pointer-events:none}
+.badge{position:absolute;top:-2%;right:-2%;z-index:6;min-width:44%;height:44%;padding:0 3%;border-radius:22%;color:var(--zg-ink);font:700 3.6cqw/1 var(--font-ui);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px var(--art-grey0a85);pointer-events:none}
 #zboard{container-type:inline-size}#zboard .sq{overflow:visible}
 .zcard{max-width:560px;width:100%;margin:var(--sp-3) auto var(--sp-1);flex:1;min-height:0;overflow:auto}
 .ztext p{margin:0}.ztext .zk{font-size:var(--fs-l);font-weight:var(--fw-b);line-height:1.35}
@@ -402,7 +407,7 @@ body.zen-on{overflow:hidden}
 #gplayers:not(:empty){margin-bottom:var(--sp-2)}
 #gplayers strong{color:var(--acc)}
 .zhead{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);flex-wrap:wrap}
-.zicon{min-width:30px;height:30px;padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-s);color:var(--art-white);font-weight:var(--fw-x);display:flex;align-items:center;justify-content:center}
+.zicon{min-width:30px;height:30px;padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-s);color:var(--zg-ink);font-weight:var(--fw-x);display:flex;align-items:center;justify-content:center}
 .znum{color:var(--mute);font-variant-numeric:tabular-nums}#spKreise,#zkreise{display:flex;align-items:center;gap:var(--sp-2);min-width:0;margin:var(--sp-1) calc(var(--sp-1) * -1) 0;padding:var(--sp-1);overflow-x:auto;scrollbar-width:none}:is(#spKreise,#zkreise)::-webkit-scrollbar{display:none}:is(#spKreise,#zkreise)>span{display:contents}#zkreise:has(>#bdTool:not(.hide)){flex-wrap:wrap;overflow:visible}#zkreise>#bdTool{order:10;flex:1 1 100%;min-width:0;max-width:100%}
 #spKreise:not(:has(>span>button,>:is(.row,.zbtns):not(.hide))){display:none}
 /* Botpartie: Farbe und Zug sieht man am Brett, Vorleser hören sie weiter. Die Uhr bleibt sichtbar. */
@@ -426,8 +431,9 @@ body :is(#spKreise,#zkreise) .krIm.krIm.krIm{display:none!important}
 body :is(#spKreise,#zkreise){justify-content:space-between;align-items:flex-start;min-height:72px;padding-bottom:var(--sp-5);overflow:visible}
 body :is(#spKreise,#zkreise) button[data-kurz]:not(.krText,.krSeg,#ztools>.pri)::before,body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden.krText::before{content:attr(data-kurz);position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font:var(--fw-r) var(--fs-xs)/1.3 var(--font-ui)}
 body :is(#spKreise,#zkreise) button.krLinks[data-kurz]:not(.krText,.krSeg,#ztools>.pri)::before{left:0;max-width:120px;transform:none}body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden{overflow:visible!important}:is(#spKreise,#zkreise)>.krMehr{order:10}#spKreise>.krSuche{order:11}@media(min-width:700px){body #spKreise:has(>.krSuche:not(.hide)){row-gap:var(--sp-5);padding-bottom:var(--sp-1)}}:is(#spKreise,#zkreise)>.krAllein{margin-inline-start:auto}:is(#spKreise,#zkreise)>.krMehr.hide{display:none}
+body #spKreise.krMittig{justify-content:flex-start}body #spKreise.krMittig>.krMehr{margin-inline-start:auto}body #spKreise.krMittig .krGolden{margin-inline-start:auto!important}body #spKreise.krMittig:has(.krGolden)>.krMehr{margin-inline-start:0}
 #krSeite .krPaar{display:flex;flex:0 1 auto;min-width:0;padding:var(--sp-1);gap:var(--sp-1);border-radius:var(--r-pill);background:var(--surf2);cursor:pointer}
-.krMass .krPaar.krPaar{flex-shrink:0!important}@media(max-width:379px){body #krSeite .krSeg{padding:0 var(--sp-1);font-size:var(--fs-xs)}}#krSeite .krSeg{flex:1 1 auto;min-width:0;min-height:44px;margin:calc(var(--sp-1) * -1) 0;padding:0 var(--sp-4);border:0;border-radius:var(--r-pill);background:none;background-clip:content-box;color:var(--mute);font:var(--fw-b) var(--fs-s)/1.2 var(--font-ui);overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.krMass .krPaar.krPaar{flex-shrink:0!important}@media(max-width:379px){body #krSeite .krSeg{padding:0 var(--sp-1);font-size:var(--fs-xs)}}@media(max-width:479px){body #krSeite .krSeg.krSeg{padding-inline:var(--sp-2)}}#krSeite .krSeg{flex:1 1 auto;min-width:0;min-height:44px;margin:calc(var(--sp-1) * -1) 0;padding:0 var(--sp-4);border:0;border-radius:var(--r-pill);background:none;background-clip:content-box;color:var(--mute);font:var(--fw-b) var(--fs-s)/1.2 var(--font-ui);overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .krMenue.hide{display:none}.krMenue{position:fixed;z-index:200;width:max-content;min-width:240px;max-width:min(340px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;border-radius:var(--r-l);background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),var(--sh-2)}
 .krMenue>div+div{border-top:1px solid var(--line)}.krMenue>div{padding:var(--sp-1) 0}
 .krZeile{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:44px;padding:var(--sp-1) var(--sp-4);border:0;background:none;color:inherit;font:var(--fw-r) var(--fs-m)/1.3 var(--font-ui);text-align:start;cursor:pointer}.krZeile>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.krZeile:is(:hover,:focus-visible){background:var(--surf2)}.krZeile:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}.krZeile:disabled{opacity:.45;cursor:default;background:none}
@@ -866,7 +872,7 @@ body button:focus-visible,body a:focus-visible{outline:2px solid var(--ink);outl
 /* ===== Couture: Flächen statt Linien, eine Akzentfarbe, klare Schriftstufen ===== */
 body .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .gl-h .ic,.hjtoast .ic,.stglist .ic,.cptag .ic,small .ic,td .ic,.ced-h b .ic,.cpach i .ic,.hhstreak .ic{width:1.15em;height:1.15em;vertical-align:-.2em}
-body .btn,body .zbtns button,body .tsl button,body .vnav .zarr,body #znav .zarr,body .oswap,body .gl-prep,body .zplainbtns .btn{border:0;background:var(--surf2);color:var(--ink)}
+body .btn,body .zbtns button,body .vnav .zarr,body #znav .zarr,body .oswap,body .gl-prep,body .zplainbtns .btn{border:0;background:var(--surf2);color:var(--ink)}
 body .btn.pri,body .zbtns button.pri{background:var(--action);color:var(--action-ink);font-weight:var(--fw-b)}
 body .btn.on,body .zbtns button.on{background:color-mix(in srgb,var(--acc) 22%,var(--surf2));color:var(--ink)}
 body .btn:disabled,body .zbtns button:disabled{opacity:.4}
@@ -1038,7 +1044,7 @@ body .top #sw button.hjpOn{color:var(--ink)}
 @media(min-width:0px){#tview:not(.hide){display:flex;flex-direction:column;width:100%;max-width:var(--page);margin:0 auto}}
 @media(min-width:900px){#tview:not(.hide){max-width:var(--page)}:is(#tview,#prCard) .tvmini{grid-template-columns:repeat(4,minmax(0,1fr))}:is(#tview,#prCard) #tvgrid .tvmini:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))}:is(#tview,#prCard) .tvgrid>div:last-child{width:100%}}
 @media(min-width:0px){:is(#tview,#prCard) .tvgrid,#tview .tvnetw{display:contents}
-#tview #tvrate{order:1}#tview #tvprog{order:2}#tview #tvnet{order:3}#tview #tvnote{order:4}#tview #wmach{order:5}#tview #tvcosel{order:6}#tview #tvhello{order:7}
+#tview #tvrate{order:1}#tview #tvprog{order:2}#tview #tvnet{order:3}#tview #tvnote{order:4}#tview #wmach{order:5}
 #tview .wmmis{order:8}#tview .sodaily{order:9}#tview #soinbox,#tview .soinbox{order:10}:is(#tview,#prCard) .tvgrid>div:last-child{order:11}
 #tview #tvnet{max-height:300px;margin-top:calc(var(--sp-1) * 1.5)}}
 .tvr>span{white-space:nowrap;text-align:right}.tvrc>.tvh{margin:0 0 calc(var(--sp-1) * 1.5)}
@@ -1156,7 +1162,6 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
  #tvlist .tvrx{gap:var(--sp-2)}
  :is(#tview,#prCard) #tvskills,#tvlist{gap:var(--sp-2)}
 }
-.tvcorow{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-3) 0 calc(var(--sp-1) * 1.5)}.tvcorow .tvcol0{font-weight:var(--fw-b);margin-right:var(--sp-1)}.tvcorow .coav{width:32px;height:32px;font-size:var(--fs-l);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background-size:cover;background-position:center;flex:0 0 32px;overflow:hidden}.tvcorow .lnk{margin-left:auto;background:none;border:0;color:var(--accent,var(--art-amber35));font-weight:var(--fw-b);cursor:pointer;padding:var(--sp-1)}
 .tvcol{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);margin:calc(var(--sp-1) * 2.5) 0 calc(var(--sp-1) * 1.5);font-weight:var(--fw-b)}.tvcol select{flex:1;min-width:0}
 .wmt{display:block;text-align:left;font:inherit;color:var(--ink);border:0;background:var(--surf,var(--card));border-radius:var(--r-l);padding:calc(var(--sp-1) * 3.5)}.wmt.done{box-shadow:inset 0 0 0 1.5px var(--art-gold)}.wma{cursor:pointer}
 .wmh{display:flex;gap:var(--sp-3);align-items:center}.wmh>div:last-child{display:flex;flex-direction:column;min-width:0}.wmh small{color:var(--mute);font-size:var(--fs-xs)}.wmh b{font-size:var(--fs-l)}.wmc{color:var(--mute);font-size:var(--fs-xs)}
@@ -1210,9 +1215,9 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .board.cgb{display:block;position:relative;overflow:visible}.board.cgb>.cg-wrap{width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .cgb cg-board{background-color:var(--light);background-image:conic-gradient(var(--dark) 0 90deg,transparent 90deg 180deg,var(--dark) 180deg 270deg,transparent 270deg);background-size:25% 25%;border-radius:var(--r-s)}
 .cgb cg-board square.last-move{background-color:var(--b-last)}.cgb cg-board square.last-move:not(.oc){box-shadow:inset 0 0 0 2px var(--art-amber44a64)}.cgb cg-board square.selected{background-color:var(--b-sel)}
-.cgb cg-board square.move-dest:not(.oc)::after{content:'';position:absolute;inset:33%;border-radius:50%;background:var(--b-dest);pointer-events:none}
-.cgb cg-board square.move-dest:hover{background:color-mix(in srgb,var(--b-good) 25%,transparent)}
-.cgb cg-board square.oc.move-dest{background:radial-gradient(transparent 0%,transparent 79%,var(--b-dest) 80%)}
+.cgb:not(.zhAus) cg-board square.move-dest:not(.oc)::after{content:'';position:absolute;inset:33%;border-radius:50%;background:var(--b-dest);pointer-events:none}
+.cgb:not(.zhAus) cg-board square.move-dest:hover{background:color-mix(in srgb,var(--b-good) 25%,transparent)}
+.cgb:not(.zhAus) cg-board square.oc.move-dest{background:radial-gradient(transparent 0%,transparent 79%,var(--b-dest) 80%)}
 .cgb cg-board square.check{background:radial-gradient(ellipse at center,var(--art-red58) 0%,var(--art-red45b) 25%,var(--art-red33a0) 89%,var(--art-red31a0) 100%)}
 .cgb cg-board square.hint{box-shadow:inset 0 0 0 4px var(--b-hint);background:color-mix(in srgb,var(--b-hint) 14%,transparent)}.cgb cg-board square.err{background-color:var(--b-err)}
 /* Beide Achsen liegen im Rahmen. Spielfläche und Markierungen behalten dieselbe Bezugsfläche. */
@@ -1348,8 +1353,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div id="prStore" hidden>
  <div id="tvStats"></div><div id="prCloud"></div>
  <div id="tvDevelopment"></div>
- <div id="tvcosel" class="tvcosel"></div>
- <div id="tvhello"></div>
  <details id="tvtro"></details>
  <div id="tvrate"></div>
  <div class="tvgrid">
@@ -1415,6 +1418,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div id="mtEnde" class="krWahl hide" role="group"></div></div>
   <p class="tagesziel hide" id="tagesziel" role="status"></p>
   <p class="bsSagt hide" id="bsSagt" role="status"><i data-symbol="bluetooth"></i><span></span></p>
+  <section class="hide" id="openingLesson" aria-live="polite"></section>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="cobub mini" id="ocob"><span class="coav" id="ocoav"></span><div class="cotx"><b id="studyco"></b><div class="ztext" id="otext"></div></div></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><button type="button" class="sayx" data-sayx="coach" aria-label="Schließen"><span data-symbol="x"></span></button><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <section id="spAlt" class="hide" aria-label="Frühere Sprechblasen"></section>
   <div id="bdTool" class="hide"></div>
@@ -1428,7 +1432,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="row hide" id="promo"></div>
   <div class="msg" id="msg"></div>
   <div class="stat" id="stat"></div>
-  <div class="stat" id="trace"></div>
  </div>
 
  <div class="info" id="info">
@@ -1453,7 +1456,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div class="krHeim"><div class="cat" id="pickbody">
    <h3>1 · Erster Zug von Weiß</h3><div class="chips wchips" id="white"></div><p class="desc" id="wdesc"></p>
    <h3>2 · Antwort von Schwarz</h3><div id="black"></div>
-   <details class="note notex"><summary>Über die Daten und die Engine</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details>
+   <details class="note notex"><summary>Daten und Lizenzen</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details>
   </div>
  </div>
  </div>
@@ -1468,20 +1471,20 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 </div>
 <div id="addstore" class="hide"><div id="addopp">
  <div class="gsec"><h3 class="gl-h">Spieler von Lichess oder Chess.com nachbauen</h3>
-  <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud (noch) nicht eingerichtet – dafür braucht es die Schachtrainer Engine. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet die Engine unter Einstellungen → Schachtrainer ein (mit Verbindungstest).</p>
+  <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud noch nicht eingerichtet. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet es unter Einstellungen → Schachtrainer ein.</p>
    <div class="brow"><input id="bname" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button type="button" class="btn pri" id="bgo" data-i18n="find.go"></button></div>
    <p class="hint" id="bmsg" role="status" data-i18n="find.hint"></p>
    <button type="button" class="btn" id="bgall" data-i18n="gm.browse"></button>
    <div id="bfound"></div>
    <p class="hint" data-i18n="find.free"></p>
   </div>
-  <p class="hint" id="botmakeoff">Spieler nachbauen geht nur auf deinem Server, weil dafür Partien geladen und analysiert werden.</p>
+  <p class="hint" id="botmakeoff">Spieler nachbauen geht nur in deiner Nextcloud, weil dafür Partien geladen und ausgewertet werden.</p>
   <div id="bbuild"></div></div>
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
 <section id="zlogsheet" class="pg hide" aria-labelledby="zlogtitle"><div class="pgIn">
  <button type="button" class="btn pgBack" id="zlogx"><span data-symbol="chevron"></span><span class="vh">Zurück</span></button><h2 class="pgH" id="zlogtitle">Protokoll</h2>
- <div class="ced-b"><p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
+ <div class="ced-b"><p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: auf deinem Gerät rechnen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern.</p>
  <p class="hint" id="glogn"></p>
  <div id="glog" class="glog"></div>
  <button type="button" class="btn" id="glogcopy">Protokoll kopieren</button></div>
