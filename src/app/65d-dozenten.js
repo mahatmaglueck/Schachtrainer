@@ -1,7 +1,7 @@
 /* ================= Dozenten-Bereich =================
    Zugang im Kopf des eigenen Profils, nur für Gruppenadministration in Nextcloud. Der Server prüft das bei jeder Abfrage noch einmal
    (GroupController). Je Gruppe eine Reihe: neue Aufgabe, dahinter die laufenden, darunter die Mitglieder.
-   Wie die Aufgaben bei den Lernenden ankommen, steht in 40c-aufgaben.js. */
+   Wie die Aufgaben bei den Lernenden ankommen, steht in 40c-aufgaben.js. Alles zur Partie mit Fragen: 65e-partie-aufgeben.js. */
 const dzKnopf = () =>
   window.__NC?.teach
     ? `<button type="button" class="tdStreak" id="prDozent" title="${esc(T('dz.title'))}">${icon('users')}<span>${esc(T('dz.title'))}</span></button>`
@@ -62,7 +62,8 @@ async function dzPaint(w, fokus) {
 }
 
 /* ---------- Eine laufende Aufgabe: wer ist fertig, bis wann, zurücknehmen ----------
-   Die Reihenfolge ist die der Gruppe, nicht die des Könnens. Wie viele jemand gelöst hat, gibt der Server nicht heraus. */
+   Die Reihenfolge ist die der Gruppe, nicht die des Könnens. Wie viele jemand gelöst hat, gibt der Server nicht heraus.
+   Bei einer Partie mit Fragen stehen hier die Antworten (dzfLesen). */
 function dzStand(g, t) {
   const da = g.members.filter(m => t.to.includes(m.uid));
   return `<div class="tdGroupH"><h3>${esc(T('dz.state'))}</h3><small>${esc(T('dz.ready', { n: t.done.length, m: t.to.length }))}</small></div>
@@ -77,16 +78,30 @@ function dzAufgabe(g, t, w) {
   const s = hjPage(
     'dzaw',
     esc(dzTitel(t)),
-    `<p class="hint">${esc([g.name, t.goal > 1 ? T('dz.goal', { n: t.goal }) : '', T('dz.until', { d: dzTag(t.due) })].filter(Boolean).join(' · '))}</p>
-<section class="tdGroup" id="dzStand">${dzStand(g, t)}</section>
+    `<p class="hint">${esc([g.name, t.goal > 1 && t.kind !== 'game' ? T('dz.goal', { n: t.goal }) : '', T('dz.until', { d: dzTag(t.due) })].filter(Boolean).join(' · '))}</p>
+<section class="tdGroup" id="dzStand"></section>
 <button type="button" class="btn" id="dzWeg">${icon('trash')} ${esc(T('dz.take'))}</button>`,
   );
+  let k = 0;
+  const zeig = (g, t) => {
+    const box = s.querySelector('#dzStand');
+    box.innerHTML = t.kind === 'game' ? dzfLesen(g, t, k) : dzStand(g, t);
+    box.querySelectorAll('[data-dzfnr]').forEach(
+      b =>
+        (b.onclick = () => {
+          k = +b.dataset.dzfnr;
+          zeig(g, t);
+          box.querySelector(`[data-dzfnr="${k}"]`).focus({ preventScroll: true });
+        }),
+    );
+  };
+  zeig(g, t);
   // Seit dem Öffnen der Übersicht kann jemand weitergekommen sein.
   api('/api/groups')
     .then(j => {
       const g2 = j.groups.find(x => x.id === g.id),
         t2 = g2?.tasks.find(x => x.id === t.id);
-      if (t2 && s.isConnected) s.querySelector('#dzStand').innerHTML = dzStand(g2, t2);
+      if (t2 && s.isConnected) zeig(g2, t2);
     })
     .catch(stErr);
   $('dzWeg').onclick = async () => {
@@ -130,13 +145,23 @@ const dzWahl = kind =>
     end: () => ENDG.map(e => e.id),
     card: () => LP_SKILLS.map((s, i) => String(i + 1)).filter(id => LP_DECK[id]?.some(r => lpActive(+id, r))),
     pos: () => [],
+    game: () => [],
   })[kind]();
-const DZ_ART = { tac: 'puzzle', opening: 'book', end: 'crown', card: 'bulb', pos: 'edit' };
+const DZ_ART = { game: 'archive', tac: 'puzzle', opening: 'book', end: 'crown', card: 'bulb', pos: 'edit' };
 const dzArten = () =>
   Object.keys(DZ_ART).map(kind => ({
     id: kind,
-    t: T({ tac: 'sub.tactics', opening: 'theme.opening', end: 'theme.endgame', card: 'dz.card', pos: 'dz.pos' }[kind]),
-    r: kind === 'pos' ? T('dz.own') : T('dz.choices', { n: dzWahl(kind).length }),
+    t: T(
+      {
+        tac: 'sub.tactics',
+        opening: 'theme.opening',
+        end: 'theme.endgame',
+        card: 'dz.card',
+        pos: 'dz.pos',
+        game: 'dzf.k',
+      }[kind],
+    ),
+    r: kind === 'game' ? T('dzf.with') : kind === 'pos' ? T('dz.own') : T('dz.choices', { n: dzWahl(kind).length }),
     art: { ic: DZ_ART[kind] },
     attr: `data-dzkind="${kind}" aria-pressed="${DZ.neu.kind === kind}"`,
   }));
@@ -145,6 +170,7 @@ const dzKnoepfe = (name, L, an) =>
 function dzWas() {
   const D = DZ.neu,
     alle = dzWahl(D.kind);
+  if (D.kind === 'game') return dzfWas(D);
   if (D.kind === 'pos')
     return `<label for="dzFen">${esc(T('dz.fen'))}</label><input type="text" id="dzFen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.text)}">
 <div id="dzBrett"></div><label for="dzSol">${esc(T('dz.sol'))}</label><input type="text" id="dzSol" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.sol)}"><p class="hint" id="dzPosMsg" role="status"></p>`;
@@ -188,6 +214,7 @@ function dzNeu(g, w) {
     sol: '',
     pos: null,
     lauf: 0,
+    quiz: dzfEntwurf(),
   });
   const s = hjPage(
       'dznw',
@@ -204,12 +231,13 @@ function dzNeu(g, w) {
     stand = () => {
       const n = D.to.size;
       los.textContent = n === 1 ? T('dz.give1', { n: g.members.find(m => D.to.has(m.uid)).name }) : T('dz.give', { n });
-      los.disabled = !n || !D.due || (D.kind === 'pos' && !D.pos);
+      los.disabled = !n || !D.due || (D.kind === 'pos' && !D.pos) || (D.kind === 'game' && !dzfBereit(D.quiz));
       $('dzMsg').textContent = '';
     },
     was = () => {
       $('dzWas').innerHTML = dzWas();
       if (D.kind === 'pos') dzStellung(D, stand);
+      if (D.kind === 'game') dzfWasBind(D, was);
       s.querySelectorAll('[data-dzitem]').forEach(
         b =>
           (b.onclick = () => {
@@ -289,8 +317,10 @@ function dzNeu(g, w) {
           goal: viele ? D.goal : 1,
           due: D.due,
           ...(D.kind === 'pos' ? D.pos : {}),
+          ...(D.kind === 'game' ? { quiz: dzfPaket(D.quiz) } : {}),
         }),
       });
+      if (D.kind === 'game') ls.set(dzfEKey(), 'null');
       s.__close?.();
       // Wer selbst in der Gruppe ist, hat sie vielleicht auch bekommen.
       dzLoad().catch(stErr);

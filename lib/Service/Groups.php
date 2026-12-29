@@ -40,6 +40,12 @@ class Groups {
 		return $u && $u->isEnabled() && $group->inGroup($u) ? $u : null;
 	}
 
+	/** Ausgetreten? Ein gesperrtes Konto gilt noch als Mitglied, es kann wiederkommen. Gelöschte Konten räumt UserDeletedListener ab. */
+	public function left(IGroup $group, string $uid): bool {
+		$u = $this->users->get($uid);
+		return $u && !$group->inGroup($u);
+	}
+
 	public function name(string $uid): string {
 		return $this->users->get($uid)?->getDisplayName() ?? '';
 	}

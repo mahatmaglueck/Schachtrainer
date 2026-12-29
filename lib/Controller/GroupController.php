@@ -40,11 +40,11 @@ class GroupController extends Controller {
 	#[NoAdminRequired]
 	#[UserRateLimit(limit: 60, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/groups/tasks')]
-	public function give(string $group = '', array $to = [], string $kind = '', string $item = '', int $goal = 1, string $due = '', string $fen = '', string $moves = ''): JSONResponse {
+	public function give(string $group = '', array $to = [], string $kind = '', string $item = '', int $goal = 1, string $due = '', string $fen = '', string $moves = '', array $quiz = []): JSONResponse {
 		if (!$this->groups->group($this->uid(), $group)) {
 			return new JSONResponse(['detail' => 'Nur für die eigene Gruppe'], 403);
 		}
-		$task = Tasks::check($kind, $item, $goal, $due, $fen, $moves, time());
+		$task = Tasks::check($kind, $item, $goal, $due, $fen, $moves, time(), $quiz);
 		$id = $task ? $this->tasks->give($this->uid(), $group, array_map('strval', array_filter($to, 'is_scalar')), $task, time()) : null;
 		return $id ? new JSONResponse(['id' => $id]) : new JSONResponse(['detail' => 'Ungültige Aufgabe'], 400);
 	}
@@ -63,8 +63,9 @@ class GroupController extends Controller {
 	}
 
 	#[NoAdminRequired]
+	#[UserRateLimit(limit: 600, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/tasks/{id}', requirements: ['id' => '\d{1,18}'])]
-	public function progress(int $id, int $n = 0): JSONResponse {
-		return $this->tasks->progress($this->uid(), $id, $n, time()) ? new JSONResponse(['ok' => true]) : new JSONResponse(['detail' => 'Aufgabe nicht gefunden'], 404);
+	public function progress(int $id, int $n = 0, array $answers = []): JSONResponse {
+		return $this->tasks->progress($this->uid(), $id, $n, time(), $answers) ? new JSONResponse(['ok' => true]) : new JSONResponse(['detail' => 'Aufgabe nicht gefunden'], 404);
 	}
 }

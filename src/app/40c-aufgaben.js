@@ -2,7 +2,8 @@
    Wer in einer Gruppe ist, bekommt sie auf „Heute“ ganz oben, mit dem Namen des Dozenten. Verteilt wird im Dozenten-Bereich (65d-dozenten.js).
    Es zählt, was gelöst wird, egal von wo aus es begonnen wurde. Der Stand steht am Server (Tasks.php), so stimmt er auf jedem Gerät.
    SO.tasks: {id, kind, item, goal, n, due, fen, moves, from:{uid, name, group}, created}
-   kind: tac (Thema), opening (Platz in REP), end (Kennung aus ENDG), card (Lernkarte), pos (eigene Stellung in fen und moves) */
+   kind: tac (Thema), opening (Platz in REP), end (Kennung aus ENDG), card (Lernkarte), pos (eigene Stellung in fen und moves),
+   game (Partie mit Fragen, 64b-partiefragen.js): quiz {white, black, event, date, result, moves, q:[{at, k, t, o, m}]} und answers, die eigenen Antworten */
 async function dzLoad() {
   if (!window.__SERVER || typeof api != 'function') return;
   const j = await api('/api/tasks'),
@@ -10,14 +11,12 @@ async function dzLoad() {
     alt = SO.tasks || [],
     post = nrList();
   // Was gerade erst gelöst wurde oder noch auf das Netz wartet, kennt der Server noch nicht.
-  SO.tasks = neu.map(t => ({
-    ...t,
-    n: Math.max(
-      t.n,
-      alt.find(x => x.id === t.id)?.n || 0,
-      ...post.filter(x => x.path === '/api/tasks/' + t.id).map(x => x.body.n),
-    ),
-  }));
+  SO.tasks = neu.map(t => {
+    const da = [t, alt.find(x => x.id === t.id), ...post.filter(x => x.path === '/api/tasks/' + t.id).map(x => x.body)]
+      .filter(Boolean)
+      .sort((a, b) => b.n - a.n)[0];
+    return { ...t, n: da.n, ...(t.kind === 'game' ? { answers: da.answers } : {}) };
+  });
   const vorher = JSON.stringify(SO.teachers || []);
   SO.teachers = j?.teachers || [];
   if (view === 'coach' && vorher !== JSON.stringify(SO.teachers)) prMine();
@@ -31,8 +30,11 @@ const dzTitel = t =>
         ? trRaw(ENDG.find(e => e.id === t.item).t)
         : t.kind === 'card'
           ? T(LP_SKILLS[t.item - 1].label)
-          : T('dz.pos');
+          : t.kind === 'game'
+            ? dzfTitel(t.quiz)
+            : T('dz.pos');
 function dzArt(t) {
+  if (t.kind === 'game') return dzfArt(t.quiz, t.quiz.q[Math.min(t.n || 0, t.goal - 1)].at);
   if (t.kind === 'tac') return artTheme(t.item);
   if (t.kind === 'opening')
     return tdTaskArt({ action: 'opening', lesson: { rep: +t.item, side: REP[t.item].side, count: 3 } });
@@ -46,7 +48,19 @@ const dzTag = (due, o = { weekday: 'long', day: 'numeric', month: 'long' }) =>
 // Vorname. Steht der Nachname vorn, bleibt der ganze Name.
 const dzVor = name => (/,/.test(name) ? name : String(name).trim().split(/\s+/)[0]);
 
+/* Partie mit Fragen: was „Heute“, das Spielen und das Lesen der Antworten gemeinsam haben */
+const dzfTitel = q => [q.white, q.black].map(n => String(n || '?').split(',')[0]).join(' – ');
+// Aus Sicht der Seite, die zuerst selbst ziehen soll, sonst aus der von Weiß
+const dzfSeite = q => ((q.q.find(f => f.k === 'move')?.at || 0) % 2 ? 'b' : 'w');
+function dzfArt(q, at) {
+  const L = q.moves.split(' ').slice(0, at);
+  return { fen: tdFen('', L), last: L.at(-1)?.slice(0, 4), flip: dzfSeite(q) === 'b' };
+}
+const dzfStimmt = (f, a) =>
+  f.k === 'pick' ? f.o.every(([, ok], i) => ok === a.includes(i)) : f.k === 'move' ? f.m.some(m => m === a) : null;
+
 function dzGo(t) {
+  if (t.kind === 'game') return dzfPlay(t);
   if (t.kind === 'tac') return tdGo({ action: 'tac', theme: t.item });
   if (t.kind === 'end') return tdGo({ action: 'end', eg: t.item });
   if (t.kind === 'card') return lpFree(+t.item, true);
@@ -141,7 +155,7 @@ function dzSiehtText(from) {
     liste = (keys, ic, art) =>
       `<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
   return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
-<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state'], 'check', '')}
+<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer'], 'check', '')}
 <h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
 <p class="hint">${esc(T('dz.leave', { n }))}</p>`;
 }

@@ -2,10 +2,12 @@
 
 ## 1.95.17 – 2026-12-29
 
-- **Aufgaben für die Gruppe**: Wer eine Gruppe leitet, gibt im Dozenten-Bereich Aufgaben auf: Taktik, Eröffnung, Endspiel, Lernkarte oder eine eigene Stellung. Vier Fragen, ein Knopf: was, wie viele, für wen, bis wann. Zur eigenen Stellung schlägt die App die Lösung vor.
+- **Aufgaben für die Gruppe**: Wer eine Gruppe leitet, gibt im Dozenten-Bereich Aufgaben auf: eine Partie mit Fragen, Taktik, Eröffnung, Endspiel, Lernkarte oder eine eigene Stellung. Vier Fragen, ein Knopf: was, wie viele, für wen, bis wann. Zur eigenen Stellung schlägt die App die Lösung vor.
+- **Partie mit Fragen**: Der Dozent wählt eine Meisterpartie, eine eigene Partie oder fügt eine PGN ein, tippt auf einen Zug und schreibt eine oder mehrere Fragen dazu. Geantwortet wird mit einer Auswahl, mit eigenen Worten oder mit einem Zug auf dem Brett. Die Partie hält an jeder Frage an, die nächsten Züge kommen erst nach der Antwort. Auswahl und Zug prüft die App gleich, eigene Worte liest der Dozent. Unterbrechen geht jederzeit.
+- **Antworten lesen**: Zu jeder Frage sieht der Dozent die Stellung, die Lösung und was jede Person geantwortet hat. Die anderen in der Gruppe sehen es nicht.
 - **Sehen, wer fertig ist**: Ein Tipp auf eine laufende Aufgabe zeigt für jede Person „fertig“, „angefangen“ oder „offen“, in der Reihenfolge der Gruppe. Sind alle fertig, trägt die Kachel einen Haken. Was jemand ohne Netz gelöst hat, zählt nach, sobald es wieder da ist.
 - **Die Aufgabe steht ganz oben auf „Heute“**, mit dem Namen des Dozenten, dem Tag und deinem Stand. Es zählt alles, was du dazu löst, auch ohne Netz. Eine Benachrichtigung kommt höchstens einmal am Tag.
-- **„Was sieht mein Dozent?“** steht unten in deinem Profil, sobald jemand deine Gruppe leitet, und an jeder Aufgabe. Dort liest du, was er sieht: deinen Namen, die Aufgaben von ihm und wie weit du damit bist. Elo, Partien und alles andere bleiben bei dir. Verlässt du die Gruppe, sieht er nichts mehr.
+- **„Was sieht mein Dozent?“** steht unten in deinem Profil, sobald jemand deine Gruppe leitet, und an jeder Aufgabe. Dort liest du, was er sieht: deinen Namen, die Aufgaben von ihm, wie weit du damit bist und was du auf Fragen zu einer Partie antwortest. Elo, Partien und alles andere bleiben bei dir. Verlässt du die Gruppe, sieht er nichts mehr.
 
 ## 1.95.16 – 2026-12-29
 

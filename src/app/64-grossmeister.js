@@ -825,8 +825,9 @@ async function gmOpen(gid, pid) {
     stErr(e);
   }
 }
-/* Eine Partie geführt nachspielen. d: Züge, Bewertungen und Angaben. d.plain nennt die Quelle einer Partie ohne Großmeister. */
-async function gmPlay(d, { gid = '', side, label, back, study = false, ready = () => {} }) {
+/* Eine Partie geführt nachspielen. d: Züge, Bewertungen und Angaben. d.plain nennt die Quelle einer Partie ohne Großmeister.
+   quiz: eine Aufgabe mit Fragen, dann führt 64b-partiefragen.js durch die Partie. */
+async function gmPlay(d, { gid = '', side, label, back, study = false, quiz = null, ready = () => {} }) {
   const g = new Chess(),
     fens = [g.fen()],
     uci = [],
@@ -856,15 +857,21 @@ async function gmPlay(d, { gid = '', side, label, back, study = false, ready = (
     labels: [T('tour.start'), ...san.map((s, i) => sanNum(fens[i], [s]))],
     i: 0,
     max: 0,
-    k: -1,
+    quiz,
+    k: quiz ? quiz.answers.length : -1,
     keys: [],
-    state: 'prep',
+    state: quiz ? 'qstart' : 'prep',
     done: 0,
     hits: 0,
     notes: {},
     g: new Chess(),
     back: $('spback').title,
   };
+  // Schon beantwortet: Es geht an derselben Stelle weiter.
+  if (quiz?.n) {
+    GMR.max = quiz.quiz.q[quiz.n - 1].at;
+    while (GMR.i < GMR.max) mvUci(GMR.g, uci[GMR.i++]);
+  }
   SPV.sel = false;
   extEnter('gm');
   spSync();
@@ -875,7 +882,7 @@ async function gmPlay(d, { gid = '', side, label, back, study = false, ready = (
   draw();
   window.scrollTo(0, 0);
   $('spback').focus({ preventScroll: true });
-  if (!study) await gmPrepare(GMR);
+  if (!study && !quiz) await gmPrepare(GMR);
 }
 async function gmPrepare(r) {
   const miss = r.ev.map((e, i) => (e ? -1 : i)).filter(i => i >= 0);
@@ -967,6 +974,7 @@ function gmFocus() {
 }
 function gmTap(n) {
   const r = GMR;
+  if (r.quiz) return dzfTap(n);
   if (r.state !== 'ask' || r.i !== r.max) return;
   const pick = extSel(n);
   if (pick) gmAnswer(pick.u);
@@ -1017,6 +1025,7 @@ async function gmAnswer(u) {
 }
 function gmArrows() {
   const r = GMR;
+  if (r?.quiz) return dzfPfeile(r);
   if (r?.state !== 'told' || r.i !== r.max) return [];
   return [['b', r.told.uci.slice(0, 4)], ...r.told.marks];
 }
@@ -1062,6 +1071,7 @@ function gmCard() {
     return aiCard(r);
   }
   gmFrame(r);
+  if (r.quiz) return dzfCard(r);
   const d = r.d,
     source = d.plain ? T('gp.source', { n: d.plain }) : T('gm.source'),
     s = r.state,

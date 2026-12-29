@@ -38,8 +38,8 @@ namespace {
 	use OCA\Schachtrainer\Service\Tasks;
 	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Aufgaben: ' . $what); } }
 	$db = new OCP\IDBConnection();
-	$db->pdo->exec('CREATE TABLE st_tasks (id INTEGER PRIMARY KEY, owner_uid TEXT, group_id TEXT, kind TEXT, item TEXT, fen TEXT, moves TEXT, goal INTEGER, due TEXT, created INTEGER)');
-	$db->pdo->exec('CREATE TABLE st_task_people (id INTEGER PRIMARY KEY, task_id INTEGER, owner_uid TEXT, user_id TEXT, n INTEGER DEFAULT 0, done INTEGER DEFAULT 0, UNIQUE(task_id, user_id))');
+	$db->pdo->exec('CREATE TABLE st_tasks (id INTEGER PRIMARY KEY, owner_uid TEXT, group_id TEXT, kind TEXT, item TEXT, fen TEXT, moves TEXT, quiz TEXT, goal INTEGER, due TEXT, created INTEGER)');
+	$db->pdo->exec('CREATE TABLE st_task_people (id INTEGER PRIMARY KEY, task_id INTEGER, owner_uid TEXT, user_id TEXT, n INTEGER DEFAULT 0, done INTEGER DEFAULT 0, answers TEXT, UNIQUE(task_id, user_id))');
 	$sub = new OCP\Group\ISubAdmin(); $users = new OCP\IUserManager();
 	$ag = new Gruppe('ag', ['ada', 'ben', 'carl']);
 	$sub->of = ['jana' => ['ag' => $ag], 'otto' => ['alt' => new Gruppe('alt', ['dora'])]];
@@ -124,5 +124,37 @@ namespace {
 	// Zurücknehmen nur die eigene, samt Stand.
 	check($als('otto')->take(1)->status === 404 && $als('ben')->take(1)->status === 404 && $zahl('st_task_people') === 2, 'fremde Aufgabe bleibt');
 	check($als('jana')->take(1)->status === 200 && $zahl('st_tasks') === 0 && $zahl('st_task_people') === 0 && $als('ben')->mine()->data['tasks'] === [], 'zurückgenommen');
+
+	// Partie mit Fragen: Der Dozent stellt sie, die Lernenden antworten der Reihe nach. Was schon beantwortet ist, bleibt.
+	$partie = ['white' => 'Morphy', 'black' => 'Herzog', 'event' => 'Paris', 'date' => '1858', 'result' => '1-0', 'moves' => 'e2e4 e7e5 g1f3', 'geheim' => 'x', 'q' => [
+		['at' => 1, 'k' => 'pick', 't' => ' Was greift der Bauer an? ', 'o' => [['d5', true], ['e5', false], ['f5', true]], 'x' => 1],
+		['at' => 2, 'k' => 'move', 't' => 'Was spielst du?', 'm' => ['g1f3', 'b1c3']], ['at' => 3, 'k' => 'text', 't' => "Was nimmst\x07 du mit?"]]];
+	$mit = function (callable $f) use ($partie, $bald, $jetzt): ?array { $p = $partie; $f($p); return Tasks::check('game', '', 1, $bald, '', '', $jetzt, $p); };
+	foreach (['keine Züge' => fn (&$p) => $p['moves'] = '', 'Unsinn' => fn (&$p) => $p['moves'] = 'e2e4 <script>', 'keine Fragen' => fn (&$p) => $p['q'] = [], 'zu viele' => fn (&$p) => $p['q'] = array_fill(0, 31, $p['q'][0]),
+		'hinter dem Ende' => fn (&$p) => $p['q'][2]['at'] = 4, 'nicht der Reihe nach' => fn (&$p) => $p['q'][0]['at'] = 3, 'Text als Stelle' => fn (&$p) => $p['q'][0]['at'] = '1', 'ohne Frage' => fn (&$p) => $p['q'][0]['t'] = ' ',
+		'Frage zu lang' => fn (&$p) => $p['q'][0]['t'] = str_repeat('ä', 301), 'fremde Art' => fn (&$p) => $p['q'][0]['k'] = 'html', 'eine Antwort' => fn (&$p) => $p['q'][0]['o'] = [['d5', true]], 'nichts richtig' => fn (&$p) => $p['q'][0]['o'] = [['a', false], ['b', 'ja']],
+		'leere Antwort' => fn (&$p) => $p['q'][0]['o'][1][0] = '', 'ohne Zug' => fn (&$p) => $p['q'][1]['m'] = [], 'kein Zug' => fn (&$p) => $p['q'][1]['m'] = ['Sf3'], 'keine Liste' => fn (&$p) => $p['q'] = ['x']] as $was => $f) {
+		check($mit($f) === null, 'Partie ungültig: ' . $was);
+	}
+	check(Tasks::check('game', 'fork', 1, $bald, '', '', $jetzt, $partie) === null && Tasks::check('tac', 'fork', 1, $bald, '', '', $jetzt, $partie) !== null && !isset(Tasks::check('tac', 'fork', 1, $bald, '', '', $jetzt, $partie)['quiz']), 'nur bei dieser Art');
+	$pid = $als('jana')->give('ag', ['ada', 'ben'], 'game', '', 1, $bald, '', '', $partie)->data['id'];
+	$m = $als('ada')->mine()->data['tasks'][0];
+	check([$m['kind'], $m['goal'], $m['n'], $m['answers']] === ['game', 3, 0, []] && !isset($m['quiz']['geheim'], $m['quiz']['q'][0]['x']) && array_column($m['quiz']['q'], 't') === ['Was greift der Bauer an?', 'Was spielst du?', 'Was nimmst du mit?'] && $m['quiz']['q'][0]['o'] === [['d5', true], ['e5', false], ['f5', true]], 'Partie kommt an: ' . json_encode($m));
+	$sagt = fn (string $uid, array $a, int $n = 0): int => $als($uid)->progress($pid, $n, $a)->status;
+	$hat = fn (string $uid): array => $als($uid)->mine()->data['tasks'][0]['answers'];
+	foreach ([[[]], [[3]], [['0']], ['d5'], [7], [[0], 'Sf3'], [[0], [1]], [[0], 'g1f3', ' '], [[0], 'g1f3', str_repeat('a', 1001)]] as $a) { check($sagt('ada', $a) === 404 && $hat('ada') === [], 'passt nicht zur Frage: ' . json_encode($a)); }
+	check($sagt('ada', [], 3) === 200 && $als('ada')->mine()->data['tasks'][0]['n'] === 0, 'Ohne Antworten zählt die gemeldete Zahl nicht');
+	check($sagt('ada', [[2, 0, 0]], 1) === 200 && $hat('ada') === [[0, 2]] && $sagt('ada', [[1], 'b1c3']) === 200 && $hat('ada') === [[0, 2], 'b1c3'] && $sagt('ada', [[0]]) === 200 && $hat('ada') === [[0, 2], 'b1c3'], 'Beantwortetes bleibt: ' . json_encode($hat('ada')));
+	check($als('carl')->progress($pid, 0, [[0]])->status === 404 && $als('jana')->progress($pid, 0, [[0]])->status === 404 && $hat('ben') === [], 'niemand antwortet für andere');
+	// Lesen kann die Antworten nur Jana, nicht Otto und nicht Ben.
+	check($sagt('ada', [[0, 2], 'b1c3', "Entwickeln!\n<b>Zentrum</b>"]) === 200 && $als('ada')->mine()->data['tasks'] === [], 'Ada ist fertig');
+	$t = $sieht()['tasks'][0]; check($t['to'] === ['ada', 'ben'] && $t['done'] === ['ada'] && $t['answers'] === [[[0, 2], 'b1c3', "Entwickeln!\n<b>Zentrum</b>"], []] && $t['quiz']['white'] === 'Morphy', 'Jana liest: ' . json_encode($t));
+	check(!str_contains(json_encode([$als('ben')->mine()->data, $als('otto')->index()->data, $als('ben')->index()->data]), 'Zentrum'), 'sonst liest es niemand');
+	// Wer geht, dessen Antworten sind sofort nicht mehr zu sehen und nach dem täglichen Aufräumen gelöscht. Eine Sperre löscht nichts.
+	$users->off = ['ada']; $tasks->clean(time()); $users->off = []; check($zahl('st_task_people') === 2, 'gesperrt ist nicht ausgetreten');
+	$ag->m = ['ben', 'carl']; check($sieht()['tasks'][0]['answers'] === [[]], 'Ada hat die Gruppe verlassen');
+	$tasks->clean(time()); check($zahl('st_task_people') === 1 && !str_contains(json_encode($db->pdo->query('SELECT * FROM st_task_people')->fetchAll()), 'Zentrum'), 'Adas Antworten sind gelöscht'); $ag->m = ['ada', 'ben', 'carl'];
+	$sub->of = []; $tasks->clean(time()); $sub->of = $vorher; check($zahl('st_task_people') === 1, 'Ohne Dozenten bleibt es bis zum Ablauf');
+	$tasks->clean($in(7)); check($zahl('st_tasks') === 1, 'eine Woche nach dem Termin noch da'); $tasks->clean($in(9)); check($zahl('st_tasks') === 0 && $zahl('st_task_people') === 0, 'abgelaufen und gelöscht');
 	echo "Aufgaben: nur an die eigene Gruppe, jeder sieht nur seine, wer geht, verschwindet\n";
 }
