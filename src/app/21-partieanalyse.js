@@ -201,7 +201,7 @@ function reviewLesson(k) {
 function autoComment(k) {
   if (isBook(k)) {
     const L = GV.op.line,
-      ex = L.ch ? L.ch.m[k] : null;
+      ex = zugText(L, k);
     return {
       label: 'Theorie',
       kurz: `Hier verlässt du die Hauptvariante ${L.name}.`,

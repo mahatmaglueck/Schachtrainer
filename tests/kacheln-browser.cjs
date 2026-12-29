@@ -17,7 +17,7 @@ const RULES=[
  [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch|suche|reise|frieden|wache)$/,'ziel'],
  [/^(rival|episode|ep-|bot-|coach|dev|vg-learn|mini-|calendar$)/,'portrait'],
  [/^friend-/,'buchstabe'],
- [/^(nar-|ev-|soon-|ch-|diary|more$)/,'szene']
+ [/^(nar-|ev-|soon-|ch-|chp$|diary|more$)/,'szene']
 ]
 const SIGN={}
 module.exports=async function tiles(browser,out){

@@ -8296,6 +8296,1051 @@ gustav: As brancas mantêm o bispo e a pressão sobre F seis.
 zeigt: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de c8 entra em jogo via b7 e mira o centro. Depois as pretas costumam se libertar com …c5.
 gustav: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de C oito entra em jogo via B sete e mira o centro. Depois as pretas costumam se libertar com C cinco.
 
+[gustav-kb49b0cff]
+gustav: As brancas ocupam o centro e abrem caminho para a dama e o bispo.
+
+[gustav-ke219614a]
+gustav: As pretas respondem no centro e também abrem a dama e o bispo.
+
+[gustav-k321c342b]
+zeigt: O cavalo entra em jogo e já ataca e5.
+gustav: O cavalo entra em jogo e já ataca E cinco.
+
+[gustav-k30206c0d]
+zeigt: O cavalo protege e5 e ao mesmo tempo entra em jogo.
+gustav: O cavalo protege E cinco e ao mesmo tempo entra em jogo.
+
+[gustav-kc54f7284]
+zeigt: Este cavalo também ajuda: protege e4.
+gustav: Este cavalo também ajuda: protege E quatro.
+
+[gustav-kde217787]
+gustav: Agora os quatro cavalos já saíram. Daí vem o nome da abertura.
+
+[gustav-kb9f6f2f4]
+zeigt: O bispo ataca o cavalo de c6, que protege e5.
+gustav: O bispo ataca o cavalo de C seis, que protege E cinco.
+
+[gustav-k88b26aaa]
+zeigt: As pretas fazem o mesmo e atacam o cavalo de c3, que protege e4.
+gustav: As pretas fazem o mesmo e atacam o cavalo de C três, que protege E quatro.
+
+[gustav-k1adb44e7]
+gustav: O rei está seguro e a torre se aproxima do centro.
+
+[gustav-k94e57511]
+gustav: Este rei agora também está seguro.
+
+[gustav-kbe9dc309]
+zeigt: O peão apoia e4 e abre caminho para o bispo de c1.
+gustav: O peão apoia E quatro e abre caminho para o bispo de C um.
+
+[gustav-k2e770c6c]
+zeigt: Este peão apoia e5 e abre espaço para o bispo de c8.
+gustav: Este peão apoia E cinco e abre espaço para o bispo de C oito.
+
+[gustav-k88a6fd1c]
+zeigt: O bispo crava o cavalo de f6 contra a dama.
+gustav: O bispo crava o cavalo de F seis contra a dama.
+
+[gustav-k98da8cdf]
+gustav: O bispo captura o cavalo. Depois da recaptura, as brancas ficam com peões dobrados.
+
+[gustav-k10352046]
+gustav: As brancas recapturam com o peão. Assim a coluna b fica livre para a torre.
+
+[gustav-k5a774209]
+zeigt: A dama sai do caminho: o cavalo quer ir por d8 até e6 e de lá expulsar o bispo.
+gustav: A dama sai do caminho: o cavalo quer ir por D oito até E seis e de lá expulsar o bispo.
+
+[gustav-k73390fbd]
+zeigt: As brancas abrem o centro e atacam e5 ao mesmo tempo.
+gustav: As brancas abrem o centro e atacam E cinco ao mesmo tempo.
+
+[gustav-k4d2d026d]
+zeigt: As pretas trocam no centro em vez de continuar protegendo e5.
+gustav: As pretas trocam no centro em vez de continuar protegendo E cinco.
+
+[gustav-k35cca0c5]
+gustav: O cavalo recupera o peão e fica forte no centro.
+
+[gustav-kbbd040f1]
+zeigt: O cavalo parte para cima de e4.
+gustav: O cavalo parte para cima de E quatro.
+
+[gustav-k72060095]
+gustav: As brancas trocam os cavalos para que o peão de e possa avançar logo.
+
+[gustav-kba9670e1]
+gustav: As pretas recapturam com o peão de b e reforçam o centro.
+
+[gustav-k7627b205]
+zeigt: O peão ganha espaço e ataca o cavalo de f6.
+gustav: O peão ganha espaço e ataca o cavalo de F seis.
+
+[gustav-k8120b9a7]
+zeigt: A dama crava o peão de e5 contra o rei. Ele não pode capturar o cavalo.
+gustav: A dama crava o peão de E cinco contra o rei. Ele não pode capturar o cavalo.
+
+[gustav-kec98cce2]
+zeigt: A dama desfaz a cravada e protege e5. Agora o cavalo precisa sair.
+gustav: A dama desfaz a cravada e protege E cinco. Agora o cavalo precisa sair.
+
+[gustav-kdbef3e61]
+gustav: O cavalo desvia e continua no centro.
+
+[gustav-kf8ab7358]
+zeigt: O peão ataca o cavalo de d5.
+gustav: O peão ataca o cavalo de D cinco.
+
+[gustav-k3ef8222a]
+zeigt: O bispo crava o peão de c4: atrás dele está a dama.
+gustav: O bispo crava o peão de C quatro: atrás dele está a dama.
+
+[gustav-k71d9cf03]
+zeigt: Em vez de proteger e5, as pretas atacam e4.
+gustav: Em vez de proteger E cinco, as pretas atacam E quatro.
+
+[gustav-k5c88a76e]
+zeigt: O peão de e5 não está protegido, então as brancas o capturam.
+gustav: O peão de E cinco não está protegido, então as brancas o capturam.
+
+[gustav-k37bdbc9b]
+zeigt: Primeiro é preciso expulsar o cavalo. Capturar logo em e4 seria um erro.
+gustav: Primeiro é preciso expulsar o cavalo. Capturar logo em E quatro seria um erro.
+
+[gustav-k359a1730]
+gustav: O cavalo se põe a salvo.
+
+[gustav-k0791416a]
+gustav: As pretas recuperam o peão.
+
+[gustav-kaff476ec]
+zeigt: O peão vai ao centro e abre espaço para o bispo de c1.
+gustav: O peão vai ao centro e abre espaço para o bispo de C um.
+
+[gustav-k78175793]
+zeigt: O peão dá apoio firme ao cavalo em e4.
+gustav: O peão dá apoio firme ao cavalo em E quatro.
+
+[gustav-k11ea2e0b]
+zeigt: O bispo ataca o cavalo de e4 e abre espaço para o roque.
+gustav: O bispo ataca o cavalo de E quatro e abre espaço para o roque.
+
+[gustav-ked385cd6]
+zeigt: O cavalo parte para cima de d4.
+gustav: O cavalo parte para cima de D quatro.
+
+[gustav-ke0047a5b]
+gustav: O bispo entra em jogo e abre espaço para o roque.
+
+[gustav-k7d57ba8b]
+zeigt: As brancas atacam d5, o apoio do cavalo em e4.
+gustav: As brancas atacam D cinco, o apoio do cavalo em E quatro.
+
+[gustav-k97cbcd61]
+zeigt: O cavalo ataca o bispo que pressiona e4.
+gustav: O cavalo ataca o bispo que pressiona E quatro.
+
+[gustav-kc34b597b]
+zeigt: As pretas protegem e5 com o peão. É sólido, mas o bispo de f8 fica um pouco preso atrás.
+gustav: As pretas protegem E cinco com o peão. É sólido, mas o bispo de F oito fica um pouco preso atrás.
+
+[gustav-kaef0297e]
+zeigt: O cavalo protege e4 e ao mesmo tempo entra em jogo.
+gustav: O cavalo protege E quatro e ao mesmo tempo entra em jogo.
+
+[gustav-ke751e6a1]
+zeigt: Este cavalo também ajuda: protege e5.
+gustav: Este cavalo também ajuda: protege E cinco.
+
+[gustav-k34dd0f11]
+zeigt: O bispo mira f7, o ponto mais fraco das pretas.
+gustav: O bispo mira F sete, o ponto mais fraco das pretas.
+
+[gustav-ka43d613c]
+zeigt: As brancas oferecem um peão para desviar e5 e abrir a coluna f.
+gustav: As brancas oferecem um peão para desviar E cinco e abrir a coluna f.
+
+[gustav-kfad4a57f]
+gustav: As pretas aceitam a oferta e têm um peão a mais.
+
+[gustav-ka2314bde]
+zeigt: O cavalo entra em jogo e evita um xeque da dama em h4.
+gustav: O cavalo entra em jogo e evita um xeque da dama em H quatro.
+
+[gustav-k98666ac6]
+zeigt: As pretas protegem o peão ganho em f4.
+gustav: As pretas protegem o peão ganho em F quatro.
+
+[gustav-kee2e8e7b]
+gustav: As brancas atacam logo a cadeia de peões, antes que as pretas a consolidem.
+
+[gustav-kd326460c]
+zeigt: O peão ataca o cavalo de f3.
+gustav: O peão ataca o cavalo de F três.
+
+[gustav-kbf7a624e]
+zeigt: O cavalo salta para o centro e ataca g4.
+gustav: O cavalo salta para o centro e ataca G quatro.
+
+[gustav-k8fcaf7a0]
+zeigt: O cavalo protege g4 e ao mesmo tempo ataca e4.
+gustav: O cavalo protege G quatro e ao mesmo tempo ataca E quatro.
+
+[gustav-k501a24ce]
+zeigt: O cavalo entra em jogo e já ataca e4.
+gustav: O cavalo entra em jogo e já ataca E quatro.
+
+[gustav-k8e16853d]
+zeigt: O peão ataca e5 pelo lado.
+gustav: O peão ataca E cinco pelo lado.
+
+[gustav-kd1a2e33d]
+zeigt: As pretas respondem no centro e atacam e4.
+gustav: As pretas respondem no centro e atacam E quatro.
+
+[gustav-kd5bfbb4a]
+zeigt: As brancas capturam o peão e atacam o cavalo de f6.
+gustav: As brancas capturam o peão e atacam o cavalo de F seis.
+
+[gustav-k4d7a3238]
+zeigt: As pretas preparam o avanço para d5. O bispo de c8 fica por enquanto preso atrás.
+gustav: As pretas preparam o avanço para D cinco. O bispo de C oito fica por enquanto preso atrás.
+
+[gustav-k7a452395]
+gustav: As brancas colocam dois peões lado a lado no centro.
+
+[gustav-k371b5e65]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim e4 perde sua proteção.
+gustav: O bispo crava o cavalo de C três contra o rei. Assim E quatro perde sua proteção.
+
+[gustav-kec35f5a4]
+gustav: O peão avança, ganha espaço e aperta as pretas.
+
+[gustav-k0d7661cd]
+zeigt: As pretas atacam d4, a base da cadeia de peões branca.
+gustav: As pretas atacam D quatro, a base da cadeia de peões branca.
+
+[gustav-kcb757055]
+gustav: As brancas perguntam ao bispo: capturar ou recuar?
+
+[gustav-k2a0514cb]
+zeigt: As brancas recapturam e assim apoiam d4.
+gustav: As brancas recapturam e assim apoiam D quatro.
+
+[gustav-k2a12c573]
+zeigt: Em f6 o peão capturaria o cavalo. Por isso ele vai para e7.
+gustav: Em F seis o peão capturaria o cavalo. Por isso ele vai para E sete.
+
+[gustav-kb1eee635]
+zeigt: A dama ataca g7. O bispo preto não está mais lá para proteger.
+gustav: A dama ataca G sete. O bispo preto não está mais lá para proteger.
+
+[gustav-keb252a0f]
+zeigt: O rei se põe em segurança e protege g7.
+gustav: O rei se põe em segurança e protege G sete.
+
+[gustav-k46efa821]
+zeigt: As pretas preparam o avanço para d5 e deixam o caminho livre para o bispo de c8.
+gustav: As pretas preparam o avanço para D cinco e deixam o caminho livre para o bispo de C oito.
+
+[gustav-ke0064256]
+gustav: As pretas trocam no centro e atraem o cavalo para a frente.
+
+[gustav-kab0723d9]
+zeigt: O bispo sai na frente dos peões e ataca o cavalo de e4.
+gustav: O bispo sai na frente dos peões e ataca o cavalo de E quatro.
+
+[gustav-kcb7b3e88]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em f5.
+gustav: O cavalo desvia e ataca por sua vez o bispo em F cinco.
+
+[gustav-kbfc40a63]
+gustav: O bispo recua e continua na mesma diagonal.
+
+[gustav-k54b1a699]
+gustav: As brancas ameaçam prender o bispo com o próximo lance de peão.
+
+[gustav-k77c22cbf]
+zeigt: O peão cria uma casa de recuo para o bispo em h7.
+gustav: O peão cria uma casa de recuo para o bispo em H sete.
+
+[gustav-kc3d7635d]
+zeigt: O cavalo entra em jogo e quer seguir para e5.
+gustav: O cavalo entra em jogo e quer seguir para E cinco.
+
+[gustav-kc33c7791]
+zeigt: O cavalo entra em jogo e vigia e5.
+gustav: O cavalo entra em jogo e vigia E cinco.
+
+[gustav-k4be155f7]
+zeigt: O peão ganha espaço e ataca o bispo de g6.
+gustav: O peão ganha espaço e ataca o bispo de G seis.
+
+[gustav-kc9c395cf]
+zeigt: Assim se propõe a troca do forte bispo de h7.
+gustav: Assim se propõe a troca do forte bispo de H sete.
+
+[gustav-k7711d71d]
+gustav: As pretas aceitam a troca.
+
+[gustav-kd3ad6923]
+gustav: A dama recaptura e entra em jogo.
+
+[gustav-k1b5ab150]
+gustav: As pretas deixam por enquanto o centro para as brancas e o atacam depois.
+
+[gustav-k8209af49]
+zeigt: O bispo terá seu lugar em g7. De lá, mira o tabuleiro de ponta a ponta.
+gustav: O bispo terá seu lugar em G sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[gustav-k85c8a777]
+zeigt: O bispo apoia d4 e abre caminho para a dama e o roque grande.
+gustav: O bispo apoia D quatro e abre caminho para a dama e o roque grande.
+
+[gustav-kc3c0ed91]
+gustav: O bispo ocupa seu lugar na grande diagonal. Logo será possível rocar.
+
+[gustav-kb36131a1]
+zeigt: A dama libera o caminho para o roque grande e apoia um lance de bispo para h6.
+gustav: A dama libera o caminho para o roque grande e apoia um lance de bispo para H seis.
+
+[gustav-ke97b7c6a]
+zeigt: As pretas preparam o avanço para b5.
+gustav: As pretas preparam o avanço para B cinco.
+
+[gustav-kab5eb550]
+zeigt: O peão apoia e4 e mantém o cavalo longe de g4.
+gustav: O peão apoia E quatro e mantém o cavalo longe de G quatro.
+
+[gustav-kaed76301]
+zeigt: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de c3.
+gustav: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de C três.
+
+[gustav-k7f4452ff]
+zeigt: O bispo está na grande diagonal e mira d4.
+gustav: O bispo está na grande diagonal e mira D quatro.
+
+[gustav-k32b91e9c]
+zeigt: O peão freia o avanço para e5.
+gustav: O peão freia o avanço para E cinco.
+
+[gustav-k1936d9ca]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para c5.
+gustav: O cavalo entra em jogo e depois ajudará no avanço para C cinco.
+
+[gustav-k7be443f1]
+gustav: As brancas capturam o peão e atraem a dama para fora.
+
+[gustav-k25653f36]
+gustav: As pretas recuperam o peão. Em troca, a dama fica cedo em campo aberto.
+
+[gustav-k743e1a34]
+zeigt: O cavalo entra em jogo e ataca a dama em d5.
+gustav: O cavalo entra em jogo e ataca a dama em D cinco.
+
+[gustav-k2da766e7]
+gustav: A dama vai para a lateral. Lá não é tão fácil expulsá-la.
+
+[gustav-kcdbb223a]
+zeigt: O cavalo entra em jogo e vigia d5.
+gustav: O cavalo entra em jogo e vigia D cinco.
+
+[gustav-kc39c81ff]
+zeigt: Este cavalo também vigia o centro, principalmente e5.
+gustav: Este cavalo também vigia o centro, principalmente E cinco.
+
+[gustav-ke8cbbd77]
+gustav: O bispo sai antes que o peão de e feche seu caminho.
+
+[gustav-kfcfa5620]
+zeigt: O cavalo ataca e4 e atrai os peões brancos para a frente.
+gustav: O cavalo ataca E quatro e atrai os peões brancos para a frente.
+
+[gustav-k53b6a4fd]
+zeigt: O peão ataca e5.
+gustav: O peão ataca E cinco.
+
+[gustav-k7f392621]
+zeigt: O bispo crava o cavalo de f3 contra a dama.
+gustav: O bispo crava o cavalo de F três contra a dama.
+
+[gustav-ka102026a]
+gustav: O bispo desfaz a cravada e abre espaço para o roque.
+
+[gustav-k0a8141fd]
+zeigt: O peão dá apoio firme ao cavalo em d5.
+gustav: O peão dá apoio firme ao cavalo em D cinco.
+
+[gustav-kba037c30]
+zeigt: O peão ganha espaço e ataca o cavalo de d5.
+gustav: O peão ganha espaço e ataca o cavalo de D cinco.
+
+[gustav-k4450f84f]
+zeigt: O cavalo desvia e ataca c4.
+gustav: O cavalo desvia e ataca C quatro.
+
+[gustav-kc18e81cc]
+gustav: As pretas tiram primeiro um cavalo e ainda não mostram seu plano.
+
+[gustav-k40571768]
+zeigt: O bispo terá seu lugar em b7. De lá, mira o tabuleiro de ponta a ponta.
+gustav: O bispo terá seu lugar em B sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[gustav-k6ff6dbae]
+zeigt: O bispo põe e4 na mira.
+gustav: O bispo põe E quatro na mira.
+
+[gustav-k6da9e55d]
+zeigt: O bispo protege e4 e abre espaço para o roque.
+gustav: O bispo protege E quatro e abre espaço para o roque.
+
+[gustav-kd146a8c7]
+zeigt: O peão libera o caminho para o bispo de f8.
+gustav: O peão libera o caminho para o bispo de F oito.
+
+[gustav-k5f9ba5b3]
+zeigt: O peão ataca d4 pelo lado.
+gustav: O peão ataca D quatro pelo lado.
+
+[gustav-kcd93514a]
+zeigt: O peão apoia d4 com firmeza. Se houver captura ali, um peão recaptura.
+gustav: O peão apoia D quatro com firmeza. Se houver captura ali, um peão recaptura.
+
+[gustav-k69fc441a]
+gustav: As brancas ocupam o centro. A dama já protege este peão.
+
+[gustav-k58f9a04d]
+zeigt: O cavalo entra em jogo e impede que as brancas joguem logo e4.
+gustav: O cavalo entra em jogo e impede que as brancas joguem logo E quatro.
+
+[gustav-ka720abc7]
+zeigt: As brancas ganham espaço e controlam d5.
+gustav: As brancas ganham espaço e controlam D cinco.
+
+[gustav-ka0923803]
+zeigt: O cavalo entra em jogo e prepara e4.
+gustav: O cavalo entra em jogo e prepara E quatro.
+
+[gustav-k5fe7818f]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim o peão ainda não chega a e4.
+gustav: O bispo crava o cavalo de C três contra o rei. Assim o peão ainda não chega a E quatro.
+
+[gustav-ke4846a30]
+zeigt: A dama protege c3. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+gustav: A dama protege C três. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+
+[gustav-k660cbdc9]
+gustav: O bispo captura o cavalo antes de ser expulso.
+
+[gustav-kdb9755a7]
+gustav: A dama recaptura. As brancas agora têm os dois bispos contra bispo e cavalo.
+
+[gustav-kf887d74b]
+zeigt: As pretas respondem no centro e atacam c4.
+gustav: As pretas respondem no centro e atacam C quatro.
+
+[gustav-kbd2026f7]
+gustav: As pretas capturam o peão e atraem a dama para a frente.
+
+[gustav-k938d16f8]
+gustav: A dama recupera o peão.
+
+[gustav-kcf367799]
+zeigt: Este bispo também vai para a grande diagonal, em g2.
+gustav: Este bispo também vai para a grande diagonal, em G dois.
+
+[gustav-k33ba78db]
+zeigt: O bispo ataca c4 e atrapalha a montagem das brancas.
+gustav: O bispo ataca C quatro e atrapalha a montagem das brancas.
+
+[gustav-k97570e52]
+zeigt: O peão apoia c4.
+gustav: O peão apoia C quatro.
+
+[gustav-k6f4875e2]
+gustav: O xeque atrai o bispo branco para uma casa pior.
+
+[gustav-k1a0e532f]
+gustav: O bispo se interpõe e oferece a troca.
+
+[gustav-kec6b0711]
+zeigt: O bispo recua. Em d2 o bispo branco agora atrapalha as próprias peças.
+gustav: O bispo recua. Em D dois o bispo branco agora atrapalha as próprias peças.
+
+[gustav-kdd14fd04]
+zeigt: As pretas preparam o avanço para d5.
+gustav: As pretas preparam o avanço para D cinco.
+
+[gustav-k0eee08e9]
+zeigt: O bispo encontra uma casa melhor e libera d2 para o cavalo.
+gustav: O bispo encontra uma casa melhor e libera D dois para o cavalo.
+
+[gustav-k102ad916]
+zeigt: O bispo terá seu lugar em g2. De lá, mira o tabuleiro de ponta a ponta.
+gustav: O bispo terá seu lugar em G dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[gustav-k50fff574]
+zeigt: O bispo põe d5 na mira.
+gustav: O bispo põe D cinco na mira.
+
+[gustav-k479a2975]
+gustav: As pretas capturam o peão e com isso abrem a diagonal para o bispo branco.
+
+[gustav-kb7532373]
+zeigt: A dama ataca c4 e quer recuperar o peão.
+gustav: A dama ataca C quatro e quer recuperar o peão.
+
+[gustav-k12d74d80]
+zeigt: O peão ganha espaço e ataca a dama em c4.
+gustav: O peão ganha espaço e ataca a dama em C quatro.
+
+[gustav-kb919675e]
+gustav: A dama recua e continua na coluna c.
+
+[gustav-kb405266f]
+gustav: O bispo enfrenta o bispo branco na grande diagonal.
+
+[gustav-k05e43020]
+gustav: As brancas montam um amplo centro de peões.
+
+[gustav-k25c318d7]
+zeigt: O cavalo protege d4 e ao mesmo tempo entra em jogo.
+gustav: O cavalo protege D quatro e ao mesmo tempo entra em jogo.
+
+[gustav-k030aff22]
+zeigt: As pretas respondem no centro e atacam d4.
+gustav: As pretas respondem no centro e atacam D quatro.
+
+[gustav-k42b647f0]
+zeigt: O cavalo aumenta a pressão sobre d4.
+gustav: O cavalo aumenta a pressão sobre D quatro.
+
+[gustav-k743b601a]
+zeigt: O peão ganha espaço e ataca o cavalo de c6.
+gustav: O peão ganha espaço e ataca o cavalo de C seis.
+
+[gustav-kcab6a505]
+gustav: O cavalo desvia e vai para a ala do rei. É lá que as pretas querem atacar.
+
+[gustav-k3c441a6c]
+gustav: As brancas trocam e atraem o cavalo para o centro.
+
+[gustav-ke4600e52]
+gustav: O cavalo se troca em vez de recuar.
+
+[gustav-ke1025046]
+zeigt: De e2 o cavalo protege d4. Se um bispo for a g4, o peão de f o expulsa.
+gustav: De E dois o cavalo protege D quatro. Se um bispo for a G quatro, o peão de f o expulsa.
+
+[gustav-k437d34e2]
+zeigt: O bispo reforça ainda mais d4.
+gustav: O bispo reforça ainda mais D quatro.
+
+[gustav-k198819f7]
+gustav: O peão passa direto e aperta as pretas.
+
+[gustav-k3870a942]
+zeigt: O peão ataca d5 pelo lado.
+gustav: O peão ataca D cinco pelo lado.
+
+[gustav-kf5b38130]
+zeigt: O cavalo protege d5 e ao mesmo tempo entra em jogo.
+gustav: O cavalo protege D cinco e ao mesmo tempo entra em jogo.
+
+[gustav-kbf23c55b]
+gustav: As pretas trocam e abrem a coluna e.
+
+[gustav-k4bd47dc9]
+gustav: O peão recaptura e mantém a vantagem de espaço.
+
+[gustav-k7e8fc3e6]
+zeigt: O cavalo entra em jogo e prepara e5.
+gustav: O cavalo entra em jogo e prepara E cinco.
+
+[gustav-ke0911d1b]
+zeigt: A torre vai para a coluna e e ataca e4.
+gustav: A torre vai para a coluna e e ataca E quatro.
+
+[gustav-k30ec1513]
+gustav: As pretas sacrificam um peão para abrir linhas na ala da dama.
+
+[gustav-kea002406]
+gustav: As brancas aceitam a oferta e têm um peão a mais.
+
+[gustav-kdc80b926]
+gustav: As pretas oferecem logo outra troca para abrir a coluna a.
+
+[gustav-k4147e2ba]
+gustav: As brancas capturam também o segundo peão.
+
+[gustav-k7c3f75b8]
+gustav: O bispo recupera um peão e fica numa longa diagonal.
+
+[gustav-k32daeb76]
+gustav: O peão ocupa o centro, mesmo que agora os bispos sejam trocados.
+
+[gustav-kd37bac43]
+gustav: Depois da troca, o rei branco precisa recapturar e não pode mais rocar.
+
+[gustav-k3cc58770]
+zeigt: O rei recaptura e depois vai para a segurança por g2.
+gustav: O rei recaptura e depois vai para a segurança por G dois.
+
+[gustav-ke0f48bbe]
+zeigt: As pretas respondem no centro e impedem que as brancas joguem também e4.
+gustav: As pretas respondem no centro e impedem que as brancas joguem também E quatro.
+
+[gustav-kbabb7925]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f1.
+gustav: O peão apoia D quatro e abre caminho para o bispo de F um.
+
+[gustav-k35c11000]
+zeigt: Este peão apoia d5 e abre espaço para o bispo de f8.
+gustav: Este peão apoia D cinco e abre espaço para o bispo de F oito.
+
+[gustav-k9eea98b0]
+zeigt: Este cavalo apoia o avanço para e4.
+gustav: Este cavalo apoia o avanço para E quatro.
+
+[gustav-kba0e95a2]
+zeigt: Assim se propõe a troca do forte bispo de f4.
+gustav: Assim se propõe a troca do forte bispo de F quatro.
+
+[gustav-k178e4133]
+gustav: O bispo recua. Se as pretas o capturarem, a coluna h se abre para as brancas.
+
+[gustav-k595e43bb]
+zeigt: O bispo mira h7, bem ao lado do rei preto.
+gustav: O bispo mira H sete, bem ao lado do rei preto.
+
+[gustav-kde7e83cb]
+zeigt: O bispo ataca o cavalo de f6 antes que as pretas se organizem.
+gustav: O bispo ataca o cavalo de F seis antes que as pretas se organizem.
+
+[gustav-kdfac0a07]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em g5.
+gustav: O cavalo desvia e ataca por sua vez o bispo em G cinco.
+
+[gustav-k85b7869b]
+gustav: O bispo desvia e continua ativo.
+
+[gustav-kac169a7a]
+zeigt: O peão ataca o cavalo de e4.
+gustav: O peão ataca o cavalo de E quatro.
+
+[gustav-kac9c9d92]
+gustav: O xeque dá às pretas tempo para o cavalo.
+
+[gustav-k23578f17]
+zeigt: O peão se interpõe e apoia d4.
+gustav: O peão se interpõe e apoia D quatro.
+
+[gustav-k4eec1b74]
+zeigt: O peão apoia d5 e deixa o caminho livre para o bispo de c8.
+gustav: O peão apoia D cinco e deixa o caminho livre para o bispo de C oito.
+
+[gustav-kc4b9532d]
+zeigt: O cavalo aumenta a pressão sobre d5.
+gustav: O cavalo aumenta a pressão sobre D cinco.
+
+[gustav-k9712d138]
+zeigt: As pretas capturam o peão e querem mantê-lo com b5.
+gustav: As pretas capturam o peão e querem mantê-lo com B cinco.
+
+[gustav-k81d8d164]
+zeigt: O peão impede que as pretas protejam o peão de c4 com b5.
+gustav: O peão impede que as pretas protejam o peão de C quatro com B cinco.
+
+[gustav-kda5ad8f1]
+zeigt: As brancas abrem o caminho do bispo até o peão de c4.
+gustav: As brancas abrem o caminho do bispo até o peão de C quatro.
+
+[gustav-k9b49c7ca]
+gustav: O bispo recupera o peão.
+
+[gustav-k1a7a10bd]
+gustav: As pretas capturam o peão e, em troca, deixam o centro para as brancas.
+
+[gustav-kacf787d4]
+gustav: Em vez de proteger, as pretas também oferecem um peão.
+
+[gustav-kda02db26]
+gustav: O peão avança bastante e atrapalha o desenvolvimento das brancas.
+
+[gustav-kbeb171c9]
+zeigt: O cavalo entra em jogo e já ataca d4.
+gustav: O cavalo entra em jogo e já ataca D quatro.
+
+[gustav-k963cf640]
+zeigt: O cavalo protege d4 e ao mesmo tempo ataca e5.
+gustav: O cavalo protege D quatro e ao mesmo tempo ataca E cinco.
+
+[gustav-k1bc6c4cb]
+zeigt: O bispo entra em jogo e ataca c4.
+gustav: O bispo entra em jogo e ataca C quatro.
+
+[gustav-ke13a6834]
+zeigt: O cavalo entra em jogo e vigia e4.
+gustav: O cavalo entra em jogo e vigia E quatro.
+
+[gustav-kd2eeca37]
+zeigt: O peão de f controla e4 e abre espaço para jogar na ala do rei.
+gustav: O peão de f controla E quatro e abre espaço para jogar na ala do rei.
+
+[gustav-kcd29a880]
+zeigt: Este bispo também vai para a grande diagonal, em g7.
+gustav: Este bispo também vai para a grande diagonal, em G sete.
+
+[gustav-k2fc7fbee]
+gustav: Este bispo também está agora numa grande diagonal e mira o centro.
+
+[gustav-k91453163]
+zeigt: As pretas preparam o avanço para e5.
+gustav: As pretas preparam o avanço para E cinco.
+
+[gustav-kd5b09bf0]
+zeigt: Daqui o cavalo controla d5.
+gustav: Daqui o cavalo controla D cinco.
+
+[gustav-kbe91f796]
+zeigt: A dama ajuda no avanço para e5 e pode passar para a ala do rei.
+gustav: A dama ajuda no avanço para E cinco e pode passar para a ala do rei.
+
+[gustav-k0b9325e4]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para e5.
+gustav: O cavalo entra em jogo e depois ajudará no avanço para E cinco.
+
+[gustav-k0ffc2092]
+gustav: Aqui também o bispo abre espaço para o roque.
+
+[gustav-kac2f810e]
+zeigt: O peão vigia d5 e abre para a dama o caminho até c7.
+gustav: O peão vigia D cinco e abre para a dama o caminho até C sete.
+
+[gustav-k51f53d82]
+zeigt: O peão ataca o cavalo de c6.
+gustav: O peão ataca o cavalo de C seis.
+
+[gustav-k324f68c3]
+zeigt: O cavalo aumenta a pressão sobre e4.
+gustav: O cavalo aumenta a pressão sobre E quatro.
+
+[gustav-k4df9e412]
+zeigt: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com c5.
+gustav: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com C cinco.
+
+[gustav-kc9b6f543]
+gustav: As pretas fecham o centro e garantem espaço ali.
+
+[gustav-k34d66278]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f1.
+gustav: O peão apoia D cinco e abre caminho para o bispo de F um.
+
+[gustav-kef65fd2d]
+gustav: As pretas sacrificam um peão por ameaças rápidas. Com jogo preciso, as brancas ficam melhor.
+
+[gustav-k34e284a4]
+zeigt: A dama ataca e5 mais uma vez.
+gustav: A dama ataca E cinco mais uma vez.
+
+[gustav-k9f998365]
+zeigt: A dama protege e5 a partir do centro.
+gustav: A dama protege E cinco a partir do centro.
+
+[gustav-k98972ef1]
+gustav: As pretas entregam o peão de vez e abrem linhas para suas peças.
+
+[gustav-kecb12906]
+zeigt: O cavalo recaptura e ataca a dama em d5.
+gustav: O cavalo recaptura e ataca a dama em D cinco.
+
+[gustav-kfccce5d0]
+gustav: As brancas tiram primeiro o cavalo e ainda não decidem os peões.
+
+[gustav-kbf6d0c1e]
+gustav: As pretas também esperam e tiram o cavalo.
+
+[gustav-kdc3be081]
+zeigt: As brancas preparam o avanço para e4.
+gustav: As brancas preparam o avanço para E quatro.
+
+[gustav-kb661fc83]
+gustav: As brancas ocupam agora o centro, com o rei já em segurança.
+
+[gustav-kc724b631]
+gustav: As pretas respondem no centro do mesmo jeito.
+
+[gustav-k075a1849]
+gustav: As pretas ganham espaço no centro.
+
+[gustav-k2ad10d9e]
+zeigt: O peão apoia d5.
+gustav: O peão apoia D cinco.
+
+[gustav-k4d495c2e]
+zeigt: Este bispo também vai para a grande diagonal, em b2.
+gustav: Este bispo também vai para a grande diagonal, em B dois.
+
+[gustav-k47341eec]
+gustav: As pretas ganham espaço na ala da dama.
+
+[gustav-k2fbdfb17]
+zeigt: O cavalo entra em jogo e vigia d4.
+gustav: O cavalo entra em jogo e vigia D quatro.
+
+[gustav-k3ecf9c03]
+zeigt: O peão mantém as peças adversárias longe de d4.
+gustav: O peão mantém as peças adversárias longe de D quatro.
+
+[gustav-k849d3c78]
+gustav: As pretas colocam dois peões lado a lado no centro.
+
+[gustav-k1972497d]
+zeigt: As brancas revidam no centro e atacam d5.
+gustav: As brancas revidam no centro e atacam D cinco.
+
+[gustav-ka1930f35]
+zeigt: O peão controla d4 sem ocupar logo o centro.
+gustav: O peão controla D quatro sem ocupar logo o centro.
+
+[gustav-kc1223452]
+zeigt: A resposta é simétrica: este peão controla d5.
+gustav: A resposta é simétrica: este peão controla D cinco.
+
+[gustav-kae2e8200]
+zeigt: Este cavalo também vigia o centro, principalmente d5.
+gustav: Este cavalo também vigia o centro, principalmente D cinco.
+
+[gustav-k9b6263ff]
+gustav: As brancas abrem o centro assim que o rei está seguro.
+
+[gustav-kd61e747f]
+gustav: As pretas trocam seu peão de c por um peão do centro.
+
+[gustav-k4b15b62a]
+gustav: As brancas ganham espaço no centro.
+
+[gustav-k074b7306]
+zeigt: O peão controla d5 sem ocupar logo o centro.
+gustav: O peão controla D cinco sem ocupar logo o centro.
+
+[gustav-k0384c7fa]
+zeigt: O cavalo vai para e2 para que o peão de f continue livre.
+gustav: O cavalo vai para E dois para que o peão de f continue livre.
+
+[gustav-k32fc226d]
+zeigt: O cavalo entra em jogo e prepara d5.
+gustav: O cavalo entra em jogo e prepara D cinco.
+
+[gustav-k6da0dca8]
+gustav: As brancas trocam seu peão de c por um peão do centro.
+
+[gustav-kcec98751]
+zeigt: O bispo ataca o cavalo de d5.
+gustav: O bispo ataca o cavalo de D cinco.
+
+[gustav-k981098b5]
+zeigt: O peão libera o caminho para o bispo de c1.
+gustav: O peão libera o caminho para o bispo de C um.
+
+[gustav-ke324a86f]
+zeigt: A resposta é simétrica: este peão controla d4.
+gustav: A resposta é simétrica: este peão controla D quatro.
+
+[gustav-k30318d3d]
+zeigt: Este cavalo também vigia o centro, principalmente d4.
+gustav: Este cavalo também vigia o centro, principalmente D quatro.
+
+[gustav-k57b3a72d]
+zeigt: Daqui o cavalo controla d4.
+gustav: Daqui o cavalo controla D quatro.
+
+[gustav-ka464e618]
+gustav: Agora os quatro cavalos estão em suas casas naturais.
+
+[gustav-kdbb6bf40]
+zeigt: Este peão também abre espaço para um bispo, o de c8.
+gustav: Este peão também abre espaço para um bispo, o de C oito.
+
+[gustav-kdb5c6644]
+zeigt: As brancas preparam o avanço para b4.
+gustav: As brancas preparam o avanço para B quatro.
+
+[gustav-kf756fba6]
+zeigt: A torre ajuda no avanço para b4.
+gustav: A torre ajuda no avanço para B quatro.
+
+[gustav-kc011211c]
+zeigt: Esta torre também ajuda, aqui no avanço para b5.
+gustav: Esta torre também ajuda, aqui no avanço para B cinco.
+
+[gustav-kde2b97c1]
+zeigt: Do mesmo modo, este peão mantém as peças longe de d5.
+gustav: Do mesmo modo, este peão mantém as peças longe de D cinco.
+
+[gustav-k46b21e1a]
+zeigt: O cavalo vai para e2 e deixa a visão livre para o bispo de g2.
+gustav: O cavalo vai para E dois e deixa a visão livre para o bispo de G dois.
+
+[gustav-k1730b5a4]
+zeigt: Este cavalo também vai para e7, para que o bispo de g7 mantenha a visão livre.
+gustav: Este cavalo também vai para E sete, para que o bispo de G sete mantenha a visão livre.
+
+[gustav-k60530462]
+zeigt: O peão abre caminho para o bispo de f1, que agora protege c4.
+gustav: O peão abre caminho para o bispo de F um, que agora protege C quatro.
+
+[gustav-k56ec5e4d]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f8.
+gustav: O peão apoia D cinco e abre caminho para o bispo de F oito.
+
+[gustav-kede4e15b]
+zeigt: O bispo terá seu lugar em b2. De lá, mira o tabuleiro de ponta a ponta.
+gustav: O bispo terá seu lugar em B dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[gustav-k6199a922]
+zeigt: Este cavalo também vigia o centro, principalmente e4.
+gustav: Este cavalo também vigia o centro, principalmente E quatro.
+
+[gustav-k8438ca43]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em g2.
+gustav: As brancas começam com calma. O bispo terá seu lugar em G dois.
+
+[gustav-k14bb2df9]
+zeigt: O peão freia o avanço para e4.
+gustav: O peão freia o avanço para E quatro.
+
+[gustav-k61229930]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em b2.
+gustav: As brancas começam com calma. O bispo terá seu lugar em B dois.
+
+[gustav-k207d3e76]
+zeigt: O bispo ataca e5 de longe.
+gustav: O bispo ataca E cinco de longe.
+
+[gustav-kcf57eec2]
+zeigt: O peão libera o caminho para o bispo de f1.
+gustav: O peão libera o caminho para o bispo de F um.
+
+[gustav-kbc4a74bc]
+zeigt: O bispo protege e5 e abre espaço para o roque.
+gustav: O bispo protege E cinco e abre espaço para o roque.
+
+[gustav-k4a338931]
+gustav: O xeque obriga as brancas a mover um peão na frente do rei.
+
+[gustav-kd2ceaea1]
+gustav: O peão bloqueia o xeque e ataca a dama.
+
+[gustav-k64be0001]
+zeigt: A dama recua e protege e5.
+gustav: A dama recua e protege E cinco.
+
+[gustav-kd950cedf]
+zeigt: O bispo põe e5 na mira.
+gustav: O bispo põe E cinco na mira.
+
+[gustav-k115ddde6]
+zeigt: O peão de f controla e5 e abre espaço para jogar na ala do rei.
+gustav: O peão de f controla E cinco e abre espaço para jogar na ala do rei.
+
+[gustav-k5f35a979]
+gustav: As pretas sacrificam um peão para atacar rápido.
+
+[gustav-k8b69b81f]
+zeigt: As pretas atacam e5 e querem abrir linhas para os bispos.
+gustav: As pretas atacam E cinco e querem abrir linhas para os bispos.
+
+[gustav-k5d53e997]
+gustav: O bispo recaptura e mira a ala do rei das brancas.
+
+[gustav-k2fb9fab3]
+zeigt: As pretas atacam e querem expulsar o cavalo de f3.
+gustav: As pretas atacam e querem expulsar o cavalo de F três.
+
+[gustav-kb8d515dc]
+zeigt: As brancas tiram primeiro o cavalo. Ele vigia d5 e e4.
+gustav: As brancas tiram primeiro o cavalo. Ele vigia D cinco e E quatro.
+
+[gustav-kd6473353]
+zeigt: O peão ganha espaço e ataca o cavalo de c3.
+gustav: O peão ganha espaço e ataca o cavalo de C três.
+
+[gustav-ke5c71fd4]
+zeigt: O cavalo desvia. Ele quer ir para a ala do rei por g3.
+gustav: O cavalo desvia. Ele quer ir para a ala do rei por G três.
+
+[gustav-kb8ccbf20]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f8.
+gustav: O peão apoia D quatro e abre caminho para o bispo de F oito.
+
+[gustav-k6975c0e6]
+zeigt: O cavalo libera o caminho para o bispo de f1.
+gustav: O cavalo libera o caminho para o bispo de F um.
+
+[gustav-kb94de24f]
+zeigt: O bispo entra em jogo e vigia c4.
+gustav: O bispo entra em jogo e vigia C quatro.
+
+[gustav-ke540222e]
+zeigt: As brancas ganham espaço na ala da dama e preparam b2 para o bispo.
+gustav: As brancas ganham espaço na ala da dama e preparam B dois para o bispo.
+
+[gustav-k089f0498]
+zeigt: As pretas respondem no centro e atacam b4.
+gustav: As pretas respondem no centro e atacam B quatro.
+
+[gustav-k83dddc43]
+zeigt: As pretas trocam: o bispo captura b4, e as brancas ganham e5 em troca.
+gustav: As pretas trocam: o bispo captura B quatro, e as brancas ganham E cinco em troca.
+
+[gustav-kc85c24e1]
+gustav: O bispo captura um peão do centro. Ele vale mais que um da lateral.
+
+[gustav-k7d05e0c3]
+gustav: As brancas avançam de surpresa na ala do rei. Mas isso enfraquece o próprio rei.
+
+[gustav-kcbbf2be7]
+zeigt: As pretas respondem no centro e atacam g4.
+gustav: As pretas respondem no centro e atacam G quatro.
+
+[gustav-k7ebd4a99]
+zeigt: Este peão também protege: apoia g4.
+gustav: Este peão também protege: apoia G quatro.
+
+[gustav-kd51c8d70]
+zeigt: O cavalo protege d5 e deixa o caminho livre para o peão de f.
+gustav: O cavalo protege D cinco e deixa o caminho livre para o peão de f.
+
+[gustav-kd0497304]
+gustav: Veja os lances um a um. Vou te dizer para que serve cada um.
+
+[gustav-k5158247e]
+gustav: Agora é você quem joga. Eu mostro a peça e a casa.
+
+[gustav-k918f802b]
+gustav: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[gustav-k0fae8428]
+gustav: Desta vez, sem erros nem dicas. Você acertou toda a sequência.
+
+[gustav-k579ceb0f]
+gustav: Você conseguiu com uma dica. Agora tente sem ajuda.
+
+[gustav-k7aa0458c]
+gustav: Você já viu. Agora tente por conta própria.
+
+[gustav-kb05d4767]
+gustav: Concluído com ajuda. Isso conta como progresso.
+
+[gustav-kab907268]
+gustav: Concluído sem ajuda. Vamos revisar depois de uma pausa.
+
+[gustav-k954eff9d]
+gustav: Concluído com ajuda. Repita esta sequência para mostrar que consegue sem ajuda — seu progresso será mantido.
+
 [gustav-k8d0a73fd]
 zeigt: Veja o primeiro lance: toque em › (próximo lance).
 gustav: Vê o primeiro lance. Toca na seta.
@@ -8440,20 +9485,17 @@ gustav: O peão passou.
 [gustav-kcd57ed4a]
 gustav: Lances demais.
 
-[gustav-k91807587]
-gustav: Resolvido! Forte.
+[gustav-k2ce63fa5]
+gustav: Ótimo! Já soou certo ao pousar a peça.
 
-[gustav-ka26dddfe]
-gustav: Essa era a solução.
+[gustav-k9f4e6885]
+gustav: Conseguiu! Persistir também é uma arte.
 
-[gustav-kf54ace32]
-gustav: Com uma pista
+[gustav-kd7e7c0ec]
+gustav: Bem resolvido! E você também sabe ouvir.
 
-[gustav-k0621d306]
-gustav: Com a peça indicada
-
-[gustav-kbb3a18a2]
-gustav: Você corrigiu sem ajuda
+[gustav-k12e7ac93]
+gustav: Sem problema. Era assim que teria soado.
 
 [gustav-k74796f79]
 gustav: Torre
@@ -9125,9 +10167,6 @@ gustav: Olhei mais uma vez: isso não foi um erro.
 [gustav-k9545f390]
 gustav: Partida comentada
 
-[gustav-k918f802b]
-gustav: Feito! Você conhece o próximo lance? É só continuar jogando.
-
 [gustav-k31b7f4fd]
 gustav: Você captura o peão.
 
@@ -9751,6 +10790,1051 @@ erna: As brancas mantêm o bispo e a pressão sobre F seis.
 zeigt: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de c8 entra em jogo via b7 e mira o centro. Depois as pretas costumam se libertar com …c5.
 erna: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de C oito entra em jogo via B sete e mira o centro. Depois as pretas costumam se libertar com C cinco.
 
+[erna-k411525b9]
+erna: As brancas ocupam o centro e abrem caminho para a dama e o bispo.
+
+[erna-k80be5f94]
+erna: As pretas respondem no centro e também abrem a dama e o bispo.
+
+[erna-k48db45e1]
+zeigt: O cavalo entra em jogo e já ataca e5.
+erna: O cavalo entra em jogo e já ataca E cinco.
+
+[erna-kbb80eeaf]
+zeigt: O cavalo protege e5 e ao mesmo tempo entra em jogo.
+erna: O cavalo protege E cinco e ao mesmo tempo entra em jogo.
+
+[erna-k9f763162]
+zeigt: Este cavalo também ajuda: protege e4.
+erna: Este cavalo também ajuda: protege E quatro.
+
+[erna-ka0d186e1]
+erna: Agora os quatro cavalos já saíram. Daí vem o nome da abertura.
+
+[erna-kd13d15d2]
+zeigt: O bispo ataca o cavalo de c6, que protege e5.
+erna: O bispo ataca o cavalo de C seis, que protege E cinco.
+
+[erna-k057f52b4]
+zeigt: As pretas fazem o mesmo e atacam o cavalo de c3, que protege e4.
+erna: As pretas fazem o mesmo e atacam o cavalo de C três, que protege E quatro.
+
+[erna-k421a5ab9]
+erna: O rei está seguro e a torre se aproxima do centro.
+
+[erna-k2c3eb45f]
+erna: Este rei agora também está seguro.
+
+[erna-k59c84ae7]
+zeigt: O peão apoia e4 e abre caminho para o bispo de c1.
+erna: O peão apoia E quatro e abre caminho para o bispo de C um.
+
+[erna-k2f4174a2]
+zeigt: Este peão apoia e5 e abre espaço para o bispo de c8.
+erna: Este peão apoia E cinco e abre espaço para o bispo de C oito.
+
+[erna-k2176b046]
+zeigt: O bispo crava o cavalo de f6 contra a dama.
+erna: O bispo crava o cavalo de F seis contra a dama.
+
+[erna-ka3f39c65]
+erna: O bispo captura o cavalo. Depois da recaptura, as brancas ficam com peões dobrados.
+
+[erna-kbf309fc0]
+erna: As brancas recapturam com o peão. Assim a coluna b fica livre para a torre.
+
+[erna-k70ae59ab]
+zeigt: A dama sai do caminho: o cavalo quer ir por d8 até e6 e de lá expulsar o bispo.
+erna: A dama sai do caminho: o cavalo quer ir por D oito até E seis e de lá expulsar o bispo.
+
+[erna-kb73ffe0b]
+zeigt: As brancas abrem o centro e atacam e5 ao mesmo tempo.
+erna: As brancas abrem o centro e atacam E cinco ao mesmo tempo.
+
+[erna-k64377683]
+zeigt: As pretas trocam no centro em vez de continuar protegendo e5.
+erna: As pretas trocam no centro em vez de continuar protegendo E cinco.
+
+[erna-kd8321753]
+erna: O cavalo recupera o peão e fica forte no centro.
+
+[erna-k3e89755b]
+zeigt: O cavalo parte para cima de e4.
+erna: O cavalo parte para cima de E quatro.
+
+[erna-k5ae4587f]
+erna: As brancas trocam os cavalos para que o peão de e possa avançar logo.
+
+[erna-k12f675af]
+erna: As pretas recapturam com o peão de b e reforçam o centro.
+
+[erna-k441f23ff]
+zeigt: O peão ganha espaço e ataca o cavalo de f6.
+erna: O peão ganha espaço e ataca o cavalo de F seis.
+
+[erna-kf4cafd4d]
+zeigt: A dama crava o peão de e5 contra o rei. Ele não pode capturar o cavalo.
+erna: A dama crava o peão de E cinco contra o rei. Ele não pode capturar o cavalo.
+
+[erna-k8e150e34]
+zeigt: A dama desfaz a cravada e protege e5. Agora o cavalo precisa sair.
+erna: A dama desfaz a cravada e protege E cinco. Agora o cavalo precisa sair.
+
+[erna-k78753f2f]
+erna: O cavalo desvia e continua no centro.
+
+[erna-ke5cafd4a]
+zeigt: O peão ataca o cavalo de d5.
+erna: O peão ataca o cavalo de D cinco.
+
+[erna-k6fd5cee4]
+zeigt: O bispo crava o peão de c4: atrás dele está a dama.
+erna: O bispo crava o peão de C quatro: atrás dele está a dama.
+
+[erna-kd9fcb541]
+zeigt: Em vez de proteger e5, as pretas atacam e4.
+erna: Em vez de proteger E cinco, as pretas atacam E quatro.
+
+[erna-kfafed8c0]
+zeigt: O peão de e5 não está protegido, então as brancas o capturam.
+erna: O peão de E cinco não está protegido, então as brancas o capturam.
+
+[erna-k886b1cd1]
+zeigt: Primeiro é preciso expulsar o cavalo. Capturar logo em e4 seria um erro.
+erna: Primeiro é preciso expulsar o cavalo. Capturar logo em E quatro seria um erro.
+
+[erna-kff0149b2]
+erna: O cavalo se põe a salvo.
+
+[erna-kb8b20fa4]
+erna: As pretas recuperam o peão.
+
+[erna-kadd344ee]
+zeigt: O peão vai ao centro e abre espaço para o bispo de c1.
+erna: O peão vai ao centro e abre espaço para o bispo de C um.
+
+[erna-k7cc91fd1]
+zeigt: O peão dá apoio firme ao cavalo em e4.
+erna: O peão dá apoio firme ao cavalo em E quatro.
+
+[erna-kec52e4fd]
+zeigt: O bispo ataca o cavalo de e4 e abre espaço para o roque.
+erna: O bispo ataca o cavalo de E quatro e abre espaço para o roque.
+
+[erna-kcfdea0a8]
+zeigt: O cavalo parte para cima de d4.
+erna: O cavalo parte para cima de D quatro.
+
+[erna-k58fa57bd]
+erna: O bispo entra em jogo e abre espaço para o roque.
+
+[erna-kbc25221d]
+zeigt: As brancas atacam d5, o apoio do cavalo em e4.
+erna: As brancas atacam D cinco, o apoio do cavalo em E quatro.
+
+[erna-k282cbf9b]
+zeigt: O cavalo ataca o bispo que pressiona e4.
+erna: O cavalo ataca o bispo que pressiona E quatro.
+
+[erna-kae324b91]
+zeigt: As pretas protegem e5 com o peão. É sólido, mas o bispo de f8 fica um pouco preso atrás.
+erna: As pretas protegem E cinco com o peão. É sólido, mas o bispo de F oito fica um pouco preso atrás.
+
+[erna-k8ac47fa8]
+zeigt: O cavalo protege e4 e ao mesmo tempo entra em jogo.
+erna: O cavalo protege E quatro e ao mesmo tempo entra em jogo.
+
+[erna-k01790a3f]
+zeigt: Este cavalo também ajuda: protege e5.
+erna: Este cavalo também ajuda: protege E cinco.
+
+[erna-k5c45af13]
+zeigt: O bispo mira f7, o ponto mais fraco das pretas.
+erna: O bispo mira F sete, o ponto mais fraco das pretas.
+
+[erna-k85f7ad9e]
+zeigt: As brancas oferecem um peão para desviar e5 e abrir a coluna f.
+erna: As brancas oferecem um peão para desviar E cinco e abrir a coluna f.
+
+[erna-kae6014a5]
+erna: As pretas aceitam a oferta e têm um peão a mais.
+
+[erna-kfa214124]
+zeigt: O cavalo entra em jogo e evita um xeque da dama em h4.
+erna: O cavalo entra em jogo e evita um xeque da dama em H quatro.
+
+[erna-k0d2131e4]
+zeigt: As pretas protegem o peão ganho em f4.
+erna: As pretas protegem o peão ganho em F quatro.
+
+[erna-k0e1eb4d1]
+erna: As brancas atacam logo a cadeia de peões, antes que as pretas a consolidem.
+
+[erna-k2bb3968e]
+zeigt: O peão ataca o cavalo de f3.
+erna: O peão ataca o cavalo de F três.
+
+[erna-kffd22bc4]
+zeigt: O cavalo salta para o centro e ataca g4.
+erna: O cavalo salta para o centro e ataca G quatro.
+
+[erna-k58859c06]
+zeigt: O cavalo protege g4 e ao mesmo tempo ataca e4.
+erna: O cavalo protege G quatro e ao mesmo tempo ataca E quatro.
+
+[erna-k26d8d1c4]
+zeigt: O cavalo entra em jogo e já ataca e4.
+erna: O cavalo entra em jogo e já ataca E quatro.
+
+[erna-kd3332aef]
+zeigt: O peão ataca e5 pelo lado.
+erna: O peão ataca E cinco pelo lado.
+
+[erna-k9b491d5f]
+zeigt: As pretas respondem no centro e atacam e4.
+erna: As pretas respondem no centro e atacam E quatro.
+
+[erna-kbfa9be20]
+zeigt: As brancas capturam o peão e atacam o cavalo de f6.
+erna: As brancas capturam o peão e atacam o cavalo de F seis.
+
+[erna-k3a67e842]
+zeigt: As pretas preparam o avanço para d5. O bispo de c8 fica por enquanto preso atrás.
+erna: As pretas preparam o avanço para D cinco. O bispo de C oito fica por enquanto preso atrás.
+
+[erna-ka1ea8fcb]
+erna: As brancas colocam dois peões lado a lado no centro.
+
+[erna-kdaaa48b7]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim e4 perde sua proteção.
+erna: O bispo crava o cavalo de C três contra o rei. Assim E quatro perde sua proteção.
+
+[erna-k6261c76e]
+erna: O peão avança, ganha espaço e aperta as pretas.
+
+[erna-k4fcb45f7]
+zeigt: As pretas atacam d4, a base da cadeia de peões branca.
+erna: As pretas atacam D quatro, a base da cadeia de peões branca.
+
+[erna-k4549d24b]
+erna: As brancas perguntam ao bispo: capturar ou recuar?
+
+[erna-ka560e98d]
+zeigt: As brancas recapturam e assim apoiam d4.
+erna: As brancas recapturam e assim apoiam D quatro.
+
+[erna-kd66a71d5]
+zeigt: Em f6 o peão capturaria o cavalo. Por isso ele vai para e7.
+erna: Em F seis o peão capturaria o cavalo. Por isso ele vai para E sete.
+
+[erna-ke518cdaf]
+zeigt: A dama ataca g7. O bispo preto não está mais lá para proteger.
+erna: A dama ataca G sete. O bispo preto não está mais lá para proteger.
+
+[erna-kbdcb3c49]
+zeigt: O rei se põe em segurança e protege g7.
+erna: O rei se põe em segurança e protege G sete.
+
+[erna-k2fc57807]
+zeigt: As pretas preparam o avanço para d5 e deixam o caminho livre para o bispo de c8.
+erna: As pretas preparam o avanço para D cinco e deixam o caminho livre para o bispo de C oito.
+
+[erna-k90b63558]
+erna: As pretas trocam no centro e atraem o cavalo para a frente.
+
+[erna-k1e02b88b]
+zeigt: O bispo sai na frente dos peões e ataca o cavalo de e4.
+erna: O bispo sai na frente dos peões e ataca o cavalo de E quatro.
+
+[erna-k54160646]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em f5.
+erna: O cavalo desvia e ataca por sua vez o bispo em F cinco.
+
+[erna-kd30cbe6d]
+erna: O bispo recua e continua na mesma diagonal.
+
+[erna-kd54e3a27]
+erna: As brancas ameaçam prender o bispo com o próximo lance de peão.
+
+[erna-kbe0a57fd]
+zeigt: O peão cria uma casa de recuo para o bispo em h7.
+erna: O peão cria uma casa de recuo para o bispo em H sete.
+
+[erna-k40e3a737]
+zeigt: O cavalo entra em jogo e quer seguir para e5.
+erna: O cavalo entra em jogo e quer seguir para E cinco.
+
+[erna-k1810de53]
+zeigt: O cavalo entra em jogo e vigia e5.
+erna: O cavalo entra em jogo e vigia E cinco.
+
+[erna-k65feeb45]
+zeigt: O peão ganha espaço e ataca o bispo de g6.
+erna: O peão ganha espaço e ataca o bispo de G seis.
+
+[erna-kb0728aa5]
+zeigt: Assim se propõe a troca do forte bispo de h7.
+erna: Assim se propõe a troca do forte bispo de H sete.
+
+[erna-kd3a7a153]
+erna: As pretas aceitam a troca.
+
+[erna-k5d04df1d]
+erna: A dama recaptura e entra em jogo.
+
+[erna-kb1991296]
+erna: As pretas deixam por enquanto o centro para as brancas e o atacam depois.
+
+[erna-ka8e9bd77]
+zeigt: O bispo terá seu lugar em g7. De lá, mira o tabuleiro de ponta a ponta.
+erna: O bispo terá seu lugar em G sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[erna-k115f4d69]
+zeigt: O bispo apoia d4 e abre caminho para a dama e o roque grande.
+erna: O bispo apoia D quatro e abre caminho para a dama e o roque grande.
+
+[erna-k9361aa37]
+erna: O bispo ocupa seu lugar na grande diagonal. Logo será possível rocar.
+
+[erna-k394f9fcf]
+zeigt: A dama libera o caminho para o roque grande e apoia um lance de bispo para h6.
+erna: A dama libera o caminho para o roque grande e apoia um lance de bispo para H seis.
+
+[erna-k9ff76ac4]
+zeigt: As pretas preparam o avanço para b5.
+erna: As pretas preparam o avanço para B cinco.
+
+[erna-k4e51e84e]
+zeigt: O peão apoia e4 e mantém o cavalo longe de g4.
+erna: O peão apoia E quatro e mantém o cavalo longe de G quatro.
+
+[erna-kfff290ef]
+zeigt: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de c3.
+erna: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de C três.
+
+[erna-k00c0c24d]
+zeigt: O bispo está na grande diagonal e mira d4.
+erna: O bispo está na grande diagonal e mira D quatro.
+
+[erna-k5ffd97f2]
+zeigt: O peão freia o avanço para e5.
+erna: O peão freia o avanço para E cinco.
+
+[erna-k5f958244]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para c5.
+erna: O cavalo entra em jogo e depois ajudará no avanço para C cinco.
+
+[erna-k4eaa6507]
+erna: As brancas capturam o peão e atraem a dama para fora.
+
+[erna-k394bbf24]
+erna: As pretas recuperam o peão. Em troca, a dama fica cedo em campo aberto.
+
+[erna-kfa3f8112]
+zeigt: O cavalo entra em jogo e ataca a dama em d5.
+erna: O cavalo entra em jogo e ataca a dama em D cinco.
+
+[erna-kb568c4ad]
+erna: A dama vai para a lateral. Lá não é tão fácil expulsá-la.
+
+[erna-ka2a3da34]
+zeigt: O cavalo entra em jogo e vigia d5.
+erna: O cavalo entra em jogo e vigia D cinco.
+
+[erna-k9c4d3b2d]
+zeigt: Este cavalo também vigia o centro, principalmente e5.
+erna: Este cavalo também vigia o centro, principalmente E cinco.
+
+[erna-k8da1b129]
+erna: O bispo sai antes que o peão de e feche seu caminho.
+
+[erna-kfd4a617a]
+zeigt: O cavalo ataca e4 e atrai os peões brancos para a frente.
+erna: O cavalo ataca E quatro e atrai os peões brancos para a frente.
+
+[erna-ke17d405f]
+zeigt: O peão ataca e5.
+erna: O peão ataca E cinco.
+
+[erna-kc55cd6c3]
+zeigt: O bispo crava o cavalo de f3 contra a dama.
+erna: O bispo crava o cavalo de F três contra a dama.
+
+[erna-k218e63a0]
+erna: O bispo desfaz a cravada e abre espaço para o roque.
+
+[erna-k10341493]
+zeigt: O peão dá apoio firme ao cavalo em d5.
+erna: O peão dá apoio firme ao cavalo em D cinco.
+
+[erna-kbc3e719a]
+zeigt: O peão ganha espaço e ataca o cavalo de d5.
+erna: O peão ganha espaço e ataca o cavalo de D cinco.
+
+[erna-k4b23f3cd]
+zeigt: O cavalo desvia e ataca c4.
+erna: O cavalo desvia e ataca C quatro.
+
+[erna-k598655ba]
+erna: As pretas tiram primeiro um cavalo e ainda não mostram seu plano.
+
+[erna-ke40c0afe]
+zeigt: O bispo terá seu lugar em b7. De lá, mira o tabuleiro de ponta a ponta.
+erna: O bispo terá seu lugar em B sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[erna-k138cd244]
+zeigt: O bispo põe e4 na mira.
+erna: O bispo põe E quatro na mira.
+
+[erna-kcb03116f]
+zeigt: O bispo protege e4 e abre espaço para o roque.
+erna: O bispo protege E quatro e abre espaço para o roque.
+
+[erna-k53b5e6c9]
+zeigt: O peão libera o caminho para o bispo de f8.
+erna: O peão libera o caminho para o bispo de F oito.
+
+[erna-k68307b5d]
+zeigt: O peão ataca d4 pelo lado.
+erna: O peão ataca D quatro pelo lado.
+
+[erna-k9006ae98]
+zeigt: O peão apoia d4 com firmeza. Se houver captura ali, um peão recaptura.
+erna: O peão apoia D quatro com firmeza. Se houver captura ali, um peão recaptura.
+
+[erna-kf0231948]
+erna: As brancas ocupam o centro. A dama já protege este peão.
+
+[erna-k5e5c1437]
+zeigt: O cavalo entra em jogo e impede que as brancas joguem logo e4.
+erna: O cavalo entra em jogo e impede que as brancas joguem logo E quatro.
+
+[erna-kc3eb5b29]
+zeigt: As brancas ganham espaço e controlam d5.
+erna: As brancas ganham espaço e controlam D cinco.
+
+[erna-k14e98ff5]
+zeigt: O cavalo entra em jogo e prepara e4.
+erna: O cavalo entra em jogo e prepara E quatro.
+
+[erna-k3fc91671]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim o peão ainda não chega a e4.
+erna: O bispo crava o cavalo de C três contra o rei. Assim o peão ainda não chega a E quatro.
+
+[erna-k9b89cd2e]
+zeigt: A dama protege c3. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+erna: A dama protege C três. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+
+[erna-k54b6b82b]
+erna: O bispo captura o cavalo antes de ser expulso.
+
+[erna-kd97701b9]
+erna: A dama recaptura. As brancas agora têm os dois bispos contra bispo e cavalo.
+
+[erna-k8ee29df9]
+zeigt: As pretas respondem no centro e atacam c4.
+erna: As pretas respondem no centro e atacam C quatro.
+
+[erna-kcb58c8fd]
+erna: As pretas capturam o peão e atraem a dama para a frente.
+
+[erna-kcd2e66b6]
+erna: A dama recupera o peão.
+
+[erna-kb032dea7]
+zeigt: Este bispo também vai para a grande diagonal, em g2.
+erna: Este bispo também vai para a grande diagonal, em G dois.
+
+[erna-k26c93de5]
+zeigt: O bispo ataca c4 e atrapalha a montagem das brancas.
+erna: O bispo ataca C quatro e atrapalha a montagem das brancas.
+
+[erna-kfe760758]
+zeigt: O peão apoia c4.
+erna: O peão apoia C quatro.
+
+[erna-k494f2ee4]
+erna: O xeque atrai o bispo branco para uma casa pior.
+
+[erna-k040b5329]
+erna: O bispo se interpõe e oferece a troca.
+
+[erna-k958f5e7b]
+zeigt: O bispo recua. Em d2 o bispo branco agora atrapalha as próprias peças.
+erna: O bispo recua. Em D dois o bispo branco agora atrapalha as próprias peças.
+
+[erna-kac5dea2a]
+zeigt: As pretas preparam o avanço para d5.
+erna: As pretas preparam o avanço para D cinco.
+
+[erna-k2d5e27eb]
+zeigt: O bispo encontra uma casa melhor e libera d2 para o cavalo.
+erna: O bispo encontra uma casa melhor e libera D dois para o cavalo.
+
+[erna-kf0a3523c]
+zeigt: O bispo terá seu lugar em g2. De lá, mira o tabuleiro de ponta a ponta.
+erna: O bispo terá seu lugar em G dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[erna-k612f3402]
+zeigt: O bispo põe d5 na mira.
+erna: O bispo põe D cinco na mira.
+
+[erna-kaef25747]
+erna: As pretas capturam o peão e com isso abrem a diagonal para o bispo branco.
+
+[erna-k2eef3f55]
+zeigt: A dama ataca c4 e quer recuperar o peão.
+erna: A dama ataca C quatro e quer recuperar o peão.
+
+[erna-k6b17e3b6]
+zeigt: O peão ganha espaço e ataca a dama em c4.
+erna: O peão ganha espaço e ataca a dama em C quatro.
+
+[erna-kdfc53ab4]
+erna: A dama recua e continua na coluna c.
+
+[erna-k5e9be28d]
+erna: O bispo enfrenta o bispo branco na grande diagonal.
+
+[erna-ke459444e]
+erna: As brancas montam um amplo centro de peões.
+
+[erna-k4f5a2521]
+zeigt: O cavalo protege d4 e ao mesmo tempo entra em jogo.
+erna: O cavalo protege D quatro e ao mesmo tempo entra em jogo.
+
+[erna-k4cc58a7c]
+zeigt: As pretas respondem no centro e atacam d4.
+erna: As pretas respondem no centro e atacam D quatro.
+
+[erna-kd82c7742]
+zeigt: O cavalo aumenta a pressão sobre d4.
+erna: O cavalo aumenta a pressão sobre D quatro.
+
+[erna-ka20ac6c4]
+zeigt: O peão ganha espaço e ataca o cavalo de c6.
+erna: O peão ganha espaço e ataca o cavalo de C seis.
+
+[erna-k628ec273]
+erna: O cavalo desvia e vai para a ala do rei. É lá que as pretas querem atacar.
+
+[erna-ke0fb4a26]
+erna: As brancas trocam e atraem o cavalo para o centro.
+
+[erna-k9e9551ec]
+erna: O cavalo se troca em vez de recuar.
+
+[erna-k910afdd8]
+zeigt: De e2 o cavalo protege d4. Se um bispo for a g4, o peão de f o expulsa.
+erna: De E dois o cavalo protege D quatro. Se um bispo for a G quatro, o peão de f o expulsa.
+
+[erna-k180aae08]
+zeigt: O bispo reforça ainda mais d4.
+erna: O bispo reforça ainda mais D quatro.
+
+[erna-kb916eab9]
+erna: O peão passa direto e aperta as pretas.
+
+[erna-k290fde94]
+zeigt: O peão ataca d5 pelo lado.
+erna: O peão ataca D cinco pelo lado.
+
+[erna-kf4aa15e2]
+zeigt: O cavalo protege d5 e ao mesmo tempo entra em jogo.
+erna: O cavalo protege D cinco e ao mesmo tempo entra em jogo.
+
+[erna-k6afb9c51]
+erna: As pretas trocam e abrem a coluna e.
+
+[erna-k85d3faab]
+erna: O peão recaptura e mantém a vantagem de espaço.
+
+[erna-kf2e71bd8]
+zeigt: O cavalo entra em jogo e prepara e5.
+erna: O cavalo entra em jogo e prepara E cinco.
+
+[erna-k3e4a3f35]
+zeigt: A torre vai para a coluna e e ataca e4.
+erna: A torre vai para a coluna e e ataca E quatro.
+
+[erna-kb9ef9759]
+erna: As pretas sacrificam um peão para abrir linhas na ala da dama.
+
+[erna-k362872a4]
+erna: As brancas aceitam a oferta e têm um peão a mais.
+
+[erna-k60aeed08]
+erna: As pretas oferecem logo outra troca para abrir a coluna a.
+
+[erna-k35596a8c]
+erna: As brancas capturam também o segundo peão.
+
+[erna-k9985e082]
+erna: O bispo recupera um peão e fica numa longa diagonal.
+
+[erna-k75670988]
+erna: O peão ocupa o centro, mesmo que agora os bispos sejam trocados.
+
+[erna-keab42f91]
+erna: Depois da troca, o rei branco precisa recapturar e não pode mais rocar.
+
+[erna-k53d66afe]
+zeigt: O rei recaptura e depois vai para a segurança por g2.
+erna: O rei recaptura e depois vai para a segurança por G dois.
+
+[erna-k5959462c]
+zeigt: As pretas respondem no centro e impedem que as brancas joguem também e4.
+erna: As pretas respondem no centro e impedem que as brancas joguem também E quatro.
+
+[erna-k1e7f1a43]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f1.
+erna: O peão apoia D quatro e abre caminho para o bispo de F um.
+
+[erna-kab0d3b0e]
+zeigt: Este peão apoia d5 e abre espaço para o bispo de f8.
+erna: Este peão apoia D cinco e abre espaço para o bispo de F oito.
+
+[erna-k5d41ccba]
+zeigt: Este cavalo apoia o avanço para e4.
+erna: Este cavalo apoia o avanço para E quatro.
+
+[erna-k8d67bc08]
+zeigt: Assim se propõe a troca do forte bispo de f4.
+erna: Assim se propõe a troca do forte bispo de F quatro.
+
+[erna-kf6852069]
+erna: O bispo recua. Se as pretas o capturarem, a coluna h se abre para as brancas.
+
+[erna-k79b35dc1]
+zeigt: O bispo mira h7, bem ao lado do rei preto.
+erna: O bispo mira H sete, bem ao lado do rei preto.
+
+[erna-kd3d7c345]
+zeigt: O bispo ataca o cavalo de f6 antes que as pretas se organizem.
+erna: O bispo ataca o cavalo de F seis antes que as pretas se organizem.
+
+[erna-k89becfcd]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em g5.
+erna: O cavalo desvia e ataca por sua vez o bispo em G cinco.
+
+[erna-kf0312e1d]
+erna: O bispo desvia e continua ativo.
+
+[erna-kf94a4344]
+zeigt: O peão ataca o cavalo de e4.
+erna: O peão ataca o cavalo de E quatro.
+
+[erna-kffd103c0]
+erna: O xeque dá às pretas tempo para o cavalo.
+
+[erna-k6e12bbd5]
+zeigt: O peão se interpõe e apoia d4.
+erna: O peão se interpõe e apoia D quatro.
+
+[erna-k07bb02fa]
+zeigt: O peão apoia d5 e deixa o caminho livre para o bispo de c8.
+erna: O peão apoia D cinco e deixa o caminho livre para o bispo de C oito.
+
+[erna-kba2e869f]
+zeigt: O cavalo aumenta a pressão sobre d5.
+erna: O cavalo aumenta a pressão sobre D cinco.
+
+[erna-k3cc8bb6a]
+zeigt: As pretas capturam o peão e querem mantê-lo com b5.
+erna: As pretas capturam o peão e querem mantê-lo com B cinco.
+
+[erna-k6761f22a]
+zeigt: O peão impede que as pretas protejam o peão de c4 com b5.
+erna: O peão impede que as pretas protejam o peão de C quatro com B cinco.
+
+[erna-ka866d4e7]
+zeigt: As brancas abrem o caminho do bispo até o peão de c4.
+erna: As brancas abrem o caminho do bispo até o peão de C quatro.
+
+[erna-k4064bf64]
+erna: O bispo recupera o peão.
+
+[erna-k47608b1f]
+erna: As pretas capturam o peão e, em troca, deixam o centro para as brancas.
+
+[erna-kdad1dcae]
+erna: Em vez de proteger, as pretas também oferecem um peão.
+
+[erna-k1d7b0cf4]
+erna: O peão avança bastante e atrapalha o desenvolvimento das brancas.
+
+[erna-k355bffe7]
+zeigt: O cavalo entra em jogo e já ataca d4.
+erna: O cavalo entra em jogo e já ataca D quatro.
+
+[erna-k6866457a]
+zeigt: O cavalo protege d4 e ao mesmo tempo ataca e5.
+erna: O cavalo protege D quatro e ao mesmo tempo ataca E cinco.
+
+[erna-k90f8ff91]
+zeigt: O bispo entra em jogo e ataca c4.
+erna: O bispo entra em jogo e ataca C quatro.
+
+[erna-k360ecef6]
+zeigt: O cavalo entra em jogo e vigia e4.
+erna: O cavalo entra em jogo e vigia E quatro.
+
+[erna-kae67d82d]
+zeigt: O peão de f controla e4 e abre espaço para jogar na ala do rei.
+erna: O peão de f controla E quatro e abre espaço para jogar na ala do rei.
+
+[erna-k0e3a2e66]
+zeigt: Este bispo também vai para a grande diagonal, em g7.
+erna: Este bispo também vai para a grande diagonal, em G sete.
+
+[erna-k3e9d7438]
+erna: Este bispo também está agora numa grande diagonal e mira o centro.
+
+[erna-k61dedac1]
+zeigt: As pretas preparam o avanço para e5.
+erna: As pretas preparam o avanço para E cinco.
+
+[erna-k614bf762]
+zeigt: Daqui o cavalo controla d5.
+erna: Daqui o cavalo controla D cinco.
+
+[erna-k1f404528]
+zeigt: A dama ajuda no avanço para e5 e pode passar para a ala do rei.
+erna: A dama ajuda no avanço para E cinco e pode passar para a ala do rei.
+
+[erna-k6bfc01aa]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para e5.
+erna: O cavalo entra em jogo e depois ajudará no avanço para E cinco.
+
+[erna-k8ca69c60]
+erna: Aqui também o bispo abre espaço para o roque.
+
+[erna-kf553e408]
+zeigt: O peão vigia d5 e abre para a dama o caminho até c7.
+erna: O peão vigia D cinco e abre para a dama o caminho até C sete.
+
+[erna-k0b97b734]
+zeigt: O peão ataca o cavalo de c6.
+erna: O peão ataca o cavalo de C seis.
+
+[erna-k2800c65d]
+zeigt: O cavalo aumenta a pressão sobre e4.
+erna: O cavalo aumenta a pressão sobre E quatro.
+
+[erna-k8162f258]
+zeigt: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com c5.
+erna: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com C cinco.
+
+[erna-k641b188d]
+erna: As pretas fecham o centro e garantem espaço ali.
+
+[erna-k18cf6f36]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f1.
+erna: O peão apoia D cinco e abre caminho para o bispo de F um.
+
+[erna-kdcfef81b]
+erna: As pretas sacrificam um peão por ameaças rápidas. Com jogo preciso, as brancas ficam melhor.
+
+[erna-k5891b012]
+zeigt: A dama ataca e5 mais uma vez.
+erna: A dama ataca E cinco mais uma vez.
+
+[erna-k7d19757b]
+zeigt: A dama protege e5 a partir do centro.
+erna: A dama protege E cinco a partir do centro.
+
+[erna-k418804a3]
+erna: As pretas entregam o peão de vez e abrem linhas para suas peças.
+
+[erna-k9d37c780]
+zeigt: O cavalo recaptura e ataca a dama em d5.
+erna: O cavalo recaptura e ataca a dama em D cinco.
+
+[erna-k93aa715a]
+erna: As brancas tiram primeiro o cavalo e ainda não decidem os peões.
+
+[erna-kb621d5c4]
+erna: As pretas também esperam e tiram o cavalo.
+
+[erna-k4e08fc27]
+zeigt: As brancas preparam o avanço para e4.
+erna: As brancas preparam o avanço para E quatro.
+
+[erna-ke1940b65]
+erna: As brancas ocupam agora o centro, com o rei já em segurança.
+
+[erna-k5cb81be7]
+erna: As pretas respondem no centro do mesmo jeito.
+
+[erna-kb042e62b]
+erna: As pretas ganham espaço no centro.
+
+[erna-k4576dac0]
+zeigt: O peão apoia d5.
+erna: O peão apoia D cinco.
+
+[erna-kf5407adc]
+zeigt: Este bispo também vai para a grande diagonal, em b2.
+erna: Este bispo também vai para a grande diagonal, em B dois.
+
+[erna-kfbb42b26]
+erna: As pretas ganham espaço na ala da dama.
+
+[erna-k84a5e991]
+zeigt: O cavalo entra em jogo e vigia d4.
+erna: O cavalo entra em jogo e vigia D quatro.
+
+[erna-k67f32e2d]
+zeigt: O peão mantém as peças adversárias longe de d4.
+erna: O peão mantém as peças adversárias longe de D quatro.
+
+[erna-k9a64191e]
+erna: As pretas colocam dois peões lado a lado no centro.
+
+[erna-kb1e829af]
+zeigt: As brancas revidam no centro e atacam d5.
+erna: As brancas revidam no centro e atacam D cinco.
+
+[erna-k2a6e97ff]
+zeigt: O peão controla d4 sem ocupar logo o centro.
+erna: O peão controla D quatro sem ocupar logo o centro.
+
+[erna-kbfc0d76c]
+zeigt: A resposta é simétrica: este peão controla d5.
+erna: A resposta é simétrica: este peão controla D cinco.
+
+[erna-ke7e0dca6]
+zeigt: Este cavalo também vigia o centro, principalmente d5.
+erna: Este cavalo também vigia o centro, principalmente D cinco.
+
+[erna-k80c3e451]
+erna: As brancas abrem o centro assim que o rei está seguro.
+
+[erna-k93badef1]
+erna: As pretas trocam seu peão de c por um peão do centro.
+
+[erna-kb0e62b1c]
+erna: As brancas ganham espaço no centro.
+
+[erna-ke7986920]
+zeigt: O peão controla d5 sem ocupar logo o centro.
+erna: O peão controla D cinco sem ocupar logo o centro.
+
+[erna-kd5bf6268]
+zeigt: O cavalo vai para e2 para que o peão de f continue livre.
+erna: O cavalo vai para E dois para que o peão de f continue livre.
+
+[erna-k08551bd7]
+zeigt: O cavalo entra em jogo e prepara d5.
+erna: O cavalo entra em jogo e prepara D cinco.
+
+[erna-kf9617b42]
+erna: As brancas trocam seu peão de c por um peão do centro.
+
+[erna-k1a9d4f3b]
+zeigt: O bispo ataca o cavalo de d5.
+erna: O bispo ataca o cavalo de D cinco.
+
+[erna-k93c1adff]
+zeigt: O peão libera o caminho para o bispo de c1.
+erna: O peão libera o caminho para o bispo de C um.
+
+[erna-ke1c34b89]
+zeigt: A resposta é simétrica: este peão controla d4.
+erna: A resposta é simétrica: este peão controla D quatro.
+
+[erna-k09e350c3]
+zeigt: Este cavalo também vigia o centro, principalmente d4.
+erna: Este cavalo também vigia o centro, principalmente D quatro.
+
+[erna-kc34ed03f]
+zeigt: Daqui o cavalo controla d4.
+erna: Daqui o cavalo controla D quatro.
+
+[erna-k9828afa6]
+erna: Agora os quatro cavalos estão em suas casas naturais.
+
+[erna-kd0e819d6]
+zeigt: Este peão também abre espaço para um bispo, o de c8.
+erna: Este peão também abre espaço para um bispo, o de C oito.
+
+[erna-kb1cdc8e6]
+zeigt: As brancas preparam o avanço para b4.
+erna: As brancas preparam o avanço para B quatro.
+
+[erna-kae6492a0]
+zeigt: A torre ajuda no avanço para b4.
+erna: A torre ajuda no avanço para B quatro.
+
+[erna-k9b83daa6]
+zeigt: Esta torre também ajuda, aqui no avanço para b5.
+erna: Esta torre também ajuda, aqui no avanço para B cinco.
+
+[erna-k98cb13bb]
+zeigt: Do mesmo modo, este peão mantém as peças longe de d5.
+erna: Do mesmo modo, este peão mantém as peças longe de D cinco.
+
+[erna-kfca020ac]
+zeigt: O cavalo vai para e2 e deixa a visão livre para o bispo de g2.
+erna: O cavalo vai para E dois e deixa a visão livre para o bispo de G dois.
+
+[erna-k9ca2997a]
+zeigt: Este cavalo também vai para e7, para que o bispo de g7 mantenha a visão livre.
+erna: Este cavalo também vai para E sete, para que o bispo de G sete mantenha a visão livre.
+
+[erna-ke249a05c]
+zeigt: O peão abre caminho para o bispo de f1, que agora protege c4.
+erna: O peão abre caminho para o bispo de F um, que agora protege C quatro.
+
+[erna-k7ae5cfcb]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f8.
+erna: O peão apoia D cinco e abre caminho para o bispo de F oito.
+
+[erna-ka4fb55f1]
+zeigt: O bispo terá seu lugar em b2. De lá, mira o tabuleiro de ponta a ponta.
+erna: O bispo terá seu lugar em B dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[erna-k1a4a2ff0]
+zeigt: Este cavalo também vigia o centro, principalmente e4.
+erna: Este cavalo também vigia o centro, principalmente E quatro.
+
+[erna-k85cbeb9d]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em g2.
+erna: As brancas começam com calma. O bispo terá seu lugar em G dois.
+
+[erna-k82000c0f]
+zeigt: O peão freia o avanço para e4.
+erna: O peão freia o avanço para E quatro.
+
+[erna-kea76809a]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em b2.
+erna: As brancas começam com calma. O bispo terá seu lugar em B dois.
+
+[erna-k18b7b448]
+zeigt: O bispo ataca e5 de longe.
+erna: O bispo ataca E cinco de longe.
+
+[erna-kd19f53d4]
+zeigt: O peão libera o caminho para o bispo de f1.
+erna: O peão libera o caminho para o bispo de F um.
+
+[erna-ke361bbde]
+zeigt: O bispo protege e5 e abre espaço para o roque.
+erna: O bispo protege E cinco e abre espaço para o roque.
+
+[erna-k3ef7e387]
+erna: O xeque obriga as brancas a mover um peão na frente do rei.
+
+[erna-kba6d29bb]
+erna: O peão bloqueia o xeque e ataca a dama.
+
+[erna-k73ea161f]
+zeigt: A dama recua e protege e5.
+erna: A dama recua e protege E cinco.
+
+[erna-ke3923d95]
+zeigt: O bispo põe e5 na mira.
+erna: O bispo põe E cinco na mira.
+
+[erna-ke4be90f4]
+zeigt: O peão de f controla e5 e abre espaço para jogar na ala do rei.
+erna: O peão de f controla E cinco e abre espaço para jogar na ala do rei.
+
+[erna-k77c33d4f]
+erna: As pretas sacrificam um peão para atacar rápido.
+
+[erna-k89537059]
+zeigt: As pretas atacam e5 e querem abrir linhas para os bispos.
+erna: As pretas atacam E cinco e querem abrir linhas para os bispos.
+
+[erna-k3b8bc321]
+erna: O bispo recaptura e mira a ala do rei das brancas.
+
+[erna-k0098a4c9]
+zeigt: As pretas atacam e querem expulsar o cavalo de f3.
+erna: As pretas atacam e querem expulsar o cavalo de F três.
+
+[erna-k4300eff2]
+zeigt: As brancas tiram primeiro o cavalo. Ele vigia d5 e e4.
+erna: As brancas tiram primeiro o cavalo. Ele vigia D cinco e E quatro.
+
+[erna-k240344a5]
+zeigt: O peão ganha espaço e ataca o cavalo de c3.
+erna: O peão ganha espaço e ataca o cavalo de C três.
+
+[erna-k6aea245e]
+zeigt: O cavalo desvia. Ele quer ir para a ala do rei por g3.
+erna: O cavalo desvia. Ele quer ir para a ala do rei por G três.
+
+[erna-k7c90f75e]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f8.
+erna: O peão apoia D quatro e abre caminho para o bispo de F oito.
+
+[erna-k086a44c4]
+zeigt: O cavalo libera o caminho para o bispo de f1.
+erna: O cavalo libera o caminho para o bispo de F um.
+
+[erna-k7d1b47c1]
+zeigt: O bispo entra em jogo e vigia c4.
+erna: O bispo entra em jogo e vigia C quatro.
+
+[erna-k464295f8]
+zeigt: As brancas ganham espaço na ala da dama e preparam b2 para o bispo.
+erna: As brancas ganham espaço na ala da dama e preparam B dois para o bispo.
+
+[erna-k1f0e1c7e]
+zeigt: As pretas respondem no centro e atacam b4.
+erna: As pretas respondem no centro e atacam B quatro.
+
+[erna-ke882b401]
+zeigt: As pretas trocam: o bispo captura b4, e as brancas ganham e5 em troca.
+erna: As pretas trocam: o bispo captura B quatro, e as brancas ganham E cinco em troca.
+
+[erna-kf8da6363]
+erna: O bispo captura um peão do centro. Ele vale mais que um da lateral.
+
+[erna-kd294e0e9]
+erna: As brancas avançam de surpresa na ala do rei. Mas isso enfraquece o próprio rei.
+
+[erna-ke21abc15]
+zeigt: As pretas respondem no centro e atacam g4.
+erna: As pretas respondem no centro e atacam G quatro.
+
+[erna-ka58793ef]
+zeigt: Este peão também protege: apoia g4.
+erna: Este peão também protege: apoia G quatro.
+
+[erna-k441fe4d6]
+zeigt: O cavalo protege d5 e deixa o caminho livre para o peão de f.
+erna: O cavalo protege D cinco e deixa o caminho livre para o peão de f.
+
+[erna-k4af47caa]
+erna: Veja os lances um a um. Vou te dizer para que serve cada um.
+
+[erna-k6f933098]
+erna: Agora é você quem joga. Eu mostro a peça e a casa.
+
+[erna-k015fe6d9]
+erna: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[erna-k15247512]
+erna: Desta vez, sem erros nem dicas. Você acertou toda a sequência.
+
+[erna-k8cf1b749]
+erna: Você conseguiu com uma dica. Agora tente sem ajuda.
+
+[erna-k3eb43dee]
+erna: Você já viu. Agora tente por conta própria.
+
+[erna-k402c7179]
+erna: Concluído com ajuda. Isso conta como progresso.
+
+[erna-kc5cb58b6]
+erna: Concluído sem ajuda. Vamos revisar depois de uma pausa.
+
+[erna-k6271203f]
+erna: Concluído com ajuda. Repita esta sequência para mostrar que consegue sem ajuda — seu progresso será mantido.
+
 [erna-kac1ce78b]
 zeigt: Veja o primeiro lance: toque em › (próximo lance).
 erna: Vê o primeiro lance. Toca na seta.
@@ -9895,20 +11979,17 @@ erna: O peão passou.
 [erna-k2b4eff1c]
 erna: Lances demais.
 
-[erna-kb130f04d]
-erna: Resolvido! Forte.
+[erna-k897c8be5]
+erna: Muito bem, meu bem! De primeira.
 
-[erna-k02e0f7cc]
-erna: Essa era a solução.
+[erna-kb96dc0b0]
+erna: Viu só? Mais uma olhada e lá estava.
 
-[erna-k6e3ba6d0]
-erna: Com uma pista
+[erna-kdc63221f]
+erna: Com um empurrãozinho, deu tudo certo.
 
-[erna-k80bd6ae4]
-erna: Com a peça indicada
-
-[erna-kafbe3280]
-erna: Você corrigiu sem ajuda
+[erna-k8c795b50]
+erna: Não faz mal. Era assim que se fazia.
 
 [erna-k38ca895f]
 erna: Torre
@@ -10580,9 +12661,6 @@ erna: Olhei mais uma vez: isso não foi um erro.
 [erna-k396d242a]
 erna: Partida comentada
 
-[erna-k015fe6d9]
-erna: Feito! Você conhece o próximo lance? É só continuar jogando.
-
 [erna-k5e4aaa73]
 erna: Você captura o peão.
 
@@ -11206,6 +13284,1051 @@ theo: As brancas mantêm o bispo e a pressão sobre F seis.
 zeigt: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de c8 entra em jogo via b7 e mira o centro. Depois as pretas costumam se libertar com …c5.
 theo: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de C oito entra em jogo via B sete e mira o centro. Depois as pretas costumam se libertar com C cinco.
 
+[theo-k207e9e97]
+theo: As brancas ocupam o centro e abrem caminho para a dama e o bispo.
+
+[theo-k58221bd2]
+theo: As pretas respondem no centro e também abrem a dama e o bispo.
+
+[theo-k9ce4e1c3]
+zeigt: O cavalo entra em jogo e já ataca e5.
+theo: O cavalo entra em jogo e já ataca E cinco.
+
+[theo-kd1201c35]
+zeigt: O cavalo protege e5 e ao mesmo tempo entra em jogo.
+theo: O cavalo protege E cinco e ao mesmo tempo entra em jogo.
+
+[theo-kdc681e6c]
+zeigt: Este cavalo também ajuda: protege e4.
+theo: Este cavalo também ajuda: protege E quatro.
+
+[theo-k272033af]
+theo: Agora os quatro cavalos já saíram. Daí vem o nome da abertura.
+
+[theo-k79ce25ac]
+zeigt: O bispo ataca o cavalo de c6, que protege e5.
+theo: O bispo ataca o cavalo de C seis, que protege E cinco.
+
+[theo-k35a4faf2]
+zeigt: As pretas fazem o mesmo e atacam o cavalo de c3, que protege e4.
+theo: As pretas fazem o mesmo e atacam o cavalo de C três, que protege E quatro.
+
+[theo-k7184c6ef]
+theo: O rei está seguro e a torre se aproxima do centro.
+
+[theo-k4af7e1b9]
+theo: Este rei agora também está seguro.
+
+[theo-kf2f41781]
+zeigt: O peão apoia e4 e abre caminho para o bispo de c1.
+theo: O peão apoia E quatro e abre caminho para o bispo de C um.
+
+[theo-k1a033cd4]
+zeigt: Este peão apoia e5 e abre espaço para o bispo de c8.
+theo: Este peão apoia E cinco e abre espaço para o bispo de C oito.
+
+[theo-kb90899e4]
+zeigt: O bispo crava o cavalo de f6 contra a dama.
+theo: O bispo crava o cavalo de F seis contra a dama.
+
+[theo-k32a21797]
+theo: O bispo captura o cavalo. Depois da recaptura, as brancas ficam com peões dobrados.
+
+[theo-k31817dae]
+theo: As brancas recapturam com o peão. Assim a coluna b fica livre para a torre.
+
+[theo-kb3cc14e1]
+zeigt: A dama sai do caminho: o cavalo quer ir por d8 até e6 e de lá expulsar o bispo.
+theo: A dama sai do caminho: o cavalo quer ir por D oito até E seis e de lá expulsar o bispo.
+
+[theo-k14d34b15]
+zeigt: As brancas abrem o centro e atacam e5 ao mesmo tempo.
+theo: As brancas abrem o centro e atacam E cinco ao mesmo tempo.
+
+[theo-k2cf554b5]
+zeigt: As pretas trocam no centro em vez de continuar protegendo e5.
+theo: As pretas trocam no centro em vez de continuar protegendo E cinco.
+
+[theo-k2e04266d]
+theo: O cavalo recupera o peão e fica forte no centro.
+
+[theo-k8b42a179]
+zeigt: O cavalo parte para cima de e4.
+theo: O cavalo parte para cima de E quatro.
+
+[theo-k4b3ba0fd]
+theo: As brancas trocam os cavalos para que o peão de e possa avançar logo.
+
+[theo-k9cea7e99]
+theo: As pretas recapturam com o peão de b e reforçam o centro.
+
+[theo-k653766dd]
+zeigt: O peão ganha espaço e ataca o cavalo de f6.
+theo: O peão ganha espaço e ataca o cavalo de F seis.
+
+[theo-kd4374c8f]
+zeigt: A dama crava o peão de e5 contra o rei. Ele não pode capturar o cavalo.
+theo: A dama crava o peão de E cinco contra o rei. Ele não pode capturar o cavalo.
+
+[theo-k9124b10a]
+zeigt: A dama desfaz a cravada e protege e5. Agora o cavalo precisa sair.
+theo: A dama desfaz a cravada e protege E cinco. Agora o cavalo precisa sair.
+
+[theo-k5116f399]
+theo: O cavalo desvia e continua no centro.
+
+[theo-k429de660]
+zeigt: O peão ataca o cavalo de d5.
+theo: O peão ataca o cavalo de D cinco.
+
+[theo-k536ab932]
+zeigt: O bispo crava o peão de c4: atrás dele está a dama.
+theo: O bispo crava o peão de C quatro: atrás dele está a dama.
+
+[theo-ke0925ecb]
+zeigt: Em vez de proteger e5, as pretas atacam e4.
+theo: Em vez de proteger E cinco, as pretas atacam E quatro.
+
+[theo-k0f3c0fd6]
+zeigt: O peão de e5 não está protegido, então as brancas o capturam.
+theo: O peão de E cinco não está protegido, então as brancas o capturam.
+
+[theo-k5afe8853]
+zeigt: Primeiro é preciso expulsar o cavalo. Capturar logo em e4 seria um erro.
+theo: Primeiro é preciso expulsar o cavalo. Capturar logo em E quatro seria um erro.
+
+[theo-k8dce7f98]
+theo: O cavalo se põe a salvo.
+
+[theo-k2225dd82]
+theo: As pretas recuperam o peão.
+
+[theo-k725cbfb4]
+zeigt: O peão vai ao centro e abre espaço para o bispo de c1.
+theo: O peão vai ao centro e abre espaço para o bispo de C um.
+
+[theo-k286e3beb]
+zeigt: O peão dá apoio firme ao cavalo em e4.
+theo: O peão dá apoio firme ao cavalo em E quatro.
+
+[theo-k487e9cf3]
+zeigt: O bispo ataca o cavalo de e4 e abre espaço para o roque.
+theo: O bispo ataca o cavalo de E quatro e abre espaço para o roque.
+
+[theo-k1b6e1ffe]
+zeigt: O cavalo parte para cima de d4.
+theo: O cavalo parte para cima de D quatro.
+
+[theo-kcb86eab3]
+theo: O bispo entra em jogo e abre espaço para o roque.
+
+[theo-ka6cd5ba3]
+zeigt: As brancas atacam d5, o apoio do cavalo em e4.
+theo: As brancas atacam D cinco, o apoio do cavalo em E quatro.
+
+[theo-ke3a95659]
+zeigt: O cavalo ataca o bispo que pressiona e4.
+theo: O cavalo ataca o bispo que pressiona E quatro.
+
+[theo-kcbed6fc3]
+zeigt: As pretas protegem e5 com o peão. É sólido, mas o bispo de f8 fica um pouco preso atrás.
+theo: As pretas protegem E cinco com o peão. É sólido, mas o bispo de F oito fica um pouco preso atrás.
+
+[theo-k4c9acac6]
+zeigt: O cavalo protege e4 e ao mesmo tempo entra em jogo.
+theo: O cavalo protege E quatro e ao mesmo tempo entra em jogo.
+
+[theo-kfe6a9289]
+zeigt: Este cavalo também ajuda: protege e5.
+theo: Este cavalo também ajuda: protege E cinco.
+
+[theo-k824c3979]
+zeigt: O bispo mira f7, o ponto mais fraco das pretas.
+theo: O bispo mira F sete, o ponto mais fraco das pretas.
+
+[theo-k4fd99b24]
+zeigt: As brancas oferecem um peão para desviar e5 e abrir a coluna f.
+theo: As brancas oferecem um peão para desviar E cinco e abrir a coluna f.
+
+[theo-kc560c057]
+theo: As pretas aceitam a oferta e têm um peão a mais.
+
+[theo-k11c0cc46]
+zeigt: O cavalo entra em jogo e evita um xeque da dama em h4.
+theo: O cavalo entra em jogo e evita um xeque da dama em H quatro.
+
+[theo-k0926a4be]
+zeigt: As pretas protegem o peão ganho em f4.
+theo: As pretas protegem o peão ganho em F quatro.
+
+[theo-k06e68f43]
+theo: As brancas atacam logo a cadeia de peões, antes que as pretas a consolidem.
+
+[theo-k3b8c0514]
+zeigt: O peão ataca o cavalo de f3.
+theo: O peão ataca o cavalo de F três.
+
+[theo-ke6af1d06]
+zeigt: O cavalo salta para o centro e ataca g4.
+theo: O cavalo salta para o centro e ataca G quatro.
+
+[theo-ka982c8a8]
+zeigt: O cavalo protege g4 e ao mesmo tempo ataca e4.
+theo: O cavalo protege G quatro e ao mesmo tempo ataca E quatro.
+
+[theo-k7ae26da6]
+zeigt: O cavalo entra em jogo e já ataca e4.
+theo: O cavalo entra em jogo e já ataca E quatro.
+
+[theo-k5c93dcf5]
+zeigt: O peão ataca e5 pelo lado.
+theo: O peão ataca E cinco pelo lado.
+
+[theo-kd5513565]
+zeigt: As pretas respondem no centro e atacam e4.
+theo: As pretas respondem no centro e atacam E quatro.
+
+[theo-kd0173572]
+zeigt: As brancas capturam o peão e atacam o cavalo de f6.
+theo: As brancas capturam o peão e atacam o cavalo de F seis.
+
+[theo-k54dc6600]
+zeigt: As pretas preparam o avanço para d5. O bispo de c8 fica por enquanto preso atrás.
+theo: As pretas preparam o avanço para D cinco. O bispo de C oito fica por enquanto preso atrás.
+
+[theo-k8a1d947d]
+theo: As brancas colocam dois peões lado a lado no centro.
+
+[theo-k6b90e1ad]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim e4 perde sua proteção.
+theo: O bispo crava o cavalo de C três contra o rei. Assim E quatro perde sua proteção.
+
+[theo-k0669b61c]
+theo: O peão avança, ganha espaço e aperta as pretas.
+
+[theo-k2b560785]
+zeigt: As pretas atacam d4, a base da cadeia de peões branca.
+theo: As pretas atacam D quatro, a base da cadeia de peões branca.
+
+[theo-ke4a76b1d]
+theo: As brancas perguntam ao bispo: capturar ou recuar?
+
+[theo-k51097e43]
+zeigt: As brancas recapturam e assim apoiam d4.
+theo: As brancas recapturam e assim apoiam D quatro.
+
+[theo-k6b91a68b]
+zeigt: Em f6 o peão capturaria o cavalo. Por isso ele vai para e7.
+theo: Em F seis o peão capturaria o cavalo. Por isso ele vai para E sete.
+
+[theo-k2962ad4d]
+zeigt: A dama ataca g7. O bispo preto não está mais lá para proteger.
+theo: A dama ataca G sete. O bispo preto não está mais lá para proteger.
+
+[theo-k30532557]
+zeigt: O rei se põe em segurança e protege g7.
+theo: O rei se põe em segurança e protege G sete.
+
+[theo-k7c338389]
+zeigt: As pretas preparam o avanço para d5 e deixam o caminho livre para o bispo de c8.
+theo: As pretas preparam o avanço para D cinco e deixam o caminho livre para o bispo de C oito.
+
+[theo-k3129c51e]
+theo: As pretas trocam no centro e atraem o cavalo para a frente.
+
+[theo-k663565e1]
+zeigt: O bispo sai na frente dos peões e ataca o cavalo de e4.
+theo: O bispo sai na frente dos peões e ataca o cavalo de E quatro.
+
+[theo-k680d1d70]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em f5.
+theo: O cavalo desvia e ataca por sua vez o bispo em F cinco.
+
+[theo-k4d6ceabb]
+theo: O bispo recua e continua na mesma diagonal.
+
+[theo-kfb9852f1]
+theo: As brancas ameaçam prender o bispo com o próximo lance de peão.
+
+[theo-k7ba21907]
+zeigt: O peão cria uma casa de recuo para o bispo em h7.
+theo: O peão cria uma casa de recuo para o bispo em H sete.
+
+[theo-kbc4c4365]
+zeigt: O cavalo entra em jogo e quer seguir para e5.
+theo: O cavalo entra em jogo e quer seguir para E cinco.
+
+[theo-ke80d7a19]
+zeigt: O cavalo entra em jogo e vigia e5.
+theo: O cavalo entra em jogo e vigia E cinco.
+
+[theo-ke919a7bf]
+zeigt: O peão ganha espaço e ataca o bispo de g6.
+theo: O peão ganha espaço e ataca o bispo de G seis.
+
+[theo-kcb1ca967]
+zeigt: Assim se propõe a troca do forte bispo de h7.
+theo: Assim se propõe a troca do forte bispo de H sete.
+
+[theo-ke7c5a3f5]
+theo: As pretas aceitam a troca.
+
+[theo-k0fc1a67b]
+theo: A dama recaptura e entra em jogo.
+
+[theo-kc0642f18]
+theo: As pretas deixam por enquanto o centro para as brancas e o atacam depois.
+
+[theo-kfe8435c1]
+zeigt: O bispo terá seu lugar em g7. De lá, mira o tabuleiro de ponta a ponta.
+theo: O bispo terá seu lugar em G sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[theo-k7d89bd2f]
+zeigt: O bispo apoia d4 e abre caminho para a dama e o roque grande.
+theo: O bispo apoia D quatro e abre caminho para a dama e o roque grande.
+
+[theo-k61363cb9]
+theo: O bispo ocupa seu lugar na grande diagonal. Logo será possível rocar.
+
+[theo-kce6402c9]
+zeigt: A dama libera o caminho para o roque grande e apoia um lance de bispo para h6.
+theo: A dama libera o caminho para o roque grande e apoia um lance de bispo para H seis.
+
+[theo-kb2d50762]
+zeigt: As pretas preparam o avanço para b5.
+theo: As pretas preparam o avanço para B cinco.
+
+[theo-k8014b118]
+zeigt: O peão apoia e4 e mantém o cavalo longe de g4.
+theo: O peão apoia E quatro e mantém o cavalo longe de G quatro.
+
+[theo-kea049ab9]
+zeigt: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de c3.
+theo: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de C três.
+
+[theo-kadb90227]
+zeigt: O bispo está na grande diagonal e mira d4.
+theo: O bispo está na grande diagonal e mira D quatro.
+
+[theo-k4ccf64a4]
+zeigt: O peão freia o avanço para e5.
+theo: O peão freia o avanço para E cinco.
+
+[theo-kfdf5f7c2]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para c5.
+theo: O cavalo entra em jogo e depois ajudará no avanço para C cinco.
+
+[theo-kddc01689]
+theo: As brancas capturam o peão e atraem a dama para fora.
+
+[theo-k0e5d459e]
+theo: As pretas recuperam o peão. Em troca, a dama fica cedo em campo aberto.
+
+[theo-ke126ff7c]
+zeigt: O cavalo entra em jogo e ataca a dama em d5.
+theo: O cavalo entra em jogo e ataca a dama em D cinco.
+
+[theo-k4088e01f]
+theo: A dama vai para a lateral. Lá não é tão fácil expulsá-la.
+
+[theo-kf28c24c2]
+zeigt: O cavalo entra em jogo e vigia d5.
+theo: O cavalo entra em jogo e vigia D cinco.
+
+[theo-k49992457]
+zeigt: Este cavalo também vigia o centro, principalmente e5.
+theo: Este cavalo também vigia o centro, principalmente E cinco.
+
+[theo-kc03f51bf]
+theo: O bispo sai antes que o peão de e feche seu caminho.
+
+[theo-k261662a8]
+zeigt: O cavalo ataca e4 e atrai os peões brancos para a frente.
+theo: O cavalo ataca E quatro e atrai os peões brancos para a frente.
+
+[theo-k76fac0b5]
+zeigt: O peão ataca e5.
+theo: O peão ataca E cinco.
+
+[theo-kfcbe2fe9]
+zeigt: O bispo crava o cavalo de f3 contra a dama.
+theo: O bispo crava o cavalo de F três contra a dama.
+
+[theo-k7c332e52]
+theo: O bispo desfaz a cravada e abre espaço para o roque.
+
+[theo-kdbc5db55]
+zeigt: O peão dá apoio firme ao cavalo em d5.
+theo: O peão dá apoio firme ao cavalo em D cinco.
+
+[theo-k28c448a8]
+zeigt: O peão ganha espaço e ataca o cavalo de d5.
+theo: O peão ganha espaço e ataca o cavalo de D cinco.
+
+[theo-k638a25e7]
+zeigt: O cavalo desvia e ataca c4.
+theo: O cavalo desvia e ataca C quatro.
+
+[theo-k95fc6464]
+theo: As pretas tiram primeiro um cavalo e ainda não mostram seu plano.
+
+[theo-k14a63560]
+zeigt: O bispo terá seu lugar em b7. De lá, mira o tabuleiro de ponta a ponta.
+theo: O bispo terá seu lugar em B sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[theo-ka78ab956]
+zeigt: O bispo põe e4 na mira.
+theo: O bispo põe E quatro na mira.
+
+[theo-k09410185]
+zeigt: O bispo protege e4 e abre espaço para o roque.
+theo: O bispo protege E quatro e abre espaço para o roque.
+
+[theo-k2e0ea8ef]
+zeigt: O peão libera o caminho para o bispo de f8.
+theo: O peão libera o caminho para o bispo de F oito.
+
+[theo-ke4de80ab]
+zeigt: O peão ataca d4 pelo lado.
+theo: O peão ataca D quatro pelo lado.
+
+[theo-k1542a022]
+zeigt: O peão apoia d4 com firmeza. Se houver captura ali, um peão recaptura.
+theo: O peão apoia D quatro com firmeza. Se houver captura ali, um peão recaptura.
+
+[theo-k8921b632]
+theo: As brancas ocupam o centro. A dama já protege este peão.
+
+[theo-k07e3f2e5]
+zeigt: O cavalo entra em jogo e impede que as brancas joguem logo e4.
+theo: O cavalo entra em jogo e impede que as brancas joguem logo E quatro.
+
+[theo-kf3cb9cff]
+zeigt: As brancas ganham espaço e controlam d5.
+theo: As brancas ganham espaço e controlam D cinco.
+
+[theo-k0d2cd5ab]
+zeigt: O cavalo entra em jogo e prepara e4.
+theo: O cavalo entra em jogo e prepara E quatro.
+
+[theo-kb53730c7]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim o peão ainda não chega a e4.
+theo: O bispo crava o cavalo de C três contra o rei. Assim o peão ainda não chega a E quatro.
+
+[theo-kbcd3a7d8]
+zeigt: A dama protege c3. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+theo: A dama protege C três. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+
+[theo-k03bdb131]
+theo: O bispo captura o cavalo antes de ser expulso.
+
+[theo-k5e7dd20f]
+theo: A dama recaptura. As brancas agora têm os dois bispos contra bispo e cavalo.
+
+[theo-kfaf8f4f3]
+zeigt: As pretas respondem no centro e atacam c4.
+theo: As pretas respondem no centro e atacam C quatro.
+
+[theo-kc1ba46ef]
+theo: As pretas capturam o peão e atraem a dama para a frente.
+
+[theo-k77ef2dd0]
+theo: A dama recupera o peão.
+
+[theo-kef4ddde1]
+zeigt: Este bispo também vai para a grande diagonal, em g2.
+theo: Este bispo também vai para a grande diagonal, em G dois.
+
+[theo-k1bb2c383]
+zeigt: O bispo ataca c4 e atrapalha a montagem das brancas.
+theo: O bispo ataca C quatro e atrapalha a montagem das brancas.
+
+[theo-ke82f98ca]
+zeigt: O peão apoia c4.
+theo: O peão apoia C quatro.
+
+[theo-kae02995a]
+theo: O xeque atrai o bispo branco para uma casa pior.
+
+[theo-k94f2c137]
+theo: O bispo se interpõe e oferece a troca.
+
+[theo-k02743cf9]
+zeigt: O bispo recua. Em d2 o bispo branco agora atrapalha as próprias peças.
+theo: O bispo recua. Em D dois o bispo branco agora atrapalha as próprias peças.
+
+[theo-ka531537c]
+zeigt: As pretas preparam o avanço para d5.
+theo: As pretas preparam o avanço para D cinco.
+
+[theo-k842339c1]
+zeigt: O bispo encontra uma casa melhor e libera d2 para o cavalo.
+theo: O bispo encontra uma casa melhor e libera D dois para o cavalo.
+
+[theo-k227c4b0e]
+zeigt: O bispo terá seu lugar em g2. De lá, mira o tabuleiro de ponta a ponta.
+theo: O bispo terá seu lugar em G dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[theo-k2e2a9efc]
+zeigt: O bispo põe d5 na mira.
+theo: O bispo põe D cinco na mira.
+
+[theo-kbbe026fd]
+theo: As pretas capturam o peão e com isso abrem a diagonal para o bispo branco.
+
+[theo-k9436a33b]
+zeigt: A dama ataca c4 e quer recuperar o peão.
+theo: A dama ataca C quatro e quer recuperar o peão.
+
+[theo-ka1402a28]
+zeigt: O peão ganha espaço e ataca a dama em c4.
+theo: O peão ganha espaço e ataca a dama em C quatro.
+
+[theo-kc30f6136]
+theo: A dama recua e continua na coluna c.
+
+[theo-kba08aaa7]
+theo: O bispo enfrenta o bispo branco na grande diagonal.
+
+[theo-kfe60b9d8]
+theo: As brancas montam um amplo centro de peões.
+
+[theo-k5c79555f]
+zeigt: O cavalo protege d4 e ao mesmo tempo entra em jogo.
+theo: O cavalo protege D quatro e ao mesmo tempo entra em jogo.
+
+[theo-k657cb3ea]
+zeigt: As pretas respondem no centro e atacam d4.
+theo: As pretas respondem no centro e atacam D quatro.
+
+[theo-kb8144838]
+zeigt: O cavalo aumenta a pressão sobre d4.
+theo: O cavalo aumenta a pressão sobre D quatro.
+
+[theo-k420dae12]
+zeigt: O peão ganha espaço e ataca o cavalo de c6.
+theo: O peão ganha espaço e ataca o cavalo de C seis.
+
+[theo-k70d38fad]
+theo: O cavalo desvia e vai para a ala do rei. É lá que as pretas querem atacar.
+
+[theo-k99cc0114]
+theo: As brancas trocam e atraem o cavalo para o centro.
+
+[theo-ka630ce0a]
+theo: O cavalo se troca em vez de recuar.
+
+[theo-k7cfb4dfe]
+zeigt: De e2 o cavalo protege d4. Se um bispo for a g4, o peão de f o expulsa.
+theo: De E dois o cavalo protege D quatro. Se um bispo for a G quatro, o peão de f o expulsa.
+
+[theo-k62b7667a]
+zeigt: O bispo reforça ainda mais d4.
+theo: O bispo reforça ainda mais D quatro.
+
+[theo-k10fe527f]
+theo: O peão passa direto e aperta as pretas.
+
+[theo-k06f5f47a]
+zeigt: O peão ataca d5 pelo lado.
+theo: O peão ataca D cinco pelo lado.
+
+[theo-k23867258]
+zeigt: O cavalo protege d5 e ao mesmo tempo entra em jogo.
+theo: O cavalo protege D cinco e ao mesmo tempo entra em jogo.
+
+[theo-k23474123]
+theo: As pretas trocam e abrem a coluna e.
+
+[theo-ka811c301]
+theo: O peão recaptura e mantém a vantagem de espaço.
+
+[theo-k2b2ac64e]
+zeigt: O cavalo entra em jogo e prepara e5.
+theo: O cavalo entra em jogo e prepara E cinco.
+
+[theo-k26b8ec63]
+zeigt: A torre vai para a coluna e e ataca e4.
+theo: A torre vai para a coluna e e ataca E quatro.
+
+[theo-k89938dbb]
+theo: As pretas sacrificam um peão para abrir linhas na ala da dama.
+
+[theo-ke4a793be]
+theo: As brancas aceitam a oferta e têm um peão a mais.
+
+[theo-k757b9dde]
+theo: As pretas oferecem logo outra troca para abrir a coluna a.
+
+[theo-k03ed9c52]
+theo: As brancas capturam também o segundo peão.
+
+[theo-k1c9d68a0]
+theo: O bispo recupera um peão e fica numa longa diagonal.
+
+[theo-k5fc720ee]
+theo: O peão ocupa o centro, mesmo que agora os bispos sejam trocados.
+
+[theo-k88b1d65b]
+theo: Depois da troca, o rei branco precisa recapturar e não pode mais rocar.
+
+[theo-k20c441e8]
+zeigt: O rei recaptura e depois vai para a segurança por g2.
+theo: O rei recaptura e depois vai para a segurança por G dois.
+
+[theo-k7b93f406]
+zeigt: As pretas respondem no centro e impedem que as brancas joguem também e4.
+theo: As pretas respondem no centro e impedem que as brancas joguem também E quatro.
+
+[theo-k14fa30fd]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f1.
+theo: O peão apoia D quatro e abre caminho para o bispo de F um.
+
+[theo-k050dcd68]
+zeigt: Este peão apoia d5 e abre espaço para o bispo de f8.
+theo: Este peão apoia D cinco e abre espaço para o bispo de F oito.
+
+[theo-k67971f68]
+zeigt: Este cavalo apoia o avanço para e4.
+theo: Este cavalo apoia o avanço para E quatro.
+
+[theo-k6a222b0a]
+zeigt: Assim se propõe a troca do forte bispo de f4.
+theo: Assim se propõe a troca do forte bispo de F quatro.
+
+[theo-k12fe11eb]
+theo: O bispo recua. Se as pretas o capturarem, a coluna h se abre para as brancas.
+
+[theo-kb19dcea3]
+zeigt: O bispo mira h7, bem ao lado do rei preto.
+theo: O bispo mira H sete, bem ao lado do rei preto.
+
+[theo-kfb15e5d3]
+zeigt: O bispo ataca o cavalo de f6 antes que as pretas se organizem.
+theo: O bispo ataca o cavalo de F seis antes que as pretas se organizem.
+
+[theo-k7d7b1d6f]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em g5.
+theo: O cavalo desvia e ataca por sua vez o bispo em G cinco.
+
+[theo-k9f3d8ba3]
+theo: O bispo desvia e continua ativo.
+
+[theo-kf4cbd902]
+zeigt: O peão ataca o cavalo de e4.
+theo: O peão ataca o cavalo de E quatro.
+
+[theo-k20feec1a]
+theo: O xeque dá às pretas tempo para o cavalo.
+
+[theo-k50c45bff]
+zeigt: O peão se interpõe e apoia d4.
+theo: O peão se interpõe e apoia D quatro.
+
+[theo-kc04695dc]
+zeigt: O peão apoia d5 e deixa o caminho livre para o bispo de c8.
+theo: O peão apoia D cinco e deixa o caminho livre para o bispo de C oito.
+
+[theo-kda16bc55]
+zeigt: O cavalo aumenta a pressão sobre d5.
+theo: O cavalo aumenta a pressão sobre D cinco.
+
+[theo-k475bce90]
+zeigt: As pretas capturam o peão e querem mantê-lo com b5.
+theo: As pretas capturam o peão e querem mantê-lo com B cinco.
+
+[theo-k4385ac0c]
+zeigt: O peão impede que as pretas protejam o peão de c4 com b5.
+theo: O peão impede que as pretas protejam o peão de C quatro com B cinco.
+
+[theo-k5aa6a0e9]
+zeigt: As brancas abrem o caminho do bispo até o peão de c4.
+theo: As brancas abrem o caminho do bispo até o peão de C quatro.
+
+[theo-kd8f3e852]
+theo: O bispo recupera o peão.
+
+[theo-k6d468d65]
+theo: As pretas capturam o peão e, em troca, deixam o centro para as brancas.
+
+[theo-k4a6bf80c]
+theo: Em vez de proteger, as pretas também oferecem um peão.
+
+[theo-k454569ee]
+theo: O peão avança bastante e atrapalha o desenvolvimento das brancas.
+
+[theo-k0979ed01]
+zeigt: O cavalo entra em jogo e já ataca d4.
+theo: O cavalo entra em jogo e já ataca D quatro.
+
+[theo-kec7811a8]
+zeigt: O cavalo protege d4 e ao mesmo tempo ataca e5.
+theo: O cavalo protege D quatro e ao mesmo tempo ataca E cinco.
+
+[theo-k8a5665a3]
+zeigt: O bispo entra em jogo e ataca c4.
+theo: O bispo entra em jogo e ataca C quatro.
+
+[theo-k860aa13c]
+zeigt: O cavalo entra em jogo e vigia e4.
+theo: O cavalo entra em jogo e vigia E quatro.
+
+[theo-k2f4d4e3f]
+zeigt: O peão de f controla e4 e abre espaço para jogar na ala do rei.
+theo: O peão de f controla E quatro e abre espaço para jogar na ala do rei.
+
+[theo-ked410ec8]
+zeigt: Este bispo também vai para a grande diagonal, em g7.
+theo: Este bispo também vai para a grande diagonal, em G sete.
+
+[theo-k81056336]
+theo: Este bispo também está agora numa grande diagonal e mira o centro.
+
+[theo-kba9f537b]
+zeigt: As pretas preparam o avanço para e5.
+theo: As pretas preparam o avanço para E cinco.
+
+[theo-k30a01e48]
+zeigt: Daqui o cavalo controla d5.
+theo: Daqui o cavalo controla D cinco.
+
+[theo-k5afe3e9e]
+zeigt: A dama ajuda no avanço para e5 e pode passar para a ala do rei.
+theo: A dama ajuda no avanço para E cinco e pode passar para a ala do rei.
+
+[theo-kf18f785c]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para e5.
+theo: O cavalo entra em jogo e depois ajudará no avanço para E cinco.
+
+[theo-k0bf6258a]
+theo: Aqui também o bispo abre espaço para o roque.
+
+[theo-k7db5cb16]
+zeigt: O peão vigia d5 e abre para a dama o caminho até c7.
+theo: O peão vigia D cinco e abre para a dama o caminho até C sete.
+
+[theo-k7b97cc4a]
+zeigt: O peão ataca o cavalo de c6.
+theo: O peão ataca o cavalo de C seis.
+
+[theo-k26bf1ceb]
+zeigt: O cavalo aumenta a pressão sobre e4.
+theo: O cavalo aumenta a pressão sobre E quatro.
+
+[theo-k66b55b1a]
+zeigt: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com c5.
+theo: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com C cinco.
+
+[theo-ka0fbd93b]
+theo: As pretas fecham o centro e garantem espaço ali.
+
+[theo-k86b46c90]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f1.
+theo: O peão apoia D cinco e abre caminho para o bispo de F um.
+
+[theo-k86b359e5]
+theo: As pretas sacrificam um peão por ameaças rápidas. Com jogo preciso, as brancas ficam melhor.
+
+[theo-ka88b1d2c]
+zeigt: A dama ataca e5 mais uma vez.
+theo: A dama ataca E cinco mais uma vez.
+
+[theo-kcdc1455d]
+zeigt: A dama protege e5 a partir do centro.
+theo: A dama protege E cinco a partir do centro.
+
+[theo-kd253fb79]
+theo: As pretas entregam o peão de vez e abrem linhas para suas peças.
+
+[theo-k2e0eaa3e]
+zeigt: O cavalo recaptura e ataca a dama em d5.
+theo: O cavalo recaptura e ataca a dama em D cinco.
+
+[theo-k6dcb1908]
+theo: As brancas tiram primeiro o cavalo e ainda não decidem os peões.
+
+[theo-kcaf08206]
+theo: As pretas também esperam e tiram o cavalo.
+
+[theo-k44829319]
+zeigt: As brancas preparam o avanço para e4.
+theo: As brancas preparam o avanço para E quatro.
+
+[theo-k040e5e5b]
+theo: As brancas ocupam agora o centro, com o rei já em segurança.
+
+[theo-k70c88f09]
+theo: As pretas respondem no centro do mesmo jeito.
+
+[theo-k1a799b21]
+theo: As pretas ganham espaço no centro.
+
+[theo-k9ba9ca76]
+zeigt: O peão apoia d5.
+theo: O peão apoia D cinco.
+
+[theo-k4c235b96]
+zeigt: Este bispo também vai para a grande diagonal, em b2.
+theo: Este bispo também vai para a grande diagonal, em B dois.
+
+[theo-k07085104]
+theo: As pretas ganham espaço na ala da dama.
+
+[theo-kd48e341f]
+zeigt: O cavalo entra em jogo e vigia d4.
+theo: O cavalo entra em jogo e vigia D quatro.
+
+[theo-k65a8cb3b]
+zeigt: O peão mantém as peças adversárias longe de d4.
+theo: O peão mantém as peças adversárias longe de D quatro.
+
+[theo-kd4358ba0]
+theo: As pretas colocam dois peões lado a lado no centro.
+
+[theo-k8a647eb5]
+zeigt: As brancas revidam no centro e atacam d5.
+theo: As brancas revidam no centro e atacam D cinco.
+
+[theo-kdd19cfed]
+zeigt: O peão controla d4 sem ocupar logo o centro.
+theo: O peão controla D quatro sem ocupar logo o centro.
+
+[theo-kb88acaaa]
+zeigt: A resposta é simétrica: este peão controla d5.
+theo: A resposta é simétrica: este peão controla D cinco.
+
+[theo-k342b2458]
+zeigt: Este cavalo também vigia o centro, principalmente d5.
+theo: Este cavalo também vigia o centro, principalmente D cinco.
+
+[theo-k6b826057]
+theo: As brancas abrem o centro assim que o rei está seguro.
+
+[theo-kb5ab7767]
+theo: As pretas trocam seu peão de c por um peão do centro.
+
+[theo-kc906b022]
+theo: As brancas ganham espaço no centro.
+
+[theo-k112ec91e]
+zeigt: O peão controla d5 sem ocupar logo o centro.
+theo: O peão controla D cinco sem ocupar logo o centro.
+
+[theo-k02998622]
+zeigt: O cavalo vai para e2 para que o peão de f continue livre.
+theo: O cavalo vai para E dois para que o peão de f continue livre.
+
+[theo-kc0847515]
+zeigt: O cavalo entra em jogo e prepara d5.
+theo: O cavalo entra em jogo e prepara D cinco.
+
+[theo-k394deff0]
+theo: As brancas trocam seu peão de c por um peão do centro.
+
+[theo-kc61a09e9]
+zeigt: O bispo ataca o cavalo de d5.
+theo: O bispo ataca o cavalo de D cinco.
+
+[theo-k750071cd]
+zeigt: O peão libera o caminho para o bispo de c1.
+theo: O peão libera o caminho para o bispo de C um.
+
+[theo-kda8d3ec7]
+zeigt: A resposta é simétrica: este peão controla d4.
+theo: A resposta é simétrica: este peão controla D quatro.
+
+[theo-k562d9875]
+zeigt: Este cavalo também vigia o centro, principalmente d4.
+theo: Este cavalo também vigia o centro, principalmente D quatro.
+
+[theo-k92a2f725]
+zeigt: Daqui o cavalo controla d4.
+theo: Daqui o cavalo controla D quatro.
+
+[theo-kc3f96b70]
+theo: Agora os quatro cavalos estão em suas casas naturais.
+
+[theo-k70c49748]
+zeigt: Este peão também abre espaço para um bispo, o de c8.
+theo: Este peão também abre espaço para um bispo, o de C oito.
+
+[theo-k03a2b41c]
+zeigt: As brancas preparam o avanço para b4.
+theo: As brancas preparam o avanço para B quatro.
+
+[theo-k82a99dde]
+zeigt: A torre ajuda no avanço para b4.
+theo: A torre ajuda no avanço para B quatro.
+
+[theo-k041c24d4]
+zeigt: Esta torre também ajuda, aqui no avanço para b5.
+theo: Esta torre também ajuda, aqui no avanço para B cinco.
+
+[theo-kbe62ee49]
+zeigt: Do mesmo modo, este peão mantém as peças longe de d5.
+theo: Do mesmo modo, este peão mantém as peças longe de D cinco.
+
+[theo-k00a9ba42]
+zeigt: O cavalo vai para e2 e deixa a visão livre para o bispo de g2.
+theo: O cavalo vai para E dois e deixa a visão livre para o bispo de G dois.
+
+[theo-k6e79c98c]
+zeigt: Este cavalo também vai para e7, para que o bispo de g7 mantenha a visão livre.
+theo: Este cavalo também vai para E sete, para que o bispo de G sete mantenha a visão livre.
+
+[theo-k9c2e001a]
+zeigt: O peão abre caminho para o bispo de f1, que agora protege c4.
+theo: O peão abre caminho para o bispo de F um, que agora protege C quatro.
+
+[theo-k88a32695]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f8.
+theo: O peão apoia D cinco e abre caminho para o bispo de F oito.
+
+[theo-k26263e53]
+zeigt: O bispo terá seu lugar em b2. De lá, mira o tabuleiro de ponta a ponta.
+theo: O bispo terá seu lugar em B dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[theo-ke7964b7a]
+zeigt: Este cavalo também vigia o centro, principalmente e4.
+theo: Este cavalo também vigia o centro, principalmente E quatro.
+
+[theo-k3deaf09b]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em g2.
+theo: As brancas começam com calma. O bispo terá seu lugar em G dois.
+
+[theo-k6ed1d8c1]
+zeigt: O peão freia o avanço para e4.
+theo: O peão freia o avanço para E quatro.
+
+[theo-k9bc30ba8]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em b2.
+theo: As brancas começam com calma. O bispo terá seu lugar em B dois.
+
+[theo-ke27bbf9e]
+zeigt: O bispo ataca e5 de longe.
+theo: O bispo ataca E cinco de longe.
+
+[theo-kabf815fa]
+zeigt: O peão libera o caminho para o bispo de f1.
+theo: O peão libera o caminho para o bispo de F um.
+
+[theo-k4eb404e4]
+zeigt: O bispo protege e5 e abre espaço para o roque.
+theo: O bispo protege E cinco e abre espaço para o roque.
+
+[theo-k642c15c9]
+theo: O xeque obriga as brancas a mover um peão na frente do rei.
+
+[theo-kee3886c9]
+theo: O peão bloqueia o xeque e ataca a dama.
+
+[theo-k1b1c1649]
+zeigt: A dama recua e protege e5.
+theo: A dama recua e protege E cinco.
+
+[theo-kce615ba7]
+zeigt: O bispo põe e5 na mira.
+theo: O bispo põe E cinco na mira.
+
+[theo-k56c2266e]
+zeigt: O peão de f controla e5 e abre espaço para jogar na ala do rei.
+theo: O peão de f controla E cinco e abre espaço para jogar na ala do rei.
+
+[theo-k6d91aef1]
+theo: As pretas sacrificam um peão para atacar rápido.
+
+[theo-k18970e57]
+zeigt: As pretas atacam e5 e querem abrir linhas para os bispos.
+theo: As pretas atacam E cinco e querem abrir linhas para os bispos.
+
+[theo-k0e9fd10f]
+theo: O bispo recaptura e mira a ala do rei das brancas.
+
+[theo-k52bc436b]
+zeigt: As pretas atacam e querem expulsar o cavalo de f3.
+theo: As pretas atacam e querem expulsar o cavalo de F três.
+
+[theo-k1649c2a4]
+zeigt: As brancas tiram primeiro o cavalo. Ele vigia d5 e e4.
+theo: As brancas tiram primeiro o cavalo. Ele vigia D cinco e E quatro.
+
+[theo-kc419b3ab]
+zeigt: O peão ganha espaço e ataca o cavalo de c3.
+theo: O peão ganha espaço e ataca o cavalo de C três.
+
+[theo-k39b5ac8c]
+zeigt: O cavalo desvia. Ele quer ir para a ala do rei por g3.
+theo: O cavalo desvia. Ele quer ir para a ala do rei por G três.
+
+[theo-kb2e3d068]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f8.
+theo: O peão apoia D quatro e abre caminho para o bispo de F oito.
+
+[theo-k9413193e]
+zeigt: O cavalo libera o caminho para o bispo de f1.
+theo: O cavalo libera o caminho para o bispo de F um.
+
+[theo-ka4a30f07]
+zeigt: O bispo entra em jogo e vigia c4.
+theo: O bispo entra em jogo e vigia C quatro.
+
+[theo-k9523a176]
+zeigt: As brancas ganham espaço na ala da dama e preparam b2 para o bispo.
+theo: As brancas ganham espaço na ala da dama e preparam B dois para o bispo.
+
+[theo-k0c9d08a0]
+zeigt: As pretas respondem no centro e atacam b4.
+theo: As pretas respondem no centro e atacam B quatro.
+
+[theo-k31d5e89b]
+zeigt: As pretas trocam: o bispo captura b4, e as brancas ganham e5 em troca.
+theo: As pretas trocam: o bispo captura B quatro, e as brancas ganham E cinco em troca.
+
+[theo-k73dd8e09]
+theo: O bispo captura um peão do centro. Ele vale mais que um da lateral.
+
+[theo-kcd52f36b]
+theo: As brancas avançam de surpresa na ala do rei. Mas isso enfraquece o próprio rei.
+
+[theo-kce7ffb6f]
+zeigt: As pretas respondem no centro e atacam g4.
+theo: As pretas respondem no centro e atacam G quatro.
+
+[theo-k52f63c31]
+zeigt: Este peão também protege: apoia g4.
+theo: Este peão também protege: apoia G quatro.
+
+[theo-k47369798]
+zeigt: O cavalo protege d5 e deixa o caminho livre para o peão de f.
+theo: O cavalo protege D cinco e deixa o caminho livre para o peão de f.
+
+[theo-k1654213c]
+theo: Veja os lances um a um. Vou te dizer para que serve cada um.
+
+[theo-k078ddbc6]
+theo: Agora é você quem joga. Eu mostro a peça e a casa.
+
+[theo-kab74e8b3]
+theo: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[theo-k6391d7a0]
+theo: Desta vez, sem erros nem dicas. Você acertou toda a sequência.
+
+[theo-ka7060f17]
+theo: Você conseguiu com uma dica. Agora tente sem ajuda.
+
+[theo-k7d993a44]
+theo: Você já viu. Agora tente por conta própria.
+
+[theo-k30d65f0f]
+theo: Concluído com ajuda. Isso conta como progresso.
+
+[theo-ke8e1c370]
+theo: Concluído sem ajuda. Vamos revisar depois de uma pausa.
+
+[theo-kfaf31385]
+theo: Concluído com ajuda. Repita esta sequência para mostrar que consegue sem ajuda — seu progresso será mantido.
+
 [theo-k07df2955]
 zeigt: Veja o primeiro lance: toque em › (próximo lance).
 theo: Vê o primeiro lance. Toca na seta.
@@ -11350,20 +14473,17 @@ theo: O peão passou.
 [theo-k9863ea72]
 theo: Lances demais.
 
-[theo-kdeefb52f]
-theo: Resolvido! Forte.
+[theo-k56a34a18]
+theo: Bem calculado. É exatamente assim.
 
-[theo-k214ef646]
-theo: Essa era a solução.
+[theo-k7fa7c6ae]
+theo: Você corrigiu o erro por conta própria. Isso conta.
 
-[theo-kd6d659da]
-theo: Com uma pista
+[theo-k56a41055]
+theo: Resolvido, com dica. Na próxima, procure primeiro sem ajuda.
 
-[theo-k5c9eae8e]
-theo: Com a peça indicada
-
-[theo-kd2396d6a]
-theo: Você corrigiu sem ajuda
+[theo-ke8d45faf]
+theo: É assim. O que importa é o primeiro lance.
 
 [theo-k11b1c691]
 theo: Torre
@@ -12032,9 +15152,6 @@ theo: Olhei mais uma vez: isso não foi um erro.
 [theo-k6c963398]
 theo: Partida comentada
 
-[theo-kab74e8b3]
-theo: Feito! Você conhece o próximo lance? É só continuar jogando.
-
 [theo-kd6def965]
 theo: Você captura o peão.
 
@@ -12658,6 +15775,1051 @@ fridolin: As brancas mantêm o bispo e a pressão sobre F seis.
 zeigt: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de c8 entra em jogo via b7 e mira o centro. Depois as pretas costumam se libertar com …c5.
 fridolin: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de C oito entra em jogo via B sete e mira o centro. Depois as pretas costumam se libertar com C cinco.
 
+[fridolin-kda3b1ea2]
+fridolin: As brancas ocupam o centro e abrem caminho para a dama e o bispo.
+
+[fridolin-k2df583ab]
+fridolin: As pretas respondem no centro e também abrem a dama e o bispo.
+
+[fridolin-kdbdeb4a0]
+zeigt: O cavalo entra em jogo e já ataca e5.
+fridolin: O cavalo entra em jogo e já ataca E cinco.
+
+[fridolin-kdb9cd268]
+zeigt: O cavalo protege e5 e ao mesmo tempo entra em jogo.
+fridolin: O cavalo protege E cinco e ao mesmo tempo entra em jogo.
+
+[fridolin-kd41dbf1b]
+zeigt: Este cavalo também ajuda: protege e4.
+fridolin: Este cavalo também ajuda: protege E quatro.
+
+[fridolin-ka4a7ef4a]
+fridolin: Agora os quatro cavalos já saíram. Daí vem o nome da abertura.
+
+[fridolin-ke247b345]
+zeigt: O bispo ataca o cavalo de c6, que protege e5.
+fridolin: O bispo ataca o cavalo de C seis, que protege E cinco.
+
+[fridolin-k3687e085]
+zeigt: As pretas fazem o mesmo e atacam o cavalo de c3, que protege e4.
+fridolin: As pretas fazem o mesmo e atacam o cavalo de C três, que protege E quatro.
+
+[fridolin-kc1ae37f2]
+fridolin: O rei está seguro e a torre se aproxima do centro.
+
+[fridolin-kc8215416]
+fridolin: Este rei agora também está seguro.
+
+[fridolin-kb64e64b4]
+zeigt: O peão apoia e4 e abre caminho para o bispo de c1.
+fridolin: O peão apoia E quatro e abre caminho para o bispo de C um.
+
+[fridolin-k720a9c23]
+zeigt: Este peão apoia e5 e abre espaço para o bispo de c8.
+fridolin: Este peão apoia E cinco e abre espaço para o bispo de C oito.
+
+[fridolin-k0d49f9e5]
+zeigt: O bispo crava o cavalo de f6 contra a dama.
+fridolin: O bispo crava o cavalo de F seis contra a dama.
+
+[fridolin-kb4c2c5e8]
+fridolin: O bispo captura o cavalo. Depois da recaptura, as brancas ficam com peões dobrados.
+
+[fridolin-k6e07e415]
+fridolin: As brancas recapturam com o peão. Assim a coluna b fica livre para a torre.
+
+[fridolin-kcaeebb64]
+zeigt: A dama sai do caminho: o cavalo quer ir por d8 até e6 e de lá expulsar o bispo.
+fridolin: A dama sai do caminho: o cavalo quer ir por D oito até E seis e de lá expulsar o bispo.
+
+[fridolin-kbd8fd7b0]
+zeigt: As brancas abrem o centro e atacam e5 ao mesmo tempo.
+fridolin: As brancas abrem o centro e atacam E cinco ao mesmo tempo.
+
+[fridolin-k6695f82c]
+zeigt: As pretas trocam no centro em vez de continuar protegendo e5.
+fridolin: As pretas trocam no centro em vez de continuar protegendo E cinco.
+
+[fridolin-kfb394dbc]
+fridolin: O cavalo recupera o peão e fica forte no centro.
+
+[fridolin-k9dec49b8]
+zeigt: O cavalo parte para cima de e4.
+fridolin: O cavalo parte para cima de E quatro.
+
+[fridolin-k2e65fa74]
+fridolin: As brancas trocam os cavalos para que o peão de e possa avançar logo.
+
+[fridolin-k868daef0]
+fridolin: As pretas recapturam com o peão de b e reforçam o centro.
+
+[fridolin-kc3b75d38]
+zeigt: O peão ganha espaço e ataca o cavalo de f6.
+fridolin: O peão ganha espaço e ataca o cavalo de F seis.
+
+[fridolin-kb83b4792]
+zeigt: A dama crava o peão de e5 contra o rei. Ele não pode capturar o cavalo.
+fridolin: A dama crava o peão de E cinco contra o rei. Ele não pode capturar o cavalo.
+
+[fridolin-k6917fc2d]
+zeigt: A dama desfaz a cravada e protege e5. Agora o cavalo precisa sair.
+fridolin: A dama desfaz a cravada e protege E cinco. Agora o cavalo precisa sair.
+
+[fridolin-kdea0ad74]
+fridolin: O cavalo desvia e continua no centro.
+
+[fridolin-kbeb97d39]
+zeigt: O peão ataca o cavalo de d5.
+fridolin: O peão ataca o cavalo de D cinco.
+
+[fridolin-kc385edd9]
+zeigt: O bispo crava o peão de c4: atrás dele está a dama.
+fridolin: O bispo crava o peão de C quatro: atrás dele está a dama.
+
+[fridolin-k18437bc6]
+zeigt: Em vez de proteger e5, as pretas atacam e4.
+fridolin: Em vez de proteger E cinco, as pretas atacam E quatro.
+
+[fridolin-k808dac7b]
+zeigt: O peão de e5 não está protegido, então as brancas o capturam.
+fridolin: O peão de E cinco não está protegido, então as brancas o capturam.
+
+[fridolin-k47a7873e]
+zeigt: Primeiro é preciso expulsar o cavalo. Capturar logo em e4 seria um erro.
+fridolin: Primeiro é preciso expulsar o cavalo. Capturar logo em E quatro seria um erro.
+
+[fridolin-ke7548811]
+fridolin: O cavalo se põe a salvo.
+
+[fridolin-kb6845431]
+fridolin: As pretas recuperam o peão.
+
+[fridolin-k5933b06f]
+zeigt: O peão vai ao centro e abre espaço para o bispo de c1.
+fridolin: O peão vai ao centro e abre espaço para o bispo de C um.
+
+[fridolin-kc7e24c24]
+zeigt: O peão dá apoio firme ao cavalo em e4.
+fridolin: O peão dá apoio firme ao cavalo em E quatro.
+
+[fridolin-k829371ee]
+zeigt: O bispo ataca o cavalo de e4 e abre espaço para o roque.
+fridolin: O bispo ataca o cavalo de E quatro e abre espaço para o roque.
+
+[fridolin-k0c971e6b]
+zeigt: O cavalo parte para cima de d4.
+fridolin: O cavalo parte para cima de D quatro.
+
+[fridolin-kd340a0a4]
+fridolin: O bispo entra em jogo e abre espaço para o roque.
+
+[fridolin-k22a8d4fc]
+zeigt: As brancas atacam d5, o apoio do cavalo em e4.
+fridolin: As brancas atacam D cinco, o apoio do cavalo em E quatro.
+
+[fridolin-k06476e1e]
+zeigt: O cavalo ataca o bispo que pressiona e4.
+fridolin: O cavalo ataca o bispo que pressiona E quatro.
+
+[fridolin-k5407b500]
+zeigt: As pretas protegem e5 com o peão. É sólido, mas o bispo de f8 fica um pouco preso atrás.
+fridolin: As pretas protegem E cinco com o peão. É sólido, mas o bispo de F oito fica um pouco preso atrás.
+
+[fridolin-kac156b6f]
+zeigt: O cavalo protege e4 e ao mesmo tempo entra em jogo.
+fridolin: O cavalo protege E quatro e ao mesmo tempo entra em jogo.
+
+[fridolin-kb21b4afe]
+zeigt: Este cavalo também ajuda: protege e5.
+fridolin: Este cavalo também ajuda: protege E cinco.
+
+[fridolin-kcf7f1134]
+zeigt: O bispo mira f7, o ponto mais fraco das pretas.
+fridolin: O bispo mira F sete, o ponto mais fraco das pretas.
+
+[fridolin-k75c895c3]
+zeigt: As brancas oferecem um peão para desviar e5 e abrir a coluna f.
+fridolin: As brancas oferecem um peão para desviar E cinco e abrir a coluna f.
+
+[fridolin-kf248e338]
+fridolin: As pretas aceitam a oferta e têm um peão a mais.
+
+[fridolin-k29d8c2b9]
+zeigt: O cavalo entra em jogo e evita um xeque da dama em h4.
+fridolin: O cavalo entra em jogo e evita um xeque da dama em H quatro.
+
+[fridolin-k01e7eabb]
+zeigt: As pretas protegem o peão ganho em f4.
+fridolin: As pretas protegem o peão ganho em F quatro.
+
+[fridolin-k8acaffc0]
+fridolin: As brancas atacam logo a cadeia de peões, antes que as pretas a consolidem.
+
+[fridolin-k8448a0c1]
+zeigt: O peão ataca o cavalo de f3.
+fridolin: O peão ataca o cavalo de F três.
+
+[fridolin-k9b089b51]
+zeigt: O cavalo salta para o centro e ataca g4.
+fridolin: O cavalo salta para o centro e ataca G quatro.
+
+[fridolin-k7924ac2f]
+zeigt: O cavalo protege g4 e ao mesmo tempo ataca e4.
+fridolin: O cavalo protege G quatro e ao mesmo tempo ataca E quatro.
+
+[fridolin-kdde0f65d]
+zeigt: O cavalo entra em jogo e já ataca e4.
+fridolin: O cavalo entra em jogo e já ataca E quatro.
+
+[fridolin-k040fee9c]
+zeigt: O peão ataca e5 pelo lado.
+fridolin: O peão ataca E cinco pelo lado.
+
+[fridolin-k1e8e3282]
+zeigt: As pretas respondem no centro e atacam e4.
+fridolin: As pretas respondem no centro e atacam E quatro.
+
+[fridolin-k7fb1ed3d]
+zeigt: As brancas capturam o peão e atacam o cavalo de f6.
+fridolin: As brancas capturam o peão e atacam o cavalo de F seis.
+
+[fridolin-k06b21569]
+zeigt: As pretas preparam o avanço para d5. O bispo de c8 fica por enquanto preso atrás.
+fridolin: As pretas preparam o avanço para D cinco. O bispo de C oito fica por enquanto preso atrás.
+
+[fridolin-k02817188]
+fridolin: As brancas colocam dois peões lado a lado no centro.
+
+[fridolin-k8809575c]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim e4 perde sua proteção.
+fridolin: O bispo crava o cavalo de C três contra o rei. Assim E quatro perde sua proteção.
+
+[fridolin-k24efc8d3]
+fridolin: O peão avança, ganha espaço e aperta as pretas.
+
+[fridolin-kbdffdfa8]
+zeigt: As pretas atacam d4, a base da cadeia de peões branca.
+fridolin: As pretas atacam D quatro, a base da cadeia de peões branca.
+
+[fridolin-k8d1cfa02]
+fridolin: As brancas perguntam ao bispo: capturar ou recuar?
+
+[fridolin-kb365d274]
+zeigt: As brancas recapturam e assim apoiam d4.
+fridolin: As brancas recapturam e assim apoiam D quatro.
+
+[fridolin-k6c9df560]
+zeigt: Em f6 o peão capturaria o cavalo. Por isso ele vai para e7.
+fridolin: Em F seis o peão capturaria o cavalo. Por isso ele vai para E sete.
+
+[fridolin-k899d8140]
+zeigt: A dama ataca g7. O bispo preto não está mais lá para proteger.
+fridolin: A dama ataca G sete. O bispo preto não está mais lá para proteger.
+
+[fridolin-kf9f6caf6]
+zeigt: O rei se põe em segurança e protege g7.
+fridolin: O rei se põe em segurança e protege G sete.
+
+[fridolin-k751b3ea4]
+zeigt: As pretas preparam o avanço para d5 e deixam o caminho livre para o bispo de c8.
+fridolin: As pretas preparam o avanço para D cinco e deixam o caminho livre para o bispo de C oito.
+
+[fridolin-kd237194f]
+fridolin: As pretas trocam no centro e atraem o cavalo para a frente.
+
+[fridolin-k6cf33bda]
+zeigt: O bispo sai na frente dos peões e ataca o cavalo de e4.
+fridolin: O bispo sai na frente dos peões e ataca o cavalo de E quatro.
+
+[fridolin-k2151b4c7]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em f5.
+fridolin: O cavalo desvia e ataca por sua vez o bispo em F cinco.
+
+[fridolin-ked98d1be]
+fridolin: O bispo recua e continua na mesma diagonal.
+
+[fridolin-k2c6610fe]
+fridolin: As brancas ameaçam prender o bispo com o próximo lance de peão.
+
+[fridolin-kd193f5bc]
+zeigt: O peão cria uma casa de recuo para o bispo em h7.
+fridolin: O peão cria uma casa de recuo para o bispo em H sete.
+
+[fridolin-kec9f93bc]
+zeigt: O cavalo entra em jogo e quer seguir para e5.
+fridolin: O cavalo entra em jogo e quer seguir para E cinco.
+
+[fridolin-k350de586]
+zeigt: O cavalo entra em jogo e vigia e5.
+fridolin: O cavalo entra em jogo e vigia E cinco.
+
+[fridolin-k17a25070]
+zeigt: O peão ganha espaço e ataca o bispo de g6.
+fridolin: O peão ganha espaço e ataca o bispo de G seis.
+
+[fridolin-kd8478fa0]
+zeigt: Assim se propõe a troca do forte bispo de h7.
+fridolin: Assim se propõe a troca do forte bispo de H sete.
+
+[fridolin-k8ce3499e]
+fridolin: As pretas aceitam a troca.
+
+[fridolin-k34b37fb2]
+fridolin: A dama recaptura e entra em jogo.
+
+[fridolin-k5144c491]
+fridolin: As pretas deixam por enquanto o centro para as brancas e o atacam depois.
+
+[fridolin-ke9604cfc]
+zeigt: O bispo terá seu lugar em g7. De lá, mira o tabuleiro de ponta a ponta.
+fridolin: O bispo terá seu lugar em G sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[fridolin-ke073f2fe]
+zeigt: O bispo apoia d4 e abre caminho para a dama e o roque grande.
+fridolin: O bispo apoia D quatro e abre caminho para a dama e o roque grande.
+
+[fridolin-k1f281ebc]
+fridolin: O bispo ocupa seu lugar na grande diagonal. Logo será possível rocar.
+
+[fridolin-kb212561a]
+zeigt: A dama libera o caminho para o roque grande e apoia um lance de bispo para h6.
+fridolin: A dama libera o caminho para o roque grande e apoia um lance de bispo para H seis.
+
+[fridolin-kb31045d7]
+zeigt: As pretas preparam o avanço para b5.
+fridolin: As pretas preparam o avanço para B cinco.
+
+[fridolin-kbfc3bc6f]
+zeigt: O peão apoia e4 e mantém o cavalo longe de g4.
+fridolin: O peão apoia E quatro e mantém o cavalo longe de G quatro.
+
+[fridolin-k0fa1b1a4]
+zeigt: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de c3.
+fridolin: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de C três.
+
+[fridolin-k911c92e6]
+zeigt: O bispo está na grande diagonal e mira d4.
+fridolin: O bispo está na grande diagonal e mira D quatro.
+
+[fridolin-kc6eb92eb]
+zeigt: O peão freia o avanço para e5.
+fridolin: O peão freia o avanço para E cinco.
+
+[fridolin-k9e3da7d1]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para c5.
+fridolin: O cavalo entra em jogo e depois ajudará no avanço para C cinco.
+
+[fridolin-k068b40c2]
+fridolin: As brancas capturam o peão e atraem a dama para fora.
+
+[fridolin-k95edf845]
+fridolin: As pretas recuperam o peão. Em troca, a dama fica cedo em campo aberto.
+
+[fridolin-ka5e177a3]
+zeigt: O cavalo entra em jogo e ataca a dama em d5.
+fridolin: O cavalo entra em jogo e ataca a dama em D cinco.
+
+[fridolin-k09213d9a]
+fridolin: A dama vai para a lateral. Lá não é tão fácil expulsá-la.
+
+[fridolin-k6ab6af0d]
+zeigt: O cavalo entra em jogo e vigia d5.
+fridolin: O cavalo entra em jogo e vigia D cinco.
+
+[fridolin-kf44cf724]
+zeigt: Este cavalo também vigia o centro, principalmente e5.
+fridolin: Este cavalo também vigia o centro, principalmente E cinco.
+
+[fridolin-kc2a7b4c6]
+fridolin: O bispo sai antes que o peão de e feche seu caminho.
+
+[fridolin-k264d27d7]
+zeigt: O cavalo ataca e4 e atrai os peões brancos para a frente.
+fridolin: O cavalo ataca E quatro e atrai os peões brancos para a frente.
+
+[fridolin-kc80ae388]
+zeigt: O peão ataca e5.
+fridolin: O peão ataca E cinco.
+
+[fridolin-k40475b58]
+zeigt: O bispo crava o cavalo de f3 contra a dama.
+fridolin: O bispo crava o cavalo de F três contra a dama.
+
+[fridolin-k06567953]
+fridolin: O bispo desfaz a cravada e abre espaço para o roque.
+
+[fridolin-k3463cfaa]
+zeigt: O peão dá apoio firme ao cavalo em d5.
+fridolin: O peão dá apoio firme ao cavalo em D cinco.
+
+[fridolin-kbef76f89]
+zeigt: O peão ganha espaço e ataca o cavalo de d5.
+fridolin: O peão ganha espaço e ataca o cavalo de D cinco.
+
+[fridolin-k2a1e6a62]
+zeigt: O cavalo desvia e ataca c4.
+fridolin: O cavalo desvia e ataca C quatro.
+
+[fridolin-k9efdcedb]
+fridolin: As pretas tiram primeiro um cavalo e ainda não mostram seu plano.
+
+[fridolin-kee1f9d25]
+zeigt: O bispo terá seu lugar em b7. De lá, mira o tabuleiro de ponta a ponta.
+fridolin: O bispo terá seu lugar em B sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[fridolin-k1581f88d]
+zeigt: O bispo põe e4 na mira.
+fridolin: O bispo põe E quatro na mira.
+
+[fridolin-k9f4fa4d4]
+zeigt: O bispo protege e4 e abre espaço para o roque.
+fridolin: O bispo protege E quatro e abre espaço para o roque.
+
+[fridolin-k2821d330]
+zeigt: O peão libera o caminho para o bispo de f8.
+fridolin: O peão libera o caminho para o bispo de F oito.
+
+[fridolin-k8cc8da86]
+zeigt: O peão ataca d4 pelo lado.
+fridolin: O peão ataca D quatro pelo lado.
+
+[fridolin-kfa7d249d]
+zeigt: O peão apoia d4 com firmeza. Se houver captura ali, um peão recaptura.
+fridolin: O peão apoia D quatro com firmeza. Se houver captura ali, um peão recaptura.
+
+[fridolin-k99c565bd]
+fridolin: As brancas ocupam o centro. A dama já protege este peão.
+
+[fridolin-k7854fde2]
+zeigt: O cavalo entra em jogo e impede que as brancas joguem logo e4.
+fridolin: O cavalo entra em jogo e impede que as brancas joguem logo E quatro.
+
+[fridolin-kf001fa46]
+zeigt: As brancas ganham espaço e controlam d5.
+fridolin: As brancas ganham espaço e controlam D cinco.
+
+[fridolin-k04114384]
+zeigt: O cavalo entra em jogo e prepara e4.
+fridolin: O cavalo entra em jogo e prepara E quatro.
+
+[fridolin-kd55c5e8e]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim o peão ainda não chega a e4.
+fridolin: O bispo crava o cavalo de C três contra o rei. Assim o peão ainda não chega a E quatro.
+
+[fridolin-k7905cd6d]
+zeigt: A dama protege c3. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+fridolin: A dama protege C três. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+
+[fridolin-k9cc13032]
+fridolin: O bispo captura o cavalo antes de ser expulso.
+
+[fridolin-kef7fd1be]
+fridolin: A dama recaptura. As brancas agora têm os dois bispos contra bispo e cavalo.
+
+[fridolin-k255f6c78]
+zeigt: As pretas respondem no centro e atacam c4.
+fridolin: As pretas respondem no centro e atacam C quatro.
+
+[fridolin-ka1470852]
+fridolin: As pretas capturam o peão e atraem a dama para a frente.
+
+[fridolin-k0aa71f6b]
+fridolin: A dama recupera o peão.
+
+[fridolin-kdd2ca158]
+zeigt: Este bispo também vai para a grande diagonal, em g2.
+fridolin: Este bispo também vai para a grande diagonal, em G dois.
+
+[fridolin-k94d148cc]
+zeigt: O bispo ataca c4 e atrapalha a montagem das brancas.
+fridolin: O bispo ataca C quatro e atrapalha a montagem das brancas.
+
+[fridolin-kcd45814f]
+zeigt: O peão apoia c4.
+fridolin: O peão apoia C quatro.
+
+[fridolin-kbf99d815]
+fridolin: O xeque atrai o bispo branco para uma casa pior.
+
+[fridolin-kd82dc60e]
+fridolin: O bispo se interpõe e oferece a troca.
+
+[fridolin-k594121b2]
+zeigt: O bispo recua. Em d2 o bispo branco agora atrapalha as próprias peças.
+fridolin: O bispo recua. Em D dois o bispo branco agora atrapalha as próprias peças.
+
+[fridolin-k78f3986d]
+zeigt: As pretas preparam o avanço para d5.
+fridolin: As pretas preparam o avanço para D cinco.
+
+[fridolin-k99a057ec]
+zeigt: O bispo encontra uma casa melhor e libera d2 para o cavalo.
+fridolin: O bispo encontra uma casa melhor e libera D dois para o cavalo.
+
+[fridolin-k5879db37]
+zeigt: O bispo terá seu lugar em g2. De lá, mira o tabuleiro de ponta a ponta.
+fridolin: O bispo terá seu lugar em G dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[fridolin-k302f6f67]
+zeigt: O bispo põe d5 na mira.
+fridolin: O bispo põe D cinco na mira.
+
+[fridolin-k461cd490]
+fridolin: As pretas capturam o peão e com isso abrem a diagonal para o bispo branco.
+
+[fridolin-kf85b2a16]
+zeigt: A dama ataca c4 e quer recuperar o peão.
+fridolin: A dama ataca C quatro e quer recuperar o peão.
+
+[fridolin-kda0061d5]
+zeigt: O peão ganha espaço e ataca a dama em c4.
+fridolin: O peão ganha espaço e ataca a dama em C quatro.
+
+[fridolin-ka5fcdc55]
+fridolin: A dama recua e continua na coluna c.
+
+[fridolin-kbeff271e]
+fridolin: O bispo enfrenta o bispo branco na grande diagonal.
+
+[fridolin-kdca36e63]
+fridolin: As brancas montam um amplo centro de peões.
+
+[fridolin-k24f1a516]
+zeigt: O cavalo protege d4 e ao mesmo tempo entra em jogo.
+fridolin: O cavalo protege D quatro e ao mesmo tempo entra em jogo.
+
+[fridolin-k6e62819d]
+zeigt: As pretas respondem no centro e atacam d4.
+fridolin: As pretas respondem no centro e atacam D quatro.
+
+[fridolin-kb0ee81c5]
+zeigt: O cavalo aumenta a pressão sobre d4.
+fridolin: O cavalo aumenta a pressão sobre D quatro.
+
+[fridolin-k9f0d2cfb]
+zeigt: O peão ganha espaço e ataca o cavalo de c6.
+fridolin: O peão ganha espaço e ataca o cavalo de C seis.
+
+[fridolin-k824ca0c2]
+fridolin: O cavalo desvia e vai para a ala do rei. É lá que as pretas querem atacar.
+
+[fridolin-ka2f9066f]
+fridolin: As brancas trocam e atraem o cavalo para o centro.
+
+[fridolin-k1f381e2f]
+fridolin: O cavalo se troca em vez de recuar.
+
+[fridolin-k99213d0d]
+zeigt: De e2 o cavalo protege d4. Se um bispo for a g4, o peão de f o expulsa.
+fridolin: De E dois o cavalo protege D quatro. Se um bispo for a G quatro, o peão de f o expulsa.
+
+[fridolin-k35a740d7]
+zeigt: O bispo reforça ainda mais d4.
+fridolin: O bispo reforça ainda mais D quatro.
+
+[fridolin-k0bc55644]
+fridolin: O peão passa direto e aperta as pretas.
+
+[fridolin-k2a0ea177]
+zeigt: O peão ataca d5 pelo lado.
+fridolin: O peão ataca D cinco pelo lado.
+
+[fridolin-k57ac75c5]
+zeigt: O cavalo protege d5 e ao mesmo tempo entra em jogo.
+fridolin: O cavalo protege D cinco e ao mesmo tempo entra em jogo.
+
+[fridolin-k03cf5ba0]
+fridolin: As pretas trocam e abrem a coluna e.
+
+[fridolin-kff8efd7e]
+fridolin: O peão recaptura e mantém a vantagem de espaço.
+
+[fridolin-k2613b7a1]
+zeigt: O cavalo entra em jogo e prepara e5.
+fridolin: O cavalo entra em jogo e prepara E cinco.
+
+[fridolin-k55a6a116]
+zeigt: A torre vai para a coluna e e ataca e4.
+fridolin: A torre vai para a coluna e e ataca E quatro.
+
+[fridolin-k1b5982b2]
+fridolin: As pretas sacrificam um peão para abrir linhas na ala da dama.
+
+[fridolin-k7485952f]
+fridolin: As brancas aceitam a oferta e têm um peão a mais.
+
+[fridolin-ke770bb4d]
+fridolin: As pretas oferecem logo outra troca para abrir a coluna a.
+
+[fridolin-k4879fffd]
+fridolin: As brancas capturam também o segundo peão.
+
+[fridolin-k9800478d]
+fridolin: O bispo recupera um peão e fica numa longa diagonal.
+
+[fridolin-kca4349f7]
+fridolin: O peão ocupa o centro, mesmo que agora os bispos sejam trocados.
+
+[fridolin-kbf4938a4]
+fridolin: Depois da troca, o rei branco precisa recapturar e não pode mais rocar.
+
+[fridolin-kb86a7b03]
+zeigt: O rei recaptura e depois vai para a segurança por g2.
+fridolin: O rei recaptura e depois vai para a segurança por G dois.
+
+[fridolin-k11b5aa3b]
+zeigt: As pretas respondem no centro e impedem que as brancas joguem também e4.
+fridolin: As pretas respondem no centro e impedem que as brancas joguem também E quatro.
+
+[fridolin-kece17308]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f1.
+fridolin: O peão apoia D quatro e abre caminho para o bispo de F um.
+
+[fridolin-k4d0e71df]
+zeigt: Este peão apoia d5 e abre espaço para o bispo de f8.
+fridolin: Este peão apoia D cinco e abre espaço para o bispo de F oito.
+
+[fridolin-kf65cdf73]
+zeigt: Este cavalo apoia o avanço para e4.
+fridolin: Este cavalo apoia o avanço para E quatro.
+
+[fridolin-k85bb39e1]
+zeigt: Assim se propõe a troca do forte bispo de f4.
+fridolin: Assim se propõe a troca do forte bispo de F quatro.
+
+[fridolin-k92dc94ce]
+fridolin: O bispo recua. Se as pretas o capturarem, a coluna h se abre para as brancas.
+
+[fridolin-k46630b34]
+zeigt: O bispo mira h7, bem ao lado do rei preto.
+fridolin: O bispo mira H sete, bem ao lado do rei preto.
+
+[fridolin-k419e2b08]
+zeigt: O bispo ataca o cavalo de f6 antes que as pretas se organizem.
+fridolin: O bispo ataca o cavalo de F seis antes que as pretas se organizem.
+
+[fridolin-k0d20e948]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em g5.
+fridolin: O cavalo desvia e ataca por sua vez o bispo em G cinco.
+
+[fridolin-k68338cb0]
+fridolin: O bispo desvia e continua ativo.
+
+[fridolin-k2b3b00bf]
+zeigt: O peão ataca o cavalo de e4.
+fridolin: O peão ataca o cavalo de E quatro.
+
+[fridolin-ke9c59ab3]
+fridolin: O xeque dá às pretas tempo para o cavalo.
+
+[fridolin-k789105d4]
+zeigt: O peão se interpõe e apoia d4.
+fridolin: O peão se interpõe e apoia D quatro.
+
+[fridolin-kae4d0507]
+zeigt: O peão apoia d5 e deixa o caminho livre para o bispo de c8.
+fridolin: O peão apoia D cinco e deixa o caminho livre para o bispo de C oito.
+
+[fridolin-kceec7268]
+zeigt: O cavalo aumenta a pressão sobre d5.
+fridolin: O cavalo aumenta a pressão sobre D cinco.
+
+[fridolin-ke89b8b81]
+zeigt: As pretas capturam o peão e querem mantê-lo com b5.
+fridolin: As pretas capturam o peão e querem mantê-lo com B cinco.
+
+[fridolin-kbe3f8775]
+zeigt: O peão impede que as pretas protejam o peão de c4 com b5.
+fridolin: O peão impede que as pretas protejam o peão de C quatro com B cinco.
+
+[fridolin-k9ece448c]
+zeigt: As brancas abrem o caminho do bispo até o peão de c4.
+fridolin: As brancas abrem o caminho do bispo até o peão de C quatro.
+
+[fridolin-k6faf67d7]
+fridolin: O bispo recupera o peão.
+
+[fridolin-kfde9cb26]
+fridolin: As pretas capturam o peão e, em troca, deixam o centro para as brancas.
+
+[fridolin-k3c8c8153]
+fridolin: Em vez de proteger, as pretas também oferecem um peão.
+
+[fridolin-kaf41a663]
+fridolin: O peão avança bastante e atrapalha o desenvolvimento das brancas.
+
+[fridolin-k8e0ca742]
+zeigt: O cavalo entra em jogo e já ataca d4.
+fridolin: O cavalo entra em jogo e já ataca D quatro.
+
+[fridolin-k6d110e3b]
+zeigt: O cavalo protege d4 e ao mesmo tempo ataca e5.
+fridolin: O cavalo protege D quatro e ao mesmo tempo ataca E cinco.
+
+[fridolin-k0c7dc356]
+zeigt: O bispo entra em jogo e ataca c4.
+fridolin: O bispo entra em jogo e ataca C quatro.
+
+[fridolin-k571059a3]
+zeigt: O cavalo entra em jogo e vigia e4.
+fridolin: O cavalo entra em jogo e vigia E quatro.
+
+[fridolin-k051f8636]
+zeigt: O peão de f controla e4 e abre espaço para jogar na ala do rei.
+fridolin: O peão de f controla E quatro e abre espaço para jogar na ala do rei.
+
+[fridolin-kdf397071]
+zeigt: Este bispo também vai para a grande diagonal, em g7.
+fridolin: Este bispo também vai para a grande diagonal, em G sete.
+
+[fridolin-k6be9770d]
+fridolin: Este bispo também está agora numa grande diagonal e mira o centro.
+
+[fridolin-kc48739e6]
+zeigt: As pretas preparam o avanço para e5.
+fridolin: As pretas preparam o avanço para E cinco.
+
+[fridolin-ke5009325]
+zeigt: Daqui o cavalo controla d5.
+fridolin: Daqui o cavalo controla D cinco.
+
+[fridolin-k68cdf18d]
+zeigt: A dama ajuda no avanço para e5 e pode passar para a ala do rei.
+fridolin: A dama ajuda no avanço para E cinco e pode passar para a ala do rei.
+
+[fridolin-k90866c33]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para e5.
+fridolin: O cavalo entra em jogo e depois ajudará no avanço para E cinco.
+
+[fridolin-ke0fe1223]
+fridolin: Aqui também o bispo abre espaço para o roque.
+
+[fridolin-k32335c99]
+zeigt: O peão vigia d5 e abre para a dama o caminho até c7.
+fridolin: O peão vigia D cinco e abre para a dama o caminho até C sete.
+
+[fridolin-k9d92062b]
+zeigt: O peão ataca o cavalo de c6.
+fridolin: O peão ataca o cavalo de C seis.
+
+[fridolin-k425734ca]
+zeigt: O cavalo aumenta a pressão sobre e4.
+fridolin: O cavalo aumenta a pressão sobre E quatro.
+
+[fridolin-k603feb93]
+zeigt: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com c5.
+fridolin: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com C cinco.
+
+[fridolin-k0248ea26]
+fridolin: As pretas fecham o centro e garantem espaço ali.
+
+[fridolin-kdfa232b5]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f1.
+fridolin: O peão apoia D cinco e abre caminho para o bispo de F um.
+
+[fridolin-k938e4bec]
+fridolin: As pretas sacrificam um peão por ameaças rápidas. Com jogo preciso, as brancas ficam melhor.
+
+[fridolin-kd97baf05]
+zeigt: A dama ataca e5 mais uma vez.
+fridolin: A dama ataca E cinco mais uma vez.
+
+[fridolin-k3fa0e37c]
+zeigt: A dama protege e5 a partir do centro.
+fridolin: A dama protege E cinco a partir do centro.
+
+[fridolin-k0dcd3c6a]
+fridolin: As pretas entregam o peão de vez e abrem linhas para suas peças.
+
+[fridolin-k12743d81]
+zeigt: O cavalo recaptura e ataca a dama em d5.
+fridolin: O cavalo recaptura e ataca a dama em D cinco.
+
+[fridolin-kea6cc7fb]
+fridolin: As brancas tiram primeiro o cavalo e ainda não decidem os peões.
+
+[fridolin-k8b128b0f]
+fridolin: As pretas também esperam e tiram o cavalo.
+
+[fridolin-k091901f6]
+zeigt: As brancas preparam o avanço para e4.
+fridolin: As brancas preparam o avanço para E quatro.
+
+[fridolin-k73a79554]
+fridolin: As brancas ocupam agora o centro, com o rei já em segurança.
+
+[fridolin-k22138878]
+fridolin: As pretas respondem no centro do mesmo jeito.
+
+[fridolin-ke94d1860]
+fridolin: As pretas ganham espaço no centro.
+
+[fridolin-kb30d594b]
+zeigt: O peão apoia d5.
+fridolin: O peão apoia D cinco.
+
+[fridolin-k0092844b]
+zeigt: Este bispo também vai para a grande diagonal, em b2.
+fridolin: Este bispo também vai para a grande diagonal, em B dois.
+
+[fridolin-k99382457]
+fridolin: As pretas ganham espaço na ala da dama.
+
+[fridolin-k68b46d50]
+zeigt: O cavalo entra em jogo e vigia d4.
+fridolin: O cavalo entra em jogo e vigia D quatro.
+
+[fridolin-k4af48a4a]
+zeigt: O peão mantém as peças adversárias longe de d4.
+fridolin: O peão mantém as peças adversárias longe de D quatro.
+
+[fridolin-kfb6fd4bf]
+fridolin: As pretas colocam dois peões lado a lado no centro.
+
+[fridolin-k7d15bc90]
+zeigt: As brancas revidam no centro e atacam d5.
+fridolin: As brancas revidam no centro e atacam D cinco.
+
+[fridolin-kf0eb11ac]
+zeigt: O peão controla d4 sem ocupar logo o centro.
+fridolin: O peão controla D quatro sem ocupar logo o centro.
+
+[fridolin-kbc0b0af7]
+zeigt: A resposta é simétrica: este peão controla d5.
+fridolin: A resposta é simétrica: este peão controla D cinco.
+
+[fridolin-ka9ba6003]
+zeigt: Este cavalo também vigia o centro, principalmente d5.
+fridolin: Este cavalo também vigia o centro, principalmente D cinco.
+
+[fridolin-kde32d292]
+fridolin: As brancas abrem o centro assim que o rei está seguro.
+
+[fridolin-kd75ba1f6]
+fridolin: As pretas trocam seu peão de c por um peão do centro.
+
+[fridolin-kcee06179]
+fridolin: As brancas ganham espaço no centro.
+
+[fridolin-k10b3f48b]
+zeigt: O peão controla d5 sem ocupar logo o centro.
+fridolin: O peão controla D cinco sem ocupar logo o centro.
+
+[fridolin-kcfae0ce9]
+zeigt: O cavalo vai para e2 para que o peão de f continue livre.
+fridolin: O cavalo vai para E dois para que o peão de f continue livre.
+
+[fridolin-kf091fd8a]
+zeigt: O cavalo entra em jogo e prepara d5.
+fridolin: O cavalo entra em jogo e prepara D cinco.
+
+[fridolin-k8aec5c8f]
+fridolin: As brancas trocam seu peão de c por um peão do centro.
+
+[fridolin-kb11aa924]
+zeigt: O bispo ataca o cavalo de d5.
+fridolin: O bispo ataca o cavalo de D cinco.
+
+[fridolin-k6157e342]
+zeigt: O peão libera o caminho para o bispo de c1.
+fridolin: O peão libera o caminho para o bispo de C um.
+
+[fridolin-kda08fb9a]
+zeigt: A resposta é simétrica: este peão controla d4.
+fridolin: A resposta é simétrica: este peão controla D quatro.
+
+[fridolin-k87b7ebe6]
+zeigt: Este cavalo também vigia o centro, principalmente d4.
+fridolin: Este cavalo também vigia o centro, principalmente D quatro.
+
+[fridolin-k82fdba48]
+zeigt: Daqui o cavalo controla d4.
+fridolin: Daqui o cavalo controla D quatro.
+
+[fridolin-k382c48c3]
+fridolin: Agora os quatro cavalos estão em suas casas naturais.
+
+[fridolin-k6a9e53c5]
+zeigt: Este peão também abre espaço para um bispo, o de c8.
+fridolin: Este peão também abre espaço para um bispo, o de C oito.
+
+[fridolin-k6553d077]
+zeigt: As brancas preparam o avanço para b4.
+fridolin: As brancas preparam o avanço para B quatro.
+
+[fridolin-k51d5d76b]
+zeigt: A torre ajuda no avanço para b4.
+fridolin: A torre ajuda no avanço para B quatro.
+
+[fridolin-kbbc64417]
+zeigt: Esta torre também ajuda, aqui no avanço para b5.
+fridolin: Esta torre também ajuda, aqui no avanço para B cinco.
+
+[fridolin-k8f518d62]
+zeigt: Do mesmo modo, este peão mantém as peças longe de d5.
+fridolin: Do mesmo modo, este peão mantém as peças longe de D cinco.
+
+[fridolin-ke7beb5cf]
+zeigt: O cavalo vai para e2 e deixa a visão livre para o bispo de g2.
+fridolin: O cavalo vai para E dois e deixa a visão livre para o bispo de G dois.
+
+[fridolin-k1edc6bf3]
+zeigt: Este cavalo também vai para e7, para que o bispo de g7 mantenha a visão livre.
+fridolin: Este cavalo também vai para E sete, para que o bispo de G sete mantenha a visão livre.
+
+[fridolin-k3079bfe1]
+zeigt: O peão abre caminho para o bispo de f1, que agora protege c4.
+fridolin: O peão abre caminho para o bispo de F um, que agora protege C quatro.
+
+[fridolin-kddb378b0]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f8.
+fridolin: O peão apoia D cinco e abre caminho para o bispo de F oito.
+
+[fridolin-kd761beba]
+zeigt: O bispo terá seu lugar em b2. De lá, mira o tabuleiro de ponta a ponta.
+fridolin: O bispo terá seu lugar em B dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[fridolin-k164f6b41]
+zeigt: Este cavalo também vigia o centro, principalmente e4.
+fridolin: Este cavalo também vigia o centro, principalmente E quatro.
+
+[fridolin-k6055e7be]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em g2.
+fridolin: As brancas começam com calma. O bispo terá seu lugar em G dois.
+
+[fridolin-ke4e9838e]
+zeigt: O peão freia o avanço para e4.
+fridolin: O peão freia o avanço para E quatro.
+
+[fridolin-ka37fd2e9]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em b2.
+fridolin: As brancas começam com calma. O bispo terá seu lugar em B dois.
+
+[fridolin-ke429ff39]
+zeigt: O bispo ataca e5 de longe.
+fridolin: O bispo ataca E cinco de longe.
+
+[fridolin-k2a108d35]
+zeigt: O peão libera o caminho para o bispo de f1.
+fridolin: O peão libera o caminho para o bispo de F um.
+
+[fridolin-kc64d66f5]
+zeigt: O bispo protege e5 e abre espaço para o roque.
+fridolin: O bispo protege E cinco e abre espaço para o roque.
+
+[fridolin-k307182de]
+fridolin: O xeque obriga as brancas a mover um peão na frente do rei.
+
+[fridolin-k30a822a2]
+fridolin: O peão bloqueia o xeque e ataca a dama.
+
+[fridolin-k8aa8dfb6]
+zeigt: A dama recua e protege e5.
+fridolin: A dama recua e protege E cinco.
+
+[fridolin-kcc36d6bc]
+zeigt: O bispo põe e5 na mira.
+fridolin: O bispo põe E cinco na mira.
+
+[fridolin-k80f460c7]
+zeigt: O peão de f controla e5 e abre espaço para jogar na ala do rei.
+fridolin: O peão de f controla E cinco e abre espaço para jogar na ala do rei.
+
+[fridolin-k370cce6a]
+fridolin: As pretas sacrificam um peão para atacar rápido.
+
+[fridolin-k04251d66]
+zeigt: As pretas atacam e5 e querem abrir linhas para os bispos.
+fridolin: As pretas atacam E cinco e querem abrir linhas para os bispos.
+
+[fridolin-kdfef9f68]
+fridolin: O bispo recaptura e mira a ala do rei das brancas.
+
+[fridolin-k2b501e90]
+zeigt: As pretas atacam e querem expulsar o cavalo de f3.
+fridolin: As pretas atacam e querem expulsar o cavalo de F três.
+
+[fridolin-k8745a723]
+zeigt: As brancas tiram primeiro o cavalo. Ele vigia d5 e e4.
+fridolin: As brancas tiram primeiro o cavalo. Ele vigia D cinco e E quatro.
+
+[fridolin-k9d005de2]
+zeigt: O peão ganha espaço e ataca o cavalo de c3.
+fridolin: O peão ganha espaço e ataca o cavalo de C três.
+
+[fridolin-k23891f9b]
+zeigt: O cavalo desvia. Ele quer ir para a ala do rei por g3.
+fridolin: O cavalo desvia. Ele quer ir para a ala do rei por G três.
+
+[fridolin-k4ef7d39d]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f8.
+fridolin: O peão apoia D quatro e abre caminho para o bispo de F oito.
+
+[fridolin-kb210925b]
+zeigt: O cavalo libera o caminho para o bispo de f1.
+fridolin: O cavalo libera o caminho para o bispo de F um.
+
+[fridolin-ked70fec6]
+zeigt: O bispo entra em jogo e vigia c4.
+fridolin: O bispo entra em jogo e vigia C quatro.
+
+[fridolin-k9e9a429d]
+zeigt: As brancas ganham espaço na ala da dama e preparam b2 para o bispo.
+fridolin: As brancas ganham espaço na ala da dama e preparam B dois para o bispo.
+
+[fridolin-k940a412b]
+zeigt: As pretas respondem no centro e atacam b4.
+fridolin: As pretas respondem no centro e atacam B quatro.
+
+[fridolin-k661ca690]
+zeigt: As pretas trocam: o bispo captura b4, e as brancas ganham e5 em troca.
+fridolin: As pretas trocam: o bispo captura B quatro, e as brancas ganham E cinco em troca.
+
+[fridolin-k21fd99ca]
+fridolin: O bispo captura um peão do centro. Ele vale mais que um da lateral.
+
+[fridolin-k95c47948]
+fridolin: As brancas avançam de surpresa na ala do rei. Mas isso enfraquece o próprio rei.
+
+[fridolin-k58be67a4]
+zeigt: As pretas respondem no centro e atacam g4.
+fridolin: As pretas respondem no centro e atacam G quatro.
+
+[fridolin-k11c7a828]
+zeigt: Este peão também protege: apoia g4.
+fridolin: Este peão também protege: apoia G quatro.
+
+[fridolin-k71ce12db]
+zeigt: O cavalo protege d5 e deixa o caminho livre para o peão de f.
+fridolin: O cavalo protege D cinco e deixa o caminho livre para o peão de f.
+
+[fridolin-kda3d8fdf]
+fridolin: Veja os lances um a um. Vou te dizer para que serve cada um.
+
+[fridolin-k2213a2c3]
+fridolin: Agora é você quem joga. Eu mostro a peça e a casa.
+
+[fridolin-kcdd086f8]
+fridolin: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[fridolin-ke1d7f94f]
+fridolin: Desta vez, sem erros nem dicas. Você acertou toda a sequência.
+
+[fridolin-k956fa138]
+fridolin: Você conseguiu com uma dica. Agora tente sem ajuda.
+
+[fridolin-k983f6fef]
+fridolin: Você já viu. Agora tente por conta própria.
+
+[fridolin-k9cc911a4]
+fridolin: Concluído com ajuda. Isso conta como progresso.
+
+[fridolin-k08c7d023]
+fridolin: Concluído sem ajuda. Vamos revisar depois de uma pausa.
+
+[fridolin-k115b6568]
+fridolin: Concluído com ajuda. Repita esta sequência para mostrar que consegue sem ajuda — seu progresso será mantido.
+
 [fridolin-k9148bfc8]
 zeigt: Veja o primeiro lance: toque em › (próximo lance).
 fridolin: Vê o primeiro lance. Toca na seta.
@@ -12802,20 +16964,17 @@ fridolin: O peão passou.
 [fridolin-kc3085989]
 fridolin: Lances demais.
 
-[fridolin-k030286f6]
-fridolin: Resolvido! Forte.
+[fridolin-k842bcb1b]
+fridolin: Correto. Desta vez, não tenho objeções.
 
-[fridolin-k755d8a0b]
-fridolin: Essa era a solução.
+[fridolin-ke49d983c]
+fridolin: Certo, ainda que com um desvio.
 
-[fridolin-kfc1c0b0f]
-fridolin: Com uma pista
+[fridolin-kec380dbf]
+fridolin: Resolvido. Parte do mérito, atribuo a mim.
 
-[fridolin-k55e95395]
-fridolin: Com a peça indicada
-
-[fridolin-k590f283d]
-fridolin: Você corrigiu sem ajuda
+[fridolin-kded7dc46]
+fridolin: Lamentável. A solução teria sido esta.
 
 [fridolin-k9aae8bf4]
 fridolin: Torre
@@ -13487,9 +17646,6 @@ fridolin: Olhei mais uma vez: isso não foi um erro.
 [fridolin-k9f4dee39]
 fridolin: Partida comentada
 
-[fridolin-kcdd086f8]
-fridolin: Feito! Você conhece o próximo lance? É só continuar jogando.
-
 [fridolin-k5eaeaaf6]
 fridolin: Você captura o peão.
 
@@ -14113,6 +18269,1051 @@ irina: As brancas mantêm o bispo e a pressão sobre F seis.
 zeigt: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de c8 entra em jogo via b7 e mira o centro. Depois as pretas costumam se libertar com …c5.
 irina: Variante Tartakower: as pretas resolvem seu problema principal. O bispo de C oito entra em jogo via B sete e mira o centro. Depois as pretas costumam se libertar com C cinco.
 
+[irina-k6b1d88fa]
+irina: As brancas ocupam o centro e abrem caminho para a dama e o bispo.
+
+[irina-ke3db4593]
+irina: As pretas respondem no centro e também abrem a dama e o bispo.
+
+[irina-ka1b57438]
+zeigt: O cavalo entra em jogo e já ataca e5.
+irina: O cavalo entra em jogo e já ataca E cinco.
+
+[irina-k072636f0]
+zeigt: O cavalo protege e5 e ao mesmo tempo entra em jogo.
+irina: O cavalo protege E cinco e ao mesmo tempo entra em jogo.
+
+[irina-k8a5123a3]
+zeigt: Este cavalo também ajuda: protege e4.
+irina: Este cavalo também ajuda: protege E quatro.
+
+[irina-k23053fb2]
+irina: Agora os quatro cavalos já saíram. Daí vem o nome da abertura.
+
+[irina-k3e26ef3d]
+zeigt: O bispo ataca o cavalo de c6, que protege e5.
+irina: O bispo ataca o cavalo de C seis, que protege E cinco.
+
+[irina-k9f6ea5ad]
+zeigt: As pretas fazem o mesmo e atacam o cavalo de c3, que protege e4.
+irina: As pretas fazem o mesmo e atacam o cavalo de C três, que protege E quatro.
+
+[irina-k3c56363a]
+irina: O rei está seguro e a torre se aproxima do centro.
+
+[irina-k08f1e71e]
+irina: Este rei agora também está seguro.
+
+[irina-ka6e4c4ac]
+zeigt: O peão apoia e4 e abre caminho para o bispo de c1.
+irina: O peão apoia E quatro e abre caminho para o bispo de C um.
+
+[irina-ka5486dab]
+zeigt: Este peão apoia e5 e abre espaço para o bispo de c8.
+irina: Este peão apoia E cinco e abre espaço para o bispo de C oito.
+
+[irina-k7eba9aad]
+zeigt: O bispo crava o cavalo de f6 contra a dama.
+irina: O bispo crava o cavalo de F seis contra a dama.
+
+[irina-k6aedd020]
+irina: O bispo captura o cavalo. Depois da recaptura, as brancas ficam com peões dobrados.
+
+[irina-k146d039d]
+irina: As brancas recapturam com o peão. Assim a coluna b fica livre para a torre.
+
+[irina-kaec9eddc]
+zeigt: A dama sai do caminho: o cavalo quer ir por d8 até e6 e de lá expulsar o bispo.
+irina: A dama sai do caminho: o cavalo quer ir por D oito até E seis e de lá expulsar o bispo.
+
+[irina-k05356ea8]
+zeigt: As brancas abrem o centro e atacam e5 ao mesmo tempo.
+irina: As brancas abrem o centro e atacam E cinco ao mesmo tempo.
+
+[irina-kb568bad4]
+zeigt: As pretas trocam no centro em vez de continuar protegendo e5.
+irina: As pretas trocam no centro em vez de continuar protegendo E cinco.
+
+[irina-k1a6dba24]
+irina: O cavalo recupera o peão e fica forte no centro.
+
+[irina-kce4e0b60]
+zeigt: O cavalo parte para cima de e4.
+irina: O cavalo parte para cima de E quatro.
+
+[irina-ka4d36f9c]
+irina: As brancas trocam os cavalos para que o peão de e possa avançar logo.
+
+[irina-k21a42fe8]
+irina: As pretas recapturam com o peão de b e reforçam o centro.
+
+[irina-kd36fa190]
+zeigt: O peão ganha espaço e ataca o cavalo de f6.
+irina: O peão ganha espaço e ataca o cavalo de F seis.
+
+[irina-k945a4dfa]
+zeigt: A dama crava o peão de e5 contra o rei. Ele não pode capturar o cavalo.
+irina: A dama crava o peão de E cinco contra o rei. Ele não pode capturar o cavalo.
+
+[irina-k5ae556b5]
+zeigt: A dama desfaz a cravada e protege e5. Agora o cavalo precisa sair.
+irina: A dama desfaz a cravada e protege E cinco. Agora o cavalo precisa sair.
+
+[irina-k48081bec]
+irina: O cavalo desvia e continua no centro.
+
+[irina-k8df82641]
+zeigt: O peão ataca o cavalo de d5.
+irina: O peão ataca o cavalo de D cinco.
+
+[irina-k787e8ac1]
+zeigt: O bispo crava o peão de c4: atrás dele está a dama.
+irina: O bispo crava o peão de C quatro: atrás dele está a dama.
+
+[irina-k36c1260e]
+zeigt: Em vez de proteger e5, as pretas atacam e4.
+irina: Em vez de proteger E cinco, as pretas atacam E quatro.
+
+[irina-k3d0583a3]
+zeigt: O peão de e5 não está protegido, então as brancas o capturam.
+irina: O peão de E cinco não está protegido, então as brancas o capturam.
+
+[irina-k6373eab6]
+zeigt: Primeiro é preciso expulsar o cavalo. Capturar logo em e4 seria um erro.
+irina: Primeiro é preciso expulsar o cavalo. Capturar logo em E quatro seria um erro.
+
+[irina-kfc361159]
+irina: O cavalo se põe a salvo.
+
+[irina-k1e7dcb09]
+irina: As pretas recuperam o peão.
+
+[irina-k694783d7]
+zeigt: O peão vai ao centro e abre espaço para o bispo de c1.
+irina: O peão vai ao centro e abre espaço para o bispo de C um.
+
+[irina-k5984d1fc]
+zeigt: O peão dá apoio firme ao cavalo em e4.
+irina: O peão dá apoio firme ao cavalo em E quatro.
+
+[irina-k1b2f2fb6]
+zeigt: O bispo ataca o cavalo de e4 e abre espaço para o roque.
+irina: O bispo ataca o cavalo de E quatro e abre espaço para o roque.
+
+[irina-kbca9f7b3]
+zeigt: O cavalo parte para cima de d4.
+irina: O cavalo parte para cima de D quatro.
+
+[irina-k964ce7fc]
+irina: O bispo entra em jogo e abre espaço para o roque.
+
+[irina-keed93654]
+zeigt: As brancas atacam d5, o apoio do cavalo em e4.
+irina: As brancas atacam D cinco, o apoio do cavalo em E quatro.
+
+[irina-ke0cffe36]
+zeigt: O cavalo ataca o bispo que pressiona e4.
+irina: O cavalo ataca o bispo que pressiona E quatro.
+
+[irina-kf719b5a8]
+zeigt: As pretas protegem e5 com o peão. É sólido, mas o bispo de f8 fica um pouco preso atrás.
+irina: As pretas protegem E cinco com o peão. É sólido, mas o bispo de F oito fica um pouco preso atrás.
+
+[irina-k62044397]
+zeigt: O cavalo protege e4 e ao mesmo tempo entra em jogo.
+irina: O cavalo protege E quatro e ao mesmo tempo entra em jogo.
+
+[irina-k684eaf86]
+zeigt: Este cavalo também ajuda: protege e5.
+irina: Este cavalo também ajuda: protege E cinco.
+
+[irina-kfc79f0dc]
+zeigt: O bispo mira f7, o ponto mais fraco das pretas.
+irina: O bispo mira F sete, o ponto mais fraco das pretas.
+
+[irina-k718f31cb]
+zeigt: As brancas oferecem um peão para desviar e5 e abrir a coluna f.
+irina: As brancas oferecem um peão para desviar E cinco e abrir a coluna f.
+
+[irina-k575f0bf0]
+irina: As pretas aceitam a oferta e têm um peão a mais.
+
+[irina-k0ef43c01]
+zeigt: O cavalo entra em jogo e evita um xeque da dama em h4.
+irina: O cavalo entra em jogo e evita um xeque da dama em H quatro.
+
+[irina-kb77d4793]
+zeigt: As pretas protegem o peão ganho em f4.
+irina: As pretas protegem o peão ganho em F quatro.
+
+[irina-k319c3ee8]
+irina: As brancas atacam logo a cadeia de peões, antes que as pretas a consolidem.
+
+[irina-k33d6c949]
+zeigt: O peão ataca o cavalo de f3.
+irina: O peão ataca o cavalo de F três.
+
+[irina-kc14de8a9]
+zeigt: O cavalo salta para o centro e ataca g4.
+irina: O cavalo salta para o centro e ataca G quatro.
+
+[irina-k35eb8977]
+zeigt: O cavalo protege g4 e ao mesmo tempo ataca e4.
+irina: O cavalo protege G quatro e ao mesmo tempo ataca E quatro.
+
+[irina-kc3b7e855]
+zeigt: O cavalo entra em jogo e já ataca e4.
+irina: O cavalo entra em jogo e já ataca E quatro.
+
+[irina-k474878b4]
+zeigt: O peão ataca e5 pelo lado.
+irina: O peão ataca E cinco pelo lado.
+
+[irina-k33fa548a]
+zeigt: As pretas respondem no centro e atacam e4.
+irina: As pretas respondem no centro e atacam E quatro.
+
+[irina-kb76cd305]
+zeigt: As brancas capturam o peão e atacam o cavalo de f6.
+irina: As brancas capturam o peão e atacam o cavalo de F seis.
+
+[irina-kcbcf85d1]
+zeigt: As pretas preparam o avanço para d5. O bispo de c8 fica por enquanto preso atrás.
+irina: As pretas preparam o avanço para D cinco. O bispo de C oito fica por enquanto preso atrás.
+
+[irina-kebc10630]
+irina: As brancas colocam dois peões lado a lado no centro.
+
+[irina-k6b4c4464]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim e4 perde sua proteção.
+irina: O bispo crava o cavalo de C três contra o rei. Assim E quatro perde sua proteção.
+
+[irina-kcccca76b]
+irina: O peão avança, ganha espaço e aperta as pretas.
+
+[irina-k2a414a80]
+zeigt: As pretas atacam d4, a base da cadeia de peões branca.
+irina: As pretas atacam D quatro, a base da cadeia de peões branca.
+
+[irina-ka30468aa]
+irina: As brancas perguntam ao bispo: capturar ou recuar?
+
+[irina-k00e7886c]
+zeigt: As brancas recapturam e assim apoiam d4.
+irina: As brancas recapturam e assim apoiam D quatro.
+
+[irina-k39856698]
+zeigt: Em f6 o peão capturaria o cavalo. Por isso ele vai para e7.
+irina: Em F seis o peão capturaria o cavalo. Por isso ele vai para E sete.
+
+[irina-k093d7858]
+zeigt: A dama ataca g7. O bispo preto não está mais lá para proteger.
+irina: A dama ataca G sete. O bispo preto não está mais lá para proteger.
+
+[irina-ka92d059e]
+zeigt: O rei se põe em segurança e protege g7.
+irina: O rei se põe em segurança e protege G sete.
+
+[irina-k0a57dc8c]
+zeigt: As pretas preparam o avanço para d5 e deixam o caminho livre para o bispo de c8.
+irina: As pretas preparam o avanço para D cinco e deixam o caminho livre para o bispo de C oito.
+
+[irina-kb892a997]
+irina: As pretas trocam no centro e atraem o cavalo para a frente.
+
+[irina-kddbac4c2]
+zeigt: O bispo sai na frente dos peões e ataca o cavalo de e4.
+irina: O bispo sai na frente dos peões e ataca o cavalo de E quatro.
+
+[irina-k55e42c4f]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em f5.
+irina: O cavalo desvia e ataca por sua vez o bispo em F cinco.
+
+[irina-k07fa3156]
+irina: O bispo recua e continua na mesma diagonal.
+
+[irina-kdd9303b6]
+irina: As brancas ameaçam prender o bispo com o próximo lance de peão.
+
+[irina-ka9617c44]
+zeigt: O peão cria uma casa de recuo para o bispo em h7.
+irina: O peão cria uma casa de recuo para o bispo em H sete.
+
+[irina-k016b34a4]
+zeigt: O cavalo entra em jogo e quer seguir para e5.
+irina: O cavalo entra em jogo e quer seguir para E cinco.
+
+[irina-kfe0a886e]
+zeigt: O cavalo entra em jogo e vigia e5.
+irina: O cavalo entra em jogo e vigia E cinco.
+
+[irina-kdd4f2b38]
+zeigt: O peão ganha espaço e ataca o bispo de g6.
+irina: O peão ganha espaço e ataca o bispo de G seis.
+
+[irina-k19191b18]
+zeigt: Assim se propõe a troca do forte bispo de h7.
+irina: Assim se propõe a troca do forte bispo de H sete.
+
+[irina-kcdeffc16]
+irina: As pretas aceitam a troca.
+
+[irina-k6b2f79aa]
+irina: A dama recaptura e entra em jogo.
+
+[irina-k46ec5779]
+irina: As pretas deixam por enquanto o centro para as brancas e o atacam depois.
+
+[irina-kaa0daf54]
+zeigt: O bispo terá seu lugar em g7. De lá, mira o tabuleiro de ponta a ponta.
+irina: O bispo terá seu lugar em G sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[irina-ke30ce0d6]
+zeigt: O bispo apoia d4 e abre caminho para a dama e o roque grande.
+irina: O bispo apoia D quatro e abre caminho para a dama e o roque grande.
+
+[irina-ke338d584]
+irina: O bispo ocupa seu lugar na grande diagonal. Logo será possível rocar.
+
+[irina-k85a078e2]
+zeigt: A dama libera o caminho para o roque grande e apoia um lance de bispo para h6.
+irina: A dama libera o caminho para o roque grande e apoia um lance de bispo para H seis.
+
+[irina-k4b2fa46f]
+zeigt: As pretas preparam o avanço para b5.
+irina: As pretas preparam o avanço para B cinco.
+
+[irina-kd1170bd7]
+zeigt: O peão apoia e4 e mantém o cavalo longe de g4.
+irina: O peão apoia E quatro e mantém o cavalo longe de G quatro.
+
+[irina-k684a56fc]
+zeigt: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de c3.
+irina: As pretas avançam na ala da dama e ameaçam expulsar o cavalo de C três.
+
+[irina-keb79e82e]
+zeigt: O bispo está na grande diagonal e mira d4.
+irina: O bispo está na grande diagonal e mira D quatro.
+
+[irina-kf8c59d13]
+zeigt: O peão freia o avanço para e5.
+irina: O peão freia o avanço para E cinco.
+
+[irina-k2335c8e9]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para c5.
+irina: O cavalo entra em jogo e depois ajudará no avanço para C cinco.
+
+[irina-k33b13f3a]
+irina: As brancas capturam o peão e atraem a dama para fora.
+
+[irina-k3c0276cd]
+irina: As pretas recuperam o peão. Em troca, a dama fica cedo em campo aberto.
+
+[irina-k459f560b]
+zeigt: O cavalo entra em jogo e ataca a dama em d5.
+irina: O cavalo entra em jogo e ataca a dama em D cinco.
+
+[irina-k926b61b2]
+irina: A dama vai para a lateral. Lá não é tão fácil expulsá-la.
+
+[irina-k922702b5]
+zeigt: O cavalo entra em jogo e vigia d5.
+irina: O cavalo entra em jogo e vigia D cinco.
+
+[irina-k75819bfc]
+zeigt: Este cavalo também vigia o centro, principalmente e5.
+irina: Este cavalo também vigia o centro, principalmente E cinco.
+
+[irina-k5e3419ee]
+irina: O bispo sai antes que o peão de e feche seu caminho.
+
+[irina-k5869239f]
+zeigt: O cavalo ataca e4 e atrai os peões brancos para a frente.
+irina: O cavalo ataca E quatro e atrai os peões brancos para a frente.
+
+[irina-k8c882080]
+zeigt: O peão ataca e5.
+irina: O peão ataca E cinco.
+
+[irina-ke5c39700]
+zeigt: O bispo crava o cavalo de f3 contra a dama.
+irina: O bispo crava o cavalo de F três contra a dama.
+
+[irina-k1355e35b]
+irina: O bispo desfaz a cravada e abre espaço para o roque.
+
+[irina-kc6065582]
+zeigt: O peão dá apoio firme ao cavalo em d5.
+irina: O peão dá apoio firme ao cavalo em D cinco.
+
+[irina-k2f9dcda1]
+zeigt: O peão ganha espaço e ataca o cavalo de d5.
+irina: O peão ganha espaço e ataca o cavalo de D cinco.
+
+[irina-k1be78e7a]
+zeigt: O cavalo desvia e ataca c4.
+irina: O cavalo desvia e ataca C quatro.
+
+[irina-k25ee8333]
+irina: As pretas tiram primeiro um cavalo e ainda não mostram seu plano.
+
+[irina-k12d4e53d]
+zeigt: O bispo terá seu lugar em b7. De lá, mira o tabuleiro de ponta a ponta.
+irina: O bispo terá seu lugar em B sete. De lá, mira o tabuleiro de ponta a ponta.
+
+[irina-ke3f4a9f5]
+zeigt: O bispo põe e4 na mira.
+irina: O bispo põe E quatro na mira.
+
+[irina-ka417861c]
+zeigt: O bispo protege e4 e abre espaço para o roque.
+irina: O bispo protege E quatro e abre espaço para o roque.
+
+[irina-kc4175a78]
+zeigt: O peão libera o caminho para o bispo de f8.
+irina: O peão libera o caminho para o bispo de F oito.
+
+[irina-k19f2ad7e]
+zeigt: O peão ataca d4 pelo lado.
+irina: O peão ataca D quatro pelo lado.
+
+[irina-k385562b5]
+zeigt: O peão apoia d4 com firmeza. Se houver captura ali, um peão recaptura.
+irina: O peão apoia D quatro com firmeza. Se houver captura ali, um peão recaptura.
+
+[irina-k429292d5]
+irina: As brancas ocupam o centro. A dama já protege este peão.
+
+[irina-k1ecb595a]
+zeigt: O cavalo entra em jogo e impede que as brancas joguem logo e4.
+irina: O cavalo entra em jogo e impede que as brancas joguem logo E quatro.
+
+[irina-kfbe7f29e]
+zeigt: As brancas ganham espaço e controlam d5.
+irina: As brancas ganham espaço e controlam D cinco.
+
+[irina-kd7ccca8c]
+zeigt: O cavalo entra em jogo e prepara e4.
+irina: O cavalo entra em jogo e prepara E quatro.
+
+[irina-ke721ed06]
+zeigt: O bispo crava o cavalo de c3 contra o rei. Assim o peão ainda não chega a e4.
+irina: O bispo crava o cavalo de C três contra o rei. Assim o peão ainda não chega a E quatro.
+
+[irina-k43c17f95]
+zeigt: A dama protege c3. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+irina: A dama protege C três. Depois de uma troca, ela recaptura ali, sem peões dobrados.
+
+[irina-ke479143a]
+irina: O bispo captura o cavalo antes de ser expulso.
+
+[irina-k2d39de46]
+irina: A dama recaptura. As brancas agora têm os dois bispos contra bispo e cavalo.
+
+[irina-kd9dd74c0]
+zeigt: As pretas respondem no centro e atacam c4.
+irina: As pretas respondem no centro e atacam C quatro.
+
+[irina-kee21866a]
+irina: As pretas capturam o peão e atraem a dama para a frente.
+
+[irina-k46a37c43]
+irina: A dama recupera o peão.
+
+[irina-k2a6c6580]
+zeigt: Este bispo também vai para a grande diagonal, em g2.
+irina: Este bispo também vai para a grande diagonal, em G dois.
+
+[irina-k59916d14]
+zeigt: O bispo ataca c4 e atrapalha a montagem das brancas.
+irina: O bispo ataca C quatro e atrapalha a montagem das brancas.
+
+[irina-k8a09d4a7]
+zeigt: O peão apoia c4.
+irina: O peão apoia C quatro.
+
+[irina-k2d1fad6d]
+irina: O xeque atrai o bispo branco para uma casa pior.
+
+[irina-keb0f0d16]
+irina: O bispo se interpõe e oferece a troca.
+
+[irina-kf4d04f3a]
+zeigt: O bispo recua. Em d2 o bispo branco agora atrapalha as próprias peças.
+irina: O bispo recua. Em D dois o bispo branco agora atrapalha as próprias peças.
+
+[irina-k5200de65]
+zeigt: As pretas preparam o avanço para d5.
+irina: As pretas preparam o avanço para D cinco.
+
+[irina-k904e3c44]
+zeigt: O bispo encontra uma casa melhor e libera d2 para o cavalo.
+irina: O bispo encontra uma casa melhor e libera D dois para o cavalo.
+
+[irina-k10d4138f]
+zeigt: O bispo terá seu lugar em g2. De lá, mira o tabuleiro de ponta a ponta.
+irina: O bispo terá seu lugar em G dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[irina-k18038c0f]
+zeigt: O bispo põe d5 na mira.
+irina: O bispo põe D cinco na mira.
+
+[irina-k20b7cd58]
+irina: As pretas capturam o peão e com isso abrem a diagonal para o bispo branco.
+
+[irina-kf473c3fe]
+zeigt: A dama ataca c4 e quer recuperar o peão.
+irina: A dama ataca C quatro e quer recuperar o peão.
+
+[irina-k7beaf41d]
+zeigt: O peão ganha espaço e ataca a dama em c4.
+irina: O peão ganha espaço e ataca a dama em C quatro.
+
+[irina-k830aa18d]
+irina: A dama recua e continua na coluna c.
+
+[irina-kef5e5b36]
+irina: O bispo enfrenta o bispo branco na grande diagonal.
+
+[irina-k03d0387b]
+irina: As brancas montam um amplo centro de peões.
+
+[irina-k2d5f5b3e]
+zeigt: O cavalo protege d4 e ao mesmo tempo entra em jogo.
+irina: O cavalo protege D quatro e ao mesmo tempo entra em jogo.
+
+[irina-ka291a185]
+zeigt: As pretas respondem no centro e atacam d4.
+irina: As pretas respondem no centro e atacam D quatro.
+
+[irina-kaac2322d]
+zeigt: O cavalo aumenta a pressão sobre d4.
+irina: O cavalo aumenta a pressão sobre D quatro.
+
+[irina-kee762433]
+zeigt: O peão ganha espaço e ataca o cavalo de c6.
+irina: O peão ganha espaço e ataca o cavalo de C seis.
+
+[irina-kefdce46a]
+irina: O cavalo desvia e vai para a ala do rei. É lá que as pretas querem atacar.
+
+[irina-k6fdedf57]
+irina: As brancas trocam e atraem o cavalo para o centro.
+
+[irina-k092bfee7]
+irina: O cavalo se troca em vez de recuar.
+
+[irina-k342a3005]
+zeigt: De e2 o cavalo protege d4. Se um bispo for a g4, o peão de f o expulsa.
+irina: De E dois o cavalo protege D quatro. Se um bispo for a G quatro, o peão de f o expulsa.
+
+[irina-kfb8ca7af]
+zeigt: O bispo reforça ainda mais d4.
+irina: O bispo reforça ainda mais D quatro.
+
+[irina-kf1e9b8ac]
+irina: O peão passa direto e aperta as pretas.
+
+[irina-k349c718f]
+zeigt: O peão ataca d5 pelo lado.
+irina: O peão ataca D cinco pelo lado.
+
+[irina-ke491e2cd]
+zeigt: O cavalo protege d5 e ao mesmo tempo entra em jogo.
+irina: O cavalo protege D cinco e ao mesmo tempo entra em jogo.
+
+[irina-k751e50e8]
+irina: As pretas trocam e abrem a coluna e.
+
+[irina-kdbcaacd6]
+irina: O peão recaptura e mantém a vantagem de espaço.
+
+[irina-kf9cf3ea9]
+zeigt: O cavalo entra em jogo e prepara e5.
+irina: O cavalo entra em jogo e prepara E cinco.
+
+[irina-k37bde0be]
+zeigt: A torre vai para a coluna e e ataca e4.
+irina: A torre vai para a coluna e e ataca E quatro.
+
+[irina-kbb98801a]
+irina: As pretas sacrificam um peão para abrir linhas na ala da dama.
+
+[irina-k3ef46e47]
+irina: As brancas aceitam a oferta e têm um peão a mais.
+
+[irina-k3f3708c5]
+irina: As pretas oferecem logo outra troca para abrir a coluna a.
+
+[irina-k07218d55]
+irina: As brancas capturam também o segundo peão.
+
+[irina-k15a63975]
+irina: O bispo recupera um peão e fica numa longa diagonal.
+
+[irina-k45f4710f]
+irina: O peão ocupa o centro, mesmo que agora os bispos sejam trocados.
+
+[irina-kad85d75c]
+irina: Depois da troca, o rei branco precisa recapturar e não pode mais rocar.
+
+[irina-k724316bb]
+zeigt: O rei recaptura e depois vai para a segurança por g2.
+irina: O rei recaptura e depois vai para a segurança por G dois.
+
+[irina-kfa5a81a3]
+zeigt: As pretas respondem no centro e impedem que as brancas joguem também e4.
+irina: As pretas respondem no centro e impedem que as brancas joguem também E quatro.
+
+[irina-k5110ce00]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f1.
+irina: O peão apoia D quatro e abre caminho para o bispo de F um.
+
+[irina-k220cd6e7]
+zeigt: Este peão apoia d5 e abre espaço para o bispo de f8.
+irina: Este peão apoia D cinco e abre espaço para o bispo de F oito.
+
+[irina-k185aeaab]
+zeigt: Este cavalo apoia o avanço para e4.
+irina: Este cavalo apoia o avanço para E quatro.
+
+[irina-k159661e9]
+zeigt: Assim se propõe a troca do forte bispo de f4.
+irina: Assim se propõe a troca do forte bispo de F quatro.
+
+[irina-kf18aeda6]
+irina: O bispo recua. Se as pretas o capturarem, a coluna h se abre para as brancas.
+
+[irina-k64db6a3c]
+zeigt: O bispo mira h7, bem ao lado do rei preto.
+irina: O bispo mira H sete, bem ao lado do rei preto.
+
+[irina-k9cd26a90]
+zeigt: O bispo ataca o cavalo de f6 antes que as pretas se organizem.
+irina: O bispo ataca o cavalo de F seis antes que as pretas se organizem.
+
+[irina-kc076f5d0]
+zeigt: O cavalo desvia e ataca por sua vez o bispo em g5.
+irina: O cavalo desvia e ataca por sua vez o bispo em G cinco.
+
+[irina-kba623758]
+irina: O bispo desvia e continua ativo.
+
+[irina-kfa79a9c7]
+zeigt: O peão ataca o cavalo de e4.
+irina: O peão ataca o cavalo de E quatro.
+
+[irina-ka073e27b]
+irina: O xeque dá às pretas tempo para o cavalo.
+
+[irina-kfd41189c]
+zeigt: O peão se interpõe e apoia d4.
+irina: O peão se interpõe e apoia D quatro.
+
+[irina-k08326a2f]
+zeigt: O peão apoia d5 e deixa o caminho livre para o bispo de c8.
+irina: O peão apoia D cinco e deixa o caminho livre para o bispo de C oito.
+
+[irina-k28bf26f0]
+zeigt: O cavalo aumenta a pressão sobre d5.
+irina: O cavalo aumenta a pressão sobre D cinco.
+
+[irina-k3e9be079]
+zeigt: As pretas capturam o peão e querem mantê-lo com b5.
+irina: As pretas capturam o peão e querem mantê-lo com B cinco.
+
+[irina-ke209cedd]
+zeigt: O peão impede que as pretas protejam o peão de c4 com b5.
+irina: O peão impede que as pretas protejam o peão de C quatro com B cinco.
+
+[irina-kd4a50024]
+zeigt: As brancas abrem o caminho do bispo até o peão de c4.
+irina: As brancas abrem o caminho do bispo até o peão de C quatro.
+
+[irina-k23bc8e5f]
+irina: O bispo recupera o peão.
+
+[irina-k2fe5c08e]
+irina: As pretas capturam o peão e, em troca, deixam o centro para as brancas.
+
+[irina-kaf2d53ab]
+irina: Em vez de proteger, as pretas também oferecem um peão.
+
+[irina-k6fd7b22b]
+irina: O peão avança bastante e atrapalha o desenvolvimento das brancas.
+
+[irina-k55209b5a]
+zeigt: O cavalo entra em jogo e já ataca d4.
+irina: O cavalo entra em jogo e já ataca D quatro.
+
+[irina-k70fd8443]
+zeigt: O cavalo protege d4 e ao mesmo tempo ataca e5.
+irina: O cavalo protege D quatro e ao mesmo tempo ataca E cinco.
+
+[irina-k05c74a8e]
+zeigt: O bispo entra em jogo e ataca c4.
+irina: O bispo entra em jogo e ataca C quatro.
+
+[irina-k600d614b]
+zeigt: O cavalo entra em jogo e vigia e4.
+irina: O cavalo entra em jogo e vigia E quatro.
+
+[irina-k3dd714be]
+zeigt: O peão de f controla e4 e abre espaço para jogar na ala do rei.
+irina: O peão de f controla E quatro e abre espaço para jogar na ala do rei.
+
+[irina-k2c793499]
+zeigt: Este bispo também vai para a grande diagonal, em g7.
+irina: Este bispo também vai para a grande diagonal, em G sete.
+
+[irina-kb30f3395]
+irina: Este bispo também está agora numa grande diagonal e mira o centro.
+
+[irina-kbca72f9e]
+zeigt: As pretas preparam o avanço para e5.
+irina: As pretas preparam o avanço para E cinco.
+
+[irina-k85487ebd]
+zeigt: Daqui o cavalo controla d5.
+irina: Daqui o cavalo controla D cinco.
+
+[irina-k06fc8f75]
+zeigt: A dama ajuda no avanço para e5 e pode passar para a ala do rei.
+irina: A dama ajuda no avanço para E cinco e pode passar para a ala do rei.
+
+[irina-kf57e5aeb]
+zeigt: O cavalo entra em jogo e depois ajudará no avanço para e5.
+irina: O cavalo entra em jogo e depois ajudará no avanço para E cinco.
+
+[irina-k7201b53b]
+irina: Aqui também o bispo abre espaço para o roque.
+
+[irina-k83b69481]
+zeigt: O peão vigia d5 e abre para a dama o caminho até c7.
+irina: O peão vigia D cinco e abre para a dama o caminho até C sete.
+
+[irina-k4e0db153]
+zeigt: O peão ataca o cavalo de c6.
+irina: O peão ataca o cavalo de C seis.
+
+[irina-k1c2ab2d2]
+zeigt: O cavalo aumenta a pressão sobre e4.
+irina: O cavalo aumenta a pressão sobre E quatro.
+
+[irina-kfce3be7b]
+zeigt: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com c5.
+irina: O cavalo desvia. Logo as pretas atacarão a cadeia de peões branca com C cinco.
+
+[irina-k2cf0a1fe]
+irina: As pretas fecham o centro e garantem espaço ali.
+
+[irina-k24b5d4ed]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f1.
+irina: O peão apoia D cinco e abre caminho para o bispo de F um.
+
+[irina-k5a72f704]
+irina: As pretas sacrificam um peão por ameaças rápidas. Com jogo preciso, as brancas ficam melhor.
+
+[irina-k3c05cecd]
+zeigt: A dama ataca e5 mais uma vez.
+irina: A dama ataca E cinco mais uma vez.
+
+[irina-k88b61f34]
+zeigt: A dama protege e5 a partir do centro.
+irina: A dama protege E cinco a partir do centro.
+
+[irina-k68a9ee92]
+irina: As pretas entregam o peão de vez e abrem linhas para suas peças.
+
+[irina-kafd5f6d9]
+zeigt: O cavalo recaptura e ataca a dama em d5.
+irina: O cavalo recaptura e ataca a dama em D cinco.
+
+[irina-k304bc733]
+irina: As brancas tiram primeiro o cavalo e ainda não decidem os peões.
+
+[irina-k19c9fc37]
+irina: As pretas também esperam e tiram o cavalo.
+
+[irina-k9a68304e]
+zeigt: As brancas preparam o avanço para e4.
+irina: As brancas preparam o avanço para E quatro.
+
+[irina-kd19e9fcc]
+irina: As brancas ocupam agora o centro, com o rei já em segurança.
+
+[irina-kf97fa670]
+irina: As pretas respondem no centro do mesmo jeito.
+
+[irina-kcb0bd138]
+irina: As pretas ganham espaço no centro.
+
+[irina-k0fd11583]
+zeigt: O peão apoia d5.
+irina: O peão apoia D cinco.
+
+[irina-k4d829693]
+zeigt: Este bispo também vai para a grande diagonal, em b2.
+irina: Este bispo também vai para a grande diagonal, em B dois.
+
+[irina-k814375af]
+irina: As pretas ganham espaço na ala da dama.
+
+[irina-k70248e98]
+zeigt: O cavalo entra em jogo e vigia d4.
+irina: O cavalo entra em jogo e vigia D quatro.
+
+[irina-k4e635402]
+zeigt: O peão mantém as peças adversárias longe de d4.
+irina: O peão mantém as peças adversárias longe de D quatro.
+
+[irina-k1eda88e7]
+irina: As pretas colocam dois peões lado a lado no centro.
+
+[irina-k3824a528]
+zeigt: As brancas revidam no centro e atacam d5.
+irina: As brancas revidam no centro e atacam D cinco.
+
+[irina-k1c6dd924]
+zeigt: O peão controla d4 sem ocupar logo o centro.
+irina: O peão controla D quatro sem ocupar logo o centro.
+
+[irina-ke0ba87cf]
+zeigt: A resposta é simétrica: este peão controla d5.
+irina: A resposta é simétrica: este peão controla D cinco.
+
+[irina-k8aef9bfb]
+zeigt: Este cavalo também vigia o centro, principalmente d5.
+irina: Este cavalo também vigia o centro, principalmente D cinco.
+
+[irina-kf55ea3ea]
+irina: As brancas abrem o centro assim que o rei está seguro.
+
+[irina-k8d2169de]
+irina: As pretas trocam seu peão de c por um peão do centro.
+
+[irina-k819ea991]
+irina: As brancas ganham espaço no centro.
+
+[irina-k85bc8ea3]
+zeigt: O peão controla d5 sem ocupar logo o centro.
+irina: O peão controla D cinco sem ocupar logo o centro.
+
+[irina-k3b1ea771]
+zeigt: O cavalo vai para e2 para que o peão de f continue livre.
+irina: O cavalo vai para E dois para que o peão de f continue livre.
+
+[irina-k444e4e12]
+zeigt: O cavalo entra em jogo e prepara d5.
+irina: O cavalo entra em jogo e prepara D cinco.
+
+[irina-ka05948f7]
+irina: As brancas trocam seu peão de c por um peão do centro.
+
+[irina-k3f7d589c]
+zeigt: O bispo ataca o cavalo de d5.
+irina: O bispo ataca o cavalo de D cinco.
+
+[irina-k1d24fa7a]
+zeigt: O peão libera o caminho para o bispo de c1.
+irina: O peão libera o caminho para o bispo de C um.
+
+[irina-kbeb813b2]
+zeigt: A resposta é simétrica: este peão controla d4.
+irina: A resposta é simétrica: este peão controla D quatro.
+
+[irina-k68ed27de]
+zeigt: Este cavalo também vigia o centro, principalmente d4.
+irina: Este cavalo também vigia o centro, principalmente D quatro.
+
+[irina-k03457380]
+zeigt: Daqui o cavalo controla d4.
+irina: Daqui o cavalo controla D quatro.
+
+[irina-k52cc663b]
+irina: Agora os quatro cavalos estão em suas casas naturais.
+
+[irina-k1fd73f6d]
+zeigt: Este peão também abre espaço para um bispo, o de c8.
+irina: Este peão também abre espaço para um bispo, o de C oito.
+
+[irina-k16a3312f]
+zeigt: As brancas preparam o avanço para b4.
+irina: As brancas preparam o avanço para B quatro.
+
+[irina-k096a6623]
+zeigt: A torre ajuda no avanço para b4.
+irina: A torre ajuda no avanço para B quatro.
+
+[irina-kef2a062f]
+zeigt: Esta torre também ajuda, aqui no avanço para b5.
+irina: Esta torre também ajuda, aqui no avanço para B cinco.
+
+[irina-k2ab88b2a]
+zeigt: Do mesmo modo, este peão mantém as peças longe de d5.
+irina: Do mesmo modo, este peão mantém as peças longe de D cinco.
+
+[irina-k66be2b17]
+zeigt: O cavalo vai para e2 e deixa a visão livre para o bispo de g2.
+irina: O cavalo vai para E dois e deixa a visão livre para o bispo de G dois.
+
+[irina-kcfeed95b]
+zeigt: Este cavalo também vai para e7, para que o bispo de g7 mantenha a visão livre.
+irina: Este cavalo também vai para E sete, para que o bispo de G sete mantenha a visão livre.
+
+[irina-kba1a3e99]
+zeigt: O peão abre caminho para o bispo de f1, que agora protege c4.
+irina: O peão abre caminho para o bispo de F um, que agora protege C quatro.
+
+[irina-k829f0f98]
+zeigt: O peão apoia d5 e abre caminho para o bispo de f8.
+irina: O peão apoia D cinco e abre caminho para o bispo de F oito.
+
+[irina-kb1da8bd2]
+zeigt: O bispo terá seu lugar em b2. De lá, mira o tabuleiro de ponta a ponta.
+irina: O bispo terá seu lugar em B dois. De lá, mira o tabuleiro de ponta a ponta.
+
+[irina-kd78474d9]
+zeigt: Este cavalo também vigia o centro, principalmente e4.
+irina: Este cavalo também vigia o centro, principalmente E quatro.
+
+[irina-k7c8568d6]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em g2.
+irina: As brancas começam com calma. O bispo terá seu lugar em G dois.
+
+[irina-k16c38db6]
+zeigt: O peão freia o avanço para e4.
+irina: O peão freia o avanço para E quatro.
+
+[irina-k1fafeb21]
+zeigt: As brancas começam com calma. O bispo terá seu lugar em b2.
+irina: As brancas começam com calma. O bispo terá seu lugar em B dois.
+
+[irina-kea4a7721]
+zeigt: O bispo ataca e5 de longe.
+irina: O bispo ataca E cinco de longe.
+
+[irina-ke62d564d]
+zeigt: O peão libera o caminho para o bispo de f1.
+irina: O peão libera o caminho para o bispo de F um.
+
+[irina-k7a41693d]
+zeigt: O bispo protege e5 e abre espaço para o roque.
+irina: O bispo protege E cinco e abre espaço para o roque.
+
+[irina-kd6b4cb36]
+irina: O xeque obriga as brancas a mover um peão na frente do rei.
+
+[irina-k80cdf78a]
+irina: O peão bloqueia o xeque e ataca a dama.
+
+[irina-k4813641e]
+zeigt: A dama recua e protege e5.
+irina: A dama recua e protege E cinco.
+
+[irina-kcf373824]
+zeigt: O bispo põe e5 na mira.
+irina: O bispo põe E cinco na mira.
+
+[irina-k33370c4f]
+zeigt: O peão de f controla e5 e abre espaço para jogar na ala do rei.
+irina: O peão de f controla E cinco e abre espaço para jogar na ala do rei.
+
+[irina-ke5873462]
+irina: As pretas sacrificam um peão para atacar rápido.
+
+[irina-kf20eb0fe]
+zeigt: As pretas atacam e5 e querem abrir linhas para os bispos.
+irina: As pretas atacam E cinco e querem abrir linhas para os bispos.
+
+[irina-kb9202b40]
+irina: O bispo recaptura e mira a ala do rei das brancas.
+
+[irina-k56a6eb88]
+zeigt: As pretas atacam e querem expulsar o cavalo de f3.
+irina: As pretas atacam e querem expulsar o cavalo de F três.
+
+[irina-k2eb61beb]
+zeigt: As brancas tiram primeiro o cavalo. Ele vigia d5 e e4.
+irina: As brancas tiram primeiro o cavalo. Ele vigia D cinco e E quatro.
+
+[irina-k0c69877a]
+zeigt: O peão ganha espaço e ataca o cavalo de c3.
+irina: O peão ganha espaço e ataca o cavalo de C três.
+
+[irina-ked046553]
+zeigt: O cavalo desvia. Ele quer ir para a ala do rei por g3.
+irina: O cavalo desvia. Ele quer ir para a ala do rei por G três.
+
+[irina-k52ff8805]
+zeigt: O peão apoia d4 e abre caminho para o bispo de f8.
+irina: O peão apoia D quatro e abre caminho para o bispo de F oito.
+
+[irina-k17d39493]
+zeigt: O cavalo libera o caminho para o bispo de f1.
+irina: O cavalo libera o caminho para o bispo de F um.
+
+[irina-kbdea1bbe]
+zeigt: O bispo entra em jogo e vigia c4.
+irina: O bispo entra em jogo e vigia C quatro.
+
+[irina-kf0aaeae5]
+zeigt: As brancas ganham espaço na ala da dama e preparam b2 para o bispo.
+irina: As brancas ganham espaço na ala da dama e preparam B dois para o bispo.
+
+[irina-kc9769593]
+zeigt: As pretas respondem no centro e atacam b4.
+irina: As pretas respondem no centro e atacam B quatro.
+
+[irina-ka43a3f48]
+zeigt: As pretas trocam: o bispo captura b4, e as brancas ganham e5 em troca.
+irina: As pretas trocam: o bispo captura B quatro, e as brancas ganham E cinco em troca.
+
+[irina-ka7f2c992]
+irina: O bispo captura um peão do centro. Ele vale mais que um da lateral.
+
+[irina-kac5752f0]
+irina: As brancas avançam de surpresa na ala do rei. Mas isso enfraquece o próprio rei.
+
+[irina-k8d3d396c]
+zeigt: As pretas respondem no centro e atacam g4.
+irina: As pretas respondem no centro e atacam G quatro.
+
+[irina-k457b7b20]
+zeigt: Este peão também protege: apoia g4.
+irina: Este peão também protege: apoia G quatro.
+
+[irina-ka1b57643]
+zeigt: O cavalo protege d5 e deixa o caminho livre para o peão de f.
+irina: O cavalo protege D cinco e deixa o caminho livre para o peão de f.
+
+[irina-kd752bd17]
+irina: Veja os lances um a um. Vou te dizer para que serve cada um.
+
+[irina-kbdcbacab]
+irina: Agora é você quem joga. Eu mostro a peça e a casa.
+
+[irina-kc4059ac0]
+irina: Feito! Você conhece o próximo lance? É só continuar jogando.
+
+[irina-k449e6c87]
+irina: Desta vez, sem erros nem dicas. Você acertou toda a sequência.
+
+[irina-kf2655da0]
+irina: Você conseguiu com uma dica. Agora tente sem ajuda.
+
+[irina-kcc8446a7]
+irina: Você já viu. Agora tente por conta própria.
+
+[irina-k2cb3e42c]
+irina: Concluído com ajuda. Isso conta como progresso.
+
+[irina-kcaff5eab]
+irina: Concluído sem ajuda. Vamos revisar depois de uma pausa.
+
+[irina-kc2f85f10]
+irina: Concluído com ajuda. Repita esta sequência para mostrar que consegue sem ajuda — seu progresso será mantido.
+
 [irina-k439ea5e0]
 zeigt: Veja o primeiro lance: toque em › (próximo lance).
 irina: Vê o primeiro lance. Toca na seta.
@@ -14257,20 +19458,17 @@ irina: O peão passou.
 [irina-k0a4a3dd1]
 irina: Lances demais.
 
-[irina-k0bf2b51e]
-irina: Resolvido! Forte.
+[irina-k3940d694]
+irina: Bom. Sem rodeios.
 
-[irina-k98f0a653]
-irina: Essa era a solução.
+[irina-k98c88b40]
+irina: Resolvido. Primeiro confira, depois jogue.
 
-[irina-kf5ef0d77]
-irina: Com uma pista
+[irina-kd88f7a14]
+irina: Resolvido, com ajuda. Num torneio, ninguém ajuda.
 
-[irina-kc587c19d]
-irina: Com a peça indicada
-
-[irina-k0f9852a5]
-irina: Você corrigiu sem ajuda
+[irina-k3af7f3c5]
+irina: Não encontrado. Memorize o padrão.
 
 [irina-kf3ddf6cc]
 irina: Torre
@@ -14941,9 +20139,6 @@ irina: Olhei mais uma vez: isso não foi um erro.
 
 [irina-k5b3c98e1]
 irina: Partida comentada
-
-[irina-kc4059ac0]
-irina: Feito! Você conhece o próximo lance? É só continuar jogando.
 
 [irina-kd5c4adbe]
 irina: Você captura o peão.

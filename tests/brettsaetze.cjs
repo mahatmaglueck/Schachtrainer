@@ -103,11 +103,16 @@ function sammeln(){
   for(const c of COACHES){
    trainingCoach=c;const w=c.id,sie=w==='fridolin',L=(t,k='')=>add(w,'lehre',lehrSie(t),k),plain=t=>{const d=document.createElement('div');d.innerHTML=String(t).replace(/<br>/g,' ');return d.textContent}
    for(const l of DATA.flatMap(d=>d.lines))for(const t of l.ch?.m||[])if(t)L(plain(t),'~zug')
+   // Kurze Zugerklärungen gleichen sich oft bis auf das Feld. Sie bekommen deshalb immer den genauen Wortlaut als Namen.
+   for(const l of DATA.flatMap(d=>d.lines))if(!l.ch)for(let i=0;i<l.uci.length;i++){const t=lehrSie(zugText(l,i));out.push([w,'lehre',t,'~zug',vlGenau(w,t)])}
+   // Anfang und Ende einer Eröffnungslektion
+   for(const k of ['ol.start.see','ol.start.guide','ol.free','lesson.improved','lesson.hint'])L(T(k))
+   for(const t of [P('Angesehen. Als Nächstes probierst du es selbst.','Viewed. Next, try it yourself.'),P('Mit Unterstützung geschafft. Das zählt als Fortschritt.','Completed with support. That counts as progress.'),P('Selbstständig geschafft. Wir wiederholen mit Abstand.','Completed independently. We will review after a break.'),P('Geschafft mit Unterstützung. Für den selbstständigen Nachweis versuche diesen Abschnitt erneut — dein Fortschritt bleibt erhalten.','Completed with support. Try this section again for independent recall — your progress is kept.')])L(t)
    L(P('Schau dir den ersten Zug an: Tippe auf › (nächster Zug).','Look at the first move: tap › (next move).'),'ol.first'+(sie?'.sie':''));L(P('Du spielst Weiß. Zieh den ersten Zug.','You play White. Make the first move.'));L(P('Du spielst Schwarz. Weiß zieht zuerst, dann bist du dran.','You play Black. White moves first, then it is your turn.'))
    for(const e of ENDG)for(const x of ['q','1','2','3'])L(T('end.'+e.id+'.'+x),'~zug')
    for(const k of ['end.misswin','end.missdraw','end.piece','end.show','end.best','learn.promoted','learn.held'])L(t0(k),k)
    for(const t of ['Matt – das ist mehr als Remis!','Matt!','Du bist matt.','Remis – gut verteidigt!','Patt! Der König hatte kein Feld mehr.','Remis – das reicht hier nicht.','Der Bauer ist durch.','Zu viele Züge gebraucht.'])L(t)
-   for(const t of ['Gelöst! Stark.','Das war die Lösung.',T('grade.clue'),T('grade.piece'),T('proof.corrected')])L(t)
+   for(const k of ['glatt','miss','tipp','zu'])L(T('fin.'+w+'.'+k))
    // Lernkarten: Thema, Frage, Erklärung und was dabei zu beachten ist
    for(const s of LP_SKILLS)L(T(s.label))
    for(let i=0;i<22;i++){L(T('lp.ask'+i),'~zug');L(T('lp.why'+i),'~zug');L(T('lp.mind',{t:T('lp.limit'+i)}),'~zug')}
@@ -145,7 +150,7 @@ function sammeln(){
   trainingCoach=mine}
  // Gesprochene Felder: Unterscheiden sich zwei Texte nur darin, würde einer die Aufnahme des anderen abspielen.
  const zug={}
- for(const x of out){const [w,,t,k]=x;if(k!=='~zug'&&k!=='~name'||(zug[vlKey(w,t)]??=t)===t)continue;if(!fremd)throw Error('Nur im Feld verschieden, bitte einen anders formulieren: '+t);x[4]=vlGenau(w,t)}
+ for(const x of out){const [w,,t,k,id]=x;if(id||k!=='~zug'&&k!=='~name'||(zug[vlKey(w,t)]??=t)===t)continue;if(!fremd)throw Error('Nur im Feld verschieden, bitte einen anders formulieren: '+t);x[4]=vlGenau(w,t)}
  const seen=new Set
  return out.map(([w,a,t,k,id])=>[id||vlKey(w,t),w,a,id?t:vlNorm(t),t,k]).filter(x=>!seen.has(x[0])&&seen.add(x[0]))
 }

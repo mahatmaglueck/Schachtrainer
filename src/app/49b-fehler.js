@@ -222,8 +222,7 @@ function mistPlan(t) {
   hjBackHide();
   TC.inject = null;
   TC.mt = null;
-  TC.p = null;
-  TC.state = 'idle';
+  tacLeer();
   TC.own = { t: list[0].t, list, i: 0, plan: true };
   ls.set('ot-lsub', 'taktik');
   if (view === 'taktik') tacOpen();

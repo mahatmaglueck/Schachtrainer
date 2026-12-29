@@ -1,5 +1,12 @@
 /* ---------- Popup ---------- */
 const NMV = { k: null, on: false };
+/* Warum man den Zug i spielt. Vier Eröffnungen haben ein eigenes Lernkapitel, die anderen nennen zu jedem Zug einen Gedanken:
+   das Kennwort aus l10n/texts.csv und die Felder darin, etwa „def e5“. Ob es am Brett stimmt, prüft tests/eroeffnungszuege.test.cjs. */
+function zugText(l, i) {
+  if (l.ch) return l.ch.m[i] || '';
+  const [k, a, b, c] = (l.zug?.[i] || '').split(' ');
+  return k ? T('zug.' + k, { a, b, c }) : '';
+}
 /* Erste Handlung vor Erklärung und Namensgeschichte: nach tatsächlichem Modus und eigener Farbe. */
 function olLead() {
   const t =
@@ -100,7 +107,7 @@ function pop() {
     num = `${Math.floor(i / 2) + 1}${i % 2 ? '…' : '.'}`;
     lb = de(line.san[i]);
     sd = i % 2 ? 'Schwarz' : 'Weiß';
-    tx = c && c.m[i] ? lehrSie(c.m[i]) : '';
+    tx = lehrSie(zugText(line, i));
   }
   {
     const k = line.name + '|' + ply + '|' + mode;

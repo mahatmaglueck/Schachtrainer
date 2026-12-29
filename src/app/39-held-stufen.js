@@ -100,19 +100,12 @@ const STG = [
   {
     m: 'vera',
     k: 'hoe2',
-    go: () => {
-      ls.set('ot-usub', 'gegner');
-      goTab('ueben');
-    },
+    go: () => tdShow('daily'),
     t: [
-      'Gute Vorbereitung ist der halbe Weg. Bereite dich auf echte Spieler vor – und schick Freunden Rätsel.',
-      'Good preparation is half the way. Prepare for real players – and send puzzles to friends.',
+      'Jeden Tag ein neues Rätsel, für alle hier dasselbe. Wer löst es am schnellsten?',
+      'A new puzzle every day, the same for everyone here. Who solves it fastest?',
     ],
-    f: [
-      ['🎯', 'Gegner-Vorbereitung und Spieler nachbauen', 'Opponent preparation and rebuilding players'],
-      ['✉️', 'Freunde und Rätsel verschicken', 'Friends and sending puzzles'],
-      ['🧩', 'Tagesrätsel', 'Daily puzzle'],
-    ],
+    f: [['🧩', 'Tagesrätsel', 'Daily puzzle']],
     l: ['Kommt mit Kapitel 6 – Vera zeigt es dir.', 'Unlocks with chapter 6 – Vera will show you.'],
   },
 ];
@@ -127,7 +120,6 @@ const STG_EL = {
   '#tvc-learning': 3,
   '#tvc-nar': 2,
   '.tsub [data-l="endspiel"]': 4,
-  '.tsub [data-u="gegner"]': 6,
 };
 const stT = a => (HJ_DE() ? a[0] : trRaw(a[1]));
 HJ_GATE.schatten = 'gew2';

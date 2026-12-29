@@ -124,9 +124,9 @@ function pgnLine(l, dt) {
   let mv = '';
   l.san.forEach((s, i) => {
     if (i % 2 == 0) mv += i / 2 + 1 + '. ';
-    else if (l.ch) mv += Math.floor(i / 2) + 1 + '... ';
+    else mv += Math.floor(i / 2) + 1 + '... ';
     mv += s + ' ';
-    if (l.ch) mv += '{' + shapes(l, i) + ' ' + c(l.ch.m[i]) + '} ';
+    mv += '{' + (shapes(l, i) + ' ' + c(zugText(l, i))).trim() + '} ';
   });
   const wn = l.vs ? l.vs[0] : 'Weiß',
     bn = l.vs ? l.vs[1] : l.name;

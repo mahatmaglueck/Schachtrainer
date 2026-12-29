@@ -223,8 +223,11 @@ async function tacNext() {
         try {
           TC.mt = null;
           TC.focus = null;
-          TC.p = await api(`/api/tactics/next?theme=&level=auto`);
+          const p = await api(`/api/tactics/next?theme=&level=auto`);
+          if (serial !== TC.request || mode !== 'tactic') return;
+          TC.p = p;
         } catch (e2) {
+          if (serial !== TC.request || mode !== 'tactic') return;
           TC.state = 'err';
           TC.msg = e2.message;
           draw();
@@ -254,7 +257,7 @@ async function tacNext() {
   TC.msg = '';
   draw();
   setTimeout(() => {
-    if (mode != 'tactic' || TC.request !== serial) return;
+    if (mode != 'tactic' || TC.request !== serial || !TC.p) return;
     mvUci(TC.g, TC.sol[0]);
     TC.startFen = TC.g.fen();
     TC.step = 1;
@@ -832,7 +835,15 @@ function tacRecord(ok, from) {
     result,
   });
 }
+/* Das Schlusswort im Ton des Trainers: glatt gelöst, nach einem Fehlversuch, mit Tipp oder gezeigt.
+   Solange es davon keine Aufnahme gibt, steht es nur da. Sonst bliebe auch die Erklärung danach stumm. */
+function tacSchluss(art) {
+  const id = coach().id,
+    t = T('fin.' + id + '.' + art);
+  return vlFind(vlWho(id), t).length ? esc(t) : `<span data-still>${esc(t)}</span>`;
+}
 async function tacDone(ok, from) {
+  TC.nach = '';
   if (TC.p?.lp) {
     if (TC.done) return;
     TC.state = ok ? 'solved' : 'show';
@@ -982,13 +993,7 @@ async function tacDone(ok, from) {
       stErr(e);
     }
   wegNeu(!ok, from);
-  TC.msg = ok
-    ? TC.hinted
-      ? T(TC.pieceShown ? 'grade.piece' : 'grade.clue')
-      : TC.help
-        ? T('proof.corrected')
-        : 'Gelöst! Stark.'
-    : 'Das war die Lösung.';
+  TC.msg = tacSchluss(ok ? (TC.hinted ? 'tipp' : TC.help ? 'miss' : 'glatt') : 'zu');
   cofCancel();
   if (ok)
     try {
@@ -996,9 +1001,10 @@ async function tacDone(ok, from) {
     } catch (e) {
       stErr(e);
     }
+  // Was mit der Wertung passiert, steht nach der Erklärung.
   if (rr && (TC.help || TC.hinted || !ok) && TC.delta)
     try {
-      TC.msg +=
+      TC.nach =
         ' <span data-still>' +
         (ok && TC.hinted
           ? stT([
@@ -1099,7 +1105,10 @@ function tacA() {
   TC.sol.slice(TC.step).forEach(u => mvUci(TC.g, u));
   if (TC.p?.lp?.capture === 'trade') mvUci(TC.g, TC.p.lp.reply);
   TC.step = TC.sol.length;
+  const serial = TC.request;
   tacDone(false, s0).then(() => {
+    // Inzwischen kann eine andere Aufgabe da sein.
+    if (TC.request !== serial) return;
     draw();
     // Mit Erklärung geht es Zug für Zug, ohne spielt sich die Lösung von selbst ab.
     if (!TC.weg?.on) tacPlay(s0);
@@ -1257,12 +1266,12 @@ function tacStep() {
           ? ' · ' + T('tac.st.cap')
           : '';
     if (i >= N) {
-      // data-still: steht da, wird aber nicht gesprochen. Sonst bliebe der Trainer schon beim Zug stehen und käme nie zur Erklärung.
-      x = TC.p.own ? TC.msg : `<span data-still>${x}</span><br>${TC.msg}`;
+      // Den letzten Zug zeigen schon Zugleiste und Zugkette. So ist die Erklärung zu sehen, ohne aufzuklappen.
+      x = TC.msg + (/#/.test(m.san) ? ` <span data-still>${esc(T('tac.st.mate'))}</span>` : '');
       const motif = TC.own ? '' : tacMotif(TC.p);
-      if (motif)
-        x += `<br><strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
-      if (m.san.endsWith('#')) x += '<br>' + esc(mateExplanation(TC.g.fen()));
+      if (motif) x += ` <strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
+      if (m.san.endsWith('#')) x += ' ' + esc(mateExplanation(TC.g.fen()));
+      x += TC.nach || '';
     }
   }
   // Blättern geht über die eine Zugleiste unter dem Brett. Hier steht nur die Zugfolge zum Antippen.

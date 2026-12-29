@@ -126,6 +126,9 @@ function kmLegen() {
   el.style.bottom = auf ? innerHeight - r.top + 8 + 'px' : 'auto';
 }
 function kmAuf(row) {
+  // Ein ausgeklappter goldener Knopf klappt zuerst zu. Sonst täte er es beim nächsten Tipp, und der ginge im Menü ins Leere.
+  row.classList.remove('krVoll');
+  krPlatz(row);
   KM.row = row;
   KM.h = '';
   const el = $('krMenue');

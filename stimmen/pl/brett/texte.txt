@@ -8296,6 +8296,1051 @@ gustav: Białe zachowują gońca i nacisk na F sześć.
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
 gustav: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec C osiem wchodzi do gry przez B siedem i celuje w centrum. Później czarne często uwalniają się ruchem C pięć.
 
+[gustav-k1667c4d4]
+gustav: Białe zajmują centrum i otwierają drogę hetmanowi i gońcowi.
+
+[gustav-k37b6196c]
+gustav: Czarne odpowiadają w centrum i też otwierają hetmana i gońca.
+
+[gustav-kfe7f412a]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e5.
+gustav: Skoczek wchodzi do gry i od razu atakuje E pięć.
+
+[gustav-k29bd57dd]
+zeigt: Skoczek broni e5 i przy okazji wchodzi do gry.
+gustav: Skoczek broni E pięć i przy okazji wchodzi do gry.
+
+[gustav-kba07c14d]
+zeigt: Ten skoczek też pomaga: broni e4.
+gustav: Ten skoczek też pomaga: broni E cztery.
+
+[gustav-k26565048]
+gustav: Teraz wyszły wszystkie cztery skoczki. Stąd nazwa debiutu.
+
+[gustav-kaedb7114]
+zeigt: Goniec atakuje skoczka na c6, który broni e5.
+gustav: Goniec atakuje skoczka na C sześć, który broni E pięć.
+
+[gustav-k7168062d]
+zeigt: Czarne robią to samo i atakują skoczka na c3, który broni e4.
+gustav: Czarne robią to samo i atakują skoczka na C trzy, który broni E cztery.
+
+[gustav-kda19dc6b]
+gustav: Król jest bezpieczny, a wieża zbliża się do centrum.
+
+[gustav-k50077769]
+gustav: Ten król też jest już bezpieczny.
+
+[gustav-k96799949]
+zeigt: Pion wspiera e4 i otwiera drogę gońcowi na c1.
+gustav: Pion wspiera E cztery i otwiera drogę gońcowi na C jeden.
+
+[gustav-ka59d76e2]
+zeigt: Ten pion wspiera e5 i robi miejsce gońcowi na c8.
+gustav: Ten pion wspiera E pięć i robi miejsce gońcowi na C osiem.
+
+[gustav-k489f02ee]
+zeigt: Goniec wiąże skoczka na f6 z hetmanem.
+gustav: Goniec wiąże skoczka na F sześć z hetmanem.
+
+[gustav-ke5c61e6b]
+gustav: Goniec bije skoczka. Po odbiciu białe mają zdwojone piony.
+
+[gustav-k27e10f31]
+gustav: Białe odbijają pionem. Linia b zwalnia się przy tym dla wieży.
+
+[gustav-keb949c9f]
+zeigt: Hetman schodzi z drogi: skoczek chce iść przez d8 na e6 i stamtąd przegonić gońca.
+gustav: Hetman schodzi z drogi: skoczek chce iść przez D osiem na E sześć i stamtąd przegonić gońca.
+
+[gustav-k11f83777]
+zeigt: Białe otwierają centrum i przy tym atakują e5.
+gustav: Białe otwierają centrum i przy tym atakują E pięć.
+
+[gustav-kafd16050]
+zeigt: Czarne wymieniają w centrum, zamiast dalej bronić e5.
+gustav: Czarne wymieniają w centrum, zamiast dalej bronić E pięć.
+
+[gustav-k859b2eb0]
+gustav: Skoczek odzyskuje piona i mocno stoi w centrum.
+
+[gustav-k6622808a]
+zeigt: Skoczek bierze się za e4.
+gustav: Skoczek bierze się za E cztery.
+
+[gustav-k3191dbb6]
+gustav: Białe wymieniają skoczki, aby pion e mógł od razu ruszyć naprzód.
+
+[gustav-k18ea2561]
+gustav: Czarne odbijają pionem b i wzmacniają centrum.
+
+[gustav-k2ace723c]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na f6.
+gustav: Pion zyskuje przestrzeń i atakuje skoczka na F sześć.
+
+[gustav-kf8943712]
+zeigt: Hetman wiąże piona na e5 z królem. Nie wolno mu bić skoczka.
+gustav: Hetman wiąże piona na E pięć z królem. Nie wolno mu bić skoczka.
+
+[gustav-k5fdbc3b2]
+zeigt: Hetman usuwa związanie i broni e5. Teraz skoczek musi odejść.
+gustav: Hetman usuwa związanie i broni E pięć. Teraz skoczek musi odejść.
+
+[gustav-k9efe0573]
+gustav: Skoczek ustępuje i zostaje w centrum.
+
+[gustav-ke959b3f7]
+zeigt: Pion atakuje skoczka na d5.
+gustav: Pion atakuje skoczka na D pięć.
+
+[gustav-k6a676dd6]
+zeigt: Goniec wiąże piona na c4: za nim stoi hetman.
+gustav: Goniec wiąże piona na C cztery: za nim stoi hetman.
+
+[gustav-k0a46a5a5]
+zeigt: Zamiast bronić e5, czarne same atakują e4.
+gustav: Zamiast bronić E pięć, czarne same atakują E cztery.
+
+[gustav-k0b6d7837]
+zeigt: Pion na e5 nie jest broniony, więc białe go biją.
+gustav: Pion na E pięć nie jest broniony, więc białe go biją.
+
+[gustav-k022871be]
+zeigt: Najpierw trzeba przegonić skoczka. Bicie od razu na e4 byłoby błędem.
+gustav: Najpierw trzeba przegonić skoczka. Bicie od razu na E cztery byłoby błędem.
+
+[gustav-k8573e832]
+gustav: Skoczek chroni się w bezpieczne miejsce.
+
+[gustav-k36a47820]
+gustav: Czarne odzyskują piona.
+
+[gustav-k0ad1b16c]
+zeigt: Pion wchodzi do centrum i robi miejsce gońcowi na c1.
+gustav: Pion wchodzi do centrum i robi miejsce gońcowi na C jeden.
+
+[gustav-k5a5a4d97]
+zeigt: Pion mocno wspiera skoczka na e4.
+gustav: Pion mocno wspiera skoczka na E cztery.
+
+[gustav-kb6316ec8]
+zeigt: Goniec atakuje skoczka na e4 i robi miejsce na roszadę.
+gustav: Goniec atakuje skoczka na E cztery i robi miejsce na roszadę.
+
+[gustav-kd4b9cd85]
+zeigt: Skoczek bierze się za d4.
+gustav: Skoczek bierze się za D cztery.
+
+[gustav-k2cb19f42]
+gustav: Goniec wchodzi do gry i robi miejsce na roszadę.
+
+[gustav-k4c04b277]
+zeigt: Białe atakują d5, oparcie skoczka na e4.
+gustav: Białe atakują D pięć, oparcie skoczka na E cztery.
+
+[gustav-ke9281866]
+zeigt: Skoczek atakuje gońca, który naciska na e4.
+gustav: Skoczek atakuje gońca, który naciska na E cztery.
+
+[gustav-k502e2758]
+zeigt: Czarne bronią e5 pionem. To solidne, ale goniec na f8 ma za nim trochę ciasno.
+gustav: Czarne bronią E pięć pionem. To solidne, ale goniec na F osiem ma za nim trochę ciasno.
+
+[gustav-kb1fbec3a]
+zeigt: Skoczek broni e4 i przy okazji wchodzi do gry.
+gustav: Skoczek broni E cztery i przy okazji wchodzi do gry.
+
+[gustav-kb8057f90]
+zeigt: Ten skoczek też pomaga: broni e5.
+gustav: Ten skoczek też pomaga: broni E pięć.
+
+[gustav-ka1d3fb65]
+zeigt: Goniec celuje w f7, najsłabszy punkt czarnych.
+gustav: Goniec celuje w F siedem, najsłabszy punkt czarnych.
+
+[gustav-kb9d32565]
+zeigt: Białe oferują piona, aby odciągnąć e5 i otworzyć linię f.
+gustav: Białe oferują piona, aby odciągnąć E pięć i otworzyć linię f.
+
+[gustav-k89636b14]
+gustav: Czarne przyjmują ofertę i mają piona więcej.
+
+[gustav-kb3333e22]
+zeigt: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na h4.
+gustav: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na H cztery.
+
+[gustav-kc00acecd]
+zeigt: Czarne bronią zdobytego piona na f4.
+gustav: Czarne bronią zdobytego piona na F cztery.
+
+[gustav-k3653f601]
+gustav: Białe od razu atakują łańcuch pionów, zanim czarne go umocnią.
+
+[gustav-k628dc0af]
+zeigt: Pion atakuje skoczka na f3.
+gustav: Pion atakuje skoczka na F trzy.
+
+[gustav-k6ae49b73]
+zeigt: Skoczek wskakuje do centrum i atakuje g4.
+gustav: Skoczek wskakuje do centrum i atakuje G cztery.
+
+[gustav-kcff1cc08]
+zeigt: Skoczek broni g4 i jednocześnie atakuje e4.
+gustav: Skoczek broni G cztery i jednocześnie atakuje E cztery.
+
+[gustav-k2081b547]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e4.
+gustav: Skoczek wchodzi do gry i od razu atakuje E cztery.
+
+[gustav-kee296994]
+zeigt: Pion atakuje e5 z boku.
+gustav: Pion atakuje E pięć z boku.
+
+[gustav-k3e792620]
+zeigt: Czarne odpowiadają w centrum i atakują e4.
+gustav: Czarne odpowiadają w centrum i atakują E cztery.
+
+[gustav-k937ddbc3]
+zeigt: Białe biją piona i atakują przy tym skoczka na f6.
+gustav: Białe biją piona i atakują przy tym skoczka na F sześć.
+
+[gustav-kf18756f9]
+zeigt: Czarne przygotowują posunięcie na d5. Goniec na c8 ma za pionem na razie ciasno.
+gustav: Czarne przygotowują posunięcie na D pięć. Goniec na C osiem ma za pionem na razie ciasno.
+
+[gustav-kc6d5bd31]
+gustav: Białe ustawiają w centrum dwa piony obok siebie.
+
+[gustav-kbae2d877]
+zeigt: Goniec wiąże skoczka na c3 z królem. W ten sposób e4 traci ochronę.
+gustav: Goniec wiąże skoczka na C trzy z królem. W ten sposób E cztery traci ochronę.
+
+[gustav-k0e8cf326]
+gustav: Pion idzie naprzód, zyskuje przestrzeń i ścieśnia czarne.
+
+[gustav-kaba94d83]
+zeigt: Czarne atakują d4, podstawę białego łańcucha pionów.
+gustav: Czarne atakują D cztery, podstawę białego łańcucha pionów.
+
+[gustav-k24629b88]
+gustav: Białe pytają gońca: bić czy się cofnąć?
+
+[gustav-kd0d1e99e]
+zeigt: Białe odbijają i w ten sposób wspierają d4.
+gustav: Białe odbijają i w ten sposób wspierają D cztery.
+
+[gustav-k8e8cb299]
+zeigt: Na f6 pion zbiłby skoczka. Dlatego idzie on na e7.
+gustav: Na F sześć pion zbiłby skoczka. Dlatego idzie on na E siedem.
+
+[gustav-kdf495cda]
+zeigt: Hetman atakuje g7. Brakuje tam czarnego gońca do obrony.
+gustav: Hetman atakuje G siedem. Brakuje tam czarnego gońca do obrony.
+
+[gustav-k227c7048]
+zeigt: Król chroni się i broni g7.
+gustav: Król chroni się i broni G siedem.
+
+[gustav-kc6ab457b]
+zeigt: Czarne przygotowują posunięcie na d5 i nie zamykają drogi gońcowi na c8.
+gustav: Czarne przygotowują posunięcie na D pięć i nie zamykają drogi gońcowi na C osiem.
+
+[gustav-k8811a819]
+gustav: Czarne wymieniają w centrum i wywabiają skoczka do przodu.
+
+[gustav-k629a246a]
+zeigt: Goniec wychodzi przed piony i atakuje skoczka na e4.
+gustav: Goniec wychodzi przed piony i atakuje skoczka na E cztery.
+
+[gustav-k6194e6b1]
+zeigt: Skoczek ustępuje i sam atakuje gońca na f5.
+gustav: Skoczek ustępuje i sam atakuje gońca na F pięć.
+
+[gustav-kb64b4a47]
+gustav: Goniec ustępuje i zostaje na tej samej przekątnej.
+
+[gustav-kd4387b07]
+gustav: Białe grożą, że następnym ruchem piona zamkną gońca.
+
+[gustav-k2e6be264]
+zeigt: Pion tworzy gońcowi pole odwrotu na h7.
+gustav: Pion tworzy gońcowi pole odwrotu na H siedem.
+
+[gustav-k4366848e]
+zeigt: Skoczek wchodzi do gry i chce iść dalej na e5.
+gustav: Skoczek wchodzi do gry i chce iść dalej na E pięć.
+
+[gustav-k7316eecb]
+zeigt: Skoczek wchodzi do gry i pilnuje e5.
+gustav: Skoczek wchodzi do gry i pilnuje E pięć.
+
+[gustav-k590f9972]
+zeigt: Pion zyskuje przestrzeń i atakuje gońca na g6.
+gustav: Pion zyskuje przestrzeń i atakuje gońca na G sześć.
+
+[gustav-ka8b09528]
+zeigt: W ten sposób silnemu gońcowi na h7 proponuje się wymianę.
+gustav: W ten sposób silnemu gońcowi na H siedem proponuje się wymianę.
+
+[gustav-k7e40cf69]
+gustav: Czarne zgadzają się na wymianę.
+
+[gustav-k2e3f596e]
+gustav: Hetman odbija i wchodzi do gry.
+
+[gustav-kf53111d4]
+gustav: Czarne na razie oddają białym centrum i zaatakują je później.
+
+[gustav-k5e0c12e7]
+zeigt: Goniec dostaje miejsce na g7. Stamtąd celuje przez całą szachownicę.
+gustav: Goniec dostaje miejsce na G siedem. Stamtąd celuje przez całą szachownicę.
+
+[gustav-kf43dec10]
+zeigt: Goniec wspiera d4 i zwalnia drogę hetmanowi oraz długiej roszadzie.
+gustav: Goniec wspiera D cztery i zwalnia drogę hetmanowi oraz długiej roszadzie.
+
+[gustav-k7bd0ae1c]
+gustav: Goniec zajmuje miejsce na długiej przekątnej. Wkrótce będzie można roszować.
+
+[gustav-k4923777d]
+zeigt: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na h6.
+gustav: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na H sześć.
+
+[gustav-k69d352ce]
+zeigt: Czarne przygotowują posunięcie na b5.
+gustav: Czarne przygotowują posunięcie na B pięć.
+
+[gustav-kf701ea4e]
+zeigt: Pion wspiera e4 i nie wpuszcza skoczka na g4.
+gustav: Pion wspiera E cztery i nie wpuszcza skoczka na G cztery.
+
+[gustav-k0d98f9f1]
+zeigt: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z c3.
+gustav: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z C trzy.
+
+[gustav-ka13fa028]
+zeigt: Goniec stoi na długiej przekątnej i celuje w d4.
+gustav: Goniec stoi na długiej przekątnej i celuje w D cztery.
+
+[gustav-k19e22f57]
+zeigt: Pion hamuje posunięcie na e5.
+gustav: Pion hamuje posunięcie na E pięć.
+
+[gustav-kc0811d5c]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na c5.
+gustav: Skoczek wchodzi do gry i później pomoże w posunięciu na C pięć.
+
+[gustav-kf83c8a3b]
+gustav: Białe biją piona i wywabiają hetmana.
+
+[gustav-k9c9aadcf]
+gustav: Czarne odzyskują piona. Za to hetman wcześnie stoi na otwartym polu.
+
+[gustav-k157a8289]
+zeigt: Skoczek wchodzi do gry i atakuje hetmana na d5.
+gustav: Skoczek wchodzi do gry i atakuje hetmana na D pięć.
+
+[gustav-k73cc5443]
+gustav: Hetman idzie na skraj. Tam nie tak łatwo go przegonić.
+
+[gustav-k5da8eecc]
+zeigt: Skoczek wchodzi do gry i pilnuje d5.
+gustav: Skoczek wchodzi do gry i pilnuje D pięć.
+
+[gustav-ka652aa35]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e5.
+gustav: Ten skoczek też ma na oku centrum, zwłaszcza E pięć.
+
+[gustav-k8ace08aa]
+gustav: Goniec wychodzi, zanim pion e zamknie mu drogę.
+
+[gustav-k292b40b9]
+zeigt: Skoczek atakuje e4 i wywabia białe piony do przodu.
+gustav: Skoczek atakuje E cztery i wywabia białe piony do przodu.
+
+[gustav-k06880bc5]
+zeigt: Pion atakuje e5.
+gustav: Pion atakuje E pięć.
+
+[gustav-k2201420d]
+zeigt: Goniec wiąże skoczka na f3 z hetmanem.
+gustav: Goniec wiąże skoczka na F trzy z hetmanem.
+
+[gustav-k9143f52a]
+gustav: Goniec usuwa związanie i robi miejsce na roszadę.
+
+[gustav-kedd8ca11]
+zeigt: Pion mocno wspiera skoczka na d5.
+gustav: Pion mocno wspiera skoczka na D pięć.
+
+[gustav-ke72444dd]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na d5.
+gustav: Pion zyskuje przestrzeń i atakuje skoczka na D pięć.
+
+[gustav-k1020db44]
+zeigt: Skoczek ustępuje i atakuje c4.
+gustav: Skoczek ustępuje i atakuje C cztery.
+
+[gustav-k4f21101a]
+gustav: Czarne najpierw wyprowadzają skoczka i nie zdradzają jeszcze planu.
+
+[gustav-ka677a442]
+zeigt: Goniec dostaje miejsce na b7. Stamtąd celuje przez całą szachownicę.
+gustav: Goniec dostaje miejsce na B siedem. Stamtąd celuje przez całą szachownicę.
+
+[gustav-k0f709e54]
+zeigt: Goniec bierze e4 na cel.
+gustav: Goniec bierze E cztery na cel.
+
+[gustav-ke08ae836]
+zeigt: Goniec broni e4 i robi miejsce na roszadę.
+gustav: Goniec broni E cztery i robi miejsce na roszadę.
+
+[gustav-k0fabee13]
+zeigt: Pion zwalnia drogę gońcowi na f8.
+gustav: Pion zwalnia drogę gońcowi na F osiem.
+
+[gustav-ka2cff876]
+zeigt: Pion atakuje d4 z boku.
+gustav: Pion atakuje D cztery z boku.
+
+[gustav-k3cbc2564]
+zeigt: Pion mocno wspiera d4. Gdy ktoś tam zbije, odbije pion.
+gustav: Pion mocno wspiera D cztery. Gdy ktoś tam zbije, odbije pion.
+
+[gustav-k6010ba3a]
+gustav: Białe zajmują centrum. Tego piona od razu broni hetman.
+
+[gustav-k5d7992e7]
+zeigt: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać e4.
+gustav: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać E cztery.
+
+[gustav-k72e29189]
+zeigt: Białe zyskują przestrzeń i biorą d5 pod kontrolę.
+gustav: Białe zyskują przestrzeń i biorą D pięć pod kontrolę.
+
+[gustav-kfa18f536]
+zeigt: Skoczek wchodzi do gry i przygotowuje e4.
+gustav: Skoczek wchodzi do gry i przygotowuje E cztery.
+
+[gustav-kdc1b7f94]
+zeigt: Goniec wiąże skoczka na c3 z królem. Dlatego pion jeszcze nie pójdzie na e4.
+gustav: Goniec wiąże skoczka na C trzy z królem. Dlatego pion jeszcze nie pójdzie na E cztery.
+
+[gustav-kc30c6d58]
+zeigt: Hetman broni c3. Po wymianie odbije tam sam, bez zdwojonych pionów.
+gustav: Hetman broni C trzy. Po wymianie odbije tam sam, bez zdwojonych pionów.
+
+[gustav-ke62e636a]
+gustav: Goniec bije skoczka, zanim sam zostanie przepędzony.
+
+[gustav-ka28efa42]
+gustav: Hetman odbija. Białe mają teraz dwa gońce przeciw gońcowi i skoczkowi.
+
+[gustav-k9758d16a]
+zeigt: Czarne odpowiadają w centrum i atakują c4.
+gustav: Czarne odpowiadają w centrum i atakują C cztery.
+
+[gustav-k42a09231]
+gustav: Czarne biją piona i wywabiają hetmana do przodu.
+
+[gustav-k5aa95954]
+gustav: Hetman odzyskuje piona.
+
+[gustav-kf733dd2d]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g2.
+gustav: Ten goniec też pójdzie na długą przekątną, na G dwa.
+
+[gustav-k534e2a08]
+zeigt: Goniec atakuje c4 i przeszkadza białym w ustawieniu figur.
+gustav: Goniec atakuje C cztery i przeszkadza białym w ustawieniu figur.
+
+[gustav-kb7ffad66]
+zeigt: Pion wspiera c4.
+gustav: Pion wspiera C cztery.
+
+[gustav-kc045ce60]
+gustav: Szach ściąga białego gońca na gorsze pole.
+
+[gustav-k7a1c64ae]
+gustav: Goniec zasłania króla i proponuje wymianę.
+
+[gustav-kcbb2962f]
+zeigt: Goniec się cofa. Biały goniec na d2 przeszkadza teraz własnym figurom.
+gustav: Goniec się cofa. Biały goniec na D dwa przeszkadza teraz własnym figurom.
+
+[gustav-k242b60e0]
+zeigt: Czarne przygotowują posunięcie na d5.
+gustav: Czarne przygotowują posunięcie na D pięć.
+
+[gustav-k93e2ce8f]
+zeigt: Goniec znajduje lepsze pole i zwalnia d2 dla skoczka.
+gustav: Goniec znajduje lepsze pole i zwalnia D dwa dla skoczka.
+
+[gustav-k070b7830]
+zeigt: Goniec dostaje miejsce na g2. Stamtąd celuje przez całą szachownicę.
+gustav: Goniec dostaje miejsce na G dwa. Stamtąd celuje przez całą szachownicę.
+
+[gustav-kc90395b2]
+zeigt: Goniec bierze d5 na cel.
+gustav: Goniec bierze D pięć na cel.
+
+[gustav-k33a0df3a]
+gustav: Czarne biją piona, ale otwierają przy tym przekątną białemu gońcowi.
+
+[gustav-k412f1e76]
+zeigt: Hetman atakuje c4 i chce odzyskać piona.
+gustav: Hetman atakuje C cztery i chce odzyskać piona.
+
+[gustav-kb72990e5]
+zeigt: Pion zyskuje przestrzeń i atakuje hetmana na c4.
+gustav: Pion zyskuje przestrzeń i atakuje hetmana na C cztery.
+
+[gustav-k2c6ecdb8]
+gustav: Hetman ustępuje i zostaje na linii c.
+
+[gustav-k65a83190]
+gustav: Goniec staje naprzeciw białego gońca na długiej przekątnej.
+
+[gustav-kef3756c8]
+gustav: Białe budują szerokie centrum pionowe.
+
+[gustav-ke105e49f]
+zeigt: Skoczek broni d4 i przy okazji wchodzi do gry.
+gustav: Skoczek broni D cztery i przy okazji wchodzi do gry.
+
+[gustav-k2cd51273]
+zeigt: Czarne odpowiadają w centrum i atakują d4.
+gustav: Czarne odpowiadają w centrum i atakują D cztery.
+
+[gustav-kcabdde74]
+zeigt: Skoczek zwiększa nacisk na d4.
+gustav: Skoczek zwiększa nacisk na D cztery.
+
+[gustav-k2dd0e937]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c6.
+gustav: Pion zyskuje przestrzeń i atakuje skoczka na C sześć.
+
+[gustav-k3c0e28c1]
+gustav: Skoczek ustępuje i idzie na skrzydło królewskie. Tam czarne chcą atakować.
+
+[gustav-ka44ff492]
+gustav: Białe wymieniają i ściągają skoczka do centrum.
+
+[gustav-kfe65f76a]
+gustav: Skoczek idzie na wymianę, zamiast się cofać.
+
+[gustav-kda0d07dd]
+zeigt: Z e2 skoczek broni d4. Gdy goniec przyjdzie na g4, przegoni go pion f.
+gustav: Z E dwa skoczek broni D cztery. Gdy goniec przyjdzie na G cztery, przegoni go pion f.
+
+[gustav-kc4125211]
+zeigt: Goniec jeszcze mocniej wspiera d4.
+gustav: Goniec jeszcze mocniej wspiera D cztery.
+
+[gustav-k8bffe4e8]
+gustav: Pion przechodzi obok i ścieśnia czarne.
+
+[gustav-k2e778515]
+zeigt: Pion atakuje d5 z boku.
+gustav: Pion atakuje D pięć z boku.
+
+[gustav-k60197a2c]
+zeigt: Skoczek broni d5 i przy okazji wchodzi do gry.
+gustav: Skoczek broni D pięć i przy okazji wchodzi do gry.
+
+[gustav-k3a4db8ba]
+gustav: Czarne wymieniają i otwierają linię e.
+
+[gustav-k71219ff8]
+gustav: Pion odbija i utrzymuje przewagę przestrzeni.
+
+[gustav-kdc1b0493]
+zeigt: Skoczek wchodzi do gry i przygotowuje e5.
+gustav: Skoczek wchodzi do gry i przygotowuje E pięć.
+
+[gustav-kc495db96]
+zeigt: Wieża idzie na linię e i atakuje e4.
+gustav: Wieża idzie na linię e i atakuje E cztery.
+
+[gustav-k1d4fb17c]
+gustav: Czarne poświęcają piona, aby otworzyć linie na skrzydle hetmańskim.
+
+[gustav-k1c412d59]
+gustav: Białe przyjmują ofertę i mają piona więcej.
+
+[gustav-k4cb274c7]
+gustav: Czarne od razu proponują kolejną wymianę, aby otworzyć linię a.
+
+[gustav-kd86e590f]
+gustav: Białe biją też drugiego piona.
+
+[gustav-k90fe8264]
+gustav: Goniec odzyskuje jednego piona i staje na długiej przekątnej.
+
+[gustav-k001895da]
+gustav: Pion zajmuje centrum, choć teraz dojdzie do wymiany gońców.
+
+[gustav-kc5747c0f]
+gustav: Po wymianie biały król musi odbić i nie może już roszować.
+
+[gustav-kc913e5a7]
+zeigt: Król odbija i później schroni się przez g2.
+gustav: Król odbija i później schroni się przez G dwa.
+
+[gustav-k54d5af9d]
+zeigt: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze e4.
+gustav: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze E cztery.
+
+[gustav-k8b860771]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f1.
+gustav: Pion wspiera D cztery i otwiera drogę gońcowi na F jeden.
+
+[gustav-kc7c92ea6]
+zeigt: Ten pion wspiera d5 i robi miejsce gońcowi na f8.
+gustav: Ten pion wspiera D pięć i robi miejsce gońcowi na F osiem.
+
+[gustav-k0b9eb108]
+zeigt: Ten skoczek wspiera posunięcie na e4.
+gustav: Ten skoczek wspiera posunięcie na E cztery.
+
+[gustav-k054ee439]
+zeigt: W ten sposób silnemu gońcowi na f4 proponuje się wymianę.
+gustav: W ten sposób silnemu gońcowi na F cztery proponuje się wymianę.
+
+[gustav-k9fa01d62]
+gustav: Goniec ustępuje. Jeśli czarne go zbiją, białym otworzy się linia h.
+
+[gustav-kdaa78349]
+zeigt: Goniec celuje w h7, tuż obok czarnego króla.
+gustav: Goniec celuje w H siedem, tuż obok czarnego króla.
+
+[gustav-kdbefc3f9]
+zeigt: Goniec atakuje skoczka na f6, zanim czarne zdążą się ustawić.
+gustav: Goniec atakuje skoczka na F sześć, zanim czarne zdążą się ustawić.
+
+[gustav-k6d50c5da]
+zeigt: Skoczek ustępuje i sam atakuje gońca na g5.
+gustav: Skoczek ustępuje i sam atakuje gońca na G pięć.
+
+[gustav-k2f01adbb]
+gustav: Goniec ustępuje i pozostaje aktywny.
+
+[gustav-k75eef195]
+zeigt: Pion atakuje skoczka na e4.
+gustav: Pion atakuje skoczka na E cztery.
+
+[gustav-k927db032]
+gustav: Szach daje czarnym czas na uratowanie skoczka.
+
+[gustav-k07511368]
+zeigt: Pion zasłania króla i wspiera d4.
+gustav: Pion zasłania króla i wspiera D cztery.
+
+[gustav-k518caf10]
+zeigt: Pion wspiera d5 i nie zamyka drogi gońcowi na c8.
+gustav: Pion wspiera D pięć i nie zamyka drogi gońcowi na C osiem.
+
+[gustav-kacbfedd1]
+zeigt: Skoczek zwiększa nacisk na d5.
+gustav: Skoczek zwiększa nacisk na D pięć.
+
+[gustav-k9b370334]
+zeigt: Czarne biją piona i chcą go utrzymać ruchem b5.
+gustav: Czarne biją piona i chcą go utrzymać ruchem B pięć.
+
+[gustav-k8e2acc4c]
+zeigt: Pion nie pozwala czarnym obronić piona na c4 ruchem b5.
+gustav: Pion nie pozwala czarnym obronić piona na C cztery ruchem B pięć.
+
+[gustav-k60846f56]
+zeigt: Białe otwierają gońcowi drogę do piona na c4.
+gustav: Białe otwierają gońcowi drogę do piona na C cztery.
+
+[gustav-k1bce4188]
+gustav: Goniec odzyskuje piona.
+
+[gustav-keab433d0]
+gustav: Czarne biją piona, a w zamian oddają białym centrum.
+
+[gustav-k0395ae96]
+gustav: Zamiast bronić, czarne same oferują piona.
+
+[gustav-kd2d2b830]
+gustav: Pion idzie daleko naprzód i przeszkadza białym w rozwoju.
+
+[gustav-k91fdbda4]
+zeigt: Skoczek wchodzi do gry i od razu atakuje d4.
+gustav: Skoczek wchodzi do gry i od razu atakuje D cztery.
+
+[gustav-kff029ed2]
+zeigt: Skoczek broni d4 i jednocześnie atakuje e5.
+gustav: Skoczek broni D cztery i jednocześnie atakuje E pięć.
+
+[gustav-k129e708f]
+zeigt: Goniec wchodzi do gry i atakuje c4.
+gustav: Goniec wchodzi do gry i atakuje C cztery.
+
+[gustav-k111415ee]
+zeigt: Skoczek wchodzi do gry i pilnuje e4.
+gustav: Skoczek wchodzi do gry i pilnuje E cztery.
+
+[gustav-ke9495a42]
+zeigt: Pion f kontroluje e4 i robi miejsce do gry na skrzydle królewskim.
+gustav: Pion f kontroluje E cztery i robi miejsce do gry na skrzydle królewskim.
+
+[gustav-k553b2cec]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g7.
+gustav: Ten goniec też pójdzie na długą przekątną, na G siedem.
+
+[gustav-kd70555a3]
+gustav: Ten goniec też stoi teraz na długiej przekątnej i celuje w centrum.
+
+[gustav-kb85b62df]
+zeigt: Czarne przygotowują posunięcie na e5.
+gustav: Czarne przygotowują posunięcie na E pięć.
+
+[gustav-k3c251b15]
+zeigt: Stąd skoczek trzyma d5 pod kontrolą.
+gustav: Stąd skoczek trzyma D pięć pod kontrolą.
+
+[gustav-ka1edb702]
+zeigt: Hetman pomaga w posunięciu na e5 i może przejść na skrzydło królewskie.
+gustav: Hetman pomaga w posunięciu na E pięć i może przejść na skrzydło królewskie.
+
+[gustav-kcce79cc2]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na e5.
+gustav: Skoczek wchodzi do gry i później pomoże w posunięciu na E pięć.
+
+[gustav-kd4ac81df]
+gustav: Tu też goniec robi miejsce na roszadę.
+
+[gustav-k46965bf8]
+zeigt: Pion pilnuje d5 i otwiera hetmanowi drogę na c7.
+gustav: Pion pilnuje D pięć i otwiera hetmanowi drogę na C siedem.
+
+[gustav-kfb9bc571]
+zeigt: Pion atakuje skoczka na c6.
+gustav: Pion atakuje skoczka na C sześć.
+
+[gustav-k19417157]
+zeigt: Skoczek zwiększa nacisk na e4.
+gustav: Skoczek zwiększa nacisk na E cztery.
+
+[gustav-k8247c403]
+zeigt: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem c5.
+gustav: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem C pięć.
+
+[gustav-ke8e5e9c2]
+gustav: Czarne zamykają centrum i zapewniają sobie tam miejsce.
+
+[gustav-ka1046b48]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f1.
+gustav: Pion wspiera D pięć i otwiera drogę gońcowi na F jeden.
+
+[gustav-k9fbbd283]
+gustav: Czarne poświęcają piona za szybkie groźby. Przy dokładnej grze białe stoją lepiej.
+
+[gustav-k42ae6cb1]
+zeigt: Hetman jeszcze raz atakuje e5.
+gustav: Hetman jeszcze raz atakuje E pięć.
+
+[gustav-k5912e395]
+zeigt: Hetman broni e5 z centrum.
+gustav: Hetman broni E pięć z centrum.
+
+[gustav-k82c9b5c9]
+gustav: Czarne ostatecznie oddają piona i otwierają linie dla swoich figur.
+
+[gustav-k39fe5433]
+zeigt: Skoczek odbija i atakuje hetmana na d5.
+gustav: Skoczek odbija i atakuje hetmana na D pięć.
+
+[gustav-k0f766f28]
+gustav: Białe najpierw wyprowadzają skoczka, a z pionami jeszcze czekają.
+
+[gustav-k1f6f5590]
+gustav: Czarne też czekają i wyprowadzają skoczka.
+
+[gustav-k52e80fc9]
+zeigt: Białe przygotowują posunięcie na e4.
+gustav: Białe przygotowują posunięcie na E cztery.
+
+[gustav-kcf2cf2f6]
+gustav: Białe zajmują teraz centrum, gdy król jest już bezpieczny.
+
+[gustav-k0b502b3b]
+gustav: Czarne odpowiadają w centrum dokładnie tak samo.
+
+[gustav-k5f3933a8]
+gustav: Czarne zajmują miejsce w centrum.
+
+[gustav-k32386c8a]
+zeigt: Pion wspiera d5.
+gustav: Pion wspiera D pięć.
+
+[gustav-k1bde0d6a]
+zeigt: Ten goniec też pójdzie na długą przekątną, na b2.
+gustav: Ten goniec też pójdzie na długą przekątną, na B dwa.
+
+[gustav-k37a2f527]
+gustav: Czarne zyskują przestrzeń na skrzydle hetmańskim.
+
+[gustav-k7fab62e9]
+zeigt: Skoczek wchodzi do gry i pilnuje d4.
+gustav: Skoczek wchodzi do gry i pilnuje D cztery.
+
+[gustav-k51e08cbc]
+zeigt: Pion nie wpuszcza figur przeciwnika na d4.
+gustav: Pion nie wpuszcza figur przeciwnika na D cztery.
+
+[gustav-kafdaad2c]
+gustav: Czarne ustawiają w centrum dwa piony obok siebie.
+
+[gustav-ke1f99658]
+zeigt: Białe kontrują w centrum i atakują d5.
+gustav: Białe kontrują w centrum i atakują D pięć.
+
+[gustav-kae63e9be]
+zeigt: Pion kontroluje d4, ale nie zajmuje od razu centrum.
+gustav: Pion kontroluje D cztery, ale nie zajmuje od razu centrum.
+
+[gustav-k8c0bda07]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d5.
+gustav: Odpowiedź jest lustrzana: ten pion kontroluje D pięć.
+
+[gustav-k12362fee]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d5.
+gustav: Ten skoczek też ma na oku centrum, zwłaszcza D pięć.
+
+[gustav-kf746dced]
+gustav: Białe otwierają centrum, gdy tylko król jest bezpieczny.
+
+[gustav-k4b4a0723]
+gustav: Czarne wymieniają piona c na piona z centrum.
+
+[gustav-k3b3d075d]
+gustav: Białe zajmują miejsce w centrum.
+
+[gustav-k5d719ff5]
+zeigt: Pion kontroluje d5, ale nie zajmuje od razu centrum.
+gustav: Pion kontroluje D pięć, ale nie zajmuje od razu centrum.
+
+[gustav-kd51fd9d3]
+zeigt: Skoczek idzie na e2, aby pion f mógł się ruszać.
+gustav: Skoczek idzie na E dwa, aby pion f mógł się ruszać.
+
+[gustav-k66ae0074]
+zeigt: Skoczek wchodzi do gry i przygotowuje d5.
+gustav: Skoczek wchodzi do gry i przygotowuje D pięć.
+
+[gustav-k863c1756]
+gustav: Białe wymieniają piona c na piona z centrum.
+
+[gustav-k2ea11890]
+zeigt: Goniec atakuje skoczka na d5.
+gustav: Goniec atakuje skoczka na D pięć.
+
+[gustav-keea28c19]
+zeigt: Pion zwalnia drogę gońcowi na c1.
+gustav: Pion zwalnia drogę gońcowi na C jeden.
+
+[gustav-k6a0965ea]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d4.
+gustav: Odpowiedź jest lustrzana: ten pion kontroluje D cztery.
+
+[gustav-k743908cb]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d4.
+gustav: Ten skoczek też ma na oku centrum, zwłaszcza D cztery.
+
+[gustav-k334d95e8]
+zeigt: Stąd skoczek trzyma d4 pod kontrolą.
+gustav: Stąd skoczek trzyma D cztery pod kontrolą.
+
+[gustav-k69ad1f6f]
+gustav: Teraz wszystkie cztery skoczki stoją na swoich naturalnych polach.
+
+[gustav-k80ee5575]
+zeigt: Ten pion też robi miejsce gońcowi, temu na c8.
+gustav: Ten pion też robi miejsce gońcowi, temu na C osiem.
+
+[gustav-kd207cc0c]
+zeigt: Białe przygotowują posunięcie na b4.
+gustav: Białe przygotowują posunięcie na B cztery.
+
+[gustav-k63122a7e]
+zeigt: Wieża pomaga w posunięciu na b4.
+gustav: Wieża pomaga w posunięciu na B cztery.
+
+[gustav-k11d84aa4]
+zeigt: Ta wieża też pomaga, tutaj w posunięciu na b5.
+gustav: Ta wieża też pomaga, tutaj w posunięciu na B pięć.
+
+[gustav-k2853ae37]
+zeigt: Tak samo ten pion nie wpuszcza figur na d5.
+gustav: Tak samo ten pion nie wpuszcza figur na D pięć.
+
+[gustav-kd3b65441]
+zeigt: Skoczek idzie na e2 i nie zasłania gońca na g2.
+gustav: Skoczek idzie na E dwa i nie zasłania gońca na G dwa.
+
+[gustav-k18696576]
+zeigt: Ten skoczek też idzie na e7, aby nie zasłaniać gońca na g7.
+gustav: Ten skoczek też idzie na E siedem, aby nie zasłaniać gońca na G siedem.
+
+[gustav-k3bb9ffa7]
+zeigt: Pion otwiera gońca na f1, który teraz broni c4.
+gustav: Pion otwiera gońca na F jeden, który teraz broni C cztery.
+
+[gustav-k031acbdd]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f8.
+gustav: Pion wspiera D pięć i otwiera drogę gońcowi na F osiem.
+
+[gustav-kc867b491]
+zeigt: Goniec dostaje miejsce na b2. Stamtąd celuje przez całą szachownicę.
+gustav: Goniec dostaje miejsce na B dwa. Stamtąd celuje przez całą szachownicę.
+
+[gustav-k84503618]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e4.
+gustav: Ten skoczek też ma na oku centrum, zwłaszcza E cztery.
+
+[gustav-k3516d2f0]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na g2.
+gustav: Białe zaczynają spokojnie. Goniec dostaje miejsce na G dwa.
+
+[gustav-kb7df567a]
+zeigt: Pion hamuje posunięcie na e4.
+gustav: Pion hamuje posunięcie na E cztery.
+
+[gustav-k582d0403]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na b2.
+gustav: Białe zaczynają spokojnie. Goniec dostaje miejsce na B dwa.
+
+[gustav-kef8ecfb0]
+zeigt: Goniec z daleka atakuje e5.
+gustav: Goniec z daleka atakuje E pięć.
+
+[gustav-k2dbd666e]
+zeigt: Pion zwalnia drogę gońcowi na f1.
+gustav: Pion zwalnia drogę gońcowi na F jeden.
+
+[gustav-k17ad055d]
+zeigt: Goniec broni e5 i robi miejsce na roszadę.
+gustav: Goniec broni E pięć i robi miejsce na roszadę.
+
+[gustav-kf376e943]
+gustav: Szach zmusza białe do ruchu pionem przed własnym królem.
+
+[gustav-k29914e5e]
+gustav: Pion zasłania króla i atakuje hetmana.
+
+[gustav-ke75fa7ee]
+zeigt: Hetman wraca i broni e5.
+gustav: Hetman wraca i broni E pięć.
+
+[gustav-kc536f6bb]
+zeigt: Goniec bierze e5 na cel.
+gustav: Goniec bierze E pięć na cel.
+
+[gustav-k742e7d23]
+zeigt: Pion f kontroluje e5 i robi miejsce do gry na skrzydle królewskim.
+gustav: Pion f kontroluje E pięć i robi miejsce do gry na skrzydle królewskim.
+
+[gustav-k87fe40c1]
+gustav: Czarne poświęcają piona, aby szybko zaatakować.
+
+[gustav-kb6032540]
+zeigt: Czarne atakują e5 i chcą otworzyć linie dla gońców.
+gustav: Czarne atakują E pięć i chcą otworzyć linie dla gońców.
+
+[gustav-k1c7da433]
+gustav: Goniec odbija i celuje w skrzydło królewskie białych.
+
+[gustav-k0a991904]
+zeigt: Czarne atakują i chcą przegonić skoczka z f3.
+gustav: Czarne atakują i chcą przegonić skoczka z F trzy.
+
+[gustav-k992fb2aa]
+zeigt: Białe najpierw wyprowadzają skoczka. Pilnuje on d5 i e4.
+gustav: Białe najpierw wyprowadzają skoczka. Pilnuje on D pięć i E cztery.
+
+[gustav-kcbd89db6]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c3.
+gustav: Pion zyskuje przestrzeń i atakuje skoczka na C trzy.
+
+[gustav-k774e4e60]
+zeigt: Skoczek ustępuje. Chce przejść przez g3 na skrzydło królewskie.
+gustav: Skoczek ustępuje. Chce przejść przez G trzy na skrzydło królewskie.
+
+[gustav-k89974d6c]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f8.
+gustav: Pion wspiera D cztery i otwiera drogę gońcowi na F osiem.
+
+[gustav-ka716e75a]
+zeigt: Skoczek zwalnia drogę gońcowi na f1.
+gustav: Skoczek zwalnia drogę gońcowi na F jeden.
+
+[gustav-ka7bac0f3]
+zeigt: Goniec wchodzi do gry i pilnuje c4.
+gustav: Goniec wchodzi do gry i pilnuje C cztery.
+
+[gustav-ke53fa3ee]
+zeigt: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają b2 dla gońca.
+gustav: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają B dwa dla gońca.
+
+[gustav-k072d52e5]
+zeigt: Czarne odpowiadają w centrum i atakują b4.
+gustav: Czarne odpowiadają w centrum i atakują B cztery.
+
+[gustav-k4beb5420]
+zeigt: Czarne wymieniają: goniec bije b4, a białe dostają w zamian e5.
+gustav: Czarne wymieniają: goniec bije B cztery, a białe dostają w zamian E pięć.
+
+[gustav-k82bcda71]
+gustav: Goniec bije piona z centrum. Taki liczy się bardziej niż pion z boku.
+
+[gustav-ka4241f47]
+gustav: Białe niespodziewanie ruszają na skrzydle królewskim. Osłabia to jednak własnego króla.
+
+[gustav-k8421180e]
+zeigt: Czarne odpowiadają w centrum i atakują g4.
+gustav: Czarne odpowiadają w centrum i atakują G cztery.
+
+[gustav-kf13d8753]
+zeigt: Ten pion też broni: wspiera g4.
+gustav: Ten pion też broni: wspiera G cztery.
+
+[gustav-k4c222921]
+zeigt: Skoczek broni d5 i nie blokuje piona f.
+gustav: Skoczek broni D pięć i nie blokuje piona f.
+
+[gustav-k242c679f]
+gustav: Obejrzyj ruchy po kolei. O każdym powiem ci, do czego służy.
+
+[gustav-kec6690d2]
+gustav: Teraz grasz ty. Pokażę figurę i jej pole.
+
+[gustav-k41f4d77c]
+gustav: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[gustav-ka6e29884]
+gustav: Tym razem bez błędów i podpowiedzi. Cały fragment zagrany poprawnie.
+
+[gustav-k601f9120]
+gustav: Udało się z podpowiedzią. Teraz spróbuj bez niej.
+
+[gustav-ka86efd07]
+gustav: Obejrzane. Teraz spróbuj samodzielnie.
+
+[gustav-k882ebac9]
+gustav: Ukończone z pomocą. To też postęp.
+
+[gustav-k5fc16560]
+gustav: Ukończone samodzielnie. Powtórzymy po przerwie.
+
+[gustav-kee807f9e]
+gustav: Ukończone z pomocą. Spróbuj ponownie zagrać ten fragment samodzielnie — twoje postępy zostają zachowane.
+
 [gustav-kec044cac]
 zeigt: Zobacz pierwszy ruch: stuknij › (następny ruch).
 gustav: Zobacz pierwszy ruch. Dotknij strzałki.
@@ -8440,20 +9485,17 @@ gustav: Pionek przeszedł.
 [gustav-k42cf5576]
 gustav: Za dużo ruchów.
 
-[gustav-keb46d2e4]
-gustav: Rozwiązane! Mocno.
+[gustav-kbd6fb00d]
+gustav: Świetnie! Już przy stawianiu brzmiało dobrze.
 
-[gustav-kc6729c52]
-gustav: To było rozwiązanie.
+[gustav-ka44296db]
+gustav: Udało się! Wytrwałość to też sztuka.
 
-[gustav-k88981e5a]
-gustav: Z podpowiedzią
+[gustav-ke5889123]
+gustav: Ładnie rozwiązane! I słuchać też umiesz.
 
-[gustav-k7ddc3e89]
-gustav: Po wskazaniu figury
-
-[gustav-kec1b329f]
-gustav: Samodzielna poprawka
+[gustav-kfd561f79]
+gustav: Nic wielkiego. Tak by to zabrzmiało.
 
 [gustav-k0a052e76]
 gustav: Wieża
@@ -9125,9 +10167,6 @@ gustav: Po ponownym sprawdzeniu: to wcale nie był błąd.
 [gustav-k4f3695a2]
 gustav: Partia omówiona
 
-[gustav-k41f4d77c]
-gustav: Udało się! Znasz następny ruch? Po prostu graj dalej.
-
 [gustav-k0233890f]
 gustav: Zbijasz piona.
 
@@ -9751,6 +10790,1051 @@ erna: Białe zachowują gońca i nacisk na F sześć.
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
 erna: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec C osiem wchodzi do gry przez B siedem i celuje w centrum. Później czarne często uwalniają się ruchem C pięć.
 
+[erna-k77a11fc6]
+erna: Białe zajmują centrum i otwierają drogę hetmanowi i gońcowi.
+
+[erna-k61fe097a]
+erna: Czarne odpowiadają w centrum i też otwierają hetmana i gońca.
+
+[erna-k70b95adc]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e5.
+erna: Skoczek wchodzi do gry i od razu atakuje E pięć.
+
+[erna-k06bacaeb]
+zeigt: Skoczek broni e5 i przy okazji wchodzi do gry.
+erna: Skoczek broni E pięć i przy okazji wchodzi do gry.
+
+[erna-kec9807f7]
+zeigt: Ten skoczek też pomaga: broni e4.
+erna: Ten skoczek też pomaga: broni E cztery.
+
+[erna-k9d18faea]
+erna: Teraz wyszły wszystkie cztery skoczki. Stąd nazwa debiutu.
+
+[erna-k55d8bbb2]
+zeigt: Goniec atakuje skoczka na c6, który broni e5.
+erna: Goniec atakuje skoczka na C sześć, który broni E pięć.
+
+[erna-kf8886b13]
+zeigt: Czarne robią to samo i atakują skoczka na c3, który broni e4.
+erna: Czarne robią to samo i atakują skoczka na C trzy, który broni E cztery.
+
+[erna-kef8ef741]
+erna: Król jest bezpieczny, a wieża zbliża się do centrum.
+
+[erna-k84faa797]
+erna: Ten król też jest już bezpieczny.
+
+[erna-kf2bdec6b]
+zeigt: Pion wspiera e4 i otwiera drogę gońcowi na c1.
+erna: Pion wspiera E cztery i otwiera drogę gońcowi na C jeden.
+
+[erna-k629b3720]
+zeigt: Ten pion wspiera e5 i robi miejsce gońcowi na c8.
+erna: Ten pion wspiera E pięć i robi miejsce gońcowi na C osiem.
+
+[erna-k5c0fc5f8]
+zeigt: Goniec wiąże skoczka na f6 z hetmanem.
+erna: Goniec wiąże skoczka na F sześć z hetmanem.
+
+[erna-ka9267eed]
+erna: Goniec bije skoczka. Po odbiciu białe mają zdwojone piony.
+
+[erna-k72e2232b]
+erna: Białe odbijają pionem. Linia b zwalnia się przy tym dla wieży.
+
+[erna-k03d988f9]
+zeigt: Hetman schodzi z drogi: skoczek chce iść przez d8 na e6 i stamtąd przegonić gońca.
+erna: Hetman schodzi z drogi: skoczek chce iść przez D osiem na E sześć i stamtąd przegonić gońca.
+
+[erna-kbed69a49]
+zeigt: Białe otwierają centrum i przy tym atakują e5.
+erna: Białe otwierają centrum i przy tym atakują E pięć.
+
+[erna-kaf3a83d2]
+zeigt: Czarne wymieniają w centrum, zamiast dalej bronić e5.
+erna: Czarne wymieniają w centrum, zamiast dalej bronić E pięć.
+
+[erna-k8fd1a9c2]
+erna: Skoczek odzyskuje piona i mocno stoi w centrum.
+
+[erna-k673c1210]
+zeigt: Skoczek bierze się za e4.
+erna: Skoczek bierze się za E cztery.
+
+[erna-kf6aceda4]
+erna: Białe wymieniają skoczki, aby pion e mógł od razu ruszyć naprzód.
+
+[erna-kf5e2a9ef]
+erna: Czarne odbijają pionem b i wzmacniają centrum.
+
+[erna-k31af04da]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na f6.
+erna: Pion zyskuje przestrzeń i atakuje skoczka na F sześć.
+
+[erna-k4f2981dc]
+zeigt: Hetman wiąże piona na e5 z królem. Nie wolno mu bić skoczka.
+erna: Hetman wiąże piona na E pięć z królem. Nie wolno mu bić skoczka.
+
+[erna-k2e828508]
+zeigt: Hetman usuwa związanie i broni e5. Teraz skoczek musi odejść.
+erna: Hetman usuwa związanie i broni E pięć. Teraz skoczek musi odejść.
+
+[erna-kdc94f25d]
+erna: Skoczek ustępuje i zostaje w centrum.
+
+[erna-kd4fdb309]
+zeigt: Pion atakuje skoczka na d5.
+erna: Pion atakuje skoczka na D pięć.
+
+[erna-k8140dfb8]
+zeigt: Goniec wiąże piona na c4: za nim stoi hetman.
+erna: Goniec wiąże piona na C cztery: za nim stoi hetman.
+
+[erna-kb6efb5d7]
+zeigt: Zamiast bronić e5, czarne same atakują e4.
+erna: Zamiast bronić E pięć, czarne same atakują E cztery.
+
+[erna-k28ed1209]
+zeigt: Pion na e5 nie jest broniony, więc białe go biją.
+erna: Pion na E pięć nie jest broniony, więc białe go biją.
+
+[erna-kd591d4f4]
+zeigt: Najpierw trzeba przegonić skoczka. Bicie od razu na e4 byłoby błędem.
+erna: Najpierw trzeba przegonić skoczka. Bicie od razu na E cztery byłoby błędem.
+
+[erna-kd40b5108]
+erna: Skoczek chroni się w bezpieczne miejsce.
+
+[erna-k3ce292e6]
+erna: Czarne odzyskują piona.
+
+[erna-k75975432]
+zeigt: Pion wchodzi do centrum i robi miejsce gońcowi na c1.
+erna: Pion wchodzi do centrum i robi miejsce gońcowi na C jeden.
+
+[erna-k2485038d]
+zeigt: Pion mocno wspiera skoczka na e4.
+erna: Pion mocno wspiera skoczka na E cztery.
+
+[erna-k5f7a58ca]
+zeigt: Goniec atakuje skoczka na e4 i robi miejsce na roszadę.
+erna: Goniec atakuje skoczka na E cztery i robi miejsce na roszadę.
+
+[erna-k5597fe63]
+zeigt: Skoczek bierze się za d4.
+erna: Skoczek bierze się za D cztery.
+
+[erna-kb37d5ae0]
+erna: Goniec wchodzi do gry i robi miejsce na roszadę.
+
+[erna-kde6452f1]
+zeigt: Białe atakują d5, oparcie skoczka na e4.
+erna: Białe atakują D pięć, oparcie skoczka na E cztery.
+
+[erna-kc6cdf68c]
+zeigt: Skoczek atakuje gońca, który naciska na e4.
+erna: Skoczek atakuje gońca, który naciska na E cztery.
+
+[erna-k768a6892]
+zeigt: Czarne bronią e5 pionem. To solidne, ale goniec na f8 ma za nim trochę ciasno.
+erna: Czarne bronią E pięć pionem. To solidne, ale goniec na F osiem ma za nim trochę ciasno.
+
+[erna-ke675b428]
+zeigt: Skoczek broni e4 i przy okazji wchodzi do gry.
+erna: Skoczek broni E cztery i przy okazji wchodzi do gry.
+
+[erna-k0a95f89a]
+zeigt: Ten skoczek też pomaga: broni e5.
+erna: Ten skoczek też pomaga: broni E pięć.
+
+[erna-kd8acf67f]
+zeigt: Goniec celuje w f7, najsłabszy punkt czarnych.
+erna: Goniec celuje w F siedem, najsłabszy punkt czarnych.
+
+[erna-kacc58fbf]
+zeigt: Białe oferują piona, aby odciągnąć e5 i otworzyć linię f.
+erna: Białe oferują piona, aby odciągnąć E pięć i otworzyć linię f.
+
+[erna-k86e4fc4a]
+erna: Czarne przyjmują ofertę i mają piona więcej.
+
+[erna-kaffdbef8]
+zeigt: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na h4.
+erna: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na H cztery.
+
+[erna-k6bf1bf27]
+zeigt: Czarne bronią zdobytego piona na f4.
+erna: Czarne bronią zdobytego piona na F cztery.
+
+[erna-kcd7b77cb]
+erna: Białe od razu atakują łańcuch pionów, zanim czarne go umocnią.
+
+[erna-k5bc9a651]
+zeigt: Pion atakuje skoczka na f3.
+erna: Pion atakuje skoczka na F trzy.
+
+[erna-kdce607f1]
+zeigt: Skoczek wskakuje do centrum i atakuje g4.
+erna: Skoczek wskakuje do centrum i atakuje G cztery.
+
+[erna-k0cf6b9ba]
+zeigt: Skoczek broni g4 i jednocześnie atakuje e4.
+erna: Skoczek broni G cztery i jednocześnie atakuje E cztery.
+
+[erna-k52bb6a39]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e4.
+erna: Skoczek wchodzi do gry i od razu atakuje E cztery.
+
+[erna-k02c21d12]
+zeigt: Pion atakuje e5 z boku.
+erna: Pion atakuje E pięć z boku.
+
+[erna-k71fc2e62]
+zeigt: Czarne odpowiadają w centrum i atakują e4.
+erna: Czarne odpowiadają w centrum i atakują E cztery.
+
+[erna-k50fc3f15]
+zeigt: Białe biją piona i atakują przy tym skoczka na f6.
+erna: Białe biją piona i atakują przy tym skoczka na F sześć.
+
+[erna-k85b0189f]
+zeigt: Czarne przygotowują posunięcie na d5. Goniec na c8 ma za pionem na razie ciasno.
+erna: Czarne przygotowują posunięcie na D pięć. Goniec na C osiem ma za pionem na razie ciasno.
+
+[erna-k438e13fb]
+erna: Białe ustawiają w centrum dwa piony obok siebie.
+
+[erna-k55a4852d]
+zeigt: Goniec wiąże skoczka na c3 z królem. W ten sposób e4 traci ochronę.
+erna: Goniec wiąże skoczka na C trzy z królem. W ten sposób E cztery traci ochronę.
+
+[erna-k897c6c60]
+erna: Pion idzie naprzód, zyskuje przestrzeń i ścieśnia czarne.
+
+[erna-kaa0ee3b9]
+zeigt: Czarne atakują d4, podstawę białego łańcucha pionów.
+erna: Czarne atakują D cztery, podstawę białego łańcucha pionów.
+
+[erna-kfe6572ae]
+erna: Białe pytają gońca: bić czy się cofnąć?
+
+[erna-k58577cb4]
+zeigt: Białe odbijają i w ten sposób wspierają d4.
+erna: Białe odbijają i w ten sposób wspierają D cztery.
+
+[erna-k35f53aa3]
+zeigt: Na f6 pion zbiłby skoczka. Dlatego idzie on na e7.
+erna: Na F sześć pion zbiłby skoczka. Dlatego idzie on na E siedem.
+
+[erna-k094ffbbc]
+zeigt: Hetman atakuje g7. Brakuje tam czarnego gońca do obrony.
+erna: Hetman atakuje G siedem. Brakuje tam czarnego gońca do obrony.
+
+[erna-k0d573fba]
+zeigt: Król chroni się i broni g7.
+erna: Król chroni się i broni G siedem.
+
+[erna-kc5ba9825]
+zeigt: Czarne przygotowują posunięcie na d5 i nie zamykają drogi gońcowi na c8.
+erna: Czarne przygotowują posunięcie na D pięć i nie zamykają drogi gońcowi na C osiem.
+
+[erna-kbfaf221f]
+erna: Czarne wymieniają w centrum i wywabiają skoczka do przodu.
+
+[erna-ka042d420]
+zeigt: Goniec wychodzi przed piony i atakuje skoczka na e4.
+erna: Goniec wychodzi przed piony i atakuje skoczka na E cztery.
+
+[erna-k0917f197]
+zeigt: Skoczek ustępuje i sam atakuje gońca na f5.
+erna: Skoczek ustępuje i sam atakuje gońca na F pięć.
+
+[erna-k783d647d]
+erna: Goniec ustępuje i zostaje na tej samej przekątnej.
+
+[erna-k3b2e1fb5]
+erna: Białe grożą, że następnym ruchem piona zamkną gońca.
+
+[erna-ke5afd4ce]
+zeigt: Pion tworzy gońcowi pole odwrotu na h7.
+erna: Pion tworzy gońcowi pole odwrotu na H siedem.
+
+[erna-k155b013c]
+zeigt: Skoczek wchodzi do gry i chce iść dalej na e5.
+erna: Skoczek wchodzi do gry i chce iść dalej na E pięć.
+
+[erna-k5f37a481]
+zeigt: Skoczek wchodzi do gry i pilnuje e5.
+erna: Skoczek wchodzi do gry i pilnuje E pięć.
+
+[erna-k69438bf0]
+zeigt: Pion zyskuje przestrzeń i atakuje gońca na g6.
+erna: Pion zyskuje przestrzeń i atakuje gońca na G sześć.
+
+[erna-kec46bf72]
+zeigt: W ten sposób silnemu gońcowi na h7 proponuje się wymianę.
+erna: W ten sposób silnemu gońcowi na H siedem proponuje się wymianę.
+
+[erna-k0760cd2b]
+erna: Czarne zgadzają się na wymianę.
+
+[erna-kfe23d2e0]
+erna: Hetman odbija i wchodzi do gry.
+
+[erna-k763889aa]
+erna: Czarne na razie oddają białym centrum i zaatakują je później.
+
+[erna-k393223f5]
+zeigt: Goniec dostaje miejsce na g7. Stamtąd celuje przez całą szachownicę.
+erna: Goniec dostaje miejsce na G siedem. Stamtąd celuje przez całą szachownicę.
+
+[erna-k4b02170a]
+zeigt: Goniec wspiera d4 i zwalnia drogę hetmanowi oraz długiej roszadzie.
+erna: Goniec wspiera D cztery i zwalnia drogę hetmanowi oraz długiej roszadzie.
+
+[erna-k56a97882]
+erna: Goniec zajmuje miejsce na długiej przekątnej. Wkrótce będzie można roszować.
+
+[erna-k733ed08b]
+zeigt: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na h6.
+erna: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na H sześć.
+
+[erna-kd28adc18]
+zeigt: Czarne przygotowują posunięcie na b5.
+erna: Czarne przygotowują posunięcie na B pięć.
+
+[erna-k9526cda0]
+zeigt: Pion wspiera e4 i nie wpuszcza skoczka na g4.
+erna: Pion wspiera E cztery i nie wpuszcza skoczka na G cztery.
+
+[erna-k507d63fb]
+zeigt: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z c3.
+erna: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z C trzy.
+
+[erna-k787681aa]
+zeigt: Goniec stoi na długiej przekątnej i celuje w d4.
+erna: Goniec stoi na długiej przekątnej i celuje w D cztery.
+
+[erna-k65bef0f9]
+zeigt: Pion hamuje posunięcie na e5.
+erna: Pion hamuje posunięcie na E pięć.
+
+[erna-ke5f4ddae]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na c5.
+erna: Skoczek wchodzi do gry i później pomoże w posunięciu na C pięć.
+
+[erna-kbab4a959]
+erna: Białe biją piona i wywabiają hetmana.
+
+[erna-k5788b0dd]
+erna: Czarne odzyskują piona. Za to hetman wcześnie stoi na otwartym polu.
+
+[erna-kf49baabb]
+zeigt: Skoczek wchodzi do gry i atakuje hetmana na d5.
+erna: Skoczek wchodzi do gry i atakuje hetmana na D pięć.
+
+[erna-k7208f799]
+erna: Hetman idzie na skraj. Tam nie tak łatwo go przegonić.
+
+[erna-ka9b6b3ea]
+zeigt: Skoczek wchodzi do gry i pilnuje d5.
+erna: Skoczek wchodzi do gry i pilnuje D pięć.
+
+[erna-kd06c0e47]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e5.
+erna: Ten skoczek też ma na oku centrum, zwłaszcza E pięć.
+
+[erna-k3202e684]
+erna: Goniec wychodzi, zanim pion e zamknie mu drogę.
+
+[erna-kf743a53f]
+zeigt: Skoczek atakuje e4 i wywabia białe piony do przodu.
+erna: Skoczek atakuje E cztery i wywabia białe piony do przodu.
+
+[erna-k49cdc4df]
+zeigt: Pion atakuje e5.
+erna: Pion atakuje E pięć.
+
+[erna-kcb9089e7]
+zeigt: Goniec wiąże skoczka na f3 z hetmanem.
+erna: Goniec wiąże skoczka na F trzy z hetmanem.
+
+[erna-kcfd9c024]
+erna: Goniec usuwa związanie i robi miejsce na roszadę.
+
+[erna-kb7eff84f]
+zeigt: Pion mocno wspiera skoczka na d5.
+erna: Pion mocno wspiera skoczka na D pięć.
+
+[erna-kb95e1a73]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na d5.
+erna: Pion zyskuje przestrzeń i atakuje skoczka na D pięć.
+
+[erna-kbda77e2e]
+zeigt: Skoczek ustępuje i atakuje c4.
+erna: Skoczek ustępuje i atakuje C cztery.
+
+[erna-k2c1431ec]
+erna: Czarne najpierw wyprowadzają skoczka i nie zdradzają jeszcze planu.
+
+[erna-k4a26cb48]
+zeigt: Goniec dostaje miejsce na b7. Stamtąd celuje przez całą szachownicę.
+erna: Goniec dostaje miejsce na B siedem. Stamtąd celuje przez całą szachownicę.
+
+[erna-k72291a22]
+zeigt: Goniec bierze e4 na cel.
+erna: Goniec bierze E cztery na cel.
+
+[erna-k8d110bc0]
+zeigt: Goniec broni e4 i robi miejsce na roszadę.
+erna: Goniec broni E cztery i robi miejsce na roszadę.
+
+[erna-kc76f0bc5]
+zeigt: Pion zwalnia drogę gońcowi na f8.
+erna: Pion zwalnia drogę gońcowi na F osiem.
+
+[erna-k569a270c]
+zeigt: Pion atakuje d4 z boku.
+erna: Pion atakuje D cztery z boku.
+
+[erna-ke37038b6]
+zeigt: Pion mocno wspiera d4. Gdy ktoś tam zbije, odbije pion.
+erna: Pion mocno wspiera D cztery. Gdy ktoś tam zbije, odbije pion.
+
+[erna-kda7b62dc]
+erna: Białe zajmują centrum. Tego piona od razu broni hetman.
+
+[erna-kde2cfe11]
+zeigt: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać e4.
+erna: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać E cztery.
+
+[erna-k5bcf1703]
+zeigt: Białe zyskują przestrzeń i biorą d5 pod kontrolę.
+erna: Białe zyskują przestrzeń i biorą D pięć pod kontrolę.
+
+[erna-k5f81e894]
+zeigt: Skoczek wchodzi do gry i przygotowuje e4.
+erna: Skoczek wchodzi do gry i przygotowuje E cztery.
+
+[erna-k9ec71382]
+zeigt: Goniec wiąże skoczka na c3 z królem. Dlatego pion jeszcze nie pójdzie na e4.
+erna: Goniec wiąże skoczka na C trzy z królem. Dlatego pion jeszcze nie pójdzie na E cztery.
+
+[erna-k6e06970e]
+zeigt: Hetman broni c3. Po wymianie odbije tam sam, bez zdwojonych pionów.
+erna: Hetman broni C trzy. Po wymianie odbije tam sam, bez zdwojonych pionów.
+
+[erna-k72245940]
+erna: Goniec bije skoczka, zanim sam zostanie przepędzony.
+
+[erna-kebc83880]
+erna: Hetman odbija. Białe mają teraz dwa gońce przeciw gońcowi i skoczkowi.
+
+[erna-k779033d8]
+zeigt: Czarne odpowiadają w centrum i atakują c4.
+erna: Czarne odpowiadają w centrum i atakują C cztery.
+
+[erna-kfef8c27f]
+erna: Czarne biją piona i wywabiają hetmana do przodu.
+
+[erna-k00588142]
+erna: Hetman odzyskuje piona.
+
+[erna-k6a49995f]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g2.
+erna: Ten goniec też pójdzie na długą przekątną, na G dwa.
+
+[erna-k3c0a9606]
+zeigt: Goniec atakuje c4 i przeszkadza białym w ustawieniu figur.
+erna: Goniec atakuje C cztery i przeszkadza białym w ustawieniu figur.
+
+[erna-k927aab70]
+zeigt: Pion wspiera c4.
+erna: Pion wspiera C cztery.
+
+[erna-k35301e92]
+erna: Szach ściąga białego gońca na gorsze pole.
+
+[erna-k7311a9a0]
+erna: Goniec zasłania króla i proponuje wymianę.
+
+[erna-k6b178861]
+zeigt: Goniec się cofa. Biały goniec na d2 przeszkadza teraz własnym figurom.
+erna: Goniec się cofa. Biały goniec na D dwa przeszkadza teraz własnym figurom.
+
+[erna-kf96fd026]
+zeigt: Czarne przygotowują posunięcie na d5.
+erna: Czarne przygotowują posunięcie na D pięć.
+
+[erna-k7e91c631]
+zeigt: Goniec znajduje lepsze pole i zwalnia d2 dla skoczka.
+erna: Goniec znajduje lepsze pole i zwalnia D dwa dla skoczka.
+
+[erna-k0492b3ee]
+zeigt: Goniec dostaje miejsce na g2. Stamtąd celuje przez całą szachownicę.
+erna: Goniec dostaje miejsce na G dwa. Stamtąd celuje przez całą szachownicę.
+
+[erna-k23444e90]
+zeigt: Goniec bierze d5 na cel.
+erna: Goniec bierze D pięć na cel.
+
+[erna-k5d08c9c0]
+erna: Czarne biją piona, ale otwierają przy tym przekątną białemu gońcowi.
+
+[erna-k1f418118]
+zeigt: Hetman atakuje c4 i chce odzyskać piona.
+erna: Hetman atakuje C cztery i chce odzyskać piona.
+
+[erna-k8ef1a5b3]
+zeigt: Pion zyskuje przestrzeń i atakuje hetmana na c4.
+erna: Pion zyskuje przestrzeń i atakuje hetmana na C cztery.
+
+[erna-kc0a0c2aa]
+erna: Hetman ustępuje i zostaje na linii c.
+
+[erna-k2ac20cfa]
+erna: Goniec staje naprzeciw białego gońca na długiej przekątnej.
+
+[erna-k7c2501c2]
+erna: Białe budują szerokie centrum pionowe.
+
+[erna-kc1843fd5]
+zeigt: Skoczek broni d4 i przy okazji wchodzi do gry.
+erna: Skoczek broni D cztery i przy okazji wchodzi do gry.
+
+[erna-k4094127d]
+zeigt: Czarne odpowiadają w centrum i atakują d4.
+erna: Czarne odpowiadają w centrum i atakują D cztery.
+
+[erna-kd8fa569a]
+zeigt: Skoczek zwiększa nacisk na d4.
+erna: Skoczek zwiększa nacisk na D cztery.
+
+[erna-k339b56c5]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c6.
+erna: Pion zyskuje przestrzeń i atakuje skoczka na C sześć.
+
+[erna-kc013d6ff]
+erna: Skoczek ustępuje i idzie na skrzydło królewskie. Tam czarne chcą atakować.
+
+[erna-k9e790e88]
+erna: Białe wymieniają i ściągają skoczka do centrum.
+
+[erna-k7d388fd4]
+erna: Skoczek idzie na wymianę, zamiast się cofać.
+
+[erna-kbf5547af]
+zeigt: Z e2 skoczek broni d4. Gdy goniec przyjdzie na g4, przegoni go pion f.
+erna: Z E dwa skoczek broni D cztery. Gdy goniec przyjdzie na G cztery, przegoni go pion f.
+
+[erna-k2efdb6e3]
+zeigt: Goniec jeszcze mocniej wspiera d4.
+erna: Goniec jeszcze mocniej wspiera D cztery.
+
+[erna-ke8f124c2]
+erna: Pion przechodzi obok i ścieśnia czarne.
+
+[erna-k6bc33823]
+zeigt: Pion atakuje d5 z boku.
+erna: Pion atakuje D pięć z boku.
+
+[erna-k16dae272]
+zeigt: Skoczek broni d5 i przy okazji wchodzi do gry.
+erna: Skoczek broni D pięć i przy okazji wchodzi do gry.
+
+[erna-kd4306278]
+erna: Czarne wymieniają i otwierają linię e.
+
+[erna-kb4d5762a]
+erna: Pion odbija i utrzymuje przewagę przestrzeni.
+
+[erna-kc184c171]
+zeigt: Skoczek wchodzi do gry i przygotowuje e5.
+erna: Skoczek wchodzi do gry i przygotowuje E pięć.
+
+[erna-k11f9b168]
+zeigt: Wieża idzie na linię e i atakuje e4.
+erna: Wieża idzie na linię e i atakuje E cztery.
+
+[erna-k3f8604e6]
+erna: Czarne poświęcają piona, aby otworzyć linie na skrzydle hetmańskim.
+
+[erna-keb7c964f]
+erna: Białe przyjmują ofertę i mają piona więcej.
+
+[erna-kd7fff711]
+erna: Czarne od razu proponują kolejną wymianę, aby otworzyć linię a.
+
+[erna-k5bd6efd5]
+erna: Białe biją też drugiego piona.
+
+[erna-k9c7d331a]
+erna: Goniec odzyskuje jednego piona i staje na długiej przekątnej.
+
+[erna-kc8f87990]
+erna: Pion zajmuje centrum, choć teraz dojdzie do wymiany gońców.
+
+[erna-ka1c21805]
+erna: Po wymianie biały król musi odbić i nie może już roszować.
+
+[erna-k85099999]
+zeigt: Król odbija i później schroni się przez g2.
+erna: Król odbija i później schroni się przez G dwa.
+
+[erna-k599dd34f]
+zeigt: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze e4.
+erna: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze E cztery.
+
+[erna-kdde7a333]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f1.
+erna: Pion wspiera D cztery i otwiera drogę gońcowi na F jeden.
+
+[erna-k57da996c]
+zeigt: Ten pion wspiera d5 i robi miejsce gońcowi na f8.
+erna: Ten pion wspiera D pięć i robi miejsce gońcowi na F osiem.
+
+[erna-ka8dbdbbe]
+zeigt: Ten skoczek wspiera posunięcie na e4.
+erna: Ten skoczek wspiera posunięcie na E cztery.
+
+[erna-k9576199b]
+zeigt: W ten sposób silnemu gońcowi na f4 proponuje się wymianę.
+erna: W ten sposób silnemu gońcowi na F cztery proponuje się wymianę.
+
+[erna-k527d6a48]
+erna: Goniec ustępuje. Jeśli czarne go zbiją, białym otworzy się linia h.
+
+[erna-kc1a4345b]
+zeigt: Goniec celuje w h7, tuż obok czarnego króla.
+erna: Goniec celuje w H siedem, tuż obok czarnego króla.
+
+[erna-k4b2d06f3]
+zeigt: Goniec atakuje skoczka na f6, zanim czarne zdążą się ustawić.
+erna: Goniec atakuje skoczka na F sześć, zanim czarne zdążą się ustawić.
+
+[erna-kf3a9f198]
+zeigt: Skoczek ustępuje i sam atakuje gońca na g5.
+erna: Skoczek ustępuje i sam atakuje gońca na G pięć.
+
+[erna-k3b7e9751]
+erna: Goniec ustępuje i pozostaje aktywny.
+
+[erna-kc2bba18f]
+zeigt: Pion atakuje skoczka na e4.
+erna: Pion atakuje skoczka na E cztery.
+
+[erna-k088a69fc]
+erna: Szach daje czarnym czas na uratowanie skoczka.
+
+[erna-k0115fe0a]
+zeigt: Pion zasłania króla i wspiera d4.
+erna: Pion zasłania króla i wspiera D cztery.
+
+[erna-k3c683a7a]
+zeigt: Pion wspiera d5 i nie zamyka drogi gońcowi na c8.
+erna: Pion wspiera D pięć i nie zamyka drogi gońcowi na C osiem.
+
+[erna-kbafc65f7]
+zeigt: Skoczek zwiększa nacisk na d5.
+erna: Skoczek zwiększa nacisk na D pięć.
+
+[erna-ka91b85a6]
+zeigt: Czarne biją piona i chcą go utrzymać ruchem b5.
+erna: Czarne biją piona i chcą go utrzymać ruchem B pięć.
+
+[erna-ka742781a]
+zeigt: Pion nie pozwala czarnym obronić piona na c4 ruchem b5.
+erna: Pion nie pozwala czarnym obronić piona na C cztery ruchem B pięć.
+
+[erna-k683659c0]
+zeigt: Białe otwierają gońcowi drogę do piona na c4.
+erna: Białe otwierają gońcowi drogę do piona na C cztery.
+
+[erna-k86ccff02]
+erna: Goniec odzyskuje piona.
+
+[erna-k06d1db96]
+erna: Czarne biją piona, a w zamian oddają białym centrum.
+
+[erna-kc51e7370]
+erna: Zamiast bronić, czarne same oferują piona.
+
+[erna-k3674490a]
+erna: Pion idzie daleko naprzód i przeszkadza białym w rozwoju.
+
+[erna-ke2e6e8be]
+zeigt: Skoczek wchodzi do gry i od razu atakuje d4.
+erna: Skoczek wchodzi do gry i od razu atakuje D cztery.
+
+[erna-kfd5adba0]
+zeigt: Skoczek broni d4 i jednocześnie atakuje e5.
+erna: Skoczek broni D cztery i jednocześnie atakuje E pięć.
+
+[erna-kbbb4b585]
+zeigt: Goniec wchodzi do gry i atakuje c4.
+erna: Goniec wchodzi do gry i atakuje C cztery.
+
+[erna-k3d353064]
+zeigt: Skoczek wchodzi do gry i pilnuje e4.
+erna: Skoczek wchodzi do gry i pilnuje E cztery.
+
+[erna-k584c9758]
+zeigt: Pion f kontroluje e4 i robi miejsce do gry na skrzydle królewskim.
+erna: Pion f kontroluje E cztery i robi miejsce do gry na skrzydle królewskim.
+
+[erna-ke8511b7e]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g7.
+erna: Ten goniec też pójdzie na długą przekątną, na G siedem.
+
+[erna-k00aab16d]
+erna: Ten goniec też stoi teraz na długiej przekątnej i celuje w centrum.
+
+[erna-kaddc2ead]
+zeigt: Czarne przygotowują posunięcie na e5.
+erna: Czarne przygotowują posunięcie na E pięć.
+
+[erna-k2d01e1cb]
+zeigt: Stąd skoczek trzyma d5 pod kontrolą.
+erna: Stąd skoczek trzyma D pięć pod kontrolą.
+
+[erna-k3e812884]
+zeigt: Hetman pomaga w posunięciu na e5 i może przejść na skrzydło królewskie.
+erna: Hetman pomaga w posunięciu na E pięć i może przejść na skrzydło królewskie.
+
+[erna-k9f0fb740]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na e5.
+erna: Skoczek wchodzi do gry i później pomoże w posunięciu na E pięć.
+
+[erna-kd828b585]
+erna: Tu też goniec robi miejsce na roszadę.
+
+[erna-k38139ff6]
+zeigt: Pion pilnuje d5 i otwiera hetmanowi drogę na c7.
+erna: Pion pilnuje D pięć i otwiera hetmanowi drogę na C siedem.
+
+[erna-kb513707b]
+zeigt: Pion atakuje skoczka na c6.
+erna: Pion atakuje skoczka na C sześć.
+
+[erna-k4791a395]
+zeigt: Skoczek zwiększa nacisk na e4.
+erna: Skoczek zwiększa nacisk na E cztery.
+
+[erna-k5d405985]
+zeigt: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem c5.
+erna: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem C pięć.
+
+[erna-kb95c5ec8]
+erna: Czarne zamykają centrum i zapewniają sobie tam miejsce.
+
+[erna-k3e7371a2]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f1.
+erna: Pion wspiera D pięć i otwiera drogę gońcowi na F jeden.
+
+[erna-kf7553931]
+erna: Czarne poświęcają piona za szybkie groźby. Przy dokładnej grze białe stoją lepiej.
+
+[erna-k0d8b9f6b]
+zeigt: Hetman jeszcze raz atakuje e5.
+erna: Hetman jeszcze raz atakuje E pięć.
+
+[erna-k887c8413]
+zeigt: Hetman broni e5 z centrum.
+erna: Hetman broni E pięć z centrum.
+
+[erna-k0cae67b3]
+erna: Czarne ostatecznie oddają piona i otwierają linie dla swoich figur.
+
+[erna-kab147ecd]
+zeigt: Skoczek odbija i atakuje hetmana na d5.
+erna: Skoczek odbija i atakuje hetmana na D pięć.
+
+[erna-k42744c5a]
+erna: Białe najpierw wyprowadzają skoczka, a z pionami jeszcze czekają.
+
+[erna-k578c5226]
+erna: Czarne też czekają i wyprowadzają skoczka.
+
+[erna-k68b5099f]
+zeigt: Białe przygotowują posunięcie na e4.
+erna: Białe przygotowują posunięcie na E cztery.
+
+[erna-k6aad2c4c]
+erna: Białe zajmują teraz centrum, gdy król jest już bezpieczny.
+
+[erna-k2cb07ed1]
+erna: Czarne odpowiadają w centrum dokładnie tak samo.
+
+[erna-kb7a38f92]
+erna: Czarne zajmują miejsce w centrum.
+
+[erna-k392c6418]
+zeigt: Pion wspiera d5.
+erna: Pion wspiera D pięć.
+
+[erna-kcf07b614]
+zeigt: Ten goniec też pójdzie na długą przekątną, na b2.
+erna: Ten goniec też pójdzie na długą przekątną, na B dwa.
+
+[erna-k91ad5201]
+erna: Czarne zyskują przestrzeń na skrzydle hetmańskim.
+
+[erna-kcbb92807]
+zeigt: Skoczek wchodzi do gry i pilnuje d4.
+erna: Skoczek wchodzi do gry i pilnuje D cztery.
+
+[erna-ke2149986]
+zeigt: Pion nie wpuszcza figur przeciwnika na d4.
+erna: Pion nie wpuszcza figur przeciwnika na D cztery.
+
+[erna-k21b99556]
+erna: Czarne ustawiają w centrum dwa piony obok siebie.
+
+[erna-k75b2157a]
+zeigt: Białe kontrują w centrum i atakują d5.
+erna: Białe kontrują w centrum i atakują D pięć.
+
+[erna-k9c63a940]
+zeigt: Pion kontroluje d4, ale nie zajmuje od razu centrum.
+erna: Pion kontroluje D cztery, ale nie zajmuje od razu centrum.
+
+[erna-kbc394d69]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d5.
+erna: Odpowiedź jest lustrzana: ten pion kontroluje D pięć.
+
+[erna-kbc3b42c8]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d5.
+erna: Ten skoczek też ma na oku centrum, zwłaszcza D pięć.
+
+[erna-k1458f33f]
+erna: Białe otwierają centrum, gdy tylko król jest bezpieczny.
+
+[erna-kdeab5251]
+erna: Czarne wymieniają piona c na piona z centrum.
+
+[erna-k13b3a7df]
+erna: Białe zajmują miejsce w centrum.
+
+[erna-k5657be8f]
+zeigt: Pion kontroluje d5, ale nie zajmuje od razu centrum.
+erna: Pion kontroluje D pięć, ale nie zajmuje od razu centrum.
+
+[erna-k9eec4475]
+zeigt: Skoczek idzie na e2, aby pion f mógł się ruszać.
+erna: Skoczek idzie na E dwa, aby pion f mógł się ruszać.
+
+[erna-kcd40a09a]
+zeigt: Skoczek wchodzi do gry i przygotowuje d5.
+erna: Skoczek wchodzi do gry i przygotowuje D pięć.
+
+[erna-kb8a188b4]
+erna: Białe wymieniają piona c na piona z centrum.
+
+[erna-k717e9c42]
+zeigt: Goniec atakuje skoczka na d5.
+erna: Goniec atakuje skoczka na D pięć.
+
+[erna-k0e39c533]
+zeigt: Pion zwalnia drogę gońcowi na c1.
+erna: Pion zwalnia drogę gońcowi na C jeden.
+
+[erna-k9a36d94c]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d4.
+erna: Odpowiedź jest lustrzana: ten pion kontroluje D cztery.
+
+[erna-k1e3e1ba5]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d4.
+erna: Ten skoczek też ma na oku centrum, zwłaszcza D cztery.
+
+[erna-kc030744e]
+zeigt: Stąd skoczek trzyma d4 pod kontrolą.
+erna: Stąd skoczek trzyma D cztery pod kontrolą.
+
+[erna-kcee00dbd]
+erna: Teraz wszystkie cztery skoczki stoją na swoich naturalnych polach.
+
+[erna-ke0b07f0f]
+zeigt: Ten pion też robi miejsce gońcowi, temu na c8.
+erna: Ten pion też robi miejsce gońcowi, temu na C osiem.
+
+[erna-kec7a08be]
+zeigt: Białe przygotowują posunięcie na b4.
+erna: Białe przygotowują posunięcie na B cztery.
+
+[erna-kcda80e38]
+zeigt: Wieża pomaga w posunięciu na b4.
+erna: Wieża pomaga w posunięciu na B cztery.
+
+[erna-k45c730b6]
+zeigt: Ta wieża też pomaga, tutaj w posunięciu na b5.
+erna: Ta wieża też pomaga, tutaj w posunięciu na B pięć.
+
+[erna-kd83b224d]
+zeigt: Tak samo ten pion nie wpuszcza figur na d5.
+erna: Tak samo ten pion nie wpuszcza figur na D pięć.
+
+[erna-k5948021f]
+zeigt: Skoczek idzie na e2 i nie zasłania gońca na g2.
+erna: Skoczek idzie na E dwa i nie zasłania gońca na G dwa.
+
+[erna-k5d2f8a98]
+zeigt: Ten skoczek też idzie na e7, aby nie zasłaniać gońca na g7.
+erna: Ten skoczek też idzie na E siedem, aby nie zasłaniać gońca na G siedem.
+
+[erna-kb69a35f1]
+zeigt: Pion otwiera gońca na f1, który teraz broni c4.
+erna: Pion otwiera gońca na F jeden, który teraz broni C cztery.
+
+[erna-k40622ba7]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f8.
+erna: Pion wspiera D pięć i otwiera drogę gońcowi na F osiem.
+
+[erna-kdaf8b01f]
+zeigt: Goniec dostaje miejsce na b2. Stamtąd celuje przez całą szachownicę.
+erna: Goniec dostaje miejsce na B dwa. Stamtąd celuje przez całą szachownicę.
+
+[erna-kae699a2a]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e4.
+erna: Ten skoczek też ma na oku centrum, zwłaszcza E cztery.
+
+[erna-kcf5176d6]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na g2.
+erna: Białe zaczynają spokojnie. Goniec dostaje miejsce na G dwa.
+
+[erna-k83bce19c]
+zeigt: Pion hamuje posunięcie na e4.
+erna: Pion hamuje posunięcie na E cztery.
+
+[erna-k727bf921]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na b2.
+erna: Białe zaczynają spokojnie. Goniec dostaje miejsce na B dwa.
+
+[erna-k79d73c16]
+zeigt: Goniec z daleka atakuje e5.
+erna: Goniec z daleka atakuje E pięć.
+
+[erna-kc58051c0]
+zeigt: Pion zwalnia drogę gońcowi na f1.
+erna: Pion zwalnia drogę gońcowi na F jeden.
+
+[erna-ka81d2017]
+zeigt: Goniec broni e5 i robi miejsce na roszadę.
+erna: Goniec broni E pięć i robi miejsce na roszadę.
+
+[erna-k739c60ad]
+erna: Szach zmusza białe do ruchu pionem przed własnym królem.
+
+[erna-k69aa1a1c]
+erna: Pion zasłania króla i atakuje hetmana.
+
+[erna-kf4d9b390]
+zeigt: Hetman wraca i broni e5.
+erna: Hetman wraca i broni E pięć.
+
+[erna-k09317839]
+zeigt: Goniec bierze e5 na cel.
+erna: Goniec bierze E pięć na cel.
+
+[erna-kf2a86c61]
+zeigt: Pion f kontroluje e5 i robi miejsce do gry na skrzydle królewskim.
+erna: Pion f kontroluje E pięć i robi miejsce do gry na skrzydle królewskim.
+
+[erna-k2b046acf]
+erna: Czarne poświęcają piona, aby szybko zaatakować.
+
+[erna-k1c4ef416]
+zeigt: Czarne atakują e5 i chcą otworzyć linie dla gońców.
+erna: Czarne atakują E pięć i chcą otworzyć linie dla gońców.
+
+[erna-kd6d73275]
+erna: Goniec odbija i celuje w skrzydło królewskie białych.
+
+[erna-k4f7bf802]
+zeigt: Czarne atakują i chcą przegonić skoczka z f3.
+erna: Czarne atakują i chcą przegonić skoczka z F trzy.
+
+[erna-kf99a9f20]
+zeigt: Białe najpierw wyprowadzają skoczka. Pilnuje on d5 i e4.
+erna: Białe najpierw wyprowadzają skoczka. Pilnuje on D pięć i E cztery.
+
+[erna-kb1a2d8e4]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c3.
+erna: Pion zyskuje przestrzeń i atakuje skoczka na C trzy.
+
+[erna-kda14fd06]
+zeigt: Skoczek ustępuje. Chce przejść przez g3 na skrzydło królewskie.
+erna: Skoczek ustępuje. Chce przejść przez G trzy na skrzydło królewskie.
+
+[erna-kfbf91b8e]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f8.
+erna: Pion wspiera D cztery i otwiera drogę gońcowi na F osiem.
+
+[erna-kc9438dc8]
+zeigt: Skoczek zwalnia drogę gońcowi na f1.
+erna: Skoczek zwalnia drogę gońcowi na F jeden.
+
+[erna-ke0808531]
+zeigt: Goniec wchodzi do gry i pilnuje c4.
+erna: Goniec wchodzi do gry i pilnuje C cztery.
+
+[erna-kcb712ef0]
+zeigt: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają b2 dla gońca.
+erna: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają B dwa dla gońca.
+
+[erna-k6779068b]
+zeigt: Czarne odpowiadają w centrum i atakują b4.
+erna: Czarne odpowiadają w centrum i atakują B cztery.
+
+[erna-k049cf3e6]
+zeigt: Czarne wymieniają: goniec bije b4, a białe dostają w zamian e5.
+erna: Czarne wymieniają: goniec bije B cztery, a białe dostają w zamian E pięć.
+
+[erna-kb92fc98f]
+erna: Goniec bije piona z centrum. Taki liczy się bardziej niż pion z boku.
+
+[erna-kf9bd61e9]
+erna: Białe niespodziewanie ruszają na skrzydle królewskim. Osłabia to jednak własnego króla.
+
+[erna-k2c2d2d04]
+zeigt: Czarne odpowiadają w centrum i atakują g4.
+erna: Czarne odpowiadają w centrum i atakują G cztery.
+
+[erna-k5528eec5]
+zeigt: Ten pion też broni: wspiera g4.
+erna: Ten pion też broni: wspiera G cztery.
+
+[erna-ke668abff]
+zeigt: Skoczek broni d5 i nie blokuje piona f.
+erna: Skoczek broni D pięć i nie blokuje piona f.
+
+[erna-kff8f660d]
+erna: Obejrzyj ruchy po kolei. O każdym powiem ci, do czego służy.
+
+[erna-k1a594730]
+erna: Teraz grasz ty. Pokażę figurę i jej pole.
+
+[erna-k3a1dabf2]
+erna: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[erna-kd1fb6a8e]
+erna: Tym razem bez błędów i podpowiedzi. Cały fragment zagrany poprawnie.
+
+[erna-k949d4902]
+erna: Udało się z podpowiedzią. Teraz spróbuj bez niej.
+
+[erna-kdda8aa31]
+erna: Obejrzane. Teraz spróbuj samodzielnie.
+
+[erna-k54631a0b]
+erna: Ukończone z pomocą. To też postęp.
+
+[erna-k4bdbc14e]
+erna: Ukończone samodzielnie. Powtórzymy po przerwie.
+
+[erna-k8ff56aa0]
+erna: Ukończone z pomocą. Spróbuj ponownie zagrać ten fragment samodzielnie — twoje postępy zostają zachowane.
+
 [erna-kdadba366]
 zeigt: Zobacz pierwszy ruch: stuknij › (następny ruch).
 erna: Zobacz pierwszy ruch. Dotknij strzałki.
@@ -9895,20 +11979,17 @@ erna: Pionek przeszedł.
 [erna-kbe94ec68]
 erna: Za dużo ruchów.
 
-[erna-k44812182]
-erna: Rozwiązane! Mocno.
+[erna-kc7e32cd0]
+erna: Ślicznie, kochanie! Od razu trafione.
 
-[erna-k201fa56c]
-erna: To było rozwiązanie.
+[erna-k4ae798b0]
+erna: No widzisz, kochanie. Jeszcze jedno spojrzenie i jest.
 
-[erna-k58622bb0]
-erna: Z podpowiedzią
+[erna-ke1c9c0f0]
+erna: Z małą pomocą poszło cudownie.
 
-[erna-k75de8f9f]
-erna: Po wskazaniu figury
-
-[erna-k070181bd]
-erna: Samodzielna poprawka
+[erna-kb2efed9d]
+erna: Nic nie szkodzi, kochanie. Tak to szło.
 
 [erna-k744ded50]
 erna: Wieża
@@ -10580,9 +12661,6 @@ erna: Po ponownym sprawdzeniu: to wcale nie był błąd.
 [erna-k3d3f9ba4]
 erna: Partia omówiona
 
-[erna-k3a1dabf2]
-erna: Udało się! Znasz następny ruch? Po prostu graj dalej.
-
 [erna-ke8393d1d]
 erna: Zbijasz piona.
 
@@ -11206,6 +13284,1051 @@ theo: Białe zachowują gońca i nacisk na F sześć.
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
 theo: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec C osiem wchodzi do gry przez B siedem i celuje w centrum. Później czarne często uwalniają się ruchem C pięć.
 
+[theo-k3ada958c]
+theo: Białe zajmują centrum i otwierają drogę hetmanowi i gońcowi.
+
+[theo-k9f7a8a04]
+theo: Czarne odpowiadają w centrum i też otwierają hetmana i gońca.
+
+[theo-k4fb81162]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e5.
+theo: Skoczek wchodzi do gry i od razu atakuje E pięć.
+
+[theo-k63098295]
+zeigt: Skoczek broni e5 i przy okazji wchodzi do gry.
+theo: Skoczek broni E pięć i przy okazji wchodzi do gry.
+
+[theo-kc1f72355]
+zeigt: Ten skoczek też pomaga: broni e4.
+theo: Ten skoczek też pomaga: broni E cztery.
+
+[theo-k799a5b40]
+theo: Teraz wyszły wszystkie cztery skoczki. Stąd nazwa debiutu.
+
+[theo-kd3881b7c]
+zeigt: Goniec atakuje skoczka na c6, który broni e5.
+theo: Goniec atakuje skoczka na C sześć, który broni E pięć.
+
+[theo-k330f8485]
+zeigt: Czarne robią to samo i atakują skoczka na c3, który broni e4.
+theo: Czarne robią to samo i atakują skoczka na C trzy, który broni E cztery.
+
+[theo-kdf5fa253]
+theo: Król jest bezpieczny, a wieża zbliża się do centrum.
+
+[theo-k6e2c7131]
+theo: Ten król też jest już bezpieczny.
+
+[theo-k579e0981]
+zeigt: Pion wspiera e4 i otwiera drogę gońcowi na c1.
+theo: Pion wspiera E cztery i otwiera drogę gońcowi na C jeden.
+
+[theo-k6287396a]
+zeigt: Ten pion wspiera e5 i robi miejsce gońcowi na c8.
+theo: Ten pion wspiera E pięć i robi miejsce gońcowi na C osiem.
+
+[theo-k3de45646]
+zeigt: Goniec wiąże skoczka na f6 z hetmanem.
+theo: Goniec wiąże skoczka na F sześć z hetmanem.
+
+[theo-kcd01da13]
+theo: Goniec bije skoczka. Po odbiciu białe mają zdwojone piony.
+
+[theo-k53e65bd9]
+theo: Białe odbijają pionem. Linia b zwalnia się przy tym dla wieży.
+
+[theo-kf3b9c9e7]
+zeigt: Hetman schodzi z drogi: skoczek chce iść przez d8 na e6 i stamtąd przegonić gońca.
+theo: Hetman schodzi z drogi: skoczek chce iść przez D osiem na E sześć i stamtąd przegonić gońca.
+
+[theo-ke10d3c9f]
+zeigt: Białe otwierają centrum i przy tym atakują e5.
+theo: Białe otwierają centrum i przy tym atakują E pięć.
+
+[theo-ked1c01f8]
+zeigt: Czarne wymieniają w centrum, zamiast dalej bronić e5.
+theo: Czarne wymieniają w centrum, zamiast dalej bronić E pięć.
+
+[theo-k9e72b218]
+theo: Skoczek odzyskuje piona i mocno stoi w centrum.
+
+[theo-ka2a11082]
+zeigt: Skoczek bierze się za e4.
+theo: Skoczek bierze się za E cztery.
+
+[theo-k39ffdace]
+theo: Białe wymieniają skoczki, aby pion e mógł od razu ruszyć naprzód.
+
+[theo-k5abd7a29]
+theo: Czarne odbijają pionem b i wzmacniają centrum.
+
+[theo-ka132ab84]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na f6.
+theo: Pion zyskuje przestrzeń i atakuje skoczka na F sześć.
+
+[theo-ked106eba]
+zeigt: Hetman wiąże piona na e5 z królem. Nie wolno mu bić skoczka.
+theo: Hetman wiąże piona na E pięć z królem. Nie wolno mu bić skoczka.
+
+[theo-k86277b8a]
+zeigt: Hetman usuwa związanie i broni e5. Teraz skoczek musi odejść.
+theo: Hetman usuwa związanie i broni E pięć. Teraz skoczek musi odejść.
+
+[theo-k1ec34afb]
+theo: Skoczek ustępuje i zostaje w centrum.
+
+[theo-k454eb3af]
+zeigt: Pion atakuje skoczka na d5.
+theo: Pion atakuje skoczka na D pięć.
+
+[theo-kfe1fb7fe]
+zeigt: Goniec wiąże piona na c4: za nim stoi hetman.
+theo: Goniec wiąże piona na C cztery: za nim stoi hetman.
+
+[theo-k9aee198d]
+zeigt: Zamiast bronić e5, czarne same atakują e4.
+theo: Zamiast bronić E pięć, czarne same atakują E cztery.
+
+[theo-kd8427adf]
+zeigt: Pion na e5 nie jest broniony, więc białe go biją.
+theo: Pion na E pięć nie jest broniony, więc białe go biją.
+
+[theo-k78ffca66]
+zeigt: Najpierw trzeba przegonić skoczka. Bicie od razu na e4 byłoby błędem.
+theo: Najpierw trzeba przegonić skoczka. Bicie od razu na E cztery byłoby błędem.
+
+[theo-k73fb091a]
+theo: Skoczek chroni się w bezpieczne miejsce.
+
+[theo-k03eeb6e8]
+theo: Czarne odzyskują piona.
+
+[theo-kc3673334]
+zeigt: Pion wchodzi do centrum i robi miejsce gońcowi na c1.
+theo: Pion wchodzi do centrum i robi miejsce gońcowi na C jeden.
+
+[theo-kae48bfbf]
+zeigt: Pion mocno wspiera skoczka na e4.
+theo: Pion mocno wspiera skoczka na E cztery.
+
+[theo-ke856ef70]
+zeigt: Goniec atakuje skoczka na e4 i robi miejsce na roszadę.
+theo: Goniec atakuje skoczka na E cztery i robi miejsce na roszadę.
+
+[theo-kf2755f9d]
+zeigt: Skoczek bierze się za d4.
+theo: Skoczek bierze się za D cztery.
+
+[theo-k61f9e3ea]
+theo: Goniec wchodzi do gry i robi miejsce na roszadę.
+
+[theo-k4fbd5f8f]
+zeigt: Białe atakują d5, oparcie skoczka na e4.
+theo: Białe atakują D pięć, oparcie skoczka na E cztery.
+
+[theo-kebdfb63e]
+zeigt: Skoczek atakuje gońca, który naciska na e4.
+theo: Skoczek atakuje gońca, który naciska na E cztery.
+
+[theo-k9b0bc790]
+zeigt: Czarne bronią e5 pionem. To solidne, ale goniec na f8 ma za nim trochę ciasno.
+theo: Czarne bronią E pięć pionem. To solidne, ale goniec na F osiem ma za nim trochę ciasno.
+
+[theo-k5be10532]
+zeigt: Skoczek broni e4 i przy okazji wchodzi do gry.
+theo: Skoczek broni E cztery i przy okazji wchodzi do gry.
+
+[theo-k9ff4af38]
+zeigt: Ten skoczek też pomaga: broni e5.
+theo: Ten skoczek też pomaga: broni E pięć.
+
+[theo-k7b83789d]
+zeigt: Goniec celuje w f7, najsłabszy punkt czarnych.
+theo: Goniec celuje w F siedem, najsłabszy punkt czarnych.
+
+[theo-k39160d1d]
+zeigt: Białe oferują piona, aby odciągnąć e5 i otworzyć linię f.
+theo: Białe oferują piona, aby odciągnąć E pięć i otworzyć linię f.
+
+[theo-k4fba13fc]
+theo: Czarne przyjmują ofertę i mają piona więcej.
+
+[theo-k61a2213a]
+zeigt: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na h4.
+theo: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na H cztery.
+
+[theo-ke8f68015]
+zeigt: Czarne bronią zdobytego piona na f4.
+theo: Czarne bronią zdobytego piona na F cztery.
+
+[theo-k5a6a56d9]
+theo: Białe od razu atakują łańcuch pionów, zanim czarne go umocnią.
+
+[theo-k9f7010a7]
+zeigt: Pion atakuje skoczka na f3.
+theo: Pion atakuje skoczka na F trzy.
+
+[theo-ke204e69b]
+zeigt: Skoczek wskakuje do centrum i atakuje g4.
+theo: Skoczek wskakuje do centrum i atakuje G cztery.
+
+[theo-k7e0158c0]
+zeigt: Skoczek broni g4 i jednocześnie atakuje e4.
+theo: Skoczek broni G cztery i jednocześnie atakuje E cztery.
+
+[theo-kb1baea3f]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e4.
+theo: Skoczek wchodzi do gry i od razu atakuje E cztery.
+
+[theo-k31c82d4c]
+zeigt: Pion atakuje e5 z boku.
+theo: Pion atakuje E pięć z boku.
+
+[theo-k73f13b38]
+zeigt: Czarne odpowiadają w centrum i atakują e4.
+theo: Czarne odpowiadają w centrum i atakują E cztery.
+
+[theo-k6cb6c97b]
+zeigt: Białe biją piona i atakują przy tym skoczka na f6.
+theo: Białe biją piona i atakują przy tym skoczka na F sześć.
+
+[theo-k2c945db1]
+zeigt: Czarne przygotowują posunięcie na d5. Goniec na c8 ma za pionem na razie ciasno.
+theo: Czarne przygotowują posunięcie na D pięć. Goniec na C osiem ma za pionem na razie ciasno.
+
+[theo-kc81e10d9]
+theo: Białe ustawiają w centrum dwa piony obok siebie.
+
+[theo-k11c91e8f]
+zeigt: Goniec wiąże skoczka na c3 z królem. W ten sposób e4 traci ochronę.
+theo: Goniec wiąże skoczka na C trzy z królem. W ten sposób E cztery traci ochronę.
+
+[theo-kf71b560e]
+theo: Pion idzie naprzód, zyskuje przestrzeń i ścieśnia czarne.
+
+[theo-k01aa3fbb]
+zeigt: Czarne atakują d4, podstawę białego łańcucha pionów.
+theo: Czarne atakują D cztery, podstawę białego łańcucha pionów.
+
+[theo-k06f23ad0]
+theo: Białe pytają gońca: bić czy się cofnąć?
+
+[theo-k109162f6]
+zeigt: Białe odbijają i w ten sposób wspierają d4.
+theo: Białe odbijają i w ten sposób wspierają D cztery.
+
+[theo-ke1141931]
+zeigt: Na f6 pion zbiłby skoczka. Dlatego idzie on na e7.
+theo: Na F sześć pion zbiłby skoczka. Dlatego idzie on na E siedem.
+
+[theo-kee3a0692]
+zeigt: Hetman atakuje g7. Brakuje tam czarnego gońca do obrony.
+theo: Hetman atakuje G siedem. Brakuje tam czarnego gońca do obrony.
+
+[theo-k83a19580]
+zeigt: Król chroni się i broni g7.
+theo: Król chroni się i broni G siedem.
+
+[theo-ked5d3623]
+zeigt: Czarne przygotowują posunięcie na d5 i nie zamykają drogi gońcowi na c8.
+theo: Czarne przygotowują posunięcie na D pięć i nie zamykają drogi gońcowi na C osiem.
+
+[theo-k83f57cd1]
+theo: Czarne wymieniają w centrum i wywabiają skoczka do przodu.
+
+[theo-k2e019c42]
+zeigt: Goniec wychodzi przed piony i atakuje skoczka na e4.
+theo: Goniec wychodzi przed piony i atakuje skoczka na E cztery.
+
+[theo-k2c71b1e9]
+zeigt: Skoczek ustępuje i sam atakuje gońca na f5.
+theo: Skoczek ustępuje i sam atakuje gońca na F pięć.
+
+[theo-k6a2ba4ff]
+theo: Goniec ustępuje i zostaje na tej samej przekątnej.
+
+[theo-k3b47869f]
+theo: Białe grożą, że następnym ruchem piona zamkną gońca.
+
+[theo-kbb57b17c]
+zeigt: Pion tworzy gońcowi pole odwrotu na h7.
+theo: Pion tworzy gońcowi pole odwrotu na H siedem.
+
+[theo-keabce226]
+zeigt: Skoczek wchodzi do gry i chce iść dalej na e5.
+theo: Skoczek wchodzi do gry i chce iść dalej na E pięć.
+
+[theo-k5f88b503]
+zeigt: Skoczek wchodzi do gry i pilnuje e5.
+theo: Skoczek wchodzi do gry i pilnuje E pięć.
+
+[theo-ke26b875a]
+zeigt: Pion zyskuje przestrzeń i atakuje gońca na g6.
+theo: Pion zyskuje przestrzeń i atakuje gońca na G sześć.
+
+[theo-k7093b200]
+zeigt: W ten sposób silnemu gońcowi na h7 proponuje się wymianę.
+theo: W ten sposób silnemu gońcowi na H siedem proponuje się wymianę.
+
+[theo-kf54e2b01]
+theo: Czarne zgadzają się na wymianę.
+
+[theo-kec1f2bf6]
+theo: Hetman odbija i wchodzi do gry.
+
+[theo-k73e9f40c]
+theo: Czarne na razie oddają białym centrum i zaatakują je później.
+
+[theo-k90bd533f]
+zeigt: Goniec dostaje miejsce na g7. Stamtąd celuje przez całą szachownicę.
+theo: Goniec dostaje miejsce na G siedem. Stamtąd celuje przez całą szachownicę.
+
+[theo-k067d1468]
+zeigt: Goniec wspiera d4 i zwalnia drogę hetmanowi oraz długiej roszadzie.
+theo: Goniec wspiera D cztery i zwalnia drogę hetmanowi oraz długiej roszadzie.
+
+[theo-kf0147794]
+theo: Goniec zajmuje miejsce na długiej przekątnej. Wkrótce będzie można roszować.
+
+[theo-kc55c1745]
+zeigt: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na h6.
+theo: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na H sześć.
+
+[theo-k761d99b6]
+zeigt: Czarne przygotowują posunięcie na b5.
+theo: Czarne przygotowują posunięcie na B pięć.
+
+[theo-k1b199c26]
+zeigt: Pion wspiera e4 i nie wpuszcza skoczka na g4.
+theo: Pion wspiera E cztery i nie wpuszcza skoczka na G cztery.
+
+[theo-kf523f4b9]
+zeigt: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z c3.
+theo: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z C trzy.
+
+[theo-k5fea8960]
+zeigt: Goniec stoi na długiej przekątnej i celuje w d4.
+theo: Goniec stoi na długiej przekątnej i celuje w D cztery.
+
+[theo-k48f5cd1f]
+zeigt: Pion hamuje posunięcie na e5.
+theo: Pion hamuje posunięcie na E pięć.
+
+[theo-k87745224]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na c5.
+theo: Skoczek wchodzi do gry i później pomoże w posunięciu na C pięć.
+
+[theo-k2dcbd293]
+theo: Białe biją piona i wywabiają hetmana.
+
+[theo-kcd2eee77]
+theo: Czarne odzyskują piona. Za to hetman wcześnie stoi na otwartym polu.
+
+[theo-k85542f91]
+zeigt: Skoczek wchodzi do gry i atakuje hetmana na d5.
+theo: Skoczek wchodzi do gry i atakuje hetmana na D pięć.
+
+[theo-k9a5f478b]
+theo: Hetman idzie na skraj. Tam nie tak łatwo go przegonić.
+
+[theo-kaa1b4c24]
+zeigt: Skoczek wchodzi do gry i pilnuje d5.
+theo: Skoczek wchodzi do gry i pilnuje D pięć.
+
+[theo-ka8d379dd]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e5.
+theo: Ten skoczek też ma na oku centrum, zwłaszcza E pięć.
+
+[theo-kf1fe6592]
+theo: Goniec wychodzi, zanim pion e zamknie mu drogę.
+
+[theo-k24959ab1]
+zeigt: Skoczek atakuje e4 i wywabia białe piony do przodu.
+theo: Skoczek atakuje E cztery i wywabia białe piony do przodu.
+
+[theo-k4e7f37dd]
+zeigt: Pion atakuje e5.
+theo: Pion atakuje E pięć.
+
+[theo-k24e69f25]
+zeigt: Goniec wiąże skoczka na f3 z hetmanem.
+theo: Goniec wiąże skoczka na F trzy z hetmanem.
+
+[theo-kf51c4ac2]
+theo: Goniec usuwa związanie i robi miejsce na roszadę.
+
+[theo-k41c73c39]
+zeigt: Pion mocno wspiera skoczka na d5.
+theo: Pion mocno wspiera skoczka na D pięć.
+
+[theo-kfc4ab285]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na d5.
+theo: Pion zyskuje przestrzeń i atakuje skoczka na D pięć.
+
+[theo-k8103916c]
+zeigt: Skoczek ustępuje i atakuje c4.
+theo: Skoczek ustępuje i atakuje C cztery.
+
+[theo-k24e7dc52]
+theo: Czarne najpierw wyprowadzają skoczka i nie zdradzają jeszcze planu.
+
+[theo-ke0aaf43a]
+zeigt: Goniec dostaje miejsce na b7. Stamtąd celuje przez całą szachownicę.
+theo: Goniec dostaje miejsce na B siedem. Stamtąd celuje przez całą szachownicę.
+
+[theo-k945837ec]
+zeigt: Goniec bierze e4 na cel.
+theo: Goniec bierze E cztery na cel.
+
+[theo-k28b7faae]
+zeigt: Goniec broni e4 i robi miejsce na roszadę.
+theo: Goniec broni E cztery i robi miejsce na roszadę.
+
+[theo-k98cecd0b]
+zeigt: Pion zwalnia drogę gońcowi na f8.
+theo: Pion zwalnia drogę gońcowi na F osiem.
+
+[theo-k933d436e]
+zeigt: Pion atakuje d4 z boku.
+theo: Pion atakuje D cztery z boku.
+
+[theo-k43c6c66c]
+zeigt: Pion mocno wspiera d4. Gdy ktoś tam zbije, odbije pion.
+theo: Pion mocno wspiera D cztery. Gdy ktoś tam zbije, odbije pion.
+
+[theo-kd12c2552]
+theo: Białe zajmują centrum. Tego piona od razu broni hetman.
+
+[theo-k70dab5af]
+zeigt: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać e4.
+theo: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać E cztery.
+
+[theo-k76fb5d81]
+zeigt: Białe zyskują przestrzeń i biorą d5 pod kontrolę.
+theo: Białe zyskują przestrzeń i biorą D pięć pod kontrolę.
+
+[theo-kb55f76ce]
+zeigt: Skoczek wchodzi do gry i przygotowuje e4.
+theo: Skoczek wchodzi do gry i przygotowuje E cztery.
+
+[theo-k4812da0c]
+zeigt: Goniec wiąże skoczka na c3 z królem. Dlatego pion jeszcze nie pójdzie na e4.
+theo: Goniec wiąże skoczka na C trzy z królem. Dlatego pion jeszcze nie pójdzie na E cztery.
+
+[theo-k780112a0]
+zeigt: Hetman broni c3. Po wymianie odbije tam sam, bez zdwojonych pionów.
+theo: Hetman broni C trzy. Po wymianie odbije tam sam, bez zdwojonych pionów.
+
+[theo-kbb888292]
+theo: Goniec bije skoczka, zanim sam zostanie przepędzony.
+
+[theo-kb167156a]
+theo: Hetman odbija. Białe mają teraz dwa gońce przeciw gońcowi i skoczkowi.
+
+[theo-k6d200142]
+zeigt: Czarne odpowiadają w centrum i atakują c4.
+theo: Czarne odpowiadają w centrum i atakują C cztery.
+
+[theo-kd311f8e9]
+theo: Czarne biją piona i wywabiają hetmana do przodu.
+
+[theo-k6bb5803c]
+theo: Hetman odzyskuje piona.
+
+[theo-ka47b64e5]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g2.
+theo: Ten goniec też pójdzie na długą przekątną, na G dwa.
+
+[theo-kc2df5990]
+zeigt: Goniec atakuje c4 i przeszkadza białym w ustawieniu figur.
+theo: Goniec atakuje C cztery i przeszkadza białym w ustawieniu figur.
+
+[theo-k8682884e]
+zeigt: Pion wspiera c4.
+theo: Pion wspiera C cztery.
+
+[theo-k3642d168]
+theo: Szach ściąga białego gońca na gorsze pole.
+
+[theo-kbb644126]
+theo: Goniec zasłania króla i proponuje wymianę.
+
+[theo-k36538ec7]
+zeigt: Goniec się cofa. Biały goniec na d2 przeszkadza teraz własnym figurom.
+theo: Goniec się cofa. Biały goniec na D dwa przeszkadza teraz własnym figurom.
+
+[theo-k4f38a5a8]
+zeigt: Czarne przygotowują posunięcie na d5.
+theo: Czarne przygotowują posunięcie na D pięć.
+
+[theo-k58de01d7]
+zeigt: Goniec znajduje lepsze pole i zwalnia d2 dla skoczka.
+theo: Goniec znajduje lepsze pole i zwalnia D dwa dla skoczka.
+
+[theo-k4fbd8668]
+zeigt: Goniec dostaje miejsce na g2. Stamtąd celuje przez całą szachownicę.
+theo: Goniec dostaje miejsce na G dwa. Stamtąd celuje przez całą szachownicę.
+
+[theo-k7c6e5d0a]
+zeigt: Goniec bierze d5 na cel.
+theo: Goniec bierze D pięć na cel.
+
+[theo-kb1177522]
+theo: Czarne biją piona, ale otwierają przy tym przekątną białemu gońcowi.
+
+[theo-kaafe182e]
+zeigt: Hetman atakuje c4 i chce odzyskać piona.
+theo: Hetman atakuje C cztery i chce odzyskać piona.
+
+[theo-k02dfa57d]
+zeigt: Pion zyskuje przestrzeń i atakuje hetmana na c4.
+theo: Pion zyskuje przestrzeń i atakuje hetmana na C cztery.
+
+[theo-kcf37f070]
+theo: Hetman ustępuje i zostaje na linii c.
+
+[theo-k9afcedd8]
+theo: Goniec staje naprzeciw białego gońca na długiej przekątnej.
+
+[theo-k33503cf0]
+theo: Białe budują szerokie centrum pionowe.
+
+[theo-ke1439bb7]
+zeigt: Skoczek broni d4 i przy okazji wchodzi do gry.
+theo: Skoczek broni D cztery i przy okazji wchodzi do gry.
+
+[theo-ke29c0feb]
+zeigt: Czarne odpowiadają w centrum i atakują d4.
+theo: Czarne odpowiadają w centrum i atakują D cztery.
+
+[theo-kd8d9235c]
+zeigt: Skoczek zwiększa nacisk na d4.
+theo: Skoczek zwiększa nacisk na D cztery.
+
+[theo-k434708bf]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c6.
+theo: Pion zyskuje przestrzeń i atakuje skoczka na C sześć.
+
+[theo-kd824fa99]
+theo: Skoczek ustępuje i idzie na skrzydło królewskie. Tam czarne chcą atakować.
+
+[theo-kbe6e98da]
+theo: Białe wymieniają i ściągają skoczka do centrum.
+
+[theo-k202f89c2]
+theo: Skoczek idzie na wymianę, zamiast się cofać.
+
+[theo-k1a4d40a5]
+zeigt: Z e2 skoczek broni d4. Gdy goniec przyjdzie na g4, przegoni go pion f.
+theo: Z E dwa skoczek broni D cztery. Gdy goniec przyjdzie na G cztery, przegoni go pion f.
+
+[theo-ke95a7019]
+zeigt: Goniec jeszcze mocniej wspiera d4.
+theo: Goniec jeszcze mocniej wspiera D cztery.
+
+[theo-kced821f0]
+theo: Pion przechodzi obok i ścieśnia czarne.
+
+[theo-ke618226d]
+zeigt: Pion atakuje d5 z boku.
+theo: Pion atakuje D pięć z boku.
+
+[theo-k8132dfc4]
+zeigt: Skoczek broni d5 i przy okazji wchodzi do gry.
+theo: Skoczek broni D pięć i przy okazji wchodzi do gry.
+
+[theo-k58c52f42]
+theo: Czarne wymieniają i otwierają linię e.
+
+[theo-kd1923270]
+theo: Pion odbija i utrzymuje przewagę przestrzeni.
+
+[theo-k9761862b]
+zeigt: Skoczek wchodzi do gry i przygotowuje e5.
+theo: Skoczek wchodzi do gry i przygotowuje E pięć.
+
+[theo-k6fd03abe]
+zeigt: Wieża idzie na linię e i atakuje e4.
+theo: Wieża idzie na linię e i atakuje E cztery.
+
+[theo-kd43f4c64]
+theo: Czarne poświęcają piona, aby otworzyć linie na skrzydle hetmańskim.
+
+[theo-k6f78fdd1]
+theo: Białe przyjmują ofertę i mają piona więcej.
+
+[theo-k71a673df]
+theo: Czarne od razu proponują kolejną wymianę, aby otworzyć linię a.
+
+[theo-k3a559157]
+theo: Białe biją też drugiego piona.
+
+[theo-k030b234c]
+theo: Goniec odzyskuje jednego piona i staje na długiej przekątnej.
+
+[theo-ke20e68a2]
+theo: Pion zajmuje centrum, choć teraz dojdzie do wymiany gońców.
+
+[theo-kd6052a67]
+theo: Po wymianie biały król musi odbić i nie może już roszować.
+
+[theo-k277e8b7f]
+zeigt: Król odbija i później schroni się przez g2.
+theo: Król odbija i później schroni się przez G dwa.
+
+[theo-kadf63f05]
+zeigt: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze e4.
+theo: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze E cztery.
+
+[theo-k0eef0969]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f1.
+theo: Pion wspiera D cztery i otwiera drogę gońcowi na F jeden.
+
+[theo-k6df6566e]
+zeigt: Ten pion wspiera d5 i robi miejsce gońcowi na f8.
+theo: Ten pion wspiera D pięć i robi miejsce gońcowi na F osiem.
+
+[theo-ke703ad90]
+zeigt: Ten skoczek wspiera posunięcie na e4.
+theo: Ten skoczek wspiera posunięcie na E cztery.
+
+[theo-k2932a2e1]
+zeigt: W ten sposób silnemu gońcowi na f4 proponuje się wymianę.
+theo: W ten sposób silnemu gońcowi na F cztery proponuje się wymianę.
+
+[theo-k51eba39a]
+theo: Goniec ustępuje. Jeśli czarne go zbiją, białym otworzy się linia h.
+
+[theo-k0601f591]
+zeigt: Goniec celuje w h7, tuż obok czarnego króla.
+theo: Goniec celuje w H siedem, tuż obok czarnego króla.
+
+[theo-k8da0fcc1]
+zeigt: Goniec atakuje skoczka na f6, zanim czarne zdążą się ustawić.
+theo: Goniec atakuje skoczka na F sześć, zanim czarne zdążą się ustawić.
+
+[theo-k76f0c152]
+zeigt: Skoczek ustępuje i sam atakuje gońca na g5.
+theo: Skoczek ustępuje i sam atakuje gońca na G pięć.
+
+[theo-k3007dc53]
+theo: Goniec ustępuje i pozostaje aktywny.
+
+[theo-kb1e3beed]
+zeigt: Pion atakuje skoczka na e4.
+theo: Pion atakuje skoczka na E cztery.
+
+[theo-kf55eb6ba]
+theo: Szach daje czarnym czas na uratowanie skoczka.
+
+[theo-k46e01200]
+zeigt: Pion zasłania króla i wspiera d4.
+theo: Pion zasłania króla i wspiera D cztery.
+
+[theo-k87351718]
+zeigt: Pion wspiera d5 i nie zamyka drogi gońcowi na c8.
+theo: Pion wspiera D pięć i nie zamyka drogi gońcowi na C osiem.
+
+[theo-kbadb32b9]
+zeigt: Skoczek zwiększa nacisk na d5.
+theo: Skoczek zwiększa nacisk na D pięć.
+
+[theo-k25ec1bac]
+zeigt: Czarne biją piona i chcą go utrzymać ruchem b5.
+theo: Czarne biją piona i chcą go utrzymać ruchem B pięć.
+
+[theo-kc3e486d4]
+zeigt: Pion nie pozwala czarnym obronić piona na c4 ruchem b5.
+theo: Pion nie pozwala czarnym obronić piona na C cztery ruchem B pięć.
+
+[theo-k8d6510ee]
+zeigt: Białe otwierają gońcowi drogę do piona na c4.
+theo: Białe otwierają gońcowi drogę do piona na C cztery.
+
+[theo-kb6ca79d0]
+theo: Goniec odzyskuje piona.
+
+[theo-k7fb7c018]
+theo: Czarne biją piona, a w zamian oddają białym centrum.
+
+[theo-kfed474ae]
+theo: Zamiast bronić, czarne same oferują piona.
+
+[theo-kd9ddd378]
+theo: Pion idzie daleko naprzód i przeszkadza białym w rozwoju.
+
+[theo-k6337575c]
+zeigt: Skoczek wchodzi do gry i od razu atakuje d4.
+theo: Skoczek wchodzi do gry i od razu atakuje D cztery.
+
+[theo-k371e306a]
+zeigt: Skoczek broni d4 i jednocześnie atakuje e5.
+theo: Skoczek broni D cztery i jednocześnie atakuje E pięć.
+
+[theo-kf6e5b6c7]
+zeigt: Goniec wchodzi do gry i atakuje c4.
+theo: Goniec wchodzi do gry i atakuje C cztery.
+
+[theo-k3d8640e6]
+zeigt: Skoczek wchodzi do gry i pilnuje e4.
+theo: Skoczek wchodzi do gry i pilnuje E cztery.
+
+[theo-kd542a3ca]
+zeigt: Pion f kontroluje e4 i robi miejsce do gry na skrzydle królewskim.
+theo: Pion f kontroluje E cztery i robi miejsce do gry na skrzydle królewskim.
+
+[theo-k2282e704]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g7.
+theo: Ten goniec też pójdzie na długą przekątną, na G siedem.
+
+[theo-k483dcdcb]
+theo: Ten goniec też stoi teraz na długiej przekątnej i celuje w centrum.
+
+[theo-ke4a5dc27]
+zeigt: Czarne przygotowują posunięcie na e5.
+theo: Czarne przygotowują posunięcie na E pięć.
+
+[theo-kdc23bf4d]
+zeigt: Stąd skoczek trzyma d5 pod kontrolą.
+theo: Stąd skoczek trzyma D pięć pod kontrolą.
+
+[theo-k7b1de42a]
+zeigt: Hetman pomaga w posunięciu na e5 i może przejść na skrzydło królewskie.
+theo: Hetman pomaga w posunięciu na E pięć i może przejść na skrzydło królewskie.
+
+[theo-k9518060a]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na e5.
+theo: Skoczek wchodzi do gry i później pomoże w posunięciu na E pięć.
+
+[theo-k1fe692f7]
+theo: Tu też goniec robi miejsce na roszadę.
+
+[theo-k0f084e30]
+zeigt: Pion pilnuje d5 i otwiera hetmanowi drogę na c7.
+theo: Pion pilnuje D pięć i otwiera hetmanowi drogę na C siedem.
+
+[theo-kd8cd3029]
+zeigt: Pion atakuje skoczka na c6.
+theo: Pion atakuje skoczka na C sześć.
+
+[theo-k275cb63f]
+zeigt: Skoczek zwiększa nacisk na e4.
+theo: Skoczek zwiększa nacisk na E cztery.
+
+[theo-kde1d702b]
+zeigt: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem c5.
+theo: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem C pięć.
+
+[theo-k9e6f4e1a]
+theo: Czarne zamykają centrum i zapewniają sobie tam miejsce.
+
+[theo-kcebd8d40]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f1.
+theo: Pion wspiera D pięć i otwiera drogę gońcowi na F jeden.
+
+[theo-k1955989b]
+theo: Czarne poświęcają piona za szybkie groźby. Przy dokładnej grze białe stoją lepiej.
+
+[theo-k412ceec9]
+zeigt: Hetman jeszcze raz atakuje e5.
+theo: Hetman jeszcze raz atakuje E pięć.
+
+[theo-k62bf95ed]
+zeigt: Hetman broni e5 z centrum.
+theo: Hetman broni E pięć z centrum.
+
+[theo-kbb6be441]
+theo: Czarne ostatecznie oddają piona i otwierają linie dla swoich figur.
+
+[theo-k245c5d6b]
+zeigt: Skoczek odbija i atakuje hetmana na d5.
+theo: Skoczek odbija i atakuje hetmana na D pięć.
+
+[theo-k3faff5a0]
+theo: Białe najpierw wyprowadzają skoczka, a z pionami jeszcze czekają.
+
+[theo-kc1c73878]
+theo: Czarne też czekają i wyprowadzają skoczka.
+
+[theo-ka1a91121]
+zeigt: Białe przygotowują posunięcie na e4.
+theo: Białe przygotowują posunięcie na E cztery.
+
+[theo-k0ff3a65e]
+theo: Białe zajmują teraz centrum, gdy król jest już bezpieczny.
+
+[theo-k342d8c73]
+theo: Czarne odpowiadają w centrum dokładnie tak samo.
+
+[theo-k59b970c0]
+theo: Czarne zajmują miejsce w centrum.
+
+[theo-ke0bb1512]
+zeigt: Pion wspiera d5.
+theo: Pion wspiera D pięć.
+
+[theo-k8837adc2]
+zeigt: Ten goniec też pójdzie na długą przekątną, na b2.
+theo: Ten goniec też pójdzie na długą przekątną, na B dwa.
+
+[theo-k5b42c22f]
+theo: Czarne zyskują przestrzeń na skrzydle hetmańskim.
+
+[theo-kcc1dc041]
+zeigt: Skoczek wchodzi do gry i pilnuje d4.
+theo: Skoczek wchodzi do gry i pilnuje D cztery.
+
+[theo-kec9abac4]
+zeigt: Pion nie wpuszcza figur przeciwnika na d4.
+theo: Pion nie wpuszcza figur przeciwnika na D cztery.
+
+[theo-k4858c324]
+theo: Czarne ustawiają w centrum dwa piony obok siebie.
+
+[theo-k33857e50]
+zeigt: Białe kontrują w centrum i atakują d5.
+theo: Białe kontrują w centrum i atakują D pięć.
+
+[theo-kf4164d76]
+zeigt: Pion kontroluje d4, ale nie zajmuje od razu centrum.
+theo: Pion kontroluje D cztery, ale nie zajmuje od razu centrum.
+
+[theo-kdbce9b5f]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d5.
+theo: Odpowiedź jest lustrzana: ten pion kontroluje D pięć.
+
+[theo-k332a4b96]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d5.
+theo: Ten skoczek też ma na oku centrum, zwłaszcza D pięć.
+
+[theo-k1a42fe85]
+theo: Białe otwierają centrum, gdy tylko król jest bezpieczny.
+
+[theo-k03d66f2b]
+theo: Czarne wymieniają piona c na piona z centrum.
+
+[theo-k9f84bae5]
+theo: Białe zajmują miejsce w centrum.
+
+[theo-k93114e2d]
+zeigt: Pion kontroluje d5, ale nie zajmuje od razu centrum.
+theo: Pion kontroluje D pięć, ale nie zajmuje od razu centrum.
+
+[theo-kb834feab]
+zeigt: Skoczek idzie na e2, aby pion f mógł się ruszać.
+theo: Skoczek idzie na E dwa, aby pion f mógł się ruszać.
+
+[theo-k01f44fac]
+zeigt: Skoczek wchodzi do gry i przygotowuje d5.
+theo: Skoczek wchodzi do gry i przygotowuje D pięć.
+
+[theo-kc9f4296e]
+theo: Białe wymieniają piona c na piona z centrum.
+
+[theo-kfce4c2e8]
+zeigt: Goniec atakuje skoczka na d5.
+theo: Goniec atakuje skoczka na D pięć.
+
+[theo-k979cfb01]
+zeigt: Pion zwalnia drogę gońcowi na c1.
+theo: Pion zwalnia drogę gońcowi na C jeden.
+
+[theo-kf9cc8c02]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d4.
+theo: Odpowiedź jest lustrzana: ten pion kontroluje D cztery.
+
+[theo-k952d2473]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d4.
+theo: Ten skoczek też ma na oku centrum, zwłaszcza D cztery.
+
+[theo-ke55434c0]
+zeigt: Stąd skoczek trzyma d4 pod kontrolą.
+theo: Stąd skoczek trzyma D cztery pod kontrolą.
+
+[theo-k91127907]
+theo: Teraz wszystkie cztery skoczki stoją na swoich naturalnych polach.
+
+[theo-k0f5334ad]
+zeigt: Ten pion też robi miejsce gońcowi, temu na c8.
+theo: Ten pion też robi miejsce gońcowi, temu na C osiem.
+
+[theo-k1f8b98e4]
+zeigt: Białe przygotowują posunięcie na b4.
+theo: Białe przygotowują posunięcie na B cztery.
+
+[theo-k4a7bb5a6]
+zeigt: Wieża pomaga w posunięciu na b4.
+theo: Wieża pomaga w posunięciu na B cztery.
+
+[theo-ke6297cec]
+zeigt: Ta wieża też pomaga, tutaj w posunięciu na b5.
+theo: Ta wieża też pomaga, tutaj w posunięciu na B pięć.
+
+[theo-k5952ffdf]
+zeigt: Tak samo ten pion nie wpuszcza figur na d5.
+theo: Tak samo ten pion nie wpuszcza figur na D pięć.
+
+[theo-ka5363e99]
+zeigt: Skoczek idzie na e2 i nie zasłania gońca na g2.
+theo: Skoczek idzie na E dwa i nie zasłania gońca na G dwa.
+
+[theo-k14d8a57e]
+zeigt: Ten skoczek też idzie na e7, aby nie zasłaniać gońca na g7.
+theo: Ten skoczek też idzie na E siedem, aby nie zasłaniać gońca na G siedem.
+
+[theo-k0281c03f]
+zeigt: Pion otwiera gońca na f1, który teraz broni c4.
+theo: Pion otwiera gońca na F jeden, który teraz broni C cztery.
+
+[theo-kd0ac4745]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f8.
+theo: Pion wspiera D pięć i otwiera drogę gońcowi na F osiem.
+
+[theo-kd5ca9089]
+zeigt: Goniec dostaje miejsce na b2. Stamtąd celuje przez całą szachownicę.
+theo: Goniec dostaje miejsce na B dwa. Stamtąd celuje przez całą szachownicę.
+
+[theo-ka6d13820]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e4.
+theo: Ten skoczek też ma na oku centrum, zwłaszcza E cztery.
+
+[theo-kece273f8]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na g2.
+theo: Białe zaczynają spokojnie. Goniec dostaje miejsce na G dwa.
+
+[theo-k66f3bdc2]
+zeigt: Pion hamuje posunięcie na e4.
+theo: Pion hamuje posunięcie na E cztery.
+
+[theo-k8f0a58eb]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na b2.
+theo: Białe zaczynają spokojnie. Goniec dostaje miejsce na B dwa.
+
+[theo-k0da82ec8]
+zeigt: Goniec z daleka atakuje e5.
+theo: Goniec z daleka atakuje E pięć.
+
+[theo-k36b86c76]
+zeigt: Pion zwalnia drogę gońcowi na f1.
+theo: Pion zwalnia drogę gońcowi na F jeden.
+
+[theo-k593aac75]
+zeigt: Goniec broni e5 i robi miejsce na roszadę.
+theo: Goniec broni E pięć i robi miejsce na roszadę.
+
+[theo-k02199c2b]
+theo: Szach zmusza białe do ruchu pionem przed własnym królem.
+
+[theo-k2185d5c6]
+theo: Pion zasłania króla i atakuje hetmana.
+
+[theo-kca643d86]
+zeigt: Hetman wraca i broni e5.
+theo: Hetman wraca i broni E pięć.
+
+[theo-k5d921253]
+zeigt: Goniec bierze e5 na cel.
+theo: Goniec bierze E pięć na cel.
+
+[theo-k6074caab]
+zeigt: Pion f kontroluje e5 i robi miejsce do gry na skrzydle królewskim.
+theo: Pion f kontroluje E pięć i robi miejsce do gry na skrzydle królewskim.
+
+[theo-k7f04ef69]
+theo: Czarne poświęcają piona, aby szybko zaatakować.
+
+[theo-k61c35be8]
+zeigt: Czarne atakują e5 i chcą otworzyć linie dla gońców.
+theo: Czarne atakują E pięć i chcą otworzyć linie dla gońców.
+
+[theo-k49e2db3b]
+theo: Goniec odbija i celuje w skrzydło królewskie białych.
+
+[theo-k68a1dc9c]
+zeigt: Czarne atakują i chcą przegonić skoczka z f3.
+theo: Czarne atakują i chcą przegonić skoczka z F trzy.
+
+[theo-k8d77db52]
+zeigt: Białe najpierw wyprowadzają skoczka. Pilnuje on d5 i e4.
+theo: Białe najpierw wyprowadzają skoczka. Pilnuje on D pięć i E cztery.
+
+[theo-kc14e8ade]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c3.
+theo: Pion zyskuje przestrzeń i atakuje skoczka na C trzy.
+
+[theo-k6cd1b608]
+zeigt: Skoczek ustępuje. Chce przejść przez g3 na skrzydło królewskie.
+theo: Skoczek ustępuje. Chce przejść przez G trzy na skrzydło królewskie.
+
+[theo-k0cd93ff4]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f8.
+theo: Pion wspiera D cztery i otwiera drogę gońcowi na F osiem.
+
+[theo-k165dbd42]
+zeigt: Skoczek zwalnia drogę gońcowi na f1.
+theo: Skoczek zwalnia drogę gońcowi na F jeden.
+
+[theo-k577fb0cb]
+zeigt: Goniec wchodzi do gry i pilnuje c4.
+theo: Goniec wchodzi do gry i pilnuje C cztery.
+
+[theo-k8f292456]
+zeigt: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają b2 dla gońca.
+theo: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają B dwa dla gońca.
+
+[theo-kbcf4505d]
+zeigt: Czarne odpowiadają w centrum i atakują b4.
+theo: Czarne odpowiadają w centrum i atakują B cztery.
+
+[theo-k1d916f28]
+zeigt: Czarne wymieniają: goniec bije b4, a białe dostają w zamian e5.
+theo: Czarne wymieniają: goniec bije B cztery, a białe dostają w zamian E pięć.
+
+[theo-kd4986be9]
+theo: Goniec bije piona z centrum. Taki liczy się bardziej niż pion z boku.
+
+[theo-ka78f588f]
+theo: Białe niespodziewanie ruszają na skrzydle królewskim. Osłabia to jednak własnego króla.
+
+[theo-k9998fac6]
+zeigt: Czarne odpowiadają w centrum i atakują g4.
+theo: Czarne odpowiadają w centrum i atakują G cztery.
+
+[theo-k8dfb8dbb]
+zeigt: Ten pion też broni: wspiera g4.
+theo: Ten pion też broni: wspiera G cztery.
+
+[theo-kccd1c2e9]
+zeigt: Skoczek broni d5 i nie blokuje piona f.
+theo: Skoczek broni D pięć i nie blokuje piona f.
+
+[theo-k7d081db7]
+theo: Obejrzyj ruchy po kolei. O każdym powiem ci, do czego służy.
+
+[theo-kb8ae9eaa]
+theo: Teraz grasz ty. Pokażę figurę i jej pole.
+
+[theo-k73287e34]
+theo: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[theo-ka4a8848c]
+theo: Tym razem bez błędów i podpowiedzi. Cały fragment zagrany poprawnie.
+
+[theo-kea2ecf58]
+theo: Udało się z podpowiedzią. Teraz spróbuj bez niej.
+
+[theo-kbfa82c3f]
+theo: Obejrzane. Teraz spróbuj samodzielnie.
+
+[theo-kb7138e31]
+theo: Ukończone z pomocą. To też postęp.
+
+[theo-k4e0b7c48]
+theo: Ukończone samodzielnie. Powtórzymy po przerwie.
+
+[theo-kda66b9b6]
+theo: Ukończone z pomocą. Spróbuj ponownie zagrać ten fragment samodzielnie — twoje postępy zostają zachowane.
+
 [theo-k13ef9f84]
 zeigt: Zobacz pierwszy ruch: stuknij › (następny ruch).
 theo: Zobacz pierwszy ruch. Dotknij strzałki.
@@ -11350,20 +14473,17 @@ theo: Pionek przeszedł.
 [theo-k554f160e]
 theo: Za dużo ruchów.
 
-[theo-k63347a8c]
-theo: Rozwiązane! Mocno.
+[theo-k87481106]
+theo: Czysto policzone. Dokładnie tak.
 
-[theo-k14cf6e2a]
-theo: To było rozwiązanie.
+[theo-k549b9a2a]
+theo: Błąd poprawiony bez pomocy. To się liczy.
 
-[theo-k57a24e42]
-theo: Z podpowiedzią
+[theo-kaacebf4b]
+theo: Rozwiązane z podpowiedzią. Następnym razem najpierw szukaj bez niej.
 
-[theo-k10fd96c1]
-theo: Po wskazaniu figury
-
-[theo-k33ea0717]
-theo: Samodzielna poprawka
+[theo-k5cabed66]
+theo: Tak to idzie. Liczy się pierwszy ruch.
 
 [theo-k913f6cae]
 theo: Wieża
@@ -12032,9 +15152,6 @@ theo: Po ponownym sprawdzeniu: to wcale nie był błąd.
 [theo-k3e97e55a]
 theo: Partia omówiona
 
-[theo-k73287e34]
-theo: Udało się! Znasz następny ruch? Po prostu graj dalej.
-
 [theo-k0f5b1347]
 theo: Zbijasz piona.
 
@@ -12658,6 +15775,1051 @@ fridolin: Białe zachowują gońca i nacisk na F sześć.
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
 fridolin: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec C osiem wchodzi do gry przez B siedem i celuje w centrum. Później czarne często uwalniają się ruchem C pięć.
 
+[fridolin-k50e482f5]
+fridolin: Białe zajmują centrum i otwierają drogę hetmanowi i gońcowi.
+
+[fridolin-k4cf4de61]
+fridolin: Czarne odpowiadają w centrum i też otwierają hetmana i gońca.
+
+[fridolin-kb75f8161]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e5.
+fridolin: Skoczek wchodzi do gry i od razu atakuje E pięć.
+
+[fridolin-kcd497762]
+zeigt: Skoczek broni e5 i przy okazji wchodzi do gry.
+fridolin: Skoczek broni E pięć i przy okazji wchodzi do gry.
+
+[fridolin-k378e9296]
+zeigt: Ten skoczek też pomaga: broni e4.
+fridolin: Ten skoczek też pomaga: broni E cztery.
+
+[fridolin-k2cba93eb]
+fridolin: Teraz wyszły wszystkie cztery skoczki. Stąd nazwa debiutu.
+
+[fridolin-k640d2fa7]
+zeigt: Goniec atakuje skoczka na c6, który broni e5.
+fridolin: Goniec atakuje skoczka na C sześć, który broni E pięć.
+
+[fridolin-k7ec239fe]
+zeigt: Czarne robią to samo i atakują skoczka na c3, który broni e4.
+fridolin: Czarne robią to samo i atakują skoczka na C trzy, który broni E cztery.
+
+[fridolin-k31eff530]
+fridolin: Król jest bezpieczny, a wieża zbliża się do centrum.
+
+[fridolin-k9126bcfa]
+fridolin: Ten król też jest już bezpieczny.
+
+[fridolin-kb515618e]
+zeigt: Pion wspiera e4 i otwiera drogę gońcowi na c1.
+fridolin: Pion wspiera E cztery i otwiera drogę gońcowi na C jeden.
+
+[fridolin-k9acb72e1]
+zeigt: Ten pion wspiera e5 i robi miejsce gońcowi na c8.
+fridolin: Ten pion wspiera E pięć i robi miejsce gońcowi na C osiem.
+
+[fridolin-kc93660d9]
+zeigt: Goniec wiąże skoczka na f6 z hetmanem.
+fridolin: Goniec wiąże skoczka na F sześć z hetmanem.
+
+[fridolin-k90146868]
+fridolin: Goniec bije skoczka. Po odbiciu białe mają zdwojone piony.
+
+[fridolin-kd83976e6]
+fridolin: Białe odbijają pionem. Linia b zwalnia się przy tym dla wieży.
+
+[fridolin-k709b6cbe]
+zeigt: Hetman schodzi z drogi: skoczek chce iść przez d8 na e6 i stamtąd przegonić gońca.
+fridolin: Hetman schodzi z drogi: skoczek chce iść przez D osiem na E sześć i stamtąd przegonić gońca.
+
+[fridolin-kae93615a]
+zeigt: Białe otwierają centrum i przy tym atakują e5.
+fridolin: Białe otwierają centrum i przy tym atakują E pięć.
+
+[fridolin-k48c57729]
+zeigt: Czarne wymieniają w centrum, zamiast dalej bronić e5.
+fridolin: Czarne wymieniają w centrum, zamiast dalej bronić E pięć.
+
+[fridolin-k15aa8489]
+fridolin: Skoczek odzyskuje piona i mocno stoi w centrum.
+
+[fridolin-k31b29eb1]
+zeigt: Skoczek bierze się za e4.
+fridolin: Skoczek bierze się za E cztery.
+
+[fridolin-kc86e9e6b]
+fridolin: Białe wymieniają skoczki, aby pion e mógł od razu ruszyć naprzód.
+
+[fridolin-k168dacb6]
+fridolin: Czarne odbijają pionem b i wzmacniają centrum.
+
+[fridolin-kb0cc91c5]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na f6.
+fridolin: Pion zyskuje przestrzeń i atakuje skoczka na F sześć.
+
+[fridolin-k0ab7efd5]
+zeigt: Hetman wiąże piona na e5 z królem. Nie wolno mu bić skoczka.
+fridolin: Hetman wiąże piona na E pięć z królem. Nie wolno mu bić skoczka.
+
+[fridolin-k199cc2bd]
+zeigt: Hetman usuwa związanie i broni e5. Teraz skoczek musi odejść.
+fridolin: Hetman usuwa związanie i broni E pięć. Teraz skoczek musi odejść.
+
+[fridolin-k887776d0]
+fridolin: Skoczek ustępuje i zostaje w centrum.
+
+[fridolin-kf8b90daa]
+zeigt: Pion atakuje skoczka na d5.
+fridolin: Pion atakuje skoczka na D pięć.
+
+[fridolin-k3cd4dd6b]
+zeigt: Goniec wiąże piona na c4: za nim stoi hetman.
+fridolin: Goniec wiąże piona na C cztery: za nim stoi hetman.
+
+[fridolin-k66275b06]
+zeigt: Zamiast bronić e5, czarne same atakują e4.
+fridolin: Zamiast bronić E pięć, czarne same atakują E cztery.
+
+[fridolin-k84fd8560]
+zeigt: Pion na e5 nie jest broniony, więc białe go biją.
+fridolin: Pion na E pięć nie jest broniony, więc białe go biją.
+
+[fridolin-k7216bc63]
+zeigt: Najpierw trzeba przegonić skoczka. Bicie od razu na e4 byłoby błędem.
+fridolin: Najpierw trzeba przegonić skoczka. Bicie od razu na E cztery byłoby błędem.
+
+[fridolin-k006b01eb]
+fridolin: Skoczek chroni się w bezpieczne miejsce.
+
+[fridolin-k87556fa3]
+fridolin: Czarne odzyskują piona.
+
+[fridolin-k37a96707]
+zeigt: Pion wchodzi do centrum i robi miejsce gońcowi na c1.
+fridolin: Pion wchodzi do centrum i robi miejsce gońcowi na C jeden.
+
+[fridolin-k8e0e0226]
+zeigt: Pion mocno wspiera skoczka na e4.
+fridolin: Pion mocno wspiera skoczka na E cztery.
+
+[fridolin-kf7388f33]
+zeigt: Goniec atakuje skoczka na e4 i robi miejsce na roszadę.
+fridolin: Goniec atakuje skoczka na E cztery i robi miejsce na roszadę.
+
+[fridolin-k631aba96]
+zeigt: Skoczek bierze się za d4.
+fridolin: Skoczek bierze się za D cztery.
+
+[fridolin-k33b6a537]
+fridolin: Goniec wchodzi do gry i robi miejsce na roszadę.
+
+[fridolin-kf2379f7c]
+zeigt: Białe atakują d5, oparcie skoczka na e4.
+fridolin: Białe atakują D pięć, oparcie skoczka na E cztery.
+
+[fridolin-ka59af167]
+zeigt: Skoczek atakuje gońca, który naciska na e4.
+fridolin: Skoczek atakuje gońca, który naciska na E cztery.
+
+[fridolin-kf13c76c3]
+zeigt: Czarne bronią e5 pionem. To solidne, ale goniec na f8 ma za nim trochę ciasno.
+fridolin: Czarne bronią E pięć pionem. To solidne, ale goniec na F osiem ma za nim trochę ciasno.
+
+[fridolin-kafdc2345]
+zeigt: Skoczek broni e4 i przy okazji wchodzi do gry.
+fridolin: Skoczek broni E cztery i przy okazji wchodzi do gry.
+
+[fridolin-k99916b73]
+zeigt: Ten skoczek też pomaga: broni e5.
+fridolin: Ten skoczek też pomaga: broni E pięć.
+
+[fridolin-ke385f8e8]
+zeigt: Goniec celuje w f7, najsłabszy punkt czarnych.
+fridolin: Goniec celuje w F siedem, najsłabszy punkt czarnych.
+
+[fridolin-k11f04f1e]
+zeigt: Białe oferują piona, aby odciągnąć e5 i otworzyć linię f.
+fridolin: Białe oferują piona, aby odciągnąć E pięć i otworzyć linię f.
+
+[fridolin-kba1ee6a3]
+fridolin: Czarne przyjmują ofertę i mają piona więcej.
+
+[fridolin-k37d75b19]
+zeigt: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na h4.
+fridolin: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na H cztery.
+
+[fridolin-k19564d84]
+zeigt: Czarne bronią zdobytego piona na f4.
+fridolin: Czarne bronią zdobytego piona na F cztery.
+
+[fridolin-kb0f192ce]
+fridolin: Białe od razu atakują łańcuch pionów, zanim czarne go umocnią.
+
+[fridolin-kbfde11ee]
+zeigt: Pion atakuje skoczka na f3.
+fridolin: Pion atakuje skoczka na F trzy.
+
+[fridolin-keb527cb6]
+zeigt: Skoczek wskakuje do centrum i atakuje g4.
+fridolin: Skoczek wskakuje do centrum i atakuje G cztery.
+
+[fridolin-kbc2e1343]
+zeigt: Skoczek broni g4 i jednocześnie atakuje e4.
+fridolin: Skoczek broni G cztery i jednocześnie atakuje E cztery.
+
+[fridolin-k955d0d44]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e4.
+fridolin: Skoczek wchodzi do gry i od razu atakuje E cztery.
+
+[fridolin-k63e1d0b1]
+zeigt: Pion atakuje e5 z boku.
+fridolin: Pion atakuje E pięć z boku.
+
+[fridolin-kc6af7593]
+zeigt: Czarne odpowiadają w centrum i atakują e4.
+fridolin: Czarne odpowiadają w centrum i atakują E cztery.
+
+[fridolin-k9319018e]
+zeigt: Białe biją piona i atakują przy tym skoczka na f6.
+fridolin: Białe biją piona i atakują przy tym skoczka na F sześć.
+
+[fridolin-k5e476cfa]
+zeigt: Czarne przygotowują posunięcie na d5. Goniec na c8 ma za pionem na razie ciasno.
+fridolin: Czarne przygotowują posunięcie na D pięć. Goniec na C osiem ma za pionem na razie ciasno.
+
+[fridolin-kb9881b12]
+fridolin: Białe ustawiają w centrum dwa piony obok siebie.
+
+[fridolin-k0bdf7eb0]
+zeigt: Goniec wiąże skoczka na c3 z królem. W ten sposób e4 traci ochronę.
+fridolin: Goniec wiąże skoczka na C trzy z królem. W ten sposób E cztery traci ochronę.
+
+[fridolin-k38d6325f]
+fridolin: Pion idzie naprzód, zyskuje przestrzeń i ścieśnia czarne.
+
+[fridolin-kaaf678f4]
+zeigt: Czarne atakują d4, podstawę białego łańcucha pionów.
+fridolin: Czarne atakują D cztery, podstawę białego łańcucha pionów.
+
+[fridolin-k8042b153]
+fridolin: Białe pytają gońca: bić czy się cofnąć?
+
+[fridolin-kb168ecd3]
+zeigt: Białe odbijają i w ten sposób wspierają d4.
+fridolin: Białe odbijają i w ten sposób wspierają D cztery.
+
+[fridolin-ka291d030]
+zeigt: Na f6 pion zbiłby skoczka. Dlatego idzie on na e7.
+fridolin: Na F sześć pion zbiłby skoczka. Dlatego idzie on na E siedem.
+
+[fridolin-k10ec496b]
+zeigt: Hetman atakuje g7. Brakuje tam czarnego gońca do obrony.
+fridolin: Hetman atakuje G siedem. Brakuje tam czarnego gońca do obrony.
+
+[fridolin-kcb8d25d1]
+zeigt: Król chroni się i broni g7.
+fridolin: Król chroni się i broni G siedem.
+
+[fridolin-k33cae04c]
+zeigt: Czarne przygotowują posunięcie na d5 i nie zamykają drogi gońcowi na c8.
+fridolin: Czarne przygotowują posunięcie na D pięć i nie zamykają drogi gońcowi na C osiem.
+
+[fridolin-k5042932a]
+fridolin: Czarne wymieniają w centrum i wywabiają skoczka do przodu.
+
+[fridolin-k3b81aeed]
+zeigt: Goniec wychodzi przed piony i atakuje skoczka na e4.
+fridolin: Goniec wychodzi przed piony i atakuje skoczka na E cztery.
+
+[fridolin-kebd91dfc]
+zeigt: Skoczek ustępuje i sam atakuje gońca na f5.
+fridolin: Skoczek ustępuje i sam atakuje gońca na F pięć.
+
+[fridolin-kbe28fd34]
+fridolin: Goniec ustępuje i zostaje na tej samej przekątnej.
+
+[fridolin-kf5bff9e6]
+fridolin: Białe grożą, że następnym ruchem piona zamkną gońca.
+
+[fridolin-k739c45cf]
+zeigt: Pion tworzy gońcowi pole odwrotu na h7.
+fridolin: Pion tworzy gońcowi pole odwrotu na H siedem.
+
+[fridolin-kda3b1ab1]
+zeigt: Skoczek wchodzi do gry i chce iść dalej na e5.
+fridolin: Skoczek wchodzi do gry i chce iść dalej na E pięć.
+
+[fridolin-k4258fdfc]
+zeigt: Skoczek wchodzi do gry i pilnuje e5.
+fridolin: Skoczek wchodzi do gry i pilnuje E pięć.
+
+[fridolin-k02ed8ead]
+zeigt: Pion zyskuje przestrzeń i atakuje gońca na g6.
+fridolin: Pion zyskuje przestrzeń i atakuje gońca na G sześć.
+
+[fridolin-kc21557d9]
+zeigt: W ten sposób silnemu gońcowi na h7 proponuje się wymianę.
+fridolin: W ten sposób silnemu gońcowi na H siedem proponuje się wymianę.
+
+[fridolin-k65a20716]
+fridolin: Czarne zgadzają się na wymianę.
+
+[fridolin-k2cf3c603]
+fridolin: Hetman odbija i wchodzi do gry.
+
+[fridolin-k498fb3af]
+fridolin: Czarne na razie oddają białym centrum i zaatakują je później.
+
+[fridolin-kd20716c4]
+zeigt: Goniec dostaje miejsce na g7. Stamtąd celuje przez całą szachownicę.
+fridolin: Goniec dostaje miejsce na G siedem. Stamtąd celuje przez całą szachownicę.
+
+[fridolin-k7beef85d]
+zeigt: Goniec wspiera d4 i zwalnia drogę hetmanowi oraz długiej roszadzie.
+fridolin: Goniec wspiera D cztery i zwalnia drogę hetmanowi oraz długiej roszadzie.
+
+[fridolin-k19893a5b]
+fridolin: Goniec zajmuje miejsce na długiej przekątnej. Wkrótce będzie można roszować.
+
+[fridolin-k13945dce]
+zeigt: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na h6.
+fridolin: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na H sześć.
+
+[fridolin-k2ae32eb7]
+zeigt: Czarne przygotowują posunięcie na b5.
+fridolin: Czarne przygotowują posunięcie na B pięć.
+
+[fridolin-kd867e71f]
+zeigt: Pion wspiera e4 i nie wpuszcza skoczka na g4.
+fridolin: Pion wspiera E cztery i nie wpuszcza skoczka na G cztery.
+
+[fridolin-k4886f960]
+zeigt: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z c3.
+fridolin: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z C trzy.
+
+[fridolin-k76f849bb]
+zeigt: Goniec stoi na długiej przekątnej i celuje w d4.
+fridolin: Goniec stoi na długiej przekątnej i celuje w D cztery.
+
+[fridolin-ke8af9900]
+zeigt: Pion hamuje posunięcie na e5.
+fridolin: Pion hamuje posunięcie na E pięć.
+
+[fridolin-k486c0f3d]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na c5.
+fridolin: Skoczek wchodzi do gry i później pomoże w posunięciu na C pięć.
+
+[fridolin-kbd273964]
+fridolin: Białe biją piona i wywabiają hetmana.
+
+[fridolin-k51d2b634]
+fridolin: Czarne odzyskują piona. Za to hetman wcześnie stoi na otwartym polu.
+
+[fridolin-k6cace20c]
+zeigt: Skoczek wchodzi do gry i atakuje hetmana na d5.
+fridolin: Skoczek wchodzi do gry i atakuje hetmana na D pięć.
+
+[fridolin-k62df2970]
+fridolin: Hetman idzie na skraj. Tam nie tak łatwo go przegonić.
+
+[fridolin-k57c6fdfb]
+zeigt: Skoczek wchodzi do gry i pilnuje d5.
+fridolin: Skoczek wchodzi do gry i pilnuje D pięć.
+
+[fridolin-k8625fa86]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e5.
+fridolin: Ten skoczek też ma na oku centrum, zwłaszcza E pięć.
+
+[fridolin-k2cf46aad]
+fridolin: Goniec wychodzi, zanim pion e zamknie mu drogę.
+
+[fridolin-k120051a2]
+zeigt: Skoczek atakuje e4 i wywabia białe piony do przodu.
+fridolin: Skoczek atakuje E cztery i wywabia białe piony do przodu.
+
+[fridolin-kc95fd832]
+zeigt: Pion atakuje e5.
+fridolin: Pion atakuje E pięć.
+
+[fridolin-k37900b62]
+zeigt: Goniec wiąże skoczka na f3 z hetmanem.
+fridolin: Goniec wiąże skoczka na F trzy z hetmanem.
+
+[fridolin-kba28f363]
+fridolin: Goniec usuwa związanie i robi miejsce na roszadę.
+
+[fridolin-kfaa30d64]
+zeigt: Pion mocno wspiera skoczka na d5.
+fridolin: Pion mocno wspiera skoczka na D pięć.
+
+[fridolin-kf4a85bf0]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na d5.
+fridolin: Pion zyskuje przestrzeń i atakuje skoczka na D pięć.
+
+[fridolin-k21c07aa9]
+zeigt: Skoczek ustępuje i atakuje c4.
+fridolin: Skoczek ustępuje i atakuje C cztery.
+
+[fridolin-k8dac7c0f]
+fridolin: Czarne najpierw wyprowadzają skoczka i nie zdradzają jeszcze planu.
+
+[fridolin-k83e3ed39]
+zeigt: Goniec dostaje miejsce na b7. Stamtąd celuje przez całą szachownicę.
+fridolin: Goniec dostaje miejsce na B siedem. Stamtąd celuje przez całą szachownicę.
+
+[fridolin-k3117afe3]
+zeigt: Goniec bierze e4 na cel.
+fridolin: Goniec bierze E cztery na cel.
+
+[fridolin-kb3dee1cb]
+zeigt: Goniec broni e4 i robi miejsce na roszadę.
+fridolin: Goniec broni E cztery i robi miejsce na roszadę.
+
+[fridolin-k0ce1dda6]
+zeigt: Pion zwalnia drogę gońcowi na f8.
+fridolin: Pion zwalnia drogę gońcowi na F osiem.
+
+[fridolin-k578d8a17]
+zeigt: Pion atakuje d4 z boku.
+fridolin: Pion atakuje D cztery z boku.
+
+[fridolin-k248f84fb]
+zeigt: Pion mocno wspiera d4. Gdy ktoś tam zbije, odbije pion.
+fridolin: Pion mocno wspiera D cztery. Gdy ktoś tam zbije, odbije pion.
+
+[fridolin-k997bfb9b]
+fridolin: Białe zajmują centrum. Tego piona od razu broni hetman.
+
+[fridolin-kfb014fe0]
+zeigt: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać e4.
+fridolin: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać E cztery.
+
+[fridolin-kc2dd9492]
+zeigt: Białe zyskują przestrzeń i biorą d5 pod kontrolę.
+fridolin: Białe zyskują przestrzeń i biorą D pięć pod kontrolę.
+
+[fridolin-k688424eb]
+zeigt: Skoczek wchodzi do gry i przygotowuje e4.
+fridolin: Skoczek wchodzi do gry i przygotowuje E cztery.
+
+[fridolin-k1fc4326f]
+zeigt: Goniec wiąże skoczka na c3 z królem. Dlatego pion jeszcze nie pójdzie na e4.
+fridolin: Goniec wiąże skoczka na C trzy z królem. Dlatego pion jeszcze nie pójdzie na E cztery.
+
+[fridolin-k70686813]
+zeigt: Hetman broni c3. Po wymianie odbije tam sam, bez zdwojonych pionów.
+fridolin: Hetman broni C trzy. Po wymianie odbije tam sam, bez zdwojonych pionów.
+
+[fridolin-k61f4be43]
+fridolin: Goniec bije skoczka, zanim sam zostanie przepędzony.
+
+[fridolin-kb7237e9d]
+fridolin: Hetman odbija. Białe mają teraz dwa gońce przeciw gońcowi i skoczkowi.
+
+[fridolin-k9fca8185]
+zeigt: Czarne odpowiadają w centrum i atakują c4.
+fridolin: Czarne odpowiadają w centrum i atakują C cztery.
+
+[fridolin-k135b53ae]
+fridolin: Czarne biją piona i wywabiają hetmana do przodu.
+
+[fridolin-k6f299975]
+fridolin: Hetman odzyskuje piona.
+
+[fridolin-k68787934]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g2.
+fridolin: Ten goniec też pójdzie na długą przekątną, na G dwa.
+
+[fridolin-k29fd22a1]
+zeigt: Goniec atakuje c4 i przeszkadza białym w ustawieniu figur.
+fridolin: Goniec atakuje C cztery i przeszkadza białym w ustawieniu figur.
+
+[fridolin-kfb195cf9]
+zeigt: Pion wspiera c4.
+fridolin: Pion wspiera C cztery.
+
+[fridolin-kf23aebcb]
+fridolin: Szach ściąga białego gońca na gorsze pole.
+
+[fridolin-k3818de0f]
+fridolin: Goniec zasłania króla i proponuje wymianę.
+
+[fridolin-kebfff20a]
+zeigt: Goniec się cofa. Biały goniec na d2 przeszkadza teraz własnym figurom.
+fridolin: Goniec się cofa. Biały goniec na D dwa przeszkadza teraz własnym figurom.
+
+[fridolin-kf0c6814d]
+zeigt: Czarne przygotowują posunięcie na d5.
+fridolin: Czarne przygotowują posunięcie na D pięć.
+
+[fridolin-k4e4a8b7e]
+zeigt: Goniec znajduje lepsze pole i zwalnia d2 dla skoczka.
+fridolin: Goniec znajduje lepsze pole i zwalnia D dwa dla skoczka.
+
+[fridolin-kf3b0c3d3]
+zeigt: Goniec dostaje miejsce na g2. Stamtąd celuje przez całą szachownicę.
+fridolin: Goniec dostaje miejsce na G dwa. Stamtąd celuje przez całą szachownicę.
+
+[fridolin-k25764175]
+zeigt: Goniec bierze d5 na cel.
+fridolin: Goniec bierze D pięć na cel.
+
+[fridolin-k5cf71299]
+fridolin: Czarne biją piona, ale otwierają przy tym przekątną białemu gońcowi.
+
+[fridolin-k4fa9abab]
+zeigt: Hetman atakuje c4 i chce odzyskać piona.
+fridolin: Hetman atakuje C cztery i chce odzyskać piona.
+
+[fridolin-k2e9e2864]
+zeigt: Pion zyskuje przestrzeń i atakuje hetmana na c4.
+fridolin: Pion zyskuje przestrzeń i atakuje hetmana na C cztery.
+
+[fridolin-k4c73f193]
+fridolin: Hetman ustępuje i zostaje na linii c.
+
+[fridolin-k00d57999]
+fridolin: Goniec staje naprzeciw białego gońca na długiej przekątnej.
+
+[fridolin-kc9f508d3]
+fridolin: Białe budują szerokie centrum pionowe.
+
+[fridolin-k50814e98]
+zeigt: Skoczek broni d4 i przy okazji wchodzi do gry.
+fridolin: Skoczek broni D cztery i przy okazji wchodzi do gry.
+
+[fridolin-kd71654c0]
+zeigt: Czarne odpowiadają w centrum i atakują d4.
+fridolin: Czarne odpowiadają w centrum i atakują D cztery.
+
+[fridolin-kfd14044d]
+zeigt: Skoczek zwiększa nacisk na d4.
+fridolin: Skoczek zwiększa nacisk na D cztery.
+
+[fridolin-kaee03fda]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c6.
+fridolin: Pion zyskuje przestrzeń i atakuje skoczka na C sześć.
+
+[fridolin-kc29bb7d0]
+fridolin: Skoczek ustępuje i idzie na skrzydło królewskie. Tam czarne chcą atakować.
+
+[fridolin-kba6f8eb1]
+fridolin: Białe wymieniają i ściągają skoczka do centrum.
+
+[fridolin-k14d0a31f]
+fridolin: Skoczek idzie na wymianę, zamiast się cofać.
+
+[fridolin-k547caed6]
+zeigt: Z e2 skoczek broni d4. Gdy goniec przyjdzie na g4, przegoni go pion f.
+fridolin: Z E dwa skoczek broni D cztery. Gdy goniec przyjdzie na G cztery, przegoni go pion f.
+
+[fridolin-k2ef0db92]
+zeigt: Goniec jeszcze mocniej wspiera d4.
+fridolin: Goniec jeszcze mocniej wspiera D cztery.
+
+[fridolin-k5b8fdbe9]
+fridolin: Pion przechodzi obok i ścieśnia czarne.
+
+[fridolin-k8bdcd900]
+zeigt: Pion atakuje d5 z boku.
+fridolin: Pion atakuje D pięć z boku.
+
+[fridolin-k2183681b]
+zeigt: Skoczek broni d5 i przy okazji wchodzi do gry.
+fridolin: Skoczek broni D pięć i przy okazji wchodzi do gry.
+
+[fridolin-k1d02640b]
+fridolin: Czarne wymieniają i otwierają linię e.
+
+[fridolin-k16aa7c4b]
+fridolin: Pion odbija i utrzymuje przewagę przestrzeni.
+
+[fridolin-k8682158e]
+zeigt: Skoczek wchodzi do gry i przygotowuje e5.
+fridolin: Skoczek wchodzi do gry i przygotowuje E pięć.
+
+[fridolin-k69daf7b5]
+zeigt: Wieża idzie na linię e i atakuje e4.
+fridolin: Wieża idzie na linię e i atakuje E cztery.
+
+[fridolin-k2c4bb26f]
+fridolin: Czarne poświęcają piona, aby otworzyć linie na skrzydle hetmańskim.
+
+[fridolin-k36359966]
+fridolin: Białe przyjmują ofertę i mają piona więcej.
+
+[fridolin-k27856bf8]
+fridolin: Czarne od razu proponują kolejną wymianę, aby otworzyć linię a.
+
+[fridolin-k53fb3666]
+fridolin: Białe biją też drugiego piona.
+
+[fridolin-k35f57a9d]
+fridolin: Goniec odzyskuje jednego piona i staje na długiej przekątnej.
+
+[fridolin-k5bbe11c1]
+fridolin: Pion zajmuje centrum, choć teraz dojdzie do wymiany gońców.
+
+[fridolin-k309bd460]
+fridolin: Po wymianie biały król musi odbić i nie może już roszować.
+
+[fridolin-k6f1be166]
+zeigt: Król odbija i później schroni się przez g2.
+fridolin: Król odbija i później schroni się przez G dwa.
+
+[fridolin-k2ad93ab2]
+zeigt: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze e4.
+fridolin: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze E cztery.
+
+[fridolin-k43e63306]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f1.
+fridolin: Pion wspiera D cztery i otwiera drogę gońcowi na F jeden.
+
+[fridolin-kfbd3bd6d]
+zeigt: Ten pion wspiera d5 i robi miejsce gońcowi na f8.
+fridolin: Ten pion wspiera D pięć i robi miejsce gońcowi na F osiem.
+
+[fridolin-kc6f59407]
+zeigt: Ten skoczek wspiera posunięcie na e4.
+fridolin: Ten skoczek wspiera posunięcie na E cztery.
+
+[fridolin-kcfd1aaac]
+zeigt: W ten sposób silnemu gońcowi na f4 proponuje się wymianę.
+fridolin: W ten sposób silnemu gońcowi na F cztery proponuje się wymianę.
+
+[fridolin-k9cbf8645]
+fridolin: Goniec ustępuje. Jeśli czarne go zbiją, białym otworzy się linia h.
+
+[fridolin-k01673c9a]
+zeigt: Goniec celuje w h7, tuż obok czarnego króla.
+fridolin: Goniec celuje w H siedem, tuż obok czarnego króla.
+
+[fridolin-k73a7f7ee]
+zeigt: Goniec atakuje skoczka na f6, zanim czarne zdążą się ustawić.
+fridolin: Goniec atakuje skoczka na F sześć, zanim czarne zdążą się ustawić.
+
+[fridolin-k01471dfb]
+zeigt: Skoczek ustępuje i sam atakuje gońca na g5.
+fridolin: Skoczek ustępuje i sam atakuje gońca na G pięć.
+
+[fridolin-k5dcf6fbe]
+fridolin: Goniec ustępuje i pozostaje aktywny.
+
+[fridolin-k8c378a24]
+zeigt: Pion atakuje skoczka na e4.
+fridolin: Pion atakuje skoczka na E cztery.
+
+[fridolin-k9a3ac665]
+fridolin: Szach daje czarnym czas na uratowanie skoczka.
+
+[fridolin-k11181481]
+zeigt: Pion zasłania króla i wspiera d4.
+fridolin: Pion zasłania króla i wspiera D cztery.
+
+[fridolin-k8df8dc67]
+zeigt: Pion wspiera d5 i nie zamyka drogi gońcowi na c8.
+fridolin: Pion wspiera D pięć i nie zamyka drogi gońcowi na C osiem.
+
+[fridolin-kfb11c290]
+zeigt: Skoczek zwiększa nacisk na d5.
+fridolin: Skoczek zwiększa nacisk na D pięć.
+
+[fridolin-kf239e7bf]
+zeigt: Czarne biją piona i chcą go utrzymać ruchem b5.
+fridolin: Czarne biją piona i chcą go utrzymać ruchem B pięć.
+
+[fridolin-k23b86363]
+zeigt: Pion nie pozwala czarnym obronić piona na c4 ruchem b5.
+fridolin: Pion nie pozwala czarnym obronić piona na C cztery ruchem B pięć.
+
+[fridolin-kbe0d96f7]
+zeigt: Białe otwierają gońcowi drogę do piona na c4.
+fridolin: Białe otwierają gońcowi drogę do piona na C cztery.
+
+[fridolin-k91aa762d]
+fridolin: Goniec odzyskuje piona.
+
+[fridolin-ke5a46ea1]
+fridolin: Czarne biją piona, a w zamian oddają białym centrum.
+
+[fridolin-ke6ee5201]
+fridolin: Zamiast bronić, czarne same oferują piona.
+
+[fridolin-kf4cfa89d]
+fridolin: Pion idzie daleko naprzód i przeszkadza białym w rozwoju.
+
+[fridolin-ka3e03b67]
+zeigt: Skoczek wchodzi do gry i od razu atakuje d4.
+fridolin: Skoczek wchodzi do gry i od razu atakuje D cztery.
+
+[fridolin-k5d169c29]
+zeigt: Skoczek broni d4 i jednocześnie atakuje e5.
+fridolin: Skoczek broni D cztery i jednocześnie atakuje E pięć.
+
+[fridolin-ka2d4a146]
+zeigt: Goniec wchodzi do gry i atakuje c4.
+fridolin: Goniec wchodzi do gry i atakuje C cztery.
+
+[fridolin-ka45bd6d9]
+zeigt: Skoczek wchodzi do gry i pilnuje e4.
+fridolin: Skoczek wchodzi do gry i pilnuje E cztery.
+
+[fridolin-kc60edcd7]
+zeigt: Pion f kontroluje e4 i robi miejsce do gry na skrzydle królewskim.
+fridolin: Pion f kontroluje E cztery i robi miejsce do gry na skrzydle królewskim.
+
+[fridolin-kea70f715]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g7.
+fridolin: Ten goniec też pójdzie na długą przekątną, na G siedem.
+
+[fridolin-kd8ffd920]
+fridolin: Ten goniec też stoi teraz na długiej przekątnej i celuje w centrum.
+
+[fridolin-kbb1db7c6]
+zeigt: Czarne przygotowują posunięcie na e5.
+fridolin: Czarne przygotowują posunięcie na E pięć.
+
+[fridolin-k6d627166]
+zeigt: Stąd skoczek trzyma d5 pod kontrolą.
+fridolin: Stąd skoczek trzyma D pięć pod kontrolą.
+
+[fridolin-kdda73133]
+zeigt: Hetman pomaga w posunięciu na e5 i może przejść na skrzydło królewskie.
+fridolin: Hetman pomaga w posunięciu na E pięć i może przejść na skrzydło królewskie.
+
+[fridolin-k428857e7]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na e5.
+fridolin: Skoczek wchodzi do gry i później pomoże w posunięciu na E pięć.
+
+[fridolin-k331c313c]
+fridolin: Tu też goniec robi miejsce na roszadę.
+
+[fridolin-kff03ef3d]
+zeigt: Pion pilnuje d5 i otwiera hetmanowi drogę na c7.
+fridolin: Pion pilnuje D pięć i otwiera hetmanowi drogę na C siedem.
+
+[fridolin-k9e84fe14]
+zeigt: Pion atakuje skoczka na c6.
+fridolin: Pion atakuje skoczka na C sześć.
+
+[fridolin-k6e7c84f2]
+zeigt: Skoczek zwiększa nacisk na e4.
+fridolin: Skoczek zwiększa nacisk na E cztery.
+
+[fridolin-k0c5918a6]
+zeigt: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem c5.
+fridolin: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem C pięć.
+
+[fridolin-k254175bb]
+fridolin: Czarne zamykają centrum i zapewniają sobie tam miejsce.
+
+[fridolin-k2bd13fe7]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f1.
+fridolin: Pion wspiera D pięć i otwiera drogę gońcowi na F jeden.
+
+[fridolin-ke7ac3896]
+fridolin: Czarne poświęcają piona za szybkie groźby. Przy dokładnej grze białe stoją lepiej.
+
+[fridolin-k010b421a]
+zeigt: Hetman jeszcze raz atakuje e5.
+fridolin: Hetman jeszcze raz atakuje E pięć.
+
+[fridolin-kc2e5043a]
+zeigt: Hetman broni e5 z centrum.
+fridolin: Hetman broni E pięć z centrum.
+
+[fridolin-kbc310034]
+fridolin: Czarne ostatecznie oddają piona i otwierają linie dla swoich figur.
+
+[fridolin-k4086b79e]
+zeigt: Skoczek odbija i atakuje hetmana na d5.
+fridolin: Skoczek odbija i atakuje hetmana na D pięć.
+
+[fridolin-kba365523]
+fridolin: Białe najpierw wyprowadzają skoczka, a z pionami jeszcze czekają.
+
+[fridolin-k9162d035]
+fridolin: Czarne też czekają i wyprowadzają skoczka.
+
+[fridolin-k1846c99c]
+zeigt: Białe przygotowują posunięcie na e4.
+fridolin: Białe przygotowują posunięcie na E cztery.
+
+[fridolin-kc3d4b611]
+fridolin: Białe zajmują teraz centrum, gdy król jest już bezpieczny.
+
+[fridolin-k4004ccd0]
+fridolin: Czarne odpowiadają w centrum dokładnie tak samo.
+
+[fridolin-k7e145ce3]
+fridolin: Czarne zajmują miejsce w centrum.
+
+[fridolin-k1aff2259]
+zeigt: Pion wspiera d5.
+fridolin: Pion wspiera D pięć.
+
+[fridolin-k03ba5c7f]
+zeigt: Ten goniec też pójdzie na długą przekątną, na b2.
+fridolin: Ten goniec też pójdzie na długą przekątną, na B dwa.
+
+[fridolin-kc6f74c50]
+fridolin: Czarne zyskują przestrzeń na skrzydle hetmańskim.
+
+[fridolin-k35c489de]
+zeigt: Skoczek wchodzi do gry i pilnuje d4.
+fridolin: Skoczek wchodzi do gry i pilnuje D cztery.
+
+[fridolin-ke38aee2f]
+zeigt: Pion nie wpuszcza figur przeciwnika na d4.
+fridolin: Pion nie wpuszcza figur przeciwnika na D cztery.
+
+[fridolin-k29f6a39f]
+fridolin: Czarne ustawiają w centrum dwa piony obok siebie.
+
+[fridolin-kff1dc555]
+zeigt: Białe kontrują w centrum i atakują d5.
+fridolin: Białe kontrują w centrum i atakują D pięć.
+
+[fridolin-k7d68fd85]
+zeigt: Pion kontroluje d4, ale nie zajmuje od razu centrum.
+fridolin: Pion kontroluje D cztery, ale nie zajmuje od razu centrum.
+
+[fridolin-kadbcc9a8]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d5.
+fridolin: Odpowiedź jest lustrzana: ten pion kontroluje D pięć.
+
+[fridolin-kbbcec40d]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d5.
+fridolin: Ten skoczek też ma na oku centrum, zwłaszcza D pięć.
+
+[fridolin-k5b4d8004]
+fridolin: Białe otwierają centrum, gdy tylko król jest bezpieczny.
+
+[fridolin-k5b352fc0]
+fridolin: Czarne wymieniają piona c na piona z centrum.
+
+[fridolin-k3762af3e]
+fridolin: Białe zajmują miejsce w centrum.
+
+[fridolin-kd18fe8ce]
+zeigt: Pion kontroluje d5, ale nie zajmuje od razu centrum.
+fridolin: Pion kontroluje D pięć, ale nie zajmuje od razu centrum.
+
+[fridolin-kb8dad138]
+zeigt: Skoczek idzie na e2, aby pion f mógł się ruszać.
+fridolin: Skoczek idzie na E dwa, aby pion f mógł się ruszać.
+
+[fridolin-k1bdbc455]
+zeigt: Skoczek wchodzi do gry i przygotowuje d5.
+fridolin: Skoczek wchodzi do gry i przygotowuje D pięć.
+
+[fridolin-k99dde655]
+fridolin: Białe wymieniają piona c na piona z centrum.
+
+[fridolin-kf9207405]
+zeigt: Goniec atakuje skoczka na d5.
+fridolin: Goniec atakuje skoczka na D pięć.
+
+[fridolin-ke5f04728]
+zeigt: Pion zwalnia drogę gońcowi na c1.
+fridolin: Pion zwalnia drogę gońcowi na C jeden.
+
+[fridolin-k8fbed905]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d4.
+fridolin: Odpowiedź jest lustrzana: ten pion kontroluje D cztery.
+
+[fridolin-kb9cc8250]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d4.
+fridolin: Ten skoczek też ma na oku centrum, zwłaszcza D cztery.
+
+[fridolin-k72c29f23]
+zeigt: Stąd skoczek trzyma d4 pod kontrolą.
+fridolin: Stąd skoczek trzyma D cztery pod kontrolą.
+
+[fridolin-k120184d2]
+fridolin: Teraz wszystkie cztery skoczki stoją na swoich naturalnych polach.
+
+[fridolin-k1e841a7a]
+zeigt: Ten pion też robi miejsce gońcowi, temu na c8.
+fridolin: Ten pion też robi miejsce gońcowi, temu na C osiem.
+
+[fridolin-k5926a899]
+zeigt: Białe przygotowują posunięcie na b4.
+fridolin: Białe przygotowują posunięcie na B cztery.
+
+[fridolin-k9e5f7ae1]
+zeigt: Wieża pomaga w posunięciu na b4.
+fridolin: Wieża pomaga w posunięciu na B cztery.
+
+[fridolin-ke433bc91]
+zeigt: Ta wieża też pomaga, tutaj w posunięciu na b5.
+fridolin: Ta wieża też pomaga, tutaj w posunięciu na B pięć.
+
+[fridolin-k2117139a]
+zeigt: Tak samo ten pion nie wpuszcza figur na d5.
+fridolin: Tak samo ten pion nie wpuszcza figur na D pięć.
+
+[fridolin-k21b82200]
+zeigt: Skoczek idzie na e2 i nie zasłania gońca na g2.
+fridolin: Skoczek idzie na E dwa i nie zasłania gońca na G dwa.
+
+[fridolin-kfebb282b]
+zeigt: Ten skoczek też idzie na e7, aby nie zasłaniać gońca na g7.
+fridolin: Ten skoczek też idzie na E siedem, aby nie zasłaniać gońca na G siedem.
+
+[fridolin-k5806341a]
+zeigt: Pion otwiera gońca na f1, który teraz broni c4.
+fridolin: Pion otwiera gońca na F jeden, który teraz broni C cztery.
+
+[fridolin-k29e285e2]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f8.
+fridolin: Pion wspiera D pięć i otwiera drogę gońcowi na F osiem.
+
+[fridolin-k0c1c252a]
+zeigt: Goniec dostaje miejsce na b2. Stamtąd celuje przez całą szachownicę.
+fridolin: Goniec dostaje miejsce na B dwa. Stamtąd celuje przez całą szachownicę.
+
+[fridolin-ka8286ea3]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e4.
+fridolin: Ten skoczek też ma na oku centrum, zwłaszcza E cztery.
+
+[fridolin-k7382fdb3]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na g2.
+fridolin: Białe zaczynają spokojnie. Goniec dostaje miejsce na G dwa.
+
+[fridolin-k6ab2a43d]
+zeigt: Pion hamuje posunięcie na e4.
+fridolin: Pion hamuje posunięcie na E cztery.
+
+[fridolin-k51aa0120]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na b2.
+fridolin: Białe zaczynają spokojnie. Goniec dostaje miejsce na B dwa.
+
+[fridolin-k99a2b70d]
+zeigt: Goniec z daleka atakuje e5.
+fridolin: Goniec z daleka atakuje E pięć.
+
+[fridolin-kaef8a2fb]
+zeigt: Pion zwalnia drogę gońcowi na f1.
+fridolin: Pion zwalnia drogę gońcowi na F jeden.
+
+[fridolin-kc1e2f9a4]
+zeigt: Goniec broni e5 i robi miejsce na roszadę.
+fridolin: Goniec broni E pięć i robi miejsce na roszadę.
+
+[fridolin-k46d040ae]
+fridolin: Szach zmusza białe do ruchu pionem przed własnym królem.
+
+[fridolin-kf810d13d]
+fridolin: Pion zasłania króla i atakuje hetmana.
+
+[fridolin-k93033c0d]
+zeigt: Hetman wraca i broni e5.
+fridolin: Hetman wraca i broni E pięć.
+
+[fridolin-k4b6182bc]
+zeigt: Goniec bierze e5 na cel.
+fridolin: Goniec bierze E pięć na cel.
+
+[fridolin-k0a037936]
+zeigt: Pion f kontroluje e5 i robi miejsce do gry na skrzydle królewskim.
+fridolin: Pion f kontroluje E pięć i robi miejsce do gry na skrzydle królewskim.
+
+[fridolin-kf67d2548]
+fridolin: Czarne poświęcają piona, aby szybko zaatakować.
+
+[fridolin-ka007d87b]
+zeigt: Czarne atakują e5 i chcą otworzyć linie dla gońców.
+fridolin: Czarne atakują E pięć i chcą otworzyć linie dla gońców.
+
+[fridolin-k46d14b80]
+fridolin: Goniec odbija i celuje w skrzydło królewskie białych.
+
+[fridolin-kfc6e7197]
+zeigt: Czarne atakują i chcą przegonić skoczka z f3.
+fridolin: Czarne atakują i chcą przegonić skoczka z F trzy.
+
+[fridolin-kc4752871]
+zeigt: Białe najpierw wyprowadzają skoczka. Pilnuje on d5 i e4.
+fridolin: Białe najpierw wyprowadzają skoczka. Pilnuje on D pięć i E cztery.
+
+[fridolin-k10ec1313]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c3.
+fridolin: Pion zyskuje przestrzeń i atakuje skoczka na C trzy.
+
+[fridolin-ka0a11a07]
+zeigt: Skoczek ustępuje. Chce przejść przez g3 na skrzydło królewskie.
+fridolin: Skoczek ustępuje. Chce przejść przez G trzy na skrzydło królewskie.
+
+[fridolin-k65fc2edb]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f8.
+fridolin: Pion wspiera D cztery i otwiera drogę gońcowi na F osiem.
+
+[fridolin-kef2c7665]
+zeigt: Skoczek zwalnia drogę gońcowi na f1.
+fridolin: Skoczek zwalnia drogę gońcowi na F jeden.
+
+[fridolin-k0dc7cd9a]
+zeigt: Goniec wchodzi do gry i pilnuje c4.
+fridolin: Goniec wchodzi do gry i pilnuje C cztery.
+
+[fridolin-k8b20a403]
+zeigt: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają b2 dla gońca.
+fridolin: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają B dwa dla gońca.
+
+[fridolin-k3133348a]
+zeigt: Czarne odpowiadają w centrum i atakują b4.
+fridolin: Czarne odpowiadają w centrum i atakują B cztery.
+
+[fridolin-k0405dd8b]
+zeigt: Czarne wymieniają: goniec bije b4, a białe dostają w zamian e5.
+fridolin: Czarne wymieniają: goniec bije B cztery, a białe dostają w zamian E pięć.
+
+[fridolin-kfb2b65e0]
+fridolin: Goniec bije piona z centrum. Taki liczy się bardziej niż pion z boku.
+
+[fridolin-kbbe6c11e]
+fridolin: Białe niespodziewanie ruszają na skrzydle królewskim. Osłabia to jednak własnego króla.
+
+[fridolin-k8c92c829]
+zeigt: Czarne odpowiadają w centrum i atakują g4.
+fridolin: Czarne odpowiadają w centrum i atakują G cztery.
+
+[fridolin-k41936000]
+zeigt: Ten pion też broni: wspiera g4.
+fridolin: Ten pion też broni: wspiera G cztery.
+
+[fridolin-k9dd800e0]
+zeigt: Skoczek broni d5 i nie blokuje piona f.
+fridolin: Skoczek broni D pięć i nie blokuje piona f.
+
+[fridolin-k507285b6]
+fridolin: Obejrzyj ruchy po kolei. O każdym powiem ci, do czego służy.
+
+[fridolin-k74ebc619]
+fridolin: Teraz grasz ty. Pokażę figurę i jej pole.
+
+[fridolin-k8ce225d7]
+fridolin: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[fridolin-k2690687b]
+fridolin: Tym razem bez błędów i podpowiedzi. Cały fragment zagrany poprawnie.
+
+[fridolin-kc4e65bad]
+fridolin: Udało się z podpowiedzią. Teraz spróbuj bez niej.
+
+[fridolin-k56a87cc2]
+fridolin: Obejrzane. Teraz spróbuj samodzielnie.
+
+[fridolin-kaa2bdd4e]
+fridolin: Ukończone z pomocą. To też postęp.
+
+[fridolin-k6f1a6c1d]
+fridolin: Ukończone samodzielnie. Powtórzymy po przerwie.
+
+[fridolin-k65390959]
+fridolin: Ukończone z pomocą. Spróbuj ponownie zagrać ten fragment samodzielnie — twoje postępy zostają zachowane.
+
 [fridolin-k9e26a44d]
 zeigt: Zobacz pierwszy ruch: stuknij › (następny ruch).
 fridolin: Zobacz pierwszy ruch. Dotknij strzałki.
@@ -12802,20 +16964,17 @@ fridolin: Pionek przeszedł.
 [fridolin-k9c71d8f3]
 fridolin: Za dużo ruchów.
 
-[fridolin-k9f486189]
-fridolin: Rozwiązane! Mocno.
+[fridolin-kb20d6351]
+fridolin: Poprawnie. Wyjątkowo nie mam zastrzeżeń.
 
-[fridolin-k106b26f5]
-fridolin: To było rozwiązanie.
+[fridolin-kf2b79543]
+fridolin: Dobrze, choć okrężną drogą.
 
-[fridolin-k94d0afc7]
-fridolin: Z podpowiedzią
+[fridolin-k61941df2]
+fridolin: Rozwiązane. Część zasługi przypisuję sobie.
 
-[fridolin-k3c46f574]
-fridolin: Po wskazaniu figury
-
-[fridolin-kabb63b00]
-fridolin: Samodzielna poprawka
+[fridolin-k4106dc6a]
+fridolin: Godne ubolewania. Rozwiązanie było takie.
 
 [fridolin-kc2be27c1]
 fridolin: Wieża
@@ -13487,9 +17646,6 @@ fridolin: Po ponownym sprawdzeniu: to wcale nie był błąd.
 [fridolin-kfdf487ad]
 fridolin: Partia omówiona
 
-[fridolin-k8ce225d7]
-fridolin: Udało się! Znasz następny ruch? Po prostu graj dalej.
-
 [fridolin-k9c2f7d84]
 fridolin: Zbijasz piona.
 
@@ -14113,6 +18269,1051 @@ irina: Białe zachowują gońca i nacisk na F sześć.
 zeigt: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec c8 wchodzi do gry przez b7 i celuje w centrum. Później czarne często uwalniają się ruchem …c5.
 irina: Wariant Tartakowera: czarne rozwiązują swój główny problem. Goniec C osiem wchodzi do gry przez B siedem i celuje w centrum. Później czarne często uwalniają się ruchem C pięć.
 
+[irina-kdd5cf62d]
+irina: Białe zajmują centrum i otwierają drogę hetmanowi i gońcowi.
+
+[irina-k8abf07b9]
+irina: Czarne odpowiadają w centrum i też otwierają hetmana i gońca.
+
+[irina-k4b6e17f9]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e5.
+irina: Skoczek wchodzi do gry i od razu atakuje E pięć.
+
+[irina-kf844e27a]
+zeigt: Skoczek broni e5 i przy okazji wchodzi do gry.
+irina: Skoczek broni E pięć i przy okazji wchodzi do gry.
+
+[irina-k40fdb3fe]
+zeigt: Ten skoczek też pomaga: broni e4.
+irina: Ten skoczek też pomaga: broni E cztery.
+
+[irina-kae7e65c3]
+irina: Teraz wyszły wszystkie cztery skoczki. Stąd nazwa debiutu.
+
+[irina-ka21cfa2f]
+zeigt: Goniec atakuje skoczka na c6, który broni e5.
+irina: Goniec atakuje skoczka na C sześć, który broni E pięć.
+
+[irina-k9c914cd6]
+zeigt: Czarne robią to samo i atakują skoczka na c3, który broni e4.
+irina: Czarne robią to samo i atakują skoczka na C trzy, który broni E cztery.
+
+[irina-k18c964b8]
+irina: Król jest bezpieczny, a wieża zbliża się do centrum.
+
+[irina-k4831dde2]
+irina: Ten król też jest już bezpieczny.
+
+[irina-kc98a7246]
+zeigt: Pion wspiera e4 i otwiera drogę gońcowi na c1.
+irina: Pion wspiera E cztery i otwiera drogę gońcowi na C jeden.
+
+[irina-k25c2c009]
+zeigt: Ten pion wspiera e5 i robi miejsce gońcowi na c8.
+irina: Ten pion wspiera E pięć i robi miejsce gońcowi na C osiem.
+
+[irina-ke3a32311]
+zeigt: Goniec wiąże skoczka na f6 z hetmanem.
+irina: Goniec wiąże skoczka na F sześć z hetmanem.
+
+[irina-k0fde29f0]
+irina: Goniec bije skoczka. Po odbiciu białe mają zdwojone piony.
+
+[irina-ke71d4ece]
+irina: Białe odbijają pionem. Linia b zwalnia się przy tym dla wieży.
+
+[irina-k33e4eca6]
+zeigt: Hetman schodzi z drogi: skoczek chce iść przez d8 na e6 i stamtąd przegonić gońca.
+irina: Hetman schodzi z drogi: skoczek chce iść przez D osiem na E sześć i stamtąd przegonić gońca.
+
+[irina-k359f70c2]
+zeigt: Białe otwierają centrum i przy tym atakują e5.
+irina: Białe otwierają centrum i przy tym atakują E pięć.
+
+[irina-k342f33b1]
+zeigt: Czarne wymieniają w centrum, zamiast dalej bronić e5.
+irina: Czarne wymieniają w centrum, zamiast dalej bronić E pięć.
+
+[irina-k562218f1]
+irina: Skoczek odzyskuje piona i mocno stoi w centrum.
+
+[irina-k803e8509]
+zeigt: Skoczek bierze się za e4.
+irina: Skoczek bierze się za E cztery.
+
+[irina-ke4df2783]
+irina: Białe wymieniają skoczki, aby pion e mógł od razu ruszyć naprzód.
+
+[irina-k826b633e]
+irina: Czarne odbijają pionem b i wzmacniają centrum.
+
+[irina-k56832ccd]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na f6.
+irina: Pion zyskuje przestrzeń i atakuje skoczka na F sześć.
+
+[irina-kcd19053d]
+zeigt: Hetman wiąże piona na e5 z królem. Nie wolno mu bić skoczka.
+irina: Hetman wiąże piona na E pięć z królem. Nie wolno mu bić skoczka.
+
+[irina-k42479b15]
+zeigt: Hetman usuwa związanie i broni e5. Teraz skoczek musi odejść.
+irina: Hetman usuwa związanie i broni E pięć. Teraz skoczek musi odejść.
+
+[irina-k2612d9f8]
+irina: Skoczek ustępuje i zostaje w centrum.
+
+[irina-kf7be1782]
+zeigt: Pion atakuje skoczka na d5.
+irina: Pion atakuje skoczka na D pięć.
+
+[irina-kf3fc9073]
+zeigt: Goniec wiąże piona na c4: za nim stoi hetman.
+irina: Goniec wiąże piona na C cztery: za nim stoi hetman.
+
+[irina-k7e6a70ae]
+zeigt: Zamiast bronić e5, czarne same atakują e4.
+irina: Zamiast bronić E pięć, czarne same atakują E cztery.
+
+[irina-kdb7d4888]
+zeigt: Pion na e5 nie jest broniony, więc białe go biją.
+irina: Pion na E pięć nie jest broniony, więc białe go biją.
+
+[irina-ke7b75b0b]
+zeigt: Najpierw trzeba przegonić skoczka. Bicie od razu na e4 byłoby błędem.
+irina: Najpierw trzeba przegonić skoczka. Bicie od razu na E cztery byłoby błędem.
+
+[irina-kbeb06c13]
+irina: Skoczek chroni się w bezpieczne miejsce.
+
+[irina-k3f472beb]
+irina: Czarne odzyskują piona.
+
+[irina-k94c717af]
+zeigt: Pion wchodzi do centrum i robi miejsce gońcowi na c1.
+irina: Pion wchodzi do centrum i robi miejsce gońcowi na C jeden.
+
+[irina-k236bc2ce]
+zeigt: Pion mocno wspiera skoczka na e4.
+irina: Pion mocno wspiera skoczka na E cztery.
+
+[irina-ke703441b]
+zeigt: Goniec atakuje skoczka na e4 i robi miejsce na roszadę.
+irina: Goniec atakuje skoczka na E cztery i robi miejsce na roszadę.
+
+[irina-k11a7380e]
+zeigt: Skoczek bierze się za d4.
+irina: Skoczek bierze się za D cztery.
+
+[irina-k1c5c4a1f]
+irina: Goniec wchodzi do gry i robi miejsce na roszadę.
+
+[irina-kf13eefb4]
+zeigt: Białe atakują d5, oparcie skoczka na e4.
+irina: Białe atakują D pięć, oparcie skoczka na E cztery.
+
+[irina-k167a341f]
+zeigt: Skoczek atakuje gońca, który naciska na e4.
+irina: Skoczek atakuje gońca, który naciska na E cztery.
+
+[irina-k2ffa62fb]
+zeigt: Czarne bronią e5 pionem. To solidne, ale goniec na f8 ma za nim trochę ciasno.
+irina: Czarne bronią E pięć pionem. To solidne, ale goniec na F osiem ma za nim trochę ciasno.
+
+[irina-k2322d31d]
+zeigt: Skoczek broni e4 i przy okazji wchodzi do gry.
+irina: Skoczek broni E cztery i przy okazji wchodzi do gry.
+
+[irina-k6300281b]
+zeigt: Ten skoczek też pomaga: broni e5.
+irina: Ten skoczek też pomaga: broni E pięć.
+
+[irina-k63fe3520]
+zeigt: Goniec celuje w f7, najsłabszy punkt czarnych.
+irina: Goniec celuje w F siedem, najsłabszy punkt czarnych.
+
+[irina-kb09d7816]
+zeigt: Białe oferują piona, aby odciągnąć e5 i otworzyć linię f.
+irina: Białe oferują piona, aby odciągnąć E pięć i otworzyć linię f.
+
+[irina-k81c9c82b]
+irina: Czarne przyjmują ofertę i mają piona więcej.
+
+[irina-k7009c7d1]
+zeigt: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na h4.
+irina: Skoczek wchodzi do gry i nie dopuszcza do szacha hetmanem na H cztery.
+
+[irina-k4498218c]
+zeigt: Czarne bronią zdobytego piona na f4.
+irina: Czarne bronią zdobytego piona na F cztery.
+
+[irina-ka2bc1c06]
+irina: Białe od razu atakują łańcuch pionów, zanim czarne go umocnią.
+
+[irina-kfe93cea6]
+zeigt: Pion atakuje skoczka na f3.
+irina: Pion atakuje skoczka na F trzy.
+
+[irina-k09dfc09e]
+zeigt: Skoczek wskakuje do centrum i atakuje g4.
+irina: Skoczek wskakuje do centrum i atakuje G cztery.
+
+[irina-kcb416e3b]
+zeigt: Skoczek broni g4 i jednocześnie atakuje e4.
+irina: Skoczek broni G cztery i jednocześnie atakuje E cztery.
+
+[irina-k696c089c]
+zeigt: Skoczek wchodzi do gry i od razu atakuje e4.
+irina: Skoczek wchodzi do gry i od razu atakuje E cztery.
+
+[irina-k820f79e9]
+zeigt: Pion atakuje e5 z boku.
+irina: Pion atakuje E pięć z boku.
+
+[irina-k9755f6cb]
+zeigt: Czarne odpowiadają w centrum i atakują e4.
+irina: Czarne odpowiadają w centrum i atakują E cztery.
+
+[irina-k38356aa6]
+zeigt: Białe biją piona i atakują przy tym skoczka na f6.
+irina: Białe biją piona i atakują przy tym skoczka na F sześć.
+
+[irina-k3af96932]
+zeigt: Czarne przygotowują posunięcie na d5. Goniec na c8 ma za pionem na razie ciasno.
+irina: Czarne przygotowują posunięcie na D pięć. Goniec na C osiem ma za pionem na razie ciasno.
+
+[irina-kf0c2ecfa]
+irina: Białe ustawiają w centrum dwa piony obok siebie.
+
+[irina-kd43a14a8]
+zeigt: Goniec wiąże skoczka na c3 z królem. W ten sposób e4 traci ochronę.
+irina: Goniec wiąże skoczka na C trzy z królem. W ten sposób E cztery traci ochronę.
+
+[irina-ke9f87527]
+irina: Pion idzie naprzód, zyskuje przestrzeń i ścieśnia czarne.
+
+[irina-k58dcbf4c]
+zeigt: Czarne atakują d4, podstawę białego łańcucha pionów.
+irina: Czarne atakują D cztery, podstawę białego łańcucha pionów.
+
+[irina-k71fb2a5b]
+irina: Białe pytają gońca: bić czy się cofnąć?
+
+[irina-k9da1cecb]
+zeigt: Białe odbijają i w ten sposób wspierają d4.
+irina: Białe odbijają i w ten sposób wspierają D cztery.
+
+[irina-kc34631a8]
+zeigt: Na f6 pion zbiłby skoczka. Dlatego idzie on na e7.
+irina: Na F sześć pion zbiłby skoczka. Dlatego idzie on na E siedem.
+
+[irina-kd848ef03]
+zeigt: Hetman atakuje g7. Brakuje tam czarnego gońca do obrony.
+irina: Hetman atakuje G siedem. Brakuje tam czarnego gońca do obrony.
+
+[irina-k9a769ee9]
+zeigt: Król chroni się i broni g7.
+irina: Król chroni się i broni G siedem.
+
+[irina-k3c109714]
+zeigt: Czarne przygotowują posunięcie na d5 i nie zamykają drogi gońcowi na c8.
+irina: Czarne przygotowują posunięcie na D pięć i nie zamykają drogi gońcowi na C osiem.
+
+[irina-k1fccc3c2]
+irina: Czarne wymieniają w centrum i wywabiają skoczka do przodu.
+
+[irina-k5c235785]
+zeigt: Goniec wychodzi przed piony i atakuje skoczka na e4.
+irina: Goniec wychodzi przed piony i atakuje skoczka na E cztery.
+
+[irina-kc4781e74]
+zeigt: Skoczek ustępuje i sam atakuje gońca na f5.
+irina: Skoczek ustępuje i sam atakuje gońca na F pięć.
+
+[irina-k979a56cc]
+irina: Goniec ustępuje i zostaje na tej samej przekątnej.
+
+[irina-k93a983de]
+irina: Białe grożą, że następnym ruchem piona zamkną gońca.
+
+[irina-k76d29bc7]
+zeigt: Pion tworzy gońcowi pole odwrotu na h7.
+irina: Pion tworzy gońcowi pole odwrotu na H siedem.
+
+[irina-kaba79669]
+zeigt: Skoczek wchodzi do gry i chce iść dalej na e5.
+irina: Skoczek wchodzi do gry i chce iść dalej na E pięć.
+
+[irina-k7b861a34]
+zeigt: Skoczek wchodzi do gry i pilnuje e5.
+irina: Skoczek wchodzi do gry i pilnuje E pięć.
+
+[irina-k5d8688f5]
+zeigt: Pion zyskuje przestrzeń i atakuje gońca na g6.
+irina: Pion zyskuje przestrzeń i atakuje gońca na G sześć.
+
+[irina-k26ae2631]
+zeigt: W ten sposób silnemu gońcowi na h7 proponuje się wymianę.
+irina: W ten sposób silnemu gońcowi na H siedem proponuje się wymianę.
+
+[irina-kb2a1f10e]
+irina: Czarne zgadzają się na wymianę.
+
+[irina-k5236f1cb]
+irina: Hetman odbija i wchodzi do gry.
+
+[irina-k838615a7]
+irina: Czarne na razie oddają białym centrum i zaatakują je później.
+
+[irina-k2ca0267c]
+zeigt: Goniec dostaje miejsce na g7. Stamtąd celuje przez całą szachownicę.
+irina: Goniec dostaje miejsce na G siedem. Stamtąd celuje przez całą szachownicę.
+
+[irina-k6c3f2835]
+zeigt: Goniec wspiera d4 i zwalnia drogę hetmanowi oraz długiej roszadzie.
+irina: Goniec wspiera D cztery i zwalnia drogę hetmanowi oraz długiej roszadzie.
+
+[irina-k006f0933]
+irina: Goniec zajmuje miejsce na długiej przekątnej. Wkrótce będzie można roszować.
+
+[irina-k44817e36]
+zeigt: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na h6.
+irina: Hetman zwalnia drogę długiej roszadzie i wspiera ruch gońcem na H sześć.
+
+[irina-keadf605f]
+zeigt: Czarne przygotowują posunięcie na b5.
+irina: Czarne przygotowują posunięcie na B pięć.
+
+[irina-kfcdc3357]
+zeigt: Pion wspiera e4 i nie wpuszcza skoczka na g4.
+irina: Pion wspiera E cztery i nie wpuszcza skoczka na G cztery.
+
+[irina-k4edd4bc8]
+zeigt: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z c3.
+irina: Czarne ruszają na skrzydle hetmańskim i grożą przegonieniem skoczka z C trzy.
+
+[irina-k61bc1af3]
+zeigt: Goniec stoi na długiej przekątnej i celuje w d4.
+irina: Goniec stoi na długiej przekątnej i celuje w D cztery.
+
+[irina-kd7439e88]
+zeigt: Pion hamuje posunięcie na e5.
+irina: Pion hamuje posunięcie na E pięć.
+
+[irina-k7e6bd8c5]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na c5.
+irina: Skoczek wchodzi do gry i później pomoże w posunięciu na C pięć.
+
+[irina-k3240f85c]
+irina: Białe biją piona i wywabiają hetmana.
+
+[irina-k8e0216bc]
+irina: Czarne odzyskują piona. Za to hetman wcześnie stoi na otwartym polu.
+
+[irina-kdb9f8274]
+zeigt: Skoczek wchodzi do gry i atakuje hetmana na d5.
+irina: Skoczek wchodzi do gry i atakuje hetmana na D pięć.
+
+[irina-kdd527338]
+irina: Hetman idzie na skraj. Tam nie tak łatwo go przegonić.
+
+[irina-kf0f31e53]
+zeigt: Skoczek wchodzi do gry i pilnuje d5.
+irina: Skoczek wchodzi do gry i pilnuje D pięć.
+
+[irina-kee71ceae]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e5.
+irina: Ten skoczek też ma na oku centrum, zwłaszcza E pięć.
+
+[irina-ka6c11795]
+irina: Goniec wychodzi, zanim pion e zamknie mu drogę.
+
+[irina-kf659755a]
+zeigt: Skoczek atakuje e4 i wywabia białe piony do przodu.
+irina: Skoczek atakuje E cztery i wywabia białe piony do przodu.
+
+[irina-kf3c2fe8a]
+zeigt: Pion atakuje e5.
+irina: Pion atakuje E pięć.
+
+[irina-kb94a383a]
+zeigt: Goniec wiąże skoczka na f3 z hetmanem.
+irina: Goniec wiąże skoczka na F trzy z hetmanem.
+
+[irina-k641eaa3b]
+irina: Goniec usuwa związanie i robi miejsce na roszadę.
+
+[irina-k70009bac]
+zeigt: Pion mocno wspiera skoczka na d5.
+irina: Pion mocno wspiera skoczka na D pięć.
+
+[irina-kda0fa9d8]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na d5.
+irina: Pion zyskuje przestrzeń i atakuje skoczka na D pięć.
+
+[irina-k9e3e72d1]
+zeigt: Skoczek ustępuje i atakuje c4.
+irina: Skoczek ustępuje i atakuje C cztery.
+
+[irina-ka88358e7]
+irina: Czarne najpierw wyprowadzają skoczka i nie zdradzają jeszcze planu.
+
+[irina-k8dd25cb1]
+zeigt: Goniec dostaje miejsce na b7. Stamtąd celuje przez całą szachownicę.
+irina: Goniec dostaje miejsce na B siedem. Stamtąd celuje przez całą szachownicę.
+
+[irina-k9397b7bb]
+zeigt: Goniec bierze e4 na cel.
+irina: Goniec bierze E cztery na cel.
+
+[irina-k308a85a3]
+zeigt: Goniec broni e4 i robi miejsce na roszadę.
+irina: Goniec broni E cztery i robi miejsce na roszadę.
+
+[irina-k95445e9e]
+zeigt: Pion zwalnia drogę gońcowi na f8.
+irina: Pion zwalnia drogę gońcowi na F osiem.
+
+[irina-kad18ec2f]
+zeigt: Pion atakuje d4 z boku.
+irina: Pion atakuje D cztery z boku.
+
+[irina-ka46f5b83]
+zeigt: Pion mocno wspiera d4. Gdy ktoś tam zbije, odbije pion.
+irina: Pion mocno wspiera D cztery. Gdy ktoś tam zbije, odbije pion.
+
+[irina-k79c5ffb3]
+irina: Białe zajmują centrum. Tego piona od razu broni hetman.
+
+[irina-k7d5e4808]
+zeigt: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać e4.
+irina: Skoczek wchodzi do gry i nie pozwala białym od razu zagrać E cztery.
+
+[irina-k3f486f2a]
+zeigt: Białe zyskują przestrzeń i biorą d5 pod kontrolę.
+irina: Białe zyskują przestrzeń i biorą D pięć pod kontrolę.
+
+[irina-k9f6585c3]
+zeigt: Skoczek wchodzi do gry i przygotowuje e4.
+irina: Skoczek wchodzi do gry i przygotowuje E cztery.
+
+[irina-kfb71a8e7]
+zeigt: Goniec wiąże skoczka na c3 z królem. Dlatego pion jeszcze nie pójdzie na e4.
+irina: Goniec wiąże skoczka na C trzy z królem. Dlatego pion jeszcze nie pójdzie na E cztery.
+
+[irina-k6cc2f8db]
+zeigt: Hetman broni c3. Po wymianie odbije tam sam, bez zdwojonych pionów.
+irina: Hetman broni C trzy. Po wymianie odbije tam sam, bez zdwojonych pionów.
+
+[irina-kd9218d2b]
+irina: Goniec bije skoczka, zanim sam zostanie przepędzony.
+
+[irina-k7bee2585]
+irina: Hetman odbija. Białe mają teraz dwa gońce przeciw gońcowi i skoczkowi.
+
+[irina-k707102bd]
+zeigt: Czarne odpowiadają w centrum i atakują c4.
+irina: Czarne odpowiadają w centrum i atakują C cztery.
+
+[irina-k60da8f86]
+irina: Czarne biją piona i wywabiają hetmana do przodu.
+
+[irina-k864d955d]
+irina: Hetman odzyskuje piona.
+
+[irina-k9bc9334c]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g2.
+irina: Ten goniec też pójdzie na długą przekątną, na G dwa.
+
+[irina-k2b093689]
+zeigt: Goniec atakuje c4 i przeszkadza białym w ustawieniu figur.
+irina: Goniec atakuje C cztery i przeszkadza białym w ustawieniu figur.
+
+[irina-k2121f8a1]
+zeigt: Pion wspiera c4.
+irina: Pion wspiera C cztery.
+
+[irina-k1566d713]
+irina: Szach ściąga białego gońca na gorsze pole.
+
+[irina-k701a40c7]
+irina: Goniec zasłania króla i proponuje wymianę.
+
+[irina-kbd724282]
+zeigt: Goniec się cofa. Biały goniec na d2 przeszkadza teraz własnym figurom.
+irina: Goniec się cofa. Biały goniec na D dwa przeszkadza teraz własnym figurom.
+
+[irina-k31b0ff15]
+zeigt: Czarne przygotowują posunięcie na d5.
+irina: Czarne przygotowują posunięcie na D pięć.
+
+[irina-k940bf686]
+zeigt: Goniec znajduje lepsze pole i zwalnia d2 dla skoczka.
+irina: Goniec znajduje lepsze pole i zwalnia D dwa dla skoczka.
+
+[irina-kdefe294b]
+zeigt: Goniec dostaje miejsce na g2. Stamtąd celuje przez całą szachownicę.
+irina: Goniec dostaje miejsce na G dwa. Stamtąd celuje przez całą szachownicę.
+
+[irina-k8bbe6bcd]
+zeigt: Goniec bierze d5 na cel.
+irina: Goniec bierze D pięć na cel.
+
+[irina-k61f1db61]
+irina: Czarne biją piona, ale otwierają przy tym przekątną białemu gońcowi.
+
+[irina-k6a494163]
+zeigt: Hetman atakuje c4 i chce odzyskać piona.
+irina: Hetman atakuje C cztery i chce odzyskać piona.
+
+[irina-k98a308bc]
+zeigt: Pion zyskuje przestrzeń i atakuje hetmana na c4.
+irina: Pion zyskuje przestrzeń i atakuje hetmana na C cztery.
+
+[irina-k4582c3ab]
+irina: Hetman ustępuje i zostaje na linii c.
+
+[irina-k851b2001]
+irina: Goniec staje naprzeciw białego gońca na długiej przekątnej.
+
+[irina-kc127e21b]
+irina: Białe budują szerokie centrum pionowe.
+
+[irina-k05a2aa50]
+zeigt: Skoczek broni d4 i przy okazji wchodzi do gry.
+irina: Skoczek broni D cztery i przy okazji wchodzi do gry.
+
+[irina-ka76d2418]
+zeigt: Czarne odpowiadają w centrum i atakują d4.
+irina: Czarne odpowiadają w centrum i atakują D cztery.
+
+[irina-kb8cead55]
+zeigt: Skoczek zwiększa nacisk na d4.
+irina: Skoczek zwiększa nacisk na D cztery.
+
+[irina-k33597402]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c6.
+irina: Pion zyskuje przestrzeń i atakuje skoczka na C sześć.
+
+[irina-kec804f28]
+irina: Skoczek ustępuje i idzie na skrzydło królewskie. Tam czarne chcą atakować.
+
+[irina-kf7c104f9]
+irina: Białe wymieniają i ściągają skoczka do centrum.
+
+[irina-k7914b9f7]
+irina: Skoczek idzie na wymianę, zamiast się cofać.
+
+[irina-kce40e9be]
+zeigt: Z e2 skoczek broni d4. Gdy goniec przyjdzie na g4, przegoni go pion f.
+irina: Z E dwa skoczek broni D cztery. Gdy goniec przyjdzie na G cztery, przegoni go pion f.
+
+[irina-k2f02fbfa]
+zeigt: Goniec jeszcze mocniej wspiera d4.
+irina: Goniec jeszcze mocniej wspiera D cztery.
+
+[irina-k3860f411]
+irina: Pion przechodzi obok i ścieśnia czarne.
+
+[irina-k69304778]
+zeigt: Pion atakuje d5 z boku.
+irina: Pion atakuje D pięć z boku.
+
+[irina-kcc38fa53]
+zeigt: Skoczek broni d5 i przy okazji wchodzi do gry.
+irina: Skoczek broni D pięć i przy okazji wchodzi do gry.
+
+[irina-kae352db3]
+irina: Czarne wymieniają i otwierają linię e.
+
+[irina-k5679f9c3]
+irina: Pion odbija i utrzymuje przewagę przestrzeni.
+
+[irina-k7d6311a6]
+zeigt: Skoczek wchodzi do gry i przygotowuje e5.
+irina: Skoczek wchodzi do gry i przygotowuje E pięć.
+
+[irina-k19cc201d]
+zeigt: Wieża idzie na linię e i atakuje e4.
+irina: Wieża idzie na linię e i atakuje E cztery.
+
+[irina-kbc3d4697]
+irina: Czarne poświęcają piona, aby otworzyć linie na skrzydle hetmańskim.
+
+[irina-k734da0de]
+irina: Białe przyjmują ofertę i mają piona więcej.
+
+[irina-kd990a2d0]
+irina: Czarne od razu proponują kolejną wymianę, aby otworzyć linię a.
+
+[irina-kb2e442ee]
+irina: Białe biją też drugiego piona.
+
+[irina-k51d77ce5]
+irina: Goniec odzyskuje jednego piona i staje na długiej przekątnej.
+
+[irina-k991a06e9]
+irina: Pion zajmuje centrum, choć teraz dojdzie do wymiany gońców.
+
+[irina-kd2ec3478]
+irina: Po wymianie biały król musi odbić i nie może już roszować.
+
+[irina-k709b71de]
+zeigt: Król odbija i później schroni się przez g2.
+irina: Król odbija i później schroni się przez G dwa.
+
+[irina-ka497579a]
+zeigt: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze e4.
+irina: Czarne odpowiadają w centrum i nie pozwalają białym zagrać jeszcze E cztery.
+
+[irina-k02e63b3e]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f1.
+irina: Pion wspiera D cztery i otwiera drogę gońcowi na F jeden.
+
+[irina-k3bcfb315]
+zeigt: Ten pion wspiera d5 i robi miejsce gońcowi na f8.
+irina: Ten pion wspiera D pięć i robi miejsce gońcowi na F osiem.
+
+[irina-k2bc9b6af]
+zeigt: Ten skoczek wspiera posunięcie na e4.
+irina: Ten skoczek wspiera posunięcie na E cztery.
+
+[irina-kf6311b74]
+zeigt: W ten sposób silnemu gońcowi na f4 proponuje się wymianę.
+irina: W ten sposób silnemu gońcowi na F cztery proponuje się wymianę.
+
+[irina-k6f6d363d]
+irina: Goniec ustępuje. Jeśli czarne go zbiją, białym otworzy się linia h.
+
+[irina-k92c1fa82]
+zeigt: Goniec celuje w h7, tuż obok czarnego króla.
+irina: Goniec celuje w H siedem, tuż obok czarnego króla.
+
+[irina-k03668ff6]
+zeigt: Goniec atakuje skoczka na f6, zanim czarne zdążą się ustawić.
+irina: Goniec atakuje skoczka na F sześć, zanim czarne zdążą się ustawić.
+
+[irina-k39e52293]
+zeigt: Skoczek ustępuje i sam atakuje gońca na g5.
+irina: Skoczek ustępuje i sam atakuje gońca na G pięć.
+
+[irina-k4dcd2436]
+irina: Goniec ustępuje i pozostaje aktywny.
+
+[irina-k8b3c93fc]
+zeigt: Pion atakuje skoczka na e4.
+irina: Pion atakuje skoczka na E cztery.
+
+[irina-kbce110cd]
+irina: Szach daje czarnym czas na uratowanie skoczka.
+
+[irina-ka19bc159]
+zeigt: Pion zasłania króla i wspiera d4.
+irina: Pion zasłania króla i wspiera D cztery.
+
+[irina-k25355dcf]
+zeigt: Pion wspiera d5 i nie zamyka drogi gońcowi na c8.
+irina: Pion wspiera D pięć i nie zamyka drogi gońcowi na C osiem.
+
+[irina-k96cc3938]
+zeigt: Skoczek zwiększa nacisk na d5.
+irina: Skoczek zwiększa nacisk na D pięć.
+
+[irina-k876a7617]
+zeigt: Czarne biją piona i chcą go utrzymać ruchem b5.
+irina: Czarne biją piona i chcą go utrzymać ruchem B pięć.
+
+[irina-k8581870b]
+zeigt: Pion nie pozwala czarnym obronić piona na c4 ruchem b5.
+irina: Pion nie pozwala czarnym obronić piona na C cztery ruchem B pięć.
+
+[irina-k6a817f2f]
+zeigt: Białe otwierają gońcowi drogę do piona na c4.
+irina: Białe otwierają gońcowi drogę do piona na C cztery.
+
+[irina-k4e2f41d5]
+irina: Goniec odzyskuje piona.
+
+[irina-kb7f26ce9]
+irina: Czarne biją piona, a w zamian oddają białym centrum.
+
+[irina-k8c8d84b9]
+irina: Zamiast bronić, czarne same oferują piona.
+
+[irina-kaac3a285]
+irina: Pion idzie daleko naprzód i przeszkadza białym w rozwoju.
+
+[irina-kb7ef9b7f]
+zeigt: Skoczek wchodzi do gry i od razu atakuje d4.
+irina: Skoczek wchodzi do gry i od razu atakuje D cztery.
+
+[irina-kd35ed7a1]
+zeigt: Skoczek broni d4 i jednocześnie atakuje e5.
+irina: Skoczek broni D cztery i jednocześnie atakuje E pięć.
+
+[irina-k4cc59b5e]
+zeigt: Goniec wchodzi do gry i atakuje c4.
+irina: Goniec wchodzi do gry i atakuje C cztery.
+
+[irina-k5d882991]
+zeigt: Skoczek wchodzi do gry i pilnuje e4.
+irina: Skoczek wchodzi do gry i pilnuje E cztery.
+
+[irina-k360f10ff]
+zeigt: Pion f kontroluje e4 i robi miejsce do gry na skrzydle królewskim.
+irina: Pion f kontroluje E cztery i robi miejsce do gry na skrzydle królewskim.
+
+[irina-k3dc1e38d]
+zeigt: Ten goniec też pójdzie na długą przekątną, na g7.
+irina: Ten goniec też pójdzie na długą przekątną, na G siedem.
+
+[irina-k47896bc8]
+irina: Ten goniec też stoi teraz na długiej przekątnej i celuje w centrum.
+
+[irina-k9c57504e]
+zeigt: Czarne przygotowują posunięcie na e5.
+irina: Czarne przygotowują posunięcie na E pięć.
+
+[irina-k2e8371be]
+zeigt: Stąd skoczek trzyma d5 pod kontrolą.
+irina: Stąd skoczek trzyma D pięć pod kontrolą.
+
+[irina-k93a1639b]
+zeigt: Hetman pomaga w posunięciu na e5 i może przejść na skrzydło królewskie.
+irina: Hetman pomaga w posunięciu na E pięć i może przejść na skrzydło królewskie.
+
+[irina-k78d7d34f]
+zeigt: Skoczek wchodzi do gry i później pomoże w posunięciu na e5.
+irina: Skoczek wchodzi do gry i później pomoże w posunięciu na E pięć.
+
+[irina-k0d7b2494]
+irina: Tu też goniec robi miejsce na roszadę.
+
+[irina-ke16c6895]
+zeigt: Pion pilnuje d5 i otwiera hetmanowi drogę na c7.
+irina: Pion pilnuje D pięć i otwiera hetmanowi drogę na C siedem.
+
+[irina-kdd8a6cac]
+zeigt: Pion atakuje skoczka na c6.
+irina: Pion atakuje skoczka na C sześć.
+
+[irina-k4a37605a]
+zeigt: Skoczek zwiększa nacisk na e4.
+irina: Skoczek zwiększa nacisk na E cztery.
+
+[irina-k2470886e]
+zeigt: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem c5.
+irina: Skoczek ustępuje. Wkrótce czarne zaatakują biały łańcuch pionów ruchem C pięć.
+
+[irina-kba9a7bf3]
+irina: Czarne zamykają centrum i zapewniają sobie tam miejsce.
+
+[irina-kef02a7ff]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f1.
+irina: Pion wspiera D pięć i otwiera drogę gońcowi na F jeden.
+
+[irina-k67f9650e]
+irina: Czarne poświęcają piona za szybkie groźby. Przy dokładnej grze białe stoją lepiej.
+
+[irina-k985a4552]
+zeigt: Hetman jeszcze raz atakuje e5.
+irina: Hetman jeszcze raz atakuje E pięć.
+
+[irina-k42282752]
+zeigt: Hetman broni e5 z centrum.
+irina: Hetman broni E pięć z centrum.
+
+[irina-k0b459c4c]
+irina: Czarne ostatecznie oddają piona i otwierają linie dla swoich figur.
+
+[irina-kb316e256]
+zeigt: Skoczek odbija i atakuje hetmana na d5.
+irina: Skoczek odbija i atakuje hetmana na D pięć.
+
+[irina-kdf977fbb]
+irina: Białe najpierw wyprowadzają skoczka, a z pionami jeszcze czekają.
+
+[irina-k4d31a89d]
+irina: Czarne też czekają i wyprowadzają skoczka.
+
+[irina-k04892ab4]
+zeigt: Białe przygotowują posunięcie na e4.
+irina: Białe przygotowują posunięcie na E cztery.
+
+[irina-kf056c599]
+irina: Białe zajmują teraz centrum, gdy król jest już bezpieczny.
+
+[irina-kf1dce488]
+irina: Czarne odpowiadają w centrum dokładnie tak samo.
+
+[irina-k9d1b01db]
+irina: Czarne zajmują miejsce w centrum.
+
+[irina-kc106f481]
+zeigt: Pion wspiera d5.
+irina: Pion wspiera D pięć.
+
+[irina-kd6bc6097]
+zeigt: Ten goniec też pójdzie na długą przekątną, na b2.
+irina: Ten goniec też pójdzie na długą przekątną, na B dwa.
+
+[irina-kad1c2918]
+irina: Czarne zyskują przestrzeń na skrzydle hetmańskim.
+
+[irina-k0ef10ef6]
+zeigt: Skoczek wchodzi do gry i pilnuje d4.
+irina: Skoczek wchodzi do gry i pilnuje D cztery.
+
+[irina-k5b8dd817]
+zeigt: Pion nie wpuszcza figur przeciwnika na d4.
+irina: Pion nie wpuszcza figur przeciwnika na D cztery.
+
+[irina-kab81aaf7]
+irina: Czarne ustawiają w centrum dwa piony obok siebie.
+
+[irina-k3e048c6d]
+zeigt: Białe kontrują w centrum i atakują d5.
+irina: Białe kontrują w centrum i atakują D pięć.
+
+[irina-k4ea20efd]
+zeigt: Pion kontroluje d4, ale nie zajmuje od razu centrum.
+irina: Pion kontroluje D cztery, ale nie zajmuje od razu centrum.
+
+[irina-k0cd4df00]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d5.
+irina: Odpowiedź jest lustrzana: ten pion kontroluje D pięć.
+
+[irina-k828e48f5]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d5.
+irina: Ten skoczek też ma na oku centrum, zwłaszcza D pięć.
+
+[irina-kd3752fdc]
+irina: Białe otwierają centrum, gdy tylko król jest bezpieczny.
+
+[irina-k2a8c0988]
+irina: Czarne wymieniają piona c na piona z centrum.
+
+[irina-ke8a5ac86]
+irina: Białe zajmują miejsce w centrum.
+
+[irina-k2a678046]
+zeigt: Pion kontroluje d5, ale nie zajmuje od razu centrum.
+irina: Pion kontroluje D pięć, ale nie zajmuje od razu centrum.
+
+[irina-k4390f6f0]
+zeigt: Skoczek idzie na e2, aby pion f mógł się ruszać.
+irina: Skoczek idzie na E dwa, aby pion f mógł się ruszać.
+
+[irina-k31cf702d]
+zeigt: Skoczek wchodzi do gry i przygotowuje d5.
+irina: Skoczek wchodzi do gry i przygotowuje D pięć.
+
+[irina-kde6aa1ad]
+irina: Białe wymieniają piona c na piona z centrum.
+
+[irina-kc3de423d]
+zeigt: Goniec atakuje skoczka na d5.
+irina: Goniec atakuje skoczka na D pięć.
+
+[irina-k6e79d790]
+zeigt: Pion zwalnia drogę gońcowi na c1.
+irina: Pion zwalnia drogę gońcowi na C jeden.
+
+[irina-k8ed7ea3d]
+zeigt: Odpowiedź jest lustrzana: ten pion kontroluje d4.
+irina: Odpowiedź jest lustrzana: ten pion kontroluje D cztery.
+
+[irina-k608bd4d8]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza d4.
+irina: Ten skoczek też ma na oku centrum, zwłaszcza D cztery.
+
+[irina-k999e7d7b]
+zeigt: Stąd skoczek trzyma d4 pod kontrolą.
+irina: Stąd skoczek trzyma D cztery pod kontrolą.
+
+[irina-k60e6d6ca]
+irina: Teraz wszystkie cztery skoczki stoją na swoich naturalnych polach.
+
+[irina-ke309fd12]
+zeigt: Ten pion też robi miejsce gońcowi, temu na c8.
+irina: Ten pion też robi miejsce gońcowi, temu na C osiem.
+
+[irina-k456909b1]
+zeigt: Białe przygotowują posunięcie na b4.
+irina: Białe przygotowują posunięcie na B cztery.
+
+[irina-kce884369]
+zeigt: Wieża pomaga w posunięciu na b4.
+irina: Wieża pomaga w posunięciu na B cztery.
+
+[irina-k27327259]
+zeigt: Ta wieża też pomaga, tutaj w posunięciu na b5.
+irina: Ta wieża też pomaga, tutaj w posunięciu na B pięć.
+
+[irina-ke2f40a82]
+zeigt: Tak samo ten pion nie wpuszcza figur na d5.
+irina: Tak samo ten pion nie wpuszcza figur na D pięć.
+
+[irina-k781ff638]
+zeigt: Skoczek idzie na e2 i nie zasłania gońca na g2.
+irina: Skoczek idzie na E dwa i nie zasłania gońca na G dwa.
+
+[irina-k5bf29d13]
+zeigt: Ten skoczek też idzie na e7, aby nie zasłaniać gońca na g7.
+irina: Ten skoczek też idzie na E siedem, aby nie zasłaniać gońca na G siedem.
+
+[irina-k0d088972]
+zeigt: Pion otwiera gońca na f1, który teraz broni c4.
+irina: Pion otwiera gońca na F jeden, który teraz broni C cztery.
+
+[irina-k6cec150a]
+zeigt: Pion wspiera d5 i otwiera drogę gońcowi na f8.
+irina: Pion wspiera D pięć i otwiera drogę gońcowi na F osiem.
+
+[irina-ka1f32f62]
+zeigt: Goniec dostaje miejsce na b2. Stamtąd celuje przez całą szachownicę.
+irina: Goniec dostaje miejsce na B dwa. Stamtąd celuje przez całą szachownicę.
+
+[irina-k5074a78b]
+zeigt: Ten skoczek też ma na oku centrum, zwłaszcza e4.
+irina: Ten skoczek też ma na oku centrum, zwłaszcza E cztery.
+
+[irina-kefc58bbb]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na g2.
+irina: Białe zaczynają spokojnie. Goniec dostaje miejsce na G dwa.
+
+[irina-k39467765]
+zeigt: Pion hamuje posunięcie na e4.
+irina: Pion hamuje posunięcie na E cztery.
+
+[irina-kcd9cdd48]
+zeigt: Białe zaczynają spokojnie. Goniec dostaje miejsce na b2.
+irina: Białe zaczynają spokojnie. Goniec dostaje miejsce na B dwa.
+
+[irina-kb5f88665]
+zeigt: Goniec z daleka atakuje e5.
+irina: Goniec z daleka atakuje E pięć.
+
+[irina-k37328183]
+zeigt: Pion zwalnia drogę gońcowi na f1.
+irina: Pion zwalnia drogę gońcowi na F jeden.
+
+[irina-kfc29dffc]
+zeigt: Goniec broni e5 i robi miejsce na roszadę.
+irina: Goniec broni E pięć i robi miejsce na roszadę.
+
+[irina-k8c2b19d6]
+irina: Szach zmusza białe do ruchu pionem przed własnym królem.
+
+[irina-k858f4965]
+irina: Pion zasłania króla i atakuje hetmana.
+
+[irina-k227f4b45]
+zeigt: Hetman wraca i broni e5.
+irina: Hetman wraca i broni E pięć.
+
+[irina-kddd15f54]
+zeigt: Goniec bierze e5 na cel.
+irina: Goniec bierze E pięć na cel.
+
+[irina-ked0853fe]
+zeigt: Pion f kontroluje e5 i robi miejsce do gry na skrzydle królewskim.
+irina: Pion f kontroluje E pięć i robi miejsce do gry na skrzydle królewskim.
+
+[irina-k6a48acd0]
+irina: Czarne poświęcają piona, aby szybko zaatakować.
+
+[irina-k805d59e3]
+zeigt: Czarne atakują e5 i chcą otworzyć linie dla gońców.
+irina: Czarne atakują E pięć i chcą otworzyć linie dla gońców.
+
+[irina-k12db5f28]
+irina: Goniec odbija i celuje w skrzydło królewskie białych.
+
+[irina-k8e1fcf8f]
+zeigt: Czarne atakują i chcą przegonić skoczka z f3.
+irina: Czarne atakują i chcą przegonić skoczka z F trzy.
+
+[irina-k6dcd36d9]
+zeigt: Białe najpierw wyprowadzają skoczka. Pilnuje on d5 i e4.
+irina: Białe najpierw wyprowadzają skoczka. Pilnuje on D pięć i E cztery.
+
+[irina-kb565799b]
+zeigt: Pion zyskuje przestrzeń i atakuje skoczka na c3.
+irina: Pion zyskuje przestrzeń i atakuje skoczka na C trzy.
+
+[irina-k01d380cf]
+zeigt: Skoczek ustępuje. Chce przejść przez g3 na skrzydło królewskie.
+irina: Skoczek ustępuje. Chce przejść przez G trzy na skrzydło królewskie.
+
+[irina-k24d527a3]
+zeigt: Pion wspiera d4 i otwiera drogę gońcowi na f8.
+irina: Pion wspiera D cztery i otwiera drogę gońcowi na F osiem.
+
+[irina-k3f02e3ad]
+zeigt: Skoczek zwalnia drogę gońcowi na f1.
+irina: Skoczek zwalnia drogę gońcowi na F jeden.
+
+[irina-kb28955d2]
+zeigt: Goniec wchodzi do gry i pilnuje c4.
+irina: Goniec wchodzi do gry i pilnuje C cztery.
+
+[irina-k26d4bc6b]
+zeigt: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają b2 dla gońca.
+irina: Białe zyskują przestrzeń na skrzydle hetmańskim i zwalniają B dwa dla gońca.
+
+[irina-ka1d91ea2]
+zeigt: Czarne odpowiadają w centrum i atakują b4.
+irina: Czarne odpowiadają w centrum i atakują B cztery.
+
+[irina-ka4e8d213]
+zeigt: Czarne wymieniają: goniec bije b4, a białe dostają w zamian e5.
+irina: Czarne wymieniają: goniec bije B cztery, a białe dostają w zamian E pięć.
+
+[irina-kc8c5bf38]
+irina: Goniec bije piona z centrum. Taki liczy się bardziej niż pion z boku.
+
+[irina-kc89dc646]
+irina: Białe niespodziewanie ruszają na skrzydle królewskim. Osłabia to jednak własnego króla.
+
+[irina-k5ce99781]
+zeigt: Czarne odpowiadają w centrum i atakują g4.
+irina: Czarne odpowiadają w centrum i atakują G cztery.
+
+[irina-k4118b8c8]
+zeigt: Ten pion też broni: wspiera g4.
+irina: Ten pion też broni: wspiera G cztery.
+
+[irina-k41b83388]
+zeigt: Skoczek broni d5 i nie blokuje piona f.
+irina: Skoczek broni D pięć i nie blokuje piona f.
+
+[irina-k0c6f1eae]
+irina: Obejrzyj ruchy po kolei. O każdym powiem ci, do czego służy.
+
+[irina-kf2440eb1]
+irina: Teraz grasz ty. Pokażę figurę i jej pole.
+
+[irina-keb6c8cef]
+irina: Udało się! Znasz następny ruch? Po prostu graj dalej.
+
+[irina-kbb315be3]
+irina: Tym razem bez błędów i podpowiedzi. Cały fragment zagrany poprawnie.
+
+[irina-k0642d805]
+irina: Udało się z podpowiedzią. Teraz spróbuj bez niej.
+
+[irina-kb91fdd3a]
+irina: Obejrzane. Teraz spróbuj samodzielnie.
+
+[irina-k1880ef16]
+irina: Ukończone z pomocą. To też postęp.
+
+[irina-ka7c18505]
+irina: Ukończone samodzielnie. Powtórzymy po przerwie.
+
+[irina-kfa407051]
+irina: Ukończone z pomocą. Spróbuj ponownie zagrać ten fragment samodzielnie — twoje postępy zostają zachowane.
+
 [irina-kfed37a25]
 zeigt: Zobacz pierwszy ruch: stuknij › (następny ruch).
 irina: Zobacz pierwszy ruch. Dotknij strzałki.
@@ -14257,20 +19458,17 @@ irina: Pionek przeszedł.
 [irina-k2c46530b]
 irina: Za dużo ruchów.
 
-[irina-kc5387231]
-irina: Rozwiązane! Mocno.
+[irina-kf04d7274]
+irina: Dobrze. Bez zbędnych kroków.
 
-[irina-k5bfbdaed]
-irina: To było rozwiązanie.
+[irina-ka470f2c7]
+irina: Rozwiązane. Najpierw sprawdź, potem ruch.
 
-[irina-k119e7fcf]
-irina: Z podpowiedzią
+[irina-k951b1111]
+irina: Rozwiązane z pomocą. Na turnieju nikt nie pomoże.
 
-[irina-k1151ca2c]
-irina: Po wskazaniu figury
-
-[irina-ke765f2b8]
-irina: Samodzielna poprawka
+[irina-k83293947]
+irina: Nie znaleziono. Zapamiętaj ten wzór.
 
 [irina-ke99cc719]
 irina: Wieża
@@ -14941,9 +20139,6 @@ irina: Po ponownym sprawdzeniu: to wcale nie był błąd.
 
 [irina-k05d85e45]
 irina: Partia omówiona
-
-[irina-keb6c8cef]
-irina: Udało się! Znasz następny ruch? Po prostu graj dalej.
 
 [irina-kc26290fc]
 irina: Zbijasz piona.

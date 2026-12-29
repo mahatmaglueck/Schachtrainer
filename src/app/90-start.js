@@ -33,11 +33,7 @@ function setView0(v) {
   }
   if (view === 'taktik' && v !== 'taktik' && TC.p?.lp) {
     tacVClear();
-    TC.request++;
-    TC.busy = false;
-    TC.p = null;
-    TC.state = 'idle';
-    TC.done = false;
+    tacLeer();
     lpFreeRound = null;
   }
   if (view === 'training' && v !== 'training') bellPractice = null;

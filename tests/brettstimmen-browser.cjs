@@ -65,7 +65,7 @@ module.exports=async function brettstimmen(browser,out){
   heard.length=0;await p.route('**/api/tactics/result',r=>r.fulfill({json:{rating:990,delta:-10}}))
   await p.evaluate(()=>soPlay({id:null,fen:'4k3/8/8/8/8/2n5/8/R3K2R b KQ - 0 1',moves:'c3e4 e1g1',rating:900,themes:'fork short',themes_de:[],review:1}));await p.waitForFunction(()=>TC.state==='try'&&!TC.busy)
   await p.evaluate(()=>{tacTap('e1');tacTap('g1')});await p.waitForFunction(()=>TC.done&&TC.msg!=='Und jetzt?');await hoert('Das Motiv: Gabel.')
-  assert.deepEqual(gesagt().slice(-2).map(x=>x.slice(0,17)),['Gelöst! Stark.','Das Motiv: Gabel.']);assert.match(await text(),/Du: .*O-O/)
+  assert.equal(gesagt().at(-1).slice(0,17),'Das Motiv: Gabel.');{const wort=await p.evaluate(()=>T('fin.'+coach().id+'.glatt'));assert.ok(gesagt().join(' ').includes(wort),wort)};assert.match(await text(),/2\. O-O/)
   // Lernkarte: Thema und Frage, nach der Lösung das Motiv. Bei einem Grundsatz die Frage, der Grund und was zu beachten ist.
   heard.length=0;await p.evaluate(()=>{const [key,fen,moves,rating,kind,answers]=LP_DECK[16][3];lessonStart({id:key,fen,moves,rating,lp:{travel:true,id:16,pace:false,kind,answers,number:1,total:1}})});await hoert('Springergabel erkennen')
   // Trainer mitten in der Aufgabe gewechselt: Der neue fragt selbst, statt die Frage des alten vorzutragen.

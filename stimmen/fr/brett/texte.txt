@@ -8296,6 +8296,1051 @@ gustav: Les Blancs gardent le fou et la pression sur F six.
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
 gustav: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou C huit entre en jeu via B sept et vise le centre. Plus tard, les Noirs se libèrent souvent avec C cinq.
 
+[gustav-k7d5cb290]
+gustav: Les blancs occupent le centre et ouvrent la voie à la dame et au fou.
+
+[gustav-k666cd54f]
+gustav: Les noirs répondent au centre et ouvrent aussi la dame et le fou.
+
+[gustav-kffae3757]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e5.
+gustav: Le cavalier entre en jeu et attaque aussitôt E cinq.
+
+[gustav-ke065c6ac]
+zeigt: Le cavalier protège e5 tout en entrant en jeu.
+gustav: Le cavalier protège E cinq tout en entrant en jeu.
+
+[gustav-k7ede1fd9]
+zeigt: Ce cavalier aide aussi : il protège e4.
+gustav: Ce cavalier aide aussi : il protège E quatre.
+
+[gustav-k759b1c09]
+gustav: Les quatre cavaliers sont maintenant sortis. C’est ce qui donne son nom à l’ouverture.
+
+[gustav-k01eb345d]
+zeigt: Le fou attaque le cavalier en c6, qui protège e5.
+gustav: Le fou attaque le cavalier en C six, qui protège E cinq.
+
+[gustav-k3f0d7fbe]
+zeigt: Les noirs font de même et attaquent le cavalier en c3, qui protège e4.
+gustav: Les noirs font de même et attaquent le cavalier en C trois, qui protège E quatre.
+
+[gustav-k19553dc1]
+gustav: Le roi est à l’abri et la tour se rapproche du centre.
+
+[gustav-k02b7cfb8]
+gustav: Ce roi est maintenant à l’abri lui aussi.
+
+[gustav-k79b9b9f4]
+zeigt: Le pion soutient e4 et ouvre la voie au fou de c1.
+gustav: Le pion soutient E quatre et ouvre la voie au fou de C un.
+
+[gustav-k52b9ab35]
+zeigt: Ce pion soutient e5 et fait de la place au fou de c8.
+gustav: Ce pion soutient E cinq et fait de la place au fou de C huit.
+
+[gustav-kd42faae4]
+zeigt: Le fou cloue le cavalier en f6 sur la dame.
+gustav: Le fou cloue le cavalier en F six sur la dame.
+
+[gustav-kc1d1f226]
+gustav: Le fou prend le cavalier. Après la reprise, les blancs ont des pions doublés.
+
+[gustav-kfbf091e3]
+gustav: Les blancs reprennent avec le pion. La colonne b se libère ainsi pour la tour.
+
+[gustav-kde7db40e]
+zeigt: La dame s’écarte : le cavalier veut passer par d8 pour aller en e6 et y chasser le fou.
+gustav: La dame s’écarte : le cavalier veut passer par D huit pour aller en E six et y chasser le fou.
+
+[gustav-ka1ec9716]
+zeigt: Les blancs ouvrent le centre et attaquent e5 en même temps.
+gustav: Les blancs ouvrent le centre et attaquent E cinq en même temps.
+
+[gustav-k277bfccc]
+zeigt: Les noirs échangent au centre au lieu de devoir encore protéger e5.
+gustav: Les noirs échangent au centre au lieu de devoir encore protéger E cinq.
+
+[gustav-k8eab6e42]
+gustav: Le cavalier reprend le pion et se tient fermement au centre.
+
+[gustav-k25ea9bb6]
+zeigt: Le cavalier s’en prend à e4.
+gustav: Le cavalier s’en prend à E quatre.
+
+[gustav-kcaf67491]
+gustav: Les blancs échangent les cavaliers pour que le pion e puisse avancer aussitôt.
+
+[gustav-k2a98543b]
+gustav: Les noirs reprennent avec le pion b et renforcent le centre.
+
+[gustav-k1ff183d1]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en f6.
+gustav: Le pion gagne de l’espace et attaque le cavalier en F six.
+
+[gustav-k727442be]
+zeigt: La dame cloue le pion en e5 sur le roi. Il n’a pas le droit de prendre le cavalier.
+gustav: La dame cloue le pion en E cinq sur le roi. Il n’a pas le droit de prendre le cavalier.
+
+[gustav-kc6b9265e]
+zeigt: La dame supprime le clouage et protège e5. Le cavalier doit maintenant partir.
+gustav: La dame supprime le clouage et protège E cinq. Le cavalier doit maintenant partir.
+
+[gustav-k7637a97c]
+gustav: Le cavalier s’écarte et reste au centre.
+
+[gustav-ka15f9346]
+zeigt: Le pion attaque le cavalier en d5.
+gustav: Le pion attaque le cavalier en D cinq.
+
+[gustav-ka7b678b1]
+zeigt: Le fou cloue le pion en c4 : la dame se trouve derrière.
+gustav: Le fou cloue le pion en C quatre : la dame se trouve derrière.
+
+[gustav-kf4c9fb9a]
+zeigt: Au lieu de protéger e5, les noirs attaquent e4.
+gustav: Au lieu de protéger E cinq, les noirs attaquent E quatre.
+
+[gustav-k52928395]
+zeigt: Le pion en e5 n’est pas protégé, donc les blancs le prennent.
+gustav: Le pion en E cinq n’est pas protégé, donc les blancs le prennent.
+
+[gustav-k9ad1e13b]
+zeigt: D’abord, il faut chasser le cavalier. Prendre tout de suite en e4 serait une erreur.
+gustav: D’abord, il faut chasser le cavalier. Prendre tout de suite en E quatre serait une erreur.
+
+[gustav-k73bb5cc0]
+gustav: Le cavalier se met à l’abri.
+
+[gustav-k1be0e9a2]
+gustav: Les noirs récupèrent le pion.
+
+[gustav-kc7d1c1b8]
+zeigt: Le pion va au centre et fait de la place au fou de c1.
+gustav: Le pion va au centre et fait de la place au fou de C un.
+
+[gustav-ka6b2ad68]
+zeigt: Le pion soutient solidement le cavalier en e4.
+gustav: Le pion soutient solidement le cavalier en E quatre.
+
+[gustav-k069ce9ad]
+zeigt: Le fou attaque le cavalier en e4 et libère la place pour le roque.
+gustav: Le fou attaque le cavalier en E quatre et libère la place pour le roque.
+
+[gustav-k7481b651]
+zeigt: Le cavalier s’en prend à d4.
+gustav: Le cavalier s’en prend à D quatre.
+
+[gustav-k3a3a21fb]
+gustav: Le fou entre en jeu et libère la place pour le roque.
+
+[gustav-kfb1d5165]
+zeigt: Les blancs attaquent d5, le soutien du cavalier en e4.
+gustav: Les blancs attaquent D cinq, le soutien du cavalier en E quatre.
+
+[gustav-k555f6093]
+zeigt: Le cavalier attaque le fou qui met e4 sous pression.
+gustav: Le cavalier attaque le fou qui met E quatre sous pression.
+
+[gustav-kd4302a1c]
+zeigt: Les noirs protègent e5 avec le pion. C’est solide, mais le fou en f8 est un peu à l’étroit derrière.
+gustav: Les noirs protègent E cinq avec le pion. C’est solide, mais le fou en F huit est un peu à l’étroit derrière.
+
+[gustav-k869e4dc3]
+zeigt: Le cavalier protège e4 tout en entrant en jeu.
+gustav: Le cavalier protège E quatre tout en entrant en jeu.
+
+[gustav-k1cdb46fc]
+zeigt: Ce cavalier aide aussi : il protège e5.
+gustav: Ce cavalier aide aussi : il protège E cinq.
+
+[gustav-ke9364645]
+zeigt: Le fou vise f7, le point le plus faible des noirs.
+gustav: Le fou vise F sept, le point le plus faible des noirs.
+
+[gustav-kdab157fa]
+zeigt: Les blancs offrent un pion pour détourner e5 et ouvrir la colonne f.
+gustav: Les blancs offrent un pion pour détourner E cinq et ouvrir la colonne f.
+
+[gustav-k9da5fceb]
+gustav: Les noirs acceptent l’offre et ont un pion de plus.
+
+[gustav-kf13d8543]
+zeigt: Le cavalier entre en jeu et empêche un échec de la dame en h4.
+gustav: Le cavalier entre en jeu et empêche un échec de la dame en H quatre.
+
+[gustav-k5fcfa34e]
+zeigt: Les noirs protègent le pion gagné en f4.
+gustav: Les noirs protègent le pion gagné en F quatre.
+
+[gustav-k7975bf1f]
+gustav: Les blancs attaquent aussitôt la chaîne de pions, avant que les noirs ne la consolident.
+
+[gustav-k4870dd72]
+zeigt: Le pion attaque le cavalier en f3.
+gustav: Le pion attaque le cavalier en F trois.
+
+[gustav-k49982554]
+zeigt: Le cavalier bondit au centre et attaque g4.
+gustav: Le cavalier bondit au centre et attaque G quatre.
+
+[gustav-k81850882]
+zeigt: Le cavalier protège g4 et attaque e4 en même temps.
+gustav: Le cavalier protège G quatre et attaque E quatre en même temps.
+
+[gustav-k9dab5e7a]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e4.
+gustav: Le cavalier entre en jeu et attaque aussitôt E quatre.
+
+[gustav-k1df3a367]
+zeigt: Le pion attaque e5 de côté.
+gustav: Le pion attaque E cinq de côté.
+
+[gustav-kb00d74df]
+zeigt: Les noirs répondent au centre et attaquent e4.
+gustav: Les noirs répondent au centre et attaquent E quatre.
+
+[gustav-k80b9f23b]
+zeigt: Les blancs prennent le pion et attaquent le cavalier en f6.
+gustav: Les blancs prennent le pion et attaquent le cavalier en F six.
+
+[gustav-kdd202174]
+zeigt: Les noirs préparent la poussée en d5. Le fou en c8 est pour l’instant à l’étroit derrière.
+gustav: Les noirs préparent la poussée en D cinq. Le fou en C huit est pour l’instant à l’étroit derrière.
+
+[gustav-kca9733af]
+gustav: Les blancs placent deux pions côte à côte au centre.
+
+[gustav-k0f114962]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. e4 perd ainsi sa protection.
+gustav: Le fou cloue le cavalier en C trois sur le roi. E quatre perd ainsi sa protection.
+
+[gustav-k5caa85d7]
+gustav: Le pion avance, gagne de l’espace et gêne les noirs.
+
+[gustav-k9bc8224f]
+zeigt: Les noirs attaquent d4, la base de la chaîne de pions blanche.
+gustav: Les noirs attaquent D quatre, la base de la chaîne de pions blanche.
+
+[gustav-k0d38f0cc]
+gustav: Les blancs posent la question au fou : prendre ou reculer ?
+
+[gustav-kf16938d5]
+zeigt: Les blancs reprennent et soutiennent ainsi d4.
+gustav: Les blancs reprennent et soutiennent ainsi D quatre.
+
+[gustav-k423b3b18]
+zeigt: En f6, le pion prendrait le cavalier. C’est pourquoi il va en e7.
+gustav: En F six, le pion prendrait le cavalier. C’est pourquoi il va en E sept.
+
+[gustav-kbf1511f0]
+zeigt: La dame attaque g7. Le fou noir n’est plus là pour protéger cette case.
+gustav: La dame attaque G sept. Le fou noir n’est plus là pour protéger cette case.
+
+[gustav-k7e8ec5e8]
+zeigt: Le roi se met à l’abri et protège g7.
+gustav: Le roi se met à l’abri et protège G sept.
+
+[gustav-kebcff4fd]
+zeigt: Les noirs préparent la poussée en d5 et laissent la voie libre au fou de c8.
+gustav: Les noirs préparent la poussée en D cinq et laissent la voie libre au fou de C huit.
+
+[gustav-k82118a13]
+gustav: Les noirs échangent au centre et attirent le cavalier en avant.
+
+[gustav-kfbb31498]
+zeigt: Le fou sort devant les pions et attaque le cavalier en e4.
+gustav: Le fou sort devant les pions et attaque le cavalier en E quatre.
+
+[gustav-k7290209b]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en f5.
+gustav: Le cavalier s’écarte et attaque à son tour le fou en F cinq.
+
+[gustav-k16ff709f]
+gustav: Le fou se retire et reste sur la même diagonale.
+
+[gustav-k76e67d7c]
+gustav: Les blancs menacent d’enfermer le fou au prochain coup de pion.
+
+[gustav-kebb3925f]
+zeigt: Le pion crée une case de repli en h7 pour le fou.
+gustav: Le pion crée une case de repli en H sept pour le fou.
+
+[gustav-k5bde4f13]
+zeigt: Le cavalier entre en jeu et veut continuer vers e5.
+gustav: Le cavalier entre en jeu et veut continuer vers E cinq.
+
+[gustav-k1022abd3]
+zeigt: Le cavalier entre en jeu et surveille e5.
+gustav: Le cavalier entre en jeu et surveille E cinq.
+
+[gustav-k37142f61]
+zeigt: Le pion gagne de l’espace et attaque le fou en g6.
+gustav: Le pion gagne de l’espace et attaque le fou en G six.
+
+[gustav-k2da8af48]
+zeigt: Le fort fou en h7 est ainsi invité à l’échange.
+gustav: Le fort fou en H sept est ainsi invité à l’échange.
+
+[gustav-k7f998233]
+gustav: Les noirs acceptent l’échange.
+
+[gustav-k72b93c7c]
+gustav: La dame reprend et entre en jeu.
+
+[gustav-k91e3114b]
+gustav: Les noirs laissent pour l’instant le centre aux blancs et l’attaquent plus tard.
+
+[gustav-k4480284b]
+zeigt: Le fou aura sa place en g7. De là, il vise à travers tout l’échiquier.
+gustav: Le fou aura sa place en G sept. De là, il vise à travers tout l’échiquier.
+
+[gustav-k630d8951]
+zeigt: Le fou soutient d4 et dégage la voie à la dame et au grand roque.
+gustav: Le fou soutient D quatre et dégage la voie à la dame et au grand roque.
+
+[gustav-k10fb6111]
+gustav: Le fou prend sa place sur la grande diagonale. Le roque sera bientôt possible.
+
+[gustav-k1ad67980]
+zeigt: La dame dégage la voie au grand roque et soutient un coup de fou en h6.
+gustav: La dame dégage la voie au grand roque et soutient un coup de fou en H six.
+
+[gustav-k3195c12f]
+zeigt: Les noirs préparent la poussée en b5.
+gustav: Les noirs préparent la poussée en B cinq.
+
+[gustav-ka3131cd8]
+zeigt: Le pion soutient e4 et tient le cavalier à distance de g4.
+gustav: Le pion soutient E quatre et tient le cavalier à distance de G quatre.
+
+[gustav-ke9f6c6f6]
+zeigt: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de c3.
+gustav: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de C trois.
+
+[gustav-k72119b5f]
+zeigt: Le fou est sur la grande diagonale et vise d4.
+gustav: Le fou est sur la grande diagonale et vise D quatre.
+
+[gustav-kdba41f7f]
+zeigt: Le pion freine la poussée en e5.
+gustav: Le pion freine la poussée en E cinq.
+
+[gustav-k82ca272c]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en c5.
+gustav: Le cavalier entre en jeu et aidera plus tard la poussée en C cinq.
+
+[gustav-kde63534d]
+gustav: Les blancs prennent le pion et attirent la dame dehors.
+
+[gustav-kd82ed213]
+gustav: Les noirs récupèrent le pion. En échange, la dame se retrouve tôt à découvert.
+
+[gustav-k94bea687]
+zeigt: Le cavalier entre en jeu et attaque la dame en d5.
+gustav: Le cavalier entre en jeu et attaque la dame en D cinq.
+
+[gustav-k89d500d5]
+gustav: La dame va au bord. Elle y est moins facile à chasser.
+
+[gustav-k9ab5a7b4]
+zeigt: Le cavalier entre en jeu et surveille d5.
+gustav: Le cavalier entre en jeu et surveille D cinq.
+
+[gustav-k5ad7d087]
+zeigt: Ce cavalier surveille aussi le centre, surtout e5.
+gustav: Ce cavalier surveille aussi le centre, surtout E cinq.
+
+[gustav-kf787c9a3]
+gustav: Le fou sort avant que le pion e ne lui barre la route.
+
+[gustav-k9c630a17]
+zeigt: Le cavalier attaque e4 et attire les pions blancs en avant.
+gustav: Le cavalier attaque E quatre et attire les pions blancs en avant.
+
+[gustav-k4c61a2e6]
+zeigt: Le pion attaque e5.
+gustav: Le pion attaque E cinq.
+
+[gustav-kbf491ff9]
+zeigt: Le fou cloue le cavalier en f3 sur la dame.
+gustav: Le fou cloue le cavalier en F trois sur la dame.
+
+[gustav-k503bd5f8]
+gustav: Le fou supprime le clouage et libère la place pour le roque.
+
+[gustav-kf35b0dfe]
+zeigt: Le pion soutient solidement le cavalier en d5.
+gustav: Le pion soutient solidement le cavalier en D cinq.
+
+[gustav-k63cd4dfc]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en d5.
+gustav: Le pion gagne de l’espace et attaque le cavalier en D cinq.
+
+[gustav-k7d2b47e2]
+zeigt: Le cavalier s’écarte et attaque c4.
+gustav: Le cavalier s’écarte et attaque C quatre.
+
+[gustav-k86693547]
+gustav: Les noirs sortent d’abord un cavalier et ne dévoilent pas encore leur plan.
+
+[gustav-k3569c808]
+zeigt: Le fou aura sa place en b7. De là, il vise à travers tout l’échiquier.
+gustav: Le fou aura sa place en B sept. De là, il vise à travers tout l’échiquier.
+
+[gustav-ka306d942]
+zeigt: Le fou prend e4 pour cible.
+gustav: Le fou prend E quatre pour cible.
+
+[gustav-ke4aad77d]
+zeigt: Le fou protège e4 et libère la place pour le roque.
+gustav: Le fou protège E quatre et libère la place pour le roque.
+
+[gustav-k70d878ae]
+zeigt: Le pion dégage la voie au fou de f8.
+gustav: Le pion dégage la voie au fou de F huit.
+
+[gustav-kb805f445]
+zeigt: Le pion attaque d4 de côté.
+gustav: Le pion attaque D quatre de côté.
+
+[gustav-k1075f5b7]
+zeigt: Le pion soutient solidement d4. En cas de prise à cet endroit, un pion reprend.
+gustav: Le pion soutient solidement D quatre. En cas de prise à cet endroit, un pion reprend.
+
+[gustav-k0cf24f51]
+gustav: Les blancs occupent le centre. La dame protège déjà ce pion.
+
+[gustav-kaf8a9030]
+zeigt: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite e4.
+gustav: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite E quatre.
+
+[gustav-k6482da5a]
+zeigt: Les blancs gagnent de l’espace et contrôlent d5.
+gustav: Les blancs gagnent de l’espace et contrôlent D cinq.
+
+[gustav-k256f609b]
+zeigt: Le cavalier entre en jeu et prépare e4.
+gustav: Le cavalier entre en jeu et prépare E quatre.
+
+[gustav-k7e126c3b]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. Le pion n’ira donc pas encore en e4.
+gustav: Le fou cloue le cavalier en C trois sur le roi. Le pion n’ira donc pas encore en E quatre.
+
+[gustav-kb750e63c]
+zeigt: La dame protège c3. Après un échange, elle y reprend, sans pions doublés.
+gustav: La dame protège C trois. Après un échange, elle y reprend, sans pions doublés.
+
+[gustav-ka9cab70d]
+gustav: Le fou prend le cavalier avant d’être chassé.
+
+[gustav-k6cc673f7]
+gustav: La dame reprend. Les blancs ont maintenant les deux fous contre un fou et un cavalier.
+
+[gustav-ka3a6f579]
+zeigt: Les noirs répondent au centre et attaquent c4.
+gustav: Les noirs répondent au centre et attaquent C quatre.
+
+[gustav-kadf3f0f9]
+gustav: Les noirs prennent le pion et attirent la dame en avant.
+
+[gustav-k26d8d659]
+gustav: La dame récupère le pion.
+
+[gustav-k02c2caff]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g2.
+gustav: Ce fou ira aussi sur la grande diagonale, en G deux.
+
+[gustav-k51db1a35]
+zeigt: Le fou attaque c4 et gêne la mise en place des blancs.
+gustav: Le fou attaque C quatre et gêne la mise en place des blancs.
+
+[gustav-ka43ffa4f]
+zeigt: Le pion soutient c4.
+gustav: Le pion soutient C quatre.
+
+[gustav-k25384bfe]
+gustav: L’échec attire le fou blanc sur une moins bonne case.
+
+[gustav-k35a5f220]
+gustav: Le fou s’interpose et propose l’échange.
+
+[gustav-kd709135c]
+zeigt: Le fou recule. En d2, le fou blanc gêne maintenant ses propres pièces.
+gustav: Le fou recule. En D deux, le fou blanc gêne maintenant ses propres pièces.
+
+[gustav-k3866fb25]
+zeigt: Les noirs préparent la poussée en d5.
+gustav: Les noirs préparent la poussée en D cinq.
+
+[gustav-k5631e720]
+zeigt: Le fou trouve une meilleure case et libère d2 pour le cavalier.
+gustav: Le fou trouve une meilleure case et libère D deux pour le cavalier.
+
+[gustav-k1ac4ee52]
+zeigt: Le fou aura sa place en g2. De là, il vise à travers tout l’échiquier.
+gustav: Le fou aura sa place en G deux. De là, il vise à travers tout l’échiquier.
+
+[gustav-kf4f93490]
+zeigt: Le fou prend d5 pour cible.
+gustav: Le fou prend D cinq pour cible.
+
+[gustav-kf867d321]
+gustav: Les noirs prennent le pion et ouvrent ainsi la diagonale au fou blanc.
+
+[gustav-k2c791123]
+zeigt: La dame attaque c4 et veut récupérer le pion.
+gustav: La dame attaque C quatre et veut récupérer le pion.
+
+[gustav-k2b34da34]
+zeigt: Le pion gagne de l’espace et attaque la dame en c4.
+gustav: Le pion gagne de l’espace et attaque la dame en C quatre.
+
+[gustav-k2fd8fdd7]
+gustav: La dame se retire et reste sur la colonne c.
+
+[gustav-k0c8d8601]
+gustav: Le fou s’oppose au fou blanc sur la grande diagonale.
+
+[gustav-k80c9ab89]
+gustav: Les blancs construisent un large centre de pions.
+
+[gustav-kdbc6873e]
+zeigt: Le cavalier protège d4 tout en entrant en jeu.
+gustav: Le cavalier protège D quatre tout en entrant en jeu.
+
+[gustav-k6189e1fc]
+zeigt: Les noirs répondent au centre et attaquent d4.
+gustav: Les noirs répondent au centre et attaquent D quatre.
+
+[gustav-k8f260ebe]
+zeigt: Le cavalier augmente la pression sur d4.
+gustav: Le cavalier augmente la pression sur D quatre.
+
+[gustav-k04eb012e]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c6.
+gustav: Le pion gagne de l’espace et attaque le cavalier en C six.
+
+[gustav-ka6d26679]
+gustav: Le cavalier s’écarte et va à l’aile roi. C’est là que les noirs veulent attaquer.
+
+[gustav-kbdd61040]
+gustav: Les blancs échangent et attirent le cavalier au centre.
+
+[gustav-k18235a10]
+gustav: Le cavalier s’échange au lieu de reculer.
+
+[gustav-kacd46c41]
+zeigt: De e2, le cavalier protège d4. Si un fou arrive en g4, le pion f le chasse.
+gustav: De E deux, le cavalier protège D quatre. Si un fou arrive en G quatre, le pion f le chasse.
+
+[gustav-k092bd7b5]
+zeigt: Le fou renforce encore d4.
+gustav: Le fou renforce encore D quatre.
+
+[gustav-kf1ba695b]
+gustav: Le pion passe à côté et gêne les noirs.
+
+[gustav-k0185bfdc]
+zeigt: Le pion attaque d5 de côté.
+gustav: Le pion attaque D cinq de côté.
+
+[gustav-kbe85471d]
+zeigt: Le cavalier protège d5 tout en entrant en jeu.
+gustav: Le cavalier protège D cinq tout en entrant en jeu.
+
+[gustav-k713a8001]
+gustav: Les noirs échangent et ouvrent la colonne e.
+
+[gustav-k31ea6ded]
+gustav: Le pion reprend et conserve l’avantage d’espace.
+
+[gustav-k036cec7e]
+zeigt: Le cavalier entre en jeu et prépare e5.
+gustav: Le cavalier entre en jeu et prépare E cinq.
+
+[gustav-k5b17ed35]
+zeigt: La tour va sur la colonne e et attaque e4.
+gustav: La tour va sur la colonne e et attaque E quatre.
+
+[gustav-k38a90a85]
+gustav: Les noirs sacrifient un pion pour ouvrir des lignes à l’aile dame.
+
+[gustav-k081054d9]
+gustav: Les blancs acceptent l’offre et ont un pion de plus.
+
+[gustav-ke43ef732]
+gustav: Les noirs proposent aussitôt un nouvel échange pour ouvrir la colonne a.
+
+[gustav-k49c77dc9]
+gustav: Les blancs prennent aussi le deuxième pion.
+
+[gustav-kb310acf9]
+gustav: Le fou récupère un pion et se tient sur une longue diagonale.
+
+[gustav-k9bad46d5]
+gustav: Le pion occupe le centre, même si les fous vont maintenant s’échanger.
+
+[gustav-kd7ee79a1]
+gustav: Après cet échange, le roi blanc doit reprendre et ne peut plus roquer.
+
+[gustav-ka6d76c1e]
+zeigt: Le roi reprend et se mettra plus tard à l’abri par g2.
+gustav: Le roi reprend et se mettra plus tard à l’abri par G deux.
+
+[gustav-keda1e2e5]
+zeigt: Les noirs répondent au centre et empêchent les blancs de jouer aussi e4.
+gustav: Les noirs répondent au centre et empêchent les blancs de jouer aussi E quatre.
+
+[gustav-k69478d94]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f1.
+gustav: Le pion soutient D quatre et ouvre la voie au fou de F un.
+
+[gustav-ka87f91ff]
+zeigt: Ce pion soutient d5 et fait de la place au fou de f8.
+gustav: Ce pion soutient D cinq et fait de la place au fou de F huit.
+
+[gustav-k5b3323c0]
+zeigt: Ce cavalier soutient la poussée en e4.
+gustav: Ce cavalier soutient la poussée en E quatre.
+
+[gustav-kd96d9ce1]
+zeigt: Le fort fou en f4 est ainsi invité à l’échange.
+gustav: Le fort fou en F quatre est ainsi invité à l’échange.
+
+[gustav-kc3b5a52d]
+gustav: Le fou se retire. Si les noirs le prennent, la colonne h s’ouvre pour les blancs.
+
+[gustav-kb529d58c]
+zeigt: Le fou vise h7, juste à côté du roi noir.
+gustav: Le fou vise H sept, juste à côté du roi noir.
+
+[gustav-k18e4a7b0]
+zeigt: Le fou attaque le cavalier en f6 avant que les noirs ne s’organisent.
+gustav: Le fou attaque le cavalier en F six avant que les noirs ne s’organisent.
+
+[gustav-kde601e9c]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en g5.
+gustav: Le cavalier s’écarte et attaque à son tour le fou en G cinq.
+
+[gustav-k8a84d35f]
+gustav: Le fou s’écarte et reste actif.
+
+[gustav-kd5061b10]
+zeigt: Le pion attaque le cavalier en e4.
+gustav: Le pion attaque le cavalier en E quatre.
+
+[gustav-k703144cd]
+gustav: L’échec donne aux noirs du temps pour le cavalier.
+
+[gustav-k2ff732fa]
+zeigt: Le pion s’interpose et soutient d4.
+gustav: Le pion s’interpose et soutient D quatre.
+
+[gustav-k7d2d1489]
+zeigt: Le pion soutient d5 et laisse la voie libre au fou de c8.
+gustav: Le pion soutient D cinq et laisse la voie libre au fou de C huit.
+
+[gustav-kb12882db]
+zeigt: Le cavalier augmente la pression sur d5.
+gustav: Le cavalier augmente la pression sur D cinq.
+
+[gustav-kb6d2f3a6]
+zeigt: Les noirs prennent le pion et veulent le garder avec b5.
+gustav: Les noirs prennent le pion et veulent le garder avec B cinq.
+
+[gustav-k5d93abfe]
+zeigt: Le pion empêche les noirs de protéger le pion en c4 avec b5.
+gustav: Le pion empêche les noirs de protéger le pion en C quatre avec B cinq.
+
+[gustav-ke74695af]
+zeigt: Les blancs ouvrent au fou la voie vers le pion en c4.
+gustav: Les blancs ouvrent au fou la voie vers le pion en C quatre.
+
+[gustav-kf6efc918]
+gustav: Le fou récupère le pion.
+
+[gustav-kb3c02590]
+gustav: Les noirs prennent le pion et laissent en échange le centre aux blancs.
+
+[gustav-ke23e7634]
+gustav: Au lieu de protéger, les noirs offrent eux aussi un pion.
+
+[gustav-k0566de70]
+gustav: Le pion avance loin et gêne le développement des blancs.
+
+[gustav-k0c42ab75]
+zeigt: Le cavalier entre en jeu et attaque aussitôt d4.
+gustav: Le cavalier entre en jeu et attaque aussitôt D quatre.
+
+[gustav-k0b649882]
+zeigt: Le cavalier protège d4 et attaque e5 en même temps.
+gustav: Le cavalier protège D quatre et attaque E cinq en même temps.
+
+[gustav-k76742bcb]
+zeigt: Le fou entre en jeu et attaque c4.
+gustav: Le fou entre en jeu et attaque C quatre.
+
+[gustav-k2e209c76]
+zeigt: Le cavalier entre en jeu et surveille e4.
+gustav: Le cavalier entre en jeu et surveille E quatre.
+
+[gustav-kf148295e]
+zeigt: Le pion f contrôle e4 et fait de la place pour jouer à l’aile roi.
+gustav: Le pion f contrôle E quatre et fait de la place pour jouer à l’aile roi.
+
+[gustav-k80ca4d1e]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g7.
+gustav: Ce fou ira aussi sur la grande diagonale, en G sept.
+
+[gustav-k78b750b3]
+gustav: Ce fou est maintenant lui aussi sur une grande diagonale et vise le centre.
+
+[gustav-ka30d4c5e]
+zeigt: Les noirs préparent la poussée en e5.
+gustav: Les noirs préparent la poussée en E cinq.
+
+[gustav-k6c59bd37]
+zeigt: D’ici, le cavalier contrôle d5.
+gustav: D’ici, le cavalier contrôle D cinq.
+
+[gustav-kd2491a98]
+zeigt: La dame aide la poussée en e5 et peut passer à l’aile roi.
+gustav: La dame aide la poussée en E cinq et peut passer à l’aile roi.
+
+[gustav-k906ddb12]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en e5.
+gustav: Le cavalier entre en jeu et aidera plus tard la poussée en E cinq.
+
+[gustav-k7d96f26b]
+gustav: Ici aussi, le fou libère la place pour le roque.
+
+[gustav-k2518eac8]
+zeigt: Le pion surveille d5 et ouvre à la dame la voie vers c7.
+gustav: Le pion surveille D cinq et ouvre à la dame la voie vers C sept.
+
+[gustav-k2f277808]
+zeigt: Le pion attaque le cavalier en c6.
+gustav: Le pion attaque le cavalier en C six.
+
+[gustav-kfefa9039]
+zeigt: Le cavalier augmente la pression sur e4.
+gustav: Le cavalier augmente la pression sur E quatre.
+
+[gustav-kaf0d2ada]
+zeigt: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec c5.
+gustav: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec C cinq.
+
+[gustav-kc9feb4fa]
+gustav: Les noirs ferment le centre et s’y assurent de l’espace.
+
+[gustav-kc8c1dee1]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f1.
+gustav: Le pion soutient D cinq et ouvre la voie au fou de F un.
+
+[gustav-k3ebb6a4e]
+gustav: Les noirs sacrifient un pion pour des menaces rapides. Avec un jeu précis, les blancs sont mieux.
+
+[gustav-k62546483]
+zeigt: La dame attaque e5 une fois de plus.
+gustav: La dame attaque E cinq une fois de plus.
+
+[gustav-k395f1f46]
+zeigt: La dame protège e5 depuis le centre.
+gustav: La dame protège E cinq depuis le centre.
+
+[gustav-k52945a21]
+gustav: Les noirs abandonnent définitivement le pion et ouvrent des lignes à leurs pièces.
+
+[gustav-k4fc88f98]
+zeigt: Le cavalier reprend et attaque la dame en d5.
+gustav: Le cavalier reprend et attaque la dame en D cinq.
+
+[gustav-k87f1d350]
+gustav: Les blancs sortent d’abord le cavalier et gardent le choix pour les pions.
+
+[gustav-kbf68b041]
+gustav: Les noirs attendent eux aussi et sortent le cavalier.
+
+[gustav-kae429555]
+zeigt: Les blancs préparent la poussée en e4.
+gustav: Les blancs préparent la poussée en E quatre.
+
+[gustav-kf392711e]
+gustav: Les blancs occupent maintenant le centre, avec le roi déjà à l’abri.
+
+[gustav-k278bb34e]
+gustav: Les noirs répondent au centre exactement de la même façon.
+
+[gustav-ke56ec341]
+gustav: Les noirs prennent de l’espace au centre.
+
+[gustav-k8a07d24b]
+zeigt: Le pion soutient d5.
+gustav: Le pion soutient D cinq.
+
+[gustav-k6780e7b4]
+zeigt: Ce fou ira aussi sur la grande diagonale, en b2.
+gustav: Ce fou ira aussi sur la grande diagonale, en B deux.
+
+[gustav-kc33c548e]
+gustav: Les noirs gagnent de l’espace à l’aile dame.
+
+[gustav-k7cb7b711]
+zeigt: Le cavalier entre en jeu et surveille d4.
+gustav: Le cavalier entre en jeu et surveille D quatre.
+
+[gustav-k3a5e7b6a]
+zeigt: Le pion tient les pièces adverses à distance de d4.
+gustav: Le pion tient les pièces adverses à distance de D quatre.
+
+[gustav-k0875b109]
+gustav: Les noirs placent deux pions côte à côte au centre.
+
+[gustav-keb26a57b]
+zeigt: Les blancs ripostent au centre et attaquent d5.
+gustav: Les blancs ripostent au centre et attaquent D cinq.
+
+[gustav-kaecdd1be]
+zeigt: Le pion contrôle d4 sans occuper tout de suite le centre.
+gustav: Le pion contrôle D quatre sans occuper tout de suite le centre.
+
+[gustav-k714478f8]
+zeigt: La réponse est symétrique : ce pion contrôle d5.
+gustav: La réponse est symétrique : ce pion contrôle D cinq.
+
+[gustav-k46a70508]
+zeigt: Ce cavalier surveille aussi le centre, surtout d5.
+gustav: Ce cavalier surveille aussi le centre, surtout D cinq.
+
+[gustav-k278c8fa0]
+gustav: Les blancs ouvrent le centre dès que le roi est à l’abri.
+
+[gustav-k856c8fda]
+gustav: Les noirs échangent leur pion c contre un pion du centre.
+
+[gustav-k1a73d827]
+gustav: Les blancs prennent de l’espace au centre.
+
+[gustav-k8a5a55e1]
+zeigt: Le pion contrôle d5 sans occuper tout de suite le centre.
+gustav: Le pion contrôle D cinq sans occuper tout de suite le centre.
+
+[gustav-k85a2eb40]
+zeigt: Le cavalier va en e2 pour que le pion f reste mobile.
+gustav: Le cavalier va en E deux pour que le pion f reste mobile.
+
+[gustav-k98c69b45]
+zeigt: Le cavalier entre en jeu et prépare d5.
+gustav: Le cavalier entre en jeu et prépare D cinq.
+
+[gustav-kc8f8ca50]
+gustav: Les blancs échangent leur pion c contre un pion du centre.
+
+[gustav-k2ba26b1c]
+zeigt: Le fou attaque le cavalier en d5.
+gustav: Le fou attaque le cavalier en D cinq.
+
+[gustav-k8a0e5660]
+zeigt: Le pion dégage la voie au fou de c1.
+gustav: Le pion dégage la voie au fou de C un.
+
+[gustav-k9346ed15]
+zeigt: La réponse est symétrique : ce pion contrôle d4.
+gustav: La réponse est symétrique : ce pion contrôle D quatre.
+
+[gustav-ka8a9dde5]
+zeigt: Ce cavalier surveille aussi le centre, surtout d4.
+gustav: Ce cavalier surveille aussi le centre, surtout D quatre.
+
+[gustav-k8a57adda]
+zeigt: D’ici, le cavalier contrôle d4.
+gustav: D’ici, le cavalier contrôle D quatre.
+
+[gustav-k47029b36]
+gustav: Les quatre cavaliers sont maintenant sur leurs cases naturelles.
+
+[gustav-kf71272ca]
+zeigt: Ce pion fait lui aussi de la place à un fou, celui de c8.
+gustav: Ce pion fait lui aussi de la place à un fou, celui de C huit.
+
+[gustav-ke58e6890]
+zeigt: Les blancs préparent la poussée en b4.
+gustav: Les blancs préparent la poussée en B quatre.
+
+[gustav-k0ec0dc75]
+zeigt: La tour aide la poussée en b4.
+gustav: La tour aide la poussée en B quatre.
+
+[gustav-k2257dce8]
+zeigt: Cette tour aide aussi, ici pour la poussée en b5.
+gustav: Cette tour aide aussi, ici pour la poussée en B cinq.
+
+[gustav-kf59b9b89]
+zeigt: De la même façon, ce pion tient les pièces à distance de d5.
+gustav: De la même façon, ce pion tient les pièces à distance de D cinq.
+
+[gustav-k82d31342]
+zeigt: Le cavalier va en e2 et laisse la vue dégagée au fou de g2.
+gustav: Le cavalier va en E deux et laisse la vue dégagée au fou de G deux.
+
+[gustav-k60a0e3d1]
+zeigt: Ce cavalier va lui aussi en e7, pour que le fou de g7 garde la vue dégagée.
+gustav: Ce cavalier va lui aussi en E sept, pour que le fou de G sept garde la vue dégagée.
+
+[gustav-kfc23c19b]
+zeigt: Le pion ouvre la voie au fou de f1, qui protège maintenant c4.
+gustav: Le pion ouvre la voie au fou de F un, qui protège maintenant C quatre.
+
+[gustav-kc6d324dc]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f8.
+gustav: Le pion soutient D cinq et ouvre la voie au fou de F huit.
+
+[gustav-k83355891]
+zeigt: Le fou aura sa place en b2. De là, il vise à travers tout l’échiquier.
+gustav: Le fou aura sa place en B deux. De là, il vise à travers tout l’échiquier.
+
+[gustav-k38d55c6a]
+zeigt: Ce cavalier surveille aussi le centre, surtout e4.
+gustav: Ce cavalier surveille aussi le centre, surtout E quatre.
+
+[gustav-k211f9549]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en g2.
+gustav: Les blancs commencent calmement. Le fou aura sa place en G deux.
+
+[gustav-k79a146a2]
+zeigt: Le pion freine la poussée en e4.
+gustav: Le pion freine la poussée en E quatre.
+
+[gustav-kdf32de9e]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en b2.
+gustav: Les blancs commencent calmement. Le fou aura sa place en B deux.
+
+[gustav-k99c48f59]
+zeigt: Le fou attaque e5 de loin.
+gustav: Le fou attaque E cinq de loin.
+
+[gustav-k52c70053]
+zeigt: Le pion dégage la voie au fou de f1.
+gustav: Le pion dégage la voie au fou de F un.
+
+[gustav-k30596130]
+zeigt: Le fou protège e5 et libère la place pour le roque.
+gustav: Le fou protège E cinq et libère la place pour le roque.
+
+[gustav-k9d4b4053]
+gustav: L’échec oblige les blancs à avancer un pion devant leur roi.
+
+[gustav-ke09e54e1]
+gustav: Le pion pare l’échec et attaque la dame.
+
+[gustav-k7bd3760d]
+zeigt: La dame recule et protège e5.
+gustav: La dame recule et protège E cinq.
+
+[gustav-kd169fa11]
+zeigt: Le fou prend e5 pour cible.
+gustav: Le fou prend E cinq pour cible.
+
+[gustav-ke1110b15]
+zeigt: Le pion f contrôle e5 et fait de la place pour jouer à l’aile roi.
+gustav: Le pion f contrôle E cinq et fait de la place pour jouer à l’aile roi.
+
+[gustav-kac6366a5]
+gustav: Les noirs sacrifient un pion pour attaquer vite.
+
+[gustav-kd8f5d4e6]
+zeigt: Les noirs attaquent e5 et veulent ouvrir des lignes aux fous.
+gustav: Les noirs attaquent E cinq et veulent ouvrir des lignes aux fous.
+
+[gustav-k81278ad6]
+gustav: Le fou reprend et vise l’aile roi des blancs.
+
+[gustav-k485236c7]
+zeigt: Les noirs attaquent et veulent chasser le cavalier de f3.
+gustav: Les noirs attaquent et veulent chasser le cavalier de F trois.
+
+[gustav-k7329e992]
+zeigt: Les blancs sortent d’abord le cavalier. Il surveille d5 et e4.
+gustav: Les blancs sortent d’abord le cavalier. Il surveille D cinq et E quatre.
+
+[gustav-k86e37f0f]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c3.
+gustav: Le pion gagne de l’espace et attaque le cavalier en C trois.
+
+[gustav-k2d68f344]
+zeigt: Le cavalier s’écarte. Il veut passer à l’aile roi par g3.
+gustav: Le cavalier s’écarte. Il veut passer à l’aile roi par G trois.
+
+[gustav-keb5e2089]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f8.
+gustav: Le pion soutient D quatre et ouvre la voie au fou de F huit.
+
+[gustav-ka2f44b78]
+zeigt: Le cavalier dégage la voie au fou de f1.
+gustav: Le cavalier dégage la voie au fou de F un.
+
+[gustav-k25cf4479]
+zeigt: Le fou entre en jeu et surveille c4.
+gustav: Le fou entre en jeu et surveille C quatre.
+
+[gustav-k46c74edc]
+zeigt: Les blancs gagnent de l’espace à l’aile dame et préparent b2 pour le fou.
+gustav: Les blancs gagnent de l’espace à l’aile dame et préparent B deux pour le fou.
+
+[gustav-k33d273fe]
+zeigt: Les noirs répondent au centre et attaquent b4.
+gustav: Les noirs répondent au centre et attaquent B quatre.
+
+[gustav-k61ac6ed9]
+zeigt: Les noirs échangent : le fou prend b4, et les blancs obtiennent e5 en retour.
+gustav: Les noirs échangent : le fou prend B quatre, et les blancs obtiennent E cinq en retour.
+
+[gustav-kcdac51c9]
+gustav: Le fou prend un pion du centre. Il compte plus qu’un pion de l’aile.
+
+[gustav-k348a270d]
+gustav: Les blancs avancent par surprise à l’aile roi. Mais cela affaiblit leur propre roi.
+
+[gustav-kf6df1395]
+zeigt: Les noirs répondent au centre et attaquent g4.
+gustav: Les noirs répondent au centre et attaquent G quatre.
+
+[gustav-k426ad4aa]
+zeigt: Ce pion protège lui aussi : il soutient g4.
+gustav: Ce pion protège lui aussi : il soutient G quatre.
+
+[gustav-k4a7c659f]
+zeigt: Le cavalier protège d5 et laisse la voie libre au pion f.
+gustav: Le cavalier protège D cinq et laisse la voie libre au pion f.
+
+[gustav-k999d1316]
+gustav: Regarde les coups l’un après l’autre. Je te dirai à quoi sert chacun.
+
+[gustav-k4bd27a43]
+gustav: À toi de jouer. Je te montre la pièce et sa case.
+
+[gustav-k29a49652]
+gustav: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[gustav-ka33e3479]
+gustav: Cette fois, sans erreur ni indice. Toute la séquence est juste.
+
+[gustav-ke7406ce6]
+gustav: Réussi avec un indice. Essaie maintenant sans aide.
+
+[gustav-k1a303f8c]
+gustav: Tu as regardé. À présent, essaie par toi-même.
+
+[gustav-k601b65ec]
+gustav: Réussi avec de l’aide. Cela compte comme un progrès.
+
+[gustav-kd9ee6866]
+gustav: Réussi sans aide. Nous réviserons après une pause.
+
+[gustav-kaeb965c6]
+gustav: Réussi avec de l’aide. Recommence cette séquence pour la réussir sans aide — tes progrès sont conservés.
+
 [gustav-kd5750b6b]
 zeigt: Regarde le premier coup : touche › (coup suivant).
 gustav: Regarde le premier coup. Touche la flèche.
@@ -8440,20 +9485,17 @@ gustav: Le pion est passé.
 [gustav-k67b26e83]
 gustav: Trop de coups nécessaires.
 
-[gustav-k59d86cd8]
-gustav: Résolu ! Fort.
+[gustav-k24e94495]
+gustav: Formidable ! Ça sonnait juste dès la pose.
 
-[gustav-k00654b9d]
-gustav: C’était la solution.
+[gustav-kcc4dd2d4]
+gustav: Réussi ! Persévérer aussi est un art.
 
-[gustav-k834ecb59]
-gustav: Avec un indice
+[gustav-k95b0b7fa]
+gustav: Bien résolu ! Et en plus, tu sais écouter.
 
-[gustav-kb110621c]
-gustav: Avec la pièce indiquée
-
-[gustav-k4540f7c5]
-gustav: Corrigé sans aide
+[gustav-kd61fa798]
+gustav: Rien de grave. Voilà comment ça aurait sonné.
 
 [gustav-kcbeffb05]
 gustav: Tour
@@ -9125,9 +10167,6 @@ gustav: J’ai regardé encore une fois : ce n’était pas une erreur.
 [gustav-k6df5b790]
 gustav: Partie passée en revue
 
-[gustav-k29a49652]
-gustav: Réussi ! Tu connais le coup suivant ? Continue à jouer.
-
 [gustav-k48e7b197]
 gustav: Tu prends le pion.
 
@@ -9751,6 +10790,1051 @@ erna: Les Blancs gardent le fou et la pression sur F six.
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
 erna: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou C huit entre en jeu via B sept et vise le centre. Plus tard, les Noirs se libèrent souvent avec C cinq.
 
+[erna-kb999afc6]
+erna: Les blancs occupent le centre et ouvrent la voie à la dame et au fou.
+
+[erna-k398ef845]
+erna: Les noirs répondent au centre et ouvrent aussi la dame et le fou.
+
+[erna-k225c9585]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e5.
+erna: Le cavalier entre en jeu et attaque aussitôt E cinq.
+
+[erna-k192a545a]
+zeigt: Le cavalier protège e5 tout en entrant en jeu.
+erna: Le cavalier protège E cinq tout en entrant en jeu.
+
+[erna-k6bfe37cf]
+zeigt: Ce cavalier aide aussi : il protège e4.
+erna: Ce cavalier aide aussi : il protège E quatre.
+
+[erna-kbfe40893]
+erna: Les quatre cavaliers sont maintenant sortis. C’est ce qui donne son nom à l’ouverture.
+
+[erna-k5f2204ff]
+zeigt: Le fou attaque le cavalier en c6, qui protège e5.
+erna: Le fou attaque le cavalier en C six, qui protège E cinq.
+
+[erna-kc906d164]
+zeigt: Les noirs font de même et attaquent le cavalier en c3, qui protège e4.
+erna: Les noirs font de même et attaquent le cavalier en C trois, qui protège E quatre.
+
+[erna-ke586e1c3]
+erna: Le roi est à l’abri et la tour se rapproche du centre.
+
+[erna-kc9d8ef06]
+erna: Ce roi est maintenant à l’abri lui aussi.
+
+[erna-k603f0c4a]
+zeigt: Le pion soutient e4 et ouvre la voie au fou de c1.
+erna: Le pion soutient E quatre et ouvre la voie au fou de C un.
+
+[erna-k3281b587]
+zeigt: Ce pion soutient e5 et fait de la place au fou de c8.
+erna: Ce pion soutient E cinq et fait de la place au fou de C huit.
+
+[erna-k035bbb1a]
+zeigt: Le fou cloue le cavalier en f6 sur la dame.
+erna: Le fou cloue le cavalier en F six sur la dame.
+
+[erna-k179267e8]
+erna: Le fou prend le cavalier. Après la reprise, les blancs ont des pions doublés.
+
+[erna-k75b68e65]
+erna: Les blancs reprennent avec le pion. La colonne b se libère ainsi pour la tour.
+
+[erna-k85468434]
+zeigt: La dame s’écarte : le cavalier veut passer par d8 pour aller en e6 et y chasser le fou.
+erna: La dame s’écarte : le cavalier veut passer par D huit pour aller en E six et y chasser le fou.
+
+[erna-kb7f5300c]
+zeigt: Les blancs ouvrent le centre et attaquent e5 en même temps.
+erna: Les blancs ouvrent le centre et attaquent E cinq en même temps.
+
+[erna-ka82aabb6]
+zeigt: Les noirs échangent au centre au lieu de devoir encore protéger e5.
+erna: Les noirs échangent au centre au lieu de devoir encore protéger E cinq.
+
+[erna-k129f51d4]
+erna: Le cavalier reprend le pion et se tient fermement au centre.
+
+[erna-k662d9e40]
+zeigt: Le cavalier s’en prend à e4.
+erna: Le cavalier s’en prend à E quatre.
+
+[erna-ke5d11e2b]
+erna: Les blancs échangent les cavaliers pour que le pion e puisse avancer aussitôt.
+
+[erna-ka7da68d1]
+erna: Les noirs reprennent avec le pion b et renforcent le centre.
+
+[erna-kb182c02f]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en f6.
+erna: Le pion gagne de l’espace et attaque le cavalier en F six.
+
+[erna-k9ba312f0]
+zeigt: La dame cloue le pion en e5 sur le roi. Il n’a pas le droit de prendre le cavalier.
+erna: La dame cloue le pion en E cinq sur le roi. Il n’a pas le droit de prendre le cavalier.
+
+[erna-k941d7220]
+zeigt: La dame supprime le clouage et protège e5. Le cavalier doit maintenant partir.
+erna: La dame supprime le clouage et protège E cinq. Le cavalier doit maintenant partir.
+
+[erna-kd4224406]
+erna: Le cavalier s’écarte et reste au centre.
+
+[erna-k8838c218]
+zeigt: Le pion attaque le cavalier en d5.
+erna: Le pion attaque le cavalier en D cinq.
+
+[erna-k8cf7f543]
+zeigt: Le fou cloue le pion en c4 : la dame se trouve derrière.
+erna: Le fou cloue le pion en C quatre : la dame se trouve derrière.
+
+[erna-kf1a58f48]
+zeigt: Au lieu de protéger e5, les noirs attaquent e4.
+erna: Au lieu de protéger E cinq, les noirs attaquent E quatre.
+
+[erna-kfa332b5b]
+zeigt: Le pion en e5 n’est pas protégé, donc les blancs le prennent.
+erna: Le pion en E cinq n’est pas protégé, donc les blancs le prennent.
+
+[erna-k47837611]
+zeigt: D’abord, il faut chasser le cavalier. Prendre tout de suite en e4 serait une erreur.
+erna: D’abord, il faut chasser le cavalier. Prendre tout de suite en E quatre serait une erreur.
+
+[erna-kdd591e7e]
+erna: Le cavalier se met à l’abri.
+
+[erna-kc74f3194]
+erna: Les noirs récupèrent le pion.
+
+[erna-k42c40d76]
+zeigt: Le pion va au centre et fait de la place au fou de c1.
+erna: Le pion va au centre et fait de la place au fou de C un.
+
+[erna-k24f8f21a]
+zeigt: Le pion soutient solidement le cavalier en e4.
+erna: Le pion soutient solidement le cavalier en E quatre.
+
+[erna-ka99f705b]
+zeigt: Le fou attaque le cavalier en e4 et libère la place pour le roque.
+erna: Le fou attaque le cavalier en E quatre et libère la place pour le roque.
+
+[erna-k55c6bf13]
+zeigt: Le cavalier s’en prend à d4.
+erna: Le cavalier s’en prend à D quatre.
+
+[erna-kfe6b676d]
+erna: Le fou entre en jeu et libère la place pour le roque.
+
+[erna-k019cf553]
+zeigt: Les blancs attaquent d5, le soutien du cavalier en e4.
+erna: Les blancs attaquent D cinq, le soutien du cavalier en E quatre.
+
+[erna-k76381909]
+zeigt: Le cavalier attaque le fou qui met e4 sous pression.
+erna: Le cavalier attaque le fou qui met E quatre sous pression.
+
+[erna-k1e03065e]
+zeigt: Les noirs protègent e5 avec le pion. C’est solide, mais le fou en f8 est un peu à l’étroit derrière.
+erna: Les noirs protègent E cinq avec le pion. C’est solide, mais le fou en F huit est un peu à l’étroit derrière.
+
+[erna-k62896949]
+zeigt: Le cavalier protège e4 tout en entrant en jeu.
+erna: Le cavalier protège E quatre tout en entrant en jeu.
+
+[erna-k49fbc3b2]
+zeigt: Ce cavalier aide aussi : il protège e5.
+erna: Ce cavalier aide aussi : il protège E cinq.
+
+[erna-k26159367]
+zeigt: Le fou vise f7, le point le plus faible des noirs.
+erna: Le fou vise F sept, le point le plus faible des noirs.
+
+[erna-k95547a28]
+zeigt: Les blancs offrent un pion pour détourner e5 et ouvrir la colonne f.
+erna: Les blancs offrent un pion pour détourner E cinq et ouvrir la colonne f.
+
+[erna-k0b2cc6ed]
+erna: Les noirs acceptent l’offre et ont un pion de plus.
+
+[erna-kd0eed5a9]
+zeigt: Le cavalier entre en jeu et empêche un échec de la dame en h4.
+erna: Le cavalier entre en jeu et empêche un échec de la dame en H quatre.
+
+[erna-kd74e51c8]
+zeigt: Les noirs protègent le pion gagné en f4.
+erna: Les noirs protègent le pion gagné en F quatre.
+
+[erna-ke5437d69]
+erna: Les blancs attaquent aussitôt la chaîne de pions, avant que les noirs ne la consolident.
+
+[erna-k62b394cc]
+zeigt: Le pion attaque le cavalier en f3.
+erna: Le pion attaque le cavalier en F trois.
+
+[erna-k3d25cf02]
+zeigt: Le cavalier bondit au centre et attaque g4.
+erna: Le cavalier bondit au centre et attaque G quatre.
+
+[erna-k42000bb0]
+zeigt: Le cavalier protège g4 et attaque e4 en même temps.
+erna: Le cavalier protège G quatre et attaque E quatre en même temps.
+
+[erna-k405a8628]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e4.
+erna: Le cavalier entre en jeu et attaque aussitôt E quatre.
+
+[erna-kd05dae99]
+zeigt: Le pion attaque e5 de côté.
+erna: Le pion attaque E cinq de côté.
+
+[erna-k414cf9c5]
+zeigt: Les noirs répondent au centre et attaquent e4.
+erna: Les noirs répondent au centre et attaquent E quatre.
+
+[erna-kdbeb9a59]
+zeigt: Les blancs prennent le pion et attaquent le cavalier en f6.
+erna: Les blancs prennent le pion et attaquent le cavalier en F six.
+
+[erna-ke41d0c7e]
+zeigt: Les noirs préparent la poussée en d5. Le fou en c8 est pour l’instant à l’étroit derrière.
+erna: Les noirs préparent la poussée en D cinq. Le fou en C huit est pour l’instant à l’étroit derrière.
+
+[erna-k4b00db35]
+erna: Les blancs placent deux pions côte à côte au centre.
+
+[erna-kc19cad30]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. e4 perd ainsi sa protection.
+erna: Le fou cloue le cavalier en C trois sur le roi. E quatre perd ainsi sa protection.
+
+[erna-k93ccaca5]
+erna: Le pion avance, gagne de l’espace et gêne les noirs.
+
+[erna-kc72b2485]
+zeigt: Les noirs attaquent d4, la base de la chaîne de pions blanche.
+erna: Les noirs attaquent D quatre, la base de la chaîne de pions blanche.
+
+[erna-k930c074e]
+erna: Les blancs posent la question au fou : prendre ou reculer ?
+
+[erna-k553b90a3]
+zeigt: Les blancs reprennent et soutiennent ainsi d4.
+erna: Les blancs reprennent et soutiennent ainsi D quatre.
+
+[erna-kcd0cc162]
+zeigt: En f6, le pion prendrait le cavalier. C’est pourquoi il va en e7.
+erna: En F six, le pion prendrait le cavalier. C’est pourquoi il va en E sept.
+
+[erna-kb165b162]
+zeigt: La dame attaque g7. Le fou noir n’est plus là pour protéger cette case.
+erna: La dame attaque G sept. Le fou noir n’est plus là pour protéger cette case.
+
+[erna-k059cc9aa]
+zeigt: Le roi se met à l’abri et protège g7.
+erna: Le roi se met à l’abri et protège G sept.
+
+[erna-k3fefb73f]
+zeigt: Les noirs préparent la poussée en d5 et laissent la voie libre au fou de c8.
+erna: Les noirs préparent la poussée en D cinq et laissent la voie libre au fou de C huit.
+
+[erna-ke6aae6a9]
+erna: Les noirs échangent au centre et attirent le cavalier en avant.
+
+[erna-kc85d53c6]
+zeigt: Le fou sort devant les pions et attaque le cavalier en e4.
+erna: Le fou sort devant les pions et attaque le cavalier en E quatre.
+
+[erna-k89fd6e1d]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en f5.
+erna: Le cavalier s’écarte et attaque à son tour le fou en F cinq.
+
+[erna-kac66327d]
+erna: Le fou se retire et reste sur la même diagonale.
+
+[erna-k9aa7ce56]
+erna: Les blancs menacent d’enfermer le fou au prochain coup de pion.
+
+[erna-kcb718c75]
+zeigt: Le pion crée une case de repli en h7 pour le fou.
+erna: Le pion crée une case de repli en H sept pour le fou.
+
+[erna-kcf8ee061]
+zeigt: Le cavalier entre en jeu et veut continuer vers e5.
+erna: Le cavalier entre en jeu et veut continuer vers E cinq.
+
+[erna-k429e6ee9]
+zeigt: Le cavalier entre en jeu et surveille e5.
+erna: Le cavalier entre en jeu et surveille E cinq.
+
+[erna-k9eaed447]
+zeigt: Le pion gagne de l’espace et attaque le fou en g6.
+erna: Le pion gagne de l’espace et attaque le fou en G six.
+
+[erna-k1912f7ae]
+zeigt: Le fort fou en h7 est ainsi invité à l’échange.
+erna: Le fort fou en H sept est ainsi invité à l’échange.
+
+[erna-ke575b935]
+erna: Les noirs acceptent l’échange.
+
+[erna-k8ab496aa]
+erna: La dame reprend et entre en jeu.
+
+[erna-kc71fd241]
+erna: Les noirs laissent pour l’instant le centre aux blancs et l’attaquent plus tard.
+
+[erna-k8efe5d19]
+zeigt: Le fou aura sa place en g7. De là, il vise à travers tout l’échiquier.
+erna: Le fou aura sa place en G sept. De là, il vise à travers tout l’échiquier.
+
+[erna-keb3aa61f]
+zeigt: Le fou soutient d4 et dégage la voie à la dame et au grand roque.
+erna: Le fou soutient D quatre et dégage la voie à la dame et au grand roque.
+
+[erna-kae5be457]
+erna: Le fou prend sa place sur la grande diagonale. Le roque sera bientôt possible.
+
+[erna-k192bb892]
+zeigt: La dame dégage la voie au grand roque et soutient un coup de fou en h6.
+erna: La dame dégage la voie au grand roque et soutient un coup de fou en H six.
+
+[erna-k0a9a5c49]
+zeigt: Les noirs préparent la poussée en b5.
+erna: Les noirs préparent la poussée en B cinq.
+
+[erna-k7a56fcfe]
+zeigt: Le pion soutient e4 et tient le cavalier à distance de g4.
+erna: Le pion soutient E quatre et tient le cavalier à distance de G quatre.
+
+[erna-kbcf18828]
+zeigt: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de c3.
+erna: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de C trois.
+
+[erna-k7b12899d]
+zeigt: Le fou est sur la grande diagonale et vise d4.
+erna: Le fou est sur la grande diagonale et vise D quatre.
+
+[erna-ke4667bed]
+zeigt: Le pion freine la poussée en e5.
+erna: Le pion freine la poussée en E cinq.
+
+[erna-k6f92a252]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en c5.
+erna: Le cavalier entre en jeu et aidera plus tard la poussée en C cinq.
+
+[erna-k1c9a973b]
+erna: Les blancs prennent le pion et attirent la dame dehors.
+
+[erna-k07558079]
+erna: Les noirs récupèrent le pion. En échange, la dame se retrouve tôt à découvert.
+
+[erna-kfdc888c1]
+zeigt: Le cavalier entre en jeu et attaque la dame en d5.
+erna: Le cavalier entre en jeu et attaque la dame en D cinq.
+
+[erna-kb90a1b03]
+erna: La dame va au bord. Elle y est moins facile à chasser.
+
+[erna-k8d1d7e52]
+zeigt: Le cavalier entre en jeu et surveille d5.
+erna: Le cavalier entre en jeu et surveille D cinq.
+
+[erna-k14216a2d]
+zeigt: Ce cavalier surveille aussi le centre, surtout e5.
+erna: Ce cavalier surveille aussi le centre, surtout E cinq.
+
+[erna-k70a9c171]
+erna: Le fou sort avant que le pion e ne lui barre la route.
+
+[erna-k756e8db1]
+zeigt: Le cavalier attaque e4 et attire les pions blancs en avant.
+erna: Le cavalier attaque E quatre et attire les pions blancs en avant.
+
+[erna-k54937224]
+zeigt: Le pion attaque e5.
+erna: Le pion attaque E cinq.
+
+[erna-k72cb83a7]
+zeigt: Le fou cloue le cavalier en f3 sur la dame.
+erna: Le fou cloue le cavalier en F trois sur la dame.
+
+[erna-k21e9db62]
+erna: Le fou supprime le clouage et libère la place pour le roque.
+
+[erna-k718dcaf8]
+zeigt: Le pion soutient solidement le cavalier en d5.
+erna: Le pion soutient solidement le cavalier en D cinq.
+
+[erna-ke9a1a90a]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en d5.
+erna: Le pion gagne de l’espace et attaque le cavalier en D cinq.
+
+[erna-k10ff7ef0]
+zeigt: Le cavalier s’écarte et attaque c4.
+erna: Le cavalier s’écarte et attaque C quatre.
+
+[erna-k205c997d]
+erna: Les noirs sortent d’abord un cavalier et ne dévoilent pas encore leur plan.
+
+[erna-ka5c8d856]
+zeigt: Le fou aura sa place en b7. De là, il vise à travers tout l’échiquier.
+erna: Le fou aura sa place en B sept. De là, il vise à travers tout l’échiquier.
+
+[erna-ke69d0580]
+zeigt: Le fou prend e4 pour cible.
+erna: Le fou prend E quatre pour cible.
+
+[erna-k90dded8b]
+zeigt: Le fou protège e4 et libère la place pour le roque.
+erna: Le fou protège E quatre et libère la place pour le roque.
+
+[erna-k26ce6404]
+zeigt: Le pion dégage la voie au fou de f8.
+erna: Le pion dégage la voie au fou de F huit.
+
+[erna-k1a508767]
+zeigt: Le pion attaque d4 de côté.
+erna: Le pion attaque D quatre de côté.
+
+[erna-k8ed5d325]
+zeigt: Le pion soutient solidement d4. En cas de prise à cet endroit, un pion reprend.
+erna: Le pion soutient solidement D quatre. En cas de prise à cet endroit, un pion reprend.
+
+[erna-k9677a10b]
+erna: Les blancs occupent le centre. La dame protège déjà ce pion.
+
+[erna-kb5e02452]
+zeigt: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite e4.
+erna: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite E quatre.
+
+[erna-kf98ecaf8]
+zeigt: Les blancs gagnent de l’espace et contrôlent d5.
+erna: Les blancs gagnent de l’espace et contrôlent D cinq.
+
+[erna-kdb4061bd]
+zeigt: Le cavalier entre en jeu et prépare e4.
+erna: Le cavalier entre en jeu et prépare E quatre.
+
+[erna-k1892a7e5]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. Le pion n’ira donc pas encore en e4.
+erna: Le fou cloue le cavalier en C trois sur le roi. Le pion n’ira donc pas encore en E quatre.
+
+[erna-k9fb4ba12]
+zeigt: La dame protège c3. Après un échange, elle y reprend, sans pions doublés.
+erna: La dame protège C trois. Après un échange, elle y reprend, sans pions doublés.
+
+[erna-k2d2c7ce7]
+erna: Le fou prend le cavalier avant d’être chassé.
+
+[erna-kecd2d91d]
+erna: La dame reprend. Les blancs ont maintenant les deux fous contre un fou et un cavalier.
+
+[erna-k6831edd3]
+zeigt: Les noirs répondent au centre et attaquent c4.
+erna: Les noirs répondent au centre et attaquent C quatre.
+
+[erna-kbb63263b]
+erna: Les noirs prennent le pion et attirent la dame en avant.
+
+[erna-k4b506183]
+erna: La dame récupère le pion.
+
+[erna-k1fa5416d]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g2.
+erna: Ce fou ira aussi sur la grande diagonale, en G deux.
+
+[erna-kc3bcaca7]
+zeigt: Le fou attaque c4 et gêne la mise en place des blancs.
+erna: Le fou attaque C quatre et gêne la mise en place des blancs.
+
+[erna-k03931089]
+zeigt: Le pion soutient c4.
+erna: Le pion soutient C quatre.
+
+[erna-kdea18298]
+erna: L’échec attire le fou blanc sur une moins bonne case.
+
+[erna-k65165db2]
+erna: Le fou s’interpose et propose l’échange.
+
+[erna-k2bf7550e]
+zeigt: Le fou recule. En d2, le fou blanc gêne maintenant ses propres pièces.
+erna: Le fou recule. En D deux, le fou blanc gêne maintenant ses propres pièces.
+
+[erna-kde2022cb]
+zeigt: Les noirs préparent la poussée en d5.
+erna: Les noirs préparent la poussée en D cinq.
+
+[erna-kf94026ca]
+zeigt: Le fou trouve une meilleure case et libère d2 pour le cavalier.
+erna: Le fou trouve une meilleure case et libère D deux pour le cavalier.
+
+[erna-k6a9bc930]
+zeigt: Le fou aura sa place en g2. De là, il vise à travers tout l’échiquier.
+erna: Le fou aura sa place en G deux. De là, il vise à travers tout l’échiquier.
+
+[erna-k7dcff386]
+zeigt: Le fou prend d5 pour cible.
+erna: Le fou prend D cinq pour cible.
+
+[erna-kae2ee3ff]
+erna: Les noirs prennent le pion et ouvrent ainsi la diagonale au fou blanc.
+
+[erna-k2e550581]
+zeigt: La dame attaque c4 et veut récupérer le pion.
+erna: La dame attaque C quatre et veut récupérer le pion.
+
+[erna-k8478766a]
+zeigt: Le pion gagne de l’espace et attaque la dame en c4.
+erna: Le pion gagne de l’espace et attaque la dame en C quatre.
+
+[erna-k180d2e9d]
+erna: La dame se retire et reste sur la colonne c.
+
+[erna-kbb034a37]
+erna: Le fou s’oppose au fou blanc sur la grande diagonale.
+
+[erna-k28340ecb]
+erna: Les blancs construisent un large centre de pions.
+
+[erna-kdb715bf4]
+zeigt: Le cavalier protège d4 tout en entrant en jeu.
+erna: Le cavalier protège D quatre tout en entrant en jeu.
+
+[erna-kd2b5acca]
+zeigt: Les noirs répondent au centre et attaquent d4.
+erna: Les noirs répondent au centre et attaquent D quatre.
+
+[erna-k8ba84908]
+zeigt: Le cavalier augmente la pression sur d4.
+erna: Le cavalier augmente la pression sur D quatre.
+
+[erna-k0f6e62f4]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c6.
+erna: Le pion gagne de l’espace et attaque le cavalier en C six.
+
+[erna-kb788286b]
+erna: Le cavalier s’écarte et va à l’aile roi. C’est là que les noirs veulent attaquer.
+
+[erna-ke66c7daa]
+erna: Les blancs échangent et attirent le cavalier au centre.
+
+[erna-kc60f1be2]
+erna: Le cavalier s’échange au lieu de reculer.
+
+[erna-ke2a83f43]
+zeigt: De e2, le cavalier protège d4. Si un fou arrive en g4, le pion f le chasse.
+erna: De E deux, le cavalier protège D quatre. Si un fou arrive en G quatre, le pion f le chasse.
+
+[erna-k38cb3d0f]
+zeigt: Le fou renforce encore d4.
+erna: Le fou renforce encore D quatre.
+
+[erna-kf362d1b5]
+erna: Le pion passe à côté et gêne les noirs.
+
+[erna-k5d46f2ee]
+zeigt: Le pion attaque d5 de côté.
+erna: Le pion attaque D cinq de côté.
+
+[erna-k1c68704b]
+zeigt: Le cavalier protège d5 tout en entrant en jeu.
+erna: Le cavalier protège D cinq tout en entrant en jeu.
+
+[erna-ka05ed563]
+erna: Les noirs échangent et ouvrent la colonne e.
+
+[erna-k742486ef]
+erna: Le pion reprend et conserve l’avantage d’espace.
+
+[erna-k593d5680]
+zeigt: Le cavalier entre en jeu et prépare e5.
+erna: Le cavalier entre en jeu et prépare E cinq.
+
+[erna-k780d3ce7]
+zeigt: La tour va sur la colonne e et attaque e4.
+erna: La tour va sur la colonne e et attaque E quatre.
+
+[erna-k3949785f]
+erna: Les noirs sacrifient un pion pour ouvrir des lignes à l’aile dame.
+
+[erna-kdb31d6e7]
+erna: Les blancs acceptent l’offre et ont un pion de plus.
+
+[erna-k3a599b34]
+erna: Les noirs proposent aussitôt un nouvel échange pour ouvrir la colonne a.
+
+[erna-kd699a5b3]
+erna: Les blancs prennent aussi le deuxième pion.
+
+[erna-k4af65423]
+erna: Le fou récupère un pion et se tient sur une longue diagonale.
+
+[erna-k97270a3f]
+erna: Le pion occupe le centre, même si les fous vont maintenant s’échanger.
+
+[erna-kd3f5cb8f]
+erna: Après cet échange, le roi blanc doit reprendre et ne peut plus roquer.
+
+[erna-k0d44a67c]
+zeigt: Le roi reprend et se mettra plus tard à l’abri par g2.
+erna: Le roi reprend et se mettra plus tard à l’abri par G deux.
+
+[erna-kc4cd267b]
+zeigt: Les noirs répondent au centre et empêchent les blancs de jouer aussi e4.
+erna: Les noirs répondent au centre et empêchent les blancs de jouer aussi E quatre.
+
+[erna-k618577fa]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f1.
+erna: Le pion soutient D quatre et ouvre la voie au fou de F un.
+
+[erna-k81ff0c41]
+zeigt: Ce pion soutient d5 et fait de la place au fou de f8.
+erna: Ce pion soutient D cinq et fait de la place au fou de F huit.
+
+[erna-k40205296]
+zeigt: Ce cavalier soutient la poussée en e4.
+erna: Ce cavalier soutient la poussée en E quatre.
+
+[erna-k20a8eb67]
+zeigt: Le fort fou en f4 est ainsi invité à l’échange.
+erna: Le fort fou en F quatre est ainsi invité à l’échange.
+
+[erna-k3329e6d7]
+erna: Le fou se retire. Si les noirs le prennent, la colonne h s’ouvre pour les blancs.
+
+[erna-k919cedfe]
+zeigt: Le fou vise h7, juste à côté du roi noir.
+erna: Le fou vise H sept, juste à côté du roi noir.
+
+[erna-k5a2901a6]
+zeigt: Le fou attaque le cavalier en f6 avant que les noirs ne s’organisent.
+erna: Le fou attaque le cavalier en F six avant que les noirs ne s’organisent.
+
+[erna-k14543fd6]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en g5.
+erna: Le cavalier s’écarte et attaque à son tour le fou en G cinq.
+
+[erna-k1bc554bd]
+erna: Le fou s’écarte et reste actif.
+
+[erna-k3ba3e93a]
+zeigt: Le pion attaque le cavalier en e4.
+erna: Le pion attaque le cavalier en E quatre.
+
+[erna-kfdcf516f]
+erna: L’échec donne aux noirs du temps pour le cavalier.
+
+[erna-k1bf82fec]
+zeigt: Le pion s’interpose et soutient d4.
+erna: Le pion s’interpose et soutient D quatre.
+
+[erna-kb7de37cf]
+zeigt: Le pion soutient d5 et laisse la voie libre au fou de c8.
+erna: Le pion soutient D cinq et laisse la voie libre au fou de C huit.
+
+[erna-kedab21e5]
+zeigt: Le cavalier augmente la pression sur d5.
+erna: Le cavalier augmente la pression sur D cinq.
+
+[erna-kc90fb554]
+zeigt: Les noirs prennent le pion et veulent le garder avec b5.
+erna: Les noirs prennent le pion et veulent le garder avec B cinq.
+
+[erna-kbb18cf98]
+zeigt: Le pion empêche les noirs de protéger le pion en c4 avec b5.
+erna: Le pion empêche les noirs de protéger le pion en C quatre avec B cinq.
+
+[erna-k75028f0d]
+zeigt: Les blancs ouvrent au fou la voie vers le pion en c4.
+erna: Les blancs ouvrent au fou la voie vers le pion en C quatre.
+
+[erna-ka3470fa6]
+erna: Le fou récupère le pion.
+
+[erna-kb3457fba]
+erna: Les noirs prennent le pion et laissent en échange le centre aux blancs.
+
+[erna-ka59a37f6]
+erna: Au lieu de protéger, les noirs offrent eux aussi un pion.
+
+[erna-kc01bac7a]
+erna: Le pion avance loin et gêne le développement des blancs.
+
+[erna-kaf055adb]
+zeigt: Le cavalier entre en jeu et attaque aussitôt d4.
+erna: Le cavalier entre en jeu et attaque aussitôt D quatre.
+
+[erna-k395a7994]
+zeigt: Le cavalier protège d4 et attaque e5 en même temps.
+erna: Le cavalier protège D quatre et attaque E cinq en même temps.
+
+[erna-k9a66d3d1]
+zeigt: Le fou entre en jeu et attaque c4.
+erna: Le fou entre en jeu et attaque C quatre.
+
+[erna-k209bfacc]
+zeigt: Le cavalier entre en jeu et surveille e4.
+erna: Le cavalier entre en jeu et surveille E quatre.
+
+[erna-k6ee3c11c]
+zeigt: Le pion f contrôle e4 et fait de la place pour jouer à l’aile roi.
+erna: Le pion f contrôle E quatre et fait de la place pour jouer à l’aile roi.
+
+[erna-k7dac912c]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g7.
+erna: Ce fou ira aussi sur la grande diagonale, en G sept.
+
+[erna-ke03d2bc5]
+erna: Ce fou est maintenant lui aussi sur une grande diagonale et vise le centre.
+
+[erna-kc8b222cc]
+zeigt: Les noirs préparent la poussée en e5.
+erna: Les noirs préparent la poussée en E cinq.
+
+[erna-k108f7ab1]
+zeigt: D’ici, le cavalier contrôle d5.
+erna: D’ici, le cavalier contrôle D cinq.
+
+[erna-k8ba357da]
+zeigt: La dame aide la poussée en e5 et peut passer à l’aile roi.
+erna: La dame aide la poussée en E cinq et peut passer à l’aile roi.
+
+[erna-k61eeee6c]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en e5.
+erna: Le cavalier entre en jeu et aidera plus tard la poussée en E cinq.
+
+[erna-k7df88c6d]
+erna: Ici aussi, le fou libère la place pour le roque.
+
+[erna-k3a35956e]
+zeigt: Le pion surveille d5 et ouvre à la dame la voie vers c7.
+erna: Le pion surveille D cinq et ouvre à la dame la voie vers C sept.
+
+[erna-ke1828c42]
+zeigt: Le pion attaque le cavalier en c6.
+erna: Le pion attaque le cavalier en C six.
+
+[erna-k7a53e73b]
+zeigt: Le cavalier augmente la pression sur e4.
+erna: Le cavalier augmente la pression sur E quatre.
+
+[erna-ke974e65c]
+zeigt: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec c5.
+erna: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec C cinq.
+
+[erna-k4a9740cc]
+erna: Les noirs ferment le centre et s’y assurent de l’espace.
+
+[erna-k7b142c9f]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f1.
+erna: Le pion soutient D cinq et ouvre la voie au fou de F un.
+
+[erna-k058c3da8]
+erna: Les noirs sacrifient un pion pour des menaces rapides. Avec un jeu précis, les blancs sont mieux.
+
+[erna-kf0061569]
+zeigt: La dame attaque e5 une fois de plus.
+erna: La dame attaque E cinq une fois de plus.
+
+[erna-k8329d5e4]
+zeigt: La dame protège e5 depuis le centre.
+erna: La dame protège E cinq depuis le centre.
+
+[erna-k36272cb7]
+erna: Les noirs abandonnent définitivement le pion et ouvrent des lignes à leurs pièces.
+
+[erna-k05c4bf32]
+zeigt: Le cavalier reprend et attaque la dame en d5.
+erna: Le cavalier reprend et attaque la dame en D cinq.
+
+[erna-kd6612fd6]
+erna: Les blancs sortent d’abord le cavalier et gardent le choix pour les pions.
+
+[erna-kc0d68d37]
+erna: Les noirs attendent eux aussi et sortent le cavalier.
+
+[erna-k10ec0db7]
+zeigt: Les blancs préparent la poussée en e4.
+erna: Les blancs préparent la poussée en E quatre.
+
+[erna-kd0b5794c]
+erna: Les blancs occupent maintenant le centre, avec le roi déjà à l’abri.
+
+[erna-kb85d0c44]
+erna: Les noirs répondent au centre exactement de la même façon.
+
+[erna-kfd76fa73]
+erna: Les noirs prennent de l’espace au centre.
+
+[erna-ka4b540e9]
+zeigt: Le pion soutient d5.
+erna: Le pion soutient D cinq.
+
+[erna-k444f71aa]
+zeigt: Ce fou ira aussi sur la grande diagonale, en b2.
+erna: Ce fou ira aussi sur la grande diagonale, en B deux.
+
+[erna-kd4ec2fc4]
+erna: Les noirs gagnent de l’espace à l’aile dame.
+
+[erna-kaf1ff26f]
+zeigt: Le cavalier entre en jeu et surveille d4.
+erna: Le cavalier entre en jeu et surveille D quatre.
+
+[erna-kbed3b024]
+zeigt: Le pion tient les pièces adverses à distance de d4.
+erna: Le pion tient les pièces adverses à distance de D quatre.
+
+[erna-k1f262413]
+erna: Les noirs placent deux pions côte à côte au centre.
+
+[erna-kc10d5fb5]
+zeigt: Les blancs ripostent au centre et attaquent d5.
+erna: Les blancs ripostent au centre et attaquent D cinq.
+
+[erna-k698622bc]
+zeigt: Le pion contrôle d4 sans occuper tout de suite le centre.
+erna: Le pion contrôle D quatre sans occuper tout de suite le centre.
+
+[erna-k217d5746]
+zeigt: La réponse est symétrique : ce pion contrôle d5.
+erna: La réponse est symétrique : ce pion contrôle D cinq.
+
+[erna-k5fb50ba6]
+zeigt: Ce cavalier surveille aussi le centre, surtout d5.
+erna: Ce cavalier surveille aussi le centre, surtout D cinq.
+
+[erna-kaeea81b2]
+erna: Les blancs ouvrent le centre dès que le roi est à l’abri.
+
+[erna-ka596ac64]
+erna: Les noirs échangent leur pion c contre un pion du centre.
+
+[erna-k46e97cd5]
+erna: Les blancs prennent de l’espace au centre.
+
+[erna-kc6d13aef]
+zeigt: Le pion contrôle d5 sans occuper tout de suite le centre.
+erna: Le pion contrôle D cinq sans occuper tout de suite le centre.
+
+[erna-kc7201bd2]
+zeigt: Le cavalier va en e2 pour que le pion f reste mobile.
+erna: Le cavalier va en E deux pour que le pion f reste mobile.
+
+[erna-k6eab567f]
+zeigt: Le cavalier entre en jeu et prépare d5.
+erna: Le cavalier entre en jeu et prépare D cinq.
+
+[erna-k9f25e7e6]
+erna: Les blancs échangent leur pion c contre un pion du centre.
+
+[erna-kaacbd4b2]
+zeigt: Le fou attaque le cavalier en d5.
+erna: Le fou attaque le cavalier en D cinq.
+
+[erna-ke6c29cce]
+zeigt: Le pion dégage la voie au fou de c1.
+erna: Le pion dégage la voie au fou de C un.
+
+[erna-k437fcb63]
+zeigt: La réponse est symétrique : ce pion contrôle d4.
+erna: La réponse est symétrique : ce pion contrôle D quatre.
+
+[erna-k81b77fc3]
+zeigt: Ce cavalier surveille aussi le centre, surtout d4.
+erna: Ce cavalier surveille aussi le centre, surtout D quatre.
+
+[erna-kae8ca1d4]
+zeigt: D’ici, le cavalier contrôle d4.
+erna: D’ici, le cavalier contrôle D quatre.
+
+[erna-k74458c28]
+erna: Les quatre cavaliers sont maintenant sur leurs cases naturelles.
+
+[erna-kf9bdd318]
+zeigt: Ce pion fait lui aussi de la place à un fou, celui de c8.
+erna: Ce pion fait lui aussi de la place à un fou, celui de C huit.
+
+[erna-kb4b13f36]
+zeigt: Les blancs préparent la poussée en b4.
+erna: Les blancs préparent la poussée en B quatre.
+
+[erna-k05784ec3]
+zeigt: La tour aide la poussée en b4.
+erna: La tour aide la poussée en B quatre.
+
+[erna-k000382f2]
+zeigt: Cette tour aide aussi, ici pour la poussée en b5.
+erna: Cette tour aide aussi, ici pour la poussée en B cinq.
+
+[erna-k28cde5d7]
+zeigt: De la même façon, ce pion tient les pièces à distance de d5.
+erna: De la même façon, ce pion tient les pièces à distance de D cinq.
+
+[erna-ka695ce54]
+zeigt: Le cavalier va en e2 et laisse la vue dégagée au fou de g2.
+erna: Le cavalier va en E deux et laisse la vue dégagée au fou de G deux.
+
+[erna-k282ccb57]
+zeigt: Ce cavalier va lui aussi en e7, pour que le fou de g7 garde la vue dégagée.
+erna: Ce cavalier va lui aussi en E sept, pour que le fou de G sept garde la vue dégagée.
+
+[erna-k9af16d01]
+zeigt: Le pion ouvre la voie au fou de f1, qui protège maintenant c4.
+erna: Le pion ouvre la voie au fou de F un, qui protège maintenant C quatre.
+
+[erna-k78fe632a]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f8.
+erna: Le pion soutient D cinq et ouvre la voie au fou de F huit.
+
+[erna-k52f22c87]
+zeigt: Le fou aura sa place en b2. De là, il vise à travers tout l’échiquier.
+erna: Le fou aura sa place en B deux. De là, il vise à travers tout l’échiquier.
+
+[erna-k921e5ef0]
+zeigt: Ce cavalier surveille aussi le centre, surtout e4.
+erna: Ce cavalier surveille aussi le centre, surtout E quatre.
+
+[erna-k2f10d097]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en g2.
+erna: Les blancs commencent calmement. Le fou aura sa place en G deux.
+
+[erna-k626370b0]
+zeigt: Le pion freine la poussée en e4.
+erna: Le pion freine la poussée en E quatre.
+
+[erna-kf41da34c]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en b2.
+erna: Les blancs commencent calmement. Le fou aura sa place en B deux.
+
+[erna-kfaa09313]
+zeigt: Le fou attaque e5 de loin.
+erna: Le fou attaque E cinq de loin.
+
+[erna-k28e42d79]
+zeigt: Le pion dégage la voie au fou de f1.
+erna: Le pion dégage la voie au fou de F un.
+
+[erna-ka71b5c2e]
+zeigt: Le fou protège e5 et libère la place pour le roque.
+erna: Le fou protège E cinq et libère la place pour le roque.
+
+[erna-k6fcb8689]
+erna: L’échec oblige les blancs à avancer un pion devant leur roi.
+
+[erna-k8386f89b]
+erna: Le pion pare l’échec et attaque la dame.
+
+[erna-ke68efe27]
+zeigt: La dame recule et protège e5.
+erna: La dame recule et protège E cinq.
+
+[erna-k05304c6f]
+zeigt: Le fou prend e5 pour cible.
+erna: Le fou prend E cinq pour cible.
+
+[erna-kb171833b]
+zeigt: Le pion f contrôle e5 et fait de la place pour jouer à l’aile roi.
+erna: Le pion f contrôle E cinq et fait de la place pour jouer à l’aile roi.
+
+[erna-kea1be68b]
+erna: Les noirs sacrifient un pion pour attaquer vite.
+
+[erna-k3038d780]
+zeigt: Les noirs attaquent e5 et veulent ouvrir des lignes aux fous.
+erna: Les noirs attaquent E cinq et veulent ouvrir des lignes aux fous.
+
+[erna-k112b5808]
+erna: Le fou reprend et vise l’aile roi des blancs.
+
+[erna-k4deda5c9]
+zeigt: Les noirs attaquent et veulent chasser le cavalier de f3.
+erna: Les noirs attaquent et veulent chasser le cavalier de F trois.
+
+[erna-k76bfd73c]
+zeigt: Les blancs sortent d’abord le cavalier. Il surveille d5 et e4.
+erna: Les blancs sortent d’abord le cavalier. Il surveille D cinq et E quatre.
+
+[erna-k9166e0d5]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c3.
+erna: Le pion gagne de l’espace et attaque le cavalier en C trois.
+
+[erna-kdec02012]
+zeigt: Le cavalier s’écarte. Il veut passer à l’aile roi par g3.
+erna: Le cavalier s’écarte. Il veut passer à l’aile roi par G trois.
+
+[erna-ke39c0aef]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f8.
+erna: Le pion soutient D quatre et ouvre la voie au fou de F huit.
+
+[erna-ke6598e12]
+zeigt: Le cavalier dégage la voie au fou de f1.
+erna: Le cavalier dégage la voie au fou de F un.
+
+[erna-k8f389ff3]
+zeigt: Le fou entre en jeu et surveille c4.
+erna: Le fou entre en jeu et surveille C quatre.
+
+[erna-k7a19b182]
+zeigt: Les blancs gagnent de l’espace à l’aile dame et préparent b2 pour le fou.
+erna: Les blancs gagnent de l’espace à l’aile dame et préparent B deux pour le fou.
+
+[erna-k7898cd00]
+zeigt: Les noirs répondent au centre et attaquent b4.
+erna: Les noirs répondent au centre et attaquent B quatre.
+
+[erna-k172e8e3b]
+zeigt: Les noirs échangent : le fou prend b4, et les blancs obtiennent e5 en retour.
+erna: Les noirs échangent : le fou prend B quatre, et les blancs obtiennent E cinq en retour.
+
+[erna-k5c129437]
+erna: Le fou prend un pion du centre. Il compte plus qu’un pion de l’aile.
+
+[erna-kc21d19f7]
+erna: Les blancs avancent par surprise à l’aile roi. Mais cela affaiblit leur propre roi.
+
+[erna-k3bb8f44f]
+zeigt: Les noirs répondent au centre et attaquent g4.
+erna: Les noirs répondent au centre et attaquent G quatre.
+
+[erna-k7c5a11dc]
+zeigt: Ce pion protège lui aussi : il soutient g4.
+erna: Ce pion protège lui aussi : il soutient G quatre.
+
+[erna-k7e3d3439]
+zeigt: Le cavalier protège d5 et laisse la voie libre au pion f.
+erna: Le cavalier protège D cinq et laisse la voie libre au pion f.
+
+[erna-k6bc8a4bc]
+erna: Regarde les coups l’un après l’autre. Je te dirai à quoi sert chacun.
+
+[erna-k28071725]
+erna: À toi de jouer. Je te montre la pièce et sa case.
+
+[erna-k28d5e9cc]
+erna: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[erna-kea327d43]
+erna: Cette fois, sans erreur ni indice. Toute la séquence est juste.
+
+[erna-k44d3ee18]
+erna: Réussi avec un indice. Essaie maintenant sans aide.
+
+[erna-kcd1c4562]
+erna: Tu as regardé. À présent, essaie par toi-même.
+
+[erna-kb4cabc7e]
+erna: Réussi avec de l’aide. Cela compte comme un progrès.
+
+[erna-k523bf574]
+erna: Réussi sans aide. Nous réviserons après une pause.
+
+[erna-kc3aa2b20]
+erna: Réussi avec de l’aide. Recommence cette séquence pour la réussir sans aide — tes progrès sont conservés.
+
 [erna-k352ccca9]
 zeigt: Regarde le premier coup : touche › (coup suivant).
 erna: Regarde le premier coup. Touche la flèche.
@@ -9895,20 +11979,17 @@ erna: Le pion est passé.
 [erna-k64649419]
 erna: Trop de coups nécessaires.
 
-[erna-k11070432]
-erna: Résolu ! Fort.
+[erna-k5812fade]
+erna: Bravo, mon petit cœur ! Du premier coup.
 
-[erna-k212c599f]
-erna: C’était la solution.
+[erna-kf6a1d123]
+erna: Tu vois, mon petit cœur ? Un autre regard, et c’était là.
 
-[erna-kd8c61d53]
-erna: Avec un indice
+[erna-k74c4f656]
+erna: Avec un petit coup de pouce, c’était parfait.
 
-[erna-k8672895a]
-erna: Avec la pièce indiquée
-
-[erna-k01e42fe7]
-erna: Corrigé sans aide
+[erna-kc917f3f9]
+erna: Ce n’est rien, mon petit cœur. Voilà comment faire.
 
 [erna-k91f5a013]
 erna: Tour
@@ -10580,9 +12661,6 @@ erna: J’ai regardé encore une fois : ce n’était pas une erreur.
 [erna-k3540c1e6]
 erna: Partie passée en revue
 
-[erna-k28d5e9cc]
-erna: Réussi ! Tu connais le coup suivant ? Continue à jouer.
-
 [erna-k02813175]
 erna: Tu prends le pion.
 
@@ -11206,6 +13284,1051 @@ theo: Les Blancs gardent le fou et la pression sur F six.
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
 theo: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou C huit entre en jeu via B sept et vise le centre. Plus tard, les Noirs se libèrent souvent avec C cinq.
 
+[theo-k811039a8]
+theo: Les blancs occupent le centre et ouvrent la voie à la dame et au fou.
+
+[theo-ka880fed7]
+theo: Les noirs répondent au centre et ouvrent aussi la dame et le fou.
+
+[theo-k04dc0e1f]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e5.
+theo: Le cavalier entre en jeu et attaque aussitôt E cinq.
+
+[theo-k2ad793f4]
+zeigt: Le cavalier protège e5 tout en entrant en jeu.
+theo: Le cavalier protège E cinq tout en entrant en jeu.
+
+[theo-k9ccb7191]
+zeigt: Ce cavalier aide aussi : il protège e4.
+theo: Ce cavalier aide aussi : il protège E quatre.
+
+[theo-kce56f401]
+theo: Les quatre cavaliers sont maintenant sortis. C’est ce qui donne son nom à l’ouverture.
+
+[theo-k694c7e05]
+zeigt: Le fou attaque le cavalier en c6, qui protège e5.
+theo: Le fou attaque le cavalier en C six, qui protège E cinq.
+
+[theo-kff837846]
+zeigt: Les noirs font de même et attaquent le cavalier en c3, qui protège e4.
+theo: Les noirs font de même et attaquent le cavalier en C trois, qui protège E quatre.
+
+[theo-ke9ae32e9]
+theo: Le roi est à l’abri et la tour se rapproche du centre.
+
+[theo-k220b06d0]
+theo: Ce roi est maintenant à l’abri lui aussi.
+
+[theo-kc5e547fc]
+zeigt: Le pion soutient e4 et ouvre la voie au fou de c1.
+theo: Le pion soutient E quatre et ouvre la voie au fou de C un.
+
+[theo-k4a09cd7d]
+zeigt: Ce pion soutient e5 et fait de la place au fou de c8.
+theo: Ce pion soutient E cinq et fait de la place au fou de C huit.
+
+[theo-k1f21535c]
+zeigt: Le fou cloue le cavalier en f6 sur la dame.
+theo: Le fou cloue le cavalier en F six sur la dame.
+
+[theo-k857903de]
+theo: Le fou prend le cavalier. Après la reprise, les blancs ont des pions doublés.
+
+[theo-ke33f755b]
+theo: Les blancs reprennent avec le pion. La colonne b se libère ainsi pour la tour.
+
+[theo-k7864aba6]
+zeigt: La dame s’écarte : le cavalier veut passer par d8 pour aller en e6 et y chasser le fou.
+theo: La dame s’écarte : le cavalier veut passer par D huit pour aller en E six et y chasser le fou.
+
+[theo-k447e13ae]
+zeigt: Les blancs ouvrent le centre et attaquent e5 en même temps.
+theo: Les blancs ouvrent le centre et attaquent E cinq en même temps.
+
+[theo-kf5b183f4]
+zeigt: Les noirs échangent au centre au lieu de devoir encore protéger e5.
+theo: Les noirs échangent au centre au lieu de devoir encore protéger E cinq.
+
+[theo-k019937ea]
+theo: Le cavalier reprend le pion et se tient fermement au centre.
+
+[theo-k675265ae]
+zeigt: Le cavalier s’en prend à e4.
+theo: Le cavalier s’en prend à E quatre.
+
+[theo-k0c529899]
+theo: Les blancs échangent les cavaliers pour que le pion e puisse avancer aussitôt.
+
+[theo-k09cf9223]
+theo: Les noirs reprennent avec le pion b et renforcent le centre.
+
+[theo-ka6544599]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en f6.
+theo: Le pion gagne de l’espace et attaque le cavalier en F six.
+
+[theo-k54fda556]
+zeigt: La dame cloue le pion en e5 sur le roi. Il n’a pas le droit de prendre le cavalier.
+theo: La dame cloue le pion en E cinq sur le roi. Il n’a pas le droit de prendre le cavalier.
+
+[theo-k9a3ed1a6]
+zeigt: La dame supprime le clouage et protège e5. Le cavalier doit maintenant partir.
+theo: La dame supprime le clouage et protège E cinq. Le cavalier doit maintenant partir.
+
+[theo-kb1662ab4]
+theo: Le cavalier s’écarte et reste au centre.
+
+[theo-k726fbe2e]
+zeigt: Le pion attaque le cavalier en d5.
+theo: Le pion attaque le cavalier en D cinq.
+
+[theo-k7ccb9e99]
+zeigt: Le fou cloue le pion en c4 : la dame se trouve derrière.
+theo: Le fou cloue le pion en C quatre : la dame se trouve derrière.
+
+[theo-k45b2a902]
+zeigt: Au lieu de protéger e5, les noirs attaquent e4.
+theo: Au lieu de protéger E cinq, les noirs attaquent E quatre.
+
+[theo-k0c8f9a0d]
+zeigt: Le pion en e5 n’est pas protégé, donc les blancs le prennent.
+theo: Le pion en E cinq n’est pas protégé, donc les blancs le prennent.
+
+[theo-k4098dde3]
+zeigt: D’abord, il faut chasser le cavalier. Prendre tout de suite en e4 serait une erreur.
+theo: D’abord, il faut chasser le cavalier. Prendre tout de suite en E quatre serait une erreur.
+
+[theo-k621915c8]
+theo: Le cavalier se met à l’abri.
+
+[theo-k33d33b2a]
+theo: Les noirs récupèrent le pion.
+
+[theo-k8c4bf4f0]
+zeigt: Le pion va au centre et fait de la place au fou de c1.
+theo: Le pion va au centre et fait de la place au fou de C un.
+
+[theo-k93e46650]
+zeigt: Le pion soutient solidement le cavalier en e4.
+theo: Le pion soutient solidement le cavalier en E quatre.
+
+[theo-k7e769425]
+zeigt: Le fou attaque le cavalier en e4 et libère la place pour le roque.
+theo: Le fou attaque le cavalier en E quatre et libère la place pour le roque.
+
+[theo-kd5e9b2a9]
+zeigt: Le cavalier s’en prend à d4.
+theo: Le cavalier s’en prend à D quatre.
+
+[theo-kc57aaa53]
+theo: Le fou entre en jeu et libère la place pour le roque.
+
+[theo-kd99c05ad]
+zeigt: Les blancs attaquent d5, le soutien du cavalier en e4.
+theo: Les blancs attaquent D cinq, le soutien du cavalier en E quatre.
+
+[theo-k670aeacb]
+zeigt: Le cavalier attaque le fou qui met e4 sous pression.
+theo: Le cavalier attaque le fou qui met E quatre sous pression.
+
+[theo-k371fc454]
+zeigt: Les noirs protègent e5 avec le pion. C’est solide, mais le fou en f8 est un peu à l’étroit derrière.
+theo: Les noirs protègent E cinq avec le pion. C’est solide, mais le fou en F huit est un peu à l’étroit derrière.
+
+[theo-k6bcea84b]
+zeigt: Le cavalier protège e4 tout en entrant en jeu.
+theo: Le cavalier protège E quatre tout en entrant en jeu.
+
+[theo-kbac96234]
+zeigt: Ce cavalier aide aussi : il protège e5.
+theo: Ce cavalier aide aussi : il protège E cinq.
+
+[theo-k4dbb533d]
+zeigt: Le fou vise f7, le point le plus faible des noirs.
+theo: Le fou vise F sept, le point le plus faible des noirs.
+
+[theo-k0eb221a2]
+zeigt: Les blancs offrent un pion pour détourner e5 et ouvrir la colonne f.
+theo: Les blancs offrent un pion pour détourner E cinq et ouvrir la colonne f.
+
+[theo-k113ecb73]
+theo: Les noirs acceptent l’offre et ont un pion de plus.
+
+[theo-k281467ab]
+zeigt: Le cavalier entre en jeu et empêche un échec de la dame en h4.
+theo: Le cavalier entre en jeu et empêche un échec de la dame en H quatre.
+
+[theo-k9d75f316]
+zeigt: Les noirs protègent le pion gagné en f4.
+theo: Les noirs protègent le pion gagné en F quatre.
+
+[theo-kcaf1ab67]
+theo: Les blancs attaquent aussitôt la chaîne de pions, avant que les noirs ne la consolident.
+
+[theo-k97f4eb7a]
+zeigt: Le pion attaque le cavalier en f3.
+theo: Le pion attaque le cavalier en F trois.
+
+[theo-kb2baacbc]
+zeigt: Le cavalier bondit au centre et attaque g4.
+theo: Le cavalier bondit au centre et attaque G quatre.
+
+[theo-k098f1a3a]
+zeigt: Le cavalier protège g4 et attaque e4 en même temps.
+theo: Le cavalier protège G quatre et attaque E quatre en même temps.
+
+[theo-k22d9fec2]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e4.
+theo: Le cavalier entre en jeu et attaque aussitôt E quatre.
+
+[theo-k38b7660f]
+zeigt: Le pion attaque e5 de côté.
+theo: Le pion attaque E cinq de côté.
+
+[theo-k32e8d837]
+zeigt: Les noirs répondent au centre et attaquent e4.
+theo: Les noirs répondent au centre et attaquent E quatre.
+
+[theo-k503c1f43]
+zeigt: Les blancs prennent le pion et attaquent le cavalier en f6.
+theo: Les blancs prennent le pion et attaquent le cavalier en F six.
+
+[theo-kc3da18ac]
+zeigt: Les noirs préparent la poussée en d5. Le fou en c8 est pour l’instant à l’étroit derrière.
+theo: Les noirs préparent la poussée en D cinq. Le fou en C huit est pour l’instant à l’étroit derrière.
+
+[theo-k0dcd3a07]
+theo: Les blancs placent deux pions côte à côte au centre.
+
+[theo-k85bc87ca]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. e4 perd ainsi sa protection.
+theo: Le fou cloue le cavalier en C trois sur le roi. E quatre perd ainsi sa protection.
+
+[theo-k9430873f]
+theo: Le pion avance, gagne de l’espace et gêne les noirs.
+
+[theo-kaa388577]
+zeigt: Les noirs attaquent d4, la base de la chaîne de pions blanche.
+theo: Les noirs attaquent D quatre, la base de la chaîne de pions blanche.
+
+[theo-k8027f8c4]
+theo: Les blancs posent la question au fou : prendre ou reculer ?
+
+[theo-k3deccbfd]
+zeigt: Les blancs reprennent et soutiennent ainsi d4.
+theo: Les blancs reprennent et soutiennent ainsi D quatre.
+
+[theo-k20ae3940]
+zeigt: En f6, le pion prendrait le cavalier. C’est pourquoi il va en e7.
+theo: En F six, le pion prendrait le cavalier. C’est pourquoi il va en E sept.
+
+[theo-k5d24a938]
+zeigt: La dame attaque g7. Le fou noir n’est plus là pour protéger cette case.
+theo: La dame attaque G sept. Le fou noir n’est plus là pour protéger cette case.
+
+[theo-ke68855f0]
+zeigt: Le roi se met à l’abri et protège g7.
+theo: Le roi se met à l’abri et protège G sept.
+
+[theo-k3bb91045]
+zeigt: Les noirs préparent la poussée en d5 et laissent la voie libre au fou de c8.
+theo: Les noirs préparent la poussée en D cinq et laissent la voie libre au fou de C huit.
+
+[theo-k08b8e91b]
+theo: Les noirs échangent au centre et attirent le cavalier en avant.
+
+[theo-kf10a3500]
+zeigt: Le fou sort devant les pions et attaque le cavalier en e4.
+theo: Le fou sort devant les pions et attaque le cavalier en E quatre.
+
+[theo-k8f4ac2d3]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en f5.
+theo: Le cavalier s’écarte et attaque à son tour le fou en F cinq.
+
+[theo-k85073367]
+theo: Le fou se retire et reste sur la même diagonale.
+
+[theo-k0b1066e4]
+theo: Les blancs menacent d’enfermer le fou au prochain coup de pion.
+
+[theo-k5ca23297]
+zeigt: Le pion crée une case de repli en h7 pour le fou.
+theo: Le pion crée une case de repli en H sept pour le fou.
+
+[theo-k6a4a96eb]
+zeigt: Le cavalier entre en jeu et veut continuer vers e5.
+theo: Le cavalier entre en jeu et veut continuer vers E cinq.
+
+[theo-k3a83be7b]
+zeigt: Le cavalier entre en jeu et surveille e5.
+theo: Le cavalier entre en jeu et surveille E cinq.
+
+[theo-k5ffe7589]
+zeigt: Le pion gagne de l’espace et attaque le fou en g6.
+theo: Le pion gagne de l’espace et attaque le fou en G six.
+
+[theo-k199dc280]
+zeigt: Le fort fou en h7 est ainsi invité à l’échange.
+theo: Le fort fou en H sept est ainsi invité à l’échange.
+
+[theo-k8cb9a1eb]
+theo: Les noirs acceptent l’échange.
+
+[theo-k7fa67b84]
+theo: La dame reprend et entre en jeu.
+
+[theo-k93e24493]
+theo: Les noirs laissent pour l’instant le centre aux blancs et l’attaquent plus tard.
+
+[theo-ke567a3b3]
+zeigt: Le fou aura sa place en g7. De là, il vise à travers tout l’échiquier.
+theo: Le fou aura sa place en G sept. De là, il vise à travers tout l’échiquier.
+
+[theo-kcce41c39]
+zeigt: Le fou soutient d4 et dégage la voie à la dame et au grand roque.
+theo: Le fou soutient D quatre et dégage la voie à la dame et au grand roque.
+
+[theo-k1b8b0949]
+theo: Le fou prend sa place sur la grande diagonale. Le roque sera bientôt possible.
+
+[theo-kd9b249e8]
+zeigt: La dame dégage la voie au grand roque et soutient un coup de fou en h6.
+theo: La dame dégage la voie au grand roque et soutient un coup de fou en H six.
+
+[theo-k247e19e7]
+zeigt: Les noirs préparent la poussée en b5.
+theo: Les noirs préparent la poussée en B cinq.
+
+[theo-ked4916b0]
+zeigt: Le pion soutient e4 et tient le cavalier à distance de g4.
+theo: Le pion soutient E quatre et tient le cavalier à distance de G quatre.
+
+[theo-kbed411ae]
+zeigt: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de c3.
+theo: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de C trois.
+
+[theo-k2aef7f37]
+zeigt: Le fou est sur la grande diagonale et vise d4.
+theo: Le fou est sur la grande diagonale et vise D quatre.
+
+[theo-k93a477d7]
+zeigt: Le pion freine la poussée en e5.
+theo: Le pion freine la poussée en E cinq.
+
+[theo-k71ffe384]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en c5.
+theo: Le cavalier entre en jeu et aidera plus tard la poussée en C cinq.
+
+[theo-kb27e7465]
+theo: Les blancs prennent le pion et attirent la dame dehors.
+
+[theo-k0ada687b]
+theo: Les noirs récupèrent le pion. En échange, la dame se retrouve tôt à découvert.
+
+[theo-k8d4f32ff]
+zeigt: Le cavalier entre en jeu et attaque la dame en d5.
+theo: Le cavalier entre en jeu et attaque la dame en D cinq.
+
+[theo-kcd3d6f2d]
+theo: La dame va au bord. Elle y est moins facile à chasser.
+
+[theo-k2515be7c]
+zeigt: Le cavalier entre en jeu et surveille d5.
+theo: Le cavalier entre en jeu et surveille D cinq.
+
+[theo-k590f28af]
+zeigt: Ce cavalier surveille aussi le centre, surtout e5.
+theo: Ce cavalier surveille aussi le centre, surtout E cinq.
+
+[theo-k693e8c5b]
+theo: Le fou sort avant que le pion e ne lui barre la route.
+
+[theo-kad7995ef]
+zeigt: Le cavalier attaque e4 et attire les pions blancs en avant.
+theo: Le cavalier attaque E quatre et attire les pions blancs en avant.
+
+[theo-kfa62a6fe]
+zeigt: Le pion attaque e5.
+theo: Le pion attaque E cinq.
+
+[theo-k05caf791]
+zeigt: Le fou cloue le cavalier en f3 sur la dame.
+theo: Le fou cloue le cavalier en F trois sur la dame.
+
+[theo-k2d9985c0]
+theo: Le fou supprime le clouage et libère la place pour le roque.
+
+[theo-k603dde86]
+zeigt: Le pion soutient solidement le cavalier en d5.
+theo: Le pion soutient solidement le cavalier en D cinq.
+
+[theo-k4b1e2984]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en d5.
+theo: Le pion gagne de l’espace et attaque le cavalier en D cinq.
+
+[theo-kb22c5bba]
+zeigt: Le cavalier s’écarte et attaque c4.
+theo: Le cavalier s’écarte et attaque C quatre.
+
+[theo-kd3e44b8f]
+theo: Les noirs sortent d’abord un cavalier et ne dévoilent pas encore leur plan.
+
+[theo-ke76ca210]
+zeigt: Le fou aura sa place en b7. De là, il vise à travers tout l’échiquier.
+theo: Le fou aura sa place en B sept. De là, il vise à travers tout l’échiquier.
+
+[theo-kea8e8cda]
+zeigt: Le fou prend e4 pour cible.
+theo: Le fou prend E quatre pour cible.
+
+[theo-kd5c49415]
+zeigt: Le fou protège e4 et libère la place pour le roque.
+theo: Le fou protège E quatre et libère la place pour le roque.
+
+[theo-ked257ce6]
+zeigt: Le pion dégage la voie au fou de f8.
+theo: Le pion dégage la voie au fou de F huit.
+
+[theo-k1ec9836d]
+zeigt: Le pion attaque d4 de côté.
+theo: Le pion attaque D quatre de côté.
+
+[theo-k8b4c353f]
+zeigt: Le pion soutient solidement d4. En cas de prise à cet endroit, un pion reprend.
+theo: Le pion soutient solidement D quatre. En cas de prise à cet endroit, un pion reprend.
+
+[theo-kc75f92b9]
+theo: Les blancs occupent le centre. La dame protège déjà ce pion.
+
+[theo-k34f8c9b8]
+zeigt: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite e4.
+theo: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite E quatre.
+
+[theo-ke0435ac2]
+zeigt: Les blancs gagnent de l’espace et contrôlent d5.
+theo: Les blancs gagnent de l’espace et contrôlent D cinq.
+
+[theo-k011ad373]
+zeigt: Le cavalier entre en jeu et prépare e4.
+theo: Le cavalier entre en jeu et prépare E quatre.
+
+[theo-ka69197b3]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. Le pion n’ira donc pas encore en e4.
+theo: Le fou cloue le cavalier en C trois sur le roi. Le pion n’ira donc pas encore en E quatre.
+
+[theo-kf146da64]
+zeigt: La dame protège c3. Après un échange, elle y reprend, sans pions doublés.
+theo: La dame protège C trois. Après un échange, elle y reprend, sans pions doublés.
+
+[theo-kd802b235]
+theo: Le fou prend le cavalier avant d’être chassé.
+
+[theo-k9cbb5a3f]
+theo: La dame reprend. Les blancs ont maintenant les deux fous contre un fou et un cavalier.
+
+[theo-k25452451]
+zeigt: Les noirs répondent au centre et attaquent c4.
+theo: Les noirs répondent au centre et attaquent C quatre.
+
+[theo-kbfe65cb1]
+theo: Les noirs prennent le pion et attirent la dame en avant.
+
+[theo-kc451be91]
+theo: La dame récupère le pion.
+
+[theo-kc61046f7]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g2.
+theo: Ce fou ira aussi sur la grande diagonale, en G deux.
+
+[theo-k541d1fbd]
+zeigt: Le fou attaque c4 et gêne la mise en place des blancs.
+theo: Le fou attaque C quatre et gêne la mise en place des blancs.
+
+[theo-k5ba72ee7]
+zeigt: Le pion soutient c4.
+theo: Le pion soutient C quatre.
+
+[theo-keb2f36d6]
+theo: L’échec attire le fou blanc sur une moins bonne case.
+
+[theo-k63ea8948]
+theo: Le fou s’interpose et propose l’échange.
+
+[theo-k15fe5fa4]
+zeigt: Le fou recule. En d2, le fou blanc gêne maintenant ses propres pièces.
+theo: Le fou recule. En D deux, le fou blanc gêne maintenant ses propres pièces.
+
+[theo-k2a61d13d]
+zeigt: Les noirs préparent la poussée en d5.
+theo: Les noirs préparent la poussée en D cinq.
+
+[theo-k41b3ff18]
+zeigt: Le fou trouve une meilleure case et libère d2 pour le cavalier.
+theo: Le fou trouve une meilleure case et libère D deux pour le cavalier.
+
+[theo-k61dc799a]
+zeigt: Le fou aura sa place en g2. De là, il vise à travers tout l’échiquier.
+theo: Le fou aura sa place en G deux. De là, il vise à travers tout l’échiquier.
+
+[theo-k8e517cc8]
+zeigt: Le fou prend d5 pour cible.
+theo: Le fou prend D cinq pour cible.
+
+[theo-kbe85a0e9]
+theo: Les noirs prennent le pion et ouvrent ainsi la diagonale au fou blanc.
+
+[theo-kb4edfe1b]
+zeigt: La dame attaque c4 et veut récupérer le pion.
+theo: La dame attaque C quatre et veut récupérer le pion.
+
+[theo-k2f43a78c]
+zeigt: Le pion gagne de l’espace et attaque la dame en c4.
+theo: Le pion gagne de l’espace et attaque la dame en C quatre.
+
+[theo-k2354016f]
+theo: La dame se retire et reste sur la colonne c.
+
+[theo-kac5c1779]
+theo: Le fou s’oppose au fou blanc sur la grande diagonale.
+
+[theo-k4322fd51]
+theo: Les blancs construisent un large centre de pions.
+
+[theo-k0ef216a6]
+zeigt: Le cavalier protège d4 tout en entrant en jeu.
+theo: Le cavalier protège D quatre tout en entrant en jeu.
+
+[theo-ke32810d4]
+zeigt: Les noirs répondent au centre et attaquent d4.
+theo: Les noirs répondent au centre et attaquent D quatre.
+
+[theo-k6f27e596]
+zeigt: Le cavalier augmente la pression sur d4.
+theo: Le cavalier augmente la pression sur D quatre.
+
+[theo-k8afe1116]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c6.
+theo: Le pion gagne de l’espace et attaque le cavalier en C six.
+
+[theo-k9f2e8741]
+theo: Le cavalier s’écarte et va à l’aile roi. C’est là que les noirs veulent attaquer.
+
+[theo-kf5aa0138]
+theo: Les blancs échangent et attirent le cavalier au centre.
+
+[theo-k98994b98]
+theo: Le cavalier s’échange au lieu de reculer.
+
+[theo-k45744179]
+zeigt: De e2, le cavalier protège d4. Si un fou arrive en g4, le pion f le chasse.
+theo: De E deux, le cavalier protège D quatre. Si un fou arrive en G quatre, le pion f le chasse.
+
+[theo-k1af9cf7d]
+zeigt: Le fou renforce encore d4.
+theo: Le fou renforce encore D quatre.
+
+[theo-kd35fed63]
+theo: Le pion passe à côté et gêne les noirs.
+
+[theo-k93291de4]
+zeigt: Le pion attaque d5 de côté.
+theo: Le pion attaque D cinq de côté.
+
+[theo-kd8907a45]
+zeigt: Le cavalier protège d5 tout en entrant en jeu.
+theo: Le cavalier protège D cinq tout en entrant en jeu.
+
+[theo-kcea248b9]
+theo: Les noirs échangent et ouvrent la colonne e.
+
+[theo-k8f6e0de5]
+theo: Le pion reprend et conserve l’avantage d’espace.
+
+[theo-k9f17fa96]
+zeigt: Le cavalier entre en jeu et prépare e5.
+theo: Le cavalier entre en jeu et prépare E cinq.
+
+[theo-ke32690bd]
+zeigt: La tour va sur la colonne e et attaque e4.
+theo: La tour va sur la colonne e et attaque E quatre.
+
+[theo-ka9b75f3d]
+theo: Les noirs sacrifient un pion pour ouvrir des lignes à l’aile dame.
+
+[theo-kf6f3b441]
+theo: Les blancs acceptent l’offre et ont un pion de plus.
+
+[theo-k4b76d55a]
+theo: Les noirs proposent aussitôt un nouvel échange pour ouvrir la colonne a.
+
+[theo-keab486a1]
+theo: Les blancs prennent aussi le deuxième pion.
+
+[theo-kc3afdc11]
+theo: Le fou récupère un pion et se tient sur une longue diagonale.
+
+[theo-k5ea3624d]
+theo: Le pion occupe le centre, même si les fous vont maintenant s’échanger.
+
+[theo-ke1e6d429]
+theo: Après cet échange, le roi blanc doit reprendre et ne peut plus roquer.
+
+[theo-k7f979326]
+zeigt: Le roi reprend et se mettra plus tard à l’abri par g2.
+theo: Le roi reprend et se mettra plus tard à l’abri par G deux.
+
+[theo-k08f9975d]
+zeigt: Les noirs répondent au centre et empêchent les blancs de jouer aussi e4.
+theo: Les noirs répondent au centre et empêchent les blancs de jouer aussi E quatre.
+
+[theo-k3c5fe89c]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f1.
+theo: Le pion soutient D quatre et ouvre la voie au fou de F un.
+
+[theo-k2e78cd27]
+zeigt: Ce pion soutient d5 et fait de la place au fou de f8.
+theo: Ce pion soutient D cinq et fait de la place au fou de F huit.
+
+[theo-k9920f488]
+zeigt: Ce cavalier soutient la poussée en e4.
+theo: Ce cavalier soutient la poussée en E quatre.
+
+[theo-k6eaeb149]
+zeigt: Le fort fou en f4 est ainsi invité à l’échange.
+theo: Le fort fou en F quatre est ainsi invité à l’échange.
+
+[theo-k9eed46d5]
+theo: Le fou se retire. Si les noirs le prennent, la colonne h s’ouvre pour les blancs.
+
+[theo-kd6b05254]
+zeigt: Le fou vise h7, juste à côté du roi noir.
+theo: Le fou vise H sept, juste à côté du roi noir.
+
+[theo-k325e8ad8]
+zeigt: Le fou attaque le cavalier en f6 avant que les noirs ne s’organisent.
+theo: Le fou attaque le cavalier en F six avant que les noirs ne s’organisent.
+
+[theo-k19ddbeb4]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en g5.
+theo: Le cavalier s’écarte et attaque à son tour le fou en G cinq.
+
+[theo-ka4993ff7]
+theo: Le fou s’écarte et reste actif.
+
+[theo-ke489c458]
+zeigt: Le pion attaque le cavalier en e4.
+theo: Le pion attaque le cavalier en E quatre.
+
+[theo-k92984e25]
+theo: L’échec donne aux noirs du temps pour le cavalier.
+
+[theo-kb45883e2]
+zeigt: Le pion s’interpose et soutient d4.
+theo: Le pion s’interpose et soutient D quatre.
+
+[theo-k8b2c60c1]
+zeigt: Le pion soutient d5 et laisse la voie libre au fou de c8.
+theo: Le pion soutient D cinq et laisse la voie libre au fou de C huit.
+
+[theo-kd12abe73]
+zeigt: Le cavalier augmente la pression sur d5.
+theo: Le cavalier augmente la pression sur D cinq.
+
+[theo-k90b7c5ce]
+zeigt: Les noirs prennent le pion et veulent le garder avec b5.
+theo: Les noirs prennent le pion et veulent le garder avec B cinq.
+
+[theo-kd6df12a6]
+zeigt: Le pion empêche les noirs de protéger le pion en c4 avec b5.
+theo: Le pion empêche les noirs de protéger le pion en C quatre avec B cinq.
+
+[theo-k04702ba7]
+zeigt: Les blancs ouvrent au fou la voie vers le pion en c4.
+theo: Les blancs ouvrent au fou la voie vers le pion en C quatre.
+
+[theo-kbe636040]
+theo: Le fou récupère le pion.
+
+[theo-ke85479e8]
+theo: Les noirs prennent le pion et laissent en échange le centre aux blancs.
+
+[theo-kcbc177ec]
+theo: Au lieu de protéger, les noirs offrent eux aussi un pion.
+
+[theo-k8b51f4e8]
+theo: Le pion avance loin et gêne le développement des blancs.
+
+[theo-k72ae4ddd]
+zeigt: Le cavalier entre en jeu et attaque aussitôt d4.
+theo: Le cavalier entre en jeu et attaque aussitôt D quatre.
+
+[theo-kaee7ef3a]
+zeigt: Le cavalier protège d4 et attaque e5 en même temps.
+theo: Le cavalier protège D quatre et attaque E cinq en même temps.
+
+[theo-k364055e3]
+zeigt: Le fou entre en jeu et attaque c4.
+theo: Le fou entre en jeu et attaque C quatre.
+
+[theo-k18814a5e]
+zeigt: Le cavalier entre en jeu et surveille e4.
+theo: Le cavalier entre en jeu et surveille E quatre.
+
+[theo-kb7d4f136]
+zeigt: Le pion f contrôle e4 et fait de la place pour jouer à l’aile roi.
+theo: Le pion f contrôle E quatre et fait de la place pour jouer à l’aile roi.
+
+[theo-k6417fb76]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g7.
+theo: Ce fou ira aussi sur la grande diagonale, en G sept.
+
+[theo-kba971b8b]
+theo: Ce fou est maintenant lui aussi sur une grande diagonale et vise le centre.
+
+[theo-kb5f5d776]
+zeigt: Les noirs préparent la poussée en e5.
+theo: Les noirs préparent la poussée en E cinq.
+
+[theo-kab0eb9df]
+zeigt: D’ici, le cavalier contrôle d5.
+theo: D’ici, le cavalier contrôle D cinq.
+
+[theo-k3b8992b0]
+zeigt: La dame aide la poussée en e5 et peut passer à l’aile roi.
+theo: La dame aide la poussée en E cinq et peut passer à l’aile roi.
+
+[theo-k7e6662ea]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en e5.
+theo: Le cavalier entre en jeu et aidera plus tard la poussée en E cinq.
+
+[theo-k3eba5663]
+theo: Ici aussi, le fou libère la place pour le roque.
+
+[theo-k78e54590]
+zeigt: Le pion surveille d5 et ouvre à la dame la voie vers c7.
+theo: Le pion surveille D cinq et ouvre à la dame la voie vers C sept.
+
+[theo-k5efb0590]
+zeigt: Le pion attaque le cavalier en c6.
+theo: Le pion attaque le cavalier en C six.
+
+[theo-k3dbfc9b1]
+zeigt: Le cavalier augmente la pression sur e4.
+theo: Le cavalier augmente la pression sur E quatre.
+
+[theo-ka8f57b82]
+zeigt: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec c5.
+theo: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec C cinq.
+
+[theo-kdc878632]
+theo: Les noirs ferment le centre et s’y assurent de l’espace.
+
+[theo-k588edb49]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f1.
+theo: Le pion soutient D cinq et ouvre la voie au fou de F un.
+
+[theo-kffcb3106]
+theo: Les noirs sacrifient un pion pour des menaces rapides. Avec un jeu précis, les blancs sont mieux.
+
+[theo-k0ef7d08b]
+zeigt: La dame attaque e5 une fois de plus.
+theo: La dame attaque E cinq une fois de plus.
+
+[theo-ka713012e]
+zeigt: La dame protège e5 depuis le centre.
+theo: La dame protège E cinq depuis le centre.
+
+[theo-ke854f9b9]
+theo: Les noirs abandonnent définitivement le pion et ouvrent des lignes à leurs pièces.
+
+[theo-k24135a40]
+zeigt: Le cavalier reprend et attaque la dame en d5.
+theo: Le cavalier reprend et attaque la dame en D cinq.
+
+[theo-ka83e1348]
+theo: Les blancs sortent d’abord le cavalier et gardent le choix pour les pions.
+
+[theo-k64a11089]
+theo: Les noirs attendent eux aussi et sortent le cavalier.
+
+[theo-k5934556d]
+zeigt: Les blancs préparent la poussée en e4.
+theo: Les blancs préparent la poussée en E quatre.
+
+[theo-keaaae646]
+theo: Les blancs occupent maintenant le centre, avec le roi déjà à l’abri.
+
+[theo-kaaa249e6]
+theo: Les noirs répondent au centre exactement de la même façon.
+
+[theo-k10838619]
+theo: Les noirs prennent de l’espace au centre.
+
+[theo-ke16e6fc3]
+zeigt: Le pion soutient d5.
+theo: Le pion soutient D cinq.
+
+[theo-k09e0aeac]
+zeigt: Ce fou ira aussi sur la grande diagonale, en b2.
+theo: Ce fou ira aussi sur la grande diagonale, en B deux.
+
+[theo-kc0f5a416]
+theo: Les noirs gagnent de l’espace à l’aile dame.
+
+[theo-k87189759]
+zeigt: Le cavalier entre en jeu et surveille d4.
+theo: Le cavalier entre en jeu et surveille D quatre.
+
+[theo-kd6955952]
+zeigt: Le pion tient les pièces adverses à distance de d4.
+theo: Le pion tient les pièces adverses à distance de D quatre.
+
+[theo-k5f4e0f81]
+theo: Les noirs placent deux pions côte à côte au centre.
+
+[theo-k8d73a113]
+zeigt: Les blancs ripostent au centre et attaquent d5.
+theo: Les blancs ripostent au centre et attaquent D cinq.
+
+[theo-k9e685516]
+zeigt: Le pion contrôle d4 sans occuper tout de suite le centre.
+theo: Le pion contrôle D quatre sans occuper tout de suite le centre.
+
+[theo-k7876e020]
+zeigt: La réponse est symétrique : ce pion contrôle d5.
+theo: La réponse est symétrique : ce pion contrôle D cinq.
+
+[theo-k43a128b0]
+zeigt: Ce cavalier surveille aussi le centre, surtout d5.
+theo: Ce cavalier surveille aussi le centre, surtout D cinq.
+
+[theo-kc7d01d78]
+theo: Les blancs ouvrent le centre dès que le roi est à l’abri.
+
+[theo-k422dab52]
+theo: Les noirs échangent leur pion c contre un pion du centre.
+
+[theo-k88cc0f3f]
+theo: Les blancs prennent de l’espace au centre.
+
+[theo-kcdf5b4b9]
+zeigt: Le pion contrôle d5 sans occuper tout de suite le centre.
+theo: Le pion contrôle D cinq sans occuper tout de suite le centre.
+
+[theo-k81a97d88]
+zeigt: Le cavalier va en e2 pour que le pion f reste mobile.
+theo: Le cavalier va en E deux pour que le pion f reste mobile.
+
+[theo-k14c128dd]
+zeigt: Le cavalier entre en jeu et prépare d5.
+theo: Le cavalier entre en jeu et prépare D cinq.
+
+[theo-k5f1e8fa8]
+theo: Les blancs échangent leur pion c contre un pion du centre.
+
+[theo-kb0aeb6b4]
+zeigt: Le fou attaque le cavalier en d5.
+theo: Le fou attaque le cavalier en D cinq.
+
+[theo-kc633e668]
+zeigt: Le pion dégage la voie au fou de c1.
+theo: Le pion dégage la voie au fou de C un.
+
+[theo-k7a7921dd]
+zeigt: La réponse est symétrique : ce pion contrôle d4.
+theo: La réponse est symétrique : ce pion contrôle D quatre.
+
+[theo-kc5a433ed]
+zeigt: Ce cavalier surveille aussi le centre, surtout d4.
+theo: Ce cavalier surveille aussi le centre, surtout D quatre.
+
+[theo-kc90caa82]
+zeigt: D’ici, le cavalier contrôle d4.
+theo: D’ici, le cavalier contrôle D quatre.
+
+[theo-k749d5e3e]
+theo: Les quatre cavaliers sont maintenant sur leurs cases naturelles.
+
+[theo-kfd327542]
+zeigt: Ce pion fait lui aussi de la place à un fou, celui de c8.
+theo: Ce pion fait lui aussi de la place à un fou, celui de C huit.
+
+[theo-k916dab48]
+zeigt: Les blancs préparent la poussée en b4.
+theo: Les blancs préparent la poussée en B quatre.
+
+[theo-kac3d305d]
+zeigt: La tour aide la poussée en b4.
+theo: La tour aide la poussée en B quatre.
+
+[theo-k0c202440]
+zeigt: Cette tour aide aussi, ici pour la poussée en b5.
+theo: Cette tour aide aussi, ici pour la poussée en B cinq.
+
+[theo-kd37f2f61]
+zeigt: De la même façon, ce pion tient les pièces à distance de d5.
+theo: De la même façon, ce pion tient les pièces à distance de D cinq.
+
+[theo-k0054971a]
+zeigt: Le cavalier va en e2 et laisse la vue dégagée au fou de g2.
+theo: Le cavalier va en E deux et laisse la vue dégagée au fou de G deux.
+
+[theo-kf28267d9]
+zeigt: Ce cavalier va lui aussi en e7, pour que le fou de g7 garde la vue dégagée.
+theo: Ce cavalier va lui aussi en E sept, pour que le fou de G sept garde la vue dégagée.
+
+[theo-ka9549193]
+zeigt: Le pion ouvre la voie au fou de f1, qui protège maintenant c4.
+theo: Le pion ouvre la voie au fou de F un, qui protège maintenant C quatre.
+
+[theo-kd6784854]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f8.
+theo: Le pion soutient D cinq et ouvre la voie au fou de F huit.
+
+[theo-k8edc28f9]
+zeigt: Le fou aura sa place en b2. De là, il vise à travers tout l’échiquier.
+theo: Le fou aura sa place en B deux. De là, il vise à travers tout l’échiquier.
+
+[theo-k370cb492]
+zeigt: Ce cavalier surveille aussi le centre, surtout e4.
+theo: Ce cavalier surveille aussi le centre, surtout E quatre.
+
+[theo-k550580c1]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en g2.
+theo: Les blancs commencent calmement. Le fou aura sa place en G deux.
+
+[theo-k31a19efa]
+zeigt: Le pion freine la poussée en e4.
+theo: Le pion freine la poussée en E quatre.
+
+[theo-k3318fc76]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en b2.
+theo: Les blancs commencent calmement. Le fou aura sa place en B deux.
+
+[theo-kb196f2c1]
+zeigt: Le fou attaque e5 de loin.
+theo: Le fou attaque E cinq de loin.
+
+[theo-k8f3c423b]
+zeigt: Le pion dégage la voie au fou de f1.
+theo: Le pion dégage la voie au fou de F un.
+
+[theo-k35d3bf88]
+zeigt: Le fou protège e5 et libère la place pour le roque.
+theo: Le fou protège E cinq et libère la place pour le roque.
+
+[theo-k334f9ccb]
+theo: L’échec oblige les blancs à avancer un pion devant leur roi.
+
+[theo-k3db18a59]
+theo: Le pion pare l’échec et attaque la dame.
+
+[theo-kd0d712c5]
+zeigt: La dame recule et protège e5.
+theo: La dame recule et protège E cinq.
+
+[theo-k22b63dc9]
+zeigt: Le fou prend e5 pour cible.
+theo: Le fou prend E cinq pour cible.
+
+[theo-k5dc0008d]
+zeigt: Le pion f contrôle e5 et fait de la place pour jouer à l’aile roi.
+theo: Le pion f contrôle E cinq et fait de la place pour jouer à l’aile roi.
+
+[theo-kabf29d5d]
+theo: Les noirs sacrifient un pion pour attaquer vite.
+
+[theo-k8fb8361e]
+zeigt: Les noirs attaquent e5 et veulent ouvrir des lignes aux fous.
+theo: Les noirs attaquent E cinq et veulent ouvrir des lignes aux fous.
+
+[theo-kb4974fae]
+theo: Le fou reprend et vise l’aile roi des blancs.
+
+[theo-kae4ed14f]
+zeigt: Les noirs attaquent et veulent chasser le cavalier de f3.
+theo: Les noirs attaquent et veulent chasser le cavalier de F trois.
+
+[theo-kebfa6a9a]
+zeigt: Les blancs sortent d’abord le cavalier. Il surveille d5 et e4.
+theo: Les blancs sortent d’abord le cavalier. Il surveille D cinq et E quatre.
+
+[theo-k6cf72617]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c3.
+theo: Le pion gagne de l’espace et attaque le cavalier en C trois.
+
+[theo-k863be21c]
+zeigt: Le cavalier s’écarte. Il veut passer à l’aile roi par g3.
+theo: Le cavalier s’écarte. Il veut passer à l’aile roi par G trois.
+
+[theo-k3e4ea2a1]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f8.
+theo: Le pion soutient D quatre et ouvre la voie au fou de F huit.
+
+[theo-ke2392690]
+zeigt: Le cavalier dégage la voie au fou de f1.
+theo: Le cavalier dégage la voie au fou de F un.
+
+[theo-k51b40561]
+zeigt: Le fou entre en jeu et surveille c4.
+theo: Le fou entre en jeu et surveille C quatre.
+
+[theo-k972fc524]
+zeigt: Les blancs gagnent de l’espace à l’aile dame et préparent b2 pour le fou.
+theo: Les blancs gagnent de l’espace à l’aile dame et préparent B deux pour le fou.
+
+[theo-kd6ae09b6]
+zeigt: Les noirs répondent au centre et attaquent b4.
+theo: Les noirs répondent au centre et attaquent B quatre.
+
+[theo-kdba4e3d1]
+zeigt: Les noirs échangent : le fou prend b4, et les blancs obtiennent e5 en retour.
+theo: Les noirs échangent : le fou prend B quatre, et les blancs obtiennent E cinq en retour.
+
+[theo-k757b57e1]
+theo: Le fou prend un pion du centre. Il compte plus qu’un pion de l’aile.
+
+[theo-kcac12ae5]
+theo: Les blancs avancent par surprise à l’aile roi. Mais cela affaiblit leur propre roi.
+
+[theo-kf8cc2acd]
+zeigt: Les noirs répondent au centre et attaquent g4.
+theo: Les noirs répondent au centre et attaquent G quatre.
+
+[theo-k9bd64492]
+zeigt: Ce pion protège lui aussi : il soutient g4.
+theo: Ce pion protège lui aussi : il soutient G quatre.
+
+[theo-kf2adda57]
+zeigt: Le cavalier protège d5 et laisse la voie libre au pion f.
+theo: Le cavalier protège D cinq et laisse la voie libre au pion f.
+
+[theo-ka6807e0e]
+theo: Regarde les coups l’un après l’autre. Je te dirai à quoi sert chacun.
+
+[theo-k26102f1b]
+theo: À toi de jouer. Je te montre la pièce et sa case.
+
+[theo-k9bcffefa]
+theo: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[theo-k322be831]
+theo: Cette fois, sans erreur ni indice. Toute la séquence est juste.
+
+[theo-kbe07cb1e]
+theo: Réussi avec un indice. Essaie maintenant sans aide.
+
+[theo-k5012cb14]
+theo: Tu as regardé. À présent, essaie par toi-même.
+
+[theo-ked0e2a64]
+theo: Réussi avec de l’aide. Cela compte comme un progrès.
+
+[theo-k3dcb43ee]
+theo: Réussi sans aide. Nous réviserons après une pause.
+
+[theo-k2dcd3a4e]
+theo: Réussi avec de l’aide. Recommence cette séquence pour la réussir sans aide — tes progrès sont conservés.
+
 [theo-k4f6a49a3]
 zeigt: Regarde le premier coup : touche › (coup suivant).
 theo: Regarde le premier coup. Touche la flèche.
@@ -11350,20 +14473,17 @@ theo: Le pion est passé.
 [theo-k60ff45ab]
 theo: Trop de coups nécessaires.
 
-[theo-k3c639210]
-theo: Résolu ! Fort.
+[theo-kf1bd7529]
+theo: Bien calculé. Exactement comme ça.
 
-[theo-k2cada625]
-theo: C’était la solution.
+[theo-kb604d07f]
+theo: Tu as corrigé l’erreur sans aide. Ça compte.
 
-[theo-k679b9331]
-theo: Avec un indice
+[theo-k5c1d10be]
+theo: Résolu, avec un indice. La prochaine fois, cherche d’abord sans aide.
 
-[theo-kac4017c4]
-theo: Avec la pièce indiquée
-
-[theo-k8f1da6ad]
-theo: Corrigé sans aide
+[theo-k43fcc879]
+theo: Voilà la solution. Tout dépend du premier coup.
 
 [theo-kfecf168d]
 theo: Tour
@@ -12032,9 +15152,6 @@ theo: J’ai regardé encore une fois : ce n’était pas une erreur.
 [theo-k8e0f3f88]
 theo: Partie passée en revue
 
-[theo-k9bcffefa]
-theo: Réussi ! Tu connais le coup suivant ? Continue à jouer.
-
 [theo-k5079ed2f]
 theo: Tu prends le pion.
 
@@ -12658,6 +15775,1051 @@ fridolin: Les Blancs gardent le fou et la pression sur F six.
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
 fridolin: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou C huit entre en jeu via B sept et vise le centre. Plus tard, les Noirs se libèrent souvent avec C cinq.
 
+[fridolin-k9a172817]
+fridolin: Les blancs occupent le centre et ouvrent la voie à la dame et au fou.
+
+[fridolin-k68ec9ebc]
+fridolin: Les noirs répondent au centre et ouvrent aussi la dame et le fou.
+
+[fridolin-k8c159372]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e5.
+fridolin: Le cavalier entre en jeu et attaque aussitôt E cinq.
+
+[fridolin-k8a373a8d]
+zeigt: Le cavalier protège e5 tout en entrant en jeu.
+fridolin: Le cavalier protège E cinq tout en entrant en jeu.
+
+[fridolin-k8ce820a6]
+zeigt: Ce cavalier aide aussi : il protège e4.
+fridolin: Ce cavalier aide aussi : il protège E quatre.
+
+[fridolin-k41af679c]
+fridolin: Les quatre cavaliers sont maintenant sortis. C’est ce qui donne son nom à l’ouverture.
+
+[fridolin-k2265db3e]
+zeigt: Le fou attaque le cavalier en c6, qui protège e5.
+fridolin: Le fou attaque le cavalier en C six, qui protège E cinq.
+
+[fridolin-kf3b1b079]
+zeigt: Les noirs font de même et attaquent le cavalier en c3, qui protège e4.
+fridolin: Les noirs font de même et attaquent le cavalier en C trois, qui protège E quatre.
+
+[fridolin-k2e7d3c10]
+fridolin: Le roi est à l’abri et la tour se rapproche du centre.
+
+[fridolin-k15af2d17]
+fridolin: Ce roi est maintenant à l’abri lui aussi.
+
+[fridolin-k0701db9b]
+zeigt: Le pion soutient e4 et ouvre la voie au fou de c1.
+fridolin: Le pion soutient E quatre et ouvre la voie au fou de C un.
+
+[fridolin-k9f2578bc]
+zeigt: Ce pion soutient e5 et fait de la place au fou de c8.
+fridolin: Ce pion soutient E cinq et fait de la place au fou de C huit.
+
+[fridolin-kea35e7fd]
+zeigt: Le fou cloue le cavalier en f6 sur la dame.
+fridolin: Le fou cloue le cavalier en F six sur la dame.
+
+[fridolin-kda83c7f3]
+fridolin: Le fou prend le cavalier. Après la reprise, les blancs ont des pions doublés.
+
+[fridolin-kfa62c31e]
+fridolin: Les blancs reprennent avec le pion. La colonne b se libère ainsi pour la tour.
+
+[fridolin-k1181b961]
+zeigt: La dame s’écarte : le cavalier veut passer par d8 pour aller en e6 et y chasser le fou.
+fridolin: La dame s’écarte : le cavalier veut passer par D huit pour aller en E six et y chasser le fou.
+
+[fridolin-kf87aab25]
+zeigt: Les blancs ouvrent le centre et attaquent e5 en même temps.
+fridolin: Les blancs ouvrent le centre et attaquent E cinq en même temps.
+
+[fridolin-k580183c9]
+zeigt: Les noirs échangent au centre au lieu de devoir encore protéger e5.
+fridolin: Les noirs échangent au centre au lieu de devoir encore protéger E cinq.
+
+[fridolin-k1cc32f25]
+fridolin: Le cavalier reprend le pion et se tient fermement au centre.
+
+[fridolin-k42d99bcb]
+zeigt: Le cavalier s’en prend à e4.
+fridolin: Le cavalier s’en prend à E quatre.
+
+[fridolin-k0ec6d952]
+fridolin: Les blancs échangent les cavaliers pour que le pion e puisse avancer aussitôt.
+
+[fridolin-k3ca114d4]
+fridolin: Les noirs reprennent avec le pion b et renforcent le centre.
+
+[fridolin-k0e2cdee0]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en f6.
+fridolin: Le pion gagne de l’espace et attaque le cavalier en F six.
+
+[fridolin-k8124a033]
+zeigt: La dame cloue le pion en e5 sur le roi. Il n’a pas le droit de prendre le cavalier.
+fridolin: La dame cloue le pion en E cinq sur le roi. Il n’a pas le droit de prendre le cavalier.
+
+[fridolin-ka4c0d787]
+zeigt: La dame supprime le clouage et protège e5. Le cavalier doit maintenant partir.
+fridolin: La dame supprime le clouage et protège E cinq. Le cavalier doit maintenant partir.
+
+[fridolin-k8dbeacd5]
+fridolin: Le cavalier s’écarte et reste au centre.
+
+[fridolin-k0ccdc825]
+zeigt: Le pion attaque le cavalier en d5.
+fridolin: Le pion attaque le cavalier en D cinq.
+
+[fridolin-k3acc35c4]
+zeigt: Le fou cloue le pion en c4 : la dame se trouve derrière.
+fridolin: Le fou cloue le pion en C quatre : la dame se trouve derrière.
+
+[fridolin-kf66036ad]
+zeigt: Au lieu de protéger e5, les noirs attaquent e4.
+fridolin: Au lieu de protéger E cinq, les noirs attaquent E quatre.
+
+[fridolin-k1a0d71cc]
+zeigt: Le pion en e5 n’est pas protégé, donc les blancs le prennent.
+fridolin: Le pion en E cinq n’est pas protégé, donc les blancs le prennent.
+
+[fridolin-k2ceb0f1c]
+zeigt: D’abord, il faut chasser le cavalier. Prendre tout de suite en e4 serait une erreur.
+fridolin: D’abord, il faut chasser le cavalier. Prendre tout de suite en E quatre serait une erreur.
+
+[fridolin-kf4e62129]
+fridolin: Le cavalier se met à l’abri.
+
+[fridolin-kd5df4caf]
+fridolin: Les noirs récupèrent le pion.
+
+[fridolin-k115b7fb7]
+zeigt: Le pion va au centre et fait de la place au fou de c1.
+fridolin: Le pion va au centre et fait de la place au fou de C un.
+
+[fridolin-kf0067b67]
+zeigt: Le pion soutient solidement le cavalier en e4.
+fridolin: Le pion soutient solidement le cavalier en E quatre.
+
+[fridolin-k846f9594]
+zeigt: Le fou attaque le cavalier en e4 et libère la place pour le roque.
+fridolin: Le fou attaque le cavalier en E quatre et libère la place pour le roque.
+
+[fridolin-k52f0c918]
+zeigt: Le cavalier s’en prend à d4.
+fridolin: Le cavalier s’en prend à D quatre.
+
+[fridolin-k383afde8]
+fridolin: Le fou entre en jeu et libère la place pour le roque.
+
+[fridolin-k26c20fce]
+zeigt: Les blancs attaquent d5, le soutien du cavalier en e4.
+fridolin: Les blancs attaquent D cinq, le soutien du cavalier en E quatre.
+
+[fridolin-kb51cf9e4]
+zeigt: Le cavalier attaque le fou qui met e4 sous pression.
+fridolin: Le cavalier attaque le fou qui met E quatre sous pression.
+
+[fridolin-kaa6a702b]
+zeigt: Les noirs protègent e5 avec le pion. C’est solide, mais le fou en f8 est un peu à l’étroit derrière.
+fridolin: Les noirs protègent E cinq avec le pion. C’est solide, mais le fou en F huit est un peu à l’étroit derrière.
+
+[fridolin-kb6a3b5ae]
+zeigt: Le cavalier protège e4 tout en entrant en jeu.
+fridolin: Le cavalier protège E quatre tout en entrant en jeu.
+
+[fridolin-kaeea94c3]
+zeigt: Ce cavalier aide aussi : il protège e5.
+fridolin: Ce cavalier aide aussi : il protège E cinq.
+
+[fridolin-kb669c086]
+zeigt: Le fou vise f7, le point le plus faible des noirs.
+fridolin: Le fou vise F sept, le point le plus faible des noirs.
+
+[fridolin-ke7d321e7]
+zeigt: Les blancs offrent un pion pour détourner e5 et ouvrir la colonne f.
+fridolin: Les blancs offrent un pion pour détourner E cinq et ouvrir la colonne f.
+
+[fridolin-k3f63a622]
+fridolin: Les noirs acceptent l’offre et ont un pion de plus.
+
+[fridolin-kd0d50078]
+zeigt: Le cavalier entre en jeu et empêche un échec de la dame en h4.
+fridolin: Le cavalier entre en jeu et empêche un échec de la dame en H quatre.
+
+[fridolin-k571d79f1]
+zeigt: Les noirs protègent le pion gagné en f4.
+fridolin: Les noirs protègent le pion gagné en F quatre.
+
+[fridolin-kb0c6f290]
+fridolin: Les blancs attaquent aussitôt la chaîne de pions, avant que les noirs ne la consolident.
+
+[fridolin-kb2704105]
+zeigt: Le pion attaque le cavalier en f3.
+fridolin: Le pion attaque le cavalier en F trois.
+
+[fridolin-k9d95fcf5]
+zeigt: Le cavalier bondit au centre et attaque g4.
+fridolin: Le cavalier bondit au centre et attaque G quatre.
+
+[fridolin-k94c82d17]
+zeigt: Le cavalier protège g4 et attaque e4 en même temps.
+fridolin: Le cavalier protège G quatre et attaque E quatre en même temps.
+
+[fridolin-kae18078f]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e4.
+fridolin: Le cavalier entre en jeu et attaque aussitôt E quatre.
+
+[fridolin-k1d36782e]
+zeigt: Le pion attaque e5 de côté.
+fridolin: Le pion attaque E cinq de côté.
+
+[fridolin-k23c7e0ea]
+zeigt: Les noirs répondent au centre et attaquent e4.
+fridolin: Les noirs répondent au centre et attaquent E quatre.
+
+[fridolin-k8fc78f7e]
+zeigt: Les blancs prennent le pion et attaquent le cavalier en f6.
+fridolin: Les blancs prennent le pion et attaquent le cavalier en F six.
+
+[fridolin-k81b17f7d]
+zeigt: Les noirs préparent la poussée en d5. Le fou en c8 est pour l’instant à l’étroit derrière.
+fridolin: Les noirs préparent la poussée en D cinq. Le fou en C huit est pour l’instant à l’étroit derrière.
+
+[fridolin-k8ae04a0a]
+fridolin: Les blancs placent deux pions côte à côte au centre.
+
+[fridolin-ka8024c73]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. e4 perd ainsi sa protection.
+fridolin: Le fou cloue le cavalier en C trois sur le roi. E quatre perd ainsi sa protection.
+
+[fridolin-kfb5be386]
+fridolin: Le pion avance, gagne de l’espace et gêne les noirs.
+
+[fridolin-k4f56a5c2]
+zeigt: Les noirs attaquent d4, la base de la chaîne de pions blanche.
+fridolin: Les noirs attaquent D quatre, la base de la chaîne de pions blanche.
+
+[fridolin-kfaba7e71]
+fridolin: Les blancs posent la question au fou : prendre ou reculer ?
+
+[fridolin-k506af426]
+zeigt: Les blancs reprennent et soutiennent ainsi d4.
+fridolin: Les blancs reprennent et soutiennent ainsi D quatre.
+
+[fridolin-k6e74c391]
+zeigt: En f6, le pion prendrait le cavalier. C’est pourquoi il va en e7.
+fridolin: En F six, le pion prendrait le cavalier. C’est pourquoi il va en E sept.
+
+[fridolin-k57bf1641]
+zeigt: La dame attaque g7. Le fou noir n’est plus là pour protéger cette case.
+fridolin: La dame attaque G sept. Le fou noir n’est plus là pour protéger cette case.
+
+[fridolin-kac93ea91]
+zeigt: Le roi se met à l’abri et protège g7.
+fridolin: Le roi se met à l’abri et protège G sept.
+
+[fridolin-kebd09552]
+zeigt: Les noirs préparent la poussée en d5 et laissent la voie libre au fou de c8.
+fridolin: Les noirs préparent la poussée en D cinq et laissent la voie libre au fou de C huit.
+
+[fridolin-k5bdd7868]
+fridolin: Les noirs échangent au centre et attirent le cavalier en avant.
+
+[fridolin-k2b93b9b7]
+zeigt: Le fou sort devant les pions et attaque le cavalier en e4.
+fridolin: Le fou sort devant les pions et attaque le cavalier en E quatre.
+
+[fridolin-kb332f2c0]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en f5.
+fridolin: Le cavalier s’écarte et attaque à son tour le fou en F cinq.
+
+[fridolin-ka43f5f76]
+fridolin: Le fou se retire et reste sur la même diagonale.
+
+[fridolin-kaefc1669]
+fridolin: Les blancs menacent d’enfermer le fou au prochain coup de pion.
+
+[fridolin-k11ba9cb8]
+zeigt: Le pion crée une case de repli en h7 pour le fou.
+fridolin: Le pion crée une case de repli en H sept pour le fou.
+
+[fridolin-kb1f8f17e]
+zeigt: Le cavalier entre en jeu et veut continuer vers e5.
+fridolin: Le cavalier entre en jeu et veut continuer vers E cinq.
+
+[fridolin-k40bd477e]
+zeigt: Le cavalier entre en jeu et surveille e5.
+fridolin: Le cavalier entre en jeu et surveille E cinq.
+
+[fridolin-kb2e2f092]
+zeigt: Le pion gagne de l’espace et attaque le fou en g6.
+fridolin: Le pion gagne de l’espace et attaque le fou en G six.
+
+[fridolin-kfa1745d7]
+zeigt: Le fort fou en h7 est ainsi invité à l’échange.
+fridolin: Le fort fou en H sept est ainsi invité à l’échange.
+
+[fridolin-k1f28edda]
+fridolin: Les noirs acceptent l’échange.
+
+[fridolin-k4937b8e7]
+fridolin: La dame reprend et entre en jeu.
+
+[fridolin-ka81a324c]
+fridolin: Les noirs laissent pour l’instant le centre aux blancs et l’attaquent plus tard.
+
+[fridolin-kf7a8a19a]
+zeigt: Le fou aura sa place en g7. De là, il vise à travers tout l’échiquier.
+fridolin: Le fou aura sa place en G sept. De là, il vise à travers tout l’échiquier.
+
+[fridolin-k0e5b08a8]
+zeigt: Le fou soutient d4 et dégage la voie à la dame et au grand roque.
+fridolin: Le fou soutient D quatre et dégage la voie à la dame et au grand roque.
+
+[fridolin-kb8fc4eac]
+fridolin: Le fou prend sa place sur la grande diagonale. Le roque sera bientôt possible.
+
+[fridolin-k58481a63]
+zeigt: La dame dégage la voie au grand roque et soutient un coup de fou en h6.
+fridolin: La dame dégage la voie au grand roque et soutient un coup de fou en H six.
+
+[fridolin-k24934d96]
+zeigt: Les noirs préparent la poussée en b5.
+fridolin: Les noirs préparent la poussée en B cinq.
+
+[fridolin-kcf9dae81]
+zeigt: Le pion soutient e4 et tient le cavalier à distance de g4.
+fridolin: Le pion soutient E quatre et tient le cavalier à distance de G quatre.
+
+[fridolin-kc521194f]
+zeigt: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de c3.
+fridolin: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de C trois.
+
+[fridolin-kf6f70c54]
+zeigt: Le fou est sur la grande diagonale et vise d4.
+fridolin: Le fou est sur la grande diagonale et vise D quatre.
+
+[fridolin-ke380f5a2]
+zeigt: Le pion freine la poussée en e5.
+fridolin: Le pion freine la poussée en E cinq.
+
+[fridolin-k399774cd]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en c5.
+fridolin: Le cavalier entre en jeu et aidera plus tard la poussée en C cinq.
+
+[fridolin-k6ff16114]
+fridolin: Les blancs prennent le pion et attirent la dame dehors.
+
+[fridolin-k70e23570]
+fridolin: Les noirs récupèrent le pion. En échange, la dame se retrouve tôt à découvert.
+
+[fridolin-k568d3740]
+zeigt: Le cavalier entre en jeu et attaque la dame en d5.
+fridolin: Le cavalier entre en jeu et attaque la dame en D cinq.
+
+[fridolin-kfdcad7d4]
+fridolin: La dame va au bord. Elle y est moins facile à chasser.
+
+[fridolin-kd616f645]
+zeigt: Le cavalier entre en jeu et surveille d5.
+fridolin: Le cavalier entre en jeu et surveille D cinq.
+
+[fridolin-ka3eb59d4]
+zeigt: Ce cavalier surveille aussi le centre, surtout e5.
+fridolin: Ce cavalier surveille aussi le centre, surtout E cinq.
+
+[fridolin-k1969c754]
+fridolin: Le fou sort avant que le pion e ne lui barre la route.
+
+[fridolin-k5732c63e]
+zeigt: Le cavalier attaque e4 et attire les pions blancs en avant.
+fridolin: Le cavalier attaque E quatre et attire les pions blancs en avant.
+
+[fridolin-k4dd5cc43]
+zeigt: Le pion attaque e5.
+fridolin: Le pion attaque E cinq.
+
+[fridolin-k44274400]
+zeigt: Le fou cloue le cavalier en f3 sur la dame.
+fridolin: Le fou cloue le cavalier en F trois sur la dame.
+
+[fridolin-ka78efe2d]
+fridolin: Le fou supprime le clouage et libère la place pour le roque.
+
+[fridolin-k0385c161]
+zeigt: Le pion soutient solidement le cavalier en d5.
+fridolin: Le pion soutient solidement le cavalier en D cinq.
+
+[fridolin-k691dd671]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en d5.
+fridolin: Le pion gagne de l’espace et attaque le cavalier en D cinq.
+
+[fridolin-kde041761]
+zeigt: Le cavalier s’écarte et attaque c4.
+fridolin: Le cavalier s’écarte et attaque C quatre.
+
+[fridolin-keaf1c988]
+fridolin: Les noirs sortent d’abord un cavalier et ne dévoilent pas encore leur plan.
+
+[fridolin-k1361d225]
+zeigt: Le fou aura sa place en b7. De là, il vise à travers tout l’échiquier.
+fridolin: Le fou aura sa place en B sept. De là, il vise à travers tout l’échiquier.
+
+[fridolin-k075e34af]
+zeigt: Le fou prend e4 pour cible.
+fridolin: Le fou prend E quatre pour cible.
+
+[fridolin-k6083ae64]
+zeigt: Le fou protège e4 et libère la place pour le roque.
+fridolin: Le fou protège E quatre et libère la place pour le roque.
+
+[fridolin-ka451340f]
+zeigt: Le pion dégage la voie au fou de f8.
+fridolin: Le pion dégage la voie au fou de F huit.
+
+[fridolin-kb1a66040]
+zeigt: Le pion attaque d4 de côté.
+fridolin: Le pion attaque D quatre de côté.
+
+[fridolin-k9ce43b40]
+zeigt: Le pion soutient solidement d4. En cas de prise à cet endroit, un pion reprend.
+fridolin: Le pion soutient solidement D quatre. En cas de prise à cet endroit, un pion reprend.
+
+[fridolin-kd2365cfc]
+fridolin: Les blancs occupent le centre. La dame protège déjà ce pion.
+
+[fridolin-k9552c3db]
+zeigt: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite e4.
+fridolin: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite E quatre.
+
+[fridolin-kba3da6b7]
+zeigt: Les blancs gagnent de l’espace et contrôlent d5.
+fridolin: Les blancs gagnent de l’espace et contrôlent D cinq.
+
+[fridolin-ka6bff874]
+zeigt: Le cavalier entre en jeu et prépare e4.
+fridolin: Le cavalier entre en jeu et prépare E quatre.
+
+[fridolin-k0fc2d5ba]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. Le pion n’ira donc pas encore en e4.
+fridolin: Le fou cloue le cavalier en C trois sur le roi. Le pion n’ira donc pas encore en E quatre.
+
+[fridolin-k5c440d0d]
+zeigt: La dame protège c3. Après un échange, elle y reprend, sans pions doublés.
+fridolin: La dame protège C trois. Après un échange, elle y reprend, sans pions doublés.
+
+[fridolin-kd473de34]
+fridolin: Le fou prend le cavalier avant d’être chassé.
+
+[fridolin-ka0b9f860]
+fridolin: La dame reprend. Les blancs ont maintenant les deux fous contre un fou et un cavalier.
+
+[fridolin-kcae835a0]
+zeigt: Les noirs répondent au centre et attaquent c4.
+fridolin: Les noirs répondent au centre et attaquent C quatre.
+
+[fridolin-k496a3dc6]
+fridolin: Les noirs prennent le pion et attirent la dame en avant.
+
+[fridolin-kdeaf2878]
+fridolin: La dame récupère le pion.
+
+[fridolin-k23681710]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g2.
+fridolin: Ce fou ira aussi sur la grande diagonale, en G deux.
+
+[fridolin-k51e841dc]
+zeigt: Le fou attaque c4 et gêne la mise en place des blancs.
+fridolin: Le fou attaque C quatre et gêne la mise en place des blancs.
+
+[fridolin-kc504cc80]
+zeigt: Le pion soutient c4.
+fridolin: Le pion soutient C quatre.
+
+[fridolin-k52bd8981]
+fridolin: L’échec attire le fou blanc sur une moins bonne case.
+
+[fridolin-k4e8d51ed]
+fridolin: Le fou s’interpose et propose l’échange.
+
+[fridolin-k081e144b]
+zeigt: Le fou recule. En d2, le fou blanc gêne maintenant ses propres pièces.
+fridolin: Le fou recule. En D deux, le fou blanc gêne maintenant ses propres pièces.
+
+[fridolin-kfeeb8e08]
+zeigt: Les noirs préparent la poussée en d5.
+fridolin: Les noirs préparent la poussée en D cinq.
+
+[fridolin-k694222db]
+zeigt: Le fou trouve une meilleure case et libère d2 pour le cavalier.
+fridolin: Le fou trouve une meilleure case et libère D deux pour le cavalier.
+
+[fridolin-k7b33cbb3]
+zeigt: Le fou aura sa place en g2. De là, il vise à travers tout l’échiquier.
+fridolin: Le fou aura sa place en G deux. De là, il vise à travers tout l’échiquier.
+
+[fridolin-ke6533a41]
+zeigt: Le fou prend d5 pour cible.
+fridolin: Le fou prend D cinq pour cible.
+
+[fridolin-k1ea5871e]
+fridolin: Les noirs prennent le pion et ouvrent ainsi la diagonale au fou blanc.
+
+[fridolin-k4f988826]
+zeigt: La dame attaque c4 et veut récupérer le pion.
+fridolin: La dame attaque C quatre et veut récupérer le pion.
+
+[fridolin-k7c7124d5]
+zeigt: Le pion gagne de l’espace et attaque la dame en c4.
+fridolin: Le pion gagne de l’espace et attaque la dame en C quatre.
+
+[fridolin-k4e512b10]
+fridolin: La dame se retire et reste sur la colonne c.
+
+[fridolin-k138ef3e4]
+fridolin: Le fou s’oppose au fou blanc sur la grande diagonale.
+
+[fridolin-kc1cd0ff0]
+fridolin: Les blancs construisent un large centre de pions.
+
+[fridolin-k8d1764f3]
+zeigt: Le cavalier protège d4 tout en entrant en jeu.
+fridolin: Le cavalier protège D quatre tout en entrant en jeu.
+
+[fridolin-k939c6265]
+zeigt: Les noirs répondent au centre et attaquent d4.
+fridolin: Les noirs répondent au centre et attaquent D quatre.
+
+[fridolin-k858aeb2d]
+zeigt: Le cavalier augmente la pression sur d4.
+fridolin: Le cavalier augmente la pression sur D quatre.
+
+[fridolin-ke932fcc3]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c6.
+fridolin: Le pion gagne de l’espace et attaque le cavalier en C six.
+
+[fridolin-k818d921e]
+fridolin: Le cavalier s’écarte et va à l’aile roi. C’est là que les noirs veulent attaquer.
+
+[fridolin-kad4f24f7]
+fridolin: Les blancs échangent et attirent le cavalier au centre.
+
+[fridolin-k20d5ca4b]
+fridolin: Le cavalier s’échange au lieu de reculer.
+
+[fridolin-k65362636]
+zeigt: De e2, le cavalier protège d4. Si un fou arrive en g4, le pion f le chasse.
+fridolin: De E deux, le cavalier protège D quatre. Si un fou arrive en G quatre, le pion f le chasse.
+
+[fridolin-k4d1256e2]
+zeigt: Le fou renforce encore d4.
+fridolin: Le fou renforce encore D quatre.
+
+[fridolin-kab19ae4e]
+fridolin: Le pion passe à côté et gêne les noirs.
+
+[fridolin-k4d74a2d9]
+zeigt: Le pion attaque d5 de côté.
+fridolin: Le pion attaque D cinq de côté.
+
+[fridolin-k79c338dc]
+zeigt: Le cavalier protège d5 tout en entrant en jeu.
+fridolin: Le cavalier protège D cinq tout en entrant en jeu.
+
+[fridolin-kc602b5c0]
+fridolin: Les noirs échangent et ouvrent la colonne e.
+
+[fridolin-k8689a276]
+fridolin: Le pion reprend et conserve l’avantage d’espace.
+
+[fridolin-k88c207d1]
+zeigt: Le cavalier entre en jeu et prépare e5.
+fridolin: Le cavalier entre en jeu et prépare E cinq.
+
+[fridolin-k4ee87d6a]
+zeigt: La tour va sur la colonne e et attaque e4.
+fridolin: La tour va sur la colonne e et attaque E quatre.
+
+[fridolin-k526686f4]
+fridolin: Les noirs sacrifient un pion pour ouvrir des lignes à l’aile dame.
+
+[fridolin-k34f0b25a]
+fridolin: Les blancs acceptent l’offre et ont un pion de plus.
+
+[fridolin-kac988cc1]
+fridolin: Les noirs proposent aussitôt un nouvel échange pour ouvrir la colonne a.
+
+[fridolin-kad4221ea]
+fridolin: Les blancs prennent aussi le deuxième pion.
+
+[fridolin-ke6ee2f34]
+fridolin: Le fou récupère un pion et se tient sur une longue diagonale.
+
+[fridolin-k821b3046]
+fridolin: Le pion occupe le centre, même si les fous vont maintenant s’échanger.
+
+[fridolin-k68654f62]
+fridolin: Après cet échange, le roi blanc doit reprendre et ne peut plus roquer.
+
+[fridolin-kd75ee353]
+zeigt: Le roi reprend et se mettra plus tard à l’abri par g2.
+fridolin: Le roi reprend et se mettra plus tard à l’abri par G deux.
+
+[fridolin-ked96246e]
+zeigt: Les noirs répondent au centre et empêchent les blancs de jouer aussi e4.
+fridolin: Les noirs répondent au centre et empêchent les blancs de jouer aussi E quatre.
+
+[fridolin-k49a552f3]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f1.
+fridolin: Le pion soutient D quatre et ouvre la voie au fou de F un.
+
+[fridolin-k980e327a]
+zeigt: Ce pion soutient d5 et fait de la place au fou de f8.
+fridolin: Ce pion soutient D cinq et fait de la place au fou de F huit.
+
+[fridolin-k95e189dd]
+zeigt: Ce cavalier soutient la poussée en e4.
+fridolin: Ce cavalier soutient la poussée en E quatre.
+
+[fridolin-ke60e1eea]
+zeigt: Le fort fou en f4 est ainsi invité à l’échange.
+fridolin: Le fort fou en F quatre est ainsi invité à l’échange.
+
+[fridolin-k818b4848]
+fridolin: Le fou se retire. Si les noirs le prennent, la colonne h s’ouvre pour les blancs.
+
+[fridolin-kd9b9f1b7]
+zeigt: Le fou vise h7, juste à côté du roi noir.
+fridolin: Le fou vise H sept, juste à côté du roi noir.
+
+[fridolin-k5b1e5709]
+zeigt: Le fou attaque le cavalier en f6 avant que les noirs ne s’organisent.
+fridolin: Le fou attaque le cavalier en F six avant que les noirs ne s’organisent.
+
+[fridolin-kc8a0f2bf]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en g5.
+fridolin: Le cavalier s’écarte et attaque à son tour le fou en G cinq.
+
+[fridolin-ke9fa446c]
+fridolin: Le fou s’écarte et reste actif.
+
+[fridolin-k99768d7b]
+zeigt: Le pion attaque le cavalier en e4.
+fridolin: Le pion attaque le cavalier en E quatre.
+
+[fridolin-k915c2c58]
+fridolin: L’échec donne aux noirs du temps pour le cavalier.
+
+[fridolin-kcda0f783]
+zeigt: Le pion s’interpose et soutient d4.
+fridolin: Le pion s’interpose et soutient D quatre.
+
+[fridolin-k0acae27c]
+zeigt: Le pion soutient d5 et laisse la voie libre au fou de c8.
+fridolin: Le pion soutient D cinq et laisse la voie libre au fou de C huit.
+
+[fridolin-k0387dff0]
+zeigt: Le cavalier augmente la pression sur d5.
+fridolin: Le cavalier augmente la pression sur D cinq.
+
+[fridolin-k92013981]
+zeigt: Les noirs prennent le pion et veulent le garder avec b5.
+fridolin: Les noirs prennent le pion et veulent le garder avec B cinq.
+
+[fridolin-k0b7a9f79]
+zeigt: Le pion empêche les noirs de protéger le pion en c4 avec b5.
+fridolin: Le pion empêche les noirs de protéger le pion en C quatre avec B cinq.
+
+[fridolin-k5fafcf0e]
+zeigt: Les blancs ouvrent au fou la voie vers le pion en c4.
+fridolin: Les blancs ouvrent au fou la voie vers le pion en C quatre.
+
+[fridolin-kd93e77df]
+fridolin: Le fou récupère le pion.
+
+[fridolin-kd8061fcf]
+fridolin: Les noirs prennent le pion et laissent en échange le centre aux blancs.
+
+[fridolin-k8742187f]
+fridolin: Au lieu de protéger, les noirs offrent eux aussi un pion.
+
+[fridolin-k2bd063bb]
+fridolin: Le pion avance loin et gêne le développement des blancs.
+
+[fridolin-k9e57a4ec]
+zeigt: Le cavalier entre en jeu et attaque aussitôt d4.
+fridolin: Le cavalier entre en jeu et attaque aussitôt D quatre.
+
+[fridolin-kf73beaa3]
+zeigt: Le cavalier protège d4 et attaque e5 en même temps.
+fridolin: Le cavalier protège D quatre et attaque E cinq en même temps.
+
+[fridolin-kdadefde0]
+zeigt: Le fou entre en jeu et attaque c4.
+fridolin: Le fou entre en jeu et attaque C quatre.
+
+[fridolin-k62bfbb9b]
+zeigt: Le cavalier entre en jeu et surveille e4.
+fridolin: Le cavalier entre en jeu et surveille E quatre.
+
+[fridolin-k010702d9]
+zeigt: Le pion f contrôle e4 et fait de la place pour jouer à l’aile roi.
+fridolin: Le pion f contrôle E quatre et fait de la place pour jouer à l’aile roi.
+
+[fridolin-ka5741ca9]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g7.
+fridolin: Ce fou ira aussi sur la grande diagonale, en G sept.
+
+[fridolin-k90204e02]
+fridolin: Ce fou est maintenant lui aussi sur une grande diagonale et vise le centre.
+
+[fridolin-k131c5987]
+zeigt: Les noirs préparent la poussée en e5.
+fridolin: Les noirs préparent la poussée en E cinq.
+
+[fridolin-k111d15ac]
+zeigt: D’ici, le cavalier contrôle d5.
+fridolin: D’ici, le cavalier contrôle D cinq.
+
+[fridolin-k9dcd098f]
+zeigt: La dame aide la poussée en e5 et peut passer à l’aile roi.
+fridolin: La dame aide la poussée en E cinq et peut passer à l’aile roi.
+
+[fridolin-k73b42237]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en e5.
+fridolin: Le cavalier entre en jeu et aidera plus tard la poussée en E cinq.
+
+[fridolin-k2f3ca34a]
+fridolin: Ici aussi, le fou libère la place pour le roque.
+
+[fridolin-k06c1c199]
+zeigt: Le pion surveille d5 et ouvre à la dame la voie vers c7.
+fridolin: Le pion surveille D cinq et ouvre à la dame la voie vers C sept.
+
+[fridolin-kd28c205f]
+zeigt: Le pion attaque le cavalier en c6.
+fridolin: Le pion attaque le cavalier en C six.
+
+[fridolin-kf6f36bd2]
+zeigt: Le cavalier augmente la pression sur e4.
+fridolin: Le cavalier augmente la pression sur E quatre.
+
+[fridolin-k4dd025c7]
+zeigt: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec c5.
+fridolin: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec C cinq.
+
+[fridolin-k79207c2d]
+fridolin: Les noirs ferment le centre et s’y assurent de l’espace.
+
+[fridolin-kefb49fde]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f1.
+fridolin: Le pion soutient D cinq et ouvre la voie au fou de F un.
+
+[fridolin-k69cb73d9]
+fridolin: Les noirs sacrifient un pion pour des menaces rapides. Avec un jeu précis, les blancs sont mieux.
+
+[fridolin-keba84494]
+zeigt: La dame attaque e5 une fois de plus.
+fridolin: La dame attaque E cinq une fois de plus.
+
+[fridolin-k2a122107]
+zeigt: La dame protège e5 depuis le centre.
+fridolin: La dame protège E cinq depuis le centre.
+
+[fridolin-k46de21b8]
+fridolin: Les noirs abandonnent définitivement le pion et ouvrent des lignes à leurs pièces.
+
+[fridolin-k0cd1e78d]
+zeigt: Le cavalier reprend et attaque la dame en d5.
+fridolin: Le cavalier reprend et attaque la dame en D cinq.
+
+[fridolin-kcefd4abb]
+fridolin: Les blancs sortent d’abord le cavalier et gardent le choix pour les pions.
+
+[fridolin-kaac271c0]
+fridolin: Les noirs attendent eux aussi et sortent le cavalier.
+
+[fridolin-k378871b2]
+zeigt: Les blancs préparent la poussée en e4.
+fridolin: Les blancs préparent la poussée en E quatre.
+
+[fridolin-kb7b378c7]
+fridolin: Les blancs occupent maintenant le centre, avec le roi déjà à l’abri.
+
+[fridolin-ke5ad1737]
+fridolin: Les noirs répondent au centre exactement de la même façon.
+
+[fridolin-k0fb249ac]
+fridolin: Les noirs prennent de l’espace au centre.
+
+[fridolin-kabb6e9e8]
+zeigt: Le pion soutient d5.
+fridolin: Le pion soutient D cinq.
+
+[fridolin-k454113a3]
+zeigt: Ce fou ira aussi sur la grande diagonale, en b2.
+fridolin: Ce fou ira aussi sur la grande diagonale, en B deux.
+
+[fridolin-k4cad34db]
+fridolin: Les noirs gagnent de l’espace à l’aile dame.
+
+[fridolin-kf414e6e8]
+zeigt: Le cavalier entre en jeu et surveille d4.
+fridolin: Le cavalier entre en jeu et surveille D quatre.
+
+[fridolin-k899d4553]
+zeigt: Le pion tient les pièces adverses à distance de d4.
+fridolin: Le pion tient les pièces adverses à distance de D quatre.
+
+[fridolin-k88f65582]
+fridolin: Les noirs placent deux pions côte à côte au centre.
+
+[fridolin-k2f6da936]
+zeigt: Les blancs ripostent au centre et attaquent d5.
+fridolin: Les blancs ripostent au centre et attaquent D cinq.
+
+[fridolin-kc7d984c5]
+zeigt: Le pion contrôle d4 sans occuper tout de suite le centre.
+fridolin: Le pion contrôle D quatre sans occuper tout de suite le centre.
+
+[fridolin-k6d28e87d]
+zeigt: La réponse est symétrique : ce pion contrôle d5.
+fridolin: La réponse est symétrique : ce pion contrôle D cinq.
+
+[fridolin-k99592773]
+zeigt: Ce cavalier surveille aussi le centre, surtout d5.
+fridolin: Ce cavalier surveille aussi le centre, surtout D cinq.
+
+[fridolin-k178cc9dd]
+fridolin: Les blancs ouvrent le centre dès que le roi est à l’abri.
+
+[fridolin-k48f5e73d]
+fridolin: Les noirs échangent leur pion c contre un pion du centre.
+
+[fridolin-kec8ebb74]
+fridolin: Les blancs prennent de l’espace au centre.
+
+[fridolin-k9fe3d7c2]
+zeigt: Le pion contrôle d5 sans occuper tout de suite le centre.
+fridolin: Le pion contrôle D cinq sans occuper tout de suite le centre.
+
+[fridolin-k77c84b49]
+zeigt: Le cavalier va en e2 pour que le pion f reste mobile.
+fridolin: Le cavalier va en E deux pour que le pion f reste mobile.
+
+[fridolin-k9340b27a]
+zeigt: Le cavalier entre en jeu et prépare d5.
+fridolin: Le cavalier entre en jeu et prépare D cinq.
+
+[fridolin-kd2d10c05]
+fridolin: Les blancs échangent leur pion c contre un pion du centre.
+
+[fridolin-kda7f6a29]
+zeigt: Le fou attaque le cavalier en d5.
+fridolin: Le fou attaque le cavalier en D cinq.
+
+[fridolin-k6a0691ed]
+zeigt: Le pion dégage la voie au fou de c1.
+fridolin: Le pion dégage la voie au fou de C un.
+
+[fridolin-keb25dd40]
+zeigt: La réponse est symétrique : ce pion contrôle d4.
+fridolin: La réponse est symétrique : ce pion contrôle D quatre.
+
+[fridolin-k37564e96]
+zeigt: Ce cavalier surveille aussi le centre, surtout d4.
+fridolin: Ce cavalier surveille aussi le centre, surtout D quatre.
+
+[fridolin-k331f89c9]
+zeigt: D’ici, le cavalier contrôle d4.
+fridolin: D’ici, le cavalier contrôle D quatre.
+
+[fridolin-k2d665655]
+fridolin: Les quatre cavaliers sont maintenant sur leurs cases naturelles.
+
+[fridolin-k79e21db1]
+zeigt: Ce pion fait lui aussi de la place à un fou, celui de c8.
+fridolin: Ce pion fait lui aussi de la place à un fou, celui de C huit.
+
+[fridolin-kebc7b09b]
+zeigt: Les blancs préparent la poussée en b4.
+fridolin: Les blancs préparent la poussée en B quatre.
+
+[fridolin-k026fd20c]
+zeigt: La tour aide la poussée en b4.
+fridolin: La tour aide la poussée en B quatre.
+
+[fridolin-k2ee0a5e3]
+zeigt: Cette tour aide aussi, ici pour la poussée en b5.
+fridolin: Cette tour aide aussi, ici pour la poussée en B cinq.
+
+[fridolin-k2d31263e]
+zeigt: De la même façon, ce pion tient les pièces à distance de d5.
+fridolin: De la même façon, ce pion tient les pièces à distance de D cinq.
+
+[fridolin-kf923d39f]
+zeigt: Le cavalier va en e2 et laisse la vue dégagée au fou de g2.
+fridolin: Le cavalier va en E deux et laisse la vue dégagée au fou de G deux.
+
+[fridolin-k0c1037fc]
+zeigt: Ce cavalier va lui aussi en e7, pour que le fou de g7 garde la vue dégagée.
+fridolin: Ce cavalier va lui aussi en E sept, pour que le fou de G sept garde la vue dégagée.
+
+[fridolin-k416f2f1e]
+zeigt: Le pion ouvre la voie au fou de f1, qui protège maintenant c4.
+fridolin: Le pion ouvre la voie au fou de F un, qui protège maintenant C quatre.
+
+[fridolin-k91a2c2c3]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f8.
+fridolin: Le pion soutient D cinq et ouvre la voie au fou de F huit.
+
+[fridolin-kfeff7124]
+zeigt: Le fou aura sa place en b2. De là, il vise à travers tout l’échiquier.
+fridolin: Le fou aura sa place en B deux. De là, il vise à travers tout l’échiquier.
+
+[fridolin-k05ee32b1]
+zeigt: Ce cavalier surveille aussi le centre, surtout e4.
+fridolin: Ce cavalier surveille aussi le centre, surtout E quatre.
+
+[fridolin-k3f49ca0a]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en g2.
+fridolin: Les blancs commencent calmement. Le fou aura sa place en G deux.
+
+[fridolin-k4583ce7f]
+zeigt: Le pion freine la poussée en e4.
+fridolin: Le pion freine la poussée en E quatre.
+
+[fridolin-k1a9f99cd]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en b2.
+fridolin: Les blancs commencent calmement. Le fou aura sa place en B deux.
+
+[fridolin-k27dc35fe]
+zeigt: Le fou attaque e5 de loin.
+fridolin: Le fou attaque E cinq de loin.
+
+[fridolin-ka23b6a9a]
+zeigt: Le pion dégage la voie au fou de f1.
+fridolin: Le pion dégage la voie au fou de F un.
+
+[fridolin-k0ab4f321]
+zeigt: Le fou protège e5 et libère la place pour le roque.
+fridolin: Le fou protège E cinq et libère la place pour le roque.
+
+[fridolin-k97c91fc8]
+fridolin: L’échec oblige les blancs à avancer un pion devant leur roi.
+
+[fridolin-k4cc1cc38]
+fridolin: Le pion pare l’échec et attaque la dame.
+
+[fridolin-k591e734a]
+zeigt: La dame recule et protège e5.
+fridolin: La dame recule et protège E cinq.
+
+[fridolin-k0bce08c0]
+zeigt: Le fou prend e5 pour cible.
+fridolin: Le fou prend E cinq pour cible.
+
+[fridolin-kc41af002]
+zeigt: Le pion f contrôle e5 et fait de la place pour jouer à l’aile roi.
+fridolin: Le pion f contrôle E cinq et fait de la place pour jouer à l’aile roi.
+
+[fridolin-k29c93552]
+fridolin: Les noirs sacrifient un pion pour attaquer vite.
+
+[fridolin-kae62ffbf]
+zeigt: Les noirs attaquent e5 et veulent ouvrir des lignes aux fous.
+fridolin: Les noirs attaquent E cinq et veulent ouvrir des lignes aux fous.
+
+[fridolin-k22ee778b]
+fridolin: Le fou reprend et vise l’aile roi des blancs.
+
+[fridolin-k07f79162]
+zeigt: Les noirs attaquent et veulent chasser le cavalier de f3.
+fridolin: Les noirs attaquent et veulent chasser le cavalier de F trois.
+
+[fridolin-kf77d5581]
+zeigt: Les blancs sortent d’abord le cavalier. Il surveille d5 et e4.
+fridolin: Les blancs sortent d’abord le cavalier. Il surveille D cinq et E quatre.
+
+[fridolin-k4726c4ca]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c3.
+fridolin: Le pion gagne de l’espace et attaque le cavalier en C trois.
+
+[fridolin-ka622841d]
+zeigt: Le cavalier s’écarte. Il veut passer à l’aile roi par g3.
+fridolin: Le cavalier s’écarte. Il veut passer à l’aile roi par G trois.
+
+[fridolin-k67b6cb4e]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f8.
+fridolin: Le pion soutient D quatre et ouvre la voie au fou de F huit.
+
+[fridolin-k91771e99]
+zeigt: Le cavalier dégage la voie au fou de f1.
+fridolin: Le cavalier dégage la voie au fou de F un.
+
+[fridolin-k3dad1f72]
+zeigt: Le fou entre en jeu et surveille c4.
+fridolin: Le fou entre en jeu et surveille C quatre.
+
+[fridolin-kec623955]
+zeigt: Les blancs gagnent de l’espace à l’aile dame et préparent b2 pour le fou.
+fridolin: Les blancs gagnent de l’espace à l’aile dame et préparent B deux pour le fou.
+
+[fridolin-kb94421f3]
+zeigt: Les noirs répondent au centre et attaquent b4.
+fridolin: Les noirs répondent au centre et attaquent B quatre.
+
+[fridolin-kc4f17862]
+zeigt: Les noirs échangent : le fou prend b4, et les blancs obtiennent e5 en retour.
+fridolin: Les noirs échangent : le fou prend B quatre, et les blancs obtiennent E cinq en retour.
+
+[fridolin-k4474c5f6]
+fridolin: Le fou prend un pion du centre. Il compte plus qu’un pion de l’aile.
+
+[fridolin-k939376fa]
+fridolin: Les blancs avancent par surprise à l’aile roi. Mais cela affaiblit leur propre roi.
+
+[fridolin-kfe4730cc]
+zeigt: Les noirs répondent au centre et attaquent g4.
+fridolin: Les noirs répondent au centre et attaquent G quatre.
+
+[fridolin-kc17acb39]
+zeigt: Ce pion protège lui aussi : il soutient g4.
+fridolin: Ce pion protège lui aussi : il soutient G quatre.
+
+[fridolin-k1ce56258]
+zeigt: Le cavalier protège d5 et laisse la voie libre au pion f.
+fridolin: Le cavalier protège D cinq et laisse la voie libre au pion f.
+
+[fridolin-kfb0dea17]
+fridolin: Regarde les coups l’un après l’autre. Je te dirai à quoi sert chacun.
+
+[fridolin-kbeddc71a]
+fridolin: À toi de jouer. Je te montre la pièce et sa case.
+
+[fridolin-k60ace49b]
+fridolin: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[fridolin-k5b0a8dee]
+fridolin: Cette fois, sans erreur ni indice. Toute la séquence est juste.
+
+[fridolin-k10bcce09]
+fridolin: Réussi avec un indice. Essaie maintenant sans aide.
+
+[fridolin-k3dad81b7]
+fridolin: Tu as regardé. À présent, essaie par toi-même.
+
+[fridolin-kcd5ebb7f]
+fridolin: Réussi avec de l’aide. Cela compte comme un progrès.
+
+[fridolin-k9d69201f]
+fridolin: Réussi sans aide. Nous réviserons après une pause.
+
+[fridolin-ka6175a4f]
+fridolin: Réussi avec de l’aide. Recommence cette séquence pour la réussir sans aide — tes progrès sont conservés.
+
 [fridolin-kb0f85390]
 zeigt: Regarde le premier coup : touche › (coup suivant).
 fridolin: Regarde le premier coup. Touche la flèche.
@@ -12802,20 +16964,17 @@ fridolin: Le pion est passé.
 [fridolin-kdedfbd2e]
 fridolin: Trop de coups nécessaires.
 
-[fridolin-k1a74dd39]
-fridolin: Résolu ! Fort.
+[fridolin-k1a47c981]
+fridolin: Correct. Pour une fois, je n’ai rien à redire.
 
-[fridolin-k317f9934]
-fridolin: C’était la solution.
+[fridolin-k6908857e]
+fridolin: Juste, quoique avec un détour.
 
-[fridolin-k3b3df3b2]
-fridolin: Avec un indice
+[fridolin-k626a2215]
+fridolin: Résolu. Je m’attribue une part du mérite.
 
-[fridolin-k7bfea45f]
-fridolin: Avec la pièce indiquée
-
-[fridolin-ka479d3e6]
-fridolin: Corrigé sans aide
+[fridolin-k9eefaa8d]
+fridolin: Regrettable. Voici quelle était la solution.
 
 [fridolin-kd78dd4e2]
 fridolin: Tour
@@ -13487,9 +17646,6 @@ fridolin: J’ai regardé encore une fois : ce n’était pas une erreur.
 [fridolin-kc5c75bfd]
 fridolin: Partie passée en revue
 
-[fridolin-k60ace49b]
-fridolin: Réussi ! Tu connais le coup suivant ? Continue à jouer.
-
 [fridolin-kfbc75398]
 fridolin: Tu prends le pion.
 
@@ -14113,6 +18269,1051 @@ irina: Les Blancs gardent le fou et la pression sur F six.
 zeigt: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou c8 entre en jeu via b7 et vise le centre. Plus tard, les Noirs se libèrent souvent avec …c5.
 irina: Variante Tartakover : les Noirs résolvent leur problème principal. Le fou C huit entre en jeu via B sept et vise le centre. Plus tard, les Noirs se libèrent souvent avec C cinq.
 
+[irina-k3ac7bd4f]
+irina: Les blancs occupent le centre et ouvrent la voie à la dame et au fou.
+
+[irina-k74b30c64]
+irina: Les noirs répondent au centre et ouvrent aussi la dame et le fou.
+
+[irina-k581fe9ba]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e5.
+irina: Le cavalier entre en jeu et attaque aussitôt E cinq.
+
+[irina-kbbb9e9b5]
+zeigt: Le cavalier protège e5 tout en entrant en jeu.
+irina: Le cavalier protège E cinq tout en entrant en jeu.
+
+[irina-ka8234b5e]
+zeigt: Ce cavalier aide aussi : il protège e4.
+irina: Ce cavalier aide aussi : il protège E quatre.
+
+[irina-k9a463d34]
+irina: Les quatre cavaliers sont maintenant sortis. C’est ce qui donne son nom à l’ouverture.
+
+[irina-k0f15a8a6]
+zeigt: Le fou attaque le cavalier en c6, qui protège e5.
+irina: Le fou attaque le cavalier en C six, qui protège E cinq.
+
+[irina-k94ff2201]
+zeigt: Les noirs font de même et attaquent le cavalier en c3, qui protège e4.
+irina: Les noirs font de même et attaquent le cavalier en C trois, qui protège E quatre.
+
+[irina-ke979ca78]
+irina: Le roi est à l’abri et la tour se rapproche du centre.
+
+[irina-k064e120f]
+irina: Ce roi est maintenant à l’abri lui aussi.
+
+[irina-kf9b34c23]
+zeigt: Le pion soutient e4 et ouvre la voie au fou de c1.
+irina: Le pion soutient E quatre et ouvre la voie au fou de C un.
+
+[irina-k4553e6c4]
+zeigt: Ce pion soutient e5 et fait de la place au fou de c8.
+irina: Ce pion soutient E cinq et fait de la place au fou de C huit.
+
+[irina-k556519f5]
+zeigt: Le fou cloue le cavalier en f6 sur la dame.
+irina: Le fou cloue le cavalier en F six sur la dame.
+
+[irina-k9fb1f7cb]
+irina: Le fou prend le cavalier. Après la reprise, les blancs ont des pions doublés.
+
+[irina-kb9015ad6]
+irina: Les blancs reprennent avec le pion. La colonne b se libère ainsi pour la tour.
+
+[irina-k7d9d7359]
+zeigt: La dame s’écarte : le cavalier veut passer par d8 pour aller en e6 et y chasser le fou.
+irina: La dame s’écarte : le cavalier veut passer par D huit pour aller en E six et y chasser le fou.
+
+[irina-k49aeff7d]
+zeigt: Les blancs ouvrent le centre et attaquent e5 en même temps.
+irina: Les blancs ouvrent le centre et attaquent E cinq en même temps.
+
+[irina-k9722ff51]
+zeigt: Les noirs échangent au centre au lieu de devoir encore protéger e5.
+irina: Les noirs échangent au centre au lieu de devoir encore protéger E cinq.
+
+[irina-k3395618d]
+irina: Le cavalier reprend le pion et se tient fermement au centre.
+
+[irina-kff9c40c3]
+zeigt: Le cavalier s’en prend à e4.
+irina: Le cavalier s’en prend à E quatre.
+
+[irina-k26176b5a]
+irina: Les blancs échangent les cavaliers pour que le pion e puisse avancer aussitôt.
+
+[irina-k83052afc]
+irina: Les noirs reprennent avec le pion b et renforcent le centre.
+
+[irina-k7191a948]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en f6.
+irina: Le pion gagne de l’espace et attaque le cavalier en F six.
+
+[irina-k00bc6f6b]
+zeigt: La dame cloue le pion en e5 sur le roi. Il n’a pas le droit de prendre le cavalier.
+irina: La dame cloue le pion en E cinq sur le roi. Il n’a pas le droit de prendre le cavalier.
+
+[irina-k5f7f3b0f]
+zeigt: La dame supprime le clouage et protège e5. Le cavalier doit maintenant partir.
+irina: La dame supprime le clouage et protège E cinq. Le cavalier doit maintenant partir.
+
+[irina-k3ca9358d]
+irina: Le cavalier s’écarte et reste au centre.
+
+[irina-kc7524b0d]
+zeigt: Le pion attaque le cavalier en d5.
+irina: Le pion attaque le cavalier en D cinq.
+
+[irina-ka8f827ac]
+zeigt: Le fou cloue le pion en c4 : la dame se trouve derrière.
+irina: Le fou cloue le pion en C quatre : la dame se trouve derrière.
+
+[irina-kafe23a75]
+zeigt: Au lieu de protéger e5, les noirs attaquent e4.
+irina: Au lieu de protéger E cinq, les noirs attaquent E quatre.
+
+[irina-k698d6264]
+zeigt: Le pion en e5 n’est pas protégé, donc les blancs le prennent.
+irina: Le pion en E cinq n’est pas protégé, donc les blancs le prennent.
+
+[irina-kc28e18a4]
+zeigt: D’abord, il faut chasser le cavalier. Prendre tout de suite en e4 serait une erreur.
+irina: D’abord, il faut chasser le cavalier. Prendre tout de suite en E quatre serait une erreur.
+
+[irina-k4e4df951]
+irina: Le cavalier se met à l’abri.
+
+[irina-k6d0e5437]
+irina: Les noirs récupèrent le pion.
+
+[irina-k173526ef]
+zeigt: Le pion va au centre et fait de la place au fou de c1.
+irina: Le pion va au centre et fait de la place au fou de C un.
+
+[irina-k17c80eaf]
+zeigt: Le pion soutient solidement le cavalier en e4.
+irina: Le pion soutient solidement le cavalier en E quatre.
+
+[irina-k398a152c]
+zeigt: Le fou attaque le cavalier en e4 et libère la place pour le roque.
+irina: Le fou attaque le cavalier en E quatre et libère la place pour le roque.
+
+[irina-k10031ff0]
+zeigt: Le cavalier s’en prend à d4.
+irina: Le cavalier s’en prend à D quatre.
+
+[irina-k0579d700]
+irina: Le fou entre en jeu et libère la place pour le roque.
+
+[irina-k8de4cc36]
+zeigt: Les blancs attaquent d5, le soutien du cavalier en e4.
+irina: Les blancs attaquent D cinq, le soutien du cavalier en E quatre.
+
+[irina-kada2a3dc]
+zeigt: Le cavalier attaque le fou qui met e4 sous pression.
+irina: Le cavalier attaque le fou qui met E quatre sous pression.
+
+[irina-kb71758e3]
+zeigt: Les noirs protègent e5 avec le pion. C’est solide, mais le fou en f8 est un peu à l’étroit derrière.
+irina: Les noirs protègent E cinq avec le pion. C’est solide, mais le fou en F huit est un peu à l’étroit derrière.
+
+[irina-kdec74116]
+zeigt: Le cavalier protège e4 tout en entrant en jeu.
+irina: Le cavalier protège E quatre tout en entrant en jeu.
+
+[irina-kca25bf7b]
+zeigt: Ce cavalier aide aussi : il protège e5.
+irina: Ce cavalier aide aussi : il protège E cinq.
+
+[irina-k4d826d1e]
+zeigt: Le fou vise f7, le point le plus faible des noirs.
+irina: Le fou vise F sept, le point le plus faible des noirs.
+
+[irina-kd0e705cf]
+zeigt: Les blancs offrent un pion pour détourner e5 et ouvrir la colonne f.
+irina: Les blancs offrent un pion pour détourner E cinq et ouvrir la colonne f.
+
+[irina-k7e75d96a]
+irina: Les noirs acceptent l’offre et ont un pion de plus.
+
+[irina-kdc5fd7c0]
+zeigt: Le cavalier entre en jeu et empêche un échec de la dame en h4.
+irina: Le cavalier entre en jeu et empêche un échec de la dame en H quatre.
+
+[irina-ka73b7139]
+zeigt: Les noirs protègent le pion gagné en f4.
+irina: Les noirs protègent le pion gagné en F quatre.
+
+[irina-kc0df54f8]
+irina: Les blancs attaquent aussitôt la chaîne de pions, avant que les noirs ne la consolident.
+
+[irina-kecf58d6d]
+zeigt: Le pion attaque le cavalier en f3.
+irina: Le pion attaque le cavalier en F trois.
+
+[irina-k24ed2e1d]
+zeigt: Le cavalier bondit au centre et attaque g4.
+irina: Le cavalier bondit au centre et attaque G quatre.
+
+[irina-kb4b5696f]
+zeigt: Le cavalier protège g4 et attaque e4 en même temps.
+irina: Le cavalier protège G quatre et attaque E quatre en même temps.
+
+[irina-kba22c297]
+zeigt: Le cavalier entre en jeu et attaque aussitôt e4.
+irina: Le cavalier entre en jeu et attaque aussitôt E quatre.
+
+[irina-kad9c3816]
+zeigt: Le pion attaque e5 de côté.
+irina: Le pion attaque E cinq de côté.
+
+[irina-k1e9a1a02]
+zeigt: Les noirs répondent au centre et attaquent e4.
+irina: Les noirs répondent au centre et attaquent E quatre.
+
+[irina-kbe8c5b46]
+zeigt: Les blancs prennent le pion et attaquent le cavalier en f6.
+irina: Les blancs prennent le pion et attaquent le cavalier en F six.
+
+[irina-k7b636a55]
+zeigt: Les noirs préparent la poussée en d5. Le fou en c8 est pour l’instant à l’étroit derrière.
+irina: Les noirs préparent la poussée en D cinq. Le fou en C huit est pour l’instant à l’étroit derrière.
+
+[irina-k7f4695c2]
+irina: Les blancs placent deux pions côte à côte au centre.
+
+[irina-k46c6999b]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. e4 perd ainsi sa protection.
+irina: Le fou cloue le cavalier en C trois sur le roi. E quatre perd ainsi sa protection.
+
+[irina-kbd4e0d6e]
+irina: Le pion avance, gagne de l’espace et gêne les noirs.
+
+[irina-k8b9839ca]
+zeigt: Les noirs attaquent d4, la base de la chaîne de pions blanche.
+irina: Les noirs attaquent D quatre, la base de la chaîne de pions blanche.
+
+[irina-k745b3489]
+irina: Les blancs posent la question au fou : prendre ou reculer ?
+
+[irina-k367420ae]
+zeigt: Les blancs reprennent et soutiennent ainsi d4.
+irina: Les blancs reprennent et soutiennent ainsi D quatre.
+
+[irina-k075e50d9]
+zeigt: En f6, le pion prendrait le cavalier. C’est pourquoi il va en e7.
+irina: En F six, le pion prendrait le cavalier. C’est pourquoi il va en E sept.
+
+[irina-k8298aba9]
+zeigt: La dame attaque g7. Le fou noir n’est plus là pour protéger cette case.
+irina: La dame attaque G sept. Le fou noir n’est plus là pour protéger cette case.
+
+[irina-k1e75f379]
+zeigt: Le roi se met à l’abri et protège g7.
+irina: Le roi se met à l’abri et protège G sept.
+
+[irina-k9c6a799a]
+zeigt: Les noirs préparent la poussée en d5 et laissent la voie libre au fou de c8.
+irina: Les noirs préparent la poussée en D cinq et laissent la voie libre au fou de C huit.
+
+[irina-kb43e3ab0]
+irina: Les noirs échangent au centre et attirent le cavalier en avant.
+
+[irina-k2ccf5c9f]
+zeigt: Le fou sort devant les pions et attaque le cavalier en e4.
+irina: Le fou sort devant les pions et attaque le cavalier en E quatre.
+
+[irina-k147848f8]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en f5.
+irina: Le cavalier s’écarte et attaque à son tour le fou en F cinq.
+
+[irina-kc674185e]
+irina: Le fou se retire et reste sur la même diagonale.
+
+[irina-kd96a10d1]
+irina: Les blancs menacent d’enfermer le fou au prochain coup de pion.
+
+[irina-k752c7cd0]
+zeigt: Le pion crée une case de repli en h7 pour le fou.
+irina: Le pion crée une case de repli en H sept pour le fou.
+
+[irina-k98fc0a56]
+zeigt: Le cavalier entre en jeu et veut continuer vers e5.
+irina: Le cavalier entre en jeu et veut continuer vers E cinq.
+
+[irina-kc445d286]
+zeigt: Le cavalier entre en jeu et surveille e5.
+irina: Le cavalier entre en jeu et surveille E cinq.
+
+[irina-kb3401e7a]
+zeigt: Le pion gagne de l’espace et attaque le fou en g6.
+irina: Le pion gagne de l’espace et attaque le fou en G six.
+
+[irina-kece93aef]
+zeigt: Le fort fou en h7 est ainsi invité à l’échange.
+irina: Le fort fou en H sept est ainsi invité à l’échange.
+
+[irina-kc929f872]
+irina: Les noirs acceptent l’échange.
+
+[irina-kb89d096f]
+irina: La dame reprend et entre en jeu.
+
+[irina-k9eb873b4]
+irina: Les noirs laissent pour l’instant le centre aux blancs et l’attaquent plus tard.
+
+[irina-k34d54c82]
+zeigt: Le fou aura sa place en g7. De là, il vise à travers tout l’échiquier.
+irina: Le fou aura sa place en G sept. De là, il vise à travers tout l’échiquier.
+
+[irina-ke662d9f0]
+zeigt: Le fou soutient d4 et dégage la voie à la dame et au grand roque.
+irina: Le fou soutient D quatre et dégage la voie à la dame et au grand roque.
+
+[irina-k31fe8b24]
+irina: Le fou prend sa place sur la grande diagonale. Le roque sera bientôt possible.
+
+[irina-k8ad8900b]
+zeigt: La dame dégage la voie au grand roque et soutient un coup de fou en h6.
+irina: La dame dégage la voie au grand roque et soutient un coup de fou en H six.
+
+[irina-kb40f794e]
+zeigt: Les noirs préparent la poussée en b5.
+irina: Les noirs préparent la poussée en B cinq.
+
+[irina-k1131b019]
+zeigt: Le pion soutient e4 et tient le cavalier à distance de g4.
+irina: Le pion soutient E quatre et tient le cavalier à distance de G quatre.
+
+[irina-k6dd51647]
+zeigt: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de c3.
+irina: Les noirs avancent à l’aile dame et menacent de chasser le cavalier de C trois.
+
+[irina-kd2fb168c]
+zeigt: Le fou est sur la grande diagonale et vise d4.
+irina: Le fou est sur la grande diagonale et vise D quatre.
+
+[irina-k4a48f0da]
+zeigt: Le pion freine la poussée en e5.
+irina: Le pion freine la poussée en E cinq.
+
+[irina-kcca57c25]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en c5.
+irina: Le cavalier entre en jeu et aidera plus tard la poussée en C cinq.
+
+[irina-kdb2848ec]
+irina: Les blancs prennent le pion et attirent la dame dehors.
+
+[irina-k7e43c658]
+irina: Les noirs récupèrent le pion. En échange, la dame se retrouve tôt à découvert.
+
+[irina-kfc456c98]
+zeigt: Le cavalier entre en jeu et attaque la dame en d5.
+irina: Le cavalier entre en jeu et attaque la dame en D cinq.
+
+[irina-kfc07068c]
+irina: La dame va au bord. Elle y est moins facile à chasser.
+
+[irina-kf9ee9c0d]
+zeigt: Le cavalier entre en jeu et surveille d5.
+irina: Le cavalier entre en jeu et surveille D cinq.
+
+[irina-k394cd05c]
+zeigt: Ce cavalier surveille aussi le centre, surtout e5.
+irina: Ce cavalier surveille aussi le centre, surtout E cinq.
+
+[irina-k83f83b4c]
+irina: Le fou sort avant que le pion e ne lui barre la route.
+
+[irina-k9272a096]
+zeigt: Le cavalier attaque e4 et attire les pions blancs en avant.
+irina: Le cavalier attaque E quatre et attire les pions blancs en avant.
+
+[irina-kd469297b]
+zeigt: Le pion attaque e5.
+irina: Le pion attaque E cinq.
+
+[irina-k790949f8]
+zeigt: Le fou cloue le cavalier en f3 sur la dame.
+irina: Le fou cloue le cavalier en F trois sur la dame.
+
+[irina-k6ff000d5]
+irina: Le fou supprime le clouage et libère la place pour le roque.
+
+[irina-kab468b29]
+zeigt: Le pion soutient solidement le cavalier en d5.
+irina: Le pion soutient solidement le cavalier en D cinq.
+
+[irina-kacd22059]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en d5.
+irina: Le pion gagne de l’espace et attaque le cavalier en D cinq.
+
+[irina-k004d0e99]
+zeigt: Le cavalier s’écarte et attaque c4.
+irina: Le cavalier s’écarte et attaque C quatre.
+
+[irina-ke1c71930]
+irina: Les noirs sortent d’abord un cavalier et ne dévoilent pas encore leur plan.
+
+[irina-k69d3416d]
+zeigt: Le fou aura sa place en b7. De là, il vise à travers tout l’échiquier.
+irina: Le fou aura sa place en B sept. De là, il vise à travers tout l’échiquier.
+
+[irina-k02190e27]
+zeigt: Le fou prend e4 pour cible.
+irina: Le fou prend E quatre pour cible.
+
+[irina-kec72f75c]
+zeigt: Le fou protège e4 et libère la place pour le roque.
+irina: Le fou protège E quatre et libère la place pour le roque.
+
+[irina-k8fd10587]
+zeigt: Le pion dégage la voie au fou de f8.
+irina: Le pion dégage la voie au fou de F huit.
+
+[irina-ka99d6808]
+zeigt: Le pion attaque d4 de côté.
+irina: Le pion attaque D quatre de côté.
+
+[irina-k7cedae48]
+zeigt: Le pion soutient solidement d4. En cas de prise à cet endroit, un pion reprend.
+irina: Le pion soutient solidement D quatre. En cas de prise à cet endroit, un pion reprend.
+
+[irina-k439d5a44]
+irina: Les blancs occupent le centre. La dame protège déjà ce pion.
+
+[irina-k1fc12183]
+zeigt: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite e4.
+irina: Le cavalier entre en jeu et empêche les blancs de jouer tout de suite E quatre.
+
+[irina-kdbe3d2df]
+zeigt: Les blancs gagnent de l’espace et contrôlent d5.
+irina: Les blancs gagnent de l’espace et contrôlent D cinq.
+
+[irina-kb277682c]
+zeigt: Le cavalier entre en jeu et prépare e4.
+irina: Le cavalier entre en jeu et prépare E quatre.
+
+[irina-kde1afc72]
+zeigt: Le fou cloue le cavalier en c3 sur le roi. Le pion n’ira donc pas encore en e4.
+irina: Le fou cloue le cavalier en C trois sur le roi. Le pion n’ira donc pas encore en E quatre.
+
+[irina-k86cc8875]
+zeigt: La dame protège c3. Après un échange, elle y reprend, sans pions doublés.
+irina: La dame protège C trois. Après un échange, elle y reprend, sans pions doublés.
+
+[irina-kf5d670bc]
+irina: Le fou prend le cavalier avant d’être chassé.
+
+[irina-k8cb07848]
+irina: La dame reprend. Les blancs ont maintenant les deux fous contre un fou et un cavalier.
+
+[irina-k256b53f8]
+zeigt: Les noirs répondent au centre et attaquent c4.
+irina: Les noirs répondent au centre et attaquent C quatre.
+
+[irina-ke079ef9e]
+irina: Les noirs prennent le pion et attirent la dame en avant.
+
+[irina-k828da650]
+irina: La dame récupère le pion.
+
+[irina-k710034e8]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g2.
+irina: Ce fou ira aussi sur la grande diagonale, en G deux.
+
+[irina-kca1efb24]
+zeigt: Le fou attaque c4 et gêne la mise en place des blancs.
+irina: Le fou attaque C quatre et gêne la mise en place des blancs.
+
+[irina-k1fc6da58]
+zeigt: Le pion soutient c4.
+irina: Le pion soutient C quatre.
+
+[irina-k4932a559]
+irina: L’échec attire le fou blanc sur une moins bonne case.
+
+[irina-k28a20955]
+irina: Le fou s’interpose et propose l’échange.
+
+[irina-k3e01e2f3]
+zeigt: Le fou recule. En d2, le fou blanc gêne maintenant ses propres pièces.
+irina: Le fou recule. En D deux, le fou blanc gêne maintenant ses propres pièces.
+
+[irina-k6e678760]
+zeigt: Les noirs préparent la poussée en d5.
+irina: Les noirs préparent la poussée en D cinq.
+
+[irina-k743d4913]
+zeigt: Le fou trouve une meilleure case et libère d2 pour le cavalier.
+irina: Le fou trouve une meilleure case et libère D deux pour le cavalier.
+
+[irina-kb551813b]
+zeigt: Le fou aura sa place en g2. De là, il vise à travers tout l’échiquier.
+irina: Le fou aura sa place en G deux. De là, il vise à travers tout l’échiquier.
+
+[irina-kd347ccb9]
+zeigt: Le fou prend d5 pour cible.
+irina: Le fou prend D cinq pour cible.
+
+[irina-ka5612206]
+irina: Les noirs prennent le pion et ouvrent ainsi la diagonale au fou blanc.
+
+[irina-k3ab6e4be]
+zeigt: La dame attaque c4 et veut récupérer le pion.
+irina: La dame attaque C quatre et veut récupérer le pion.
+
+[irina-k7f8bfc4d]
+zeigt: Le pion gagne de l’espace et attaque la dame en c4.
+irina: Le pion gagne de l’espace et attaque la dame en C quatre.
+
+[irina-kf7825a48]
+irina: La dame se retire et reste sur la colonne c.
+
+[irina-k4500c35c]
+irina: Le fou s’oppose au fou blanc sur la grande diagonale.
+
+[irina-k554e6e78]
+irina: Les blancs construisent un large centre de pions.
+
+[irina-ke02fd1fb]
+zeigt: Le cavalier protège d4 tout en entrant en jeu.
+irina: Le cavalier protège D quatre tout en entrant en jeu.
+
+[irina-k6e6e691d]
+zeigt: Les noirs répondent au centre et attaquent d4.
+irina: Les noirs répondent au centre et attaquent D quatre.
+
+[irina-kc18bd8a5]
+zeigt: Le cavalier augmente la pression sur d4.
+irina: Le cavalier augmente la pression sur D quatre.
+
+[irina-k8ce7ddcb]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c6.
+irina: Le pion gagne de l’espace et attaque le cavalier en C six.
+
+[irina-kce0d15a6]
+irina: Le cavalier s’écarte et va à l’aile roi. C’est là que les noirs veulent attaquer.
+
+[irina-kc4ed940f]
+irina: Les blancs échangent et attirent le cavalier au centre.
+
+[irina-k68acefd3]
+irina: Le cavalier s’échange au lieu de reculer.
+
+[irina-k86a88c0e]
+zeigt: De e2, le cavalier protège d4. Si un fou arrive en g4, le pion f le chasse.
+irina: De E deux, le cavalier protège D quatre. Si un fou arrive en G quatre, le pion f le chasse.
+
+[irina-k3544646a]
+zeigt: Le fou renforce encore d4.
+irina: Le fou renforce encore D quatre.
+
+[irina-k41bce736]
+irina: Le pion passe à côté et gêne les noirs.
+
+[irina-k496fa281]
+zeigt: Le pion attaque d5 de côté.
+irina: Le pion attaque D cinq de côté.
+
+[irina-k919159e4]
+zeigt: Le cavalier protège d5 tout en entrant en jeu.
+irina: Le cavalier protège D cinq tout en entrant en jeu.
+
+[irina-k64b280b8]
+irina: Les noirs échangent et ouvrent la colonne e.
+
+[irina-k27ad10ae]
+irina: Le pion reprend et conserve l’avantage d’espace.
+
+[irina-kd479dc49]
+zeigt: Le cavalier entre en jeu et prépare e5.
+irina: Le cavalier entre en jeu et prépare E cinq.
+
+[irina-k1b2ba3b2]
+zeigt: La tour va sur la colonne e et attaque e4.
+irina: La tour va sur la colonne e et attaque E quatre.
+
+[irina-k158f9dec]
+irina: Les noirs sacrifient un pion pour ouvrir des lignes à l’aile dame.
+
+[irina-ke52bdbe2]
+irina: Les blancs acceptent l’offre et ont un pion de plus.
+
+[irina-k78fa43a9]
+irina: Les noirs proposent aussitôt un nouvel échange pour ouvrir la colonne a.
+
+[irina-k7f559302]
+irina: Les blancs prennent aussi le deuxième pion.
+
+[irina-kf6668e0c]
+irina: Le fou récupère un pion et se tient sur une longue diagonale.
+
+[irina-ke06e811e]
+irina: Le pion occupe le centre, même si les fous vont maintenant s’échanger.
+
+[irina-k7749cd4a]
+irina: Après cet échange, le roi blanc doit reprendre et ne peut plus roquer.
+
+[irina-k8d43b5fb]
+zeigt: Le roi reprend et se mettra plus tard à l’abri par g2.
+irina: Le roi reprend et se mettra plus tard à l’abri par G deux.
+
+[irina-k26d9ea06]
+zeigt: Les noirs répondent au centre et empêchent les blancs de jouer aussi e4.
+irina: Les noirs répondent au centre et empêchent les blancs de jouer aussi E quatre.
+
+[irina-k2807f0db]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f1.
+irina: Le pion soutient D quatre et ouvre la voie au fou de F un.
+
+[irina-ke0d361e2]
+zeigt: Ce pion soutient d5 et fait de la place au fou de f8.
+irina: Ce pion soutient D cinq et fait de la place au fou de F huit.
+
+[irina-k7faee1c5]
+zeigt: Ce cavalier soutient la poussée en e4.
+irina: Ce cavalier soutient la poussée en E quatre.
+
+[irina-k02036a12]
+zeigt: Le fort fou en f4 est ainsi invité à l’échange.
+irina: Le fort fou en F quatre est ainsi invité à l’échange.
+
+[irina-k99b870f0]
+irina: Le fou se retire. Si les noirs le prennent, la colonne h s’ouvre pour les blancs.
+
+[irina-k2459529f]
+zeigt: Le fou vise h7, juste à côté du roi noir.
+irina: Le fou vise H sept, juste à côté du roi noir.
+
+[irina-k0895bd71]
+zeigt: Le fou attaque le cavalier en f6 avant que les noirs ne s’organisent.
+irina: Le fou attaque le cavalier en F six avant que les noirs ne s’organisent.
+
+[irina-ka9e57f77]
+zeigt: Le cavalier s’écarte et attaque à son tour le fou en g5.
+irina: Le cavalier s’écarte et attaque à son tour le fou en G cinq.
+
+[irina-kc3b2b504]
+irina: Le fou s’écarte et reste actif.
+
+[irina-kb3abf5a3]
+zeigt: Le pion attaque le cavalier en e4.
+irina: Le pion attaque le cavalier en E quatre.
+
+[irina-k17044950]
+irina: L’échec donne aux noirs du temps pour le cavalier.
+
+[irina-ka0f9974b]
+zeigt: Le pion s’interpose et soutient d4.
+irina: Le pion s’interpose et soutient D quatre.
+
+[irina-k2fc2c254]
+zeigt: Le pion soutient d5 et laisse la voie libre au fou de c8.
+irina: Le pion soutient D cinq et laisse la voie libre au fou de C huit.
+
+[irina-k5f88ffc8]
+zeigt: Le cavalier augmente la pression sur d5.
+irina: Le cavalier augmente la pression sur D cinq.
+
+[irina-kcfc29869]
+zeigt: Les noirs prennent le pion et veulent le garder avec b5.
+irina: Les noirs prennent le pion et veulent le garder avec B cinq.
+
+[irina-k7f1d2a21]
+zeigt: Le pion empêche les noirs de protéger le pion en c4 avec b5.
+irina: Le pion empêche les noirs de protéger le pion en C quatre avec B cinq.
+
+[irina-k799dc886]
+zeigt: Les blancs ouvrent au fou la voie vers le pion en c4.
+irina: Les blancs ouvrent au fou la voie vers le pion en C quatre.
+
+[irina-k048cb9a7]
+irina: Le fou récupère le pion.
+
+[irina-kd10d7a27]
+irina: Les noirs prennent le pion et laissent en échange le centre aux blancs.
+
+[irina-k0171e557]
+irina: Au lieu de protéger, les noirs offrent eux aussi un pion.
+
+[irina-kffaddcb3]
+irina: Le pion avance loin et gêne le développement des blancs.
+
+[irina-k6b9f2fb4]
+zeigt: Le cavalier entre en jeu et attaque aussitôt d4.
+irina: Le cavalier entre en jeu et attaque aussitôt D quatre.
+
+[irina-k24eef1db]
+zeigt: Le cavalier protège d4 et attaque e5 en même temps.
+irina: Le cavalier protège D quatre et attaque E cinq en même temps.
+
+[irina-kdf500338]
+zeigt: Le fou entre en jeu et attaque c4.
+irina: Le fou entre en jeu et attaque C quatre.
+
+[irina-ke64846a3]
+zeigt: Le cavalier entre en jeu et surveille e4.
+irina: Le cavalier entre en jeu et surveille E quatre.
+
+[irina-k676287f1]
+zeigt: Le pion f contrôle e4 et fait de la place pour jouer à l’aile roi.
+irina: Le pion f contrôle E quatre et fait de la place pour jouer à l’aile roi.
+
+[irina-kf30c3a81]
+zeigt: Ce fou ira aussi sur la grande diagonale, en g7.
+irina: Ce fou ira aussi sur la grande diagonale, en G sept.
+
+[irina-kb595b2ba]
+irina: Ce fou est maintenant lui aussi sur une grande diagonale et vise le centre.
+
+[irina-k0297895f]
+zeigt: Les noirs préparent la poussée en e5.
+irina: Les noirs préparent la poussée en E cinq.
+
+[irina-kdc2b00b4]
+zeigt: D’ici, le cavalier contrôle d5.
+irina: D’ici, le cavalier contrôle D cinq.
+
+[irina-kb9b4c527]
+zeigt: La dame aide la poussée en e5 et peut passer à l’aile roi.
+irina: La dame aide la poussée en E cinq et peut passer à l’aile roi.
+
+[irina-kc5d4422f]
+zeigt: Le cavalier entre en jeu et aidera plus tard la poussée en e5.
+irina: Le cavalier entre en jeu et aidera plus tard la poussée en E cinq.
+
+[irina-k6d90c082]
+irina: Ici aussi, le fou libère la place pour le roque.
+
+[irina-k86ea0fa1]
+zeigt: Le pion surveille d5 et ouvre à la dame la voie vers c7.
+irina: Le pion surveille D cinq et ouvre à la dame la voie vers C sept.
+
+[irina-k0dfeef67]
+zeigt: Le pion attaque le cavalier en c6.
+irina: Le pion attaque le cavalier en C six.
+
+[irina-k51b7572a]
+zeigt: Le cavalier augmente la pression sur e4.
+irina: Le cavalier augmente la pression sur E quatre.
+
+[irina-kbc11402f]
+zeigt: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec c5.
+irina: Le cavalier s’écarte. Bientôt, les noirs attaqueront la chaîne de pions blanche avec C cinq.
+
+[irina-k3cfb8485]
+irina: Les noirs ferment le centre et s’y assurent de l’espace.
+
+[irina-k800908a6]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f1.
+irina: Le pion soutient D cinq et ouvre la voie au fou de F un.
+
+[irina-ke12c3631]
+irina: Les noirs sacrifient un pion pour des menaces rapides. Avec un jeu précis, les blancs sont mieux.
+
+[irina-kb11e7e5c]
+zeigt: La dame attaque e5 une fois de plus.
+irina: La dame attaque E cinq une fois de plus.
+
+[irina-k2242c76f]
+zeigt: La dame protège e5 depuis le centre.
+irina: La dame protège E cinq depuis le centre.
+
+[irina-k62ed3930]
+irina: Les noirs abandonnent définitivement le pion et ouvrent des lignes à leurs pièces.
+
+[irina-k6a3de595]
+zeigt: Le cavalier reprend et attaque la dame en d5.
+irina: Le cavalier reprend et attaque la dame en D cinq.
+
+[irina-k18250ef3]
+irina: Les blancs sortent d’abord le cavalier et gardent le choix pour les pions.
+
+[irina-k950f6668]
+irina: Les noirs attendent eux aussi et sortent le cavalier.
+
+[irina-kf92fdf2a]
+zeigt: Les blancs préparent la poussée en e4.
+irina: Les blancs préparent la poussée en E quatre.
+
+[irina-k0c70760f]
+irina: Les blancs occupent maintenant le centre, avec le roi déjà à l’abri.
+
+[irina-k8c70320f]
+irina: Les noirs répondent au centre exactement de la même façon.
+
+[irina-ka5bf81a4]
+irina: Les noirs prennent de l’espace au centre.
+
+[irina-k66c7adc0]
+zeigt: Le pion soutient d5.
+irina: Le pion soutient D cinq.
+
+[irina-k132819db]
+zeigt: Ce fou ira aussi sur la grande diagonale, en b2.
+irina: Ce fou ira aussi sur la grande diagonale, en B deux.
+
+[irina-kf30298a3]
+irina: Les noirs gagnent de l’espace à l’aile dame.
+
+[irina-kf7ec5a50]
+zeigt: Le cavalier entre en jeu et surveille d4.
+irina: Le cavalier entre en jeu et surveille D quatre.
+
+[irina-k3591865b]
+zeigt: Le pion tient les pièces adverses à distance de d4.
+irina: Le pion tient les pièces adverses à distance de D quatre.
+
+[irina-k8cb3095a]
+irina: Les noirs placent deux pions côte à côte au centre.
+
+[irina-k073251ae]
+zeigt: Les blancs ripostent au centre et attaquent d5.
+irina: Les blancs ripostent au centre et attaquent D cinq.
+
+[irina-kd08f47bd]
+zeigt: Le pion contrôle d4 sans occuper tout de suite le centre.
+irina: Le pion contrôle D quatre sans occuper tout de suite le centre.
+
+[irina-k60d60c05]
+zeigt: La réponse est symétrique : ce pion contrôle d5.
+irina: La réponse est symétrique : ce pion contrôle D cinq.
+
+[irina-kcd7cd25b]
+zeigt: Ce cavalier surveille aussi le centre, surtout d5.
+irina: Ce cavalier surveille aussi le centre, surtout D cinq.
+
+[irina-kec0f2e55]
+irina: Les blancs ouvrent le centre dès que le roi est à l’abri.
+
+[irina-k369b4055]
+irina: Les noirs échangent leur pion c contre un pion du centre.
+
+[irina-k30f4caec]
+irina: Les blancs prennent de l’espace au centre.
+
+[irina-k73fbe75a]
+zeigt: Le pion contrôle d5 sans occuper tout de suite le centre.
+irina: Le pion contrôle D cinq sans occuper tout de suite le centre.
+
+[irina-ka5a31311]
+zeigt: Le cavalier va en e2 pour que le pion f reste mobile.
+irina: Le cavalier va en E deux pour que le pion f reste mobile.
+
+[irina-ka03556b2]
+zeigt: Le cavalier entre en jeu et prépare d5.
+irina: Le cavalier entre en jeu et prépare D cinq.
+
+[irina-k463120fd]
+irina: Les blancs échangent leur pion c contre un pion du centre.
+
+[irina-k9f273c01]
+zeigt: Le fou attaque le cavalier en d5.
+irina: Le fou attaque le cavalier en D cinq.
+
+[irina-k569af575]
+zeigt: Le pion dégage la voie au fou de c1.
+irina: Le pion dégage la voie au fou de C un.
+
+[irina-k7ed3fca8]
+zeigt: La réponse est symétrique : ce pion contrôle d4.
+irina: La réponse est symétrique : ce pion contrôle D quatre.
+
+[irina-kab7a5e3e]
+zeigt: Ce cavalier surveille aussi le centre, surtout d4.
+irina: Ce cavalier surveille aussi le centre, surtout D quatre.
+
+[irina-kbe2d1011]
+zeigt: D’ici, le cavalier contrôle d4.
+irina: D’ici, le cavalier contrôle D quatre.
+
+[irina-k5b2a87dd]
+irina: Les quatre cavaliers sont maintenant sur leurs cases naturelles.
+
+[irina-k9616eea9]
+zeigt: Ce pion fait lui aussi de la place à un fou, celui de c8.
+irina: Ce pion fait lui aussi de la place à un fou, celui de C huit.
+
+[irina-k8eac2033]
+zeigt: Les blancs préparent la poussée en b4.
+irina: Les blancs préparent la poussée en B quatre.
+
+[irina-k7a4fe7f4]
+zeigt: La tour aide la poussée en b4.
+irina: La tour aide la poussée en B quatre.
+
+[irina-k7fdbcf5b]
+zeigt: Cette tour aide aussi, ici pour la poussée en b5.
+irina: Cette tour aide aussi, ici pour la poussée en B cinq.
+
+[irina-k43d1f6f6]
+zeigt: De la même façon, ce pion tient les pièces à distance de d5.
+irina: De la même façon, ce pion tient les pièces à distance de D cinq.
+
+[irina-k21f13ef7]
+zeigt: Le cavalier va en e2 et laisse la vue dégagée au fou de g2.
+irina: Le cavalier va en E deux et laisse la vue dégagée au fou de G deux.
+
+[irina-k458e1524]
+zeigt: Ce cavalier va lui aussi en e7, pour que le fou de g7 garde la vue dégagée.
+irina: Ce cavalier va lui aussi en E sept, pour que le fou de G sept garde la vue dégagée.
+
+[irina-k0ea6d936]
+zeigt: Le pion ouvre la voie au fou de f1, qui protège maintenant c4.
+irina: Le pion ouvre la voie au fou de F un, qui protège maintenant C quatre.
+
+[irina-k221fcdfb]
+zeigt: Le pion soutient d5 et ouvre la voie au fou de f8.
+irina: Le pion soutient D cinq et ouvre la voie au fou de F huit.
+
+[irina-ka551626c]
+zeigt: Le fou aura sa place en b2. De là, il vise à travers tout l’échiquier.
+irina: Le fou aura sa place en B deux. De là, il vise à travers tout l’échiquier.
+
+[irina-k1b4edfb9]
+zeigt: Ce cavalier surveille aussi le centre, surtout e4.
+irina: Ce cavalier surveille aussi le centre, surtout E quatre.
+
+[irina-k98d11402]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en g2.
+irina: Les blancs commencent calmement. Le fou aura sa place en G deux.
+
+[irina-k2c4b0037]
+zeigt: Le pion freine la poussée en e4.
+irina: Le pion freine la poussée en E quatre.
+
+[irina-kb514cb25]
+zeigt: Les blancs commencent calmement. Le fou aura sa place en b2.
+irina: Les blancs commencent calmement. Le fou aura sa place en B deux.
+
+[irina-kecb1a806]
+zeigt: Le fou attaque e5 de loin.
+irina: Le fou attaque E cinq de loin.
+
+[irina-k8de24b82]
+zeigt: Le pion dégage la voie au fou de f1.
+irina: Le pion dégage la voie au fou de F un.
+
+[irina-k0bbcd939]
+zeigt: Le fou protège e5 et libère la place pour le roque.
+irina: Le fou protège E cinq et libère la place pour le roque.
+
+[irina-ke0fe7a40]
+irina: L’échec oblige les blancs à avancer un pion devant leur roi.
+
+[irina-k84f495d0]
+irina: Le pion pare l’échec et attaque la dame.
+
+[irina-kf1c871c2]
+zeigt: La dame recule et protège e5.
+irina: La dame recule et protège E cinq.
+
+[irina-kbc5690b8]
+zeigt: Le fou prend e5 pour cible.
+irina: Le fou prend E cinq pour cible.
+
+[irina-k5f16ad7a]
+zeigt: Le pion f contrôle e5 et fait de la place pour jouer à l’aile roi.
+irina: Le pion f contrôle E cinq et fait de la place pour jouer à l’aile roi.
+
+[irina-k71552dca]
+irina: Les noirs sacrifient un pion pour attaquer vite.
+
+[irina-k9e7a7437]
+zeigt: Les noirs attaquent e5 et veulent ouvrir des lignes aux fous.
+irina: Les noirs attaquent E cinq et veulent ouvrir des lignes aux fous.
+
+[irina-k2fd5a4c3]
+irina: Le fou reprend et vise l’aile roi des blancs.
+
+[irina-k1567378a]
+zeigt: Les noirs attaquent et veulent chasser le cavalier de f3.
+irina: Les noirs attaquent et veulent chasser le cavalier de F trois.
+
+[irina-kd3e535a9]
+zeigt: Les blancs sortent d’abord le cavalier. Il surveille d5 et e4.
+irina: Les blancs sortent d’abord le cavalier. Il surveille D cinq et E quatre.
+
+[irina-k8adb0eb2]
+zeigt: Le pion gagne de l’espace et attaque le cavalier en c3.
+irina: Le pion gagne de l’espace et attaque le cavalier en C trois.
+
+[irina-k67bf7df5]
+zeigt: Le cavalier s’écarte. Il veut passer à l’aile roi par g3.
+irina: Le cavalier s’écarte. Il veut passer à l’aile roi par G trois.
+
+[irina-k05f1f506]
+zeigt: Le pion soutient d4 et ouvre la voie au fou de f8.
+irina: Le pion soutient D quatre et ouvre la voie au fou de F huit.
+
+[irina-k21461eb1]
+zeigt: Le cavalier dégage la voie au fou de f1.
+irina: Le cavalier dégage la voie au fou de F un.
+
+[irina-k1164643a]
+zeigt: Le fou entre en jeu et surveille c4.
+irina: Le fou entre en jeu et surveille C quatre.
+
+[irina-k0ac75cdd]
+zeigt: Les blancs gagnent de l’espace à l’aile dame et préparent b2 pour le fou.
+irina: Les blancs gagnent de l’espace à l’aile dame et préparent B deux pour le fou.
+
+[irina-k941628ab]
+zeigt: Les noirs répondent au centre et attaquent b4.
+irina: Les noirs répondent au centre et attaquent B quatre.
+
+[irina-k98629f9a]
+zeigt: Les noirs échangent : le fou prend b4, et les blancs obtiennent e5 en retour.
+irina: Les noirs échangent : le fou prend B quatre, et les blancs obtiennent E cinq en retour.
+
+[irina-kc2e2340e]
+irina: Le fou prend un pion du centre. Il compte plus qu’un pion de l’aile.
+
+[irina-ke2f57a32]
+irina: Les blancs avancent par surprise à l’aile roi. Mais cela affaiblit leur propre roi.
+
+[irina-k58ca4f24]
+zeigt: Les noirs répondent au centre et attaquent g4.
+irina: Les noirs répondent au centre et attaquent G quatre.
+
+[irina-k438464e1]
+zeigt: Ce pion protège lui aussi : il soutient g4.
+irina: Ce pion protège lui aussi : il soutient G quatre.
+
+[irina-k5de0b210]
+zeigt: Le cavalier protège d5 et laisse la voie libre au pion f.
+irina: Le cavalier protège D cinq et laisse la voie libre au pion f.
+
+[irina-kfeed44cf]
+irina: Regarde les coups l’un après l’autre. Je te dirai à quoi sert chacun.
+
+[irina-k532e66b2]
+irina: À toi de jouer. Je te montre la pièce et sa case.
+
+[irina-k2f27e623]
+irina: Réussi ! Tu connais le coup suivant ? Continue à jouer.
+
+[irina-k736a1d66]
+irina: Cette fois, sans erreur ni indice. Toute la séquence est juste.
+
+[irina-kf74a0621]
+irina: Réussi avec un indice. Essaie maintenant sans aide.
+
+[irina-kc2f621ff]
+irina: Tu as regardé. À présent, essaie par toi-même.
+
+[irina-k9ede9137]
+irina: Réussi avec de l’aide. Cela compte comme un progrès.
+
+[irina-kc2d3f287]
+irina: Réussi sans aide. Nous réviserons après une pause.
+
+[irina-k8a11e097]
+irina: Réussi avec de l’aide. Recommence cette séquence pour la réussir sans aide — tes progrès sont conservés.
+
 [irina-k7133daa8]
 zeigt: Regarde le premier coup : touche › (coup suivant).
 irina: Regarde le premier coup. Touche la flèche.
@@ -14257,20 +19458,17 @@ irina: Le pion est passé.
 [irina-kf1bc0d36]
 irina: Trop de coups nécessaires.
 
-[irina-kcb924cb1]
-irina: Résolu ! Fort.
+[irina-k92079e55]
+irina: Bien. Sans détour.
 
-[irina-k456945bc]
-irina: C’était la solution.
+[irina-k59e41749]
+irina: Résolu. Vérifie d’abord, joue ensuite.
 
-[irina-k44804b2a]
-irina: Avec un indice
+[irina-k2a1654ac]
+irina: Résolu, avec de l’aide. En tournoi, personne n’aide.
 
-[irina-kf9740887]
-irina: Avec la pièce indiquée
-
-[irina-k3143564e]
-irina: Corrigé sans aide
+[irina-k8a416482]
+irina: Pas trouvé. Retiens ce schéma.
 
 [irina-k4344e5ea]
 irina: Tour
@@ -14941,9 +20139,6 @@ irina: J’ai regardé encore une fois : ce n’était pas une erreur.
 
 [irina-k6e43fb35]
 irina: Partie passée en revue
-
-[irina-k2f27e623]
-irina: Réussi ! Tu connais le coup suivant ? Continue à jouer.
 
 [irina-k4263b6f0]
 irina: Tu prends le pion.

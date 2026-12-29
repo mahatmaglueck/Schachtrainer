@@ -271,7 +271,7 @@ function grStart(i, x) {
       if (!x) return lpExample(i);
       TC.inject = null;
       TC.mt = null;
-      TC.p = null;
+      tacLeer();
       TC.own = { t: x.t, list: [x], i: 0 };
       ls.set('ot-lsub', 'taktik');
       if (view === 'taktik') tacOpen();

@@ -23,7 +23,7 @@ Hager, Monokel, dunkelgrüne Weste. Siezt.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#fridolin) 773
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#fridolin) 768
 
 - ElevenLabs-Kennung: `hNS53a87nievRHqolWbb`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

@@ -10,6 +10,14 @@
 - **Die Partieanalyse hat einen Abschluss**: Am Ende fasst der Trainer zusammen, was gut war und woran ihr arbeitet. Der goldene Knopf führt gleich weiter.
 - **Figuren ziehen nicht mehr von selbst**: Legst du eine Figur zurück oder lässt sie auf einem unmöglichen Feld los, ist sie nicht mehr gewählt. Eine angetippte Figur lässt sich jetzt auch ziehen.
 - **Der Trainer spricht als Mensch**: Kein Satz nennt mehr das Programm im Hintergrund. Die Zeile mit Rechentiefe und Zeiten unter dem Brett ist weg.
+- **Jeder Eröffnungszug wird erklärt**: In allen Eröffnungen sagt dir der Trainer zu jedem Zug, wozu er gut ist, in jeder Sprache. Bisher konnten das nur vier. Auch Anfang und Ende einer Lektion werden vorgelesen, sobald es die Aufnahmen gibt.
+- **Der Trainer hat eigene Schlussworte**: Nach einer Taktikaufgabe klingt Erna anders als Fridolin. Es zählt, ob du sie glatt, nach einem Fehlversuch, mit Tipp oder gar nicht gelöst hast.
+- **Der Bildschirm bleibt an**: Beim Nachdenken geht er nicht mehr aus, egal ob Partie, Aufgabe oder Endspiel. Nach einer Viertelstunde ohne Tipp darf er wieder.
+- **Post von Freunden steht sofort auf „Heute“**: Rätsel, Einladungen und Züge siehst du vom ersten Tag an. Die Benachrichtigung öffnet das Rätsel gleich.
+- **Eigene Gegner vom ersten Tag an**: Anlegen und Nachbauen ist auch unter „Spielen“ nicht mehr gesperrt.
+- **Alle Weltmeister auf einen Blick**: Unter „Trainieren“ gibt es eine neue Kachel mit allen 23.
+- **Schnell wechseln ohne Fehlermeldung**: Wer eine Aufgabe verlässt, während der Gegner noch zieht, landet nicht mehr bei einem Fehler.
+- **„Ziehen | Erklären“ steht in der Mitte** und springt nicht mehr, wenn der goldene Knopf dazukommt.
 
 ## 1.95.15 – 2026-12-28
 

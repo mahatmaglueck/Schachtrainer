@@ -2534,9 +2534,9 @@ async function checkSpecial176(w){
  assert.equal(q('[data-spbuild=create]').disabled,false,'eigene Figuren bleiben verfügbar')
  assert.equal(await eng({engine:{remote:true}}),'ok');assert.equal(txt('[data-spbuild=import] small'),'Lichess · Chess.com')
  assert.equal(await eng(null),'fail','Abruf fehlgeschlagen ≠ nicht eingerichtet')
- // Gesperrtes Profil: Freischaltung hat Vorrang
+ // Neues Profil: Anlegen und Nachbauen sind vom ersten Tag an offen, die fehlende Engine steht dabei
  run("stgAllSet(false);stgCur=()=>0;SPV.eng='off';spRender()")
- assert.ok(q('[data-spbuild=import]').disabled);assert.ok(txt('[data-spbuild=import] small').includes(run("T('sp.buildLocked')")))
+ for(const k of ['import','create'])assert.equal(q('[data-spbuild='+k+']').disabled,false,k);assert.equal(txt('[data-spbuild=import] small'),run("T('sp.engOff')"))
  run('stgCur=window.__stg176;stgAllSet(true);api=window.__api176')
  // 05: Handy – ausdrücklich öffnen bringt „Gegner wählen“ ins Sichtfeld, eine Zeile führt zur Karte, Abbruch zum Auslöser
  run("window.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});SPV.d=null;spRender()")
@@ -2630,8 +2630,8 @@ async function checkPlaySelection(w){
  try{
   run('stgCur=()=>0')
   q('[data-spg=spezial]').click()
-  assert.ok(q(imp).disabled&&q(create).disabled)
-  q(create).click();assert.ok(hidden('#ced'))
+  // Auch ganz am Anfang der Reise offen
+  assert.equal(q(imp).disabled,false);assert.equal(q(create).disabled,false)
  }finally{w.stgCur=stage}
  run("stgAllSet(true);spRender()")
  assert.equal(w.document.querySelectorAll('.sprow[data-spbuild] .oav svg').length,2)

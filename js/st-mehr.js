@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("e8d8120f8e");
+mehrPasst("c8ca904969");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -1331,8 +1331,11 @@ if (mt) {
 try {
 TC.mt = null;
 TC.focus = null;
-TC.p = await api(`/api/tactics/next?theme=&level=auto`);
+const p = await api(`/api/tactics/next?theme=&level=auto`);
+if (serial !== TC.request || mode !== 'tactic') return;
+TC.p = p;
 } catch (e2) {
+if (serial !== TC.request || mode !== 'tactic') return;
 TC.state = 'err';
 TC.msg = e2.message;
 draw();
@@ -1362,7 +1365,7 @@ TC.state = 'intro';
 TC.msg = '';
 draw();
 setTimeout(() => {
-if (mode != 'tactic' || TC.request !== serial) return;
+if (mode != 'tactic' || TC.request !== serial || !TC.p) return;
 mvUci(TC.g, TC.sol[0]);
 TC.startFen = TC.g.fen();
 TC.step = 1;
@@ -1922,7 +1925,13 @@ focus: TC.focus,
 result,
 });
 }
+function tacSchluss(art) {
+const id = coach().id,
+t = T('fin.' + id + '.' + art);
+return vlFind(vlWho(id), t).length ? esc(t) : `<span data-still>${esc(t)}</span>`;
+}
 async function tacDone(ok, from) {
+TC.nach = '';
 if (TC.p?.lp) {
 if (TC.done) return;
 TC.state = ok ? 'solved' : 'show';
@@ -2070,13 +2079,7 @@ ls.set('ot-tdh', JSON.stringify(h.slice(-30)));
 stErr(e);
 }
 wegNeu(!ok, from);
-TC.msg = ok
-? TC.hinted
-? T(TC.pieceShown ? 'grade.piece' : 'grade.clue')
-: TC.help
-? T('proof.corrected')
-: 'Gelöst! Stark.'
-: 'Das war die Lösung.';
+TC.msg = tacSchluss(ok ? (TC.hinted ? 'tipp' : TC.help ? 'miss' : 'glatt') : 'zu');
 cofCancel();
 if (ok)
 try {
@@ -2086,7 +2089,7 @@ stErr(e);
 }
 if (rr && (TC.help || TC.hinted || !ok) && TC.delta)
 try {
-TC.msg +=
+TC.nach =
 ' <span data-still>' +
 (ok && TC.hinted
 ? stT([
@@ -2185,7 +2188,9 @@ return m ? de(m.san) : u;
 TC.sol.slice(TC.step).forEach(u => mvUci(TC.g, u));
 if (TC.p?.lp?.capture === 'trade') mvUci(TC.g, TC.p.lp.reply);
 TC.step = TC.sol.length;
+const serial = TC.request;
 tacDone(false, s0).then(() => {
+if (TC.request !== serial) return;
 draw();
 if (!TC.weg?.on) tacPlay(s0);
 });
@@ -2335,11 +2340,11 @@ x += /#/.test(m.san)
 ? ' · ' + T('tac.st.cap')
 : '';
 if (i >= N) {
-x = TC.p.own ? TC.msg : `<span data-still>${x}</span><br>${TC.msg}`;
+x = TC.msg + (/#/.test(m.san) ? ` <span data-still>${esc(T('tac.st.mate'))}</span>` : '');
 const motif = TC.own ? '' : tacMotif(TC.p);
-if (motif)
-x += `<br><strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
-if (m.san.endsWith('#')) x += '<br>' + esc(mateExplanation(TC.g.fen()));
+if (motif) x += ` <strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
+if (m.san.endsWith('#')) x += ' ' + esc(mateExplanation(TC.g.fen()));
+x += TC.nach || '';
 }
 }
 const html =
@@ -2866,15 +2871,16 @@ TC.weg = bau();
 if (!TC.weg) return;
 const weg = TC.weg,
 k = Math.max(0, (from ?? 1) - 1);
-if (an)
-wegGeh(
-x
+if (an) {
+const ab = x
 ? 0
 : Math.max(
 0,
 weg.steps.findIndex(s => s.k === k),
-),
 );
+if (!x) weg.wort = ab;
+wegGeh(ab);
+}
 if (x)
 wegAlt(TC.startFen, u, line)
 .then(alt => {
@@ -2918,7 +2924,7 @@ function wegStep() {
 const w = TC.weg,
 s = w.steps[w.i];
 if (w.start && TC.vi < 2) return T('tac.st.start', { c: T(TC.me === 'w' ? 'own.white' : 'own.black') });
-return wegText(s);
+return (w.wort === w.i ? tacSchluss('zu') + ' ' : '') + wegText(s);
 }
 function probeAuf() {
 const g = new Chess(TC.startFen);
@@ -3204,8 +3210,8 @@ return {
 t: T('ende.fehler'),
 go: () =>
 auf(() => {
-TC.inject = TC.mt = TC.p = null;
-TC.state = 'idle';
+TC.inject = TC.mt = null;
+tacLeer();
 TC.own = { t: list[0].t, list, i: 0 };
 ls.set('ot-lsub', 'taktik');
 setView('taktik');
@@ -8302,9 +8308,8 @@ const start = { erna: 2, gustav: 1, theo: 3, fridolin: 12, irina: 17 }[tdMethod(
 return (start + i) % 22;
 }
 function lessonStart(p) {
-TC.state = 'idle';
 TC.mt = null;
-TC.p = null;
+tacLeer();
 soPlay({ ...p, review: 1, themes_de: [lessonTitle(p)] });
 }
 function lessonTitle(p) {
@@ -11488,6 +11493,19 @@ return CHP.list
 const chpRow = r =>
 `<div class="trow pfrow"><span class="tgh"><b>${esc(r.real)}</b><small>${esc(r.rating)}</small></span><button type="button" class="btn" data-chp="${r.chp.id}" aria-label="${esc(T('pr.title') + ': ' + r.real)}">${esc(T('pr.title'))}</button></div>`;
 const chpBind = el => el.querySelectorAll('[data-chp]').forEach(b => (b.onclick = () => cpOpen('wc:' + b.dataset.chp)));
+function chpPage(back = trFrom()) {
+const w = hjPage('chpW', esc(T('chp.title')), '<ul class="tdShelf tdAll"></ul>', null, back),
+paint = () => {
+const L = [...CHP.list].sort((a, b) => b.y - a.y);
+w.querySelector('.tdAll').innerHTML = L.map(c =>
+tdCard({ id: 'chp-' + c.id, art: wcArt(c.id), t: c.n, r: String(c.y) }),
+).join('');
+w.querySelectorAll('[data-td]').forEach(b => (b.onclick = () => cpOpen('wc:' + b.dataset.td.slice(4))));
+};
+paint();
+chpFresh(() => w.isConnected && paint());
+return w;
+}
 const chpScene = id => (id && BILD_WM.includes(id) ? 'wm-' + id : 'bru1');
 function chpCard(like, mine) {
 const c = like?.id && chpOf(like.id);

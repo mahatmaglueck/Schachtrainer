@@ -494,8 +494,7 @@ function tdFaellig(tasks) {
 function tdWaiting(tasks) {
   const out = [],
     R = spLoad(),
-    c = R && spOpp(R.c),
-    stage = stgCur();
+    c = R && spOpp(R.c);
   if (spOk(c) && !tasks.some(t => ['resume', 'game'].includes(t.action) && !t.done))
     out.push({
       id: 'game',
@@ -519,65 +518,64 @@ function tdWaiting(tasks) {
         },
       },
     });
-  if (stage >= 6) {
-    const all = (Array.isArray(MT.list) ? MT.list : []).filter(
-      d => (d.status === 'active' && d.myTurn) || (d.status === 'open' && d.canJoin),
-    );
-    for (const d of all.slice(0, 6)) {
-      const open = d.status === 'open';
-      out.push({
-        id: 'match-' + d.id,
-        art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
-        rang: open ? 4 : 1,
-        at: (d.updated || 0) * 1000,
-        line: open ? T('today.new') : T('mt.yourturn'),
-        t: T(open ? 'today.invite' : 'today.moved', { n: d.oppName || T('mt.open.short') }),
-        r: open ? '' : T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }),
-        p: open ? T('mt.open.joinText') : '',
-        main: T('today.togame'),
-        go: () => {
-          goTab('spielen');
-          mtOpen(d.id);
-        },
-      });
-    }
-    if (all.length > 6)
-      out.push({
-        id: 'matches',
-        art: { ic: 'swords' },
-        ic: 'swords',
-        rang: 1,
-        t: T('today.games', { n: all.length - 6 }),
-        main: T('today.togame'),
-        go: () => {
-          goTab('spielen');
-          oTab('spiel', 'friends');
-        },
-      });
-    const I = SO.inbox,
-      list = (I?.in || []).filter(x => x.res == null),
-      wait = (I?.sent || []).some(x => Object.keys(x.res || {}).length < (x.toNames || []).length);
-    if (I && (list.length || wait || TDL.open === 'inbox')) {
-      const p = list[0],
-        u = p && String(p.moves).split(' ')[0];
-      out.push({
-        id: 'inbox',
-        art: p ? { bild: 'puzzle', ic: 'mail' } : { ic: 'mail' },
-        ic: 'mail',
-        // Eigene verschickte Rätsel sind keine Aufgabe. Wie sie ausgehen, steht hinter der Flamme.
-        done: !p,
-        rang: 1,
-        at: p ? p.ts * 1000 : 0,
-        pic: 'prolog',
-        line: p?.fromName || '',
-        t: T('today.puzzles'),
-        r: list.length ? T('today.open', { n: list.length }) : '',
-        p: p ? p.note : T('today.sent'),
-        s: list.length ? '' : T('today.sent'),
-        body: soInboxHTML(),
-        bind: soInboxBind,
-      });
-    }
+  // Was von Menschen kommt, wartet nicht auf eine Stufe: Es steht vom ersten Tag an hier.
+  const all = (Array.isArray(MT.list) ? MT.list : []).filter(
+    d => (d.status === 'active' && d.myTurn) || (d.status === 'open' && d.canJoin),
+  );
+  for (const d of all.slice(0, 6)) {
+    const open = d.status === 'open';
+    out.push({
+      id: 'match-' + d.id,
+      art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
+      rang: open ? 4 : 1,
+      at: (d.updated || 0) * 1000,
+      line: open ? T('today.new') : T('mt.yourturn'),
+      t: T(open ? 'today.invite' : 'today.moved', { n: d.oppName || T('mt.open.short') }),
+      r: open ? '' : T('mt.card.move', { n: Math.floor(d.uci.length / 2) + 1 }),
+      p: open ? T('mt.open.joinText') : '',
+      main: T('today.togame'),
+      go: () => {
+        goTab('spielen');
+        mtOpen(d.id);
+      },
+    });
+  }
+  if (all.length > 6)
+    out.push({
+      id: 'matches',
+      art: { ic: 'swords' },
+      ic: 'swords',
+      rang: 1,
+      t: T('today.games', { n: all.length - 6 }),
+      main: T('today.togame'),
+      go: () => {
+        goTab('spielen');
+        oTab('spiel', 'friends');
+      },
+    });
+  const I = SO.inbox,
+    list = (I?.in || []).filter(x => x.res == null),
+    wait = (I?.sent || []).some(x => Object.keys(x.res || {}).length < (x.toNames || []).length);
+  if (I && (list.length || wait || TDL.open === 'inbox')) {
+    const p = list[0],
+      u = p && String(p.moves).split(' ')[0];
+    out.push({
+      id: 'inbox',
+      art: p ? { bild: 'puzzle', ic: 'mail' } : { ic: 'mail' },
+      ic: 'mail',
+      // Eigene verschickte Rätsel sind keine Aufgabe. Wie sie ausgehen, steht hinter der Flamme.
+      done: !p,
+      rang: 1,
+      at: p ? p.ts * 1000 : 0,
+      pic: 'prolog',
+      line: p?.fromName || '',
+      t: T('today.puzzles'),
+      r: list.length ? T('today.open', { n: list.length }) : '',
+      p: p ? p.note : T('today.sent'),
+      s: list.length ? '' : T('today.sent'),
+      body: soInboxHTML(),
+      bind: soInboxBind,
+    });
   }
   const id = rvDue().find(k => rvAsks(k) && spOk(spOpp(k)));
   if (id)

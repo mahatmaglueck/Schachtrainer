@@ -186,8 +186,7 @@ function trainingOptions() {
         TC.inject = null;
         TC.mt = null;
         if (TC.p?.lp || TC.p?.own) {
-          TC.p = null;
-          TC.state = 'idle';
+          tacLeer();
         }
         tvGo('tac');
       },
@@ -286,8 +285,7 @@ function trainingBar(v) {
   // Die Zugzahl gilt nur, solange man am Taktikbrett bleibt.
   if (v !== 'taktik' && TC.len) {
     TC.len = 0;
-    TC.p = null;
-    TC.state = 'idle';
+    tacLeer();
   }
   if (['heute', 'training', 'held', 'coach', 'spiel'].includes(v)) TDL.run = false;
   if (v !== 'heute') TDL.open = null;
@@ -577,8 +575,7 @@ function tmStart(n) {
   TC.own = null;
   TC.inject = null;
   TC.mt = null;
-  TC.p = null;
-  TC.state = 'idle';
+  tacLeer();
   TC.len = n;
   tvGo('tac');
 }
@@ -732,6 +729,7 @@ function trContent(first) {
         [
           lwCard(),
           ...options.filter(o => o.group === 'basics'),
+          { id: 'chp', art: wcArt('capablanca'), t: T('chp.title'), r: '1886–' + WC_ALL.at(-1).y, go: () => chpPage() },
           // Erst zu sehen, wenn die Partien da sind. Die Verwaltung sieht die Karte vorher und kommt von dort zum Laden.
           ...(window.__NC?.wm || (window.__NC?.manage && window.__NC.wm === 0)
             ? [
@@ -885,6 +883,7 @@ function trainingRender(el, av) {
     bsPage();
   }
   if (from?.td === 'wm') wmPage();
+  if (from?.td === 'chp') chpPage();
   if (from?.td === 'mist') mistPage();
   if (from?.gr != null) grPage(from.gr);
   if (from?.lw != null) lwPage(from.lw);

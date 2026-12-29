@@ -139,7 +139,10 @@ function krPlatz(row, knapp) {
   const gold = [...row.querySelectorAll('.pri')].find(b => b.getClientRects().length && b.textContent.trim());
   row.querySelectorAll('.krGolden').forEach(b => b !== gold && b.classList.remove('krGolden'));
   row.classList.remove('krEng');
-  if (!gold) return row.classList.remove('krVoll');
+  if (!gold) {
+    row.classList.remove('krVoll');
+    return krMitte(row);
+  }
   const wort = gold.textContent.trim();
   if (row.__wort !== wort) row.classList.remove('krVoll');
   row.__wort = wort;
@@ -153,8 +156,13 @@ function krPlatz(row, knapp) {
     luecke = parseFloat(getComputedStyle(row).columnGap) || 0,
     innen = row.clientWidth - 2 * (parseFloat(getComputedStyle(row).paddingLeft) || 0),
     breit = B.reduce((n, b) => n + b.getBoundingClientRect().width, 0) + luecke * (B.length - 1);
+  // Neben dem Umschalter muss rechts so viel Platz sein, dass er in der Mitte bleiben kann. Sonst wird der goldene Knopf zum Kreis.
+  const paar = row.querySelector('.krPaar')?.getBoundingClientRect().width,
+    rechts =
+      paar &&
+      B.filter(b => b.matches('.krGolden,.krMehr')).reduce((n, b) => n + b.getBoundingClientRect().width + luecke, 0);
   row.classList.remove('krMass');
-  const zuBreit = B.length > 1 && breit > innen + 1,
+  const zuBreit = B.length > 1 && (breit > innen + 1 || (!!paar && paar + 2 * rechts > innen + 1)),
     // Erst weicht der mittlere Knopf ins Menü, dann wird der goldene zum Kreis.
     vorher = B.length;
   if (zuBreit && !knapp) {
@@ -167,6 +175,26 @@ function krPlatz(row, knapp) {
   const eng = zuBreit;
   row.classList.toggle('krEng', eng);
   row.classList.toggle('krVoll', eng && offen);
+  krMitte(row);
+}
+/* „Ziehen | Erklären“ steht in beiden Stellungen am selben Ort: in der Mitte, auch wenn links kein Tipp steht (René, 28.12.2026).
+   Reicht der Platz rechts nicht, rückt der Umschalter nur so weit wie nötig nach links, wieder in beiden Stellungen gleich. */
+function krMitte(row) {
+  const paar = row.querySelector('.krPaar');
+  row.classList.toggle('krMittig', !!paar);
+  if (!paar) return;
+  paar.style.marginInlineStart = '0px';
+  const B = [...row.querySelectorAll('button')].filter(b => !b.closest('.krPaar,#bdTool') && b.getClientRects().length),
+    stil = getComputedStyle(row),
+    luecke = parseFloat(stil.columnGap) || 0,
+    innen = row.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight),
+    weit = b => (b.matches('.krText') && !row.classList.contains('krEng') ? b.scrollWidth : 44) + luecke,
+    istRechts = b => b.matches('.krText,.krMehr'),
+    rechts = B.filter(istRechts).reduce((n, b) => n + weit(b), 0),
+    links = B.filter(b => !istRechts(b)).reduce((n, b) => n + weit(b), 0),
+    breit = paar.getBoundingClientRect().width,
+    x = Math.max(44 + luecke, links, Math.min((innen - breit) / 2, innen - rechts - breit));
+  paar.style.marginInlineStart = Math.round(x - links) + 'px';
 }
 for (const row of [$('spKreise'), $('zkreise')]) {
   const was = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] },

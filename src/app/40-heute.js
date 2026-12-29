@@ -396,8 +396,7 @@ function tdGo(t) {
     TC.own = null;
     TC.inject = null;
     TC.mt = null;
-    TC.state = 'idle';
-    TC.p = null;
+    tacLeer();
     tvGo('tac:' + t.theme);
     return;
   }

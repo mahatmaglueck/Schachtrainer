@@ -8296,6 +8296,1051 @@ gustav: Wit houdt de loper en de druk op F zes.
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
 gustav: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper C acht komt via B zeven in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met C vijf.
 
+[gustav-kc7f0340e]
+gustav: Wit bezet het centrum en opent de weg voor dame en loper.
+
+[gustav-k7c203a4c]
+gustav: Zwart houdt in het centrum stand en opent ook dame en loper.
+
+[gustav-k88095048]
+zeigt: Het paard komt in het spel en valt meteen e5 aan.
+gustav: Het paard komt in het spel en valt meteen E vijf aan.
+
+[gustav-kdd469dff]
+zeigt: Het paard dekt e5 en komt meteen in het spel.
+gustav: Het paard dekt E vijf en komt meteen in het spel.
+
+[gustav-kc9da3ff8]
+zeigt: Ook dit paard helpt mee: het dekt e4.
+gustav: Ook dit paard helpt mee: het dekt E vier.
+
+[gustav-k1d42682a]
+gustav: Nu zijn alle vier de paarden in het spel. Daar komt de naam van de opening vandaan.
+
+[gustav-kf935d8dc]
+zeigt: De loper valt het paard op c6 aan, dat e5 dekt.
+gustav: De loper valt het paard op C zes aan, dat E vijf dekt.
+
+[gustav-kf6a8810d]
+zeigt: Zwart doet hetzelfde en valt het paard op c3 aan, dat e4 dekt.
+gustav: Zwart doet hetzelfde en valt het paard op C drie aan, dat E vier dekt.
+
+[gustav-k498e72c4]
+gustav: De koning staat veilig en de toren komt dichter bij het centrum.
+
+[gustav-ka5057e3b]
+gustav: Ook deze koning staat nu veilig.
+
+[gustav-k4c93fe04]
+zeigt: De pion steunt e4 en opent de weg voor de loper op c1.
+gustav: De pion steunt E vier en opent de weg voor de loper op C één.
+
+[gustav-k614df9e4]
+zeigt: Deze pion steunt e5 en maakt plaats voor de loper op c8.
+gustav: Deze pion steunt E vijf en maakt plaats voor de loper op C acht.
+
+[gustav-k850d4401]
+zeigt: De loper pent het paard op f6 tegen de dame.
+gustav: De loper pent het paard op F zes tegen de dame.
+
+[gustav-k01a77dc5]
+gustav: De loper slaat het paard. Na het terugslaan heeft wit een dubbelpion.
+
+[gustav-k58ee9cc8]
+gustav: Wit slaat met de pion terug. Zo komt de b-lijn vrij voor de toren.
+
+[gustav-k5e49fdd1]
+zeigt: De dame gaat opzij: het paard wil via d8 naar e6 en daar de loper verjagen.
+gustav: De dame gaat opzij: het paard wil via D acht naar E zes en daar de loper verjagen.
+
+[gustav-ke8d29f71]
+zeigt: Wit opent het centrum en valt meteen e5 aan.
+gustav: Wit opent het centrum en valt meteen E vijf aan.
+
+[gustav-k7fd83af2]
+zeigt: Zwart ruilt in het centrum in plaats van e5 te blijven dekken.
+gustav: Zwart ruilt in het centrum in plaats van E vijf te blijven dekken.
+
+[gustav-k18f2b168]
+gustav: Het paard haalt de pion terug en staat sterk in het centrum.
+
+[gustav-ke0e9327f]
+zeigt: Het paard neemt e4 onder vuur.
+gustav: Het paard neemt E vier onder vuur.
+
+[gustav-kf721dcd6]
+gustav: Wit ruilt de paarden, zodat de e-pion meteen kan oprukken.
+
+[gustav-ka24bb355]
+gustav: Zwart slaat met de b-pion terug en versterkt zo het centrum.
+
+[gustav-k24fe9213]
+zeigt: De pion wint ruimte en valt het paard op f6 aan.
+gustav: De pion wint ruimte en valt het paard op F zes aan.
+
+[gustav-k49d14459]
+zeigt: De dame pent de pion op e5 tegen de koning. Hij mag het paard niet slaan.
+gustav: De dame pent de pion op E vijf tegen de koning. Hij mag het paard niet slaan.
+
+[gustav-k7fd48fc9]
+zeigt: De dame heft de penning op en dekt e5. Nu moet het paard weg.
+gustav: De dame heft de penning op en dekt E vijf. Nu moet het paard weg.
+
+[gustav-kece671e4]
+gustav: Het paard wijkt uit en blijft in het centrum.
+
+[gustav-k34ec4131]
+zeigt: De pion valt het paard op d5 aan.
+gustav: De pion valt het paard op D vijf aan.
+
+[gustav-k27101a0d]
+zeigt: De loper pent de pion op c4: daarachter staat de dame.
+gustav: De loper pent de pion op C vier: daarachter staat de dame.
+
+[gustav-k3380c273]
+zeigt: In plaats van e5 te dekken valt zwart zelf e4 aan.
+gustav: In plaats van E vijf te dekken valt zwart zelf E vier aan.
+
+[gustav-k5fd2f35f]
+zeigt: De pion op e5 is niet gedekt, dus slaat wit hem.
+gustav: De pion op E vijf is niet gedekt, dus slaat wit hem.
+
+[gustav-kab4b641a]
+zeigt: Eerst wordt het paard verjaagd. Meteen op e4 slaan zou een fout zijn.
+gustav: Eerst wordt het paard verjaagd. Meteen op E vier slaan zou een fout zijn.
+
+[gustav-kf9d36a98]
+gustav: Het paard brengt zich in veiligheid.
+
+[gustav-k138960e6]
+gustav: Zwart haalt de pion terug.
+
+[gustav-k87ee82ee]
+zeigt: De pion komt in het centrum en maakt plaats voor de loper op c1.
+gustav: De pion komt in het centrum en maakt plaats voor de loper op C één.
+
+[gustav-k34d3ef8f]
+zeigt: De pion geeft het paard op e4 stevige steun.
+gustav: De pion geeft het paard op E vier stevige steun.
+
+[gustav-kd174b0b0]
+zeigt: De loper valt het paard op e4 aan en maakt plaats voor de rokade.
+gustav: De loper valt het paard op E vier aan en maakt plaats voor de rokade.
+
+[gustav-k6799595e]
+zeigt: Het paard neemt d4 onder vuur.
+gustav: Het paard neemt D vier onder vuur.
+
+[gustav-kf18ca20f]
+gustav: De loper komt in het spel en maakt plaats voor de rokade.
+
+[gustav-k37a08bca]
+zeigt: Wit valt d5 aan, de steun van het paard op e4.
+gustav: Wit valt D vijf aan, de steun van het paard op E vier.
+
+[gustav-k06a255ca]
+zeigt: Het paard valt de loper aan die e4 onder druk houdt.
+gustav: Het paard valt de loper aan die E vier onder druk houdt.
+
+[gustav-k44755782]
+zeigt: Zwart dekt e5 met de pion. Dat is stevig, maar de loper op f8 staat er wat krap achter.
+gustav: Zwart dekt E vijf met de pion. Dat is stevig, maar de loper op F acht staat er wat krap achter.
+
+[gustav-k54070bd0]
+zeigt: Het paard dekt e4 en komt meteen in het spel.
+gustav: Het paard dekt E vier en komt meteen in het spel.
+
+[gustav-kebdcb415]
+zeigt: Ook dit paard helpt mee: het dekt e5.
+gustav: Ook dit paard helpt mee: het dekt E vijf.
+
+[gustav-k16daf50c]
+zeigt: De loper mikt op f7, het zwakste punt van zwart.
+gustav: De loper mikt op F zeven, het zwakste punt van zwart.
+
+[gustav-k13a81092]
+zeigt: Wit biedt een pion aan om e5 weg te lokken en de f-lijn te openen.
+gustav: Wit biedt een pion aan om E vijf weg te lokken en de f-lijn te openen.
+
+[gustav-kd787a141]
+gustav: Zwart neemt het aanbod aan en heeft een pion meer.
+
+[gustav-k2efe5a0b]
+zeigt: Het paard komt in het spel en voorkomt een dameschaak op h4.
+gustav: Het paard komt in het spel en voorkomt een dameschaak op H vier.
+
+[gustav-kcb91ae7b]
+zeigt: Zwart dekt de gewonnen pion op f4.
+gustav: Zwart dekt de gewonnen pion op F vier.
+
+[gustav-k76b25d60]
+gustav: Wit valt de pionnenketen meteen aan, voordat zwart hem verstevigt.
+
+[gustav-k6c08f229]
+zeigt: De pion valt het paard op f3 aan.
+gustav: De pion valt het paard op F drie aan.
+
+[gustav-kf30235ba]
+zeigt: Het paard springt naar het centrum en valt g4 aan.
+gustav: Het paard springt naar het centrum en valt G vier aan.
+
+[gustav-k8cd157f6]
+zeigt: Het paard dekt g4 en valt tegelijk e4 aan.
+gustav: Het paard dekt G vier en valt tegelijk E vier aan.
+
+[gustav-kcc6225e9]
+zeigt: Het paard komt in het spel en valt meteen e4 aan.
+gustav: Het paard komt in het spel en valt meteen E vier aan.
+
+[gustav-kd2d790b4]
+zeigt: De pion valt e5 vanaf de zijkant aan.
+gustav: De pion valt E vijf vanaf de zijkant aan.
+
+[gustav-kfcb62113]
+zeigt: Zwart houdt in het centrum stand en valt e4 aan.
+gustav: Zwart houdt in het centrum stand en valt E vier aan.
+
+[gustav-k3a2c043f]
+zeigt: Wit slaat de pion en valt daarbij het paard op f6 aan.
+gustav: Wit slaat de pion en valt daarbij het paard op F zes aan.
+
+[gustav-k50dbfe2e]
+zeigt: Zwart bereidt de opmars naar d5 voor. De loper op c8 staat er voorlopig krap achter.
+gustav: Zwart bereidt de opmars naar D vijf voor. De loper op C acht staat er voorlopig krap achter.
+
+[gustav-k4a772178]
+gustav: Wit zet twee pionnen naast elkaar in het centrum.
+
+[gustav-kae28fbd0]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo verliest e4 zijn dekking.
+gustav: De loper pent het paard op C drie tegen de koning. Zo verliest E vier zijn dekking.
+
+[gustav-kacdbf060]
+gustav: De pion rukt op, wint ruimte en maakt het zwart krap.
+
+[gustav-k8afda957]
+zeigt: Zwart valt d4 aan, het fundament van de witte pionnenketen.
+gustav: Zwart valt D vier aan, het fundament van de witte pionnenketen.
+
+[gustav-k274e229b]
+gustav: Wit stelt de loper de vraag: slaan of terug?
+
+[gustav-k0aed43c1]
+zeigt: Wit slaat terug en steunt zo d4.
+gustav: Wit slaat terug en steunt zo D vier.
+
+[gustav-kc3dd25d8]
+zeigt: Op f6 zou de pion het paard slaan. Daarom gaat het naar e7.
+gustav: Op F zes zou de pion het paard slaan. Daarom gaat het naar E zeven.
+
+[gustav-kd74bace2]
+zeigt: De dame valt g7 aan. Daar ontbreekt de zwarte loper als verdediger.
+gustav: De dame valt G zeven aan. Daar ontbreekt de zwarte loper als verdediger.
+
+[gustav-k788f216b]
+zeigt: De koning brengt zich in veiligheid en dekt g7.
+gustav: De koning brengt zich in veiligheid en dekt G zeven.
+
+[gustav-ke5148592]
+zeigt: Zwart bereidt de opmars naar d5 voor en houdt de weg vrij voor de loper op c8.
+gustav: Zwart bereidt de opmars naar D vijf voor en houdt de weg vrij voor de loper op C acht.
+
+[gustav-k7729df5c]
+gustav: Zwart ruilt in het centrum en lokt het paard naar voren.
+
+[gustav-k08924ba3]
+zeigt: De loper komt voor de pionnen en valt het paard op e4 aan.
+gustav: De loper komt voor de pionnen en valt het paard op E vier aan.
+
+[gustav-k2b2a7b64]
+zeigt: Het paard wijkt uit en valt zelf de loper op f5 aan.
+gustav: Het paard wijkt uit en valt zelf de loper op F vijf aan.
+
+[gustav-ke08a6454]
+gustav: De loper wijkt uit en blijft op dezelfde diagonaal.
+
+[gustav-k9c73f26c]
+gustav: Wit dreigt de loper met de volgende pionzet op te sluiten.
+
+[gustav-keaaa8174]
+zeigt: De pion geeft de loper een vluchtveld op h7.
+gustav: De pion geeft de loper een vluchtveld op H zeven.
+
+[gustav-k4ab1034b]
+zeigt: Het paard komt in het spel en wil verder naar e5.
+gustav: Het paard komt in het spel en wil verder naar E vijf.
+
+[gustav-ka1ba767e]
+zeigt: Het paard komt in het spel en bewaakt e5.
+gustav: Het paard komt in het spel en bewaakt E vijf.
+
+[gustav-ka8a920fc]
+zeigt: De pion wint ruimte en valt de loper op g6 aan.
+gustav: De pion wint ruimte en valt de loper op G zes aan.
+
+[gustav-k03822f69]
+zeigt: Zo krijgt de sterke loper op h7 een ruil aangeboden.
+gustav: Zo krijgt de sterke loper op H zeven een ruil aangeboden.
+
+[gustav-k30177158]
+gustav: Zwart gaat op de ruil in.
+
+[gustav-k6e6bc453]
+gustav: De dame slaat terug en komt zo in het spel.
+
+[gustav-k9aef7e05]
+gustav: Zwart laat wit voorlopig het centrum en valt het later aan.
+
+[gustav-ka0b1d65d]
+zeigt: De loper krijgt een plek op g7. Vandaar kijkt hij dwars over het bord.
+gustav: De loper krijgt een plek op G zeven. Vandaar kijkt hij dwars over het bord.
+
+[gustav-k7cbfd201]
+zeigt: De loper steunt d4 en maakt de weg vrij voor de dame en de lange rokade.
+gustav: De loper steunt D vier en maakt de weg vrij voor de dame en de lange rokade.
+
+[gustav-k28e061c9]
+gustav: De loper neemt zijn plek op de lange diagonaal in. Binnenkort kan er gerokeerd worden.
+
+[gustav-k4c51433c]
+zeigt: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar h6.
+gustav: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar H zes.
+
+[gustav-k681f4f39]
+zeigt: Zwart bereidt de opmars naar b5 voor.
+gustav: Zwart bereidt de opmars naar B vijf voor.
+
+[gustav-kf52d4b02]
+zeigt: De pion steunt e4 en houdt het paard weg van g4.
+gustav: De pion steunt E vier en houdt het paard weg van G vier.
+
+[gustav-k6d6bf5c7]
+zeigt: Zwart rukt op de damevleugel op en dreigt het paard van c3 te verjagen.
+gustav: Zwart rukt op de damevleugel op en dreigt het paard van C drie te verjagen.
+
+[gustav-k4b87c5f0]
+zeigt: De loper staat op de lange diagonaal en mikt op d4.
+gustav: De loper staat op de lange diagonaal en mikt op D vier.
+
+[gustav-k85c309db]
+zeigt: De pion remt de opmars naar e5 af.
+gustav: De pion remt de opmars naar E vijf af.
+
+[gustav-kd4647d80]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar c5.
+gustav: Het paard komt in het spel en helpt later bij de opmars naar C vijf.
+
+[gustav-k26b283e2]
+gustav: Wit slaat de pion en lokt de dame naar buiten.
+
+[gustav-kdc061273]
+gustav: Zwart haalt de pion terug. Daardoor staat de dame wel vroeg in het open veld.
+
+[gustav-kc52ae68e]
+zeigt: Het paard komt in het spel en valt de dame op d5 aan.
+gustav: Het paard komt in het spel en valt de dame op D vijf aan.
+
+[gustav-kde7282fb]
+gustav: De dame gaat naar de rand. Daar wordt ze niet zo snel verjaagd.
+
+[gustav-k37142545]
+zeigt: Het paard komt in het spel en bewaakt d5.
+gustav: Het paard komt in het spel en bewaakt D vijf.
+
+[gustav-k26a7e043]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e5.
+gustav: Ook dit paard houdt het centrum in het oog, vooral E vijf.
+
+[gustav-ka3ea342e]
+gustav: De loper komt naar buiten voordat de e-pion zijn weg blokkeert.
+
+[gustav-ka8db8595]
+zeigt: Het paard valt e4 aan en lokt de witte pionnen naar voren.
+gustav: Het paard valt E vier aan en lokt de witte pionnen naar voren.
+
+[gustav-k0dcd0246]
+zeigt: De pion valt e5 aan.
+gustav: De pion valt E vijf aan.
+
+[gustav-k95f59650]
+zeigt: De loper pent het paard op f3 tegen de dame.
+gustav: De loper pent het paard op F drie tegen de dame.
+
+[gustav-ka56f9b64]
+gustav: De loper heft de penning op en maakt plaats voor de rokade.
+
+[gustav-k73c2a9b5]
+zeigt: De pion geeft het paard op d5 stevige steun.
+gustav: De pion geeft het paard op D vijf stevige steun.
+
+[gustav-k8a7653da]
+zeigt: De pion wint ruimte en valt het paard op d5 aan.
+gustav: De pion wint ruimte en valt het paard op D vijf aan.
+
+[gustav-kf3a2d5d3]
+zeigt: Het paard wijkt uit en valt c4 aan.
+gustav: Het paard wijkt uit en valt C vier aan.
+
+[gustav-k41c72e02]
+gustav: Zwart brengt eerst een paard uit en laat het plan nog open.
+
+[gustav-k4666d8b8]
+zeigt: De loper krijgt een plek op b7. Vandaar kijkt hij dwars over het bord.
+gustav: De loper krijgt een plek op B zeven. Vandaar kijkt hij dwars over het bord.
+
+[gustav-k19d5e516]
+zeigt: De loper neemt e4 in het vizier.
+gustav: De loper neemt E vier in het vizier.
+
+[gustav-k527fc687]
+zeigt: De loper dekt e4 en maakt plaats voor de rokade.
+gustav: De loper dekt E vier en maakt plaats voor de rokade.
+
+[gustav-k5d509bba]
+zeigt: De pion maakt de weg vrij voor de loper op f8.
+gustav: De pion maakt de weg vrij voor de loper op F acht.
+
+[gustav-kf1c18972]
+zeigt: De pion valt d4 vanaf de zijkant aan.
+gustav: De pion valt D vier vanaf de zijkant aan.
+
+[gustav-k1a5e9269]
+zeigt: De pion geeft d4 stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+gustav: De pion geeft D vier stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+
+[gustav-k8db85d13]
+gustav: Wit bezet het centrum. De dame dekt deze pion meteen.
+
+[gustav-kc8913b45]
+zeigt: Het paard komt in het spel en voorkomt dat wit meteen e4 speelt.
+gustav: Het paard komt in het spel en voorkomt dat wit meteen E vier speelt.
+
+[gustav-k29baf68d]
+zeigt: Wit wint ruimte en krijgt d5 onder controle.
+gustav: Wit wint ruimte en krijgt D vijf onder controle.
+
+[gustav-k16cf7bb7]
+zeigt: Het paard komt in het spel en bereidt e4 voor.
+gustav: Het paard komt in het spel en bereidt E vier voor.
+
+[gustav-kc76f9983]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo komt de pion nog niet op e4.
+gustav: De loper pent het paard op C drie tegen de koning. Zo komt de pion nog niet op E vier.
+
+[gustav-k21f90d0a]
+zeigt: De dame dekt c3. Na een ruil slaat zij daar terug, zonder dubbelpion.
+gustav: De dame dekt C drie. Na een ruil slaat zij daar terug, zonder dubbelpion.
+
+[gustav-ke251adf5]
+gustav: De loper slaat het paard voordat hij wordt verjaagd.
+
+[gustav-kffe9b3bf]
+gustav: De dame slaat terug. Wit heeft nu beide lopers tegen loper en paard.
+
+[gustav-k987662d9]
+zeigt: Zwart houdt in het centrum stand en valt c4 aan.
+gustav: Zwart houdt in het centrum stand en valt C vier aan.
+
+[gustav-kff1532d9]
+gustav: Zwart slaat de pion en lokt de dame naar voren.
+
+[gustav-k449b5b22]
+gustav: De dame haalt de pion terug.
+
+[gustav-k06fd5c93]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g2.
+gustav: Ook deze loper gaat naar de lange diagonaal, naar G twee.
+
+[gustav-ke13ef937]
+zeigt: De loper valt c4 aan en stoort de opbouw van wit.
+gustav: De loper valt C vier aan en stoort de opbouw van wit.
+
+[gustav-k31f107b4]
+zeigt: De pion geeft c4 steun.
+gustav: De pion geeft C vier steun.
+
+[gustav-k9d8918b9]
+gustav: Het schaak lokt de witte loper naar een slechter veld.
+
+[gustav-k0c22f3af]
+gustav: De loper gaat ertussen staan en biedt een ruil aan.
+
+[gustav-k32582479]
+zeigt: De loper gaat terug. Op d2 staat de witte loper nu zijn eigen stukken in de weg.
+gustav: De loper gaat terug. Op D twee staat de witte loper nu zijn eigen stukken in de weg.
+
+[gustav-k0258f56f]
+zeigt: Zwart bereidt de opmars naar d5 voor.
+gustav: Zwart bereidt de opmars naar D vijf voor.
+
+[gustav-k9269e294]
+zeigt: De loper vindt een beter veld en maakt d2 vrij voor het paard.
+gustav: De loper vindt een beter veld en maakt D twee vrij voor het paard.
+
+[gustav-kcbac97a6]
+zeigt: De loper krijgt een plek op g2. Vandaar kijkt hij dwars over het bord.
+gustav: De loper krijgt een plek op G twee. Vandaar kijkt hij dwars over het bord.
+
+[gustav-k796f61c8]
+zeigt: De loper neemt d5 in het vizier.
+gustav: De loper neemt D vijf in het vizier.
+
+[gustav-kf00df11d]
+gustav: Zwart slaat de pion en opent daarbij de diagonaal voor de witte loper.
+
+[gustav-k98b44731]
+zeigt: De dame valt c4 aan en wil de pion terughalen.
+gustav: De dame valt C vier aan en wil de pion terughalen.
+
+[gustav-kfdd3f7e5]
+zeigt: De pion wint ruimte en valt de dame op c4 aan.
+gustav: De pion wint ruimte en valt de dame op C vier aan.
+
+[gustav-k1567da0e]
+gustav: De dame wijkt uit en blijft op de c-lijn.
+
+[gustav-k9b6b925f]
+gustav: De loper gaat op de lange diagonaal tegenover de witte loper staan.
+
+[gustav-k5d6398e6]
+gustav: Wit bouwt een breed pionnencentrum.
+
+[gustav-k45e1a2d1]
+zeigt: Het paard dekt d4 en komt meteen in het spel.
+gustav: Het paard dekt D vier en komt meteen in het spel.
+
+[gustav-k3d209098]
+zeigt: Zwart houdt in het centrum stand en valt d4 aan.
+gustav: Zwart houdt in het centrum stand en valt D vier aan.
+
+[gustav-kb12a2865]
+zeigt: Het paard verhoogt de druk op d4.
+gustav: Het paard verhoogt de druk op D vier.
+
+[gustav-kad975390]
+zeigt: De pion wint ruimte en valt het paard op c6 aan.
+gustav: De pion wint ruimte en valt het paard op C zes aan.
+
+[gustav-ke184ff2a]
+gustav: Het paard wijkt uit naar de koningsvleugel. Daar wil zwart aanvallen.
+
+[gustav-k5526ff89]
+gustav: Wit ruilt en lokt het paard naar het centrum.
+
+[gustav-k642df542]
+gustav: Het paard ruilt zich af in plaats van terug te gaan.
+
+[gustav-k2f12d260]
+zeigt: Op e2 dekt het paard d4. Komt er een loper op g4, dan verjaagt de f-pion hem.
+gustav: Op E twee dekt het paard D vier. Komt er een loper op G vier, dan verjaagt de f-pion hem.
+
+[gustav-k54932422]
+zeigt: De loper geeft d4 nog meer steun.
+gustav: De loper geeft D vier nog meer steun.
+
+[gustav-k30f0d08a]
+gustav: De pion schuift voorbij en maakt het zwart krap.
+
+[gustav-kafd87225]
+zeigt: De pion valt d5 vanaf de zijkant aan.
+gustav: De pion valt D vijf vanaf de zijkant aan.
+
+[gustav-k11aaaf72]
+zeigt: Het paard dekt d5 en komt meteen in het spel.
+gustav: Het paard dekt D vijf en komt meteen in het spel.
+
+[gustav-k2b31c401]
+gustav: Zwart ruilt en opent de e-lijn.
+
+[gustav-kf4fb219f]
+gustav: De pion slaat terug en houdt het ruimtevoordeel vast.
+
+[gustav-ke043a328]
+zeigt: Het paard komt in het spel en bereidt e5 voor.
+gustav: Het paard komt in het spel en bereidt E vijf voor.
+
+[gustav-k97d9531b]
+zeigt: De toren gaat naar de e-lijn en valt e4 aan.
+gustav: De toren gaat naar de e-lijn en valt E vier aan.
+
+[gustav-k14b9f501]
+gustav: Zwart offert een pion om lijnen op de damevleugel te openen.
+
+[gustav-k89aead31]
+gustav: Wit neemt het aanbod aan en heeft een pion meer.
+
+[gustav-kf72a9035]
+gustav: Zwart biedt meteen de volgende ruil aan om de a-lijn te openen.
+
+[gustav-k44218a73]
+gustav: Wit slaat ook de tweede pion.
+
+[gustav-k4f700400]
+gustav: De loper haalt één pion terug en staat op een lange diagonaal.
+
+[gustav-kf95484c0]
+gustav: De pion bezet het centrum, ook al worden nu de lopers geruild.
+
+[gustav-k8d9dea6e]
+gustav: Na de ruil moet de witte koning terugslaan en kan hij niet meer rokeren.
+
+[gustav-k8791d271]
+zeigt: De koning slaat terug en gaat later via g2 naar een veilige plek.
+gustav: De koning slaat terug en gaat later via G twee naar een veilige plek.
+
+[gustav-k537a09b0]
+zeigt: Zwart houdt in het centrum stand en voorkomt dat wit ook nog e4 speelt.
+gustav: Zwart houdt in het centrum stand en voorkomt dat wit ook nog E vier speelt.
+
+[gustav-k18d33e00]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f1.
+gustav: De pion steunt D vier en opent de weg voor de loper op F één.
+
+[gustav-k12071f74]
+zeigt: Deze pion steunt d5 en maakt plaats voor de loper op f8.
+gustav: Deze pion steunt D vijf en maakt plaats voor de loper op F acht.
+
+[gustav-ka56deeae]
+zeigt: Dit paard ondersteunt de opmars naar e4.
+gustav: Dit paard ondersteunt de opmars naar E vier.
+
+[gustav-k5b67bfb4]
+zeigt: Zo krijgt de sterke loper op f4 een ruil aangeboden.
+gustav: Zo krijgt de sterke loper op F vier een ruil aangeboden.
+
+[gustav-k31ede7d2]
+gustav: De loper wijkt uit. Slaat zwart hem, dan gaat voor wit de h-lijn open.
+
+[gustav-kf58b5717]
+zeigt: De loper mikt op h7, vlak naast de zwarte koning.
+gustav: De loper mikt op H zeven, vlak naast de zwarte koning.
+
+[gustav-k2a03707c]
+zeigt: De loper valt het paard op f6 aan, nog voordat zwart zich opstelt.
+gustav: De loper valt het paard op F zes aan, nog voordat zwart zich opstelt.
+
+[gustav-kfce0f9c3]
+zeigt: Het paard wijkt uit en valt zelf de loper op g5 aan.
+gustav: Het paard wijkt uit en valt zelf de loper op G vijf aan.
+
+[gustav-k356b3132]
+gustav: De loper wijkt uit en blijft actief.
+
+[gustav-kfd38852b]
+zeigt: De pion valt het paard op e4 aan.
+gustav: De pion valt het paard op E vier aan.
+
+[gustav-k9956e315]
+gustav: Het schaak geeft zwart tijd voor het paard.
+
+[gustav-kf0721ea6]
+zeigt: De pion gaat ertussen staan en steunt d4.
+gustav: De pion gaat ertussen staan en steunt D vier.
+
+[gustav-kdb3fd142]
+zeigt: De pion steunt d5 en houdt de weg vrij voor de loper op c8.
+gustav: De pion steunt D vijf en houdt de weg vrij voor de loper op C acht.
+
+[gustav-k4f274f88]
+zeigt: Het paard verhoogt de druk op d5.
+gustav: Het paard verhoogt de druk op D vijf.
+
+[gustav-k95e8da9b]
+zeigt: Zwart slaat de pion en wil hem met b5 vasthouden.
+gustav: Zwart slaat de pion en wil hem met B vijf vasthouden.
+
+[gustav-k9e94dc19]
+zeigt: De pion voorkomt dat zwart met b5 de pion op c4 dekt.
+gustav: De pion voorkomt dat zwart met B vijf de pion op C vier dekt.
+
+[gustav-ke070de90]
+zeigt: Wit opent voor de loper de weg naar de pion op c4.
+gustav: Wit opent voor de loper de weg naar de pion op C vier.
+
+[gustav-k8825a3cf]
+gustav: De loper haalt de pion terug.
+
+[gustav-kedaf5654]
+gustav: Zwart slaat de pion en laat wit daarvoor het centrum.
+
+[gustav-k4f92eec9]
+gustav: In plaats van te dekken biedt zwart zelf een pion aan.
+
+[gustav-k0e840cd5]
+gustav: De pion rukt ver op en stoort wit bij de ontwikkeling.
+
+[gustav-k98439a66]
+zeigt: Het paard komt in het spel en valt meteen d4 aan.
+gustav: Het paard komt in het spel en valt meteen D vier aan.
+
+[gustav-k8f3b9526]
+zeigt: Het paard dekt d4 en valt tegelijk e5 aan.
+gustav: Het paard dekt D vier en valt tegelijk E vijf aan.
+
+[gustav-kf06e2443]
+zeigt: De loper komt in het spel en valt c4 aan.
+gustav: De loper komt in het spel en valt C vier aan.
+
+[gustav-kc3bcea9b]
+zeigt: Het paard komt in het spel en bewaakt e4.
+gustav: Het paard komt in het spel en bewaakt E vier.
+
+[gustav-k265ced2b]
+zeigt: De f-pion controleert e4 en maakt plaats voor spel op de koningsvleugel.
+gustav: De f-pion controleert E vier en maakt plaats voor spel op de koningsvleugel.
+
+[gustav-ka4f1895a]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g7.
+gustav: Ook deze loper gaat naar de lange diagonaal, naar G zeven.
+
+[gustav-k9acd5ddc]
+gustav: Ook deze loper staat nu op een lange diagonaal en kijkt naar het centrum.
+
+[gustav-k2069ca6a]
+zeigt: Zwart bereidt de opmars naar e5 voor.
+gustav: Zwart bereidt de opmars naar E vijf voor.
+
+[gustav-k4e697a61]
+zeigt: Vanaf hier heeft het paard d5 in zijn greep.
+gustav: Vanaf hier heeft het paard D vijf in zijn greep.
+
+[gustav-kc13f5a78]
+zeigt: De dame helpt bij de opmars naar e5 en kan naar de koningsvleugel.
+gustav: De dame helpt bij de opmars naar E vijf en kan naar de koningsvleugel.
+
+[gustav-k1b49a3ee]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar e5.
+gustav: Het paard komt in het spel en helpt later bij de opmars naar E vijf.
+
+[gustav-k641c572c]
+gustav: Ook hier maakt de loper plaats voor de rokade.
+
+[gustav-kdf351001]
+zeigt: De pion bewaakt d5 en maakt voor de dame de weg naar c7 vrij.
+gustav: De pion bewaakt D vijf en maakt voor de dame de weg naar C zeven vrij.
+
+[gustav-k7208309f]
+zeigt: De pion valt het paard op c6 aan.
+gustav: De pion valt het paard op C zes aan.
+
+[gustav-k4155a6ea]
+zeigt: Het paard verhoogt de druk op e4.
+gustav: Het paard verhoogt de druk op E vier.
+
+[gustav-k4cbd95db]
+zeigt: Het paard wijkt uit. Binnenkort valt zwart met c5 de witte pionnenketen aan.
+gustav: Het paard wijkt uit. Binnenkort valt zwart met C vijf de witte pionnenketen aan.
+
+[gustav-k432b6c9a]
+gustav: Zwart sluit het centrum en verzekert zich daar van ruimte.
+
+[gustav-ke62ee4dd]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f1.
+gustav: De pion steunt D vijf en opent de weg voor de loper op F één.
+
+[gustav-k7a707a33]
+gustav: Zwart offert een pion voor snelle dreigingen. Bij nauwkeurig spel staat wit beter.
+
+[gustav-kfdc4f21c]
+zeigt: De dame valt e5 nog een keer aan.
+gustav: De dame valt E vijf nog een keer aan.
+
+[gustav-k18a09918]
+zeigt: De dame dekt e5 vanuit het centrum.
+gustav: De dame dekt E vijf vanuit het centrum.
+
+[gustav-k4b01f0af]
+gustav: Zwart geeft de pion definitief op en opent lijnen voor zijn stukken.
+
+[gustav-k4cf267a1]
+zeigt: Het paard slaat terug en valt de dame op d5 aan.
+gustav: Het paard slaat terug en valt de dame op D vijf aan.
+
+[gustav-kb8c0b1d0]
+gustav: Wit brengt eerst het paard uit en houdt de pionnen nog achter de hand.
+
+[gustav-kf6b2f965]
+gustav: Zwart wacht ook af en brengt het paard uit.
+
+[gustav-k9a191341]
+zeigt: Wit bereidt de opmars naar e4 voor.
+gustav: Wit bereidt de opmars naar E vier voor.
+
+[gustav-k7d3e1ec7]
+gustav: Wit bezet nu het centrum, met de koning al in veiligheid.
+
+[gustav-kd3170cce]
+gustav: Zwart houdt in het centrum net zo stand.
+
+[gustav-k01b06fa3]
+gustav: Zwart neemt ruimte in het centrum.
+
+[gustav-k38f443f8]
+zeigt: De pion geeft d5 steun.
+gustav: De pion geeft D vijf steun.
+
+[gustav-ke3e72b80]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar b2.
+gustav: Ook deze loper gaat naar de lange diagonaal, naar B twee.
+
+[gustav-k6324db81]
+gustav: Zwart wint ruimte op de damevleugel.
+
+[gustav-k551215e8]
+zeigt: Het paard komt in het spel en bewaakt d4.
+gustav: Het paard komt in het spel en bewaakt D vier.
+
+[gustav-k9a81cca3]
+zeigt: De pion houdt de stukken van de tegenstander weg van d4.
+gustav: De pion houdt de stukken van de tegenstander weg van D vier.
+
+[gustav-kc49efd48]
+gustav: Zwart zet twee pionnen naast elkaar in het centrum.
+
+[gustav-k653cae59]
+zeigt: Wit slaat terug in het centrum en valt d5 aan.
+gustav: Wit slaat terug in het centrum en valt D vijf aan.
+
+[gustav-kd69f75a9]
+zeigt: De pion controleert d4 zonder meteen het centrum te bezetten.
+gustav: De pion controleert D vier zonder meteen het centrum te bezetten.
+
+[gustav-k6b2d5416]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d5.
+gustav: Het antwoord is spiegelbeeldig: deze pion controleert D vijf.
+
+[gustav-k713a7764]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d5.
+gustav: Ook dit paard houdt het centrum in het oog, vooral D vijf.
+
+[gustav-kf7cd93ab]
+gustav: Wit opent het centrum zodra de koning veilig staat.
+
+[gustav-k9a1d0051]
+gustav: Zwart ruilt de c-pion voor een centrumpion.
+
+[gustav-kd5687573]
+gustav: Wit neemt ruimte in het centrum.
+
+[gustav-k9fb046ec]
+zeigt: De pion controleert d5 zonder meteen het centrum te bezetten.
+gustav: De pion controleert D vijf zonder meteen het centrum te bezetten.
+
+[gustav-k363bf741]
+zeigt: Het paard gaat naar e2, zodat de f-pion beweeglijk blijft.
+gustav: Het paard gaat naar E twee, zodat de f-pion beweeglijk blijft.
+
+[gustav-kc5bc3f45]
+zeigt: Het paard komt in het spel en bereidt d5 voor.
+gustav: Het paard komt in het spel en bereidt D vijf voor.
+
+[gustav-kd27f3701]
+gustav: Wit ruilt de c-pion voor een centrumpion.
+
+[gustav-k09e01d15]
+zeigt: De loper valt het paard op d5 aan.
+gustav: De loper valt het paard op D vijf aan.
+
+[gustav-k5e826dc4]
+zeigt: De pion maakt de weg vrij voor de loper op c1.
+gustav: De pion maakt de weg vrij voor de loper op C één.
+
+[gustav-kcd302cf3]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d4.
+gustav: Het antwoord is spiegelbeeldig: deze pion controleert D vier.
+
+[gustav-k933ceb81]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d4.
+gustav: Ook dit paard houdt het centrum in het oog, vooral D vier.
+
+[gustav-kd78281a8]
+zeigt: Vanaf hier heeft het paard d4 in zijn greep.
+gustav: Vanaf hier heeft het paard D vier in zijn greep.
+
+[gustav-ka6fb8a3a]
+gustav: Nu staan alle vier de paarden op hun natuurlijke velden.
+
+[gustav-k1b381912]
+zeigt: Ook deze pion maakt plaats voor een loper, die op c8.
+gustav: Ook deze pion maakt plaats voor een loper, die op C acht.
+
+[gustav-k4377a382]
+zeigt: Wit bereidt de opmars naar b4 voor.
+gustav: Wit bereidt de opmars naar B vier voor.
+
+[gustav-k860d74b2]
+zeigt: De toren helpt bij de opmars naar b4.
+gustav: De toren helpt bij de opmars naar B vier.
+
+[gustav-k6ad1d24b]
+zeigt: Ook deze toren helpt, hier bij de opmars naar b5.
+gustav: Ook deze toren helpt, hier bij de opmars naar B vijf.
+
+[gustav-k7b976d84]
+zeigt: Net zo houdt deze pion stukken weg van d5.
+gustav: Net zo houdt deze pion stukken weg van D vijf.
+
+[gustav-k20ca6a98]
+zeigt: Het paard gaat naar e2 en laat de loper op g2 vrij zicht.
+gustav: Het paard gaat naar E twee en laat de loper op G twee vrij zicht.
+
+[gustav-kc948a06a]
+zeigt: Ook dit paard gaat naar e7, zodat de loper op g7 vrij zicht houdt.
+gustav: Ook dit paard gaat naar E zeven, zodat de loper op G zeven vrij zicht houdt.
+
+[gustav-k8a34f368]
+zeigt: De pion opent de loper op f1, die nu c4 dekt.
+gustav: De pion opent de loper op F één, die nu C vier dekt.
+
+[gustav-k84188448]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f8.
+gustav: De pion steunt D vijf en opent de weg voor de loper op F acht.
+
+[gustav-kd420adbf]
+zeigt: De loper krijgt een plek op b2. Vandaar kijkt hij dwars over het bord.
+gustav: De loper krijgt een plek op B twee. Vandaar kijkt hij dwars over het bord.
+
+[gustav-k04a56c26]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e4.
+gustav: Ook dit paard houdt het centrum in het oog, vooral E vier.
+
+[gustav-k5b68e4a7]
+zeigt: Wit begint rustig. De loper krijgt een plek op g2.
+gustav: Wit begint rustig. De loper krijgt een plek op G twee.
+
+[gustav-kcfff5fc4]
+zeigt: De pion remt de opmars naar e4 af.
+gustav: De pion remt de opmars naar E vier af.
+
+[gustav-ka07680dc]
+zeigt: Wit begint rustig. De loper krijgt een plek op b2.
+gustav: Wit begint rustig. De loper krijgt een plek op B twee.
+
+[gustav-k778c4aba]
+zeigt: De loper valt e5 van ver aan.
+gustav: De loper valt E vijf van ver aan.
+
+[gustav-kdf672eaf]
+zeigt: De pion maakt de weg vrij voor de loper op f1.
+gustav: De pion maakt de weg vrij voor de loper op F één.
+
+[gustav-k0da19b28]
+zeigt: De loper dekt e5 en maakt plaats voor de rokade.
+gustav: De loper dekt E vijf en maakt plaats voor de rokade.
+
+[gustav-kd5887f98]
+gustav: Het schaak dwingt wit tot een pionzet voor de eigen koning.
+
+[gustav-k58ebcda5]
+gustav: De pion stopt het schaak en valt de dame aan.
+
+[gustav-k897e81bd]
+zeigt: De dame gaat terug en dekt e5.
+gustav: De dame gaat terug en dekt E vijf.
+
+[gustav-ke5796f6b]
+zeigt: De loper neemt e5 in het vizier.
+gustav: De loper neemt E vijf in het vizier.
+
+[gustav-k9e0a41b4]
+zeigt: De f-pion controleert e5 en maakt plaats voor spel op de koningsvleugel.
+gustav: De f-pion controleert E vijf en maakt plaats voor spel op de koningsvleugel.
+
+[gustav-kbd331aad]
+gustav: Zwart offert een pion om snel aan te vallen.
+
+[gustav-k7cdca933]
+zeigt: Zwart valt e5 aan en wil lijnen voor de lopers openen.
+gustav: Zwart valt E vijf aan en wil lijnen voor de lopers openen.
+
+[gustav-k118ab3ab]
+gustav: De loper slaat terug en mikt op de witte koningsvleugel.
+
+[gustav-kf907c5c1]
+zeigt: Zwart valt aan en wil het paard van f3 verjagen.
+gustav: Zwart valt aan en wil het paard van F drie verjagen.
+
+[gustav-k66b45d11]
+zeigt: Wit brengt eerst het paard uit. Het bewaakt d5 en e4.
+gustav: Wit brengt eerst het paard uit. Het bewaakt D vijf en E vier.
+
+[gustav-kb112842d]
+zeigt: De pion wint ruimte en valt het paard op c3 aan.
+gustav: De pion wint ruimte en valt het paard op C drie aan.
+
+[gustav-k7c1a7265]
+zeigt: Het paard wijkt uit. Het wil via g3 naar de koningsvleugel.
+gustav: Het paard wijkt uit. Het wil via G drie naar de koningsvleugel.
+
+[gustav-k1ac1f805]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f8.
+gustav: De pion steunt D vier en opent de weg voor de loper op F acht.
+
+[gustav-k9df9a661]
+zeigt: Het paard maakt de weg vrij voor de loper op f1.
+gustav: Het paard maakt de weg vrij voor de loper op F één.
+
+[gustav-kde7840a7]
+zeigt: De loper komt in het spel en bewaakt c4.
+gustav: De loper komt in het spel en bewaakt C vier.
+
+[gustav-k1cf866be]
+zeigt: Wit wint ruimte op de damevleugel en maakt b2 vrij voor de loper.
+gustav: Wit wint ruimte op de damevleugel en maakt B twee vrij voor de loper.
+
+[gustav-kffa01c96]
+zeigt: Zwart houdt in het centrum stand en valt b4 aan.
+gustav: Zwart houdt in het centrum stand en valt B vier aan.
+
+[gustav-k7eb05003]
+zeigt: Zwart ruilt: de loper slaat b4, wit krijgt daarvoor e5.
+gustav: Zwart ruilt: de loper slaat B vier, wit krijgt daarvoor E vijf.
+
+[gustav-k50509e0b]
+gustav: De loper slaat een pion uit het centrum. Die telt zwaarder dan een pion aan de zijkant.
+
+[gustav-kc71202da]
+gustav: Wit rukt verrassend op de koningsvleugel op. Maar dat verzwakt de eigen koning.
+
+[gustav-kba9c81bd]
+zeigt: Zwart houdt in het centrum stand en valt g4 aan.
+gustav: Zwart houdt in het centrum stand en valt G vier aan.
+
+[gustav-k6b0f1909]
+zeigt: Ook deze pion dekt: hij geeft g4 steun.
+gustav: Ook deze pion dekt: hij geeft G vier steun.
+
+[gustav-k95c0dfd4]
+zeigt: Het paard dekt d5 en houdt de weg vrij voor de f-pion.
+gustav: Het paard dekt D vijf en houdt de weg vrij voor de f-pion.
+
+[gustav-k68dfc523]
+gustav: Bekijk de zetten één voor één. Bij elke zet vertel ik je waar hij goed voor is.
+
+[gustav-kfb433b26]
+gustav: Nu zet je zelf. Ik laat het stuk en het veld zien.
+
+[gustav-k4d87bf22]
+gustav: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[gustav-k4d935eb7]
+gustav: Deze keer zonder fouten of hints. De hele reeks klopt.
+
+[gustav-k776ba2ca]
+gustav: Gelukt met een hint. Probeer het nu zonder hulp.
+
+[gustav-k9bf6dddc]
+gustav: Bekeken. Probeer het nu zelf.
+
+[gustav-kc6a1d0ad]
+gustav: Met hulp gelukt. Dat telt als vooruitgang.
+
+[gustav-ke8bac9dd]
+gustav: Zelfstandig gelukt. We herhalen na een pauze.
+
+[gustav-kec6d5fe0]
+gustav: Met hulp gelukt. Probeer deze reeks opnieuw om hem zelfstandig te spelen — je voortgang blijft bewaard.
+
 [gustav-k2125b82e]
 zeigt: Bekijk de eerste zet: tik op › (volgende zet).
 gustav: Bekijk de eerste zet. Tik op de pijl.
@@ -8440,20 +9485,17 @@ gustav: De pion is erdoor.
 [gustav-k11514213]
 gustav: Te veel zetten nodig.
 
-[gustav-k0824d296]
-gustav: Opgelost! Sterk.
+[gustav-kfe4fb663]
+gustav: Prima! Dat klonk meteen al goed.
 
-[gustav-k50a123b2]
-gustav: Dat was de oplossing.
+[gustav-k6dfc5b94]
+gustav: Gelukt! Volhouden is ook een kunst.
 
-[gustav-k25accf14]
-gustav: Met een hint
+[gustav-kaf0b11e9]
+gustav: Mooi opgelost! En luisteren kun je ook.
 
-[gustav-k80c016fe]
-gustav: Met een stukaanwijzing
-
-[gustav-k711a42c5]
-gustav: Zelf verbeterd
+[gustav-k1d790089]
+gustav: Niets aan de hand. Zo had het geklonken.
 
 [gustav-k7ba8d8b3]
 gustav: Toren
@@ -9125,9 +10167,6 @@ gustav: Ik heb nog eens gekeken: dat was helemaal geen fout.
 [gustav-ke490252c]
 gustav: Partij besproken
 
-[gustav-k4d87bf22]
-gustav: Gelukt! Ken je de volgende zet? Speel gewoon verder.
-
 [gustav-k67c09308]
 gustav: Je slaat de pion.
 
@@ -9751,6 +10790,1051 @@ erna: Wit houdt de loper en de druk op F zes.
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
 erna: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper C acht komt via B zeven in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met C vijf.
 
+[erna-ke19cdd5c]
+erna: Wit bezet het centrum en opent de weg voor dame en loper.
+
+[erna-k43084e5a]
+erna: Zwart houdt in het centrum stand en opent ook dame en loper.
+
+[erna-kda0f18da]
+zeigt: Het paard komt in het spel en valt meteen e5 aan.
+erna: Het paard komt in het spel en valt meteen E vijf aan.
+
+[erna-kcf006fc5]
+zeigt: Het paard dekt e5 en komt meteen in het spel.
+erna: Het paard dekt E vijf en komt meteen in het spel.
+
+[erna-k69679e96]
+zeigt: Ook dit paard helpt mee: het dekt e4.
+erna: Ook dit paard helpt mee: het dekt E vier.
+
+[erna-k0556d040]
+erna: Nu zijn alle vier de paarden in het spel. Daar komt de naam van de opening vandaan.
+
+[erna-kbd46e8e6]
+zeigt: De loper valt het paard op c6 aan, dat e5 dekt.
+erna: De loper valt het paard op C zes aan, dat E vijf dekt.
+
+[erna-ka420ce1f]
+zeigt: Zwart doet hetzelfde en valt het paard op c3 aan, dat e4 dekt.
+erna: Zwart doet hetzelfde en valt het paard op C drie aan, dat E vier dekt.
+
+[erna-k58e2421a]
+erna: De koning staat veilig en de toren komt dichter bij het centrum.
+
+[erna-k06ef10f1]
+erna: Ook deze koning staat nu veilig.
+
+[erna-k3db80382]
+zeigt: De pion steunt e4 en opent de weg voor de loper op c1.
+erna: De pion steunt E vier en opent de weg voor de loper op C één.
+
+[erna-kf6001296]
+zeigt: Deze pion steunt e5 en maakt plaats voor de loper op c8.
+erna: Deze pion steunt E vijf en maakt plaats voor de loper op C acht.
+
+[erna-k16ed44a7]
+zeigt: De loper pent het paard op f6 tegen de dame.
+erna: De loper pent het paard op F zes tegen de dame.
+
+[erna-k8c7f3bb7]
+erna: De loper slaat het paard. Na het terugslaan heeft wit een dubbelpion.
+
+[erna-k178233ca]
+erna: Wit slaat met de pion terug. Zo komt de b-lijn vrij voor de toren.
+
+[erna-k7eed3c87]
+zeigt: De dame gaat opzij: het paard wil via d8 naar e6 en daar de loper verjagen.
+erna: De dame gaat opzij: het paard wil via D acht naar E zes en daar de loper verjagen.
+
+[erna-kfced5673]
+zeigt: Wit opent het centrum en valt meteen e5 aan.
+erna: Wit opent het centrum en valt meteen E vijf aan.
+
+[erna-k53bfec20]
+zeigt: Zwart ruilt in het centrum in plaats van e5 te blijven dekken.
+erna: Zwart ruilt in het centrum in plaats van E vijf te blijven dekken.
+
+[erna-k09e0828a]
+erna: Het paard haalt de pion terug en staat sterk in het centrum.
+
+[erna-k6c95fbdd]
+zeigt: Het paard neemt e4 onder vuur.
+erna: Het paard neemt E vier onder vuur.
+
+[erna-k994af750]
+erna: Wit ruilt de paarden, zodat de e-pion meteen kan oprukken.
+
+[erna-kf905dbd7]
+erna: Zwart slaat met de b-pion terug en versterkt zo het centrum.
+
+[erna-k6b848365]
+zeigt: De pion wint ruimte en valt het paard op f6 aan.
+erna: De pion wint ruimte en valt het paard op F zes aan.
+
+[erna-k0e12b5bf]
+zeigt: De dame pent de pion op e5 tegen de koning. Hij mag het paard niet slaan.
+erna: De dame pent de pion op E vijf tegen de koning. Hij mag het paard niet slaan.
+
+[erna-kaa06e4e7]
+zeigt: De dame heft de penning op en dekt e5. Nu moet het paard weg.
+erna: De dame heft de penning op en dekt E vijf. Nu moet het paard weg.
+
+[erna-k72f0c272]
+erna: Het paard wijkt uit en blijft in het centrum.
+
+[erna-k9700e6e7]
+zeigt: De pion valt het paard op d5 aan.
+erna: De pion valt het paard op D vijf aan.
+
+[erna-k0151c7e7]
+zeigt: De loper pent de pion op c4: daarachter staat de dame.
+erna: De loper pent de pion op C vier: daarachter staat de dame.
+
+[erna-k1d433a8d]
+zeigt: In plaats van e5 te dekken valt zwart zelf e4 aan.
+erna: In plaats van E vijf te dekken valt zwart zelf E vier aan.
+
+[erna-k9f85aa49]
+zeigt: De pion op e5 is niet gedekt, dus slaat wit hem.
+erna: De pion op E vijf is niet gedekt, dus slaat wit hem.
+
+[erna-k06252aec]
+zeigt: Eerst wordt het paard verjaagd. Meteen op e4 slaan zou een fout zijn.
+erna: Eerst wordt het paard verjaagd. Meteen op E vier slaan zou een fout zijn.
+
+[erna-ke891336a]
+erna: Het paard brengt zich in veiligheid.
+
+[erna-kda00d8dc]
+erna: Zwart haalt de pion terug.
+
+[erna-kc9d3ecec]
+zeigt: De pion komt in het centrum en maakt plaats voor de loper op c1.
+erna: De pion komt in het centrum en maakt plaats voor de loper op C één.
+
+[erna-kca11aeed]
+zeigt: De pion geeft het paard op e4 stevige steun.
+erna: De pion geeft het paard op E vier stevige steun.
+
+[erna-k9aecdb86]
+zeigt: De loper valt het paard op e4 aan en maakt plaats voor de rokade.
+erna: De loper valt het paard op E vier aan en maakt plaats voor de rokade.
+
+[erna-k34e6fb7c]
+zeigt: Het paard neemt d4 onder vuur.
+erna: Het paard neemt D vier onder vuur.
+
+[erna-k4cfdbe1d]
+erna: De loper komt in het spel en maakt plaats voor de rokade.
+
+[erna-k7e0aa680]
+zeigt: Wit valt d5 aan, de steun van het paard op e4.
+erna: Wit valt D vijf aan, de steun van het paard op E vier.
+
+[erna-kaeb1e6f0]
+zeigt: Het paard valt de loper aan die e4 onder druk houdt.
+erna: Het paard valt de loper aan die E vier onder druk houdt.
+
+[erna-k38140004]
+zeigt: Zwart dekt e5 met de pion. Dat is stevig, maar de loper op f8 staat er wat krap achter.
+erna: Zwart dekt E vijf met de pion. Dat is stevig, maar de loper op F acht staat er wat krap achter.
+
+[erna-k50f22d06]
+zeigt: Het paard dekt e4 en komt meteen in het spel.
+erna: Het paard dekt E vier en komt meteen in het spel.
+
+[erna-kcb6a7773]
+zeigt: Ook dit paard helpt mee: het dekt e5.
+erna: Ook dit paard helpt mee: het dekt E vijf.
+
+[erna-k3c061fb6]
+zeigt: De loper mikt op f7, het zwakste punt van zwart.
+erna: De loper mikt op F zeven, het zwakste punt van zwart.
+
+[erna-ka84026e4]
+zeigt: Wit biedt een pion aan om e5 weg te lokken en de f-lijn te openen.
+erna: Wit biedt een pion aan om E vijf weg te lokken en de f-lijn te openen.
+
+[erna-k81849153]
+erna: Zwart neemt het aanbod aan en heeft een pion meer.
+
+[erna-kaf6f7bc9]
+zeigt: Het paard komt in het spel en voorkomt een dameschaak op h4.
+erna: Het paard komt in het spel en voorkomt een dameschaak op H vier.
+
+[erna-ka9995755]
+zeigt: Zwart dekt de gewonnen pion op f4.
+erna: Zwart dekt de gewonnen pion op F vier.
+
+[erna-k57b8b8ea]
+erna: Wit valt de pionnenketen meteen aan, voordat zwart hem verstevigt.
+
+[erna-ka4a0f707]
+zeigt: De pion valt het paard op f3 aan.
+erna: De pion valt het paard op F drie aan.
+
+[erna-k60ee42ec]
+zeigt: Het paard springt naar het centrum en valt g4 aan.
+erna: Het paard springt naar het centrum en valt G vier aan.
+
+[erna-kd679d56c]
+zeigt: Het paard dekt g4 en valt tegelijk e4 aan.
+erna: Het paard dekt G vier en valt tegelijk E vier aan.
+
+[erna-k1bed857b]
+zeigt: Het paard komt in het spel en valt meteen e4 aan.
+erna: Het paard komt in het spel en valt meteen E vier aan.
+
+[erna-k2f49d5d6]
+zeigt: De pion valt e5 vanaf de zijkant aan.
+erna: De pion valt E vijf vanaf de zijkant aan.
+
+[erna-k5eb7faa1]
+zeigt: Zwart houdt in het centrum stand en valt e4 aan.
+erna: Zwart houdt in het centrum stand en valt E vier aan.
+
+[erna-k1d157321]
+zeigt: Wit slaat de pion en valt daarbij het paard op f6 aan.
+erna: Wit slaat de pion en valt daarbij het paard op F zes aan.
+
+[erna-k180590dc]
+zeigt: Zwart bereidt de opmars naar d5 voor. De loper op c8 staat er voorlopig krap achter.
+erna: Zwart bereidt de opmars naar D vijf voor. De loper op C acht staat er voorlopig krap achter.
+
+[erna-k44dedbfa]
+erna: Wit zet twee pionnen naast elkaar in het centrum.
+
+[erna-k7dd446d2]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo verliest e4 zijn dekking.
+erna: De loper pent het paard op C drie tegen de koning. Zo verliest E vier zijn dekking.
+
+[erna-k73f8c39a]
+erna: De pion rukt op, wint ruimte en maakt het zwart krap.
+
+[erna-k52df5569]
+zeigt: Zwart valt d4 aan, het fundament van de witte pionnenketen.
+erna: Zwart valt D vier aan, het fundament van de witte pionnenketen.
+
+[erna-k2d727f35]
+erna: Wit stelt de loper de vraag: slaan of terug?
+
+[erna-kf80dcb9f]
+zeigt: Wit slaat terug en steunt zo d4.
+erna: Wit slaat terug en steunt zo D vier.
+
+[erna-k6a69bdba]
+zeigt: Op f6 zou de pion het paard slaan. Daarom gaat het naar e7.
+erna: Op F zes zou de pion het paard slaan. Daarom gaat het naar E zeven.
+
+[erna-k5e1f5b64]
+zeigt: De dame valt g7 aan. Daar ontbreekt de zwarte loper als verdediger.
+erna: De dame valt G zeven aan. Daar ontbreekt de zwarte loper als verdediger.
+
+[erna-k1e6b2de1]
+zeigt: De koning brengt zich in veiligheid en dekt g7.
+erna: De koning brengt zich in veiligheid en dekt G zeven.
+
+[erna-kf80f8700]
+zeigt: Zwart bereidt de opmars naar d5 voor en houdt de weg vrij voor de loper op c8.
+erna: Zwart bereidt de opmars naar D vijf voor en houdt de weg vrij voor de loper op C acht.
+
+[erna-kedabe0be]
+erna: Zwart ruilt in het centrum en lokt het paard naar voren.
+
+[erna-kc04129a9]
+zeigt: De loper komt voor de pionnen en valt het paard op e4 aan.
+erna: De loper komt voor de pionnen en valt het paard op E vier aan.
+
+[erna-k70426152]
+zeigt: Het paard wijkt uit en valt zelf de loper op f5 aan.
+erna: Het paard wijkt uit en valt zelf de loper op F vijf aan.
+
+[erna-k0d4c5a3e]
+erna: De loper wijkt uit en blijft op dezelfde diagonaal.
+
+[erna-kb628b732]
+erna: Wit dreigt de loper met de volgende pionzet op te sluiten.
+
+[erna-k9e3589e6]
+zeigt: De pion geeft de loper een vluchtveld op h7.
+erna: De pion geeft de loper een vluchtveld op H zeven.
+
+[erna-k58aa18d1]
+zeigt: Het paard komt in het spel en wil verder naar e5.
+erna: Het paard komt in het spel en wil verder naar E vijf.
+
+[erna-k133130c8]
+zeigt: Het paard komt in het spel en bewaakt e5.
+erna: Het paard komt in het spel en bewaakt E vijf.
+
+[erna-k5861636e]
+zeigt: De pion wint ruimte en valt de loper op g6 aan.
+erna: De pion wint ruimte en valt de loper op G zes aan.
+
+[erna-k4b62c46b]
+zeigt: Zo krijgt de sterke loper op h7 een ruil aangeboden.
+erna: Zo krijgt de sterke loper op H zeven een ruil aangeboden.
+
+[erna-k1346ff92]
+erna: Zwart gaat op de ruil in.
+
+[erna-ka9704dd1]
+erna: De dame slaat terug en komt zo in het spel.
+
+[erna-kd87842f7]
+erna: Zwart laat wit voorlopig het centrum en valt het later aan.
+
+[erna-k318edcb7]
+zeigt: De loper krijgt een plek op g7. Vandaar kijkt hij dwars over het bord.
+erna: De loper krijgt een plek op G zeven. Vandaar kijkt hij dwars over het bord.
+
+[erna-kb8dbd817]
+zeigt: De loper steunt d4 en maakt de weg vrij voor de dame en de lange rokade.
+erna: De loper steunt D vier en maakt de weg vrij voor de dame en de lange rokade.
+
+[erna-k11c1a543]
+erna: De loper neemt zijn plek op de lange diagonaal in. Binnenkort kan er gerokeerd worden.
+
+[erna-k81203d0a]
+zeigt: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar h6.
+erna: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar H zes.
+
+[erna-kdc064a2b]
+zeigt: Zwart bereidt de opmars naar b5 voor.
+erna: Zwart bereidt de opmars naar B vijf voor.
+
+[erna-k0e1d1904]
+zeigt: De pion steunt e4 en houdt het paard weg van g4.
+erna: De pion steunt E vier en houdt het paard weg van G vier.
+
+[erna-k40d215cd]
+zeigt: Zwart rukt op de damevleugel op en dreigt het paard van c3 te verjagen.
+erna: Zwart rukt op de damevleugel op en dreigt het paard van C drie te verjagen.
+
+[erna-k2e2b8aee]
+zeigt: De loper staat op de lange diagonaal en mikt op d4.
+erna: De loper staat op de lange diagonaal en mikt op D vier.
+
+[erna-k2f9629a1]
+zeigt: De pion remt de opmars naar e5 af.
+erna: De pion remt de opmars naar E vijf af.
+
+[erna-kadcc61b6]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar c5.
+erna: Het paard komt in het spel en helpt later bij de opmars naar C vijf.
+
+[erna-k2d9106f0]
+erna: Wit slaat de pion en lokt de dame naar buiten.
+
+[erna-k99e53979]
+erna: Zwart haalt de pion terug. Daardoor staat de dame wel vroeg in het open veld.
+
+[erna-k7009bdd8]
+zeigt: Het paard komt in het spel en valt de dame op d5 aan.
+erna: Het paard komt in het spel en valt de dame op D vijf aan.
+
+[erna-k3345bc31]
+erna: De dame gaat naar de rand. Daar wordt ze niet zo snel verjaagd.
+
+[erna-k2761fc47]
+zeigt: Het paard komt in het spel en bewaakt d5.
+erna: Het paard komt in het spel en bewaakt D vijf.
+
+[erna-k26de34f5]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e5.
+erna: Ook dit paard houdt het centrum in het oog, vooral E vijf.
+
+[erna-k47e9dd5c]
+erna: De loper komt naar buiten voordat de e-pion zijn weg blokkeert.
+
+[erna-k7125489b]
+zeigt: Het paard valt e4 aan en lokt de witte pionnen naar voren.
+erna: Het paard valt E vier aan en lokt de witte pionnen naar voren.
+
+[erna-k981e0ce0]
+zeigt: De pion valt e5 aan.
+erna: De pion valt E vijf aan.
+
+[erna-k6af44da6]
+zeigt: De loper pent het paard op f3 tegen de dame.
+erna: De loper pent het paard op F drie tegen de dame.
+
+[erna-k6f88d64a]
+erna: De loper heft de penning op en maakt plaats voor de rokade.
+
+[erna-k2eac71eb]
+zeigt: De pion geeft het paard op d5 stevige steun.
+erna: De pion geeft het paard op D vijf stevige steun.
+
+[erna-k449ab2fc]
+zeigt: De pion wint ruimte en valt het paard op d5 aan.
+erna: De pion wint ruimte en valt het paard op D vijf aan.
+
+[erna-kcad4ef19]
+zeigt: Het paard wijkt uit en valt c4 aan.
+erna: Het paard wijkt uit en valt C vier aan.
+
+[erna-k20ed8f88]
+erna: Zwart brengt eerst een paard uit en laat het plan nog open.
+
+[erna-k7dd1b0c2]
+zeigt: De loper krijgt een plek op b7. Vandaar kijkt hij dwars over het bord.
+erna: De loper krijgt een plek op B zeven. Vandaar kijkt hij dwars over het bord.
+
+[erna-k617cfd84]
+zeigt: De loper neemt e4 in het vizier.
+erna: De loper neemt E vier in het vizier.
+
+[erna-k64514465]
+zeigt: De loper dekt e4 en maakt plaats voor de rokade.
+erna: De loper dekt E vier en maakt plaats voor de rokade.
+
+[erna-k096b9004]
+zeigt: De pion maakt de weg vrij voor de loper op f8.
+erna: De pion maakt de weg vrij voor de loper op F acht.
+
+[erna-kb3b7109c]
+zeigt: De pion valt d4 vanaf de zijkant aan.
+erna: De pion valt D vier vanaf de zijkant aan.
+
+[erna-k8bfc47df]
+zeigt: De pion geeft d4 stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+erna: De pion geeft D vier stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+
+[erna-k972e2c51]
+erna: Wit bezet het centrum. De dame dekt deze pion meteen.
+
+[erna-k3754a863]
+zeigt: Het paard komt in het spel en voorkomt dat wit meteen e4 speelt.
+erna: Het paard komt in het spel en voorkomt dat wit meteen E vier speelt.
+
+[erna-k2bb6bf53]
+zeigt: Wit wint ruimte en krijgt d5 onder controle.
+erna: Wit wint ruimte en krijgt D vijf onder controle.
+
+[erna-ke7ef0dc9]
+zeigt: Het paard komt in het spel en bereidt e4 voor.
+erna: Het paard komt in het spel en bereidt E vier voor.
+
+[erna-kb2daf2cd]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo komt de pion nog niet op e4.
+erna: De loper pent het paard op C drie tegen de koning. Zo komt de pion nog niet op E vier.
+
+[erna-kc50a90fc]
+zeigt: De dame dekt c3. Na een ruil slaat zij daar terug, zonder dubbelpion.
+erna: De dame dekt C drie. Na een ruil slaat zij daar terug, zonder dubbelpion.
+
+[erna-kda393037]
+erna: De loper slaat het paard voordat hij wordt verjaagd.
+
+[erna-k7e50c7cd]
+erna: De dame slaat terug. Wit heeft nu beide lopers tegen loper en paard.
+
+[erna-k3eeb52fb]
+zeigt: Zwart houdt in het centrum stand en valt c4 aan.
+erna: Zwart houdt in het centrum stand en valt C vier aan.
+
+[erna-k4e016f1b]
+erna: Zwart slaat de pion en lokt de dame naar voren.
+
+[erna-k88635ee4]
+erna: De dame haalt de pion terug.
+
+[erna-k5603cf89]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g2.
+erna: Ook deze loper gaat naar de lange diagonaal, naar G twee.
+
+[erna-k24b23a11]
+zeigt: De loper valt c4 aan en stoort de opbouw van wit.
+erna: De loper valt C vier aan en stoort de opbouw van wit.
+
+[erna-kee0a71ae]
+zeigt: De pion geeft c4 steun.
+erna: De pion geeft C vier steun.
+
+[erna-kde9bc407]
+erna: Het schaak lokt de witte loper naar een slechter veld.
+
+[erna-k41e8cb7d]
+erna: De loper gaat ertussen staan en biedt een ruil aan.
+
+[erna-kec0068d7]
+zeigt: De loper gaat terug. Op d2 staat de witte loper nu zijn eigen stukken in de weg.
+erna: De loper gaat terug. Op D twee staat de witte loper nu zijn eigen stukken in de weg.
+
+[erna-ke948d1ad]
+zeigt: Zwart bereidt de opmars naar d5 voor.
+erna: Zwart bereidt de opmars naar D vijf voor.
+
+[erna-k6e90673a]
+zeigt: De loper vindt een beter veld en maakt d2 vrij voor het paard.
+erna: De loper vindt een beter veld en maakt D twee vrij voor het paard.
+
+[erna-kedb5bab0]
+zeigt: De loper krijgt een plek op g2. Vandaar kijkt hij dwars over het bord.
+erna: De loper krijgt een plek op G twee. Vandaar kijkt hij dwars over het bord.
+
+[erna-kbe409356]
+zeigt: De loper neemt d5 in het vizier.
+erna: De loper neemt D vijf in het vizier.
+
+[erna-k8e637e1f]
+erna: Zwart slaat de pion en opent daarbij de diagonaal voor de witte loper.
+
+[erna-k6ed0b55b]
+zeigt: De dame valt c4 aan en wil de pion terughalen.
+erna: De dame valt C vier aan en wil de pion terughalen.
+
+[erna-kf06419ff]
+zeigt: De pion wint ruimte en valt de dame op c4 aan.
+erna: De pion wint ruimte en valt de dame op C vier aan.
+
+[erna-k826f7538]
+erna: De dame wijkt uit en blijft op de c-lijn.
+
+[erna-k4a994821]
+erna: De loper gaat op de lange diagonaal tegenover de witte loper staan.
+
+[erna-k4037569c]
+erna: Wit bouwt een breed pionnencentrum.
+
+[erna-k526a83ff]
+zeigt: Het paard dekt d4 en komt meteen in het spel.
+erna: Het paard dekt D vier en komt meteen in het spel.
+
+[erna-k044f52be]
+zeigt: Zwart houdt in het centrum stand en valt d4 aan.
+erna: Zwart houdt in het centrum stand en valt D vier aan.
+
+[erna-kf3872d37]
+zeigt: Het paard verhoogt de druk op d4.
+erna: Het paard verhoogt de druk op D vier.
+
+[erna-k98da69d2]
+zeigt: De pion wint ruimte en valt het paard op c6 aan.
+erna: De pion wint ruimte en valt het paard op C zes aan.
+
+[erna-k00ea6224]
+erna: Het paard wijkt uit naar de koningsvleugel. Daar wil zwart aanvallen.
+
+[erna-kee5a7ddb]
+erna: Wit ruilt en lokt het paard naar het centrum.
+
+[erna-kd02d7a98]
+erna: Het paard ruilt zich af in plaats van terug te gaan.
+
+[erna-k2efc17c2]
+zeigt: Op e2 dekt het paard d4. Komt er een loper op g4, dan verjaagt de f-pion hem.
+erna: Op E twee dekt het paard D vier. Komt er een loper op G vier, dan verjaagt de f-pion hem.
+
+[erna-kd405c7d0]
+zeigt: De loper geeft d4 nog meer steun.
+erna: De loper geeft D vier nog meer steun.
+
+[erna-k88b34ca4]
+erna: De pion schuift voorbij en maakt het zwart krap.
+
+[erna-ke40e5def]
+zeigt: De pion valt d5 vanaf de zijkant aan.
+erna: De pion valt D vijf vanaf de zijkant aan.
+
+[erna-kc92af1d0]
+zeigt: Het paard dekt d5 en komt meteen in het spel.
+erna: Het paard dekt D vijf en komt meteen in het spel.
+
+[erna-kb7c36323]
+erna: Zwart ruilt en opent de e-lijn.
+
+[erna-kd6231fd5]
+erna: De pion slaat terug en houdt het ruimtevoordeel vast.
+
+[erna-k251e0b82]
+zeigt: Het paard komt in het spel en bereidt e5 voor.
+erna: Het paard komt in het spel en bereidt E vijf voor.
+
+[erna-kfb535e11]
+zeigt: De toren gaat naar de e-lijn en valt e4 aan.
+erna: De toren gaat naar de e-lijn en valt E vier aan.
+
+[erna-kc889f3c3]
+erna: Zwart offert een pion om lijnen op de damevleugel te openen.
+
+[erna-kcbe54763]
+erna: Wit neemt het aanbod aan en heeft een pion meer.
+
+[erna-k8be467c7]
+erna: Zwart biedt meteen de volgende ruil aan om de a-lijn te openen.
+
+[erna-k83f62b01]
+erna: Wit slaat ook de tweede pion.
+
+[erna-kda4f204a]
+erna: De loper haalt één pion terug en staat op een lange diagonaal.
+
+[erna-kfbdd9982]
+erna: De pion bezet het centrum, ook al worden nu de lopers geruild.
+
+[erna-ka11dcf28]
+erna: Na de ruil moet de witte koning terugslaan en kan hij niet meer rokeren.
+
+[erna-kb08b2f3f]
+zeigt: De koning slaat terug en gaat later via g2 naar een veilige plek.
+erna: De koning slaat terug en gaat later via G twee naar een veilige plek.
+
+[erna-k8afb56a2]
+zeigt: Zwart houdt in het centrum stand en voorkomt dat wit ook nog e4 speelt.
+erna: Zwart houdt in het centrum stand en voorkomt dat wit ook nog E vier speelt.
+
+[erna-k3d7a7b16]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f1.
+erna: De pion steunt D vier en opent de weg voor de loper op F één.
+
+[erna-k6ce0319e]
+zeigt: Deze pion steunt d5 en maakt plaats voor de loper op f8.
+erna: Deze pion steunt D vijf en maakt plaats voor de loper op F acht.
+
+[erna-k8f71d16c]
+zeigt: Dit paard ondersteunt de opmars naar e4.
+erna: Dit paard ondersteunt de opmars naar E vier.
+
+[erna-k23ba4ade]
+zeigt: Zo krijgt de sterke loper op f4 een ruil aangeboden.
+erna: Zo krijgt de sterke loper op F vier een ruil aangeboden.
+
+[erna-kebfe8bd0]
+erna: De loper wijkt uit. Slaat zwart hem, dan gaat voor wit de h-lijn open.
+
+[erna-kf5750729]
+zeigt: De loper mikt op h7, vlak naast de zwarte koning.
+erna: De loper mikt op H zeven, vlak naast de zwarte koning.
+
+[erna-k1fb858ae]
+zeigt: De loper valt het paard op f6 aan, nog voordat zwart zich opstelt.
+erna: De loper valt het paard op F zes aan, nog voordat zwart zich opstelt.
+
+[erna-k106cc539]
+zeigt: Het paard wijkt uit en valt zelf de loper op g5 aan.
+erna: Het paard wijkt uit en valt zelf de loper op G vijf aan.
+
+[erna-k1e5cc098]
+erna: De loper wijkt uit en blijft actief.
+
+[erna-kbcb2da09]
+zeigt: De pion valt het paard op e4 aan.
+erna: De pion valt het paard op E vier aan.
+
+[erna-k2311c053]
+erna: Het schaak geeft zwart tijd voor het paard.
+
+[erna-k4b3df724]
+zeigt: De pion gaat ertussen staan en steunt d4.
+erna: De pion gaat ertussen staan en steunt D vier.
+
+[erna-k899bdb64]
+zeigt: De pion steunt d5 en houdt de weg vrij voor de loper op c8.
+erna: De pion steunt D vijf en houdt de weg vrij voor de loper op C acht.
+
+[erna-k11851dda]
+zeigt: Het paard verhoogt de druk op d5.
+erna: Het paard verhoogt de druk op D vijf.
+
+[erna-k9f0f7d3d]
+zeigt: Zwart slaat de pion en wil hem met b5 vasthouden.
+erna: Zwart slaat de pion en wil hem met B vijf vasthouden.
+
+[erna-k6cd5e643]
+zeigt: De pion voorkomt dat zwart met b5 de pion op c4 dekt.
+erna: De pion voorkomt dat zwart met B vijf de pion op C vier dekt.
+
+[erna-kbf2b07b6]
+zeigt: Wit opent voor de loper de weg naar de pion op c4.
+erna: Wit opent voor de loper de weg naar de pion op C vier.
+
+[erna-kecf3ed35]
+erna: De loper haalt de pion terug.
+
+[erna-k9c7e377a]
+erna: Zwart slaat de pion en laat wit daarvoor het centrum.
+
+[erna-k03a824c7]
+erna: In plaats van te dekken biedt zwart zelf een pion aan.
+
+[erna-k16c22d4f]
+erna: De pion rukt ver op en stoort wit bij de ontwikkeling.
+
+[erna-kc5b56c60]
+zeigt: Het paard komt in het spel en valt meteen d4 aan.
+erna: Het paard komt in het spel en valt meteen D vier aan.
+
+[erna-kd97b2b90]
+zeigt: Het paard dekt d4 en valt tegelijk e5 aan.
+erna: Het paard dekt D vier en valt tegelijk E vijf aan.
+
+[erna-k9584fbd1]
+zeigt: De loper komt in het spel en valt c4 aan.
+erna: De loper komt in het spel en valt C vier aan.
+
+[erna-k753409a5]
+zeigt: Het paard komt in het spel en bewaakt e4.
+erna: Het paard komt in het spel en bewaakt E vier.
+
+[erna-kba1e847d]
+zeigt: De f-pion controleert e4 en maakt plaats voor spel op de koningsvleugel.
+erna: De f-pion controleert E vier en maakt plaats voor spel op de koningsvleugel.
+
+[erna-k53f70070]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g7.
+erna: Ook deze loper gaat naar de lange diagonaal, naar G zeven.
+
+[erna-ked3035e2]
+erna: Ook deze loper staat nu op een lange diagonaal en kijkt naar het centrum.
+
+[erna-k24595e90]
+zeigt: Zwart bereidt de opmars naar e5 voor.
+erna: Zwart bereidt de opmars naar E vijf voor.
+
+[erna-kcbe832c3]
+zeigt: Vanaf hier heeft het paard d5 in zijn greep.
+erna: Vanaf hier heeft het paard D vijf in zijn greep.
+
+[erna-k1cbe34b2]
+zeigt: De dame helpt bij de opmars naar e5 en kan naar de koningsvleugel.
+erna: De dame helpt bij de opmars naar E vijf en kan naar de koningsvleugel.
+
+[erna-k86e76da8]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar e5.
+erna: Het paard komt in het spel en helpt later bij de opmars naar E vijf.
+
+[erna-kdae24dd2]
+erna: Ook hier maakt de loper plaats voor de rokade.
+
+[erna-k1424809f]
+zeigt: De pion bewaakt d5 en maakt voor de dame de weg naar c7 vrij.
+erna: De pion bewaakt D vijf en maakt voor de dame de weg naar C zeven vrij.
+
+[erna-k1bca38f5]
+zeigt: De pion valt het paard op c6 aan.
+erna: De pion valt het paard op C zes aan.
+
+[erna-ka3c665d4]
+zeigt: Het paard verhoogt de druk op e4.
+erna: Het paard verhoogt de druk op E vier.
+
+[erna-kf61f5aa9]
+zeigt: Het paard wijkt uit. Binnenkort valt zwart met c5 de witte pionnenketen aan.
+erna: Het paard wijkt uit. Binnenkort valt zwart met C vijf de witte pionnenketen aan.
+
+[erna-k931f77c8]
+erna: Zwart sluit het centrum en verzekert zich daar van ruimte.
+
+[erna-k18a97bcb]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f1.
+erna: De pion steunt D vijf en opent de weg voor de loper op F één.
+
+[erna-k499129b5]
+erna: Zwart offert een pion voor snelle dreigingen. Bij nauwkeurig spel staat wit beter.
+
+[erna-kdc2add7a]
+zeigt: De dame valt e5 nog een keer aan.
+erna: De dame valt E vijf nog een keer aan.
+
+[erna-k3d96b5be]
+zeigt: De dame dekt e5 vanuit het centrum.
+erna: De dame dekt E vijf vanuit het centrum.
+
+[erna-k7298ecc9]
+erna: Zwart geeft de pion definitief op en opent lijnen voor zijn stukken.
+
+[erna-k1ec10583]
+zeigt: Het paard slaat terug en valt de dame op d5 aan.
+erna: Het paard slaat terug en valt de dame op D vijf aan.
+
+[erna-k8b5e615a]
+erna: Wit brengt eerst het paard uit en houdt de pionnen nog achter de hand.
+
+[erna-k3beaa1b7]
+erna: Zwart wacht ook af en brengt het paard uit.
+
+[erna-k9d53d98f]
+zeigt: Wit bereidt de opmars naar e4 voor.
+erna: Wit bereidt de opmars naar E vier voor.
+
+[erna-k4674bd71]
+erna: Wit bezet nu het centrum, met de koning al in veiligheid.
+
+[erna-kf29504b4]
+erna: Zwart houdt in het centrum net zo stand.
+
+[erna-k13fd9029]
+erna: Zwart neemt ruimte in het centrum.
+
+[erna-k0029d836]
+zeigt: De pion geeft d5 steun.
+erna: De pion geeft D vijf steun.
+
+[erna-k141718de]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar b2.
+erna: Ook deze loper gaat naar de lange diagonaal, naar B twee.
+
+[erna-kffe34197]
+erna: Zwart wint ruimte op de damevleugel.
+
+[erna-k055f882a]
+zeigt: Het paard komt in het spel en bewaakt d4.
+erna: Het paard komt in het spel en bewaakt D vier.
+
+[erna-k436c7bd5]
+zeigt: De pion houdt de stukken van de tegenstander weg van d4.
+erna: De pion houdt de stukken van de tegenstander weg van D vier.
+
+[erna-k9300ce6a]
+erna: Zwart zet twee pionnen naast elkaar in het centrum.
+
+[erna-k722886d7]
+zeigt: Wit slaat terug in het centrum en valt d5 aan.
+erna: Wit slaat terug in het centrum en valt D vijf aan.
+
+[erna-ke2eb6c1b]
+zeigt: De pion controleert d4 zonder meteen het centrum te bezetten.
+erna: De pion controleert D vier zonder meteen het centrum te bezetten.
+
+[erna-k9221e8bc]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d5.
+erna: Het antwoord is spiegelbeeldig: deze pion controleert D vijf.
+
+[erna-k92c1baae]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d5.
+erna: Ook dit paard houdt het centrum in het oog, vooral D vijf.
+
+[erna-k665d6585]
+erna: Wit opent het centrum zodra de koning veilig staat.
+
+[erna-kc976d8b3]
+erna: Zwart ruilt de c-pion voor een centrumpion.
+
+[erna-ka5785e19]
+erna: Wit neemt ruimte in het centrum.
+
+[erna-kf238367e]
+zeigt: De pion controleert d5 zonder meteen het centrum te bezetten.
+erna: De pion controleert D vijf zonder meteen het centrum te bezetten.
+
+[erna-ka5599093]
+zeigt: Het paard gaat naar e2, zodat de f-pion beweeglijk blijft.
+erna: Het paard gaat naar E twee, zodat de f-pion beweeglijk blijft.
+
+[erna-k6e5e0dc7]
+zeigt: Het paard komt in het spel en bereidt d5 voor.
+erna: Het paard komt in het spel en bereidt D vijf voor.
+
+[erna-kf30320c3]
+erna: Wit ruilt de c-pion voor een centrumpion.
+
+[erna-kd208120f]
+zeigt: De loper valt het paard op d5 aan.
+erna: De loper valt het paard op D vijf aan.
+
+[erna-kc95fc8ce]
+zeigt: De pion maakt de weg vrij voor de loper op c1.
+erna: De pion maakt de weg vrij voor de loper op C één.
+
+[erna-kf424c199]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d4.
+erna: Het antwoord is spiegelbeeldig: deze pion controleert D vier.
+
+[erna-kf4c4938b]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d4.
+erna: Ook dit paard houdt het centrum in het oog, vooral D vier.
+
+[erna-k78bc0efa]
+zeigt: Vanaf hier heeft het paard d4 in zijn greep.
+erna: Vanaf hier heeft het paard D vier in zijn greep.
+
+[erna-k6ddae220]
+erna: Nu staan alle vier de paarden op hun natuurlijke velden.
+
+[erna-k304f9dc4]
+zeigt: Ook deze pion maakt plaats voor een loper, die op c8.
+erna: Ook deze pion maakt plaats voor een loper, die op C acht.
+
+[erna-k3e5cb42c]
+zeigt: Wit bereidt de opmars naar b4 voor.
+erna: Wit bereidt de opmars naar B vier voor.
+
+[erna-ka586caec]
+zeigt: De toren helpt bij de opmars naar b4.
+erna: De toren helpt bij de opmars naar B vier.
+
+[erna-k1f96a999]
+zeigt: Ook deze toren helpt, hier bij de opmars naar b5.
+erna: Ook deze toren helpt, hier bij de opmars naar B vijf.
+
+[erna-k1a8b2b42]
+zeigt: Net zo houdt deze pion stukken weg van d5.
+erna: Net zo houdt deze pion stukken weg van D vijf.
+
+[erna-kb63d0e1e]
+zeigt: Het paard gaat naar e2 en laat de loper op g2 vrij zicht.
+erna: Het paard gaat naar E twee en laat de loper op G twee vrij zicht.
+
+[erna-k42cefec8]
+zeigt: Ook dit paard gaat naar e7, zodat de loper op g7 vrij zicht houdt.
+erna: Ook dit paard gaat naar E zeven, zodat de loper op G zeven vrij zicht houdt.
+
+[erna-kdf930e7a]
+zeigt: De pion opent de loper op f1, die nu c4 dekt.
+erna: De pion opent de loper op F één, die nu C vier dekt.
+
+[erna-kb6931b36]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f8.
+erna: De pion steunt D vijf en opent de weg voor de loper op F acht.
+
+[erna-k1d3be6d1]
+zeigt: De loper krijgt een plek op b2. Vandaar kijkt hij dwars over het bord.
+erna: De loper krijgt een plek op B twee. Vandaar kijkt hij dwars over het bord.
+
+[erna-k04dbc0d8]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e4.
+erna: Ook dit paard houdt het centrum in het oog, vooral E vier.
+
+[erna-k62e9a67d]
+zeigt: Wit begint rustig. De loper krijgt een plek op g2.
+erna: Wit begint rustig. De loper krijgt een plek op G twee.
+
+[erna-kb2f6c47a]
+zeigt: De pion remt de opmars naar e4 af.
+erna: De pion remt de opmars naar E vier af.
+
+[erna-k479371fa]
+zeigt: Wit begint rustig. De loper krijgt een plek op b2.
+erna: Wit begint rustig. De loper krijgt een plek op B twee.
+
+[erna-k229e6fc8]
+zeigt: De loper valt e5 van ver aan.
+erna: De loper valt E vijf van ver aan.
+
+[erna-k0b815979]
+zeigt: De pion maakt de weg vrij voor de loper op f1.
+erna: De pion maakt de weg vrij voor de loper op F één.
+
+[erna-k73287b76]
+zeigt: De loper dekt e5 en maakt plaats voor de rokade.
+erna: De loper dekt E vijf en maakt plaats voor de rokade.
+
+[erna-k520ffdaa]
+erna: Het schaak dwingt wit tot een pionzet voor de eigen koning.
+
+[erna-k864de893]
+erna: De pion stopt het schaak en valt de dame aan.
+
+[erna-k922dcef3]
+zeigt: De dame gaat terug en dekt e5.
+erna: De dame gaat terug en dekt E vijf.
+
+[erna-ka19196b1]
+zeigt: De loper neemt e5 in het vizier.
+erna: De loper neemt E vijf in het vizier.
+
+[erna-k5a2e24ee]
+zeigt: De f-pion controleert e5 en maakt plaats voor spel op de koningsvleugel.
+erna: De f-pion controleert E vijf en maakt plaats voor spel op de koningsvleugel.
+
+[erna-k7382d507]
+erna: Zwart offert een pion om snel aan te vallen.
+
+[erna-k6a656fe5]
+zeigt: Zwart valt e5 aan en wil lijnen voor de lopers openen.
+erna: Zwart valt E vijf aan en wil lijnen voor de lopers openen.
+
+[erna-k0b3c6f79]
+erna: De loper slaat terug en mikt op de witte koningsvleugel.
+
+[erna-k857b826f]
+zeigt: Zwart valt aan en wil het paard van f3 verjagen.
+erna: Zwart valt aan en wil het paard van F drie verjagen.
+
+[erna-k10fb4283]
+zeigt: Wit brengt eerst het paard uit. Het bewaakt d5 en e4.
+erna: Wit brengt eerst het paard uit. Het bewaakt D vijf en E vier.
+
+[erna-k0a209eb7]
+zeigt: De pion wint ruimte en valt het paard op c3 aan.
+erna: De pion wint ruimte en valt het paard op C drie aan.
+
+[erna-ke251c357]
+zeigt: Het paard wijkt uit. Het wil via g3 naar de koningsvleugel.
+erna: Het paard wijkt uit. Het wil via G drie naar de koningsvleugel.
+
+[erna-k9f90dbab]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f8.
+erna: De pion steunt D vier en opent de weg voor de loper op F acht.
+
+[erna-ke87f3bef]
+zeigt: Het paard maakt de weg vrij voor de loper op f1.
+erna: Het paard maakt de weg vrij voor de loper op F één.
+
+[erna-ka3009e2d]
+zeigt: De loper komt in het spel en bewaakt c4.
+erna: De loper komt in het spel en bewaakt C vier.
+
+[erna-k93eb39c4]
+zeigt: Wit wint ruimte op de damevleugel en maakt b2 vrij voor de loper.
+erna: Wit wint ruimte op de damevleugel en maakt B twee vrij voor de loper.
+
+[erna-ke8b339e0]
+zeigt: Zwart houdt in het centrum stand en valt b4 aan.
+erna: Zwart houdt in het centrum stand en valt B vier aan.
+
+[erna-k80680c75]
+zeigt: Zwart ruilt: de loper slaat b4, wit krijgt daarvoor e5.
+erna: Zwart ruilt: de loper slaat B vier, wit krijgt daarvoor E vijf.
+
+[erna-kd93e1585]
+erna: De loper slaat een pion uit het centrum. Die telt zwaarder dan een pion aan de zijkant.
+
+[erna-k188d5a8c]
+erna: Wit rukt verrassend op de koningsvleugel op. Maar dat verzwakt de eigen koning.
+
+[erna-kd5afe317]
+zeigt: Zwart houdt in het centrum stand en valt g4 aan.
+erna: Zwart houdt in het centrum stand en valt G vier aan.
+
+[erna-k38c8ffa7]
+zeigt: Ook deze pion dekt: hij geeft g4 steun.
+erna: Ook deze pion dekt: hij geeft G vier steun.
+
+[erna-k16c533be]
+zeigt: Het paard dekt d5 en houdt de weg vrij voor de f-pion.
+erna: Het paard dekt D vijf en houdt de weg vrij voor de f-pion.
+
+[erna-kfc3d76cd]
+erna: Bekijk de zetten één voor één. Bij elke zet vertel ik je waar hij goed voor is.
+
+[erna-ke456119c]
+erna: Nu zet je zelf. Ik laat het stuk en het veld zien.
+
+[erna-k003ea94c]
+erna: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[erna-k76fb3c51]
+erna: Deze keer zonder fouten of hints. De hele reeks klopt.
+
+[erna-k85d9e10c]
+erna: Gelukt met een hint. Probeer het nu zonder hulp.
+
+[erna-k1a71acaa]
+erna: Bekeken. Probeer het nu zelf.
+
+[erna-k2d206c93]
+erna: Met hulp gelukt. Dat telt als vooruitgang.
+
+[erna-k7ecd1b3b]
+erna: Zelfstandig gelukt. We herhalen na een pauze.
+
+[erna-kd731ed3a]
+erna: Met hulp gelukt. Probeer deze reeks opnieuw om hem zelfstandig te spelen — je voortgang blijft bewaard.
+
 [erna-k6bdaed44]
 zeigt: Bekijk de eerste zet: tik op › (volgende zet).
 erna: Bekijk de eerste zet. Tik op de pijl.
@@ -9895,20 +11979,17 @@ erna: De pion is erdoor.
 [erna-k072277d1]
 erna: Te veel zetten nodig.
 
-[erna-kc272448c]
-erna: Opgelost! Sterk.
+[erna-kf7617ee6]
+erna: Goed zo, schat! Meteen raak.
 
-[erna-kbea1d100]
-erna: Dat was de oplossing.
+[erna-k49f3c671]
+erna: Zie je wel, schat. Nog eens kijken en daar was het.
 
-[erna-k30f8c6da]
-erna: Met een hint
+[erna-kdc33a301]
+erna: Met een klein duwtje ging het prachtig.
 
-[erna-k7720fba8]
-erna: Met een stukaanwijzing
-
-[erna-kab7708d3]
-erna: Zelf verbeterd
+[erna-ka8e05bd5]
+erna: Geeft niks, schat. Zo had het gekund.
 
 [erna-k6404b8a1]
 erna: Toren
@@ -10580,9 +12661,6 @@ erna: Ik heb nog eens gekeken: dat was helemaal geen fout.
 [erna-k38b2038a]
 erna: Partij besproken
 
-[erna-k003ea94c]
-erna: Gelukt! Ken je de volgende zet? Speel gewoon verder.
-
 [erna-k207c4266]
 erna: Je slaat de pion.
 
@@ -11206,6 +13284,1051 @@ theo: Wit houdt de loper en de druk op F zes.
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
 theo: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper C acht komt via B zeven in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met C vijf.
 
+[theo-kc2ce7286]
+theo: Wit bezet het centrum en opent de weg voor dame en loper.
+
+[theo-k64af82e4]
+theo: Zwart houdt in het centrum stand en opent ook dame en loper.
+
+[theo-k10b08c90]
+zeigt: Het paard komt in het spel en valt meteen e5 aan.
+theo: Het paard komt in het spel en valt meteen E vijf aan.
+
+[theo-ka87154f7]
+zeigt: Het paard dekt e5 en komt meteen in het spel.
+theo: Het paard dekt E vijf en komt meteen in het spel.
+
+[theo-k70677850]
+zeigt: Ook dit paard helpt mee: het dekt e4.
+theo: Ook dit paard helpt mee: het dekt E vier.
+
+[theo-k76aced42]
+theo: Nu zijn alle vier de paarden in het spel. Daar komt de naam van de opening vandaan.
+
+[theo-k0636d9f4]
+zeigt: De loper valt het paard op c6 aan, dat e5 dekt.
+theo: De loper valt het paard op C zes aan, dat E vijf dekt.
+
+[theo-k5651b7f5]
+zeigt: Zwart doet hetzelfde en valt het paard op c3 aan, dat e4 dekt.
+theo: Zwart doet hetzelfde en valt het paard op C drie aan, dat E vier dekt.
+
+[theo-k4fe420fc]
+theo: De koning staat veilig en de toren komt dichter bij het centrum.
+
+[theo-kd0e9be13]
+theo: Ook deze koning staat nu veilig.
+
+[theo-kcbfd720c]
+zeigt: De pion steunt e4 en opent de weg voor de loper op c1.
+theo: De pion steunt E vier en opent de weg voor de loper op C één.
+
+[theo-k1879813c]
+zeigt: Deze pion steunt e5 en maakt plaats voor de loper op c8.
+theo: Deze pion steunt E vijf en maakt plaats voor de loper op C acht.
+
+[theo-k734ab359]
+zeigt: De loper pent het paard op f6 tegen de dame.
+theo: De loper pent het paard op F zes tegen de dame.
+
+[theo-k24f47b1d]
+theo: De loper slaat het paard. Na het terugslaan heeft wit een dubbelpion.
+
+[theo-kcd676ee0]
+theo: Wit slaat met de pion terug. Zo komt de b-lijn vrij voor de toren.
+
+[theo-k151f7fd9]
+zeigt: De dame gaat opzij: het paard wil via d8 naar e6 en daar de loper verjagen.
+theo: De dame gaat opzij: het paard wil via D acht naar E zes en daar de loper verjagen.
+
+[theo-keb1a0769]
+zeigt: Wit opent het centrum en valt meteen e5 aan.
+theo: Wit opent het centrum en valt meteen E vijf aan.
+
+[theo-kf7b6c60a]
+zeigt: Zwart ruilt in het centrum in plaats van e5 te blijven dekken.
+theo: Zwart ruilt in het centrum in plaats van E vijf te blijven dekken.
+
+[theo-kb6276a60]
+theo: Het paard haalt de pion terug en staat sterk in het centrum.
+
+[theo-k111afcd7]
+zeigt: Het paard neemt e4 onder vuur.
+theo: Het paard neemt E vier onder vuur.
+
+[theo-kb1f0fbee]
+theo: Wit ruilt de paarden, zodat de e-pion meteen kan oprukken.
+
+[theo-kc88e9f1d]
+theo: Zwart slaat met de b-pion terug en versterkt zo het centrum.
+
+[theo-kf6001b3b]
+zeigt: De pion wint ruimte en valt het paard op f6 aan.
+theo: De pion wint ruimte en valt het paard op F zes aan.
+
+[theo-k8b9c6731]
+zeigt: De dame pent de pion op e5 tegen de koning. Hij mag het paard niet slaan.
+theo: De dame pent de pion op E vijf tegen de koning. Hij mag het paard niet slaan.
+
+[theo-k0ead19c1]
+zeigt: De dame heft de penning op en dekt e5. Nu moet het paard weg.
+theo: De dame heft de penning op en dekt E vijf. Nu moet het paard weg.
+
+[theo-k4110373c]
+theo: Het paard wijkt uit en blijft in het centrum.
+
+[theo-k3bef0bf9]
+zeigt: De pion valt het paard op d5 aan.
+theo: De pion valt het paard op D vijf aan.
+
+[theo-k37a6ef95]
+zeigt: De loper pent de pion op c4: daarachter staat de dame.
+theo: De loper pent de pion op C vier: daarachter staat de dame.
+
+[theo-k874021db]
+zeigt: In plaats van e5 te dekken valt zwart zelf e4 aan.
+theo: In plaats van E vijf te dekken valt zwart zelf E vier aan.
+
+[theo-kbbecea17]
+zeigt: De pion op e5 is niet gedekt, dus slaat wit hem.
+theo: De pion op E vijf is niet gedekt, dus slaat wit hem.
+
+[theo-k68a08f62]
+zeigt: Eerst wordt het paard verjaagd. Meteen op e4 slaan zou een fout zijn.
+theo: Eerst wordt het paard verjaagd. Meteen op E vier slaan zou een fout zijn.
+
+[theo-k602687e0]
+theo: Het paard brengt zich in veiligheid.
+
+[theo-k0a6183ee]
+theo: Zwart haalt de pion terug.
+
+[theo-k024e2456]
+zeigt: De pion komt in het centrum en maakt plaats voor de loper op c1.
+theo: De pion komt in het centrum en maakt plaats voor de loper op C één.
+
+[theo-kca4e7187]
+zeigt: De pion geeft het paard op e4 stevige steun.
+theo: De pion geeft het paard op E vier stevige steun.
+
+[theo-kecf28708]
+zeigt: De loper valt het paard op e4 aan en maakt plaats voor de rokade.
+theo: De loper valt het paard op E vier aan en maakt plaats voor de rokade.
+
+[theo-k6d682af6]
+zeigt: Het paard neemt d4 onder vuur.
+theo: Het paard neemt D vier onder vuur.
+
+[theo-kc88be817]
+theo: De loper komt in het spel en maakt plaats voor de rokade.
+
+[theo-k8ece2352]
+zeigt: Wit valt d5 aan, de steun van het paard op e4.
+theo: Wit valt D vijf aan, de steun van het paard op E vier.
+
+[theo-k9afa62c2]
+zeigt: Het paard valt de loper aan die e4 onder druk houdt.
+theo: Het paard valt de loper aan die E vier onder druk houdt.
+
+[theo-kf94df86a]
+zeigt: Zwart dekt e5 met de pion. Dat is stevig, maar de loper op f8 staat er wat krap achter.
+theo: Zwart dekt E vijf met de pion. Dat is stevig, maar de loper op F acht staat er wat krap achter.
+
+[theo-k656ad2e8]
+zeigt: Het paard dekt e4 en komt meteen in het spel.
+theo: Het paard dekt E vier en komt meteen in het spel.
+
+[theo-k7269ba0d]
+zeigt: Ook dit paard helpt mee: het dekt e5.
+theo: Ook dit paard helpt mee: het dekt E vijf.
+
+[theo-k1dfcfd64]
+zeigt: De loper mikt op f7, het zwakste punt van zwart.
+theo: De loper mikt op F zeven, het zwakste punt van zwart.
+
+[theo-k2c4a0aaa]
+zeigt: Wit biedt een pion aan om e5 weg te lokken en de f-lijn te openen.
+theo: Wit biedt een pion aan om E vijf weg te lokken en de f-lijn te openen.
+
+[theo-kac2e1129]
+theo: Zwart neemt het aanbod aan en heeft een pion meer.
+
+[theo-k37f56913]
+zeigt: Het paard komt in het spel en voorkomt een dameschaak op h4.
+theo: Het paard komt in het spel en voorkomt een dameschaak op H vier.
+
+[theo-k4ccb11a3]
+zeigt: Zwart dekt de gewonnen pion op f4.
+theo: Zwart dekt de gewonnen pion op F vier.
+
+[theo-k70309138]
+theo: Wit valt de pionnenketen meteen aan, voordat zwart hem verstevigt.
+
+[theo-kd87a3691]
+zeigt: De pion valt het paard op f3 aan.
+theo: De pion valt het paard op F drie aan.
+
+[theo-kd5c624e2]
+zeigt: Het paard springt naar het centrum en valt g4 aan.
+theo: Het paard springt naar het centrum en valt G vier aan.
+
+[theo-kbc288fae]
+zeigt: Het paard dekt g4 en valt tegelijk e4 aan.
+theo: Het paard dekt G vier en valt tegelijk E vier aan.
+
+[theo-k941c4c31]
+zeigt: Het paard komt in het spel en valt meteen e4 aan.
+theo: Het paard komt in het spel en valt meteen E vier aan.
+
+[theo-kc94c8efc]
+zeigt: De pion valt e5 vanaf de zijkant aan.
+theo: De pion valt E vijf vanaf de zijkant aan.
+
+[theo-kd54f1a7b]
+zeigt: Zwart houdt in het centrum stand en valt e4 aan.
+theo: Zwart houdt in het centrum stand en valt E vier aan.
+
+[theo-k8e9d1547]
+zeigt: Wit slaat de pion en valt daarbij het paard op f6 aan.
+theo: Wit slaat de pion en valt daarbij het paard op F zes aan.
+
+[theo-ke5b2a1a6]
+zeigt: Zwart bereidt de opmars naar d5 voor. De loper op c8 staat er voorlopig krap achter.
+theo: Zwart bereidt de opmars naar D vijf voor. De loper op C acht staat er voorlopig krap achter.
+
+[theo-kf92aa240]
+theo: Wit zet twee pionnen naast elkaar in het centrum.
+
+[theo-k3f6f4de8]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo verliest e4 zijn dekking.
+theo: De loper pent het paard op C drie tegen de koning. Zo verliest E vier zijn dekking.
+
+[theo-k1e1f3738]
+theo: De pion rukt op, wint ruimte en maakt het zwart krap.
+
+[theo-kd7e667bf]
+zeigt: Zwart valt d4 aan, het fundament van de witte pionnenketen.
+theo: Zwart valt D vier aan, het fundament van de witte pionnenketen.
+
+[theo-kd5091d83]
+theo: Wit stelt de loper de vraag: slaan of terug?
+
+[theo-k11ab8fa9]
+zeigt: Wit slaat terug en steunt zo d4.
+theo: Wit slaat terug en steunt zo D vier.
+
+[theo-k376d5290]
+zeigt: Op f6 zou de pion het paard slaan. Daarom gaat het naar e7.
+theo: Op F zes zou de pion het paard slaan. Daarom gaat het naar E zeven.
+
+[theo-ka30e985a]
+zeigt: De dame valt g7 aan. Daar ontbreekt de zwarte loper als verdediger.
+theo: De dame valt G zeven aan. Daar ontbreekt de zwarte loper als verdediger.
+
+[theo-k5a58e723]
+zeigt: De koning brengt zich in veiligheid en dekt g7.
+theo: De koning brengt zich in veiligheid en dekt G zeven.
+
+[theo-k532155da]
+zeigt: Zwart bereidt de opmars naar d5 voor en houdt de weg vrij voor de loper op c8.
+theo: Zwart bereidt de opmars naar D vijf voor en houdt de weg vrij voor de loper op C acht.
+
+[theo-kc8422ce4]
+theo: Zwart ruilt in het centrum en lokt het paard naar voren.
+
+[theo-k5e3a777b]
+zeigt: De loper komt voor de pionnen en valt het paard op e4 aan.
+theo: De loper komt voor de pionnen en valt het paard op E vier aan.
+
+[theo-kda92c71c]
+zeigt: Het paard wijkt uit en valt zelf de loper op f5 aan.
+theo: Het paard wijkt uit en valt zelf de loper op F vijf aan.
+
+[theo-kc5f57cbc]
+theo: De loper wijkt uit en blijft op dezelfde diagonaal.
+
+[theo-kb7623d54]
+theo: Wit dreigt de loper met de volgende pionzet op te sluiten.
+
+[theo-k4c1ce2cc]
+zeigt: De pion geeft de loper een vluchtveld op h7.
+theo: De pion geeft de loper een vluchtveld op H zeven.
+
+[theo-k76dbe983]
+zeigt: Het paard komt in het spel en wil verder naar e5.
+theo: Het paard komt in het spel en wil verder naar E vijf.
+
+[theo-k142efa56]
+zeigt: Het paard komt in het spel en bewaakt e5.
+theo: Het paard komt in het spel en bewaakt E vijf.
+
+[theo-kd5d92ec4]
+zeigt: De pion wint ruimte en valt de loper op g6 aan.
+theo: De pion wint ruimte en valt de loper op G zes aan.
+
+[theo-k0ccdd731]
+zeigt: Zo krijgt de sterke loper op h7 een ruil aangeboden.
+theo: Zo krijgt de sterke loper op H zeven een ruil aangeboden.
+
+[theo-k29b58950]
+theo: Zwart gaat op de ruil in.
+
+[theo-kd3413f2b]
+theo: De dame slaat terug en komt zo in het spel.
+
+[theo-kab50e25d]
+theo: Zwart laat wit voorlopig het centrum en valt het later aan.
+
+[theo-k099d92b5]
+zeigt: De loper krijgt een plek op g7. Vandaar kijkt hij dwars over het bord.
+theo: De loper krijgt een plek op G zeven. Vandaar kijkt hij dwars over het bord.
+
+[theo-ka0820649]
+zeigt: De loper steunt d4 en maakt de weg vrij voor de dame en de lange rokade.
+theo: De loper steunt D vier en maakt de weg vrij voor de dame en de lange rokade.
+
+[theo-kd9f656d1]
+theo: De loper neemt zijn plek op de lange diagonaal in. Binnenkort kan er gerokeerd worden.
+
+[theo-kf20e1914]
+zeigt: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar h6.
+theo: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar H zes.
+
+[theo-k479e53e1]
+zeigt: Zwart bereidt de opmars naar b5 voor.
+theo: Zwart bereidt de opmars naar B vijf voor.
+
+[theo-kcafffe7a]
+zeigt: De pion steunt e4 en houdt het paard weg van g4.
+theo: De pion steunt E vier en houdt het paard weg van G vier.
+
+[theo-k31e554cf]
+zeigt: Zwart rukt op de damevleugel op en dreigt het paard van c3 te verjagen.
+theo: Zwart rukt op de damevleugel op en dreigt het paard van C drie te verjagen.
+
+[theo-k2c990fc8]
+zeigt: De loper staat op de lange diagonaal en mikt op d4.
+theo: De loper staat op de lange diagonaal en mikt op D vier.
+
+[theo-kcdf92df3]
+zeigt: De pion remt de opmars naar e5 af.
+theo: De pion remt de opmars naar E vijf af.
+
+[theo-kc94a5d18]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar c5.
+theo: Het paard komt in het spel en helpt later bij de opmars naar C vijf.
+
+[theo-k9bcaa3da]
+theo: Wit slaat de pion en lokt de dame naar buiten.
+
+[theo-k52edc22b]
+theo: Zwart haalt de pion terug. Daardoor staat de dame wel vroeg in het open veld.
+
+[theo-k59cbe6b6]
+zeigt: Het paard komt in het spel en valt de dame op d5 aan.
+theo: Het paard komt in het spel en valt de dame op D vijf aan.
+
+[theo-k7b5ff383]
+theo: De dame gaat naar de rand. Daar wordt ze niet zo snel verjaagd.
+
+[theo-k89d8289d]
+zeigt: Het paard komt in het spel en bewaakt d5.
+theo: Het paard komt in het spel en bewaakt D vijf.
+
+[theo-k3031e12b]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e5.
+theo: Ook dit paard houdt het centrum in het oog, vooral E vijf.
+
+[theo-kc42c7a86]
+theo: De loper komt naar buiten voordat de e-pion zijn weg blokkeert.
+
+[theo-kd9ae139d]
+zeigt: Het paard valt e4 aan en lokt de witte pionnen naar voren.
+theo: Het paard valt E vier aan en lokt de witte pionnen naar voren.
+
+[theo-kc26e5f7e]
+zeigt: De pion valt e5 aan.
+theo: De pion valt E vijf aan.
+
+[theo-ka535bca8]
+zeigt: De loper pent het paard op f3 tegen de dame.
+theo: De loper pent het paard op F drie tegen de dame.
+
+[theo-kc629515c]
+theo: De loper heft de penning op en maakt plaats voor de rokade.
+
+[theo-k798bf4ed]
+zeigt: De pion geeft het paard op d5 stevige steun.
+theo: De pion geeft het paard op D vijf stevige steun.
+
+[theo-k016e1742]
+zeigt: De pion wint ruimte en valt het paard op d5 aan.
+theo: De pion wint ruimte en valt het paard op D vijf aan.
+
+[theo-k0b78cbcb]
+zeigt: Het paard wijkt uit en valt c4 aan.
+theo: Het paard wijkt uit en valt C vier aan.
+
+[theo-k11ddabea]
+theo: Zwart brengt eerst een paard uit en laat het plan nog open.
+
+[theo-k6a147e50]
+zeigt: De loper krijgt een plek op b7. Vandaar kijkt hij dwars over het bord.
+theo: De loper krijgt een plek op B zeven. Vandaar kijkt hij dwars over het bord.
+
+[theo-k772bbbde]
+zeigt: De loper neemt e4 in het vizier.
+theo: De loper neemt E vier in het vizier.
+
+[theo-ke9b4861f]
+zeigt: De loper dekt e4 en maakt plaats voor de rokade.
+theo: De loper dekt E vier en maakt plaats voor de rokade.
+
+[theo-ka97cd0b2]
+zeigt: De pion maakt de weg vrij voor de loper op f8.
+theo: De pion maakt de weg vrij voor de loper op F acht.
+
+[theo-k3ab0079a]
+zeigt: De pion valt d4 vanaf de zijkant aan.
+theo: De pion valt D vier vanaf de zijkant aan.
+
+[theo-k56aa9bf1]
+zeigt: De pion geeft d4 stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+theo: De pion geeft D vier stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+
+[theo-k2c19b02b]
+theo: Wit bezet het centrum. De dame dekt deze pion meteen.
+
+[theo-kd1be392d]
+zeigt: Het paard komt in het spel en voorkomt dat wit meteen e4 speelt.
+theo: Het paard komt in het spel en voorkomt dat wit meteen E vier speelt.
+
+[theo-k5ef59b45]
+zeigt: Wit wint ruimte en krijgt d5 onder controle.
+theo: Wit wint ruimte en krijgt D vijf onder controle.
+
+[theo-kd56d023f]
+zeigt: Het paard komt in het spel en bereidt e4 voor.
+theo: Het paard komt in het spel en bereidt E vier voor.
+
+[theo-kaedf077b]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo komt de pion nog niet op e4.
+theo: De loper pent het paard op C drie tegen de koning. Zo komt de pion nog niet op E vier.
+
+[theo-k0f7d1552]
+zeigt: De dame dekt c3. Na een ruil slaat zij daar terug, zonder dubbelpion.
+theo: De dame dekt C drie. Na een ruil slaat zij daar terug, zonder dubbelpion.
+
+[theo-kdc271bcd]
+theo: De loper slaat het paard voordat hij wordt verjaagd.
+
+[theo-k7fab55b7]
+theo: De dame slaat terug. Wit heeft nu beide lopers tegen loper en paard.
+
+[theo-kf51bc221]
+zeigt: Zwart houdt in het centrum stand en valt c4 aan.
+theo: Zwart houdt in het centrum stand en valt C vier aan.
+
+[theo-kb606e401]
+theo: Zwart slaat de pion en lokt de dame naar voren.
+
+[theo-k0acbc6ea]
+theo: De dame haalt de pion terug.
+
+[theo-k258aa5bb]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g2.
+theo: Ook deze loper gaat naar de lange diagonaal, naar G twee.
+
+[theo-ka810f43f]
+zeigt: De loper valt c4 aan en stoort de opbouw van wit.
+theo: De loper valt C vier aan en stoort de opbouw van wit.
+
+[theo-ka83fbb4c]
+zeigt: De pion geeft c4 steun.
+theo: De pion geeft C vier steun.
+
+[theo-k9bdca6c1]
+theo: Het schaak lokt de witte loper naar een slechter veld.
+
+[theo-k7ad26507]
+theo: De loper gaat ertussen staan en biedt een ruil aan.
+
+[theo-k4dd9cf11]
+zeigt: De loper gaat terug. Op d2 staat de witte loper nu zijn eigen stukken in de weg.
+theo: De loper gaat terug. Op D twee staat de witte loper nu zijn eigen stukken in de weg.
+
+[theo-k34e97ed7]
+zeigt: Zwart bereidt de opmars naar d5 voor.
+theo: Zwart bereidt de opmars naar D vijf voor.
+
+[theo-k94c8965c]
+zeigt: De loper vindt een beter veld en maakt d2 vrij voor het paard.
+theo: De loper vindt een beter veld en maakt D twee vrij voor het paard.
+
+[theo-kde565ede]
+zeigt: De loper krijgt een plek op g2. Vandaar kijkt hij dwars over het bord.
+theo: De loper krijgt een plek op G twee. Vandaar kijkt hij dwars over het bord.
+
+[theo-k7813d810]
+zeigt: De loper neemt d5 in het vizier.
+theo: De loper neemt D vijf in het vizier.
+
+[theo-k1a161315]
+theo: Zwart slaat de pion en opent daarbij de diagonaal voor de witte loper.
+
+[theo-k4d091bf9]
+zeigt: De dame valt c4 aan en wil de pion terughalen.
+theo: De dame valt C vier aan en wil de pion terughalen.
+
+[theo-kbf15228d]
+zeigt: De pion wint ruimte en valt de dame op c4 aan.
+theo: De pion wint ruimte en valt de dame op C vier aan.
+
+[theo-k781f1356]
+theo: De dame wijkt uit en blijft op de c-lijn.
+
+[theo-k945156e7]
+theo: De loper gaat op de lange diagonaal tegenover de witte loper staan.
+
+[theo-k488e701e]
+theo: Wit bouwt een breed pionnencentrum.
+
+[theo-k834185c9]
+zeigt: Het paard dekt d4 en komt meteen in het spel.
+theo: Het paard dekt D vier en komt meteen in het spel.
+
+[theo-k7f170160]
+zeigt: Zwart houdt in het centrum stand en valt d4 aan.
+theo: Zwart houdt in het centrum stand en valt D vier aan.
+
+[theo-k1852e37d]
+zeigt: Het paard verhoogt de druk op d4.
+theo: Het paard verhoogt de druk op D vier.
+
+[theo-k9aa4bd38]
+zeigt: De pion wint ruimte en valt het paard op c6 aan.
+theo: De pion wint ruimte en valt het paard op C zes aan.
+
+[theo-kf9c7f092]
+theo: Het paard wijkt uit naar de koningsvleugel. Daar wil zwart aanvallen.
+
+[theo-k7327dc61]
+theo: Wit ruilt en lokt het paard naar het centrum.
+
+[theo-k1838061a]
+theo: Het paard ruilt zich af in plaats van terug te gaan.
+
+[theo-k77b11038]
+zeigt: Op e2 dekt het paard d4. Komt er een loper op g4, dan verjaagt de f-pion hem.
+theo: Op E twee dekt het paard D vier. Komt er een loper op G vier, dan verjaagt de f-pion hem.
+
+[theo-k0136475a]
+zeigt: De loper geeft d4 nog meer steun.
+theo: De loper geeft D vier nog meer steun.
+
+[theo-kad18ee02]
+theo: De pion schuift voorbij en maakt het zwart krap.
+
+[theo-k83afe02d]
+zeigt: De pion valt d5 vanaf de zijkant aan.
+theo: De pion valt D vijf vanaf de zijkant aan.
+
+[theo-kfe579bca]
+zeigt: Het paard dekt d5 en komt meteen in het spel.
+theo: Het paard dekt D vijf en komt meteen in het spel.
+
+[theo-k917adc49]
+theo: Zwart ruilt en opent de e-lijn.
+
+[theo-k38ab33a7]
+theo: De pion slaat terug en houdt het ruimtevoordeel vast.
+
+[theo-kadf69b70]
+zeigt: Het paard komt in het spel en bereidt e5 voor.
+theo: Het paard komt in het spel en bereidt E vijf voor.
+
+[theo-k9d366e13]
+zeigt: De toren gaat naar de e-lijn en valt e4 aan.
+theo: De toren gaat naar de e-lijn en valt E vier aan.
+
+[theo-k6e53c9e9]
+theo: Zwart offert een pion om lijnen op de damevleugel te openen.
+
+[theo-k4fcec619]
+theo: Wit neemt het aanbod aan en heeft een pion meer.
+
+[theo-k5013758d]
+theo: Zwart biedt meteen de volgende ruil aan om de a-lijn te openen.
+
+[theo-k4bfa03eb]
+theo: Wit slaat ook de tweede pion.
+
+[theo-ka8e5d3f8]
+theo: De loper haalt één pion terug en staat op een lange diagonaal.
+
+[theo-k6d9de058]
+theo: De pion bezet het centrum, ook al worden nu de lopers geruild.
+
+[theo-k3c151346]
+theo: Na de ruil moet de witte koning terugslaan en kan hij niet meer rokeren.
+
+[theo-k6407a549]
+zeigt: De koning slaat terug en gaat later via g2 naar een veilige plek.
+theo: De koning slaat terug en gaat later via G twee naar een veilige plek.
+
+[theo-k6393caa8]
+zeigt: Zwart houdt in het centrum stand en voorkomt dat wit ook nog e4 speelt.
+theo: Zwart houdt in het centrum stand en voorkomt dat wit ook nog E vier speelt.
+
+[theo-k3516de48]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f1.
+theo: De pion steunt D vier en opent de weg voor de loper op F één.
+
+[theo-k1dc85a2c]
+zeigt: Deze pion steunt d5 en maakt plaats voor de loper op f8.
+theo: Deze pion steunt D vijf en maakt plaats voor de loper op F acht.
+
+[theo-kfd9d2246]
+zeigt: Dit paard ondersteunt de opmars naar e4.
+theo: Dit paard ondersteunt de opmars naar E vier.
+
+[theo-k67d36eec]
+zeigt: Zo krijgt de sterke loper op f4 een ruil aangeboden.
+theo: Zo krijgt de sterke loper op F vier een ruil aangeboden.
+
+[theo-k28c2c83a]
+theo: De loper wijkt uit. Slaat zwart hem, dan gaat voor wit de h-lijn open.
+
+[theo-kc01afc3f]
+zeigt: De loper mikt op h7, vlak naast de zwarte koning.
+theo: De loper mikt op H zeven, vlak naast de zwarte koning.
+
+[theo-kfa38de14]
+zeigt: De loper valt het paard op f6 aan, nog voordat zwart zich opstelt.
+theo: De loper valt het paard op F zes aan, nog voordat zwart zich opstelt.
+
+[theo-k5ed2ad9b]
+zeigt: Het paard wijkt uit en valt zelf de loper op g5 aan.
+theo: Het paard wijkt uit en valt zelf de loper op G vijf aan.
+
+[theo-kd06d4baa]
+theo: De loper wijkt uit en blijft actief.
+
+[theo-k2969a9d3]
+zeigt: De pion valt het paard op e4 aan.
+theo: De pion valt het paard op E vier aan.
+
+[theo-kb607d37d]
+theo: Het schaak geeft zwart tijd voor het paard.
+
+[theo-k33ac022e]
+zeigt: De pion gaat ertussen staan en steunt d4.
+theo: De pion gaat ertussen staan en steunt D vier.
+
+[theo-k05a9c6ea]
+zeigt: De pion steunt d5 en houdt de weg vrij voor de loper op c8.
+theo: De pion steunt D vijf en houdt de weg vrij voor de loper op C acht.
+
+[theo-k964fd840]
+zeigt: Het paard verhoogt de druk op d5.
+theo: Het paard verhoogt de druk op D vijf.
+
+[theo-k00d7da53]
+zeigt: Zwart slaat de pion en wil hem met b5 vasthouden.
+theo: Zwart slaat de pion en wil hem met B vijf vasthouden.
+
+[theo-k7786c621]
+zeigt: De pion voorkomt dat zwart met b5 de pion op c4 dekt.
+theo: De pion voorkomt dat zwart met B vijf de pion op C vier dekt.
+
+[theo-k6100ba38]
+zeigt: Wit opent voor de loper de weg naar de pion op c4.
+theo: Wit opent voor de loper de weg naar de pion op C vier.
+
+[theo-kdf248757]
+theo: De loper haalt de pion terug.
+
+[theo-k9099b07c]
+theo: Zwart slaat de pion en laat wit daarvoor het centrum.
+
+[theo-ke15fe091]
+theo: In plaats van te dekken biedt zwart zelf een pion aan.
+
+[theo-k58620f0d]
+theo: De pion rukt ver op en stoort wit bij de ontwikkeling.
+
+[theo-keb4e4b4e]
+zeigt: Het paard komt in het spel en valt meteen d4 aan.
+theo: Het paard komt in het spel en valt meteen D vier aan.
+
+[theo-kcf09189e]
+zeigt: Het paard dekt d4 en valt tegelijk e5 aan.
+theo: Het paard dekt D vier en valt tegelijk E vijf aan.
+
+[theo-k75e2ee5b]
+zeigt: De loper komt in het spel en valt c4 aan.
+theo: De loper komt in het spel en valt C vier aan.
+
+[theo-k7631d333]
+zeigt: Het paard komt in het spel en bewaakt e4.
+theo: Het paard komt in het spel en bewaakt E vier.
+
+[theo-kba283703]
+zeigt: De f-pion controleert e4 en maakt plaats voor spel op de koningsvleugel.
+theo: De f-pion controleert E vier en maakt plaats voor spel op de koningsvleugel.
+
+[theo-k237dd6a2]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g7.
+theo: Ook deze loper gaat naar de lange diagonaal, naar G zeven.
+
+[theo-k65205514]
+theo: Ook deze loper staat nu op een lange diagonaal en kijkt naar het centrum.
+
+[theo-k2cb1da12]
+zeigt: Zwart bereidt de opmars naar e5 voor.
+theo: Zwart bereidt de opmars naar E vijf voor.
+
+[theo-k389e5f99]
+zeigt: Vanaf hier heeft het paard d5 in zijn greep.
+theo: Vanaf hier heeft het paard D vijf in zijn greep.
+
+[theo-k0258a9f0]
+zeigt: De dame helpt bij de opmars naar e5 en kan naar de koningsvleugel.
+theo: De dame helpt bij de opmars naar E vijf en kan naar de koningsvleugel.
+
+[theo-kf02f5126]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar e5.
+theo: Het paard komt in het spel en helpt later bij de opmars naar E vijf.
+
+[theo-k6febecf4]
+theo: Ook hier maakt de loper plaats voor de rokade.
+
+[theo-kd063fde9]
+zeigt: De pion bewaakt d5 en maakt voor de dame de weg naar c7 vrij.
+theo: De pion bewaakt D vijf en maakt voor de dame de weg naar C zeven vrij.
+
+[theo-k413dd8e7]
+zeigt: De pion valt het paard op c6 aan.
+theo: De pion valt het paard op C zes aan.
+
+[theo-k49baff62]
+zeigt: Het paard verhoogt de druk op e4.
+theo: Het paard verhoogt de druk op E vier.
+
+[theo-kadf000c3]
+zeigt: Het paard wijkt uit. Binnenkort valt zwart met c5 de witte pionnenketen aan.
+theo: Het paard wijkt uit. Binnenkort valt zwart met C vijf de witte pionnenketen aan.
+
+[theo-ke3c72792]
+theo: Zwart sluit het centrum en verzekert zich daar van ruimte.
+
+[theo-k49b438e5]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f1.
+theo: De pion steunt D vijf en opent de weg voor de loper op F één.
+
+[theo-k995a8aab]
+theo: Zwart offert een pion voor snelle dreigingen. Bij nauwkeurig spel staat wit beter.
+
+[theo-kd8514c44]
+zeigt: De dame valt e5 nog een keer aan.
+theo: De dame valt E vijf nog een keer aan.
+
+[theo-kdb734220]
+zeigt: De dame dekt e5 vanuit het centrum.
+theo: De dame dekt E vijf vanuit het centrum.
+
+[theo-k5f7a2f37]
+theo: Zwart geeft de pion definitief op en opent lijnen voor zijn stukken.
+
+[theo-k09dc32b9]
+zeigt: Het paard slaat terug en valt de dame op d5 aan.
+theo: Het paard slaat terug en valt de dame op D vijf aan.
+
+[theo-k7c9a3c48]
+theo: Wit brengt eerst het paard uit en houdt de pionnen nog achter de hand.
+
+[theo-k998524ad]
+theo: Zwart wacht ook af en brengt het paard uit.
+
+[theo-k55948169]
+zeigt: Wit bereidt de opmars naar e4 voor.
+theo: Wit bereidt de opmars naar E vier voor.
+
+[theo-k8aaa040f]
+theo: Wit bezet nu het centrum, met de koning al in veiligheid.
+
+[theo-ke5d1bb96]
+theo: Zwart houdt in het centrum net zo stand.
+
+[theo-k35e90c8b]
+theo: Zwart neemt ruimte in het centrum.
+
+[theo-k13a55fb0]
+zeigt: De pion geeft d5 steun.
+theo: De pion geeft D vijf steun.
+
+[theo-k0361f748]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar b2.
+theo: Ook deze loper gaat naar de lange diagonaal, naar B twee.
+
+[theo-k16325ff9]
+theo: Zwart wint ruimte op de damevleugel.
+
+[theo-k87d5e6e0]
+zeigt: Het paard komt in het spel en bewaakt d4.
+theo: Het paard komt in het spel en bewaakt D vier.
+
+[theo-kd5f9cf0b]
+zeigt: De pion houdt de stukken van de tegenstander weg van d4.
+theo: De pion houdt de stukken van de tegenstander weg van D vier.
+
+[theo-kf5479a90]
+theo: Zwart zet twee pionnen naast elkaar in het centrum.
+
+[theo-kb428e7e1]
+zeigt: Wit slaat terug in het centrum en valt d5 aan.
+theo: Wit slaat terug in het centrum en valt D vijf aan.
+
+[theo-k46701cd1]
+zeigt: De pion controleert d4 zonder meteen het centrum te bezetten.
+theo: De pion controleert D vier zonder meteen het centrum te bezetten.
+
+[theo-kc2e90f4e]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d5.
+theo: Het antwoord is spiegelbeeldig: deze pion controleert D vijf.
+
+[theo-k9ac4aaac]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d5.
+theo: Ook dit paard houdt het centrum in het oog, vooral D vijf.
+
+[theo-kf02a1583]
+theo: Wit opent het centrum zodra de koning veilig staat.
+
+[theo-k7cd8c619]
+theo: Zwart ruilt de c-pion voor een centrumpion.
+
+[theo-k46ebcf9b]
+theo: Wit neemt ruimte in het centrum.
+
+[theo-k9199d494]
+zeigt: De pion controleert d5 zonder meteen het centrum te bezetten.
+theo: De pion controleert D vijf zonder meteen het centrum te bezetten.
+
+[theo-k9fdd7fe9]
+zeigt: Het paard gaat naar e2, zodat de f-pion beweeglijk blijft.
+theo: Het paard gaat naar E twee, zodat de f-pion beweeglijk blijft.
+
+[theo-k1bf8800d]
+zeigt: Het paard komt in het spel en bereidt d5 voor.
+theo: Het paard komt in het spel en bereidt D vijf voor.
+
+[theo-kc7e68ec9]
+theo: Wit ruilt de c-pion voor een centrumpion.
+
+[theo-k28f3e71d]
+zeigt: De loper valt het paard op d5 aan.
+theo: De loper valt het paard op D vijf aan.
+
+[theo-kc998b00c]
+zeigt: De pion maakt de weg vrij voor de loper op c1.
+theo: De pion maakt de weg vrij voor de loper op C één.
+
+[theo-ka4eb1eab]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d4.
+theo: Het antwoord is spiegelbeeldig: deze pion controleert D vier.
+
+[theo-kbcc71ec9]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d4.
+theo: Ook dit paard houdt het centrum in het oog, vooral D vier.
+
+[theo-k6bc7b600]
+zeigt: Vanaf hier heeft het paard d4 in zijn greep.
+theo: Vanaf hier heeft het paard D vier in zijn greep.
+
+[theo-kb6462182]
+theo: Nu staan alle vier de paarden op hun natuurlijke velden.
+
+[theo-kc51b9e9a]
+zeigt: Ook deze pion maakt plaats voor een loper, die op c8.
+theo: Ook deze pion maakt plaats voor een loper, die op C acht.
+
+[theo-k1c2d4f6a]
+zeigt: Wit bereidt de opmars naar b4 voor.
+theo: Wit bereidt de opmars naar B vier voor.
+
+[theo-k602b8c5a]
+zeigt: De toren helpt bij de opmars naar b4.
+theo: De toren helpt bij de opmars naar B vier.
+
+[theo-k655e0103]
+zeigt: Ook deze toren helpt, hier bij de opmars naar b5.
+theo: Ook deze toren helpt, hier bij de opmars naar B vijf.
+
+[theo-k2fc41fdc]
+zeigt: Net zo houdt deze pion stukken weg van d5.
+theo: Net zo houdt deze pion stukken weg van D vijf.
+
+[theo-k591b4610]
+zeigt: Het paard gaat naar e2 en laat de loper op g2 vrij zicht.
+theo: Het paard gaat naar E twee en laat de loper op G twee vrij zicht.
+
+[theo-k9d78a452]
+zeigt: Ook dit paard gaat naar e7, zodat de loper op g7 vrij zicht houdt.
+theo: Ook dit paard gaat naar E zeven, zodat de loper op G zeven vrij zicht houdt.
+
+[theo-k96179980]
+zeigt: De pion opent de loper op f1, die nu c4 dekt.
+theo: De pion opent de loper op F één, die nu C vier dekt.
+
+[theo-k47c57ee0]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f8.
+theo: De pion steunt D vijf en opent de weg voor de loper op F acht.
+
+[theo-k8987b357]
+zeigt: De loper krijgt een plek op b2. Vandaar kijkt hij dwars over het bord.
+theo: De loper krijgt een plek op B twee. Vandaar kijkt hij dwars over het bord.
+
+[theo-k4e2fd1ce]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e4.
+theo: Ook dit paard houdt het centrum in het oog, vooral E vier.
+
+[theo-kb36fef8f]
+zeigt: Wit begint rustig. De loper krijgt een plek op g2.
+theo: Wit begint rustig. De loper krijgt een plek op G twee.
+
+[theo-k7128725c]
+zeigt: De pion remt de opmars naar e4 af.
+theo: De pion remt de opmars naar E vier af.
+
+[theo-k582e7104]
+zeigt: Wit begint rustig. De loper krijgt een plek op b2.
+theo: Wit begint rustig. De loper krijgt een plek op B twee.
+
+[theo-k01fa1c22]
+zeigt: De loper valt e5 van ver aan.
+theo: De loper valt E vijf van ver aan.
+
+[theo-kab6b8ab7]
+zeigt: De pion maakt de weg vrij voor de loper op f1.
+theo: De pion maakt de weg vrij voor de loper op F één.
+
+[theo-k0cac9fa0]
+zeigt: De loper dekt e5 en maakt plaats voor de rokade.
+theo: De loper dekt E vijf en maakt plaats voor de rokade.
+
+[theo-ka3d78c20]
+theo: Het schaak dwingt wit tot een pionzet voor de eigen koning.
+
+[theo-kcb6bdfcd]
+theo: De pion stopt het schaak en valt de dame aan.
+
+[theo-kc3ba20f5]
+zeigt: De dame gaat terug en dekt e5.
+theo: De dame gaat terug en dekt E vijf.
+
+[theo-kb5fe8833]
+zeigt: De loper neemt e5 in het vizier.
+theo: De loper neemt E vijf in het vizier.
+
+[theo-kdb47652c]
+zeigt: De f-pion controleert e5 en maakt plaats voor spel op de koningsvleugel.
+theo: De f-pion controleert E vijf en maakt plaats voor spel op de koningsvleugel.
+
+[theo-kd8fe2675]
+theo: Zwart offert een pion om snel aan te vallen.
+
+[theo-ke685969b]
+zeigt: Zwart valt e5 aan en wil lijnen voor de lopers openen.
+theo: Zwart valt E vijf aan en wil lijnen voor de lopers openen.
+
+[theo-k41285753]
+theo: De loper slaat terug en mikt op de witte koningsvleugel.
+
+[theo-kef583909]
+zeigt: Zwart valt aan en wil het paard van f3 verjagen.
+theo: Zwart valt aan en wil het paard van F drie verjagen.
+
+[theo-k88e55ec9]
+zeigt: Wit brengt eerst het paard uit. Het bewaakt d5 en e4.
+theo: Wit brengt eerst het paard uit. Het bewaakt D vijf en E vier.
+
+[theo-k60c8ce35]
+zeigt: De pion wint ruimte en valt het paard op c3 aan.
+theo: De pion wint ruimte en valt het paard op C drie aan.
+
+[theo-k95cc5b9d]
+zeigt: Het paard wijkt uit. Het wil via g3 naar de koningsvleugel.
+theo: Het paard wijkt uit. Het wil via G drie naar de koningsvleugel.
+
+[theo-k972d3edd]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f8.
+theo: De pion steunt D vier en opent de weg voor de loper op F acht.
+
+[theo-kfe6809e9]
+zeigt: Het paard maakt de weg vrij voor de loper op f1.
+theo: Het paard maakt de weg vrij voor de loper op F één.
+
+[theo-k186b9e1f]
+zeigt: De loper komt in het spel en bewaakt c4.
+theo: De loper komt in het spel en bewaakt C vier.
+
+[theo-ka168f3b6]
+zeigt: Wit wint ruimte op de damevleugel en maakt b2 vrij voor de loper.
+theo: Wit wint ruimte op de damevleugel en maakt B twee vrij voor de loper.
+
+[theo-k9ab31a3e]
+zeigt: Zwart houdt in het centrum stand en valt b4 aan.
+theo: Zwart houdt in het centrum stand en valt B vier aan.
+
+[theo-k634897db]
+zeigt: Zwart ruilt: de loper slaat b4, wit krijgt daarvoor e5.
+theo: Zwart ruilt: de loper slaat B vier, wit krijgt daarvoor E vijf.
+
+[theo-kdec54e63]
+theo: De loper slaat een pion uit het centrum. Die telt zwaarder dan een pion aan de zijkant.
+
+[theo-kdd792322]
+theo: Wit rukt verrassend op de koningsvleugel op. Maar dat verzwakt de eigen koning.
+
+[theo-k29d74d05]
+zeigt: Zwart houdt in het centrum stand en valt g4 aan.
+theo: Zwart houdt in het centrum stand en valt G vier aan.
+
+[theo-kb7e260f1]
+zeigt: Ook deze pion dekt: hij geeft g4 steun.
+theo: Ook deze pion dekt: hij geeft G vier steun.
+
+[theo-k921d234c]
+zeigt: Het paard dekt d5 en houdt de weg vrij voor de f-pion.
+theo: Het paard dekt D vijf en houdt de weg vrij voor de f-pion.
+
+[theo-k022a8dcb]
+theo: Bekijk de zetten één voor één. Bij elke zet vertel ik je waar hij goed voor is.
+
+[theo-k1fc2e37e]
+theo: Nu zet je zelf. Ik laat het stuk en het veld zien.
+
+[theo-k17c29f2a]
+theo: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[theo-k8644939f]
+theo: Deze keer zonder fouten of hints. De hele reeks klopt.
+
+[theo-k2611e5b2]
+theo: Gelukt met een hint. Probeer het nu zonder hulp.
+
+[theo-k7fff3c44]
+theo: Bekeken. Probeer het nu zelf.
+
+[theo-k8b81d095]
+theo: Met hulp gelukt. Dat telt als vooruitgang.
+
+[theo-k6f3e1bd5]
+theo: Zelfstandig gelukt. We herhalen na een pauze.
+
+[theo-ke966c488]
+theo: Met hulp gelukt. Probeer deze reeks opnieuw om hem zelfstandig te spelen — je voortgang blijft bewaard.
+
 [theo-kf5dad896]
 zeigt: Bekijk de eerste zet: tik op › (volgende zet).
 theo: Bekijk de eerste zet. Tik op de pijl.
@@ -11350,20 +14473,17 @@ theo: De pion is erdoor.
 [theo-ka15ef84b]
 theo: Te veel zetten nodig.
 
-[theo-k0dc3c61e]
-theo: Opgelost! Sterk.
+[theo-k6b6f47b1]
+theo: Netjes gerekend. Precies zo.
 
-[theo-kb347641a]
-theo: Dat was de oplossing.
+[theo-ke8b28948]
+theo: De fout zelf hersteld. Dat telt.
 
-[theo-k0823401c]
-theo: Met een hint
+[theo-kb7a4b9e6]
+theo: Opgelost, met een hint. Zoek de volgende keer eerst zelf.
 
-[theo-kf991a866]
-theo: Met een stukaanwijzing
-
-[theo-k0bfc0a7d]
-theo: Zelf verbeterd
+[theo-k0d105716]
+theo: Zo gaat het. Het draait om de eerste zet.
 
 [theo-k2891971b]
 theo: Toren
@@ -12035,9 +15155,6 @@ theo: Ik heb nog eens gekeken: dat was helemaal geen fout.
 [theo-k31686534]
 theo: Partij besproken
 
-[theo-k17c29f2a]
-theo: Gelukt! Ken je de volgende zet? Speel gewoon verder.
-
 [theo-k2c1c6bd0]
 theo: Je slaat de pion.
 
@@ -12661,6 +15778,1051 @@ fridolin: Wit houdt de loper en de druk op F zes.
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
 fridolin: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper C acht komt via B zeven in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met C vijf.
 
+[fridolin-k977d32a7]
+fridolin: Wit bezet het centrum en opent de weg voor dame en loper.
+
+[fridolin-kdc6cdeab]
+fridolin: Zwart houdt in het centrum stand en opent ook dame en loper.
+
+[fridolin-kf6af85f9]
+zeigt: Het paard komt in het spel en valt meteen e5 aan.
+fridolin: Het paard komt in het spel en valt meteen E vijf aan.
+
+[fridolin-kb0a1cb96]
+zeigt: Het paard dekt e5 en komt meteen in het spel.
+fridolin: Het paard dekt E vijf en komt meteen in het spel.
+
+[fridolin-kf97da425]
+zeigt: Ook dit paard helpt mee: het dekt e4.
+fridolin: Ook dit paard helpt mee: het dekt E vier.
+
+[fridolin-kdc448643]
+fridolin: Nu zijn alle vier de paarden in het spel. Daar komt de naam van de opening vandaan.
+
+[fridolin-kd6719bf9]
+zeigt: De loper valt het paard op c6 aan, dat e5 dekt.
+fridolin: De loper valt het paard op C zes aan, dat E vijf dekt.
+
+[fridolin-kd472f51e]
+zeigt: Zwart doet hetzelfde en valt het paard op c3 aan, dat e4 dekt.
+fridolin: Zwart doet hetzelfde en valt het paard op C drie aan, dat E vier dekt.
+
+[fridolin-k52c16183]
+fridolin: De koning staat veilig en de toren komt dichter bij het centrum.
+
+[fridolin-k21ab349c]
+fridolin: Ook deze koning staat nu veilig.
+
+[fridolin-kf1b0594b]
+zeigt: De pion steunt e4 en opent de weg voor de loper op c1.
+fridolin: De pion steunt E vier en opent de weg voor de loper op C één.
+
+[fridolin-k6c54d3ef]
+zeigt: Deze pion steunt e5 en maakt plaats voor de loper op c8.
+fridolin: Deze pion steunt E vijf en maakt plaats voor de loper op C acht.
+
+[fridolin-kd4f59d62]
+zeigt: De loper pent het paard op f6 tegen de dame.
+fridolin: De loper pent het paard op F zes tegen de dame.
+
+[fridolin-k5d28bfe4]
+fridolin: De loper slaat het paard. Na het terugslaan heeft wit een dubbelpion.
+
+[fridolin-k008e9aef]
+fridolin: Wit slaat met de pion terug. Zo komt de b-lijn vrij voor de toren.
+
+[fridolin-k4413cdb0]
+zeigt: De dame gaat opzij: het paard wil via d8 naar e6 en daar de loper verjagen.
+fridolin: De dame gaat opzij: het paard wil via D acht naar E zes en daar de loper verjagen.
+
+[fridolin-k8f532f4a]
+zeigt: Wit opent het centrum en valt meteen e5 aan.
+fridolin: Wit opent het centrum en valt meteen E vijf aan.
+
+[fridolin-kefb1cd1d]
+zeigt: Zwart ruilt in het centrum in plaats van e5 te blijven dekken.
+fridolin: Zwart ruilt in het centrum in plaats van E vijf te blijven dekken.
+
+[fridolin-ka6e537eb]
+fridolin: Het paard haalt de pion terug en staat sterk in het centrum.
+
+[fridolin-kaa1366cc]
+zeigt: Het paard neemt e4 onder vuur.
+fridolin: Het paard neemt E vier onder vuur.
+
+[fridolin-k983ba931]
+fridolin: Wit ruilt de paarden, zodat de e-pion meteen kan oprukken.
+
+[fridolin-k9da7a602]
+fridolin: Zwart slaat met de b-pion terug en versterkt zo het centrum.
+
+[fridolin-ke287dde8]
+zeigt: De pion wint ruimte en valt het paard op f6 aan.
+fridolin: De pion wint ruimte en valt het paard op F zes aan.
+
+[fridolin-k7c4e8820]
+zeigt: De dame pent de pion op e5 tegen de koning. Hij mag het paard niet slaan.
+fridolin: De dame pent de pion op E vijf tegen de koning. Hij mag het paard niet slaan.
+
+[fridolin-k6c179678]
+zeigt: De dame heft de penning op en dekt e5. Nu moet het paard weg.
+fridolin: De dame heft de penning op en dekt E vijf. Nu moet het paard weg.
+
+[fridolin-kbda06f1d]
+fridolin: Het paard wijkt uit en blijft in het centrum.
+
+[fridolin-k3b29df58]
+zeigt: De pion valt het paard op d5 aan.
+fridolin: De pion valt het paard op D vijf aan.
+
+[fridolin-k2a005dfa]
+zeigt: De loper pent de pion op c4: daarachter staat de dame.
+fridolin: De loper pent de pion op C vier: daarachter staat de dame.
+
+[fridolin-ka79eca0c]
+zeigt: In plaats van e5 te dekken valt zwart zelf e4 aan.
+fridolin: In plaats van E vijf te dekken valt zwart zelf E vier aan.
+
+[fridolin-k9013a6e0]
+zeigt: De pion op e5 is niet gedekt, dus slaat wit hem.
+fridolin: De pion op E vijf is niet gedekt, dus slaat wit hem.
+
+[fridolin-k88389fab]
+zeigt: Eerst wordt het paard verjaagd. Meteen op e4 slaan zou een fout zijn.
+fridolin: Eerst wordt het paard verjaagd. Meteen op E vier slaan zou een fout zijn.
+
+[fridolin-kbe616ff7]
+fridolin: Het paard brengt zich in veiligheid.
+
+[fridolin-k5fe389e9]
+fridolin: Zwart haalt de pion terug.
+
+[fridolin-kaf8cd631]
+zeigt: De pion komt in het centrum en maakt plaats voor de loper op c1.
+fridolin: De pion komt in het centrum en maakt plaats voor de loper op C één.
+
+[fridolin-kd52890c0]
+zeigt: De pion geeft het paard op e4 stevige steun.
+fridolin: De pion geeft het paard op E vier stevige steun.
+
+[fridolin-kd5b46d71]
+zeigt: De loper valt het paard op e4 aan en maakt plaats voor de rokade.
+fridolin: De loper valt het paard op E vier aan en maakt plaats voor de rokade.
+
+[fridolin-kda054f2d]
+zeigt: Het paard neemt d4 onder vuur.
+fridolin: Het paard neemt D vier onder vuur.
+
+[fridolin-kaaec0dbe]
+fridolin: De loper komt in het spel en maakt plaats voor de rokade.
+
+[fridolin-k8e8d3dbd]
+zeigt: Wit valt d5 aan, de steun van het paard op e4.
+fridolin: Wit valt D vijf aan, de steun van het paard op E vier.
+
+[fridolin-k84197865]
+zeigt: Het paard valt de loper aan die e4 onder druk houdt.
+fridolin: Het paard valt de loper aan die E vier onder druk houdt.
+
+[fridolin-k7b07fae3]
+zeigt: Zwart dekt e5 met de pion. Dat is stevig, maar de loper op f8 staat er wat krap achter.
+fridolin: Zwart dekt E vijf met de pion. Dat is stevig, maar de loper op F acht staat er wat krap achter.
+
+[fridolin-kd1039955]
+zeigt: Het paard dekt e4 en komt meteen in het spel.
+fridolin: Het paard dekt E vier en komt meteen in het spel.
+
+[fridolin-k977acb48]
+zeigt: Ook dit paard helpt mee: het dekt e5.
+fridolin: Ook dit paard helpt mee: het dekt E vijf.
+
+[fridolin-k666b3a57]
+zeigt: De loper mikt op f7, het zwakste punt van zwart.
+fridolin: De loper mikt op F zeven, het zwakste punt van zwart.
+
+[fridolin-k4fc4c7f5]
+zeigt: Wit biedt een pion aan om e5 weg te lokken en de f-lijn te openen.
+fridolin: Wit biedt een pion aan om E vijf weg te lokken en de f-lijn te openen.
+
+[fridolin-k1a34b10a]
+fridolin: Zwart neemt het aanbod aan en heeft een pion meer.
+
+[fridolin-k7bd426bc]
+zeigt: Het paard komt in het spel en voorkomt een dameschaak op h4.
+fridolin: Het paard komt in het spel en voorkomt een dameschaak op H vier.
+
+[fridolin-k5674dfbc]
+zeigt: Zwart dekt de gewonnen pion op f4.
+fridolin: Zwart dekt de gewonnen pion op F vier.
+
+[fridolin-k720c0203]
+fridolin: Wit valt de pionnenketen meteen aan, voordat zwart hem verstevigt.
+
+[fridolin-k9d337c1c]
+zeigt: De pion valt het paard op f3 aan.
+fridolin: De pion valt het paard op F drie aan.
+
+[fridolin-k9ac24b7d]
+zeigt: Het paard springt naar het centrum en valt g4 aan.
+fridolin: Het paard springt naar het centrum en valt G vier aan.
+
+[fridolin-k91774a09]
+zeigt: Het paard dekt g4 en valt tegelijk e4 aan.
+fridolin: Het paard dekt G vier en valt tegelijk E vier aan.
+
+[fridolin-k534e0d58]
+zeigt: Het paard komt in het spel en valt meteen e4 aan.
+fridolin: Het paard komt in het spel en valt meteen E vier aan.
+
+[fridolin-k17da85b1]
+zeigt: De pion valt e5 vanaf de zijkant aan.
+fridolin: De pion valt E vijf vanaf de zijkant aan.
+
+[fridolin-kc8615aa8]
+zeigt: Zwart houdt in het centrum stand en valt e4 aan.
+fridolin: Zwart houdt in het centrum stand en valt E vier aan.
+
+[fridolin-kba30fd3c]
+zeigt: Wit slaat de pion en valt daarbij het paard op f6 aan.
+fridolin: Wit slaat de pion en valt daarbij het paard op F zes aan.
+
+[fridolin-k68780a85]
+zeigt: Zwart bereidt de opmars naar d5 voor. De loper op c8 staat er voorlopig krap achter.
+fridolin: Zwart bereidt de opmars naar D vijf voor. De loper op C acht staat er voorlopig krap achter.
+
+[fridolin-kc5dc6955]
+fridolin: Wit zet twee pionnen naast elkaar in het centrum.
+
+[fridolin-k6a9629ad]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo verliest e4 zijn dekking.
+fridolin: De loper pent het paard op C drie tegen de koning. Zo verliest E vier zijn dekking.
+
+[fridolin-ke99b4bfd]
+fridolin: De pion rukt op, wint ruimte en maakt het zwart krap.
+
+[fridolin-kf645b94a]
+zeigt: Zwart valt d4 aan, het fundament van de witte pionnenketen.
+fridolin: Zwart valt D vier aan, het fundament van de witte pionnenketen.
+
+[fridolin-k21ceb958]
+fridolin: Wit stelt de loper de vraag: slaan of terug?
+
+[fridolin-ke86de972]
+zeigt: Wit slaat terug en steunt zo d4.
+fridolin: Wit slaat terug en steunt zo D vier.
+
+[fridolin-k52d7bc3d]
+zeigt: Op f6 zou de pion het paard slaan. Daarom gaat het naar e7.
+fridolin: Op F zes zou de pion het paard slaan. Daarom gaat het naar E zeven.
+
+[fridolin-kc9440d5f]
+zeigt: De dame valt g7 aan. Daar ontbreekt de zwarte loper als verdediger.
+fridolin: De dame valt G zeven aan. Daar ontbreekt de zwarte loper als verdediger.
+
+[fridolin-k885a362a]
+zeigt: De koning brengt zich in veiligheid en dekt g7.
+fridolin: De koning brengt zich in veiligheid en dekt G zeven.
+
+[fridolin-k173b1d6d]
+zeigt: Zwart bereidt de opmars naar d5 voor en houdt de weg vrij voor de loper op c8.
+fridolin: Zwart bereidt de opmars naar D vijf voor en houdt de weg vrij voor de loper op C acht.
+
+[fridolin-k108e555b]
+fridolin: Zwart ruilt in het centrum en lokt het paard naar voren.
+
+[fridolin-kb7957858]
+zeigt: De loper komt voor de pionnen en valt het paard op e4 aan.
+fridolin: De loper komt voor de pionnen en valt het paard op E vier aan.
+
+[fridolin-k63ad2f5b]
+zeigt: Het paard wijkt uit en valt zelf de loper op f5 aan.
+fridolin: Het paard wijkt uit en valt zelf de loper op F vijf aan.
+
+[fridolin-k0052a6f5]
+fridolin: De loper wijkt uit en blijft op dezelfde diagonaal.
+
+[fridolin-k46657e47]
+fridolin: Wit dreigt de loper met de volgende pionzet op te sluiten.
+
+[fridolin-k247073bf]
+zeigt: De pion geeft de loper een vluchtveld op h7.
+fridolin: De pion geeft de loper een vluchtveld op H zeven.
+
+[fridolin-kf4c03b2a]
+zeigt: Het paard komt in het spel en wil verder naar e5.
+fridolin: Het paard komt in het spel en wil verder naar E vijf.
+
+[fridolin-k679a1123]
+zeigt: Het paard komt in het spel en bewaakt e5.
+fridolin: Het paard komt in het spel en bewaakt E vijf.
+
+[fridolin-ka85d87f1]
+zeigt: De pion wint ruimte en valt de loper op g6 aan.
+fridolin: De pion wint ruimte en valt de loper op G zes aan.
+
+[fridolin-k2ed8a422]
+zeigt: Zo krijgt de sterke loper op h7 een ruil aangeboden.
+fridolin: Zo krijgt de sterke loper op H zeven een ruil aangeboden.
+
+[fridolin-kc4c4b1b1]
+fridolin: Zwart gaat op de ruil in.
+
+[fridolin-k8aa02f7e]
+fridolin: De dame slaat terug en komt zo in het spel.
+
+[fridolin-kbeb2b56c]
+fridolin: Zwart laat wit voorlopig het centrum en valt het later aan.
+
+[fridolin-k77ae8242]
+zeigt: De loper krijgt een plek op g7. Vandaar kijkt hij dwars over het bord.
+fridolin: De loper krijgt een plek op G zeven. Vandaar kijkt hij dwars over het bord.
+
+[fridolin-k3cf93002]
+zeigt: De loper steunt d4 en maakt de weg vrij voor de dame en de lange rokade.
+fridolin: De loper steunt D vier en maakt de weg vrij voor de dame en de lange rokade.
+
+[fridolin-kb3078416]
+fridolin: De loper neemt zijn plek op de lange diagonaal in. Binnenkort kan er gerokeerd worden.
+
+[fridolin-k5a63a683]
+zeigt: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar h6.
+fridolin: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar H zes.
+
+[fridolin-k605dbd9c]
+zeigt: Zwart bereidt de opmars naar b5 voor.
+fridolin: Zwart bereidt de opmars naar B vijf voor.
+
+[fridolin-kde961ff5]
+zeigt: De pion steunt e4 en houdt het paard weg van g4.
+fridolin: De pion steunt E vier en houdt het paard weg van G vier.
+
+[fridolin-k0849f4f2]
+zeigt: Zwart rukt op de damevleugel op en dreigt het paard van c3 te verjagen.
+fridolin: Zwart rukt op de damevleugel op en dreigt het paard van C drie te verjagen.
+
+[fridolin-k3cae4e2d]
+zeigt: De loper staat op de lange diagonaal en mikt op d4.
+fridolin: De loper staat op de lange diagonaal en mikt op D vier.
+
+[fridolin-kf80ca944]
+zeigt: De pion remt de opmars naar e5 af.
+fridolin: De pion remt de opmars naar E vijf af.
+
+[fridolin-kbe949663]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar c5.
+fridolin: Het paard komt in het spel en helpt later bij de opmars naar C vijf.
+
+[fridolin-k5418bc95]
+fridolin: Wit slaat de pion en lokt de dame naar buiten.
+
+[fridolin-k8aebdfb2]
+fridolin: Zwart haalt de pion terug. Daardoor staat de dame wel vroeg in het open veld.
+
+[fridolin-k5105166f]
+zeigt: Het paard komt in het spel en valt de dame op d5 aan.
+fridolin: Het paard komt in het spel en valt de dame op D vijf aan.
+
+[fridolin-kb5be680e]
+fridolin: De dame gaat naar de rand. Daar wordt ze niet zo snel verjaagd.
+
+[fridolin-kb369dcc4]
+zeigt: Het paard komt in het spel en bewaakt d5.
+fridolin: Het paard komt in het spel en bewaakt D vijf.
+
+[fridolin-ke5ee5090]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e5.
+fridolin: Ook dit paard houdt het centrum in het oog, vooral E vijf.
+
+[fridolin-k1ebfe0d3]
+fridolin: De loper komt naar buiten voordat de e-pion zijn weg blokkeert.
+
+[fridolin-ka158f50a]
+zeigt: Het paard valt e4 aan en lokt de witte pionnen naar voren.
+fridolin: Het paard valt E vier aan en lokt de witte pionnen naar voren.
+
+[fridolin-k2b211369]
+zeigt: De pion valt e5 aan.
+fridolin: De pion valt E vijf aan.
+
+[fridolin-k0dd0866b]
+zeigt: De loper pent het paard op f3 tegen de dame.
+fridolin: De loper pent het paard op F drie tegen de dame.
+
+[fridolin-k5510b735]
+fridolin: De loper heft de penning op en maakt plaats voor de rokade.
+
+[fridolin-k5e55e3f2]
+zeigt: De pion geeft het paard op d5 stevige steun.
+fridolin: De pion geeft het paard op D vijf stevige steun.
+
+[fridolin-k7fa4df85]
+zeigt: De pion wint ruimte en valt het paard op d5 aan.
+fridolin: De pion wint ruimte en valt het paard op D vijf aan.
+
+[fridolin-kbc0e227e]
+zeigt: Het paard wijkt uit en valt c4 aan.
+fridolin: Het paard wijkt uit en valt C vier aan.
+
+[fridolin-kc24172bb]
+fridolin: Zwart brengt eerst een paard uit en laat het plan nog open.
+
+[fridolin-k2b6bae37]
+zeigt: De loper krijgt een plek op b7. Vandaar kijkt hij dwars over het bord.
+fridolin: De loper krijgt een plek op B zeven. Vandaar kijkt hij dwars over het bord.
+
+[fridolin-kc1e90a71]
+zeigt: De loper neemt e4 in het vizier.
+fridolin: De loper neemt E vier in het vizier.
+
+[fridolin-k8623a43c]
+zeigt: De loper dekt e4 en maakt plaats voor de rokade.
+fridolin: De loper dekt E vier en maakt plaats voor de rokade.
+
+[fridolin-k240b1205]
+zeigt: De pion maakt de weg vrij voor de loper op f8.
+fridolin: De pion maakt de weg vrij voor de loper op F acht.
+
+[fridolin-kecd0d1c3]
+zeigt: De pion valt d4 vanaf de zijkant aan.
+fridolin: De pion valt D vier vanaf de zijkant aan.
+
+[fridolin-kfa22e5b6]
+zeigt: De pion geeft d4 stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+fridolin: De pion geeft D vier stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+
+[fridolin-k2ebf0c5a]
+fridolin: Wit bezet het centrum. De dame dekt deze pion meteen.
+
+[fridolin-k241f6362]
+zeigt: Het paard komt in het spel en voorkomt dat wit meteen e4 speelt.
+fridolin: Het paard komt in het spel en voorkomt dat wit meteen E vier speelt.
+
+[fridolin-kc795b212]
+zeigt: Wit wint ruimte en krijgt d5 onder controle.
+fridolin: Wit wint ruimte en krijgt D vijf onder controle.
+
+[fridolin-kf703c75c]
+zeigt: Het paard komt in het spel en bereidt e4 voor.
+fridolin: Het paard komt in het spel en bereidt E vier voor.
+
+[fridolin-ka06b94a8]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo komt de pion nog niet op e4.
+fridolin: De loper pent het paard op C drie tegen de koning. Zo komt de pion nog niet op E vier.
+
+[fridolin-k17ce5d1b]
+zeigt: De dame dekt c3. Na een ruil slaat zij daar terug, zonder dubbelpion.
+fridolin: De dame dekt C drie. Na een ruil slaat zij daar terug, zonder dubbelpion.
+
+[fridolin-k3a9d450e]
+fridolin: De loper slaat het paard voordat hij wordt verjaagd.
+
+[fridolin-k98a32890]
+fridolin: De dame slaat terug. Wit heeft nu beide lopers tegen loper en paard.
+
+[fridolin-kbe2e67e6]
+zeigt: Zwart houdt in het centrum stand en valt c4 aan.
+fridolin: Zwart houdt in het centrum stand en valt C vier aan.
+
+[fridolin-k0f8172e0]
+fridolin: Zwart slaat de pion en lokt de dame naar voren.
+
+[fridolin-k8e1264bd]
+fridolin: De dame haalt de pion terug.
+
+[fridolin-k86679316]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g2.
+fridolin: Ook deze loper gaat naar de lange diagonaal, naar G twee.
+
+[fridolin-k09cfbcea]
+zeigt: De loper valt c4 aan en stoort de opbouw van wit.
+fridolin: De loper valt C vier aan en stoort de opbouw van wit.
+
+[fridolin-k258f8e99]
+zeigt: De pion geeft c4 steun.
+fridolin: De pion geeft C vier steun.
+
+[fridolin-k73eaf87e]
+fridolin: Het schaak lokt de witte loper naar een slechter veld.
+
+[fridolin-kfa1cdf0e]
+fridolin: De loper gaat ertussen staan en biedt een ruil aan.
+
+[fridolin-ka22b824e]
+zeigt: De loper gaat terug. Op d2 staat de witte loper nu zijn eigen stukken in de weg.
+fridolin: De loper gaat terug. Op D twee staat de witte loper nu zijn eigen stukken in de weg.
+
+[fridolin-kae26954a]
+zeigt: Zwart bereidt de opmars naar d5 voor.
+fridolin: Zwart bereidt de opmars naar D vijf voor.
+
+[fridolin-kaf40052b]
+zeigt: De loper vindt een beter veld en maakt d2 vrij voor het paard.
+fridolin: De loper vindt een beter veld en maakt D twee vrij voor het paard.
+
+[fridolin-k1718b851]
+zeigt: De loper krijgt een plek op g2. Vandaar kijkt hij dwars over het bord.
+fridolin: De loper krijgt een plek op G twee. Vandaar kijkt hij dwars over het bord.
+
+[fridolin-ke410f9f7]
+zeigt: De loper neemt d5 in het vizier.
+fridolin: De loper neemt D vijf in het vizier.
+
+[fridolin-k71ce7eb6]
+fridolin: Zwart slaat de pion en opent daarbij de diagonaal voor de witte loper.
+
+[fridolin-k7c1871c2]
+zeigt: De dame valt c4 aan en wil de pion terughalen.
+fridolin: De dame valt C vier aan en wil de pion terughalen.
+
+[fridolin-kc1d947e2]
+zeigt: De pion wint ruimte en valt de dame op c4 aan.
+fridolin: De pion wint ruimte en valt de dame op C vier aan.
+
+[fridolin-k9fd8e70b]
+fridolin: De dame wijkt uit en blijft op de c-lijn.
+
+[fridolin-k65ca1926]
+fridolin: De loper gaat op de lange diagonaal tegenover de witte loper staan.
+
+[fridolin-k92879f93]
+fridolin: Wit bouwt een breed pionnencentrum.
+
+[fridolin-k854b9704]
+zeigt: Het paard dekt d4 en komt meteen in het spel.
+fridolin: Het paard dekt D vier en komt meteen in het spel.
+
+[fridolin-kfe994163]
+zeigt: Zwart houdt in het centrum stand en valt d4 aan.
+fridolin: Zwart houdt in het centrum stand en valt D vier aan.
+
+[fridolin-kbf06c8c4]
+zeigt: Het paard verhoogt de druk op d4.
+fridolin: Het paard verhoogt de druk op D vier.
+
+[fridolin-kd8bef6ab]
+zeigt: De pion wint ruimte en valt het paard op c6 aan.
+fridolin: De pion wint ruimte en valt het paard op C zes aan.
+
+[fridolin-k844635c3]
+fridolin: Het paard wijkt uit naar de koningsvleugel. Daar wil zwart aanvallen.
+
+[fridolin-kfd38a748]
+fridolin: Wit ruilt en lokt het paard naar het centrum.
+
+[fridolin-kbd8b527d]
+fridolin: Het paard ruilt zich af in plaats van terug te gaan.
+
+[fridolin-k93749b0d]
+zeigt: Op e2 dekt het paard d4. Komt er een loper op g4, dan verjaagt de f-pion hem.
+fridolin: Op E twee dekt het paard D vier. Komt er een loper op G vier, dan verjaagt de f-pion hem.
+
+[fridolin-k004946e3]
+zeigt: De loper geeft d4 nog meer steun.
+fridolin: De loper geeft D vier nog meer steun.
+
+[fridolin-k54f1b271]
+fridolin: De pion schuift voorbij en maakt het zwart krap.
+
+[fridolin-k12e15e60]
+zeigt: De pion valt d5 vanaf de zijkant aan.
+fridolin: De pion valt D vijf vanaf de zijkant aan.
+
+[fridolin-kec386fc3]
+zeigt: Het paard dekt d5 en komt meteen in het spel.
+fridolin: Het paard dekt D vijf en komt meteen in het spel.
+
+[fridolin-k2f3e14b8]
+fridolin: Zwart ruilt en opent de e-lijn.
+
+[fridolin-kf004dbb2]
+fridolin: De pion slaat terug en houdt het ruimtevoordeel vast.
+
+[fridolin-k8009158b]
+zeigt: Het paard komt in het spel en bereidt e5 voor.
+fridolin: Het paard komt in het spel en bereidt E vijf voor.
+
+[fridolin-k30aed564]
+zeigt: De toren gaat naar de e-lijn en valt e4 aan.
+fridolin: De toren gaat naar de e-lijn en valt E vier aan.
+
+[fridolin-k07635e0e]
+fridolin: Zwart offert een pion om lijnen op de damevleugel te openen.
+
+[fridolin-k1c48dcaa]
+fridolin: Wit neemt het aanbod aan en heeft een pion meer.
+
+[fridolin-k81d8b130]
+fridolin: Zwart biedt meteen de volgende ruil aan om de a-lijn te openen.
+
+[fridolin-k8462a6a2]
+fridolin: Wit slaat ook de tweede pion.
+
+[fridolin-kcf7cd31f]
+fridolin: De loper haalt één pion terug en staat op een lange diagonaal.
+
+[fridolin-kbc0f1127]
+fridolin: De pion bezet het centrum, ook al worden nu de lopers geruild.
+
+[fridolin-k634d78f9]
+fridolin: Na de ruil moet de witte koning terugslaan en kan hij niet meer rokeren.
+
+[fridolin-k0b89b548]
+zeigt: De koning slaat terug en gaat later via g2 naar een veilige plek.
+fridolin: De koning slaat terug en gaat later via G twee naar een veilige plek.
+
+[fridolin-k1a941f85]
+zeigt: Zwart houdt in het centrum stand en voorkomt dat wit ook nog e4 speelt.
+fridolin: Zwart houdt in het centrum stand en voorkomt dat wit ook nog E vier speelt.
+
+[fridolin-kbc933ea7]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f1.
+fridolin: De pion steunt D vier en opent de weg voor de loper op F één.
+
+[fridolin-k279a14e7]
+zeigt: Deze pion steunt d5 en maakt plaats voor de loper op f8.
+fridolin: Deze pion steunt D vijf en maakt plaats voor de loper op F acht.
+
+[fridolin-ka9631691]
+zeigt: Dit paard ondersteunt de opmars naar e4.
+fridolin: Dit paard ondersteunt de opmars naar E vier.
+
+[fridolin-k2569ab8b]
+zeigt: Zo krijgt de sterke loper op f4 een ruil aangeboden.
+fridolin: Zo krijgt de sterke loper op F vier een ruil aangeboden.
+
+[fridolin-k0ac5a9a9]
+fridolin: De loper wijkt uit. Slaat zwart hem, dan gaat voor wit de h-lijn open.
+
+[fridolin-ka421bafa]
+zeigt: De loper mikt op h7, vlak naast de zwarte koning.
+fridolin: De loper mikt op H zeven, vlak naast de zwarte koning.
+
+[fridolin-k27246a53]
+zeigt: De loper valt het paard op f6 aan, nog voordat zwart zich opstelt.
+fridolin: De loper valt het paard op F zes aan, nog voordat zwart zich opstelt.
+
+[fridolin-kc3a62adc]
+zeigt: Het paard wijkt uit en valt zelf de loper op g5 aan.
+fridolin: Het paard wijkt uit en valt zelf de loper op G vijf aan.
+
+[fridolin-kd0222a69]
+fridolin: De loper wijkt uit en blijft actief.
+
+[fridolin-kc472c6b6]
+zeigt: De pion valt het paard op e4 aan.
+fridolin: De pion valt het paard op E vier aan.
+
+[fridolin-kdfbaea84]
+fridolin: Het schaak geeft zwart tijd voor het paard.
+
+[fridolin-k4f6ab3cb]
+zeigt: De pion gaat ertussen staan en steunt d4.
+fridolin: De pion gaat ertussen staan en steunt D vier.
+
+[fridolin-k3ef84593]
+zeigt: De pion steunt d5 en houdt de weg vrij voor de loper op c8.
+fridolin: De pion steunt D vijf en houdt de weg vrij voor de loper op C acht.
+
+[fridolin-ke1093ce1]
+zeigt: Het paard verhoogt de druk op d5.
+fridolin: Het paard verhoogt de druk op D vijf.
+
+[fridolin-k21c7aa5a]
+zeigt: Zwart slaat de pion en wil hem met b5 vasthouden.
+fridolin: Zwart slaat de pion en wil hem met B vijf vasthouden.
+
+[fridolin-k3250b9cc]
+zeigt: De pion voorkomt dat zwart met b5 de pion op c4 dekt.
+fridolin: De pion voorkomt dat zwart met B vijf de pion op C vier dekt.
+
+[fridolin-kb7e40027]
+zeigt: Wit opent voor de loper de weg naar de pion op c4.
+fridolin: Wit opent voor de loper de weg naar de pion op C vier.
+
+[fridolin-k066cb946]
+fridolin: De loper haalt de pion terug.
+
+[fridolin-k5177f0b9]
+fridolin: Zwart slaat de pion en laat wit daarvoor het centrum.
+
+[fridolin-ka4c050d6]
+fridolin: In plaats van te dekken biedt zwart zelf een pion aan.
+
+[fridolin-k83716a4a]
+fridolin: De pion rukt ver op en stoort wit bij de ontwikkeling.
+
+[fridolin-ke42a23d3]
+zeigt: Het paard komt in het spel en valt meteen d4 aan.
+fridolin: Het paard komt in het spel en valt meteen D vier aan.
+
+[fridolin-kb734d325]
+zeigt: Het paard dekt d4 en valt tegelijk e5 aan.
+fridolin: Het paard dekt D vier en valt tegelijk E vijf aan.
+
+[fridolin-k7217301e]
+zeigt: De loper komt in het spel en valt c4 aan.
+fridolin: De loper komt in het spel en valt C vier aan.
+
+[fridolin-k45979d06]
+zeigt: Het paard komt in het spel en bewaakt e4.
+fridolin: Het paard komt in het spel en bewaakt E vier.
+
+[fridolin-k3aee4408]
+zeigt: De f-pion controleert e4 en maakt plaats voor spel op de koningsvleugel.
+fridolin: De f-pion controleert E vier en maakt plaats voor spel op de koningsvleugel.
+
+[fridolin-k6860a817]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g7.
+fridolin: Ook deze loper gaat naar de lange diagonaal, naar G zeven.
+
+[fridolin-k044fc1f9]
+fridolin: Ook deze loper staat nu op een lange diagonaal en kijkt naar het centrum.
+
+[fridolin-k8fc8414f]
+zeigt: Zwart bereidt de opmars naar e5 voor.
+fridolin: Zwart bereidt de opmars naar E vijf voor.
+
+[fridolin-kf461f406]
+zeigt: Vanaf hier heeft het paard d5 in zijn greep.
+fridolin: Vanaf hier heeft het paard D vijf in zijn greep.
+
+[fridolin-keb5a39d7]
+zeigt: De dame helpt bij de opmars naar e5 en kan naar de koningsvleugel.
+fridolin: De dame helpt bij de opmars naar E vijf en kan naar de koningsvleugel.
+
+[fridolin-kcc4bd201]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar e5.
+fridolin: Het paard komt in het spel en helpt later bij de opmars naar E vijf.
+
+[fridolin-k96aeeb57]
+fridolin: Ook hier maakt de loper plaats voor de rokade.
+
+[fridolin-k8e9f0298]
+zeigt: De pion bewaakt d5 en maakt voor de dame de weg naar c7 vrij.
+fridolin: De pion bewaakt D vijf en maakt voor de dame de weg naar C zeven vrij.
+
+[fridolin-kce9bae46]
+zeigt: De pion valt het paard op c6 aan.
+fridolin: De pion valt het paard op C zes aan.
+
+[fridolin-kcd89f6e7]
+zeigt: Het paard verhoogt de druk op e4.
+fridolin: Het paard verhoogt de druk op E vier.
+
+[fridolin-k7ba78a54]
+zeigt: Het paard wijkt uit. Binnenkort valt zwart met c5 de witte pionnenketen aan.
+fridolin: Het paard wijkt uit. Binnenkort valt zwart met C vijf de witte pionnenketen aan.
+
+[fridolin-kb40b8295]
+fridolin: Zwart sluit het centrum en verzekert zich daar van ruimte.
+
+[fridolin-k0a93e032]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f1.
+fridolin: De pion steunt D vijf en opent de weg voor de loper op F één.
+
+[fridolin-kbd37074c]
+fridolin: Zwart offert een pion voor snelle dreigingen. Bij nauwkeurig spel staat wit beter.
+
+[fridolin-k05e9f31d]
+zeigt: De dame valt e5 nog een keer aan.
+fridolin: De dame valt E vijf nog een keer aan.
+
+[fridolin-k378f9e41]
+zeigt: De dame dekt e5 vanuit het centrum.
+fridolin: De dame dekt E vijf vanuit het centrum.
+
+[fridolin-k601b95d4]
+fridolin: Zwart geeft de pion definitief op en opent lijnen voor zijn stukken.
+
+[fridolin-k4ec0d39e]
+zeigt: Het paard slaat terug en valt de dame op d5 aan.
+fridolin: Het paard slaat terug en valt de dame op D vijf aan.
+
+[fridolin-k912832f3]
+fridolin: Wit brengt eerst het paard uit en houdt de pionnen nog achter de hand.
+
+[fridolin-k13142ed0]
+fridolin: Zwart wacht ook af en brengt het paard uit.
+
+[fridolin-kec057060]
+zeigt: Wit bereidt de opmars naar e4 voor.
+fridolin: Wit bereidt de opmars naar E vier voor.
+
+[fridolin-kec42ef12]
+fridolin: Wit bezet nu het centrum, met de koning al in veiligheid.
+
+[fridolin-k2dec26dd]
+fridolin: Zwart houdt in het centrum net zo stand.
+
+[fridolin-k5a7e7238]
+fridolin: Zwart neemt ruimte in het centrum.
+
+[fridolin-k0df98395]
+zeigt: De pion geeft d5 steun.
+fridolin: De pion geeft D vijf steun.
+
+[fridolin-k29921561]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar b2.
+fridolin: Ook deze loper gaat naar de lange diagonaal, naar B twee.
+
+[fridolin-kb144b18e]
+fridolin: Zwart wint ruimte op de damevleugel.
+
+[fridolin-kd56c50e1]
+zeigt: Het paard komt in het spel en bewaakt d4.
+fridolin: Het paard komt in het spel en bewaakt D vier.
+
+[fridolin-k69f65d24]
+zeigt: De pion houdt de stukken van de tegenstander weg van d4.
+fridolin: De pion houdt de stukken van de tegenstander weg van D vier.
+
+[fridolin-kf0bbca35]
+fridolin: Zwart zet twee pionnen naast elkaar in het centrum.
+
+[fridolin-k8dd698ba]
+zeigt: Wit slaat terug in het centrum en valt d5 aan.
+fridolin: Wit slaat terug in het centrum en valt D vijf aan.
+
+[fridolin-kd8d1cf28]
+zeigt: De pion controleert d4 zonder meteen het centrum te bezetten.
+fridolin: De pion controleert D vier zonder meteen het centrum te bezetten.
+
+[fridolin-kfd8e1ffb]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d5.
+fridolin: Het antwoord is spiegelbeeldig: deze pion controleert D vijf.
+
+[fridolin-k7b5b870f]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d5.
+fridolin: Ook dit paard houdt het centrum in het oog, vooral D vijf.
+
+[fridolin-ka228ee9a]
+fridolin: Wit opent het centrum zodra de koning veilig staat.
+
+[fridolin-k89f4ef50]
+fridolin: Zwart ruilt de c-pion voor een centrumpion.
+
+[fridolin-k1ad079d8]
+fridolin: Wit neemt ruimte in het centrum.
+
+[fridolin-k949125f5]
+zeigt: De pion controleert d5 zonder meteen het centrum te bezetten.
+fridolin: De pion controleert D vijf zonder meteen het centrum te bezetten.
+
+[fridolin-k11d12eaa]
+zeigt: Het paard gaat naar e2, zodat de f-pion beweeglijk blijft.
+fridolin: Het paard gaat naar E twee, zodat de f-pion beweeglijk blijft.
+
+[fridolin-ked79ae26]
+zeigt: Het paard komt in het spel en bereidt d5 voor.
+fridolin: Het paard komt in het spel en bereidt D vijf voor.
+
+[fridolin-k4e0f9f70]
+fridolin: Wit ruilt de c-pion voor een centrumpion.
+
+[fridolin-k87b14742]
+zeigt: De loper valt het paard op d5 aan.
+fridolin: De loper valt het paard op D vijf aan.
+
+[fridolin-k6ad5cb73]
+zeigt: De pion maakt de weg vrij voor de loper op c1.
+fridolin: De pion maakt de weg vrij voor de loper op C één.
+
+[fridolin-kdb8babde]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d4.
+fridolin: Het antwoord is spiegelbeeldig: deze pion controleert D vier.
+
+[fridolin-k595912f2]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d4.
+fridolin: Ook dit paard houdt het centrum in het oog, vooral D vier.
+
+[fridolin-k3eed2a8f]
+zeigt: Vanaf hier heeft het paard d4 in zijn greep.
+fridolin: Vanaf hier heeft het paard D vier in zijn greep.
+
+[fridolin-k8622a139]
+fridolin: Nu staan alle vier de paarden op hun natuurlijke velden.
+
+[fridolin-kad34d2a3]
+zeigt: Ook deze pion maakt plaats voor een loper, die op c8.
+fridolin: Ook deze pion maakt plaats voor een loper, die op C acht.
+
+[fridolin-k3ebbeb6b]
+zeigt: Wit bereidt de opmars naar b4 voor.
+fridolin: Wit bereidt de opmars naar B vier voor.
+
+[fridolin-kd68da10b]
+zeigt: De toren helpt bij de opmars naar b4.
+fridolin: De toren helpt bij de opmars naar B vier.
+
+[fridolin-k422351fa]
+zeigt: Ook deze toren helpt, hier bij de opmars naar b5.
+fridolin: Ook deze toren helpt, hier bij de opmars naar B vijf.
+
+[fridolin-k52b28307]
+zeigt: Net zo houdt deze pion stukken weg van d5.
+fridolin: Net zo houdt deze pion stukken weg van D vijf.
+
+[fridolin-k8abdb321]
+zeigt: Het paard gaat naar e2 en laat de loper op g2 vrij zicht.
+fridolin: Het paard gaat naar E twee en laat de loper op G twee vrij zicht.
+
+[fridolin-keba41a31]
+zeigt: Ook dit paard gaat naar e7, zodat de loper op g7 vrij zicht houdt.
+fridolin: Ook dit paard gaat naar E zeven, zodat de loper op G zeven vrij zicht houdt.
+
+[fridolin-kd8184f39]
+zeigt: De pion opent de loper op f1, die nu c4 dekt.
+fridolin: De pion opent de loper op F één, die nu C vier dekt.
+
+[fridolin-k0c829a37]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f8.
+fridolin: De pion steunt D vijf en opent de weg voor de loper op F acht.
+
+[fridolin-ke7928c30]
+zeigt: De loper krijgt een plek op b2. Vandaar kijkt hij dwars over het bord.
+fridolin: De loper krijgt een plek op B twee. Vandaar kijkt hij dwars over het bord.
+
+[fridolin-ke7f0924d]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e4.
+fridolin: Ook dit paard houdt het centrum in het oog, vooral E vier.
+
+[fridolin-kc58fa3e4]
+zeigt: Wit begint rustig. De loper krijgt een plek op g2.
+fridolin: Wit begint rustig. De loper krijgt een plek op G twee.
+
+[fridolin-kadd0535b]
+zeigt: De pion remt de opmars naar e4 af.
+fridolin: De pion remt de opmars naar E vier af.
+
+[fridolin-ka0d1ebef]
+zeigt: Wit begint rustig. De loper krijgt een plek op b2.
+fridolin: Wit begint rustig. De loper krijgt een plek op B twee.
+
+[fridolin-k5a0a512f]
+zeigt: De loper valt e5 van ver aan.
+fridolin: De loper valt E vijf van ver aan.
+
+[fridolin-k221c5800]
+zeigt: De pion maakt de weg vrij voor de loper op f1.
+fridolin: De pion maakt de weg vrij voor de loper op F één.
+
+[fridolin-k033f1c0b]
+zeigt: De loper dekt e5 en maakt plaats voor de rokade.
+fridolin: De loper dekt E vijf en maakt plaats voor de rokade.
+
+[fridolin-kea38e271]
+fridolin: Het schaak dwingt wit tot een pionzet voor de eigen koning.
+
+[fridolin-kbd3971e8]
+fridolin: De pion stopt het schaak en valt de dame aan.
+
+[fridolin-kadfd254e]
+zeigt: De dame gaat terug en dekt e5.
+fridolin: De dame gaat terug en dekt E vijf.
+
+[fridolin-ka6e45d44]
+zeigt: De loper neemt e5 in het vizier.
+fridolin: De loper neemt E vijf in het vizier.
+
+[fridolin-k29dffc0f]
+zeigt: De f-pion controleert e5 en maakt plaats voor spel op de koningsvleugel.
+fridolin: De f-pion controleert E vijf en maakt plaats voor spel op de koningsvleugel.
+
+[fridolin-k0712b63a]
+fridolin: Zwart offert een pion om snel aan te vallen.
+
+[fridolin-kc1bab9b8]
+zeigt: Zwart valt e5 aan en wil lijnen voor de lopers openen.
+fridolin: Zwart valt E vijf aan en wil lijnen voor de lopers openen.
+
+[fridolin-kbce2e520]
+fridolin: De loper slaat terug en mikt op de witte koningsvleugel.
+
+[fridolin-k6298157e]
+zeigt: Zwart valt aan en wil het paard van f3 verjagen.
+fridolin: Zwart valt aan en wil het paard van F drie verjagen.
+
+[fridolin-k40374604]
+zeigt: Wit brengt eerst het paard uit. Het bewaakt d5 en e4.
+fridolin: Wit brengt eerst het paard uit. Het bewaakt D vijf en E vier.
+
+[fridolin-kde71ac6e]
+zeigt: De pion wint ruimte en valt het paard op c3 aan.
+fridolin: De pion wint ruimte en valt het paard op C drie aan.
+
+[fridolin-k94a1ff2c]
+zeigt: Het paard wijkt uit. Het wil via g3 naar de koningsvleugel.
+fridolin: Het paard wijkt uit. Het wil via G drie naar de koningsvleugel.
+
+[fridolin-kbaa484a2]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f8.
+fridolin: De pion steunt D vier en opent de weg voor de loper op F acht.
+
+[fridolin-k68e0ee0e]
+zeigt: Het paard maakt de weg vrij voor de loper op f1.
+fridolin: Het paard maakt de weg vrij voor de loper op F één.
+
+[fridolin-ka40ec254]
+zeigt: De loper komt in het spel en bewaakt c4.
+fridolin: De loper komt in het spel en bewaakt C vier.
+
+[fridolin-k1fb94637]
+zeigt: Wit wint ruimte op de damevleugel en maakt b2 vrij voor de loper.
+fridolin: Wit wint ruimte op de damevleugel en maakt B twee vrij voor de loper.
+
+[fridolin-kf24cf369]
+zeigt: Zwart houdt in het centrum stand en valt b4 aan.
+fridolin: Zwart houdt in het centrum stand en valt B vier aan.
+
+[fridolin-k78e8d212]
+zeigt: Zwart ruilt: de loper slaat b4, wit krijgt daarvoor e5.
+fridolin: Zwart ruilt: de loper slaat B vier, wit krijgt daarvoor E vijf.
+
+[fridolin-ka6dc968a]
+fridolin: De loper slaat een pion uit het centrum. Die telt zwaarder dan een pion aan de zijkant.
+
+[fridolin-k6000a177]
+fridolin: Wit rukt verrassend op de koningsvleugel op. Maar dat verzwakt de eigen koning.
+
+[fridolin-kebf2394a]
+zeigt: Zwart houdt in het centrum stand en valt g4 aan.
+fridolin: Zwart houdt in het centrum stand en valt G vier aan.
+
+[fridolin-k54b8bc60]
+zeigt: Ook deze pion dekt: hij geeft g4 steun.
+fridolin: Ook deze pion dekt: hij geeft G vier steun.
+
+[fridolin-k18a2fd57]
+zeigt: Het paard dekt d5 en houdt de weg vrij voor de f-pion.
+fridolin: Het paard dekt D vijf en houdt de weg vrij voor de f-pion.
+
+[fridolin-k8bd7a94a]
+fridolin: Bekijk de zetten één voor één. Bij elke zet vertel ik je waar hij goed voor is.
+
+[fridolin-k4cb36505]
+fridolin: Nu zet je zelf. Ik laat het stuk en het veld zien.
+
+[fridolin-k2899c391]
+fridolin: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[fridolin-k3d27d924]
+fridolin: Deze keer zonder fouten of hints. De hele reeks klopt.
+
+[fridolin-kfa5c4279]
+fridolin: Gelukt met een hint. Probeer het nu zonder hulp.
+
+[fridolin-k72102d2d]
+fridolin: Bekeken. Probeer het nu zelf.
+
+[fridolin-k781607c2]
+fridolin: Met hulp gelukt. Dat telt als vooruitgang.
+
+[fridolin-kd0f45a48]
+fridolin: Zelfstandig gelukt. We herhalen na een pauze.
+
+[fridolin-k57b985fd]
+fridolin: Met hulp gelukt. Probeer deze reeks opnieuw om hem zelfstandig te spelen — je voortgang blijft bewaard.
+
 [fridolin-k146e7f99]
 zeigt: Bekijk de eerste zet: tik op › (volgende zet).
 fridolin: Bekijk de eerste zet. Tik op de pijl.
@@ -12805,20 +16967,17 @@ fridolin: De pion is erdoor.
 [fridolin-k3332feca]
 fridolin: Te veel zetten nodig.
 
-[fridolin-k559a945d]
-fridolin: Opgelost! Sterk.
+[fridolin-k699d2900]
+fridolin: Correct. Bij uitzondering heb ik niets aan te merken.
 
-[fridolin-k683803c7]
-fridolin: Dat was de oplossing.
+[fridolin-ke192f164]
+fridolin: Juist, zij het met een omweg.
 
-[fridolin-kd68602bb]
-fridolin: Met een hint
+[fridolin-k251f6dee]
+fridolin: Opgelost. Een deel daarvan reken ik mezelf aan.
 
-[fridolin-k72981e29]
-fridolin: Met een stukaanwijzing
-
-[fridolin-kaa579a76]
-fridolin: Zelf verbeterd
+[fridolin-k94975c1d]
+fridolin: Betreurenswaardig. Dit was de oplossing geweest.
 
 [fridolin-k93d961f6]
 fridolin: Toren
@@ -13490,9 +17649,6 @@ fridolin: Ik heb nog eens gekeken: dat was helemaal geen fout.
 [fridolin-ke2636853]
 fridolin: Partij besproken
 
-[fridolin-k2899c391]
-fridolin: Gelukt! Ken je de volgende zet? Speel gewoon verder.
-
 [fridolin-k8c0ffe15]
 fridolin: Je slaat de pion.
 
@@ -14116,6 +18272,1051 @@ irina: Wit houdt de loper en de druk op F zes.
 zeigt: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper c8 komt via b7 in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met …c5.
 irina: Tartakower-variant: zwart lost zijn hoofdprobleem op. De loper C acht komt via B zeven in het spel en mikt op het centrum. Later bevrijdt zwart zich vaak met C vijf.
 
+[irina-k23b9847f]
+irina: Wit bezet het centrum en opent de weg voor dame en loper.
+
+[irina-kadc98f23]
+irina: Zwart houdt in het centrum stand en opent ook dame en loper.
+
+[irina-kde972021]
+zeigt: Het paard komt in het spel en valt meteen e5 aan.
+irina: Het paard komt in het spel en valt meteen E vijf aan.
+
+[irina-kaae21e0e]
+zeigt: Het paard dekt e5 en komt meteen in het spel.
+irina: Het paard dekt E vijf en komt meteen in het spel.
+
+[irina-k08e4fc9d]
+zeigt: Ook dit paard helpt mee: het dekt e4.
+irina: Ook dit paard helpt mee: het dekt E vier.
+
+[irina-k767efb5b]
+irina: Nu zijn alle vier de paarden in het spel. Daar komt de naam van de opening vandaan.
+
+[irina-k9e564271]
+zeigt: De loper valt het paard op c6 aan, dat e5 dekt.
+irina: De loper valt het paard op C zes aan, dat E vijf dekt.
+
+[irina-k7e7f2d86]
+zeigt: Zwart doet hetzelfde en valt het paard op c3 aan, dat e4 dekt.
+irina: Zwart doet hetzelfde en valt het paard op C drie aan, dat E vier dekt.
+
+[irina-k05bd8cdb]
+irina: De koning staat veilig en de toren komt dichter bij het centrum.
+
+[irina-k8c442d54]
+irina: Ook deze koning staat nu veilig.
+
+[irina-k6d27f633]
+zeigt: De pion steunt e4 en opent de weg voor de loper op c1.
+irina: De pion steunt E vier en opent de weg voor de loper op C één.
+
+[irina-keb26d967]
+zeigt: Deze pion steunt e5 en maakt plaats voor de loper op c8.
+irina: Deze pion steunt E vijf en maakt plaats voor de loper op C acht.
+
+[irina-k6cafd1ba]
+zeigt: De loper pent het paard op f6 tegen de dame.
+irina: De loper pent het paard op F zes tegen de dame.
+
+[irina-k65b66afc]
+irina: De loper slaat het paard. Na het terugslaan heeft wit een dubbelpion.
+
+[irina-k1d2d7a87]
+irina: Wit slaat met de pion terug. Zo komt de b-lijn vrij voor de toren.
+
+[irina-k22c95f98]
+zeigt: De dame gaat opzij: het paard wil via d8 naar e6 en daar de loper verjagen.
+irina: De dame gaat opzij: het paard wil via D acht naar E zes en daar de loper verjagen.
+
+[irina-kb52bd882]
+zeigt: Wit opent het centrum en valt meteen e5 aan.
+irina: Wit opent het centrum en valt meteen E vijf aan.
+
+[irina-kfe6b7215]
+zeigt: Zwart ruilt in het centrum in plaats van e5 te blijven dekken.
+irina: Zwart ruilt in het centrum in plaats van E vijf te blijven dekken.
+
+[irina-k436d7603]
+irina: Het paard haalt de pion terug en staat sterk in het centrum.
+
+[irina-kba7339e4]
+zeigt: Het paard neemt e4 onder vuur.
+irina: Het paard neemt E vier onder vuur.
+
+[irina-k8adf5329]
+irina: Wit ruilt de paarden, zodat de e-pion meteen kan oprukken.
+
+[irina-k176d370a]
+irina: Zwart slaat met de b-pion terug en versterkt zo het centrum.
+
+[irina-k78e5c850]
+zeigt: De pion wint ruimte en valt het paard op f6 aan.
+irina: De pion wint ruimte en valt het paard op F zes aan.
+
+[irina-kfc690478]
+zeigt: De dame pent de pion op e5 tegen de koning. Hij mag het paard niet slaan.
+irina: De dame pent de pion op E vijf tegen de koning. Hij mag het paard niet slaan.
+
+[irina-k7ae7b910]
+zeigt: De dame heft de penning op en dekt e5. Nu moet het paard weg.
+irina: De dame heft de penning op en dekt E vijf. Nu moet het paard weg.
+
+[irina-kd9075a55]
+irina: Het paard wijkt uit en blijft in het centrum.
+
+[irina-kded6f420]
+zeigt: De pion valt het paard op d5 aan.
+irina: De pion valt het paard op D vijf aan.
+
+[irina-ke0225ba2]
+zeigt: De loper pent de pion op c4: daarachter staat de dame.
+irina: De loper pent de pion op C vier: daarachter staat de dame.
+
+[irina-kefab4b74]
+zeigt: In plaats van e5 te dekken valt zwart zelf e4 aan.
+irina: In plaats van E vijf te dekken valt zwart zelf E vier aan.
+
+[irina-k46fedd38]
+zeigt: De pion op e5 is niet gedekt, dus slaat wit hem.
+irina: De pion op E vijf is niet gedekt, dus slaat wit hem.
+
+[irina-ke5d2cfb3]
+zeigt: Eerst wordt het paard verjaagd. Meteen op e4 slaan zou een fout zijn.
+irina: Eerst wordt het paard verjaagd. Meteen op E vier slaan zou een fout zijn.
+
+[irina-k14263d1f]
+irina: Het paard brengt zich in veiligheid.
+
+[irina-kdf0b5c91]
+irina: Zwart haalt de pion terug.
+
+[irina-k0cb0d2d9]
+zeigt: De pion komt in het centrum en maakt plaats voor de loper op c1.
+irina: De pion komt in het centrum en maakt plaats voor de loper op C één.
+
+[irina-k3d6a15d8]
+zeigt: De pion geeft het paard op e4 stevige steun.
+irina: De pion geeft het paard op E vier stevige steun.
+
+[irina-kecb74689]
+zeigt: De loper valt het paard op e4 aan en maakt plaats voor de rokade.
+irina: De loper valt het paard op E vier aan en maakt plaats voor de rokade.
+
+[irina-ka1275685]
+zeigt: Het paard neemt d4 onder vuur.
+irina: Het paard neemt D vier onder vuur.
+
+[irina-kfb183c06]
+irina: De loper komt in het spel en maakt plaats voor de rokade.
+
+[irina-kb9f86f05]
+zeigt: Wit valt d5 aan, de steun van het paard op e4.
+irina: Wit valt D vijf aan, de steun van het paard op E vier.
+
+[irina-k12f9b71d]
+zeigt: Het paard valt de loper aan die e4 onder druk houdt.
+irina: Het paard valt de loper aan die E vier onder druk houdt.
+
+[irina-kb59b0b2b]
+zeigt: Zwart dekt e5 met de pion. Dat is stevig, maar de loper op f8 staat er wat krap achter.
+irina: Zwart dekt E vijf met de pion. Dat is stevig, maar de loper op F acht staat er wat krap achter.
+
+[irina-kda4d29ed]
+zeigt: Het paard dekt e4 en komt meteen in het spel.
+irina: Het paard dekt E vier en komt meteen in het spel.
+
+[irina-k06e2bae0]
+zeigt: Ook dit paard helpt mee: het dekt e5.
+irina: Ook dit paard helpt mee: het dekt E vijf.
+
+[irina-k097168cf]
+zeigt: De loper mikt op f7, het zwakste punt van zwart.
+irina: De loper mikt op F zeven, het zwakste punt van zwart.
+
+[irina-k6a153a4d]
+zeigt: Wit biedt een pion aan om e5 weg te lokken en de f-lijn te openen.
+irina: Wit biedt een pion aan om E vijf weg te lokken en de f-lijn te openen.
+
+[irina-kf45a6192]
+irina: Zwart neemt het aanbod aan en heeft een pion meer.
+
+[irina-ka64ace44]
+zeigt: Het paard komt in het spel en voorkomt een dameschaak op h4.
+irina: Het paard komt in het spel en voorkomt een dameschaak op H vier.
+
+[irina-kb4902904]
+zeigt: Zwart dekt de gewonnen pion op f4.
+irina: Zwart dekt de gewonnen pion op F vier.
+
+[irina-k26462b5b]
+irina: Wit valt de pionnenketen meteen aan, voordat zwart hem verstevigt.
+
+[irina-ke1a35e44]
+zeigt: De pion valt het paard op f3 aan.
+irina: De pion valt het paard op F drie aan.
+
+[irina-k780caa85]
+zeigt: Het paard springt naar het centrum en valt g4 aan.
+irina: Het paard springt naar het centrum en valt G vier aan.
+
+[irina-kcf180b21]
+zeigt: Het paard dekt g4 en valt tegelijk e4 aan.
+irina: Het paard dekt G vier en valt tegelijk E vier aan.
+
+[irina-k08995c80]
+zeigt: Het paard komt in het spel en valt meteen e4 aan.
+irina: Het paard komt in het spel en valt meteen E vier aan.
+
+[irina-k6893e379]
+zeigt: De pion valt e5 vanaf de zijkant aan.
+irina: De pion valt E vijf vanaf de zijkant aan.
+
+[irina-k2048aef0]
+zeigt: Zwart houdt in het centrum stand en valt e4 aan.
+irina: Zwart houdt in het centrum stand en valt E vier aan.
+
+[irina-kbc5796c4]
+zeigt: Wit slaat de pion en valt daarbij het paard op f6 aan.
+irina: Wit slaat de pion en valt daarbij het paard op F zes aan.
+
+[irina-kf7d65dfd]
+zeigt: Zwart bereidt de opmars naar d5 voor. De loper op c8 staat er voorlopig krap achter.
+irina: Zwart bereidt de opmars naar D vijf voor. De loper op C acht staat er voorlopig krap achter.
+
+[irina-kae2f717d]
+irina: Wit zet twee pionnen naast elkaar in het centrum.
+
+[irina-ke7a3f2e5]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo verliest e4 zijn dekking.
+irina: De loper pent het paard op C drie tegen de koning. Zo verliest E vier zijn dekking.
+
+[irina-kbc39d0b5]
+irina: De pion rukt op, wint ruimte en maakt het zwart krap.
+
+[irina-k68433d12]
+zeigt: Zwart valt d4 aan, het fundament van de witte pionnenketen.
+irina: Zwart valt D vier aan, het fundament van de witte pionnenketen.
+
+[irina-k2dee9520]
+irina: Wit stelt de loper de vraag: slaan of terug?
+
+[irina-k2e6a523a]
+zeigt: Wit slaat terug en steunt zo d4.
+irina: Wit slaat terug en steunt zo D vier.
+
+[irina-kc5d80cd5]
+zeigt: Op f6 zou de pion het paard slaan. Daarom gaat het naar e7.
+irina: Op F zes zou de pion het paard slaan. Daarom gaat het naar E zeven.
+
+[irina-k309e0e77]
+zeigt: De dame valt g7 aan. Daar ontbreekt de zwarte loper als verdediger.
+irina: De dame valt G zeven aan. Daar ontbreekt de zwarte loper als verdediger.
+
+[irina-k29c84582]
+zeigt: De koning brengt zich in veiligheid en dekt g7.
+irina: De koning brengt zich in veiligheid en dekt G zeven.
+
+[irina-kbe8f8cf5]
+zeigt: Zwart bereidt de opmars naar d5 voor en houdt de weg vrij voor de loper op c8.
+irina: Zwart bereidt de opmars naar D vijf voor en houdt de weg vrij voor de loper op C acht.
+
+[irina-k41b81e23]
+irina: Zwart ruilt in het centrum en lokt het paard naar voren.
+
+[irina-k1a483990]
+zeigt: De loper komt voor de pionnen en valt het paard op e4 aan.
+irina: De loper komt voor de pionnen en valt het paard op E vier aan.
+
+[irina-k0a211eb3]
+zeigt: Het paard wijkt uit en valt zelf de loper op f5 aan.
+irina: Het paard wijkt uit en valt zelf de loper op F vijf aan.
+
+[irina-k40a40a9d]
+irina: De loper wijkt uit en blijft op dezelfde diagonaal.
+
+[irina-ka46ed3cf]
+irina: Wit dreigt de loper met de volgende pionzet op te sluiten.
+
+[irina-kc52c4b37]
+zeigt: De pion geeft de loper een vluchtveld op h7.
+irina: De pion geeft de loper een vluchtveld op H zeven.
+
+[irina-k60ca24a2]
+zeigt: Het paard komt in het spel en wil verder naar e5.
+irina: Het paard komt in het spel en wil verder naar E vijf.
+
+[irina-k085f7a3b]
+zeigt: Het paard komt in het spel en bewaakt e5.
+irina: Het paard komt in het spel en bewaakt E vijf.
+
+[irina-kd9e5d5d9]
+zeigt: De pion wint ruimte en valt de loper op g6 aan.
+irina: De pion wint ruimte en valt de loper op G zes aan.
+
+[irina-k765df66a]
+zeigt: Zo krijgt de sterke loper op h7 een ruil aangeboden.
+irina: Zo krijgt de sterke loper op H zeven een ruil aangeboden.
+
+[irina-k51189b69]
+irina: Zwart gaat op de ruil in.
+
+[irina-ke457b336]
+irina: De dame slaat terug en komt zo in het spel.
+
+[irina-k90fcfd24]
+irina: Zwart laat wit voorlopig het centrum en valt het later aan.
+
+[irina-kdf66107a]
+zeigt: De loper krijgt een plek op g7. Vandaar kijkt hij dwars over het bord.
+irina: De loper krijgt een plek op G zeven. Vandaar kijkt hij dwars over het bord.
+
+[irina-k6599ba2a]
+zeigt: De loper steunt d4 en maakt de weg vrij voor de dame en de lange rokade.
+irina: De loper steunt D vier en maakt de weg vrij voor de dame en de lange rokade.
+
+[irina-k575d737e]
+irina: De loper neemt zijn plek op de lange diagonaal in. Binnenkort kan er gerokeerd worden.
+
+[irina-k580917fb]
+zeigt: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar h6.
+irina: De dame maakt de weg vrij voor de lange rokade en steunt een loperzet naar H zes.
+
+[irina-kfd38c6e4]
+zeigt: Zwart bereidt de opmars naar b5 voor.
+irina: Zwart bereidt de opmars naar B vijf voor.
+
+[irina-kcac2964d]
+zeigt: De pion steunt e4 en houdt het paard weg van g4.
+irina: De pion steunt E vier en houdt het paard weg van G vier.
+
+[irina-kdf46d93a]
+zeigt: Zwart rukt op de damevleugel op en dreigt het paard van c3 te verjagen.
+irina: Zwart rukt op de damevleugel op en dreigt het paard van C drie te verjagen.
+
+[irina-kb7284425]
+zeigt: De loper staat op de lange diagonaal en mikt op d4.
+irina: De loper staat op de lange diagonaal en mikt op D vier.
+
+[irina-kac76161c]
+zeigt: De pion remt de opmars naar e5 af.
+irina: De pion remt de opmars naar E vijf af.
+
+[irina-k9dbed7bb]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar c5.
+irina: Het paard komt in het spel en helpt later bij de opmars naar C vijf.
+
+[irina-k2352c0cd]
+irina: Wit slaat de pion en lokt de dame naar buiten.
+
+[irina-k43caae8a]
+irina: Zwart haalt de pion terug. Daardoor staat de dame wel vroeg in het open veld.
+
+[irina-k74032737]
+zeigt: Het paard komt in het spel en valt de dame op d5 aan.
+irina: Het paard komt in het spel en valt de dame op D vijf aan.
+
+[irina-kf9083cd6]
+irina: De dame gaat naar de rand. Daar wordt ze niet zo snel verjaagd.
+
+[irina-kf2f17a3c]
+zeigt: Het paard komt in het spel en bewaakt d5.
+irina: Het paard komt in het spel en bewaakt D vijf.
+
+[irina-kffe841f8]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e5.
+irina: Ook dit paard houdt het centrum in het oog, vooral E vijf.
+
+[irina-k2f9d640b]
+irina: De loper komt naar buiten voordat de e-pion zijn weg blokkeert.
+
+[irina-k6ed92812]
+zeigt: Het paard valt e4 aan en lokt de witte pionnen naar voren.
+irina: Het paard valt E vier aan en lokt de witte pionnen naar voren.
+
+[irina-kfc29ae61]
+zeigt: De pion valt e5 aan.
+irina: De pion valt E vijf aan.
+
+[irina-kd065d103]
+zeigt: De loper pent het paard op f3 tegen de dame.
+irina: De loper pent het paard op F drie tegen de dame.
+
+[irina-k57e3a68d]
+irina: De loper heft de penning op en maakt plaats voor de rokade.
+
+[irina-k1996922a]
+zeigt: De pion geeft het paard op d5 stevige steun.
+irina: De pion geeft het paard op D vijf stevige steun.
+
+[irina-k234cf48d]
+zeigt: De pion wint ruimte en valt het paard op d5 aan.
+irina: De pion wint ruimte en valt het paard op D vijf aan.
+
+[irina-k6d7a4636]
+zeigt: Het paard wijkt uit en valt c4 aan.
+irina: Het paard wijkt uit en valt C vier aan.
+
+[irina-k51c84c03]
+irina: Zwart brengt eerst een paard uit en laat het plan nog open.
+
+[irina-k72fb95cf]
+zeigt: De loper krijgt een plek op b7. Vandaar kijkt hij dwars over het bord.
+irina: De loper krijgt een plek op B zeven. Vandaar kijkt hij dwars over het bord.
+
+[irina-k5f3c0f79]
+zeigt: De loper neemt e4 in het vizier.
+irina: De loper neemt E vier in het vizier.
+
+[irina-kc43208d4]
+zeigt: De loper dekt e4 en maakt plaats voor de rokade.
+irina: De loper dekt E vier en maakt plaats voor de rokade.
+
+[irina-k1d499a7d]
+zeigt: De pion maakt de weg vrij voor de loper op f8.
+irina: De pion maakt de weg vrij voor de loper op F acht.
+
+[irina-ked663beb]
+zeigt: De pion valt d4 vanaf de zijkant aan.
+irina: De pion valt D vier vanaf de zijkant aan.
+
+[irina-kbd500dfe]
+zeigt: De pion geeft d4 stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+irina: De pion geeft D vier stevige steun. Wordt daar geslagen, dan slaat een pion terug.
+
+[irina-k0ad9bdd2]
+irina: Wit bezet het centrum. De dame dekt deze pion meteen.
+
+[irina-k1bc5d92a]
+zeigt: Het paard komt in het spel en voorkomt dat wit meteen e4 speelt.
+irina: Het paard komt in het spel en voorkomt dat wit meteen E vier speelt.
+
+[irina-ke5d7674a]
+zeigt: Wit wint ruimte en krijgt d5 onder controle.
+irina: Wit wint ruimte en krijgt D vijf onder controle.
+
+[irina-k5245a0e4]
+zeigt: Het paard komt in het spel en bereidt e4 voor.
+irina: Het paard komt in het spel en bereidt E vier voor.
+
+[irina-kc91590a0]
+zeigt: De loper pent het paard op c3 tegen de koning. Zo komt de pion nog niet op e4.
+irina: De loper pent het paard op C drie tegen de koning. Zo komt de pion nog niet op E vier.
+
+[irina-k8da64683]
+zeigt: De dame dekt c3. Na een ruil slaat zij daar terug, zonder dubbelpion.
+irina: De dame dekt C drie. Na een ruil slaat zij daar terug, zonder dubbelpion.
+
+[irina-kf6d6ee86]
+irina: De loper slaat het paard voordat hij wordt verjaagd.
+
+[irina-k93a48f88]
+irina: De dame slaat terug. Wit heeft nu beide lopers tegen loper en paard.
+
+[irina-k5f36e5ce]
+zeigt: Zwart houdt in het centrum stand en valt c4 aan.
+irina: Zwart houdt in het centrum stand en valt C vier aan.
+
+[irina-kc60ff928]
+irina: Zwart slaat de pion en lokt de dame naar voren.
+
+[irina-kf9187f05]
+irina: De dame haalt de pion terug.
+
+[irina-kc9e3cf1e]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g2.
+irina: Ook deze loper gaat naar de lange diagonaal, naar G twee.
+
+[irina-k0600edb2]
+zeigt: De loper valt c4 aan en stoort de opbouw van wit.
+irina: De loper valt C vier aan en stoort de opbouw van wit.
+
+[irina-k16ce23d1]
+zeigt: De pion geeft c4 steun.
+irina: De pion geeft C vier steun.
+
+[irina-kfe21a466]
+irina: Het schaak lokt de witte loper naar een slechter veld.
+
+[irina-k4e3497e6]
+irina: De loper gaat ertussen staan en biedt een ruil aan.
+
+[irina-k16a3f7a6]
+zeigt: De loper gaat terug. Op d2 staat de witte loper nu zijn eigen stukken in de weg.
+irina: De loper gaat terug. Op D twee staat de witte loper nu zijn eigen stukken in de weg.
+
+[irina-kff5a0072]
+zeigt: Zwart bereidt de opmars naar d5 voor.
+irina: Zwart bereidt de opmars naar D vijf voor.
+
+[irina-k444308b3]
+zeigt: De loper vindt een beter veld en maakt d2 vrij voor het paard.
+irina: De loper vindt een beter veld en maakt D twee vrij voor het paard.
+
+[irina-k1b311b89]
+zeigt: De loper krijgt een plek op g2. Vandaar kijkt hij dwars over het bord.
+irina: De loper krijgt een plek op G twee. Vandaar kijkt hij dwars over het bord.
+
+[irina-ke062d4bf]
+zeigt: De loper neemt d5 in het vizier.
+irina: De loper neemt D vijf in het vizier.
+
+[irina-k300e6dee]
+irina: Zwart slaat de pion en opent daarbij de diagonaal voor de witte loper.
+
+[irina-k401100aa]
+zeigt: De dame valt c4 aan en wil de pion terughalen.
+irina: De dame valt C vier aan en wil de pion terughalen.
+
+[irina-k97f9ef4a]
+zeigt: De pion wint ruimte en valt de dame op c4 aan.
+irina: De pion wint ruimte en valt de dame op C vier aan.
+
+[irina-kca6ee5d3]
+irina: De dame wijkt uit en blijft op de c-lijn.
+
+[irina-ke506928e]
+irina: De loper gaat op de lange diagonaal tegenover de witte loper staan.
+
+[irina-k643c50ab]
+irina: Wit bouwt een breed pionnencentrum.
+
+[irina-k67adc99c]
+zeigt: Het paard dekt d4 en komt meteen in het spel.
+irina: Het paard dekt D vier en komt meteen in het spel.
+
+[irina-kc359970b]
+zeigt: Zwart houdt in het centrum stand en valt d4 aan.
+irina: Zwart houdt in het centrum stand en valt D vier aan.
+
+[irina-k9ac44b9c]
+zeigt: Het paard verhoogt de druk op d4.
+irina: Het paard verhoogt de druk op D vier.
+
+[irina-kdae041d3]
+zeigt: De pion wint ruimte en valt het paard op c6 aan.
+irina: De pion wint ruimte en valt het paard op C zes aan.
+
+[irina-k99527a0b]
+irina: Het paard wijkt uit naar de koningsvleugel. Daar wil zwart aanvallen.
+
+[irina-k84f83560]
+irina: Wit ruilt en lokt het paard naar het centrum.
+
+[irina-k99fb36f5]
+irina: Het paard ruilt zich af in plaats van terug te gaan.
+
+[irina-k1292c265]
+zeigt: Op e2 dekt het paard d4. Komt er een loper op g4, dan verjaagt de f-pion hem.
+irina: Op E twee dekt het paard D vier. Komt er een loper op G vier, dan verjaagt de f-pion hem.
+
+[irina-k8a2d5d3b]
+zeigt: De loper geeft d4 nog meer steun.
+irina: De loper geeft D vier nog meer steun.
+
+[irina-kf90e7169]
+irina: De pion schuift voorbij en maakt het zwart krap.
+
+[irina-ke6fdae88]
+zeigt: De pion valt d5 vanaf de zijkant aan.
+irina: De pion valt D vijf vanaf de zijkant aan.
+
+[irina-kfcb2885b]
+zeigt: Het paard dekt d5 en komt meteen in het spel.
+irina: Het paard dekt D vijf en komt meteen in het spel.
+
+[irina-k8c216a20]
+irina: Zwart ruilt en opent de e-lijn.
+
+[irina-k4688a8da]
+irina: De pion slaat terug en houdt het ruimtevoordeel vast.
+
+[irina-k36ccb9d3]
+zeigt: Het paard komt in het spel en bereidt e5 voor.
+irina: Het paard komt in het spel en bereidt E vijf voor.
+
+[irina-k2a9ecb5c]
+zeigt: De toren gaat naar de e-lijn en valt e4 aan.
+irina: De toren gaat naar de e-lijn en valt E vier aan.
+
+[irina-kc02f6736]
+irina: Zwart offert een pion om lijnen op de damevleugel te openen.
+
+[irina-k41c76bf2]
+irina: Wit neemt het aanbod aan en heeft een pion meer.
+
+[irina-k3c669dc8]
+irina: Zwart biedt meteen de volgende ruil aan om de a-lijn te openen.
+
+[irina-kd441dbba]
+irina: Wit slaat ook de tweede pion.
+
+[irina-kd7c864f7]
+irina: De loper haalt één pion terug en staat op een lange diagonaal.
+
+[irina-k45ee305f]
+irina: De pion bezet het centrum, ook al worden nu de lopers geruild.
+
+[irina-k43d52d31]
+irina: Na de ruil moet de witte koning terugslaan en kan hij niet meer rokeren.
+
+[irina-ka159d9e0]
+zeigt: De koning slaat terug en gaat later via g2 naar een veilige plek.
+irina: De koning slaat terug en gaat later via G twee naar een veilige plek.
+
+[irina-k7d28a4dd]
+zeigt: Zwart houdt in het centrum stand en voorkomt dat wit ook nog e4 speelt.
+irina: Zwart houdt in het centrum stand en voorkomt dat wit ook nog E vier speelt.
+
+[irina-kb7c6e1af]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f1.
+irina: De pion steunt D vier en opent de weg voor de loper op F één.
+
+[irina-kc46d34df]
+zeigt: Deze pion steunt d5 en maakt plaats voor de loper op f8.
+irina: Deze pion steunt D vijf en maakt plaats voor de loper op F acht.
+
+[irina-k1e433f29]
+zeigt: Dit paard ondersteunt de opmars naar e4.
+irina: Dit paard ondersteunt de opmars naar E vier.
+
+[irina-k8cce69e3]
+zeigt: Zo krijgt de sterke loper op f4 een ruil aangeboden.
+irina: Zo krijgt de sterke loper op F vier een ruil aangeboden.
+
+[irina-k3b40f571]
+irina: De loper wijkt uit. Slaat zwart hem, dan gaat voor wit de h-lijn open.
+
+[irina-ke11781a2]
+zeigt: De loper mikt op h7, vlak naast de zwarte koning.
+irina: De loper mikt op H zeven, vlak naast de zwarte koning.
+
+[irina-k180d4eab]
+zeigt: De loper valt het paard op f6 aan, nog voordat zwart zich opstelt.
+irina: De loper valt het paard op F zes aan, nog voordat zwart zich opstelt.
+
+[irina-k5e7eec54]
+zeigt: Het paard wijkt uit en valt zelf de loper op g5 aan.
+irina: Het paard wijkt uit en valt zelf de loper op G vijf aan.
+
+[irina-k38904ba1]
+irina: De loper wijkt uit en blijft actief.
+
+[irina-kc27f7cde]
+zeigt: De pion valt het paard op e4 aan.
+irina: De pion valt het paard op E vier aan.
+
+[irina-k3dc4a34c]
+irina: Het schaak geeft zwart tijd voor het paard.
+
+[irina-kd33c3f93]
+zeigt: De pion gaat ertussen staan en steunt d4.
+irina: De pion gaat ertussen staan en steunt D vier.
+
+[irina-k18123f1b]
+zeigt: De pion steunt d5 en houdt de weg vrij voor de loper op c8.
+irina: De pion steunt D vijf en houdt de weg vrij voor de loper op C acht.
+
+[irina-k7cc65af9]
+zeigt: Het paard verhoogt de druk op d5.
+irina: Het paard verhoogt de druk op D vijf.
+
+[irina-kf8b54d32]
+zeigt: Zwart slaat de pion en wil hem met b5 vasthouden.
+irina: Zwart slaat de pion en wil hem met B vijf vasthouden.
+
+[irina-kec383134]
+zeigt: De pion voorkomt dat zwart met b5 de pion op c4 dekt.
+irina: De pion voorkomt dat zwart met B vijf de pion op C vier dekt.
+
+[irina-k879a770f]
+zeigt: Wit opent voor de loper de weg naar de pion op c4.
+irina: Wit opent voor de loper de weg naar de pion op C vier.
+
+[irina-kab450c6e]
+irina: De loper haalt de pion terug.
+
+[irina-k25264681]
+irina: Zwart slaat de pion en laat wit daarvoor het centrum.
+
+[irina-k39be3a3e]
+irina: In plaats van te dekken biedt zwart zelf een pion aan.
+
+[irina-k9aef1522]
+irina: De pion rukt ver op en stoort wit bij de ontwikkeling.
+
+[irina-k5ed1759b]
+zeigt: Het paard komt in het spel en valt meteen d4 aan.
+irina: Het paard komt in het spel en valt meteen D vier aan.
+
+[irina-k50e129fd]
+zeigt: Het paard dekt d4 en valt tegelijk e5 aan.
+irina: Het paard dekt D vier en valt tegelijk E vijf aan.
+
+[irina-k9bf74836]
+zeigt: De loper komt in het spel en valt c4 aan.
+irina: De loper komt in het spel en valt C vier aan.
+
+[irina-ke65d061e]
+zeigt: Het paard komt in het spel en bewaakt e4.
+irina: Het paard komt in het spel en bewaakt E vier.
+
+[irina-k0ea50900]
+zeigt: De f-pion controleert e4 en maakt plaats voor spel op de koningsvleugel.
+irina: De f-pion controleert E vier en maakt plaats voor spel op de koningsvleugel.
+
+[irina-k4bdc4cff]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar g7.
+irina: Ook deze loper gaat naar de lange diagonaal, naar G zeven.
+
+[irina-k1b0b1d91]
+irina: Ook deze loper staat nu op een lange diagonaal en kijkt naar het centrum.
+
+[irina-k2cefdd37]
+zeigt: Zwart bereidt de opmars naar e5 voor.
+irina: Zwart bereidt de opmars naar E vijf voor.
+
+[irina-k7ce6147e]
+zeigt: Vanaf hier heeft het paard d5 in zijn greep.
+irina: Vanaf hier heeft het paard D vijf in zijn greep.
+
+[irina-k036f12ef]
+zeigt: De dame helpt bij de opmars naar e5 en kan naar de koningsvleugel.
+irina: De dame helpt bij de opmars naar E vijf en kan naar de koningsvleugel.
+
+[irina-k8b75e0f9]
+zeigt: Het paard komt in het spel en helpt later bij de opmars naar e5.
+irina: Het paard komt in het spel en helpt later bij de opmars naar E vijf.
+
+[irina-k8b9518bf]
+irina: Ook hier maakt de loper plaats voor de rokade.
+
+[irina-kafe8ec80]
+zeigt: De pion bewaakt d5 en maakt voor de dame de weg naar c7 vrij.
+irina: De pion bewaakt D vijf en maakt voor de dame de weg naar C zeven vrij.
+
+[irina-ke381f1ee]
+zeigt: De pion valt het paard op c6 aan.
+irina: De pion valt het paard op C zes aan.
+
+[irina-ke947de7f]
+zeigt: Het paard verhoogt de druk op e4.
+irina: Het paard verhoogt de druk op E vier.
+
+[irina-ka7d7495c]
+zeigt: Het paard wijkt uit. Binnenkort valt zwart met c5 de witte pionnenketen aan.
+irina: Het paard wijkt uit. Binnenkort valt zwart met C vijf de witte pionnenketen aan.
+
+[irina-kfec6788d]
+irina: Zwart sluit het centrum en verzekert zich daar van ruimte.
+
+[irina-kbd694cba]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f1.
+irina: De pion steunt D vijf en opent de weg voor de loper op F één.
+
+[irina-k0214fe84]
+irina: Zwart offert een pion voor snelle dreigingen. Bij nauwkeurig spel staat wit beter.
+
+[irina-k1d7d1c85]
+zeigt: De dame valt e5 nog een keer aan.
+irina: De dame valt E vijf nog een keer aan.
+
+[irina-k196c6ba9]
+zeigt: De dame dekt e5 vanuit het centrum.
+irina: De dame dekt E vijf vanuit het centrum.
+
+[irina-kab55c37c]
+irina: Zwart geeft de pion definitief op en opent lijnen voor zijn stukken.
+
+[irina-k3bffe516]
+zeigt: Het paard slaat terug en valt de dame op d5 aan.
+irina: Het paard slaat terug en valt de dame op D vijf aan.
+
+[irina-k46a5ba8b]
+irina: Wit brengt eerst het paard uit en houdt de pionnen nog achter de hand.
+
+[irina-k615cd4d8]
+irina: Zwart wacht ook af en brengt het paard uit.
+
+[irina-kf4a5a008]
+zeigt: Wit bereidt de opmars naar e4 voor.
+irina: Wit bereidt de opmars naar E vier voor.
+
+[irina-k6554099a]
+irina: Wit bezet nu het centrum, met de koning al in veiligheid.
+
+[irina-k9c0984a5]
+irina: Zwart houdt in het centrum net zo stand.
+
+[irina-k0f11a7c0]
+irina: Zwart neemt ruimte in het centrum.
+
+[irina-kdffdb48d]
+zeigt: De pion geeft d5 steun.
+irina: De pion geeft D vijf steun.
+
+[irina-k0bd085c9]
+zeigt: Ook deze loper gaat naar de lange diagonaal, naar b2.
+irina: Ook deze loper gaat naar de lange diagonaal, naar B twee.
+
+[irina-k0d279ea6]
+irina: Zwart wint ruimte op de damevleugel.
+
+[irina-k54f45319]
+zeigt: Het paard komt in het spel en bewaakt d4.
+irina: Het paard komt in het spel en bewaakt D vier.
+
+[irina-ke14a0bec]
+zeigt: De pion houdt de stukken van de tegenstander weg van d4.
+irina: De pion houdt de stukken van de tegenstander weg van D vier.
+
+[irina-ke86ecf1d]
+irina: Zwart zet twee pionnen naast elkaar in het centrum.
+
+[irina-k5192b2a2]
+zeigt: Wit slaat terug in het centrum en valt d5 aan.
+irina: Wit slaat terug in het centrum en valt D vijf aan.
+
+[irina-k96a38bb0]
+zeigt: De pion controleert d4 zonder meteen het centrum te bezetten.
+irina: De pion controleert D vier zonder meteen het centrum te bezetten.
+
+[irina-kdd869fd3]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d5.
+irina: Het antwoord is spiegelbeeldig: deze pion controleert D vijf.
+
+[irina-k95557877]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d5.
+irina: Ook dit paard houdt het centrum in het oog, vooral D vijf.
+
+[irina-k9dd514f2]
+irina: Wit opent het centrum zodra de koning veilig staat.
+
+[irina-kea340558]
+irina: Zwart ruilt de c-pion voor een centrumpion.
+
+[irina-k6ee8c020]
+irina: Wit neemt ruimte in het centrum.
+
+[irina-k9ac60bfd]
+zeigt: De pion controleert d5 zonder meteen het centrum te bezetten.
+irina: De pion controleert D vijf zonder meteen het centrum te bezetten.
+
+[irina-k80301352]
+zeigt: Het paard gaat naar e2, zodat de f-pion beweeglijk blijft.
+irina: Het paard gaat naar E twee, zodat de f-pion beweeglijk blijft.
+
+[irina-k890b9e4e]
+zeigt: Het paard komt in het spel en bereidt d5 voor.
+irina: Het paard komt in het spel en bereidt D vijf voor.
+
+[irina-k58ed32b8]
+irina: Wit ruilt de c-pion voor een centrumpion.
+
+[irina-k64015cca]
+zeigt: De loper valt het paard op d5 aan.
+irina: De loper valt het paard op D vijf aan.
+
+[irina-k843b95bb]
+zeigt: De pion maakt de weg vrij voor de loper op c1.
+irina: De pion maakt de weg vrij voor de loper op C één.
+
+[irina-kfb849076]
+zeigt: Het antwoord is spiegelbeeldig: deze pion controleert d4.
+irina: Het antwoord is spiegelbeeldig: deze pion controleert D vier.
+
+[irina-kb353691a]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral d4.
+irina: Ook dit paard houdt het centrum in het oog, vooral D vier.
+
+[irina-k983c5087]
+zeigt: Vanaf hier heeft het paard d4 in zijn greep.
+irina: Vanaf hier heeft het paard D vier in zijn greep.
+
+[irina-kd8573781]
+irina: Nu staan alle vier de paarden op hun natuurlijke velden.
+
+[irina-k29f2490b]
+zeigt: Ook deze pion maakt plaats voor een loper, die op c8.
+irina: Ook deze pion maakt plaats voor een loper, die op C acht.
+
+[irina-kb7776d33]
+zeigt: Wit bereidt de opmars naar b4 voor.
+irina: Wit bereidt de opmars naar B vier voor.
+
+[irina-k7a4cd553]
+zeigt: De toren helpt bij de opmars naar b4.
+irina: De toren helpt bij de opmars naar B vier.
+
+[irina-kf8ab1012]
+zeigt: Ook deze toren helpt, hier bij de opmars naar b5.
+irina: Ook deze toren helpt, hier bij de opmars naar B vijf.
+
+[irina-k8b8f0c3f]
+zeigt: Net zo houdt deze pion stukken weg van d5.
+irina: Net zo houdt deze pion stukken weg van D vijf.
+
+[irina-kbd275d59]
+zeigt: Het paard gaat naar e2 en laat de loper op g2 vrij zicht.
+irina: Het paard gaat naar E twee en laat de loper op G twee vrij zicht.
+
+[irina-kf21c6079]
+zeigt: Ook dit paard gaat naar e7, zodat de loper op g7 vrij zicht houdt.
+irina: Ook dit paard gaat naar E zeven, zodat de loper op G zeven vrij zicht houdt.
+
+[irina-kc153dbb1]
+zeigt: De pion opent de loper op f1, die nu c4 dekt.
+irina: De pion opent de loper op F één, die nu C vier dekt.
+
+[irina-k3f7fdfaf]
+zeigt: De pion steunt d5 en opent de weg voor de loper op f8.
+irina: De pion steunt D vijf en opent de weg voor de loper op F acht.
+
+[irina-k0cd79588]
+zeigt: De loper krijgt een plek op b2. Vandaar kijkt hij dwars over het bord.
+irina: De loper krijgt een plek op B twee. Vandaar kijkt hij dwars over het bord.
+
+[irina-k21eab615]
+zeigt: Ook dit paard houdt het centrum in het oog, vooral e4.
+irina: Ook dit paard houdt het centrum in het oog, vooral E vier.
+
+[irina-k204386cc]
+zeigt: Wit begint rustig. De loper krijgt een plek op g2.
+irina: Wit begint rustig. De loper krijgt een plek op G twee.
+
+[irina-keffa1cb3]
+zeigt: De pion remt de opmars naar e4 af.
+irina: De pion remt de opmars naar E vier af.
+
+[irina-k5b36b417]
+zeigt: Wit begint rustig. De loper krijgt een plek op b2.
+irina: Wit begint rustig. De loper krijgt een plek op B twee.
+
+[irina-kbdf98397]
+zeigt: De loper valt e5 van ver aan.
+irina: De loper valt E vijf van ver aan.
+
+[irina-kbb3339e8]
+zeigt: De pion maakt de weg vrij voor de loper op f1.
+irina: De pion maakt de weg vrij voor de loper op F één.
+
+[irina-k696d0c43]
+zeigt: De loper dekt e5 en maakt plaats voor de rokade.
+irina: De loper dekt E vijf en maakt plaats voor de rokade.
+
+[irina-k90112099]
+irina: Het schaak dwingt wit tot een pionzet voor de eigen koning.
+
+[irina-k9f84beb0]
+irina: De pion stopt het schaak en valt de dame aan.
+
+[irina-kd3ca7f26]
+zeigt: De dame gaat terug en dekt e5.
+irina: De dame gaat terug en dekt E vijf.
+
+[irina-kaaea690c]
+zeigt: De loper neemt e5 in het vizier.
+irina: De loper neemt E vijf in het vizier.
+
+[irina-k22e22427]
+zeigt: De f-pion controleert e5 en maakt plaats voor spel op de koningsvleugel.
+irina: De f-pion controleert E vijf en maakt plaats voor spel op de koningsvleugel.
+
+[irina-ka0a2d702]
+irina: Zwart offert een pion om snel aan te vallen.
+
+[irina-kbfa196a0]
+zeigt: Zwart valt e5 aan en wil lijnen voor de lopers openen.
+irina: Zwart valt E vijf aan en wil lijnen voor de lopers openen.
+
+[irina-k339f4de8]
+irina: De loper slaat terug en mikt op de witte koningsvleugel.
+
+[irina-k3db37426]
+zeigt: Zwart valt aan en wil het paard van f3 verjagen.
+irina: Zwart valt aan en wil het paard van F drie verjagen.
+
+[irina-k1a71739c]
+zeigt: Wit brengt eerst het paard uit. Het bewaakt d5 en e4.
+irina: Wit brengt eerst het paard uit. Het bewaakt D vijf en E vier.
+
+[irina-k8d2b6a56]
+zeigt: De pion wint ruimte en valt het paard op c3 aan.
+irina: De pion wint ruimte en valt het paard op C drie aan.
+
+[irina-k2d6472e4]
+zeigt: Het paard wijkt uit. Het wil via g3 naar de koningsvleugel.
+irina: Het paard wijkt uit. Het wil via G drie naar de koningsvleugel.
+
+[irina-k35b04eba]
+zeigt: De pion steunt d4 en opent de weg voor de loper op f8.
+irina: De pion steunt D vier en opent de weg voor de loper op F acht.
+
+[irina-k10d97776]
+zeigt: Het paard maakt de weg vrij voor de loper op f1.
+irina: Het paard maakt de weg vrij voor de loper op F één.
+
+[irina-k9b2c3acc]
+zeigt: De loper komt in het spel en bewaakt c4.
+irina: De loper komt in het spel en bewaakt C vier.
+
+[irina-k0b6c9a6f]
+zeigt: Wit wint ruimte op de damevleugel en maakt b2 vrij voor de loper.
+irina: Wit wint ruimte op de damevleugel en maakt B twee vrij voor de loper.
+
+[irina-k0804e6b1]
+zeigt: Zwart houdt in het centrum stand en valt b4 aan.
+irina: Zwart houdt in het centrum stand en valt B vier aan.
+
+[irina-k076aa94a]
+zeigt: Zwart ruilt: de loper slaat b4, wit krijgt daarvoor e5.
+irina: Zwart ruilt: de loper slaat B vier, wit krijgt daarvoor E vijf.
+
+[irina-k43154702]
+irina: De loper slaat een pion uit het centrum. Die telt zwaarder dan een pion aan de zijkant.
+
+[irina-k47eda6bf]
+irina: Wit rukt verrassend op de koningsvleugel op. Maar dat verzwakt de eigen koning.
+
+[irina-k4b4e8eb2]
+zeigt: Zwart houdt in het centrum stand en valt g4 aan.
+irina: Zwart houdt in het centrum stand en valt G vier aan.
+
+[irina-ke5a5a2a8]
+zeigt: Ook deze pion dekt: hij geeft g4 steun.
+irina: Ook deze pion dekt: hij geeft G vier steun.
+
+[irina-k6e9799ef]
+zeigt: Het paard dekt d5 en houdt de weg vrij voor de f-pion.
+irina: Het paard dekt D vijf en houdt de weg vrij voor de f-pion.
+
+[irina-k2e7c2af2]
+irina: Bekijk de zetten één voor één. Bij elke zet vertel ik je waar hij goed voor is.
+
+[irina-k40da0a7d]
+irina: Nu zet je zelf. Ik laat het stuk en het veld zien.
+
+[irina-k9b86ca19]
+irina: Gelukt! Ken je de volgende zet? Speel gewoon verder.
+
+[irina-k7898e10c]
+irina: Deze keer zonder fouten of hints. De hele reeks klopt.
+
+[irina-kdddfeb01]
+irina: Gelukt met een hint. Probeer het nu zonder hulp.
+
+[irina-k6bfcae55]
+irina: Bekeken. Probeer het nu zelf.
+
+[irina-k02a342ca]
+irina: Met hulp gelukt. Dat telt als vooruitgang.
+
+[irina-kde30d820]
+irina: Zelfstandig gelukt. We herhalen na een pauze.
+
+[irina-k6a5360a5]
+irina: Met hulp gelukt. Probeer deze reeks opnieuw om hem zelfstandig te spelen — je voortgang blijft bewaard.
+
 [irina-k13386161]
 zeigt: Bekijk de eerste zet: tik op › (volgende zet).
 irina: Bekijk de eerste zet. Tik op de pijl.
@@ -14260,20 +19461,17 @@ irina: De pion is erdoor.
 [irina-k5f8a5c42]
 irina: Te veel zetten nodig.
 
-[irina-k7049b965]
-irina: Opgelost! Sterk.
+[irina-k9c73ee21]
+irina: Goed. Zonder omwegen.
 
-[irina-k27e17ccf]
-irina: Dat was de oplossing.
+[irina-ka76a5b5e]
+irina: Opgelost. Eerst controleren, dan zetten.
 
-[irina-k3ef74fa3]
-irina: Met een hint
+[irina-k1b480903]
+irina: Opgelost, met hulp. Op een toernooi helpt niemand.
 
-[irina-k53df4c51]
-irina: Met een stukaanwijzing
-
-[irina-ke6eb0aae]
-irina: Zelf verbeterd
+[irina-k77eee645]
+irina: Niet gevonden. Prent je het patroon in.
 
 [irina-kfcb9341e]
 irina: Toren
@@ -14944,9 +20142,6 @@ irina: Ik heb nog eens gekeken: dat was helemaal geen fout.
 
 [irina-k2add913b]
 irina: Partij besproken
-
-[irina-k9b86ca19]
-irina: Gelukt! Ken je de volgende zet? Speel gewoon verder.
 
 [irina-ke601f51d]
 irina: Je slaat de pion.

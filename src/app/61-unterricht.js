@@ -85,9 +85,8 @@ function lessonRule() {
   return (start + i) % 22;
 }
 function lessonStart(p) {
-  TC.state = 'idle';
   TC.mt = null;
-  TC.p = null;
+  tacLeer();
   soPlay({ ...p, review: 1, themes_de: [lessonTitle(p)] });
 }
 function lessonTitle(p) {

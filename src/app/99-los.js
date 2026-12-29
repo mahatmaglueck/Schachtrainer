@@ -45,11 +45,7 @@ function losLink() {
               stErr(e);
             }
           } else if (g == 'inbox') {
-            goTab('heute');
-            (async () => {
-              await soLoad();
-              tdShow('inbox');
-            })();
+            soPost().catch(stErr);
           } else if (g == 'daily') {
             (async () => {
               await soLoad();

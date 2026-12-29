@@ -359,15 +359,17 @@ function wegNeu(an, from) {
   const weg = TC.weg,
     k = Math.max(0, (from ?? 1) - 1);
   // Bei gezeigter Lösung geht es dort los, wo man stehen geblieben ist.
-  if (an)
-    wegGeh(
-      x
-        ? 0
-        : Math.max(
-            0,
-            weg.steps.findIndex(s => s.k === k),
-          ),
-    );
+  if (an) {
+    const ab = x
+      ? 0
+      : Math.max(
+          0,
+          weg.steps.findIndex(s => s.k === k),
+        );
+    // Vor dem ersten gezeigten Schritt steht das Schlusswort des Trainers. Eigene Fehler beginnen gleich mit der Erklärung.
+    if (!x) weg.wort = ab;
+    wegGeh(ab);
+  }
   if (x)
     wegAlt(TC.startFen, u, line)
       .then(alt => {
@@ -414,7 +416,7 @@ function wegStep() {
   const w = TC.weg,
     s = w.steps[w.i];
   if (w.start && TC.vi < 2) return T('tac.st.start', { c: T(TC.me === 'w' ? 'own.white' : 'own.black') });
-  return wegText(s);
+  return (w.wort === w.i ? tacSchluss('zu') + ' ' : '') + wegText(s);
 }
 
 /* ---- Gegenzug probieren ----
@@ -720,8 +722,8 @@ function zZiel() {
       t: T('ende.fehler'),
       go: () =>
         auf(() => {
-          TC.inject = TC.mt = TC.p = null;
-          TC.state = 'idle';
+          TC.inject = TC.mt = null;
+          tacLeer();
           TC.own = { t: list[0].t, list, i: 0 };
           ls.set('ot-lsub', 'taktik');
           setView('taktik');

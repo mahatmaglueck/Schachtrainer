@@ -8296,6 +8296,1051 @@ gustav: White keeps the bishop and the pressure on F six.
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
 gustav: Tartakower Variation: Black solves his main problem. The C eight bishop comes into play via B seven and aims at the centre. Later Black often frees himself with C five.
 
+[gustav-k7678faae]
+gustav: White takes the centre and opens the way for queen and bishop.
+
+[gustav-k01d5582d]
+gustav: Black stands up to White in the centre and also opens queen and bishop.
+
+[gustav-k7f2f51f5]
+zeigt: The knight comes into play and attacks e5 right away.
+gustav: The knight comes into play and attacks E five right away.
+
+[gustav-k223839ed]
+zeigt: The knight protects e5 and comes into play at the same time.
+gustav: The knight protects E five and comes into play at the same time.
+
+[gustav-k32b0acff]
+zeigt: This knight helps too: it protects e4.
+gustav: This knight helps too: it protects E four.
+
+[gustav-kd01d98c0]
+gustav: Now all four knights are out. That gives the opening its name.
+
+[gustav-kc7b05c18]
+zeigt: The bishop attacks the knight on c6, which protects e5.
+gustav: The bishop attacks the knight on C six, which protects E five.
+
+[gustav-k740f96d8]
+zeigt: Black does the same and attacks the knight on c3, which protects e4.
+gustav: Black does the same and attacks the knight on C three, which protects E four.
+
+[gustav-kd1093728]
+gustav: The king is safe, and the rook comes closer to the centre.
+
+[gustav-k1d7529e0]
+gustav: This king is safe now too.
+
+[gustav-k2ebf1b30]
+zeigt: The pawn supports e4 and opens the way for the bishop on c1.
+gustav: The pawn supports E four and opens the way for the bishop on C one.
+
+[gustav-k7cc12276]
+zeigt: This pawn supports e5 and makes room for the bishop on c8.
+gustav: This pawn supports E five and makes room for the bishop on C eight.
+
+[gustav-k24801eab]
+zeigt: The bishop pins the knight on f6 to the queen.
+gustav: The bishop pins the knight on F six to the queen.
+
+[gustav-ke17501fd]
+gustav: The bishop takes the knight. After the recapture White has doubled pawns.
+
+[gustav-k279b89e0]
+gustav: White recaptures with the pawn. This frees the b-file for the rook.
+
+[gustav-kf2d773f8]
+zeigt: The queen steps out of the way: the knight wants to go via d8 to e6 and chase the bishop from there.
+gustav: The queen steps out of the way: the knight wants to go via D eight to E six and chase the bishop from there.
+
+[gustav-k66386ef7]
+zeigt: White opens the centre and attacks e5 at the same time.
+gustav: White opens the centre and attacks E five at the same time.
+
+[gustav-kf1efa5aa]
+zeigt: Black trades in the centre instead of having to keep protecting e5.
+gustav: Black trades in the centre instead of having to keep protecting E five.
+
+[gustav-k324e16e8]
+gustav: The knight wins the pawn back and stands strongly in the centre.
+
+[gustav-k102b1b53]
+zeigt: The knight goes after e4.
+gustav: The knight goes after E four.
+
+[gustav-k7ef8a92a]
+gustav: White trades knights so that the e-pawn can advance right away.
+
+[gustav-k3d391e61]
+gustav: Black recaptures with the b-pawn and strengthens the centre.
+
+[gustav-k60b17b38]
+zeigt: The pawn gains space and attacks the knight on f6.
+gustav: The pawn gains space and attacks the knight on F six.
+
+[gustav-k9a1aba38]
+zeigt: The queen pins the pawn on e5 to the king. It may not take the knight.
+gustav: The queen pins the pawn on E five to the king. It may not take the knight.
+
+[gustav-k8fc8ab50]
+zeigt: The queen breaks the pin and protects e5. Now the knight has to move.
+gustav: The queen breaks the pin and protects E five. Now the knight has to move.
+
+[gustav-kd808dad5]
+gustav: The knight steps aside and stays in the centre.
+
+[gustav-k8a68073e]
+zeigt: The pawn attacks the knight on d5.
+gustav: The pawn attacks the knight on D five.
+
+[gustav-k3da84792]
+zeigt: The bishop pins the pawn on c4: the queen stands behind it.
+gustav: The bishop pins the pawn on C four: the queen stands behind it.
+
+[gustav-kc9d70537]
+zeigt: Instead of protecting e5, Black attacks e4.
+gustav: Instead of protecting E five, Black attacks E four.
+
+[gustav-k2c5ff86d]
+zeigt: The pawn on e5 isn’t protected, so White takes it.
+gustav: The pawn on E five isn’t protected, so White takes it.
+
+[gustav-kd9a92c43]
+zeigt: First the knight is chased away. Taking on e4 at once would be a mistake.
+gustav: First the knight is chased away. Taking on E four at once would be a mistake.
+
+[gustav-ke845c33f]
+gustav: The knight brings itself to safety.
+
+[gustav-k0a46aeac]
+gustav: Black wins the pawn back.
+
+[gustav-k9418e7d4]
+zeigt: The pawn moves into the centre and makes room for the bishop on c1.
+gustav: The pawn moves into the centre and makes room for the bishop on C one.
+
+[gustav-ke3f5554c]
+zeigt: The pawn gives the knight on e4 firm support.
+gustav: The pawn gives the knight on E four firm support.
+
+[gustav-kc2a3e9b4]
+zeigt: The bishop attacks the knight on e4 and makes room for castling.
+gustav: The bishop attacks the knight on E four and makes room for castling.
+
+[gustav-k2091fa80]
+zeigt: The knight goes after d4.
+gustav: The knight goes after D four.
+
+[gustav-k59d40ac4]
+gustav: The bishop comes into play and makes room for castling.
+
+[gustav-kced7f0dc]
+zeigt: White attacks d5, the support of the knight on e4.
+gustav: White attacks D five, the support of the knight on E four.
+
+[gustav-ka25c48c4]
+zeigt: The knight attacks the bishop that keeps e4 under pressure.
+gustav: The knight attacks the bishop that keeps E four under pressure.
+
+[gustav-k112a45d0]
+zeigt: Black protects e5 with the pawn. That is solid, but the bishop on f8 is a little cramped behind it.
+gustav: Black protects E five with the pawn. That is solid, but the bishop on F eight is a little cramped behind it.
+
+[gustav-k71186382]
+zeigt: The knight protects e4 and comes into play at the same time.
+gustav: The knight protects E four and comes into play at the same time.
+
+[gustav-kd0add422]
+zeigt: This knight helps too: it protects e5.
+gustav: This knight helps too: it protects E five.
+
+[gustav-k3d8b6b8b]
+zeigt: The bishop aims at f7, Black’s weakest point.
+gustav: The bishop aims at F seven, Black’s weakest point.
+
+[gustav-k908ae3fb]
+zeigt: White offers a pawn to lure e5 away and open the f-file.
+gustav: White offers a pawn to lure E five away and open the f-file.
+
+[gustav-k0a84bbe2]
+gustav: Black accepts the offer and is a pawn up.
+
+[gustav-k017ca95b]
+zeigt: The knight comes into play and prevents a queen check on h4.
+gustav: The knight comes into play and prevents a queen check on H four.
+
+[gustav-k10c8bf25]
+zeigt: Black protects the extra pawn on f4.
+gustav: Black protects the extra pawn on F four.
+
+[gustav-kbb225024]
+gustav: White attacks the pawn chain at once, before Black can secure it.
+
+[gustav-kb12a690a]
+zeigt: The pawn attacks the knight on f3.
+gustav: The pawn attacks the knight on F three.
+
+[gustav-ke7eb6a64]
+zeigt: The knight jumps into the centre and attacks g4.
+gustav: The knight jumps into the centre and attacks G four.
+
+[gustav-kd84ffbe3]
+zeigt: The knight protects g4 and attacks e4 at the same time.
+gustav: The knight protects G four and attacks E four at the same time.
+
+[gustav-k695b348a]
+zeigt: The knight comes into play and attacks e4 right away.
+gustav: The knight comes into play and attacks E four right away.
+
+[gustav-k5e6ef746]
+zeigt: The pawn attacks e5 from the side.
+gustav: The pawn attacks E five from the side.
+
+[gustav-k30f14e57]
+zeigt: Black stands up to White in the centre and attacks e4.
+gustav: Black stands up to White in the centre and attacks E four.
+
+[gustav-kd86baec5]
+zeigt: White takes the pawn and attacks the knight on f6.
+gustav: White takes the pawn and attacks the knight on F six.
+
+[gustav-k77c12752]
+zeigt: Black prepares the push to d5. For now the bishop on c8 is cramped behind it.
+gustav: Black prepares the push to D five. For now the bishop on C eight is cramped behind it.
+
+[gustav-kdd57e152]
+gustav: White places two pawns side by side in the centre.
+
+[gustav-k6c4d6124]
+zeigt: The bishop pins the knight on c3 to the king. So e4 loses its protection.
+gustav: The bishop pins the knight on C three to the king. So E four loses its protection.
+
+[gustav-k64dfe87a]
+gustav: The pawn advances, gains space and cramps Black.
+
+[gustav-k0c8acba4]
+zeigt: Black attacks d4, the base of the white pawn chain.
+gustav: Black attacks D four, the base of the white pawn chain.
+
+[gustav-k003a5890]
+gustav: White asks the bishop the question: take or retreat?
+
+[gustav-k9624313a]
+zeigt: White recaptures and so supports d4.
+gustav: White recaptures and so supports D four.
+
+[gustav-k7556b431]
+zeigt: On f6 the pawn would take the knight. That is why it goes to e7.
+gustav: On F six the pawn would take the knight. That is why it goes to E seven.
+
+[gustav-k5f0c2289]
+zeigt: The queen attacks g7. Black’s bishop is no longer there to protect it.
+gustav: The queen attacks G seven. Black’s bishop is no longer there to protect it.
+
+[gustav-k5f2d2063]
+zeigt: The king gets to safety and protects g7.
+gustav: The king gets to safety and protects G seven.
+
+[gustav-k0f9a4d84]
+zeigt: Black prepares the push to d5 and leaves the way open for the bishop on c8.
+gustav: Black prepares the push to D five and leaves the way open for the bishop on C eight.
+
+[gustav-k3173cac8]
+gustav: Black trades in the centre and draws the knight forward.
+
+[gustav-k6188d532]
+zeigt: The bishop comes out in front of the pawns and attacks the knight on e4.
+gustav: The bishop comes out in front of the pawns and attacks the knight on E four.
+
+[gustav-k4ff5f526]
+zeigt: The knight steps aside and itself attacks the bishop on f5.
+gustav: The knight steps aside and itself attacks the bishop on F five.
+
+[gustav-kb43e2ff4]
+gustav: The bishop steps back and stays on the same diagonal.
+
+[gustav-kb22e621c]
+gustav: White threatens to trap the bishop with the next pawn move.
+
+[gustav-k24eec68c]
+zeigt: The pawn gives the bishop a retreat square on h7.
+gustav: The pawn gives the bishop a retreat square on H seven.
+
+[gustav-k84f4d5b2]
+zeigt: The knight comes into play and wants to go on to e5.
+gustav: The knight comes into play and wants to go on to E five.
+
+[gustav-k5da4bd98]
+zeigt: The knight comes into play and guards e5.
+gustav: The knight comes into play and guards E five.
+
+[gustav-k73e1bc5b]
+zeigt: The pawn gains space and attacks the bishop on g6.
+gustav: The pawn gains space and attacks the bishop on G six.
+
+[gustav-ka535a7d7]
+zeigt: This challenges the strong bishop on h7 to a trade.
+gustav: This challenges the strong bishop on H seven to a trade.
+
+[gustav-k63871afd]
+gustav: Black accepts the trade.
+
+[gustav-k2f30c71f]
+gustav: The queen recaptures and comes into play.
+
+[gustav-kfbdbdbf4]
+gustav: Black leaves White the centre for now and attacks it later.
+
+[gustav-k6403ad9d]
+zeigt: The bishop gets a place on g7. From there it aims right across the board.
+gustav: The bishop gets a place on G seven. From there it aims right across the board.
+
+[gustav-k8889394d]
+zeigt: The bishop supports d4 and clears the way for the queen and long castling.
+gustav: The bishop supports D four and clears the way for the queen and long castling.
+
+[gustav-kd2a856df]
+gustav: The bishop takes its place on the long diagonal. Castling is possible soon.
+
+[gustav-kf34a8abe]
+zeigt: The queen clears the way for long castling and supports a bishop move to h6.
+gustav: The queen clears the way for long castling and supports a bishop move to H six.
+
+[gustav-kf76a7fbc]
+zeigt: Black prepares the push to b5.
+gustav: Black prepares the push to B five.
+
+[gustav-kffd41080]
+zeigt: The pawn supports e4 and keeps the knight away from g4.
+gustav: The pawn supports E four and keeps the knight away from G four.
+
+[gustav-k5c3632ad]
+zeigt: Black advances on the queenside and threatens to chase the knight from c3.
+gustav: Black advances on the queenside and threatens to chase the knight from C three.
+
+[gustav-keed6f9b2]
+zeigt: The bishop stands on the long diagonal and aims at d4.
+gustav: The bishop stands on the long diagonal and aims at D four.
+
+[gustav-k58ea82ab]
+zeigt: The pawn slows down the push to e5.
+gustav: The pawn slows down the push to E five.
+
+[gustav-kaeda2141]
+zeigt: The knight comes into play and will help with the push to c5 later.
+gustav: The knight comes into play and will help with the push to C five later.
+
+[gustav-k72fe74ad]
+gustav: White takes the pawn and lures the queen out.
+
+[gustav-kd796bed1]
+gustav: Black wins the pawn back. In return the queen is out in the open early.
+
+[gustav-k8bd6a050]
+zeigt: The knight comes into play and attacks the queen on d5.
+gustav: The knight comes into play and attacks the queen on D five.
+
+[gustav-kd02afd07]
+gustav: The queen goes to the edge. There it isn’t chased away so easily.
+
+[gustav-k7312bd97]
+zeigt: The knight comes into play and guards d5.
+gustav: The knight comes into play and guards D five.
+
+[gustav-k1fd7b342]
+zeigt: This knight watches the centre too, above all e5.
+gustav: This knight watches the centre too, above all E five.
+
+[gustav-k1d8916a8]
+gustav: The bishop comes out before the e-pawn blocks its way.
+
+[gustav-k9ec59778]
+zeigt: The knight attacks e4 and lures the white pawns forward.
+gustav: The knight attacks E four and lures the white pawns forward.
+
+[gustav-k5d4caf64]
+zeigt: The pawn attacks e5.
+gustav: The pawn attacks E five.
+
+[gustav-k0182ac7c]
+zeigt: The bishop pins the knight on f3 to the queen.
+gustav: The bishop pins the knight on F three to the queen.
+
+[gustav-k6d669843]
+gustav: The bishop breaks the pin and makes room for castling.
+
+[gustav-k61db2896]
+zeigt: The pawn gives the knight on d5 firm support.
+gustav: The pawn gives the knight on D five firm support.
+
+[gustav-k5bf18d89]
+zeigt: The pawn gains space and attacks the knight on d5.
+gustav: The pawn gains space and attacks the knight on D five.
+
+[gustav-kc11cefce]
+zeigt: The knight steps aside and attacks c4.
+gustav: The knight steps aside and attacks C four.
+
+[gustav-kb07abfb2]
+gustav: Black brings out a knight first and doesn’t show the plan yet.
+
+[gustav-k94a69024]
+zeigt: The bishop gets a place on b7. From there it aims right across the board.
+gustav: The bishop gets a place on B seven. From there it aims right across the board.
+
+[gustav-ke1366abb]
+zeigt: The bishop sets its sights on e4.
+gustav: The bishop sets its sights on E four.
+
+[gustav-kbb3a7924]
+zeigt: The bishop protects e4 and makes room for castling.
+gustav: The bishop protects E four and makes room for castling.
+
+[gustav-kc132106f]
+zeigt: The pawn clears the way for the bishop on f8.
+gustav: The pawn clears the way for the bishop on F eight.
+
+[gustav-k448e51c0]
+zeigt: The pawn attacks d4 from the side.
+gustav: The pawn attacks D four from the side.
+
+[gustav-k8e0b4aee]
+zeigt: The pawn gives d4 firm support. If there is a capture there, a pawn takes back.
+gustav: The pawn gives D four firm support. If there is a capture there, a pawn takes back.
+
+[gustav-k0327cb66]
+gustav: White takes the centre. The queen already protects this pawn.
+
+[gustav-k045f71ff]
+zeigt: The knight comes into play and stops White from playing e4 right away.
+gustav: The knight comes into play and stops White from playing E four right away.
+
+[gustav-k76357f31]
+zeigt: White gains space and takes control of d5.
+gustav: White gains space and takes control of D five.
+
+[gustav-k3a45110f]
+zeigt: The knight comes into play and prepares e4.
+gustav: The knight comes into play and prepares E four.
+
+[gustav-k480367f4]
+zeigt: The bishop pins the knight on c3 to the king. So the pawn can’t go to e4 yet.
+gustav: The bishop pins the knight on C three to the king. So the pawn can’t go to E four yet.
+
+[gustav-kb3023d27]
+zeigt: The queen protects c3. After a trade it recaptures there, without doubled pawns.
+gustav: The queen protects C three. After a trade it recaptures there, without doubled pawns.
+
+[gustav-k6ee1ee30]
+gustav: The bishop takes the knight before it is chased away.
+
+[gustav-k22df3c9d]
+gustav: The queen recaptures. White now has both bishops against bishop and knight.
+
+[gustav-k234d9a71]
+zeigt: Black stands up to White in the centre and attacks c4.
+gustav: Black stands up to White in the centre and attacks C four.
+
+[gustav-kc95bffdc]
+gustav: Black takes the pawn and draws the queen forward.
+
+[gustav-kd33fe0d2]
+gustav: The queen wins the pawn back.
+
+[gustav-k458a9c9a]
+zeigt: This bishop is also headed for the long diagonal, to g2.
+gustav: This bishop is also headed for the long diagonal, to G two.
+
+[gustav-k61ba6ed6]
+zeigt: The bishop attacks c4 and disturbs White’s set-up.
+gustav: The bishop attacks C four and disturbs White’s set-up.
+
+[gustav-k9ede3ea8]
+zeigt: The pawn supports c4.
+gustav: The pawn supports C four.
+
+[gustav-k4ffda4f2]
+gustav: The check draws the white bishop to a worse square.
+
+[gustav-k167915dd]
+gustav: The bishop steps in between and offers a trade.
+
+[gustav-kc4ff427b]
+zeigt: The bishop goes back. On d2 the white bishop now stands in the way of its own pieces.
+gustav: The bishop goes back. On D two the white bishop now stands in the way of its own pieces.
+
+[gustav-k050e33a2]
+zeigt: Black prepares the push to d5.
+gustav: Black prepares the push to D five.
+
+[gustav-k5c3af1ac]
+zeigt: The bishop finds a better square and clears d2 for the knight.
+gustav: The bishop finds a better square and clears D two for the knight.
+
+[gustav-k740c378a]
+zeigt: The bishop gets a place on g2. From there it aims right across the board.
+gustav: The bishop gets a place on G two. From there it aims right across the board.
+
+[gustav-k548da565]
+zeigt: The bishop sets its sights on d5.
+gustav: The bishop sets its sights on D five.
+
+[gustav-ke049b9e0]
+gustav: Black takes the pawn and in doing so opens the diagonal for the white bishop.
+
+[gustav-k313a2d92]
+zeigt: The queen attacks c4 and wants to win the pawn back.
+gustav: The queen attacks C four and wants to win the pawn back.
+
+[gustav-k8fdbfb80]
+zeigt: The pawn gains space and attacks the queen on c4.
+gustav: The pawn gains space and attacks the queen on C four.
+
+[gustav-ke523b636]
+gustav: The queen steps back and stays on the c-file.
+
+[gustav-k3b4eb228]
+gustav: The bishop faces the white bishop on the long diagonal.
+
+[gustav-k5d273ec8]
+gustav: White builds a broad pawn centre.
+
+[gustav-ke874fe0f]
+zeigt: The knight protects d4 and comes into play at the same time.
+gustav: The knight protects D four and comes into play at the same time.
+
+[gustav-ke26dbb74]
+zeigt: Black stands up to White in the centre and attacks d4.
+gustav: Black stands up to White in the centre and attacks D four.
+
+[gustav-k988b75a2]
+zeigt: The knight increases the pressure on d4.
+gustav: The knight increases the pressure on D four.
+
+[gustav-k3c074afb]
+zeigt: The pawn gains space and attacks the knight on c6.
+gustav: The pawn gains space and attacks the knight on C six.
+
+[gustav-k7f7bd1cd]
+gustav: The knight steps aside and goes to the kingside. That is where Black wants to attack.
+
+[gustav-kbe9a6fee]
+gustav: White trades and draws the knight into the centre.
+
+[gustav-k098818ed]
+gustav: The knight trades itself off instead of retreating.
+
+[gustav-k3400d3b9]
+zeigt: From e2 the knight protects d4. If a bishop comes to g4, the f-pawn chases it away.
+gustav: From E two the knight protects D four. If a bishop comes to G four, the f-pawn chases it away.
+
+[gustav-k286c7094]
+zeigt: The bishop gives d4 even more support.
+gustav: The bishop gives D four even more support.
+
+[gustav-k842326e5]
+gustav: The pawn moves past and cramps Black.
+
+[gustav-ka96024d1]
+zeigt: The pawn attacks d5 from the side.
+gustav: The pawn attacks D five from the side.
+
+[gustav-k1a7d83ec]
+zeigt: The knight protects d5 and comes into play at the same time.
+gustav: The knight protects D five and comes into play at the same time.
+
+[gustav-k920f8d81]
+gustav: Black trades and opens the e-file.
+
+[gustav-k04a3933c]
+gustav: The pawn recaptures and keeps the space advantage.
+
+[gustav-k18429cf2]
+zeigt: The knight comes into play and prepares e5.
+gustav: The knight comes into play and prepares E five.
+
+[gustav-k4f54453f]
+zeigt: The rook goes to the e-file and attacks e4.
+gustav: The rook goes to the e-file and attacks E four.
+
+[gustav-k1b74c5e7]
+gustav: Black sacrifices a pawn to open files on the queenside.
+
+[gustav-k37820034]
+gustav: White accepts the offer and is a pawn up.
+
+[gustav-k84105bb0]
+gustav: Black offers the next trade right away to open the a-file.
+
+[gustav-ka3adf7b6]
+gustav: White takes the second pawn too.
+
+[gustav-k0c2c330d]
+gustav: The bishop wins one pawn back and stands on a long diagonal.
+
+[gustav-k815b6bed]
+gustav: The pawn takes the centre, even though the bishops now get traded.
+
+[gustav-kb8a73b28]
+gustav: After this trade the white king has to recapture and can no longer castle.
+
+[gustav-k30462ad1]
+zeigt: The king recaptures and later goes to safety via g2.
+gustav: The king recaptures and later goes to safety via G two.
+
+[gustav-kbed070d2]
+zeigt: Black stands up to White in the centre and stops White from playing e4 as well.
+gustav: Black stands up to White in the centre and stops White from playing E four as well.
+
+[gustav-kb9b0ab6e]
+zeigt: The pawn supports d4 and opens the way for the bishop on f1.
+gustav: The pawn supports D four and opens the way for the bishop on F one.
+
+[gustav-kc9de5966]
+zeigt: This pawn supports d5 and makes room for the bishop on f8.
+gustav: This pawn supports D five and makes room for the bishop on F eight.
+
+[gustav-kce6e58fe]
+zeigt: This knight supports the push to e4.
+gustav: This knight supports the push to E four.
+
+[gustav-k320a34c0]
+zeigt: This challenges the strong bishop on f4 to a trade.
+gustav: This challenges the strong bishop on F four to a trade.
+
+[gustav-k92114a3e]
+gustav: The bishop steps back. If Black takes it, the h-file opens for White.
+
+[gustav-kd79ea519]
+zeigt: The bishop aims at h7, right next to the black king.
+gustav: The bishop aims at H seven, right next to the black king.
+
+[gustav-k852feb41]
+zeigt: The bishop attacks the knight on f6 before Black can set up.
+gustav: The bishop attacks the knight on F six before Black can set up.
+
+[gustav-k046253ad]
+zeigt: The knight steps aside and itself attacks the bishop on g5.
+gustav: The knight steps aside and itself attacks the bishop on G five.
+
+[gustav-k152a29fe]
+gustav: The bishop steps aside and stays active.
+
+[gustav-k3dbfa6a8]
+zeigt: The pawn attacks the knight on e4.
+gustav: The pawn attacks the knight on E four.
+
+[gustav-k2792f488]
+gustav: The check gives Black time for the knight.
+
+[gustav-k3a7a59c6]
+zeigt: The pawn steps in between and supports d4.
+gustav: The pawn steps in between and supports D four.
+
+[gustav-k287ea0a2]
+zeigt: The pawn supports d5 and leaves the way open for the bishop on c8.
+gustav: The pawn supports D five and leaves the way open for the bishop on C eight.
+
+[gustav-kfa8e4e7f]
+zeigt: The knight increases the pressure on d5.
+gustav: The knight increases the pressure on D five.
+
+[gustav-k21ccfde0]
+zeigt: Black takes the pawn and wants to hold on to it with b5.
+gustav: Black takes the pawn and wants to hold on to it with B five.
+
+[gustav-k228d240e]
+zeigt: The pawn stops Black from protecting the pawn on c4 with b5.
+gustav: The pawn stops Black from protecting the pawn on C four with B five.
+
+[gustav-k5e0cff93]
+zeigt: White opens the bishop’s way to the pawn on c4.
+gustav: White opens the bishop’s way to the pawn on C four.
+
+[gustav-k02f1eafb]
+gustav: The bishop wins the pawn back.
+
+[gustav-k1b758e9b]
+gustav: Black takes the pawn and in return leaves White the centre.
+
+[gustav-k03a1a751]
+gustav: Instead of protecting, Black offers a pawn too.
+
+[gustav-ka8df196c]
+gustav: The pawn advances far and disturbs White’s development.
+
+[gustav-kd3cab203]
+zeigt: The knight comes into play and attacks d4 right away.
+gustav: The knight comes into play and attacks D four right away.
+
+[gustav-kfce30145]
+zeigt: The knight protects d4 and attacks e5 at the same time.
+gustav: The knight protects D four and attacks E five at the same time.
+
+[gustav-k84b12240]
+zeigt: The bishop comes into play and attacks c4.
+gustav: The bishop comes into play and attacks C four.
+
+[gustav-k7fa731b5]
+zeigt: The knight comes into play and guards e4.
+gustav: The knight comes into play and guards E four.
+
+[gustav-k13094f0d]
+zeigt: The f-pawn takes control of e4 and makes room for play on the kingside.
+gustav: The f-pawn takes control of E four and makes room for play on the kingside.
+
+[gustav-ka7966fd3]
+zeigt: This bishop is also headed for the long diagonal, to g7.
+gustav: This bishop is also headed for the long diagonal, to G seven.
+
+[gustav-ka1be5924]
+gustav: This bishop is now on a long diagonal too and aims at the centre.
+
+[gustav-kfa8f88f9]
+zeigt: Black prepares the push to e5.
+gustav: Black prepares the push to E five.
+
+[gustav-k98c1abab]
+zeigt: From here the knight keeps a grip on d5.
+gustav: From here the knight keeps a grip on D five.
+
+[gustav-k4dd88468]
+zeigt: The queen helps with the push to e5 and can switch to the kingside.
+gustav: The queen helps with the push to E five and can switch to the kingside.
+
+[gustav-k83628783]
+zeigt: The knight comes into play and will help with the push to e5 later.
+gustav: The knight comes into play and will help with the push to E five later.
+
+[gustav-k57d3ac50]
+gustav: Here too, the bishop makes room for castling.
+
+[gustav-k5d3cf2a1]
+zeigt: The pawn guards d5 and opens the queen’s way to c7.
+gustav: The pawn guards D five and opens the queen’s way to C seven.
+
+[gustav-k78308320]
+zeigt: The pawn attacks the knight on c6.
+gustav: The pawn attacks the knight on C six.
+
+[gustav-k672359bd]
+zeigt: The knight increases the pressure on e4.
+gustav: The knight increases the pressure on E four.
+
+[gustav-k0b447bfb]
+zeigt: The knight steps aside. Soon Black attacks the white pawn chain with c5.
+gustav: The knight steps aside. Soon Black attacks the white pawn chain with C five.
+
+[gustav-k7a56a41f]
+gustav: Black closes the centre and secures space there.
+
+[gustav-kfb14be85]
+zeigt: The pawn supports d5 and opens the way for the bishop on f1.
+gustav: The pawn supports D five and opens the way for the bishop on F one.
+
+[gustav-kf956041a]
+gustav: Black sacrifices a pawn for quick threats. With accurate play White is better.
+
+[gustav-k46846df0]
+zeigt: The queen attacks e5 once more.
+gustav: The queen attacks E five once more.
+
+[gustav-k490b22c7]
+zeigt: The queen protects e5 from the centre.
+gustav: The queen protects E five from the centre.
+
+[gustav-kd65a28cd]
+gustav: Black gives up the pawn for good and opens lines for the pieces.
+
+[gustav-kcab37fd5]
+zeigt: The knight recaptures and attacks the queen on d5.
+gustav: The knight recaptures and attacks the queen on D five.
+
+[gustav-k72eb3572]
+gustav: White brings out the knight first and keeps the pawns flexible.
+
+[gustav-k6b96f5bd]
+gustav: Black waits as well and brings out the knight.
+
+[gustav-k2ae7e8fa]
+zeigt: White prepares the push to e4.
+gustav: White prepares the push to E four.
+
+[gustav-k3506d9b6]
+gustav: White takes the centre now, with the king already safe.
+
+[gustav-kb435e5f5]
+gustav: Black stands up in the centre in just the same way.
+
+[gustav-k4df4224a]
+gustav: Black takes space in the centre.
+
+[gustav-ke5df1210]
+zeigt: The pawn supports d5.
+gustav: The pawn supports D five.
+
+[gustav-ke0e0079d]
+zeigt: This bishop is also headed for the long diagonal, to b2.
+gustav: This bishop is also headed for the long diagonal, to B two.
+
+[gustav-kee4199b4]
+gustav: Black gains space on the queenside.
+
+[gustav-k110fe4ba]
+zeigt: The knight comes into play and guards d4.
+gustav: The knight comes into play and guards D four.
+
+[gustav-k86cdee5e]
+zeigt: The pawn keeps the opponent’s pieces away from d4.
+gustav: The pawn keeps the opponent’s pieces away from D four.
+
+[gustav-k0c1d5200]
+gustav: Black places two pawns side by side in the centre.
+
+[gustav-kec4e41e3]
+zeigt: White strikes back in the centre and attacks d5.
+gustav: White strikes back in the centre and attacks D five.
+
+[gustav-k05bb1a10]
+zeigt: The pawn takes control of d4 without occupying the centre right away.
+gustav: The pawn takes control of D four without occupying the centre right away.
+
+[gustav-kfa089e7f]
+zeigt: The reply mirrors it: this pawn takes control of d5.
+gustav: The reply mirrors it: this pawn takes control of D five.
+
+[gustav-k15590899]
+zeigt: This knight watches the centre too, above all d5.
+gustav: This knight watches the centre too, above all D five.
+
+[gustav-ke505c88a]
+gustav: White opens the centre as soon as the king is safe.
+
+[gustav-k6c014a2d]
+gustav: Black trades the c-pawn for a pawn from the centre.
+
+[gustav-kde5a569c]
+gustav: White takes space in the centre.
+
+[gustav-k42ddae95]
+zeigt: The pawn takes control of d5 without occupying the centre right away.
+gustav: The pawn takes control of D five without occupying the centre right away.
+
+[gustav-k7b474a0a]
+zeigt: The knight goes to e2 so that the f-pawn can still move.
+gustav: The knight goes to E two so that the f-pawn can still move.
+
+[gustav-k4c872289]
+zeigt: The knight comes into play and prepares d5.
+gustav: The knight comes into play and prepares D five.
+
+[gustav-k0e66c28b]
+gustav: White trades the c-pawn for a pawn from the centre.
+
+[gustav-kc94069d1]
+zeigt: The bishop attacks the knight on d5.
+gustav: The bishop attacks the knight on D five.
+
+[gustav-k0823d94d]
+zeigt: The pawn clears the way for the bishop on c1.
+gustav: The pawn clears the way for the bishop on C one.
+
+[gustav-k9805c5a2]
+zeigt: The reply mirrors it: this pawn takes control of d4.
+gustav: The reply mirrors it: this pawn takes control of D four.
+
+[gustav-kb3562fbc]
+zeigt: This knight watches the centre too, above all d4.
+gustav: This knight watches the centre too, above all D four.
+
+[gustav-kb6bf9c4e]
+zeigt: From here the knight keeps a grip on d4.
+gustav: From here the knight keeps a grip on D four.
+
+[gustav-kefd85be3]
+gustav: Now all four knights stand on their natural squares.
+
+[gustav-k759634b2]
+zeigt: This pawn makes room for a bishop too, the one on c8.
+gustav: This pawn makes room for a bishop too, the one on C eight.
+
+[gustav-kc0642a03]
+zeigt: White prepares the push to b4.
+gustav: White prepares the push to B four.
+
+[gustav-kb1475ef4]
+zeigt: The rook helps with the push to b4.
+gustav: The rook helps with the push to B four.
+
+[gustav-k4a5e325e]
+zeigt: This rook helps too, here with the push to b5.
+gustav: This rook helps too, here with the push to B five.
+
+[gustav-kee2547e1]
+zeigt: In the same way, this pawn keeps pieces away from d5.
+gustav: In the same way, this pawn keeps pieces away from D five.
+
+[gustav-k3c8668b4]
+zeigt: The knight goes to e2 and leaves the bishop on g2 a clear view.
+gustav: The knight goes to E two and leaves the bishop on G two a clear view.
+
+[gustav-k1ac2ffe7]
+zeigt: This knight goes to e7 too, so that the bishop on g7 keeps a clear view.
+gustav: This knight goes to E seven too, so that the bishop on G seven keeps a clear view.
+
+[gustav-k621e1767]
+zeigt: The pawn opens the way for the bishop on f1, which now protects c4.
+gustav: The pawn opens the way for the bishop on F one, which now protects C four.
+
+[gustav-kf9260480]
+zeigt: The pawn supports d5 and opens the way for the bishop on f8.
+gustav: The pawn supports D five and opens the way for the bishop on F eight.
+
+[gustav-kcf6fc9e7]
+zeigt: The bishop gets a place on b2. From there it aims right across the board.
+gustav: The bishop gets a place on B two. From there it aims right across the board.
+
+[gustav-k01d9c29f]
+zeigt: This knight watches the centre too, above all e4.
+gustav: This knight watches the centre too, above all E four.
+
+[gustav-k456446a2]
+zeigt: White starts quietly. The bishop gets a place on g2.
+gustav: White starts quietly. The bishop gets a place on G two.
+
+[gustav-k76e8734e]
+zeigt: The pawn slows down the push to e4.
+gustav: The pawn slows down the push to E four.
+
+[gustav-k606ac945]
+zeigt: White starts quietly. The bishop gets a place on b2.
+gustav: White starts quietly. The bishop gets a place on B two.
+
+[gustav-k619dbc13]
+zeigt: The bishop attacks e5 from afar.
+gustav: The bishop attacks E five from afar.
+
+[gustav-k3f1b7d7a]
+zeigt: The pawn clears the way for the bishop on f1.
+gustav: The pawn clears the way for the bishop on F one.
+
+[gustav-kdb6711e5]
+zeigt: The bishop protects e5 and makes room for castling.
+gustav: The bishop protects E five and makes room for castling.
+
+[gustav-kbccf26ba]
+gustav: The check forces White to move a pawn in front of the king.
+
+[gustav-k93f398f8]
+gustav: The pawn stops the check and attacks the queen.
+
+[gustav-k8586c925]
+zeigt: The queen goes back and protects e5.
+gustav: The queen goes back and protects E five.
+
+[gustav-kbf33f69e]
+zeigt: The bishop sets its sights on e5.
+gustav: The bishop sets its sights on E five.
+
+[gustav-k1cc93650]
+zeigt: The f-pawn takes control of e5 and makes room for play on the kingside.
+gustav: The f-pawn takes control of E five and makes room for play on the kingside.
+
+[gustav-ke5411c4f]
+gustav: Black sacrifices a pawn to attack quickly.
+
+[gustav-ke9fd09c8]
+zeigt: Black attacks e5 and wants to open lines for the bishops.
+gustav: Black attacks E five and wants to open lines for the bishops.
+
+[gustav-k6be90e67]
+gustav: The bishop recaptures and aims at White’s kingside.
+
+[gustav-k2c9de916]
+zeigt: Black attacks and wants to chase the knight from f3.
+gustav: Black attacks and wants to chase the knight from F three.
+
+[gustav-k97daed40]
+zeigt: White brings out the knight first. It guards d5 and e4.
+gustav: White brings out the knight first. It guards D five and E four.
+
+[gustav-k39fa7be2]
+zeigt: The pawn gains space and attacks the knight on c3.
+gustav: The pawn gains space and attacks the knight on C three.
+
+[gustav-k6ec5e4fe]
+zeigt: The knight steps aside. It wants to go to the kingside via g3.
+gustav: The knight steps aside. It wants to go to the kingside via G three.
+
+[gustav-k9b9f3313]
+zeigt: The pawn supports d4 and opens the way for the bishop on f8.
+gustav: The pawn supports D four and opens the way for the bishop on F eight.
+
+[gustav-k8fcac3fb]
+zeigt: The knight clears the way for the bishop on f1.
+gustav: The knight clears the way for the bishop on F one.
+
+[gustav-kb46e3a2f]
+zeigt: The bishop comes into play and guards c4.
+gustav: The bishop comes into play and guards C four.
+
+[gustav-kdea82195]
+zeigt: White gains space on the queenside and makes room for the bishop on b2.
+gustav: White gains space on the queenside and makes room for the bishop on B two.
+
+[gustav-k54b5b656]
+zeigt: Black stands up to White in the centre and attacks b4.
+gustav: Black stands up to White in the centre and attacks B four.
+
+[gustav-k45c61cbc]
+zeigt: Black trades: the bishop takes b4, and White gets e5 in return.
+gustav: Black trades: the bishop takes B four, and White gets E five in return.
+
+[gustav-k0a130b8f]
+gustav: The bishop takes a pawn from the centre. That one counts more than one on the edge.
+
+[gustav-kaf921df0]
+gustav: White makes a surprise advance on the kingside. But it weakens the king.
+
+[gustav-kf6d4a0ed]
+zeigt: Black stands up to White in the centre and attacks g4.
+gustav: Black stands up to White in the centre and attacks G four.
+
+[gustav-ke6c0ad56]
+zeigt: This pawn protects as well: it supports g4.
+gustav: This pawn protects as well: it supports G four.
+
+[gustav-k5ca67d24]
+zeigt: The knight protects d5 and leaves the f-pawn free to move.
+gustav: The knight protects D five and leaves the f-pawn free to move.
+
+[gustav-k4056a212]
+gustav: Look at the moves one after another. I’ll tell you what each one is good for.
+
+[gustav-k5d0c043c]
+gustav: Now you make the moves. I’ll show the piece and where it goes.
+
+[gustav-kaee6535c]
+gustav: Done! Do you know the next move? Just keep playing.
+
+[gustav-k43f513ca]
+gustav: This time, no mistakes and no hints. You got the whole section right.
+
+[gustav-kc0af0610]
+gustav: You finished with a hint. Now try this section on your own.
+
+[gustav-k3bc07bc7]
+gustav: Viewed. Next, try it yourself.
+
+[gustav-k570fccd3]
+gustav: Completed with support. That counts as progress.
+
+[gustav-k516f2f39]
+gustav: Completed independently. We will review after a break.
+
+[gustav-k10aa19fd]
+gustav: Completed with support. Try this section again for independent recall — your progress is kept.
+
 [gustav-kdf323fad]
 zeigt: Look at the first move: tap › (next move).
 gustav: Look at the first move. Tap the arrow.
@@ -8440,20 +9485,17 @@ gustav: The pawn is through.
 [gustav-kd5a63251]
 gustav: Too many moves needed.
 
-[gustav-kcaff7106]
-gustav: Solved! Strong.
+[gustav-k1d33c3c0]
+gustav: Splendid! It sounded right the moment it landed.
 
-[gustav-k4c655ec3]
-gustav: That was the solution.
+[gustav-k1f946e5f]
+gustav: Done! Sticking with it is an art too.
 
-[gustav-k6a21816e]
-gustav: Solved with a clue
+[gustav-ke73222f6]
+gustav: Nicely solved! And you know how to listen.
 
-[gustav-kc3ab5920]
-gustav: Solved with a piece hint
-
-[gustav-k006f653b]
-gustav: Self-corrected
+[gustav-k35e7cd58]
+gustav: No harm done. This is how it would have sounded.
 
 [gustav-kc8d1e5b2]
 gustav: Rook
@@ -9125,9 +10167,6 @@ gustav: I took another look: that was no mistake at all.
 [gustav-k5070531e]
 gustav: Game reviewed
 
-[gustav-kaee6535c]
-gustav: Done! Do you know the next move? Just keep playing.
-
 [gustav-kf0406252]
 gustav: You take the pawn.
 
@@ -9748,6 +10787,1051 @@ erna: White keeps the bishop and the pressure on F six.
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
 erna: Tartakower Variation: Black solves his main problem. The C eight bishop comes into play via B seven and aims at the centre. Later Black often frees himself with C five.
 
+[erna-k5c32127c]
+erna: White takes the centre and opens the way for queen and bishop.
+
+[erna-k439988f7]
+erna: Black stands up to White in the centre and also opens queen and bishop.
+
+[erna-k9c511b0f]
+zeigt: The knight comes into play and attacks e5 right away.
+erna: The knight comes into play and attacks E five right away.
+
+[erna-k32080ec7]
+zeigt: The knight protects e5 and comes into play at the same time.
+erna: The knight protects E five and comes into play at the same time.
+
+[erna-k12bb2601]
+zeigt: This knight helps too: it protects e4.
+erna: This knight helps too: it protects E four.
+
+[erna-kd47c2a72]
+erna: Now all four knights are out. That gives the opening its name.
+
+[erna-k6028bc0a]
+zeigt: The bishop attacks the knight on c6, which protects e5.
+erna: The bishop attacks the knight on C six, which protects E five.
+
+[erna-kbf9811a6]
+zeigt: Black does the same and attacks the knight on c3, which protects e4.
+erna: Black does the same and attacks the knight on C three, which protects E four.
+
+[erna-k5571e44a]
+erna: The king is safe, and the rook comes closer to the centre.
+
+[erna-ka424f632]
+erna: This king is safe now too.
+
+[erna-k5c2e6932]
+zeigt: The pawn supports e4 and opens the way for the bishop on c1.
+erna: The pawn supports E four and opens the way for the bishop on C one.
+
+[erna-ke0682700]
+zeigt: This pawn supports e5 and makes room for the bishop on c8.
+erna: This pawn supports E five and makes room for the bishop on C eight.
+
+[erna-kf87525e5]
+zeigt: The bishop pins the knight on f6 to the queen.
+erna: The bishop pins the knight on F six to the queen.
+
+[erna-k15b2e88f]
+erna: The bishop takes the knight. After the recapture White has doubled pawns.
+
+[erna-k61432b46]
+erna: White recaptures with the pawn. This frees the b-file for the rook.
+
+[erna-kcfbc1222]
+zeigt: The queen steps out of the way: the knight wants to go via d8 to e6 and chase the bishop from there.
+erna: The queen steps out of the way: the knight wants to go via D eight to E six and chase the bishop from there.
+
+[erna-k392f1c35]
+zeigt: White opens the centre and attacks e5 at the same time.
+erna: White opens the centre and attacks E five at the same time.
+
+[erna-k1a416964]
+zeigt: Black trades in the centre instead of having to keep protecting e5.
+erna: Black trades in the centre instead of having to keep protecting E five.
+
+[erna-kd2add2a2]
+erna: The knight wins the pawn back and stands strongly in the centre.
+
+[erna-k737ccd01]
+zeigt: The knight goes after e4.
+erna: The knight goes after E four.
+
+[erna-kf8816c94]
+erna: White trades knights so that the e-pawn can advance right away.
+
+[erna-kfd8c70af]
+erna: Black recaptures with the b-pawn and strengthens the centre.
+
+[erna-kf10d1e62]
+zeigt: The pawn gains space and attacks the knight on f6.
+erna: The pawn gains space and attacks the knight on F six.
+
+[erna-k63b5d16a]
+zeigt: The queen pins the pawn on e5 to the king. It may not take the knight.
+erna: The queen pins the pawn on E five to the king. It may not take the knight.
+
+[erna-k0452e8a6]
+zeigt: The queen breaks the pin and protects e5. Now the knight has to move.
+erna: The queen breaks the pin and protects E five. Now the knight has to move.
+
+[erna-k3cefd4f7]
+erna: The knight steps aside and stays in the centre.
+
+[erna-ka7c8b740]
+zeigt: The pawn attacks the knight on d5.
+erna: The pawn attacks the knight on D five.
+
+[erna-k4936cf74]
+zeigt: The bishop pins the pawn on c4: the queen stands behind it.
+erna: The bishop pins the pawn on C four: the queen stands behind it.
+
+[erna-kf008c869]
+zeigt: Instead of protecting e5, Black attacks e4.
+erna: Instead of protecting E five, Black attacks E four.
+
+[erna-k8d155aa3]
+zeigt: The pawn on e5 isn’t protected, so White takes it.
+erna: The pawn on E five isn’t protected, so White takes it.
+
+[erna-kec6e9339]
+zeigt: First the knight is chased away. Taking on e4 at once would be a mistake.
+erna: First the knight is chased away. Taking on E four at once would be a mistake.
+
+[erna-k067471d1]
+erna: The knight brings itself to safety.
+
+[erna-k7782dc26]
+erna: Black wins the pawn back.
+
+[erna-k98ecfd36]
+zeigt: The pawn moves into the centre and makes room for the bishop on c1.
+erna: The pawn moves into the centre and makes room for the bishop on C one.
+
+[erna-k82928136]
+zeigt: The pawn gives the knight on e4 firm support.
+erna: The pawn gives the knight on E four firm support.
+
+[erna-ka8abf006]
+zeigt: The bishop attacks the knight on e4 and makes room for castling.
+erna: The bishop attacks the knight on E four and makes room for castling.
+
+[erna-ke4e54da6]
+zeigt: The knight goes after d4.
+erna: The knight goes after D four.
+
+[erna-k435640ee]
+erna: The bishop comes into play and makes room for castling.
+
+[erna-k26506f56]
+zeigt: White attacks d5, the support of the knight on e4.
+erna: White attacks D five, the support of the knight on E four.
+
+[erna-k91b68546]
+zeigt: The knight attacks the bishop that keeps e4 under pressure.
+erna: The knight attacks the bishop that keeps E four under pressure.
+
+[erna-kca27e45e]
+zeigt: Black protects e5 with the pawn. That is solid, but the bishop on f8 is a little cramped behind it.
+erna: Black protects E five with the pawn. That is solid, but the bishop on F eight is a little cramped behind it.
+
+[erna-k71239324]
+zeigt: The knight protects e4 and comes into play at the same time.
+erna: The knight protects E four and comes into play at the same time.
+
+[erna-kf0b8b1e4]
+zeigt: This knight helps too: it protects e5.
+erna: This knight helps too: it protects E five.
+
+[erna-kf647eb49]
+zeigt: The bishop aims at f7, Black’s weakest point.
+erna: The bishop aims at F seven, Black’s weakest point.
+
+[erna-k360c90dd]
+zeigt: White offers a pawn to lure e5 away and open the f-file.
+erna: White offers a pawn to lure E five away and open the f-file.
+
+[erna-k8b2cde40]
+erna: Black accepts the offer and is a pawn up.
+
+[erna-kf58702c1]
+zeigt: The knight comes into play and prevents a queen check on h4.
+erna: The knight comes into play and prevents a queen check on H four.
+
+[erna-k1fa55edb]
+zeigt: Black protects the extra pawn on f4.
+erna: Black protects the extra pawn on F four.
+
+[erna-k6144b79e]
+erna: White attacks the pawn chain at once, before Black can secure it.
+
+[erna-k21f4d3f4]
+zeigt: The pawn attacks the knight on f3.
+erna: The pawn attacks the knight on F three.
+
+[erna-k8e467dba]
+zeigt: The knight jumps into the centre and attacks g4.
+erna: The knight jumps into the centre and attacks G four.
+
+[erna-k8a787405]
+zeigt: The knight protects g4 and attacks e4 at the same time.
+erna: The knight protects G four and attacks E four at the same time.
+
+[erna-k7d255574]
+zeigt: The knight comes into play and attacks e4 right away.
+erna: The knight comes into play and attacks E four right away.
+
+[erna-k0bae0b14]
+zeigt: The pawn attacks e5 from the side.
+erna: The pawn attacks E five from the side.
+
+[erna-k4de806c1]
+zeigt: Black stands up to White in the centre and attacks e4.
+erna: Black stands up to White in the centre and attacks E four.
+
+[erna-kabda00e7]
+zeigt: White takes the pawn and attacks the knight on f6.
+erna: White takes the pawn and attacks the knight on F six.
+
+[erna-k3e5894e0]
+zeigt: Black prepares the push to d5. For now the bishop on c8 is cramped behind it.
+erna: Black prepares the push to D five. For now the bishop on C eight is cramped behind it.
+
+[erna-ke567b878]
+erna: White places two pawns side by side in the centre.
+
+[erna-kc7aff512]
+zeigt: The bishop pins the knight on c3 to the king. So e4 loses its protection.
+erna: The bishop pins the knight on C three to the king. So E four loses its protection.
+
+[erna-k100a167c]
+erna: The pawn advances, gains space and cramps Black.
+
+[erna-k0afd55b6]
+zeigt: Black attacks d4, the base of the white pawn chain.
+erna: Black attacks D four, the base of the white pawn chain.
+
+[erna-ka7304f9a]
+erna: White asks the bishop the question: take or retreat?
+
+[erna-k70395ffc]
+zeigt: White recaptures and so supports d4.
+erna: White recaptures and so supports D four.
+
+[erna-k8493a5cb]
+zeigt: On f6 the pawn would take the knight. That is why it goes to e7.
+erna: On F six the pawn would take the knight. That is why it goes to E seven.
+
+[erna-kf414b60f]
+zeigt: The queen attacks g7. Black’s bishop is no longer there to protect it.
+erna: The queen attacks G seven. Black’s bishop is no longer there to protect it.
+
+[erna-k3e4614f1]
+zeigt: The king gets to safety and protects g7.
+erna: The king gets to safety and protects G seven.
+
+[erna-kd428243e]
+zeigt: Black prepares the push to d5 and leaves the way open for the bishop on c8.
+erna: Black prepares the push to D five and leaves the way open for the bishop on C eight.
+
+[erna-k04bd92ee]
+erna: Black trades in the centre and draws the knight forward.
+
+[erna-k54d9aa14]
+zeigt: The bishop comes out in front of the pawns and attacks the knight on e4.
+erna: The bishop comes out in front of the pawns and attacks the knight on E four.
+
+[erna-ke99dd424]
+zeigt: The knight steps aside and itself attacks the bishop on f5.
+erna: The knight steps aside and itself attacks the bishop on F five.
+
+[erna-ke5cd8e16]
+erna: The bishop steps back and stays on the same diagonal.
+
+[erna-k4f29d636]
+erna: White threatens to trap the bishop with the next pawn move.
+
+[erna-kaf7f6be6]
+zeigt: The pawn gives the bishop a retreat square on h7.
+erna: The pawn gives the bishop a retreat square on H seven.
+
+[erna-k5b80c83c]
+zeigt: The knight comes into play and wants to go on to e5.
+erna: The knight comes into play and wants to go on to E five.
+
+[erna-k1e09f4e6]
+zeigt: The knight comes into play and guards e5.
+erna: The knight comes into play and guards E five.
+
+[erna-k98fd0c15]
+zeigt: The pawn gains space and attacks the bishop on g6.
+erna: The pawn gains space and attacks the bishop on G six.
+
+[erna-k3fdf759d]
+zeigt: This challenges the strong bishop on h7 to a trade.
+erna: This challenges the strong bishop on H seven to a trade.
+
+[erna-k6cdc9923]
+erna: Black accepts the trade.
+
+[erna-kecd7b0f9]
+erna: The queen recaptures and comes into play.
+
+[erna-kdfa78a12]
+erna: Black leaves White the centre for now and attacks it later.
+
+[erna-k6aeaa75b]
+zeigt: The bishop gets a place on g7. From there it aims right across the board.
+erna: The bishop gets a place on G seven. From there it aims right across the board.
+
+[erna-k88dbc3c7]
+zeigt: The bishop supports d4 and clears the way for the queen and long castling.
+erna: The bishop supports D four and clears the way for the queen and long castling.
+
+[erna-kf13f1191]
+erna: The bishop takes its place on the long diagonal. Castling is possible soon.
+
+[erna-k5c3a2ba4]
+zeigt: The queen clears the way for long castling and supports a bishop move to h6.
+erna: The queen clears the way for long castling and supports a bishop move to H six.
+
+[erna-k77d073d2]
+zeigt: Black prepares the push to b5.
+erna: Black prepares the push to B five.
+
+[erna-k361ce58a]
+zeigt: The pawn supports e4 and keeps the knight away from g4.
+erna: The pawn supports E four and keeps the knight away from G four.
+
+[erna-k6da6e527]
+zeigt: Black advances on the queenside and threatens to chase the knight from c3.
+erna: Black advances on the queenside and threatens to chase the knight from C three.
+
+[erna-k5d6d963c]
+zeigt: The bishop stands on the long diagonal and aims at d4.
+erna: The bishop stands on the long diagonal and aims at D four.
+
+[erna-k11028d75]
+zeigt: The pawn slows down the push to e5.
+erna: The pawn slows down the push to E five.
+
+[erna-ka342b2b3]
+zeigt: The knight comes into play and will help with the push to c5 later.
+erna: The knight comes into play and will help with the push to C five later.
+
+[erna-kca76fadb]
+erna: White takes the pawn and lures the queen out.
+
+[erna-ka49fde93]
+erna: Black wins the pawn back. In return the queen is out in the open early.
+
+[erna-ka0bae65a]
+zeigt: The knight comes into play and attacks the queen on d5.
+erna: The knight comes into play and attacks the queen on D five.
+
+[erna-k85094ea1]
+erna: The queen goes to the edge. There it isn’t chased away so easily.
+
+[erna-kd276536d]
+zeigt: The knight comes into play and guards d5.
+erna: The knight comes into play and guards D five.
+
+[erna-k31551a74]
+zeigt: This knight watches the centre too, above all e5.
+erna: This knight watches the centre too, above all E five.
+
+[erna-k59a17532]
+erna: The bishop comes out before the e-pawn blocks its way.
+
+[erna-k29211d72]
+zeigt: The knight attacks e4 and lures the white pawns forward.
+erna: The knight attacks E four and lures the white pawns forward.
+
+[erna-k8fdda5a2]
+zeigt: The pawn attacks e5.
+erna: The pawn attacks E five.
+
+[erna-k04fe05f6]
+zeigt: The bishop pins the knight on f3 to the queen.
+erna: The bishop pins the knight on F three to the queen.
+
+[erna-k4e4e8e81]
+erna: The bishop breaks the pin and makes room for castling.
+
+[erna-kda9927e8]
+zeigt: The pawn gives the knight on d5 firm support.
+erna: The pawn gives the knight on D five firm support.
+
+[erna-k98bc665b]
+zeigt: The pawn gains space and attacks the knight on d5.
+erna: The pawn gains space and attacks the knight on D five.
+
+[erna-k0c9ebb6c]
+zeigt: The knight steps aside and attacks c4.
+erna: The knight steps aside and attacks C four.
+
+[erna-k3c92b914]
+erna: Black brings out a knight first and doesn’t show the plan yet.
+
+[erna-kfb93652a]
+zeigt: The bishop gets a place on b7. From there it aims right across the board.
+erna: The bishop gets a place on B seven. From there it aims right across the board.
+
+[erna-kd7c4960d]
+zeigt: The bishop sets its sights on e4.
+erna: The bishop sets its sights on E four.
+
+[erna-k523e9e32]
+zeigt: The bishop protects e4 and makes room for castling.
+erna: The bishop protects E four and makes room for castling.
+
+[erna-k82c53e89]
+zeigt: The pawn clears the way for the bishop on f8.
+erna: The pawn clears the way for the bishop on F eight.
+
+[erna-k7ccb27be]
+zeigt: The pawn attacks d4 from the side.
+erna: The pawn attacks D four from the side.
+
+[erna-k5710d5e4]
+zeigt: The pawn gives d4 firm support. If there is a capture there, a pawn takes back.
+erna: The pawn gives D four firm support. If there is a capture there, a pawn takes back.
+
+[erna-k6bc6416c]
+erna: White takes the centre. The queen already protects this pawn.
+
+[erna-k5a8b3365]
+zeigt: The knight comes into play and stops White from playing e4 right away.
+erna: The knight comes into play and stops White from playing E four right away.
+
+[erna-kf5587e23]
+zeigt: White gains space and takes control of d5.
+erna: White gains space and takes control of D five.
+
+[erna-k4aad9275]
+zeigt: The knight comes into play and prepares e4.
+erna: The knight comes into play and prepares E four.
+
+[erna-k7f18ed26]
+zeigt: The bishop pins the knight on c3 to the king. So the pawn can’t go to e4 yet.
+erna: The bishop pins the knight on C three to the king. So the pawn can’t go to E four yet.
+
+[erna-k5767375d]
+zeigt: The queen protects c3. After a trade it recaptures there, without doubled pawns.
+erna: The queen protects C three. After a trade it recaptures there, without doubled pawns.
+
+[erna-k2a41b1be]
+erna: The bishop takes the knight before it is chased away.
+
+[erna-kb860e3a7]
+erna: The queen recaptures. White now has both bishops against bishop and knight.
+
+[erna-k5b8bbaa7]
+zeigt: Black stands up to White in the centre and attacks c4.
+erna: Black stands up to White in the centre and attacks C four.
+
+[erna-k03a7f666]
+erna: Black takes the pawn and draws the queen forward.
+
+[erna-k5500ee4c]
+erna: The queen wins the pawn back.
+
+[erna-k6edc9f30]
+zeigt: This bishop is also headed for the long diagonal, to g2.
+erna: This bishop is also headed for the long diagonal, to G two.
+
+[erna-k356117d8]
+zeigt: The bishop attacks c4 and disturbs White’s set-up.
+erna: The bishop attacks C four and disturbs White’s set-up.
+
+[erna-k0dd7f5fa]
+zeigt: The pawn supports c4.
+erna: The pawn supports C four.
+
+[erna-k0ea3f72c]
+erna: The check draws the white bishop to a worse square.
+
+[erna-k8ea138eb]
+erna: The bishop steps in between and offers a trade.
+
+[erna-kc050c82d]
+zeigt: The bishop goes back. On d2 the white bishop now stands in the way of its own pieces.
+erna: The bishop goes back. On D two the white bishop now stands in the way of its own pieces.
+
+[erna-k6a2cbfec]
+zeigt: Black prepares the push to d5.
+erna: Black prepares the push to D five.
+
+[erna-k707701b2]
+zeigt: The bishop finds a better square and clears d2 for the knight.
+erna: The bishop finds a better square and clears D two for the knight.
+
+[erna-k9fc32790]
+zeigt: The bishop gets a place on g2. From there it aims right across the board.
+erna: The bishop gets a place on G two. From there it aims right across the board.
+
+[erna-k6b2f8acf]
+zeigt: The bishop sets its sights on d5.
+erna: The bishop sets its sights on D five.
+
+[erna-ke938b75a]
+erna: Black takes the pawn and in doing so opens the diagonal for the white bishop.
+
+[erna-kd8200e70]
+zeigt: The queen attacks c4 and wants to win the pawn back.
+erna: The queen attacks C four and wants to win the pawn back.
+
+[erna-ka3ee077a]
+zeigt: The pawn gains space and attacks the queen on c4.
+erna: The pawn gains space and attacks the queen on C four.
+
+[erna-kadbc1400]
+erna: The queen steps back and stays on the c-file.
+
+[erna-k5d0c35c6]
+erna: The bishop faces the white bishop on the long diagonal.
+
+[erna-k460995b2]
+erna: White builds a broad pawn centre.
+
+[erna-k93b30da1]
+zeigt: The knight protects d4 and comes into play at the same time.
+erna: The knight protects D four and comes into play at the same time.
+
+[erna-kbf508766]
+zeigt: Black stands up to White in the centre and attacks d4.
+erna: Black stands up to White in the centre and attacks D four.
+
+[erna-kb3632fac]
+zeigt: The knight increases the pressure on d4.
+erna: The knight increases the pressure on D four.
+
+[erna-k92fa6c2d]
+zeigt: The pawn gains space and attacks the knight on c6.
+erna: The pawn gains space and attacks the knight on C six.
+
+[erna-k933d2143]
+erna: The knight steps aside and goes to the kingside. That is where Black wants to attack.
+
+[erna-k4c3f93cc]
+erna: White trades and draws the knight into the centre.
+
+[erna-ka6198a53]
+erna: The knight trades itself off instead of retreating.
+
+[erna-k52c6c0cf]
+zeigt: From e2 the knight protects d4. If a bishop comes to g4, the f-pawn chases it away.
+erna: From E two the knight protects D four. If a bishop comes to G four, the f-pawn chases it away.
+
+[erna-k6c5b6a52]
+zeigt: The bishop gives d4 even more support.
+erna: The bishop gives D four even more support.
+
+[erna-k2d284017]
+erna: The pawn moves past and cramps Black.
+
+[erna-k43983def]
+zeigt: The pawn attacks d5 from the side.
+erna: The pawn attacks D five from the side.
+
+[erna-k4c080a46]
+zeigt: The knight protects d5 and comes into play at the same time.
+erna: The knight protects D five and comes into play at the same time.
+
+[erna-k9ab01193]
+erna: Black trades and opens the e-file.
+
+[erna-k6933befe]
+erna: The pawn recaptures and keeps the space advantage.
+
+[erna-k28ab1e58]
+zeigt: The knight comes into play and prepares e5.
+erna: The knight comes into play and prepares E five.
+
+[erna-k36628889]
+zeigt: The rook goes to the e-file and attacks e4.
+erna: The rook goes to the e-file and attacks E four.
+
+[erna-k780f05ed]
+erna: Black sacrifices a pawn to open files on the queenside.
+
+[erna-kff15693a]
+erna: White accepts the offer and is a pawn up.
+
+[erna-k78ee1a56]
+erna: Black offers the next trade right away to open the a-file.
+
+[erna-k18be370c]
+erna: White takes the second pawn too.
+
+[erna-k3cf814bb]
+erna: The bishop wins one pawn back and stands on a long diagonal.
+
+[erna-kc21433a7]
+erna: The pawn takes the centre, even though the bishops now get traded.
+
+[erna-k9303d4a2]
+erna: After this trade the white king has to recapture and can no longer castle.
+
+[erna-kbe67e4bb]
+zeigt: The king recaptures and later goes to safety via g2.
+erna: The king recaptures and later goes to safety via G two.
+
+[erna-kcc076ac8]
+zeigt: Black stands up to White in the centre and stops White from playing e4 as well.
+erna: Black stands up to White in the centre and stops White from playing E four as well.
+
+[erna-k2ca78c58]
+zeigt: The pawn supports d4 and opens the way for the bishop on f1.
+erna: The pawn supports D four and opens the way for the bishop on F one.
+
+[erna-k49d99840]
+zeigt: This pawn supports d5 and makes room for the bishop on f8.
+erna: This pawn supports D five and makes room for the bishop on F eight.
+
+[erna-k7531a778]
+zeigt: This knight supports the push to e4.
+erna: This knight supports the push to E four.
+
+[erna-ka9262096]
+zeigt: This challenges the strong bishop on f4 to a trade.
+erna: This challenges the strong bishop on F four to a trade.
+
+[erna-k07a077d0]
+erna: The bishop steps back. If Black takes it, the h-file opens for White.
+
+[erna-k67ef380f]
+zeigt: The bishop aims at h7, right next to the black king.
+erna: The bishop aims at H seven, right next to the black king.
+
+[erna-kac2d260f]
+zeigt: The bishop attacks the knight on f6 before Black can set up.
+erna: The bishop attacks the knight on F six before Black can set up.
+
+[erna-k9f0b3d03]
+zeigt: The knight steps aside and itself attacks the bishop on g5.
+erna: The knight steps aside and itself attacks the bishop on G five.
+
+[erna-k637d8d8c]
+erna: The bishop steps aside and stays active.
+
+[erna-k5b33de62]
+zeigt: The pawn attacks the knight on e4.
+erna: The pawn attacks the knight on E four.
+
+[erna-kf7b4a81e]
+erna: The check gives Black time for the knight.
+
+[erna-kcd41b6cc]
+zeigt: The pawn steps in between and supports d4.
+erna: The pawn steps in between and supports D four.
+
+[erna-kaf4aa078]
+zeigt: The pawn supports d5 and leaves the way open for the bishop on c8.
+erna: The pawn supports D five and leaves the way open for the bishop on C eight.
+
+[erna-kd565a3c9]
+zeigt: The knight increases the pressure on d5.
+erna: The knight increases the pressure on D five.
+
+[erna-k6dbbd63a]
+zeigt: Black takes the pawn and wants to hold on to it with b5.
+erna: Black takes the pawn and wants to hold on to it with B five.
+
+[erna-k02a61194]
+zeigt: The pawn stops Black from protecting the pawn on c4 with b5.
+erna: The pawn stops Black from protecting the pawn on C four with B five.
+
+[erna-kedd6c561]
+zeigt: White opens the bishop’s way to the pawn on c4.
+erna: White opens the bishop’s way to the pawn on C four.
+
+[erna-k7156e421]
+erna: The bishop wins the pawn back.
+
+[erna-k4c479161]
+erna: Black takes the pawn and in return leaves White the centre.
+
+[erna-kca528d63]
+erna: Instead of protecting, Black offers a pawn too.
+
+[erna-k29b7f206]
+erna: The pawn advances far and disturbs White’s development.
+
+[erna-k246c09b5]
+zeigt: The knight comes into play and attacks d4 right away.
+erna: The knight comes into play and attacks D four right away.
+
+[erna-ke50747bb]
+zeigt: The knight protects d4 and attacks e5 at the same time.
+erna: The knight protects D four and attacks E five at the same time.
+
+[erna-kec36ba9e]
+zeigt: The bishop comes into play and attacks c4.
+erna: The bishop comes into play and attacks C four.
+
+[erna-k400c6903]
+zeigt: The knight comes into play and guards e4.
+erna: The knight comes into play and guards E four.
+
+[erna-k0bf1c52f]
+zeigt: The f-pawn takes control of e4 and makes room for play on the kingside.
+erna: The f-pawn takes control of E four and makes room for play on the kingside.
+
+[erna-k70e96e49]
+zeigt: This bishop is also headed for the long diagonal, to g7.
+erna: This bishop is also headed for the long diagonal, to G seven.
+
+[erna-k8360a0d6]
+erna: This bishop is now on a long diagonal too and aims at the centre.
+
+[erna-kff99f66b]
+zeigt: Black prepares the push to e5.
+erna: Black prepares the push to E five.
+
+[erna-k01fba881]
+zeigt: From here the knight keeps a grip on d5.
+erna: From here the knight keeps a grip on D five.
+
+[erna-kf872439e]
+zeigt: The queen helps with the push to e5 and can switch to the kingside.
+erna: The queen helps with the push to E five and can switch to the kingside.
+
+[erna-kbb9fbc71]
+zeigt: The knight comes into play and will help with the push to e5 later.
+erna: The knight comes into play and will help with the push to E five later.
+
+[erna-k3555bd2e]
+erna: Here too, the bishop makes room for castling.
+
+[erna-k9ce22b2f]
+zeigt: The pawn guards d5 and opens the queen’s way to c7.
+erna: The pawn guards D five and opens the queen’s way to C seven.
+
+[erna-k60c366aa]
+zeigt: The pawn attacks the knight on c6.
+erna: The pawn attacks the knight on C six.
+
+[erna-kc323924f]
+zeigt: The knight increases the pressure on e4.
+erna: The knight increases the pressure on E four.
+
+[erna-keed1dba5]
+zeigt: The knight steps aside. Soon Black attacks the white pawn chain with c5.
+erna: The knight steps aside. Soon Black attacks the white pawn chain with C five.
+
+[erna-kba75eb01]
+erna: Black closes the centre and secures space there.
+
+[erna-kc2facddf]
+zeigt: The pawn supports d5 and opens the way for the bishop on f1.
+erna: The pawn supports D five and opens the way for the bishop on F one.
+
+[erna-kc1309488]
+erna: Black sacrifices a pawn for quick threats. With accurate play White is better.
+
+[erna-k632671e2]
+zeigt: The queen attacks e5 once more.
+erna: The queen attacks E five once more.
+
+[erna-k11bc2dd5]
+zeigt: The queen protects e5 from the centre.
+erna: The queen protects E five from the centre.
+
+[erna-kca02693b]
+erna: Black gives up the pawn for good and opens lines for the pieces.
+
+[erna-kbca451af]
+zeigt: The knight recaptures and attacks the queen on d5.
+erna: The knight recaptures and attacks the queen on D five.
+
+[erna-kcc7e7a9c]
+erna: White brings out the knight first and keeps the pawns flexible.
+
+[erna-k68bc26cb]
+erna: Black waits as well and brings out the knight.
+
+[erna-k9c7dc764]
+zeigt: White prepares the push to e4.
+erna: White prepares the push to E four.
+
+[erna-k065f3014]
+erna: White takes the centre now, with the king already safe.
+
+[erna-k96067367]
+erna: Black stands up in the centre in just the same way.
+
+[erna-k5fafc808]
+erna: Black takes space in the centre.
+
+[erna-k8151c2e6]
+zeigt: The pawn supports d5.
+erna: The pawn supports D five.
+
+[erna-k91f2d043]
+zeigt: This bishop is also headed for the long diagonal, to b2.
+erna: This bishop is also headed for the long diagonal, to B two.
+
+[erna-k0de244ba]
+erna: Black gains space on the queenside.
+
+[erna-k50734830]
+zeigt: The knight comes into play and guards d4.
+erna: The knight comes into play and guards D four.
+
+[erna-kfc8a5308]
+zeigt: The pawn keeps the opponent’s pieces away from d4.
+erna: The pawn keeps the opponent’s pieces away from D four.
+
+[erna-kdeff429e]
+erna: Black places two pawns side by side in the centre.
+
+[erna-k92cb2a8d]
+zeigt: White strikes back in the centre and attacks d5.
+erna: White strikes back in the centre and attacks D five.
+
+[erna-kc3ccc44e]
+zeigt: The pawn takes control of d4 without occupying the centre right away.
+erna: The pawn takes control of D four without occupying the centre right away.
+
+[erna-ke03b3d55]
+zeigt: The reply mirrors it: this pawn takes control of d5.
+erna: The reply mirrors it: this pawn takes control of D five.
+
+[erna-ka6c21e93]
+zeigt: This knight watches the centre too, above all d5.
+erna: This knight watches the centre too, above all D five.
+
+[erna-k2bab4d4c]
+erna: White opens the centre as soon as the king is safe.
+
+[erna-kbe3e32a7]
+erna: Black trades the c-pawn for a pawn from the centre.
+
+[erna-k2c8082f2]
+erna: White takes space in the centre.
+
+[erna-k72f1bbf3]
+zeigt: The pawn takes control of d5 without occupying the centre right away.
+erna: The pawn takes control of D five without occupying the centre right away.
+
+[erna-k628221f4]
+zeigt: The knight goes to e2 so that the f-pawn can still move.
+erna: The knight goes to E two so that the f-pawn can still move.
+
+[erna-k3e191e57]
+zeigt: The knight comes into play and prepares d5.
+erna: The knight comes into play and prepares D five.
+
+[erna-k1740db25]
+erna: White trades the c-pawn for a pawn from the centre.
+
+[erna-k24959cdf]
+zeigt: The bishop attacks the knight on d5.
+erna: The bishop attacks the knight on D five.
+
+[erna-kc2d105bf]
+zeigt: The pawn clears the way for the bishop on c1.
+erna: The pawn clears the way for the bishop on C one.
+
+[erna-kbe38c938]
+zeigt: The reply mirrors it: this pawn takes control of d4.
+erna: The reply mirrors it: this pawn takes control of D four.
+
+[erna-kc4c00f36]
+zeigt: This knight watches the centre too, above all d4.
+erna: This knight watches the centre too, above all D four.
+
+[erna-kdff93464]
+zeigt: From here the knight keeps a grip on d4.
+erna: From here the knight keeps a grip on D four.
+
+[erna-kf77d6be5]
+erna: Now all four knights stand on their natural squares.
+
+[erna-k73c644cc]
+zeigt: This pawn makes room for a bishop too, the one on c8.
+erna: This pawn makes room for a bishop too, the one on C eight.
+
+[erna-k1e9b3fa1]
+zeigt: White prepares the push to b4.
+erna: White prepares the push to B four.
+
+[erna-kc18b768e]
+zeigt: The rook helps with the push to b4.
+erna: The rook helps with the push to B four.
+
+[erna-k950ce104]
+zeigt: This rook helps too, here with the push to b5.
+erna: This rook helps too, here with the push to B five.
+
+[erna-k416b15df]
+zeigt: In the same way, this pawn keeps pieces away from d5.
+erna: In the same way, this pawn keeps pieces away from D five.
+
+[erna-kc9ee57f2]
+zeigt: The knight goes to e2 and leaves the bishop on g2 a clear view.
+erna: The knight goes to E two and leaves the bishop on G two a clear view.
+
+[erna-k1a2c2e51]
+zeigt: This knight goes to e7 too, so that the bishop on g7 keeps a clear view.
+erna: This knight goes to E seven too, so that the bishop on G seven keeps a clear view.
+
+[erna-k5463b009]
+zeigt: The pawn opens the way for the bishop on f1, which now protects c4.
+erna: The pawn opens the way for the bishop on F one, which now protects C four.
+
+[erna-kc0e5046a]
+zeigt: The pawn supports d5 and opens the way for the bishop on f8.
+erna: The pawn supports D five and opens the way for the bishop on F eight.
+
+[erna-k3fd3563d]
+zeigt: The bishop gets a place on b2. From there it aims right across the board.
+erna: The bishop gets a place on B two. From there it aims right across the board.
+
+[erna-k135729d1]
+zeigt: This knight watches the centre too, above all e4.
+erna: This knight watches the centre too, above all E four.
+
+[erna-kc038ad00]
+zeigt: White starts quietly. The bishop gets a place on g2.
+erna: White starts quietly. The bishop gets a place on G two.
+
+[erna-kef001958]
+zeigt: The pawn slows down the push to e4.
+erna: The pawn slows down the push to E four.
+
+[erna-ke34ede13]
+zeigt: White starts quietly. The bishop gets a place on b2.
+erna: White starts quietly. The bishop gets a place on B two.
+
+[erna-k939947b1]
+zeigt: The bishop attacks e5 from afar.
+erna: The bishop attacks E five from afar.
+
+[erna-k00aeab94]
+zeigt: The pawn clears the way for the bishop on f1.
+erna: The pawn clears the way for the bishop on F one.
+
+[erna-k12fb6fa3]
+zeigt: The bishop protects e5 and makes room for castling.
+erna: The bishop protects E five and makes room for castling.
+
+[erna-k2abeb2a8]
+erna: The check forces White to move a pawn in front of the king.
+
+[erna-kfe9dd922]
+erna: The pawn stops the check and attacks the queen.
+
+[erna-kbe0d34e7]
+zeigt: The queen goes back and protects e5.
+erna: The queen goes back and protects E five.
+
+[erna-kd5c25450]
+zeigt: The bishop sets its sights on e5.
+erna: The bishop sets its sights on E five.
+
+[erna-kfe5cab22]
+zeigt: The f-pawn takes control of e5 and makes room for play on the kingside.
+erna: The f-pawn takes control of E five and makes room for play on the kingside.
+
+[erna-k91b67f09]
+erna: Black sacrifices a pawn to attack quickly.
+
+[erna-k016f3016]
+zeigt: Black attacks e5 and wants to open lines for the bishops.
+erna: Black attacks E five and wants to open lines for the bishops.
+
+[erna-k5e435b6d]
+erna: The bishop recaptures and aims at White’s kingside.
+
+[erna-k6daabc5c]
+zeigt: Black attacks and wants to chase the knight from f3.
+erna: Black attacks and wants to chase the knight from F three.
+
+[erna-kdbf833ae]
+zeigt: White brings out the knight first. It guards d5 and e4.
+erna: White brings out the knight first. It guards D five and E four.
+
+[erna-kf101bbec]
+zeigt: The pawn gains space and attacks the knight on c3.
+erna: The pawn gains space and attacks the knight on C three.
+
+[erna-k025d043c]
+zeigt: The knight steps aside. It wants to go to the kingside via g3.
+erna: The knight steps aside. It wants to go to the kingside via G three.
+
+[erna-kcebe51ad]
+zeigt: The pawn supports d4 and opens the way for the bishop on f8.
+erna: The pawn supports D four and opens the way for the bishop on F eight.
+
+[erna-k54779099]
+zeigt: The knight clears the way for the bishop on f1.
+erna: The knight clears the way for the bishop on F one.
+
+[erna-k9fadf7c9]
+zeigt: The bishop comes into play and guards c4.
+erna: The bishop comes into play and guards C four.
+
+[erna-k143ad32b]
+zeigt: White gains space on the queenside and makes room for the bishop on b2.
+erna: White gains space on the queenside and makes room for the bishop on B two.
+
+[erna-k4d088c84]
+zeigt: Black stands up to White in the centre and attacks b4.
+erna: Black stands up to White in the centre and attacks B four.
+
+[erna-k8ba66efa]
+zeigt: Black trades: the bishop takes b4, and White gets e5 in return.
+erna: Black trades: the bishop takes B four, and White gets E five in return.
+
+[erna-kd4826e75]
+erna: The bishop takes a pawn from the centre. That one counts more than one on the edge.
+
+[erna-k483ba716]
+erna: White makes a surprise advance on the kingside. But it weakens the king.
+
+[erna-k8854660b]
+zeigt: Black stands up to White in the centre and attacks g4.
+erna: Black stands up to White in the centre and attacks G four.
+
+[erna-k9a162e28]
+zeigt: This pawn protects as well: it supports g4.
+erna: This pawn protects as well: it supports G four.
+
+[erna-kc3ee7e66]
+zeigt: The knight protects d5 and leaves the f-pawn free to move.
+erna: The knight protects D five and leaves the f-pawn free to move.
+
+[erna-kf313b74c]
+erna: Look at the moves one after another. I’ll tell you what each one is good for.
+
+[erna-kbfd2bd9e]
+erna: Now you make the moves. I’ll show the piece and where it goes.
+
+[erna-k6148a6d6]
+erna: Done! Do you know the next move? Just keep playing.
+
+[erna-kea0819e4]
+erna: This time, no mistakes and no hints. You got the whole section right.
+
+[erna-kace2ddd2]
+erna: You finished with a hint. Now try this section on your own.
+
+[erna-kddd64bd5]
+erna: Viewed. Next, try it yourself.
+
+[erna-kf2b5c535]
+erna: Completed with support. That counts as progress.
+
+[erna-k321890db]
+erna: Completed independently. We will review after a break.
+
+[erna-kf0c7853f]
+erna: Completed with support. Try this section again for independent recall — your progress is kept.
+
 [erna-k5ba97d5f]
 zeigt: Look at the first move: tap › (next move).
 erna: Look at the first move. Tap the arrow.
@@ -9892,20 +11976,17 @@ erna: The pawn is through.
 [erna-k1510c3e7]
 erna: Too many moves needed.
 
-[erna-kcd271e2c]
-erna: Solved! Strong.
+[erna-k4e29c3f0]
+erna: Well done, dear! Right the first time.
 
-[erna-k15de2515]
-erna: That was the solution.
+[erna-k559b6c6f]
+erna: There you are, dear. One more look and there it was.
 
-[erna-k75df9510]
-erna: Solved with a clue
+[erna-k119f5532]
+erna: With a little nudge it went beautifully.
 
-[erna-k47b4fd26]
-erna: Solved with a piece hint
-
-[erna-k26da18bd]
-erna: Self-corrected
+[erna-k6b5703d6]
+erna: Never mind, dear. This is how it goes.
 
 [erna-k31d51a78]
 erna: Rook
@@ -10577,9 +12658,6 @@ erna: I took another look: that was no mistake at all.
 [erna-kbc1c3ca8]
 erna: Game reviewed
 
-[erna-k6148a6d6]
-erna: Done! Do you know the next move? Just keep playing.
-
 [erna-k403a424c]
 erna: You take the pawn.
 
@@ -11200,6 +13278,1051 @@ theo: White keeps the bishop and the pressure on F six.
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
 theo: Tartakower Variation: Black solves his main problem. The C eight bishop comes into play via B seven and aims at the centre. Later Black often frees himself with C five.
 
+[theo-kc334fd96]
+theo: White takes the centre and opens the way for queen and bishop.
+
+[theo-k8fb797c5]
+theo: Black stands up to White in the centre and also opens queen and bishop.
+
+[theo-kbee8b37d]
+zeigt: The knight comes into play and attacks e5 right away.
+theo: The knight comes into play and attacks E five right away.
+
+[theo-k869e8495]
+zeigt: The knight protects e5 and comes into play at the same time.
+theo: The knight protects E five and comes into play at the same time.
+
+[theo-kea9d7fd7]
+zeigt: This knight helps too: it protects e4.
+theo: This knight helps too: it protects E four.
+
+[theo-ke3ee32d8]
+theo: Now all four knights are out. That gives the opening its name.
+
+[theo-kd51ebe40]
+zeigt: The bishop attacks the knight on c6, which protects e5.
+theo: The bishop attacks the knight on C six, which protects E five.
+
+[theo-kf44f0450]
+zeigt: Black does the same and attacks the knight on c3, which protects e4.
+theo: Black does the same and attacks the knight on C three, which protects E four.
+
+[theo-k975b9010]
+theo: The king is safe, and the rook comes closer to the centre.
+
+[theo-k1909c2e8]
+theo: This king is safe now too.
+
+[theo-kfa4e9fe8]
+zeigt: The pawn supports e4 and opens the way for the bishop on c1.
+theo: The pawn supports E four and opens the way for the bishop on C one.
+
+[theo-k4960d1fe]
+zeigt: This pawn supports e5 and makes room for the bishop on c8.
+theo: This pawn supports E five and makes room for the bishop on C eight.
+
+[theo-kef5b6353]
+zeigt: The bishop pins the knight on f6 to the queen.
+theo: The bishop pins the knight on F six to the queen.
+
+[theo-k8b467555]
+theo: The bishop takes the knight. After the recapture White has doubled pawns.
+
+[theo-k4ead09f8]
+theo: White recaptures with the pawn. This frees the b-file for the rook.
+
+[theo-k765b8690]
+zeigt: The queen steps out of the way: the knight wants to go via d8 to e6 and chase the bishop from there.
+theo: The queen steps out of the way: the knight wants to go via D eight to E six and chase the bishop from there.
+
+[theo-k774250cf]
+zeigt: White opens the centre and attacks e5 at the same time.
+theo: White opens the centre and attacks E five at the same time.
+
+[theo-k69864c92]
+zeigt: Black trades in the centre instead of having to keep protecting e5.
+theo: Black trades in the centre instead of having to keep protecting E five.
+
+[theo-k905d02f0]
+theo: The knight wins the pawn back and stands strongly in the centre.
+
+[theo-kd19a1f0b]
+zeigt: The knight goes after e4.
+theo: The knight goes after E four.
+
+[theo-k41abb802]
+theo: White trades knights so that the e-pawn can advance right away.
+
+[theo-k83421299]
+theo: Black recaptures with the b-pawn and strengthens the centre.
+
+[theo-k43da9e50]
+zeigt: The pawn gains space and attacks the knight on f6.
+theo: The pawn gains space and attacks the knight on F six.
+
+[theo-k46330350]
+zeigt: The queen pins the pawn on e5 to the king. It may not take the knight.
+theo: The queen pins the pawn on E five to the king. It may not take the knight.
+
+[theo-k14029428]
+zeigt: The queen breaks the pin and protects e5. Now the knight has to move.
+theo: The queen breaks the pin and protects E five. Now the knight has to move.
+
+[theo-kdc2cf6ad]
+theo: The knight steps aside and stays in the centre.
+
+[theo-k81b94d66]
+zeigt: The pawn attacks the knight on d5.
+theo: The pawn attacks the knight on D five.
+
+[theo-k16859e4a]
+zeigt: The bishop pins the pawn on c4: the queen stands behind it.
+theo: The bishop pins the pawn on C four: the queen stands behind it.
+
+[theo-k5720bc6f]
+zeigt: Instead of protecting e5, Black attacks e4.
+theo: Instead of protecting E five, Black attacks E four.
+
+[theo-k3cc3c235]
+zeigt: The pawn on e5 isn’t protected, so White takes it.
+theo: The pawn on E five isn’t protected, so White takes it.
+
+[theo-k0961759b]
+zeigt: First the knight is chased away. Taking on e4 at once would be a mistake.
+theo: First the knight is chased away. Taking on E four at once would be a mistake.
+
+[theo-k93329347]
+theo: The knight brings itself to safety.
+
+[theo-kd0be23d4]
+theo: Black wins the pawn back.
+
+[theo-k555ee60c]
+zeigt: The pawn moves into the centre and makes room for the bishop on c1.
+theo: The pawn moves into the centre and makes room for the bishop on C one.
+
+[theo-k47e0e8f4]
+zeigt: The pawn gives the knight on e4 firm support.
+theo: The pawn gives the knight on E four firm support.
+
+[theo-k7d586e7c]
+zeigt: The bishop attacks the knight on e4 and makes room for castling.
+theo: The bishop attacks the knight on E four and makes room for castling.
+
+[theo-ke1b14c58]
+zeigt: The knight goes after d4.
+theo: The knight goes after D four.
+
+[theo-k106c222c]
+theo: The bishop comes into play and makes room for castling.
+
+[theo-k79ec6b44]
+zeigt: White attacks d5, the support of the knight on e4.
+theo: White attacks D five, the support of the knight on E four.
+
+[theo-kfc3b1bac]
+zeigt: The knight attacks the bishop that keeps e4 under pressure.
+theo: The knight attacks the bishop that keeps E four under pressure.
+
+[theo-kb240bc48]
+zeigt: Black protects e5 with the pawn. That is solid, but the bishop on f8 is a little cramped behind it.
+theo: Black protects E five with the pawn. That is solid, but the bishop on F eight is a little cramped behind it.
+
+[theo-kfb7fdc0a]
+zeigt: The knight protects e4 and comes into play at the same time.
+theo: The knight protects E four and comes into play at the same time.
+
+[theo-k889aa6fa]
+zeigt: This knight helps too: it protects e5.
+theo: This knight helps too: it protects E five.
+
+[theo-k2b2998a3]
+zeigt: The bishop aims at f7, Black’s weakest point.
+theo: The bishop aims at F seven, Black’s weakest point.
+
+[theo-kc9320223]
+zeigt: White offers a pawn to lure e5 away and open the f-file.
+theo: White offers a pawn to lure E five away and open the f-file.
+
+[theo-k013dae4a]
+theo: Black accepts the offer and is a pawn up.
+
+[theo-ka4c791e3]
+zeigt: The knight comes into play and prevents a queen check on h4.
+theo: The knight comes into play and prevents a queen check on H four.
+
+[theo-k7f28912d]
+zeigt: Black protects the extra pawn on f4.
+theo: Black protects the extra pawn on F four.
+
+[theo-kcbca4b7c]
+theo: White attacks the pawn chain at once, before Black can secure it.
+
+[theo-ka78e2c92]
+zeigt: The pawn attacks the knight on f3.
+theo: The pawn attacks the knight on F three.
+
+[theo-k1cd408ec]
+zeigt: The knight jumps into the centre and attacks g4.
+theo: The knight jumps into the centre and attacks G four.
+
+[theo-ke096d7bb]
+zeigt: The knight protects g4 and attacks e4 at the same time.
+theo: The knight protects G four and attacks E four at the same time.
+
+[theo-kc4761872]
+zeigt: The knight comes into play and attacks e4 right away.
+theo: The knight comes into play and attacks E four right away.
+
+[theo-kd569d47e]
+zeigt: The pawn attacks e5 from the side.
+theo: The pawn attacks E five from the side.
+
+[theo-k5956653f]
+zeigt: Black stands up to White in the centre and attacks e4.
+theo: Black stands up to White in the centre and attacks E four.
+
+[theo-ke101b42d]
+zeigt: White takes the pawn and attacks the knight on f6.
+theo: White takes the pawn and attacks the knight on F six.
+
+[theo-k9d3807aa]
+zeigt: Black prepares the push to d5. For now the bishop on c8 is cramped behind it.
+theo: Black prepares the push to D five. For now the bishop on C eight is cramped behind it.
+
+[theo-kc58e2a3a]
+theo: White places two pawns side by side in the centre.
+
+[theo-k3df019cc]
+zeigt: The bishop pins the knight on c3 to the king. So e4 loses its protection.
+theo: The bishop pins the knight on C three to the king. So E four loses its protection.
+
+[theo-kfea00e22]
+theo: The pawn advances, gains space and cramps Black.
+
+[theo-k93f002ec]
+zeigt: Black attacks d4, the base of the white pawn chain.
+theo: Black attacks D four, the base of the white pawn chain.
+
+[theo-k81340ed8]
+theo: White asks the bishop the question: take or retreat?
+
+[theo-kc6da58f2]
+zeigt: White recaptures and so supports d4.
+theo: White recaptures and so supports D four.
+
+[theo-ke73dbf39]
+zeigt: On f6 the pawn would take the knight. That is why it goes to e7.
+theo: On F six the pawn would take the knight. That is why it goes to E seven.
+
+[theo-k5b308591]
+zeigt: The queen attacks g7. Black’s bishop is no longer there to protect it.
+theo: The queen attacks G seven. Black’s bishop is no longer there to protect it.
+
+[theo-kc7806dab]
+zeigt: The king gets to safety and protects g7.
+theo: The king gets to safety and protects G seven.
+
+[theo-kd49250ac]
+zeigt: Black prepares the push to d5 and leaves the way open for the bishop on c8.
+theo: Black prepares the push to D five and leaves the way open for the bishop on C eight.
+
+[theo-k51b2ace0]
+theo: Black trades in the centre and draws the knight forward.
+
+[theo-k0768564a]
+zeigt: The bishop comes out in front of the pawns and attacks the knight on e4.
+theo: The bishop comes out in front of the pawns and attacks the knight on E four.
+
+[theo-kf22bd5fe]
+zeigt: The knight steps aside and itself attacks the bishop on f5.
+theo: The knight steps aside and itself attacks the bishop on F five.
+
+[theo-k19a2d53c]
+theo: The bishop steps back and stays on the same diagonal.
+
+[theo-k3394e844]
+theo: White threatens to trap the bishop with the next pawn move.
+
+[theo-kb3cff604]
+zeigt: The pawn gives the bishop a retreat square on h7.
+theo: The pawn gives the bishop a retreat square on H seven.
+
+[theo-kfaf10f4a]
+zeigt: The knight comes into play and wants to go on to e5.
+theo: The knight comes into play and wants to go on to E five.
+
+[theo-k2008afc0]
+zeigt: The knight comes into play and guards e5.
+theo: The knight comes into play and guards E five.
+
+[theo-k386ec443]
+zeigt: The pawn gains space and attacks the bishop on g6.
+theo: The pawn gains space and attacks the bishop on G six.
+
+[theo-k0b535d2f]
+zeigt: This challenges the strong bishop on h7 to a trade.
+theo: This challenges the strong bishop on H seven to a trade.
+
+[theo-kd4917275]
+theo: Black accepts the trade.
+
+[theo-ka7d9e2d7]
+theo: The queen recaptures and comes into play.
+
+[theo-kfa7ca36c]
+theo: Black leaves White the centre for now and attacks it later.
+
+[theo-k00de8b05]
+zeigt: The bishop gets a place on g7. From there it aims right across the board.
+theo: The bishop gets a place on G seven. From there it aims right across the board.
+
+[theo-ka3554105]
+zeigt: The bishop supports d4 and clears the way for the queen and long castling.
+theo: The bishop supports D four and clears the way for the queen and long castling.
+
+[theo-k78634b17]
+theo: The bishop takes its place on the long diagonal. Castling is possible soon.
+
+[theo-kaec668f6]
+zeigt: The queen clears the way for long castling and supports a bishop move to h6.
+theo: The queen clears the way for long castling and supports a bishop move to H six.
+
+[theo-k78efa394]
+zeigt: Black prepares the push to b5.
+theo: Black prepares the push to B five.
+
+[theo-kecbfbae8]
+zeigt: The pawn supports e4 and keeps the knight away from g4.
+theo: The pawn supports E four and keeps the knight away from G four.
+
+[theo-ked609675]
+zeigt: Black advances on the queenside and threatens to chase the knight from c3.
+theo: Black advances on the queenside and threatens to chase the knight from C three.
+
+[theo-k6256e59a]
+zeigt: The bishop stands on the long diagonal and aims at d4.
+theo: The bishop stands on the long diagonal and aims at D four.
+
+[theo-k365a6813]
+zeigt: The pawn slows down the push to e5.
+theo: The pawn slows down the push to E five.
+
+[theo-k77882cb9]
+zeigt: The knight comes into play and will help with the push to c5 later.
+theo: The knight comes into play and will help with the push to C five later.
+
+[theo-ka072dfa5]
+theo: White takes the pawn and lures the queen out.
+
+[theo-ke20fd8a9]
+theo: Black wins the pawn back. In return the queen is out in the open early.
+
+[theo-kb4563888]
+zeigt: The knight comes into play and attacks the queen on d5.
+theo: The knight comes into play and attacks the queen on D five.
+
+[theo-k999cfbef]
+theo: The queen goes to the edge. There it isn’t chased away so easily.
+
+[theo-k3576afbf]
+zeigt: The knight comes into play and guards d5.
+theo: The knight comes into play and guards D five.
+
+[theo-k941b916a]
+zeigt: This knight watches the centre too, above all e5.
+theo: This knight watches the centre too, above all E five.
+
+[theo-k78ed4490]
+theo: The bishop comes out before the e-pawn blocks its way.
+
+[theo-k1ec788b0]
+zeigt: The knight attacks e4 and lures the white pawns forward.
+theo: The knight attacks E four and lures the white pawns forward.
+
+[theo-k53cfbfdc]
+zeigt: The pawn attacks e5.
+theo: The pawn attacks E five.
+
+[theo-kd550ce24]
+zeigt: The bishop pins the knight on f3 to the queen.
+theo: The bishop pins the knight on F three to the queen.
+
+[theo-k948c482b]
+theo: The bishop breaks the pin and makes room for castling.
+
+[theo-k4be682de]
+zeigt: The pawn gives the knight on d5 firm support.
+theo: The pawn gives the knight on D five firm support.
+
+[theo-ka008ca61]
+zeigt: The pawn gains space and attacks the knight on d5.
+theo: The pawn gains space and attacks the knight on D five.
+
+[theo-kce49e7d6]
+zeigt: The knight steps aside and attacks c4.
+theo: The knight steps aside and attacks C four.
+
+[theo-ka97ad3fa]
+theo: Black brings out a knight first and doesn’t show the plan yet.
+
+[theo-k2b6f22ac]
+zeigt: The bishop gets a place on b7. From there it aims right across the board.
+theo: The bishop gets a place on B seven. From there it aims right across the board.
+
+[theo-k853fcf83]
+zeigt: The bishop sets its sights on e4.
+theo: The bishop sets its sights on E four.
+
+[theo-k2fbb74ec]
+zeigt: The bishop protects e4 and makes room for castling.
+theo: The bishop protects E four and makes room for castling.
+
+[theo-kc8988db7]
+zeigt: The pawn clears the way for the bishop on f8.
+theo: The pawn clears the way for the bishop on F eight.
+
+[theo-k4481fa78]
+zeigt: The pawn attacks d4 from the side.
+theo: The pawn attacks D four from the side.
+
+[theo-k836e4c16]
+zeigt: The pawn gives d4 firm support. If there is a capture there, a pawn takes back.
+theo: The pawn gives D four firm support. If there is a capture there, a pawn takes back.
+
+[theo-k9fd340be]
+theo: White takes the centre. The queen already protects this pawn.
+
+[theo-k26921ad7]
+zeigt: The knight comes into play and stops White from playing e4 right away.
+theo: The knight comes into play and stops White from playing E four right away.
+
+[theo-kf0ac6389]
+zeigt: White gains space and takes control of d5.
+theo: White gains space and takes control of D five.
+
+[theo-k551c7237]
+zeigt: The knight comes into play and prepares e4.
+theo: The knight comes into play and prepares E four.
+
+[theo-k0b6b34fc]
+zeigt: The bishop pins the knight on c3 to the king. So the pawn can’t go to e4 yet.
+theo: The bishop pins the knight on C three to the king. So the pawn can’t go to E four yet.
+
+[theo-k86cb6f3f]
+zeigt: The queen protects c3. After a trade it recaptures there, without doubled pawns.
+theo: The queen protects C three. After a trade it recaptures there, without doubled pawns.
+
+[theo-ka3fbd6b8]
+theo: The bishop takes the knight before it is chased away.
+
+[theo-k483bb985]
+theo: The queen recaptures. White now has both bishops against bishop and knight.
+
+[theo-k4bb2b159]
+zeigt: Black stands up to White in the centre and attacks c4.
+theo: Black stands up to White in the centre and attacks C four.
+
+[theo-kb784d544]
+theo: Black takes the pawn and draws the queen forward.
+
+[theo-ka266a9ba]
+theo: The queen wins the pawn back.
+
+[theo-k63a6d282]
+zeigt: This bishop is also headed for the long diagonal, to g2.
+theo: This bishop is also headed for the long diagonal, to G two.
+
+[theo-ka8073fce]
+zeigt: The bishop attacks c4 and disturbs White’s set-up.
+theo: The bishop attacks C four and disturbs White’s set-up.
+
+[theo-k66d81fd0]
+zeigt: The pawn supports c4.
+theo: The pawn supports C four.
+
+[theo-kf0b6cefa]
+theo: The check draws the white bishop to a worse square.
+
+[theo-kb9db9d85]
+theo: The bishop steps in between and offers a trade.
+
+[theo-kbea5ab83]
+zeigt: The bishop goes back. On d2 the white bishop now stands in the way of its own pieces.
+theo: The bishop goes back. On D two the white bishop now stands in the way of its own pieces.
+
+[theo-k8693577a]
+zeigt: Black prepares the push to d5.
+theo: Black prepares the push to D five.
+
+[theo-kcf6dd014]
+zeigt: The bishop finds a better square and clears d2 for the knight.
+theo: The bishop finds a better square and clears D two for the knight.
+
+[theo-k3dff0b32]
+zeigt: The bishop gets a place on g2. From there it aims right across the board.
+theo: The bishop gets a place on G two. From there it aims right across the board.
+
+[theo-k17a9b9ed]
+zeigt: The bishop sets its sights on d5.
+theo: The bishop sets its sights on D five.
+
+[theo-k193f7d38]
+theo: Black takes the pawn and in doing so opens the diagonal for the white bishop.
+
+[theo-kd3563a0a]
+zeigt: The queen attacks c4 and wants to win the pawn back.
+theo: The queen attacks C four and wants to win the pawn back.
+
+[theo-k5ad5ee98]
+zeigt: The pawn gains space and attacks the queen on c4.
+theo: The pawn gains space and attacks the queen on C four.
+
+[theo-kd48b927e]
+theo: The queen steps back and stays on the c-file.
+
+[theo-kacae0f60]
+theo: The bishop faces the white bishop on the long diagonal.
+
+[theo-k23d86c70]
+theo: White builds a broad pawn centre.
+
+[theo-kb903ec97]
+zeigt: The knight protects d4 and comes into play at the same time.
+theo: The knight protects D four and comes into play at the same time.
+
+[theo-k0ad2d25c]
+zeigt: Black stands up to White in the centre and attacks d4.
+theo: Black stands up to White in the centre and attacks D four.
+
+[theo-kb0beb42a]
+zeigt: The knight increases the pressure on d4.
+theo: The knight increases the pressure on D four.
+
+[theo-k5ee120f3]
+zeigt: The pawn gains space and attacks the knight on c6.
+theo: The pawn gains space and attacks the knight on C six.
+
+[theo-kb0ca67b5]
+theo: The knight steps aside and goes to the kingside. That is where Black wants to attack.
+
+[theo-kc65e2306]
+theo: White trades and draws the knight into the centre.
+
+[theo-k0fa21af5]
+theo: The knight trades itself off instead of retreating.
+
+[theo-kbf1beae1]
+zeigt: From e2 the knight protects d4. If a bishop comes to g4, the f-pawn chases it away.
+theo: From E two the knight protects D four. If a bishop comes to G four, the f-pawn chases it away.
+
+[theo-kc0c2eb8c]
+zeigt: The bishop gives d4 even more support.
+theo: The bishop gives D four even more support.
+
+[theo-k98e9307d]
+theo: The pawn moves past and cramps Black.
+
+[theo-k86e1aa49]
+zeigt: The pawn attacks d5 from the side.
+theo: The pawn attacks D five from the side.
+
+[theo-kca969974]
+zeigt: The knight protects d5 and comes into play at the same time.
+theo: The knight protects D five and comes into play at the same time.
+
+[theo-kedf71119]
+theo: Black trades and opens the e-file.
+
+[theo-kfec1cf84]
+theo: The pawn recaptures and keeps the space advantage.
+
+[theo-k731a62da]
+zeigt: The knight comes into play and prepares e5.
+theo: The knight comes into play and prepares E five.
+
+[theo-k31c154f7]
+zeigt: The rook goes to the e-file and attacks e4.
+theo: The rook goes to the e-file and attacks E four.
+
+[theo-k9867c0cf]
+theo: Black sacrifices a pawn to open files on the queenside.
+
+[theo-k84b7c8fc]
+theo: White accepts the offer and is a pawn up.
+
+[theo-kb136e1f8]
+theo: Black offers the next trade right away to open the a-file.
+
+[theo-k656eafce]
+theo: White takes the second pawn too.
+
+[theo-k48affb85]
+theo: The bishop wins one pawn back and stands on a long diagonal.
+
+[theo-k25c99715]
+theo: The pawn takes the centre, even though the bishops now get traded.
+
+[theo-k52a7d010]
+theo: After this trade the white king has to recapture and can no longer castle.
+
+[theo-k27e28b39]
+zeigt: The king recaptures and later goes to safety via g2.
+theo: The king recaptures and later goes to safety via G two.
+
+[theo-kf2ff184a]
+zeigt: Black stands up to White in the centre and stops White from playing e4 as well.
+theo: Black stands up to White in the centre and stops White from playing E four as well.
+
+[theo-k997aa786]
+zeigt: The pawn supports d4 and opens the way for the bishop on f1.
+theo: The pawn supports D four and opens the way for the bishop on F one.
+
+[theo-kbf14596e]
+zeigt: This pawn supports d5 and makes room for the bishop on f8.
+theo: This pawn supports D five and makes room for the bishop on F eight.
+
+[theo-k089db286]
+zeigt: This knight supports the push to e4.
+theo: This knight supports the push to E four.
+
+[theo-k1773dcc8]
+zeigt: This challenges the strong bishop on f4 to a trade.
+theo: This challenges the strong bishop on F four to a trade.
+
+[theo-k96782eb6]
+theo: The bishop steps back. If Black takes it, the h-file opens for White.
+
+[theo-kb3c55011]
+zeigt: The bishop aims at h7, right next to the black king.
+theo: The bishop aims at H seven, right next to the black king.
+
+[theo-k6aa7cf09]
+zeigt: The bishop attacks the knight on f6 before Black can set up.
+theo: The bishop attacks the knight on F six before Black can set up.
+
+[theo-k878584c5]
+zeigt: The knight steps aside and itself attacks the bishop on g5.
+theo: The knight steps aside and itself attacks the bishop on G five.
+
+[theo-k9eb2de46]
+theo: The bishop steps aside and stays active.
+
+[theo-kb422a0b0]
+zeigt: The pawn attacks the knight on e4.
+theo: The pawn attacks the knight on E four.
+
+[theo-kdaa79030]
+theo: The check gives Black time for the knight.
+
+[theo-k446f851e]
+zeigt: The pawn steps in between and supports d4.
+theo: The pawn steps in between and supports D four.
+
+[theo-k91153f5a]
+zeigt: The pawn supports d5 and leaves the way open for the bishop on c8.
+theo: The pawn supports D five and leaves the way open for the bishop on C eight.
+
+[theo-kd2c12847]
+zeigt: The knight increases the pressure on d5.
+theo: The knight increases the pressure on D five.
+
+[theo-k660c5098]
+zeigt: Black takes the pawn and wants to hold on to it with b5.
+theo: Black takes the pawn and wants to hold on to it with B five.
+
+[theo-k5bc4f9d6]
+zeigt: The pawn stops Black from protecting the pawn on c4 with b5.
+theo: The pawn stops Black from protecting the pawn on C four with B five.
+
+[theo-k33254ebb]
+zeigt: White opens the bishop’s way to the pawn on c4.
+theo: White opens the bishop’s way to the pawn on C four.
+
+[theo-k0ae86a33]
+theo: The bishop wins the pawn back.
+
+[theo-k18c3d6f3]
+theo: Black takes the pawn and in return leaves White the centre.
+
+[theo-kc577d459]
+theo: Instead of protecting, Black offers a pawn too.
+
+[theo-kbba31aa4]
+theo: The pawn advances far and disturbs White’s development.
+
+[theo-k4942b76b]
+zeigt: The knight comes into play and attacks d4 right away.
+theo: The knight comes into play and attacks D four right away.
+
+[theo-k1eba839d]
+zeigt: The knight protects d4 and attacks e5 at the same time.
+theo: The knight protects D four and attacks E five at the same time.
+
+[theo-k38f2b218]
+zeigt: The bishop comes into play and attacks c4.
+theo: The bishop comes into play and attacks C four.
+
+[theo-ka20bbafd]
+zeigt: The knight comes into play and guards e4.
+theo: The knight comes into play and guards E four.
+
+[theo-kdbe6c455]
+zeigt: The f-pawn takes control of e4 and makes room for play on the kingside.
+theo: The f-pawn takes control of E four and makes room for play on the kingside.
+
+[theo-ke5b2d81b]
+zeigt: This bishop is also headed for the long diagonal, to g7.
+theo: This bishop is also headed for the long diagonal, to G seven.
+
+[theo-kb5abd37c]
+theo: This bishop is now on a long diagonal too and aims at the centre.
+
+[theo-k7c14acd1]
+zeigt: Black prepares the push to e5.
+theo: Black prepares the push to E five.
+
+[theo-kf3bb0e13]
+zeigt: From here the knight keeps a grip on d5.
+theo: From here the knight keeps a grip on D five.
+
+[theo-kd87595f0]
+zeigt: The queen helps with the push to e5 and can switch to the kingside.
+theo: The queen helps with the push to E five and can switch to the kingside.
+
+[theo-k529676bb]
+zeigt: The knight comes into play and will help with the push to e5 later.
+theo: The knight comes into play and will help with the push to E five later.
+
+[theo-kd0697c98]
+theo: Here too, the bishop makes room for castling.
+
+[theo-k18c53a99]
+zeigt: The pawn guards d5 and opens the queen’s way to c7.
+theo: The pawn guards D five and opens the queen’s way to C seven.
+
+[theo-k8e44c728]
+zeigt: The pawn attacks the knight on c6.
+theo: The pawn attacks the knight on C six.
+
+[theo-k209335a5]
+zeigt: The knight increases the pressure on e4.
+theo: The knight increases the pressure on E four.
+
+[theo-kc0776ce3]
+zeigt: The knight steps aside. Soon Black attacks the white pawn chain with c5.
+theo: The knight steps aside. Soon Black attacks the white pawn chain with C five.
+
+[theo-kf2081227]
+theo: Black closes the centre and secures space there.
+
+[theo-keceabb5d]
+zeigt: The pawn supports d5 and opens the way for the bishop on f1.
+theo: The pawn supports D five and opens the way for the bishop on F one.
+
+[theo-k0c7b4c52]
+theo: Black sacrifices a pawn for quick threats. With accurate play White is better.
+
+[theo-k577de838]
+zeigt: The queen attacks e5 once more.
+theo: The queen attacks E five once more.
+
+[theo-kf5641fbf]
+zeigt: The queen protects e5 from the centre.
+theo: The queen protects E five from the centre.
+
+[theo-k0aeda5e5]
+theo: Black gives up the pawn for good and opens lines for the pieces.
+
+[theo-k13346acd]
+zeigt: The knight recaptures and attacks the queen on d5.
+theo: The knight recaptures and attacks the queen on D five.
+
+[theo-k2c57c95a]
+theo: White brings out the knight first and keeps the pawns flexible.
+
+[theo-k17c7a985]
+theo: Black waits as well and brings out the knight.
+
+[theo-ka34b52b2]
+zeigt: White prepares the push to e4.
+theo: White prepares the push to E four.
+
+[theo-k9d42266e]
+theo: White takes the centre now, with the king already safe.
+
+[theo-k4b3db05d]
+theo: Black stands up in the centre in just the same way.
+
+[theo-k55affe82]
+theo: Black takes space in the centre.
+
+[theo-k0d89d878]
+zeigt: The pawn supports d5.
+theo: The pawn supports D five.
+
+[theo-k7fea89a5]
+zeigt: This bishop is also headed for the long diagonal, to b2.
+theo: This bishop is also headed for the long diagonal, to B two.
+
+[theo-k9c646b9c]
+theo: Black gains space on the queenside.
+
+[theo-kd373d6e2]
+zeigt: The knight comes into play and guards d4.
+theo: The knight comes into play and guards D four.
+
+[theo-k8b333bb6]
+zeigt: The pawn keeps the opponent’s pieces away from d4.
+theo: The pawn keeps the opponent’s pieces away from D four.
+
+[theo-keaac69c8]
+theo: Black places two pawns side by side in the centre.
+
+[theo-ka25c9cdb]
+zeigt: White strikes back in the centre and attacks d5.
+theo: White strikes back in the centre and attacks D five.
+
+[theo-k1b358048]
+zeigt: The pawn takes control of d4 without occupying the centre right away.
+theo: The pawn takes control of D four without occupying the centre right away.
+
+[theo-k64082917]
+zeigt: The reply mirrors it: this pawn takes control of d5.
+theo: The reply mirrors it: this pawn takes control of D five.
+
+[theo-k499c8201]
+zeigt: This knight watches the centre too, above all d5.
+theo: This knight watches the centre too, above all D five.
+
+[theo-k48fe5362]
+theo: White opens the centre as soon as the king is safe.
+
+[theo-k00e98455]
+theo: Black trades the c-pawn for a pawn from the centre.
+
+[theo-k5e12ea94]
+theo: White takes space in the centre.
+
+[theo-k24787d2d]
+zeigt: The pawn takes control of d5 without occupying the centre right away.
+theo: The pawn takes control of D five without occupying the centre right away.
+
+[theo-k031492b2]
+zeigt: The knight goes to e2 so that the f-pawn can still move.
+theo: The knight goes to E two so that the f-pawn can still move.
+
+[theo-k675e83b1]
+zeigt: The knight comes into play and prepares d5.
+theo: The knight comes into play and prepares D five.
+
+[theo-k1be2bb33]
+theo: White trades the c-pawn for a pawn from the centre.
+
+[theo-k3ccb59f9]
+zeigt: The bishop attacks the knight on d5.
+theo: The bishop attacks the knight on D five.
+
+[theo-k0f634725]
+zeigt: The pawn clears the way for the bishop on c1.
+theo: The pawn clears the way for the bishop on C one.
+
+[theo-k0205503a]
+zeigt: The reply mirrors it: this pawn takes control of d4.
+theo: The reply mirrors it: this pawn takes control of D four.
+
+[theo-k279a0de4]
+zeigt: This knight watches the centre too, above all d4.
+theo: This knight watches the centre too, above all D four.
+
+[theo-k11b8feb6]
+zeigt: From here the knight keeps a grip on d4.
+theo: From here the knight keeps a grip on D four.
+
+[theo-ke9daa12b]
+theo: Now all four knights stand on their natural squares.
+
+[theo-k1fae4c7a]
+zeigt: This pawn makes room for a bishop too, the one on c8.
+theo: This pawn makes room for a bishop too, the one on C eight.
+
+[theo-k578a919b]
+zeigt: White prepares the push to b4.
+theo: White prepares the push to B four.
+
+[theo-k621729bc]
+zeigt: The rook helps with the push to b4.
+theo: The rook helps with the push to B four.
+
+[theo-kc8b73726]
+zeigt: This rook helps too, here with the push to b5.
+theo: This rook helps too, here with the push to B five.
+
+[theo-keb46d299]
+zeigt: In the same way, this pawn keeps pieces away from d5.
+theo: In the same way, this pawn keeps pieces away from D five.
+
+[theo-k90d0995c]
+zeigt: The knight goes to e2 and leaves the bishop on g2 a clear view.
+theo: The knight goes to E two and leaves the bishop on G two a clear view.
+
+[theo-k8624f8af]
+zeigt: This knight goes to e7 too, so that the bishop on g7 keeps a clear view.
+theo: This knight goes to E seven too, so that the bishop on G seven keeps a clear view.
+
+[theo-k5873187f]
+zeigt: The pawn opens the way for the bishop on f1, which now protects c4.
+theo: The pawn opens the way for the bishop on F one, which now protects C four.
+
+[theo-k8ad45ac8]
+zeigt: The pawn supports d5 and opens the way for the bishop on f8.
+theo: The pawn supports D five and opens the way for the bishop on F eight.
+
+[theo-kc324040f]
+zeigt: The bishop gets a place on b2. From there it aims right across the board.
+theo: The bishop gets a place on B two. From there it aims right across the board.
+
+[theo-kb61e0587]
+zeigt: This knight watches the centre too, above all e4.
+theo: This knight watches the centre too, above all E four.
+
+[theo-k0ab8821a]
+zeigt: White starts quietly. The bishop gets a place on g2.
+theo: White starts quietly. The bishop gets a place on G two.
+
+[theo-k545858b6]
+zeigt: The pawn slows down the push to e4.
+theo: The pawn slows down the push to E four.
+
+[theo-ka60ded1d]
+zeigt: White starts quietly. The bishop gets a place on b2.
+theo: White starts quietly. The bishop gets a place on B two.
+
+[theo-k24a37cab]
+zeigt: The bishop attacks e5 from afar.
+theo: The bishop attacks E five from afar.
+
+[theo-kc6a9d3b2]
+zeigt: The pawn clears the way for the bishop on f1.
+theo: The pawn clears the way for the bishop on F one.
+
+[theo-kfa71bf6d]
+zeigt: The bishop protects e5 and makes room for castling.
+theo: The bishop protects E five and makes room for castling.
+
+[theo-k5d850ee2]
+theo: The check forces White to move a pawn in front of the king.
+
+[theo-k51b566d0]
+theo: The pawn stops the check and attacks the queen.
+
+[theo-kc46d944d]
+zeigt: The queen goes back and protects e5.
+theo: The queen goes back and protects E five.
+
+[theo-k633d5b66]
+zeigt: The bishop sets its sights on e5.
+theo: The bishop sets its sights on E five.
+
+[theo-kda4811f8]
+zeigt: The f-pawn takes control of e5 and makes room for play on the kingside.
+theo: The f-pawn takes control of E five and makes room for play on the kingside.
+
+[theo-ka3fa39e7]
+theo: Black sacrifices a pawn to attack quickly.
+
+[theo-ka6d56660]
+zeigt: Black attacks e5 and wants to open lines for the bishops.
+theo: Black attacks E five and wants to open lines for the bishops.
+
+[theo-k3574d8df]
+theo: The bishop recaptures and aims at White’s kingside.
+
+[theo-k0b31a07e]
+zeigt: Black attacks and wants to chase the knight from f3.
+theo: Black attacks and wants to chase the knight from F three.
+
+[theo-k599500d8]
+zeigt: White brings out the knight first. It guards d5 and e4.
+theo: White brings out the knight first. It guards D five and E four.
+
+[theo-k7cd4843a]
+zeigt: The pawn gains space and attacks the knight on c3.
+theo: The pawn gains space and attacks the knight on C three.
+
+[theo-k8a95e9a6]
+zeigt: The knight steps aside. It wants to go to the kingside via g3.
+theo: The knight steps aside. It wants to go to the kingside via G three.
+
+[theo-kbb90a35b]
+zeigt: The pawn supports d4 and opens the way for the bishop on f8.
+theo: The pawn supports D four and opens the way for the bishop on F eight.
+
+[theo-k9e85b963]
+zeigt: The knight clears the way for the bishop on f1.
+theo: The knight clears the way for the bishop on F one.
+
+[theo-k4f5bc0c7]
+zeigt: The bishop comes into play and guards c4.
+theo: The bishop comes into play and guards C four.
+
+[theo-k9091572d]
+zeigt: White gains space on the queenside and makes room for the bishop on b2.
+theo: White gains space on the queenside and makes room for the bishop on B two.
+
+[theo-kdd1b645e]
+zeigt: Black stands up to White in the centre and attacks b4.
+theo: Black stands up to White in the centre and attacks B four.
+
+[theo-k71b1e024]
+zeigt: Black trades: the bishop takes b4, and White gets e5 in return.
+theo: Black trades: the bishop takes B four, and White gets E five in return.
+
+[theo-ka63eb6d7]
+theo: The bishop takes a pawn from the centre. That one counts more than one on the edge.
+
+[theo-kaaa969a8]
+theo: White makes a surprise advance on the kingside. But it weakens the king.
+
+[theo-k1eea05f5]
+zeigt: Black stands up to White in the centre and attacks g4.
+theo: Black stands up to White in the centre and attacks G four.
+
+[theo-kfac54b1e]
+zeigt: This pawn protects as well: it supports g4.
+theo: This pawn protects as well: it supports G four.
+
+[theo-kb06d172c]
+zeigt: The knight protects d5 and leaves the f-pawn free to move.
+theo: The knight protects D five and leaves the f-pawn free to move.
+
+[theo-k4853d13a]
+theo: Look at the moves one after another. I’ll tell you what each one is good for.
+
+[theo-kb087ec64]
+theo: Now you make the moves. I’ll show the piece and where it goes.
+
+[theo-kbe373314]
+theo: Done! Do you know the next move? Just keep playing.
+
+[theo-k275e3eb2]
+theo: This time, no mistakes and no hints. You got the whole section right.
+
+[theo-k58e1c308]
+theo: You finished with a hint. Now try this section on your own.
+
+[theo-ke50dab6f]
+theo: Viewed. Next, try it yourself.
+
+[theo-kedff134b]
+theo: Completed with support. That counts as progress.
+
+[theo-kdaf74951]
+theo: Completed independently. We will review after a break.
+
+[theo-k137e0b35]
+theo: Completed with support. Try this section again for independent recall — your progress is kept.
+
 [theo-k5cbcd975]
 zeigt: Look at the first move: tap › (next move).
 theo: Look at the first move. Tap the arrow.
@@ -11344,20 +14467,17 @@ theo: The pawn is through.
 [theo-k2b222a39]
 theo: Too many moves needed.
 
-[theo-k5a3d315e]
-theo: Solved! Strong.
+[theo-k3f53690d]
+theo: Clean calculation. Exactly like that.
 
-[theo-ke6e42c3b]
-theo: That was the solution.
+[theo-k14024fe9]
+theo: You fixed the mistake yourself. That counts.
 
-[theo-k439b7db6]
-theo: Solved with a clue
+[theo-k18a6d20e]
+theo: Solved, with a hint. Next time, search on your own first.
 
-[theo-ka4eaedd8]
-theo: Solved with a piece hint
-
-[theo-k3b3f84e3]
-theo: Self-corrected
+[theo-k39239054]
+theo: This is how it works. The first move is what matters.
 
 [theo-k24d52cfa]
 theo: Rook
@@ -12026,9 +15146,6 @@ theo: I took another look: that was no mistake at all.
 [theo-k2a757d26]
 theo: Game reviewed
 
-[theo-kbe373314]
-theo: Done! Do you know the next move? Just keep playing.
-
 [theo-k17b0ad8a]
 theo: You take the pawn.
 
@@ -12649,6 +15766,1051 @@ fridolin: White keeps the bishop and the pressure on F six.
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
 fridolin: Tartakower Variation: Black solves his main problem. The C eight bishop comes into play via B seven and aims at the centre. Later Black often frees himself with C five.
 
+[fridolin-k3b4bc201]
+fridolin: White takes the centre and opens the way for queen and bishop.
+
+[fridolin-kfcf3d708]
+fridolin: Black stands up to White in the centre and also opens queen and bishop.
+
+[fridolin-k764d39bc]
+zeigt: The knight comes into play and attacks e5 right away.
+fridolin: The knight comes into play and attacks E five right away.
+
+[fridolin-k5007d7ba]
+zeigt: The knight protects e5 and comes into play at the same time.
+fridolin: The knight protects E five and comes into play at the same time.
+
+[fridolin-kf659fef8]
+zeigt: This knight helps too: it protects e4.
+fridolin: This knight helps too: it protects E four.
+
+[fridolin-k5172ce27]
+fridolin: Now all four knights are out. That gives the opening its name.
+
+[fridolin-kef81ad41]
+zeigt: The bishop attacks the knight on c6, which protects e5.
+fridolin: The bishop attacks the knight on C six, which protects E five.
+
+[fridolin-k58f9323b]
+zeigt: Black does the same and attacks the knight on c3, which protects e4.
+fridolin: Black does the same and attacks the knight on C three, which protects E four.
+
+[fridolin-kf39f56e3]
+fridolin: The king is safe, and the rook comes closer to the centre.
+
+[fridolin-k2e752f9b]
+fridolin: This king is safe now too.
+
+[fridolin-k039285ff]
+zeigt: The pawn supports e4 and opens the way for the bishop on c1.
+fridolin: The pawn supports E four and opens the way for the bishop on C one.
+
+[fridolin-kadcfe461]
+zeigt: This pawn supports e5 and makes room for the bishop on c8.
+fridolin: This pawn supports E five and makes room for the bishop on C eight.
+
+[fridolin-k58ff95bc]
+zeigt: The bishop pins the knight on f6 to the queen.
+fridolin: The bishop pins the knight on F six to the queen.
+
+[fridolin-k7dbca364]
+fridolin: The bishop takes the knight. After the recapture White has doubled pawns.
+
+[fridolin-ke4ed6bdd]
+fridolin: White recaptures with the pawn. This frees the b-file for the rook.
+
+[fridolin-kc9b78a0f]
+zeigt: The queen steps out of the way: the knight wants to go via d8 to e6 and chase the bishop from there.
+fridolin: The queen steps out of the way: the knight wants to go via D eight to E six and chase the bishop from there.
+
+[fridolin-kb28b6ce6]
+zeigt: White opens the centre and attacks e5 at the same time.
+fridolin: White opens the centre and attacks E five at the same time.
+
+[fridolin-kda8bd52b]
+zeigt: Black trades in the centre instead of having to keep protecting e5.
+fridolin: Black trades in the centre instead of having to keep protecting E five.
+
+[fridolin-k62807c3f]
+fridolin: The knight wins the pawn back and stands strongly in the centre.
+
+[fridolin-k2db26792]
+zeigt: The knight goes after e4.
+fridolin: The knight goes after E four.
+
+[fridolin-kfb197613]
+fridolin: White trades knights so that the e-pawn can advance right away.
+
+[fridolin-k76f5b212]
+fridolin: Black recaptures with the b-pawn and strengthens the centre.
+
+[fridolin-kc7c9c337]
+zeigt: The pawn gains space and attacks the knight on f6.
+fridolin: The pawn gains space and attacks the knight on F six.
+
+[fridolin-kbcd69d0f]
+zeigt: The queen pins the pawn on e5 to the king. It may not take the knight.
+fridolin: The queen pins the pawn on E five to the king. It may not take the knight.
+
+[fridolin-k1d2491e1]
+zeigt: The queen breaks the pin and protects e5. Now the knight has to move.
+fridolin: The queen breaks the pin and protects E five. Now the knight has to move.
+
+[fridolin-k128ffa80]
+fridolin: The knight steps aside and stays in the centre.
+
+[fridolin-k8d2a1101]
+zeigt: The pawn attacks the knight on d5.
+fridolin: The pawn attacks the knight on D five.
+
+[fridolin-k28ba145f]
+zeigt: The bishop pins the pawn on c4: the queen stands behind it.
+fridolin: The bishop pins the pawn on C four: the queen stands behind it.
+
+[fridolin-kd2eef9ee]
+zeigt: Instead of protecting e5, Black attacks e4.
+fridolin: Instead of protecting E five, Black attacks E four.
+
+[fridolin-k7561201e]
+zeigt: The pawn on e5 isn’t protected, so White takes it.
+fridolin: The pawn on E five isn’t protected, so White takes it.
+
+[fridolin-k6fe6b492]
+zeigt: First the knight is chased away. Taking on e4 at once would be a mistake.
+fridolin: First the knight is chased away. Taking on E four at once would be a mistake.
+
+[fridolin-k11635eba]
+fridolin: The knight brings itself to safety.
+
+[fridolin-ka1698509]
+fridolin: Black wins the pawn back.
+
+[fridolin-kf1179a8d]
+zeigt: The pawn moves into the centre and makes room for the bishop on c1.
+fridolin: The pawn moves into the centre and makes room for the bishop on C one.
+
+[fridolin-k9309c9f1]
+zeigt: The pawn gives the knight on e4 firm support.
+fridolin: The pawn gives the knight on E four firm support.
+
+[fridolin-k29b02c53]
+zeigt: The bishop attacks the knight on e4 and makes room for castling.
+fridolin: The bishop attacks the knight on E four and makes room for castling.
+
+[fridolin-kbc49e6ed]
+zeigt: The knight goes after d4.
+fridolin: The knight goes after D four.
+
+[fridolin-kc9953541]
+fridolin: The bishop comes into play and makes room for castling.
+
+[fridolin-k8aabfdf3]
+zeigt: White attacks d5, the support of the knight on e4.
+fridolin: White attacks D five, the support of the knight on E four.
+
+[fridolin-kaf6762d1]
+zeigt: The knight attacks the bishop that keeps e4 under pressure.
+fridolin: The knight attacks the bishop that keeps E four under pressure.
+
+[fridolin-k355cfe8d]
+zeigt: Black protects e5 with the pawn. That is solid, but the bishop on f8 is a little cramped behind it.
+fridolin: Black protects E five with the pawn. That is solid, but the bishop on F eight is a little cramped behind it.
+
+[fridolin-kecf33545]
+zeigt: The knight protects e4 and comes into play at the same time.
+fridolin: The knight protects E four and comes into play at the same time.
+
+[fridolin-k185c7315]
+zeigt: This knight helps too: it protects e5.
+fridolin: This knight helps too: it protects E five.
+
+[fridolin-k499cabc6]
+zeigt: The bishop aims at f7, Black’s weakest point.
+fridolin: The bishop aims at F seven, Black’s weakest point.
+
+[fridolin-k5d063984]
+zeigt: White offers a pawn to lure e5 away and open the f-file.
+fridolin: White offers a pawn to lure E five away and open the f-file.
+
+[fridolin-kf48bfc33]
+fridolin: Black accepts the offer and is a pawn up.
+
+[fridolin-kd8fa2da0]
+zeigt: The knight comes into play and prevents a queen check on h4.
+fridolin: The knight comes into play and prevents a queen check on H four.
+
+[fridolin-k98328fb2]
+zeigt: Black protects the extra pawn on f4.
+fridolin: Black protects the extra pawn on F four.
+
+[fridolin-k230738ad]
+fridolin: White attacks the pawn chain at once, before Black can secure it.
+
+[fridolin-k3308b409]
+zeigt: The pawn attacks the knight on f3.
+fridolin: The pawn attacks the knight on F three.
+
+[fridolin-k3b3a6dfb]
+zeigt: The knight jumps into the centre and attacks g4.
+fridolin: The knight jumps into the centre and attacks G four.
+
+[fridolin-k76dd9422]
+zeigt: The knight protects g4 and attacks e4 at the same time.
+fridolin: The knight protects G four and attacks E four at the same time.
+
+[fridolin-k9843f477]
+zeigt: The knight comes into play and attacks e4 right away.
+fridolin: The knight comes into play and attacks E four right away.
+
+[fridolin-k935b96a1]
+zeigt: The pawn attacks e5 from the side.
+fridolin: The pawn attacks E five from the side.
+
+[fridolin-k6ddf8810]
+zeigt: Black stands up to White in the centre and attacks e4.
+fridolin: Black stands up to White in the centre and attacks E four.
+
+[fridolin-k1c9aecc6]
+zeigt: White takes the pawn and attacks the knight on f6.
+fridolin: White takes the pawn and attacks the knight on F six.
+
+[fridolin-kc1b2f78b]
+zeigt: Black prepares the push to d5. For now the bishop on c8 is cramped behind it.
+fridolin: Black prepares the push to D five. For now the bishop on C eight is cramped behind it.
+
+[fridolin-ke4c83f8d]
+fridolin: White places two pawns side by side in the centre.
+
+[fridolin-k1d7a05ed]
+zeigt: The bishop pins the knight on c3 to the king. So e4 loses its protection.
+fridolin: The bishop pins the knight on C three to the king. So E four loses its protection.
+
+[fridolin-k6f280f31]
+fridolin: The pawn advances, gains space and cramps Black.
+
+[fridolin-k910a17b9]
+zeigt: Black attacks d4, the base of the white pawn chain.
+fridolin: Black attacks D four, the base of the white pawn chain.
+
+[fridolin-k32068707]
+fridolin: White asks the bishop the question: take or retreat?
+
+[fridolin-k5b96a8fd]
+zeigt: White recaptures and so supports d4.
+fridolin: White recaptures and so supports D four.
+
+[fridolin-kfb113276]
+zeigt: On f6 the pawn would take the knight. That is why it goes to e7.
+fridolin: On F six the pawn would take the knight. That is why it goes to E seven.
+
+[fridolin-k01f736c6]
+zeigt: The queen attacks g7. Black’s bishop is no longer there to protect it.
+fridolin: The queen attacks G seven. Black’s bishop is no longer there to protect it.
+
+[fridolin-k4de87ac0]
+zeigt: The king gets to safety and protects g7.
+fridolin: The king gets to safety and protects G seven.
+
+[fridolin-kd9b3b94d]
+zeigt: Black prepares the push to d5 and leaves the way open for the bishop on c8.
+fridolin: Black prepares the push to D five and leaves the way open for the bishop on C eight.
+
+[fridolin-k8d7aeeab]
+fridolin: Black trades in the centre and draws the knight forward.
+
+[fridolin-kdf7805d9]
+zeigt: The bishop comes out in front of the pawns and attacks the knight on e4.
+fridolin: The bishop comes out in front of the pawns and attacks the knight on E four.
+
+[fridolin-k37bc7903]
+zeigt: The knight steps aside and itself attacks the bishop on f5.
+fridolin: The knight steps aside and itself attacks the bishop on F five.
+
+[fridolin-k8285686d]
+fridolin: The bishop steps back and stays on the same diagonal.
+
+[fridolin-kcba0f015]
+fridolin: White threatens to trap the bishop with the next pawn move.
+
+[fridolin-k44e04381]
+zeigt: The pawn gives the bishop a retreat square on h7.
+fridolin: The pawn gives the bishop a retreat square on H seven.
+
+[fridolin-k7d10ad21]
+zeigt: The knight comes into play and wants to go on to e5.
+fridolin: The knight comes into play and wants to go on to E five.
+
+[fridolin-kb806f669]
+zeigt: The knight comes into play and guards e5.
+fridolin: The knight comes into play and guards E five.
+
+[fridolin-kfcac2494]
+zeigt: The pawn gains space and attacks the bishop on g6.
+fridolin: The pawn gains space and attacks the bishop on G six.
+
+[fridolin-kfd06335e]
+zeigt: This challenges the strong bishop on h7 to a trade.
+fridolin: This challenges the strong bishop on H seven to a trade.
+
+[fridolin-k60622efa]
+fridolin: Black accepts the trade.
+
+[fridolin-ke11dd7fe]
+fridolin: The queen recaptures and comes into play.
+
+[fridolin-k51367451]
+fridolin: Black leaves White the centre for now and attacks it later.
+
+[fridolin-kca51ac90]
+zeigt: The bishop gets a place on g7. From there it aims right across the board.
+fridolin: The bishop gets a place on G seven. From there it aims right across the board.
+
+[fridolin-k184b0e1a]
+zeigt: The bishop supports d4 and clears the way for the queen and long castling.
+fridolin: The bishop supports D four and clears the way for the queen and long castling.
+
+[fridolin-k84f5364a]
+fridolin: The bishop takes its place on the long diagonal. Castling is possible soon.
+
+[fridolin-k7d49e5ad]
+zeigt: The queen clears the way for long castling and supports a bishop move to h6.
+fridolin: The queen clears the way for long castling and supports a bishop move to H six.
+
+[fridolin-k6057707b]
+zeigt: Black prepares the push to b5.
+fridolin: Black prepares the push to B five.
+
+[fridolin-k55d1ce31]
+zeigt: The pawn supports e4 and keeps the knight away from g4.
+fridolin: The pawn supports E four and keeps the knight away from G four.
+
+[fridolin-k28641ce6]
+zeigt: Black advances on the queenside and threatens to chase the knight from c3.
+fridolin: Black advances on the queenside and threatens to chase the knight from C three.
+
+[fridolin-ka22acbdd]
+zeigt: The bishop stands on the long diagonal and aims at d4.
+fridolin: The bishop stands on the long diagonal and aims at D four.
+
+[fridolin-k3c3afa7e]
+zeigt: The pawn slows down the push to e5.
+fridolin: The pawn slows down the push to E five.
+
+[fridolin-kd8d7c660]
+zeigt: The knight comes into play and will help with the push to c5 later.
+fridolin: The knight comes into play and will help with the push to C five later.
+
+[fridolin-k24688e54]
+fridolin: White takes the pawn and lures the queen out.
+
+[fridolin-k8f2486d0]
+fridolin: Black wins the pawn back. In return the queen is out in the open early.
+
+[fridolin-k2a27da4d]
+zeigt: The knight comes into play and attacks the queen on d5.
+fridolin: The knight comes into play and attacks the queen on D five.
+
+[fridolin-k9b45cc92]
+fridolin: The queen goes to the edge. There it isn’t chased away so easily.
+
+[fridolin-k028605d2]
+zeigt: The knight comes into play and guards d5.
+fridolin: The knight comes into play and guards D five.
+
+[fridolin-k3124129b]
+zeigt: This knight watches the centre too, above all e5.
+fridolin: This knight watches the centre too, above all E five.
+
+[fridolin-kb0941303]
+fridolin: The bishop comes out before the e-pawn blocks its way.
+
+[fridolin-k0af4fe8f]
+zeigt: The knight attacks e4 and lures the white pawns forward.
+fridolin: The knight attacks E four and lures the white pawns forward.
+
+[fridolin-kabde29f3]
+zeigt: The pawn attacks e5.
+fridolin: The pawn attacks E five.
+
+[fridolin-k705cadeb]
+zeigt: The bishop pins the knight on f3 to the queen.
+fridolin: The bishop pins the knight on F three to the queen.
+
+[fridolin-ke4518f6c]
+fridolin: The bishop breaks the pin and makes room for castling.
+
+[fridolin-kcdee04ef]
+zeigt: The pawn gives the knight on d5 firm support.
+fridolin: The pawn gives the knight on D five firm support.
+
+[fridolin-k1efb5bd2]
+zeigt: The pawn gains space and attacks the knight on d5.
+fridolin: The pawn gains space and attacks the knight on D five.
+
+[fridolin-kd73118d9]
+zeigt: The knight steps aside and attacks c4.
+fridolin: The knight steps aside and attacks C four.
+
+[fridolin-kf374c829]
+fridolin: Black brings out a knight first and doesn’t show the plan yet.
+
+[fridolin-k72871111]
+zeigt: The bishop gets a place on b7. From there it aims right across the board.
+fridolin: The bishop gets a place on B seven. From there it aims right across the board.
+
+[fridolin-ke11ce156]
+zeigt: The bishop sets its sights on e4.
+fridolin: The bishop sets its sights on E four.
+
+[fridolin-kb1a3b36d]
+zeigt: The bishop protects e4 and makes room for castling.
+fridolin: The bishop protects E four and makes room for castling.
+
+[fridolin-kb0dc56b2]
+zeigt: The pawn clears the way for the bishop on f8.
+fridolin: The pawn clears the way for the bishop on F eight.
+
+[fridolin-k02746687]
+zeigt: The pawn attacks d4 from the side.
+fridolin: The pawn attacks D four from the side.
+
+[fridolin-ka1da7e43]
+zeigt: The pawn gives d4 firm support. If there is a capture there, a pawn takes back.
+fridolin: The pawn gives D four firm support. If there is a capture there, a pawn takes back.
+
+[fridolin-k3ef6a6af]
+fridolin: White takes the centre. The queen already protects this pawn.
+
+[fridolin-k1c918f50]
+zeigt: The knight comes into play and stops White from playing e4 right away.
+fridolin: The knight comes into play and stops White from playing E four right away.
+
+[fridolin-k1a4bb0ca]
+zeigt: White gains space and takes control of d5.
+fridolin: White gains space and takes control of D five.
+
+[fridolin-kd17ccb4e]
+zeigt: The knight comes into play and prepares e4.
+fridolin: The knight comes into play and prepares E four.
+
+[fridolin-k841fff99]
+zeigt: The bishop pins the knight on c3 to the king. So the pawn can’t go to e4 yet.
+fridolin: The bishop pins the knight on C three to the king. So the pawn can’t go to E four yet.
+
+[fridolin-kae60b5c8]
+zeigt: The queen protects c3. After a trade it recaptures there, without doubled pawns.
+fridolin: The queen protects C three. After a trade it recaptures there, without doubled pawns.
+
+[fridolin-k52d55e59]
+fridolin: The bishop takes the knight before it is chased away.
+
+[fridolin-kb6bb8cf4]
+fridolin: The queen recaptures. White now has both bishops against bishop and knight.
+
+[fridolin-kc7fc67da]
+zeigt: Black stands up to White in the centre and attacks c4.
+fridolin: Black stands up to White in the centre and attacks C four.
+
+[fridolin-ka7e17c49]
+fridolin: Black takes the pawn and draws the queen forward.
+
+[fridolin-k01f10f57]
+fridolin: The queen wins the pawn back.
+
+[fridolin-kd04982d5]
+zeigt: This bishop is also headed for the long diagonal, to g2.
+fridolin: This bishop is also headed for the long diagonal, to G two.
+
+[fridolin-k807196b1]
+zeigt: The bishop attacks c4 and disturbs White’s set-up.
+fridolin: The bishop attacks C four and disturbs White’s set-up.
+
+[fridolin-k6acde331]
+zeigt: The pawn supports c4.
+fridolin: The pawn supports C four.
+
+[fridolin-ka7651dc7]
+fridolin: The check draws the white bishop to a worse square.
+
+[fridolin-kddae7338]
+fridolin: The bishop steps in between and offers a trade.
+
+[fridolin-k87474e72]
+zeigt: The bishop goes back. On d2 the white bishop now stands in the way of its own pieces.
+fridolin: The bishop goes back. On D two the white bishop now stands in the way of its own pieces.
+
+[fridolin-k4e0e79b9]
+zeigt: Black prepares the push to d5.
+fridolin: Black prepares the push to D five.
+
+[fridolin-ka839a687]
+zeigt: The bishop finds a better square and clears d2 for the knight.
+fridolin: The bishop finds a better square and clears D two for the knight.
+
+[fridolin-k95792c5b]
+zeigt: The bishop gets a place on g2. From there it aims right across the board.
+fridolin: The bishop gets a place on G two. From there it aims right across the board.
+
+[fridolin-k4db1ec94]
+zeigt: The bishop sets its sights on d5.
+fridolin: The bishop sets its sights on D five.
+
+[fridolin-k651360e9]
+fridolin: Black takes the pawn and in doing so opens the diagonal for the white bishop.
+
+[fridolin-kab7f0f25]
+zeigt: The queen attacks c4 and wants to win the pawn back.
+fridolin: The queen attacks C four and wants to win the pawn back.
+
+[fridolin-k6eb5b4ed]
+zeigt: The pawn gains space and attacks the queen on c4.
+fridolin: The pawn gains space and attacks the queen on C four.
+
+[fridolin-k827f8d67]
+fridolin: The queen steps back and stays on the c-file.
+
+[fridolin-kac8833e9]
+fridolin: The bishop faces the white bishop on the long diagonal.
+
+[fridolin-kd5a7e8d5]
+fridolin: White builds a broad pawn centre.
+
+[fridolin-k17e95408]
+zeigt: The knight protects d4 and comes into play at the same time.
+fridolin: The knight protects D four and comes into play at the same time.
+
+[fridolin-k5c3b7463]
+zeigt: Black stands up to White in the centre and attacks d4.
+fridolin: Black stands up to White in the centre and attacks D four.
+
+[fridolin-kc16eb209]
+zeigt: The knight increases the pressure on d4.
+fridolin: The knight increases the pressure on D four.
+
+[fridolin-kc4c74c3c]
+zeigt: The pawn gains space and attacks the knight on c6.
+fridolin: The pawn gains space and attacks the knight on C six.
+
+[fridolin-k699a66e8]
+fridolin: The knight steps aside and goes to the kingside. That is where Black wants to attack.
+
+[fridolin-k3bf6b821]
+fridolin: White trades and draws the knight into the centre.
+
+[fridolin-kf94652bc]
+fridolin: The knight trades itself off instead of retreating.
+
+[fridolin-kb6da1e04]
+zeigt: From e2 the knight protects d4. If a bishop comes to g4, the f-pawn chases it away.
+fridolin: From E two the knight protects D four. If a bishop comes to G four, the f-pawn chases it away.
+
+[fridolin-k1eb7cbd3]
+zeigt: The bishop gives d4 even more support.
+fridolin: The bishop gives D four even more support.
+
+[fridolin-k479a7c44]
+fridolin: The pawn moves past and cramps Black.
+
+[fridolin-kb07f5f96]
+zeigt: The pawn attacks d5 from the side.
+fridolin: The pawn attacks D five from the side.
+
+[fridolin-k7017d2db]
+zeigt: The knight protects d5 and comes into play at the same time.
+fridolin: The knight protects D five and comes into play at the same time.
+
+[fridolin-k6af38eda]
+fridolin: Black trades and opens the e-file.
+
+[fridolin-k87d38fef]
+fridolin: The pawn recaptures and keeps the space advantage.
+
+[fridolin-kb37edaab]
+zeigt: The knight comes into play and prepares e5.
+fridolin: The knight comes into play and prepares E five.
+
+[fridolin-k7d7b7342]
+zeigt: The rook goes to the e-file and attacks e4.
+fridolin: The rook goes to the e-file and attacks E four.
+
+[fridolin-k76b3ff4e]
+fridolin: Black sacrifices a pawn to open files on the queenside.
+
+[fridolin-k982bbb7d]
+fridolin: White accepts the offer and is a pawn up.
+
+[fridolin-kcb33d3db]
+fridolin: Black offers the next trade right away to open the a-file.
+
+[fridolin-k37a05ca9]
+fridolin: White takes the second pawn too.
+
+[fridolin-k6a5d184a]
+fridolin: The bishop wins one pawn back and stands on a long diagonal.
+
+[fridolin-k1ba7cfb2]
+fridolin: The pawn takes the centre, even though the bishops now get traded.
+
+[fridolin-k713e16ab]
+fridolin: After this trade the white king has to recapture and can no longer castle.
+
+[fridolin-k1cc3d562]
+zeigt: The king recaptures and later goes to safety via g2.
+fridolin: The king recaptures and later goes to safety via G two.
+
+[fridolin-k0c36e50b]
+zeigt: Black stands up to White in the centre and stops White from playing e4 as well.
+fridolin: Black stands up to White in the centre and stops White from playing E four as well.
+
+[fridolin-k5839d651]
+zeigt: The pawn supports d4 and opens the way for the bishop on f1.
+fridolin: The pawn supports D four and opens the way for the bishop on F one.
+
+[fridolin-k33fff8e9]
+zeigt: This pawn supports d5 and makes room for the bishop on f8.
+fridolin: This pawn supports D five and makes room for the bishop on F eight.
+
+[fridolin-k17d867e5]
+zeigt: This knight supports the push to e4.
+fridolin: This knight supports the push to E four.
+
+[fridolin-kc2b44279]
+zeigt: This challenges the strong bishop on f4 to a trade.
+fridolin: This challenges the strong bishop on F four to a trade.
+
+[fridolin-k65041bd3]
+fridolin: The bishop steps back. If Black takes it, the h-file opens for White.
+
+[fridolin-k6bd05dd2]
+zeigt: The bishop aims at h7, right next to the black king.
+fridolin: The bishop aims at H seven, right next to the black king.
+
+[fridolin-k163cc1ce]
+zeigt: The bishop attacks the knight on f6 before Black can set up.
+fridolin: The bishop attacks the knight on F six before Black can set up.
+
+[fridolin-k824f1024]
+zeigt: The knight steps aside and itself attacks the bishop on g5.
+fridolin: The knight steps aside and itself attacks the bishop on G five.
+
+[fridolin-kd38855a9]
+fridolin: The bishop steps aside and stays active.
+
+[fridolin-kf9ab9487]
+zeigt: The pawn attacks the knight on e4.
+fridolin: The pawn attacks the knight on E four.
+
+[fridolin-k841c1f87]
+fridolin: The check gives Black time for the knight.
+
+[fridolin-k96d79991]
+zeigt: The pawn steps in between and supports d4.
+fridolin: The pawn steps in between and supports D four.
+
+[fridolin-k354aa5b5]
+zeigt: The pawn supports d5 and leaves the way open for the bishop on c8.
+fridolin: The pawn supports D five and leaves the way open for the bishop on C eight.
+
+[fridolin-k9f6c3dec]
+zeigt: The knight increases the pressure on d5.
+fridolin: The knight increases the pressure on D five.
+
+[fridolin-k484d6dcf]
+zeigt: Black takes the pawn and wants to hold on to it with b5.
+fridolin: Black takes the pawn and wants to hold on to it with B five.
+
+[fridolin-kac2868a9]
+zeigt: The pawn stops Black from protecting the pawn on c4 with b5.
+fridolin: The pawn stops Black from protecting the pawn on C four with B five.
+
+[fridolin-k75869216]
+zeigt: White opens the bishop’s way to the pawn on c4.
+fridolin: White opens the bishop’s way to the pawn on C four.
+
+[fridolin-k7fcf0f04]
+fridolin: The bishop wins the pawn back.
+
+[fridolin-ka878227e]
+fridolin: Black takes the pawn and in return leaves White the centre.
+
+[fridolin-k949eb1b8]
+fridolin: Instead of protecting, Black offers a pawn too.
+
+[fridolin-k6800657d]
+fridolin: The pawn advances far and disturbs White’s development.
+
+[fridolin-k9024fbae]
+zeigt: The knight comes into play and attacks d4 right away.
+fridolin: The knight comes into play and attacks D four right away.
+
+[fridolin-kfbc52d40]
+zeigt: The knight protects d4 and attacks e5 at the same time.
+fridolin: The knight protects D four and attacks E five at the same time.
+
+[fridolin-k49ead54f]
+zeigt: The bishop comes into play and attacks c4.
+fridolin: The bishop comes into play and attacks C four.
+
+[fridolin-k9604824c]
+zeigt: The knight comes into play and guards e4.
+fridolin: The knight comes into play and guards E four.
+
+[fridolin-kd5103c18]
+zeigt: The f-pawn takes control of e4 and makes room for play on the kingside.
+fridolin: The f-pawn takes control of E four and makes room for play on the kingside.
+
+[fridolin-k4e5104f4]
+zeigt: This bishop is also headed for the long diagonal, to g7.
+fridolin: This bishop is also headed for the long diagonal, to G seven.
+
+[fridolin-k8cbc0a99]
+fridolin: This bishop is now on a long diagonal too and aims at the centre.
+
+[fridolin-k588d2462]
+zeigt: Black prepares the push to e5.
+fridolin: Black prepares the push to E five.
+
+[fridolin-k8c08b198]
+zeigt: From here the knight keeps a grip on d5.
+fridolin: From here the knight keeps a grip on D five.
+
+[fridolin-kd199d859]
+zeigt: The queen helps with the push to e5 and can switch to the kingside.
+fridolin: The queen helps with the push to E five and can switch to the kingside.
+
+[fridolin-k1a0302de]
+zeigt: The knight comes into play and will help with the push to e5 later.
+fridolin: The knight comes into play and will help with the push to E five later.
+
+[fridolin-k6d84e671]
+fridolin: Here too, the bishop makes room for castling.
+
+[fridolin-kf6dd8ccc]
+zeigt: The pawn guards d5 and opens the queen’s way to c7.
+fridolin: The pawn guards D five and opens the queen’s way to C seven.
+
+[fridolin-k4d3f9c13]
+zeigt: The pawn attacks the knight on c6.
+fridolin: The pawn attacks the knight on C six.
+
+[fridolin-k52d7650e]
+zeigt: The knight increases the pressure on e4.
+fridolin: The knight increases the pressure on E four.
+
+[fridolin-kaf6e1534]
+zeigt: The knight steps aside. Soon Black attacks the white pawn chain with c5.
+fridolin: The knight steps aside. Soon Black attacks the white pawn chain with C five.
+
+[fridolin-ka8622750]
+fridolin: Black closes the centre and secures space there.
+
+[fridolin-k2a32e7da]
+zeigt: The pawn supports d5 and opens the way for the bishop on f1.
+fridolin: The pawn supports D five and opens the way for the bishop on F one.
+
+[fridolin-kcfbd1c9d]
+fridolin: Black sacrifices a pawn for quick threats. With accurate play White is better.
+
+[fridolin-ka82c7a35]
+zeigt: The queen attacks e5 once more.
+fridolin: The queen attacks E five once more.
+
+[fridolin-k3c95bed0]
+zeigt: The queen protects e5 from the centre.
+fridolin: The queen protects E five from the centre.
+
+[fridolin-k71cf8db6]
+fridolin: Black gives up the pawn for good and opens lines for the pieces.
+
+[fridolin-ka1cfd592]
+zeigt: The knight recaptures and attacks the queen on d5.
+fridolin: The knight recaptures and attacks the queen on D five.
+
+[fridolin-k0415c447]
+fridolin: White brings out the knight first and keeps the pawns flexible.
+
+[fridolin-ke9440422]
+fridolin: Black waits as well and brings out the knight.
+
+[fridolin-k4399e385]
+zeigt: White prepares the push to e4.
+fridolin: White prepares the push to E four.
+
+[fridolin-k49e3eb8f]
+fridolin: White takes the centre now, with the king already safe.
+
+[fridolin-kc188901c]
+fridolin: Black stands up in the centre in just the same way.
+
+[fridolin-k63722e39]
+fridolin: Black takes space in the centre.
+
+[fridolin-k0bf01391]
+zeigt: The pawn supports d5.
+fridolin: The pawn supports D five.
+
+[fridolin-k75429b72]
+zeigt: This bishop is also headed for the long diagonal, to b2.
+fridolin: This bishop is also headed for the long diagonal, to B two.
+
+[fridolin-k21a95395]
+fridolin: Black gains space on the queenside.
+
+[fridolin-k248879ef]
+zeigt: The knight comes into play and guards d4.
+fridolin: The knight comes into play and guards D four.
+
+[fridolin-k39dc1775]
+zeigt: The pawn keeps the opponent’s pieces away from d4.
+fridolin: The pawn keeps the opponent’s pieces away from D four.
+
+[fridolin-k30230d83]
+fridolin: Black places two pawns side by side in the centre.
+
+[fridolin-k5df1ec3c]
+zeigt: White strikes back in the centre and attacks d5.
+fridolin: White strikes back in the centre and attacks D five.
+
+[fridolin-k65c59ff5]
+zeigt: The pawn takes control of d4 without occupying the centre right away.
+fridolin: The pawn takes control of D four without occupying the centre right away.
+
+[fridolin-kf06a5388]
+zeigt: The reply mirrors it: this pawn takes control of d5.
+fridolin: The reply mirrors it: this pawn takes control of D five.
+
+[fridolin-k9cf4109c]
+zeigt: This knight watches the centre too, above all d5.
+fridolin: This knight watches the centre too, above all D five.
+
+[fridolin-kd39d84cb]
+fridolin: White opens the centre as soon as the king is safe.
+
+[fridolin-k6c376a14]
+fridolin: Black trades the c-pawn for a pawn from the centre.
+
+[fridolin-k9fff283b]
+fridolin: White takes space in the centre.
+
+[fridolin-k8cbede70]
+zeigt: The pawn takes control of d5 without occupying the centre right away.
+fridolin: The pawn takes control of D five without occupying the centre right away.
+
+[fridolin-kd3284eb1]
+zeigt: The knight goes to e2 so that the f-pawn can still move.
+fridolin: The knight goes to E two so that the f-pawn can still move.
+
+[fridolin-k1e11a42c]
+zeigt: The knight comes into play and prepares d5.
+fridolin: The knight comes into play and prepares D five.
+
+[fridolin-kf7bcdca2]
+fridolin: White trades the c-pawn for a pawn from the centre.
+
+[fridolin-k72e77b0a]
+zeigt: The bishop attacks the knight on d5.
+fridolin: The bishop attacks the knight on D five.
+
+[fridolin-kd0f8360c]
+zeigt: The pawn clears the way for the bishop on c1.
+fridolin: The pawn clears the way for the bishop on C one.
+
+[fridolin-k526d2c65]
+zeigt: The reply mirrors it: this pawn takes control of d4.
+fridolin: The reply mirrors it: this pawn takes control of D four.
+
+[fridolin-k7ef61ff9]
+zeigt: This knight watches the centre too, above all d4.
+fridolin: This knight watches the centre too, above all D four.
+
+[fridolin-kae0b25b5]
+zeigt: From here the knight keeps a grip on d4.
+fridolin: From here the knight keeps a grip on D four.
+
+[fridolin-kb93ad824]
+fridolin: Now all four knights stand on their natural squares.
+
+[fridolin-k0904bf97]
+zeigt: This pawn makes room for a bishop too, the one on c8.
+fridolin: This pawn makes room for a bishop too, the one on C eight.
+
+[fridolin-k7ae5b6c0]
+zeigt: White prepares the push to b4.
+fridolin: White prepares the push to B four.
+
+[fridolin-k84589d91]
+zeigt: The rook helps with the push to b4.
+fridolin: The rook helps with the push to B four.
+
+[fridolin-ke835896d]
+zeigt: This rook helps too, here with the push to b5.
+fridolin: This rook helps too, here with the push to B five.
+
+[fridolin-k572bef54]
+zeigt: In the same way, this pawn keeps pieces away from d5.
+fridolin: In the same way, this pawn keeps pieces away from D five.
+
+[fridolin-kad0e8a6d]
+zeigt: The knight goes to e2 and leaves the bishop on g2 a clear view.
+fridolin: The knight goes to E two and leaves the bishop on G two a clear view.
+
+[fridolin-k215ca9bc]
+zeigt: This knight goes to e7 too, so that the bishop on g7 keeps a clear view.
+fridolin: This knight goes to E seven too, so that the bishop on G seven keeps a clear view.
+
+[fridolin-k92359c12]
+zeigt: The pawn opens the way for the bishop on f1, which now protects c4.
+fridolin: The pawn opens the way for the bishop on F one, which now protects C four.
+
+[fridolin-k2c48b14f]
+zeigt: The pawn supports d5 and opens the way for the bishop on f8.
+fridolin: The pawn supports D five and opens the way for the bishop on F eight.
+
+[fridolin-kcdcec566]
+zeigt: The bishop gets a place on b2. From there it aims right across the board.
+fridolin: The bishop gets a place on B two. From there it aims right across the board.
+
+[fridolin-k0f219e7e]
+zeigt: This knight watches the centre too, above all e4.
+fridolin: This knight watches the centre too, above all E four.
+
+[fridolin-k96d01f19]
+zeigt: White starts quietly. The bishop gets a place on g2.
+fridolin: White starts quietly. The bishop gets a place on G two.
+
+[fridolin-k5e3d6e9b]
+zeigt: The pawn slows down the push to e4.
+fridolin: The pawn slows down the push to E four.
+
+[fridolin-k14e303ae]
+zeigt: White starts quietly. The bishop gets a place on b2.
+fridolin: White starts quietly. The bishop gets a place on B two.
+
+[fridolin-k7ca2fe74]
+zeigt: The bishop attacks e5 from afar.
+fridolin: The bishop attacks E five from afar.
+
+[fridolin-kb2cb10b7]
+zeigt: The pawn clears the way for the bishop on f1.
+fridolin: The pawn clears the way for the bishop on F one.
+
+[fridolin-ke6ed68ec]
+zeigt: The bishop protects e5 and makes room for castling.
+fridolin: The bishop protects E five and makes room for castling.
+
+[fridolin-k16eea263]
+fridolin: The check forces White to move a pawn in front of the king.
+
+[fridolin-k664cd311]
+fridolin: The pawn stops the check and attacks the queen.
+
+[fridolin-k31d45d06]
+zeigt: The queen goes back and protects e5.
+fridolin: The queen goes back and protects E five.
+
+[fridolin-k431fba33]
+zeigt: The bishop sets its sights on e5.
+fridolin: The bishop sets its sights on E five.
+
+[fridolin-k248fa875]
+zeigt: The f-pawn takes control of e5 and makes room for play on the kingside.
+fridolin: The f-pawn takes control of E five and makes room for play on the kingside.
+
+[fridolin-k59557580]
+fridolin: Black sacrifices a pawn to attack quickly.
+
+[fridolin-kaa2f58b5]
+zeigt: Black attacks e5 and wants to open lines for the bishops.
+fridolin: Black attacks E five and wants to open lines for the bishops.
+
+[fridolin-k41cd7ad6]
+fridolin: The bishop recaptures and aims at White’s kingside.
+
+[fridolin-ke107981d]
+zeigt: Black attacks and wants to chase the knight from f3.
+fridolin: Black attacks and wants to chase the knight from F three.
+
+[fridolin-k938870bd]
+zeigt: White brings out the knight first. It guards d5 and e4.
+fridolin: White brings out the knight first. It guards D five and E four.
+
+[fridolin-ka6c0613d]
+zeigt: The pawn gains space and attacks the knight on c3.
+fridolin: The pawn gains space and attacks the knight on C three.
+
+[fridolin-kf8857a89]
+zeigt: The knight steps aside. It wants to go to the kingside via g3.
+fridolin: The knight steps aside. It wants to go to the kingside via G three.
+
+[fridolin-k564b1c4c]
+zeigt: The pawn supports d4 and opens the way for the bishop on f8.
+fridolin: The pawn supports D four and opens the way for the bishop on F eight.
+
+[fridolin-k4f5d6502]
+zeigt: The knight clears the way for the bishop on f1.
+fridolin: The knight clears the way for the bishop on F one.
+
+[fridolin-kda16e51a]
+zeigt: The bishop comes into play and guards c4.
+fridolin: The bishop comes into play and guards C four.
+
+[fridolin-k38efb574]
+zeigt: White gains space on the queenside and makes room for the bishop on b2.
+fridolin: White gains space on the queenside and makes room for the bishop on B two.
+
+[fridolin-k3693b4d5]
+zeigt: Black stands up to White in the centre and attacks b4.
+fridolin: Black stands up to White in the centre and attacks B four.
+
+[fridolin-k877da025]
+zeigt: Black trades: the bishop takes b4, and White gets e5 in return.
+fridolin: Black trades: the bishop takes B four, and White gets E five in return.
+
+[fridolin-k19934c36]
+fridolin: The bishop takes a pawn from the centre. That one counts more than one on the edge.
+
+[fridolin-k6adf5773]
+fridolin: White makes a surprise advance on the kingside. But it weakens the king.
+
+[fridolin-k7387153e]
+zeigt: Black stands up to White in the centre and attacks g4.
+fridolin: Black stands up to White in the centre and attacks G four.
+
+[fridolin-k6f4fbde3]
+zeigt: This pawn protects as well: it supports g4.
+fridolin: This pawn protects as well: it supports G four.
+
+[fridolin-k866a0c93]
+zeigt: The knight protects d5 and leaves the f-pawn free to move.
+fridolin: The knight protects D five and leaves the f-pawn free to move.
+
+[fridolin-ke194a773]
+fridolin: Look at the moves one after another. I’ll tell you what each one is good for.
+
+[fridolin-k4289cb2b]
+fridolin: Now you make the moves. I’ll show the piece and where it goes.
+
+[fridolin-kda8accc5]
+fridolin: Done! Do you know the next move? Just keep playing.
+
+[fridolin-k78eb1d33]
+fridolin: This time, no mistakes and no hints. You got the whole section right.
+
+[fridolin-k70d8e631]
+fridolin: You finished with a hint. Now try this section on your own.
+
+[fridolin-kb75165d8]
+fridolin: Viewed. Next, try it yourself.
+
+[fridolin-k6d77c850]
+fridolin: Completed with support. That counts as progress.
+
+[fridolin-k7310b346]
+fridolin: Completed independently. We will review after a break.
+
+[fridolin-kae9fb87a]
+fridolin: Completed with support. Try this section again for independent recall — your progress is kept.
+
 [fridolin-k4bc47a2e]
 zeigt: Look at the first move: tap › (next move).
 fridolin: Look at the first move. Tap the arrow.
@@ -12793,20 +16955,17 @@ fridolin: The pawn is through.
 [fridolin-kc1e119d2]
 fridolin: Too many moves needed.
 
-[fridolin-k0088641f]
-fridolin: Solved! Strong.
+[fridolin-kb3b9c444]
+fridolin: Correct. For once, I have no objections.
 
-[fridolin-k9546e368]
-fridolin: That was the solution.
+[fridolin-kacc7c7e2]
+fridolin: Correct, albeit by a detour.
 
-[fridolin-k1393bd6d]
-fridolin: Solved with a clue
+[fridolin-k3b6f907c]
+fridolin: Solved. Part of the credit I claim myself.
 
-[fridolin-k5cc0d1ff]
-fridolin: Solved with a piece hint
-
-[fridolin-k350b4fc8]
-fridolin: Self-corrected
+[fridolin-k913fc800]
+fridolin: Regrettable. This would have been the solution.
 
 [fridolin-kb15f1c05]
 fridolin: Rook
@@ -13478,9 +17637,6 @@ fridolin: I took another look: that was no mistake at all.
 [fridolin-k68e6cf3f]
 fridolin: Game reviewed
 
-[fridolin-kda8accc5]
-fridolin: Done! Do you know the next move? Just keep playing.
-
 [fridolin-k51fc8a49]
 fridolin: You take the pawn.
 
@@ -14101,6 +18257,1051 @@ irina: White keeps the bishop and the pressure on F six.
 zeigt: Tartakower Variation: Black solves his main problem. The c8 bishop comes into play via b7 and aims at the centre. Later Black often frees himself with …c5.
 irina: Tartakower Variation: Black solves his main problem. The C eight bishop comes into play via B seven and aims at the centre. Later Black often frees himself with C five.
 
+[irina-ke53abe69]
+irina: White takes the centre and opens the way for queen and bishop.
+
+[irina-kf7dad900]
+irina: Black stands up to White in the centre and also opens queen and bishop.
+
+[irina-k33f05bc4]
+zeigt: The knight comes into play and attacks e5 right away.
+irina: The knight comes into play and attacks E five right away.
+
+[irina-ke58c48c2]
+zeigt: The knight protects e5 and comes into play at the same time.
+irina: The knight protects E five and comes into play at the same time.
+
+[irina-k20387a50]
+zeigt: This knight helps too: it protects e4.
+irina: This knight helps too: it protects E four.
+
+[irina-kad0754bf]
+irina: Now all four knights are out. That gives the opening its name.
+
+[irina-k8367c6a9]
+zeigt: The bishop attacks the knight on c6, which protects e5.
+irina: The bishop attacks the knight on C six, which protects E five.
+
+[irina-k9aaccbb3]
+zeigt: Black does the same and attacks the knight on c3, which protects e4.
+irina: Black does the same and attacks the knight on C three, which protects E four.
+
+[irina-k748745ab]
+irina: The king is safe, and the rook comes closer to the centre.
+
+[irina-k45f78f83]
+irina: This king is safe now too.
+
+[irina-k54276397]
+zeigt: The pawn supports e4 and opens the way for the bishop on c1.
+irina: The pawn supports E four and opens the way for the bishop on C one.
+
+[irina-k00969669]
+zeigt: This pawn supports e5 and makes room for the bishop on c8.
+irina: This pawn supports E five and makes room for the bishop on C eight.
+
+[irina-kc1a60364]
+zeigt: The bishop pins the knight on f6 to the queen.
+irina: The bishop pins the knight on F six to the queen.
+
+[irina-k9ef68fbc]
+irina: The bishop takes the knight. After the recapture White has doubled pawns.
+
+[irina-kc1a65515]
+irina: White recaptures with the pawn. This frees the b-file for the rook.
+
+[irina-k19faef47]
+zeigt: The queen steps out of the way: the knight wants to go via d8 to e6 and chase the bishop from there.
+irina: The queen steps out of the way: the knight wants to go via D eight to E six and chase the bishop from there.
+
+[irina-k5f7cc59e]
+zeigt: White opens the centre and attacks e5 at the same time.
+irina: White opens the centre and attacks E five at the same time.
+
+[irina-k6bc2a0d3]
+zeigt: Black trades in the centre instead of having to keep protecting e5.
+irina: Black trades in the centre instead of having to keep protecting E five.
+
+[irina-k4beb7727]
+irina: The knight wins the pawn back and stands strongly in the centre.
+
+[irina-k37e717ea]
+zeigt: The knight goes after e4.
+irina: The knight goes after E four.
+
+[irina-ke3e4f68b]
+irina: White trades knights so that the e-pawn can advance right away.
+
+[irina-ke65510ea]
+irina: Black recaptures with the b-pawn and strengthens the centre.
+
+[irina-k775a99cf]
+zeigt: The pawn gains space and attacks the knight on f6.
+irina: The pawn gains space and attacks the knight on F six.
+
+[irina-kbea5ab87]
+zeigt: The queen pins the pawn on e5 to the king. It may not take the knight.
+irina: The queen pins the pawn on E five to the king. It may not take the knight.
+
+[irina-kff8bf159]
+zeigt: The queen breaks the pin and protects e5. Now the knight has to move.
+irina: The queen breaks the pin and protects E five. Now the knight has to move.
+
+[irina-k3a544078]
+irina: The knight steps aside and stays in the centre.
+
+[irina-kf98fcee9]
+zeigt: The pawn attacks the knight on d5.
+irina: The pawn attacks the knight on D five.
+
+[irina-keb529a57]
+zeigt: The bishop pins the pawn on c4: the queen stands behind it.
+irina: The bishop pins the pawn on C four: the queen stands behind it.
+
+[irina-kdb661006]
+zeigt: Instead of protecting e5, Black attacks e4.
+irina: Instead of protecting E five, Black attacks E four.
+
+[irina-k4205ce86]
+zeigt: The pawn on e5 isn’t protected, so White takes it.
+irina: The pawn on E five isn’t protected, so White takes it.
+
+[irina-k28d8164a]
+zeigt: First the knight is chased away. Taking on e4 at once would be a mistake.
+irina: First the knight is chased away. Taking on E four at once would be a mistake.
+
+[irina-kda8207c2]
+irina: The knight brings itself to safety.
+
+[irina-kdffd2e31]
+irina: Black wins the pawn back.
+
+[irina-kb0540845]
+zeigt: The pawn moves into the centre and makes room for the bishop on c1.
+irina: The pawn moves into the centre and makes room for the bishop on C one.
+
+[irina-kc40dd539]
+zeigt: The pawn gives the knight on e4 firm support.
+irina: The pawn gives the knight on E four firm support.
+
+[irina-kb13d33fb]
+zeigt: The bishop attacks the knight on e4 and makes room for castling.
+irina: The bishop attacks the knight on E four and makes room for castling.
+
+[irina-ka7bb9965]
+zeigt: The knight goes after d4.
+irina: The knight goes after D four.
+
+[irina-kaec188a9]
+irina: The bishop comes into play and makes room for castling.
+
+[irina-kee6d1e9b]
+zeigt: White attacks d5, the support of the knight on e4.
+irina: White attacks D five, the support of the knight on E four.
+
+[irina-k9fff2839]
+zeigt: The knight attacks the bishop that keeps e4 under pressure.
+irina: The knight attacks the bishop that keeps E four under pressure.
+
+[irina-kee6c8bc5]
+zeigt: Black protects e5 with the pawn. That is solid, but the bishop on f8 is a little cramped behind it.
+irina: Black protects E five with the pawn. That is solid, but the bishop on F eight is a little cramped behind it.
+
+[irina-kcf843a2d]
+zeigt: The knight protects e4 and comes into play at the same time.
+irina: The knight protects E four and comes into play at the same time.
+
+[irina-k223abc0d]
+zeigt: This knight helps too: it protects e5.
+irina: This knight helps too: it protects E five.
+
+[irina-ke0d29efe]
+zeigt: The bishop aims at f7, Black’s weakest point.
+irina: The bishop aims at F seven, Black’s weakest point.
+
+[irina-kecfb08ec]
+zeigt: White offers a pawn to lure e5 away and open the f-file.
+irina: White offers a pawn to lure E five away and open the f-file.
+
+[irina-k2f7d381b]
+irina: Black accepts the offer and is a pawn up.
+
+[irina-kc4a2eb68]
+zeigt: The knight comes into play and prevents a queen check on h4.
+irina: The knight comes into play and prevents a queen check on H four.
+
+[irina-k709e2a7a]
+zeigt: Black protects the extra pawn on f4.
+irina: Black protects the extra pawn on F four.
+
+[irina-k22dd89e5]
+irina: White attacks the pawn chain at once, before Black can secure it.
+
+[irina-kff1f5731]
+zeigt: The pawn attacks the knight on f3.
+irina: The pawn attacks the knight on F three.
+
+[irina-k0a37bac3]
+zeigt: The knight jumps into the centre and attacks g4.
+irina: The knight jumps into the centre and attacks G four.
+
+[irina-k73cb861a]
+zeigt: The knight protects g4 and attacks e4 at the same time.
+irina: The knight protects G four and attacks E four at the same time.
+
+[irina-k3aaa335f]
+zeigt: The knight comes into play and attacks e4 right away.
+irina: The knight comes into play and attacks E four right away.
+
+[irina-kfd69f5d9]
+zeigt: The pawn attacks e5 from the side.
+irina: The pawn attacks E five from the side.
+
+[irina-k57ca6d58]
+zeigt: Black stands up to White in the centre and attacks e4.
+irina: Black stands up to White in the centre and attacks E four.
+
+[irina-k864fbeae]
+zeigt: White takes the pawn and attacks the knight on f6.
+irina: White takes the pawn and attacks the knight on F six.
+
+[irina-kcef4cdc3]
+zeigt: Black prepares the push to d5. For now the bishop on c8 is cramped behind it.
+irina: Black prepares the push to D five. For now the bishop on C eight is cramped behind it.
+
+[irina-k46d671f5]
+irina: White places two pawns side by side in the centre.
+
+[irina-kf4a3bfb5]
+zeigt: The bishop pins the knight on c3 to the king. So e4 loses its protection.
+irina: The bishop pins the knight on C three to the king. So E four loses its protection.
+
+[irina-k2d0a86b9]
+irina: The pawn advances, gains space and cramps Black.
+
+[irina-k308682c1]
+zeigt: Black attacks d4, the base of the white pawn chain.
+irina: Black attacks D four, the base of the white pawn chain.
+
+[irina-kfce7542f]
+irina: White asks the bishop the question: take or retreat?
+
+[irina-k23a59295]
+zeigt: White recaptures and so supports d4.
+irina: White recaptures and so supports D four.
+
+[irina-kaf7c04be]
+zeigt: On f6 the pawn would take the knight. That is why it goes to e7.
+irina: On F six the pawn would take the knight. That is why it goes to E seven.
+
+[irina-kc8fb90ce]
+zeigt: The queen attacks g7. Black’s bishop is no longer there to protect it.
+irina: The queen attacks G seven. Black’s bishop is no longer there to protect it.
+
+[irina-k8d8df9a8]
+zeigt: The king gets to safety and protects g7.
+irina: The king gets to safety and protects G seven.
+
+[irina-k792ef7b5]
+zeigt: Black prepares the push to d5 and leaves the way open for the bishop on c8.
+irina: Black prepares the push to D five and leaves the way open for the bishop on C eight.
+
+[irina-kd4523ae3]
+irina: Black trades in the centre and draws the knight forward.
+
+[irina-k8bd6d111]
+zeigt: The bishop comes out in front of the pawns and attacks the knight on e4.
+irina: The bishop comes out in front of the pawns and attacks the knight on E four.
+
+[irina-kb1f7cbbb]
+zeigt: The knight steps aside and itself attacks the bishop on f5.
+irina: The knight steps aside and itself attacks the bishop on F five.
+
+[irina-k42f067b5]
+irina: The bishop steps back and stays on the same diagonal.
+
+[irina-ke1ecd51d]
+irina: White threatens to trap the bishop with the next pawn move.
+
+[irina-k882e1619]
+zeigt: The pawn gives the bishop a retreat square on h7.
+irina: The pawn gives the bishop a retreat square on H seven.
+
+[irina-k2a8dbb19]
+zeigt: The knight comes into play and wants to go on to e5.
+irina: The knight comes into play and wants to go on to E five.
+
+[irina-k3d1c7971]
+zeigt: The knight comes into play and guards e5.
+irina: The knight comes into play and guards E five.
+
+[irina-k22c5467c]
+zeigt: The pawn gains space and attacks the bishop on g6.
+irina: The pawn gains space and attacks the bishop on G six.
+
+[irina-k3e1d8756]
+zeigt: This challenges the strong bishop on h7 to a trade.
+irina: This challenges the strong bishop on H seven to a trade.
+
+[irina-kcb9a0652]
+irina: Black accepts the trade.
+
+[irina-k818daab6]
+irina: The queen recaptures and comes into play.
+
+[irina-k653b5649]
+irina: Black leaves White the centre for now and attacks it later.
+
+[irina-k2c89e498]
+zeigt: The bishop gets a place on g7. From there it aims right across the board.
+irina: The bishop gets a place on G seven. From there it aims right across the board.
+
+[irina-k2b2bd8f2]
+zeigt: The bishop supports d4 and clears the way for the queen and long castling.
+irina: The bishop supports D four and clears the way for the queen and long castling.
+
+[irina-k82eda1e2]
+irina: The bishop takes its place on the long diagonal. Castling is possible soon.
+
+[irina-kb4749a65]
+zeigt: The queen clears the way for long castling and supports a bishop move to h6.
+irina: The queen clears the way for long castling and supports a bishop move to H six.
+
+[irina-k830a5df3]
+zeigt: Black prepares the push to b5.
+irina: Black prepares the push to B five.
+
+[irina-ke6fbd099]
+zeigt: The pawn supports e4 and keeps the knight away from g4.
+irina: The pawn supports E four and keeps the knight away from G four.
+
+[irina-k1659dbee]
+zeigt: Black advances on the queenside and threatens to chase the knight from c3.
+irina: Black advances on the queenside and threatens to chase the knight from C three.
+
+[irina-k5e8a0905]
+zeigt: The bishop stands on the long diagonal and aims at d4.
+irina: The bishop stands on the long diagonal and aims at D four.
+
+[irina-k7da072e6]
+zeigt: The pawn slows down the push to e5.
+irina: The pawn slows down the push to E five.
+
+[irina-k12ad3f98]
+zeigt: The knight comes into play and will help with the push to c5 later.
+irina: The knight comes into play and will help with the push to C five later.
+
+[irina-k7176336c]
+irina: White takes the pawn and lures the queen out.
+
+[irina-k021a6c48]
+irina: Black wins the pawn back. In return the queen is out in the open early.
+
+[irina-ke8146ae5]
+zeigt: The knight comes into play and attacks the queen on d5.
+irina: The knight comes into play and attacks the queen on D five.
+
+[irina-keb196e7a]
+irina: The queen goes to the edge. There it isn’t chased away so easily.
+
+[irina-k48d8589a]
+zeigt: The knight comes into play and guards d5.
+irina: The knight comes into play and guards D five.
+
+[irina-ke38ab503]
+zeigt: This knight watches the centre too, above all e5.
+irina: This knight watches the centre too, above all E five.
+
+[irina-k1df84feb]
+irina: The bishop comes out before the e-pawn blocks its way.
+
+[irina-k4d9317c7]
+zeigt: The knight attacks e4 and lures the white pawns forward.
+irina: The knight attacks E four and lures the white pawns forward.
+
+[irina-k93e4390b]
+zeigt: The pawn attacks e5.
+irina: The pawn attacks E five.
+
+[irina-ke37cd193]
+zeigt: The bishop pins the knight on f3 to the queen.
+irina: The bishop pins the knight on F three to the queen.
+
+[irina-k107c8f94]
+irina: The bishop breaks the pin and makes room for castling.
+
+[irina-kfa9ad637]
+zeigt: The pawn gives the knight on d5 firm support.
+irina: The pawn gives the knight on D five firm support.
+
+[irina-k2e3d17aa]
+zeigt: The pawn gains space and attacks the knight on d5.
+irina: The pawn gains space and attacks the knight on D five.
+
+[irina-kcc8c5be1]
+zeigt: The knight steps aside and attacks c4.
+irina: The knight steps aside and attacks C four.
+
+[irina-kfe250e31]
+irina: Black brings out a knight first and doesn’t show the plan yet.
+
+[irina-kc177bc59]
+zeigt: The bishop gets a place on b7. From there it aims right across the board.
+irina: The bishop gets a place on B seven. From there it aims right across the board.
+
+[irina-k5dd5501e]
+zeigt: The bishop sets its sights on e4.
+irina: The bishop sets its sights on E four.
+
+[irina-k4771ef15]
+zeigt: The bishop protects e4 and makes room for castling.
+irina: The bishop protects E four and makes room for castling.
+
+[irina-k1655db7a]
+zeigt: The pawn clears the way for the bishop on f8.
+irina: The pawn clears the way for the bishop on F eight.
+
+[irina-k5f4879bf]
+zeigt: The pawn attacks d4 from the side.
+irina: The pawn attacks D four from the side.
+
+[irina-k1ac8e14b]
+zeigt: The pawn gives d4 firm support. If there is a capture there, a pawn takes back.
+irina: The pawn gives D four firm support. If there is a capture there, a pawn takes back.
+
+[irina-k997fdfa7]
+irina: White takes the centre. The queen already protects this pawn.
+
+[irina-k07fe7a68]
+zeigt: The knight comes into play and stops White from playing e4 right away.
+irina: The knight comes into play and stops White from playing E four right away.
+
+[irina-k296dd562]
+zeigt: White gains space and takes control of d5.
+irina: White gains space and takes control of D five.
+
+[irina-kee11e9f6]
+zeigt: The knight comes into play and prepares e4.
+irina: The knight comes into play and prepares E four.
+
+[irina-k6df87b21]
+zeigt: The bishop pins the knight on c3 to the king. So the pawn can’t go to e4 yet.
+irina: The bishop pins the knight on C three to the king. So the pawn can’t go to E four yet.
+
+[irina-kd658f9e0]
+zeigt: The queen protects c3. After a trade it recaptures there, without doubled pawns.
+irina: The queen protects C three. After a trade it recaptures there, without doubled pawns.
+
+[irina-k30b7f481]
+irina: The bishop takes the knight before it is chased away.
+
+[irina-kf39f331c]
+irina: The queen recaptures. White now has both bishops against bishop and knight.
+
+[irina-k523667e2]
+zeigt: Black stands up to White in the centre and attacks c4.
+irina: Black stands up to White in the centre and attacks C four.
+
+[irina-keb3b50b1]
+irina: Black takes the pawn and draws the queen forward.
+
+[irina-kfb4739df]
+irina: The queen wins the pawn back.
+
+[irina-k2467d7fd]
+zeigt: This bishop is also headed for the long diagonal, to g2.
+irina: This bishop is also headed for the long diagonal, to G two.
+
+[irina-k9165a429]
+zeigt: The bishop attacks c4 and disturbs White’s set-up.
+irina: The bishop attacks C four and disturbs White’s set-up.
+
+[irina-k9378a079]
+zeigt: The pawn supports c4.
+irina: The pawn supports C four.
+
+[irina-k899a894f]
+irina: The check draws the white bishop to a worse square.
+
+[irina-ka61a9880]
+irina: The bishop steps in between and offers a trade.
+
+[irina-k1c615e3a]
+zeigt: The bishop goes back. On d2 the white bishop now stands in the way of its own pieces.
+irina: The bishop goes back. On D two the white bishop now stands in the way of its own pieces.
+
+[irina-k90c19991]
+zeigt: Black prepares the push to d5.
+irina: Black prepares the push to D five.
+
+[irina-k1bc078af]
+zeigt: The bishop finds a better square and clears d2 for the knight.
+irina: The bishop finds a better square and clears D two for the knight.
+
+[irina-ke2b87583]
+zeigt: The bishop gets a place on g2. From there it aims right across the board.
+irina: The bishop gets a place on G two. From there it aims right across the board.
+
+[irina-k6a69c43c]
+zeigt: The bishop sets its sights on d5.
+irina: The bishop sets its sights on D five.
+
+[irina-k5f35d701]
+irina: Black takes the pawn and in doing so opens the diagonal for the white bishop.
+
+[irina-k2443a27d]
+zeigt: The queen attacks c4 and wants to win the pawn back.
+irina: The queen attacks C four and wants to win the pawn back.
+
+[irina-k88600185]
+zeigt: The pawn gains space and attacks the queen on c4.
+irina: The pawn gains space and attacks the queen on C four.
+
+[irina-k0bbbee8f]
+irina: The queen steps back and stays on the c-file.
+
+[irina-kcd26ace1]
+irina: The bishop faces the white bishop on the long diagonal.
+
+[irina-kb95bb17d]
+irina: White builds a broad pawn centre.
+
+[irina-k3e381710]
+zeigt: The knight protects d4 and comes into play at the same time.
+irina: The knight protects D four and comes into play at the same time.
+
+[irina-k47b3400b]
+zeigt: Black stands up to White in the centre and attacks d4.
+irina: Black stands up to White in the centre and attacks D four.
+
+[irina-kc576b471]
+zeigt: The knight increases the pressure on d4.
+irina: The knight increases the pressure on D four.
+
+[irina-kd4090814]
+zeigt: The pawn gains space and attacks the knight on c6.
+irina: The pawn gains space and attacks the knight on C six.
+
+[irina-k5e4f2f50]
+irina: The knight steps aside and goes to the kingside. That is where Black wants to attack.
+
+[irina-k7a4f1039]
+irina: White trades and draws the knight into the centre.
+
+[irina-kac751644]
+irina: The knight trades itself off instead of retreating.
+
+[irina-k7033f82c]
+zeigt: From e2 the knight protects d4. If a bishop comes to g4, the f-pawn chases it away.
+irina: From E two the knight protects D four. If a bishop comes to G four, the f-pawn chases it away.
+
+[irina-k21ed592b]
+zeigt: The bishop gives d4 even more support.
+irina: The bishop gives D four even more support.
+
+[irina-k69844c7c]
+irina: The pawn moves past and cramps Black.
+
+[irina-k22147a0e]
+zeigt: The pawn attacks d5 from the side.
+irina: The pawn attacks D five from the side.
+
+[irina-kac2bbf43]
+zeigt: The knight protects d5 and comes into play at the same time.
+irina: The knight protects D five and comes into play at the same time.
+
+[irina-kee7f98d2]
+irina: Black trades and opens the e-file.
+
+[irina-k4d90d237]
+irina: The pawn recaptures and keeps the space advantage.
+
+[irina-kd013f953]
+zeigt: The knight comes into play and prepares e5.
+irina: The knight comes into play and prepares E five.
+
+[irina-k2b798a7a]
+zeigt: The rook goes to the e-file and attacks e4.
+irina: The rook goes to the e-file and attacks E four.
+
+[irina-k4204bdd6]
+irina: Black sacrifices a pawn to open files on the queenside.
+
+[irina-k538c67a5]
+irina: White accepts the offer and is a pawn up.
+
+[irina-k09ba2683]
+irina: Black offers the next trade right away to open the a-file.
+
+[irina-ka3280ea1]
+irina: White takes the second pawn too.
+
+[irina-k3a425ae2]
+irina: The bishop wins one pawn back and stands on a long diagonal.
+
+[irina-k2ed345ba]
+irina: The pawn takes the centre, even though the bishops now get traded.
+
+[irina-kd9746c33]
+irina: After this trade the white king has to recapture and can no longer castle.
+
+[irina-k89bae68a]
+zeigt: The king recaptures and later goes to safety via g2.
+irina: The king recaptures and later goes to safety via G two.
+
+[irina-k76807463]
+zeigt: Black stands up to White in the centre and stops White from playing e4 as well.
+irina: Black stands up to White in the centre and stops White from playing E four as well.
+
+[irina-k31f05089]
+zeigt: The pawn supports d4 and opens the way for the bishop on f1.
+irina: The pawn supports D four and opens the way for the bishop on F one.
+
+[irina-k7e9c7a31]
+zeigt: This pawn supports d5 and makes room for the bishop on f8.
+irina: This pawn supports D five and makes room for the bishop on F eight.
+
+[irina-k31efb86d]
+zeigt: This knight supports the push to e4.
+irina: This knight supports the push to E four.
+
+[irina-k256c7021]
+zeigt: This challenges the strong bishop on f4 to a trade.
+irina: This challenges the strong bishop on F four to a trade.
+
+[irina-kca20da0b]
+irina: The bishop steps back. If Black takes it, the h-file opens for White.
+
+[irina-k360ececa]
+zeigt: The bishop aims at h7, right next to the black king.
+irina: The bishop aims at H seven, right next to the black king.
+
+[irina-kd3e40956]
+zeigt: The bishop attacks the knight on f6 before Black can set up.
+irina: The bishop attacks the knight on F six before Black can set up.
+
+[irina-k9c89cbbc]
+zeigt: The knight steps aside and itself attacks the bishop on g5.
+irina: The knight steps aside and itself attacks the bishop on G five.
+
+[irina-k4de96ab1]
+irina: The bishop steps aside and stays active.
+
+[irina-k6611526f]
+zeigt: The pawn attacks the knight on e4.
+irina: The pawn attacks the knight on E four.
+
+[irina-kcf7ee68f]
+irina: The check gives Black time for the knight.
+
+[irina-kfedc8729]
+zeigt: The pawn steps in between and supports d4.
+irina: The pawn steps in between and supports D four.
+
+[irina-kc3aa636d]
+zeigt: The pawn supports d5 and leaves the way open for the bishop on c8.
+irina: The pawn supports D five and leaves the way open for the bishop on C eight.
+
+[irina-k6373db94]
+zeigt: The knight increases the pressure on d5.
+irina: The knight increases the pressure on D five.
+
+[irina-k219cfc67]
+zeigt: Black takes the pawn and wants to hold on to it with b5.
+irina: Black takes the pawn and wants to hold on to it with B five.
+
+[irina-kd8a05a51]
+zeigt: The pawn stops Black from protecting the pawn on c4 with b5.
+irina: The pawn stops Black from protecting the pawn on C four with B five.
+
+[irina-kb1e1481e]
+zeigt: White opens the bishop’s way to the pawn on c4.
+irina: White opens the bishop’s way to the pawn on C four.
+
+[irina-k54bd957c]
+irina: The bishop wins the pawn back.
+
+[irina-k68605fd6]
+irina: Black takes the pawn and in return leaves White the centre.
+
+[irina-k4c5975a0]
+irina: Instead of protecting, Black offers a pawn too.
+
+[irina-kd189e855]
+irina: The pawn advances far and disturbs White’s development.
+
+[irina-k79653436]
+zeigt: The knight comes into play and attacks d4 right away.
+irina: The knight comes into play and attacks D four right away.
+
+[irina-ked5aa1d8]
+zeigt: The knight protects d4 and attacks e5 at the same time.
+irina: The knight protects D four and attacks E five at the same time.
+
+[irina-ke76b0527]
+zeigt: The bishop comes into play and attacks c4.
+irina: The bishop comes into play and attacks C four.
+
+[irina-kdb19a094]
+zeigt: The knight comes into play and guards e4.
+irina: The knight comes into play and guards E four.
+
+[irina-kb44bde40]
+zeigt: The f-pawn takes control of e4 and makes room for play on the kingside.
+irina: The f-pawn takes control of E four and makes room for play on the kingside.
+
+[irina-k426ec2fc]
+zeigt: This bishop is also headed for the long diagonal, to g7.
+irina: This bishop is also headed for the long diagonal, to G seven.
+
+[irina-k9cc89611]
+irina: This bishop is now on a long diagonal too and aims at the centre.
+
+[irina-k9b40443a]
+zeigt: Black prepares the push to e5.
+irina: Black prepares the push to E five.
+
+[irina-k2b6d7be0]
+zeigt: From here the knight keeps a grip on d5.
+irina: From here the knight keeps a grip on D five.
+
+[irina-k2ecc5081]
+zeigt: The queen helps with the push to e5 and can switch to the kingside.
+irina: The queen helps with the push to E five and can switch to the kingside.
+
+[irina-kae8cd096]
+zeigt: The knight comes into play and will help with the push to e5 later.
+irina: The knight comes into play and will help with the push to E five later.
+
+[irina-k8f393879]
+irina: Here too, the bishop makes room for castling.
+
+[irina-k7c89faa4]
+zeigt: The pawn guards d5 and opens the queen’s way to c7.
+irina: The pawn guards D five and opens the queen’s way to C seven.
+
+[irina-kd86857db]
+zeigt: The pawn attacks the knight on c6.
+irina: The pawn attacks the knight on C six.
+
+[irina-kf6ded056]
+zeigt: The knight increases the pressure on e4.
+irina: The knight increases the pressure on E four.
+
+[irina-kdab7739c]
+zeigt: The knight steps aside. Soon Black attacks the white pawn chain with c5.
+irina: The knight steps aside. Soon Black attacks the white pawn chain with C five.
+
+[irina-k937bce38]
+irina: Black closes the centre and secures space there.
+
+[irina-k0b212ab2]
+zeigt: The pawn supports d5 and opens the way for the bishop on f1.
+irina: The pawn supports D five and opens the way for the bishop on F one.
+
+[irina-ka5bef4b5]
+irina: Black sacrifices a pawn for quick threats. With accurate play White is better.
+
+[irina-kd2a7123d]
+zeigt: The queen attacks e5 once more.
+irina: The queen attacks E five once more.
+
+[irina-kd75c4328]
+zeigt: The queen protects e5 from the centre.
+irina: The queen protects E five from the centre.
+
+[irina-k8a9556ae]
+irina: Black gives up the pawn for good and opens lines for the pieces.
+
+[irina-k793e03ca]
+zeigt: The knight recaptures and attacks the queen on d5.
+irina: The knight recaptures and attacks the queen on D five.
+
+[irina-kc791234f]
+irina: White brings out the knight first and keeps the pawns flexible.
+
+[irina-kc778f42a]
+irina: Black waits as well and brings out the knight.
+
+[irina-k3197cf3d]
+zeigt: White prepares the push to e4.
+irina: White prepares the push to E four.
+
+[irina-k3f5c06a7]
+irina: White takes the centre now, with the king already safe.
+
+[irina-k4b9d4424]
+irina: Black stands up in the centre in just the same way.
+
+[irina-k3486f191]
+irina: Black takes space in the centre.
+
+[irina-kb35e65d9]
+zeigt: The pawn supports d5.
+irina: The pawn supports D five.
+
+[irina-k0911a37a]
+zeigt: This bishop is also headed for the long diagonal, to b2.
+irina: This bishop is also headed for the long diagonal, to B two.
+
+[irina-k063f3ddd]
+irina: Black gains space on the queenside.
+
+[irina-k2ada67f7]
+zeigt: The knight comes into play and guards d4.
+irina: The knight comes into play and guards D four.
+
+[irina-k0774572d]
+zeigt: The pawn keeps the opponent’s pieces away from d4.
+irina: The pawn keeps the opponent’s pieces away from D four.
+
+[irina-k76bde6eb]
+irina: Black places two pawns side by side in the centre.
+
+[irina-k76bb68b4]
+zeigt: White strikes back in the centre and attacks d5.
+irina: White strikes back in the centre and attacks D five.
+
+[irina-k236b1fcd]
+zeigt: The pawn takes control of d4 without occupying the centre right away.
+irina: The pawn takes control of D four without occupying the centre right away.
+
+[irina-k54d35fc0]
+zeigt: The reply mirrors it: this pawn takes control of d5.
+irina: The reply mirrors it: this pawn takes control of D five.
+
+[irina-k2e1d4c24]
+zeigt: This knight watches the centre too, above all d5.
+irina: This knight watches the centre too, above all D five.
+
+[irina-kd5b55063]
+irina: White opens the centre as soon as the king is safe.
+
+[irina-k59e976bc]
+irina: Black trades the c-pawn for a pawn from the centre.
+
+[irina-k14549253]
+irina: White takes space in the centre.
+
+[irina-kd27adf68]
+zeigt: The pawn takes control of d5 without occupying the centre right away.
+irina: The pawn takes control of D five without occupying the centre right away.
+
+[irina-k1cf817d9]
+zeigt: The knight goes to e2 so that the f-pawn can still move.
+irina: The knight goes to E two so that the f-pawn can still move.
+
+[irina-k5aa6f534]
+zeigt: The knight comes into play and prepares d5.
+irina: The knight comes into play and prepares D five.
+
+[irina-kf2f2d44a]
+irina: White trades the c-pawn for a pawn from the centre.
+
+[irina-k0fefdab2]
+zeigt: The bishop attacks the knight on d5.
+irina: The bishop attacks the knight on D five.
+
+[irina-k1787ad84]
+zeigt: The pawn clears the way for the bishop on c1.
+irina: The pawn clears the way for the bishop on C one.
+
+[irina-kd6d66afd]
+zeigt: The reply mirrors it: this pawn takes control of d4.
+irina: The reply mirrors it: this pawn takes control of D four.
+
+[irina-k501fc041]
+zeigt: This knight watches the centre too, above all d4.
+irina: This knight watches the centre too, above all D four.
+
+[irina-k2d6fbd9d]
+zeigt: From here the knight keeps a grip on d4.
+irina: From here the knight keeps a grip on D four.
+
+[irina-k336af7ac]
+irina: Now all four knights stand on their natural squares.
+
+[irina-k3995189f]
+zeigt: This pawn makes room for a bishop too, the one on c8.
+irina: This pawn makes room for a bishop too, the one on C eight.
+
+[irina-k6893f098]
+zeigt: White prepares the push to b4.
+irina: White prepares the push to B four.
+
+[irina-k25b30579]
+zeigt: The rook helps with the push to b4.
+irina: The rook helps with the push to B four.
+
+[irina-k61d69df5]
+zeigt: This rook helps too, here with the push to b5.
+irina: This rook helps too, here with the push to B five.
+
+[irina-k70385eac]
+zeigt: In the same way, this pawn keeps pieces away from d5.
+irina: In the same way, this pawn keeps pieces away from D five.
+
+[irina-k9e694495]
+zeigt: The knight goes to e2 and leaves the bishop on g2 a clear view.
+irina: The knight goes to E two and leaves the bishop on G two a clear view.
+
+[irina-k6eac6b04]
+zeigt: This knight goes to e7 too, so that the bishop on g7 keeps a clear view.
+irina: This knight goes to E seven too, so that the bishop on G seven keeps a clear view.
+
+[irina-k620059aa]
+zeigt: The pawn opens the way for the bishop on f1, which now protects c4.
+irina: The pawn opens the way for the bishop on F one, which now protects C four.
+
+[irina-k0d0fe4b7]
+zeigt: The pawn supports d5 and opens the way for the bishop on f8.
+irina: The pawn supports D five and opens the way for the bishop on F eight.
+
+[irina-k816434ce]
+zeigt: The bishop gets a place on b2. From there it aims right across the board.
+irina: The bishop gets a place on B two. From there it aims right across the board.
+
+[irina-kc18840e6]
+zeigt: This knight watches the centre too, above all e4.
+irina: This knight watches the centre too, above all E four.
+
+[irina-kf32b58d1]
+zeigt: White starts quietly. The bishop gets a place on g2.
+irina: White starts quietly. The bishop gets a place on G two.
+
+[irina-k9fa2e703]
+zeigt: The pawn slows down the push to e4.
+irina: The pawn slows down the push to E four.
+
+[irina-kd001a006]
+zeigt: White starts quietly. The bishop gets a place on b2.
+irina: White starts quietly. The bishop gets a place on B two.
+
+[irina-kad52c62c]
+zeigt: The bishop attacks e5 from afar.
+irina: The bishop attacks E five from afar.
+
+[irina-k986c6e6f]
+zeigt: The pawn clears the way for the bishop on f1.
+irina: The pawn clears the way for the bishop on F one.
+
+[irina-kc1204a54]
+zeigt: The bishop protects e5 and makes room for castling.
+irina: The bishop protects E five and makes room for castling.
+
+[irina-k560704ab]
+irina: The check forces White to move a pawn in front of the king.
+
+[irina-kfb3ea509]
+irina: The pawn stops the check and attacks the queen.
+
+[irina-kde0028ee]
+zeigt: The queen goes back and protects e5.
+irina: The queen goes back and protects E five.
+
+[irina-k7fd7c43b]
+zeigt: The bishop sets its sights on e5.
+irina: The bishop sets its sights on E five.
+
+[irina-kabc4cebd]
+zeigt: The f-pawn takes control of e5 and makes room for play on the kingside.
+irina: The f-pawn takes control of E five and makes room for play on the kingside.
+
+[irina-k8b686418]
+irina: Black sacrifices a pawn to attack quickly.
+
+[irina-kaa3944ed]
+zeigt: Black attacks e5 and wants to open lines for the bishops.
+irina: Black attacks E five and wants to open lines for the bishops.
+
+[irina-kf07a502e]
+irina: The bishop recaptures and aims at White’s kingside.
+
+[irina-k132f2105]
+zeigt: Black attacks and wants to chase the knight from f3.
+irina: Black attacks and wants to chase the knight from F three.
+
+[irina-kb2329535]
+zeigt: White brings out the knight first. It guards d5 and e4.
+irina: White brings out the knight first. It guards D five and E four.
+
+[irina-k560185f5]
+zeigt: The pawn gains space and attacks the knight on c3.
+irina: The pawn gains space and attacks the knight on C three.
+
+[irina-k38ef7ef1]
+zeigt: The knight steps aside. It wants to go to the kingside via g3.
+irina: The knight steps aside. It wants to go to the kingside via G three.
+
+[irina-kafd9bd94]
+zeigt: The pawn supports d4 and opens the way for the bishop on f8.
+irina: The pawn supports D four and opens the way for the bishop on F eight.
+
+[irina-k2384db0a]
+zeigt: The knight clears the way for the bishop on f1.
+irina: The knight clears the way for the bishop on F one.
+
+[irina-kb9aaeab2]
+zeigt: The bishop comes into play and guards c4.
+irina: The bishop comes into play and guards C four.
+
+[irina-kf5942dcc]
+zeigt: White gains space on the queenside and makes room for the bishop on b2.
+irina: White gains space on the queenside and makes room for the bishop on B two.
+
+[irina-k20ce4bfd]
+zeigt: Black stands up to White in the centre and attacks b4.
+irina: Black stands up to White in the centre and attacks B four.
+
+[irina-ked00d14d]
+zeigt: Black trades: the bishop takes b4, and White gets e5 in return.
+irina: Black trades: the bishop takes B four, and White gets E five in return.
+
+[irina-k2c2ed9be]
+irina: The bishop takes a pawn from the centre. That one counts more than one on the edge.
+
+[irina-k9d70d10b]
+irina: White makes a surprise advance on the kingside. But it weakens the king.
+
+[irina-k7eaf6166]
+zeigt: Black stands up to White in the centre and attacks g4.
+irina: Black stands up to White in the centre and attacks G four.
+
+[irina-k6669e56b]
+zeigt: This pawn protects as well: it supports g4.
+irina: This pawn protects as well: it supports G four.
+
+[irina-kda5f261b]
+zeigt: The knight protects d5 and leaves the f-pawn free to move.
+irina: The knight protects D five and leaves the f-pawn free to move.
+
+[irina-k08c91bbb]
+irina: Look at the moves one after another. I’ll tell you what each one is good for.
+
+[irina-kde01f393]
+irina: Now you make the moves. I’ll show the piece and where it goes.
+
+[irina-k4fa8213d]
+irina: Done! Do you know the next move? Just keep playing.
+
+[irina-k3a4a4a3b]
+irina: This time, no mistakes and no hints. You got the whole section right.
+
+[irina-k30318289]
+irina: You finished with a hint. Now try this section on your own.
+
+[irina-k713fad20]
+irina: Viewed. Next, try it yourself.
+
+[irina-k33a61e88]
+irina: Completed with support. That counts as progress.
+
+[irina-k0be80c3e]
+irina: Completed independently. We will review after a break.
+
+[irina-k9d7ef812]
+irina: Completed with support. Try this section again for independent recall — your progress is kept.
+
 [irina-k6636b056]
 zeigt: Look at the first move: tap › (next move).
 irina: Look at the first move. Tap the arrow.
@@ -14245,20 +19446,17 @@ irina: The pawn is through.
 [irina-k6d01b39a]
 irina: Too many moves needed.
 
-[irina-k519a8157]
-irina: Solved! Strong.
+[irina-k37d00248]
+irina: Good. No detours.
 
-[irina-kaed94880]
-irina: That was the solution.
+[irina-k3edfd275]
+irina: Solved. Check first, then move.
 
-[irina-kb2983175]
-irina: Solved with a clue
+[irina-k03880e91]
+irina: Solved, with help. No one helps you in a tournament.
 
-[irina-k2a59c9f7]
-irina: Solved with a piece hint
-
-[irina-kac8fc5d0]
-irina: Self-corrected
+[irina-k9b8af7f9]
+irina: Not found. Memorise the pattern.
 
 [irina-k9019322d]
 irina: Rook
@@ -14929,9 +20127,6 @@ irina: I took another look: that was no mistake at all.
 
 [irina-k6e9aae47]
 irina: Game reviewed
-
-[irina-k4fa8213d]
-irina: Done! Do you know the next move? Just keep playing.
 
 [irina-k1fb8cb41]
 irina: You take the pawn.

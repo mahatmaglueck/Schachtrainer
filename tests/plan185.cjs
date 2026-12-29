@@ -7,6 +7,7 @@ const ctx={ST_LEARNING:require('../src/learning.js'),tdGameDue:()=>false,studyAg
  Date:class extends Date{static now(){return now}},TC:{},tdEvent:(k,e)=>events.push(e),
  soPlay:p=>example=p,T:k=>k,hjToday:()=>new Date(now).toISOString().slice(0,10),tdEvents:()=>({items:[]})}
 for(const f of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
+vm.runInNewContext(/^function tacLeer\(\) \{[\s\S]*?^\}/m.exec(fs.readFileSync(__dirname+'/../src/app/00b-zustand.js','utf8'))[0],ctx)
 ctx.lpLoad=()=>a;ctx.lpStore=()=>{}
 // Faustregeln: Frage und angenommene Züge müssen genau übereinstimmen. `rule` prüft die Frage
 // wörtlich, `lose` nennt Züge, die sie zwar erfüllen, aber Material oder die Partie verlieren.

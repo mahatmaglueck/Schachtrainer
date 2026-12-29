@@ -326,6 +326,7 @@ schaut dir ab jetzt|schaut Ihnen ab jetzt`
   ['Du bist matt', 'Sie sind matt'],
   ['Merke dir', 'Merken Sie sich'],
   ['Schau dir den', 'Schauen Sie sich den'],
+  ['Schau dir die', 'Schauen Sie sich die'],
   [': Tippe auf', ': Tippen Sie auf'],
   ['Du spielst', 'Sie spielen'],
   ['Zieh den', 'Ziehen Sie den'],
@@ -333,6 +334,11 @@ schaut dir ab jetzt|schaut Ihnen ab jetzt`
   ['jetzt du', 'jetzt Sie'],
   ['Stell ', 'Stellen Sie '],
   ['Versuch es', 'Versuchen Sie es'],
+  ['sage ich dir', 'sage ich Ihnen'],
+  ['ziehst du selbst', 'ziehen Sie selbst'],
+  ['probierst du es', 'probieren Sie es'],
+  ['Nachweis versuche', 'Nachweis versuchen Sie'],
+  ['dein Fortschritt', 'Ihr Fortschritt'],
 ];
 const lehrSie = (t, id = coach().id) =>
   HJ_DE() && id === 'fridolin' ? LEHR_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;

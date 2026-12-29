@@ -20,6 +20,13 @@ const TC = {
   info: null,
   arrow: null,
 };
+// Die Aufgabe weglegen, bevor eine andere kommt. Die neue Nummer entwertet alles, was für die alte noch unterwegs ist.
+function tacLeer() {
+  TC.request = (TC.request || 0) + 1;
+  TC.p = null;
+  TC.state = 'idle';
+  TC.busy = TC.done = false;
+}
 // Meine Partien (18b)
 const PV = { on: false, open: false, sel: null, y: 0, back: null };
 // Reihen der Reise (43b)

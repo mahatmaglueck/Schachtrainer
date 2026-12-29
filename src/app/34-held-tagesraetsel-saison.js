@@ -112,22 +112,31 @@ function soInboxHTML() {
     `<p class="hint">${esc(T('today.sendhint'))}</p>`
   );
 }
+const soLoesen = x =>
+  tdRun(() =>
+    soPlay({
+      id: null,
+      fen: x.fen,
+      moves: x.moves,
+      rating: '',
+      themes_de: [(HJ_DE() ? 'Von ' : 'From ') + x.fromName],
+      share: x.id,
+    }),
+  );
+// Aus der Benachrichtigung: Ein einzelnes Rätsel öffnet sich gleich, bei mehreren sucht man es sich aus.
+async function soPost() {
+  goTab('heute');
+  await soLoad();
+  const offen = (SO.inbox?.in || []).filter(x => x.res == null);
+  if (offen.length === 1) soLoesen(offen[0]);
+  else tdShow('inbox');
+}
 function soInboxBind(el) {
   el.querySelectorAll('[data-sop]').forEach(
     b =>
       (b.onclick = () => {
         const x = (SO.inbox?.in || []).find(y => String(y.id) === b.dataset.sop);
-        if (x)
-          tdRun(() =>
-            soPlay({
-              id: null,
-              fen: x.fen,
-              moves: x.moves,
-              rating: '',
-              themes_de: [(HJ_DE() ? 'Von ' : 'From ') + x.fromName],
-              share: x.id,
-            }),
-          );
+        if (x) soLoesen(x);
       }),
   );
 }

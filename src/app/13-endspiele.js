@@ -515,26 +515,24 @@ function olStatus() {
   $('grid').classList.toggle('ol-active', !!o);
   const testing = !!o && o.stage === 'recall' && !o.done;
   $('grid').classList.toggle('ol-test', testing);
-  let el = $('openingLesson');
+  const el = $('openingLesson');
   if (!o) {
-    if (el) el.classList.add('hide');
+    el.classList.add('hide');
     return;
   }
   // Der Trainer sagt in seiner Blase unter den Kreisen, worum es geht. Was man tun kann, steht im Band (o.taten).
-  if (!el) {
-    el = document.createElement('section');
-    el.id = 'openingLesson';
-    el.setAttribute('aria-live', 'polite');
-    $('ocard').before(el);
-  }
   // Beim selbstständigen Spielen gibt es nur eine Blase, die sprechende (pop). Sonst steckte sie am Handy unter dem Rand.
   el.classList.toggle('hide', testing);
-  el.innerHTML = coBubHTML('<p class="olStufe"></p><p class="olWort"></p>');
+  // Vorgelesen wird, was der Trainer sagt. Stufe, Abschnitt und Termin stehen nur da.
+  el.innerHTML = coBubHTML('<p class="olStufe" data-still></p><p class="olWort"></p>');
   el.firstElementChild.id = 'olBlase';
   o.taten = [];
   const [b, p] = el.querySelectorAll('.cotx>p');
-  b.textContent = olStage(o);
-  p.textContent = o.frei?.wort || o.feedback || olDetail(o);
+  const dazu = t => p.insertAdjacentHTML('beforeend', `<span data-still> ${esc(t)}</span>`);
+  b.textContent =
+    olStage(o) + ' · ' + olT('Die ersten {n} eigenen Züge', 'Your first {n} moves').replace('{n}', o.count);
+  p.textContent =
+    o.frei?.wort || lehrSie(o.feedback || (o.stage === 'recall' ? '' : T('ol.start.' + o.stage))) || olDetail(o);
   if (o.stage === 'guide' && !o.done && myDrill()) {
     const u = line.uci[ply];
     if (!hintSq) hintSq = u.slice(0, 2);
@@ -573,17 +571,17 @@ function olStatus() {
     else {
       const s = ST_LEARNING.segment(lmGet()[o.name], o.side, o.count);
       if (s && s.due)
-        p.textContent +=
-          ' ' +
+        dazu(
           olT('Wiederholen', 'Review') +
-          ' · ' +
-          new Date(s.due).toLocaleDateString(LANG, { day: 'numeric', month: 'short' });
+            ' · ' +
+            new Date(s.due).toLocaleDateString(LANG, { day: 'numeric', month: 'short' }),
+        );
       if (!on) {
         // Die Eröffnung sitzt fürs Erste. Der Lernpfad sagt, was darauf aufbaut.
         const way = lwSteps(o.rep),
           step = way[0].done && way.find(lwOpenStep);
         if (step) {
-          p.textContent += ' ' + T('lw.after', { o: trRaw(o.name) });
+          dazu(T('lw.after', { o: trRaw(o.name) }));
           button(step.h + ': ' + step.t, () => {
             if (step.k !== 'plan') return lwGo(step);
             TR.back = { td: 'lernpfad', y: 0, lw: o.rep };

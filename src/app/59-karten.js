@@ -350,9 +350,8 @@ function lpLaunch(t) {
   const directed = scaffold || (c.id <= 6 && !kind);
   const cause = lpCause();
   const pace = !c.probe && !c.free && cause === 'rush' && t.cards.slice(0, t.solved).some(x => x.id === c.id) ? 30 : 0;
-  TC.state = 'idle';
   TC.mt = null;
-  TC.p = null;
+  tacLeer();
   soPlay({
     id,
     fen,
@@ -772,9 +771,8 @@ function lpExample(i, pace = false) {
     const pool = LP_DECK[pace];
     [, fen, moves] = pool[Math.floor(Math.random() * pool.length)];
   } else ({ fen, moves, answers } = lpRuleTask(i));
-  TC.state = 'idle';
   TC.mt = null;
-  TC.p = null;
+  tacLeer();
   soPlay({
     id: 'example-' + i,
     fen,
