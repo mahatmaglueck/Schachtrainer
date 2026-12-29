@@ -104,7 +104,7 @@ function checkHome(w,lang){
  assert.match(q('#today .tdhero').getAttribute('style'),/dorf3\.jpg/)
  assert.match(q('#today .tdcolumns #tdreise .tdArt').getAttribute('style'),/atlas-s\.jpg/)
  assert.equal(q('#today .hjAtlas'),null)
- assert.equal(q('#tdcoachname').dataset.stg,'3')
+ assert.equal(q('#tdcoachname').dataset.stg,undefined)
  if(lang!=='de')assert.doesNotMatch(q('#today .tdsay').textContent,/Apfelkuchen/)
 }
 function checkSkills(w){
@@ -2061,7 +2061,7 @@ async function checkCoachRoles(w){
  if(other){
   run(`CO.id=${JSON.stringify(other)};goTab('heute')`)
   if(run('tdMentor().id!==coach().id')){
-   assert.match(q('#tdcoachname').textContent,/Mentor/)
+   assert.match(q('#tdTrain .tdWho').textContent,/Mentor/)
    const previous=run("ls.get('ot-coach','')")
    run("ls.set('ot-coach',CO.id);hjUseMentor({m:tdMentor().id})")
    assert.equal(run("ls.get('ot-coach','')"),other)

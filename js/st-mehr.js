@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("8b3774f21b");
+mehrPasst("de0da4246e");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -10000,7 +10000,7 @@ return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
- ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div></header>
+ ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? coKnopf() : ''}</header>
  ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
  ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : fern ? `<p class="hint" id="prStand" role="status">${esc(prFern())}</p>` : ''}`;
 }
@@ -11141,6 +11141,8 @@ source: { n: src || T('pr.accounts'), act: 'accounts' },
 acts: [],
 };
 }
+const coKnopf = () =>
+`<button type="button" class="tdStreak coKnopf" id="prTrainer">${coKlein(coach().id)}${esc(T('co.change'))}</button>`;
 const prMineHead = () => prHead(prMineData());
 function prTacRating() {
 const tac = TV.data?.tac,
@@ -11323,6 +11325,7 @@ goPartien();
 if (td) el.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({ preventScroll: true });
 prTab(PV.on ? 'games' : 'over');
 g.querySelector('[data-prsrc]').onclick = () => gTab('acc');
+$('prTrainer').onclick = openCoaches;
 $('prMotto').onclick = () => {
 const box = $('prQ'),
 label = esc(stT(['Spruch ändern', 'Edit motto']));

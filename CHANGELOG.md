@@ -22,6 +22,7 @@
 - **Grundsätze mit vielen Stellungen**: Zu jedem der 22 Grundsätze gibt es jetzt mindestens acht nachgerechnete Stellungen, die meisten nicht aus der Eröffnung. Beim ersten Mal macht dir der Trainer ein Beispiel vor. Ein Grundsatz sitzt nach drei verschiedenen Stellungen, danach kommen Ausnahmen dran.
 - **Lernkarten werden mit dir länger**: „Ungedeckte Figur“ gibt es jetzt von einem Zug bis zu sieben, 19 weitere Themen haben ihre eigene Leiter. Drei verschiedene Stellungen allein gelöst, und es geht eine Stufe höher. Die Zugzahl steht über dem Brett. In den Einstellungen kannst du sie verbergen.
 - **Der Trainer sieht, wie weit du rechnest**: Nimmt dein Zug etwas und dein Gegner holt es sich zurück, nennt er die Antwort. Kommt dein Zug in der Lösung erst später, sagt er, dass die Idee stimmt. Nach zehn Aufgaben steht im Profil, wie viele Züge du meist weit rechnest, und neue Themen beginnen einen Zug tiefer.
+- **Trainer leichter wechseln**: Auf „Heute“ steht er immer mit Gesicht und Pfeil im Kopf, im Profil gibt es oben rechts „Trainer wechseln“. Beides geht vom ersten Tag an.
 - **Das Menü „Mehr“ bleibt offen**: Auf dem iPhone ging es unter manchen Brettern sofort wieder zu.
 
 ## 1.95.15 – 2026-12-28

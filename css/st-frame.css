@@ -2236,6 +2236,8 @@ body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){d
 @supports not (color:color-mix(in srgb,red,red)){.top #sw{background:var(--bg)}body .btn.on,body .zbtns button.on,.ck.run,.gl-row.sel,.botTouch,:root body [data-ui~="draw"]{background:var(--surf2)}.cobub.praise .cotx,body .cobub.praise .cotx,.hjpsum{background:var(--surf)}.cgb cg-board square.mghill{box-shadow:inset 0 0 0 3px var(--gold)}.cgb cg-board square.hint{box-shadow:inset 0 0 0 3px var(--b-hint)}.cgok{box-shadow:inset 0 0 0 2px var(--b-good)}.cgok.no{box-shadow:inset 0 0 0 2px var(--b-bad)}.trainingHero{--tr-fire:var(--ok);--tr-gold:var(--art-amber71b)}.trainingHero [data-heat="1"],.trainingHero [data-heat="2"],.trainingHero [data-heat="3"]{background:var(--tr-gold)}}
 /* Die Einheit cqw gibt es erst ab iOS 16. Die Stationen der Karte und die Schrift am Brett bekommen sonst feste Größen. */
 @supports not (width:1cqw){#hjAtlas .stop{--size:36px}#hjAtlas .stop.hero{--size:46px}#hjAtlas .stop b,.co{font-size:var(--fs-xs)}.badge{font-size:var(--fs-s)}}
+/* Trainer wechseln: im Kopf von „Heute“ und im eigenen Profil dasselbe kleine Gesicht */
+.kopf #tdcoachname{margin-top:var(--sp-1)}.coKl{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ui-background-image) center 18% / cover}.coKnopf{position:absolute;top:var(--sp-2);right:var(--sp-2);gap:var(--sp-2)}.prHead.cp-me.prScene{padding-top:calc(var(--sp-1) * 15)}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

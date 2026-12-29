@@ -108,7 +108,7 @@ function tdAct(key, c) {
     inner = `${tdArt(c.art)}<span class="tdtx"><b>${esc(tdKurz(c.t))}</b>${c.r ? `<small>${esc(tdKurz(c.r))}</small>` : ''}</span>`;
   return `<li class="tdFix">${c.href ? `<a ${at} href="${esc(c.href)}" target="_top">${inner}</a>` : `<button type="button" ${at}>${inner}</button>`}</li>`;
 }
-/* x: id, who (Gesicht) oder ic, line (wer spricht, lineHTML für einen Knopf), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
+/* x: id, who (Gesicht) oder ic, line (wer spricht), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
 const tdFace = x =>
   x.av
     ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
@@ -119,7 +119,7 @@ const tdFace = x =>
         : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
 function tdRowHTML(x, over) {
   return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${tdFace(x)}
- <div class="tdsay">${x.lineHTML || (x.line ? `<span class="tdWho">${esc(x.line)}</span>` : '')}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${!over && x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
+ <div class="tdsay">${x.line ? `<span class="tdWho">${esc(x.line)}</span>` : ''}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${!over && x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
  <button type="button" class="tdMore" aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}">${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}${(x.mehr || []).map(tdCard).join('')}</ul>`;
 }
 /* ---------- Feed am Handy (Wunsch von René, 26.12.2026): dieselben Karten wie bisher, nur enger, das Neueste oben ---------- */
@@ -221,8 +221,6 @@ function tdRowBind(ul) {
   ul.querySelectorAll('[data-act]').forEach(b => {
     b.onclick = () => TDL.acts.get(b.dataset.act)?.();
   });
-  const wahl = ul.querySelector('#tdcoachname');
-  if (wahl) wahl.onclick = openCoaches;
 }
 
 // Der nächste Schritt, vom Kopfbild oder aus der Reihe „Dein Training“: erst das Training, danach die oberste Karte
@@ -296,7 +294,7 @@ function tdTrain(tasks, first) {
   return {
     id: 'train',
     av: `data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${bild}-${tdMood(tasks, weak)}.jpg),url(${HJ_IMG}${bild}.jpg);--ui-klein:url(${hjKlein(BILD_KLEIN.includes(bild + '-' + tdMood(tasks, weak)) ? bild + '-' + tdMood(tasks, weak) : bild)})"`,
-    lineHTML: tdCoachHTML(tdGuide()),
+    line: tdGuide(),
     tid: 'tdnext',
     t: first.t,
     r: tdTaskMin(first),

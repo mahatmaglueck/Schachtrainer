@@ -489,7 +489,7 @@ async function capture(browser,width,height,theme){
      if([...t.querySelectorAll('#jrSide [data-td]')].map(b=>b.dataset.td).join()!=='mini-wuerfel,mini-meins,mini-turm,mini-herde,mini-schafe,mini-platz,mini-reise')return'Nur die Minispiele dieses Kapitels';if(t.querySelectorAll('.tdGroup').length!==1)return'Reihe doppelt'
      return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
-    return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||(tdProbe(first)?!!document.querySelector('#tdRow-train')||!document.querySelector('.tdMorgen #tdcoachname'):!document.querySelector('.tdsay p').textContent.includes(f.text)))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
+    return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||(!document.querySelector('.tdMorgen #tdcoachname')||tdProbe(first)?!!document.querySelector('#tdRow-train')||!document.querySelector('.tdMorgen #tdcoachname'):!document.querySelector('.tdsay p').textContent.includes(f.text)))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
    if(tab==='training'&&await page.evaluate(()=>!!document.querySelector('#today :is(.trScene,.tdNow,#tdcount,#tdStreak)')))issues.push('Trainieren: zweite Begrüßung oder zweiter Tagesplan')
    if(['lernprobe','analyseuebung'].includes(tab)){
     const bad=await page.evaluate(()=>{

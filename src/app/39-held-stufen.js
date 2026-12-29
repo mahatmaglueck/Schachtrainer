@@ -114,7 +114,6 @@ const STG_EL = {
   '.tsub [data-u="game"]': 1,
   '.tsub [data-l="taktik"]': 2,
   '#tvc-cloud': 3,
-  '#tdcoachname': 3,
   '#tvc-ach': 3,
   '#tvc-crest': 3,
   '#tvc-learning': 3,
