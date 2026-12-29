@@ -740,9 +740,9 @@ function spSelEnter(tab) {
 }
 // Woher die Partie kam: vom Tagesplan, aus einem Duell der Reise oder aus der Auswahl (null)
 function spFrom() {
-  if (TDL.run) return { t: T('today.back'), go: () => goTab('heute') };
+  if (TDL.run) return { art: 'plan', t: T('today.back'), go: () => goTab('heute') };
   const ch = mode === 'play' && game?.__story;
-  return ch ? { t: T('tab.hero'), go: () => hjStory(ch) } : null;
+  return ch ? { art: 'story', t: T('tab.hero'), go: () => hjStory(ch) } : null;
 }
 function spBack() {
   if (mode === 'gm' && !SPV.sel) return gmLeave();

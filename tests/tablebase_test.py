@@ -94,4 +94,39 @@ assert errors(s) == 0 and Client.calls == [], "Ausgeschaltet: keine Anfrage"
 # Gegenprobe: Ein echter Patzer bleibt einer
 s = run(SF(), None)
 assert s["blun"] == 1, s
+# Die Lösung bringt ihre ganze Zugfolge mit. Als geprüft gilt sie erst nach der langen Rechnung.
+sf = SF()
+s = run(sf, None)
+assert s["ex"][0]["line"] == OTHER and s["ex"][0]["ok"] == 1, s["ex"]
+assert "line" not in run(SF(), says("win", "draw"))["ex"][0], "Aus der Endspieldatenbank kommt keine Zugfolge"
+
+# Gespeicherte Lösungen nachprüfen, dieselben Fälle wie tests/nachpruefen.php
+SCHLECHT = next(m.uci() for m in chess.Board(FEN).legal_moves if m.uci() not in (MOVE, OTHER))
+
+
+class Lang:
+    """Der beste Zug ist OTHER mit +6. Nach MOVE und nach SCHLECHT gelten die angegebenen Werte."""
+    def __init__(self, mine, stored):
+        self.werte = {FEN: 600, AFTER: mine}
+        b = chess.Board(FEN)
+        b.push_uci(SCHLECHT)
+        self.werte[b.fen()] = stored
+
+    async def analyse(self, board, t):
+        assert t == .7
+        pv = [chess.Move.from_uci(OTHER)] if board.fen() == FEN else [next(iter(board.legal_moves))]
+        return {"score": chess.engine.PovScore(chess.engine.Cp(self.werte[board.fen()]), chess.WHITE), "pv": pv}
+
+
+def pruefe(mine, stored, best=SCHLECHT):
+    B.SF_JOB = Lang(mine, stored)
+    return asyncio.run(B.check_uci(MOVES, "w", [{"ply": I, "best": best}], .7))
+
+
+assert pruefe(-100, -200) == {I: {"best": OTHER, "line": OTHER}}, "Falsche Lösung wird berichtigt"
+got = pruefe(-100, 590)[I]
+assert got["best"] == SCHLECHT and got["line"].startswith(SCHLECHT + " "), ("Etwa gleich gute Lösung bleibt", got)
+assert pruefe(590, -200) == {I: False}, "War gar kein Fehler"
+assert pruefe(-100, 0, OTHER)[I]["best"] == OTHER
+assert asyncio.run(B.check_uci(["e2e5"], "w", [], .7)) is None
 print("Endspieldatenbank und Nachprüfen in der Engine in Ordnung")

@@ -168,9 +168,10 @@ function navUi() {
         .map(m => m.san),
     );
   } else if (mode == 'tactic' && vwOwn()) {
-    k = TC.vi;
-    n = TC.vh.length;
-    san = TC.vh.map(m => m.san);
+    // Beim Gegenzug-Probieren zählt die Leiste die selbst gespielten Züge mit.
+    san = TC.probe ? [TC.vh[0].san, ...TC.probe.g.history()] : TC.vh.map(m => m.san);
+    n = san.length;
+    k = TC.probe ? n : TC.vi;
   } else {
     // Lernstellungen und Naschspiele haben keine Züge zum Blättern. Die Leiste steht trotzdem da, damit jedes Brett gleich aussieht.
     const g = vwG();

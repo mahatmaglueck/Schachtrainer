@@ -93,7 +93,8 @@ async function capture(browser,width,height,theme){
     await page.waitForFunction(()=>TC.hintStage===1&&!hintSq)
    }
    else if(tab==='figurhilfe'){
-    await page.locator('#prepa').click()
+    // Die vierte Hilfe zeigt die Figur
+    for(let i=0;i<3;i++)await page.locator('#prepa').click()
     await page.waitForFunction(()=>TC.hintStage===2&&hintSq==='e7')
    }
    else if(tab==='board'){

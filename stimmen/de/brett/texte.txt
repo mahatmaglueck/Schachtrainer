@@ -2603,9 +2603,6 @@ fridolin: [dryly] Was antwortet Ihr Gegner auf diesen Zug?
 [fridolin-k25b1c535]
 fridolin: [dryly] Welche Züge kommen hier überhaupt in Frage?
 
-[fridolin-k84124a69]
-fridolin: [dryly] Sie stehen im Schach. Wie entkommen Sie?
-
 [fridolin-k0661494b]
 zeigt: Die gesuchte Figur hat genau # Zugmöglichkeiten. Welche wählen Sie?
 fridolin: [dryly] Die gesuchte Figur hat mehrere Zugmöglichkeiten. Welche wählen Sie?
@@ -7213,11 +7210,11 @@ fridolin: Tipp: Geradeaus reicht nicht. Stellen Sie sich so, dass der andere Kö
 [fridolin-ke901aee8]
 fridolin: Geradeaus reicht nicht. Stellen Sie sich so, dass der andere König ausweichen muss.
 
-[fridolin-k88dadc29]
-fridolin: Überlegen Sie zuerst, was Ihr Gegner vorhat.
+[fridolin-kb1ff8779]
+fridolin: Überleg zuerst, was Ihr Gegner vorhat.
 
-[fridolin-kf5a43f22]
-fridolin: Tipp: Überlegen Sie zuerst, was Ihr Gegner vorhat.
+[fridolin-k0fbd6932]
+fridolin: Tipp: Überleg zuerst, was Ihr Gegner vorhat.
 
 [fridolin-k925cf88b]
 fridolin: Sperren Sie den König mit Ihrer Dame ein, bis er kein Feld mehr hat. Erreicht er die unterste Reihe oder schlägt er die Dame, ist er frei.
@@ -8883,41 +8880,13 @@ gustav: Der Springer wacht jetzt über zwei Zentrumsfelder.
 zeigt: # bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg. Such ein besseres Feld.
 gustav: Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.
 
-[gustav-k0108d473]
-zeigt: In der Partie gegen # hattest du # gespielt.
-gustav: In deiner Partie hast du hier anders gezogen.
-
 [gustav-k6232d0de]
 zeigt: # ist es nicht. Nochmal oder Tipp?
 gustav: Das ist es noch nicht. Nochmal oder Tipp?
 
-[gustav-k381b70e7]
-zeigt: Der bessere Zug wäre # gewesen.
-gustav: Es gab einen besseren Zug.
-
 [gustav-k6d6cec29]
 zeigt: Deine Fehler sind geschafft.
 gustav: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
-
-[gustav-kfca47397]
-zeigt: So verhinderst du das Matt durch #.
-gustav: So verhinderst du das Matt.
-
-[gustav-k8987c6e9]
-zeigt: Auf # konnte der Gegner mit # antworten.
-gustav: Darauf hatte der Gegner eine Antwort.
-
-[gustav-ka1c10ae9]
-zeigt: Der Weg von # nach # ist jetzt frei.
-gustav: Damit ist der Weg für deine Figur frei.
-
-[gustav-k6274c785]
-zeigt: Von # aus kontrollierst du nun #.
-gustav: Damit kontrollierst du ein weiteres Feld.
-
-[gustav-k9663e798]
-zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
-gustav: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
 
 [gustav-k8fc3b009]
 zeigt: # bringt eine Figur ins Spiel.
@@ -8926,6 +8895,204 @@ gustav: Damit kommt eine Figur ins Spiel.
 [gustav-k3250525d]
 zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
 gustav: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
+
+[gustav-kbced28fd]
+gustav: Sieh dir den König an. Kannst du mattsetzen?
+
+[gustav-ke2a72096]
+gustav: Da liegt etwas auf dem Brett. Welche Chance hast du?
+
+[gustav-k4c47ca3e]
+gustav: Lass ihn reagieren. Wie gewinnst du ein Tempo?
+
+[gustav-k02df12cf]
+gustav: Dein Gegner hat etwas vor. Was droht dir?
+
+[gustav-k2b573757]
+gustav: Stell dir das Brett danach vor. Lohnt sich der Tausch?
+
+[gustav-kd161f7fc]
+gustav: Welche Figur hilft noch nicht richtig mit?
+
+[gustav-k5f941f12]
+gustav: Schau auf deine Bauern. Welcher kommt durch?
+
+[gustav-kc1cd2283]
+gustav: Fang vorne an. Welche Züge würdest du prüfen?
+
+[gustav-kf6e075eb]
+gustav: Schau mal, du könntest Schach geben.
+
+[gustav-k75a366fb]
+gustav: Schau mal, du könntest etwas schlagen.
+
+[gustav-k344e8f32]
+gustav: Soll ich dir die Lösung zeigen? Wir gehen sie Zug für Zug durch.
+
+[gustav-kaf194423]
+gustav: Zähl nach, wohin der König noch fliehen kann.
+
+[gustav-k678b12a6]
+gustav: Welche Figur deines Gegners ist ungedeckt?
+
+[gustav-k601f021d]
+gustav: Welche Figuren deines Gegners kannst du angreifen oder schlagen?
+
+[gustav-k2d84a435]
+gustav: Welche deiner Figuren ist angegriffen?
+
+[gustav-ke460f945]
+gustav: Welcher Zug droht etwas, auf das dein Gegner reagieren muss?
+
+[gustav-kdef6a516]
+gustav: Zähl nach, wer auf dem Feld wie oft schlagen kann.
+
+[gustav-kd314cf38]
+gustav: Such für jede Figur das beste Feld.
+
+[gustav-k25830cd3]
+gustav: Wie viele Züge braucht dein Bauer bis zur letzten Reihe?
+
+[gustav-kbaab0fcb]
+gustav: Dabei war hier ein Matt möglich.
+
+[gustav-k4ddcb7ae]
+gustav: Du nimmst zurück.
+
+[gustav-kd8b99b65]
+gustav: Dein Bauer erreicht die letzte Reihe und wird umgewandelt.
+
+[gustav-k6fceb773]
+gustav: Dazu gibst du Schach.
+
+[gustav-k6cf061d2]
+gustav: Deine Figur war sowieso angegriffen.
+
+[gustav-k0ab0ce59]
+gustav: Deine Figur war angegriffen. Jetzt steht sie sicher.
+
+[gustav-kf40a98cc]
+gustav: Nimmt er nicht zurück, behältst du deinen Gewinn.
+
+[gustav-kd0ade88e]
+gustav: Und wenn er zurückschlägt?
+
+[gustav-k925251be]
+gustav: Und wenn er deine Figur schlägt?
+
+[gustav-kc2003e21]
+gustav: Er nimmt zurück.
+
+[gustav-k3595c1e3]
+gustav: Sieht nach einem einfachen Tausch aus, oder?
+
+[gustav-k40240311]
+gustav: Zum Merken:
+
+[gustav-ka2fd29b4]
+gustav: Zieh für deinen Gegner. Ich zeige dir die beste Antwort.
+
+[gustav-k9e155304]
+gustav: Ich rechne lange nach. Einen Moment …
+
+[gustav-k558008c5]
+gustav: Gut aufgepasst! Dein Zug aus der Partie war gut. Die Aufgabe ist jetzt weg.
+
+[gustav-k1d0e2f5d]
+gustav: Das kann ich gerade nicht nachrechnen. Versuch es später noch einmal.
+
+[gustav-k06c437ff]
+gustav: Ich habe noch einmal nachgesehen: Das war gar kein Fehler.
+
+[gustav-k0f552af9]
+gustav: Partie besprochen
+
+[gustav-k13f74324]
+gustav: Geschafft! Kennst du den nächsten Zug? Spiel einfach weiter.
+
+[gustav-k46007e14]
+gustav: Du nimmst den Bauern.
+
+[gustav-k8ff9b95f]
+gustav: Er nimmt deinen Bauern.
+
+[gustav-k23cf41db]
+gustav: Unterm Strich hast du einen Bauern gewonnen.
+
+[gustav-k61d4adff]
+gustav: Du nimmst den Springer.
+
+[gustav-k3306c7b0]
+gustav: Er nimmt deinen Springer.
+
+[gustav-k6499328e]
+gustav: Unterm Strich hast du den Springer gewonnen.
+
+[gustav-k588bb2ee]
+gustav: Du nimmst den Läufer.
+
+[gustav-ka35faa9f]
+gustav: Er nimmt deinen Läufer.
+
+[gustav-k25f66db1]
+gustav: Unterm Strich hast du den Läufer gewonnen.
+
+[gustav-k9ed0939b]
+gustav: Du nimmst den Turm.
+
+[gustav-kbcdd3004]
+gustav: Er nimmt deinen Turm.
+
+[gustav-kf788eb72]
+gustav: Unterm Strich hast du den Turm gewonnen.
+
+[gustav-ka7a0b20f]
+gustav: Du nimmst die Dame.
+
+[gustav-k9edabd57]
+gustav: Er nimmt deine Dame.
+
+[gustav-kaf2ce9de]
+gustav: Unterm Strich hast du die Dame gewonnen.
+
+[gustav-k1acd77aa]
+gustav: Unterm Strich hast du mehr gewonnen als verloren.
+
+[gustav-k9053a4b4]
+gustav: Das Matt ist abgewehrt.
+
+[gustav-kb3e03b29]
+gustav: So verlierst du nichts.
+
+[gustav-k8c74474e]
+gustav: So stehst du besser als nach dem Zug aus der Partie.
+
+[gustav-k9d147b3e]
+gustav: Schau bei jedem Zug zuerst nach Schach und Matt.
+
+[gustav-kfe095e49]
+gustav: Such erst nach ungedeckten und angegriffenen Figuren.
+
+[gustav-keab26b66]
+gustav: Rechne nach dem Zurückschlagen noch einen Zug weiter.
+
+[gustav-kabd6e762]
+gustav: Frag dich vor jedem Zug, was dein Gegner vorhat.
+
+[gustav-k26523fc3]
+gustav: Ein Zug mit Drohung lässt deinem Gegner kaum Zeit.
+
+[gustav-k046cc4ac]
+gustav: Zähl vor dem Tausch, wer am Ende mehr hat.
+
+[gustav-k5dc52e29]
+gustav: Droht nichts, verbessere die Figur, die am wenigsten tut.
+
+[gustav-kd7e69db2]
+gustav: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
+
+[gustav-k92a6a32c]
+gustav: Prüfe Schachs, Schläge und Drohungen, bevor du ziehst.
 
 [gustav-kddd4deab]
 zeigt: In der Übung: #.
@@ -10179,41 +10346,13 @@ erna: Der Springer wacht jetzt über zwei Zentrumsfelder.
 zeigt: # bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg. Such ein besseres Feld.
 erna: Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.
 
-[erna-k1ce05569]
-zeigt: In der Partie gegen # hattest du # gespielt.
-erna: In deiner Partie hast du hier anders gezogen.
-
 [erna-k968746dc]
 zeigt: # ist es nicht. Nochmal oder Tipp?
 erna: Das ist es noch nicht. Nochmal oder Tipp?
 
-[erna-k752146f5]
-zeigt: Der bessere Zug wäre # gewesen.
-erna: Es gab einen besseren Zug.
-
 [erna-kd013a013]
 zeigt: Deine Fehler sind geschafft.
 erna: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
-
-[erna-k79be42e9]
-zeigt: So verhinderst du das Matt durch #.
-erna: So verhinderst du das Matt.
-
-[erna-k531efc97]
-zeigt: Auf # konnte der Gegner mit # antworten.
-erna: Darauf hatte der Gegner eine Antwort.
-
-[erna-k8820ae8f]
-zeigt: Der Weg von # nach # ist jetzt frei.
-erna: Damit ist der Weg für deine Figur frei.
-
-[erna-kf08dca17]
-zeigt: Von # aus kontrollierst du nun #.
-erna: Damit kontrollierst du ein weiteres Feld.
-
-[erna-k3c94aa0e]
-zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
-erna: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
 
 [erna-k9aae97c3]
 zeigt: # bringt eine Figur ins Spiel.
@@ -10222,6 +10361,204 @@ erna: Damit kommt eine Figur ins Spiel.
 [erna-k1072df47]
 zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
 erna: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
+
+[erna-k2f98badc]
+erna: Ganz in Ruhe, Kind. Kannst du mattsetzen?
+
+[erna-k4bf2c5c1]
+erna: Welche Chance hast du hier, Kind?
+
+[erna-k5cfcf269]
+erna: Womit gewinnst du ein Tempo, Kind?
+
+[erna-k32fb96b7]
+erna: Vorsicht, Kind. Was droht dir?
+
+[erna-ke5e77e9d]
+erna: Lohnt sich der Tausch, Kind?
+
+[erna-kfee2d043]
+erna: Welche deiner Figuren steht noch nicht gut, Kind?
+
+[erna-k86fbcedb]
+erna: Welcher Bauer kommt durch, Kind?
+
+[erna-k84750ce7]
+erna: Schau dich in Ruhe um, Kind. Welche Züge würdest du prüfen?
+
+[erna-k2d5bb109]
+erna: Schau mal, du könntest Schach geben.
+
+[erna-k520d3329]
+erna: Schau mal, du könntest etwas schlagen.
+
+[erna-kec865a18]
+erna: Soll ich dir die Lösung zeigen? Wir gehen sie Zug für Zug durch.
+
+[erna-k35649415]
+erna: Zähl nach, wohin der König noch fliehen kann.
+
+[erna-k64e979fc]
+erna: Welche Figur deines Gegners ist ungedeckt?
+
+[erna-k82f54417]
+erna: Welche Figuren deines Gegners kannst du angreifen oder schlagen?
+
+[erna-k25758a97]
+erna: Welche deiner Figuren ist angegriffen?
+
+[erna-kf8705ccf]
+erna: Welcher Zug droht etwas, auf das dein Gegner reagieren muss?
+
+[erna-kb04e2d8c]
+erna: Zähl nach, wer auf dem Feld wie oft schlagen kann.
+
+[erna-kc7d4b59e]
+erna: Such für jede Figur das beste Feld.
+
+[erna-k23e09471]
+erna: Wie viele Züge braucht dein Bauer bis zur letzten Reihe?
+
+[erna-k3496b4c5]
+erna: Dabei war hier ein Matt möglich.
+
+[erna-k2ece96cc]
+erna: Du nimmst zurück.
+
+[erna-k2b6a9aa7]
+erna: Dein Bauer erreicht die letzte Reihe und wird umgewandelt.
+
+[erna-k6d0de14d]
+erna: Dazu gibst du Schach.
+
+[erna-k998d4bec]
+erna: Deine Figur war sowieso angegriffen.
+
+[erna-k8ad315d7]
+erna: Deine Figur war angegriffen. Jetzt steht sie sicher.
+
+[erna-kc92cbc52]
+erna: Nimmt er nicht zurück, behältst du deinen Gewinn.
+
+[erna-ka05f7e40]
+erna: Und wenn er zurückschlägt?
+
+[erna-keacaa990]
+erna: Und wenn er deine Figur schlägt?
+
+[erna-k1a868e2b]
+erna: Er nimmt zurück.
+
+[erna-k0b10eed9]
+erna: Sieht nach einem einfachen Tausch aus, oder?
+
+[erna-k0fd40ee7]
+erna: Zum Merken:
+
+[erna-kd25976be]
+erna: Zieh für deinen Gegner. Ich zeige dir die beste Antwort.
+
+[erna-k6a9929ea]
+erna: Ich rechne lange nach. Einen Moment …
+
+[erna-k8b9bed2f]
+erna: Gut aufgepasst! Dein Zug aus der Partie war gut. Die Aufgabe ist jetzt weg.
+
+[erna-kadd6b6af]
+erna: Das kann ich gerade nicht nachrechnen. Versuch es später noch einmal.
+
+[erna-k3b5e4725]
+erna: Ich habe noch einmal nachgesehen: Das war gar kein Fehler.
+
+[erna-k53c75757]
+erna: Partie besprochen
+
+[erna-kecf765e2]
+erna: Geschafft! Kennst du den nächsten Zug? Spiel einfach weiter.
+
+[erna-kc76fbac2]
+erna: Du nimmst den Bauern.
+
+[erna-k98428b59]
+erna: Er nimmt deinen Bauern.
+
+[erna-kbfa89ef9]
+erna: Unterm Strich hast du einen Bauern gewonnen.
+
+[erna-kc5d6f40d]
+erna: Du nimmst den Springer.
+
+[erna-kd3faccda]
+erna: Er nimmt deinen Springer.
+
+[erna-k4d3bd190]
+erna: Unterm Strich hast du den Springer gewonnen.
+
+[erna-k217787d8]
+erna: Du nimmst den Läufer.
+
+[erna-k7ea7410d]
+erna: Er nimmt deinen Läufer.
+
+[erna-kef4b497f]
+erna: Unterm Strich hast du den Läufer gewonnen.
+
+[erna-k4efa7cb1]
+erna: Du nimmst den Turm.
+
+[erna-ke5a16e0e]
+erna: Er nimmt deinen Turm.
+
+[erna-k75fa4c8c]
+erna: Unterm Strich hast du den Turm gewonnen.
+
+[erna-k8e021075]
+erna: Du nimmst die Dame.
+
+[erna-k5e22e5e5]
+erna: Er nimmt deine Dame.
+
+[erna-k8a5a04c8]
+erna: Unterm Strich hast du die Dame gewonnen.
+
+[erna-kc9aeb1b4]
+erna: Unterm Strich hast du mehr gewonnen als verloren.
+
+[erna-k6c94cf5a]
+erna: Das Matt ist abgewehrt.
+
+[erna-k36cfec2b]
+erna: So verlierst du nichts.
+
+[erna-k4dc1aa48]
+erna: So stehst du besser als nach dem Zug aus der Partie.
+
+[erna-ka9046d6c]
+erna: Schau bei jedem Zug zuerst nach Schach und Matt.
+
+[erna-kf5b1749f]
+erna: Such erst nach ungedeckten und angegriffenen Figuren.
+
+[erna-k1e0441ec]
+erna: Rechne nach dem Zurückschlagen noch einen Zug weiter.
+
+[erna-k071c4c2c]
+erna: Frag dich vor jedem Zug, was dein Gegner vorhat.
+
+[erna-k492dc1cd]
+erna: Ein Zug mit Drohung lässt deinem Gegner kaum Zeit.
+
+[erna-k24cb622e]
+erna: Zähl vor dem Tausch, wer am Ende mehr hat.
+
+[erna-k24519fc3]
+erna: Droht nichts, verbessere die Figur, die am wenigsten tut.
+
+[erna-k93319510]
+erna: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
+
+[erna-k3fc26e0a]
+erna: Prüfe Schachs, Schläge und Drohungen, bevor du ziehst.
 
 [erna-k12e7bc49]
 zeigt: In der Übung: #.
@@ -11475,41 +11812,13 @@ theo: Der Springer wacht jetzt über zwei Zentrumsfelder.
 zeigt: # bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg. Such ein besseres Feld.
 theo: Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.
 
-[theo-k1243cdab]
-zeigt: In der Partie gegen # hattest du # gespielt.
-theo: In deiner Partie hast du hier anders gezogen.
-
 [theo-k66e1e5e6]
 zeigt: # ist es nicht. Nochmal oder Tipp?
 theo: Das ist es noch nicht. Nochmal oder Tipp?
 
-[theo-k68ac392f]
-zeigt: Der bessere Zug wäre # gewesen.
-theo: Es gab einen besseren Zug.
-
 [theo-kbe58cde1]
 zeigt: Deine Fehler sind geschafft.
 theo: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
-
-[theo-k1781ff4f]
-zeigt: So verhinderst du das Matt durch #.
-theo: So verhinderst du das Matt.
-
-[theo-k52a87651]
-zeigt: Auf # konnte der Gegner mit # antworten.
-theo: Darauf hatte der Gegner eine Antwort.
-
-[theo-k00601a71]
-zeigt: Der Weg von # nach # ist jetzt frei.
-theo: Damit ist der Weg für deine Figur frei.
-
-[theo-kf739a28d]
-zeigt: Von # aus kontrollierst du nun #.
-theo: Damit kontrollierst du ein weiteres Feld.
-
-[theo-k1aea9ca0]
-zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
-theo: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
 
 [theo-k586bd4c1]
 zeigt: # bringt eine Figur ins Spiel.
@@ -11518,6 +11827,198 @@ theo: Damit kommt eine Figur ins Spiel.
 [theo-k920359b5]
 zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
 theo: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
+
+[theo-kdec595c7]
+theo: Kannst du mattsetzen?
+
+[theo-k264cf2f9]
+theo: Welche Chance hast du hier?
+
+[theo-ka4c8dac8]
+theo: Wie gewinnst du ein Tempo?
+
+[theo-k0f908141]
+theo: Lohnt sich der Tausch?
+
+[theo-kbb3d4d39]
+theo: Welche Figur steht noch nicht gut?
+
+[theo-k426358cf]
+theo: Welcher Bauer kommt durch?
+
+[theo-kd99bf4a3]
+theo: Schau mal, du könntest Schach geben.
+
+[theo-k7f7decf3]
+theo: Schau mal, du könntest etwas schlagen.
+
+[theo-k854b742a]
+theo: Soll ich dir die Lösung zeigen? Wir gehen sie Zug für Zug durch.
+
+[theo-k20ba3ccb]
+theo: Zähl nach, wohin der König noch fliehen kann.
+
+[theo-k5f20095e]
+theo: Welche Figur deines Gegners ist ungedeckt?
+
+[theo-kb35cee95]
+theo: Welche Figuren deines Gegners kannst du angreifen oder schlagen?
+
+[theo-k44ae711d]
+theo: Welche deiner Figuren ist angegriffen?
+
+[theo-k5b9dae8d]
+theo: Welcher Zug droht etwas, auf das dein Gegner reagieren muss?
+
+[theo-k52ed4a4e]
+theo: Zähl nach, wer auf dem Feld wie oft schlagen kann.
+
+[theo-k0dd40b50]
+theo: Such für jede Figur das beste Feld.
+
+[theo-kd83869fb]
+theo: Wie viele Züge braucht dein Bauer bis zur letzten Reihe?
+
+[theo-k07d59ec3]
+theo: Dabei war hier ein Matt möglich.
+
+[theo-kff6b4be6]
+theo: Du nimmst zurück.
+
+[theo-k3bb59dcd]
+theo: Dein Bauer erreicht die letzte Reihe und wird umgewandelt.
+
+[theo-k72af9b6b]
+theo: Dazu gibst du Schach.
+
+[theo-k42b73eea]
+theo: Deine Figur war sowieso angegriffen.
+
+[theo-kfb1b7bf1]
+theo: Deine Figur war angegriffen. Jetzt steht sie sicher.
+
+[theo-k1967f354]
+theo: Nimmt er nicht zurück, behältst du deinen Gewinn.
+
+[theo-kee952696]
+theo: Und wenn er zurückschlägt?
+
+[theo-k5d09e096]
+theo: Und wenn er deine Figur schlägt?
+
+[theo-k833619c9]
+theo: Er nimmt zurück.
+
+[theo-kb7ec2feb]
+theo: Sieht nach einem einfachen Tausch aus, oder?
+
+[theo-k064891b9]
+theo: Zum Merken:
+
+[theo-ke929a45c]
+theo: Zieh für deinen Gegner. Ich zeige dir die beste Antwort.
+
+[theo-kba62d80c]
+theo: Ich rechne lange nach. Einen Moment …
+
+[theo-kd102572d]
+theo: Gut aufgepasst! Dein Zug aus der Partie war gut. Die Aufgabe ist jetzt weg.
+
+[theo-k62165b45]
+theo: Das kann ich gerade nicht nachrechnen. Versuch es später noch einmal.
+
+[theo-k6e1b2647]
+theo: Ich habe noch einmal nachgesehen: Das war gar kein Fehler.
+
+[theo-kc54c8321]
+theo: Partie besprochen
+
+[theo-kb1355cbc]
+theo: Geschafft! Kennst du den nächsten Zug? Spiel einfach weiter.
+
+[theo-k6eb7276c]
+theo: Du nimmst den Bauern.
+
+[theo-kf87cb997]
+theo: Er nimmt deinen Bauern.
+
+[theo-k75eac933]
+theo: Unterm Strich hast du einen Bauern gewonnen.
+
+[theo-k28206dc7]
+theo: Du nimmst den Springer.
+
+[theo-k8c099c18]
+theo: Er nimmt deinen Springer.
+
+[theo-k89d77216]
+theo: Unterm Strich hast du den Springer gewonnen.
+
+[theo-k1f31fad6]
+theo: Du nimmst den Läufer.
+
+[theo-ke5de5f67]
+theo: Er nimmt deinen Läufer.
+
+[theo-keaba7499]
+theo: Unterm Strich hast du den Läufer gewonnen.
+
+[theo-kca15c0f3]
+theo: Du nimmst den Turm.
+
+[theo-kd9b4ec7c]
+theo: Er nimmt deinen Turm.
+
+[theo-k28297f8a]
+theo: Unterm Strich hast du den Turm gewonnen.
+
+[theo-k8db4e847]
+theo: Du nimmst die Dame.
+
+[theo-k44113bcf]
+theo: Er nimmt deine Dame.
+
+[theo-kc6e89e16]
+theo: Unterm Strich hast du die Dame gewonnen.
+
+[theo-ke0cf8c72]
+theo: Unterm Strich hast du mehr gewonnen als verloren.
+
+[theo-k4583ba5c]
+theo: Das Matt ist abgewehrt.
+
+[theo-k196f17e1]
+theo: So verlierst du nichts.
+
+[theo-kf78a6936]
+theo: So stehst du besser als nach dem Zug aus der Partie.
+
+[theo-kb999f886]
+theo: Schau bei jedem Zug zuerst nach Schach und Matt.
+
+[theo-k1d6f80d1]
+theo: Such erst nach ungedeckten und angegriffenen Figuren.
+
+[theo-k028a5c5e]
+theo: Rechne nach dem Zurückschlagen noch einen Zug weiter.
+
+[theo-kf071c16a]
+theo: Frag dich vor jedem Zug, was dein Gegner vorhat.
+
+[theo-kc5d629ab]
+theo: Ein Zug mit Drohung lässt deinem Gegner kaum Zeit.
+
+[theo-k52b960a4]
+theo: Zähl vor dem Tausch, wer am Ende mehr hat.
+
+[theo-k7f65dfa1]
+theo: Droht nichts, verbessere die Figur, die am wenigsten tut.
+
+[theo-k26a0576a]
+theo: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
+
+[theo-kc6e79794]
+theo: Prüfe Schachs, Schläge und Drohungen, bevor du ziehst.
 
 [theo-k6188f6b3]
 zeigt: In der Übung: #.
@@ -12771,41 +13272,13 @@ fridolin: Der Springer wacht jetzt über zwei Zentrumsfelder.
 zeigt: # bringt eine Figur ins Spiel, versperrt aber Ihrem d-Bauern den Weg. Suchen Sie ein besseres Feld.
 fridolin: Damit kommt eine Figur ins Spiel, aber sie versperrt Ihrem D-Bauern den Weg. Suchen Sie ein besseres Feld.
 
-[fridolin-k1e4f9cbb]
-zeigt: In der Partie gegen # hatten Sie # gespielt.
-fridolin: In Ihrer Partie haben Sie hier anders gezogen.
-
 [fridolin-k83c56795]
 zeigt: # ist es nicht. Nochmal oder Tipp?
 fridolin: Das ist es noch nicht. Nochmal oder Tipp?
 
-[fridolin-k12f2f4ec]
-zeigt: Der bessere Zug wäre # gewesen.
-fridolin: Es gab einen besseren Zug.
-
 [fridolin-kf2858f2a]
 zeigt: Deine Fehler sind geschafft.
 fridolin: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
-
-[fridolin-k41e33dc1]
-zeigt: So verhindern Sie das Matt durch #.
-fridolin: So verhindern Sie das Matt.
-
-[fridolin-k7c3d3dba]
-zeigt: Auf # konnte der Gegner mit # antworten.
-fridolin: Darauf hatte der Gegner eine Antwort.
-
-[fridolin-kd91f2c7a]
-zeigt: Der Weg von # nach # ist jetzt frei.
-fridolin: Damit ist der Weg für Ihre Figur frei.
-
-[fridolin-ka9747f96]
-zeigt: Von # aus kontrollieren Sie nun #.
-fridolin: Damit kontrollieren Sie ein weiteres Feld.
-
-[fridolin-kced2114d]
-zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
-fridolin: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
 
 [fridolin-k8312f6fa]
 zeigt: # bringt eine Figur ins Spiel.
@@ -12814,6 +13287,204 @@ fridolin: Damit kommt eine Figur ins Spiel.
 [fridolin-kb032e2a4]
 zeigt: Vergleichen Sie # und #. Was antwortet Ihr Gegner jeweils?
 fridolin: Vergleichen Sie beide Züge. Was antwortet Ihr Gegner jeweils?
+
+[fridolin-kc95f0b90]
+fridolin: Können Sie hier mattsetzen?
+
+[fridolin-kc345be00]
+fridolin: Welche Chance haben Sie hier?
+
+[fridolin-k060ad349]
+fridolin: Wie gewinnen Sie hier ein Tempo?
+
+[fridolin-k13e329fd]
+fridolin: Was droht Ihnen hier?
+
+[fridolin-k74e561ba]
+fridolin: Lohnt sich der Tausch für Sie?
+
+[fridolin-kdce4c4eb]
+fridolin: Welche Ihrer Figuren steht noch nicht gut?
+
+[fridolin-ka8013336]
+fridolin: Welcher Ihrer Bauern kommt durch?
+
+[fridolin-kc22e601a]
+fridolin: Welche Züge würden Sie prüfen?
+
+[fridolin-k70196b83]
+fridolin: Schauen Sie mal, Sie könnten Schach geben.
+
+[fridolin-k75309e93]
+fridolin: Schauen Sie mal, Sie könnten etwas schlagen.
+
+[fridolin-k611d644c]
+fridolin: Soll ich Ihnen die Lösung zeigen? Wir gehen sie Zug für Zug durch.
+
+[fridolin-k25676d32]
+fridolin: Zählen Sie nach, wohin der König noch fliehen kann.
+
+[fridolin-k57c7c534]
+fridolin: Welche Figur Ihres Gegners ist ungedeckt?
+
+[fridolin-k57672a93]
+fridolin: Welche Figuren Ihres Gegners können Sie angreifen oder schlagen?
+
+[fridolin-k0e239a9d]
+fridolin: Welche Ihrer Figuren ist angegriffen?
+
+[fridolin-kb22a7a97]
+fridolin: Welcher Zug droht etwas, auf das Ihr Gegner reagieren muss?
+
+[fridolin-k2c1e4e9b]
+fridolin: Zählen Sie nach, wer auf dem Feld wie oft schlagen kann.
+
+[fridolin-k600883fb]
+fridolin: Suchen Sie für jede Figur das beste Feld.
+
+[fridolin-k281e9321]
+fridolin: Wie viele Züge braucht Ihr Bauer bis zur letzten Reihe?
+
+[fridolin-k095e34aa]
+fridolin: Dabei war hier ein Matt möglich.
+
+[fridolin-k36266522]
+fridolin: Sie nehmen zurück.
+
+[fridolin-kda78e16b]
+fridolin: Ihr Bauer erreicht die letzte Reihe und wird umgewandelt.
+
+[fridolin-k8fe2f508]
+fridolin: Dazu geben Sie Schach.
+
+[fridolin-k56bac620]
+fridolin: Ihre Figur war sowieso angegriffen.
+
+[fridolin-kab3e69a3]
+fridolin: Ihre Figur war angegriffen. Jetzt steht sie sicher.
+
+[fridolin-kf2098058]
+fridolin: Nimmt er nicht zurück, behalten Sie Ihren Gewinn.
+
+[fridolin-k85852111]
+fridolin: Und wenn er zurückschlägt?
+
+[fridolin-k9a200ae0]
+fridolin: Und wenn er Ihre Figur schlägt?
+
+[fridolin-kf9bb1350]
+fridolin: Er nimmt zurück.
+
+[fridolin-k885d9334]
+fridolin: Sieht nach einem einfachen Tausch aus, oder?
+
+[fridolin-ke1ba00a4]
+fridolin: Zum Merken:
+
+[fridolin-k1bcb305f]
+fridolin: Ziehen Sie für Ihren Gegner. Ich zeige Ihnen die beste Antwort.
+
+[fridolin-k23e7c609]
+fridolin: Ich rechne lange nach. Einen Moment …
+
+[fridolin-k23bfd1d7]
+fridolin: Gut aufgepasst! Ihr Zug aus der Partie war gut. Die Aufgabe ist jetzt weg.
+
+[fridolin-k1eeb5e16]
+fridolin: Das kann ich gerade nicht nachrechnen. Versuchen Sie es später noch einmal.
+
+[fridolin-k4732a9d4]
+fridolin: Ich habe noch einmal nachgesehen: Das war gar kein Fehler.
+
+[fridolin-k758fd764]
+fridolin: Partie besprochen
+
+[fridolin-k6719595f]
+fridolin: Geschafft! Kennen Sie den nächsten Zug? Spielen Sie einfach weiter.
+
+[fridolin-kea91f8b0]
+fridolin: Sie nehmen den Bauern.
+
+[fridolin-kc8ece56b]
+fridolin: Er nimmt Ihren Bauern.
+
+[fridolin-k4839581c]
+fridolin: Unterm Strich haben Sie einen Bauern gewonnen.
+
+[fridolin-kda74e39b]
+fridolin: Sie nehmen den Springer.
+
+[fridolin-k706eb70c]
+fridolin: Er nimmt Ihren Springer.
+
+[fridolin-k2d08cdd5]
+fridolin: Unterm Strich haben Sie den Springer gewonnen.
+
+[fridolin-k5ca90152]
+fridolin: Sie nehmen den Läufer.
+
+[fridolin-kb6b50b13]
+fridolin: Er nimmt Ihren Läufer.
+
+[fridolin-kb826fbd0]
+fridolin: Unterm Strich haben Sie den Läufer gewonnen.
+
+[fridolin-kaa3ae137]
+fridolin: Sie nehmen den Turm.
+
+[fridolin-k81225930]
+fridolin: Er nimmt Ihren Turm.
+
+[fridolin-kdb397fc1]
+fridolin: Unterm Strich haben Sie den Turm gewonnen.
+
+[fridolin-k19180e13]
+fridolin: Sie nehmen die Dame.
+
+[fridolin-kd9802643]
+fridolin: Er nimmt Ihre Dame.
+
+[fridolin-k8762f865]
+fridolin: Unterm Strich haben Sie die Dame gewonnen.
+
+[fridolin-kce069b67]
+fridolin: Unterm Strich haben Sie mehr gewonnen als verloren.
+
+[fridolin-k85dfed79]
+fridolin: Das Matt ist abgewehrt.
+
+[fridolin-k5efa8944]
+fridolin: So verlieren Sie nichts.
+
+[fridolin-k27490dd7]
+fridolin: So stehen Sie besser als nach dem Zug aus der Partie.
+
+[fridolin-kfd266961]
+fridolin: Schauen Sie bei jedem Zug zuerst nach Schach und Matt.
+
+[fridolin-k764495b8]
+fridolin: Suchen Sie erst nach ungedeckten und angegriffenen Figuren.
+
+[fridolin-kb466365e]
+fridolin: Rechnen Sie nach dem Zurückschlagen noch einen Zug weiter.
+
+[fridolin-k15a89037]
+fridolin: Fragen Sie sich vor jedem Zug, was Ihr Gegner vorhat.
+
+[fridolin-k666c97f7]
+fridolin: Ein Zug mit Drohung lässt Ihrem Gegner kaum Zeit.
+
+[fridolin-ke60ef651]
+fridolin: Zählen Sie vor dem Tausch, wer am Ende mehr hat.
+
+[fridolin-k001be4d2]
+fridolin: Droht nichts, verbessern Sie die Figur, die am wenigsten tut.
+
+[fridolin-kb7fd8a71]
+fridolin: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
+
+[fridolin-kf5a83de6]
+fridolin: Prüfen Sie Schachs, Schläge und Drohungen, bevor Sie ziehen.
 
 [fridolin-k5938aa56]
 zeigt: In der Übung: #.
@@ -14067,41 +14738,13 @@ irina: Der Springer wacht jetzt über zwei Zentrumsfelder.
 zeigt: # bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg. Such ein besseres Feld.
 irina: Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.
 
-[irina-k685b8d0c]
-zeigt: In der Partie gegen # hattest du # gespielt.
-irina: In deiner Partie hast du hier anders gezogen.
-
 [irina-kb4544f5d]
 zeigt: # ist es nicht. Nochmal oder Tipp?
 irina: Das ist es noch nicht. Nochmal oder Tipp?
 
-[irina-kefa4a734]
-zeigt: Der bessere Zug wäre # gewesen.
-irina: Es gab einen besseren Zug.
-
 [irina-k6fe73fc2]
 zeigt: Deine Fehler sind geschafft.
 irina: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
-
-[irina-ka12e16ae]
-zeigt: So verhinderst du das Matt durch #.
-irina: So verhinderst du das Matt.
-
-[irina-kf7ce48e2]
-zeigt: Auf # konnte der Gegner mit # antworten.
-irina: Darauf hatte der Gegner eine Antwort.
-
-[irina-k260277a2]
-zeigt: Der Weg von # nach # ist jetzt frei.
-irina: Damit ist der Weg für deine Figur frei.
-
-[irina-kb2f335ac]
-zeigt: Von # aus kontrollierst du nun #.
-irina: Damit kontrollierst du ein weiteres Feld.
-
-[irina-k9af3e855]
-zeigt: Nach # war # ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf #.
-irina: Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.
 
 [irina-k5379e4b2]
 zeigt: # bringt eine Figur ins Spiel.
@@ -14110,6 +14753,204 @@ irina: Damit kommt eine Figur ins Spiel.
 [irina-k061b0f1e]
 zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
 irina: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
+
+[irina-kc43b23fb]
+irina: Rechne es durch: Kannst du mattsetzen?
+
+[irina-k956c414d]
+irina: Was kannst du hier gewinnen?
+
+[irina-k0ec0b387]
+irina: Was muss er beantworten? So gewinnst du ein Tempo.
+
+[irina-k37245f34]
+irina: Was macht er, wenn du nichts tust? Was droht dir?
+
+[irina-k79eb7e36]
+irina: Rechne den Tausch durch. Lohnt er sich?
+
+[irina-kd0f77dfc]
+irina: Welche Figur kann mehr, als sie gerade tut?
+
+[irina-k42815f44]
+irina: Zähl die Züge: Welcher Bauer kommt durch?
+
+[irina-k635d4035]
+irina: Welche zwei Züge würdest du durchrechnen?
+
+[irina-k136c4cc2]
+irina: Schau mal, du könntest Schach geben.
+
+[irina-k72f0e6ce]
+irina: Schau mal, du könntest etwas schlagen.
+
+[irina-k1877830d]
+irina: Soll ich dir die Lösung zeigen? Wir gehen sie Zug für Zug durch.
+
+[irina-kdcf4d8c2]
+irina: Zähl nach, wohin der König noch fliehen kann.
+
+[irina-kd60763d9]
+irina: Welche Figur deines Gegners ist ungedeckt?
+
+[irina-kaacea866]
+irina: Welche Figuren deines Gegners kannst du angreifen oder schlagen?
+
+[irina-k32cca5fa]
+irina: Welche deiner Figuren ist angegriffen?
+
+[irina-k358fb1ae]
+irina: Welcher Zug droht etwas, auf das dein Gegner reagieren muss?
+
+[irina-k201e2a0b]
+irina: Zähl nach, wer auf dem Feld wie oft schlagen kann.
+
+[irina-ka2100a33]
+irina: Such für jede Figur das beste Feld.
+
+[irina-k5b9b5a22]
+irina: Wie viele Züge braucht dein Bauer bis zur letzten Reihe?
+
+[irina-kd7c458c2]
+irina: Dabei war hier ein Matt möglich.
+
+[irina-k2c1b8445]
+irina: Du nimmst zurück.
+
+[irina-k5e011ede]
+irina: Dein Bauer erreicht die letzte Reihe und wird umgewandelt.
+
+[irina-k704426b6]
+irina: Dazu gibst du Schach.
+
+[irina-k0cf05311]
+irina: Deine Figur war sowieso angegriffen.
+
+[irina-k01c349a2]
+irina: Deine Figur war angegriffen. Jetzt steht sie sicher.
+
+[irina-k0f71e84d]
+irina: Nimmt er nicht zurück, behältst du deinen Gewinn.
+
+[irina-k757d9fd9]
+irina: Und wenn er zurückschlägt?
+
+[irina-k0b06e7cf]
+irina: Und wenn er deine Figur schlägt?
+
+[irina-kf0ce7578]
+irina: Er nimmt zurück.
+
+[irina-k5a3e565c]
+irina: Sieht nach einem einfachen Tausch aus, oder?
+
+[irina-k717057cc]
+irina: Zum Merken:
+
+[irina-k91c0fa25]
+irina: Zieh für deinen Gegner. Ich zeige dir die beste Antwort.
+
+[irina-kedb3ef71]
+irina: Ich rechne lange nach. Einen Moment …
+
+[irina-kc15b40fc]
+irina: Gut aufgepasst! Dein Zug aus der Partie war gut. Die Aufgabe ist jetzt weg.
+
+[irina-k74178f3e]
+irina: Das kann ich gerade nicht nachrechnen. Versuch es später noch einmal.
+
+[irina-kb45514fc]
+irina: Ich habe noch einmal nachgesehen: Das war gar kein Fehler.
+
+[irina-k929f024c]
+irina: Partie besprochen
+
+[irina-k3a2c07d5]
+irina: Geschafft! Kennst du den nächsten Zug? Spiel einfach weiter.
+
+[irina-k8b927c2d]
+irina: Du nimmst den Bauern.
+
+[irina-kd17737e2]
+irina: Er nimmt deinen Bauern.
+
+[irina-ke67427c8]
+irina: Unterm Strich hast du einen Bauern gewonnen.
+
+[irina-k8b85642e]
+irina: Du nimmst den Springer.
+
+[irina-keec74ead]
+irina: Er nimmt deinen Springer.
+
+[irina-k0f580bf9]
+irina: Unterm Strich hast du den Springer gewonnen.
+
+[irina-kca908dd9]
+irina: Du nimmst den Läufer.
+
+[irina-k3cc7d738]
+irina: Er nimmt deinen Läufer.
+
+[irina-kbe9d585c]
+irina: Unterm Strich hast du den Läufer gewonnen.
+
+[irina-k7cb658c2]
+irina: Du nimmst den Turm.
+
+[irina-k68e1ded1]
+irina: Er nimmt deinen Turm.
+
+[irina-k25ad14f5]
+irina: Unterm Strich hast du den Turm gewonnen.
+
+[irina-kf418a636]
+irina: Du nimmst die Dame.
+
+[irina-k7a97922c]
+irina: Er nimmt deine Dame.
+
+[irina-k51277421]
+irina: Unterm Strich hast du die Dame gewonnen.
+
+[irina-k03b4891b]
+irina: Unterm Strich hast du mehr gewonnen als verloren.
+
+[irina-kfbfdc241]
+irina: Das Matt ist abgewehrt.
+
+[irina-ka51f9a00]
+irina: So verlierst du nichts.
+
+[irina-kdf93b365]
+irina: So stehst du besser als nach dem Zug aus der Partie.
+
+[irina-k59b37281]
+irina: Schau bei jedem Zug zuerst nach Schach und Matt.
+
+[irina-k30dbca80]
+irina: Such erst nach ungedeckten und angegriffenen Figuren.
+
+[irina-k8b078759]
+irina: Rechne nach dem Zurückschlagen noch einen Zug weiter.
+
+[irina-kfada67d9]
+irina: Frag dich vor jedem Zug, was dein Gegner vorhat.
+
+[irina-kad96eb8e]
+irina: Ein Zug mit Drohung lässt deinem Gegner kaum Zeit.
+
+[irina-k417e0d61]
+irina: Zähl vor dem Tausch, wer am Ende mehr hat.
+
+[irina-kc1112960]
+irina: Droht nichts, verbessere die Figur, die am wenigsten tut.
+
+[irina-k124918c9]
+irina: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
+
+[irina-kefe3c8fb]
+irina: Prüfe Schachs, Schläge und Drohungen, bevor du ziehst.
 
 [irina-kabdf823e]
 zeigt: In der Übung: #.

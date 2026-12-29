@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("e6f572d689");
+mehrPasst("e8d8120f8e");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -1275,7 +1275,7 @@ TC.msg = T('own.unavailable');
 draw();
 return;
 }
-o.list = mistSort(list.map(x => ({ ...x, t: o.t })));
+o.list = mistSort(list.map(x => mistLine({ ...x, t: o.t })).filter(x => !mistState().nix[mistKey(x)]));
 renderTac();
 }
 const x = o.list[o.i];
@@ -1285,13 +1285,28 @@ renderTac();
 }
 if (!x) {
 TC.p = null;
-TC.state = o.list.length ? 'ownDone' : 'ownEmpty';
-TC.msg = o.list.length ? T('own.done') + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
+const fertig = o.list.length ? 'own.done' : o.raus ? 'own.gut' : '';
+TC.state = fertig ? 'ownDone' : 'ownEmpty';
+TC.msg = fertig ? T(fertig) + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
 draw();
 return;
 }
 o.i++;
+if (!(await mistBereit(x))) {
+if (serial !== TC.request || mode !== 'tactic' || TC.own !== o) return;
+o.list.splice(--o.i, 1);
+o.raus = true;
+if (o.plan) {
+const da = new Set(o.list.map(mistKey)),
+neu = mistDue().find(y => !da.has(mistKey(y)));
+if (neu) o.list.push(neu);
+}
+return tacNext();
+}
+if (serial !== TC.request || mode !== 'tactic' || TC.own !== o) return;
 TC.p = { id: null, fen: x.fen, moves: x.pre + ' ' + x.best, rating: '', own: x };
+const nx = o.list[o.i];
+if (nx && !nx.ok) setTimeout(() => TC.own === o && !nx.ok && mistLauf(nx), 1500);
 } else {
 const len = epRun ? 0 : TC.len;
 let mt = null;
@@ -1336,6 +1351,8 @@ TC.sol = TC.p.moves.split(' ');
 TC.step = 0;
 TC.pieceShown = false;
 TC.hintStage = 0;
+TC.tipp = 0;
+TC.weg = TC.probe = TC.line = null;
 TC.hinted = false;
 TC.help = false;
 TC.done = false;
@@ -1369,57 +1386,6 @@ h = new Chess(after),
 color = h.turn();
 return studyFind(g, p => p.color === color).length === studyFind(h, p => p.color === color).length;
 }
-function ownCompare(x, u) {
-const g = new Chess(x.fen);
-if (!mvUci(g, x.pre)) return '';
-const a = new Chess(g.fen()),
-b = new Chess(g.fen());
-const m = mvUci(a, u || x.best),
-old = x.mine && mvUci(b, x.mine);
-if (!m) return '';
-const move = de(m.san),
-line = t => '<br>' + esc(t);
-let out = old ? line(T('own.then', { opp: x.opp || '?', mine: de(old.san) })) : '';
-out += line(T('own.now', { m: move }));
-if (a.in_checkmate()) return out + ' ' + esc(T('tac.st.mate'));
-if (!old || old.san === m.san) return out;
-const mate = openMate(b);
-if (mate && !openMate(a)) return out + line(T('own.prevent', { m: de(mate.san) }));
-const replies = b.moves({ verbose: true });
-const reply = x.reply ? replies.find(r => r.from + r.to + (r.promotion || '') === x.reply) : null;
-const loose = r =>
-r.captured && 'nbrq'.includes(r.captured) && ownLoose(b.fen(), r.from + r.to + (r.promotion || ''));
-const hit = reply ? loose(reply) && reply : replies.find(loose);
-const target = hit && hit.to === m.from ? m.to : hit?.to;
-if (
-hit &&
-!old.captured &&
-!a
-.moves({ verbose: true })
-.some(
-r =>
-(r.to === hit.to || r.to === target) && r.captured && ownLoose(a.fen(), r.from + r.to + (r.promotion || '')),
-)
-)
-return out + line(T('own.avoids', { a: de(old.san), b: de(hit.san), s: hit.to }));
-if (reply) out += line(T('own.reply', { a: de(old.san), b: de(reply.san) }));
-if (a.in_check()) return out + line(T('tac.st.check'));
-if ('nb'.includes(m.piece) && m.from[1] === (m.color === 'w' ? '1' : '8') && m.to[1] !== m.from[1])
-return out + line(T('open.good.develop', { m: move }));
-const next = thinkTurn(a, m.color);
-const path = next
-?.moves({ verbose: true })
-.find(
-r =>
-'brq'.includes(r.piece) && r.to === m.from && b.get(r.to)?.color === m.color && b.get(r.from)?.type === r.piece,
-);
-if (path) return out + line(T('own.opens', { a: path.from, b: path.to }));
-const sq = ['e4', 'd4', 'e5', 'd5', 'c4', 'f4', 'c5', 'f5', ...STUDY_SQ].find(
-s => studyHits(a, m.to, s) && !studyHits(g, m.from, s) && !studyHits(b, old.to, s),
-);
-if (sq) return out + line(T('own.controls', { a: m.to, b: sq }));
-return out + line(T('help.theo', { a: de(old.san), b: move }));
-}
 function tacTeach() {
 const c = TC.p?.lp;
 return !c?.id ||
@@ -1434,7 +1400,7 @@ c.rule != null ||
 ? ''
 : `<span data-still data-auf>${esc(lpMeaning(c.id))}</span><br>`;
 }
-const tacAsk = () => tacTeach() + tacPrompt();
+const tacAsk = () => (tacFree() ? (TC.tipp ? esc(tippText(TC.tipp)) : tippStart()) : tacTeach() + tacPrompt());
 function tacPrompt() {
 const c = T(TC.g.turn() === 'w' ? 'own.white' : 'own.black');
 const card = TC.p?.lp;
@@ -1463,17 +1429,7 @@ const cue = { miss: 'think.q3', calc: 'think.q5', rule: 'think.q1', rush: 'think
 const question = T(cue || (method ? 'think.' + method : 'think.q4'));
 return goal + ' · ' + question;
 }
-if (TC.p?.own) {
-if (!coOnL()) return T('own.find', { c });
-const id = coach().id;
-return id === 'fridolin' && TC.g.in_check() ? T('lesson.fridolin.check') : thinkText(TC.g, id);
-}
-const k = thinkPick(TC.g);
-if (thinkState().off) return '';
-if (k === 6 || k === 7) return thinkQ(k, coOnL() ? coach().id : '');
-if (coOnL() && !TC.mt)
-return T(coach().id === 'fridolin' && TC.g.in_check() ? 'lesson.fridolin.check' : 'lesson.' + coach().id);
-return (TC.g.turn() === 'w' ? 'Weiß' : 'Schwarz') + ' am Zug – finde den besten Zug.';
+return tippStart();
 }
 function lpRuleOpen() {
 return TC.p?.lp?.rule != null && !TC.p.lp.pace;
@@ -1597,8 +1553,8 @@ tx = TC.msg || '';
 if (TC.state == 'off') tx = 'Taktik-Aufgaben gibt es in deiner Nextcloud.';
 if (p && (TC.state == 'solved' || TC.state == 'show' || TC.theme))
 lb = (p.themes_de || []).slice(0, 3).join(' · ') || 'Taktik';
-if (p?.own) lb = TC.done ? T('own.compare') : T('own.goal');
-if (TC.state == 'solved') lb = '✓ ' + lb;
+if (p?.own) lb = TC.weg?.on ? T('weg.why') : T('own.goal');
+if (TC.state == 'solved' && !(p?.own && TC.weg?.on)) lb = '✓ ' + lb;
 $('onum').textContent = '';
 $('olabel').innerHTML = p?.lp
 ? esc(T(TC.done ? 'audit.result.' + TC.lpOutcome : 'learn.unrated'))
@@ -1623,8 +1579,6 @@ coOnL() && tx
 : tx + (st ? st.h : '');
 if (st) {
 st.bind($('otext'));
-if (TC.own && coOnL() && TC.vi === TC.vh.length && TC.vh[1]?.c === TC.me)
-mentorRecap($('otext'), TC.startFen, TC.vh[1].u);
 }
 if (p?.lp) {
 const c = p.lp;
@@ -1662,7 +1616,7 @@ const active = TC.state === 'try',
 label =
 active && TC.hintStage === 2
 ? trRaw('Lösung')
-: active && TC.hintStage === 1
+: active && TC.hintStage === 1 && (!tacFree() || TC.tipp === 3)
 ? T(lpRuleOpen() ? 'lp.target' : 'lesson.piece')
 : trRaw('Tipp');
 const next =
@@ -1688,9 +1642,20 @@ chat.type = 'button';
 chat.id = 'tacChat';
 chat.onclick = tacticDialog;
 $('preprow').append(chat);
+for (const [id, go] of [
+['tacProbe', probeAuf],
+['tacZweifel', mistZweifel],
+]) {
+const b = document.createElement('button');
+b.type = 'button';
+b.id = id;
+b.onclick = go;
+$('preprow').append(b);
+}
 }
 boardTools($('preprow'), 'tactic');
-toolCaption('prepa', 'bulb', label);
+const warum = !active && !!TC.weg && (!TC.weg.on || !!TC.probe);
+toolCaption('prepa', 'bulb', TC.probe ? T('probe.end') : warum ? T('weg.why') : label);
 $('tacChat').onclick = p?.lp ? lessonNote : tacticDialog;
 if (p?.lp) toolCaption('tacChat', 'book', T('mx.notes'));
 else toolCaption('tacChat', 'message', T('mx.chat'), trRaw('Trainer fragen'));
@@ -1701,10 +1666,16 @@ active ? 'skip' : 'forward',
 next,
 active && !p?.lp ? next + ' · ' + trRaw('Überspringen') : next,
 );
+toolCaption('tacProbe', 'wechsel', T('probe.t'));
+toolCaption('tacZweifel', 'search', T('zwei.t'));
+$('tacProbe').classList.toggle('hide', active || !TC.weg || !!TC.probe || TC.weg.L.gs[1].game_over());
+$('tacZweifel').classList.toggle('hide', active || !p?.own);
+$('tacProbe').disabled = $('tacZweifel').disabled = !!TC.busy;
 $('tacChat').disabled = $('prepshare').disabled = !!TC.busy;
 if (!active) {
-$('prepa').classList.add('hide');
-krKnopf('prepb', tacNavNext() ? tacWeiter() : next, true);
+$('prepa').classList.toggle('hide', !warum);
+$('prepa').disabled = !warum || TC.busy;
+krKnopf('prepb', !TC.probe && wegOffen() ? trRaw('Weiter') : tacNavNext() ? tacWeiter() : next, true);
 $('prepb').classList.add('pri');
 }
 if (p?.lp?.privateCard) $('prepshare').classList.add('hide');
@@ -1794,6 +1765,7 @@ if (!controller.signal.aborted) input.focus();
 };
 }
 function tacTap(n) {
+if (TC.probe) return probeTap(n);
 if (TC.state != 'try' || TC.busy) return;
 if (strategyField()) return strategySquare(n);
 const r = extSel(n);
@@ -1855,6 +1827,7 @@ TC.busy = false;
 mvUci(TC.g, TC.sol[TC.step]);
 TC.step++;
 TC.hintStage = 0;
+TC.tipp = 0;
 TC.msg = 'Und jetzt?';
 draw();
 }, 500);
@@ -1880,14 +1853,15 @@ a = new Chess(fen),
 b = new Chess(fen);
 mvUci(a, r.u);
 mvUci(b, want);
-Promise.all([evalPos(a.fen(), 300), evalPos(b.fen(), 300)]).then(([ea, eb]) => {
+Promise.all([evalPos(a.fen(), 500), evalPos(b.fen(), 500)]).then(([ea, eb]) => {
 if (TC.request !== serial) return;
 TC.busy = false;
 if (mode != 'tactic' || !TC.p || !TC.p.own) return;
-if (ea && eb && ea.src != 'keine' && pov(eb, me) - pov(ea, me) < 0.08) {
+if (ea && eb && ea.src != 'keine' && pov(eb, me) - pov(ea, me) < WEG_GLEICH) {
 mvUci(TC.g, r.u);
 TC.step = TC.sol.length;
 TC.alt = true;
+TC.line = [r.u, ...(ea.pv || [])];
 tacDone(true);
 return;
 }
@@ -1902,6 +1876,7 @@ const m = TC.vh.filter(m => m.c === TC.me).at(-1);
 if (m) boardYes($('board'), m.u.slice(2, 4), TC.help || TC.hinted ? 'done' : 'star');
 }
 function tacMiss(r) {
+if (tacFree()) return tippMiss(r);
 const fen = TC.g.fen(),
 coached = coOnL();
 let hit = null,
@@ -2057,9 +2032,9 @@ themes: String(TC.p?.themes || '')
 stErr(e);
 }
 if (TC.p?.own) {
-const u = TC.vh.at(-1)?.u;
-const comparison = ownCompare(TC.p.own, u);
-TC.msg = ok ? T(TC.alt ? 'own.alt' : 'own.ok') + comparison : comparison.replace(/^<br>/, '');
+wegNeu(!ok);
+const kern = TC.weg?.steps.findLast(s => s.k != null)?.x;
+TC.msg = ok ? [T(TC.alt ? 'own.alt' : 'own.ok'), ...(kern || [])].map(esc).join(' ') : '';
 if (ok)
 try {
 wmPuzzle(true, TC.own && TC.own.t);
@@ -2094,6 +2069,7 @@ ls.set('ot-tdh', JSON.stringify(h.slice(-30)));
 } catch (e) {
 stErr(e);
 }
+wegNeu(!ok, from);
 TC.msg = ok
 ? TC.hinted
 ? T(TC.pieceShown ? 'grade.piece' : 'grade.clue')
@@ -2141,6 +2117,7 @@ if (TDL.due) trainingResult();
 function tacA() {
 if (TC.own && ['off', 'ownError', 'ownEmpty', 'ownDone'].includes(TC.state) && hjMis('own')?.k === 'hoe1')
 return studyStart('hoe1');
+if (TC.done && tacFree() && TC.weg && !TC.busy) return TC.probe ? probeZu() : wegGeh(0);
 if (TC.state !== 'try' || TC.busy) return;
 const want = TC.sol[TC.step];
 if (!want) return;
@@ -2148,6 +2125,12 @@ if (TC.p?.lp?.strategy && TC.hintStage !== 2) return strategyHint();
 if (!TC.hinted && !TC.p?.lp?.travel) thinkOn();
 TC.reply = null;
 TC.hinted = true;
+if (tacFree() && (TC.tipp || 0) < 4) {
+TC.msg = tippWeiter();
+if (TC.tipp === 4) TC.pieceShown = true;
+draw();
+return;
+}
 if (!TC.hintStage) {
 const plain = x => {
 const d = document.createElement('div');
@@ -2204,7 +2187,7 @@ if (TC.p?.lp?.capture === 'trade') mvUci(TC.g, TC.p.lp.reply);
 TC.step = TC.sol.length;
 tacDone(false, s0).then(() => {
 draw();
-tacPlay(s0);
+if (!TC.weg?.on) tacPlay(s0);
 });
 }
 function tacEnd() {
@@ -2252,6 +2235,8 @@ const h = TC.vh;
 if (!h || !TC.p) return;
 i = Math.max(0, Math.min(h.length, i));
 TC.vi = i;
+TC.probe = null;
+wegBlatt(i);
 if (i < h.length) {
 const g = new Chess(TC.p.fen);
 for (let k = 0; k < i; k++) mvUci(g, h[k].u);
@@ -2324,6 +2309,7 @@ return ['endgame', 'opening'].includes(k) && t.some(x => x.startsWith('mateIn'))
 function tacStep() {
 const h = TC.vh;
 if (mode != 'tactic' || !TC.p || !h || !h.length || !(TC.state == 'solved' || TC.state == 'show')) return null;
+if (TC.probe) return { x: TC.msg, h: '', bind() {} };
 const i = TC.vi,
 N = h.length,
 f = TC.p.fen.split(' '),
@@ -2335,7 +2321,8 @@ const n = n0 + Math.floor((k + (bl ? 1 : 0)) / 2);
 return h[k].c == 'w' ? n + '.' : n + '…';
 };
 let x;
-if (i == 0) x = T('tac.st.start', { c: col(bl ? 'b' : 'w') });
+if (TC.weg?.on) x = wegStep();
+else if (i == 0) x = T('tac.st.start', { c: col(bl ? 'b' : 'w') });
 else {
 const m = h[i - 1],
 sm = `<strong>${esc(num(i - 1) + ' ' + de(m.san))}</strong>`;
@@ -2418,6 +2405,7 @@ e.preventDefault();
 });
 function tacB() {
 if (TC.busy) return;
+if (TC.done && !TC.probe && wegOffen()) return wegGeh(TC.weg.i + 1);
 if (TC.p?.lp) {
 tacStop();
 const c = TC.p.lp;
@@ -2532,18 +2520,6 @@ if (hit) return hit.text;
 const look = mentorLook(fen, u, id);
 return look ? look.question : T('learn.wrong');
 }
-function mentorRecap(el, fen, u) {
-const look = mentorLook(fen, u, coach().id);
-if (!look) return;
-const d = document.createElement('details'),
-q = document.createElement('summary'),
-a = document.createElement('p');
-d.className = 'openingMore mentorRecap';
-q.textContent = look.question;
-a.textContent = look.answer;
-d.append(q, a);
-el.append(d);
-}
 function mentorPractice(el, fen, onHelp, turn = null) {
 const id = coach().id,
 key = id + '|' + fen + '|' + LANG + '|' + !!onHelp;
@@ -2571,6 +2547,700 @@ b.disabled = true;
 answer.textContent = r.squares.length ? r.squares.join(' · ') : T('scan.none');
 };
 el.append(q, b, answer);
+}
+const WEG_ZUG = /^([a-h][1-8]){2}[qrbn]?$/,
+WEG_MAX = 12;
+const uciOf = m => m.from + m.to + (m.promotion || '');
+const tacFree = () => !!TC.p && !TC.p.lp;
+const wegBal = (g, me) =>
+studyFind(g, p => p.type !== 'k').reduce(
+(n, s) => n + THINK_VAL[g.get(s).type] * (g.get(s).color === me ? 1 : -1),
+0,
+);
+const wegTake = g =>
+Math.max(
+0,
+...[...new Set(g.moves({ verbose: true }).flatMap(m => (m.captured ? [m.to] : [])))].map(s => openSee(g, s)),
+);
+function wegDroht(g, c) {
+const t = thinkTurn(g, c === 'w' ? 'b' : 'w');
+if (!t) return { mate: null, sq: [] };
+const sq = [
+...new Set(t.moves({ verbose: true }).flatMap(m => (m.captured && !'pk'.includes(m.captured) ? [m.to] : []))),
+];
+return { mate: openMate(t), sq: sq.filter(s => openSee(t, s) >= 2) };
+}
+function wegLauf(fen, line, ganz) {
+const g = new Chess(fen),
+me = g.turn(),
+base = wegBal(g, me),
+ms = [],
+gs = [new Chess(fen)],
+wert = [];
+for (const u of line.slice(0, WEG_MAX)) {
+const m = WEG_ZUG.test(u) && mvUci(g, u);
+if (!m) break;
+ms.push(m);
+gs.push(new Chess(g.fen()));
+if (g.in_checkmate()) return { me, ms, gs, n: ms.length, mate: m.color === me, net: 0 };
+wert.push(m.color === me ? wegBal(g, me) - base - wegTake(g) : null);
+}
+const mein = wert.flatMap((v, i) => (v == null ? [] : [i]));
+if (!mein.length) return { me, ms, gs, n: 0, mate: false, net: 0 };
+const ziel = wert[mein.at(-1)];
+let ende;
+if (ganz) ende = mein.at(-1);
+else if (ziel >= 1) ende = mein.find((i, k) => mein.slice(k).every(j => wert[j] >= Math.max(1, 0.7 * ziel)));
+else ende = ms[0].captured ? (mein.find(i => !wegTake(gs[i + 1])) ?? mein[0]) : 0;
+while (ms[ende + 1]?.captured && ms[ende + 1].to === ms[ende].to && ms[ende + 2]) ende += 2;
+return { me, ms, gs, n: ende + 1, mate: false, net: wert[ende] };
+}
+function wegZiel(fen, line, art) {
+const L = wegLauf(fen, line),
+g = L.gs[0],
+a = L.gs[1],
+m = L.ms[0];
+if (!m) return 'think';
+if (L.mate || art === 'mate') return 'mate';
+if (m.piece === 'p' && L.ms.some((x, i) => i % 2 === 0 && x.promotion)) return 'promote';
+if (L.net >= 1) return 'win';
+if (!g.in_check()) {
+const vor = wegDroht(g, L.me),
+nach = wegTake(a);
+if (vor.mate && !openMate(a)) return 'defend';
+if (vor.sq.length && nach < 2 && !openMate(a)) return 'defend';
+}
+if (m.captured) return wegTake(a) ? 'trade' : 'win';
+const jetzt = wegDroht(a, a.turn()),
+alt = wegDroht(g, a.turn());
+if (a.in_check() || (jetzt.mate && !alt.mate) || jetzt.sq.some(s => !alt.sq.includes(s))) return 'tempo';
+return 'nbrq'.includes(m.piece) ? 'improve' : 'think';
+}
+function wegLinie() {
+const x = TC.p?.own,
+want = TC.sol[TC.step];
+if (!x) return TC.sol.slice(TC.step);
+return x.line?.[0] === want ? x.line : [want];
+}
+const tippZiel = () => wegZiel(TC.g.fen(), wegLinie(), TC.p?.own?.t);
+const goalAsk = z => {
+const id = coOnL() ? coach().id : 'theo';
+return T('goal.' + z + (id === 'theo' ? '' : '.' + id));
+};
+function tippStart() {
+const c = T(TC.g.turn() === 'w' ? 'own.white' : 'own.black');
+return `<span data-still>${esc(T(TC.g.in_check() ? 'tipp.startx' : 'tipp.start', { c }))}</span>`;
+}
+function tippText(n) {
+const want = TC.sol?.[TC.step],
+a = new Chess(TC.g.fen()),
+m = want && mvUci(a, want);
+if (!m) return T('goal.think');
+const z = tippZiel();
+if (n === 1) return goalAsk(z);
+if (n === 2) {
+if (z === 'mate') return (a.in_checkmate() && tacNudge(TC.g, want)) || T('acht.mate');
+if (z === 'think') return thinkQ(4, coOnL() ? coach().id : '');
+if (z === 'defend') return wegDroht(TC.g, m.color).mate ? thinkQ(7, coOnL() ? coach().id : '') : T('acht.defend');
+if (z === 'win' && m.captured && m.captured !== 'p' && !thinkDefended(TC.g, m.to)) return T('acht.frei');
+return T('acht.' + z);
+}
+if (n === 3) {
+if (m.promotion) return T('tipp.pawn', { file: m.from[0] });
+if (a.in_check() && !a.in_checkmate()) return T('tipp.check');
+if (m.captured && !a.in_checkmate()) return T('tipp.take');
+return T('tipp.file', { file: m.to[0] });
+}
+if (n === 4) return coOnL() ? T('lesson.square', { sq: m.from }) : 'Tipp: Diese Figur zieht.';
+return T('tipp.loes');
+}
+function tippWeiter() {
+TC.tipp = Math.min(5, (TC.tipp || 0) + 1);
+TC.hintStage = TC.tipp >= 4 ? 2 : 1;
+if (TC.tipp >= 4) hintSq = TC.sol[TC.step].slice(0, 2);
+return esc(tippText(TC.tipp));
+}
+function tippGrund(r) {
+const fen = TC.g.fen();
+let hit = null,
+weg = false;
+try {
+hit = replyExplain(fen, r.u);
+weg = !hit && !!lpRuleLoss(TC.g, r.u);
+} catch (e) {
+stErr(e);
+}
+TC.reply = hit && { fen, line: hit.line };
+const m = de(r.mv.san);
+if (hit) return hit.text;
+if (weg) return T('tipp.att', { t: r.u.slice(2, 4) });
+return T(TC.p?.own?.mine === r.u ? 'tipp.game' : 'tipp.no', { m });
+}
+function tippMiss(r) {
+TC.help = true;
+const grund = tippGrund(r);
+TC.msg = esc(grund) + '<br>' + tippWeiter();
+draw();
+boardNo($('board'), r.u.slice(2, 4));
+if (TC.reply) return cofCancel();
+coFly('nachdenklich', r.u.slice(2, 4), {
+text: L2(`${de(r.mv.san)} ist es nicht – nochmal?`, `${r.mv.san} isn't it – again?`),
+});
+}
+function wegSatz(L, i, z) {
+const m = L.ms[i],
+vor = L.gs[i],
+nach = L.gs[i + 1],
+prev = L.ms[i - 1],
+s = { m: de(m.san) },
+mein = m.color === L.me,
+zurueck = m.captured && prev?.captured && prev.to === m.to,
+out = [],
+sag = (k, v) => out.push(T('weg.' + k, v || s));
+if (nach.in_checkmate()) return [T('weg.mate', s)];
+if (!mein) {
+if (zurueck) {
+sag('er.back');
+if (i + 1 < L.n && !z.tausch && wegBal(nach, L.me) === wegBal(L.gs[0], L.me)) {
+z.tausch = true;
+sag('er.tausch');
+}
+} else if (m.captured) sag('er.x.' + m.captured);
+else if (vor.moves().length === 1) sag('er.only');
+else if (vor.in_check()) sag('er.check');
+else sag(nach.in_check() ? 'er.gibt' : 'er.ok');
+return out;
+}
+const liste = sq => sq.map(q => pieceAt(nach, q)).join(', '),
+ziele = studyFind(
+nach,
+(p, q) =>
+p.color !== m.color &&
+!'pk'.includes(p.type) &&
+studyHits(nach, m.to, q) &&
+(THINK_VAL[p.type] > THINK_VAL[m.promotion || m.piece] || !thinkDefended(nach, q)),
+),
+droht = vor.in_check() ? { mate: null, sq: [] } : wegDroht(vor, m.color),
+danach = nach.moves({ verbose: true });
+if (m.promotion) sag('promo');
+else if (m.captured) {
+sag(zurueck ? 'back' : 'x.' + m.captured);
+if (droht.sq.includes(m.from) && danach.some(x => x.to === m.to)) sag('was');
+const dann = L.ms.slice(i + 1, L.n).find(x => {
+const weg = x.color === m.color && 'qrb'.includes(x.piece) && x.from !== m.to ? studyBetween(x.from, x.to) : [];
+return weg.includes(m.from) && weg.every(q => !nach.get(q));
+});
+if (dann) sag('frei.' + dann.piece, { s: dann.to });
+else if (nach.in_check()) sag('dazu');
+} else if (nach.in_check()) {
+sag('check');
+if (ziele.length) sag('beide', { l: liste(ziele) });
+} else if (droht.mate && !openMate(nach)) sag('stop');
+else if (droht.sq.includes(m.from) && !openSee(nach, m.to)) sag('safe');
+else if (wegDroht(nach, nach.turn()).mate) sag('droht');
+else if (ziele.length) sag('att', { ...s, l: liste(ziele) });
+else {
+sag('ok');
+const frei = droht.sq.filter(q => q !== m.from && !openSee(nach, q));
+if (frei.length) sag('deckt', { l: liste(frei) });
+else if ('nb'.includes(m.piece) && m.from[1] === (m.color === 'w' ? '1' : '8') && m.to[1] !== m.from[1])
+out.splice(0, 1, T('open.good.develop', s));
+}
+return out;
+}
+function wegBilanz(L) {
+if (L.mate || L.net < 1) return '';
+const n = { p: 0, n: 0, b: 0, r: 0, q: 0 };
+for (const m of L.ms.slice(0, L.n)) {
+if (m.captured) n[m.captured] += m.color === L.me ? 1 : -1;
+if (m.promotion) return T('weg.end.mat');
+}
+while (n.n * n.b < 0) {
+n.n -= Math.sign(n.n);
+n.b -= Math.sign(n.b);
+}
+const da = Object.keys(n).filter(k => n[k]);
+return T('weg.end.' + (da.length === 1 && n[da[0]] === 1 ? da[0] : 'mat'));
+}
+function wegBauen(fen, line, x, alt) {
+const L = wegLauf(fen, line, !x && !!line.ganz);
+if (!L.n) return null;
+const us = L.ms.map(uciOf),
+steps = [],
+z = {},
+ziel = wegZiel(fen, line, x?.t);
+if (x?.mine && x.mine !== us[0]) {
+const g = new Chess(fen),
+m = mvUci(g, x.mine);
+if (m) {
+const text = [
+/^\W*$/.test(x.opp || '') && !/\p{L}/u.test(x.opp || '')
+? T('audit.game', { move: de(m.san) })
+: T('weg.mine', { opp: x.opp, m: de(m.san) }),
+],
+hit = replyExplain(fen, x.mine),
+r = WEG_ZUG.test(x.reply || '') && mvUci(new Chess(g.fen()), x.reply);
+let dazu = [];
+if (x.t === 'mate') text.push(T('weg.miss'));
+else if (hit) {
+text.push(hit.text);
+dazu = [hit.line[1]];
+} else if (r) {
+text.push(T('weg.reply', { r: de(r.san) }));
+dazu = [x.reply];
+}
+steps.push({ fen, us: [x.mine, ...dazu], x: text, art: 'problem' });
+}
+}
+const erst = L.ms[0],
+schlag = L.gs[1].moves({ verbose: true }).filter(m => m.to === erst.to && m.captured),
+direkt = L.ms[1]?.captured && L.ms[1].to === erst.to;
+for (let i = 0; i < L.n; i++) steps.push({ fen, us: us.slice(0, i + 1), x: wegSatz(L, i, z), k: i });
+const matt = L.mate && mateExplanation(L.gs.at(-1).fen());
+if (matt) steps.push({ fen, us: us.slice(0, L.n), x: [matt], art: 'matt' });
+const ende = steps.at(-1),
+bilanz = wegBilanz(L),
+rettet = !bilanz && !L.mate && x && steps[0].art === 'problem' && x.t !== 'mate',
+schluss = rettet
+? T(
+x.t === 'mated' && !openMate(L.gs[1])
+? 'weg.end.stop'
+: L.net >= 0 && replyExplain(fen, x.mine)
+? 'weg.end.save'
+: 'weg.end.better',
+)
+: bilanz;
+if (schluss && !(schluss === T('weg.end.stop') && L.n === 1)) ende.x.push(schluss);
+if (erst.captured && direkt && L.n > 1) steps.push({ fen, us: us.slice(0, 1), x: [T('weg.sonst')], art: 'sonst' });
+else if (schlag.length && !direkt && !L.mate && alt?.length) {
+const A = wegLauf(fen, [us[0], ...alt]);
+if (A.n >= 3 || A.mate) {
+const y = {};
+for (let i = 1; i < A.n; i++) {
+const t = wegSatz(A, i, y);
+if (i === 1) t.unshift(T(erst.captured ? 'weg.wenn' : 'weg.wenn2'));
+steps.push({ fen, us: A.ms.slice(0, i + 1).map(uciOf), x: t, art: 'wenn' });
+}
+const b = wegBilanz(A);
+if (b) steps.at(-1).x.push(b);
+}
+}
+const tief = L.n >= 5 && L.ms.some((m, i) => i % 2 && L.ms[i - 1].to === m.to && m.captured);
+const verschenkt = x?.mine && x.t !== 'mate' && ['improve', 'think'].includes(ziel) && !!replyExplain(fen, x.mine),
+merk = tief ? 'tief' : verschenkt ? 'defend' : ziel;
+steps.push({ fen, us: us.slice(0, L.n), x: [T('merk.t'), T('merk.' + merk)], art: 'merk' });
+return { steps, i: 0, line: us.slice(0, L.n), L, ziel, merk };
+}
+const wegText = s => s.x.map(esc).join(' ');
+async function wegAlt(fen, u, line) {
+const g = new Chess(fen),
+m = mvUci(g, u);
+if (!m || g.game_over()) return null;
+const s = g
+.moves({ verbose: true })
+.filter(x => x.to === m.to && x.captured)
+.sort((a, b) => THINK_VAL[a.piece] - THINK_VAL[b.piece])[0];
+if (!s || line[1] === uciOf(s)) return null;
+mvUci(g, uciOf(s));
+const e = await evalPos(g.fen(), 500);
+return e?.src === 'Stockfish' && e.pv?.length ? [uciOf(s), ...e.pv] : null;
+}
+function wegNeu(an, from) {
+TC.weg = null;
+if (!tacFree() || !TC.startFen) return;
+const x = TC.p.own,
+u = TC.vh[1]?.u;
+if (!u) return;
+let line = TC.vh.slice(1).map(m => m.u);
+if (x) line = TC.line?.[0] === u ? TC.line : x.line?.[0] === u ? x.line : line;
+else line.ganz = true;
+const bau = alt => {
+try {
+return wegBauen(TC.startFen, line, x, alt);
+} catch (e) {
+stErr(e);
+return null;
+}
+};
+TC.weg = bau();
+if (!TC.weg) return;
+const weg = TC.weg,
+k = Math.max(0, (from ?? 1) - 1);
+if (an)
+wegGeh(
+x
+? 0
+: Math.max(
+0,
+weg.steps.findIndex(s => s.k === k),
+),
+);
+if (x)
+wegAlt(TC.startFen, u, line)
+.then(alt => {
+if (!alt || TC.weg !== weg) return;
+const neu = bau(alt);
+if (!neu) return;
+if (weg.on && weg.i === weg.steps.length - 1) return;
+weg.steps = neu.steps;
+draw();
+})
+.catch(stErr);
+}
+function wegGeh(i) {
+const w = TC.weg,
+s = w.steps[i];
+for (const u of w.line.slice(TC.vh.length - 1)) {
+const m = mvUci(TC.g, u);
+if (m) TC.vh.push({ u, san: m.san, c: m.color });
+}
+w.i = i;
+w.on = true;
+tacStop();
+const g = new Chess(TC.p.fen);
+mvUci(g, TC.sol[0]);
+for (const u of s.us) mvUci(g, u);
+TC.vg = g;
+TC.vi = s.k != null ? s.k + 2 : s.art === 'problem' ? 1 : s.art === 'merk' ? TC.vh.length : 2;
+TC.arrow = null;
+boardClear();
+draw();
+}
+const wegOffen = () => !!TC.weg?.on && TC.weg.i < TC.weg.steps.length - 1;
+function wegBlatt(i) {
+const w = TC.weg;
+if (!w?.on) return;
+const j = w.steps.findIndex(s => s.k === i - 2);
+w.i = j < 0 ? 0 : j;
+w.start = i < 2;
+}
+function wegStep() {
+const w = TC.weg,
+s = w.steps[w.i];
+if (w.start && TC.vi < 2) return T('tac.st.start', { c: T(TC.me === 'w' ? 'own.white' : 'own.black') });
+return wegText(s);
+}
+function probeAuf() {
+const g = new Chess(TC.startFen);
+mvUci(g, TC.vh[1].u);
+tacStop();
+TC.probe = { g, busy: false, us: [TC.vh[1].u] };
+TC.vg = g;
+TC.arrow = null;
+TC.msg = esc(T('probe.start'));
+boardClear();
+draw();
+}
+function probeZu() {
+TC.probe = null;
+TC.vg = null;
+boardClear();
+if (TC.weg) wegGeh(TC.weg.steps.findLastIndex(s => s.art === 'merk'));
+else draw();
+}
+async function probeTap(n) {
+const p = TC.probe;
+if (p.busy) return;
+const r = extSel(n, p.g);
+if (!r) return;
+mvUci(p.g, r.u);
+p.us.push(r.u);
+p.busy = true;
+TC.msg = esc(T('own.check'));
+boardClear();
+draw();
+const e = p.g.game_over() ? null : await evalPos(p.g.fen(), 800);
+if (TC.probe !== p || mode !== 'tactic') return;
+p.busy = false;
+const m = e?.best && mvUci(p.g, e.best);
+if (m) {
+p.us.push(uciOf(m));
+const L = wegLauf(TC.startFen, p.us, true);
+TC.msg = esc(
+[T('probe.re', { m: de(m.san) }), p.g.in_checkmate() ? T('tac.st.mate') : wegBilanz(L)].filter(Boolean).join(' '),
+);
+} else TC.msg = esc(T(p.g.game_over() ? 'own.now' : 'zwei.nein', { m: de(r.mv.san) }));
+draw();
+}
+const WEG_GLEICH = 0.08;
+async function mistPruefen(x, ms = 700, tief = 16) {
+const g = new Chess(x.fen);
+if (!mvUci(g, x.pre)) return false;
+const fen = g.fen(),
+me = g.turn(),
+nach = u => {
+const h = new Chess(fen);
+return u && mvUci(h, u) ? h.fen() : null;
+},
+a = await evalPos(fen, ms, tief);
+if (a?.src !== 'Stockfish' || !a.best) return null;
+const fb = nach(x.best),
+b = fb && (a.best === x.best ? a : await evalPos(fb, ms, tief)),
+fm = nach(x.mine),
+m = fm && (await evalPos(fm, ms, tief));
+if (m && pov(a, me) - pov(m, me) < 0.1 && !(isMateFor(a, me) && !isMateFor(m, me) && m.mate !== 0)) return false;
+if (!b || pov(a, me) - pov(b, me) >= WEG_GLEICH || (isMateFor(a, me) && !isMateFor(b, me) && b.mate !== 0)) {
+x.best = a.best;
+x.line = a.pv.slice(0, WEG_MAX);
+x.neu = 1;
+} else if (!x.line || x.line[0] !== x.best) x.line = (b === a ? a.pv : [x.best, ...(b.pv || [])]).slice(0, WEG_MAX);
+x.ok = 1;
+return true;
+}
+function mistMelden(x, gut) {
+if (!x.game) return;
+api('/api/mistakes/check', {
+method: 'POST',
+body: JSON.stringify({ game: x.game, ply: x.ply, best: x.best, line: (x.line || []).join(' '), keep: !!gut }),
+}).catch(stErr);
+}
+const MIST_LAUF = new WeakMap();
+function mistLauf(x) {
+if (!MIST_LAUF.has(x)) MIST_LAUF.set(x, mistPruefen(x));
+return MIST_LAUF.get(x);
+}
+async function mistBereit(x) {
+if (x.ok) return true;
+let gut = null;
+try {
+gut = await mistLauf(x);
+} catch (e) {
+stErr(e);
+}
+if (gut != null) mistMelden(x, gut);
+if (gut === false) mistWeg(x);
+return gut !== false;
+}
+async function mistZweifel() {
+const x = TC.p?.own,
+serial = TC.request;
+if (!x || TC.busy) return;
+TC.busy = true;
+TC.probe = null;
+if (TC.weg) TC.weg.on = false;
+tacView(TC.vh.length);
+TC.msg = esc(T('zwei.run'));
+draw();
+const y = { ...x, neu: 0, line: null };
+let gut = null;
+try {
+gut = await mistPruefen(y, 6000, 30);
+} catch (e) {
+stErr(e);
+}
+if (TC.request !== serial || mode !== 'tactic') return;
+TC.busy = false;
+const san = u => {
+const g = new Chess(TC.startFen);
+return de(mvUci(g, u)?.san || u);
+};
+if (gut == null) TC.msg = esc(T('zwei.nein'));
+else {
+mistMelden(y, gut);
+if (!gut) {
+mistWeg(x);
+TC.weg = null;
+TC.msg = esc(T('zwei.weg'));
+} else {
+TC.msg = esc(T(y.neu ? 'zwei.neu' : 'zwei.ok', { m: san(y.best) }));
+if (y.neu) {
+Object.assign(x, { best: y.best, line: y.line, ok: 1 });
+TC.sol = [x.pre, x.best];
+TC.line = null;
+TC.g = new Chess(TC.p.fen);
+TC.sol.forEach(u => mvUci(TC.g, u));
+TC.step = 2;
+tacVInit(1);
+wegNeu(false);
+}
+}
+}
+draw();
+}
+function zWegBau(k, alt) {
+const a = GV.an[k],
+nach = GV.an[k + 1],
+fen = GV.fens[k],
+me = fen.split(' ')[1];
+try {
+return wegBauen(
+fen,
+a.pv?.[0] === a.best ? a.pv : [a.best],
+{
+mine: GV.uci[k],
+reply: nach?.best,
+opp: GV.headers[me === 'w' ? 'Black' : 'White'],
+t: zArt(k),
+},
+alt,
+);
+} catch (e) {
+stErr(e);
+return null;
+}
+}
+const zArt = k =>
+kind(k) === 'mmate'
+? 'mate'
+: GV.an[k + 1] && isMateFor(GV.an[k + 1], GV.fens[k].split(' ')[1] === 'w' ? 'b' : 'w')
+? 'mated'
+: 'other';
+function zWegAuf(k) {
+const weg = zWegBau(k);
+if (!weg) return;
+Z.weg = weg;
+Z.sel = null;
+renderZen();
+wegAlt(GV.fens[k], GV.an[k].best, weg.L.ms.map(uciOf))
+.then(alt => {
+const neu = alt && Z.weg === weg && weg.i < weg.steps.length - 1 && zWegBau(k, alt);
+if (neu) weg.steps = neu.steps;
+})
+.catch(stErr);
+}
+function zWegGeh(d) {
+const i = Z.weg.i + d;
+if (i < 0 || i >= Z.weg.steps.length) {
+Z.weg = null;
+return false;
+}
+Z.weg.i = i;
+renderZen();
+return true;
+}
+function zWegZeig() {
+const w = Z.weg,
+s = w.steps[w.i],
+g = new Chess(s.fen);
+let m = null;
+for (const u of s.us) m = mvUci(g, u);
+setTimeout(zVoice, 0);
+renderAnalysisBoard({
+fen: g.fen(),
+flip: Z.flip,
+last: s.us.at(-1),
+sel: null,
+marks: {},
+badges: {},
+onTap() {},
+});
+$('zov').innerHTML = '';
+$('zeval').style.visibility = 'hidden';
+$('zen').classList.add('reviewSummary');
+$('zicon').innerHTML = icon('bulb');
+$('zicon').style.background = 'transparent';
+$('znum').textContent = '';
+$('zlabel').textContent = T('weg.why');
+$('zev').textContent = $('zsrc').textContent = '';
+$('ztext').className = 'ztext';
+$('ztext').innerHTML = `<p class="zk">${lehrSie(wegText(s), coach().id)}</p>`;
+for (const id of ['zshow', 'zbetter']) $(id).classList.add('hide');
+$('zgo').disabled = false;
+$('zgo').classList.add('pri');
+$('zgo').textContent = trRaw('Weiter');
+zTools('bulb', 'forward');
+$('zprev').disabled = $('zfirst').disabled = false;
+$('znext').disabled = $('zlast').disabled = w.i === w.steps.length - 1;
+$('zvlbl').textContent = m ? sanNum(s.us.length > 1 ? wegVor(s) : s.fen, [m.san]) : '';
+}
+function wegVor(s) {
+const g = new Chess(s.fen);
+for (const u of s.us.slice(0, -1)) mvUci(g, u);
+return g.fen();
+}
+function zSchluss() {
+if (Z.mode === 'puzzle') zSetMode('analysis');
+P.busy = false;
+loadPRes();
+if (!P.res.ende) {
+const fehler = puzzleList().filter(k => !isBook(k)),
+preis = k => (kind(k) === 'mmate' ? 2 : pov(GV.an[k], GV.my) - pov(GV.an[k + 1], GV.my)),
+k = fehler.sort((a, b) => preis(b) - preis(a))[0];
+P.res.ende = (k !== undefined && zWegBau(k)?.merk) || 'think';
+savePRes();
+}
+goPos(GV.san.length, 'ende');
+}
+function zOffeneFehler() {
+const M = mistState();
+return puzzleList()
+.filter(k => k > 0 && !isBook(k) && !P.res[k])
+.map(k => ({
+fen: GV.fens[k - 1],
+pre: GV.uci[k - 1],
+best: GV.an[k].best,
+line: GV.an[k].pv.slice(0, WEG_MAX),
+mine: GV.uci[k],
+reply: GV.an[k + 1]?.best || '',
+t: zArt(k),
+loss: Math.round((pov(GV.an[k], GV.my) - pov(GV.an[k + 1], GV.my)) * 50),
+ply: k,
+opp: GV.headers[GV.my === 'w' ? 'Black' : 'White'] || '?',
+day: hjToday(),
+...(GV.srvId ? { game: GV.srvId } : {}),
+}))
+.filter(x => !M.ok[mistKey(x)] && !M.tr[mistKey(x)] && !M.nix[mistKey(x)]);
+}
+function zZiel() {
+const von = GV.from,
+art = von?.art;
+if (art === 'story') return { t: T('today.tostory'), go: von.go };
+if (art === 'plan') return { t: T('today.back'), go: von.go };
+const zurueck = () => {
+GV.from = von;
+setView('game');
+zSetMode('analysis');
+Z.open = true;
+goPos(GV.san.length, 'ende');
+},
+auf = go => {
+trainingLaunch({ go });
+TR.game = zurueck;
+trainingBar(view);
+},
+list = zOffeneFehler();
+if (list.length)
+return {
+t: T('ende.fehler'),
+go: () =>
+auf(() => {
+TC.inject = TC.mt = TC.p = null;
+TC.state = 'idle';
+TC.own = { t: list[0].t, list, i: 0 };
+ls.set('ot-lsub', 'taktik');
+setView('taktik');
+}),
+};
+const i = grOpen()[0],
+s = i !== undefined && grSteps(i).find(y => !y.done);
+return {
+t: T('ende.ueben'),
+go: () => (s ? grStart(i, s.x, zurueck) : auf(trainingOptions().find(o => o[0] === 'taktik')[4])),
+};
+}
+function zEndCard() {
+const gut = keyMoves().filter(k => kind(k) === 'great').length,
+schlecht = keyMoves().filter(k => ['mmate', 'blun', 'mist'].includes(kind(k))).length;
+$('zicon').innerHTML = icon('check');
+$('zicon').style.background = 'transparent';
+$('znum').textContent = $('zev').textContent = $('zsrc').textContent = '';
+$('zlabel').textContent = T(Z.summary === 'schon' ? 'ende.schon' : 'ende.t');
+$('ztext').className = 'ztext';
+const satz = [gut && T('ende.gut', { n: gut }), schlecht && T('ende.arbeit', { n: schlecht })].filter(Boolean),
+merk = T('merk.t') + ' ' + T('merk.' + P.res.ende);
+$('ztext').innerHTML = [satz.join(' '), merk]
+.filter(Boolean)
+.map(t => `<p class="zk">${lehrSie(esc(t), coach().id)}</p>`)
+.join('');
+$('zgo').textContent = zZiel().t;
+$('zgo').disabled = false;
+$('zgo').classList.add('pri');
+$('zshow').textContent = T('ende.nochmal');
+$('zbetter').textContent = trRaw('Neue Partie');
+for (const id of ['zshow', 'zbetter']) {
+$(id).classList.remove('hide', 'pri');
+$(id).disabled = false;
+}
 }
 let MTool = { panel: '' };
 const mtDrafts = new Map();

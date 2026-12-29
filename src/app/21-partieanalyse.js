@@ -312,7 +312,7 @@ function zSetMode(m) {
   Z.summary = false;
   Z.busy = false;
   Z.check = null;
-  ZV = null;
+  ZV = Z.weg = null;
   $('zshow').classList.remove('hide', 'pri');
   $('zgo').classList.add('pri');
   $('zgo').disabled = false;
@@ -338,6 +338,13 @@ function openZen(passive) {
   Z.prev = null;
   const keys = keyMoves(),
     target = zReviewTarget();
+  // Schon besprochen: nicht wieder von vorn, sondern mit dem Merksatz.
+  if (P.res.ende && keys.length) {
+    Z.open = true;
+    goPos(GV.san.length, 'schon');
+    Z.open = view == 'game';
+    return;
+  }
   if (passive || !keys.length) {
     Z.open = true;
     goPos(target ?? 0, true);
@@ -356,7 +363,7 @@ function closeZen() {
   gRender();
 }
 function goMove(k) {
-  ZV = null;
+  ZV = Z.weg = null;
   Z.summary = false;
   Z.check = null;
   Z.busy = false;
@@ -395,7 +402,7 @@ function zNavLbl() {
   $('zvlbl').textContent = t;
 }
 function goPos(i, summary = false) {
-  ZV = null;
+  ZV = Z.weg = null;
   Z.summary = summary;
   Z.check = null;
   Z.busy = false;
@@ -601,6 +608,8 @@ function zReviewCard(keys) {
   $('zgo').textContent = list.length ? T('review.explain') : trRaw('Weiter');
 }
 function zAdvance() {
+  if (Z.weg && zWegGeh(1)) return;
+  if (['ende', 'schon'].includes(Z.summary)) return zZiel().go();
   if (zOverview()) {
     const first = zReviewTarget() ?? keyMoves()[0];
     if (first !== undefined) goMove(first);
@@ -608,7 +617,7 @@ function zAdvance() {
     return;
   }
   const next = nextKey();
-  if (next === null) goPos(zReviewTarget() ?? GV.san.length, true);
+  if (next === null) zSchluss();
   else goMove(next);
 }
 function renderZen() {
@@ -624,6 +633,7 @@ function renderZen() {
     }
   }
   if (!Z.open) return;
+  if (Z.weg) return zWegZeig();
   if (Z.mode == 'plain') {
     renderPlain();
     return;
@@ -718,7 +728,9 @@ function renderZen() {
   // Knöpfe
   $('zbetter').classList.add('hide');
   $('zsolvet').textContent = trRaw('Fehler-Puzzle');
-  if (zOverview()) zReviewCard(keys);
+  const ende = ['ende', 'schon'].includes(Z.summary);
+  if (ende) zEndCard();
+  else if (zOverview()) zReviewCard(keys);
   else {
     const canTry = puzzleList().includes(Z.k);
     $('zshow').classList.toggle('hide', !canTry);
@@ -726,12 +738,13 @@ function renderZen() {
     $('zshow').disabled = !canTry || !!Z.busy;
     $('zshow').textContent = trRaw('Lösen');
     $('zgo').classList.add('pri');
-    $('zgo').textContent = nextKey() === null ? T('review.title') : trRaw('Weiter');
+    $('zgo').textContent = nextKey() === null ? trRaw('Fertig') : trRaw('Weiter');
     const index = keys.indexOf(Z.k);
     if (index >= 0)
       $('znum').textContent = T('review.index', { n: index + 1, m: keys.length }) + ' · ' + $('znum').textContent;
   }
-  zTools('puzzle', 'forward');
+  zTools(ende ? 'neustart' : 'puzzle', 'forward', ende);
+  if (ende) toolCaption('zbetter', 'swords', trRaw('Neue Partie'));
   $('zprev').disabled = Z.st != 'view' || Z.i == 0;
   $('znext').disabled = Z.st != 'view' || Z.i == n;
   zNavLbl();
@@ -791,10 +804,10 @@ function zCard(lesson) {
   const c = lesson ? null : GV.cm[k],
     cc = lesson || (c && c.src == 'claude' ? { ...c, label: isBook(k) ? 'Theorie' : '' } : autoComment(k));
   if (cc.besser && isErr(k) && Z.open) pRemember(k, 'help');
-  renderComment(tx, cc);
+  // Bei einem Fehler führt „Warum?“ Zug für Zug durch die bessere Folge.
+  renderComment(tx, lesson && cc.besser ? { ...cc, warum: '', weg: () => zWegAuf(k) } : cc);
   lpReport(tx, fen, GV.uci[k], k);
   lpShowNotes(tx, GV.trainerNotes?.[k]);
-  if (lesson && cc.besser) mentorRecap(tx, fen, GV.uci[k]);
   if (c && c.src == 'claude') {
     src.textContent = 'Kommentar: Claude · geprüft';
   } else {
@@ -815,6 +828,15 @@ function zFolge(el, t) {
     el.append(p);
   }
 }
+function zWarum(el, go) {
+  if (!go) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'zwhy';
+  b.textContent = T('weg.why');
+  b.onclick = go;
+  el.append(b);
+}
 function renderComment(el, c) {
   el.innerHTML = '';
   c = { ...c, kurz: zAnrede(c.kurz), folge: zAnrede(c.folge), warum: zAnrede(c.warum) };
@@ -833,6 +855,7 @@ function renderComment(el, c) {
     b.appendChild(document.createTextNode(c.besser.replace(/^besser( war)?:?\s*/i, '')));
     el.appendChild(b);
   }
+  zWarum(el, c.weg);
   if (c.warum) {
     const open = Z.why;
     const w = document.createElement('p');
@@ -844,9 +867,7 @@ function renderComment(el, c) {
     t.textContent = open ? 'Weniger' : 'Warum?';
     t.onclick = () => {
       Z.why = !Z.why;
-      const recap = el.querySelector('.mentorRecap');
       renderComment(el, c);
-      if (recap) el.append(recap);
       el.querySelector('.zwhy')?.focus({ preventScroll: true });
     };
     if (open) {

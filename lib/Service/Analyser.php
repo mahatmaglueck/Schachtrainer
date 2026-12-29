@@ -95,9 +95,17 @@ class Analyser {
 					&& is_string($e['fen'] ?? null) && preg_match('#^[1-8pnbrqkPNBRQK/]+ [wb] [KQkq-]+ [a-h1-8-]+ \d+ \d+$#', $e['fen'])
 					&& preg_match($u, (string)($e['pre'] ?? '')) && preg_match($u, (string)($e['best'] ?? '')) && preg_match($u, (string)($e['mine'] ?? ''))) {
 					$reply = is_string($e['reply'] ?? null) && preg_match($u, $e['reply']) ? ['reply' => $e['reply']] : [];
+					$line = self::line($e['line'] ?? null, $e['best']);
+					if ($line !== null) {
+						// Nur mit der ganzen Zugfolge gilt eine Lösung als nachgeprüft.
+						$reply += ['line' => $line] + (empty($e['ok']) ? [] : ['ok' => 1]);
+					}
 					$o['ex'][] = $reply + ['t' => $e['t'], 'ply' => (int)($e['ply'] ?? 0), 'fen' => $e['fen'], 'pre' => $e['pre'], 'best' => $e['best'], 'mine' => $e['mine'], 'loss' => (int)($e['loss'] ?? 0)];
 				}
 			}
+		}
+		if (!empty($s['exv'])) {
+			$o['exv'] = 1;
 		}
 		// 1.70.0: Gelegenheiten je Fehlerart [Anzahl, genutzt] aus der Analyse im Browser.
 		if (isset($s['occ']) && is_array($s['occ'])) {
@@ -113,6 +121,30 @@ class Analyser {
 			$o['src'] = $s['src'];
 		}
 		return isset($o['blun']) ? $o : null;
+	}
+
+	/** Die Zugfolge der Lösung als Text, höchstens zwölf Züge. Sie muss mit dem besten Zug beginnen. */
+	private static function line($line, string $best): ?string {
+		return is_string($line) && strlen($line) < 72 && preg_match('/^[a-h][1-8][a-h][1-8][qrbn]?(?: [a-h][1-8][a-h][1-8][qrbn]?){0,11}$/D', $line)
+			&& explode(' ', $line)[0] === $best ? $line : null;
+	}
+
+	/**
+	 * Ergebnis einer Nachprüfung in eine Zusammenfassung übernehmen: Was nicht stimmt, verschwindet, der Rest wird berichtigt.
+	 * @param array<int,mixed> $res je Halbzug false (kein Fehler) oder ['best' => Zug, 'line' => Zugfolge]
+	 */
+	public static function applyCheck(array $s, array $res): array {
+		$ex = [];
+		foreach (is_array($s['ex'] ?? null) ? $s['ex'] : [] as $e) {
+			$r = $res[(int)($e['ply'] ?? -1)] ?? null;
+			if ($r === false) {
+				continue;
+			}
+			$line = is_array($r) && is_string($r['best'] ?? null) ? self::line($r['line'] ?? null, $r['best']) : null;
+			$ex[] = $line === null ? $e : ['best' => $r['best'], 'line' => $line, 'ok' => 1] + $e;
+		}
+		$s['ex'] = $ex;
+		return $s;
 	}
 
 	/** Gewinnchance −1 … 1 aus Sicht von Weiß (wie im Browser). */
@@ -186,7 +218,9 @@ class Analyser {
 			if ($tb !== null) {
 				// Ein kurzes Matt zu übersehen bleibt lehrreich, auch wenn die Stellung gewonnen bleibt.
 				$short = self::mateFor($a, $my) && (abs($a['mate']) <= 3 || $tb['after'] < 1);
-				if (!$short) {
+				if ($short) {
+					$ev[$i]['deep'] = true;
+				} else {
 					$ev[$i] = self::exact($tb['before'], $sg, $a, in_array($a['best'], $tb['best'], true) ? $a['best'] : $tb['best'][0]);
 				}
 				if ($b['mate'] !== 0 && !(self::mateFor($b, $opp) && $tb['after'] === -1)) {
@@ -194,6 +228,7 @@ class Analyser {
 				}
 			} elseif ($deep-- > 0) {
 				$ev[$i] = $sf->evaluate(array_slice($uci, 0, $i), $ms) ?? $a;
+				$ev[$i]['deep'] = true;
 				$ev[$i + 1] = $sf->evaluate(array_slice($uci, 0, $i + 1), $ms) ?? $b;
 			}
 		}
@@ -268,7 +303,8 @@ class Analyser {
 			if ($type !== null && $i >= 1 && $a['best'] && $a['best'] !== $uci[$i] && count($ex) < 12) {
 				$fp = $sf->fen(array_slice($uci, 0, $i - 1));
 				if ($fp) {
-					$ex[] = ['t' => $type, 'ply' => $i, 'fen' => $fp, 'pre' => $uci[$i - 1], 'best' => $a['best'], 'mine' => $uci[$i], 'reply' => $b['best'] ?? null, 'loss' => (int)round(max(0, $d) * 50)];
+					$line = ($a['pv'][0] ?? '') === $a['best'] ? ['line' => implode(' ', $a['pv'])] + (empty($a['deep']) ? [] : ['ok' => 1]) : [];
+					$ex[] = $line + ['t' => $type, 'ply' => $i, 'fen' => $fp, 'pre' => $uci[$i - 1], 'best' => $a['best'], 'mine' => $uci[$i], 'reply' => $b['best'] ?? null, 'loss' => (int)round(max(0, $d) * 50)];
 				}
 			}
 			if ($miss) {
@@ -376,5 +412,127 @@ class Analyser {
 			$sf?->close();
 		}
 		return ['done' => $done, 'error' => null];
+	}
+
+	/**
+	 * Gespeicherte Lösungen einer Partie länger nachrechnen. Dieselben Grenzen wie mistPruefen im Browser (10c-loesungsweg.js).
+	 * @param string[] $uci
+	 * @param array $ex Einträge aus der Zusammenfassung
+	 * @return array<int,mixed> für applyCheck
+	 */
+	public function checkExamples(Stockfish $sf, array $uci, string $my, array $ex, int $ms): array {
+		$sg = $my === 'w' ? 1 : -1;
+		$lost = fn (array $a, array $b, float $limit) => $sg * (self::wc($a) - self::wc($b)) >= $limit
+			|| (self::mateFor($a, $my) && !self::mateFor($b, $my) && $b['mate'] !== 0);
+		$out = [];
+		foreach ($ex as $e) {
+			$i = (int)($e['ply'] ?? -1);
+			// Passt die Zugfolge der Partie nicht mehr, bleibt der Eintrag, wie er ist.
+			if ($i < 1 || ($uci[$i] ?? null) !== ($e['mine'] ?? '') || ($uci[$i - 1] ?? null) !== ($e['pre'] ?? '')) {
+				continue;
+			}
+			$before = array_slice($uci, 0, $i);
+			$a = $sf->evaluate($before, $ms);
+			$m = $sf->evaluate([...$before, $uci[$i]], $ms);
+			if ($a === null || $m === null || empty($a['pv'])) {
+				continue;
+			}
+			if (!$lost($a, $m, 0.1)) {
+				$out[$i] = false;
+				continue;
+			}
+			$pv = $a['pv'];
+			if ($a['best'] !== $e['best']) {
+				$b = $sf->evaluate([...$before, $e['best']], $ms);
+				if ($b === null) {
+					continue;
+				}
+				// Die gespeicherte Lösung ist etwa gleich gut: Sie bleibt, mit ihrer eigenen Fortsetzung.
+				if (!$lost($a, $b, 0.08)) {
+					$pv = array_slice([$e['best'], ...$b['pv']], 0, 12);
+				}
+			}
+			$out[$i] = ['best' => $pv[0], 'line' => implode(' ', $pv)];
+		}
+		return $out;
+	}
+
+	/** Schon gespeicherte Fehler nach und nach länger nachrechnen, solange Zeit bleibt. Gibt die Zahl der geprüften Partien zurück. */
+	public function checkStored(float $seconds): int {
+		$be = $this->backend();
+		if (!in_array($be, ['local', 'engine'], true)) {
+			return 0;
+		}
+		$end = microtime(true) + $seconds;
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id', 'user_id', 'uci', 'my_color')->from('st_games')
+			->where($qb->expr()->like('summary', $qb->createNamedParameter('%"ex":[{%')))
+			->andWhere($qb->expr()->notLike('summary', $qb->createNamedParameter('%"exv":1%')))
+			->andWhere($qb->expr()->isNotNull('uci'))
+			->orderBy('played_at', 'DESC')->setMaxResults(40);
+		$ms = min(1000, 6 * $this->movetime());
+		$sf = null;
+		$done = 0;
+		try {
+			foreach ($qb->executeQuery()->fetchAll() as $r) {
+				// Höchstens zwölf Stellungen mit je drei Rechnungen
+				if ($end - microtime(true) < 40 * $ms / 1000) {
+					break;
+				}
+				$uci = trim((string)$r['uci']);
+				$my = (string)$r['my_color'];
+				$ex = $this->summary((int)$r['id'])['ex'] ?? [];
+				$open = array_values(array_filter($ex, fn ($e) => empty($e['ok'])));
+				if (!$open) {
+					$res = [];
+				} elseif ($be === 'local') {
+					if ($sf === null) {
+						$sf = new Stockfish($this->sfPath());
+						if (!$sf->open()) {
+							return $done;
+						}
+					}
+					$res = $this->checkExamples($sf, preg_split('/\s+/', $uci) ?: [], $my, $open, $ms);
+				} else {
+					$ask = array_map(fn ($e) => ['ply' => (int)$e['ply'], 'best' => $e['best']], $open);
+					[$code, $j] = $this->engine->call('POST', '/engine/v1/check', ['uci' => $uci, 'color' => $my, 'ex' => $ask, 'ms' => $ms], 150, (string)$r['user_id']);
+					// Eine ältere Engine kennt die Frage noch nicht. Dann prüft der Browser vor jeder Aufgabe.
+					if (!in_array($code, [200, 400, 422], true)) {
+						return $done;
+					}
+					$res = $code === 200 && is_array($j['ex'] ?? null) ? $j['ex'] : [];
+				}
+				$this->saveCheck((int)$r['id'], $res, true);
+				$done++;
+			}
+		} catch (\Throwable $e) {
+			$this->logger->warning('Schachtrainer: Nachprüfen fehlgeschlagen: ' . $e->getMessage(), ['app' => 'schachtrainer']);
+		} finally {
+			$sf?->close();
+		}
+		return $done;
+	}
+
+	private function summary(int $id): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('summary')->from('st_games')->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
+		$s = json_decode((string)($qb->executeQuery()->fetchAll()[0]['summary'] ?? ''), true);
+		return is_array($s) ? $s : [];
+	}
+
+	/** Frisch lesen und gleich schreiben: Was inzwischen in der Partie dazukam, bleibt erhalten. */
+	public function saveCheck(int $id, array $res, bool $all = false): void {
+		$s = $this->summary($id);
+		if (!isset($s['ex'])) {
+			return;
+		}
+		$s = self::applyCheck($s, $res);
+		if ($all) {
+			$s['exv'] = 1;
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('st_games')->set('summary', $qb->createNamedParameter(json_encode($s)))
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
+		$qb->executeStatement();
 	}
 }

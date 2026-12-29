@@ -15,7 +15,9 @@ module.exports=async function weiterspielen(browser){
    await p.evaluate(([rep,stage])=>olStart({...olSpec(rep),rep,count:3,stage,mentor:'theo'}),[rep,stage]);await p.waitForTimeout(500)
    for(let i=0;i<3;i++)await zug()
    await p.waitForFunction(()=>OTRAIN.done);await dran()
-   const a=await stand();assert.ok(a.frei,at+': freies Weiterspielen offen');assert.ok(a.gold,at+': Knopf bleibt stehen');assert.equal(a.errs,0)
+   const a=await stand();assert.ok(a.frei,at+': freies Weiterspielen offen');assert.ok(a.gold,at+': Knopf bleibt stehen');
+   // Ist sonst nichts zu sagen, lädt der Trainer zum Weiterspielen ein
+   if(stage==='guide')assert.ok(a.wort.includes(await p.evaluate(()=>T('ol.free'))),at+': Einladung zum Weiterspielen: '+a.wort);else assert.ok(a.wort,at)
    // Ein unmögliches Feld ist kein Fehler
    await p.evaluate(()=>{const s=line.uci[ply].slice(0,2);tap(s,parse(curFen()));tap('a5',parse(curFen()))});assert.equal((await stand()).errs,0,at);assert.ok((await stand()).sauber,at)
    if(stage==='guide'){

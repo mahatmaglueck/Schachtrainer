@@ -51,6 +51,48 @@ function endStep(id, g) {
 // Erst Lernkarten, Minispiele und Prüfung, als Zeilen „du|Sie“
 const LEHR_SIE = [
   ...`Beachte: |Beachten Sie: 
+Du nimmst|Sie nehmen
+Dazu gibst du|Dazu geben Sie
+Deine Figur war|Ihre Figur war
+deinen Bauern|Ihren Bauern
+deinen Springer|Ihren Springer
+deinen Läufer|Ihren Läufer
+deinen Turm|Ihren Turm
+Unterm Strich hast du|Unterm Strich haben Sie
+hattest du|hatten Sie
+verlierst du nichts|verlieren Sie nichts
+So stehst du|So stehen Sie
+behältst du deinen Gewinn|behalten Sie Ihren Gewinn
+wenn er deine Figur|wenn er Ihre Figur
+für deinen Gegner|für Ihren Gegner
+Schau bei jedem|Schauen Sie bei jedem
+Such erst nach|Suchen Sie erst nach
+Frag dich vor|Fragen Sie sich vor
+was dein Gegner|was Ihr Gegner
+lässt deinem Gegner|lässt Ihrem Gegner
+Zähl vor dem|Zählen Sie vor dem
+verbessere die|verbessern Sie die
+bevor du ziehst|bevor Sie ziehen
+Rechne nach dem|Rechnen Sie nach dem
+Zieh für|Ziehen Sie für
+Ich zeige dir|Ich zeige Ihnen
+Darauf spielst du|Darauf spielen Sie
+Dein Zug aus|Ihr Zug aus
+in deiner Partie|in Ihrer Partie
+wird deine Figur|wird Ihre Figur
+Schau mal, du könntest|Schauen Sie mal, Sie könnten
+Achte auf die|Achten Sie auf die
+Achte auf deinen|Achten Sie auf Ihren
+Achte auf Ihren|Achten Sie auf Ihren
+Soll ich dir|Soll ich Ihnen
+Zähl nach, w|Zählen Sie nach, w
+Figur deines Gegners|Figur Ihres Gegners
+Figuren deines Gegners kannst du|Figuren Ihres Gegners können Sie
+Welche deiner Figuren|Welche Ihrer Figuren
+auf das dein Gegner|auf das Ihr Gegner
+Such für jede|Suchen Sie für jede
+braucht dein Bauer|braucht Ihr Bauer
+Kennst du den nächsten Zug? Spiel einfach|Kennen Sie den nächsten Zug? Spielen Sie einfach
 Willst du eine Figur nur zurechtrücken, sag das|Wollen Sie eine Figur nur zurechtrücken, sagen Sie das
 Kannst du sofort etwas gewinnen, tu es|Können Sie sofort etwas gewinnen, tun Sie es
 Schau vorher, ob deine Rochadeseite|Schauen Sie vorher, ob Ihre Rochadeseite

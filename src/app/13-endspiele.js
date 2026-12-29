@@ -657,6 +657,7 @@ function olFinish() {
   if (rec.passed) hjCount('line');
   if (o.stage !== 'see') {
     olFrei(o, rec.passed);
+    if (o.frei && rec.passed && !olReview(o, previous)) o.feedback = lehrSie(T('ol.free'));
     // Kurz danach antwortet der Gegner, dann ist man wieder am Zug.
     if (o.frei) {
       const id = reqId;

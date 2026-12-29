@@ -67,6 +67,7 @@ jobs:
         run: |
           python3 tests/tablebase_test.py
           php tests/tablebase.php
+          php tests/nachpruefen.php
       - name: Menschlichkeit, in Engine und Nextcloud gleich gezählt
         run: |
           python3 tests/human_test.py

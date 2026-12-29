@@ -10,7 +10,8 @@ module.exports=async function wiederholen(browser){
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.waitForFunction(()=>MEHR.da&&HJ.synced)
   const vor=await p.evaluate(()=>{
    const s=lpLoad(),x=n=>({fen:'r4rk1/ppp2p1p/2n2q2/3p4/3P4/2P2N2/PP3PPP/R2Q1RK1 w - - 0 '+n,pre:'d1d3',best:'c6e7',mine:'g8h8',reply:'f3e5',opp:'Lotte'})
-   MISTS.by={other:[14,15].map(n=>({...x(n),t:'other'})),hang:[17].map(n=>({...x(n),t:'hang'}))}
+   // Die beiden unter „other“ sind keine Fehler: Sie fallen beim Nachrechnen weg, und es geht trotzdem weiter.
+   MISTS.by={other:[14,15].map(n=>({...x(n),t:'other'})),hang:[{fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2',pre:'b8c6',mine:'f3g5',best:'f1b5',reply:'d8g5',opp:'Lotte',t:'hang'}]}
    ;(HJ.s.study||={}).intro='2026-01-01';s.lessons={'capture-0':{next:'2026-01-02'},'capture-1':{next:'2026-01-02'}};lpStore(s)
    window.weg=[];const alt=setView;setView=(...a)=>{weg.push(a[0]);return alt(...a)}
    const k=tdFaellig(tdPlan().tasks);window.gruppen=k.acts.length;k.acts[0].go();return{gruppen:k.acts.length,n:k.n}

@@ -907,6 +907,19 @@ class ApiController extends Controller {
 		return new JSONResponse($out);
 	}
 
+	/** Ein Fehler wurde vor dem Üben nachgeprüft: Lösung und Zugfolge merken oder den Eintrag streichen. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/mistakes/check')]
+	public function checkMistake(): JSONResponse {
+		$b = $this->body(5_000) ?? [];
+		$id = (int)($b['game'] ?? 0);
+		if (!$this->gameRow($id)) {
+			return $this->err(404, 'Partie nicht gefunden');
+		}
+		$this->analyser->saveCheck($id, [(int)($b['ply'] ?? -1) => ($b['keep'] ?? null) === false ? false : ['best' => $b['best'] ?? null, 'line' => $b['line'] ?? null]]);
+		return new JSONResponse(['ok' => true]);
+	}
+
 	/** Verbesserte Übersetzungen dieser Nextcloud (von der Verwaltung gepflegt). */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/l10n')]

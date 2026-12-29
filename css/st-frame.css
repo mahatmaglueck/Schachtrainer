@@ -2016,7 +2016,7 @@ body:has(#preprow.mtBar,#playrow.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#bot
 /* Lokale Trainerfragen teilen sich den vorhandenen Chat und die Rückmeldung. */
 #gchatoff{overflow:auto;min-height:0}
 #gchatoff button,.tacReply button{min-height:var(--tap);white-space:normal;height:auto}
-.mentorRecap p,#gchatoff p,.tacReply p{overflow-wrap:anywhere;margin:var(--sp-2) 0}
+#gchatoff p,.tacReply p{overflow-wrap:anywhere;margin:var(--sp-2) 0}
 
 /* Dauer und Lernprobe stehen am Plan, die freien Übungen bleiben eine eigene Gruppe. */
 #today .lpBudget{margin:0;min-width:0;border-block:1px solid var(--line);padding-inline:var(--sp-2)}

@@ -273,8 +273,9 @@ function gInit() {
   $('zx').onclick = closeZen;
   $('zgo').onclick = () => {
     if (Z.mode == 'puzzle') {
+      if (Z.weg && zWegGeh(1)) return;
       if (P.state == 'done') {
-        closeZen();
+        zSchluss();
         return;
       }
       pNext();
@@ -283,6 +284,10 @@ function gInit() {
     zAdvance();
   };
   $('zfirst').onclick = () => {
+    if (Z.weg) {
+      Z.weg = null;
+      return renderZen();
+    }
     if (ZV) {
       zVarExit();
       return;
@@ -294,6 +299,7 @@ function gInit() {
     goPos(0);
   };
   $('zlast').onclick = () => {
+    if (Z.weg) return zWegGeh(Z.weg.steps.length - 1 - Z.weg.i);
     if (ZV) {
       zVarExit();
       return;
@@ -305,6 +311,7 @@ function gInit() {
     goPos(GV.san.length);
   };
   $('zprev').onclick = () => {
+    if (Z.weg) return zWegGeh(-1) || renderZen();
     if (ZV) {
       ZV.g.undo();
       ZV.ev = null;
@@ -324,6 +331,7 @@ function gInit() {
     goPos(Z.i - 1);
   };
   $('znext').onclick = () => {
+    if (Z.weg) return zWegGeh(1);
     if (Z.mode == 'puzzle') {
       if (P.n < P.list.length - 1 && !P.busy) startP(P.n + 1);
       return;
@@ -336,6 +344,8 @@ function gInit() {
       else pHint();
       return;
     }
+    // Abschluss: noch einmal vom ersten Moment an
+    if (['ende', 'schon'].includes(Z.summary)) return goMove(keyMoves()[0]);
     zBetter();
   };
   $('zbetter').onclick = () => {
@@ -348,6 +358,7 @@ function gInit() {
       }
       return;
     }
+    if (['ende', 'schon'].includes(Z.summary)) return goTab('spielen');
     GV.i = Z.st == 'view' ? Z.i : Z.k;
     sheet($('zsheet').classList.contains('hide') ? 'zsheet' : null);
     renderZen();

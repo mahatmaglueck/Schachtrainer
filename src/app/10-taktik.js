@@ -163,7 +163,7 @@ async function tacNext() {
         draw();
         return;
       }
-      o.list = mistSort(list.map(x => ({ ...x, t: o.t })));
+      o.list = mistSort(list.map(x => mistLine({ ...x, t: o.t })).filter(x => !mistState().nix[mistKey(x)]));
       renderTac();
     }
     const x = o.list[o.i];
@@ -173,13 +173,32 @@ async function tacNext() {
     }
     if (!x) {
       TC.p = null;
-      TC.state = o.list.length ? 'ownDone' : 'ownEmpty';
-      TC.msg = o.list.length ? T('own.done') + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
+      // Blieb nach dem Nachrechnen nichts übrig, geht es genauso weiter wie nach getaner Arbeit.
+      const fertig = o.list.length ? 'own.done' : o.raus ? 'own.gut' : '';
+      TC.state = fertig ? 'ownDone' : 'ownEmpty';
+      TC.msg = fertig ? T(fertig) + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
       draw();
       return;
     }
     o.i++;
+    // Erst nachrechnen, dann zeigen. Hält die Lösung nicht, fällt die Aufgabe weg.
+    if (!(await mistBereit(x))) {
+      if (serial !== TC.request || mode !== 'tactic' || TC.own !== o) return;
+      o.list.splice(--o.i, 1);
+      o.raus = true;
+      // Im Tagesplan rückt eine andere nach, damit die versprochene Zahl stimmt.
+      if (o.plan) {
+        const da = new Set(o.list.map(mistKey)),
+          neu = mistDue().find(y => !da.has(mistKey(y)));
+        if (neu) o.list.push(neu);
+      }
+      return tacNext();
+    }
+    if (serial !== TC.request || mode !== 'tactic' || TC.own !== o) return;
     TC.p = { id: null, fen: x.fen, moves: x.pre + ' ' + x.best, rating: '', own: x };
+    // Die nächste schon prüfen, solange an dieser gearbeitet wird.
+    const nx = o.list[o.i];
+    if (nx && !nx.ok) setTimeout(() => TC.own === o && !nx.ok && mistLauf(nx), 1500);
   } else {
     const len = epRun ? 0 : TC.len;
     let mt = null;
@@ -224,6 +243,8 @@ async function tacNext() {
   TC.step = 0;
   TC.pieceShown = false;
   TC.hintStage = 0;
+  TC.tipp = 0;
+  TC.weg = TC.probe = TC.line = null;
   TC.hinted = false;
   TC.help = false;
   TC.done = false;
@@ -258,60 +279,6 @@ function ownHang(before, after, reply) {
     color = h.turn();
   return studyFind(g, p => p.color === color).length === studyFind(h, p => p.color === color).length;
 }
-// Beide Varianten beginnen nach demselben Gegnerzug. Auch für alte Aufgaben
-// ohne gespeicherte Antwort und für akzeptierte Alternativen neu prüfen.
-function ownCompare(x, u) {
-  const g = new Chess(x.fen);
-  if (!mvUci(g, x.pre)) return '';
-  const a = new Chess(g.fen()),
-    b = new Chess(g.fen());
-  const m = mvUci(a, u || x.best),
-    old = x.mine && mvUci(b, x.mine);
-  if (!m) return '';
-  const move = de(m.san),
-    line = t => '<br>' + esc(t);
-  let out = old ? line(T('own.then', { opp: x.opp || '?', mine: de(old.san) })) : '';
-  out += line(T('own.now', { m: move }));
-  if (a.in_checkmate()) return out + ' ' + esc(T('tac.st.mate'));
-  if (!old || old.san === m.san) return out;
-  const mate = openMate(b);
-  if (mate && !openMate(a)) return out + line(T('own.prevent', { m: de(mate.san) }));
-  const replies = b.moves({ verbose: true });
-  const reply = x.reply ? replies.find(r => r.from + r.to + (r.promotion || '') === x.reply) : null;
-  const loose = r =>
-    r.captured && 'nbrq'.includes(r.captured) && ownLoose(b.fen(), r.from + r.to + (r.promotion || ''));
-  const hit = reply ? loose(reply) && reply : replies.find(loose);
-  const target = hit && hit.to === m.from ? m.to : hit?.to;
-  if (
-    hit &&
-    !old.captured &&
-    !a
-      .moves({ verbose: true })
-      .some(
-        r =>
-          (r.to === hit.to || r.to === target) && r.captured && ownLoose(a.fen(), r.from + r.to + (r.promotion || '')),
-      )
-  )
-    return out + line(T('own.avoids', { a: de(old.san), b: de(hit.san), s: hit.to }));
-  if (reply) out += line(T('own.reply', { a: de(old.san), b: de(reply.san) }));
-  if (a.in_check()) return out + line(T('tac.st.check'));
-  if ('nb'.includes(m.piece) && m.from[1] === (m.color === 'w' ? '1' : '8') && m.to[1] !== m.from[1])
-    return out + line(T('open.good.develop', { m: move }));
-  // Ein freigemachtes Feld nur nennen, wenn die Figur tatsächlich dorthin ziehen kann.
-  const next = thinkTurn(a, m.color);
-  const path = next
-    ?.moves({ verbose: true })
-    .find(
-      r =>
-        'brq'.includes(r.piece) && r.to === m.from && b.get(r.to)?.color === m.color && b.get(r.from)?.type === r.piece,
-    );
-  if (path) return out + line(T('own.opens', { a: path.from, b: path.to }));
-  const sq = ['e4', 'd4', 'e5', 'd5', 'c4', 'f4', 'c5', 'f5', ...STUDY_SQ].find(
-    s => studyHits(a, m.to, s) && !studyHits(g, m.from, s) && !studyHits(b, old.to, s),
-  );
-  if (sq) return out + line(T('own.controls', { a: m.to, b: sq }));
-  return out + line(T('help.theo', { a: de(old.san), b: move }));
-}
 // Neues Thema: erst der erklärende Satz, dann die Aufgabe. Die Probe, freie Aufgaben und Aufgaben auf Zeit bleiben ohne.
 // data-still: Dafür gibt es noch keine Aufnahmen. data-auf: Die Blase zeigt ihn ganz (coClamp).
 function tacTeach() {
@@ -328,7 +295,8 @@ function tacTeach() {
     ? ''
     : `<span data-still data-auf>${esc(lpMeaning(c.id))}</span><br>`;
 }
-const tacAsk = () => tacTeach() + tacPrompt();
+// Bei freien Aufgaben steht am Anfang nur, wer am Zug ist. Die Frage kommt mit dem ersten Fehlversuch oder mit „Tipp“ (10c-loesungsweg.js).
+const tacAsk = () => (tacFree() ? (TC.tipp ? esc(tippText(TC.tipp)) : tippStart()) : tacTeach() + tacPrompt());
 function tacPrompt() {
   const c = T(TC.g.turn() === 'w' ? 'own.white' : 'own.black');
   const card = TC.p?.lp;
@@ -357,17 +325,7 @@ function tacPrompt() {
     const question = T(cue || (method ? 'think.' + method : 'think.q4'));
     return goal + ' · ' + question;
   }
-  if (TC.p?.own) {
-    if (!coOnL()) return T('own.find', { c });
-    const id = coach().id;
-    return id === 'fridolin' && TC.g.in_check() ? T('lesson.fridolin.check') : thinkText(TC.g, id);
-  }
-  const k = thinkPick(TC.g);
-  if (thinkState().off) return '';
-  if (k === 6 || k === 7) return thinkQ(k, coOnL() ? coach().id : '');
-  if (coOnL() && !TC.mt)
-    return T(coach().id === 'fridolin' && TC.g.in_check() ? 'lesson.fridolin.check' : 'lesson.' + coach().id);
-  return (TC.g.turn() === 'w' ? 'Weiß' : 'Schwarz') + ' am Zug – finde den besten Zug.';
+  return tippStart();
 }
 function lpRuleOpen() {
   return TC.p?.lp?.rule != null && !TC.p.lp.pace;
@@ -498,8 +456,8 @@ function tacCard() {
   if (TC.state == 'off') tx = 'Taktik-Aufgaben gibt es in deiner Nextcloud.';
   if (p && (TC.state == 'solved' || TC.state == 'show' || TC.theme))
     lb = (p.themes_de || []).slice(0, 3).join(' · ') || 'Taktik';
-  if (p?.own) lb = TC.done ? T('own.compare') : T('own.goal');
-  if (TC.state == 'solved') lb = '✓ ' + lb;
+  if (p?.own) lb = TC.weg?.on ? T('weg.why') : T('own.goal');
+  if (TC.state == 'solved' && !(p?.own && TC.weg?.on)) lb = '✓ ' + lb;
   $('onum').textContent = '';
   $('olabel').innerHTML = p?.lp
     ? esc(T(TC.done ? 'audit.result.' + TC.lpOutcome : 'learn.unrated'))
@@ -524,8 +482,6 @@ function tacCard() {
       : tx + (st ? st.h : '');
   if (st) {
     st.bind($('otext'));
-    if (TC.own && coOnL() && TC.vi === TC.vh.length && TC.vh[1]?.c === TC.me)
-      mentorRecap($('otext'), TC.startFen, TC.vh[1].u);
   }
   if (p?.lp) {
     const c = p.lp;
@@ -563,7 +519,7 @@ function tacCard() {
     label =
       active && TC.hintStage === 2
         ? trRaw('Lösung')
-        : active && TC.hintStage === 1
+        : active && TC.hintStage === 1 && (!tacFree() || TC.tipp === 3)
           ? T(lpRuleOpen() ? 'lp.target' : 'lesson.piece')
           : trRaw('Tipp');
   const next =
@@ -589,9 +545,20 @@ function tacCard() {
     chat.id = 'tacChat';
     chat.onclick = tacticDialog;
     $('preprow').append(chat);
+    for (const [id, go] of [
+      ['tacProbe', probeAuf],
+      ['tacZweifel', mistZweifel],
+    ]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = id;
+      b.onclick = go;
+      $('preprow').append(b);
+    }
   }
   boardTools($('preprow'), 'tactic');
-  toolCaption('prepa', 'bulb', label);
+  const warum = !active && !!TC.weg && (!TC.weg.on || !!TC.probe);
+  toolCaption('prepa', 'bulb', TC.probe ? T('probe.end') : warum ? T('weg.why') : label);
   $('tacChat').onclick = p?.lp ? lessonNote : tacticDialog;
   if (p?.lp) toolCaption('tacChat', 'book', T('mx.notes'));
   else toolCaption('tacChat', 'message', T('mx.chat'), trRaw('Trainer fragen'));
@@ -602,11 +569,17 @@ function tacCard() {
     next,
     active && !p?.lp ? next + ' · ' + trRaw('Überspringen') : next,
   );
+  toolCaption('tacProbe', 'wechsel', T('probe.t'));
+  toolCaption('tacZweifel', 'search', T('zwei.t'));
+  $('tacProbe').classList.toggle('hide', active || !TC.weg || !!TC.probe || TC.weg.L.gs[1].game_over());
+  $('tacZweifel').classList.toggle('hide', active || !p?.own);
+  $('tacProbe').disabled = $('tacZweifel').disabled = !!TC.busy;
   $('tacChat').disabled = $('prepshare').disabled = !!TC.busy;
   // Fertig: „Nächste Aufgabe“ steht schon groß unter dem Brett, ein Tipp hilft nicht mehr.
   if (!active) {
-    $('prepa').classList.add('hide');
-    krKnopf('prepb', tacNavNext() ? tacWeiter() : next, true);
+    $('prepa').classList.toggle('hide', !warum);
+    $('prepa').disabled = !warum || TC.busy;
+    krKnopf('prepb', !TC.probe && wegOffen() ? trRaw('Weiter') : tacNavNext() ? tacWeiter() : next, true);
     $('prepb').classList.add('pri');
   }
   if (p?.lp?.privateCard) $('prepshare').classList.add('hide');
@@ -697,6 +670,7 @@ function tacticDialog() {
   };
 }
 function tacTap(n) {
+  if (TC.probe) return probeTap(n);
   if (TC.state != 'try' || TC.busy) return;
   if (strategyField()) return strategySquare(n);
   const r = extSel(n);
@@ -758,6 +732,7 @@ function tacAttempt(r) {
       mvUci(TC.g, TC.sol[TC.step]);
       TC.step++;
       TC.hintStage = 0;
+      TC.tipp = 0;
       TC.msg = 'Und jetzt?';
       draw();
     }, 500);
@@ -783,14 +758,15 @@ function tacAttempt(r) {
       b = new Chess(fen);
     mvUci(a, r.u);
     mvUci(b, want);
-    Promise.all([evalPos(a.fen(), 300), evalPos(b.fen(), 300)]).then(([ea, eb]) => {
+    Promise.all([evalPos(a.fen(), 500), evalPos(b.fen(), 500)]).then(([ea, eb]) => {
       if (TC.request !== serial) return;
       TC.busy = false;
       if (mode != 'tactic' || !TC.p || !TC.p.own) return;
-      if (ea && eb && ea.src != 'keine' && pov(eb, me) - pov(ea, me) < 0.08) {
+      if (ea && eb && ea.src != 'keine' && pov(eb, me) - pov(ea, me) < WEG_GLEICH) {
         mvUci(TC.g, r.u);
         TC.step = TC.sol.length;
         TC.alt = true;
+        TC.line = [r.u, ...(ea.pv || [])];
         tacDone(true);
         return;
       }
@@ -807,6 +783,7 @@ function tacMark() {
 }
 // Fehlversuch: zuerst die Antwort des Gegners nennen und am Brett zeigen. Die Frage der Lehrperson folgt nur, wenn es keine gibt.
 function tacMiss(r) {
+  if (tacFree()) return tippMiss(r);
   const fen = TC.g.fen(),
     coached = coOnL();
   let hit = null,
@@ -966,9 +943,10 @@ async function tacDone(ok, from) {
       stErr(e);
     }
   if (TC.p?.own) {
-    const u = TC.vh.at(-1)?.u;
-    const comparison = ownCompare(TC.p.own, u);
-    TC.msg = ok ? T(TC.alt ? 'own.alt' : 'own.ok') + comparison : comparison.replace(/^<br>/, '');
+    wegNeu(!ok);
+    // Allein gefunden: kurz sagen, was es bringt. Den ganzen Weg gibt es auf „Warum?“.
+    const kern = TC.weg?.steps.findLast(s => s.k != null)?.x;
+    TC.msg = ok ? [T(TC.alt ? 'own.alt' : 'own.ok'), ...(kern || [])].map(esc).join(' ') : '';
     if (ok)
       try {
         wmPuzzle(true, TC.own && TC.own.t);
@@ -1003,6 +981,7 @@ async function tacDone(ok, from) {
     } catch (e) {
       stErr(e);
     }
+  wegNeu(!ok, from);
   TC.msg = ok
     ? TC.hinted
       ? T(TC.pieceShown ? 'grade.piece' : 'grade.clue')
@@ -1050,6 +1029,7 @@ async function tacDone(ok, from) {
 function tacA() {
   if (TC.own && ['off', 'ownError', 'ownEmpty', 'ownDone'].includes(TC.state) && hjMis('own')?.k === 'hoe1')
     return studyStart('hoe1');
+  if (TC.done && tacFree() && TC.weg && !TC.busy) return TC.probe ? probeZu() : wegGeh(0);
   if (TC.state !== 'try' || TC.busy) return;
   const want = TC.sol[TC.step];
   if (!want) return;
@@ -1057,6 +1037,12 @@ function tacA() {
   if (!TC.hinted && !TC.p?.lp?.travel) thinkOn();
   TC.reply = null;
   TC.hinted = true;
+  if (tacFree() && (TC.tipp || 0) < 4) {
+    TC.msg = tippWeiter();
+    if (TC.tipp === 4) TC.pieceShown = true;
+    draw();
+    return;
+  }
   if (!TC.hintStage) {
     // Ein Tipp sagt immer etwas Neues. Was schon als Frage in der Aufgabe steht, zählt nicht.
     const plain = x => {
@@ -1115,7 +1101,8 @@ function tacA() {
   TC.step = TC.sol.length;
   tacDone(false, s0).then(() => {
     draw();
-    tacPlay(s0);
+    // Mit Erklärung geht es Zug für Zug, ohne spielt sich die Lösung von selbst ab.
+    if (!TC.weg?.on) tacPlay(s0);
   });
 }
 // Steht „Nächste Aufgabe“ in der Zugleiste unter dem Brett?
@@ -1168,6 +1155,8 @@ function tacView(i) {
   if (!h || !TC.p) return;
   i = Math.max(0, Math.min(h.length, i));
   TC.vi = i;
+  TC.probe = null;
+  wegBlatt(i);
   if (i < h.length) {
     const g = new Chess(TC.p.fen);
     for (let k = 0; k < i; k++) mvUci(g, h[k].u);
@@ -1242,6 +1231,7 @@ function tacMotif(p) {
 function tacStep() {
   const h = TC.vh;
   if (mode != 'tactic' || !TC.p || !h || !h.length || !(TC.state == 'solved' || TC.state == 'show')) return null;
+  if (TC.probe) return { x: TC.msg, h: '', bind() {} };
   const i = TC.vi,
     N = h.length,
     f = TC.p.fen.split(' '),
@@ -1253,7 +1243,8 @@ function tacStep() {
     return h[k].c == 'w' ? n + '.' : n + '…';
   };
   let x;
-  if (i == 0) x = T('tac.st.start', { c: col(bl ? 'b' : 'w') });
+  if (TC.weg?.on) x = wegStep();
+  else if (i == 0) x = T('tac.st.start', { c: col(bl ? 'b' : 'w') });
   else {
     const m = h[i - 1],
       sm = `<strong>${esc(num(i - 1) + ' ' + de(m.san))}</strong>`;
@@ -1339,6 +1330,7 @@ document.addEventListener('keydown', e => {
 });
 function tacB() {
   if (TC.busy) return;
+  if (TC.done && !TC.probe && wegOffen()) return wegGeh(TC.weg.i + 1);
   if (TC.p?.lp) {
     tacStop();
     const c = TC.p.lp;

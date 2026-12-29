@@ -107,6 +107,7 @@ function pCurrent(turn) {
 }
 function startP(n) {
   P.turn = {};
+  Z.weg = null;
   const k = P.list[n];
   Object.assign(P, {
     hinted: false,
@@ -354,6 +355,7 @@ function pNext() {
 }
 function renderPuzzle() {
   if (!Z.open || Z.mode != 'puzzle') return;
+  if (Z.weg) return zWegZeig();
   setTimeout(zVoice, 0);
   if (!$('zsheet').classList.contains('hide')) renderChat();
   const done = P.state == 'done',
@@ -466,10 +468,10 @@ function renderPuzzle() {
         lehr,
         folge: cc.folge,
         besser: sanNum(fen0, pvSan(fen0, P.pv, pMate() ? P.step : 3)),
-        warum: cc.warum === lehr ? '' : cc.warum,
+        warum: isBook(P.k) ? cc.warum : '',
+        weg: isBook(P.k) ? null : () => zWegAuf(P.k),
       });
       if (P.result !== 'skip') lpAsk(tx);
-      if (!isBook(P.k)) mentorRecap(tx, fen0, P.pv[0]);
       src.textContent =
         c && c.src == 'claude'
           ? 'Kommentar: Claude · geprüft'
@@ -504,14 +506,14 @@ function renderPuzzle() {
   const t = P.state == 'try';
   $('zshow').textContent = done ? 'Alle nochmal' : P.hint ? 'Lösung' : P.hinted ? T('lesson.piece') : 'Tipp';
   $('zbetter').textContent = done ? 'Nur ungelöste' : 'Chat';
-  $('zgo').textContent = done ? 'Schließen' : trRaw('Weiter');
+  $('zgo').textContent = trRaw('Weiter');
   $('zbetter').classList.toggle('hide', !done || P.list.every(k => ['ok', 'retry', 'help'].includes(P.round[k])));
   $('zshow').disabled = !done && (!t || P.busy);
   $('zbetter').disabled = !done && !SAMPLE;
   $('zbetter').classList.toggle('on', !done && !$('zsheet').classList.contains('hide'));
   $('zgo').disabled = P.busy;
   $('zgo').classList.toggle('pri', !t || done);
-  zTools(done ? 'neustart' : 'bulb', done ? 'x' : t ? 'skip' : 'forward', done);
+  zTools(done ? 'neustart' : 'bulb', !done && t ? 'skip' : 'forward', done);
 }
 // Erst nach bestätigtem Matt. Beim Königszug wird das Ausgangsfeld frei.
 function mateExplanation(fen) {
@@ -577,6 +579,7 @@ function renderCommentP(el, c) {
     b.appendChild(document.createTextNode(c.besser));
     el.appendChild(b);
   }
+  zWarum(el, c.weg);
   if (c.warum) {
     const w = document.createElement('p');
     w.className = 'zw' + (P.why ? '' : ' hide');

@@ -45,7 +45,9 @@ module.exports=async function analysestimmen(browser){
   await p.evaluate(require('./review-fixture.cjs'));assert.deepEqual(await say(),['In dieser Partie hast du ein Matt verpasst.'])
   // Der ganze Satz, mit dem gespielten und dem besseren Zug.
   await p.evaluate(()=>{renderZen();renderZen()});await p.waitForTimeout(150);assert.deepEqual(heard,[],'Neuzeichnen wiederholt nichts')
-  await p.locator('#zgo').click();const L=await say();assert.deepEqual(L.slice(0,8),['Damit hast du das Matt verpasst:','Springer,','C sechs.','Besser war:','Dame,','H vier.','Matt.','Die Dame gibt Schach.'],L.join(' | '))
+  await p.locator('#zgo').click();const L=await say();assert.deepEqual(L.slice(0,7),['Damit hast du das Matt verpasst:','Springer,','C sechs.','Besser war:','Dame,','H vier.','Matt.'],L.join(' | '))
+  // Auf „Warum?“ geht es Schritt für Schritt weiter, auch das Matt wird erklärt.
+  await p.locator('#ztext .zwhy').click();while(await p.evaluate(()=>Z.weg.steps[Z.weg.i].art!=='matt'))await p.evaluate(()=>zWegGeh(1));assert.ok((await say()).includes('Die Dame gibt Schach.'));await p.evaluate(()=>goMove(Z.k));await say();
   await p.locator('#zprev').click();await p.waitForTimeout(250);assert.deepEqual(heard,[],'Beim Zug des Gegners schweigt der Trainer');assert.equal(await p.locator('#zen .zcard[data-voice]').count(),0)
   await p.evaluate(()=>openPuzzle(false));assert.deepEqual(await say(),['Finde das Matt.'],'Beim Üben verrät er nichts')
   // Nach der Lösung erklärt er das Matt.

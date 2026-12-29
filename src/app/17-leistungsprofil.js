@@ -242,6 +242,7 @@ async function tvQuick(pgn, my) {
         best: a.best,
         mine: uci[i],
         reply: b.best || null,
+        ...(a.pv?.[0] === a.best ? { line: a.pv.slice(0, 12).join(' ') } : {}),
         loss: Math.round(Math.max(0, d) * 50),
       });
     if (miss) {

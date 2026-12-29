@@ -3,7 +3,11 @@
 ## 1.95.16 – 2026-12-29
 
 - **Wiederholen läuft durch**: Nach einer Gruppe geht es mit der nächsten weiter. Der goldene Knopf sagt, was kommt, und darüber steht, wie viel für heute noch offen ist.
-- **Eröffnungen gehen weiter**: Nach dem geübten Abschnitt antwortet der Gegner gleich. Kennst du die nächsten Züge, spiel sie einfach. Wer sie ohne Hilfe schafft, bekommt die nächsten Abschnitte gutgeschrieben.
+- **Eröffnungen gehen weiter**: Nach dem geübten Abschnitt antwortet der Gegner gleich. Kennst du die nächsten Züge, spiel sie einfach. Wer sie ohne Hilfe schafft, bekommt die nächsten Abschnitte gutgeschrieben. Der Trainer sagt dir, dass du weiterspielen kannst.
+- **„Warum?“ zeigt den ganzen Weg**: Nach jeder Aufgabe und in der Partieanalyse führt dich der Trainer Zug für Zug durch die Lösung, bis man sieht, was sie bringt. Er zeigt auch, was passiert, wenn der Gegner zurückschlägt, und nennt am Ende einen Satz zum Merken.
+- **Hilfe in kleinen Schritten**: „Tipp“ beginnt mit einer Frage zur Stellung, wird dann genauer und zeigt erst danach die Figur und die Lösung. Nach einem falschen Zug kommt der nächste Schritt von selbst.
+- **Deine Fehler sind nachgeprüft**: Jede Aufgabe wird noch einmal gründlich nachgerechnet, bevor du sie bekommst. Stimmt eine Lösung nicht, wird sie berichtigt oder verschwindet. Unter **Mehr** kannst du mit **Lösung stimmt nicht?** selbst nachrechnen lassen und eigene Züge ausprobieren.
+- **Die Partieanalyse hat einen Abschluss**: Am Ende fasst der Trainer zusammen, was gut war und woran ihr arbeitet. Der goldene Knopf führt gleich weiter.
 - **Figuren ziehen nicht mehr von selbst**: Legst du eine Figur zurück oder lässt sie auf einem unmöglichen Feld los, ist sie nicht mehr gewählt. Eine angetippte Figur lässt sich jetzt auch ziehen.
 - **Der Trainer spricht als Mensch**: Kein Satz nennt mehr das Programm im Hintergrund. Die Zeile mit Rechentiefe und Zeiten unter dem Brett ist weg.
 

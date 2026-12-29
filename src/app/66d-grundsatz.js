@@ -250,7 +250,8 @@ function grEnd(g) {
 function grSteps(i) {
   const r = grState().r[i],
     ok = mistState().ok;
-  const own = (r?.x || []).map(x => ({ x, done: !!ok[mistKey(x)] }));
+  // Was die Nachprüfung aussortiert hat, fragt der Trainer nicht noch einmal.
+  const own = (r?.x || []).filter(x => !mistState().nix[mistKey(x)]).map(x => ({ x, done: !!ok[mistKey(x)] }));
   return [...own, { done: (lpLoad().rules?.[i]?.day || '') >= (r?.day || '9') }];
 }
 // Offene Grundsätze, die jüngste Partie zuerst, darin der teuerste

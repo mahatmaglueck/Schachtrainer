@@ -9,7 +9,7 @@ namespace OCP {
 		public function __construct() { $this->pdo = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]); }
 		public function getQueryBuilder() { return new Query($this->pdo); }
 	}
-	/** Nur, was Humanness und Champions brauchen. */
+	/** Nur, was Humanness, Champions und das Nachprüfen brauchen. */
 	class Query {
 		private string $verb = ''; private string $cols = ''; private string $from = ''; private array $where = []; private array $order = [];
 		private ?int $max = null; private array $values = []; private array $row = [];
@@ -21,7 +21,11 @@ namespace OCP {
 		public function insert(string $t) { $this->verb = 'INSERT'; $this->from = $t; return $this; }
 		public function values(array $r) { $this->row = $r; return $this; }
 		public function delete(string $t) { $this->verb = 'DELETE'; $this->from = $t; return $this; }
+		public function update(string $t) { $this->verb = 'UPDATE'; $this->from = $t; return $this; }
+		public function set(string $c, string $p) { $this->row[$c] = $p; return $this; }
 		public function expr() { return $this; }
+		public function like(string $a, string $b): string { return "$a LIKE $b"; }
+		public function notLike(string $a, string $b): string { return "$a NOT LIKE $b"; }
 		public function eq(string $a, string $b): string { return "$a = $b"; }
 		public function neq(string $a, string $b): string { return "$a <> $b"; }
 		public function isNull(string $a): string { return "$a IS NULL"; }
@@ -51,6 +55,7 @@ namespace OCP {
 		public function executeStatement(): int {
 			if ($this->verb === 'INSERT') { return $this->go("INSERT INTO $this->from (" . implode(', ', array_keys($this->row)) . ') VALUES (' . implode(', ', $this->row) . ')')->rowCount(); }
 			if (!$this->where) { throw new \RuntimeException('Ohne Bedingung träfe es alle'); }
+			if ($this->verb === 'UPDATE') { return $this->go("UPDATE $this->from SET " . implode(', ', array_map(fn ($c, $p) => "$c = $p", array_keys($this->row), $this->row)) . $this->cond())->rowCount(); }
 			return $this->go("DELETE FROM $this->from" . $this->cond())->rowCount();
 		}
 	}

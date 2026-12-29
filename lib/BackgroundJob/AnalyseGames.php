@@ -37,6 +37,11 @@ class AnalyseGames extends TimedJob {
 				return;
 			}
 		}
+		// Danach werden gespeicherte Fehler nachgeprüft, mit höchstens der Hälfte der übrigen Zeit.
+		$left = $end - microtime(true);
+		if ($left > 20) {
+			$this->analyser->checkStored($left / 2);
+		}
 		// Was an Zeit übrig bleibt, gehört der Menschlichkeit. Neue Partien gehen immer vor.
 		$left = $end - microtime(true);
 		if ($left > 20) {

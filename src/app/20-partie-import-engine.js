@@ -214,7 +214,7 @@ function parseInfo(l) {
   return sc ? { t: sc[1], v: +sc[2], pv: pv ? pv[1].trim().split(' ') : [], depth: d ? +d[1] : 0 } : null;
 }
 /* liefert Bewertung aus Sicht von Weiß: {cp|mate, best, pv, depth, src} */
-function evalPos(fen, ms) {
+function evalPos(fen, ms, tief = 16) {
   const job = SF.q.then(async () => {
     const g = new Chess(fen),
       stm = g.turn(),
@@ -265,7 +265,7 @@ function evalPos(fen, ms) {
           }
         };
         SF.w.postMessage('position fen ' + fen);
-        SF.w.postMessage('go depth 16 movetime ' + ms);
+        SF.w.postMessage(`go depth ${tief} movetime ${ms}`);
       });
     }
     if (!SF.logged) {

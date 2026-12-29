@@ -475,7 +475,7 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
     except ValueError:
         return None
 
-    best = {}
+    best, ways, deep_at = {}, {}, set()
 
     async def ev(b, limit=t):
         if b.is_checkmate():
@@ -485,6 +485,7 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
         info = await SF_JOB.analyse(b, limit)
         if info.get("pv"):
             best[b.fen()] = info["pv"][0]
+            ways[b.fen()] = [m.uci() for m in info["pv"][:12]]
         s = info["score"].white()
         return ("mate", s.mate()) if s.is_mate() else ("cp", s.score())
 
@@ -534,12 +535,16 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
                 # Ein kurzes Matt zu übersehen bleibt lehrreich, auch wenn die Stellung gewonnen bleibt.
                 if not (mate_for(a) and (abs(a[1]) <= 3 or after < 1)):
                     evs[i] = ("cp", 1500 * before * sg)
+                    ways.pop(boards[i].fen(), None)
                     if here is None or here.uci() not in good:
                         best[boards[i].fen()] = chess.Move.from_uci(good[0])
+                else:
+                    deep_at.add(i)
                 if b[0] != "mate0" and not (mate_for(b, opp) and after == -1):
                     evs[i + 1] = ("cp", 1500 * after * sg)
             elif deep > 0:
                 deep -= 1
+                deep_at.add(i)
                 evs[i], evs[i + 1] = await ev(boards[i], longer), await ev(boards[i + 1], longer)
     finally:
         if client:
@@ -581,7 +586,10 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
                 mot[typ] += 1
                 if i >= 1 and best_here is not None and best_here.uci() != mv and len(ex) < 12:
                     reply = best.get(board.fen())
-                    ex.append({"t": typ, "ply": i, "fen": fens[i - 1], "pre": moves[i - 1], "best": best_here.uci(),
+                    way = ways.get(fens[i], [])
+                    # Nur mit der ganzen Zugfolge gilt eine Lösung als nachgeprüft.
+                    line = {"line": " ".join(way), **({"ok": 1} if i in deep_at else {})} if way and way[0] == best_here.uci() else {}
+                    ex.append({**line, "t": typ, "ply": i, "fen": fens[i - 1], "pre": moves[i - 1], "best": best_here.uci(),
                                "mine": mv, "reply": reply.uci() if reply else None, "loss": round(max(0.0, d) * 50)})
             if missed:
                 s["mmate"] += 1
@@ -604,6 +612,61 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
         s["acc"] = round(sum(acc) / len(acc))
     s["src"] = "server"
     return s
+
+
+async def check_uci(moves, color, ex, t=0.7):
+    """Gespeicherte Lösungen länger nachrechnen, mit denselben Grenzen wie Analyser::checkExamples der Nextcloud-App.
+    Je Halbzug False (kein Fehler) oder der beste Zug mit seiner Fortsetzung."""
+    sg = 1 if color == "w" else -1
+    boards = [chess.Board()]
+    try:
+        for m in moves:
+            b = boards[-1].copy(stack=False)
+            b.push_uci(m)
+            boards.append(b)
+    except ValueError:
+        return None
+
+    async def ev(b):
+        """Gewinnchance und Matt aus Sicht des Spielers, dazu der beste Weg."""
+        if b.is_checkmate():
+            return 1.0, True, []
+        if b.is_game_over():
+            return 0.0, False, []
+        info = await SF_JOB.analyse(b, t)
+        s = info["score"].white()
+        pv = [m.uci() for m in info.get("pv", [])[:12]]
+        if s.is_mate():
+            return (1.0, True, pv) if s.mate() * sg > 0 else (-1.0, False, pv)
+        return sg * (2 / (1 + math.exp(-0.00368208 * max(-2000, min(2000, s.score())))) - 1), False, pv
+
+    def lost(a, b, limit):
+        return a[0] - b[0] >= limit or (a[1] and not b[1])
+
+    out = {}
+    for e in ex:
+        i, old = e["ply"], e["best"]
+        if not 1 <= i < len(moves):
+            continue
+        a, m = await ev(boards[i]), await ev(boards[i + 1])
+        if not a[2]:
+            continue
+        if not lost(a, m, 0.1):
+            out[i] = False
+            continue
+        way = a[2]
+        if way[0] != old:
+            b = boards[i].copy(stack=False)
+            try:
+                b.push_uci(old)
+            except ValueError:
+                b = None
+            after = await ev(b) if b else None
+            # Die gespeicherte Lösung ist etwa gleich gut: Sie bleibt, mit ihrer eigenen Fortsetzung.
+            if after and not lost(a, after, 0.08):
+                way = [old, *after[2]][:12]
+        out[i] = {"best": way[0], "line": " ".join(way)}
+    return out
 
 
 async def analyse_games(games, progress, base_pct=20, span_pct=75):

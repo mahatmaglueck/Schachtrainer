@@ -23,7 +23,7 @@ Senfgelber Pullover, Bleistift hinterm Ohr, Notizbuch.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#theo) 777
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#theo) 770
 
 - ElevenLabs-Kennung: `M86UWlJXeRGijO9VCCo0`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:

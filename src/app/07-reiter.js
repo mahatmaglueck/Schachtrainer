@@ -225,7 +225,7 @@ function clearTacticTools() {
   const r = $('preprow');
   if (r.dataset.tools !== 'tactic') return;
   boardTools(r, null);
-  $('tacChat').remove();
+  for (const id of ['tacChat', 'tacProbe', 'tacZweifel']) $(id).remove();
   for (const id of ['prepa', 'prepb']) {
     $(id).removeAttribute('aria-label');
     $(id).removeAttribute('title');
