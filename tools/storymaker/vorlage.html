@@ -123,9 +123,12 @@ let S=leer(),schritt=0,teil=0,geschafft=false
 const MERK='schachtrainer-storymaker'
 try{const x=JSON.parse(localStorage.getItem(MERK)||'null');if(x?.teile)S={...leer(),...x,teile:x.teile.map((t,i)=>({...teilNeu(i===x.teile.length-1),...(t.blasen?{}:{art:{geschichte:t.geschichte?'text':'blasen',danach:t.danach?'text':'blasen'}}),...t}))}}catch(e){}
 let uhr
-function merken(){clearTimeout(uhr);uhr=setTimeout(()=>{let t='Automatisch gespeichert, nur auf diesem Gerät.'
+function merken(){clearTimeout(uhr);uhr=setTimeout(sichern,250)}
+// Wer die Seite sofort nach dem Tippen schließt, verliert nichts.
+addEventListener('pagehide',()=>{if(uhr)sichern()})
+function sichern(){clearTimeout(uhr);uhr=0;let t='Automatisch gespeichert, nur auf diesem Gerät.'
  try{localStorage.setItem(MERK,JSON.stringify(S))}catch(e){try{localStorage.setItem(MERK,JSON.stringify({...S,teile:S.teile.map(t=>({...t,bild:''}))}));t='Texte gespeichert. Für die Bilder fehlt der Platz, wähle sie nach einem Neustart noch einmal.'}catch(e){t='Dieser Browser speichert nichts. Lade den Ordner herunter, bevor du die Seite schließt.'}}
- $('#gespeichert').textContent=t},250)}
+ $('#gespeichert').textContent=t}
 
 /* ---------- Text aufbereiten ---------- */
 // Gerade Anführungszeichen werden zu deutschen, so wie überall in der App

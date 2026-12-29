@@ -13,6 +13,11 @@ module.exports=async function gegner(browser,out){
  const art=n=>Object.keys(SOLL).find(k=>SOLL[k].includes(n)),N=Object.keys(ANSICHT)
  await Promise.all([0,1,2,3].map(async t=>{for(const n of N.filter((_,i)=>i%4===t))await seite(browser,{width:t%2?390:1280,height:800},'de',n,async p=>{
   await p.waitForFunction(x=>!!document.querySelector('[data-kr=gg]')===x&&(ggZiel()?.art||'')===(x?ggZiel().art:''),!!art(n)).catch(()=>{});assert.deepEqual(await p.evaluate(()=>[ggZiel()?.art||'',kmListe([...document.querySelectorAll('#spKreise,#zkreise')].find(e=>e.getClientRects().length)).filter(b=>b.dataset.kr==='gg').length]),[art(n),+!!art(n)])})}))
+ // Zurück am Brett: von jeder Aufgabe wieder zu ihr. Eine gelöste Taktik macht der nächsten Platz, eine nachgespielte Partie beginnt von vorn, und wo die App selbst zieht, darf die Stellung weiter sein.
+ const weg=N.filter(n=>art(n)&&n!=='botEnde'),frei=['geloest','nachspielenEnde','gegnerUeben','gegnerLernen']
+ await Promise.all([0,1,2,3].map(async t=>{for(const n of weg.filter((_,i)=>i%4===t))await seite(browser,{width:390,height:844},'de',n,async p=>{
+  if(n==='bot')await p.evaluate(()=>{game.move('e4');game.move('e5');draw()});const st=()=>p.evaluate(()=>JSON.stringify([view,mode,bzActive()?zVarStartFen():curFullFen()])),vor=await st(),gleich=s=>frei.includes(n)?JSON.stringify(JSON.parse(s).slice(0,2)):s
+  await p.evaluate(()=>ggHier(ggZiel(),'Mila'));await p.waitForFunction(()=>mode==='duo');await p.locator('#spback').click();await p.waitForFunction(()=>mode!=='duo');for(let i=0;i<40&&gleich(await st())!==gleich(vor);i++)await p.waitForTimeout(50);await p.waitForTimeout(350);assert.equal(gleich(await st()),gleich(vor))})}))
  await Promise.all([[390,844,'light','de'],[1280,900,'dark','de'],[320,640,'light','ru']].map(r=>wege(browser,out,...r)))
  console.log('PASS: Gegen einen Gegner spielen: an '+(N.length-SOLL[''].length)+' von '+N.length+' Brettern, Einladen, E-Brett, selbes Gerät, Stellung ausspielen und zurück')
 }

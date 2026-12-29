@@ -24,7 +24,7 @@ async function tacOpen() {
   }
   if (TC.busy) TC.state = 'idle';
   await tacStatus();
-  if (TC.info && TC.info.count && TC.state != 'try') tacNext();
+  if (TC.info && TC.info.count && TC.state != 'try' && !TC.p?.lp) tacNext();
 }
 async function tacStatus() {
   try {

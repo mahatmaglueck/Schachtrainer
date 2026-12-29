@@ -4,7 +4,8 @@
    Was gespielt wird, sagt ggZiel: Eine Eröffnung lernen beide gemeinsam (73b), aus der Grundstellung wird es eine Partie,
    jede andere Stellung spielen beide gegeneinander aus. Eine ausgespielte Stellung ist eine Übung: keine Wertung, nichts unter „Partien“.
    Nichts davon gibt es, wo schon ein Mensch gegenübersitzt, in Prüfungen, gegen die Uhr und bei Minispielen mit eigenen Regeln. */
-const GG = { ziel: null, brett: null, lauf: 0, tm: null };
+// noch: öffnet die nachgespielte Partie noch einmal
+const GG = { ziel: null, brett: null, lauf: 0, tm: null, noch: null };
 const GG_NIE = ['match', 'lichess', 'duo', 'mini'];
 
 // Nur, was es auf dem Brett noch gibt: Der Server nimmt keine Rochade ohne König und Turm am Platz und kein en passant ohne Bauern.
@@ -159,7 +160,28 @@ async function ggSuche() {
 function ggHeim() {
   const v = view,
     m = mode;
-  if (v === 'spiel') return null;
+  if (v === 'spiel') {
+    if (m === 'gm' || m === 'discuss') return GG.noch;
+    spSave();
+    return m === 'play' && spRaw() ? spResume : null;
+  }
+  // Der Wechsel räumt auf und lädt Neues. Die Aufgabe von vorhin geht vor.
+  if (m === 'tactic' || m === 'prep') {
+    const S = m === 'prep' ? PR : TC,
+      alt = { ...S },
+      runde = lpFreeRound;
+    return () => {
+      setView(v);
+      Object.assign(S, alt, { request: (S.request || 0) + 1 });
+      lpFreeRound = runde;
+      flip = (m === 'prep' ? side : TC.me) === 'b';
+      draw();
+      if (m === 'prep') {
+        renderPrepInfo();
+        renderTrainList();
+      } else renderTac();
+    };
+  }
   if (bzActive()) {
     const { i, k, fen, st, u, mode: zm } = Z;
     return () => {
@@ -176,12 +198,16 @@ function ggHeim() {
 }
 function ggHier(z, n) {
   n = n.trim() || T('zz.gast');
-  const heim = ggHeim();
-  if (z.art === 'partie') return zzPlatz(() => zzStart(n, z.ich, 'off'));
-  if (z.art === 'lernen') zlStart(n, z.ich, { k: z.k, z: z.z, st: z.st });
-  else zzStellung(n, z.ich, z.fen);
-  ZZ.heim = heim;
-  spSync();
+  const heim = ggHeim(),
+    los = () => {
+      if (z.art === 'partie') zzStart(n, z.ich, 'off');
+      else if (z.art === 'lernen') zlStart(n, z.ich, { k: z.k, z: z.z, st: z.st });
+      else zzStellung(n, z.ich, z.fen);
+      ZZ.heim = heim;
+      spSync();
+    };
+  if (z.art === 'partie') zzPlatz(los);
+  else los();
 }
 async function ggEinladen(z, wer) {
   try {
@@ -237,6 +263,18 @@ function ggTaste(e) {
 /* Einhängen: Am Analysebrett blättert man, ohne dass die Kreise neu gemalt werden. */
 function ggAnalyse() {
   krSetzen($('krVornZ'), ggDa() + bgKnopf());
+}
+{
+  const g0 = gmPlay,
+    r0 = rnOpen;
+  gmPlay = function () {
+    GG.noch = () => g0.apply(this, arguments);
+    return g0.apply(this, arguments);
+  };
+  rnOpen = function () {
+    GG.noch = () => r0.apply(this, arguments);
+    return r0.apply(this, arguments);
+  };
 }
 {
   const z0 = renderZen,
