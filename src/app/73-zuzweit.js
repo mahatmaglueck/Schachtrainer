@@ -21,6 +21,8 @@ const ZZ_KEY = 'ot-duo',
   ZZ_ZEIT = [...PR_ZEIT, '30+0'];
 EXTM.push('duo');
 const zzLive = () => ZZ.on && !ZZ.res;
+// Nach dem Ende ruht das Brett, auch wenn die Stellung noch Züge hergäbe.
+const zzDarf = () => zzLive();
 const zzAnders = c => (c === 'w' ? 'b' : 'w');
 const zzName = c => (c === ZZ.ich ? hjName() : ZZ.n);
 const zzZahl = () => ZZ.g.history().length;

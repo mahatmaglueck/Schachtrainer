@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '5b67ab7b49') return;
+if (bau === 'e6c614a2ce') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -2134,7 +2134,7 @@ last,
 sel,
 marks: mk,
 dests: mini ? mgDests() : undefined,
-move: !strategyField(),
+move: !strategyField() && (mode !== 'duo' || zzDarf()),
 onTap: n => tap(n, parse(curFen())),
 });
 animate(B);
