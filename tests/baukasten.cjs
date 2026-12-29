@@ -36,7 +36,7 @@ const FORMEN=[
  ['partieende',async p=>{await p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';game.load_pgn('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6');draw();CO.stats={acc:[],praise:0,inacc:0};PG.over={res:'1-0',why:'resign'};finishTrainerGame()});await p.locator('.geCard').waitFor()},'.geCard'],
  ['zugleiste',p=>p.evaluate(require('./review-fixture.cjs')),'#znav'],
  ['auswertung',async()=>{},'#zen .zcard'],
- ['teilen',p=>tippe(p.locator('#zshare')),'#sow .ced']
+ ['teilen',p=>tippe(p.locator('#zshare')),'#bdTool']
 ]
 async function sammeln(browser,port){
  const P=plan(),p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE',colorScheme:'light'});p.setDefaultTimeout(6000);try{

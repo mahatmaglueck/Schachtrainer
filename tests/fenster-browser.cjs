@@ -1,10 +1,10 @@
-/* Die vier Fenster: Neue Partie, Person wählen, Bestätigen, Teilen. Gleiches Verhalten, nichts geht versehentlich verloren. */
+/* Die drei Fenster: Person wählen, Bestätigen, „Woher kommst du?“. Gleiches Verhalten, nichts geht versehentlich verloren. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function windows(browser,out){
  const runs=[[320,568,'light','de'],[390,844,'dark','de'],[768,1024,'light','de'],[1280,800,'light','de'],[320,568,'dark','ru']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  await Promise.all(runs.map(r=>one(browser,out,...r)))
- console.log('PASS: Vier Fenster in fünf Größen, Abbrechen ändert nichts, Fokus kehrt zurück')
+ console.log('PASS: Drei Fenster in fünf Größen, Abbrechen ändert nichts, Fokus kehrt zurück')
 }
 async function one(browser,out,width,height,theme,lang){
  seed({state:{lm:{},endg:{}},hero:{xp:40,done:{dorf1:1},pro:true,stgV:1,stg:99}})
@@ -42,7 +42,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.locator('#askw [data-yes]').click();await p.waitForFunction(()=>document.querySelector('#askw [role=alert]').textContent==='Nicht geklappt.');assert.deepEqual(await p.evaluate(()=>res),[]);await fits('askw')
   await p.locator('#askw [data-yes]').click();await p.waitForFunction(()=>res.length===2);assert.deepEqual((await p.evaluate(()=>res)).sort(),['done',true].sort());await back('Bestätigen')
   // Ohne Fokus (der gedrückte Knopf ist weg) gehört Escape trotzdem dem obersten Fenster
-  await from();await p.evaluate(()=>shareBox('Teilen','<p>Inhalt</p>'));await ask();await p.evaluate(()=>document.activeElement.blur());await p.keyboard.press('Escape');assert.deepEqual(await p.evaluate(()=>[$('askw').classList.contains('hide'),$('sow').classList.contains('hide')]),[true,false]);await p.evaluate(()=>document.activeElement.blur());await p.keyboard.press('Escape');assert.ok(await shut())
+  await from();await p.evaluate(()=>personBox('probe','Wählen',[]));await ask();await p.evaluate(()=>document.activeElement.blur());await p.keyboard.press('Escape');assert.deepEqual(await p.evaluate(()=>[$('askw').classList.contains('hide'),$('personw').classList.contains('hide')]),[true,false]);await p.evaluate(()=>document.activeElement.blur());await p.keyboard.press('Escape');assert.ok(await shut())
   // Schließt man, während sie läuft, zählt das Ergebnis trotzdem
   await p.evaluate(()=>{window.res=[];askBox('Löschen?',{yes:'Löschen',run:()=>new Promise(r=>window.goOn=r),done:()=>res.push('done')}).then(x=>res.push(x))});await p.locator('#askw [data-yes]').click();await p.waitForFunction(()=>window.goOn);await p.keyboard.press('Escape');assert.deepEqual(await p.evaluate(()=>res),[])
   await p.evaluate(()=>goOn());await p.waitForFunction(()=>res.length===2)
@@ -79,8 +79,8 @@ async function one(browser,out,width,height,theme,lang){
   // Trainer direkt nach Gegner: nichts vom einen steht im anderen
   await p.evaluate(()=>{openPicker('gegner');openCoaches()});assert.deepEqual(await p.evaluate(()=>[$('personw').contains($('cobody')),$('personw').contains($('pkbody')),PK.open,document.querySelectorAll('.cedw:not(.hide)').length]),[true,false,false,1]);await p.keyboard.press('Escape');assert.ok(await shut())
 
-  // 4 · Teilen, darüber eine Rückfrage: erst schließt die Rückfrage, dann Teilen
-  await from();await p.evaluate(()=>shareBox('Teilen','<p>Inhalt</p>'));await fits('sow');await ask();await fits('askw');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>!$('sow').classList.contains('hide')&&!$('sow').inert&&$('askw').classList.contains('hide')),true,'Teilen bleibt offen');await p.keyboard.press('Escape');await back('Teilen')
+  // 4 · Auswahl, darüber eine Rückfrage: erst schließt die Rückfrage, dann die Auswahl
+  await from();await p.evaluate(()=>personBox('probe','Wählen',[]));await fits('personw');await ask();await fits('askw');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>!$('personw').classList.contains('hide')&&!$('personw').inert&&$('askw').classList.contains('hide')),true,'Auswahl bleibt offen');await p.keyboard.press('Escape');await back('Auswahl')
   // Exportieren braucht keine Seite: PGN und Pfeile sind Kreise am Brett, die Studie steht bei den Eröffnungen
   await p.evaluate(()=>{navigator.clipboard.writeText=async t=>{window.kopie=t};setView('auto')});await tippe(p.locator('#krSeite [data-kr=pgn]'));await p.waitForFunction(()=>window.kopie===pgn());const pf=await p.evaluate(()=>arrowsOn);await tippe(p.locator('#krSeite [data-kr=pfeile]'));assert.equal(await p.evaluate(()=>arrowsOn),!pf);await tippe(p.locator('#krSeite [data-kr=pfeile]'))
   await p.evaluate(()=>lwPage());await p.locator('#lwStudie').click();await p.waitForFunction(()=>window.kopie.split('[Event ').length-1===REP.length);assert.ok(await shut());await p.keyboard.press('Escape')

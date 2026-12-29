@@ -3,10 +3,7 @@
   if (b && window.__SERVER) {
     b.classList.remove('hide');
     b.onclick = () => {
-      soShareOpen().catch(e => {
-        stErr(e);
-        rnError();
-      });
+      soShareOpen();
     };
   }
 }

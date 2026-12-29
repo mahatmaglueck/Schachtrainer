@@ -1,5 +1,5 @@
 /* ================= Die Fenster =================
-   Neue Partie (#ngw, 12-uhr-analysebrett-zen.js), Person wählen, Bestätigen, Teilen, dazu einmal „Woher kommst du?“ (31a-willkommen.js). Mehr gibt es nicht (docs/design.md, „Fenster“).
+   Neue Partie (#ngw, 12-uhr-analysebrett-zen.js), Person wählen, Bestätigen, dazu einmal „Woher kommst du?“ (31a-willkommen.js). Mehr gibt es nicht (docs/design.md, „Fenster“).
    Alle: Escape und Kreuz schließen, der Fokus bleibt im Fenster und kehrt danach zurück. */
 
 /* Bestätigen. Liefert true oder false. Der Fokus steht immer auf „Abbrechen“.
@@ -66,11 +66,6 @@ function askBox(title, o = {}) {
         });
     };
   });
-}
-
-/* Teilen: Rätsel, Aufgabe, Stellung. Der Aufrufer füllt den Inhalt. */
-function shareBox(title, body = '') {
-  return hjModal('sow', icon('link') + ' ' + esc(title), body);
 }
 
 /* Person wählen: Gegner, Trainer oder Spieler suchen. nodes sind feste Bausteine aus dem Gerüst.

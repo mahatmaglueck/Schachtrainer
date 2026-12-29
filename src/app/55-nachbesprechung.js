@@ -209,8 +209,11 @@ function rnWrite(r, payload) {
   });
 }
 function rnShare(r, i) {
-  const w = shareBox(
-    T('rn.share'),
+  if (bdToggle('sow')) return;
+  // Ein Feld unter dem Brett wie jedes Teilen (71i-teilen.js). Blättert man weiter, schließt es.
+  bdPanel(
+    'sow',
+    icon('link') + ' ' + esc(T('rn.share')),
     '<div class="rnShare"><b>' +
       esc(r.labels[i]) +
       '</b><p class="hint">' +
@@ -229,6 +232,8 @@ function rnShare(r, i) {
       '</label>' +
       rnButton('rnGrant', 'rn.share', true) +
       '<p id="rnMsg" role="status"></p><div id="rnLinks"></div></div>',
+    null,
+    () => RN?.i,
   );
   const find = $('rnFind'),
     grant = $('rnGrant'),
@@ -236,7 +241,7 @@ function rnShare(r, i) {
     people = $('rnPeople'),
     links = $('rnLinks'),
     ask = $('rnAsk');
-  const current = () => RN === r && find.isConnected && !w.classList.contains('hide');
+  const current = () => RN === r && find.isConnected;
   let selected = null,
     seq = 0,
     timer,
