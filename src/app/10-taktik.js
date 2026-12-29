@@ -247,7 +247,8 @@ async function tacNext() {
   TC.pieceShown = false;
   TC.hintStage = 0;
   TC.tipp = 0;
-  TC.weg = TC.probe = TC.line = TC.rt = null;
+  TC.weg = TC.probe = TC.line = TC.rt = TC.ln = null;
+  TC.eigen = [];
   TC.hinted = false;
   TC.help = false;
   TC.done = false;
@@ -1169,7 +1170,7 @@ function tacVClear() {
   clearTimeout(TC.pt);
   TC.playing = false;
   TC.vh = null;
-  TC.vg = null;
+  TC.vg = TC.ln = null;
   TC.vi = 0;
   TC.v0 = 0;
 }
@@ -1182,7 +1183,7 @@ function tacVInit(from) {
   TC.vg = null;
 }
 function tacView(i) {
-  const h = TC.vh;
+  const h = tacZuege();
   if (!h || !TC.p) return;
   i = Math.max(0, Math.min(h.length, i));
   TC.vi = i;
@@ -1193,6 +1194,11 @@ function tacView(i) {
     for (let k = 0; k < i; k++) mvUci(g, h[k].u);
     TC.vg = g;
     TC.arrow = h[i].u;
+  } else if (TC.ln) {
+    const g = new Chess(TC.p.fen);
+    h.forEach(m => mvUci(g, m.u));
+    TC.vg = g;
+    TC.arrow = null;
   } else {
     TC.vg = null;
     TC.arrow = null;
@@ -1207,6 +1213,7 @@ function tacStop() {
 function tacPlay(from) {
   const h = TC.vh;
   if (!h) return;
+  TC.ln = null;
   tacStop();
   TC.playing = true;
   tacView(from != null ? from : TC.vi >= h.length ? 0 : TC.vi);
@@ -1260,21 +1267,18 @@ function tacMotif(p) {
   return ['endgame', 'opening'].includes(k) && t.some(x => x.startsWith('mateIn')) ? '' : k;
 }
 function tacStep() {
-  const h = TC.vh;
+  const h = tacZuege();
   if (mode != 'tactic' || !TC.p || !h || !h.length || !(TC.state == 'solved' || TC.state == 'show')) return null;
-  if (TC.probe) return { x: TC.msg, h: '', bind() {} };
   const i = TC.vi,
     N = h.length,
-    f = TC.p.fen.split(' '),
-    bl = f[1] == 'b',
-    n0 = +f[5] || 1,
+    bl = TC.p.fen.split(' ')[1] == 'b',
     col = c => T(c == 'w' ? 'own.white' : 'own.black');
-  const num = k => {
-    const n = n0 + Math.floor((k + (bl ? 1 : 0)) / 2);
-    return h[k].c == 'w' ? n + '.' : n + '…';
-  };
+  const num = k => zlZahl(TC.p.fen, k),
+    neben = TC.ln && tacZeilenText(i);
   let x;
-  if (TC.weg?.on) x = wegStep();
+  if (TC.probe) x = TC.msg;
+  else if (neben) x = neben;
+  else if (TC.weg?.on && !TC.ln) x = wegStep();
   else if (i == 0) x = T('tac.st.start', { c: col(bl ? 'b' : 'w') });
   else {
     const m = h[i - 1],
@@ -1287,7 +1291,7 @@ function tacStep() {
         : /x/.test(m.san)
           ? ' · ' + T('tac.st.cap')
           : '';
-    if (i >= N) {
+    if (i >= N && !TC.ln) {
       // Den letzten Zug zeigen schon Zugleiste und Zugkette. So ist die Erklärung zu sehen, ohne aufzuklappen.
       x = TC.msg + (/#/.test(m.san) ? ` <span data-still>${esc(T('tac.st.mate'))}</span>` : '');
       const motif = TC.own ? '' : tacMotif(TC.p);
@@ -1296,26 +1300,12 @@ function tacStep() {
       x += TC.nach || '';
     }
   }
-  // Blättern geht über die eine Zugleiste unter dem Brett. Hier steht nur die Zugfolge zum Antippen.
-  const html =
-    '<div class="tsl">' +
-    h
-      .map(
-        (m, k) =>
-          `<button type="button" data-sk="${k + 1}"${k + 1 == i ? ' class="on" aria-current="step"' : m.c == TC.me ? '' : ' class="op"'}>${esc(num(k) + ' ' + de(m.san))}</button>`,
-      )
-      .join('') +
-    '</div>';
-  const bind = el =>
-    el.querySelectorAll('[data-sk]').forEach(
-      b =>
-        (b.onclick = e => {
-          e.stopPropagation();
-          tacStop();
-          tacView(+b.dataset.sk);
-        }),
-    );
-  return { x, h: html, bind };
+  // Blättern geht über die eine Zugleiste unter dem Brett. Hier stehen nur die Züge zum Antippen.
+  const versuch = TC.eigen.indexOf(TC.probe),
+    an = TC.probe
+      ? { id: versuch < 0 ? 'weg' : 'eigen' + versuch, i: TC.probe.us.length + 1 }
+      : { id: TC.ln?.id || 'weg', i };
+  return { x, h: zlHtml(TC.p.fen, tacZeilen(), an), bind: el => zlBind(el, tacZu) };
 }
 function tacRate() {
   const el = $('tacrate'),

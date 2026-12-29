@@ -2328,6 +2328,12 @@ tl.copy,Kopieren,Copy,Copiar,Copier,Copiar,复制,Копировать,Kopiëren
 tl.file,Als Datei,As a file,Como archivo,En fichier,Como arquivo,存为文件,Файлом,Als bestand,Come file,Jako plik,ファイルで保存
 tl.more,Weitergeben,Pass on,Compartir,Partager,Compartilhar,转发,Поделиться,Doorgeven,Condividi,Przekaż dalej,共有
 tl.server,Das geht nur in der Nextcloud.,This only works in Nextcloud.,Esto solo funciona en Nextcloud.,Cela ne marche que dans Nextcloud.,Isso só funciona no Nextcloud.,此功能仅在 Nextcloud 中可用。,Это работает только в Nextcloud.,Dit werkt alleen in Nextcloud.,Funziona solo in Nextcloud.,To działa tylko w Nextcloud.,Nextcloud でのみ使えます。
+zg.brillant,brillanter Zug,brilliant move,jugada brillante,coup brillant,lance brilhante,妙着,блестящий ход,briljante zet,mossa brillante,świetny ruch,妙手
+zg.stark,starker Zug,strong move,jugada fuerte,coup fort,lance forte,好着,сильный ход,sterke zet,mossa forte,mocny ruch,好手
+zg.interessant,interessanter Zug,interesting move,jugada interesante,coup intéressant,lance interessante,有趣的着法,интересный ход,interessante zet,mossa interessante,ciekawy ruch,面白い手
+zg.ungenau,ungenauer Zug,inaccurate move,jugada imprecisa,coup imprécis,lance impreciso,不精确的着法,неточный ход,onnauwkeurige zet,mossa imprecisa,niedokładny ruch,不正確な手
+zg.fehler,Fehler,mistake,error,erreur,erro,错着,ошибка,fout,errore,błąd,悪手
+zg.patzer,grober Patzer,blunder,error grave,grosse erreur,erro grave,大漏着,грубая ошибка,grove blunder,errore grave,gruby błąd,大悪手
 zt.zug,1 Zug,1 move,1 jugada,1 coup,1 lance,1步,Ходов: 1,1 zet,1 mossa,Ruchy: 1,1手
 zt.zuege,{n} Züge,{n} moves,{n} jugadas,{n} coups,{n} lances,{n}步,Ходов: {n},{n} zetten,{n} mosse,Ruchy: {n},{n}手
 zt.hoch,Drei Stellungen allein gelöst. Ab jetzt brauchst du bis zum Gewinn einen Zug mehr.,Three positions solved on your own. From now on it takes one more move to win something.,Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.,"Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.",Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.,你独立解出了三个局面。从现在起，要多走一步才能得利。,Три позиции решены без помощи. Теперь до выигрыша нужен ещё один ход.,Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.,Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.,Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.,3つの局面を自力で解いた。これからは、得をするまでにもう1手必要になる。

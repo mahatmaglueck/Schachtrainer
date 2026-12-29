@@ -64,7 +64,7 @@ function gRender() {
     $('gstats').innerHTML = ['mmate', 'blun', 'mist', 'inacc']
       .map(
         k =>
-          `<span><i data-ui="background" style="--ui-background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k] || 0}</b></span>`,
+          `<span><i data-ui="background" style="--ui-background:${BADGE[k][1]}"></i>${CL[k][0]}: <b>${c[k] || 0}</b></span>`,
       )
       .join('');
   } else $('gstats').innerHTML = '';
@@ -80,14 +80,10 @@ function countMine() {
 
 /* ---- Schlüsselmomente: deine Fehler + starke Züge ---- */
 const BADGE = {
-  book: ['T', ART.info],
-  mmate: ['#', ART.error],
-  blun: ['??', ART.error],
-  mist: ['?', ART.amber55],
-  inacc: ['?!', ART.gold],
-  great: ['!', ART.success],
-  best: ['★', ART.success],
-  good: ['✓', ART.leaf49],
+  book: ['T', 'var(--acc)'],
+  best: ['★', zgFarbe()],
+  good: ['✓', zgFarbe()],
+  ...Object.fromEntries(Object.entries(ZGT_ART).map(([k, q]) => [k, [q, zgFarbe(q)]])),
 };
 const LABEL = {
   ...Object.fromEntries(Object.entries(CL).map(([k, v]) => [k, v[0]])),
@@ -384,22 +380,24 @@ function zNavLbl() {
   if (ZV) {
     $('zprev').disabled = false;
     $('zfirst').disabled = false;
-    $('znext').disabled = true;
+    $('znext').disabled = !Z.eigen?.us[ZV.g.history().length];
     $('zlast').disabled = false;
     $('zvlbl').textContent = T('var.lbl', { n: ZV.g.history().length });
     return;
   }
   $('zfirst').disabled = $('zprev').disabled;
   $('zlast').disabled = $('znext').disabled;
-  let t = '';
+  let t = '',
+    q = '';
   if (Z.mode == 'puzzle') {
     const N = (P.list || []).length;
     t = N ? `Puzzle ${P.n + 1} / ${N}` : '';
   } else {
     const i = Z.i || 0;
     t = i ? `${Math.floor((i - 1) / 2) + 1}${(i - 1) % 2 ? '…' : '.'} ${de(GV.san[i - 1] || '')}` : 'Start';
+    if (i && GV.cls.length) q = zgArt(i - 1);
   }
-  $('zvlbl').textContent = t;
+  $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}</span>`;
 }
 function goPos(i, summary = false) {
   ZV = Z.weg = null;
@@ -412,6 +410,8 @@ function goPos(i, summary = false) {
   i = Math.max(0, Math.min(GV.san.length, i));
   Z.st = 'view';
   Z.i = i;
+  // Die Zugliste zum Fehler bleibt stehen, solange man in ihren Zügen blättert.
+  if (Z.ast != null && (summary || i < zAstVor() || i > Z.ast + ZL_WEIT)) Z.ast = Z.eigen = null;
   Z.k = i > 0 ? i - 1 : null;
   Z.sel = null;
   Z.msg = '';
@@ -709,7 +709,11 @@ function renderZen() {
   }
   // Karte
   $('zen').classList.toggle('reviewSummary', zOverview());
-  if (!zOverview()) zCard(lesson);
+  if (!zOverview()) {
+    if (lesson) Z.ast = Z.k;
+    zCard(lesson);
+    zZugliste();
+  }
   // Zeitleiste
   const n = GV.san.length,
     keys = keyMoves();
@@ -805,7 +809,7 @@ function zCard(lesson) {
     cc = lesson || (c && c.src == 'claude' ? { ...c, label: isBook(k) ? 'Theorie' : '' } : autoComment(k));
   if (cc.besser && isErr(k) && Z.open) pRemember(k, 'help');
   // Bei einem Fehler führt „Warum?“ Zug für Zug durch die bessere Folge.
-  renderComment(tx, lesson && cc.besser ? { ...cc, warum: '', weg: () => zWegAuf(k) } : cc);
+  renderComment(tx, lesson && cc.besser ? { ...cc, liste: true, warum: '', weg: () => zWegAuf(k) } : cc);
   lpReport(tx, fen, GV.uci[k], k);
   lpShowNotes(tx, GV.trainerNotes?.[k]);
   if (c && c.src == 'claude') {
@@ -847,7 +851,8 @@ function renderComment(el, c) {
   zFolge(el, c.folge);
   if (c.besser) {
     const b = document.createElement('p');
-    b.className = 'zbt';
+    // Steht der bessere Zug schon in der Zugliste, wird der Satz nur gesprochen.
+    b.className = c.liste ? 'zbt vh' : 'zbt';
     const l = document.createElement('span');
     l.className = 'zl';
     l.textContent = c.label || 'Besser';

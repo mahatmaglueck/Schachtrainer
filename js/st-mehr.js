@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("054ad81498");
+mehrPasst("8d3b3ddd2f");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -1355,7 +1355,8 @@ TC.step = 0;
 TC.pieceShown = false;
 TC.hintStage = 0;
 TC.tipp = 0;
-TC.weg = TC.probe = TC.line = TC.rt = null;
+TC.weg = TC.probe = TC.line = TC.rt = TC.ln = null;
+TC.eigen = [];
 TC.hinted = false;
 TC.help = false;
 TC.done = false;
@@ -2243,7 +2244,7 @@ function tacVClear() {
 clearTimeout(TC.pt);
 TC.playing = false;
 TC.vh = null;
-TC.vg = null;
+TC.vg = TC.ln = null;
 TC.vi = 0;
 TC.v0 = 0;
 }
@@ -2256,7 +2257,7 @@ TC.vi = TC.vh.length;
 TC.vg = null;
 }
 function tacView(i) {
-const h = TC.vh;
+const h = tacZuege();
 if (!h || !TC.p) return;
 i = Math.max(0, Math.min(h.length, i));
 TC.vi = i;
@@ -2267,6 +2268,11 @@ const g = new Chess(TC.p.fen);
 for (let k = 0; k < i; k++) mvUci(g, h[k].u);
 TC.vg = g;
 TC.arrow = h[i].u;
+} else if (TC.ln) {
+const g = new Chess(TC.p.fen);
+h.forEach(m => mvUci(g, m.u));
+TC.vg = g;
+TC.arrow = null;
 } else {
 TC.vg = null;
 TC.arrow = null;
@@ -2281,6 +2287,7 @@ TC.playing = false;
 function tacPlay(from) {
 const h = TC.vh;
 if (!h) return;
+TC.ln = null;
 tacStop();
 TC.playing = true;
 tacView(from != null ? from : TC.vi >= h.length ? 0 : TC.vi);
@@ -2332,21 +2339,18 @@ k = TAC_MOTIFS.find(k => t.includes(k)) || '';
 return ['endgame', 'opening'].includes(k) && t.some(x => x.startsWith('mateIn')) ? '' : k;
 }
 function tacStep() {
-const h = TC.vh;
+const h = tacZuege();
 if (mode != 'tactic' || !TC.p || !h || !h.length || !(TC.state == 'solved' || TC.state == 'show')) return null;
-if (TC.probe) return { x: TC.msg, h: '', bind() {} };
 const i = TC.vi,
 N = h.length,
-f = TC.p.fen.split(' '),
-bl = f[1] == 'b',
-n0 = +f[5] || 1,
+bl = TC.p.fen.split(' ')[1] == 'b',
 col = c => T(c == 'w' ? 'own.white' : 'own.black');
-const num = k => {
-const n = n0 + Math.floor((k + (bl ? 1 : 0)) / 2);
-return h[k].c == 'w' ? n + '.' : n + '…';
-};
+const num = k => zlZahl(TC.p.fen, k),
+neben = TC.ln && tacZeilenText(i);
 let x;
-if (TC.weg?.on) x = wegStep();
+if (TC.probe) x = TC.msg;
+else if (neben) x = neben;
+else if (TC.weg?.on && !TC.ln) x = wegStep();
 else if (i == 0) x = T('tac.st.start', { c: col(bl ? 'b' : 'w') });
 else {
 const m = h[i - 1],
@@ -2359,7 +2363,7 @@ x += /#/.test(m.san)
 : /x/.test(m.san)
 ? ' · ' + T('tac.st.cap')
 : '';
-if (i >= N) {
+if (i >= N && !TC.ln) {
 x = TC.msg + (/#/.test(m.san) ? ` <span data-still>${esc(T('tac.st.mate'))}</span>` : '');
 const motif = TC.own ? '' : tacMotif(TC.p);
 if (motif) x += ` <strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
@@ -2367,25 +2371,11 @@ if (m.san.endsWith('#')) x += ' ' + esc(mateExplanation(TC.g.fen()));
 x += TC.nach || '';
 }
 }
-const html =
-'<div class="tsl">' +
-h
-.map(
-(m, k) =>
-`<button type="button" data-sk="${k + 1}"${k + 1 == i ? ' class="on" aria-current="step"' : m.c == TC.me ? '' : ' class="op"'}>${esc(num(k) + ' ' + de(m.san))}</button>`,
-)
-.join('') +
-'</div>';
-const bind = el =>
-el.querySelectorAll('[data-sk]').forEach(
-b =>
-(b.onclick = e => {
-e.stopPropagation();
-tacStop();
-tacView(+b.dataset.sk);
-}),
-);
-return { x, h: html, bind };
+const versuch = TC.eigen.indexOf(TC.probe),
+an = TC.probe
+? { id: versuch < 0 ? 'weg' : 'eigen' + versuch, i: TC.probe.us.length + 1 }
+: { id: TC.ln?.id || 'weg', i };
+return { x, h: zlHtml(TC.p.fen, tacZeilen(), an), bind: el => zlBind(el, tacZu) };
 }
 function tacRate() {
 const el = $('tacrate'),
@@ -2879,7 +2869,7 @@ const e = await evalPos(g.fen(), 500);
 return e?.src === 'Stockfish' && e.pv?.length ? [uciOf(s), ...e.pv] : null;
 }
 function wegNeu(an, from) {
-TC.weg = null;
+TC.weg = TC.ln = null;
 if (!tacFree() || !TC.startFen) return;
 const x = TC.p.own,
 u = TC.vh[1]?.u;
@@ -2935,7 +2925,9 @@ const g = new Chess(TC.p.fen);
 mvUci(g, TC.sol[0]);
 for (const u of s.us) mvUci(g, u);
 TC.vg = g;
-TC.vi = s.k != null ? s.k + 2 : s.art === 'problem' ? 1 : s.art === 'merk' ? TC.vh.length : 2;
+const id = { problem: 'spiel', wenn: 'wenn' }[s.art];
+TC.ln = (id && tacZeilen().find(z => z.id === id)) || null;
+TC.vi = s.art === 'merk' ? TC.vh.length : s.us.length + 1;
 TC.arrow = null;
 boardClear();
 draw();
@@ -2944,7 +2936,8 @@ const wegOffen = () => !!TC.weg?.on && TC.weg.i < TC.weg.steps.length - 1;
 function wegBlatt(i) {
 const w = TC.weg;
 if (!w?.on) return;
-const j = w.steps.findIndex(s => s.k === i - 2);
+const j = TC.ln ? tacSchritt(i) : w.steps.findIndex(s => s.k === i - 2);
+if (TC.ln && j < 0) return;
 w.i = j < 0 ? 0 : j;
 w.start = i < 2;
 }
@@ -2960,7 +2953,7 @@ mvUci(g, TC.vh[1].u);
 tacStop();
 TC.probe = { g, busy: false, us: [TC.vh[1].u] };
 TC.vg = g;
-TC.arrow = null;
+TC.arrow = TC.ln = null;
 TC.msg = esc(T('probe.start'));
 boardClear();
 draw();
@@ -2979,6 +2972,7 @@ const r = extSel(n, p.g);
 if (!r) return;
 mvUci(p.g, r.u);
 p.us.push(r.u);
+if (!TC.eigen.includes(p)) TC.eigen = [...TC.eigen, p].slice(-3);
 p.busy = true;
 TC.msg = esc(T('own.check'));
 boardClear();
@@ -2994,6 +2988,7 @@ TC.msg = esc(
 [T('probe.re', { m: de(m.san) }), p.g.in_checkmate() ? T('tac.st.mate') : wegBilanz(L)].filter(Boolean).join(' '),
 );
 } else TC.msg = esc(T(p.g.game_over() ? 'own.now' : 'zwei.nein', { m: de(r.mv.san) }));
+p.msg = TC.msg;
 draw();
 }
 const WEG_GLEICH = 0.08;
@@ -3084,6 +3079,7 @@ TC.line = null;
 TC.g = new Chess(TC.p.fen);
 TC.sol.forEach(u => mvUci(TC.g, u));
 TC.step = 2;
+TC.eigen = [];
 tacVInit(1);
 wegNeu(false);
 }
@@ -3122,6 +3118,7 @@ kind(k) === 'mmate'
 function zWegAuf(k) {
 const weg = zWegBau(k);
 if (!weg) return;
+weg.von = k;
 Z.weg = weg;
 Z.sel = null;
 renderZen();
@@ -3168,6 +3165,7 @@ $('zlabel').textContent = T('weg.why');
 $('zev').textContent = $('zsrc').textContent = '';
 $('ztext').className = 'ztext';
 $('ztext').innerHTML = `<p class="zk">${lehrSie(wegText(s), coach().id)}</p>`;
+zZugliste();
 for (const id of ['zshow', 'zbetter']) $(id).classList.add('hide');
 $('zgo').disabled = false;
 $('zgo').classList.add('pri');
@@ -3343,6 +3341,173 @@ const own = TC.p.own,
 line = own ? own.line : TC.sol.slice(1);
 if (TC.help || TC.hinted || !line || (own && (TC.alt || line[0] !== TC.sol[1]))) return;
 rtMerken(rtLang(wegLauf(TC.startFen, line)), true);
+}
+function zlZahl(fen, i) {
+const f = fen.split(' '),
+n = i + (f[1] === 'b' ? 1 : 0);
+return (+f[5] || 1) + Math.floor(n / 2) + (n % 2 ? '…' : '.');
+}
+function zlHtml(fen, zeilen, an) {
+const jetzt = zeilen.find(z => z.id === an.id)?.ms[an.i - 1]?.u,
+vorn = z => z.ms.slice(0, an.i).every((m, i) => m.u === zeilen.find(y => y.id === an.id).ms[i].u),
+hier = jetzt && zeilen.find(z => z.ms.length >= an.i && z.ab < an.i && vorn(z)),
+zug = (z, m, i) =>
+`<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : m.c !== z.me ? ' class="op"' : ''}>${esc(zlZahl(fen, i) + ' ' + de(m.san))}${zgHtml(m.q)}</button>`;
+return `<div class="tsl">${zeilen
+.filter(z => z.ab < z.ms.length)
+.map(
+(z, k) =>
+`<div class="tslz${k ? ' ast' : ''}">${z.ms.map((m, i) => (i < z.ab ? '' : zug(z, m, i))).join('')}</div>`,
+)
+.join('')}</div>`;
+}
+function zlBind(el, go) {
+el.querySelectorAll('[data-sk]').forEach(
+b =>
+(b.onclick = e => {
+e.stopPropagation();
+go(b.dataset.ln, +b.dataset.sk);
+}),
+);
+}
+function zlZuege(fen, us) {
+const g = new Chess(fen),
+out = [];
+for (const u of us) {
+const m = WEG_ZUG.test(u || '') && mvUci(g, u);
+if (!m) break;
+out.push({ u, san: m.san, c: m.color });
+}
+return out;
+}
+function zlZeilen(roh) {
+const gleich = (a, b) => {
+let n = 0;
+while (n < a.length && a[n].u === b[n]?.u) n++;
+return n;
+};
+return roh.map((z, k) => ({ ...z, ab: Math.max(0, ...roh.slice(0, k).map(o => gleich(z.ms, o.ms))) }));
+}
+const zlFehler = x => (x.t === 'mate' ? '??' : !x.loss ? '?' : x.loss >= 15 ? '??' : x.loss >= 10 ? '?' : '?!');
+function tacZeilen() {
+const x = TC.p.own,
+vor = TC.vh[0],
+zeile = (id, us) => ({ id, me: TC.me, ms: [vor, ...zlZuege(TC.startFen, us)] }),
+da = TC.vh.slice(1).map(m => m.u),
+weg = zeile('weg', TC.weg?.line.length > da.length ? TC.weg.line : da),
+wenn = TC.weg?.steps.findLast(s => s.art === 'wenn'),
+roh = [weg];
+if (x?.mine && x.mine !== weg.ms[1]?.u) {
+const spiel = zeile('spiel', TC.weg?.steps.find(s => s.art === 'problem')?.us || [x.mine, x.reply]);
+if (spiel.ms[1]) {
+spiel.ms[1].q = zlFehler(x);
+if (weg.ms[1]) weg.ms[1].q = '!';
+roh.unshift(spiel);
+}
+}
+if (wenn) roh.push(zeile('wenn', wenn.us));
+TC.eigen?.forEach((p, i) => roh.push(zeile('eigen' + i, p.us)));
+return zlZeilen(roh);
+}
+const tacZuege = () => TC.ln?.ms || TC.vh;
+function tacZu(id, i) {
+tacStop();
+const z = tacZeilen().find(z => z.id === id);
+if (!z) return;
+if (id !== 'weg') {
+TC.ln = z;
+return tacView(i);
+}
+TC.ln = null;
+const k = i > TC.vh.length ? TC.weg.steps.findIndex(s => s.k === i - 2) : -1;
+if (k >= 0) wegGeh(k);
+else tacView(i);
+}
+function tacSchritt(i) {
+const st = TC.weg?.steps || [];
+if (TC.ln?.id === 'spiel') return i > 1 ? st.findIndex(s => s.art === 'problem') : -1;
+if (TC.ln?.id === 'wenn')
+return i === 2 ? st.findIndex(s => s.k === 0) : st.findIndex(s => s.art === 'wenn' && s.us.length === i - 1);
+return -1;
+}
+function tacZeilenText(i) {
+const k = tacSchritt(i);
+if (k >= 0) return wegText(TC.weg.steps[k]);
+const p = TC.eigen?.[TC.ln.id.slice(5)];
+return p && i === TC.ln.ms.length ? p.msg : '';
+}
+const ZL_WEIT = 4;
+const zgArt = k => ZGT_ART[kind(k)] || '';
+const zAstWeg = k => (Z.weg?.von === k ? Z.weg : isErr(k) && !isBook(k) ? zWegBau(k) : null);
+const zAstVor = () => Math.max(0, Z.ast - 1);
+function zZeilen() {
+const ab = zAstVor(),
+fen = GV.fens[ab],
+lead = GV.uci.slice(ab, Z.ast),
+spiel = zlZuege(fen, GV.uci.slice(ab, Z.ast + ZL_WEIT)),
+zeile = (id, us) => ({ id, me: GV.my, ms: zlZuege(fen, [...lead, ...us]) }),
+weg = zAstWeg(Z.ast),
+roh = [{ id: 'spiel', me: GV.my, ms: spiel }];
+spiel.forEach((m, i) => (m.q = zgArt(ab + i)));
+if (weg) {
+const z = zeile('weg', weg.line),
+wenn = weg.steps.findLast(s => s.art === 'wenn');
+if (z.ms[lead.length]) z.ms[lead.length].q = '!';
+roh.push(z);
+if (wenn) roh.push(zeile('wenn', wenn.us));
+const folge = weg.steps.find(s => s.art === 'problem');
+if (folge) roh.splice(1, 0, zeile('folge', folge.us));
+}
+if (Z.eigen)
+roh.push({ id: 'eigen', me: GV.my, ms: zlZuege(fen, [...GV.uci.slice(ab, Z.eigen.von), ...Z.eigen.us]) });
+return zlZeilen(roh);
+}
+function zZeileAn() {
+const ab = zAstVor();
+if (ZV) return { id: 'eigen', i: ZV.base - ab + ZV.g.history().length };
+if (!Z.weg) return { id: 'spiel', i: Z.i - ab };
+const s = Z.weg.steps[Z.weg.i];
+return { id: s.art === 'problem' ? 'folge' : s.art === 'wenn' ? 'wenn' : 'weg', i: Z.ast - ab + s.us.length };
+}
+function zZugliste() {
+if (Z.ast == null || !GV.loaded) return;
+const el = $('ztext');
+el.insertAdjacentHTML('beforeend', zlHtml(GV.fens[zAstVor()], zZeilen(), zZeileAn()));
+zlBind(el, zZeileZu);
+}
+function zZeileZu(id, i) {
+const ab = zAstVor(),
+n = i - (Z.ast - ab),
+k = Z.ast;
+if (id === 'spiel') return goPos(ab + i);
+if (id === 'eigen') {
+const us = Z.eigen.us.slice(0, ab + i - Z.eigen.von),
+g = new Chess(GV.fens[Z.eigen.von]);
+us.forEach(u => mvUci(g, u));
+Z.weg = null;
+ZV = { base: Z.eigen.von, g, sel: null, ev: null, busy: false };
+return zVarEval();
+}
+ZV = null;
+const weg = zAstWeg(k);
+weg.von = k;
+weg.i = Math.max(
+0,
+weg.steps.findIndex(s =>
+id === 'folge'
+? s.art === 'problem'
+: id === 'wenn' && n > 1
+? s.art === 'wenn' && s.us.length === n
+: s.k === n - 1,
+),
+);
+Z.weg = weg;
+Z.sel = null;
+renderZen();
+}
+function zEigenVor() {
+const u = Z.eigen?.us[ZV.g.history().length];
+if (u && mvUci(ZV.g, u)) zVarEval();
 }
 let MTool = { panel: '' };
 const mtDrafts = new Map();
@@ -7751,15 +7916,19 @@ $('onum').textContent = '';
 $('oside').textContent = '';
 $('olabel').textContent = privateView ? T('rn.note', { m: labels[i] }) : T('rn.from', { n: d.from });
 $('preprow').classList.add('hide');
-const moves = labels
+const q = j => (j && r.key === 'game-' + GV.id && GV.cls.length === d.moves.length ? zgArt(j - 1) : ''),
+moves = labels
 .map(
 (label, j) =>
-'<button type="button" class="chip" data-rn="' +
+'<button type="button" class="chip"' +
+zgStil(q(j)) +
+' data-rn="' +
 j +
 '" aria-current="' +
 (j === i) +
 '">' +
 esc(label) +
+zgHtml(q(j)) +
 (notes[j] ? icon('message') + '<span class="vh">' + esc(T('rn.note', { m: label })) + '</span>' : '') +
 '</button>',
 )

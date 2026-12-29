@@ -117,7 +117,7 @@ function navGo(d) {
   }
   if (mode == 'tactic' && vwOwn()) {
     tacStop();
-    tacView(d == 'f' ? 0 : d == 'l' ? TC.vh.length : TC.vi + d);
+    tacView(d == 'f' ? 0 : d == 'l' ? tacZuege().length : TC.vi + d);
     return;
   }
   const g = vwG();
@@ -148,7 +148,7 @@ function navUi() {
     navSpur(shown.i, end);
     return;
   }
-  let k, n, san;
+  let k, n, san, q;
   if (mode == 'learn') {
     k = ply;
     n = olLimit();
@@ -157,6 +157,7 @@ function navUi() {
     k = GV.i;
     n = GV.san.length;
     san = GV.san;
+    if (k && GV.cls.length) q = zgArt(k - 1);
   } else if (mode == 'prep' && vwOwn()) {
     const h = PR.g.history();
     k = h.length;
@@ -169,7 +170,8 @@ function navUi() {
     );
   } else if (mode == 'tactic' && vwOwn()) {
     // Beim Gegenzug-Probieren zählt die Leiste die selbst gespielten Züge mit.
-    san = TC.probe ? [TC.vh[0].san, ...TC.probe.g.history()] : TC.vh.map(m => m.san);
+    san = TC.probe ? [TC.vh[0].san, ...TC.probe.g.history()] : tacZuege().map(m => m.san);
+    if (!TC.probe) q = tacZuege()[TC.vi - 1]?.q;
     n = san.length;
     k = TC.probe ? n : TC.vi;
   } else {
@@ -199,7 +201,7 @@ function navUi() {
       w = bl ? mi % 2 == 1 : mi % 2 == 0;
     lbl = `${num}${w ? '.' : '…'} ${de(san[mi] || '')}`;
   }
-  $('vlbl').innerHTML = esc(lbl) + (ok ? ' <small>· ansehen</small>' : '');
+  $('vlbl').innerHTML = `<span${zgStil(q)}>${esc(lbl)}${zgHtml(q)}</span>` + (ok ? ' <small>· ansehen</small>' : '');
   $('vlbl').classList.toggle('view', ok);
   $('bf').disabled = $('bp').disabled = !k;
   $('bn').disabled = $('bl').disabled = k >= n;

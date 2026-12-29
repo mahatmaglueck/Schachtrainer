@@ -395,12 +395,12 @@ async function anRecheck({ fens, uci, ev, own, ms, max = 8, stop = () => false, 
 }
 /* ---- Klassifizierung ---- */
 const CL = {
-  best: ['Bester Zug', ART.success],
-  good: ['Gut', ART.leaf49],
-  inacc: ['Ungenau', ART.gold],
-  mist: ['Fehler', ART.amber55],
-  blun: ['Patzer', ART.error],
-  mmate: ['Matt verpasst', ART.error],
+  best: ['Bester Zug'],
+  good: ['Gut'],
+  inacc: ['Ungenau'],
+  mist: ['Fehler'],
+  blun: ['Patzer'],
+  mmate: ['Matt verpasst'],
 };
 function classify() {
   GV.cls = GV.san.map((s, i) => {

@@ -99,19 +99,24 @@ function rnCard() {
   $('oside').textContent = '';
   $('olabel').textContent = privateView ? T('rn.note', { m: labels[i] }) : T('rn.from', { n: d.from });
   $('preprow').classList.add('hide');
-  const moves = labels
-    .map(
-      (label, j) =>
-        '<button type="button" class="chip" data-rn="' +
-        j +
-        '" aria-current="' +
-        (j === i) +
-        '">' +
-        esc(label) +
-        (notes[j] ? icon('message') + '<span class="vh">' + esc(T('rn.note', { m: label })) + '</span>' : '') +
-        '</button>',
-    )
-    .join('');
+  // Ist die Partie schon ausgewertet, tragen die Züge dieselben Zeichen wie in der Partieanalyse.
+  const q = j => (j && r.key === 'game-' + GV.id && GV.cls.length === d.moves.length ? zgArt(j - 1) : ''),
+    moves = labels
+      .map(
+        (label, j) =>
+          '<button type="button" class="chip"' +
+          zgStil(q(j)) +
+          ' data-rn="' +
+          j +
+          '" aria-current="' +
+          (j === i) +
+          '">' +
+          esc(label) +
+          zgHtml(q(j)) +
+          (notes[j] ? icon('message') + '<span class="vh">' + esc(T('rn.note', { m: label })) + '</span>' : '') +
+          '</button>',
+      )
+      .join('');
   const body = privateView
     ? '<label for="rnText" class="hint">' +
       esc(T('rn.private')) +

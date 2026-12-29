@@ -332,6 +332,7 @@ function gInit() {
   };
   $('znext').onclick = () => {
     if (Z.weg) return zWegGeh(1);
+    if (ZV) return zEigenVor();
     if (Z.mode == 'puzzle') {
       if (P.n < P.list.length - 1 && !P.busy) startP(P.n + 1);
       return;

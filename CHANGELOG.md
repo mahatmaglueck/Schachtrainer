@@ -25,6 +25,8 @@
 - **Trainer leichter wechseln**: Auf „Heute“ steht er immer mit Gesicht und Pfeil im Kopf, im Profil gibt es oben rechts „Trainer wechseln“. Beides geht vom ersten Tag an.
 - **Dozenten-Bereich**: Wer in Nextcloud eine Gruppe verwaltet, findet oben im Profil den Zugang und sieht dort seine Gruppen mit ihren Mitgliedern. Alle anderen sehen davon nichts.
 - **Teilen ohne Fenster, auch als FEN und PGN**: Bei Aufgaben, „Deine Fehler“, Tagesrätsel und in der Partieanalyse öffnet „Teilen“ ein Feld unter dem Brett. Du schickst die Stellung als Rätsel, kopierst sie als FEN oder gibst die Partie als PGN weiter, am Handy über dessen Teilen-Menü. Solange eine Aufgabe offen ist, verrät nichts davon die Lösung. Namen gehen nur mit, wenn du es ankreuzt.
+- **Züge in der Farbe ihrer Qualität**: Bewertete Züge tragen überall dasselbe Zeichen und dieselbe Farbe, von „!!“ bis „??“, hell und dunkel gut lesbar.
+- **Der bessere Zug zweigt ab**: Nach der Lösung steht oben, was in der Partie geschah, und darunter der bessere Zug mit seiner Fortsetzung. Jeder Zug ist antippbar, auch eigene Versuche bleiben als Abzweigung stehen. Das gilt für „Deine Fehler“ und die Partieanalyse.
 - **Das Menü „Mehr“ bleibt offen**: Auf dem iPhone ging es unter manchen Brettern sofort wieder zu.
 
 ## 1.95.15 – 2026-12-28

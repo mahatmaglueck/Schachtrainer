@@ -347,7 +347,7 @@ async function wegAlt(fen, u, line) {
 }
 // Nach der Lösung: Schritte vorbereiten. an: gleich mit dem Erklären beginnen (die Lösung wurde gezeigt).
 function wegNeu(an, from) {
-  TC.weg = null;
+  TC.weg = TC.ln = null;
   if (!tacFree() || !TC.startFen) return;
   const x = TC.p.own,
     u = TC.vh[1]?.u;
@@ -407,7 +407,10 @@ function wegGeh(i) {
   mvUci(g, TC.sol[0]);
   for (const u of s.us) mvUci(g, u);
   TC.vg = g;
-  TC.vi = s.k != null ? s.k + 2 : s.art === 'problem' ? 1 : s.art === 'merk' ? TC.vh.length : 2;
+  // Der Zug aus der Partie und die zweite Antwort stehen in ihrer eigenen Zeile der Zugliste.
+  const id = { problem: 'spiel', wenn: 'wenn' }[s.art];
+  TC.ln = (id && tacZeilen().find(z => z.id === id)) || null;
+  TC.vi = s.art === 'merk' ? TC.vh.length : s.us.length + 1;
   TC.arrow = null;
   boardClear();
   draw();
@@ -417,7 +420,8 @@ const wegOffen = () => !!TC.weg?.on && TC.weg.i < TC.weg.steps.length - 1;
 function wegBlatt(i) {
   const w = TC.weg;
   if (!w?.on) return;
-  const j = w.steps.findIndex(s => s.k === i - 2);
+  const j = TC.ln ? tacSchritt(i) : w.steps.findIndex(s => s.k === i - 2);
+  if (TC.ln && j < 0) return;
   w.i = j < 0 ? 0 : j;
   w.start = i < 2;
 }
@@ -436,7 +440,7 @@ function probeAuf() {
   tacStop();
   TC.probe = { g, busy: false, us: [TC.vh[1].u] };
   TC.vg = g;
-  TC.arrow = null;
+  TC.arrow = TC.ln = null;
   TC.msg = esc(T('probe.start'));
   boardClear();
   draw();
@@ -455,6 +459,8 @@ async function probeTap(n) {
   if (!r) return;
   mvUci(p.g, r.u);
   p.us.push(r.u);
+  // Der eigene Versuch bleibt als Abzweigung in der Zugliste, die letzten drei.
+  if (!TC.eigen.includes(p)) TC.eigen = [...TC.eigen, p].slice(-3);
   p.busy = true;
   TC.msg = esc(T('own.check'));
   boardClear();
@@ -470,6 +476,7 @@ async function probeTap(n) {
       [T('probe.re', { m: de(m.san) }), p.g.in_checkmate() ? T('tac.st.mate') : wegBilanz(L)].filter(Boolean).join(' '),
     );
   } else TC.msg = esc(T(p.g.game_over() ? 'own.now' : 'zwei.nein', { m: de(r.mv.san) }));
+  p.msg = TC.msg;
   draw();
 }
 
@@ -567,6 +574,7 @@ async function mistZweifel() {
         TC.g = new Chess(TC.p.fen);
         TC.sol.forEach(u => mvUci(TC.g, u));
         TC.step = 2;
+        TC.eigen = [];
         tacVInit(1);
         wegNeu(false);
       }
@@ -609,6 +617,7 @@ const zArt = k =>
 function zWegAuf(k) {
   const weg = zWegBau(k);
   if (!weg) return;
+  weg.von = k;
   Z.weg = weg;
   Z.sel = null;
   renderZen();
@@ -656,6 +665,7 @@ function zWegZeig() {
   $('zev').textContent = $('zsrc').textContent = '';
   $('ztext').className = 'ztext';
   $('ztext').innerHTML = `<p class="zk">${lehrSie(wegText(s), coach().id)}</p>`;
+  zZugliste();
   for (const id of ['zshow', 'zbetter']) $(id).classList.add('hide');
   $('zgo').disabled = false;
   $('zgo').classList.add('pri');

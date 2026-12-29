@@ -224,6 +224,8 @@ function zVarTap(n) {
   }
   g.move({ from: ZV.sel, to: n, promotion: legal.some(x => x.promotion) ? 'q' : undefined });
   ZV.sel = null;
+  if (Z.ast == null || ZV.base < zAstVor() || ZV.base > Z.ast + ZL_WEIT) Z.ast = ZV.base;
+  Z.eigen = { von: ZV.base, us: g.history({ verbose: true }).map(uciOf) };
   zVarEval();
 }
 function renderVar() {
@@ -258,16 +260,6 @@ function renderVar() {
     $('zevaltx').textContent = fmtEval(mine);
   }
   // Karte
-  const f0 = new Chess(GV.fens[ZV.base]).fen().split(' '),
-    bl = f0[1] == 'b',
-    n0 = +f0[5] || 1;
-  const mv = hv
-    .map((m, i) => {
-      const n = n0 + Math.floor((i + (bl ? 1 : 0)) / 2),
-        w = bl ? i % 2 == 1 : i % 2 == 0;
-      return (w || i == 0 ? (w ? n + '. ' : n + '… ') : '') + de(m.san);
-    })
-    .join(' ');
   $('zicon').textContent = '';
   $('zicon').style.background = 'transparent';
   $('znum').textContent = '';
@@ -283,7 +275,6 @@ function renderVar() {
   const tx = $('ztext');
   tx.className = 'ztext';
   tx.innerHTML =
-    (mv ? `<p data-ui="caption"><b>${esc(mv)}</b></p>` : '') +
     `<p data-ui="muted-caption">${ZV.busy ? esc(T('var.calc')) : e ? esc(T('var.eval', { v: fmtEval({ cp: e.cp == null ? null : GV.my == 'w' ? e.cp : -e.cp, mate: e.mate == null ? null : GV.my == 'w' ? e.mate : -e.mate }) })) + (best ? ' · ' + esc(T('var.best', { m: best })) : '') : ''}</p>` +
     `<div class="zplainbtns"><button class="btn" data-zv="u">${esc(T('var.undo'))}</button><button class="btn pri" data-zv="x">${esc(T('var.back'))}</button></div>`;
   tx.querySelectorAll('[data-zv]').forEach(
@@ -296,6 +287,7 @@ function renderVar() {
         $('zprev').click();
       }),
   );
+  zZugliste();
   zNavLbl();
 }
 /* ================= Neue Partie =================
