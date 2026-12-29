@@ -122,7 +122,9 @@ async function schnittstellen(){
   await gut('bodo','POST',`/api/cups/${id}/me`,{join:true});r=await dav('bodo','GET',wo('bodo')+`cup-${id}.ics`);assert.equal(r.code,200);assert(r.s.includes('STATUS:CONFIRMED'),r.s)
   assert((await dav('bodo','DELETE',wo('bodo')+`cup-${id}.ics`)).code>=400,'nur lesen');assert((await dav('anna','PROPFIND',wo('bodo'))).code>=400,'Anna sieht Bodos Kalender nicht')
   await gut('anna','POST',`/api/cups/${plan.id}/plan`,{begins:tag(30)});r=await dav('bodo','GET',wo('bodo')+`cup-${plan.id}.ics`);assert(r.s.includes('DTSTART;VALUE=DATE:'+tag(30).replace(/-/g,'')),r.s)
-  for(const x of [id,plan.id])await gut('anna','DELETE','/api/cups/'+x);assert(!(await alle('anna')).includes('schachtrainer--turniere'),'abgesagt, der Kalender ist leer und weg')
+  // Abgesagt heißt weg, bei allen. Das vorher gespielte Turnier bleibt als vergangener Termin stehen.
+  for(const x of [id,plan.id]){await gut('anna','DELETE','/api/cups/'+x);for(const u of ['anna','bodo'])assert.equal((await dav(u,'GET',wo(u)+`cup-${x}.ics`)).code,404,'abgesagt, aber noch im Kalender von '+u)}
+  r=await dav('bodo','PROPFIND',wo('bodo'));assert.equal(r.code,207);assert.equal((r.s.match(/cup-\d+\.ics/g)||[]).length,1,r.s.slice(0,1500))
  })
  await teil('Turnier und Seiten',async()=>{
   // Leitung lädt ein, ein Gast ohne Konto tritt bei
