@@ -100,7 +100,7 @@ namespace {
 	// Was der Dozent bekommt: Aufgaben und an wen. Keine Elo, keine Partien, keine Prozentzahl, keine Übungen.
 	$sieht = function () use ($als): array { return $als('jana')->index()->data['groups'][0]; };
 	$g = $sieht();
-	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks', 'talks'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
+	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks', 'talks', 'live'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
 	check(array_keys($g['tasks'][0]) === ['id', 'kind', 'item', 'fen', 'moves', 'goal', 'due', 'to', 'begun', 'done'] && $g['tasks'][0]['to'] === ['ada', 'ben'], 'Aufgabe: ' . json_encode($g['tasks']));
 	// Fertig, angefangen oder offen. Die Zahl dahinter bleibt bei der lernenden Person.
 	$stand = fn (): array => [$sieht()['tasks'][0]['begun'], $sieht()['tasks'][0]['done']];
@@ -242,7 +242,7 @@ namespace {
 	$r = $an('jana')->show($id)->data; $wie = [['h5f7', 7], ['c4f7', 2], ['h5e5', 1]];
 	check($r['shown'] && $r['moves'] === $wie && $r['line'] === 'h5f7' && $r['n'] === 10, 'aufgelöst: ' . json_encode($r));
 	foreach ($ag->m as $u) { check(stripos(json_encode([$r['moves'], array_diff_key($r, ['group' => 1])]), '"' . $u) === false, 'kein Name: ' . $u); }
-	$x = $sieht('emil')[0]; check($x['moves'] === $wie && $x['line'] === 'h5f7' && $x['mine'] === 'c4f7' && !isset($x['n'], $x['group']), 'Emil sieht die Verteilung und seinen eigenen Zug: ' . json_encode($x));
+	$x = $sieht('emil')[0]; check($x['moves'] === $wie && $x['line'] === 'h5f7' && $x['mine'] === 'c4f7' && !isset($x['n']) && !isset($x['group']), 'Emil sieht die Verteilung und seinen eigenen Zug: ' . json_encode($x));
 	check($an('ada')->move($id, 'h5e5')->status === 404 && $an('jana')->look($id)->data['moves'] === $wie, 'nach dem Auflösen zieht niemand mehr');
 	// Die nächste Stellung löscht die Züge der vorigen.
 	$neu = $an('jana')->start(...$matt)->data['id']; check($zahl('st_live') === 1 && $zahl('st_live_moves') === 0 && $an('jana')->look($id)->status === 404 && $an('ada')->move($id, 'h5f7')->status === 404 && $sieht('ada')[0]['mine'] === '', 'nächste Stellung');
