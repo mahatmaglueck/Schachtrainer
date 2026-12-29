@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace OCP { class IUserManager { public function get(string $u) { return $this; } public function isEnabled(): bool { return true; } }
     class IGroupManager { public function __construct(private bool $admin = true) {} public function isAdmin(string $u): bool { return $this->admin; } }
     class IURLGenerator {} }
-namespace OCA\Schachtrainer\Service { class Tasks { public int $n = 0; public function clean(int $now): void { $this->n++; } public array $offen = []; public function mine(string $u, int $now): array { return $this->offen; } } class Talks { public int $n = 0; public array $da = []; public function clean(): void { $this->n++; } public function mine(string $u): array { return $this->da; } } }
+namespace OCA\Schachtrainer\Service { class Tasks { public int $n = 0; public function clean(int $now): void { $this->n++; } public array $offen = []; public function mine(string $u, int $now): array { return $this->offen; } } class Talks { public int $n = 0; public array $da = []; public function clean(): void { $this->n++; } public function mine(string $u): array { return $this->da; } } class Live { public int $n = 0; public function clean(int $now): void { $this->n++; } } }
 namespace OCP\DB\QueryBuilder { interface IQueryBuilder { public const PARAM_INT = 1; } }
 namespace OCP {
     // Eine Tabelle st_puzzles, mehr braucht es nicht.
@@ -76,14 +76,14 @@ namespace {
     $pack = new PuzzlePack($depot, $http, $cfg, $sys, $time); $pack->root = $tmp;
     $stories = new Stories($depot, $http, $cfg, $sys, $time); $stories->root = $tmp;
     $puzzles = new Puzzles($db, $cfg, $pack);
-    $job = new OCA\Schachtrainer\BackgroundJob\LoadNews($time, $stories, $pack, $puzzles, $tasks = new OCA\Schachtrainer\Service\Tasks(), $talks = new OCA\Schachtrainer\Service\Talks(), $log);
+    $job = new OCA\Schachtrainer\BackgroundJob\LoadNews($time, $stories, $pack, $puzzles, $tasks = new OCA\Schachtrainer\Service\Tasks(), $talks = new OCA\Schachtrainer\Service\Talks(), $live = new OCA\Schachtrainer\Service\Live(), $log);
     $day = function (int $n = 1) use ($time): void { $time->now += $n * 86400; };
 
     $base = $puzzles->ensureLoaded(); check($base > 8000 && $pack->info() === null, 'Ohne Paket nur die Aufgaben der App');
     $w = $db->writes; $puzzles->ensureLoaded(); check($db->writes === $w, 'nichts doppelt schreiben');
 
     // Ohne Internet keine Anfrage, kein Fehler
-    $sys->net = false; $job->go(); check(!$http->asked && $log->n === 0 && $tasks->n === 1 && $talks->n === 1, 'Server ohne Internet, aufgeräumt wird trotzdem'); $sys->net = true;
+    $sys->net = false; $job->go(); check(!$http->asked && $log->n === 0 && $tasks->n === 1 && $talks->n === 1 && $live->n === 1, 'Server ohne Internet, aufgeräumt wird trotzdem'); $sys->net = true;
     // Falsch unterschrieben oder beschädigt: Alles bleibt, wie es war. Die Geschichten sind davon unabhängig.
     [$rawA, $a, $binA] = $month('a'); [$rawB, $b, $binB] = $month('b');
     $http->files[Stories::INDEX] = $sign(['serial' => 1, 'stories' => []]);

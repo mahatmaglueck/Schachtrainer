@@ -11,6 +11,8 @@ const dzfPlay = t =>
     stErr(e);
     hjToast(T('find.err'), '');
   });
+const dzfStimmt = (f, a) =>
+  f.k === 'pick' ? f.o.every(([, ok], i) => ok === a.includes(i)) : f.k === 'move' ? f.m.some(m => m === a) : null;
 // Angefangenes steht noch da, wenn man zurückkommt.
 const dzfKey = () => 'ot-dzf:' + encodeURIComponent(window.__NC?.uid || '');
 function dzfNotiz(t) {

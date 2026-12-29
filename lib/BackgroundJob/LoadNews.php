@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\BackgroundJob;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\Live;
 use OCA\Schachtrainer\Service\PuzzlePack;
 use OCA\Schachtrainer\Service\Puzzles;
 use OCA\Schachtrainer\Service\Stories;
@@ -16,7 +17,7 @@ use Psr\Log\LoggerInterface;
 
 /** Einmal am Tag: Gibt es neue Geschichten oder Rätsel? Rätsel kommen von selbst, Geschichten werden nur gemeldet. Danach wird bei den Aufgaben vom Dozenten aufgeräumt. */
 class LoadNews extends TimedJob {
-	public function __construct(ITimeFactory $time, private Stories $stories, private PuzzlePack $pack, private Puzzles $puzzles, private Tasks $tasks, private Talks $talks, private LoggerInterface $logger) {
+	public function __construct(ITimeFactory $time, private Stories $stories, private PuzzlePack $pack, private Puzzles $puzzles, private Tasks $tasks, private Talks $talks, private Live $live, private LoggerInterface $logger) {
 		parent::__construct($time);
 		$this->setInterval(86400);
 		$this->setAllowParallelRuns(false);
@@ -25,7 +26,7 @@ class LoadNews extends TimedJob {
 	protected function run($argument): void {
 		@set_time_limit(700);
 		// Klappt das eine nicht, kommt das andere trotzdem. Morgen ist der nächste Versuch.
-		foreach (['Geschichten' => fn () => $this->stories->check(), 'Rätsel' => fn () => $this->pack->update() && $this->puzzles->ensureLoaded(), 'Aufgaben' => fn () => $this->tasks->clean(time()), 'Besprechungen' => fn () => $this->talks->clean()] as $what => $do) {
+		foreach (['Geschichten' => fn () => $this->stories->check(), 'Rätsel' => fn () => $this->pack->update() && $this->puzzles->ensureLoaded(), 'Aufgaben' => fn () => $this->tasks->clean(time()), 'Besprechungen' => fn () => $this->talks->clean(), 'Stunden' => fn () => $this->live->clean(time())] as $what => $do) {
 			try {
 				$do();
 			} catch (\Throwable $e) {

@@ -48,6 +48,14 @@ async function schnittstellen(){
   // Wer die Partie löscht, nimmt sie auch zurück.
   await gut('bodo','POST','/api/talks',{id:eigene,to:'anna',game});assert.equal((await partien()).length,1);await gut('bodo','DELETE','/api/games/'+eigene);assert.deepEqual(await partien(),[]);assert.deepEqual((await gut('bodo','GET','/api/talks')).talks,[])
  })
+ await teil('Gemeinsam lösen: zeigen, ziehen, auflösen, beenden',async()=>{
+  const los={group:'klasse',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',last:'g8f6',line:'h5f7'};assert.equal((await ruf('bodo','POST','/api/groups/live',los)).code,400,'Bodo verwaltet keine Gruppe')
+  const alt=(await gut('anna','POST','/api/groups/live',los)).id;await gut('bodo','POST','/api/live/'+alt,{move:'h5e5'});const {id}=await gut('anna','POST','/api/groups/live',{...los,last:''});assert.notEqual(id,alt);assert.equal((await ruf('bodo','POST','/api/live/'+alt,{move:'h5f7'})).code,404,'die vorige ist beendet')
+  let x=(await gut('bodo','GET','/api/live')).live;assert.deepEqual(x,[{id,fen:los.fen,last:'',shown:false,mine:'',from:{uid:'anna',name:'Anna Probe'}}],JSON.stringify(x));assert.deepEqual((await gut('bodo','GET','/api/tasks')).live,x);for(const u of ['anna','chef'])assert.deepEqual((await gut(u,'GET','/api/live')).live,[],u)
+  await gut('bodo','POST','/api/live/'+id,{move:'c4f7'});await gut('bodo','POST','/api/live/'+id,{move:'h5f7'});x=await gut('anna','GET','/api/groups/live/'+id);assert.deepEqual([x.n,x.shown,x.moves,x.line],[1,false,undefined,undefined]);assert.deepEqual((await gut('anna','GET','/api/groups')).groups[0].live,x);assert.equal((await ruf('bodo','POST',`/api/groups/live/${id}/show`,{})).code,404)
+  x=await gut('anna','POST',`/api/groups/live/${id}/show`,{});assert.deepEqual([x.moves,x.line],[[['h5f7',1]],'h5f7'],JSON.stringify(x));assert.equal((await ruf('bodo','POST','/api/live/'+id,{move:'c4f7'})).code,404,'zu spät');x=(await gut('bodo','GET','/api/live')).live[0];assert.deepEqual([x.moves,x.mine],[[['h5f7',1]],'h5f7'])
+  await gut('anna','DELETE','/api/groups/live/'+id);assert.deepEqual((await gut('bodo','GET','/api/live')).live,[]);assert.equal((await gut('anna','GET','/api/groups')).groups[0].live,null)
+ })
  await teil('Lernende erfahren, wer sie im Dozenten-Bereich sieht',async()=>{assert.deepEqual((await gut('bodo','GET','/api/tasks')).teachers,[{group:'klasse',uid:'anna',name:'Anna Probe'}]);for(const u of ['anna','chef'])assert.deepEqual((await gut(u,'GET','/api/tasks')).teachers,[],u)})
  await teil('Aufgabe verteilen, lösen, zurücknehmen',async()=>{
   const due=new Date(Date.now()+7*864e5).toISOString().slice(0,10),gabel={group:'klasse',to:['bodo'],kind:'tac',item:'fork',goal:3,due}

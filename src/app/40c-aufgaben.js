@@ -19,6 +19,8 @@ async function dzLoad() {
   });
   // Neue Anmerkungen zu gezeigten Partien (65f-partie-besprechen.js)
   SO.talks = j?.talks || [];
+  // Was gerade gemeinsam gelöst wird (65g-gemeinsam.js)
+  SO.live = j?.live || [];
   const vorher = JSON.stringify(SO.teachers || []);
   SO.teachers = j?.teachers || [];
   if (view === 'coach' && vorher !== JSON.stringify(SO.teachers)) prMine();
@@ -58,43 +60,10 @@ function dzfArt(q, at) {
   const L = q.moves.split(' ').slice(0, at);
   return { fen: tdFen('', L), last: L.at(-1)?.slice(0, 4), flip: dzfSeite(q) === 'b' };
 }
-const dzfStimmt = (f, a) =>
-  f.k === 'pick' ? f.o.every(([, ok], i) => ok === a.includes(i)) : f.k === 'move' ? f.m.some(m => m === a) : null;
 
-function dzGo(t) {
-  if (t.kind === 'game') return dzfPlay(t);
-  if (t.kind === 'tac') return tdGo({ action: 'tac', theme: t.item });
-  if (t.kind === 'end') return tdGo({ action: 'end', eg: t.item });
-  if (t.kind === 'card') return lpFree(+t.item, true);
-  if (t.kind === 'opening') {
-    const r = REP[t.item],
-      count = ST_LEARNING.sections(r.line, r.side).at(-1);
-    return olStart(olSpec(+t.item) || { rep: +t.item, count, stage: 'recall', review: true, mentor: coach().id });
-  }
-  soPlay({
-    id: null,
-    fen: t.fen,
-    moves: t.moves,
-    rating: '',
-    themes_de: [T('dz.by', { n: t.from.name })],
-    task: t.id,
-  });
-}
 const dzCards = () => [
-  ...(SO.talks || []).map(x => ({
-    id: 'pb-' + x.id,
-    dz: true,
-    nc: x.from,
-    ic: 'users',
-    rang: 0.4,
-    pic: 'dorf3',
-    art: pbArt(x),
-    line: x.from.name,
-    t: dzfTitel(x),
-    p: T('pb.wrote', { n: dzVor(x.from.name) }),
-    main: T('pb.read'),
-    go: () => pbLesen(x),
-  })),
+  // Was gerade läuft und was zu lesen ist, zeigt der zweite Teil
+  ...(MEHR.da ? [...glCards(), ...pbCards()] : []),
   ...(SO.tasks || [])
     .filter(t => t.n < t.goal)
     .map(t => ({
@@ -115,12 +84,6 @@ const dzCards = () => [
       also: { t: T('dz.sees', { n: dzVor(t.from.name) }), art: { ic: 'eye' }, go: () => dzSieht([t.from]) },
     })),
 ];
-// Eine gezeigte Partie: die Stelle der ersten Anmerkung, sonst der Schluss
-function pbArt(x) {
-  const U = x.moves.split(' '),
-    L = U.slice(0, x.notes.find(([at]) => at)?.[0] ?? U.length);
-  return { fen: tdFen(x.fen, L), last: L.at(-1).slice(0, 4), flip: x.side === 'b' };
-}
 
 /* Etwas ist gelöst: Jede offene Aufgabe, zu der es passt, rückt einen Schritt weiter. */
 async function dzTat(passt) {

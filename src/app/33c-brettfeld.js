@@ -81,10 +81,9 @@ function bdCheck() {
 }
 /* Umwandlung auf dem Brett: vier Figuren am Zielfeld, ohne Vorauswahl und ohne Empfehlung.
    Wer woanders hintippt, wählt neu. Ändert sich die Stellung, verschwindet die Auswahl. */
-function bdPromo(to, color, choose) {
+function bdPromo(to, color, choose, el = $(bdZen() ? 'zboard' : 'board')) {
   BD.open?.__close();
-  const el = $(bdZen() ? 'zboard' : 'board'),
-    f = to.charCodeAt(0) - 97,
+  const f = to.charCodeAt(0) - 97,
     x = el.__cgFlip ? 7 - f : f,
     low = (to[1] === '8') === !!el.__cgFlip;
   const board = el.contains(document.activeElement),

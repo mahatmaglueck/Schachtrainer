@@ -30,6 +30,29 @@ const pbKurz = x =>
   dzfTitel({ ...x, [x.side === 'b' ? 'black' : 'white']: dzVor(x[x.side === 'b' ? 'black' : 'white']) });
 const pbWann = x => [gmWhen(x.date), x.result.replace(/1\/2/g, '½').replace('-', ':')].filter(Boolean).join(' · ');
 
+// Eine gezeigte Partie: die Stelle der ersten Anmerkung, sonst der Schluss
+function pbArt(x) {
+  const U = x.moves.split(' '),
+    L = U.slice(0, x.notes.find(([at]) => at)?.[0] ?? U.length);
+  return { fen: tdFen(x.fen, L), last: L.at(-1).slice(0, 4), flip: x.side === 'b' };
+}
+// Neue Anmerkungen auf „Heute“ (dzCards)
+const pbCards = () =>
+  (SO.talks || []).map(x => ({
+    id: 'pb-' + x.id,
+    dz: true,
+    nc: x.from,
+    ic: 'users',
+    rang: 0.4,
+    pic: 'dorf3',
+    art: pbArt(x),
+    line: x.from.name,
+    t: dzfTitel(x),
+    p: T('pb.wrote', { n: dzVor(x.from.name) }),
+    main: T('pb.read'),
+    go: () => pbLesen(x),
+  }));
+
 /* ---------- In der Partieanalyse ---------- */
 // Nur wer einen Dozenten hat, fragt nach Anmerkungen.
 async function pbHolen(id) {
