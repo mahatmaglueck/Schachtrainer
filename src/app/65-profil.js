@@ -1342,7 +1342,7 @@ function prMineBody() {
         'strength',
         T('pr.strength'),
         ext.map(([n, r]) => prRow(n, String(r.r || r))).join(''),
-        sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? trRaw('Verlauf') : T('pr.none.yet'),
+        sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : T('pr.none.yet'),
         // Die Elo steht groß im Kopf des Profils und nur dort.
         { ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : '' },
         () => [$('tvBreakdown'), $('tvrate')],

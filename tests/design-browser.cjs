@@ -334,7 +334,7 @@ async function capture(browser,width,height,theme){
      if(pri&&innerWidth<=400&&!visible(document.querySelector('#spsetup'))&&pri.getBoundingClientRect().bottom>innerHeight)problems.push('Hauptaktion nicht ohne Scrollen erreichbar')
     }
     if(visible(document.querySelector('#spcrumb'))&&!visible(document.querySelector('#board')))problems.push('Rückweg ohne Brett')
-    if(visible(document.querySelector('#tview'))&&document.querySelectorAll('#tview .prRows>.tdGroup').length!==2)problems.push('Profil ohne zwei Reihen')
+    if(visible(document.querySelector('#tview'))&&[...document.querySelectorAll('#tview .prRows>.tdGroup')].map(e=>e.id).join()!=='meOver,meWay,meGames')problems.push('Profil ohne Können, Weg und Partien')
     const pv=document.querySelector('#pview')
     if(visible(pv)){
      if(!document.querySelector('#sw [data-v="trainer"].on'))problems.push('Meine Partien außerhalb des Profils')
@@ -372,7 +372,7 @@ async function capture(browser,width,height,theme){
     const chart=document.querySelector('.trainingScroll')
     if(chart&&visible(chart)){
      if(visible(document.querySelector('#board')))problems.push('Brett vor der Übung sichtbar')
-     if(!document.querySelector('#sw [data-v="train"].on'))problems.push('Falscher aktiver Reiter')
+     if(!document.querySelector('#sw [data-v="'+(chart.closest('#prCard')?'trainer':'train')+'"].on'))problems.push('Falscher aktiver Reiter')
      if(document.querySelector('.trainingFire strong').textContent!=='8')problems.push('Serie muss acht Tage anzeigen')
      const cells=chart.querySelectorAll('[data-heat]')
      const last=chart.querySelector('[aria-current="date"]')
