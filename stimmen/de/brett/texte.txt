@@ -8855,8 +8855,8 @@ gustav: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
 [gustav-kf7d592c3]
 gustav: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[gustav-kbf67996d]
-gustav: Auch gut – Stockfish ist einverstanden.
+[gustav-k985bff9f]
+gustav: Na gut, das scheint auch okay zu sein.
 
 [gustav-kd0f2cfe8]
 gustav: Ich prüfe deinen Zug …
@@ -8895,8 +8895,8 @@ gustav: Das ist es noch nicht. Nochmal oder Tipp?
 zeigt: Der bessere Zug wäre # gewesen.
 gustav: Es gab einen besseren Zug.
 
-[gustav-kd283d738]
-zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+[gustav-k6d6cec29]
+zeigt: Deine Fehler sind geschafft.
 gustav: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
 
 [gustav-kfca47397]
@@ -10151,8 +10151,8 @@ erna: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
 [erna-k2fd9da49]
 erna: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[erna-k22899297]
-erna: Auch gut – Stockfish ist einverstanden.
+[erna-k4d29a551]
+erna: Na gut, das scheint auch okay zu sein.
 
 [erna-k5f9f8762]
 erna: Ich prüfe deinen Zug …
@@ -10191,8 +10191,8 @@ erna: Das ist es noch nicht. Nochmal oder Tipp?
 zeigt: Der bessere Zug wäre # gewesen.
 erna: Es gab einen besseren Zug.
 
-[erna-ke831c93e]
-zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+[erna-kd013a013]
+zeigt: Deine Fehler sind geschafft.
 erna: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
 
 [erna-k79be42e9]
@@ -11447,8 +11447,8 @@ theo: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
 [theo-kf95a433b]
 theo: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[theo-k9eac9665]
-theo: Auch gut – Stockfish ist einverstanden.
+[theo-k08ce14c7]
+theo: Na gut, das scheint auch okay zu sein.
 
 [theo-k20fc9560]
 theo: Ich prüfe deinen Zug …
@@ -11487,8 +11487,8 @@ theo: Das ist es noch nicht. Nochmal oder Tipp?
 zeigt: Der bessere Zug wäre # gewesen.
 theo: Es gab einen besseren Zug.
 
-[theo-ke196ef50]
-zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+[theo-kbe58cde1]
+zeigt: Deine Fehler sind geschafft.
 theo: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
 
 [theo-k1781ff4f]
@@ -12743,8 +12743,8 @@ fridolin: Der Gegner schlägt zurück, aber Sie gewinnen mehr, als Sie hergeben.
 [fridolin-k14b52e88]
 fridolin: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[fridolin-kb6c1242c]
-fridolin: Auch gut – Stockfish ist einverstanden.
+[fridolin-k4b9616d0]
+fridolin: Na gut, das scheint auch okay zu sein.
 
 [fridolin-k111b0d74]
 fridolin: Ich prüfe Ihren Zug …
@@ -12783,8 +12783,8 @@ fridolin: Das ist es noch nicht. Nochmal oder Tipp?
 zeigt: Der bessere Zug wäre # gewesen.
 fridolin: Es gab einen besseren Zug.
 
-[fridolin-k9069e535]
-zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+[fridolin-kf2858f2a]
+zeigt: Deine Fehler sind geschafft.
 fridolin: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
 
 [fridolin-k41e33dc1]
@@ -14039,8 +14039,8 @@ irina: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
 [irina-k9524d740]
 irina: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[irina-kd6032184]
-irina: Auch gut – Stockfish ist einverstanden.
+[irina-kf349a5d8]
+irina: Na gut, das scheint auch okay zu sein.
 
 [irina-k3d217f5d]
 irina: Ich prüfe deinen Zug …
@@ -14079,8 +14079,8 @@ irina: Das ist es noch nicht. Nochmal oder Tipp?
 zeigt: Der bessere Zug wäre # gewesen.
 irina: Es gab einen besseren Zug.
 
-[irina-k329b7c0d]
-zeigt: Geschafft – alle # Stellungen dieser Fehlerart durchgearbeitet.
+[irina-k6fe73fc2]
+zeigt: Deine Fehler sind geschafft.
 irina: Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.
 
 [irina-ka12e16ae]

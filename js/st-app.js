@@ -502,7 +502,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '9a81e6c738') return;
+if (bau === 'e6f572d689') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -595,7 +595,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=3e3d2d289f', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=dd5fcd152b', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -9822,7 +9822,7 @@ const e = await evalPos(GV.fens[i], 350);
 GV.an[i] = e;
 if (e.src != 'Regel') src = e.src;
 $('gprogbar').style.width = ((i + 1) / GV.fens.length) * 100 + '%';
-$('gprogtx').textContent = `Analysiere Stellung ${i + 1} von ${GV.fens.length} · ${src}`;
+$('gprogtx').textContent = `Analysiere Stellung ${i + 1} von ${GV.fens.length}`;
 }
 if (!anStop)
 await anRecheck({
@@ -10130,7 +10130,7 @@ const bookInfo = isBook(k)
 ? `\nWICHTIG: Mit diesem Zug verlässt der Nutzer die Eröffnungs-Hauptvariante „${GV.op.line.name}“. Theoriezug wäre ${sanNum(fen, [GV.op.line.san[k]])}, Theorie-Fortsetzung ${theoryLine(k, 4)}. Erkläre die Idee des Theoriezugs; nenne ihn unter „besser“.`
 : '';
 const data = `Zug des Nutzers: ${sanNum(fen, [GV.san[k]])} – Analyse: ${LABEL[kd]}.\nStellung vor dem Zug (FEN): ${fen}\n${asciiBoard(fen)}\nBewertung vor dem Zug: ${fmtEval(a)} (Sicht Weiß), beste Fortsetzung ${sanNum(fen, pvSan(fen, a.pv || [a.best], 5))}\nBewertung nach dem Zug: ${fmtEval(b)}, beste Antwort des Gegners ${b && b.pv ? sanNum(GV.fens[k + 1], pvSan(GV.fens[k + 1], b.pv, 3)) : '–'}\nLetzte Züge: ${sanNum(GV.fens[Math.max(0, k - 6)], GV.san.slice(Math.max(0, k - 6), k))}${bookInfo}`;
-const prompt = `${SYS}\n\nKommentiere diesen Zug für eine Partieanalyse auf dem Handy. Antworte NUR mit JSON in genau dieser Form:\n{"kurz":"…","besser":"…","warum":"…"}\n- kurz: EIN Satz, höchstens 12 Wörter, die Kernaussage (z. B. was der Zug übersieht).\n- besser: der bessere Zug mit höchstens 2 Folgezügen und einem Halbsatz zur Idee, höchstens 15 Wörter. Leer bei starken Zügen.\n- warum: höchstens 2 kurze Sätze, du-Form, die Idee dahinter.\nNenne nur Züge aus den Stockfish-Daten. Erwähne keine Rechentiefe und keine Zahlenbewertung.\n\n${data}`;
+const prompt = `${SYS}\n\nKommentiere diesen Zug für eine Partieanalyse auf dem Handy. Antworte NUR mit JSON in genau dieser Form:\n{"kurz":"…","besser":"…","warum":"…"}\n- kurz: EIN Satz, höchstens 12 Wörter, die Kernaussage (z. B. was der Zug übersieht).\n- besser: der bessere Zug mit höchstens 2 Folgezügen und einem Halbsatz zur Idee, höchstens 15 Wörter. Leer bei starken Zügen.\n- warum: höchstens 2 kurze Sätze, du-Form, die Idee dahinter.\nNenne nur Züge aus den Daten unten. Erwähne keine Rechentiefe und keine Zahlenbewertung.\n\n${data}`;
 const t0 = performance.now();
 try {
 const ac = new AbortController(),
@@ -11399,7 +11399,7 @@ moves = (from > 0 ? '… ' : '') + sanNum(GV.fens[from], GV.san.slice(from, i));
 return `Spieler: Weiß ${GV.headers.White || '?'} (${GV.headers.WhiteElo || '?'}), Schwarz ${GV.headers.Black || '?'} (${GV.headers.BlackElo || '?'}). Der Nutzer spielt ${GV.my == 'w' ? 'Weiß' : 'Schwarz'}.\nLetzte Züge bis hier: ${moves || '(keine)'}\nAktuelle Stellung (FEN): ${fen}\n${asciiBoard(fen)}\n${prev}\n${nxt}\n${eng}`;
 }
 const SYS = aiLang(
-'Du bist ein geduldiger Schachtrainer für einen Anfänger (ca. 800 Elo). Antworte auf Deutsch, sehr kurz: höchstens 2 Sätze, maximal 40 Wörter, kein Einleitungssatz, mit deutscher Notation (K, D, T, L, S, Bauernzüge ohne Buchstaben). Stütze jede Aussage über Züge und Bewertungen auf die mitgelieferten Engine-Daten oder rufe das Tool engine_analyse auf – erfinde keine Varianten. Wenn die Rechentiefe gering ist oder du dir unsicher bist, sag das ausdrücklich. Du kannst nichts auf dem Brett verändern, nur erklären. Erkläre Ideen (Drohung, Plan, Figur hängt, Matt-Muster) statt nur Züge aufzuzählen.',
+'Du bist ein geduldiger Schachtrainer für einen Anfänger (ca. 800 Elo). Antworte auf Deutsch, sehr kurz: höchstens 2 Sätze, maximal 40 Wörter, kein Einleitungssatz, mit deutscher Notation (K, D, T, L, S, Bauernzüge ohne Buchstaben). Stütze jede Aussage über Züge und Bewertungen auf die mitgelieferten Engine-Daten oder rufe das Tool engine_analyse auf – erfinde keine Varianten. Wenn die Rechentiefe gering ist oder du dir unsicher bist, sag das ausdrücklich. Du kannst nichts auf dem Brett verändern, nur erklären. Sprich als Mensch: Nenne nie Stockfish, eine Engine, ein Tool oder deine Daten. Erkläre Ideen (Drohung, Plan, Figur hängt, Matt-Muster) statt nur Züge aufzuzählen.',
 );
 const chatTools = [
 {

@@ -435,7 +435,7 @@ class ApiController extends Controller {
 			}
 			[$code, $j] = $this->engine->call('GET', '/engine/v1/build/' . rawurlencode($r['job']) . '?ack=1', null, 60);
 			if ($code === 404) {
-				$vals = ['status' => 'error', 'msg' => 'Auftrag bei der Engine abgelaufen – bitte neu bauen', 'job' => null];
+				$vals = ['status' => 'error', 'msg' => 'Das hat zu lange gedauert. Bitte baue den Gegner noch einmal.', 'job' => null];
 			} elseif ($code !== 200) {
 				continue;
 			} elseif ($j['status'] === 'ready') {
@@ -502,9 +502,9 @@ class ApiController extends Controller {
 				return $this->err(429, 'Für heute sind genug Spieler nachgebaut – morgen geht es weiter.');
 			}
 			if (in_array($code, [401, 403], true) || ($j['detail'] ?? '') === 'Ungültige Antwort der Engine' || ($j['detail'] ?? '') === 'Engine nicht erreichbar') {
-				return $this->err(502, 'Spieler nachbauen klappt gerade nicht: Die Engine ist nicht erreichbar oder falsch eingerichtet. Die Administration findet unter Einstellungen → Schachtrainer einen Verbindungstest.');
+				return $this->err(502, 'Spieler nachbauen klappt gerade nicht. Die Administration findet unter Einstellungen → Schachtrainer einen Verbindungstest.');
 			}
-			return $this->err(502, 'Engine: ' . ($j['detail'] ?? 'Fehler ' . $code));
+			return $this->err(502, (string)($j['detail'] ?? 'Das hat gerade nicht geklappt. Bitte versuche es noch einmal.'));
 		}
 		if ($same) {
 			$id = (int)$same[0]['id'];
@@ -870,10 +870,10 @@ class ApiController extends Controller {
 	public function analyseStep(): JSONResponse {
 		$r = $this->analyser->step($this->uid, 1, 50);
 		if ($r['error'] === 'nosf' || $r['error'] === 'off') {
-			return $this->err(503, $r['error'] === 'off' ? 'Die Auswertung auf dem Server ist abgeschaltet.' : 'Auf dem Server ist kein Stockfish installiert.');
+			return $this->err(503, $r['error'] === 'off' ? 'Die Auswertung im Hintergrund ist abgeschaltet.' : 'Die Auswertung im Hintergrund ist noch nicht eingerichtet.');
 		}
 		if ($r['error'] === 'engine' && !$r['done']) {
-			return $this->err(502, 'Die Engine ist nicht erreichbar.');
+			return $this->err(502, 'Das hat gerade nicht geklappt. Bitte versuche es noch einmal.');
 		}
 		return new JSONResponse($r);
 	}

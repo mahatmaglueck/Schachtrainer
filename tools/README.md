@@ -19,6 +19,7 @@
 - **Design:** [baukasten.html](baukasten.html) zeigt alle Bausteine der App mit Bild und Code.
 - **Übersichten:** [netz.py](netz.py) verknüpft alle Ordner miteinander.
 - **Figuren:** [figuren.py](figuren.py) zeichnet die drei Figurensätze und schreibt [src/figuren.css](../src/figuren.css).
+- **Nächstes Todo:** [todo.py](todo.py) zeigt, was auf dem Board als Nächstes dran ist, und nimmt die Übergabe an. Ablauf in [AGENTS.md](../AGENTS.md).
 - **Betrieb:** [update.sh](update.sh) (Installation und Update auf Proxmox). Übersetzung: [i18n/](i18n/README.md). Vorlesen: [stimmen/](stimmen/README.md).
 - **Liest aus und schreibt nach:** [data/](../data/README.md), [src/](../src/README.md), [l10n/](../l10n/README.md). Genutzt von: [tests/](../tests/README.md) und [.github/workflows/](../.github/workflows/README.md).
 - **Regel:** [update.sh](update.sh) nicht verschieben, Anleitung und Tests nennen den Pfad. Abfragen drosseln (max. 1/s).

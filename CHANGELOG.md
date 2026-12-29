@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.16 – 2026-12-29
+
+- **Wiederholen läuft durch**: Nach einer Gruppe geht es mit der nächsten weiter. Der goldene Knopf sagt, was kommt, und darüber steht, wie viel für heute noch offen ist.
+- **Eröffnungen gehen weiter**: Nach dem geübten Abschnitt antwortet der Gegner gleich. Kennst du die nächsten Züge, spiel sie einfach. Wer sie ohne Hilfe schafft, bekommt die nächsten Abschnitte gutgeschrieben.
+- **Figuren ziehen nicht mehr von selbst**: Legst du eine Figur zurück oder lässt sie auf einem unmöglichen Feld los, ist sie nicht mehr gewählt. Eine angetippte Figur lässt sich jetzt auch ziehen.
+- **Der Trainer spricht als Mensch**: Kein Satz nennt mehr das Programm im Hintergrund. Die Zeile mit Rechentiefe und Zeiten unter dem Brett ist weg.
+
 ## 1.95.15 – 2026-12-28
 
 - **Besser lesbar am Handy**: Sätze sind größer. Ganz kleine Schrift gibt es nur noch für kurze Angaben.

@@ -2,6 +2,19 @@
 
 Vor jeder Änderung [Designhandbuch](docs/design.md) und [Veröffentlichungsanleitung](docs/veroeffentlichung.md) vollständig lesen. Beide sind verbindlich.
 
+## Das nächste Todo: so arbeitet jeder neue Chat
+
+René startet einen Chat mit „Mach das nächste Todo im Schachtrainer nach AGENTS.md“. Mehr sagt er nicht. Alles Weitere steht auf dem [Board](https://github.com/users/mahatmaglueck/projects/5/views/2) und in den Tickets, nicht in alten Chats.
+
+1. **Finden:** `python3 tools/todo.py` zeigt, was in Arbeit ist und was als Nächstes kommt. Es gilt die Reihenfolge des Boards von oben nach unten. Steht schon etwas auf „In Progress“, zuerst dort den letzten Kommentar und den offenen Pull-Request lesen und es zu Ende bringen. Es arbeitet immer nur ein Chat.
+2. **Lesen:** Ticket mit allen Kommentaren (`gh issue view <Nr.> --comments`), das Sammelticket darüber und die Übergaben der zuletzt fertigen Tickets.
+3. **Beginnen:** `python3 tools/todo.py start <Nr.>`. Gibt es einen offenen Pull-Request für die nächste Version, dort weiterarbeiten. Sonst einen neuen Zweig von `main` anlegen. Keine Pull-Requests aufeinander stapeln.
+4. **Bauen und prüfen** nach dem Arbeitsablauf unten. Jede Änderung bekommt einen Verhaltenstest und eine Zeile im CHANGELOG. In den Pull-Request kommt „Closes #<Nr.>“, dann schließt sich das Ticket beim Zusammenführen.
+5. **Übergeben:** `python3 tools/todo.py fertig <Nr.> text.md`, sobald der Stand hochgeladen und grün ist. Der Text hat vier Überschriften: „Was ist jetzt anders“ (in Worten für René), „Wo im Code“ (Dateien und Funktionen), „Wie geprüft“ (welcher Test, was von Hand), „Was offen ist“ (auch Fallen für den Nächsten, sonst „nichts“). Ohne alle vier nimmt das Werkzeug den Text nicht an.
+6. **Weiter:** Danach das nächste Todo, solange im Chat Platz ist. Bricht ein Chat mitten in einem Ticket ab, vorher den Stand hochladen und im Ticket festhalten, was fertig ist und was fehlt.
+
+Entscheidungen gehören René. Verändert ein Ticket das Aussehen einer Seite deutlich, zuerst ein Bild zeigen. Braucht es seine Antwort, `python3 tools/todo.py frage <Nr.> text.md` mit genau einer Frage und einem Vorschlag, dann das nächste Ticket nehmen. Nach der Antwort das Etikett „wartet auf René“ entfernen. Zusammenführen, veröffentlichen und seinen Server aktualisieren macht nur er. In Tickets stehen keine privaten Angaben, keine Serveradressen und keine Schlüssel.
+
 ## Verbindliche Regeln für Änderungen der Oberfläche
 
 - Für den Umbau von „Trainieren“ gilt vorrangig [Trainerunterricht ohne Dropdowns](docs/design.md#trainerunterricht-ohne-dropdowns). Drei sichtbare Kacheln für Lernkarten, Faustregel und „Schlagen oder warten?“ öffnen die passende Brettansicht. Außer „Alle Übungen“ (`trAll`) keine Dropdowns, Comboboxen, Akkordeons oder versteckten Themenkataloge für Aufgaben und Unterrichtssteuerung. Der Trainer filtert vor. Der Tagesplan steht nur auf „Heute“, Wochenleiste und Jahreskalender dort unter der Serie. „Trainieren“ zeigt die Reihen Wiederholen, Üben, Grundlagen, Anwendung. Auf Lernkarten und bei Faustregeln steht die private Notiz anstelle von Chat. Freies Üben liegt ungewertet unter Trainieren → Frei üben. Vor dem Entfernen bestehender Wege Ersatz und Gegenproben nach [docs/todo.md](docs/todo.md) belegen.

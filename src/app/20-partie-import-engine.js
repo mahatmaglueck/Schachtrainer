@@ -473,7 +473,7 @@ async function analyse(force) {
     GV.an[i] = e;
     if (e.src != 'Regel') src = e.src;
     $('gprogbar').style.width = ((i + 1) / GV.fens.length) * 100 + '%';
-    $('gprogtx').textContent = `Analysiere Stellung ${i + 1} von ${GV.fens.length} · ${src}`;
+    $('gprogtx').textContent = `Analysiere Stellung ${i + 1} von ${GV.fens.length}`;
   }
   if (!anStop)
     await anRecheck({

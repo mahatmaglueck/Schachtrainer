@@ -63,6 +63,7 @@ npm ci --prefix tests --ignore-scripts && npm --prefix tests run format:check
 python3 src/build.py && git status --short          # nach dem Bauen darf nichts Unerwartetes geändert sein
 python3 tests/design_test.py
 python3 tests/i18n_test.py
+python3 tests/todo_test.py
 python3 tests/learning_i18n_test.py
 node --test tests/learning.test.cjs
 node tests/learning-dom.cjs
