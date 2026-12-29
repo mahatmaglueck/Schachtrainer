@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("d35b872c39");
+mehrPasst("ee3100773c");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -11574,7 +11574,7 @@ zahl = T(n === 1 && !g.more ? 'dz.count1' : 'dz.count', { n: g.more ? n + '+' : 
 return `<div class="dzGruppe">${
 karten.length
 ? tdGroup('dzG' + i, g.name, karten, true, zahl)
-: `<div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div>`
+: `<section class="tdGroup"><div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div></section>`
 }${
 n
 ? `<ul class="dzListe">${g.members.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>`

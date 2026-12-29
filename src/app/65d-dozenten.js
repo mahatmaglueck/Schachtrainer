@@ -24,7 +24,7 @@ function dzGruppe(g, i) {
   return `<div class="dzGruppe">${
     karten.length
       ? tdGroup('dzG' + i, g.name, karten, true, zahl)
-      : `<div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div>`
+      : `<section class="tdGroup"><div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div></section>`
   }${
     n
       ? `<ul class="dzListe">${g.members.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>`
