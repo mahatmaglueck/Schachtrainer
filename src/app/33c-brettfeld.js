@@ -26,10 +26,12 @@ function bdPanel(id, title, body, onDone, watch) {
   BD.open = w;
   BD.watch = watch;
   BD.at = bdNow();
+  BD.von = window.scrollY;
   tool?.setAttribute('aria-expanded', 'true');
   w.__done = quiet => {
     if (!w.__done) return;
     w.__done = null;
+    const ruhig = Math.abs(window.scrollY - BD.auf) < 2;
     tool?.removeAttribute('aria-expanded');
     if (BD.open === w) {
       BD.open = BD.watch = null;
@@ -38,6 +40,8 @@ function bdPanel(id, title, body, onDone, watch) {
       if (bdZen()) $('spKreise').after(box);
     }
     if (onDone) onDone(quiet);
+    // Hat nur das Feld die Seite verschoben, steht sie danach wieder wie vorher.
+    if (!quiet && !BD.open && ruhig) window.scrollTo(0, BD.von);
     if (!quiet && opener?.isConnected && !BD.open && document.activeElement === document.body)
       opener.focus({ preventScroll: true });
   };
@@ -64,6 +68,7 @@ function bdShow() {
     blFrei();
   }
   BD.open?.scrollIntoView?.({ block: 'nearest' });
+  BD.auf = window.scrollY;
 }
 // Dasselbe Werkzeug noch einmal: schließen statt neu öffnen.
 function bdToggle(id) {

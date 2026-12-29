@@ -505,7 +505,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '38157d3409') return;
+if (bau === '054ad81498') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -17570,10 +17570,12 @@ box.classList.remove('hide');
 BD.open = w;
 BD.watch = watch;
 BD.at = bdNow();
+BD.von = window.scrollY;
 tool?.setAttribute('aria-expanded', 'true');
 w.__done = quiet => {
 if (!w.__done) return;
 w.__done = null;
+const ruhig = Math.abs(window.scrollY - BD.auf) < 2;
 tool?.removeAttribute('aria-expanded');
 if (BD.open === w) {
 BD.open = BD.watch = null;
@@ -17582,6 +17584,7 @@ box.replaceChildren();
 if (bdZen()) $('spKreise').after(box);
 }
 if (onDone) onDone(quiet);
+if (!quiet && !BD.open && ruhig) window.scrollTo(0, BD.von);
 if (!quiet && opener?.isConnected && !BD.open && document.activeElement === document.body)
 opener.focus({ preventScroll: true });
 };
@@ -17606,6 +17609,7 @@ w.classList.add('bdHoch');
 blFrei();
 }
 BD.open?.scrollIntoView?.({ block: 'nearest' });
+BD.auf = window.scrollY;
 }
 function bdToggle(id) {
 if (BD.open?.id !== id) return false;

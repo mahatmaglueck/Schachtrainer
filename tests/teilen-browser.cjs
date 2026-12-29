@@ -47,8 +47,10 @@ module.exports=async function teilen(browser,out){
    assert.equal(await p.evaluate(()=>tlPgn({fen:'6k1/8/8/8/8/8/5PPP/6K1 b - - 0 7',san:['Kf7','h3']}).split('\n').at(-2)),'7... Kf7 8. h3 *')
    // 5 · Partieanalyse: erst beim Üben, dann in der Übersicht
    await p.evaluate(require('./review-fixture.cjs'));await p.locator('#zshow').waitFor();await p.evaluate(()=>{HJ.off=1;evalPos=async()=>({pv:['d8h4'],mate:1})})
-   await tippe(p.locator('#zshare'));await feld();const o=await p.evaluate(()=>[Z.mode,P.state,Z.st,zFen(),GV.fens.at(-1)]);g=lies(await kopie('#tlPgnCopy'));assert.equal(await p.locator('#tlPgn-t').textContent(),await T('tl.game'),JSON.stringify(o));assert.deepEqual([g.zuege,g.kopf.White],[['f3','e5','g4','Nc6'],'?']);assert.equal(await kopie('#tlFenCopy'),o[3]);await shot('analyse')
-   await p.keyboard.press('Escape');assert.equal(await p.locator('#sow').count(),0,'Escape'+at);assert.deepEqual(errors,[],at)
+   // Schließt man das Feld wieder, steht die Seite wie vorher.
+   await tippe(p.locator('#zshare'));await feld();await p.keyboard.press('Escape');assert.equal(await p.locator('#sow').count(),0,'Escape'+at);assert.equal(...await p.evaluate(()=>[scrollY,BD.von]),'Seite verschoben'+at)
+   await tippe(p.locator('#zshare'));const o=await p.evaluate(()=>[Z.mode,P.state,Z.st,zFen(),GV.fens.at(-1)]);g=lies(await kopie('#tlPgnCopy'));assert.equal(await p.locator('#tlPgn-t').textContent(),await T('tl.game'),JSON.stringify(o));assert.deepEqual([g.zuege,g.kopf.White],[['f3','e5','g4','Nc6'],'?']);assert.equal(await kopie('#tlFenCopy'),o[3]);await shot('analyse')
+   assert.deepEqual(errors,[],at)
   }catch(e){e.message+=at;if(out)await p.screenshot({path:path.join(out,`teilen-rot-${lang}-${width}.png`)}).catch(()=>{});throw e}finally{await p.close()}
  }))
  console.log('PASS: Teilen als Rätsel, FEN und PGN unter dem Brett, drei Breiten')
