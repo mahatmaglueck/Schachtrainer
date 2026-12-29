@@ -127,16 +127,8 @@ function tvProg() {
     ? `<p class="tvh">${esc(T('prog.head'))}</p>` + out.join('')
     : `<p class="hint">${esc(T('prog.none'))}</p>`;
 }
-function tvCoSel() {
-  const el = $('tvcosel');
-  if (!el) return;
-  const c = coach();
-  el.innerHTML = `<div class="tvcorow"><span class="tvcol0">${esc(LANG == 'de' || !LANG ? 'Dein Trainer' : 'Your coach')}</span><span class="coav"${hjAv(c.id)}>${c.e}</span><b>${esc(c.n)}</b><button class="lnk" id="tvcochg">${esc(LANG == 'de' || !LANG ? 'ändern' : 'change')}</button></div>`;
-  $('tvcochg').onclick = () => openCoaches();
-}
 function tvRender() {
-  const co = coach(),
-    D = TV.data;
+  const D = TV.data;
   try {
     tvProg();
   } catch (e) {
@@ -144,16 +136,10 @@ function tvRender() {
     stErr(e);
   }
   if (!D) {
-    $('tvhello').innerHTML = coBubHTML(esc(T('tv.loading', { c: co.n })), 'think');
     $('tvnet').innerHTML = '';
     $('tvlist').innerHTML = '';
     $('tvrate').innerHTML = tvRateHTML();
     $('tvsync').innerHTML = '';
-    try {
-      tvCoSel();
-    } catch (e) {
-      stErr(e);
-    }
     try {
       tvCompact();
     } catch (e) {
@@ -161,67 +147,7 @@ function tvRender() {
     }
     return;
   }
-  const sk = (TV.sk = tvSkills()),
-    ok = TVK.filter(k => sk[k].v != null && sk[k].n >= 3);
-  let t = esc(T('coach.' + co.id + '.rv')) + ' ',
-    btn = [];
-  if (ok.length < 2) {
-    t += (D.games || []).length ? T('tv.few.games', { n: (D.games || []).length }) : T('tv.few.none');
-    btn = (D.games || []).length
-      ? [
-          ...(TV.rt && TV.rt.liName && window.__SERVER ? [['sync', T('tv.btn.sync'), 1]] : []),
-          ['quick', T('tv.btn.now'), !(TV.rt && TV.rt.liName)],
-        ]
-      : [
-          ['games', T('tv.btn.import'), 1],
-          ['tac', T('tv.btn.tac'), 0],
-        ];
-  } else {
-    const so = ok.slice().sort((a, b) => sk[b].v - sk[a].v),
-      best = so[0],
-      weak = so[so.length - 1];
-    t += T('tv.best', {
-      a: `<strong>${sk[best].l}</strong>`,
-      av: Math.round(sk[best].v * 10) + ' %',
-      b: `<strong>${sk[weak].l}</strong>`,
-      bv: Math.round(sk[weak].v * 10) + ' %',
-    });
-    if (sk._trend != null)
-      t += sk._trend > 0.4 ? ' ' + T('tv.trend.up') : sk._trend < -0.4 ? ' ' + T('tv.trend.down') : '';
-    const Tc = D.tac,
-      th = Object.entries((Tc && Tc.themes) || {})
-        .filter(([k, o]) => o.n >= 3)
-        .sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n)[0];
-    const tp = weak == 'tac' || weak == 'safe' ? tvTacPlan(weak == 'tac' ? th : null, weak) : null;
-    const rec = {
-      open: ['open', T('tv.rec.open')],
-      mid: ['games', T('tv.rec.games')],
-      end: ['end', T('tv.rec.end')],
-      tac: tp && ['tac:' + tp.theme, T('tv.rec.theme', { t: tvTheme(tp.theme) })],
-      safe: tp && ['tac:' + tp.theme, T('tv.rec.theme', { t: tvTheme(tp.theme) })],
-    }[weak];
-    if (tp) t += ' ' + tp.why;
-    t += ' ' + T('tv.suggest');
-    btn = [[rec[0], rec[1], 1]];
-  }
-  const lesson = olSpec();
-  if (lesson && (!ok.length || sk.open.v == null || btn.some(b => b[0] === 'open'))) {
-    t = esc(T('coach.' + co.id + '.rv')) + ' ' + esc(olDetail(lesson));
-    btn = [['lesson', olTitle(lesson), 1]];
-  }
-  try {
-    tvCoSel();
-  } catch (e) {
-    stErr(e);
-  }
-  $('tvhello').innerHTML = coBubHTML(
-    t,
-    '',
-    `<div class="cobtns">${btn.map(([k, l, p]) => `<button class="btn${p ? ' pri' : ''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`,
-  );
-  $('tvhello')
-    .querySelectorAll('[data-tvgo]')
-    .forEach(b => (b.onclick = () => tvGo(b.dataset.tvgo)));
+  const sk = (TV.sk = tvSkills());
   $('tvrate').innerHTML = tvRateHTML();
   tvSync();
   try {

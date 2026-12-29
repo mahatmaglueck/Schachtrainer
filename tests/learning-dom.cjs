@@ -113,7 +113,7 @@ function checkSkills(w){
  assert.equal(w.document.querySelectorAll('#tvf [data-f]').length,5)
  assert.equal(q('#tvskills [data-f="tac"] .tvmsv'),null)
  assert.equal(q('#tvDevTitle'),null,'Stärken und Fortschritte stehen im Verlauf')
- assert.equal(w.document.querySelectorAll('.tvWeek>span').length,7)
+ assert.equal(q('#tvStats .trainingHero,#tvStats .tvWeek'),null,'Woche und Kalender stehen nicht noch einmal im Verlauf')
  assert.ok(q('#tvStats .hint'))
  assert.equal(q('#tvStats [data-tvc]'),null)
  run("TV.data.tac.hist={'2026-03-03':1000};tvProg();tvDevelopment()")
@@ -125,7 +125,7 @@ function checkSkills(w){
  assert.equal(q('#tvHistory').open,true)
  assert.equal(q('#tvStats .tvValues').textContent,'70 % → 75 %')
  // Im Profil liegt der Verlauf auf einer eigenen Seite, die Kurve darüber
- run("goTab('trainer');prMine()");q('#prMine [data-prcard=course]').click();assert.ok(q('#prCard #tvStats')&&q('#tvHistory').open)
+ run("goTab('trainer');prMine()");q('#growWeek').click();assert.ok(q('#prCard #tvStats')&&q('#tvHistory').open)
  q('#tvStats [data-tvc]').click()
  assert.match(q('#tvpw .tvpg').textContent,/70 % → 75 %/)
  q('#tvpw [data-x]').click()
@@ -1143,7 +1143,7 @@ async function checkProfile170(w){
  // Stärken und Fortschritte stehen in der Karte „Verlauf“ und kehren danach zurück
  const pos=e=>e.compareDocumentPosition(q('#tvDevelopment'))
  assert.ok(pos(q('#prMine'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
- run('prMine()');assert.equal(q('#meTrain'),null);q('#prMine [data-prcard=course]').click();assert.ok(q('#prCard #tvDevelopment'));run("$('prCard').__close()");assert.ok(q('#prStore #tvDevelopment'))
+ run('prMine()');assert.equal(q('#meTrain'),null);q('#growWeek').click();assert.ok(q('#prCard #tvDevelopment'));run("$('prCard').__close()");assert.ok(q('#prStore #tvDevelopment'))
  assert.equal(q('[data-part=skills]'),null)
  assert.ok(!q('#tvDevelopment').textContent.includes(run("T('prof.solid')")))
  run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-02',takeC:'2026-03-02'}};tvRender()")
@@ -1855,14 +1855,14 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
  run("goTab('heute')")
  if(q('#tdStreak')){
   q('#tdStreak').click();q('#classWeek').click()
-  const cells=[...w.document.querySelectorAll('.trainingScroll [data-day]')],c=cells[cells.length-3]
+  const cells=[...w.document.querySelectorAll('#classYear .trainingScroll [data-day]')],c=cells[cells.length-3]
   c.click()
-  assert.ok(!q('.trDay')?.childElementCount)
+  assert.ok(!q('#classYear .trDay')?.childElementCount)
   assert.ok(c.classList.contains('trChosen'))
-  q('[data-dd="1"]').click()
+  q('#classYear [data-dd="1"]').click()
   assert.ok(cells[cells.length-2].classList.contains('trChosen'))
-  q('.trSelected').click()
-  assert.ok(q('.trDay').childElementCount)
+  q('#classYear .trSelected').click()
+  assert.ok(q('#classYear .trDay').childElementCount)
  }
  // 13: Minispieltitel ohne Gegner und Elo, Gegner steht in der Gegnerzeile
  if(run("mgOpen('bauern')")){run("mgStart('bauern')");assert.equal(q('#otitle').textContent,'Bauernlauf');assert.match(q('#otext .obtx').textContent,/≈ \d+/);run("setView('coach')")}
@@ -2982,7 +2982,7 @@ async function checkMyGames(w,wait){
  assert.equal(run("Object.keys(STG_EL).some(k=>k.includes('zimp'))"),false)
  // Die Karte „Alle Partien“ im Profil hält Konten und Liste
  run("PV.on=false;setView('coach');tvRender()")
- assert.deepEqual([...w.document.querySelectorAll('#prMine .prRows h3')].map(b=>b.textContent),['Überblick','Partien'],'Das Profil zeigt, Trainieren übt')
+ assert.deepEqual([...w.document.querySelectorAll('#prMine .prRows h3')].map(b=>b.textContent),['Dein Können','Dein Weg','Partien'],'Das Profil zeigt, Trainieren übt')
  assert.ok(hidden('#pview'));q('#prMine [data-prtab=games]').click()
  assert.ok(run('PV.on'))
  assert.ok(!hidden('#pview')&&q('#tview').classList.contains('pvon'))

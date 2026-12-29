@@ -96,14 +96,14 @@ function prHead(D) {
         )
         .join('') +
       (prCanFav(D) ? mkStar(D.key, D.n) : '');
-  return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>
+  return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}>${D.hmGo ? `<button type="button" class="prPic" id="prHuman"${D.pic} aria-label="${esc(T('hm.title') + (D.hm == null ? '' : ' ' + D.hm + ' %'))}">${D.face || ''}${hmStrip(D.hm)}</button>` : `<span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>`}
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
- ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? `<div class="prEcke">${dzKnopf()}${coKnopf()}</div>` : ''}</header>
- ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
+ ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? `<div class="prEcke">${dzKnopf()}${coKnopf()}</div>` : ''}</header>${D.kind === 'me' ? prWoche() : ''}
+ ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
  ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : fern ? `<p class="hint" id="prStand" role="status">${esc(prFern())}</p>` : ''}`;
 }
 // Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt: zwei Kreise, jeder Tipp schaltet weiter, darunter der Stand in einer Zeile (René, 27.12.2026).
@@ -1266,6 +1266,11 @@ function prTrain(D, k, w) {
 }
 
 /* ---------- Dein Profil: derselbe Aufbau im Bereich „Profil“ ---------- */
+// Dein Profil: Können, Weg, Partien. Jede Angabe steht an einer Stelle, die Woche immer direkt unter dem Banner (René, 29.12.2026).
+function prMineGroups(B) {
+  const at = L => L.map(x => ({ ...x, attr: 'data-prcard="' + x.id + '"' }));
+  return `<div class="tdcolumns prRows">${tdGroup('meOver', T('pr.can'), at(B.cards), true, '', '', '', B.over)}${tdGroup('meWay', T('pr.way'), at(B.way), true)}${tdGroup('meGames', T('pr.games'), B.list, true)}</div>`;
+}
 function prMineData() {
   const names = L.names || {},
     src = [names.lichess ? 'Lichess' : '', names.chesscom ? 'Chess.com' : ''].filter(Boolean).join(' · ');
@@ -1274,14 +1279,15 @@ function prMineData() {
     kind: 'me',
     n: hjName(),
     sub: (HJ.s.title || HJT('appr')) + (HJ.s.ngp ? ' · ' + HJT('ngptag', { n: HJ.s.ngp + 1 }) : ''),
-    q: HJ.s.q || '',
     elo: hjEloShown(),
     eloMix: hjEloMix(),
     // Das eigene Bild aus der Nextcloud. Wer keins hat, ist der Held der Geschichte.
-    pic: window.__NC?.photo ? '' : hjAv('held'),
+    // Ohne data-cp: Ein Tipp auf das Bild zeigt den Verlauf der Menschlichkeit, nicht das Profil des Helden.
+    pic: window.__NC?.photo ? '' : hjAv('held').replace(/ data-cp="[^"]*"/, ''),
     face: window.__NC?.photo ? ncBild(window.__NC.uid, hjName(), 256) : '',
     scene: chpScene(CHP.me?.id),
     hm: hmMine() ?? null,
+    hmGo: !!HM?.me?.games,
     source: { n: src || T('pr.accounts'), act: 'accounts' },
     acts: [],
   };
@@ -1311,7 +1317,6 @@ function prMineBody() {
         return { state: 'loading' };
       }
     })();
-  const share = k => (sk[k]?.v != null ? prRow(T('tv.net.' + k), Math.round(sk[k].v * 10) + ' %', sk[k].v * 10) : '');
   const find = obs.state === 'obs' ? [T('dev.' + obs.r.motif, { n: obs.r.hits, m: obs.r.total })] : [];
   const best = TVK.filter(k => sk[k]?.v != null && sk[k].n >= 3).sort((a, b) => sk[b].v - sk[a].v);
   if (best.length > 1) find.unshift(T('pr.best', { a: T('tv.net.' + best[0]), b: T('tv.net.' + best.at(-1)) }));
@@ -1328,11 +1333,7 @@ function prMineBody() {
         .map(([k, n]) => k + ' · ' + n)
         .join(', '),
     top = prOpenings(all)[0]?.[0];
-  const today = trainingDay(Date.now()),
-    days = trainingHistory(today),
-    streak = trainingStreak(days, today),
-    trained = Object.keys(days).length,
-    A = hjAch();
+  const A = hjAch();
   const rating = prTacRating();
   return {
     over: prFind(find.slice(0, 2), prTags(hmMedal(hmMine()))),
@@ -1340,31 +1341,23 @@ function prMineBody() {
       [
         'strength',
         T('pr.strength'),
-        ext.map(([n, r]) => prRow(n, String(r.r || r))).join('') +
-          (sk.kpi && sk.kpi.a !== '–' ? prRow(T('pr.acc'), sk.kpi.a + ' %', +sk.kpi.a) : ''),
+        ext.map(([n, r]) => prRow(n, String(r.r || r))).join(''),
         sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? trRaw('Verlauf') : T('pr.none.yet'),
         // Die Elo steht groß im Kopf des Profils und nur dort.
         { ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : '' },
         () => [$('tvBreakdown'), $('tvrate')],
       ],
-      ...chpCard(CHP.me, true),
-      ...wcTile(),
       [
         'open',
         T('sub.openings'),
-        (op('w') ? prRow(T('pick.white'), op('w')) : '') +
-          (op('b') ? prRow(T('pick.black'), op('b')) : '') +
-          share('open'),
+        (op('w') ? prRow(T('pick.white'), op('w')) : '') + (op('b') ? prRow(T('pick.black'), op('b')) : ''),
         top,
         { ...prLineArt(top), zoom: 1 },
       ],
       [
         'tac',
-        T('pr.tactics'),
+        T('sub.tactics'),
         (Number.isFinite(rating) ? prRow(T('pr.rating'), String(Math.round(rating))) : '') +
-          share('tac') +
-          share('safe') +
-          share('mid') +
           ['hang', 'mate', 'mated']
             .filter(k => mot[k])
             .map(k => prRow(T('tv.l.mot.' + k), String(mot[k])))
@@ -1375,25 +1368,15 @@ function prMineBody() {
       [
         'end',
         T('sub.endgames'),
-        share('end') + prRow(T('pr.practised'), done + ' / ' + ENDG.length, (done / ENDG.length) * 100),
+        prRow(T('pr.practised'), done + ' / ' + ENDG.length, (done / ENDG.length) * 100),
         T('today.of', { n: done, m: ENDG.length }),
         { fen: (ENDG.find(e => !ends[e.id] || ends[e.id].help) || ENDG[0]).fen, zoom: 1 },
       ],
-      ...hmCard(HM?.me),
-      [
-        'course',
-        T('pr.course'),
-        '',
-        streak
-          ? streak === 1
-            ? stT(['Tag in Folge', 'day in a row'])
-            : stT(['Tage in Folge', 'days in a row'])
-          : trained
-            ? T('grow.total')
-            : T('profile.stats'),
-        { ic: 'flame', n: streak || trained || '' },
-        () => [$('tvStats'), $('tvDevelopment')],
-      ],
+      ...chpCard(CHP.me, true),
+    ]),
+    // Was geschafft ist, dann Erfolge und Weltmeister
+    way: prCardList([
+      ...growTiles(),
       ...(stgCur() >= 2
         ? [
             [
@@ -1406,8 +1389,22 @@ function prMineBody() {
             ],
           ]
         : []),
+      ...wcTile(),
+    ]),
+    // Ohne Kachel: Die Woche unter dem Banner und das eigene Bild öffnen diese Seiten.
+    still: prCardList([
+      ['course', T('pr.course'), trainingHero(), '', { ic: 'flame' }, () => [$('tvStats'), $('tvDevelopment')]],
+      ...hmCard(HM?.me),
     ]),
   };
+}
+// Eine Karte des eigenen Profils öffnen, egal ob sie als Kachel, Woche oder Bild dasteht
+function prMineCard(id, from) {
+  const B = prMineBody(),
+    x = [...B.cards, ...B.way, ...B.still].find(x => x.id === id);
+  if (!x) return;
+  prCardOpen(prMineData(), x, from);
+  if (id === 'course') trainingCalendar($('prCard'));
 }
 function prTab(tab) {
   PRT.me = tab === 'games' ? 'games' : 'over';
@@ -1433,31 +1430,12 @@ function prMine() {
     ...all.slice(0, PR_FEW).map(prOwnCard),
     all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.accounts') },
   ];
-  const co = coach(),
-    m = tdMentor(),
-    mentor = {
-      id: 'coach',
-      t: co.n,
-      r: T('profile.coach'),
-      k: T('kz.coach'),
-      art: { face: co.id },
-      body: m.id !== co.id ? `<p>${esc(T('path.role', { n: m.n }))}</p>` : '',
-      nodes: () => [$('tvcosel'), $('tvhello')],
-    };
-  B.cards.push(mentor);
   tdShelfSave(el, pos);
-  el.innerHTML = prGrow() + B.over + prRows('me', B);
-  prGrowBind(el);
+  el.innerHTML = prMineGroups(B);
   tdShelfOpen(el, pos);
-  el.querySelectorAll('[data-prcard]').forEach(
-    b =>
-      (b.onclick = () =>
-        prCardOpen(
-          D,
-          B.cards.find(x => x.id === b.dataset.prcard),
-          b,
-        )),
-  );
+  for (const b of [...el.querySelectorAll('[data-prcard]'), $('growWeek')])
+    b.onclick = () => prMineCard(b.dataset.prcard, b);
+  if ($('prHuman')) $('prHuman').onclick = e => prMineCard('human', e.currentTarget);
   el.querySelectorAll('[data-prgame]').forEach(
     b =>
       (b.onclick = () =>
@@ -1475,26 +1453,4 @@ function prMine() {
   g.querySelector('[data-prsrc]').onclick = () => gTab('acc');
   $('prTrainer').onclick = openCoaches;
   if ($('prDozent')) $('prDozent').onclick = dzOpen;
-  // Antippen macht den Spruch an Ort und Stelle bearbeitbar, Escape verwirft.
-  $('prMotto').onclick = () => {
-    const box = $('prQ'),
-      label = esc(stT(['Spruch ändern', 'Edit motto']));
-    box.innerHTML = `<form class="cpedit"><input id="cpq" maxlength="80" aria-label="${label}" value="${esc(HJ.s.q || '')}"><button class="btn" id="cpqs">${esc(stT(['Speichern', 'Save']))}</button></form>`;
-    $('cpq').focus();
-    $('cpq').onkeydown = e => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        prMine();
-        $('prMotto').focus();
-      }
-    };
-    box.querySelector('form').onsubmit = e => {
-      e.preventDefault();
-      HJ.s.q = $('cpq').value.trim().slice(0, 80);
-      hjSave();
-      prMine();
-      $('prMotto').focus();
-    };
-  };
 }

@@ -1,4 +1,4 @@
-/* Das eigene Profil zeigt ab dem ersten Tag, was geschafft ist: nur Belegtes, nie eine Null, nie ein Minus. */
+/* Das eigene Profil: die Woche immer direkt unter dem Banner, darunter Können und Weg. Was geschafft ist, sind Kacheln: nur Belegtes, nie eine Null, nie ein Minus. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server}=require('./browser-fixture.cjs')
 const day=(()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5})(),now=Date.now()
@@ -27,14 +27,20 @@ async function one(browser,out,state,width,height,theme,lang){
   if(state==='tag'||state==='woche')await p.evaluate(n=>{const s=lpLoad();LP_PLACE.slice(0,n).forEach(([id])=>{s.skills[id]={attempts:[],probe:true,placed:true}});s.skills[1]={attempts:[],placed:true};s.skills[10]={attempts:[{ok:false,day:hjToday(),time:Date.now()}]};lpStore(s)
    for(let i=0;i<n;i++)tdEvent('lp',{key:'x'+i,grade:3,outcome:'ok'});tdEvent('lp',{key:'h',grade:2,outcome:'help'});tdEvent('tac',{puzzle:'c',themes:[],result:'clean'});tdEvent('tac',{puzzle:'r',themes:[],result:'retry'})
    const E=tdEvents();E.items.push({seq:++E.seq,kind:'tac',result:'clean',t:Date.now()-9*864e5});ls.set('ot-training-events',JSON.stringify(E))},state==='tag'?4:6)
-  await p.evaluate(()=>goTab('trainer'));const box=p.locator('#prMine .prGrow');await box.waitFor();await p.waitForTimeout(250)
-  const facts=()=>p.locator('[data-grow]').evaluateAll(a=>a.map(e=>[e.dataset.grow,e.querySelector('b').textContent])),text=(await box.innerText()).replace(/\s+/g,' ')
-  assert.deepEqual(await facts(),{neu:[],tag:[['alone','5'],['skills','4']],woche:[['alone','7'],['skills','6'],['foes','2'],['elo','+42']],minus:[['games','14'],['story','2']]}[state],at)
-  assert.doesNotMatch(text,/grow\.|undefined|NaN|\{\w\}|[-−]\d/,at)
+  await p.evaluate(()=>goTab('trainer'));const box=p.locator('#tvgrid .prGrow');await box.waitFor();await p.waitForTimeout(250)
+  const facts=()=>p.locator('#meWay [data-prcard^="g-"]').evaluateAll(a=>a.map(e=>[e.dataset.prcard.slice(2),e.querySelector('.tdBig b').textContent])),weg=p.locator('#meWay'),text=((await box.innerText())+' '+(await weg.count()?await weg.innerText():'')).replace(/\s+/g,' ')
+  assert.deepEqual(await facts(),{neu:[],tag:[['alone','5'],['skills','4']],woche:[['alone','7'],['elo','+42'],['foes','2'],['skills','6']],minus:[['games','14'],['story','2']]}[state],at)
+  assert.doesNotMatch(text,/grow\.|gk\.|pr\.|undefined|NaN|\{\w\}|[-−]\d/,at)
   // Die Woche: geübte Tage tragen einen Haken und fallen stärker auf als leere.
   const week=await p.locator('#growWeek .trWeek i').evaluateAll(a=>a.map(e=>[!!e.querySelector('svg'),getComputedStyle(e).backgroundColor]));assert.equal(week.length,7);assert.equal(week.filter(x=>x[0]).length,{neu:0,tag:1,woche:5,minus:0}[state],at+' (gespielte Partien zählen als Übungstag)')
   if(state==='woche')assert.notEqual(week.find(x=>x[0])[1],week.find(x=>!x[0])[1])
-  if(de)assert.match(text,{neu:/^Deine ersten Schritte Ab heute wächst hier/,tag:/^Das hast du geschafft An 1 von 7 Tagen geübt.*Matt in einem Zug · Ungedeckte Figur erkennen/,woche:/An 5 von 7 Tagen geübt.*Matt in zwei Zügen.*Lotte, Ben.*seit dem/,minus:/Schön, dass du wieder da bist\.(?!.*Elo).*gewertete Partien gespielt 14.*Die Gambit-Brücke/}[state])
+  if(de)assert.match(text,{neu:/^Ab heute wächst hier/,tag:/^An 1 von 7 Tagen geübt.*Allein gelöst letzte 7 Tage.*Themen schon gezeigt/,woche:/^An 5 von 7 Tagen geübt.*Elo gewonnen seit \d+\. .*Besiegt Gegner.*Themen schon gezeigt/,minus:/^Schön, dass du wieder da bist\.(?!.*Elo).*Partien gewertet.*Kapitel Reise/}[state])
+  // Die Woche ist immer das Erste unter dem Banner, auch ohne einen Übungstag (René, 29.12.2026). Einen Spruch zum Bearbeiten gibt es nicht mehr.
+  assert.deepEqual(await p.evaluate(()=>{const h=document.querySelector('#tvgrid .prHead'),w=h.nextElementSibling;return[w.className,w.getBoundingClientRect().top-h.getBoundingClientRect().bottom<40,document.querySelectorAll('#prMotto,#tview .cpq').length,document.querySelectorAll('#tview .prGrow').length]}),['prGrow',true,0,1],at)
+  // Jede Angabe steht an einer Stelle: keine Kachel doppelt, kein Trainer und kein Verlauf neben Kopf und Woche.
+  const alle=await p.locator('#prMine .tdCard').evaluateAll(a=>a.map(e=>e.dataset.prcard||e.dataset.td));assert.equal(new Set(alle).size,alle.length,at);assert.equal(alle.some(x=>['coach','course','human'].includes(x)),false,at)
+  // Hinter „Themen“ und „Besiegt“ steht die ganze Liste, danach geht es zur Kachel zurück.
+  if(state==='woche')for(const [id,n] of [['g-skills',6],['g-foes',2]]){await p.locator('#prMine [data-prcard='+id+']').click();assert.equal(await p.locator('#prCard .tdZoomBody :is(li,.prRow)').count(),n,id+at);if(de)assert.match(await p.locator('#prCard').innerText(),id==='g-foes'?/Lotte\s+3 : 1\s+Ben\s+1 : 0/:/Matt in zwei Zügen/);await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement?.dataset.prcard),id)}
   // Oben steht nie, was noch fehlt. Der Hinweis bleibt unter „Deine Entwicklung“.
   const missing=await p.evaluate(()=>T('prof.trend.missing',{n:3}));assert.equal((await p.locator('#prMine').innerText()).includes(missing),false)
   // Gleiche Breite wie jede andere Seite, auch ohne Daten
@@ -43,7 +49,7 @@ async function one(browser,out,state,width,height,theme,lang){
   assert.deepEqual(await p.evaluate(()=>{const f=document.createElement('style');f.textContent='*{font-family:Verdana,"DejaVu Sans",sans-serif!important}';document.head.append(f);const b=document.querySelector('.prGrow'),r=b.getBoundingClientRect(),o=[...b.querySelectorAll('*')].filter(e=>e.getClientRects().length&&(e.getBoundingClientRect().right>r.right+1||e.matches('button,dt,small')&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')).map(e=>e.className||e.tagName);f.remove();return o}),[],'Breite Schrift '+at)
   if(out)await p.screenshot({path:path.join(out,`fortschritt-${state}-${width}-${theme}.jpg`),quality:82})
   // Die Woche öffnet den Kalender und führt zurück.
-  assert.ok((await p.locator('#growWeek').boundingBox()).height>=44);await p.locator('#growWeek').click();await p.locator('#classYear').waitFor();await p.locator('#classYear [data-x]').click();await box.waitFor();assert.equal(await p.evaluate(()=>document.activeElement?.id),'growWeek')
+  assert.ok((await p.locator('#growWeek').boundingBox()).height>=44);await p.locator('#growWeek').click();await p.locator('#prCard .trChosen').waitFor();assert.equal(await p.locator('#prCard [data-day]').count(),365);assert.equal(await p.locator('#prCard :is(.tvWeek,.trWeek)').count(),0,'Die Woche steht nur unter dem Banner');await p.locator('#prCard [data-x]').click();await box.waitFor();assert.equal(await p.evaluate(()=>document.activeElement?.id),'growWeek')
   // Fremde Profile haben den Block nicht.
   if(state==='woche'){await p.evaluate(()=>cpOpen('lotte'));await p.locator('#cpw').waitFor();assert.equal(await p.locator('#cpw .prGrow').count(),0)}
   assert.deepEqual(errors,[],at)

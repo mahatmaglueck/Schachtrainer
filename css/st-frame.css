@@ -1038,7 +1038,7 @@ body .top #sw button.hjpOn{color:var(--ink)}
 @media(min-width:0px){#tview:not(.hide){display:flex;flex-direction:column;width:100%;max-width:var(--page);margin:0 auto}}
 @media(min-width:900px){#tview:not(.hide){max-width:var(--page)}:is(#tview,#prCard) .tvmini{grid-template-columns:repeat(4,minmax(0,1fr))}:is(#tview,#prCard) #tvgrid .tvmini:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))}:is(#tview,#prCard) .tvgrid>div:last-child{width:100%}}
 @media(min-width:0px){:is(#tview,#prCard) .tvgrid,#tview .tvnetw{display:contents}
-#tview #tvrate{order:1}#tview #tvprog{order:2}#tview #tvnet{order:3}#tview #tvnote{order:4}#tview #wmach{order:5}#tview #tvcosel{order:6}#tview #tvhello{order:7}
+#tview #tvrate{order:1}#tview #tvprog{order:2}#tview #tvnet{order:3}#tview #tvnote{order:4}#tview #wmach{order:5}
 #tview .wmmis{order:8}#tview .sodaily{order:9}#tview #soinbox,#tview .soinbox{order:10}:is(#tview,#prCard) .tvgrid>div:last-child{order:11}
 #tview #tvnet{max-height:300px;margin-top:calc(var(--sp-1) * 1.5)}}
 .tvr>span{white-space:nowrap;text-align:right}.tvrc>.tvh{margin:0 0 calc(var(--sp-1) * 1.5)}
@@ -1156,7 +1156,6 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
  #tvlist .tvrx{gap:var(--sp-2)}
  :is(#tview,#prCard) #tvskills,#tvlist{gap:var(--sp-2)}
 }
-.tvcorow{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-3) 0 calc(var(--sp-1) * 1.5)}.tvcorow .tvcol0{font-weight:var(--fw-b);margin-right:var(--sp-1)}.tvcorow .coav{width:32px;height:32px;font-size:var(--fs-l);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background-size:cover;background-position:center;flex:0 0 32px;overflow:hidden}.tvcorow .lnk{margin-left:auto;background:none;border:0;color:var(--accent,var(--art-amber35));font-weight:var(--fw-b);cursor:pointer;padding:var(--sp-1)}
 .tvcol{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);margin:calc(var(--sp-1) * 2.5) 0 calc(var(--sp-1) * 1.5);font-weight:var(--fw-b)}.tvcol select{flex:1;min-width:0}
 .wmt{display:block;text-align:left;font:inherit;color:var(--ink);border:0;background:var(--surf,var(--card));border-radius:var(--r-l);padding:calc(var(--sp-1) * 3.5)}.wmt.done{box-shadow:inset 0 0 0 1.5px var(--art-gold)}.wma{cursor:pointer}
 .wmh{display:flex;gap:var(--sp-3);align-items:center}.wmh>div:last-child{display:flex;flex-direction:column;min-width:0}.wmh small{color:var(--mute);font-size:var(--fs-xs)}.wmh b{font-size:var(--fs-l)}.wmc{color:var(--mute);font-size:var(--fs-xs)}
@@ -1792,13 +1791,13 @@ piece.fading {
 .jrKnowledge span{font-size:var(--fs-s);border-radius:var(--r-s);background:var(--acc-soft);padding:var(--sp-2)}
 
 /* Trainingstage und Tagesplan */
-.trainingHero{--tr-fire:color-mix(in srgb,var(--ok) 65%,var(--ink));--tr-gold:color-mix(in srgb,var(--art-amber71b) 65%,var(--ink));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);align-items:center;gap:var(--sp-5);background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--sp-5)}
+.trainingHero{--tr-fire:var(--acc);--tr-gold:color-mix(in srgb,var(--art-amber71b) 65%,var(--ink));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);align-items:center;gap:var(--sp-5);background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--sp-5)}
 .trainingFire,.trainingYear{min-width:0;display:grid;gap:var(--sp-2)}
 .trainingFire{grid-template-columns:auto auto;align-items:center;text-align:center;justify-content:center;justify-items:center}
 .trainingFire .ic{grid-row:1/3}
 .trainingFire span{grid-column:1/-1}
 .trainingYear{border-inline-start:1px solid var(--line);padding-inline-start:var(--sp-5)}
-.trainingFire .ic{width:3em;height:3em;color:var(--tr-fire);fill:currentColor;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ok) 35%,transparent))}
+.trainingFire .ic{width:3em;height:3em;color:var(--tr-fire);fill:currentColor;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--acc) 35%,transparent))}
 .trainingFire strong{font-size:var(--fs-3xl);line-height:1;color:var(--tr-fire)}
 .trainingFire span,.trainingChart small,.trainingKey{font-size:var(--fs-xs);color:var(--mute)}
 .trainingChart,.trainingScroll,.trainingKey{display:flex;gap:var(--sp-1);min-width:0}
@@ -1927,10 +1926,7 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
  :is(#tview,#prCard) #tvgrid .tvMetric small{line-height:1.4}
  :is(#tview,#prCard) #tvBreakdown,:is(#tview,#prCard) #tvtro{padding:var(--sp-1) var(--sp-3);margin-block:var(--sp-1)}
  #tview details>summary,#tview .trDayNav button{min-height:44px}
- #tvYear{margin-top:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--line)}
- #tvYear{display:block}
- #tvYear .trainingHero{padding:0;border:0}
- #tvYear .trainingYear>b,#tvYear .trainingFire,:is(#tvDevelopment,#tvStats) .tvmt.tvOther{display:none}
+ :is(#tvDevelopment,#tvStats) .tvmt.tvOther{display:none}
  :is(#tvDevelopment,#tvStats) .tvSeries{margin-top:var(--sp-2)}
  .tvPick{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-3)}
  .tvPick button{flex:1 1 auto;min-height:44px;border:0;border-radius:var(--r-m);background:var(--surf);color:var(--ink);font:inherit;font-size:var(--fs-s);overflow-wrap:anywhere;cursor:pointer}
@@ -2065,7 +2061,7 @@ body.pgOn #zentop{display:none}
 .prPanel,#prMine{margin-top:var(--sp-4)}#prCard #tvDevTitle{display:none}.prRows .tdtx{overflow-wrap:anywhere;hyphens:auto}
 .prFind{margin:0 0 var(--sp-4);font:var(--fw-r) var(--fs-l)/1.4 var(--font-story)}.prFind p{margin:0}.prFind p+p{margin-top:var(--sp-1);font:var(--fw-r) var(--fs-s)/1.45 var(--font-ui);color:var(--mute)}.prFind .cptags{margin-top:var(--sp-2)}.prFind .cptags{font-family:var(--font-ui)}
 .prWide{grid-template-columns:minmax(0,1fr)}.prWide>.tdArt{display:none}.prWide .tdZoomTx{max-width:none}
-#prCard .prSec{padding:0;border:0}.cpedit{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}.cpedit input{flex:1;min-width:0;min-height:44px}
+#prCard .prSec{padding:0;border:0}
 #tview,#cpw,#prCard{max-width:760px;margin-inline:auto}.pg .ced-b{padding:0;max-height:none;overflow:visible}.prPanel .prSec{margin-top:var(--sp-5)}.prActs .mkStar{line-height:0}#tview{display:block!important}#tview.hide{display:none!important}
 .tdBig{display:grid;align-content:center;justify-items:center;gap:var(--sp-1);color:var(--acc)}.tdBig b{font:var(--fw-r) var(--fs-3xl)/1 var(--font-story);color:var(--ink)}.tdBig .ic{width:24px;height:24px}
 #prCard .tdZoomBody>details>summary,#prCard #tvHistory>summary{display:none}#prCard .tdZoomBody>:is(details,div){border:0;padding:0;margin-top:var(--sp-3)}
@@ -2096,8 +2092,6 @@ body.pgOn #zentop{display:none}
 #lgSite{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-2);text-decoration:none}
 body:has(#lgBot:not(.hide)) #preprow button{min-height:44px}
 .bwrap:has(>#lgTop:not(.hide))>.zeval{display:none}
-/* Dein Spruch: antippen und ändern */
-#prMotto{display:block;min-height:44px;margin:0;padding:var(--sp-2) 0;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}#prMotto.none{color:var(--mute)}
 .prGet{display:grid;justify-items:start;gap:var(--sp-1);margin-bottom:var(--sp-4)}.prGet p{margin:0}.prGet .btn{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px}.prGet .ic{width:20px;height:20px}
 /* Fertige Aufgabe: Die übrigen Werkzeuge teilen sich die ganze Zeile. */
 #preprow.mtBar:has(>#prepa.hide){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
@@ -2132,17 +2126,12 @@ body.spsel:has(#scur .spHero) #sphead:has(#spsetx.hide){position:absolute;width:
 .sphead h2.pvh{font-size:var(--fs-page)}
 body.spsel .sphead{margin-top:var(--sp-2)}body.spsel .sphead:has(.pgBack:not(.hide)){display:block;margin-top:0}.sphead .pgBack+.pvh{margin-top:var(--sp-2)}#tview,#hview:has(#hjAtlas){padding-top:var(--sp-2)}
 
-/* Das hast du geschafft: Woche und Fakten oben im eigenen Profil */
-.prGrow{display:grid;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-4);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1)}
-.prGrow h3{margin:0;font:var(--fw-r) var(--fs-xl)/1.25 var(--font-story)}
+/* Die Woche direkt unter dem Banner im eigenen Profil */
+.prGrow{padding:var(--sp-3) var(--sp-4);margin-block:var(--sp-4) var(--sp-3);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1)}
 .growWeek{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);width:100%;min-height:var(--tap);padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
 .growSay{display:flex;align-items:center;gap:var(--sp-1);color:var(--acc);font-weight:var(--fw-b)}.growSay .ic{flex:none;width:16px;height:16px}
+.prRows>#meOver .prFind{margin-bottom:var(--sp-3)}@media(min-width:851px){#prMine .prRows>.tdGroup{grid-column:1/-1}}
 .growWeek .trWeek{margin:0}.growWeek .trWeek i:has(svg){background:var(--acc);color:var(--art-white)}.growWeek .trWeek small{color:var(--mute);font-size:var(--fs-xs)}
-/* Handy: je Fakt eine Zeile, damit Kopf, Spruch und Karte auf einen Bildschirm passen. */
-.prGrow dl{display:grid;margin:0}
-.prGrow dl>div{display:grid;grid-template-columns:4rem minmax(0,1fr);column-gap:var(--sp-3);align-items:center;padding-block:calc(var(--sp-1) * 1.25);border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere;hyphens:auto}
-.prGrow dd{display:contents}.prGrow b{grid-column:1;grid-row:1/span 2;font:var(--fw-r) var(--fs-2xl)/1 var(--font-story)}.prGrow dt{grid-column:2;font-size:var(--fs-s);font-weight:var(--fw-b)}.prGrow dd small{grid-column:2;color:var(--mute);font-size:var(--fs-s)}.prGrow dl>div:not(:has(small)) dt{grid-row:1/span 2}
-@media(min-width:900px){.prGrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-3) var(--sp-5);padding:var(--sp-4);align-items:start}.prGrow h3{grid-column:1/-1}.prGrow dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}.prGrow dl>div{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--sp-1) * .5);padding:var(--sp-3);border:0;border-radius:var(--r-m);background:var(--surf)}.prGrow b{order:1;font-size:var(--fs-3xl)}.prGrow dt{order:2}.prGrow dd small{order:3}.prGrow:not(:has(dl)){grid-template-columns:minmax(0,1fr)}}
 /* Nach der Partie: eine Karte statt vieler Stimmen (48c-partieende.js) */
 body.gameEnd :is(#playrow.row,#krSpiele>*,.krCo,#corow,#msg,#stat),body.gameEnd #ocard>.zhead{display:none}
 .geCard{display:grid;gap:var(--sp-3);cursor:default}
@@ -2218,7 +2207,7 @@ body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){d
 .hmX{grid-column:2;display:flex;justify-content:space-between}
 /* Prozentzahl am Profilbild: im Profil als Streifen im Bild, sonst als Schild am unteren Rand */
 .hmPct{font:var(--fw-b) var(--fs-xs)/1.3 var(--font-ui,inherit);white-space:nowrap;color:var(--card);background:var(--ink);font-variant-numeric:tabular-nums}
-.prPic{position:relative}
+.prPic{position:relative}button.prPic{padding:0;border:0;cursor:pointer;color:inherit;font-family:inherit}
 .prPic .hmPct{position:absolute;inset:auto 0 0;padding:var(--sp-1) 0;text-align:center;font-size:var(--fs-s)}
 .hmFace{position:relative;flex:none;display:inline-grid;justify-items:center}
 .hmFace:has(.hmPct){margin-bottom:var(--sp-2)}
@@ -2231,7 +2220,7 @@ body.gameEnd #scur{display:none}body:not(.spsel) #scur:not(:has(>:not(.hide))){d
 /* Der König steht in den Weltmeisterbildern rechts. Auf seiner Seite ist das Bild schon sein Porträt. */
 .prScene.cp-wc .prPic{display:none}
 @media(max-width:630px){.prHead.prScene:after{background:linear-gradient(90deg,var(--art-grey12a205),transparent 82%),linear-gradient(0deg,var(--art-grey12a205) 6%,transparent 70%)}}
-/* Niedriges Handy: Bild, Spruch und „Das hast du geschafft“ bleiben zusammen auf einem Bildschirm. */
+/* Niedriges Handy: Banner und Woche bleiben zusammen auf einem Bildschirm. */
 @media(max-width:630px) and (max-height:720px){.prHead.prScene{min-height:0;align-items:center;padding-block:var(--sp-2) 0}}
 /* Gesicht eines Weltmeisters: Ausschnitt aus seinem Bild. Bei dreien steht der König weiter links. */
 [data-av^="wc:"]{background-size:300% auto!important;background-position:88% 14%!important}:is([data-av="wc:steinitz"],[data-av="wc:smyslov"],[data-av="wc:spassky"]){background-position:75% 14%!important}

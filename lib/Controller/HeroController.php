@@ -119,7 +119,6 @@ class HeroController extends Controller {
 			'eh' => $eh,
 			'wdl' => [$w, $d, $l],
 			'ac' => $ac ?: new \stdClass(),
-			'q' => mb_substr(trim((string)($h['q'] ?? '')), 0, 80),
 			'best' => max(0, min(4000, (int)($h['eloBest'] ?? 0))),
 		];
 	}

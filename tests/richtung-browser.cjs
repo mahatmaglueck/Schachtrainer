@@ -14,10 +14,10 @@ module.exports=async function richtung(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
    const box=s=>p.locator(s).evaluate(e=>{const r=e.getBoundingClientRect();return{t:Math.round(r.top),b:Math.round(r.bottom)}}),low=()=>p.evaluate(()=>{const n=document.querySelector('#sw').getBoundingClientRect();return n.top>innerHeight/2?n.top:innerHeight})
    const shot=name=>out&&p.screenshot({path:path.join(out,`richtung-${name}-${width}.jpg`),quality:84})
-   // 1 · Profil: Bild, Spruch und alles Geschaffte auf einen Blick, auch mit vier Fakten. Danach kommt der Überblick, keine Aufgabe.
+   // 1 · Profil: Bild und Woche auf einen Blick. Danach kommt das Können, keine Aufgabe. Das Geschaffte sind Kacheln unter „Dein Weg“.
    await p.evaluate(()=>{for(let i=0;i<5;i++)tdEvent('tac',{puzzle:'c'+i,themes:[],result:'clean'});goTab('trainer')});await p.locator('.prGrow').waitFor();await p.waitForTimeout(250)
-   assert.equal(await p.locator('[data-grow]').count(),4);if(phone)assert.ok((await box('.prGrow')).b<=await low(),'Profilkarte endet bei '+(await box('.prGrow')).b);await shot('profil')
-   assert.equal(await p.evaluate(()=>document.querySelector('.prGrow').nextElementSibling.querySelector('h3')?.textContent),'Überblick')
+   assert.equal(await p.locator('#meWay [data-prcard^="g-"]').count(),4);if(phone)assert.ok((await box('.prGrow')).b<=await low(),'Woche endet bei '+(await box('.prGrow')).b);await shot('profil')
+   assert.equal(await p.evaluate(()=>document.querySelector('#prMine h3')?.textContent),'Dein Können')
    // 2 · Spielkonto verbinden: Zurück führt wieder oben ins Profil, nicht in die Partienliste.
    await p.locator('[data-prsrc]').click();await p.locator('#impw').waitFor();assert.equal(await p.locator('#gt-acc').isVisible(),true);await p.locator('#impx').click();await p.locator('.prGrow').waitFor()
    assert.deepEqual(await p.evaluate(()=>[view,PV.on,scrollY,document.activeElement.hasAttribute('data-prsrc')]),['coach',false,0,true])

@@ -44,11 +44,11 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>document.querySelector('.hjsc.cur').scrollIntoView());assert.equal(await seen(),true,'Beim Lesen bei '+at);assert.equal(await p.locator('#hview .btn.pri:visible').count(),1);await fits('Kapitel')
   assert.ok(await p.evaluate(s=>{const b=document.querySelector(s);b.scrollIntoView({block:'center'});scrollTo(0,9e9);const a=document.querySelector('.hjsc.cur .cobub').getBoundingClientRect(),c=document.querySelector('.hjsc.cur .hjbtns').getBoundingClientRect();return a.bottom<=c.top+14},btn),'Am Ende steht er unter dem Text')
   // 6 · Das Profil zeigt, „Trainieren“ übt: oben öffnen, keine Übungen, kein Plan durch den Besuch.
-  await p.evaluate(()=>{ls.set('ot-today','')});await tab('trainer');await p.locator('#prMine [data-prcard=course]').waitFor();assert.equal(await p.evaluate(()=>scrollY),0);assert.equal(await p.locator('#tview [data-prtrain],#meTrain').count(),0,'Keine Übung im Profil')
+  await p.evaluate(()=>{ls.set('ot-today','')});await tab('trainer');await p.locator('#growWeek').waitFor();assert.equal(await p.evaluate(()=>scrollY),0);assert.equal(await p.locator('#tview [data-prtrain],#meTrain').count(),0,'Keine Übung im Profil')
   assert.equal(await p.evaluate(()=>ls.get('ot-today','')),'','Der Besuch legt keinen Plan an')
   await tab('heute');await p.evaluate(()=>scrollTo(0,700));await tab('trainer');assert.equal(await p.evaluate(()=>scrollY),0)
   const raw=await p.evaluate(()=>ls.get('ot-today',''));await p.evaluate(()=>prMine());assert.equal(await p.evaluate(()=>ls.get('ot-today','')),raw,'Das Profil schreibt den Plan nicht um')
-  assert.equal(await p.evaluate(()=>document.querySelector('#prMine').firstElementChild.className),'prGrow');assert.equal(await p.locator('#tview .btn.pri:visible').count(),0,'Kein Drängen im Profil');await fits('Profil');await shot('profil')
+  assert.equal(await p.evaluate(()=>document.querySelector('#tvgrid .prHead').nextElementSibling.className),'prGrow','Die Woche steht direkt unter dem Banner');assert.equal(await p.locator('#tview .btn.pri:visible').count(),0,'Kein Drängen im Profil');await fits('Profil');await shot('profil')
   // 7 · Jeder Reiter beginnt oben.
   for(const v of ['spielen','held','heute','trainer','train']){await p.evaluate(()=>scrollTo(0,600));await tab(v);await p.waitForTimeout(60);assert.equal(await p.evaluate(()=>scrollY),0,v+' öffnet oben bei '+at)}
   assert.deepEqual(errors,[])

@@ -2,6 +2,7 @@
 
 ## 1.95.16 – 2026-12-29
 
+- **Dein Profil ist aufgeräumt**: Direkt unter dem Banner steht immer deine Übungswoche, ein Tipp öffnet Kalender und Verlauf. Darunter kommen **Dein Können**, **Dein Weg** und **Partien**. Allein gelöste Aufgaben, gewonnene Elo, besiegte Gegner und gezeigte Themen sind jetzt Kacheln. Jede Angabe steht nur noch an einer Stelle, der eigene Spruch ist weg.
 - **Wiederholen läuft durch**: Nach einer Gruppe geht es mit der nächsten weiter. Der goldene Knopf sagt, was kommt, und darüber steht, wie viel für heute noch offen ist.
 - **Eröffnungen gehen weiter**: Nach dem geübten Abschnitt antwortet der Gegner gleich. Kennst du die nächsten Züge, spiel sie einfach. Wer sie ohne Hilfe schafft, bekommt die nächsten Abschnitte gutgeschrieben. Der Trainer sagt dir, dass du weiterspielen kannst.
 - **„Warum?“ zeigt den ganzen Weg**: Nach jeder Aufgabe und in der Partieanalyse führt dich der Trainer Zug für Zug durch die Lösung, bis man sieht, was sie bringt. Er zeigt auch, was passiert, wenn der Gegner zurückschlägt, und nennt am Ende einen Satz zum Merken.

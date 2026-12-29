@@ -147,11 +147,6 @@ function tvDevelopment() {
   const block = $('tvDevelopment'),
     stats = $('tvStats'),
     cards = [...$('tvprog').querySelectorAll('.tvpg')];
-  const today = trainingDay(Date.now()),
-    history = trainingHistory(today);
-  const days = Array.from({ length: 7 }, (_, i) => today - 6 + i);
-  const count = days.filter(day => history[day]).length;
-  const week = trainingWeek(today, history);
   const active = stats.querySelector('[data-series][aria-pressed="true"]')?.dataset.series;
   const titles = cards.map(c => c.querySelector('.tvpgh span').textContent);
   const keys = titles.map(t => (t === T('prog.acc') ? 'acc' : t === T('prog.tac') ? 'tac' : 'elo'));
@@ -174,8 +169,7 @@ function tvDevelopment() {
    <small>${card.dataset.meta ? `<b>${esc(card.dataset.meta)}</b> ` : ''}${esc(card.dataset.range || dates.join(' – '))}</small></button>`;
     })
     .join('');
-  const historyOpen = $('tvHistory')?.open,
-    yearOpen = $('tvYear')?.open;
+  const historyOpen = $('tvHistory')?.open;
   const groups = studyProfile(true);
   const chain = (() => {
     try {
@@ -244,20 +238,10 @@ function tvDevelopment() {
       )
       .join('');
   stats.innerHTML = `<details class="tvPart" id="tvHistory" data-part="charts"${historyOpen ? ' open' : ''}><summary id="tvPart-charts">${esc(T('profile.stats'))}</summary>
-  <div class="tvWeekH">${esc(T('profile.activeWeek', { n: count }))}</div><div class="tvWeek">${week}</div>
   ${rows ? `${switcher}<div class="tvSeries">${rows}</div>` : `<p class="hint">${esc(T(stgCur() >= 2 ? 'profile.firstTrend' : 'profile.firstGames'))}</p>`}
-  ${tvResults(TV.data?.games || [])}
-  <details id="tvYear"${yearOpen ? ' open' : ''}><summary>${esc(T('train.active', { n: Object.keys(history).length }))}</summary></details></details>`;
+  ${tvResults(TV.data?.games || [])}</details>`;
   lpBind(block);
   if (focused) block.querySelector(`[data-part="${focused}"] summary`)?.focus({ preventScroll: true });
-  const year = $('tvYear');
-  year.ontoggle = () => {
-    if (!year.open || !year.isConnected) return;
-    if (!year.querySelector('.trainingHero')) {
-      year.insertAdjacentHTML('beforeend', trainingHero());
-      trainingCalendar(year);
-    }
-  };
   function showSeries(k) {
     stats
       .querySelectorAll('[data-series]')
@@ -294,7 +278,7 @@ function tvCompact() {
   if (!tv) return;
   const de = HJ_DE();
   const g = $('tvgrid');
-  ['tvrate', 'tvprog', 'tvnet', 'tvnote', 'tvcosel', 'tvhello'].forEach(id => {
+  ['tvrate', 'tvprog', 'tvnet', 'tvnote'].forEach(id => {
     const e = $(id);
     if (e) e.classList.add('tvbig');
   });
@@ -538,7 +522,6 @@ function cpData(key) {
       av: `<span class="cpav hjav"${hjAv('held')}>${esc(hjName().trim().slice(0, 1).toUpperCase())}</span>`,
       n: hjName(),
       sub: (S.title || HJT('appr')) + (S.ngp ? ' · ' + HJT('ngptag', { n: S.ngp + 1 }) : ''),
-      q: S.q || '',
       edit: 1,
       elo: hjEloShown(),
       rank: ri >= 0 && B.length > 1 ? [ri + 1, B.length] : null,
@@ -564,7 +547,6 @@ function cpData(key) {
       av: `<span class="cpav">${r.uid ? ncBild(r.uid, r.name, 128) : esc(ncIni(r.name))}</span>`,
       n: r.name,
       sub: r.title || HJT('appr2'),
-      q: P ? P.q : '',
       elo: r.elo,
       rank: [+key.slice(3) + 1, B.length],
       eh: P ? P.eh : null,
@@ -675,8 +657,6 @@ document.addEventListener(
 .cptag.ok{background:color-mix(in srgb,var(--art-pine40) 18%,transparent)}
 .cptag.bad{background:color-mix(in srgb,var(--art-red60b) 18%,transparent)}
 .cptag.human{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
-.cptag.hot{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
-.cpedit{display:flex;gap:calc(var(--sp-1) * 1.5);margin:calc(var(--sp-1) * 2.5) 0}
-.cpedit input{flex:1;min-width:0}`;
+.cptag.hot{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}`;
   document.head.appendChild(st);
 }

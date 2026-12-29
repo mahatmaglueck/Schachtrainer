@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("b755aef58e");
+mehrPasst("96c35fca3d");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -5694,11 +5694,6 @@ function tvDevelopment() {
 const block = $('tvDevelopment'),
 stats = $('tvStats'),
 cards = [...$('tvprog').querySelectorAll('.tvpg')];
-const today = trainingDay(Date.now()),
-history = trainingHistory(today);
-const days = Array.from({ length: 7 }, (_, i) => today - 6 + i);
-const count = days.filter(day => history[day]).length;
-const week = trainingWeek(today, history);
 const active = stats.querySelector('[data-series][aria-pressed="true"]')?.dataset.series;
 const titles = cards.map(c => c.querySelector('.tvpgh span').textContent);
 const keys = titles.map(t => (t === T('prog.acc') ? 'acc' : t === T('prog.tac') ? 'tac' : 'elo'));
@@ -5721,8 +5716,7 @@ return `<button type="button" class="tvmt" data-curve="${keys[i]}" data-tvc="${i
    <small>${card.dataset.meta ? `<b>${esc(card.dataset.meta)}</b> ` : ''}${esc(card.dataset.range || dates.join(' – '))}</small></button>`;
 })
 .join('');
-const historyOpen = $('tvHistory')?.open,
-yearOpen = $('tvYear')?.open;
+const historyOpen = $('tvHistory')?.open;
 const groups = studyProfile(true);
 const chain = (() => {
 try {
@@ -5790,20 +5784,10 @@ parts
 )
 .join('');
 stats.innerHTML = `<details class="tvPart" id="tvHistory" data-part="charts"${historyOpen ? ' open' : ''}><summary id="tvPart-charts">${esc(T('profile.stats'))}</summary>
-  <div class="tvWeekH">${esc(T('profile.activeWeek', { n: count }))}</div><div class="tvWeek">${week}</div>
   ${rows ? `${switcher}<div class="tvSeries">${rows}</div>` : `<p class="hint">${esc(T(stgCur() >= 2 ? 'profile.firstTrend' : 'profile.firstGames'))}</p>`}
-  ${tvResults(TV.data?.games || [])}
-  <details id="tvYear"${yearOpen ? ' open' : ''}><summary>${esc(T('train.active', { n: Object.keys(history).length }))}</summary></details></details>`;
+  ${tvResults(TV.data?.games || [])}</details>`;
 lpBind(block);
 if (focused) block.querySelector(`[data-part="${focused}"] summary`)?.focus({ preventScroll: true });
-const year = $('tvYear');
-year.ontoggle = () => {
-if (!year.open || !year.isConnected) return;
-if (!year.querySelector('.trainingHero')) {
-year.insertAdjacentHTML('beforeend', trainingHero());
-trainingCalendar(year);
-}
-};
 function showSeries(k) {
 stats
 .querySelectorAll('[data-series]')
@@ -5840,7 +5824,7 @@ const tv = $('tview');
 if (!tv) return;
 const de = HJ_DE();
 const g = $('tvgrid');
-['tvrate', 'tvprog', 'tvnet', 'tvnote', 'tvcosel', 'tvhello'].forEach(id => {
+['tvrate', 'tvprog', 'tvnet', 'tvnote'].forEach(id => {
 const e = $(id);
 if (e) e.classList.add('tvbig');
 });
@@ -6075,7 +6059,6 @@ badge: de ? 'Du' : 'You',
 av: `<span class="cpav hjav"${hjAv('held')}>${esc(hjName().trim().slice(0, 1).toUpperCase())}</span>`,
 n: hjName(),
 sub: (S.title || HJT('appr')) + (S.ngp ? ' · ' + HJT('ngptag', { n: S.ngp + 1 }) : ''),
-q: S.q || '',
 edit: 1,
 elo: hjEloShown(),
 rank: ri >= 0 && B.length > 1 ? [ri + 1, B.length] : null,
@@ -6101,7 +6084,6 @@ badge: de ? 'Spieler' : 'Player',
 av: `<span class="cpav">${r.uid ? ncBild(r.uid, r.name, 128) : esc(ncIni(r.name))}</span>`,
 n: r.name,
 sub: r.title || HJT('appr2'),
-q: P ? P.q : '',
 elo: r.elo,
 rank: [+key.slice(3) + 1, B.length],
 eh: P ? P.eh : null,
@@ -6212,9 +6194,7 @@ st.textContent = `[data-cp]{cursor:pointer}.prHead [data-cp],.fxsc [data-cp],#hj
 .cptag.ok{background:color-mix(in srgb,var(--art-pine40) 18%,transparent)}
 .cptag.bad{background:color-mix(in srgb,var(--art-red60b) 18%,transparent)}
 .cptag.human{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
-.cptag.hot{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
-.cpedit{display:flex;gap:calc(var(--sp-1) * 1.5);margin:calc(var(--sp-1) * 2.5) 0}
-.cpedit input{flex:1;min-width:0}`;
+.cptag.hot{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}`;
 document.head.appendChild(st);
 }
 function hjLandscape(state, box) {
@@ -10190,14 +10170,14 @@ a =>
 )
 .join('') +
 (prCanFav(D) ? mkStar(D.key, D.n) : '');
-return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}><span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>
+return `<header class="prHead${D.scene ? ' prScene' : ''} cp-${D.kind}"${D.scene ? ` style="--td-scene:url('${esc(hjPic(D.scene))}')"` : ''}>${D.hmGo ? `<button type="button" class="prPic" id="prHuman"${D.pic} aria-label="${esc(T('hm.title') + (D.hm == null ? '' : ' ' + D.hm + ' %'))}">${D.face || ''}${hmStrip(D.hm)}</button>` : `<span class="prPic"${D.pic}>${D.face || ''}${hmStrip(D.hm)}</span>`}
  <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub ? `<small>${esc(D.sub)}</small>` : ''}
  ${D.elo || !['coach', 'wc'].includes(D.kind) ? `<span class="prElo"><b>${D.elo ? prNum(D.elo).replace(/\D/g, '') : '–'}</b> Elo</span>` : ''}
  ${D.eloMix ? `<small class="prMix">${esc(D.eloMix)}</small>` : ''}
  ${src ? `<${tag} class="prSource"${attr}>${icon(src.act ? 'search' : src.url ? 'link' : 'user')} <span>${esc(T('pr.source', { n: src.n }))}</span></${tag}>` : ''}
  ${D.real ? `<small class="prReal">${esc(T('pr.real'))}</small>` : ''}
- ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? `<div class="prEcke">${dzKnopf()}${coKnopf()}</div>` : ''}</header>
- ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.kind === 'me' ? `<div id="prQ"><button type="button" class="cpq${D.q ? '' : ' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern', 'Edit motto']) + (D.q ? ': ' + D.q : ''))}">${D.q ? `<q>${esc(D.q)}</q>` : esc(T('pr.motto'))}</button></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
+ ${D.lock ? `<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>` : ''}</div>${D.kind === 'me' ? `<div class="prEcke">${dzKnopf()}${coKnopf()}</div>` : ''}</header>${D.kind === 'me' ? prWoche() : ''}
+ ${frage ? `<div id="prQ"><q class="cpq">${esc(T('rv.say'))}</q></div>` : D.q ? `<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>` : ''}
  ${zeile || kreise ? `<nav class="prActs" aria-label="${esc(D.n)}">${zeile}${kreise ? `<div class="prKreise">${kreise}</div>` : ''}</nav>` : ''}${frage ? `<p class="rvElo">${esc(rvElo(D.c.id))}</p>` : ''}${start ? prStand(D.c) : fern ? `<p class="hint" id="prStand" role="status">${esc(prFern())}</p>` : ''}`;
 }
 const prSettings = () => SPV.w || { col: ls.get('ot-ngcol', 'w'), tc: CK.tc },
@@ -11318,6 +11298,10 @@ else if (what === 'drill') startPdrill();
 renderGegner();
 });
 }
+function prMineGroups(B) {
+const at = L => L.map(x => ({ ...x, attr: 'data-prcard="' + x.id + '"' }));
+return `<div class="tdcolumns prRows">${tdGroup('meOver', T('pr.can'), at(B.cards), true, '', '', '', B.over)}${tdGroup('meWay', T('pr.way'), at(B.way), true)}${tdGroup('meGames', T('pr.games'), B.list, true)}</div>`;
+}
 function prMineData() {
 const names = L.names || {},
 src = [names.lichess ? 'Lichess' : '', names.chesscom ? 'Chess.com' : ''].filter(Boolean).join(' · ');
@@ -11326,13 +11310,13 @@ key: 'me',
 kind: 'me',
 n: hjName(),
 sub: (HJ.s.title || HJT('appr')) + (HJ.s.ngp ? ' · ' + HJT('ngptag', { n: HJ.s.ngp + 1 }) : ''),
-q: HJ.s.q || '',
 elo: hjEloShown(),
 eloMix: hjEloMix(),
-pic: window.__NC?.photo ? '' : hjAv('held'),
+pic: window.__NC?.photo ? '' : hjAv('held').replace(/ data-cp="[^"]*"/, ''),
 face: window.__NC?.photo ? ncBild(window.__NC.uid, hjName(), 256) : '',
 scene: chpScene(CHP.me?.id),
 hm: hmMine() ?? null,
+hmGo: !!HM?.me?.games,
 source: { n: src || T('pr.accounts'), act: 'accounts' },
 acts: [],
 };
@@ -11360,7 +11344,6 @@ return devObs();
 return { state: 'loading' };
 }
 })();
-const share = k => (sk[k]?.v != null ? prRow(T('tv.net.' + k), Math.round(sk[k].v * 10) + ' %', sk[k].v * 10) : '');
 const find = obs.state === 'obs' ? [T('dev.' + obs.r.motif, { n: obs.r.hits, m: obs.r.total })] : [];
 const best = TVK.filter(k => sk[k]?.v != null && sk[k].n >= 3).sort((a, b) => sk[b].v - sk[a].v);
 if (best.length > 1) find.unshift(T('pr.best', { a: T('tv.net.' + best[0]), b: T('tv.net.' + best.at(-1)) }));
@@ -11377,11 +11360,7 @@ prOpenings(all, c)
 .map(([k, n]) => k + ' · ' + n)
 .join(', '),
 top = prOpenings(all)[0]?.[0];
-const today = trainingDay(Date.now()),
-days = trainingHistory(today),
-streak = trainingStreak(days, today),
-trained = Object.keys(days).length,
-A = hjAch();
+const A = hjAch();
 const rating = prTacRating();
 return {
 over: prFind(find.slice(0, 2), prTags(hmMedal(hmMine()))),
@@ -11389,30 +11368,22 @@ cards: prCardList([
 [
 'strength',
 T('pr.strength'),
-ext.map(([n, r]) => prRow(n, String(r.r || r))).join('') +
-(sk.kpi && sk.kpi.a !== '–' ? prRow(T('pr.acc'), sk.kpi.a + ' %', +sk.kpi.a) : ''),
+ext.map(([n, r]) => prRow(n, String(r.r || r))).join(''),
 sk.kpi && sk.kpi.a !== '–' ? T('pr.acc') : hjEloShown() ? trRaw('Verlauf') : T('pr.none.yet'),
 { ic: 'medal', n: sk.kpi && sk.kpi.a !== '–' ? sk.kpi.a + ' %' : '' },
 () => [$('tvBreakdown'), $('tvrate')],
 ],
-...chpCard(CHP.me, true),
-...wcTile(),
 [
 'open',
 T('sub.openings'),
-(op('w') ? prRow(T('pick.white'), op('w')) : '') +
-(op('b') ? prRow(T('pick.black'), op('b')) : '') +
-share('open'),
+(op('w') ? prRow(T('pick.white'), op('w')) : '') + (op('b') ? prRow(T('pick.black'), op('b')) : ''),
 top,
 { ...prLineArt(top), zoom: 1 },
 ],
 [
 'tac',
-T('pr.tactics'),
+T('sub.tactics'),
 (Number.isFinite(rating) ? prRow(T('pr.rating'), String(Math.round(rating))) : '') +
-share('tac') +
-share('safe') +
-share('mid') +
 ['hang', 'mate', 'mated']
 .filter(k => mot[k])
 .map(k => prRow(T('tv.l.mot.' + k), String(mot[k])))
@@ -11423,25 +11394,14 @@ Number.isFinite(rating) ? T('pr.rating') : T('pr.none.yet'),
 [
 'end',
 T('sub.endgames'),
-share('end') + prRow(T('pr.practised'), done + ' / ' + ENDG.length, (done / ENDG.length) * 100),
+prRow(T('pr.practised'), done + ' / ' + ENDG.length, (done / ENDG.length) * 100),
 T('today.of', { n: done, m: ENDG.length }),
 { fen: (ENDG.find(e => !ends[e.id] || ends[e.id].help) || ENDG[0]).fen, zoom: 1 },
 ],
-...hmCard(HM?.me),
-[
-'course',
-T('pr.course'),
-'',
-streak
-? streak === 1
-? stT(['Tag in Folge', 'day in a row'])
-: stT(['Tage in Folge', 'days in a row'])
-: trained
-? T('grow.total')
-: T('profile.stats'),
-{ ic: 'flame', n: streak || trained || '' },
-() => [$('tvStats'), $('tvDevelopment')],
-],
+...chpCard(CHP.me, true),
+]),
+way: prCardList([
+...growTiles(),
 ...(stgCur() >= 2
 ? [
 [
@@ -11454,8 +11414,20 @@ T('today.of', { n: A.filter(a => a.ok).length, m: A.length }),
 ],
 ]
 : []),
+...wcTile(),
+]),
+still: prCardList([
+['course', T('pr.course'), trainingHero(), '', { ic: 'flame' }, () => [$('tvStats'), $('tvDevelopment')]],
+...hmCard(HM?.me),
 ]),
 };
+}
+function prMineCard(id, from) {
+const B = prMineBody(),
+x = [...B.cards, ...B.way, ...B.still].find(x => x.id === id);
+if (!x) return;
+prCardOpen(prMineData(), x, from);
+if (id === 'course') trainingCalendar($('prCard'));
 }
 function prTab(tab) {
 PRT.me = tab === 'games' ? 'games' : 'over';
@@ -11481,31 +11453,12 @@ B.list = [
 ...all.slice(0, PR_FEW).map(prOwnCard),
 all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.accounts') },
 ];
-const co = coach(),
-m = tdMentor(),
-mentor = {
-id: 'coach',
-t: co.n,
-r: T('profile.coach'),
-k: T('kz.coach'),
-art: { face: co.id },
-body: m.id !== co.id ? `<p>${esc(T('path.role', { n: m.n }))}</p>` : '',
-nodes: () => [$('tvcosel'), $('tvhello')],
-};
-B.cards.push(mentor);
 tdShelfSave(el, pos);
-el.innerHTML = prGrow() + B.over + prRows('me', B);
-prGrowBind(el);
+el.innerHTML = prMineGroups(B);
 tdShelfOpen(el, pos);
-el.querySelectorAll('[data-prcard]').forEach(
-b =>
-(b.onclick = () =>
-prCardOpen(
-D,
-B.cards.find(x => x.id === b.dataset.prcard),
-b,
-)),
-);
+for (const b of [...el.querySelectorAll('[data-prcard]'), $('growWeek')])
+b.onclick = () => prMineCard(b.dataset.prcard, b);
+if ($('prHuman')) $('prHuman').onclick = e => prMineCard('human', e.currentTarget);
 el.querySelectorAll('[data-prgame]').forEach(
 b =>
 (b.onclick = () =>
@@ -11523,63 +11476,28 @@ prTab(PV.on ? 'games' : 'over');
 g.querySelector('[data-prsrc]').onclick = () => gTab('acc');
 $('prTrainer').onclick = openCoaches;
 if ($('prDozent')) $('prDozent').onclick = dzOpen;
-$('prMotto').onclick = () => {
-const box = $('prQ'),
-label = esc(stT(['Spruch ändern', 'Edit motto']));
-box.innerHTML = `<form class="cpedit"><input id="cpq" maxlength="80" aria-label="${label}" value="${esc(HJ.s.q || '')}"><button class="btn" id="cpqs">${esc(stT(['Speichern', 'Save']))}</button></form>`;
-$('cpq').focus();
-$('cpq').onkeydown = e => {
-if (e.key === 'Escape') {
-e.preventDefault();
-e.stopPropagation();
-prMine();
-$('prMotto').focus();
-}
-};
-box.querySelector('form').onsubmit = e => {
-e.preventDefault();
-HJ.s.q = $('cpq').value.trim().slice(0, 80);
-hjSave();
-prMine();
-$('prMotto').focus();
-};
-};
 }
 const GROW_MAX = 4;
 const growShown = rec => !!rec && ((rec.probe && rec.placed) || (rec.attempts || []).some(a => a.ok));
 function growFacts(now = Date.now()) {
 const s = lpLoad(),
 out = [],
-add = (id, n, t, sub) => out.push({ id, n: String(n), t, sub }),
+add = (id, n, sub, body) => out.push({ id, n: String(n), sub, body }),
 since = Math.max(now - 7 * 864e5, HJ.s.rst || 0);
 const alone = tdEvents().items.filter(
 e => e.t >= since && ((e.kind === 'tac' && e.result === 'clean') || (e.kind === 'lp' && e.grade === 3)),
 ).length;
-if (alone) add('alone', alone, T(alone === 1 ? 'grow.alone1' : 'grow.alone'), T('grow.week'));
+if (alone) add('alone', alone, T('gk.week'));
 const skills = LP_SKILLS.map((k, i) => ({ k, i }))
 .filter(({ i }) => growShown(s.skills[i + 1]))
 .sort((a, b) => b.k.stage - a.k.stage || b.i - a.i);
-if (skills.length)
-add(
-'skills',
-skills.length,
-T(skills.length === 1 ? 'grow.skills1' : 'grow.skills'),
-skills
-.slice(0, 2)
-.map(({ k }) => T(k.label))
-.join(' · '),
-);
+if (skills.length) add('skills', skills.length, T('gk.shown'), prList(skills.map(({ k }) => T(k.label))));
 const foes = Object.entries(HJ.s.opp || {})
 .filter(([, r]) => r?.w > 0)
-.map(([id]) => spOpp(id)?.n)
-.filter(Boolean);
+.map(([id, r]) => [spOpp(id)?.n, r])
+.filter(x => x[0]);
 if (foes.length)
-add(
-'foes',
-foes.length,
-T(foes.length === 1 ? 'grow.foes1' : 'grow.foes'),
-foes.slice(0, 3).join(', ') + (foes.length > 3 ? ' …' : ''),
-);
+add('foes', foes.length, T('gk.rivals'), foes.map(([n, r]) => prRow(n, r.w + ' : ' + (r.l || 0))).join(''));
 const h = (HJ.s.eloH || []).filter(x => Number.isFinite(x?.r) && Number.isFinite(x.t)),
 first = h[0],
 games = HJ.s.eloN || 0;
@@ -11588,39 +11506,51 @@ if (gain > 0)
 add(
 'elo',
 '+' + gain,
-T('grow.elo'),
-T('grow.since', {
+T('gk.since', {
 d: new Date(first.t).toLocaleDateString(LANG === 'zh' ? 'zh-CN' : LANG || 'de', {
 day: 'numeric',
-month: 'long',
+month: 'short',
 }),
 }),
 );
-else if (games) add('games', games, T(games === 1 ? 'grow.games1' : 'grow.games'), '');
+else if (games) add('games', games, T('gk.rated'));
 const chapters = HCH.filter(hjChDone);
-if (chapters.length)
-add('story', chapters.length, T(chapters.length === 1 ? 'grow.story1' : 'grow.story'), HL(chapters.at(-1), 't'));
+if (chapters.length) add('story', chapters.length, T('tab.hero'));
 return out.slice(0, GROW_MAX);
 }
-function prGrow() {
+const GROW_TILE = {
+alone: ['check', () => prMineCard('course')],
+elo: ['chart', () => prMineCard('strength')],
+foes: ['sword'],
+skills: ['book'],
+games: ['archive', () => goPartien()],
+story: ['map', () => goTab('held')],
+};
+function growTiles() {
+const facts = growFacts();
+return Object.keys(GROW_TILE)
+.map(id => facts.find(f => f.id === id))
+.filter(Boolean)
+.map(f => [
+'g-' + f.id,
+T('gk.' + f.id),
+f.body || '1',
+f.sub,
+{ ic: GROW_TILE[f.id][0], n: f.n },
+null,
+GROW_TILE[f.id][1],
+]);
+}
+function prWoche() {
 const today = trainingDay(Date.now()),
-days = trainingHistory(today),
-facts = growFacts();
+days = trainingHistory(today);
 const week = Array.from({ length: 7 }, (_, i) => days[today - i]).filter(Boolean).length;
 const say = week
 ? T(week === 1 ? 'grow.day1' : 'grow.days', { n: week })
 : Object.keys(days).length
 ? T('grow.back')
 : T('grow.start');
-return `<section class="prGrow" aria-labelledby="growH"><h3 id="growH">${esc(T(facts.length || Object.keys(days).length ? 'grow.title' : 'prof.emptyTitle'))}</h3>
- <button type="button" class="growWeek" id="growWeek" aria-label="${esc(say + ' ' + T('class.calendar'))}"><span class="growSay">${esc(say)} ${icon('chevron', 'tdRight')}</span><span class="trWeek" aria-hidden="true">${trainingWeek(today, days)}</span></button>
- ${facts.length ? `<dl>${facts.map(f => `<div data-grow="${f.id}"><dt>${esc(f.t)}</dt><dd><b>${esc(f.n)}</b>${f.sub ? `<small>${esc(f.sub)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}</section>`;
-}
-function prGrowBind(el) {
-const b = el.querySelector('#growWeek');
-if (b)
-b.onclick = () =>
-trainingCalendar(hjPage('classYear', esc(T('class.calendar')), trainingHero(), null, T('pr.title')));
+return `<section class="prGrow"><button type="button" class="growWeek" id="growWeek" data-prcard="course" aria-label="${esc(say + ' ' + T('pr.course'))}"><span class="growSay">${esc(say)} ${icon('chevron', 'tdRight')}</span><span class="trWeek" aria-hidden="true">${trainingWeek(today, days)}</span></button></section>`;
 }
 const dzKnopf = () =>
 window.__NC?.teach

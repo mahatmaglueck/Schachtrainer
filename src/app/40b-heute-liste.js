@@ -94,10 +94,10 @@ function tdCard(x) {
 const tdPager = () =>
   `<span class="tdPager" hidden><button type="button" class="btn" data-shelf="-1" aria-label="${esc(T('today.prev'))}">${icon('chevron', 'tdLeft')}</button><button type="button" class="btn" data-shelf="1" aria-label="${esc(T('today.more'))}">${icon('chevron', 'tdRight')}</button></span>`;
 // few: Bis zu drei Karten stehen nebeneinander und müssen nicht gewischt werden.
-// extra: ein Knopf ganz rechts in der Titelzeile, leer: der Satz, wenn die Reihe damit nichts zeigt
-function tdGroup(id, title, items, few, note, extra = '', leer = '') {
+// extra: ein Knopf ganz rechts in der Titelzeile, leer: der Satz, wenn die Reihe damit nichts zeigt, vor: fertiges HTML über den Karten
+function tdGroup(id, title, items, few, note, extra = '', leer = '', vor = '') {
   return items.length || extra
-    ? `<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H" tabindex="-1">${esc(title)}</h3>${note ? `<small>${esc(note)}</small>` : ''}${tdPager()}${extra}</div>${leer ? `<p class="hint">${esc(leer)}</p>` : ''}<ul class="tdShelf${few && items.length < 4 ? ' tdFew' : ''}">${items.map(tdCard).join('')}</ul></section>`
+    ? `<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H" tabindex="-1">${esc(title)}</h3>${note ? `<small>${esc(note)}</small>` : ''}${tdPager()}${extra}</div>${leer ? `<p class="hint">${esc(leer)}</p>` : ''}${vor}<ul class="tdShelf${few && items.length < 4 ? ' tdFew' : ''}">${items.map(tdCard).join('')}</ul></section>`
     : '';
 }
 
