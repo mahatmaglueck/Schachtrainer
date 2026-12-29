@@ -8973,8 +8973,8 @@ gustav: Tu rival recaptura, pero ganas más de lo que das.
 [gustav-k620ff2c9]
 gustav: La pieza está indefensa. No pueden recapturar.
 
-[gustav-k481aab24]
-gustav: También vale: Stockfish está de acuerdo.
+[gustav-k8f1c8e57]
+gustav: Bueno, eso también parece estar bien.
 
 [gustav-kb1b74cb8]
 gustav: Compruebo tu jugada …
@@ -9013,8 +9013,8 @@ gustav: Esa no es. ¿Otra vez o una pista?
 zeigt: La mejor jugada habría sido #.
 gustav: Había una jugada mejor.
 
-[gustav-k76f1c81d]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[gustav-kcbd4df43]
+zeigt: Tus errores están superados.
 gustav: ¡Hecho! Has trabajado todas las posiciones de este tipo.
 
 [gustav-k6e1552c6]
@@ -10258,8 +10258,8 @@ erna: Tu rival recaptura, pero ganas más de lo que das.
 [erna-k812b6cbb]
 erna: La pieza está indefensa. No pueden recapturar.
 
-[erna-k8daf694e]
-erna: También vale: Stockfish está de acuerdo.
+[erna-kb6e8e0d1]
+erna: Bueno, eso también parece estar bien.
 
 [erna-k189f6fde]
 erna: Compruebo tu jugada …
@@ -10298,8 +10298,8 @@ erna: Esa no es. ¿Otra vez o una pista?
 zeigt: La mejor jugada habría sido #.
 erna: Había una jugada mejor.
 
-[erna-k664c8537]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[erna-k04fc99cd]
+zeigt: Tus errores están superados.
 erna: ¡Hecho! Has trabajado todas las posiciones de este tipo.
 
 [erna-ke8afa428]
@@ -11543,8 +11543,8 @@ theo: Tu rival recaptura, pero ganas más de lo que das.
 [theo-kc392a601]
 theo: La pieza está indefensa. No pueden recapturar.
 
-[theo-kcbd173dc]
-theo: También vale: Stockfish está de acuerdo.
+[theo-k4a3352bf]
+theo: Bueno, eso también parece estar bien.
 
 [theo-kdaf70780]
 theo: Compruebo tu jugada …
@@ -11583,8 +11583,8 @@ theo: Esa no es. ¿Otra vez o una pista?
 zeigt: La mejor jugada habría sido #.
 theo: Había una jugada mejor.
 
-[theo-kf2322765]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[theo-k4c180f0b]
+zeigt: Tus errores están superados.
 theo: ¡Hecho! Has trabajado todas las posiciones de este tipo.
 
 [theo-kf240734e]
@@ -12828,8 +12828,8 @@ fridolin: Tu rival recaptura, pero ganas más de lo que das.
 [fridolin-k5242db90]
 fridolin: La pieza está indefensa. No pueden recapturar.
 
-[fridolin-k1cef2883]
-fridolin: También vale: Stockfish está de acuerdo.
+[fridolin-kd587087c]
+fridolin: Bueno, eso también parece estar bien.
 
 [fridolin-k2f2885bd]
 fridolin: Compruebo tu jugada …
@@ -12868,8 +12868,8 @@ fridolin: Esa no es. ¿Otra vez o una pista?
 zeigt: La mejor jugada habría sido #.
 fridolin: Había una jugada mejor.
 
-[fridolin-k7529e198]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[fridolin-k94678482]
+zeigt: Tus errores están superados.
 fridolin: ¡Hecho! Has trabajado todas las posiciones de este tipo.
 
 [fridolin-kfcd53ecd]
@@ -14113,8 +14113,8 @@ irina: Tu rival recaptura, pero ganas más de lo que das.
 [irina-k2e296508]
 irina: La pieza está indefensa. No pueden recapturar.
 
-[irina-k8784843b]
-irina: También vale: Stockfish está de acuerdo.
+[irina-ka90fd244]
+irina: Bueno, eso también parece estar bien.
 
 [irina-k1a767be5]
 irina: Compruebo tu jugada …
@@ -14153,8 +14153,8 @@ irina: Esa no es. ¿Otra vez o una pista?
 zeigt: La mejor jugada habría sido #.
 irina: Había una jugada mejor.
 
-[irina-k153e03a0]
-zeigt: Hecho: has repasado las # posiciones de este tipo de error.
+[irina-kdce5242a]
+zeigt: Tus errores están superados.
 irina: ¡Hecho! Has trabajado todas las posiciones de este tipo.
 
 [irina-kdbb2ef15]

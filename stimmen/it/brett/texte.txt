@@ -8973,8 +8973,8 @@ gustav: L’avversario riprende, ma vinci più di quanto dai.
 [gustav-k017fb0cb]
 gustav: Il pezzo è indifeso. Nessuno può riprendere.
 
-[gustav-kc78a3f7f]
-gustav: Anche buona – Stockfish è d’accordo.
+[gustav-kabc2531a]
+gustav: Va bene, sembra andare bene anche così.
 
 [gustav-k05562dbc]
 gustav: Controllo della tua mossa …
@@ -9013,8 +9013,8 @@ gustav: Non è questa. Riprovi o un suggerimento?
 zeigt: La mossa migliore sarebbe stata #.
 gustav: C’era una mossa migliore.
 
-[gustav-k92a42564]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[gustav-k55d1c8be]
+zeigt: I tuoi errori sono sistemati.
 gustav: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
 
 [gustav-k530ecc2f]
@@ -10258,8 +10258,8 @@ erna: L’avversario riprende, ma vinci più di quanto dai.
 [erna-k7d9b2185]
 erna: Il pezzo è indifeso. Nessuno può riprendere.
 
-[erna-k4fff16f5]
-erna: Anche buona – Stockfish è d’accordo.
+[erna-k111539ac]
+erna: Va bene, sembra andare bene anche così.
 
 [erna-k990fdc7a]
 erna: Controllo della tua mossa …
@@ -10298,8 +10298,8 @@ erna: Non è questa. Riprovi o un suggerimento?
 zeigt: La mossa migliore sarebbe stata #.
 erna: C’era una mossa migliore.
 
-[erna-k06a3e30a]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[erna-k8e1e6380]
+zeigt: I tuoi errori sono sistemati.
 erna: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
 
 [erna-k213bf935]
@@ -11543,8 +11543,8 @@ theo: L’avversario riprende, ma vinci più di quanto dai.
 [theo-kaf6d3733]
 theo: Il pezzo è indifeso. Nessuno può riprendere.
 
-[theo-kac209577]
-theo: Anche buona – Stockfish è d’accordo.
+[theo-k1a54ae92]
+theo: Va bene, sembra andare bene anche così.
 
 [theo-keb960e24]
 theo: Controllo della tua mossa …
@@ -11583,8 +11583,8 @@ theo: Non è questa. Riprovi o un suggerimento?
 zeigt: La mossa migliore sarebbe stata #.
 theo: C’era una mossa migliore.
 
-[theo-kf8ea3bbc]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[theo-k9579fa46]
+zeigt: I tuoi errori sono sistemati.
 theo: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
 
 [theo-ka9e284e7]
@@ -12828,8 +12828,8 @@ fridolin: L’avversario riprende, ma vinci più di quanto dai.
 [fridolin-k514879e8]
 fridolin: Il pezzo è indifeso. Nessuno può riprendere.
 
-[fridolin-kec52d9e6]
-fridolin: Anche buona – Stockfish è d’accordo.
+[fridolin-k81974909]
+fridolin: Va bene, sembra andare bene anche così.
 
 [fridolin-k9270ba59]
 fridolin: Controllo della tua mossa …
@@ -12868,8 +12868,8 @@ fridolin: Non è questa. Riprovi o un suggerimento?
 zeigt: La mossa migliore sarebbe stata #.
 fridolin: C’era una mossa migliore.
 
-[fridolin-k35530e5b]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[fridolin-k77a32487]
+zeigt: I tuoi errori sono sistemati.
 fridolin: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
 
 [fridolin-k6f0608b2]
@@ -14113,8 +14113,8 @@ irina: L’avversario riprende, ma vinci più di quanto dai.
 [irina-ka864a5b0]
 irina: Il pezzo è indifeso. Nessuno può riprendere.
 
-[irina-k8a87e2fe]
-irina: Anche buona – Stockfish è d’accordo.
+[irina-k4f890481]
+irina: Va bene, sembra andare bene anche così.
 
 [irina-k475921e1]
 irina: Controllo della tua mossa …
@@ -14153,8 +14153,8 @@ irina: Non è questa. Riprovi o un suggerimento?
 zeigt: La mossa migliore sarebbe stata #.
 irina: C’era una mossa migliore.
 
-[irina-k936057d3]
-zeigt: Fatto – hai risolto tutte le # posizioni di questo tipo di errore.
+[irina-kcaec2d6f]
+zeigt: I tuoi errori sono sistemati.
 irina: Fatto! Hai lavorato su tutte le posizioni di questo tipo.
 
 [irina-k47133b2a]

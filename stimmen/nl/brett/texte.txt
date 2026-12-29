@@ -8973,8 +8973,8 @@ gustav: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [gustav-k9aed2e27]
 gustav: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[gustav-k67e352ba]
-gustav: Ook goed – Stockfish is het ermee eens.
+[gustav-k217925c7]
+gustav: Nou goed, dat lijkt ook prima te zijn.
 
 [gustav-k9446a6a0]
 gustav: Je zet wordt gecontroleerd …
@@ -9013,8 +9013,8 @@ gustav: Die is het niet. Nog eens of een tip?
 zeigt: De betere zet was # geweest.
 gustav: Er was een betere zet.
 
-[gustav-k947ae312]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[gustav-kf26b4f9d]
+zeigt: Je fouten zijn klaar.
 gustav: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
 
 [gustav-k7d16db3b]
@@ -10258,8 +10258,8 @@ erna: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [erna-ka74b2571]
 erna: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[erna-k58ef80ac]
-erna: Ook goed – Stockfish is het ermee eens.
+[erna-k9cd3bcb5]
+erna: Nou goed, dat lijkt ook prima te zijn.
 
 [erna-k969f335e]
 erna: Je zet wordt gecontroleerd …
@@ -10298,8 +10298,8 @@ erna: Die is het niet. Nog eens of een tip?
 zeigt: De betere zet was # geweest.
 erna: Er was een betere zet.
 
-[erna-k9ea3a000]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[erna-keb8a8d4f]
+zeigt: Je fouten zijn klaar.
 erna: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
 
 [erna-k8dfcf8dd]
@@ -11543,8 +11543,8 @@ theo: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [theo-k36699f3f]
 theo: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[theo-k85750752]
-theo: Ook goed – Stockfish is het ermee eens.
+[theo-k6683f65f]
+theo: Nou goed, dat lijkt ook prima te zijn.
 
 [theo-k1b15fda8]
 theo: Je zet wordt gecontroleerd …
@@ -11583,8 +11583,8 @@ theo: Die is het niet. Nog eens of een tip?
 zeigt: De betere zet was # geweest.
 theo: Er was een betere zet.
 
-[theo-k55e889aa]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[theo-ka25aefa5]
+zeigt: Je fouten zijn klaar.
 theo: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
 
 [theo-k90798643]
@@ -12828,8 +12828,8 @@ fridolin: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [fridolin-kb31bac9e]
 fridolin: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[fridolin-k2d786667]
-fridolin: Ook goed – Stockfish is het ermee eens.
+[fridolin-kd0bf0bb0]
+fridolin: Nou goed, dat lijkt ook prima te zijn.
 
 [fridolin-k6df5859b]
 fridolin: Je zet wordt gecontroleerd …
@@ -12868,8 +12868,8 @@ fridolin: Die is het niet. Nog eens of een tip?
 zeigt: De betere zet was # geweest.
 fridolin: Er was een betere zet.
 
-[fridolin-keeb8522f]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[fridolin-k1d3befd8]
+zeigt: Je fouten zijn klaar.
 fridolin: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
 
 [fridolin-k6b7c976a]
@@ -14113,8 +14113,8 @@ irina: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [irina-k3b7b2ab6]
 irina: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[irina-k5aead03f]
-irina: Ook goed – Stockfish is het ermee eens.
+[irina-kebf1ffe8]
+irina: Nou goed, dat lijkt ook prima te zijn.
 
 [irina-ke9a7b663]
 irina: Je zet wordt gecontroleerd …
@@ -14153,8 +14153,8 @@ irina: Die is het niet. Nog eens of een tip?
 zeigt: De betere zet was # geweest.
 irina: Er was een betere zet.
 
-[irina-ke0f84987]
-zeigt: Klaar – je hebt alle # stellingen van dit fouttype doorgewerkt.
+[irina-kf81f8640]
+zeigt: Je fouten zijn klaar.
 irina: Klaar! Je hebt alle stellingen van dit type doorgewerkt.
 
 [irina-kc9434992]

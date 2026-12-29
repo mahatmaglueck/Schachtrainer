@@ -8973,8 +8973,8 @@ gustav: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [gustav-kcdc8edea]
 gustav: Figura nie jest broniona. Nie ma odbicia.
 
-[gustav-ka6a21388]
-gustav: Też dobrze – Stockfish się zgadza.
+[gustav-k2f1f8c2f]
+gustav: No dobrze, to też wygląda w porządku.
 
 [gustav-kf881c70d]
 gustav: Sprawdzam twój ruch …
@@ -9013,8 +9013,8 @@ gustav: To nie ten ruch. Jeszcze raz czy podpowiedź?
 zeigt: Lepszy byłby ruch #.
 gustav: Był lepszy ruch.
 
-[gustav-k70c1f000]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[gustav-kc25a1130]
+zeigt: Twoje błędy są przerobione.
 gustav: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
 
 [gustav-kc57c4f6d]
@@ -10258,8 +10258,8 @@ erna: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [erna-kc2260e64]
 erna: Figura nie jest broniona. Nie ma odbicia.
 
-[erna-k3c8d3d22]
-erna: Też dobrze – Stockfish się zgadza.
+[erna-k73078031]
+erna: No dobrze, to też wygląda w porządku.
 
 [erna-kd070c05b]
 erna: Sprawdzam twój ruch …
@@ -10298,8 +10298,8 @@ erna: To nie ten ruch. Jeszcze raz czy podpowiedź?
 zeigt: Lepszy byłby ruch #.
 erna: Był lepszy ruch.
 
-[erna-kb4463c9e]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[erna-k1cad2ca6]
+zeigt: Twoje błędy są przerobione.
 erna: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
 
 [erna-k261e41b7]
@@ -11543,8 +11543,8 @@ theo: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [theo-kcde2aec2]
 theo: Figura nie jest broniona. Nie ma odbicia.
 
-[theo-k8fb49d40]
-theo: Też dobrze – Stockfish się zgadza.
+[theo-k3f50ea77]
+theo: No dobrze, to też wygląda w porządku.
 
 [theo-kb2b7a765]
 theo: Sprawdzam twój ruch …
@@ -11583,8 +11583,8 @@ theo: To nie ten ruch. Jeszcze raz czy podpowiedź?
 zeigt: Lepszy byłby ruch #.
 theo: Był lepszy ruch.
 
-[theo-k3032b738]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[theo-kbfdc1068]
+zeigt: Twoje błędy są przerobione.
 theo: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
 
 [theo-k2f094885]
@@ -12828,8 +12828,8 @@ fridolin: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [fridolin-kb6526d9f]
 fridolin: Figura nie jest broniona. Nie ma odbicia.
 
-[fridolin-keb2a952f]
-fridolin: Też dobrze – Stockfish się zgadza.
+[fridolin-ke26d5704]
+fridolin: No dobrze, to też wygląda w porządku.
 
 [fridolin-k692e6aaa]
 fridolin: Sprawdzam twój ruch …
@@ -12868,8 +12868,8 @@ fridolin: To nie ten ruch. Jeszcze raz czy podpowiedź?
 zeigt: Lepszy byłby ruch #.
 fridolin: Był lepszy ruch.
 
-[fridolin-k054e98bb]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[fridolin-k6d680ce7]
+zeigt: Twoje błędy są przerobione.
 fridolin: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
 
 [fridolin-k5cf1ddc4]
@@ -14113,8 +14113,8 @@ irina: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [irina-keabc6f97]
 irina: Figura nie jest broniona. Nie ma odbicia.
 
-[irina-kdfa853a7]
-irina: Też dobrze – Stockfish się zgadza.
+[irina-k2fc2af0c]
+irina: No dobrze, to też wygląda w porządku.
 
 [irina-ka7bb0262]
 irina: Sprawdzam twój ruch …
@@ -14153,8 +14153,8 @@ irina: To nie ten ruch. Jeszcze raz czy podpowiedź?
 zeigt: Lepszy byłby ruch #.
 irina: Był lepszy ruch.
 
-[irina-k7f58cbd3]
-zeigt: Gotowe – przerobiłeś wszystkie pozycje (#) tego rodzaju błędu.
+[irina-k34f9bbdf]
+zeigt: Twoje błędy są przerobione.
 irina: Gotowe! Przerobiłeś wszystkie pozycje tego typu.
 
 [irina-k3416179c]

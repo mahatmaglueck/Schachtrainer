@@ -8973,8 +8973,8 @@ gustav: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [gustav-k9a218ed0]
 gustav: La pièce est sans défense. Pas de reprise possible.
 
-[gustav-k9a9ad11c]
-gustav: Bien aussi – Stockfish est d’accord.
+[gustav-kb00af6d7]
+gustav: Bon, ça a l’air d’aller aussi.
 
 [gustav-kbfd560c9]
 gustav: Je vérifie ton coup …
@@ -9013,8 +9013,8 @@ gustav: Ce n’est pas ça. Encore, ou un indice ?
 zeigt: Le meilleur coup aurait été #.
 gustav: Il y avait un meilleur coup.
 
-[gustav-ke314865b]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[gustav-k74f8b5f1]
+zeigt: Tes erreurs sont corrigées.
 gustav: C’est fait ! Tu as travaillé toutes les positions de ce type.
 
 [gustav-k825c4d0c]
@@ -10258,8 +10258,8 @@ erna: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [erna-kd4046ee2]
 erna: La pièce est sans défense. Pas de reprise possible.
 
-[erna-k9558f3ee]
-erna: Bien aussi – Stockfish est d’accord.
+[erna-k9670c121]
+erna: Bon, ça a l’air d’aller aussi.
 
 [erna-k28d42a6b]
 erna: Je vérifie ton coup …
@@ -10298,8 +10298,8 @@ erna: Ce n’est pas ça. Encore, ou un indice ?
 zeigt: Le meilleur coup aurait été #.
 erna: Il y avait un meilleur coup.
 
-[erna-ke8300ed9]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[erna-k013d440f]
+zeigt: Tes erreurs sont corrigées.
 erna: C’est fait ! Tu as travaillé toutes les positions de ce type.
 
 [erna-k122ee83a]
@@ -11543,8 +11543,8 @@ theo: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [theo-k1cfa0b58]
 theo: La pièce est sans défense. Pas de reprise possible.
 
-[theo-k7e8fd354]
-theo: Bien aussi – Stockfish est d’accord.
+[theo-k508d78ef]
+theo: Bon, ça a l’air d’aller aussi.
 
 [theo-k609c4551]
 theo: Je vérifie ton coup …
@@ -11583,8 +11583,8 @@ theo: Ce n’est pas ça. Encore, ou un indice ?
 zeigt: Le meilleur coup aurait été #.
 theo: Il y avait un meilleur coup.
 
-[theo-k1b025923]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[theo-k9f0873e9]
+zeigt: Tes erreurs sont corrigées.
 theo: C’est fait ! Tu as travaillé toutes les positions de ce type.
 
 [theo-kc3ca7b04]
@@ -12828,8 +12828,8 @@ fridolin: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [fridolin-k522f9af5]
 fridolin: La pièce est sans défense. Pas de reprise possible.
 
-[fridolin-k8b1e6983]
-fridolin: Bien aussi – Stockfish est d’accord.
+[fridolin-k2f4c603a]
+fridolin: Bon, ça a l’air d’aller aussi.
 
 [fridolin-k973f1632]
 fridolin: Je vérifie ton coup …
@@ -12868,8 +12868,8 @@ fridolin: Ce n’est pas ça. Encore, ou un indice ?
 zeigt: Le meilleur coup aurait été #.
 fridolin: Il y avait un meilleur coup.
 
-[fridolin-ke0c9feb4]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[fridolin-k7e1d6cf2]
+zeigt: Tes erreurs sont corrigées.
 fridolin: C’est fait ! Tu as travaillé toutes les positions de ce type.
 
 [fridolin-kee029547]
@@ -14113,8 +14113,8 @@ irina: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [irina-kfcde581d]
 irina: La pièce est sans défense. Pas de reprise possible.
 
-[irina-k027ad53b]
-irina: Bien aussi – Stockfish est d’accord.
+[irina-k42338ef2]
+irina: Bon, ça a l’air d’aller aussi.
 
 [irina-kfb590b9a]
 irina: Je vérifie ton coup …
@@ -14153,8 +14153,8 @@ irina: Ce n’est pas ça. Encore, ou un indice ?
 zeigt: Le meilleur coup aurait été #.
 irina: Il y avait un meilleur coup.
 
-[irina-k9c0c7dfc]
-zeigt: Terminé – tu as travaillé les # positions de ce type d’erreur.
+[irina-k464e8d6a]
+zeigt: Tes erreurs sont corrigées.
 irina: C’est fait ! Tu as travaillé toutes les positions de ce type.
 
 [irina-kedc0397f]

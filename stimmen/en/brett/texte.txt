@@ -8973,8 +8973,8 @@ gustav: Your opponent takes back, but you win more than you give.
 [gustav-k9a98d38e]
 gustav: The piece is undefended. No one can recapture.
 
-[gustav-k4f0c2b73]
-gustav: Also good – Stockfish agrees.
+[gustav-k9267330d]
+gustav: Fair enough, that seems fine too.
 
 [gustav-k0cdcb097]
 gustav: Checking your move …
@@ -9013,8 +9013,8 @@ gustav: Not that one. Again, or a hint?
 zeigt: The better move would have been #.
 gustav: There was a better move.
 
-[gustav-k14ad5e9f]
-zeigt: Done – you worked through all # positions of this mistake type.
+[gustav-kc559d15d]
+zeigt: Your mistakes are done.
 gustav: Done! You have worked through all positions of this kind.
 
 [gustav-k269812f5]
@@ -10255,8 +10255,8 @@ erna: Your opponent takes back, but you win more than you give.
 [erna-k85ff75ac]
 erna: The piece is undefended. No one can recapture.
 
-[erna-k4cd76709]
-erna: Also good – Stockfish agrees.
+[erna-k5d15ae1f]
+erna: Fair enough, that seems fine too.
 
 [erna-k49adda31]
 erna: Checking your move …
@@ -10295,8 +10295,8 @@ erna: Not that one. Again, or a hint?
 zeigt: The better move would have been #.
 erna: There was a better move.
 
-[erna-kc9f32941]
-zeigt: Done – you worked through all # positions of this mistake type.
+[erna-ka6836e7b]
+zeigt: Your mistakes are done.
 erna: Done! You have worked through all positions of this kind.
 
 [erna-kc65afc83]
@@ -11537,8 +11537,8 @@ theo: Your opponent takes back, but you win more than you give.
 [theo-k459577c6]
 theo: The piece is undefended. No one can recapture.
 
-[theo-k9b3205cb]
-theo: Also good – Stockfish agrees.
+[theo-ke3815f35]
+theo: Fair enough, that seems fine too.
 
 [theo-kbb29d0ef]
 theo: Checking your move …
@@ -11577,8 +11577,8 @@ theo: Not that one. Again, or a hint?
 zeigt: The better move would have been #.
 theo: There was a better move.
 
-[theo-k16e2d847]
-zeigt: Done – you worked through all # positions of this mistake type.
+[theo-ka4820f65]
+zeigt: Your mistakes are done.
 theo: Done! You have worked through all positions of this kind.
 
 [theo-k4b0dfe5d]
@@ -12819,8 +12819,8 @@ fridolin: Your opponent takes back, but you win more than you give.
 [fridolin-kde013c8d]
 fridolin: The piece is undefended. No one can recapture.
 
-[fridolin-k9aaca91a]
-fridolin: Also good – Stockfish agrees.
+[fridolin-k9adc8480]
+fridolin: Fair enough, that seems fine too.
 
 [fridolin-kfdb3c25c]
 fridolin: Checking your move …
@@ -12859,8 +12859,8 @@ fridolin: Not that one. Again, or a hint?
 zeigt: The better move would have been #.
 fridolin: There was a better move.
 
-[fridolin-kec3a25d2]
-zeigt: Done – you worked through all # positions of this mistake type.
+[fridolin-k1f01c5a4]
+zeigt: Your mistakes are done.
 fridolin: Done! You have worked through all positions of this kind.
 
 [fridolin-k3d34700c]
@@ -14101,8 +14101,8 @@ irina: Your opponent takes back, but you win more than you give.
 [irina-k85429825]
 irina: The piece is undefended. No one can recapture.
 
-[irina-kc6f4a5b2]
-irina: Also good – Stockfish agrees.
+[irina-ka15524e8]
+irina: Fair enough, that seems fine too.
 
 [irina-kdbce9634]
 irina: Checking your move …
@@ -14141,8 +14141,8 @@ irina: Not that one. Again, or a hint?
 zeigt: The better move would have been #.
 irina: There was a better move.
 
-[irina-k1f102c3a]
-zeigt: Done – you worked through all # positions of this mistake type.
+[irina-keb14552c]
+zeigt: Your mistakes are done.
 irina: Done! You have worked through all positions of this kind.
 
 [irina-kc4fcf654]

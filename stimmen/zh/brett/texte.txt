@@ -8971,8 +8971,8 @@ gustav: 对手会吃回来，但你赢得的比付出的多。
 [gustav-k3eb7a9d7]
 gustav: 棋子无保护，对方无法回吃。
 
-[gustav-kf7f5f5a2]
-gustav: 也不错——Stockfish认可。
+[gustav-kcaecab1e]
+gustav: 好吧，这样看来也可以。
 
 [gustav-ke7dafc49]
 gustav: 正在检查你的着法……
@@ -9011,8 +9011,8 @@ gustav: 不是这步。再试一次，还是要提示？
 zeigt: 更好的着法是#。
 gustav: 有更好的着法。
 
-[gustav-k10ada801]
-zeigt: 完成——这类失误的#个局面都练完了。
+[gustav-kcc9d0303]
+zeigt: 你的失误已经练完。
 gustav: 完成！这类错误的局面都练过了。
 
 [gustav-kd67ce2ee]
@@ -10248,8 +10248,8 @@ erna: 对手会吃回来，但你赢得的比付出的多。
 [erna-k46b91975]
 erna: 棋子无保护，对方无法回吃。
 
-[erna-kf71ec8d4]
-erna: 也不错——Stockfish认可。
+[erna-k34cca2b8]
+erna: 好吧，这样看来也可以。
 
 [erna-k124fb903]
 erna: 正在检查你的着法……
@@ -10288,8 +10288,8 @@ erna: 不是这步。再试一次，还是要提示？
 zeigt: 更好的着法是#。
 erna: 有更好的着法。
 
-[erna-k6aebadeb]
-zeigt: 完成——这类失误的#个局面都练完了。
+[erna-kdf14e7a9]
+zeigt: 你的失误已经练完。
 erna: 完成！这类错误的局面都练过了。
 
 [erna-ke4af1944]
@@ -11525,8 +11525,8 @@ theo: 对手会吃回来，但你赢得的比付出的多。
 [theo-kd179396f]
 theo: 棋子无保护，对方无法回吃。
 
-[theo-kdfe738aa]
-theo: 也不错——Stockfish认可。
+[theo-k0dc72476]
+theo: 好吧，这样看来也可以。
 
 [theo-k312eda51]
 theo: 正在检查你的着法……
@@ -11565,8 +11565,8 @@ theo: 不是这步。再试一次，还是要提示？
 zeigt: 更好的着法是#。
 theo: 有更好的着法。
 
-[theo-k5c09ab49]
-zeigt: 完成——这类失误的#个局面都练完了。
+[theo-k6d15d32b]
+zeigt: 你的失误已经练完。
 theo: 完成！这类错误的局面都练过了。
 
 [theo-ke2010556]
@@ -12802,8 +12802,8 @@ fridolin: 对手会吃回来，但你赢得的比付出的多。
 [fridolin-kfc72ba3e]
 fridolin: 棋子无保护，对方无法回吃。
 
-[fridolin-k5ea2a4c3]
-fridolin: 也不错——Stockfish认可。
+[fridolin-k6064b0b3]
+fridolin: 好吧，这样看来也可以。
 
 [fridolin-k147ff4ae]
 fridolin: 正在检查你的着法……
@@ -12842,8 +12842,8 @@ fridolin: 不是这步。再试一次，还是要提示？
 zeigt: 更好的着法是#。
 fridolin: 有更好的着法。
 
-[fridolin-kf1d88ce2]
-zeigt: 完成——这类失误的#个局面都练完了。
+[fridolin-k42af7d9a]
+zeigt: 你的失误已经练完。
 fridolin: 完成！这类错误的局面都练过了。
 
 [fridolin-kee42b729]
@@ -14079,8 +14079,8 @@ irina: 对手会吃回来，但你赢得的比付出的多。
 [irina-kffe0abf6]
 irina: 棋子无保护，对方无法回吃。
 
-[irina-k140e670b]
-irina: 也不错——Stockfish认可。
+[irina-kd83cf5cb]
+irina: 好吧，这样看来也可以。
 
 [irina-kade75276]
 irina: 正在检查你的着法……
@@ -14119,8 +14119,8 @@ irina: 不是这步。再试一次，还是要提示？
 zeigt: 更好的着法是#。
 irina: 有更好的着法。
 
-[irina-k2b012f0a]
-zeigt: 完成——这类失误的#个局面都练完了。
+[irina-kbf29bfe2]
+zeigt: 你的失误已经练完。
 irina: 完成！这类错误的局面都练过了。
 
 [irina-k29123d31]

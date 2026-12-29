@@ -8937,8 +8937,8 @@ gustav: 相手は取り返すが、渡すより多くを得る。
 [gustav-k0987aadc]
 gustav: 守りがないので取り返されません。
 
-[gustav-kc6de1e38]
-gustav: これも良い手。Stockfishも同意見です。
+[gustav-k0d9b7e54]
+gustav: なるほど、それでもよさそうですね。
 
 [gustav-k3b1f2b35]
 gustav: あなたの手を確認しています…
@@ -8977,8 +8977,8 @@ gustav: その手ではないよ。もう一度？それともヒント？
 zeigt: より良い手は#でした。
 gustav: もっといい手があったよ。
 
-[gustav-k8619107a]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[gustav-kc0999c2e]
+zeigt: 自分のミスの復習が終わりました。
 gustav: できたね！この種類の局面は全部終わったよ。
 
 [gustav-k3b1b953f]
@@ -10210,8 +10210,8 @@ erna: 相手は取り返すが、渡すより多くを得る。
 [erna-kefbe4dda]
 erna: 守りがないので取り返されません。
 
-[erna-k3efd5396]
-erna: これも良い手。Stockfishも同意見です。
+[erna-k93ee6c12]
+erna: なるほど、それでもよさそうですね。
 
 [erna-k24a2b817]
 erna: あなたの手を確認しています…
@@ -10250,8 +10250,8 @@ erna: その手ではないよ。もう一度？それともヒント？
 zeigt: より良い手は#でした。
 erna: もっといい手があったよ。
 
-[erna-k56ade52c]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[erna-kb5d2a3d0]
+zeigt: 自分のミスの復習が終わりました。
 erna: できたね！この種類の局面は全部終わったよ。
 
 [erna-k0a0a3ddd]
@@ -11483,8 +11483,8 @@ theo: 相手は取り返すが、渡すより多くを得る。
 [theo-kf54d54a4]
 theo: 守りがないので取り返されません。
 
-[theo-ka7aee150]
-theo: これも良い手。Stockfishも同意見です。
+[theo-k6936835c]
+theo: なるほど、それでもよさそうですね。
 
 [theo-k5be9dc1d]
 theo: あなたの手を確認しています…
@@ -11523,8 +11523,8 @@ theo: その手ではないよ。もう一度？それともヒント？
 zeigt: より良い手は#でした。
 theo: もっといい手があったよ。
 
-[theo-k546664f2]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[theo-k775000f6]
+zeigt: 自分のミスの復習が終わりました。
 theo: できたね！この種類の局面は全部終わったよ。
 
 [theo-k80537f37]
@@ -12756,8 +12756,8 @@ fridolin: 相手は取り返すが、渡すより多くを得る。
 [fridolin-kc4bae1ff]
 fridolin: 守りがないので取り返されません。
 
-[fridolin-k8aba5b39]
-fridolin: これも良い手。Stockfishも同意見です。
+[fridolin-kbc9683bd]
+fridolin: なるほど、それでもよさそうですね。
 
 [fridolin-k946f03ee]
 fridolin: あなたの手を確認しています…
@@ -12796,8 +12796,8 @@ fridolin: その手ではないよ。もう一度？それともヒント？
 zeigt: より良い手は#でした。
 fridolin: もっといい手があったよ。
 
-[fridolin-k202a0ed7]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[fridolin-kd5a34ca5]
+zeigt: 自分のミスの復習が終わりました。
 fridolin: できたね！この種類の局面は全部終わったよ。
 
 [fridolin-kdff515b2]
@@ -14029,8 +14029,8 @@ irina: 相手は取り返すが、渡すより多くを得る。
 [irina-kabb13627]
 irina: 守りがないので取り返されません。
 
-[irina-k2ef54e51]
-irina: これも良い手。Stockfishも同意見です。
+[irina-k0eddb6a5]
+irina: なるほど、それでもよさそうですね。
 
 [irina-k47671696]
 irina: あなたの手を確認しています…
@@ -14069,8 +14069,8 @@ irina: その手ではないよ。もう一度？それともヒント？
 zeigt: より良い手は#でした。
 irina: もっといい手があったよ。
 
-[irina-k5e05b4ef]
-zeigt: 完了。このミスの種類の局面#個をすべて解きました。
+[irina-kfc948dad]
+zeigt: 自分のミスの復習が終わりました。
 irina: できたね！この種類の局面は全部終わったよ。
 
 [irina-k0fc6e6aa]

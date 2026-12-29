@@ -8973,8 +8973,8 @@ gustav: O adversário recaptura, mas você ganha mais do que dá.
 [gustav-kc3e66329]
 gustav: A peça está indefesa. Não há recaptura.
 
-[gustav-k13c30a00]
-gustav: Também serve – o Stockfish concorda.
+[gustav-kaa0fde56]
+gustav: Tudo bem, isso também parece bom.
 
 [gustav-k2dbceec1]
 gustav: Verificando seu lance …
@@ -9013,8 +9013,8 @@ gustav: Não é esse. Outra vez ou uma pista?
 zeigt: O melhor lance teria sido #.
 gustav: Havia um lance melhor.
 
-[gustav-kb50cbb1c]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[gustav-k4a199fa3]
+zeigt: Seus erros foram superados.
 gustav: Feito! Trabalhaste todas as posições deste tipo.
 
 [gustav-k70f91a46]
@@ -10258,8 +10258,8 @@ erna: O adversário recaptura, mas você ganha mais do que dá.
 [erna-k3ba589bf]
 erna: A peça está indefesa. Não há recaptura.
 
-[erna-kfc66851e]
-erna: Também serve – o Stockfish concorda.
+[erna-k02de8974]
+erna: Tudo bem, isso também parece bom.
 
 [erna-k4a54c717]
 erna: Verificando seu lance …
@@ -10298,8 +10298,8 @@ erna: Não é esse. Outra vez ou uma pista?
 zeigt: O melhor lance teria sido #.
 erna: Havia um lance melhor.
 
-[erna-kbf3ef40a]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[erna-ke8c18e0d]
+zeigt: Seus erros foram superados.
 erna: Feito! Trabalhaste todas as posições deste tipo.
 
 [erna-k6070a13c]
@@ -11543,8 +11543,8 @@ theo: O adversário recaptura, mas você ganha mais do que dá.
 [theo-kaaa62601]
 theo: A peça está indefesa. Não há recaptura.
 
-[theo-k0842d708]
-theo: Também serve – o Stockfish concorda.
+[theo-kf401e7de]
+theo: Tudo bem, isso também parece bom.
 
 [theo-k585bc8c9]
 theo: Verificando seu lance …
@@ -11583,8 +11583,8 @@ theo: Não é esse. Outra vez ou uma pista?
 zeigt: O melhor lance teria sido #.
 theo: Havia um lance melhor.
 
-[theo-k8dd43564]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[theo-k8ee3b0fb]
+zeigt: Seus erros foram superados.
 theo: Feito! Trabalhaste todas as posições deste tipo.
 
 [theo-k9348908e]
@@ -12828,8 +12828,8 @@ fridolin: O adversário recaptura, mas você ganha mais do que dá.
 [fridolin-k47e3b8ec]
 fridolin: A peça está indefesa. Não há recaptura.
 
-[fridolin-kb95fa875]
-fridolin: Também serve – o Stockfish concorda.
+[fridolin-k33b94b4d]
+fridolin: Tudo bem, isso também parece bom.
 
 [fridolin-k397fb190]
 fridolin: Verificando seu lance …
@@ -12868,8 +12868,8 @@ fridolin: Não é esse. Outra vez ou uma pista?
 zeigt: O melhor lance teria sido #.
 fridolin: Havia um lance melhor.
 
-[fridolin-k1d30d3af]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[fridolin-kadd827fa]
+zeigt: Seus erros foram superados.
 fridolin: Feito! Trabalhaste todas as posições deste tipo.
 
 [fridolin-k521350b7]
@@ -14113,8 +14113,8 @@ irina: O adversário recaptura, mas você ganha mais do que dá.
 [irina-kf41ea4c4]
 irina: A peça está indefesa. Não há recaptura.
 
-[irina-k48f4d2fd]
-irina: Também serve – o Stockfish concorda.
+[irina-kc6da91f5]
+irina: Tudo bem, isso também parece bom.
 
 [irina-k86e03358]
 irina: Verificando seu lance …
@@ -14153,8 +14153,8 @@ irina: Não é esse. Outra vez ou uma pista?
 zeigt: O melhor lance teria sido #.
 irina: Havia um lance melhor.
 
-[irina-k6657f4d7]
-zeigt: Pronto – você trabalhou todas as # posições deste tipo de erro.
+[irina-kefe00892]
+zeigt: Seus erros foram superados.
 irina: Feito! Trabalhaste todas as posições deste tipo.
 
 [irina-k7805231f]

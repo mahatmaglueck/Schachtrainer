@@ -24,7 +24,7 @@ Gustavs Schwester, Brille, Schürze. Sagt „Kind“ und „mein Schatz“.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#erna) 778 · [Englisch](../../../stimmen/en/README.md#erna) 735 · [Spanisch](../../../stimmen/es/README.md#erna) 736 · [Französisch](../../../stimmen/fr/README.md#erna) 736 · [Italienisch](../../../stimmen/it/README.md#erna) 736 · [Japanisch](../../../stimmen/ja/README.md#erna) 731 · [Niederländisch](../../../stimmen/nl/README.md#erna) 735 · [Polnisch](../../../stimmen/pl/README.md#erna) 735 · [Portugiesisch](../../../stimmen/pt/README.md#erna) 500 · [Russisch](../../../stimmen/ru/README.md#erna) 734 · [Chinesisch](../../../stimmen/zh/README.md#erna) 734
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#erna) 778 · [Englisch](../../../stimmen/en/README.md#erna) 733 · [Spanisch](../../../stimmen/es/README.md#erna) 734 · [Französisch](../../../stimmen/fr/README.md#erna) 734 · [Italienisch](../../../stimmen/it/README.md#erna) 734 · [Japanisch](../../../stimmen/ja/README.md#erna) 729 · [Niederländisch](../../../stimmen/nl/README.md#erna) 733 · [Polnisch](../../../stimmen/pl/README.md#erna) 733 · [Portugiesisch](../../../stimmen/pt/README.md#erna) 498 · [Russisch](../../../stimmen/ru/README.md#erna) 732 · [Chinesisch](../../../stimmen/zh/README.md#erna) 732
 
 - ElevenLabs-Kennung: `mszjixAol7ApvbAVze1f`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:
