@@ -21,18 +21,21 @@ async function einer(browser,out,width,height,lang,farbe){
   // Alles, was die Liste zeigt: Zeilen mit Zug, Zeichen, Farbe und Kontrast zum eigenen Hintergrund
   const lies=wo=>p.evaluate(wo=>{
    const rgb=c=>{const x=document.createElement('canvas').getContext('2d');x.fillStyle=c;x.fillRect(0,0,1,1);return[...x.getImageData(0,0,1,1).data]},hell=c=>{const[r,g,b]=c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b}
-   return[...document.querySelectorAll(wo+' .tslz')].map(z=>({ast:z.classList.contains('ast'),z:[...z.querySelectorAll('button')].map(b=>{const c=getComputedStyle(b),t=hell(rgb(c.color)),h=hell(rgb(c.backgroundColor)),r=b.getBoundingClientRect();return{ln:b.dataset.ln,i:+b.dataset.sk,t:b.childNodes[0].textContent.trim(),q:b.querySelector('.zg')?.textContent||'',wort:b.querySelector('.vh')?.textContent.trim()||'',farbe:c.color,an:b.classList.contains('on'),k:(Math.max(t,h)+.05)/(Math.min(t,h)+.05),klein:r.height<44||r.width<44,raus:r.right>innerWidth+1}})}))},wo)
+   // Ohne eigenen Hintergrund zählt, was darunter liegt: Sprechblase, Karte oder Seite
+   const grund=e=>{const x=document.createElement('canvas').getContext('2d'),L=[];for(;e;e=e.parentElement)L.unshift(getComputedStyle(e).backgroundColor);for(const c of L){x.fillStyle=c;x.fillRect(0,0,1,1)}return[...x.getImageData(0,0,1,1).data]}
+   return[...document.querySelectorAll(wo+' .tslz')].map(z=>({ast:z.classList.contains('ast'),z:[...z.querySelectorAll('button')].map(b=>{const c=getComputedStyle(b),h=hell(grund(b)),k=e=>{const t=hell(rgb(getComputedStyle(e).color));return(Math.max(t,h)+.05)/(Math.min(t,h)+.05)},r=b.getBoundingClientRect();return{ln:b.dataset.ln,i:+b.dataset.sk,t:[...b.childNodes].filter(n=>n.nodeName==='I'||n.nodeType===3).map(n=>n.textContent).join('').trim(),q:b.querySelector('.zg')?.textContent||'',wort:b.querySelector('.vh')?.textContent.trim()||'',farbe:c.color,an:b.classList.contains('on'),k:Math.min(k(b),...[...b.querySelectorAll('i,.zg')].map(k)),klein:r.height<24||r.width<24,hoch:r.height,raus:r.right>innerWidth+1}})}))},wo)
   const pruef=(L,w)=>{for(const b of L.flatMap(z=>z.z)){assert.ok(b.k>=4.5,`${w} ${b.t}: Kontrast ${b.k.toFixed(1)} bei ${at}`);assert.ok(!b.klein&&!b.raus,`${w} ${b.t} zu klein oder abgeschnitten bei ${at}`);assert.equal(!!b.q,!!b.wort,'Zeichen wird vorgelesen')}assert.ok(L.flatMap(z=>z.z).filter(b=>b.an).length<=1,w)}
   const brett=()=>p.evaluate(()=>extG().fen().split(' ')[0]),soll=(fen,us)=>p.evaluate(([f,us])=>{const g=new Chess(f);us.forEach(u=>{if(!mvUci(g,u))throw Error(u)});return g.fen().split(' ')[0]},[fen,us])
   const zu=(wo,ln,i)=>tippe(p.locator(`${wo} [data-ln="${ln}"][data-sk="${i}"]`))
-  const san=(fen,us)=>p.evaluate(([f,us])=>zlZuege(f,us).map((m,i)=>zlZahl(f,i)+' '+de(m.san)),[fen,us])
+  // Wie im Schachbuch: Zahl vor Weiß und am Anfang der Zeile
+  const san=(fen,us,ab=0)=>p.evaluate(([f,us,ab])=>zlZuege(f,us).map((m,i)=>(m.c==='w'||i===ab?zlZahl(f,i)+' ':'')+de(m.san)).slice(ab),[fen,us,ab])
   const oeffne=async()=>{await p.evaluate(()=>{MISTS.by=null;goTab('train');tvGo('mist:other')});await p.waitForFunction(()=>TC.own&&TC.state==='try'&&!TC.busy)}
   // 1 · „Deine Fehler“ mit Weiß und mit Schwarz am Zug
   for(const [x,q] of [[WEISS,'??'],[SCHWARZ,'?']]){
    liste=[x];await p.evaluate(()=>{HJ.s.mist=null});await oeffne();const n=x===WEISS?5:1,line=x.line.split(' '),wo='#otext'
    assert.equal(await p.locator('.tsl').count(),0,'Vor der Lösung verrät die Liste nichts '+at)
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))});await p.waitForFunction(()=>TC.state==='solved'&&!TC.busy)
-   let L=await lies(wo);pruef(L,'gelöst');assert.deepEqual(L.slice(0,2).map(z=>z.ast),[false,true]);assert.deepEqual(L[0].z.map(b=>b.t),await san(x.fen,[x.pre,x.mine,x.reply]),at);assert.deepEqual(L[1].z.map(b=>b.t),(await san(x.fen,[x.pre,...line.slice(0,n)])).slice(1),at)
+   let L=await lies(wo);pruef(L,'gelöst');assert.ok(await p.evaluate(n=>document.querySelector('#otext .tsl').offsetHeight<=24*n,width<350?4:3),'Die Zugfolge ist eng gesetzt '+at);assert.deepEqual(L.slice(0,2).map(z=>z.ast),[false,true]);assert.deepEqual(L[0].z.map(b=>b.t),await san(x.fen,[x.pre,x.mine,x.reply]),at);assert.deepEqual(L[1].z.map(b=>b.t),await san(x.fen,[x.pre,...line.slice(0,n)],1),at)
    assert.deepEqual(L[0].z.map(b=>b.q),['',q,'']);assert.equal(L[1].z[0].q,'!');assert.ok(L[1].z.slice(1).every(b=>!b.q));assert.ok(L[1].z[0].an,'Der gespielte Zug leuchtet '+at)
    // Der eigene Fehler, der bessere Zug und die übrigen Züge haben drei verschiedene Farben
    assert.equal(new Set([L[0].z[1].farbe,L[0].z[2].farbe]).size,2);await shot(x===WEISS?'weiss':'schwarz')
@@ -43,7 +46,7 @@ async function einer(browser,out,width,height,lang,farbe){
    await zu(wo,'spiel',3);assert.equal(await p.locator('#bn').isDisabled(),true);await tippe(p.locator('#bp'));assert.equal(await brett(),await soll(x.fen,[x.pre,x.mine]));assert.match(await p.locator('#vlbl .zg').innerText(),q==='??'?/^\?\?$/:/^\?$/);await tippe(p.locator('#bp'));await tippe(p.locator('#bn'));assert.equal(await brett(),await soll(x.fen,[x.pre,x.mine]),'weiter in derselben Zeile '+at)
    if(x!==WEISS)continue
    // Selbst für den Gegner gezogen: Der Versuch steht als eigene Abzweigung da
-   await p.evaluate(()=>{window.echt=evalPos;evalPos=async f=>({src:'Stockfish',cp:300,mate:null,best:'d4e6',pv:[]});probeAuf();tacTap('h6');tacTap('h5')});await p.waitForFunction(()=>TC.probe?.us.length===3&&!TC.probe.busy);L=await lies(wo);pruef(L,'Versuch');const eigen=L.find(z=>z.z[0].ln==='eigen0');assert.deepEqual(eigen.z.map(b=>b.t),(await san(x.fen,[x.pre,'e5g7','h6h5','d4e6'])).slice(2));assert.equal(eigen.z.at(-1).an,true)
+   await p.evaluate(()=>{window.echt=evalPos;evalPos=async f=>({src:'Stockfish',cp:300,mate:null,best:'d4e6',pv:[]});probeAuf();tacTap('h6');tacTap('h5')});await p.waitForFunction(()=>TC.probe?.us.length===3&&!TC.probe.busy);L=await lies(wo);pruef(L,'Versuch');const eigen=L.find(z=>z.z[0].ln==='eigen0');assert.deepEqual(eigen.z.map(b=>b.t),await san(x.fen,[x.pre,'e5g7','h6h5','d4e6'],2));assert.equal(eigen.z.at(-1).an,true)
    await p.evaluate(()=>probeZu());await zu(wo,'eigen0',3);assert.equal(await brett(),await soll(x.fen,[x.pre,'e5g7','h6h5']));assert.ok((await lies(wo)).some(z=>z.z[0].ln==='eigen0'),'Der Versuch bleibt stehen');await shot('versuch');await p.evaluate(()=>{evalPos=echt})
   }
   // 2 · Partieanalyse

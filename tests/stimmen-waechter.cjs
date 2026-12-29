@@ -15,7 +15,7 @@ function lauschen(){
   for(const el of document.querySelectorAll('[data-voice],.cobub,.geCo')){
    if(!el.getClientRects().length||el.parentElement.closest('[data-voice],.cobub,.geCo'))continue
    const spot=el.closest('#otext,#cobub,#zen .zcard')
-   if(!spot||!el.dataset.voice){const p=el.closest('[id]');put({ort:(p?'#'+p.id:'')+' .'+[...el.classList].join('.'),text:el.textContent.replace(/\s+/g,' ').trim().slice(0,160)});continue}
+   if(!spot||!el.dataset.voice){const p=el.closest('[id]');put({ort:(p?'#'+p.id:'')+' .'+[...el.classList].join('.'),text:el.textContent.replace(/\s+/g,' ').trim().match(/^.{0,160}/u)[0]});continue}
    // Der Text tippt sich ein. Halbe Sätze zählen nicht, die App nimmt data-typing weg, sobald er ganz da steht.
    if(el.querySelector('[data-typing]'))continue
    const text=vlRead(el),wer=vlWho(el.dataset.voice),miss=[];if(!text||said(text))continue
@@ -77,7 +77,10 @@ function warnen(stumm,sag=console.log,env=process.env){
  try{stumm??=urteil()}catch(e){stumm=['Liste nicht lesbar: '+e.message]}
  if(!stumm.length)return stumm
  const kopf=`Stimmen-Wächter: ${stumm.length} stumme Stelle${stumm.length>1?'n':''}. Aufnehmen oder mit Grund in tools/stimmen/stumm.txt eintragen.`
- sag(env.GITHUB_ACTIONS?'::warning title=Stimmen-Wächter::'+[kopf,...stumm].join('\n').replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A'):'WARNUNG '+[kopf,...stumm].join('\n  '))
+ // GitHub kappt Meldungen nach 4096 Zeichen, auch mitten in einem Emoji, und dann bricht der ganze Lauf ab. Deshalb nur ganze Zeilen, alle stehen in der Zusammenfassung.
+ const kurz=[kopf];let n=kopf.length;for(const x of stumm){if((n+=x.length+3)>3000)break;kurz.push(x)}
+ if(kurz.length<=stumm.length)kurz.push(`… und ${stumm.length+1-kurz.length} weitere, alle in der Zusammenfassung.`)
+ sag(env.GITHUB_ACTIONS?'::warning title=Stimmen-Wächter::'+kurz.join('\n').replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A'):'WARNUNG '+[kopf,...stumm].join('\n  '))
  if(env.GITHUB_STEP_SUMMARY)fs.appendFileSync(env.GITHUB_STEP_SUMMARY,`### ⚠️ ${kopf}\n\n${stumm.map(x=>'- '+x).join('\n')}\n`)
  return stumm
 }

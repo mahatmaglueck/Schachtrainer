@@ -37,7 +37,7 @@ async function measure(){
   if(k<(f>=24||f>=18.66&&+s.fontWeight>=700?3:4.5))bad.push('Kontrast '+k.toFixed(2)+': '+t.slice(0,24))
  }
  for(const e of document.querySelectorAll('main :is(button,summary,select)')){
-  const r=e.getBoundingClientRect();if(seen(e)&&Math.min(r.width,r.height)<43.5&&!e.closest('p,small')&&!e.closest('.ztrack'))bad.push('Klein '+Math.round(r.width)+'x'+Math.round(r.height)+': '+(e.id||e.textContent.trim().slice(0,24)))
+  const r=e.getBoundingClientRect();if(seen(e)&&Math.min(r.width,r.height)<(e.closest('.tsl')?24:43.5)&&!e.closest('p,small')&&!e.closest('.ztrack'))bad.push('Klein '+Math.round(r.width)+'x'+Math.round(r.height)+': '+(e.id||e.textContent.trim().slice(0,24)))
  }
  if(document.documentElement.scrollWidth>innerWidth+1)bad.push('Seite zu breit')
  return bad

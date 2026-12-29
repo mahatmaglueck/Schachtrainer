@@ -110,7 +110,7 @@ Einstieg über die Kachel Lernkarten, gleiche Brettansicht und Werkzeugleiste. �
 
 Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen mehrere Angebote gleichzeitig sichtbar bleiben. Auswahl steht auf allen Hauptseiten in Kartenreihen. Das Wichtigste einer Seite steht fest darüber. Das Brett bleibt quadratisch und so groß wie möglich.
 
-- Touchziele mindestens 44 × 44 px (`--tap`, geprüft in `tests/design_test.py`). Graue Schrift (`--mute`) hat auch auf farbigen Sprechblasen mindestens 4,5:1. Platz durch kleinere Innenabstände, kompakte Porträts und weniger gleichzeitig sichtbare Erklärungen gewinnen. Titel, Sperren, Fortschritt und Sterne lesbar lassen. In Kapiteln die Anzahl selbst gelöster und mit Hilfe geübter Inhalte getrennt zeigen. Die vollständigen Nachweise stehen auf der Seite des Kapitels. Keine feste Maximalhöhe, kein Abschneiden.
+- Touchziele mindestens 44 × 44 px (`--tap`, geprüft in `tests/design_test.py`), ausgenommen Züge in der Zugliste. Graue Schrift (`--mute`) hat auch auf farbigen Sprechblasen mindestens 4,5:1. Platz durch kleinere Innenabstände, kompakte Porträts und weniger gleichzeitig sichtbare Erklärungen gewinnen. Titel, Sperren, Fortschritt und Sterne lesbar lassen. In Kapiteln die Anzahl selbst gelöster und mit Hilfe geübter Inhalte getrennt zeigen. Die vollständigen Nachweise stehen auf der Seite des Kapitels. Keine feste Maximalhöhe, kein Abschneiden.
 - Außerhalb des Unterrichts öffnet „Beschreibung“ die vollständigen Inhalte derselben Gruppe in einer Spalte. Taste mit aria-expanded und aria-controls, Fokus und Reihenfolge erhalten. Ab 600 px gelten die bisherigen Desktop-Layouts. Beide Farbschemata prüfen.
 - Alle Werkzeugleisten verwenden boardTools. Reihenfolge von links nach rechts und für die Tastatur identisch. Ist Platz zwei für Talk vorgesehen, bleibt er bei deaktiviertem Talk frei. Die Notiz auf Unterrichtskarten funktioniert unabhängig von Talk. Beim Abschluss sind passende Folgeaktionen erlaubt.
 
@@ -487,6 +487,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 - **Eine Liste, eine Farbe je Zeichen:** `ZGT` in `00-art.js` ordnet „!!“, „!“, „!?“, „?!“, „?“ und „??“ ihre Farbe zu (`--zg-…`, hell und dunkel). Marke auf dem Brett, Punkt in der Leiste, Karte, Zugleiste, Zugliste und Nachbesprechung nehmen nur diese Farben. Züge ohne Zeichen bleiben neutral. Das Zeichen steht immer dabei, Farbe allein sagt nie etwas.
 - **Abzweigung** (`10e-zugliste.js`): Oben steht die Partie, darunter mit einer Linie der bessere Zug, eine zweite Antwort und eigene Versuche. Immer nur eine Ebene tief, auch am Handy. Der gemeinsame Anfang steht nur in der obersten Zeile.
+- **Eng wie im Schachbuch** (René, 29.12.2026): fortlaufender Text ohne Kästchen, die Zugzahl nur vor Weiß und am Zeilenanfang, 24 px je Zeile (`--zugh`). Das ist die einzige Ausnahme von den 44 px: Hier zählt, wie viele Züge man auf einmal sieht, und die Pfeile unter dem Brett führen zu jedem Zug.
 - Jeder Zug ist antippbar, das Brett zeigt genau diese Stellung. Die Pfeile laufen durch die gewählte Zeile. Solange eine Aufgabe offen ist, gibt es keine Liste. Prüfung: `tests/zugliste-browser.cjs`.
 
 ### Ein Brett, ein Menüband je Titel

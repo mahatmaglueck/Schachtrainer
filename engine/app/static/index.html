@@ -329,11 +329,12 @@ textarea{width:100%;height:150px;margin-top:var(--sp-2);font:var(--fs-xs)/1.4 ui
 .cat h3{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:calc(var(--sp-1) * 6.5) 0 var(--sp-2);font-weight:var(--fw-b)}
 .chips{display:flex;gap:calc(var(--sp-1) * 1.5);overflow-x:auto;padding-bottom:var(--sp-1)}
 .tacrate{margin:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 0.5) 0;font-size:var(--fs-s);color:var(--mute)}.tacrate b{color:var(--ink);font-size:var(--fs-m)}.tacrate .up{color:var(--ok)}.tacrate .dn{color:var(--bad)}
-.tsl{display:grid;gap:var(--sp-1);margin-top:var(--sp-2)}.tslz{display:flex;flex-wrap:wrap;gap:var(--sp-1);align-items:center}
-/* Abzweigung: Linie von der Zeile darüber zum ersten Zug */.tslz.ast{position:relative;padding-left:var(--sp-5)}.tslz.ast::before{content:'';position:absolute;left:var(--sp-2);top:calc(var(--sp-1) * -1);width:var(--sp-3);height:calc(var(--tap) / 2 + var(--sp-1));border:solid var(--mute);border-width:0 0 2px 2px;border-bottom-left-radius:var(--r-s)}/* Die Linie läuft an umbrochenen Zeilen vorbei bis zum nächsten Zweig */.tslz.ast:not(:last-child)::after{content:'';position:absolute;left:var(--sp-2);top:0;bottom:calc(var(--sp-1) * -1);border-left:2px solid var(--mute)}
+/* Zugfolgen stehen eng wie im Schachbuch, ohne Kästchen: Hier zählt, wie viele Züge man auf einmal sieht. --zugh ist die Zeilenhöhe. */
+.tsl{--zugh:24px;margin-top:var(--sp-1);font-size:var(--fs-s);line-height:var(--zugh)}
+/* Abzweigung: Linie von der Zeile darüber zum ersten Zug */.tslz.ast{position:relative;padding-left:var(--sp-4)}.tslz.ast::before{content:'';position:absolute;left:var(--sp-1);top:0;width:var(--sp-2);height:calc(var(--zugh) / 2);border:solid var(--mute);border-width:0 0 1px 1px;border-bottom-left-radius:var(--r-xs)}/* Die Linie läuft an umbrochenen Zeilen vorbei bis zum nächsten Zweig */.tslz.ast:not(:last-child)::after{content:'';position:absolute;left:var(--sp-1);top:0;bottom:0;border-left:1px solid var(--mute)}
 [data-zg=brillant]{--zg:var(--zg-brillant)}[data-zg=stark]{--zg:var(--zg-stark)}[data-zg=interessant]{--zg:var(--zg-interessant)}[data-zg=ungenau]{--zg:var(--zg-ungenau)}[data-zg=fehler]{--zg:var(--zg-fehler)}[data-zg=patzer]{--zg:var(--zg-patzer)}[data-zg]{color:var(--zg)}.zg{font-weight:var(--fw-x)}
-.tsl button{flex:0 0 auto;width:auto;min-width:var(--tap);min-height:var(--tap);margin:0;border:1px solid var(--line);background:transparent;color:inherit;border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.75) var(--sp-2);cursor:pointer;font:inherit;font-size:var(--fs-s)}
-.tsl button.op:not([data-zg]){color:var(--mute)}body :is(.tsl button[data-zg]:not(.on),.rnMoves .chip[data-zg]:not([aria-current=true])){color:var(--zg);font-weight:var(--fw-b)}body .tsl button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:var(--fw-b)}.tsl i{font-style:normal;font-size:var(--fs-xs);color:var(--mute);margin-left:var(--sp-1)}
+.tsl button{display:inline-block;width:auto;min-width:var(--zugh);height:var(--zugh);margin:0;border:0;background:none;color:inherit;border-radius:var(--r-xs);padding:0 calc(var(--sp-1) / 2);cursor:pointer;font:inherit;white-space:nowrap}
+body :is(.tsl button[data-zg]:not(.on),.rnMoves .chip[data-zg]:not([aria-current=true])){color:var(--zg);font-weight:var(--fw-b)}body .tsl button.on{background:var(--acc);color:var(--acc-ink);font-weight:var(--fw-b)}.tsl i{font-style:normal;font-weight:var(--fw-r);color:var(--mute)}.tsl .on i{color:inherit}
 .fairhint{margin-top:var(--sp-3);font-size:var(--fs-xs)}
 body:not(.spsel) #so-friends.mtZu{display:none}.mtAlle{display:block;margin:var(--sp-3) 0 var(--sp-2)}
 .mtnew{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3);margin:0 0 var(--sp-3);background:var(--card)}.mtsuche{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-2)}.mtsuche input{flex:1;min-width:0;box-sizing:border-box;height:var(--tap);margin:0;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg);color:var(--ink);font:var(--fs-m) var(--font-ui)}.mtsuche .btn{flex:0 0 44px;width:44px;height:44px;min-height:var(--tap);padding:0;border-radius:50%;display:grid;place-items:center}.mtsuche .ic{width:20px;height:20px}
@@ -871,7 +872,7 @@ body button:focus-visible,body a:focus-visible{outline:2px solid var(--ink);outl
 /* ===== Couture: Flächen statt Linien, eine Akzentfarbe, klare Schriftstufen ===== */
 body .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .gl-h .ic,.hjtoast .ic,.stglist .ic,.cptag .ic,small .ic,td .ic,.ced-h b .ic,.cpach i .ic,.hhstreak .ic{width:1.15em;height:1.15em;vertical-align:-.2em}
-body .btn,body .zbtns button,body .tsl button,body .vnav .zarr,body #znav .zarr,body .oswap,body .gl-prep,body .zplainbtns .btn{border:0;background:var(--surf2);color:var(--ink)}
+body .btn,body .zbtns button,body .vnav .zarr,body #znav .zarr,body .oswap,body .gl-prep,body .zplainbtns .btn{border:0;background:var(--surf2);color:var(--ink)}
 body .btn.pri,body .zbtns button.pri{background:var(--action);color:var(--action-ink);font-weight:var(--fw-b)}
 body .btn.on,body .zbtns button.on{background:color-mix(in srgb,var(--acc) 22%,var(--surf2));color:var(--ink)}
 body .btn:disabled,body .zbtns button:disabled{opacity:.4}
@@ -45883,13 +45884,14 @@ function zlHtml(fen, zeilen, an) {
   const jetzt = zeilen.find(z => z.id === an.id)?.ms[an.i - 1]?.u,
     vorn = z => z.ms.slice(0, an.i).every((m, i) => m.u === zeilen.find(y => y.id === an.id).ms[i].u),
     hier = jetzt && zeilen.find(z => z.ms.length >= an.i && z.ab < an.i && vorn(z)),
+    // Wie im Schachbuch: Die Zahl steht vor Weiß und am Anfang einer Zeile, nicht vor jedem Zug.
     zug = (z, m, i) =>
-      `<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : m.c !== z.me ? ' class="op"' : ''}>${esc(zlZahl(fen, i) + ' ' + de(m.san))}${zgHtml(m.q)}</button>`;
+      `<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : ''}>${m.c === 'w' || i === z.ab ? `<i>${zlZahl(fen, i)}</i> ` : ''}${esc(de(m.san))}${zgHtml(m.q)}</button>`;
   return `<div class="tsl">${zeilen
     .filter(z => z.ab < z.ms.length)
     .map(
       (z, k) =>
-        `<div class="tslz${k ? ' ast' : ''}">${z.ms.map((m, i) => (i < z.ab ? '' : zug(z, m, i))).join('')}</div>`,
+        `<div class="tslz${k ? ' ast' : ''}">${z.ms.map((m, i) => (i < z.ab ? '' : zug(z, m, i))).join(' ')}</div>`,
     )
     .join('')}</div>`;
 }
@@ -45929,7 +45931,7 @@ const zlFehler = x => (x.t === 'mate' ? '??' : !x.loss ? '?' : x.loss >= 15 ? '?
 function tacZeilen() {
   const x = TC.p.own,
     vor = TC.vh[0],
-    zeile = (id, us) => ({ id, me: TC.me, ms: [vor, ...zlZuege(TC.startFen, us)] }),
+    zeile = (id, us) => ({ id, ms: [vor, ...zlZuege(TC.startFen, us)] }),
     // Die ganze Folge, die der Trainer erklärt, auch wenn erst ein Teil davon gespielt ist.
     da = TC.vh.slice(1).map(m => m.u),
     weg = zeile('weg', TC.weg?.line.length > da.length ? TC.weg.line : da),
@@ -45990,9 +45992,9 @@ function zZeilen() {
     fen = GV.fens[ab],
     lead = GV.uci.slice(ab, Z.ast),
     spiel = zlZuege(fen, GV.uci.slice(ab, Z.ast + ZL_WEIT)),
-    zeile = (id, us) => ({ id, me: GV.my, ms: zlZuege(fen, [...lead, ...us]) }),
+    zeile = (id, us) => ({ id, ms: zlZuege(fen, [...lead, ...us]) }),
     weg = zAstWeg(Z.ast),
-    roh = [{ id: 'spiel', me: GV.my, ms: spiel }];
+    roh = [{ id: 'spiel', ms: spiel }];
   spiel.forEach((m, i) => (m.q = zgArt(ab + i)));
   if (weg) {
     const z = zeile('weg', weg.line),
@@ -46004,8 +46006,7 @@ function zZeilen() {
     const folge = weg.steps.find(s => s.art === 'problem');
     if (folge) roh.splice(1, 0, zeile('folge', folge.us));
   }
-  if (Z.eigen)
-    roh.push({ id: 'eigen', me: GV.my, ms: zlZuege(fen, [...GV.uci.slice(ab, Z.eigen.von), ...Z.eigen.us]) });
+  if (Z.eigen) roh.push({ id: 'eigen', ms: zlZuege(fen, [...GV.uci.slice(ab, Z.eigen.von), ...Z.eigen.us]) });
   return zlZeilen(roh);
 }
 // Welcher Zug der Liste gerade auf dem Brett steht.

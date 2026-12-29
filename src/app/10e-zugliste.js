@@ -13,13 +13,14 @@ function zlHtml(fen, zeilen, an) {
   const jetzt = zeilen.find(z => z.id === an.id)?.ms[an.i - 1]?.u,
     vorn = z => z.ms.slice(0, an.i).every((m, i) => m.u === zeilen.find(y => y.id === an.id).ms[i].u),
     hier = jetzt && zeilen.find(z => z.ms.length >= an.i && z.ab < an.i && vorn(z)),
+    // Wie im Schachbuch: Die Zahl steht vor Weiß und am Anfang einer Zeile, nicht vor jedem Zug.
     zug = (z, m, i) =>
-      `<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : m.c !== z.me ? ' class="op"' : ''}>${esc(zlZahl(fen, i) + ' ' + de(m.san))}${zgHtml(m.q)}</button>`;
+      `<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : ''}>${m.c === 'w' || i === z.ab ? `<i>${zlZahl(fen, i)}</i> ` : ''}${esc(de(m.san))}${zgHtml(m.q)}</button>`;
   return `<div class="tsl">${zeilen
     .filter(z => z.ab < z.ms.length)
     .map(
       (z, k) =>
-        `<div class="tslz${k ? ' ast' : ''}">${z.ms.map((m, i) => (i < z.ab ? '' : zug(z, m, i))).join('')}</div>`,
+        `<div class="tslz${k ? ' ast' : ''}">${z.ms.map((m, i) => (i < z.ab ? '' : zug(z, m, i))).join(' ')}</div>`,
     )
     .join('')}</div>`;
 }
@@ -59,7 +60,7 @@ const zlFehler = x => (x.t === 'mate' ? '??' : !x.loss ? '?' : x.loss >= 15 ? '?
 function tacZeilen() {
   const x = TC.p.own,
     vor = TC.vh[0],
-    zeile = (id, us) => ({ id, me: TC.me, ms: [vor, ...zlZuege(TC.startFen, us)] }),
+    zeile = (id, us) => ({ id, ms: [vor, ...zlZuege(TC.startFen, us)] }),
     // Die ganze Folge, die der Trainer erklärt, auch wenn erst ein Teil davon gespielt ist.
     da = TC.vh.slice(1).map(m => m.u),
     weg = zeile('weg', TC.weg?.line.length > da.length ? TC.weg.line : da),
@@ -120,9 +121,9 @@ function zZeilen() {
     fen = GV.fens[ab],
     lead = GV.uci.slice(ab, Z.ast),
     spiel = zlZuege(fen, GV.uci.slice(ab, Z.ast + ZL_WEIT)),
-    zeile = (id, us) => ({ id, me: GV.my, ms: zlZuege(fen, [...lead, ...us]) }),
+    zeile = (id, us) => ({ id, ms: zlZuege(fen, [...lead, ...us]) }),
     weg = zAstWeg(Z.ast),
-    roh = [{ id: 'spiel', me: GV.my, ms: spiel }];
+    roh = [{ id: 'spiel', ms: spiel }];
   spiel.forEach((m, i) => (m.q = zgArt(ab + i)));
   if (weg) {
     const z = zeile('weg', weg.line),
@@ -134,8 +135,7 @@ function zZeilen() {
     const folge = weg.steps.find(s => s.art === 'problem');
     if (folge) roh.splice(1, 0, zeile('folge', folge.us));
   }
-  if (Z.eigen)
-    roh.push({ id: 'eigen', me: GV.my, ms: zlZuege(fen, [...GV.uci.slice(ab, Z.eigen.von), ...Z.eigen.us]) });
+  if (Z.eigen) roh.push({ id: 'eigen', ms: zlZuege(fen, [...GV.uci.slice(ab, Z.eigen.von), ...Z.eigen.us]) });
   return zlZeilen(roh);
 }
 // Welcher Zug der Liste gerade auf dem Brett steht.

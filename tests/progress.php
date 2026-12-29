@@ -136,8 +136,8 @@ namespace {
 	check($now()->wc == json_decode('{"won":{"steinitz":2,"tal":1,"lasker":1},"next":80}'), 'besiegte Weltmeister');
 	// Zughilfe: Die spätere Messung zählt. Im Duell gilt die niedrigere Stufe, ohne Stand die unterste.
 	$at = $now()->last;
-	$hero(['xp' => 40, 'last' => 6003, 'was' => $at, 'rst' => 5000, 'zh' => ['lv' => 2, 'at' => 90]]);
-	$hero(['xp' => 50, 'last' => 6004, 'was' => $at, 'rst' => 5000, 'zh' => ['lv' => 1, 'at' => 80]]);
+	$hero(['xp' => 40, 'last' => 6010, 'was' => $at, 'rst' => 5000, 'zh' => ['lv' => 2, 'at' => 90]]);
+	$hero(['xp' => 50, 'last' => 6011, 'was' => $at, 'rst' => 5000, 'zh' => ['lv' => 1, 'at' => 80]]);
 	check($now()->zh->lv === 2, 'Zughilfe: spätere Messung');
 	$duell = fn (string ...$h): int => \OCA\Schachtrainer\Service\Zughilfe::duell(...$h);
 	check($duell('{"zh":{"lv":3}}', '{"zh":{"lv":1}}') === 1 && $duell('{"zh":{"lv":3}}', '{}') === 0 && $duell('{"zh":{"lv":9}}', '{"zh":{"lv":3}}') === 3 && $duell('{"zh":[]}', 'kaputt') === 0, 'Zughilfe im Duell');

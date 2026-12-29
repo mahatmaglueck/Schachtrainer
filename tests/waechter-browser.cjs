@@ -12,6 +12,8 @@ module.exports=async function waechter(browser){
  // Es bleibt bei einer Warnung: Sie wirft nichts, nennt jede Stelle und erscheint auf GitHub als eine Meldung
  const zeilen=[],sag=z=>zeilen.push(z);W.warnen([],sag,{});assert.deepEqual(zeilen,[],'Ohne Fund kein Wort')
  W.warnen(['erna bleibt stumm: „100 %“','zweite'],sag,{GITHUB_ACTIONS:'true'});assert.equal(zeilen.length,1);assert.match(zeilen[0],/^::warning title=Stimmen-Wächter::.*2 stumme Stellen.*%0Aerna bleibt stumm: „100 %25“%0Azweite$/)
+ // Viele Funde: Die Meldung bleibt unter der Grenze von GitHub und zerschneidet kein Emoji
+ {const viele=Array.from({length:400},(_,i)=>i+' 👵🧑‍🏫 '+'x'.repeat(i%7)),z=[];W.warnen(viele,x=>z.push(x),{GITHUB_ACTIONS:'true'});const t=z[0].replace(/%0A/g,'\n');assert.ok(z[0].length<4000,'Meldung zu lang: '+z[0].length);assert.ok(t.isWellFormed());const n=t.split('\n').length-2;assert.ok(n>50);assert.ok(t.endsWith(`… und ${400-n} weitere, alle in der Zusammenfassung.`),t.slice(-80))}
  const vorher=process.exitCode;W.warnen(['eine'],sag,{});assert.equal(process.exitCode,vorher,'Eine Warnung macht nichts rot');assert.match(zeilen[1],/^WARNUNG .*1 stumme Stelle\./)
  // 2 · In der echten App: erst ein aufgenommener Satz, dann einer ohne Aufnahme, der sich eintippt
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1},pro:1,stgV:1,stg:99,elo:900,eloN:14}})
