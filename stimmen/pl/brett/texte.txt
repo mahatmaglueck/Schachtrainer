@@ -9509,6 +9509,12 @@ gustav: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
 [gustav-k8b9f729c]
 gustav: Od teraz daję podpowiedzi tylko na prośbę.
 
+[gustav-ke9302ce5]
+gustav: Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.
+
+[gustav-k017ee461]
+gustav: To było dużo naraz. Na razie ćwiczymy z jednym ruchem mniej.
+
 [gustav-k0a052e76]
 gustav: Wieża
 
@@ -12260,6 +12266,12 @@ erna: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
 
 [erna-k0e4aa996]
 erna: Od teraz daję podpowiedzi tylko na prośbę.
+
+[erna-k86289d77]
+erna: Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.
+
+[erna-k7ec0454b]
+erna: To było dużo naraz. Na razie ćwiczymy z jednym ruchem mniej.
 
 [erna-k744ded50]
 erna: Wieża
@@ -15013,6 +15025,12 @@ theo: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
 [theo-ka388e1e4]
 theo: Od teraz daję podpowiedzi tylko na prośbę.
 
+[theo-k21a2391d]
+theo: Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.
+
+[theo-k6fb5f7c9]
+theo: To było dużo naraz. Na razie ćwiczymy z jednym ruchem mniej.
+
 [theo-k913f6cae]
 theo: Wieża
 
@@ -17761,6 +17779,12 @@ fridolin: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
 
 [fridolin-ke3b0ce49]
 fridolin: Od teraz daję podpowiedzi tylko na prośbę.
+
+[fridolin-kcd643dd8]
+fridolin: Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.
+
+[fridolin-kab6027fc]
+fridolin: To było dużo naraz. Na razie ćwiczymy z jednym ruchem mniej.
 
 [fridolin-kc2be27c1]
 fridolin: Wieża
@@ -20513,6 +20537,12 @@ irina: Pola są już dobrze znane. Od teraz obejdzie się bez kropek.
 
 [irina-k097747b1]
 irina: Od teraz daję podpowiedzi tylko na prośbę.
+
+[irina-k3c0dc6b0]
+irina: Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.
+
+[irina-k3d011ea4]
+irina: To było dużo naraz. Na razie ćwiczymy z jednym ruchem mniej.
 
 [irina-ke99cc719]
 irina: Wieża

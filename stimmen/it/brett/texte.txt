@@ -9509,6 +9509,12 @@ gustav: Le case sono ormai familiari. Da ora tolgo i punti.
 [gustav-k6a823709]
 gustav: Da ora do indizi solo su richiesta.
 
+[gustav-k1f635b2a]
+gustav: Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.
+
+[gustav-ke6185c0b]
+gustav: Era tanto tutto insieme. Per ora ci alleniamo con una mossa in meno.
+
 [gustav-k74796f79]
 gustav: Torre
 
@@ -12260,6 +12266,12 @@ erna: Le case sono ormai familiari. Da ora tolgo i punti.
 
 [erna-k9242445f]
 erna: Da ora do indizi solo su richiesta.
+
+[erna-k9985acd4]
+erna: Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.
+
+[erna-k4b1be699]
+erna: Era tanto tutto insieme. Per ora ci alleniamo con una mossa in meno.
 
 [erna-k38ca895f]
 erna: Torre
@@ -15013,6 +15025,12 @@ theo: Le case sono ormai familiari. Da ora tolgo i punti.
 [theo-k61db15f1]
 theo: Da ora do indizi solo su richiesta.
 
+[theo-k97ab37e2]
+theo: Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.
+
+[theo-k5ed95173]
+theo: Era tanto tutto insieme. Per ora ci alleniamo con una mossa in meno.
+
 [theo-k11b1c691]
 theo: Torre
 
@@ -17761,6 +17779,12 @@ fridolin: Le case sono ormai familiari. Da ora tolgo i punti.
 
 [fridolin-k8d4f62b4]
 fridolin: Da ora do indizi solo su richiesta.
+
+[fridolin-kfa96ad2d]
+fridolin: Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.
+
+[fridolin-kdd3b10d8]
+fridolin: Era tanto tutto insieme. Per ora ci alleniamo con una mossa in meno.
 
 [fridolin-k9aae8bf4]
 fridolin: Torre
@@ -20513,6 +20537,12 @@ irina: Le case sono ormai familiari. Da ora tolgo i punti.
 
 [irina-k2736385c]
 irina: Da ora do indizi solo su richiesta.
+
+[irina-ka3025d65]
+irina: Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.
+
+[irina-k39b39440]
+irina: Era tanto tutto insieme. Per ora ci alleniamo con una mossa in meno.
 
 [irina-kf3ddf6cc]
 irina: Torre

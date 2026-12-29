@@ -60,6 +60,7 @@ async function page(browser,out,width,theme,lang){
   // Zughilfe: drei Möglichkeiten in der Sprache des Nutzers, sofort gespeichert
   const zug=p.locator('#stp-zughilfe');assert.deepEqual(await zug.locator('option').allTextContents(),[await T('zh.auto'),await T('zh.an'),await T('zh.aus')],at);assert.equal(await p.locator('label[for=stp-zughilfe]').innerText(),await T('zh.set'))
   await zug.selectOption('aus');assert.deepEqual(await puts(),[{zughilfe:'aus'}]);await zug.selectOption('auto');assert.deepEqual(await puts(),[{zughilfe:'auto'}])
+  const tiefe=p.locator('#stp-zugtiefe');assert.deepEqual(await tiefe.locator('option').allTextContents(),[await T('zt.an'),await T('zt.zu')],at);await tiefe.selectOption('zu');assert.deepEqual(await puts(),[{zugtiefe:'zu'}]);await tiefe.selectOption('an');assert.deepEqual(await puts(),[{zugtiefe:'an'}])
   // Antippen des Bilds speichert sofort. Ohne eigene Wahl folgen die Stimmen den Tönen, danach nicht mehr.
   await p.locator('.stp-look').nth(2).locator('.mb').click();assert.deepEqual(await puts(),[{pieces:'bauernhain'}]);assert.equal(await p.locator('[name=stp-look]:checked').inputValue(),'bauernhain')
   const sound=p.locator('#stp-sound'),voices=p.locator('#stp-voices');assert.deepEqual([await sound.isChecked(),await voices.isChecked()],[true,true])

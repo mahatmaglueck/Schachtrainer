@@ -9509,6 +9509,12 @@ gustav: Les cases sont déjà familières. Désormais, je laisse les points de c
 [gustav-k00330d2d]
 gustav: Désormais, je ne donne des indices que sur demande.
 
+[gustav-k29d6b5d0]
+gustav: Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.
+
+[gustav-k2a8b5ced]
+gustav: C’était beaucoup d’un coup. Pour l’instant, on s’entraîne avec un coup de moins.
+
 [gustav-kcbeffb05]
 gustav: Tour
 
@@ -12260,6 +12266,12 @@ erna: Les cases sont déjà familières. Désormais, je laisse les points de cô
 
 [erna-k468d0fe3]
 erna: Désormais, je ne donne des indices que sur demande.
+
+[erna-k9b90b58e]
+erna: Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.
+
+[erna-k7a8c8f2f]
+erna: C’était beaucoup d’un coup. Pour l’instant, on s’entraîne avec un coup de moins.
 
 [erna-k91f5a013]
 erna: Tour
@@ -15013,6 +15025,12 @@ theo: Les cases sont déjà familières. Désormais, je laisse les points de cô
 [theo-k5bdf6f45]
 theo: Désormais, je ne donne des indices que sur demande.
 
+[theo-kfa847cb8]
+theo: Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.
+
+[theo-ke91844e5]
+theo: C’était beaucoup d’un coup. Pour l’instant, on s’entraîne avec un coup de moins.
+
 [theo-kfecf168d]
 theo: Tour
 
@@ -17761,6 +17779,12 @@ fridolin: Les cases sont déjà familières. Désormais, je laisse les points de
 
 [fridolin-k5599d796]
 fridolin: Désormais, je ne donne des indices que sur demande.
+
+[fridolin-k6928a273]
+fridolin: Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.
+
+[fridolin-k20174432]
+fridolin: C’était beaucoup d’un coup. Pour l’instant, on s’entraîne avec un coup de moins.
 
 [fridolin-kd78dd4e2]
 fridolin: Tour
@@ -20513,6 +20537,12 @@ irina: Les cases sont déjà familières. Désormais, je laisse les points de c�
 
 [irina-k2baef54e]
 irina: Désormais, je ne donne des indices que sur demande.
+
+[irina-k9e000b3b]
+irina: Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.
+
+[irina-k2ff9ec4a]
+irina: C’était beaucoup d’un coup. Pour l’instant, on s’entraîne avec un coup de moins.
 
 [irina-k4344e5ea]
 irina: Tour

@@ -9509,6 +9509,12 @@ gustav: 这些格子已经很熟了。从现在起我不再显示圆点。
 [gustav-kda153a7d]
 gustav: 从现在起，只有问我时我才给提示。
 
+[gustav-k666ab2cf]
+gustav: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[gustav-k579b9abf]
+gustav: 一下子太多了。我们先练少一步的题。
+
 [gustav-k015cf5e2]
 gustav: 车
 
@@ -12252,6 +12258,12 @@ erna: 这些格子已经很熟了。从现在起我不再显示圆点。
 
 [erna-kc5d8963f]
 erna: 从现在起，只有问我时我才给提示。
+
+[erna-k194f9985]
+erna: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[erna-ka9bc5591]
+erna: 一下子太多了。我们先练少一步的题。
 
 [erna-k17cc1498]
 erna: 车
@@ -14997,6 +15009,12 @@ theo: 这些格子已经很熟了。从现在起我不再显示圆点。
 [theo-k98f14e85]
 theo: 从现在起，只有问我时我才给提示。
 
+[theo-k295494f7]
+theo: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[theo-k60abf097]
+theo: 一下子太多了。我们先练少一步的题。
+
 [theo-k3b161a4a]
 theo: 车
 
@@ -17741,6 +17759,12 @@ fridolin: 这些格子已经很熟了。从现在起我不再显示圆点。
 [fridolin-kbd8b630a]
 fridolin: 从现在起，只有问我时我才给提示。
 
+[fridolin-k45bb34fc]
+fridolin: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[fridolin-k99dcd866]
+fridolin: 一下子太多了。我们先练少一步的题。
+
 [fridolin-kd830d46b]
 fridolin: 车
 
@@ -20484,6 +20508,12 @@ irina: 这些格子已经很熟了。从现在起我不再显示圆点。
 
 [irina-k10e64632]
 irina: 从现在起，只有问我时我才给提示。
+
+[irina-k55ddab24]
+irina: 你独立解出了三个局面。从现在起，要多走一步才能得利。
+
+[irina-k7b5c89fe]
+irina: 一下子太多了。我们先练少一步的题。
 
 [irina-k361dbd33]
 irina: 车

@@ -103,6 +103,7 @@ function lpGains() {
           esc(T(skill.label)) +
           '</b> · ' +
           esc(T(lpStatus(x))) +
+          (x.stufe ? ' · ' + esc(ztZuege(lpStufe(s, +id))) : '') +
           (history.length
             ? ' · ' + esc(T('audit.result.ok') + ' ' + history.filter(Boolean).length + '/' + history.length)
             : '') +

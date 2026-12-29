@@ -93,10 +93,11 @@ function lessonTitle(p) {
   const c = p.lp;
   if (c.privateCard && c.title) return c.title;
   if (c.capture) return T('class.capture');
-  if (c.free) return T('class.example') + ' · ' + T(LP_SKILLS[c.id - 1].label);
+  // Themen mit Leiter nennen die Zugzahl, das Wort „Beispiel“ weicht dafür (59b-zugtiefe.js).
+  if (c.free) return (lpTiefe(c.id, c.key) && ztZeigen() ? '' : T('class.example') + ' · ') + lpTitel(c);
   if (c.probe) return T('lp.probe') + ' · ' + c.number;
   if (c.rule != null && !c.pace) return T('lp.rule' + c.rule);
-  return (c.pace ? T('lp.rush') + ' · ' : '') + T(LP_SKILLS[c.id - 1].label);
+  return (c.pace ? T('lp.rush') + ' · ' : '') + lpTitel(c);
 }
 // Dieselbe Auswahl für Vorschau und Start: zuerst eine noch unbekannte Stellung.
 function lessonPick(id) {

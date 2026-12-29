@@ -9509,6 +9509,12 @@ gustav: Las casillas ya son conocidas. A partir de ahora quito los puntos.
 [gustav-kf7f38b0b]
 gustav: A partir de ahora solo doy pistas si se piden.
 
+[gustav-k3c6e4b1b]
+gustav: Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.
+
+[gustav-kb161ba7f]
+gustav: Era mucho de una vez. Por ahora practicamos con una jugada menos.
+
 [gustav-k74796f79]
 gustav: Torre
 
@@ -12260,6 +12266,12 @@ erna: Las casillas ya son conocidas. A partir de ahora quito los puntos.
 
 [erna-kda7808c9]
 erna: A partir de ahora solo doy pistas si se piden.
+
+[erna-k857a9539]
+erna: Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.
+
+[erna-kb6bc25b1]
+erna: Era mucho de una vez. Por ahora practicamos con una jugada menos.
 
 [erna-k38ca895f]
 erna: Torre
@@ -15013,6 +15025,12 @@ theo: Las casillas ya son conocidas. A partir de ahora quito los puntos.
 [theo-kcf2d0853]
 theo: A partir de ahora solo doy pistas si se piden.
 
+[theo-k3db5e3d3]
+theo: Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.
+
+[theo-k1e16a927]
+theo: Era mucho de una vez. Por ahora practicamos con una jugada menos.
+
 [theo-k11b1c691]
 theo: Torre
 
@@ -17761,6 +17779,12 @@ fridolin: Las casillas ya son conocidas. A partir de ahora quito los puntos.
 
 [fridolin-k1fcf57c8]
 fridolin: A partir de ahora solo doy pistas si se piden.
+
+[fridolin-ke3a8017a]
+fridolin: Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.
+
+[fridolin-k2b1cb196]
+fridolin: Era mucho de una vez. Por ahora practicamos con una jugada menos.
 
 [fridolin-k9aae8bf4]
 fridolin: Torre
@@ -20513,6 +20537,12 @@ irina: Las casillas ya son conocidas. A partir de ahora quito los puntos.
 
 [irina-k9e255df0]
 irina: A partir de ahora solo doy pistas si se piden.
+
+[irina-ke653db12]
+irina: Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.
+
+[irina-k2be4a05e]
+irina: Era mucho de una vez. Por ahora practicamos con una jugada menos.
 
 [irina-kf3ddf6cc]
 irina: Torre

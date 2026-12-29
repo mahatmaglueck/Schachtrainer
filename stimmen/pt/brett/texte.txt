@@ -9509,6 +9509,12 @@ gustav: As casas já são familiares. A partir de agora deixo os pontos de fora.
 [gustav-kd2c94fe2]
 gustav: A partir de agora só dou dicas quando pedidas.
 
+[gustav-k1c043a0c]
+gustav: Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.
+
+[gustav-kede599a7]
+gustav: Era muita coisa de uma vez. Por enquanto praticamos com um lance a menos.
+
 [gustav-k74796f79]
 gustav: Torre
 
@@ -12260,6 +12266,12 @@ erna: As casas já são familiares. A partir de agora deixo os pontos de fora.
 
 [erna-kb5925de8]
 erna: A partir de agora só dou dicas quando pedidas.
+
+[erna-k7482f692]
+erna: Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.
+
+[erna-k1f9e0ff1]
+erna: Era muita coisa de uma vez. Por enquanto praticamos com um lance a menos.
 
 [erna-k38ca895f]
 erna: Torre
@@ -15013,6 +15025,12 @@ theo: As casas já são familiares. A partir de agora deixo os pontos de fora.
 [theo-k5e83bcaa]
 theo: A partir de agora só dou dicas quando pedidas.
 
+[theo-k9c8bf004]
+theo: Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.
+
+[theo-kdaee92df]
+theo: Era muita coisa de uma vez. Por enquanto praticamos com um lance a menos.
+
 [theo-k11b1c691]
 theo: Torre
 
@@ -17761,6 +17779,12 @@ fridolin: As casas já são familiares. A partir de agora deixo os pontos de for
 
 [fridolin-kbadfca3b]
 fridolin: A partir de agora só dou dicas quando pedidas.
+
+[fridolin-k608bb45b]
+fridolin: Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.
+
+[fridolin-k5cf40c46]
+fridolin: Era muita coisa de uma vez. Por enquanto praticamos com um lance a menos.
 
 [fridolin-k9aae8bf4]
 fridolin: Torre
@@ -20513,6 +20537,12 @@ irina: As casas já são familiares. A partir de agora deixo os pontos de fora.
 
 [irina-kbe6674c3]
 irina: A partir de agora só dou dicas quando pedidas.
+
+[irina-k80e34533]
+irina: Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.
+
+[irina-k7d9d2f3e]
+irina: Era muita coisa de uma vez. Por enquanto praticamos com um lance a menos.
 
 [irina-kf3ddf6cc]
 irina: Torre

@@ -9509,6 +9509,12 @@ gustav: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
 [gustav-k53252550]
 gustav: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
 
+[gustav-kba0a0809]
+gustav: Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.
+
+[gustav-k912a6fb5]
+gustav: Dat was nog veel tegelijk. We oefenen eerst met één zet minder.
+
 [gustav-k7ba8d8b3]
 gustav: Toren
 
@@ -12260,6 +12266,12 @@ erna: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
 
 [erna-kd197db52]
 erna: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
+
+[erna-k8f113a83]
+erna: Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.
+
+[erna-k0ea72faf]
+erna: Dat was nog veel tegelijk. We oefenen eerst met één zet minder.
 
 [erna-k6404b8a1]
 erna: Toren
@@ -15013,6 +15025,12 @@ theo: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
 [theo-k495f4298]
 theo: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
 
+[theo-ke0bf86f1]
+theo: Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.
+
+[theo-k022c98dd]
+theo: Dat was nog veel tegelijk. We oefenen eerst met één zet minder.
+
 [theo-k2891971b]
 theo: Toren
 
@@ -17765,6 +17783,12 @@ fridolin: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
 [fridolin-kf42cafcf]
 fridolin: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
 
+[fridolin-k004ee19a]
+fridolin: Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.
+
+[fridolin-ka2e69e44]
+fridolin: Dat was nog veel tegelijk. We oefenen eerst met één zet minder.
+
 [fridolin-k93d961f6]
 fridolin: Toren
 
@@ -20516,6 +20540,12 @@ irina: De velden zijn al vertrouwd. Vanaf nu laat ik de stippen weg.
 
 [irina-k4adc8637]
 irina: Vanaf nu geef ik alleen hints als erom gevraagd wordt.
+
+[irina-k5ccd4b62]
+irina: Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.
+
+[irina-k998e1e2c]
+irina: Dat was nog veel tegelijk. We oefenen eerst met één zet minder.
 
 [irina-kfcb9341e]
 irina: Toren

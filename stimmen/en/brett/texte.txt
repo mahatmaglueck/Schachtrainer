@@ -9509,6 +9509,12 @@ gustav: The squares are familiar by now. I will leave the dots out from here on.
 [gustav-kf05a1d6a]
 gustav: From now on I give hints only when asked.
 
+[gustav-k56e5bbef]
+gustav: Three positions solved on your own. From now on it takes one more move to win something.
+
+[gustav-kad087f9a]
+gustav: That was a lot at once. For now let’s practise with one move less.
+
 [gustav-kc8d1e5b2]
 gustav: Rook
 
@@ -12257,6 +12263,12 @@ erna: The squares are familiar by now. I will leave the dots out from here on.
 
 [erna-k487a6128]
 erna: From now on I give hints only when asked.
+
+[erna-k18379cf9]
+erna: Three positions solved on your own. From now on it takes one more move to win something.
+
+[erna-k6802d9e0]
+erna: That was a lot at once. For now let’s practise with one move less.
 
 [erna-k31d51a78]
 erna: Rook
@@ -15007,6 +15019,12 @@ theo: The squares are familiar by now. I will leave the dots out from here on.
 [theo-ka7457dc2]
 theo: From now on I give hints only when asked.
 
+[theo-k711525a7]
+theo: Three positions solved on your own. From now on it takes one more move to win something.
+
+[theo-ke85d19b2]
+theo: That was a lot at once. For now let’s practise with one move less.
+
 [theo-k24d52cfa]
 theo: Rook
 
@@ -17752,6 +17770,12 @@ fridolin: The squares are familiar by now. I will leave the dots out from here o
 
 [fridolin-kb43a5dd7]
 fridolin: From now on I give hints only when asked.
+
+[fridolin-k99c0c4a4]
+fridolin: Three positions solved on your own. From now on it takes one more move to win something.
+
+[fridolin-kd4ac5481]
+fridolin: That was a lot at once. For now let’s practise with one move less.
 
 [fridolin-kb15f1c05]
 fridolin: Rook
@@ -20501,6 +20525,12 @@ irina: The squares are familiar by now. I will leave the dots out from here on.
 
 [irina-k8542eaef]
 irina: From now on I give hints only when asked.
+
+[irina-k5ab2bdbc]
+irina: Three positions solved on your own. From now on it takes one more move to win something.
+
+[irina-kf2f5b939]
+irina: That was a lot at once. For now let’s practise with one move less.
 
 [irina-k9019322d]
 irina: Rook

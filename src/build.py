@@ -140,6 +140,10 @@ with open(os.path.join(ROOT, "data", "learning-deck.json"), encoding="utf-8") as
 # „Heute“ plant mit Kennung, Stärke und Art der Karten. Stellung, Züge und Antworten kommen mit dem zweiten Teil.
 learning += ("const LP_DECK=" + json.dumps({k: [[r[0], "", "", r[3]] + ([1] if len(r) > 4 and r[4] else []) for r in v] for k, v in deck.items()},
                                          separators=(",", ":")) + ";\n")
+# Zugtiefe je Karte und Stufen je Thema (tools/zugtiefe.cjs). Danach plant schon „Heute“.
+with open(os.path.join(ROOT, "data", "zugtiefe.json"), encoding="utf-8") as f:
+    ZT = json.load(f)
+learning += "const LP_LEITER=" + json.dumps(ZT["leiter"], separators=(",", ":")) + ",LP_TIEFEN=" + json.dumps(ZT["tiefe"], separators=(",", ":")) + ";\n"
 KARTEN = json.dumps({k: [{str(i): x for i, x in enumerate(r) if i in (1, 2, 4, 5)} for r in v] for k, v in deck.items()}, separators=(",", ":"))
 # Weitere Stellungen je Grundsatz, gesucht und nachgerechnet mit tools/grundsaetze.cjs
 with open(os.path.join(ROOT, "data", "grundsaetze.json"), encoding="utf-8") as f:

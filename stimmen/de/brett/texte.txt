@@ -9400,6 +9400,12 @@ gustav: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
 [gustav-k18be2790]
 gustav: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
 
+[gustav-k1f10da4f]
+gustav: Drei Stellungen allein gelöst. Ab jetzt brauchst du bis zum Gewinn einen Zug mehr.
+
+[gustav-k7a3e2a00]
+gustav: Das war noch viel auf einmal. Wir üben erst einmal mit einem Zug weniger weiter.
+
 [gustav-k8d930ef0]
 gustav: Turm ziehen
 
@@ -12172,6 +12178,12 @@ erna: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
 
 [erna-kabd347aa]
 erna: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
+
+[erna-k53e7ca6d]
+erna: Drei Stellungen allein gelöst. Ab jetzt brauchst du bis zum Gewinn einen Zug mehr.
+
+[erna-kc9595092]
+erna: Das war noch viel auf einmal. Wir üben erst einmal mit einem Zug weniger weiter.
 
 [erna-kc076a51e]
 erna: Turm ziehen
@@ -14946,6 +14958,12 @@ theo: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
 [theo-ka8db87f8]
 theo: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
 
+[theo-kab9dab67]
+theo: Drei Stellungen allein gelöst. Ab jetzt brauchst du bis zum Gewinn einen Zug mehr.
+
+[theo-k28ea99f8]
+theo: Das war noch viel auf einmal. Wir üben erst einmal mit einem Zug weniger weiter.
+
 [theo-k07b11788]
 theo: Turm ziehen
 
@@ -17712,6 +17730,12 @@ fridolin: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
 
 [fridolin-k9a95fa3b]
 fridolin: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
+
+[fridolin-k1fef2922]
+fridolin: Drei Stellungen allein gelöst. Ab jetzt brauchen Sie bis zum Gewinn einen Zug mehr.
+
+[fridolin-kc5de4db1]
+fridolin: Das war noch viel auf einmal. Wir üben erst einmal mit einem Zug weniger weiter.
 
 [fridolin-k203baff9]
 fridolin: Turm ziehen
@@ -20485,6 +20509,12 @@ irina: Die Felder sind schon vertraut. Ich lasse die Punkte ab jetzt weg.
 
 [irina-k1937ef83]
 irina: Ab jetzt gebe ich Hinweise nur noch auf Nachfrage.
+
+[irina-ka10e435e]
+irina: Drei Stellungen allein gelöst. Ab jetzt brauchst du bis zum Gewinn einen Zug mehr.
+
+[irina-k23c96489]
+irina: Das war noch viel auf einmal. Wir üben erst einmal mit einem Zug weniger weiter.
 
 [irina-kb1330b91]
 irina: Turm ziehen

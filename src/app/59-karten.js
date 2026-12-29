@@ -205,12 +205,16 @@ function lpPlan(s, today, needs) {
     for (const [i, [key, , , level]] of LP_DECK[id].entries()) {
       if (blocked.has(key) && !s.cards[key]) continue;
       const old = s.cards[key],
+        // Themen mit Leiter (59b-zugtiefe.js): Karten der eigenen Stufe zuerst. Eine erarbeitete Stufe darf etwas schwerer sein.
+        stufe = lpStufe(s, id),
+        weit = stufe ? Math.abs(+LP_TIEFEN[id][i] - stufe) : 0,
+        mehr = skill?.stufe && !weit ? 100 : 0,
         card = {
           id,
           i,
           key,
-          diff: Math.abs(rating - level),
-          over: level - Math.max(LP_EASY, rating + LP_AIM),
+          diff: Math.abs(rating - level) + 150 * weit,
+          over: level - Math.max(LP_EASY, rating + LP_AIM) - mehr,
           next: old?.next,
         };
       if (old?.day === today || (old && old.id !== id)) continue;
@@ -227,7 +231,7 @@ function lpPlan(s, today, needs) {
         assigned.push({ ...card, source: item.source });
         priority.delete(item.source);
       } else if (card.over > LP_FAR) {
-        if (card.over <= LP_MAX(start) && rate >= 0.4 && !lpReady(skill) && !lpKnown(s, id)) reach.push(card);
+        if (card.over + mehr <= LP_MAX(start) && rate >= 0.4 && !lpReady(skill) && !lpKnown(s, id)) reach.push(card);
       } else if (
         lpRefresh(skill) ||
         needs.some(x => x.id === id) ||
@@ -238,6 +242,14 @@ function lpPlan(s, today, needs) {
     }
   }
   lpDueTrim(s, due);
+  // Eine fällige Karte bekommt nach Möglichkeit eine andere Stellung derselben Stufe.
+  const vergeben = new Set(blocked);
+  for (const c of due) {
+    const j = lpAndere(s, c.id, c.key, vergeben);
+    if (j < 0) continue;
+    Object.assign(c, { statt: c.key, i: j, key: LP_DECK[c.id][j][0] });
+    vergeben.add(c.key);
+  }
   if (s.returning && due.length) due.sort((a, b) => a.diff - b.diff);
   const shown = c => (s.skills[c.id]?.placed ? 1 : 0);
   // Zuerst Passendes. Danach lieber etwas zu Schweres als Grundzüge, die die Probe schon gezeigt hat.
@@ -260,7 +272,14 @@ function lpPlan(s, today, needs) {
     const c = group.find(x => eligible(x) && x.id !== selected.at(-1)?.id) || group.find(eligible);
     if (c && !c.next) counts[c.id] = (counts[c.id] || 0) + 1;
     if (c) {
-      selected.push({ id: c.id, i: c.i, key: c.key, source: c.source, once: group });
+      selected.push({
+        id: c.id,
+        i: c.i,
+        key: c.key,
+        source: c.source,
+        once: group,
+        ...(c.statt && { statt: c.statt }),
+      });
       done.add(c.key);
     }
   };
@@ -359,10 +378,11 @@ function lpLaunch(t) {
     rating,
     lp: { ...c, directed, kind, answers, scaffold, cause, pace, number: t.solved + 1, total: t.target },
     review: 1,
-    themes_de: [T(LP_SKILLS[c.id - 1].label)],
+    themes_de: [lpTitel(c)],
   });
 }
 function lpRecord(p, grade, outcome) {
+  TC.ztSatz = '';
   if (p.lp.travel || p.lp.rule != null) return outcome;
   if (p.lp.strategy) {
     const s = lpLoad(),
@@ -479,8 +499,17 @@ function lpRecord(p, grade, outcome) {
         rec.rating = lpRating(rec.rating || { r: lpStart(s) }, p.rating, [0, 0, 0.5, 1][grade]);
     }
   }
-  const schedule = old?.day === day ? old : lpSchedule(old, grade, day);
-  s.cards[p.id] = { ...schedule, id, first: old?.first || old?.day || day, ...(shown ? { shown: day } : {}) };
+  if (!p.lp.probe) TC.ztSatz = lpStufeNeu(s, id, p.id, outcome);
+  // Kam die Karte für eine fällige (statt), übernimmt sie deren Termin. Die alte ruht ein Jahr.
+  const vorher = old || s.cards[p.lp.statt],
+    schedule = old?.day === day ? old : lpSchedule(vorher, grade, day);
+  s.cards[p.id] = {
+    ...schedule,
+    id,
+    first: vorher?.first || vorher?.day || day,
+    ...(shown ? { shown: day } : {}),
+  };
+  if (!old && vorher) vorher.next = studyAddDay(day, 365);
   if (!shown && !p.lp.probe && (!p.lp.free || old?.day !== day || replay)) {
     if (s.summary?.day !== day) s.summary = { day, n: 0, ok: 0 };
     s.summary.n++;
@@ -558,7 +587,10 @@ function lpFree(id, fit) {
     s.cards[r[0]]?.day === day ? 3 : s.familiar?.[r[0]] ? 2 : s.cards[r[0]]?.next <= day ? 0 : s.cards[r[0]] ? 2 : 1;
   const elo = fit && ((typeof strategyElo === 'function' ? strategyElo() : null) ?? s.probe?.level),
     far = r => (elo ? Math.abs(r[3] - elo) : r[3]);
-  rows.sort((a, b) => priority(a) - priority(b) || far(a) - far(b));
+  // In Themen mit Leiter zählt zuerst die eigene Stufe, danach was neu oder fällig ist.
+  const stufe = lpStufe(s, id),
+    weit = r => (stufe ? Math.abs(lpTiefe(id, r[0]) - stufe) : 0);
+  rows.sort((a, b) => weit(a) - weit(b) || priority(a) - priority(b) || far(a) - far(b));
   const cards = rows.slice(0, tdMethod().id === 'erna' ? 1 : 3).map(r => ({ id, key: r[0], free: true }));
   if (!cards.length) {
     const task = tdPlan().tasks.find(t => t.action === 'lp' && !t.done);

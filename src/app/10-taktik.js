@@ -910,6 +910,8 @@ async function tacDone(ok, from) {
       const rule = lpIntroduction(c.id) || (tacMotif(TC.p) ? '' : lpMeaning(c.id));
       if (rule) TC.msg += '<br>' + esc(rule);
     }
+    // Eine Stufe höher oder zurück (59b-zugtiefe.js): Das steht vorn, damit man es ohne Aufklappen liest.
+    if (TC.ztSatz) TC.msg = esc(TC.ztSatz) + '<br>' + TC.msg;
     if (TC.p.lp.kind === 'plan' || TC.p.lp.kind === 'develop') {
       const t = TC.sol[1].slice(2, 4);
       const [a, b] = ['c3', 'f6'].includes(t) ? ['e4', 'd5'] : ['d4', 'e5'];
