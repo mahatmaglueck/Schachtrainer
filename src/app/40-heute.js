@@ -857,7 +857,8 @@ function tdProbeHeute() {
   return lpFirst() || !!(probe?.active && !probe.finished);
 }
 // Das kleine Gesicht im Knopf. Ohne data-cp, sonst öffnete ein Tipp das Profil des Trainers.
-const coKlein = id => `<i class="coKl" aria-hidden="true"${hjAv(id).replace(/ data-cp="[^"]*"/, '')}></i>`;
+const coKlein = id =>
+  `<i class="coKl" aria-hidden="true" data-ui="background-image" style="--ui-background-image:url('${hjPic('p-' + id)}');--ui-klein:url('${hjKlein('p-' + id)}')"></i>`;
 // Gesicht, Name und Pfeil: Hier wechselt man den Trainer, im Profil mit coKnopf(). Er steht an jedem Tag im Kopfbild.
 const tdCoachHTML = c =>
   `<button type="button" id="tdcoachname" aria-label="${esc(T('co.change') + ': ' + c.n)}">${coKlein(c.id)}<span>${esc(c.n)}</span> ${tdIc('go')}</button>`;

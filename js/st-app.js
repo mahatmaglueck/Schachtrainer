@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '7e46d9d37c') return;
+if (bau === 'ad0f9f494f') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -20729,7 +20729,8 @@ if (P?.d === hjToday() && Array.isArray(P.tasks)) return P.tasks.some(t => tdPro
 const { probe } = lpLoad();
 return lpFirst() || !!(probe?.active && !probe.finished);
 }
-const coKlein = id => `<i class="coKl" aria-hidden="true"${hjAv(id).replace(/ data-cp="[^"]*"/, '')}></i>`;
+const coKlein = id =>
+`<i class="coKl" aria-hidden="true" data-ui="background-image" style="--ui-background-image:url('${hjPic('p-' + id)}');--ui-klein:url('${hjKlein('p-' + id)}')"></i>`;
 const tdCoachHTML = c =>
 `<button type="button" id="tdcoachname" aria-label="${esc(T('co.change') + ': ' + c.n)}">${coKlein(c.id)}<span>${esc(c.n)}</span> ${tdIc('go')}</button>`;
 function tdKopfHTML(tasks, first) {
