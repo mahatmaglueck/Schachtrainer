@@ -9,6 +9,7 @@ use OCA\Schachtrainer\Service\Cups;
 use OCA\Schachtrainer\Service\Groups;
 use OCA\Schachtrainer\Service\GroupWeak;
 use OCA\Schachtrainer\Service\Live;
+use OCA\Schachtrainer\Service\Pairs;
 use OCA\Schachtrainer\Service\Talks;
 use OCA\Schachtrainer\Service\Tasks;
 use OCP\AppFramework\Controller;
@@ -21,7 +22,7 @@ use OCP\IUserSession;
 
 /** Dozenten-Bereich. Wer keine Gruppe verwaltet, bekommt unter /api/groups nichts, auch wenn er die Adresse kennt. */
 class GroupController extends Controller {
-	public function __construct(IRequest $request, private IUserSession $session, private Groups $groups, private Tasks $tasks, private GroupWeak $weak, private Talks $talks, private Live $live, private Cups $cups) {
+	public function __construct(IRequest $request, private IUserSession $session, private Groups $groups, private Tasks $tasks, private GroupWeak $weak, private Talks $talks, private Live $live, private Cups $cups, private Pairs $pairs) {
 		parent::__construct(Application::APP_ID, $request);
 	}
 
@@ -108,12 +109,12 @@ class GroupController extends Controller {
 		return $this->talks->hide($this->uid(), $id) ? new JSONResponse(['ok' => true]) : new JSONResponse(['detail' => 'Partie nicht gefunden'], 404);
 	}
 
-	/** Die eigenen offenen Aufgaben, ungelesenen Anmerkungen, Turniere und was gerade gemeinsam gelöst wird, für „Heute“, und wer einen im Dozenten-Bereich sieht, für „Was sieht mein Dozent?“. */
+	/** Die eigenen offenen Aufgaben, ungelesenen Anmerkungen, Turniere, Übungen zu zweit und was gerade gemeinsam gelöst wird, für „Heute“, und wer einen im Dozenten-Bereich sieht, für „Was sieht mein Dozent?“. */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/tasks')]
 	public function mine(): JSONResponse {
 		return new JSONResponse(['tasks' => $this->tasks->mine($this->uid(), time()), 'teachers' => $this->groups->over($this->uid()), 'live' => $this->live->mine($this->uid(), time()),
-			'talks' => array_values(array_filter($this->talks->mine($this->uid()), fn (array $t) => $t['new'])), 'cups' => $this->cups->mine($this->uid(), time())]);
+			'talks' => array_values(array_filter($this->talks->mine($this->uid()), fn (array $t) => $t['new'])), 'cups' => $this->cups->mine($this->uid(), time()), 'pairs' => $this->pairs->mine($this->uid())]);
 	}
 
 	#[NoAdminRequired]

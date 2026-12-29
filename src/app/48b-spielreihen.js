@@ -101,7 +101,7 @@ function spOpen() {
       .sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0)),
     bot = spResumeCard();
   return [
-    ...(MEHR.da ? [...cpKacheln(), ...zzKarte()] : []),
+    ...(MEHR.da ? [...cpKacheln(), ...zfKacheln(), ...zzKarte()] : []),
     ...L.filter(wartet).map(karte),
     ...(bot ? [bot] : []),
     ...L.filter(d => !wartet(d)).map(karte),

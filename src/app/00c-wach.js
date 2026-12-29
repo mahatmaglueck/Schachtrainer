@@ -54,7 +54,7 @@ function wachDenken() {
     if (mode === 'play') return !!game && !PG.over && !game.game_over();
     if (mode === 'match') return MT.d?.status === 'active' && !!MT.d.myTurn;
     if (mode === 'lichess') return lgLive();
-    if (mode === 'duo') return zzLive();
+    if (mode === 'duo') return ZZ.fern ? zzDarf() : zzLive();
   }
   if (view === 'game') return !!GV.loaded && !Z.summary;
   if (mode === 'tactic') return TC.done ? !!TC.weg?.on || !!TC.probe : !['off', 'idle', 'err'].includes(TC.state);

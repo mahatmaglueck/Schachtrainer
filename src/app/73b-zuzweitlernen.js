@@ -54,6 +54,7 @@ function zlStart(n, ich, w) {
   });
 }
 const zlNochmal = (st, tausch) => {
+  if (ZZ.fern) return zfWeiter(st, tausch);
   const { k, z } = ZZ.lern;
   zlStart(ZZ.n, tausch ? zzAnders(ZZ.ich) : ZZ.ich, { k, z, st });
 };
@@ -76,9 +77,10 @@ function zlZug(u) {
   mvUci(ZZ.g, L.l.uci[i]);
   L.versuch = 0;
   L.wort = '';
-  L.pfeil = L.st === 'see' ? L.l.uci[i + 1] || '' : '';
+  L.pfeil = L.st === 'see' && !ZZ.fern ? L.l.uci[i + 1] || '' : '';
   hintSq = null;
   VW.k = null;
+  if (ZZ.fern) zfSenden(L.l.uci[i]);
   if (i + 1 >= L.halb) zlFertig(L);
   draw();
 }
@@ -94,6 +96,7 @@ function zlFalsch(L, i, u) {
     hintSq = L.l.uci[i].slice(0, 2);
     L.wort = olWarum(L.l, i, u);
   } else L.wort = `${zlSan(u, i)} ist nicht der Theoriezug. Versuch es nochmal.`;
+  zlNotiz();
   // Auch derselbe Satz gleich noch einmal ist zu hören.
   VLB.seen = { ...VLB.seen, coach: '' };
   // Auf dem elektronischen Brett steht die Figur noch falsch. Bis sie zurück ist, zählt nichts davon.
@@ -104,12 +107,19 @@ function zlFalsch(L, i, u) {
   sel = null;
   draw();
 }
+// Jeder am eigenen Gerät: Was man gebraucht hat, merkt sich der Server auch über eine Pause hinweg, nur für einen selbst.
+function zlNotiz() {
+  if (!ZZ.fern) return;
+  ZZ.fern.notiz = true;
+  zfTakt(0);
+}
 // Erst die Figur, dann der ganze Zug
 function zlTippen() {
   const L = ZZ.lern,
     i = zzZahl();
-  if (!L || L.fertig || L.pfeil) return;
+  if (!L || !zzDarf() || L.pfeil) return;
   L.tipps.add(i);
+  zlNotiz();
   VW.k = null;
   if (hintSq) zlZeigen();
   else {
@@ -122,14 +132,17 @@ const zlSumme = (L, c) => Object.entries(L.fehl).reduce((s, [i, n]) => s + (+i %
 function zlFertig(L) {
   L.fertig = true;
   L.pfeil = '';
-  zlMerken(L);
+  // Am eigenen Gerät zählt es, sobald der Server den letzten eigenen Zug hat (zfStand). Von den Fehlern der anderen Person weiß es nichts.
+  if (!ZZ.fern) zlMerken(L);
   const a = zlSumme(L, ZZ.ich),
     b = zlSumme(L, zzAnders(ZZ.ich));
   L.wort =
     L.st !== 'recall'
       ? T('zw.e.' + L.st)
       : a + b
-        ? T('zw.e.fehl', { a: zzName(ZZ.ich), x: a, b: ZZ.n, y: b })
+        ? ZZ.fern
+          ? T('zf.fehl', { n: a })
+          : T('zw.e.fehl', { a: zzName(ZZ.ich), x: a, b: ZZ.n, y: b })
         : T(L.tipps.size ? 'zw.e.tipp' : 'zw.e.recall');
 }
 // Nur die eigenen Züge zählen. Die andere Person übt ohne Lernstand mit.
@@ -169,6 +182,7 @@ function zlMerken(L) {
 }
 // Nach dem letzten Zug der Variante geht es als freie Partie weiter.
 function zlFrei() {
+  if (ZZ.fern) return zfWeiter('free');
   zzPlatz(() => {
     ZZ.lern = null;
     boardClear();
@@ -191,17 +205,22 @@ function zlBlase(n, bis) {
   return coOnL() ? coBubHTML(tx) : `<p data-ui="flush">${tx}</p>`;
 }
 function zlTaten() {
-  const L = ZZ.lern;
+  const L = ZZ.lern,
+    F = ZZ.fern;
   if (!L) return [];
   const tausch = { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zlNochmal('see', true) },
     frei = { k: 'frei', ic: 'swords', t: trRaw('Weiterspielen'), f: zlFrei },
     st = ZL_STUFEN[ZL_STUFEN.indexOf(L.st) + 1];
+  // Weiter geht es für beide zugleich, also erst am Ende und wenn der Server alle Züge hat.
+  if (F && (!L.fertig || F.offen))
+    return [L.st !== 'see' && zzDarf() && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen }, zfTatEnde()];
   return [
     !L.fertig && L.st !== 'see' && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
     L.fertig && tausch,
     { k: 'nochmal', ic: 'neustart', t: stT(['Nochmal', 'Again']), f: () => zlNochmal(L.st) },
     !L.fertig && tausch,
     L.fertig && st && frei,
+    F && zfTatEnde(),
     L.fertig && (st ? { k: 'stufe', gold: true, t: T('zw.' + st), f: () => zlNochmal(st) } : { ...frei, gold: true }),
   ];
 }

@@ -53,6 +53,16 @@ function ebSpiel() {
       ruhe: EB_RUHE,
       zug: m => doHuman({ from: m.from, to: m.to, promotion: m.promotion }),
     };
+  // Gemeinsam üben, jeder am eigenen Gerät: Von hier kommen nur die eigenen Züge, die anderen leuchten zum Nachstellen.
+  if (mode === 'duo' && ZZ.fern && zzLive())
+    return {
+      id: 'duo-' + ZZ.id,
+      g: ZZ.g,
+      ich: ZZ.ich,
+      dran: zzDarf(),
+      ruhe: EB_RUHE,
+      zug: m => zzZug(m.from + m.to + (m.promotion || '')),
+    };
   // Zu zweit am Brett kommen die Züge beider Farben von dort. Wer am Zug ist, ist „ich“.
   if (mode === 'duo' && zzLive())
     return {

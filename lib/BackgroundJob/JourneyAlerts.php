@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\BackgroundJob;
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Cups;
 use OCA\Schachtrainer\Service\JourneyPlan;
+use OCA\Schachtrainer\Service\Pairs;
 use OCA\Schachtrainer\Service\Rights;
 use OCA\Schachtrainer\Service\Stories;
 use OCA\Schachtrainer\Service\Talks;
@@ -22,7 +23,7 @@ class JourneyAlerts extends TimedJob {
 	private ?array $dates = null;
 
 	public function __construct(ITimeFactory $time, private IConfig $config, private IDBConnection $db,
-		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks, private Talks $talks, private Cups $cups) {
+		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks, private Talks $talks, private Cups $cups, private Pairs $pairs) {
 		parent::__construct($time);
 		$this->setInterval(300);
 		$this->setAllowParallelRuns(false);
@@ -126,6 +127,14 @@ class JourneyAlerts extends TimedJob {
 					$events['cup-'.$c['id'].($c['begins'] === '' ? '' : '-'.$c['begins'].'-'.$c['at'])] = ['cup', $c['by']['uid'], $c['since'] + 14 * 86400];
 				} elseif ($c['since'] > $s['since']['task'] && $c['match'] && $c['match']['myTurn'] && !$c['match']['uci']) {
 					$events['cup-'.$c['id'].'-'.$c['round']] = ['round', $c['match']['opp'], strtotime($c['due'].' UTC') + 2 * 86400];
+				}
+			}
+		}
+		if (isset($s['since']['task'])) {
+			// Einladung zum gemeinsamen Üben
+			foreach ($this->pairs->mine($uid) as $p) {
+				if ($p['since'] > $s['since']['task'] && $p['status'] === 'ask' && !$p['own']) {
+					$events['pair-'.$p['id']] = ['pair', $p['with']['uid'], $p['since'] + 14 * 86400];
 				}
 			}
 		}

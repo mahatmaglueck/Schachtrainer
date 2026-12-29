@@ -188,6 +188,47 @@ const cpZeit = D => Math.floor(new Date(`${D.begins}T${D.time}`).getTime() / 100
 // Ein gewähltes Datum fehlt noch, oder die Uhrzeit ist schon vorbei.
 const cpZeitGut = (D, ort) => (!D.datum || !!D.begins) && (!ort || !D.begins || cpZeit(D) * 1000 > Date.now());
 
+/* ---------- Leute in der Nextcloud suchen ----------
+   feld, liste und meldung sind Kennungen, ohne: wen die Liste auslässt, nimm(uid, name): wer angetippt wurde */
+function cpSuche(feld, liste, meldung, offen, ohne, nimm) {
+  let lauf = 0,
+    tm = null;
+  const treffer = L => {
+      const N = L.filter(x => !ohne(x));
+      $(liste).innerHTML = N.map(x =>
+        dzKopf({ uid: x.id, name: x.name }, `data-cupadd="${esc(x.id)}"`, false).replace(' aria-pressed="false"', ''),
+      ).join('');
+      $(liste)
+        .querySelectorAll('[data-cupadd]')
+        .forEach(
+          (b, i) =>
+            (b.onclick = () => {
+              $(feld).value = $(liste).innerHTML = '';
+              nimm(N[i].id, N[i].name);
+            }),
+        );
+    },
+    such = async () => {
+      if (!offen()) return;
+      const q = $(feld).value.trim(),
+        n = ++lauf;
+      if (q.length < 2) return treffer([]);
+      try {
+        const L = await api('/api/players?q=' + encodeURIComponent(q));
+        if (n !== lauf || !offen()) return;
+        treffer(L);
+        $(meldung).textContent = L.length ? '' : T('mt.nobody');
+      } catch (e) {
+        stErr(e);
+        if (n === lauf && offen()) $(meldung).textContent = T('rn.fail');
+      }
+    };
+  $(feld).oninput = () => {
+    clearTimeout(tm);
+    tm = setTimeout(such, 300);
+  };
+}
+
 /* ---------- Neues Turnier ----------
    g: die Gruppe aus dem Dozenten-Bereich, dann sind alle schon gewählt. Ohne g sucht man die Leute.
    Das eigene Gesicht steht mit dabei: Wer es antippt, spielt selbst mit. */
@@ -197,9 +238,7 @@ function cpNeu(g = null, zu) {
     D = { wo: 'on', mode: 'swiss', rounds: 5, days: 3, begins: '', time: '15:00', datum: false, to: new Set() };
   if (g) for (const m of g.members) m.uid !== ich && leute.set(m.uid, m.name) && D.to.add(m.uid);
   else D.to.add(ich);
-  let weiter = false,
-    lauf = 0,
-    tm = null;
+  let weiter = false;
   const s = hjPage(
       'cupn',
       esc(T('cup.new')),
@@ -236,7 +275,6 @@ function cpNeu(g = null, zu) {
       }<div class="dzLeute" id="cupL"></div></div>
 <p class="hint" id="cupM" role="status"></p><button type="button" class="btn pri" id="cupLos"></button>`,
       () => {
-        clearTimeout(tm);
         if (!weiter) zu?.();
       },
     ),
@@ -284,37 +322,6 @@ function cpNeu(g = null, zu) {
       if (fokus) $('cupQ').focus({ preventScroll: true });
       stand();
     },
-    treffer = L => {
-      const N = L.filter(x => x.id !== ich && !D.to.has(x.id));
-      $('cupF').innerHTML = N.map(x =>
-        dzKopf({ uid: x.id, name: x.name }, `data-cupadd="${esc(x.id)}"`, false).replace(' aria-pressed="false"', ''),
-      ).join('');
-      $('cupF')
-        .querySelectorAll('[data-cupadd]')
-        .forEach(
-          (b, i) =>
-            (b.onclick = () => {
-              leute.set(N[i].id, N[i].name);
-              D.to.add(N[i].id);
-              $('cupQ').value = $('cupF').innerHTML = '';
-              wer(true);
-            }),
-        );
-    },
-    such = async () => {
-      const q = $('cupQ').value.trim(),
-        n = ++lauf;
-      if (q.length < 2) return treffer([]);
-      try {
-        const L = await api('/api/players?q=' + encodeURIComponent(q));
-        if (n !== lauf || !offen()) return;
-        treffer(L);
-        $('cupM').textContent = L.length ? '' : T('mt.nobody');
-      } catch (e) {
-        stErr(e);
-        if (n === lauf && offen()) $('cupM').textContent = T('rn.fail');
-      }
-    },
     alt = () => {
       const L = cpKacheln(true, g?.id);
       $('cupAlt').innerHTML = tdGroup('cupMein', T('cup.all'), L, true);
@@ -331,10 +338,18 @@ function cpNeu(g = null, zu) {
     .then(() => offen() && alt())
     .catch(stErr);
   if (!g) {
-    $('cupQ').oninput = () => {
-      clearTimeout(tm);
-      tm = setTimeout(such, 300);
-    };
+    cpSuche(
+      'cupQ',
+      'cupF',
+      'cupM',
+      offen,
+      x => x.id === ich || D.to.has(x.id),
+      (uid, name) => {
+        leute.set(uid, name);
+        D.to.add(uid);
+        wer(true);
+      },
+    );
     // Mit wem man schon gespielt hat, steht gleich da, aber nicht gewählt.
     const bekannt = L => {
       for (const d of Array.isArray(L) ? L : [])

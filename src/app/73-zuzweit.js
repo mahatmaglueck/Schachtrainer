@@ -17,13 +17,14 @@ const ZZ = {
   grund: '',
   msg: '',
   lern: null, // Eröffnung zu zweit lernen (73b-zuzweitlernen.js)
+  fern: null, // jeder am eigenen Gerät (73c-zuzweitfern.js)
 };
 const ZZ_KEY = 'ot-duo',
   ZZ_ZEIT = [...PR_ZEIT, '30+0'];
 EXTM.push('duo');
 const zzLive = () => ZZ.on && !ZZ.res;
 // Nach dem Ende ruht das Brett, auch wenn die Stellung noch Züge hergäbe.
-const zzDarf = () => zzLive() && !ZZ.lern?.fertig;
+const zzDarf = () => zzLive() && !ZZ.lern?.fertig && (!ZZ.fern || zfDran());
 const zzAnders = c => (c === 'w' ? 'b' : 'w');
 const zzName = c => (c === ZZ.ich ? hjName() : ZZ.n);
 const zzZahl = () => ZZ.g.history().length;
@@ -50,6 +51,8 @@ function zzSeite(name, art) {
     n: name ?? ls.get('ot-duo-n', ''),
     weiss: ls.get('ot-duo-w', 'ich'),
     tc: ZZ_ZEIT.includes(ls.get('ot-duo-tc')) ? ls.get('ot-duo-tc') : 'off',
+    wo: ls.get('ot-duo-wo') === 'fern' ? 'fern' : 'hier',
+    to: null,
     ...zlVorgabe(),
   };
   const wer = [
@@ -57,23 +60,31 @@ function zzSeite(name, art) {
       ['gast', ''],
       ['los', T('zz.los')],
     ],
-    gast = () => w.n.trim() || T('zz.gast'),
+    fern = () => w.art === 'lernen' && w.wo === 'fern' && mtOK(),
+    gast = () => (fern() ? w.to?.name || '' : w.n.trim()) || T('zz.gast'),
     p = hjPage(
       'zzset',
       esc(T('zz.t')),
       `<form class="zzForm"><div class="seg ngseg" role="group" aria-label="${esc(T('zz.t'))}"><button type="button" data-art="partie">${esc(trRaw('Partie'))}</button><button type="button" data-art="lernen">${esc(T('zw.t'))}</button></div>
-  <label class="lgName">${esc(T('zz.wer'))}<input id="zzN" maxlength="40" autocomplete="off" value="${esc(w.n)}" placeholder="${esc(T('zz.gast'))}"></label>
+  ${mtOK() ? `<div class="zzTeil" data-teil="lernen"><div class="seg ngseg" role="group" aria-label="${esc(T('zw.t'))}"><button type="button" data-wo="hier">${esc(T('zf.hier'))}</button><button type="button" data-wo="fern">${esc(T('zf.fern'))}</button></div></div>` : ''}
+  <div class="zzTeil" id="zfWer">${zfFelder()}</div><label class="lgName" id="zzWer">${esc(T('zz.wer'))}<input id="zzN" maxlength="40" autocomplete="off" value="${esc(w.n)}" placeholder="${esc(T('zz.gast'))}"></label>
   <p class="ngl" id="zzWH">${esc(T('zz.weiss'))}</p><div class="seg ngseg" role="group" aria-labelledby="zzWH">${wer.map(([k, t]) => `<button type="button" data-w="${k}">${esc(t)}</button>`).join('')}</div>
   <div class="zzTeil" data-teil="partie"><p class="ngl" id="zzTH">${esc(T('ng.time'))}</p><div class="chips lgTc" role="group" aria-labelledby="zzTH">${ZZ_ZEIT.map(t => `<button type="button" class="chip" data-tc="${t}">${esc(spTcTx(t))}</button>`).join('')}</div></div>
   <div class="zzTeil" data-teil="lernen">${zlFelder(w)}</div>
-  <button class="btn pri">${esc(T('ng.go'))}</button></form>`,
+  <button class="btn pri"></button></form>`,
     );
   const malen = () => {
     p.querySelector('[data-w=gast]').textContent = gast();
     p.querySelectorAll('[data-teil]').forEach(e => e.classList.toggle('hide', e.dataset.teil !== w.art));
+    $('zfWer').classList.toggle('hide', !fern());
+    $('zzWer').classList.toggle('hide', fern());
+    const los = p.querySelector('.btn.pri');
+    los.textContent = !fern() ? T('ng.go') : w.to ? T('cup.invite1', { n: w.to.name }) : T('cup.invite0');
+    los.disabled = fern() && !w.to;
     zlLaengen(w);
     for (const [k, v] of [
       ['art', w.art],
+      ['wo', w.wo],
       ['z', String(w.z)],
       ['st', w.st],
       ['w', w.weiss],
@@ -99,16 +110,42 @@ function zzSeite(name, art) {
     if (d.w) w.weiss = d.w;
     else if (d.tc) w.tc = d.tc;
     else if (d.art) w.art = d.art;
+    else if (d.wo) w.wo = d.wo;
     else if (d.st) w.st = d.st;
-    else w.z = +d.z;
+    else if (d.z) w.z = +d.z;
     malen();
+  };
+  let laedt = false;
+  const laden = async ich => {
+    if (laedt || !w.to) return;
+    laedt = true;
+    try {
+      const d = await zfLaden(w, ich);
+      zfMerk(d);
+      if (!glOffen(p)()) return;
+      p.__close(true);
+      zfSeite(d);
+    } catch (e) {
+      stErr(e);
+      laedt = false;
+      if (glOffen(p)()) $('zfM').textContent = T('rn.fail');
+    }
   };
   p.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const ich = w.weiss === 'los' ? (Math.random() < 0.5 ? 'w' : 'b') : w.weiss === 'ich' ? 'w' : 'b',
       los = () => {
-        for (const [k, v] of Object.entries({ n: w.n.trim(), w: w.weiss, tc: w.tc, art: w.art, l: w.k, z: w.z }))
+        for (const [k, v] of Object.entries({
+          n: w.n.trim(),
+          w: w.weiss,
+          tc: w.tc,
+          art: w.art,
+          wo: w.wo,
+          l: w.k,
+          z: w.z,
+        }))
           ls.set('ot-duo-' + k, String(v));
+        if (fern()) return laden(ich);
         p.__close(true);
         if (w.art === 'lernen') zlStart(gast(), ich, w);
         else zzStart(gast(), ich, w.tc);
@@ -117,6 +154,7 @@ function zzSeite(name, art) {
     if (w.art === 'lernen') los();
     else zzPlatz(los);
   };
+  zfWahl(p, w, malen);
   malen();
 }
 
@@ -153,7 +191,7 @@ function zzAuf(x) {
   SPV.y = 0;
   extEnter('duo');
   if (mode !== 'duo') return;
-  Object.assign(ZZ, { lern: null }, x, {
+  Object.assign(ZZ, { lern: null, fern: null }, x, {
     on: true,
     id: ZZ.id + 1,
     at: Date.now(),
@@ -171,6 +209,7 @@ function zzAuf(x) {
   window.scrollTo(0, 0);
 }
 function zzMerken() {
+  if (ZZ.fern) return;
   ls.set(
     ZZ_KEY,
     JSON.stringify({
@@ -187,21 +226,23 @@ function zzMerken() {
 // Hinaus aus der Partie: Die Uhr steht, der Stand bleibt.
 function zzWeg() {
   if (!ZZ.on) return;
-  if (zzLive() && zzZahl() && !ZZ.lern) {
+  if (zzLive() && zzZahl() && !ZZ.lern && !ZZ.fern) {
     const c = ZZ.g.turn();
     ZZ.t[c] = zzRest(c);
     zzMerken();
   }
   ZZ.on = false;
-  ZZ.lern = null;
+  clearTimeout(ZZ.fern?.tm);
+  ZZ.lern = ZZ.fern = null;
   clearInterval(ZZ.iv);
   zzWahl(false);
   for (const id of ['lgTop', 'lgBot']) $(id).classList.add('hide');
 }
 // spaet: So lange stand der Zug schon auf dem elektronischen Brett, bevor er galt. Diese Zeit gehört dem Gegner.
 function zzZug(u, spaet = 0) {
-  if (!zzLive()) return;
+  if (!zzLive() || (ZZ.fern && !zfDran())) return;
   if (ZZ.lern) return zlZug(u);
+  if (ZZ.fern) return zfFrei(u);
   const c = ZZ.g.turn(),
     lief = zzLaeuft(),
     jetzt = Math.max(ZZ.at, Date.now() - spaet),
@@ -215,22 +256,24 @@ function zzZug(u, spaet = 0) {
   ZZ.msg = '';
   VW.k = null;
   zzWahl(false);
-  if (ZZ.g.game_over()) {
-    const matt = ZZ.g.in_checkmate();
-    zzEnde(
-      matt ? c : '',
-      matt
-        ? 'mt.reason.mate'
-        : ZZ.g.in_stalemate()
-          ? 'mt.reason.stalemate'
-          : ZZ.g.in_threefold_repetition()
-            ? 'zz.drei'
-            : '',
-    );
-  } else {
-    zzMerken();
-    draw();
-  }
+  if (zzVorbei()) return;
+  zzMerken();
+  draw();
+}
+function zzVorbei() {
+  if (!ZZ.g.game_over()) return false;
+  const matt = ZZ.g.in_checkmate();
+  zzEnde(
+    matt ? zzAnders(ZZ.g.turn()) : '',
+    matt
+      ? 'mt.reason.mate'
+      : ZZ.g.in_stalemate()
+        ? 'mt.reason.stalemate'
+        : ZZ.g.in_threefold_repetition()
+          ? 'zz.drei'
+          : '',
+  );
+  return true;
 }
 // Gemeinsam zurücknehmen: Der Zug und die Uhr davor kommen wieder.
 function zzZurueck() {
@@ -270,11 +313,13 @@ function zzEnde(sieger, grund) {
   ZZ.grund = grund;
   ZZ.msg = '';
   clearInterval(ZZ.iv);
-  ls.set(ZZ_KEY, 'null');
+  if (!ZZ.fern) ls.set(ZZ_KEY, 'null');
   boardClear();
   zzWahl(false);
   zenOff();
   wachJetzt();
+  // Eine gemeinsame Übung ist keine Partie und kommt nicht zu den eigenen.
+  if (ZZ.fern) return draw();
   ZZ.pgn = zzPgn();
   draw();
   zzSpeichern().catch(stErr);
@@ -342,8 +387,9 @@ function zzLeisten() {
   if (!da) blLayout();
 }
 function zzStand() {
+  if (ZZ.fern?.zu) return T('zf.t');
   if (ZZ.lern?.fertig) return T('zw.' + ZZ.lern.st);
-  if (!ZZ.res) return T('mt.theirturn', { n: zzName(ZZ.g.turn()) });
+  if (!ZZ.res) return ZZ.fern && zfDran() ? T('mt.yourturn') : T('mt.theirturn', { n: zzName(ZZ.g.turn()) });
   const wer = ZZ.res === '1/2-1/2' ? T('mt.draw') : T('zz.sieg', { n: zzName(ZZ.res === '1-0' ? 'w' : 'b') });
   return [wer, ZZ.grund && T(ZZ.grund)].filter(Boolean).join(' · ');
 }
@@ -351,9 +397,12 @@ function zzCard() {
   if (!ZZ.on) return;
   const n = zzZahl(),
     bis = vwCur(),
-    L = ZZ.lern;
+    L = ZZ.lern,
+    F = ZZ.fern,
+    // Beendet oder ohne Netz: Das steht vor allem anderen.
+    sagt = F?.zu ? T('zf.aus', { n: ZZ.n }) : F?.aus ? T('zf.netz') : ZZ.msg;
   zzLeisten();
-  $('otitle').textContent = L ? trRaw(L.l.name) : T('zz.t');
+  $('otitle').textContent = L ? trRaw(L.l.name) : T(F ? 'zf.t' : 'zz.t');
   for (const id of ['oprogtx', 'otrack', 'onum']) $(id).textContent = '';
   $('olabel').textContent = zzStand();
   $('oside').textContent = L
@@ -362,7 +411,8 @@ function zzCard() {
       ? ''
       : ZZ.tc;
   $('otext').innerHTML =
-    (L ? zlBlase(n, bis) : ZZ.msg ? `<p data-ui="flush" role="status">${esc(ZZ.msg)}</p>` : '') +
+    (sagt ? `<p class="zzSagt" role="status">${esc(sagt)}</p>` : '') +
+    (L && !F?.zu ? zlBlase(n, bis) : '') +
     (n
       ? `<div class="zzZuege">${zlHtml(new Chess().fen(), [{ id: 'z', ab: 0, ms: ZZ.g.history({ verbose: true }).map(m => ({ u: m.from + m.to, san: m.san, c: m.color })) }], { id: 'z', i: bis })}</div>`
       : '');
@@ -370,8 +420,8 @@ function zzCard() {
   const an = $('otext').querySelector('.on'),
     kasten = an?.closest('.zzZuege');
   if (an) kasten.scrollTop = an.offsetTop - kasten.offsetTop - kasten.clientHeight + an.offsetHeight * 2;
-  if (L) {
-    // Was man tun kann, steht im Band der Seite (zlTaten).
+  if (L || F) {
+    // Was man tun kann, steht im Band der Seite (zlTaten, zfTaten).
     extRow('', '', '');
     for (const id of ['prepa', 'prepb']) $(id).classList.add('hide');
   } else if (ZZ.res) {

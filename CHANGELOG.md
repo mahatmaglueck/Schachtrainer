@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.21 – 2026-12-29
+
+- **Gemeinsam üben, jeder am eigenen Gerät**: Eine Eröffnung lernt ihr jetzt auch dann zu zweit, wenn ihr nicht nebeneinander sitzt. Unter **Spielen → Zu zweit am Brett → Eröffnung lernen** wählst du „An zwei Geräten“ und lädst jemanden aus eurer Nextcloud ein. Los geht es, wenn die andere Person zusagt.
+- **Gleichzeitig oder mit Pausen**: Der Stand bleibt erhalten. Bist du dran, steht es auf **Heute** und unter **Offene Partien**.
+- **Jeder lernt für sich**: Deine Fehler und Tipps siehst nur du, und in deinen Lernstand kommen nur deine Züge.
+- **Mit elektronischem Brett**: Die Züge der anderen Person leuchten auf deinem Brett, deine eigenen spielst du dort.
+- Das ist eine Übung und keine Partie. In Partien gegen andere hilft der Trainer weiterhin nicht.
+
 ## 1.95.20 – 2026-12-29
 
 - **Eröffnung zu zweit lernen**: Zwei Menschen lernen dieselbe Eröffnung an einem Brett, jeder mit seiner Farbe. Du findest es unter **Spielen → Zu zweit am Brett** und auf der Seite **Eröffnungen**. Zur Wahl stehen alle Eröffnungen der App und wie viele Züge ihr üben wollt.
