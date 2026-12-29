@@ -1,6 +1,6 @@
 /* ================= Dozenten-Bereich =================
    Zugang im Kopf des eigenen Profils, nur für Gruppenadministration in Nextcloud. Der Server prüft das bei jeder Abfrage noch einmal
-   (GroupController). Je Gruppe eine Reihe: neue Aufgabe, gemeinsam lösen (65g-gemeinsam.js), dahinter die laufenden. Darunter gezeigte Partien (65f-partie-besprechen.js) und die Mitglieder.
+   (GroupController). Je Gruppe eine Reihe: neue Aufgabe, gemeinsam lösen (65g-gemeinsam.js), Turnier (65h-turnier.js), dahinter die laufenden. Darunter gezeigte Partien (65f-partie-besprechen.js) und die Mitglieder.
    Wie die Aufgaben bei den Lernenden ankommen, steht in 40c-aufgaben.js. Alles zur Partie mit Fragen: 65e-partie-aufgeben.js. */
 const dzKnopf = () =>
   window.__NC?.teach
@@ -12,7 +12,7 @@ function dzGruppe(g, i) {
   const n = g.members.length,
     karten = [
       ...(n ? [{ id: 'neu', t: T('dz.new'), r: T('dz.new.sub'), art: { ic: 'plus' }, attr: `data-dzneu="${i}"` }] : []),
-      ...(glAndere(g) ? [glKachel(g, i)] : []),
+      ...(glAndere(g) ? [glKachel(g, i), cpKachel(g, i)] : []),
       ...(g.tasks || []).map(t => ({
         id: 't' + t.id,
         t: dzTitel(t),
@@ -77,7 +77,10 @@ async function dzOpen() {
 async function dzPaint(w, fokus) {
   const box = w.querySelector('.ced-b');
   try {
+    // Turniere sind nicht an eine Gruppe gebunden. Kommen sie nicht, bleibt der Rest trotzdem nutzbar.
+    const cups = api('/api/cups').catch(stErr);
     DZ.groups = (await api('/api/groups')).groups;
+    SO.cups = (await cups)?.cups || SO.cups;
   } catch (e) {
     box.innerHTML = `<p class="hint" role="alert">${esc(T('dz.fail'))}</p>`;
     return;
@@ -85,6 +88,7 @@ async function dzPaint(w, fokus) {
   box.innerHTML = DZ.groups.map(dzGruppe).join('');
   box.querySelectorAll('[data-dzneu]').forEach(b => (b.onclick = () => dzNeu(DZ.groups[+b.dataset.dzneu], w)));
   box.querySelectorAll('[data-dzgl]').forEach(b => (b.onclick = () => glAuf(DZ.groups[+b.dataset.dzgl], w)));
+  box.querySelectorAll('[data-dzcup]').forEach(b => (b.onclick = () => cpAuf(DZ.groups[+b.dataset.dzcup], w)));
   box.querySelectorAll('[data-dztask]').forEach(
     b =>
       (b.onclick = () => {
@@ -545,7 +549,7 @@ function dzSiehtText(from) {
     liste = (keys, ic, art) =>
       `<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
   return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
-<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.live', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div>
+<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.live', 'dz.yes.cup', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div>
 <h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
 <p class="hint">${esc(T('dz.leave', { n }))}</p>`;
 }

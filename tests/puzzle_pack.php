@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace OCP { class IUserManager { public function get(string $u) { return $this; } public function isEnabled(): bool { return true; } }
     class IGroupManager { public function __construct(private bool $admin = true) {} public function isAdmin(string $u): bool { return $this->admin; } }
     class IURLGenerator {} }
-namespace OCA\Schachtrainer\Service { class Tasks { public int $n = 0; public function clean(int $now): void { $this->n++; } public array $offen = []; public function mine(string $u, int $now): array { return $this->offen; } } class Talks { public int $n = 0; public array $da = []; public function clean(): void { $this->n++; } public function mine(string $u): array { return $this->da; } } class Live { public int $n = 0; public function clean(int $now): void { $this->n++; } } }
+namespace OCA\Schachtrainer\Service { class Tasks { public int $n = 0; public function clean(int $now): void { $this->n++; } public array $offen = []; public function mine(string $u, int $now): array { return $this->offen; } } class Talks { public int $n = 0; public array $da = []; public function clean(): void { $this->n++; } public function mine(string $u): array { return $this->da; } } class Live { public int $n = 0; public function clean(int $now): void { $this->n++; } }
+    class Cups { public int $n = 0; public int $ticks = 0; public array $da = []; public function clean(int $now): void { $this->n++; } public function tickAll(int $now): void { $this->ticks++; } public function mine(string $u, int $now): array { return $this->da; } } }
 namespace OCP\DB\QueryBuilder { interface IQueryBuilder { public const PARAM_INT = 1; } }
 namespace OCP {
     // Eine Tabelle st_puzzles, mehr braucht es nicht.
@@ -76,14 +77,14 @@ namespace {
     $pack = new PuzzlePack($depot, $http, $cfg, $sys, $time); $pack->root = $tmp;
     $stories = new Stories($depot, $http, $cfg, $sys, $time); $stories->root = $tmp;
     $puzzles = new Puzzles($db, $cfg, $pack);
-    $job = new OCA\Schachtrainer\BackgroundJob\LoadNews($time, $stories, $pack, $puzzles, $tasks = new OCA\Schachtrainer\Service\Tasks(), $talks = new OCA\Schachtrainer\Service\Talks(), $live = new OCA\Schachtrainer\Service\Live(), $log);
+    $job = new OCA\Schachtrainer\BackgroundJob\LoadNews($time, $stories, $pack, $puzzles, $tasks = new OCA\Schachtrainer\Service\Tasks(), $talks = new OCA\Schachtrainer\Service\Talks(), $live = new OCA\Schachtrainer\Service\Live(), $cups = new OCA\Schachtrainer\Service\Cups(), $log);
     $day = function (int $n = 1) use ($time): void { $time->now += $n * 86400; };
 
     $base = $puzzles->ensureLoaded(); check($base > 8000 && $pack->info() === null, 'Ohne Paket nur die Aufgaben der App');
     $w = $db->writes; $puzzles->ensureLoaded(); check($db->writes === $w, 'nichts doppelt schreiben');
 
     // Ohne Internet keine Anfrage, kein Fehler
-    $sys->net = false; $job->go(); check(!$http->asked && $log->n === 0 && $tasks->n === 1 && $talks->n === 1 && $live->n === 1, 'Server ohne Internet, aufgeräumt wird trotzdem'); $sys->net = true;
+    $sys->net = false; $job->go(); check(!$http->asked && $log->n === 0 && $tasks->n === 1 && $talks->n === 1 && $live->n === 1 && $cups->n === 1, 'Server ohne Internet, aufgeräumt wird trotzdem'); $sys->net = true;
     // Falsch unterschrieben oder beschädigt: Alles bleibt, wie es war. Die Geschichten sind davon unabhängig.
     [$rawA, $a, $binA] = $month('a'); [$rawB, $b, $binB] = $month('b');
     $http->files[Stories::INDEX] = $sign(['serial' => 1, 'stories' => []]);
@@ -114,8 +115,8 @@ namespace {
 
     // Glocke: nur wer Abenteuer-Hinweise eingeschaltet hat, einmal, nicht rückwirkend und nicht in der Ruhezeit
     $time->now = time(); $cfg->v['stories_seen'] = json_encode(['markt' => time() - 60, 'morgen' => time()]);
-    $user = function (array $alerts, bool $admin = true, array $hero = [], array $sent = [], array $offen = [], array $da = []) use ($time, $stories, $db, $log): array {
-        $aufgaben = new OCA\Schachtrainer\Service\Tasks(); $aufgaben->offen = $offen; $besprechen = new OCA\Schachtrainer\Service\Talks(); $besprechen->da = $da;
+    $user = function (array $alerts, bool $admin = true, array $hero = [], array $sent = [], array $offen = [], array $da = [], array $turnier = []) use ($time, $stories, $db, $log): array {
+        $aufgaben = new OCA\Schachtrainer\Service\Tasks(); $aufgaben->offen = $offen; $besprechen = new OCA\Schachtrainer\Service\Talks(); $besprechen->da = $da; $cups = new OCA\Schachtrainer\Service\Cups(); $cups->da = $turnier;
         $conf = new class extends OCP\IConfig {
             public array $u = [];
             public function getUsersForUserValue(string $a, string $k, string $v): array { return ['anna']; }
@@ -128,8 +129,8 @@ namespace {
         $conf->u['hero'] = json_encode(array_replace_recursive(['done' => ['win2' => 1], 'nar' => array_fill_keys(['quak', 'pulli', 'putz', 'narr', 'kissen', 'kroete', 'panik', 'schlaf', 'welt', 'faul', 'pirat', 'drachen', 'angst', 'einhorn', 'socke', 'bett', 'neujahr', 'winter'], (time() + 400 * 86400) * 1000)], $hero));
         $conf->u['alert_sent'] = json_encode($sent);
         $m = new OCP\Notification\IManager(); $j = new OCA\Schachtrainer\BackgroundJob\JourneyAlerts($time, $conf, $db, $m, new OCP\IUserManager(), $log, $stories,
-            new OCA\Schachtrainer\Service\Rights(new OCP\IGroupManager($admin), new OCP\IURLGenerator()), $aufgaben, $besprechen);
-        $j->go(); $j->go(); return $m->sent;
+            new OCA\Schachtrainer\Service\Rights(new OCP\IGroupManager($admin), new OCP\IURLGenerator()), $aufgaben, $besprechen, $cups);
+        $j->go(); $j->go(); check($cups->ticks === 2, 'Fristen der Turniere bei jedem Lauf'); return $m->sent;
     };
     $sent = $user([]); check(count($sent) === 1 && $sent[0]['setSubject'][0] === 'story' && $sent[0]['setSubject'][1]['title'] === 'Der Markt' && $sent[0]['setSubject'][1]['ready'] === false, 'eine Meldung, nicht zwei');
     check($user([], false) === [], 'was noch zu laden ist, erfährt nur die Verwaltung');
@@ -160,6 +161,14 @@ namespace {
     $sagt = ['id' => 3, 'new' => true, 'noted' => time() - 60, 'from' => ['uid' => 'jana', 'name' => 'Jana']];
     $got = $user($mit, true, $duel, [], [], [$sagt, ['id' => 4] + $sagt]); check(count($got) === 1 && $got[0]['setSubject'][0] === 'talk' && $got[0]['setSubject'][1]['id'] === 'jana', 'Anmerkung vor Herausforderung, zusammen eine: ' . json_encode($got));
     foreach ([['new' => false] + $sagt, ['noted' => time() - 7200] + $sagt] as $x) { check($user(['types' => ['task'], 'since' => ['task' => time() - 3600], 'baseline' => []], true, [], [], [], [$x]) === [], 'keine neue Anmerkung'); }
+    // Einladung zum Turnier und eine neue Runde, in der man anfängt. Hat die Partie begonnen, meldet sich der Zug des Gegners von selbst.
+    $einladung = ['id' => 8, 'since' => time() - 60, 'state' => 'ask', 'by' => ['uid' => 'jana', 'name' => 'Jana'], 'round' => 0, 'due' => '', 'match' => null, 'begins' => '', 'at' => 0];
+    $runde = ['state' => 'in', 'round' => 2, 'due' => gmdate('Y-m-d', time() + 86400), 'match' => ['myTurn' => true, 'uci' => [], 'opp' => 'emil']] + $einladung;
+    $got = $user($mit, true, $duel, [], [], [], [$einladung, $runde]); check(count($got) === 1 && in_array([$got[0]['setSubject'][0], $got[0]['setSubject'][1]['id']], [['cup', 'jana'], ['round', 'emil']], true), 'Turnier, zusammen eine Meldung: ' . json_encode($got));
+    $nur = fn (array $c): array => array_column(array_column($user(['types' => ['task'], 'since' => ['task' => time() - 3600], 'baseline' => []], true, [], [], [], [], [$c]), 'setSubject'), 0);
+    check($nur($einladung) === ['cup'] && $nur($runde) === ['round'], 'Einladung und Runde');
+    foreach ([['since' => time() - 7200] + $einladung, ['state' => 'in'] + $einladung, ['since' => time() - 7200] + $runde, ['match' => ['uci' => ['e2e4', 'e7e5']] + $runde['match']] + $runde, ['match' => ['myTurn' => false] + $runde['match']] + $runde] as $x) { check($nur($x) === [], 'keine Turniermeldung: ' . json_encode($x)); }
+    check($user(['types' => ['goal'], 'since' => ['goal' => 1], 'baseline' => []], true, [], [], [], [], [$einladung]) === [], 'Turnier nur mit Häkchen');
     $h = (int)gmdate('G'); check($user(['from' => $h, 'until' => ($h + 1) % 24]) === [], 'Ruhezeit');
 
     exec('rm -rf ' . escapeshellarg($tmp));

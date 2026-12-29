@@ -520,7 +520,10 @@ function tdWaiting(tasks) {
     });
   // Was von Menschen kommt, wartet nicht auf eine Stufe: Es steht vom ersten Tag an hier.
   const all = (Array.isArray(MT.list) ? MT.list : []).filter(
-    d => (d.status === 'active' && d.myTurn) || (d.status === 'open' && d.canJoin),
+    d =>
+      // Turnierpartien haben ihre eigene Karte (cpCards).
+      (d.status === 'active' && d.myTurn && !SO.cups?.some(c => c.match?.id === d.id)) ||
+      (d.status === 'open' && d.canJoin),
   );
   for (const d of all.slice(0, 6)) {
     const open = d.status === 'open';

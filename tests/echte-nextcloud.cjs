@@ -11,6 +11,8 @@ const ruf=(wer,m,p,body,h={})=>new Promise((ok,nein)=>{
    let s='';r.setEncoding('utf8');r.on('data',c=>s+=c);r.on('end',()=>{let j=null;try{j=JSON.parse(s)}catch{}ok({code:r.statusCode,j,s})})})
  q.on('error',nein);if(d)q.write(d);q.end()})
 const gut=async(wer,m,p,b,h)=>{const r=await ruf(wer,m,p,b,h);assert.equal(r.code,200,`${m} ${p} als ${wer}: ${r.code} ${r.s.slice(0,300)}`);return r.j}
+// Kalender: WebDAV mit eigenen Methoden und XML
+const dav=(wer,m,p,xml='')=>new Promise((ok,nein)=>{const q=http.request({host:'127.0.0.1',port:u0.port,method:m,path:u0.pathname.replace(/\/$/,'')+'/remote.php/dav/'+p,headers:{Host:u0.host,Depth:'1',Authorization:'Basic '+Buffer.from(wer+':'+PASS).toString('base64'),'Content-Type':'application/xml; charset=utf-8','Content-Length':Buffer.byteLength(xml)}},r=>{let s='';r.setEncoding('utf8');r.on('data',c=>s+=c);r.on('end',()=>ok({code:r.statusCode,s}))});q.on('error',nein);q.end(xml)})
 // Jeder Abschnitt läuft für sich. Am Ende stehen alle Fehler auf einmal da.
 const mist=[],teil=async(name,f)=>{try{await f();console.log('  ok  '+name)}catch(e){mist.push(name);console.log('ROT   '+name+': '+String(e.stack||e).split('\n').slice(0,14).join('\n      '))}}
 // Nextcloud merkt sich seine App-Liste einige Sekunden, bis dahin kennt der Server die Adressen einer neuen App nicht.
@@ -101,6 +103,26 @@ async function schnittstellen(){
  await teil('Meldung an die Verwaltung und Antwort',async()=>{
   await gut('anna','POST','/api/content',{scope:'@',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',move:'e2e4',text:'Prüfung ä',version:'1.0'})
   const x=(await gut('chef','GET','/api/content')).items[0];await gut('chef','PUT','/api/content',{id:x.id,scope:x.scope_id,revision:x.revision,text:'Antwort'})
+ })
+ await teil('Turnier mit Einladung, Partie und Tabelle',async()=>{
+  assert.equal((await ruf('bodo','POST','/api/cups',{to:['gibtsnicht']})).code,400);const {id}=await gut('bodo','POST','/api/cups',{to:['anna','chef'],me:true,mode:'swiss',rounds:3,days:3})
+  let x=(await gut('anna','GET','/api/tasks')).cups;assert.deepEqual(x.map(c=>[c.id,c.state,c.status,c.by.name]),[[id,'ask','invite','Bodo Probe']],JSON.stringify(x));assert.equal((await ruf('anna','POST',`/api/cups/${id}/start`,{})).code,404,'Anna leitet nicht')
+  await gut('anna','POST',`/api/cups/${id}/me`,{join:true});await gut('chef','POST',`/api/cups/${id}/me`,{join:false});assert.equal((await ruf('chef','GET','/api/cups/'+id)).code,404);x=await gut('bodo','POST',`/api/cups/${id}/start`,{});assert.deepEqual([x.status,x.round,x.rounds,x.all],['run',1,1,1],JSON.stringify(x))
+  await gut('bodo','POST',`/api/cups/${id}/extend`,{});const m=x.match.id,wer=x.match.my==='w'?['bodo','anna']:['anna','bodo'];for(const [i,u] of ['f2f3','e7e5','g2g4','d8h4'].entries())await gut(wer[i%2],'POST',`/api/matches/${m}/move`,{uci:u,n:i})
+  x=await gut('anna','GET','/api/cups/'+id);assert.deepEqual([x.status,x.games.map(g=>g.r),x.table.map(t=>t.points)],['done',['b'],[1,0]],JSON.stringify(x));assert.equal((await gut('anna','GET',`/api/cups/${id}/games/${x.games[0].id}`)).moves,'f2f3 e7e5 g2g4 d8h4');await gut('anna','POST',`/api/cups/${id}/seen`,{})
+ })
+ await teil('Turniertermin im Kalender aller Beteiligten',async()=>{
+  const wo=u=>`calendars/${u}/app-generated--schachtrainer--turniere/`,tag=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),alle=async u=>{const r=await dav(u,'PROPFIND',`calendars/${u}/`);assert.equal(r.code,207,r.s.slice(0,300));return r.s}
+  assert(!(await alle('chef')).includes('schachtrainer--turniere'),'ohne Turnier kein Kalender')
+  const at=Math.floor(Date.parse(tag(9)+'T15:00:00Z')/1000),{id}=await gut('anna','POST','/api/cups',{to:['bodo'],me:true,mode:'ort',begins:tag(9),at}),plan=await gut('anna','POST','/api/cups',{to:['bodo'],me:true,mode:'swiss',rounds:3,days:3,begins:tag(20)})
+  for(const u of ['anna','bodo'])assert((await alle(u)).includes('app-generated--schachtrainer--turniere'),'Kalender von '+u);assert((await alle('anna')).includes('/personal/'),'die eigenen Kalender sind noch da')
+  // So fragt die Kalender-App: alles in einem Zeitraum
+  const frage=(von,bis)=>`<?xml version="1.0"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="${von.replace(/-/g,'')}T000000Z" end="${bis.replace(/-/g,'')}T000000Z"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>`
+  let r=await dav('bodo','REPORT',wo('bodo'),frage(tag(8),tag(11)));assert.equal(r.code,207,r.s.slice(0,400));assert(r.s.includes('cup-'+id+'.ics')&&!r.s.includes('cup-'+plan.id+'.ics'),r.s.slice(0,1500));assert(r.s.includes('DTSTART:'+tag(9).replace(/-/g,'')+'T150000Z')&&r.s.includes('STATUS:TENTATIVE'),r.s.slice(0,1500))
+  await gut('bodo','POST',`/api/cups/${id}/me`,{join:true});r=await dav('bodo','GET',wo('bodo')+`cup-${id}.ics`);assert.equal(r.code,200);assert(r.s.includes('STATUS:CONFIRMED'),r.s)
+  assert((await dav('bodo','DELETE',wo('bodo')+`cup-${id}.ics`)).code>=400,'nur lesen');assert((await dav('anna','PROPFIND',wo('bodo'))).code>=400,'Anna sieht Bodos Kalender nicht')
+  await gut('anna','POST',`/api/cups/${plan.id}/plan`,{begins:tag(30)});r=await dav('bodo','GET',wo('bodo')+`cup-${plan.id}.ics`);assert(r.s.includes('DTSTART;VALUE=DATE:'+tag(30).replace(/-/g,'')),r.s)
+  for(const x of [id,plan.id])await gut('anna','DELETE','/api/cups/'+x);assert(!(await alle('anna')).includes('schachtrainer--turniere'),'abgesagt, der Kalender ist leer und weg')
  })
  await teil('Turnier und Seiten',async()=>{
   // Leitung lädt ein, ein Gast ohne Konto tritt bei

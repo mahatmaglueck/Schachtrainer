@@ -71,7 +71,7 @@ for r in rows[1:]:
 TOUR = {k[5:]: v for k, v in TEXTS.items() if k.startswith("tour.")}
 for key in ("own.white", "own.black", "mt.draw", "ng.time"):
     TOUR[key] = TEXTS[key]
-TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save","tour.back","tour.start")}
+TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save","tour.back","tour.start","tour.yourPlace","tour.rr")}
 # Fehlt ein Text der Turnierseite in der App, stünde dort nur sein Kürzel.
 for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "app", "*.js"))):
     for k in re.findall(r"\bT\('(tour\.[\w.]+)'", open(f, encoding="utf-8").read()):
@@ -126,11 +126,14 @@ APP = sorted(f for f in os.listdir(os.path.join(SRC, "app")) if f.endswith(".js"
 SPAET = [f + ".js" for f in """08-ueben-gegner 10-taktik 10b-unterricht 10c-loesungsweg 10d-rechentiefe 10e-zugliste 11b-partiewerkzeuge 11c-teilen 14b-spielersuche 15-schatten 15b-botwerkzeuge
 18b-meine-partien 33f-lernweg 38-held-trainerseite 42-kartenwelt 43b-nebenabenteuer 44-gegnertraining 46-vorgabe
 48c-partieende 48d-vorbild 55-nachbesprechung 57-inhalte 60-transfer 61-unterricht 62-zeitendspiel
-64-grossmeister 64b-partiefragen 65-profil 65c-geschafft 65d-dozenten 65e-partie-aufgeben 65f-partie-besprechen 65g-gemeinsam 66e-weltmeister 66f-champions 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise 71i-teilen""".split()]
+64-grossmeister 64b-partiefragen 65-profil 65c-geschafft 65d-dozenten 65e-partie-aufgeben 65f-partie-besprechen 65g-gemeinsam 65h-turnier 66e-weltmeister 66f-champions 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise 71i-teilen""".split()]
 for f in SPAET:
     if f not in APP:
         raise SystemExit(f"SPAET nennt {f}, die Datei gibt es nicht")
 LOS = "99-los.js"
+# Deutsche Texte, die nur der zweite Teil kennt, kommen auch erst mit ihm. Was eine Datei des ersten Teils nennt, bleibt vorn.
+_vorn = "".join(rd("app/" + f) for f in APP if f not in SPAET) + rd("trainer.html")
+SPAETE_TEXTE = {k: v["de"] for k, v in TEXTS.items() if k.startswith(("cup.", "gl.")) and f"'{k}'" not in _vorn}
 learning = rd("learning.js")
 wr("js/learning.js", learning)
 with open(os.path.join(ROOT, "data", "skills.json"), encoding="utf-8") as f:
@@ -198,10 +201,11 @@ if fehlt:
     print("Ohne Vorschau, die App nimmt das große Bild (node tools/vorschau.cjs):", ", ".join(fehlt))
 learning += "const BILD_KLEIN=" + json.dumps(KLEIN, separators=(",", ":")) + ";\n"
 learning += "const BILD_WM=" + json.dumps(BILD_WM, separators=(",", ":")) + ";\n"
+L10N_VORN = json.dumps({**json.loads(L10N), "de": {k: v for k, v in json.loads(L10N)["de"].items() if k not in SPAETE_TEXTE}}, ensure_ascii=False, separators=(",", ":"))
 MEHR_AN, MEHR_AB = "\n/*<mehr>*/\n", "\n/*</mehr>*/\n"
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP if f not in SPAET and f != LOS)
-                  + MEHR_AN + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + "," + REGELN + ");\n" + MEHR_AB + rd("app/" + LOS))
-tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
+                  + MEHR_AN + "Object.assign(L10N.de," + json.dumps(SPAETE_TEXTE, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ");\n" + "".join(rd("app/" + f) for f in SPAET) + "mehrDa(" + KARTEN + "," + REGELN + ");\n" + MEHR_AB + rd("app/" + LOS))
+tpl = tpl.replace("__L10N__", L10N_VORN).replace("__UIV__", UIV)
 # Chessground bringt einen fremden Figurensatz mit. Die App zeigt nur ihre eigenen Figuren.
 def chessground_css():
     css = rd("vendor/chessground.css")

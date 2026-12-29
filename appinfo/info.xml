@@ -54,6 +54,9 @@ Runs without Docker. Optionally connect a **Schachtrainer Engine** (Docker/AppAP
 	<licence>agpl</licence>
 	<author homepage="https://github.com/mahatmaglueck/Schachtrainer">Rene Wolff</author>
 	<namespace>Schachtrainer</namespace>
+	<types>
+		<dav/>
+	</types>
 	<documentation>
 		<user>https://github.com/mahatmaglueck/Schachtrainer/wiki/Bedienung</user>
 		<admin>https://github.com/mahatmaglueck/Schachtrainer/wiki/Installieren-und-aktualisieren</admin>
@@ -91,4 +94,9 @@ Runs without Docker. Optionally connect a **Schachtrainer Engine** (Docker/AppAP
 			<icon>app.svg</icon>
 		</navigation>
 	</navigations>
+	<sabre>
+		<calendar-plugins>
+			<plugin>OCA\Schachtrainer\Dav\CupCalendars</plugin>
+		</calendar-plugins>
+	</sabre>
 </info>

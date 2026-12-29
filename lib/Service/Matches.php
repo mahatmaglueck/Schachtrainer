@@ -137,25 +137,43 @@ class Matches {
 		if ($color !== 'w' && $color !== 'b') {
 			$color = random_int(0, 1) ? 'w' : 'b';
 		}
+		$id = $color === 'w' ? $this->insert($uid, $opp, $uid) : $this->insert($opp, $uid, $uid);
+		if (!$open) {
+			$this->filed($id);
+			$this->notify($id, $opp, 'challenge', $uid);
+		}
+		return $this->view($this->get($id), $uid);
+	}
+
+	/** Eine Partie anlegen, ohne jemandem zu schreiben. Danach gehört filed dazu, beim Turnier erst nach dem Abschluss der ganzen Runde. */
+	public function insert(string $white, string $black, string $by): int {
+		$open = $white === self::OPEN || $black === self::OPEN;
 		$now = time();
 		$qb = $this->db->getQueryBuilder();
 		$qb->insert('st_matches')->values([
-			'white' => $qb->createNamedParameter($color === 'w' ? $uid : $opp),
-			'black' => $qb->createNamedParameter($color === 'w' ? $opp : $uid),
-			'created_by' => $qb->createNamedParameter($uid),
+			'white' => $qb->createNamedParameter($white),
+			'black' => $qb->createNamedParameter($black),
+			'created_by' => $qb->createNamedParameter($by),
 			'uci' => $qb->createNamedParameter(''),
 			'fen' => $qb->createNamedParameter(self::START),
 			'status' => $qb->createNamedParameter($open ? 'open' : 'active'),
 			'created' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
 			'updated' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
-			'zh' => $qb->createNamedParameter($open ? 0 : $this->zughilfe($uid, $opp), IQueryBuilder::PARAM_INT),
+			'zh' => $qb->createNamedParameter($open ? 0 : $this->zughilfe($white, $black), IQueryBuilder::PARAM_INT),
 		])->executeStatement();
-		$id = $qb->getLastInsertId();
-		if (!$open) {
-			$this->pgnSync->gameMatch($id);
-			$this->notify($id, $opp, 'challenge', $uid);
-		}
-		return $this->view($this->get($id), $uid);
+		return (int)$qb->getLastInsertId();
+	}
+
+	/** Die Partie als Datei bei beiden ablegen */
+	public function filed(int $id): void {
+		$this->pgnSync->gameMatch($id);
+	}
+
+	/** Im Turnier: Die Zeit ist um („time“) oder die Leitung hat gewertet („cup“). Beide erfahren, dass die Partie zu Ende ist. */
+	public function decide(array $m, string $result, string $reason): void {
+		$this->update($m, ['status' => 'done', 'result' => $result, 'reason' => $reason, 'draw_side' => '-']);
+		$this->notify((int)$m['id'], (string)$m['white'], 'end', (string)$m['black']);
+		$this->notify((int)$m['id'], (string)$m['black'], 'end', (string)$m['white']);
 	}
 
 	/** Offene Herausforderung annehmen. Nur einmal: Die Bedingung im UPDATE verhindert zwei gleichzeitige Gegner. */

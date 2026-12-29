@@ -3449,7 +3449,10 @@ function checkAtlas(w,lang){
  await wait(()=>w.document.querySelector('#tdLos')&&w.eval('MEHR.da'));assert.equal(errors.length,0,errors.join('\n'));
  assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['tournament','lichess','chesscom','nextcloud']);
  assert.equal(ev('spPlats()[0].t'),'Turnier');
- assert.equal(ev('spPlats()[0].u'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
+ // Die Kachel öffnet „Neues Turnier“. Nur „Vor Ort“ führt in den eigenen Tab, mit der Sprache der App.
+ assert.equal(ev('spPlats()[0].u'),undefined);ev('spPlats()[0].go()');assert.ok(w.document.querySelector('#cupn #cupLos'));
+ ev("window.__tab={location:{},close(){this.zu=1}};window.open=()=>window.__tab;cpOrt([]).then(ok=>window.__ort=ok)");await wait(()=>ev('window.__ort!==undefined'));
+ assert.equal(ev('window.__ort'),true);assert.equal(ev('window.__tab.location.href'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');ev("$('cupn').__close()");
  // Eigene Links: nur https, keine Zugangsdaten in der Adresse, kaputte Einträge entfallen
  assert.equal(ev("['javascript:alert(1)','http://x.de','https://a:b@x.de','data:text/html,x','localhost',''].filter(spUrl).length"),0);assert.equal(ev("spUrl('mein-verein.de/schach').href"),'https://mein-verein.de/schach');
  ev("HJ.s.plat={o:['own1','chesscom'],own:[{id:'own1',t:'Verein',u:'https://v.de'},{id:'own2',t:'Böse',u:'javascript:1'},{id:'x\"',t:'x',u:'https://v.de'},null]}");assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['own1','chesscom','tournament','lichess','nextcloud']);ev('delete HJ.s.plat');

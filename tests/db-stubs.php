@@ -12,7 +12,7 @@ namespace OCP {
 		public function commit(): void { $this->pdo->commit(); }
 		public function rollBack(): void { $this->pdo->rollBack(); }
 	}
-	/** Nur, was Humanness, Champions, Aufgaben und das Nachprüfen brauchen. */
+	/** Nur, was Humanness, Champions, Aufgaben, Turniere und das Nachprüfen brauchen. */
 	class Query implements DB\QueryBuilder\IQueryBuilder {
 		private string $verb = ''; private string $cols = ''; private string $from = ''; private array $where = []; private array $order = [];
 		private ?int $max = null; private array $values = []; private array $row = [];
@@ -37,6 +37,8 @@ namespace OCP {
 		public function neq(string $a, string $b): string { return "$a <> $b"; }
 		public function isNull(string $a): string { return "$a IS NULL"; }
 		public function isNotNull(string $a): string { return "$a IS NOT NULL"; }
+		public function gt(string $a, string $b): string { return "$a > $b"; }
+		public function orX(string ...$x): string { return '(' . implode(' OR ', $x) . ')'; }
 		public function andX(string ...$x): string { return '(' . implode(' AND ', $x) . ')'; }
 		public function in(string $a, string $b): string { return "$a IN ($b)"; }
 		public function where(string $w) { $this->where = [$w]; return $this; }
@@ -57,7 +59,7 @@ namespace OCP {
 		private function cond(): string { return $this->where ? ' WHERE ' . implode(' AND ', $this->where) : ''; }
 		public function executeQuery() {
 			$s = $this->go("$this->verb $this->cols FROM $this->from" . $this->cond() . ($this->order ? ' ORDER BY ' . implode(', ', $this->order) : '') . ($this->max ? " LIMIT $this->max" : ''));
-			return new class($s) { public function __construct(private \PDOStatement $s) {} public function fetchAll(): array { return $this->s->fetchAll(\PDO::FETCH_ASSOC); } public function closeCursor(): void {} };
+			return new class($s) { public function __construct(private \PDOStatement $s) {} public function fetchAll(): array { return $this->s->fetchAll(\PDO::FETCH_ASSOC); } public function fetch() { return $this->s->fetch(\PDO::FETCH_ASSOC); } public function closeCursor(): void {} };
 		}
 		public function executeStatement(): int {
 			if ($this->verb === 'INSERT') { return $this->go("INSERT INTO $this->from (" . implode(', ', array_keys($this->row)) . ') VALUES (' . implode(', ', $this->row) . ')')->rowCount(); }

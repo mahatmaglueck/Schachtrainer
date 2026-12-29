@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\BackgroundJob;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\Cups;
 use OCA\Schachtrainer\Service\JourneyPlan;
 use OCA\Schachtrainer\Service\Rights;
 use OCA\Schachtrainer\Service\Stories;
@@ -21,13 +22,19 @@ class JourneyAlerts extends TimedJob {
 	private ?array $dates = null;
 
 	public function __construct(ITimeFactory $time, private IConfig $config, private IDBConnection $db,
-		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks, private Talks $talks) {
+		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks, private Talks $talks, private Cups $cups) {
 		parent::__construct($time);
 		$this->setInterval(300);
 		$this->setAllowParallelRuns(false);
 	}
 
 	protected function run($argument): void {
+		// Fristen und neue Runden der Turniere, auch wenn gerade niemand die App offen hat
+		try {
+			$this->cups->tickAll(time());
+		} catch (\Throwable $e) {
+			$this->logger->warning('Schachtrainer: Turniere nicht weitergeführt', ['app' => Application::APP_ID, 'exception' => $e]);
+		}
 		foreach ($this->config->getUsersForUserValue(Application::APP_ID, 'alerts_on', '1') as $uid) {
 			try {
 				if ($this->users->get((string)$uid)?->isEnabled()) {
@@ -111,6 +118,14 @@ class JourneyAlerts extends TimedJob {
 			foreach ($this->talks->mine($uid) as $t) {
 				if ($t['new'] && $t['noted'] > $s['since']['task']) {
 					$events['talk-'.$t['id'].'-'.gmdate('Ymd', $t['noted'])] = ['talk', $t['from']['uid'], $t['noted'] + 14 * 86400];
+				}
+			}
+			// Einladung zu einem Turnier und jede neue Runde, in der man den ersten Zug hat. Sonst meldet sich der Zug des Gegners.
+			foreach ($this->cups->mine($uid, $now->getTimestamp()) as $c) {
+				if ($c['since'] > $s['since']['task'] && $c['state'] === 'ask') {
+					$events['cup-'.$c['id'].($c['begins'] === '' ? '' : '-'.$c['begins'].'-'.$c['at'])] = ['cup', $c['by']['uid'], $c['since'] + 14 * 86400];
+				} elseif ($c['since'] > $s['since']['task'] && $c['match'] && $c['match']['myTurn'] && !$c['match']['uci']) {
+					$events['cup-'.$c['id'].'-'.$c['round']] = ['round', $c['match']['opp'], strtotime($c['due'].' UTC') + 2 * 86400];
 				}
 			}
 		}
