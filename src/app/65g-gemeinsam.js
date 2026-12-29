@@ -119,7 +119,7 @@ function glBeamer(g, r, w) {
       `<div class="glBeam">${glTafel('glBb')}<div id="glR"></div></div><p class="hint" id="glBm" role="alert"></p>`,
       () => {
         if (!weiter) glVoll(false);
-        dzPaint(w, `[data-dzgl="${DZ.groups.indexOf(g)}"]`);
+        dzPaint(w, `[data-dzgl="${DZ.groups.findIndex(x => x.id === g.id)}"]`);
       },
     ),
     offen = glOffen(s),

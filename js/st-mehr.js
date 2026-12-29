@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("cedb030890");
+mehrPasst("86962ce731");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -13180,7 +13180,7 @@ const s = glSeite(
 `<div class="glBeam">${glTafel('glBb')}<div id="glR"></div></div><p class="hint" id="glBm" role="alert"></p>`,
 () => {
 if (!weiter) glVoll(false);
-dzPaint(w, `[data-dzgl="${DZ.groups.indexOf(g)}"]`);
+dzPaint(w, `[data-dzgl="${DZ.groups.findIndex(x => x.id === g.id)}"]`);
 },
 ),
 offen = glOffen(s),
