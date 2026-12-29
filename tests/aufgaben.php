@@ -56,7 +56,7 @@ namespace {
 	$db->pdo->exec('CREATE TABLE st_game_talks (id INTEGER PRIMARY KEY, user_id TEXT, teacher_uid TEXT, game_id INTEGER, game TEXT, notes TEXT, created INTEGER, noted INTEGER DEFAULT 0, seen INTEGER DEFAULT 0, UNIQUE(user_id, game_id, teacher_uid))');
 	$db->pdo->exec('CREATE TABLE st_live (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uid TEXT, group_id TEXT UNIQUE, fen TEXT, last TEXT, line TEXT, shown INTEGER DEFAULT 0, created INTEGER)'); $db->pdo->exec('CREATE TABLE st_live_moves (id INTEGER PRIMARY KEY, live_id INTEGER, user_id TEXT, move TEXT, UNIQUE(live_id, user_id))'); $live = new OCA\Schachtrainer\Service\Live($db, $groups);
 	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks, $weak, $talks, $live);
-	$an = fn (?string $uid) => new OCA\Schachtrainer\Controller\LiveController(new OCP\IRequest(), new OCP\IUserSession($uid), $live);
+	$stunde = fn (?string $uid) => new OCA\Schachtrainer\Controller\LiveController(new OCP\IRequest(), new OCP\IUserSession($uid), $live);
 	$bald = gmdate('Y-m-d', time() + 7 * 86400);
 	$zahl = fn (string $t) => (int)$db->pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn();
 
@@ -225,33 +225,33 @@ namespace {
 	$ag->m = ['ben']; $talks->clean(); check($zahl('st_game_talks') === 0, 'aufgeräumt');
 	// ---------- Gemeinsam lösen: Zehn Geräte antworten auf eine Stellung, die Auflösung zeigt die Verteilung ohne Namen. ----------
 	$sub->of = $vorher; $ag->m = ['ada', 'ben', 'carl', 'dora', 'emil', 'finn', 'greta', 'hanna', 'ivo', 'jette', 'jana'];
-	$matt = ['ag', 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', 'g8f6', 'h5f7']; $sieht = fn (string $u) => $an($u)->mine()->data['live'];
-	foreach (['otto', 'ada', null] as $u) { check($an($u)->start(...$matt)->status === 400, 'fremde Gruppe: ' . $u); }
-	foreach ([[1, 'kaputt'], [2, 'Sf6'], [2, 'g8f6 a2a3'], [3, ''], [3, 'Dxf7#'], [3, implode(' ', array_fill(0, 16, 'h5f7'))]] as [$k, $x]) { check($an('jana')->start(...array_replace($matt, [$k => $x]))->status === 400, "ungültig: $k $x"); }
+	$matt = ['ag', 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', 'g8f6', 'h5f7']; $sieht = fn (string $u) => $stunde($u)->mine()->data['live'];
+	foreach (['otto', 'ada', null] as $u) { check($stunde($u)->start(...$matt)->status === 400, 'fremde Gruppe: ' . $u); }
+	foreach ([[1, 'kaputt'], [2, 'Sf6'], [2, 'g8f6 a2a3'], [3, ''], [3, 'Dxf7#'], [3, implode(' ', array_fill(0, 16, 'h5f7'))]] as [$k, $x]) { check($stunde('jana')->start(...array_replace($matt, [$k => $x]))->status === 400, "ungültig: $k $x"); }
 	check($zahl('st_live') === 0 && $sieht('ada') === [] && $als('ada')->mine()->data['live'] === [], 'es läuft nichts');
-	$r = $an('jana')->start(...$matt)->data; $id = $r['id'];
+	$r = $stunde('jana')->start(...$matt)->data; $id = $r['id'];
 	check([$r['group'], $r['n'], $r['shown'], $r['last']] === ['ag', 0, false, 'g8f6'] && !isset($r['line']) && $als('jana')->index()->data['groups'][0]['live'] === $r, 'gezeigt: ' . json_encode($r));
 	check(($x = $sieht('ada')) === [['id' => $id, 'fen' => $matt[1], 'last' => 'g8f6', 'shown' => false, 'mine' => '', 'from' => ['uid' => 'jana', 'name' => 'Jana']]] && $als('ada')->mine()->data['live'] === $x, 'Ada sieht die Stellung, nicht die Lösung: ' . json_encode($x));
-	check($sieht('jana') === [] && $sieht('otto') === [] && $an(null)->mine()->data['live'] === [], 'nur die Gruppe');
+	check($sieht('jana') === [] && $sieht('otto') === [] && $stunde(null)->mine()->data['live'] === [], 'nur die Gruppe');
 	// Ziehen darf nur die Gruppe. Bis zum Auflösen gilt der letzte Zug.
-	foreach ([['otto', $id, 'h5f7'], ['jana', $id, 'h5f7'], [null, $id, 'h5f7'], ['ada', $id + 1, 'h5f7'], ['ada', $id, 'Dxf7'], ['ada', $id, ''], ['ada', $id, 'h5f7 a2a3']] as [$u, $i, $z]) { check($an($u)->move($i, $z)->status === 404, "ziehen: $u $i $z"); }
-	foreach (['ada' => 'c4f7', 'ben' => 'h5f7', 'carl' => 'h5f7', 'dora' => 'h5f7', 'emil' => 'c4f7', 'finn' => 'h5e5', 'greta' => 'h5f7', 'hanna' => 'h5f7', 'ivo' => 'h5f7', 'jette' => 'c4f7'] as $u => $z) { check($an($u)->move($id, $z)->status === 200, 'Zug von ' . $u); }
-	check($an('ada')->move($id, 'h5f7')->status === 200 && $zahl('st_live_moves') === 10 && $sieht('ada')[0]['mine'] === 'h5f7' && $sieht('ben')[0]['mine'] === 'h5f7', 'Ada hat sich umentschieden');
-	$r = $an('jana')->look($id)->data; check($r['n'] === 10 && !isset($r['moves']) && !isset($r['line']), 'vorher nur die Anzahl: ' . json_encode($r));
-	foreach (['otto', 'ada', null] as $u) { foreach (['look', 'show', 'end'] as $f) { check($an($u)->$f($id)->status === 404, "$f: $u"); } }
-	$r = $an('jana')->show($id)->data; $wie = [['h5f7', 7], ['c4f7', 2], ['h5e5', 1]];
+	foreach ([['otto', $id, 'h5f7'], ['jana', $id, 'h5f7'], [null, $id, 'h5f7'], ['ada', $id + 1, 'h5f7'], ['ada', $id, 'Dxf7'], ['ada', $id, ''], ['ada', $id, 'h5f7 a2a3']] as [$u, $i, $z]) { check($stunde($u)->move($i, $z)->status === 404, "ziehen: $u $i $z"); }
+	foreach (['ada' => 'c4f7', 'ben' => 'h5f7', 'carl' => 'h5f7', 'dora' => 'h5f7', 'emil' => 'c4f7', 'finn' => 'h5e5', 'greta' => 'h5f7', 'hanna' => 'h5f7', 'ivo' => 'h5f7', 'jette' => 'c4f7'] as $u => $z) { check($stunde($u)->move($id, $z)->status === 200, 'Zug von ' . $u); }
+	check($stunde('ada')->move($id, 'h5f7')->status === 200 && $zahl('st_live_moves') === 10 && $sieht('ada')[0]['mine'] === 'h5f7' && $sieht('ben')[0]['mine'] === 'h5f7', 'Ada hat sich umentschieden');
+	$r = $stunde('jana')->look($id)->data; check($r['n'] === 10 && !isset($r['moves']) && !isset($r['line']), 'vorher nur die Anzahl: ' . json_encode($r));
+	foreach (['otto', 'ada', null] as $u) { foreach (['look', 'show', 'end'] as $f) { check($stunde($u)->$f($id)->status === 404, "$f: $u"); } }
+	$r = $stunde('jana')->show($id)->data; $wie = [['h5f7', 7], ['c4f7', 2], ['h5e5', 1]];
 	check($r['shown'] && $r['moves'] === $wie && $r['line'] === 'h5f7' && $r['n'] === 10, 'aufgelöst: ' . json_encode($r));
 	foreach ($ag->m as $u) { check(stripos(json_encode([$r['moves'], array_diff_key($r, ['group' => 1])]), '"' . $u) === false, 'kein Name: ' . $u); }
 	$x = $sieht('emil')[0]; check($x['moves'] === $wie && $x['line'] === 'h5f7' && $x['mine'] === 'c4f7' && !isset($x['n']) && !isset($x['group']), 'Emil sieht die Verteilung und seinen eigenen Zug: ' . json_encode($x));
-	check($an('ada')->move($id, 'h5e5')->status === 404 && $an('jana')->look($id)->data['moves'] === $wie, 'nach dem Auflösen zieht niemand mehr');
+	check($stunde('ada')->move($id, 'h5e5')->status === 404 && $stunde('jana')->look($id)->data['moves'] === $wie, 'nach dem Auflösen zieht niemand mehr');
 	// Die nächste Stellung löscht die Züge der vorigen.
-	$neu = $an('jana')->start(...$matt)->data['id']; check($zahl('st_live') === 1 && $zahl('st_live_moves') === 0 && $an('jana')->look($id)->status === 404 && $an('ada')->move($id, 'h5f7')->status === 404 && $sieht('ada')[0]['mine'] === '', 'nächste Stellung');
+	$neu = $stunde('jana')->start(...$matt)->data['id']; check($zahl('st_live') === 1 && $zahl('st_live_moves') === 0 && $stunde('jana')->look($id)->status === 404 && $stunde('ada')->move($id, 'h5f7')->status === 404 && $sieht('ada')[0]['mine'] === '', 'nächste Stellung');
 	// Wer geht oder keine Rechte mehr hat, ist sofort draußen. Vergessenes gilt nach drei Stunden als beendet.
-	$an('ada')->move($neu, 'h5f7'); $ag->m = ['ben']; check($sieht('ada') === [] && $an('ada')->move($neu, 'c4f7')->status === 404 && count($sieht('ben')) === 1, 'Ada ist gegangen');
-	$sub->of = []; check($sieht('ben') === [] && $an('jana')->look($neu)->status === 404 && $an('jana')->show($neu)->status === 404, 'Jana verwaltet die Gruppe nicht mehr'); $sub->of = $vorher;
+	$stunde('ada')->move($neu, 'h5f7'); $ag->m = ['ben']; check($sieht('ada') === [] && $stunde('ada')->move($neu, 'c4f7')->status === 404 && count($sieht('ben')) === 1, 'Ada ist gegangen');
+	$sub->of = []; check($sieht('ben') === [] && $stunde('jana')->look($neu)->status === 404 && $stunde('jana')->show($neu)->status === 404, 'Jana verwaltet die Gruppe nicht mehr'); $sub->of = $vorher;
 	$spaet = time() + 3 * 3600 + 5; check($live->mine('ben', $spaet) === [] && $live->look('jana', $neu, $spaet) === null && !$live->move('ben', $neu, 'h5f7', $spaet), 'vergessen');
 	$live->clean(time()); check($zahl('st_live') === 1 && $zahl('st_live_moves') === 1, 'Laufendes bleibt'); $live->clean($spaet); check($zahl('st_live') === 0 && $zahl('st_live_moves') === 0, 'aufgeräumt');
-	$id = $an('jana')->start(...$matt)->data['id']; $an('ben')->move($id, 'h5f7'); check($an('jana')->end($id)->status === 200 && $sieht('ben') === [] && $zahl('st_live_moves') === 0 && $an('jana')->end($id)->status === 404, 'beendet');
-	$id = $an('jana')->start(...$matt)->data['id']; $an('ben')->move($id, 'h5f7'); $db->pdo->exec('DELETE FROM st_live'); $live->clean(time()); check($zahl('st_live_moves') === 0, 'Züge ohne Stellung');
+	$id = $stunde('jana')->start(...$matt)->data['id']; $stunde('ben')->move($id, 'h5f7'); check($stunde('jana')->end($id)->status === 200 && $sieht('ben') === [] && $zahl('st_live_moves') === 0 && $stunde('jana')->end($id)->status === 404, 'beendet');
+	$id = $stunde('jana')->start(...$matt)->data['id']; $stunde('ben')->move($id, 'h5f7'); $db->pdo->exec('DELETE FROM st_live'); $live->clean(time()); check($zahl('st_live_moves') === 0, 'Züge ohne Stellung');
 	echo "Aufgaben: nur an die eigene Gruppe, jeder sieht nur seine, wer geht, verschwindet\n";
 }
