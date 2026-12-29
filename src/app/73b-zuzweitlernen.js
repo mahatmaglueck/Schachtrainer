@@ -22,7 +22,7 @@ const zlFelder = w =>
   <p class="ngl" id="zzZH">${esc(T('zw.bis'))}</p><div class="chips lgTc" role="group" aria-labelledby="zzZH" id="zzZ"></div>
   <p class="ngl" id="zzSH">${esc(T('zw.mit'))}</p><div class="seg ngseg" role="group" aria-labelledby="zzSH">${ZL_STUFEN.map(s => `<button type="button" data-st="${s}">${esc(T('zw.' + s))}</button>`).join('')}</div>`;
 // Je Variante andere Längen, dieselben Abschnitte wie beim Lernen allein.
-function zlZuege(w) {
+function zlLaengen(w) {
   const L = ST_LEARNING.sections(zlLinie(w.k), 'w');
   if (!L.includes(w.z)) w.z = L.filter(n => n <= w.z).pop() || L[0];
   $('zzZ').innerHTML = L.map(

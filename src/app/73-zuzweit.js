@@ -71,7 +71,7 @@ function zzSeite(name, art) {
   const malen = () => {
     p.querySelector('[data-w=gast]').textContent = gast();
     p.querySelectorAll('[data-teil]').forEach(e => e.classList.toggle('hide', e.dataset.teil !== w.art));
-    zlZuege(w);
+    zlLaengen(w);
     for (const [k, v] of [
       ['art', w.art],
       ['z', String(w.z)],

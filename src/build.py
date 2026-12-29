@@ -123,6 +123,13 @@ tpl, data = rd("trainer.html").replace("/*__REISE__*/", rd("reise.css")), rd("op
 APP = sorted(f for f in os.listdir(os.path.join(SRC, "app")) if f.endswith(".js"))
 # Zweiter Teil: Was „Heute“ nie anfasst, lädt der Browser erst danach (src/app/00-nachladen.js). Vorher darf keine Datei des ersten
 # Teils etwas daraus benutzen, auch nicht beim Abgleich von Spielständen. Das prüft tests/nachladen-browser.cjs.
+# Alle Bausteine teilen sich einen Namensraum. Ein zweites „function gleicherName“ ersetzt das erste ohne jede Meldung.
+_namen = {}
+for f in APP:
+    for n in re.findall(r"^(?:(?:async )?function\*? ?|(?:const|let|class) )([\w$]+)", rd("app/" + f), re.M):
+        if n in _namen:
+            raise SystemExit(f"{n} gibt es zweimal: in {_namen[n]} und in {f}")
+        _namen[n] = f
 SPAET = [f + ".js" for f in """08-ueben-gegner 10-taktik 10b-unterricht 10c-loesungsweg 10d-rechentiefe 10e-zugliste 11b-partiewerkzeuge 11c-teilen 14b-spielersuche 15-schatten 15b-botwerkzeuge
 18b-meine-partien 33f-lernweg 38-held-trainerseite 42-kartenwelt 43b-nebenabenteuer 44-gegnertraining 46-vorgabe
 48c-partieende 48d-vorbild 55-nachbesprechung 57-inhalte 60-transfer 61-unterricht 62-zeitendspiel
