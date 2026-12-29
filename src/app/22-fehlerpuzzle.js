@@ -107,7 +107,7 @@ function pCurrent(turn) {
 }
 function startP(n) {
   P.turn = {};
-  Z.weg = null;
+  Z.weg = Z.ast = Z.eigen = null;
   const k = P.list[n];
   Object.assign(P, {
     hinted: false,
@@ -468,9 +468,14 @@ function renderPuzzle() {
         lehr,
         folge: cc.folge,
         besser: sanNum(fen0, pvSan(fen0, P.pv, pMate() ? P.step : 3)),
+        liste: !isBook(P.k),
         warum: isBook(P.k) ? cc.warum : '',
         weg: isBook(P.k) ? null : () => zWegAuf(P.k),
       });
+      if (!isBook(P.k)) {
+        Z.ast = P.k;
+        zZugliste();
+      }
       if (P.result !== 'skip') lpAsk(tx);
       src.textContent =
         c && c.src == 'claude'
@@ -571,7 +576,7 @@ function renderCommentP(el, c) {
   zFolge(el, c.folge);
   if (c.besser) {
     const b = document.createElement('p');
-    b.className = 'zbt';
+    b.className = c.liste ? 'zbt vh' : 'zbt';
     const l = document.createElement('span');
     l.className = 'zl';
     l.textContent = 'Lösung';

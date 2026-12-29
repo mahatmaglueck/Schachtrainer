@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("8d3b3ddd2f");
+mehrPasst("26c8cd59ff");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -3465,9 +3465,16 @@ return zlZeilen(roh);
 function zZeileAn() {
 const ab = zAstVor();
 if (ZV) return { id: 'eigen', i: ZV.base - ab + ZV.g.history().length };
+if (!Z.weg && Z.mode === 'puzzle') {
+const n = zAstWeg(Z.ast)?.L.gs.findIndex(g => g.fen() === P.fen) ?? -1;
+return { id: 'weg', i: n < 0 ? 0 : Z.ast - ab + n };
+}
 if (!Z.weg) return { id: 'spiel', i: Z.i - ab };
 const s = Z.weg.steps[Z.weg.i];
-return { id: s.art === 'problem' ? 'folge' : s.art === 'wenn' ? 'wenn' : 'weg', i: Z.ast - ab + s.us.length };
+return {
+id: s.art === 'spiel' ? 'spiel' : s.art === 'problem' ? 'folge' : s.art === 'wenn' ? 'wenn' : 'weg',
+i: Z.ast - ab + s.us.length,
+};
 }
 function zZugliste() {
 if (Z.ast == null || !GV.loaded) return;
@@ -3479,7 +3486,7 @@ function zZeileZu(id, i) {
 const ab = zAstVor(),
 n = i - (Z.ast - ab),
 k = Z.ast;
-if (id === 'spiel') return goPos(ab + i);
+if (id === 'spiel') return Z.mode === 'puzzle' ? zSpielWeg(n) : goPos(ab + i);
 if (id === 'eigen') {
 const us = Z.eigen.us.slice(0, ab + i - Z.eigen.von),
 g = new Chess(GV.fens[Z.eigen.von]);
@@ -3502,6 +3509,23 @@ id === 'folge'
 ),
 );
 Z.weg = weg;
+Z.sel = null;
+renderZen();
+}
+function zSpielWeg(n) {
+const k = Z.ast,
+steps = [];
+for (let j = 0; j <= ZL_WEIT && k + j <= GV.san.length; j++) {
+const m = k + j - 1,
+zug = m < 0 ? '' : sanNum(GV.fens[m], [GV.san[m]]);
+steps.push({
+fen: GV.fens[k],
+us: GV.uci.slice(k, k + j),
+x: [j === 1 ? T('audit.game', { move: zug }) : zug],
+art: 'spiel',
+});
+}
+Z.weg = { steps, i: Math.max(0, n) };
 Z.sel = null;
 renderZen();
 }

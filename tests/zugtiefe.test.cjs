@@ -11,7 +11,7 @@ test('Tiefe und Leiter passen zum Stapel, jede Stufe hat mindestens drei Karten'
 test('Neue Karten: vor dem Ende ist nichts gewonnen, bei „Ungedeckte Figur“ fällt sie ungedeckt mit dem letzten Zug',()=>{
  for(const [id,L] of Object.entries(Z.neu))for(const r of L){const v=W.verlauf(r[1],r[2]);assert.ok(v,r[0]);if(id==='8'){assert.ok(v.zuege.at(-1).lose,r[0]);assert.ok(v.zuege.every(z=>z.vor<=0),r[0])}}
 })
-function welt(elo){const ctx={ST_LEARNING:require('../src/learning.js'),LP_SKILLS:skills,LP_DECK:deck,LP_LEITER:Z.leiter,LP_TIEFEN:Z.tiefe,strategyElo:()=>elo,T:(k,o)=>k+(o?.n??''),ls:{get:(k,d)=>d}}
+function welt(elo){const ctx={HJ:{s:{}},ST_LEARNING:require('../src/learning.js'),LP_SKILLS:skills,LP_DECK:deck,LP_LEITER:Z.leiter,LP_TIEFEN:Z.tiefe,strategyElo:()=>elo,T:(k,o)=>k+(o?.n??''),ls:{get:(k,d)=>d}}
  for(const f of ['52-wiederholung','59-karten','59b-zugtiefe'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/app',f+'.js'),'utf8'),ctx);ctx.s={skills:{},cards:{}}
  ctx.key=(n,k=0)=>deck[8].filter((r,i)=>+Z.tiefe[8][i]===n)[k][0];ctx.los=(n,k,o)=>ctx.lpStufeNeu(ctx.s,8,ctx.key(n,k),o);return ctx}
 test('Der Anfang richtet sich nach der Elo',()=>{for(const [e,n] of [[600,1],[900,2],[1300,3],[1700,4],[2300,5]])assert.equal(welt(e).lpStufe({skills:{},cards:{}},8),n);assert.equal(welt(2300).lpStufe({skills:{},cards:{}},36),3,'nie über die Leiter hinaus');assert.equal(welt(600).lpStufe({skills:{},cards:{}},1),0)})

@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '8d3b3ddd2f') return;
+if (bau === '26c8cd59ff') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -11131,7 +11131,7 @@ return P.turn === turn && Z.open && Z.mode === 'puzzle' && P.state === 'try';
 }
 function startP(n) {
 P.turn = {};
-Z.weg = null;
+Z.weg = Z.ast = Z.eigen = null;
 const k = P.list[n];
 Object.assign(P, {
 hinted: false,
@@ -11488,9 +11488,14 @@ kurz: isBook(P.k) ? cc.kurz : T('audit.game', { move: sanNum(fen0, [GV.san[P.k]]
 lehr,
 folge: cc.folge,
 besser: sanNum(fen0, pvSan(fen0, P.pv, pMate() ? P.step : 3)),
+liste: !isBook(P.k),
 warum: isBook(P.k) ? cc.warum : '',
 weg: isBook(P.k) ? null : () => zWegAuf(P.k),
 });
+if (!isBook(P.k)) {
+Z.ast = P.k;
+zZugliste();
+}
 if (P.result !== 'skip') lpAsk(tx);
 src.textContent =
 c && c.src == 'claude'
@@ -11587,7 +11592,7 @@ el.appendChild(l);
 zFolge(el, c.folge);
 if (c.besser) {
 const b = document.createElement('p');
-b.className = 'zbt';
+b.className = c.liste ? 'zbt vh' : 'zbt';
 const l = document.createElement('span');
 l.className = 'zl';
 l.textContent = 'Lösung';

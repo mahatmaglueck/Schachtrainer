@@ -483,6 +483,12 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 **Verbindlich für alle Bretter** (René, 26.12.2026): Direkt unter dem Brett steht immer dieselbe Zugleiste (`#nav`, in der Analyse `#znav`): Anfang, zurück, Regler, Zug, vor, Ende, Brett drehen. Am Handy, bis 699 px, fehlt der Regler, in der Analyse steht er in einer eigenen Zeile darunter, denn dort zeigt er die wichtigen Momente. Gibt es nichts zu blättern, bleibt sie stehen und die Pfeile sind blass (`navUi`). Der Regler lässt sich antippen (`navZu`). In der Zugleiste steht nie etwas anderes, der goldene Knopf zum Weitergehen gehört in die Kreise. `tests/design-browser.cjs` prüft beides an jedem Brett.
 
+### Zugliste mit Abzweigung und Zugqualität
+
+- **Eine Liste, eine Farbe je Zeichen:** `ZGT` in `00-art.js` ordnet „!!“, „!“, „!?“, „?!“, „?“ und „??“ ihre Farbe zu (`--zg-…`, hell und dunkel). Marke auf dem Brett, Punkt in der Leiste, Karte, Zugleiste, Zugliste und Nachbesprechung nehmen nur diese Farben. Züge ohne Zeichen bleiben neutral. Das Zeichen steht immer dabei, Farbe allein sagt nie etwas.
+- **Abzweigung** (`10e-zugliste.js`): Oben steht die Partie, darunter mit einer Linie der bessere Zug, eine zweite Antwort und eigene Versuche. Immer nur eine Ebene tief, auch am Handy. Der gemeinsame Anfang steht nur in der obersten Zeile.
+- Jeder Zug ist antippbar, das Brett zeigt genau diese Stellung. Die Pfeile laufen durch die gewählte Zeile. Solange eine Aufgabe offen ist, gibt es keine Liste. Prüfung: `tests/zugliste-browser.cjs`.
+
 ### Ein Brett, ein Menüband je Titel
 
 **Verbindlich** (René, 27.12.2026): Es gibt nur einen Aufbau für alle Bretter: Titel, Brett, Zugleiste, Menüband, goldener Knopf, Sprechblasen. Was sich ändert, ist allein das Band, und das richtet sich nach dem Titel (`KS_BAND` in `71g-seitenkreise.js`).
