@@ -6,11 +6,21 @@
    Drei verschiedene Karten allein gelöst: eine Stufe höher. Zweimal hintereinander daneben: eine zurück. */
 const lpTiefe = (id, key) => +LP_TIEFEN[id]?.[LP_DECK[id].findIndex(r => r[0] === key)] || 0;
 const ZT_AB = [800, 1200, 1600, 2000];
-// Der Anfang richtet sich nach der Elo. Danach zählt nur, was man wirklich rechnet.
+/* So weit rechnet jemand meist: die größte Zahl, bei der mindestens drei Aufgaben allein gelangen und öfter gelangen als nicht.
+   Belege sammelt 10d-rechentiefe.js. Unter zehn Belegen heißt es 0, noch nicht bekannt. */
+function rtWeite(L = HJ.s?.tief) {
+  if (!Array.isArray(L) || L.length < 10) return 0;
+  for (let n = 7; n; n--) {
+    const ja = L.filter(x => x[1] && x[0] >= n).length;
+    if (ja >= 3 && ja > L.filter(x => !x[1] && x[0] <= n).length) return n;
+  }
+  return 0;
+}
+// Der Anfang richtet sich danach, wie weit jemand rechnet, einen Zug darüber. Ist das noch nicht bekannt, zählt die Elo.
 function lpStufe(s, id) {
   const l = LP_LEITER[id];
   if (!l) return 0;
-  const n = s.skills[id]?.stufe?.n || 1 + ZT_AB.filter(x => lpStart(s) >= x).length;
+  const n = s.skills[id]?.stufe?.n || (rtWeite() && rtWeite() + 1) || 1 + ZT_AB.filter(x => lpStart(s) >= x).length;
   return Math.max(l[0], Math.min(l[1], n));
 }
 // Wer die Zugzahl vorher nicht wissen will, schaltet sie in den Einstellungen ab.

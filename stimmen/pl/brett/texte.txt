@@ -10344,6 +10344,18 @@ gustav: Spójrz na swoje piony. Który przejdzie?
 [gustav-k084e4ee0]
 gustav: Zacznij od początku. Jakie ruchy warto sprawdzić?
 
+[gustav-k6c4d008c]
+gustav: Na pierwszy rzut oka wygląda dobrze.
+
+[gustav-k1f3f91a9]
+gustav: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest coś lepszego.
+
+[gustav-k38db999d]
+gustav: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
+
+[gustav-k5ea07fb4]
+gustav: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
+
 [gustav-k55858835]
 gustav: Zobacz, możesz dać szacha.
 
@@ -13102,6 +13114,18 @@ erna: Zobacz, który pion przejdzie?
 [erna-k49fdbe13]
 erna: Rozejrzyj się spokojnie. Jakie ruchy warto sprawdzić?
 
+[erna-k24eb632e]
+erna: Na pierwszy rzut oka wygląda dobrze.
+
+[erna-k4c3ffe27]
+erna: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest coś lepszego.
+
+[erna-k16d74b83]
+erna: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
+
+[erna-k5a6a05d2]
+erna: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
+
 [erna-k7b9fd84f]
 erna: Zobacz, możesz dać szacha.
 
@@ -15856,6 +15880,18 @@ theo: Który pion przejdzie?
 
 [theo-k93c71175]
 theo: Jakie ruchy warto sprawdzić?
+
+[theo-k1f529d74]
+theo: Na pierwszy rzut oka wygląda dobrze.
+
+[theo-k33dc0851]
+theo: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest coś lepszego.
+
+[theo-ka3144e75]
+theo: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
+
+[theo-k5c699bdc]
+theo: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
 
 [theo-k10870f7d]
 theo: Zobacz, możesz dać szacha.
@@ -18615,6 +18651,18 @@ fridolin: Który z pionów przejdzie?
 [fridolin-k54b7577b]
 fridolin: Jakie ruchy warto tu sprawdzić?
 
+[fridolin-k162947f1]
+fridolin: Na pierwszy rzut oka wygląda dobrze.
+
+[fridolin-k1b252b6c]
+fridolin: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest coś lepszego.
+
+[fridolin-k6351301a]
+fridolin: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
+
+[fridolin-k6fe674a9]
+fridolin: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
+
 [fridolin-k530a87b6]
 fridolin: Zobacz, możesz dać szacha.
 
@@ -21372,6 +21420,18 @@ irina: Policz ruchy: który pion przejdzie?
 
 [irina-k0c2af332]
 irina: Które dwa ruchy warto policzyć?
+
+[irina-k031fc119]
+irina: Na pierwszy rzut oka wygląda dobrze.
+
+[irina-k09d048d4]
+irina: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest coś lepszego.
+
+[irina-k018503b2]
+irina: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
+
+[irina-kbddfd491]
+irina: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
 
 [irina-k755ef89e]
 irina: Zobacz, możesz dać szacha.

@@ -10236,6 +10236,18 @@ gustav: Schau auf deine Bauern. Welcher kommt durch?
 [gustav-kc1cd2283]
 gustav: Fang vorne an. Welche Züge würdest du prüfen?
 
+[gustav-kf6adf3cb]
+gustav: Das sieht erst einmal gut aus.
+
+[gustav-ka0ff71bb]
+gustav: Das hält auch nach der Antwort. Rechne noch einen Zug weiter, da ist mehr drin.
+
+[gustav-ke39a303c]
+gustav: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
+
+[gustav-ka453fbd6]
+gustav: Auch ein Tausch kann der Anfang sein. Was kannst du schlagen, wenn er zurückgenommen hat?
+
 [gustav-kf6e075eb]
 gustav: Schau mal, du könntest Schach geben.
 
@@ -13015,6 +13027,18 @@ erna: Welcher Bauer kommt durch, Kind?
 [erna-k84750ce7]
 erna: Schau dich in Ruhe um, Kind. Welche Züge würdest du prüfen?
 
+[erna-k975fc9e1]
+erna: Das sieht erst einmal gut aus.
+
+[erna-k228f4ce1]
+erna: Das hält auch nach der Antwort. Rechne noch einen Zug weiter, da ist mehr drin.
+
+[erna-kd5f397ba]
+erna: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
+
+[erna-ke16654b0]
+erna: Auch ein Tausch kann der Anfang sein. Was kannst du schlagen, wenn er zurückgenommen hat?
+
 [erna-k2d5bb109]
 erna: Schau mal, du könntest Schach geben.
 
@@ -15787,6 +15811,18 @@ theo: Welche Figur steht noch nicht gut?
 
 [theo-k426358cf]
 theo: Welcher Bauer kommt durch?
+
+[theo-k27f3e653]
+theo: Das sieht erst einmal gut aus.
+
+[theo-k627cf523]
+theo: Das hält auch nach der Antwort. Rechne noch einen Zug weiter, da ist mehr drin.
+
+[theo-k127fa504]
+theo: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
+
+[theo-k684a997e]
+theo: Auch ein Tausch kann der Anfang sein. Was kannst du schlagen, wenn er zurückgenommen hat?
 
 [theo-kd99bf4a3]
 theo: Schau mal, du könntest Schach geben.
@@ -18567,6 +18603,18 @@ fridolin: Welcher Ihrer Bauern kommt durch?
 [fridolin-kc22e601a]
 fridolin: Welche Züge würden Sie prüfen?
 
+[fridolin-k94217e98]
+fridolin: Das sieht erst einmal gut aus.
+
+[fridolin-k74f9b6e9]
+fridolin: Das hält auch nach der Antwort. Rechnen Sie noch einen Zug weiter, da ist mehr drin.
+
+[fridolin-k4fc121bd]
+fridolin: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
+
+[fridolin-k7c0e2b7f]
+fridolin: Auch ein Tausch kann der Anfang sein. Was können Sie schlagen, wenn er zurückgenommen hat?
+
 [fridolin-k70196b83]
 fridolin: Schauen Sie mal, Sie könnten Schach geben.
 
@@ -21345,6 +21393,18 @@ irina: Zähl die Züge: Welcher Bauer kommt durch?
 
 [irina-k635d4035]
 irina: Welche zwei Züge würdest du durchrechnen?
+
+[irina-k4d850f80]
+irina: Das sieht erst einmal gut aus.
+
+[irina-k1dd10790]
+irina: Das hält auch nach der Antwort. Rechne noch einen Zug weiter, da ist mehr drin.
+
+[irina-kac4311c5]
+irina: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
+
+[irina-kc93eac45]
+irina: Auch ein Tausch kann der Anfang sein. Was kannst du schlagen, wenn er zurückgenommen hat?
 
 [irina-k136c4cc2]
 irina: Schau mal, du könntest Schach geben.

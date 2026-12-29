@@ -135,7 +135,7 @@ function sammeln(){
     ['open.good.develop','Damit kommt eine Figur ins Spiel.'],['help.theo','Vergleiche beide Züge. Was antwortet dein Gegner jeweils?','Vergleichen Sie beide Züge. Was antwortet Ihr Gegner jeweils?']])L(t0(k),'@'+k+'='+(sie&&Sie||du))
    // Hilfe in fünf Stufen und Lösungsweg (10c-loesungsweg.js), die Fragen im Ton des Trainers
    for(const z of ['mate','win','tempo','defend','trade','improve','promote','think'])L(T('goal.'+z+(w==='theo'?'':'.'+w)))
-   for(const k of ['tipp.check','tipp.take','tipp.loes','acht.mate','acht.frei','acht.win','acht.defend','acht.tempo','acht.trade','acht.improve','acht.promote','weg.miss','weg.back','weg.promo','weg.dazu','weg.was','weg.safe','weg.sonst','weg.wenn','weg.wenn2','weg.er.back','weg.er.tausch','merk.t','probe.start','zwei.run','zwei.weg','zwei.nein','own.gut','ende.t','ol.free'])L(T(k))
+   for(const k of ['rt.eins','rt.zwei','rt.spaeter','rt.tausch','tipp.check','tipp.take','tipp.loes','acht.mate','acht.frei','acht.win','acht.defend','acht.tempo','acht.trade','acht.improve','acht.promote','weg.miss','weg.back','weg.promo','weg.dazu','weg.was','weg.safe','weg.sonst','weg.wenn','weg.wenn2','weg.er.back','weg.er.tausch','merk.t','probe.start','zwei.run','zwei.weg','zwei.nein','own.gut','ende.t','ol.free'])L(T(k))
    for(const f of 'pnbrq'){L(T('weg.x.'+f));L(T('weg.er.x.'+f));L(T('weg.end.'+f))}
    for(const k of ['mat','stop','save','better'])L(T('weg.end.'+k))
    for(const k of ['mate','win','tief','defend','tempo','trade','improve','promote','think'])L(T('merk.'+k))

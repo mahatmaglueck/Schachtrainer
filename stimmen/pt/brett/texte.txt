@@ -10344,6 +10344,18 @@ gustav: Olhe para os seus peões. Qual passa?
 [gustav-k7e3676d6]
 gustav: Comece do início. Que lances você examinaria?
 
+[gustav-k6e381974]
+gustav: À primeira vista parece bom.
+
+[gustav-kbc5bc773]
+gustav: Isso aguenta também depois da resposta. Calcule mais um lance, há algo melhor.
+
+[gustav-k28d99600]
+gustav: A ideia está certa. Mas antes precisa acontecer outra coisa.
+
+[gustav-k842e8440]
+gustav: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
+
 [gustav-k1356dc35]
 gustav: Veja, você poderia dar xeque.
 
@@ -13102,6 +13114,18 @@ erna: Qual peão passa, querido?
 [erna-k457f3659]
 erna: Olhe com calma, querido. Que lances você examinaria?
 
+[erna-k8921b766]
+erna: À primeira vista parece bom.
+
+[erna-k2292328d]
+erna: Isso aguenta também depois da resposta. Calcule mais um lance, há algo melhor.
+
+[erna-k3f2ce352]
+erna: A ideia está certa. Mas antes precisa acontecer outra coisa.
+
+[erna-kd6e2156e]
+erna: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
+
 [erna-kb4885e7f]
 erna: Veja, você poderia dar xeque.
 
@@ -15856,6 +15880,18 @@ theo: Qual peão passa?
 
 [theo-k4d60319b]
 theo: Que lances você examinaria?
+
+[theo-kb25bfdec]
+theo: À primeira vista parece bom.
+
+[theo-k5f1655cb]
+theo: Isso aguenta também depois da resposta. Calcule mais um lance, há algo melhor.
+
+[theo-k7283f808]
+theo: A ideia está certa. Mas antes precisa acontecer outra coisa.
+
+[theo-k024191c8]
+theo: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
 
 [theo-k865a936d]
 theo: Veja, você poderia dar xeque.
@@ -18615,6 +18651,18 @@ fridolin: Qual dos peões do senhor passa?
 [fridolin-k1d6bb2bf]
 fridolin: Que lances o senhor examinaria?
 
+[fridolin-k2b88a8b9]
+fridolin: À primeira vista parece bom.
+
+[fridolin-k6c0ea87c]
+fridolin: Isso aguenta também depois da resposta. Calcule mais um lance, há algo melhor.
+
+[fridolin-k261261ed]
+fridolin: A ideia está certa. Mas antes precisa acontecer outra coisa.
+
+[fridolin-kc83d1263]
+fridolin: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
+
 [fridolin-k4ebae2fa]
 fridolin: Veja, você poderia dar xeque.
 
@@ -21372,6 +21420,18 @@ irina: Conte os lances: qual peão passa?
 
 [irina-k4ebc4971]
 irina: Que dois lances você calcularia?
+
+[irina-kc0a4f511]
+irina: À primeira vista parece bom.
+
+[irina-kf34d3ed4]
+irina: Isso aguenta também depois da resposta. Calcule mais um lance, há algo melhor.
+
+[irina-k01947bf5]
+irina: A ideia está certa. Mas antes precisa acontecer outra coisa.
+
+[irina-kf882eb8b]
+irina: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
 
 [irina-k0c636792]
 irina: Veja, você poderia dar xeque.

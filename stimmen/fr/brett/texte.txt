@@ -10344,6 +10344,18 @@ gustav: Regarde tes pions. Lequel passe ?
 [gustav-kafff9ff0]
 gustav: Commence par le début. Quels coups examinerais-tu ?
 
+[gustav-kb7026b91]
+gustav: À première vue, ça a l’air bon.
+
+[gustav-k65bf31de]
+gustav: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mieux.
+
+[gustav-k74dabcbd]
+gustav: L’idée est bonne. Mais il faut d’abord autre chose.
+
+[gustav-k54f421c6]
+gustav: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
+
 [gustav-k24ab03b0]
 gustav: Regarde, tu pourrais donner échec.
 
@@ -13102,6 +13114,18 @@ erna: Quel pion passe, mon petit ?
 [erna-k78dfc265]
 erna: Regarde tranquillement, mon petit. Quels coups examinerais-tu ?
 
+[erna-k9e5c9a13]
+erna: À première vue, ça a l’air bon.
+
+[erna-kde880578]
+erna: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mieux.
+
+[erna-kf2e4c5ef]
+erna: L’idée est bonne. Mais il faut d’abord autre chose.
+
+[erna-ka7b56654]
+erna: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
+
 [erna-k99c10506]
 erna: Regarde, tu pourrais donner échec.
 
@@ -15856,6 +15880,18 @@ theo: Quel pion passe ?
 
 [theo-k49f6d26c]
 theo: Quels coups examinerais-tu ?
+
+[theo-k8a81a629]
+theo: À première vue, ça a l’air bon.
+
+[theo-k87118896]
+theo: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mieux.
+
+[theo-k4e9e1405]
+theo: L’idée est bonne. Mais il faut d’abord autre chose.
+
+[theo-kbcf6848e]
+theo: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
 
 [theo-ke2613648]
 theo: Regarde, tu pourrais donner échec.
@@ -18615,6 +18651,18 @@ fridolin: Lequel de vos pions passe ?
 [fridolin-kf439f402]
 fridolin: Quels coups examineriez-vous ?
 
+[fridolin-ka8465c62]
+fridolin: À première vue, ça a l’air bon.
+
+[fridolin-kbdd7f139]
+fridolin: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mieux.
+
+[fridolin-ka5db241a]
+fridolin: L’idée est bonne. Mais il faut d’abord autre chose.
+
+[fridolin-kc693d687]
+fridolin: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
+
 [fridolin-k2c766009]
 fridolin: Regarde, tu pourrais donner échec.
 
@@ -21372,6 +21420,18 @@ irina: Compte les coups : quel pion passe ?
 
 [irina-kaf10c801]
 irina: Quels deux coups calculerais-tu ?
+
+[irina-k3ef92ffa]
+irina: À première vue, ça a l’air bon.
+
+[irina-k1bbacc51]
+irina: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mieux.
+
+[irina-k9ac3fb42]
+irina: L’idée est bonne. Mais il faut d’abord autre chose.
+
+[irina-k432a396f]
+irina: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
 
 [irina-kc92250c1]
 irina: Regarde, tu pourrais donner échec.

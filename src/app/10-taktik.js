@@ -247,7 +247,7 @@ async function tacNext() {
   TC.pieceShown = false;
   TC.hintStage = 0;
   TC.tipp = 0;
-  TC.weg = TC.probe = TC.line = null;
+  TC.weg = TC.probe = TC.line = TC.rt = null;
   TC.hinted = false;
   TC.help = false;
   TC.done = false;
@@ -777,8 +777,22 @@ function tacAttempt(r) {
         tacDone(true);
         return;
       }
-      tacMiss(r);
+      tacMiss({ ...r, dann: ea?.pv?.[0] });
     });
+    return;
+  }
+  if (tacFree() && rtRechnen(TC.g.fen(), r.u, wegLinie())) {
+    const serial = TC.request,
+      a = new Chess(TC.g.fen());
+    mvUci(a, r.u);
+    TC.busy = true;
+    evalPos(a.fen(), 300)
+      .catch(() => null)
+      .then(e => {
+        if (TC.request !== serial) return;
+        TC.busy = false;
+        if (mode === 'tactic') tacMiss({ ...r, dann: e?.pv?.[0] });
+      });
     return;
   }
   tacMiss(r);
@@ -933,6 +947,7 @@ async function tacDone(ok, from) {
   if (special) epProgress(special, ok);
   try {
     if (!TC.hinted) thinkCount(ok && !TC.help, thinkKey(), TC.startFen);
+    if (ok) rtGeloest();
     hjSave();
   } catch (e) {
     stErr(e);

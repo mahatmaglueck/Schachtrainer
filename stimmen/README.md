@@ -8,17 +8,17 @@ Alles Gesprochene, ein Ordner je Sprache, jeder gleich aufgebaut. **Stimmen** si
 
 | Sprache | Vorlesen | Am Brett |
 |---|---|---|
-| [Deutsch](de/README.md) | 287 von 287 | 4263 von 6458 |
-| [Englisch](en/README.md) | 278 von 278 | 1916 von 6449 |
-| [Spanisch](es/README.md) | 277 von 278 | 1918 von 6454 |
-| [Französisch](fr/README.md) | 277 von 278 | 1918 von 6454 |
-| [Italienisch](it/README.md) | 277 von 278 | 1918 von 6454 |
-| [Japanisch](ja/README.md) | 277 von 278 | 1908 von 6437 |
-| [Niederländisch](nl/README.md) | 277 von 278 | 1187 von 6455 |
-| [Polnisch](pl/README.md) | 277 von 278 | 1187 von 6454 |
-| [Portugiesisch](pt/README.md) | 136 von 278 | 1400 von 6454 |
-| [Russisch](ru/README.md) | 277 von 278 | 1914 von 6449 |
-| [Chinesisch](zh/README.md) | 277 von 278 | 1914 von 6445 |
+| [Deutsch](de/README.md) | 287 von 287 | 4263 von 6478 |
+| [Englisch](en/README.md) | 278 von 278 | 1916 von 6469 |
+| [Spanisch](es/README.md) | 277 von 278 | 1918 von 6474 |
+| [Französisch](fr/README.md) | 277 von 278 | 1918 von 6474 |
+| [Italienisch](it/README.md) | 277 von 278 | 1918 von 6474 |
+| [Japanisch](ja/README.md) | 277 von 278 | 1908 von 6457 |
+| [Niederländisch](nl/README.md) | 277 von 278 | 1187 von 6475 |
+| [Polnisch](pl/README.md) | 277 von 278 | 1187 von 6474 |
+| [Portugiesisch](pt/README.md) | 136 von 278 | 1400 von 6474 |
+| [Russisch](ru/README.md) | 277 von 278 | 1914 von 6469 |
+| [Chinesisch](zh/README.md) | 277 von 278 | 1914 von 6465 |
 
 Die Aufnahmen selbst liegen beim [Release „stimmen“](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/stimmen), je Sprache zwei Dateien. So bleibt das Projekt klein. Dieses Release nie löschen, sonst schweigen die Trainer auf allen Servern.
 

@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("71adf56968");
+mehrPasst("8b3774f21b");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -1355,7 +1355,7 @@ TC.step = 0;
 TC.pieceShown = false;
 TC.hintStage = 0;
 TC.tipp = 0;
-TC.weg = TC.probe = TC.line = null;
+TC.weg = TC.probe = TC.line = TC.rt = null;
 TC.hinted = false;
 TC.help = false;
 TC.done = false;
@@ -1871,7 +1871,21 @@ TC.line = [r.u, ...(ea.pv || [])];
 tacDone(true);
 return;
 }
-tacMiss(r);
+tacMiss({ ...r, dann: ea?.pv?.[0] });
+});
+return;
+}
+if (tacFree() && rtRechnen(TC.g.fen(), r.u, wegLinie())) {
+const serial = TC.request,
+a = new Chess(TC.g.fen());
+mvUci(a, r.u);
+TC.busy = true;
+evalPos(a.fen(), 300)
+.catch(() => null)
+.then(e => {
+if (TC.request !== serial) return;
+TC.busy = false;
+if (mode === 'tactic') tacMiss({ ...r, dann: e?.pv?.[0] });
 });
 return;
 }
@@ -2018,6 +2032,7 @@ serial = TC.request;
 if (special) epProgress(special, ok);
 try {
 if (!TC.hinted) thinkCount(ok && !TC.help, thinkKey(), TC.startFen);
+if (ok) rtGeloest();
 hjSave();
 } catch (e) {
 stErr(e);
@@ -2659,7 +2674,7 @@ return T('acht.' + z);
 if (n === 3) {
 if (m.promotion) return T('tipp.pawn', { file: m.from[0] });
 if (a.in_check() && !a.in_checkmate()) return T('tipp.check');
-if (m.captured && !a.in_checkmate()) return T('tipp.take');
+if (m.captured && !a.in_checkmate()) return T(rtTausch(TC.g.fen(), wegLinie()) ? 'rt.tausch' : 'tipp.take');
 return T('tipp.file', { file: m.to[0] });
 }
 if (n === 4) return coOnL() ? T('lesson.square', { sq: m.from }) : 'Tipp: Diese Figur zieht.';
@@ -2674,16 +2689,23 @@ return esc(tippText(TC.tipp));
 function tippGrund(r) {
 const fen = TC.g.fen();
 let hit = null,
-weg = false;
+weg = false,
+tief = '',
+dann = null;
 try {
 hit = replyExplain(fen, r.u);
 weg = !hit && !!lpRuleLoss(TC.g, r.u);
+const x = rtStufe(fen, r.u, wegLinie());
+rtFehler(x);
+dann = x?.n === 1 && !hit && rtAntwort(fen, r.u, r.dann);
+tief = rtSatz(x, hit, dann);
 } catch (e) {
 stErr(e);
 }
-TC.reply = hit && { fen, line: hit.line };
+TC.reply = hit ? { fen, line: hit.line } : dann ? { fen, line: [r.u, uciOf(dann)] } : null;
 const m = de(r.mv.san);
-if (hit) return hit.text;
+if (hit) return (tief && tief + ' ') + hit.text;
+if (tief) return tief;
 if (weg) return T('tipp.att', { t: r.u.slice(2, 4) });
 return T(TC.p?.own?.mine === r.u ? 'tipp.game' : 'tipp.no', { m });
 }
@@ -3253,6 +3275,74 @@ for (const id of ['zshow', 'zbetter']) {
 $(id).classList.remove('hide', 'pri');
 $(id).disabled = false;
 }
+}
+const RT_MEHR = 1,
+RT_LISTE = 30;
+function rtWert(g, u) {
+const a = new Chess(g.fen()),
+me = a.turn(),
+base = wegBal(a, me),
+m = mvUci(a, u);
+if (!m) return null;
+const brutto = wegBal(a, me) - base;
+return { m, brutto, netto: openMate(a) ? -99 : brutto - wegTake(a) };
+}
+function rtAntwort(fen, u, best) {
+const a = new Chess(fen),
+m = mvUci(a, u),
+x = best && mvUci(new Chess(a.fen()), best);
+if (x) return x;
+let wahl = null;
+for (const x of a.moves({ verbose: true }).filter(x => x.captured)) {
+const b = new Chess(a.fen());
+b.move(x.san);
+const n = THINK_VAL[x.captured] - wegTake(b) + (x.to === m.to ? 0 : 0.1);
+if (!wahl || n > wahl.n) wahl = { n, x };
+}
+return wahl?.x;
+}
+const rtRechnen = (fen, u, line) => !replyExplain(fen, u) && rtStufe(fen, u, line)?.n === 1;
+function rtStufe(fen, u, line) {
+const g = new Chess(fen),
+x = rtWert(g, u);
+if (!x || u === line[0] || 'rbn'.includes(x.m.promotion || '-')) return null;
+const L = wegLauf(fen, line),
+i = L.ms.findIndex(
+(m, i) => i > 1 && i < L.n && uciOf(m) === u && m.captured === x.m.captured && L.ms[i - 1].to !== m.to,
+),
+out = { n: 0, spaeter: i > 0 ? L.ms[i] : null };
+if (x.brutto < 1) return out.spaeter ? out : null;
+const mehr = g.moves({ verbose: true }).some(m => (THINK_VAL[m.captured] || 0) > x.brutto + RT_MEHR);
+if (x.netto <= x.brutto - 1) out.n = mehr ? 0 : 1;
+else if (rtLang(L) > 1 && (L.mate || L.net >= x.netto + RT_MEHR)) out.n = 2;
+return out.n || out.spaeter ? out : null;
+}
+const rtLang = L => (L.n && (L.mate || L.net >= 1) ? Math.ceil(L.n / 2) : 0);
+function rtSatz(r, hit, antwort) {
+if (!r) return '';
+const dann = !hit && antwort ? ' ' + T('rt.antwort', { r: de(antwort.san) }) : '';
+if (r.spaeter) return T('rt.spaeter') + dann;
+if (r.n === 1) return T('rt.eins') + dann;
+return hit ? '' : T('rt.zwei');
+}
+function rtTausch(fen, line) {
+const L = wegLauf(fen, line),
+[a, b, c] = L.ms;
+return rtLang(L) > 1 && !!a?.captured && !!b?.captured && b.to === a.to && !!c?.captured;
+}
+function rtMerken(n, ok) {
+if (n) HJ.s.tief = [...(Array.isArray(HJ.s.tief) ? HJ.s.tief : []), [Math.min(7, n), ok ? 1 : 0]].slice(-RT_LISTE);
+}
+function rtFehler(r) {
+if (TC.rt === TC.step) return;
+TC.rt = TC.step;
+if (r?.n) rtMerken(r.n + 1, false);
+}
+function rtGeloest() {
+const own = TC.p.own,
+line = own ? own.line : TC.sol.slice(1);
+if (TC.help || TC.hinted || !line || (own && (TC.alt || line[0] !== TC.sol[1]))) return;
+rtMerken(rtLang(wegLauf(TC.startFen, line)), true);
 }
 let MTool = { panel: '' };
 const mtDrafts = new Map();
@@ -8203,7 +8293,11 @@ esc(T('class.cards')) +
 esc(T('lp.round', { a: summary.ok, b: summary.n, c: summary.n - summary.ok })) +
 '</p>'
 : '';
+const weit = rtWeite();
 return (
+(weit
+? `<p class="tvPartNote" id="rtBild">${esc(weit === 1 ? T('rt.bild1') : T('rt.bild', { n: weit }))}</p>`
+: '') +
 result +
 Object.entries(s.skills)
 .filter(([id, x]) => LP_SKILLS[id - 1] && (x.start || x.placed))

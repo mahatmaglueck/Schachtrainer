@@ -10344,6 +10344,18 @@ gustav: Kijk naar je pionnen. Welke komt erdoor?
 [gustav-k20423887]
 gustav: Begin vooraan. Welke zetten zou je bekijken?
 
+[gustav-kb721a8b1]
+gustav: Dat ziet er eerst goed uit.
+
+[gustav-k7d1f99b7]
+gustav: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer in.
+
+[gustav-k39e959a0]
+gustav: Het idee klopt. Maar eerst moet er iets anders gebeuren.
+
+[gustav-k007b4ad0]
+gustav: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
+
 [gustav-k02b72a23]
 gustav: Kijk eens, je zou schaak kunnen geven.
 
@@ -13101,6 +13113,18 @@ erna: Welke pion komt erdoor, lieverd?
 
 [erna-kd7ded2db]
 erna: Kijk rustig rond, lieverd. Welke zetten zou je bekijken?
+
+[erna-k87d331a7]
+erna: Dat ziet er eerst goed uit.
+
+[erna-ka4e3b3ad]
+erna: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer in.
+
+[erna-kc37d588a]
+erna: Het idee klopt. Maar eerst moet er iets anders gebeuren.
+
+[erna-k7eac73b6]
+erna: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
 
 [erna-k3230435d]
 erna: Kijk eens, je zou schaak kunnen geven.
@@ -15860,6 +15884,18 @@ theo: Welke pion komt erdoor?
 [theo-ke1fc0f86]
 theo: Welke zetten zou je bekijken?
 
+[theo-k874deda9]
+theo: Dat ziet er eerst goed uit.
+
+[theo-k36b8ce5f]
+theo: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer in.
+
+[theo-ka9f16d08]
+theo: Het idee klopt. Maar eerst moet er iets anders gebeuren.
+
+[theo-k28b98ff8]
+theo: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
+
 [theo-kce826a2b]
 theo: Kijk eens, je zou schaak kunnen geven.
 
@@ -18618,6 +18654,18 @@ fridolin: Welke van uw pionnen komt erdoor?
 [fridolin-ka6b12465]
 fridolin: Welke zetten zou u bekijken?
 
+[fridolin-k7b5e33ac]
+fridolin: Dat ziet er eerst goed uit.
+
+[fridolin-k5fc68dd4]
+fridolin: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer in.
+
+[fridolin-k1ab00197]
+fridolin: Het idee klopt. Maar eerst moet er iets anders gebeuren.
+
+[fridolin-k7f8d394b]
+fridolin: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
+
 [fridolin-k34bed320]
 fridolin: Kijk eens, je zou schaak kunnen geven.
 
@@ -21375,6 +21423,18 @@ irina: Tel de zetten: welke pion komt erdoor?
 
 [irina-k8abb1125]
 irina: Welke twee zetten zou je doorrekenen?
+
+[irina-k82bdcb64]
+irina: Dat ziet er eerst goed uit.
+
+[irina-k6b79c63c]
+irina: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer in.
+
+[irina-k21604b1f]
+irina: Het idee klopt. Maar eerst moet er iets anders gebeuren.
+
+[irina-k588faa93]
+irina: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
 
 [irina-k17330708]
 irina: Kijk eens, je zou schaak kunnen geven.

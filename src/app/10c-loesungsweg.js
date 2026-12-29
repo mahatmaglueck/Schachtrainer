@@ -121,7 +121,7 @@ function tippText(n) {
     if (m.promotion) return T('tipp.pawn', { file: m.from[0] });
     // Bei einem Matt in einem Zug ist „Schach“ keine Hilfe mehr, die Linie schon.
     if (a.in_check() && !a.in_checkmate()) return T('tipp.check');
-    if (m.captured && !a.in_checkmate()) return T('tipp.take');
+    if (m.captured && !a.in_checkmate()) return T(rtTausch(TC.g.fen(), wegLinie()) ? 'rt.tausch' : 'tipp.take');
     return T('tipp.file', { file: m.to[0] });
   }
   if (n === 4) return coOnL() ? T('lesson.square', { sq: m.from }) : 'Tipp: Diese Figur zieht.';
@@ -138,16 +138,24 @@ function tippWeiter() {
 function tippGrund(r) {
   const fen = TC.g.fen();
   let hit = null,
-    weg = false;
+    weg = false,
+    tief = '',
+    dann = null;
   try {
     hit = replyExplain(fen, r.u);
     weg = !hit && !!lpRuleLoss(TC.g, r.u);
+    // Wie weit hat er gerechnet? (10d-rechentiefe.js)
+    const x = rtStufe(fen, r.u, wegLinie());
+    rtFehler(x);
+    dann = x?.n === 1 && !hit && rtAntwort(fen, r.u, r.dann);
+    tief = rtSatz(x, hit, dann);
   } catch (e) {
     stErr(e);
   }
-  TC.reply = hit && { fen, line: hit.line };
+  TC.reply = hit ? { fen, line: hit.line } : dann ? { fen, line: [r.u, uciOf(dann)] } : null;
   const m = de(r.mv.san);
-  if (hit) return hit.text;
+  if (hit) return (tief && tief + ' ') + hit.text;
+  if (tief) return tief;
   if (weg) return T('tipp.att', { t: r.u.slice(2, 4) });
   return T(TC.p?.own?.mine === r.u ? 'tipp.game' : 'tipp.no', { m });
 }

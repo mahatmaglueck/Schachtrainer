@@ -10344,6 +10344,18 @@ gustav: Look at your pawns. Which one gets through?
 [gustav-k0b32e846]
 gustav: Start from the beginning. Which moves would you consider?
 
+[gustav-k1015909c]
+gustav: That looks good at first.
+
+[gustav-ke3d3991a]
+gustav: That still holds after the reply. Look one move further, there is more in it.
+
+[gustav-k143948dc]
+gustav: The idea is right. But something else has to happen first.
+
+[gustav-k3e15d6cb]
+gustav: A trade can be the beginning. What can you capture once he has taken back?
+
 [gustav-k70ba0fab]
 gustav: Look, you could give check.
 
@@ -13099,6 +13111,18 @@ erna: Which pawn gets through, dear?
 [erna-k005f8906]
 erna: Have a calm look around, dear. Which moves would you consider?
 
+[erna-k835d5882]
+erna: That looks good at first.
+
+[erna-ke7e062f0]
+erna: That still holds after the reply. Look one move further, there is more in it.
+
+[erna-kcb6a6236]
+erna: The idea is right. But something else has to happen first.
+
+[erna-k25e241e5]
+erna: A trade can be the beginning. What can you capture once he has taken back?
+
 [erna-k4db9c05d]
 erna: Look, you could give check.
 
@@ -15850,6 +15874,18 @@ theo: Which pawn gets through?
 
 [theo-kac8c9a60]
 theo: Which moves would you consider?
+
+[theo-k4b8dba94]
+theo: That looks good at first.
+
+[theo-k77839912]
+theo: That still holds after the reply. Look one move further, there is more in it.
+
+[theo-k268aa714]
+theo: The idea is right. But something else has to happen first.
+
+[theo-kc7307123]
+theo: A trade can be the beginning. What can you capture once he has taken back?
 
 [theo-k0146e063]
 theo: Look, you could give check.
@@ -18606,6 +18642,18 @@ fridolin: Which of your pawns gets through, would you say?
 [fridolin-kd6c8c04d]
 fridolin: Which moves would you consider, if I may ask?
 
+[fridolin-kf38dd6d9]
+fridolin: That looks good at first.
+
+[fridolin-kc50c7e9f]
+fridolin: That still holds after the reply. Look one move further, there is more in it.
+
+[fridolin-k9a1826b3]
+fridolin: The idea is right. But something else has to happen first.
+
+[fridolin-k356f9454]
+fridolin: A trade can be the beginning. What can you capture once he has taken back?
+
 [fridolin-k229a09ca]
 fridolin: Look, you could give check.
 
@@ -21360,6 +21408,18 @@ irina: Count the moves: which pawn gets through?
 
 [irina-k398b16d0]
 irina: Which two moves would you calculate?
+
+[irina-k1d300251]
+irina: That looks good at first.
+
+[irina-k83aa8037]
+irina: That still holds after the reply. Look one move further, there is more in it.
+
+[irina-k1ac5d34b]
+irina: The idea is right. But something else has to happen first.
+
+[irina-k3d4a1dac]
+irina: A trade can be the beginning. What can you capture once he has taken back?
 
 [irina-k9a90ae42]
 irina: Look, you could give check.

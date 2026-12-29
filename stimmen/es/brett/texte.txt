@@ -10344,6 +10344,18 @@ gustav: Mira tus peones. ¿Cuál pasa?
 [gustav-k84f4aef7]
 gustav: Empieza por el principio. ¿Qué jugadas mirarías?
 
+[gustav-kd0ebad04]
+gustav: A primera vista parece bueno.
+
+[gustav-kd696e5dc]
+gustav: Eso aguanta también tras la respuesta. Calcula una jugada más, hay algo mejor.
+
+[gustav-kc103aada]
+gustav: La idea es correcta. Pero antes tiene que pasar otra cosa.
+
+[gustav-k2e564e51]
+gustav: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
+
 [gustav-kdfac87ac]
 gustav: Mira, podrías dar jaque.
 
@@ -13102,6 +13114,18 @@ erna: ¿Qué peón pasa, cariño?
 [erna-kd880c3ea]
 erna: Mira con calma, cariño. ¿Qué jugadas mirarías?
 
+[erna-ke1e668be]
+erna: A primera vista parece bueno.
+
+[erna-kd84c56e2]
+erna: Eso aguanta también tras la respuesta. Calcula una jugada más, hay algo mejor.
+
+[erna-k5fc9d290]
+erna: La idea es correcta. Pero antes tiene que pasar otra cosa.
+
+[erna-kf4fde943]
+erna: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
+
 [erna-k8f95b0aa]
 erna: Mira, podrías dar jaque.
 
@@ -15856,6 +15880,18 @@ theo: ¿Qué peón pasa?
 
 [theo-k47d7ea83]
 theo: ¿Qué jugadas mirarías?
+
+[theo-kab446acc]
+theo: A primera vista parece bueno.
+
+[theo-kbcfb5e54]
+theo: Eso aguanta también tras la respuesta. Calcula una jugada más, hay algo mejor.
+
+[theo-k73de6ca2]
+theo: La idea es correcta. Pero antes tiene que pasar otra cosa.
+
+[theo-k50711559]
+theo: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
 
 [theo-kb8f55c14]
 theo: Mira, podrías dar jaque.
@@ -18615,6 +18651,18 @@ fridolin: ¿Cuál de sus peones pasa?
 [fridolin-k5084ec06]
 fridolin: ¿Qué jugadas miraría usted?
 
+[fridolin-k6e51fe19]
+fridolin: A primera vista parece bueno.
+
+[fridolin-kc6171f67]
+fridolin: Eso aguanta también tras la respuesta. Calcula una jugada más, hay algo mejor.
+
+[fridolin-kf5fc908d]
+fridolin: La idea es correcta. Pero antes tiene que pasar otra cosa.
+
+[fridolin-kdcaff618]
+fridolin: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
+
 [fridolin-kd8866dab]
 fridolin: Mira, podrías dar jaque.
 
@@ -21372,6 +21420,18 @@ irina: Cuenta las jugadas: ¿qué peón pasa?
 
 [irina-kad5484cc]
 irina: ¿Qué dos jugadas calcularías?
+
+[irina-kc6011201]
+irina: A primera vista parece bueno.
+
+[irina-kebd84edf]
+irina: Eso aguanta también tras la respuesta. Calcula una jugada más, hay algo mejor.
+
+[irina-ka9aaf335]
+irina: La idea es correcta. Pero antes tiene que pasar otra cosa.
+
+[irina-k0dbdb0c0]
+irina: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
 
 [irina-k2e4ba6d3]
 irina: Mira, podrías dar jaque.

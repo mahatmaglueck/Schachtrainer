@@ -10342,6 +10342,18 @@ gustav: 看看你的兵。哪个能冲过去？
 [gustav-ke4292cae]
 gustav: 从头开始。你会考虑哪些走法？
 
+[gustav-ke80676bd]
+gustav: 乍一看不错。
+
+[gustav-kc3ddd24b]
+gustav: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[gustav-k2e8a30a8]
+gustav: 思路是对的。不过之前还得先做一件事。
+
+[gustav-k32ba7820]
+gustav: 兑子也可以是开始。对方吃回之后，你能吃什么？
+
 [gustav-k97192024]
 gustav: 看看，你可以将军。
 
@@ -13091,6 +13103,18 @@ erna: 孩子，哪个兵能冲过去？
 
 [erna-k5e7b2018]
 erna: 孩子，慢慢看。你会考虑哪些走法？
+
+[erna-k0179a313]
+erna: 乍一看不错。
+
+[erna-k6bf8222d]
+erna: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[erna-k53f54a72]
+erna: 思路是对的。不过之前还得先做一件事。
+
+[erna-k4274bbf6]
+erna: 兑子也可以是开始。对方吃回之后，你能吃什么？
 
 [erna-k8fedb8ba]
 erna: 看看，你可以将军。
@@ -15842,6 +15866,18 @@ theo: 哪个兵能冲过去？
 [theo-k0306bb0d]
 theo: 你会考虑哪些走法？
 
+[theo-k131f6105]
+theo: 乍一看不错。
+
+[theo-k445cdce3]
+theo: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[theo-ka814ea40]
+theo: 思路是对的。不过之前还得先做一件事。
+
+[theo-k4a43fe98]
+theo: 兑子也可以是开始。对方吃回之后，你能吃什么？
+
 [theo-k06c2a5cc]
 theo: 看看，你可以将军。
 
@@ -18592,6 +18628,18 @@ fridolin: 您的哪个兵能冲过去？
 [fridolin-ka0a43ce9]
 fridolin: 您会考虑哪些走法？
 
+[fridolin-k7b5922d2]
+fridolin: 乍一看不错。
+
+[fridolin-k4c73e49e]
+fridolin: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[fridolin-k20f2b8bf]
+fridolin: 思路是对的。不过之前还得先做一件事。
+
+[fridolin-k595574cf]
+fridolin: 兑子也可以是开始。对方吃回之后，你能吃什么？
+
 [fridolin-k232b1099]
 fridolin: 看看，你可以将军。
 
@@ -21341,6 +21389,18 @@ irina: 数一数步数：哪个兵能冲过去？
 
 [irina-kd71d5992]
 irina: 你会计算哪两步棋？
+
+[irina-k31c1357a]
+irina: 乍一看不错。
+
+[irina-kdb4d84d6]
+irina: 对手应对之后也站得住。再多算一步，还有更好的。
+
+[irina-k7c4ca557]
+irina: 思路是对的。不过之前还得先做一件事。
+
+[irina-k783bc247]
+irina: 兑子也可以是开始。对方吃回之后，你能吃什么？
 
 [irina-k1a678661]
 irina: 看看，你可以将军。

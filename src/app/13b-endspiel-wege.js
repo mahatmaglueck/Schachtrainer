@@ -109,6 +109,8 @@ Deine Figur ist im Spiel. Am Turnierbrett musst du|Ihre Figur ist im Spiel. Am T
 Decke den Bauern oder greif e4 an, ohne deinen König|Decken Sie den Bauern oder greifen Sie e4 an, ohne Ihren König
 Du hast die Drohung gegen e5 erkannt. Dein Zug|Sie haben die Drohung gegen e5 erkannt. Ihr Zug
 Deine Dame|Ihre Dame
+Rechne noch einen Zug weiter|Rechnen Sie noch einen Zug weiter
+Was kannst du schlagen, wenn|Was können Sie schlagen, wenn
 Ab jetzt brauchst du bis zum Gewinn|Ab jetzt brauchen Sie bis zum Gewinn
 Du kannst auf verschiedene Arten schlagen. Entscheide dich|Sie können auf verschiedene Arten schlagen. Entscheiden Sie sich
 Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es|Ihr Gegner hat gerade gezogen. Was droht er jetzt? Verhindern Sie es

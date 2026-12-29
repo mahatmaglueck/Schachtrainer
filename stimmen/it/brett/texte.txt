@@ -10344,6 +10344,18 @@ gustav: Guarda i tuoi pedoni. Quale passa?
 [gustav-k71714917]
 gustav: Comincia dall’inizio. Quali mosse prenderesti in esame?
 
+[gustav-kd54aa279]
+gustav: A prima vista sembra buona.
+
+[gustav-ka4b72d33]
+gustav: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
+
+[gustav-k5316fffb]
+gustav: L’idea è giusta. Prima però deve succedere altro.
+
+[gustav-k1b55248c]
+gustav: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
+
 [gustav-k27487ed5]
 gustav: Guarda, potresti dare scacco.
 
@@ -13102,6 +13114,18 @@ erna: Quale pedone passa, tesoro?
 [erna-k5ca469ee]
 erna: Guarda con calma, tesoro. Quali mosse prenderesti in esame?
 
+[erna-kdae44bfb]
+erna: A prima vista sembra buona.
+
+[erna-k19cfa21d]
+erna: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
+
+[erna-k7849d1f9]
+erna: L’idea è giusta. Prima però deve succedere altro.
+
+[erna-kbfe26a8a]
+erna: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
+
 [erna-k65e971bf]
 erna: Guarda, potresti dare scacco.
 
@@ -15856,6 +15880,18 @@ theo: Quale pedone passa?
 
 [theo-k1655edda]
 theo: Quali mosse prenderesti in esame?
+
+[theo-kb9104411]
+theo: A prima vista sembra buona.
+
+[theo-kcf28e10b]
+theo: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
+
+[theo-k252d7af3]
+theo: L’idea è giusta. Prima però deve succedere altro.
+
+[theo-k4cc322b4]
+theo: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
 
 [theo-k81b5d6ed]
 theo: Guarda, potresti dare scacco.
@@ -18615,6 +18651,18 @@ fridolin: Quale dei Suoi pedoni passa?
 [fridolin-k7f8993fa]
 fridolin: Quali mosse prenderebbe in esame?
 
+[fridolin-kc77a22f4]
+fridolin: A prima vista sembra buona.
+
+[fridolin-kc5079a7a]
+fridolin: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
+
+[fridolin-k15446512]
+fridolin: L’idea è giusta. Prima però deve succedere altro.
+
+[fridolin-kc964cc2b]
+fridolin: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
+
 [fridolin-k8a27fda0]
 fridolin: Guarda, potresti dare scacco.
 
@@ -21372,6 +21420,18 @@ irina: Conta le mosse: quale pedone passa?
 
 [irina-k2410f21e]
 irina: Quali due mosse calcoleresti?
+
+[irina-k3ad7e06c]
+irina: A prima vista sembra buona.
+
+[irina-k5efdbc52]
+irina: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
+
+[irina-k554ea6ca]
+irina: L’idea è giusta. Prima però deve succedere altro.
+
+[irina-kac1dd4b3]
+irina: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
 
 [irina-k3bd3aa38]
 irina: Guarda, potresti dare scacco.
