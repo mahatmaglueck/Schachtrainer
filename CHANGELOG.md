@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.20 – 2026-12-29
+
+- **Eröffnung zu zweit lernen**: Zwei Menschen lernen dieselbe Eröffnung an einem Brett, jeder mit seiner Farbe. Du findest es unter **Spielen → Zu zweit am Brett** und auf der Seite **Eröffnungen**. Zur Wahl stehen alle Eröffnungen der App und wie viele Züge ihr üben wollt.
+- **Drei Stufen**: Beim **Ansehen** zeigt ein Pfeil den Zug, und der Trainer erklärt die Züge beider Seiten. **Abwechselnd** findet jeder seine Züge selbst und bekommt bei Bedarf einen Hinweis. **Auswendig** geht es ohne Hilfe.
+- **Danach** spielt ihr aus der Stellung weiter oder tauscht die Farben.
+- **Auf dem elektronischen Brett** leuchtet der gezeigte Zug, und nach einem falschen Zug die richtige Figur.
+- In deinen Lernstand kommen nur deine eigenen Züge.
+
 ## 1.95.19 – 2026-12-29
 
 - **Zu zweit am Brett**: Unter **Spielen**, Reihe „Gegner“, spielst du gegen jemanden, der neben dir sitzt. Du trägst den Namen ein und wählst, wer Weiß hat und ob eine Uhr läuft. Ein eigenes Konto braucht die andere Person nicht.

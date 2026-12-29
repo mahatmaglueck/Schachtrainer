@@ -794,7 +794,7 @@ function draw() {
     sel,
     marks: mk,
     dests: mini ? mgDests() : undefined,
-    move: !strategyField(),
+    move: !strategyField() && (mode !== 'duo' || zzDarf()),
     onTap: n => tap(n, parse(curFen())),
   });
   animate(B);

@@ -408,30 +408,30 @@ function olFreiGut(o) {
   olFrei(o, f.sauber);
 }
 function olFreiFalsch(o, von, nach) {
-  const f = o.frei,
-    pos = lineFullFen(line, ply),
+  const f = o.frei;
+  f.knopf = true;
+  f.sauber = false;
+  f.wort = lehrSie(olWarum(line, ply, von + nach));
+}
+// Warum der Zug u an der Stelle i dieser Variante nicht passt
+function olWarum(l, i, u) {
+  const pos = lineFullFen(l, i),
     nachZug = u => {
       const g = new Chess(pos),
         m = mvUci(g, u);
       return { g, m };
     },
-    { g, m } = nachZug(von + nach),
-    soll = nachZug(line.uci[ply]);
-  f.knopf = true;
-  f.sauber = false;
+    { g, m } = nachZug(u),
+    soll = nachZug(l.uci[i]);
   // Steht der Zug in einer anderen Eröffnung an derselben Stelle, ist er gut, nur hier nicht dran.
-  const auch = DATA.some(d =>
-    d.lines.some(l => l.uci[ply]?.slice(0, 4) === von + nach && l.fen[ply] === line.fen[ply]),
-  );
-  f.wort = lehrSie(
-    auch
-      ? T('ol.also', { m: de(soll.m.san) })
-      : openMate(g)
-        ? T('ol.mate', { m: de(m.san) })
-        : openWorst(g).loss > openWorst(soll.g).loss
-          ? T('ol.loses', { m: de(m.san) })
-          : T('ol.other', { m: de(m.san) }),
-  );
+  const auch = DATA.some(d => d.lines.some(x => x.uci[i]?.slice(0, 4) === u.slice(0, 4) && x.fen[i] === l.fen[i]));
+  return auch
+    ? T('ol.also', { m: de(soll.m.san) })
+    : openMate(g)
+      ? T('ol.mate', { m: de(m.san) })
+      : openWorst(g).loss > openWorst(soll.g).loss
+        ? T('ol.loses', { m: de(m.san) })
+        : T('ol.other', { m: de(m.san) });
 }
 // Die nächste Lektion dieser Eröffnung, auch wenn der Lernplan heute keine mehr vorsieht
 function olFolge(o) {

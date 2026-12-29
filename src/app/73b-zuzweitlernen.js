@@ -1,0 +1,212 @@
+/* ================= Eine Eröffnung zu zweit lernen (Wunsch von René, 28.12.2026) =================
+   Zwei Menschen lernen dieselbe Variante an einem Brett, jeder spielt seine Farbe. Der Trainer erklärt die Züge beider Seiten.
+   Drei Stufen: ansehen (ein Pfeil zeigt den Zug), abwechselnd (jeder findet seinen selbst, auf Wunsch mit Tipp), auswendig.
+   Danach spielen beide aus der Stellung weiter oder tauschen die Farben. Es läuft im Modus „duo“ (73-zuzweit.js), ZZ.lern ist die Lektion.
+   Zum Lernstand zählen nur die Züge der angemeldeten Person. */
+const ZL_STUFEN = ['see', 'guide', 'recall'];
+const zlName = (d, l) => d.key + '|' + l.name;
+const zlLinie = k => {
+  for (const d of DATA) for (const l of d.lines) if (zlName(d, l) === k) return l;
+  return REP[0].line;
+};
+const zlSchluessel = l => zlName(DATA.find(d => d.lines.includes(l)) || DATA[0], l);
+
+/* ---------- Auf der Startseite ---------- */
+const zlVorgabe = () => ({
+  k: ls.get('ot-duo-l') || zlSchluessel(REP[0].line),
+  z: +ls.get('ot-duo-z') || 3,
+  st: 'see',
+});
+const zlFelder = w =>
+  `<label class="lgName">${esc(T('theme.opening'))}<select id="zzL">${DATA.map(d => `<optgroup label="${esc(d.label + ' · ' + trRaw(d.name))}">${d.lines.map(l => `<option value="${esc(zlName(d, l))}"${zlName(d, l) === w.k ? ' selected' : ''}>${esc(trRaw(l.name))}</option>`).join('')}</optgroup>`).join('')}</select></label>
+  <p class="ngl" id="zzZH">${esc(T('zw.bis'))}</p><div class="chips lgTc" role="group" aria-labelledby="zzZH" id="zzZ"></div>
+  <p class="ngl" id="zzSH">${esc(T('zw.mit'))}</p><div class="seg ngseg" role="group" aria-labelledby="zzSH">${ZL_STUFEN.map(s => `<button type="button" data-st="${s}">${esc(T('zw.' + s))}</button>`).join('')}</div>`;
+// Je Variante andere Längen, dieselben Abschnitte wie beim Lernen allein.
+function zlZuege(w) {
+  const L = ST_LEARNING.sections(zlLinie(w.k), 'w');
+  if (!L.includes(w.z)) w.z = L.filter(n => n <= w.z).pop() || L[0];
+  $('zzZ').innerHTML = L.map(
+    n => `<button type="button" class="chip" data-z="${n}">${esc(T('zw.n', { n }))}</button>`,
+  ).join('');
+}
+
+/* ---------- Lektion ---------- */
+function zlStart(n, ich, w) {
+  const l = zlLinie(w.k);
+  zzAuf({
+    n,
+    ich,
+    tc: 'off',
+    g: new Chess(),
+    t: { w: 0, b: 0 },
+    uhr: [],
+    lern: {
+      ...w,
+      l,
+      halb: Math.min(l.uci.length, 2 * w.z),
+      fehl: {},
+      tipps: new Set(),
+      versuch: 0,
+      wort: T('zw.s.' + w.st),
+      pfeil: w.st === 'see' ? l.uci[0] : '',
+      fertig: false,
+    },
+  });
+}
+const zlNochmal = (st, tausch) => {
+  const { k, z } = ZZ.lern;
+  zlStart(ZZ.n, tausch ? zzAnders(ZZ.ich) : ZZ.ich, { k, z, st });
+};
+const zlSan = (u, i = zzZahl()) => {
+  const m = mvUci(new Chess(lineFullFen(ZZ.lern.l, i)), u);
+  return m ? de(m.san) : u.slice(2, 4);
+};
+// Ganzen Zug zeigen: Pfeil am Bildschirm, beide Felder auf dem elektronischen Brett
+function zlZeigen() {
+  const L = ZZ.lern,
+    u = L.l.uci[zzZahl()];
+  L.pfeil = u;
+  L.wort = T('zw.zeig', { m: zlSan(u) });
+}
+function zlZug(u) {
+  const L = ZZ.lern,
+    i = zzZahl();
+  if (L.fertig) return;
+  if (u.slice(0, 4) !== L.l.uci[i].slice(0, 4)) return zlFalsch(L, i, u);
+  mvUci(ZZ.g, L.l.uci[i]);
+  L.versuch = 0;
+  L.wort = '';
+  L.pfeil = L.st === 'see' ? L.l.uci[i + 1] || '' : '';
+  hintSq = null;
+  VW.k = null;
+  if (i + 1 >= L.halb) zlFertig(L);
+  draw();
+}
+function zlFalsch(L, i, u) {
+  L.versuch++;
+  if (L.st !== 'see') L.fehl[i] = (L.fehl[i] || 0) + 1;
+  // Wer zweimal danebenliegt, sieht den Zug. Auswendig gibt es einen Versuch mehr.
+  if (L.st === 'see') zlZeigen();
+  else if (L.versuch > (L.st === 'guide' ? 1 : 2)) {
+    L.tipps.add(i);
+    zlZeigen();
+  } else if (L.st === 'guide') {
+    hintSq = L.l.uci[i].slice(0, 2);
+    L.wort = olWarum(L.l, i, u);
+  } else L.wort = `${zlSan(u, i)} ist nicht der Theoriezug. Versuch es nochmal.`;
+  // Auch derselbe Satz gleich noch einmal ist zu hören.
+  VLB.seen = { ...VLB.seen, coach: '' };
+  // Auf dem elektronischen Brett steht die Figur noch falsch. Bis sie zurück ist, zählt nichts davon.
+  if (BG.zustand === 'an' && BG.stellung) {
+    EB.sperre = BG.stellung;
+    EB.da = false;
+  }
+  sel = null;
+  draw();
+}
+// Erst die Figur, dann der ganze Zug
+function zlTippen() {
+  const L = ZZ.lern,
+    i = zzZahl();
+  if (!L || L.fertig || L.pfeil) return;
+  L.tipps.add(i);
+  VW.k = null;
+  if (hintSq) zlZeigen();
+  else {
+    hintSq = L.l.uci[i].slice(0, 2);
+    L.wort = T('lesson.square', { sq: hintSq });
+  }
+  draw();
+}
+const zlSumme = (L, c) => Object.entries(L.fehl).reduce((s, [i, n]) => s + (+i % 2 === (c === 'b' ? 1 : 0) ? n : 0), 0);
+function zlFertig(L) {
+  L.fertig = true;
+  L.pfeil = '';
+  zlMerken(L);
+  const a = zlSumme(L, ZZ.ich),
+    b = zlSumme(L, zzAnders(ZZ.ich));
+  L.wort =
+    L.st !== 'recall'
+      ? T('zw.e.' + L.st)
+      : a + b
+        ? T('zw.e.fehl', { a: zzName(ZZ.ich), x: a, b: ZZ.n, y: b })
+        : T(L.tipps.size ? 'zw.e.tipp' : 'zw.e.recall');
+}
+// Nur die eigenen Züge zählen. Die andere Person übt ohne Lernstand mit.
+function zlMerken(L) {
+  const side = ZZ.ich,
+    eigen = i => +i % 2 === (side === 'b' ? 1 : 0),
+    count = Math.min(L.z, ST_LEARNING.ownCount(L.l, side)),
+    m = lmGet(),
+    alt = m[L.l.name] || {},
+    now = Date.now(),
+    r = {
+      errors: zlSumme(L, side),
+      hints: [...L.tipps].filter(eigen).length,
+      mistakes: Object.fromEntries(Object.entries(L.fehl).filter(([i]) => eigen(i))),
+    },
+    passt = REP.some(x => x.line === L.l && x.side === side);
+  let passed = L.st !== 'recall' || !(r.errors + r.hints);
+  // Ausführliche Verläufe gibt es nur für die vier Eröffnungen des Lernwegs (Grenze des Lernstands, siehe olLegacyResult).
+  if (REP.some(x => x.line === L.l) && (passt || !alt.n || alt.learning)) {
+    const rec = ST_LEARNING.record(alt, L.l, side, count, L.st, r, now);
+    passed = rec.passed;
+    // „Sitzt“ und die Termine der ganzen Variante gehören der Farbe, die man dort lernt.
+    if (!passt) for (const k of ['clean', 'box', 'due']) rec.entry[k] = alt[k];
+    m[L.l.name] = rec.entry;
+  } else if (L.st === 'recall') {
+    m[L.l.name] = {
+      ...alt,
+      updated: now,
+      n: (alt.n || 0) + 1,
+      clean: !!alt.clean || (passed && count === ST_LEARNING.ownCount(L.l, side)),
+    };
+  } else return;
+  ls.set('ot-lm', JSON.stringify(m));
+  stPush('lm');
+  TV.sk = null;
+  tdEvent('opening', { name: L.l.name, side, count, stage: L.st, passed });
+}
+// Nach dem letzten Zug der Variante geht es als freie Partie weiter.
+function zlFrei() {
+  zzPlatz(() => {
+    ZZ.lern = null;
+    boardClear();
+    zzMerken();
+    draw();
+  });
+}
+
+/* ---------- Ansicht ---------- */
+function zlBlase(n, bis) {
+  const L = ZZ.lern,
+    // Beim Aufsagen verriete die Erklärung nichts, sie hielte nur auf. Danach lässt sich alles nachlesen.
+    sinn = bis && (L.st !== 'recall' || (L.fertig && bis < n)) ? zugText(L.l, bis - 1) : '',
+    wort = bis === n ? L.wort : '',
+    tx = [L.fertig || !wort ? sinn : '', wort]
+      .filter(Boolean)
+      .map(t => esc(lehrSie(t)))
+      .join('<br><br>');
+  if (!tx) return '';
+  return coOnL() ? coBubHTML(tx) : `<p data-ui="flush">${tx}</p>`;
+}
+function zlTaten() {
+  const L = ZZ.lern;
+  if (!L) return [];
+  const tausch = { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zlNochmal('see', true) },
+    frei = { k: 'frei', ic: 'swords', t: trRaw('Weiterspielen'), f: zlFrei },
+    st = ZL_STUFEN[ZL_STUFEN.indexOf(L.st) + 1];
+  return [
+    !L.fertig && L.st !== 'see' && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+    L.fertig && tausch,
+    { k: 'nochmal', ic: 'neustart', t: stT(['Nochmal', 'Again']), f: () => zlNochmal(L.st) },
+    !L.fertig && tausch,
+    L.fertig && st && frei,
+    L.fertig && (st ? { k: 'stufe', gold: true, t: T('zw.' + st), f: () => zlNochmal(st) } : { ...frei, gold: true }),
+  ];
+}
+KS_BAND.push([() => mode === 'duo' && ZZ.lern, zlTaten]);
+{
+  const a0 = extArrows;
+  extArrows = () => (mode === 'duo' ? (ZZ.lern?.pfeil && !vwOk() ? [['b', ZZ.lern.pfeil.slice(0, 4)]] : []) : a0());
+}

@@ -59,7 +59,7 @@ function ebSpiel() {
       id: 'duo-' + ZZ.id,
       g: ZZ.g,
       ich: ZZ.g.turn(),
-      dran: true,
+      dran: !ZZ.lern?.fertig,
       beide: true,
       ruhe: EB_RUHE,
       zug: (m, ms) => zzZug(m.from + m.to + (m.promotion || ''), ms),
@@ -262,7 +262,10 @@ function ebPruefen() {
     if (S.warnung && letzter) return ebWarnen(letzter);
     ebSagen('');
     // Ein Tipp des Trainers leuchtet auch auf dem Brett: erst die Figur, dann der ganze Zug.
-    const tipp = mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
+    const tipp =
+      mode === 'duo'
+        ? ZZ.lern?.pfeil || hintSq
+        : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
     return ebLicht(tipp ? tipp.slice(0, 4).match(/../g) : []);
   }
   // Warnt der Trainer und du stellst den Zug auf dem Brett zurück, ist er zurückgenommen.
