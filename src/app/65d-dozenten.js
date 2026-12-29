@@ -27,11 +27,47 @@ function dzGruppe(g, i) {
     karten.length
       ? tdGroup('dzG' + i, g.name, karten, true, zahl)
       : `<section class="tdGroup"><div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div></section>`
-  }${
+  }${n ? `<div data-dzweak="${i}">${dzSchwer(g, i)}</div>` : ''}${
     n
       ? `<ul class="dzListe">${g.members.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>`
       : ''
   }</div>`;
+}
+/* ---------- Was der ganzen Gruppe schwerfällt ----------
+   Nur Werte der Gruppe, nie von Einzelnen (GroupWeak.php). weak: null, solange zu wenige genug geübt haben, leer, wenn nichts schwerfällt.
+   Kommt nach der Übersicht. Bis dahin und ohne Netz fehlt die Reihe einfach. */
+function dzSchwer(g, i) {
+  if (!DZ.weak?.has(g.id)) return '';
+  const L = DZ.weak.get(g.id);
+  return L
+    ? tdGroup(
+        'dzW' + i,
+        T('dz.weak'),
+        L.filter(x => dzWahl('tac').includes(x.item)).map(x => ({
+          id: 'w' + x.item,
+          t: T('theme.' + x.item),
+          r: T('dz.weak.r', { n: x.of10 }),
+          art: dzArt({ kind: 'tac', item: x.item }),
+          attr: `data-dzub="${x.item}"`,
+        })),
+        true,
+      )
+    : `<section class="tdGroup"><div class="tdGroupH"><h3>${esc(T('dz.weak'))}</h3></div><p class="hint">${esc(T('dz.weak.few'))}</p></section>`;
+}
+async function dzSchwerLoad(w) {
+  const zeig = () =>
+    w.querySelectorAll('[data-dzweak]').forEach(el => {
+      const g = DZ.groups[+el.dataset.dzweak];
+      el.innerHTML = dzSchwer(g, el.dataset.dzweak);
+      el.querySelectorAll('[data-dzub]').forEach(b => (b.onclick = () => dzNeu(g, w, b.dataset.dzub)));
+    });
+  zeig();
+  try {
+    DZ.weak = new Map((await api('/api/groups/weak')).groups.map(x => [x.id, x.weak]));
+    if (w.isConnected) zeig();
+  } catch (e) {
+    stErr(e);
+  }
 }
 async function dzOpen() {
   const w = hjPage('dozw', esc(T('dz.title')), `<p class="hint" role="status">${esc(T('dz.load'))}</p>`);
@@ -59,6 +95,7 @@ async function dzPaint(w, fokus) {
       }),
   );
   if (fokus) box.querySelector(fokus)?.focus();
+  dzSchwerLoad(w);
 }
 
 /* ---------- Eine laufende Aufgabe: wer ist fertig, bis wann, zurücknehmen ----------
@@ -200,16 +237,17 @@ const dzTage = () => [
   [hjToday(-7), T('dz.week')],
   [hjToday(-14), T('dz.weeks')],
 ];
-function dzNeu(g, w) {
+// thema: das Taktikthema, wenn es schon feststeht
+function dzNeu(g, w, thema = 'fork') {
   // Alle sind gewählt, nur man selbst nicht.
   const D = (DZ.neu = {
     kind: 'tac',
-    item: 'fork',
+    item: thema,
     goal: 5,
     to: new Set(g.members.map(m => m.uid).filter(u => u !== window.__NC?.uid)),
     due: hjToday(-7),
     datum: false,
-    mehr: false,
+    mehr: dzWahl('tac').indexOf(thema) >= DZ_KURZ,
     text: '',
     sol: '',
     pos: null,

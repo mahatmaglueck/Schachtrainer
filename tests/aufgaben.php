@@ -7,6 +7,8 @@ namespace OCP {
 	interface IUser {}
 	class IUserSession { public function __construct(private ?string $uid) {} public function getUser() { return $this->uid === null ? null : new \Mensch($this->uid); } }
 	class IGroupManager { public array $all = []; public function getUserGroups($u): array { return array_filter($this->all, fn ($g) => $g->inGroup($u)); } }
+	interface ICache {}
+	interface ICacheFactory {}
 	class IUserManager { public array $off = []; public array $gone = [];
 		public function get(string $uid) { return in_array($uid, $this->gone, true) ? null : new \Mensch($uid, !in_array($uid, $this->off, true)); } }
 }
@@ -22,6 +24,7 @@ namespace {
 		public function getDisplayName(): string { return ucfirst($this->uid); }
 		public function isEnabled(): bool { return $this->on; }
 	}
+	class Merker implements OCP\ICache, OCP\ICacheFactory { public array $d = []; public function createDistributed(string $p = ''): OCP\ICache { return $this; } public function get(string $k) { return $this->d[$k] ?? null; } public function set(string $k, $v, int $ttl = 0): bool { $this->d[$k] = $v; return $ttl === 86400; } }
 	class Gruppe implements OCP\IGroup {
 		public function __construct(private string $id, public array $m) {}
 		public function getGID(): string { return $this->id; }
@@ -34,6 +37,7 @@ namespace {
 	require __DIR__ . '/../lib/Service/Puzzles.php';
 	require __DIR__ . '/../lib/Service/Groups.php';
 	require __DIR__ . '/../lib/Service/Tasks.php';
+	require __DIR__ . '/../lib/Service/GroupWeak.php';
 	require __DIR__ . '/../lib/Controller/GroupController.php';
 	use OCA\Schachtrainer\Service\Tasks;
 	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Aufgaben: ' . $what); } }
@@ -44,8 +48,8 @@ namespace {
 	$ag = new Gruppe('ag', ['ada', 'ben', 'carl']);
 	$sub->of = ['jana' => ['ag' => $ag], 'otto' => ['alt' => new Gruppe('alt', ['dora'])]];
 	$sub->users = $users; $nc = new OCP\IGroupManager(); $nc->all = [$ag, $sub->of['otto']['alt'], $leer = new Gruppe('leer', ['ada'])];
-	$groups = new OCA\Schachtrainer\Service\Groups($sub, $users, $nc); $tasks = new Tasks($db, $groups);
-	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks);
+	$groups = new OCA\Schachtrainer\Service\Groups($sub, $users, $nc); $tasks = new Tasks($db, $groups); $merker = new Merker(); $weak = new OCA\Schachtrainer\Service\GroupWeak($db, $groups, $merker);
+	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks, $weak);
 	$bald = gmdate('Y-m-d', time() + 7 * 86400);
 	$zahl = fn (string $t) => (int)$db->pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn();
 
@@ -156,5 +160,28 @@ namespace {
 	$tasks->clean(time()); check($zahl('st_task_people') === 1 && !str_contains(json_encode($db->pdo->query('SELECT * FROM st_task_people')->fetchAll()), 'Zentrum'), 'Adas Antworten sind gelöscht'); $ag->m = ['ada', 'ben', 'carl'];
 	$sub->of = []; $tasks->clean(time()); $sub->of = $vorher; check($zahl('st_task_people') === 1, 'Ohne Dozenten bleibt es bis zum Ablauf');
 	$tasks->clean($in(7)); check($zahl('st_tasks') === 1, 'eine Woche nach dem Termin noch da'); $tasks->clean($in(9)); check($zahl('st_tasks') === 0 && $zahl('st_task_people') === 0, 'abgelaufen und gelöscht');
+
+	// Was der Gruppe schwerfällt: nur Werte der ganzen Gruppe, erst ab fünf Personen mit genug Aufgaben.
+	$db->pdo->exec('CREATE TABLE st_pres (user_id TEXT, pid TEXT, ok INTEGER, help INTEGER, ts INTEGER); CREATE TABLE st_puzzles (id TEXT PRIMARY KEY, themes TEXT)');
+	foreach (['fork' => 'fork short', 'pin' => 'pin middlegame', 'skewer' => 'skewer', 'mateIn2' => 'mateIn2 sacrifice', 'endgame' => 'endgame', 'fremd' => 'kingsideAttack'] as $k => $th) { foreach (range(1, 10) as $i) { $db->pdo->exec("INSERT INTO st_puzzles VALUES ('$k$i', '$th')"); } }
+	$ueben = function (string $uid, string $thema, int $geloest, int $n, int $tage = 1, int $hilfe = 0) use ($db): void { foreach (range(1, $n) as $i) { $db->pdo->prepare('INSERT INTO st_pres VALUES (?, ?, ?, ?, ?)')->execute([$uid, $thema . $i, $i <= $geloest + $hilfe ? 1 : 0, $i > $geloest && $i <= $geloest + $hilfe ? 1 : 0, time() - $tage * 86400]); } };
+	$schwer = function (string $uid = 'jana', bool $frisch = true) use ($als, $merker) { if ($frisch) { $merker->d = []; } return $als($uid)->weak()->data['groups'][0]['weak'] ?? null; };
+	$ag->m = ['ada', 'ben', 'carl', 'dora', 'jana'];
+	foreach ($ag->m as $u) { $ueben($u, 'fork', 1, 5); }
+	check($schwer() === null, 'Jana selbst zählt nicht, vier sind zu wenige'); $ag->m[] = 'emil';
+	check($schwer() === null, 'fünf Mitglieder, aber nur vier haben geübt'); $ueben('emil', 'fork', 0, 2); check($schwer() === null, 'zwei Aufgaben sind zu wenige');
+	$db->pdo->exec("DELETE FROM st_pres WHERE user_id = 'emil'"); $ueben('emil', 'fork', 1, 5, 200); check($schwer() === null, 'Altes zählt nicht');
+	$db->pdo->exec("DELETE FROM st_pres WHERE user_id = 'emil'"); $ueben('emil', 'fork', 1, 5, 1, 2); check($schwer() === [['item' => 'fork', 'of10' => 2]], 'mit Hilfe gelöst zählt nicht: ' . json_encode($schwer()));
+	// Alle zählen gleich viel: Zehnmal alles richtig wiegt nicht mehr als dreimal.
+	foreach (['ada', 'ben', 'carl', 'dora'] as $u) { $ueben($u, 'pin', 0, 3); $ueben($u, 'skewer', 3, 4); $ueben($u, 'mateIn2', 0, 3); $ueben($u, 'endgame', 0, 3); $ueben($u, 'fremd', 0, 3); }
+	$ueben('emil', 'pin', 10, 10); $ueben('emil', 'skewer', 3, 4); $ueben('emil', 'mateIn2', 0, 3); $ueben('emil', 'endgame', 0, 3); $ueben('emil', 'fremd', 0, 3);
+	$w = $schwer(); check($w === [['item' => 'mateIn2', 'of10' => 1], ['item' => 'sacrifice', 'of10' => 1], ['item' => 'fork', 'of10' => 2]], 'höchstens drei, das schwerste zuerst, nie null von zehn, nur Themen zum Aufgeben: ' . json_encode($w));
+	$db->pdo->exec("DELETE FROM st_pres WHERE pid LIKE 'mateIn2%' OR pid LIKE 'fork%'"); check($schwer() === [['item' => 'pin', 'of10' => 2]], 'zehnmal richtig wiegt nicht mehr als dreimal falsch');
+	check(!preg_match('/ada|ben|carl|dora|emil/', json_encode($als('jana')->weak()->data)) && array_keys($als('jana')->weak()->data['groups'][0]) === ['id', 'weak'], 'keine Namen, keine Anzahl');
+	// Einen Tag lang derselbe Wert, auch wenn jemand gerade etwas gelöst hat.
+	$db->pdo->exec("UPDATE st_pres SET ok = 1, help = 0"); check($schwer('jana', false) === [['item' => 'pin', 'of10' => 2]] && $schwer() === [], 'steht einen Tag fest, danach fällt nichts mehr schwer');
+	foreach (['ada', null] as $uid) { check($als($uid)->weak()->status === 403, 'nur für die eigene Gruppe: ' . $uid); }
+	check(array_column($als('otto')->weak()->data['groups'], 'id') === ['alt'] && $als('otto')->weak()->data['groups'][0]['weak'] === null, 'Otto sieht nur seine Gruppe');
+	$merker->d = ['x' => 1]; $sub->of = []; check($als('jana')->weak()->status === 403, 'Rechte weg, Zugang weg, auch mit gemerktem Wert'); $sub->of = $vorher;
 	echo "Aufgaben: nur an die eigene Gruppe, jeder sieht nur seine, wer geht, verschwindet\n";
 }

@@ -129,7 +129,7 @@ const dzMein = () =>
   SO.teachers?.length
     ? `<button type="button" class="btn" id="prSieht">${icon('eye')} ${esc(T('dz.sees.t'))}</button>`
     : '';
-/* Genau das, was der Server herausgibt (Tasks.php und Groups.php, geprüft in tests/aufgaben.php). L: ein Dozent oder mehrere, dann wählt man oben. */
+/* Genau das, was der Server herausgibt (Tasks.php, Groups.php und GroupWeak.php, geprüft in tests/aufgaben.php). L: ein Dozent oder mehrere, dann wählt man oben. */
 function dzSieht(L) {
   const s = hjPage('dzsw', esc(T('dz.sees.t')), ''),
     zeig = i => {
@@ -155,7 +155,7 @@ function dzSiehtText(from) {
     liste = (keys, ic, art) =>
       `<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
   return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
-<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer'], 'check', '')}
+<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.weak'], 'check', '')}
 <h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
 <p class="hint">${esc(T('dz.leave', { n }))}</p>`;
 }

@@ -8,6 +8,7 @@ const tag=n=>{const d=new Date(Date.now()+n*864e5);return d.getFullYear()+'-'+St
 const neuerServer=()=>{const L=[],posts=[],M=['ada','ben','jana','zoe'].map(u=>({uid:u,name:{ada:'Ada',ben:'Ben',jana:'Jana Muster',zoe:'Zoë Langername-Beispiel'}[u]}));let id=0
  const nur=t=>({id:t.id,kind:t.kind,item:t.item,fen:t.fen||'',moves:t.moves||'',goal:t.goal,due:t.due})
  const chefs={};return{L,posts,chefs,async route(p,uid){await p.route(/\/api\/(groups|tasks)/,async r=>{const q=r.request(),u=new URL(q.url()).pathname,b=q.postDataJSON?.()||{};posts.push([uid,q.method(),u,b])
+  if(u==='/api/groups/weak')return r.fulfill({json:{groups:[]}})
   if(u==='/api/groups')return uid==='jana'?r.fulfill({json:{groups:[{id:'ag',name:'Schach-AG Mittwoch',more:false,members:M,tasks:L.map(t=>({...nur(t),to:t.to,done:t.to.filter(u=>(t.n[u]||0)>=t.goal),begun:t.to.filter(u=>t.n[u]&&t.n[u]<t.goal)}))}]}}):r.fulfill({status:403,json:{}})
   if(u==='/api/groups/tasks'){L.push({...b,id:++id,n:{}});return r.fulfill({json:{id}})}
   if(q.method()==='DELETE'){L.splice(L.findIndex(t=>t.id===+u.split('/').at(-1)),1);return r.fulfill({json:{ok:true}})}
@@ -73,7 +74,7 @@ module.exports=async function aufgaben(browser,out){
     }else{
      // „Was sieht mein Dozent?“ nennt beides: was Jana sieht und was nicht.
      S.L.push({id:7,kind:'tac',item:'pin',goal:3,due:tag(2),to:['ada'],n:{}});await p.evaluate(()=>{goTab('heute');return soLoad()});await p.locator('#tdRow-dz-7').waitFor();await p.evaluate(()=>TDL.acts.get('dz-7:1')());await p.locator('#dzsw').waitFor()
-     assert.deepEqual(await p.locator('#dzsw li').allInnerTexts(),await Promise.all(['yes.name','yes.task','yes.state','yes.answer','no.elo','no.games','no.human','no.rest'].map(k=>T('dz.'+k,{n:'Jana'}))));assert.ok((await p.locator('#dzsw').innerText()).includes('Jana Muster · Schach-AG Mittwoch'));assert.equal(await breit(p),true);await shot(p,'sieht')
+     assert.deepEqual(await p.locator('#dzsw li').allInnerTexts(),await Promise.all(['yes.name','yes.task','yes.state','yes.answer','yes.weak','no.elo','no.games','no.human','no.rest'].map(k=>T('dz.'+k,{n:'Jana'}))));assert.ok((await p.locator('#dzsw').innerText()).includes('Jana Muster · Schach-AG Mittwoch'));assert.equal(await breit(p),true);await shot(p,'sieht')
      await p.locator('#dzsw .pgBack').click();await p.locator('#tdRow-dz-7').waitFor()
      // Ohne offene Aufgabe steht die Seite unten im Profil. Ohne Dozenten ist dort nichts.
      S.L.length=1;await p.evaluate(()=>{goTab('trainer');return soLoad()});assert.equal(await p.locator('#prSieht').count(),0,'ohne Dozenten'+at)

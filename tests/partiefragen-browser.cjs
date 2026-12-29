@@ -11,6 +11,7 @@ const neuerServer=()=>{const L=[],posts=[];let id=0;return{L,posts,async route(p
   if(u==='/api/games/5')return ok({id:5,pgn:PGN})
   if(u.startsWith('/api/games'))return r.fallback()
   posts.push([uid,q.method(),u,b])
+  if(u==='/api/groups/weak')return ok({groups:[]})
   if(u==='/api/groups')return uid==='jana'?ok({groups:[{id:'ag',name:'Schach-AG Mittwoch',more:false,members:M,tasks:L.map(t=>({...nur(t),to:t.to,done:t.to.filter(x=>t.a[x]?.length===t.goal),begun:t.to.filter(x=>t.a[x]?.length&&t.a[x].length<t.goal),answers:t.to.map(x=>t.a[x]||[])}))}]}):r.fulfill({status:403,json:{}})
   if(u==='/api/groups/tasks'){L.push({...b,goal:b.quiz.q.length,id:++id,a:{}});return ok({id})}
   if(u==='/api/tasks')return ok({teachers:[],tasks:L.filter(t=>t.to.includes(uid)&&(t.a[uid]||[]).length<t.goal).map(t=>({...nur(t),n:(t.a[uid]||[]).length,answers:t.a[uid]||[],created:1,from:{uid:'jana',name:'Jana Muster',group:'Schach-AG Mittwoch'}}))})

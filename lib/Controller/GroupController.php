@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Groups;
+use OCA\Schachtrainer\Service\GroupWeak;
 use OCA\Schachtrainer\Service\Tasks;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
@@ -17,7 +18,7 @@ use OCP\IUserSession;
 
 /** Dozenten-Bereich. Wer keine Gruppe verwaltet, bekommt unter /api/groups nichts, auch wenn er die Adresse kennt. */
 class GroupController extends Controller {
-	public function __construct(IRequest $request, private IUserSession $session, private Groups $groups, private Tasks $tasks) {
+	public function __construct(IRequest $request, private IUserSession $session, private Groups $groups, private Tasks $tasks, private GroupWeak $weak) {
 		parent::__construct(Application::APP_ID, $request);
 	}
 
@@ -34,6 +35,15 @@ class GroupController extends Controller {
 		}
 		$tasks = $this->tasks->given($this->uid(), time());
 		return new JSONResponse(['groups' => array_map(fn (array $g) => $g + ['tasks' => $tasks[$g['id']] ?? []], $list)]);
+	}
+
+	/** Was den eigenen Gruppen schwerfällt. Kommt nach der Übersicht, denn das Zusammenzählen dauert bei großen Gruppen länger. */
+	#[NoAdminRequired]
+	#[UserRateLimit(limit: 120, period: 3600)]
+	#[FrontpageRoute(verb: 'GET', url: '/api/groups/weak')]
+	public function weak(): JSONResponse {
+		$list = $this->weak->all($this->uid());
+		return $list ? new JSONResponse(['groups' => $list]) : new JSONResponse(['detail' => 'Nur für Gruppenadministration'], 403);
 	}
 
 	/** Aufgabe geben. Ohne eigene Gruppe oder mit jemandem von außerhalb geht nichts hinaus. */
