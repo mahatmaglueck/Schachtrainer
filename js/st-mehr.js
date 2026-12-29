@@ -1,5 +1,5 @@
 "use strict";
-mehrPasst("ee3100773c");
+mehrPasst("3ed67a350f");
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -11567,6 +11567,7 @@ id: 't' + t.id,
 t: dzTitel(t),
 r: dzKurzTag(t.due),
 art: dzArt(t),
+done: t.done.length === t.to.length,
 attr: `data-dztask="${t.id}"`,
 })),
 ],
@@ -11608,15 +11609,31 @@ w,
 );
 if (fokus) box.querySelector(fokus)?.focus();
 }
+function dzStand(g, t) {
+const da = g.members.filter(m => t.to.includes(m.uid));
+return `<div class="tdGroupH"><h3>${esc(T('dz.state'))}</h3><small>${esc(T('dz.ready', { n: t.done.length, m: t.to.length }))}</small></div>
+<ul class="dzListe">${da
+.map(m => {
+const s = t.done.includes(m.uid) ? 'done' : t.begun.includes(m.uid) ? 'begun' : 'open';
+return `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span><small class="dzIst" data-stand="${s}">${s === 'done' ? icon('check') : ''}${esc(T('dz.is.' + s))}</small></li>`;
+})
+.join('')}</ul>`;
+}
 function dzAufgabe(g, t, w) {
-const da = g.members.filter(m => t.to.includes(m.uid)),
-s = hjPage(
+const s = hjPage(
 'dzaw',
 esc(dzTitel(t)),
 `<p class="hint">${esc([g.name, t.goal > 1 ? T('dz.goal', { n: t.goal }) : '', T('dz.until', { d: dzTag(t.due) })].filter(Boolean).join(' · '))}</p>
-<ul class="dzListe">${da.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>
+<section class="tdGroup" id="dzStand">${dzStand(g, t)}</section>
 <button type="button" class="btn" id="dzWeg">${icon('trash')} ${esc(T('dz.take'))}</button>`,
 );
+api('/api/groups')
+.then(j => {
+const g2 = j.groups.find(x => x.id === g.id),
+t2 = g2?.tasks.find(x => x.id === t.id);
+if (t2 && s.isConnected) s.querySelector('#dzStand').innerHTML = dzStand(g2, t2);
+})
+.catch(stErr);
 $('dzWeg').onclick = async () => {
 const ok = await askBox(T('dz.take.q'), {
 text: T('dz.take.x'),

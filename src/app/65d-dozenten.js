@@ -17,6 +17,8 @@ function dzGruppe(g, i) {
         t: dzTitel(t),
         r: dzKurzTag(t.due),
         art: dzArt(t),
+        // Der Haken kommt, wenn alle fertig sind.
+        done: t.done.length === t.to.length,
         attr: `data-dztask="${t.id}"`,
       })),
     ],
@@ -59,16 +61,34 @@ async function dzPaint(w, fokus) {
   if (fokus) box.querySelector(fokus)?.focus();
 }
 
-/* ---------- Eine laufende Aufgabe: an wen, bis wann, zurücknehmen ---------- */
+/* ---------- Eine laufende Aufgabe: wer ist fertig, bis wann, zurücknehmen ----------
+   Die Reihenfolge ist die der Gruppe, nicht die des Könnens. Wie viele jemand gelöst hat, gibt der Server nicht heraus. */
+function dzStand(g, t) {
+  const da = g.members.filter(m => t.to.includes(m.uid));
+  return `<div class="tdGroupH"><h3>${esc(T('dz.state'))}</h3><small>${esc(T('dz.ready', { n: t.done.length, m: t.to.length }))}</small></div>
+<ul class="dzListe">${da
+    .map(m => {
+      const s = t.done.includes(m.uid) ? 'done' : t.begun.includes(m.uid) ? 'begun' : 'open';
+      return `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span><small class="dzIst" data-stand="${s}">${s === 'done' ? icon('check') : ''}${esc(T('dz.is.' + s))}</small></li>`;
+    })
+    .join('')}</ul>`;
+}
 function dzAufgabe(g, t, w) {
-  const da = g.members.filter(m => t.to.includes(m.uid)),
-    s = hjPage(
-      'dzaw',
-      esc(dzTitel(t)),
-      `<p class="hint">${esc([g.name, t.goal > 1 ? T('dz.goal', { n: t.goal }) : '', T('dz.until', { d: dzTag(t.due) })].filter(Boolean).join(' · '))}</p>
-<ul class="dzListe">${da.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>
+  const s = hjPage(
+    'dzaw',
+    esc(dzTitel(t)),
+    `<p class="hint">${esc([g.name, t.goal > 1 ? T('dz.goal', { n: t.goal }) : '', T('dz.until', { d: dzTag(t.due) })].filter(Boolean).join(' · '))}</p>
+<section class="tdGroup" id="dzStand">${dzStand(g, t)}</section>
 <button type="button" class="btn" id="dzWeg">${icon('trash')} ${esc(T('dz.take'))}</button>`,
-    );
+  );
+  // Seit dem Öffnen der Übersicht kann jemand weitergekommen sein.
+  api('/api/groups')
+    .then(j => {
+      const g2 = j.groups.find(x => x.id === g.id),
+        t2 = g2?.tasks.find(x => x.id === t.id);
+      if (t2 && s.isConnected) s.querySelector('#dzStand').innerHTML = dzStand(g2, t2);
+    })
+    .catch(stErr);
   $('dzWeg').onclick = async () => {
     const ok = await askBox(T('dz.take.q'), {
       text: T('dz.take.x'),

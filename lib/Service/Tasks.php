@@ -74,7 +74,10 @@ class Tasks {
 		}
 	}
 
-	/** Laufende Aufgaben eines Dozenten in den Gruppen, die er jetzt verwaltet: Gruppe → Aufgaben, die dringendste zuerst. */
+	/**
+	 * Laufende Aufgaben eines Dozenten in den Gruppen, die er jetzt verwaltet: Gruppe → Aufgaben, die dringendste zuerst.
+	 * Wer noch offen ist, steht nur in „to“. Wie viele jemand gelöst hat, erfährt der Dozent nicht.
+	 */
 	public function given(string $owner, int $now): array {
 		$q = $this->db->getQueryBuilder();
 		$q->select('id', 'group_id', 'kind', 'item', 'fen', 'moves', 'goal', 'due')->from('st_tasks')
@@ -89,18 +92,21 @@ class Tasks {
 			return [];
 		}
 		$q = $this->db->getQueryBuilder();
-		$q->select('task_id', 'user_id')->from('st_task_people')
+		$q->select('task_id', 'user_id', 'n', 'done')->from('st_task_people')
 			->where($q->expr()->eq('owner_uid', $q->createNamedParameter($owner)));
 		$who = [];
 		foreach ($this->rows($q) as $r) {
-			$who[(int)$r['task_id']][] = (string)$r['user_id'];
+			$who[(int)$r['task_id']][(string)$r['user_id']] = (int)$r['done'] ? 'done' : ((int)$r['n'] ? 'begun' : 'open');
 		}
 		$out = [];
 		foreach ($tasks as $id => $r) {
 			$group = $this->groups->group($owner, (string)$r['group_id']);
-			$people = $group ? array_values(array_filter($who[$id] ?? [], fn (string $u) => $this->groups->member($group, $u) !== null)) : [];
+			// PHP macht aus einer Kennung nur aus Ziffern eine Zahl, deshalb die Umwandlung.
+			$people = $group ? array_filter($who[$id] ?? [], fn (int|string $u) => (bool)$this->groups->member($group, (string)$u), ARRAY_FILTER_USE_KEY) : [];
 			if ($people) {
-				$out[(string)$r['group_id']][] = $this->view($r) + ['to' => $people];
+				$uids = fn (array $a): array => array_map('strval', array_keys($a));
+				$out[(string)$r['group_id']][] = $this->view($r) + ['to' => $uids($people),
+					'begun' => $uids(array_filter($people, fn (string $s) => $s === 'begun')), 'done' => $uids(array_filter($people, fn (string $s) => $s === 'done'))];
 			}
 		}
 		return $out;

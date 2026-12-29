@@ -86,12 +86,17 @@ namespace {
 	$sieht = function () use ($als): array { return $als('jana')->index()->data['groups'][0]; };
 	$g = $sieht();
 	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
-	check(array_keys($g['tasks'][0]) === ['id', 'kind', 'item', 'fen', 'moves', 'goal', 'due', 'to'] && $g['tasks'][0]['to'] === ['ada', 'ben'], 'Aufgabe: ' . json_encode($g['tasks']));
+	check(array_keys($g['tasks'][0]) === ['id', 'kind', 'item', 'fen', 'moves', 'goal', 'due', 'to', 'begun', 'done'] && $g['tasks'][0]['to'] === ['ada', 'ben'], 'Aufgabe: ' . json_encode($g['tasks']));
+	// Fertig, angefangen oder offen. Die Zahl dahinter bleibt bei der lernenden Person.
+	$stand = fn (): array => [$sieht()['tasks'][0]['begun'], $sieht()['tasks'][0]['done']];
+	check($stand() === [[], ['ada']], 'Ada fertig, Ben offen: ' . json_encode($stand()));
+	check($als('ben')->progress(1, 2)->status === 200 && $stand() === [['ben'], ['ada']], 'Ben hat angefangen: ' . json_encode($stand()));
+	check($als('ben')->progress(1, 0)->status === 200 && $stand() === [['ben'], ['ada']], 'eine verspätete Meldung nimmt nichts weg');
 	check($als('otto')->index()->data['groups'][0]['tasks'] === [], 'Otto sieht Janas Aufgaben nicht');
 
 	// Wer die Gruppe verlässt oder gesperrt wird, verschwindet beim Dozenten und verliert die Aufgabe.
 	$ag->m = ['ada', 'carl'];
-	check($sieht()['tasks'][0]['to'] === ['ada'] && $als('ben')->mine()->data['tasks'] === [] && $als('ben')->progress(1, 3)->status === 404, 'Ben hat die Gruppe verlassen');
+	check($sieht()['tasks'][0]['to'] === ['ada'] && $stand() === [[], ['ada']] && $als('ben')->mine()->data['tasks'] === [] && $als('ben')->progress(1, 3)->status === 404, 'Ben hat die Gruppe verlassen');
 	$ag->m = ['ada', 'ben', 'carl']; $users->off = ['ben'];
 	check($sieht()['tasks'][0]['to'] === ['ada'], 'Ben ist gesperrt'); $users->off = [];
 	// Wer die Gruppe nicht mehr verwaltet, sieht nichts mehr, und seine Aufgaben sind weg.

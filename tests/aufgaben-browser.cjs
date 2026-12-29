@@ -8,7 +8,7 @@ const tag=n=>{const d=new Date(Date.now()+n*864e5);return d.getFullYear()+'-'+St
 const neuerServer=()=>{const L=[],posts=[],M=['ada','ben','jana','zoe'].map(u=>({uid:u,name:{ada:'Ada',ben:'Ben',jana:'Jana Muster',zoe:'Zoë Langername-Beispiel'}[u]}));let id=0
  const nur=t=>({id:t.id,kind:t.kind,item:t.item,fen:t.fen||'',moves:t.moves||'',goal:t.goal,due:t.due})
  return{L,posts,async route(p,uid){await p.route(/\/api\/(groups|tasks)/,async r=>{const q=r.request(),u=new URL(q.url()).pathname,b=q.postDataJSON?.()||{};posts.push([uid,q.method(),u,b])
-  if(u==='/api/groups')return uid==='jana'?r.fulfill({json:{groups:[{id:'ag',name:'Schach-AG Mittwoch',more:false,members:M,tasks:L.map(t=>({...nur(t),to:t.to}))}]}}):r.fulfill({status:403,json:{}})
+  if(u==='/api/groups')return uid==='jana'?r.fulfill({json:{groups:[{id:'ag',name:'Schach-AG Mittwoch',more:false,members:M,tasks:L.map(t=>({...nur(t),to:t.to,done:t.to.filter(u=>(t.n[u]||0)>=t.goal),begun:t.to.filter(u=>t.n[u]&&t.n[u]<t.goal)}))}]}}):r.fulfill({status:403,json:{}})
   if(u==='/api/groups/tasks'){L.push({...b,id:++id,n:{}});return r.fulfill({json:{id}})}
   if(q.method()==='DELETE'){L.splice(L.findIndex(t=>t.id===+u.split('/').at(-1)),1);return r.fulfill({json:{ok:true}})}
   if(u==='/api/tasks')return r.fulfill({json:{tasks:L.filter(t=>t.to.includes(uid)&&(t.n[uid]||0)<t.goal).map(t=>({...nur(t),n:t.n[uid]||0,created:1,from:{uid:'jana',name:'Jana Muster',group:'Schach-AG Mittwoch'}}))}})
@@ -47,21 +47,25 @@ module.exports=async function aufgaben(browser,out){
    await J.locator('[data-dztask="2"]').click();assert.ok((await J.locator('#dzaw').innerText()).includes('Zoë'));await shot(J,'eine');await J.locator('#dzWeg').click();await J.locator('#askw [data-yes]').click();await J.locator('[data-dztask="2"]').waitFor({state:'detached'});assert.equal(S.L.length,4)
    // Ada und Ben sehen sie ganz oben, mit Janas Namen, dem Stand und dem Termin.
    S.L.splice(1)
+   // Wer ist wie weit? In der Reihenfolge der Gruppe, ohne Zahl. Die Übersicht dahinter ist noch die alte, die Seite holt den Stand neu.
+   const stand=async(id,soll,frisch)=>{if(frisch){await J.locator('#dozw .pgBack').click();await J.locator('#prDozent').click()}await J.locator(`[data-dztask="${id}"]`).click();const worte=await Promise.all(soll.map(x=>T('dz.is.'+x)));await J.waitForFunction(w=>JSON.stringify([...document.querySelectorAll('#dzStand .dzIst')].map(e=>e.textContent))===JSON.stringify(w),worte)
+    assert.equal(await J.locator('#dzStand .tdGroupH small').innerText(),await T('dz.ready',{n:soll.filter(x=>x==='done').length,m:soll.length}));assert.equal(await breit(J),true);await shot(J,'stand-'+soll.join('-'));await J.locator('#dzaw .pgBack').click();await J.locator('#dozw').waitFor()}
+   await stand(1,['open','open'])
    for(const uid of ['ada','ben']){const p=await auf(uid,false),row=p.locator('#tdRow-dz-1'),t=await row.innerText();await row.waitFor()
     for(const x of ['Jana Muster',await T('theme.fork'),await T('today.of',{n:0,m:3}),await T('dz.sees',{n:'Jana'})])assert.ok(t.includes(x),x+' fehlt: '+t+at)
     assert.equal(await p.evaluate(()=>document.querySelector('#today .tdRow').id),'tdRow-dz-1','ganz oben'+at);assert.equal(await breit(p),true);await shot(p,'heute-'+uid)
     // Lösen: Der Knopf führt zu Gabeln. Eine gezeigte Lösung zählt nicht, drei gelöste sind fertig.
     await p.evaluate(()=>TDL.acts.get('dz-1:0')());await p.waitForFunction(()=>mode==='tactic'&&TC.state==='try'&&TC.theme==='fork')
     await p.evaluate(()=>{tdEvent('tacShown',{puzzle:'x',themes:['fork'],own:false});tdEvent('tac',{puzzle:'y',themes:['pin'],own:false})});for(let i=0;i<3;i++){await p.evaluate(i=>tdEvent('tac',{puzzle:'p'+i,themes:['fork'],own:false,result:'clean'}),i);await p.waitForFunction(n=>SO.tasks[0].n===n,i+1)
-     if(i===0){await p.evaluate(()=>goTab('heute'));await p.waitForFunction(t=>document.getElementById('tdRow-dz-1')?.innerText.includes(t),await T('today.of',{n:1,m:3}));assert.ok((await row.innerText()).includes(await T('dz.go')))}}
-    await p.waitForFunction(()=>!document.getElementById('tdRow-dz-1'));assert.equal(S.L[0].n[uid],3,'am Server fertig'+at);assert.equal(await p.locator('#hjtoast').innerText(),await T('dz.done',{n:'Jana Muster'}))
+     if(i===0){await p.evaluate(()=>goTab('heute'));await p.waitForFunction(t=>document.getElementById('tdRow-dz-1')?.innerText.includes(t),await T('today.of',{n:1,m:3}));assert.ok((await row.innerText()).includes(await T('dz.go')));if(uid==='ada')await stand(1,['begun','open'])}}
+    await p.waitForFunction(()=>!document.getElementById('tdRow-dz-1'));assert.equal(S.L[0].n[uid],3,'am Server fertig'+at);await stand(1,['done',uid==='ada'?'open':'done'],true);assert.equal(await J.locator('[data-dztask="1"] .tdDone').count(),uid==='ada'?0:1,'Haken, wenn alle fertig sind'+at);assert.equal(await p.locator('#hjtoast').innerText(),await T('dz.done',{n:'Jana Muster'}))
     // Neu geladen ist sie weg, denn der Server weiß es.
     await p.reload();await p.waitForFunction(()=>MEHR.da&&TDL.da);assert.equal(await p.locator('#tdRow-dz-1').count(),0)
     if(uid==='ben'){
      // Ohne Netz gelöst: bleibt gelöst und wird nachgereicht.
      S.L.push({...pos,to:['ben'],n:{}});await p.evaluate(()=>soLoad());await p.locator('#tdRow-dz-5').waitFor();let netz=false;await p.route('**/api/tasks/5',r=>netz?r.fallback():r.abort());await p.evaluate(()=>TDL.acts.get('dz-5:0')());await p.waitForFunction(()=>mode==='tactic'&&TC.state==='try')
-     assert.equal(await p.evaluate(()=>TC.g.fen().split(' ')[0]),FEN.split(' ')[0]);await p.evaluate(()=>{tacTap('d1');tacTap('d8')});await p.waitForFunction(()=>nrList().some(x=>x.path==='/api/tasks/5'));await p.evaluate(()=>soLoad());assert.equal(await p.evaluate(()=>SO.tasks.find(t=>t.id===5).n),1,'bleibt gelöst'+at)
-     netz=true;await p.evaluate(()=>nrLos());await p.waitForFunction(()=>!nrList().length);assert.equal(S.L.find(t=>t.id===5).n.ben,1,'nachgereicht'+at)
+     assert.equal(await p.evaluate(()=>TC.g.fen().split(' ')[0]),FEN.split(' ')[0]);await p.evaluate(()=>{tacTap('d1');tacTap('d8')});await p.waitForFunction(()=>nrList().some(x=>x.path==='/api/tasks/5'));await p.evaluate(()=>soLoad());assert.equal(await p.evaluate(()=>SO.tasks.find(t=>t.id===5).n),1,'bleibt gelöst'+at);await stand(5,['open'],true)
+     netz=true;await p.evaluate(()=>nrLos());await p.waitForFunction(()=>!nrList().length);assert.equal(S.L.find(t=>t.id===5).n.ben,1,'nachgereicht'+at);await stand(5,['done'])
      // Die anderen Arten führen an ihr Brett, und der Erfolg dort zählt.
      for(const [kind,item,da,ev] of [['opening','1',()=>OTRAIN?.name==='Sizilianisch (Najdorf)',['opening',{name:'Sizilianisch (Najdorf)',side:'w',stage:'recall',passed:true}]],['end','krk',()=>mode==='endg'&&ENDG[EG.i].id==='krk',['end',{id:'krk'}]],['card','16',()=>mode==='tactic'&&TC.p?.lp?.id===16,null]]){
       const id=10+S.L.length;S.L.push({id,kind,item,goal:1,due:tag(3),to:['ben'],n:{}});await p.evaluate(()=>{goTab('heute');return soLoad()});await p.locator('#tdRow-dz-'+id).waitFor();await p.evaluate(id=>TDL.acts.get('dz-'+id+':0')(),id);await p.waitForFunction(da)
