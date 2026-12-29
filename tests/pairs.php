@@ -22,7 +22,7 @@ namespace {
 	use OCA\Schachtrainer\Service\Pairs;
 	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Gemeinsam üben: ' . $what); } }
 	$db = new OCP\IDBConnection();
-	$db->pdo->exec("CREATE TABLE st_pairs (id INTEGER PRIMARY KEY, owner_uid TEXT, other_uid TEXT, side TEXT, line TEXT, half INTEGER, stage TEXT, status TEXT, moves TEXT, owner_note TEXT, other_note TEXT, run INTEGER, rev INTEGER, since INTEGER, updated INTEGER)");
+	$db->pdo->exec("CREATE TABLE st_pairs (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uid TEXT, other_uid TEXT, side TEXT, line TEXT, half INTEGER, stage TEXT, status TEXT, moves TEXT, owner_note TEXT, other_note TEXT, run INTEGER, rev INTEGER, since INTEGER, updated INTEGER)");
 	$users = new OCP\IUserManager(); $nc = new OCP\IGroupManager();
 	$conf = new class extends OCP\IConfig { public string $nur = 'no'; public function getAppValue(string $a, string $k, string $d = ''): string { return $k === 'shareapi_only_share_with_group_members' ? $this->nur : $d; } };
 	$pairs = new Pairs($db, $users, $nc, $conf);
