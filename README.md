@@ -6,7 +6,7 @@
 
 *Free chess training inside your Nextcloud: learn from your own games, follow an illustrated adventure with five speaking coaches (voices in 11 languages), or run a chess tournament where guests join by QR code.*
 
-[Installation](#installation-und-updates) · [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki) · [Frage stellen](https://github.com/mahatmaglueck/Schachtrainer/discussions/categories/q-a) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
+[Installation](#installation-und-updates) · [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer) · [Turniere](#turniere) · [Lernaufbau](docs/learning.md) · [Wiki](https://github.com/mahatmaglueck/Schachtrainer/wiki) · [Frage stellen](https://github.com/mahatmaglueck/Schachtrainer/discussions/categories/q-a) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/store-4-today-dark.jpg">
@@ -65,11 +65,15 @@ Du ziehst vom Dorf Bauernhain bis zum Meister im Turm. Acht Kapitel, fünf Mento
 
 Auf Wunsch erklärt der KI-Trainer über Nextcloud Assistant eine Stellung. Stockfish prüft seine Zugvorschläge.
 
-## Turniere vor Ort
+## Turniere
+
+**In der App** spielen Konten derselben Nextcloud ein Turnier als Fernschach. Öffne **Spielen → Turnier**, suche die Namen, wähle Runden und Zeit je Runde und lade ein. Die App lost aus, legt die Partien an und führt die Tabelle. Mit einem Termin steht das Turnier bei allen Beteiligten im Kalender ihrer Nextcloud und beginnt an diesem Tag von selbst.
+
+### Vor Ort
 
 Für einen Schachabend reicht ein Nextcloud-Konto für die Turnierleitung. Gäste spielen am echten Brett und nehmen über ihr Handy teil.
 
-1. Öffne **Spielen → Plattformen → Turnier**. Wähle Paarungen nach ähnlicher Spielstärke, das Schweizer System oder „Jeder gegen jeden“.
+1. Öffne **Spielen → Turnier**, wähle **Vor Ort** und **Turnier öffnen**. Mit einem Termin lädst du vorher ein. Wähle Paarungen nach ähnlicher Spielstärke, das Schweizer System oder „Jeder gegen jeden“.
 2. Öffne die Anmeldung und zeige den **QR-Code**. Gäste wählen einen Namen und brauchen kein Nextcloud-Konto. Ein eigener TV-Link zeigt die Tabelle auf einem großen Bildschirm.
 3. Lose die Runde aus. Pro Brett steht eine gemeinsame **Schachuhr** mit sechs Bedenkzeiten bereit. Für Blitzpartien empfiehlt sich ein gemeinsames Handy mit Verbindung zur Nextcloud.
 4. Beide Spieler melden das Ergebnis. Die Leitung bestätigt es, auch bei Zeitablauf. Wer pausiert, kann ab der nächsten Auslosung aussetzen und später zurückkehren. Die laufende Runde, Punkte und Turnier-Elo bleiben erhalten.
@@ -232,7 +236,8 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt und gehört nicht zu Lic
 - **Menschlichkeit.** Der Server zählt in Partien leise mit, wie oft ein Zug genau der ersten Wahl der Engine entspricht. Gespeichert werden je Partie vier Zahlen. Das Ergebnis steht als Prozentzahl am Profilbild, für alle auf derselben Nextcloud sichtbar. Es kommt aus Partien gegen andere dort. Reichen die nicht, zählen alle deine Partien, auch gegen Bots und importierte. Es ist ein Hinweis, kein Beweis: Auch ehrliche Spieler liegen manchmal unter 100. Mehr in [docs/menschlichkeit.md](docs/menschlichkeit.md).
 - **Du spielst wie …** Der Server zählt in deinen neuesten 100 Partien, wie du eröffnest, rochierst und welche Figuren du ziehst, und vergleicht das mit den Weltmeistern. Gespeichert werden nur der Name und die Nähe in Prozent. Andere sehen beides, wenn du deine Charakterseite freigegeben hast. Mehr in [docs/weltmeister.md](docs/weltmeister.md).
 - **Rangliste.** Name, Punkte, Elo und Fortschritt sehen alle auf derselben Nextcloud, mit denen du teilen darfst. Unter **Einstellungen → Schachtrainer** schaltest du das aus, dann fehlst du auch in der Liste zum Tagesrätsel.
-- **Turniere.** Gastnamen und Turnierwertungen sind im Turnierraum sichtbar. Gäste erhalten kein Nextcloud-Konto. Teile Gast- und TV-Link nur mit den vorgesehenen Personen. Bei offener Anmeldung zeigt auch die TV-Ansicht den QR-Code.
+- **Turniere in der App.** Zu sehen sind sie nur für die Leitung, die Eingeladenen und alle, die mitspielen: Namen, Ergebnisse und die Turnierpartien. Der Termin erscheint in einem eigenen Kalender, den jede Person nur für sich liest.
+- **Turniere vor Ort.** Gastnamen und Turnierwertungen sind im Turnierraum sichtbar. Gäste erhalten kein Nextcloud-Konto. Teile Gast- und TV-Link nur mit den vorgesehenen Personen. Bei offener Anmeldung zeigt auch die TV-Ansicht den QR-Code.
 - **Externe Schachplattformen.** Für den Import und die Anzeige öffentlicher Wertungen verwendet die App die Schnittstellen von Lichess und Chess.com. Zum Nachbilden eines Spielstils kann die Engine öffentliche Partien abrufen.
 - **Anmeldung bei Lichess (freiwillig).** Du meldest dich auf lichess.org an, der Schachtrainer sieht dein Passwort nie. Die Freigabe liegt verschlüsselt in deiner Nextcloud, damit du auf allen Geräten verbunden bist. Den Schlüssel dazu verwaltet der Server, die Administration könnte sie also technisch entschlüsseln. Dein Browser spricht direkt mit Lichess, die Engine erhält die Freigabe nie. Unter **Spielkonten** trennst du die Verbindung, dabei wird die Freigabe auch bei Lichess gelöscht.
 - **Live-Partien auf Lichess.** Züge, Uhr, Remis und Aufgabe laufen direkt zwischen deinem Browser und Lichess. Solange die Partie läuft, sperrt die App Trainer, Tipps, Engine und alle anderen Bereiche, weil Lichess jede Hilfe verbietet. Das ersetzt nicht deine eigene Fairness: Andere Fenster und Geräte kann die App nicht sperren.

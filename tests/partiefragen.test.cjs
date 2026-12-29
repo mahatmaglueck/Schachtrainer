@@ -1,0 +1,7 @@
+// Berühmte Partien für „Partie mit Fragen“: jeder Zug ist möglich, jede endet mit Matt, die App und der Server zählen dasselbe.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
+const lies=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'),app=lies('src/app/65e-partie-aufgeben.js'),php=lies('lib/Service/Tasks.php')
+const kasten={module:{},exports:{}};vm.runInNewContext(lies('src/vendor/chess.js')+';this.Chess=typeof Chess==="undefined"?exports.Chess:Chess',kasten)
+const L=vm.runInNewContext('('+/const DZF_ALT = (\[[\s\S]*?\n\]);/.exec(app)[1]+')')
+test('Berühmte Partien enden mit Matt',()=>{assert.ok(L.length>=6);for(const [w,b,jahr,erg,zuege] of L){const g=new kasten.Chess();for(const z of zuege.split(' '))assert.ok(g.move(z),`${w} – ${b}: ${z} nach ${g.fen()}`);assert.ok(g.in_checkmate(),`${w} – ${b} endet nicht mit Matt`);assert.equal(erg,g.turn()==='b'?'1-0':'0-1');assert.match(jahr,/^1[89]\d\d$/)}})
+test('Grenzen in App und Server gleich',()=>{assert.equal(/DZF_MAX = (\d+)/.exec(app)[1],/QUESTIONS = (\d+)/.exec(php)[1]);assert.ok(app.includes('uci.length > '+/PLIES = (\d+)/.exec(php)[1]));for(const [wo,max] of [['data-dzft rows="2"',300],['type="text"',120]])assert.ok(app.includes(`${wo} maxlength="${max}"`),wo);assert.ok(lies('src/app/64b-partiefragen.js').includes(`maxlength="${/TEXT = (\d+)/.exec(php)[1]}"`))})

@@ -100,7 +100,12 @@ function spOpen() {
       .filter(d => d.status === 'active' || (d.status === 'open' && (d.canJoin || d.my)))
       .sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0)),
     bot = spResumeCard();
-  return [...L.filter(wartet).map(karte), ...(bot ? [bot] : []), ...L.filter(d => !wartet(d)).map(karte)];
+  return [
+    ...(MEHR.da ? cpKacheln() : []),
+    ...L.filter(wartet).map(karte),
+    ...(bot ? [bot] : []),
+    ...L.filter(d => !wartet(d)).map(karte),
+  ];
 }
 function spBots(nur) {
   const all = allOpp(),
@@ -277,21 +282,16 @@ function spFixed() {
       k: T('kz.big'),
     },
   ];
+  // Online oder vor Ort wählt man auf der Seite (65h-turnier.js).
   if (window.__NC?.tournament)
-    try {
-      const u = new URL(window.__NC.tournament, location.origin);
-      u.searchParams.set('lang', LANG);
-      out.unshift({
-        id: 'tournament',
-        t: T('tour.title'),
-        u: u.href,
-        ic: 'trophy',
-        r: T('tour.subtitle'),
-        k: T('kz.local'),
-      });
-    } catch (e) {
-      stErr(e);
-    }
+    out.unshift({
+      id: 'tournament',
+      t: T('tour.title'),
+      ic: 'trophy',
+      r: T('cup.tile'),
+      k: T('cup.tile.k'),
+      go: () => cpNeu(),
+    });
   if (window.__NC && mtOK())
     out.push({ id: 'nextcloud', t: 'Nextcloud', ic: 'cloud', r: T('sp.p.nc'), k: T('kz.nc'), go: spInvite });
   return out;

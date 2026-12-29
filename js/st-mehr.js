@@ -1,5 +1,6 @@
 "use strict";
-mehrPasst("cfbbfbfb95");
+mehrPasst("8ad265a8a6");
+Object.assign(L10N.de,{"gl.t":"Gemeinsam lösen","gl.sub":"jetzt, in der Stunde","gl.on":"läuft gerade","gl.from":"Woher kommt die Stellung?","gl.tac":"nach Thema","gl.game":"Partie","gl.game.sub":"dir gezeigt","gl.lv1":"Leicht","gl.lv2":"Mittel","gl.lv3":"Schwer","gl.other":"Andere Stellung","gl.load":"Eine Stellung wird geholt …","gl.none":"Dazu gibt es gerade keine Stellung. Wähle etwas anderes.","gl.need":"Trage noch die Lösung ein.","gl.go":"Allen zeigen","gl.w":"Weiß am Zug","gl.b":"Schwarz am Zug","gl.of":"von {m} haben gezogen","gl.of1":"von {m} hat gezogen","gl.show":"Auflösen","gl.mate":"{m} setzt matt","gl.rest":"andere","gl.mine":"dein Zug","gl.next":"Nächste Stellung","gl.end":"Beenden","gl.over":"Die Runde ist vorbei.","gl.now":"{n} zeigt euch gerade eine Stellung.","gl.ask.w":"Weiß am Zug. Was spielst du?","gl.ask.b":"Schwarz am Zug. Was spielst du?","gl.sent":"{m} ist angekommen. Du kannst noch ändern, bis ich auflöse.","gl.wait":"{m} wird geschickt …","gl.change":"Anderer Zug","cup.new":"Neues Turnier","cup.all":"Deine Turniere","cup.sub":"der Gruppe","cup.t.group":"Turnier {n}","cup.t.mine":"Dein Turnier","cup.t.by":"Turnier von {n}","cup.where":"Wo?","cup.on":"Online","cup.on.r":"in der App","cup.ort.r":"am Brett","cup.when":"Wann?","cup.when.self":"Ohne Termin","cup.when.now":"Jetzt gleich","cup.time":"Uhrzeit","cup.cal":"Der Termin steht bei allen im Nextcloud-Kalender.","cup.cal.on":"Es beginnt an diesem Tag von selbst und steht bei allen im Nextcloud-Kalender.","cup.how":"Wer spielt gegen wen?","cup.swiss":"Nach Punkten","cup.rounds":"Wie viele Runden?","cup.days":"Wie lange je Runde?","cup.d1":"1 Tag","cup.d3":"3 Tage","cup.d7":"1 Woche","cup.invite":"{n} Personen einladen","cup.invite0":"Personen einladen","cup.invite1":"{n} einladen","cup.names":"Die gewählten Namen sind dort schon eingetragen.","cup.open":"Turnier öffnen","cup.many":"Du leitest schon fünf Turniere. Beende zuerst eines davon.","cup.new.ask":"Einladung","cup.ready.in":"{n} dabei","cup.from":"ab {d}","cup.over":"Beendet","cup.round":"Runde {a} von {b}","cup.card.ask":"{n} lädt dich ein. Bist du dabei?","cup.card.go":"Alle haben geantwortet. Es kann losgehen.","cup.today":"Heute um {t} am Brett.","cup.say.swiss":"Wir spielen {n} Runden.","cup.say.rr":"Jeder spielt einmal gegen jeden.","cup.say.d1":"Für jede Partie habt ihr einen Tag Zeit.","cup.say.d3":"Für jede Partie habt ihr drei Tage Zeit.","cup.say.d7":"Für jede Partie habt ihr eine Woche Zeit.","cup.say.from":"Los geht es am {d}.","cup.say.ort":"Wir spielen am Brett: {d}.","cup.say.ask":"Bist du dabei?","cup.join":"Mitmachen","cup.no":"Diesmal nicht","cup.in":"Schon dabei","cup.joined":"Schön, dass du dabei bist. Sobald es losgeht, steht deine Partie auf „Heute“.","cup.joined.on":"Schön, dass du dabei bist. Los geht es am {d}. Der Termin steht auch in deinem Nextcloud-Kalender.","cup.undo":"Doch nicht","cup.privacy":"Alle im Turnier sehen deinen Namen, deine Ergebnisse und deine Turnierpartien.","cup.privacy.ort":"Alle, die dabei sind, sehen deinen Namen.","cup.asked":"Eingeladen","cup.s.in":"dabei","cup.s.ask":"noch keine Antwort","cup.s.no":"diesmal nicht","cup.s.out":"ausgestiegen","cup.start":"Turnier starten","cup.need":"Sobald zwei dabei sind, kannst du starten.","cup.open.ask":"Du kannst starten oder auf die übrigen Antworten warten.","cup.start.q":"Jetzt schon starten?","cup.start.x":"Wer noch nicht geantwortet hat, spielt dann nicht mit.","cup.plan":"Termin festlegen","cup.move":"Verschieben","cup.move.q":"Termin ändern?","cup.move.x":"Alle werden dann noch einmal gefragt, ob sie dabei sind.","cup.cancel":"Turnier absagen","cup.cancel.q":"Turnier absagen?","cup.cancel.x":"Die Einladungen verschwinden bei allen.","cup.ready":"{a} von {b} Partien fertig","cup.runs":"läuft","cup.free":"spielfrei","cup.wait":"Deine Partie ist fertig. Die nächste Runde beginnt, sobald alle gespielt haben.","cup.wait.last":"Deine Partie ist fertig. Die anderen spielen noch.","cup.bye":"In dieser Runde hast du frei.","cup.table":"Tabelle","cup.tie":"Bei gleichen Punkten zählt, wie stark die Gegner waren.","cup.longer":"Einen Tag mehr Zeit","cup.score":"Werten","cup.score.q":"Mit {r} werten?","cup.score.x":"Die Partie {a} gegen {b} ist damit beendet.","cup.end":"Turnier beenden","cup.end.q":"Turnier beenden?","cup.end.x":"Es gilt der Stand von jetzt.","cup.leave":"Aussteigen","cup.leave.q":"Aus dem Turnier aussteigen?","cup.leave.x":"Deine laufende Turnierpartie ist dann verloren.","cup.gone":"Dieses Turnier gibt es nicht mehr.","cup.load":"Turnier wird geladen …","cup.load.g":"Partie wird geladen …","cup.nomoves":"In dieser Partie gab es keinen Zug."});
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -8315,7 +8316,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.16', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.17', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -8326,7 +8327,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.16';
+const draft = fen + '\n' + move + '\n1.95.17';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -9780,7 +9781,7 @@ if (!GMR) say(T('find.err'));
 stErr(e);
 }
 }
-async function gmPlay(d, { gid = '', side, label, back, study = false, ready = () => {} }) {
+async function gmPlay(d, { gid = '', side, label, back, study = false, quiz = null, ready = () => {} }) {
 const g = new Chess(),
 fens = [g.fen()],
 uci = [],
@@ -9809,15 +9810,20 @@ ev,
 labels: [T('tour.start'), ...san.map((s, i) => sanNum(fens[i], [s]))],
 i: 0,
 max: 0,
-k: -1,
+quiz,
+k: quiz ? quiz.answers.length : -1,
 keys: [],
-state: 'prep',
+state: quiz ? 'qstart' : 'prep',
 done: 0,
 hits: 0,
 notes: {},
 g: new Chess(),
 back: $('spback').title,
 };
+if (quiz?.n) {
+GMR.max = quiz.quiz.q[quiz.n - 1].at;
+while (GMR.i < GMR.max) mvUci(GMR.g, uci[GMR.i++]);
+}
 SPV.sel = false;
 extEnter('gm');
 spSync();
@@ -9828,7 +9834,7 @@ bdBack($('spback'), label);
 draw();
 window.scrollTo(0, 0);
 $('spback').focus({ preventScroll: true });
-if (!study) await gmPrepare(GMR);
+if (!study && !quiz) await gmPrepare(GMR);
 }
 async function gmPrepare(r) {
 const miss = r.ev.map((e, i) => (e ? -1 : i)).filter(i => i >= 0);
@@ -9917,6 +9923,7 @@ $('gmPanel')?.querySelector('h4')?.focus({ preventScroll: true });
 }
 function gmTap(n) {
 const r = GMR;
+if (r.quiz) return dzfTap(n);
 if (r.state !== 'ask' || r.i !== r.max) return;
 const pick = extSel(n);
 if (pick) gmAnswer(pick.u);
@@ -9967,6 +9974,7 @@ gmFocus();
 }
 function gmArrows() {
 const r = GMR;
+if (r?.quiz) return dzfPfeile(r);
 if (r?.state !== 'told' || r.i !== r.max) return [];
 return [['b', r.told.uci.slice(0, 4)], ...r.told.marks];
 }
@@ -10009,6 +10017,7 @@ gmFrame(r);
 return aiCard(r);
 }
 gmFrame(r);
+if (r.quiz) return dzfCard(r);
 const d = r.d,
 source = d.plain ? T('gp.source', { n: d.plain }) : T('gm.source'),
 s = r.state,
@@ -10082,6 +10091,181 @@ r.max = 0;
 gmRun();
 });
 gmTaten(r, taten, tat);
+}
+const dzfPlay = t =>
+gmPlay(
+{ ...t.quiz, san: t.quiz.moves.split(' '), eval: [], plain: 'PGN', url: '' },
+{ side: dzfSeite(t.quiz), label: T('today.back'), back: () => goTab('heute'), quiz: t },
+).catch(e => {
+stErr(e);
+hjToast(T('find.err'), '');
+});
+const dzfStimmt = (f, a) =>
+f.k === 'pick' ? f.o.every(([, ok], i) => ok === a.includes(i)) : f.k === 'move' ? f.m.some(m => m === a) : null;
+const dzfKey = () => 'ot-dzf:' + encodeURIComponent(window.__NC?.uid || '');
+function dzfNotiz(t) {
+try {
+const x = JSON.parse(ls.get(dzfKey(), 'null'));
+return x?.id === t.id && x.k === t.answers.length ? String(x.text) : '';
+} catch (e) {
+return '';
+}
+}
+function dzfRun(gleich) {
+const r = GMR,
+q = r.quiz.quiz.q[r.k],
+to = q ? q.at : r.uci.length,
+da = () => {
+r.state = q ? 'qask' : 'qend';
+r.wahl = [];
+gmGo(r.max);
+zenOff();
+gmFocus();
+},
+step = () => {
+if (GMR !== r || r.state !== 'run') return;
+if (r.max >= to) return da();
+gmGo(++r.max);
+r.timer = setTimeout(step, GM_STEP);
+};
+clearTimeout(r.timer);
+r.state = 'run';
+if (gleich) r.max = to;
+step();
+}
+function dzfTap(n) {
+const r = GMR;
+if (r.state !== 'qask' || r.i !== r.max || r.quiz.quiz.q[r.k].k !== 'move') return;
+const pick = extSel(n);
+if (pick) dzfAntwort(pick.u);
+}
+function dzfAntwort(a) {
+const r = GMR,
+t = r.quiz,
+q = t.quiz.q[r.k];
+if (r.state !== 'qask') return;
+t.answers = [...t.answers, a];
+t.n = t.answers.length;
+const liste = (SO.tasks || []).find(x => x.id === t.id);
+if (liste) Object.assign(liste, { answers: t.answers, n: t.n });
+ls.set(dzfKey(), 'null');
+nrPost('/api/tasks/' + t.id, { n: t.n, answers: t.answers }).catch(e => {
+stErr(e);
+if (e.status === 404) hjToast(T('dzf.gone'), '');
+});
+r.k++;
+if (q.k === 'text') return dzfRun();
+r.told = { q, a, ok: dzfStimmt(q, a) };
+r.state = 'qtold';
+zenOff();
+gmGo(r.max);
+if (r.told.ok && q.k === 'move') boardOk($('board'), a.slice(2, 4));
+gmFocus();
+}
+const dzfPfeile = r =>
+r.state === 'qtold' && r.told.q.k === 'move' && r.i === r.max ? r.told.q.m.map(m => ['b', m.slice(0, 4)]) : [];
+function dzfCard(r) {
+const t = r.quiz,
+Q = t.quiz.q,
+s = r.state,
+n = dzVor(t.from.name),
+q = s === 'qtold' ? r.told.q : Q[r.k],
+nr = s === 'qtold' ? r.k : r.k + 1,
+h = x => `<h4 class="ngl" tabindex="-1">${esc(x)}</h4>`,
+p = x => `<p>${esc(x)}</p>`,
+hint = x => `<p class="hint">${esc(x)}</p>`,
+gold = (x, aus) => `<button type="button" class="btn pri" id="dzfGo"${aus ? ' disabled' : ''}>${esc(x)}</button>`,
+kopf = () =>
+h(
+[T('dzf.no', { n: nr, m: Q.length }), q.at ? T('dzf.after', { m: r.labels[q.at] }) : '']
+.filter(Boolean)
+.join(' · '),
+) +
+`<div class="dzfSagt"><span class="cprav">${ncBild(t.from.uid, t.from.name, 64)}</span><p>${esc(q.t)}</p></div>`;
+let body = '';
+if (s === 'qstart')
+body =
+h([t.quiz.event, gmWhen(t.quiz.date)].filter(Boolean).join(' · ') || T('dzf.t')) +
+p(T('dzf.hi', { n })) +
+hint(T('dzf.reads', { n })) +
+gold(T(t.n ? 'dz.go' : 'gm.start'));
+else if (s === 'run') body = hint(T(q ? 'dzf.run' : 'dzf.rest')) + gold(T('dzf.skip'));
+else if (s === 'qask')
+body =
+kopf() +
+(q.k === 'pick'
+? q.o
+.map(
+([x], i) =>
+`<button type="button" class="dzfA" role="checkbox" data-dzfo="${i}" aria-checked="${r.wahl.includes(i)}"><i>${icon('check')}</i><span>${esc(x)}</span></button>`,
+)
+.join('') +
+hint(T('dzf.pick')) +
+gold(T('dzf.send'), !r.wahl.length)
+: q.k === 'move'
+? hint(T('dzf.move'))
+: `<textarea id="dzfText" rows="3" maxlength="1000" aria-label="${esc(q.t)}"></textarea>` +
+hint(T('dzf.reads', { n })) +
+gold(T('dzf.send'), true));
+else if (s === 'qtold')
+body =
+kopf() +
+(q.k === 'pick' ? dzfOptionen(q, r.told.a) : '') +
+`<p role="status"><b>${esc(T(r.told.ok ? 'own.ok' : 'dzf.wrong'))}</b> ${esc(q.k === 'move' ? dzfZugWort(r, q) : '')}</p>` +
+gold(T('gm.next'));
+else
+body =
+h(T('dz.done', { n: t.from.name })) +
+(t.quiz.result ? p(t.quiz.result.replace(/1\/2/g, '½')) : '') +
+gold(T('today.back'));
+$('otitle').textContent = dzfTitel(t.quiz);
+$('olabel').textContent = '';
+$('oprogtx').textContent = Math.min(r.k, Q.length) + ' / ' + Q.length;
+gmTaten(r, [], {});
+const alt = $('gmPanel');
+if (alt?.__h === body && alt.isConnected) return;
+$('otext').innerHTML = `<section id="gmPanel" class="dzfP">${body}</section>`;
+const el = $('gmPanel'),
+go = $('dzfGo'),
+text = $('dzfText');
+el.__h = body;
+el.querySelectorAll('[data-dzfo]').forEach(
+b =>
+(b.onclick = () => {
+const i = +b.dataset.dzfo;
+r.wahl = r.wahl.includes(i) ? r.wahl.filter(x => x !== i) : [...r.wahl, i].sort((x, y) => x - y);
+dzfCard(r);
+$('gmPanel').querySelector(`[data-dzfo="${i}"]`).focus({ preventScroll: true });
+}),
+);
+if (text) {
+const bereit = () => (go.disabled = !text.value.trim());
+text.value = dzfNotiz(t);
+bereit();
+text.oninput = () => {
+bereit();
+ls.set(dzfKey(), JSON.stringify({ id: t.id, k: r.k, text: text.value }));
+};
+}
+if (go)
+go.onclick = () => {
+if (s === 'qask') return dzfAntwort(text ? text.value.trim() : r.wahl);
+if (s === 'qend') return gmLeave();
+dzfRun(s === 'run');
+};
+}
+const dzfOptionen = (f, a) =>
+`<ul class="dzfO">${f.o.map(([x, ok], i) => `<li class="${ok ? 'ok' : ''}${a.includes(i) ? ' an' : ''}"><i>${icon(ok ? 'check' : 'x')}</i><span>${esc(x)}</span>${a.includes(i) ? `<small>${esc(T('dzf.you'))}</small>` : ''}</li>`).join('')}</ul>`;
+function dzfZugWort(r, q) {
+const zug = u => sanNum(r.fens[q.at], [mvUci(new Chess(r.fens[q.at]), u)?.san || u]),
+spiel = r.uci[q.at],
+gleich = spiel && r.told.a === spiel;
+return [
+r.told.ok ? '' : T('dzf.best', { m: q.m.map(zug).join(', ') }),
+spiel && !gleich && (r.told.ok || !q.m.includes(spiel)) ? T('dzf.game', { m: zug(spiel) }) : '',
+]
+.filter(Boolean)
+.join(' ');
 }
 const PR_GAMES = new Map(),
 PR_MAX = 25;
@@ -11454,7 +11638,8 @@ B.list = [
 all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.none.yet') },
 ];
 tdShelfSave(el, pos);
-el.innerHTML = prMineGroups(B);
+el.innerHTML = prMineGroups(B) + dzMein();
+if (!SO.teachers) dzLoad().catch(stErr);
 tdShelfOpen(el, pos);
 for (const b of [...el.querySelectorAll('[data-prcard]'), $('growWeek')])
 b.onclick = () => prMineCard(b.dataset.prcard, b);
@@ -11476,6 +11661,7 @@ prTab(PV.on ? 'games' : 'over');
 g.querySelector('[data-prsrc]').onclick = () => gTab('acc');
 $('prTrainer').onclick = openCoaches;
 if ($('prDozent')) $('prDozent').onclick = dzOpen;
+if ($('prSieht')) $('prSieht').onclick = () => dzSieht(SO.teachers);
 }
 const GROW_MAX = 4;
 const growShown = rec => !!rec && ((rec.probe && rec.placed) || (rec.attempts || []).some(a => a.ok));
@@ -11556,24 +11742,2591 @@ const dzKnopf = () =>
 window.__NC?.teach
 ? `<button type="button" class="tdStreak" id="prDozent" title="${esc(T('dz.title'))}">${icon('users')}<span>${esc(T('dz.title'))}</span></button>`
 : '';
-function dzGruppe(g) {
-const n = g.members.length;
-return `<section class="dzGruppe"><h3 class="gl-h">${esc(g.name)}</h3><p class="hint">${esc(T('dz.count', { n: g.more ? n + '+' : n }))}</p>${
+const DZ = { groups: [], neu: null };
+const dzKurzTag = due => T('dz.until', { d: dzTag(due, { weekday: 'short', day: 'numeric', month: 'short' }) });
+function dzGruppe(g, i) {
+const n = g.members.length,
+karten = [
+...(n ? [{ id: 'neu', t: T('dz.new'), r: T('dz.new.sub'), art: { ic: 'plus' }, attr: `data-dzneu="${i}"` }] : []),
+...(glAndere(g) ? [glKachel(g, i), cpKachel(g, i)] : []),
+...(g.tasks || []).map(t => ({
+id: 't' + t.id,
+t: dzTitel(t),
+r: dzKurzTag(t.due),
+art: dzArt(t),
+done: t.done.length === t.to.length,
+attr: `data-dztask="${t.id}"`,
+})),
+],
+zahl = T(n === 1 && !g.more ? 'dz.count1' : 'dz.count', { n: g.more ? n + '+' : n });
+return `<div class="dzGruppe">${
+karten.length
+? tdGroup('dzG' + i, g.name, karten, true, zahl)
+: `<section class="tdGroup"><div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div></section>`
+}${tdGroup('dzP' + i, T('pb.row'), (g.talks || []).map(pbKarte), true)}${n ? `<div data-dzweak="${i}">${dzSchwer(g, i)}</div>` : ''}${
 n
 ? `<ul class="dzListe">${g.members.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>`
 : ''
-}</section>`;
+}</div>`;
+}
+function dzSchwer(g, i) {
+if (!DZ.weak?.has(g.id)) return '';
+const L = DZ.weak.get(g.id);
+return L
+? tdGroup(
+'dzW' + i,
+T('dz.weak'),
+L.filter(x => dzWahl('tac').includes(x.item)).map(x => ({
+id: 'w' + x.item,
+t: T('theme.' + x.item),
+r: T('dz.weak.r', { n: x.of10 }),
+art: dzArt({ kind: 'tac', item: x.item }),
+attr: `data-dzub="${x.item}"`,
+})),
+true,
+)
+: `<section class="tdGroup"><div class="tdGroupH"><h3>${esc(T('dz.weak'))}</h3></div><p class="hint">${esc(T('dz.weak.few'))}</p></section>`;
+}
+async function dzSchwerLoad(w) {
+const zeig = () =>
+w.querySelectorAll('[data-dzweak]').forEach(el => {
+const g = DZ.groups[+el.dataset.dzweak];
+el.innerHTML = dzSchwer(g, el.dataset.dzweak);
+el.querySelectorAll('[data-dzub]').forEach(b => (b.onclick = () => dzNeu(g, w, b.dataset.dzub)));
+});
+zeig();
+try {
+DZ.weak = new Map((await api('/api/groups/weak')).groups.map(x => [x.id, x.weak]));
+if (w.isConnected) zeig();
+} catch (e) {
+stErr(e);
+}
 }
 async function dzOpen() {
-const w = hjPage('dozw', esc(T('dz.title')), `<p class="hint" role="status">${esc(T('dz.load'))}</p>`),
-box = w.querySelector('.ced-b');
+const w = hjPage('dozw', esc(T('dz.title')), `<p class="hint" role="status">${esc(T('dz.load'))}</p>`);
+await dzPaint(w);
+}
+async function dzPaint(w, fokus) {
+const box = w.querySelector('.ced-b');
 try {
-const { groups } = await api('/api/groups');
-box.innerHTML = groups.map(dzGruppe).join('');
+const cups = api('/api/cups').catch(stErr);
+DZ.groups = (await api('/api/groups')).groups;
+SO.cups = (await cups)?.cups || SO.cups;
 } catch (e) {
 box.innerHTML = `<p class="hint" role="alert">${esc(T('dz.fail'))}</p>`;
+return;
+}
+box.innerHTML = DZ.groups.map(dzGruppe).join('');
+box.querySelectorAll('[data-dzneu]').forEach(b => (b.onclick = () => dzNeu(DZ.groups[+b.dataset.dzneu], w)));
+box.querySelectorAll('[data-dzgl]').forEach(b => (b.onclick = () => glAuf(DZ.groups[+b.dataset.dzgl], w)));
+box.querySelectorAll('[data-dzcup]').forEach(b => (b.onclick = () => cpAuf(DZ.groups[+b.dataset.dzcup], w)));
+box.querySelectorAll('[data-dztask]').forEach(
+b =>
+(b.onclick = () => {
+const g = DZ.groups.find(g => g.tasks?.some(t => t.id === +b.dataset.dztask));
+dzAufgabe(
+g,
+g.tasks.find(t => t.id === +b.dataset.dztask),
+w,
+);
+}),
+);
+box.querySelectorAll('[data-pbd]').forEach(
+b =>
+(b.onclick = () =>
+pbSchreiben(
+DZ.groups.flatMap(g => g.talks || []).find(x => x.id === +b.dataset.pbd),
+() => dzPaint(w, `[data-pbd="${b.dataset.pbd}"]`),
+)),
+);
+if (fokus) box.querySelector(fokus)?.focus({ preventScroll: true });
+dzSchwerLoad(w);
+}
+function dzStand(g, t) {
+const da = g.members.filter(m => t.to.includes(m.uid));
+return `<div class="tdGroupH"><h3>${esc(T('dz.state'))}</h3><small>${esc(T('dz.ready', { n: t.done.length, m: t.to.length }))}</small></div>
+<ul class="dzListe">${da
+.map(m => {
+const s = t.done.includes(m.uid) ? 'done' : t.begun.includes(m.uid) ? 'begun' : 'open';
+return `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span><small class="dzIst" data-stand="${s}">${s === 'done' ? icon('check') : ''}${esc(T('dz.is.' + s))}</small></li>`;
+})
+.join('')}</ul>`;
+}
+function dzAufgabe(g, t, w) {
+const s = hjPage(
+'dzaw',
+esc(dzTitel(t)),
+`<p class="hint">${esc([g.name, t.goal > 1 && t.kind !== 'game' ? T('dz.goal', { n: t.goal }) : '', T('dz.until', { d: dzTag(t.due) })].filter(Boolean).join(' · '))}</p>
+<section class="tdGroup" id="dzStand"></section>
+<button type="button" class="btn" id="dzWeg">${icon('trash')} ${esc(T('dz.take'))}</button>`,
+);
+let k = 0;
+const zeig = (g, t) => {
+const box = s.querySelector('#dzStand');
+box.innerHTML = t.kind === 'game' ? dzfLesen(g, t, k) : dzStand(g, t);
+box.querySelectorAll('[data-dzfnr]').forEach(
+b =>
+(b.onclick = () => {
+k = +b.dataset.dzfnr;
+zeig(g, t);
+box.querySelector(`[data-dzfnr="${k}"]`).focus({ preventScroll: true });
+}),
+);
+};
+zeig(g, t);
+api('/api/groups')
+.then(j => {
+const g2 = j.groups.find(x => x.id === g.id),
+t2 = g2?.tasks.find(x => x.id === t.id);
+if (t2 && s.isConnected) zeig(g2, t2);
+})
+.catch(stErr);
+$('dzWeg').onclick = async () => {
+const ok = await askBox(T('dz.take.q'), {
+text: T('dz.take.x'),
+yes: T('dz.take'),
+danger: true,
+run: () => api('/api/groups/tasks/' + t.id, { method: 'DELETE' }),
+});
+if (!ok) return;
+s.__close?.();
+dzPaint(w, `#dzG${DZ.groups.indexOf(g)} .tdCard`);
+};
+}
+const DZ_ZAHL = [3, 5, 10],
+DZ_KURZ = 4;
+const dzWahl = kind =>
+({
+tac: () => [
+'fork',
+'pin',
+'skewer',
+'discoveredAttack',
+'mateIn1',
+'mateIn2',
+'mateIn3',
+'backRankMate',
+'hangingPiece',
+'trappedPiece',
+'deflection',
+'attraction',
+'doubleCheck',
+'sacrifice',
+'promotion',
+'defensiveMove',
+],
+opening: () => REP.map((r, i) => String(i)),
+end: () => ENDG.map(e => e.id),
+card: () => LP_SKILLS.map((s, i) => String(i + 1)).filter(id => LP_DECK[id]?.some(r => lpActive(+id, r))),
+pos: () => [],
+game: () => [],
+})[kind]();
+const DZ_ART = { game: 'archive', tac: 'puzzle', opening: 'book', end: 'crown', card: 'bulb', pos: 'edit' };
+const dzArten = () =>
+Object.keys(DZ_ART).map(kind => ({
+id: kind,
+t: T(
+{
+tac: 'sub.tactics',
+opening: 'theme.opening',
+end: 'theme.endgame',
+card: 'dz.card',
+pos: 'dz.pos',
+game: 'dzf.k',
+}[kind],
+),
+r: kind === 'game' ? T('dzf.with') : kind === 'pos' ? T('dz.own') : T('dz.choices', { n: dzWahl(kind).length }),
+art: { ic: DZ_ART[kind] },
+attr: `data-dzkind="${kind}" aria-pressed="${DZ.neu.kind === kind}"`,
+}));
+const dzKnoepfe = (name, L, an) =>
+`<div class="dzWahl">${L.map(([v, t]) => `<button type="button" data-${name}="${esc(v)}" aria-pressed="${v === an}">${esc(t)}</button>`).join('')}</div>`;
+function dzWas() {
+const D = DZ.neu,
+alle = dzWahl(D.kind);
+if (D.kind === 'game') return dzfWas(D);
+if (D.kind === 'pos')
+return `<label for="dzFen">${esc(T('dz.fen'))}</label><input type="text" id="dzFen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.text)}">
+<div id="dzBrett"></div><label for="dzSol">${esc(T('dz.sol'))}</label><input type="text" id="dzSol" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.sol)}"><p class="hint" id="dzPosMsg" role="status"></p>`;
+const kurz = D.mehr || alle.length <= DZ_KURZ + 1 ? alle : alle.slice(0, DZ_KURZ);
+return (
+`<h3 class="gl-h">${esc(T('dz.topic'))}</h3>` +
+dzKnoepfe(
+'dzitem',
+[
+...kurz.map(item => [item, dzTitel({ kind: D.kind, item })]),
+...(kurz.length < alle.length ? [['+', T('dz.more')]] : []),
+],
+D.item,
+) +
+(['tac', 'card'].includes(D.kind)
+? dzKnoepfe(
+'dzgoal',
+DZ_ZAHL.map(n => [n, T('dz.goal', { n })]),
+D.goal,
+)
+: '')
+);
+}
+const dzTage = () => [
+[hjToday(-1), T('dz.tomorrow')],
+[hjToday(-7), T('dz.week')],
+[hjToday(-14), T('dz.weeks')],
+];
+function dzNeu(g, w, thema = 'fork') {
+const D = (DZ.neu = {
+kind: 'tac',
+item: thema,
+goal: 5,
+to: new Set(g.members.map(m => m.uid).filter(u => u !== window.__NC?.uid)),
+due: hjToday(-7),
+datum: false,
+mehr: dzWahl('tac').indexOf(thema) >= DZ_KURZ,
+text: '',
+sol: '',
+pos: null,
+lauf: 0,
+quiz: dzfEntwurf(),
+});
+const s = hjPage(
+'dznw',
+esc(T('dz.new')),
+`${tdGroup('dzKind', T('dz.what'), dzArten(), true)}<div id="dzWas"></div>
+<h3 class="gl-h">${esc(T('dz.who'))}</h3><div class="dzLeute">${g.members
+.map(m => dzKopf(m, `data-dzto="${esc(m.uid)}"`, D.to.has(m.uid)))
+.join('')}</div>
+<h3 class="gl-h">${esc(T('dz.when'))}</h3><div id="dzWann"></div>
+<button type="button" class="btn pri" id="dzGeben"></button><p class="hint" id="dzMsg" role="alert"></p>`,
+),
+los = $('dzGeben'),
+an = (sel, f) => s.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b)))),
+stand = () => {
+const n = D.to.size;
+los.textContent = n === 1 ? T('dz.give1', { n: g.members.find(m => D.to.has(m.uid)).name }) : T('dz.give', { n });
+los.disabled = !n || !D.due || (D.kind === 'pos' && !D.pos) || (D.kind === 'game' && !dzfBereit(D.quiz));
+$('dzMsg').textContent = '';
+},
+was = () => {
+$('dzWas').innerHTML = dzWas();
+if (D.kind === 'pos') dzStellung(D, stand);
+if (D.kind === 'game') dzfWasBind(D, was);
+s.querySelectorAll('[data-dzitem]').forEach(
+b =>
+(b.onclick = () => {
+if (b.dataset.dzitem === '+') {
+const n = D.mehr ? 0 : DZ_KURZ;
+D.mehr = true;
+was();
+return s.querySelectorAll('[data-dzitem]')[n].focus();
+}
+D.item = b.dataset.dzitem;
+an('[data-dzitem]', x => x === b);
+}),
+);
+s.querySelectorAll('[data-dzgoal]').forEach(
+b =>
+(b.onclick = () => {
+D.goal = +b.dataset.dzgoal;
+an('[data-dzgoal]', x => x === b);
+}),
+);
+stand();
+},
+wann = () => {
+$('dzWann').innerHTML =
+dzKnoepfe('dzdue', [...dzTage(), ['+', T('dz.date')]], D.datum ? '+' : D.due) +
+(D.datum
+? `<input type="date" id="dzDatum" aria-label="${esc(T('dz.date'))}" min="${hjToday()}" max="${hjToday(-365)}" value="${D.due}">`
+: '');
+s.querySelectorAll('[data-dzdue]').forEach(
+b =>
+(b.onclick = () => {
+D.datum = b.dataset.dzdue === '+';
+if (!D.datum) D.due = b.dataset.dzdue;
+D.due ||= hjToday(-7);
+wann();
+(D.datum ? $('dzDatum') : s.querySelector(`[data-dzdue="${D.due}"]`)).focus();
+}),
+);
+if (D.datum)
+$('dzDatum').onchange = e => {
+D.due = e.target.validity.valid ? e.target.value : '';
+stand();
+};
+stand();
+};
+s.querySelectorAll('[data-dzkind]').forEach(
+b =>
+(b.onclick = () => {
+if (D.kind === b.dataset.dzkind) return;
+D.kind = b.dataset.dzkind;
+D.item = dzWahl(D.kind)[0] || '';
+D.mehr = false;
+an('[data-dzkind]', x => x === b);
+was();
+}),
+);
+s.querySelectorAll('[data-dzto]').forEach(
+b =>
+(b.onclick = () => {
+const uid = b.dataset.dzto;
+if (!D.to.delete(uid)) D.to.add(uid);
+b.setAttribute('aria-pressed', String(D.to.has(uid)));
+stand();
+}),
+);
+los.onclick = async () => {
+los.disabled = true;
+const viele = ['tac', 'card'].includes(D.kind);
+try {
+const { id } = await api('/api/groups/tasks', {
+method: 'POST',
+body: JSON.stringify({
+group: g.id,
+to: [...D.to],
+kind: D.kind,
+item: D.item,
+goal: viele ? D.goal : 1,
+due: D.due,
+...(D.kind === 'pos' ? D.pos : {}),
+...(D.kind === 'game' ? { quiz: dzfPaket(D.quiz) } : {}),
+}),
+});
+if (D.kind === 'game') ls.set(dzfEKey(), 'null');
+s.__close?.();
+dzLoad().catch(stErr);
+await dzPaint(w, `[data-dztask="${id}"]`);
+} catch (e) {
+stErr(e);
+if (!s.isConnected) return;
+los.disabled = false;
+$('dzMsg').textContent = T('rn.fail');
+}
+};
+was();
+wann();
+}
+function dzVorher(fen) {
+const [brett, dran, rochade, ep, , nr] = fen.split(' '),
+er = dran === 'w' ? 'b' : 'w',
+ziel = new Chess(fen),
+probe = (figur, von, nach) => {
+const g = new Chess(fen);
+g.remove(nach);
+g.put(figur, von);
+const f = g.fen().split(' ')[0],
+davor = [f, er, rochade, '-', 0, er === 'b' ? Math.max(1, nr - 1) : nr].join(' '),
+a = new Chess();
+if (!a.load(davor)) return null;
+const b = new Chess();
+if (!b.load([f, dran, rochade, '-', 0, 1].join(' ')) || b.in_check()) return null;
+const m = a.moves({ verbose: true }).find(m => m.from === von && m.to === nach && !m.promotion);
+if (!m || !a.move(m)) return null;
+const [x, y, z, e] = a.fen().split(' ');
+return x === brett && y === dran && z === rochade && e === ep ? { fen: davor, zug: von + nach } : null;
+},
+felder = ziel.SQUARES;
+if (ep !== '-') {
+const nach = ep[0] + (er === 'w' ? 4 : 5),
+p = ziel.get(nach);
+return p && p.type === 'p' && p.color === er ? probe(p, ep[0] + (er === 'w' ? 2 : 7), nach) : null;
+}
+const seine = felder
+.map(f => [f, ziel.get(f)])
+.filter(([, p]) => p?.color === er)
+.sort((a, b) => 'nbrqkp'.indexOf(a[1].type) - 'nbrqkp'.indexOf(b[1].type));
+for (const [nach, p] of seine)
+for (const von of felder) {
+if (ziel.get(von)) continue;
+const x = probe(p, von, nach);
+if (x) return x;
+}
+return null;
+}
+function dzZuege(fen, text) {
+const namen = Object.entries(PL).sort((a, b) => b[1].length - a[1].length),
+figur = s => {
+const f = namen.find(([, n]) => n && s.startsWith(n));
+return f ? f[0] + s.slice(f[1].length) : s;
+},
+g = new Chess(fen),
+out = [],
+L = String(text)
+.replace(/\d+\.+/g, ' ')
+.replace(/[!?]+/g, '')
+.split(/[\s,;–]+/)
+.filter(Boolean);
+for (const x of L) {
+const eigen = figur(x).replace(/=(.+)/, (_, y) => '=' + figur(y)),
+m = g.move(eigen, { sloppy: true }) || g.move(x, { sloppy: true });
+if (!m) return null;
+out.push(m);
+}
+return out;
+}
+function dzStellung(D, stand) {
+const sag = k => ($('dzPosMsg').textContent = k ? T(k) : ''),
+brett = () => {
+const fen = D.text.trim();
+$('dzBrett').innerHTML = D.gut ? tdArt({ fen, flip: fen.split(' ')[1] === 'b' }) : '';
+},
+loesung = () => {
+D.pos = null;
+const L = D.gut && D.sol.trim() ? dzZuege(D.text.trim(), D.sol) : [];
+if (L?.length) {
+const z = L.slice(0, 7);
+if (z.length % 2 === 0) z.pop();
+D.pos = { fen: D.vor.fen, moves: [D.vor.zug, ...z.map(m => m.from + m.to + (m.promotion || ''))].join(' ') };
+}
+sag(L ? '' : 'dz.sol.bad');
+stand();
+};
+$('dzSol').oninput = e => {
+D.sol = e.target.value;
+D.lauf++;
+loesung();
+};
+$('dzFen').oninput = async e => {
+const lauf = ++D.lauf,
+fen = (D.text = e.target.value).trim(),
+ok = new Chess().validate_fen(fen).valid && !new Chess(fen).game_over();
+D.vor = ok ? dzVorher(fen) : null;
+D.gut = !!D.vor;
+D.sol = $('dzSol').value = '';
+brett();
+loesung();
+if (!D.gut) return sag(fen ? 'dz.fen.bad' : '');
+sag('dz.sol.wait');
+const r = await evalPos(fen, 1200).catch(() => null);
+if (lauf !== D.lauf || !$('dzSol')) return;
+const g = new Chess(fen),
+matt = Math.abs(r?.mate || 0),
+pv = (r?.pv || []).slice(0, matt && matt <= 3 ? 2 * matt - 1 : 1);
+D.sol = $('dzSol').value = pv.map(u => de(mvUci(g, u).san)).join(' ');
+loesung();
+};
+brett();
+if (D.text) loesung();
+}
+function dzGo(t) {
+if (t.kind === 'game') return dzfPlay(t);
+if (t.kind === 'tac') return tdGo({ action: 'tac', theme: t.item });
+if (t.kind === 'end') return tdGo({ action: 'end', eg: t.item });
+if (t.kind === 'card') return lpFree(+t.item, true);
+if (t.kind === 'opening') {
+const r = REP[t.item],
+count = ST_LEARNING.sections(r.line, r.side).at(-1);
+return olStart(olSpec(+t.item) || { rep: +t.item, count, stage: 'recall', review: true, mentor: coach().id });
+}
+soPlay({
+id: null,
+fen: t.fen,
+moves: t.moves,
+rating: '',
+themes_de: [T('dz.by', { n: t.from.name })],
+task: t.id,
+});
+}
+function dzSieht(L) {
+const s = hjPage('dzsw', esc(T('dz.sees.t')), ''),
+zeig = i => {
+s.querySelector('.ced-b').innerHTML =
+(L.length > 1
+? `<div class="dzLeute">${L.map((x, k) => dzKopf(x, `data-dzsee="${k}"`, k === i)).join('')}</div>`
+: '') + dzSiehtText(L[i]);
+pbReihe(s.querySelector('#pbMeine'), L[i]);
+s.querySelectorAll('[data-dzsee]').forEach(
+b =>
+(b.onclick = () => {
+zeig(+b.dataset.dzsee);
+s.querySelector(`[data-dzsee="${b.dataset.dzsee}"]`).focus();
+}),
+);
+};
+zeig(0);
+}
+const dzKopf = (m, attr, an) =>
+`<button type="button" ${attr} aria-pressed="${an}"><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></button>`;
+function dzSiehtText(from) {
+const n = dzVor(from.name),
+liste = (keys, ic, art) =>
+`<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
+return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
+<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.live', 'dz.yes.cup', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div>
+<h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
+<p class="hint">${esc(T('dz.leave', { n }))}</p>`;
+}
+const DZF_MAX = 30;
+const DZF_ALT = [
+[
+'Morphy',
+'dzf.duke',
+'1858',
+'1-0',
+'e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#',
+],
+[
+'Anderssen',
+'Kieseritzky',
+'1851',
+'1-0',
+'e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#',
+],
+[
+'Anderssen',
+'Dufresne',
+'1852',
+'1-0',
+'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#',
+],
+[
+'Réti',
+'Tartakower',
+'1910',
+'1-0',
+'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4 Qd8+ Kxd8 Bg5+ Kc7 Bd8#',
+],
+[
+'Edward Lasker',
+'Thomas',
+'1912',
+'1-0',
+'d4 e6 Nf3 f5 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e4 fxe4 Nxe4 b6 Ne5 O-O Bd3 Bb7 Qh5 Qe7 Qxh7+ Kxh7 Nxf6+ Kh6 Neg4+ Kg5 h4+ Kf4 g3+ Kf3 Be2+ Kg2 Rh2+ Kg1 Kd2#',
+],
+[
+'Donald Byrne',
+'Fischer',
+'1956',
+'0-1',
+'Nf3 Nf6 c4 g6 Nc3 Bg7 d4 O-O Bf4 d5 Qb3 dxc4 Qxc4 c6 e4 Nbd7 Rd1 Nb6 Qc5 Bg4 Bg5 Na4 Qa3 Nxc3 bxc3 Nxe4 Bxe7 Qb6 Bc4 Nxc3 Bc5 Rfe8+ Kf1 Be6 Bxb6 Bxc4+ Kg1 Ne2+ Kf1 Nxd4+ Kg1 Ne2+ Kf1 Nc3+ Kg1 axb6 Qb4 Ra4 Qxb6 Nxd1 h3 Rxa2 Kh2 Nxf2 Re1 Rxe1 Qd8+ Bf8 Nxe1 Bd5 Nf3 Ne4 Qb8 b5 h4 h5 Ne5 Kg7 Kg1 Bc5+ Kf1 Ng3+ Ke1 Bb4+ Kd1 Bb3+ Kc1 Ne2+ Kb1 Nc3+ Kc1 Rc2#',
+],
+];
+const dzfEKey = () => 'ot-dzf-neu:' + encodeURIComponent(window.__NC?.uid || '');
+function dzfEntwurf() {
+try {
+const x = JSON.parse(ls.get(dzfEKey(), 'null'));
+return x?.moves && Array.isArray(x.q) ? x : null;
+} catch (e) {
+return null;
 }
 }
+const dzfMerk = x => ls.set(dzfEKey(), JSON.stringify(x));
+const dzfLeer = f => !f.t.trim() && !f.o.some(([x]) => x.trim());
+const dzfNeueFrage = (at, k = 'pick', t = '') => ({
+at,
+k,
+t,
+o: [
+['', false],
+['', false],
+],
+z: '',
+});
+const dzfFen = (x, at) => tdFen(x.fen, x.moves.split(' ').slice(0, at));
+function dzfZuege(x, f) {
+const fen = dzfFen(x, f.at),
+L = f.z
+.replace(/\d+\.+/g, ' ')
+.split(/[\s,;]+/)
+.filter(Boolean)
+.map(z => dzZuege(fen, z)?.[0]);
+return L.length && L.length <= 6 && L.every(Boolean)
+? [...new Set(L.map(m => m.from + m.to + (m.promotion || '')))]
+: null;
+}
+function dzfFehlt(x, f) {
+if (!f.t.trim()) return 'dzf.miss.t';
+if (f.k === 'move') return dzfZuege(x, f) ? '' : 'dz.sol.bad';
+if (f.k === 'text') return '';
+const o = f.o.filter(([y]) => y.trim());
+return o.length >= 2 && o.some(([, ok]) => ok) ? '' : 'dzf.miss.o';
+}
+const dzfFragen = x => (x?.q || []).filter(f => !dzfLeer(f)).sort((a, b) => a.at - b.at);
+const dzfBereit = x => !!dzfFragen(x).length && dzfFragen(x).every(f => !dzfFehlt(x, f));
+const dzfPaket = x => ({
+...x,
+q: dzfFragen(x).map(f => ({
+at: f.at,
+k: f.k,
+t: f.t.trim(),
+...(f.k === 'pick' ? { o: f.o.filter(([y]) => y.trim()).map(([y, ok]) => [y.trim(), ok]) } : {}),
+...(f.k === 'move' ? { m: dzfZuege(x, f) } : {}),
+})),
+});
+function dzfNamen(x) {
+const g = new Chess(tdFen(x.fen, []));
+return x.moves.split(' ').map(u => {
+const fen = g.fen();
+return sanNum(fen, [mvUci(g, u).san]);
+});
+}
+const dzfTafel = rest =>
+`<div class="dzfBau"><div class="dzfBrett"><div id="dzfArt"></div><div class="dzfNav"><button type="button" class="kr" id="dzfV" aria-label="${esc(T('dzf.prev'))}">${icon('chevron', 'tdLeft')}</button><b id="dzfWo" aria-live="polite"></b><button type="button" class="kr" id="dzfN" aria-label="${esc(T('dzf.next'))}">${icon('chevron', 'tdRight')}</button></div></div>
+<div class="dzfRest"><div class="dzfZuege" id="dzfZ"></div>${rest}</div></div>`;
+function dzfTafelAn(x, N, wo, geh) {
+const erst = dzfFen(x, 0).split(' ')[1] === 'b' ? 1 : 0;
+$('dzfZ').innerHTML = [T('tour.start'), ...N]
+.map(
+(n, i) =>
+`<button type="button" data-dzfat="${i}">${esc(i > 1 && (i + erst) % 2 === 0 ? n.replace(/^\d+[.…\s]+/, '') : n)}</button>`,
+)
+.join('');
+$('dzfZ')
+.querySelectorAll('[data-dzfat]')
+.forEach(b => (b.onclick = () => geh(+b.dataset.dzfat)));
+$('dzfV').onclick = () => geh(wo() - 1, '#dzfV');
+$('dzfN').onclick = () => geh(wo() + 1, '#dzfN');
+}
+function dzfTafelMal(x, N, at) {
+$('dzfArt').innerHTML = tdArt({
+fen: dzfFen(x, at),
+last: x.moves.split(' ')[at - 1]?.slice(0, 4),
+flip: x.side === 'b',
+});
+$('dzfWo').textContent = at ? N[at - 1] : T('tour.start');
+$('dzfV').disabled = !at;
+$('dzfN').disabled = at === N.length;
+const z = $('dzfZ');
+z.querySelectorAll('[data-dzfat]').forEach(b =>
+b.setAttribute('aria-current', +b.dataset.dzfat === at ? 'true' : 'false'),
+);
+const da = z.querySelector('[aria-current=true]');
+z.scrollTop = da.offsetTop - z.offsetTop - z.clientHeight / 2 + da.offsetHeight / 2;
+}
+const dzfArtWort = k => T({ pick: 'dzf.k.pick', text: 'dzf.k.text', move: 'dzf.k.move' }[k]);
+function dzfWas(D) {
+const x = D.quiz,
+N = x ? dzfNamen(x) : [],
+L = dzfFragen(x);
+return `<h3 class="gl-h">${esc(T('dzf.which'))}</h3>${dzKnoepfe(
+'dzfsrc',
+[
+['alt', T('dzf.master')],
+['mine', T('dzf.mine')],
+['pgn', T('dzf.pgn')],
+],
+'',
+)}${
+x
+? `<ul class="dzListe" id="dzfPartie"><li><div><b>${esc(dzfTitel(x))}</b><small>${esc(dzfFakten(x))}</small></div></li></ul>
+<h3 class="gl-h">${esc(T('dzf.qs'))}</h3>${
+L.length
+? `<ul class="dzfListe">${L.map((f, i) => {
+const fehlt = dzfFehlt(x, f);
+return `<li><button type="button" data-dzfzu="${f.at}"><i>${i + 1}</i><span><b>${esc(f.t || '…')}</b><small${fehlt ? ' class="dzfWarn"' : ''}>${esc(fehlt ? T(fehlt) : [f.at ? T('dzf.after', { m: N[f.at - 1] }) : T('tour.start'), dzfArtWort(f.k)].join(' · '))}</small></span></button></li>`;
+}).join('')}</ul>`
+: ''
+}<button type="button" class="btn" id="dzfBau">${icon('edit')} ${esc(T(L.length ? 'dzf.edit' : 'dzf.ask'))}</button>`
+: ''
+}`;
+}
+const dzfFakten = x =>
+[
+x.event,
+gmWhen(x.date),
+x.result.replace(/1\/2/g, '½'),
+T('dzf.moves', { n: Math.ceil(x.moves.split(' ').length / 2) }),
+]
+.filter(Boolean)
+.join(' · ');
+function dzfWasBind(D, neu) {
+const s = $('dznw'),
+bau = at => dzfBauen(D, at, neu);
+s.querySelectorAll('[data-dzfsrc]').forEach(b => {
+b.removeAttribute('aria-pressed');
+b.onclick = () => ({ alt: dzfMeister, mine: dzfMeine, pgn: dzfPgn })[b.dataset.dzfsrc](nimm);
+});
+s.querySelectorAll('[data-dzfzu]').forEach(b => (b.onclick = () => bau(+b.dataset.dzfzu)));
+if ($('dzfBau')) $('dzfBau').onclick = () => bau();
+async function nimm(w, p) {
+const uci = [],
+g = new Chess();
+try {
+for (const z of p.san) {
+const m = g.move(z, { sloppy: true });
+if (!m) throw Error('SAN');
+uci.push(m.from + m.to + (m.promotion || ''));
+}
+} catch (e) {
+stErr(e);
+uci.length = 0;
+}
+if (!uci.length || uci.length > 600) return hjToast(T('dzf.bad'), '');
+if (
+dzfFragen(D.quiz).length &&
+D.quiz.moves !== uci.join(' ') &&
+!(await askBox(T('dzf.other'), { text: T('dzf.other.x'), yes: T('dzf.other.yes'), danger: true }))
+)
+return;
+D.quiz = {
+white: String(p.white || '').slice(0, 80),
+black: String(p.black || '').slice(0, 80),
+event: String(p.event || '').slice(0, 120),
+date: String(p.date || '').slice(0, 10),
+result: /^(1-0|0-1|1\/2-1\/2)$/.test(p.result) ? p.result : '',
+moves: uci.join(' '),
+q: D.quiz?.moves === uci.join(' ') ? D.quiz.q : [],
+};
+dzfMerk(D.quiz);
+w.__close?.();
+neu();
+bau();
+}
+}
+const dzfZeilen = L =>
+L.map(
+(p, i) =>
+`<li><button type="button" class="btn" data-dzfp="${i}"><b>${esc(dzfTitel(p))}</b><small>${esc([p.event, gmWhen(p.date), String(p.result || '').replace(/1\/2/g, '½')].filter(Boolean).join(' · '))}</small></button></li>`,
+).join('');
+function dzfMeister(nimm) {
+const alt = DZF_ALT.map(([white, black, date, result, san]) => ({
+white,
+black: black === 'dzf.duke' ? T(black) : black,
+date,
+result,
+san: san.split(' '),
+})),
+w = hjPage(
+'dzfw',
+esc(T('dzf.master')),
+'<div id="dzfWer"></div><ul class="bsGames" id="dzfL"></ul><p class="hint" id="dzfM" role="status"></p><button type="button" class="btn hide" id="dzfMehr"></button>',
+),
+wer = $('dzfWer'),
+mehr = $('dzfMehr');
+let wahl = '',
+n = 0;
+mehr.textContent = T('gm.more');
+const liste = L => {
+if (!w.isConnected) return;
+$('dzfL').innerHTML = dzfZeilen(n ? L.slice(0, n) : L);
+mehr.classList.toggle('hide', !n || n >= L.length);
+mehr.onclick = () => {
+n += WM.shown;
+liste(L);
+$('dzfL')
+.querySelector(`[data-dzfp="${n - WM.shown}"]`)
+?.focus();
+};
+$('dzfL')
+.querySelectorAll('[data-dzfp]')
+.forEach(b => (b.onclick = () => nimm(w, L[+b.dataset.dzfp])));
+},
+zeig = async id => {
+wahl = id;
+n = 0;
+wer
+.querySelectorAll('[data-dzfwer]')
+.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dzfwer === id)));
+$('dzfM').textContent = '';
+if (!id) return liste(alt);
+liste([]);
+$('dzfM').textContent = T('find.busy');
+try {
+if (!CHP.games.has(id)) CHP.games.set(id, await api('/api/champions/' + id));
+if (wahl !== id || !w.isConnected) return;
+n = WM.shown;
+$('dzfM').textContent = '';
+liste(
+CHP.games.get(id).games.map(g => ({
+white: g.w,
+black: g.b,
+event: g.e,
+date: g.d,
+result: g.r,
+san: g.s.split(' '),
+})),
+);
+} catch (e) {
+stErr(e);
+if (w.isConnected && wahl === id) $('dzfM').textContent = T('find.err');
+}
+},
+namen = () => {
+const L = CHP.list.filter(c => c.games);
+wer.innerHTML = L.length
+? dzKnoepfe('dzfwer', [['', T('dzf.famous')], ...L.map(c => [c.id, wcShort(c.id)])], wahl)
+: '';
+wer.querySelectorAll('[data-dzfwer]').forEach(b => (b.onclick = () => zeig(b.dataset.dzfwer)));
+};
+namen();
+zeig('');
+Promise.resolve(chpLoad()).then(() => w.isConnected && namen());
+}
+async function dzfMeine(nimm) {
+const w = hjPage(
+'dzfw',
+esc(T('dzf.mine')),
+`<ul class="bsGames" id="dzfL"></ul><p class="hint" id="dzfM" role="status">${esc(T('find.busy'))}</p><button type="button" class="btn hide" id="dzfMehr">${esc(T('gm.more'))}</button>`,
+),
+L = [],
+mehr = async () => {
+const von = L.length;
+try {
+const j = await api('/api/games?limit=30&offset=' + von);
+if (!w.isConnected) return;
+L.push(
+...j.games.map(g => ({
+id: g.id,
+white: g.white,
+black: g.black,
+result: g.result,
+date: g.played_at ? new Date(g.played_at * 1000).toLocaleDateString('sv').replace(/-/g, '.') : '',
+})),
+);
+$('dzfL').innerHTML = dzfZeilen(L);
+$('dzfMehr').classList.toggle('hide', L.length >= j.total || !j.games.length);
+$('dzfM').textContent = L.length ? '' : T('dzf.none');
+if (von) $('dzfL').querySelector(`[data-dzfp="${von}"]`)?.focus();
+} catch (e) {
+stErr(e);
+if (w.isConnected) $('dzfM').textContent = T('find.err');
+return;
+}
+$('dzfL')
+.querySelectorAll('[data-dzfp]')
+.forEach(
+b =>
+(b.onclick = async () => {
+const p = L[+b.dataset.dzfp];
+try {
+const d = parseGamePgn((await api('/api/games/' + p.id)).pgn);
+if (!w.isConnected) return;
+if (typeof d === 'string' || d.fens[0] !== new Chess().fen()) return hjToast(T('dzf.bad'), '');
+nimm(w, { ...p, event: '', san: d.san });
+} catch (e) {
+stErr(e);
+if (w.isConnected) $('dzfM').textContent = T('find.err');
+}
+}),
+);
+};
+$('dzfMehr').onclick = mehr;
+await mehr();
+}
+function dzfPgn(nimm) {
+const w = hjPage(
+'dzfw',
+esc(T('dzf.pgn')),
+`<textarea id="dzfT" rows="8" aria-label="${esc(T('dzf.pgn'))}" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="1. e4 e5 2. Nf3 …"></textarea>
+<p class="hint" id="dzfM" role="alert"></p><button type="button" class="btn pri" id="dzfOk">${esc(T('gm.next'))}</button>`,
+);
+$('dzfOk').onclick = () => {
+const d = parseGamePgn($('dzfT').value);
+if (typeof d === 'string') return ($('dzfM').textContent = d);
+if (d.fens[0] !== new Chess().fen()) return ($('dzfM').textContent = T('dzf.bad'));
+const H = d.headers,
+x = k => (/^[?.\s]*$/.test(H[k] || '') ? '' : H[k]);
+nimm(w, {
+white: x('White'),
+black: x('Black'),
+event: x('Event'),
+date: x('Date').replace(/\.\?\?/g, ''),
+result: H.Result,
+san: d.san,
+});
+};
+setTimeout(() => $('dzfT')?.focus(), 0);
+}
+function dzfBauen(D, at, neu) {
+const x = D.quiz,
+N = dzfNamen(x),
+U = x.moves.split(' '),
+E = { at: at ?? dzfFragen(x)[0]?.at ?? 0 },
+s = hjPage(
+'dzfe',
+esc(T('dzf.edit.t')),
+`<p class="hint">${esc(T('dzf.how'))}</p>${dzfTafel(`<div id="dzfQ"></div><p class="hint" id="dzfMsg" role="alert"></p><div class="dzfMehr"><button type="button" class="btn" id="dzfPlus">${icon('plus')} ${esc(T('dzf.more'))}</button><button type="button" class="btn" id="dzfEnde">${icon('plus')} ${esc(T('dzf.last'))}</button></div><button type="button" class="btn pri" id="dzfFertig"></button>`)}`,
+() => {
+x.q = dzfFragen(x);
+dzfMerk(x);
+neu();
+},
+),
+hier = () => x.q.filter(f => f.at === E.at),
+zahl = () => {
+const L = dzfFragen(x);
+$('dzfFertig').textContent = T('dzf.done', { n: L.length });
+$('dzfFertig').disabled = !L.length;
+$('dzfPlus').classList.toggle('hide', !hier().some(f => !dzfLeer(f)) || L.length >= DZF_MAX);
+$('dzfEnde').classList.toggle('hide', L.some(f => f.at === U.length) || E.at === U.length || L.length >= DZF_MAX);
+s.querySelectorAll('[data-dzfat]').forEach(b =>
+b.classList.toggle(
+'fr',
+L.some(f => f.at === +b.dataset.dzfat),
+),
+);
+},
+merk = () => {
+$('dzfMsg').textContent = '';
+dzfMerk(x);
+zahl();
+},
+geh = (i, fokus) => {
+E.at = Math.max(0, Math.min(U.length, i));
+x.q = x.q.filter(f => !dzfLeer(f));
+if (!hier().length && x.q.length < DZF_MAX) x.q.push(dzfNeueFrage(E.at));
+mal();
+if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
+},
+mal = () => {
+dzfTafelMal(x, N, E.at);
+$('dzfQ').innerHTML = hier().map(karte).join('');
+binde();
+zahl();
+},
+karte = (f, i) => {
+const arten = ['pick', 'text', ...(E.at < U.length ? ['move'] : [])];
+return `<section class="dzfFrage" data-dzff="${i}"><div class="tdGroupH"><h3>${esc(E.at ? T('dzf.q.after', { m: N[E.at - 1] }) : T('dzf.q.start'))}</h3>${dzfLeer(f) && hier().length === 1 ? '' : `<button type="button" class="kr" data-dzfweg aria-label="${esc(T('dzf.del'))}">${icon('trash')}</button>`}</div>
+${dzKnoepfe(
+'dzfk',
+arten.map(k => [k, dzfArtWort(k)]),
+f.k,
+)}<div class="dzfKarte"><textarea data-dzft rows="2" maxlength="300" aria-label="${esc(T('dzf.q'))}" placeholder="${esc(T('dzf.q'))}">${esc(f.t)}</textarea>${
+f.k === 'pick'
+? f.o
+.map(
+([y, ok], j) =>
+`<div class="dzfWahl"><button type="button" role="checkbox" aria-checked="${ok}" data-dzfok="${j}" aria-label="${esc(T('dzf.right', { n: j + 1 }))}"><i>${icon('check')}</i></button><input type="text" maxlength="120" data-dzfot="${j}" value="${esc(y)}" aria-label="${esc(T('dzf.a', { n: j + 1 }))}" placeholder="${esc(T('dzf.a', { n: j + 1 }))}"></div>`,
+)
+.join('') +
+`<p class="hint">${esc(T('dzf.tick'))}</p>${f.o.length < 6 ? `<button type="button" class="btn" data-dzfplus>${icon('plus')} ${esc(T('dzf.a.more'))}</button>` : ''}`
+: f.k === 'move'
+? `<label>${esc(T('dzf.moves.ok'))}<input type="text" data-dzfz autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(f.z)}"></label><p class="hint">${esc(T('dzf.moves.x'))}</p>`
+: `<p class="hint">${esc(T('dzf.own'))}</p>`
+}</div></section>`;
+},
+binde = () =>
+s.querySelectorAll('[data-dzff]').forEach(el => {
+const i = +el.dataset.dzff,
+f = hier()[i],
+im = sel => el.querySelector(sel),
+alle = (sel, g) => el.querySelectorAll(sel).forEach(g),
+neu = fokus => {
+mal();
+merk();
+s.querySelector(`[data-dzff="${i}"] ${fokus}`)?.focus({ preventScroll: true });
+};
+im('[data-dzft]').oninput = e => {
+f.t = e.target.value;
+merk();
+};
+alle('[data-dzfk]', b => {
+b.onclick = () => {
+f.k = b.dataset.dzfk;
+if (f.k === 'move' && !f.z) f.z = N[E.at].replace(/^\d+[.…\s]+/, '');
+neu(`[data-dzfk=${f.k}]`);
+};
+});
+alle('[data-dzfok]', b => {
+b.onclick = () => {
+const o = f.o[+b.dataset.dzfok];
+o[1] = !o[1];
+b.setAttribute('aria-checked', String(o[1]));
+merk();
+};
+});
+alle('[data-dzfot]', b => {
+b.oninput = () => {
+f.o[+b.dataset.dzfot][0] = b.value;
+merk();
+};
+});
+if (im('[data-dzfz]'))
+im('[data-dzfz]').oninput = e => {
+f.z = e.target.value;
+merk();
+};
+if (im('[data-dzfplus]'))
+im('[data-dzfplus]').onclick = () => {
+f.o.push(['', false]);
+neu(`[data-dzfot="${f.o.length - 1}"]`);
+};
+if (im('[data-dzfweg]'))
+im('[data-dzfweg]').onclick = () => {
+x.q.splice(x.q.indexOf(f), 1);
+merk();
+geh(E.at, '[data-dzft]');
+};
+});
+dzfTafelAn(x, N, () => E.at, geh);
+$('dzfPlus').onclick = () => {
+x.q.push(dzfNeueFrage(E.at));
+mal();
+s.querySelector(`[data-dzff="${hier().length - 1}"] [data-dzft]`).focus();
+};
+$('dzfEnde').onclick = () => {
+x.q.push(dzfNeueFrage(U.length, 'text', T('dzf.last.q')));
+geh(U.length, '[data-dzft]');
+merk();
+};
+$('dzfFertig').onclick = () => {
+const f = dzfFragen(x).find(f => dzfFehlt(x, f));
+if (!f) return s.__close();
+geh(f.at);
+$('dzfMsg').textContent = T(dzfFehlt(x, f));
+s.querySelector(`[data-dzff="${hier().indexOf(f)}"] [data-dzft]`)?.focus();
+};
+geh(E.at);
+}
+function dzfLesen(g, t, k) {
+const f = t.quiz.q[k],
+fen = dzfFen(t.quiz, f.at),
+zug = u => sanNum(fen, [mvUci(new Chess(fen), u)?.san || u]),
+wort = a => (f.k === 'pick' ? a.map(i => f.o[i][0]).join(' · ') : f.k === 'move' ? zug(a) : a),
+richtig =
+f.k === 'pick'
+? wort(f.o.flatMap(([, ok], i) => (ok ? [i] : [])))
+: f.k === 'move'
+? f.m.map(zug).join(' · ')
+: '',
+da = g.members.filter(m => t.to.includes(m.uid));
+return `<div class="tdGroupH"><h3>${esc(T('dzf.answers'))}</h3><small>${esc(T('dz.ready', { n: t.done.length, m: t.to.length }))}</small></div>
+${
+t.quiz.q.length > 1
+? dzKnoepfe(
+'dzfnr',
+t.quiz.q.map((_, i) => [i, T('dzf.nr', { n: i + 1 })]),
+k,
+)
+: ''
+}<h3 class="gl-h">${esc(f.t)}</h3><div class="dzfStelle">${tdArt({ fen, last: t.quiz.moves.split(' ')[f.at - 1]?.slice(0, 4) })}<p class="hint">${esc(f.at ? T('dzf.after', { m: dzfNamen(t.quiz)[f.at - 1] }) : T('tour.start'))}${richtig ? `<br>${esc(T('dzf.best', { m: richtig }))}` : ''}</p></div>
+<ul class="dzListe dzfSagen">${da
+.map(m => {
+const a = t.answers[t.to.indexOf(m.uid)]?.[k],
+ok = a == null ? null : dzfStimmt(f, a);
+return `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span><b>${esc(m.name)}</b>${a == null ? '' : `<span class="dzfAntwort">${esc(wort(a))}</span>`}</span>${
+a == null
+? `<small class="dzIst" data-stand="open">${esc(T('dz.is.open'))}</small>`
+: ok == null
+? ''
+: `<small class="dzIst" data-stand="${ok ? 'done' : 'begun'}">${icon(ok ? 'check' : 'x')}<span class="vh">${esc(T(ok ? 'own.ok' : 'dzf.wrong'))}</span></small>`
+}</li>`;
+})
+.join('')}</ul>`;
+}
+function pbAus(g) {
+const H = g.headers,
+rein = k => (/^[?.\s]*$/.test(H[k] || '') ? '' : H[k]),
+name = c => (g.myKnown && g.my === c ? hjName() : rein(c === 'w' ? 'White' : 'Black'));
+return {
+game: g.srvId,
+white: name('w'),
+black: name('b'),
+event: '',
+date: rein('Date').replace(/\.\?\?/g, ''),
+result: rein('Result').replace('*', ''),
+side: g.my === 'b' ? 'b' : 'w',
+moves: g.uci.join(' '),
+notes: [],
+...(g.fens[0] === new Chess().fen() ? {} : { fen: g.fens[0] }),
+};
+}
+const pbSagt = (von, text) =>
+`<div class="dzfSagt"><span class="cprav">${ncBild(von.uid, von.name, 64)}</span><p>${esc(text)}</p></div>`;
+const pbText = (x, at) => x.notes.find(([k]) => k === at)?.[1] || '';
+const pbKurz = x =>
+dzfTitel({ ...x, [x.side === 'b' ? 'black' : 'white']: dzVor(x[x.side === 'b' ? 'black' : 'white']) });
+const pbWann = x => [gmWhen(x.date), x.result.replace(/1\/2/g, '½').replace('-', ':')].filter(Boolean).join(' · ');
+function pbArt(x) {
+const U = x.moves.split(' '),
+L = U.slice(0, x.notes.find(([at]) => at)?.[0] ?? U.length);
+return { fen: tdFen(x.fen, L), last: L.at(-1).slice(0, 4), flip: x.side === 'b' };
+}
+const pbCards = () =>
+(SO.talks || []).map(x => ({
+id: 'pb-' + x.id,
+dz: true,
+nc: x.from,
+ic: 'users',
+rang: 0.4,
+pic: 'dorf3',
+art: pbArt(x),
+line: x.from.name,
+t: dzfTitel(x),
+p: T('pb.wrote', { n: dzVor(x.from.name) }),
+main: T('pb.read'),
+go: () => pbLesen(x),
+}));
+async function pbHolen(id) {
+if (!window.__SERVER) return;
+try {
+if (!SO.teachers) await dzLoad();
+if (!SO.teachers?.length) return;
+const L = (await api('/api/talks')).talks.filter(x => x.game === +id);
+if (+GV.srvId !== +id) return;
+GV.talks = L;
+renderZen();
+} catch (e) {
+stErr(e);
+}
+}
+function pbZug() {
+if (Z.mode !== 'analysis' || Z.weg || ZV || Z.st === 'try') return;
+const el = $('zpb'),
+L = GV.talks.filter(x => x.notes.length);
+if (!zOverview())
+return void (el.innerHTML = L.filter(x => pbText(x, Z.i))
+.map(x => pbSagt(x.from, pbText(x, Z.i)))
+.join(''));
+el.innerHTML = L.map(
+x =>
+`<button type="button" class="btn" data-pbx="${x.id}">${icon('message')} ${esc(T('pb.all.by', { n: dzVor(x.from.name) }))}</button>`,
+).join('');
+el.querySelectorAll('[data-pbx]').forEach(b => (b.onclick = () => pbLesen(L.find(x => x.id === +b.dataset.pbx))));
+}
+async function pbTeilen(el, partie) {
+try {
+if (!SO.teachers) await dzLoad();
+if (SO.teachers?.length && !GV.talks) await pbHolen(partie.game);
+} catch (e) {
+stErr(e);
+}
+if (!SO.teachers?.length || !el.isConnected) return;
+const da = t => GV.talks?.find(x => x.from.uid === t.uid);
+el.innerHTML = `<section class="tlWeg" aria-labelledby="tlPb-t"><b id="tlPb-t">${esc(T('pb.talk'))}</b><div class="tlBtns">${SO.teachers
+.map(
+(t, i) =>
+`<button type="button" class="btn" data-pbt="${i}">${icon(da(t) ? 'check' : 'eye')} ${esc(T(da(t) ? 'pb.sees' : 'pb.show', { n: dzVor(t.name) }))}</button>`,
+)
+.join('')}</div></section>`;
+el.querySelectorAll('[data-pbt]').forEach(
+b =>
+(b.onclick = () => {
+const t = SO.teachers[+b.dataset.pbt];
+pbLesen(
+da(t) || { ...partie, from: { uid: t.uid, name: t.name } },
+() => el.isConnected && pbTeilen(el, partie),
+);
+}),
+);
+}
+function pbLesen(x, zu) {
+const N = dzfNamen(x),
+n = dzVor(x.from.name),
+s = hjPage(
+'pbw',
+esc(dzfTitel(x)),
+dzfTafel('<div id="pbSagt" aria-live="polite"></div><div id="pbTun"></div>'),
+() => zu?.(),
+),
+stellen = () => x.notes.map(([k]) => k);
+let at = x.notes.length ? stellen().find(Boolean) || 0 : N.length;
+const geh = (i, fokus) => {
+at = Math.max(0, Math.min(N.length, i));
+dzfTafelMal(x, N, at);
+const t = pbText(x, at);
+$('pbSagt').innerHTML = t ? pbSagt(x.from, t) : '';
+if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
+},
+merk = () => {
+if (+GV.srvId === x.game && GV.talks)
+GV.talks = [...GV.talks.filter(y => y.from.uid !== x.from.uid), ...(x.id ? [x] : [])];
+if (Z.open) renderZen();
+},
+mal = () => {
+pbPunkte(x);
+$('pbTun').innerHTML = !x.id
+? `<p class="hint">${esc(T('pb.show.x', { n }))}</p><p class="hint" id="pbMsg" role="alert"></p><button type="button" class="btn pri" id="pbZeig">${esc(T('pb.show', { n }))}</button>`
+: `${x.notes.length ? '' : `<p class="hint" role="status">${esc(T('pb.wait', { n }))}</p>`}${x.notes.length > 1 ? `<button type="button" class="btn pri" id="pbWeiter">${esc(T('pb.next'))}</button>` : ''}<button type="button" class="btn" id="pbWeg">${esc(T('pb.hide'))}</button>`;
+if ($('pbWeiter')) $('pbWeiter').onclick = () => geh(stellen().find(k => k > at) ?? stellen()[0]);
+if ($('pbZeig'))
+$('pbZeig').onclick = async e => {
+const b = e.currentTarget,
+{ game, from, notes, ...partie } = x;
+b.disabled = true;
+try {
+Object.assign(
+x,
+await api('/api/talks', {
+method: 'POST',
+body: JSON.stringify({ id: game, to: from.uid, game: partie }),
+}),
+);
+merk();
+mal();
+geh(at);
+$('pbWeg').focus({ preventScroll: true });
+} catch (err) {
+stErr(err);
+b.disabled = false;
+$('pbMsg').textContent = T('rn.fail');
+}
+};
+if ($('pbWeg'))
+$('pbWeg').onclick = async () => {
+const ok = await askBox(T('pb.hide') + '?', {
+text: T(x.notes.length ? 'pb.hide.notes' : 'pb.hide.x', { n }),
+yes: T('pb.hide'),
+danger: true,
+run: () => api('/api/talks/' + x.id, { method: 'DELETE' }),
+});
+if (!ok) return;
+x.id = 0;
+merk();
+s.__close();
+};
+};
+dzfTafelAn(x, N, () => at, geh);
+mal();
+geh(at);
+if (x.id && SO.talks?.some(y => y.id === x.id)) {
+SO.talks = SO.talks.filter(y => y.id !== x.id);
+nrPost('/api/talks/' + x.id + '/seen', {}).catch(stErr);
+if (view === 'heute') tdListPaint();
+}
+}
+const pbPunkte = x =>
+$('dzfZ')
+.querySelectorAll('[data-dzfat]')
+.forEach(b => b.classList.toggle('pbDa', !!pbText(x, +b.dataset.dzfat)));
+async function pbReihe(el, from) {
+try {
+const L = (await api('/api/talks')).talks.filter(x => x.from.uid === from.uid);
+if (!el.isConnected) return;
+el.innerHTML = tdGroup(
+'pbM',
+T('pb.mine', { n: dzVor(from.name) }),
+L.map(x => ({ id: 'pb' + x.id, t: pbKurz(x), r: gmWhen(x.date), art: pbArt(x), attr: `data-pbm="${x.id}"` })),
+true,
+);
+el.querySelectorAll('[data-pbm]').forEach(
+b =>
+(b.onclick = () =>
+pbLesen(
+L.find(x => x.id === +b.dataset.pbm),
+() => pbReihe(el, from),
+)),
+);
+} catch (e) {
+stErr(e);
+}
+}
+const PB_ENTWURF = new Map();
+const pbKarte = x => ({
+id: 'pb' + x.id,
+t: pbKurz(x),
+r: x.notes.length ? T('pb.done') : T('pb.new', { n: dzVor(x.by.name) }),
+art: pbArt(x),
+done: !!x.notes.length,
+attr: `data-pbd="${x.id}"`,
+});
+function pbSchreiben(x, zu) {
+const N = dzfNamen(x),
+offen = x.id + ':',
+alt = JSON.stringify(x.notes),
+s = hjPage(
+'pbw',
+esc(dzfTitel(x)),
+`<p class="hint">${esc([T('pb.from', { n: x.by.name }), pbWann(x)].filter(Boolean).join(' · '))}</p>${dzfTafel(
+`<section class="dzfFrage"><div class="tdGroupH"><h3 id="pbZu"></h3><button type="button" class="kr" id="pbDel" aria-label="${esc(T('pb.del'))}">${icon('trash')}</button></div><div class="dzfKarte"><textarea id="pbT" rows="3" maxlength="1000" aria-labelledby="pbZu"></textarea></div><p class="hint" id="pbMsg" role="status"></p><button type="button" class="btn pri" id="pbSave">${esc(T('pb.save'))}</button></section>`,
+)}`,
+() => alt !== JSON.stringify(x.notes) && zu(),
+),
+t = $('pbT');
+let at = x.notes.find(([k]) => k)?.[0] || 0,
+busy = false;
+const stand = () => {
+const da = pbText(x, at),
+neu = t.value.trim() !== da;
+if (neu) PB_ENTWURF.set(offen + at, t.value);
+else PB_ENTWURF.delete(offen + at);
+$('pbSave').disabled = busy || !neu || !t.value.trim();
+$('pbDel').classList.toggle('hide', !da);
+$('pbMsg').textContent = neu && t.value.trim() ? T('rn.draft') : '';
+},
+geh = (i, fokus) => {
+at = Math.max(0, Math.min(N.length, i));
+dzfTafelMal(x, N, at);
+$('pbZu').textContent = at ? T('pb.to', { m: N[at - 1] }) : T('pb.whole');
+t.value = PB_ENTWURF.get(offen + at) ?? pbText(x, at);
+stand();
+if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
+},
+sende = async text => {
+const ply = at;
+busy = true;
+stand();
+try {
+x.notes = (
+await api('/api/groups/talks/' + x.id, { method: 'POST', body: JSON.stringify({ ply, text }) })
+).notes;
+PB_ENTWURF.delete(offen + ply);
+busy = false;
+if (!s.isConnected) return;
+pbPunkte(x);
+if (at === ply) {
+if (!text) t.value = '';
+stand();
+if (text) $('pbMsg').textContent ||= T('rn.saved');
+}
+} catch (e) {
+stErr(e);
+busy = false;
+if (!s.isConnected) return;
+stand();
+$('pbMsg').textContent = T(e.status === 404 ? 'pb.gone' : 'rn.fail');
+}
+};
+t.oninput = stand;
+$('pbSave').onclick = () => sende(t.value.trim());
+$('pbDel').onclick = async () => {
+if (await askBox(T('pb.del') + '?', { yes: T('mk.del'), danger: true })) await sende('');
+t.focus({ preventScroll: true });
+};
+dzfTafelAn(x, N, () => at, geh);
+pbPunkte(x);
+geh(at);
+}
+const GL_ALLE = { dozent: 3000, zug: 4000, heute: 15000 },
+GL_ZEILEN = 7;
+const GL = { wahl: null, voll: false, offen: 0 };
+WACH.gruende.stunde = () => GL.offen > 0;
+function glSeite(id, body, zu) {
+GL.offen++;
+wachJetzt();
+return hjPage(id, esc(T('gl.t')), body, () => {
+GL.offen--;
+bdPromoEnd();
+zu?.();
+});
+}
+function glOffen(s) {
+const da = s.__done;
+return () => s.isConnected && s.__done === da;
+}
+function glTakt(offen, ms, f) {
+const t = setInterval(() => {
+if (!offen()) return clearInterval(t);
+if (!document.hidden) f();
+}, ms);
+}
+const glSchwarz = r => r.fen.split(' ')[1] === 'b';
+const glSan = (fen, u) => de(mvUci(new Chess(fen), u)?.san || u);
+function glLinie(fen, line) {
+const g = new Chess(fen);
+return line
+.split(' ')
+.filter(Boolean)
+.map(u => de(mvUci(g, u)?.san || u));
+}
+const glTafel = id =>
+`<div class="glB"><div class="board" id="${id}"></div><svg class="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>`;
+function glMal(id, r, o = {}) {
+const flip = glSchwarz(r),
+el = $(id),
+xy = s => {
+const x = s.charCodeAt(0) - 97,
+y = 8 - s[1];
+return [(flip ? 7 - x : x) + 0.5, (flip ? 7 - y : y) + 0.5];
+};
+cgRender(el, { fen: o.fen || r.fen, last: o.last || r.last || null, flip, sel: o.sel, onTap: o.tap });
+let h = '';
+if (o.pfeil) {
+const [x1, y1] = xy(o.pfeil.slice(0, 2)),
+[x2, y2] = xy(o.pfeil.slice(2, 4)),
+l = Math.hypot(x2 - x1, y2 - y1),
+weg = d => d * (1 - 0.3 / l);
+h = `<defs><marker id="glSp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x1 + weg(x2 - x1)}" y2="${y1 + weg(y2 - y1)}" marker-end="url(#glSp)"/>`;
+}
+el.nextElementSibling.innerHTML = h;
+}
+const glGut = (r, u) => u === r.line.split(' ')[0] || /#$/.test(glSan(r.fen, u));
+function glBalken(r, mein = '') {
+const erst = r.line.split(' ')[0],
+alle = [...r.moves, ...(r.moves.some(([u]) => u === erst) ? [] : [[erst, 0]])],
+zeig = alle.filter(([u], i) => i < GL_ZEILEN || u === erst || u === mein),
+rest = alle.filter(x => !zeig.includes(x)).reduce((a, [, n]) => a + n, 0),
+max = Math.max(1, rest, ...alle.map(([, n]) => n)),
+zeile = (t, n, gut, dazu) =>
+`<li${gut ? ' class="ok"' : ''}><b>${esc(t)}</b><span class="glBar"><i data-ui="width" style="--ui-width:${(100 * n) / max}%"></i></span><span>${n}</span>${dazu ? `<small>${esc(dazu)}</small>` : ''}</li>`;
+return `<ul class="glL">${zeig
+.map(([u, n]) =>
+zeile(
+glSan(r.fen, u),
+n,
+glGut(r, u),
+[u === erst && mein ? T('dz.sol') : '', u === mein ? T('gl.mine') : ''].filter(Boolean).join(' · '),
+),
+)
+.join('')}${rest ? zeile(T('gl.rest'), rest) : ''}</ul>`;
+}
+function glLoesung(r) {
+const L = glLinie(r.fen, r.line),
+matt = /#$/.test(L[0]);
+return `<h3 tabindex="-1">${esc(T(matt ? 'gl.mate' : 'tl.sol', { m: L[0] }))}</h3>${L.length > 1 ? `<p class="glWeg">${esc(L.join(' '))}</p>` : ''}`;
+}
+const glAndere = g => g.members.filter(m => m.uid !== window.__NC?.uid).length;
+const glKachel = (g, i) => ({
+id: 'gl',
+t: T('gl.t'),
+r: T(g.live ? 'gl.on' : 'gl.sub'),
+art: g.live
+? { fen: g.live.fen, last: g.live.last, flip: glSchwarz(g.live) }
+: { fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', last: 'g8f6' },
+attr: `data-dzgl="${i}"`,
+});
+const glAuf = (g, w) => (g.live ? glBeamer(g, g.live, w) : glNeu(g, w));
+function glVoll(an) {
+const el = document.documentElement;
+if (an && !document.fullscreenElement)
+el.requestFullscreen?.({ navigationUI: 'hide' })
+.then(() => (GL.voll = true))
+.catch(() => {});
+if (an || !GL.voll) return;
+GL.voll = false;
+if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {});
+}
+function glBeamer(g, r, w) {
+let weiter = false,
+busy = false;
+const s = glSeite(
+'glbw',
+`<div class="glBeam">${glTafel('glBb')}<div id="glR"></div></div><p class="hint" id="glBm" role="alert"></p>`,
+() => {
+if (!weiter) glVoll(false);
+dzPaint(w, `[data-dzgl="${DZ.groups.findIndex(x => x.id === g.id)}"]`);
+},
+),
+offen = glOffen(s),
+zahl = () => {
+const m = glAndere(g);
+return `<b>${r.n}</b> ${esc(T(r.n === 1 ? 'gl.of1' : 'gl.of', { m: g.more ? m + '+' : m }))}`;
+},
+mal = fokus => {
+const box = $('glR');
+glMal('glBb', r, { pfeil: r.shown && r.line.split(' ')[0] });
+box.innerHTML = r.weg
+? `<h3>${esc(T('gl.over'))}</h3>`
+: r.shown
+? glLoesung(r) + glBalken(r)
+: `<h3>${esc(T(glSchwarz(r) ? 'gl.b' : 'gl.w'))}</h3><p class="glZahl" role="status">${zahl()}</p>`;
+box.innerHTML +=
+r.shown || r.weg
+? `<button type="button" class="btn pri" id="glNext">${esc(T('gl.next'))}</button>${r.weg ? '' : `<button type="button" class="btn" id="glEnd">${esc(T('gl.end'))}</button>`}`
+: `<button type="button" class="btn pri" id="glShow">${esc(T('gl.show'))}</button>`;
+if ($('glShow')) $('glShow').onclick = () => tu('/show', 'POST');
+if ($('glEnd')) $('glEnd').onclick = () => tu('', 'DELETE');
+if ($('glNext'))
+$('glNext').onclick = () => {
+weiter = true;
+s.__close();
+glNeu(g, w);
+};
+if (fokus) box.querySelector('h3')?.focus({ preventScroll: true });
+},
+vorbei = () => {
+g.live = null;
+r = { ...r, shown: false, weg: true };
+mal();
+},
+tu = async (pfad, method) => {
+if (busy) return;
+busy = true;
+$('glBm').textContent = '';
+try {
+const x = await api('/api/groups/live/' + r.id + pfad, { method });
+if (!offen()) return;
+if (method === 'DELETE') {
+g.live = null;
+s.__close();
+} else {
+g.live = r = x;
+mal(true);
+}
+} catch (e) {
+stErr(e);
+if (!offen()) return;
+if (e.status === 404) vorbei();
+else $('glBm').textContent = T('rn.fail');
+} finally {
+busy = false;
+}
+};
+mal();
+glVoll(true);
+glTakt(offen, GL_ALLE.dozent, async () => {
+if (r.shown || r.weg || busy) return;
+try {
+const x = await api('/api/groups/live/' + r.id);
+if (!offen() || busy || r.shown || r.weg) return;
+const neu = x.shown;
+g.live = r = x;
+if (neu) mal();
+else if (s.querySelector('.glZahl').innerHTML !== zahl()) s.querySelector('.glZahl').innerHTML = zahl();
+} catch (e) {
+if (e.status === 404 && offen() && !busy) vorbei();
+}
+});
+}
+const GL_STUFEN = [
+['leicht', 'gl.lv1'],
+['mittel', 'gl.lv2'],
+['stark', 'gl.lv3'],
+];
+function glNeu(g, w) {
+const talks = g.talks || [],
+D = (GL.wahl ||= { art: 'tac', thema: 'fork', stufe: 'mittel', mehr: false, partie: 0, at: 0, text: '', war: [] }),
+arten = [
+['tac', 'sub.tactics', 'gl.tac', 'puzzle'],
+...(talks.length ? [['game', 'gl.game', 'gl.game.sub', 'archive']] : []),
+['pos', 'dz.pos', 'dz.own', 'edit'],
+];
+if (!arten.some(([a]) => a === D.art)) D.art = 'tac';
+let lauf = 0,
+weiter = false,
+P = {};
+const s = glSeite(
+'glnw',
+`${tdGroup(
+'glArt',
+T('gl.from'),
+arten.map(([a, t, r, ic]) => ({
+id: a,
+t: T(t),
+r: T(r),
+art: { ic },
+attr: `data-glart="${a}" aria-pressed="${a === D.art}"`,
+})),
+true,
+)}<div class="glWahl"><div id="glWas"></div><div id="glVor"></div></div>
+<button type="button" class="btn" id="glAuf" aria-expanded="false" aria-controls="glBox">${esc(T('learn.showsol'))}</button><div id="glBox" class="hide"><label for="glSol">${esc(T('dz.sol'))}</label><input type="text" id="glSol" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<p class="hint" id="glMsg" role="status"></p><button type="button" class="btn pri" id="glZeig">${esc(T('gl.go'))}</button>`,
+() => weiter || glVoll(false),
+),
+offen = glOffen(s),
+an = (sel, f) => s.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b)))),
+sag = k => ($('glMsg').textContent = k ? T(k) : ''),
+auf = ja => {
+$('glBox').classList.toggle('hide', !ja);
+$('glAuf').classList.toggle('hide', ja || !P.fen);
+$('glAuf').setAttribute('aria-expanded', String(ja));
+},
+lies = () => {
+const L = P.fen ? dzZuege(P.fen, $('glSol').value) : [],
+z = (L || []).slice(0, 15);
+if (z.length % 2 === 0) z.pop();
+P.line = L ? z.map(m => m.from + m.to + (m.promotion || '')).join(' ') : '';
+$('glZeig').disabled = !P.line;
+sag(!L ? 'dz.sol.bad' : P.fen && !P.line ? 'gl.need' : '');
+},
+setz = (fen, last, line) => {
+P = { fen, last };
+$('glSol').value = line ? glLinie(fen, line).join(' ') : '';
+auf(false);
+lies();
+},
+leer = k => {
+setz('', '', '');
+sag(k);
+},
+such = async (fen, last) => {
+const n = ++lauf,
+g = new Chess();
+if (!g.load(fen) || g.game_over()) return leer('dz.fen.bad');
+setz(fen, last, '');
+sag('dz.sol.wait');
+await new Promise(ja => setTimeout(ja, 350));
+if (n !== lauf || !offen()) return;
+const r = await evalPos(fen, 1200).catch(() => null);
+if (n !== lauf || !offen() || $('glSol').value.trim()) return;
+const matt = Math.abs(r?.mate || 0);
+setz(fen, last, (r?.pv || []).slice(0, matt && matt <= 3 ? 2 * matt - 1 : 1).join(' '));
+if (!P.line) auf(true);
+},
+vor = () =>
+($('glVor').innerHTML = P.fen && D.art !== 'game' ? tdArt({ fen: P.fen, last: P.last, flip: glSchwarz(P) }) : ''),
+holen = async () => {
+const n = ++lauf;
+leer('gl.load');
+try {
+let p;
+for (let i = 0; i < 4 && (!p || D.war.includes(p.id)); i++)
+p = await api(`/api/tactics/next?theme=${encodeURIComponent(D.thema)}&level=${D.stufe}`);
+if (n !== lauf || !offen()) return;
+const [last, ...line] = p.moves.split(' ');
+setz(tdFen(p.fen, [last]), last, line.join(' '));
+P.id = p.id;
+vor();
+} catch (e) {
+stErr(e);
+if (n === lauf && offen()) leer(e.status === 404 ? 'gl.none' : 'rn.fail');
+}
+},
+was = () => {
+const box = $('glWas');
+$('glVor').innerHTML = '';
+if (D.art === 'tac') {
+const alle = dzWahl('tac'),
+kurz = D.mehr ? alle : alle.slice(0, DZ_KURZ);
+box.innerHTML = `<h3 class="gl-h">${esc(T('dz.topic'))}</h3>${dzKnoepfe('glthema', [...kurz.map(x => [x, T('theme.' + x)]), ...(D.mehr ? [] : [['+', T('dz.more')]])], D.thema)}${dzKnoepfe(
+'glstufe',
+GL_STUFEN.map(([v, k]) => [v, T(k)]),
+D.stufe,
+)}<button type="button" class="btn" id="glAnders">${esc(T('gl.other'))}</button>`;
+$('glAnders').onclick = () => {
+if (P.id) D.war.push(P.id);
+holen();
+};
+box.querySelectorAll('[data-glthema]').forEach(
+b =>
+(b.onclick = () => {
+if (b.dataset.glthema === '+') {
+D.mehr = true;
+was();
+return box.querySelectorAll('[data-glthema]')[DZ_KURZ].focus();
+}
+D.thema = b.dataset.glthema;
+an('[data-glthema]', x => x === b);
+holen();
+}),
+);
+box.querySelectorAll('[data-glstufe]').forEach(
+b =>
+(b.onclick = () => {
+D.stufe = b.dataset.glstufe;
+an('[data-glstufe]', x => x === b);
+holen();
+}),
+);
+if (P.id) vor();
+else holen();
+} else if (D.art === 'game') {
+const x = talks.find(t => t.id === D.partie) || talks[0],
+N = dzfNamen(x);
+if (D.partie !== x.id) {
+D.partie = x.id;
+D.at = x.notes.find(([k]) => k)?.[0] || 0;
+}
+box.innerHTML = `${
+talks.length > 1
+? dzKnoepfe(
+'glpartie',
+talks.map(t => [String(t.id), pbKurz(t)]),
+String(x.id),
+)
+: ''
+}${dzfTafel('')}`;
+box.querySelectorAll('[data-glpartie]').forEach(
+b =>
+(b.onclick = () => {
+D.partie = +b.dataset.glpartie;
+D.at = talks.find(t => t.id === D.partie).notes.find(([k]) => k)?.[0] || 0;
+was();
+box.querySelector(`[data-glpartie="${D.partie}"]`).focus({ preventScroll: true });
+}),
+);
+const geh = (i, fokus) => {
+D.at = Math.max(0, Math.min(N.length, i));
+dzfTafelMal(x, N, D.at);
+if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
+such(dzfFen(x, D.at), x.moves.split(' ')[D.at - 1] || '');
+};
+dzfTafelAn(x, N, () => D.at, geh);
+geh(D.at);
+} else {
+box.innerHTML = `<label for="glFen">${esc(T('dz.fen'))}</label><input type="text" id="glFen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.text)}">`;
+const lies = () => {
+const fen = (D.text = $('glFen').value).trim();
+lauf++;
+if (fen && new Chess().validate_fen(fen).valid) such(fen, '');
+else leer(fen ? 'dz.fen.bad' : '');
+vor();
+};
+$('glFen').oninput = lies;
+lies();
+}
+};
+s.querySelectorAll('[data-glart]').forEach(
+b =>
+(b.onclick = () => {
+if (D.art === b.dataset.glart) return;
+D.art = b.dataset.glart;
+an('[data-glart]', x => x === b);
+was();
+}),
+);
+$('glAuf').onclick = () => {
+auf(true);
+$('glSol').focus();
+};
+$('glSol').oninput = () => {
+lauf++;
+lies();
+};
+$('glZeig').onclick = async e => {
+const b = e.currentTarget;
+b.disabled = true;
+try {
+const r = await api('/api/groups/live', {
+method: 'POST',
+body: JSON.stringify({ group: g.id, fen: P.fen, last: P.last || '', line: P.line }),
+});
+if (P.id) D.war.push(P.id);
+g.live = r;
+if (!offen()) return;
+weiter = true;
+s.__close();
+glBeamer(g, r, w);
+} catch (err) {
+stErr(err);
+if (!offen()) return;
+b.disabled = false;
+sag('rn.fail');
+}
+};
+was();
+}
+const glCards = () =>
+(SO.live || []).map(r => ({
+id: 'gl-' + r.from.uid,
+dz: true,
+nc: r.from,
+ic: 'users',
+rang: 0.3,
+pic: 'dorf3',
+art: { fen: r.fen, last: r.last, flip: glSchwarz(r) },
+line: r.from.name,
+t: T('gl.t'),
+p: T('gl.now', { n: dzVor(r.from.name) }),
+main: T('dz.start'),
+go: () => glZug(r),
+}));
+async function glHolen() {
+const alt = JSON.stringify(SO.live || []);
+SO.live = (await api('/api/live')).live;
+if (view === 'heute' && alt !== JSON.stringify(SO.live)) tdListPaint();
+return SO.live;
+}
+function glZug(x) {
+let r = x,
+mein = x.mine,
+sel = null,
+lauf = 0,
+da = !!x.mine;
+const von = x.from,
+s = glSeite(
+'glzw',
+`${glTafel('glZb')}<div id="glS" aria-live="polite"></div><div id="glTun"></div><p class="hint" id="glZm" role="alert"></p>`,
+),
+offen = glOffen(s),
+sagt = t => pbSagt(von, t),
+mal = () => {
+const zieht = mein && !r.weg && (!r.shown || glGut(r, mein));
+glMal('glZb', r, {
+...(zieht ? { fen: tdFen(r.fen, [mein]), last: mein.slice(0, 4) } : {}),
+pfeil: r.shown && !zieht && r.line.split(' ')[0],
+sel,
+tap: r.shown || r.weg || mein ? null : tipp,
+});
+const h = r.weg
+? sagt(T('gl.over'))
+: r.shown
+? (zieht ? '' : glLoesung(r)) + glBalken(r, mein || '-')
+: sagt(
+mein
+? T(da ? 'gl.sent' : 'gl.wait', { m: glSan(r.fen, mein) })
+: T(glSchwarz(r) ? 'gl.ask.b' : 'gl.ask.w'),
+);
+if ($('glS').__h !== h) $('glS').innerHTML = $('glS').__h = h;
+$('glTun').innerHTML =
+mein && da && !r.shown && !r.weg
+? `<button type="button" class="btn" id="glAnd">${esc(T('gl.change'))}</button>`
+: '';
+if ($('glAnd'))
+$('glAnd').onclick = () => {
+mein = '';
+mal();
+$('glZb').focus({ preventScroll: true });
+};
+},
+tipp = n => {
+const g = new Chess(r.fen);
+bdPromoEnd();
+if (g.get(n)?.color === g.turn()) {
+sel = sel === n ? null : n;
+return mal();
+}
+if (!sel) return;
+const ab = sel,
+L = g.moves({ square: ab, verbose: true }).filter(m => m.to === n);
+if (L[0]?.promotion) return void bdPromo(n, g.turn(), k => gib(ab + n + k), $('glZb'));
+sel = null;
+if (L.length) gib(ab + n);
+else mal();
+},
+gib = async u => {
+const id = r.id;
+sel = null;
+mein = u;
+da = false;
+lauf++;
+$('glZm').textContent = '';
+mal();
+try {
+await api('/api/live/' + id, { method: 'POST', body: JSON.stringify({ move: u }) });
+const y = SO.live?.find(y => y.id === id);
+if (y) y.mine = u;
+if (!offen() || r.id !== id || mein !== u) return;
+da = true;
+mal();
+} catch (e) {
+stErr(e);
+if (!offen() || r.id !== id || mein !== u) return;
+mein = '';
+lauf++;
+mal();
+if (e.status === 404) frag();
+else $('glZm').textContent = T('rn.fail');
+}
+},
+frag = async () => {
+const n = lauf;
+try {
+const L = await glHolen(),
+y = L.find(y => y.id === r.id) || L.find(y => y.from.uid === von.uid);
+if (!offen() || n !== lauf) return;
+if (!y ? r.weg : y.id === r.id && y.shown === r.shown && !r.weg) return;
+bdPromoEnd();
+r = y || { ...r, shown: false, weg: true };
+mein = y ? y.mine : '';
+da = !!mein;
+sel = null;
+$('glZm').textContent = '';
+mal();
+} catch (e) {
+stErr(e);
+}
+};
+mal();
+frag();
+glTakt(offen, GL_ALLE.zug, frag);
+}
+setInterval(() => {
+if (!document.hidden && view === 'heute' && SO.teachers?.length && !GL.offen) glHolen().catch(() => {});
+}, GL_ALLE.heute);
+mehrDanach(() => view === 'heute' && (SO.live?.length || SO.talks?.length) && tdListPaint());
+const CP_TAKT = 20000,
+CP_RUNDEN = [3, 4, 5, 7],
+CP_TAGE = [1, 3, 7],
+CP_ERG = { w: '1 : 0', d: '½ : ½', b: '0 : 1' };
+const cpTitel = c =>
+c.group && c.name ? T('cup.t.group', { n: c.name }) : c.own ? T('cup.t.mine') : T('cup.t.by', { n: c.by.name });
+const cpPunkte = p => (p % 1 ? (p > 1 ? Math.floor(p) : '') + '½' : String(p));
+const cpErg = g => (g.b ? CP_ERG[g.r === '+' ? 'w' : g.r] || '–' : T('cup.free'));
+const cpRunde = c => T('cup.round', { a: c.round, b: c.rounds });
+const cpBis = c =>
+T('dz.until', {
+d: dzTag(c.due, c.due < hjToday(-6) ? { weekday: 'long' } : { weekday: 'long', day: 'numeric', month: 'long' }),
+});
+const cpVorOrt = c => c.mode === 'ort';
+const cpWann = (c, w = 'long') =>
+cpVorOrt(c)
+? new Date(c.at * 1000).toLocaleString(LANG, {
+weekday: w,
+day: 'numeric',
+month: w,
+hour: '2-digit',
+minute: '2-digit',
+})
+: dzTag(c.begins, { weekday: w, day: 'numeric', month: w });
+const cpKurz = c =>
+c.status === 'done'
+? T('cup.over')
+: c.status === 'run'
+? cpRunde(c)
+: c.state === 'ask'
+? T('cup.new.ask')
+: c.begins
+? cpVorOrt(c)
+? cpWann(c, 'short')
+: T('cup.from', { d: cpWann(c, 'short') })
+: T('cup.ready.in', { n: c.in });
+function cpMerk(c) {
+const L = (SO.cups || []).filter(x => x.id !== c.id);
+SO.cups = c.weg ? L : [c, ...L].sort((a, b) => b.id - a.id);
+cpMalen();
+}
+function cpMalen() {
+if (view === 'heute') tdListPaint();
+else if (view === 'spiel') spSide();
+}
+async function cpHolen() {
+const alt = JSON.stringify(SO.cups || []);
+SO.cups = (await api('/api/cups')).cups;
+if (alt !== JSON.stringify(SO.cups)) cpMalen();
+}
+function cpPartie(c) {
+goTab('spielen');
+mtOpen(c.match.id);
+}
+const cpCards = () =>
+(SO.cups || []).flatMap(c => {
+const k = {
+id: 'cup-' + c.id,
+ic: 'trophy',
+pic: 'dorf4',
+nc: c.by,
+line: c.by.name,
+t: cpTitel(c),
+art: { ic: 'trophy' },
+main: T('today.look'),
+go: () => cpSeite(c),
+};
+if (c.status === 'invite' && c.state === 'ask')
+return { ...k, rang: 0.6, p: T('cup.card.ask', { n: dzVor(c.by.name) }) };
+if (c.status === 'invite' && cpVorOrt(c)) {
+const d = new Date(c.at * 1000);
+if (d.toDateString() !== new Date().toDateString()) return [];
+return {
+...k,
+rang: 0.7,
+p: T('cup.today', { t: d.toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' }) }),
+};
+}
+if (c.status === 'invite' && c.own && !c.begins && !c.ask && c.in > 1)
+return { ...k, rang: 0.7, p: T('cup.card.go') };
+if (c.status === 'done' && c.round && c.state === 'in' && !c.seen)
+return { ...k, rang: 0.8, p: c.place ? T('tour.yourPlace', { n: c.place }) : T('cup.over') };
+if (!c.match?.myTurn) return [];
+const m = c.match;
+return {
+...k,
+nc: { uid: m.opp, name: m.oppName },
+rang: 1,
+at: (m.updated || 0) * 1000,
+line: T('mt.yourturn'),
+t: T('mt.vs', { n: m.oppName }),
+art: { fen: tdFen('', m.uci), flip: m.my === 'b', last: m.uci.at(-1) },
+r: cpRunde(c),
+p: cpTitel(c),
+main: T(m.uci.length > 1 ? 'today.resume' : 'today.togame'),
+go: () => cpPartie(c),
+also: { t: T('cup.table'), art: { ic: 'trophy' }, go: () => cpSeite(c) },
+};
+});
+const cpKacheln = (alle, group) =>
+(SO.cups || [])
+.filter(c => (alle || c.status !== 'done') && (group == null || (c.own && c.group === group)))
+.map(c => ({
+id: 'cup-' + c.id,
+art: { ic: 'trophy' },
+t: cpTitel(c),
+r: c.status === 'invite' && c.state === 'ask' ? T('today.invite', { n: dzVor(c.by.name) }) : cpKurz(c),
+k: cpKurz(c),
+hot: c.status === 'invite' && c.state === 'ask',
+attr: `data-cup="${c.id}"`,
+go: () => cpSeite(c),
+}));
+const cpLaeuft = g => (SO.cups || []).find(c => c.own && c.group === g.id && c.status !== 'done');
+function cpKachel(g, i) {
+const c = cpLaeuft(g);
+return {
+id: 'cup',
+t: T('tour.title'),
+r: c ? cpKurz(c) : T('cup.sub'),
+art: { ic: 'trophy' },
+attr: `data-dzcup="${i}"`,
+};
+}
+function cpAuf(g, w) {
+const c = cpLaeuft(g),
+zu = () => dzPaint(w, `[data-dzcup="${DZ.groups.findIndex(x => x.id === g.id)}"]`);
+if (c) cpSeite(c, zu);
+else cpNeu(g, zu);
+}
+function cpWannFeld(box, D, ort, nichts, stand) {
+const mal = fokus => {
+const tage = dzTage(),
+fest = tage.some(([d]) => d === D.begins);
+box.innerHTML =
+dzKnoepfe(
+'cupwann',
+[...(nichts ? [['', nichts]] : []), ...tage, ['+', T('dz.date')]],
+D.datum || (D.begins && !fest) ? '+' : D.begins,
+) +
+`<div class="cupTag">${
+D.datum || (D.begins && !fest)
+? `<input type="date" id="cupTag" aria-label="${esc(T('dz.date'))}" min="${hjToday(ort ? 0 : -1)}" max="${hjToday(-365)}" value="${D.begins}">`
+: ''
+}${ort && D.begins ? `<input type="time" id="cupUhr" aria-label="${esc(T('cup.time'))}" value="${D.time}">` : ''}</div>`;
+box.querySelectorAll('[data-cupwann]').forEach(
+b =>
+(b.onclick = () => {
+const v = b.dataset.cupwann;
+D.datum = v === '+';
+D.begins = D.datum ? D.begins || hjToday(-7) : v;
+mal(D.datum ? '#cupTag' : `[data-cupwann="${v}"]`);
+}),
+);
+const tag = box.querySelector('#cupTag'),
+uhr = box.querySelector('#cupUhr');
+if (tag)
+tag.onchange = e => {
+D.begins = e.target.validity.valid ? e.target.value : '';
+stand();
+};
+if (uhr)
+uhr.onchange = e => {
+D.time = e.target.value;
+stand();
+};
+if (fokus) box.querySelector(fokus)?.focus({ preventScroll: true });
+stand();
+};
+mal();
+}
+const cpZeit = D => Math.floor(new Date(`${D.begins}T${D.time}`).getTime() / 1000) || 0;
+const cpZeitGut = (D, ort) => (!D.datum || !!D.begins) && (!ort || !D.begins || cpZeit(D) * 1000 > Date.now());
+function cpNeu(g = null, zu) {
+const ich = window.__NC?.uid || '',
+leute = new Map([[ich, T('chat.you')]]),
+D = { wo: 'on', mode: 'swiss', rounds: 5, days: 3, begins: '', time: '15:00', datum: false, to: new Set() };
+if (g) for (const m of g.members) m.uid !== ich && leute.set(m.uid, m.name) && D.to.add(m.uid);
+else D.to.add(ich);
+let weiter = false,
+lauf = 0,
+tm = null;
+const s = hjPage(
+'cupn',
+esc(T('cup.new')),
+`<div id="cupAlt"></div>${tdGroup(
+'cupWo',
+T('cup.where'),
+[
+{ id: 'on', t: T('cup.on'), r: T('cup.on.r'), art: { ic: 'globe' }, attr: 'data-cupwo="on"' },
+{ id: 'ort', t: T('kz.local'), r: T('cup.ort.r'), art: { ic: 'users' }, attr: 'data-cupwo="ort"' },
+],
+true,
+)}
+<h3 class="gl-h">${esc(T('cup.when'))}</h3><div id="cupWann"></div>
+<div id="cupOn"><h3 class="gl-h">${esc(T('cup.how'))}</h3><div id="cupMode">${dzKnoepfe(
+'cupmode',
+[
+['swiss', T('cup.swiss')],
+['rr', T('tour.rr')],
+],
+D.mode,
+)}</div><div id="cupRunden"><h3 class="gl-h">${esc(T('cup.rounds'))}</h3>${dzKnoepfe(
+'cuprounds',
+CP_RUNDEN.map(n => [String(n), String(n)]),
+String(D.rounds),
+)}</div><h3 class="gl-h">${esc(T('cup.days'))}</h3>${dzKnoepfe(
+'cupdays',
+CP_TAGE.map(n => [String(n), T('cup.d' + n)]),
+String(D.days),
+)}</div>
+<div id="cupWer"><h3 class="gl-h">${esc(T('dz.who'))}</h3>${
+g
+? ''
+: `<input type="search" id="cupQ" autocomplete="off" aria-label="${esc(T('mt.search'))}" placeholder="${esc(T('mt.search'))}"><div class="dzLeute" id="cupF"></div>`
+}<div class="dzLeute" id="cupL"></div></div>
+<p class="hint" id="cupM" role="status"></p><button type="button" class="btn pri" id="cupLos"></button>`,
+() => {
+clearTimeout(tm);
+if (!weiter) zu?.();
+},
+),
+offen = glOffen(s),
+an = (name, v) =>
+s.querySelectorAll(`[data-${name}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[name] === v))),
+andere = () => [...D.to].filter(u => u !== ich),
+stand = () => {
+const n = andere().length,
+ort = D.wo === 'ort',
+jetzt = ort && !D.begins && !D.datum;
+an('cupwo', D.wo);
+$('cupOn').classList.toggle('hide', ort);
+$('cupWer').classList.toggle('hide', jetzt && !g);
+$('cupRunden').classList.toggle('hide', D.mode === 'rr');
+$('cupLos').textContent = jetzt
+? T('cup.open')
+: n === 1
+? T('cup.invite1', { n: leute.get(andere()[0]) })
+: n
+? T('cup.invite', { n })
+: T('cup.invite0');
+$('cupLos').disabled = !jetzt && (!n || D.to.size < 2 || !cpZeitGut(D, ort));
+$('cupM').textContent = jetzt
+? T(g ? 'cup.names' : 'tour.subtitle')
+: D.begins
+? T(ort ? 'cup.cal' : 'cup.cal.on')
+: '';
+},
+wer = fokus => {
+$('cupL').innerHTML = [...leute]
+.map(([uid, name]) => dzKopf({ uid, name }, `data-cupto="${esc(uid)}"`, D.to.has(uid)))
+.join('');
+$('cupL')
+.querySelectorAll('[data-cupto]')
+.forEach(
+b =>
+(b.onclick = () => {
+const u = b.dataset.cupto;
+if (!D.to.delete(u)) D.to.add(u);
+b.setAttribute('aria-pressed', String(D.to.has(u)));
+stand();
+}),
+);
+if (fokus) $('cupQ').focus({ preventScroll: true });
+stand();
+},
+treffer = L => {
+const N = L.filter(x => x.id !== ich && !D.to.has(x.id));
+$('cupF').innerHTML = N.map(x =>
+dzKopf({ uid: x.id, name: x.name }, `data-cupadd="${esc(x.id)}"`, false).replace(' aria-pressed="false"', ''),
+).join('');
+$('cupF')
+.querySelectorAll('[data-cupadd]')
+.forEach(
+(b, i) =>
+(b.onclick = () => {
+leute.set(N[i].id, N[i].name);
+D.to.add(N[i].id);
+$('cupQ').value = $('cupF').innerHTML = '';
+wer(true);
+}),
+);
+},
+such = async () => {
+const q = $('cupQ').value.trim(),
+n = ++lauf;
+if (q.length < 2) return treffer([]);
+try {
+const L = await api('/api/players?q=' + encodeURIComponent(q));
+if (n !== lauf || !offen()) return;
+treffer(L);
+$('cupM').textContent = L.length ? '' : T('mt.nobody');
+} catch (e) {
+stErr(e);
+if (n === lauf && offen()) $('cupM').textContent = T('rn.fail');
+}
+},
+alt = () => {
+const L = cpKacheln(true, g?.id);
+$('cupAlt').innerHTML = tdGroup('cupMein', T('cup.all'), L, true);
+$('cupAlt')
+.querySelectorAll('[data-cup]')
+.forEach((b, i) => (b.onclick = () => L[i].go()));
+};
+const wann = () =>
+cpWannFeld($('cupWann'), D, D.wo === 'ort', T(D.wo === 'ort' ? 'cup.when.now' : 'cup.when.self'), stand);
+wann();
+alt();
+cpHolen()
+.then(() => offen() && alt())
+.catch(stErr);
+if (!g) {
+$('cupQ').oninput = () => {
+clearTimeout(tm);
+tm = setTimeout(such, 300);
+};
+const bekannt = L => {
+for (const d of Array.isArray(L) ? L : [])
+if (d.opp && !/^[*?]$/.test(d.opp) && leute.size < 9 && !leute.has(d.opp)) leute.set(d.opp, d.oppName);
+wer();
+};
+bekannt(MT.list);
+if (!Array.isArray(MT.list))
+api('/api/matches')
+.then(L => offen() && bekannt(L))
+.catch(stErr);
+} else wer();
+s.querySelectorAll('[data-cupwo]').forEach(
+b =>
+(b.onclick = () => {
+D.wo = b.dataset.cupwo;
+wann();
+}),
+);
+for (const k of ['mode', 'rounds', 'days'])
+s.querySelectorAll(`[data-cup${k}]`).forEach(
+b =>
+(b.onclick = () => {
+const v = b.dataset['cup' + k];
+D[k] = k === 'mode' ? v : +v;
+an('cup' + k, v);
+stand();
+}),
+);
+$('cupLos').onclick = async () => {
+const b = $('cupLos');
+b.disabled = true;
+if (D.wo === 'ort' && !D.begins) {
+const ok = await cpOrt(g ? [...D.to].map(u => (u === ich ? window.__NC?.name || '' : leute.get(u))) : []);
+if (!offen()) return;
+b.disabled = false;
+if (!ok) $('cupM').textContent = T('rn.fail');
+return;
+}
+try {
+const c = await api('/api/cups', {
+method: 'POST',
+body: JSON.stringify({
+group: g?.id || '',
+to: andere(),
+me: D.to.has(ich),
+mode: D.wo === 'ort' ? 'ort' : D.mode,
+rounds: D.rounds,
+days: D.days,
+begins: D.begins,
+at: D.wo === 'ort' ? cpZeit(D) : 0,
+}),
+});
+cpMerk(c);
+if (!offen()) return;
+weiter = true;
+s.__close();
+cpSeite(c, zu);
+} catch (e) {
+stErr(e);
+if (!offen()) return;
+b.disabled = false;
+const viele = (SO.cups || []).filter(c => c.own && c.status !== 'done').length >= 5;
+$('cupM').textContent = T(viele ? 'cup.many' : 'rn.fail');
+}
+};
+}
+async function cpOrt(namen) {
+const u = new URL(window.__NC.tournament, location.origin),
+api = u.pathname + '/leitung',
+f = window.open('', '_blank'),
+ruf = async b => {
+const r = await fetch(api, {
+method: 'POST',
+credentials: 'same-origin',
+headers: { 'Content-Type': 'application/json', 'X-Tournament': '1' },
+body: JSON.stringify(b),
+}),
+j = await r.json().catch(() => ({}));
+if (!r.ok && !['duplicate', 'limit', 'invalid'].includes(j.error)) throw new Error(j.error || r.status);
+return j;
+};
+u.searchParams.set('lang', LANG);
+try {
+if (namen.length) {
+let S = (await ruf({ op: 'sync' })).state;
+const da = new Set(S.players.map(p => p.name.toLowerCase()));
+for (const n of S.rounds.length || S.finished ? [] : namen) {
+const name = [...n.trim()].slice(0, 30).join('');
+if (!name || da.has(name.toLowerCase())) continue;
+const x = await ruf({ op: 'add', name, v: S.v });
+if (x.error === 'limit') break;
+if (x.state) S = x.state;
+da.add(name.toLowerCase());
+}
+}
+} catch (e) {
+stErr(e);
+f?.close();
+return false;
+}
+if (!f) return false;
+f.opener = null;
+f.location.href = u.href;
+return true;
+}
+function cpSeite(c, zu) {
+let x = null,
+runde = 0,
+werten = 0,
+termin = null,
+busy = false,
+weiter = false;
+const s = hjPage(
+'cupw',
+esc(cpTitel(c)),
+`<div id="cupB"><p class="hint" role="status">${esc(T('cup.load'))}</p></div><p class="hint" id="cupE" role="alert"></p>`,
+() => weiter || zu?.(),
+),
+offen = glOffen(s),
+box = $('cupB'),
+pfad = '/api/cups/' + c.id,
+neu = y => {
+if (JSON.stringify(y) === JSON.stringify(x)) return;
+if (y.round !== x?.round) runde = y.round;
+x = y;
+const { people, games, table, ...kurz } = y;
+cpMerk(kurz);
+mal();
+},
+weg = () => {
+cpMerk({ id: c.id, weg: true });
+if (!offen()) return;
+x = null;
+box.innerHTML = `<p class="hint">${esc(T('cup.gone'))}</p>`;
+},
+laden = async () => {
+if (busy || termin) return;
+try {
+const y = await api(pfad);
+if (offen() && !busy && !termin) neu(y);
+} catch (e) {
+if (e.status === 404) return weg();
+stErr(e);
+if (offen() && !x) box.innerHTML = `<p class="hint" role="alert">${esc(T('rn.fail'))}</p>`;
+}
+},
+tu = async (p, method = 'POST', body) => {
+if (busy) return false;
+busy = true;
+$('cupE').textContent = '';
+try {
+const y = await api(pfad + p, { method, ...(body ? { body: JSON.stringify(body) } : {}) });
+busy = false;
+if (y.status && offen()) neu(y);
+return true;
+} catch (e) {
+busy = false;
+stErr(e);
+if (!offen()) return false;
+$('cupE').textContent = T('rn.fail');
+laden();
+return false;
+}
+},
+frag = async (titel, text, yes, p, method, body, danger = true) => {
+if (await askBox(titel, { text, yes, danger })) return tu(p, method, body);
+return false;
+},
+dabei = async ja => {
+if ((await tu('/me', 'POST', { join: ja })) && offen()) {
+if (ja) return laden();
+cpMerk({ ...c, ...x, weg: !x.own });
+if (x.own) laden();
+else s.__close();
+}
+},
+name = (P, id) => (id === x.me ? T('chat.you') : P.get(id)?.name || '–'),
+gesicht = p => `<span class="cprav">${ncBild(p.uid, p.name, 64)}</span>`,
+knopf = (id, text, art = '') => `<button type="button" class="btn${art}" id="${id}">${esc(text)}</button>`,
+einladung = () => {
+const da = x.people.filter(p => p.state === 'in'),
+ort = cpVorOrt(x),
+frage = x.state === 'ask' ? [T('cup.say.ask')] : [],
+sagt = (
+ort
+? [T('cup.say.ort', { d: cpWann(x) }), ...frage]
+: [
+x.mode === 'rr' ? T('cup.say.rr') : T('cup.say.swiss', { n: x.rounds }),
+T('cup.say.d' + x.days),
+...(x.begins ? [T('cup.say.from', { d: cpWann(x) })] : []),
+...frage,
+]
+).join(/^(zh|ja)$/.test(LANG) ? '' : ' '),
+einer = p => esc(p.id === x.me ? T('chat.you') : p.name);
+if (x.own)
+return `<p class="hint">${esc(
+x.begins
+? cpWann(x) + ' · ' + T(ort ? 'cup.cal' : 'cup.cal.on')
+: T(da.length < 2 ? 'cup.need' : x.ask ? 'cup.open.ask' : 'cup.card.go'),
+)}</p>${termin ? `<div id="cupNeuer"></div><div class="cupTun">${knopf('cupSave', T('tour.save'), ' pri')}${knopf('cupLass', trRaw('Abbrechen'))}</div>` : ort ? knopf('cupOrt', T('cup.open'), ' pri') : knopf('cupGo', T('cup.start'), x.begins ? '' : ' pri')}
+<h3 class="gl-h">${esc(T('cup.asked'))}</h3><ul class="dzListe">${x.people.map(p => `<li>${gesicht(p)}<span>${einer(p)}</span><small class="dzIst" data-stand="${p.state === 'in' ? 'done' : 'open'}">${p.state === 'in' ? icon('check') : ''}${esc(T('cup.s.' + p.state))}</small></li>`).join('')}</ul>
+<div class="cupTun">${termin ? '' : knopf('cupPlan', T(x.begins ? 'cup.move' : 'cup.plan'))}${knopf('cupEnd', T('cup.cancel'))}</div>`;
+return `${pbSagt(x.by, x.state === 'ask' ? sagt : x.begins ? T('cup.joined.on', { d: cpWann(x) }) : T('cup.joined'))}
+${x.state === 'ask' ? knopf('cupJa', T('cup.join'), ' pri') : ''}<div class="cupTun">${knopf('cupNein', T(x.state === 'ask' ? 'cup.no' : 'cup.undo'))}</div>
+${da.length ? `<h3 class="gl-h">${esc(T('cup.in'))}</h3><ul class="cupDa">${da.map(p => `<li>${gesicht(p)}<span>${einer(p)}</span></li>`).join('')}</ul>` : ''}
+<p class="hint">${esc(T(ort ? 'cup.privacy.ort' : 'cup.privacy'))}</p>`;
+},
+meine = () => {
+if (x.status !== 'run' || x.state !== 'in') return '';
+const m = x.match;
+if (m?.status === 'active')
+return `<div class="cupMein">${tdArt({ fen: tdFen('', m.uci), flip: m.my === 'b', last: m.uci.at(-1) })}<span><b>${esc(T('mt.vs', { n: m.oppName }))}</b><small>${esc(m.myTurn ? T('mt.yourturn') : T('mt.theirturn', { n: m.oppName }))}</small></span></div>
+${knopf('cupPlay', T(m.myTurn && m.uci.length > 1 ? 'today.resume' : 'today.togame'), m.myTurn ? ' pri' : '')}`;
+const g = x.games.find(g => g.round === x.round && [g.w, g.b].includes(x.me));
+return `<p class="cupWarte">${esc(T(g && !g.b ? 'cup.bye' : x.round < x.rounds ? 'cup.wait' : 'cup.wait.last'))}</p>`;
+},
+paarungen = P =>
+`<ul class="cupP">${x.games
+.filter(g => g.round === runde)
+.map(g => {
+const laeuft = !g.r && g.b,
+tipp = laeuft ? x.own && x.status === 'run' && ![g.w, g.b].includes(x.me) : g.played,
+inner = `<span>${esc(name(P, g.w))}${g.b ? ` – ${esc(name(P, g.b))}` : ''}</span><small>${esc(laeuft ? T('cup.runs') : cpErg(g))}</small>`;
+return `<li${[g.w, g.b].includes(x.me) ? ' class="ich"' : ''}>${tipp ? `<button type="button" data-cupg="${g.id}"${laeuft ? ` aria-expanded="${werten === g.id}"` : ''}>${inner}${icon('chevron')}</button>` : `<div>${inner}</div>`}${
+laeuft && tipp && werten === g.id
+? `<div class="cupWert"><small>${esc(T('cup.score'))}</small>${dzKnoepfe('cupr', Object.entries(CP_ERG), '')}</div>`
+: ''
+}</li>`;
+})
+.join('')}</ul>`,
+tabelle = P =>
+`<ol class="cupT">${x.table
+.map(z => {
+const p = P.get(z.id);
+return `<li${z.id === x.me ? ' class="ich"' : ''}><i>${z.place}</i>${gesicht(p)}<b>${esc(name(P, z.id))}${p.state === 'out' ? ` <small>${esc(T('cup.s.out'))}</small>` : ''}</b><strong>${cpPunkte(z.points)}</strong></li>`;
+})
+.join('')}</ol>${x.table.some(z => z.tie) ? `<p class="hint">${esc(T('cup.tie'))}</p>` : ''}`,
+laeuft = () => {
+const P = new Map(x.people.map(p => [p.id, p])),
+fertig = x.status === 'done';
+return `<p class="hint">${esc(
+[
+fertig ? T('cup.over') : cpRunde(x),
+...(fertig ? [] : [cpBis(x), T('cup.ready', { a: x.ready, b: x.all })]),
+...(fertig && x.place ? [T('tour.yourPlace', { n: x.place })] : []),
+].join(' · '),
+)}</p>${meine()}
+<div class="cup2"><section${fertig ? '' : ' class="cupVor"'}><h3 class="gl-h">${esc(T('cup.table'))}</h3>${tabelle(P)}</section><section><h3 class="gl-h">${esc(T('wm.round', { n: runde }))}</h3>${
+x.round > 1
+? dzKnoepfe(
+'cuprd',
+Array.from({ length: x.round }, (_, i) => [String(i + 1), String(i + 1)]),
+String(runde),
+)
+: ''
+}${paarungen(P)}</section></div>
+<div class="cupTun">${x.own ? (fertig ? '' : knopf('cupMehr', T('cup.longer')) + knopf('cupEnd', T('cup.end'))) + knopf('cupNeu', T('cup.new')) : ''}${!fertig && x.state === 'in' ? knopf('cupNein', T('cup.leave')) : ''}</div>`;
+},
+mal = () => {
+const da = box.contains(document.activeElement) ? document.activeElement : null,
+sel = da?.id
+? '#' + da.id
+: ['cupg', 'cuprd'].map(k => da?.dataset[k] && `[data-${k}="${da.dataset[k]}"]`).find(Boolean);
+box.innerHTML =
+x.status === 'invite' ? einladung() : x.round ? laeuft() : `<p class="hint">${esc(T('cup.over'))}</p>`;
+if (sel) box.querySelector(sel)?.focus({ preventScroll: true });
+const an = (id, f) => $(id) && ($(id).onclick = f);
+if ($('cupGo')) $('cupGo').disabled = x.in < 2;
+an('cupGo', () =>
+x.ask ? frag(T('cup.start.q'), T('cup.start.x'), T('cup.start'), '/start', 'POST', null, false) : tu('/start'),
+);
+an('cupJa', () => dabei(true));
+an('cupNein', async () => {
+if (
+x.status === 'invite' ||
+(await askBox(T('cup.leave.q'), { text: T('cup.leave.x'), yes: T('cup.leave'), danger: true }))
+)
+dabei(false);
+});
+an('cupMehr', () => tu('/extend'));
+an('cupEnd', async () => {
+const vor = x.status === 'invite';
+if (
+!(await frag(
+T(vor ? 'cup.cancel.q' : 'cup.end.q'),
+T(vor ? 'cup.cancel.x' : 'cup.end.x'),
+T(vor ? 'cup.cancel' : 'cup.end'),
+'',
+'DELETE',
+))
+)
+return;
+if (!vor) return laden();
+cpMerk({ id: c.id, weg: true });
+if (offen()) s.__close();
+});
+an('cupNeu', () => {
+weiter = true;
+s.__close();
+cpNeu((x.group && DZ.groups?.find(g => g.id === x.group)) || null, zu);
+});
+an('cupOrt', async () => {
+$('cupOrt').disabled = true;
+const ok = await cpOrt(x.people.filter(p => p.state === 'in').map(p => p.name));
+if (!offen()) return;
+if ($('cupOrt')) $('cupOrt').disabled = false;
+$('cupE').textContent = ok ? '' : T('rn.fail');
+});
+an('cupPlan', () => {
+const d = new Date(x.at * 1000);
+termin = {
+begins: x.begins || hjToday(-7),
+time: x.at ? String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : '15:00',
+datum: false,
+};
+mal();
+cpWannFeld($('cupNeuer'), termin, cpVorOrt(x), '', () => {
+$('cupSave').disabled = !termin.begins || !cpZeitGut(termin, cpVorOrt(x));
+});
+box.querySelector('[data-cupwann][aria-pressed="true"]')?.focus({ preventScroll: true });
+});
+an('cupLass', () => {
+termin = null;
+mal();
+$('cupPlan').focus({ preventScroll: true });
+});
+an('cupSave', async () => {
+const D = termin,
+body = { begins: D.begins, at: cpVorOrt(x) ? cpZeit(D) : 0 },
+andere = x.people.some(p => p.state === 'in' && p.id !== x.me);
+if (andere && !(await askBox(T('cup.move.q'), { text: T('cup.move.x'), yes: T('tour.save') }))) return;
+termin = null;
+if (!(await tu('/plan', 'POST', body)) && offen()) mal();
+});
+an('cupPlay', () => {
+weiter = true;
+const m = x;
+document.querySelectorAll('.pg').forEach(p => p.__done && p.__close?.());
+cpPartie(m);
+});
+box.querySelectorAll('[data-cuprd]').forEach(
+b =>
+(b.onclick = () => {
+runde = +b.dataset.cuprd;
+mal();
+}),
+);
+box.querySelectorAll('[data-cupg]').forEach(
+b =>
+(b.onclick = () => {
+const g = x.games.find(g => g.id === +b.dataset.cupg);
+if (g.r) return cpZeigen(c.id, g);
+werten = werten === g.id ? 0 : g.id;
+mal();
+}),
+);
+box.querySelectorAll('[data-cupr]').forEach(
+b =>
+(b.onclick = () => {
+const g = x.games.find(g => g.id === werten),
+P = new Map(x.people.map(p => [p.id, p]));
+frag(
+T('cup.score.q', { r: b.textContent }),
+T('cup.score.x', { a: name(P, g.w), b: name(P, g.b) }),
+T('cup.score'),
+'/games/' + g.id,
+'POST',
+{ result: b.dataset.cupr },
+);
+}),
+);
+};
+laden().then(() => {
+if (x?.status !== 'done' || x.state !== 'in' || x.seen) return;
+api(pfad + '/seen', { method: 'POST' })
+.then(() => cpMerk({ ...(SO.cups || []).find(y => y.id === c.id), seen: true }))
+.catch(stErr);
+});
+glTakt(offen, CP_TAKT, () => x && x.status !== 'done' && !document.querySelector('#askw:not(.hide)') && laden());
+}
+async function cpZeigen(id, g) {
+const s = hjPage('cupg', '', `<p class="hint" role="status">${esc(T('cup.load.g'))}</p>`),
+offen = glOffen(s),
+box = s.querySelector('.ced-b');
+try {
+const x = { fen: '', side: 'w', ...(await api(`/api/cups/${id}/games/${g.id}`)) };
+if (!offen()) return;
+const kopf = s.querySelector('.pgH');
+kopf.textContent = `${x.white} – ${x.black}`;
+kopf.classList.remove('hide');
+box.innerHTML = `<p class="hint">${esc([cpErg(g), T('mt.reason.' + (x.reason || 'draw'))].join(' · '))}</p>${x.moves ? dzfTafel('') : `<p>${esc(T('cup.nomoves'))}</p>`}`;
+if (!x.moves) return;
+const N = dzfNamen(x);
+let at = 0;
+const geh = (i, fokus) => {
+at = Math.max(0, Math.min(N.length, i));
+dzfTafelMal(x, N, at);
+if (fokus) s.querySelector(fokus)?.focus({ preventScroll: true });
+};
+dzfTafelAn(x, N, () => at, geh);
+geh(0);
+} catch (e) {
+stErr(e);
+if (offen()) box.innerHTML = `<p class="hint" role="alert">${esc(T('rn.fail'))}</p>`;
+}
+}
+mehrDanach(() => SO.cups?.length && cpMalen());
 const WM = { games: new Map(), shown: 40 };
 const WM_ERAS = [2006, 1993, 1948, 0];
 const wmPts = n => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
@@ -12988,6 +15741,7 @@ weg = (id, titel, body) =>
 const w = bdPanel(
 'sow',
 icon('link') + ' ' + esc(trRaw('Teilen')),
+'<div id="tlPb"></div>' +
 (o.raetsel ? weg('tlRaetsel', esc(T('tl.send')), tlRaetselHTML()) : '') +
 weg(
 'tlFen',
@@ -13045,6 +15799,7 @@ $('tlFenMehr').onclick = () => geben('tlFenCopy', o.fen);
 $('tlPgnMehr').onclick = () => geben('tlPgnCopy', text());
 }
 if (o.raetsel) tlRaetsel(w, o.raetsel);
+if (o.partie) pbTeilen(w.querySelector('#tlPb'), o.partie);
 }
 const tlRaetselHTML = () =>
 `<p class="hide" id="soloes"></p><input type="text" id="soq" placeholder="${esc(T('tl.who'))}" aria-label="${esc(T('tl.who'))}" autocomplete="off"><div id="sores" class="chips"></div><div id="sosel" class="chips"></div><div class="hide" id="sorest"><input type="text" id="sonote" maxlength="200" placeholder="${esc(T('tl.note'))}" aria-label="${esc(T('tl.note'))}"><button type="button" class="btn pri" id="sogo">${esc(T('tl.go'))}</button></div><p class="hint" id="somsg" role="status"></p>`;
@@ -13170,6 +15925,7 @@ tlOpen({
 fen,
 wort: offen ? 'tl.pos' : 'tl.game',
 pgn: offen ? { fen } : { headers: GV.headers, san: GV.san, fen: GV.fens[0], notes: GV.trainerNotes },
+partie: !offen && GV.srvId ? pbAus(GV) : null,
 raetsel: base && pre && fen === GV.fens[i] && !new Chess(fen).game_over() ? raetsel() : null,
 });
 }

@@ -1,0 +1,119 @@
+/* ================= Aufgaben vom Dozenten =================
+   Wer in einer Gruppe ist, bekommt sie auf „Heute“ ganz oben, mit dem Namen des Dozenten. Verteilt wird im Dozenten-Bereich (65d-dozenten.js).
+   Es zählt, was gelöst wird, egal von wo aus es begonnen wurde. Der Stand steht am Server (Tasks.php), so stimmt er auf jedem Gerät.
+   SO.tasks: {id, kind, item, goal, n, due, fen, moves, from:{uid, name, group}, created}
+   kind: tac (Thema), opening (Platz in REP), end (Kennung aus ENDG), card (Lernkarte), pos (eigene Stellung in fen und moves),
+   game (Partie mit Fragen, 64b-partiefragen.js): quiz {white, black, event, date, result, moves, q:[{at, k, t, o, m}]} und answers, die eigenen Antworten */
+async function dzLoad() {
+  if (!window.__SERVER || typeof api != 'function') return;
+  const j = await api('/api/tasks'),
+    neu = j?.tasks || [],
+    alt = SO.tasks || [],
+    post = nrList();
+  // Was gerade erst gelöst wurde oder noch auf das Netz wartet, kennt der Server noch nicht.
+  SO.tasks = neu.map(t => {
+    const da = [t, alt.find(x => x.id === t.id), ...post.filter(x => x.path === '/api/tasks/' + t.id).map(x => x.body)]
+      .filter(Boolean)
+      .sort((a, b) => b.n - a.n)[0];
+    return { ...t, n: da.n, ...(t.kind === 'game' ? { answers: da.answers } : {}) };
+  });
+  // Neue Anmerkungen zu gezeigten Partien (65f-partie-besprechen.js)
+  SO.talks = j?.talks || [];
+  // Was gerade gemeinsam gelöst wird (65g-gemeinsam.js)
+  SO.live = j?.live || [];
+  // Turniere (65h-turnier.js)
+  SO.cups = j?.cups || [];
+  const vorher = JSON.stringify(SO.teachers || []);
+  SO.teachers = j?.teachers || [];
+  if (view === 'coach' && vorher !== JSON.stringify(SO.teachers)) prMine();
+}
+const dzTitel = t =>
+  t.kind === 'tac'
+    ? T('theme.' + t.item)
+    : t.kind === 'opening'
+      ? tdKurz(trRaw(REP[t.item].line.name))
+      : t.kind === 'end'
+        ? trRaw(ENDG.find(e => e.id === t.item).t)
+        : t.kind === 'card'
+          ? T(LP_SKILLS[t.item - 1].label)
+          : t.kind === 'game'
+            ? dzfTitel(t.quiz)
+            : T('dz.pos');
+function dzArt(t) {
+  if (t.kind === 'game') return dzfArt(t.quiz, t.quiz.q[Math.min(t.n || 0, t.goal - 1)].at);
+  if (t.kind === 'tac') return artTheme(t.item);
+  if (t.kind === 'opening')
+    return tdTaskArt({ action: 'opening', lesson: { rep: +t.item, side: REP[t.item].side, count: 3 } });
+  if (t.kind === 'end') return biEnd(ENDG.find(e => e.id === t.item).fen);
+  if (t.kind === 'card') return artSkill(+t.item);
+  const u = t.moves.split(' ')[0];
+  return { fen: tdFen(t.fen, [u]), flip: t.fen.split(' ')[1] === 'w', last: u, zoom: 1 };
+}
+const dzTag = (due, o = { weekday: 'long', day: 'numeric', month: 'long' }) =>
+  new Date(due + 'T12:00').toLocaleDateString(LANG || 'de', o);
+// Vorname. Steht der Nachname vorn, bleibt der ganze Name.
+const dzVor = name => (/,/.test(name) ? name : String(name).trim().split(/\s+/)[0]);
+
+/* Partie mit Fragen: was „Heute“, das Spielen und das Lesen der Antworten gemeinsam haben */
+const dzfTitel = q => [q.white, q.black].map(n => String(n || '?').split(',')[0]).join(' – ');
+// Aus Sicht der Seite, die zuerst selbst ziehen soll, sonst aus der von Weiß
+const dzfSeite = q => ((q.q.find(f => f.k === 'move')?.at || 0) % 2 ? 'b' : 'w');
+function dzfArt(q, at) {
+  const L = q.moves.split(' ').slice(0, at);
+  return { fen: tdFen('', L), last: L.at(-1)?.slice(0, 4), flip: dzfSeite(q) === 'b' };
+}
+
+const dzCards = () => [
+  // Was gerade läuft und was zu lesen ist, zeigt der zweite Teil
+  ...(MEHR.da ? [...glCards(), ...pbCards(), ...cpCards()] : []),
+  ...(SO.tasks || [])
+    .filter(t => t.n < t.goal)
+    .map(t => ({
+      id: 'dz-' + t.id,
+      dz: true,
+      nc: t.from,
+      ic: 'users',
+      // Vor allem anderen (tdRang)
+      rang: 0.5,
+      pic: 'dorf3',
+      art: dzArt(t),
+      line: t.from.name,
+      t: dzTitel(t),
+      r: t.goal > 1 ? T('today.of', { n: t.n, m: t.goal }) : '',
+      p: T('dz.due', { d: dzTag(t.due) }),
+      main: T(t.n ? 'dz.go' : 'dz.start'),
+      go: () => dzGo(t),
+      also: { t: T('dz.sees', { n: dzVor(t.from.name) }), art: { ic: 'eye' }, go: () => dzSieht([t.from]) },
+    })),
+];
+
+/* Etwas ist gelöst: Jede offene Aufgabe, zu der es passt, rückt einen Schritt weiter. */
+async function dzTat(passt) {
+  if (!window.__SERVER) return;
+  try {
+    // Wer nicht über „Heute“ kam, hat seine Aufgaben noch nicht geladen.
+    if (!SO.tasks) await dzLoad();
+  } catch (e) {
+    return;
+  }
+  for (const t of SO.tasks || []) {
+    if (t.n >= t.goal || !passt(t)) continue;
+    t.n++;
+    if (t.n >= t.goal) hjToast(T('dz.done', { n: t.from.name }), '', true);
+    nrPost('/api/tasks/' + t.id, { n: t.n }).catch(stErr);
+  }
+  if (view === 'heute') tdListPaint();
+}
+function dzEvent(kind, x) {
+  if (kind === 'tac' && !x.own) dzTat(t => t.kind === 'tac' && x.themes.includes(t.item));
+  if (kind === 'end') dzTat(t => t.kind === 'end' && t.item === x.id);
+  if (kind === 'opening' && x.passed && x.stage !== 'see')
+    dzTat(t => t.kind === 'opening' && REP[t.item].line.name === x.name && REP[t.item].side === x.side);
+}
+
+/* „Was sieht mein Dozent?“ steht ganz unten im eigenen Profil, sobald jemand eine der eigenen Gruppen verwaltet, auch ohne Aufgabe.
+   Außerdem an jeder Aufgabe. */
+const dzMein = () =>
+  SO.teachers?.length
+    ? `<button type="button" class="btn" id="prSieht">${icon('eye')} ${esc(T('dz.sees.t'))}</button>`
+    : '';

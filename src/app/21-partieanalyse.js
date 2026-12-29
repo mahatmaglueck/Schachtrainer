@@ -621,6 +621,9 @@ function zAdvance() {
   else goMove(next);
 }
 function renderZen() {
+  // Was der Dozent zu dieser Stelle geschrieben hat (65f-partie-besprechen.js)
+  $('zpb').replaceChildren();
+  if (GV.talks?.length) pbZug();
   if (ZV && Z.open && Z.mode != 'puzzle') {
     renderVar();
     return;

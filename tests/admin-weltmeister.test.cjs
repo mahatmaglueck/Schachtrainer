@@ -6,8 +6,9 @@ async function page(answers){
  const w=new JSDOM(`<button id="st-save"></button>${part}`,{runScripts:'outside-only',url:'https://cloud.example/'}).window,calls=[],seen=[]
  w.OC={generateUrl:u=>u,requestToken:'t'};const t=()=>w.document.getElementById('st-wm-res').textContent
  w.fetch=async(u,o={})=>{const wm=/\/api\/(admin\/)?wm$/.exec(u);if(!wm)return{ok:true,json:async()=>({})};calls.push(wm[1]?'laden':'stand');seen.push(t());assert.equal(o.headers.requesttoken,'t');const a=answers.shift();if(a instanceof Error)throw a;return{ok:!a.status,status:a.status||200,json:async()=>a}}
- w.eval(code);const wait=()=>new Promise(r=>setTimeout(r,30));await wait()
- const b=w.document.getElementById('st-wm-load');return{b,t,calls,seen,click:async()=>{b.click();await wait()}}
+ w.eval(code);// Unter Last dauert es länger: erst weiter, wenn so viele Antworten abgeholt sind.
+ const wait=async rest=>{for(let i=0;i<100&&answers.length>rest;i++)await new Promise(r=>setTimeout(r,20));await new Promise(r=>setTimeout(r,30))};await wait(answers.length-1)
+ const b=w.document.getElementById('st-wm-load');return{b,t,calls,seen,click:async()=>{b.click();await wait(0)}}
 }
 const s=(have,loaded=0,x={})=>({total:59,have,loaded,events:[],...x})
 test('Ein Tipp lädt alles, in Schritten und mit Stand',async()=>{

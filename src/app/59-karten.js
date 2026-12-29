@@ -384,6 +384,7 @@ function lpLaunch(t) {
 function lpRecord(p, grade, outcome) {
   TC.ztSatz = '';
   if (p.lp.travel || p.lp.rule != null) return outcome;
+  if (outcome !== 'shown' && !p.lp.probe && !p.lp.strategy) dzTat(t => t.kind === 'card' && +t.item === p.lp.id);
   if (p.lp.strategy) {
     const s = lpLoad(),
       day = hjToday(),

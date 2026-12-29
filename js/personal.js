@@ -134,6 +134,7 @@
 	  case 'event':return T('mentor.event')
 	  case 'goal':return name+T('skill.hold')+' · '+T('mentor.transfer')
 	  case 'pause':return name+T('lp.due')+'. '+mentorCue(mentor)
+	  case 'task':return T('bell.msg.task',{n:'Jana'})
 	  default:return T('bell.msg.'+key)
 	 }
 	}
@@ -144,9 +145,9 @@
 	 try{
 	  const {settings}=await api('/api/alerts')
 	  const s=settings||{types:[],from:22,until:8,zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}
-	  const labels={rival:'bell.rival',event:'bell.event',end:'bell.end',coach:'mentor.coach',review:'rn.title',pause:'lp.due',goal:'mentor.progress'}
+	  const labels={rival:'bell.rival',event:'bell.event',end:'bell.end',coach:'mentor.coach',review:'rn.title',pause:'lp.due',goal:'mentor.progress',task:'bell.task'}
 	  const hours=k=>'<label class="row"><span>'+esc(T(k==='from'?'bell.quiet':'bell.until'))+'</span><select id="bell-'+k+'">'+Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(s[k]===i?' selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select></label>'
-	  const groups=[['tab.hero','map',['event','end']],['tab.play','swords',['rival','review']],['tab.train','target',['coach','goal','pause']]]
+	  const groups=[['tab.hero','map',['event','end']],['tab.play','swords',['rival','review']],['tab.train','target',['task','coach','goal','pause']]]
 	  const option=k=>'<div class="bellOption"><label class="trow"><input type="checkbox" value="'+k+'"'+(s.types.includes(k)?' checked':'')+'><span>'+esc(T(labels[k]))+'</span></label>'+
 	   '<details class="bellExample"><summary>'+esc(T('mentor.preview'))+'</summary><p class="settings-hint">'+esc(bellExample(k,$('stp-coach').value))+'</p></details></div>'
 	  const group=([title,ic,keys])=>'<details class="bellGroup"><summary>'+icon(ic)+' '+esc(T(title))+' <small></small></summary><fieldset aria-label="'+esc(T(title))+'">'+keys.map(option).join('')+'</fieldset></details>'

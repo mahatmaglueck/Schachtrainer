@@ -4,9 +4,12 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\BackgroundJob;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\Cups;
 use OCA\Schachtrainer\Service\JourneyPlan;
 use OCA\Schachtrainer\Service\Rights;
 use OCA\Schachtrainer\Service\Stories;
+use OCA\Schachtrainer\Service\Talks;
+use OCA\Schachtrainer\Service\Tasks;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
 use OCP\IConfig;
@@ -19,13 +22,19 @@ class JourneyAlerts extends TimedJob {
 	private ?array $dates = null;
 
 	public function __construct(ITimeFactory $time, private IConfig $config, private IDBConnection $db,
-		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights) {
+		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks, private Talks $talks, private Cups $cups) {
 		parent::__construct($time);
 		$this->setInterval(300);
 		$this->setAllowParallelRuns(false);
 	}
 
 	protected function run($argument): void {
+		// Fristen und neue Runden der Turniere, auch wenn gerade niemand die App offen hat
+		try {
+			$this->cups->tickAll(time());
+		} catch (\Throwable $e) {
+			$this->logger->warning('Schachtrainer: Turniere nicht weitergeführt', ['app' => Application::APP_ID, 'exception' => $e]);
+		}
 		foreach ($this->config->getUsersForUserValue(Application::APP_ID, 'alerts_on', '1') as $uid) {
 			try {
 				if ($this->users->get((string)$uid)?->isEnabled()) {
@@ -97,6 +106,28 @@ class JourneyAlerts extends TimedJob {
 				$events['review-'.$row['ref']] = ['review', $row['ref'], (int)$row['created']+7*86400, (int)$row['ply']];
 			}
 			$result->closeCursor();
+		}
+		if (isset($s['since']['task'])) {
+			// Neue Aufgaben vom Dozenten. Sie teilen sich die eine Meldung des Tages mit allem anderen, auf „Heute“ stehen sie sofort.
+			foreach ($this->tasks->mine($uid, $now->getTimestamp()) as $t) {
+				if ($t['created'] > $s['since']['task']) {
+					$events['task-'.$t['id']] = ['task', $t['from']['uid'], strtotime($t['due'].' UTC') + 8 * 86400];
+				}
+			}
+			// Neue Anmerkungen zu einer gezeigten Partie, je Partie eine Meldung am Tag.
+			foreach ($this->talks->mine($uid) as $t) {
+				if ($t['new'] && $t['noted'] > $s['since']['task']) {
+					$events['talk-'.$t['id'].'-'.gmdate('Ymd', $t['noted'])] = ['talk', $t['from']['uid'], $t['noted'] + 14 * 86400];
+				}
+			}
+			// Einladung zu einem Turnier und jede neue Runde, in der man den ersten Zug hat. Sonst meldet sich der Zug des Gegners.
+			foreach ($this->cups->mine($uid, $now->getTimestamp()) as $c) {
+				if ($c['since'] > $s['since']['task'] && $c['state'] === 'ask') {
+					$events['cup-'.$c['id'].($c['begins'] === '' ? '' : '-'.$c['begins'].'-'.$c['at'])] = ['cup', $c['by']['uid'], $c['since'] + 14 * 86400];
+				} elseif ($c['since'] > $s['since']['task'] && $c['match'] && $c['match']['myTurn'] && !$c['match']['uci']) {
+					$events['cup-'.$c['id'].'-'.$c['round']] = ['round', $c['match']['opp'], strtotime($c['due'].' UTC') + 2 * 86400];
+				}
+			}
 		}
 		$sent = $this->load($uid, 'alert_sent');
 		$sent = array_filter($sent, static fn($expiry) => !$expiry || $expiry > time());

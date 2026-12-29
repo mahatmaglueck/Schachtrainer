@@ -70,6 +70,7 @@ function tdEvent(kind, payload) {
   )
     trainingRecord();
   if (typeof trainingResult === 'function') queueMicrotask(trainingResult);
+  dzEvent(kind, payload);
   const E = tdEvents();
   E.seq++;
   E.items.push(Object.assign({ seq: E.seq, kind, t: Date.now() }, payload));
@@ -911,7 +912,7 @@ function tdRender() {
 ${
   tdHandy()
     ? `<h3 class="vh">${esc(T('tab.today'))}</h3><div class="tdFeed" id="tdFeed"></div>`
-    : `<div class="tdcolumns tdHome"><div id="tdNew"></div>
+    : `<div class="tdcolumns tdHome"><div id="tdNew"></div><div id="tdDozent"></div>
 ${first && !tdProbe(first) ? tdTrainHTML(tdTrain(tasks, first)) : ''}
 <div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div><div id="tdDuell"></div>
 </div>`

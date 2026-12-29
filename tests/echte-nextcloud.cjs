@@ -11,6 +11,8 @@ const ruf=(wer,m,p,body,h={})=>new Promise((ok,nein)=>{
    let s='';r.setEncoding('utf8');r.on('data',c=>s+=c);r.on('end',()=>{let j=null;try{j=JSON.parse(s)}catch{}ok({code:r.statusCode,j,s})})})
  q.on('error',nein);if(d)q.write(d);q.end()})
 const gut=async(wer,m,p,b,h)=>{const r=await ruf(wer,m,p,b,h);assert.equal(r.code,200,`${m} ${p} als ${wer}: ${r.code} ${r.s.slice(0,300)}`);return r.j}
+// Kalender: WebDAV mit eigenen Methoden und XML
+const dav=(wer,m,p,xml='')=>new Promise((ok,nein)=>{const q=http.request({host:'127.0.0.1',port:u0.port,method:m,path:u0.pathname.replace(/\/$/,'')+'/remote.php/dav/'+p,headers:{Host:u0.host,Depth:'1',Authorization:'Basic '+Buffer.from(wer+':'+PASS).toString('base64'),'Content-Type':'application/xml; charset=utf-8','Content-Length':Buffer.byteLength(xml)}},r=>{let s='';r.setEncoding('utf8');r.on('data',c=>s+=c);r.on('end',()=>ok({code:r.statusCode,s}))});q.on('error',nein);q.end(xml)})
 // Jeder Abschnitt läuft für sich. Am Ende stehen alle Fehler auf einmal da.
 const mist=[],teil=async(name,f)=>{try{await f();console.log('  ok  '+name)}catch(e){mist.push(name);console.log('ROT   '+name+': '+String(e.stack||e).split('\n').slice(0,14).join('\n      '))}}
 // Nextcloud merkt sich seine App-Liste einige Sekunden, bis dahin kennt der Server die Adressen einer neuen App nicht.
@@ -38,6 +40,39 @@ async function schnittstellen(){
  // Alles, was die App beim Öffnen und in ihren Bereichen liest
  for(const p of ['/api/me','/api/state','/api/hero','/api/hero/board','/api/human','/api/calendar','/api/games','/api/games/pending','/api/mistakes?type=hang','/api/insights','/api/imports','/api/shadow','/api/bots','/api/chars','/api/engines','/api/tactics/status','/api/daily','/api/inbox','/api/matches','/api/players?q=bodo','/api/alerts','/api/content','/api/champions','/api/stories','/api/voices/stories','/api/wm','/api/lichess','/api/l10n?lang=fr'])await teil('Lesen '+p,()=>gut('anna','GET',p))
  await teil('Dozenten-Bereich nur mit eigener Gruppe',async()=>{const g=(await gut('anna','GET','/api/groups')).groups;assert.deepEqual(g.map(x=>[x.id,x.members.map(m=>m.uid)]),[['klasse',['anna','bodo']]],JSON.stringify(g));for(const u of ['bodo','chef'])assert.equal((await ruf(u,'GET','/api/groups')).code,403,u);for(const [u,x] of [['anna',true],['bodo',false]])assert.match((await ruf(u,'GET','/frame',undefined,{Accept:'text/html'})).s,new RegExp('"teach":'+x),u)})
+ await teil('Was der Gruppe schwerfällt, nur für die eigene Gruppe und erst ab fünf Personen',async()=>{assert.deepEqual((await gut('anna','GET','/api/groups/weak')).groups,[{id:'klasse',weak:null}]);for(const u of ['bodo','chef'])assert.equal((await ruf(u,'GET','/api/groups/weak')).code,403,u)})
+ await teil('Partie zeigen, anmerken, lesen, zurücknehmen',async()=>{
+  const pgn='[White "Bodo"]\n[Black "王"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 1-0',eigene=(await gut('bodo','POST','/api/games',{record:{pgn,ext_id:'besprechen-1',source:'pgn',white:'Bodo',black:'王',result:'1-0',my_color:'w'}})).id,game={white:'Bodo',black:'王',event:'',date:'',result:'1-0',side:'w',moves:'e2e4 e7e5 g1f3'},partien=async()=>(await gut('anna','GET','/api/groups')).groups[0].talks
+  assert.deepEqual(await partien(),[],'Ohne Zeigen sieht Anna nichts');assert.equal((await ruf('bodo','POST','/api/talks',{id:eigene,to:'chef',game})).code,400,'Chef ist nicht der Dozent');assert.equal((await ruf('anna','POST','/api/talks',{id:eigene,to:'anna',game})).code,400,'nicht Annas Partie')
+  const x=await gut('bodo','POST','/api/talks',{id:eigene,to:'anna',game});assert.deepEqual([x.game,x.from.uid,x.black,x.notes],[eigene,'anna','王',[]],JSON.stringify(x));assert.deepEqual((await partien()).map(t=>[t.id,t.by.uid,t.moves]),[[x.id,'bodo',game.moves]])
+  assert.deepEqual((await gut('anna','POST','/api/groups/talks/'+x.id,{ply:3,text:'Schön ♞ 好'})).notes,[[3,'Schön ♞ 好']]);assert.equal((await ruf('bodo','POST','/api/groups/talks/'+x.id,{ply:1,text:'ich'})).code,404,'Bodo schreibt nicht für Anna');assert.deepEqual((await gut('bodo','GET','/api/tasks')).talks.map(t=>t.notes),[[[3,'Schön ♞ 好']]])
+  await gut('bodo','POST',`/api/talks/${x.id}/seen`,{});assert.deepEqual((await gut('bodo','GET','/api/tasks')).talks,[]);assert.equal((await gut('bodo','GET','/api/talks')).talks.length,1);assert.equal((await ruf('anna','DELETE','/api/talks/'+x.id)).code,404);await gut('bodo','DELETE','/api/talks/'+x.id);assert.deepEqual(await partien(),[])
+  // Wer die Partie löscht, nimmt sie auch zurück.
+  await gut('bodo','POST','/api/talks',{id:eigene,to:'anna',game});assert.equal((await partien()).length,1);await gut('bodo','DELETE','/api/games/'+eigene);assert.deepEqual(await partien(),[]);assert.deepEqual((await gut('bodo','GET','/api/talks')).talks,[])
+ })
+ await teil('Gemeinsam lösen: zeigen, ziehen, auflösen, beenden',async()=>{
+  const los={group:'klasse',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',last:'g8f6',line:'h5f7'};assert.equal((await ruf('bodo','POST','/api/groups/live',los)).code,400,'Bodo verwaltet keine Gruppe')
+  const alt=(await gut('anna','POST','/api/groups/live',los)).id;await gut('bodo','POST','/api/live/'+alt,{move:'h5e5'});const {id}=await gut('anna','POST','/api/groups/live',{...los,last:''});assert.notEqual(id,alt);assert.equal((await ruf('bodo','POST','/api/live/'+alt,{move:'h5f7'})).code,404,'die vorige ist beendet')
+  let x=(await gut('bodo','GET','/api/live')).live;assert.deepEqual(x,[{id,fen:los.fen,last:'',shown:false,mine:'',from:{uid:'anna',name:'Anna Probe'}}],JSON.stringify(x));assert.deepEqual((await gut('bodo','GET','/api/tasks')).live,x);for(const u of ['anna','chef'])assert.deepEqual((await gut(u,'GET','/api/live')).live,[],u)
+  await gut('bodo','POST','/api/live/'+id,{move:'c4f7'});await gut('bodo','POST','/api/live/'+id,{move:'h5f7'});x=await gut('anna','GET','/api/groups/live/'+id);assert.deepEqual([x.n,x.shown,x.moves,x.line],[1,false,undefined,undefined]);assert.deepEqual((await gut('anna','GET','/api/groups')).groups[0].live,x);assert.equal((await ruf('bodo','POST',`/api/groups/live/${id}/show`,{})).code,404)
+  x=await gut('anna','POST',`/api/groups/live/${id}/show`,{});assert.deepEqual([x.moves,x.line],[[['h5f7',1]],'h5f7'],JSON.stringify(x));assert.equal((await ruf('bodo','POST','/api/live/'+id,{move:'c4f7'})).code,404,'zu spät');x=(await gut('bodo','GET','/api/live')).live[0];assert.deepEqual([x.moves,x.mine],[[['h5f7',1]],'h5f7'])
+  await gut('anna','DELETE','/api/groups/live/'+id);assert.deepEqual((await gut('bodo','GET','/api/live')).live,[]);assert.equal((await gut('anna','GET','/api/groups')).groups[0].live,null)
+ })
+ await teil('Lernende erfahren, wer sie im Dozenten-Bereich sieht',async()=>{assert.deepEqual((await gut('bodo','GET','/api/tasks')).teachers,[{group:'klasse',uid:'anna',name:'Anna Probe'}]);for(const u of ['anna','chef'])assert.deepEqual((await gut(u,'GET','/api/tasks')).teachers,[],u)})
+ await teil('Aufgabe verteilen, lösen, zurücknehmen',async()=>{
+  const due=new Date(Date.now()+7*864e5).toISOString().slice(0,10),gabel={group:'klasse',to:['bodo'],kind:'tac',item:'fork',goal:3,due}
+  assert.equal((await ruf('bodo','POST','/api/groups/tasks',{...gabel,to:['anna']})).code,403,'Bodo verwaltet keine Gruppe');assert.equal((await ruf('anna','POST','/api/groups/tasks',{...gabel,to:['chef']})).code,400,'Chef ist nicht in der Gruppe')
+  const {id}=await gut('anna','POST','/api/groups/tasks',gabel),weg=(await gut('anna','POST','/api/groups/tasks',{...gabel,kind:'pos',item:'',goal:1,fen:'5k2/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1',moves:'f8g8 d1d8'})).id
+  let t=(await gut('bodo','GET','/api/tasks')).tasks;assert.deepEqual(t.map(x=>[x.id,x.kind,x.n,x.goal,x.due,x.from.uid,x.from.name]),[[id,'tac',0,3,due,'anna','Anna Probe'],[weg,'pos',0,1,due,'anna','Anna Probe']],JSON.stringify(t));assert.equal((await gut('anna','GET','/api/tasks')).tasks.length,0)
+  await gut('bodo','POST','/api/tasks/'+id,{n:2});await gut('bodo','POST','/api/tasks/'+id,{n:1});assert.equal((await gut('bodo','GET','/api/tasks')).tasks[0].n,2,'Der Stand wächst nur');assert.equal((await ruf('anna','POST','/api/tasks/'+id,{n:3})).code,404,'Annas Aufgabe ist es nicht')
+  assert.equal((await ruf('bodo','DELETE','/api/groups/tasks/'+weg)).code>=400,true,'Bodo nimmt nichts zurück');await gut('anna','DELETE','/api/groups/tasks/'+weg);t=(await gut('bodo','GET','/api/tasks')).tasks;assert.deepEqual(t.map(x=>x.id),[id]);assert.deepEqual((await gut('anna','GET','/api/groups')).groups[0].tasks.map(x=>[x.id,x.to,x.begun,x.done]),[[id,['bodo'],['bodo'],[]]]);await gut('bodo','POST','/api/tasks/'+id,{n:3});assert.deepEqual((await gut('anna','GET','/api/groups')).groups[0].tasks.map(x=>[x.begun,x.done]),[[[],['bodo']]],'Bodo ist fertig');assert.equal((await gut('bodo','GET','/api/tasks')).tasks.length,0)
+ })
+ await teil('Partie mit Fragen aufgeben, beantworten, lesen',async()=>{
+  const due=new Date(Date.now()+7*864e5).toISOString().slice(0,10),quiz={white:'Ännchen',black:'王',event:'Prüfung',date:'2026',result:'1-0',moves:'e2e4 e7e5 g1f3',q:[{at:1,k:'pick',t:'Was greift e4 an?',o:[['d5',true],['e5',false]]},{at:2,k:'move',t:'Und jetzt?',m:['g1f3']},{at:3,k:'text',t:'Was nimmst du mit?'}]},auf={group:'klasse',to:['bodo'],kind:'game',due,quiz}
+  assert.equal((await ruf('anna','POST','/api/groups/tasks',{...auf,quiz:{...quiz,q:[]}})).code,400,'ohne Fragen');const {id}=await gut('anna','POST','/api/groups/tasks',auf),t=(await gut('bodo','GET','/api/tasks')).tasks.find(x=>x.id===id);assert.deepEqual([t.goal,t.answers,t.quiz],[3,[],quiz],JSON.stringify(t))
+  await gut('bodo','POST','/api/tasks/'+id,{n:1,answers:[[0]]});assert.equal((await ruf('bodo','POST','/api/tasks/'+id,{n:2,answers:[[0],'Sf3']})).code,404,'kein Zug');const L=[[0],'g1f3','Früh entwickeln ♞ «ok»'];await gut('bodo','POST','/api/tasks/'+id,{n:3,answers:L})
+  const g=(await gut('anna','GET','/api/groups')).groups[0].tasks.find(x=>x.id===id);assert.deepEqual([g.to,g.done,g.answers],[['bodo'],['bodo'],[L]],JSON.stringify(g));await gut('anna','DELETE','/api/groups/tasks/'+id)
+ })
  await teil('Verwaltung nur für die Verwaltung',async()=>{for(const p of ['/api/admin/voices','/api/admin/ai-status']){await gut('chef','GET',p);assert.equal((await ruf('anna','GET',p)).code,403,p)}assert.equal((await ruf('','GET','/api/hero')).code,401,'Ohne Anmeldung kein Stand')})
  await teil('Partien: neu, doppelt, lesen, ausführen, löschen',async()=>{
   const neu=await gut('anna','POST','/api/games/bulk',{records:[partie('n-1'),partie('n-2',{played_at:1766000500}),partie('n-1')]});assert.deepEqual([neu.new,neu.dup],[2,1],JSON.stringify(neu))
@@ -68,6 +103,28 @@ async function schnittstellen(){
  await teil('Meldung an die Verwaltung und Antwort',async()=>{
   await gut('anna','POST','/api/content',{scope:'@',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',move:'e2e4',text:'Prüfung ä',version:'1.0'})
   const x=(await gut('chef','GET','/api/content')).items[0];await gut('chef','PUT','/api/content',{id:x.id,scope:x.scope_id,revision:x.revision,text:'Antwort'})
+ })
+ await teil('Turnier mit Einladung, Partie und Tabelle',async()=>{
+  assert.equal((await ruf('bodo','POST','/api/cups',{to:['gibtsnicht']})).code,400);const {id}=await gut('bodo','POST','/api/cups',{to:['anna','chef'],me:true,mode:'swiss',rounds:3,days:3})
+  let x=(await gut('anna','GET','/api/tasks')).cups;assert.deepEqual(x.map(c=>[c.id,c.state,c.status,c.by.name]),[[id,'ask','invite','Bodo Probe']],JSON.stringify(x));assert.equal((await ruf('anna','POST',`/api/cups/${id}/start`,{})).code,404,'Anna leitet nicht')
+  await gut('anna','POST',`/api/cups/${id}/me`,{join:true});await gut('chef','POST',`/api/cups/${id}/me`,{join:false});assert.equal((await ruf('chef','GET','/api/cups/'+id)).code,404);x=await gut('bodo','POST',`/api/cups/${id}/start`,{});assert.deepEqual([x.status,x.round,x.rounds,x.all],['run',1,1,1],JSON.stringify(x))
+  await gut('bodo','POST',`/api/cups/${id}/extend`,{});const m=x.match.id,wer=x.match.my==='w'?['bodo','anna']:['anna','bodo'];for(const [i,u] of ['f2f3','e7e5','g2g4','d8h4'].entries())await gut(wer[i%2],'POST',`/api/matches/${m}/move`,{uci:u,n:i})
+  x=await gut('anna','GET','/api/cups/'+id);assert.deepEqual([x.status,x.games.map(g=>g.r),x.table.map(t=>t.points)],['done',['b'],[1,0]],JSON.stringify(x));assert.equal((await gut('anna','GET',`/api/cups/${id}/games/${x.games[0].id}`)).moves,'f2f3 e7e5 g2g4 d8h4');await gut('anna','POST',`/api/cups/${id}/seen`,{})
+ })
+ await teil('Turniertermin im Kalender aller Beteiligten',async()=>{
+  const wo=u=>`calendars/${u}/app-generated--schachtrainer--turniere/`,tag=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),alle=async u=>{const r=await dav(u,'PROPFIND',`calendars/${u}/`);assert.equal(r.code,207,r.s.slice(0,300));return r.s}
+  assert(!(await alle('chef')).includes('schachtrainer--turniere'),'ohne Turnier kein Kalender')
+  const at=Math.floor(Date.parse(tag(9)+'T15:00:00Z')/1000),{id}=await gut('anna','POST','/api/cups',{to:['bodo'],me:true,mode:'ort',begins:tag(9),at}),plan=await gut('anna','POST','/api/cups',{to:['bodo'],me:true,mode:'swiss',rounds:3,days:3,begins:tag(20)})
+  for(const u of ['anna','bodo'])assert((await alle(u)).includes('app-generated--schachtrainer--turniere'),'Kalender von '+u);assert((await alle('anna')).includes('/personal/'),'die eigenen Kalender sind noch da')
+  // So fragt die Kalender-App: alles in einem Zeitraum
+  const frage=(von,bis)=>`<?xml version="1.0"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="${von.replace(/-/g,'')}T000000Z" end="${bis.replace(/-/g,'')}T000000Z"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>`
+  let r=await dav('bodo','REPORT',wo('bodo'),frage(tag(8),tag(11)));assert.equal(r.code,207,r.s.slice(0,400));assert(r.s.includes('cup-'+id+'.ics')&&!r.s.includes('cup-'+plan.id+'.ics'),r.s.slice(0,1500));assert(r.s.includes('DTSTART:'+tag(9).replace(/-/g,'')+'T150000Z')&&r.s.includes('STATUS:TENTATIVE'),r.s.slice(0,1500))
+  await gut('bodo','POST',`/api/cups/${id}/me`,{join:true});r=await dav('bodo','GET',wo('bodo')+`cup-${id}.ics`);assert.equal(r.code,200);assert(r.s.includes('STATUS:CONFIRMED'),r.s)
+  assert((await dav('bodo','DELETE',wo('bodo')+`cup-${id}.ics`)).code>=400,'nur lesen');assert((await dav('anna','PROPFIND',wo('bodo'))).code>=400,'Anna sieht Bodos Kalender nicht')
+  await gut('anna','POST',`/api/cups/${plan.id}/plan`,{begins:tag(30)});r=await dav('bodo','GET',wo('bodo')+`cup-${plan.id}.ics`);assert(r.s.includes('DTSTART;VALUE=DATE:'+tag(30).replace(/-/g,'')),r.s)
+  // Abgesagt heißt weg, bei allen. Das vorher gespielte Turnier bleibt als vergangener Termin stehen.
+  for(const x of [id,plan.id]){await gut('anna','DELETE','/api/cups/'+x);for(const u of ['anna','bodo'])assert.equal((await dav(u,'GET',wo(u)+`cup-${x}.ics`)).code,404,'abgesagt, aber noch im Kalender von '+u)}
+  r=await dav('bodo','PROPFIND',wo('bodo'));assert.equal(r.code,207);assert.equal((r.s.match(/cup-\d+\.ics/g)||[]).length,1,r.s.slice(0,1500))
  })
  await teil('Turnier und Seiten',async()=>{
   // Leitung lädt ein, ein Gast ohne Konto tritt bei
@@ -110,7 +167,7 @@ async function browser(){
 ;(async()=>{
  await bereit()
  if(art==='vorher')return anlegen()
- if(art==='geloescht')await teil('Nutzer gelöscht, Partien bleiben ohne Namen',async()=>{const l=await gut('anna','GET','/api/matches');assert(l.length);assert(!JSON.stringify(l).includes('bodo'),JSON.stringify(l).slice(0,600));await gut('anna','GET','/api/hero/board');await gut('anna','GET','/api/inbox')})
+ if(art==='geloescht')await teil('Nutzer gelöscht, Partien bleiben ohne Namen',async()=>{assert(!JSON.stringify(await gut('anna','GET','/api/groups')).includes('bodo'),'Bodo ist auch aus Gruppe und Aufgaben weg');const l=await gut('anna','GET','/api/matches');assert(l.length);assert(!JSON.stringify(l).includes('bodo'),JSON.stringify(l).slice(0,600));await gut('anna','GET','/api/hero/board');await gut('anna','GET','/api/inbox')})
  else{await schnittstellen();await teil('Im Browser anmelden und öffnen',browser)}
  if(mist.length){console.log('\n'+mist.length+' Abschnitte rot: '+mist.join(', '));process.exit(1)}
 })().catch(e=>{console.error(e.stack||e);process.exit(1)})
