@@ -3,7 +3,8 @@
    weitergeht. Links die Hilfe, in der Mitte das Wichtigste der Seite, ganz rechts immer „Mehr“ mit allem anderen als Liste.
    Die Knöpfe bleiben, wo sie im Gerüst stehen, und behalten ihre Aufgabe. krOrdnen entscheidet nur, welche zu sehen sind (.krIm = im Menü).
    Eine Zeile im Menü drückt ihren Knopf. So kann im Menü nie etwas stehen, das es nicht gibt, und nichts geht verloren. */
-const KM = { row: null, h: '', druck: null };
+// unter: Über dem Menü liegt gerade eine eigene Auswahl (73d-gegner.js).
+const KM = { row: null, h: '', druck: null, unter: '' };
 const KM_HILFE = ['bulb', 'eye'];
 // Die Mitte: das Erste, was es auf der Seite gibt. Teilen, Notizen, Aufgeben und alles Seltene gehören ins Menü.
 const KM_MITTE = ['undo', 'skip', 'chart', 'neustart', 'forward', 'message', 'sparkle', 'swords'];
@@ -77,6 +78,7 @@ function kmZeile(b, i) {
 }
 const kmListe = row => kmAlle(row).filter(b => b.classList.contains('krIm'));
 function kmMalen() {
+  if (KM.unter) return;
   const el = $('krMenue'),
     L = kmListe(KM.row),
     zeile = b => kmZeile(b, L.indexOf(b)),
@@ -119,6 +121,15 @@ function kmLegen() {
     oben = r.top - 16;
   el.style.maxHeight = '';
   const auf = el.scrollHeight > unten && oben > unten;
+  // Am Handy käme beim Tippen die Tastatur davor. Dann steht die Auswahl oben im sichtbaren Teil.
+  const v = window.visualViewport;
+  if (KM.unter === 'gg name' && innerWidth < 700 && v) {
+    el.style.right = '8px';
+    el.style.top = v.offsetTop + 8 + 'px';
+    el.style.bottom = 'auto';
+    el.style.maxHeight = Math.max(120, v.height - 16) + 'px';
+    return;
+  }
   el.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + 'px';
   el.style.maxHeight = Math.max(120, auf ? oben : unten) + 'px';
   el.style.top = auf ? 'auto' : r.bottom + 24 + 'px';
@@ -142,6 +153,8 @@ function kmZu(fokus) {
   const m = kmKnopf(KM.row),
     drin = $('krMenue').contains(document.activeElement);
   KM.row = null;
+  KM.unter = '';
+  $('krMenue').setAttribute('role', 'menu');
   $('krMenue').classList.add('hide');
   $('krMenue').replaceChildren();
   m.setAttribute('aria-expanded', 'false');
@@ -166,11 +179,16 @@ for (const row of [$('spKreise'), $('zkreise')]) {
   };
 }
 $('krMenue').onclick = e => {
+  if (KM.unter) {
+    e.stopPropagation();
+    return ggTipp(e);
+  }
   const z = e.target.closest('[data-km]');
   if (!z || !KM.row) return;
   e.stopPropagation();
   const b = kmListe(KM.row)[+z.dataset.km];
   if (!b) return;
+  if (b.dataset.kr === 'gg') return ggAuf();
   // Das verbundene Brett klappt im Menü auf: Lichter testen, Protokoll, Trennen.
   if (!b.matches('[data-bgan].on')) kmZu(true);
   KM.druck = b;
@@ -181,12 +199,13 @@ $('krMenue').onclick = e => {
   }
 };
 $('krMenue').onkeydown = e => {
+  if (KM.unter && ggTaste(e)) return e.stopPropagation();
   if (e.key === 'Escape' || e.key === 'Tab') {
     if (e.key === 'Escape') e.preventDefault();
     e.stopPropagation();
     return kmZu(true);
   }
-  const L = [...$('krMenue').querySelectorAll('[data-km]:not(:disabled)')],
+  const L = [...$('krMenue').querySelectorAll(':is([data-km],[data-gg],[data-ggto],#ggN):not(:disabled)')],
     i = L.indexOf(document.activeElement),
     j = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: -1 }[e.key];
   if (j == null || !L.length) return;
@@ -197,5 +216,7 @@ $('krMenue').onkeydown = e => {
 document.addEventListener('pointerdown', e => {
   if (KM.row && !e.target.closest('#krMenue,[data-krmehr]')) kmZu();
 });
-addEventListener('resize', () => kmZu());
+// Die Tastatur am Handy ändert die Größe auch, dabei bleibt das Eingabefeld offen.
+addEventListener('resize', () => (KM.unter === 'gg name' ? kmLegen() : kmZu()));
+window.visualViewport?.addEventListener('resize', () => KM.unter === 'gg name' && kmLegen());
 addEventListener('scroll', e => KM.row && !$('krMenue').contains(e.target) && kmLegen(), true);

@@ -13,6 +13,7 @@ use OCP\IUserManager;
  * Gemeinsam üben: Zwei Konten lernen dieselbe Eröffnung, jeder am eigenen Gerät und mit seiner Farbe. Es beginnt erst, wenn die andere Person zusagt.
  * Das ist keine Partie: Es steht nicht in st_matches, zählt für keine Wertung, und nur hier hilft der Trainer. In Partien bleibt er still.
  * Beide sehen alle Züge. Was jemand falsch gemacht oder nachgesehen hat (note), bekommt nur die Person selbst zurück, sonst niemand.
+ * line ist entweder eine Variante der App (Eröffnung|Name) oder mit „fen|“ davor eine Stellung, die beide ausspielen. Dann gibt es nur die Stufe free.
  * stage: see, guide, recall, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
  */
 class Pairs {
@@ -29,8 +30,9 @@ class Pairs {
 
 	/** Einladen. Eine eigene Einladung, auf die dieselbe Person noch nicht geantwortet hat, ist damit ersetzt. */
 	public function create(string $uid, string $to, string $line, int $half, string $stage, string $side, int $now): ?array {
-		if ($uid === '' || $uid === $to || !in_array($stage, self::STAGES, true) || !in_array($side, ['w', 'b'], true) || $half < 2 || $half > 40
-			|| preg_match('/^[^\x00-\x1f|]{1,40}\|[^\x00-\x1f]{1,110}$/Du', $line) !== 1 || !Reach::may($this->users, $this->groups, $this->config, $uid, $to)) {
+		$fits = str_starts_with($line, 'fen|') ? $stage === 'free' && $half === 0 && $this->playable(substr($line, 4))
+			: in_array($stage, self::STAGES, true) && $half >= 2 && $half <= 40 && preg_match('/^[^\x00-\x1f|]{1,40}\|[^\x00-\x1f]{1,110}$/Du', $line) === 1;
+		if ($uid === '' || $uid === $to || !in_array($side, ['w', 'b'], true) || !$fits || !Reach::may($this->users, $this->groups, $this->config, $uid, $to)) {
 			return null;
 		}
 		foreach ($this->fetch(['owner_uid' => $uid, 'other_uid' => $to]) as $r) {
@@ -85,11 +87,11 @@ class Pairs {
 		$moves = $this->moves($r);
 		$free = $r['stage'] === 'free';
 		if ($r['status'] !== 'on' || $run !== (int)$r['run'] || $n !== count($moves) || !$this->turn($r, $uid, $n) || (!$free && $n >= (int)$r['half']) || $n >= self::PLIES
-			|| preg_match('/^' . Tasks::MOVE . '$/D', $move) !== 1 || ($free && MatchRules::play($moves)['end'])) {
+			|| preg_match('/^' . Tasks::MOVE . '$/D', $move) !== 1 || ($free && MatchRules::play($moves, $this->fen($r))['end'])) {
 			throw new \DomainException('Der Zug passt nicht mehr');
 		}
 		$moves[] = $move;
-		MatchRules::play($moves);
+		MatchRules::play($moves, $this->fen($r));
 		$this->change($r, ['moves' => implode(' ', $moves), 'updated' => $now] + ($free ? [] : [$this->own($r, $uid) => $this->note($r, $uid, $note)]));
 		return $this->look($uid, $id);
 	}
@@ -105,15 +107,17 @@ class Pairs {
 		return $this->only($q, ['id' => $id, 'run' => $run])->executeStatement() === 1;
 	}
 
-	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. free: ab hier weiterspielen */
+	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. free: ab hier weiterspielen,
+	 *  bei einer Stellung von vorn */
 	public function next(string $uid, int $id, string $stage, bool $swap, int $rev, int $now): ?array {
 		$r = $this->row($uid, $id);
 		if (!$r) {
 			return null;
 		}
-		$free = $stage === 'free';
-		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || (!$free && !in_array($stage, self::STAGES, true))
-			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < (int)$r['half'])) {
+		$fen = $this->fen($r) !== '';
+		$free = $stage === 'free' && !$fen;
+		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || ($fen ? $stage !== 'free' : (!$free && !in_array($stage, self::STAGES, true))
+			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < (int)$r['half']))) {
 			throw new \DomainException('Die Übung ist schon weiter');
 		}
 		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($free ? [] : ['moves' => '', 'owner_note' => '', 'other_note' => '', 'run' => (int)$r['run'] + 1,
@@ -178,7 +182,21 @@ class Pairs {
 	}
 
 	private function turn(array $r, string $uid, int $n): bool {
-		return $this->side($r, $uid) === ($n % 2 ? 'b' : 'w');
+		$black = str_contains($this->fen($r), ' b ');
+		return $this->side($r, $uid) === (($n % 2 === 1) !== $black ? 'b' : 'w');
+	}
+
+	private function fen(array $r): string {
+		return str_starts_with((string)$r['line'], 'fen|') ? substr((string)$r['line'], 4) : '';
+	}
+
+	/** Eine erlaubte Stellung, in der noch jemand ziehen kann */
+	private function playable(string $fen): bool {
+		try {
+			return $fen !== '' && !MatchRules::play([], $fen)['end'];
+		} catch (\InvalidArgumentException) {
+			return false;
+		}
 	}
 
 	private function moves(array $r): array {

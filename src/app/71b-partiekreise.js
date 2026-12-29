@@ -35,6 +35,8 @@ function blasePaint(id, an, c, mood) {
     `<span class="krBild" data-ui="background-image" style="--ui-background-image:${esc((mood ? `url('${HJ_IMG}p-${c.id}-${mood}.jpg'),` : '') + bild)}" aria-hidden="true"></span>`,
   );
 }
+// „Gegen einen Gegner spielen“, sobald 73d-gegner.js da ist
+let ggDa = () => '';
 function krPaint() {
   if (mode !== 'study') blasePaint('ocob', false);
   const el = $('spKreise'),
@@ -47,9 +49,11 @@ function krPaint() {
     $('krVorn'),
     (c || (view === 'gegner' && mode === 'prep')
       ? `<button type="button" class="kr krCo${CO.on ? ' on' : ''}" data-kr="co" aria-pressed="${!!CO.on}" aria-label="${esc(wort)}" title="${esc(wort)}"><span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + t.id))}')" aria-hidden="true"></span><span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
-      : '') + bgKnopf(),
+      : '') +
+      ggDa() +
+      bgKnopf(),
   );
-  krSetzen($('krVornZ'), bgKnopf());
+  krSetzen($('krVornZ'), ggDa() + bgKnopf());
   // Partie gegen Freunde: „Neue Partie“ öffnet dieselbe Seite wie „Freund herausfordern“ (spSetup).
   const freund = mode === 'match',
     neu = T('mt.new');

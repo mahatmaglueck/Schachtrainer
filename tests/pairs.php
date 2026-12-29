@@ -75,6 +75,18 @@ namespace {
 	// Nach einem Matt zieht niemand mehr.
 	$db->pdo->exec("UPDATE st_pairs SET stage = 'free', moves = 'f2f3 e7e5 g2g4 d8h4' WHERE id = $id"); check($zug('ben', 'a2a3', 4, [], 3)->status === 409, 'Matt');
 
+	// Eine Stellung ausspielen: nur eine erlaubte und nur frei. Schwarz am Zug fängt an, von vorn geht es jederzeit, auch mit getauschten Farben.
+	$st = 'fen|4k3/8/8/8/8/8/4P3/4K3 b - -';
+	foreach ([['ben', $st, 6, 'free', 'w'], ['ben', $st, 0, 'see', 'w'], ['ben', 'fen|', 0, 'free', 'w'], ['ben', 'fen|Unsinn', 0, 'free', 'w'], ['ben', 'fen|4k3/8/8/8/8/8/8/8 w - -', 0, 'free', 'w'], ['ben', 'fen|7k/5Q2/6K1/8/8/8/8/8 b - -', 0, 'free', 'w'], ['ben', $st, 0, 'free', 'x'], ['ada', $st, 0, 'free', 'w']] as $x) {
+		check($als('ada')->create(...$x)->status === 400, 'ungültige Stellung: ' . json_encode($x));
+	}
+	$alt = $id; $id = $als('ada')->create('ben', $st, 0, 'free', 'w')->data['id']; $x = $als('ben')->answer($id, true)->data;
+	check([$x['status'], $x['stage'], $x['half'], $x['my'], $x['turn'], $x['line']] === ['on', 'free', 0, 'b', true, $st], 'Stellung angenommen: ' . json_encode($x));
+	check($zug('ada', 'e2e4', 0)->status === 409 && $zug('ben', 'e8e6', 0)->status === 409 && $zug('ben', 'e8e7', 0)->status === 200 && $zug('ada', 'e2e4', 1)->data['moves'] === ['e8e7', 'e2e4'], 'Schwarz beginnt');
+	$rev = $als('ben')->look($id)->data['rev']; check($als('ben')->next($id, 'see', false, $rev)->status === 409 && $als('ben')->next($id, 'recall', false, $rev)->status === 409, 'Lernstufen gibt es hier nicht');
+	$x = $als('ben')->next($id, 'free', true, $rev)->data; check([$x['moves'], $x['run'], $x['my'], $x['turn'], $x['stage']] === [[], 2, 'w', false, 'free'] && $als('ada')->next($id, 'free', false, $rev)->status === 409 && $zug('ada', 'e8d7', 0, [], 2)->status === 200, 'von vorn mit getauschten Farben: ' . json_encode($x));
+	check($als('ada')->end($id)->status === 200, 'Stellung beendet'); $als('ben')->end($id); $id = $alt;
+
 	// Beenden: Es verschwindet bei beiden aus der Liste, wer es offen hat, sieht das Ende.
 	check($als('ben')->end($id)->status === 200 && $als('ada')->index()->data['pairs'] === [] && $als('ada')->look($id)->data['status'] === 'end', 'beendet');
 	// Ablehnen: Nur wer eingeladen hat, sieht es noch, bis er es wegräumt. Eine neue Einladung ersetzt die alte.

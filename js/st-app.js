@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '8d229f998d') return;
+if (bau === '455c060729') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=f80e10092b', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=8732d86ac9', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -4238,9 +4238,11 @@ SPV.w = { ...prSettings(), col: e.currentTarget.dataset.spcol };
 neu('[data-spcol]');
 };
 }
-async function mtCreate(u) {
-const { col } = prSettings();
+async function mtCreate(u, col) {
+if (!col) {
+col = prSettings().col;
 ls.set('ot-ngcol', col);
+}
 try {
 const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col }) });
 MT.q = '';
@@ -26147,6 +26149,7 @@ spPeopleLoad();
 }
 function spFrom() {
 if (TDL.run) return { art: 'plan', t: T('today.back'), go: () => goTab('heute') };
+if (mode === 'duo' && ZZ.heim) return { art: 'aufgabe', t: trRaw('Zurück'), go: ZZ.heim };
 const ch = mode === 'play' && game?.__story;
 return ch ? { art: 'story', t: T('tab.hero'), go: () => hjStory(ch) } : null;
 }
@@ -26174,7 +26177,7 @@ $('spback').classList.toggle('hide', mode === 'lichess' && lgLive());
 if (sp) {
 if (SPV.sel) bdHeadClear();
 else {
-if (mode === 'play') bdBack($('spback'), spFrom()?.t || trRaw('Zur Spielauswahl'));
+if (['play', 'duo'].includes(mode)) bdBack($('spback'), spFrom()?.t || trRaw('Zur Spielauswahl'));
 bdHead($('spback'));
 }
 }
@@ -34548,6 +34551,7 @@ el.firstElementChild,
 `<span class="krBild" data-ui="background-image" style="--ui-background-image:${esc((mood ? `url('${HJ_IMG}p-${c.id}-${mood}.jpg'),` : '') + bild)}" aria-hidden="true"></span>`,
 );
 }
+let ggDa = () => '';
 function krPaint() {
 if (mode !== 'study') blasePaint('ocob', false);
 const el = $('spKreise'),
@@ -34560,9 +34564,11 @@ krSetzen(
 $('krVorn'),
 (c || (view === 'gegner' && mode === 'prep')
 ? `<button type="button" class="kr krCo${CO.on ? ' on' : ''}" data-kr="co" aria-pressed="${!!CO.on}" aria-label="${esc(wort)}" title="${esc(wort)}"><span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + t.id))}')" aria-hidden="true"></span><span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
-: '') + bgKnopf(),
+: '') +
+ggDa() +
+bgKnopf(),
 );
-krSetzen($('krVornZ'), bgKnopf());
+krSetzen($('krVornZ'), ggDa() + bgKnopf());
 const freund = mode === 'match',
 neu = T('mt.new');
 krSetzen(
@@ -35155,7 +35161,7 @@ krPaint();
 edOben();
 edMalen();
 });
-const KM = { row: null, h: '', druck: null };
+const KM = { row: null, h: '', druck: null, unter: '' };
 const KM_HILFE = ['bulb', 'eye'];
 const KM_MITTE = ['undo', 'skip', 'chart', 'neustart', 'forward', 'message', 'sparkle', 'swords'];
 const KM_ENDE = ['handshake', 'flag'];
@@ -35221,6 +35227,7 @@ return `<button type="button" class="krZeile${kmZeichen(b) === 'flag' ? ' ende' 
 }
 const kmListe = row => kmAlle(row).filter(b => b.classList.contains('krIm'));
 function kmMalen() {
+if (KM.unter) return;
 const el = $('krMenue'),
 L = kmListe(KM.row),
 zeile = b => kmZeile(b, L.indexOf(b)),
@@ -35261,6 +35268,14 @@ unten = innerHeight - r.bottom - 32,
 oben = r.top - 16;
 el.style.maxHeight = '';
 const auf = el.scrollHeight > unten && oben > unten;
+const v = window.visualViewport;
+if (KM.unter === 'gg name' && innerWidth < 700 && v) {
+el.style.right = '8px';
+el.style.top = v.offsetTop + 8 + 'px';
+el.style.bottom = 'auto';
+el.style.maxHeight = Math.max(120, v.height - 16) + 'px';
+return;
+}
 el.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + 'px';
 el.style.maxHeight = Math.max(120, auf ? oben : unten) + 'px';
 el.style.top = auf ? 'auto' : r.bottom + 24 + 'px';
@@ -35283,6 +35298,8 @@ if (!KM.row) return;
 const m = kmKnopf(KM.row),
 drin = $('krMenue').contains(document.activeElement);
 KM.row = null;
+KM.unter = '';
+$('krMenue').setAttribute('role', 'menu');
 $('krMenue').classList.add('hide');
 $('krMenue').replaceChildren();
 m.setAttribute('aria-expanded', 'false');
@@ -35305,11 +35322,16 @@ KM.row === row ? kmZu(true) : kmAuf(row);
 };
 }
 $('krMenue').onclick = e => {
+if (KM.unter) {
+e.stopPropagation();
+return ggTipp(e);
+}
 const z = e.target.closest('[data-km]');
 if (!z || !KM.row) return;
 e.stopPropagation();
 const b = kmListe(KM.row)[+z.dataset.km];
 if (!b) return;
+if (b.dataset.kr === 'gg') return ggAuf();
 if (!b.matches('[data-bgan].on')) kmZu(true);
 KM.druck = b;
 try {
@@ -35319,12 +35341,13 @@ KM.druck = null;
 }
 };
 $('krMenue').onkeydown = e => {
+if (KM.unter && ggTaste(e)) return e.stopPropagation();
 if (e.key === 'Escape' || e.key === 'Tab') {
 if (e.key === 'Escape') e.preventDefault();
 e.stopPropagation();
 return kmZu(true);
 }
-const L = [...$('krMenue').querySelectorAll('[data-km]:not(:disabled)')],
+const L = [...$('krMenue').querySelectorAll(':is([data-km],[data-gg],[data-ggto],#ggN):not(:disabled)')],
 i = L.indexOf(document.activeElement),
 j = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: -1 }[e.key];
 if (j == null || !L.length) return;
@@ -35335,7 +35358,8 @@ L.at(j % L.length).focus();
 document.addEventListener('pointerdown', e => {
 if (KM.row && !e.target.closest('#krMenue,[data-krmehr]')) kmZu();
 });
-addEventListener('resize', () => kmZu());
+addEventListener('resize', () => (KM.unter === 'gg name' ? kmLegen() : kmZu()));
+window.visualViewport?.addEventListener('resize', () => KM.unter === 'gg name' && kmLegen());
 addEventListener('scroll', e => KM.row && !$('krMenue').contains(e.target) && kmLegen(), true);
 {
 const b = document.getElementById('zshare');
@@ -35681,6 +35705,7 @@ zn.appendChild(b);
 trWeit().addEventListener?.('change', () => trAllPaint());
 const BL = {
 ids: [
+'nav',
 'spKreise',
 'tagesziel',
 'openingLesson',
@@ -35697,6 +35722,7 @@ ids: [
 'stat',
 ],
 mode: '',
+unten: null,
 raf: 0,
 };
 function blActive() {
@@ -35720,11 +35746,12 @@ w = blInner();
 return window.matchMedia('(min-width:960px)').matches && w - 24 - 344 >= 384;
 }
 function blPlace(two, on) {
-const nav = $('nav');
-if (!nav) return;
-const bw = nav.parentElement,
+const box = document.querySelector('.bwrap>.bbox');
+if (!box) return;
+const bw = box.parentElement,
 act = document.activeElement;
 let side = $('bside');
+if ($('nav').parentElement === bw) BL.unten = $('nav').previousElementSibling;
 if (two) {
 if (!side) {
 side = document.createElement('div');
@@ -35737,7 +35764,7 @@ const e = $(id);
 if (e && e.parentElement !== side) side.appendChild(e);
 });
 } else {
-let ref = nav;
+let ref = BL.unten;
 BL.ids.forEach(id => {
 const e = $(id);
 if (!e) return;
@@ -35841,7 +35868,7 @@ inner = blInner();
 const W = two ? inner - 24 - 344 : Math.min(inner, window.innerWidth - 32),
 Y = box.getBoundingClientRect().top + window.scrollY;
 let U = 0;
-const below = [$('znav')].concat(two ? [] : [$('zact')]);
+const below = two ? [] : [$('znav'), $('zact')];
 for (const e of below) {
 if (e && e.getClientRects().length) U += e.offsetHeight + 12;
 }

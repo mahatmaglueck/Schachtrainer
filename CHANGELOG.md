@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.22 – 2026-12-30
+
+- **Gegen einen Gegner spielen**: An jedem Brett, dessen Aufgabe man zu zweit spielen kann, steht das jetzt im Menü mit den drei Punkten. Ein Tipp legt eine kleine Auswahl darüber: **E-Brett**, **Name** und **Zurück**.
+- **E-Brett** verbindet dein elektronisches Brett, danach spielt ihr zu zweit daran.
+- **Name** wird zum Eingabefeld. Du suchst jemanden aus deiner Nextcloud über den Namen oder die Adresse und lädst zum Spielen ein. Oder du trägst einen Namen ein, und ihr spielt am selben Gerät. Menschen auf einer anderen Nextcloud lassen sich noch nicht einladen.
+- **Was gespielt wird, richtet sich nach der Aufgabe**: Eine Eröffnung lernt ihr gemeinsam, aus der Grundstellung wird es eine Partie, jede andere Stellung spielt ihr gegeneinander aus. Der Pfeil zurück führt wieder zu deiner Aufgabe. Eine ausgespielte Stellung ist eine Übung und zählt für keine Wertung.
+- **Am Rechner steht alles Bedienbare rechts neben dem Brett**: Vor, Zurück und Regler liegen jetzt direkt über den Knöpfen und nicht mehr unter dem Brett. Das gilt für alle Bretter, auch für die Analyse und die Lehreransicht. Am Handy bleibt es, wie es war.
+
 ## 1.95.21 – 2026-12-29
 
 - **Gemeinsam üben, jeder am eigenen Gerät**: Eine Eröffnung lernt ihr jetzt auch dann zu zweit, wenn ihr nicht nebeneinander sitzt. Unter **Spielen → Zu zweit am Brett → Eröffnung lernen** wählst du „An zwei Geräten“ und lädst jemanden aus eurer Nextcloud ein. Los geht es, wenn die andere Person zusagt.

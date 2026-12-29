@@ -1,10 +1,11 @@
 /* ================= Brett-Layout ab 700 px (Designentscheidung 09) =================
    Unter 700 px bleibt alles wie bisher. 700–959: eine Spalte, Brettkante aus verfügbarer Höhe.
-   Ab 960 (wenn Brett ≥ 384 und rechts ≥ 344 passen): links Brett und Zugnavigation, rechts im Seitenbereich #bside
-   Zugrecht/Aufgabe (#ocard), Aktionen, Wertung und Spielzeilen, darunter #info. Dieselben Knoten werden verschoben,
+   Ab 960 (wenn Brett ≥ 384 und rechts ≥ 344 passen): links nur das Brett, rechts im Seitenbereich #bside zuerst die Zugleiste,
+   direkt darunter die Kreise (Wunsch von René, 30.12.2026), dann Zugrecht/Aufgabe (#ocard), Wertung und Spielzeilen, darunter #info. Dieselben Knoten werden verschoben,
    nie kopiert. Gemessen wird nur bei Ansichts-, Modus-, Größen- oder Sprachwechsel – nicht beim Zug oder Uhrtick. */
 const BL = {
   ids: [
+    'nav',
     'spKreise',
     'tagesziel',
     'openingLesson',
@@ -21,6 +22,7 @@ const BL = {
     'stat',
   ],
   mode: '',
+  unten: null,
   raf: 0,
 };
 function blActive() {
@@ -45,11 +47,13 @@ function blTwoFits() {
   return window.matchMedia('(min-width:960px)').matches && w - 24 - 344 >= 384;
 }
 function blPlace(two, on) {
-  const nav = $('nav');
-  if (!nav) return;
-  const bw = nav.parentElement,
+  const box = document.querySelector('.bwrap>.bbox');
+  if (!box) return;
+  const bw = box.parentElement,
     act = document.activeElement;
   let side = $('bside');
+  // Was zwischen Brett und Zugleiste steht, etwa die Uhr, bleibt immer beim Brett.
+  if ($('nav').parentElement === bw) BL.unten = $('nav').previousElementSibling;
   if (two) {
     if (!side) {
       side = document.createElement('div');
@@ -62,7 +66,7 @@ function blPlace(two, on) {
       if (e && e.parentElement !== side) side.appendChild(e);
     });
   } else {
-    let ref = nav;
+    let ref = BL.unten;
     BL.ids.forEach(id => {
       const e = $(id);
       if (!e) return;
@@ -95,7 +99,7 @@ function blMeasure(two) {
   const inner = blInner();
   const W = two ? inner - 24 - 344 : Math.min(inner, (m ? m.clientWidth : window.innerWidth) - 32);
   const Y = box.getBoundingClientRect().top + window.scrollY;
-  // U: notwendige Elemente unter dem Brett im linken Stapel (zwei Spalten: nur Zugnavigation)
+  // U: notwendige Elemente unter dem Brett im linken Stapel (zwei Spalten: höchstens die Uhr)
   let U = 0;
   for (let e = box.nextElementSibling; e; e = e.nextElementSibling) {
     if (!e.getClientRects().length) continue;
@@ -170,9 +174,9 @@ function bzLayout() {
     inner = blInner();
   const W = two ? inner - 24 - 344 : Math.min(inner, window.innerWidth - 32),
     Y = box.getBoundingClientRect().top + window.scrollY;
-  // U: sichtbare Elemente unter dem Brett (Zugnavigation, in einer Spalte zusätzlich Aufgabe und Aktionen)
+  // U: sichtbare Elemente unter dem Brett. In zwei Spalten steht dort nichts, alles liegt rechts daneben.
   let U = 0;
-  const below = [$('znav')].concat(two ? [] : [$('zact')]);
+  const below = two ? [] : [$('znav'), $('zact')];
   for (const e of below) {
     if (e && e.getClientRects().length) U += e.offsetHeight + 12;
   }

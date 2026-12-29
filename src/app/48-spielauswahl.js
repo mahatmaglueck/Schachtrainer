@@ -827,6 +827,8 @@ function spSelEnter() {
 // Woher die Partie kam: vom Tagesplan, aus einem Duell der Reise oder aus der Auswahl (null)
 function spFrom() {
   if (TDL.run) return { art: 'plan', t: T('today.back'), go: () => goTab('heute') };
+  // Zu zweit von einer Aufgabe aus (73d-gegner.js): zurück geht es wieder dorthin.
+  if (mode === 'duo' && ZZ.heim) return { art: 'aufgabe', t: trRaw('Zurück'), go: ZZ.heim };
   const ch = mode === 'play' && game?.__story;
   return ch ? { art: 'story', t: T('tab.hero'), go: () => hjStory(ch) } : null;
 }
@@ -854,7 +856,7 @@ function spSync() {
   if (sp) {
     if (SPV.sel) bdHeadClear();
     else {
-      if (mode === 'play') bdBack($('spback'), spFrom()?.t || trRaw('Zur Spielauswahl'));
+      if (['play', 'duo'].includes(mode)) bdBack($('spback'), spFrom()?.t || trRaw('Zur Spielauswahl'));
       bdHead($('spback'));
     }
   }

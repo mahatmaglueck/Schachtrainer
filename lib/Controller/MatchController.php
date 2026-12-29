@@ -275,6 +275,16 @@ class MatchController extends Controller {
 		$out = [];
 		$seen = [];
 		$cands = $this->users->searchDisplayName($q, 20);
+		// Auch die ganze Adresse führt zum Konto: name@diese-nextcloud oder die hinterlegte E-Mail, wenn die Administration das beim Teilen erlaubt.
+		[$name, $host] = array_pad(explode('@', $q, 2), 2, '');
+		if ($host !== '') {
+			if (strcasecmp(explode('/', $host)[0], $this->request->getServerHost()) === 0 && ($u = $this->users->get($name))) {
+				array_unshift($cands, $u);
+			}
+			if ($this->config->getAppValue('core', 'shareapi_restrict_user_enumeration_full_match_email', 'yes') === 'yes') {
+				array_unshift($cands, ...$this->users->getByEmail($q));
+			}
+		}
 		if ($u = $this->users->get($q)) {
 			array_unshift($cands, $u);
 		}
