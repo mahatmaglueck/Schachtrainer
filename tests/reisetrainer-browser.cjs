@@ -12,7 +12,7 @@ module.exports=async function reisetrainer(browser,out){
   // Spielstand setzen: geschaffte Szenen und bestandene Prüfungen
   const stand=(done,exam={})=>p.evaluate(([d,e])=>{HJ.s.done=Object.fromEntries(d.map((k,i)=>[k,i+1]));HJ.s.exam={__init:1,...e};HJ.open=null;hjRender()},[done,exam])
   const bis=k=>p.evaluate(k=>{const a=HCH.flatMap(c=>c.steps.map(s=>s.k));return a.slice(0,a.indexOf(k)+1)},k)
-  const passt=()=>p.evaluate(()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('zu breit');const c=[...document.querySelectorAll('#jrTrainer .tdCard')],h=new Set([...c,...document.querySelectorAll('#jrChapters .tdCard')].map(x=>Math.round(x.getBoundingClientRect().height)));if(h.size!==1)o.push('Größen '+[...h]);for(const x of c)if(!x.querySelector('small')?.innerText.trim()||!x.querySelector('b').innerText.trim())o.push('Name oder Angabe fehlt '+x.dataset.td);return o})
+  const passt=()=>p.evaluate(()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('zu breit');const c=[...document.querySelectorAll('#jrTrainer .tdCard')],h=new Set([...c,...document.querySelectorAll('#jrChapters .tdCard')].map(x=>Math.round(x.getBoundingClientRect().height)));if(h.size!==1)o.push('Größen '+[...h]);for(const x of c)if(!x.querySelector('small')?.innerText.trim()||!x.querySelector('b').innerText.trim())o.push('Name oder Angabe fehlt '+x.dataset.td);for(const x of c){const s=x.querySelector('small'),t=x.querySelector('.tdtx');if(s.getBoundingClientRect().bottom>t.getBoundingClientRect().bottom+1)o.push('Angabe verdeckt '+x.dataset.td)}return o})
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'1',lang:l,view:'heute',fx:'aus',coach:'gustav','coach-on':'1'}))if(localStorage.getItem('ot-'+k)==null)localStorage.setItem('ot-'+k,v)},lang)
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.evaluate(()=>mehr());await p.evaluate(()=>{CO.on=true;CO.id='gustav';goTab('held')});await p.locator('#jrTrainer').waitFor()
@@ -31,6 +31,8 @@ module.exports=async function reisetrainer(browser,out){
    // 4 · Ben besiegen führt in Kapitel 2, sobald es offen ist
    await stand(await bis('bru1'),{erna:'ok'});l=await lage();assert.deepEqual(l.map(x=>x[1]),['auf','auf','auf','zu','zu'],at);if(de)assert.match(l[2][2],/^Besiege .*Ben/);await shot('mission')
    await card('theo').click();assert.deepEqual(await p.evaluate(()=>[HJ.open,document.querySelector('.hjsc.cur [data-hjread]').dataset.hjread]),['bruecke','bru2'],at);await p.locator('#hjback').click()
+   await stand(await bis('gew1'),{erna:'ok',theo:'ok'});if(de)assert.match((await lage())[3][2],/^Besiege .*Kai/);assert.deepEqual(await passt(),[],'Fridolins Mission sichtbar '+at)
+   await stand(await bis('bru1'),{erna:'ok'})
    // 5 · Freigeschaltet: Der Tipp zeigt den Trainer, dort wählt man ihn. Danach steht er auf der Kachel.
    await card('erna').click();await p.locator('#cpw [data-cpact=coach],#cpw .prActs button').first().waitFor();assert.ok((await p.locator('#cpw').innerText()).includes(await p.evaluate(()=>exCo('erna').n)),at);await p.locator('#cpw .btn.pri').first().click()
    await p.waitForFunction(()=>CO.id==='erna'&&!document.querySelector('#cpw:not(.hide)'));assert.equal(await p.evaluate(()=>view),'held',at);const mein=await p.evaluate(()=>trRaw('Dein Trainer'));l=await lage();assert.deepEqual(l.filter(x=>x[2]===mein).map(x=>x[0]),['erna'],at)

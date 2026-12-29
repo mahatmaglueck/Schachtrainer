@@ -259,6 +259,8 @@ const JourneyAtlas = (() => {
       else bald();
     };
     for (const t of ['touchstart', 'touchend', 'touchcancel']) area.addEventListener(t, beruehrt, { passive: true });
+    // Der Held steht in der Mitte. Wer dort zieht, meint die Karte und nicht sein Bild.
+    area.addEventListener('dragstart', e => e.preventDefault());
     area.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       anhalten();

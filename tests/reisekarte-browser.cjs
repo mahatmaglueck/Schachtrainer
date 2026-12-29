@@ -25,11 +25,15 @@ module.exports=async function reisekarte(browser,out){
    // Maus: folgt der Hand, bleibt beim Halten stehen und kommt nach dem Loslassen zurück
    await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+zug,y+10,{steps:6});await p.waitForTimeout(400);const fern=await wo();assert.ok(weg(fern,start)>50,'Maus verschiebt '+at)
    await p.mouse.up();if(!ruhig){const kurz=await wo();assert.ok(weg(kurz,start)>5,'Gleitet, springt nicht '+at)}await heim('Maus');assert.equal(await p.evaluate(()=>HJ.open),null,'Ziehen öffnet nichts '+at)
+   // Auch wer mitten auf dem Helden ansetzt, verschiebt die Karte und öffnet nichts
+   {const h=await p.locator('#hjAtlas .stop.hero').boundingBox(),hx=h.x+h.width/2,hy=h.y+h.height/2;await p.mouse.move(hx,hy);await p.mouse.down();await p.mouse.move(hx+zug,hy,{steps:6});assert.ok(weg(await wo(),start)>50,'Am Helden gezogen '+at);await p.mouse.up();assert.equal(await p.evaluate(()=>HJ.open),null,'Ziehen am Helden öffnet nichts '+at);await heim('Am Helden')}
    // Wer die Karte im Gleiten wieder anfasst, hält sie
    await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+zug,y,{steps:4});await p.mouse.up();await p.mouse.down();const halt=await wo();await p.waitForTimeout(250);assert.ok(weg(await wo(),halt)<2,'Angefasst steht sie still '+at);await p.mouse.up();await heim('Nach dem Festhalten')
    // Mausrad und Tastatur
    await p.mouse.move(x,y);await p.mouse.wheel(start[0]>60?-80:80,0);await p.waitForFunction(x=>Math.abs(document.querySelector('#hjAtlas .mapScroll').scrollLeft-x)>10,start[0]);await heim('Mausrad')
-   await p.locator('#hjAtlas .mapScroll').focus();await p.keyboard.press(start[0]>60?'ArrowLeft':'ArrowRight');await p.waitForTimeout(300);assert.ok(weg(await wo(),start)>10,'Pfeiltaste, Zeit zum Umsehen '+at);await heim('Tastatur')
+   await p.locator('#hjAtlas .mapScroll').focus();await p.evaluate(()=>{window.__sc=[];const m=document.querySelector('#hjAtlas .mapScroll');document.addEventListener('keydown',()=>{window.__key=performance.now()},{capture:true,once:true});m.addEventListener('scroll',()=>window.__sc.push([performance.now(),m.scrollLeft]))});await p.keyboard.press(start[0]>60?'ArrowLeft':'ArrowRight');await heim('Tastatur')
+   // In der Seite gemessen, damit ein langsamer Rechner nichts verfälscht: weit weg, und frühestens nach einer guten halben Sekunde zurück
+   {const [weit,pause]=await p.evaluate(x=>{const l=window.__sc,m=Math.max(...l.map(e=>Math.abs(e[1]-x))),z=l.find(e=>e[0]>l.find(f=>Math.abs(f[1]-x)===m)[0]&&Math.abs(e[1]-x)<m-1);return[m,z[0]-window.__key]},start[0]);assert.ok(weit>10&&pause>=600,'Pfeiltaste, Zeit zum Umsehen '+at+': '+weit+' '+pause)}
    // Finger: Die Karte wartet, solange er liegt, und rollt danach aus
    if(handy){
     const cdp=await c.newCDPSession(p),t=(type,dx)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+dx,y}]})

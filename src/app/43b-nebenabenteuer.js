@@ -121,7 +121,9 @@ function jrChapters() {
 function jrTrainer() {
   return COACHES.map(({ id }) => {
     const c = exCo(id),
-      card = { id: 'co-' + id, art: { face: id }, t: c.n };
+      // Kurzer Name, damit die Mission darunter Platz hat
+      kurz = { gustav: T('kz.co.gustav'), fridolin: T('kz.co.fridolin'), irina: T('kz.co.irina') }[id],
+      card = { id: 'co-' + id, art: { face: id }, t: c.n, tk: kurz };
     if (!hjLocked(id))
       return {
         ...card,
