@@ -67,6 +67,7 @@ class Notifier implements INotifier {
 			// Auch bei bereits zugestellten Einladungen die private Frage nur am Brett zeigen.
 			$text = match ($key) {
 				'review' => $t('bell.msg.review'),
+				'task' => $t('bell.msg.task', ['n'=>$this->matches->name((string)$id)]),
 				'champion' => $t('bell.msg.champion', ['n'=>$who($id)]),
 				'duels' => $t('bell.msg.duels', ['n'=>implode(', ', array_map($who, $p['who'] ?? []))]),
 				'rival' => $id === 'schatten' ? $t('bell.msg.shadow') : $t('mentor.rival', ['n'=>JourneyPlan::NAMES[$id] ?? $id]).' '.$cue,

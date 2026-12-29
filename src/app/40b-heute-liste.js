@@ -110,20 +110,22 @@ function tdAct(key, c) {
 }
 /* x: id, who (Gesicht) oder ic, line (wer spricht), t, r (rechts daneben), p (ein Satz), pic (Bild am Rechner), acts */
 const tdFace = x =>
-  x.av
-    ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
-    : hjWcPic(x.who)
-      ? `<span class="tdav" data-av="${esc(x.who)}" data-ui="background-image" style="--ui-background-image:url('${esc(hjWcPic(x.who))}');--ui-klein:url('${esc(hjWcPic(x.who))}')" aria-hidden="true"></span>`
-      : HJ_PORT.includes(x.who)
-        ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}');--ui-klein:url('${esc(hjKlein('p-' + x.who))}')" aria-hidden="true"></span>`
-        : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
+  x.nc
+    ? `<span class="tdav tdNc" aria-hidden="true">${ncBild(x.nc.uid, x.nc.name, 64)}</span>`
+    : x.av
+      ? `<span class="tdav" id="tdcoach" ${x.av} aria-hidden="true"></span>`
+      : hjWcPic(x.who)
+        ? `<span class="tdav" data-av="${esc(x.who)}" data-ui="background-image" style="--ui-background-image:url('${esc(hjWcPic(x.who))}');--ui-klein:url('${esc(hjWcPic(x.who))}')" aria-hidden="true"></span>`
+        : HJ_PORT.includes(x.who)
+          ? `<span class="tdav" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + x.who))}');--ui-klein:url('${esc(hjKlein('p-' + x.who))}')" aria-hidden="true"></span>`
+          : `<span class="tdav tdIcon" aria-hidden="true">${icon(x.ic || 'user')}</span>`;
 function tdRowHTML(x, over) {
   return `<ul class="tdShelf tdRow" id="tdRow-${esc(x.id)}" data-row="${esc(x.id)}" style="--td-scene:url('${esc(hjPic(x.pic || 'dorf4'))}');--td-n:${x.acts.length}"><li class="tdNow"><p class="tdOver" aria-hidden="true">${esc(over)}</p><div class="tdco">${tdFace(x)}
  <div class="tdsay">${x.line ? `<span class="tdWho">${esc(x.line)}</span>` : ''}<div class="tdTitle"><h4${x.tid ? ` id="${x.tid}"` : ''}>${esc(x.t)}</h4>${!over && x.at ? '<time class="tdmin"></time>' : ''}${x.r && (over || !x.at) ? `<span class="tdmin">${x.rHTML || esc(x.r)}</span>` : ''}</div>${x.p ? `<p>${esc(x.p)}</p>` : ''}</div></div>
  <button type="button" class="tdMore" aria-expanded="false" aria-controls="tdRow-${esc(x.id)}" aria-label="${esc(T('today.choose', { t: x.t }))}">${icon('chevron', 'tdRight')}</button></li>${x.acts.map((c, i) => tdAct(x.id + ':' + i, c)).join('')}${(x.mehr || []).map(tdCard).join('')}</ul>`;
 }
 /* ---------- Feed am Handy (Wunsch von René, 26.12.2026): dieselben Karten wie bisher, nur enger, das Neueste oben ---------- */
-/* rang 1: gerade passiert, neueste zuerst (at) · 2: heute dran · 3: hat Zeit · 4: Herausforderungen · 5: Weltmeister · Erledigtes steht nicht mehr da. Innerhalb von 2 bis 5 gilt die Reihenfolge der Liste. */
+/* rang unter 1: Aufgabe vom Dozenten, ganz oben · 1: gerade passiert, neueste zuerst (at) · 2: heute dran · 3: hat Zeit · 4: Herausforderungen · 5: Weltmeister · Erledigtes steht nicht mehr da. Innerhalb von 2 bis 5 gilt die Reihenfolge der Liste. */
 const tdRang = x => x.rang || 2;
 const tdSort = list =>
   list.slice().sort((a, b) => tdRang(a) - tdRang(b) || (tdRang(a) === 1 ? (b.at || 0) - (a.at || 0) : 0));
@@ -1030,21 +1032,23 @@ function tdListPaint() {
   const { tasks } = tdPlan(),
     first = tasks.find(t => !t.done),
     K = tdTasks(tasks, first),
-    alle = [...tdWaiting(tasks), ...tdBrief(tasks)].map(tdActs),
+    alle = [...dzCards(), ...tdWaiting(tasks), ...tdBrief(tasks)].map(tdActs),
     wc = [wcCard()].filter(Boolean).map(tdActs)[0],
     // Was erledigt ist, verschwindet. Seine Seite bleibt über die Flamme erreichbar (tdStreakHTML).
     offen = alle.filter(x => !x.done),
     B = offen.filter(x => TD_KURZ.test(x.id)),
     // Herausforderungen kommen zuletzt, die der Weltmeister ganz am Ende (Entscheidung von René, 27.12.2026).
     D = tdSort([...offen, wc].filter(x => x && tdRang(x) > 3)),
-    W = [tdFaellig(tasks), ...offen.filter(x => !B.includes(x) && !D.includes(x))].filter(Boolean),
+    // Aufgaben vom Dozenten stehen über allem, auch über dem eigenen Training
+    Z = offen.filter(x => x.dz),
+    W = [tdFaellig(tasks), ...offen.filter(x => !x.dz && !B.includes(x) && !D.includes(x))].filter(Boolean),
     J = [tdTrip()].filter(Boolean),
     H = tdTrain(tasks, first),
     N = tdNews(),
-    karten = [N, ...W, ...B, ...J, ...D].filter(Boolean);
+    karten = [N, ...Z, ...W, ...B, ...J, ...D].filter(Boolean);
   TDL.items = new Map([...K, ...alle, ...D].map(x => [x.id, x]));
   TDL.acts = new Map(
-    [H, ...W, ...B, ...J, ...D].filter(Boolean).flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])),
+    [H, ...Z, ...W, ...B, ...J, ...D].filter(Boolean).flatMap(x => x.acts.map((c, i) => [x.id + ':' + i, c.go])),
   );
   // Unveränderte Meldungen bleiben stehen. Sonst ginge ein Tipp verloren, der gerade beim Nachladen kommt.
   const paint = (
@@ -1072,6 +1076,7 @@ function tdListPaint() {
           ...(H.dur ? { r: H.dur, rHTML: `<span id="tddur">${esc(H.dur)}</span>` } : {}),
           mehr: K,
         },
+        ...Z,
         ...W,
         ...B,
         ...J,
@@ -1091,6 +1096,7 @@ function tdListPaint() {
           plan.style.setProperty('--td-n', plan.children.length - 1);
         }) &&
         $('tdTrain'),
+      paint($('tdDozent'), tdHome('tdDoz', T('dz.from'), Z)) && $('tdDozent'),
       paint(wait, tdHome('tdWaiting', T('today.waiting'), W)) && wait,
       paint(brief, tdHome('tdBrief', T('today.brief'), B)) && brief,
       paint($('tdTripBox'), tdHome('tdTrip', stT(['Deine Reise', 'Your journey']), J)) && $('tdTripBox'),

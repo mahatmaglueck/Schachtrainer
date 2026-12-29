@@ -2,7 +2,7 @@ function mentorCue(id) {
   return T(id === 'fridolin' ? 'think.fridolin' : 'lesson.' + id);
 }
 async function bellGo(g) {
-  if (!/^(?:event[a-z]+|rival[a-z]+|wc[a-z]+|coach[a-z]+|goal(?:take|hold|mate)?|pause|duels)$/.test(g)) return;
+  if (!/^(?:event[a-z]+|rival[a-z]+|wc[a-z]+|coach[a-z]+|goal(?:take|hold|mate)?|pause|duels|task)$/.test(g)) return;
   const before = view;
   await hjSync();
   if (view !== before || mode === 'match' || mode === 'discuss' || mode === 'gm' || lgLive()) return;
@@ -23,6 +23,10 @@ async function bellGo(g) {
     // Seine Frage steht auf „Heute“. Ist sie dort schon beantwortet, wartet er auf seiner Karte.
     if (wcCard()) tdShow('wc');
     else wcReady('wc:' + g.slice(2));
+  } else if (g === 'task') {
+    // Die Aufgabe vom Dozenten ist dort die oberste Karte.
+    goTab('heute');
+    soLoad();
   } else if (g === 'duels') {
     // Mehrere auf einmal: Alle Herausforderungen stehen unten in „Heute“.
     goTab('heute');

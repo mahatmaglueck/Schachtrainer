@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCP { class IUserManager { public function get(string $u) { return $this; } public function isEnabled(): bool { return true; } }
     class IGroupManager { public function __construct(private bool $admin = true) {} public function isAdmin(string $u): bool { return $this->admin; } }
     class IURLGenerator {} }
+namespace OCA\Schachtrainer\Service { class Tasks { public array $offen = []; public function mine(string $u, int $now): array { return $this->offen; } } }
 namespace OCP\DB\QueryBuilder { interface IQueryBuilder { public const PARAM_INT = 1; } }
 namespace OCP {
     // Eine Tabelle st_puzzles, mehr braucht es nicht.
@@ -113,7 +114,8 @@ namespace {
 
     // Glocke: nur wer Abenteuer-Hinweise eingeschaltet hat, einmal, nicht rückwirkend und nicht in der Ruhezeit
     $time->now = time(); $cfg->v['stories_seen'] = json_encode(['markt' => time() - 60, 'morgen' => time()]);
-    $user = function (array $alerts, bool $admin = true, array $hero = [], array $sent = []) use ($time, $stories, $db, $log): array {
+    $user = function (array $alerts, bool $admin = true, array $hero = [], array $sent = [], array $offen = []) use ($time, $stories, $db, $log): array {
+        $aufgaben = new OCA\Schachtrainer\Service\Tasks(); $aufgaben->offen = $offen;
         $conf = new class extends OCP\IConfig {
             public array $u = [];
             public function getUsersForUserValue(string $a, string $k, string $v): array { return ['anna']; }
@@ -126,7 +128,7 @@ namespace {
         $conf->u['hero'] = json_encode(array_replace_recursive(['done' => ['win2' => 1], 'nar' => array_fill_keys(['quak', 'pulli', 'putz', 'narr', 'kissen', 'kroete', 'panik', 'schlaf', 'welt', 'faul', 'pirat', 'drachen', 'angst', 'einhorn', 'socke', 'bett', 'neujahr', 'winter'], (time() + 400 * 86400) * 1000)], $hero));
         $conf->u['alert_sent'] = json_encode($sent);
         $m = new OCP\Notification\IManager(); $j = new OCA\Schachtrainer\BackgroundJob\JourneyAlerts($time, $conf, $db, $m, new OCP\IUserManager(), $log, $stories,
-            new OCA\Schachtrainer\Service\Rights(new OCP\IGroupManager($admin), new OCP\IURLGenerator()));
+            new OCA\Schachtrainer\Service\Rights(new OCP\IGroupManager($admin), new OCP\IURLGenerator()), $aufgaben);
         $j->go(); $j->go(); return $m->sent;
     };
     $sent = $user([]); check(count($sent) === 1 && $sent[0]['setSubject'][0] === 'story' && $sent[0]['setSubject'][1]['title'] === 'Der Markt' && $sent[0]['setSubject'][1]['ready'] === false, 'eine Meldung, nicht zwei');
@@ -146,6 +148,14 @@ namespace {
     check(count($got) === 1 && $got[0]['setSubject'][0] === 'coach', 'Nichts doppelt, der Trainer kommt am nächsten Tag');
     check($user($both, true, $duel, ['daily-' . gmdate('Y-m-d') => time() + 9999]) === [], 'Höchstens eine Meldung am Tag');
     check($user(['types' => ['goal'], 'since' => ['goal' => 1], 'baseline' => []], true, $duel) === [], 'Herausforderungen nur mit Häkchen');
+    // Eine Aufgabe vom Dozenten teilt sich die eine Meldung des Tages, geht aber vor. Ohne Häkchen oder von früher: keine.
+    $jana = ['id' => 5, 'due' => gmdate('Y-m-d', time() + 86400), 'created' => time() - 60, 'from' => ['uid' => 'jana', 'name' => 'Jana', 'group' => 'AG']];
+    $mit = ['types' => ['task', 'rival'], 'since' => ['task' => time() - 3600, 'rival' => 1], 'baseline' => []];
+    $got = $user($mit, true, $duel, [], [$jana, ['id' => 6] + $jana]);
+    check(count($got) === 1 && $got[0]['setSubject'][0] === 'task' && $got[0]['setSubject'][1]['id'] === 'jana', 'Aufgabe vor Herausforderung, zusammen eine: ' . json_encode($got));
+    check($user($mit, true, $duel, ['daily-' . gmdate('Y-m-d') => time() + 9999], [$jana]) === [], 'Auch mit Aufgabe höchstens eine Meldung am Tag');
+    check($user(['types' => ['task'], 'since' => ['task' => time()], 'baseline' => []], true, [], [], [$jana]) === [], 'Aufgabe von vor dem Einschalten');
+    check($user(['types' => ['goal'], 'since' => ['goal' => 1], 'baseline' => []], true, [], [], [$jana]) === [], 'Aufgabe nur mit Häkchen');
     $h = (int)gmdate('G'); check($user(['from' => $h, 'until' => ($h + 1) % 24]) === [], 'Ruhezeit');
 
     exec('rm -rf ' . escapeshellarg($tmp));

@@ -1,0 +1,121 @@
+/* ================= Aufgaben vom Dozenten =================
+   Wer in einer Gruppe ist, bekommt sie auf „Heute“ ganz oben, mit dem Namen des Dozenten. Verteilt wird im Dozenten-Bereich (65d-dozenten.js).
+   Es zählt, was gelöst wird, egal von wo aus es begonnen wurde. Der Stand steht am Server (Tasks.php), so stimmt er auf jedem Gerät.
+   SO.tasks: {id, kind, item, goal, n, due, fen, moves, from:{uid, name, group}, created}
+   kind: tac (Thema), opening (Platz in REP), end (Kennung aus ENDG), card (Lernkarte), pos (eigene Stellung in fen und moves) */
+async function dzLoad() {
+  if (!window.__SERVER || typeof api != 'function') return;
+  const neu = (await api('/api/tasks'))?.tasks || [],
+    alt = SO.tasks || [],
+    post = nrList();
+  // Was gerade erst gelöst wurde oder noch auf das Netz wartet, kennt der Server noch nicht.
+  SO.tasks = neu.map(t => ({
+    ...t,
+    n: Math.max(
+      t.n,
+      alt.find(x => x.id === t.id)?.n || 0,
+      ...post.filter(x => x.path === '/api/tasks/' + t.id).map(x => x.body.n),
+    ),
+  }));
+}
+const dzTitel = t =>
+  t.kind === 'tac'
+    ? T('theme.' + t.item)
+    : t.kind === 'opening'
+      ? tdKurz(trRaw(REP[t.item].line.name))
+      : t.kind === 'end'
+        ? trRaw(ENDG.find(e => e.id === t.item).t)
+        : t.kind === 'card'
+          ? T(LP_SKILLS[t.item - 1].label)
+          : T('dz.pos');
+function dzArt(t) {
+  if (t.kind === 'tac') return artTheme(t.item);
+  if (t.kind === 'opening')
+    return tdTaskArt({ action: 'opening', lesson: { rep: +t.item, side: REP[t.item].side, count: 3 } });
+  if (t.kind === 'end') return biEnd(ENDG.find(e => e.id === t.item).fen);
+  if (t.kind === 'card') return artSkill(+t.item);
+  const u = t.moves.split(' ')[0];
+  return { fen: tdFen(t.fen, [u]), flip: t.fen.split(' ')[1] === 'w', last: u, zoom: 1 };
+}
+const dzTag = (due, o = { weekday: 'long', day: 'numeric', month: 'long' }) =>
+  new Date(due + 'T12:00').toLocaleDateString(LANG || 'de', o);
+// Vorname. Steht der Nachname vorn, bleibt der ganze Name.
+const dzVor = name => (/,/.test(name) ? name : String(name).trim().split(/\s+/)[0]);
+
+function dzGo(t) {
+  if (t.kind === 'tac') return tdGo({ action: 'tac', theme: t.item });
+  if (t.kind === 'end') return tdGo({ action: 'end', eg: t.item });
+  if (t.kind === 'card') return lpFree(+t.item, true);
+  if (t.kind === 'opening') {
+    const r = REP[t.item],
+      count = ST_LEARNING.sections(r.line, r.side).at(-1);
+    return olStart(olSpec(+t.item) || { rep: +t.item, count, stage: 'recall', review: true, mentor: coach().id });
+  }
+  soPlay({
+    id: null,
+    fen: t.fen,
+    moves: t.moves,
+    rating: '',
+    themes_de: [T('dz.by', { n: t.from.name })],
+    task: t.id,
+  });
+}
+const dzCards = () =>
+  (SO.tasks || [])
+    .filter(t => t.n < t.goal)
+    .map(t => ({
+      id: 'dz-' + t.id,
+      dz: true,
+      nc: t.from,
+      ic: 'users',
+      // Vor allem anderen (tdRang)
+      rang: 0.5,
+      pic: 'dorf3',
+      art: dzArt(t),
+      line: t.from.name,
+      t: dzTitel(t),
+      r: t.goal > 1 ? T('today.of', { n: t.n, m: t.goal }) : '',
+      p: T('dz.due', { d: dzTag(t.due) }),
+      main: T(t.n ? 'dz.go' : 'dz.start'),
+      go: () => dzGo(t),
+      also: { t: T('dz.sees', { n: dzVor(t.from.name) }), art: { ic: 'eye' }, go: () => dzSieht(t.from) },
+    }));
+
+/* Etwas ist gelöst: Jede offene Aufgabe, zu der es passt, rückt einen Schritt weiter. */
+async function dzTat(passt) {
+  if (!window.__SERVER) return;
+  try {
+    // Wer nicht über „Heute“ kam, hat seine Aufgaben noch nicht geladen.
+    if (!SO.tasks) await dzLoad();
+  } catch (e) {
+    return;
+  }
+  for (const t of SO.tasks || []) {
+    if (t.n >= t.goal || !passt(t)) continue;
+    t.n++;
+    if (t.n >= t.goal) hjToast(T('dz.done', { n: t.from.name }), '', true);
+    nrPost('/api/tasks/' + t.id, { n: t.n }).catch(stErr);
+  }
+  if (view === 'heute') tdListPaint();
+}
+function dzEvent(kind, x) {
+  if (kind === 'tac' && !x.own) dzTat(t => t.kind === 'tac' && x.themes.includes(t.item));
+  if (kind === 'end') dzTat(t => t.kind === 'end' && t.item === x.id);
+  if (kind === 'opening' && x.passed && x.stage !== 'see')
+    dzTat(t => t.kind === 'opening' && REP[t.item].line.name === x.name && REP[t.item].side === x.side);
+}
+
+/* „Was sieht mein Dozent?“: genau das, was der Server herausgibt (Tasks.php, geprüft in tests/aufgaben.php). */
+function dzSieht(from) {
+  const n = dzVor(from.name),
+    liste = (keys, ic, art) =>
+      `<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
+  hjPage(
+    'dzsw',
+    esc(T('dz.sees.t')),
+    `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
+<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state'], 'check', '')}
+<h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
+<p class="hint">${esc(T('dz.leave', { n }))}</p>`,
+  );
+}

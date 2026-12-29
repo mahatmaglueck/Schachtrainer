@@ -47,6 +47,8 @@ namespace {
 		$pdo->exec("CREATE TABLE $t ($c TEXT)"); $pdo->exec("INSERT INTO $t VALUES ('anna'), ('anna'), ('Anna2'), ('ben')");
 	}
 	$pdo->exec('CREATE TABLE st_game_shares (owner_uid TEXT, recipient TEXT)'); $pdo->exec("INSERT INTO st_game_shares VALUES ('anna','ben'), ('ben','anna'), ('ben','carl')");
+	$pdo->exec('CREATE TABLE st_tasks (owner_uid TEXT)'); $pdo->exec("INSERT INTO st_tasks VALUES ('anna'), ('ben')");
+	$pdo->exec('CREATE TABLE st_task_people (owner_uid TEXT, user_id TEXT)'); $pdo->exec("INSERT INTO st_task_people VALUES ('anna','ben'), ('ben','anna'), ('ben','carl')");
 	$pdo->exec('CREATE TABLE st_tournaments (owner_hash TEXT)'); $pdo->exec("INSERT INTO st_tournaments VALUES ('" . hash('sha256', 'anna') . "'), ('" . hash('sha256', 'ben') . "')");
 	$pdo->exec('CREATE TABLE st_matches (id INTEGER, white TEXT, black TEXT, created_by TEXT, status TEXT, result TEXT, reason TEXT)');
 	$pdo->exec("INSERT INTO st_matches VALUES (1,'anna','ben','anna','active',NULL,NULL), (2,'ben','anna','ben','active',NULL,NULL), (3,'ben','anna','anna','done','1/2-1/2','draw'),
@@ -59,6 +61,7 @@ namespace {
 		check($pdo->query("SELECT $c FROM $t")->fetchAll(PDO::FETCH_COLUMN) === ['Anna2', 'ben'], $t);
 	}
 	check($pdo->query('SELECT owner_uid || recipient FROM st_game_shares')->fetchAll(PDO::FETCH_COLUMN) === ['bencarl'], 'Freigaben von und an');
+	check($pdo->query('SELECT owner_uid FROM st_tasks')->fetchAll(PDO::FETCH_COLUMN) === ['ben'] && $pdo->query('SELECT owner_uid || user_id FROM st_task_people')->fetchAll(PDO::FETCH_COLUMN) === ['bencarl'], 'Aufgaben von und an');
 	check($pdo->query('SELECT owner_hash FROM st_tournaments')->fetchAll(PDO::FETCH_COLUMN) === [hash('sha256', 'ben')], 'Turnier');
 	check($rows() === [[1, '?', 'ben', '?', 'done', '0-1', 'resign'], [2, 'ben', '?', 'ben', 'done', '1-0', 'resign'], [3, 'ben', '?', '?', 'done', '1/2-1/2', 'draw'],
 		[5, 'ben', 'carl', 'ben', 'active', null, null], [6, '*', 'ben', 'ben', 'open', null, null]], 'Partien: ' . json_encode($rows()));

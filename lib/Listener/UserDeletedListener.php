@@ -22,6 +22,7 @@ class UserDeletedListener implements IEventListener {
 	private const OWN = [
 		'st_games' => ['user_id'], 'st_bots' => ['user_id'], 'st_pres' => ['user_id'], 'st_human' => ['user_id'],
 		'st_game_notes' => ['owner_uid'], 'st_game_shares' => ['owner_uid', 'recipient'],
+		'st_tasks' => ['owner_uid'], 'st_task_people' => ['owner_uid', 'user_id'],
 	];
 
 	public function __construct(private IDBConnection $db, private LoggerInterface $logger) {

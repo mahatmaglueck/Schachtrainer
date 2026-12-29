@@ -6,12 +6,13 @@ namespace OCA\Schachtrainer\Service;
 
 use OCP\Group\ISubAdmin;
 use OCP\IGroup;
+use OCP\IUser;
 use OCP\IUserManager;
 
 /** Dozenten-Bereich: die Gruppen, die jemand in Nextcloud verwaltet (Gruppenadministration), mit ihren Mitgliedern. */
 class Groups {
 	/** So viele Mitglieder je Gruppe zeigt die Übersicht höchstens. */
-	private const MAX = 500;
+	public const MAX = 500;
 
 	public function __construct(private ISubAdmin $sub, private IUserManager $users) {
 	}
@@ -19,7 +20,27 @@ class Groups {
 	/** @return IGroup[] */
 	private function own(string $uid): array {
 		$u = $uid === '' ? null : $this->users->get($uid);
-		return $u ? array_values($this->sub->getSubAdminsGroups($u)) : [];
+		return $u?->isEnabled() ? array_values($this->sub->getSubAdminsGroups($u)) : [];
+	}
+
+	/** Die eigene Gruppe mit dieser Kennung, sonst null. */
+	public function group(string $uid, string $gid): ?IGroup {
+		foreach ($this->own($uid) as $g) {
+			if ($g->getGID() === $gid) {
+				return $g;
+			}
+		}
+		return null;
+	}
+
+	/** Wer jetzt in der Gruppe ist und ein aktives Konto hat. */
+	public function member(IGroup $group, string $uid): ?IUser {
+		$u = $uid === '' ? null : $this->users->get($uid);
+		return $u && $u->isEnabled() && $group->inGroup($u) ? $u : null;
+	}
+
+	public function name(string $uid): string {
+		return $this->users->get($uid)?->getDisplayName() ?? '';
 	}
 
 	/** Zählt nur eine eingetragene Gruppenadministration. Adminrechte allein genügen nicht. */

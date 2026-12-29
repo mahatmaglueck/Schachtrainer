@@ -1,25 +1,399 @@
 /* ================= Dozenten-Bereich =================
    Zugang im Kopf des eigenen Profils, nur für Gruppenadministration in Nextcloud. Der Server prüft das bei jeder Abfrage noch einmal
-   (GroupController). Bisher steht hier die Übersicht der eigenen Gruppen mit ihren Mitgliedern. */
+   (GroupController). Je Gruppe eine Reihe: neue Aufgabe, dahinter die laufenden, darunter die Mitglieder.
+   Wie die Aufgaben bei den Lernenden ankommen, steht in 40c-aufgaben.js. */
 const dzKnopf = () =>
   window.__NC?.teach
     ? `<button type="button" class="tdStreak" id="prDozent" title="${esc(T('dz.title'))}">${icon('users')}<span>${esc(T('dz.title'))}</span></button>`
     : '';
-function dzGruppe(g) {
-  const n = g.members.length;
-  return `<section class="dzGruppe"><h3 class="gl-h">${esc(g.name)}</h3><p class="hint">${esc(T('dz.count', { n: g.more ? n + '+' : n }))}</p>${
+const DZ = { groups: [], neu: null };
+const dzKurzTag = due => T('dz.until', { d: dzTag(due, { weekday: 'short', day: 'numeric', month: 'short' }) });
+function dzGruppe(g, i) {
+  const n = g.members.length,
+    karten = [
+      ...(n ? [{ id: 'neu', t: T('dz.new'), r: T('dz.new.sub'), art: { ic: 'plus' }, attr: `data-dzneu="${i}"` }] : []),
+      ...(g.tasks || []).map(t => ({
+        id: 't' + t.id,
+        t: dzTitel(t),
+        r: dzKurzTag(t.due),
+        art: dzArt(t),
+        attr: `data-dztask="${t.id}"`,
+      })),
+    ],
+    zahl = T(n === 1 && !g.more ? 'dz.count1' : 'dz.count', { n: g.more ? n + '+' : n });
+  return `<div class="dzGruppe">${
+    karten.length
+      ? tdGroup('dzG' + i, g.name, karten, true, zahl)
+      : `<div class="tdGroupH"><h3>${esc(g.name)}</h3><small>${esc(zahl)}</small></div>`
+  }${
     n
       ? `<ul class="dzListe">${g.members.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>`
       : ''
-  }</section>`;
+  }</div>`;
 }
 async function dzOpen() {
-  const w = hjPage('dozw', esc(T('dz.title')), `<p class="hint" role="status">${esc(T('dz.load'))}</p>`),
-    box = w.querySelector('.ced-b');
+  const w = hjPage('dozw', esc(T('dz.title')), `<p class="hint" role="status">${esc(T('dz.load'))}</p>`);
+  await dzPaint(w);
+}
+async function dzPaint(w, fokus) {
+  const box = w.querySelector('.ced-b');
   try {
-    const { groups } = await api('/api/groups');
-    box.innerHTML = groups.map(dzGruppe).join('');
+    DZ.groups = (await api('/api/groups')).groups;
   } catch (e) {
     box.innerHTML = `<p class="hint" role="alert">${esc(T('dz.fail'))}</p>`;
+    return;
   }
+  box.innerHTML = DZ.groups.map(dzGruppe).join('');
+  box.querySelectorAll('[data-dzneu]').forEach(b => (b.onclick = () => dzNeu(DZ.groups[+b.dataset.dzneu], w)));
+  box.querySelectorAll('[data-dztask]').forEach(
+    b =>
+      (b.onclick = () => {
+        const g = DZ.groups.find(g => g.tasks?.some(t => t.id === +b.dataset.dztask));
+        dzAufgabe(
+          g,
+          g.tasks.find(t => t.id === +b.dataset.dztask),
+          w,
+        );
+      }),
+  );
+  if (fokus) box.querySelector(fokus)?.focus();
+}
+
+/* ---------- Eine laufende Aufgabe: an wen, bis wann, zurücknehmen ---------- */
+function dzAufgabe(g, t, w) {
+  const da = g.members.filter(m => t.to.includes(m.uid)),
+    s = hjPage(
+      'dzaw',
+      esc(dzTitel(t)),
+      `<p class="hint">${esc([g.name, t.goal > 1 ? T('dz.goal', { n: t.goal }) : '', T('dz.until', { d: dzTag(t.due) })].filter(Boolean).join(' · '))}</p>
+<ul class="dzListe">${da.map(m => `<li><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></li>`).join('')}</ul>
+<button type="button" class="btn" id="dzWeg">${icon('trash')} ${esc(T('dz.take'))}</button>`,
+    );
+  $('dzWeg').onclick = async () => {
+    const ok = await askBox(T('dz.take.q'), {
+      text: T('dz.take.x'),
+      yes: T('dz.take'),
+      danger: true,
+      run: () => api('/api/groups/tasks/' + t.id, { method: 'DELETE' }),
+    });
+    if (!ok) return;
+    s.__close?.();
+    dzPaint(w, `#dzG${DZ.groups.indexOf(g)} .tdCard`);
+  };
+}
+
+/* ---------- Neue Aufgabe: eine Seite, vier Fragen ---------- */
+const DZ_ZAHL = [3, 5, 10],
+  DZ_KURZ = 4;
+// Was es je Art zu wählen gibt, das Übliche zuerst
+const dzWahl = kind =>
+  ({
+    tac: () => [
+      'fork',
+      'pin',
+      'skewer',
+      'discoveredAttack',
+      'mateIn1',
+      'mateIn2',
+      'mateIn3',
+      'backRankMate',
+      'hangingPiece',
+      'trappedPiece',
+      'deflection',
+      'attraction',
+      'doubleCheck',
+      'sacrifice',
+      'promotion',
+      'defensiveMove',
+    ],
+    opening: () => REP.map((r, i) => String(i)),
+    end: () => ENDG.map(e => e.id),
+    card: () => LP_SKILLS.map((s, i) => String(i + 1)).filter(id => LP_DECK[id]?.some(r => lpActive(+id, r))),
+    pos: () => [],
+  })[kind]();
+const DZ_ART = { tac: 'puzzle', opening: 'book', end: 'crown', card: 'bulb', pos: 'edit' };
+const dzArten = () =>
+  Object.keys(DZ_ART).map(kind => ({
+    id: kind,
+    t: T({ tac: 'sub.tactics', opening: 'theme.opening', end: 'theme.endgame', card: 'dz.card', pos: 'dz.pos' }[kind]),
+    r: kind === 'pos' ? T('dz.own') : T('dz.choices', { n: dzWahl(kind).length }),
+    art: { ic: DZ_ART[kind] },
+    attr: `data-dzkind="${kind}" aria-pressed="${DZ.neu.kind === kind}"`,
+  }));
+const dzKnoepfe = (name, L, an) =>
+  `<div class="dzWahl">${L.map(([v, t]) => `<button type="button" data-${name}="${esc(v)}" aria-pressed="${v === an}">${esc(t)}</button>`).join('')}</div>`;
+function dzWas() {
+  const D = DZ.neu,
+    alle = dzWahl(D.kind);
+  if (D.kind === 'pos')
+    return `<label for="dzFen">${esc(T('dz.fen'))}</label><input type="text" id="dzFen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.text)}">
+<div id="dzBrett"></div><label for="dzSol">${esc(T('dz.sol'))}</label><input type="text" id="dzSol" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.sol)}"><p class="hint" id="dzPosMsg" role="status"></p>`;
+  // Die gewählte bleibt sichtbar, auch wenn sie erst unter „Mehr“ steht.
+  const kurz = D.mehr || alle.length <= DZ_KURZ + 1 ? alle : alle.slice(0, DZ_KURZ);
+  return (
+    `<h3 class="gl-h">${esc(T('dz.topic'))}</h3>` +
+    dzKnoepfe(
+      'dzitem',
+      [
+        ...kurz.map(item => [item, dzTitel({ kind: D.kind, item })]),
+        ...(kurz.length < alle.length ? [['+', T('dz.more')]] : []),
+      ],
+      D.item,
+    ) +
+    (['tac', 'card'].includes(D.kind)
+      ? dzKnoepfe(
+          'dzgoal',
+          DZ_ZAHL.map(n => [n, T('dz.goal', { n })]),
+          D.goal,
+        )
+      : '')
+  );
+}
+const dzTage = () => [
+  [hjToday(-1), T('dz.tomorrow')],
+  [hjToday(-7), T('dz.week')],
+  [hjToday(-14), T('dz.weeks')],
+];
+function dzNeu(g, w) {
+  // Alle sind gewählt, nur man selbst nicht.
+  const D = (DZ.neu = {
+    kind: 'tac',
+    item: 'fork',
+    goal: 5,
+    to: new Set(g.members.map(m => m.uid).filter(u => u !== window.__NC?.uid)),
+    due: hjToday(-7),
+    datum: false,
+    mehr: false,
+    text: '',
+    sol: '',
+    pos: null,
+    lauf: 0,
+  });
+  const s = hjPage(
+      'dznw',
+      esc(T('dz.new')),
+      `${tdGroup('dzKind', T('dz.what'), dzArten(), true)}<div id="dzWas"></div>
+<h3 class="gl-h">${esc(T('dz.who'))}</h3><div class="dzLeute">${g.members
+        .map(
+          m =>
+            `<button type="button" data-dzto="${esc(m.uid)}" aria-pressed="${D.to.has(m.uid)}"><span class="cprav">${ncBild(m.uid, m.name, 64)}</span><span>${esc(m.name)}</span></button>`,
+        )
+        .join('')}</div>
+<h3 class="gl-h">${esc(T('dz.when'))}</h3><div id="dzWann"></div>
+<button type="button" class="btn pri" id="dzGeben"></button><p class="hint" id="dzMsg" role="alert"></p>`,
+    ),
+    los = $('dzGeben'),
+    an = (sel, f) => s.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b)))),
+    stand = () => {
+      const n = D.to.size;
+      los.textContent = n === 1 ? T('dz.give1', { n: g.members.find(m => D.to.has(m.uid)).name }) : T('dz.give', { n });
+      los.disabled = !n || !D.due || (D.kind === 'pos' && !D.pos);
+      $('dzMsg').textContent = '';
+    },
+    was = () => {
+      $('dzWas').innerHTML = dzWas();
+      if (D.kind === 'pos') dzStellung(D, stand);
+      s.querySelectorAll('[data-dzitem]').forEach(
+        b =>
+          (b.onclick = () => {
+            if (b.dataset.dzitem === '+') {
+              const n = D.mehr ? 0 : DZ_KURZ;
+              D.mehr = true;
+              was();
+              return s.querySelectorAll('[data-dzitem]')[n].focus();
+            }
+            D.item = b.dataset.dzitem;
+            an('[data-dzitem]', x => x === b);
+          }),
+      );
+      s.querySelectorAll('[data-dzgoal]').forEach(
+        b =>
+          (b.onclick = () => {
+            D.goal = +b.dataset.dzgoal;
+            an('[data-dzgoal]', x => x === b);
+          }),
+      );
+      stand();
+    },
+    wann = () => {
+      $('dzWann').innerHTML =
+        dzKnoepfe('dzdue', [...dzTage(), ['+', T('dz.date')]], D.datum ? '+' : D.due) +
+        (D.datum
+          ? `<input type="date" id="dzDatum" aria-label="${esc(T('dz.date'))}" min="${hjToday()}" max="${hjToday(-365)}" value="${D.due}">`
+          : '');
+      s.querySelectorAll('[data-dzdue]').forEach(
+        b =>
+          (b.onclick = () => {
+            D.datum = b.dataset.dzdue === '+';
+            if (!D.datum) D.due = b.dataset.dzdue;
+            D.due ||= hjToday(-7);
+            wann();
+            (D.datum ? $('dzDatum') : s.querySelector(`[data-dzdue="${D.due}"]`)).focus();
+          }),
+      );
+      if (D.datum)
+        $('dzDatum').onchange = e => {
+          D.due = e.target.validity.valid ? e.target.value : '';
+          stand();
+        };
+      stand();
+    };
+  s.querySelectorAll('[data-dzkind]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (D.kind === b.dataset.dzkind) return;
+        D.kind = b.dataset.dzkind;
+        D.item = dzWahl(D.kind)[0] || '';
+        D.mehr = false;
+        an('[data-dzkind]', x => x === b);
+        was();
+      }),
+  );
+  s.querySelectorAll('[data-dzto]').forEach(
+    b =>
+      (b.onclick = () => {
+        const uid = b.dataset.dzto;
+        if (!D.to.delete(uid)) D.to.add(uid);
+        b.setAttribute('aria-pressed', String(D.to.has(uid)));
+        stand();
+      }),
+  );
+  los.onclick = async () => {
+    los.disabled = true;
+    const viele = ['tac', 'card'].includes(D.kind);
+    try {
+      const { id } = await api('/api/groups/tasks', {
+        method: 'POST',
+        body: JSON.stringify({
+          group: g.id,
+          to: [...D.to],
+          kind: D.kind,
+          item: D.item,
+          goal: viele ? D.goal : 1,
+          due: D.due,
+          ...(D.kind === 'pos' ? D.pos : {}),
+        }),
+      });
+      s.__close?.();
+      // Wer selbst in der Gruppe ist, hat sie vielleicht auch bekommen.
+      dzLoad().catch(stErr);
+      await dzPaint(w, `[data-dztask="${id}"]`);
+    } catch (e) {
+      stErr(e);
+      if (!s.isConnected) return;
+      los.disabled = false;
+      $('dzMsg').textContent = T('rn.fail');
+    }
+  };
+  was();
+  wann();
+}
+
+/* ---------- Eigene Stellung ----------
+   Eine Aufgabe beginnt immer mit dem Zug des Gegners. Zur eingegebenen Stellung wird deshalb einer gesucht, der zu ihr führt. */
+function dzVorher(fen) {
+  const [brett, dran, rochade, ep, , nr] = fen.split(' '),
+    er = dran === 'w' ? 'b' : 'w',
+    ziel = new Chess(fen),
+    probe = (figur, von, nach) => {
+      const g = new Chess(fen);
+      g.remove(nach);
+      g.put(figur, von);
+      const f = g.fen().split(' ')[0],
+        davor = [f, er, rochade, '-', 0, er === 'b' ? Math.max(1, nr - 1) : nr].join(' '),
+        a = new Chess();
+      if (!a.load(davor)) return null;
+      // Vor seinem Zug darf unser König nicht schon im Schach stehen.
+      const b = new Chess();
+      if (!b.load([f, dran, rochade, '-', 0, 1].join(' ')) || b.in_check()) return null;
+      const m = a.moves({ verbose: true }).find(m => m.from === von && m.to === nach && !m.promotion);
+      if (!m || !a.move(m)) return null;
+      const [x, y, z, e] = a.fen().split(' ');
+      return x === brett && y === dran && z === rochade && e === ep ? { fen: davor, zug: von + nach } : null;
+    },
+    felder = ziel.SQUARES;
+  // Ein Schlagen en passant geht nur nach genau diesem Doppelschritt.
+  if (ep !== '-') {
+    const nach = ep[0] + (er === 'w' ? 4 : 5),
+      p = ziel.get(nach);
+    return p && p.type === 'p' && p.color === er ? probe(p, ep[0] + (er === 'w' ? 2 : 7), nach) : null;
+  }
+  // Am liebsten zieht eine Figur, zuletzt der Bauer.
+  const seine = felder
+    .map(f => [f, ziel.get(f)])
+    .filter(([, p]) => p?.color === er)
+    .sort((a, b) => 'nbrqkp'.indexOf(a[1].type) - 'nbrqkp'.indexOf(b[1].type));
+  for (const [nach, p] of seine)
+    for (const von of felder) {
+      if (ziel.get(von)) continue;
+      const x = probe(p, von, nach);
+      if (x) return x;
+    }
+  return null;
+}
+// Züge, wie man sie schreibt: „Sf3“, „1. Nf3“ oder „g1f3“. Liefert Züge für das Brett oder null.
+function dzZuege(fen, text) {
+  const g = new Chess(fen),
+    out = [],
+    L = String(text)
+      .replace(/\d+\.+/g, ' ')
+      .replace(/[!?]+/g, '')
+      .split(/[\s,;–]+/)
+      .filter(Boolean);
+  for (const x of L) {
+    const eigen = x.replace(
+        /^\p{Lu}|=\p{Lu}/gu,
+        c => c.slice(0, -1) + (Object.keys(PL).find(k => PL[k] === c.at(-1)) || c.at(-1)),
+      ),
+      m = g.move(eigen, { sloppy: true }) || g.move(x, { sloppy: true });
+    if (!m) return null;
+    out.push(m);
+  }
+  return out;
+}
+function dzStellung(D, stand) {
+  const sag = k => ($('dzPosMsg').textContent = k ? T(k) : ''),
+    brett = () => {
+      const fen = D.text.trim();
+      $('dzBrett').innerHTML = D.gut ? tdArt({ fen, flip: fen.split(' ')[1] === 'b' }) : '';
+    },
+    loesung = () => {
+      D.pos = null;
+      const L = D.gut && D.sol.trim() ? dzZuege(D.text.trim(), D.sol) : [];
+      if (L?.length) {
+        // Den letzten Zug macht immer die lernende Person.
+        const z = L.slice(0, 7);
+        if (z.length % 2 === 0) z.pop();
+        D.pos = { fen: D.vor.fen, moves: [D.vor.zug, ...z.map(m => m.from + m.to + (m.promotion || ''))].join(' ') };
+      }
+      sag(L ? '' : 'dz.sol.bad');
+      stand();
+    };
+  $('dzSol').oninput = e => {
+    D.sol = e.target.value;
+    D.lauf++;
+    loesung();
+  };
+  $('dzFen').oninput = async e => {
+    const lauf = ++D.lauf,
+      fen = (D.text = e.target.value).trim(),
+      ok = new Chess().validate_fen(fen).valid && !new Chess(fen).game_over();
+    D.vor = ok ? dzVorher(fen) : null;
+    D.gut = !!D.vor;
+    D.sol = $('dzSol').value = '';
+    brett();
+    loesung();
+    if (!D.gut) return sag(fen ? 'dz.fen.bad' : '');
+    // Ein Vorschlag, den man überschreiben kann
+    sag('dz.sol.wait');
+    const r = await evalPos(fen, 1200).catch(() => null);
+    if (lauf !== D.lauf || !$('dzSol')) return;
+    const g = new Chess(fen),
+      matt = Math.abs(r?.mate || 0),
+      pv = (r?.pv || []).slice(0, matt && matt <= 3 ? 2 * matt - 1 : 1);
+    D.sol = $('dzSol').value = pv.map(u => de(mvUci(g, u).san)).join(' ');
+    loesung();
+  };
+  brett();
+  if (D.text) loesung();
 }

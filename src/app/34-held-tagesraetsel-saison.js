@@ -1,5 +1,5 @@
 /* ================= Tagesrätsel, „Löse meine Stellung“, Saison-Kapitel ================= */
-const SO = { daily: null, inbox: null };
+const SO = { daily: null, inbox: null, tasks: null };
 async function soLoad() {
   if (!window.__SERVER || typeof api != 'function') return;
   await Promise.all([
@@ -9,6 +9,7 @@ async function soLoad() {
     api('/api/inbox')
       .then(j => (SO.inbox = j))
       .catch(() => {}),
+    dzLoad().catch(() => {}),
   ]);
   if (view === 'heute') tdListPaint();
 }
@@ -49,6 +50,7 @@ async function soDone(ok) {
   const p = TC.p;
   if (!p || p.sent || p.review) return;
   p.sent = 1;
+  if (p.task && ok) dzTat(t => t.id === p.task);
   if (p.daily) {
     const ms = TC.t0 ? Date.now() - TC.t0 : 0;
     try {

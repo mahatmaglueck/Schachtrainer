@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.17 – 2026-12-29
+
+- **Aufgaben für die Gruppe**: Wer eine Gruppe leitet, gibt im Dozenten-Bereich Aufgaben auf: Taktik, Eröffnung, Endspiel, Lernkarte oder eine eigene Stellung. Vier Fragen, ein Knopf: was, wie viele, für wen, bis wann. Zur eigenen Stellung schlägt die App die Lösung vor.
+- **Die Aufgabe steht ganz oben auf „Heute“**, mit dem Namen des Dozenten, dem Tag und deinem Stand. Es zählt alles, was du dazu löst, auch ohne Netz. Eine Benachrichtigung kommt höchstens einmal am Tag.
+- **„Was sieht mein Dozent?“** sagt dir an jeder Aufgabe, was er sieht: deinen Namen, die Aufgaben von ihm und wie weit du damit bist. Elo, Partien und alles andere bleiben bei dir. Verlässt du die Gruppe, sieht er nichts mehr.
+
 ## 1.95.16 – 2026-12-29
 
 - **Dein Profil ist aufgeräumt**: Direkt unter dem Banner steht immer deine Übungswoche, ein Tipp öffnet Kalender und Verlauf. Darunter kommen **Dein Können**, **Dein Weg** und **Partien**. Allein gelöste Aufgaben, gewonnene Elo, besiegte Gegner und gezeigte Themen sind jetzt Kacheln. Jede Angabe steht nur noch an einer Stelle, der eigene Spruch ist weg.

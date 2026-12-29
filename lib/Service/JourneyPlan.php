@@ -8,7 +8,7 @@ use DateTimeZone;
 
 /** Reine Terminberechnung. Zeitgrenzen sind lokale Kalendertage, auch beim Zeitwechsel. */
 final class JourneyPlan {
-	public const TYPES = ['rival', 'event', 'end', 'coach', 'review', 'pause', 'goal'];
+	public const TYPES = ['rival', 'event', 'end', 'coach', 'review', 'pause', 'goal', 'task'];
 	public const MENTORS = ['gustav','erna','theo','fridolin','irina'];
 	public const SKILLS = ['take','hold','mate'];
 	public const NAMES = ['gustav'=>'Gustav', 'lotte'=>'Lotte', 'ben'=>'Ben', 'mira'=>'Mira', 'kai'=>'Kai', 'vera'=>'Vera',
@@ -147,6 +147,7 @@ final class JourneyPlan {
 			// Nachgeladene Geschichten zählen ihre Abschnitte durch: <Kennung>1, <Kennung>2 …
 			return !empty($hero['done'][$first[$id] ?? $id . '1']) ? 0 : 5;
 		}
-		return ['rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
+		// Eine Aufgabe vom Dozenten hat einen Termin und geht vor.
+		return ['task'=>0, 'rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
 	}
 }

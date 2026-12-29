@@ -2272,7 +2272,7 @@ rt.bild1,Du rechnest meist einen Zug weit.,You usually calculate one move ahead.
 rt.bild,Du rechnest meist {n} Züge weit.,You usually calculate {n} moves ahead.,Sueles calcular {n} jugadas.,Tu calcules en général {n} coups à l’avance.,Você costuma calcular {n} lances à frente.,你通常能算{n}步。,"Обычная глубина расчёта, ходов: {n}.",Je rekent meestal {n} zetten vooruit.,Di solito calcoli {n} mosse.,"Zwykła głębokość liczenia, ruchy: {n}.",ふだんは{n}手先まで読んでいる。
 co.change,Trainer wechseln,Change coach,Cambiar entrenador,Changer d’entraîneur,Trocar de treinador,更换教练,Сменить тренера,Trainer wisselen,Cambia allenatore,Zmień trenera,コーチを変える
 dz.title,Dozenten-Bereich,Teaching area,Área docente,Espace enseignant,Área docente,教师专区,Раздел преподавателя,Docentengedeelte,Area docenti,Strefa prowadzących,講師エリア
-dz.count,Mitglieder: {n},Members: {n},Miembros: {n},Membres : {n},Membros: {n},成员：{n},Участников: {n},Leden: {n},Membri: {n},Członkowie: {n},メンバー: {n}
+dz.count,{n} Mitglieder,Members: {n},Miembros: {n},Membres : {n},Membros: {n},成员：{n},Участников: {n},Leden: {n},Membri: {n},Członkowie: {n},メンバー: {n}
 dz.load,Deine Gruppen werden geladen …,Loading your groups …,Cargando tus grupos …,Chargement de tes groupes …,Carregando os seus grupos …,正在加载你的群组……,Загружаем твои группы …,Je groepen worden geladen …,Caricamento dei tuoi gruppi …,Wczytuję twoje grupy …,グループを読み込み中…
 dz.fail,Deine Gruppen sind gerade nicht erreichbar.,Your groups cannot be reached right now.,Ahora mismo no se puede acceder a tus grupos.,Tes groupes ne sont pas accessibles pour le moment.,Os seus grupos não estão acessíveis agora.,暂时无法访问你的群组。,Твои группы сейчас недоступны.,Je groepen zijn nu niet bereikbaar.,I tuoi gruppi non sono raggiungibili in questo momento.,Twoje grupy są teraz niedostępne.,現在グループにアクセスできません。
 tl.send,Als Rätsel schicken,Send as a puzzle,Enviar como problema,Envoyer comme problème,Enviar como problema,作为谜题发送,Отправить как задачу,Als puzzel sturen,Invia come problema,Wyślij jako zagadkę,問題として送る
@@ -2309,6 +2309,54 @@ gk.since,seit {d},since {d},desde el {d},depuis le {d},desde {d},{d} 起,с {d},
 gk.rated,gewertet,rated,puntuadas,classées,pontuadas,计分,рейтинговые,met rating,valide,rankingowe,レート戦
 gk.shown,schon gezeigt,shown,demostrados,montrés,demonstrados,已展示,показаны,laten zien,dimostrati,pokazane,できた
 gk.rivals,Gegner,opponents,rivales,adversaires,adversários,对手,соперники,tegenstanders,avversari,przeciwnicy,相手
+dz.count1,1 Mitglied,1 member,1 miembro,1 membre,1 membro,1名成员,1 участник,1 lid,1 membro,1 członek,メンバー1人
+dz.new,Neue Aufgabe,New task,Nueva tarea,Nouvelle tâche,Nova tarefa,新任务,Новое задание,Nieuwe opdracht,Nuovo compito,Nowe zadanie,新しい課題
+dz.new.sub,für die Gruppe,for the group,para el grupo,pour le groupe,para o grupo,布置给群组,для группы,voor de groep,per il gruppo,dla grupy,グループへ
+dz.what,Was?,What?,¿Qué?,Quoi ?,O quê?,什么？,Что?,Wat?,Che cosa?,Co?,何を？
+dz.who,Für wen?,Who for?,¿Para quién?,Pour qui ?,Para quem?,给谁？,Для кого?,Voor wie?,Per chi?,Dla kogo?,誰に？
+dz.when,Bis wann?,By when?,¿Hasta cuándo?,Pour quand ?,Até quando?,截止到什么时候？,До какого дня?,Tot wanneer?,Entro quando?,Do kiedy?,いつまで？
+dz.topic,Thema,Topic,Tema,Thème,Tema,主题,Тема,Thema,Tema,Temat,テーマ
+dz.card,Lernkarte,Learning card,Tarjeta,Carte,Cartão,学习卡,Карточка,Leerkaart,Scheda,Fiszka,学習カード
+dz.pos,Stellung,Position,Posición,Position,Posição,局面,Позиция,Stelling,Posizione,Pozycja,局面
+dz.own,eigene,your own,propia,la tienne,sua,自己的,своя,eigen,tua,własna,自分で用意
+dz.choices,{n} zur Wahl,{n} to choose from,{n} opciones,{n} au choix,{n} opções,{n}项可选,На выбор: {n},{n} te kiezen,{n} a scelta,Do wyboru: {n},{n}種類
+dz.goal,{n} Aufgaben,{n} exercises,{n} ejercicios,{n} exercices,{n} exercícios,{n}道题,Задач: {n},{n} opgaven,{n} esercizi,Zadań: {n},{n}問
+dz.more,Mehr …,More …,Más …,Plus …,Mais …,更多……,Ещё …,Meer …,Altro …,Więcej …,もっと…
+dz.tomorrow,Morgen,Tomorrow,Mañana,Demain,Amanhã,明天,Завтра,Morgen,Domani,Jutro,明日
+dz.week,In 1 Woche,In 1 week,En 1 semana,Dans 1 semaine,Em 1 semana,1周后,Через неделю,Over 1 week,Tra 1 settimana,Za tydzień,1週間後
+dz.weeks,In 2 Wochen,In 2 weeks,En 2 semanas,Dans 2 semaines,Em 2 semanas,2周后,Через 2 недели,Over 2 weken,Tra 2 settimane,Za 2 tygodnie,2週間後
+dz.date,Datum,Date,Fecha,Date,Data,日期,Дата,Datum,Data,Data,日付
+dz.give,An {n} Personen geben,Give to {n} people,Dar a {n} personas,Donner à {n} personnes,Dar a {n} pessoas,布置给{n}人,Отправить (человек: {n}),Aan {n} personen geven,Assegna a {n} persone,Wyślij (osób: {n}),{n}人に出す
+dz.give1,An {n} geben,Give to {n},Dar a {n},Donner à {n},Dar a {n},布置给{n},Отправить: {n},Aan {n} geven,Assegna a {n},Wyślij: {n},{n}さんに出す
+dz.until,bis {d},by {d},hasta el {d},avant le {d},até {d},截止{d},до: {d},tot {d},entro {d},do: {d},{d}まで
+dz.due,Bis {d}.,By {d}.,Hasta el {d}.,Avant le {d}.,Até {d}.,截止{d}。,Срок: {d}.,Tot {d}.,Entro {d}.,Termin: {d}.,{d}まで。
+dz.take,Zurücknehmen,Withdraw,Retirar,Retirer,Retirar,撤回,Отозвать,Intrekken,Ritira,Wycofaj,取り消す
+dz.take.q,Aufgabe zurücknehmen?,Withdraw this task?,¿Retirar la tarea?,Retirer cette tâche ?,Retirar a tarefa?,撤回这项任务？,Отозвать задание?,Opdracht intrekken?,Ritirare il compito?,Wycofać zadanie?,この課題を取り消しますか？
+dz.take.x,Sie verschwindet dann bei allen von „Heute“.,It then disappears from everyone’s “Today”.,Desaparecerá de «Hoy» para todos.,Elle disparaîtra de « Aujourd’hui » chez tout le monde.,Ela desaparecerá de «Hoje» para todos.,它会从所有人的“今天”中消失。,Оно исчезнет у всех из раздела «Сегодня».,Hij verdwijnt dan bij iedereen van ‘Vandaag’.,Sparirà da «Oggi» per tutti.,Zniknie wtedy u wszystkich z „Dzisiaj”.,全員の「今日」から消えます。
+dz.fen,Stellung (FEN),Position (FEN),Posición (FEN),Position (FEN),Posição (FEN),局面（FEN）,Позиция (FEN),Stelling (FEN),Posizione (FEN),Pozycja (FEN),局面（FEN）
+dz.sol,Lösung,Solution,Solución,Solution,Solução,答案,Решение,Oplossing,Soluzione,Rozwiązanie,正解
+dz.sol.wait,Ein Vorschlag wird gesucht …,Looking for a suggestion …,Buscando una propuesta …,Recherche d’une proposition …,Procurando uma sugestão …,正在寻找建议……,Ищем вариант …,Er wordt een voorstel gezocht …,Cerco una proposta …,Szukamy propozycji …,候補を探しています…
+dz.sol.bad,Diese Züge gehen hier nicht.,These moves are not possible here.,Estas jugadas no son posibles aquí.,Ces coups ne sont pas possibles ici.,Estes lances não são possíveis aqui.,这里不能这样走。,Здесь так пойти нельзя.,Deze zetten kunnen hier niet.,Queste mosse qui non sono possibili.,Tych ruchów nie da się tu wykonać.,ここではその手は指せません。
+dz.fen.bad,Diese Stellung geht nicht.,This position does not work.,Esta posición no es válida.,Cette position n’est pas possible.,Esta posição não é válida.,这个局面不成立。,Такая позиция невозможна.,Deze stelling kan niet.,Questa posizione non è valida.,Taka pozycja jest niemożliwa.,この局面は使えません。
+dz.from,Von deinem Dozenten,From your teacher,De tu docente,De ton enseignant,Do seu docente,老师布置,От преподавателя,Van je docent,Dal tuo docente,Od osoby prowadzącej,講師から
+dz.by,Von {n},From {n},De {n},De {n},De {n},来自{n},От: {n},Van {n},Da {n},Od: {n},{n}さんから
+dz.start,Lösen,Solve,Resolver,Résoudre,Resolver,开始,Решать,Oplossen,Risolvi,Rozwiąż,解く
+dz.go,Weiter lösen,Keep solving,Seguir resolviendo,Continuer,Continuar,继续,Решать дальше,Verder oplossen,Continua,Rozwiązuj dalej,続きを解く
+dz.done,Geschafft! Das war die Aufgabe von {n}.,Done! That was the task from {n}.,¡Hecho! Era la tarea de {n}.,C’est fait ! C’était la tâche de {n}.,Feito! Era a tarefa de {n}.,完成！这就是{n}布置的任务。,Готово! Это было задание от {n}.,Gelukt! Dat was de opdracht van {n}.,Fatto! Era il compito di {n}.,Gotowe! To było zadanie od {n}.,できました！{n}さんの課題です。
+dz.sees,Was sieht {n}?,What does {n} see?,¿Qué ve {n}?,Que voit {n} ?,O que {n} vê?,{n}能看到什么？,Что видит {n}?,Wat ziet {n}?,Che cosa vede {n}?,Co widzi {n}?,{n}さんに見えるもの
+dz.sees.t,Was sieht mein Dozent?,What does my teacher see?,¿Qué ve mi docente?,Que voit mon enseignant ?,O que o meu docente vê?,我的老师能看到什么？,Что видит преподаватель?,Wat ziet mijn docent?,Che cosa vede il mio docente?,Co widzi osoba prowadząca?,講師に見えるもの
+dz.yes,Das sieht {n},{n} can see,{n} ve,{n} voit,{n} vê,{n}能看到,{n} видит,Dit ziet {n},{n} vede,{n} widzi,{n}さんに見えるもの
+dz.yes.name,Deinen Namen und dein Bild,Your name and your picture,Tu nombre y tu foto,Ton nom et ta photo,O seu nome e a sua foto,你的名字和头像,Твоё имя и фото,Je naam en je foto,Il tuo nome e la tua foto,Twoje imię i zdjęcie,あなたの名前と写真
+dz.yes.task,"Die Aufgaben, die du von {n} hast",The tasks {n} gave you,Las tareas que te dio {n},Les tâches que {n} t’a données,As tarefas que {n} deu a você,{n}布置给你的任务,"Твои задания от {n}",De opdrachten die je van {n} hebt,I compiti che hai da {n},"Zadania, które masz od: {n}",{n}さんからもらった課題
+dz.yes.state,"Ob sie offen, angefangen oder fertig sind","Whether they are open, started or done","Si están pendientes, empezadas o hechas","Si elles sont à faire, commencées ou terminées","Se estão por fazer, começadas ou feitas",任务未开始、进行中还是已完成,"Не начаты они, начаты или готовы","Of ze open, begonnen of klaar zijn","Se sono da fare, iniziati o finiti","Czy są otwarte, zaczęte czy gotowe",未着手か、途中か、完了か
+dz.no,Das sieht {n} nicht,{n} cannot see,{n} no ve,{n} ne voit pas,{n} não vê,{n}看不到,{n} не видит,Dit ziet {n} niet,{n} non vede,{n} nie widzi,{n}さんには見えないもの
+dz.no.elo,Deine Elo,Your Elo,Tu Elo,Ton Elo,O seu Elo,你的等级分,Твой рейтинг Эло,Je Elo,Il tuo Elo,Twoje Elo,あなたのElo
+dz.no.games,Deine Partien,Your games,Tus partidas,Tes parties,As suas partidas,你的对局,Твои партии,Je partijen,Le tue partite,Twoje partie,あなたの対局
+dz.no.human,Deine Prozentzahl,Your percentage,Tu porcentaje,Ton pourcentage,A sua percentagem,你的百分比,Твой процент,Je percentage,La tua percentuale,Twój procent,あなたのパーセント
+dz.no.rest,Was du sonst übst,What else you practise,Lo demás que practicas,Ce que tu travailles d’autre,O que mais você pratica,你的其他练习,Что ещё ты тренируешь,Wat je verder oefent,Che cos’altro alleni,Co jeszcze ćwiczysz,そのほかの練習
+dz.leave,"Verlässt du die Gruppe, sieht {n} nichts mehr von dir.","If you leave the group, {n} no longer sees anything of yours.","Si dejas el grupo, {n} ya no verá nada tuyo.","Si tu quittes le groupe, {n} ne voit plus rien de toi.","Se você sair do grupo, {n} não verá mais nada seu.",如果你离开群组，{n}就再也看不到你的任何信息。,"Если покинуть группу, {n} больше ничего о тебе не увидит.","Verlaat je de groep, dan ziet {n} niets meer van jou.","Se lasci il gruppo, {n} non vede più nulla di te.",Po opuszczeniu grupy {n} nie widzi już niczego o tobie.,グループを抜けると、{n}さんには何も見えなくなります。
+bell.task,Aufgaben vom Dozenten,Tasks from your teacher,Tareas de tu docente,Tâches de ton enseignant,Tarefas do seu docente,老师布置的任务,Задания от преподавателя,Opdrachten van je docent,Compiti del tuo docente,Zadania od osoby prowadzącej,講師からの課題
+bell.msg.task,{n} hat dir eine Aufgabe gegeben.,{n} gave you a task.,{n} te ha dado una tarea.,{n} t’a donné une tâche.,{n} deu uma tarefa a você.,{n}给你布置了一项任务。,Новое задание от {n}.,{n} heeft je een opdracht gegeven.,{n} ti ha dato un compito.,Nowe zadanie od: {n}.,{n}さんから課題が届きました。
 zt.zug,1 Zug,1 move,1 jugada,1 coup,1 lance,1步,Ходов: 1,1 zet,1 mossa,Ruchy: 1,1手
 zt.zuege,{n} Züge,{n} moves,{n} jugadas,{n} coups,{n} lances,{n}步,Ходов: {n},{n} zetten,{n} mosse,Ruchy: {n},{n}手
 zt.hoch,Drei Stellungen allein gelöst. Ab jetzt brauchst du bis zum Gewinn einen Zug mehr.,Three positions solved on your own. From now on it takes one more move to win something.,Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.,"Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.",Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.,你独立解出了三个局面。从现在起，要多走一步才能得利。,Три позиции решены без помощи. Теперь до выигрыша нужен ещё один ход.,Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.,Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.,Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.,3つの局面を自力で解いた。これからは、得をするまでにもう1手必要になる。
