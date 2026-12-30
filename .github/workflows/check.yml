@@ -149,14 +149,14 @@ jobs:
           node tests/learning-dom.cjs
 
   design:
-    name: App im Browser, Teil ${{ matrix.teil }} von 4
+    name: App im Browser, Teil ${{ matrix.teil }} von 5
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
       # Alle Gruppen laufen zu Ende, damit ein Fehler nicht die übrigen Ergebnisse verdeckt.
       fail-fast: false
       matrix:
-        teil: [1, 2, 3, 4]
+        teil: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -170,8 +170,8 @@ jobs:
           chrome="$(command -v google-chrome)"
           "$chrome" --version
           echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
-      - name: Browsertests und Ansichten, Gruppe ${{ matrix.teil }} von 4
-        run: node tests/design-browser.cjs --teil ${{ matrix.teil }}/4
+      - name: Browsertests und Ansichten, Gruppe ${{ matrix.teil }} von 5
+        run: node tests/design-browser.cjs --teil ${{ matrix.teil }}/5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
