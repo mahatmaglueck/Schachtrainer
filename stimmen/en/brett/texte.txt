@@ -3337,6 +3337,36 @@ gustav: [warmly] You did hear it. It just sounded better than it was.
 [gustav-k393c27c6]
 gustav: [warmly] Without a goal you grope in the dark. I know that well.
 
+[gustav-k6633cb02]
+gustav: [warmly] Strong! Did you see the mate to the end?
+
+[gustav-k34674e62]
+gustav: [warmly] Brave! Did you see how it goes on?
+
+[gustav-k7c0811ca]
+gustav: [warmly] Strong! Did you plan the fork?
+
+[gustav-k2b3a6a89]
+gustav: [warmly] Strong! Did you plan the skewer?
+
+[gustav-k3aae79e1]
+gustav: [warmly] Strong! Did you plan the pin?
+
+[gustav-ke31c9ff4]
+gustav: [warmly] Well defended! Did you see the threat?
+
+[gustav-k246d5162]
+gustav: [warmly] Strong! Did you have a plan here?
+
+[gustav-k352df87d]
+gustav: [warmly] Then you heard it in advance. That is how beautiful games are born.
+
+[gustav-k1dab9f13]
+gustav: [warmly] You heard the first notes. Let’s hear how the melody goes on.
+
+[gustav-k6e87ef78]
+gustav: [warmly] Your ear was faster than your head. Let’s hear why it is right.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: King,
@@ -3925,6 +3955,36 @@ erna: [warmly] You did see it, dear. Only the price was too high.
 
 [erna-k3d005f85]
 erna: [warmly] I know that feeling, dear. A little plan helps then.
+
+[erna-kb476f488]
+erna: [warmly] Strong! Did you see the mate to the end?
+
+[erna-k2c17baec]
+erna: [warmly] Brave! Did you see how it goes on?
+
+[erna-kdf816fb0]
+erna: [warmly] Strong! Did you plan the fork?
+
+[erna-kdd51b7c7]
+erna: [warmly] Strong! Did you plan the skewer?
+
+[erna-k1da3e577]
+erna: [warmly] Strong! Did you plan the pin?
+
+[erna-k9b4f0ba6]
+erna: [warmly] Well defended! Did you see the threat?
+
+[erna-k6681911c]
+erna: [warmly] Strong! Did you have a plan here?
+
+[erna-k31413886]
+erna: [warmly] You saw that beautifully, dear. I am happy with you.
+
+[erna-k6646631a]
+erna: [warmly] The start was right, dear. We will look at the rest together.
+
+[erna-kc8e5ec1a]
+erna: [warmly] You can trust your feeling, dear. I will show you why.
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] You did calculate. Let’s see what the position is worth in the 
 [theo-kbbb32def]
 theo: [calmly] Then perhaps a goal was missing. Let’s look for one.
 
+[theo-k84e2110a]
+theo: [calmly] Strong! Did you see the mate to the end?
+
+[theo-k9f12347a]
+theo: [calmly] Brave! Did you see how it goes on?
+
+[theo-k2b929912]
+theo: [calmly] Strong! Did you plan the fork?
+
+[theo-k9113eaa1]
+theo: [calmly] Strong! Did you plan the skewer?
+
+[theo-kbe56ddb9]
+theo: [calmly] Strong! Did you plan the pin?
+
+[theo-k175b585c]
+theo: [calmly] Well defended! Did you see the threat?
+
+[theo-k5b1a18ca]
+theo: [calmly] Strong! Did you have a plan here?
+
+[theo-k4ccbad13]
+theo: [calmly] That is exactly how strong moves are found. No accident at all.
+
+[theo-k8a3a7cfd]
+theo: [calmly] The start is often the hardest part. Let’s see how it goes on.
+
+[theo-k56881959]
+theo: [calmly] Good instinct! Let’s see why the move was so strong.
+
 [theo-ke229dd91]
 zeigt: König
 theo: King,
@@ -5104,6 +5194,36 @@ fridolin: [dryly] You did see it. Only the verdict was too kind.
 [fridolin-k8c5b7fe3]
 fridolin: [dryly] A move without a goal. We shall remedy that now.
 
+[fridolin-k61be8fe1]
+fridolin: [dryly] Strong! Did you see the mate to the end?
+
+[fridolin-k4a3e2e15]
+fridolin: [dryly] Brave! Did you see how it goes on?
+
+[fridolin-k50a7e861]
+fridolin: [dryly] Strong! Did you plan the fork?
+
+[fridolin-kda05da4e]
+fridolin: [dryly] Strong! Did you plan the skewer?
+
+[fridolin-kcae80a58]
+fridolin: [dryly] Strong! Did you plan the pin?
+
+[fridolin-ka993bd1f]
+fridolin: [dryly] Well defended! Did you see the threat?
+
+[fridolin-kf850c3cf]
+fridolin: [dryly] Strong! Did you have a plan here?
+
+[fridolin-kaf95c1db]
+fridolin: [dryly] Foreseen and rightly decided. I acknowledge that.
+
+[fridolin-k8854391d]
+fridolin: [dryly] A correct start. I shall gladly show the rest.
+
+[fridolin-k4b8b24e8]
+fridolin: [dryly] A good feeling. The reason is still worth knowing.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: King,
@@ -5692,6 +5812,36 @@ irina: [coolly] Seen, but misjudged. Compare the end.
 
 [irina-ka5e327e4]
 irina: [coolly] No plan. So we look for one.
+
+[irina-kedbaa1e9]
+irina: [coolly] Strong! Did you see the mate to the end?
+
+[irina-k5ff3148d]
+irina: [coolly] Brave! Did you see how it goes on?
+
+[irina-k38c23049]
+irina: [coolly] Strong! Did you plan the fork?
+
+[irina-k37fd25a6]
+irina: [coolly] Strong! Did you plan the skewer?
+
+[irina-k251c0990]
+irina: [coolly] Strong! Did you plan the pin?
+
+[irina-k8a6782e7]
+irina: [coolly] Well defended! Did you see the threat?
+
+[irina-k24c72737]
+irina: [coolly] Strong! Did you have a plan here?
+
+[irina-kcd51ecb1]
+irina: [coolly] Seen and played. Just like that.
+
+[irina-kd7b56348]
+irina: [coolly] The start is right. Now the rest.
+
+[irina-k744b206c]
+irina: [coolly] Good feeling. Now the reason.
 
 [irina-k7d03effc]
 zeigt: König

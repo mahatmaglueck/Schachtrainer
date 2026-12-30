@@ -610,6 +610,8 @@ function zWegBau(k, alt) {
     fen = GV.fens[k],
     me = fen.split(' ')[1];
   try {
+    // Ein starker Zug ist kein Fehler: Es gibt nichts Besseres und keine Strafe.
+    if (szStark(k)) return wegBauen(fen, lbFolge(k), null, alt);
     return wegBauen(
       fen,
       a.pv?.[0] === a.best ? a.pv : [a.best],
@@ -799,7 +801,7 @@ function zEndCard() {
     .map(t => `<p class="zk">${lehrSie(esc(t), coach().id)}</p>`)
     .join('');
   // Unter der Sprechblase, damit dort Platz für den Merksatz bleibt.
-  $('zsrc').textContent = uwSumme();
+  $('zsrc').innerHTML = lbEnde();
   $('zgo').textContent = zZiel().t;
   $('zgo').disabled = false;
   $('zgo').classList.add('pri');

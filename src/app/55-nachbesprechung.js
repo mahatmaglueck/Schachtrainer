@@ -114,7 +114,7 @@ function rnCard() {
           '">' +
           esc(label) +
           zgHtml(q(j)) +
-          (q(j) ? uwHtml(uwZug(j - 1)) : '') +
+          (q(j) ? uwHtml(mkZug(j - 1)) : '') +
           (notes[j] ? icon('message') + '<span class="vh">' + esc(T('rn.note', { m: label })) + '</span>' : '') +
           '</button>',
       )

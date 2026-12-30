@@ -71,12 +71,11 @@ function momente() {
     }),
     L = moWahl(ruhig.length ? ruhig : fehler, n),
     // Ist noch Platz, kommt ein starker Zug dazu, sonst die Stelle, an der die Eröffnung verlassen wurde.
-    mehr = [keys.filter(szStark).sort((x, y) => moGewinn(y) - moGewinn(x))[0], keys.find(isBook)];
+    mehr = [keys.find(k => szStark(k) && k === SZ.erst), keys.find(isBook)];
   for (const k of mehr) if (k !== undefined && L.length < MO_MAX) L.push(k);
   moAlt = { stand, L: L.sort((x, y) => x - y) };
   return moAlt.L;
 }
-const moGewinn = k => (GV.an[k - 1] ? pov(GV.an[k], GV.my) - pov(GV.an[k - 1], GV.my) : 0);
 // Wo die Besprechung beginnt: beim ersten Moment, der noch nicht allein gelöst ist.
 function moStart() {
   loadPRes();
@@ -88,7 +87,7 @@ function moStart() {
 function moErklaert() {
   const k = Z.k;
   if (Z.mode !== 'analysis' || Z.st !== 'view' || Z.erklaert === k || !momente().includes(k)) return false;
-  if (!isErr(k) || isBook(k)) return false;
+  if ((!isErr(k) || isBook(k)) && !lbZeigt(k)) return false;
   zWegAuf(k);
   return Z.weg?.von === k;
 }

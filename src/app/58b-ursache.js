@@ -6,7 +6,7 @@
    nach dem letzten groben Fehler, by Figur, die ihn bestraft, f von weit her, b rückwärts}. Nur der Spieler selbst sieht das. */
 const UW = ['rush', 'miss', 'calc', 'plan', 'wert', 'nach', 'zeit'],
   UW_WERT = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-const uwName = e => T('uw.' + (e.s || e.c)) + (e.s || e.c === 'offen' ? '' : '?');
+const uwName = e => (e.lob ? T('lb.' + e.lob) : T('uw.' + (e.s || e.c)) + (e.s || e.c === 'offen' ? '' : '?'));
 
 /* v: {fens, uci, an, my, clocks, tc}, i: Halbzug, vor: Züge seit dem letzten groben Fehler */
 function uwUmstand(v, i, vor) {
@@ -116,19 +116,21 @@ function uwPartie() {
 }
 const uwZug = i => uwPartie().find(e => e.p === i);
 /* Eine gespeicherte Auswertung ohne Brett: für ältere Partien und für alles, was nebenher geprüft wurde. */
+// Einstufung eines eigenen Zuges in einer gespeicherten Auswertung
+const uwStufe = (an, my) => i => {
+  const a = an[i],
+    b = an[i + 1];
+  if (a.src === 'keine' || b.src === 'keine') return '';
+  if (isMateFor(a, my) && !isMateFor(b, my) && b.mate !== 0) return 'mmate';
+  const d = pov(a, my) - pov(b, my);
+  return d >= 0.3 ? 'blun' : d >= 0.2 ? 'mist' : '';
+};
 function uwAus(pgn, an, my, wahl) {
   const p = parseGamePgn(pgn);
   if (typeof p === 'string' || an?.length !== p.fens.length) return null;
   return uwListe(
     { fens: p.fens, uci: p.uci, an, my, clocks: lpReadClocks(pgn), tc: p.headers.TimeControl },
-    i => {
-      const a = an[i],
-        b = an[i + 1];
-      if (a.src === 'keine' || b.src === 'keine') return '';
-      if (isMateFor(a, my) && !isMateFor(b, my) && b.mate !== 0) return 'mmate';
-      const d = pov(a, my) - pov(b, my);
-      return d >= 0.3 ? 'blun' : d >= 0.2 ? 'mist' : '';
-    },
+    uwStufe(an, my),
     wahl,
   );
 }
@@ -171,6 +173,7 @@ function uwBrett(e, fen, feld, dreh) {
 // Neben der Einstufung über dem Text. Ein Tipp öffnet die Auswahl darunter, das Brett bleibt stehen.
 const UWB = { auf: null };
 function uwKopf(k) {
+  lbKopf(k);
   const alt = $('uwKopf'),
     e = k == null || Z.st !== 'view' ? null : uwZug(k);
   if (!e) {
@@ -253,12 +256,15 @@ const uwPartien = () =>
     .sort((a, b) => b.played_at - a.played_at)
     .map(g => g.summary.why.e);
 function uwProfil() {
-  const m = uwMuster(uwPartien());
-  if (!m) return '';
+  const m = uwMuster(uwPartien()),
+    fort = lbProfil();
+  // Ein Fortschritt mit Gegenstück sagt mehr als „passiert dir nicht mehr“.
+  if (!m || (fort && m.art === 'weg')) return fort;
   if (m.art === 'weg') return `<p class="tvPartNote" id="uwThema">${esc(T('uw.weg', { w: T('uw.' + m.c) }))}</p>`;
   return (
     `<p class="tvPartNote" id="uwThema"><b>${esc(T('uw.' + m.c))}</b> · ${esc(T('uw.thema', { n: m.n, m: UW_FENSTER }))}` +
     (m.fig ? ' ' + esc(T('uw.fig.' + m.fig)) : '') +
-    '</p>'
+    '</p>' +
+    fort
   );
 }

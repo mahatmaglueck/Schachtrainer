@@ -40,23 +40,28 @@ function szZeichen(fen, u, vor, zw, pv) {
   if (a - b < SZ_MEHR || b >= SZ_KLAR || a <= -SZ_KLAR) return '';
   return a - b >= SZ_NUR && a >= -100 && b < 200 && szTarnt(fen, u, pv) ? 'brill' : 'great';
 }
-// Alle starken Züge der Partie: Halbzug → Art. Einmal gerechnet, bis die Partie neu eingestuft wird.
-const SZ = { cls: null, my: '', L: {} };
+/* Die starken Züge einer Partie, die besten zuerst: [{k Halbzug, art}]. v: {fens, uci, an, my}, bester(i): War der Zug der beste?
+   buch: so viele Halbzüge sind bekannte Eröffnung */
+function szListe(v, bester, buch = 0) {
+  const neu = !!v.an[0]?.zw,
+    L = [];
+  for (let k = Math.max(SZ_AB, buch); k < v.uci.length; k++) {
+    if (v.fens[k].split(' ')[1] !== v.my || !v.an[k] || !v.an[k - 1] || !bester(k)) continue;
+    const chance = pov(v.an[k], v.my) - pov(v.an[k - 1], v.my),
+      [fen, u, vor] = [v.fens[k], v.uci[k], v.uci[k - 1]];
+    let art = '';
+    if (neu) art = szZeichen(fen, u, vor, v.an[k].zw, v.an[k].pv);
+    else if (chance >= 0.2 && !szKlar(fen, u, vor)) art = 'great';
+    if (art) L.push({ k, art, n: neu ? v.an[k].zw[0] - v.an[k].zw[1] : chance * 1000 });
+  }
+  return L.sort((x, y) => (y.art === 'brill') - (x.art === 'brill') || y.n - x.n).slice(0, SZ_MAX);
+}
+// Die Partie auf dem Analysebrett: Halbzug → Art. Einmal gerechnet, bis sie neu eingestuft wird. erst: der stärkste Zug
+const SZ = { cls: null, my: '', L: {}, erst: null };
 function szAlle() {
   if (SZ.cls === GV.cls && SZ.my === GV.my) return SZ.L;
-  const neu = !!GV.an[0]?.zw,
-    L = [];
-  GV.cls.forEach((c, k) => {
-    if (c?.k !== 'best' || !k || !myMove(k) || k < Math.max(SZ_AB, GV.op?.len || 0)) return;
-    const me = GV.fens[k].split(' ')[1],
-      chance = pov(GV.an[k], me) - pov(GV.an[k - 1], me);
-    let art = '';
-    if (neu) art = szZeichen(GV.fens[k], GV.uci[k], GV.uci[k - 1], GV.an[k].zw, GV.an[k].pv);
-    else if (chance >= 0.2 && !szKlar(GV.fens[k], GV.uci[k], GV.uci[k - 1])) art = 'great';
-    if (art) L.push({ k, art, n: neu ? GV.an[k].zw[0] - GV.an[k].zw[1] : chance * 1000 });
-  });
-  L.sort((x, y) => (y.art === 'brill') - (x.art === 'brill') || y.n - x.n);
-  Object.assign(SZ, { cls: GV.cls, my: GV.my, L: Object.fromEntries(L.slice(0, SZ_MAX).map(x => [x.k, x.art])) });
+  const L = szListe(GV, i => GV.cls[i]?.k === 'best', GV.op?.len);
+  Object.assign(SZ, { cls: GV.cls, my: GV.my, L: Object.fromEntries(L.map(x => [x.k, x.art])), erst: L[0]?.k ?? null });
   return SZ.L;
 }
 const szArt = k => szAlle()[k] || '';

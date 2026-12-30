@@ -3337,6 +3337,36 @@ gustav: [warmly] Tu l’avais entendu. Mais ça sonnait mieux que ce n’était.
 [gustav-k14652f59]
 gustav: [warmly] Sans but, on avance à tâtons. Je connais bien cela.
 
+[gustav-k7cad7be0]
+gustav: [warmly] Bien joué ! As-tu vu le mat jusqu’au bout ?
+
+[gustav-kc1ba27ca]
+gustav: [warmly] Courageux ! As-tu vu la suite ?
+
+[gustav-k56b89278]
+gustav: [warmly] Bien joué ! Avais-tu prévu la fourchette ?
+
+[gustav-kad4f9885]
+gustav: [warmly] Bien joué ! Avais-tu prévu l’enfilade ?
+
+[gustav-k579aa8f7]
+gustav: [warmly] Bien joué ! Avais-tu prévu le clouage ?
+
+[gustav-k79b2fb9c]
+gustav: [warmly] Bien défendu ! As-tu vu la menace ?
+
+[gustav-kd380e56e]
+gustav: [warmly] Bien joué ! Avais-tu un plan ici ?
+
+[gustav-k516c9514]
+gustav: [warmly] Alors tu l’as entendu à l’avance. C’est ainsi que naissent les belles parties.
+
+[gustav-k679280fc]
+gustav: [warmly] Tu as entendu les premières notes. Écoutons la suite de la mélodie.
+
+[gustav-k12759ed0]
+gustav: [warmly] Ton oreille a été plus rapide que ta tête. Écoutons pourquoi c’est juste.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Roi,
@@ -3925,6 +3955,36 @@ erna: [warmly] Tu l’avais vu, mon petit cœur. C’est juste que le prix étai
 
 [erna-kbf798ea2]
 erna: [warmly] Je connais ça, mon petit cœur. Un petit plan aide alors.
+
+[erna-ka13e97d2]
+erna: [warmly] Bien joué ! As-tu vu le mat jusqu’au bout ?
+
+[erna-k4e2cf5b4]
+erna: [warmly] Courageux ! As-tu vu la suite ?
+
+[erna-k855972f2]
+erna: [warmly] Bien joué ! Avais-tu prévu la fourchette ?
+
+[erna-k448b9c9f]
+erna: [warmly] Bien joué ! Avais-tu prévu l’enfilade ?
+
+[erna-k41754e71]
+erna: [warmly] Bien joué ! Avais-tu prévu le clouage ?
+
+[erna-k6565d15a]
+erna: [warmly] Bien défendu ! As-tu vu la menace ?
+
+[erna-keebd691c]
+erna: [warmly] Bien joué ! Avais-tu un plan ici ?
+
+[erna-k03b619a4]
+erna: [warmly] Tu as très bien vu, mon petit cœur. Je m’en réjouis avec toi.
+
+[erna-kb5fc449f]
+erna: [warmly] Le début était déjà juste, mon petit cœur. Regardons le reste ensemble.
+
+[erna-k91b97f59]
+erna: [warmly] Tu peux te fier à ton intuition, mon petit cœur. Je te montre pourquoi.
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] Tu as calculé. Voyons ce que vaut la position à la fin.
 [theo-k8819539c]
 theo: [calmly] Alors il manquait peut-être un but. Cherchons-en un.
 
+[theo-kae005198]
+theo: [calmly] Bien joué ! As-tu vu le mat jusqu’au bout ?
+
+[theo-ka67ebcf2]
+theo: [calmly] Courageux ! As-tu vu la suite ?
+
+[theo-k04e4e210]
+theo: [calmly] Bien joué ! Avais-tu prévu la fourchette ?
+
+[theo-k7df51e4d]
+theo: [calmly] Bien joué ! Avais-tu prévu l’enfilade ?
+
+[theo-k5c19c83f]
+theo: [calmly] Bien joué ! Avais-tu prévu le clouage ?
+
+[theo-kb5cf2e04]
+theo: [calmly] Bien défendu ! As-tu vu la menace ?
+
+[theo-k11bf1e66]
+theo: [calmly] Bien joué ! Avais-tu un plan ici ?
+
+[theo-k99949818]
+theo: [calmly] C’est comme ça qu’on trouve les bons coups. Aucun hasard là-dedans.
+
+[theo-kf999231a]
+theo: [calmly] Le début est souvent le plus dur. Voyons la suite.
+
+[theo-k4b37d8dd]
+theo: [calmly] Bonne intuition ! Voyons pourquoi ce coup était si fort.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Roi,
@@ -5104,6 +5194,36 @@ fridolin: [dryly] Le coup était bien vu. Seul le jugement était trop aimable.
 [fridolin-kc63d7769]
 fridolin: [dryly] Un coup sans but. Nous allons y remédier.
 
+[fridolin-k72132573]
+fridolin: [dryly] Bien joué ! As-tu vu le mat jusqu’au bout ?
+
+[fridolin-k1317a813]
+fridolin: [dryly] Courageux ! As-tu vu la suite ?
+
+[fridolin-k6216308b]
+fridolin: [dryly] Bien joué ! Avais-tu prévu la fourchette ?
+
+[fridolin-k216fc024]
+fridolin: [dryly] Bien joué ! Avais-tu prévu l’enfilade ?
+
+[fridolin-kfe37da9a]
+fridolin: [dryly] Bien joué ! Avais-tu prévu le clouage ?
+
+[fridolin-ke8982fa7]
+fridolin: [dryly] Bien défendu ! As-tu vu la menace ?
+
+[fridolin-k23e04b33]
+fridolin: [dryly] Bien joué ! Avais-tu un plan ici ?
+
+[fridolin-k56b33118]
+fridolin: [dryly] Prévu et bien décidé. Je le reconnais.
+
+[fridolin-k0719241b]
+fridolin: [dryly] Un début correct. Je montrerai volontiers le reste.
+
+[fridolin-keb606509]
+fridolin: [dryly] Une bonne intuition. Il convient tout de même d’en connaître la raison.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Roi,
@@ -5692,6 +5812,36 @@ irina: [coolly] Vu, mais mal évalué. Compare la fin.
 
 [irina-k3ba67bfd]
 irina: [coolly] Pas de plan. Alors cherchons-en un.
+
+[irina-k6bd2f78b]
+irina: [coolly] Bien joué ! As-tu vu le mat jusqu’au bout ?
+
+[irina-k51bed7bb]
+irina: [coolly] Courageux ! As-tu vu la suite ?
+
+[irina-k51a50a43]
+irina: [coolly] Bien joué ! Avais-tu prévu la fourchette ?
+
+[irina-k7535bf2c]
+irina: [coolly] Bien joué ! Avais-tu prévu l’enfilade ?
+
+[irina-k7ab69082]
+irina: [coolly] Bien joué ! Avais-tu prévu le clouage ?
+
+[irina-kd3ec8baf]
+irina: [coolly] Bien défendu ! As-tu vu la menace ?
+
+[irina-k0ed7750b]
+irina: [coolly] Bien joué ! Avais-tu un plan ici ?
+
+[irina-kc73d41c5]
+irina: [coolly] Vu et joué. Exactement ça.
+
+[irina-k97dd3802]
+irina: [coolly] Le début est bon. Maintenant, le reste.
+
+[irina-k9f7b4659]
+irina: [coolly] Bonne intuition. Maintenant, la raison.
 
 [irina-k7d03effc]
 zeigt: König

@@ -413,7 +413,7 @@ function zNavLbl() {
     if (i && GV.cls.length) {
       q = zgArt(i - 1);
       // Solange der Trainer fragt, steht seine Vermutung nirgends.
-      u = rfDran(Z.k) ? '' : uwHtml(uwZug(i - 1));
+      u = rfStumm(Z.k) ? '' : uwHtml(mkZug(i - 1));
     }
   }
   $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}${u}</span>`;
@@ -647,7 +647,7 @@ function renderZen() {
   $('zpb').replaceChildren();
   if (GV.talks?.length) pbZug();
   uwKopf(
-    Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() && !rfDran(Z.k) ? Z.k : null,
+    Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() && !rfStumm(Z.k) ? Z.k : null,
   );
   if (ZV && Z.open && Z.mode != 'puzzle') {
     renderVar();
@@ -685,7 +685,7 @@ function renderZen() {
   if (badgeSq && bk && BADGE[bk] && bk != 'good')
     bdg[badgeSq] =
       `<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>` +
-      (bk === 'mist' || fragt ? '' : uwBrett(uwZug(Z.k), fen, badgeSq, Z.flip));
+      (bk === 'mist' || rfStumm(Z.k) ? '' : uwBrett(mkZug(Z.k), fen, badgeSq, Z.flip));
   const lesson = !zOverview() && isErr(Z.k) && !isBook(Z.k) ? reviewLesson(Z.k) : null;
   const mk = (!fragt && lesson?.marks) || {};
   renderAnalysisBoard({ fen, flip: Z.flip, last, sel: Z.sel, marks: mk, badges: bdg, onTap: zTap });
@@ -739,7 +739,7 @@ function renderZen() {
   // Karte
   $('zen').classList.toggle('reviewSummary', zOverview());
   if (!zOverview()) {
-    if (lesson) Z.ast = Z.k;
+    if (lesson || szStark(Z.k)) Z.ast = Z.k;
     if (fragt) rfZeig(Z.k);
     else {
       zCard(lesson);
@@ -846,9 +846,10 @@ function zCard(lesson) {
   const c = lesson ? null : GV.cm[k],
     cc = lesson || (c && c.src == 'claude' ? { ...c, label: isBook(k) ? 'Theorie' : '' } : autoComment(k));
   if (cc.besser && isErr(k) && Z.open) pRemember(k, 'help');
-  if (lesson && rfSatz(k)) cc.kurz = rfSatz(k);
-  // Bei einem Fehler führt „Warum?“ Zug für Zug durch die bessere Folge.
-  renderComment(tx, lesson && cc.besser ? { ...cc, liste: true, warum: '', weg: () => zWegAuf(k) } : cc);
+  if (rfSatz(k)) cc.kurz = rfSatz(k);
+  // „Warum?“ führt Zug für Zug durch die Folge: nach einem Fehler durch die bessere, nach einem starken Zug durch die eigene.
+  const weg = lesson ? cc.besser : szStark(k) && lbFolge(k).length > 0;
+  renderComment(tx, weg ? { ...cc, liste: true, warum: '', weg: () => zWegAuf(k) } : cc);
   lpReport(tx, fen, GV.uci[k], k);
   lpShowNotes(tx, GV.trainerNotes?.[k]);
   if (c && c.src == 'claude') {

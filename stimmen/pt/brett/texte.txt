@@ -3337,6 +3337,36 @@ gustav: [warmly] Ouvir, você ouviu. Só soava melhor do que era.
 [gustav-k19c55ed4]
 gustav: [warmly] Sem objetivo, a gente tateia no escuro. Conheço bem isso.
 
+[gustav-k12c8bc48]
+gustav: [warmly] Forte! Você viu o mate até o fim?
+
+[gustav-kab94698b]
+gustav: [warmly] Corajoso! Você viu como continua?
+
+[gustav-k80e6c5e4]
+gustav: [warmly] Forte! Você planejou o garfo?
+
+[gustav-k0168f1f9]
+gustav: [warmly] Forte! Você planejou o espeto?
+
+[gustav-kfe60b73f]
+gustav: [warmly] Forte! Você planejou a cravada?
+
+[gustav-k3e7887f6]
+gustav: [warmly] Boa defesa! Você viu a ameaça?
+
+[gustav-kbfe4c450]
+gustav: [warmly] Forte! Você tinha um plano aqui?
+
+[gustav-kee710ade]
+gustav: [warmly] Então você ouviu antes. Assim nascem as belas partidas.
+
+[gustav-k2927fefd]
+gustav: [warmly] Você ouviu as primeiras notas. Vamos ouvir como a melodia continua.
+
+[gustav-k142fdd5a]
+gustav: [warmly] Seu ouvido foi mais rápido que sua cabeça. Vamos ouvir por que está certo.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Rei,
@@ -3925,6 +3955,36 @@ erna: [warmly] Ver, você viu, meu bem. Só o preço foi alto demais.
 
 [erna-kdad8726c]
 erna: [warmly] Conheço isso, meu bem. Um pequeno plano ajuda.
+
+[erna-kbd2bb2ca]
+erna: [warmly] Forte! Você viu o mate até o fim?
+
+[erna-k1cf67c6d]
+erna: [warmly] Corajoso! Você viu como continua?
+
+[erna-k8054dbd6]
+erna: [warmly] Forte! Você planejou o garfo?
+
+[erna-k74277597]
+erna: [warmly] Forte! Você planejou o espeto?
+
+[erna-k0718bb19]
+erna: [warmly] Forte! Você planejou a cravada?
+
+[erna-kf73922b8]
+erna: [warmly] Boa defesa! Você viu a ameaça?
+
+[erna-k53cc63f2]
+erna: [warmly] Forte! Você tinha um plano aqui?
+
+[erna-ke5323096]
+erna: [warmly] Você viu isso muito bem, meu bem. Fico feliz com você.
+
+[erna-k944cdc1c]
+erna: [warmly] O começo já estava certo, meu bem. O resto vemos juntos.
+
+[erna-k786f526e]
+erna: [warmly] Pode confiar na sua intuição, meu bem. Eu mostro por quê.
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] Calcular, você calculou. Vamos ver quanto vale a posição no fi
 [theo-k4ee2bc22]
 theo: [calmly] Então talvez faltasse um objetivo. Vamos procurar um.
 
+[theo-k21ccc400]
+theo: [calmly] Forte! Você viu o mate até o fim?
+
+[theo-kd632b5b3]
+theo: [calmly] Corajoso! Você viu como continua?
+
+[theo-k2f06eb1c]
+theo: [calmly] Forte! Você planejou o garfo?
+
+[theo-k58caf801]
+theo: [calmly] Forte! Você planejou o espeto?
+
+[theo-k5304c157]
+theo: [calmly] Forte! Você planejou a cravada?
+
+[theo-kcb7d7bee]
+theo: [calmly] Boa defesa! Você viu a ameaça?
+
+[theo-k757e3c18]
+theo: [calmly] Forte! Você tinha um plano aqui?
+
+[theo-kb7dd2dbf]
+theo: [calmly] É assim que se encontram lances fortes. Não foi acaso.
+
+[theo-k5d279105]
+theo: [calmly] O começo costuma ser o mais difícil. Vamos ver como continua.
+
+[theo-kd9d6dd3a]
+theo: [calmly] Bom instinto! Vamos ver por que o lance foi tão forte.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Rei,
@@ -5104,6 +5194,36 @@ fridolin: [dryly] A visão estava certa. Só o julgamento foi gentil demais.
 [fridolin-k36a73e2f]
 fridolin: [dryly] Um lance sem objetivo. Vamos corrigir isso agora.
 
+[fridolin-k250c56bd]
+fridolin: [dryly] Forte! Você viu o mate até o fim?
+
+[fridolin-k20abf2b4]
+fridolin: [dryly] Corajoso! Você viu como continua?
+
+[fridolin-k8ec370e7]
+fridolin: [dryly] Forte! Você planejou o garfo?
+
+[fridolin-k5d4a8470]
+fridolin: [dryly] Forte! Você planejou o espeto?
+
+[fridolin-kb57f6808]
+fridolin: [dryly] Forte! Você planejou a cravada?
+
+[fridolin-kff3b16bd]
+fridolin: [dryly] Boa defesa! Você viu a ameaça?
+
+[fridolin-k714c1d45]
+fridolin: [dryly] Forte! Você tinha um plano aqui?
+
+[fridolin-k78a0e22d]
+fridolin: [dryly] Previsto e bem decidido. Reconheço isso.
+
+[fridolin-ke17a8154]
+fridolin: [dryly] Um começo correto. Mostrarei o resto com prazer.
+
+[fridolin-k6efa147a]
+fridolin: [dryly] Uma boa intuição. Ainda assim, convém conhecer o motivo.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Rei,
@@ -5692,6 +5812,36 @@ irina: [coolly] Visto, mas mal avaliado. Compare o final.
 
 [irina-k4ea40be5]
 irina: [coolly] Sem plano. Então vamos procurar um.
+
+[irina-k1a1a1735]
+irina: [coolly] Forte! Você viu o mate até o fim?
+
+[irina-k6844497c]
+irina: [coolly] Corajoso! Você viu como continua?
+
+[irina-k855ec01f]
+irina: [coolly] Forte! Você planejou o garfo?
+
+[irina-k33b75c58]
+irina: [coolly] Forte! Você planejou o espeto?
+
+[irina-kd7804d60]
+irina: [coolly] Forte! Você planejou a cravada?
+
+[irina-k29ae1695]
+irina: [coolly] Boa defesa! Você viu a ameaça?
+
+[irina-kc7558d4d]
+irina: [coolly] Forte! Você tinha um plano aqui?
+
+[irina-k49d742eb]
+irina: [coolly] Visto e jogado. É assim.
+
+[irina-kcea03107]
+irina: [coolly] O começo está certo. Agora o resto.
+
+[irina-k9ba88b13]
+irina: [coolly] Boa intuição. Agora o motivo.
 
 [irina-k7d03effc]
 zeigt: König

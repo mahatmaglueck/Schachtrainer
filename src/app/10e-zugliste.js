@@ -127,7 +127,7 @@ function zZeilen() {
     roh = [{ id: 'spiel', ms: spiel }];
   spiel.forEach((m, i) => {
     m.q = zgArt(ab + i);
-    m.uw = uwZug(ab + i);
+    m.uw = mkZug(ab + i);
   });
   if (weg) {
     const z = zeile('weg', weg.line),

@@ -3337,6 +3337,36 @@ gustav: [warmly] L’avevi sentito. Solo che suonava meglio di quanto fosse.
 [gustav-k50aaa0f5]
 gustav: [warmly] Senza una meta si va a tentoni. Lo conosco bene.
 
+[gustav-ka638ddf3]
+gustav: [warmly] Forte! Hai visto il matto fino in fondo?
+
+[gustav-k4d1cec3d]
+gustav: [warmly] Coraggioso! Hai visto come prosegue?
+
+[gustav-k1578c9e7]
+gustav: [warmly] Forte! Avevi previsto la forchetta?
+
+[gustav-k3273733d]
+gustav: [warmly] Forte! Avevi previsto l’infilata?
+
+[gustav-kda35f8fc]
+gustav: [warmly] Forte! Avevi previsto l’inchiodatura?
+
+[gustav-k73659a09]
+gustav: [warmly] Ben difeso! Hai visto la minaccia?
+
+[gustav-k0008362b]
+gustav: [warmly] Forte! Avevi un piano qui?
+
+[gustav-kbcb31f7e]
+gustav: [warmly] Allora l’hai sentito in anticipo. Così nascono le belle partite.
+
+[gustav-kabdaebd6]
+gustav: [warmly] Hai sentito le prime note. Ascoltiamo come continua la melodia.
+
+[gustav-ka45c416c]
+gustav: [warmly] Il tuo orecchio è stato più veloce della testa. Ascoltiamo perché è giusto.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Re,
@@ -3925,6 +3955,36 @@ erna: [warmly] L’avevi visto, tesoro. Solo che il prezzo era troppo alto.
 
 [erna-kf6660e7a]
 erna: [warmly] Lo conosco, tesoro. Allora aiuta un piccolo piano.
+
+[erna-k7cdd0a19]
+erna: [warmly] Forte! Hai visto il matto fino in fondo?
+
+[erna-kf675096b]
+erna: [warmly] Coraggioso! Hai visto come prosegue?
+
+[erna-ke9eff509]
+erna: [warmly] Forte! Avevi previsto la forchetta?
+
+[erna-kae6da2bb]
+erna: [warmly] Forte! Avevi previsto l’infilata?
+
+[erna-kd18e3b22]
+erna: [warmly] Forte! Avevi previsto l’inchiodatura?
+
+[erna-k22f9358b]
+erna: [warmly] Ben difeso! Hai visto la minaccia?
+
+[erna-k6a651ecd]
+erna: [warmly] Forte! Avevi un piano qui?
+
+[erna-k1073d48a]
+erna: [warmly] L’hai visto benissimo, tesoro. Sono felice con te.
+
+[erna-kb4f79928]
+erna: [warmly] L’inizio era già giusto, tesoro. Il resto lo guardiamo insieme.
+
+[erna-k00025868]
+erna: [warmly] Del tuo istinto ci si può fidare, tesoro. Ti mostro perché.
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] Il calcolo l’hai fatto. Vediamo quanto vale la posizione alla f
 [theo-k28d48220]
 theo: [calmly] Allora forse mancava un obiettivo. Cerchiamone uno.
 
+[theo-k7a047dcb]
+theo: [calmly] Forte! Hai visto il matto fino in fondo?
+
+[theo-k5668b555]
+theo: [calmly] Coraggioso! Hai visto come prosegue?
+
+[theo-k0620826f]
+theo: [calmly] Forte! Avevi previsto la forchetta?
+
+[theo-ke6108b35]
+theo: [calmly] Forte! Avevi previsto l’infilata?
+
+[theo-k91747c84]
+theo: [calmly] Forte! Avevi previsto l’inchiodatura?
+
+[theo-k01fd6161]
+theo: [calmly] Ben difeso! Hai visto la minaccia?
+
+[theo-k99b351a3]
+theo: [calmly] Forte! Avevi un piano qui?
+
+[theo-ke9fbd020]
+theo: [calmly] È proprio così che si trovano le mosse forti. Non è stato un caso.
+
+[theo-kf4e2bdd8]
+theo: [calmly] L’inizio è spesso la parte più difficile. Vediamo come prosegue.
+
+[theo-k6780c8bf]
+theo: [calmly] Buon istinto! Vediamo perché la mossa era così forte.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Re,
@@ -5104,6 +5194,36 @@ fridolin: [dryly] La vista era giusta. Solo il giudizio era troppo gentile.
 [fridolin-k56972813]
 fridolin: [dryly] Una mossa senza scopo. Ora rimediamo.
 
+[fridolin-k6ca67940]
+fridolin: [dryly] Forte! Hai visto il matto fino in fondo?
+
+[fridolin-kf19dc66e]
+fridolin: [dryly] Coraggioso! Hai visto come prosegue?
+
+[fridolin-k438cc7f2]
+fridolin: [dryly] Forte! Avevi previsto la forchetta?
+
+[fridolin-k2c493784]
+fridolin: [dryly] Forte! Avevi previsto l’infilata?
+
+[fridolin-kb34484f9]
+fridolin: [dryly] Forte! Avevi previsto l’inchiodatura?
+
+[fridolin-k2390e33e]
+fridolin: [dryly] Ben difeso! Hai visto la minaccia?
+
+[fridolin-k5490e308]
+fridolin: [dryly] Forte! Avevi un piano qui?
+
+[fridolin-k8784eb36]
+fridolin: [dryly] Previsto e deciso bene. Lo riconosco.
+
+[fridolin-kce3cb545]
+fridolin: [dryly] Un inizio corretto. Mostrerò volentieri il resto.
+
+[fridolin-k101e25f5]
+fridolin: [dryly] Una buona intuizione. Conviene comunque conoscerne il motivo.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Re,
@@ -5692,6 +5812,36 @@ irina: [coolly] Visto, ma valutato male. Confronta la fine.
 
 [irina-kb5f911e2]
 irina: [coolly] Nessun piano. Allora ne cerchiamo uno.
+
+[irina-kd89a6dd8]
+irina: [coolly] Forte! Hai visto il matto fino in fondo?
+
+[irina-k6c333086]
+irina: [coolly] Coraggioso! Hai visto come prosegue?
+
+[irina-k1d61d3ba]
+irina: [coolly] Forte! Avevi previsto la forchetta?
+
+[irina-k73970d5c]
+irina: [coolly] Forte! Avevi previsto l’infilata?
+
+[irina-kfd462c41]
+irina: [coolly] Forte! Avevi previsto l’inchiodatura?
+
+[irina-k732e1c36]
+irina: [coolly] Ben difeso! Hai visto la minaccia?
+
+[irina-kd3ef9860]
+irina: [coolly] Forte! Avevi un piano qui?
+
+[irina-k03c242a7]
+irina: [coolly] Visto e giocato. Proprio così.
+
+[irina-k999c52a0]
+irina: [coolly] L’inizio è giusto. Adesso il resto.
+
+[irina-kd5647495]
+irina: [coolly] Buona intuizione. Adesso il motivo.
 
 [irina-k7d03effc]
 zeigt: König

@@ -7,7 +7,7 @@
 const RF_TAGE = 3,
   RF_GENAU = ['nein', 'spaet', 'ja'],
   RF_TIEFE = ['bauch', 'z1', 'z2', 'z3'],
-  RF_BILD = { nein: 'x', spaet: 'clock', ja: 'check', bauch: 'wuerfel' };
+  RF_BILD = { anfang: 'sprout', nein: 'x', spaet: 'clock', ja: 'check', bauch: 'wuerfel' };
 function rfFrisch() {
   const g = GV.srvId && (TV.data?.games || []).find(x => +x.id === +GV.srvId),
     d = /^(\d{4})\.(\d\d)\.(\d\d)$/.exec(GV.headers?.UTCDate || GV.headers?.Date || ''),
@@ -16,6 +16,7 @@ function rfFrisch() {
 }
 // Ist zu diesem Zug noch eine Frage offen?
 function rfOffen(k) {
+  if (lbOffen(k)) return true;
   if (!['blun', 'mmate'].includes(kind(k)) || GV.cls[k]?.unsure || !myMove(k)) return false;
   if (P.res?.why?.[k] || P.res?.frag?.includes(k) || !rfFrisch()) return false;
   return momente().includes(k) && !['zeit', 'nach'].includes(uwZug(k)?.c);
@@ -46,6 +47,7 @@ function rfDoppel(lauf) {
   return '';
 }
 function rfArt(k) {
+  if (szStark(k)) return lbFrage(k);
   if (kind(k) === 'mmate') return 'mattaus';
   const nach = GV.an[k + 1],
     fen = GV.fens[k + 1],
@@ -72,6 +74,7 @@ function rfUrsache(e, art, a) {
   return n < e.z ? 'calc' : n === 1 ? 'miss' : 'wert';
 }
 function rfAntwort(k, art, a, e = uwZug(k) || {}) {
+  if (art.startsWith('lob.')) return lbAntwort(k, a);
   const c = rfUrsache(e, art, a),
     z = e.z;
   // Wer zu kurz gerechnet hat, hat diese Tiefe übersehen (10d-rechentiefe.js).
@@ -99,9 +102,11 @@ function rfUeberspringen() {
 }
 
 /* ---- Auf der Seite ---- */
-const rfFrage = art => lehrSie(T('rf.q.' + art), coach().id);
+const rfFrage = art => lehrSie(T('rf.q.' + art), coach().id),
+  // Beim Lob steht das Schlagwort schon während der Frage da, eine Vermutung über einen Fehler nicht.
+  rfStumm = k => rfDran(k) && !szStark(k);
 function rfKnoepfe(art) {
-  return (art === 'tiefe' ? RF_TIEFE : RF_GENAU)
+  return (art === 'tiefe' ? RF_TIEFE : art.startsWith('lob.') ? LB_ANTWORT : RF_GENAU)
     .map(a => {
       const lang = T('rf.lang.' + a) === 'rf.lang.' + a ? T('rf.' + a) : T('rf.lang.' + a);
       return `<button type="button" data-rf="${a}" aria-label="${esc(lang)}" title="${esc(lang)}"><span class="kr" aria-hidden="true">${RF_BILD[a] ? icon(RF_BILD[a]) : a === 'z3' ? '3+' : a[1]}</span><small aria-hidden="true">${esc(T('rf.' + a))}</small></button>`;
