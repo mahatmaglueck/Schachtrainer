@@ -3277,6 +3277,15 @@ gustav: [warmly] O livro de aberturas traz aqui outro lance.
 [gustav-k031fa8d9]
 gustav: [warmly] Assim você castiga o erro do seu adversário.
 
+[gustav-ke8c256d7]
+gustav: [warmly] Todos os outros lances eram claramente piores.
+
+[gustav-k50a29eed]
+gustav: [warmly] Entrega material e, mesmo assim, era o único lance bom.
+
+[gustav-k6886ba5f]
+gustav: [warmly] Parece discreto e, no entanto, era o único lance bom.
+
 [gustav-k00c55601]
 gustav: [warmly] Havia um mate aqui. Você viu?
 
@@ -3856,6 +3865,15 @@ erna: [warmly] O livro de aberturas traz aqui outro lance.
 
 [erna-k200e2073]
 erna: [warmly] Assim você castiga o erro do seu adversário.
+
+[erna-k19ac4d85]
+erna: [warmly] Todos os outros lances eram claramente piores.
+
+[erna-k8e22318b]
+erna: [warmly] Entrega material e, mesmo assim, era o único lance bom.
+
+[erna-k54cbffe1]
+erna: [warmly] Parece discreto e, no entanto, era o único lance bom.
 
 [erna-k134c605b]
 erna: [warmly] Havia um mate aqui. Você viu?
@@ -4437,6 +4455,15 @@ theo: [calmly] O livro de aberturas traz aqui outro lance.
 [theo-k0c781fe1]
 theo: [calmly] Assim você castiga o erro do seu adversário.
 
+[theo-k6ab3574f]
+theo: [calmly] Todos os outros lances eram claramente piores.
+
+[theo-kb5f5bc35]
+theo: [calmly] Entrega material e, mesmo assim, era o único lance bom.
+
+[theo-k6ca08d47]
+theo: [calmly] Parece discreto e, no entanto, era o único lance bom.
+
 [theo-kf86a6c99]
 theo: [calmly] Havia um mate aqui. Você viu?
 
@@ -5017,6 +5044,15 @@ fridolin: [dryly] O livro de aberturas traz aqui outro lance.
 [fridolin-k29ef23fe]
 fridolin: [dryly] Assim você castiga o erro do seu adversário.
 
+[fridolin-k5b3a0724]
+fridolin: [dryly] Todos os outros lances eram claramente piores.
+
+[fridolin-k49372dae]
+fridolin: [dryly] Entrega material e, mesmo assim, era o único lance bom.
+
+[fridolin-k28c82644]
+fridolin: [dryly] Parece discreto e, no entanto, era o único lance bom.
+
 [fridolin-k6af31652]
 fridolin: [dryly] Havia um mate aqui. Você viu?
 
@@ -5596,6 +5632,15 @@ irina: [coolly] O livro de aberturas traz aqui outro lance.
 
 [irina-k9e99ba06]
 irina: [coolly] Assim você castiga o erro do seu adversário.
+
+[irina-kf63d9f7c]
+irina: [coolly] Todos os outros lances eram claramente piores.
+
+[irina-k11058796]
+irina: [coolly] Entrega material e, mesmo assim, era o único lance bom.
+
+[irina-k5537814c]
+irina: [coolly] Parece discreto e, no entanto, era o único lance bom.
 
 [irina-k62a7f84a]
 irina: [coolly] Havia um mate aqui. Você viu?

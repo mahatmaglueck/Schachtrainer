@@ -3277,6 +3277,15 @@ gustav: [warmly] El libro de aperturas propone aquí otra jugada.
 [gustav-kf722258b]
 gustav: [warmly] Así castigas el error de tu rival.
 
+[gustav-ke323d7d4]
+gustav: [warmly] Todas las demás jugadas eran claramente peores.
+
+[gustav-kc787e643]
+gustav: [warmly] Entrega material y, aun así, era la única jugada buena.
+
+[gustav-kd9dc674a]
+gustav: [warmly] Parece discreta y, sin embargo, era la única jugada buena.
+
 [gustav-kee38a694]
 gustav: [warmly] Aquí había un mate. ¿Lo viste?
 
@@ -3856,6 +3865,15 @@ erna: [warmly] El libro de aperturas propone aquí otra jugada.
 
 [erna-k666cb1a1]
 erna: [warmly] Así castigas el error de tu rival.
+
+[erna-k20e88536]
+erna: [warmly] Todas las demás jugadas eran claramente peores.
+
+[erna-k3b44f849]
+erna: [warmly] Entrega material y, aun así, era la única jugada buena.
+
+[erna-k32e68050]
+erna: [warmly] Parece discreta y, sin embargo, era la única jugada buena.
 
 [erna-ke43de622]
 erna: [warmly] Aquí había un mate. ¿Lo viste?
@@ -4437,6 +4455,15 @@ theo: [calmly] El libro de aperturas propone aquí otra jugada.
 [theo-k92db3803]
 theo: [calmly] Así castigas el error de tu rival.
 
+[theo-ke19940ac]
+theo: [calmly] Todas las demás jugadas eran claramente peores.
+
+[theo-k2406110b]
+theo: [calmly] Entrega material y, aun así, era la única jugada buena.
+
+[theo-k8f5ed3a2]
+theo: [calmly] Parece discreta y, sin embargo, era la única jugada buena.
+
 [theo-k4aff9a2c]
 theo: [calmly] Aquí había un mate. ¿Lo viste?
 
@@ -5017,6 +5044,15 @@ fridolin: [dryly] El libro de aperturas propone aquí otra jugada.
 [fridolin-kff129746]
 fridolin: [dryly] Así castigas el error de tu rival.
 
+[fridolin-k4ddbdf53]
+fridolin: [dryly] Todas las demás jugadas eran claramente peores.
+
+[fridolin-k965676be]
+fridolin: [dryly] Entrega material y, aun así, era la única jugada buena.
+
+[fridolin-kd3cea7ab]
+fridolin: [dryly] Parece discreta y, sin embargo, era la única jugada buena.
+
 [fridolin-k68351ab1]
 fridolin: [dryly] Aquí había un mate. ¿Lo viste?
 
@@ -5596,6 +5632,15 @@ irina: [coolly] El libro de aperturas propone aquí otra jugada.
 
 [irina-k4330fe5e]
 irina: [coolly] Así castigas el error de tu rival.
+
+[irina-k71de304b]
+irina: [coolly] Todas las demás jugadas eran claramente peores.
+
+[irina-k548806e6]
+irina: [coolly] Entrega material y, aun así, era la única jugada buena.
+
+[irina-kddec6f83]
+irina: [coolly] Parece discreta y, sin embargo, era la única jugada buena.
 
 [irina-keb870ec9]
 irina: [coolly] Aquí había un mate. ¿Lo viste?

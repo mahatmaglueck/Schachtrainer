@@ -210,6 +210,14 @@ async function tvWerten(pgn, my, { ms = 90, max = 120, tief = 500, stop = () => 
     max: 6,
     stop,
   });
+  await szVergleich({
+    fens,
+    uci: h.map(m => m.from + m.to + (m.promotion || '')),
+    ev,
+    own: i => (i % 2 === 0) === (my === 'w'),
+    ms: 2 * ms,
+    stop,
+  });
   if (stop()) return null;
   const ph = { o: [0, 0, 0, 0], m: [0, 0, 0, 0], e: [0, 0, 0, 0] },
     acc = [],

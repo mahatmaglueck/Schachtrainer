@@ -488,6 +488,15 @@ async function analyse(force) {
         $('gprogtx').textContent = T('an.recheck', { a, b });
       },
     });
+  if (!anStop)
+    await szVergleich({
+      fens: GV.fens,
+      uci: GV.uci,
+      ev: GV.an,
+      own: i => !GV.myKnown || myMove(i),
+      ms: 700,
+      stop: () => anStop,
+    });
   GV.busy = false;
   $('gprog').classList.add('hide');
   if (anStop) {

@@ -462,6 +462,16 @@ async def human_uci(moves, t=0.12):
     return out
 
 
+def strong_plies(moves, color, win, best):
+    """Halbzüge, bei denen sich der Vergleich mit dem zweitbesten Zug lohnt (wie szKandidaten im Browser, strongPlies in Analyser.php).
+    win: Gewinnchance je Stellung aus eigener Sicht, best: bester Zug je Stellung"""
+    gain = []
+    for i in range(10 if color == "w" else 11, len(moves), 2):
+        if best[i] and best[i].uci() == moves[i] and moves[i][2:4] != moves[i - 1][2:4] and win[i] > -0.6 and win[i - 1] < 0.75:
+            gain.append((win[i - 1] - win[i], i))
+    return [i for _, i in sorted(gain)[:max(2, len(moves) // 6)]]
+
+
 async def analyse_uci(moves, color, t=0.12, tb=False):
     """Eine Partie (UCI-Züge) aus Sicht von color auswerten: Fehler je Spielphase, Genauigkeit und jede Stellung für das Analysebrett (an)."""
     me = chess.WHITE if color == "w" else chess.BLACK
@@ -553,6 +563,16 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
         if client:
             await client.aclose()
 
+    # Eigene beste Züge mit dem zweitbesten vergleichen, beide Werte aus derselben Rechnung (−1000 bis 1000, Sicht des Ziehenden).
+    second = {0: []}
+    for i in strong_plies(moves, color, [sg * wc(e, b) for e, b in zip(evs, boards)], [best.get(b.fen()) for b in boards]):
+        two = await SF_JOB.analyse(boards[i], 2 * t, multipv=2)
+        if len(two) == 2 and all(x.get("pv") for x in two) and two[0]["pv"][0].uci() == moves[i]:
+            second[i] = []
+            for x in two:
+                v = x["score"].pov(me)
+                second[i].append(round(1000 * wc(("mate", v.mate()) if v.is_mate() else ("cp", v.score()), boards[i])))
+
     def place(i):
         """Eine Stellung in der Form, die das Analysebrett liest (evalPos in 20-partie-import-engine.js)."""
         b, (kind, v) = boards[i], evs[i]
@@ -567,6 +587,8 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
             way = way or ([e["best"]] if first else [])
         if i in deep_at:
             e["deep"] = 1
+        if i in second:
+            e["zw"] = second[i]
         # Remis nach Regel, obwohl noch Züge möglich wären: Da rechnet niemand.
         return {**e, "pv": way, "depth": depth, "src": "Stockfish" if first else "Regel"}
 

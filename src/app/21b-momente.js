@@ -71,7 +71,7 @@ function momente() {
     }),
     L = moWahl(ruhig.length ? ruhig : fehler, n),
     // Ist noch Platz, kommt ein starker Zug dazu, sonst die Stelle, an der die Eröffnung verlassen wurde.
-    mehr = [keys.filter(k => kind(k) === 'great').sort((x, y) => moGewinn(y) - moGewinn(x))[0], keys.find(isBook)];
+    mehr = [keys.filter(szStark).sort((x, y) => moGewinn(y) - moGewinn(x))[0], keys.find(isBook)];
   for (const k of mehr) if (k !== undefined && L.length < MO_MAX) L.push(k);
   moAlt = { stand, L: L.sort((x, y) => x - y) };
   return moAlt.L;

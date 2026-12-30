@@ -119,6 +119,19 @@ namespace {
 	check(Analyser::cleanDetail([$e, $e], 1)['an'][0] === $e && Analyser::cleanDetail([$e], 1) === null && Analyser::cleanDetail(null, 1) === null, 'Zahl der Stellungen');
 	foreach ([['pv' => ['<b>']], ['best' => 'x'], ['src' => 'y'], ['cp' => null], ['pv' => 'e2e4']] as $x) { check(Analyser::cleanDetail([$x + $e, $e], 1) === null, 'ungültig: ' . json_encode($x)); }
 
+	// Starke Züge: dieselbe Auswahl wie im Browser und in der Engine. Gespeichert werden nur zwei gültige Werte.
+	$z = json_decode((string)file_get_contents(__DIR__ . '/starkezuege-fixture.json'), true);
+	$ev = array_map(fn (array $x, int $i) => $x + ['stm' => $i % 2 ? -1 : 1], $z['partie']['an'], array_keys($z['partie']['an']));
+	check(Analyser::strongPlies($z['uci'], 'w', $ev) === $z['wahl'] && Analyser::strongPlies($z['uci'], 'b', $ev) === $z['wahl_schwarz'], 'gleiche Auswahl');
+	foreach ([[], [300, -200]] as $x) { check(Analyser::cleanDetail([$e + ['zw' => $x], $e], 1)['an'][0] === $e + ['zw' => $x], 'Vergleich bleibt'); }
+	foreach (['x', [1], [1, 2, 3], [1, 'x'], [1001, 0], ['a' => 1, 'b' => 2]] as $x) { check(Analyser::cleanDetail([$e + ['zw' => $x], $e], 1)['an'][0] === $e, 'ungültiger Vergleich fällt weg'); }
+	$two = new class extends Stockfish { public int $ms = 0; public function __construct() {} public function evaluate(array $m, int $ms): ?array { return ['cp' => 0, 'mate' => null, 'over' => false, 'stm' => count($m) % 2 ? -1 : 1, 'best' => $GLOBALS['zug'][count($m)] ?? 'a1a1', 'pv' => [], 'depth' => 12]; }
+		public function fen(array $m): ?string { return null; } public function lines(array $m, int $ms, int $n): ?array { $this->ms += $ms; return [['uci' => $GLOBALS['zug'][count($m)], 'cp' => null, 'mate' => 3], ['uci' => 'a1a1', 'cp' => -100, 'mate' => null]]; } };
+	$GLOBALS['zug'] = $z['uci'];
+	$zw = array_filter(array_column($an->analyseGame($two, $z['uci'], 'b')['analysis']['an'], 'zw', null), fn ($x) => $x !== []);
+	check(count($zw) === intdiv(count($z['uci']), 6) && array_values(array_unique($zw, SORT_REGULAR)) === [[1000, -182]], 'beide Werte aus einer Rechnung');
+	check($two->ms <= count($z['uci']) * $an->movetime() / 3, 'höchstens ein Drittel mehr Rechenzeit');
+
 	// 5 · Prüft der Server gerade von selbst?
 	check(!$an->alive(), 'noch nie gelaufen');
 	$an->seen(); check($an->alive(), 'gerade gelaufen');

@@ -3277,6 +3277,15 @@ gustav: [warmly] 开局书上这里走的是另一步。
 [gustav-k2f8a60b7]
 gustav: [warmly] 这样就惩罚了对手的失误。
 
+[gustav-k9ba65962]
+gustav: [warmly] 其他走法都明显更差。
+
+[gustav-k020c5ac4]
+gustav: [warmly] 它放弃了子力，却是唯一的好棋。
+
+[gustav-kcb5a72cb]
+gustav: [warmly] 它看似平淡，却是唯一的好棋。
+
 [gustav-k3fe97db0]
 gustav: [warmly] 这里有杀棋。你看到了吗？
 
@@ -3856,6 +3865,15 @@ erna: [warmly] 开局书上这里走的是另一步。
 
 [erna-k0dd518fd]
 erna: [warmly] 这样就惩罚了对手的失误。
+
+[erna-k1a46b8c0]
+erna: [warmly] 其他走法都明显更差。
+
+[erna-k93850de6]
+erna: [warmly] 它放弃了子力，却是唯一的好棋。
+
+[erna-k6173cc81]
+erna: [warmly] 它看似平淡，却是唯一的好棋。
 
 [erna-ke82007be]
 erna: [warmly] 这里有杀棋。你看到了吗？
@@ -4437,6 +4455,15 @@ theo: [calmly] 开局书上这里走的是另一步。
 [theo-ke65926ff]
 theo: [calmly] 这样就惩罚了对手的失误。
 
+[theo-kce6bd97a]
+theo: [calmly] 其他走法都明显更差。
+
+[theo-k709ae40c]
+theo: [calmly] 它放弃了子力，却是唯一的好棋。
+
+[theo-k3c15cc33]
+theo: [calmly] 它看似平淡，却是唯一的好棋。
+
 [theo-k45d606b8]
 theo: [calmly] 这里有杀棋。你看到了吗？
 
@@ -5017,6 +5044,15 @@ fridolin: [dryly] 开局书上这里走的是另一步。
 [fridolin-k66a00be8]
 fridolin: [dryly] 这样就惩罚了对手的失误。
 
+[fridolin-k0cc20b79]
+fridolin: [dryly] 其他走法都明显更差。
+
+[fridolin-ke33727e5]
+fridolin: [dryly] 它放弃了子力，却是唯一的好棋。
+
+[fridolin-k2485ed74]
+fridolin: [dryly] 它看似平淡，却是唯一的好棋。
+
 [fridolin-k58752c8f]
 fridolin: [dryly] 这里有杀棋。你看到了吗？
 
@@ -5596,6 +5632,15 @@ irina: [coolly] 开局书上这里走的是另一步。
 
 [irina-kc9d2c6f0]
 irina: [coolly] 这样就惩罚了对手的失误。
+
+[irina-k06ca4bb1]
+irina: [coolly] 其他走法都明显更差。
+
+[irina-kded5240d]
+irina: [coolly] 它放弃了子力，却是唯一的好棋。
+
+[irina-ked45833c]
+irina: [coolly] 它看似平淡，却是唯一的好棋。
 
 [irina-k57abe6d7]
 irina: [coolly] 这里有杀棋。你看到了吗？

@@ -3253,6 +3253,15 @@ gustav: [warmly] 定跡の本では、ここは別の手です。
 [gustav-k6a4ed1e0]
 gustav: [warmly] 相手のミスをとがめたね。
 
+[gustav-k8b08ee9b]
+gustav: [warmly] ほかの手はどれもはっきり劣っていました。
+
+[gustav-k725835c4]
+gustav: [warmly] 駒を捨てる手ですが、それでも唯一の好手でした。
+
+[gustav-k588075d4]
+gustav: [warmly] 目立たない手ですが、それでも唯一の好手でした。
+
 [gustav-ka8e5e87f]
 gustav: [warmly] ここには詰みがありました。見えていましたか？
 
@@ -3832,6 +3841,15 @@ erna: [warmly] 定跡の本では、ここは別の手です。
 
 [erna-k76af1bca]
 erna: [warmly] 相手のミスをとがめたね。
+
+[erna-k20936055]
+erna: [warmly] ほかの手はどれもはっきり劣っていました。
+
+[erna-kb07138c2]
+erna: [warmly] 駒を捨てる手ですが、それでも唯一の好手でした。
+
+[erna-k12f41d52]
+erna: [warmly] 目立たない手ですが、それでも唯一の好手でした。
 
 [erna-k6075fc1d]
 erna: [warmly] ここには詰みがありました。見えていましたか？
@@ -4413,6 +4431,15 @@ theo: [calmly] 定跡の本では、ここは別の手です。
 [theo-kea764668]
 theo: [calmly] 相手のミスをとがめたね。
 
+[theo-k83ef6233]
+theo: [calmly] ほかの手はどれもはっきり劣っていました。
+
+[theo-k17e388dc]
+theo: [calmly] 駒を捨てる手ですが、それでも唯一の好手でした。
+
+[theo-k0c86078c]
+theo: [calmly] 目立たない手ですが、それでも唯一の好手でした。
+
 [theo-kf4d7c777]
 theo: [calmly] ここには詰みがありました。見えていましたか？
 
@@ -4993,6 +5020,15 @@ fridolin: [dryly] 定跡の本では、ここは別の手です。
 [fridolin-k4299ba0f]
 fridolin: [dryly] 相手のミスをとがめたね。
 
+[fridolin-kf4037f04]
+fridolin: [dryly] ほかの手はどれもはっきり劣っていました。
+
+[fridolin-kaba2a495]
+fridolin: [dryly] 駒を捨てる手ですが、それでも唯一の好手でした。
+
+[fridolin-k925bb2e9]
+fridolin: [dryly] 目立たない手ですが、それでも唯一の好手でした。
+
 [fridolin-k64254e50]
 fridolin: [dryly] ここには詰みがありました。見えていましたか？
 
@@ -5572,6 +5608,15 @@ irina: [coolly] 定跡の本では、ここは別の手です。
 
 [irina-k8d270cf7]
 irina: [coolly] 相手のミスをとがめたね。
+
+[irina-kd6279cdc]
+irina: [coolly] ほかの手はどれもはっきり劣っていました。
+
+[irina-kfd02202d]
+irina: [coolly] 駒を捨てる手ですが、それでも唯一の好手でした。
+
+[irina-k16389701]
+irina: [coolly] 目立たない手ですが、それでも唯一の好手でした。
 
 [irina-kc4993ba8]
 irina: [coolly] ここには詰みがありました。見えていましたか？

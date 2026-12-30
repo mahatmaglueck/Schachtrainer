@@ -3277,6 +3277,15 @@ gustav: [warmly] W książce debiutowej jest tu inny ruch.
 [gustav-kd7e20f31]
 gustav: [warmly] W ten sposób karzesz błąd przeciwnika.
 
+[gustav-k89cb834c]
+gustav: [warmly] Wszystkie inne ruchy były wyraźnie gorsze.
+
+[gustav-k098a7a30]
+gustav: [warmly] Oddaje materiał, a mimo to był to jedyny dobry ruch.
+
+[gustav-kb3a06bee]
+gustav: [warmly] Wygląda niepozornie, a mimo to był to jedyny dobry ruch.
+
 [gustav-ka281e63b]
 gustav: [warmly] Tu był mat. Udało się go zauważyć?
 
@@ -3856,6 +3865,15 @@ erna: [warmly] W książce debiutowej jest tu inny ruch.
 
 [erna-k237aabd3]
 erna: [warmly] W ten sposób karzesz błąd przeciwnika.
+
+[erna-k26068566]
+erna: [warmly] Wszystkie inne ruchy były wyraźnie gorsze.
+
+[erna-k49119572]
+erna: [warmly] Oddaje materiał, a mimo to był to jedyny dobry ruch.
+
+[erna-k5a2978b8]
+erna: [warmly] Wygląda niepozornie, a mimo to był to jedyny dobry ruch.
 
 [erna-kfb98e58d]
 erna: [warmly] Tu był mat. Udało się go zauważyć?
@@ -4437,6 +4455,15 @@ theo: [calmly] W książce debiutowej jest tu inny ruch.
 [theo-k9622b8e9]
 theo: [calmly] W ten sposób karzesz błąd przeciwnika.
 
+[theo-k8a2e1464]
+theo: [calmly] Wszystkie inne ruchy były wyraźnie gorsze.
+
+[theo-k654dc308]
+theo: [calmly] Oddaje materiał, a mimo to był to jedyny dobry ruch.
+
+[theo-kc4297cb6]
+theo: [calmly] Wygląda niepozornie, a mimo to był to jedyny dobry ruch.
+
 [theo-kef9334f3]
 theo: [calmly] Tu był mat. Udało się go zauważyć?
 
@@ -5017,6 +5044,15 @@ fridolin: [dryly] W książce debiutowej jest tu inny ruch.
 [fridolin-ka8145740]
 fridolin: [dryly] W ten sposób karzesz błąd przeciwnika.
 
+[fridolin-k24d91143]
+fridolin: [dryly] Wszystkie inne ruchy były wyraźnie gorsze.
+
+[fridolin-ke7737a47]
+fridolin: [dryly] Oddaje materiał, a mimo to był to jedyny dobry ruch.
+
+[fridolin-k773a2619]
+fridolin: [dryly] Wygląda niepozornie, a mimo to był to jedyny dobry ruch.
+
 [fridolin-k13ea2dea]
 fridolin: [dryly] Tu był mat. Udało się go zauważyć?
 
@@ -5596,6 +5632,15 @@ irina: [coolly] W książce debiutowej jest tu inny ruch.
 
 [irina-kdacaec38]
 irina: [coolly] W ten sposób karzesz błąd przeciwnika.
+
+[irina-k05f380db]
+irina: [coolly] Wszystkie inne ruchy były wyraźnie gorsze.
+
+[irina-ka24134bf]
+irina: [coolly] Oddaje materiał, a mimo to był to jedyny dobry ruch.
+
+[irina-kdbc0c6e1]
+irina: [coolly] Wygląda niepozornie, a mimo to był to jedyny dobry ruch.
 
 [irina-k685856a2]
 irina: [coolly] Tu był mat. Udało się go zauważyć?

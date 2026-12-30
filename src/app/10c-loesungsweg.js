@@ -785,7 +785,7 @@ function zZiel() {
   };
 }
 function zEndCard() {
-  const gut = keyMoves().filter(k => kind(k) === 'great').length,
+  const gut = keyMoves().filter(szStark).length,
     schlecht = keyMoves().filter(k => ['mmate', 'blun', 'mist'].includes(kind(k))).length;
   $('zicon').innerHTML = icon('check');
   $('zicon').style.background = 'transparent';
