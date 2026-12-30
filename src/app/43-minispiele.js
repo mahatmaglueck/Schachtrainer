@@ -724,6 +724,7 @@ function mgEnd(r, mv) {
   S.res = r;
   S.busy = false;
   S.die = null;
+  if (MEHR.da) ixNotiz('mini', r == 'w', { id: S.id });
   boardClear();
   if (r == 'w') {
     const fast = d.na || S.mine <= d.fast,

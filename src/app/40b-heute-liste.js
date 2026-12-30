@@ -1130,8 +1130,8 @@ function tdListPaint() {
     Z = offen.filter(x => x.dz),
     F = tdFaelligAlle(tasks),
     L = tdKarten(F),
-    // Training zur Ursache, die in den letzten Partien am häufigsten war (58c-ursachentraining.js)
-    U = MEHR.da ? utKarte() : null,
+    // Training zur Ursache, die in den letzten Partien am häufigsten war (58c-ursachentraining.js), sonst zur Bauernstruktur (58d-index.js)
+    U = MEHR.da ? utKarte() || ixKarte() : null,
     W = [U, tdFaellig(F), ...offen.filter(x => !x.dz && !B.includes(x) && !D.includes(x))].filter(Boolean),
     J = [tdTrip()].filter(Boolean),
     H = tdTrain(tasks, first),

@@ -4,10 +4,12 @@
    Wer hinausgeht, macht eine Pause. Es ist eine Übung und keine Partie: keine Wertung, nichts unter „Partien“.
    In Partien gegen Menschen (Modus „match“) bleibt der Trainer still, daran ändert sich nichts.
    Wie viel Hilfe jemand möchte (help: [meine, deine]), sehen beide.
-   SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t}, run, rev, since, updated}
+   SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t, s}, run, rev, since, updated}
    ZZ.fern: {id, run, offen, notiz, …}. offen ist der eigene Zug, bis der Server ihn hat, notiz ein Fehler oder Tipp dazu. */
 const ZF_TAKT = 2500,
-  ZF_RUHE = 10000;
+  ZF_RUHE = 10000,
+  // Wer am selben Brett sitzt, aber nicht verbunden ist, soll dem Brett nicht hinterherhinken.
+  ZF_TISCH = 1200;
 const zfRuf = (id, p, body, method = 'POST') =>
   api('/api/pairs/' + id + p, {
     method,
@@ -22,7 +24,14 @@ const zfFen = d => (d.line.startsWith('fen|') ? d.line.slice(4) + ' 0 1' : '');
 const zfTitel = d => (zfFen(d) ? T('gg.stellung') : tdKurz(trRaw(zlLinie(d.line).name)));
 // Eine Variante, die es in dieser Fassung der App nicht mehr gibt, lässt sich nur noch beenden.
 const zfKennt = d => !!zfFen(d) || (zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half);
-const zfNotiz = () => ({ f: ZZ.lern?.fehl || {}, t: [...(ZZ.lern?.tipps || [])], h: ZZ.lern?.hilfe.ich });
+const zfNotiz = () => ({
+  f: ZZ.lern?.fehl || {},
+  t: [...(ZZ.lern?.tipps || [])],
+  h: ZZ.lern?.hilfe.ich,
+  ...(ZZ.lern?.st === 'tell' ? { e: ZZ.lern.em.ich } : {}),
+});
+// Was am gemeinsamen Brett bei der anderen Person danebenging (73g-gleichesbrett.js)
+const zfGast = F => (F.gast.m ? { beside: F.gast } : {});
 const zfHilfe = d => ({ ich: d.help?.[0] || zlHilfeLesen().ich, gast: d.help?.[1] || 'wenig' });
 
 function zfMerk(d) {
@@ -57,7 +66,11 @@ function zfAuf(d) {
       rev: d.rev,
       seit: Date.now(),
       letzter,
-      gezaehlt: frei || d.moves.length > letzter,
+      gezaehlt: frei || d.stage === 'secret' || d.moves.length > letzter,
+      gast: { f: {}, m: '' },
+      schlange: [],
+      // Beim Hineingehen steht einmal da, dass beide am selben Brett sitzen.
+      brett: !(ZZ.fern?.id === d.id) && !!d.table?.every(Boolean),
     },
     lern: frei
       ? null
@@ -70,13 +83,19 @@ function zfAuf(d) {
           fehl: { ...d.note.f },
           tipps: new Set(d.note.t),
           versuch: 0,
-          wort: d.moves.length ? '' : T('zw.s.' + d.stage),
+          wort: d.moves.length ? '' : T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
           pfeil: '',
           fertig: false,
+          em: emNeu(d),
           hilfe: zfHilfe(d),
         },
   });
   if (mode !== 'duo') return;
+  // Nur wer den Auftrag hat, bekommt eine Losnummer.
+  if (d.stage === 'secret' && d.note.s) {
+    ZZ.lern.ga = gaWahl(ZZ.lern, d.my, d.note.s);
+    if (ZZ.lern.ga && d.moves.length <= ZZ.lern.ga.i) ZZ.lern.wort = gaEigen();
+  }
   if (!zfZiel()) draw();
   zfTakt(ZF_TAKT);
   // Die eigene Wahl vom letzten Mal gilt auch hier, sobald die andere Person sie sehen kann.
@@ -86,7 +105,7 @@ function zfAuf(d) {
 function zfZiel() {
   const L = ZZ.lern;
   if (!L) return zzVorbei();
-  if (zzZahl() < L.halb) L.pfeil = L.st === 'see' && zfDran() ? L.l.uci[zzZahl()] : '';
+  if (!gaStand(L) && zzZahl() < L.halb) L.pfeil = zlPfeil(L);
   else if (!L.fertig) zlFertig(L);
   zlHilf();
   return false;
@@ -99,7 +118,11 @@ function zfFrei(u) {
 }
 function zfSenden(u) {
   const F = ZZ.fern;
-  F.offen = { move: u, run: F.run, n: zzZahl() - 1 };
+  const z = { move: u, run: F.run, n: zzZahl() - 1 };
+  F.brett = false;
+  // Am gemeinsamen Brett kommt der nächste Zug manchmal, bevor der letzte beim Server ist.
+  if (F.offen) F.schlange.push(z);
+  else F.offen = z;
   F.seit = Date.now();
   zfTakt(0);
 }
@@ -122,13 +145,14 @@ async function zfRunde(F) {
   F.gleich = F.notiz = false;
   try {
     const d = zug
-      ? await zfRuf(F.id, '/move', { ...zug, note: zfNotiz() })
+      ? await zfRuf(F.id, '/move', { ...zug, note: zfNotiz(), ...zfGast(F) })
       : notiz
-        ? await zfRuf(F.id, '/note', { run: F.run, note: zfNotiz() })
+        ? await zfRuf(F.id, '/note', { run: F.run, note: zfNotiz(), ...zfGast(F) })
         : await zfRuf(F.id, '', null, 'GET');
     F.laeuft = false;
     if (!da()) return;
-    if (zug) F.offen = null;
+    if (zug) F.offen = F.schlange.shift() || null;
+    if (F.offen) gleich = true;
     if (!notiz && !F.offen && !F.wahl) zfStand(d);
   } catch (e) {
     stErr(e);
@@ -137,6 +161,7 @@ async function zfRunde(F) {
     if (zug && e.status === 409) {
       // Der Stand ist ein anderer, vielleicht vom zweiten Gerät. Es gilt, was der Server hat.
       F.offen = null;
+      F.schlange = [];
       gleich = true;
     } else if (e.status === 404 && !notiz) return zfZu();
     else if (!e.status || e.status >= 500) {
@@ -149,16 +174,20 @@ async function zfRunde(F) {
     F.aus = aus;
     draw();
   }
-  zfTakt(gleich || F.gleich ? 0 : Date.now() - F.seit < 300000 ? ZF_TAKT : ZF_RUHE);
+  zfTakt(gleich || F.gleich ? 0 : Date.now() - F.seit > 300000 ? ZF_RUHE : gbDa() && !gbMeldet() ? ZF_TISCH : ZF_TAKT);
 }
 function zfStand(d) {
   const F = ZZ.fern,
     H = zfZuege(),
     neu = d.moves.slice(H.length);
+  // Eine Antwort, die unterwegs überholt wurde
+  if (d.rev < F.rev) return zfTakt(0);
   if (d.status !== 'on') return zfZu();
   F.rev = d.rev;
   if (d.run !== F.run || d.stage !== (ZZ.lern?.st || 'free') || H.some((u, i) => u !== d.moves[i])) return zfAuf(d);
   zfMerk(d);
+  const brett = gbNeu(F, d),
+    daneben = gbGemeldet(d);
   F.d = d;
   for (const u of neu) mvUci(ZZ.g, u);
   if (!F.gezaehlt && d.moves.length > F.letzter) {
@@ -171,7 +200,9 @@ function zfStand(d) {
     ZZ.lern.hilfe.gast = h.gast;
     if (anders && !neu.length) return draw();
   }
-  if (!neu.length) return krPaint();
+  if (emGemeldet(d) && !neu.length) return draw();
+  if (!neu.length) return brett || daneben ? undefined : krPaint();
+  F.brett = false;
   F.seit = Date.now();
   hintSq = null;
   if (ZZ.lern) Object.assign(ZZ.lern, { versuch: 0, wort: '' });
@@ -228,10 +259,11 @@ const zfTaten = () =>
   ZZ.fern.zu
     ? [{ k: 'raus', gold: true, t: trRaw('Zur Spielauswahl'), f: () => spSelEnter() }]
     : [
+        ...gbTaten(),
         // Mitten im Spiel steht es unter „Mehr“: Es fängt für beide neu an.
         {
           k: 'nochmal',
-          gold: !!ZZ.res,
+          gold: !!ZZ.res && !gbFrage(),
           ic: ZZ.res ? 'neustart' : 'route',
           t: stT(['Nochmal', 'Again']),
           f: () => zfWeiter(ZZ.fen ? 'free' : 'see'),
@@ -379,13 +411,18 @@ const zfArt = d => {
   const U = d.status === 'on' ? d.moves : zfFen(d) ? [] : zlLinie(d.line).uci.slice(0, d.half);
   return { fen: tdFen(zfFen(d), U), flip: d.my === 'b', last: U.at(-1) };
 };
-const zfFertig = d => d.stage !== 'free' && d.moves.length >= d.half;
+const zfFertig = d => {
+  // Ein Geheimauftrag ist mit der Antwort auf die Abweichung zu Ende. Das weiß der Server nicht.
+  const i = d.stage === 'secret' ? d.moves.findIndex((u, k) => u !== zlLinie(d.line).uci[k]) : -1;
+  return d.stage !== 'free' && (d.moves.length >= d.half || (i >= 0 && d.moves.length > i + 1));
+};
+const zfZug = d => d.turn && !zfFertig(d);
 const zfStatus = d =>
   d.status === 'ask'
     ? T(d.own ? 'zf.ask' : 'cup.new.ask')
     : d.status === 'no'
       ? T('zf.nein', { n: zfName(d) })
-      : d.turn
+      : zfZug(d)
         ? T('mt.yourturn')
         : zfFertig(d)
           ? T('zw.' + d.stage)
@@ -398,24 +435,24 @@ const zfKacheln = () =>
     // Zwischen den offenen Partien steht dabei, dass es eine Übung ist.
     r: T('zf.kurz') + ' · ' + zfStatus(d),
     k: T('zf.kurz'),
-    hot: d.turn || (d.status === 'ask' && !d.own),
+    hot: zfZug(d) || (d.status === 'ask' && !d.own),
     go: () => zfGo(d),
   }));
 const zfCards = () =>
   (SO.pairs || [])
-    .filter(d => d.turn || (d.status === 'ask' && !d.own))
+    .filter(d => zfZug(d) || (d.status === 'ask' && !d.own))
     .map(d => ({
       id: 'pair-' + d.id,
       ic: 'users',
       pic: 'dorf3',
       nc: d.with,
       art: zfArt(d),
-      rang: d.turn ? 1 : 0.6,
+      rang: zfZug(d) ? 1 : 0.6,
       at: d.updated * 1000,
-      line: d.turn ? T('mt.yourturn') : d.with.name,
+      line: zfZug(d) ? T('mt.yourturn') : d.with.name,
       t: T('zf.mit', { n: zfName(d) }),
       r: zfTitel(d),
-      p: d.turn ? '' : T('cup.card.ask', { n: zfName(d) }),
-      main: T(d.turn ? 'today.resume' : 'today.look'),
+      p: zfZug(d) ? '' : T('cup.card.ask', { n: zfName(d) }),
+      main: T(zfZug(d) ? 'today.resume' : 'today.look'),
       go: () => zfGo(d),
     }));

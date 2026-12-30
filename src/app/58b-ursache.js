@@ -2,7 +2,7 @@
    Zu jedem eigenen Fehler merkt sich die App die Umstände und bildet daraus höchstens eine Vermutung. Gesagt wird nur, was Brett und
    Uhr hergeben: Ohne Uhr bleiben die Zeiten leer, und passen mehrere Ursachen, bleibt es bei „Offen“. Was der Spieler selbst wählt,
    zählt mehr. Seine Wahl steht in P.res.why = {Halbzug: Ursache}, alles zusammen in summary.why = {v:1, e:[…]}. Ein Eintrag ist
-   {p Halbzug, k Einstufung, c Vermutung, s selbst gewählt, t Bedenkzeit, r Restzeit, ph Spielphase, x scharf, n so viele eigene Züge
+   {p Halbzug, k Einstufung, c Vermutung, s selbst gewählt, t Bedenkzeit, r Restzeit, ph Spielphase, dazu die Merkmale aus dem Index (58d-index.js), x scharf, n so viele eigene Züge
    nach dem letzten groben Fehler, by Figur, die ihn bestraft, f von weit her, b rückwärts}. Nur der Spieler selbst sieht das. */
 const UW = ['rush', 'miss', 'calc', 'plan', 'wert', 'nach', 'zeit'],
   UW_WERT = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -24,6 +24,7 @@ function uwUmstand(v, i, vor) {
     e = {
       ph: i < 20 ? 'o' : (v.fens[i].split(' ')[0].match(/[qrbn]/gi) || []).length <= 6 ? 'e' : 'm',
       x: 0,
+      ...ixMerkmale(v.fens[i], v.my),
     },
     // Nur zum Vermuten, nicht zum Speichern
     w = { m, basis, plus: plus || 0 };
@@ -57,10 +58,10 @@ function uwUmstand(v, i, vor) {
     w.matt = dann.in_checkmate();
     w.sofort = !w.tausch && (w.matt || (!!r.captured && openSee(h, r.to) >= 2));
     w.opfer = w.sofort && r.to === m?.to;
-    if (!w.sofort) {
-      const lauf = wegLauf(v.fens[i + 1], nach.pv?.[0] === nach.best ? nach.pv : [nach.best]);
-      w.tief = lauf.mate || lauf.net >= 2;
-    }
+    const lauf = wegLauf(v.fens[i + 1], nach.pv?.[0] === nach.best ? nach.pv : [nach.best]),
+      z = w.matt || w.sofort ? 1 : w.tausch ? 0 : ixTiefe(lauf);
+    if (z) e.z = z;
+    if (!w.sofort) w.tief = lauf.mate || lauf.net >= 2;
   }
   return { e, w };
 }

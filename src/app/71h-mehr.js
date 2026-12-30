@@ -27,9 +27,11 @@ function krOrdnen(row, eng) {
     frei = alle.filter(b => b !== gold && !b.closest('#krVorn,#krVornZ,#krSpiele .krG')),
     hilfe = frei.find(b => KM_HILFE.includes(kmZeichen(b))),
     paar = frei.filter(b => b.closest('.krPaar')),
-    // Bietet der Gegner Remis an oder wartet eine Rückfrage auf Antwort, steht der Knopf dafür offen da.
+    // Bietet der Gegner Remis an oder wartet eine Rückfrage auf Antwort (auch die zum gemeinsamen Brett), steht der Knopf dafür offen da.
     ruf = frei.find(
-      b => (b.id === 'prepa' || (b.id === 'prepb' && mode === 'lichess')) && b.classList.contains('mtDot'),
+      b =>
+        b.dataset.kr === 'brettnein' ||
+        ((b.id === 'prepa' || (b.id === 'prepb' && mode === 'lichess')) && b.classList.contains('mtDot')),
     ),
     mitte = KM_MITTE.filter(ic => ic !== 'swords' || !gold || gold.dataset.kr === 'ueben')
       .map(ic => frei.find(b => kmZeichen(b) === ic && !b.disabled) || frei.find(b => kmZeichen(b) === ic))

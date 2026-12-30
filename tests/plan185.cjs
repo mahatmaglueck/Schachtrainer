@@ -354,7 +354,8 @@ console.log('Unterricht · fünf Mentoren, Reise, Stellungspaare, Import, Rochad
 // Echte Schachuhr, mit kontrollierter Zeit und ohne Server.
 {
  let stamp=0,stored=null
- const clock={window:{addEventListener(){}},Chess,Date:{now:()=>stamp},
+ const notiz=[]
+ const clock={window:{addEventListener(){}},Chess,Date:{now:()=>stamp},ixNotiz:(q,ok,x)=>notiz.push([q,ok,x.my]),
   ENDG:[{t:'Dame'},{t:'Turm'}],T:k=>k,trRaw:k=>k,draw:()=>{},boardClear(){},$:()=>({classList:{toggle(){}},querySelector:()=>null}),
   mvUci:ctx.mvUci,lpStorageKey:()=> 'account',EG:{},clearInterval(){},
   ls:{set:(k,v)=>{stored=v},get:()=>stored}}
@@ -385,4 +386,6 @@ console.log('Unterricht · fünf Mentoren, Reise, Stellungspaare, Import, Rochad
   assert(!clock.timedMove(t,move))
   assert.equal(t.result,result)
  }
+ // Im Index: Zeit des Gegners abgelaufen und Matt sind gelungen, Patt nicht
+ assert.deepEqual(notiz,[['ende',true,'w'],['ende',true,'b'],['ende',true,'w'],['ende',false,'w']])
 }

@@ -1,9 +1,10 @@
 /* ================= Eine Eröffnung zu zweit lernen (Wunsch von René, 28.12.2026) =================
    Zwei Menschen lernen dieselbe Variante an einem Brett, jeder spielt seine Farbe. Der Trainer erklärt die Züge beider Seiten.
-   Drei Stufen: ansehen (ein Pfeil zeigt den Zug), abwechselnd (jeder findet seinen selbst, auf Wunsch mit Tipp), auswendig.
+   Fünf Stufen: ansehen (ein Pfeil zeigt den Zug), Erklär es mir (73i-erklaeren.js), abwechselnd (jeder findet seinen selbst, auf Wunsch mit Tipp), auswendig und
+   der Geheimauftrag (73f-geheimauftrag.js).
    Danach spielen beide aus der Stellung weiter oder tauschen die Farben. Es läuft im Modus „duo“ (73-zuzweit.js), ZZ.lern ist die Lektion.
    Zum Lernstand zählen nur die Züge der angemeldeten Person. */
-const ZL_STUFEN = ['see', 'guide', 'recall'];
+const ZL_STUFEN = ['see', 'tell', 'guide', 'recall', 'secret'];
 const zlName = (d, l) => d.key + '|' + l.name;
 const zlLinie = k => {
   for (const d of DATA) for (const l of d.lines) if (zlName(d, l) === k) return l;
@@ -20,7 +21,7 @@ const zlVorgabe = () => ({
 const zlFelder = w =>
   `<label class="lgName">${esc(T('theme.opening'))}<select id="zzL">${DATA.map(d => `<optgroup label="${esc(d.label + ' · ' + trRaw(d.name))}">${d.lines.map(l => `<option value="${esc(zlName(d, l))}"${zlName(d, l) === w.k ? ' selected' : ''}>${esc(trRaw(l.name))}</option>`).join('')}</optgroup>`).join('')}</select></label>
   <p class="ngl" id="zzZH">${esc(T('zw.bis'))}</p><div class="chips lgTc" role="group" aria-labelledby="zzZH" id="zzZ"></div>
-  <p class="ngl" id="zzSH">${esc(T('zw.mit'))}</p><div class="seg ngseg" role="group" aria-labelledby="zzSH">${ZL_STUFEN.map(s => `<button type="button" data-st="${s}">${esc(T('zw.' + s))}</button>`).join('')}</div>`;
+  <p class="ngl" id="zzSH">${esc(T('zw.mit'))}</p><div class="seg ngseg zlStufen" role="group" aria-labelledby="zzSH">${ZL_STUFEN.map(s => `<button type="button" data-st="${s}">${esc(T('zw.' + s))}</button>`).join('')}</div>`;
 // Je Variante andere Längen, dieselben Abschnitte wie beim Lernen allein.
 function zlLaengen(w) {
   const L = ST_LEARNING.sections(zlLinie(w.k), 'w');
@@ -91,29 +92,34 @@ function zlStart(n, ich, w) {
       fehl: {},
       tipps: new Set(),
       versuch: 0,
-      wort: T('zw.s.' + w.st),
-      pfeil: w.st === 'see' ? l.uci[0] : '',
+      wort: T(w.st === 'secret' ? 'ga.s' : 'zw.s.' + w.st),
+      pfeil: zlZeigt(w) ? l.uci[0] : '',
+      em: emNeu(),
       fertig: false,
       hilfe: w.hilfe || zlHilfeLesen(),
     },
   });
   if (mode !== 'duo') return;
+  if (w.st === 'secret') {
+    ZZ.lern.ga = gaWahl(ZZ.lern, gaLos(2) ? 'w' : 'b', null, w.alt);
+    gaSeite();
+  }
   zlHilf();
   draw();
 }
 const zlNochmal = (st, tausch) => {
   if (ZZ.fern) return zfWeiter(st, tausch);
-  const { k, z, hilfe } = ZZ.lern;
-  zlStart(ZZ.n, tausch ? zzAnders(ZZ.ich) : ZZ.ich, { k, z, st, hilfe });
+  const { k, z, hilfe, ga } = ZZ.lern;
+  zlStart(ZZ.n, tausch ? zzAnders(ZZ.ich) : ZZ.ich, { k, z, st, hilfe, alt: ga });
 };
-const zlSan = (u, i = zzZahl()) => {
-  const m = mvUci(new Chess(lineFullFen(ZZ.lern.l, i)), u);
+const zlSan = u => {
+  const m = mvUci(new Chess(ZZ.g.fen()), u);
   return m ? de(m.san) : u.slice(2, 4);
 };
 // Ganzen Zug zeigen: Pfeil am Bildschirm, beide Felder auf dem elektronischen Brett
 function zlZeigen() {
   const L = ZZ.lern,
-    u = L.l.uci[zzZahl()];
+    u = zlSoll()[0];
   L.pfeil = u;
   L.wort = T('zw.zeig', { m: zlSan(u) });
 }
@@ -121,31 +127,33 @@ function zlZug(u) {
   const L = ZZ.lern,
     i = zzZahl();
   if (L.fertig) return;
-  if (u.slice(0, 4) !== L.l.uci[i].slice(0, 4)) return zlFalsch(L, i, u);
-  mvUci(ZZ.g, L.l.uci[i]);
+  const zug = zlSoll().find(x => x.slice(0, 4) === u.slice(0, 4));
+  if (!zug) return zlFalsch(L, i, u);
+  mvUci(ZZ.g, zug);
   L.versuch = 0;
   L.wort = '';
-  L.pfeil = L.st === 'see' && !ZZ.fern ? L.l.uci[i + 1] || '' : '';
+  L.pfeil = ZZ.fern ? '' : zlPfeil(L);
   hintSq = null;
   VW.k = null;
-  if (ZZ.fern) zfSenden(L.l.uci[i]);
-  if (i + 1 >= L.halb) zlFertig(L);
+  if (ZZ.fern) zfSenden(zug);
+  if (gaStand(L) || i + 1 >= L.halb) zlFertig(L);
   zlHilf();
   draw();
 }
 function zlFalsch(L, i, u) {
-  const h = zlHilfe();
+  const h = zlHilfe(),
+    anders = gaFalsch(L, i, u);
   L.versuch++;
-  if (L.st !== 'see') L.fehl[i] = (L.fehl[i] || 0) + 1;
+  if (!zlZeigt(L)) L.fehl[i] = (L.fehl[i] || 0) + 1;
   // Wer zweimal danebenliegt, sieht den Zug. Auswendig gibt es einen Versuch mehr.
-  if (L.st === 'see') zlZeigen();
+  if (zlZeigt(L)) zlZeigen();
   else if (L.versuch > (h === 'keine' ? 2 : (L.st === 'guide' ? 1 : 2) - (h === 'viel'))) {
     L.tipps.add(i);
     zlZeigen();
   } else if (h !== 'keine' && (L.st === 'guide' || h === 'viel')) {
-    hintSq = L.l.uci[i].slice(0, 2);
-    L.wort = olWarum(L.l, i, u);
-  } else L.wort = `${zlSan(u, i)} ist nicht der Theoriezug. Versuch es nochmal.`;
+    hintSq = zlSoll()[0].slice(0, 2);
+    L.wort = anders || olWarum(L.l, i, u);
+  } else L.wort = anders || `${zlSan(u)} ist nicht der Theoriezug. Versuch es nochmal.`;
   zlNotiz();
   // Auch derselbe Satz gleich noch einmal ist zu hören.
   VLB.seen = { ...VLB.seen, coach: '' };
@@ -173,7 +181,7 @@ function zlTippen() {
   VW.k = null;
   if (hintSq || zlHilfe() === 'viel') zlZeigen();
   else {
-    hintSq = L.l.uci[i].slice(0, 2);
+    hintSq = zlSoll()[0].slice(0, 2);
     L.wort = T('lesson.square', { sq: hintSq });
   }
   draw();
@@ -182,6 +190,7 @@ const zlSumme = (L, c) => Object.entries(L.fehl).reduce((s, [i, n]) => s + (+i %
 function zlFertig(L) {
   L.fertig = true;
   L.pfeil = '';
+  if (L.st === 'secret') return void (L.wort = gaWort(L));
   // Am eigenen Gerät zählt es, sobald der Server den letzten eigenen Zug hat (zfStand). Von den Fehlern der anderen Person weiß es nichts.
   if (!ZZ.fern) zlMerken(L);
   const a = zlSumme(L, ZZ.ich),
@@ -200,6 +209,8 @@ function zlMerken(L) {
   const side = ZZ.ich,
     eigen = i => +i % 2 === (side === 'b' ? 1 : 0),
     count = Math.min(L.z, ST_LEARNING.ownCount(L.l, side)),
+    // „Erklär es mir“ zählt wie Ansehen: Auch hier ist jeder Zug vorgegeben.
+    st = L.st === 'tell' ? 'see' : L.st,
     m = lmGet(),
     alt = m[L.l.name] || {},
     now = Date.now(),
@@ -212,7 +223,7 @@ function zlMerken(L) {
   let passed = L.st !== 'recall' || !(r.errors + r.hints);
   // Ausführliche Verläufe gibt es nur für die vier Eröffnungen des Lernwegs (Grenze des Lernstands, siehe olLegacyResult).
   if (REP.some(x => x.line === L.l) && (passt || !alt.n || alt.learning)) {
-    const rec = ST_LEARNING.record(alt, L.l, side, count, L.st, r, now);
+    const rec = ST_LEARNING.record(alt, L.l, side, count, st, r, now);
     passed = rec.passed;
     // „Sitzt“ und die Termine der ganzen Variante gehören der Farbe, die man dort lernt.
     if (!passt) for (const k of ['clean', 'box', 'due']) rec.entry[k] = alt[k];
@@ -228,7 +239,7 @@ function zlMerken(L) {
   ls.set('ot-lm', JSON.stringify(m));
   stPush('lm');
   TV.sk = null;
-  tdEvent('opening', { name: L.l.name, side, count, stage: L.st, passed });
+  tdEvent('opening', { name: L.l.name, side, count, stage: st, passed, p: Object.keys(r.mistakes)[0] });
 }
 // Nach dem letzten Zug der Variante geht es als freie Partie weiter.
 function zlFrei() {
@@ -244,9 +255,18 @@ function zlFrei() {
 /* ---------- Ansicht ---------- */
 function zlBlase(n, bis) {
   const L = ZZ.lern,
+    vor = (bis === n && emVor(L)?.join(' ')) || '',
     // Beim Aufsagen verriete die Erklärung nichts, sie hielte nur auf. Danach lässt sich alles nachlesen.
-    sinn = bis && (L.st !== 'recall' || (L.fertig && bis < n)) ? zugText(L.l, bis - 1) : '',
-    wort = bis === n ? L.wort : '',
+    // Ab einer Abweichung passen die Sätze der Variante nicht mehr.
+    sinn =
+      bis &&
+      !vor &&
+      !(bis === n && emStand()?.offen) &&
+      (!/recall|secret/.test(L.st) || (L.fertig && bis < n)) &&
+      !(L.ga && bis > L.ga.i)
+        ? zugText(L.l, bis - 1)
+        : '',
+    wort = bis === n ? L.wort || vor : '',
     tx = [L.fertig || !wort ? sinn : '', wort]
       .filter(Boolean)
       .map(t => esc(lehrSie(t)))
@@ -258,25 +278,36 @@ function zlTaten() {
   const L = ZZ.lern,
     F = ZZ.fern;
   if (!L) return [];
-  const tausch = { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zlNochmal('see', true) },
+  const tausch = {
+      k: 'tausch',
+      ic: 'wechsel',
+      t: T('zw.tausch'),
+      f: () => zlNochmal(L.st === 'secret' ? L.st : 'see', true),
+    },
     frei = { k: 'frei', ic: 'swords', t: trRaw('Weiterspielen'), f: zlFrei },
     st = ZL_STUFEN[ZL_STUFEN.indexOf(L.st) + 1];
   // Weiter geht es für beide zugleich, also erst am Ende und wenn der Server alle Züge hat.
   if (F && (!L.fertig || F.offen))
     return [
-      L.st !== 'see' && zlHilfe() !== 'keine' && zzDarf() && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+      !zlZeigt(L) && zlHilfe() !== 'keine' && zzDarf() && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+      ...gbTaten(),
+      ...gaTaten(),
       ...zlHilfeTaten(),
       zfTatEnde(),
     ];
   return [
-    !L.fertig && L.st !== 'see' && zlHilfe() !== 'keine' && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+    !L.fertig && !zlZeigt(L) && zlHilfe() !== 'keine' && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+    ...(F ? gbTaten() : []),
     L.fertig && tausch,
     { k: 'nochmal', ic: 'neustart', t: stT(['Nochmal', 'Again']), f: () => zlNochmal(L.st) },
     !L.fertig && tausch,
+    ...gaTaten(),
     ...zlHilfeTaten(),
     L.fertig && st && frei,
     F && zfTatEnde(),
-    L.fertig && (st ? { k: 'stufe', gold: true, t: T('zw.' + st), f: () => zlNochmal(st) } : { ...frei, gold: true }),
+    L.fertig &&
+      !gbFrage() &&
+      (st ? { k: 'stufe', gold: true, t: T('zw.' + st), f: () => zlNochmal(st) } : { ...frei, gold: true }),
   ];
 }
 KS_BAND.push([() => mode === 'duo' && ZZ.lern, zlTaten]);

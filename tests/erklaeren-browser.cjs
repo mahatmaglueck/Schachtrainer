@@ -1,67 +1,60 @@
-/* Erst erklären, dann üben: Beim ersten Mal steht über der Aufgabe, was das Thema bedeutet, bis eine Karte allein gelungen ist.
-   Die Züge der Figuren sagt Lotte in der ersten Partie, je Figur ein Satz und nur einmal. */
+/* Erklär es mir (Ticket 246): Wer gezogen hat, erklärt den Zug, die andere Person fragt. Die Erklärung des Trainers kommt erst, wenn beide fertig sind.
+   An einem Gerät, jeder für sich über die Nextcloud und zwei Handys an einem elektronischen Brett. Den echten Server prüft tests/pairs.php. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs')
+const {server,seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs'),{neuerServer,NAME}=require('./zuzweitfern-browser.cjs'),{verbinde}=require('./modi-browser.cjs')
+const LINIE='e4|Italienisch (Giuoco Piano)'
 module.exports=async function erklaeren(browser,out){
- const runs=[[320,568,'light','de'],[390,844,'dark','ru'],[1280,800,'light','ja']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
- seed({state:{lm:{},endg:{}},hero:HELD})
- const pages=await Promise.all(runs.map(r=>open(browser,...r)))
- // Jede Seite übernimmt ein Drittel der 48 Themen, dazu prüft jede die Regeln und Lotte.
- await Promise.all(pages.map((p,i)=>one(p,out,i,pages.length,...runs[i])))
- console.log('PASS: Jedes Thema wird vor der ersten Aufgabe erklärt, Lotte erklärt die Züge in der Partie')
+ seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:1050,eloN:14}})
+ await Promise.all([[390,844,'light','de'],[320,640,'light','ru'],[1280,800,'dark','de']].map(r=>one(browser,out,...r)))
+ console.log('PASS: Erklär es mir: Rollen wechseln, jeder liest nur das Eigene, aufgelöst wird erst, wenn beide fertig sind')
 }
-const HELD={xp:0,done:{},pro:1,stgV:1,stg:0,from:'new'}
-async function open(browser,width,height,theme,lang){
- const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'});p.errors=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>p.errors.push(e.stack||e.message))
- await p.addInitScript(([l,h])=>{for(const [k,v] of Object.entries({lang:l,view:'heute',fx:'aus',hero:h}))localStorage.setItem('ot-'+k,v)},[lang,JSON.stringify(HELD)])
- await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();return p
-}
-const ready=p=>p.waitForFunction(()=>TC.state==='try'&&!TC.busy&&!!TC.p?.lp)
-const lies=p=>p.evaluate(()=>{const e=document.querySelector('#otext [data-auf]');if(!e)return null;const r=e.getBoundingClientRect(),t=e.closest('p'),b=t.closest('.cotx,.obtx')
- return{t:e.textContent,ganz:t.scrollHeight<=t.clientHeight+2&&r.height>0,breit:document.documentElement.scrollWidth<=innerWidth+1,still:e.hasAttribute('data-still'),auf:b.querySelector('.comore')?.getAttribute('aria-expanded')}})
-const solve=p=>p.evaluate(async()=>{for(let n=0;TC.state==='try'&&n<400;n++){if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4));document.querySelector('#lessonPromotion [data-promote='+(u[4]||'q')+']')?.click()}await new Promise(r=>setTimeout(r,15))}return TC.state})
-async function one(p,out,nr,von,width,height,theme,lang){
- const at=lang+' '+width
+async function one(browser,out,width,height,theme,lang){
+ const S=neuerServer(),P=[],errors=[],at=' bei '+lang+' '+width
+ const auf=async uid=>{const c=await browser.newContext({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),p=await c.newPage();P.push(p);p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(uid+' '+(e.stack||e.message)));await S.route(p,uid)
+  await p.route(/\/api\/hero$/,async r=>{const a=await r.fetch(),j=await a.json();return r.fulfill({response:a,json:{...j,me:{id:uid,name:NAME[uid]}}})})
+  await p.addInitScript(fake);await p.addInitScript(([l,uid,name])=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1'}))if(localStorage.getItem('ot-'+k)==null)localStorage.setItem('ot-'+k,v);let c;Object.defineProperty(window,'__NC',{get:()=>c,set:v=>{c={...v,uid,name}},configurable:true})},[lang,uid,NAME[uid]])
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.waitForFunction(()=>HJ.synced&&MEHR.da&&TDL.da);return p}
+ const T=(p,k,o)=>p.evaluate(([k,o])=>T(k,o),[k,o]),bild=async(p,n)=>{if(out)await p.screenshot({path:path.join(out,`erklaeren-${n}-${lang}-${width}-${theme}.jpg`),quality:88})},
+  art=(p,a)=>p.waitForFunction(a=>($('moG').dataset.art||'')===a,a),gross=p=>p.locator('#moG .moT').innerText(),knopf=async(p,k)=>p.locator('#moG .moB button',{hasText:await T(p,k)}).click(),
+  tasten=p=>p.locator('#moG .moB button').allInnerTexts(),sagt=p=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.textContent||''),
+  // Der Grund für den Zug darf nirgends auf der Seite stehen, solange er nicht dran ist.
+  grund=(p,i)=>p.evaluate(i=>zugText(ZZ.lern.l,i),i),verraet=async(p,i)=>p.evaluate(t=>document.body.innerText.includes(t)||$('otext').textContent.includes(t)||$('moG').textContent.includes(t),await grund(p,i)),
+  hol=async p=>p.evaluate(()=>zfTakt(0)),passt=(p,was)=>p.evaluate(()=>{const o=[],V=innerWidth,G=$('moG').getBoundingClientRect(),K=$('spKreise').getBoundingClientRect();if(document.documentElement.scrollWidth>V+1)o.push('zu breit');for(const e of $('moG').querySelectorAll('p,button,b,small,textarea')){const r=e.getBoundingClientRect();if(r.left<-1||r.right>V+1||e.scrollWidth>e.clientWidth+1&&e.clientWidth)o.push(e.textContent)}
+   for(const id of ['lgBot','nav']){const r=$(id).getBoundingClientRect();if($('moG').dataset.art==='d'&&r.height&&r.left<G.right&&G.bottom>r.top+2&&G.bottom<r.bottom-2)o.push('halb verdeckt: '+id)}if($('moG').dataset.art==='g'&&G.bottom>K.top+1&&G.right>K.left+1)o.push('liegt auf den Knöpfen');for(const b of $('moG').querySelectorAll('button'))if(b.getBoundingClientRect().height<43.5)o.push('klein: '+b.textContent);return o}).then(o=>assert.deepEqual(o,[],was+at))
  try{
-  // Alle Texte da, kurz und je Thema ein eigener
-  const all=await p.evaluate(()=>LP_SKILLS.map((k,i)=>[k.id,lpMeaning(i+1)]))
-  assert.equal(all.length,48);for(const [id,t] of all){assert.ok(t.trim()&&!/^(lern|motif)\./.test(t),at+' '+id);assert.ok(t.length<=180,at+' '+id+' '+t.length)}
-  // Nur Springergabel und andere Gabeln teilen sich einen Satz, das Motiv ist dasselbe.
-  assert.equal(new Set(all.map(x=>x[1])).size,47,at)
-  for(let id=1+nr;id<=48;id+=von){
-   await p.evaluate(id=>lpFree(id),id);await ready(p);const x=await lies(p),free=await p.evaluate(()=>!!TC.p.lp.free)
-   assert.ok(x,at+' ohne Erklärung: '+all[id-1][0]+(free?' (frei)':''));assert.equal(x.t,all[id-1][1]);assert.ok(x.ganz&&x.breit&&x.still,at+' '+all[id-1][0]+' '+JSON.stringify(x));assert.notEqual(x.auf,'false')
-  }
-  if(out)await p.screenshot({path:path.join(out,`erklaeren-${width}-${theme}.jpg`),quality:84})
-  // Einklappen geht und bleibt
-  await p.evaluate(()=>lpFree(1));await ready(p);const more=p.locator('#otext .comore')
-  if(await more.count()){await more.click();assert.equal(await more.getAttribute('aria-expanded'),'false');await p.evaluate(()=>draw());assert.equal(await more.getAttribute('aria-expanded'),'false');await more.click();assert.equal(await more.getAttribute('aria-expanded'),'true')}
-  // Nach einem falschen Figurenzug steht die Erklärung noch da
-  await p.evaluate(()=>{const m=TC.g.moves({verbose:true}).find(m=>m.from+m.to!==TC.sol[TC.step].slice(0,4)&&m.piece!=='k')||TC.g.moves({verbose:true}).find(m=>m.from+m.to!==TC.sol[TC.step].slice(0,4));tacTap(m.from);tacTap(m.to)});assert.ok(await lies(p),at+' nach Fehler')
-  // Allein gelöst: Danach steht nur noch die Aufgabe da. Fünf misslungene Karten holen den Satz zurück.
-  assert.deepEqual(await p.evaluate(()=>{const s=lpLoad(),q=x=>{s.skills[9]=x;lpStore(s);return lpNew(9)},alt=s.skills[9],f=ok=>({ok,d:hjToday()})
-   const r=[q(undefined),q({attempts:[f(false)]}),q({attempts:[f(false),f(true)]}),q({attempts:[f(false),f(false)],recent:[1]}),q({placed:true})];s.skills[9]=alt;if(!alt)delete s.skills[9];lpStore(s);return r}),[true,true,false,false,false],at)
-  await p.evaluate(()=>{const s=lpLoad();s.skills[2]={...(s.skills[2]||{}),attempts:[{ok:true,d:hjToday()}]};lpStore(s);lpFree(2)});await ready(p);assert.equal(await lies(p),null,at+' schon gekonnt')
-  // Nach der Lösung steht statt einer allgemeinen Frage, worum es ging
-  const ziel=await p.evaluate(()=>LP_SKILLS.findIndex((k,i)=>!lpIntroduction(i+1)&&k.id.startsWith('piece.'))+1);await p.evaluate(id=>lpFree(id),ziel);await ready(p);assert.equal(await solve(p),'solved');assert.ok((await p.locator('#otext').innerText()).replace(/\s+/g,' ').includes(all[ziel-1][1]),at+' nach der Lösung')
-  // In der Probe bleibt alles ohne Hilfe
-  await p.evaluate(()=>{const s=lpLoad();s.probe=null;lpStore(s);lpProbeGo()});await ready(p);assert.equal(await p.evaluate(()=>TC.p.lp.probe===true),true);assert.equal(await lies(p),null,at+' Probe')
-  await lotte(p,at,out&&path.join(out,`lotte-${width}-${theme}.jpg`))
-  assert.deepEqual(p.errors,[],at)
- }finally{await p.close()}
-}
-async function lotte(p,at,bild){
- const start=(id='lotte')=>p.evaluate(id=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp(id),'w','off')},id)
- const nimm=(q)=>p.evaluate(q=>{SP.say='';sel=null;playTap(q);return[SP.say,document.querySelector('#otext').innerText]},q)
- await start();const text=await p.evaluate(()=>Object.fromEntries([...'pnbrqk'].map(t=>[t,T('lotte.'+t)])))
- for(const [t,q] of Object.entries({p:'e2',n:'g1',b:'f1',r:'a1',q:'d1',k:'e1'})){
-  const [say,seen]=await nimm(q);assert.equal(say,text[t],at+' Lotte '+t);assert.ok(say.length<=70,at+' kurz '+say);assert.ok(seen.replace(/\s+/g,' ').includes(say));if(t==='n'&&bild)await p.screenshot({path:bild,quality:84})
-  assert.equal((await nimm(q))[0],'',at+' nur einmal '+t)
- }
- // Nur Lotte, nur für Neulinge: nicht bei Ben, nicht nach gelöster Probe, nicht mit Wertung, nicht für Leute von Lichess.
- const neu=()=>p.evaluate(()=>ls.set('ot-lotte',''))
- await neu();await start('ben');assert.equal((await nimm('e2'))[0],'',at+' Ben')
- await start();for(const f of ["lpLoad().probe={right:2,finished:hjToday()}","HJ.s.from='lichess'","HJ.s.elo=1200;HJ.s.eloN=9"]){
-  assert.equal(await p.evaluate(f=>{const probe=lpLoad().probe,{from,elo,eloN}=HJ.s;const g=lpLoad;if(f.startsWith('lpLoad'))lpLoad=()=>({...g(),probe:{right:2}});else Function('HJ',f)(HJ);SP.say='';sel=null;playTap('e2');const s=SP.say;lpLoad=g;Object.assign(HJ.s,{from,elo,eloN});return s},f),'',at+' '+f)}
- assert.equal((await nimm('e2'))[0],text.p,at+' wieder da')
+  const [ada,ben]=await Promise.all(['ada','ben'].map(auf))
+  /* 1 · An einem Gerät. Die zweite Stufe, gewählt auf der Startseite */
+  await ada.evaluate(()=>zzSeite('Mila','lernen'));await ada.locator('#zzset .zzForm').waitFor();await ada.locator('#zzset [data-wo=hier]').click();await ada.selectOption('#zzL',LINIE);await ada.locator('#zzset [data-z="3"]').click();await ada.locator('#zzset [data-w=ich]').click();await ada.locator('#zzset [data-st=tell]').click()
+  assert.deepEqual(await ada.evaluate(()=>[...document.querySelectorAll('#zzset [data-st]')].filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.textContent)),[],'Alle Stufen sind ganz zu lesen'+at);await bild(ada,'start');await ada.locator('#zzset .btn.pri').click();await ada.waitForFunction(()=>ZZ.lern?.st==='tell')
+  assert.deepEqual(await ada.evaluate(()=>[emZuege(ZZ.lern),ZZ.lern.pfeil]),[[2,5],'e2e4']);await ada.evaluate(()=>['e2e4','e7e5'].forEach(u=>zzZug(u)));assert.equal(await ada.evaluate(()=>moArt()+ZZ.lern.pfeil),'g1f3','Dazwischen zeigt der Pfeil den Zug')
+  await ada.evaluate(()=>zzZug('g1f3'));await art(ada,'d');const [ich]=await ada.evaluate(()=>[zzName('w')]);let g=await gross(ada);assert.ok(g.includes(ich)&&g.includes('Mila'),g);assert.equal(await verraet(ada,2),false,'noch verdeckt'+at);assert.deepEqual(await ada.evaluate(()=>[$('board').inert,ZZ.lern.pfeil]),[true,'']);await passt(ada,'Auftrag');await bild(ada,'eins')
+  // Passt die Frage nicht, gibt es eine andere. Der Zug bleibt derselbe.
+  await knopf(ada,'em.andere');assert.notEqual(await gross(ada),g);assert.equal(await verraet(ada,2),false);await knopf(ada,'em.zeig');assert.equal(await gross(ada),await T(ada,'em.auf',{t:await grund(ada,2)}));assert.ok((await ada.locator('#moG small').innerText()).includes(await T(ada,'em.dann',{n:'Mila'})));await passt(ada,'Auflösung');await bild(ada,'loesung')
+  await ada.locator('#moG .moB button').click();await art(ada,'');assert.deepEqual(await ada.evaluate(()=>[$('board').inert,ZZ.lern.pfeil]),[false,'b8c6'])
+  // Beim nächsten Mal erklärt die andere Person, auch wenn es der letzte Zug ist. Ohne Trainer gibt es die Stufe trotzdem, sie besteht ja daraus.
+  await ada.evaluate(()=>{CO.on=false;['b8c6','f1c4','f8c5'].forEach(u=>zzZug(u))});await art(ada,'d');assert.deepEqual(await ada.evaluate(()=>[ZZ.lern.fertig,emStand().wer]),[true,'b']);assert.equal(await verraet(ada,5),false);await knopf(ada,'em.zeig');await ada.locator('#moG .moB button').click();await art(ada,'')
+  assert.equal((await ada.evaluate(()=>lmGet()['Italienisch (Giuoco Piano)'].learning['w:3'].attempts.at(-1).stage)),'see','zählt wie Ansehen');await ada.evaluate(()=>{CO.on=true;draw()});assert.ok((await sagt(ada)).includes(await T(ada,'zw.e.tell')))
+  // Jede Variante hat etwas zu erklären, immer abwechselnd, und zu jedem Zug eine Frage.
+  if(width===1280)assert.deepEqual(await ada.evaluate(()=>{const o=[];for(const d of DATA)for(const l of d.lines)for(const z of ST_LEARNING.sections(l,'w')){const L={l,halb:Math.min(l.uci.length,2*z)},Z=emZuege(L);if(!Z.length||Z.some((i,k)=>k&&(i-Z[k-1])%2===0||!zugText(l,i)))o.push(l.name+' '+z);ZZ.lern.l=l;for(const i of Z){const F=emFragen(i);if(F.length<3||new Set(F).size!==F.length||F.some(k=>T(k)===k))o.push(l.name+' '+i+F)}}return o}),[])
+  /* 2 · Jeder für sich, über die Nextcloud. Was Vorleseprogramme in der vorigen Runde gehört haben (#ansage), zählt nicht mehr. */
+  const start=async(x={})=>{S.x={id:7,owner:'ada',other:'ben',side:'w',line:LINIE,half:6,stage:'tell',status:'on',moves:['e2e4','e7e5'],notes:{ada:{h:'wenig'},ben:{h:'wenig'}},run:1,rev:1,...x};for(const p of [ada,ben]){await p.evaluate(()=>{$('ansage').replaceChildren();return soLoad().then(()=>zfGo(SO.pairs[0]))});await p.waitForFunction(()=>mode==='duo'&&ZZ.fern&&zzZahl()===2)}}
+  await start();const w=await grund(ada,2);assert.ok((await sagt(ada)).includes(w)&&(await sagt(ada)).includes(await T(ada,'em.danach',{n:NAME.ben})));assert.equal(await sagt(ben),await T(ben,'em.gleich',{n:NAME.ada}));assert.equal(await verraet(ben,2),false);assert.equal(await ada.evaluate(()=>ZZ.lern.pfeil),'g1f3');await bild(ada,'vorher')
+  await ada.evaluate(()=>zzZug('g1f3'));await art(ada,'d');assert.ok((await ada.locator('#moG .moN').innerText()).includes(w));await passt(ada,'Erklären');await ada.locator('#moG .moText').fill('Er greift <b>e5</b> an');await hol(ada);await ada.waitForFunction(()=>!ZZ.fern.offen&&!ZZ.fern.laeuft);assert.equal(await ada.locator('#moG .moText').inputValue(),'Er greift <b>e5</b> an','Beim Schreiben geht nichts verloren'+at);await bild(ada,'schreiben')
+  // Die wartende Person bekommt eine Frage vom Trainer, mit Antworten. Was Ada schreibt, kommt dazu.
+  await hol(ben);await art(ben,'d');assert.equal((await tasten(ben)).length,3);assert.equal(await verraet(ben,2),false);await passt(ben,'Frage');await knopf(ada,'em.fertig');await ada.waitForFunction(()=>ZZ.lern.em.ich.n===3);assert.equal(await gross(ada),await T(ada,'em.warte',{n:NAME.ben}));await ada.waitForFunction(()=>!ZZ.fern.notiz&&!ZZ.fern.laeuft)
+  await hol(ben);await ben.waitForFunction(()=>$('moG').innerText.includes('Er greift <b>e5</b> an'));assert.equal(await verraet(ben,2),false,'auch jetzt noch nicht'+at);await passt(ben,'Frage mit Erklärung');await bild(ben,'frage');await ben.locator('#moG .moB button').first().click();assert.deepEqual(await tasten(ben),[await T(ben,'em.ok')]);await knopf(ben,'em.ok')
+  // Beide fertig: Jetzt steht die Erklärung des Trainers bei beiden. Der Server hat sie nie gesehen.
+  await ben.waitForFunction(()=>!emStand().offen);assert.ok((await gross(ben)).includes(w));await ben.waitForFunction(()=>!ZZ.fern.notiz&&!ZZ.fern.laeuft);await hol(ada);await ada.waitForFunction(()=>emStand()&&!emStand().offen);assert.ok((await gross(ada)).includes(w));assert.equal(JSON.stringify(S.posts).includes(w),false);await passt(ben,'Vergleich');await bild(ben,'vergleich')
+  for(const p of [ada,ben]){await p.locator('#moG .moB button').click();await art(p,'')};assert.deepEqual([await ada.evaluate(()=>ZZ.lern.pfeil),await ben.evaluate(()=>ZZ.lern.pfeil)],['','b8c6'])
+  // Warten muss niemand: Überspringen geht jederzeit weiter. Danach ist die Rolle getauscht.
+  await start({moves:['e2e4','e7e5'],run:2,rev:50});await ada.evaluate(()=>zzZug('g1f3'));await ada.waitForFunction(()=>!ZZ.fern.offen);await hol(ben);await art(ben,'d');await ben.locator('#moG .moB button').first().click();await knopf(ben,'em.ok');assert.equal(await gross(ben),await T(ben,'em.warte',{n:NAME.ada}));await ben.locator('#moG .moB button').click();await art(ben,'');await ben.evaluate(()=>zzZug('b8c6'));await ben.waitForFunction(()=>!ZZ.fern.offen);await hol(ada);await ada.waitForFunction(()=>zzZahl()===4);await art(ada,'')
+  await ada.evaluate(()=>zzZug('f1c4'));await ada.waitForFunction(()=>!ZZ.fern.offen);await hol(ben);await ben.waitForFunction(()=>zzZahl()===5);assert.ok((await sagt(ben)).includes(await grund(ben,5)));assert.equal(await sagt(ada),await T(ada,'em.gleich',{n:NAME.ben}))
+  /* 3 · Zwei Handys, ein Brett: Das Gespräch steht auf beiden, jeder liest nur das Eigene. */
+  await start({run:3,rev:90,notes:{ada:{h:'wenig',b:2},ben:{h:'wenig',b:1}}});await verbinde(ada);await ada.evaluate(()=>{const s=ebStellung(ZZ.g.fen());for(let i=0;i<64;i++)B.setz(bgFeld(i),s[i]);FB.push()});for(const p of [ada,ben])await art(p,'g');assert.ok((await gross(ada)).includes(w));assert.equal(await gross(ben),await T(ben,'em.gleich',{n:NAME.ada}));await passt(ada,'Nur für dich');await bild(ada,'brett-vorher')
+  await ada.evaluate(()=>B.zieh('g1f3','N'));await ada.waitForFunction(()=>zzZahl()===3&&!ZZ.fern.offen);await hol(ben);await ben.waitForFunction(()=>zzZahl()===3);assert.equal(await ada.locator('.moText').count(),0,'Am selben Brett redet man');assert.deepEqual(await tasten(ben),[await T(ben,'em.ok'),await T(ben,'em.andere')]);assert.equal(await verraet(ben,2),false);for(const [p,n] of [[ada,'erklaert'],[ben,'fragt']]){await passt(p,n);await bild(p,'brett-'+n)}
+  await knopf(ben,'em.ok');await knopf(ada,'em.fertig');for(const p of [ben,ada]){await p.waitForFunction(()=>!ZZ.fern.notiz&&!ZZ.fern.laeuft);await hol(p)}for(const p of [ada,ben]){await p.waitForFunction(()=>emStand()&&!emStand().offen);assert.ok((await gross(p)).includes(w));await passt(p,'Auflösung am Brett')}await bild(ben,'brett-loesung')
+  // Wer am Brett einfach weiterzieht, braucht kein „Weiter“. Bens nächsten Zug zum Erklären verrät Adas Gerät nicht.
+  await ada.evaluate(()=>{B.zieh('b8c6','n')});await ada.waitForFunction(()=>zzZahl()===4&&!ZZ.fern.offen);await ada.evaluate(()=>B.zieh('f1c4','B'));await ada.waitForFunction(()=>zzZahl()===5&&!ZZ.fern.offen);await hol(ben);await ben.waitForFunction(()=>zzZahl()===5);assert.equal(await ada.evaluate(()=>ZZ.lern.pfeil),'');assert.equal(await verraet(ada,5),false);assert.ok((await gross(ben)).includes(await grund(ben,5)))
+  assert.deepEqual(errors,[])
+ }catch(e){if(out)for(const [i,p] of P.entries())await p.screenshot({path:path.join(out,`erklaeren-rot-${i}-${lang}-${width}.png`)}).catch(()=>{});throw Object.assign(e,{message:e.message+at+' '+errors.join('\n')})}finally{for(const p of P)await p.context().close()}
 }

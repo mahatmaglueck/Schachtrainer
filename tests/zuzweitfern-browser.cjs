@@ -1,10 +1,15 @@
 /* Gemeinsam üben, jeder am eigenen Gerät (Ticket 251): einladen, zusagen, abwechselnd ziehen, Pause, nächste Stufe, elektronisches Brett, beenden.
    Zwei Konten mit einem nachgebauten Server. Was der echte erlaubt und dass er Fehler und Tipps der anderen Person nie verrät, prüfen tests/pairs.php und tests/echte-nextcloud.cjs. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs')
+const {server,seed}=require('./browser-fixture.cjs'),{antworte}=require('./modi-browser.cjs'),{fake}=require('./brettgeraet-browser.cjs')
 const NAME={ada:'Ada Muster',ben:'Ben Beispiel',cem:'Cem'},LINIE='e4|Italienisch (Giuoco Piano)'
-const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0}
- const sicht=u=>{const x=Z.x,own=x.owner===u,my=own===(x.side==='w')?'w':'b',n=x.moves.length;return{id:x.id,status:x.status,own,with:{uid:own?x.other:x.owner,name:NAME[own?x.other:x.owner]},my,line:x.line,half:x.half,stage:x.stage,moves:[...x.moves],turn:x.status==='on'&&(n%2?'b':'w')===my&&(x.stage==='free'||n<x.half),note:(({h,...n})=>n)(x.notes[u]||{}),help:[x.notes[u]?.h||'',x.notes[own?x.other:x.owner]?.h||''],run:x.run,rev:x.rev,since:1,updated:x.rev}}
+// los: wer den Geheimauftrag bekommt und mit welcher Nummer. Die Nummer bleibt, was auch immer das Gerät schickt.
+const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0,los:['ada',1]},merk=(x,u,b)=>{const {s,b:t,f}=x.notes[u]||{},e=weiter(x,u,b);x.notes[u]={...b.note,...(t?{b:t,f:hoch(f,b.note.f)}:{}),...(s?{s}:{})};delete x.notes[u].e;if(e.n)x.notes[u].e=e
+  // Am gemeinsamen Brett (#302) meldet das verbundene Gerät auch, was bei der anderen Person danebenging.
+  if(b.beside&&tisch(x,u)){const w=x.owner===u?x.other:x.owner,n=x.notes[w];x.notes[w]={t:[],...n,f:hoch(n.f,b.beside.f),m:b.beside.m}}},
+ told=(x,u)=>x.stage==='tell'&&x.notes[u]?.e||{n:0,w:''},weiter=(x,u,b)=>{const a=told(x,u),e=b.note?.e;return !e||x.stage!=='tell'||e.n<a.n||e.n>x.moves.length?a:{n:e.n,w:e.w||(e.n>a.n?'':a.w)}},
+ hoch=(a={},b={})=>Object.fromEntries([...new Set([...Object.keys(a),...Object.keys(b)])].map(k=>[k,Math.max(a[k]||0,b[k]||0)])),tisch=(x,u)=>x.notes[u]?.b===2&&!!x.notes[x.owner===u?x.other:x.owner]?.b
+ const sicht=u=>{const x=Z.x,own=x.owner===u,my=own===(x.side==='w')?'w':'b',n=x.moves.length;return{id:x.id,status:x.status,own,with:{uid:own?x.other:x.owner,name:NAME[own?x.other:x.owner]},my,line:x.line,half:x.half,stage:x.stage,moves:[...x.moves],turn:x.status==='on'&&(n%2?'b':'w')===my&&(x.stage==='free'||n<x.half),note:(({h,b,e,...n})=>n)(x.notes[u]||{}),table:[u,own?x.other:x.owner].map(k=>x.notes[k]?.b||0),told:[u,own?x.other:x.owner].map(k=>told(x,k)),help:[x.notes[u]?.h||'',x.notes[own?x.other:x.owner]?.h||''],run:x.run,rev:x.rev,since:1,updated:x.rev}}
  return Object.assign(Z,{sicht,async route(p,u){await p.route(/\/api\/(pairs|tasks|players|matches$)/,async r=>{const q=r.request(),url=new URL(q.url()),w=url.pathname,m=q.method(),b=q.postDataJSON()||{},x=Z.x,ok=json=>r.fulfill({json}),nein=s=>r.fulfill({status:s,json:{detail:'x'}}),da=x&&[x.owner,x.other].includes(u)
   if(Z.aus)return r.abort();if(m!=='GET')Z.posts.push([u,m,w.replace(/^.*\/api/,''),b])
   if(w.endsWith('/players'))return ok(Object.entries(NAME).filter(([k,n])=>k!==u&&n.toLowerCase().includes(url.searchParams.get('q').toLowerCase())).map(([id,name])=>({id,name})))
@@ -14,15 +19,17 @@ const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0}
   if(!da||!w.includes('/pairs/'+x.id))return nein(404);if(m==='GET')return ok(sicht(u))
   if(m==='DELETE'){if(x.status==='on')x.status='end';else if(x.owner===u)Z.x=null;x.rev++;return ok({ok:true})}
   if(w.endsWith('/me')){x.status=b.join?'on':'no';x.rev++;return ok(sicht(u))}
-  if(w.endsWith('/note')){if(b.run!==x.run)return nein(404);x.notes[u]=b.note;return ok({ok:true})}
-  if(w.endsWith('/move')){if(!sicht(u).turn||b.run!==x.run||b.n!==x.moves.length)return nein(409);x.moves.push(b.move);if(x.stage!=='free')x.notes[u]=b.note;x.rev++;return ok(sicht(u))}
-  if(w.endsWith('/next')){if(b.rev!==x.rev||x.stage!=='free'&&x.moves.length<x.half)return nein(409);x.rev++;x.stage=b.stage;if(b.stage!=='free'){x.moves=[];for(const k in x.notes)x.notes[k]={h:x.notes[k].h};x.run++;if(b.swap)x.side=x.side==='w'?'b':'w'}return ok(sicht(u))}
+  if(w.endsWith('/note')){if(b.run!==x.run)return nein(404);merk(x,u,b);return ok({ok:true})}
+  if(w.endsWith('/table')){for(const k of b.how?[u]:[x.owner,x.other])x.notes[k]={...x.notes[k],b:b.how};x.rev++;return ok(sicht(u))}
+  if(w.endsWith('/move')){if(!(sicht(u).turn||tisch(x,u)&&x.status==='on'&&(x.stage==='free'||x.moves.length<x.half))||b.run!==x.run||b.n!==x.moves.length)return nein(409);x.moves.push(b.move);if(x.stage!=='free')merk(x,u,b);x.rev++;return ok(sicht(u))}
+  if(w.endsWith('/next')){if(b.rev!==x.rev||x.stage!=='free'&&x.moves.length<(x.stage==='secret'?2:x.half))return nein(409);x.rev++;x.stage=b.stage;if(b.stage!=='free'){x.moves=[];for(const k in x.notes)x.notes[k]={h:x.notes[k].h,...(x.notes[k].b?{b:x.notes[k].b}:{})};if(b.stage==='secret')x.notes[Z.los[0]]={...x.notes[Z.los[0]],s:Z.los[1]};x.run++;if(b.swap)x.side=x.side==='w'?'b':'w'}return ok(sicht(u))}
   return nein(404)})}})}
 module.exports=async function zuzweitfern(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99}})
  await Promise.all([[390,844,'light','de'],[1280,900,'dark','de'],[320,640,'light','ru']].map(r=>one(browser,out,...r)))
  console.log('PASS: Gemeinsam üben an zwei Geräten: Einladung, Züge, Pause, Fehler nur bei einem selbst, Stufen, elektronisches Brett, Ende')
 }
+Object.assign(module.exports,{neuerServer,NAME})
 async function one(browser,out,width,height,theme,lang){
  const S=neuerServer(),P=[],errors=[],at=' bei '+lang+' '+width
  // Jedes Konto mit eigenem Browserspeicher
@@ -34,7 +41,7 @@ async function one(browser,out,width,height,theme,lang){
   ganz=async(p,was)=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),was+' passt in die Breite'+at),
   gross=async(p,sel)=>assert.deepEqual(await p.evaluate(s=>[...document.querySelectorAll(s+' :is(button,input,select)')].filter(b=>b.checkVisibility()&&b.getBoundingClientRect().height<43.5).map(b=>b.outerHTML.slice(0,120)),sel),[],'Alles ist groß genug zum Tippen'+at),
   feld=async(p,f)=>{const r=await p.evaluate(f=>{const o=document.querySelector('#board cg-board').getBoundingClientRect(),x='abcdefgh'.indexOf(f[0]),y=+f[1]-1;return[o.left+(flip?7.5-x:x+.5)*o.width/8,o.top+(flip?y+.5:7.5-y)*o.height/8]},f);await p.mouse.click(...r)},
-  zieh=async(p,u)=>{await feld(p,u.slice(0,2));await feld(p,u.slice(2,4))},stand=p=>p.evaluate(()=>[ZZ.lern?.st||'free',zzZahl(),!!ZZ.lern?.fertig]),sagt=p=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerText.replace(/\s+/g,' ').trim()||''),
+  zieh=async(p,u)=>{await antworte(p);await feld(p,u.slice(0,2));await feld(p,u.slice(2,4))},stand=p=>p.evaluate(()=>[ZZ.lern?.st||'free',zzZahl(),!!ZZ.lern?.fertig]),sagt=p=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerHTML.replace(/<br>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()||''),
   bis=async(p,n)=>{await p.evaluate(()=>zfTakt(0));await p.waitForFunction(n=>zzZahl()===n&&!ZZ.fern.offen,n)},zug=async(p,u,q)=>{const n=await p.evaluate(()=>zzZahl());await zieh(p,u);await bis(p,n+1);await bis(q,n+1)},
   taste=async(p,k)=>{const b=p.locator(`#spKreise [data-kr="${k}"]`);if(await b.isVisible())return b.click();await p.locator('#spKreise [data-krmehr]').click();await p.locator('#krMenue [data-km]',{hasText:await b.getAttribute('aria-label')}).click()},
   tasten=p=>p.evaluate(()=>KS.L.map(x=>x.k)),pfeil=p=>p.evaluate(()=>extArrows().map(a=>a[1]).join()),lm=p=>p.evaluate(()=>lmGet()['Italienisch (Giuoco Piano)']?.learning||{}),

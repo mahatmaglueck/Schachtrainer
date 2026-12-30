@@ -37,6 +37,8 @@ function blasePaint(id, an, c, mood) {
 }
 // „Gegen einen Gegner spielen“, sobald 73d-gegner.js da ist
 let ggDa = () => '';
+// „Brett zeigen“, sobald 73h-modi.js da ist
+let moDa = () => '';
 function krPaint() {
   if (mode !== 'study') blasePaint('ocob', false);
   const el = $('spKreise'),
@@ -51,6 +53,7 @@ function krPaint() {
       ? `<button type="button" class="kr krCo${CO.on ? ' on' : ''}" data-kr="co" aria-pressed="${!!CO.on}" aria-label="${esc(wort)}" title="${esc(wort)}"><span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + t.id))}')" aria-hidden="true"></span><span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
       : '') +
       ggDa() +
+      moDa() +
       bgKnopf(),
   );
   krSetzen($('krVornZ'), ggDa() + bgKnopf());

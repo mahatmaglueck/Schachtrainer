@@ -44,7 +44,7 @@ namespace {
 	check([$x['status'], $x['own'], $x['my'], $x['turn'], $x['with'], $x['moves'], $x['stage'], $x['half']] === ['ask', true, 'w', false, ['uid' => 'ben', 'name' => 'Ben'], [], 'guide', 6], 'eingeladen: ' . json_encode($x));
 	$b = $als('ben')->index()->data['pairs']; check(count($b) === 1 && [$b[0]['own'], $b[0]['my'], $b[0]['with']['name'], $b[0]['line']] === [false, 'b', 'Ada', $linie], 'Ben sieht sie');
 	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1) => $als($u)->move($id, $m, $run, $n, $nt);
-	check($zug('ada', 'e2e4', 0)->status === 409, 'vor der Zusage zieht niemand');
+	check($zug('ada', 'e2e4', 0)->status === 409 && $als('ada')->table($id, 2)->status === 409, 'vor der Zusage zieht niemand');
 	// Fremde sehen und ändern nichts, und niemand sagt für sich selbst zu.
 	foreach (['cem', null] as $f) { $k = $als($f); check([$k->look($id)->status, $k->answer($id, true)->status, $k->move($id, 'e2e4', 1, 0)->status, $k->remember($id, 1)->status, $k->next($id, 'see', false, 1)->status, $k->end($id)->status] === [404, 404, 404, 404, 404, 404], 'Fremde'); }
 	check($als('ada')->answer($id, true)->status === 404 && $als('ben')->answer($id, true)->data['status'] === 'on', 'nur Ben sagt zu');
@@ -81,6 +81,17 @@ namespace {
 	// Nach einem Matt zieht niemand mehr.
 	$db->pdo->exec("UPDATE st_pairs SET stage = 'free', moves = 'f2f3 e7e5 g2g4 d8h4' WHERE id = $id"); check($zug('ben', 'a2a3', 4, [], 3)->status === 409, 'Matt');
 
+	// Geheimauftrag: Das Los trifft genau eine Person, und nur sie erfährt davon. Nach der Antwort geht es weiter, auch vor dem Ende der Variante.
+	$db->pdo->exec("UPDATE st_pairs SET moves = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5', stage = 'recall' WHERE id = $id"); $los = ['ada' => 0, 'ben' => 0]; $lauf = 3;
+	for ($i = 0; $i < 60; $i++) {
+		$x = $als('ada')->next($id, 'secret', false, $als('ada')->look($id)->data['rev']); check($x->status === 200 && $x->data['stage'] === 'secret' && $x->data['run'] === ++$lauf, 'Auftrag ' . $i);
+		$s = array_map(fn (string $u) => $note($als($u)->look($id)->data)['s'] ?? 0, ['ada' => 'ada', 'ben' => 'ben']); check(count(array_filter($s)) === 1, 'genau einer: ' . json_encode($s)); $wer = array_search(max($s), $s, true); $los[$wer]++;
+		$andere = $wer === 'ada' ? 'ben' : 'ada'; foreach ([$als($andere)->look($id)->data, $als($andere)->index()->data['pairs'][0]] as $d) { check($note($d) === [] && array_keys($d) === array_keys($als($wer)->look($id)->data), 'die andere Person merkt nichts: ' . json_encode($d)); }
+		$w = $x->data['my'] === 'w' ? 'ada' : 'ben'; $b = $w === 'ada' ? 'ben' : 'ada'; check($zug($w, 'e2e4', 0, ['f' => ['0' => 1], 's' => 7], $lauf)->status === 200 && $als('ada')->next($id, 'secret', false, $als('ada')->look($id)->data['rev'])->status === 409, 'noch hat niemand geantwortet');
+		check(($note($als($wer)->look($id)->data)['s'] ?? 0) === $s[$wer] && !isset($note($als($andere)->look($id)->data)['s']), 'das Los bleibt, und niemand gibt sich selbst eins'); check($zug($b, 'e7e5', 1, [], $lauf)->status === 200, 'Antwort');
+	}
+	check(min($los) > 5, 'mal die eine, mal die andere: ' . json_encode($los)); $x = $als('ada')->next($id, 'see', false, $als('ada')->look($id)->data['rev'])->data; check($note($x) === [] && $note($als('ben')->look($id)->data) === [], 'danach ist das Los weg');
+
 	// Eine Stellung ausspielen: nur eine erlaubte und nur frei. Schwarz am Zug fängt an, von vorn geht es jederzeit, auch mit getauschten Farben.
 	$st = 'fen|4k3/8/8/8/8/8/4P3/4K3 b - -';
 	foreach ([['ben', $st, 6, 'free', 'w'], ['ben', $st, 0, 'see', 'w'], ['ben', 'fen|', 0, 'free', 'w'], ['ben', 'fen|Unsinn', 0, 'free', 'w'], ['ben', 'fen|4k3/8/8/8/8/8/8/8 w - -', 0, 'free', 'w'], ['ben', 'fen|7k/5Q2/6K1/8/8/8/8/8 b - -', 0, 'free', 'w'], ['ben', $st, 0, 'free', 'x'], ['ada', $st, 0, 'free', 'w']] as $x) {
@@ -93,6 +104,41 @@ namespace {
 	$x = $als('ben')->next($id, 'free', true, $rev)->data; check([$x['moves'], $x['run'], $x['my'], $x['turn'], $x['stage']] === [[], 2, 'w', false, 'free'] && $als('ada')->next($id, 'free', false, $rev)->status === 409 && $zug('ada', 'e8d7', 0, [], 2)->status === 200, 'von vorn mit getauschten Farben: ' . json_encode($x));
 	check($als('ada')->end($id)->status === 200, 'Stellung beendet'); $als('ben')->end($id); $id = $alt; $zug = $alt_zug;
 
+	// Ein Brett für beide (#302): Erst wenn beide zusagen, meldet das verbundene Gerät auch die Züge der anderen Person. Was sie falsch macht, liest nur sie.
+	$alt = $id; $id = $als('ada')->create('ben', $linie, 6, 'guide', 'w')->data['id']; $als('ben')->answer($id, true); $tisch = fn (string $u): array => $als($u)->look($id)->data['table'];
+	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1, array $da = []) => $als($u)->move($id, $m, $run, $n, $nt, $da);
+	check($tisch('ada') === [0, 0] && $als('cem')->table($id, 1)->status === 404 && $als('ada')->table($id, 3)->status === 409 && $als('ada')->table($id, -1)->status === 409, 'nur die beiden und nur sinnvolle Angaben');
+	check($als('ada')->table($id, 2)->data['table'] === [2, 0] && $tisch('ben') === [0, 2] && $zug('ada', 'e2e4', 0)->status === 200 && $zug('ada', 'e7e5', 1)->status === 409, 'ohne Zusage zieht Ada nur für sich');
+	$als('ada')->remember($id, 1, [], ['f' => ['1' => 4], 'm' => 'a7a6']); check($note($als('ben')->look($id)->data) === [], 'ohne Zusage meldet Ada nichts über Ben');
+	check($als('ben')->table($id, 1)->data['table'] === [1, 2] && $zug('ben', 'e7e5', 1)->status === 200 && $zug('ben', 'g1f3', 2)->status === 409, 'Bens Gerät ist nicht verbunden und meldet nur Ben');
+	check($zug('ada', 'g1f3', 2)->status === 200, 'Ada zieht selbst'); $vor = json_encode($als('ada')->look($id)->data);
+	check($als('ada')->remember($id, 1, [], ['f' => ['3' => 1, '2' => 9, '77' => 1, 'x' => 1], 'm' => 'b8a6', 's' => 5])->status === 200, 'Ben hat danebengegriffen');
+	check($note($als('ben')->look($id)->data) === ['f' => ['3' => 1], 't' => [], 'm' => 'b8a6'] && $note($als('ada')->look($id)->data)['f'] === [], 'nur Ben liest es, und nur an seinen Zügen: ' . json_encode($als('ben')->look($id)->data));
+	check(json_encode($als('ada')->look($id)->data['table']) === '[2,1]' && !str_contains(json_encode($als('ada')->look($id)->data), 'b8a6') && !str_contains(json_encode($als('ada')->index()->data), 'b8a6') && !str_contains($vor, 'b8a6'), 'Ada bekommt es nie zurück');
+	$als('ada')->remember($id, 1, [], ['f' => ['3' => 1], 'm' => 'quatsch']); check($note($als('ben')->look($id)->data)['m'] === 'b8a6', 'nur Züge');
+	// Bens Gerät weiß noch nichts von dem Fehlversuch und schickt einen Tipp. Beides bleibt.
+	$als('ben')->remember($id, 1, ['f' => [], 't' => [3], 'h' => 'viel']); check($note($als('ben')->look($id)->data) === ['f' => ['3' => 1], 't' => [3]] && $tisch('ben') === [1, 2], 'nichts geht verloren: ' . json_encode($als('ben')->look($id)->data));
+	$x = $zug('ada', 'b8c6', 3, [], 1, ['f' => ['3' => 2], 'm' => 'b8a6']); check($x->status === 200 && $x->data['moves'] === array_slice($U, 0, 4) && $note($als('ben')->look($id)->data)['f'] === ['3' => 2], 'Bens Zug kommt von Adas Gerät');
+	check($zug('ada', 'b8c6', 3)->status === 409 && $zug('ada', 'f1c4', 4)->status === 200 && $zug('ada', 'f8c5', 5)->status === 200, 'jeder Zug einmal');
+	$x = $als('ben')->next($id, 'recall', true, $als('ben')->look($id)->data['rev'])->data; check($x['table'] === [1, 2] && $x['help'][0] === 'viel' && $note($x) === [] && $zug('ada', 'e2e4', 0, [], 2)->status === 200, 'gilt auch in der nächsten Stufe und mit getauschten Farben');
+	check($als('ben')->table($id, 0)->data['table'] === [0, 0] && $tisch('ada') === [0, 0] && $als('ben')->look($id)->data['help'][0] === 'viel' && $zug('ada', 'g1f3', 2, [], 2)->status === 409, 'Sagt eine Person nein, gilt es für beide nicht mehr');
+	$rev = $als('ada')->look($id)->data['turn']; check($rev && $zug('ada', 'e7e5', 1, [], 2)->status === 200 && $zug('ada', 'g1f3', 2, [], 2)->status === 409, 'danach zieht jeder wieder nur für sich');
+	$als('ada')->end($id); $id = $alt; $zug = $alt_zug;
+
+	// Erklär es mir (#246): Beide sehen, wer fertig ist und was geschrieben wurde. Voraus geht es nur so weit, wie gezogen ist, zurück nie.
+	$alt = $id; $id = $als('ada')->create('ben', $linie, 6, 'tell', 'w')->data['id']; $als('ben')->answer($id, true); $gesagt = fn (string $u): array => $als($u)->look($id)->data['told'];
+	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1) => $als($u)->move($id, $m, $run, $n, $nt); $nichts = ['n' => 0, 'w' => ''];
+	foreach (array_slice($U, 0, 3, true) as $n => $u) { check($zug($n % 2 ? 'ben' : 'ada', $u, $n)->status === 200, 'Zug ' . $n); }
+	check($gesagt('ada') === [$nichts, $nichts], 'noch nichts erklärt'); $als('ada')->remember($id, 1, ['e' => ['n' => 4, 'w' => 'zu früh']]); check($gesagt('ada') === [$nichts, $nichts], 'nicht voraus');
+	$als('ada')->remember($id, 1, ['e' => ['n' => 3, 'w' => "  Er greift\n<b>e5</b> an \u{0}" . str_repeat('ä', 300)]]); [$x] = $gesagt('ada');
+	check($x['n'] === 3 && str_starts_with($x['w'], 'Er greift <b>e5</b> an ä') && mb_strlen($x['w']) === 200 && $gesagt('ben') === [$nichts, $x], 'eine Zeile, nicht zu lang: ' . json_encode($x));
+	check(!isset($als('ada')->look($id)->data['note']->e) && $als('cem')->remember($id, 1, ['e' => ['n' => 3, 'w' => 'x']])->status === 404, 'nur die beiden');
+	foreach ([['n' => 2, 'w' => 'zurück'], ['n' => 3, 'w' => ''], ['n' => '3', 'w' => 'x'], 'quatsch', ['w' => 'x']] as $e) { $als('ada')->remember($id, 1, ['e' => $e]); check($gesagt('ada')[0] === $x, 'bleibt: ' . json_encode($e)); }
+	$als('ben')->remember($id, 1, ['e' => ['n' => 3, 'w' => ['x']]]); check($gesagt('ada') === [$x, ['n' => 3, 'w' => '']] && $zug('ben', $U[3], 3, ['e' => ['n' => 3, 'w' => '']])->data['told'][0]['n'] === 3, 'beide fertig, und der Zug ändert nichts daran');
+	foreach (array_slice($U, 4, null, true) as $n => $u) { check($zug($n % 2 ? 'ben' : 'ada', $u, $n)->status === 200, 'Zug ' . $n); }
+	$x = $als('ada')->next($id, 'guide', false, $als('ada')->look($id)->data['rev'])->data; $als('ada')->remember($id, 2, ['e' => ['n' => 0, 'w' => 'x']]); check($x['told'] === [$nichts, $nichts] && $gesagt('ben') === [$nichts, $nichts], 'in der nächsten Stufe ist alles weg');
+	$als('ada')->end($id); $id = $alt; $zug = $alt_zug;
+
 	// Beenden: Es verschwindet bei beiden aus der Liste, wer es offen hat, sieht das Ende.
 	check($als('ben')->end($id)->status === 200 && $als('ada')->index()->data['pairs'] === [] && $als('ada')->look($id)->data['status'] === 'end', 'beendet');
 	// Ablehnen: Nur wer eingeladen hat, sieht es noch, bis er es wegräumt. Eine neue Einladung ersetzt die alte.
@@ -102,5 +148,5 @@ namespace {
 	// Aufräumen: Einladungen nach einem Monat, laufende Übungen erst nach einem halben Jahr
 	$db->pdo->exec('DELETE FROM st_pairs'); $jetzt = time(); $alt = $als('ada')->create('ben', $linie, 6, 'see', 'w')->data['id']; $an = $als('ada')->create('cem', $linie, 6, 'see', 'w')->data['id']; $als('cem')->answer($an, true);
 	$pairs->clean($jetzt); check($zahl() === 2, 'Frisches bleibt'); $pairs->clean($jetzt + 40 * 86400); check($als('ada')->look($alt)->status === 404 && $als('cem')->look($an)->status === 200, 'nach 40 Tagen'); $pairs->clean($jetzt + 200 * 86400); check($zahl() === 0, 'nach 200 Tagen');
-	echo "Gemeinsam üben: Einladung, Züge und Stufen für beide gleich, Fehler und Tipps bleiben bei jedem selbst\n";
+	echo "Gemeinsam üben: Einladung, Züge und Stufen für beide gleich, Fehler, Tipps und der Geheimauftrag bleiben bei jedem selbst\n";
 }

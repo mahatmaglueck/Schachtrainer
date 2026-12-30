@@ -612,7 +612,7 @@ function tvDefaultTheme(r) {
   return r < 1300 ? 'hangingPiece' : r < 1700 ? 'fork' : 'discoveredAttack';
 }
 function tvTheme(k, o) {
-  const t = T('theme.' + k);
+  const t = T(k.startsWith('bs-') ? k.replace('-', '.') : 'theme.' + k);
   return t == 'theme.' + k ? (o && o.name) || k : t;
 }
 const TVICO = { open: '♞', mid: '⚔️', end: '♚', tac: '🧩', safe: '🛡️' };

@@ -488,7 +488,7 @@ function coFly(mood, sq, o) {
   }
 }
 /* Frage direkt auf dem Brett, nur wenn die Stellung dafür nicht gebraucht wird: Umwandlung und Partieende.
-   Die Warnung vor einem Fehler steht dagegen in der Sprechblase unter dem Brett (coReview). */
+   Die Warnung vor einem Fehler (coReview) legt 73h-modi.js über das Brett, ein Auge zeigt die Stellung. */
 function coAsk(mood, sq, text, btns, who) {
   try {
     cofCancel();

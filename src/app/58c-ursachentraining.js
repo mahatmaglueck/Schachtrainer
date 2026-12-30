@@ -1,5 +1,5 @@
 /* ================= Zu jeder Ursache das passende Training (#269) =================
-   Kommt eine Ursache in mindestens drei der letzten fünf Partien vor (uwMuster), steht auf „Heute“ eine Karte: was du übst und warum.
+   Kommt eine Ursache in mindestens drei der letzten fünf Partien vor (uwMuster) oder zusammen mit Übungstagen dreimal (ixBedarf), steht auf „Heute“ eine Karte: was du übst und warum.
    Geübt werden Lernkarten mit eigener Denkfrage, bei Zeitnot eine Partie mit mehr Zeit. Danach ruht die Karte zwei Tage.
    Die Karten selbst kommen nach ihrem Plan wieder. Ob es hilft, zeigen die nächsten Partien: Dann ist das Muster weg. */
 const UT_PAUSE = 2,
@@ -14,7 +14,7 @@ const UT_PAUSE = 2,
   };
 // Die Ursache, die der Tagesplan der Lernkarten berücksichtigt (lpCause in 59-karten.js)
 function uwThema() {
-  const m = uwMuster(uwPartien());
+  const m = ixBedarf();
   return m?.art === 'da' ? m.c : '';
 }
 // Übersehen wird, was weit weg steht oder rückwärts geht: der erste eigene Zug der Lösung führt über fünf Felder oder zurück.
@@ -34,7 +34,7 @@ function utKarten(c) {
       const passt = lpFreeRows(id, true).filter(r => s.cards[r[0]]?.day !== heute && (c !== 'miss' || utWeit(r)));
       // Verrechnet: eine Aufgabe, die einen Zug weiter geht als sonst, wo das Thema so weit reicht
       if (c === 'calc') {
-        const n = Math.min(lpStufe(s, id) + 1, LP_LEITER[id]?.[1] || 0);
+        const n = Math.min(ixMeist('calc') || lpStufe(s, id) + 1, LP_LEITER[id]?.[1] || 0);
         passt.sort((a, b) => Math.abs(lpTiefe(id, a[0]) - n) - Math.abs(lpTiefe(id, b[0]) - n));
       }
       return passt.slice(0, 3).map((r, i) => ({ id, key: r[0], free: true, cause: c, i, fern: Math.abs(r[3] - elo) }));
@@ -61,14 +61,15 @@ function utPartie() {
 // Eine angefangene Runde behält ihre Aufgaben, bis sie fertig ist.
 let utStand = null;
 function utKarte() {
-  const m = uwMuster(uwPartien()),
+  const m = ixBedarf(),
     war = HJ.s.ut;
   if (m?.art !== 'da' || (war?.c === m.c && hjToday(UT_PAUSE - 1) <= war.d)) return null;
   const zeit = m.c === 'zeit';
   if (!zeit && (utStand?.c !== m.c || utStand.d !== hjToday()))
     utStand = { c: m.c, d: hjToday(), cards: utKarten(m.c) };
   if (!zeit && !utStand.cards.length) return null;
-  const brett = zeit ? null : artCard(utStand.cards[0]);
+  const brett = zeit ? null : artCard(utStand.cards[0]),
+    tief = m.c === 'calc' && ixMeist('calc');
   return {
     id: 'ursache',
     line: T('uw.' + m.c),
@@ -76,7 +77,9 @@ function utKarte() {
     ...(brett?.fen ? { brett } : {}),
     t: T('ut.' + m.c),
     r: '',
-    p: T('ut.grund', { n: m.n, m: UW_FENSTER }),
+    p:
+      (m.t ? T('ix.beides', m) : T('ut.grund', { n: m.n, m: UW_FENSTER })) +
+      (tief ? ' ' + T('ix.tiefe', { n: tief }) : ''),
     direkt: 1,
     acts: [
       {

@@ -71,6 +71,7 @@ function tdEvent(kind, payload) {
     trainingRecord();
   if (typeof trainingResult === 'function') queueMicrotask(trainingResult);
   dzEvent(kind, payload);
+  if (MEHR.da) ixEreignis(kind, payload);
   const E = tdEvents();
   E.seq++;
   E.items.push(Object.assign({ seq: E.seq, kind, t: Date.now() }, payload));

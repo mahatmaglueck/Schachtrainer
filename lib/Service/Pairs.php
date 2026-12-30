@@ -14,16 +14,24 @@ use OCP\IUserManager;
  * Das ist keine Partie: Es steht nicht in st_matches, zählt für keine Wertung, und nur hier hilft der Trainer. In Partien bleibt er still.
  * Beide sehen alle Züge. Was jemand falsch gemacht oder nachgesehen hat (note), bekommt nur die Person selbst zurück, sonst niemand.
  * Nur wie viel Hilfe jemand möchte (help), sehen beide.
+ * secret ist der Geheimauftrag: Eine der beiden soll einmal vom gelernten Weg abweichen. Wer, das lost der Server aus. Die Losnummer steht in
+ * der Notiz dieser Person und geht nur an sie. Welcher Zug es ist, wählt damit ihr Gerät, hier steht davon nichts.
+ * table: Beide sitzen am selben elektronischen Brett (1 = dabei, 2 = mein Gerät ist mit dem Brett verbunden). Erst wenn beide das gesagt haben,
+ * darf das verbundene Gerät auch die Züge der anderen Person melden. Deren Notizen bekommt es trotzdem nie zu sehen.
+ * told gehört zur Stufe tell („Erklär es mir“): bis zu welchem Halbzug jemand mit Erklären oder Fragen fertig ist (n), und was die Person
+ * dazu geschrieben hat (w). Das sehen beide. Die Erklärung des Trainers kennt der Server nicht, die zeigt die App erst, wenn beide fertig sind.
  * line ist entweder eine Variante der App (Eröffnung|Name) oder mit „fen|“ davor eine Stellung, die beide ausspielen. Dann gibt es nur die Stufe free.
- * stage: see, guide, recall, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
+ * stage: see, tell, guide, recall, secret, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
  */
 class Pairs {
-	public const STAGES = ['see', 'guide', 'recall'];
+	public const STAGES = ['see', 'tell', 'guide', 'recall', 'secret'];
 	/** Wie viel Hilfe jemand für sich möchte. Das sehen beide, anders als Fehler und Tipps. */
 	public const HELP = ['viel', 'wenig', 'keine'];
 	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
 	public const OPEN = 20;
 	private const PLIES = 400;
+	/** So lang darf eine geschriebene Erklärung sein */
+	private const WORDS = 200;
 	/** Wie lange etwas liegen bleibt: Einladungen und Abgelehntes, dann laufende Übungen */
 	private const KEEP = 30 * 86400;
 	private const REST = 180 * 86400;
@@ -47,8 +55,8 @@ class Pairs {
 			return null;
 		}
 		$q = $this->db->getQueryBuilder();
-		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
-			'stage' => $stage, 'status' => 'ask', 'moves' => '', 'owner_note' => '', 'other_note' => '', 'run' => 1, 'rev' => 1, 'since' => $now, 'updated' => $now]));
+		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), $this->notes($stage, ['h' => ''], ['h' => '']) + ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
+			'stage' => $stage, 'status' => 'ask', 'moves' => '', 'run' => 1, 'rev' => 1, 'since' => $now, 'updated' => $now]));
 		$q->executeStatement();
 		return $this->look($uid, (int)$q->getLastInsertId());
 	}
@@ -81,36 +89,60 @@ class Pairs {
 		return $this->look($uid, $id);
 	}
 
-	/** Ein Zug. Er zählt nur, wenn man dran ist und beide denselben Stand haben. note: was die Person dabei gebraucht hat */
-	public function move(string $uid, int $id, string $move, int $run, int $n, array $note, int $now): ?array {
+	/** Ein Zug. Er zählt nur, wenn man dran ist und beide denselben Stand haben. note: was die Person dabei gebraucht hat.
+	 *  Am gemeinsamen Brett kommt auch der Zug der anderen Person von hier, mit ihren Fehlversuchen in beside. */
+	public function move(string $uid, int $id, string $move, int $run, int $n, array $note, array $beside, int $now): ?array {
 		$r = $this->row($uid, $id);
 		if (!$r) {
 			return null;
 		}
 		$moves = $this->moves($r);
 		$free = $r['stage'] === 'free';
-		if ($r['status'] !== 'on' || $run !== (int)$r['run'] || $n !== count($moves) || !$this->turn($r, $uid, $n) || (!$free && $n >= (int)$r['half']) || $n >= self::PLIES
+		if ($r['status'] !== 'on' || $run !== (int)$r['run'] || $n !== count($moves) || (!$this->turn($r, $uid, $n) && !$this->shared($r, $uid)) || (!$free && $n >= (int)$r['half']) || $n >= self::PLIES
 			|| preg_match('/^' . Tasks::MOVE . '$/D', $move) !== 1 || ($free && MatchRules::play($moves, $this->fen($r))['end'])) {
 			throw new \DomainException('Der Zug passt nicht mehr');
 		}
 		$moves[] = $move;
 		MatchRules::play($moves, $this->fen($r));
-		$this->change($r, ['moves' => implode(' ', $moves), 'updated' => $now] + ($free ? [] : [$this->own($r, $uid) => $this->note($r, $uid, $note)]));
+		$this->change($r, ['moves' => implode(' ', $moves), 'updated' => $now] + ($free ? [] : [$this->own($r, $uid) => $this->note($r, $uid, $note)] + $this->beside($r, $uid, $beside)));
 		return $this->look($uid, $id);
 	}
 
 	/** Ein falscher Zug oder ein Tipp, bevor der richtige Zug da ist. Die andere Person merkt davon nichts, auch nicht am Stand. */
-	public function remember(string $uid, int $id, int $run, array $note): bool {
+	public function remember(string $uid, int $id, int $run, array $note, array $beside): bool {
 		$r = $this->row($uid, $id);
 		if (!$r || $r['status'] !== 'on' || $r['stage'] === 'free' || $run !== (int)$r['run']) {
 			return false;
 		}
 		$q = $this->db->getQueryBuilder();
 		$q->update('st_pairs')->set($this->own($r, $uid), $this->param($q, $this->note($r, $uid, $note)));
+		foreach ($this->beside($r, $uid, $beside) as $k => $v) {
+			$q->set($k, $this->param($q, $v));
+		}
 		return $this->only($q, ['id' => $id, 'run' => $run])->executeStatement() === 1;
 	}
 
-	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. free: ab hier weiterspielen,
+	/** Am selben Brett: 0 = nein, 1 = ja, 2 = ja, und mein Gerät ist verbunden. Sagt eine Person nein, gilt es für beide nicht mehr. */
+	public function table(string $uid, int $id, int $how, int $now): ?array {
+		$r = $this->row($uid, $id);
+		if (!$r) {
+			return null;
+		}
+		if ($r['status'] !== 'on' || $how < 0 || $how > 2) {
+			throw new \DomainException('Das geht gerade nicht');
+		}
+		$set = [];
+		foreach ($how ? [$this->own($r, $uid)] : ['owner_note', 'other_note'] as $k) {
+			$n = json_decode((string)$r[$k]) ?: new \stdClass();
+			$n->b = $how;
+			$set[$k] = json_encode($n);
+		}
+		$this->change($r, $set + ['updated' => $now]);
+		return $this->look($uid, $id);
+	}
+
+	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. Ein Geheimauftrag endet früher,
+	 *  nämlich mit der richtigen Antwort. Die kennt nur die App, deshalb reicht hier ein Zug von beiden. free: ab hier weiterspielen,
 	 *  bei einer Stellung von vorn */
 	public function next(string $uid, int $id, string $stage, bool $swap, int $rev, int $now): ?array {
 		$r = $this->row($uid, $id);
@@ -120,10 +152,10 @@ class Pairs {
 		$fen = $this->fen($r) !== '';
 		$free = $stage === 'free' && !$fen;
 		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || ($fen ? $stage !== 'free' : (!$free && !in_array($stage, self::STAGES, true))
-			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < (int)$r['half']))) {
+			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < ($r['stage'] === 'secret' ? 2 : (int)$r['half'])))) {
 			throw new \DomainException('Die Übung ist schon weiter');
 		}
-		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($free ? [] : ['moves' => '', 'owner_note' => json_encode(['h' => $this->help($r, 'owner_note')]), 'other_note' => json_encode(['h' => $this->help($r, 'other_note')]), 'run' => (int)$r['run'] + 1,
+		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($free ? [] : $this->notes($stage, $this->lasting($r, 'owner_note'), $this->lasting($r, 'other_note')) + ['moves' => '', 'run' => (int)$r['run'] + 1,
 			'side' => $swap ? ($r['side'] === 'w' ? 'b' : 'w') : $r['side']]));
 		return $this->look($uid, $id);
 	}
@@ -158,11 +190,12 @@ class Pairs {
 		$with = (string)($own ? $r['other_uid'] : $r['owner_uid']);
 		$moves = $this->moves($r);
 		$note = json_decode((string)$r[$this->own($r, $uid)]) ?: new \stdClass();
-		unset($note->h);
+		unset($note->h, $note->b, $note->e);
 		return ['id' => (int)$r['id'], 'status' => $r['status'], 'own' => $own, 'with' => ['uid' => $with, 'name' => $this->users->get($with)?->getDisplayName() ?? $with],
 			'my' => $this->side($r, $uid), 'line' => $r['line'], 'half' => (int)$r['half'], 'stage' => $r['stage'], 'moves' => $moves,
 			'turn' => $r['status'] === 'on' && $this->turn($r, $uid, count($moves)) && ($r['stage'] === 'free' || count($moves) < (int)$r['half']),
-			'note' => $note, 'help' => [$this->help($r, $own ? 'owner_note' : 'other_note'), $this->help($r, $own ? 'other_note' : 'owner_note')], 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']];
+			'note' => $note, 'help' => [$this->help($r, $own ? 'owner_note' : 'other_note'), $this->help($r, $own ? 'other_note' : 'owner_note')],
+			'table' => [$this->at($r, $own ? 'owner_note' : 'other_note'), $this->at($r, $own ? 'other_note' : 'owner_note')], 'told' => [$this->told($r, $own ? 'owner_note' : 'other_note'), $this->told($r, $own ? 'other_note' : 'owner_note')], 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']];
 	}
 
 	/** Falsche Züge je Halbzug (f) und Halbzüge mit Tipp (t), nur an den eigenen Zügen dieser Variante */
@@ -174,9 +207,81 @@ class Pairs {
 				$f[(int)$i] = min($n, 99);
 			}
 		}
+		$b = $this->at($r, $this->own($r, $uid));
+		// Am gemeinsamen Brett kann das andere Gerät schon mehr Fehlversuche gemeldet haben.
+		foreach ($b ? (array)(json_decode((string)$r[$this->own($r, $uid)])->f ?? []) : [] as $i => $n) {
+			$f[$i] = max($n, $f[$i] ?? 0);
+		}
 		$t = array_values(array_unique(array_map('intval', array_filter(is_array($note['t'] ?? null) ? $note['t'] : [], $mine))));
 		$h = in_array($note['h'] ?? null, self::HELP, true) ? $note['h'] : $this->help($r, $this->own($r, $uid));
-		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h]);
+		$s = $this->secret($r, $this->own($r, $uid));
+		$e = $this->tell($r, $this->own($r, $uid), $note['e'] ?? null);
+		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []) + ($e['n'] ? ['e' => $e] : []));
+	}
+
+	/** Was das verbundene Gerät am gemeinsamen Brett über die andere Person meldet: Fehlversuche (f) und der letzte falsche Zug (m).
+	 *  Es kommt in deren Notiz, lesen kann es nur sie. */
+	private function beside(array $r, string $uid, array $seen): array {
+		if (!$seen || !$this->shared($r, $uid)) {
+			return [];
+		}
+		$with = (string)($r['owner_uid'] === $uid ? $r['other_uid'] : $r['owner_uid']);
+		$k = $this->own($r, $with);
+		$n = json_decode((string)$r[$k]) ?: new \stdClass();
+		$f = (array)($n->f ?? []);
+		foreach (is_array($seen['f'] ?? null) ? $seen['f'] : [] as $i => $x) {
+			if (is_numeric($i) && (int)$i >= 0 && (int)$i < (int)$r['half'] && $this->turn($r, $with, (int)$i) && is_int($x) && $x > 0) {
+				$f[(int)$i] = max(min($x, 99), $f[(int)$i] ?? 0);
+			}
+		}
+		$n->f = (object)$f;
+		if (is_string($seen['m'] ?? null) && preg_match('/^' . Tasks::MOVE . '$/D', $seen['m']) === 1) {
+			$n->m = $seen['m'];
+		}
+		return [$k => json_encode($n)];
+	}
+
+	/** Beide sitzen am selben Brett, und dieses Gerät ist damit verbunden. */
+	private function shared(array $r, string $uid): bool {
+		return $this->at($r, 'owner_note') > 0 && $this->at($r, 'other_note') > 0 && $this->at($r, $this->own($r, $uid)) === 2;
+	}
+
+	private function at(array $r, string $column): int {
+		return (int)(json_decode((string)$r[$column], true)['b'] ?? 0);
+	}
+
+	/** Was über den Durchgang hinaus gilt: die gewählte Hilfe und das gemeinsame Brett */
+	private function lasting(array $r, string $column): array {
+		return ['h' => $this->help($r, $column)] + ($this->at($r, $column) ? ['b' => $this->at($r, $column)] : []);
+	}
+
+	/** Die Notizen für einen neuen Durchgang. Beim Geheimauftrag bekommt eine der beiden eine Losnummer. */
+	private function notes(string $stage, array $owner, array $other): array {
+		$n = ['owner_note' => $owner, 'other_note' => $other];
+		if ($stage === 'secret') {
+			$n[random_int(0, 1) ? 'owner_note' : 'other_note']['s'] = random_int(1, 9999);
+		}
+		return array_map('json_encode', $n);
+	}
+
+	private function secret(array $r, string $column): int {
+		return $r['stage'] === 'secret' ? (int)(json_decode((string)$r[$column], true)['s'] ?? 0) : 0;
+	}
+
+	/** Womit jemand bei „Erklär es mir“ fertig ist. Zurück geht es nicht, und voraus nur so weit, wie schon gezogen ist. */
+	private function tell(array $r, string $column, mixed $new): array {
+		$old = $this->told($r, $column);
+		$n = is_array($new) && is_int($new['n'] ?? null) ? $new['n'] : 0;
+		if ($r['stage'] !== 'tell' || $n < $old['n'] || $n > count($this->moves($r))) {
+			return $old;
+		}
+		$w = is_string($new['w'] ?? null) ? mb_substr(trim((string)preg_replace('/[\s\x00-\x1f\x7f]+/u', ' ', $new['w'])), 0, self::WORDS) : '';
+		return ['n' => $n, 'w' => $w !== '' || $n > $old['n'] ? $w : $old['w']];
+	}
+
+	private function told(array $r, string $column): array {
+		$e = $r['stage'] === 'tell' ? json_decode((string)$r[$column], true)['e'] ?? [] : [];
+		return ['n' => (int)($e['n'] ?? 0), 'w' => (string)($e['w'] ?? '')];
 	}
 
 	/** Leer, solange die Person noch nichts gewählt hat */

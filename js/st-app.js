@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '5e9be03e9f') return;
+if (bau === '57f0ad9e1e') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=e5fc28105b', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=b7d6699f05', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -5487,6 +5487,7 @@ $('prepa').disabled = EG.state === 'think';
 }
 function endFinish(ok, t) {
 if (ok) tdEvent('end', { id: ENDG[EG.i].id });
+if (MEHR.da) ixEnde(ok);
 try {
 if (!EG.hinted) thinkCount(ok, thinkKey(), EG.decision);
 hjSave();
@@ -5592,6 +5593,7 @@ reply = a?.src === 'exakt' ? (a.mate != null && endDefend(f0)) || (await evalPos
 if (EG.g !== e0 || mode != 'endg') return;
 if (endSpoiled(e.goal, EG.my, a)) {
 EG.state = 'miss';
+if (MEHR.da) ixEnde(false);
 EG.hinted = true;
 boardNo($('board'), m.to);
 EG.msg =
@@ -5931,7 +5933,14 @@ olReview(o, previous) ||
 ls.set('ot-lm', JSON.stringify(m));
 stPush('lm');
 TV.sk = null;
-tdEvent('opening', { name: o.name, side: o.side, count: o.count, stage: o.stage, passed: rec.passed });
+tdEvent('opening', {
+name: o.name,
+side: o.side,
+count: o.count,
+stage: o.stage,
+passed: rec.passed,
+p: Object.keys(o.mistakes)[0],
+});
 if (rec.passed) hjCount('line');
 if (o.stage !== 'see') {
 olFrei(o, rec.passed);
@@ -8130,7 +8139,7 @@ function tvDefaultTheme(r) {
 return r < 1300 ? 'hangingPiece' : r < 1700 ? 'fork' : 'discoveredAttack';
 }
 function tvTheme(k, o) {
-const t = T('theme.' + k);
+const t = T(k.startsWith('bs-') ? k.replace('-', '.') : 'theme.' + k);
 return t == 'theme.' + k ? (o && o.name) || k : t;
 }
 const TVICO = { open: '♞', mid: '⚔️', end: '♚', tac: '🧩', safe: '🛡️' };
@@ -11018,6 +11027,7 @@ stErr(e);
 }
 const result = solved ? pResult() : 'seen';
 P.round[P.k] ??= result;
+if (MEHR.da) ixPuzzle(result);
 P.result = result;
 pRemember(P.k, result === 'seen' || result === 'help' ? 'help' : 'retry');
 P.res[P.k] = result === 'seen' ? 'fail' : result === 'ok' ? 'ok' : 'retry';
@@ -12905,6 +12915,10 @@ ls.set('ot-hero', JSON.stringify(HJ.s));
 }
 if (h.gr || HJ.s.gr) {
 h.gr = HJ.s.gr = grMerge(HJ.s.gr, h.gr);
+ls.set('ot-hero', JSON.stringify(HJ.s));
+}
+if (h.ixe || HJ.s.ixe) {
+h.ixe = HJ.s.ixe = ixVereint(HJ.s.ixe, h.ixe);
 ls.set('ot-hero', JSON.stringify(HJ.s));
 }
 if (h.mist || HJ.s.mist) {
@@ -19706,6 +19720,7 @@ typeof trainingRecord === 'function' &&
 trainingRecord();
 if (typeof trainingResult === 'function') queueMicrotask(trainingResult);
 dzEvent(kind, payload);
+if (MEHR.da) ixEreignis(kind, payload);
 const E = tdEvents();
 E.seq++;
 E.items.push(Object.assign({ seq: E.seq, kind, t: Date.now() }, payload));
@@ -21609,7 +21624,7 @@ D = tdSort([...offen, wc].filter(x => x && tdRang(x) > 3)),
 Z = offen.filter(x => x.dz),
 F = tdFaelligAlle(tasks),
 L = tdKarten(F),
-U = MEHR.da ? utKarte() : null,
+U = MEHR.da ? utKarte() || ixKarte() : null,
 W = [U, tdFaellig(F), ...offen.filter(x => !x.dz && !B.includes(x) && !D.includes(x))].filter(Boolean),
 J = [tdTrip()].filter(Boolean),
 H = tdTrain(tasks, first),
@@ -24149,6 +24164,7 @@ c = mgChar();
 S.res = r;
 S.busy = false;
 S.die = null;
+if (MEHR.da) ixNotiz('mini', r == 'w', { id: S.id });
 boardClear();
 if (r == 'w') {
 const fast = d.na || S.mine <= d.fast,
@@ -27160,6 +27176,7 @@ if (item.action !== 'tac') $('trainingLabel').textContent = item.t;
 let trainingCurrent = null,
 trainingPending = null;
 function trainingBar(v) {
+if (v !== 'taktik') TC.bs = null;
 if (v !== 'taktik' && TC.len) {
 TC.len = 0;
 tacLeer();
@@ -27791,6 +27808,10 @@ if (old.length > MIST_MAX) for (const k of old.slice(0, old.length - MIST_MAX)) 
 }
 hjSave();
 }
+function ixVereint(a, b) {
+const da = new Map([...(a || []), ...(b || [])].map(e => [[e.a, e.q, e.id, e.bs].join(), e]));
+return [...da.values()].sort((x, y) => x.a - y.a).slice(-150);
+}
 function mistMerge(a, b) {
 if (!a || !b) return a || b;
 const r = { ...a.r };
@@ -27833,11 +27854,12 @@ function mistDue() {
 if (!HJ.s) return [];
 const M = mistState(),
 today = hjToday(),
-week = hjToday(MIST_AGAIN);
+week = hjToday(MIST_AGAIN),
+passt = MEHR.da ? ixPasst() : () => false;
 return [...mistPool()]
 .filter(([k]) => (M.ok[k] ? !M.re[k] && M.ok[k] <= week : M.at[k] !== today))
-.map(([k, x]) => [x, M.ok[k] ? 1 : 0, mistLevel(x), mistDay(x)])
-.sort((a, b) => a[1] - b[1] || a[2] - b[2] || b[3].localeCompare(a[3]))
+.map(([k, x]) => [x, M.ok[k] ? 1 : 0, mistLevel(x), mistDay(x), passt(x) ? 0 : 1])
+.sort((a, b) => a[1] - b[1] || a[4] - b[4] || a[2] - b[2] || b[3].localeCompare(a[3]))
 .map(x => x[0]);
 }
 function mistKeep() {
@@ -27865,6 +27887,7 @@ ply: x.ply,
 opp: x.opp || '?',
 day: mistDay(x),
 ...(x.game ? { game: x.game } : {}),
+...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs } } : {}),
 ...(x.ok ? { ok: 1, line: x.line } : {}),
 }));
 hjSave();
@@ -28680,6 +28703,7 @@ function studyFinish() {
 const s = STUDY;
 if (s.done) return;
 s.done = true;
+if (MEHR.da) ixRunde(s);
 hintSq = null;
 if (s.goal === 'open' && s.kind === 'chain') {
 chainDone(s);
@@ -31891,19 +31915,27 @@ if (a.has('e4') && a.has('d3') && a.has('c3') && b.has('e5') && b.has('d6')) ret
 }
 return null;
 }
-function bsHeld(g) {
-const x = new Chess(g.__start || START_FEN);
+function bsLang(fens, find = bsFind) {
 let best = null,
 run = null;
-g.history({ verbose: true }).forEach((m, i) => {
-x.move(m);
-const s = bsFind(x.fen()),
+fens.slice(1).forEach((f, i) => {
+const s = find(f),
 id = s && s.k + s.side;
 if (run?.id === id && id) run.n++;
 else run = id ? { id, ...s, n: 1, ply: i + 1 } : null;
 if (run && run.n >= BS_HELD && (!best || run.n > best.n)) best = { ...run };
 });
 return best;
+}
+function bsHeld(g) {
+const x = new Chess(g.__start || START_FEN);
+return bsLang([
+'',
+...g.history({ verbose: true }).map(m => {
+x.move(m);
+return x.fen();
+}),
+]);
 }
 const bsOf = k => BS.find(b => b.k === k);
 const bsArt = k => ({ fen: bsOf(k).fen.replace(/[^p\d/]/gi, '1') + ' w - - 0 1' });
@@ -31929,7 +31961,9 @@ return null;
 }
 }
 const bsMine = k => {
-const c = HJ.s.bs?.[k];
+const c = HJ.s.bs?.[k],
+s = MEHR.da && ixMine(k);
+if (s) return s;
 return c ? T('bs.mine', { n: c.n, w: c.w }) : '';
 };
 function bsPage(back = T('sub.openings')) {
@@ -31953,7 +31987,8 @@ back,
 w.querySelectorAll('[data-bs]').forEach(b => (b.onclick = () => bsOpen(b.dataset.bs)));
 }
 async function bsOpen(k, { back = T('bs.t'), home = null, done = null } = {}) {
-const b = bsOf(k);
+const b = bsOf(k),
+hat = MEHR.da && ixHat(k);
 const box = (own, h) =>
 `<section class="bsPlan"><h3>${esc(h)}</h3><p>${esc(T('bs.' + k + (own ? '.own' : '.foe')))}</p></section>`;
 const w = hjPage(
@@ -31961,14 +31996,14 @@ const w = hjPage(
 esc(T('bs.' + k)),
 `<div class="bsTop">${tdArt({ fen: b.fen + ' w - - 0 1' })}<div><p>${esc(T('bs.' + k + '.is'))}</p>${bsMine(k) ? `<small>${esc(bsMine(k))}</small>` : ''}</div></div>
  <div class="bsPlans">${box(true, T('bs.' + k + '.a'))}${box(false, T('bs.' + k + '.b'))}</div><div id="bsGm" aria-live="polite"></div>
- <button type="button" class="btn pri" id="bsGo">${esc(T('bs.train', { t: T(LP_SKILLS[b.skill - 1].label) }))}</button>`,
+ <button type="button" class="btn pri" id="bsGo">${esc(T(hat ? 'tr.practise' : 'bs.train', { t: T(LP_SKILLS[b.skill - 1].label) }))}</button>`,
 done,
 back,
 );
 w.querySelector('#bsGo').onclick = () => {
 pgClear();
 TR.back = { td: 'bauern', y: 0 };
-trainingLaunch({ go: () => lpFree(b.skill, true) });
+hat ? ixUeben(k) : trainingLaunch({ go: () => lpFree(b.skill, true) });
 };
 lwRead(k);
 const r = await bsLoad(k),
@@ -31998,6 +32033,7 @@ day: hjToday(),
 ok: !!q.ok || ok,
 };
 hjSave();
+if (MEHR.da) ixNotiz('struktur', ok, { bs: k });
 }
 function lqOpen(k, { back = T('bs.t'), done = null } = {}) {
 const b = bsOf(k),
@@ -34574,6 +34610,7 @@ el.firstElementChild,
 );
 }
 let ggDa = () => '';
+let moDa = () => '';
 function krPaint() {
 if (mode !== 'study') blasePaint('ocob', false);
 const el = $('spKreise'),
@@ -34588,6 +34625,7 @@ $('krVorn'),
 ? `<button type="button" class="kr krCo${CO.on ? ' on' : ''}" data-kr="co" aria-pressed="${!!CO.on}" aria-label="${esc(wort)}" title="${esc(wort)}"><span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + t.id))}')" aria-hidden="true"></span><span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
 : '') +
 ggDa() +
+moDa() +
 bgKnopf(),
 );
 krSetzen($('krVornZ'), ggDa() + bgKnopf());
@@ -34795,7 +34833,7 @@ warnung: coachOn() && CO.wait,
 ruhe: EB_RUHE,
 zug: m => doHuman({ from: m.from, to: m.to, promotion: m.promotion }),
 };
-if (mode === 'duo' && ZZ.fern && zzLive())
+if (mode === 'duo' && ZZ.fern && zzLive() && !gbMeldet())
 return {
 id: 'duo-' + ZZ.id,
 g: ZZ.g,
@@ -34812,7 +34850,7 @@ ich: ZZ.g.turn(),
 dran: !ZZ.lern?.fertig,
 beide: true,
 ruhe: EB_RUHE,
-zug: (m, ms) => zzZug(m.from + m.to + (m.promotion || ''), ms),
+zug: (m, ms) => (ZZ.fern ? gbZug : zzZug)(m.from + m.to + (m.promotion || ''), ms),
 };
 const d = MT.d;
 if (mode === 'match' && MT.g && d?.status === 'active')
@@ -34994,7 +35032,9 @@ if (S.warnung && letzter) return ebWarnen(letzter);
 ebSagen('');
 const tipp =
 mode === 'duo'
-? ZZ.lern?.pfeil || hintSq
+? ZZ.fern && gbMeldet() && !(ZZ.lern && zlZeigt(ZZ.lern))
+? ''
+: ZZ.lern?.pfeil || hintSq
 : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
 return ebLicht(tipp ? tipp.slice(0, 4).match(/../g) : []);
 }
@@ -35205,7 +35245,9 @@ frei = alle.filter(b => b !== gold && !b.closest('#krVorn,#krVornZ,#krSpiele .kr
 hilfe = frei.find(b => KM_HILFE.includes(kmZeichen(b))),
 paar = frei.filter(b => b.closest('.krPaar')),
 ruf = frei.find(
-b => (b.id === 'prepa' || (b.id === 'prepb' && mode === 'lichess')) && b.classList.contains('mtDot'),
+b =>
+b.dataset.kr === 'brettnein' ||
+((b.id === 'prepa' || (b.id === 'prepb' && mode === 'lichess')) && b.classList.contains('mtDot')),
 ),
 mitte = KM_MITTE.filter(ic => ic !== 'swords' || !gold || gold.dataset.kr === 'ueben')
 .map(ic => frei.find(b => kmZeichen(b) === ic && !b.disabled) || frei.find(b => kmZeichen(b) === ic))

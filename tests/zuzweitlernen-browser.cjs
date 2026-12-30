@@ -1,7 +1,7 @@
 /* Eine Eröffnung zu zweit lernen (Ticket 244): ansehen, abwechselnd, auswendig, weiterspielen, Farben tauschen.
    Am Bildschirm in drei Größen und auf dem elektronischen Brett. Der Trainer erklärt die Züge beider Farben, gezählt werden nur die eigenen. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs')
+const {server,seed}=require('./browser-fixture.cjs'),{antworte}=require('./modi-browser.cjs'),{fake}=require('./brettgeraet-browser.cjs')
 module.exports=async function zuzweitlernen(browser,out){
  await Promise.all([[390,844,'light','de'],[1280,900,'dark','de'],[320,640,'light','ru']].map(r=>one(browser,out,...r)))
  console.log('PASS: Eröffnung zu zweit lernen: ansehen, abwechselnd, auswendig, Tipps, Lernstand, weiterspielen, Farben tauschen, elektronisches Brett')
@@ -17,8 +17,8 @@ async function one(browser,out,width,height,theme,lang){
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&MEHR.da)
   const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),name=await p.evaluate(()=>hjName()),
    feld=async f=>{const r=await p.evaluate(f=>{const o=document.querySelector('#board cg-board').getBoundingClientRect(),x='abcdefgh'.indexOf(f[0]),y=+f[1]-1;return[o.left+(flip?7.5-x:x+.5)*o.width/8,o.top+(flip?y+.5:7.5-y)*o.height/8]},f);await p.mouse.click(...r)},
-   zieh=async u=>{await feld(u.slice(0,2));await feld(u.slice(2,4))},stand=()=>p.evaluate(()=>[ZZ.lern?.st,zzZahl(),!!ZZ.lern?.fertig]),
-   zug=async u=>{const n=await p.evaluate(()=>zzZahl());await zieh(u);await p.waitForFunction(n=>zzZahl()===n+1,n)},sagt=()=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerText.replace(/\s+/g,' ').trim()||''),
+   zieh=async u=>{await antworte(p);await feld(u.slice(0,2));await feld(u.slice(2,4))},stand=()=>p.evaluate(()=>[ZZ.lern?.st,zzZahl(),!!ZZ.lern?.fertig]),
+   zug=async u=>{const n=await p.evaluate(()=>zzZahl());await zieh(u);await p.waitForFunction(n=>zzZahl()===n+1,n)},sagt=()=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerHTML.replace(/<br>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()||''),
    daneben=async u=>{const v=await p.evaluate(()=>ZZ.lern.versuch);await zieh(u);await p.waitForFunction(v=>ZZ.lern.versuch===v+1,v)},
    pfeile=()=>p.evaluate(()=>extArrows().map(a=>a[1]).join()),taste=async k=>{const b=p.locator(`#spKreise [data-kr="${k}"]`);if(await b.isVisible())return b.click();await p.locator('#spKreise [data-krmehr]').click();await p.locator('#krMenue [data-km]',{hasText:await b.getAttribute('aria-label')}).click()},
    lm=()=>p.evaluate(()=>lmGet()),ganz=async was=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),was+' passt in die Breite'+at)
@@ -36,7 +36,7 @@ async function one(browser,out,width,height,theme,lang){
   // Früheres noch einmal nachlesen
   await p.locator('.zzZuege [data-sk="1"]').click();assert.ok((await sagt()).includes((await erklaert(0)).slice(0,25)));await p.evaluate(()=>vwSet(6))
   // 3 · Abwechselnd: kein Pfeil. Ein falscher Zug bekommt einen Grund und die Figur, der zweite den ganzen Zug
-  assert.equal(await p.locator('#spKreise .krGolden').textContent().then(t=>t.trim()),await T('zw.guide'));await taste('stufe');if((await stand())[0]==='see')await taste('stufe');assert.deepEqual([await stand(),await pfeile(),await sagt()],[['guide',0,false],'',await T('zw.s.guide')])
+  assert.equal(await p.locator('#spKreise .krGolden').textContent().then(t=>t.trim()),await T('zw.tell'));await taste('stufe');assert.equal((await stand())[0],'tell');await p.evaluate(()=>zlNochmal('guide'));assert.deepEqual([await stand(),await pfeile(),await sagt()],[['guide',0,false],'',await T('zw.s.guide')])
   await zug(U[0]);await daneben('d7d5');assert.deepEqual([await stand(),await p.evaluate(()=>hintSq),await sagt()],[['guide',1,false],'e7',await T('ol.also',{m:'e5'})]);await daneben('a7a6');assert.deepEqual([await pfeile(),await sagt()],[U[1],await T('zw.zeig',{m:'e5'})]);await bild('hinweis');await zug(U[1]);assert.equal(await p.evaluate(()=>hintSq),null)
   // Tipp: erst die Figur, dann der Zug
   await taste('tipp');assert.deepEqual([await p.evaluate(()=>hintSq),await pfeile()],['g1','']);await taste('tipp');assert.equal(await pfeile(),U[2]);for(const u of U.slice(2))await zug(u);assert.deepEqual(await stand(),['guide',6,true])
@@ -44,7 +44,8 @@ async function one(browser,out,width,height,theme,lang){
   // 4 · Auswendig: Die Fehler der anderen Person stehen am Ende da, der eigene Lernstand bleibt fehlerfrei
   await taste('stufe');if((await stand())[0]==='guide')await taste('stufe');assert.deepEqual([await stand(),await sagt()],[['recall',0,false],await T('zw.s.recall')]);await zug(U[0]);assert.equal(await sagt(),'','Beim Aufsagen bleibt der Trainer still');await daneben('a7a6');assert.equal(await p.evaluate(()=>hintSq),null,'Auswendig wird nichts verraten');const f=await sagt();assert.ok(f.startsWith('a6')&&(lang==='de'||!/Theoriezug/.test(f)),f);for(const u of U.slice(1))await zug(u)
   assert.deepEqual(await stand(),['recall',6,true]);assert.ok((await sagt()).includes(await T('zw.e.fehl',{a:name,x:0,b:'Mila',y:1})),await sagt());e=(await lm())['Italienisch (Giuoco Piano)'].learning['w:3'];assert.deepEqual([e.days.length,e.attempts.at(-1).passed],[1,true])
-  assert.equal(await p.locator('#spKreise .krGolden').textContent().then(t=>t.trim()),await p.evaluate(()=>trRaw('Weiterspielen')));await bild('auswendig')
+  // Danach kommt der Geheimauftrag (tests/geheimauftrag-browser.cjs). Weiterspielen steht daneben
+  assert.equal(await p.locator('#spKreise .krGolden').textContent().then(t=>t.trim()),await T('zw.secret'));assert.ok((await p.evaluate(()=>KS.L.map(x=>x.k))).includes('frei'));await bild('auswendig')
   // 5 · Farben tauschen: Es geht von vorn los, jetzt mit Schwarz unten. Was Schwarz lernt, ändert den Stand mit Weiß nicht
   await taste('tausch');assert.deepEqual([await stand(),await p.evaluate(()=>[ZZ.ich,flip])],[['see',0,false],['b',true]]);for(const u of U)await zug(u);const l2=(await lm())['Italienisch (Giuoco Piano)'].learning;assert.deepEqual([l2['w:3'],l2['b:3'].seen],[e,true])
   // 6 · Weiterspielen: eine freie Partie ab dieser Stellung, gespeichert wie jede andere zu zweit

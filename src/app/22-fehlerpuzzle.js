@@ -288,6 +288,7 @@ function pDone(solved) {
   const result = solved ? pResult() : 'seen';
   // Pro Stellung zählt das erste abgeschlossene Ergebnis dieser Runde.
   P.round[P.k] ??= result;
+  if (MEHR.da) ixPuzzle(result);
   P.result = result;
   pRemember(P.k, result === 'seen' || result === 'help' ? 'help' : 'retry');
   P.res[P.k] = result === 'seen' ? 'fail' : result === 'ok' ? 'ok' : 'retry';

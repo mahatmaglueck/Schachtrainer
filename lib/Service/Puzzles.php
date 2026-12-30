@@ -197,8 +197,23 @@ class Puzzles {
 		return $from($qb->select('id', 'fen', 'moves', 'rating', 'themes'))->orderBy('id')->setFirstResult($hash % $n)->setMaxResults(1)->executeQuery()->fetch() ?: null;
 	}
 
+	/** @return string[] Aufgaben mit dieser Bauernstruktur, Thema „bs-iso“ (tools/stellungsindex.cjs). Leer, wenn es sie nicht gibt. */
+	public static function structure(string $theme): array {
+		if (!str_starts_with($theme, 'bs-')) {
+			return [];
+		}
+		$f = __DIR__ . '/../../data/stellungsindex.json';
+		$j = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
+		return is_array($j['tac'][substr($theme, 3)] ?? null) ? $j['tac'][substr($theme, 3)] : [];
+	}
+
 	/** Zufällige, noch nicht bearbeitete Aufgabe im Wertungsbereich. */
 	public function pick(string $uid, string $theme, int $lo, int $hi): ?array {
+		$ids = array_fill_keys(self::structure($theme), true);
+		if ($ids) {
+			$rows = $this->open($uid, $lo, $hi, fn (array $r) => isset($ids[$r['id']]));
+			return $rows ? $rows[random_int(0, count($rows) - 1)] : null;
+		}
 		$rows = $this->open($uid, $lo, $hi, fn (array $r) => $theme === '' || in_array($theme, explode(' ', $r['themes']), true), $theme);
 		return $rows ? $rows[random_int(0, count($rows) - 1)] : null;
 	}

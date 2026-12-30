@@ -39,6 +39,12 @@ foreach ($pool->names() as $f) {
 		$pool->rows[] = ['id' => $r[0], 'fen' => $r[1], 'moves' => $r[2], 'rating' => $r[3], 'themes' => $r[4]];
 	}
 }
+// Taktik nach Bauernstruktur: nur Aufgaben aus dem Index, unbekannte Strukturen gibt es nicht
+$iso = Puzzles::structure('bs-iso');
+check(count($iso) > 200 && array_diff($iso, array_column($pool->rows, 'id')) === [] && Puzzles::structure('bs-xx') === [] && Puzzles::structure('iso') === [], 'Aufgaben je Struktur');
+for ($i = 0; $i < 20; $i++) {
+	check(in_array($pool->pick('u', 'bs-iso', 800, 1600)['id'], $iso, true), 'Auswahl nach Struktur');
+}
 check(Puzzles::length('e2e4 e7e5') === 1 && Puzzles::length('a b c d e f g h i j') === 5, 'Der erste Halbzug gehört dem Gegner');
 foreach (Puzzles::LENGTHS as $n) {
 	foreach ([400, 900, 1200, 1700, 2400, 3300] as $rating) {

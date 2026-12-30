@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.95.28 – 2026-12-30
+
+- **Üben und Spielen zählen zusammen**: Taktik, Lernkarten, eigene Fehler, Endspiele, Eröffnungen, Lernrunden, Bauernstrukturen und Minispiele fließen jetzt in dieselbe Auswertung wie deine Partien. Was dir in Partien und beim Üben schwerfällt, steht früher auf „Heute“.
+- **Passendes zuerst**: Bei deinen eigenen Fehlern kommen die nach vorn, die zu deinem aktuellen Übungsbedarf gehören.
+- **Mehr Bauernstrukturen werden erkannt**: 26 weitere, zusammen 38, zum Beispiel Benoni, Drache, Slawisch und London. Sie werden erst einmal nur eingeordnet. Tipps und Übungen gibt es zu den zwölf, deren Plan geprüft ist.
+
+## 1.95.27 – 2026-12-30
+
+- **Bauernstrukturen in allen Partien**: Jede ausgewertete Partie wird eingeordnet, nicht mehr nur die gegen Bots. Ältere Partien kommen nach und nach dazu, solange die App offen ist.
+- **Tipp aus deinen Partien**: Passieren dir in derselben Bauernstruktur immer wieder Fehler, steht sie auf „Heute“ und führt zum passenden Plan. Dafür müssen mindestens drei Partien sprechen.
+- **Üben nach Struktur**: Zuerst kommen Stellungen aus deinen eigenen Partien, dann Lernkarten und Taktik mit derselben Struktur.
+- **Verrechnet?** Die Karte dazu nennt jetzt, wie viele Züge weit du meist hättest rechnen müssen, und die Aufgaben richten sich danach.
+
+## 1.95.26 – 2026-12-30
+
+- **Erklär es mir**: eine neue Stufe beim gemeinsamen Lernen einer Eröffnung, zwischen „Ansehen“ und „Abwechselnd“. Bei jedem dritten Halbzug erklärt eine Person den Zug in eigenen Worten, die andere fragt nach. Danach zeigt der Trainer seine Erklärung, und ihr vergleicht. Beim nächsten Mal sind die Rollen getauscht.
+- **Zwei Handys an einem Brett**: Wer erklärt, liest nur auf dem eigenen Handy, welcher Zug kommt und wozu er gut ist. Auf dem anderen steht eine Frage dazu. Passt sie nicht, gibt es eine andere.
+- **Jeder für sich über die Nextcloud**: Wer erklärt, schreibt einen Satz. Wer wartet, beantwortet eine Frage des Trainers.
+- **Niemand muss warten**: Überspringen geht jederzeit, am elektronischen Brett genügt der nächste Zug.
+
+## 1.95.25 – 2026-12-30
+
+- **Modus Brett**: Ist dein elektronisches Brett verbunden, wird das Handy oder der Rechner zum Gespräch mit dem Trainer. Du siehst kurz die Stellung, danach steht dort groß, was er sagt oder fragt. Das gilt beim gemeinsamen Lernen einer Eröffnung und in Partien gegen Bots, auch am zweiten Handy neben dem Brett.
+- **Der Zug des Bots leuchtet auf dem Brett** und steht nur noch klein auf dem Bildschirm. Eine Frage oder ein Hinweis des Trainers geht immer vor.
+- **Brett zeigen**: Unter „Mehr“ holst du das Brett jederzeit auf den Bildschirm zurück, mit Haken. Steht eine Figur falsch, kommt es von selbst, bis alles stimmt.
+- **Modus Display**: Spielst du am Bildschirm und der Trainer übernimmt, liegt sein Text über dem Brett. Gezogen wird erst, wenn du geantwortet hast. Mit dem Auge siehst du dir die Stellung vorher noch einmal an.
+- **Kurze Fragen zwischendurch**: Beim gemeinsamen Lernen fragt der Trainer ab und zu, was die gezogene Figur angreift. In Botpartien tut er das nur im Modus Brett und selten. Wer ohne Hilfe übt oder den Trainer ausgeschaltet hat, wird nicht gefragt.
+
+## 1.95.24 – 2026-12-30
+
+- **Zwei Handys, ein elektronisches Brett**: Übt ihr gemeinsam und sitzt vor demselben Brett, zieht ihr jetzt beide direkt dort. Verbunden ist nur ein Gerät, das andere ist über die Nextcloud dabei. So geht es auch mit einem iPhone, das sich nicht selbst mit dem Brett verbinden kann.
+- Wer das Brett verbunden hat, tippt unter „Mehr“ auf „Zusammen am Brett“. Es gilt erst, wenn die andere Person zustimmt.
+- Jeder behält am eigenen Gerät seinen Trainer, seine Tipps und seinen Geheimauftrag. Greift jemand am Brett daneben, erfährt das nur sein eigenes Gerät.
+
+## 1.95.23 – 2026-12-30
+
+- **Geheimauftrag**: Die neue vierte Stufe, wenn ihr zu zweit eine Eröffnung lernt. Eine Person weicht heimlich einmal vom gelernten Weg ab, die andere sucht die richtige Antwort. Danach erklärt der Trainer beiden, ob der Zug schwächer oder nur anders war und wozu die Antwort gut ist.
+- **An einem Gerät** reicht ihr es kurz weiter, und erst ein Tipp zeigt den Auftrag. **An zwei Geräten** lost der Server aus, wer ihn bekommt, und sagt es nur dieser Person.
+- Zu allen Eröffnungen der App gibt es geprüfte Abweichungen für beide Farben. Es zählen alle guten Antworten, nicht nur eine.
+
 ## 1.95.22 – 2026-12-30
 
 - **Gegen einen Gegner spielen**: An jedem Brett, dessen Aufgabe man zu zweit spielen kann, steht das jetzt im Menü mit den drei Punkten. Ein Tipp legt eine kleine Auswahl darüber: **E-Brett**, **Name** und **Zurück**.

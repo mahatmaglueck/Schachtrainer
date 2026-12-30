@@ -71,6 +71,11 @@ function mistDone(x, result) {
   }
   hjSave();
 }
+// Übungen im Index (58e-uebungen.js) von zwei Geräten: nach Zeit, derselbe Eintrag zählt einmal.
+function ixVereint(a, b) {
+  const da = new Map([...(a || []), ...(b || [])].map(e => [[e.a, e.q, e.id, e.bs].join(), e]));
+  return [...da.values()].sort((x, y) => x.a - y.a).slice(-150);
+}
 // Zwei Geräte: Behobenes und Versuchtes beider zählt, bei der Wertung die mit mehr Versuchen.
 function mistMerge(a, b) {
   if (!a || !b) return a || b;
@@ -116,11 +121,13 @@ function mistDue() {
   if (!HJ.s) return [];
   const M = mistState(),
     today = hjToday(),
-    week = hjToday(MIST_AGAIN);
+    week = hjToday(MIST_AGAIN),
+    // Was zum Übungsbedarf passt, kommt zuerst (58e-uebungen.js).
+    passt = MEHR.da ? ixPasst() : () => false;
   return [...mistPool()]
     .filter(([k]) => (M.ok[k] ? !M.re[k] && M.ok[k] <= week : M.at[k] !== today))
-    .map(([k, x]) => [x, M.ok[k] ? 1 : 0, mistLevel(x), mistDay(x)])
-    .sort((a, b) => a[1] - b[1] || a[2] - b[2] || b[3].localeCompare(a[3]))
+    .map(([k, x]) => [x, M.ok[k] ? 1 : 0, mistLevel(x), mistDay(x), passt(x) ? 0 : 1])
+    .sort((a, b) => a[1] - b[1] || a[4] - b[4] || a[2] - b[2] || b[3].localeCompare(a[3]))
     .map(x => x[0]);
 }
 function mistKeep() {
@@ -148,6 +155,7 @@ function mistKeep() {
       opp: x.opp || '?',
       day: mistDay(x),
       ...(x.game ? { game: x.game } : {}),
+      ...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs } } : {}),
       ...(x.ok ? { ok: 1, line: x.line } : {}),
     }));
   hjSave();
