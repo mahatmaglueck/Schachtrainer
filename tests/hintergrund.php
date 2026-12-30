@@ -77,6 +77,14 @@ namespace {
 	$add(4, 'ben', 'h2h3 h7h6', '{"err":1}');
 	$en->old = true;
 	check($an->waiting('anna') === [['id' => 1, 'sum' => true]] && $an->waiting('ben') === [], 'was fehlt');
+	// Bewertet, aber noch ohne Ursachen: die rechnet der Browser aus. Gespeichert wird nur, was dort vorgesehen ist.
+	$add(71, 'cleo', 'a', '{"blun":1}', '{"an":[]}', 200); $add(72, 'cleo', 'a', '{"blun":1}', '{"an":[]}', 100);
+	$add(73, 'cleo', 'a', '{"blun":1,"why":{"v":1,"e":[]}}', '{"an":[]}'); $add(74, 'cleo', 'a', '{"blun":1}'); $add(75, 'cleo', 'a', '{"err":1}', '{"an":[]}');
+	check($an->withoutWhy('cleo') === [72, 71] && $an->withoutWhy('dora') === [], 'Ursachen fehlen');
+	$ok = ['p' => 6, 'k' => 'blun', 'c' => 'miss', 's' => 'calc', 'r' => 300, 't' => 4, 'x' => 1, 'ph' => 'm', 'by' => 'b'];
+	check(Analyser::cleanWhy([$ok, ['p' => 7, 'k' => 'blun', 'c' => '<b>'], 'x', ['p' => 8, 'k' => 'mist', 'c' => 'offen', 's' => 'offen', 't' => 'x', 'by' => 'bb', 'zu' => 1]])
+		=== [$ok, ['p' => 8, 'k' => 'mist', 'c' => 'offen']], 'Ursachen geputzt');
+	$db->pdo->exec("DELETE FROM st_games WHERE user_id = 'cleo'");
 	check($an->details(60) === 0 && $row(1)['analysis'] === null, 'ältere Engine kann es noch nicht');
 	$en->old = false; $en->asked = [];
 	check($an->details(60) === 0 && $en->asked === [], 'und wird erst morgen wieder gefragt');

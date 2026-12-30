@@ -388,16 +388,20 @@ function zNavLbl() {
   $('zfirst').disabled = $('zprev').disabled;
   $('zlast').disabled = $('znext').disabled;
   let t = '',
-    q = '';
+    q = '',
+    u = '';
   if (Z.mode == 'puzzle') {
     const N = (P.list || []).length;
     t = N ? `Puzzle ${P.n + 1} / ${N}` : '';
   } else {
     const i = Z.i || 0;
     t = i ? `${Math.floor((i - 1) / 2) + 1}${(i - 1) % 2 ? '…' : '.'} ${de(GV.san[i - 1] || '')}` : 'Start';
-    if (i && GV.cls.length) q = zgArt(i - 1);
+    if (i && GV.cls.length) {
+      q = zgArt(i - 1);
+      u = uwHtml(uwZug(i - 1));
+    }
   }
-  $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}</span>`;
+  $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}${u}</span>`;
 }
 function goPos(i, summary = false) {
   ZV = Z.weg = null;
@@ -624,6 +628,7 @@ function renderZen() {
   // Was der Dozent zu dieser Stelle geschrieben hat (65f-partie-besprechen.js)
   $('zpb').replaceChildren();
   if (GV.talks?.length) pbZug();
+  uwKopf(Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() ? Z.k : null);
   if (ZV && Z.open && Z.mode != 'puzzle') {
     renderVar();
     return;
@@ -659,7 +664,8 @@ function renderZen() {
   const bdg = {};
   if (badgeSq && bk && BADGE[bk] && bk != 'good')
     bdg[badgeSq] =
-      `<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
+      `<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>` +
+      (bk === 'mist' ? '' : uwBrett(uwZug(Z.k), fen, badgeSq, Z.flip));
   const lesson = !zOverview() && isErr(Z.k) && !isBook(Z.k) ? reviewLesson(Z.k) : null;
   const mk = lesson?.marks || {};
   renderAnalysisBoard({ fen, flip: Z.flip, last, sel: Z.sel, marks: mk, badges: bdg, onTap: zTap });

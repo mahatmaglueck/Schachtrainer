@@ -18,6 +18,7 @@ const ANSICHT={
  uebung:"studyStart('intro')",pruefung:"studyStart('erna')",offen:"studyStart('open')",minispiel:"goTab('held');mgStart('bauern')",wuerfel:"goTab('held');mgStart('wuerfel')",naschen:"goTab('held');mgStart('kuchen')",
  nachspielen:gm,nachspielenEnde:gm+"gmRun();for(let i=0;i<80&&GMR.state!=='end';i++)await warte(100)",
  partie:"setView('game');loadGame('[White \"Ada\"]\\n[Black \"Ben\"]\\n\\n1. e4 e5 2. Nf3 Nc6 *');GV.my='w';GV.myKnown=true;gRender()",
+ zuzweitOhneBrett:"for(const k of ['hid','bluetooth','serial'])Object.defineProperty(navigator,k,{get:()=>undefined,configurable:true});goTab('spielen');zzStart('Mila','w','5+3');zzZug('e2e4')", // kein Anschluss für ein E-Brett, also kein „Mehr“
  zuzweit:"goTab('spielen');zzStart('Mila','w','5+3');zzZug('e2e4')",zuzweitLernen:"goTab('spielen');zlStart('Mila','w',{...zlVorgabe(),st:'guide'})",
  analyse:`(${review})()`,fehlerPuzzle:`(${review})();await warte(200);document.querySelector('#zkreise .pri').click()`}
 module.exports=async function menueband(browser,out){

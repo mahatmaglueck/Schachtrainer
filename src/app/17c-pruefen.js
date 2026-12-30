@@ -2,7 +2,7 @@
    Prüft der Server von selbst, hat der Browser nichts zu tun. Sonst nimmt er sich eine Partie nach der anderen vor, neueste zuerst,
    solange die App offen ist und niemand am Brett nachdenkt. „Jetzt prüfen“ in der Partienliste geht immer vor.
    Gespeichert wird jede Stellung. Das Analysebrett zeigt die Fehler danach sofort. */
-const PRF = { jetzt: null, wahl: [], liste: [], aus: new Set(), wecker: null };
+const PRF = { jetzt: null, wahl: [], liste: [], aus: new Set(), ohne: new Set(), wecker: null };
 const PRF_START = 30e3, // die Seite erst in Ruhe laden lassen
   PRF_PAUSE = 15e3, // Luft zwischen zwei Partien
   PRF_RUHE = 10 * 60e3; // nichts zu tun
@@ -40,6 +40,10 @@ async function prfEine(id, { warte, stop = () => false } = {}) {
   try {
     const g = await api('/api/games/' + id);
     let summary = g.summary?.err ? null : g.summary;
+    const mitUrsache = (s, an) => {
+      const e = s && uwAus(g.pgn, an, g.my_color, g.puzzles?.why);
+      return e ? { ...s, why: { v: 1, e } } : s;
+    };
     if (!g.analysis?.an) {
       const r =
         g.pgn && g.my_color
@@ -58,7 +62,7 @@ async function prfEine(id, { warte, stop = () => false } = {}) {
       if (halt()) return null;
       if (!r?.analysis) return false;
       const body = { analysis: r.analysis };
-      if (!summary) body.summary = summary = r.summary;
+      body.summary = summary = mitUrsache(summary || r.summary, r.analysis.an);
       // auto: Was inzwischen jemand selbst analysiert hat, bleibt.
       if (!g.analysis) body.auto = true;
       await api('/api/games/' + id, { method: 'PUT', body: JSON.stringify(body) });
@@ -90,18 +94,37 @@ function prfJetzt(id) {
 async function prfWarte(lauf) {
   while (!prfRuhig() && !lauf.stop) await prfZeit(1500);
 }
+/* Ältere Partien sind schon bewertet, nur die Ursachen fehlen noch (58b-ursache.js). Das rechnet das Brett allein aus. */
+async function prfUrsachen(ids) {
+  for (const id of ids) {
+    if (!prfRuhig() || PRF.wahl.length) return;
+    PRF.ohne.add(id);
+    const g = await api('/api/games/' + id),
+      e = g.summary && !g.summary.err && !g.summary.why && uwAus(g.pgn, g.analysis?.an, g.my_color, g.puzzles?.why);
+    if (!e) continue;
+    const summary = { ...g.summary, why: { v: 1, e } };
+    await api('/api/games/' + id, { method: 'PUT', body: JSON.stringify({ summary }) });
+    const x = TV.data?.games?.find(x => x.id === id);
+    if (x) x.summary = summary;
+    await prfZeit(200);
+  }
+}
 async function prfAuto() {
   if (!prfRuhig()) return PRF_PAUSE;
   if (!PRF.liste.length) {
+    let nochmal = false;
     try {
       const w = await api('/api/analyse/waiting');
       // Ältere Partien ohne Zugfolge kann der Server noch nicht lesen, die rechnet der Browser aus.
+      const ohne = (w.why || []).filter(id => !PRF.ohne.has(id));
+      nochmal = ohne.length > 0;
+      await prfUrsachen(ohne);
       if (w.alive) await tvUciBackfill();
       else PRF.liste = (w.games || []).map(g => g.id).filter(id => !PRF.aus.has(id));
     } catch (e) {
       return PRF_RUHE;
     }
-    if (!PRF.liste.length) return PRF_RUHE;
+    if (!PRF.liste.length) return nochmal ? PRF_PAUSE : PRF_RUHE;
   }
   if (!(await sfInit())) return Infinity;
   const id = PRF.liste[0];

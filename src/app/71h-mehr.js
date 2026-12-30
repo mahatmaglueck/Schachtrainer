@@ -54,7 +54,13 @@ function krOrdnen(row, eng) {
   // Ein goldener Kreis heißt „Weiter“, sein ganzer Text erscheint beim ersten Tipp. Das erste Wort beginnt am Rand, wenn es lang ist.
   if (gold?.classList.contains('krText')) gold.dataset.kurz = trRaw('Weiter');
   const erster = alle.find(b => offen.has(b) && !b.matches('.pri,.krSeg,.krText'));
-  for (const b of alle) b.classList.toggle('krLinks', b === erster && b.dataset.kurz.length > 9);
+  // Ohne „Mehr“ steht der letzte Knopf ganz rechts. Sein langes Wort endet dann am Rand.
+  const letzter = rest.length ? null : alle.findLast(b => offen.has(b) && !b.matches('.pri,.krSeg,.krText'));
+  for (const b of alle) {
+    const lang = b.dataset.kurz?.length > 9;
+    b.classList.toggle('krLinks', b === erster && lang);
+    b.classList.toggle('krRechts', b === letzter && b !== erster && lang);
+  }
   row.querySelectorAll('.krPaar').forEach(p => p.classList.toggle('krIm', !paar.some(b => offen.has(b))));
   const m = kmKnopf(row);
   m.classList.toggle('hide', !rest.length);

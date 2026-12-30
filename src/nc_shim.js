@@ -31,7 +31,7 @@
   return out}
  // --- Lichess (öffentliche Schnittstelle, direkt aus dem Browser) ---
  async function impLichess(name,since,opt){
-  const p=new URLSearchParams({max:(opt&&opt.max)||200,pgnInJson:'true',opening:'true',clocks:'false',evals:'true',accuracy:'true',division:'true'});
+  const p=new URLSearchParams({max:(opt&&opt.max)||200,pgnInJson:'true',opening:'true',clocks:'true',evals:'true',accuracy:'true',division:'true'});
   if(opt&&opt.analysed)p.set('analysed','true');
   if(since){p.set('since',since+1);p.set('sort','dateAsc')}
   const r=await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(name)}?${p}`,{headers:{Accept:'application/x-ndjson'}});

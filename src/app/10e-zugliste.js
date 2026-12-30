@@ -15,7 +15,7 @@ function zlHtml(fen, zeilen, an) {
     hier = jetzt && zeilen.find(z => z.ms.length >= an.i && z.ab < an.i && vorn(z)),
     // Wie im Schachbuch: Die Zahl steht vor Weiß und am Anfang einer Zeile, nicht vor jedem Zug.
     zug = (z, m, i) =>
-      `<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : ''}>${m.c === 'w' || i === z.ab ? `<i>${zlZahl(fen, i)}</i> ` : ''}${esc(de(m.san))}${zgHtml(m.q)}</button>`;
+      `<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : ''}>${m.c === 'w' || i === z.ab ? `<i>${zlZahl(fen, i)}</i> ` : ''}${esc(de(m.san))}${zgHtml(m.q)}${uwHtml(m.uw)}</button>`;
   return `<div class="tsl">${zeilen
     .filter(z => z.ab < z.ms.length)
     .map(
@@ -70,6 +70,7 @@ function tacZeilen() {
     const spiel = zeile('spiel', TC.weg?.steps.find(s => s.art === 'problem')?.us || [x.mine, x.reply]);
     if (spiel.ms[1]) {
       spiel.ms[1].q = zlFehler(x);
+      spiel.ms[1].uw = x.why;
       if (weg.ms[1]) weg.ms[1].q = '!';
       roh.unshift(spiel);
     }
@@ -124,7 +125,10 @@ function zZeilen() {
     zeile = (id, us) => ({ id, ms: zlZuege(fen, [...lead, ...us]) }),
     weg = zAstWeg(Z.ast),
     roh = [{ id: 'spiel', ms: spiel }];
-  spiel.forEach((m, i) => (m.q = zgArt(ab + i)));
+  spiel.forEach((m, i) => {
+    m.q = zgArt(ab + i);
+    m.uw = uwZug(ab + i);
+  });
   if (weg) {
     const z = zeile('weg', weg.line),
       wenn = weg.steps.findLast(s => s.art === 'wenn');

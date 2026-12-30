@@ -896,7 +896,7 @@ class ApiController extends Controller {
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/analyse/waiting')]
 	public function analyseWaiting(): JSONResponse {
-		return new JSONResponse(['alive' => $this->analyser->alive(), 'games' => $this->analyser->waiting($this->uid)]);
+		return new JSONResponse(['alive' => $this->analyser->alive(), 'games' => $this->analyser->waiting($this->uid), 'why' => $this->analyser->withoutWhy($this->uid)]);
 	}
 
 	/** Eine Partie sofort auswerten (solange die Seite offen ist – zusätzlich zur Hintergrundaufgabe). */
@@ -932,7 +932,8 @@ class ApiController extends Controller {
 				if (($e['t'] ?? '') !== $type || empty($e['fen']) || empty($e['best'])) {
 					continue;
 				}
-				$out[] = $e + ['game' => (int)$g['id'], 'at' => $g['played_at'] === null ? null : (int)$g['played_at'],
+				$why = array_values(array_filter($s['why']['e'] ?? [], fn ($w) => ($w['p'] ?? null) === ($e['ply'] ?? -1)))[0] ?? null;
+				$out[] = $e + ($why ? ['why' => $why] : []) + ['game' => (int)$g['id'], 'at' => $g['played_at'] === null ? null : (int)$g['played_at'],
 					'opp' => $g['my_color'] === 'w' ? $g['black'] : $g['white']];
 				if (count($out) >= max(1, min(100, $limit))) {
 					break 2;

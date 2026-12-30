@@ -11,6 +11,11 @@
 - **Auch ohne Auswertung auf dem Server**: Prüft dort seit einer Stunde nichts, übernimmt es dein Gerät, solange die App offen ist und du nicht gerade am Brett nachdenkst.
 - **Jetzt prüfen**: Unter **Profil → Partien** ziehst du eine einzelne Partie vor. In der Zeile steht, wie weit sie ist. Was du selbst analysiert hast, wird nie überschrieben.
 - **Eine Partie hält die anderen nicht mehr auf**: Lässt sich eine nicht prüfen, wartet sie sechs Stunden, und die nächste kommt dran. Bei mehreren Konten kommen alle an die Reihe.
+- **Warum ist der Fehler passiert?** Bei jedem Fehler steht jetzt die vermutete Ursache: Zu schnell, Übersehen, Verrechnet, Kein Plan, Falsch eingeschätzt, Fehler nach Fehler oder Zeitnot. Bei groben Patzern steht sie auch auf dem Brett, wenn dort Platz ist. Ein Fragezeichen heißt: nur vermutet. Passt mehreres, bleibt es bei „Offen“.
+- **Du weißt es besser**: Tippe auf das Schlagwort und wähle selbst. Deine Wahl bleibt gespeichert, das Fragezeichen verschwindet. Am Ende der Partie sind die Ursachen zusammengezählt.
+- **Muster**: Kommt eine Ursache in mindestens drei deiner letzten fünf Partien vor, steht sie im Profil unter „Dein Können“. Passiert sie dir nicht mehr, steht dort auch das.
+- Grundlage sind Stellung, Bedenkzeit und Restzeit. Ohne Uhr rät die App keine Zeiten. Neu geholte Partien von Lichess bringen die Uhr mit. Ältere Partien bekommen ihre Ursachen nach und nach. Sehen kannst das nur du.
+- Behoben: „Zurücknehmen“ ragte am Handy über den Rand, wenn der Browser kein E-Brett anschließen kann.
 - Behoben: Die Zahl deiner Fehler stand in der Partienliste seit 1.95.16 weiß auf weiß und war nicht zu sehen.
 
 ## 1.95.21 – 2026-12-29

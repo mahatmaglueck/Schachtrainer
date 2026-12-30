@@ -34,7 +34,7 @@ module.exports=async function pruefen(browser,out){
    assert.equal(await s.knopf(31).innerText(),'Analysieren');assert.match(await s.stand(31).innerText(),/\?\?/,'Die Fehlerzahl steht in der Zeile')
    const [id,b]=s.puts[0];assert.deepEqual([id,b.auto,b.analysis.an.length,b.summary.blun>=1,s.puts.length],[31,true,13,true,1]);assert.ok(b.analysis.an.every(e=>'cp' in e&&'mate' in e&&Array.isArray(e.pv)))
    await s.weiter();await p.waitForFunction(()=>L.rows.find(g=>g.id===32).ready);await s.weiter();await p.waitForFunction(()=>L.rows.find(g=>g.id===33).ready)
-   assert.deepEqual([s.puts[2][0],'summary' in s.puts[2][1],s.G.get(33).summary.blun],[33,false,7],'Zahlen von Lichess bleiben stehen')
+   assert.deepEqual([s.puts[2][0],s.puts[2][1].summary.src,s.G.get(33).summary.blun,s.G.get(33).summary.why.v],[33,'lichess',7,1],'Zahlen von Lichess bleiben stehen')
    await s.knopf(31).click();await p.waitForFunction(()=>view==='game'&&GV.cls.length>0)
    assert.equal(await p.locator('#gstart').isVisible(),false,'Kein zweites „Analysieren“ am Brett');assert.ok(await p.evaluate(()=>keyMoves().some(k=>GV.san[k]==='Qh5')),'Die verschenkte Dame ist dabei')
    if(out)await p.screenshot({path:path.join(out,'pruefen-brett-390.png')})

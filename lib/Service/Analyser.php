@@ -19,6 +19,7 @@ class Analyser {
 	/** So viele Züge speichert die App je Partie (uci). */
 	private const MOVES = 300;
 	/** Eine Partie, die sich nicht prüfen ließ, kommt frühestens nach sechs Stunden wieder dran. */
+	private const CAUSES = ['rush', 'miss', 'calc', 'plan', 'wert', 'nach', 'zeit', 'offen'];
 	private const LATER = 21600;
 	/** Schon gezählte Partien bekommen nachträglich jede Stellung bewertet, wenn sie jünger als ein Jahr sind. */
 	private const RECENT = 31536000;
@@ -87,6 +88,9 @@ class Analyser {
 					'pressure' => in_array($e['pressure'] ?? null, [0, 1], true) ? $e['pressure'] : null];
 			}
 			$o['mot2'] = ['v' => 1, 'moves' => $moves, 'events' => array_values($events)];
+		}
+		if (is_array($s['why']['e'] ?? null)) {
+			$o['why'] = ['v' => 1, 'e' => self::cleanWhy($s['why']['e'])];
 		}
 		if (isset($s['mot']) && is_array($s['mot'])) {
 			foreach (['hang', 'mate', 'mated', 'other'] as $k) {
@@ -195,6 +199,33 @@ class Analyser {
 	private static function exact(int $value, int $sg, array $old, ?string $best): array {
 		return ['cp' => 1500 * $value * $sg, 'mate' => null, 'over' => false, 'stm' => $old['stm'], 'best' => $best, 'tb' => $value * $sg,
 			'pv' => $best === $old['best'] ? $old['pv'] ?? [] : [$best], 'depth' => max(20, $old['depth'] ?? 0)];
+	}
+
+	/** Ursachen je Fehler, wie 58b-ursache.js sie speichert. Unbekanntes fällt weg. */
+	public static function cleanWhy(array $list): array {
+		$out = [];
+		foreach (array_slice($list, 0, 150) as $e) {
+			if (!is_array($e) || !is_int($e['p'] ?? null) || $e['p'] < 0 || $e['p'] > 999 || !in_array($e['k'] ?? '', ['mist', 'blun', 'mmate'], true)
+				|| !in_array($e['c'] ?? '', self::CAUSES, true)) {
+				continue;
+			}
+			$x = ['p' => $e['p'], 'k' => $e['k'], 'c' => $e['c']];
+			if (($e['s'] ?? 'offen') !== 'offen' && in_array($e['s'], self::CAUSES, true)) {
+				$x['s'] = $e['s'];
+			}
+			foreach (['r' => 86400, 't' => 86400, 'n' => 9, 'x' => 1, 'f' => 1, 'b' => 1] as $k => $max) {
+				if (is_int($e[$k] ?? null) && $e[$k] >= 0 && $e[$k] <= $max) {
+					$x[$k] = $e[$k];
+				}
+			}
+			foreach (['ph' => 'ome', 'by' => 'pnbrqk'] as $k => $ok) {
+				if (is_string($e[$k] ?? null) && strlen($e[$k]) === 1 && str_contains($ok, $e[$k])) {
+					$x[$k] = $e[$k];
+				}
+			}
+			$out[] = $x;
+		}
+		return $out;
 	}
 
 	/** Jede Stellung in der Form, die das Analysebrett liest (evalPos in 20-partie-import-engine.js). */
@@ -447,6 +478,21 @@ class Analyser {
 			}
 		}
 		return array_slice($out, 0, $max);
+	}
+
+	/**
+	 * Fertig bewertete Partien, bei denen die Ursachen der Fehler noch fehlen (58b-ursache.js rechnet sie im Browser aus).
+	 * @return list<int>
+	 */
+	public function withoutWhy(string $uid, int $max = 20): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)))
+			->andWhere($qb->expr()->like('analysis', $qb->createNamedParameter('{"an":%')))
+			->andWhere($qb->expr()->isNotNull('summary'))->andWhere($qb->expr()->isNotNull('my_color'))
+			->andWhere($qb->expr()->notLike('summary', $qb->createNamedParameter('%"why":%')))
+			->andWhere($qb->expr()->notLike('summary', $qb->createNamedParameter('%"err":%')))
+			->orderBy('played_at', 'DESC')->setMaxResults($max);
+		return array_map(fn ($r) => (int)$r['id'], $qb->executeQuery()->fetchAll());
 	}
 
 	/** Benutzer mit offenen, auswertbaren Partien. */

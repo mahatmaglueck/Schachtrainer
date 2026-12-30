@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'd8d2106460') return;
+if (bau === '35b48603f1') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=f5d12574e2', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=d226ef9d16', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -10176,16 +10176,20 @@ return;
 $('zfirst').disabled = $('zprev').disabled;
 $('zlast').disabled = $('znext').disabled;
 let t = '',
-q = '';
+q = '',
+u = '';
 if (Z.mode == 'puzzle') {
 const N = (P.list || []).length;
 t = N ? `Puzzle ${P.n + 1} / ${N}` : '';
 } else {
 const i = Z.i || 0;
 t = i ? `${Math.floor((i - 1) / 2) + 1}${(i - 1) % 2 ? '…' : '.'} ${de(GV.san[i - 1] || '')}` : 'Start';
-if (i && GV.cls.length) q = zgArt(i - 1);
+if (i && GV.cls.length) {
+q = zgArt(i - 1);
+u = uwHtml(uwZug(i - 1));
 }
-$('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}</span>`;
+}
+$('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}${u}</span>`;
 }
 function goPos(i, summary = false) {
 ZV = Z.weg = null;
@@ -10406,6 +10410,7 @@ else goMove(next);
 function renderZen() {
 $('zpb').replaceChildren();
 if (GV.talks?.length) pbZug();
+uwKopf(Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() ? Z.k : null);
 if (ZV && Z.open && Z.mode != 'puzzle') {
 renderVar();
 return;
@@ -10440,7 +10445,8 @@ bk = Z.k !== null ? kind(Z.k) : null;
 const bdg = {};
 if (badgeSq && bk && BADGE[bk] && bk != 'good')
 bdg[badgeSq] =
-`<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
+`<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>` +
+(bk === 'mist' ? '' : uwBrett(uwZug(Z.k), fen, badgeSq, Z.flip));
 const lesson = !zOverview() && isErr(Z.k) && !isBook(Z.k) ? reviewLesson(Z.k) : null;
 const mk = lesson?.marks || {};
 renderAnalysisBoard({ fen, flip: Z.flip, last, sel: Z.sel, marks: mk, badges: bdg, onTap: zTap });
@@ -12218,7 +12224,7 @@ const phase=i=>{if(i<20)return'o';const b=GV.fens[i].split(' ')[0];return(b.matc
 for(let i=0;i<GV.san.length;i++){if(!myMove(i))continue;const p=ph[phase(i)],x=GV.cls[i];p[3]++;
 if(x&&(x.k=='blun'||x.k=='mmate'))p[0]++;else if(x&&x.k=='mist')p[1]++;else if(x&&x.k=='inacc')p[2]++;
 const a=GV.an[i],b=GV.an[i+1];if(a&&b){const d=Math.max(0,pov(a,GV.my)-pov(b,GV.my))*50;acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669)))}}
-s.ph=ph;srvMotifs(s);if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
+s.ph=ph;srvMotifs(s);if(GV.myKnown)s.why={v:1,e:uwPartie()};if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
 return s}
 function srvAfterAnalysis(){
 const keys=keyMoves().filter(k=>isErr(k));const thumb=keys.length?GV.fens[keys[0]]:GV.fens[GV.fens.length-1];
@@ -35206,7 +35212,12 @@ if (offen.has(b) && b.getAttribute('data-kurz') !== kmWort(b)) b.setAttribute('d
 }
 if (gold?.classList.contains('krText')) gold.dataset.kurz = trRaw('Weiter');
 const erster = alle.find(b => offen.has(b) && !b.matches('.pri,.krSeg,.krText'));
-for (const b of alle) b.classList.toggle('krLinks', b === erster && b.dataset.kurz.length > 9);
+const letzter = rest.length ? null : alle.findLast(b => offen.has(b) && !b.matches('.pri,.krSeg,.krText'));
+for (const b of alle) {
+const lang = b.dataset.kurz?.length > 9;
+b.classList.toggle('krLinks', b === erster && lang);
+b.classList.toggle('krRechts', b === letzter && b !== erster && lang);
+}
 row.querySelectorAll('.krPaar').forEach(p => p.classList.toggle('krIm', !paar.some(b => offen.has(b))));
 const m = kmKnopf(row);
 m.classList.toggle('hide', !rest.length);

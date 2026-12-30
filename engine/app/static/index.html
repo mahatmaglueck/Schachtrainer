@@ -335,6 +335,7 @@ textarea{width:100%;height:150px;margin-top:var(--sp-2);font:var(--fs-xs)/1.4 ui
 [data-zg=brillant]{--zg:var(--zg-brillant)}[data-zg=stark]{--zg:var(--zg-stark)}[data-zg=interessant]{--zg:var(--zg-interessant)}[data-zg=ungenau]{--zg:var(--zg-ungenau)}[data-zg=fehler]{--zg:var(--zg-fehler)}[data-zg=patzer]{--zg:var(--zg-patzer)}[data-zg]{color:var(--zg)}.zg{font-weight:var(--fw-x)}
 .tsl button{display:inline-block;width:auto;min-width:var(--zugh);height:var(--zugh);margin:0;border:0;background:none;color:inherit;border-radius:var(--r-xs);padding:0 calc(var(--sp-1) / 2);cursor:pointer;font:inherit;white-space:nowrap}
 body :is(.tsl button[data-zg]:not(.on),.rnMoves .chip[data-zg]:not([aria-current=true])){color:var(--zg);font-weight:var(--fw-b)}body .tsl button.on{background:var(--acc);color:var(--acc-ink);font-weight:var(--fw-b)}.tsl i{font-style:normal;font-weight:var(--fw-r);color:var(--mute)}.tsl .on i{color:inherit}
+/* Ursache eines Fehlers (58b-ursache.js) */.uw{margin-left:var(--sp-1);font-size:var(--fs-xs);font-weight:var(--fw-m);white-space:nowrap}#zvlbl .uw{display:block;margin:0;line-height:1.2}.zhead:has(#uwKopf) #zev{display:none}#uwKopf{min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--fs-s)}#uwWahl{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-2) 0}#uwWahl .chip{min-height:var(--tap);font-size:var(--fs-s)}.uwFeld{position:absolute;top:0;z-index:6;height:44%;display:flex;align-items:center;padding:0 var(--sp-1);border-radius:var(--r-xs);background:var(--card);color:var(--ink);font:var(--fw-b) 2.9cqw/1 var(--font-ui);white-space:nowrap;box-shadow:var(--sh-1)}.uwFeld.rechts{left:104%}.uwFeld.links{right:104%}
 .fairhint{margin-top:var(--sp-3);font-size:var(--fs-xs)}
 .mtsuche{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-2)}.mtsuche input{flex:1;min-width:0;box-sizing:border-box;height:var(--tap);margin:0;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg);color:var(--ink);font:var(--fs-m) var(--font-ui)}.mtsuche .btn{flex:0 0 44px;width:44px;height:44px;min-height:var(--tap);padding:0;border-radius:50%;display:grid;place-items:center}.mtsuche .ic{width:20px;height:20px}
 /* Solange das Programm lädt: ein ruhiges Bild statt der halbfertigen Seite. 91-brettlayout.js nimmt es weg. */
@@ -426,7 +427,7 @@ body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden>.krZei{display:grid!im
 body :is(#spKreise,#zkreise) .krIm.krIm.krIm{display:none!important}
 body :is(#spKreise,#zkreise){justify-content:space-between;align-items:flex-start;min-height:72px;padding-bottom:var(--sp-5);overflow:visible}
 body :is(#spKreise,#zkreise) button[data-kurz]:not(.krText,.krSeg,#ztools>.pri)::before,body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden.krText::before{content:attr(data-kurz);position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font:var(--fw-r) var(--fs-xs)/1.3 var(--font-ui)}
-body :is(#spKreise,#zkreise) button.krLinks[data-kurz]:not(.krText,.krSeg,#ztools>.pri)::before{left:0;max-width:120px;transform:none}body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden{overflow:visible!important}:is(#spKreise,#zkreise)>.krMehr{order:10}:is(#spKreise,#zkreise)>.krAllein{margin-inline-start:auto}:is(#spKreise,#zkreise)>.krMehr.hide{display:none}
+body :is(#spKreise,#zkreise) button.krLinks[data-kurz]:not(.krText,.krSeg,#ztools>.pri)::before{left:0;max-width:120px;transform:none}body :is(#spKreise,#zkreise) button.krRechts[data-kurz]:not(.krText,.krSeg,#ztools>.pri)::before{left:auto;right:0;max-width:120px;transform:none}body :is(#spKreise,#zkreise).krEng:not(.krVoll) .krGolden{overflow:visible!important}:is(#spKreise,#zkreise)>.krMehr{order:10}:is(#spKreise,#zkreise)>.krAllein{margin-inline-start:auto}:is(#spKreise,#zkreise)>.krMehr.hide{display:none}
 body #spKreise.krMittig{justify-content:flex-start}body #spKreise.krMittig>.krMehr{margin-inline-start:auto}body #spKreise.krMittig .krGolden{margin-inline-start:auto!important}body #spKreise.krMittig:has(.krGolden)>.krMehr{margin-inline-start:0}
 #krSeite .krPaar{display:flex;flex:0 1 auto;min-width:0;padding:var(--sp-1);gap:var(--sp-1);border-radius:var(--r-pill);background:var(--surf2);cursor:pointer}
 .krMass .krPaar.krPaar{flex-shrink:0!important}@media(max-width:379px){body #krSeite .krSeg{padding:0 var(--sp-1);font-size:var(--fs-xs)}}@media(max-width:479px){body #krSeite .krSeg.krSeg{padding-inline:var(--sp-2)}}#krSeite .krSeg{flex:1 1 auto;min-width:0;min-height:44px;margin:calc(var(--sp-1) * -1) 0;padding:0 var(--sp-4);border:0;border-radius:var(--r-pill);background:none;background-clip:content-box;color:var(--mute);font:var(--fw-b) var(--fs-s)/1.2 var(--font-ui);overflow:hidden;text-overflow:ellipsis;cursor:pointer}
@@ -5188,7 +5189,7 @@ const L10D = (() => {
   try {
     const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
     const x = new XMLHttpRequest();
-    x.open('GET', b + 'lang-' + LANG + '.js?v=f5d12574e2', false);
+    x.open('GET', b + 'lang-' + LANG + '.js?v=d226ef9d16', false);
     x.send();
     if (x.status == 200) {
       const r = x.responseText;
@@ -14991,16 +14992,20 @@ function zNavLbl() {
   $('zfirst').disabled = $('zprev').disabled;
   $('zlast').disabled = $('znext').disabled;
   let t = '',
-    q = '';
+    q = '',
+    u = '';
   if (Z.mode == 'puzzle') {
     const N = (P.list || []).length;
     t = N ? `Puzzle ${P.n + 1} / ${N}` : '';
   } else {
     const i = Z.i || 0;
     t = i ? `${Math.floor((i - 1) / 2) + 1}${(i - 1) % 2 ? '…' : '.'} ${de(GV.san[i - 1] || '')}` : 'Start';
-    if (i && GV.cls.length) q = zgArt(i - 1);
+    if (i && GV.cls.length) {
+      q = zgArt(i - 1);
+      u = uwHtml(uwZug(i - 1));
+    }
   }
-  $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}</span>`;
+  $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}${u}</span>`;
 }
 function goPos(i, summary = false) {
   ZV = Z.weg = null;
@@ -15227,6 +15232,7 @@ function renderZen() {
   // Was der Dozent zu dieser Stelle geschrieben hat (65f-partie-besprechen.js)
   $('zpb').replaceChildren();
   if (GV.talks?.length) pbZug();
+  uwKopf(Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() ? Z.k : null);
   if (ZV && Z.open && Z.mode != 'puzzle') {
     renderVar();
     return;
@@ -15262,7 +15268,8 @@ function renderZen() {
   const bdg = {};
   if (badgeSq && bk && BADGE[bk] && bk != 'good')
     bdg[badgeSq] =
-      `<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
+      `<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>` +
+      (bk === 'mist' ? '' : uwBrett(uwZug(Z.k), fen, badgeSq, Z.flip));
   const lesson = !zOverview() && isErr(Z.k) && !isBook(Z.k) ? reviewLesson(Z.k) : null;
   const mk = lesson?.marks || {};
   renderAnalysisBoard({ fen, flip: Z.flip, last, sel: Z.sel, marks: mk, badges: bdg, onTap: zTap });
@@ -17081,7 +17088,7 @@ function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun|
   for(let i=0;i<GV.san.length;i++){if(!myMove(i))continue;const p=ph[phase(i)],x=GV.cls[i];p[3]++;
    if(x&&(x.k=='blun'||x.k=='mmate'))p[0]++;else if(x&&x.k=='mist')p[1]++;else if(x&&x.k=='inacc')p[2]++;
    const a=GV.an[i],b=GV.an[i+1];if(a&&b){const d=Math.max(0,pov(a,GV.my)-pov(b,GV.my))*50;acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669)))}}
-  s.ph=ph;srvMotifs(s);if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
+  s.ph=ph;srvMotifs(s);if(GV.myKnown)s.why={v:1,e:uwPartie()};if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
  return s}
 function srvAfterAnalysis(){
  const keys=keyMoves().filter(k=>isErr(k));const thumb=keys.length?GV.fens[keys[0]]:GV.fens[GV.fens.length-1];
@@ -41506,7 +41513,13 @@ function krOrdnen(row, eng) {
   // Ein goldener Kreis heißt „Weiter“, sein ganzer Text erscheint beim ersten Tipp. Das erste Wort beginnt am Rand, wenn es lang ist.
   if (gold?.classList.contains('krText')) gold.dataset.kurz = trRaw('Weiter');
   const erster = alle.find(b => offen.has(b) && !b.matches('.pri,.krSeg,.krText'));
-  for (const b of alle) b.classList.toggle('krLinks', b === erster && b.dataset.kurz.length > 9);
+  // Ohne „Mehr“ steht der letzte Knopf ganz rechts. Sein langes Wort endet dann am Rand.
+  const letzter = rest.length ? null : alle.findLast(b => offen.has(b) && !b.matches('.pri,.krSeg,.krText'));
+  for (const b of alle) {
+    const lang = b.dataset.kurz?.length > 9;
+    b.classList.toggle('krLinks', b === erster && lang);
+    b.classList.toggle('krRechts', b === letzter && b !== erster && lang);
+  }
   row.querySelectorAll('.krPaar').forEach(p => p.classList.toggle('krIm', !paar.some(b => offen.has(b))));
   const m = kmKnopf(row);
   m.classList.toggle('hide', !rest.length);
@@ -42443,7 +42456,7 @@ document.addEventListener('keydown', e => e.key === 'Escape' && zgTipp++, true);
 }
 
 /*<mehr>*/
-Object.assign(L10N.de,{"gl.t":"Gemeinsam lösen","gl.sub":"jetzt, in der Stunde","gl.on":"läuft gerade","gl.from":"Woher kommt die Stellung?","gl.tac":"nach Thema","gl.game":"Partie","gl.game.sub":"dir gezeigt","gl.lv1":"Leicht","gl.lv2":"Mittel","gl.lv3":"Schwer","gl.other":"Andere Stellung","gl.load":"Eine Stellung wird geholt …","gl.none":"Dazu gibt es gerade keine Stellung. Wähle etwas anderes.","gl.need":"Trage noch die Lösung ein.","gl.go":"Allen zeigen","gl.w":"Weiß am Zug","gl.b":"Schwarz am Zug","gl.of":"von {m} haben gezogen","gl.of1":"von {m} hat gezogen","gl.show":"Auflösen","gl.mate":"{m} setzt matt","gl.rest":"andere","gl.mine":"dein Zug","gl.next":"Nächste Stellung","gl.end":"Beenden","gl.over":"Die Runde ist vorbei.","gl.now":"{n} zeigt euch gerade eine Stellung.","gl.ask.w":"Weiß am Zug. Was spielst du?","gl.ask.b":"Schwarz am Zug. Was spielst du?","gl.sent":"{m} ist angekommen. Du kannst noch ändern, bis ich auflöse.","gl.wait":"{m} wird geschickt …","gl.change":"Anderer Zug","cup.new":"Neues Turnier","cup.all":"Deine Turniere","cup.sub":"der Gruppe","cup.t.group":"Turnier {n}","cup.t.mine":"Dein Turnier","cup.t.by":"Turnier von {n}","cup.where":"Wo?","cup.on":"Online","cup.on.r":"in der App","cup.ort.r":"am Brett","cup.when":"Wann?","cup.when.self":"Ohne Termin","cup.when.now":"Jetzt gleich","cup.time":"Uhrzeit","cup.cal":"Der Termin steht bei allen im Nextcloud-Kalender.","cup.cal.on":"Es beginnt an diesem Tag von selbst und steht bei allen im Nextcloud-Kalender.","cup.how":"Wer spielt gegen wen?","cup.swiss":"Nach Punkten","cup.rounds":"Wie viele Runden?","cup.days":"Wie lange je Runde?","cup.d1":"1 Tag","cup.d3":"3 Tage","cup.d7":"1 Woche","cup.invite":"{n} Personen einladen","cup.invite0":"Personen einladen","cup.invite1":"{n} einladen","cup.names":"Die gewählten Namen sind dort schon eingetragen.","cup.open":"Turnier öffnen","cup.many":"Du leitest schon fünf Turniere. Beende zuerst eines davon.","cup.new.ask":"Einladung","cup.ready.in":"{n} dabei","cup.from":"ab {d}","cup.over":"Beendet","cup.round":"Runde {a} von {b}","cup.card.ask":"{n} lädt dich ein. Bist du dabei?","cup.card.go":"Alle haben geantwortet. Es kann losgehen.","cup.today":"Heute um {t} am Brett.","cup.say.swiss":"Wir spielen {n} Runden.","cup.say.rr":"Jeder spielt einmal gegen jeden.","cup.say.d1":"Für jede Partie habt ihr einen Tag Zeit.","cup.say.d3":"Für jede Partie habt ihr drei Tage Zeit.","cup.say.d7":"Für jede Partie habt ihr eine Woche Zeit.","cup.say.from":"Los geht es am {d}.","cup.say.ort":"Wir spielen am Brett: {d}.","cup.say.ask":"Bist du dabei?","cup.join":"Mitmachen","cup.no":"Diesmal nicht","cup.in":"Schon dabei","cup.joined":"Schön, dass du dabei bist. Sobald es losgeht, steht deine Partie auf „Heute“.","cup.joined.on":"Schön, dass du dabei bist. Los geht es am {d}. Der Termin steht auch in deinem Nextcloud-Kalender.","cup.undo":"Doch nicht","cup.privacy":"Alle im Turnier sehen deinen Namen, deine Ergebnisse und deine Turnierpartien.","cup.privacy.ort":"Alle, die dabei sind, sehen deinen Namen.","cup.asked":"Eingeladen","cup.s.in":"dabei","cup.s.ask":"noch keine Antwort","cup.s.no":"diesmal nicht","cup.s.out":"ausgestiegen","cup.start":"Turnier starten","cup.need":"Sobald zwei dabei sind, kannst du starten.","cup.open.ask":"Du kannst starten oder auf die übrigen Antworten warten.","cup.start.q":"Jetzt schon starten?","cup.start.x":"Wer noch nicht geantwortet hat, spielt dann nicht mit.","cup.plan":"Termin festlegen","cup.move":"Verschieben","cup.move.q":"Termin ändern?","cup.move.x":"Alle werden dann noch einmal gefragt, ob sie dabei sind.","cup.cancel":"Turnier absagen","cup.cancel.q":"Turnier absagen?","cup.cancel.x":"Die Einladungen verschwinden bei allen.","cup.ready":"{a} von {b} Partien fertig","cup.runs":"läuft","cup.free":"spielfrei","cup.wait":"Deine Partie ist fertig. Die nächste Runde beginnt, sobald alle gespielt haben.","cup.wait.last":"Deine Partie ist fertig. Die anderen spielen noch.","cup.bye":"In dieser Runde hast du frei.","cup.table":"Tabelle","cup.tie":"Bei gleichen Punkten zählt, wie stark die Gegner waren.","cup.longer":"Einen Tag mehr Zeit","cup.score":"Werten","cup.score.q":"Mit {r} werten?","cup.score.x":"Die Partie {a} gegen {b} ist damit beendet.","cup.end":"Turnier beenden","cup.end.q":"Turnier beenden?","cup.end.x":"Es gilt der Stand von jetzt.","cup.leave":"Aussteigen","cup.leave.q":"Aus dem Turnier aussteigen?","cup.leave.x":"Deine laufende Turnierpartie ist dann verloren.","cup.gone":"Dieses Turnier gibt es nicht mehr.","cup.load":"Turnier wird geladen …","cup.load.g":"Partie wird geladen …","cup.nomoves":"In dieser Partie gab es keinen Zug.","zz.wer":"Wer spielt mit?","zz.gast":"Gast","zz.weiss":"Weiß hat","zz.los":"Auslosen","zz.ende":"Beenden","zz.auf":"{n} gibt auf","zz.sieg":"{n} gewinnt","zz.back":"Zurückgenommen: {m}","zz.drei":"dreimal dieselbe Stellung","zw.t":"Eröffnung lernen","zw.bis":"Wie weit?","zw.n":"{n} Züge","zw.mit":"Anfangen mit","zw.see":"Ansehen","zw.guide":"Abwechselnd","zw.recall":"Auswendig","zw.s.see":"Zieht abwechselnd den gezeigten Zug. Ich erkläre euch, wozu er gut ist.","zw.s.guide":"Jetzt findet ihr die Züge selbst. Einen Tipp gibt es jederzeit.","zw.s.recall":"Nun dieselben Züge auswendig.","zw.zeig":"Hier kommt {m}.","zw.e.see":"Das war die Variante. Findet ihr die Züge jetzt selbst?","zw.e.guide":"Geschafft! Könnt ihr es auch auswendig?","zw.e.recall":"Alles richtig, ganz ohne Hilfe! Spielt gleich weiter oder tauscht die Farben.","zw.e.tipp":"Geschafft! Beim nächsten Mal vielleicht ganz ohne Hilfe.","zw.e.fehl":"Geschafft! Fehlversuche: {a} {x}, {b} {y}.","zw.tausch":"Farben tauschen","zf.hier":"An einem Gerät","zf.fern":"An zwei Geräten","zf.t":"Gemeinsam üben","zf.kurz":"Übung","zf.mit":"Übung mit {n}","zf.ask":"Wartet auf Zusage","zf.wartet":"{n} ist eingeladen. Sobald die Zusage da ist, geht es hier los.","zf.nein":"{n} ist diesmal nicht dabei.","zf.sagt":"Übst du diese Eröffnung mit mir?","zf.nur":"Das ist eine Übung und keine Partie. Deine Fehler und Tipps siehst nur du.","zf.ende":"Übung beenden","zf.ende.t":"Sie endet auch für {n}. Was du gelernt hast, bleibt.","zf.aus":"{n} hat die Übung beendet.","zf.netz":"Keine Verbindung. Sobald sie wieder da ist, geht es weiter.","zf.fehl":"Geschafft! Deine Fehlversuche: {n}.","gg.t":"Gegen einen Gegner spielen","gg.brett":"E-Brett","gg.name":"Name","gg.wer":"Name oder Adresse","gg.lad":"Einladen","gg.fremd":"Andere Nextclouds gehen noch nicht. Einladen kannst du alle aus deiner eigenen.","gg.stellung":"Stellung ausspielen","gg.sagt":"Spielst du diese Stellung mit mir aus?","pf.offen":"noch nicht geprüft","pf.jetzt":"Jetzt prüfen","pf.laeuft":"wird geprüft · {p} %","pf.dran":"kommt als Nächstes dran","pf.auf":"Öffnen"});
+Object.assign(L10N.de,{"gl.t":"Gemeinsam lösen","gl.sub":"jetzt, in der Stunde","gl.on":"läuft gerade","gl.from":"Woher kommt die Stellung?","gl.tac":"nach Thema","gl.game":"Partie","gl.game.sub":"dir gezeigt","gl.lv1":"Leicht","gl.lv2":"Mittel","gl.lv3":"Schwer","gl.other":"Andere Stellung","gl.load":"Eine Stellung wird geholt …","gl.none":"Dazu gibt es gerade keine Stellung. Wähle etwas anderes.","gl.need":"Trage noch die Lösung ein.","gl.go":"Allen zeigen","gl.w":"Weiß am Zug","gl.b":"Schwarz am Zug","gl.of":"von {m} haben gezogen","gl.of1":"von {m} hat gezogen","gl.show":"Auflösen","gl.mate":"{m} setzt matt","gl.rest":"andere","gl.mine":"dein Zug","gl.next":"Nächste Stellung","gl.end":"Beenden","gl.over":"Die Runde ist vorbei.","gl.now":"{n} zeigt euch gerade eine Stellung.","gl.ask.w":"Weiß am Zug. Was spielst du?","gl.ask.b":"Schwarz am Zug. Was spielst du?","gl.sent":"{m} ist angekommen. Du kannst noch ändern, bis ich auflöse.","gl.wait":"{m} wird geschickt …","gl.change":"Anderer Zug","cup.new":"Neues Turnier","cup.all":"Deine Turniere","cup.sub":"der Gruppe","cup.t.group":"Turnier {n}","cup.t.mine":"Dein Turnier","cup.t.by":"Turnier von {n}","cup.where":"Wo?","cup.on":"Online","cup.on.r":"in der App","cup.ort.r":"am Brett","cup.when":"Wann?","cup.when.self":"Ohne Termin","cup.when.now":"Jetzt gleich","cup.time":"Uhrzeit","cup.cal":"Der Termin steht bei allen im Nextcloud-Kalender.","cup.cal.on":"Es beginnt an diesem Tag von selbst und steht bei allen im Nextcloud-Kalender.","cup.how":"Wer spielt gegen wen?","cup.swiss":"Nach Punkten","cup.rounds":"Wie viele Runden?","cup.days":"Wie lange je Runde?","cup.d1":"1 Tag","cup.d3":"3 Tage","cup.d7":"1 Woche","cup.invite":"{n} Personen einladen","cup.invite0":"Personen einladen","cup.invite1":"{n} einladen","cup.names":"Die gewählten Namen sind dort schon eingetragen.","cup.open":"Turnier öffnen","cup.many":"Du leitest schon fünf Turniere. Beende zuerst eines davon.","cup.new.ask":"Einladung","cup.ready.in":"{n} dabei","cup.from":"ab {d}","cup.over":"Beendet","cup.round":"Runde {a} von {b}","cup.card.ask":"{n} lädt dich ein. Bist du dabei?","cup.card.go":"Alle haben geantwortet. Es kann losgehen.","cup.today":"Heute um {t} am Brett.","cup.say.swiss":"Wir spielen {n} Runden.","cup.say.rr":"Jeder spielt einmal gegen jeden.","cup.say.d1":"Für jede Partie habt ihr einen Tag Zeit.","cup.say.d3":"Für jede Partie habt ihr drei Tage Zeit.","cup.say.d7":"Für jede Partie habt ihr eine Woche Zeit.","cup.say.from":"Los geht es am {d}.","cup.say.ort":"Wir spielen am Brett: {d}.","cup.say.ask":"Bist du dabei?","cup.join":"Mitmachen","cup.no":"Diesmal nicht","cup.in":"Schon dabei","cup.joined":"Schön, dass du dabei bist. Sobald es losgeht, steht deine Partie auf „Heute“.","cup.joined.on":"Schön, dass du dabei bist. Los geht es am {d}. Der Termin steht auch in deinem Nextcloud-Kalender.","cup.undo":"Doch nicht","cup.privacy":"Alle im Turnier sehen deinen Namen, deine Ergebnisse und deine Turnierpartien.","cup.privacy.ort":"Alle, die dabei sind, sehen deinen Namen.","cup.asked":"Eingeladen","cup.s.in":"dabei","cup.s.ask":"noch keine Antwort","cup.s.no":"diesmal nicht","cup.s.out":"ausgestiegen","cup.start":"Turnier starten","cup.need":"Sobald zwei dabei sind, kannst du starten.","cup.open.ask":"Du kannst starten oder auf die übrigen Antworten warten.","cup.start.q":"Jetzt schon starten?","cup.start.x":"Wer noch nicht geantwortet hat, spielt dann nicht mit.","cup.plan":"Termin festlegen","cup.move":"Verschieben","cup.move.q":"Termin ändern?","cup.move.x":"Alle werden dann noch einmal gefragt, ob sie dabei sind.","cup.cancel":"Turnier absagen","cup.cancel.q":"Turnier absagen?","cup.cancel.x":"Die Einladungen verschwinden bei allen.","cup.ready":"{a} von {b} Partien fertig","cup.runs":"läuft","cup.free":"spielfrei","cup.wait":"Deine Partie ist fertig. Die nächste Runde beginnt, sobald alle gespielt haben.","cup.wait.last":"Deine Partie ist fertig. Die anderen spielen noch.","cup.bye":"In dieser Runde hast du frei.","cup.table":"Tabelle","cup.tie":"Bei gleichen Punkten zählt, wie stark die Gegner waren.","cup.longer":"Einen Tag mehr Zeit","cup.score":"Werten","cup.score.q":"Mit {r} werten?","cup.score.x":"Die Partie {a} gegen {b} ist damit beendet.","cup.end":"Turnier beenden","cup.end.q":"Turnier beenden?","cup.end.x":"Es gilt der Stand von jetzt.","cup.leave":"Aussteigen","cup.leave.q":"Aus dem Turnier aussteigen?","cup.leave.x":"Deine laufende Turnierpartie ist dann verloren.","cup.gone":"Dieses Turnier gibt es nicht mehr.","cup.load":"Turnier wird geladen …","cup.load.g":"Partie wird geladen …","cup.nomoves":"In dieser Partie gab es keinen Zug.","zz.wer":"Wer spielt mit?","zz.gast":"Gast","zz.weiss":"Weiß hat","zz.los":"Auslosen","zz.ende":"Beenden","zz.auf":"{n} gibt auf","zz.sieg":"{n} gewinnt","zz.back":"Zurückgenommen: {m}","zz.drei":"dreimal dieselbe Stellung","zw.t":"Eröffnung lernen","zw.bis":"Wie weit?","zw.n":"{n} Züge","zw.mit":"Anfangen mit","zw.see":"Ansehen","zw.guide":"Abwechselnd","zw.recall":"Auswendig","zw.s.see":"Zieht abwechselnd den gezeigten Zug. Ich erkläre euch, wozu er gut ist.","zw.s.guide":"Jetzt findet ihr die Züge selbst. Einen Tipp gibt es jederzeit.","zw.s.recall":"Nun dieselben Züge auswendig.","zw.zeig":"Hier kommt {m}.","zw.e.see":"Das war die Variante. Findet ihr die Züge jetzt selbst?","zw.e.guide":"Geschafft! Könnt ihr es auch auswendig?","zw.e.recall":"Alles richtig, ganz ohne Hilfe! Spielt gleich weiter oder tauscht die Farben.","zw.e.tipp":"Geschafft! Beim nächsten Mal vielleicht ganz ohne Hilfe.","zw.e.fehl":"Geschafft! Fehlversuche: {a} {x}, {b} {y}.","zw.tausch":"Farben tauschen","zf.hier":"An einem Gerät","zf.fern":"An zwei Geräten","zf.t":"Gemeinsam üben","zf.kurz":"Übung","zf.mit":"Übung mit {n}","zf.ask":"Wartet auf Zusage","zf.wartet":"{n} ist eingeladen. Sobald die Zusage da ist, geht es hier los.","zf.nein":"{n} ist diesmal nicht dabei.","zf.sagt":"Übst du diese Eröffnung mit mir?","zf.nur":"Das ist eine Übung und keine Partie. Deine Fehler und Tipps siehst nur du.","zf.ende":"Übung beenden","zf.ende.t":"Sie endet auch für {n}. Was du gelernt hast, bleibt.","zf.aus":"{n} hat die Übung beendet.","zf.netz":"Keine Verbindung. Sobald sie wieder da ist, geht es weiter.","zf.fehl":"Geschafft! Deine Fehlversuche: {n}.","gg.t":"Gegen einen Gegner spielen","gg.brett":"E-Brett","gg.name":"Name","gg.wer":"Name oder Adresse","gg.lad":"Einladen","gg.fremd":"Andere Nextclouds gehen noch nicht. Einladen kannst du alle aus deiner eigenen.","gg.stellung":"Stellung ausspielen","gg.sagt":"Spielst du diese Stellung mit mir aus?","pf.offen":"noch nicht geprüft","pf.jetzt":"Jetzt prüfen","pf.laeuft":"wird geprüft · {p} %","pf.dran":"kommt als Nächstes dran","pf.auf":"Öffnen","uw.rush":"Zu schnell","uw.miss":"Übersehen","uw.calc":"Verrechnet","uw.plan":"Kein Plan","uw.wert":"Falsch eingeschätzt","uw.nach":"Fehler nach Fehler","uw.zeit":"Zeitnot","uw.offen":"Offen","uw.frage":"Was ist hier passiert?","uw.aendern":"Ursache: {w}. Ändern","uw.thema":"In {n} von {m} Partien.","uw.fig.p":"Meist war es ein Bauer.","uw.fig.n":"Meist war es ein Springer.","uw.fig.b":"Meist war es ein Läufer.","uw.fig.r":"Meist war es ein Turm.","uw.fig.q":"Meist war es eine Dame.","uw.fig.k":"Meist war es der König.","uw.weg":"„{w}“ passiert dir nicht mehr."});
 /* ================= Üben → Gegner: Vorbereitung und Trainings ================= */
 function prepKey(g) {
   const f = g.fen().split(' ');
@@ -45832,6 +45845,8 @@ function zEndCard() {
     .filter(Boolean)
     .map(t => `<p class="zk">${lehrSie(esc(t), coach().id)}</p>`)
     .join('');
+  // Unter der Sprechblase, damit dort Platz für den Merksatz bleibt.
+  $('zsrc').textContent = uwSumme();
   $('zgo').textContent = zZiel().t;
   $('zgo').disabled = false;
   $('zgo').classList.add('pri');
@@ -45950,7 +45965,7 @@ function zlHtml(fen, zeilen, an) {
     hier = jetzt && zeilen.find(z => z.ms.length >= an.i && z.ab < an.i && vorn(z)),
     // Wie im Schachbuch: Die Zahl steht vor Weiß und am Anfang einer Zeile, nicht vor jedem Zug.
     zug = (z, m, i) =>
-      `<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : ''}>${m.c === 'w' || i === z.ab ? `<i>${zlZahl(fen, i)}</i> ` : ''}${esc(de(m.san))}${zgHtml(m.q)}</button>`;
+      `<button type="button" data-ln="${z.id}" data-sk="${i + 1}"${zgStil(m.q)}${hier === z && an.i === i + 1 ? ' class="on" aria-current="step"' : ''}>${m.c === 'w' || i === z.ab ? `<i>${zlZahl(fen, i)}</i> ` : ''}${esc(de(m.san))}${zgHtml(m.q)}${uwHtml(m.uw)}</button>`;
   return `<div class="tsl">${zeilen
     .filter(z => z.ab < z.ms.length)
     .map(
@@ -46005,6 +46020,7 @@ function tacZeilen() {
     const spiel = zeile('spiel', TC.weg?.steps.find(s => s.art === 'problem')?.us || [x.mine, x.reply]);
     if (spiel.ms[1]) {
       spiel.ms[1].q = zlFehler(x);
+      spiel.ms[1].uw = x.why;
       if (weg.ms[1]) weg.ms[1].q = '!';
       roh.unshift(spiel);
     }
@@ -46059,7 +46075,10 @@ function zZeilen() {
     zeile = (id, us) => ({ id, ms: zlZuege(fen, [...lead, ...us]) }),
     weg = zAstWeg(Z.ast),
     roh = [{ id: 'spiel', ms: spiel }];
-  spiel.forEach((m, i) => (m.q = zgArt(ab + i)));
+  spiel.forEach((m, i) => {
+    m.q = zgArt(ab + i);
+    m.uw = uwZug(ab + i);
+  });
   if (weg) {
     const z = zeile('weg', weg.line),
       wenn = weg.steps.findLast(s => s.art === 'wenn');
@@ -48055,7 +48074,7 @@ for (const id of ['cohint', 'undo', 'pdraw', 'presign']) {
    Prüft der Server von selbst, hat der Browser nichts zu tun. Sonst nimmt er sich eine Partie nach der anderen vor, neueste zuerst,
    solange die App offen ist und niemand am Brett nachdenkt. „Jetzt prüfen“ in der Partienliste geht immer vor.
    Gespeichert wird jede Stellung. Das Analysebrett zeigt die Fehler danach sofort. */
-const PRF = { jetzt: null, wahl: [], liste: [], aus: new Set(), wecker: null };
+const PRF = { jetzt: null, wahl: [], liste: [], aus: new Set(), ohne: new Set(), wecker: null };
 const PRF_START = 30e3, // die Seite erst in Ruhe laden lassen
   PRF_PAUSE = 15e3, // Luft zwischen zwei Partien
   PRF_RUHE = 10 * 60e3; // nichts zu tun
@@ -48093,6 +48112,10 @@ async function prfEine(id, { warte, stop = () => false } = {}) {
   try {
     const g = await api('/api/games/' + id);
     let summary = g.summary?.err ? null : g.summary;
+    const mitUrsache = (s, an) => {
+      const e = s && uwAus(g.pgn, an, g.my_color, g.puzzles?.why);
+      return e ? { ...s, why: { v: 1, e } } : s;
+    };
     if (!g.analysis?.an) {
       const r =
         g.pgn && g.my_color
@@ -48111,7 +48134,7 @@ async function prfEine(id, { warte, stop = () => false } = {}) {
       if (halt()) return null;
       if (!r?.analysis) return false;
       const body = { analysis: r.analysis };
-      if (!summary) body.summary = summary = r.summary;
+      body.summary = summary = mitUrsache(summary || r.summary, r.analysis.an);
       // auto: Was inzwischen jemand selbst analysiert hat, bleibt.
       if (!g.analysis) body.auto = true;
       await api('/api/games/' + id, { method: 'PUT', body: JSON.stringify(body) });
@@ -48143,18 +48166,37 @@ function prfJetzt(id) {
 async function prfWarte(lauf) {
   while (!prfRuhig() && !lauf.stop) await prfZeit(1500);
 }
+/* Ältere Partien sind schon bewertet, nur die Ursachen fehlen noch (58b-ursache.js). Das rechnet das Brett allein aus. */
+async function prfUrsachen(ids) {
+  for (const id of ids) {
+    if (!prfRuhig() || PRF.wahl.length) return;
+    PRF.ohne.add(id);
+    const g = await api('/api/games/' + id),
+      e = g.summary && !g.summary.err && !g.summary.why && uwAus(g.pgn, g.analysis?.an, g.my_color, g.puzzles?.why);
+    if (!e) continue;
+    const summary = { ...g.summary, why: { v: 1, e } };
+    await api('/api/games/' + id, { method: 'PUT', body: JSON.stringify({ summary }) });
+    const x = TV.data?.games?.find(x => x.id === id);
+    if (x) x.summary = summary;
+    await prfZeit(200);
+  }
+}
 async function prfAuto() {
   if (!prfRuhig()) return PRF_PAUSE;
   if (!PRF.liste.length) {
+    let nochmal = false;
     try {
       const w = await api('/api/analyse/waiting');
       // Ältere Partien ohne Zugfolge kann der Server noch nicht lesen, die rechnet der Browser aus.
+      const ohne = (w.why || []).filter(id => !PRF.ohne.has(id));
+      nochmal = ohne.length > 0;
+      await prfUrsachen(ohne);
       if (w.alive) await tvUciBackfill();
       else PRF.liste = (w.games || []).map(g => g.id).filter(id => !PRF.aus.has(id));
     } catch (e) {
       return PRF_RUHE;
     }
-    if (!PRF.liste.length) return PRF_RUHE;
+    if (!PRF.liste.length) return nochmal ? PRF_PAUSE : PRF_RUHE;
   }
   if (!(await sfInit())) return Infinity;
   const id = PRF.liste[0];
@@ -48184,6 +48226,269 @@ async function prfLauf() {
   }
 }
 if (window.__SERVER) prfLauf();
+/* ================= Warum ein Fehler passiert ist =================
+   Zu jedem eigenen Fehler merkt sich die App die Umstände und bildet daraus höchstens eine Vermutung. Gesagt wird nur, was Brett und
+   Uhr hergeben: Ohne Uhr bleiben die Zeiten leer, und passen mehrere Ursachen, bleibt es bei „Offen“. Was der Spieler selbst wählt,
+   zählt mehr. Seine Wahl steht in P.res.why = {Halbzug: Ursache}, alles zusammen in summary.why = {v:1, e:[…]}. Ein Eintrag ist
+   {p Halbzug, k Einstufung, c Vermutung, s selbst gewählt, t Bedenkzeit, r Restzeit, ph Spielphase, x scharf, n so viele eigene Züge
+   nach dem letzten groben Fehler, by Figur, die ihn bestraft, f von weit her, b rückwärts}. Nur der Spieler selbst sieht das. */
+const UW = ['rush', 'miss', 'calc', 'plan', 'wert', 'nach', 'zeit'],
+  UW_WERT = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const uwName = e => T('uw.' + (e.s || e.c)) + (e.s || e.c === 'offen' ? '' : '?');
+
+/* v: {fens, uci, an, my, clocks, tc}, i: Halbzug, vor: Züge seit dem letzten groben Fehler */
+function uwUmstand(v, i, vor) {
+  const g = new Chess(v.fens[i]),
+    h = new Chess(v.fens[i + 1]),
+    nach = v.an[i + 1],
+    m = mvUci(new Chess(v.fens[i]), v.uci[i]),
+    dann = new Chess(v.fens[i + 1]),
+    r = nach?.best && mvUci(dann, nach.best),
+    [basis, plus] = String(v.tc || '')
+      .split('+')
+      .map(Number),
+    uhr = basis > 0 && Number.isFinite(v.clocks?.[i]),
+    rest = uhr ? (i > 1 ? v.clocks[i - 2] : basis) : null,
+    e = {
+      ph: i < 20 ? 'o' : (v.fens[i].split(' ')[0].match(/[qrbn]/gi) || []).length <= 6 ? 'e' : 'm',
+      x: 0,
+    },
+    // Nur zum Vermuten, nicht zum Speichern
+    w = { m, basis, plus: plus || 0 };
+  if (Number.isFinite(rest)) {
+    e.r = Math.round(rest);
+    e.t = Math.max(0, Math.round(rest + w.plus - v.clocks[i]));
+  }
+  if (vor) e.n = vor;
+  const droht = g.in_check() ? null : wegDroht(g, v.my);
+  if (!droht || droht.mate || droht.sq.length || openMate(g) || wegTake(g) >= 2) e.x = 1;
+  w.zurueck = !!m?.captured && i > 0 && v.uci[i - 1].slice(2, 4) === m.to;
+  w.zwang = !!m && !w.zurueck && (!!m.captured || h.in_check());
+  // Ein Schach ist immer eine Folge, die man zu Ende rechnen muss.
+  w.scharf = e.x || h.in_check();
+  if (r) {
+    const weit = Math.max(
+        Math.abs(r.to.charCodeAt(0) - r.from.charCodeAt(0)),
+        Math.abs(Number(r.to[1]) - Number(r.from[1])),
+      ),
+      hin = (Number(r.to[1]) - Number(r.from[1])) * (r.color === 'w' ? 1 : -1);
+    e.by = r.piece;
+    if ('rbq'.includes(r.piece) && weit >= 4) e.f = 1;
+    if (!'pk'.includes(r.piece) && hin < 0) e.b = 1;
+    // Ein Tausch ohne Not: Die eigene Figur schlägt eine andere und wird zurückgeschlagen.
+    w.tausch =
+      !!m?.captured &&
+      m.captured !== 'p' &&
+      !w.zurueck &&
+      r.to === m.to &&
+      Math.abs(UW_WERT[m.piece] - UW_WERT[m.captured]) <= 4;
+    w.matt = dann.in_checkmate();
+    w.sofort = !w.tausch && (w.matt || (!!r.captured && openSee(h, r.to) >= 2));
+    w.opfer = w.sofort && r.to === m?.to;
+    if (!w.sofort) {
+      const lauf = wegLauf(v.fens[i + 1], nach.pv?.[0] === nach.best ? nach.pv : [nach.best]);
+      w.tief = lauf.mate || lauf.net >= 2;
+    }
+  }
+  return { e, w };
+}
+/* Eine Ursache oder „offen“. Zeitnot und ein Fehler gleich nach dem letzten erklären alles Weitere. Bei den übrigen zählt nur, was
+   allein übrig bleibt. art: Einstufung des Zuges */
+function uwVermutung({ e, w }, art) {
+  const schnitt = (w.basis + 40 * w.plus) / 40;
+  if (e.r != null && e.r < Math.min(120, w.basis * 0.1)) return 'zeit';
+  if (e.n) return 'nach';
+  const hastig = e.t != null && !w.zurueck && e.t <= Math.min(10, Math.max(1, schnitt / 3));
+  if (art === 'mmate') return hastig ? 'rush' : 'offen';
+  const L = [
+    hastig && w.sofort && 'rush',
+    w.sofort && !(w.opfer && w.scharf) && (e.f || e.b) && 'miss',
+    w.zwang && w.scharf && !w.tausch && (w.tief || w.opfer) && (e.t == null || e.t >= schnitt) && 'calc',
+    w.tausch && 'wert',
+    !!w.m && !!e.by && !e.x && !w.zwang && !w.zurueck && !w.sofort && !w.tief && 'plan',
+  ].filter(Boolean);
+  return L.length === 1 ? L[0] : 'offen';
+}
+/* art(i): 'mist', 'blun', 'mmate' oder etwas anderes. Eröffnungszüge sind kein Fehler dieser Art. */
+function uwListe(v, art, wahl = {}) {
+  const out = [];
+  let letzter = -9;
+  for (let i = 0; i < v.uci.length; i++) {
+    if (v.fens[i].split(' ')[1] !== v.my || !v.an[i] || !v.an[i + 1]) continue;
+    const k = art(i);
+    if (!['mist', 'blun', 'mmate'].includes(k)) continue;
+    const u = uwUmstand(v, i, i - letzter <= 4 ? (i - letzter) / 2 : 0);
+    out.push({ p: i, k, c: uwVermutung(u, k), ...(UW.includes(wahl[i]) ? { s: wahl[i] } : {}), ...u.e });
+    if (k !== 'mist') letzter = i;
+  }
+  return out;
+}
+// Die Partie auf dem Analysebrett. Gerechnet wird nur neu, wenn sich etwas geändert hat.
+let uwAlt = null;
+function uwPartie() {
+  if (!GV.loaded || !GV.myKnown || GV.cls.length < GV.uci.length) return [];
+  const wahl = JSON.stringify(P.res?.why || {});
+  if (uwAlt?.cls !== GV.cls || uwAlt.wahl !== wahl || uwAlt.my !== GV.my)
+    uwAlt = {
+      cls: GV.cls,
+      my: GV.my,
+      wahl,
+      L: uwListe(
+        { fens: GV.fens, uci: GV.uci, an: GV.an, my: GV.my, clocks: GV.clockData, tc: GV.headers?.TimeControl },
+        i => (GV.cls[i]?.unsure ? '' : kind(i)),
+        P.res?.why,
+      ),
+    };
+  return uwAlt.L;
+}
+const uwZug = i => uwPartie().find(e => e.p === i);
+/* Eine gespeicherte Auswertung ohne Brett: für ältere Partien und für alles, was nebenher geprüft wurde. */
+function uwAus(pgn, an, my, wahl) {
+  const p = parseGamePgn(pgn);
+  if (typeof p === 'string' || an?.length !== p.fens.length) return null;
+  return uwListe(
+    { fens: p.fens, uci: p.uci, an, my, clocks: lpReadClocks(pgn), tc: p.headers.TimeControl },
+    i => {
+      const a = an[i],
+        b = an[i + 1];
+      if (a.src === 'keine' || b.src === 'keine') return '';
+      if (isMateFor(a, my) && !isMateFor(b, my) && b.mate !== 0) return 'mmate';
+      const d = pov(a, my) - pov(b, my);
+      return d >= 0.3 ? 'blun' : d >= 0.2 ? 'mist' : '';
+    },
+    wahl,
+  );
+}
+
+/* ---- Am Analysebrett ---- */
+// In der Zugliste und hinter dem Zug unter dem Brett
+const uwHtml = e => (e ? `<small class="uw">${esc(uwName(e))}</small>` : '');
+// „2 × Übersehen, 1 × Zu schnell“, das Häufigste zuerst
+function uwSumme(L = uwPartie()) {
+  const n = {};
+  for (const e of L) n[e.s || e.c] = (n[e.s || e.c] || 0) + 1;
+  return Object.entries(n)
+    .sort((a, b) => (a[0] === 'offen') - (b[0] === 'offen') || b[1] - a[1])
+    .map(([k, z]) => z + ' × ' + T('uw.' + k))
+    .join(', ');
+}
+/* Das Schlagwort auf dem Brett steht neben dem Zeichen und nur dort, wo es keine Figur verdeckt. feld: Zielfeld, breit: Felder, die
+   der Text braucht. Ergibt die Seite oder null. Unter dem Brett steht es immer. */
+function uwPlatz(fen, feld, breit, dreh) {
+  const g = new Chess(fen),
+    x = feld.charCodeAt(0) - 97,
+    y = Number(feld[1]);
+  for (const seite of [1, -1]) {
+    const dx = seite * (dreh ? -1 : 1);
+    let frei = true;
+    for (let i = 1; i <= breit; i++) {
+      const s = String.fromCharCode(97 + x + dx * i) + y;
+      if (!/^[a-h][1-8]$/.test(s) || g.get(s)) frei = false;
+    }
+    if (frei) return seite > 0 ? 'rechts' : 'links';
+  }
+  return null;
+}
+function uwBrett(e, fen, feld, dreh) {
+  if (!e) return '';
+  const t = uwName(e),
+    s = uwPlatz(fen, feld, Math.ceil(t.length * 0.14 + 0.1), dreh);
+  return s ? `<span class="uwFeld ${s}" aria-hidden="true">${esc(t)}</span>` : '';
+}
+// Neben der Einstufung über dem Text. Ein Tipp öffnet die Auswahl darunter, das Brett bleibt stehen.
+const UWB = { auf: null };
+function uwKopf(k) {
+  const alt = $('uwKopf'),
+    e = k == null || Z.st !== 'view' ? null : uwZug(k);
+  if (!e) {
+    alt?.remove();
+    $('uwWahl')?.remove();
+    UWB.auf = null;
+    return;
+  }
+  if (UWB.auf !== k) UWB.auf = null;
+  const b = alt || document.createElement('button');
+  b.type = 'button';
+  b.id = 'uwKopf';
+  b.className = 'chip';
+  b.textContent = uwName(e);
+  b.setAttribute('aria-expanded', String(UWB.auf === k));
+  b.setAttribute('aria-label', T('uw.aendern', { w: uwName(e) }));
+  b.onclick = ev => {
+    ev.stopPropagation();
+    UWB.auf = UWB.auf === k ? null : k;
+    uwKopf(k);
+    if (UWB.auf === k) $('uwWahl').querySelector('.on,button').focus({ preventScroll: true });
+  };
+  if (!alt) $('zlabel').after(b);
+  $('uwWahl')?.remove();
+  if (UWB.auf !== k) return;
+  const w = document.createElement('div');
+  w.id = 'uwWahl';
+  w.setAttribute('role', 'group');
+  w.setAttribute('aria-label', T('uw.frage'));
+  w.innerHTML = UW.map(
+    c =>
+      `<button type="button" class="chip${e.s === c ? ' on' : ''}" data-uw="${c}" aria-pressed="${e.s === c}">${esc(T('uw.' + c))}</button>`,
+  ).join('');
+  w.onclick = ev => {
+    ev.stopPropagation();
+    const c = ev.target.closest('[data-uw]')?.dataset.uw;
+    if (!c) return;
+    uwSetze(k, e.s === c ? null : c);
+    UWB.auf = null;
+    renderZen();
+    $('uwKopf')?.focus({ preventScroll: true });
+  };
+  document.querySelector('#zen .zhead').after(w);
+}
+// Dieselbe Ursache noch einmal getippt nimmt die eigene Wahl zurück.
+function uwSetze(k, c) {
+  const why = { ...P.res.why };
+  if (c) why[k] = c;
+  else delete why[k];
+  P.res.why = why;
+  savePRes();
+}
+
+/* ---- Muster über mehrere Partien ----
+   Ein Thema wird es erst, wenn dieselbe Ursache in mindestens drei der letzten fünf Partien vorkommt. Immer nur eines. Kommt es
+   fünf Partien lang nicht mehr vor, sagt der Trainer auch das. L: je Partie die Einträge, neueste zuerst */
+const UW_FENSTER = 5,
+  UW_AB = 3;
+function uwMuster(L) {
+  const zahl = (c, ab) => L.slice(ab, ab + UW_FENSTER).filter(p => p.some(e => (e.s || e.c) === c)).length,
+    jetzt = UW.map(c => ({ c, n: zahl(c, 0) }))
+      .filter(x => x.n >= UW_AB)
+      .sort((a, b) => b.n - a.n)[0];
+  if (L.length < UW_FENSTER) return null;
+  if (jetzt) {
+    const by = {};
+    for (const p of L.slice(0, UW_FENSTER))
+      for (const e of p) if (jetzt.c === 'miss' && (e.s || e.c) === 'miss' && e.by) by[e.by] = (by[e.by] || 0) + 1;
+    const [fig, n] = Object.entries(by).sort((a, b) => b[1] - a[1])[0] || [];
+    return { ...jetzt, art: 'da', ...(n >= 2 ? { fig } : {}) };
+  }
+  if (L.length < 2 * UW_FENSTER) return null;
+  // Weg ist es nur, wenn es direkt davor noch ein Thema war.
+  const weg = UW.filter(c => !zahl(c, 0) && zahl(c, UW_FENSTER) >= UW_AB)[0];
+  return weg ? { c: weg, n: 0, art: 'weg' } : null;
+}
+const uwPartien = () =>
+  (TV.data?.games || [])
+    .filter(g => g.played_at && g.summary?.why?.v === 1)
+    .sort((a, b) => b.played_at - a.played_at)
+    .map(g => g.summary.why.e);
+function uwProfil() {
+  const m = uwMuster(uwPartien());
+  if (!m) return '';
+  if (m.art === 'weg') return `<p class="tvPartNote" id="uwThema">${esc(T('uw.weg', { w: T('uw.' + m.c) }))}</p>`;
+  return (
+    `<p class="tvPartNote" id="uwThema"><b>${esc(T('uw.' + m.c))}</b> · ${esc(T('uw.thema', { n: m.n, m: UW_FENSTER }))}` +
+    (m.fig ? ' ' + esc(T('uw.fig.' + m.fig)) : '') +
+    '</p>'
+  );
+}
 /* ===== Profil → Partien: der einzige Ort für Spielkonten, Import und Partienliste =====
    Öffnet über die Karte „Alle Partien“ im Profil (#pview in #tview). Andere Bereiche verweisen nur hierher (data-pvgo, goPartien).
    Die Liste (#gld) und die Abruflogik stammen aus server_list.js (srvPv…), ohne Server bleibt der PGN-Weg. */
@@ -48509,6 +48814,7 @@ function tvDevelopment() {
     }
   })();
   const need =
+    uwProfil() +
     lpProfile() +
     (() => {
       try {
@@ -50825,6 +51131,7 @@ function rnCard() {
           '">' +
           esc(label) +
           zgHtml(q(j)) +
+          (q(j) ? uwHtml(uwZug(j - 1)) : '') +
           (notes[j] ? icon('message') + '<span class="vh">' + esc(T('rn.note', { m: label })) + '</span>' : '') +
           '</button>',
       )
