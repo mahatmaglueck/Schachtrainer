@@ -24,7 +24,7 @@ class UserDeletedListener implements IEventListener {
 		'st_game_notes' => ['owner_uid'], 'st_game_shares' => ['owner_uid', 'recipient'],
 		'st_tasks' => ['owner_uid'], 'st_task_people' => ['owner_uid', 'user_id'], 'st_game_talks' => ['user_id', 'teacher_uid'],
 		'st_live' => ['owner_uid'], 'st_live_moves' => ['user_id'],
-		'st_pairs' => ['owner_uid', 'other_uid'],
+		'st_pairs' => ['owner_uid', 'other_uid'], 'st_pair_best' => ['one_uid', 'two_uid'],
 		// Reste eines Turniers, das jemand geleitet hat, räumt Cups::clean ab.
 		'st_cups' => ['owner_uid'], 'st_cup_people' => ['user_id'],
 	];

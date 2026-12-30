@@ -53,6 +53,7 @@ namespace {
 	$pdo->exec('CREATE TABLE st_live (owner_uid TEXT)'); $pdo->exec('CREATE TABLE st_live_moves (user_id TEXT)'); $pdo->exec("INSERT INTO st_live VALUES ('anna'), ('ben')"); $pdo->exec("INSERT INTO st_live_moves VALUES ('anna'), ('ben')");
 	$pdo->exec('CREATE TABLE st_cups (owner_uid TEXT)'); $pdo->exec('CREATE TABLE st_cup_people (user_id TEXT)'); $pdo->exec("INSERT INTO st_cups VALUES ('anna'), ('ben')"); $pdo->exec("INSERT INTO st_cup_people VALUES ('anna'), ('ben')");
 	$pdo->exec('CREATE TABLE st_pairs (owner_uid TEXT, other_uid TEXT)'); $pdo->exec("INSERT INTO st_pairs VALUES ('anna','ben'), ('ben','anna'), ('ben','carl')");
+	$pdo->exec('CREATE TABLE st_pair_best (one_uid TEXT, two_uid TEXT)'); $pdo->exec("INSERT INTO st_pair_best VALUES ('anna','ben'), ('Anna2','anna'), ('ben','carl')");
 	$pdo->exec('CREATE TABLE st_tournaments (owner_hash TEXT)'); $pdo->exec("INSERT INTO st_tournaments VALUES ('" . hash('sha256', 'anna') . "'), ('" . hash('sha256', 'ben') . "')");
 	$pdo->exec('CREATE TABLE st_matches (id INTEGER, white TEXT, black TEXT, created_by TEXT, status TEXT, result TEXT, reason TEXT)');
 	$pdo->exec("INSERT INTO st_matches VALUES (1,'anna','ben','anna','active',NULL,NULL), (2,'ben','anna','ben','active',NULL,NULL), (3,'ben','anna','anna','done','1/2-1/2','draw'),
@@ -69,6 +70,7 @@ namespace {
 	check($pdo->query('SELECT owner_uid FROM st_live UNION ALL SELECT user_id FROM st_live_moves')->fetchAll(PDO::FETCH_COLUMN) === ['ben', 'ben'], 'Gemeinsam lösen');
 	check($pdo->query('SELECT owner_uid FROM st_cups UNION ALL SELECT user_id FROM st_cup_people')->fetchAll(PDO::FETCH_COLUMN) === ['ben', 'ben'], 'Online-Turniere');
 	check($pdo->query('SELECT owner_uid || other_uid FROM st_pairs')->fetchAll(PDO::FETCH_COLUMN) === ['bencarl'], 'Gemeinsam üben');
+	check($pdo->query('SELECT one_uid || two_uid FROM st_pair_best')->fetchAll(PDO::FETCH_COLUMN) === ['bencarl'], 'Rekorde als Team');
 	check($pdo->query('SELECT user_id || teacher_uid FROM st_game_talks')->fetchAll(PDO::FETCH_COLUMN) === ['bencarl'], 'Gezeigte Partien von und an');
 	check($pdo->query('SELECT owner_hash FROM st_tournaments')->fetchAll(PDO::FETCH_COLUMN) === [hash('sha256', 'ben')], 'Turnier');
 	check($rows() === [[1, '?', 'ben', '?', 'done', '0-1', 'resign'], [2, 'ben', '?', 'ben', 'done', '1-0', 'resign'], [3, 'ben', '?', '?', 'done', '1/2-1/2', 'draw'],

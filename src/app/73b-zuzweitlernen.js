@@ -1,10 +1,10 @@
 /* ================= Eine Eröffnung zu zweit lernen (Wunsch von René, 28.12.2026) =================
    Zwei Menschen lernen dieselbe Variante an einem Brett, jeder spielt seine Farbe. Der Trainer erklärt die Züge beider Seiten.
-   Fünf Stufen: ansehen (ein Pfeil zeigt den Zug), Erklär es mir (73i-erklaeren.js), abwechselnd (jeder findet seinen selbst, auf Wunsch mit Tipp), auswendig und
-   der Geheimauftrag (73f-geheimauftrag.js).
+   Sechs Stufen: ansehen (ein Pfeil zeigt den Zug), Erklär es mir (73i-erklaeren.js), abwechselnd (jeder findet seinen selbst, auf Wunsch mit Tipp), auswendig, als Team
+   (73l-team.js) und der Geheimauftrag (73f-geheimauftrag.js).
    Danach spielen beide aus der Stellung weiter oder tauschen die Farben. Es läuft im Modus „duo“ (73-zuzweit.js), ZZ.lern ist die Lektion.
    Zum Lernstand zählen nur die Züge der angemeldeten Person. */
-const ZL_STUFEN = ['see', 'tell', 'guide', 'recall', 'secret'];
+const ZL_STUFEN = ['see', 'tell', 'guide', 'recall', 'team', 'secret'];
 const zlName = (d, l) => d.key + '|' + l.name;
 const zlLinie = k => {
   const f = faIst(k) && faLinie(k);
@@ -204,6 +204,7 @@ function zlFertig(L) {
   if (L.l.falle) return void (L.wort = faEnde(L));
   // Am eigenen Gerät zählt es, sobald der Server den letzten eigenen Zug hat (zfStand). Von den Fehlern der anderen Person weiß es nichts.
   if (!ZZ.fern) zlMerken(L);
+  if (L.st === 'team') return void (L.wort = tmEnde(L));
   const a = zlSumme(L, ZZ.ich),
     b = zlSumme(L, zzAnders(ZZ.ich));
   L.wort =
@@ -220,8 +221,8 @@ function zlMerken(L) {
   const side = ZZ.ich,
     eigen = i => +i % 2 === (side === 'b' ? 1 : 0),
     count = Math.min(L.z, ST_LEARNING.ownCount(L.l, side)),
-    // „Erklär es mir“ zählt wie Ansehen: Auch hier ist jeder Zug vorgegeben.
-    st = L.st === 'tell' ? 'see' : L.st,
+    // „Erklär es mir“ zählt wie Ansehen: Auch hier ist jeder Zug vorgegeben. Als Team spielt man auswendig.
+    st = { tell: 'see', team: 'recall' }[L.st] || L.st,
     m = lmGet(),
     alt = m[L.l.name] || {},
     now = Date.now(),
@@ -231,7 +232,7 @@ function zlMerken(L) {
       mistakes: Object.fromEntries(Object.entries(L.fehl).filter(([i]) => eigen(i))),
     },
     passt = REP.some(x => x.line === L.l && x.side === side);
-  let passed = L.st !== 'recall' || !(r.errors + r.hints);
+  let passed = st !== 'recall' || !(r.errors + r.hints);
   // Ausführliche Verläufe gibt es nur für die vier Eröffnungen des Lernwegs (Grenze des Lernstands, siehe olLegacyResult).
   if (REP.some(x => x.line === L.l) && (passt || !alt.n || alt.learning)) {
     const rec = ST_LEARNING.record(alt, L.l, side, count, st, r, now);
@@ -239,7 +240,7 @@ function zlMerken(L) {
     // „Sitzt“ und die Termine der ganzen Variante gehören der Farbe, die man dort lernt.
     if (!passt) for (const k of ['clean', 'box', 'due']) rec.entry[k] = alt[k];
     m[L.l.name] = rec.entry;
-  } else if (L.st === 'recall') {
+  } else if (st === 'recall') {
     m[L.l.name] = {
       ...alt,
       updated: now,
@@ -274,7 +275,7 @@ function zlBlase(n, bis) {
       !L.l.falle &&
       !vor &&
       !(bis === n && emStand()?.offen) &&
-      (!/recall|secret/.test(L.st) || (L.fertig && bis < n)) &&
+      (!/recall|team|secret/.test(L.st) || (L.fertig && bis < n)) &&
       !(L.ga && bis > L.ga.i)
         ? zugText(L.l, bis - 1)
         : '',
@@ -298,7 +299,7 @@ function zlTaten() {
       k: 'tausch',
       ic: 'wechsel',
       t: T('zw.tausch'),
-      f: () => zlNochmal(L.st === 'secret' ? L.st : 'see', true),
+      f: () => zlNochmal(/team|secret/.test(L.st) ? L.st : 'see', true),
     },
     frei = { k: 'frei', ic: 'swords', t: trRaw('Weiterspielen'), f: zlFrei },
     st = ZL_STUFEN[ZL_STUFEN.indexOf(L.st) + 1];
