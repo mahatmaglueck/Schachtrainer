@@ -3,6 +3,7 @@
    Den gemeinsamen Stand hält der Server (Pairs.php): Züge und Stufe sehen beide, Fehler und Tipps nur die Person selbst.
    Wer hinausgeht, macht eine Pause. Es ist eine Übung und keine Partie: keine Wertung, nichts unter „Partien“.
    In Partien gegen Menschen (Modus „match“) bleibt der Trainer still, daran ändert sich nichts.
+   Wie viel Hilfe jemand möchte (help: [meine, deine]), sehen beide.
    SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t}, run, rev, since, updated}
    ZZ.fern: {id, run, offen, notiz, …}. offen ist der eigene Zug, bis der Server ihn hat, notiz ein Fehler oder Tipp dazu. */
 const ZF_TAKT = 2500,
@@ -21,7 +22,8 @@ const zfFen = d => (d.line.startsWith('fen|') ? d.line.slice(4) + ' 0 1' : '');
 const zfTitel = d => (zfFen(d) ? T('gg.stellung') : tdKurz(trRaw(zlLinie(d.line).name)));
 // Eine Variante, die es in dieser Fassung der App nicht mehr gibt, lässt sich nur noch beenden.
 const zfKennt = d => !!zfFen(d) || (zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half);
-const zfNotiz = () => ({ f: ZZ.lern?.fehl || {}, t: [...(ZZ.lern?.tipps || [])] });
+const zfNotiz = () => ({ f: ZZ.lern?.fehl || {}, t: [...(ZZ.lern?.tipps || [])], h: ZZ.lern?.hilfe.ich });
+const zfHilfe = d => ({ ich: d.help?.[0] || zlHilfeLesen().ich, gast: d.help?.[1] || 'wenig' });
 
 function zfMerk(d) {
   const L = (SO.pairs || []).filter(x => x.id !== d.id);
@@ -71,11 +73,14 @@ function zfAuf(d) {
           wort: d.moves.length ? '' : T('zw.s.' + d.stage),
           pfeil: '',
           fertig: false,
+          hilfe: zfHilfe(d),
         },
   });
   if (mode !== 'duo') return;
   if (!zfZiel()) draw();
   zfTakt(ZF_TAKT);
+  // Die eigene Wahl vom letzten Mal gilt auch hier, sobald die andere Person sie sehen kann.
+  if (ZZ.lern && !d.help?.[0]) zlNotiz();
 }
 // Was nach einem Zug gilt: der Pfeil für den nächsten eigenen, das Ende der Variante oder der Partie danach
 function zfZiel() {
@@ -83,6 +88,7 @@ function zfZiel() {
   if (!L) return zzVorbei();
   if (zzZahl() < L.halb) L.pfeil = L.st === 'see' && zfDran() ? L.l.uci[zzZahl()] : '';
   else if (!L.fertig) zlFertig(L);
+  zlHilf();
   return false;
 }
 function zfFrei(u) {
@@ -158,6 +164,12 @@ function zfStand(d) {
   if (!F.gezaehlt && d.moves.length > F.letzter) {
     F.gezaehlt = true;
     zlMerken(ZZ.lern);
+  }
+  if (ZZ.lern && !F.notiz) {
+    const h = zfHilfe(d),
+      anders = h.gast !== ZZ.lern.hilfe.gast;
+    ZZ.lern.hilfe.gast = h.gast;
+    if (anders && !neu.length) return draw();
   }
   if (!neu.length) return krPaint();
   F.seit = Date.now();

@@ -15,6 +15,7 @@
 - **Du weißt es besser**: Tippe auf das Schlagwort und wähle selbst. Deine Wahl bleibt gespeichert, das Fragezeichen verschwindet. Am Ende der Partie sind die Ursachen zusammengezählt.
 - **Muster**: Kommt eine Ursache in mindestens drei deiner letzten fünf Partien vor, steht sie im Profil unter „Dein Können“. Passiert sie dir nicht mehr, steht dort auch das.
 - **Training zur Ursache**: Zeigt sich ein Muster, steht auf „Heute“ eine Karte mit dem passenden Training und dem Grund. Nach „Übersehen“ kommen weite Wege und Rückwärtszüge, nach „Verrechnet“ Aufgaben, die einen Zug weiter gehen, nach „Zu schnell“ zwei feste Fragen vor jedem Zug, nach „Zeitnot“ eine Partie mit mehr Zeit. Danach ruht die Karte zwei Tage.
+- **Zu zweit üben, jeder mit seiner Hilfe**: Neben jedem Namen steht „Viel Hilfe“, „Wenig Hilfe“ oder „Ohne Hilfe“, ein Tipp darauf ändert es. So können auch Kind und Erwachsener zusammen üben. Beim Farbentausch bleibt die Hilfe bei der Person. An zwei Geräten ändert jeder nur seine eigene, beide sehen beides.
 - Grundlage sind Stellung, Bedenkzeit und Restzeit. Ohne Uhr rät die App keine Zeiten. Neu geholte Partien von Lichess bringen die Uhr mit. Ältere Partien bekommen ihre Ursachen nach und nach. Sehen kannst das nur du.
 - Behoben: „Zurücknehmen“ ragte am Handy über den Rand, wenn der Browser kein E-Brett anschließen kann.
 - Behoben: Die Zahl deiner Fehler stand in der Partienliste seit 1.95.16 weiß auf weiß und war nicht zu sehen.

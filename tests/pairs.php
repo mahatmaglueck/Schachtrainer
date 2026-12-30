@@ -63,9 +63,15 @@ namespace {
 	foreach (array_slice($U, 2, null, true) as $n => $u) { check($zug($n % 2 ? 'ben' : 'ada', $u, $n)->status === 200, 'Zug ' . $n); }
 	$x = $als('ada')->look($id)->data; check($x['moves'] === $U && !$x['turn'] && $zug('ada', 'd2d3', 6)->status === 409, 'am Ende der Variante ist Schluss');
 
+	// Wie viel Hilfe jemand möchte, sehen beide. Fehler und Tipps bleiben dabei verborgen, und die Wahl überdauert den nächsten Durchgang.
+	$hilfe = fn (string $u): array => $als($u)->look($id)->data['help'];
+	check($hilfe('ada') === ['', ''], 'noch nichts gewählt'); $als('ada')->remember($id, 1, ['f' => ['0' => 2], 't' => [0], 'h' => 'viel']); $als('ben')->remember($id, 1, ['f' => ['1' => 1], 't' => [], 'h' => 'quatsch']);
+	check($hilfe('ada') === ['viel', ''] && $hilfe('ben') === ['', 'viel'] && $note($als('ada')->look($id)->data) === ['f' => ['0' => 2], 't' => [0]] && $note($als('ben')->look($id)->data) === ['f' => ['1' => 1], 't' => []], 'Hilfe sehen beide: ' . json_encode($als('ben')->look($id)->data));
+	$als('ben')->remember($id, 1, ['f' => ['1' => 1], 't' => [], 'h' => 'keine']); $als('ada')->remember($id, 1, ['f' => ['0' => 2], 't' => [0]]);
+
 	// Weiter geht es für beide zugleich. Drücken beide, gilt nur eines.
 	$rev = $x['rev']; $x = $als('ben')->next($id, 'recall', true, $rev)->data;
-	check([$x['stage'], $x['moves'], $x['run'], $x['my'], $x['turn'], $note($x)] === ['recall', [], 2, 'w', true, []], 'getauscht: ' . json_encode($x)); check($als('ada')->next($id, 'see', false, $rev)->status === 409 && $als('ada')->remember($id, 1, ['f' => ['0' => 1]])->status === 404, 'zu spät');
+	check([$x['stage'], $x['moves'], $x['run'], $x['my'], $x['turn'], $note($x)] === ['recall', [], 2, 'w', true, []], 'getauscht: ' . json_encode($x)); check($hilfe('ada') === ['viel', 'keine'] && $hilfe('ben') === ['keine', 'viel'], 'die Hilfe bleibt bei der Person'); check($als('ada')->next($id, 'see', false, $rev)->status === 409 && $als('ada')->remember($id, 1, ['f' => ['0' => 1]])->status === 404, 'zu spät');
 	foreach ($U as $n => $u) { check($zug($n % 2 ? 'ada' : 'ben', $u, $n, [], 2)->status === 200, 'zweiter Durchgang'); }
 	// Weiterspielen ab der Stellung, bis die Partie zu Ende ist
 	$x = $als('ada')->next($id, 'free', false, $als('ada')->look($id)->data['rev'])->data; check([$x['stage'], count($x['moves']), $x['run']] === ['free', 6, 2] && $als('ada')->next($id, 'free', false, $x['rev'])->status === 409, 'frei');

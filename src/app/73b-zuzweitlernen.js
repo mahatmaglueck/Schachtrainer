@@ -30,6 +30,48 @@ function zlLaengen(w) {
   ).join('');
 }
 
+/* ---------- Hilfe je Person (#247) ----------
+   Jeder wählt für sich: viel, wenig oder keine. Sie gehört der Person und bleibt beim Farbentausch bei ihr. Beide sehen beides, neben dem Namen.
+   viel: abwechselnd leuchtet die Figur sofort, ein Fehler oder Tipp zeigt den ganzen Zug. wenig: erst die Figur, dann der Zug.
+   keine: kein Tipp, und ein falscher Zug verrät nichts. Nach dem dritten Fehlversuch kommt der Zug trotzdem, damit es weitergeht. */
+const ZL_HILFE = ['viel', 'wenig', 'keine'];
+const zlWer = c => (c === ZZ.ich ? 'ich' : 'gast');
+const zlHilfe = (c = ZZ.g.turn()) => ZZ.lern?.hilfe[zlWer(c)] || 'wenig';
+const zlHilfeLesen = () =>
+  Object.fromEntries(['ich', 'gast'].map(w => [w, ZL_HILFE.find(h => h === ls.get('ot-duo-h-' + w)) || 'wenig']));
+function zlHilfeWechsel(c) {
+  const w = zlWer(c),
+    L = ZZ.lern;
+  L.hilfe[w] = ZL_HILFE[(ZL_HILFE.indexOf(L.hilfe[w]) + 1) % 3];
+  ls.set('ot-duo-h-' + w, L.hilfe[w]);
+  if (ZZ.g.turn() === c && !L.pfeil) {
+    hintSq = null;
+    zlHilf();
+  }
+  zlNotiz();
+  draw();
+  $(w === 'ich' ? 'lgBot' : 'lgTop')
+    .querySelector('.zlHilfe')
+    ?.focus({ preventScroll: true });
+}
+// Viel Hilfe: Wer dran ist, sieht gleich, welche Figur zieht.
+function zlHilf() {
+  const L = ZZ.lern,
+    i = zzZahl();
+  if (!L || L.fertig || L.st !== 'guide' || i >= L.halb || zlHilfe() !== 'viel' || !zzDarf()) return;
+  hintSq = L.l.uci[i].slice(0, 2);
+  if (L.tipps.has(i)) return;
+  L.tipps.add(i);
+  zlNotiz();
+}
+// Neben dem Namen, wo sonst die Uhr steht. Am eigenen Gerät ändert man nur die eigene.
+function zlHilfeHTML(c) {
+  const h = T('zw.h.' + zlHilfe(c));
+  return ZZ.fern && c !== ZZ.ich
+    ? `<span class="zlHilfe">${esc(h)}</span>`
+    : `<button type="button" class="chip zlHilfe" data-c="${c}" aria-label="${esc(T('zw.h.aria', { n: zzName(c), h }))}">${esc(h)}</button>`;
+}
+
 /* ---------- Lektion ---------- */
 function zlStart(n, ich, w) {
   const l = zlLinie(w.k);
@@ -50,13 +92,17 @@ function zlStart(n, ich, w) {
       wort: T('zw.s.' + w.st),
       pfeil: w.st === 'see' ? l.uci[0] : '',
       fertig: false,
+      hilfe: w.hilfe || zlHilfeLesen(),
     },
   });
+  if (mode !== 'duo') return;
+  zlHilf();
+  draw();
 }
 const zlNochmal = (st, tausch) => {
   if (ZZ.fern) return zfWeiter(st, tausch);
-  const { k, z } = ZZ.lern;
-  zlStart(ZZ.n, tausch ? zzAnders(ZZ.ich) : ZZ.ich, { k, z, st });
+  const { k, z, hilfe } = ZZ.lern;
+  zlStart(ZZ.n, tausch ? zzAnders(ZZ.ich) : ZZ.ich, { k, z, st, hilfe });
 };
 const zlSan = (u, i = zzZahl()) => {
   const m = mvUci(new Chess(lineFullFen(ZZ.lern.l, i)), u);
@@ -82,17 +128,19 @@ function zlZug(u) {
   VW.k = null;
   if (ZZ.fern) zfSenden(L.l.uci[i]);
   if (i + 1 >= L.halb) zlFertig(L);
+  zlHilf();
   draw();
 }
 function zlFalsch(L, i, u) {
+  const h = zlHilfe();
   L.versuch++;
   if (L.st !== 'see') L.fehl[i] = (L.fehl[i] || 0) + 1;
   // Wer zweimal danebenliegt, sieht den Zug. Auswendig gibt es einen Versuch mehr.
   if (L.st === 'see') zlZeigen();
-  else if (L.versuch > (L.st === 'guide' ? 1 : 2)) {
+  else if (L.versuch > (h === 'keine' ? 2 : (L.st === 'guide' ? 1 : 2) - (h === 'viel'))) {
     L.tipps.add(i);
     zlZeigen();
-  } else if (L.st === 'guide') {
+  } else if (h !== 'keine' && (L.st === 'guide' || h === 'viel')) {
     hintSq = L.l.uci[i].slice(0, 2);
     L.wort = olWarum(L.l, i, u);
   } else L.wort = `${zlSan(u, i)} ist nicht der Theoriezug. Versuch es nochmal.`;
@@ -121,7 +169,7 @@ function zlTippen() {
   L.tipps.add(i);
   zlNotiz();
   VW.k = null;
-  if (hintSq) zlZeigen();
+  if (hintSq || zlHilfe() === 'viel') zlZeigen();
   else {
     hintSq = L.l.uci[i].slice(0, 2);
     L.wort = T('lesson.square', { sq: hintSq });
@@ -213,9 +261,12 @@ function zlTaten() {
     st = ZL_STUFEN[ZL_STUFEN.indexOf(L.st) + 1];
   // Weiter geht es für beide zugleich, also erst am Ende und wenn der Server alle Züge hat.
   if (F && (!L.fertig || F.offen))
-    return [L.st !== 'see' && zzDarf() && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen }, zfTatEnde()];
+    return [
+      L.st !== 'see' && zlHilfe() !== 'keine' && zzDarf() && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+      zfTatEnde(),
+    ];
   return [
-    !L.fertig && L.st !== 'see' && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+    !L.fertig && L.st !== 'see' && zlHilfe() !== 'keine' && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
     L.fertig && tausch,
     { k: 'nochmal', ic: 'neustart', t: stT(['Nochmal', 'Again']), f: () => zlNochmal(L.st) },
     !L.fertig && tausch,

@@ -390,6 +390,11 @@ function zzLeisten() {
     el.classList.remove('hide');
     el.classList.toggle('run', zzLive() && ZZ.g.turn() === c);
     el.innerHTML = uhrHTML(c, zzName(c));
+    if (ZZ.lern) {
+      el.insertAdjacentHTML('beforeend', zlHilfeHTML(c));
+      const b = el.querySelector('button.zlHilfe');
+      if (b) b.onclick = () => zlHilfeWechsel(c);
+    }
     const e = el.querySelector('.lgClock');
     if (ZZ.tc === 'off') e.remove();
     else uhrStand(e, zzRest(c), zzLaeuft() === c);
