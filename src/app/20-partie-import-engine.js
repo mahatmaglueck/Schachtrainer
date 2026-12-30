@@ -216,6 +216,10 @@ function parseInfo(l) {
 }
 /* liefert Bewertung aus Sicht von Weiß: {cp|mate, best, pv, depth, src} */
 function evalPos(fen, ms, tief = 16) {
+  // Schon mitgerechnet (17d-mitrechnen.js)? Sonst macht leises Rechnen Platz.
+  const da = SF.da?.(fen, ms, tief);
+  if (da) return Promise.resolve(da);
+  SF.frei?.();
   const job = SF.q.then(async () => {
     const g = new Chess(fen),
       stm = g.turn(),
@@ -255,14 +259,16 @@ function evalPos(fen, ms, tief = 16) {
               return;
             }
             const sgn = stm == 'w' ? 1 : -1;
-            res({
+            const e = {
               cp: last.t == 'cp' ? last.v * sgn : null,
               mate: last.t == 'mate' ? last.v * sgn : null,
               best: b,
               pv: last.pv,
               depth: last.depth,
               src: 'Stockfish',
-            });
+            };
+            SF.merk?.(fen, ms, tief, e);
+            res(e);
           }
         };
         SF.w.postMessage('position fen ' + fen);

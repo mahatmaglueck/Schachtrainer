@@ -129,6 +129,7 @@ $('cedno').onclick = closeEditor;
 $('cedok').onclick = saveEditor;
 $('ceddel').onclick = resetEditor;
 function sfMove(fen, skill, ms) {
+  SF.frei?.();
   const job = SF.q.then(async () => {
     const ok = await sfInit();
     if (!ok) return null;

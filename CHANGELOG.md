@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.46 – 2026-12-30
+
+- **Auswertung ohne Warten**: In Partien gegen den Computer rechnet die App gespielte Stellungen leise mit. Tippst du danach auf „Analysieren“, sind deine Fehler sofort da.
+- Während der Partie siehst und hörst du davon nichts, und der Computergegner antwortet so schnell wie immer. Gegen Menschen rechnet nichts mit.
+
 ## 1.95.45 – 2026-12-30
 
 - **Deine eigenen Stellungen zuerst**: Übt der Trainer mit dir, was dir gerade schwerfällt, nimmt er zuerst offene Stellungen aus deinen Partien. Erst danach kommen Lernkarten. Bei „Verrechnet“ passt auch die Zugtiefe.
