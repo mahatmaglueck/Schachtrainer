@@ -501,6 +501,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - **Abzweigung** (`10e-zugliste.js`): Oben steht die Partie, darunter mit einer Linie der bessere Zug, eine zweite Antwort und eigene Versuche. Immer nur eine Ebene tief, auch am Handy. Der gemeinsame Anfang steht nur in der obersten Zeile.
 - **Eng wie im Schachbuch** (René, 29.12.2026): fortlaufender Text ohne Kästchen, die Zugzahl nur vor Weiß und am Zeilenanfang, 24 px je Zeile (`--zugh`). Das ist die einzige Ausnahme von den 44 px: Hier zählt, wie viele Züge man auf einmal sieht, und die Pfeile unter dem Brett führen zu jedem Zug.
 - Jeder Zug ist antippbar, das Brett zeigt genau diese Stellung. Die Pfeile laufen durch die gewählte Zeile. Solange eine Aufgabe offen ist, gibt es keine Liste. Prüfung: `tests/zugliste-browser.cjs`.
+- **Blasses Brett in einer Variante** (`10f-blass.js`, #260, seit 1.95.35): Steht am Brett eine Stellung, die in der obersten Zeile nicht vorkommt, bekommt `#board` oder `#zboard` die Klasse `blass`. Über den Feldern liegt dann ein Schleier (`--b-blass`, hell der Seitengrund, dunkel ein mittleres Grau), die Figuren haben 72 % Deckkraft. Pfeile, Schach, letzter Zug und Marken bleiben kräftig, Größe und Platz bleiben gleich. Eine gerade gelöste Aufgabe bleibt kräftig, bis man blättert. Neue Bretter mit Varianten bekommen dieselbe Regel, auch die Analyse-Seite für Dozenten (#258). Prüfung: `tests/blass-browser.cjs`.
 
 ### Ein Brett, ein Menüband je Titel
 
