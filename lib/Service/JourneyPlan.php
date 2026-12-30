@@ -19,7 +19,7 @@ final class JourneyPlan {
 
 	/** Häkchen, an dem eine Meldung hängt: neue Geschichten an neuen Abenteuern, Weltmeister an den Herausforderungen, Turniere und Übungen zu zweit an den Aufgaben. */
 	public static function pref(string $type): string {
-		return ['story' => 'event', 'champion' => 'rival', 'talk' => 'task', 'cup' => 'task', 'round' => 'task', 'pair' => 'task'][$type] ?? $type;
+		return ['story' => 'event', 'champion' => 'rival', 'talk' => 'task', 'sheet' => 'task', 'cup' => 'task', 'round' => 'task', 'pair' => 'task'][$type] ?? $type;
 	}
 
 	/**
@@ -148,6 +148,6 @@ final class JourneyPlan {
 			return !empty($hero['done'][$first[$id] ?? $id . '1']) ? 0 : 5;
 		}
 		// Was von Menschen kommt, geht vor, zuerst die Aufgabe, denn sie hat einen Termin (Reihenfolge in JourneyAlerts).
-		return ['task'=>0, 'talk'=>0, 'cup'=>0, 'round'=>0, 'pair'=>0, 'rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
+		return ['task'=>0, 'talk'=>0, 'sheet'=>0, 'cup'=>0, 'round'=>0, 'pair'=>0, 'rival'=>1, 'champion'=>1, 'goal'=>2, 'coach'=>3, 'pause'=>4, 'event'=>6, 'story'=>6, 'review'=>7][$type];
 	}
 }

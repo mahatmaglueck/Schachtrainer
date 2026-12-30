@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.95.36 – 2026-12-30
+
+- **Analyse-Seite für Dozenten**: Im Dozenten-Bereich steht ganz oben die neue Reihe „Analysen“. Dort bereitest du eine Partie oder Stellung vor: Züge bewerten, Kommentare schreiben, Varianten anlegen, Felder und Pfeile einzeichnen. Am Rechner stehen Brett und Zugliste nebeneinander, am Handy untereinander.
+- Eine Partie holst du aus deinen eigenen, aus den Partien deiner Gruppe, von den Weltmeistern oder aus einer PGN-Datei. Auf Wunsch siehst du die drei besten Züge und übernimmst einen davon mit einem Tipp als Variante.
+- „An die Gruppe geben“: zum Lesen, als Aufgabe mit Fragen oder groß in der Stunde. Aus jeder Stellung wird mit einem Tipp eine Aufgabe. Lernende sehen genau das, was du vorbereitet hast, und können nichts daran ändern.
+- Hat dir jemand die Partie zum Besprechen gezeigt, erfährt die Gruppe weder Namen noch Ort und Datum.
+- „PGN sichern“ schreibt Kommentare, Zeichen, Varianten, Felder und Pfeile so, dass andere Schachprogramme sie lesen.
+- Gespeichert wird von selbst. Ohne Verbindung geht nichts verloren.
+
 ## 1.95.35 – 2026-12-30
 
 - **Blasses Brett in einer Variante**: Schaust du dir in „Deine Fehler“ oder in der Partieanalyse einen anderen Zug an als den gespielten, werden Brett und Figuren blasser. So siehst du sofort, was wirklich gespielt wurde und was nur eine Möglichkeit war. Pfeile, Schach und der letzte Zug bleiben kräftig.

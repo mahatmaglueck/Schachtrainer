@@ -42,6 +42,7 @@ namespace {
 	require __DIR__ . '/../lib/Service/GroupWeak.php';
 	require __DIR__ . '/../lib/Service/Talks.php';
 	require __DIR__ . '/../lib/Service/Live.php';
+	require __DIR__ . '/../lib/Service/Sheets.php';
 	require __DIR__ . '/../lib/Controller/GroupController.php';
 	require __DIR__ . '/../lib/Controller/LiveController.php';
 	use OCA\Schachtrainer\Service\Tasks;
@@ -57,8 +58,10 @@ namespace {
 	$db->pdo->exec('CREATE TABLE st_games (id INTEGER PRIMARY KEY, user_id TEXT)'); $db->pdo->exec("INSERT INTO st_games VALUES (7,'ada'), (8,'ben'), (9,'ada')");
 	$db->pdo->exec('CREATE TABLE st_game_talks (id INTEGER PRIMARY KEY, user_id TEXT, teacher_uid TEXT, game_id INTEGER, game TEXT, notes TEXT, created INTEGER, noted INTEGER DEFAULT 0, seen INTEGER DEFAULT 0, UNIQUE(user_id, game_id, teacher_uid))');
 	$db->pdo->exec('CREATE TABLE st_live (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uid TEXT, group_id TEXT UNIQUE, fen TEXT, last TEXT, line TEXT, shown INTEGER DEFAULT 0, created INTEGER)'); $db->pdo->exec('CREATE TABLE st_live_moves (id INTEGER PRIMARY KEY, live_id INTEGER, user_id TEXT, move TEXT, UNIQUE(live_id, user_id))'); $live = new OCA\Schachtrainer\Service\Live($db, $groups);
+	// Analysen prüft tests/sheets.php.
+	$db->pdo->exec('CREATE TABLE st_sheets (id INTEGER PRIMARY KEY, owner_uid TEXT)'); $db->pdo->exec('CREATE TABLE st_sheet_groups (id INTEGER PRIMARY KEY, sheet_id INTEGER, owner_uid TEXT, group_id TEXT, given INTEGER)'); $db->pdo->exec('CREATE TABLE st_sheet_seen (id INTEGER PRIMARY KEY, sheet_id INTEGER, user_id TEXT)');
 	$runden = new OCA\Schachtrainer\Service\Rounds();
-	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks, $weak, $talks, $live, new OCA\Schachtrainer\Service\Cups(), new OCA\Schachtrainer\Service\Pairs(), $runden);
+	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks, $weak, $talks, $live, new OCA\Schachtrainer\Service\Cups(), new OCA\Schachtrainer\Service\Pairs(), $runden, new OCA\Schachtrainer\Service\Sheets($db, $groups));
 	$stunde = fn (?string $uid) => new OCA\Schachtrainer\Controller\LiveController(new OCP\IRequest(), new OCP\IUserSession($uid), $live, $runden);
 	$bald = gmdate('Y-m-d', time() + 7 * 86400);
 	$zahl = fn (string $t) => (int)$db->pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn();

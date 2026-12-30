@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // Dozenten-Bereich: Nur wer eine Gruppe verwaltet, bekommt sie, und nur seine eigenen. Alle anderen lehnt der Server ab.
-namespace OCA\Schachtrainer\Service { class Tasks { public function given(string $o, int $now): array { return ['b' => [['id' => 7]]]; } } class GroupWeak {} class Cups {} class Pairs {} class Rounds { public function running(string $o, int $now): array { return [['id' => 4, 'group' => 'a']]; } } class Talks { public function shown(string $o, int $now): array { return []; } } class Live { public function running(string $o, int $now): array { return [['id' => 3, 'group' => 'b']]; } } }
+namespace OCA\Schachtrainer\Service { class Tasks { public function given(string $o, int $now): array { return ['b' => [['id' => 7]]]; } } class GroupWeak {} class Cups {} class Sheets {} class Pairs {} class Rounds { public function running(string $o, int $now): array { return [['id' => 4, 'group' => 'a']]; } } class Talks { public function shown(string $o, int $now): array { return []; } } class Live { public function running(string $o, int $now): array { return [['id' => 3, 'group' => 'b']]; } } }
 namespace OCP {
 	interface IGroup {}
 	interface IUser {}
@@ -35,7 +35,7 @@ namespace {
 	// Wie in Nextcloud ist die Kennung der Gruppe der Schlüssel.
 	$sub->of = ['anna' => ['b' => new Gruppe('b', [new Mensch('zoe'), new Mensch('ben'), new Mensch('alt', false)]), 'a' => new Gruppe('a', [])], 'viel' => ['v' => new Gruppe('v', $many)]];
 	$groups = new OCA\Schachtrainer\Service\Groups($sub, new OCP\IUserManager(), new OCP\IGroupManager());
-	$ask = fn (?string $uid) => (new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, new OCA\Schachtrainer\Service\Tasks(), new OCA\Schachtrainer\Service\GroupWeak(), new OCA\Schachtrainer\Service\Talks(), new OCA\Schachtrainer\Service\Live(), new OCA\Schachtrainer\Service\Cups(), new OCA\Schachtrainer\Service\Pairs(), new OCA\Schachtrainer\Service\Rounds()))->index();
+	$ask = fn (?string $uid) => (new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, new OCA\Schachtrainer\Service\Tasks(), new OCA\Schachtrainer\Service\GroupWeak(), new OCA\Schachtrainer\Service\Talks(), new OCA\Schachtrainer\Service\Live(), new OCA\Schachtrainer\Service\Cups(), new OCA\Schachtrainer\Service\Pairs(), new OCA\Schachtrainer\Service\Rounds(), new OCA\Schachtrainer\Service\Sheets()))->index();
 	$r = $ask('anna');
 	check($r->status === 200 && array_column($r->data['groups'], 'id') === ['a', 'b'], 'eigene Gruppen, nach Namen');
 	check($r->data['groups'][1]['members'] === [['uid' => 'ben', 'name' => 'Ben'], ['uid' => 'zoe', 'name' => 'Zoe']], 'Mitglieder nach Namen, ohne gesperrte');

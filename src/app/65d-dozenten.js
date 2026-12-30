@@ -1,6 +1,6 @@
 /* ================= Dozenten-Bereich =================
    Zugang im Kopf des eigenen Profils, nur für Gruppenadministration in Nextcloud. Der Server prüft das bei jeder Abfrage noch einmal
-   (GroupController). Je Gruppe eine Reihe: neue Aufgabe, gemeinsam lösen (65g-gemeinsam.js), Klassenrunde (65i-klassenrunde.js), Turnier (65h-turnier.js), dahinter die laufenden. Darunter gezeigte Partien (65f-partie-besprechen.js) und die Mitglieder.
+   (GroupController). Je Gruppe eine Reihe: neue Aufgabe, gemeinsam lösen (65g-gemeinsam.js), Klassenrunde (65i-klassenrunde.js), Turnier (65h-turnier.js), dahinter die laufenden. Ganz oben stehen die Analysen (65k-analyseseite.js), darunter je Gruppe gezeigte Partien (65f-partie-besprechen.js) und die Mitglieder.
    Wie die Aufgaben bei den Lernenden ankommen, steht in 40c-aufgaben.js. Alles zur Partie mit Fragen: 65e-partie-aufgeben.js. */
 const dzKnopf = () =>
   window.__NC?.teach
@@ -78,14 +78,17 @@ async function dzPaint(w, fokus) {
   const box = w.querySelector('.ced-b');
   try {
     // Turniere sind nicht an eine Gruppe gebunden. Kommen sie nicht, bleibt der Rest trotzdem nutzbar.
-    const cups = api('/api/cups').catch(stErr);
+    const cups = api('/api/cups').catch(stErr),
+      blatt = daLaden().catch(stErr);
     DZ.groups = (await api('/api/groups')).groups;
     SO.cups = (await cups)?.cups || SO.cups;
+    await blatt;
   } catch (e) {
     box.innerHTML = `<p class="hint" role="alert">${esc(T('dz.fail'))}</p>`;
     return;
   }
-  box.innerHTML = DZ.groups.map(dzGruppe).join('');
+  box.innerHTML = daReiheDozent() + DZ.groups.map(dzGruppe).join('');
+  daReiheBind(box, w);
   box.querySelectorAll('[data-dzneu]').forEach(b => (b.onclick = () => dzNeu(DZ.groups[+b.dataset.dzneu], w)));
   box.querySelectorAll('[data-dzgl]').forEach(b => (b.onclick = () => glAuf(DZ.groups[+b.dataset.dzgl], w)));
   box.querySelectorAll('[data-dzkl]').forEach(b => (b.onclick = () => klAuf(DZ.groups[+b.dataset.dzkl], w)));
@@ -252,8 +255,8 @@ const dzTage = () => [
   [hjToday(-7), T('dz.week')],
   [hjToday(-14), T('dz.weeks')],
 ];
-// thema: das Taktikthema, wenn es schon feststeht
-function dzNeu(g, w, thema = 'fork') {
+// thema: das Taktikthema, wenn es schon feststeht. vor: was aus einer Analyse schon mitkommt (65k-analyseseite.js)
+function dzNeu(g, w, thema = 'fork', vor = {}) {
   // Alle sind gewählt, nur man selbst nicht.
   const D = (DZ.neu = {
     kind: 'tac',
@@ -268,6 +271,7 @@ function dzNeu(g, w, thema = 'fork') {
     pos: null,
     lauf: 0,
     quiz: dzfEntwurf(),
+    ...vor,
   });
   const s = hjPage(
       'dznw',
@@ -477,7 +481,7 @@ function dzStellung(D, stand) {
     D.lauf++;
     loesung();
   };
-  $('dzFen').oninput = async e => {
+  $('dzFen').oninput = e => {
     const lauf = ++D.lauf,
       fen = (D.text = e.target.value).trim(),
       ok = new Chess().validate_fen(fen).valid && !new Chess(fen).game_over();
@@ -488,6 +492,9 @@ function dzStellung(D, stand) {
     loesung();
     if (!D.gut) return sag(fen ? 'dz.fen.bad' : '');
     // Ein Vorschlag, den man überschreiben kann
+    vorschlag(fen, lauf);
+  };
+  const vorschlag = async (fen, lauf) => {
     sag('dz.sol.wait');
     const r = await evalPos(fen, 1200).catch(() => null);
     if (lauf !== D.lauf || !$('dzSol')) return;
@@ -499,6 +506,7 @@ function dzStellung(D, stand) {
   };
   brett();
   if (D.text) loesung();
+  if (D.gut && !D.sol) vorschlag(D.text, D.lauf);
 }
 
 /* ---------- Lernende: eine Aufgabe beginnen ---------- */
@@ -532,6 +540,7 @@ function dzSieht(L) {
           ? `<div class="dzLeute">${L.map((x, k) => dzKopf(x, `data-dzsee="${k}"`, k === i)).join('')}</div>`
           : '') + dzSiehtText(L[i]);
       pbReihe(s.querySelector('#pbMeine'), L[i]);
+      daReihe(s.querySelector('#daMeine'), L[i]);
       s.querySelectorAll('[data-dzsee]').forEach(
         b =>
           (b.onclick = () => {
@@ -550,7 +559,7 @@ function dzSiehtText(from) {
     liste = (keys, ic, art) =>
       `<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
   return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
-<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.live', 'dz.yes.round', 'dz.yes.cup', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div>
+<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.live', 'dz.yes.round', 'dz.yes.cup', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div><div id="daMeine"></div>
 <h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
 <p class="hint">${esc(T('dz.leave', { n }))}</p>`;
 }

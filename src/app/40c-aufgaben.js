@@ -19,6 +19,8 @@ async function dzLoad() {
   });
   // Neue Anmerkungen zu gezeigten Partien (65f-partie-besprechen.js)
   SO.talks = j?.talks || [];
+  // Neue Analysen vom Dozenten (65k-analyseseite.js)
+  SO.sheets = j?.sheets || [];
   // Was gerade gemeinsam gelöst wird (65g-gemeinsam.js)
   SO.live = j?.live || [];
   // An welchem Brett man in der Klassenrunde sitzt (65i-klassenrunde.js)
@@ -70,7 +72,7 @@ function dzfArt(q, at) {
 
 const dzCards = () => [
   // Was gerade läuft und was zu lesen ist, zeigt der zweite Teil
-  ...(MEHR.da ? [...glCards(), ...klCards(), ...pbCards(), ...cpCards(), ...zfCards()] : []),
+  ...(MEHR.da ? [...glCards(), ...klCards(), ...pbCards(), ...daCards(), ...cpCards(), ...zfCards()] : []),
   ...(SO.tasks || [])
     .filter(t => t.n < t.goal)
     .map(t => ({

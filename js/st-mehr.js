@@ -1,6 +1,6 @@
 "use strict";
-mehrPasst("4bb6fa8938");
-Object.assign(L10N.de,{"gl.t":"Gemeinsam lösen","gl.sub":"jetzt, in der Stunde","gl.on":"läuft gerade","gl.from":"Woher kommt die Stellung?","gl.tac":"nach Thema","gl.game":"Partie","gl.game.sub":"dir gezeigt","gl.lv1":"Leicht","gl.lv2":"Mittel","gl.lv3":"Schwer","gl.other":"Andere Stellung","gl.load":"Eine Stellung wird geholt …","gl.none":"Dazu gibt es gerade keine Stellung. Wähle etwas anderes.","gl.need":"Trage noch die Lösung ein.","gl.go":"Allen zeigen","gl.w":"Weiß am Zug","gl.b":"Schwarz am Zug","gl.of":"von {m} haben gezogen","gl.of1":"von {m} hat gezogen","gl.show":"Auflösen","gl.mate":"{m} setzt matt","gl.rest":"andere","gl.mine":"dein Zug","gl.next":"Nächste Stellung","gl.end":"Beenden","gl.over":"Die Runde ist vorbei.","gl.now":"{n} zeigt euch gerade eine Stellung.","gl.ask.w":"Weiß am Zug. Was spielst du?","gl.ask.b":"Schwarz am Zug. Was spielst du?","gl.sent":"{m} ist angekommen. Du kannst noch ändern, bis ich auflöse.","gl.wait":"{m} wird geschickt …","gl.change":"Anderer Zug","cup.new":"Neues Turnier","cup.all":"Deine Turniere","cup.sub":"der Gruppe","cup.t.group":"Turnier {n}","cup.t.mine":"Dein Turnier","cup.t.by":"Turnier von {n}","cup.where":"Wo?","cup.on":"Online","cup.on.r":"in der App","cup.ort.r":"am Brett","cup.when":"Wann?","cup.when.self":"Ohne Termin","cup.when.now":"Jetzt gleich","cup.time":"Uhrzeit","cup.cal":"Der Termin steht bei allen im Nextcloud-Kalender.","cup.cal.on":"Es beginnt an diesem Tag von selbst und steht bei allen im Nextcloud-Kalender.","cup.how":"Wer spielt gegen wen?","cup.swiss":"Nach Punkten","cup.rounds":"Wie viele Runden?","cup.days":"Wie lange je Runde?","cup.d1":"1 Tag","cup.d3":"3 Tage","cup.d7":"1 Woche","cup.invite":"{n} Personen einladen","cup.invite0":"Personen einladen","cup.invite1":"{n} einladen","cup.names":"Die gewählten Namen sind dort schon eingetragen.","cup.open":"Turnier öffnen","cup.many":"Du leitest schon fünf Turniere. Beende zuerst eines davon.","cup.new.ask":"Einladung","cup.ready.in":"{n} dabei","cup.from":"ab {d}","cup.over":"Beendet","cup.round":"Runde {a} von {b}","cup.card.ask":"{n} lädt dich ein. Bist du dabei?","cup.card.go":"Alle haben geantwortet. Es kann losgehen.","cup.today":"Heute um {t} am Brett.","cup.say.swiss":"Wir spielen {n} Runden.","cup.say.rr":"Jeder spielt einmal gegen jeden.","cup.say.d1":"Für jede Partie habt ihr einen Tag Zeit.","cup.say.d3":"Für jede Partie habt ihr drei Tage Zeit.","cup.say.d7":"Für jede Partie habt ihr eine Woche Zeit.","cup.say.from":"Los geht es am {d}.","cup.say.ort":"Wir spielen am Brett: {d}.","cup.say.ask":"Bist du dabei?","cup.join":"Mitmachen","cup.no":"Diesmal nicht","cup.in":"Schon dabei","cup.joined":"Schön, dass du dabei bist. Sobald es losgeht, steht deine Partie auf „Heute“.","cup.joined.on":"Schön, dass du dabei bist. Los geht es am {d}. Der Termin steht auch in deinem Nextcloud-Kalender.","cup.undo":"Doch nicht","cup.privacy":"Alle im Turnier sehen deinen Namen, deine Ergebnisse und deine Turnierpartien.","cup.privacy.ort":"Alle, die dabei sind, sehen deinen Namen.","cup.asked":"Eingeladen","cup.s.in":"dabei","cup.s.ask":"noch keine Antwort","cup.s.no":"diesmal nicht","cup.s.out":"ausgestiegen","cup.start":"Turnier starten","cup.need":"Sobald zwei dabei sind, kannst du starten.","cup.open.ask":"Du kannst starten oder auf die übrigen Antworten warten.","cup.start.q":"Jetzt schon starten?","cup.start.x":"Wer noch nicht geantwortet hat, spielt dann nicht mit.","cup.plan":"Termin festlegen","cup.move":"Verschieben","cup.move.q":"Termin ändern?","cup.move.x":"Alle werden dann noch einmal gefragt, ob sie dabei sind.","cup.cancel":"Turnier absagen","cup.cancel.q":"Turnier absagen?","cup.cancel.x":"Die Einladungen verschwinden bei allen.","cup.ready":"{a} von {b} Partien fertig","cup.runs":"läuft","cup.free":"spielfrei","cup.wait":"Deine Partie ist fertig. Die nächste Runde beginnt, sobald alle gespielt haben.","cup.wait.last":"Deine Partie ist fertig. Die anderen spielen noch.","cup.bye":"In dieser Runde hast du frei.","cup.table":"Tabelle","cup.tie":"Bei gleichen Punkten zählt, wie stark die Gegner waren.","cup.longer":"Einen Tag mehr Zeit","cup.score":"Werten","cup.score.q":"Mit {r} werten?","cup.score.x":"Die Partie {a} gegen {b} ist damit beendet.","cup.end":"Turnier beenden","cup.end.q":"Turnier beenden?","cup.end.x":"Es gilt der Stand von jetzt.","cup.leave":"Aussteigen","cup.leave.q":"Aus dem Turnier aussteigen?","cup.leave.x":"Deine laufende Turnierpartie ist dann verloren.","cup.gone":"Dieses Turnier gibt es nicht mehr.","cup.load":"Turnier wird geladen …","cup.load.g":"Partie wird geladen …","cup.nomoves":"In dieser Partie gab es keinen Zug.","zz.wer":"Wer spielt mit?","zz.gast":"Gast","zz.weiss":"Weiß hat","zz.los":"Auslosen","zz.ende":"Beenden","zz.auf":"{n} gibt auf","zz.sieg":"{n} gewinnt","zz.back":"Zurückgenommen: {m}","zz.drei":"dreimal dieselbe Stellung","zw.t":"Eröffnung lernen","zw.bis":"Wie weit?","zw.n":"{n} Züge","zw.mit":"Anfangen mit","zw.see":"Ansehen","zw.guide":"Abwechselnd","zw.recall":"Auswendig","zw.s.see":"Zieht abwechselnd den gezeigten Zug. Ich erkläre euch, wozu er gut ist.","zw.s.guide":"Jetzt findet ihr die Züge selbst. Einen Tipp gibt es jederzeit.","zw.s.recall":"Nun dieselben Züge auswendig.","zw.zeig":"Hier kommt {m}.","zw.e.see":"Das war die Variante. Könnt ihr euch die Züge jetzt gegenseitig erklären?","zw.e.guide":"Geschafft! Könnt ihr es auch auswendig?","zw.e.recall":"Alles richtig, ganz ohne Hilfe! Spielt gleich weiter oder tauscht die Farben.","zw.e.tipp":"Geschafft! Beim nächsten Mal vielleicht ganz ohne Hilfe.","zw.e.fehl":"Geschafft! Fehlversuche: {a} {x}, {b} {y}.","zw.tausch":"Farben tauschen","zf.hier":"An einem Gerät","zf.fern":"An zwei Geräten","zf.t":"Gemeinsam üben","zf.kurz":"Übung","zf.mit":"Übung mit {n}","zf.ask":"Wartet auf Zusage","zf.wartet":"{n} ist eingeladen. Sobald die Zusage da ist, geht es hier los.","zf.nein":"{n} ist diesmal nicht dabei.","zf.sagt":"Übst du diese Eröffnung mit mir?","zf.nur":"Das ist eine Übung und keine Partie. Deine Fehler und Tipps siehst nur du.","zf.ende":"Übung beenden","zf.ende.t":"Sie endet auch für {n}. Was du gelernt hast, bleibt.","zf.aus":"{n} hat die Übung beendet.","zf.netz":"Keine Verbindung. Sobald sie wieder da ist, geht es weiter.","zf.fehl":"Geschafft! Deine Fehlversuche: {n}.","gg.t":"Gegen einen Gegner spielen","gg.brett":"E-Brett","gg.name":"Name","gg.wer":"Name oder Adresse","gg.lad":"Einladen","gg.fremd":"Andere Nextclouds gehen noch nicht. Einladen kannst du alle aus deiner eigenen.","gg.stellung":"Stellung ausspielen","gg.sagt":"Spielst du diese Stellung mit mir aus?","pf.offen":"noch nicht geprüft","pf.jetzt":"Jetzt prüfen","pf.laeuft":"wird geprüft · {p} %","pf.dran":"kommt als Nächstes dran","pf.auf":"Öffnen","uw.rush":"Zu schnell","uw.miss":"Übersehen","uw.calc":"Verrechnet","uw.plan":"Kein Plan","uw.wert":"Falsch eingeschätzt","uw.nach":"Fehler nach Fehler","uw.zeit":"Zeitnot","uw.offen":"Offen","uw.frage":"Was ist hier passiert?","uw.aendern":"Ursache: {w}. Ändern","uw.thema":"In {n} von {m} Partien.","uw.fig.p":"Meist war es ein Bauer.","uw.fig.n":"Meist war es ein Springer.","uw.fig.b":"Meist war es ein Läufer.","uw.fig.r":"Meist war es ein Turm.","uw.fig.q":"Meist war es eine Dame.","uw.fig.k":"Meist war es der König.","uw.weg":"„{w}“ passiert dir nicht mehr.","ut.rush":"Kurz prüfen, dann ziehen","ut.miss":"Das ganze Brett sehen","ut.calc":"Einen Zug weiter rechnen","ut.plan":"Einen Plan finden","ut.wert":"Lohnt sich der Tausch?","ut.nach":"Durchatmen und neu schauen","ut.zeit":"Eine Partie mit mehr Zeit","ut.grund":"Weil es in {n} deiner letzten {m} Partien vorkam.","zw.h.viel":"Viel Hilfe","zw.h.wenig":"Wenig Hilfe","zw.h.keine":"Ohne Hilfe","lt.neu":"Neu","lt.f.gustav":"Matt in 1 und 2","lt.f.erna":"Sichere Züge","lt.f.theo":"Taktik","lt.f.fridolin":"Eröffnungen","lt.f.irina":"Endspiele","lt.retten":"Figur retten","lt.grund":"Grundreihenmatt","lt.tausch":"Abtausch","lt.abwehr":"Matt abwehren","lt.springer":"Springergabel","lt.doppel":"Doppelangriff","lt.quadrat":"Quadratregel","lt.opposition":"Opposition","lt.freibauer":"Freibauer","lt.feld":"Schwaches Feld","zw.secret":"Geheimauftrag","ga.s":"Spielt den gelernten Weg. Aber Achtung: Eine Person hat einen Geheimauftrag.","ga.gib":"Gib das Gerät an {n}. Niemand sonst darf den Auftrag sehen.","ga.zeig":"Auftrag zeigen","ga.nach":"Auftrag ansehen","ga.ist":"Dein Geheimauftrag: Spiel im {z}. Zug {m} statt {l}.","ga.psst":"Verrate nichts! {n} soll die beste Antwort finden.","ga.ok":"Gemerkt","ga.jetzt":"Hier ist etwas anderes dran. Denk an deinen Auftrag.","ga.nein":"{m} ist hier nicht die beste Antwort. Schau genau hin: {d} war nicht der gelernte Zug.","ga.schwach":"{m} war der Geheimauftrag. Dieser Zug ist etwas schwächer als {l}.","ga.anders":"{m} war der Geheimauftrag. Dieser Zug ist nicht schlechter als {l}, nur anders.","ga.gut":"{m} ist die richtige Antwort.","ga.auch":"{m} ist eine gute Antwort. Stark ist auch {a}.","ga.win":"{m} gewinnt Material.","ga.safe":"{m} bringt die angegriffene Figur in Sicherheit.","ga.x":"{m} schlägt, und dabei geht nichts verloren.","ga.deckt":"{m} schützt: {l}.","ga.mitte":"{m} nimmt sich Platz in der Mitte.","ga.lern":"Gelernt habt ihr {l}.","ga.fertig":"Geschafft! Der gelernte Weg war hier ein anderer.","zf.b.an":"Zusammen am Brett","zf.b.frage":"{n} hat ein elektronisches Brett verbunden. Sitzt ihr beide davor?","zf.b.ja":"Ja, zusammen","zf.b.nein":"Nein","zf.b.wartet":"Anfrage zurückziehen","zf.b.ich":"Ihr sitzt am selben Brett. Zieht beide direkt dort.","zf.b.da":"Ihr sitzt am selben Brett. Verbunden ist es mit dem Gerät von {n}, zieh einfach dort.","zf.b.aus":"Nicht mehr am selben Brett","mo.brett":"Brett zeigen","mo.q":"{n} hat {m} gespielt. Was greift diese Figur jetzt an?","mo.keine":"Nichts davon","mo.ja":"Genau: {f}.","mo.ja0":"Genau, keine davon.","mo.nein":"Nicht ganz. Angegriffen wird: {f}.","mo.nein0":"Nicht ganz. Diese Figur greift noch nichts davon an.","zw.e.tell":"Das war die Variante. Findet ihr die Züge jetzt selbst?","zw.tell":"Erklär es mir","zw.s.tell":"Zieht den gezeigten Zug. Ab und zu erklärt eine Person den Zug, und die andere fragt nach.","em.vor":"Nur für dich: Zieh {m}. {t}","em.danach":"Danach erklärst du {n} den Zug in deinen Worten.","em.gleich":"Gleich erklärt dir {n} einen Zug.","em.sag":"Erkläre {n} jetzt deinen Zug {m}.","em.hoer":"Hör {n} zu. Frag dann: „{q}“","em.denk":"{n} erklärt dir {m}. Überleg selbst: „{q}“","em.eins":"{a}, erkläre {b} deinen Zug {m}. {b} fragt: „{q}“","em.warte":"Gleich vergleichen wir. {n} ist noch dran.","em.auf":"So sehe ich es: {t}","em.er":"Hat {n} dasselbe gesagt?","em.du":"Hast du dasselbe gesagt?","em.fertig":"Erklärt","em.ok":"Verstanden","em.andere":"Andere Frage","em.zeig":"Auflösen","em.ich":"Du erklärst","em.gast":"Du fragst","em.dann":"Danach erklärt {n}","em.dannich":"Danach erklärst du","em.feld":"Deine Erklärung für {n}","em.wort":"{n}: „{w}“","em.q.droht":"Was droht jetzt?","em.q.schach":"Wie kommt der König aus dem Schach?","em.q.rochade":"Warum steht der König dort besser?","em.q.schlag":"Warum wird hier geschlagen?","em.q.nicht":"Warum nicht gleich schlagen?","em.q.besser":"Was wird dadurch besser?","em.q.warum":"Warum gerade jetzt?","em.q.plan":"Was ist der Plan danach?","ix.mine":"In deinen Partien: {n}, gewonnen: {w}, mit Fehlern: {f}","ix.grund":"Fehler in {n} von {m} Partien.","ix.tiefe":"Zugtiefe meist: {n}.","ix.beides":"Zuletzt in Partien: {n}, an Übungstagen: {t}.","ix.titel":"Partien indexiert","ix.kurz":"indexiert","ix.kachel":"{n} von {m} indexiert","ix.weiter":"Weiter indexieren","ix.halt":"Anhalten","ix.laeuft":"läuft, solange die App offen ist","ix.fertig":"Alle Partien sind indexiert.","ix.rest":"Nicht auswertbar: {n}","zw.trap":"Falle stellen","zw.s.trap":"Gleich kommt eine Falle. Folgt den Pfeilen. Ohne Pfeil zieht ihr selbst.","fa.s.du":"{n} stellt dir gleich eine Falle. Folge den Pfeilen. Ohne Pfeil entscheidest du selbst.","fa.sagt":"Üben wir zusammen Fallen?","fa.wer":"Wer stellt die Falle?","fa.gib":"Gib das Gerät an {n}. Niemand sonst darf die Falle sehen.","fa.zeig":"Falle zeigen","fa.nach":"Falle ansehen","fa.koeder":"Dein Köder: {m}","fa.strafe":"Kommt dann {r}, spielst du {m}.","fa.jetzt":"Hier ist ein anderer Zug dran. Denk an deine Falle.","fa.selbst":"Kein Pfeil mehr. Was droht nach {m}?","fa.nein":"{m} ist nicht der Köder, hilft hier aber auch nicht. Such weiter.","fa.rein":"Der Köder hat gewirkt! {n}, jetzt schnappt deine Falle zu.","fa.e.gut":"{n} ist nicht hineingetappt!","fa.e.rein":"Diesmal ist die Falle zugeschnappt.","fa.das":"Das war: {f}.","fa.tausch":"Rollen tauschen","fa.neu":"Nächste Falle","fa.n.schaefer":"Schäfermatt","fa.n.skandi":"Gefesselte Dame im Skandinavier","fa.n.blackburne":"Blackburne-Falle","fa.n.petrow":"Damenfang im Russischen","fa.n.caro":"Springermatt im Caro-Kann","fa.n.elefant":"Elefantenfalle","fa.n.arche":"Arche-Noah-Falle","fa.n.budapest":"Budapester Falle","fa.w.schaefer":"Dame und Läufer zielen zusammen auf f7, dort droht Matt. Sicher ist, wer f7 deckt oder die Dame mit dem Bauern auf g6 aufhält.","fa.w.skandi":"Auf c6 steht die Dame in einer Linie mit ihrem König, und der Läufer auf b5 fesselt sie. Auf d8, a5 oder d6 ist sie sicher.","fa.w.blackburne":"Der Bauer auf e5 sieht geschenkt aus. Nimmt ihn der Springer, greift die Dame von g5 aus ihn und den Bauern auf g2 zugleich an. Besser den Springer auf d4 schlagen.","fa.w.petrow":"Zieht der Springer von e4 weg, ist die e-Linie offen. Der weiße Springer gibt dann Abzugsschach und holt die Dame. Besser die eigene Dame nach e7 stellen.","fa.w.caro":"Die Dame auf e2 fesselt den Bauern auf e7. Deshalb setzt der Springer auf d6 matt. Besser den anderen Springer nach f6 ziehen, dann hat der König Platz.","fa.w.elefant":"Der Springer auf f6 ist nur scheinbar gefesselt. Er schlägt trotzdem, und das Schach auf b4 holt die Dame zurück. Besser d5 in Ruhe lassen und weiterentwickeln.","fa.w.arche":"Schlägt die Dame auf d4, greifen die Bauern sie an und sperren danach den Läufer auf b3 ein. Besser zuerst den Bauern nach c3 ziehen.","fa.w.budapest":"Der Springer auf e5 will nach d3. Die Dame auf e7 fesselt den Bauern auf e2, deshalb wäre das matt. Besser zuerst einen Springer auf e5 tauschen.","fa.n.tromp":"Läuferfang im Trompowsky","fa.w.tromp":"Auf a5 gibt die Dame Schach und greift zugleich den ungedeckten Läufer auf g5 an. Besser den Springer nach f3 ziehen, er deckt den Läufer.","fa.n.hollaendisch":"Damenmatt im Holländer","fa.w.hollaendisch":"Der Läufer auf h4 ist der Köder. Schlägt ihn der Bauer, ist der Weg zum König offen, und die Dame setzt auf h5 matt. Besser den Springer nach f6 ziehen, er deckt h5.","fa.n.from":"Falle in Froms Gambit","fa.w.from":"Der f-Bauer fehlt, deshalb ist der weiße König auf der Diagonalen offen. Die Dame gibt auf h4 Schach, und am Ende setzt der Läufer auf g3 matt. Besser den Springer nach f3 ziehen, er deckt h4.","fa.n.sizilianisch":"Damenschach im Sizilianer","fa.w.sizilianisch":"Der Bauer auf e4 sieht ungedeckt aus. Nimmt ihn der Springer, gibt die Dame auf a4 Schach und holt sich den Springer. Besser in Ruhe weiterentwickeln, etwa mit dem Bauern nach g6.","fa.n.englund":"Englund-Falle","fa.w.englund":"Der Läufer auf c3 wird von b4 aus gefesselt. Am Ende setzt die Dame auf c1 matt. Besser den Springer nach c3 ziehen.","fa.n.greco":"Grecos Matt","fa.w.greco":"Der Springer greift die Dame an, aber der Bauer schlägt auf h7 mit Schach. Nimmt der Springer dann die Dame, setzt der Läufer auf g6 matt. Besser den Läufer nach g7 ziehen, dann hat der König ein Feld.","fa.n.mortimer":"Mortimer-Falle","fa.w.mortimer":"Der Bauer auf e5 ist vergiftet. Nimmt ihn der Springer, vertreibt ein Bauer den Läufer, und die Dame gibt auf a5 Schach und holt den Springer. Besser ihn stehen lassen und rochieren.","fa.n.franz":"Abzugsschach im Franzosen","fa.w.franz":"Der Bauer auf d4 sieht geschenkt aus. Nach dem Tausch der Springer steht die schwarze Dame auf d4, und der Läufer gibt auf b5 Schach. Damit ist der Weg frei, und Weiß schlägt die Dame. Besser zuerst den Läufer nach d7 ziehen.","fa.n.englisch":"Ersticktes Matt im Englischen","fa.w.englisch":"Geht der Springer von e5 weg, fesselt die Dame auf e7 den Bauern auf e2. Dann setzt der andere Springer auf f3 matt, denn der König ist von eigenen Figuren eingesperrt. Besser den Springer mit dem Bauern auf f4 decken.","fa.n.smith":"Magnus-Smith-Falle","fa.w.smith":"Schlägt der Bauer auf e5, ist die d-Linie offen. Der Läufer lockt den König mit Schach nach f7, und die Dame auf d8 ist ungedeckt. Besser den Springer nach d7 ziehen.","fa.n.angel":"Angelruten-Falle","fa.w.angel":"Der Springer auf g4 ist der Köder. Nimmt ihn der Bauer, öffnet sich die h-Linie für den Turm, und mit der Dame auf h4 droht Matt. Besser ihn stehen lassen und mit dem Bauern auf d4 im Zentrum spielen.","fa.n.drache":"Damenfang im Drachen","fa.w.drache":"Auf e8 sperrt der Springer die eigene Dame ein. Der Läufer lenkt den König nach f7, und der Springer greift von e6 aus die Dame an. Schlägt ihn der König, gerät er in ein Matt. Besser vorher den Läufer auf b3 schlagen.","fa.n.lasker":"Lasker-Falle","fa.w.lasker":"Nimmt der Läufer auf b4, läuft der Bauer mit Schach über f2 nach g1 und wird dort zum Springer. Wieder ist es Schach, und der schwarze Angriff gewinnt. Besser gleich den Bauern auf e3 schlagen.","fa.n.sibirisch":"Sibirische Falle","fa.w.sibirisch":"Dame und Springer zielen zusammen auf h2. Der Bauer auf h3 hilft nicht: Der andere Springer greift auf d4 die Dame an, und wer ihn schlägt, wird auf h2 matt. Besser mit dem Springer auf b5 die schwarze Dame angreifen.","zc.fuer":"für {n}","zc.alle":"für euch beide","zc.wahl":"Trainer für {n}: {t}","zc.schach.gustav":"Schach! Das habe sogar ich gehört, {n}.","zc.schach.erna":"Schach! Dabei sind wir sonst so freundlich, {n}.","zc.schach.theo":"Schach. Damit hast du nicht gerechnet, {n}, oder?","zc.schach.fridolin":"Schach. Sie dürfen jetzt erschrecken, {n}.","zc.schach.irina":"Schach. Noch Fragen, {n}?","zc.rochade.gustav":"Zwei Züge auf einmal? Ich habe doch nur einen gehört, {n}!","zc.rochade.erna":"So, der König sitzt im Warmen. Nimm dir ein Beispiel, {n}.","zc.rochade.theo":"König sicher, Turm im Spiel. Notier dir das, {n}.","zc.rochade.fridolin":"Eine vorschriftsmäßige Rochade. Sehen Sie genau hin, {n}.","zc.rochade.irina":"König sicher. Weiter, {n}.","zc.schlag.gustav":"Klack, geschlagen! Hast du das gehört, {n}?","zc.schlag.erna":"Bei uns wird sofort aufgeräumt, {n}.","zc.schlag.theo":"Geschlagen, genau nach Plan. Na, {n}?","zc.schlag.fridolin":"Geschlagen. So steht es auch in meinem Buch, {n}.","zc.schlag.irina":"Genommen. Ohne Bedauern, {n}.","zc.feld.gustav":"Auf {f}, mitten im Brett! Das finde sogar ich, {n}.","zc.feld.erna":"Auf {f} sitzt es sich am gemütlichsten, {n}.","zc.feld.theo":"{f} gehört zum Zentrum, {n}. Genau da wollten wir hin.","zc.feld.fridolin":"{f}. Das Zentrum, {n}. Seite eins in jedem Lehrbuch.","zc.feld.irina":"{f} ist besetzt, {n}.","zc.eroeffnung.gustav":"{e}? Die spiele ich blind, {n}.","zc.eroeffnung.erna":"{e}? Die spiele ich nebenbei beim Backen, {n}.","zc.eroeffnung.theo":"{e}? Unser Heimspiel, {n}.","zc.eroeffnung.fridolin":"{e}? Dazu habe ich drei Regale voll, {n}.","zc.eroeffnung.irina":"{e}. Kenne ich auswendig, {n}.","zc.ende.gustav":"Das klang bei euch fast so gut wie bei uns, {n}.","zc.ende.erna":"Schön war das, {n}. Jetzt gibt es Kuchen für alle.","zc.ende.theo":"Gutes Training, {n}. Das nächste Mal sind wir schneller.","zc.ende.fridolin":"Nun gut, {n}. Ich erkenne Ihre Leistung an. Teilweise.","zc.ende.irina":"Nicht übel, {n}. Das sage ich nur einmal.","zc.antwort.gustav.1":"Na, na, {n}. Ich bin blind, nicht taub.","zc.antwort.gustav.2":"Wartet nur ab, {n}. Wir haben ein gutes Gehör.","zc.antwort.erna.1":"Nur Geduld, {n}. Wir sind auch noch da.","zc.antwort.erna.2":"Angeben macht hungrig, {n}. Magst du ein Stück Kuchen?","zc.antwort.theo.1":"Abwarten, {n}. Abgerechnet wird am Schluss.","zc.antwort.theo.2":"Nicht schlecht, {n}. Das können wir aber auch.","zc.antwort.fridolin.1":"Reden Sie ruhig, {n}. Ich zähle so lange die Züge.","zc.antwort.fridolin.2":"Voreilig, {n}. Die Variante ist noch nicht zu Ende.","zc.antwort.irina.1":"Viel Gerede, {n}. Wir ziehen.","zc.antwort.irina.2":"Wir werden sehen, {n}.","zc.paar.gustav.erna":"{n}, ich rieche Kuchen. Willst du uns ablenken?","zc.paar.gustav.erna.a":"Aber nein, {n}. Dein Stück bekommst du erst nach dem letzten Zug.","zc.paar.theo.gustav":"{n}, hast du gesehen, wie sauber das war?","zc.paar.theo.gustav.a":"Gesehen nicht, {n}. Aber es klang ordentlich.","zc.paar.gustav.fridolin":"{n}, lächelst du gerade? Ich höre nichts.","zc.paar.gustav.fridolin.a":"Innerlich, {n}. Nur innerlich.","zc.paar.irina.gustav":"{n}, du lobst zu viel.","zc.paar.irina.gustav.a":"Und du zu wenig, {n}. Zusammen passt es genau.","zc.paar.erna.theo":"{n}, setz eine Mütze auf. Auf deinem Pass zieht es.","zc.paar.erna.theo.a":"Mir ist warm genug, {n}. Hier wird ja gearbeitet.","zc.paar.fridolin.erna":"Ihr Schal ist zwei Maschen zu lang, {n}.","zc.paar.fridolin.erna.a":"Und deine Stirn hat drei Falten zu viel, {n}.","zc.paar.erna.irina":"{n}, hast du heute schon gelächelt?","zc.paar.erna.irina.a":"Gestern. Das reicht, {n}.","zc.paar.fridolin.theo":"Ihr Plan hat eine Lücke, {n}.","zc.paar.fridolin.theo.a":"Eine Lücke? Das ist der Köder, {n}.","zc.paar.theo.irina":"{n}, war das eben ein Lob?","zc.paar.theo.irina.a":"Nein, {n}. Das war ein Atemzug.","zc.paar.irina.fridolin":"{n}, du redest mehr, als du ziehst.","zc.paar.irina.fridolin.a":"Gründlichkeit braucht Worte, {n}.","zw.team":"Als Team","zw.s.team":"Jetzt seid ihr ein Team: Wie viele Züge schafft ihr zusammen, ohne Fehler und ohne Tipp?","zw.team.n":"Zusammen: {n}","zw.team.r":"Rekord: {n}","zw.e.team":"Geschafft! Züge am Stück ohne Fehler und Tipp: {n}. Euer Rekord: {r}.","zw.e.teamneu":"Neuer Rekord! Züge am Stück ohne Fehler und Tipp: {n}.","zw.e.teamalle":"Alle Züge richtig, ganz ohne Tipp. Stark, ihr zwei! Euer Rekord: {r}.","zf.nurteam":"Das ist eine Übung und keine Partie. Ihr zählt eure Züge zusammen. Beide sehen, wenn die Zahl neu beginnt.","kl.t":"Klassenrunde","kl.sub":"Eröffnungen zu zweit","kl.da":"Wer ist da?","kl.bretter":"Bretter","kl.neu":"Neu mischen","kl.brett":"Brett {n}","kl.dazu":"Kommt später dran","kl.oft":"Wie oft wechseln?","kl.lang":"Wie lange je Eröffnung?","kl.min":"{n} Minuten","kl.summe":"Dauert zusammen {n} Minuten.","kl.los":"Runde starten","kl.stand":"Eröffnung {n} von {m}","kl.danach":"Danach: {o}","kl.jetzt":"Jetzt wechseln","kl.noch":"Neue Runde","kl.rest":"noch {n} Min.","kl.wechsel":"Wechsel! Jetzt kommt: {o}.","kl.dein":"Du sitzt an Brett {n}","kl.eins":"Mit {n} an einem Gerät","kl.zwei":"Mit {n}, jeder am eigenen Gerät","zw.master":"Nachspielen","zw.s.master":"Spielt die Partie Zug für Zug nach. Der Pfeil zeigt, was damals kam. Ohne Pfeil ratet ihr selbst.","ms.stellen":"Schlüsselstellen zum Raten: {n}","ms.frage":"Schlüsselstelle {a} von {b}: Was hat {n} hier gespielt? Rate und zieh.","ms.wartet":"{p} rät gerade, was {n} hier gespielt hat.","ms.nein":"{n} spielte hier {m}. Zieh das jetzt auch.","ms.same":"Gefunden! {p} zog wie {n}: {m}.","ms.good":"{p} wollte {a}, das ist auch gut. {n} spielte {m}.","ms.weak":"{p} wollte {a}, das ist hier schwächer. {n} spielte {m}.","ms.other":"{p} wollte {a}. {n} spielte {m}.","ms.ende":"Das war die ganze Partie.","ms.wie":"Richtig geraten: {a} {x} von {m}, {b} {y} von {k}.","ms.hier":"Ab hier spielen","ms.zurueck":"Zurück zur Partie","ms.sagt":"Spielen wir diese Partie zusammen nach?","ms.nur":"Das ist eine Übung und keine Partie. Was du rätst, sieht {n} erst nach der Auflösung."});
+mehrPasst("0899fb6f89");
+Object.assign(L10N.de,{"gl.t":"Gemeinsam lösen","gl.sub":"jetzt, in der Stunde","gl.on":"läuft gerade","gl.from":"Woher kommt die Stellung?","gl.tac":"nach Thema","gl.game":"Partie","gl.game.sub":"dir gezeigt","gl.lv1":"Leicht","gl.lv2":"Mittel","gl.lv3":"Schwer","gl.other":"Andere Stellung","gl.load":"Eine Stellung wird geholt …","gl.none":"Dazu gibt es gerade keine Stellung. Wähle etwas anderes.","gl.need":"Trage noch die Lösung ein.","gl.go":"Allen zeigen","gl.w":"Weiß am Zug","gl.b":"Schwarz am Zug","gl.of":"von {m} haben gezogen","gl.of1":"von {m} hat gezogen","gl.show":"Auflösen","gl.mate":"{m} setzt matt","gl.rest":"andere","gl.mine":"dein Zug","gl.next":"Nächste Stellung","gl.end":"Beenden","gl.over":"Die Runde ist vorbei.","gl.now":"{n} zeigt euch gerade eine Stellung.","gl.ask.w":"Weiß am Zug. Was spielst du?","gl.ask.b":"Schwarz am Zug. Was spielst du?","gl.sent":"{m} ist angekommen. Du kannst noch ändern, bis ich auflöse.","gl.wait":"{m} wird geschickt …","gl.change":"Anderer Zug","cup.new":"Neues Turnier","cup.all":"Deine Turniere","cup.sub":"der Gruppe","cup.t.group":"Turnier {n}","cup.t.mine":"Dein Turnier","cup.t.by":"Turnier von {n}","cup.where":"Wo?","cup.on":"Online","cup.on.r":"in der App","cup.ort.r":"am Brett","cup.when":"Wann?","cup.when.self":"Ohne Termin","cup.when.now":"Jetzt gleich","cup.time":"Uhrzeit","cup.cal":"Der Termin steht bei allen im Nextcloud-Kalender.","cup.cal.on":"Es beginnt an diesem Tag von selbst und steht bei allen im Nextcloud-Kalender.","cup.how":"Wer spielt gegen wen?","cup.swiss":"Nach Punkten","cup.rounds":"Wie viele Runden?","cup.days":"Wie lange je Runde?","cup.d1":"1 Tag","cup.d3":"3 Tage","cup.d7":"1 Woche","cup.invite":"{n} Personen einladen","cup.invite0":"Personen einladen","cup.invite1":"{n} einladen","cup.names":"Die gewählten Namen sind dort schon eingetragen.","cup.open":"Turnier öffnen","cup.many":"Du leitest schon fünf Turniere. Beende zuerst eines davon.","cup.new.ask":"Einladung","cup.ready.in":"{n} dabei","cup.from":"ab {d}","cup.over":"Beendet","cup.round":"Runde {a} von {b}","cup.card.ask":"{n} lädt dich ein. Bist du dabei?","cup.card.go":"Alle haben geantwortet. Es kann losgehen.","cup.today":"Heute um {t} am Brett.","cup.say.swiss":"Wir spielen {n} Runden.","cup.say.rr":"Jeder spielt einmal gegen jeden.","cup.say.d1":"Für jede Partie habt ihr einen Tag Zeit.","cup.say.d3":"Für jede Partie habt ihr drei Tage Zeit.","cup.say.d7":"Für jede Partie habt ihr eine Woche Zeit.","cup.say.from":"Los geht es am {d}.","cup.say.ort":"Wir spielen am Brett: {d}.","cup.say.ask":"Bist du dabei?","cup.join":"Mitmachen","cup.no":"Diesmal nicht","cup.in":"Schon dabei","cup.joined":"Schön, dass du dabei bist. Sobald es losgeht, steht deine Partie auf „Heute“.","cup.joined.on":"Schön, dass du dabei bist. Los geht es am {d}. Der Termin steht auch in deinem Nextcloud-Kalender.","cup.undo":"Doch nicht","cup.privacy":"Alle im Turnier sehen deinen Namen, deine Ergebnisse und deine Turnierpartien.","cup.privacy.ort":"Alle, die dabei sind, sehen deinen Namen.","cup.asked":"Eingeladen","cup.s.in":"dabei","cup.s.ask":"noch keine Antwort","cup.s.no":"diesmal nicht","cup.s.out":"ausgestiegen","cup.start":"Turnier starten","cup.need":"Sobald zwei dabei sind, kannst du starten.","cup.open.ask":"Du kannst starten oder auf die übrigen Antworten warten.","cup.start.q":"Jetzt schon starten?","cup.start.x":"Wer noch nicht geantwortet hat, spielt dann nicht mit.","cup.plan":"Termin festlegen","cup.move":"Verschieben","cup.move.q":"Termin ändern?","cup.move.x":"Alle werden dann noch einmal gefragt, ob sie dabei sind.","cup.cancel":"Turnier absagen","cup.cancel.q":"Turnier absagen?","cup.cancel.x":"Die Einladungen verschwinden bei allen.","cup.ready":"{a} von {b} Partien fertig","cup.runs":"läuft","cup.free":"spielfrei","cup.wait":"Deine Partie ist fertig. Die nächste Runde beginnt, sobald alle gespielt haben.","cup.wait.last":"Deine Partie ist fertig. Die anderen spielen noch.","cup.bye":"In dieser Runde hast du frei.","cup.table":"Tabelle","cup.tie":"Bei gleichen Punkten zählt, wie stark die Gegner waren.","cup.longer":"Einen Tag mehr Zeit","cup.score":"Werten","cup.score.q":"Mit {r} werten?","cup.score.x":"Die Partie {a} gegen {b} ist damit beendet.","cup.end":"Turnier beenden","cup.end.q":"Turnier beenden?","cup.end.x":"Es gilt der Stand von jetzt.","cup.leave":"Aussteigen","cup.leave.q":"Aus dem Turnier aussteigen?","cup.leave.x":"Deine laufende Turnierpartie ist dann verloren.","cup.gone":"Dieses Turnier gibt es nicht mehr.","cup.load":"Turnier wird geladen …","cup.load.g":"Partie wird geladen …","cup.nomoves":"In dieser Partie gab es keinen Zug.","zz.wer":"Wer spielt mit?","zz.gast":"Gast","zz.weiss":"Weiß hat","zz.los":"Auslosen","zz.ende":"Beenden","zz.auf":"{n} gibt auf","zz.sieg":"{n} gewinnt","zz.back":"Zurückgenommen: {m}","zz.drei":"dreimal dieselbe Stellung","zw.t":"Eröffnung lernen","zw.bis":"Wie weit?","zw.n":"{n} Züge","zw.mit":"Anfangen mit","zw.see":"Ansehen","zw.guide":"Abwechselnd","zw.recall":"Auswendig","zw.s.see":"Zieht abwechselnd den gezeigten Zug. Ich erkläre euch, wozu er gut ist.","zw.s.guide":"Jetzt findet ihr die Züge selbst. Einen Tipp gibt es jederzeit.","zw.s.recall":"Nun dieselben Züge auswendig.","zw.zeig":"Hier kommt {m}.","zw.e.see":"Das war die Variante. Könnt ihr euch die Züge jetzt gegenseitig erklären?","zw.e.guide":"Geschafft! Könnt ihr es auch auswendig?","zw.e.recall":"Alles richtig, ganz ohne Hilfe! Spielt gleich weiter oder tauscht die Farben.","zw.e.tipp":"Geschafft! Beim nächsten Mal vielleicht ganz ohne Hilfe.","zw.e.fehl":"Geschafft! Fehlversuche: {a} {x}, {b} {y}.","zw.tausch":"Farben tauschen","zf.hier":"An einem Gerät","zf.fern":"An zwei Geräten","zf.t":"Gemeinsam üben","zf.kurz":"Übung","zf.mit":"Übung mit {n}","zf.ask":"Wartet auf Zusage","zf.wartet":"{n} ist eingeladen. Sobald die Zusage da ist, geht es hier los.","zf.nein":"{n} ist diesmal nicht dabei.","zf.sagt":"Übst du diese Eröffnung mit mir?","zf.nur":"Das ist eine Übung und keine Partie. Deine Fehler und Tipps siehst nur du.","zf.ende":"Übung beenden","zf.ende.t":"Sie endet auch für {n}. Was du gelernt hast, bleibt.","zf.aus":"{n} hat die Übung beendet.","zf.netz":"Keine Verbindung. Sobald sie wieder da ist, geht es weiter.","zf.fehl":"Geschafft! Deine Fehlversuche: {n}.","gg.t":"Gegen einen Gegner spielen","gg.brett":"E-Brett","gg.name":"Name","gg.wer":"Name oder Adresse","gg.lad":"Einladen","gg.fremd":"Andere Nextclouds gehen noch nicht. Einladen kannst du alle aus deiner eigenen.","gg.stellung":"Stellung ausspielen","gg.sagt":"Spielst du diese Stellung mit mir aus?","pf.offen":"noch nicht geprüft","pf.jetzt":"Jetzt prüfen","pf.laeuft":"wird geprüft · {p} %","pf.dran":"kommt als Nächstes dran","pf.auf":"Öffnen","uw.rush":"Zu schnell","uw.miss":"Übersehen","uw.calc":"Verrechnet","uw.plan":"Kein Plan","uw.wert":"Falsch eingeschätzt","uw.nach":"Fehler nach Fehler","uw.zeit":"Zeitnot","uw.offen":"Offen","uw.frage":"Was ist hier passiert?","uw.aendern":"Ursache: {w}. Ändern","uw.thema":"In {n} von {m} Partien.","uw.fig.p":"Meist war es ein Bauer.","uw.fig.n":"Meist war es ein Springer.","uw.fig.b":"Meist war es ein Läufer.","uw.fig.r":"Meist war es ein Turm.","uw.fig.q":"Meist war es eine Dame.","uw.fig.k":"Meist war es der König.","uw.weg":"„{w}“ passiert dir nicht mehr.","ut.rush":"Kurz prüfen, dann ziehen","ut.miss":"Das ganze Brett sehen","ut.calc":"Einen Zug weiter rechnen","ut.plan":"Einen Plan finden","ut.wert":"Lohnt sich der Tausch?","ut.nach":"Durchatmen und neu schauen","ut.zeit":"Eine Partie mit mehr Zeit","ut.grund":"Weil es in {n} deiner letzten {m} Partien vorkam.","zw.h.viel":"Viel Hilfe","zw.h.wenig":"Wenig Hilfe","zw.h.keine":"Ohne Hilfe","lt.neu":"Neu","lt.f.gustav":"Matt in 1 und 2","lt.f.erna":"Sichere Züge","lt.f.theo":"Taktik","lt.f.fridolin":"Eröffnungen","lt.f.irina":"Endspiele","lt.retten":"Figur retten","lt.grund":"Grundreihenmatt","lt.tausch":"Abtausch","lt.abwehr":"Matt abwehren","lt.springer":"Springergabel","lt.doppel":"Doppelangriff","lt.quadrat":"Quadratregel","lt.opposition":"Opposition","lt.freibauer":"Freibauer","lt.feld":"Schwaches Feld","zw.secret":"Geheimauftrag","ga.s":"Spielt den gelernten Weg. Aber Achtung: Eine Person hat einen Geheimauftrag.","ga.gib":"Gib das Gerät an {n}. Niemand sonst darf den Auftrag sehen.","ga.zeig":"Auftrag zeigen","ga.nach":"Auftrag ansehen","ga.ist":"Dein Geheimauftrag: Spiel im {z}. Zug {m} statt {l}.","ga.psst":"Verrate nichts! {n} soll die beste Antwort finden.","ga.ok":"Gemerkt","ga.jetzt":"Hier ist etwas anderes dran. Denk an deinen Auftrag.","ga.nein":"{m} ist hier nicht die beste Antwort. Schau genau hin: {d} war nicht der gelernte Zug.","ga.schwach":"{m} war der Geheimauftrag. Dieser Zug ist etwas schwächer als {l}.","ga.anders":"{m} war der Geheimauftrag. Dieser Zug ist nicht schlechter als {l}, nur anders.","ga.gut":"{m} ist die richtige Antwort.","ga.auch":"{m} ist eine gute Antwort. Stark ist auch {a}.","ga.win":"{m} gewinnt Material.","ga.safe":"{m} bringt die angegriffene Figur in Sicherheit.","ga.x":"{m} schlägt, und dabei geht nichts verloren.","ga.deckt":"{m} schützt: {l}.","ga.mitte":"{m} nimmt sich Platz in der Mitte.","ga.lern":"Gelernt habt ihr {l}.","ga.fertig":"Geschafft! Der gelernte Weg war hier ein anderer.","zf.b.an":"Zusammen am Brett","zf.b.frage":"{n} hat ein elektronisches Brett verbunden. Sitzt ihr beide davor?","zf.b.ja":"Ja, zusammen","zf.b.nein":"Nein","zf.b.wartet":"Anfrage zurückziehen","zf.b.ich":"Ihr sitzt am selben Brett. Zieht beide direkt dort.","zf.b.da":"Ihr sitzt am selben Brett. Verbunden ist es mit dem Gerät von {n}, zieh einfach dort.","zf.b.aus":"Nicht mehr am selben Brett","mo.brett":"Brett zeigen","mo.q":"{n} hat {m} gespielt. Was greift diese Figur jetzt an?","mo.keine":"Nichts davon","mo.ja":"Genau: {f}.","mo.ja0":"Genau, keine davon.","mo.nein":"Nicht ganz. Angegriffen wird: {f}.","mo.nein0":"Nicht ganz. Diese Figur greift noch nichts davon an.","zw.e.tell":"Das war die Variante. Findet ihr die Züge jetzt selbst?","zw.tell":"Erklär es mir","zw.s.tell":"Zieht den gezeigten Zug. Ab und zu erklärt eine Person den Zug, und die andere fragt nach.","em.vor":"Nur für dich: Zieh {m}. {t}","em.danach":"Danach erklärst du {n} den Zug in deinen Worten.","em.gleich":"Gleich erklärt dir {n} einen Zug.","em.sag":"Erkläre {n} jetzt deinen Zug {m}.","em.hoer":"Hör {n} zu. Frag dann: „{q}“","em.denk":"{n} erklärt dir {m}. Überleg selbst: „{q}“","em.eins":"{a}, erkläre {b} deinen Zug {m}. {b} fragt: „{q}“","em.warte":"Gleich vergleichen wir. {n} ist noch dran.","em.auf":"So sehe ich es: {t}","em.er":"Hat {n} dasselbe gesagt?","em.du":"Hast du dasselbe gesagt?","em.fertig":"Erklärt","em.ok":"Verstanden","em.andere":"Andere Frage","em.zeig":"Auflösen","em.ich":"Du erklärst","em.gast":"Du fragst","em.dann":"Danach erklärt {n}","em.dannich":"Danach erklärst du","em.feld":"Deine Erklärung für {n}","em.wort":"{n}: „{w}“","em.q.droht":"Was droht jetzt?","em.q.schach":"Wie kommt der König aus dem Schach?","em.q.rochade":"Warum steht der König dort besser?","em.q.schlag":"Warum wird hier geschlagen?","em.q.nicht":"Warum nicht gleich schlagen?","em.q.besser":"Was wird dadurch besser?","em.q.warum":"Warum gerade jetzt?","em.q.plan":"Was ist der Plan danach?","ix.mine":"In deinen Partien: {n}, gewonnen: {w}, mit Fehlern: {f}","ix.grund":"Fehler in {n} von {m} Partien.","ix.tiefe":"Zugtiefe meist: {n}.","ix.beides":"Zuletzt in Partien: {n}, an Übungstagen: {t}.","ix.titel":"Partien indexiert","ix.kurz":"indexiert","ix.kachel":"{n} von {m} indexiert","ix.weiter":"Weiter indexieren","ix.halt":"Anhalten","ix.laeuft":"läuft, solange die App offen ist","ix.fertig":"Alle Partien sind indexiert.","ix.rest":"Nicht auswertbar: {n}","zw.trap":"Falle stellen","zw.s.trap":"Gleich kommt eine Falle. Folgt den Pfeilen. Ohne Pfeil zieht ihr selbst.","fa.s.du":"{n} stellt dir gleich eine Falle. Folge den Pfeilen. Ohne Pfeil entscheidest du selbst.","fa.sagt":"Üben wir zusammen Fallen?","fa.wer":"Wer stellt die Falle?","fa.gib":"Gib das Gerät an {n}. Niemand sonst darf die Falle sehen.","fa.zeig":"Falle zeigen","fa.nach":"Falle ansehen","fa.koeder":"Dein Köder: {m}","fa.strafe":"Kommt dann {r}, spielst du {m}.","fa.jetzt":"Hier ist ein anderer Zug dran. Denk an deine Falle.","fa.selbst":"Kein Pfeil mehr. Was droht nach {m}?","fa.nein":"{m} ist nicht der Köder, hilft hier aber auch nicht. Such weiter.","fa.rein":"Der Köder hat gewirkt! {n}, jetzt schnappt deine Falle zu.","fa.e.gut":"{n} ist nicht hineingetappt!","fa.e.rein":"Diesmal ist die Falle zugeschnappt.","fa.das":"Das war: {f}.","fa.tausch":"Rollen tauschen","fa.neu":"Nächste Falle","fa.n.schaefer":"Schäfermatt","fa.n.skandi":"Gefesselte Dame im Skandinavier","fa.n.blackburne":"Blackburne-Falle","fa.n.petrow":"Damenfang im Russischen","fa.n.caro":"Springermatt im Caro-Kann","fa.n.elefant":"Elefantenfalle","fa.n.arche":"Arche-Noah-Falle","fa.n.budapest":"Budapester Falle","fa.w.schaefer":"Dame und Läufer zielen zusammen auf f7, dort droht Matt. Sicher ist, wer f7 deckt oder die Dame mit dem Bauern auf g6 aufhält.","fa.w.skandi":"Auf c6 steht die Dame in einer Linie mit ihrem König, und der Läufer auf b5 fesselt sie. Auf d8, a5 oder d6 ist sie sicher.","fa.w.blackburne":"Der Bauer auf e5 sieht geschenkt aus. Nimmt ihn der Springer, greift die Dame von g5 aus ihn und den Bauern auf g2 zugleich an. Besser den Springer auf d4 schlagen.","fa.w.petrow":"Zieht der Springer von e4 weg, ist die e-Linie offen. Der weiße Springer gibt dann Abzugsschach und holt die Dame. Besser die eigene Dame nach e7 stellen.","fa.w.caro":"Die Dame auf e2 fesselt den Bauern auf e7. Deshalb setzt der Springer auf d6 matt. Besser den anderen Springer nach f6 ziehen, dann hat der König Platz.","fa.w.elefant":"Der Springer auf f6 ist nur scheinbar gefesselt. Er schlägt trotzdem, und das Schach auf b4 holt die Dame zurück. Besser d5 in Ruhe lassen und weiterentwickeln.","fa.w.arche":"Schlägt die Dame auf d4, greifen die Bauern sie an und sperren danach den Läufer auf b3 ein. Besser zuerst den Bauern nach c3 ziehen.","fa.w.budapest":"Der Springer auf e5 will nach d3. Die Dame auf e7 fesselt den Bauern auf e2, deshalb wäre das matt. Besser zuerst einen Springer auf e5 tauschen.","fa.n.tromp":"Läuferfang im Trompowsky","fa.w.tromp":"Auf a5 gibt die Dame Schach und greift zugleich den ungedeckten Läufer auf g5 an. Besser den Springer nach f3 ziehen, er deckt den Läufer.","fa.n.hollaendisch":"Damenmatt im Holländer","fa.w.hollaendisch":"Der Läufer auf h4 ist der Köder. Schlägt ihn der Bauer, ist der Weg zum König offen, und die Dame setzt auf h5 matt. Besser den Springer nach f6 ziehen, er deckt h5.","fa.n.from":"Falle in Froms Gambit","fa.w.from":"Der f-Bauer fehlt, deshalb ist der weiße König auf der Diagonalen offen. Die Dame gibt auf h4 Schach, und am Ende setzt der Läufer auf g3 matt. Besser den Springer nach f3 ziehen, er deckt h4.","fa.n.sizilianisch":"Damenschach im Sizilianer","fa.w.sizilianisch":"Der Bauer auf e4 sieht ungedeckt aus. Nimmt ihn der Springer, gibt die Dame auf a4 Schach und holt sich den Springer. Besser in Ruhe weiterentwickeln, etwa mit dem Bauern nach g6.","fa.n.englund":"Englund-Falle","fa.w.englund":"Der Läufer auf c3 wird von b4 aus gefesselt. Am Ende setzt die Dame auf c1 matt. Besser den Springer nach c3 ziehen.","fa.n.greco":"Grecos Matt","fa.w.greco":"Der Springer greift die Dame an, aber der Bauer schlägt auf h7 mit Schach. Nimmt der Springer dann die Dame, setzt der Läufer auf g6 matt. Besser den Läufer nach g7 ziehen, dann hat der König ein Feld.","fa.n.mortimer":"Mortimer-Falle","fa.w.mortimer":"Der Bauer auf e5 ist vergiftet. Nimmt ihn der Springer, vertreibt ein Bauer den Läufer, und die Dame gibt auf a5 Schach und holt den Springer. Besser ihn stehen lassen und rochieren.","fa.n.franz":"Abzugsschach im Franzosen","fa.w.franz":"Der Bauer auf d4 sieht geschenkt aus. Nach dem Tausch der Springer steht die schwarze Dame auf d4, und der Läufer gibt auf b5 Schach. Damit ist der Weg frei, und Weiß schlägt die Dame. Besser zuerst den Läufer nach d7 ziehen.","fa.n.englisch":"Ersticktes Matt im Englischen","fa.w.englisch":"Geht der Springer von e5 weg, fesselt die Dame auf e7 den Bauern auf e2. Dann setzt der andere Springer auf f3 matt, denn der König ist von eigenen Figuren eingesperrt. Besser den Springer mit dem Bauern auf f4 decken.","fa.n.smith":"Magnus-Smith-Falle","fa.w.smith":"Schlägt der Bauer auf e5, ist die d-Linie offen. Der Läufer lockt den König mit Schach nach f7, und die Dame auf d8 ist ungedeckt. Besser den Springer nach d7 ziehen.","fa.n.angel":"Angelruten-Falle","fa.w.angel":"Der Springer auf g4 ist der Köder. Nimmt ihn der Bauer, öffnet sich die h-Linie für den Turm, und mit der Dame auf h4 droht Matt. Besser ihn stehen lassen und mit dem Bauern auf d4 im Zentrum spielen.","fa.n.drache":"Damenfang im Drachen","fa.w.drache":"Auf e8 sperrt der Springer die eigene Dame ein. Der Läufer lenkt den König nach f7, und der Springer greift von e6 aus die Dame an. Schlägt ihn der König, gerät er in ein Matt. Besser vorher den Läufer auf b3 schlagen.","fa.n.lasker":"Lasker-Falle","fa.w.lasker":"Nimmt der Läufer auf b4, läuft der Bauer mit Schach über f2 nach g1 und wird dort zum Springer. Wieder ist es Schach, und der schwarze Angriff gewinnt. Besser gleich den Bauern auf e3 schlagen.","fa.n.sibirisch":"Sibirische Falle","fa.w.sibirisch":"Dame und Springer zielen zusammen auf h2. Der Bauer auf h3 hilft nicht: Der andere Springer greift auf d4 die Dame an, und wer ihn schlägt, wird auf h2 matt. Besser mit dem Springer auf b5 die schwarze Dame angreifen.","zc.fuer":"für {n}","zc.alle":"für euch beide","zc.wahl":"Trainer für {n}: {t}","zc.schach.gustav":"Schach! Das habe sogar ich gehört, {n}.","zc.schach.erna":"Schach! Dabei sind wir sonst so freundlich, {n}.","zc.schach.theo":"Schach. Damit hast du nicht gerechnet, {n}, oder?","zc.schach.fridolin":"Schach. Sie dürfen jetzt erschrecken, {n}.","zc.schach.irina":"Schach. Noch Fragen, {n}?","zc.rochade.gustav":"Zwei Züge auf einmal? Ich habe doch nur einen gehört, {n}!","zc.rochade.erna":"So, der König sitzt im Warmen. Nimm dir ein Beispiel, {n}.","zc.rochade.theo":"König sicher, Turm im Spiel. Notier dir das, {n}.","zc.rochade.fridolin":"Eine vorschriftsmäßige Rochade. Sehen Sie genau hin, {n}.","zc.rochade.irina":"König sicher. Weiter, {n}.","zc.schlag.gustav":"Klack, geschlagen! Hast du das gehört, {n}?","zc.schlag.erna":"Bei uns wird sofort aufgeräumt, {n}.","zc.schlag.theo":"Geschlagen, genau nach Plan. Na, {n}?","zc.schlag.fridolin":"Geschlagen. So steht es auch in meinem Buch, {n}.","zc.schlag.irina":"Genommen. Ohne Bedauern, {n}.","zc.feld.gustav":"Auf {f}, mitten im Brett! Das finde sogar ich, {n}.","zc.feld.erna":"Auf {f} sitzt es sich am gemütlichsten, {n}.","zc.feld.theo":"{f} gehört zum Zentrum, {n}. Genau da wollten wir hin.","zc.feld.fridolin":"{f}. Das Zentrum, {n}. Seite eins in jedem Lehrbuch.","zc.feld.irina":"{f} ist besetzt, {n}.","zc.eroeffnung.gustav":"{e}? Die spiele ich blind, {n}.","zc.eroeffnung.erna":"{e}? Die spiele ich nebenbei beim Backen, {n}.","zc.eroeffnung.theo":"{e}? Unser Heimspiel, {n}.","zc.eroeffnung.fridolin":"{e}? Dazu habe ich drei Regale voll, {n}.","zc.eroeffnung.irina":"{e}. Kenne ich auswendig, {n}.","zc.ende.gustav":"Das klang bei euch fast so gut wie bei uns, {n}.","zc.ende.erna":"Schön war das, {n}. Jetzt gibt es Kuchen für alle.","zc.ende.theo":"Gutes Training, {n}. Das nächste Mal sind wir schneller.","zc.ende.fridolin":"Nun gut, {n}. Ich erkenne Ihre Leistung an. Teilweise.","zc.ende.irina":"Nicht übel, {n}. Das sage ich nur einmal.","zc.antwort.gustav.1":"Na, na, {n}. Ich bin blind, nicht taub.","zc.antwort.gustav.2":"Wartet nur ab, {n}. Wir haben ein gutes Gehör.","zc.antwort.erna.1":"Nur Geduld, {n}. Wir sind auch noch da.","zc.antwort.erna.2":"Angeben macht hungrig, {n}. Magst du ein Stück Kuchen?","zc.antwort.theo.1":"Abwarten, {n}. Abgerechnet wird am Schluss.","zc.antwort.theo.2":"Nicht schlecht, {n}. Das können wir aber auch.","zc.antwort.fridolin.1":"Reden Sie ruhig, {n}. Ich zähle so lange die Züge.","zc.antwort.fridolin.2":"Voreilig, {n}. Die Variante ist noch nicht zu Ende.","zc.antwort.irina.1":"Viel Gerede, {n}. Wir ziehen.","zc.antwort.irina.2":"Wir werden sehen, {n}.","zc.paar.gustav.erna":"{n}, ich rieche Kuchen. Willst du uns ablenken?","zc.paar.gustav.erna.a":"Aber nein, {n}. Dein Stück bekommst du erst nach dem letzten Zug.","zc.paar.theo.gustav":"{n}, hast du gesehen, wie sauber das war?","zc.paar.theo.gustav.a":"Gesehen nicht, {n}. Aber es klang ordentlich.","zc.paar.gustav.fridolin":"{n}, lächelst du gerade? Ich höre nichts.","zc.paar.gustav.fridolin.a":"Innerlich, {n}. Nur innerlich.","zc.paar.irina.gustav":"{n}, du lobst zu viel.","zc.paar.irina.gustav.a":"Und du zu wenig, {n}. Zusammen passt es genau.","zc.paar.erna.theo":"{n}, setz eine Mütze auf. Auf deinem Pass zieht es.","zc.paar.erna.theo.a":"Mir ist warm genug, {n}. Hier wird ja gearbeitet.","zc.paar.fridolin.erna":"Ihr Schal ist zwei Maschen zu lang, {n}.","zc.paar.fridolin.erna.a":"Und deine Stirn hat drei Falten zu viel, {n}.","zc.paar.erna.irina":"{n}, hast du heute schon gelächelt?","zc.paar.erna.irina.a":"Gestern. Das reicht, {n}.","zc.paar.fridolin.theo":"Ihr Plan hat eine Lücke, {n}.","zc.paar.fridolin.theo.a":"Eine Lücke? Das ist der Köder, {n}.","zc.paar.theo.irina":"{n}, war das eben ein Lob?","zc.paar.theo.irina.a":"Nein, {n}. Das war ein Atemzug.","zc.paar.irina.fridolin":"{n}, du redest mehr, als du ziehst.","zc.paar.irina.fridolin.a":"Gründlichkeit braucht Worte, {n}.","zw.team":"Als Team","zw.s.team":"Jetzt seid ihr ein Team: Wie viele Züge schafft ihr zusammen, ohne Fehler und ohne Tipp?","zw.team.n":"Zusammen: {n}","zw.team.r":"Rekord: {n}","zw.e.team":"Geschafft! Züge am Stück ohne Fehler und Tipp: {n}. Euer Rekord: {r}.","zw.e.teamneu":"Neuer Rekord! Züge am Stück ohne Fehler und Tipp: {n}.","zw.e.teamalle":"Alle Züge richtig, ganz ohne Tipp. Stark, ihr zwei! Euer Rekord: {r}.","zf.nurteam":"Das ist eine Übung und keine Partie. Ihr zählt eure Züge zusammen. Beide sehen, wenn die Zahl neu beginnt.","kl.t":"Klassenrunde","kl.sub":"Eröffnungen zu zweit","kl.da":"Wer ist da?","kl.bretter":"Bretter","kl.neu":"Neu mischen","kl.brett":"Brett {n}","kl.dazu":"Kommt später dran","kl.oft":"Wie oft wechseln?","kl.lang":"Wie lange je Eröffnung?","kl.min":"{n} Minuten","kl.summe":"Dauert zusammen {n} Minuten.","kl.los":"Runde starten","kl.stand":"Eröffnung {n} von {m}","kl.danach":"Danach: {o}","kl.jetzt":"Jetzt wechseln","kl.noch":"Neue Runde","kl.rest":"noch {n} Min.","kl.wechsel":"Wechsel! Jetzt kommt: {o}.","kl.dein":"Du sitzt an Brett {n}","kl.eins":"Mit {n} an einem Gerät","kl.zwei":"Mit {n}, jeder am eigenen Gerät","zw.master":"Nachspielen","zw.s.master":"Spielt die Partie Zug für Zug nach. Der Pfeil zeigt, was damals kam. Ohne Pfeil ratet ihr selbst.","ms.stellen":"Schlüsselstellen zum Raten: {n}","ms.frage":"Schlüsselstelle {a} von {b}: Was hat {n} hier gespielt? Rate und zieh.","ms.wartet":"{p} rät gerade, was {n} hier gespielt hat.","ms.nein":"{n} spielte hier {m}. Zieh das jetzt auch.","ms.same":"Gefunden! {p} zog wie {n}: {m}.","ms.good":"{p} wollte {a}, das ist auch gut. {n} spielte {m}.","ms.weak":"{p} wollte {a}, das ist hier schwächer. {n} spielte {m}.","ms.other":"{p} wollte {a}. {n} spielte {m}.","ms.ende":"Das war die ganze Partie.","ms.wie":"Richtig geraten: {a} {x} von {m}, {b} {y} von {k}.","ms.hier":"Ab hier spielen","ms.zurueck":"Zurück zur Partie","ms.sagt":"Spielen wir diese Partie zusammen nach?","ms.nur":"Das ist eine Übung und keine Partie. Was du rätst, sieht {n} erst nach der Auflösung.","da.one":"Analyse","da.row":"Analysen","da.new":"Neue Analyse","da.new.sub":"vorbereiten","da.mine":"Meine Sammlung","da.gone":"Diese Analyse gibt es nicht mehr.","da.unsaved":"Noch nicht gespeichert. Es wird weiter versucht.","da.fold":"Zuklappen","da.var1":"1 Variante","da.vars":"{n} Varianten","da.over":"Die Partie ist hier zu Ende.","da.wait":"Die besten Züge werden gesucht …","da.t.moves":"Züge","da.t.comment":"Kommentar","da.t.info":"Info","da.first":"Zum Anfang","da.last":"Zum Ende","da.draw":"Zeichnen","da.task":"Aufgabe","da.give":"An die Gruppe geben","da.empty":"Zieh auf dem Brett oder nimm eine Partie.","da.find":"Name, Eröffnung, Jahr","da.sign":"Zug bewerten","da.write":"Was ist an diesem Zug wichtig?","da.write.all":"Worum geht es in dieser Partie?","da.bold":"Fett","da.italic":"Kursiv","da.list":"Liste","da.pgn.load":"PGN laden","da.pgn.save":"PGN sichern","da.pgn.file":"PGN-Datei wählen","da.pgn.part":"Varianten mit einem Zug, der nicht geht: {n}. Sie enden davor.","da.pgn.none":"Hier steht keine Partie.","da.pgn.big":"Das ist zu viel auf einmal.","da.pgn.bad":"In dieser Partie geht ein Zug nicht.","da.pgn.variant":"Das ist eine andere Spielart, kein normales Schach.","da.front":"Variante nach vorn","da.cut":"Ab hier löschen","da.cut.x":"Dieser Zug geht weg, mit allem, was danach kommt.","da.del":"Analyse löschen","da.del.x":"Sie lässt sich nicht zurückholen.","da.del.given":"Auch die Gruppe sieht sie dann nicht mehr. Sie lässt sich nicht zurückholen.","da.other":"Anderswo geändert","da.other.x":"An dieser Analyse wurde auf einem anderen Gerät weitergearbeitet. Welche Fassung soll bleiben?","da.other.mine":"Diese hier","da.other.new":"Die andere","da.nothing":"Hier gibt es noch nichts zu zeigen.","da.nogroup":"In deinen Gruppen ist noch niemand.","da.which":"Welche Gruppe?","da.nopos":"Aus dieser Stellung wird keine Aufgabe.","da.read":"Zum Lesen","da.read.sub":"mit Kommentaren","da.read.on":"Die Gruppe hat sie","da.astask":"Als Aufgabe","da.anon":"Namen, Ort und Datum gehen nicht mit.","da.sees":"Was du noch änderst, sieht die Gruppe auch.","da.take":"Zurücknehmen","da.take.x":"Die Gruppe sieht die Analyse dann nicht mehr.","da.given":"{g} hat die Analyse bekommen.","da.for":"{n} hat etwas für dich vorbereitet.","da.open":"Ansehen","da.from":"Analysen von {n}"});
 const IX_AUFGABEN={"lp":{"block":[[8,59],[13,54],[14,5],[16,62],[19,32],[20,58],[26,19],[26,32],[26,42],[29,34],[37,77],[38,16],[42,46]],"carls":[[3,8],[9,73],[14,35],[16,4],[17,82],[18,50],[20,73],[28,41],[28,62],[29,53],[29,54],[33,67],[35,20],[38,6],[38,21],[45,27]],"caro":[[7,34],[14,58],[16,23],[16,77],[20,67],[28,54],[29,35],[43,0]],"chain":[[1,14],[1,25],[2,13],[3,21],[8,105],[8,106],[9,46],[9,83],[10,11],[12,11],[13,34],[13,69],[14,74],[15,8],[15,12],[15,52],[16,6],[17,3],[17,12],[17,13],[18,58],[19,18],[27,14],[27,49],[28,65],[29,8],[29,16],[29,28],[29,47],[30,6],[34,10],[34,20],[35,21],[38,26],[39,49],[39,50],[39,52],[39,53],[41,27],[42,42]],"hang":[[27,80]],"hole":[[8,73],[8,104],[10,0],[10,1],[13,48],[14,1],[15,42],[20,59],[26,22],[27,84],[29,29],[29,43],[38,27],[41,74],[45,21]],"iso":[[2,17],[7,4],[7,69],[8,69],[12,38],[13,3],[13,42],[13,45],[13,76],[16,13],[18,33],[19,34],[19,63],[19,86],[20,41],[20,42],[20,44],[20,68],[20,71],[20,80],[25,21],[26,34],[26,56],[26,57],[27,61],[27,82],[27,91],[29,11],[29,25],[29,42],[29,64],[29,72],[30,13],[34,39],[36,14],[36,22],[38,1],[38,11],[38,14],[38,22],[39,11],[41,33],[41,39],[42,3],[42,72],[42,73],[43,8],[44,10],[44,14],[44,21],[45,23],[48,18]],"ital":[[9,59],[10,4],[10,5],[14,48],[19,92],[27,54],[35,25],[36,11]],"maro":[[25,8],[29,57],[33,29],[41,40]],"symm":[[8,125],[9,68],[13,46],[14,19],[14,44],[17,16],[17,87],[19,8],[20,75],[25,33],[27,88],[29,59],[37,14],[37,78],[41,20],[41,22],[42,82],[45,22],[48,5]],"wall":[[1,15],[1,29],[4,18],[16,27],[17,5],[20,10],[20,17],[27,18],[29,9],[29,15],[33,42],[34,77],[41,18]]},"tac":{"block":88,"carls":73,"caro":30,"chain":156,"hang":10,"hole":52,"iso":275,"ital":33,"maro":14,"symm":62,"wall":38}};
 function prepKey(g) {
 const f = g.fen().split(' ');
@@ -9347,7 +9347,7 @@ for (const id of data.groups || []) group.add(new Option(id === '@' ? T('lp.admi
 const note = field('textarea', T('lp.note'));
 note.placeholder = T('lp.note');
 action(T('lp.send'), () =>
-post('POST', { scope: group.value, fen, move, version: '1.95.35', text: text + '\n' + note.value }),
+post('POST', { scope: group.value, fen, move, version: '1.95.36', text: text + '\n' + note.value }),
 ).classList.add('pri');
 if (ply !== null)
 action('PGN · ' + T('lp.note'), () => {
@@ -9358,7 +9358,7 @@ const notes = (GV.trainerNotes ||= {});
 w.__close();
 renderZen();
 });
-const draft = fen + '\n' + move + '\n1.95.35';
+const draft = fen + '\n' + move + '\n1.95.36';
 action(T('lp.github'), () =>
 window.open(
 'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
@@ -12905,14 +12905,17 @@ await dzPaint(w);
 async function dzPaint(w, fokus) {
 const box = w.querySelector('.ced-b');
 try {
-const cups = api('/api/cups').catch(stErr);
+const cups = api('/api/cups').catch(stErr),
+blatt = daLaden().catch(stErr);
 DZ.groups = (await api('/api/groups')).groups;
 SO.cups = (await cups)?.cups || SO.cups;
+await blatt;
 } catch (e) {
 box.innerHTML = `<p class="hint" role="alert">${esc(T('dz.fail'))}</p>`;
 return;
 }
-box.innerHTML = DZ.groups.map(dzGruppe).join('');
+box.innerHTML = daReiheDozent() + DZ.groups.map(dzGruppe).join('');
+daReiheBind(box, w);
 box.querySelectorAll('[data-dzneu]').forEach(b => (b.onclick = () => dzNeu(DZ.groups[+b.dataset.dzneu], w)));
 box.querySelectorAll('[data-dzgl]').forEach(b => (b.onclick = () => glAuf(DZ.groups[+b.dataset.dzgl], w)));
 box.querySelectorAll('[data-dzkl]').forEach(b => (b.onclick = () => klAuf(DZ.groups[+b.dataset.dzkl], w)));
@@ -13070,7 +13073,7 @@ const dzTage = () => [
 [hjToday(-7), T('dz.week')],
 [hjToday(-14), T('dz.weeks')],
 ];
-function dzNeu(g, w, thema = 'fork') {
+function dzNeu(g, w, thema = 'fork', vor = {}) {
 const D = (DZ.neu = {
 kind: 'tac',
 item: thema,
@@ -13084,6 +13087,7 @@ sol: '',
 pos: null,
 lauf: 0,
 quiz: dzfEntwurf(),
+...vor,
 });
 const s = hjPage(
 'dznw',
@@ -13283,7 +13287,7 @@ D.sol = e.target.value;
 D.lauf++;
 loesung();
 };
-$('dzFen').oninput = async e => {
+$('dzFen').oninput = e => {
 const lauf = ++D.lauf,
 fen = (D.text = e.target.value).trim(),
 ok = new Chess().validate_fen(fen).valid && !new Chess(fen).game_over();
@@ -13293,6 +13297,9 @@ D.sol = $('dzSol').value = '';
 brett();
 loesung();
 if (!D.gut) return sag(fen ? 'dz.fen.bad' : '');
+vorschlag(fen, lauf);
+};
+const vorschlag = async (fen, lauf) => {
 sag('dz.sol.wait');
 const r = await evalPos(fen, 1200).catch(() => null);
 if (lauf !== D.lauf || !$('dzSol')) return;
@@ -13304,6 +13311,7 @@ loesung();
 };
 brett();
 if (D.text) loesung();
+if (D.gut && !D.sol) vorschlag(D.text, D.lauf);
 }
 function dzGo(t) {
 if (t.kind === 'game') return dzfPlay(t);
@@ -13332,6 +13340,7 @@ s.querySelector('.ced-b').innerHTML =
 ? `<div class="dzLeute">${L.map((x, k) => dzKopf(x, `data-dzsee="${k}"`, k === i)).join('')}</div>`
 : '') + dzSiehtText(L[i]);
 pbReihe(s.querySelector('#pbMeine'), L[i]);
+daReihe(s.querySelector('#daMeine'), L[i]);
 s.querySelectorAll('[data-dzsee]').forEach(
 b =>
 (b.onclick = () => {
@@ -13349,7 +13358,7 @@ const n = dzVor(from.name),
 liste = (keys, ic, art) =>
 `<ul class="dzListe dzSieht${art}">${keys.map(k => `<li>${icon(ic)}<span>${esc(T(k, { n }))}</span></li>`).join('')}</ul>`;
 return `<p class="hint">${esc(from.name)} · ${esc(from.group)}</p>
-<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.live', 'dz.yes.round', 'dz.yes.cup', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div>
+<h3 class="gl-h">${esc(T('dz.yes', { n }))}</h3>${liste(['dz.yes.name', 'dz.yes.task', 'dz.yes.state', 'dz.yes.answer', 'dz.yes.games', 'dz.yes.live', 'dz.yes.round', 'dz.yes.cup', 'dz.yes.weak'], 'check', '')}<div id="pbMeine"></div><div id="daMeine"></div>
 <h3 class="gl-h">${esc(T('dz.no', { n }))}</h3>${liste(['dz.no.elo', 'dz.no.games', 'dz.no.human', 'dz.no.rest'], 'x', ' dzNein')}
 <p class="hint">${esc(T('dz.leave', { n }))}</p>`;
 }
@@ -14360,7 +14369,7 @@ const GL_STUFEN = [
 ['mittel', 'gl.lv2'],
 ['stark', 'gl.lv3'],
 ];
-function glNeu(g, w) {
+function glNeu(g, w, mit) {
 const talks = g.talks || [],
 D = (GL.wahl ||= { art: 'tac', thema: 'fork', stufe: 'mittel', mehr: false, partie: 0, at: 0, text: '', war: [] }),
 arten = [
@@ -14368,6 +14377,7 @@ arten = [
 ...(talks.length ? [['game', 'gl.game', 'gl.game.sub', 'archive']] : []),
 ['pos', 'dz.pos', 'dz.own', 'edit'],
 ];
+Object.assign(D, mit);
 if (!arten.some(([a]) => a === D.art)) D.art = 'tac';
 let lauf = 0,
 weiter = false,
@@ -15768,6 +15778,1358 @@ p: r.with ? T(r.one ? 'kl.eins' : 'kl.zwei', { n: r.with.name }) : T('zf.hier'),
 main: T('today.resume'),
 go: () => klGo(r),
 }));
+const DA_ZEICHEN = ['!!', '!', '!?', '?!', '?', '??'],
+DA_NAG = { '!': 1, '?': 2, '!!': 3, '??': 4, '!?': 5, '?!': 6 },
+DA_ZUEGE = 2999,
+DA_TEXT = 4000,
+DA_MARKEN = 64,
+DA_MARKE = /^[GRYB][a-h][1-8]([a-h][1-8])?$/;
+let daNr = 0;
+const daKnoten = (v, u, san, fen) => ({ i: ++daNr, u, san, fen, z: '', t: '', m: '', k: [], v });
+const daNeu = fen => daKnoten(null, '', '', fen || new Chess().fen());
+function daZug(p, u) {
+const da = p.k.find(n => n.u === u);
+if (da) return da;
+const g = new Chess(p.fen),
+m = mvUci(g, u);
+if (!m) return null;
+const w = m.from + m.to + (m.promotion || ''),
+gleich = p.k.find(n => n.u === w);
+if (gleich) return gleich;
+const n = daKnoten(p, w, m.san, g.fen());
+p.k.push(n);
+return n;
+}
+function daAlle(w) {
+const out = [],
+noch = [w];
+while (noch.length) {
+const n = noch.pop();
+out.push(n);
+for (let j = n.k.length; j--;) noch.push(n.k[j]);
+}
+return out;
+}
+const daHaupt = n => {
+for (; n.v; n = n.v) if (n.v.k[0] !== n) return false;
+return true;
+};
+function daHauptlinie(w) {
+const out = [];
+for (let n = w.k[0]; n; n = n.k[0]) out.push(n);
+return out;
+}
+const daVorn = n => {
+const out = [];
+for (; n.v; n = n.v) out.unshift(n);
+return out;
+};
+function daAst(n) {
+for (; n.v; n = n.v) if (n.v.k[0] !== n) return n;
+return null;
+}
+function daWeg(n) {
+n.v.k = n.v.k.filter(x => x !== n);
+return n.v;
+}
+function daNachVorn(n) {
+const p = n.v;
+p.k = [n, ...p.k.filter(x => x !== n)];
+}
+function daFlach(w) {
+const L = daAlle(w),
+nr = new Map(L.map((n, j) => [n, j]));
+return L.map(n => [n.v ? nr.get(n.v) : -1, n.u, n.z, n.t, n.m]);
+}
+function daBaum(fen, L) {
+const w = daNeu(fen),
+da = [w];
+L.forEach(([von, u, z, t, m], j) => {
+const n = j ? da[von] && daZug(da[von], u) : w;
+if (j) da.push(n);
+if (n) Object.assign(n, { z: z || '', t: t || '', m: m || '' });
+});
+return w;
+}
+function daHtml(t) {
+const art = s =>
+esc(s)
+.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+.replace(/\*([^*]+)\*/g, '<i>$1</i>');
+let out = '',
+liste = false;
+for (const z of String(t).split('\n')) {
+const p = /^- /.test(z);
+if (p !== liste) out += p ? '<ul>' : '</ul>';
+else if (!p && out) out += '<br>';
+out += p ? `<li>${art(z.slice(2))}</li>` : art(z);
+liste = p;
+}
+return out + (liste ? '</ul>' : '');
+}
+function daAusHtml(el) {
+let out = '';
+const zeile = () => {
+if (out && !out.endsWith('\n')) out += '\n';
+},
+gehe = (n, fett, kursiv) => {
+if (n.nodeType === 3) {
+const s = n.data.replace(/[\s\u00a0]+/g, ' ').replace(/\*/g, ''),
+kern = s.trim();
+if (!kern) return void (out += out.endsWith('\n') || !out ? '' : s);
+const mark = (fett ? '**' : '') + (kursiv && !fett ? '*' : '');
+const [, vorn, , hinten] = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+out += (out.endsWith('\n') || !out ? '' : vorn) + mark + kern + mark + hinten;
+return;
+}
+if (n.nodeType !== 1) return;
+const T = n.tagName;
+if (T === 'BR') return void (out += '\n');
+const block = /^(DIV|P|LI|UL|OL|H\d)$/.test(T);
+if (block) zeile();
+if (T === 'LI') out += '- ';
+const st = n.style || {};
+n.childNodes.forEach(c =>
+gehe(
+c,
+fett || /^(B|STRONG)$/.test(T) || +st.fontWeight >= 600 || st.fontWeight === 'bold',
+kursiv || /^(I|EM)$/.test(T) || st.fontStyle === 'italic',
+),
+);
+if (block) zeile();
+};
+el.childNodes.forEach(n => gehe(n, false, false));
+return out
+.replace(/\*\*(\s?)\*\*/g, '$1')
+.split('\n')
+.map(z => z.trimEnd())
+.filter(z => z !== '-')
+.join('\n')
+.replace(/\n{3,}/g, '\n\n')
+.trim()
+.slice(0, DA_TEXT);
+}
+const daRein = t =>
+String(t)
+.replace(/\*+/g, '')
+.replace(/^- /gm, '– ')
+.replace(/\{/g, '(')
+.replace(/\}/g, ')')
+.replace(/\s+/g, ' ')
+.trim();
+function daSchreiben(info, w) {
+const start = w.fen !== new Chess().fen(),
+kopf = (k, v) => `[${k} "${String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"]`,
+res = info.result || '*',
+out = [],
+sag = n => {
+const f = n.m.split(' ').filter(x => x.length === 3),
+p = n.m.split(' ').filter(x => x.length === 5),
+m = (f.length ? `[%csl ${f.join(',')}]` : '') + (p.length ? `[%cal ${p.join(',')}]` : ''),
+t = [m, daRein(n.t)].filter(Boolean).join(' ');
+if (t) out.push(`{${t}}`);
+return !!t;
+},
+zug = (n, zahl) => {
+const f = n.v.fen.split(' ');
+if (f[1] === 'w' || zahl) out.push(f[5] + (f[1] === 'w' ? '.' : '...'));
+out.push(n.san);
+if (n.z) out.push('$' + DA_NAG[n.z]);
+return sag(n);
+},
+linie = (n, zahl) => {
+for (; n; n = n.k[0]) {
+const erste = n.v.k[0] === n;
+zahl = zug(n, zahl);
+if (erste)
+for (const x of n.v.k.slice(1)) {
+out.push('(');
+linie(x, true);
+out.push(')');
+zahl = true;
+}
+}
+};
+sag(w);
+linie(w.k[0], true);
+const text = [...out, res].join(' ').replace(/\( /g, '(').replace(/ \)/g, ')'),
+zeilen = [''];
+for (const x of text.split(' '))
+if (zeilen.at(-1) && zeilen.at(-1).length + x.length >= 80) zeilen.push(x);
+else zeilen[zeilen.length - 1] += (zeilen.at(-1) ? ' ' : '') + x;
+return `${[
+kopf('Event', info.event || '?'),
+kopf('Site', '?'),
+kopf('Date', /^\d{4}/.test(info.date) ? info.date.concat('.??.??').slice(0, 10) : '????.??.??'),
+kopf('Round', '?'),
+kopf('White', info.white || '?'),
+kopf('Black', info.black || '?'),
+kopf('Result', res),
+...(start ? [kopf('SetUp', '1'), kopf('FEN', w.fen)] : []),
+].join('\n')}\n\n${zeilen.join('\n')}\n`;
+}
+function daPartien(text) {
+const out = [];
+let teil = [],
+zuege = false,
+auf = false;
+for (const z of String(text)
+.replace(/^\uFEFF/, '')
+.replace(/\r\n?/g, '\n')
+.split('\n')) {
+if (!auf && zuege && /^\s*\[\w+\s+"/.test(z)) {
+out.push(teil.join('\n'));
+teil = [];
+zuege = false;
+}
+teil.push(z);
+if (auf || !/^\s*(\[\w+\s+".*"\s*\])?\s*$/.test(z)) {
+zuege = true;
+for (const c of z)
+if (c === '{') auf = true;
+else if (c === '}') auf = false;
+}
+}
+if (teil.join('').trim()) out.push(teil.join('\n'));
+return out;
+}
+function daKopf(pgn) {
+const H = {};
+let rest = String(pgn);
+for (let m; (m = rest.match(/^\s*\[(\w+)\s+"((?:[^"\\]|\\.)*)"\s*\]/)); rest = rest.slice(m[0].length))
+H[m[1]] = m[2].replace(/\\(.)/g, '$1');
+const rein = k => (/^[?.\s*]*$/.test(H[k] || '') ? '' : H[k].trim());
+return {
+H,
+rest,
+info: {
+white: rein('White').slice(0, 80),
+black: rein('Black').slice(0, 80),
+event: rein('Event').slice(0, 120),
+date: rein('Date')
+.replace(/\.\?\?/g, '')
+.slice(0, 10),
+result: /^(1-0|0-1|1\/2-1\/2)$/.test(H.Result) ? H.Result : '',
+},
+};
+}
+function daLesen(pgn) {
+const { H, rest, info } = daKopf(pgn);
+if (H.Variant && !/^(standard|from position|chess)$/i.test(H.Variant)) return 'da.pgn.variant';
+if (H.FEN && !new Chess().load(H.FEN)) return 'da.pgn.bad';
+const w = daNeu(H.FEN && new Chess(H.FEN).fen()),
+stapel = [];
+let n = w,
+vor = '',
+zahl = 0,
+fehlt = 0,
+aus = false,
+neuAst = false;
+const sag = (x, roh) => {
+const m = [];
+const t = roh
+.replace(/\[%(csl|cal)\s+([^\]]*)\]/g, (_, a, L) => {
+m.push(...L.split(',').map(y => y.trim()));
+return ' ';
+})
+.replace(/\[%[^\]]*\]/g, ' ')
+.replace(/\s+/g, ' ')
+.trim();
+x.m = [...new Set([...x.m.split(' '), ...m])]
+.filter(y => DA_MARKE.test(y))
+.slice(0, DA_MARKEN)
+.join(' ');
+if (t) x.t = (x.t + (x.t ? ' ' : '') + t).slice(0, DA_TEXT);
+};
+const Z =
+/\{([^}]*)\}?|;([^\n]*)|(\()|(\))|\$(\d+)|(1-0|0-1|1\/2-1\/2|\*)(?=[\s)]|$)|(\d+\s*\.+(?:\s*\.+)?|\d+(?=\s))|([^\s(){};$]+)/g;
+for (const [, k, k2, auf, zu, nag, ende, nr, zug] of rest.matchAll(Z)) {
+if (nr || (ende && stapel.length)) continue;
+if (ende) break;
+if (auf) {
+stapel.push({ n, aus });
+if (!aus && n.v) n = n.v;
+else aus = true;
+neuAst = true;
+vor = '';
+} else if (zu) {
+const s = stapel.pop();
+if (!s) continue;
+({ n, aus } = s);
+neuAst = false;
+vor = '';
+} else if (aus) continue;
+else if (k !== undefined || k2 !== undefined) {
+if (neuAst) vor += ' ' + (k ?? k2);
+else sag(n, k ?? k2);
+} else if (nag) {
+const z = Object.keys(DA_NAG).find(z => DA_NAG[z] === +nag);
+if (z && n.v && !neuAst) n.z = z;
+} else {
+const [, san, z] = zug.match(/^(.*?)([!?]*)$/);
+if (!san) {
+if (n.v && DA_ZEICHEN.includes(z)) n.z = z;
+continue;
+}
+const g = new Chess(n.fen),
+m = g.move(
+san
+.replace(/0-0-0/, 'O-O-O')
+.replace(/0-0/, 'O-O')
+.replace(/e\.?p\.?$/, ''),
+{ sloppy: true },
+);
+if (!m) {
+if (!stapel.length) return 'da.pgn.bad';
+fehlt++;
+aus = true;
+continue;
+}
+if (++zahl > DA_ZUEGE) return 'da.pgn.big';
+const u = m.from + m.to + (m.promotion || '');
+let x = n.k.find(y => y.u === u);
+if (!x) n.k.push((x = daKnoten(n, u, m.san, g.fen())));
+n = x;
+if (DA_ZEICHEN.includes(z)) n.z = z;
+if (vor) sag(n, vor);
+vor = '';
+neuAst = false;
+}
+}
+return w.k.length || w.t || H.FEN ? { info, w, fehlt } : 'da.pgn.none';
+}
+const DA = { list: [], cache: new Map(), rechnet: 0 };
+const daKey = () => 'ot-da-neu:' + encodeURIComponent(window.__NC?.uid || '');
+const daBreit = matchMedia('(min-width:900px)');
+const daLeer = B => !B.w.k.length && !B.w.t && !B.w.m && B.w.fen === new Chess().fen();
+const daBlatt = (info = {}, w = daNeu(), o = {}) => ({
+id: 0,
+rev: 0,
+talk: 0,
+groups: [],
+neu: 0,
+...o,
+info: { white: '', black: '', event: '', date: '', result: '', ...info },
+w,
+});
+const daVom = x =>
+daBlatt({ white: x.white, black: x.black, event: x.event, date: x.date, result: x.result }, daBaum(x.fen, x.nodes), {
+id: x.id,
+rev: x.rev || 0,
+talk: x.talk || 0,
+groups: x.groups || [],
+});
+const daOp = w =>
+detectOpening(
+w.fen,
+daHauptlinie(w).map(n => n.u),
+{},
+)?.line.name || '';
+function daBild(B) {
+const L = daHauptlinie(B.w),
+n = L.find(n => n.z) || L.find(n => n.t || n.m) || L.at(-1) || B.w;
+return { pic: n.fen, last: n.u.slice(0, 4) };
+}
+const daPaket = B => ({
+id: B.id,
+rev: B.rev,
+talk: B.talk,
+info: { ...B.info, op: daOp(B.w), ...daBild(B), ...(B.w.fen === new Chess().fen() ? {} : { fen: B.w.fen }) },
+nodes: daFlach(B.w),
+});
+const daTitel = x => (x.white || x.black ? dzfTitel(x) : x.op ? tdKurz(trRaw(x.op)) : T(x.fen ? 'dz.pos' : 'da.one'));
+const daErg = r =>
+String(r || '')
+.replace(/1\/2/g, '½')
+.replace('-', ':');
+const daKachelArt = x => ({ fen: x.pic || new Chess().fen(), last: x.last });
+function daMerken(B) {
+B.neu++;
+ls.set(daKey(), JSON.stringify(daPaket(B)));
+clearTimeout(B.uhr);
+B.uhr = setTimeout(() => daSichern(B), 900);
+}
+function daSichern(B) {
+clearTimeout(B.uhr);
+return (B.post = (B.post || Promise.resolve()).then(async () => {
+const stand = B.neu;
+if (!stand) return !!B.id;
+try {
+const r = await api('/api/groups/sheets', { method: 'POST', body: JSON.stringify(daPaket(B)) });
+B.id = r.id;
+B.rev = r.rev;
+if (B.neu === stand) B.neu = 0;
+ls.set(daKey(), B.neu ? JSON.stringify(daPaket(B)) : 'null');
+B.sag?.('');
+return true;
+} catch (e) {
+stErr(e);
+if (e.status === 409) B.anders?.();
+else {
+B.sag?.(e.status === 400 && B.id ? 'da.gone' : 'da.unsaved');
+if (e.status !== 400) B.uhr = setTimeout(() => daSichern(B), 8000);
+}
+return false;
+}
+}));
+}
+async function daRest() {
+let x = null;
+try {
+x = JSON.parse(ls.get(daKey(), 'null'));
+} catch (e) {
+stErr(e);
+}
+if (!x?.nodes) return;
+const hin = y => api('/api/groups/sheets', { method: 'POST', body: JSON.stringify(y) });
+try {
+await hin(x).catch(e => {
+if (e.status !== 409 && (e.status !== 400 || x.talk || !x.id)) throw e;
+return hin({ ...x, id: 0, rev: 0 });
+});
+ls.set(daKey(), 'null');
+} catch (e) {
+stErr(e);
+if (e.status === 400) ls.set(daKey(), 'null');
+}
+}
+async function daLaden() {
+await daRest();
+DA.list = (await api('/api/groups/sheets')).sheets;
+}
+const daGruppen = x =>
+DZ.groups
+.filter(g => x.groups.includes(g.id))
+.map(g => g.name)
+.join(', ');
+const daReiheDozent = () =>
+tdGroup(
+'daG',
+T('da.row'),
+[
+{ id: 'daneu', t: T('da.new'), r: T('da.new.sub'), art: { ic: 'plus' }, attr: 'data-dab="0"' },
+...DA.list.map(x => ({
+id: 'da' + x.id,
+t: daTitel(x),
+r: daGruppen(x) || (x.op && (x.white || x.black) ? tdKurz(trRaw(x.op)) : gmWhen(x.date)),
+art: daKachelArt(x),
+attr: `data-dab="${x.id}"`,
+})),
+],
+true,
+);
+function daReiheBind(box, w) {
+box.querySelectorAll('[data-dab]').forEach(
+b =>
+(b.onclick = async () => {
+const id = +b.dataset.dab;
+try {
+daSeite(id ? daVom(await api('/api/groups/sheets/' + id)) : daBlatt(), { w });
+} catch (e) {
+stErr(e);
+hjToast(T('rn.fail'), '');
+}
+}),
+);
+}
+const daXY = (s, flip) => {
+const x = s.charCodeAt(0) - 97,
+y = 8 - s[1];
+return [(flip ? 7 - x : x) + 0.5, (flip ? 7 - y : y) + 0.5];
+};
+function daMalen(marken, flip) {
+return marken
+.split(' ')
+.filter(m => DA_MARKE.test(m))
+.map(m => {
+const [x, y] = daXY(m.slice(1, 3), flip);
+if (m.length === 3) return `<circle class="da${m[0]}" cx="${x}" cy="${y}" r=".44"/>`;
+const [u, v] = daXY(m.slice(3), flip),
+l = Math.hypot(u - x, v - y) || 1,
+a = (u - x) / l,
+b = (v - y) / l,
+p = (d, q) => `${u - a * d - b * q} ${v - b * d + a * q}`;
+return `<g class="da${m[0]}"><path d="M${x + a * 0.3} ${y + b * 0.3}L${p(0.38, 0)}"/><path class="daSp" d="M${p(0.06, 0)}L${p(0.42, 0.2)}L${p(0.42, -0.2)}Z"/></g>`;
+})
+.join('');
+}
+function daListe(w, at, zu) {
+const klapp = (n, wort) =>
+`<button type="button" class="daZu" data-dazu="${n.i}" aria-expanded="${!wort}"${wort ? '' : ` aria-label="${esc(T('da.fold'))}"`}>${icon('chevron', wort ? 'tdRight' : '')}${wort ? `<span>${esc(wort)}</span>` : ''}</button>`,
+zug = (n, zahl) => {
+const f = n.v.fen.split(' ');
+return `<button type="button" data-dan="${n.i}"${zgStil(n.z)}${n === at ? ' class="on" aria-current="step"' : ''}>${f[1] === 'w' || zahl ? `<i>${f[5]}${f[1] === 'w' ? '.' : '…'}</i> ` : ''}${esc(de(n.san))}${n.z ? ' ' + n.z : ''}</button>`;
+},
+linie = (n, zahl) => {
+let out = '';
+for (; n; n = n.k[0]) {
+const rest = n.v.k[0] === n ? n.v.k.slice(1) : [];
+out += zug(n, zahl) + ' ';
+zahl = false;
+if (!n.t && !rest.length) continue;
+if (zu.has(n.i)) {
+out +=
+klapp(
+n,
+!rest.length ? T('da.t.comment') : rest.length === 1 ? T('da.var1') : T('da.vars', { n: rest.length }),
+) + ' ';
+continue;
+}
+if (n.t) out += `<div class="daKom"><div>${daHtml(n.t)}</div>${rest.length ? '' : klapp(n)}</div>`;
+rest.forEach((x, i) => {
+out += `<div class="daAst">${linie(x, true)}${i === rest.length - 1 ? klapp(n) : ''}</div>`;
+});
+zahl = true;
+}
+return out;
+};
+return `${w.t ? `<div class="daKom"><div>${daHtml(w.t)}</div></div>` : ''}${linie(w.k[0], true)}`;
+}
+async function daRechne(fen, zeig, noch) {
+if (DA.cache.has(fen)) return zeig(DA.cache.get(fen), true);
+if (!(await sfInit())) {
+const e = await evalPos(fen, 800);
+return noch() && zeig(e.best ? [e] : [], true);
+}
+const job = SF.q.then(async () => {
+if (!noch()) return;
+const sgn = fen.split(' ')[1] === 'w' ? 1 : -1,
+L = [];
+let zuletzt = 0;
+await new Promise(ja => {
+const halt = () => SF.w.postMessage('stop'),
+ende = setTimeout(halt, 7000);
+SF.onLine = l => {
+const p = l.startsWith('info') && l.includes(' pv ') && parseInfo(l);
+if (p) {
+if (!noch()) return halt();
+L[(+/ multipv (\d+)/.exec(l)?.[1] || 1) - 1] = {
+cp: p.t === 'cp' ? p.v * sgn : null,
+mate: p.t === 'mate' ? p.v * sgn : null,
+pv: p.pv,
+};
+if (Date.now() - zuletzt > 300) {
+zuletzt = Date.now();
+zeig(L.filter(Boolean), false);
+}
+}
+if (l.startsWith('bestmove')) {
+clearTimeout(ende);
+SF.onLine = null;
+SF.w.postMessage('setoption name MultiPV value 1');
+ja();
+}
+};
+SF.w.postMessage('setoption name MultiPV value 3');
+SF.w.postMessage('position fen ' + fen);
+SF.w.postMessage('go depth 18 movetime 4000');
+});
+if (!noch()) return;
+if (DA.cache.size > 200) DA.cache.clear();
+DA.cache.set(fen, L.filter(Boolean));
+zeig(L.filter(Boolean), true);
+});
+SF.q = job.catch(() => {});
+return job;
+}
+const DA_WEIT = 6;
+function daRechnung(fen, L) {
+const g = new Chess(fen);
+if (g.game_over()) return `<p class="hint">${esc(T('da.over'))}</p>`;
+if (!L.length) return `<p class="hint" role="status">${esc(T('da.wait'))}</p>`;
+const zeile = (e, i) => {
+const g = new Chess(fen),
+sans = [];
+for (const u of e.pv.slice(0, DA_WEIT)) {
+const m = mvUci(g, u);
+if (!m) break;
+sans.push(m.san);
+}
+return `<li><button type="button" data-dalin="${i}"><b>${esc(fmtEval(e).replace('-', '−'))}</b><span>${esc(sanNum(fen, sans))}</span></button></li>`;
+};
+return `<div class="daBal" aria-hidden="true"><i data-ui="width" style="--ui-width:${Math.round(50 * (WC(L[0]) + 1))}%"></i></div><ul class="daZeilen">${L.slice(0, 3).map(zeile).join('')}</ul>`;
+}
+async function daPartieListe() {
+const eigene = api('/api/games?limit=100').catch(e => (stErr(e), null)),
+text = (...L) => L.join(' ').toLowerCase(),
+zeile = (p, r, op, hol) => ({ t: dzfTitel(p), r, e: daErg(p.result), s: text(dzfTitel(p), r, op, p.date), hol }),
+opName = op => (op ? tdKurz(trRaw(op)) : ''),
+fund = r => r.filter(Boolean).join(' · '),
+talks = DZ.groups.flatMap(g => (g.talks || []).map(x => ({ x, g })));
+return [
+...talks.map(({ x, g }) => {
+const op = detectOpening(tdFen(x.fen, []), x.moves.split(' '), {})?.line.name;
+return zeile(x, fund([g.name, opName(op)]), op || '', async () => {
+const da = DA.list.find(y => y.talk === x.id);
+return da ? daVom(await api('/api/groups/sheets/' + da.id)) : daAusTalk(x);
+});
+}),
+...DA.list.map(x => ({
+...zeile(x, fund([T('da.mine'), gmWhen(x.date) || opName(x.op)]), x.op, async () =>
+daVom(await api('/api/groups/sheets/' + x.id)),
+),
+t: daTitel(x),
+})),
+...((await eigene)?.games || []).map(x => {
+const d = x.played_at ? new Date(x.played_at * 1000).toLocaleDateString(LANG || 'de') : '';
+return zeile(x, fund([T('dzf.mine'), d]), opName(x.opening), async () => {
+const r = daLesen((await api('/api/games/' + x.id)).pgn);
+return typeof r === 'string' ? r : daBlatt(r.info, r.w);
+});
+}),
+...DZF_ALT.map(([white, black, date, result, san]) => {
+const p = { white, black: black === 'dzf.duke' ? T(black) : black, date, result };
+return zeile(p, fund([T('dzf.famous'), date]), '', async () => daAusSan(p, san.split(' ')));
+}),
+];
+}
+function daAusSan(p, sans) {
+const r = daLesen(sans.join(' '));
+if (typeof r === 'string') return r;
+return daBlatt(
+{
+white: String(p.white || ''),
+black: String(p.black || ''),
+event: String(p.event || ''),
+date: String(p.date || ''),
+result: /^(1-0|0-1|1\/2-1\/2)$/.test(p.result) ? p.result : '',
+},
+r.w,
+);
+}
+function daAusTalk(x) {
+const w = daNeu(x.fen && tdFen(x.fen, []));
+let n = w;
+x.moves.split(' ').forEach(u => (n = (n && daZug(n, u)) || n));
+const L = [w, ...daHauptlinie(w)];
+x.notes.forEach(([at, t]) => L[at] && (L[at].t = t.replace(/\*/g, '')));
+return daBlatt({ white: x.white, black: x.black, event: x.event, date: x.date, result: x.result }, w, {
+talk: x.id,
+flip: x.side === 'b',
+});
+}
+const DA_TABS = [
+['zuege', 'da.t.moves'],
+['analyse', 'pr.look'],
+['partien', 'pr.games'],
+['kommentar', 'da.t.comment'],
+['info', 'da.t.info'],
+];
+const daKreis = (id, ic, wort, an) =>
+`<button type="button" class="daKr" id="${id}"${an === undefined ? '' : ` aria-pressed="${an}"`}><i>${icon(ic)}</i><span>${esc(wort)}</span></button>`;
+const daPfeil = (id, ic, cls, k) =>
+`<button type="button" class="kr" id="${id}" aria-label="${esc(T(k))}" title="${esc(T(k))}">${icon(ic, cls)}</button>`;
+function daSeite(B, o) {
+const lesen = !!o.von,
+opener = o.opener || document.activeElement,
+zu = new Set();
+let at = B.w,
+tab = lesen || !daBreit.matches ? 'zuege' : daLeer(B) ? 'partien' : 'kommentar',
+malen = false,
+sel = null,
+erst = null,
+weiter = false,
+rechnung = [];
+const s = hjPage(
+'daw',
+esc(T('da.one')),
+`<div class="daBau${lesen ? ' daNur' : ''}"><div class="daBrett">${glTafel('daBr')}</div>
+<div class="daNav">${daPfeil('daA', 'skip', 'daSpiegel', 'da.first')}${daPfeil('daV', 'chevron', 'tdLeft', 'dzf.prev')}<b id="daWo" aria-live="polite"></b>${daPfeil('daN', 'chevron', 'tdRight', 'dzf.next')}${daPfeil('daE', 'skip', '', 'da.last')}</div>
+${
+lesen
+? '<div id="daSagt" aria-live="polite"></div>'
+: `<div class="daTun">${daKreis('daMal', 'edit', T('da.draw'), false)}${daKreis('daAuf', 'puzzle', T('da.task'))}<button type="button" class="btn pri" id="daGib">${esc(T('da.give'))}</button>${daKreis('daMehr', 'mehr', T('kr.mehr'), false)}</div><p class="hint" id="daM" role="alert"></p>
+<div class="daTabs" role="tablist" aria-label="${esc(T('da.one'))}">${DA_TABS.map(([k, t]) => `<button type="button" role="tab" id="daT-${k}" data-datab="${k}" aria-controls="daIn">${esc(T(t))}</button>`).join('')}</div>
+<div class="daKarte" id="daIn" role="tabpanel"></div>`
+}
+<div class="daKarte tsl" id="daL"></div></div>`,
+() => {
+document.removeEventListener('keydown', taste, true);
+daBreit.removeEventListener('change', breite);
+bdPromoEnd();
+B.sag = B.anders = null;
+if (lesen || weiter) return;
+(B.neu ? daSichern(B) : Promise.resolve()).then(() => o.w?.isConnected && dzPaint(o.w, `[data-dab="${B.id}"]`));
+},
+undefined,
+opener,
+);
+const offen = glOffen(s),
+el = $('daBr'),
+svg = el.nextElementSibling,
+knoten = i => daAlle(B.w).find(n => n.i === i),
+kopf = () => ($('daw-t').textContent = daTitel({ ...B.info, op: daOp(B.w), fen: B.w.fen !== new Chess().fen() })),
+andere = N => {
+if (typeof N === 'string') return hjToast(T(N), '');
+weiter = true;
+if (B.neu) daSichern(B);
+daSeite(N, { ...o, opener });
+},
+breite = () => {
+if (daBreit.matches && tab === 'zuege' && !lesen) tab = 'kommentar';
+mal();
+},
+geh = n => {
+if (!n) return;
+bdPromoEnd();
+at = n;
+sel = erst = null;
+for (let a = daAst(n); a; a = daAst(a.v)) zu.delete(a.v.k[0].i);
+mal();
+},
+geaendert = () => {
+kopf();
+liste();
+daMerken(B);
+},
+tipp = f => {
+if (malen) {
+if (!erst) erst = f;
+else {
+marke(erst, f);
+erst = null;
+}
+return brett();
+}
+const g = new Chess(at.fen);
+bdPromoEnd();
+if (g.get(f)?.color === g.turn()) {
+sel = sel === f ? null : f;
+return brett();
+}
+if (!sel) return;
+const ab = sel,
+L = g.moves({ square: ab, verbose: true }).filter(m => m.to === f);
+if (L[0]?.promotion) return void bdPromo(f, g.turn(), k => spiel(ab + f + k), el);
+sel = null;
+if (L.length) spiel(ab + f);
+else brett();
+},
+spiel = u => {
+const n = daZug(at, u);
+if (!n) return;
+geh(n);
+geaendert();
+},
+marke = (a, b, farbe = 'G') => {
+const x = farbe + a + (a === b ? '' : b),
+L = at.m.split(' ').filter(Boolean),
+rest = L.filter(y => y.slice(1) !== x.slice(1));
+at.m = (rest.length < L.length ? rest : [...L, x].slice(0, DA_MARKEN)).join(' ');
+brett();
+geaendert();
+},
+brett = () => {
+cgRender(el, {
+fen: at.fen,
+last: at.u.slice(0, 4) || null,
+flip: !!B.flip,
+sel: malen ? erst : sel,
+onTap: lesen ? null : tipp,
+});
+el.classList.toggle('blass', !daHaupt(at));
+svg.innerHTML = daMalen(at.m, B.flip);
+},
+liste = () => {
+const box = $('daL');
+box.innerHTML = daListe(B.w, at, zu) || `<p class="hint">${esc(T('da.empty'))}</p>`;
+const da = box.querySelector('.on');
+if (da) box.scrollTop += da.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2;
+else box.scrollTop = 0;
+},
+mal = () => {
+brett();
+kopf();
+const f = at.v?.fen.split(' ');
+$('daWo').innerHTML = at.v
+? `${f[5]}${f[1] === 'w' ? '.' : '…'} ${esc(de(at.san))}${at.z ? ` <span${zgStil(at.z)}>${at.z}</span>` : ''}`
+: esc(T('tour.start'));
+$('daA').disabled = $('daV').disabled = !at.v;
+$('daN').disabled = $('daE').disabled = !at.k.length;
+liste();
+if (lesen) {
+$('daSagt').innerHTML = at.t
+? `<div class="dzfSagt"><span class="cprav">${ncBild(o.von.uid, o.von.name, 64)}</span><div>${daHtml(at.t)}</div></div>`
+: '';
+return;
+}
+s.querySelectorAll('[data-datab]').forEach(b => {
+const an = b.dataset.datab === tab;
+b.setAttribute('aria-selected', String(an));
+b.tabIndex = an ? 0 : -1;
+if (an) b.parentNode.scrollLeft = b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2;
+});
+$('daMehr').setAttribute('aria-pressed', String(tab === 'mehr'));
+$('daIn').setAttribute('aria-labelledby', tab === 'mehr' ? 'daMehr' : 'daT-' + tab);
+s.querySelector('.daBau').dataset.tab = tab;
+inhalt();
+},
+inhalt = () => ({ analyse, partien, kommentar, info, mehr })[tab]?.(),
+zeig = t => {
+tab = t;
+mal();
+};
+function analyse() {
+const fen = at.fen,
+lauf = ++DA.rechnet,
+noch = () => offen() && lauf === DA.rechnet && tab === 'analyse' && at.fen === fen,
+schreib = L => {
+if (!noch()) return;
+rechnung = L;
+$('daIn').innerHTML = daRechnung(fen, L);
+s.querySelectorAll('[data-dalin]').forEach(
+b =>
+(b.onclick = () => {
+let n = at;
+for (const u of rechnung[+b.dataset.dalin].pv.slice(0, DA_WEIT)) n = daZug(n, u) || n;
+geh(at.k.find(k => k.u.slice(0, 4) === rechnung[+b.dataset.dalin].pv[0].slice(0, 4)));
+geaendert();
+}),
+);
+};
+schreib([]);
+if (!new Chess(fen).game_over())
+setTimeout(() => noch() && daRechne(fen, schreib, noch).catch(stErr), DA.cache.has(fen) ? 0 : 250);
+}
+async function partien() {
+if ($('daSuch')) return;
+$('daIn').innerHTML =
+`<label class="daSuch">${icon('search')}<input type="search" id="daSuch" autocomplete="off" placeholder="${esc(T('da.find'))}" aria-label="${esc(T('da.find'))}"></label><ul class="daZeilen" id="daPl"></ul><p class="hint" id="daPm" role="status">${esc(T('find.busy'))}</p><button type="button" class="btn" id="daPw">${esc(T('dzf.master'))}</button>`;
+const L = await daPartieListe().catch(e => (stErr(e), []));
+if (!offen() || !$('daSuch')) return;
+let n = 30;
+const such = () => {
+const W = $('daSuch').value.toLowerCase().split(/\s+/).filter(Boolean),
+da = L.filter(x => W.every(w => x.s.includes(w)));
+$('daPm').textContent = da.length ? '' : T('find.none');
+$('daPl').innerHTML =
+da
+.slice(0, n)
+.map(
+x =>
+`<li><button type="button" data-dap="${L.indexOf(x)}"><span><b>${esc(x.t)}</b><small>${esc(x.r)}</small></span><em>${esc(x.e)}</em></button></li>`,
+)
+.join('') + (da.length > n ? `<li><button type="button" id="daPn">${esc(T('gm.more'))}</button></li>` : '');
+if ($('daPn'))
+$('daPn').onclick = () => {
+n += 30;
+such();
+$('daPl').querySelectorAll('[data-dap]')[n - 30]?.focus();
+};
+$('daPl')
+.querySelectorAll('[data-dap]')
+.forEach(
+b =>
+(b.onclick = async () => {
+try {
+andere(await L[+b.dataset.dap].hol());
+} catch (e) {
+stErr(e);
+$('daPm').textContent = T('rn.fail');
+}
+}),
+);
+};
+$('daSuch').oninput = () => {
+n = 30;
+such();
+};
+$('daPw').onclick = () =>
+dzfMeister((w, p) => {
+w.__close();
+andere(daAusSan(p, p.san));
+});
+such();
+}
+function kommentar() {
+$('daIn').innerHTML = `${
+at.v
+? `<div class="daZei" role="group" aria-label="${esc(T('da.sign'))}">${DA_ZEICHEN.map(z => `<button type="button" data-daz="${z}"${zgStil(z)} aria-pressed="${at.z === z}" title="${esc(T('zg.' + ZGT[z][0]))}">${z}<span class="vh"> ${esc(T('zg.' + ZGT[z][0]))}</span></button>`).join('')}</div>`
+: ''
+}<div class="daFeld" id="daT" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(T('da.t.comment'))}" data-leer="${esc(T(at.v ? 'da.write' : 'da.write.all'))}">${daHtml(at.t)}</div>
+<div class="daFmt">${[
+['bold', 'da.bold', x => `<b>${x}</b>`],
+['italic', 'da.italic', x => `<i>${x}</i>`],
+['insertUnorderedList', 'da.list', () => '• –'],
+]
+.map(
+([c, k, f]) =>
+`<button type="button" data-dafmt="${c}" aria-label="${esc(T(k))}" title="${esc(T(k))}">${f(esc([...T(k)][0].toUpperCase()))}</button>`,
+)
+.join('')}</div>`;
+const t = $('daT'),
+n = at;
+s.querySelectorAll('[data-daz]').forEach(
+b =>
+(b.onclick = () => {
+at.z = at.z === b.dataset.daz ? '' : b.dataset.daz;
+mal();
+geaendert();
+s.querySelector(`[data-daz="${b.dataset.daz}"]`)?.focus({ preventScroll: true });
+}),
+);
+t.oninput = () => {
+n.t = daAusHtml(t);
+if (!t.textContent.trim()) t.innerHTML = '';
+geaendert();
+};
+t.onpaste = e => {
+e.preventDefault();
+document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+};
+s.querySelectorAll('[data-dafmt]').forEach(b => {
+b.onpointerdown = b.onmousedown = e => e.preventDefault();
+b.onclick = () => {
+if (document.activeElement !== t) t.focus();
+document.execCommand('styleWithCSS', false, false);
+document.execCommand(b.dataset.dafmt);
+t.oninput();
+};
+});
+}
+function info() {
+const I = B.info,
+jahr = I.date && I.date.length < 10,
+op = daOp(B.w),
+feld = (k, wort, inn) => `<li><label for="daI-${k}">${esc(wort)}</label>${inn}</li>`,
+text = (k, max) =>
+`<input type="text" id="daI-${k}" data-dai="${k}" maxlength="${max}" autocomplete="off" value="${esc(I[k])}">`;
+$('daIn').innerHTML =
+`<ul class="daZeilen daInfo">${feld('white', T('own.white'), text('white', 80))}${feld('black', T('own.black'), text('black', 80))}${feld(
+'date',
+T('gm.c.date'),
+jahr
+? text('date', 10)
+: `<input type="date" id="daI-date" data-dai="date" value="${esc(I.date.replace(/\./g, '-'))}">`,
+)}${feld(
+'result',
+T('gm.c.result'),
+`<select id="daI-result" data-dai="result">${['', '1-0', '1/2-1/2', '0-1'].map(r => `<option value="${r}"${r === I.result ? ' selected' : ''}>${esc(daErg(r) || '–')}</option>`).join('')}</select>`,
+)}<li><span>${esc(T('gm.c.opening'))}</span><b>${esc(op ? trRaw(op) : '–')}</b></li></ul>`;
+s.querySelectorAll('[data-dai]').forEach(
+f =>
+(f.oninput = () => {
+I[f.dataset.dai] = f.type === 'date' ? f.value.replace(/-/g, '.') : f.value.trim();
+geaendert();
+}),
+);
+}
+function mehr() {
+const ast = daAst(at),
+L = [
+['load', 'archive', 'da.pgn.load'],
+...(daLeer(B) ? [] : [['save', 'download', 'da.pgn.save']]),
+['flip', 'undo', 'menu.flip'],
+...(ast ? [['vorn', 'crown', 'da.front']] : []),
+...(at.v ? [['cut', 'x', 'da.cut']] : []),
+...(B.id ? [['del', 'trash', 'da.del']] : []),
+];
+$('daIn').innerHTML =
+`<ul class="daZeilen daMenue">${L.map(([k, ic, t]) => `<li><button type="button" data-dam="${k}">${icon(ic)}<span>${esc(T(t))}</span></button></li>`).join('')}</ul>`;
+const tun = {
+load: () => daPgnSeite(andere),
+save: () => daDatei(B),
+flip: () => {
+B.flip = !B.flip;
+brett();
+},
+vorn: () => {
+daNachVorn(ast);
+mal();
+geaendert();
+},
+cut: async () => {
+const viel = daAlle(at).length > 1 || at.t;
+if (viel && !(await askBox(T('da.cut') + '?', { text: T('da.cut.x'), yes: T('mk.del'), danger: true }))) return;
+geh(daWeg(at));
+geaendert();
+},
+del: async () => {
+const ok = await askBox(T('da.del') + '?', {
+text: T(B.groups.length ? 'da.del.given' : 'da.del.x'),
+yes: T('mk.del'),
+danger: true,
+run: async () => {
+clearTimeout(B.uhr);
+await B.post;
+await api('/api/groups/sheets/' + B.id, { method: 'DELETE' });
+},
+});
+if (!ok) return;
+clearTimeout(B.uhr);
+B.neu = 0;
+ls.set(daKey(), 'null');
+s.__close();
+},
+};
+s.querySelectorAll('[data-dam]').forEach(b => (b.onclick = tun[b.dataset.dam]));
+}
+function taste(e) {
+if (
+SEITEN.stack.at(-1) !== s ||
+document.body.classList.contains('modal-on') ||
+e.altKey ||
+e.ctrlKey ||
+e.metaKey ||
+!['ArrowLeft', 'ArrowRight'].includes(e.key) ||
+e.target.closest?.('input,select,textarea,[contenteditable],[role=tab],.board')
+)
+return;
+e.preventDefault();
+e.stopPropagation();
+geh(e.key === 'ArrowLeft' ? at.v : at.k[0]);
+}
+document.addEventListener('keydown', taste, true);
+daBreit.addEventListener('change', breite);
+$('daA').onclick = () => geh(B.w);
+$('daV').onclick = () => geh(at.v);
+$('daN').onclick = () => geh(at.k[0]);
+$('daE').onclick = () => {
+let n = at;
+while (n.k.length) n = n.k[0];
+geh(n);
+};
+$('daL').onclick = e => {
+const b = e.target.closest('button');
+if (!b) return;
+if (b.dataset.dan) return geh(knoten(+b.dataset.dan));
+const i = +b.dataset.dazu;
+if (zu.delete(i)) liste();
+else {
+zu.add(i);
+const n = knoten(i);
+for (let a = daAst(at); a; a = daAst(a.v)) if (a.v === n.v && a !== n) at = n;
+sel = erst = null;
+bdPromoEnd();
+mal();
+}
+$('daL').querySelector(`[data-dazu="${i}"]`)?.focus({ preventScroll: true });
+};
+mal();
+if (lesen) return s;
+B.sag = k => offen() && ($('daM').textContent = k ? T(k) : '');
+B.anders = async () => {
+if (!offen()) return;
+const laden = async () => daVom(await api('/api/groups/sheets/' + B.id));
+if (
+await askBox(T('da.other'), {
+text: T('da.other.x'),
+yes: T('da.other.mine'),
+no: T('da.other.new'),
+back: () =>
+laden().then(N => {
+clearTimeout(B.uhr);
+B.neu = 0;
+andere(N);
+}, stErr),
+})
+) {
+try {
+B.rev = (await laden()).rev;
+await daSichern(B);
+} catch (e) {
+stErr(e);
+B.sag?.('da.unsaved');
+}
+}
+};
+s.querySelectorAll('[data-datab]').forEach(b => {
+b.onclick = () => zeig(b.dataset.datab);
+b.onkeydown = e => {
+const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+if (!d) return;
+e.preventDefault();
+const L = [...s.querySelectorAll('[data-datab]')].filter(x => x.offsetParent),
+n = L[(L.indexOf(b) + d + L.length) % L.length];
+zeig(n.dataset.datab);
+n.focus({ preventScroll: true });
+};
+});
+let vorher = tab;
+$('daMehr').onclick = () => {
+if (tab !== 'mehr') vorher = tab;
+zeig(tab === 'mehr' ? vorher : 'mehr');
+};
+$('daMal').onclick = () => {
+malen = !malen;
+sel = erst = null;
+bdPromoEnd();
+$('daMal').setAttribute('aria-pressed', String(malen));
+svg.classList.toggle('daAn', malen);
+brett();
+};
+daZeichnen(
+svg,
+() => !!B.flip,
+marke,
+m => (svg.innerHTML = daMalen(at.m, B.flip) + daMalen(m, B.flip)),
+);
+$('daAuf').onclick = () => daGruppe(B, o.w, g => daAufgabe(B, at, g, o.w));
+$('daGib').onclick = async e => {
+if (daLeer(B)) return hjToast(T('da.nothing'), '');
+const b = e.currentTarget;
+b.disabled = true;
+if (!B.id) B.neu ||= 1;
+const ok = B.neu ? await daSichern(B) : true;
+if (!offen()) return;
+b.disabled = false;
+if (ok) daGruppe(B, o.w, g => daGeben(B, at, g, o.w));
+};
+if (B.talk && !B.id) daMerken(B);
+return s;
+}
+function daZeichnen(svg, flip, fertig, zeig) {
+let ab = null;
+const feld = e => {
+const r = svg.getBoundingClientRect(),
+x = Math.floor((8 * (e.clientX - r.left)) / r.width),
+y = Math.floor((8 * (e.clientY - r.top)) / r.height);
+if (x < 0 || y < 0 || x > 7 || y > 7) return null;
+return 'abcdefgh'[flip() ? 7 - x : x] + (flip() ? y + 1 : 8 - y);
+};
+svg.onpointerdown = e => {
+if (e.button) return;
+e.preventDefault();
+ab = feld(e);
+svg.setPointerCapture?.(e.pointerId);
+};
+svg.onpointermove = e => {
+const f = ab && feld(e);
+if (f) zeig('G' + ab + (f === ab ? '' : f));
+};
+svg.onpointerup = e => {
+const f = ab && feld(e);
+const von = ab;
+ab = null;
+if (f) fertig(von, f);
+zeig('');
+};
+svg.onpointercancel = () => {
+ab = null;
+zeig('');
+};
+}
+function daDatei(B) {
+const a = document.createElement('a');
+a.href = URL.createObjectURL(new Blob([daSchreiben(B.info, B.w)], { type: 'application/x-chess-pgn' }));
+a.download =
+(daTitel(B.info)
+.replace(/[^\p{L}\p{N}]+/gu, '-')
+.replace(/^-|-$/g, '') || 'Schachtrainer') + '.pgn';
+a.click();
+setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+function daPgnSeite(nimm) {
+const w = hjPage(
+'dapw',
+esc(T('da.pgn.load')),
+`<label class="btn" for="dapF">${icon('archive')} ${esc(T('da.pgn.file'))}</label><input type="file" id="dapF" class="vh" accept=".pgn,.txt,text/plain,application/x-chess-pgn">
+<label for="dapT">${esc(T('dzf.pgn'))}</label><textarea id="dapT" rows="8" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="1. e4 e5 2. Nf3 …"></textarea>
+<ul class="bsGames" id="dapL"></ul><p class="hint" id="dapM" role="alert"></p><button type="button" class="btn pri" id="dapOk">${esc(T('gm.next'))}</button>`,
+),
+sag = k => ($('dapM').textContent = k ? T(k) : ''),
+eine = pgn => {
+const r = daLesen(pgn);
+if (typeof r === 'string') return sag(r);
+w.__close();
+nimm(daGeladen(r));
+if (r.fehlt) hjToast(T('da.pgn.part', { n: r.fehlt }), '');
+},
+los = text => {
+const L = daPartien(text);
+sag(L.length ? '' : 'da.pgn.none');
+$('dapL').innerHTML = '';
+if (L.length < 2) return L.length && eine(L[0]);
+$('dapL').innerHTML = dzfZeilen(L.slice(0, 300).map(p => daKopf(p).info));
+$('dapL')
+.querySelectorAll('[data-dzfp]')
+.forEach(b => (b.onclick = () => eine(L[+b.dataset.dzfp])));
+$('dapL').querySelector('button').focus();
+};
+$('dapF').onchange = async e => {
+const f = e.target.files[0];
+e.target.value = '';
+if (!f) return;
+if (f.size > 5e6) return sag('da.pgn.big');
+los(await f.text());
+};
+$('dapOk').onclick = () => los($('dapT').value);
+}
+function daGeladen(r) {
+const B = daBlatt(r.info, r.w);
+daMerken(B);
+return B;
+}
+function daGruppe(B, w, weiter) {
+const L = DZ.groups.filter(glAndere);
+if (!L.length) return hjToast(T('da.nogroup'), '');
+if (L.length === 1) return weiter(L[0]);
+const s = hjPage(
+'dagr',
+esc(T('da.which')),
+`<ul class="daKarte daZeilen">${L.map((g, i) => `<li><button type="button" data-dagr="${i}"><span><b>${esc(g.name)}</b></span>${B.groups.includes(g.id) ? icon('check') : ''}</button></li>`).join('')}</ul>`,
+);
+s.querySelectorAll('[data-dagr]').forEach(
+b =>
+(b.onclick = () => {
+s.__close();
+weiter(L[+b.dataset.dagr]);
+}),
+);
+}
+function daAufgabe(B, at, g, w) {
+const vor = at.v ? { fen: at.v.fen, zug: at.u } : at.fen === new Chess().fen() ? null : dzVorher(at.fen);
+if (!vor || new Chess(at.fen).game_over()) return hjToast(T('da.nopos'), '');
+dzNeu(g, w, 'fork', {
+kind: 'pos',
+item: '',
+text: at.fen,
+gut: true,
+vor,
+sol: at.k[0] ? de(at.k[0].san) : '',
+});
+}
+function daGeben(B, at, g, w) {
+const s = hjPage('dagw', esc(T('da.give')), '<div id="dagK"></div><p class="hint" id="dagH"></p>'),
+zuege = daHauptlinie(B.w).map(n => n.u),
+ganz = B.w.fen === new Chess().fen() && zuege.length && zuege.length <= 600,
+mal = () => {
+const da = B.groups.includes(g.id),
+n = daBild(B);
+$('dagK').innerHTML = tdGroup(
+'dagG',
+g.name,
+[
+{
+id: 'read',
+t: T('da.read'),
+r: T(da ? 'da.read.on' : 'da.read.sub'),
+art: { fen: n.pic, last: n.last, flip: !!B.flip },
+done: da,
+attr: 'data-dagt="read"',
+},
+...(ganz
+? [{ id: 'task', t: T('da.astask'), r: T('dzf.with'), art: { ic: 'archive' }, attr: 'data-dagt="task"' }]
+: []),
+{
+id: 'live',
+t: T('gl.t'),
+r: T('gl.sub'),
+art: { fen: at.fen, last: at.u.slice(0, 4), flip: glSchwarz(at) },
+attr: 'data-dagt="live"',
+},
+],
+true,
+);
+$('dagH').textContent = [B.talk ? T('da.anon') : '', da ? T('da.sees') : ''].filter(Boolean).join(' ');
+s.querySelectorAll('[data-dagt]').forEach(b => (b.onclick = () => tun[b.dataset.dagt](b)));
+},
+tun = {
+read: async b => {
+const da = B.groups.includes(g.id),
+hin = async () => {
+B.groups = (
+await api(`/api/groups/sheets/${B.id}/give`, {
+method: 'POST',
+body: JSON.stringify({ group: g.id, on: !da }),
+})
+).groups;
+};
+if (da) {
+if (!(await askBox(T('da.take') + '?', { text: T('da.take.x'), yes: T('da.take'), danger: true, run: hin })))
+return;
+} else {
+b.disabled = true;
+try {
+await hin();
+hjToast(T('da.given', { g: g.name }), '');
+} catch (e) {
+stErr(e);
+b.disabled = false;
+return void ($('dagH').textContent = T('rn.fail'));
+}
+}
+if (!s.isConnected || !$('dagK')) return;
+mal();
+s.querySelector('[data-dagt="read"]').focus({ preventScroll: true });
+},
+task: async () => {
+const x = dzfEntwurf(),
+moves = zuege.join(' ');
+if (
+dzfFragen(x).length &&
+x.moves !== moves &&
+!(await askBox(T('dzf.other'), { text: T('dzf.other.x'), yes: T('dzf.other.yes'), danger: true }))
+)
+return;
+const I = B.info;
+dzNeu(g, w, 'fork', {
+kind: 'game',
+item: '',
+quiz: {
+...(B.talk
+? { white: T('own.white'), black: T('own.black'), event: '', date: '' }
+: { white: I.white, black: I.black, event: I.event, date: I.date }),
+result: I.result,
+moves,
+q: x?.moves === moves ? x.q : [],
+},
+});
+},
+live: () => (g.live ? glAuf(g, w) : glNeu(g, w, { art: 'pos', text: at.fen })),
+};
+mal();
+}
+async function daLesenAuf(x) {
+const opener = document.activeElement;
+try {
+const y = await api('/api/sheets/' + x.id);
+daSeite(daVom(y), { von: y.from, opener });
+} catch (e) {
+stErr(e);
+return hjToast(T(e.status === 404 ? 'da.gone' : 'rn.fail'), '');
+}
+if (!SO.sheets?.some(y => y.id === x.id)) return;
+SO.sheets = SO.sheets.filter(y => y.id !== x.id);
+nrPost('/api/sheets/' + x.id + '/seen', {}).catch(stErr);
+if (view === 'heute') tdListPaint();
+}
+const daCards = () =>
+(SO.sheets || []).map(x => ({
+id: 'da-' + x.id,
+dz: true,
+nc: x.from,
+ic: 'users',
+rang: 0.45,
+pic: 'dorf3',
+art: daKachelArt(x),
+line: x.from.name,
+t: daTitel(x),
+p: T('da.for', { n: dzVor(x.from.name) }),
+main: T('da.open'),
+go: () => daLesenAuf(x),
+}));
+async function daReihe(el, from) {
+try {
+const L = (await api('/api/sheets')).sheets.filter(x => x.from.uid === from.uid);
+if (!el.isConnected) return;
+el.innerHTML = tdGroup(
+'daMg',
+T('da.from', { n: dzVor(from.name) }),
+L.map(x => ({
+id: 'dl' + x.id,
+t: daTitel(x),
+r: x.op && (x.white || x.black) ? tdKurz(trRaw(x.op)) : gmWhen(x.date),
+art: daKachelArt(x),
+attr: `data-dal="${x.id}"`,
+})),
+true,
+);
+el.querySelectorAll('[data-dal]').forEach(b => (b.onclick = () => daLesenAuf({ id: +b.dataset.dal })));
+} catch (e) {
+stErr(e);
+}
+}
 const WM = { games: new Map(), shown: 40 };
 const WM_ERAS = [2006, 1993, 1948, 0];
 const wmPts = n => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
