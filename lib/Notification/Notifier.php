@@ -40,7 +40,7 @@ class Notifier implements INotifier {
 			$type = $n->getSubject();
 			$p = $n->getSubjectParameters();
 			$id = $p['id'] ?? '';
-			if (!in_array($type, ['story', 'duels', 'talk', 'cup', 'round', 'pair'], true) && !in_array($type, JourneyPlan::TYPES, true) && !($type === 'champion' && in_array($id, Champions::LEGENDS, true))) {
+			if (!in_array($type, ['story', 'duels', 'talk', 'sheet', 'cup', 'round', 'pair'], true) && !in_array($type, JourneyPlan::TYPES, true) && !($type === 'champion' && in_array($id, Champions::LEGENDS, true))) {
 				throw new UnknownNotificationException();
 			}
 			if (!empty($p['expires']) && $p['expires'] <= time()) {
@@ -54,7 +54,7 @@ class Notifier implements INotifier {
 				'champion' => ['go'=>'wc'.$id],
 				'duels' => ['go'=>'duels'],
 				// Alles davon wartet auf „Heute“ an derselben Stelle.
-				'talk', 'cup', 'round', 'pair' => ['go'=>'task'],
+				'talk', 'sheet', 'cup', 'round', 'pair' => ['go'=>'task'],
 				'goal' => ['go'=>in_array($id, JourneyPlan::SKILLS, true) ? 'goal'.$id : 'goal'],
 				default => ['go'=>$type],
 			};
@@ -71,6 +71,7 @@ class Notifier implements INotifier {
 				'review' => $t('bell.msg.review'),
 				'task' => $t('bell.msg.task', ['n'=>$this->matches->name((string)$id)]),
 				'talk' => $t('bell.msg.talk', ['n'=>$this->matches->name((string)$id)]),
+				'sheet' => $t('bell.msg.sheet', ['n'=>$this->matches->name((string)$id)]),
 				'cup' => $t('bell.msg.cup', ['n'=>$this->matches->name((string)$id)]),
 				'round' => $t('bell.msg.round', ['n'=>$this->matches->name((string)$id)]),
 				'pair' => $t('bell.msg.pair', ['n'=>$this->matches->name((string)$id)]),

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
 const HERO={xp:900,done:{dorf1:1,dorf2:2},pro:true,stgV:1,stg:99,elo:1000,eloN:12},M=[['ada','Ada'],['ben','Ben'],['jana','Jana Muster']].map(([uid,name])=>({uid,name}))
 const PGN='[White "Meier, Ida"]\n[Black "Lutz"]\n[Event "Vereinsabend"]\n[Date "2026.11.??"]\n[Result "1-0"]\n\n1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0'
-const neuerServer=()=>{const L=[],posts=[];let id=0;return{L,posts,async route(p,uid){await p.route(/\/api\/(groups|tasks|champions|games)(\/|\?|$)/,async r=>{const q=r.request(),u=new URL(q.url()).pathname,b=q.postDataJSON?.()||{},ok=json=>r.fulfill({json}),nur=t=>({id:t.id,kind:t.kind,item:'',fen:'',moves:'',goal:t.goal,due:t.due,quiz:t.quiz})
+const neuerServer=()=>{const L=[],posts=[];let id=0;return{L,posts,async route(p,uid){await p.route(/\/api\/(groups|tasks|champions|games)(\/|\?|$)/,async r=>{if(r.request().url().endsWith('/api/groups/sheets'))return r.fulfill({json:{sheets:[]}});const q=r.request(),u=new URL(q.url()).pathname,b=q.postDataJSON?.()||{},ok=json=>r.fulfill({json}),nur=t=>({id:t.id,kind:t.kind,item:'',fen:'',moves:'',goal:t.goal,due:t.due,quiz:t.quiz})
   if(u==='/api/champions')return ok({need:20,me:null,list:[{id:'tal',n:'Mikhail Tal',y:1960,games:2},{id:'euwe',n:'Max Euwe',y:1935,games:0}]})
   if(u==='/api/champions/tal')return ok({games:[{w:'Tal, Mikhail',b:'Botvinnik, M.',e:'WM',d:'1960.03.15',r:'1-0',s:'e4 e6 d4 d5',me:'w'},{w:'A',b:'Tal, Mikhail',e:'WM',d:'1960',r:'1/2-1/2',s:'d4 Nf6',me:'b'}],matches:[]})
   if(u==='/api/games')return ok({total:1,games:[{id:5,white:'Jana',black:'Otto',result:'0-1',played_at:1766000000}]})

@@ -7,7 +7,7 @@ module.exports=async function schwaechen(browser,out){
  await Promise.all([[390,'light','de'],[320,'dark','ru'],[1280,'light','de']].map(async([width,theme,lang])=>{
   const x=await browser.newContext({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce'}),p=await x.newPage(),errors=[],posts=[],at=` ${lang} ${width}`;p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   let netz=true,frei,warte=new Promise(r=>(frei=r))
-  await p.route(/\/api\/groups/,async r=>{const q=r.request(),u=new URL(q.url()).pathname
+  await p.route(/\/api\/groups/,async r=>{if(r.request().url().endsWith('/api/groups/sheets'))return r.fulfill({json:{sheets:[]}});const q=r.request(),u=new URL(q.url()).pathname
    if(u==='/api/groups/weak'){await warte;return netz?r.fulfill({json:{groups:[{id:'ag',weak:[{item:'mateIn2',of10:3},{item:'hangingPiece',of10:4},{item:'pin',of10:6},{item:'kenntdieappnicht',of10:6}]},{id:'neu',weak:null},{id:'gut',weak:[]}]}}):r.abort()}
    if(u==='/api/groups/tasks'){posts.push(q.postDataJSON());return r.fulfill({json:{id:1}})}
    return r.fulfill({json:{groups:[{id:'ag',name:'Schach-AG',more:false,members:M,tasks:[]},{id:'neu',name:'Anfänger',more:false,members:M.slice(0,2),tasks:[]},{id:'gut',name:'Verein',more:false,members:M,tasks:[]},{id:'leer',name:'Leer',more:false,members:[],tasks:[]}]}})})

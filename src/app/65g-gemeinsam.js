@@ -203,7 +203,8 @@ const GL_STUFEN = [
   ['mittel', 'gl.lv2'],
   ['stark', 'gl.lv3'],
 ];
-function glNeu(g, w) {
+// mit: was aus einer Analyse schon mitkommt (65k-analyseseite.js)
+function glNeu(g, w, mit) {
   const talks = g.talks || [],
     D = (GL.wahl ||= { art: 'tac', thema: 'fork', stufe: 'mittel', mehr: false, partie: 0, at: 0, text: '', war: [] }),
     arten = [
@@ -211,6 +212,7 @@ function glNeu(g, w) {
       ...(talks.length ? [['game', 'gl.game', 'gl.game.sub', 'archive']] : []),
       ['pos', 'dz.pos', 'dz.own', 'edit'],
     ];
+  Object.assign(D, mit);
   if (!arten.some(([a]) => a === D.art)) D.art = 'tac';
   let lauf = 0,
     weiter = false,

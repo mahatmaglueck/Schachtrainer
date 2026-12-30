@@ -50,6 +50,16 @@ async function schnittstellen(){
   // Wer die Partie löscht, nimmt sie auch zurück.
   await gut('bodo','POST','/api/talks',{id:eigene,to:'anna',game});assert.equal((await partien()).length,1);await gut('bodo','DELETE','/api/games/'+eigene);assert.deepEqual(await partien(),[]);assert.deepEqual((await gut('bodo','GET','/api/talks')).talks,[])
  })
+ await teil('Analyse vorbereiten, geben, lesen, zurücknehmen',async()=>{
+  const info={white:'王',black:'Ada',event:'',date:'2026.12.29',result:'1-0',op:'',pic:'',last:''},nodes=[[-1,'','','Worum es geht ♞ 好',''],[0,'e2e4','!','**fett**','Ge4 Gd2d4'],[1,'e7e5','','',''],[1,'c7c5','?!','','']],neu=x=>({id:0,rev:0,talk:0,info,nodes,...x})
+  for(const u of ['bodo','chef'])assert.ok((await ruf(u,'POST','/api/groups/sheets',neu())).code>=400,u+' verwaltet keine Gruppe')
+  assert.equal((await ruf('anna','POST','/api/groups/sheets',neu({nodes:[[-1,'','','',''],[5,'e2e4','','','']]}))).code,400,'Ein Zug ohne Vorgänger')
+  const {id,rev}=await gut('anna','POST','/api/groups/sheets',neu());assert.deepEqual((await gut('anna','GET','/api/groups/sheets/'+id)).nodes,nodes);assert.deepEqual((await gut('bodo','GET','/api/sheets')).sheets,[]);assert.equal((await ruf('bodo','GET','/api/sheets/'+id)).code,404,'noch nicht gegeben')
+  assert.deepEqual((await gut('anna','POST',`/api/groups/sheets/${id}/give`,{group:'klasse',on:true})).groups,['klasse']);assert.deepEqual((await gut('bodo','GET','/api/tasks')).sheets.map(x=>[x.id,x.white,x.from.uid,x.new]),[[id,'王','anna',true]]);assert.deepEqual((await gut('bodo','GET','/api/sheets/'+id)).nodes,nodes);assert.equal((await ruf('chef','GET','/api/sheets/'+id)).code,404,'Chef ist nicht in der Gruppe')
+  await gut('bodo','POST',`/api/sheets/${id}/seen`,{});assert.deepEqual((await gut('bodo','GET','/api/tasks')).sheets,[]);assert.equal((await gut('bodo','GET','/api/sheets')).sheets.length,1)
+  const zwei=await gut('anna','POST','/api/groups/sheets',neu({id,rev}));assert.equal((await ruf('anna','POST','/api/groups/sheets',neu({id,rev}))).code,409,'veralteter Stand '+zwei.rev);assert.ok((await ruf('bodo','DELETE','/api/groups/sheets/'+id)).code>=400)
+  assert.deepEqual((await gut('anna','POST',`/api/groups/sheets/${id}/give`,{group:'klasse',on:false})).groups,[]);assert.equal((await ruf('bodo','GET','/api/sheets/'+id)).code,404);await gut('anna','DELETE','/api/groups/sheets/'+id);assert.deepEqual((await gut('anna','GET','/api/groups/sheets')).sheets,[])
+ })
  await teil('Gemeinsam lösen: zeigen, ziehen, auflösen, beenden',async()=>{
   const los={group:'klasse',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',last:'g8f6',line:'h5f7'};assert.equal((await ruf('bodo','POST','/api/groups/live',los)).code,400,'Bodo verwaltet keine Gruppe')
   const alt=(await gut('anna','POST','/api/groups/live',los)).id;await gut('bodo','POST','/api/live/'+alt,{move:'h5e5'});const {id}=await gut('anna','POST','/api/groups/live',{...los,last:''});assert.notEqual(id,alt);assert.equal((await ruf('bodo','POST','/api/live/'+alt,{move:'h5f7'})).code,404,'die vorige ist beendet')

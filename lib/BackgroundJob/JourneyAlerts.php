@@ -8,6 +8,7 @@ use OCA\Schachtrainer\Service\Cups;
 use OCA\Schachtrainer\Service\JourneyPlan;
 use OCA\Schachtrainer\Service\Pairs;
 use OCA\Schachtrainer\Service\Rights;
+use OCA\Schachtrainer\Service\Sheets;
 use OCA\Schachtrainer\Service\Stories;
 use OCA\Schachtrainer\Service\Talks;
 use OCA\Schachtrainer\Service\Tasks;
@@ -23,7 +24,7 @@ class JourneyAlerts extends TimedJob {
 	private ?array $dates = null;
 
 	public function __construct(ITimeFactory $time, private IConfig $config, private IDBConnection $db,
-		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks, private Talks $talks, private Cups $cups, private Pairs $pairs) {
+		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories, private Rights $rights, private Tasks $tasks, private Talks $talks, private Cups $cups, private Pairs $pairs, private Sheets $sheets) {
 		parent::__construct($time);
 		$this->setInterval(300);
 		$this->setAllowParallelRuns(false);
@@ -119,6 +120,12 @@ class JourneyAlerts extends TimedJob {
 			foreach ($this->talks->mine($uid) as $t) {
 				if ($t['new'] && $t['noted'] > $s['since']['task']) {
 					$events['talk-'.$t['id'].'-'.gmdate('Ymd', $t['noted'])] = ['talk', $t['from']['uid'], $t['noted'] + 14 * 86400];
+				}
+			}
+			// Eine neue Analyse vom Dozenten
+			foreach ($this->sheets->mine($uid) as $x) {
+				if ($x['new'] && $x['given'] > $s['since']['task']) {
+					$events['sheet-'.$x['id']] = ['sheet', $x['from']['uid'], $x['given'] + 14 * 86400];
 				}
 			}
 			// Einladung zu einem Turnier und jede neue Runde, in der man den ersten Zug hat. Sonst meldet sich der Zug des Gegners.
