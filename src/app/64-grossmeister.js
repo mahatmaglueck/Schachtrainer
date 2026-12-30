@@ -970,6 +970,8 @@ function gmRun() {
   gmGo(r.max);
   const step = () => {
     if (GMR !== r || r.state !== 'run') return;
+    // Am elektronischen Brett geht es erst weiter, wenn der letzte Zug nachgestellt ist.
+    if (ubHinten()) return void (r.timer = setTimeout(step, 200));
     if (r.i < to) {
       r.max = r.i + 1;
       gmGo(r.max);

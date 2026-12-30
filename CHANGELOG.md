@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.48 – 2026-12-30
+
+- **Üben auf dem elektronischen Brett**: Deine Züge kommen jetzt auch bei Eröffnungen, Taktik, eigenen Fehlern, Lernkarten, Endspielen, Prüfungen und beim Nachspielen vom Brett. Was aufzubauen ist und was der Gegner zieht, leuchtet dort.
+- Nach einem falschen Zug zeigt das Brett, wohin die Figur zurück muss. Eine Figur, die beim Aufbauen danebensteht, zählt nie als Fehler.
+- **Alle 24 Minispiele** gehen auf dem Brett. Kuchen, Fahnen und Ziele leuchten.
+- Bei Taktik und eigenen Fehlern kommt am Brett zuerst die Aufgabe, für die du am wenigsten umstellen musst.
+- Auch „Gemeinsam lösen“ und Live-Partien auf Lichess nehmen Züge vom Brett an.
+
 ## 1.95.47 – 2026-12-30
 
 - **Geheimauftrag nach Bedarf**: Der heimliche Zug passt jetzt meist zu dem, was die andere Person gerade üben sollte. Wer etwa Tausche falsch einschätzt, muss öfter richtig zurückschlagen.

@@ -9,17 +9,22 @@ const ED_LOGO =
   '<svg class="edLogo" viewBox="-2 0 30 28" aria-hidden="true"><path d="' +
   APP_SPRINGER +
   '"/><g><circle cx="21.5" cy="20.5" r="6"/><path d="M21.5 17.2v3.8M21.5 23.7v.01"/></g></svg>';
+// Beim Üben bleibt es hell: Dort steht auf dem Bildschirm, was gefragt ist.
+const edSpiel = () => {
+  const S = ebSpiel();
+  return S?.uebung ? null : S;
+};
 const edAn = () => !!$('ebDunkel');
 // Macht der nächste Klick oben rechts dunkel? Nur, solange das Brett in einer Partie mitspielt. Wer Zen abgeschaltet hat, kommt direkt hin.
 function edBereit() {
-  return (ZEN.on || !zenAllowed()) && BG.zustand === 'an' && !!ebSpiel();
+  return (ZEN.on || !zenAllowed()) && BG.zustand === 'an' && !!edSpiel();
 }
 function edOben() {
   if (!zenAllowed()) $('zentop').classList.toggle('hide', !edBereit());
   zenLabel();
 }
 function edAuf() {
-  if (edAn() || !ebSpiel()) return;
+  if (edAn() || !edSpiel()) return;
   const el = document.createElement('button');
   el.type = 'button';
   el.id = 'ebDunkel';
@@ -45,7 +50,7 @@ function edZu() {
 function edMalen() {
   const el = $('ebDunkel');
   if (!el) return;
-  const S = ebSpiel();
+  const S = edSpiel();
   if (!S || (BG.zustand !== 'an' && BG.zustand !== 'sucht' && !BG.versucht())) return edZu();
   const sag = (wo, t) => {
       const x = el.querySelector(wo);

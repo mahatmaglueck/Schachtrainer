@@ -23,6 +23,8 @@ const EB = {
 const EB_RUHE = 500,
   EB_LANG = 2500;
 
+// Das Brett, das gerade zu sehen ist: das der Gruppe, das der Aufgaben und der Auswertung oder das große
+const ebBrett = () => ['glZb', 'zboard'].map($).find(e => e?.getClientRects().length) || $('board');
 const ebFeldNr = f => 'abcdefgh'.indexOf(f[0]) + (8 - +f[1]) * 8;
 function ebStellung(fen) {
   return fen
@@ -110,6 +112,7 @@ const ebBlind = ist => ist.includes('?') && !/[a-z]/i.test(ist);
 const ebAnders = (ist, soll) =>
   [...ist].flatMap((p, i) => (soll[i].includes(p) || (p === '?' && soll[i] !== '.') ? [] : [i]));
 function ebZuege(S) {
+  if (S.zuege) return S.zuege();
   return S.g.moves({ verbose: true }).map(m => {
     const t = new Chess(S.g.fen());
     t.move({ from: m.from, to: m.to, promotion: m.promotion });
@@ -124,7 +127,7 @@ function ebDeuten(S, ist) {
   let fehlt = null;
   for (const z of ebZuege(S)) {
     // Beim Schlagen bleibt das Zielfeld besetzt. Ein Brett ohne Figurenkenntnis zeigt es nur daran, dass es kurz leer war.
-    if (ebBlind(ist) && z.m.flags.includes('c') && !EB.leer.has(ebFeldNr(z.m.to))) continue;
+    if (ebBlind(ist) && z.m.captured && z.m.flags.includes('c') && !EB.leer.has(ebFeldNr(z.m.to))) continue;
     const a = ebAnders(ist, ebSoll(S.g, z));
     if (!a.length) return { zug: z.m, ruhe: ebTurmZuerst(S, z.m) ? EB_LANG : S.ruhe };
     if (dame(z) && a.length === 1 && a[0] === ebFeldNr(z.m.to) && ist[a[0]] === (S.ich === 'w' ? 'P' : 'p'))
@@ -216,6 +219,7 @@ function ebPruefen() {
     Object.assign(EB, {
       id: S.id,
       da: false,
+      stand: false,
       bis: -1,
       zahl: 0,
       sperre: '',
@@ -233,7 +237,8 @@ function ebPruefen() {
   }
   if (H.length !== EB.zahl) EB.leer.clear();
   EB.zahl = H.length;
-  let ist = BG.stellung;
+  // Beim Aufstellen zählt nur, wo etwas steht. Acht Damen hat niemand.
+  let ist = S.egal ? BG.stellung.replace(/[^.]/g, '?') : BG.stellung;
   const stand = BG.stellung + S.g.fen() + S.dran,
     drehen = s => [...s].reverse().join('');
   let soll = ebSoll(S.g);
@@ -254,6 +259,7 @@ function ebPruefen() {
       EB.da &&
       EB.bis < H.length &&
       letzter?.color !== S.ich &&
+      letzter.captured &&
       letzter.flags.includes('c') &&
       !EB.leer.has(ziel)
     )
@@ -265,7 +271,7 @@ function ebPruefen() {
     falsch = ebAnders(ist, (soll = ebSoll(S.g)));
   }
   if (!falsch.length) {
-    EB.da = true;
+    EB.da = EB.stand = true;
     EB.bis = H.length;
     EB.sperre = '';
     EB.leer.clear();
@@ -273,13 +279,14 @@ function ebPruefen() {
     if (S.warnung && letzter) return ebWarnen(letzter);
     ebSagen('');
     // Ein Tipp des Trainers leuchtet auch auf dem Brett: erst die Figur, dann der ganze Zug.
-    const tipp =
-      mode === 'duo'
+    const tipp = S.tipp
+      ? S.tipp()
+      : mode === 'duo'
         ? ZZ.fern && gbMeldet() && !(ZZ.lern && (zlZeigt(ZZ.lern) || (ZZ.lern.l.falle && faPfeil(ZZ.lern))))
           ? ''
           : ZZ.lern?.pfeil || hintSq
         : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
-    return ebLicht(tipp ? tipp.slice(0, 4).match(/../g) : []);
+    return ebLicht(Array.isArray(tipp) ? tipp : tipp ? tipp.slice(0, 4).match(/../g) : []);
   }
   // Warnt der Trainer und du stellst den Zug auf dem Brett zurück, ist er zurückgenommen.
   if (S.warnung && letzter) {
@@ -294,7 +301,7 @@ function ebPruefen() {
       return ebWarnen(letzter);
     }
   }
-  const d = S.dran && BG.stellung !== EB.sperre ? ebDeuten(S, ist) : null;
+  const d = S.dran && (!S.erst || EB.da) && BG.stellung !== EB.sperre ? ebDeuten(S, ist) : null;
   if (d?.zug) {
     ebSagen('');
     ebWarten('zug ' + stand, d.ruhe, () => {
@@ -328,6 +335,12 @@ function ebPruefen() {
     ebSagen('');
     return ebLicht([]);
   }
+  // Die Übung prüft den Zug noch.
+  if (S.uebung && EB.da && BG.stellung === EB.sperre) {
+    ebRuhe();
+    ebSagen('');
+    return ebLicht([]);
+  }
   const melden = () => {
     const F = d?.felder || falsch,
       ziel = d?.soll || soll,
@@ -336,7 +349,7 @@ function ebPruefen() {
       // Hat jede falsche Figur ihr Feld und fehlt sonst keine, sagt der Satz den Weg.
       um = P.paare.length && P.paare.length === P.falsch.length && P.paare.length === P.ziele.length;
     ebSagen(
-      F.length > 6
+      F.length > 6 || (S.uebung && !EB.stand && F.length > 2)
         ? T('bs.auf')
         : um && !d?.felder
           ? T('bs.um', { m: P.paare.map(([a, b]) => efName(ist[a], bgFeld(a)) + ' → ' + bgFeld(b)).join(', ') })

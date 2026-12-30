@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '45355e124e') return;
+if (bau === '4b89b45c77') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -34699,6 +34699,9 @@ el.firstElementChild,
 );
 }
 let ggDa = () => '';
+let ubNaechste = () => {},
+ubHol = url => api(url),
+ubHinten = () => false;
 let moDa = () => '';
 function krPaint() {
 if (mode !== 'study') blasePaint('ocob', false);
@@ -34895,6 +34898,7 @@ fehl: null,
 };
 const EB_RUHE = 500,
 EB_LANG = 2500;
+const ebBrett = () => ['glZb', 'zboard'].map($).find(e => e?.getClientRects().length) || $('board');
 const ebFeldNr = f => 'abcdefgh'.indexOf(f[0]) + (8 - +f[1]) * 8;
 function ebStellung(fen) {
 return fen
@@ -34970,6 +34974,7 @@ const ebBlind = ist => ist.includes('?') && !/[a-z]/i.test(ist);
 const ebAnders = (ist, soll) =>
 [...ist].flatMap((p, i) => (soll[i].includes(p) || (p === '?' && soll[i] !== '.') ? [] : [i]));
 function ebZuege(S) {
+if (S.zuege) return S.zuege();
 return S.g.moves({ verbose: true }).map(m => {
 const t = new Chess(S.g.fen());
 t.move({ from: m.from, to: m.to, promotion: m.promotion });
@@ -34981,7 +34986,7 @@ const n = S.g.history().length,
 dame = z => z.m.promotion === 'q';
 let fehlt = null;
 for (const z of ebZuege(S)) {
-if (ebBlind(ist) && z.m.flags.includes('c') && !EB.leer.has(ebFeldNr(z.m.to))) continue;
+if (ebBlind(ist) && z.m.captured && z.m.flags.includes('c') && !EB.leer.has(ebFeldNr(z.m.to))) continue;
 const a = ebAnders(ist, ebSoll(S.g, z));
 if (!a.length) return { zug: z.m, ruhe: ebTurmZuerst(S, z.m) ? EB_LANG : S.ruhe };
 if (dame(z) && a.length === 1 && a[0] === ebFeldNr(z.m.to) && ist[a[0]] === (S.ich === 'w' ? 'P' : 'p'))
@@ -35067,6 +35072,7 @@ if (EB.id !== S.id)
 Object.assign(EB, {
 id: S.id,
 da: false,
+stand: false,
 bis: -1,
 zahl: 0,
 sperre: '',
@@ -35083,7 +35089,7 @@ for (const i of EB.bauer) if (i >= H.length) EB.bauer.delete(i);
 }
 if (H.length !== EB.zahl) EB.leer.clear();
 EB.zahl = H.length;
-let ist = BG.stellung;
+let ist = S.egal ? BG.stellung.replace(/[^.]/g, '?') : BG.stellung;
 const stand = BG.stellung + S.g.fen() + S.dran,
 drehen = s => [...s].reverse().join('');
 let soll = ebSoll(S.g);
@@ -35102,6 +35108,7 @@ if (
 EB.da &&
 EB.bis < H.length &&
 letzter?.color !== S.ich &&
+letzter.captured &&
 letzter.flags.includes('c') &&
 !EB.leer.has(ziel)
 )
@@ -35112,20 +35119,21 @@ EB.bauer.add(H.length - 1);
 falsch = ebAnders(ist, (soll = ebSoll(S.g)));
 }
 if (!falsch.length) {
-EB.da = true;
+EB.da = EB.stand = true;
 EB.bis = H.length;
 EB.sperre = '';
 EB.leer.clear();
 ebRuhe();
 if (S.warnung && letzter) return ebWarnen(letzter);
 ebSagen('');
-const tipp =
-mode === 'duo'
+const tipp = S.tipp
+? S.tipp()
+: mode === 'duo'
 ? ZZ.fern && gbMeldet() && !(ZZ.lern && (zlZeigt(ZZ.lern) || (ZZ.lern.l.falle && faPfeil(ZZ.lern))))
 ? ''
 : ZZ.lern?.pfeil || hintSq
 : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
-return ebLicht(tipp ? tipp.slice(0, 4).match(/../g) : []);
+return ebLicht(Array.isArray(tipp) ? tipp : tipp ? tipp.slice(0, 4).match(/../g) : []);
 }
 if (S.warnung && letzter) {
 const v = new Chess(S.g.fen());
@@ -35138,7 +35146,7 @@ ebRuhe();
 return ebWarnen(letzter);
 }
 }
-const d = S.dran && BG.stellung !== EB.sperre ? ebDeuten(S, ist) : null;
+const d = S.dran && (!S.erst || EB.da) && BG.stellung !== EB.sperre ? ebDeuten(S, ist) : null;
 if (d?.zug) {
 ebSagen('');
 ebWarten('zug ' + stand, d.ruhe, () => {
@@ -35168,6 +35176,11 @@ ebRuhe();
 ebSagen('');
 return ebLicht([]);
 }
+if (S.uebung && EB.da && BG.stellung === EB.sperre) {
+ebRuhe();
+ebSagen('');
+return ebLicht([]);
+}
 const melden = () => {
 const F = d?.felder || falsch,
 ziel = d?.soll || soll,
@@ -35175,7 +35188,7 @@ bild = ebStellung(S.g.fen()),
 P = efPaare(F, ist, ziel),
 um = P.paare.length && P.paare.length === P.falsch.length && P.paare.length === P.ziele.length;
 ebSagen(
-F.length > 6
+F.length > 6 || (S.uebung && !EB.stand && F.length > 2)
 ? T('bs.auf')
 : um && !d?.felder
 ? T('bs.um', { m: P.paare.map(([a, b]) => efName(ist[a], bgFeld(a)) + ' → ' + bgFeld(b)).join(', ') })
@@ -35238,16 +35251,20 @@ const ED_LOGO =
 '<svg class="edLogo" viewBox="-2 0 30 28" aria-hidden="true"><path d="' +
 APP_SPRINGER +
 '"/><g><circle cx="21.5" cy="20.5" r="6"/><path d="M21.5 17.2v3.8M21.5 23.7v.01"/></g></svg>';
+const edSpiel = () => {
+const S = ebSpiel();
+return S?.uebung ? null : S;
+};
 const edAn = () => !!$('ebDunkel');
 function edBereit() {
-return (ZEN.on || !zenAllowed()) && BG.zustand === 'an' && !!ebSpiel();
+return (ZEN.on || !zenAllowed()) && BG.zustand === 'an' && !!edSpiel();
 }
 function edOben() {
 if (!zenAllowed()) $('zentop').classList.toggle('hide', !edBereit());
 zenLabel();
 }
 function edAuf() {
-if (edAn() || !ebSpiel()) return;
+if (edAn() || !edSpiel()) return;
 const el = document.createElement('button');
 el.type = 'button';
 el.id = 'ebDunkel';
@@ -35272,7 +35289,7 @@ $('zentop').focus({ preventScroll: true });
 function edMalen() {
 const el = $('ebDunkel');
 if (!el) return;
-const S = ebSpiel();
+const S = edSpiel();
 if (!S || (BG.zustand !== 'an' && BG.zustand !== 'sucht' && !BG.versucht())) return edZu();
 const sag = (wo, t) => {
 const x = el.querySelector(wo);

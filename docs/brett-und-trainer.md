@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.47.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.48.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -34,7 +34,7 @@ In Partien gegen Menschen übernimmt der Trainer erst nach dem Ende, das ist fai
 | Fernschach mit Leuten aus der Nextcloud | **ja** | offen | **ja**, jeder am eigenen | nein, Partie gegen Menschen | offen, erst nach der Partie | offen, erst nach der Partie |
 | Turnier online | **ja** | offen | **ja**, jeder am eigenen | nein, Partie gegen Menschen | offen, erst nach der Partie | offen, erst nach der Partie |
 | Turnier vor Ort | **ja** | nein, normales Brett | nein | nein, Partie gegen Menschen | nein | nein |
-| Live auf Lichess | **ja** | nein | offen | nein, dort verboten | nein | nein |
+| Live auf Lichess | **ja** | nein | **ja**, jeder am eigenen | nein, dort verboten | nein | nein |
 
 ## Übungen zu zweit
 
@@ -58,24 +58,24 @@ Alle gehen an einem oder an zwei Geräten. Zwei Handys an einem einzigen Brett g
 
 | Übung | Zu zweit | Allein am Brett | Trainer prüft | Modus Brett | Modus Display |
 |---|---|---|---|---|---|
-| Eröffnung ansehen | **ja**, gemeinsam lernen | offen | nein, er erklärt nur | offen | **ja** |
-| Eröffnung selbst ziehen und auswendig | **ja**, gemeinsam lernen | offen | **ja** | offen | **ja** |
-| Taktikaufgaben | über Stellung | offen | **ja** | offen | **ja** |
-| Eigene Fehler | über Stellung | offen | **ja** | offen | **ja** |
-| Lernkarten, auch Strategie und Zugtiefe | über Stellung | offen | **ja** | offen | **ja** |
-| Kurze Übungen mit dem Trainer | über Stellung | offen | **ja** | offen | **ja** |
-| Offene Stellungen | über Stellung | offen | **ja** | offen | **ja** |
-| Endspiele | über Stellung | offen | **ja** | offen | **ja** |
-| Endspiel gegen die Uhr | nein | offen | nein, läuft auf Zeit | offen | **ja** |
-| Prüfung beim Trainer | nein | offen | **ja**, bestehen geht nur ohne Fehler und Tipp | offen | **ja** |
-| Gegner kennenlernen und Duellplan | über Stellung | offen | **ja** | offen | **ja** |
-| Großmeister- und Weltmeisterpartien nachspielen | **ja**, siehe oben | offen | **ja**, an den Schlüsselstellen | offen | **ja** |
-| Eigene Partie auswerten | über Stellung | offen | **ja** | offen | **ja** |
-| Gemeinsam lösen in der Gruppe | ganze Gruppe | offen | nein, der Dozent löst auf | offen | **ja** |
+| Eröffnung ansehen | **ja**, gemeinsam lernen | **ja** | nein, er erklärt nur | offen | **ja** |
+| Eröffnung selbst ziehen und auswendig | **ja**, gemeinsam lernen | **ja** | **ja** | offen | **ja** |
+| Taktikaufgaben | über Stellung | **ja** | **ja** | offen | **ja** |
+| Eigene Fehler | über Stellung | **ja** | **ja** | offen | **ja** |
+| Lernkarten, auch Strategie und Zugtiefe | über Stellung | **ja** | **ja** | offen | **ja** |
+| Kurze Übungen mit dem Trainer | über Stellung | **ja** | **ja** | offen | **ja** |
+| Offene Stellungen | über Stellung | **ja** | **ja** | offen | **ja** |
+| Endspiele | über Stellung | **ja** | **ja** | offen | **ja** |
+| Endspiel gegen die Uhr | nein | nein, Aufbauen dauert länger als die Übung | nein, läuft auf Zeit | offen | **ja** |
+| Prüfung beim Trainer | nein | **ja** | **ja**, bestehen geht nur ohne Fehler und Tipp | offen | **ja** |
+| Gegner kennenlernen und Duellplan | über Stellung | **ja** | **ja** | offen | **ja** |
+| Großmeister- und Weltmeisterpartien nachspielen | **ja**, siehe oben | **ja** | **ja**, an den Schlüsselstellen | offen | **ja** |
+| Eigene Partie auswerten | über Stellung | **ja** | **ja** | offen | **ja** |
+| Gemeinsam lösen in der Gruppe | ganze Gruppe | **ja** | nein, der Dozent löst auf | offen | **ja** |
 
 ## Minispiele
 
-In allen 24 Minispielen erklärt der Trainer die Regeln und gibt Tipps. Ob ein Zug gut war, sagt er dort noch nicht. Das elektronische Brett, das Spiel zu zweit und der Modus Brett fehlen überall, der Trainer steht dort schon unter dem Brett.
+In allen 24 Minispielen erklärt der Trainer die Regeln und gibt Tipps. Ob ein Zug gut war, sagt er dort noch nicht. Alle 24 gehen seit 1.95.48 allein auf dem elektronischen Brett. Das Spiel zu zweit und der Modus Brett fehlen noch, der Trainer steht dort schon unter dem Brett.
 
 | Gegen eine Figur | Allein |
 |---|---|
@@ -84,9 +84,9 @@ In allen 24 Minispielen erklärt der Trainer die Regeln und gibt Tipps. Ob ein Z
 | King of the Hill | Alle an ihren Platz |
 | Vorteil verwerten | Seitenwechsel |
 | Überleben | Springerreise |
-| Bärenjagd | Wer steckt wo? (antippen) |
-| Königsbuffet | Friedliche Nachbarn (antippen) |
-| Meins und deins | Alles im Blick (antippen) |
+| Bärenjagd | Wer steckt wo? (Figur hinstellen statt antippen) |
+| Königsbuffet | Friedliche Nachbarn (Figuren hinstellen) |
+| Meins und deins | Alles im Blick (Figuren hinstellen) |
 | Turmschmaus | |
 | Damenkränzchen | |
 | Zwei gegen eine | |
@@ -96,15 +96,15 @@ In allen 24 Minispielen erklärt der Trainer die Regeln und gibt Tipps. Ob ein Z
 | Schaf und Wolf | |
 | Zwei Jäger | |
 
-Die 16 Spiele gegen eine Figur lassen sich auch zu zweit denken. Naschereien, Fahnen und Mauern gibt es auf einem echten Brett nicht, dort müssen die Lichter oder das Handy sie zeigen.
+Die 16 Spiele gegen eine Figur lassen sich auch zu zweit denken. Naschereien, Fahnen, Ziele und freie Felder gibt es auf einem echten Brett nicht: Sie leuchten dort. Mauern und gewürfelte Figuren zeigt der Bildschirm. Beim Hinstellen zählt nur das Feld, jede Figur passt.
 
 ## Was daraus folgt
 
 1. **Beide Modi** gibt es seit 1.95.25 in Partien gegen Bots und bei allen fünf Stufen der gemeinsamen Eröffnung. Sie entstehen einmal für alle Bretter, nicht je Spiel. Wo Züge vom Brett dazukommen, kommt auch das Gespräch dazu ([Karte 304](https://github.com/mahatmaglueck/Schachtrainer/issues/304)).
-2. **Allein am Brett** zählt bisher nur in Partien. Übungen und Minispiele fehlen ([Karte 305](https://github.com/mahatmaglueck/Schachtrainer/issues/305)).
+2. **Allein am Brett** gehen seit 1.95.48 alle Übungen und Minispiele, außer dem Endspiel gegen die Uhr ([Karte 305](https://github.com/mahatmaglueck/Schachtrainer/issues/305)). Vor jeder Aufgabe wird aufgebaut. Am Brett kommt deshalb die Aufgabe zuerst, für die am wenigsten umzustellen ist. Lernkarten behalten ihre Reihenfolge, weil sie sich nach dem Wiederholen richtet.
 3. **Minispiele** bekommen eine Rückmeldung zum Zug und, wo es passt, das Spiel zu zweit.
 4. In Partien gegen Menschen bleibt der Trainer still, bis sie vorbei sind. Das ist Absicht und fair für beide.
 
 ## Pflege
 
-Wer ein Spiel, eine Übung oder das Brett an einer Stelle ergänzt, ändert die Zeile hier im selben Pull Request. Die beiden Modi stehen in `moFuehrt` und `moArt` (`src/app/73h-modi.js`). Die Angaben zu Brett und zweiter Person kommen aus `ebSpiel` (`src/app/71c-brettspiel.js`) und `ggZiel` (`src/app/73d-gegner.js`).
+Wer ein Spiel, eine Übung oder das Brett an einer Stelle ergänzt, ändert die Zeile hier im selben Pull Request. Die beiden Modi stehen in `moFuehrt` und `moArt` (`src/app/73h-modi.js`). Die Angaben zu Brett und zweiter Person kommen aus `ebSpiel` (`src/app/71c-brettspiel.js`), bei Übungen und Minispielen aus `ubSpiel` (`src/app/71j-brettuebung.js`), und `ggZiel` (`src/app/73d-gegner.js`).
