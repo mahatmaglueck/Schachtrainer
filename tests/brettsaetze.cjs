@@ -23,13 +23,9 @@ const GESPROCHEN={
  'hill.his':'Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!',
  // Partieanalyse: Felder und Züge sieht man markiert auf dem Brett
  'audit.overview.mate':'In dieser Partie hast du ein Matt verpasst.','audit.overview.mate.sie':'In dieser Partie haben Sie ein Matt verpasst.','audit.overview.book':'Hier weicht die Partie von der Eröffnungslinie ab.','audit.overview.focus':'An dieser Stelle gab es eine stärkere Fortsetzung.',
- // Endet ein Satz mit Doppelpunkt, folgt der Zug aus einzelnen Aufnahmen (vlTeile)
- 'audit.played':'Dein Fehler:','audit.played.sie':'Ihr Fehler:','audit.inexact':'Ungenau war:','audit.game':'In der Partie kam ein anderer Zug.','audit.missed':'Damit hast du das Matt verpasst:','audit.missed.sie':'Damit haben Sie das Matt verpasst:',
- 'audit.lost':'Nicht mehr gedeckt ist:','audit.capture':'Jetzt kann dein Gegner schlagen:','audit.capture.sie':'Jetzt kann Ihr Gegner schlagen:','audit.check':'Jetzt droht Schach:','audit.mate':'Jetzt droht Matt:',
- 'audit.reply':'Dein Gegner antwortet stark:','audit.reply.sie':'Ihr Gegner antwortet stark:','audit.back':'Du kannst zurückschlagen:','audit.back.sie':'Sie können zurückschlagen:',
- 'why.fork':'Damit greifst du an:','why.fork.sie':'Damit greifen Sie an:','audit.center':'Damit kontrollierst du ein wichtiges Feld in der Mitte:','audit.center.sie':'Damit kontrollieren Sie ein wichtiges Feld in der Mitte:',
- 'an.bester':'Das ist der beste Zug.','an.solide':'Der Zug ist solide.','an.besser':'Besser war:','an.loesung':'Die Lösung:','an.stark':'Stark:',
- 'an.book':'Hier verlässt du die Hauptvariante.','an.book.sie':'Hier verlassen Sie die Hauptvariante.','an.theory':'Die Theorie spielt hier:',
+ 'audit.game':'In der Partie kam ein anderer Zug.',
+ 'an.bester':'Das ist der beste Zug.','an.solide':'Der Zug ist solide.',
+ 'an.book':'Hier verlässt du die Hauptvariante.','an.book.sie':'Hier verlassen Sie die Hauptvariante.',
  'an.findbook':'Finde den Theoriezug.','an.findbook.sie':'Finden Sie den Theoriezug.','an.findmate':'Finde das Matt.','an.findmate.sie':'Finden Sie das Matt.','an.nobook':'Das ist nicht der Theoriezug. Versuch es noch einmal.','an.nobook.sie':'Das ist nicht der Theoriezug. Versuchen Sie es noch einmal.',
  'an.nobook2':'Das ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2.sie':'Das ist nicht der Theoriezug. Nehmen Sie einen Tipp.',
  // Endspiele
@@ -75,12 +71,14 @@ function sammeln(){
  {const mine=trainingCoach
   for(const c of COACHES){
    trainingCoach=c;const w=c.id,sie=w==='fridolin',an=(t,k='')=>{const u=zAnrede(t);add(w,'analyse',u,k&&(u!==t?k+'.sie':k))}
-   for(const k of ['review.clear','audit.overview.mate','audit.overview.book','audit.overview.focus','audit.played','audit.inexact','audit.game','audit.missed','audit.compare','audit.checks','audit.guard','audit.capture','audit.check','audit.mate','audit.reply','audit.lost','audit.back','why.fork','audit.castle','audit.develop','audit.center',
+   for(const k of ['review.clear','audit.overview.mate','audit.overview.book','audit.overview.focus','audit.game','audit.compare','audit.checks','audit.guard','audit.castle','audit.develop',
     'mate.q','mate.r','mate.b','mate.n','mate.p','mate.two','mate.guard','mate.help','mate.pawns','mate.own','mate.pawnsrest','mate.ownrest','mate.all'])an(t0(k),k)
-   an(t0('vl.stark'),'an.stark');an(T('vl.strafe'));an(t0('vl.besser'),'an.besser');an(t0('vl.loesung'),'an.loesung');
+   // Hinter dem Doppelpunkt folgt der Zug aus einzelnen Aufnahmen (vlTeile), gesprochen wird davor ein ganzer Satz.
+   for(const k of ['played','inexact','missed','stark','capture','check','mate','reply','lost','back','fork','center','loesung','theorie']){const x=['ana.'+k+'.'+w,'ana.'+k].find(x=>T(x)!==x);add(w,'analyse',t0(x),'@'+x+'='+T(x).split(':')[0]+'.')}
+   an(T('vl.strafe'))
    for(const x of VL_TEILE)out.push([w,'teil',x,'~'+x,vlTeil(w,x)])
    for(const x of ['pp','p','o','m','mm'])an(T('vl.stand.'+x))
-   an('Hier verlässt du die Hauptvariante #.','an.book');an(t0('vl.theorie'),'an.theory');an(T('vl.lern'))
+   an('Hier verlässt du die Hauptvariante #.','an.book');an(T('vl.lern'))
    an('Finde den Theoriezug (#).','an.findbook');an('Finde das Matt in #.','an.findmate');an('Finde den besten Zug.')
    an('Das war dein Zug aus der Partie – such einen besseren.');an('# ist nicht der Theoriezug. Versuch es nochmal.','an.nobook');an('# ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2')
    an('# ist der beste Zug.','an.bester');an('# ist solide.','an.solide');an('Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.');an('Richtig! Der Gegner antwortet …');an('Und jetzt?')

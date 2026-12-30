@@ -3160,14 +3160,6 @@ gustav: [warmly] Aquí la partida se aparta de la línea de apertura.
 zeigt: Había una línea mejor en la jugada #.
 gustav: [warmly] Aquí había una continuación más fuerte.
 
-[gustav-k7f503355]
-zeigt: Tu error: #.
-gustav: [warmly] Tu error:
-
-[gustav-kf962c72b]
-zeigt: Impreciso: #.
-gustav: [warmly] Impreciso fue:
-
 [gustav-k934899c7]
 zeigt: En la partida se jugó otra cosa: #.
 gustav: [warmly] En la partida se jugó otra cosa.
@@ -3181,43 +3173,11 @@ gustav: [warmly] Revisa primero los jaques y las salidas del rey.
 [gustav-k55e955ee]
 gustav: [warmly] Mira qué seguirá defendido tras tu jugada.
 
-[gustav-k81a8e2cb]
-zeigt: Ahora tu rival puede capturar: #.
-gustav: [warmly] Ahora tu rival puede capturar:
-
-[gustav-k14a68c0e]
-zeigt: Ahora amenaza jaque: #.
-gustav: [warmly] Ahora amenaza jaque:
-
-[gustav-k446d824b]
-zeigt: Ahora amenaza mate: #.
-gustav: [warmly] Ahora amenaza mate:
-
-[gustav-k08070330]
-zeigt: Tu rival responde con fuerza: #.
-gustav: [warmly] Tu rival responde fuerte:
-
-[gustav-kdcdd0ccd]
-zeigt: Ya no está defendido: #.
-gustav: [warmly] Ya no está defendido:
-
-[gustav-kfbdad975]
-zeigt: Puedes recuperar: #.
-gustav: [warmly] Puedes recapturar:
-
-[gustav-ke416d2c7]
-zeigt: Así atacas: #.
-gustav: [warmly] Con eso atacas:
-
 [gustav-k21fc38fd]
 gustav: [warmly] Así tu rey está más seguro.
 
 [gustav-k2d7bd3ba]
 gustav: [warmly] Así entra en juego una nueva pieza.
-
-[gustav-k6cceb1b5]
-zeigt: Así controlas una casilla importante del centro: #.
-gustav: [warmly] Con eso controlas una casilla central importante:
 
 [gustav-k703118bc]
 gustav: [warmly] La dama da jaque.
@@ -3258,20 +3218,64 @@ gustav: [warmly] Sus propias piezas estorban al rey y las demás casillas están
 [gustav-k346b5ee1]
 gustav: [warmly] Todas las casillas a las que podría huir el rey están atacadas.
 
-[gustav-k32ab995d]
-zeigt: Fuerte: #.
-gustav: [warmly] Fuerte:
+[gustav-k1811b402]
+zeigt: Aquí crujieron las vigas: #.
+gustav: [warmly] Aquí crujieron las vigas.
+
+[gustav-kc278ca8b]
+zeigt: Esa sonó un poquito desafinada: #.
+gustav: [warmly] Esa sonó un poquito desafinada.
+
+[gustav-k0a52455f]
+zeigt: El mate te llamaba, pero jugaste esto: #.
+gustav: [warmly] El mate te llamaba, pero jugaste esto.
+
+[gustav-k72054554]
+zeigt: Oh, esa todavía resuena de maravilla: #.
+gustav: [warmly] Oh, esa todavía resuena de maravilla.
+
+[gustav-k9da7ff1c]
+zeigt: Ahora tu rival puede golpear aquí: #.
+gustav: [warmly] Ahora tu rival puede golpear aquí.
+
+[gustav-kc2b1f4e9]
+zeigt: Ahora tu rival puede darte jaque: #.
+gustav: [warmly] Ahora tu rival puede darte jaque.
+
+[gustav-kf94f8a02]
+zeigt: Ahora tu rival puede darte mate: #.
+gustav: [warmly] Ahora tu rival puede darte mate.
+
+[gustav-k6146bf0f]
+zeigt: Tu rival tiene una respuesta fuerte: #.
+gustav: [warmly] Tu rival tiene una respuesta fuerte.
+
+[gustav-k12d7abbe]
+zeigt: Esta pieza se ha quedado sin defensa: #.
+gustav: [warmly] Esta pieza se ha quedado sin defensa.
+
+[gustav-k48c060d7]
+zeigt: Después puedes recapturar: #.
+gustav: [warmly] Después puedes recapturar.
+
+[gustav-kb1c48174]
+zeigt: Así atacas varias piezas a la vez: #.
+gustav: [warmly] Así atacas varias piezas a la vez.
+
+[gustav-k96845867]
+zeigt: Así dominas una casilla importante del centro: #.
+gustav: [warmly] Así dominas una casilla importante del centro.
+
+[gustav-k40b197cd]
+zeigt: Así se resuelve: #.
+gustav: [warmly] Así se resuelve.
+
+[gustav-ke8058621]
+zeigt: El libro de aperturas propone aquí otra jugada: #.
+gustav: [warmly] El libro de aperturas propone aquí otra jugada.
 
 [gustav-kf722258b]
 gustav: [warmly] Así castigas el error de tu rival.
-
-[gustav-k1810eca5]
-zeigt: Mejor era: #.
-gustav: [warmly] Mejor era:
-
-[gustav-k2096bd50]
-zeigt: La solución: #.
-gustav: [warmly] La solución:
 
 [gustav-k37e541a9]
 zeigt: König
@@ -3628,10 +3632,6 @@ gustav: [warmly] Tu posición es ahora claramente peor.
 zeigt: Aquí abandonas la línea principal #.
 gustav: [warmly] Aquí dejas la línea principal.
 
-[gustav-k3e50393f]
-zeigt: La teoría juega aquí: #.
-gustav: [warmly] La teoría juega aquí:
-
 [gustav-ka15beee5]
 gustav: [warmly] Aprende la continuación en tu repertorio o en el catálogo.
 
@@ -3689,14 +3689,6 @@ erna: [warmly] Aquí la partida se aparta de la línea de apertura.
 zeigt: Había una línea mejor en la jugada #.
 erna: [warmly] Aquí había una continuación más fuerte.
 
-[erna-k6b0de75f]
-zeigt: Tu error: #.
-erna: [warmly] Tu error:
-
-[erna-k561df0f1]
-zeigt: Impreciso: #.
-erna: [warmly] Impreciso fue:
-
 [erna-ke4387ef1]
 zeigt: En la partida se jugó otra cosa: #.
 erna: [warmly] En la partida se jugó otra cosa.
@@ -3710,43 +3702,11 @@ erna: [warmly] Revisa primero los jaques y las salidas del rey.
 [erna-k85cb2480]
 erna: [warmly] Mira qué seguirá defendido tras tu jugada.
 
-[erna-k513efca5]
-zeigt: Ahora tu rival puede capturar: #.
-erna: [warmly] Ahora tu rival puede capturar:
-
-[erna-k042324e0]
-zeigt: Ahora amenaza jaque: #.
-erna: [warmly] Ahora amenaza jaque:
-
-[erna-k48df2e8d]
-zeigt: Ahora amenaza mate: #.
-erna: [warmly] Ahora amenaza mate:
-
-[erna-k76eea222]
-zeigt: Tu rival responde con fuerza: #.
-erna: [warmly] Tu rival responde fuerte:
-
-[erna-k5bd4e31f]
-zeigt: Ya no está defendido: #.
-erna: [warmly] Ya no está defendido:
-
-[erna-kbe5dbd6b]
-zeigt: Puedes recuperar: #.
-erna: [warmly] Puedes recapturar:
-
-[erna-k081b821d]
-zeigt: Así atacas: #.
-erna: [warmly] Con eso atacas:
-
 [erna-k62b25b43]
 erna: [warmly] Así tu rey está más seguro.
 
 [erna-kfa4f5e44]
 erna: [warmly] Así entra en juego una nueva pieza.
-
-[erna-ke852fc7f]
-zeigt: Así controlas una casilla importante del centro: #.
-erna: [warmly] Con eso controlas una casilla central importante:
 
 [erna-ke1f80c3e]
 erna: [warmly] La dama da jaque.
@@ -3787,20 +3747,64 @@ erna: [warmly] Sus propias piezas estorban al rey y las demás casillas están a
 [erna-k45e83653]
 erna: [warmly] Todas las casillas a las que podría huir el rey están atacadas.
 
-[erna-k9bc1d86f]
-zeigt: Fuerte: #.
-erna: [warmly] Fuerte:
+[erna-kbc19e654]
+zeigt: Ahí te has equivocado, cariño: #.
+erna: [warmly] Ahí te has equivocado, cariño.
+
+[erna-k1549fd16]
+zeigt: Esa se fue solo un poquito, cariño: #.
+erna: [warmly] Esa se fue solo un poquito, cariño.
+
+[erna-k01ef4f1a]
+zeigt: Ay, cariño, había un mate y pasaste de largo: #.
+erna: [warmly] Ay, cariño, había un mate y pasaste de largo.
+
+[erna-kb9708d88]
+zeigt: Muy bien, cariño, esa fue buenísima: #.
+erna: [warmly] Muy bien, cariño, esa fue buenísima.
+
+[erna-k21417a9e]
+zeigt: Ahora tu rival puede golpear aquí: #.
+erna: [warmly] Ahora tu rival puede golpear aquí.
+
+[erna-kf03578cb]
+zeigt: Ahora tu rival puede darte jaque: #.
+erna: [warmly] Ahora tu rival puede darte jaque.
+
+[erna-k16d65f34]
+zeigt: Ahora tu rival puede darte mate: #.
+erna: [warmly] Ahora tu rival puede darte mate.
+
+[erna-k4ea8f3d9]
+zeigt: Tu rival tiene una respuesta fuerte: #.
+erna: [warmly] Tu rival tiene una respuesta fuerte.
+
+[erna-kf11744ec]
+zeigt: Esta pieza se ha quedado sin defensa: #.
+erna: [warmly] Esta pieza se ha quedado sin defensa.
+
+[erna-k23fa3ce1]
+zeigt: Después puedes recapturar: #.
+erna: [warmly] Después puedes recapturar.
+
+[erna-kcecb1b32]
+zeigt: Así atacas varias piezas a la vez: #.
+erna: [warmly] Así atacas varias piezas a la vez.
+
+[erna-k4ed520d5]
+zeigt: Así dominas una casilla importante del centro: #.
+erna: [warmly] Así dominas una casilla importante del centro.
+
+[erna-k0e71feff]
+zeigt: Así se resuelve: #.
+erna: [warmly] Así se resuelve.
+
+[erna-k65a0dd53]
+zeigt: El libro de aperturas propone aquí otra jugada: #.
+erna: [warmly] El libro de aperturas propone aquí otra jugada.
 
 [erna-k666cb1a1]
 erna: [warmly] Así castigas el error de tu rival.
-
-[erna-ke829e37b]
-zeigt: Mejor era: #.
-erna: [warmly] Mejor era:
-
-[erna-k738bb1d2]
-zeigt: La solución: #.
-erna: [warmly] La solución:
 
 [erna-k9e182447]
 zeigt: König
@@ -4157,10 +4161,6 @@ erna: [warmly] Tu posición es ahora claramente peor.
 zeigt: Aquí abandonas la línea principal #.
 erna: [warmly] Aquí dejas la línea principal.
 
-[erna-kbcbcf379]
-zeigt: La teoría juega aquí: #.
-erna: [warmly] La teoría juega aquí:
-
 [erna-k4b5a12ab]
 erna: [warmly] Aprende la continuación en tu repertorio o en el catálogo.
 
@@ -4218,14 +4218,6 @@ theo: [calmly] Aquí la partida se aparta de la línea de apertura.
 zeigt: Había una línea mejor en la jugada #.
 theo: [calmly] Aquí había una continuación más fuerte.
 
-[theo-k6cccc2bd]
-zeigt: Tu error: #.
-theo: [calmly] Tu error:
-
-[theo-kcd9758f3]
-zeigt: Impreciso: #.
-theo: [calmly] Impreciso fue:
-
 [theo-kb4f1bcff]
 zeigt: En la partida se jugó otra cosa: #.
 theo: [calmly] En la partida se jugó otra cosa.
@@ -4239,43 +4231,11 @@ theo: [calmly] Revisa primero los jaques y las salidas del rey.
 [theo-k55e7d0e6]
 theo: [calmly] Mira qué seguirá defendido tras tu jugada.
 
-[theo-k27b01b13]
-zeigt: Ahora tu rival puede capturar: #.
-theo: [calmly] Ahora tu rival puede capturar:
-
-[theo-k2b775f96]
-zeigt: Ahora amenaza jaque: #.
-theo: [calmly] Ahora amenaza jaque:
-
-[theo-k92ab72c3]
-zeigt: Ahora amenaza mate: #.
-theo: [calmly] Ahora amenaza mate:
-
-[theo-k835c64d8]
-zeigt: Tu rival responde con fuerza: #.
-theo: [calmly] Tu rival responde fuerte:
-
-[theo-kc4c00795]
-zeigt: Ya no está defendido: #.
-theo: [calmly] Ya no está defendido:
-
-[theo-k28dae8cd]
-zeigt: Puedes recuperar: #.
-theo: [calmly] Puedes recapturar:
-
-[theo-k0f6a081f]
-zeigt: Así atacas: #.
-theo: [calmly] Con eso atacas:
-
 [theo-ke640a9e5]
 theo: [calmly] Así tu rey está más seguro.
 
 [theo-kf11fa9f2]
 theo: [calmly] Así entra en juego una nueva pieza.
-
-[theo-kf7609eed]
-zeigt: Así controlas una casilla importante del centro: #.
-theo: [calmly] Con eso controlas una casilla central importante:
 
 [theo-k477fe044]
 theo: [calmly] La dama da jaque.
@@ -4316,20 +4276,64 @@ theo: [calmly] Sus propias piezas estorban al rey y las demás casillas están a
 [theo-k9b22e8e9]
 theo: [calmly] Todas las casillas a las que podría huir el rey están atacadas.
 
-[theo-k0f937ab5]
-zeigt: Fuerte: #.
-theo: [calmly] Fuerte:
+[theo-ke57590ed]
+zeigt: Con esta jugada se te escapó algo: #.
+theo: [calmly] Con esta jugada se te escapó algo.
+
+[theo-kb0a5054e]
+zeigt: Esta jugada era casi correcta: #.
+theo: [calmly] Esta jugada era casi correcta.
+
+[theo-k2898da7c]
+zeigt: Con esta jugada se te escapó un mate: #.
+theo: [calmly] Con esta jugada se te escapó un mate.
+
+[theo-k1cb3cff3]
+zeigt: Lo viste muy bien: #.
+theo: [calmly] Lo viste muy bien.
+
+[theo-k9f04a5a4]
+zeigt: Ahora tu rival puede golpear aquí: #.
+theo: [calmly] Ahora tu rival puede golpear aquí.
+
+[theo-kda3c7431]
+zeigt: Ahora tu rival puede darte jaque: #.
+theo: [calmly] Ahora tu rival puede darte jaque.
+
+[theo-k2d2fa67a]
+zeigt: Ahora tu rival puede darte mate: #.
+theo: [calmly] Ahora tu rival puede darte mate.
+
+[theo-k007cd047]
+zeigt: Tu rival tiene una respuesta fuerte: #.
+theo: [calmly] Tu rival tiene una respuesta fuerte.
+
+[theo-k073d5426]
+zeigt: Esta pieza se ha quedado sin defensa: #.
+theo: [calmly] Esta pieza se ha quedado sin defensa.
+
+[theo-k5b2dc6bf]
+zeigt: Después puedes recapturar: #.
+theo: [calmly] Después puedes recapturar.
+
+[theo-kcd68d08c]
+zeigt: Así atacas varias piezas a la vez: #.
+theo: [calmly] Así atacas varias piezas a la vez.
+
+[theo-k2c55e99f]
+zeigt: Así dominas una casilla importante del centro: #.
+theo: [calmly] Así dominas una casilla importante del centro.
+
+[theo-k7b092f05]
+zeigt: Así se resuelve: #.
+theo: [calmly] Así se resuelve.
+
+[theo-k27f99129]
+zeigt: El libro de aperturas propone aquí otra jugada: #.
+theo: [calmly] El libro de aperturas propone aquí otra jugada.
 
 [theo-k92db3803]
 theo: [calmly] Así castigas el error de tu rival.
-
-[theo-kaeb06dfd]
-zeigt: Mejor era: #.
-theo: [calmly] Mejor era:
-
-[theo-kdb5b24b8]
-zeigt: La solución: #.
-theo: [calmly] La solución:
 
 [theo-ke229dd91]
 zeigt: König
@@ -4686,10 +4690,6 @@ theo: [calmly] Tu posición es ahora claramente peor.
 zeigt: Aquí abandonas la línea principal #.
 theo: [calmly] Aquí dejas la línea principal.
 
-[theo-kd8fea547]
-zeigt: La teoría juega aquí: #.
-theo: [calmly] La teoría juega aquí:
-
 [theo-k01582c0d]
 theo: [calmly] Aprende la continuación en tu repertorio o en el catálogo.
 
@@ -4747,21 +4747,9 @@ fridolin: [dryly] Aquí la partida se aparta de la línea de apertura.
 zeigt: Había una línea mejor en la jugada #.
 fridolin: [dryly] Aquí había una continuación más fuerte.
 
-[fridolin-k36799e96]
-zeigt: Tu error: #.
-fridolin: [dryly] Tu error:
-
-[fridolin-k14762bfe]
-zeigt: Impreciso: #.
-fridolin: [dryly] Impreciso fue:
-
 [fridolin-kdf1eef78]
 zeigt: En la partida se jugó otra cosa: #.
 fridolin: [dryly] En la partida se jugó otra cosa.
-
-[fridolin-k95310f9e]
-zeigt: Con esta jugada omitiste el mate: #.
-fridolin: [dryly] Así se te escapó el mate.
 
 [fridolin-k6913c757]
 fridolin: [dryly] Compara las casillas que controla cada jugada.
@@ -4772,43 +4760,11 @@ fridolin: [dryly] Revisa primero los jaques y las salidas del rey.
 [fridolin-k202e6ad3]
 fridolin: [dryly] Mira qué seguirá defendido tras tu jugada.
 
-[fridolin-k9013f332]
-zeigt: Ahora tu rival puede capturar: #.
-fridolin: [dryly] Ahora tu rival puede capturar:
-
-[fridolin-k7e297943]
-zeigt: Ahora amenaza jaque: #.
-fridolin: [dryly] Ahora amenaza jaque:
-
-[fridolin-kcbc260bc]
-zeigt: Ahora amenaza mate: #.
-fridolin: [dryly] Ahora amenaza mate:
-
-[fridolin-k30067d4f]
-zeigt: Tu rival responde con fuerza: #.
-fridolin: [dryly] Tu rival responde fuerte:
-
-[fridolin-k1186f424]
-zeigt: Ya no está defendido: #.
-fridolin: [dryly] Ya no está defendido:
-
-[fridolin-k414aa07a]
-zeigt: Puedes recuperar: #.
-fridolin: [dryly] Puedes recapturar:
-
-[fridolin-k94db21ea]
-zeigt: Así atacas: #.
-fridolin: [dryly] Con eso atacas:
-
 [fridolin-k89aa54a6]
 fridolin: [dryly] Así tu rey está más seguro.
 
 [fridolin-k8f195125]
 fridolin: [dryly] Así entra en juego una nueva pieza.
-
-[fridolin-k0a06af02]
-zeigt: Así controlas una casilla importante del centro: #.
-fridolin: [dryly] Con eso controlas una casilla central importante:
 
 [fridolin-k5c76e5f5]
 fridolin: [dryly] La dama da jaque.
@@ -4849,20 +4805,64 @@ fridolin: [dryly] Sus propias piezas estorban al rey y las demás casillas está
 [fridolin-k99524468]
 fridolin: [dryly] Todas las casillas a las que podría huir el rey están atacadas.
 
-[fridolin-k0a9fba82]
-zeigt: Fuerte: #.
-fridolin: [dryly] Fuerte:
+[fridolin-kf37e1255]
+zeigt: Con esta jugada no estuve de acuerdo: #.
+fridolin: [dryly] Con esta jugada no estuve de acuerdo.
+
+[fridolin-k43b8a05f]
+zeigt: Esta jugada no me pareció lo bastante precisa: #.
+fridolin: [dryly] Esta jugada no me pareció lo bastante precisa.
+
+[fridolin-k98fa0035]
+zeigt: Había mate, pero usted jugó así: #.
+fridolin: [dryly] Había mate, pero usted jugó así.
+
+[fridolin-k995d3e0c]
+zeigt: Aquí debo elogiar, y lo hago pocas veces: #.
+fridolin: [dryly] Aquí debo elogiar, y lo hago pocas veces.
+
+[fridolin-k81fc8408]
+zeigt: Ahora su rival puede golpear aquí: #.
+fridolin: [dryly] Ahora su rival puede golpear aquí.
+
+[fridolin-k9f0a1a45]
+zeigt: Ahora su rival puede darle jaque: #.
+fridolin: [dryly] Ahora su rival puede darle jaque.
+
+[fridolin-k6f7eefee]
+zeigt: Ahora su rival puede darle mate: #.
+fridolin: [dryly] Ahora su rival puede darle mate.
+
+[fridolin-k7f961eef]
+zeigt: Su rival tiene una respuesta fuerte: #.
+fridolin: [dryly] Su rival tiene una respuesta fuerte.
+
+[fridolin-kf607b509]
+zeigt: Esta pieza se ha quedado sin defensa: #.
+fridolin: [dryly] Esta pieza se ha quedado sin defensa.
+
+[fridolin-k9da30236]
+zeigt: Después usted puede recapturar: #.
+fridolin: [dryly] Después usted puede recapturar.
+
+[fridolin-k2d954caf]
+zeigt: Así ataca usted varias piezas a la vez: #.
+fridolin: [dryly] Así ataca usted varias piezas a la vez.
+
+[fridolin-k2c52261c]
+zeigt: Así domina usted una casilla importante del centro: #.
+fridolin: [dryly] Así domina usted una casilla importante del centro.
+
+[fridolin-k6139b106]
+zeigt: Así se resuelve: #.
+fridolin: [dryly] Así se resuelve.
+
+[fridolin-kef391264]
+zeigt: El libro de aperturas propone aquí otra jugada: #.
+fridolin: [dryly] El libro de aperturas propone aquí otra jugada.
 
 [fridolin-kff129746]
 fridolin: [dryly] Así castigas el error de tu rival.
-
-[fridolin-k0131f3b0]
-zeigt: Mejor era: #.
-fridolin: [dryly] Mejor era:
-
-[fridolin-kc90d788b]
-zeigt: La solución: #.
-fridolin: [dryly] La solución:
 
 [fridolin-k626f9cb4]
 zeigt: König
@@ -5219,10 +5219,6 @@ fridolin: [dryly] Tu posición es ahora claramente peor.
 zeigt: Aquí abandonas la línea principal #.
 fridolin: [dryly] Aquí dejas la línea principal.
 
-[fridolin-k1bf7be18]
-zeigt: La teoría juega aquí: #.
-fridolin: [dryly] La teoría juega aquí:
-
 [fridolin-kfaf7d902]
 fridolin: [dryly] Aprende la continuación en tu repertorio o en el catálogo.
 
@@ -5280,14 +5276,6 @@ irina: [coolly] Aquí la partida se aparta de la línea de apertura.
 zeigt: Había una línea mejor en la jugada #.
 irina: [coolly] Aquí había una continuación más fuerte.
 
-[irina-kda630cfe]
-zeigt: Tu error: #.
-irina: [coolly] Tu error:
-
-[irina-ke3c5bc46]
-zeigt: Impreciso: #.
-irina: [coolly] Impreciso fue:
-
 [irina-kb08d9450]
 zeigt: En la partida se jugó otra cosa: #.
 irina: [coolly] En la partida se jugó otra cosa.
@@ -5301,43 +5289,11 @@ irina: [coolly] Revisa primero los jaques y las salidas del rey.
 [irina-k55c0f5ab]
 irina: [coolly] Mira qué seguirá defendido tras tu jugada.
 
-[irina-k1f9aae1a]
-zeigt: Ahora tu rival puede capturar: #.
-irina: [coolly] Ahora tu rival puede capturar:
-
-[irina-k487801ab]
-zeigt: Ahora amenaza jaque: #.
-irina: [coolly] Ahora amenaza jaque:
-
-[irina-ka3428214]
-zeigt: Ahora amenaza mate: #.
-irina: [coolly] Ahora amenaza mate:
-
-[irina-ka7eddb37]
-zeigt: Tu rival responde con fuerza: #.
-irina: [coolly] Tu rival responde fuerte:
-
-[irina-k7f37ee2c]
-zeigt: Ya no está defendido: #.
-irina: [coolly] Ya no está defendido:
-
-[irina-k530b35f2]
-zeigt: Puedes recuperar: #.
-irina: [coolly] Puedes recapturar:
-
-[irina-k6156d3c2]
-zeigt: Así atacas: #.
-irina: [coolly] Con eso atacas:
-
 [irina-k400e20ee]
 irina: [coolly] Así tu rey está más seguro.
 
 [irina-k36318a3d]
 irina: [coolly] Así entra en juego una nueva pieza.
-
-[irina-ka01b3b3a]
-zeigt: Así controlas una casilla importante del centro: #.
-irina: [coolly] Con eso controlas una casilla central importante:
 
 [irina-k2e69563d]
 irina: [coolly] La dama da jaque.
@@ -5378,20 +5334,64 @@ irina: [coolly] Sus propias piezas estorban al rey y las demás casillas están 
 [irina-k9e8966d0]
 irina: [coolly] Todas las casillas a las que podría huir el rey están atacadas.
 
-[irina-k0975379a]
-zeigt: Fuerte: #.
-irina: [coolly] Fuerte:
+[irina-k99825db3]
+zeigt: Esta jugada fue un error: #.
+irina: [coolly] Esta jugada fue un error.
+
+[irina-k3d0f0b87]
+zeigt: Esta jugada fue imprecisa: #.
+irina: [coolly] Esta jugada fue imprecisa.
+
+[irina-kd45e39b0]
+zeigt: El mate estaba ahí y no lo jugaste: #.
+irina: [coolly] El mate estaba ahí y no lo jugaste.
+
+[irina-k0789fb13]
+zeigt: Esta jugada fue fuerte: #.
+irina: [coolly] Esta jugada fue fuerte.
+
+[irina-kcb7a675b]
+zeigt: Ahora tu rival puede golpear aquí: #.
+irina: [coolly] Ahora tu rival puede golpear aquí.
+
+[irina-kc9dc85b6]
+zeigt: Ahora tu rival puede darte jaque: #.
+irina: [coolly] Ahora tu rival puede darte jaque.
+
+[irina-k8b051063]
+zeigt: Ahora tu rival puede darte mate: #.
+irina: [coolly] Ahora tu rival puede darte mate.
+
+[irina-k10763886]
+zeigt: Tu rival tiene una respuesta fuerte: #.
+irina: [coolly] Tu rival tiene una respuesta fuerte.
+
+[irina-k5220a051]
+zeigt: Esta pieza se ha quedado sin defensa: #.
+irina: [coolly] Esta pieza se ha quedado sin defensa.
+
+[irina-kc674b41c]
+zeigt: Después puedes recapturar: #.
+irina: [coolly] Después puedes recapturar.
+
+[irina-kad2d1fff]
+zeigt: Así atacas varias piezas a la vez: #.
+irina: [coolly] Así atacas varias piezas a la vez.
+
+[irina-ke1ef9cb8]
+zeigt: Así dominas una casilla importante del centro: #.
+irina: [coolly] Así dominas una casilla importante del centro.
+
+[irina-k5e12d13e]
+zeigt: Así se resuelve: #.
+irina: [coolly] Así se resuelve.
+
+[irina-ke289c78c]
+zeigt: El libro de aperturas propone aquí otra jugada: #.
+irina: [coolly] El libro de aperturas propone aquí otra jugada.
 
 [irina-k4330fe5e]
 irina: [coolly] Así castigas el error de tu rival.
-
-[irina-k239b1628]
-zeigt: Mejor era: #.
-irina: [coolly] Mejor era:
-
-[irina-k34904833]
-zeigt: La solución: #.
-irina: [coolly] La solución:
 
 [irina-k7d03effc]
 zeigt: König
@@ -5747,10 +5747,6 @@ irina: [coolly] Tu posición es ahora claramente peor.
 [irina-k1e7ee4dc]
 zeigt: Aquí abandonas la línea principal #.
 irina: [coolly] Aquí dejas la línea principal.
-
-[irina-k9c9227e0]
-zeigt: La teoría juega aquí: #.
-irina: [coolly] La teoría juega aquí:
 
 [irina-k1c3439ea]
 irina: [coolly] Aprende la continuación en tu repertorio o en el catálogo.

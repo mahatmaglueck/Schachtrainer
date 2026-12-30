@@ -20,7 +20,7 @@ module.exports=async function sprachen(browser){
   const neu=L.filter(x=>B.spricht(x[1],x[2])&&!liste[x[0]]).length
   if(neu)console.log((process.env.GITHUB_ACTIONS?'::warning title=Stimmen::':'WARNUNG ')+l+': '+neu+' Sätze sind neu und noch stumm. node tests/sprachliste.cjs '+l)
   // Züge setzt die App aus Teilen zusammen, mit den Figurenbuchstaben dieser Sprache
-  const zug=await p.evaluate(()=>[T('audit.played',{move:'23. '+PL.N+'xg7+'}),T('vl.besser',{m:'5… '+PL.Q+'d8#'}),T('audit.lost',{p:T('at.r',{s:'e8'})+', '+T('at.k',{s:'g8'})}),T('own.now',{m:'O-O-O'}),T('audit.reply',{move:'e8='+PL.Q})].map(t=>vlFind('erna',t)))
+  const zug=await p.evaluate(()=>[T('ana.played.erna',{move:'23. '+PL.N+'xg7+'}),T('pa.besser.erna',{m:'5… '+PL.Q+'d8#'}),T('ana.lost',{p:T('at.r',{s:'e8'})+', '+T('at.k',{s:'g8'})}),T('own.now',{m:'O-O-O'}),T('ana.reply',{move:'e8='+PL.Q})].map(t=>vlFind('erna',t)))
   const t=(...x)=>x.map(k=>S.sprecher(l).teil(k)),sagt=zug.map(z=>z.slice(1).map(i=>liste[i]?.sagt.trim()))
   assert.deepEqual(sagt,[t('Springer schlägt','G7','Schach'),t('Dame','D8','Matt'),t('Turm','E8','König','G8'),t('Lange Rochade'),t('Bauer','E8','wird Dame')],l)
   // Auch die Sätze der Partieanalyse sind nie stumm.

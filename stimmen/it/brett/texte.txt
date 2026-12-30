@@ -3160,14 +3160,6 @@ gustav: [warmly] Qui la partita lascia la linea d’apertura.
 zeigt: Alla mossa # esisteva un seguito migliore.
 gustav: [warmly] Qui c’era un seguito più forte.
 
-[gustav-kfeba0e9c]
-zeigt: Il tuo errore: #.
-gustav: [warmly] Il tuo errore:
-
-[gustav-kf962c72b]
-zeigt: Impreciso: #.
-gustav: [warmly] Impreciso era:
-
 [gustav-k2add75b2]
 zeigt: In partita si è giocata un’altra mossa: #.
 gustav: [warmly] In partita si è giocata un’altra mossa.
@@ -3181,43 +3173,11 @@ gustav: [warmly] Controlla prima gli scacchi e le vie di fuga del re.
 [gustav-k47ed25eb]
 gustav: [warmly] Controlla cosa resterà difeso dopo la mossa.
 
-[gustav-k77638c61]
-zeigt: Ora il rivale può catturare: #.
-gustav: [warmly] Ora il tuo avversario può catturare:
-
-[gustav-k9e74d007]
-zeigt: Ora minaccia scacco: #.
-gustav: [warmly] Ora minaccia scacco:
-
-[gustav-k4f8c24b8]
-zeigt: Ora minaccia matto: #.
-gustav: [warmly] Ora minaccia matto:
-
-[gustav-ke4427832]
-zeigt: Il rivale risponde bene: #.
-gustav: [warmly] Il tuo avversario risponde forte:
-
-[gustav-ke2fd4c13]
-zeigt: Non è più difeso: #.
-gustav: [warmly] Non è più protetto:
-
-[gustav-k347c63af]
-zeigt: Puoi ricatturare: #.
-gustav: [warmly] Puoi riprendere:
-
-[gustav-kd2254cd7]
-zeigt: Così attacchi: #.
-gustav: [warmly] Così attacchi:
-
 [gustav-kb7ea158d]
 gustav: [warmly] Così il tuo re è più al sicuro.
 
 [gustav-k7c0e192b]
 gustav: [warmly] Così entra in gioco un nuovo pezzo.
-
-[gustav-k3d519edd]
-zeigt: Così controlli una casa importante al centro: #.
-gustav: [warmly] Così controlli una casa centrale importante:
 
 [gustav-k817dcc6d]
 gustav: [warmly] La donna dà scacco.
@@ -3258,20 +3218,64 @@ gustav: [warmly] I suoi pezzi ostacolano il re e le altre case sono attaccate.
 [gustav-kd0089bbf]
 gustav: [warmly] Ogni casa in cui il re potrebbe fuggire è attaccata.
 
-[gustav-k919447f6]
-zeigt: Forte: #.
-gustav: [warmly] Forte:
+[gustav-k0ebd163b]
+zeigt: Qui hanno scricchiolato le travi: #.
+gustav: [warmly] Qui hanno scricchiolato le travi.
+
+[gustav-k1f6eaa89]
+zeigt: Questa suonava un po’ stonata: #.
+gustav: [warmly] Questa suonava un po’ stonata.
+
+[gustav-kfbc12e11]
+zeigt: Il matto ti chiamava, ma hai giocato così: #.
+gustav: [warmly] Il matto ti chiamava, ma hai giocato così.
+
+[gustav-kd1ddd837]
+zeigt: Oh, questa risuona ancora a meraviglia: #.
+gustav: [warmly] Oh, questa risuona ancora a meraviglia.
+
+[gustav-kb05727a8]
+zeigt: Ora il tuo avversario può colpire qui: #.
+gustav: [warmly] Ora il tuo avversario può colpire qui.
+
+[gustav-k6effd369]
+zeigt: Ora il tuo avversario può darti scacco: #.
+gustav: [warmly] Ora il tuo avversario può darti scacco.
+
+[gustav-kb317693e]
+zeigt: Ora il tuo avversario può darti matto: #.
+gustav: [warmly] Ora il tuo avversario può darti matto.
+
+[gustav-k9b3f71a3]
+zeigt: Il tuo avversario ha una risposta forte: #.
+gustav: [warmly] Il tuo avversario ha una risposta forte.
+
+[gustav-kfc361dc6]
+zeigt: Questo pezzo è rimasto senza difesa: #.
+gustav: [warmly] Questo pezzo è rimasto senza difesa.
+
+[gustav-k19f003e1]
+zeigt: Dopo puoi ricatturare: #.
+gustav: [warmly] Dopo puoi ricatturare.
+
+[gustav-k354b9e76]
+zeigt: Così attacchi più pezzi insieme: #.
+gustav: [warmly] Così attacchi più pezzi insieme.
+
+[gustav-k5cc8f956]
+zeigt: Così tieni in pugno una casa importante del centro: #.
+gustav: [warmly] Così tieni in pugno una casa importante del centro.
+
+[gustav-kc037ab62]
+zeigt: Ecco come si risolve: #.
+gustav: [warmly] Ecco come si risolve.
+
+[gustav-kfa103ddb]
+zeigt: Il libro d’aperture qui dà un’altra mossa: #.
+gustav: [warmly] Il libro d’aperture qui dà un’altra mossa.
 
 [gustav-k977270bb]
 gustav: [warmly] Così punisci l’errore del tuo avversario.
-
-[gustav-kc1c5e2cf]
-zeigt: Meglio era: #.
-gustav: [warmly] Meglio era:
-
-[gustav-k218c6257]
-zeigt: La soluzione: #.
-gustav: [warmly] La soluzione:
 
 [gustav-k37e541a9]
 zeigt: König
@@ -3628,10 +3632,6 @@ gustav: [warmly] La tua posizione ora è nettamente peggiore.
 zeigt: Qui lasci la linea principale #.
 gustav: [warmly] Qui lasci la linea principale.
 
-[gustav-k1701c26b]
-zeigt: La teoria gioca qui: #.
-gustav: [warmly] La teoria gioca qui:
-
 [gustav-k5a88865a]
 gustav: [warmly] Impara il seguito nel tuo repertorio o nel catalogo.
 
@@ -3689,14 +3689,6 @@ erna: [warmly] Qui la partita lascia la linea d’apertura.
 zeigt: Alla mossa # esisteva un seguito migliore.
 erna: [warmly] Qui c’era un seguito più forte.
 
-[erna-k25b9167e]
-zeigt: Il tuo errore: #.
-erna: [warmly] Il tuo errore:
-
-[erna-k561df0f1]
-zeigt: Impreciso: #.
-erna: [warmly] Impreciso era:
-
 [erna-k27197984]
 zeigt: In partita si è giocata un’altra mossa: #.
 erna: [warmly] In partita si è giocata un’altra mossa.
@@ -3710,43 +3702,11 @@ erna: [warmly] Controlla prima gli scacchi e le vie di fuga del re.
 [erna-kec778f59]
 erna: [warmly] Controlla cosa resterà difeso dopo la mossa.
 
-[erna-k482f0dcf]
-zeigt: Ora il rivale può catturare: #.
-erna: [warmly] Ora il tuo avversario può catturare:
-
-[erna-k0668167d]
-zeigt: Ora minaccia scacco: #.
-erna: [warmly] Ora minaccia scacco:
-
-[erna-k51b05312]
-zeigt: Ora minaccia matto: #.
-erna: [warmly] Ora minaccia matto:
-
-[erna-kfd1ea5b0]
-zeigt: Il rivale risponde bene: #.
-erna: [warmly] Il tuo avversario risponde forte:
-
-[erna-kb58b17a5]
-zeigt: Non è più difeso: #.
-erna: [warmly] Non è più protetto:
-
-[erna-k258a370d]
-zeigt: Puoi ricatturare: #.
-erna: [warmly] Puoi riprendere:
-
-[erna-kb84b2d61]
-zeigt: Così attacchi: #.
-erna: [warmly] Così attacchi:
-
 [erna-k68c39b17]
 erna: [warmly] Così il tuo re è più al sicuro.
 
 [erna-kd87a1839]
 erna: [warmly] Così entra in gioco un nuovo pezzo.
-
-[erna-kbbbea897]
-zeigt: Così controlli una casa importante al centro: #.
-erna: [warmly] Così controlli una casa centrale importante:
 
 [erna-kee9dff1b]
 erna: [warmly] La donna dà scacco.
@@ -3787,20 +3747,64 @@ erna: [warmly] I suoi pezzi ostacolano il re e le altre case sono attaccate.
 [erna-k5bbe4cd1]
 erna: [warmly] Ogni casa in cui il re potrebbe fuggire è attaccata.
 
-[erna-k7663d430]
-zeigt: Forte: #.
-erna: [warmly] Forte:
+[erna-kdd63eb09]
+zeigt: Qui hai fatto un pasticcio, tesoro: #.
+erna: [warmly] Qui hai fatto un pasticcio, tesoro.
+
+[erna-k33edd8dd]
+zeigt: Questa era fuori solo di un pochino, tesoro: #.
+erna: [warmly] Questa era fuori solo di un pochino, tesoro.
+
+[erna-k40ef29b8]
+zeigt: Oh, tesoro, c’era un matto e l’hai lasciato lì: #.
+erna: [warmly] Oh, tesoro, c’era un matto e l’hai lasciato lì.
+
+[erna-k891d896b]
+zeigt: Brava mossa, tesoro, davvero buona: #.
+erna: [warmly] Brava mossa, tesoro, davvero buona.
+
+[erna-kd8888ad2]
+zeigt: Ora il tuo avversario può colpire qui: #.
+erna: [warmly] Ora il tuo avversario può colpire qui.
+
+[erna-kd0c533d3]
+zeigt: Ora il tuo avversario può darti scacco: #.
+erna: [warmly] Ora il tuo avversario può darti scacco.
+
+[erna-kc39f57b4]
+zeigt: Ora il tuo avversario può darti matto: #.
+erna: [warmly] Ora il tuo avversario può darti matto.
+
+[erna-k942906bd]
+zeigt: Il tuo avversario ha una risposta forte: #.
+erna: [warmly] Il tuo avversario ha una risposta forte.
+
+[erna-k8e577028]
+zeigt: Questo pezzo è rimasto senza difesa: #.
+erna: [warmly] Questo pezzo è rimasto senza difesa.
+
+[erna-k549c567b]
+zeigt: Dopo puoi ricatturare: #.
+erna: [warmly] Dopo puoi ricatturare.
+
+[erna-k6f085198]
+zeigt: Così attacchi più pezzi insieme: #.
+erna: [warmly] Così attacchi più pezzi insieme.
+
+[erna-k3daab350]
+zeigt: Così tieni in pugno una casa importante del centro: #.
+erna: [warmly] Così tieni in pugno una casa importante del centro.
+
+[erna-k52925bd4]
+zeigt: Ecco come si risolve: #.
+erna: [warmly] Ecco come si risolve.
+
+[erna-kee43d9b9]
+zeigt: Il libro d’aperture qui dà un’altra mossa: #.
+erna: [warmly] Il libro d’aperture qui dà un’altra mossa.
 
 [erna-k4bddf189]
 erna: [warmly] Così punisci l’errore del tuo avversario.
-
-[erna-kcee22935]
-zeigt: Meglio era: #.
-erna: [warmly] Meglio era:
-
-[erna-k936eab55]
-zeigt: La soluzione: #.
-erna: [warmly] La soluzione:
 
 [erna-k9e182447]
 zeigt: König
@@ -4157,10 +4161,6 @@ erna: [warmly] La tua posizione ora è nettamente peggiore.
 zeigt: Qui lasci la linea principale #.
 erna: [warmly] Qui lasci la linea principale.
 
-[erna-k79a5594d]
-zeigt: La teoria gioca qui: #.
-erna: [warmly] La teoria gioca qui:
-
 [erna-k07cd8008]
 erna: [warmly] Impara il seguito nel tuo repertorio o nel catalogo.
 
@@ -4218,14 +4218,6 @@ theo: [calmly] Qui la partita lascia la linea d’apertura.
 zeigt: Alla mossa # esisteva un seguito migliore.
 theo: [calmly] Qui c’era un seguito più forte.
 
-[theo-kc3fedc84]
-zeigt: Il tuo errore: #.
-theo: [calmly] Il tuo errore:
-
-[theo-kcd9758f3]
-zeigt: Impreciso: #.
-theo: [calmly] Impreciso era:
-
 [theo-k42a149ba]
 zeigt: In partita si è giocata un’altra mossa: #.
 theo: [calmly] In partita si è giocata un’altra mossa.
@@ -4239,43 +4231,11 @@ theo: [calmly] Controlla prima gli scacchi e le vie di fuga del re.
 [theo-k2a90c2f3]
 theo: [calmly] Controlla cosa resterà difeso dopo la mossa.
 
-[theo-k02f6e829]
-zeigt: Ora il rivale può catturare: #.
-theo: [calmly] Ora il tuo avversario può catturare:
-
-[theo-k30265e6f]
-zeigt: Ora minaccia scacco: #.
-theo: [calmly] Ora minaccia scacco:
-
-[theo-kae08e640]
-zeigt: Ora minaccia matto: #.
-theo: [calmly] Ora minaccia matto:
-
-[theo-keef24bfa]
-zeigt: Il rivale risponde bene: #.
-theo: [calmly] Il tuo avversario risponde forte:
-
-[theo-k0fe385eb]
-zeigt: Non è più difeso: #.
-theo: [calmly] Non è più protetto:
-
-[theo-ke1fd8fd7]
-zeigt: Puoi ricatturare: #.
-theo: [calmly] Puoi riprendere:
-
-[theo-kba298eaf]
-zeigt: Così attacchi: #.
-theo: [calmly] Così attacchi:
-
 [theo-k502434a5]
 theo: [calmly] Così il tuo re è più al sicuro.
 
 [theo-kfded5d83]
 theo: [calmly] Così entra in gioco un nuovo pezzo.
-
-[theo-k199c95a5]
-zeigt: Così controlli una casa importante al centro: #.
-theo: [calmly] Così controlli una casa centrale importante:
 
 [theo-k9725fe65]
 theo: [calmly] La donna dà scacco.
@@ -4316,20 +4276,64 @@ theo: [calmly] I suoi pezzi ostacolano il re e le altre case sono attaccate.
 [theo-k82d99187]
 theo: [calmly] Ogni casa in cui il re potrebbe fuggire è attaccata.
 
-[theo-k525b87ce]
-zeigt: Forte: #.
-theo: [calmly] Forte:
+[theo-ke9d752bf]
+zeigt: Con questa mossa ti è sfuggito qualcosa: #.
+theo: [calmly] Con questa mossa ti è sfuggito qualcosa.
+
+[theo-k004d3834]
+zeigt: Questa mossa era quasi giusta: #.
+theo: [calmly] Questa mossa era quasi giusta.
+
+[theo-kfc1ccc31]
+zeigt: Con questa mossa ti è scappato un matto: #.
+theo: [calmly] Con questa mossa ti è scappato un matto.
+
+[theo-k25215619]
+zeigt: L’hai visto davvero bene: #.
+theo: [calmly] L’hai visto davvero bene.
+
+[theo-kb90a9820]
+zeigt: Ora il tuo avversario può colpire qui: #.
+theo: [calmly] Ora il tuo avversario può colpire qui.
+
+[theo-k81eb5411]
+zeigt: Ora il tuo avversario può darti scacco: #.
+theo: [calmly] Ora il tuo avversario può darti scacco.
+
+[theo-kf2fbcd46]
+zeigt: Ora il tuo avversario può darti matto: #.
+theo: [calmly] Ora il tuo avversario può darti matto.
+
+[theo-k495f33ab]
+zeigt: Il tuo avversario ha una risposta forte: #.
+theo: [calmly] Il tuo avversario ha una risposta forte.
+
+[theo-kf92f4c0e]
+zeigt: Questo pezzo è rimasto senza difesa: #.
+theo: [calmly] Questo pezzo è rimasto senza difesa.
+
+[theo-kc694ce59]
+zeigt: Dopo puoi ricatturare: #.
+theo: [calmly] Dopo puoi ricatturare.
+
+[theo-k2c7b21ce]
+zeigt: Così attacchi più pezzi insieme: #.
+theo: [calmly] Così attacchi più pezzi insieme.
+
+[theo-kdf21f7ee]
+zeigt: Così tieni in pugno una casa importante del centro: #.
+theo: [calmly] Così tieni in pugno una casa importante del centro.
+
+[theo-k692f7d8a]
+zeigt: Ecco come si risolve: #.
+theo: [calmly] Ecco come si risolve.
+
+[theo-kb38a9973]
+zeigt: Il libro d’aperture qui dà un’altra mossa: #.
+theo: [calmly] Il libro d’aperture qui dà un’altra mossa.
 
 [theo-k94811883]
 theo: [calmly] Così punisci l’errore del tuo avversario.
-
-[theo-k1a13d0e7]
-zeigt: Meglio era: #.
-theo: [calmly] Meglio era:
-
-[theo-k4ea7505f]
-zeigt: La soluzione: #.
-theo: [calmly] La soluzione:
 
 [theo-ke229dd91]
 zeigt: König
@@ -4686,10 +4690,6 @@ theo: [calmly] La tua posizione ora è nettamente peggiore.
 zeigt: Qui lasci la linea principale #.
 theo: [calmly] Qui lasci la linea principale.
 
-[theo-k34b9d5f3]
-zeigt: La teoria gioca qui: #.
-theo: [calmly] La teoria gioca qui:
-
 [theo-ka5ac41a2]
 theo: [calmly] Impara il seguito nel tuo repertorio o nel catalogo.
 
@@ -4747,21 +4747,9 @@ fridolin: [dryly] Qui la partita lascia la linea d’apertura.
 zeigt: Alla mossa # esisteva un seguito migliore.
 fridolin: [dryly] Qui c’era un seguito più forte.
 
-[fridolin-kd30ceffd]
-zeigt: Il tuo errore: #.
-fridolin: [dryly] Il tuo errore:
-
-[fridolin-k14762bfe]
-zeigt: Impreciso: #.
-fridolin: [dryly] Impreciso era:
-
 [fridolin-kff4dffcf]
 zeigt: In partita si è giocata un’altra mossa: #.
 fridolin: [dryly] In partita si è giocata un’altra mossa.
-
-[fridolin-kfa123bc4]
-zeigt: Con questa mossa hai mancato il matto: #.
-fridolin: [dryly] Così hai mancato il matto.
 
 [fridolin-kf87f8e7d]
 fridolin: [dryly] Confronta le case controllate da ogni mossa.
@@ -4772,43 +4760,11 @@ fridolin: [dryly] Controlla prima gli scacchi e le vie di fuga del re.
 [fridolin-kfa731992]
 fridolin: [dryly] Controlla cosa resterà difeso dopo la mossa.
 
-[fridolin-k58c81a1e]
-zeigt: Ora il rivale può catturare: #.
-fridolin: [dryly] Ora il tuo avversario può catturare:
-
-[fridolin-kc4784b3e]
-zeigt: Ora minaccia scacco: #.
-fridolin: [dryly] Ora minaccia scacco:
-
-[fridolin-kde98e107]
-zeigt: Ora minaccia matto: #.
-fridolin: [dryly] Ora minaccia matto:
-
-[fridolin-k2163ed6f]
-zeigt: Il rivale risponde bene: #.
-fridolin: [dryly] Il tuo avversario risponde forte:
-
-[fridolin-k1a6d8d44]
-zeigt: Non è più difeso: #.
-fridolin: [dryly] Non è più protetto:
-
-[fridolin-k0d2b973c]
-zeigt: Puoi ricatturare: #.
-fridolin: [dryly] Puoi riprendere:
-
-[fridolin-k17d99258]
-zeigt: Così attacchi: #.
-fridolin: [dryly] Così attacchi:
-
 [fridolin-kd141d70e]
 fridolin: [dryly] Così il tuo re è più al sicuro.
 
 [fridolin-k1a756558]
 fridolin: [dryly] Così entra in gioco un nuovo pezzo.
-
-[fridolin-kaf43801c]
-zeigt: Così controlli una casa importante al centro: #.
-fridolin: [dryly] Così controlli una casa centrale importante:
 
 [fridolin-k286f4db2]
 fridolin: [dryly] La donna dà scacco.
@@ -4849,20 +4805,64 @@ fridolin: [dryly] I suoi pezzi ostacolano il re e le altre case sono attaccate.
 [fridolin-kc021d8da]
 fridolin: [dryly] Ogni casa in cui il re potrebbe fuggire è attaccata.
 
-[fridolin-k1abdb4b3]
-zeigt: Forte: #.
-fridolin: [dryly] Forte:
+[fridolin-k75b3a51a]
+zeigt: Con questa mossa non ero d’accordo: #.
+fridolin: [dryly] Con questa mossa non ero d’accordo.
+
+[fridolin-k2c56af5f]
+zeigt: Questa mossa non era abbastanza precisa per me: #.
+fridolin: [dryly] Questa mossa non era abbastanza precisa per me.
+
+[fridolin-k16c2bd38]
+zeigt: Il matto era possibile, ma Lei ha giocato così: #.
+fridolin: [dryly] Il matto era possibile, ma Lei ha giocato così.
+
+[fridolin-k0285f5af]
+zeigt: Qui devo lodare, e lo faccio di rado: #.
+fridolin: [dryly] Qui devo lodare, e lo faccio di rado.
+
+[fridolin-k8091536e]
+zeigt: Ora il Suo avversario può colpire qui: #.
+fridolin: [dryly] Ora il Suo avversario può colpire qui.
+
+[fridolin-k5d7ab5cb]
+zeigt: Ora il Suo avversario può darLe scacco: #.
+fridolin: [dryly] Ora il Suo avversario può darLe scacco.
+
+[fridolin-kc1a7b9ac]
+zeigt: Ora il Suo avversario può darLe matto: #.
+fridolin: [dryly] Ora il Suo avversario può darLe matto.
+
+[fridolin-k3034ca6d]
+zeigt: Il Suo avversario ha una risposta forte: #.
+fridolin: [dryly] Il Suo avversario ha una risposta forte.
+
+[fridolin-k7c6c57ad]
+zeigt: Questo pezzo è rimasto senza difesa: #.
+fridolin: [dryly] Questo pezzo è rimasto senza difesa.
+
+[fridolin-kd0506683]
+zeigt: Dopo Lei può ricatturare: #.
+fridolin: [dryly] Dopo Lei può ricatturare.
+
+[fridolin-ka09b9969]
+zeigt: Così Lei attacca più pezzi insieme: #.
+fridolin: [dryly] Così Lei attacca più pezzi insieme.
+
+[fridolin-k727562ed]
+zeigt: Così Lei tiene in pugno una casa importante del centro: #.
+fridolin: [dryly] Così Lei tiene in pugno una casa importante del centro.
+
+[fridolin-k1c8f881d]
+zeigt: Ecco come si risolve: #.
+fridolin: [dryly] Ecco come si risolve.
+
+[fridolin-kc7148558]
+zeigt: Il libro d’aperture qui dà un’altra mossa: #.
+fridolin: [dryly] Il libro d’aperture qui dà un’altra mossa.
 
 [fridolin-k96ed7e5c]
 fridolin: [dryly] Così punisci l’errore del tuo avversario.
-
-[fridolin-k7d476eb0]
-zeigt: Meglio era: #.
-fridolin: [dryly] Meglio era:
-
-[fridolin-k2f64bd68]
-zeigt: La soluzione: #.
-fridolin: [dryly] La soluzione:
 
 [fridolin-k626f9cb4]
 zeigt: König
@@ -5219,10 +5219,6 @@ fridolin: [dryly] La tua posizione ora è nettamente peggiore.
 zeigt: Qui lasci la linea principale #.
 fridolin: [dryly] Qui lasci la linea principale.
 
-[fridolin-k49fe2702]
-zeigt: La teoria gioca qui: #.
-fridolin: [dryly] La teoria gioca qui:
-
 [fridolin-k3b518319]
 fridolin: [dryly] Impara il seguito nel tuo repertorio o nel catalogo.
 
@@ -5280,14 +5276,6 @@ irina: [coolly] Qui la partita lascia la linea d’apertura.
 zeigt: Alla mossa # esisteva un seguito migliore.
 irina: [coolly] Qui c’era un seguito più forte.
 
-[irina-k7804cf65]
-zeigt: Il tuo errore: #.
-irina: [coolly] Il tuo errore:
-
-[irina-ke3c5bc46]
-zeigt: Impreciso: #.
-irina: [coolly] Impreciso era:
-
 [irina-k223de8b7]
 zeigt: In partita si è giocata un’altra mossa: #.
 irina: [coolly] In partita si è giocata un’altra mossa.
@@ -5301,43 +5289,11 @@ irina: [coolly] Controlla prima gli scacchi e le vie di fuga del re.
 [irina-k8b74ddfa]
 irina: [coolly] Controlla cosa resterà difeso dopo la mossa.
 
-[irina-k1800f0e6]
-zeigt: Ora il rivale può catturare: #.
-irina: [coolly] Ora il tuo avversario può catturare:
-
-[irina-kf3b5e786]
-zeigt: Ora minaccia scacco: #.
-irina: [coolly] Ora minaccia scacco:
-
-[irina-k8d2bae2f]
-zeigt: Ora minaccia matto: #.
-irina: [coolly] Ora minaccia matto:
-
-[irina-ka4ad4dd7]
-zeigt: Il rivale risponde bene: #.
-irina: [coolly] Il tuo avversario risponde forte:
-
-[irina-k4197c85c]
-zeigt: Non è più difeso: #.
-irina: [coolly] Non è più protetto:
-
-[irina-k384922a4]
-zeigt: Puoi ricatturare: #.
-irina: [coolly] Puoi riprendere:
-
-[irina-k349ce730]
-zeigt: Così attacchi: #.
-irina: [coolly] Così attacchi:
-
 [irina-k68f152a6]
 irina: [coolly] Così il tuo re è più al sicuro.
 
 [irina-k7fbfbc70]
 irina: [coolly] Così entra in gioco un nuovo pezzo.
-
-[irina-kf56306e4]
-zeigt: Così controlli una casa importante al centro: #.
-irina: [coolly] Così controlli una casa centrale importante:
 
 [irina-k6327cd6a]
 irina: [coolly] La donna dà scacco.
@@ -5378,20 +5334,64 @@ irina: [coolly] I suoi pezzi ostacolano il re e le altre case sono attaccate.
 [irina-kc8e26482]
 irina: [coolly] Ogni casa in cui il re potrebbe fuggire è attaccata.
 
-[irina-kab49324b]
-zeigt: Forte: #.
-irina: [coolly] Forte:
+[irina-k72a4e315]
+zeigt: Questa mossa era un errore: #.
+irina: [coolly] Questa mossa era un errore.
+
+[irina-k5513ef9e]
+zeigt: Questa mossa era imprecisa: #.
+irina: [coolly] Questa mossa era imprecisa.
+
+[irina-k75b7cd1c]
+zeigt: Il matto c’era e non l’hai giocato: #.
+irina: [coolly] Il matto c’era e non l’hai giocato.
+
+[irina-k99197f41]
+zeigt: Questa mossa era forte: #.
+irina: [coolly] Questa mossa era forte.
+
+[irina-k3a52bbdb]
+zeigt: Ora il tuo avversario può colpire qui: #.
+irina: [coolly] Ora il tuo avversario può colpire qui.
+
+[irina-k222a329c]
+zeigt: Ora il tuo avversario può darti scacco: #.
+irina: [coolly] Ora il tuo avversario può darti scacco.
+
+[irina-kb2426691]
+zeigt: Ora il tuo avversario può darti matto: #.
+irina: [coolly] Ora il tuo avversario può darti matto.
+
+[irina-ka1b203e6]
+zeigt: Il tuo avversario ha una risposta forte: #.
+irina: [coolly] Il tuo avversario ha una risposta forte.
+
+[irina-kf95d6ad5]
+zeigt: Questo pezzo è rimasto senza difesa: #.
+irina: [coolly] Questo pezzo è rimasto senza difesa.
+
+[irina-k16bf2760]
+zeigt: Dopo puoi ricatturare: #.
+irina: [coolly] Dopo puoi ricatturare.
+
+[irina-kb5ccfcc7]
+zeigt: Così attacchi più pezzi insieme: #.
+irina: [coolly] Così attacchi più pezzi insieme.
+
+[irina-k09ed6e13]
+zeigt: Così tieni in pugno una casa importante del centro: #.
+irina: [coolly] Così tieni in pugno una casa importante del centro.
+
+[irina-kee8a0f65]
+zeigt: Ecco come si risolve: #.
+irina: [coolly] Ecco come si risolve.
+
+[irina-k3e86c7f0]
+zeigt: Il libro d’aperture qui dà un’altra mossa: #.
+irina: [coolly] Il libro d’aperture qui dà un’altra mossa.
 
 [irina-k3a171704]
 irina: [coolly] Così punisci l’errore del tuo avversario.
-
-[irina-k7e69e568]
-zeigt: Meglio era: #.
-irina: [coolly] Meglio era:
-
-[irina-kd662bcd0]
-zeigt: La soluzione: #.
-irina: [coolly] La soluzione:
 
 [irina-k7d03effc]
 zeigt: König
@@ -5747,10 +5747,6 @@ irina: [coolly] La tua posizione ora è nettamente peggiore.
 [irina-k5389f4bb]
 zeigt: Qui lasci la linea principale #.
 irina: [coolly] Qui lasci la linea principale.
-
-[irina-kdd4d6e6a]
-zeigt: La teoria gioca qui: #.
-irina: [coolly] La teoria gioca qui:
 
 [irina-kd0aa8401]
 irina: [coolly] Impara il seguito nel tuo repertorio o nel catalogo.

@@ -36,12 +36,22 @@ test('Fridolin siezt, die anderen duzen',()=>{
   for(const w of TRAINER)if(w!=='fridolin')for(const k of alle(f(w)))assert.doesNotMatch(T[k].de,/\b(Ihnen|Ihr\w*)\b/,k)
  }
 })
-// In der Partieanalyse folgt auf den Doppelpunkt der Zug aus einzelnen Aufnahmen. Diese Sätze sind als Nächstes dran, die Liste darf nur kürzer werden.
-const NOCH=['an.besser','an.loesung','an.stark','an.theory','audit.back','audit.back.sie','audit.capture','audit.capture.sie','audit.center','audit.center.sie','audit.check','audit.inexact','audit.lost','audit.mate','audit.missed','audit.missed.sie','audit.played','audit.played.sie','audit.reply','audit.reply.sie','why.fork','why.fork.sie']
-test('Mit Doppelpunkt endet nur noch, was zur Partieanalyse gehört',()=>assert.deepEqual(Object.keys(B.GESPROCHEN).filter(k=>/[:：]$/.test(B.GESPROCHEN[k])).sort(),NOCH))
+// In der Partieanalyse folgt der Zug hinter dem Doppelpunkt. Davor steht trotzdem immer ein ganzer Satz.
+const ANA=ZEILEN.map(r=>r[0]).filter(k=>k.startsWith('ana.'))
+test('Partieanalyse: Fehler, ungenau, verpasstes Matt und starker Zug klingen bei jedem Trainer anders',()=>{
+ for(const k of ['played','inexact','missed','stark'])for(const l of SPR)assert.equal(new Set(TRAINER.map(w=>T['ana.'+k+'.'+w][l])).size,5,k+' '+l)
+})
+test('Partieanalyse: Jeder Satz steht auch ohne den Zug für sich, Fridolin siezt',()=>{
+ assert.ok(ANA.length>=35)
+ for(const k of ANA)for(const l of SPR){const t=T[k][l];assert.match(t,/^[^{}:：]{4,}\s?[:：]\s?\{\w+\}[.。]$/,k+' '+l);if(l==='de')assert.doesNotMatch(t,/(?<!\p{L})(war|ist|nach|auf|mit|wäre|droht|schlagen):/u,k)}
+ for(const k of ANA)if(k.endsWith('.fridolin'))assert.doesNotMatch(T[k].de,/\b(du|dir|dich|dein\w*)\b/i,k);else assert.doesNotMatch(T[k].de,/\b(Ihnen|Ihr\w*)\b/,k)
+ // Redet der gemeinsame Satz jemanden an, hat Fridolin seinen eigenen.
+ for(const k of ANA)if(k.split('.').length===2&&/\b(du|dir|dich|dein\w*)\b/i.test(T[k].de))assert.ok(T[k+'.fridolin'],k)
+})
+test('Kein gesprochener Satz endet mit einem Doppelpunkt',()=>assert.deepEqual(Object.keys(B.GESPROCHEN).filter(k=>/[:：]$/.test(B.GESPROCHEN[k])),[]))
 test('Auf der Sprechliste steht nichts, was in der Luft endet',()=>{
  // Diese Wörter verlangen danach noch etwas: „Kann dein Gegner danach auf“, „Der Springer deckt den“
- const noch=new Set(NOCH.map(k=>B.GESPROCHEN[k])),HAENGT=/(?<!\p{L})(auf|nach|von|mit|gegen|durch|für|zwischen|und|dem|den|des|zum|zur)[.!?]$/iu
+ const HAENGT=/(?<!\p{L})(auf|nach|von|mit|gegen|durch|für|zwischen|und|dem|den|des|zum|zur)[.!?]$/iu
  // Als abgetrennte Vorsilbe stehen „auf“, „nach“, „mit“ und „durch“ zu Recht am Ende: „Auf den passt gerade keiner auf.“, „Zähl nach.“
  const verb=/(?<!\p{L})(pass|zähl|rechn|hör|gib|geb|geh|komm|fäll|fall|mach|wach|lös|steh|räum|bau|nimm|nehm|klopf|heb|halt|hält|schau|stell|spiel|denk|zieh|deck|lauf|läuf|hilf|half|kling|kämpf|taucht|tauch|find|setz|sperr|les|lies|führ|reiß|ging|wart|nahm|gab|blick|fühl|frag|bring|wirk|red)\p{L}*(?!\p{L})/iu
  const offen=[];for(const z of fs.readFileSync(B.ZIEL,'utf8').split('\n')){
@@ -50,7 +60,6 @@ test('Auf der Sprechliste steht nichts, was in der Luft endet',()=>{
   if(/^(\S+( \S+)?)[,.]$/.test(m[1])||/ schlägt,$/.test(m[1]))continue
   // Eine Überschrift, danach folgt der Merksatz
   if(m[1]==='Zum Merken:')continue
-  if(noch.has(m[1])||/:$/.test(m[1])&&noch.has(m[1].replace(/^Ihr/,'Dein')))continue
   if(/[:,]$/.test(m[1])||HAENGT.test(m[1])&&!(/(auf|nach|mit|durch)[.!?]$/i.test(m[1])&&verb.test(m[1])))offen.push(m[1])
  }
  assert.deepEqual([...new Set(offen)],[])

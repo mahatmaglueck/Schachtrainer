@@ -7,7 +7,7 @@
 | Teil | Aufgenommen | Texte | Verzeichnis | Herunterladen |
 |---|---|---|---|---|
 | [Vorlesen](reise/README.md) | 278 von 278 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [20 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-en-geschichten-5a07e16b2b12.bin) |
-| [Am Brett](brett/README.md) | 1864 von 6594 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [30 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-en-brett-3963c1ce0c8d.bin) |
+| [Am Brett](brett/README.md) | 1836 von 6593 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [30 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-en-brett-3963c1ce0c8d.bin) |
 
 ## Vorlesen, nach Geschichte
 
@@ -70,10 +70,10 @@
 | Figur | Aufgenommen |
 |---|---|
 | <a id="ben"></a>[Ben](../../inhalte/figuren/ben/README.md) | 49 von 49 |
-| <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 698 von 1233 |
-| <a id="fridolin"></a>[Fridolin](../../inhalte/figuren/fridolin/README.md) | 0 von 1236 |
+| <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 684 von 1233 |
+| <a id="fridolin"></a>[Fridolin](../../inhalte/figuren/fridolin/README.md) | 0 von 1235 |
 | <a id="frostine"></a>[Frostine](../../inhalte/figuren/frostine/README.md) | 44 von 44 |
-| <a id="gustav"></a>[Gustav](../../inhalte/figuren/gustav/README.md) | 700 von 1241 |
+| <a id="gustav"></a>[Gustav](../../inhalte/figuren/gustav/README.md) | 686 von 1241 |
 | <a id="irina"></a>[Irina](../../inhalte/figuren/irina/README.md) | 0 von 1186 |
 | <a id="kai"></a>[Kai](../../inhalte/figuren/kai/README.md) | 43 von 43 |
 | <a id="kasimir"></a>[Gaukler Kasimir](../../inhalte/figuren/kasimir/README.md) | 44 von 44 |

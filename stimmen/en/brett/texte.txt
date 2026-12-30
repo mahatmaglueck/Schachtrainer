@@ -3160,14 +3160,6 @@ gustav: [warmly] Here the game leaves the opening line.
 zeigt: There was a stronger line on move #.
 gustav: [warmly] There was a stronger continuation here.
 
-[gustav-k5793debb]
-zeigt: Your mistake: #.
-gustav: [warmly] Your mistake:
-
-[gustav-k0c191d9e]
-zeigt: Not precise: #.
-gustav: [warmly] Inaccurate was:
-
 [gustav-ka9f85cb5]
 zeigt: A different move was played in the game: #.
 gustav: [warmly] A different move was played in the game.
@@ -3181,43 +3173,11 @@ gustav: [warmly] Check forcing checks and king escapes first.
 [gustav-kc11f715d]
 gustav: [warmly] Check what will still be defended after your move.
 
-[gustav-k4ca614c6]
-zeigt: Now your opponent can capture: #.
-gustav: [warmly] Now your opponent can capture:
-
-[gustav-ka034b818]
-zeigt: Now check is threatened: #.
-gustav: [warmly] Now there is a threat of check:
-
-[gustav-k54bee3eb]
-zeigt: Now mate is threatened: #.
-gustav: [warmly] Now mate is threatened:
-
-[gustav-k90d5df0a]
-zeigt: Your opponent has a strong reply: #.
-gustav: [warmly] Your opponent has a strong reply:
-
-[gustav-k228abc85]
-zeigt: No longer defended: #.
-gustav: [warmly] No longer protected:
-
-[gustav-k3455ace6]
-zeigt: You can recapture: #.
-gustav: [warmly] You can take back:
-
-[gustav-kfdaf7b74]
-zeigt: That attacks: #.
-gustav: [warmly] With that you attack:
-
 [gustav-k8cad8c38]
 gustav: [warmly] That makes your king safer.
 
 [gustav-kcae64b5e]
 gustav: [warmly] That brings a new piece into play.
-
-[gustav-k873b5b34]
-zeigt: That controls an important central square: #.
-gustav: [warmly] With that you control an important central square:
 
 [gustav-k953072cc]
 gustav: [warmly] The queen gives check.
@@ -3258,20 +3218,64 @@ gustav: [warmly] The king’s own pieces are in his way, and every other square 
 [gustav-kcd878a9b]
 gustav: [warmly] Every square the king could flee to is under attack.
 
-[gustav-k88ad433f]
-zeigt: Strong: #.
-gustav: [warmly] Strong:
+[gustav-kdfd564bf]
+zeigt: This is where the timbers creaked: #.
+gustav: [warmly] This is where the timbers creaked.
+
+[gustav-k8909c2af]
+zeigt: That one sounded a little off: #.
+gustav: [warmly] That one sounded a little off.
+
+[gustav-kf33b2c24]
+zeigt: The mate was calling, but you played this: #.
+gustav: [warmly] The mate was calling, but you played this.
+
+[gustav-k7fa5df98]
+zeigt: Oh, that one is still ringing beautifully: #.
+gustav: [warmly] Oh, that one is still ringing beautifully.
+
+[gustav-kf2e82d1c]
+zeigt: Now your opponent can strike here: #.
+gustav: [warmly] Now your opponent can strike here.
+
+[gustav-k3aaec910]
+zeigt: Now your opponent can give you check: #.
+gustav: [warmly] Now your opponent can give you check.
+
+[gustav-k7a3da03e]
+zeigt: Now your opponent can checkmate you: #.
+gustav: [warmly] Now your opponent can checkmate you.
+
+[gustav-kdbcb0af8]
+zeigt: Your opponent has a strong answer to that: #.
+gustav: [warmly] Your opponent has a strong answer to that.
+
+[gustav-kaf0348ed]
+zeigt: This piece is now left undefended: #.
+gustav: [warmly] This piece is now left undefended.
+
+[gustav-k1a7d5793]
+zeigt: After that you can recapture: #.
+gustav: [warmly] After that you can recapture.
+
+[gustav-kee937d47]
+zeigt: That attacks several pieces at once: #.
+gustav: [warmly] That attacks several pieces at once.
+
+[gustav-k0eb4e8a9]
+zeigt: That gives you a grip on an important central square: #.
+gustav: [warmly] That gives you a grip on an important central square.
+
+[gustav-k2433bff3]
+zeigt: This is how to solve it: #.
+gustav: [warmly] This is how to solve it.
+
+[gustav-k41dfbd23]
+zeigt: The opening book has a different move here: #.
+gustav: [warmly] The opening book has a different move here.
 
 [gustav-k0784d551]
 gustav: [warmly] That punishes your opponent’s mistake.
-
-[gustav-kfa8f186b]
-zeigt: Better was: #.
-gustav: [warmly] Better was:
-
-[gustav-k85f73b5e]
-zeigt: The solution: #.
-gustav: [warmly] The solution:
 
 [gustav-k37e541a9]
 zeigt: König
@@ -3628,10 +3632,6 @@ gustav: [warmly] Your position is now clearly worse.
 zeigt: Here you leave the main line #.
 gustav: [warmly] Here you leave the main line.
 
-[gustav-ka42a740e]
-zeigt: Theory plays here: #.
-gustav: [warmly] Theory plays here:
-
 [gustav-k9ecae96e]
 gustav: [warmly] Learn the continuation in your repertoire or in the catalogue.
 
@@ -3689,14 +3689,6 @@ erna: [warmly] Here the game leaves the opening line.
 zeigt: There was a stronger line on move #.
 erna: [warmly] There was a stronger continuation here.
 
-[erna-k87d35145]
-zeigt: Your mistake: #.
-erna: [warmly] Your mistake:
-
-[erna-k73a26a28]
-zeigt: Not precise: #.
-erna: [warmly] Inaccurate was:
-
 [erna-kc8b67853]
 zeigt: A different move was played in the game: #.
 erna: [warmly] A different move was played in the game.
@@ -3710,43 +3702,11 @@ erna: [warmly] Check forcing checks and king escapes first.
 [erna-k266d6f63]
 erna: [warmly] Check what will still be defended after your move.
 
-[erna-k57a3f308]
-zeigt: Now your opponent can capture: #.
-erna: [warmly] Now your opponent can capture:
-
-[erna-k5e9bf52a]
-zeigt: Now check is threatened: #.
-erna: [warmly] Now there is a threat of check:
-
-[erna-kc8eda94d]
-zeigt: Now mate is threatened: #.
-erna: [warmly] Now mate is threatened:
-
-[erna-k09f4a058]
-zeigt: Your opponent has a strong reply: #.
-erna: [warmly] Your opponent has a strong reply:
-
-[erna-ke360199f]
-zeigt: No longer defended: #.
-erna: [warmly] No longer protected:
-
-[erna-keb31d684]
-zeigt: You can recapture: #.
-erna: [warmly] You can take back:
-
-[erna-k661e2ac2]
-zeigt: That attacks: #.
-erna: [warmly] With that you attack:
-
 [erna-k34119ba6]
 erna: [warmly] That makes your king safer.
 
 [erna-k5ebf6950]
 erna: [warmly] That brings a new piece into play.
-
-[erna-k2fa24246]
-zeigt: That controls an important central square: #.
-erna: [warmly] With that you control an important central square:
 
 [erna-k1d47a4ba]
 erna: [warmly] The queen gives check.
@@ -3787,20 +3747,64 @@ erna: [warmly] The king’s own pieces are in his way, and every other square is
 [erna-k237c903d]
 erna: [warmly] Every square the king could flee to is under attack.
 
-[erna-kcded6d85]
-zeigt: Strong: #.
-erna: [warmly] Strong:
+[erna-kda236c31]
+zeigt: You slipped up there, dear: #.
+erna: [warmly] You slipped up there, dear.
+
+[erna-kfcf2ac69]
+zeigt: That one was only a tiny bit off, dear: #.
+erna: [warmly] That one was only a tiny bit off, dear.
+
+[erna-k7b603be7]
+zeigt: Oh dear, there was a mate and you walked right past it: #.
+erna: [warmly] Oh dear, there was a mate and you walked right past it.
+
+[erna-k1f59200f]
+zeigt: Well done, dear, that was a really good one: #.
+erna: [warmly] Well done, dear, that was a really good one.
+
+[erna-k8002563e]
+zeigt: Now your opponent can strike here: #.
+erna: [warmly] Now your opponent can strike here.
+
+[erna-k028191ce]
+zeigt: Now your opponent can give you check: #.
+erna: [warmly] Now your opponent can give you check.
+
+[erna-k389f4d70]
+zeigt: Now your opponent can checkmate you: #.
+erna: [warmly] Now your opponent can checkmate you.
+
+[erna-ke2fead32]
+zeigt: Your opponent has a strong answer to that: #.
+erna: [warmly] Your opponent has a strong answer to that.
+
+[erna-k8dafd1cb]
+zeigt: This piece is now left undefended: #.
+erna: [warmly] This piece is now left undefended.
+
+[erna-k98e66b3d]
+zeigt: After that you can recapture: #.
+erna: [warmly] After that you can recapture.
+
+[erna-k34d66191]
+zeigt: That attacks several pieces at once: #.
+erna: [warmly] That attacks several pieces at once.
+
+[erna-k0cf98a7f]
+zeigt: That gives you a grip on an important central square: #.
+erna: [warmly] That gives you a grip on an important central square.
+
+[erna-kaf730d99]
+zeigt: This is how to solve it: #.
+erna: [warmly] This is how to solve it.
+
+[erna-k6ab10125]
+zeigt: The opening book has a different move here: #.
+erna: [warmly] The opening book has a different move here.
 
 [erna-k1984d85f]
 erna: [warmly] That punishes your opponent’s mistake.
-
-[erna-k42786fa5]
-zeigt: Better was: #.
-erna: [warmly] Better was:
-
-[erna-kabf0c2f8]
-zeigt: The solution: #.
-erna: [warmly] The solution:
 
 [erna-k9e182447]
 zeigt: König
@@ -4157,10 +4161,6 @@ erna: [warmly] Your position is now clearly worse.
 zeigt: Here you leave the main line #.
 erna: [warmly] Here you leave the main line.
 
-[erna-ked04e7e4]
-zeigt: Theory plays here: #.
-erna: [warmly] Theory plays here:
-
 [erna-kfbc5eb5c]
 erna: [warmly] Learn the continuation in your repertoire or in the catalogue.
 
@@ -4218,14 +4218,6 @@ theo: [calmly] Here the game leaves the opening line.
 zeigt: There was a stronger line on move #.
 theo: [calmly] There was a stronger continuation here.
 
-[theo-kde7e3163]
-zeigt: Your mistake: #.
-theo: [calmly] Your mistake:
-
-[theo-kab559856]
-zeigt: Not precise: #.
-theo: [calmly] Inaccurate was:
-
 [theo-k8b0b48fd]
 zeigt: A different move was played in the game: #.
 theo: [calmly] A different move was played in the game.
@@ -4239,43 +4231,11 @@ theo: [calmly] Check forcing checks and king escapes first.
 [theo-k4c4e8785]
 theo: [calmly] Check what will still be defended after your move.
 
-[theo-k54a71efe]
-zeigt: Now your opponent can capture: #.
-theo: [calmly] Now your opponent can capture:
-
-[theo-k730ed7f0]
-zeigt: Now check is threatened: #.
-theo: [calmly] Now there is a threat of check:
-
-[theo-kc60138e3]
-zeigt: Now mate is threatened: #.
-theo: [calmly] Now mate is threatened:
-
-[theo-kd3b922b2]
-zeigt: Your opponent has a strong reply: #.
-theo: [calmly] Your opponent has a strong reply:
-
-[theo-kea01725d]
-zeigt: No longer defended: #.
-theo: [calmly] No longer protected:
-
-[theo-k6166f41e]
-zeigt: You can recapture: #.
-theo: [calmly] You can take back:
-
-[theo-k377dfdac]
-zeigt: That attacks: #.
-theo: [calmly] With that you attack:
-
 [theo-k43e8c430]
 theo: [calmly] That makes your king safer.
 
 [theo-kca304646]
 theo: [calmly] That brings a new piece into play.
-
-[theo-ke4065edc]
-zeigt: That controls an important central square: #.
-theo: [calmly] With that you control an important central square:
 
 [theo-k7c7060a4]
 theo: [calmly] The queen gives check.
@@ -4316,20 +4276,64 @@ theo: [calmly] The king’s own pieces are in his way, and every other square is
 [theo-ka2c17563]
 theo: [calmly] Every square the king could flee to is under attack.
 
-[theo-kf36f08f7]
-zeigt: Strong: #.
-theo: [calmly] Strong:
+[theo-k370bf99f]
+zeigt: You missed something with this move: #.
+theo: [calmly] You missed something with this move.
+
+[theo-k2797c820]
+zeigt: This move was almost right: #.
+theo: [calmly] This move was almost right.
+
+[theo-kebb74fe0]
+zeigt: A mate slipped away with this move: #.
+theo: [calmly] A mate slipped away with this move.
+
+[theo-kcdb80ce6]
+zeigt: You spotted that really well: #.
+theo: [calmly] You spotted that really well.
+
+[theo-k332c8ec4]
+zeigt: Now your opponent can strike here: #.
+theo: [calmly] Now your opponent can strike here.
+
+[theo-k556a5b08]
+zeigt: Now your opponent can give you check: #.
+theo: [calmly] Now your opponent can give you check.
+
+[theo-kb8e5c826]
+zeigt: Now your opponent can checkmate you: #.
+theo: [calmly] Now your opponent can checkmate you.
+
+[theo-kfe68a580]
+zeigt: Your opponent has a strong answer to that: #.
+theo: [calmly] Your opponent has a strong answer to that.
+
+[theo-kc9320f25]
+zeigt: This piece is now left undefended: #.
+theo: [calmly] This piece is now left undefended.
+
+[theo-k2309888b]
+zeigt: After that you can recapture: #.
+theo: [calmly] After that you can recapture.
+
+[theo-k648f82ef]
+zeigt: That attacks several pieces at once: #.
+theo: [calmly] That attacks several pieces at once.
+
+[theo-k6d32c0a1]
+zeigt: That gives you a grip on an important central square: #.
+theo: [calmly] That gives you a grip on an important central square.
+
+[theo-kabe8d58b]
+zeigt: This is how to solve it: #.
+theo: [calmly] This is how to solve it.
+
+[theo-kca7d3d7b]
+zeigt: The opening book has a different move here: #.
+theo: [calmly] The opening book has a different move here.
 
 [theo-kac6dd819]
 theo: [calmly] That punishes your opponent’s mistake.
-
-[theo-k3c75d603]
-zeigt: Better was: #.
-theo: [calmly] Better was:
-
-[theo-ka821d636]
-zeigt: The solution: #.
-theo: [calmly] The solution:
 
 [theo-ke229dd91]
 zeigt: König
@@ -4686,10 +4690,6 @@ theo: [calmly] Your position is now clearly worse.
 zeigt: Here you leave the main line #.
 theo: [calmly] Here you leave the main line.
 
-[theo-k1caa52f6]
-zeigt: Theory plays here: #.
-theo: [calmly] Theory plays here:
-
 [theo-k922cb256]
 theo: [calmly] Learn the continuation in your repertoire or in the catalogue.
 
@@ -4747,21 +4747,9 @@ fridolin: [dryly] Here the game leaves the opening line.
 zeigt: There was a stronger line on move #.
 fridolin: [dryly] There was a stronger continuation here.
 
-[fridolin-k1f5ee73c]
-zeigt: Your mistake: #.
-fridolin: [dryly] Your mistake:
-
-[fridolin-k2102b3f7]
-zeigt: Not precise: #.
-fridolin: [dryly] Inaccurate was:
-
 [fridolin-ka1771e60]
 zeigt: A different move was played in the game: #.
 fridolin: [dryly] A different move was played in the game.
-
-[fridolin-kaa5680d1]
-zeigt: You missed mate with this move: #.
-fridolin: [dryly] That missed the checkmate.
 
 [fridolin-kfad0ea19]
 fridolin: [dryly] Compare the squares controlled by each move.
@@ -4772,43 +4760,11 @@ fridolin: [dryly] Check forcing checks and king escapes first.
 [fridolin-k9754100e]
 fridolin: [dryly] Check what will still be defended after your move.
 
-[fridolin-kcc06b303]
-zeigt: Now your opponent can capture: #.
-fridolin: [dryly] Now your opponent can capture:
-
-[fridolin-k957294b5]
-zeigt: Now check is threatened: #.
-fridolin: [dryly] Now there is a threat of check:
-
-[fridolin-k2ecbb070]
-zeigt: Now mate is threatened: #.
-fridolin: [dryly] Now mate is threatened:
-
-[fridolin-k278dfbf1]
-zeigt: Your opponent has a strong reply: #.
-fridolin: [dryly] Your opponent has a strong reply:
-
-[fridolin-k3f285efe]
-zeigt: No longer defended: #.
-fridolin: [dryly] No longer protected:
-
-[fridolin-k8230261f]
-zeigt: You can recapture: #.
-fridolin: [dryly] You can take back:
-
-[fridolin-kec0894af]
-zeigt: That attacks: #.
-fridolin: [dryly] With that you attack:
-
 [fridolin-k10866ad5]
 fridolin: [dryly] That makes your king safer.
 
 [fridolin-k021c4f91]
 fridolin: [dryly] That brings a new piece into play.
-
-[fridolin-kbd979e61]
-zeigt: That controls an important central square: #.
-fridolin: [dryly] With that you control an important central square:
 
 [fridolin-k2ce4a2b3]
 fridolin: [dryly] The queen gives check.
@@ -4849,20 +4805,64 @@ fridolin: [dryly] The king’s own pieces are in his way, and every other square
 [fridolin-k0eff21c8]
 fridolin: [dryly] Every square the king could flee to is under attack.
 
-[fridolin-k3b094474]
-zeigt: Strong: #.
-fridolin: [dryly] Strong:
+[fridolin-k21b2e1a7]
+zeigt: I did not agree with this move: #.
+fridolin: [dryly] I did not agree with this move.
+
+[fridolin-kcd4dacfc]
+zeigt: This move was not precise enough for me: #.
+fridolin: [dryly] This move was not precise enough for me.
+
+[fridolin-kf59aefda]
+zeigt: Mate was possible, yet you played this: #.
+fridolin: [dryly] Mate was possible, yet you played this.
+
+[fridolin-k46dc7ce2]
+zeigt: Here I must give praise, which I rarely do: #.
+fridolin: [dryly] Here I must give praise, which I rarely do.
+
+[fridolin-kb6d1ca5a]
+zeigt: Your opponent may now strike here: #.
+fridolin: [dryly] Your opponent may now strike here.
+
+[fridolin-kfaae162d]
+zeigt: Your opponent may now give check: #.
+fridolin: [dryly] Your opponent may now give check.
+
+[fridolin-kc2214a0c]
+zeigt: Your opponent may now checkmate you: #.
+fridolin: [dryly] Your opponent may now checkmate you.
+
+[fridolin-k157d29b1]
+zeigt: To that, your opponent has a strong answer: #.
+fridolin: [dryly] To that, your opponent has a strong answer.
+
+[fridolin-kd9cfc868]
+zeigt: This piece is now left undefended: #.
+fridolin: [dryly] This piece is now left undefended.
+
+[fridolin-k00ba61b9]
+zeigt: You may recapture after that: #.
+fridolin: [dryly] You may recapture after that.
+
+[fridolin-kf82ffef4]
+zeigt: With that you attack several pieces at once: #.
+fridolin: [dryly] With that you attack several pieces at once.
+
+[fridolin-kdabb10ce]
+zeigt: With that you have a grip on an important central square: #.
+fridolin: [dryly] With that you have a grip on an important central square.
+
+[fridolin-kb253a002]
+zeigt: This is how to solve it: #.
+fridolin: [dryly] This is how to solve it.
+
+[fridolin-k7984b31c]
+zeigt: The opening book has a different move here: #.
+fridolin: [dryly] The opening book has a different move here.
 
 [fridolin-k88f89e8e]
 fridolin: [dryly] That punishes your opponent’s mistake.
-
-[fridolin-k6b5b433c]
-zeigt: Better was: #.
-fridolin: [dryly] Better was:
-
-[fridolin-k73de9f95]
-zeigt: The solution: #.
-fridolin: [dryly] The solution:
 
 [fridolin-k626f9cb4]
 zeigt: König
@@ -5219,10 +5219,6 @@ fridolin: [dryly] Your position is now clearly worse.
 zeigt: Here you leave the main line #.
 fridolin: [dryly] Here you leave the main line.
 
-[fridolin-k9289ca2b]
-zeigt: Theory plays here: #.
-fridolin: [dryly] Theory plays here:
-
 [fridolin-kca5ea53d]
 fridolin: [dryly] Learn the continuation in your repertoire or in the catalogue.
 
@@ -5280,14 +5276,6 @@ irina: [coolly] Here the game leaves the opening line.
 zeigt: There was a stronger line on move #.
 irina: [coolly] There was a stronger continuation here.
 
-[irina-k51c0b904]
-zeigt: Your mistake: #.
-irina: [coolly] Your mistake:
-
-[irina-k58e6e80f]
-zeigt: Not precise: #.
-irina: [coolly] Inaccurate was:
-
 [irina-k06ce43c8]
 zeigt: A different move was played in the game: #.
 irina: [coolly] A different move was played in the game.
@@ -5301,43 +5289,11 @@ irina: [coolly] Check forcing checks and king escapes first.
 [irina-ked519d96]
 irina: [coolly] Check what will still be defended after your move.
 
-[irina-k066c5fbb]
-zeigt: Now your opponent can capture: #.
-irina: [coolly] Now your opponent can capture:
-
-[irina-k956cca4d]
-zeigt: Now check is threatened: #.
-irina: [coolly] Now there is a threat of check:
-
-[irina-k9b64f6c8]
-zeigt: Now mate is threatened: #.
-irina: [coolly] Now mate is threatened:
-
-[irina-k6dc5cf59]
-zeigt: Your opponent has a strong reply: #.
-irina: [coolly] Your opponent has a strong reply:
-
-[irina-k1eef3996]
-zeigt: No longer defended: #.
-irina: [coolly] No longer protected:
-
-[irina-ke0ac8557]
-zeigt: You can recapture: #.
-irina: [coolly] You can take back:
-
-[irina-k7f4e3a07]
-zeigt: That attacks: #.
-irina: [coolly] With that you attack:
-
 [irina-k6ab1176d]
 irina: [coolly] That makes your king safer.
 
 [irina-k4dd97239]
 irina: [coolly] That brings a new piece into play.
-
-[irina-k7b86f789]
-zeigt: That controls an important central square: #.
-irina: [coolly] With that you control an important central square:
 
 [irina-ke5fc6aeb]
 irina: [coolly] The queen gives check.
@@ -5378,20 +5334,64 @@ irina: [coolly] The king’s own pieces are in his way, and every other square i
 [irina-k5582c670]
 irina: [coolly] Every square the king could flee to is under attack.
 
-[irina-k034f230c]
-zeigt: Strong: #.
-irina: [coolly] Strong:
+[irina-k0642bce0]
+zeigt: This move was a mistake: #.
+irina: [coolly] This move was a mistake.
+
+[irina-ka5c05568]
+zeigt: This move was imprecise: #.
+irina: [coolly] This move was imprecise.
+
+[irina-kb468bad7]
+zeigt: The mate was there, and you did not play it: #.
+irina: [coolly] The mate was there, and you did not play it.
+
+[irina-kf0cc6e20]
+zeigt: This move was strong: #.
+irina: [coolly] This move was strong.
+
+[irina-k36b5927d]
+zeigt: Now your opponent can strike here: #.
+irina: [coolly] Now your opponent can strike here.
+
+[irina-k41757ff3]
+zeigt: Now your opponent can give you check: #.
+irina: [coolly] Now your opponent can give you check.
+
+[irina-k7c625eef]
+zeigt: Now your opponent can checkmate you: #.
+irina: [coolly] Now your opponent can checkmate you.
+
+[irina-k36b878d9]
+zeigt: Your opponent has a strong answer to that: #.
+irina: [coolly] Your opponent has a strong answer to that.
+
+[irina-k960011c0]
+zeigt: This piece is now left undefended: #.
+irina: [coolly] This piece is now left undefended.
+
+[irina-kaf9ee57c]
+zeigt: After that you can recapture: #.
+irina: [coolly] After that you can recapture.
+
+[irina-kb5684a0a]
+zeigt: That attacks several pieces at once: #.
+irina: [coolly] That attacks several pieces at once.
+
+[irina-ka8a1c93e]
+zeigt: That gives you a grip on an important central square: #.
+irina: [coolly] That gives you a grip on an important central square.
+
+[irina-kbcf2195a]
+zeigt: This is how to solve it: #.
+irina: [coolly] This is how to solve it.
+
+[irina-ka05c1174]
+zeigt: The opening book has a different move here: #.
+irina: [coolly] The opening book has a different move here.
 
 [irina-k52f94b96]
 irina: [coolly] That punishes your opponent’s mistake.
-
-[irina-kf6c7aab4]
-zeigt: Better was: #.
-irina: [coolly] Better was:
-
-[irina-kd17fd22d]
-zeigt: The solution: #.
-irina: [coolly] The solution:
 
 [irina-k7d03effc]
 zeigt: König
@@ -5747,10 +5747,6 @@ irina: [coolly] Your position is now clearly worse.
 [irina-kda343965]
 zeigt: Here you leave the main line #.
 irina: [coolly] Here you leave the main line.
-
-[irina-k66e19753]
-zeigt: Theory plays here: #.
-irina: [coolly] Theory plays here:
 
 [irina-k9ce96fc5]
 irina: [coolly] Learn the continuation in your repertoire or in the catalogue.

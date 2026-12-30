@@ -25,7 +25,7 @@ Blinder alter Schachspieler, runde dunkle Brille, Stock.
 
 [Stimmprobe anhören](stimmprobe.mp3)
 
-Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#gustav) 745 · [Englisch](../../../stimmen/en/README.md#gustav) 700 · [Spanisch](../../../stimmen/es/README.md#gustav) 701 · [Französisch](../../../stimmen/fr/README.md#gustav) 701 · [Italienisch](../../../stimmen/it/README.md#gustav) 701 · [Japanisch](../../../stimmen/ja/README.md#gustav) 696 · [Portugiesisch](../../../stimmen/pt/README.md#gustav) 473 · [Russisch](../../../stimmen/ru/README.md#gustav) 699 · [Chinesisch](../../../stimmen/zh/README.md#gustav) 699
+Aufnahmen am Brett: [Deutsch](../../../stimmen/de/README.md#gustav) 730 · [Englisch](../../../stimmen/en/README.md#gustav) 686 · [Spanisch](../../../stimmen/es/README.md#gustav) 687 · [Französisch](../../../stimmen/fr/README.md#gustav) 687 · [Italienisch](../../../stimmen/it/README.md#gustav) 687 · [Japanisch](../../../stimmen/ja/README.md#gustav) 682 · [Portugiesisch](../../../stimmen/pt/README.md#gustav) 462 · [Russisch](../../../stimmen/ru/README.md#gustav) 685 · [Chinesisch](../../../stimmen/zh/README.md#gustav) 685
 
 - ElevenLabs-Kennung: `5jIdSiSSiohMO1UsAHnH`
 - Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:
