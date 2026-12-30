@@ -185,6 +185,42 @@ class Pairs {
 		return true;
 	}
 
+	/** Lässt sich diese Eröffnung zu zweit lernen? Fallen und einzelne Stellungen gehören nicht in die Klassenrunde. */
+	public function opening(string $line, int $half): bool {
+		return $this->lesson($line, $half) && !$this->trap($line) && !str_starts_with($line, 'fen|');
+	}
+
+	/** Klassenrunde (Rounds.php): Der Dozent setzt zwei Leute aus seiner Gruppe zusammen, deshalb braucht es keine Zusage. Üben die beiden schon
+	 *  miteinander in dieser Runde, bekommen sie die nächste Eröffnung, sonst eine neue Übung. Hilfe, Trainer und das gemeinsame Brett bleiben. */
+	public function place(int $id, string $a, string $b, string $white, string $line, int $half, int $now): int {
+		$side = $white === $a ? 'w' : 'b';
+		// Ändert jemand im selben Augenblick etwas, noch einmal mit dem neuen Stand
+		for ($i = 0; $id && $i < 5; $i++) {
+			$r = $this->row($a, $id);
+			if (!$r || $r['status'] !== 'on' || $r['owner_uid'] !== $a || $r['other_uid'] !== $b) {
+				break;
+			}
+			try {
+				$this->change($r, $this->notes('see', $this->lasting($r, 'owner_note'), $this->lasting($r, 'other_note'))
+					+ ['line' => $line, 'half' => $half, 'side' => $side, 'stage' => 'see', 'moves' => '', 'run' => (int)$r['run'] + 1, 'updated' => $now]);
+				return $id;
+			} catch (\DomainException) {
+			}
+		}
+		$q = $this->db->getQueryBuilder();
+		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), $this->notes('see', ['h' => ''], ['h' => '']) + ['owner_uid' => $a, 'other_uid' => $b, 'side' => $side, 'line' => $line, 'half' => $half,
+			'stage' => 'see', 'status' => 'on', 'moves' => '', 'run' => 1, 'rev' => 1, 'since' => $now, 'updated' => $now]));
+		$q->executeStatement();
+		return (int)$q->getLastInsertId();
+	}
+
+	/** Die Klassenrunde ist vorbei. */
+	public function close(int $id, int $now): void {
+		$q = $this->db->getQueryBuilder();
+		$q->update('st_pairs')->set('status', $this->param($q, 'end'))->set('updated', $this->param($q, $now));
+		$this->only($q, ['id' => $id, 'status' => 'on'])->executeStatement();
+	}
+
 	/** Einmal am Tag (LoadNews): Beendetes und lange Liegengebliebenes löschen. */
 	public function clean(int $now): void {
 		foreach ($this->fetch([]) as $r) {

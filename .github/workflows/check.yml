@@ -82,7 +82,7 @@ jobs:
       - name: Tagesliste und Grenzen beim Verschicken
         run: php tests/miteinander.php
       - name: Dozenten-Bereich nur mit eigener Gruppe
-        run: php tests/gruppen.php && php tests/aufgaben.php && php tests/cups.php && php tests/pairs.php && php tests/cup_calendar.php
+        run: php tests/gruppen.php && php tests/aufgaben.php && php tests/cups.php && php tests/pairs.php && php tests/rounds.php && php tests/cup_calendar.php
       - name: Freigabe von Lichess verschlüsselt je Benutzer
         run: php tests/lichess.php
       - name: Neue Adressen nach dem Einspielen derselben Version

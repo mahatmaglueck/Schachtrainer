@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Live;
+use OCA\Schachtrainer\Service\Rounds;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -14,9 +15,9 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
 use OCP\IUserSession;
 
-/** Gemeinsam lösen in der Stunde. Unter /api/groups/live der Dozent, unter /api/live die Lernenden. Wer was darf, prüft Live bei jeder Abfrage. */
+/** Gemeinsam lösen in der Stunde. Unter /api/groups/live der Dozent, unter /api/live die Lernenden, dort steht auch ihre Klassenrunde. Wer was darf, prüft Live bei jeder Abfrage. */
 class LiveController extends Controller {
-	public function __construct(IRequest $request, private IUserSession $session, private Live $live) {
+	public function __construct(IRequest $request, private IUserSession $session, private Live $live, private Rounds $rounds) {
 		parent::__construct(Application::APP_ID, $request);
 	}
 
@@ -57,7 +58,7 @@ class LiveController extends Controller {
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/live')]
 	public function mine(): JSONResponse {
-		return new JSONResponse(['live' => $this->live->mine($this->uid(), time())]);
+		return new JSONResponse(['live' => $this->live->mine($this->uid(), time()), 'rounds' => $this->rounds->mine($this->uid(), time())]);
 	}
 
 	#[NoAdminRequired]

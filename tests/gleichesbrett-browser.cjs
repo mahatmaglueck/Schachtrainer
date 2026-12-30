@@ -74,3 +74,4 @@ async function verbinde(p){
 }
 // Einen Zug aus der laufenden Stellung auf dem Brett ausführen, auch Rochade und Schlagen
 const setz=(p,u)=>p.evaluate(u=>{const g=new Chess(ZZ.g.fen());mvUci(g,u);B.stellung(g.fen());FB.push()},u)
+Object.assign(module.exports,{verbinde,setz})

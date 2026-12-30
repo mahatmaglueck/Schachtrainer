@@ -139,7 +139,12 @@ function moHtml(art) {
           : zcBlase(vwCur(), ZZ.lern.wort),
     c = r.c,
     neckt = art === 'g' && !X && !F && mode === 'duo' ? zcNeckt(zzZahl(), vwCur()) : null,
-    dran = mode === 'duo' ? zzStand() : game.turn() === side ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte'),
+    dran =
+      mode === 'duo'
+        ? zzStand() + klRest()
+        : game.turn() === side
+          ? stT(['Du bist am Zug', 'Your move'])
+          : T('ed.warte'),
     brett = art === 'g' ? EB.text || $('otext').querySelector('.zzSagt')?.textContent || '' : '',
     knopf = (attr, t, gold) => `<button type="button" class="btn${gold ? ' pri' : ''}" ${attr}>${esc(t)}</button>`;
   let gross = S.t,

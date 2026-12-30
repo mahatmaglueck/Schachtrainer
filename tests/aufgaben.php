@@ -13,7 +13,7 @@ namespace OCP {
 		public function get(string $uid) { return in_array($uid, $this->gone, true) ? null : new \Mensch($uid, !in_array($uid, $this->off, true)); } }
 }
 // Turniere prüft tests/cups.php.
-namespace OCA\Schachtrainer\Service { class Cups { public function mine(string $uid, int $now): array { return $uid === 'ada' ? [['id' => 5]] : []; } } class Pairs { public function mine(string $uid): array { return $uid === 'ada' ? [['id' => 6]] : []; } } }
+namespace OCA\Schachtrainer\Service { class Cups { public function mine(string $uid, int $now): array { return $uid === 'ada' ? [['id' => 5]] : []; } } class Rounds { public array $da = []; public function running(string $o, int $now): array { return []; } public function mine(string $u, int $now): array { return $this->da[$u] ?? []; } } class Pairs { public function mine(string $uid): array { return $uid === 'ada' ? [['id' => 6]] : []; } } }
 namespace OCP\Group {
 	class ISubAdmin { public array $of = []; public function getSubAdminsGroups($u): array { return $this->of[$u->getUID()] ?? []; }
 		public ?\OCP\IUserManager $users = null;
@@ -57,8 +57,9 @@ namespace {
 	$db->pdo->exec('CREATE TABLE st_games (id INTEGER PRIMARY KEY, user_id TEXT)'); $db->pdo->exec("INSERT INTO st_games VALUES (7,'ada'), (8,'ben'), (9,'ada')");
 	$db->pdo->exec('CREATE TABLE st_game_talks (id INTEGER PRIMARY KEY, user_id TEXT, teacher_uid TEXT, game_id INTEGER, game TEXT, notes TEXT, created INTEGER, noted INTEGER DEFAULT 0, seen INTEGER DEFAULT 0, UNIQUE(user_id, game_id, teacher_uid))');
 	$db->pdo->exec('CREATE TABLE st_live (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uid TEXT, group_id TEXT UNIQUE, fen TEXT, last TEXT, line TEXT, shown INTEGER DEFAULT 0, created INTEGER)'); $db->pdo->exec('CREATE TABLE st_live_moves (id INTEGER PRIMARY KEY, live_id INTEGER, user_id TEXT, move TEXT, UNIQUE(live_id, user_id))'); $live = new OCA\Schachtrainer\Service\Live($db, $groups);
-	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks, $weak, $talks, $live, new OCA\Schachtrainer\Service\Cups(), new OCA\Schachtrainer\Service\Pairs());
-	$stunde = fn (?string $uid) => new OCA\Schachtrainer\Controller\LiveController(new OCP\IRequest(), new OCP\IUserSession($uid), $live);
+	$runden = new OCA\Schachtrainer\Service\Rounds();
+	$als = fn (?string $uid) => new OCA\Schachtrainer\Controller\GroupController(new OCP\IRequest(), new OCP\IUserSession($uid), $groups, $tasks, $weak, $talks, $live, new OCA\Schachtrainer\Service\Cups(), new OCA\Schachtrainer\Service\Pairs(), $runden);
+	$stunde = fn (?string $uid) => new OCA\Schachtrainer\Controller\LiveController(new OCP\IRequest(), new OCP\IUserSession($uid), $live, $runden);
 	$bald = gmdate('Y-m-d', time() + 7 * 86400);
 	$zahl = fn (string $t) => (int)$db->pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn();
 
@@ -102,7 +103,7 @@ namespace {
 	// Was der Dozent bekommt: Aufgaben und an wen. Keine Elo, keine Partien, keine Prozentzahl, keine Übungen.
 	$sieht = function () use ($als): array { return $als('jana')->index()->data['groups'][0]; };
 	$g = $sieht();
-	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks', 'talks', 'live'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
+	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks', 'talks', 'live', 'round'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
 	check(array_keys($g['tasks'][0]) === ['id', 'kind', 'item', 'fen', 'moves', 'goal', 'due', 'to', 'begun', 'done'] && $g['tasks'][0]['to'] === ['ada', 'ben'], 'Aufgabe: ' . json_encode($g['tasks']));
 	// Fertig, angefangen oder offen. Die Zahl dahinter bleibt bei der lernenden Person.
 	$stand = fn (): array => [$sieht()['tasks'][0]['begun'], $sieht()['tasks'][0]['done']];
@@ -234,7 +235,7 @@ namespace {
 	$r = $stunde('jana')->start(...$matt)->data; $id = $r['id'];
 	check([$r['group'], $r['n'], $r['shown'], $r['last']] === ['ag', 0, false, 'g8f6'] && !isset($r['line']) && $als('jana')->index()->data['groups'][0]['live'] === $r, 'gezeigt: ' . json_encode($r));
 	check(($x = $sieht('ada')) === [['id' => $id, 'fen' => $matt[1], 'last' => 'g8f6', 'shown' => false, 'mine' => '', 'from' => ['uid' => 'jana', 'name' => 'Jana']]] && $als('ada')->mine()->data['live'] === $x, 'Ada sieht die Stellung, nicht die Lösung: ' . json_encode($x));
-	check($als('ada')->mine()->data['cups'] === [['id' => 5]] && $als('ben')->mine()->data['cups'] === [], 'eigene Turniere kommen mit'); check($als('ada')->mine()->data['pairs'] === [['id' => 6]] && $als('ben')->mine()->data['pairs'] === [], 'eigene Übungen kommen mit');
+	check($als('ada')->mine()->data['cups'] === [['id' => 5]] && $als('ben')->mine()->data['cups'] === [], 'eigene Turniere kommen mit'); check($als('ada')->mine()->data['pairs'] === [['id' => 6]] && $als('ben')->mine()->data['pairs'] === [], 'eigene Übungen kommen mit'); $runden->da = ['ada' => [['id' => 7]]]; check($als('ada')->mine()->data['rounds'] === [['id' => 7]] && $stunde('ada')->mine()->data['rounds'] === [['id' => 7]] && $als('ben')->mine()->data['rounds'] === [], 'die eigene Klassenrunde kommt mit');
 	check($sieht('jana') === [] && $sieht('otto') === [] && $stunde(null)->mine()->data['live'] === [], 'nur die Gruppe');
 	// Ziehen darf nur die Gruppe. Bis zum Auflösen gilt der letzte Zug.
 	foreach ([['otto', $id, 'h5f7'], ['jana', $id, 'h5f7'], [null, $id, 'h5f7'], ['ada', $id + 1, 'h5f7'], ['ada', $id, 'Dxf7'], ['ada', $id, ''], ['ada', $id, 'h5f7 a2a3']] as [$u, $i, $z]) { check($stunde($u)->move($i, $z)->status === 404, "ziehen: $u $i $z"); }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.33 – 2026-12-30
+
+- **Klassenrunde**: Im Dozenten-Bereich verteilst du deine Gruppe auf Bretter. An jedem liegt eine andere Eröffnung, und nach zehn Minuten wechseln alle zugleich. Kein Brett bekommt eine Eröffnung zweimal.
+- Du siehst, wer an welchem Brett sitzt, was dort gerade dran ist und was danach kommt. Züge, Fehler und Tipps siehst du nicht.
+- Bei den Lernenden steht die Runde oben auf „Heute“. Beim Wechsel öffnet sich die nächste Eröffnung von selbst. Die einen üben am eigenen Gerät, andere zu zweit an einem oder am elektronischen Brett.
+
 ## 1.95.32 – 2026-12-30
 
 - **Als Team**: Lernt ihr zu zweit eine Eröffnung, gibt es nach „Auswendig“ eine neue Stufe. Ihr spielt miteinander statt gegeneinander: Wie viele Züge schafft ihr zusammen am Stück, ohne Fehler und ohne Tipp?

@@ -45,6 +45,7 @@ function zfMerk(d) {
 function zfAuf(d) {
   zfMerk(d);
   if (!zfKennt(d)) return zfEnde(d);
+  const wechsel = klWechsel(d);
   const frei = d.stage === 'free',
     falle = d.stage === 'trap',
     alt = ZZ.fern?.id === d.id && ZZ.lern?.k === d.line ? ZZ.lern : null,
@@ -91,7 +92,7 @@ function zfAuf(d) {
             ? ''
             : falle
               ? T(faFarbe(d.line) === d.my ? 'ga.psst' : 'fa.s.du', { n: d.with.name })
-              : T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
+              : wechsel + T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
           start: T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
           // Haben beide schon einmal die Rollen getauscht?
           zweite: !!alt && alt.zweite !== (ZZ.ich !== d.my),
@@ -233,6 +234,8 @@ function zfZu() {
   const { fern: F, lern: L } = ZZ;
   F.zu = true;
   zfMerk({ id: F.id });
+  // War es die Klassenrunde, ist vielleicht sie vorbei.
+  if (ZZ.runde) glHolen().catch(stErr);
   hintSq = null;
   if (L) L.pfeil = '';
   boardClear();
@@ -467,6 +470,8 @@ const zfKacheln = () =>
   }));
 const zfCards = () =>
   (SO.pairs || [])
+    // Was zur Klassenrunde gehört, hat dort schon seine Karte.
+    .filter(d => !(SO.rounds || []).some(r => r.pair === d.id))
     .filter(d => zfZug(d) || (d.status === 'ask' && !d.own))
     .map(d => ({
       id: 'pair-' + d.id,

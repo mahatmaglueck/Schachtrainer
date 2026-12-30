@@ -74,7 +74,7 @@ module.exports=async function aufgaben(browser,out){
     }else{
      // „Was sieht mein Dozent?“ nennt beides: was Jana sieht und was nicht.
      S.L.push({id:7,kind:'tac',item:'pin',goal:3,due:tag(2),to:['ada'],n:{}});await p.evaluate(()=>{goTab('heute');return soLoad()});await p.locator('#tdRow-dz-7').waitFor();await p.evaluate(()=>TDL.acts.get('dz-7:1')());await p.locator('#dzsw').waitFor()
-     assert.deepEqual(await p.locator('#dzsw li').allInnerTexts(),await Promise.all(['yes.name','yes.task','yes.state','yes.answer','yes.games','yes.live','yes.cup','yes.weak','no.elo','no.games','no.human','no.rest'].map(k=>T('dz.'+k,{n:'Jana'}))));assert.ok((await p.locator('#dzsw').innerText()).includes('Jana Muster · Schach-AG Mittwoch'));assert.equal(await breit(p),true);await shot(p,'sieht')
+     assert.deepEqual(await p.locator('#dzsw li').allInnerTexts(),await Promise.all(['yes.name','yes.task','yes.state','yes.answer','yes.games','yes.live','yes.round','yes.cup','yes.weak','no.elo','no.games','no.human','no.rest'].map(k=>T('dz.'+k,{n:'Jana'}))));assert.ok((await p.locator('#dzsw').innerText()).includes('Jana Muster · Schach-AG Mittwoch'));assert.equal(await breit(p),true);await shot(p,'sieht')
      await p.locator('#dzsw .pgBack').click();await p.locator('#tdRow-dz-7').waitFor()
      // Ohne offene Aufgabe steht die Seite unten im Profil. Ohne Dozenten ist dort nichts.
      S.L.length=1;await p.evaluate(()=>{goTab('trainer');return soLoad()});assert.equal(await p.locator('#prSieht').count(),0,'ohne Dozenten'+at)

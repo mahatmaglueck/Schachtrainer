@@ -441,9 +441,12 @@ const glCards = () =>
     go: () => glZug(r),
   }));
 async function glHolen() {
-  const alt = JSON.stringify(SO.live || []);
-  SO.live = (await api('/api/live')).live;
-  if (view === 'heute' && alt !== JSON.stringify(SO.live)) tdListPaint();
+  const bild = () => JSON.stringify([SO.live || [], (SO.rounds || []).map(r => ({ ...r, left: 0 }))]),
+    alt = bild(),
+    j = await api('/api/live');
+  SO.live = j.live;
+  klStand(j.rounds || []);
+  if (view === 'heute' && alt !== bild()) tdListPaint();
   return SO.live;
 }
 function glZug(x) {
@@ -558,4 +561,4 @@ setInterval(() => {
   if (!document.hidden && view === 'heute' && SO.teachers?.length && !GL.offen) glHolen().catch(() => {});
 }, GL_ALLE.heute);
 // War „Heute“ schneller als dieser Teil, fehlen dort noch diese Karten und neue Anmerkungen.
-mehrDanach(() => view === 'heute' && (SO.live?.length || SO.talks?.length) && tdListPaint());
+mehrDanach(() => view === 'heute' && (SO.live?.length || SO.rounds?.length || SO.talks?.length) && tdListPaint());
