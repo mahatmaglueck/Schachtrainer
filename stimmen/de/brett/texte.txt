@@ -3156,6 +3156,57 @@ gustav: [warmly] Im Eröffnungsbuch steht hier ein anderer Zug.
 [gustav-k07ef9753]
 gustav: [warmly] Damit bestrafst du den Fehler deines Gegners.
 
+[gustav-k68b65e23]
+gustav: [warmly] Hier war ein Matt drin. Hast du es gesehen?
+
+[gustav-kfb2a3fe8]
+gustav: [warmly] Hast du das Matt gesehen, das jetzt droht?
+
+[gustav-k40c1d126]
+gustav: [warmly] Hast du gesehen, dass dein Bauer hängt?
+
+[gustav-kcfbfc6cf]
+gustav: [warmly] Hast du gesehen, dass dein Springer hängt?
+
+[gustav-kd14a038a]
+gustav: [warmly] Hast du gesehen, dass dein Läufer hängt?
+
+[gustav-k6ca27a7b]
+gustav: [warmly] Hast du gesehen, dass dein Turm hängt?
+
+[gustav-kdb7aca9d]
+gustav: [warmly] Hast du gesehen, dass deine Dame hängt?
+
+[gustav-kef4b51c8]
+gustav: [warmly] Hast du die Gabel gesehen, die jetzt kommt?
+
+[gustav-k3e2bec1c]
+gustav: [warmly] Hast du den Spieß gesehen, der jetzt kommt?
+
+[gustav-kb87043cd]
+gustav: [warmly] Hast du die Fesselung gesehen, die jetzt kommt?
+
+[gustav-kf835e393]
+gustav: [warmly] Hast du den Tausch bis zum Ende gerechnet?
+
+[gustav-k59af320a]
+gustav: [warmly] Wie weit hast du hier gerechnet?
+
+[gustav-kbc38decd]
+gustav: [warmly] So etwas huscht leise vorbei. Jetzt hören wir genau hin.
+
+[gustav-k7e585933]
+gustav: [warmly] Erst lauschen, dann ziehen. So hat man es mir beigebracht.
+
+[gustav-kda3674ec]
+gustav: [warmly] Du warst auf dem richtigen Weg. Nur der letzte Ton fehlte.
+
+[gustav-kb2ec3bd7]
+gustav: [warmly] Gehört hast du es. Nur klang es besser, als es war.
+
+[gustav-k860f2252]
+gustav: [warmly] Ohne Ziel tastet man im Dunkeln. Das kenne ich gut.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: König,
@@ -3684,6 +3735,57 @@ erna: [warmly] Im Eröffnungsbuch steht hier ein anderer Zug.
 
 [erna-k71048a2d]
 erna: [warmly] Damit bestrafst du den Fehler deines Gegners.
+
+[erna-k43af59e9]
+erna: [warmly] Hier war ein Matt drin. Hast du es gesehen?
+
+[erna-kb4ebde92]
+erna: [warmly] Hast du das Matt gesehen, das jetzt droht?
+
+[erna-k773185d8]
+erna: [warmly] Hast du gesehen, dass dein Bauer hängt?
+
+[erna-k53ba7ac1]
+erna: [warmly] Hast du gesehen, dass dein Springer hängt?
+
+[erna-k6d6131b0]
+erna: [warmly] Hast du gesehen, dass dein Läufer hängt?
+
+[erna-kc1593d8d]
+erna: [warmly] Hast du gesehen, dass dein Turm hängt?
+
+[erna-ke0af8217]
+erna: [warmly] Hast du gesehen, dass deine Dame hängt?
+
+[erna-k892dba96]
+erna: [warmly] Hast du die Gabel gesehen, die jetzt kommt?
+
+[erna-kacad2cda]
+erna: [warmly] Hast du den Spieß gesehen, der jetzt kommt?
+
+[erna-kd3e07f2f]
+erna: [warmly] Hast du die Fesselung gesehen, die jetzt kommt?
+
+[erna-k4e00d06d]
+erna: [warmly] Hast du den Tausch bis zum Ende gerechnet?
+
+[erna-kb27fce6c]
+erna: [warmly] Wie weit hast du hier gerechnet?
+
+[erna-kc55c23bf]
+erna: [warmly] Das macht nichts, Kind. Beim nächsten Mal siehst du es.
+
+[erna-k728c86b3]
+erna: [warmly] Nicht so hastig, Kind. Einmal durchatmen hilft.
+
+[erna-k9795c2f1]
+erna: [warmly] Du hast gut überlegt, Kind. Nur ein Stückchen hat gefehlt.
+
+[erna-kc5edc04b]
+erna: [warmly] Gesehen hast du es, Kind. Nur der Preis war zu hoch.
+
+[erna-keb44c0ad]
+erna: [warmly] Das kenne ich, Kind. Dann hilft ein kleiner Plan.
 
 [erna-k9e182447]
 zeigt: König
@@ -4214,6 +4316,57 @@ theo: [calmly] Im Eröffnungsbuch steht hier ein anderer Zug.
 [theo-ke5d2998b]
 theo: [calmly] Damit bestrafst du den Fehler deines Gegners.
 
+[theo-k74d2e58b]
+theo: [calmly] Hier war ein Matt drin. Hast du es gesehen?
+
+[theo-k37892b80]
+theo: [calmly] Hast du das Matt gesehen, das jetzt droht?
+
+[theo-k513beaae]
+theo: [calmly] Hast du gesehen, dass dein Bauer hängt?
+
+[theo-keda79ea7]
+theo: [calmly] Hast du gesehen, dass dein Springer hängt?
+
+[theo-k4d8444c2]
+theo: [calmly] Hast du gesehen, dass dein Läufer hängt?
+
+[theo-k8e1cc4a3]
+theo: [calmly] Hast du gesehen, dass dein Turm hängt?
+
+[theo-kb8b8f7f5]
+theo: [calmly] Hast du gesehen, dass deine Dame hängt?
+
+[theo-k074c21b0]
+theo: [calmly] Hast du die Gabel gesehen, die jetzt kommt?
+
+[theo-kb4c90e74]
+theo: [calmly] Hast du den Spieß gesehen, der jetzt kommt?
+
+[theo-k99a17485]
+theo: [calmly] Hast du die Fesselung gesehen, die jetzt kommt?
+
+[theo-k78e0c1eb]
+theo: [calmly] Hast du den Tausch bis zum Ende gerechnet?
+
+[theo-kcd9b5ee2]
+theo: [calmly] Wie weit hast du hier gerechnet?
+
+[theo-k00ead807]
+theo: [calmly] Gut zu wissen. Schauen wir, wo es sich versteckt hat.
+
+[theo-k81cc8cea]
+theo: [calmly] Da war die Hand schneller als der Kopf. Das lässt sich üben.
+
+[theo-k41cad473]
+theo: [calmly] Die Idee war da. Es fehlte nur noch ein Schritt.
+
+[theo-k30290b93]
+theo: [calmly] Gerechnet hast du. Schauen wir, was die Stellung am Ende wert ist.
+
+[theo-k413966e2]
+theo: [calmly] Dann fehlte vielleicht ein Ziel. Suchen wir eins.
+
 [theo-ke229dd91]
 zeigt: König
 theo: König,
@@ -4743,6 +4896,57 @@ fridolin: [dryly] Im Eröffnungsbuch steht hier ein anderer Zug.
 [fridolin-kc628111d]
 fridolin: [dryly] Damit bestrafen Sie den Fehler Ihres Gegners.
 
+[fridolin-k76e72c7e]
+fridolin: [dryly] Hier war ein Matt drin. Haben Sie es gesehen?
+
+[fridolin-k9e477983]
+fridolin: [dryly] Haben Sie das Matt gesehen, das jetzt droht?
+
+[fridolin-k7bda1eaa]
+fridolin: [dryly] Haben Sie gesehen, dass Ihr Bauer hängt?
+
+[fridolin-kb957d1a3]
+fridolin: [dryly] Haben Sie gesehen, dass Ihr Springer hängt?
+
+[fridolin-kaab950f6]
+fridolin: [dryly] Haben Sie gesehen, dass Ihr Läufer hängt?
+
+[fridolin-k9e662f0f]
+fridolin: [dryly] Haben Sie gesehen, dass Ihr Turm hängt?
+
+[fridolin-kc35d91d1]
+fridolin: [dryly] Haben Sie gesehen, dass Ihre Dame hängt?
+
+[fridolin-ka8f76409]
+fridolin: [dryly] Haben Sie die Gabel gesehen, die jetzt kommt?
+
+[fridolin-k88075193]
+fridolin: [dryly] Haben Sie den Spieß gesehen, der jetzt kommt?
+
+[fridolin-kc25566ac]
+fridolin: [dryly] Haben Sie die Fesselung gesehen, die jetzt kommt?
+
+[fridolin-k79321444]
+fridolin: [dryly] Haben Sie den Tausch bis zum Ende gerechnet?
+
+[fridolin-kd2c63989]
+fridolin: [dryly] Wie weit haben Sie hier gerechnet?
+
+[fridolin-k1bac7b9a]
+fridolin: [dryly] Ein ehrliches Wort. Dann sehen Sie jetzt bitte genau hin.
+
+[fridolin-k4bc09ecf]
+fridolin: [dryly] Zuerst denken, dann ziehen. Die Reihenfolge ist wichtig.
+
+[fridolin-k853f4a95]
+fridolin: [dryly] Sie haben gerechnet, das lobe ich. Nur das Ende fehlte noch.
+
+[fridolin-kd0087af1]
+fridolin: [dryly] Gesehen haben Sie es. Nur das Urteil war zu freundlich.
+
+[fridolin-kec42284e]
+fridolin: [dryly] Ein Zug ohne Ziel. Dem helfen wir jetzt ab.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: König,
@@ -5271,6 +5475,57 @@ irina: [coolly] Im Eröffnungsbuch steht hier ein anderer Zug.
 
 [irina-k72c82f1a]
 irina: [coolly] Damit bestrafst du den Fehler deines Gegners.
+
+[irina-k2261dfda]
+irina: [coolly] Hier war ein Matt drin. Hast du es gesehen?
+
+[irina-k7d649ed7]
+irina: [coolly] Hast du das Matt gesehen, das jetzt droht?
+
+[irina-k90a6b391]
+irina: [coolly] Hast du gesehen, dass dein Bauer hängt?
+
+[irina-kaeb86bba]
+irina: [coolly] Hast du gesehen, dass dein Springer hängt?
+
+[irina-kf55ce4bd]
+irina: [coolly] Hast du gesehen, dass dein Läufer hängt?
+
+[irina-k64424f1e]
+irina: [coolly] Hast du gesehen, dass dein Turm hängt?
+
+[irina-k91a26c5a]
+irina: [coolly] Hast du gesehen, dass deine Dame hängt?
+
+[irina-k587c7d3d]
+irina: [coolly] Hast du die Gabel gesehen, die jetzt kommt?
+
+[irina-k04a0459f]
+irina: [coolly] Hast du den Spieß gesehen, der jetzt kommt?
+
+[irina-kef6b0f10]
+irina: [coolly] Hast du die Fesselung gesehen, die jetzt kommt?
+
+[irina-k70e09968]
+irina: [coolly] Hast du den Tausch bis zum Ende gerechnet?
+
+[irina-kdccf1b85]
+irina: [coolly] Wie weit hast du hier gerechnet?
+
+[irina-k93251aa2]
+irina: [coolly] Übersehen. Jetzt hinsehen.
+
+[irina-k8c7d3b6a]
+irina: [coolly] Zu schnell. Erst prüfen, dann ziehen.
+
+[irina-k4c949fc4]
+irina: [coolly] Gerechnet, aber zu kurz. Ein Zug mehr.
+
+[irina-ke1ee0af9]
+irina: [coolly] Gesehen, falsch bewertet. Vergleich das Ende.
+
+[irina-k173dcda6]
+irina: [coolly] Kein Plan. Also suchen wir einen.
 
 [irina-k7d03effc]
 zeigt: König

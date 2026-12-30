@@ -3277,6 +3277,57 @@ gustav: [warmly] In het openingsboek staat hier een andere zet.
 [gustav-k23afd2c5]
 gustav: [warmly] Zo straf je de fout van je tegenstander af.
 
+[gustav-kc9ac9e39]
+gustav: [warmly] Hier zat mat in. Heb je het gezien?
+
+[gustav-k739b6470]
+gustav: [warmly] Heb je het mat gezien dat nu dreigt?
+
+[gustav-k246dbbca]
+gustav: [warmly] Heb je gezien dat je pion in staat?
+
+[gustav-k5fe2f5d6]
+gustav: [warmly] Heb je gezien dat je paard in staat?
+
+[gustav-k9d4709e2]
+gustav: [warmly] Heb je gezien dat je loper in staat?
+
+[gustav-k9e4d300c]
+gustav: [warmly] Heb je gezien dat je toren in staat?
+
+[gustav-k3d3fe2a9]
+gustav: [warmly] Heb je gezien dat je dame in staat?
+
+[gustav-k5edf3fd3]
+gustav: [warmly] Heb je de vork gezien die nu komt?
+
+[gustav-k340fcf3d]
+gustav: [warmly] Heb je de spies gezien die nu komt?
+
+[gustav-k5ac5f336]
+gustav: [warmly] Heb je de penning gezien die nu komt?
+
+[gustav-kcaf9848b]
+gustav: [warmly] Heb je de ruil tot het einde doorgerekend?
+
+[gustav-kba90ab20]
+gustav: [warmly] Hoe ver heb je hier gerekend?
+
+[gustav-k1b5231dd]
+gustav: [warmly] Zoiets glipt zachtjes voorbij. Nu luisteren we goed.
+
+[gustav-k7025229b]
+gustav: [warmly] Eerst luisteren, dan zetten. Zo heb ik het geleerd.
+
+[gustav-kefc35de3]
+gustav: [warmly] Je was op de goede weg. Alleen de laatste toon ontbrak.
+
+[gustav-k76966b76]
+gustav: [warmly] Gehoord heb je het. Alleen klonk het beter dan het was.
+
+[gustav-kd3a1b7f2]
+gustav: [warmly] Zonder doel tast je in het duister. Dat ken ik goed.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Koning,
@@ -3805,6 +3856,57 @@ erna: [warmly] In het openingsboek staat hier een andere zet.
 
 [erna-k279fd237]
 erna: [warmly] Zo straf je de fout van je tegenstander af.
+
+[erna-kcc774e73]
+erna: [warmly] Hier zat mat in. Heb je het gezien?
+
+[erna-k8b98d572]
+erna: [warmly] Heb je het mat gezien dat nu dreigt?
+
+[erna-k0d6d6068]
+erna: [warmly] Heb je gezien dat je pion in staat?
+
+[erna-kad301c4c]
+erna: [warmly] Heb je gezien dat je paard in staat?
+
+[erna-kb28f16a4]
+erna: [warmly] Heb je gezien dat je loper in staat?
+
+[erna-kd77fe782]
+erna: [warmly] Heb je gezien dat je toren in staat?
+
+[erna-kae7d35a7]
+erna: [warmly] Heb je gezien dat je dame in staat?
+
+[erna-kc76cdf85]
+erna: [warmly] Heb je de vork gezien die nu komt?
+
+[erna-kc10e0a83]
+erna: [warmly] Heb je de spies gezien die nu komt?
+
+[erna-k985d6424]
+erna: [warmly] Heb je de penning gezien die nu komt?
+
+[erna-kbb25af6d]
+erna: [warmly] Heb je de ruil tot het einde doorgerekend?
+
+[erna-ka0277f26]
+erna: [warmly] Hoe ver heb je hier gerekend?
+
+[erna-kc3e80b69]
+erna: [warmly] Geeft niks, schat. Volgende keer zie je het.
+
+[erna-k4704b6c4]
+erna: [warmly] Niet zo haastig, schat. Even diep ademhalen helpt.
+
+[erna-k2e21cb61]
+erna: [warmly] Je hebt goed nagedacht, schat. Er ontbrak maar een stukje.
+
+[erna-kfdf9e310]
+erna: [warmly] Gezien heb je het, schat. Alleen de prijs was te hoog.
+
+[erna-kf7c01b3f]
+erna: [warmly] Dat ken ik, schat. Dan helpt een klein plan.
 
 [erna-k9e182447]
 zeigt: König
@@ -4335,6 +4437,57 @@ theo: [calmly] In het openingsboek staat hier een andere zet.
 [theo-k8467393d]
 theo: [calmly] Zo straf je de fout van je tegenstander af.
 
+[theo-kf763d361]
+theo: [calmly] Hier zat mat in. Heb je het gezien?
+
+[theo-ke2418e68]
+theo: [calmly] Heb je het mat gezien dat nu dreigt?
+
+[theo-k2a6a1512]
+theo: [calmly] Heb je gezien dat je pion in staat?
+
+[theo-k8f52461e]
+theo: [calmly] Heb je gezien dat je paard in staat?
+
+[theo-k6df9968a]
+theo: [calmly] Heb je gezien dat je loper in staat?
+
+[theo-k141aea74]
+theo: [calmly] Heb je gezien dat je toren in staat?
+
+[theo-k3f015f51]
+theo: [calmly] Heb je gezien dat je dame in staat?
+
+[theo-kb2d8af7b]
+theo: [calmly] Heb je de vork gezien die nu komt?
+
+[theo-k87089985]
+theo: [calmly] Heb je de spies gezien die nu komt?
+
+[theo-kfa14be2e]
+theo: [calmly] Heb je de penning gezien die nu komt?
+
+[theo-kc49beff3]
+theo: [calmly] Heb je de ruil tot het einde doorgerekend?
+
+[theo-k4fd88218]
+theo: [calmly] Hoe ver heb je hier gerekend?
+
+[theo-k3a5314f3]
+theo: [calmly] Goed om te weten. Eens kijken waar het zich verstopte.
+
+[theo-k10ec52a5]
+theo: [calmly] De hand was sneller dan het hoofd. Dat kun je oefenen.
+
+[theo-kf84bedd1]
+theo: [calmly] Het idee was er. Alleen nog één stap ontbrak.
+
+[theo-k5e70bd86]
+theo: [calmly] Gerekend heb je. Eens kijken wat de stelling aan het eind waard is.
+
+[theo-kf7b2498c]
+theo: [calmly] Dan ontbrak er misschien een doel. Laten we er een zoeken.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Koning,
@@ -4864,6 +5017,57 @@ fridolin: [dryly] In het openingsboek staat hier een andere zet.
 [fridolin-k6aa328e0]
 fridolin: [dryly] Zo straf je de fout van je tegenstander af.
 
+[fridolin-k7c46c574]
+fridolin: [dryly] Hier zat mat in. Heb je het gezien?
+
+[fridolin-k8ad696a7]
+fridolin: [dryly] Heb je het mat gezien dat nu dreigt?
+
+[fridolin-k150a6507]
+fridolin: [dryly] Heb je gezien dat je pion in staat?
+
+[fridolin-kcb060305]
+fridolin: [dryly] Heb je gezien dat je paard in staat?
+
+[fridolin-k2644dc1d]
+fridolin: [dryly] Heb je gezien dat je loper in staat?
+
+[fridolin-kb310002f]
+fridolin: [dryly] Heb je gezien dat je toren in staat?
+
+[fridolin-kdb8a0144]
+fridolin: [dryly] Heb je gezien dat je dame in staat?
+
+[fridolin-k6f8c8da4]
+fridolin: [dryly] Heb je de vork gezien die nu komt?
+
+[fridolin-k8ff7c6a4]
+fridolin: [dryly] Heb je de spies gezien die nu komt?
+
+[fridolin-k5dbe7c9b]
+fridolin: [dryly] Heb je de penning gezien die nu komt?
+
+[fridolin-k844fe640]
+fridolin: [dryly] Heb je de ruil tot het einde doorgerekend?
+
+[fridolin-k05b8fc91]
+fridolin: [dryly] Hoe ver heb je hier gerekend?
+
+[fridolin-k1248af74]
+fridolin: [dryly] Een eerlijk woord. Dan nu graag goed kijken.
+
+[fridolin-k23ada0af]
+fridolin: [dryly] Eerst denken, dan zetten. De volgorde is belangrijk.
+
+[fridolin-kbf88181b]
+fridolin: [dryly] Er is gerekend, dat prijs ik. Alleen het einde ontbrak nog.
+
+[fridolin-kc776383d]
+fridolin: [dryly] Gezien was het. Alleen het oordeel was te vriendelijk.
+
+[fridolin-kcc7685a6]
+fridolin: [dryly] Een zet zonder doel. Dat verhelpen we nu.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Koning,
@@ -5392,6 +5596,57 @@ irina: [coolly] In het openingsboek staat hier een andere zet.
 
 [irina-k461f49f8]
 irina: [coolly] Zo straf je de fout van je tegenstander af.
+
+[irina-ka5c5827c]
+irina: [coolly] Hier zat mat in. Heb je het gezien?
+
+[irina-kf7bc581f]
+irina: [coolly] Heb je het mat gezien dat nu dreigt?
+
+[irina-k7b4c1c0f]
+irina: [coolly] Heb je gezien dat je pion in staat?
+
+[irina-k6afdcc2d]
+irina: [coolly] Heb je gezien dat je paard in staat?
+
+[irina-k29ba7c85]
+irina: [coolly] Heb je gezien dat je loper in staat?
+
+[irina-k7434c8b7]
+irina: [coolly] Heb je gezien dat je toren in staat?
+
+[irina-kb05276ac]
+irina: [coolly] Heb je gezien dat je dame in staat?
+
+[irina-k308350ac]
+irina: [coolly] Heb je de vork gezien die nu komt?
+
+[irina-k5e3eab8c]
+irina: [coolly] Heb je de spies gezien die nu komt?
+
+[irina-kfc148d73]
+irina: [coolly] Heb je de penning gezien die nu komt?
+
+[irina-k1ecd5888]
+irina: [coolly] Heb je de ruil tot het einde doorgerekend?
+
+[irina-kd6b979e9]
+irina: [coolly] Hoe ver heb je hier gerekend?
+
+[irina-kc678d833]
+irina: [coolly] Over het hoofd gezien. Kijk nu.
+
+[irina-kfab4ec02]
+irina: [coolly] Te snel. Eerst controleren, dan zetten.
+
+[irina-k3c3efc1c]
+irina: [coolly] Gerekend, maar te kort. Eén zet meer.
+
+[irina-k9d93637b]
+irina: [coolly] Gezien, maar verkeerd beoordeeld. Vergelijk het einde.
+
+[irina-k78d19c7b]
+irina: [coolly] Geen plan. Dus zoeken we er een.
 
 [irina-k7d03effc]
 zeigt: König

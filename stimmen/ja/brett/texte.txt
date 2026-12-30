@@ -3253,6 +3253,57 @@ gustav: [warmly] 定跡の本では、ここは別の手です。
 [gustav-k6a4ed1e0]
 gustav: [warmly] 相手のミスをとがめたね。
 
+[gustav-ka8e5e87f]
+gustav: [warmly] ここには詰みがありました。見えていましたか？
+
+[gustav-k8251eda2]
+gustav: [warmly] いま狙われている詰みは見えていましたか？
+
+[gustav-kd75208df]
+gustav: [warmly] ポーンがただで取られるのは見えていましたか？
+
+[gustav-k8d71a882]
+gustav: [warmly] ナイトがただで取られるのは見えていましたか？
+
+[gustav-k540576af]
+gustav: [warmly] ビショップがただで取られるのは見えていましたか？
+
+[gustav-k71c67eea]
+gustav: [warmly] ルークがただで取られるのは見えていましたか？
+
+[gustav-k0b726ee5]
+gustav: [warmly] クイーンがただで取られるのは見えていましたか？
+
+[gustav-k83346720]
+gustav: [warmly] このあとのフォークは見えていましたか？
+
+[gustav-k39d61781]
+gustav: [warmly] このあとのスキュアは見えていましたか？
+
+[gustav-k8728aaa2]
+gustav: [warmly] このあとのピンは見えていましたか？
+
+[gustav-kdbe6387a]
+gustav: [warmly] この交換を最後まで読みましたか？
+
+[gustav-k4ee6f51d]
+gustav: [warmly] ここではどこまで読みましたか？
+
+[gustav-k1c78c13f]
+gustav: [warmly] そういうものは静かに通り過ぎる。今度はよく耳を澄まそう。
+
+[gustav-kd2b20f71]
+gustav: [warmly] まず耳を澄まし、それから指す。そう教わったものだ。
+
+[gustav-k7e493ae2]
+gustav: [warmly] 道は合っていた。最後の一音が足りなかっただけだ。
+
+[gustav-k8c3485ed]
+gustav: [warmly] 聞こえてはいた。ただ、実際より良く響いたのだ。
+
+[gustav-k75a8600b]
+gustav: [warmly] 目標がなければ、暗闇で手探りだ。それはよく知っている。
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: キング、
@@ -3781,6 +3832,57 @@ erna: [warmly] 定跡の本では、ここは別の手です。
 
 [erna-k76af1bca]
 erna: [warmly] 相手のミスをとがめたね。
+
+[erna-k6075fc1d]
+erna: [warmly] ここには詰みがありました。見えていましたか？
+
+[erna-ke4c868b0]
+erna: [warmly] いま狙われている詰みは見えていましたか？
+
+[erna-k0066d79d]
+erna: [warmly] ポーンがただで取られるのは見えていましたか？
+
+[erna-k8a180da8]
+erna: [warmly] ナイトがただで取られるのは見えていましたか？
+
+[erna-k561c5b1d]
+erna: [warmly] ビショップがただで取られるのは見えていましたか？
+
+[erna-kbf0b6224]
+erna: [warmly] ルークがただで取られるのは見えていましたか？
+
+[erna-kd02e67d3]
+erna: [warmly] クイーンがただで取られるのは見えていましたか？
+
+[erna-k9371cb12]
+erna: [warmly] このあとのフォークは見えていましたか？
+
+[erna-k5e87e743]
+erna: [warmly] このあとのスキュアは見えていましたか？
+
+[erna-k983ce044]
+erna: [warmly] このあとのピンは見えていましたか？
+
+[erna-k89db46d0]
+erna: [warmly] この交換を最後まで読みましたか？
+
+[erna-k219dd187]
+erna: [warmly] ここではどこまで読みましたか？
+
+[erna-k966a4cd3]
+erna: [warmly] 大丈夫よ。次はきっと見えるわ。
+
+[erna-k8a35c1d5]
+erna: [warmly] そんなに急がないで。ひと呼吸おくといいわ。
+
+[erna-kde5f0aef]
+erna: [warmly] よく考えたわね。ほんの少し足りなかっただけよ。
+
+[erna-kb95d449d]
+erna: [warmly] ちゃんと見えていたのね。ただ、代償が大きすぎたの。
+
+[erna-kf2e27c1a]
+erna: [warmly] その気持ち、わかるわ。小さな計画があるといいのよ。
 
 [erna-k9e182447]
 zeigt: König
@@ -4311,6 +4413,57 @@ theo: [calmly] 定跡の本では、ここは別の手です。
 [theo-kea764668]
 theo: [calmly] 相手のミスをとがめたね。
 
+[theo-kf4d7c777]
+theo: [calmly] ここには詰みがありました。見えていましたか？
+
+[theo-kf9a4704a]
+theo: [calmly] いま狙われている詰みは見えていましたか？
+
+[theo-kb5325b27]
+theo: [calmly] ポーンがただで取られるのは見えていましたか？
+
+[theo-kc0eea60a]
+theo: [calmly] ナイトがただで取られるのは見えていましたか？
+
+[theo-k6b1fea17]
+theo: [calmly] ビショップがただで取られるのは見えていましたか？
+
+[theo-k24413ce2]
+theo: [calmly] ルークがただで取られるのは見えていましたか？
+
+[theo-k58df6dfd]
+theo: [calmly] クイーンがただで取られるのは見えていましたか？
+
+[theo-k2afba228]
+theo: [calmly] このあとのフォークは見えていましたか？
+
+[theo-k7ecd3a99]
+theo: [calmly] このあとのスキュアは見えていましたか？
+
+[theo-k6e3ea41a]
+theo: [calmly] このあとのピンは見えていましたか？
+
+[theo-kccecedf2]
+theo: [calmly] この交換を最後まで読みましたか？
+
+[theo-k04841535]
+theo: [calmly] ここではどこまで読みましたか？
+
+[theo-kdaa79e85]
+theo: [calmly] なるほど。どこに隠れていたか見てみよう。
+
+[theo-k468613f9]
+theo: [calmly] 手が頭より速かったね。これは練習できるよ。
+
+[theo-k1d8b44b2]
+theo: [calmly] 考えはよかったよ。あと一歩だけ足りなかったんだ。
+
+[theo-k052575dc]
+theo: [calmly] 読みは入れたね。最後の局面がどれくらい良いのか見てみよう。
+
+[theo-kf84cd45b]
+theo: [calmly] じゃあ、目標がなかったのかも。一緒に探そう。
+
 [theo-ke229dd91]
 zeigt: König
 theo: キング、
@@ -4840,6 +4993,57 @@ fridolin: [dryly] 定跡の本では、ここは別の手です。
 [fridolin-k4299ba0f]
 fridolin: [dryly] 相手のミスをとがめたね。
 
+[fridolin-k64254e50]
+fridolin: [dryly] ここには詰みがありました。見えていましたか？
+
+[fridolin-kd856fe61]
+fridolin: [dryly] いま狙われている詰みは見えていましたか？
+
+[fridolin-kc35fb700]
+fridolin: [dryly] ポーンがただで取られるのは見えていましたか？
+
+[fridolin-ka0dfdb6d]
+fridolin: [dryly] ナイトがただで取られるのは見えていましたか？
+
+[fridolin-kaea8b2f0]
+fridolin: [dryly] ビショップがただで取られるのは見えていましたか？
+
+[fridolin-kd0ef6135]
+fridolin: [dryly] ルークがただで取られるのは見えていましたか？
+
+[fridolin-k0d321f34]
+fridolin: [dryly] クイーンがただで取られるのは見えていましたか？
+
+[fridolin-k5a80301d]
+fridolin: [dryly] このあとのフォークは見えていましたか？
+
+[fridolin-kb28c2c2c]
+fridolin: [dryly] このあとのスキュアは見えていましたか？
+
+[fridolin-k39dc3d03]
+fridolin: [dryly] このあとのピンは見えていましたか？
+
+[fridolin-k2864464d]
+fridolin: [dryly] この交換を最後まで読みましたか？
+
+[fridolin-k5f64f604]
+fridolin: [dryly] ここではどこまで読みましたか？
+
+[fridolin-k6856c637]
+fridolin: [dryly] 正直なお答えです。では、よくご覧ください。
+
+[fridolin-k4f1cf6b1]
+fridolin: [dryly] まず考え、それから指す。順番が大切です。
+
+[fridolin-kb79adf00]
+fridolin: [dryly] 読みを入れた点は評価します。最後だけが足りませんでした。
+
+[fridolin-k19f3791b]
+fridolin: [dryly] 見えてはいました。ただ、判断が甘すぎました。
+
+[fridolin-k94d236a3]
+fridolin: [dryly] 目的のない一手です。今から直しましょう。
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: キング、
@@ -5368,6 +5572,57 @@ irina: [coolly] 定跡の本では、ここは別の手です。
 
 [irina-k8d270cf7]
 irina: [coolly] 相手のミスをとがめたね。
+
+[irina-kc4993ba8]
+irina: [coolly] ここには詰みがありました。見えていましたか？
+
+[irina-ke5c0c3e9]
+irina: [coolly] いま狙われている詰みは見えていましたか？
+
+[irina-kd7358788]
+irina: [coolly] ポーンがただで取られるのは見えていましたか？
+
+[irina-k1fb15d95]
+irina: [coolly] ナイトがただで取られるのは見えていましたか？
+
+[irina-k5ae910d8]
+irina: [coolly] ビショップがただで取られるのは見えていましたか？
+
+[irina-kfb2d698d]
+irina: [coolly] ルークがただで取られるのは見えていましたか？
+
+[irina-kbda06cac]
+irina: [coolly] クイーンがただで取られるのは見えていましたか？
+
+[irina-k96899b85]
+irina: [coolly] このあとのフォークは見えていましたか？
+
+[irina-ke2ec3724]
+irina: [coolly] このあとのスキュアは見えていましたか？
+
+[irina-k8d74dd7b]
+irina: [coolly] このあとのピンは見えていましたか？
+
+[irina-k24e5ee65]
+irina: [coolly] この交換を最後まで読みましたか？
+
+[irina-k0605b69c]
+irina: [coolly] ここではどこまで読みましたか？
+
+[irina-k1a815eef]
+irina: [coolly] 見落とし。今、見て。
+
+[irina-k1bd7a1d2]
+irina: [coolly] 速すぎる。まず確認、それから指す。
+
+[irina-ka410dc0f]
+irina: [coolly] 読んだが、浅い。あと一手。
+
+[irina-k561cf160]
+irina: [coolly] 見えたが、評価が違う。最後を比べて。
+
+[irina-k3bb3aad8]
+irina: [coolly] 計画なし。では探す。
 
 [irina-k7d03effc]
 zeigt: König

@@ -3277,6 +3277,57 @@ gustav: [warmly] W książce debiutowej jest tu inny ruch.
 [gustav-kd7e20f31]
 gustav: [warmly] W ten sposób karzesz błąd przeciwnika.
 
+[gustav-ka281e63b]
+gustav: [warmly] Tu był mat. Udało się go zauważyć?
+
+[gustav-k0ec6c7ec]
+gustav: [warmly] Udało się zauważyć mata, który teraz grozi?
+
+[gustav-k78b3b9d5]
+gustav: [warmly] Udało się zauważyć, że twój pion wisi?
+
+[gustav-k6cdadd09]
+gustav: [warmly] Udało się zauważyć, że twój skoczek wisi?
+
+[gustav-k33b541f8]
+gustav: [warmly] Udało się zauważyć, że twój goniec wisi?
+
+[gustav-k1400f24a]
+gustav: [warmly] Udało się zauważyć, że twoja wieża wisi?
+
+[gustav-k92955104]
+gustav: [warmly] Udało się zauważyć, że twój hetman wisi?
+
+[gustav-k5e2c765a]
+gustav: [warmly] Udało się zauważyć widełki, które teraz przyjdą?
+
+[gustav-k9ea0b2d6]
+gustav: [warmly] Udało się zauważyć szpilę, która teraz przyjdzie?
+
+[gustav-k83aaac37]
+gustav: [warmly] Udało się zauważyć związanie, które teraz przyjdzie?
+
+[gustav-k9debc01a]
+gustav: [warmly] Udało się policzyć wymianę do końca?
+
+[gustav-k1322259d]
+gustav: [warmly] Jak daleko udało się tu policzyć?
+
+[gustav-k409e6cb9]
+gustav: [warmly] Takie rzeczy przemykają po cichu. Teraz posłuchajmy uważnie.
+
+[gustav-k30e532d6]
+gustav: [warmly] Najpierw słuchać, potem grać. Tak mnie uczono.
+
+[gustav-k2c43500b]
+gustav: [warmly] To była dobra droga. Zabrakło tylko ostatniej nuty.
+
+[gustav-kaafbd8ff]
+gustav: [warmly] Było to słychać. Tylko brzmiało lepiej, niż było.
+
+[gustav-ka9720c07]
+gustav: [warmly] Bez celu człowiek błądzi po omacku. Dobrze to znam.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Król,
@@ -3805,6 +3856,57 @@ erna: [warmly] W książce debiutowej jest tu inny ruch.
 
 [erna-k237aabd3]
 erna: [warmly] W ten sposób karzesz błąd przeciwnika.
+
+[erna-kfb98e58d]
+erna: [warmly] Tu był mat. Udało się go zauważyć?
+
+[erna-kf148f496]
+erna: [warmly] Udało się zauważyć mata, który teraz grozi?
+
+[erna-k65652cbf]
+erna: [warmly] Udało się zauważyć, że twój pion wisi?
+
+[erna-ke5d5f7d7]
+erna: [warmly] Udało się zauważyć, że twój skoczek wisi?
+
+[erna-ke5f7d182]
+erna: [warmly] Udało się zauważyć, że twój goniec wisi?
+
+[erna-kd5ee2ca4]
+erna: [warmly] Udało się zauważyć, że twoja wieża wisi?
+
+[erna-k19275ac2]
+erna: [warmly] Udało się zauważyć, że twój hetman wisi?
+
+[erna-k66fa1168]
+erna: [warmly] Udało się zauważyć widełki, które teraz przyjdą?
+
+[erna-k379c4a6c]
+erna: [warmly] Udało się zauważyć szpilę, która teraz przyjdzie?
+
+[erna-k11591bf9]
+erna: [warmly] Udało się zauważyć związanie, które teraz przyjdzie?
+
+[erna-k5ddfe5ac]
+erna: [warmly] Udało się policzyć wymianę do końca?
+
+[erna-k07eeac5b]
+erna: [warmly] Jak daleko udało się tu policzyć?
+
+[erna-k57bf705d]
+erna: [warmly] Nic nie szkodzi, kochanie. Następnym razem to zobaczysz.
+
+[erna-k5f294f11]
+erna: [warmly] Nie tak szybko, kochanie. Jeden głęboki oddech pomaga.
+
+[erna-kc3b6e630]
+erna: [warmly] To było dobrze przemyślane, kochanie. Zabrakło tylko odrobiny.
+
+[erna-kfe314bb3]
+erna: [warmly] Było to widać, kochanie. Tylko cena była za wysoka.
+
+[erna-k84aa6bbd]
+erna: [warmly] Znam to, kochanie. Wtedy pomaga mały plan.
 
 [erna-k9e182447]
 zeigt: König
@@ -4335,6 +4437,57 @@ theo: [calmly] W książce debiutowej jest tu inny ruch.
 [theo-k9622b8e9]
 theo: [calmly] W ten sposób karzesz błąd przeciwnika.
 
+[theo-kef9334f3]
+theo: [calmly] Tu był mat. Udało się go zauważyć?
+
+[theo-k5d235e34]
+theo: [calmly] Udało się zauważyć mata, który teraz grozi?
+
+[theo-kec6be45d]
+theo: [calmly] Udało się zauważyć, że twój pion wisi?
+
+[theo-kc4306531]
+theo: [calmly] Udało się zauważyć, że twój skoczek wisi?
+
+[theo-k11ce8ca0]
+theo: [calmly] Udało się zauważyć, że twój goniec wisi?
+
+[theo-k040b5f32]
+theo: [calmly] Udało się zauważyć, że twoja wieża wisi?
+
+[theo-ke9d9912c]
+theo: [calmly] Udało się zauważyć, że twój hetman wisi?
+
+[theo-k312bfa22]
+theo: [calmly] Udało się zauważyć widełki, które teraz przyjdą?
+
+[theo-k60c263ee]
+theo: [calmly] Udało się zauważyć szpilę, która teraz przyjdzie?
+
+[theo-k15f9fb0f]
+theo: [calmly] Udało się zauważyć związanie, które teraz przyjdzie?
+
+[theo-kb0205d72]
+theo: [calmly] Udało się policzyć wymianę do końca?
+
+[theo-ked0742f5]
+theo: [calmly] Jak daleko udało się tu policzyć?
+
+[theo-kec51c6c2]
+theo: [calmly] Dobrze wiedzieć. Zobaczmy, gdzie to się ukryło.
+
+[theo-kc01b45a7]
+theo: [calmly] Ręka była szybsza niż głowa. To da się wyćwiczyć.
+
+[theo-k1746371e]
+theo: [calmly] Pomysł był. Zabrakło tylko jednego kroku.
+
+[theo-k4e359a6d]
+theo: [calmly] Liczenie było. Zobaczmy, ile warta jest pozycja na końcu.
+
+[theo-k545cecd8]
+theo: [calmly] Więc może brakowało celu. Poszukajmy go.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Król,
@@ -4864,6 +5017,57 @@ fridolin: [dryly] W książce debiutowej jest tu inny ruch.
 [fridolin-ka8145740]
 fridolin: [dryly] W ten sposób karzesz błąd przeciwnika.
 
+[fridolin-k13ea2dea]
+fridolin: [dryly] Tu był mat. Udało się go zauważyć?
+
+[fridolin-kbdabdfe3]
+fridolin: [dryly] Udało się zauważyć mata, który teraz grozi?
+
+[fridolin-k1208f66a]
+fridolin: [dryly] Udało się zauważyć, że twój pion wisi?
+
+[fridolin-k9d9d8f64]
+fridolin: [dryly] Udało się zauważyć, że twój skoczek wisi?
+
+[fridolin-k6a707323]
+fridolin: [dryly] Udało się zauważyć, że twój goniec wisi?
+
+[fridolin-k058f3dd9]
+fridolin: [dryly] Udało się zauważyć, że twoja wieża wisi?
+
+[fridolin-ke915d97b]
+fridolin: [dryly] Udało się zauważyć, że twój hetman wisi?
+
+[fridolin-k1f43bbc3]
+fridolin: [dryly] Udało się zauważyć widełki, które teraz przyjdą?
+
+[fridolin-kbb227773]
+fridolin: [dryly] Udało się zauważyć szpilę, która teraz przyjdzie?
+
+[fridolin-kf48a13c0]
+fridolin: [dryly] Udało się zauważyć związanie, które teraz przyjdzie?
+
+[fridolin-k11996e73]
+fridolin: [dryly] Udało się policzyć wymianę do końca?
+
+[fridolin-k77740406]
+fridolin: [dryly] Jak daleko udało się tu policzyć?
+
+[fridolin-k2f8dbe7b]
+fridolin: [dryly] Szczera odpowiedź. A teraz proszę patrzeć uważnie.
+
+[fridolin-k6cc0cd86]
+fridolin: [dryly] Najpierw myśleć, potem grać. Kolejność ma znaczenie.
+
+[fridolin-k35774625]
+fridolin: [dryly] Było liczenie, i to chwalę. Zabrakło tylko końca.
+
+[fridolin-k517789d6]
+fridolin: [dryly] Dostrzeżone było dobrze. Tylko ocena wypadła zbyt łagodnie.
+
+[fridolin-k4434efa2]
+fridolin: [dryly] Ruch bez celu. Zaraz temu zaradzimy.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Król,
@@ -5392,6 +5596,57 @@ irina: [coolly] W książce debiutowej jest tu inny ruch.
 
 [irina-kdacaec38]
 irina: [coolly] W ten sposób karzesz błąd przeciwnika.
+
+[irina-k685856a2]
+irina: [coolly] Tu był mat. Udało się go zauważyć?
+
+[irina-k455e312b]
+irina: [coolly] Udało się zauważyć mata, który teraz grozi?
+
+[irina-k55d0b272]
+irina: [coolly] Udało się zauważyć, że twój pion wisi?
+
+[irina-k722ee94c]
+irina: [coolly] Udało się zauważyć, że twój skoczek wisi?
+
+[irina-k7ff9b9eb]
+irina: [coolly] Udało się zauważyć, że twój goniec wisi?
+
+[irina-k90fbbb01]
+irina: [coolly] Udało się zauważyć, że twoja wieża wisi?
+
+[irina-k143fb403]
+irina: [coolly] Udało się zauważyć, że twój hetman wisi?
+
+[irina-kad289b2b]
+irina: [coolly] Udało się zauważyć widełki, które teraz przyjdą?
+
+[irina-kce6e050b]
+irina: [coolly] Udało się zauważyć szpilę, która teraz przyjdzie?
+
+[irina-kd9c141f8]
+irina: [coolly] Udało się zauważyć związanie, które teraz przyjdzie?
+
+[irina-k6ce071cb]
+irina: [coolly] Udało się policzyć wymianę do końca?
+
+[irina-k8183435e]
+irina: [coolly] Jak daleko udało się tu policzyć?
+
+[irina-k132d7108]
+irina: [coolly] Przeoczone. Teraz patrz.
+
+[irina-k2b439d50]
+irina: [coolly] Za szybko. Najpierw sprawdź, potem graj.
+
+[irina-k300ca849]
+irina: [coolly] Policzone, ale za krótko. Jeden ruch dalej.
+
+[irina-kfa7a3860]
+irina: [coolly] Dostrzeżone, ale źle ocenione. Porównaj koniec.
+
+[irina-kce856b39]
+irina: [coolly] Bez planu. Więc szukamy.
 
 [irina-k7d03effc]
 zeigt: König

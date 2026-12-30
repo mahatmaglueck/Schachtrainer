@@ -3277,6 +3277,57 @@ gustav: [warmly] Le livre d’ouvertures donne ici un autre coup.
 [gustav-k243612d7]
 gustav: [warmly] Tu punis ainsi l’erreur de ton adversaire.
 
+[gustav-k50a869e3]
+gustav: [warmly] Il y avait un mat ici. L’as-tu vu ?
+
+[gustav-k7431f67b]
+gustav: [warmly] As-tu vu le mat qui menace maintenant ?
+
+[gustav-k0cc7b717]
+gustav: [warmly] As-tu vu que ton pion est en prise ?
+
+[gustav-k75457352]
+gustav: [warmly] As-tu vu que ton cavalier est en prise ?
+
+[gustav-ka0c0b18b]
+gustav: [warmly] As-tu vu que ton fou est en prise ?
+
+[gustav-k8c6c455b]
+gustav: [warmly] As-tu vu que ta tour est en prise ?
+
+[gustav-k48c55f9a]
+gustav: [warmly] As-tu vu que ta dame est en prise ?
+
+[gustav-kdb03986f]
+gustav: [warmly] As-tu vu la fourchette qui arrive ?
+
+[gustav-k3d18d3ea]
+gustav: [warmly] As-tu vu l’enfilade qui arrive ?
+
+[gustav-k31a4ee98]
+gustav: [warmly] As-tu vu le clouage qui arrive ?
+
+[gustav-ka50daf8e]
+gustav: [warmly] As-tu calculé l’échange jusqu’au bout ?
+
+[gustav-kc75874c7]
+gustav: [warmly] Jusqu’où as-tu calculé ici ?
+
+[gustav-k64307e84]
+gustav: [warmly] Ces choses-là passent sans bruit. Maintenant, écoutons bien.
+
+[gustav-ke7438ea8]
+gustav: [warmly] Écouter d’abord, jouer ensuite. C’est ce qu’on m’a appris.
+
+[gustav-k7962eb77]
+gustav: [warmly] Tu étais sur le bon chemin. Il ne manquait que la dernière note.
+
+[gustav-kd85585b5]
+gustav: [warmly] Tu l’avais entendu. Mais ça sonnait mieux que ce n’était.
+
+[gustav-k14652f59]
+gustav: [warmly] Sans but, on avance à tâtons. Je connais bien cela.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Roi,
@@ -3805,6 +3856,57 @@ erna: [warmly] Le livre d’ouvertures donne ici un autre coup.
 
 [erna-k7399d061]
 erna: [warmly] Tu punis ainsi l’erreur de ton adversaire.
+
+[erna-k1900c1d5]
+erna: [warmly] Il y avait un mat ici. L’as-tu vu ?
+
+[erna-k45ee16a5]
+erna: [warmly] As-tu vu le mat qui menace maintenant ?
+
+[erna-k5f672b31]
+erna: [warmly] As-tu vu que ton pion est en prise ?
+
+[erna-kf01d56b0]
+erna: [warmly] As-tu vu que ton cavalier est en prise ?
+
+[erna-kc7a439a1]
+erna: [warmly] As-tu vu que ton fou est en prise ?
+
+[erna-kfb341d79]
+erna: [warmly] As-tu vu que ta tour est en prise ?
+
+[erna-kea517178]
+erna: [warmly] As-tu vu que ta dame est en prise ?
+
+[erna-k17cbcd71]
+erna: [warmly] As-tu vu la fourchette qui arrive ?
+
+[erna-k89692f74]
+erna: [warmly] As-tu vu l’enfilade qui arrive ?
+
+[erna-k9a2c26da]
+erna: [warmly] As-tu vu le clouage qui arrive ?
+
+[erna-k431ef10c]
+erna: [warmly] As-tu calculé l’échange jusqu’au bout ?
+
+[erna-kf17dd949]
+erna: [warmly] Jusqu’où as-tu calculé ici ?
+
+[erna-k0c068806]
+erna: [warmly] Ce n’est rien, mon petit cœur. La prochaine fois, tu le verras.
+
+[erna-k3413c51b]
+erna: [warmly] Pas si vite, mon petit cœur. Une bonne respiration, ça aide.
+
+[erna-kdf01c619]
+erna: [warmly] Tu as bien réfléchi, mon petit cœur. Il manquait juste un petit bout.
+
+[erna-k550fc954]
+erna: [warmly] Tu l’avais vu, mon petit cœur. C’est juste que le prix était trop élevé.
+
+[erna-kbf798ea2]
+erna: [warmly] Je connais ça, mon petit cœur. Un petit plan aide alors.
 
 [erna-k9e182447]
 zeigt: König
@@ -4335,6 +4437,57 @@ theo: [calmly] Le livre d’ouvertures donne ici un autre coup.
 [theo-kdbe5c2bf]
 theo: [calmly] Tu punis ainsi l’erreur de ton adversaire.
 
+[theo-kbe10ae1b]
+theo: [calmly] Il y avait un mat ici. L’as-tu vu ?
+
+[theo-kccde2bc3]
+theo: [calmly] As-tu vu le mat qui menace maintenant ?
+
+[theo-kcf80ec7f]
+theo: [calmly] As-tu vu que ton pion est en prise ?
+
+[theo-k8cb2474a]
+theo: [calmly] As-tu vu que ton cavalier est en prise ?
+
+[theo-k5fa3ad83]
+theo: [calmly] As-tu vu que ton fou est en prise ?
+
+[theo-k50bd1353]
+theo: [calmly] As-tu vu que ta tour est en prise ?
+
+[theo-k6ae676f2]
+theo: [calmly] As-tu vu que ta dame est en prise ?
+
+[theo-k2f43a127]
+theo: [calmly] As-tu vu la fourchette qui arrive ?
+
+[theo-k18fcc332]
+theo: [calmly] As-tu vu l’enfilade qui arrive ?
+
+[theo-ke92b9d40]
+theo: [calmly] As-tu vu le clouage qui arrive ?
+
+[theo-k7a154126]
+theo: [calmly] As-tu calculé l’échange jusqu’au bout ?
+
+[theo-kcc308b4f]
+theo: [calmly] Jusqu’où as-tu calculé ici ?
+
+[theo-k997293a2]
+theo: [calmly] Bon à savoir. Voyons où ça se cachait.
+
+[theo-k547c03d2]
+theo: [calmly] La main est allée plus vite que la tête. Ça se travaille.
+
+[theo-k33bb9ba1]
+theo: [calmly] L’idée était là. Il manquait juste un pas de plus.
+
+[theo-k28d9c40a]
+theo: [calmly] Tu as calculé. Voyons ce que vaut la position à la fin.
+
+[theo-k8819539c]
+theo: [calmly] Alors il manquait peut-être un but. Cherchons-en un.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Roi,
@@ -4864,6 +5017,57 @@ fridolin: [dryly] Le livre d’ouvertures donne ici un autre coup.
 [fridolin-k5d77c7d4]
 fridolin: [dryly] Tu punis ainsi l’erreur de ton adversaire.
 
+[fridolin-k01f294f6]
+fridolin: [dryly] Il y avait un mat ici. L’as-tu vu ?
+
+[fridolin-kdc64949e]
+fridolin: [dryly] As-tu vu le mat qui menace maintenant ?
+
+[fridolin-kb44d44f0]
+fridolin: [dryly] As-tu vu que ton pion est en prise ?
+
+[fridolin-k33976251]
+fridolin: [dryly] As-tu vu que ton cavalier est en prise ?
+
+[fridolin-k5bedc6be]
+fridolin: [dryly] As-tu vu que ton fou est en prise ?
+
+[fridolin-k6d4af416]
+fridolin: [dryly] As-tu vu que ta tour est en prise ?
+
+[fridolin-k363a4f6f]
+fridolin: [dryly] As-tu vu que ta dame est en prise ?
+
+[fridolin-k9cfb702a]
+fridolin: [dryly] As-tu vu la fourchette qui arrive ?
+
+[fridolin-k6a1507e5]
+fridolin: [dryly] As-tu vu l’enfilade qui arrive ?
+
+[fridolin-k36bb1ec7]
+fridolin: [dryly] As-tu vu le clouage qui arrive ?
+
+[fridolin-kcaf88ffb]
+fridolin: [dryly] As-tu calculé l’échange jusqu’au bout ?
+
+[fridolin-kcd44a794]
+fridolin: [dryly] Jusqu’où as-tu calculé ici ?
+
+[fridolin-k46e05aad]
+fridolin: [dryly] Une réponse honnête. Alors regardons de près, je vous prie.
+
+[fridolin-kab6bec85]
+fridolin: [dryly] Réfléchir d’abord, jouer ensuite. L’ordre a son importance.
+
+[fridolin-k613efa03]
+fridolin: [dryly] Il y a eu du calcul, je le salue. Il ne manquait que la fin.
+
+[fridolin-kd6280140]
+fridolin: [dryly] Le coup était bien vu. Seul le jugement était trop aimable.
+
+[fridolin-kc63d7769]
+fridolin: [dryly] Un coup sans but. Nous allons y remédier.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Roi,
@@ -5392,6 +5596,57 @@ irina: [coolly] Le livre d’ouvertures donne ici un autre coup.
 
 [irina-k1252d8dc]
 irina: [coolly] Tu punis ainsi l’erreur de ton adversaire.
+
+[irina-k8ba742ce]
+irina: [coolly] Il y avait un mat ici. L’as-tu vu ?
+
+[irina-k02468d66]
+irina: [coolly] As-tu vu le mat qui menace maintenant ?
+
+[irina-k78f57a38]
+irina: [coolly] As-tu vu que ton pion est en prise ?
+
+[irina-k93180549]
+irina: [coolly] As-tu vu que ton cavalier est en prise ?
+
+[irina-kcd30c736]
+irina: [coolly] As-tu vu que ton fou est en prise ?
+
+[irina-kd5124b2e]
+irina: [coolly] As-tu vu que ta tour est en prise ?
+
+[irina-kd8c371c7]
+irina: [coolly] As-tu vu que ta dame est en prise ?
+
+[irina-kd0739aa2]
+irina: [coolly] As-tu vu la fourchette qui arrive ?
+
+[irina-k73154e2d]
+irina: [coolly] As-tu vu l’enfilade qui arrive ?
+
+[irina-k8e59bf0f]
+irina: [coolly] As-tu vu le clouage qui arrive ?
+
+[irina-k2761c3b3]
+irina: [coolly] As-tu calculé l’échange jusqu’au bout ?
+
+[irina-k6429cfdc]
+irina: [coolly] Jusqu’où as-tu calculé ici ?
+
+[irina-kdd951b8e]
+irina: [coolly] Pas vu. Regarde maintenant.
+
+[irina-k33142d38]
+irina: [coolly] Trop vite. Vérifie, puis joue.
+
+[irina-k1f3b90e9]
+irina: [coolly] Calculé, mais trop court. Un coup de plus.
+
+[irina-k4aa56bbe]
+irina: [coolly] Vu, mais mal évalué. Compare la fin.
+
+[irina-k3ba67bfd]
+irina: [coolly] Pas de plan. Alors cherchons-en un.
 
 [irina-k7d03effc]
 zeigt: König

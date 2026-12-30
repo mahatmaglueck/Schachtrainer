@@ -3277,6 +3277,57 @@ gustav: [warmly] El libro de aperturas propone aquí otra jugada.
 [gustav-kf722258b]
 gustav: [warmly] Así castigas el error de tu rival.
 
+[gustav-kee38a694]
+gustav: [warmly] Aquí había un mate. ¿Lo viste?
+
+[gustav-k9ef806e1]
+gustav: [warmly] ¿Viste el mate que ahora amenaza?
+
+[gustav-kd8e6745e]
+gustav: [warmly] ¿Viste que tu peón está colgado?
+
+[gustav-k775b6753]
+gustav: [warmly] ¿Viste que tu caballo está colgado?
+
+[gustav-k8a3b0ead]
+gustav: [warmly] ¿Viste que tu alfil está colgado?
+
+[gustav-k39f693c7]
+gustav: [warmly] ¿Viste que tu torre está colgada?
+
+[gustav-k57a76182]
+gustav: [warmly] ¿Viste que tu dama está colgada?
+
+[gustav-ke47ce4eb]
+gustav: [warmly] ¿Viste la horquilla que viene ahora?
+
+[gustav-k9b992a2a]
+gustav: [warmly] ¿Viste la enfilada que viene ahora?
+
+[gustav-ka40f70d8]
+gustav: [warmly] ¿Viste la clavada que viene ahora?
+
+[gustav-k89448e52]
+gustav: [warmly] ¿Calculaste el cambio hasta el final?
+
+[gustav-k5b34db69]
+gustav: [warmly] ¿Hasta dónde calculaste aquí?
+
+[gustav-kc090dbd2]
+gustav: [warmly] Esas cosas pasan en silencio. Ahora escuchemos con atención.
+
+[gustav-k1d4b09a4]
+gustav: [warmly] Primero escuchar, luego mover. Así me lo enseñaron.
+
+[gustav-k196ad6ed]
+gustav: [warmly] Ibas por buen camino. Solo faltaba la última nota.
+
+[gustav-kf9b1daf9]
+gustav: [warmly] Oírlo, lo oíste. Solo que sonaba mejor de lo que era.
+
+[gustav-k2a29f839]
+gustav: [warmly] Sin un objetivo se anda a tientas. Lo conozco bien.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Rey,
@@ -3805,6 +3856,57 @@ erna: [warmly] El libro de aperturas propone aquí otra jugada.
 
 [erna-k666cb1a1]
 erna: [warmly] Así castigas el error de tu rival.
+
+[erna-ke43de622]
+erna: [warmly] Aquí había un mate. ¿Lo viste?
+
+[erna-k0fbffea3]
+erna: [warmly] ¿Viste el mate que ahora amenaza?
+
+[erna-kc9f4a420]
+erna: [warmly] ¿Viste que tu peón está colgado?
+
+[erna-k2a55c65d]
+erna: [warmly] ¿Viste que tu caballo está colgado?
+
+[erna-kb859e76f]
+erna: [warmly] ¿Viste que tu alfil está colgado?
+
+[erna-k67994625]
+erna: [warmly] ¿Viste que tu torre está colgada?
+
+[erna-k22d0f648]
+erna: [warmly] ¿Viste que tu dama está colgada?
+
+[erna-k977beca1]
+erna: [warmly] ¿Viste la horquilla que viene ahora?
+
+[erna-k494a83bc]
+erna: [warmly] ¿Viste la enfilada que viene ahora?
+
+[erna-k0f1412a6]
+erna: [warmly] ¿Viste la clavada que viene ahora?
+
+[erna-kcdce6b98]
+erna: [warmly] ¿Calculaste el cambio hasta el final?
+
+[erna-kab0b8233]
+erna: [warmly] ¿Hasta dónde calculaste aquí?
+
+[erna-k012837c9]
+erna: [warmly] No pasa nada, cariño. La próxima vez lo verás.
+
+[erna-k1dce39be]
+erna: [warmly] Sin tanta prisa, cariño. Respirar hondo ayuda.
+
+[erna-kd098ef87]
+erna: [warmly] Lo pensaste bien, cariño. Solo faltó un poquito.
+
+[erna-ka968f137]
+erna: [warmly] Verlo, lo viste, cariño. Solo que el precio era demasiado alto.
+
+[erna-k737a4e9e]
+erna: [warmly] Conozco esa sensación, cariño. Un pequeño plan ayuda.
 
 [erna-k9e182447]
 zeigt: König
@@ -4335,6 +4437,57 @@ theo: [calmly] El libro de aperturas propone aquí otra jugada.
 [theo-k92db3803]
 theo: [calmly] Así castigas el error de tu rival.
 
+[theo-k4aff9a2c]
+theo: [calmly] Aquí había un mate. ¿Lo viste?
+
+[theo-kc431f999]
+theo: [calmly] ¿Viste el mate que ahora amenaza?
+
+[theo-kd728d356]
+theo: [calmly] ¿Viste que tu peón está colgado?
+
+[theo-k828720ab]
+theo: [calmly] ¿Viste que tu caballo está colgado?
+
+[theo-k35bc6f45]
+theo: [calmly] ¿Viste que tu alfil está colgado?
+
+[theo-kc6b2540f]
+theo: [calmly] ¿Viste que tu torre está colgada?
+
+[theo-k4f209fda]
+theo: [calmly] ¿Viste que tu dama está colgada?
+
+[theo-k08d082c3]
+theo: [calmly] ¿Viste la horquilla que viene ahora?
+
+[theo-kbd2c8f52]
+theo: [calmly] ¿Viste la enfilada que viene ahora?
+
+[theo-k759085f0]
+theo: [calmly] ¿Viste la clavada que viene ahora?
+
+[theo-k8e60467a]
+theo: [calmly] ¿Calculaste el cambio hasta el final?
+
+[theo-k2f2b2ad1]
+theo: [calmly] ¿Hasta dónde calculaste aquí?
+
+[theo-kb066434b]
+theo: [calmly] Bueno saberlo. Veamos dónde se escondía.
+
+[theo-k7726c2f0]
+theo: [calmly] La mano fue más rápida que la cabeza. Eso se puede entrenar.
+
+[theo-k592b92f6]
+theo: [calmly] La idea estaba ahí. Solo faltaba un paso más.
+
+[theo-kb176067c]
+theo: [calmly] Calcular, calculaste. Veamos cuánto vale la posición al final.
+
+[theo-k9af5ed67]
+theo: [calmly] Entonces quizá faltaba un objetivo. Busquemos uno.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Rey,
@@ -4864,6 +5017,57 @@ fridolin: [dryly] El libro de aperturas propone aquí otra jugada.
 [fridolin-kff129746]
 fridolin: [dryly] Así castigas el error de tu rival.
 
+[fridolin-k68351ab1]
+fridolin: [dryly] Aquí había un mate. ¿Lo viste?
+
+[fridolin-k8c1c4292]
+fridolin: [dryly] ¿Viste el mate que ahora amenaza?
+
+[fridolin-k2585442b]
+fridolin: [dryly] ¿Viste que tu peón está colgado?
+
+[fridolin-k3fe79f6a]
+fridolin: [dryly] ¿Viste que tu caballo está colgado?
+
+[fridolin-k30afa998]
+fridolin: [dryly] ¿Viste que tu alfil está colgado?
+
+[fridolin-kbda5cb3a]
+fridolin: [dryly] ¿Viste que tu torre está colgada?
+
+[fridolin-k56eef725]
+fridolin: [dryly] ¿Viste que tu dama está colgada?
+
+[fridolin-kf7c04fba]
+fridolin: [dryly] ¿Viste la horquilla que viene ahora?
+
+[fridolin-k880d30c1]
+fridolin: [dryly] ¿Viste la enfilada que viene ahora?
+
+[fridolin-ke1b5cd8d]
+fridolin: [dryly] ¿Viste la clavada que viene ahora?
+
+[fridolin-kc2b6edf9]
+fridolin: [dryly] ¿Calculaste el cambio hasta el final?
+
+[fridolin-k11d294a6]
+fridolin: [dryly] ¿Hasta dónde calculaste aquí?
+
+[fridolin-k7e773fb4]
+fridolin: [dryly] Una respuesta sincera. Entonces, ahora con atención, por favor.
+
+[fridolin-kfd4cb7f7]
+fridolin: [dryly] Primero pensar, luego mover. El orden importa.
+
+[fridolin-k45a55bf9]
+fridolin: [dryly] Hubo cálculo, y eso lo elogio. Solo faltaba el final.
+
+[fridolin-kdd99ac3d]
+fridolin: [dryly] La vista fue correcta. Solo el juicio fue demasiado amable.
+
+[fridolin-k58fadfa9]
+fridolin: [dryly] Una jugada sin objetivo. Eso lo remediamos ahora.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Rey,
@@ -5392,6 +5596,57 @@ irina: [coolly] El libro de aperturas propone aquí otra jugada.
 
 [irina-k4330fe5e]
 irina: [coolly] Así castigas el error de tu rival.
+
+[irina-keb870ec9]
+irina: [coolly] Aquí había un mate. ¿Lo viste?
+
+[irina-k7f03bfca]
+irina: [coolly] ¿Viste el mate que ahora amenaza?
+
+[irina-kcb2cb8e3]
+irina: [coolly] ¿Viste que tu peón está colgado?
+
+[irina-k8212f942]
+irina: [coolly] ¿Viste que tu caballo está colgado?
+
+[irina-k96eee490]
+irina: [coolly] ¿Viste que tu alfil está colgado?
+
+[irina-k512ea902]
+irina: [coolly] ¿Viste que tu torre está colgada?
+
+[irina-kb4f802bd]
+irina: [coolly] ¿Viste que tu dama está colgada?
+
+[irina-k02e2fc72]
+irina: [coolly] ¿Viste la horquilla que viene ahora?
+
+[irina-k1f8daba9]
+irina: [coolly] ¿Viste la enfilada que viene ahora?
+
+[irina-kba04c0c5]
+irina: [coolly] ¿Viste la clavada que viene ahora?
+
+[irina-kf4c484e1]
+irina: [coolly] ¿Calculaste el cambio hasta el final?
+
+[irina-k911cbc0e]
+irina: [coolly] ¿Hasta dónde calculaste aquí?
+
+[irina-k537a4611]
+irina: [coolly] No lo viste. Ahora mira.
+
+[irina-k4e65740f]
+irina: [coolly] Demasiado rápido. Primero comprueba, luego mueve.
+
+[irina-k71925436]
+irina: [coolly] Calculaste, pero corto. Una jugada más.
+
+[irina-k9ea81d59]
+irina: [coolly] Visto, pero mal valorado. Compara el final.
+
+[irina-k14a7b976]
+irina: [coolly] Sin plan. Pues busquemos uno.
 
 [irina-k7d03effc]
 zeigt: König

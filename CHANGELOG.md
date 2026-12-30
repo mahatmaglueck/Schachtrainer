@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.42 – 2026-12-30
+
+- **Nach einem groben Patzer fragt der Trainer kurz nach**, bevor er erklärt: „Hast du gesehen, dass dein Läufer hängt?“ oder „Wie weit hast du hier gerechnet?“. Du tippst einen Kreis unter dem Brett an, und die Ursache steht am Zug. Das Brett bleibt dabei stehen.
+- Der Trainer geht auf deine Antwort ein, jeder auf seine Art, in allen elf Sprachen.
+- Keine Lust? Der Pfeil neben dem Zug überspringt die Frage. Gefragt wird je Zug nur einmal, nur in frischen Partien und nie während einer Partie.
+- Beim Üben eigener Fehler steht dieselbe Frage erst nach der Lösung da. Sie ersetzt „Was war schwierig?“.
+
 ## 1.95.41 – 2026-12-30
 
 - **Der Trainer bespricht deine Partie nach deiner Stärke**: höchstens zwei Stellen, und zwar die, die dir gerade am meisten bringen. Wer anfängt, hört von eingestellten Figuren, wer stärker ist, auch von längeren Zugfolgen und Plänen. Es zählt, wie weit du wirklich rechnest. Ist das noch nicht bekannt, zählt deine Elo.

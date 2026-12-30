@@ -156,25 +156,3 @@ function lpBind(el) {
       }),
   );
 }
-let lpAsked = null;
-function lpAsk(el) {
-  const key = GV.id + '-' + P.k;
-  if (lpAsked === key) return;
-  const box = document.createElement('details'),
-    head = document.createElement('summary');
-  head.textContent = T('lp.why');
-  box.append(head);
-  for (const k of ['miss', 'calc', 'rush', 'rule', 'other', 'skip']) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn sm';
-    b.textContent = k === 'skip' ? trRaw('Überspringen') : T('lp.' + k);
-    b.onclick = () => {
-      lpAsked = key;
-      if (k !== 'skip') ls.set('ot-lp-cause', JSON.stringify({ game: GV.id, ply: P.k, k, at: Date.now() }));
-      box.remove();
-    };
-    box.append(b);
-  }
-  el.append(box);
-}
