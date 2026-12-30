@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.25 – 2026-12-30
+
+- **Modus Brett**: Ist dein elektronisches Brett verbunden, wird das Handy oder der Rechner zum Gespräch mit dem Trainer. Du siehst kurz die Stellung, danach steht dort groß, was er sagt oder fragt. Das gilt beim gemeinsamen Lernen einer Eröffnung und in Partien gegen Bots, auch am zweiten Handy neben dem Brett.
+- **Der Zug des Bots leuchtet auf dem Brett** und steht nur noch klein auf dem Bildschirm. Eine Frage oder ein Hinweis des Trainers geht immer vor.
+- **Brett zeigen**: Unter „Mehr“ holst du das Brett jederzeit auf den Bildschirm zurück, mit Haken. Steht eine Figur falsch, kommt es von selbst, bis alles stimmt.
+- **Modus Display**: Spielst du am Bildschirm und der Trainer übernimmt, liegt sein Text über dem Brett. Gezogen wird erst, wenn du geantwortet hast. Mit dem Auge siehst du dir die Stellung vorher noch einmal an.
+- **Kurze Fragen zwischendurch**: Beim gemeinsamen Lernen fragt der Trainer ab und zu, was die gezogene Figur angreift. In Botpartien tut er das nur im Modus Brett und selten. Wer ohne Hilfe übt oder den Trainer ausgeschaltet hat, wird nicht gefragt.
+
 ## 1.95.24 – 2026-12-30
 
 - **Zwei Handys, ein elektronisches Brett**: Übt ihr gemeinsam und sitzt vor demselben Brett, zieht ihr jetzt beide direkt dort. Verbunden ist nur ein Gerät, das andere ist über die Nextcloud dabei. So geht es auch mit einem iPhone, das sich nicht selbst mit dem Brett verbinden kann.

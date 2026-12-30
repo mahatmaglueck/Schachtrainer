@@ -1,7 +1,7 @@
 /* Eine Eröffnung zu zweit lernen (Ticket 244): ansehen, abwechselnd, auswendig, weiterspielen, Farben tauschen.
    Am Bildschirm in drei Größen und auf dem elektronischen Brett. Der Trainer erklärt die Züge beider Farben, gezählt werden nur die eigenen. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs')
+const {server,seed}=require('./browser-fixture.cjs'),{antworte}=require('./modi-browser.cjs'),{fake}=require('./brettgeraet-browser.cjs')
 module.exports=async function zuzweitlernen(browser,out){
  await Promise.all([[390,844,'light','de'],[1280,900,'dark','de'],[320,640,'light','ru']].map(r=>one(browser,out,...r)))
  console.log('PASS: Eröffnung zu zweit lernen: ansehen, abwechselnd, auswendig, Tipps, Lernstand, weiterspielen, Farben tauschen, elektronisches Brett')
@@ -17,8 +17,8 @@ async function one(browser,out,width,height,theme,lang){
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&MEHR.da)
   const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),name=await p.evaluate(()=>hjName()),
    feld=async f=>{const r=await p.evaluate(f=>{const o=document.querySelector('#board cg-board').getBoundingClientRect(),x='abcdefgh'.indexOf(f[0]),y=+f[1]-1;return[o.left+(flip?7.5-x:x+.5)*o.width/8,o.top+(flip?y+.5:7.5-y)*o.height/8]},f);await p.mouse.click(...r)},
-   zieh=async u=>{await feld(u.slice(0,2));await feld(u.slice(2,4))},stand=()=>p.evaluate(()=>[ZZ.lern?.st,zzZahl(),!!ZZ.lern?.fertig]),
-   zug=async u=>{const n=await p.evaluate(()=>zzZahl());await zieh(u);await p.waitForFunction(n=>zzZahl()===n+1,n)},sagt=()=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerText.replace(/\s+/g,' ').trim()||''),
+   zieh=async u=>{await antworte(p);await feld(u.slice(0,2));await feld(u.slice(2,4))},stand=()=>p.evaluate(()=>[ZZ.lern?.st,zzZahl(),!!ZZ.lern?.fertig]),
+   zug=async u=>{const n=await p.evaluate(()=>zzZahl());await zieh(u);await p.waitForFunction(n=>zzZahl()===n+1,n)},sagt=()=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerHTML.replace(/<br>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()||''),
    daneben=async u=>{const v=await p.evaluate(()=>ZZ.lern.versuch);await zieh(u);await p.waitForFunction(v=>ZZ.lern.versuch===v+1,v)},
    pfeile=()=>p.evaluate(()=>extArrows().map(a=>a[1]).join()),taste=async k=>{const b=p.locator(`#spKreise [data-kr="${k}"]`);if(await b.isVisible())return b.click();await p.locator('#spKreise [data-krmehr]').click();await p.locator('#krMenue [data-km]',{hasText:await b.getAttribute('aria-label')}).click()},
    lm=()=>p.evaluate(()=>lmGet()),ganz=async was=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),was+' passt in die Breite'+at)

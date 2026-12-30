@@ -17,7 +17,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.waitForFunction(()=>HJ.synced&&MEHR.da&&TDL.da);return p}
  const T=(p,k,o)=>p.evaluate(([k,o])=>T(k,o),[k,o]),bild=async(p,n)=>{if(out)await p.screenshot({path:path.join(out,`gleichesbrett-${n}-${lang}-${width}-${theme}.jpg`),quality:88})},
   ganz=async(p,was)=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),was+' passt in die Breite'+at),
-  text=p=>p.evaluate(()=>$('otext').innerText.replace(/\s+/g,' ')),sagt=p=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerText.replace(/\s+/g,' ').trim()||''),
+  text=p=>p.evaluate(()=>$('otext').textContent.replace(/\s+/g,' ')),sagt=p=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerHTML.replace(/<br>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()||''),
   tasten=p=>p.evaluate(()=>KS.L.map(x=>x.k)),bis=async(p,n)=>{await p.evaluate(()=>zfTakt(0));await p.waitForFunction(n=>zzZahl()===n&&!ZZ.fern.offen,n)},
   taste=async(p,k)=>{const b=p.locator(`#spKreise [data-kr="${k}"]`);if(await b.isVisible())return b.click();await p.locator('#spKreise [data-krmehr]').click();await p.locator('#krMenue [data-km]',{hasText:await b.getAttribute('aria-label')}).click()},
   lm=p=>p.evaluate(()=>lmGet()['Italienisch (Giuoco Piano)']?.learning||{}),tisch=async(p,L)=>{await p.evaluate(()=>zfTakt(0));await p.waitForFunction(L=>String(gbStand())===L,String(L))}

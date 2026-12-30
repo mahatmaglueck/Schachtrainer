@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '10b961cdf3') return;
+if (bau === '0929e320c7') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=dc5deca69e', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=08a0de8c66', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -34574,6 +34574,7 @@ el.firstElementChild,
 );
 }
 let ggDa = () => '';
+let moDa = () => '';
 function krPaint() {
 if (mode !== 'study') blasePaint('ocob', false);
 const el = $('spKreise'),
@@ -34588,6 +34589,7 @@ $('krVorn'),
 ? `<button type="button" class="kr krCo${CO.on ? ' on' : ''}" data-kr="co" aria-pressed="${!!CO.on}" aria-label="${esc(wort)}" title="${esc(wort)}"><span class="krBild" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic('p-' + t.id))}')" aria-hidden="true"></span><span class="bgOk" aria-hidden="true">${icon('check')}</span></button>`
 : '') +
 ggDa() +
+moDa() +
 bgKnopf(),
 );
 krSetzen($('krVornZ'), ggDa() + bgKnopf());

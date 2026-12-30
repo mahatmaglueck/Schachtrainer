@@ -1,7 +1,7 @@
 /* Gemeinsam üben, jeder am eigenen Gerät (Ticket 251): einladen, zusagen, abwechselnd ziehen, Pause, nächste Stufe, elektronisches Brett, beenden.
    Zwei Konten mit einem nachgebauten Server. Was der echte erlaubt und dass er Fehler und Tipps der anderen Person nie verrät, prüfen tests/pairs.php und tests/echte-nextcloud.cjs. */
 const assert=require('node:assert/strict'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs')
+const {server,seed}=require('./browser-fixture.cjs'),{antworte}=require('./modi-browser.cjs'),{fake}=require('./brettgeraet-browser.cjs')
 const NAME={ada:'Ada Muster',ben:'Ben Beispiel',cem:'Cem'},LINIE='e4|Italienisch (Giuoco Piano)'
 // los: wer den Geheimauftrag bekommt und mit welcher Nummer. Die Nummer bleibt, was auch immer das Gerät schickt.
 const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0,los:['ada',1]},merk=(x,u,b)=>{const {s,b:t,f}=x.notes[u]||{};x.notes[u]={...b.note,...(t?{b:t,f:hoch(f,b.note.f)}:{}),...(s?{s}:{})}
@@ -40,7 +40,7 @@ async function one(browser,out,width,height,theme,lang){
   ganz=async(p,was)=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),was+' passt in die Breite'+at),
   gross=async(p,sel)=>assert.deepEqual(await p.evaluate(s=>[...document.querySelectorAll(s+' :is(button,input,select)')].filter(b=>b.checkVisibility()&&b.getBoundingClientRect().height<43.5).map(b=>b.outerHTML.slice(0,120)),sel),[],'Alles ist groß genug zum Tippen'+at),
   feld=async(p,f)=>{const r=await p.evaluate(f=>{const o=document.querySelector('#board cg-board').getBoundingClientRect(),x='abcdefgh'.indexOf(f[0]),y=+f[1]-1;return[o.left+(flip?7.5-x:x+.5)*o.width/8,o.top+(flip?y+.5:7.5-y)*o.height/8]},f);await p.mouse.click(...r)},
-  zieh=async(p,u)=>{await feld(p,u.slice(0,2));await feld(p,u.slice(2,4))},stand=p=>p.evaluate(()=>[ZZ.lern?.st||'free',zzZahl(),!!ZZ.lern?.fertig]),sagt=p=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerText.replace(/\s+/g,' ').trim()||''),
+  zieh=async(p,u)=>{await antworte(p);await feld(p,u.slice(0,2));await feld(p,u.slice(2,4))},stand=p=>p.evaluate(()=>[ZZ.lern?.st||'free',zzZahl(),!!ZZ.lern?.fertig]),sagt=p=>p.evaluate(()=>$('otext').querySelector('.cotx>p')?.innerHTML.replace(/<br>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()||''),
   bis=async(p,n)=>{await p.evaluate(()=>zfTakt(0));await p.waitForFunction(n=>zzZahl()===n&&!ZZ.fern.offen,n)},zug=async(p,u,q)=>{const n=await p.evaluate(()=>zzZahl());await zieh(p,u);await bis(p,n+1);await bis(q,n+1)},
   taste=async(p,k)=>{const b=p.locator(`#spKreise [data-kr="${k}"]`);if(await b.isVisible())return b.click();await p.locator('#spKreise [data-krmehr]').click();await p.locator('#krMenue [data-km]',{hasText:await b.getAttribute('aria-label')}).click()},
   tasten=p=>p.evaluate(()=>KS.L.map(x=>x.k)),pfeil=p=>p.evaluate(()=>extArrows().map(a=>a[1]).join()),lm=p=>p.evaluate(()=>lmGet()['Italienisch (Giuoco Piano)']?.learning||{}),
