@@ -9,6 +9,7 @@
    art: haengt Figur steht zum Schlagen da · beute etwas liegen gelassen · ziel ein anderer Zug war klar stärker · umweg allein ein Zug zu viel.
    Gemerkt wird die Art je Spiel in HJ.s.mg[id].mp. Jeder eigene Zug zählt: Am Ende steht im Index (58e-uebungen.js), wie viele gut
    und wie viele schwach waren (mg, ms), die Fragen (mf, mr richtig) und die Ursache, wenn der Zug sie belegt. */
+// ruhe: Wer zügig tippt, wird nicht unterbrochen. Die Seite rollt zur Frage, und unter dem Finger läge sonst ein anderes Feld.
 const MP = {
   rid: 0,
   gut: 0,
@@ -20,6 +21,7 @@ const MP = {
   gesagt: -9,
   w: null,
   takt: 0,
+  ruhe: 500,
   aus: '',
 };
 const MP_MS = 40,
@@ -297,7 +299,8 @@ function mpStellen(S, w, merk) {
     return mpWahl('schon', T('mp.q.schon'), naKey(ja), nie.slice(0, 2).map(naKey), T('mp.n.schon', { s: naKey(ja) }));
   }
   if (s.kind === 'frieden' || s.kind === 'wache') {
-    if (s.men.length < (s.kind === 'wache' ? 1 : 2) || s.men.length >= s.n) return null;
+    // Auf den ersten Stufen von „Alles im Blick“ gibt es nur eine Figur. Gefragt wird dann, solange noch ein Feld offen ist.
+    if (s.kind === 'wache' ? !s.men.length : s.men.length < 2 || s.men.length >= s.n) return null;
     const zu = new Set(s.men.flatMap(m => mpGreift(g, m.t, m.q))),
       F = mpMisch(g.free.filter(q => !s.men.some(m => m.q === q))),
       frei = F.filter(q => !zu.has(q)),
@@ -354,7 +357,7 @@ function mpFrage() {
     };
     MO.f = F;
     moMalen();
-  }, 60);
+  }, MP.ruhe);
 }
 
 /* ---------- Für die gemeinsame Auswertung ---------- */

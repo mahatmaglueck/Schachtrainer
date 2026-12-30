@@ -251,9 +251,12 @@ function moMalen() {
   K.toggle('moF', art === 'd' && !!(MO.f || emStand()));
   // Zieht jemand trotz der Frage und liegt daneben, muss auch das zu lesen sein.
   // Beim Ansehen allein verrieten die Pfeile die Antwort. Danach kommen sie zurück, und die Erklärung steht unter der Antwort.
-  const an = art === 'u' && mode === 'learn';
+  const an = art === 'u' && mode === 'learn',
+    stumm = K.contains('moU');
   K.toggle('moO', an && MO.f?.ab == null);
   K.toggle('moU', art === 'u' && !ZZ.lern?.wort && !(an && MO.f?.ab != null));
+  // Die Erklärung war bis zur Antwort verdeckt. Jetzt ist sie zu sehen, also wird sie auch vorgelesen.
+  if (stumm && an && MO.f?.ab != null) vlBoard();
   // Neben einer offenen Frage neckt sich niemand (73k-zweitrainer.js).
   K.toggle('zcRuhe', !!MO.f && MO.f.ab == null);
   $('board').inert = art === 'g' || art === 'd';

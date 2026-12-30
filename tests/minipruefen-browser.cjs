@@ -10,6 +10,8 @@ module.exports=async function minipruefen(browser,out){
   p.setDefaultTimeout(8000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   try{
    await oeffne(p,'minispiel','de')
+   // Im echten Spiel wartet er eine halbe Sekunde, ob weitergetippt wird. Für den Test geht es schneller.
+   assert.equal(await p.evaluate(()=>{const r=MP.ruhe;MP.ruhe=60;return r}),500)
    const ids=await p.evaluate(()=>Object.keys(MG))
    for(let i=k;i<ids.length;i+=3){alle.add(ids[i]);await frage(p,ids[i],out).catch(e=>fehler.push(ids[i]+': '+String(e.message).split('\n')[0]))}
    if(k===0)await schwach(p,out).catch(e=>fehler.push('schwacher Zug: '+String(e.message).split('\n')[0]))
@@ -29,7 +31,7 @@ async function frage(p,id,out){
    for(let n=0;n<14&&!MGS.res;n++){
     for(let t=0;t<60&&!mgMyTurn()&&!MGS.res;t++)await warte(50)
     if(id==='wuerfel'&&!MGS.die&&mgMyTurn()){mgRoll();if(!MGS.die)continue}
-    await warte(130)
+    await warte(MP.ruhe+50)
     if(MO.f)return{v,n,mine:MGS.mine,t:MO.f.t,wahl:MO.f.wahl,gut:MO.f.gut,blase:document.querySelector('#moG .cobub')?.getClientRects().length||0,knoepfe:document.querySelectorAll('#moG [data-mof]').length}
     if(!mgMyTurn())continue
     if(KN[id]?.tap){const L=MGS.g.free.filter(q=>!MGS.g.na.asked.has(q)&&!MGS.g.na.men.some(m=>m.q===q));const zu=id==='reise'?mgMoves(id,MGS.g).map(m=>naSq(m.to)):L;if(!zu.length)break;knTap(naKey(zu[Math.floor(Math.random()*zu.length)]))}
@@ -67,7 +69,7 @@ async function schwach(p,out){
  const e=await p.evaluate(()=>{mgStart('turm');return HJ.s.ixe.at(-1)})
  assert.equal(e.q,'mini');assert.equal(e.id,'turm');assert.equal(e.ms,1);assert.equal(e.c,'miss');assert.equal(e.ok,0)
  const f=await p.evaluate(async()=>{
-  for(let v=0;v<80;v++){mgState('turm').mp='haengt';mgStart('turm');await new Promise(r=>setTimeout(r,110));if(MO.f?.art==='haengt')return{mine:MGS.mine,gut:MO.f.gut}}
+  for(let v=0;v<80;v++){mgState('turm').mp='haengt';mgStart('turm');await new Promise(r=>setTimeout(r,MP.ruhe+50));if(MO.f?.art==='haengt')return{mine:MGS.mine,gut:MO.f.gut}}
   return null})
  assert.ok(f,'fragt nicht vorher');assert.equal(f.mine,0)
  await p.click(`#moG [data-mof="${f.gut}"]`)
@@ -77,9 +79,9 @@ async function schwach(p,out){
 async function still(p){
  const r=await p.evaluate(async()=>{
   const warte=ms=>new Promise(r=>setTimeout(r,ms))
-  for(let v=0;v<40;v++){mgState('kuchen').mp='umweg';mgStart('kuchen');await warte(110);if(MO.f)break}
-  const da=!!MO.f;MP.fragen=2;MO.f=null;MP.aus='';MP.letzt=-9;moMalen();await warte(130);const zwei=!!MO.f
-  MP.fragen=0;MP.aus='';moMalen();await warte(130);const wieder=!!MO.f
+  for(let v=0;v<40;v++){mgState('kuchen').mp='umweg';mgStart('kuchen');await warte(MP.ruhe+50);if(MO.f)break}
+  const da=!!MO.f;MP.fragen=2;MO.f=null;MP.aus='';MP.letzt=-9;moMalen();await warte(MP.ruhe+50);const zwei=!!MO.f
+  MP.fragen=0;MP.aus='';moMalen();await warte(MP.ruhe+50);const wieder=!!MO.f
   mgQuit();await warte(200);return{da,zwei,wieder,weg:!document.querySelector('#moG [data-mof]')?.getClientRects().length}
  })
  assert.deepEqual(r,{da:true,zwei:false,wieder:true,weg:true})
