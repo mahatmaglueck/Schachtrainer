@@ -51,7 +51,8 @@ async function one(browser,out,width,height,theme,lang){
   // Zeigt er etwas auf dem Brett, muss man es sehen. Gezogen wird erst nach der Entscheidung.
   await p.locator('#moG .moB button').nth(1).click();await art('');assert.equal(await p.evaluate(()=>CO.wait),true);await p.evaluate(()=>{CO.arrows=[];draw()});await art('d');await p.locator('#moG .moB button').first().click();await art('');assert.equal(await p.evaluate(()=>x),1)
   // Dieselbe Partie am elektronischen Brett: Das Gespräch sagt, wer dran ist und was vom Gegner nachzustellen ist.
-  await verbinde(p);await art('g');await bild('bot');await p.evaluate(()=>{computer=()=>{};B.zieh('e2e4','P')});await p.waitForFunction(()=>game.history().length===1);await p.evaluate(()=>{thinking=false;CO.busy=false;CO.wait=false;game.move('e5');draw()});
+  await verbinde(p);await art('g');await bild('bot');// Lob und Warnung kommen sonst je nach Rechenzeit dazwischen.
+  await p.evaluate(()=>{computer=()=>{};coReview=async()=>false;B.zieh('e2e4','P')});await p.waitForFunction(()=>game.history().length===1);await p.evaluate(()=>{thinking=false;CO.busy=false;CO.wait=false;game.move('e5');draw()});
   await p.waitForFunction(()=>/e7 → e5/.test($('moG').innerText));await passt('Nachstellen');await bild('nachstellen');await p.evaluate(()=>B.zieh('e7e5','p'));await p.waitForFunction(()=>!EB.text);assert.equal(await p.evaluate(()=>moArt()),'g')
   // Fragt oder rät der Trainer, steht das groß da, auch die Denkfrage vor dem Tipp. Der Zug des Bots bleibt klein darunter, das Brett auf dem Bildschirm weg und gesperrt.
   await p.evaluate(()=>B.zieh('d2d4','P'));await p.waitForFunction(()=>game.history().length===3);await p.evaluate(()=>{thinking=false;CO.busy=false;CO.wait=false;game.move('d5');coSay(T('think.q2'),'think');draw()});await p.waitForFunction(()=>/d7 → d5/.test($('moG').innerText));
@@ -73,3 +74,4 @@ async function verbinde(p){
 }
 // Für andere Tests: Fragt der Trainer gerade, antworten und mit „Weiter“ das Brett freigeben.
 module.exports.antworte=async p=>{if(!await p.evaluate(()=>moArt()==='d'&&!!MO.f))return;if(await p.evaluate(()=>MO.f.ab==null))await p.locator('#moG .moB button').first().click();await p.locator('#moG [data-moweiter]').click()}
+module.exports.verbinde=verbinde
