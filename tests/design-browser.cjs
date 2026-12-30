@@ -266,8 +266,9 @@ async function capture(browser,width,height,theme){
      const b=document.querySelector(brett),n=document.querySelector(nav),k=document.querySelector(reihe);if(!b||!visible(b)||document.body.classList.contains('spsel')||document.body.classList.contains('gameEnd'))continue
      if(!visible(n)||[...n.querySelectorAll('.zarr')].filter(visible).length<4||innerWidth>=700&&!visible(n.querySelector('.ztrack'))||!n.querySelector('.zcur')||nav==='#nav'&&!visible(document.querySelector('#bflip'))){problems.push('Zugleiste fehlt oder ist unvollständig: '+nav);continue}
      const knoepfe=[...k.querySelectorAll('button')].filter(visible),B=b.getBoundingClientRect(),N=n.getBoundingClientRect()
-     if(N.top<B.bottom-1)problems.push('Zugleiste nicht unter dem Brett')
-     if(knoepfe.length&&innerWidth<700&&(k.getBoundingClientRect().top<N.bottom-1||k.getBoundingClientRect().top-N.bottom>16))problems.push('Kreise nicht direkt unter der Zugleiste')
+     // Am Handy und in einer Spalte unter dem Brett, in zwei Spalten rechts daneben (René, 30.12.2026)
+     if(document.body.matches('.brett2,.zen2')?N.left<B.right-1||N.top>B.bottom:N.top<B.bottom-1)problems.push('Zugleiste nicht unter oder rechts neben dem Brett')
+     if(knoepfe.length&&(innerWidth<700||document.body.matches('.brett2,.zen2'))&&(k.getBoundingClientRect().top<N.bottom-1||k.getBoundingClientRect().top-N.bottom>16))problems.push('Kreise nicht direkt unter der Zugleiste')
      for(const e of knoepfe){const r=e.getBoundingClientRect(),name=e.id||e.className;if(e.classList.contains('krText')){if(!e.textContent.trim()||r.height<43.5)problems.push('Knopf ohne Text: '+name)}else if(e.matches('.krSeg')){if(!e.textContent.trim()||r.height<43.5)problems.push('Umschalter zu klein')}else if(e.matches('#ztools>.pri')){if(r.height<43.5)problems.push('Goldener Knopf zu flach')}else if(Math.abs(r.width-44)>1||Math.abs(r.height-44)>1||!e.ariaLabel||!e.querySelector('.ic,.krBild,[aria-hidden]'))problems.push('Kein Kreis: '+name+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.ariaLabel||'ohne Namen'))}
      if(knoepfe.filter(e=>e.matches('.pri')).length>1)problems.push('Mehr als ein goldener Knopf in den Kreisen')
      // Höchstens drei Knöpfe, dazu der goldene. Der Umschalter zählt als einer. „Mehr“ steht immer ganz rechts und zeigt den Rest.
@@ -348,7 +349,7 @@ async function capture(browser,width,height,theme){
      if(journey.querySelector('.mgreise,.mgtoggle,.mgcard'))problems.push('Alte Minispiel-Leiste')
      if(journey.querySelector('#hjAtlas')){
       const ids=g=>[...journey.querySelectorAll('#'+g+' [data-td]')].map(b=>b.dataset.td)
-      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrTrainer,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
+      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!==(CO.on?'jrLehre,':'')+'jrChapters,jrTrainer,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
       if(ids('jrSpecial').filter(x=>x==='ep-episode').length!==1||ids('jrSide').some(x=>!x.startsWith('mini-'))||ids('jrChapters').at(-1)!=='diary')problems.push('Sonderaufgaben falsch einsortiert')
       const minis=ids('jrSide').filter(x=>x.startsWith('mini-')).map(x=>x.slice(5))
       if(minis.join()!=='bauern,kuchen,baeren,koenig,lauf,kaefig,mauer,suche,wuerfel,meins,turm,herde,schafe,platz,reise,huegel,dame,zwei,jagd,tausch,frieden,wache,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())

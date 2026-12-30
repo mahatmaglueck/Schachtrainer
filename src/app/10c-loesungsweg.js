@@ -768,6 +768,8 @@ function zEndCard() {
     .filter(Boolean)
     .map(t => `<p class="zk">${lehrSie(esc(t), coach().id)}</p>`)
     .join('');
+  // Unter der Sprechblase, damit dort Platz für den Merksatz bleibt.
+  $('zsrc').textContent = uwSumme();
   $('zgo').textContent = zZiel().t;
   $('zgo').disabled = false;
   $('zgo').classList.add('pri');

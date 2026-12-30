@@ -42,7 +42,7 @@ namespace {
         $r = new ReflectionClass(Analyser::class);
         $a = $r->newInstance(new class implements OCP\IDBConnection {}, new class implements Psr\Log\LoggerInterface {}, $conf, new Engine(), new Tablebase($web, $conf));
         $sf = new FakeSf($G, $before, [-100, null], $calm);
-        return $a->analyseGame($sf, $G['uci'], 'w');
+        return $a->analyseGame($sf, $G['uci'], 'w')['summary'];
     };
     $move = $G['uci'][$G['i']];
     $says = fn (string $root, string $m, string $o = 'loss') => ['category' => $root, 'moves' => [['uci' => OTHER, 'category' => $o], ['uci' => $move, 'category' => $m]]];

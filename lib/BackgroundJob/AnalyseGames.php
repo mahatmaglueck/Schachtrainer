@@ -27,15 +27,23 @@ class AnalyseGames extends TimedJob {
 			return;
 		}
 		$end = microtime(true) + $this->analyser->budget();
-		foreach ($this->analyser->usersWithWork() as $uid) {
+		// Alle kommen dran: Die Zeit teilen sich die Benutzer, in jedem Lauf in anderer Reihenfolge.
+		$users = $this->analyser->usersWithWork();
+		shuffle($users);
+		foreach ($users as $i => $uid) {
 			$left = $end - microtime(true);
 			if ($left < 10) {
 				break;
 			}
-			$r = $this->analyser->step((string)$uid, 100, $left);
-			if ($r['error'] === 'engine') {
+			if ($this->analyser->step((string)$uid, 100, max(10, $left / (count($users) - $i)))['error'] !== null) {
 				return;
 			}
+		}
+		$this->analyser->seen();
+		// Ältere Partien bekommen nach und nach jede Stellung bewertet, damit das Analysebrett ihre Fehler sofort zeigt.
+		$left = $end - microtime(true);
+		if ($left > 20) {
+			$this->analyser->details($left / 2);
 		}
 		// Danach werden gespeicherte Fehler nachgeprüft, mit höchstens der Hälfte der übrigen Zeit.
 		$left = $end - microtime(true);

@@ -63,9 +63,15 @@ namespace {
 	foreach (array_slice($U, 2, null, true) as $n => $u) { check($zug($n % 2 ? 'ben' : 'ada', $u, $n)->status === 200, 'Zug ' . $n); }
 	$x = $als('ada')->look($id)->data; check($x['moves'] === $U && !$x['turn'] && $zug('ada', 'd2d3', 6)->status === 409, 'am Ende der Variante ist Schluss');
 
+	// Wie viel Hilfe jemand möchte, sehen beide. Fehler und Tipps bleiben dabei verborgen, und die Wahl überdauert den nächsten Durchgang.
+	$hilfe = fn (string $u): array => $als($u)->look($id)->data['help'];
+	check($hilfe('ada') === ['', ''], 'noch nichts gewählt'); $als('ada')->remember($id, 1, ['f' => ['0' => 2], 't' => [0], 'h' => 'viel']); $als('ben')->remember($id, 1, ['f' => ['1' => 1], 't' => [], 'h' => 'quatsch']);
+	check($hilfe('ada') === ['viel', ''] && $hilfe('ben') === ['', 'viel'] && $note($als('ada')->look($id)->data) === ['f' => ['0' => 2], 't' => [0]] && $note($als('ben')->look($id)->data) === ['f' => ['1' => 1], 't' => []], 'Hilfe sehen beide: ' . json_encode($als('ben')->look($id)->data));
+	$als('ben')->remember($id, 1, ['f' => ['1' => 1], 't' => [], 'h' => 'keine']); $als('ada')->remember($id, 1, ['f' => ['0' => 2], 't' => [0]]);
+
 	// Weiter geht es für beide zugleich. Drücken beide, gilt nur eines.
 	$rev = $x['rev']; $x = $als('ben')->next($id, 'recall', true, $rev)->data;
-	check([$x['stage'], $x['moves'], $x['run'], $x['my'], $x['turn'], $note($x)] === ['recall', [], 2, 'w', true, []], 'getauscht: ' . json_encode($x)); check($als('ada')->next($id, 'see', false, $rev)->status === 409 && $als('ada')->remember($id, 1, ['f' => ['0' => 1]])->status === 404, 'zu spät');
+	check([$x['stage'], $x['moves'], $x['run'], $x['my'], $x['turn'], $note($x)] === ['recall', [], 2, 'w', true, []], 'getauscht: ' . json_encode($x)); check($hilfe('ada') === ['viel', 'keine'] && $hilfe('ben') === ['keine', 'viel'], 'die Hilfe bleibt bei der Person'); check($als('ada')->next($id, 'see', false, $rev)->status === 409 && $als('ada')->remember($id, 1, ['f' => ['0' => 1]])->status === 404, 'zu spät');
 	foreach ($U as $n => $u) { check($zug($n % 2 ? 'ada' : 'ben', $u, $n, [], 2)->status === 200, 'zweiter Durchgang'); }
 	// Weiterspielen ab der Stellung, bis die Partie zu Ende ist
 	$x = $als('ada')->next($id, 'free', false, $als('ada')->look($id)->data['rev'])->data; check([$x['stage'], count($x['moves']), $x['run']] === ['free', 6, 2] && $als('ada')->next($id, 'free', false, $x['rev'])->status === 409, 'frei');
@@ -74,6 +80,18 @@ namespace {
 	$x = $als('ada')->next($id, 'see', false, $als('ada')->look($id)->data['rev'])->data; check([$x['stage'], $x['moves'], $x['run']] === ['see', [], 3], 'von vorn');
 	// Nach einem Matt zieht niemand mehr.
 	$db->pdo->exec("UPDATE st_pairs SET stage = 'free', moves = 'f2f3 e7e5 g2g4 d8h4' WHERE id = $id"); check($zug('ben', 'a2a3', 4, [], 3)->status === 409, 'Matt');
+
+	// Eine Stellung ausspielen: nur eine erlaubte und nur frei. Schwarz am Zug fängt an, von vorn geht es jederzeit, auch mit getauschten Farben.
+	$st = 'fen|4k3/8/8/8/8/8/4P3/4K3 b - -';
+	foreach ([['ben', $st, 6, 'free', 'w'], ['ben', $st, 0, 'see', 'w'], ['ben', 'fen|', 0, 'free', 'w'], ['ben', 'fen|Unsinn', 0, 'free', 'w'], ['ben', 'fen|4k3/8/8/8/8/8/8/8 w - -', 0, 'free', 'w'], ['ben', 'fen|7k/5Q2/6K1/8/8/8/8/8 b - -', 0, 'free', 'w'], ['ben', $st, 0, 'free', 'x'], ['ada', $st, 0, 'free', 'w']] as $x) {
+		check($als('ada')->create(...$x)->status === 400, 'ungültige Stellung: ' . json_encode($x));
+	}
+	$alt = $id; $id = $als('ada')->create('ben', $st, 0, 'free', 'w')->data['id']; $alt_zug = $zug; $zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1) => $als($u)->move($id, $m, $run, $n, $nt); $x = $als('ben')->answer($id, true)->data;
+	check([$x['status'], $x['stage'], $x['half'], $x['my'], $x['turn'], $x['line']] === ['on', 'free', 0, 'b', true, $st], 'Stellung angenommen: ' . json_encode($x));
+	check($zug('ada', 'e2e4', 0)->status === 409 && $zug('ben', 'e8e6', 0)->status === 409 && $zug('ben', 'e8e7', 0)->status === 200 && $zug('ada', 'e2e4', 1)->data['moves'] === ['e8e7', 'e2e4'], 'Schwarz beginnt');
+	$rev = $als('ben')->look($id)->data['rev']; check($als('ben')->next($id, 'see', false, $rev)->status === 409 && $als('ben')->next($id, 'recall', false, $rev)->status === 409, 'Lernstufen gibt es hier nicht');
+	$x = $als('ben')->next($id, 'free', true, $rev)->data; check([$x['moves'], $x['run'], $x['my'], $x['turn'], $x['stage']] === [[], 2, 'w', false, 'free'] && $als('ada')->next($id, 'free', false, $rev)->status === 409 && $zug('ada', 'e8d7', 0, [], 2)->status === 200, 'von vorn mit getauschten Farben: ' . json_encode($x));
+	check($als('ada')->end($id)->status === 200, 'Stellung beendet'); $als('ben')->end($id); $id = $alt; $zug = $alt_zug;
 
 	// Beenden: Es verschwindet bei beiden aus der Liste, wer es offen hat, sieht das Ende.
 	check($als('ben')->end($id)->status === 200 && $als('ada')->index()->data['pairs'] === [] && $als('ada')->look($id)->data['status'] === 'end', 'beendet');

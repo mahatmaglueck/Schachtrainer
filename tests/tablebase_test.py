@@ -129,4 +129,14 @@ assert got["best"] == SCHLECHT and got["line"].startswith(SCHLECHT + " "), ("Etw
 assert pruefe(590, -200) == {I: False}, "War gar kein Fehler"
 assert pruefe(-100, 0, OTHER)[I]["best"] == OTHER
 assert asyncio.run(B.check_uci(["e2e5"], "w", [], .7)) is None
+
+# Jede Stellung für das Analysebrett, in derselben Form wie im Browser und in tests/hintergrund.php
+an = run(SF(), None)["an"]
+assert len(an) == len(MOVES) + 1, len(an)
+assert {**an[I], "depth": 0} == {"cp": 600, "mate": None, "best": OTHER, "deep": 1, "pv": [OTHER], "depth": 0, "src": "Stockfish"}, an[I]
+tb = run(SF(), says("win", "draw"))["an"]
+assert (tb[I]["tb"], tb[I]["cp"], tb[I]["best"], tb[I + 1]["tb"], tb[I]["depth"]) == (1, 1500, OTHER, 0, 20), tb[I]
+B.SF_JOB = SF()
+matt = asyncio.run(B.analyse_uci("f2f3 e7e5 g2g4 d8h4".split(), "w", .12))["an"]
+assert matt[4] == {"cp": -10000, "mate": 0, "best": None, "pv": [], "depth": 0, "src": "Regel", "over": True}, matt[4]
 print("Endspieldatenbank und Nachprüfen in der Engine in Ordnung")

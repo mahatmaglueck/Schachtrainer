@@ -14,14 +14,12 @@ final class MatchRules {
 
 	/**
 	 * @param string[] $moves Züge als e2e4, Umwandlung als e7e8q
+	 * @param string $fen Anfangsstellung, leer bei der Grundstellung
 	 * @return array{fen:string,end:?array{result:string,reason:string}}
 	 * @throws \InvalidArgumentException bei einem unerlaubten Zug
 	 */
-	public static function play(array $moves): array {
-		$board = PgnPosition::read('*')['board'];
-		$white = true;
-		$rights = 'KQkq';
-		$ep = -1;
+	public static function play(array $moves, string $fen = ''): array {
+		[$board, $white, $rights, $ep] = $fen === '' ? [PgnPosition::read('*')['board'], true, 'KQkq', -1] : self::start($fen);
 		$quiet = 0;
 		$seen = [self::position($board, $white, $rights, $ep) => 1];
 		foreach ($moves as $move) {
@@ -44,6 +42,36 @@ final class MatchRules {
 			'fen' => self::position($board, $white, $rights, $ep) . ' ' . $quiet . ' ' . (intdiv(count($moves), 2) + 1),
 			'end' => self::end($board, $white, $rights, $ep, $quiet >= 100 || max($seen) >= 3),
 		];
+	}
+
+	/**
+	 * Eine Stellung, aus der zwei weiterspielen dürfen: die ersten vier Felder der FEN, je ein König, keine Bauern auf der Grundreihe.
+	 * Wer nicht am Zug ist, steht nicht im Schach, und Rochaderechte gibt es nur, wenn König und Turm noch an ihrem Platz stehen.
+	 * @return array{0:array,1:bool,2:string,3:int}
+	 * @throws \InvalidArgumentException bei allem anderen
+	 */
+	public static function start(string $fen): array {
+		$ok = preg_match('~^([1-8pnbrqkPNBRQK]{1,8}(?:/[1-8pnbrqkPNBRQK]{1,8}){7}) ([wb]) (-|(?=[KQkq])K?Q?k?q?) (-|[a-h][36])$~D', $fen, $f) === 1;
+		$read = $ok ? PgnPosition::read('[FEN "' . $fen . '"] *') : null;
+		$board = $read['board'] ?? [];
+		$white = ($f[2] ?? '') === 'w';
+		$rights = str_replace('-', '', $f[3] ?? '');
+		$count = array_count_values($board);
+		$ok = $ok && ($count['K'] ?? 0) === 1 && ($count['k'] ?? 0) === 1 && PgnPosition::safe($board, !$white);
+		foreach ($board as $sq => $p) {
+			$ok = $ok && (strtoupper($p) !== 'P' || !in_array(intdiv($sq, 8), [0, 7], true));
+		}
+		foreach (['K' => [4, 7], 'Q' => [4, 0], 'k' => [60, 63], 'q' => [60, 56]] as $r => [$king, $rook]) {
+			$own = ctype_upper($r);
+			$ok = $ok && (!str_contains($rights, $r) || (($board[$king] ?? '') === ($own ? 'K' : 'k') && ($board[$rook] ?? '') === ($own ? 'R' : 'r')));
+		}
+		// En passant nur hinter einem Bauern, der gerade zwei Felder gezogen sein kann
+		$ep = $ok && $f[4] !== '-' ? PgnPosition::square($f[4]) : -1;
+		$pawn = $ep + ($white ? -8 : 8);
+		if (!$ok || ($ep >= 0 && (($f[4][1] === '6') !== $white || ($board[$ep] ?? '') !== '' || ($board[$pawn] ?? '') !== ($white ? 'p' : 'P')))) {
+			throw new \InvalidArgumentException('Ungültige Stellung');
+		}
+		return [$board, $white, $rights, $ep];
 	}
 
 	/** @return array{result:string,reason:string}|null */

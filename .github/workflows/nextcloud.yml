@@ -38,7 +38,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download --pattern 'schachtrainer.tar.gz' --dir /tmp/alt
+          # Das letzte Release, an dem das Paket wirklich hängt. Scheitert ein Bau, gibt es zwar ein Release, aber nichts zum Einspielen.
+          V=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" -q '[.[]|select((.draft|not) and (.tag_name|startswith("v")) and ([.assets[].name]|index("schachtrainer.tar.gz")))][0].tag_name')
+          echo "Update von $V"
+          gh release download "$V" --pattern 'schachtrainer.tar.gz' --dir /tmp/alt
           tar -xzf /tmp/alt/schachtrainer.tar.gz -C /tmp/alt
       - name: Testwerkzeuge
         run: |

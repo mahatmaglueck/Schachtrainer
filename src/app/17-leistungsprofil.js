@@ -179,9 +179,14 @@ function tvRateHTML() {
 }
 const TVA = { run: false, done: 0, tot: 0, stop: false, msg: '' };
 async function tvQuick(pgn, my) {
+  return (await tvWerten(pgn, my))?.summary || null;
+}
+/* Zusammenfassung und dazu jede Stellung für das Analysebrett (analysis), wenn Stockfish die ganze Partie bewertet hat. */
+async function tvWerten(pgn, my, { ms = 90, max = 120, tief = 500, stop = () => TVA.stop, warte, schritt } = {}) {
   const c = new Chess();
   if (!c.load_pgn(pgn, { sloppy: true })) return null;
-  const h = c.history({ verbose: true }).slice(0, 120);
+  const alle = c.history({ verbose: true }),
+    h = alle.slice(0, max);
   if (h.length < 4) return null;
   const g = new Chess(),
     fens = [g.fen()];
@@ -191,19 +196,21 @@ async function tvQuick(pgn, my) {
   });
   const ev = [];
   for (const f of fens) {
-    if (TVA.stop) return null;
-    ev.push(await evalPos(f, 90));
+    await warte?.();
+    if (stop()) return null;
+    ev.push(await evalPos(f, ms));
+    schritt?.((0.9 * ev.length) / fens.length);
   }
   await anRecheck({
     fens,
     uci: h.map(m => m.from + m.to + (m.promotion || '')),
     ev,
     own: i => (i % 2 === 0) === (my === 'w'),
-    ms: 500,
+    ms: tief,
     max: 6,
-    stop: () => TVA.stop,
+    stop,
   });
-  if (TVA.stop) return null;
+  if (stop()) return null;
   const ph = { o: [0, 0, 0, 0], m: [0, 0, 0, 0], e: [0, 0, 0, 0] },
     acc = [],
     s = { blun: 0, mist: 0, inacc: 0, mmate: 0, src: 'quick' },
@@ -264,7 +271,8 @@ async function tvQuick(pgn, my) {
   s.mot = mot;
   s.ex = ex;
   if (acc.length) s.acc = Math.round(acc.reduce((x, y) => x + y, 0) / acc.length);
-  return s;
+  const ganz = h.length === alle.length && ev.every(e => e.src === 'Stockfish' || e.src === 'Regel');
+  return { summary: s, analysis: ganz ? { an: ev, eng: 'Stockfish' } : null };
 }
 async function tvUciBackfill() {
   for (let round = 0; round < 30 && !TVA.stop; round++) {
@@ -327,7 +335,7 @@ async function tvAnalyzeAll() {
       try {
         r = await api('/api/analyse/step', { method: 'POST' });
       } catch (e) {
-        TVA.msg = T('tv.msg.srvint', { e: e.message || e });
+        stErr(e);
         break;
       }
       if (!r || !r.done) break;
@@ -335,36 +343,30 @@ async function tvAnalyzeAll() {
       await tvReload();
       tvSync();
     }
-    TVA.run = false;
     TVA.msg = TVA.stop ? T('tv.msg.srvstop') : T('tv.msg.srvdone');
     await tvReload();
-    if (view == 'coach') tvRender();
-    else tvSync();
-    return;
   }
+  // Was der Server nicht schafft, rechnet der Browser.
+  const list = TVA.stop ? [] : (TV.data.games || []).filter(g => !g.summary && !g.bad && g.my_color && g.id);
+  if (list.length || !S?.sf) {
+    await tvAnalyzeWeb(list);
+    TVA.msg = TVA.stop ? T('tv.msg.webstop') : T('tv.msg.webdone');
+  }
+  TVA.run = false;
+  if (view == 'coach') tvRender();
+  else tvSync();
+}
+async function tvAnalyzeWeb(list) {
   TVA.mode = 'web';
-  const list = (TV.data.games || []).filter(g => !g.summary && g.my_color && g.id);
+  TVA.done = 0;
   TVA.tot = list.length;
   tvSync();
   for (const g of list) {
     if (TVA.stop) break;
-    try {
-      const r = await api('/api/games/' + g.id);
-      const sm = r && r.pgn ? await tvQuick(r.pgn, g.my_color) : null;
-      if (sm && !TVA.stop) {
-        await api('/api/games/' + g.id, { method: 'PUT', body: JSON.stringify({ summary: sm }) });
-        g.summary = sm;
-      }
-    } catch (e) {
-      stErr(e);
-    }
+    await prfEine(g.id, { stop: () => TVA.stop });
     TVA.done++;
     tvSync();
   }
-  TVA.run = false;
-  TVA.msg = TVA.stop ? T('tv.msg.webstop') : T('tv.msg.webdone');
-  if (view == 'coach') tvRender();
-  else tvSync();
 }
 async function tvResync() {
   TVA.msg = T('tv.msg.fetch');
@@ -422,7 +424,7 @@ function tvSync() {
   ].filter(Boolean);
   let h = `<div class="tvsy"><div class="tvsyt"><b>${T('tv.base')}</b> ${T('tv.count', { a: an.length, b: all.length })}${parts.length ? ` (${parts.join(', ')})` : ''}${TV.data.tac && TV.data.tac.n ? ' · ' + T('tv.taccount', { n: TV.data.tac.n }) : ''}.</div>`;
   if (S && S.sf && open)
-    h += `<small class="tvsym">${T(S.cron == 'cron' ? 'tv.sync.cron' : 'tv.sync.ajax', { n: open })}</small>`;
+    h += `<small class="tvsym">${T(S.cron != 'cron' ? 'tv.sync.ajax' : S.alive === false ? 'tv.sync.still' : 'tv.sync.cron', { n: open })}</small>`;
   if (S && !S.sf) h += `<small class="tvsym">${T(S.backend == 'off' ? 'tv.sync.off' : 'tv.sync.nosf')}</small>`;
   if (S && S.noColor) h += `<small class="tvsym">${T('tv.sync.nocolor', { n: S.noColor })}</small>`;
   if (TVA.run)

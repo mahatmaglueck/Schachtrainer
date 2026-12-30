@@ -166,9 +166,11 @@ function mtRes(gesucht) {
   };
 }
 // Auch die Karte einer Person fordert so heraus.
-async function mtCreate(u) {
-  const { col } = prSettings();
-  ls.set('ot-ngcol', col);
+async function mtCreate(u, col) {
+  if (!col) {
+    col = prSettings().col;
+    ls.set('ot-ngcol', col);
+  }
   try {
     const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col }) });
     MT.q = '';

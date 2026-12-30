@@ -1,5 +1,5 @@
 /* ================= Reise: Reihen unter der Karte =================
-   Hauptgeschichte (Kapitel, am Ende das Tagebuch) · Trainer (wer schon da ist, die nächste Mission, wer noch fehlt) · Saison (alles, was nur eine Zeit lang da ist) · Minispiele.
+   Aufgaben des gewählten Trainers (43e-trainerreihe.js) · Hauptgeschichte (Kapitel, am Ende das Tagebuch) · Trainer (wer schon da ist, die nächste Mission, wer noch fehlt) · Saison (alles, was nur eine Zeit lang da ist) · Minispiele.
    Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). Ein geöffnetes Kapitel zeigt nur seine eigenen Minispiele.
    Reihenfolge der Saison: Episode des Tages → Quest der Woche → Nur kurz (kürzeste Restzeit) → Jahreszeit → Bald verfügbar → Gustavs Narrenkalender.
    Fortschritt bleibt, wo er war: HJ.s.done, HJ.s.mg (Sterne, Lesestatus seen). Kein zweiter Speicher. */
@@ -116,14 +116,15 @@ function jrChapters() {
     },
   });
 }
+// Kurzer Name, damit die Mission darunter Platz hat und die Überschrift seiner Reihe in eine Zeile passt
+const jrKurz = id =>
+  ({ gustav: T('kz.co.gustav'), fridolin: T('kz.co.fridolin'), irina: T('kz.co.irina') })[id] || exCo(id).n;
 /* Jeder Trainer eine Karte. Wer da ist, zeigt sich und lässt sich dort wählen. Wer fehlt, zeigt den nächsten Schritt:
    erst die Szene der Hauptgeschichte, dann die Trainerprüfung (45-trainerpruefung.js). Liegt sein Kapitel noch vor dir, steht nur das da. */
 function jrTrainer() {
   return COACHES.map(({ id }) => {
     const c = exCo(id),
-      // Kurzer Name, damit die Mission darunter Platz hat
-      kurz = { gustav: T('kz.co.gustav'), fridolin: T('kz.co.fridolin'), irina: T('kz.co.irina') }[id],
-      card = { id: 'co-' + id, art: { face: id }, t: c.n, tk: kurz };
+      card = { id: 'co-' + id, art: { face: id }, t: c.n, tk: jrKurz(id) };
     if (!hjLocked(id))
       return {
         ...card,
@@ -201,6 +202,7 @@ function jrShelves(el, groups) {
         const k = jrKey(),
           drawn = JR.drawn;
         JR.at[k] = { td: b.dataset.td, y: window.scrollY };
+        JR.lehre = false;
         go.get(b.dataset.td)();
         // Nur ein Dialog darüber: Wir sind noch hier, es gibt keinen Rückweg zu merken.
         if (view === 'held' && JR.drawn === drawn && !SEITEN.stack.length) delete JR.at[k];

@@ -18,6 +18,8 @@ const ZZ = {
   msg: '',
   lern: null, // Eröffnung zu zweit lernen (73b-zuzweitlernen.js)
   fern: null, // jeder am eigenen Gerät (73c-zuzweitfern.js)
+  fen: '', // eine Stellung ausspielen statt einer ganzen Partie (73d-gegner.js)
+  heim: null, // von welcher Aufgabe man kam
 };
 const ZZ_KEY = 'ot-duo',
   ZZ_ZEIT = [...PR_ZEIT, '30+0'];
@@ -181,17 +183,25 @@ function zzStart(n, ich, tc) {
   const ms = tc === 'off' ? 0 : tc.split('+')[0] * 60e3;
   zzAuf({ n, ich, tc, g: new Chess(), t: { w: ms, b: ms }, uhr: [] });
 }
+// Eine Stellung gegeneinander ausspielen: eine Übung ohne Uhr, sie kommt nicht zu den Partien.
+function zzStellung(n, ich, fen) {
+  const g = new Chess();
+  g.load(fen);
+  zzAuf({ n, ich, tc: 'off', g, fen, t: { w: 0, b: 0 }, uhr: [] });
+}
 function zzWeiter() {
   const x = zzOffen();
   if (x) zzAuf({ n: x.n, ich: x.ich === 'b' ? 'b' : 'w', tc: x.tc, g: x.g, t: x.t, uhr: x.uhr });
 }
 function zzAuf(x) {
+  // Noch einmal oder mit getauschten Farben: Der Weg zurück bleibt derselbe.
+  const heim = ZZ.on ? ZZ.heim : null;
   if (view !== 'spiel') setView('spiel');
   pgClear();
   SPV.y = 0;
   extEnter('duo');
   if (mode !== 'duo') return;
-  Object.assign(ZZ, { lern: null, fern: null }, x, {
+  Object.assign(ZZ, { lern: null, fern: null, fen: '', heim }, x, {
     on: true,
     id: ZZ.id + 1,
     at: Date.now(),
@@ -209,7 +219,7 @@ function zzAuf(x) {
   window.scrollTo(0, 0);
 }
 function zzMerken() {
-  if (ZZ.fern) return;
+  if (ZZ.fern || ZZ.fen) return;
   ls.set(
     ZZ_KEY,
     JSON.stringify({
@@ -313,13 +323,13 @@ function zzEnde(sieger, grund) {
   ZZ.grund = grund;
   ZZ.msg = '';
   clearInterval(ZZ.iv);
-  if (!ZZ.fern) ls.set(ZZ_KEY, 'null');
+  if (!ZZ.fern && !ZZ.fen) ls.set(ZZ_KEY, 'null');
   boardClear();
   zzWahl(false);
   zenOff();
   wachJetzt();
   // Eine gemeinsame Übung ist keine Partie und kommt nicht zu den eigenen.
-  if (ZZ.fern) return draw();
+  if (ZZ.fern || ZZ.fen) return draw();
   ZZ.pgn = zzPgn();
   draw();
   zzSpeichern().catch(stErr);
@@ -380,6 +390,7 @@ function zzLeisten() {
     el.classList.remove('hide');
     el.classList.toggle('run', zzLive() && ZZ.g.turn() === c);
     el.innerHTML = uhrHTML(c, zzName(c));
+    if (ZZ.lern) el.insertAdjacentHTML('beforeend', zlHilfeHTML(c));
     const e = el.querySelector('.lgClock');
     if (ZZ.tc === 'off') e.remove();
     else uhrStand(e, zzRest(c), zzLaeuft() === c);
@@ -402,7 +413,7 @@ function zzCard() {
     // Beendet oder ohne Netz: Das steht vor allem anderen.
     sagt = F?.zu ? T('zf.aus', { n: ZZ.n }) : F?.aus ? T('zf.netz') : ZZ.msg;
   zzLeisten();
-  $('otitle').textContent = L ? trRaw(L.l.name) : T(F ? 'zf.t' : 'zz.t');
+  $('otitle').textContent = L ? trRaw(L.l.name) : T(ZZ.fen ? 'gg.stellung' : F ? 'zf.t' : 'zz.t');
   for (const id of ['oprogtx', 'otrack', 'onum']) $(id).textContent = '';
   $('olabel').textContent = zzStand();
   $('oside').textContent = L
@@ -414,7 +425,7 @@ function zzCard() {
     (sagt ? `<p class="zzSagt" role="status">${esc(sagt)}</p>` : '') +
     (L && !F?.zu ? zlBlase(n, bis) : '') +
     (n
-      ? `<div class="zzZuege">${zlHtml(new Chess().fen(), [{ id: 'z', ab: 0, ms: ZZ.g.history({ verbose: true }).map(m => ({ u: m.from + m.to, san: m.san, c: m.color })) }], { id: 'z', i: bis })}</div>`
+      ? `<div class="zzZuege">${zlHtml(ZZ.fen || new Chess().fen(), [{ id: 'z', ab: 0, ms: ZZ.g.history({ verbose: true }).map(m => ({ u: m.from + m.to, san: m.san, c: m.color })) }], { id: 'z', i: bis })}</div>`
       : '');
   zlBind($('otext'), (z, i) => vwSet(i));
   const an = $('otext').querySelector('.on'),
@@ -428,6 +439,7 @@ function zzCard() {
     extRow(stT(['Nochmal', 'Again']), T('pr.analyse'));
     $('prepb').disabled = n < 4;
     $('prepa').disabled = false;
+    $('prepb').classList.toggle('hide', !!ZZ.fen);
   } else {
     extRow(T('mt.resign'), trRaw('Zurücknehmen'), '');
     toolCaption('prepa', 'flag', T('zz.ende'));
@@ -460,7 +472,8 @@ function zzWahl(an) {
 function zzA() {
   if (!ZZ.res) return zzWahl(true);
   // Noch einmal, mit getauschten Farben
-  zzStart(ZZ.n, zzAnders(ZZ.ich), ZZ.tc);
+  if (ZZ.fen) zzStellung(ZZ.n, zzAnders(ZZ.ich), ZZ.fen);
+  else zzStart(ZZ.n, zzAnders(ZZ.ich), ZZ.tc);
 }
 function zzB() {
   if (!ZZ.res) return zzZurueck();

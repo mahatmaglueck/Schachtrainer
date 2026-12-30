@@ -22,6 +22,7 @@ function hjOverview(el) {
   // Zuerst die Karte: Käme sie später, schöbe sie die Reihen unter dem Finger weg.
   JourneyAtlas.mount();
   jrShelves(el, [
+    ...ltReihe(),
     ['jrChapters', T('jr.main'), jrChapters(), T('today.of', { n: HCH.filter(hjChDone).length, m: HCH.length })],
     ['jrTrainer', T('jc.teach'), jrTrainer()],
     ['jrSpecial', T('jr.season'), jrSeason()],

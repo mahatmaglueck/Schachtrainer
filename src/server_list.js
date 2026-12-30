@@ -18,12 +18,14 @@ function rowHTML(g){
  let res=g.result||'';if(me&&res){res=res=='1/2-1/2'?stT(['Remis','Draw']):res=='*'?stT(['offen','open']):((res=='1-0')==(me=='w')?stT(['Sieg','Win']):stT(['Niederlage','Loss']))}
  const d=g.played_at?new Date(g.played_at*1000).toLocaleDateString(LANG||'de',{day:'numeric',month:'short',year:'numeric'}):'';
  const meta=[d,SRC[g.source]||g.source,me=='w'?stT(['Weiß','White']):me=='b'?stT(['Schwarz','Black']):'',g.time_control||''].filter(Boolean).join(' · ');
- const s=g.summary;let badge=`<span class="gl-na">${esc(stT(['noch nicht analysiert','not analysed yet']))}</span>`;
- if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" data-ui="background" style="--ui-background:${CL[k][1]}">${s[k]} ${sym}</span>`);
+ const s=g.summary;let badge=`<span class="gl-na">${esc(T('pf.offen'))}</span>`;
+ if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" data-ui="background" style="--ui-background:${BADGE[k][1]}">${s[k]} ${sym}</span>`);
   badge=parts.length?parts.join(''):`<span class="gl-ok">${esc(stT(['fehlerfrei','no mistakes']))}</span>`}
+ // Nur was noch offen ist, heißt „Jetzt prüfen“ (17c-pruefen.js)
+ const offen=g.ready===false&&me&&typeof prfStand==='function',stand=offen?prfStand(g.id):'';if(stand)badge=`<span class="gl-na">${esc(stand)}</span>`
  const sel=GV.loaded&&GV.srvId==g.id;
  return `<div class="trow glrow${sel?' sel':''}" data-id="${g.id}"><div class="tgh"><b>${icon('knight')}<span>${esc(title)}</span></b><small>${esc(meta)}</small><small class="gl-bs">${badge}</small></div>
-  ${res?`<span class="gl-res">${esc(res)}</span>`:''}<div class="tgb"><button type="button" class="btn tl sm" data-an="${g.id}">${esc(stT(['Analysieren','Analyse']))}</button><button type="button" class="btn tl sm glopt" aria-label="${esc(stT(['Optionen','Options']))}" data-del="${g.id}">⋯</button></div></div>`;
+  ${res?`<span class="gl-res">${esc(res)}</span>`:''}<div class="tgb">${offen?`<button type="button" class="btn tl sm" data-pr="${g.id}" ${stand?'disabled':''}>${esc(T('pf.jetzt'))}</button>`:`<button type="button" class="btn tl sm" data-an="${g.id}">${esc(stT(['Analysieren','Analyse']))}</button>`}<button type="button" class="btn tl sm glopt" aria-label="${esc(stT(['Optionen','Options']))}" data-del="${g.id}">⋯</button></div></div>`;
 }
 async function loadList(reset){
  if(L.busy&&!reset)return;
@@ -56,13 +58,15 @@ function renderList(){
  $('glrows').innerHTML=vis.map(rowHTML).join('');
  $('glmore').classList.toggle('hide',L.show>=L.rows.length&&L.offset>=L.total);
  $('glrows').querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>pvAnalyse(+b.dataset.an));
+ $('glrows').querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>prfJetzt(+b.dataset.pr));
  $('glrows').querySelectorAll('.glopt').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.closest('.glrow');
   const old=document.querySelector('.gl-menu');if(old){const same=old.parentNode==row;old.remove();if(same)return}
   if(row.querySelector('.gl-conf'))return;const id=+b.dataset.del,g=L.rows.find(x=>x.id==id)||(L.current?.id==id&&L.current)||{};
   const mn=document.createElement('div');mn.className='gl-menu';
   const om=g.my_color=='w'?[g.black]:g.my_color=='b'?[g.white]:[];
-  mn.innerHTML=(window.__NC&&['1-0','0-1','1/2-1/2'].includes(g.result)?`<button type="button" data-a="review">${esc(T('rn.title'))}</button>`:'')+(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+(om[0]&&(g.source=='lichess'||g.source=='chesscom')?`<button data-a="prep">${esc(stT(['Gegner vorbereiten','Prepare for opponent']))}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
+  mn.innerHTML=(row.querySelector('[data-pr]')?`<button type="button" data-a="auf">${esc(T('pf.auf'))}</button>`:'')+(window.__NC&&['1-0','0-1','1/2-1/2'].includes(g.result)?`<button type="button" data-a="review">${esc(T('rn.title'))}</button>`:'')+(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+(om[0]&&(g.source=='lichess'||g.source=='chesscom')?`<button data-a="prep">${esc(stT(['Gegner vorbereiten','Prepare for opponent']))}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
   row.appendChild(mn);mn.onclick=async ev=>{ev.stopPropagation();const a=ev.target.dataset.a;if(!a)return;mn.remove();
+   if(a==='auf'){pvAnalyse(id);return}
    if(a==='review'){rnOpen('game-'+id);return}
    if(a=='prep'){prepFromList(g.source,om[0]);return}
    if(a=='re'||a=='col'){if(a=='re'){await pvAnalyse(id)}else if(GV.srvId!=id||!GV.loaded)await openSrvGame(id);if(GV.srvId!=id)return;
@@ -136,7 +140,7 @@ function srvMotifs(s){
   }else return
   mot[type]++
   if(i>0&&a.best&&a.best===a.pv?.[0]&&a.best!==GV.uci[i]&&ex.length<12)
-   ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],...(b.best?{reply:b.best}:{}),loss:Math.round(Math.max(0,c.drop)*50)})
+   ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],...(b.best?{reply:b.best}:{}),line:a.pv.slice(0,12).join(' '),...(a.deep?{ok:1}:{}),loss:Math.round(Math.max(0,c.drop)*50)})
  })
  if(checked.length)Object.assign(s,{src:'app',mot,mot2:lpAnalyse(GV,myMove)})
  if(ex.length)s.ex=ex
@@ -151,7 +155,7 @@ function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun|
   for(let i=0;i<GV.san.length;i++){if(!myMove(i))continue;const p=ph[phase(i)],x=GV.cls[i];p[3]++;
    if(x&&(x.k=='blun'||x.k=='mmate'))p[0]++;else if(x&&x.k=='mist')p[1]++;else if(x&&x.k=='inacc')p[2]++;
    const a=GV.an[i],b=GV.an[i+1];if(a&&b){const d=Math.max(0,pov(a,GV.my)-pov(b,GV.my))*50;acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669)))}}
-  s.ph=ph;srvMotifs(s);if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
+  s.ph=ph;srvMotifs(s);if(GV.myKnown)s.why={v:1,e:uwPartie()};if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
  return s}
 function srvAfterAnalysis(){
  const keys=keyMoves().filter(k=>isErr(k));const thumb=keys.length?GV.fens[keys[0]]:GV.fens[GV.fens.length-1];
@@ -410,7 +414,7 @@ function pvReturn(){
  if(PV.back){const f=PV.back;PV.back=null;f();return}
  goPartien()
  const id=PV.sel,y=PV.y
- setTimeout(()=>{window.scrollTo(0,y||0);const b=id&&document.querySelector('#glrows [data-an="'+id+'"]');if(b)b.focus({preventScroll:true})},0)
+ setTimeout(()=>{window.scrollTo(0,y||0);const b=id&&document.querySelector('#glrows [data-an="'+id+'"],#glrows [data-pr="'+id+'"]');if(b)b.focus({preventScroll:true})},0)
 }
 function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');await loadBots();
  const b=SP.bots.find(x=>x.site==site&&x.name.toLowerCase()==name.toLowerCase());

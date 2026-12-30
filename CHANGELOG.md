@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.95.22 – 2026-12-30
+
+- **Gegen einen Gegner spielen**: An jedem Brett, dessen Aufgabe man zu zweit spielen kann, steht das jetzt im Menü mit den drei Punkten. Ein Tipp legt eine kleine Auswahl darüber: **E-Brett**, **Name** und **Zurück**.
+- **E-Brett** verbindet dein elektronisches Brett, danach spielt ihr zu zweit daran.
+- **Name** wird zum Eingabefeld. Du suchst jemanden aus deiner Nextcloud über den Namen oder die Adresse und lädst zum Spielen ein. Oder du trägst einen Namen ein, und ihr spielt am selben Gerät. Menschen auf einer anderen Nextcloud lassen sich noch nicht einladen.
+- **Was gespielt wird, richtet sich nach der Aufgabe**: Eine Eröffnung lernt ihr gemeinsam, aus der Grundstellung wird es eine Partie, jede andere Stellung spielt ihr gegeneinander aus. Der Pfeil zurück führt wieder zu deiner Aufgabe. Eine ausgespielte Stellung ist eine Übung und zählt für keine Wertung.
+- **Am Rechner steht alles Bedienbare rechts neben dem Brett**: Vor, Zurück und Regler liegen jetzt direkt über den Knöpfen und nicht mehr unter dem Brett. Das gilt für alle Bretter, auch für die Analyse und die Lehreransicht. Am Handy bleibt es, wie es war.
+- **Deine Partien werden von selbst geprüft**: Bisher entstanden im Hintergrund nur die Zahlen, und am Brett musstest du trotzdem noch „Analysieren“ antippen. Jetzt wird jede Stellung bewertet, neueste Partien zuerst. Öffnest du eine geprüfte Partie, sind ihre Fehler sofort da.
+- **Auch ohne Auswertung auf dem Server**: Prüft dort seit einer Stunde nichts, übernimmt es dein Gerät, solange die App offen ist und du nicht gerade am Brett nachdenkst.
+- **Jetzt prüfen**: Unter **Profil → Partien** ziehst du eine einzelne Partie vor. In der Zeile steht, wie weit sie ist. Was du selbst analysiert hast, wird nie überschrieben.
+- **Eine Partie hält die anderen nicht mehr auf**: Lässt sich eine nicht prüfen, wartet sie sechs Stunden, und die nächste kommt dran. Bei mehreren Konten kommen alle an die Reihe.
+- **Warum ist der Fehler passiert?** Bei jedem Fehler steht jetzt die vermutete Ursache: Zu schnell, Übersehen, Verrechnet, Kein Plan, Falsch eingeschätzt, Fehler nach Fehler oder Zeitnot. Bei groben Patzern steht sie auch auf dem Brett, wenn dort Platz ist. Ein Fragezeichen heißt: nur vermutet. Passt mehreres, bleibt es bei „Offen“.
+- **Du weißt es besser**: Tippe auf das Schlagwort und wähle selbst. Deine Wahl bleibt gespeichert, das Fragezeichen verschwindet. Am Ende der Partie sind die Ursachen zusammengezählt.
+- **Muster**: Kommt eine Ursache in mindestens drei deiner letzten fünf Partien vor, steht sie im Profil unter „Dein Können“. Passiert sie dir nicht mehr, steht dort auch das.
+- **Training zur Ursache**: Zeigt sich ein Muster, steht auf „Heute“ eine Karte mit dem passenden Training und dem Grund. Nach „Übersehen“ kommen weite Wege und Rückwärtszüge, nach „Verrechnet“ Aufgaben, die einen Zug weiter gehen, nach „Zu schnell“ zwei feste Fragen vor jedem Zug, nach „Zeitnot“ eine Partie mit mehr Zeit. Danach ruht die Karte zwei Tage.
+- **Zu zweit üben, jeder mit seiner Hilfe**: Neben jedem Namen steht „Viel Hilfe“, „Wenig Hilfe“ oder „Ohne Hilfe“. Ändern könnt ihr es unter „Mehr“. So können auch Kind und Erwachsener zusammen üben. Beim Farbentausch bleibt die Hilfe bei der Person. An zwei Geräten ändert jeder nur seine eigene, beide sehen beides.
+- **Dein Trainer auf der Reise**: Direkt unter der Karte steht jetzt eine Reihe mit Aufgaben deines Trainers. Gustav übt Matt in ein und zwei Zügen, Oma Erna sichere Züge, Theo Taktik, Fridolin Eröffnungen mit ihren Bauernstrukturen und Irina Endspiele. Wechselst du den Trainer, wechselt auch die Reihe. Neues steht vorn, und nach jeder Aufgabe geht es zurück zur Reise.
+- Grundlage sind Stellung, Bedenkzeit und Restzeit. Ohne Uhr rät die App keine Zeiten. Neu geholte Partien von Lichess bringen die Uhr mit. Ältere Partien bekommen ihre Ursachen nach und nach. Sehen kannst das nur du.
+- Behoben: „Zurücknehmen“ ragte am Handy über den Rand, wenn der Browser kein E-Brett anschließen kann.
+- Behoben: Die Zahl deiner Fehler stand in der Partienliste seit 1.95.16 weiß auf weiß und war nicht zu sehen.
+
 ## 1.95.21 – 2026-12-29
 
 - **Gemeinsam üben, jeder am eigenen Gerät**: Eine Eröffnung lernt ihr jetzt auch dann zu zweit, wenn ihr nicht nebeneinander sitzt. Unter **Spielen → Zu zweit am Brett → Eröffnung lernen** wählst du „An zwei Geräten“ und lädst jemanden aus eurer Nextcloud ein. Los geht es, wenn die andere Person zusagt.

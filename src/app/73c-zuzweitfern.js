@@ -3,6 +3,7 @@
    Den gemeinsamen Stand hält der Server (Pairs.php): Züge und Stufe sehen beide, Fehler und Tipps nur die Person selbst.
    Wer hinausgeht, macht eine Pause. Es ist eine Übung und keine Partie: keine Wertung, nichts unter „Partien“.
    In Partien gegen Menschen (Modus „match“) bleibt der Trainer still, daran ändert sich nichts.
+   Wie viel Hilfe jemand möchte (help: [meine, deine]), sehen beide.
    SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t}, run, rev, since, updated}
    ZZ.fern: {id, run, offen, notiz, …}. offen ist der eigene Zug, bis der Server ihn hat, notiz ein Fehler oder Tipp dazu. */
 const ZF_TAKT = 2500,
@@ -16,10 +17,13 @@ const zfRuf = (id, p, body, method = 'POST') =>
 const zfDran = () => !ZZ.fern.zu && ZZ.g.turn() === ZZ.ich;
 const zfZuege = () => ZZ.g.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
 const zfName = d => dzVor(d.with.name);
-const zfTitel = d => tdKurz(trRaw(zlLinie(d.line).name));
+// Statt einer Variante kann es auch eine Stellung sein, die beide ausspielen (73d-gegner.js).
+const zfFen = d => (d.line.startsWith('fen|') ? d.line.slice(4) + ' 0 1' : '');
+const zfTitel = d => (zfFen(d) ? T('gg.stellung') : tdKurz(trRaw(zlLinie(d.line).name)));
 // Eine Variante, die es in dieser Fassung der App nicht mehr gibt, lässt sich nur noch beenden.
-const zfKennt = d => zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half;
-const zfNotiz = () => ({ f: ZZ.lern?.fehl || {}, t: [...(ZZ.lern?.tipps || [])] });
+const zfKennt = d => !!zfFen(d) || (zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half);
+const zfNotiz = () => ({ f: ZZ.lern?.fehl || {}, t: [...(ZZ.lern?.tipps || [])], h: ZZ.lern?.hilfe.ich });
+const zfHilfe = d => ({ ich: d.help?.[0] || zlHilfeLesen().ich, gast: d.help?.[1] || 'wenig' });
 
 function zfMerk(d) {
   const L = (SO.pairs || []).filter(x => x.id !== d.id);
@@ -35,8 +39,10 @@ function zfAuf(d) {
     l = zlLinie(d.line),
     g = new Chess(),
     letzter = d.half - 1 - ((d.half - 1 - (d.my === 'b' ? 1 : 0)) % 2);
+  if (zfFen(d)) g.load(zfFen(d));
   for (const u of d.moves) mvUci(g, u);
   zzAuf({
+    fen: zfFen(d),
     n: d.with.name,
     ich: d.my,
     tc: 'off',
@@ -67,11 +73,14 @@ function zfAuf(d) {
           wort: d.moves.length ? '' : T('zw.s.' + d.stage),
           pfeil: '',
           fertig: false,
+          hilfe: zfHilfe(d),
         },
   });
   if (mode !== 'duo') return;
   if (!zfZiel()) draw();
   zfTakt(ZF_TAKT);
+  // Die eigene Wahl vom letzten Mal gilt auch hier, sobald die andere Person sie sehen kann.
+  if (ZZ.lern && !d.help?.[0]) zlNotiz();
 }
 // Was nach einem Zug gilt: der Pfeil für den nächsten eigenen, das Ende der Variante oder der Partie danach
 function zfZiel() {
@@ -79,6 +88,7 @@ function zfZiel() {
   if (!L) return zzVorbei();
   if (zzZahl() < L.halb) L.pfeil = L.st === 'see' && zfDran() ? L.l.uci[zzZahl()] : '';
   else if (!L.fertig) zlFertig(L);
+  zlHilf();
   return false;
 }
 function zfFrei(u) {
@@ -155,6 +165,12 @@ function zfStand(d) {
     F.gezaehlt = true;
     zlMerken(ZZ.lern);
   }
+  if (ZZ.lern && !F.notiz) {
+    const h = zfHilfe(d),
+      anders = h.gast !== ZZ.lern.hilfe.gast;
+    ZZ.lern.hilfe.gast = h.gast;
+    if (anders && !neu.length) return draw();
+  }
   if (!neu.length) return krPaint();
   F.seit = Date.now();
   hintSq = null;
@@ -218,9 +234,9 @@ const zfTaten = () =>
           gold: !!ZZ.res,
           ic: ZZ.res ? 'neustart' : 'route',
           t: stT(['Nochmal', 'Again']),
-          f: () => zfWeiter('see'),
+          f: () => zfWeiter(ZZ.fen ? 'free' : 'see'),
         },
-        { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zfWeiter('see', true) },
+        { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zfWeiter(ZZ.fen ? 'free' : 'see', true) },
         zfTatEnde(),
       ];
 KS_BAND.unshift([() => mode === 'duo' && ZZ.fern && (ZZ.fern.zu || !ZZ.lern), zfTaten]);
@@ -267,9 +283,9 @@ const zfLaden = (w, ich) =>
     method: 'POST',
     body: JSON.stringify({
       to: w.to.uid,
-      line: w.k,
-      half: Math.min(zlLinie(w.k).uci.length, 2 * w.z, 40),
-      stage: w.st,
+      ...(w.fen
+        ? { line: 'fen|' + w.fen.split(' ').slice(0, 4).join(' '), half: 0, stage: 'free' }
+        : { line: w.k, half: Math.min(zlLinie(w.k).uci.length, 2 * w.z, 40), stage: w.st }),
       side: ich,
     }),
   });
@@ -326,15 +342,15 @@ function zfSeite(d) {
   $('zfB').innerHTML = `${
     d.own
       ? `<p class="hint">${esc(T(warte ? 'zf.wartet' : 'zf.nein', { n: d.with.name }))}</p>`
-      : pbSagt(d.with, T('zf.sagt'))
-  }<div class="cupMein">${tdArt(zfArt(d))}<span><b>${esc(zfTitel(d))}</b><small>${esc([T('zw.n', { n: Math.ceil(d.half / 2) }), T(d.my === 'w' ? 'mt.youw' : 'mt.youb')].join(' · '))}</small></span></div>
+      : pbSagt(d.with, T(zfFen(d) ? 'gg.sagt' : 'zf.sagt'))
+  }<div class="cupMein">${tdArt(zfArt(d))}<span><b>${esc(zfTitel(d))}</b><small>${esc([d.half && T('zw.n', { n: Math.ceil(d.half / 2) }), T(d.my === 'w' ? 'mt.youw' : 'mt.youb')].filter(Boolean).join(' · '))}</small></span></div>
 <div class="cupTun">${
     d.own
       ? warte
         ? knopf('zfWeg', T('mt.open.withdraw'))
         : ''
       : knopf('zfJa', T('cup.join'), ' pri') + knopf('zfNein', T('cup.no'))
-  }</div>${d.status === 'no' ? '' : `<p class="hint">${esc(T('zf.nur'))}</p>`}`;
+  }</div>${d.status === 'no' || zfFen(d) ? '' : `<p class="hint">${esc(T('zf.nur'))}</p>`}`;
   if ($('zfJa')) $('zfJa').onclick = () => tu(() => zfRuf(d.id, '/me', { join: true }), los);
   if ($('zfNein')) $('zfNein').onclick = () => tu(() => zfRuf(d.id, '/me', { join: false }), zu);
   if ($('zfWeg')) $('zfWeg').onclick = () => tu(() => zfRuf(d.id, '', null, 'DELETE'), zu);
@@ -360,8 +376,8 @@ async function zfGo(d) {
 /* ---------- Karten auf „Heute“, Kacheln unter „Spielen“ ---------- */
 // Vor dem Beginn die Stellung, auf die es hinausläuft, danach die, die gerade am Brett steht
 const zfArt = d => {
-  const U = d.status === 'on' ? d.moves : zlLinie(d.line).uci.slice(0, d.half);
-  return { fen: tdFen('', U), flip: d.my === 'b', last: U.at(-1) };
+  const U = d.status === 'on' ? d.moves : zfFen(d) ? [] : zlLinie(d.line).uci.slice(0, d.half);
+  return { fen: tdFen(zfFen(d), U), flip: d.my === 'b', last: U.at(-1) };
 };
 const zfFertig = d => d.stage !== 'free' && d.moves.length >= d.half;
 const zfStatus = d =>
