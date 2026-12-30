@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 31. Dezember 2026, Version 1.95.50.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 31. Dezember 2026, Version 1.95.51.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -77,7 +77,7 @@ Alle gehen an einem oder an zwei Geräten. Zwei Handys an einem einzigen Brett g
 
 In allen 24 Minispielen erklärt der Trainer die Regeln und gibt Tipps. Seit 1.95.49 sagt er nach einem schwachen Zug, was besser war, und fragt beim nächsten Mal vorher (höchstens zwei Fragen je Spiel). Alle 24 gehen seit 1.95.48 allein auf dem elektronischen Brett.
 
-Die 16 Spiele gegen eine Figur gehen seit 1.95.50 auch **zu zweit**, an einem gemeinsamen Gerät oder zusammen am elektronischen Brett: „Mehr“, dann „Gegen einen Gegner spielen“. Der Trainer erklärt die Regel und bleibt danach still, das ist fair für beide. „Noch einmal“ tauscht die Seiten. Es fehlen noch: zwei Geräte und der Modus Brett, in dem das Handy nur das Gespräch zeigt.
+Die 16 Spiele gegen eine Figur gehen seit 1.95.50 auch **zu zweit**, an einem gemeinsamen Gerät oder zusammen am elektronischen Brett: „Mehr“, dann „Gegen einen Gegner spielen“. Seit 1.95.51 geht es auch mit **zwei Geräten**: Dort sucht man die andere Person in der Nextcloud und lädt sie ein. Jeder zieht seine Farbe, auf Wunsch am eigenen elektronischen Brett. Der Trainer erklärt die Regel und bleibt danach still, das ist fair für beide. „Noch einmal“ tauscht die Seiten. Es fehlt noch der Modus Brett, in dem das Handy nur das Gespräch zeigt.
 
 | Gegen eine Figur | Allein |
 |---|---|
@@ -104,7 +104,7 @@ Naschereien, Fahnen, Ziele und freie Felder gibt es auf einem echten Brett nicht
 
 1. **Beide Modi** gibt es seit 1.95.25 in Partien gegen Bots und bei allen fünf Stufen der gemeinsamen Eröffnung. Sie entstehen einmal für alle Bretter, nicht je Spiel. Wo Züge vom Brett dazukommen, kommt auch das Gespräch dazu ([Karte 304](https://github.com/mahatmaglueck/Schachtrainer/issues/304)).
 2. **Allein am Brett** gehen seit 1.95.48 alle Übungen und Minispiele, außer dem Endspiel gegen die Uhr ([Karte 305](https://github.com/mahatmaglueck/Schachtrainer/issues/305)). Vor jeder Aufgabe wird aufgebaut. Am Brett kommt deshalb die Aufgabe zuerst, für die am wenigsten umzustellen ist. Lernkarten behalten ihre Reihenfolge, weil sie sich nach dem Wiederholen richtet.
-3. **Minispiele** geben seit 1.95.49 eine Rückmeldung zum Zug ([Karte 306](https://github.com/mahatmaglueck/Schachtrainer/issues/306)). Zu zweit an einem Gerät gehen die 16 Spiele gegen eine Figur seit 1.95.50. Für zwei Geräte muss der Server ihre Regeln erst lernen, er kennt bisher nur Schach.
+3. **Minispiele** geben seit 1.95.49 eine Rückmeldung zum Zug ([Karte 306](https://github.com/mahatmaglueck/Schachtrainer/issues/306)). Zu zweit an einem Gerät gehen die 16 Spiele gegen eine Figur seit 1.95.50. An zwei Geräten gehen sie seit 1.95.51. Es fehlt noch der Modus Brett.
    Ohne Prüfung durch den Trainer bleiben nur das Endspiel gegen die Uhr, weil es auf Zeit läuft, und „Gemeinsam lösen“, weil dort der Dozent auflöst.
 4. In Partien gegen Menschen bleibt der Trainer still, bis sie vorbei sind. Das ist Absicht und fair für beide.
 

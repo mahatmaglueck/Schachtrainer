@@ -3,7 +3,7 @@
    E-Brett (beide an einem Brett), Name (jemanden aus der Nextcloud einladen) und Zurück.
    Was gespielt wird, sagt ggZiel: Eine Eröffnung lernen beide gemeinsam (73b), aus der Grundstellung wird es eine Partie,
    jede andere Stellung spielen beide gegeneinander aus. Eine ausgespielte Stellung ist eine Übung: keine Wertung, nichts unter „Partien“.
-   Minispiele gegen eine Figur behalten ihre eigenen Regeln und gehen nur an einem Gerät (73o-minizuzweit.js).
+   Minispiele gegen eine Figur behalten ihre eigenen Regeln (73o-minizuzweit.js).
    Nichts davon gibt es, wo schon ein Mensch gegenübersitzt, in Prüfungen, gegen die Uhr und bei Minispielen für eine Person. */
 // noch: öffnet die nachgespielte Partie noch einmal
 const GG = { ziel: null, brett: null, lauf: 0, tm: null, noch: null };
@@ -38,7 +38,7 @@ function ggSpielbar(fen) {
 const ggGrund = fen => fen.split(' ')[0] === new Chess().fen().split(' ')[0];
 function ggZiel() {
   if (GG_NIE.includes(mode) || timedEnd || epRun || (mode === 'study' && STUDY?.kind && exDef(STUDY.kind))) return null;
-  if (mode === 'mini') return MGS.g && !MGS.zwei && !MG[MGS.id].na?.solo ? { art: 'mini', ich: 'w' } : null;
+  if (mode === 'mini') return MGS.g && !MGS.zwei && !MG[MGS.id].na?.solo ? { art: 'mini', ich: 'w', id: MGS.id } : null;
   const zen = bzActive(),
     ich = (zen ? Z.flip : flip) ? 'b' : 'w';
   if (!zen && ['auto', 'man'].includes(view) && DATA.some(d => d.lines.includes(line)))
@@ -144,7 +144,7 @@ function ggLeute(L, wort = '') {
 async function ggSuche() {
   const q = $('ggN')?.value.trim(),
     n = ++GG.lauf;
-  if (!q || q.length < 2 || !mtOK() || GG.ziel.art === 'mini') return;
+  if (!q || q.length < 2 || !mtOK()) return;
   let L = [],
     wort = '';
   try {
@@ -225,7 +225,15 @@ async function ggEinladen(z, wer) {
   try {
     if (z.art === 'partie') return await mtCreate({ id: wer.id }, z.ich);
     const d = await zfLaden(
-      { to: { uid: wer.id }, meister: z.art === 'meister' && msAusGm(true), k: z.k, z: z.z, st: z.st, fen: z.fen },
+      {
+        to: { uid: wer.id },
+        meister: z.art === 'meister' && msAusGm(true),
+        k: z.k,
+        z: z.z,
+        st: z.st,
+        fen: z.fen,
+        mini: z.art === 'mini' && z.id,
+      },
       z.ich,
     );
     zfMerk(d);

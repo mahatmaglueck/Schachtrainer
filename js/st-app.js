@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'ba12a9a55f') return;
+if (bau === 'f63ca65788') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=150a6f8aaa', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=fce1145121', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -23950,7 +23950,8 @@ b = $('prepb').onclick;
 $('prepa').onclick = e => (mode == 'mini' ? mgBtnA() : a(e));
 $('prepb').onclick = e => (mode == 'mini' ? naOwn() : b(e));
 }
-const mgMyTurn = () => mode == 'mini' && MGS.g && !MGS.res && !MGS.busy && (MGS.zwei || MGS.g.turn() == 'w');
+const mgMyTurn = () =>
+mode == 'mini' && MGS.g && !MGS.res && !MGS.busy && (MGS.zwei ? MGS.zwei.dran() : MGS.g.turn() == 'w');
 function mgDests() {
 const S = MGS,
 d = new Map();

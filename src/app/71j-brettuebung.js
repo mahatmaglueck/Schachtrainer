@@ -122,7 +122,8 @@ function ubMini(el) {
   return {
     id: 'mini-' + M.rid,
     g,
-    ich: M.zwei ? g.turn() : 'w',
+    // Zu zweit an einem Gerät ziehen beide, sonst nur die eigene Farbe.
+    ich: ubFarbe(M),
     uebung: true,
     erst: true,
     dran,
@@ -133,6 +134,7 @@ function ubMini(el) {
     zug: m => ubZug(el, g, m),
   };
 }
+const ubFarbe = M => (M.zwei ? M.zwei.fern?.d.my || M.g.turn() : 'w');
 const ubFelder = g => g.free.map(q => ({ from: naKey(q), to: naKey(q), piece: '', color: 'w', flags: 'n' }));
 // Die Stellung nach einem Zug, als 64 Zeichen. Nur diese Spiele: Wer zieht, steht danach auf dem Zielfeld.
 function ubNach(g, m, stellt) {
@@ -157,7 +159,7 @@ function ubLeuchtet(M) {
   if (S.kind === 'reise') return M.g.free.filter(q => !S.asked.has(q) && q !== S.men[0].q).map(naKey);
   if (S.home?.length)
     return S.home.filter(h => !S.men.some(m => m.q === h.q && m.t === h.t && m.c === h.c)).map(h => naKey(h.q));
-  return [...S.food].filter(([, c]) => !S.own || c === (M.zwei ? S.turn : 'w')).map(([q]) => naKey(q));
+  return [...S.food].filter(([, c]) => !S.own || c === ubFarbe(M)).map(([q]) => naKey(q));
 }
 
 /* ---------- Welche Aufgabe kommt als Nächstes? ----------

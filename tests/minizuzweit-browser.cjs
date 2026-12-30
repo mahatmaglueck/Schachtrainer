@@ -2,6 +2,7 @@
    Klicks oder am elektronischen Brett, nichts zählt mit, der Trainer bleibt still, und zurück geht es in das Spiel gegen die Figur. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs'),{oeffne}=require('./menueband-browser.cjs'),{brett}=require('./brettuebung-browser.cjs')
+// An zwei Geräten: minifern-browser.cjs
 module.exports=async function minizuzweit(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14}})
  await Promise.all([[390,'light','de',0],[1280,'dark','de',1],[320,'light','ru',2],[390,'light','ja',3]].map(r=>alle(browser,out,...r)))
@@ -42,7 +43,7 @@ const hand=(browser,out)=>seite(browser,{out},'hand',async(p,bild)=>{
  const zug=async(a,b)=>{const n=await p.evaluate(()=>MGS.g.history().length);await tipp(a);await tipp(b);await p.waitForFunction(n=>MGS.g.history().length===n+1,n)}
  await zug('e2','e4');await p.waitForFunction(()=>mgMyTurn()&&MGS.g.history().length===2);const vor=await p.evaluate(()=>[MGS.g.fen(),MGS.opp,MGS.mine])
  await p.locator('#spKreise [data-krmehr]').click();await p.locator(KL+'[data-km]',{hasText:await T('gg.t')}).click();await p.locator(KL+'[data-gg=name]').click();await p.evaluate(()=>{window.__netz=0;const a=api;api=(...x)=>(__netz+=/players/.test(x[0]),a(...x))})
- await p.fill('#ggN','Mila');await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>__netz),0,'Niemand wird gesucht, solange es nur an einem Gerät geht');await bild('name');await p.locator(KL+'[data-gg=hier]').click()
+ await p.fill('#ggN','Mila');await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>__netz),1,'An zwei Geräten geht es auch: Nach dem Namen wird gesucht');await bild('name');await p.locator(KL+'[data-gg=hier]').click()
  await p.waitForFunction(()=>MGS.zwei);await p.waitForTimeout(150);assert.equal(await p.locator('#otext .obub').count(),0,'Keine Figur redet mit');await bild('start')
  const ort=()=>p.evaluate(()=>{const r=$('board').getBoundingClientRect();return[Math.round(r.top+scrollY),Math.round(r.width)]}),o=await ort()
  await zug('e2','e4');assert.ok((await p.locator('#otext').innerText()).includes(await T('mt.theirturn',{n:'Mila'})));await zug('d7','d5');await zug('e4','d5');assert.deepEqual(await ort(),o,'Das Brett bleibt stehen')
