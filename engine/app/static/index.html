@@ -45187,19 +45187,24 @@ function mentorRetry(fen, u, id) {
   }
   // Eine konkrete Antwort des Gegners erklärt mehr als jede allgemeine Frage.
   const hit = replyExplain(fen, u);
+  // Zum Ausruf des Trainers gehört hier immer der Beleg: der eigene Zug und die Antwort darauf.
+  const mitAntwort = () => {
+    const satz = tnWeh(fen, u, hit);
+    return satz.includes(hit.text) ? satz : satz + ' ' + hit.text;
+  };
   if (id === 'fridolin') {
     const pos = new Chess(fen),
       move = mvUci(pos, u);
     if (!move) return T('learn.wrong');
     const replies = pos.moves({ verbose: true });
     const finish = replies.find(x => x.san.endsWith('#'));
-    if (finish) return hit ? tnWeh(fen, u, hit) : T('look.mated', { m: de(finish.san) });
+    if (finish) return hit ? mitAntwort() : T('look.mated', { m: de(finish.san) });
     const danger = errExplain(new Chess(fen), u);
-    if (hit && hit.line[1] !== danger?.line[1]) return tnWeh(fen, u, hit);
+    if (hit && hit.line[1] !== danger?.line[1]) return mitAntwort();
     if (danger) return T('look.take', { a: danger.line[1].slice(0, 2), b: move.to });
     return replies.some(x => x.san.includes('+')) ? thinkQ(5, id) : T('lesson.fridolin');
   }
-  if (hit) return tnWeh(fen, u, hit);
+  if (hit) return mitAntwort();
   const look = mentorLook(fen, u, id);
   return look ? look.question : T('learn.wrong');
 }
