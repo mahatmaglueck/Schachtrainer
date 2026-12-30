@@ -22,7 +22,7 @@ namespace {
 	use OCA\Schachtrainer\Service\Pairs;
 	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Gemeinsam üben: ' . $what); } }
 	$db = new OCP\IDBConnection();
-	$db->pdo->exec("CREATE TABLE st_pairs (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uid TEXT, other_uid TEXT, side TEXT, line TEXT, half INTEGER, stage TEXT, status TEXT, moves TEXT, owner_note TEXT, other_note TEXT, run INTEGER, rev INTEGER, since INTEGER, updated INTEGER)");
+	$db->pdo->exec("CREATE TABLE st_pairs (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uid TEXT, other_uid TEXT, side TEXT, line TEXT, half INTEGER, stage TEXT, status TEXT, moves TEXT, owner_note TEXT, other_note TEXT, run INTEGER, rev INTEGER, since INTEGER, game TEXT, updated INTEGER)");
 	$db->pdo->exec('CREATE TABLE st_pair_best (id INTEGER PRIMARY KEY AUTOINCREMENT, one_uid TEXT, two_uid TEXT, line TEXT, n INTEGER)');
 	$users = new OCP\IUserManager(); $nc = new OCP\IGroupManager();
 	$conf = new class extends OCP\IConfig { public string $nur = 'no'; public function getAppValue(string $a, string $k, string $d = ''): string { return $k === 'shareapi_only_share_with_group_members' ? $this->nur : $d; } };
@@ -176,6 +176,34 @@ namespace {
 	// Er gehört dem Paar: Lädt Ben ein, gilt derselbe. In einer anderen Eröffnung und mit Cem beginnt er bei null.
 	foreach ([['ben', 'ada', $linie, 5], ['ben', 'ada', 'e4|Vierspringerspiel', 0], ['cem', 'ada', $linie, 0]] as [$a, $b, $l, $soll]) { $x = $als($a)->create($b, $l, 6, 'team', 'b')->data; check($x['team'] === [0, 0, $soll] && $als($b)->look($x['id'])->data['team'][2] === $soll, "Rekord $a und $b: " . json_encode($x)); $als($a)->end($x['id']); }
 	check((int)$db->pdo->query('SELECT COUNT(*) FROM st_pair_best')->fetchColumn() === 1, 'je Paar und Eröffnung eine Zeile'); $id = $alt; $zug = $alt_zug;
+
+	// Eine Partie nachspielen (#253): Es gilt nur der gespielte Zug. An Schlüsselstellen rät, wer am Zug ist, und die andere Person liest es erst, wenn der richtige Zug auf dem Brett steht.
+	$alt = $id; $spiel = ['white' => "Morphy\n", 'black' => 'Herzog ' . str_repeat('ä', 90), 'event' => 'Paris', 'date' => '1858', 'result' => '1-0', 'from' => 'woanders', 'extra' => '<b>', 'moves' => 'e2e4 e7e5 g1f3 d7d6 d2d4 c8g4', 'keys' => [[2, 0], [3, 1], [4, 3]]];
+	$lad = fn (array $g, string $st = 'master', string $l = '', int $h = 0) => $als('ada')->create('ben', $l, $h, $st, 'w', $g);
+	foreach (['leer' => [], 'unerlaubt' => ['moves' => 'e2e4 e7e4'] + $spiel, 'kein Zug' => ['moves' => 'e2e4 quatsch'] + $spiel, 'zu kurz' => ['moves' => 'e2e4', 'keys' => []] + $spiel, 'als Liste' => ['moves' => ['e2e4', 'e7e5']] + $spiel, 'zu lang' => ['moves' => implode(' ', array_fill(0, 401, 'g1f3'))] + $spiel,
+		'Stelle dahinter' => ['keys' => [[6, 0]]] + $spiel, 'doppelt' => ['keys' => [[2, 0], [2, 0]]] + $spiel, 'falsche Art' => ['keys' => [[2, 4]]] + $spiel, 'keine Paare' => ['keys' => [2]] + $spiel, 'Text' => ['keys' => [['2', 0]]] + $spiel] as $was => $g) { check($lad($g)->status === 400, 'Partie ungültig: ' . $was); }
+	check($lad($spiel, 'see', 'meister|abc', 6)->status === 400 && $lad([], 'see', 'meister|abc', 6)->status === 400 && !$pairs->opening('meister|abc', 6), 'ohne Partie gibt es sie nicht als Eröffnung');
+	$x = $lad($spiel)->data; $id = $x['id']; $als('ben')->answer($id, true);
+	check([$x['stage'], $x['half'], $x['my'], $x['game']['white'], mb_strlen($x['game']['black']), $x['game']['from'], isset($x['game']['extra']), $x['game']['moves'], $x['game']['keys']] === ['master', 6, 'w', 'Morphy', 80, '', false, explode(' ', $spiel['moves']), $spiel['keys']] && str_starts_with($x['line'], 'meister|'), 'Partie: ' . json_encode($x));
+	$g = $als('ben')->index()->data['pairs'][0]['game']; check($g['white'] === 'Morphy' && !isset($g['moves']) && !isset($g['keys']), 'in der Liste nur die Namen');
+	$rat = fn (string $u): array => json_decode(json_encode($als($u)->look($id)->data['guess']), true); $run = 1; $zug = function (string $u, string $m, int $n, array $g = [], array $bei = []) use ($als, &$id, &$run) { return $als($u)->move($id, $m, $run, $n, ['g' => $g], $bei); };
+	check($zug('ada', 'd2d4', 0)->status === 409 && $zug('ada', 'e2e4', 0)->status === 200 && $zug('ben', 'e7e5', 1)->status === 200, 'nur der gespielte Zug gilt');
+	$vor = json_encode($als('ben')->look($id)->data); $als('ada')->remember($id, 1, ['g' => ['2' => 'f1c4', '3' => 'a7a6', '4' => 'h2h3', '0' => 'a2a3', 'x' => 'a2a3']]);
+	check($rat('ada') === [['2' => 'f1c4'], []] && json_encode($als('ben')->look($id)->data) === $vor && $rat('ben') === [[], []], 'geraten: nur an der eigenen Stelle, und Ben merkt nichts: ' . json_encode($rat('ada')));
+	$als('ada')->remember($id, 1, ['g' => ['2' => 'g1f3']]); check($rat('ada')[0] === ['2' => 'f1c4'], 'es zählt der erste Versuch'); $als('ada')->remember($id, 1, ['g' => ['2' => 'quatsch']]); $als('ada')->remember($id, 1, []); check($rat('ada')[0] === ['2' => 'f1c4'], 'er bleibt');
+	$zug('ada', 'g1f3', 2); check($rat('ben') === [[], ['2' => 'f1c4']], 'nach der Auflösung sieht ihn auch Ben: ' . json_encode($rat('ben')));
+	$zug('ben', 'd7d6', 3, ['3' => '-']); check($rat('ada')[1] === ['3' => '-'] && $rat('ben')[0] === ['3' => '-'], 'nachgesehen');
+	// Mittendrin selbst weiterspielen, dann zurück in die Partie. Dort steht alles noch da.
+	$vor = fn (string $u, string $st, int $at = -1, bool $tausch = false) => $als($u)->next($id, $st, $tausch, $als($u)->look($id)->data['rev'], '', 0, $at);
+	check($vor('ben', 'master')->status === 409 && $vor('ben', 'free')->status === 409 && $vor('ben', 'free', 5)->status === 409 && $vor('ben', 'see')->status === 409 && $als('cem')->next($id, 'free', false, 1, '', 0, 2)->status === 404, 'geht noch nicht');
+	$x = $vor('ben', 'free', 3)->data; check([$x['stage'], $x['moves'], $x['run'], $x['turn']] === ['free', ['e2e4', 'e7e5', 'g1f3'], 2, true], 'ab hier frei: ' . json_encode($x)); $run = 2;
+	check($zug('ben', 'b8c6', 3)->status === 200 && $zug('ada', 'f1c4', 4)->status === 200 && $vor('ada', 'free', 2)->status === 409, 'freie Züge');
+	$x = $vor('ada', 'master', -1, true)->data; $run = 3; check([$x['stage'], $x['moves'], $x['my'], $x['run']] === ['master', ['e2e4', 'e7e5', 'g1f3', 'd7d6'], 'w', 3] && $rat('ada') === [['2' => 'f1c4'], ['3' => '-']], 'zurück an derselben Stelle: ' . json_encode($x));
+	// Am gemeinsamen Brett meldet das verbundene Gerät auch, was die andere Person geraten hat. Sie selbst sieht es gleich.
+	$als('ben')->table($id, 2); $als('ada')->table($id, 1); $als('ben')->remember($id, 3, [], ['f' => [], 'g' => ['4' => 'h2h3', '5' => 'a7a6']]); check($rat('ada')[0] === ['2' => 'f1c4', '4' => 'h2h3'] && !isset($rat('ben')[1]['4']), 'vom Brett: ' . json_encode($rat('ada')));
+	check($zug('ben', 'd2d4', 4)->status === 200 && $rat('ben')[1] === ['2' => 'f1c4', '4' => 'h2h3'] && $zug('ben', 'c8g4', 5)->status === 200 && $zug('ada', 'd4e5', 6)->status === 409, 'zu Ende');
+	$x = $vor('ada', 'master', -1, true)->data; check([$x['moves'], $x['my'], $x['run']] === [[], 'b', 4] && $rat('ada') === [[], []] && $x['table'] === [1, 2], 'noch einmal mit getauschten Farben: ' . json_encode($x)); $als('ada')->end($id);
+	$falle = $als('ada')->create('ben', $linie, 6, 'see', 'w')->data; check(!isset($falle['game']) && !isset($falle['guess']), 'sonst gibt es keine Partie'); $als('ben')->answer($falle['id'], true); $id = $falle['id']; foreach (['master', 'free'] as $st) { check($vor('ada', $st, 0)->status === 409, 'und keinen Weg hinein'); } $als('ada')->end($id); $id = $alt; $zug = $alt_zug;
 
 	// Beenden: Es verschwindet bei beiden aus der Liste, wer es offen hat, sieht das Ende.
 	check($als('ben')->end($id)->status === 200 && $als('ada')->index()->data['pairs'] === [] && $als('ada')->look($id)->data['status'] === 'end', 'beendet');

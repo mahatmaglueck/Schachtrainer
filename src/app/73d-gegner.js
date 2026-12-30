@@ -41,6 +41,7 @@ function ggZiel() {
     ich = (zen ? Z.flip : flip) ? 'b' : 'w';
   if (!zen && ['auto', 'man'].includes(view) && DATA.some(d => d.lines.includes(line)))
     return { art: 'lernen', ich: side, k: zlSchluessel(line), st: mode === 'learn' ? 'see' : 'guide', z: ggZuege() };
+  if (mode === 'gm' && msAusGm()) return { art: 'meister', ich: GMR.side };
   let fen = '';
   // Ist die Aufgabe schon zu Ende gespielt, geht es noch einmal von ihrem Anfang los.
   for (const lies of [() => (zen ? zVarStartFen() : curFullFen()), () => ggAnfang(zen)]) {
@@ -205,8 +206,10 @@ function ggHeimweg() {
 function ggHier(z, n) {
   n = n.trim() || T('zz.gast');
   const heim = ggHeim(),
+    x = z.art === 'meister' && msAusGm(true),
     los = () => {
       if (z.art === 'partie') zzStart(n, z.ich, 'off');
+      else if (z.art === 'meister') msStart(n, z.ich, x);
       else if (z.art === 'lernen') zlStart(n, z.ich, { k: z.k, z: z.z, st: z.st });
       else zzStellung(n, z.ich, z.fen);
       ZZ.heim = heim;
@@ -218,7 +221,10 @@ function ggHier(z, n) {
 async function ggEinladen(z, wer) {
   try {
     if (z.art === 'partie') return await mtCreate({ id: wer.id }, z.ich);
-    const d = await zfLaden({ to: { uid: wer.id }, k: z.k, z: z.z, st: z.st, fen: z.fen }, z.ich);
+    const d = await zfLaden(
+      { to: { uid: wer.id }, meister: z.art === 'meister' && msAusGm(true), k: z.k, z: z.z, st: z.st, fen: z.fen },
+      z.ich,
+    );
     zfMerk(d);
     zfSeite(d);
   } catch (e) {

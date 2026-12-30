@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.33.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.34.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -50,6 +50,7 @@ In Partien gegen Menschen übernimmt der Trainer erst nach dem Ende, das ist fai
 | Falle stellen | **ja** | **ja** | **ja** | **ja** | **ja**, hier unterbricht er nicht |
 | Zwei Trainer ([Neckereien](neckereien.md)) | **ja** | **ja** | **ja** | **ja** | **ja** |
 | Klassenrunde ([Karte 252](https://github.com/mahatmaglueck/Schachtrainer/issues/252)) | **ja**, viele Paare zugleich | **ja** | **ja**, wie beim Lernen zu zweit | **ja** | **ja** |
+| Partie nachspielen ([Karte 253](https://github.com/mahatmaglueck/Schachtrainer/issues/253)) | **ja** | **ja** | **ja**, an den Schlüsselstellen | **ja** | **ja**, hier unterbricht er nicht |
 
 Alle gehen an einem oder an zwei Geräten. Zwei Handys an einem einzigen Brett gehen ab 1.95.24.
 
@@ -68,7 +69,7 @@ Alle gehen an einem oder an zwei Geräten. Zwei Handys an einem einzigen Brett g
 | Endspiel gegen die Uhr | nein | offen | nein, läuft auf Zeit | offen | **ja** |
 | Prüfung beim Trainer | nein | offen | **ja**, bestehen geht nur ohne Fehler und Tipp | offen | **ja** |
 | Gegner kennenlernen und Duellplan | über Stellung | offen | **ja** | offen | **ja** |
-| Großmeister- und Weltmeisterpartien nachspielen | über Stellung | offen | **ja**, an den Schlüsselstellen | offen | **ja** |
+| Großmeister- und Weltmeisterpartien nachspielen | **ja**, siehe oben | offen | **ja**, an den Schlüsselstellen | offen | **ja** |
 | Eigene Partie auswerten | über Stellung | offen | **ja** | offen | **ja** |
 | Gemeinsam lösen in der Gruppe | ganze Gruppe | offen | nein, der Dozent löst auf | offen | **ja** |
 
