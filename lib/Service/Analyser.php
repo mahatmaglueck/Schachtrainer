@@ -201,7 +201,6 @@ class Analyser {
 			'pv' => $best === $old['best'] ? $old['pv'] ?? [] : [$best], 'depth' => max(20, $old['depth'] ?? 0)];
 	}
 
-	/** Ursachen je Fehler, wie 58b-ursache.js sie speichert. Unbekanntes fällt weg. */
 	/** Merkmale zur Partie und zu jedem Fehler aus dem Index im Browser (58d-index.js). Steigt mit IX_V dort, dann wird nachgeholt. */
 	private const INDEX = 2;
 	private const STRUCTURES = ['ital', 'symm', 'chain', 'iso', 'hole', 'block', 'carls', 'hang', 'wall', 'caro', 'maro', 'igel',
@@ -217,6 +216,7 @@ class Analyser {
 		return $o;
 	}
 
+	/** Ursachen je Fehler, wie 58b-ursache.js sie speichert. Unbekanntes fällt weg. */
 	public static function cleanWhy(array $list): array {
 		$out = [];
 		foreach (array_slice($list, 0, 150) as $e) {
@@ -514,6 +514,43 @@ class Analyser {
 			->andWhere($qb->expr()->notLike('summary', $qb->createNamedParameter('%"err":%')))
 			->orderBy('played_at', 'DESC')->setMaxResults($max);
 		return array_map(fn ($r) => (int)$r['id'], $qb->executeQuery()->fetchAll());
+	}
+
+	/**
+	 * Wie weit der Index über die eigenen Partien ist: n im Index, m alle, die sich lesen lassen, open die nächsten ohne Index, neueste zuerst.
+	 * an heißt: Jede Stellung ist schon bewertet, es fehlt nur das Einordnen im Browser. Partien zu zweit an einem Gerät zählen nicht.
+	 * @return array{n:int,m:int,open:list<array{id:int,an:bool}>}
+	 */
+	public function indexed(string $uid, int $max = 100): array {
+		$own = function (string $what) use ($uid): IQueryBuilder {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select($what === 'n' ? $qb->func()->count('*') : 'id')->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)))
+				->andWhere($qb->expr()->isNotNull('my_color'))
+				->andWhere($qb->expr()->orX($qb->expr()->isNull('source'), $qb->expr()->neq('source', $qb->createNamedParameter('duo'))));
+			return $qb;
+		};
+		$is = fn (IQueryBuilder $qb) => $qb->createNamedParameter('%"ix":' . self::INDEX . ',%');
+		$qb = $own('n');
+		$n = (int)$qb->andWhere($qb->expr()->like('summary', $is($qb)))->executeQuery()->fetchOne();
+		$qb = $own('n');
+		$m = (int)$qb->andWhere($qb->expr()->orX($qb->expr()->isNull('summary'), $qb->expr()->notLike('summary', $qb->createNamedParameter('%"err":%'))))->executeQuery()->fetchOne();
+		$open = [];
+		// Zuerst, was schon bewertet ist: Das geht am schnellsten.
+		foreach ($max > 0 ? [true, false] : [] as $an) {
+			$qb = $own('id');
+			if ($an) {
+				$qb->andWhere($qb->expr()->like('analysis', $qb->createNamedParameter('{"an":%')))->andWhere($qb->expr()->isNotNull('summary'));
+			} else {
+				$qb->andWhere($qb->expr()->orX($qb->expr()->isNull('summary'), $qb->expr()->isNull('analysis'), $qb->expr()->notLike('analysis', $qb->createNamedParameter('{"an":%'))));
+			}
+			$qb->andWhere($qb->expr()->orX($qb->expr()->isNull('summary'), $qb->expr()->andX(
+				$qb->expr()->notLike('summary', $is($qb)), $qb->expr()->notLike('summary', $qb->createNamedParameter('%"err":%')))))
+				->orderBy('played_at', 'DESC')->setMaxResults($max);
+			foreach ($qb->executeQuery()->fetchAll() as $r) {
+				$open[] = ['id' => (int)$r['id'], 'an' => $an];
+			}
+		}
+		return ['n' => $n, 'm' => $m, 'open' => $open];
 	}
 
 	/** Benutzer mit offenen, auswertbaren Partien. */

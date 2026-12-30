@@ -569,6 +569,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .pvnames .hint{margin:0}
 .pvstat{border-top:1px solid var(--line);margin-top:var(--sp-3);padding-top:var(--sp-3);display:grid;gap:var(--sp-1)}
 .pvstat:empty{display:none}
+#pvix .bar{display:block;height:6px;margin-top:var(--sp-3)}#pvix .bar i{background:var(--acc)}#pvix .hint{margin:var(--sp-2) 0 0}.ixlP{font-size:var(--fs-xl)}
 .pvstat b{display:flex;align-items:center;gap:var(--sp-2)}
 .pvstat .ic{color:var(--acc)}
 .pvstat.err{color:var(--ink)}.pvstat.err b{color:var(--ink)}
@@ -707,7 +708,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .cobub.think{opacity:.7}
 /* Die Partie wartet: nur die Lehrperson spricht, ihre Knöpfe bleiben über der unteren Leiste. */
 .ocard:has(>.cobub.wait:not(.hide)) .obub{display:none}
-@media(max-width:780px){.cobub:is(.wait,.chat){scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}#cobub:is(.wait,.chat) .btn{min-height:44px}}
+@media(max-width:780px){.cobub{scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}#cobub:is(.wait,.chat) .btn{min-height:44px}}
 /* Kleines Kreuz oben rechts in der Sprechblase. Getroffen wird es auf der vollen Fingergröße. */
 .cotx,.obtx{position:relative}.sayx{position:absolute;top:0;right:0;width:var(--tap);height:var(--tap);display:grid;place-items:start end;padding:var(--sp-2);border:0;background:none;color:var(--mute);cursor:pointer}.sayx .ic{width:14px;height:14px}.sayx:hover{color:var(--ink)}:is(.cotx,.obtx):has(>.sayx)>b{padding-right:var(--sp-4)}/* Analyse und Lernkarten: Der Trainer spricht in seiner Blase (blasePaint). Wo er nichts sagt, steht der Text schlicht da. */
 :is(#zcob,#ocob).cobub{margin:var(--sp-2) 0;cursor:inherit}:is(#zcob,#ocob).an .ztext{margin-top:var(--sp-1)}:is(#zcob,#ocob) .ztext b:not(:is(.cotx,.obtx)>b){display:inline;color:inherit;font-size:inherit}:is(#zcob,#ocob)>.coav{overflow:hidden}:is(#zcob,#ocob)>.coav>.krBild{width:100%;height:100%}
@@ -2239,10 +2240,10 @@ body:has(.dzfP) #spKreise{display:none!important}.dzfP{gap:var(--sp-3)!important
 #dznw input{display:block;width:100%;min-height:44px;margin:var(--sp-1) 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--ink);font:inherit}#dzWas>label:first-child{display:block;margin-top:var(--sp-5)}#dznw #dzDatum{width:auto;margin-top:var(--sp-3)}#dzBrett .tdArt{display:block;width:min(100%,280px);margin-bottom:var(--sp-3);border-radius:var(--r-m);overflow:hidden}#dzGeben{width:100%;min-height:48px;margin-top:var(--sp-5)}.tdNc{display:grid;place-items:center;overflow:hidden;background:var(--acc);color:var(--acc-ink);font-weight:var(--fw-b)}.tdNc img{width:100%;height:100%;object-fit:cover}
 /* Teilen unter dem Brett: Rätsel, FEN, PGN */
 .tlWeg{padding:var(--sp-3) 0}.tlWeg+.tlWeg{border-top:1px solid var(--line)}.tlBtns{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}#sow .btn,#sow .chip{min-height:44px}.tlWeg input[type=text]{width:100%;min-height:44px;margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--ink);font:inherit}#sow#sow .mtCheck{padding-inline:0}#bdTool#bdTool .mtCheck input[type=checkbox]{min-width:0;width:var(--sp-5);height:var(--sp-5);min-height:0;margin:0;accent-color:var(--acc)}#sorest .btn{width:100%;margin-top:var(--sp-2)}#sores,#sosel{margin-top:var(--sp-2)}#sores:empty,#sosel:empty,#somsg:empty{display:none}.tlWeg p{margin:var(--sp-2) 0 0}
-/* Zwei Modi (73h-modi.js): das Gespräch statt des Bretts, oder der Trainer über dem Brett. Verdecktes behält seinen Platz. */
+/* Zwei Modi (73h-modi.js): das Gespräch statt des Bretts oder der Trainer darüber, beides nur mit elektronischem Brett. Verdecktes behält seinen Platz. Sonst steht er in seiner Blase unter dem Brett (.moI .cobub). */
 body:is(.moG,.moD) .bwrap{position:relative}body:is(.moG,.moD) .bwrap>.bbox{position:relative!important}
-body.moG :is(#lgTop,.bwrap>.bbox,#lgBot,#nav,#ocard,#bsSagt,#spAlt),body.moD:not(.moF) #cobub,body.moF #otext .cobub{visibility:hidden}body.moG #coask{visibility:visible}
-#moG{position:absolute;z-index:4;box-sizing:border-box;display:grid;place-items:center;border-radius:var(--r-m)}#moG.hide{display:none}
+body.moG :is(#lgTop,.bwrap>.bbox,#lgBot,#nav,#ocard,#bsSagt,#spAlt),body.moD:not(.moF) #cobub,body.moF #otext .cobub{visibility:hidden}body.moU #otext :is(.cobub,p[data-ui=flush]){display:none}body.moG #coask{visibility:visible}
+body:is(.moG,.moD) #moG{position:absolute;z-index:4;box-sizing:border-box;display:grid;place-items:center;border-radius:var(--r-m)}#moG.hide{display:none}
 body.moD #moG{background:color-mix(in srgb,var(--bg) 93%,transparent)}
 .moI{box-sizing:border-box;width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:var(--sp-3);text-align:center}body.moG .moI{gap:var(--sp-3);padding:var(--sp-3) 0;max-width:480px}
 .moI .coav{width:104px;height:104px;border-radius:50%;background-size:cover}body.moD .moI .coav{width:56px;height:56px}
@@ -2250,7 +2251,7 @@ body.moD #moG{background:color-mix(in srgb,var(--bg) 93%,transparent)}
 .moB{display:flex;flex-direction:column;gap:var(--sp-2);width:100%;max-width:360px}.moB .btn{width:100%;min-height:44px;margin:0;justify-content:center;font-size:var(--fs-m)}
 #moG .moAuge{position:absolute;top:var(--sp-2);right:var(--sp-2);z-index:1}body.moD #moG.auge{background:none}#moG.auge .moI{visibility:hidden}
 #moG .moText{box-sizing:border-box;width:100%;max-width:360px;min-height:0;height:64px;margin:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--ink);font:inherit;font-size:var(--fs-m);resize:none}
-#moG .moZug{color:var(--ink);font-weight:var(--fw-b)}
+.moI:has(>.cobub){display:block;padding:0;text-align:left}#moG .cobub .cotx>p{font-size:var(--fs-m);line-height:1.5;text-wrap:auto}#moG .cobub :is(.moN,small){margin-top:var(--sp-1);color:var(--mute)}#moG .cobub small{display:block}#moG .cobub .moB{flex-direction:row;max-width:none}#moG .cobub .moB .btn{width:auto}#moG .cobub .moText{margin-top:var(--sp-2);max-width:none}#moG .moZug{color:var(--ink);font-weight:var(--fw-b)}
 @media(max-width:360px){.moI .coav{width:72px;height:72px}body.moF .moI>b{display:none}body.moD .moI .coav{width:44px;height:44px}}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}

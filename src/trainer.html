@@ -575,6 +575,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .pvnames .hint{margin:0}
 .pvstat{border-top:1px solid var(--line);margin-top:var(--sp-3);padding-top:var(--sp-3);display:grid;gap:var(--sp-1)}
 .pvstat:empty{display:none}
+#pvix .bar{display:block;height:6px;margin-top:var(--sp-3)}#pvix .bar i{background:var(--acc)}#pvix .hint{margin:var(--sp-2) 0 0}.ixlP{font-size:var(--fs-xl)}
 .pvstat b{display:flex;align-items:center;gap:var(--sp-2)}
 .pvstat .ic{color:var(--acc)}
 .pvstat.err{color:var(--ink)}.pvstat.err b{color:var(--ink)}
@@ -713,7 +714,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .cobub.think{opacity:.7}
 /* Die Partie wartet: nur die Lehrperson spricht, ihre Knöpfe bleiben über der unteren Leiste. */
 .ocard:has(>.cobub.wait:not(.hide)) .obub{display:none}
-@media(max-width:780px){.cobub:is(.wait,.chat){scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}#cobub:is(.wait,.chat) .btn{min-height:44px}}
+@media(max-width:780px){.cobub{scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}#cobub:is(.wait,.chat) .btn{min-height:44px}}
 /* Kleines Kreuz oben rechts in der Sprechblase. Getroffen wird es auf der vollen Fingergröße. */
 .cotx,.obtx{position:relative}.sayx{position:absolute;top:0;right:0;width:var(--tap);height:var(--tap);display:grid;place-items:start end;padding:var(--sp-2);border:0;background:none;color:var(--mute);cursor:pointer}.sayx .ic{width:14px;height:14px}.sayx:hover{color:var(--ink)}:is(.cotx,.obtx):has(>.sayx)>b{padding-right:var(--sp-4)}/* Analyse und Lernkarten: Der Trainer spricht in seiner Blase (blasePaint). Wo er nichts sagt, steht der Text schlicht da. */
 :is(#zcob,#ocob).cobub{margin:var(--sp-2) 0;cursor:inherit}:is(#zcob,#ocob).an .ztext{margin-top:var(--sp-1)}:is(#zcob,#ocob) .ztext b:not(:is(.cotx,.obtx)>b){display:inline;color:inherit;font-size:inherit}:is(#zcob,#ocob)>.coav{overflow:hidden}:is(#zcob,#ocob)>.coav>.krBild{width:100%;height:100%}
@@ -1336,6 +1337,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <h2 class="pvh" id="pvh" tabindex="-1">Meine Partien</h2>
   <p class="pvlead hide" id="pvlead"><b>Lerne aus deinen eigenen Partien.</b> Dein Trainer erkennt darin wiederkehrende Fehler und wählt passende Übungen für dich.</p>
+  <div class="gcard pvacc hide" id="pvix"></div>
   <div class="gcard pvacc" id="pvacc">
    <div class="pvhead"><h3 class="pvt"><span data-symbol="user"></span><span>Spielkonten</span></h3><small class="pvauto" id="pvauto"></small></div>
    <div class="pvnames" id="pvnames"></div>

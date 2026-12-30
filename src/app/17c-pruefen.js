@@ -101,22 +101,25 @@ async function prfUrsachen(ids) {
   for (const id of ids) {
     if (!prfRuhig() || PRF.wahl.length) return;
     PRF.ohne.add(id);
-    const g = await api('/api/games/' + id),
-      why =
-        g.summary &&
-        !g.summary.err &&
-        g.summary.why?.ix !== IX_V &&
-        ixPartie(g.pgn, g.analysis?.an, g.my_color, g.puzzles?.why);
-    if (!why) continue;
-    const summary = { ...g.summary, why };
-    await api('/api/games/' + id, { method: 'PUT', body: JSON.stringify({ summary }) });
-    const x = TV.data?.games?.find(x => x.id === id);
-    if (x) x.summary = summary;
-    await prfZeit(200);
+    if (await prfUrsache(id)) await prfZeit(200);
   }
 }
+// true: steht jetzt im Index
+async function prfUrsache(id) {
+  const g = await api('/api/games/' + id);
+  if (!g.summary || g.summary.err || !g.analysis?.an) return false;
+  if (g.summary.why?.ix === IX_V) return true;
+  const why = ixPartie(g.pgn, g.analysis.an, g.my_color, g.puzzles?.why);
+  if (!why) return false;
+  const summary = { ...g.summary, why };
+  await api('/api/games/' + id, { method: 'PUT', body: JSON.stringify({ summary }) });
+  const x = TV.data?.games?.find(x => x.id === id);
+  if (x) x.summary = summary;
+  return true;
+}
 async function prfAuto() {
-  if (!prfRuhig()) return PRF_PAUSE;
+  // „Weiter indexieren“ nimmt sich ohnehin alle vor (58f-indexieren.js).
+  if (!prfRuhig() || IXL.an) return PRF_PAUSE;
   if (!PRF.liste.length) {
     let nochmal = false;
     try {

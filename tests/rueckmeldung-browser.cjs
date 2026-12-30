@@ -56,25 +56,23 @@ module.exports=async function feedback(browser,out){
    })
    assert.deepEqual(await p.evaluate(()=>[paused,CO.wait]),[true,true])
    const warn=()=>p.evaluate(()=>{
-    const bd=document.querySelector('#board').getBoundingClientRect(),nav=document.querySelector('#sw').getBoundingClientRect(),buttons=[...document.querySelectorAll('#moG .moB button')]
+    const bd=document.querySelector('#board').getBoundingClientRect(),nav=document.querySelector('#sw').getBoundingClientRect(),buttons=[...document.querySelectorAll('#cobtns button')]
     const over=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1
     const at=document.elementFromPoint(bd.left+bd.width/2,Math.max(5,bd.top)+Math.min(bd.height,200)/2)
-    return {zu:!!at?.closest('#moG')&&document.querySelector('#board').inert,free:getComputedStyle(document.querySelector('#moG .moI')).visibility==='hidden'&&getComputedStyle(document.querySelector('#moG')).backgroundColor==='rgba(0, 0, 0, 0)'&&!document.querySelector('.cofask')&&!over(document.querySelector('#cobub').getBoundingClientRect(),bd),
+    return {free:!!at?.closest('#board')&&!document.querySelector('.cofask')&&!over(document.querySelector('#cobub').getBoundingClientRect(),bd),
      labels:buttons.map(b=>b.textContent),main:buttons.filter(b=>b.classList.contains('pri')).map(b=>b.textContent),
      boxes:buttons.map(b=>{const r=b.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return [Math.round(r.top),Math.round(r.height),e?.id||e?.className]}).concat([['nav',Math.round(nav.top),innerHeight,scrollY,document.documentElement.scrollHeight]]),
      reach:buttons.every(b=>{const r=b.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.height>=(innerWidth<600?44:24)&&!over(r,nav)&&b.contains(e)}),
      other:[...document.querySelectorAll('#ocard .obub')].filter(e=>e.offsetParent).length}
    })
    const w=await warn()
-   assert.deepEqual([w.zu,w.main,w.labels.at(-1),w.reach,w.other],[true,['Zurücknehmen'],'Weiterspielen',true,0],JSON.stringify([width,w]))
+   assert.deepEqual([w.free,w.main,w.labels.at(-1),w.reach,w.other],[true,['Zurücknehmen'],'Weiterspielen',true,0],JSON.stringify([width,w]))
    await shot('warnung')
-   // Grundregel von René (30.12.2026): Übernimmt der Trainer, liegt sein Text über dem Brett. Mit dem Auge sieht man die ganze Stellung, gezogen wird trotzdem nicht.
-   assert.equal(w.free,false);await p.locator('#moG .moAuge').click();const a=await warn();assert.deepEqual([a.free,a.zu],[true,true],JSON.stringify([width,a]));await shot('warnung-auge')
    // Gegenprobe: ein Fenster über dem Brett muss auffallen
-   await p.evaluate(()=>coAsk('besorgt','g4','Schau nochmal genau hin.',[{t:'Weiter',f(){}}]));assert.equal((await warn()).free,false);await p.evaluate(()=>cofCancel());await p.locator('#moG .moAuge').click()
+   await p.evaluate(()=>coAsk('besorgt','g4','Schau nochmal genau hin.',[{t:'Weiter',f(){}}]));assert.equal((await warn()).free,false);await p.evaluate(()=>cofCancel())
    // Tipp aufs Brett zieht nicht, sondern lenkt zur Frage
    assert.equal(await p.evaluate(()=>{playTap('d2');return game.history().length+'|'+document.querySelector('#cobub').classList.contains('nudge')}),'3|true')
-   await p.locator('#moG .moB button',{hasText:'Zurücknehmen'}).click()
+   await p.locator('#cobtns button',{hasText:'Zurücknehmen'}).click()
    assert.deepEqual(await p.evaluate(()=>[game.history().join(' '),CO.wait,document.querySelectorAll('#cobtns button').length]),['e4 e5',false,0])
 
    // 4 · Prolog-Brett: Buchstaben und Zahlen mittig an ihren Feldern

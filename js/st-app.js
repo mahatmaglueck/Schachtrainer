@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '57f0ad9e1e') return;
+if (bau === '3dc253c5ed') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=b7d6699f05', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=8449428e07', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -2011,7 +2011,9 @@ if (R) setTimeout(() => fxStars(L.l, R.x + R.w / 2, R.y + R.w / 2, 9, R.w * 1.7)
 stErr(e);
 }
 }
-const boardNo = (el, sq) => setTimeout(() => boardOk(el, sq, 'no'), 30);
+function boardNo(el, sq) {
+setTimeout(() => boardOk(el, sq, 'no'), 30);
+}
 const boardYes = (el, sq, kind) => setTimeout(() => boardOk(el, sq, kind), 30);
 const linePositions = new WeakMap();
 function lineFullFen(l, k) {
@@ -22495,7 +22497,7 @@ return best;
 function naDuelSet(id) {
 const d = NA[id],
 men = [...d.w.map(([t, k]) => ({ t, c: 'w', q: naSq(k) })), ...d.b.map(([t, k]) => ({ t, c: 'b', q: naSq(k) }))];
-for (let k = 0; k < 200; k++) {
+for (let k = 0; ; k++) {
 const free = [...Array(64).keys()].filter(q => q > 7 && q < 56 && !men.some(m => naNear(m.q, q))),
 food = [];
 while (food.length < d.pairs * 2) {
@@ -22509,7 +22511,7 @@ food.push([q, d.own ? 'w' : 'f'], [r, d.own ? 'b' : 'f']);
 const set = { own: !!d.own, men, food };
 const g = naGame(set);
 if (g.moves().every(m => m.flags === 'n')) return set;
-if (k > 150) return set;
+if (k > 2000) return set;
 }
 }
 const naSet = (id, step) =>

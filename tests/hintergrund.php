@@ -35,9 +35,9 @@ namespace {
 	$log = new class implements Psr\Log\LoggerInterface { public array $m = []; public function warning(string $m, array $c = []): void { $this->m[] = $m; } };
 	$an = new Analyser($db, $log, $conf, $en, new Tablebase());
 	$now = time();
-	$db->pdo->exec('CREATE TABLE st_games (id INTEGER, user_id TEXT, uci TEXT, my_color TEXT, summary TEXT, analysis TEXT, played_at INTEGER, retry_at INTEGER)');
+	$db->pdo->exec('CREATE TABLE st_games (id INTEGER, user_id TEXT, uci TEXT, my_color TEXT, summary TEXT, analysis TEXT, played_at INTEGER, retry_at INTEGER, source TEXT)');
 	$add = function (int $id, string $uid, string $uci, ?string $sum = null, ?string $ana = null, int $age = 100) use ($db, $now): void {
-		$db->pdo->prepare('INSERT INTO st_games VALUES (?, ?, ?, ?, ?, ?, ?, NULL)')->execute([$id, $uid, $uci, 'w', $sum, $ana, $now - $age]);
+		$db->pdo->prepare('INSERT INTO st_games VALUES (?, ?, ?, ?, ?, ?, ?, NULL, NULL)')->execute([$id, $uid, $uci, 'w', $sum, $ana, $now - $age]);
 	};
 	$row = fn (int $id) => $db->pdo->query("SELECT * FROM st_games WHERE id = $id")->fetch(PDO::FETCH_ASSOC);
 	$places = fn (int $id) => count(json_decode((string)$row($id)['analysis'], true)['an'] ?? []);
@@ -82,6 +82,13 @@ namespace {
 	$add(73, 'cleo', 'a', '{"blun":1,"why":{"v":1,"ix":2,"e":[]}}', '{"an":[]}'); $add(74, 'cleo', 'a', '{"blun":1}'); $add(75, 'cleo', 'a', '{"err":1}', '{"an":[]}');
 	$add(76, 'cleo', 'a', '{"blun":1,"why":{"v":1,"e":[]}}', '{"an":[]}', 300); // Ursachen da, Merkmale fehlen
 	check($an->withoutWhy('cleo') === [72, 71, 76] && $an->withoutWhy('dora') === [], 'Ursachen fehlen');
+	// Stand des Index: Unlesbares, fremde Partien und solche zu zweit zählen nicht mit. Bewertete kommen zuerst, sehr alte auch.
+	$add(77, 'cleo', 'a', null, null, 50); $add(78, 'cleo', 'a', '{"blun":1}', null, 500 * 86400); $add(79, 'cleo', 'a', null, null, 10);
+	$add(80, 'cleo', 'a'); $db->pdo->exec("UPDATE st_games SET source = 'duo' WHERE id = 79"); $db->pdo->exec('UPDATE st_games SET my_color = NULL WHERE id = 80');
+	$ix = $an->indexed('cleo');
+	check([$ix['n'], $ix['m']] === [1, 7], 'eine von sieben im Index: ' . json_encode($ix));
+	check($ix['open'] === [['id' => 72, 'an' => true], ['id' => 71, 'an' => true], ['id' => 76, 'an' => true], ['id' => 77, 'an' => false], ['id' => 74, 'an' => false], ['id' => 78, 'an' => false]], 'was fehlt: ' . json_encode($ix['open']));
+	check($an->indexed('cleo', 0) === ['n' => 1, 'm' => 7, 'open' => []] && $an->indexed('dora')['m'] === 0, 'nur der Stand');
 	$ok = ['p' => 6, 'k' => 'blun', 'c' => 'miss', 's' => 'calc', 'r' => 300, 't' => 4, 'x' => 1, 'ph' => 'm', 'by' => 'b'];
 	check(Analyser::cleanWhy([$ok, ['p' => 7, 'k' => 'blun', 'c' => '<b>'], 'x', ['p' => 8, 'k' => 'mist', 'c' => 'offen', 's' => 'offen', 't' => 'x', 'by' => 'bb', 'zu' => 1]])
 		=== [$ok, ['p' => 8, 'k' => 'mist', 'c' => 'offen']], 'Ursachen geputzt');
