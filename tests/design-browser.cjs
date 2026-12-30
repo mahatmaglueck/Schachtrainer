@@ -349,7 +349,7 @@ async function capture(browser,width,height,theme){
      if(journey.querySelector('.mgreise,.mgtoggle,.mgcard'))problems.push('Alte Minispiel-Leiste')
      if(journey.querySelector('#hjAtlas')){
       const ids=g=>[...journey.querySelectorAll('#'+g+' [data-td]')].map(b=>b.dataset.td)
-      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrTrainer,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
+      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!==(CO.on?'jrLehre,':'')+'jrChapters,jrTrainer,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
       if(ids('jrSpecial').filter(x=>x==='ep-episode').length!==1||ids('jrSide').some(x=>!x.startsWith('mini-'))||ids('jrChapters').at(-1)!=='diary')problems.push('Sonderaufgaben falsch einsortiert')
       const minis=ids('jrSide').filter(x=>x.startsWith('mini-')).map(x=>x.slice(5))
       if(minis.join()!=='bauern,kuchen,baeren,koenig,lauf,kaefig,mauer,suche,wuerfel,meins,turm,herde,schafe,platz,reise,huegel,dame,zwei,jagd,tausch,frieden,wache,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())

@@ -8,7 +8,7 @@ const RULES=[
  // Heute: Meldung und Nummer ihres Befehls (tdRow)
  [/^(game|match-\d+):0$/,'brett'],[/^(daily:0|game:1|train:1|news:1)$/,'zeichen'],[/^(episode|rival|week):0$/,'portrait'],[/^(trip:[01]|news:0|nar-.*:0)$/,'szene'],
  [/^(match-|pair-|game$|resume$|vg-(n|p|pp|q|r)$|g\d|pg)/,'brett'],
- [/^(task-opening|line-|advice-line|study-retry|study-game|trip-(?![1-6]$)|free-study|lpStart|free-endspiel|lw\d|lws-(open|tac)|train-tac|open$|end$)/,'ausschnitt'],
+ [/^(task-opening|line-|advice-line|study-retry|study-game|trip-(?![1-6]$)|free-study|lpStart|free-endspiel|lw\d|lws-(open|tac)|thema-|train-tac|open$|end$)/,'ausschnitt'],
  [/^(bauern|bs-|lws-plan)/,'bauern'],
  [/^(inbox|study-(take|hold|mate)$|end-|trip-[1-6]$|clock|train-end|lws-end|task-end)/,'puzzle'],
  [/^(free-own|train-own|mist-|gr-|pick-free-own)/,'kraft'],

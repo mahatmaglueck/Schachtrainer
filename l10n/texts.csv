@@ -2674,6 +2674,22 @@ ut.grund,Weil es in {n} deiner letzten {m} Partien vorkam.,Because it happened i
 zw.h.viel,Viel Hilfe,Much help,Mucha ayuda,Beaucoup d’aide,Muita ajuda,多帮助,Много помощи,Veel hulp,Molto aiuto,Dużo pomocy,ヒント多め
 zw.h.wenig,Wenig Hilfe,Some help,Poca ayuda,Un peu d’aide,Pouca ajuda,少帮助,Мало помощи,Weinig hulp,Poco aiuto,Mało pomocy,ヒント少なめ
 zw.h.keine,Ohne Hilfe,No help,Sin ayuda,Sans aide,Sem ajuda,无帮助,Без помощи,Geen hulp,Senza aiuto,Bez pomocy,ヒントなし
+lt.back,Zurück zur Reise,Back to the journey,Volver al viaje,Retour au voyage,Voltar à jornada,返回旅程,Назад к путешествию,Terug naar de reis,Torna al viaggio,Wróć do podróży,旅に戻る
+lt.neu,Neu,New,Nuevo,Nouveau,Novo,新,Новое,Nieuw,Nuovo,Nowe,新着
+lt.f.gustav,Matt in 1 und 2,Mate in 1 and 2,Mate en 1 y 2,Mat en 1 et 2,Mate em 1 e 2,一步与两步杀,Мат в 1 и 2 хода,Mat in 1 en 2,Matto in 1 e 2,Mat w 1 i 2,1手・2手メイト
+lt.f.erna,Sichere Züge,Safe moves,Jugadas seguras,Coups sûrs,Lances seguros,安全的走法,Надёжные ходы,Veilige zetten,Mosse sicure,Bezpieczne ruchy,安全な手
+lt.f.theo,Taktik,Tactics,Táctica,Tactique,Tática,战术,Тактика,Tactiek,Tattica,Taktyka,タクティクス
+lt.f.fridolin,Eröffnungen,Openings,Aperturas,Ouvertures,Aberturas,开局,Дебюты,Openingen,Aperture,Debiuty,オープニング
+lt.f.irina,Endspiele,Endgames,Finales,Finales,Finais,残局,Эндшпили,Eindspelen,Finali,Końcówki,エンドゲーム
+lt.retten,Figur retten,Save a piece,Salvar la pieza,Sauver la pièce,Salvar a peça,保护棋子,Спасти фигуру,Stuk redden,Salva il pezzo,Ratuj figurę,駒を守る
+lt.tausch,Abtausch,Exchanges,Cambios,Échanges,Trocas,兑子,Размен,Afruil,Cambi,Wymiana,駒の交換
+lt.abwehr,Matt abwehren,Stop the mate,Parar el mate,Parer le mat,Evitar o mate,防止将杀,Защита от мата,Mat afweren,Para il matto,Obrona mata,メイトを防ぐ
+lt.springer,Springergabel,Knight fork,Horquilla,Fourchette,Garfo de cavalo,马的捉双,Вилка конём,Paardvork,Forchetta,Widełki,ナイトフォーク
+lt.doppel,Doppelangriff,Double attack,Ataque doble,Attaque double,Ataque duplo,双重攻击,Двойной удар,Dubbelaanval,Attacco doppio,Podwójny atak,両取り
+lt.quadrat,Quadratregel,The square,El cuadrado,Le carré,O quadrado,方形法则,Правило квадрата,Vierkantsregel,Il quadrato,Reguła kwadratu,正方形の法則
+lt.opposition,Opposition,Opposition,Oposición,Opposition,Oposição,对王,Оппозиция,Oppositie,Opposizione,Opozycja,オポジション
+lt.freibauer,Freibauer,Passed pawn,Peón pasado,Pion passé,Peão passado,通路兵,Проходная,Vrijpion,Pedone passato,Wolny pion,パスポーン
+lt.feld,Schwaches Feld,Weak square,Casilla débil,Case faible,Casa fraca,弱格,Слабое поле,Zwak veld,Casa debole,Słabe pole,弱いマス
 zt.zug,1 Zug,1 move,1 jugada,1 coup,1 lance,1步,Ходов: 1,1 zet,1 mossa,Ruchy: 1,1手
 zt.zuege,{n} Züge,{n} moves,{n} jugadas,{n} coups,{n} lances,{n}步,Ходов: {n},{n} zetten,{n} mosse,Ruchy: {n},{n}手
 zt.hoch,Drei Stellungen allein gelöst. Ab jetzt brauchst du bis zum Gewinn einen Zug mehr.,Three positions solved on your own. From now on it takes one more move to win something.,Tres posiciones resueltas sin ayuda. A partir de ahora la ganancia tarda una jugada más.,"Trois positions résolues sans aide. À partir de maintenant, il faut un coup de plus pour gagner quelque chose.",Três posições resolvidas sem ajuda. A partir de agora o ganho leva um lance a mais.,你独立解出了三个局面。从现在起，要多走一步才能得利。,Три позиции решены без помощи. Теперь до выигрыша нужен ещё один ход.,Drie stellingen zelf opgelost. Vanaf nu duurt het een zet langer tot de winst.,Tre posizioni risolte senza aiuto. Da ora per il guadagno serve una mossa in più.,Trzy pozycje rozwiązane bez pomocy. Od teraz do zysku potrzeba o jeden ruch więcej.,3つの局面を自力で解いた。これからは、得をするまでにもう1手必要になる。

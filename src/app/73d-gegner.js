@@ -158,6 +158,12 @@ async function ggSuche() {
 /* ---------- Los ---------- */
 // Zurück am Brett führt wieder zu der Aufgabe, von der man kam.
 function ggHeim() {
+  const heim = ggHeimweg(),
+    { at, lehre } = JR;
+  // Die Partie vergisst, wo es auf der Reise zurückgeht.
+  return heim && (() => (Object.assign(JR, { at, lehre }), heim()));
+}
+function ggHeimweg() {
   const v = view,
     m = mode;
   if (v === 'spiel') {

@@ -220,6 +220,7 @@ function trainingOptions() {
 function trainingHome() {
   // Von der Ergebniskarte an die eigene Stellung: Zurück geht es zur Partie.
   if (TR.game) return { t: T('gmv.back'), home: true, go: TR.game };
+  if (JR.lehre && !TDL.run) return { t: T('lt.back'), home: true, go: () => goTab('held') };
   return TDL.run
     ? { t: T('today.back'), home: true, go: () => goTab('heute') }
     : { t: T('train.back'), home: true, go: () => goTab('train') };
@@ -296,6 +297,7 @@ function trainingBar(v) {
     JR.shelf = {};
   }
   if (v !== 'held') JR.drawn = '';
+  if (['heute', 'training', 'held', 'coach', 'spiel'].includes(v)) JR.lehre = false;
   if (v !== 'game') {
     GV.from = null;
     PV.open = false;
