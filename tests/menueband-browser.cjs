@@ -43,6 +43,8 @@ async function one(browser,out,width,height,colorScheme,lang,namen){
   try{
    await oeffne(p,n,lang)
    const r=await p.evaluate(n=>{
+    // Ragt etwas hinaus, steht da, was: das innerste Element, ohne das die Seite wieder passt
+    const breit=()=>{const w=()=>document.documentElement.scrollWidth;if(w()<=innerWidth+1)return[];const o=[w()];let k=document.body;while(k){k=[...k.children].filter(c=>c.getClientRects().length).find(c=>{const d=c.style.display;c.style.setProperty('display','none','important');const gut=w()<=innerWidth+1;c.style.display=d;return gut});if(k)o.push((k.id||k.className?.baseVal||k.className||k.tagName)+' '+Math.round(k.getBoundingClientRect().right)+'/'+k.scrollWidth+'/'+k.clientWidth)}return o.length>1?o:[...o,scrollX,innerWidth,visualViewport.scale]}
     const v=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().width>1,band=[...document.querySelectorAll('#spKreise,#zkreise')].find(v);if(!band)return{band:false}
     const B=[...band.querySelectorAll('button')].filter(v),box=e=>e.getBoundingClientRect(),mitte=e=>(box(e).top+box(e).bottom)/2,lies=[...B].sort((a,b)=>box(a).left-box(b).left),wort=e=>(e.ariaLabel||e.innerText).trim()
     const tipp=[trRaw('Tipp'),stT(['Tipp','Hint']),T('open.help'),T('lesson.piece')],unten=box(band).bottom
@@ -54,8 +56,7 @@ async function one(browser,out,width,height,colorScheme,lang,namen){
      klein:B.filter(e=>Math.min(box(e).width,box(e).height)<43.5).map(wort),stumm:B.filter(e=>!wort(e)).length,doppelt:lies.map(wort).filter((x,i,L)=>L.indexOf(x)!==i),
      unten:[...document.querySelectorAll('main :is(button,summary,select,input,a)')].filter(e=>v(e)&&box(e).top>=unten-1&&!e.closest('nav,#nav,#znav,.cobub,.obub,#bdTool,#spKreise,#zkreise,.geMore')).map(e=>(e.id||wort(e)).slice(0,40)),
      oben:[...document.querySelectorAll('.bwrap button,#zen button')].filter(e=>v(e)&&box(e).bottom<=box(document.querySelector('#zboard')?.getClientRects().length?document.querySelector('#zboard'):document.querySelector('#board')).top+1&&!e.closest('#spKreise,#zkreise,.otop,.ztop,.bdHead,#bdTitle')).map(e=>(e.id||wort(e)).slice(0,40)),
-     lage:Math.round(box([...document.querySelectorAll('#board,#zboard')].find(v)).top+scrollY),kopf:v($('bdTitle'))?Math.round((v($('lgTop'))?box($('lgTop')):box($('bdTitle'))).bottom+scrollY):0,raet:n==='fehlerPuzzle'&&v($('zevaltx')),// Ragt etwas hinaus, steht da, was
-     breit:document.documentElement.scrollWidth<=innerWidth+1?[]:[document.documentElement.scrollWidth,...[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&box(e).right>innerWidth+1).map(e=>(e.id||e.className||e.tagName)+' '+Math.round(box(e).right)).slice(0,8)]}},n)
+     lage:Math.round(box([...document.querySelectorAll('#board,#zboard')].find(v)).top+scrollY),kopf:v($('bdTitle'))?Math.round((v($('lgTop'))?box($('lgTop')):box($('bdTitle'))).bottom+scrollY):0,raet:n==='fehlerPuzzle'&&v($('zevaltx')),     breit:breit()}},n)
    assert.ok(r.band,'Menüband fehlt');assert.deepEqual([r.klein,r.stumm,r.doppelt,r.breit],[[],0,[],[]],'Groß genug, benannt, nichts doppelt')
    // Gold und Kreise teilen sich eine Reihe, der Text bleibt in einer Zeile (René, 27.12.2026). Passt er nicht, klappt der goldene Kreis erst auf
    assert.deepEqual([r.reihe,r.zeile,r.voll],[true,true,true],'Eine Reihe, eine Zeile, aufklappbar: '+r.namen)
