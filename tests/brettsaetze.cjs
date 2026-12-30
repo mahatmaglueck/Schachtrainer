@@ -19,7 +19,7 @@ const GESPROCHEN={
  'help.gustav':'Was hat dieser Zug verändert?','help.fridolin':'Was antwortet Ihr Gegner auf diesen Zug?','lesson.options':'Die richtige Figur hat mehrere Felder zur Auswahl. Eines davon taugt etwas.',
  'lesson.answers':'Nach dem richtigen Zug hat dein Gegner noch ein paar Antworten. Zähl nach.','lesson.square':'Diese Figur ist dran.','tip.mate':'Der König kann noch fliehen. Welches Schach nimmt ihm alle Felder weg?',
  'gmv.talk':'Diesen Zug spielten hier auch Großmeister.','lp19':'Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.',
- 'best':'Besser war ein anderer Zug. Ich zeige ihn dir.','free.his':'Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!','free.mine':'Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!',
+ 'free.his':'Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!','free.mine':'Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!',
  'hill.his':'Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!',
  // Partieanalyse: Felder und Züge sieht man markiert auf dem Brett
  'audit.overview.mate':'In dieser Partie hast du ein Matt verpasst.','audit.overview.mate.sie':'In dieser Partie haben Sie ein Matt verpasst.','audit.overview.book':'Hier weicht die Partie von der Eröffnungslinie ab.','audit.overview.focus':'An dieser Stelle gab es eine stärkere Fortsetzung.',
@@ -66,8 +66,9 @@ function sammeln(){
   for(const k of ['lesson.check','lesson.take','lesson.quiet','lesson.square','tip.mate','tip.mate0','tip.mate1','reply.mate','reply.q','reply.r','reply.b','reply.n','gmv.leave','gmv.talk',...(sie?[]:['audit.missed'])])say(k)
   for(const f of ['white','black'])say('own.find','ask',{c:T('own.'+f)})
   for(let i=0;i<22;i++)add(w,'talk',T('gr.mind',{r:grText(i)}),i===19?'lp19':'')
-  add(w,'talk','Besser war #.','best');add(w,'talk','Gut, versuch es nochmal.');add(w,'talk','Mir fällt gerade nichts ein.')
-  add(w,'talk',P('Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.','Learning game: if you make a mistake, I’ll stop and you may take it back.'))
+  // In der Partie: eigene Sätze je Trainer. Der bessere Zug steht hinter dem Doppelpunkt, gesprochen wird der Satz davor.
+  for(const k of ['pa.krit','pa.nochmal','pa.nix','pa.start','pa.lern','pa.ende'])for(const x of ['','.2'])if(T(k+'.'+w+x)!==k+'.'+w+x)add(w,'talk',T(k+'.'+w+x))
+  {const k='pa.besser.'+w;add(w,'talk',t0(k),'@'+k+'='+T(k).split(':')[0]+'.')}
   c.hi.forEach(t=>add(w,'talk',t,'hi.'+w))
  }
  // Partieanalyse: dieselben Sätze bei jedem Trainer, Fridolin siezt

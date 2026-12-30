@@ -2244,18 +2244,33 @@ gustav: [warmly] Denk er deze keer aan: Schuif vrijpionnen op.
 [gustav-k1cb82dde]
 gustav: [warmly] Denk er deze keer aan: Gebruik de vierkantregel.
 
-[gustav-k826ab8b1]
-zeigt: # was beter.
-gustav: [warmly] Een andere zet was beter. Ik laat hem zien.
+[gustav-k5cc92d88]
+gustav: [warmly] O, dat klonk behoorlijk vals!
 
-[gustav-k958e0051]
-gustav: [warmly] Goed, probeer het nog eens.
+[gustav-k2d66d409]
+gustav: [warmly] Hm, er kraakte iets in de balken. Dat hoor ik niet graag.
 
-[gustav-k63b56521]
-gustav: [warmly] Er schiet me nu niets te binnen.
+[gustav-kefec6b26]
+gustav: [warmly] Hup, alles staat weer zoals het was! Nu met gevoel.
 
-[gustav-k247ba88d]
-gustav: [warmly] Leerpartij: als je een fout maakt, stop ik en mag je terugnemen.
+[gustav-k92c1c6c7]
+gustav: [warmly] Hm, ik hoor nu even niets. Luister jij eens!
+
+[gustav-ka77ab9a4]
+gustav: [warmly] Ik ben een en al oor. Laat de stukken klikken!
+
+[gustav-k55c34171]
+gustav: [warmly] Een oefenpartij! Klinkt er iets vals, dan roep ik, en zet je opnieuw.
+
+[gustav-kaba8cb3e]
+gustav: [warmly] Dat klonk goed, van begin tot eind!
+
+[gustav-kdd0aa910]
+gustav: [warmly] Ach, wat was dat mooi. Dat vertel ik vandaag nog in het dorp!
+
+[gustav-k57203c4f]
+zeigt: Luister, dit had mooier geklonken: #.
+gustav: [warmly] Luister, dit had mooier geklonken.
 
 [gustav-kd6861453]
 zeigt: Ik geloof dat ik # zou spelen. Maar helemaal zeker ben ik nooit.
@@ -2444,18 +2459,33 @@ erna: [warmly] Denk er deze keer aan: Schuif vrijpionnen op.
 [erna-k555cb228]
 erna: [warmly] Denk er deze keer aan: Gebruik de vierkantregel.
 
-[erna-k70165b07]
-zeigt: # was beter.
-erna: [warmly] Een andere zet was beter. Ik laat hem zien.
+[erna-k258b5817]
+erna: [warmly] Hm, schat, er zat iets mooiers in.
 
-[erna-k08ec44c3]
-erna: [warmly] Goed, probeer het nog eens.
+[erna-k4fd3135e]
+erna: [warmly] Ach, dat was een beetje haastig, lieverd.
 
-[erna-kabb1d0bb]
-erna: [warmly] Er schiet me nu niets te binnen.
+[erna-k04161910]
+erna: [warmly] Goed zo, schat. Denk er rustig over na.
 
-[erna-kf30da9af]
-erna: [warmly] Leerpartij: als je een fout maakt, stop ik en mag je terugnemen.
+[erna-ka9e5edd2]
+erna: [warmly] Nu weet ik het ook even niet, schat.
+
+[erna-kf7c4882a]
+erna: [warmly] Zo, schat, ik kom even bij je zitten.
+
+[erna-k221c9945]
+erna: [warmly] Dit is maar om te oefenen, schat. Gaat er iets mis, dan nemen we het terug.
+
+[erna-k070fb20d]
+erna: [warmly] Dat was een mooie partij, schat. Nu is er thee.
+
+[erna-k1c75f21c]
+erna: [warmly] Fijn gespeeld! Ik heb de hele tijd meegeleefd.
+
+[erna-k617f982f]
+zeigt: Kijk, schat, zo was het gezelliger geweest: #.
+erna: [warmly] Kijk, schat, zo was het gezelliger geweest.
 
 [erna-kc434dd80]
 zeigt: Probeer # eens, kind.
@@ -2641,18 +2671,33 @@ theo: [calmly] Denk er deze keer aan: Schuif vrijpionnen op.
 [theo-k7ed14e06]
 theo: [calmly] Denk er deze keer aan: Gebruik de vierkantregel.
 
-[theo-k5c821cb9]
-zeigt: # was beter.
-theo: [calmly] Een andere zet was beter. Ik laat hem zien.
+[theo-k33d37508]
+theo: [calmly] Wacht, er was iets beters.
 
-[theo-kd8126899]
-theo: [calmly] Goed, probeer het nog eens.
+[theo-k177e4eaf]
+theo: [calmly] Die zet maakt het je onnodig lastig. Wat wil je tegenstander nu?
 
-[theo-kfd538ee9]
-theo: [calmly] Er schiet me nu niets te binnen.
+[theo-kcb14ca2a]
+theo: [calmly] Goed, nieuwe poging. Wat zie je nu?
 
-[theo-k1f30e975]
-theo: [calmly] Leerpartij: als je een fout maakt, stop ik en mag je terugnemen.
+[theo-k9c7dca85]
+theo: [calmly] Hier moet ik zelf passen. Wat denk jij?
+
+[theo-k9699478e]
+theo: [calmly] Goed, ik denk stil mee. Begin maar!
+
+[theo-kdf2e85e8]
+theo: [calmly] Vandaag oefenen we. Bij een fout stop ik, en mag je terug.
+
+[theo-kd3f64622]
+theo: [calmly] Daar zat veel in! Welke zet vond je het mooist?
+
+[theo-k6c62e6da]
+theo: [calmly] Goed gestreden. Zullen we de lastige momenten bekijken?
+
+[theo-kbd95eed0]
+zeigt: Kijk, zo had het gekund: #.
+theo: [calmly] Kijk, zo had het gekund.
 
 [theo-k38f8de2e]
 zeigt: Kijk eens naar #.
@@ -2850,18 +2895,33 @@ fridolin: [dryly] Denk er deze keer aan: Schuif vrijpionnen op.
 [fridolin-kf25b7581]
 fridolin: [dryly] Denk er deze keer aan: Gebruik de vierkantregel.
 
-[fridolin-ke6b7f862]
-zeigt: # was beter.
-fridolin: [dryly] Een andere zet was beter. Ik laat hem zien.
+[fridolin-ka0eca2f4]
+fridolin: [dryly] Dat kon beter. U weet het, ik weet het.
 
-[fridolin-k02df1e28]
-fridolin: [dryly] Goed, probeer het nog eens.
+[fridolin-kafa87534]
+fridolin: [dryly] Ik had op iets meer gehoopt.
 
-[fridolin-kfb5c4a4e]
-fridolin: [dryly] Er schiet me nu niets te binnen.
+[fridolin-k9f7c0347]
+fridolin: [dryly] Een wijs besluit. Nog eens, alstublieft.
 
-[fridolin-k3309e8c6]
-fridolin: [dryly] Leerpartij: als je een fout maakt, stop ik en mag je terugnemen.
+[fridolin-k198b1053]
+fridolin: [dryly] Bij uitzondering schiet mij niets te binnen.
+
+[fridolin-k8070fd65]
+fridolin: [dryly] Ik zal heel goed opletten. Gaat uw gang.
+
+[fridolin-kcdbda29c]
+fridolin: [dryly] Een oefenpartij. Bij fouten stop ik, en mag u terugnemen.
+
+[fridolin-k50aa9340]
+fridolin: [dryly] Dat was behoorlijk. Over de details spreken we nog.
+
+[fridolin-ke98ebe03]
+fridolin: [dryly] Ik heb me niet verveeld. Dat is een compliment.
+
+[fridolin-k3feed6f6]
+zeigt: Ik had iets anders gespeeld, en met reden: #.
+fridolin: [dryly] Ik had iets anders gespeeld, en met reden.
 
 [fridolin-kf626ec3b]
 zeigt: Goed dan, één hint: #. Meer niet.
@@ -3057,18 +3117,33 @@ irina: [coolly] Denk er deze keer aan: Schuif vrijpionnen op.
 [irina-kdbd9f5e9]
 irina: [coolly] Denk er deze keer aan: Gebruik de vierkantregel.
 
-[irina-k92b0b94a]
-zeigt: # was beter.
-irina: [coolly] Een andere zet was beter. Ik laat hem zien.
+[irina-k8083a0e7]
+irina: [coolly] Dat was niet je beste zet.
 
-[irina-kee3a1bd0]
-irina: [coolly] Goed, probeer het nog eens.
+[irina-k928bef09]
+irina: [coolly] Te onnauwkeurig. Concentreer je.
 
-[irina-kbaf4e6d6]
-irina: [coolly] Er schiet me nu niets te binnen.
+[irina-kb8556d43]
+irina: [coolly] Terug. Nu goed.
 
-[irina-k6e49e2ae]
-irina: [coolly] Leerpartij: als je een fout maakt, stop ik en mag je terugnemen.
+[irina-kac7b6c3e]
+irina: [coolly] Geen advies. Beslis zelf.
+
+[irina-k048fef4a]
+irina: [coolly] Ik kijk toe. Speel.
+
+[irina-k63a5e739]
+irina: [coolly] Oefening. Bij fouten stop ik. Dan zet je opnieuw.
+
+[irina-k688bb4bd]
+irina: [coolly] Goed. Morgen nog beter.
+
+[irina-kb56b1e67]
+irina: [coolly] Degelijk. En nu de analyse.
+
+[irina-k2c9fc71d]
+zeigt: Dit was sterker: #.
+irina: [coolly] Dit was sterker.
 
 [gustav-kcdbeff30]
 gustav: [warmly] Geen geschikte oefenstelling. Je kunt de partij zet voor zet naspelen.
@@ -21736,8 +21811,8 @@ irina: Dit stuk. Nu nog het juiste veld.
 [irina-k173524ed]
 irina: Goed. Verder.
 
-[irina-k33ff3048]
-irina: Daarna sta je mat. Eerst de koning veilig.
+[irina-k660409c7]
+irina: Daarna sta je mat. Dat moet je zien.
 
 [irina-kdaec89e5]
 irina: Je hebt het antwoord niet gezien.
@@ -21745,17 +21820,17 @@ irina: Je hebt het antwoord niet gezien.
 [irina-k2aeaef50]
 irina: Te snel. Je tegenstander mag ook zetten.
 
-[irina-k64c2eab9]
-irina: Je dame is ongedekt. Zet opnieuw.
+[irina-ka4e78246]
+irina: Je dame is ongedekt. Zie je het?
 
-[irina-k33bdb7cc]
-irina: Je toren is ongedekt. Zet opnieuw.
+[irina-k0969dcd5]
+irina: Je toren is ongedekt. Zie je het?
 
-[irina-k5cc72a4e]
-irina: Je loper is ongedekt. Zet opnieuw.
+[irina-k078e4673]
+irina: Je loper is ongedekt. Zie je het?
 
-[irina-k38ba5be6]
-irina: Je paard is ongedekt. Zet opnieuw.
+[irina-k33fda61b]
+irina: Je paard is ongedekt. Zie je het?
 
 [irina-kc5b98a14]
 zeigt: Maar je tegenstander heeft een goed antwoord: #.

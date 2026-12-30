@@ -25,17 +25,24 @@ function tnWahl(k, fen) {
 function tnT(k, fen, v) {
   return (coOnL() && tnWahl(k + '.' + coach().id, fen)) || T(k, v);
 }
+// Was kostet der Zug u? 'mattweg' heißt Matt, 'allein.q' eine ungedeckte Dame, 'oh' alles andere.
+function tnFall(fen, u, hit) {
+  const a = new Chess(fen);
+  mvUci(a, u);
+  const m = mvUci(new Chess(a.fen()), hit.line[1]);
+  if (!m?.captured || m.san.endsWith('#')) return 'mattweg';
+  return !m.flags.includes('e') && !thinkDefended(a, m.to) ? 'allein.' + m.captured : 'oh';
+}
+// Eigener Satz des Trainers, sonst alt. Für Stellen, die auch ohne nachgeladene Texte etwas sagen müssen.
+const tnOder = (k, fen, alt, m) => tnWahl(k + '.' + coach().id, fen).replace('{m}', m) || alt;
 /* Nach dem Zug u kostet die Antwort des Gegners etwas (hit aus replyExplain). Steht die Figur wirklich ungedeckt, sagt der Trainer
    genau das. Sonst nennt er nach einem eigenen Ausruf Zug und Antwort. */
 function tnWeh(fen, u, hit) {
   if (!coOnL()) return hit.text;
-  const a = new Chess(fen),
-    id = coach().id;
-  mvUci(a, u);
-  const m = mvUci(new Chess(a.fen()), hit.line[1]);
-  if (!m?.captured || m.san.endsWith('#')) return tnWahl('tn.mattweg.' + id, fen) || hit.text;
-  if (!m.flags.includes('e') && !thinkDefended(a, m.to)) return tnWahl('tn.allein.' + m.captured + '.' + id, fen);
-  return tnWahl('tn.oh.' + id, fen) + ' ' + hit.text;
+  const id = coach().id,
+    fall = tnFall(fen, u, hit);
+  if (fall !== 'oh') return tnWahl('tn.' + fall + '.' + id, fen) || hit.text;
+  return (tnWahl('tn.oh.' + id, fen) + ' ' + hit.text).trim();
 }
 // „Turm auf a8“ statt nur „a8“
 const pieceAt = (g, s) => T('at.' + g.get(s).type, { s });

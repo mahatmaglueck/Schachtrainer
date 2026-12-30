@@ -2244,18 +2244,33 @@ gustav: [warmly] Questa volta ricordati: Avanza i pedoni passati.
 [gustav-k89946e4f]
 gustav: [warmly] Questa volta ricordati: Usa la regola del quadrato.
 
-[gustav-k56545787]
-zeigt: # era meglio.
-gustav: [warmly] C’era una mossa migliore. Te la mostro.
+[gustav-kf839544c]
+gustav: [warmly] Oh, questa ha proprio stonato!
 
-[gustav-k9e5c102f]
-gustav: [warmly] Va bene, riprova.
+[gustav-k4574297b]
+gustav: [warmly] Mmm, hanno scricchiolato le travi. Questo suono non mi piace affatto.
 
-[gustav-k3b5c4f9a]
-gustav: [warmly] Ora non mi viene in mente niente.
+[gustav-k74830b87]
+gustav: [warmly] Oplà, tutto come prima! E adesso con sentimento.
 
-[gustav-k526f5288]
-gustav: [warmly] Partita di apprendimento: se sbagli, mi fermo e puoi riprendere la mossa.
+[gustav-kf01dfa65]
+gustav: [warmly] Mmm, adesso non sento niente. Ascolta tu!
+
+[gustav-k772a9d61]
+gustav: [warmly] Sono tutto orecchi. Fai schioccare i pezzi!
+
+[gustav-kb8911cea]
+gustav: [warmly] Una partita di prova! Se qualcosa stona, chiamo e rigiochi la mossa.
+
+[gustav-k4897c2e8]
+gustav: [warmly] Ha suonato bene dall’inizio alla fine!
+
+[gustav-k4d6d0c73]
+gustav: [warmly] Ah, che bella. Oggi stesso la racconto in paese!
+
+[gustav-k1e5bb33d]
+zeigt: Senti, questa avrebbe suonato meglio: #.
+gustav: [warmly] Senti, questa avrebbe suonato meglio.
 
 [gustav-kd2d95502]
 zeigt: Credo che giocherei #. Ma non ne sono mai del tutto sicuro.
@@ -2444,18 +2459,33 @@ erna: [warmly] Questa volta ricordati: Avanza i pedoni passati.
 [erna-kda328fed]
 erna: [warmly] Questa volta ricordati: Usa la regola del quadrato.
 
-[erna-kfe0c4c35]
-zeigt: # era meglio.
-erna: [warmly] C’era una mossa migliore. Te la mostro.
+[erna-k1d20a689]
+erna: [warmly] Mmm, tesoro, c’era qualcosa di più bello.
 
-[erna-k11cf2ce1]
-erna: [warmly] Va bene, riprova.
+[erna-k5258a9db]
+erna: [warmly] Oh, è stato un po’ frettoloso, tesoro mio.
 
-[erna-kbfb3a954]
-erna: [warmly] Ora non mi viene in mente niente.
+[erna-kce17d8e1]
+erna: [warmly] Così va bene, tesoro. Pensaci con calma.
 
-[erna-k8c39cbb2]
-erna: [warmly] Partita di apprendimento: se sbagli, mi fermo e puoi riprendere la mossa.
+[erna-k8d558a41]
+erna: [warmly] Adesso non lo so nemmeno io, tesoro.
+
+[erna-k9f7c2721]
+erna: [warmly] Ecco, tesoro, mi siedo un po’ con te.
+
+[erna-ka0e0de5d]
+erna: [warmly] È solo per esercizio, tesoro. Se qualcosa va storto, torniamo indietro.
+
+[erna-k21f78935]
+erna: [warmly] È stata una bella partita, tesoro. Adesso si beve il tè.
+
+[erna-kd924a0b4]
+erna: [warmly] Ben giocato! Sono stata col fiato sospeso.
+
+[erna-ka33ae617]
+zeigt: Guarda, tesoro, così si stava più comodi: #.
+erna: [warmly] Guarda, tesoro, così si stava più comodi.
 
 [erna-k027252ec]
 zeigt: Prova #, tesoro.
@@ -2641,18 +2671,33 @@ theo: [calmly] Questa volta ricordati: Avanza i pedoni passati.
 [theo-k6f6266d7]
 theo: [calmly] Questa volta ricordati: Usa la regola del quadrato.
 
-[theo-k5c17fb5f]
-zeigt: # era meglio.
-theo: [calmly] C’era una mossa migliore. Te la mostro.
+[theo-k02aeff81]
+theo: [calmly] Aspetta, c’era di meglio.
 
-[theo-k3a678907]
-theo: [calmly] Va bene, riprova.
+[theo-kf6465c9f]
+theo: [calmly] Questa mossa ti complica la vita. Cosa vuole adesso l’avversario?
 
-[theo-ka9a15fa2]
-theo: [calmly] Ora non mi viene in mente niente.
+[theo-kfbf5ac24]
+theo: [calmly] Bene, nuovo tentativo. Che cosa vedi adesso?
 
-[theo-k46f72700]
-theo: [calmly] Partita di apprendimento: se sbagli, mi fermo e puoi riprendere la mossa.
+[theo-k39f05727]
+theo: [calmly] Qui passo anch’io. Tu che ne pensi?
+
+[theo-k3fdd775c]
+theo: [calmly] Bene, penso con te in silenzio. Vai!
+
+[theo-k199a887a]
+theo: [calmly] Oggi ci alleniamo. Se c’è un errore, mi fermo e puoi tornare indietro.
+
+[theo-k7c29f561]
+theo: [calmly] Che partita ricca! Quale mossa ti è piaciuta di più?
+
+[theo-k7328d198]
+theo: [calmly] Bella lotta. Guardiamo i momenti difficili?
+
+[theo-k0cd93af2]
+zeigt: Guarda, così avrebbe funzionato: #.
+theo: [calmly] Guarda, così avrebbe funzionato.
 
 [theo-k83d648f4]
 zeigt: Guarda #.
@@ -2850,18 +2895,33 @@ fridolin: [dryly] Questa volta ricordati: Avanza i pedoni passati.
 [fridolin-k7cb683c2]
 fridolin: [dryly] Questa volta ricordati: Usa la regola del quadrato.
 
-[fridolin-ke9b22ee6]
-zeigt: # era meglio.
-fridolin: [dryly] C’era una mossa migliore. Te la mostro.
+[fridolin-k1d8c52f6]
+fridolin: [dryly] Si poteva fare meglio. Lei lo sa, io lo so.
 
-[fridolin-kbc0eb1e6]
-fridolin: [dryly] Va bene, riprova.
+[fridolin-k711602d0]
+fridolin: [dryly] Speravo in qualcosa di più.
 
-[fridolin-k1352f7cb]
-fridolin: [dryly] Ora non mi viene in mente niente.
+[fridolin-ka644a36c]
+fridolin: [dryly] Saggia decisione. Prego, ancora una volta.
 
-[fridolin-k41f5f00d]
-fridolin: [dryly] Partita di apprendimento: se sbagli, mi fermo e puoi riprendere la mossa.
+[fridolin-k3f0f43f1]
+fridolin: [dryly] Per una volta non mi viene in mente nulla.
+
+[fridolin-kbcfd24af]
+fridolin: [dryly] Osserverò con molta attenzione. Prego.
+
+[fridolin-k0dee7df0]
+fridolin: [dryly] Una partita di prova. In caso di errore mi fermo e Lei può rifare la mossa.
+
+[fridolin-k4ad9cd62]
+fridolin: [dryly] È stata dignitosa. Dei dettagli riparleremo.
+
+[fridolin-k0df5460e]
+fridolin: [dryly] Non mi sono annoiato. È un complimento.
+
+[fridolin-ke90ce8df]
+zeigt: Io avrei giocato altro, e a ragione: #.
+fridolin: [dryly] Io avrei giocato altro, e a ragione.
 
 [fridolin-k14044ef7]
 zeigt: E va bene, un aiuto: #. Altro no.
@@ -3057,18 +3117,33 @@ irina: [coolly] Questa volta ricordati: Avanza i pedoni passati.
 [irina-kd1561a0a]
 irina: [coolly] Questa volta ricordati: Usa la regola del quadrato.
 
-[irina-k6988961e]
-zeigt: # era meglio.
-irina: [coolly] C’era una mossa migliore. Te la mostro.
+[irina-k66f244ad]
+irina: [coolly] Non era la tua mossa migliore.
 
-[irina-k07d6f0de]
-irina: [coolly] Va bene, riprova.
+[irina-kb5753239]
+irina: [coolly] Troppo impreciso. Concentrati.
 
-[irina-k2bfd31b3]
-irina: [coolly] Ora non mi viene in mente niente.
+[irina-kcc37c0d0]
+irina: [coolly] Indietro. Ora fallo bene.
 
-[irina-k86b0c4c5]
-irina: [coolly] Partita di apprendimento: se sbagli, mi fermo e puoi riprendere la mossa.
+[irina-k940a3186]
+irina: [coolly] Nessun consiglio. Decidi tu.
+
+[irina-k0e3ae6d0]
+irina: [coolly] Osservo. Gioca.
+
+[irina-k7be708de]
+irina: [coolly] Allenamento. All’errore mi fermo. Poi rigiochi.
+
+[irina-k744864a1]
+irina: [coolly] Bene. Domani ancora meglio.
+
+[irina-kd1865697]
+irina: [coolly] Solido. E ora l’analisi.
+
+[irina-k4a9ed7f5]
+zeigt: Questa era più forte: #.
+irina: [coolly] Questa era più forte.
 
 [gustav-k9125e9bd]
 gustav: [warmly] Nessuna posizione da allenare. Puoi rivedere la partita mossa per mossa.
@@ -21736,8 +21811,8 @@ irina: Questo pezzo. Ora manca la casa giusta.
 [irina-k6b994656]
 irina: Giusto. Avanti.
 
-[irina-kba4f0ed4]
-irina: Dopo è matto. Prima metti al sicuro il re.
+[irina-kfec80c65]
+irina: Dopo è matto. Questo va visto.
 
 [irina-k538d8fbe]
 irina: Non hai visto la risposta.
@@ -21745,17 +21820,17 @@ irina: Non hai visto la risposta.
 [irina-ke2a935a5]
 irina: Troppo in fretta. Anche l’avversario muove.
 
-[irina-k9001b717]
-irina: La tua donna è indifesa. Muovi di nuovo.
+[irina-k2391d07d]
+irina: La tua donna è indifesa. Lo vedi?
 
-[irina-k51dfe2a3]
-irina: La tua torre è indifesa. Muovi di nuovo.
+[irina-k687df279]
+irina: La tua torre è indifesa. Lo vedi?
 
-[irina-k55b3a0d7]
-irina: Il tuo alfiere è indifeso. Muovi di nuovo.
+[irina-ke57c81bd]
+irina: Il tuo alfiere è indifeso. Lo vedi?
 
-[irina-kaa8078a7]
-irina: Il tuo cavallo è indifeso. Muovi di nuovo.
+[irina-k3579b56d]
+irina: Il tuo cavallo è indifeso. Lo vedi?
 
 [irina-kb1768edf]
 zeigt: Ma l’avversario ha una buona risposta: #.

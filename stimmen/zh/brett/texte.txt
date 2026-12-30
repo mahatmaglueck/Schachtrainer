@@ -2244,18 +2244,33 @@ gustav: [warmly] 这次请记得：推进通路兵。
 [gustav-k55e800a8]
 gustav: [warmly] 这次请记得：使用正方形法则。
 
-[gustav-kd293af39]
-zeigt: # 更好。
-gustav: [warmly] 有更好的着法。我给你看。
+[gustav-k663584bb]
+gustav: [warmly] 哎哟，这声音可走调了！
 
-[gustav-kc8ebe991]
-gustav: [warmly] 好，再试一次。
+[gustav-k9b4a355a]
+gustav: [warmly] 嗯，房梁嘎吱响了一声。这声音我可不爱听。
 
-[gustav-k1ff455fa]
-gustav: [warmly] 我现在什么也想不出来。
+[gustav-k62908370]
+gustav: [warmly] 嗖的一下，都回原位了！这次用心感觉。
 
-[gustav-kd7e32ad6]
-gustav: [warmly] 学习对局：如果你走错了，我会停下来，你可以悔棋。
+[gustav-ke9ff237e]
+gustav: [warmly] 嗯，我现在什么也听不见。你来听听！
+
+[gustav-k1c069224]
+gustav: [warmly] 我洗耳恭听。让棋子响起来吧！
+
+[gustav-kabe4825f]
+gustav: [warmly] 练习棋！听着不对我就喊，你再走一次。
+
+[gustav-k19e9387b]
+gustav: [warmly] 从头到尾都很好听！
+
+[gustav-ke7b226db]
+gustav: [warmly] 啊，真精彩。今天我就去村里讲！
+
+[gustav-k3a1bf7d7]
+zeigt: 听，这步的声音更好听：#。
+gustav: [warmly] 听，这步的声音更好听。
 
 [gustav-kaef2c4cd]
 zeigt: 我可能会走 #。不过我从来不太确定。
@@ -2444,18 +2459,33 @@ erna: [warmly] 这次请记得：推进通路兵。
 [erna-ka4c15afe]
 erna: [warmly] 这次请记得：使用正方形法则。
 
-[erna-k84a436d7]
-zeigt: # 更好。
-erna: [warmly] 有更好的着法。我给你看。
+[erna-k521f1498]
+erna: [warmly] 嗯，孩子，刚才有更好看的走法。
 
-[erna-k01df7833]
-erna: [warmly] 好，再试一次。
+[erna-k41a433e3]
+erna: [warmly] 哎呀，宝贝，这步有点急了。
 
-[erna-k510e82f0]
-erna: [warmly] 我现在什么也想不出来。
+[erna-k8c31f7f6]
+erna: [warmly] 这就对了，孩子。慢慢想。
 
-[erna-k5661de04]
-erna: [warmly] 学习对局：如果你走错了，我会停下来，你可以悔棋。
+[erna-k04072206]
+erna: [warmly] 孩子，这下我也没办法了。
+
+[erna-k68381cb1]
+erna: [warmly] 好了孩子，我陪你坐一会儿。
+
+[erna-k9bdc71c5]
+erna: [warmly] 孩子，这只是练习。走错了，我们就退回来。
+
+[erna-k084b91ef]
+erna: [warmly] 孩子，这盘下得真好。现在喝茶吧。
+
+[erna-k5f223bd9]
+erna: [warmly] 下得真好！我一直在替你捏把汗。
+
+[erna-ka124315a]
+zeigt: 孩子你看，这样走更安稳：#。
+erna: [warmly] 孩子你看，这样走更安稳。
 
 [erna-k5eeef335]
 zeigt: 试试 # 吧，孩子。
@@ -2641,18 +2671,33 @@ theo: [calmly] 这次请记得：推进通路兵。
 [theo-kb79c1d40]
 theo: [calmly] 这次请记得：使用正方形法则。
 
-[theo-kba51db41]
-zeigt: # 更好。
-theo: [calmly] 有更好的着法。我给你看。
+[theo-k5b8c3fc5]
+theo: [calmly] 等等，刚才有更好的走法。
 
-[theo-k2c153be9]
-theo: [calmly] 好，再试一次。
+[theo-k87100bde]
+theo: [calmly] 这步让你自己为难了。对手现在想干什么？
 
-[theo-ke7231832]
-theo: [calmly] 我现在什么也想不出来。
+[theo-k1bce4319]
+theo: [calmly] 好，再试一次。现在你看到什么？
 
-[theo-k6d62bdce]
-theo: [calmly] 学习对局：如果你走错了，我会停下来，你可以悔棋。
+[theo-kb3fd1ac0]
+theo: [calmly] 这回我也没主意。你怎么看？
+
+[theo-kb14fafa5]
+theo: [calmly] 好，我在旁边一起想。开始吧！
+
+[theo-k65c6d145]
+theo: [calmly] 今天是练习。出错时我会停下来，你可以悔棋。
+
+[theo-k12f5f3f6]
+theo: [calmly] 这盘内容真多！你最喜欢哪一步？
+
+[theo-k1c737503]
+theo: [calmly] 拼得不错。要不要看看难的地方？
+
+[theo-kbd425205]
+zeigt: 你看，这样走就行：#。
+theo: [calmly] 你看，这样走就行。
 
 [theo-k143a3509]
 zeigt: 看看 #。
@@ -2850,18 +2895,33 @@ fridolin: [dryly] 这次请记得：推进通路兵。
 [fridolin-k59412973]
 fridolin: [dryly] 这次请记得：使用正方形法则。
 
-[fridolin-k41f512b8]
-zeigt: # 更好。
-fridolin: [dryly] 有更好的着法。我给你看。
+[fridolin-k7cf9d30f]
+fridolin: [dryly] 本可以更好。您知道，我也知道。
 
-[fridolin-k8dc4a168]
-fridolin: [dryly] 好，再试一次。
+[fridolin-kd452617d]
+fridolin: [dryly] 我本来期待得更多一点。
 
-[fridolin-kbde733cf]
-fridolin: [dryly] 我现在什么也想不出来。
+[fridolin-kf2d9fc5a]
+fridolin: [dryly] 明智的决定。请再来一次。
 
-[fridolin-k985183b1]
-fridolin: [dryly] 学习对局：如果你走错了，我会停下来，你可以悔棋。
+[fridolin-k3859c3dc]
+fridolin: [dryly] 难得一次，我也无话可说。
+
+[fridolin-k7e236d49]
+fridolin: [dryly] 我会看得非常仔细。请吧。
+
+[fridolin-k460c4deb]
+fridolin: [dryly] 练习棋。出错时我会叫停，您可以悔棋。
+
+[fridolin-ka189ab52]
+fridolin: [dryly] 还算像样。细节我们稍后再谈。
+
+[fridolin-k03afb928]
+fridolin: [dryly] 我没觉得无聊。这是夸奖。
+
+[fridolin-k33e39b3b]
+zeigt: 换作是我，会走别的，而且有理由：#。
+fridolin: [dryly] 换作是我，会走别的，而且有理由。
 
 [fridolin-ke76e7f24]
 zeigt: 好吧，一个提示：#。不会再多了。
@@ -3057,18 +3117,33 @@ irina: [coolly] 这次请记得：推进通路兵。
 [irina-k614ab56b]
 irina: [coolly] 这次请记得：使用正方形法则。
 
-[irina-k1177c2a0]
-zeigt: # 更好。
-irina: [coolly] 有更好的着法。我给你看。
+[irina-k215cbdaa]
+irina: [coolly] 这不是你最好的一步。
 
-[irina-kacd00740]
-irina: [coolly] 好，再试一次。
+[irina-k2821d8a2]
+irina: [coolly] 太不精确。集中注意力。
 
-[irina-k8ac5e547]
-irina: [coolly] 我现在什么也想不出来。
+[irina-kc0de8316]
+irina: [coolly] 退回。这次走对。
 
-[irina-k17746c09]
-irina: [coolly] 学习对局：如果你走错了，我会停下来，你可以悔棋。
+[irina-k115bffc1]
+irina: [coolly] 没有建议。自己决定。
+
+[irina-k395fd7b0]
+irina: [coolly] 我看着。下吧。
+
+[irina-k1078ea2a]
+irina: [coolly] 练习。出错我就停。然后重走。
+
+[irina-k93ca7df6]
+irina: [coolly] 不错。明天要更好。
+
+[irina-k88f9a2cb]
+irina: [coolly] 稳健。现在复盘。
+
+[irina-kdb8bc3b9]
+zeigt: 这步更强：#。
+irina: [coolly] 这步更强。
 
 [gustav-ka319b802]
 gustav: [warmly] 没有合适的练习局面。你可以逐步回顾对局。
@@ -21702,8 +21777,8 @@ irina: 就是这枚。再找对格子。
 [irina-kf883552d]
 irina: 对。继续。
 
-[irina-ka27d1d6c]
-irina: 之后你被将死。先保王。
+[irina-ke21fe1a3]
+irina: 之后你被将死。这必须看到。
 
 [irina-kfc04fe6c]
 irina: 你没看到对方的应手。
@@ -21711,17 +21786,17 @@ irina: 你没看到对方的应手。
 [irina-k5ca20e12]
 irina: 太快了。对手也要走棋的。
 
-[irina-k74b9ea7b]
-irina: 你的后没有保护。重走。
+[irina-k48bab182]
+irina: 你的后没有保护。看见了吗？
 
-[irina-k8dfa8e21]
-irina: 你的车没有保护。重走。
+[irina-k7afe212c]
+irina: 你的车没有保护。看见了吗？
 
-[irina-k78da1e04]
-irina: 你的象没有保护。重走。
+[irina-kb4cbd87d]
+irina: 你的象没有保护。看见了吗？
 
-[irina-k088c3f3c]
-irina: 你的马没有保护。重走。
+[irina-k7f4c3f15]
+irina: 你的马没有保护。看见了吗？
 
 [irina-kb757e38e]
 zeigt: 不过对手有一步好应手：#。

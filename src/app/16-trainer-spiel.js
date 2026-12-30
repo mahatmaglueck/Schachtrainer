@@ -371,26 +371,6 @@ const COF_TX_EN = {
   nachdenklich: ['Hmm … look again.', 'Was there better?', 'Hmm …'],
   besorgt: ['Oh dear …', 'Careful!', 'That hurts …'],
 };
-const COF_ME = {
-  erna: {
-    stolz: ['Schön, Kind!'],
-    begeistert: ['Wunderbar, mein Schatz!'],
-    nachdenklich: ['Hm, schau nochmal, Kind.'],
-    besorgt: ['Oh je, Kind …'],
-  },
-  irina: {
-    stolz: ['Korrekt.'],
-    begeistert: ['Bemerkenswert.'],
-    nachdenklich: ['Ungenau.'],
-    besorgt: ['Das war ein Fehler.'],
-  },
-  theo: {
-    stolz: ['Saubere Sache!'],
-    begeistert: ['Wow – Lehrbuch!'],
-    nachdenklich: ['Moment mal …'],
-    besorgt: ['Autsch!'],
-  },
-};
 const COF = { el: null, t: 0 };
 function cofCancel() {
   clearTimeout(COF.t);
@@ -414,8 +394,8 @@ function coFly(mood, sq, o) {
     const tc = String((typeof CK != 'undefined' && CK.tc) || 'off'),
       blitz = tc != 'off' && parseInt(tc) < 5,
       quiet = mood == 'stolz' || blitz;
-    const pool = (LDE() && COF_ME[id] && COF_ME[id][mood]) ||
-        (LDE() ? COF_TX_DE[mood] : trRaw(COF_TX_EN[mood])) || [''],
+    const eigen = tnWahl('pa.flug.' + mood + '.' + id, sq),
+      pool = (eigen && [eigen]) || (LDE() ? COF_TX_DE[mood] : trRaw(COF_TX_EN[mood])) || [''],
       tx = o.noText
         ? ''
         : o.text != null
@@ -574,6 +554,32 @@ function lastTo(g) {
     return null;
   }
 }
+/* Was der Trainer zu einem Fehler in der Partie sagt. Lässt sich zeigen, was der Zug kostet (Matt, eine Figur, ein verpasstes Matt),
+   sagt er genau das. Sonst bleibt er allgemein. Sätze, die etwas behaupten, kommen nur, wenn es stimmt (CR_NUR). */
+const CR_NUR = { gustav: { 2: 'allein' }, erna: { 0: 'allein' }, theo: { 0: 'vorteil' } };
+function coKrit(c, fb, u, a) {
+  let satz = '',
+    fall = '';
+  try {
+    if (mateMissed(fb, u)) satz = c.take ? tnWahl('goal.mate1' + (c.id === 'theo' ? '' : '.' + c.id), fb) : '';
+    else {
+      const hit = replyExplain(fb, u);
+      if (hit) {
+        satz = tnWeh(fb, u, hit);
+        fall = tnFall(fb, u, hit);
+      }
+    }
+  } catch (e) {
+    stErr(e);
+  }
+  const passt = i => {
+    const nur = CR_NUR[c.id]?.[i];
+    return !nur || (nur === 'allein' ? fall.startsWith('allein') : coWin(a) > 0.6);
+  };
+  if (!satz) return vlMix(c, 'cr', 'pa.krit', passt);
+  // Gibt es zu dem Satz noch keine Aufnahme, ist davor einer zu hören, den es schon gibt.
+  return vlCoachOn() && !vlFind(c.id, satz).length ? vlPick(c, 'cr', passt) + ' ' + satz : satz;
+}
 async function coReview(fb, r) {
   const c = coach(),
     gen = CO.gen,
@@ -609,7 +615,7 @@ async function coReview(fb, r) {
             ['a', u],
           ];
           coSay(
-            `Besser war ${bestSan}.`,
+            tnOder('pa.besser', fb, `Besser war ${bestSan}.`, bestSan),
             CO.wait ? 'crit wait' : 'crit',
             btns.filter(x => x.t != 'Besserer Zug?'),
           );
@@ -634,7 +640,7 @@ async function coReview(fb, r) {
           reqId++;
           game.undo();
           boardClear();
-          coSay('Gut, versuch es nochmal.', '');
+          coSay(tnOder('pa.nochmal', fb, 'Gut, versuch es nochmal.'), '');
           coPrefetch();
           draw();
         },
@@ -652,12 +658,12 @@ async function coReview(fb, r) {
       CO.wait = true;
       CO.way = btns.filter(x => ['Zurücknehmen', 'Weiterspielen'].includes(x.t));
       cofCancel();
-      coSay(vlPick(c, 'cr'), 'crit wait', btns);
+      coSay(coKrit(c, fb, u, a), 'crit wait', btns);
       draw();
       coWaitShow();
       return true;
     }
-    coSay(vlPick(c, 'cr'), 'crit', btns);
+    coSay(coKrit(c, fb, u, a), 'crit', btns);
     draw();
     return false;
   }

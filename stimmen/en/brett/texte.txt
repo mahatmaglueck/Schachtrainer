@@ -2244,18 +2244,33 @@ gustav: [warmly] Keep this in mind this time: Advance passed pawns.
 [gustav-kd334545b]
 gustav: [warmly] Keep this in mind this time: Use the square rule.
 
-[gustav-kf71af9b1]
-zeigt: # was better.
-gustav: [warmly] Another move was better. I’ll show you.
+[gustav-kc51818b9]
+gustav: [warmly] Oh, that sounded a bit off!
 
-[gustav-k1dfa4582]
-gustav: [warmly] Fine, try again.
+[gustav-k18004bb5]
+gustav: [warmly] Hm, the timbers creaked just then. I don’t like that sound at all.
 
-[gustav-k78a47a02]
-gustav: [warmly] Nothing comes to mind right now.
+[gustav-kaf4c0d37]
+gustav: [warmly] Whoosh, everything’s back where it was! Now with feeling.
 
-[gustav-k9fb200f0]
-gustav: [warmly] Learning game: if you make a mistake, I’ll stop and you may take it back.
+[gustav-k2a407a33]
+gustav: [warmly] Hm, I can’t hear a thing right now. You have a listen!
+
+[gustav-kc2275ec8]
+gustav: [warmly] I’m all ears. Let the pieces click!
+
+[gustav-k12615711]
+gustav: [warmly] A practice game! If something sounds off, I’ll call, and you move again.
+
+[gustav-kd2db4f7a]
+gustav: [warmly] That sounded good from start to finish!
+
+[gustav-k12de6516]
+gustav: [warmly] Ah, that was lovely. I’ll tell the whole village today!
+
+[gustav-k4c068e95]
+zeigt: Listen, this would have sounded nicer: #.
+gustav: [warmly] Listen, this would have sounded nicer.
 
 [gustav-k7ef5a496]
 zeigt: I think I would play #. But I’m never quite sure.
@@ -2444,18 +2459,33 @@ erna: [warmly] Keep this in mind this time: Advance passed pawns.
 [erna-ke8b05951]
 erna: [warmly] Keep this in mind this time: Use the square rule.
 
-[erna-k7a934c6b]
-zeigt: # was better.
-erna: [warmly] Another move was better. I’ll show you.
+[erna-k32197243]
+erna: [warmly] Hm, dear, there was something nicer to be had.
 
-[erna-k3302a2e0]
-erna: [warmly] Fine, try again.
+[erna-k9dab8754]
+erna: [warmly] Oh, that was a little hasty, my dear.
 
-[erna-kaee7cfbc]
-erna: [warmly] Nothing comes to mind right now.
+[erna-k38a1f5ee]
+erna: [warmly] That’s right, dear. Think it over in peace.
 
-[erna-k1b6d66a6]
-erna: [warmly] Learning game: if you make a mistake, I’ll stop and you may take it back.
+[erna-kce747681]
+erna: [warmly] I don’t know what to suggest either, dear.
+
+[erna-kae64fc41]
+erna: [warmly] There, dear, I’ll sit with you for a while.
+
+[erna-k3964cc00]
+erna: [warmly] This is just for practice, dear. If something goes wrong, we take it back.
+
+[erna-k14a55902]
+erna: [warmly] That was a lovely game, dear. Now it’s time for tea.
+
+[erna-k93d5f404]
+erna: [warmly] Nicely played! I was on the edge of my seat.
+
+[erna-ka01fb4db]
+zeigt: Look, dear, this would have been cosier: #.
+erna: [warmly] Look, dear, this would have been cosier.
 
 [erna-kbfb10031]
 zeigt: Why not try #, dear?
@@ -2641,18 +2671,33 @@ theo: [calmly] Keep this in mind this time: Advance passed pawns.
 [theo-kac9cc1c3]
 theo: [calmly] Keep this in mind this time: Use the square rule.
 
-[theo-k471a6509]
-zeigt: # was better.
-theo: [calmly] Another move was better. I’ll show you.
+[theo-k978ca9f7]
+theo: [calmly] Hang on, there was something better.
 
-[theo-k47efc1ea]
-theo: [calmly] Fine, try again.
+[theo-k85e30aeb]
+theo: [calmly] That move makes life hard for you. What does your opponent want now?
 
-[theo-k9e85345a]
-theo: [calmly] Nothing comes to mind right now.
+[theo-k0ad29843]
+theo: [calmly] Good, another go. What do you see now?
 
-[theo-k2a60f148]
-theo: [calmly] Learning game: if you make a mistake, I’ll stop and you may take it back.
+[theo-k3536b97a]
+theo: [calmly] I have to pass on this one. What do you think?
+
+[theo-k27e2f0ed]
+theo: [calmly] Good, I’ll think along quietly. Off you go!
+
+[theo-k79ed6102]
+theo: [calmly] Today we’re practising. If you slip, I’ll stop and you may take it back.
+
+[theo-k5ba420e9]
+theo: [calmly] There was a lot in that! Which move did you like best?
+
+[theo-k03617d41]
+theo: [calmly] Well fought. Shall we look at the tricky moments?
+
+[theo-k2739b524]
+zeigt: Look, this would have worked: #.
+theo: [calmly] Look, this would have worked.
 
 [theo-k804a2007]
 zeigt: Have a look at #.
@@ -2850,18 +2895,33 @@ fridolin: [dryly] Keep this in mind this time: Advance passed pawns.
 [fridolin-k0ec6b7ba]
 fridolin: [dryly] Keep this in mind this time: Use the square rule.
 
-[fridolin-kd9d71ee0]
-zeigt: # was better.
-fridolin: [dryly] Another move was better. I’ll show you.
+[fridolin-k6ae8b971]
+fridolin: [dryly] That could be better. You know it, I know it.
 
-[fridolin-k90a7d401]
-fridolin: [dryly] Fine, try again.
+[fridolin-k58384825]
+fridolin: [dryly] I had hoped for a little more.
 
-[fridolin-k3542ac69]
-fridolin: [dryly] Nothing comes to mind right now.
+[fridolin-kdf73bd31]
+fridolin: [dryly] A wise decision. Once more, please.
 
-[fridolin-kecc6278d]
-fridolin: [dryly] Learning game: if you make a mistake, I’ll stop and you may take it back.
+[fridolin-ka257d8e7]
+fridolin: [dryly] For once, nothing comes to mind.
+
+[fridolin-ked0a9347]
+fridolin: [dryly] I shall be watching very closely. Do proceed.
+
+[fridolin-kcb6a40b4]
+fridolin: [dryly] A practice game. I shall stop at mistakes, and you may take them back.
+
+[fridolin-kfc6e4944]
+fridolin: [dryly] That was decent. We shall discuss the details.
+
+[fridolin-k9c4526d0]
+fridolin: [dryly] I was not bored. That is praise.
+
+[fridolin-kaa06b32f]
+zeigt: I would have played something else, and with good reason: #.
+fridolin: [dryly] I would have played something else, and with good reason.
 
 [fridolin-k5587ee58]
 zeigt: All right, one hint: #. That’s all you get.
@@ -3057,18 +3117,33 @@ irina: [coolly] Keep this in mind this time: Advance passed pawns.
 [irina-k5f2127c2]
 irina: [coolly] Keep this in mind this time: Use the square rule.
 
-[irina-k27ef71f8]
-zeigt: # was better.
-irina: [coolly] Another move was better. I’ll show you.
+[irina-k0a9f7627]
+irina: [coolly] That was not your best move.
 
-[irina-kc2756c29]
-irina: [coolly] Fine, try again.
+[irina-k0f6c7b85]
+irina: [coolly] Too imprecise. Concentrate.
 
-[irina-k544e3ba1]
-irina: [coolly] Nothing comes to mind right now.
+[irina-kc3f0bc2b]
+irina: [coolly] Back. Now do it right.
 
-[irina-k3735d365]
-irina: [coolly] Learning game: if you make a mistake, I’ll stop and you may take it back.
+[irina-k7736bbb9]
+irina: [coolly] No advice. Decide for yourself.
+
+[irina-kf385982a]
+irina: [coolly] I’m watching. Play.
+
+[irina-kd4f9e8cf]
+irina: [coolly] Practice. I stop at mistakes. Then you move again.
+
+[irina-kda4c0e50]
+irina: [coolly] Good. Even better tomorrow.
+
+[irina-ke8de2ed4]
+irina: [coolly] Solid. Now the analysis.
+
+[irina-k5aef27b0]
+zeigt: This was stronger: #.
+irina: [coolly] This was stronger.
 
 [gustav-k105c8ee9]
 gustav: [warmly] No suitable practice position. You can replay the game move by move.
@@ -21724,8 +21799,8 @@ irina: This piece. Now find the right square.
 [irina-k1e955cff]
 irina: Correct. Go on.
 
-[irina-k41098110]
-irina: After that you are mated. Secure the king first.
+[irina-k76201deb]
+irina: After that you are mated. You have to see that.
 
 [irina-k7a557adb]
 irina: You missed the reply.
@@ -21733,17 +21808,17 @@ irina: You missed the reply.
 [irina-k3c536337]
 irina: Too fast. Your opponent gets to move too.
 
-[irina-k33cdcc52]
-irina: Your queen is undefended. Move again.
+[irina-kf2f4ae66]
+irina: Your queen is undefended. Do you see it?
 
-[irina-k0212139d]
-irina: Your rook is undefended. Move again.
+[irina-kce284b07]
+irina: Your rook is undefended. Do you see it?
 
-[irina-kbab3f7f5]
-irina: Your bishop is undefended. Move again.
+[irina-k52613b6f]
+irina: Your bishop is undefended. Do you see it?
 
-[irina-k242c8a91]
-irina: Your knight is undefended. Move again.
+[irina-kd536b01b]
+irina: Your knight is undefended. Do you see it?
 
 [irina-k2097d21e]
 zeigt: But your opponent has a good reply: #.

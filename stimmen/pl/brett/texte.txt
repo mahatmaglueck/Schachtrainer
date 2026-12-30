@@ -2244,18 +2244,33 @@ gustav: [warmly] Tym razem pamiętaj: Pchaj wolne piony.
 [gustav-k57ce9e7b]
 gustav: [warmly] Tym razem pamiętaj: Stosuj regułę kwadratu.
 
-[gustav-k506cd6e8]
-zeigt: Lepsze było #.
-gustav: [warmly] Był lepszy ruch. Pokażę ci go.
+[gustav-kc266ef99]
+gustav: [warmly] Oj, to zabrzmiało fałszywie!
 
-[gustav-k15409a66]
-gustav: [warmly] Dobrze, spróbuj jeszcze raz.
+[gustav-k292e99a6]
+gustav: [warmly] Hm, coś zatrzeszczało w belkach. Bardzo nie lubię tego dźwięku.
 
-[gustav-k4cfaacdb]
-gustav: [warmly] Nic mi teraz nie przychodzi do głowy.
+[gustav-k4e28b9e9]
+gustav: [warmly] Hop, wszystko stoi jak przedtem! Teraz z wyczuciem.
 
-[gustav-k97f70f7b]
-gustav: [warmly] Partia treningowa: jeśli popełnisz błąd, zatrzymam się i możesz cofnąć ruch.
+[gustav-k3f66ca05]
+gustav: [warmly] Hm, teraz nic nie słyszę. Posłuchaj ty!
+
+[gustav-k6fd52ae7]
+gustav: [warmly] Zamieniam się w słuch. Niech bierki stukają!
+
+[gustav-k6b250391]
+gustav: [warmly] Partia treningowa! Jak coś zafałszuje, zawołam, i ruszasz jeszcze raz.
+
+[gustav-k7233dbe5]
+gustav: [warmly] Brzmiało dobrze od początku do końca!
+
+[gustav-k70c71c3c]
+gustav: [warmly] Ach, jak pięknie. Jeszcze dziś opowiem w całej wsi!
+
+[gustav-k956f56ac]
+zeigt: Posłuchaj, to zabrzmiałoby ładniej: #.
+gustav: [warmly] Posłuchaj, to zabrzmiałoby ładniej.
 
 [gustav-k681c47f9]
 zeigt: Chyba zagrałbym #. Ale nigdy nie jestem całkiem pewien.
@@ -2444,18 +2459,33 @@ erna: [warmly] Tym razem pamiętaj: Pchaj wolne piony.
 [erna-k7e8e8485]
 erna: [warmly] Tym razem pamiętaj: Stosuj regułę kwadratu.
 
-[erna-kb680800e]
-zeigt: Lepsze było #.
-erna: [warmly] Był lepszy ruch. Pokażę ci go.
+[erna-k8853daeb]
+erna: [warmly] Hm, kochanie, było coś ładniejszego.
 
-[erna-k715cdb90]
-erna: [warmly] Dobrze, spróbuj jeszcze raz.
+[erna-k6e26e6c0]
+erna: [warmly] Oj, to było trochę pochopne, skarbie.
 
-[erna-kc0667121]
-erna: [warmly] Nic mi teraz nie przychodzi do głowy.
+[erna-k831dbeff]
+erna: [warmly] I bardzo dobrze, kochanie. Pomyśl spokojnie.
 
-[erna-kdd35fdf9]
-erna: [warmly] Partia treningowa: jeśli popełnisz błąd, zatrzymam się i możesz cofnąć ruch.
+[erna-kf32299b5]
+erna: [warmly] Teraz i ja nie wiem, kochanie.
+
+[erna-k5e69067a]
+erna: [warmly] No, kochanie, posiedzę trochę przy tobie.
+
+[erna-k575c75b6]
+erna: [warmly] To tylko ćwiczenie, kochanie. Jak coś pójdzie źle, cofniemy.
+
+[erna-k811c6cb4]
+erna: [warmly] To była piękna partia, kochanie. Teraz będzie herbata.
+
+[erna-k631234c4]
+erna: [warmly] Ładnie zagrane! Cały czas ściskałam kciuki.
+
+[erna-ka8b5d720]
+zeigt: Popatrz, kochanie, tak byłoby przytulniej: #.
+erna: [warmly] Popatrz, kochanie, tak byłoby przytulniej.
 
 [erna-k4349c56d]
 zeigt: Spróbuj #, dziecko.
@@ -2641,18 +2671,33 @@ theo: [calmly] Tym razem pamiętaj: Pchaj wolne piony.
 [theo-k9df4d5d3]
 theo: [calmly] Tym razem pamiętaj: Stosuj regułę kwadratu.
 
-[theo-kb14a6d40]
-zeigt: Lepsze było #.
-theo: [calmly] Był lepszy ruch. Pokażę ci go.
+[theo-ka7dfc3d6]
+theo: [calmly] Chwileczkę, było coś lepszego.
 
-[theo-k8fd7a57e]
-theo: [calmly] Dobrze, spróbuj jeszcze raz.
+[theo-ke6964a73]
+theo: [calmly] Ten ruch utrudnia ci życie. Czego teraz chce przeciwnik?
 
-[theo-k99e297e3]
-theo: [calmly] Nic mi teraz nie przychodzi do głowy.
+[theo-k05ffae5e]
+theo: [calmly] Dobrze, nowa próba. Co teraz widzisz?
 
-[theo-kf2946683]
-theo: [calmly] Partia treningowa: jeśli popełnisz błąd, zatrzymam się i możesz cofnąć ruch.
+[theo-kcc073a58]
+theo: [calmly] Tu sam pasuję. A co ty myślisz?
+
+[theo-ka709eba1]
+theo: [calmly] Dobrze, myślę po cichu razem z tobą. Zaczynaj!
+
+[theo-kaf49a299]
+theo: [calmly] Dziś ćwiczymy. Przy błędzie zatrzymam grę i możesz cofnąć ruch.
+
+[theo-k215386d0]
+theo: [calmly] Dużo się działo! Który ruch podobał ci się najbardziej?
+
+[theo-kc3844f44]
+theo: [calmly] Dobra walka. Obejrzymy trudne momenty?
+
+[theo-kaa2f9da7]
+zeigt: Zobacz, tak by się udało: #.
+theo: [calmly] Zobacz, tak by się udało.
 
 [theo-kbf9b7d6e]
 zeigt: Spójrz na #.
@@ -2850,18 +2895,33 @@ fridolin: [dryly] Tym razem pamiętaj: Pchaj wolne piony.
 [fridolin-k995d6360]
 fridolin: [dryly] Tym razem pamiętaj: Stosuj regułę kwadratu.
 
-[fridolin-k680f0bcd]
-zeigt: Lepsze było #.
-fridolin: [dryly] Był lepszy ruch. Pokażę ci go.
+[fridolin-k20f2867e]
+fridolin: [dryly] Dało się lepiej. Oboje to wiemy.
 
-[fridolin-k0d3e002f]
-fridolin: [dryly] Dobrze, spróbuj jeszcze raz.
+[fridolin-k8362fb94]
+fridolin: [dryly] Miałem nadzieję na nieco więcej.
 
-[fridolin-kc92de12c]
-fridolin: [dryly] Nic mi teraz nie przychodzi do głowy.
+[fridolin-kdfc8b76f]
+fridolin: [dryly] Mądra decyzja. Proszę, jeszcze raz.
 
-[fridolin-k3fd9ac2c]
-fridolin: [dryly] Partia treningowa: jeśli popełnisz błąd, zatrzymam się i możesz cofnąć ruch.
+[fridolin-kedbb9679]
+fridolin: [dryly] Wyjątkowo nic mi nie przychodzi do głowy.
+
+[fridolin-k76d8ead0]
+fridolin: [dryly] Będę patrzeć bardzo uważnie. Proszę.
+
+[fridolin-k8b4d590d]
+fridolin: [dryly] Partia treningowa. Przy błędzie zatrzymam grę i wolno cofnąć ruch.
+
+[fridolin-k8f823d80]
+fridolin: [dryly] To było przyzwoite. O szczegółach jeszcze porozmawiamy.
+
+[fridolin-k44e7dda9]
+fridolin: [dryly] Nie nudziłem się. To pochwała.
+
+[fridolin-kfc23776b]
+zeigt: Mój wybór byłby inny, i nie bez powodu: #.
+fridolin: [dryly] Mój wybór byłby inny, i nie bez powodu.
 
 [fridolin-kea437769]
 zeigt: No dobrze, jedna wskazówka: #. Więcej nie będzie.
@@ -3057,18 +3117,33 @@ irina: [coolly] Tym razem pamiętaj: Pchaj wolne piony.
 [irina-k89cab9f8]
 irina: [coolly] Tym razem pamiętaj: Stosuj regułę kwadratu.
 
-[irina-ke37e2145]
-zeigt: Lepsze było #.
-irina: [coolly] Był lepszy ruch. Pokażę ci go.
+[irina-k0c145620]
+irina: [coolly] To nie był twój najlepszy ruch.
 
-[irina-k95e09227]
-irina: [coolly] Dobrze, spróbuj jeszcze raz.
+[irina-k3f18682f]
+irina: [coolly] Zbyt niedokładnie. Skup się.
 
-[irina-ka3859ef4]
-irina: [coolly] Nic mi teraz nie przychodzi do głowy.
+[irina-kb6ee8ce3]
+irina: [coolly] Cofnięte. Teraz dobrze.
 
-[irina-k3e3bfdf4]
-irina: [coolly] Partia treningowa: jeśli popełnisz błąd, zatrzymam się i możesz cofnąć ruch.
+[irina-k9a313577]
+irina: [coolly] Bez rady. Zdecyduj.
+
+[irina-k234edd44]
+irina: [coolly] Patrzę. Graj.
+
+[irina-k74fc688a]
+irina: [coolly] Trening. Przy błędzie zatrzymuję. Potem ruszasz od nowa.
+
+[irina-kd835d909]
+irina: [coolly] Dobrze. Jutro jeszcze lepiej.
+
+[irina-k3c42cf30]
+irina: [coolly] Solidnie. A teraz analiza.
+
+[irina-k6fbc0c4f]
+zeigt: To było silniejsze: #.
+irina: [coolly] To było silniejsze.
 
 [gustav-kc8a69fc5]
 gustav: [warmly] Brak pozycji do ćwiczeń. Możesz przejrzeć partię ruch po ruchu.
@@ -21736,8 +21811,8 @@ irina: Ta figura. Teraz jeszcze właściwe pole.
 [irina-k73b4ab76]
 irina: Dobrze. Dalej.
 
-[irina-k25cac6a8]
-irina: Potem masz mata. Najpierw zabezpiecz króla.
+[irina-k19e4f3a1]
+irina: Potem masz mata. To trzeba widzieć.
 
 [irina-k914f04ec]
 irina: Nie widzisz odpowiedzi.
@@ -21745,17 +21820,17 @@ irina: Nie widzisz odpowiedzi.
 [irina-k5fd794b7]
 irina: Za szybko. Przeciwnik też ma ruch.
 
-[irina-k5ca605f6]
-irina: Twój hetman nie ma ochrony. Zagraj jeszcze raz.
+[irina-k2890b5b0]
+irina: Twój hetman nie ma ochrony. Widzisz to?
 
-[irina-k70c85a9c]
-irina: Twoja wieża nie ma ochrony. Zagraj jeszcze raz.
+[irina-k6ed91ab6]
+irina: Twoja wieża nie ma ochrony. Widzisz to?
 
-[irina-k9c3c164e]
-irina: Twój goniec nie ma ochrony. Zagraj jeszcze raz.
+[irina-kc7106e78]
+irina: Twój goniec nie ma ochrony. Widzisz to?
 
-[irina-kc498ad75]
-irina: Twój skoczek nie ma ochrony. Zagraj jeszcze raz.
+[irina-keaef053b]
+irina: Twój skoczek nie ma ochrony. Widzisz to?
 
 [irina-k07c4703d]
 zeigt: Ale przeciwnik ma dobrą odpowiedź: #.
