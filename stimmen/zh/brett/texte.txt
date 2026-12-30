@@ -3277,6 +3277,57 @@ gustav: [warmly] 开局书上这里走的是另一步。
 [gustav-k2f8a60b7]
 gustav: [warmly] 这样就惩罚了对手的失误。
 
+[gustav-k3fe97db0]
+gustav: [warmly] 这里有杀棋。你看到了吗？
+
+[gustav-k4e2580b3]
+gustav: [warmly] 你看到对方现在的杀棋威胁了吗？
+
+[gustav-k63024357]
+gustav: [warmly] 你看到自己的兵会被白吃吗？
+
+[gustav-k7fdb9374]
+gustav: [warmly] 你看到自己的马会被白吃吗？
+
+[gustav-kb9f895ec]
+gustav: [warmly] 你看到自己的象会被白吃吗？
+
+[gustav-k945171bd]
+gustav: [warmly] 你看到自己的车会被白吃吗？
+
+[gustav-k40722d1b]
+gustav: [warmly] 你看到自己的后会被白吃吗？
+
+[gustav-k96825a5c]
+gustav: [warmly] 你看到对方接下来的捉双了吗？
+
+[gustav-k4fff3089]
+gustav: [warmly] 你看到对方接下来的串击了吗？
+
+[gustav-k40b410e4]
+gustav: [warmly] 你看到对方接下来的牵制了吗？
+
+[gustav-k9baef303]
+gustav: [warmly] 这次交换你算到底了吗？
+
+[gustav-kb7e32926]
+gustav: [warmly] 这里你算了多远？
+
+[gustav-kad7a85c3]
+gustav: [warmly] 这种事总是悄悄溜过去。现在我们仔细听。
+
+[gustav-kdc8e96b4]
+gustav: [warmly] 先听，再走。别人就是这么教我的。
+
+[gustav-kd8f01adf]
+gustav: [warmly] 你的路是对的。只缺最后一个音。
+
+[gustav-k1dc01e80]
+gustav: [warmly] 你听到了。只是它听起来比实际好。
+
+[gustav-k2bc8303c]
+gustav: [warmly] 没有目标，就像在黑暗里摸索。这个我很懂。
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: 王、
@@ -3805,6 +3856,57 @@ erna: [warmly] 开局书上这里走的是另一步。
 
 [erna-k0dd518fd]
 erna: [warmly] 这样就惩罚了对手的失误。
+
+[erna-ke82007be]
+erna: [warmly] 这里有杀棋。你看到了吗？
+
+[erna-k031a1361]
+erna: [warmly] 你看到对方现在的杀棋威胁了吗？
+
+[erna-k623bad8d]
+erna: [warmly] 你看到自己的兵会被白吃吗？
+
+[erna-kba06007a]
+erna: [warmly] 你看到自己的马会被白吃吗？
+
+[erna-k2df62c32]
+erna: [warmly] 你看到自己的象会被白吃吗？
+
+[erna-ka9d35c37]
+erna: [warmly] 你看到自己的车会被白吃吗？
+
+[erna-k1e9e27ed]
+erna: [warmly] 你看到自己的后会被白吃吗？
+
+[erna-ka993a522]
+erna: [warmly] 你看到对方接下来的捉双了吗？
+
+[erna-k971ed3a3]
+erna: [warmly] 你看到对方接下来的串击了吗？
+
+[erna-ke7f13bda]
+erna: [warmly] 你看到对方接下来的牵制了吗？
+
+[erna-kc717eead]
+erna: [warmly] 这次交换你算到底了吗？
+
+[erna-k55e9afd8]
+erna: [warmly] 这里你算了多远？
+
+[erna-k7437e084]
+erna: [warmly] 没关系，孩子。下次你就看到了。
+
+[erna-k9ea377a1]
+erna: [warmly] 别这么急，孩子。先深呼吸一下。
+
+[erna-k418857b5]
+erna: [warmly] 你想得很认真，孩子。只差一点点。
+
+[erna-k006be5f7]
+erna: [warmly] 你看到了，孩子。只是代价太大。
+
+[erna-k386d9cbf]
+erna: [warmly] 这种感觉我懂，孩子。有个小计划就好了。
 
 [erna-k9e182447]
 zeigt: König
@@ -4335,6 +4437,57 @@ theo: [calmly] 开局书上这里走的是另一步。
 [theo-ke65926ff]
 theo: [calmly] 这样就惩罚了对手的失误。
 
+[theo-k45d606b8]
+theo: [calmly] 这里有杀棋。你看到了吗？
+
+[theo-k19db16ab]
+theo: [calmly] 你看到对方现在的杀棋威胁了吗？
+
+[theo-kbba6b7ff]
+theo: [calmly] 你看到自己的兵会被白吃吗？
+
+[theo-k76c101ec]
+theo: [calmly] 你看到自己的马会被白吃吗？
+
+[theo-kc863c404]
+theo: [calmly] 你看到自己的象会被白吃吗？
+
+[theo-k7f503185]
+theo: [calmly] 你看到自己的车会被白吃吗？
+
+[theo-k08250793]
+theo: [calmly] 你看到自己的后会被白吃吗？
+
+[theo-k14542974]
+theo: [calmly] 你看到对方接下来的捉双了吗？
+
+[theo-kb3d19381]
+theo: [calmly] 你看到对方接下来的串击了吗？
+
+[theo-k1ce6171c]
+theo: [calmly] 你看到对方接下来的牵制了吗？
+
+[theo-kab76db2b]
+theo: [calmly] 这次交换你算到底了吗？
+
+[theo-ke2e5232e]
+theo: [calmly] 这里你算了多远？
+
+[theo-kfbfe9749]
+theo: [calmly] 知道了就好。我们看看它藏在哪里。
+
+[theo-k8baf438c]
+theo: [calmly] 手比脑子快了。这可以练。
+
+[theo-k1b2d3651]
+theo: [calmly] 思路是对的。只差一步。
+
+[theo-k5623de85]
+theo: [calmly] 你算过了。我们看看最后的局面到底值多少。
+
+[theo-kd8fc048c]
+theo: [calmly] 那可能是缺少目标。我们来找一个。
+
 [theo-ke229dd91]
 zeigt: König
 theo: 王、
@@ -4864,6 +5017,57 @@ fridolin: [dryly] 开局书上这里走的是另一步。
 [fridolin-k66a00be8]
 fridolin: [dryly] 这样就惩罚了对手的失误。
 
+[fridolin-k58752c8f]
+fridolin: [dryly] 这里有杀棋。你看到了吗？
+
+[fridolin-kd9f249fe]
+fridolin: [dryly] 你看到对方现在的杀棋威胁了吗？
+
+[fridolin-k8fc7322a]
+fridolin: [dryly] 你看到自己的兵会被白吃吗？
+
+[fridolin-k67b8269d]
+fridolin: [dryly] 你看到自己的马会被白吃吗？
+
+[fridolin-k8694ab1d]
+fridolin: [dryly] 你看到自己的象会被白吃吗？
+
+[fridolin-k91b53f44]
+fridolin: [dryly] 你看到自己的车会被白吃吗？
+
+[fridolin-kf73832fe]
+fridolin: [dryly] 你看到自己的后会被白吃吗？
+
+[fridolin-k249e7327]
+fridolin: [dryly] 你看到对方接下来的捉双了吗？
+
+[fridolin-k5b57885a]
+fridolin: [dryly] 你看到对方接下来的串击了吗？
+
+[fridolin-kc54123a3]
+fridolin: [dryly] 你看到对方接下来的牵制了吗？
+
+[fridolin-k7796331e]
+fridolin: [dryly] 这次交换你算到底了吗？
+
+[fridolin-k05df64d1]
+fridolin: [dryly] 这里你算了多远？
+
+[fridolin-kff231219]
+fridolin: [dryly] 很诚实。那么现在请仔细看。
+
+[fridolin-k5e75c433]
+fridolin: [dryly] 先想，再走。顺序很重要。
+
+[fridolin-kdc04d333]
+fridolin: [dryly] 您计算了，值得表扬。只差结尾。
+
+[fridolin-k123a6cd8]
+fridolin: [dryly] 您看到了。只是判断太客气了。
+
+[fridolin-k9f2be8b8]
+fridolin: [dryly] 一步没有目标的棋。我们现在就来补救。
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: 王、
@@ -5392,6 +5596,57 @@ irina: [coolly] 开局书上这里走的是另一步。
 
 [irina-kc9d2c6f0]
 irina: [coolly] 这样就惩罚了对手的失误。
+
+[irina-k57abe6d7]
+irina: [coolly] 这里有杀棋。你看到了吗？
+
+[irina-kcdb43236]
+irina: [coolly] 你看到对方现在的杀棋威胁了吗？
+
+[irina-k1d1af772]
+irina: [coolly] 你看到自己的兵会被白吃吗？
+
+[irina-kf58b8f95]
+irina: [coolly] 你看到自己的马会被白吃吗？
+
+[irina-kcc423075]
+irina: [coolly] 你看到自己的象会被白吃吗？
+
+[irina-kbb5fcf8c]
+irina: [coolly] 你看到自己的车会被白吃吗？
+
+[irina-kf0d020b6]
+irina: [coolly] 你看到自己的后会被白吃吗？
+
+[irina-kab4c1d1f]
+irina: [coolly] 你看到对方接下来的捉双了吗？
+
+[irina-k1e4afc72]
+irina: [coolly] 你看到对方接下来的串击了吗？
+
+[irina-k7c1af53b]
+irina: [coolly] 你看到对方接下来的牵制了吗？
+
+[irina-kc229f846]
+irina: [coolly] 这次交换你算到底了吗？
+
+[irina-k75dcf0b9]
+irina: [coolly] 这里你算了多远？
+
+[irina-k63d24b5d]
+irina: [coolly] 漏看了。现在看清楚。
+
+[irina-ka0e48ec5]
+irina: [coolly] 太快了。先检查，再走。
+
+[irina-kab8e4ac2]
+irina: [coolly] 算了，但不够深。再多一步。
+
+[irina-kff999479]
+irina: [coolly] 看到了，但判断错了。比较最后的局面。
+
+[irina-keaf976eb]
+irina: [coolly] 没有计划。那就找一个。
 
 [irina-k7d03effc]
 zeigt: König

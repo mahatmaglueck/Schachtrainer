@@ -3277,6 +3277,57 @@ gustav: [warmly] Il libro d’aperture qui dà un’altra mossa.
 [gustav-k977270bb]
 gustav: [warmly] Così punisci l’errore del tuo avversario.
 
+[gustav-k0e931549]
+gustav: [warmly] Qui c’era un matto. L’hai visto?
+
+[gustav-k1ae8c900]
+gustav: [warmly] Hai visto il matto che ora minaccia?
+
+[gustav-k657dfa12]
+gustav: [warmly] Hai visto che il tuo pedone è in presa?
+
+[gustav-k955457f3]
+gustav: [warmly] Hai visto che il tuo cavallo è in presa?
+
+[gustav-k64e135d7]
+gustav: [warmly] Hai visto che il tuo alfiere è in presa?
+
+[gustav-k94e18db5]
+gustav: [warmly] Hai visto che la tua torre è in presa?
+
+[gustav-k4a845179]
+gustav: [warmly] Hai visto che la tua donna è in presa?
+
+[gustav-kc72e4483]
+gustav: [warmly] Hai visto la forchetta che arriva ora?
+
+[gustav-kb37d0809]
+gustav: [warmly] Hai visto l’infilata che arriva ora?
+
+[gustav-kb171586a]
+gustav: [warmly] Hai visto l’inchiodatura che arriva ora?
+
+[gustav-kf448ecce]
+gustav: [warmly] Hai calcolato lo scambio fino in fondo?
+
+[gustav-k52e641c4]
+gustav: [warmly] Fin dove hai calcolato qui?
+
+[gustav-kaefe3eeb]
+gustav: [warmly] Certe cose passano in silenzio. Ora ascoltiamo bene.
+
+[gustav-k01ee7be1]
+gustav: [warmly] Prima ascoltare, poi muovere. Così mi hanno insegnato.
+
+[gustav-k5be9f729]
+gustav: [warmly] Eri sulla strada giusta. Mancava solo l’ultima nota.
+
+[gustav-k30fb4205]
+gustav: [warmly] L’avevi sentito. Solo che suonava meglio di quanto fosse.
+
+[gustav-k50aaa0f5]
+gustav: [warmly] Senza una meta si va a tentoni. Lo conosco bene.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Re,
@@ -3805,6 +3856,57 @@ erna: [warmly] Il libro d’aperture qui dà un’altra mossa.
 
 [erna-k4bddf189]
 erna: [warmly] Così punisci l’errore del tuo avversario.
+
+[erna-k424b0c0b]
+erna: [warmly] Qui c’era un matto. L’hai visto?
+
+[erna-k639ed3ea]
+erna: [warmly] Hai visto il matto che ora minaccia?
+
+[erna-k64fdb560]
+erna: [warmly] Hai visto che il tuo pedone è in presa?
+
+[erna-kca63c9b9]
+erna: [warmly] Hai visto che il tuo cavallo è in presa?
+
+[erna-ke919a6f9]
+erna: [warmly] Hai visto che il tuo alfiere è in presa?
+
+[erna-kf81ebeff]
+erna: [warmly] Hai visto che la tua torre è in presa?
+
+[erna-kc8444f23]
+erna: [warmly] Hai visto che la tua donna è in presa?
+
+[erna-k0d2c35d9]
+erna: [warmly] Hai visto la forchetta che arriva ora?
+
+[erna-k2feb3ffb]
+erna: [warmly] Hai visto l’infilata che arriva ora?
+
+[erna-kf757098c]
+erna: [warmly] Hai visto l’inchiodatura che arriva ora?
+
+[erna-kee1aa540]
+erna: [warmly] Hai calcolato lo scambio fino in fondo?
+
+[erna-k5446eba2]
+erna: [warmly] Fin dove hai calcolato qui?
+
+[erna-k54aa9c51]
+erna: [warmly] Non fa niente, tesoro. La prossima volta lo vedrai.
+
+[erna-kcaaa4f6f]
+erna: [warmly] Non così in fretta, tesoro. Un bel respiro aiuta.
+
+[erna-k64105b4c]
+erna: [warmly] Hai pensato bene, tesoro. Mancava solo un pezzettino.
+
+[erna-k06cf7fa4]
+erna: [warmly] L’avevi visto, tesoro. Solo che il prezzo era troppo alto.
+
+[erna-kf6660e7a]
+erna: [warmly] Lo conosco, tesoro. Allora aiuta un piccolo piano.
 
 [erna-k9e182447]
 zeigt: König
@@ -4335,6 +4437,57 @@ theo: [calmly] Il libro d’aperture qui dà un’altra mossa.
 [theo-k94811883]
 theo: [calmly] Così punisci l’errore del tuo avversario.
 
+[theo-k9100b9d1]
+theo: [calmly] Qui c’era un matto. L’hai visto?
+
+[theo-k044b0c08]
+theo: [calmly] Hai visto il matto che ora minaccia?
+
+[theo-k18a47aea]
+theo: [calmly] Hai visto che il tuo pedone è in presa?
+
+[theo-kcedfcf4b]
+theo: [calmly] Hai visto che il tuo cavallo è in presa?
+
+[theo-ked27fc1f]
+theo: [calmly] Hai visto che il tuo alfiere è in presa?
+
+[theo-k514c7b0d]
+theo: [calmly] Hai visto che la tua torre è in presa?
+
+[theo-k5a94f411]
+theo: [calmly] Hai visto che la tua donna è in presa?
+
+[theo-kb00b0bab]
+theo: [calmly] Hai visto la forchetta che arriva ora?
+
+[theo-k2450df61]
+theo: [calmly] Hai visto l’infilata che arriva ora?
+
+[theo-kb13057b2]
+theo: [calmly] Hai visto l’inchiodatura che arriva ora?
+
+[theo-k82278996]
+theo: [calmly] Hai calcolato lo scambio fino in fondo?
+
+[theo-ke20851dc]
+theo: [calmly] Fin dove hai calcolato qui?
+
+[theo-k012647e9]
+theo: [calmly] Buono a sapersi. Vediamo dove si nascondeva.
+
+[theo-kac411dd3]
+theo: [calmly] La mano è stata più veloce della testa. Si può allenare.
+
+[theo-k3ac79136]
+theo: [calmly] L’idea c’era. Mancava solo un altro passo.
+
+[theo-ke6dadcc6]
+theo: [calmly] Il calcolo l’hai fatto. Vediamo quanto vale la posizione alla fine.
+
+[theo-k28d48220]
+theo: [calmly] Allora forse mancava un obiettivo. Cerchiamone uno.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Re,
@@ -4864,6 +5017,57 @@ fridolin: [dryly] Il libro d’aperture qui dà un’altra mossa.
 [fridolin-k96ed7e5c]
 fridolin: [dryly] Così punisci l’errore del tuo avversario.
 
+[fridolin-kdb041e86]
+fridolin: [dryly] Qui c’era un matto. L’hai visto?
+
+[fridolin-k566969e7]
+fridolin: [dryly] Hai visto il matto che ora minaccia?
+
+[fridolin-kc0d2a211]
+fridolin: [dryly] Hai visto che il tuo pedone è in presa?
+
+[fridolin-kcd8ecdaa]
+fridolin: [dryly] Hai visto che il tuo cavallo è in presa?
+
+[fridolin-k26bace1e]
+fridolin: [dryly] Hai visto che il tuo alfiere è in presa?
+
+[fridolin-ke2f12b64]
+fridolin: [dryly] Hai visto che la tua torre è in presa?
+
+[fridolin-k4261f190]
+fridolin: [dryly] Hai visto che la tua donna è in presa?
+
+[fridolin-kb1102ab0]
+fridolin: [dryly] Hai visto la forchetta che arriva ora?
+
+[fridolin-k885000ca]
+fridolin: [dryly] Hai visto l’infilata che arriva ora?
+
+[fridolin-ka39f19b5]
+fridolin: [dryly] Hai visto l’inchiodatura che arriva ora?
+
+[fridolin-k2a837443]
+fridolin: [dryly] Hai calcolato lo scambio fino in fondo?
+
+[fridolin-kea151781]
+fridolin: [dryly] Fin dove hai calcolato qui?
+
+[fridolin-k0a16866d]
+fridolin: [dryly] Una risposta onesta. Allora adesso guardiamo bene, prego.
+
+[fridolin-k5d1b1043]
+fridolin: [dryly] Prima pensare, poi muovere. L’ordine conta.
+
+[fridolin-ke87a4976]
+fridolin: [dryly] Il calcolo c’è stato, e lo apprezzo. Mancava solo la fine.
+
+[fridolin-k1d3d016d]
+fridolin: [dryly] La vista era giusta. Solo il giudizio era troppo gentile.
+
+[fridolin-k56972813]
+fridolin: [dryly] Una mossa senza scopo. Ora rimediamo.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Re,
@@ -5392,6 +5596,57 @@ irina: [coolly] Il libro d’aperture qui dà un’altra mossa.
 
 [irina-k3a171704]
 irina: [coolly] Così punisci l’errore del tuo avversario.
+
+[irina-kb08d354e]
+irina: [coolly] Qui c’era un matto. L’hai visto?
+
+[irina-kac18090f]
+irina: [coolly] Hai visto il matto che ora minaccia?
+
+[irina-k9a71e3a9]
+irina: [coolly] Hai visto che il tuo pedone è in presa?
+
+[irina-kabc2d222]
+irina: [coolly] Hai visto che il tuo cavallo è in presa?
+
+[irina-k486fbde6]
+irina: [coolly] Hai visto che il tuo alfiere è in presa?
+
+[irina-ka4bea97c]
+irina: [coolly] Hai visto che la tua torre è in presa?
+
+[irina-k1f3a9a28]
+irina: [coolly] Hai visto che la tua donna è in presa?
+
+[irina-k33781c78]
+irina: [coolly] Hai visto la forchetta che arriva ora?
+
+[irina-k7fdc1922]
+irina: [coolly] Hai visto l’infilata che arriva ora?
+
+[irina-k4fdf18dd]
+irina: [coolly] Hai visto l’inchiodatura che arriva ora?
+
+[irina-k2a206aeb]
+irina: [coolly] Hai calcolato lo scambio fino in fondo?
+
+[irina-k11d4abf9]
+irina: [coolly] Fin dove hai calcolato qui?
+
+[irina-k9c5cf0e7]
+irina: [coolly] Sfuggito. Adesso guarda.
+
+[irina-kbc6a4c92]
+irina: [coolly] Troppo in fretta. Prima controlla, poi muovi.
+
+[irina-k1ec836b2]
+irina: [coolly] Calcolato, ma troppo poco. Una mossa in più.
+
+[irina-k0c3111e5]
+irina: [coolly] Visto, ma valutato male. Confronta la fine.
+
+[irina-kb5f911e2]
+irina: [coolly] Nessun piano. Allora ne cerchiamo uno.
 
 [irina-k7d03effc]
 zeigt: König

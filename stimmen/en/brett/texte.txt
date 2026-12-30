@@ -3277,6 +3277,57 @@ gustav: [warmly] The opening book has a different move here.
 [gustav-k0784d551]
 gustav: [warmly] That punishes your opponent’s mistake.
 
+[gustav-k86156531]
+gustav: [warmly] There was a mate here. Did you see it?
+
+[gustav-k90edd0d4]
+gustav: [warmly] Did you see the mate that is now threatened?
+
+[gustav-k34689ba3]
+gustav: [warmly] Did you see that your pawn is hanging?
+
+[gustav-k4a26d1a4]
+gustav: [warmly] Did you see that your knight is hanging?
+
+[gustav-kc28d0aa0]
+gustav: [warmly] Did you see that your bishop is hanging?
+
+[gustav-kd9835d4c]
+gustav: [warmly] Did you see that your rook is hanging?
+
+[gustav-k23a1fe6f]
+gustav: [warmly] Did you see that your queen is hanging?
+
+[gustav-k1a58ad96]
+gustav: [warmly] Did you see the fork that is coming?
+
+[gustav-k86e85f1f]
+gustav: [warmly] Did you see the skewer that is coming?
+
+[gustav-kc117d34f]
+gustav: [warmly] Did you see the pin that is coming?
+
+[gustav-k74d6c77d]
+gustav: [warmly] Did you calculate the exchange to the end?
+
+[gustav-k96f4d82f]
+gustav: [warmly] How far did you calculate here?
+
+[gustav-ke46766a9]
+gustav: [warmly] Such things slip by quietly. Now we listen closely.
+
+[gustav-k34605d60]
+gustav: [warmly] Listen first, then move. That is how I was taught.
+
+[gustav-k436fe914]
+gustav: [warmly] You were on the right path. Only the last note was missing.
+
+[gustav-k9582df68]
+gustav: [warmly] You did hear it. It just sounded better than it was.
+
+[gustav-k393c27c6]
+gustav: [warmly] Without a goal you grope in the dark. I know that well.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: King,
@@ -3805,6 +3856,57 @@ erna: [warmly] The opening book has a different move here.
 
 [erna-k1984d85f]
 erna: [warmly] That punishes your opponent’s mistake.
+
+[erna-k95adf6af]
+erna: [warmly] There was a mate here. Did you see it?
+
+[erna-k05f8271e]
+erna: [warmly] Did you see the mate that is now threatened?
+
+[erna-k52cab729]
+erna: [warmly] Did you see that your pawn is hanging?
+
+[erna-k3b5e15a6]
+erna: [warmly] Did you see that your knight is hanging?
+
+[erna-k334ddc42]
+erna: [warmly] Did you see that your bishop is hanging?
+
+[erna-k5600460a]
+erna: [warmly] Did you see that your rook is hanging?
+
+[erna-keb8c76e5]
+erna: [warmly] Did you see that your queen is hanging?
+
+[erna-k19bc6934]
+erna: [warmly] Did you see the fork that is coming?
+
+[erna-k1aa22335]
+erna: [warmly] Did you see the skewer that is coming?
+
+[erna-kb0f9bc7d]
+erna: [warmly] Did you see the pin that is coming?
+
+[erna-kd314aeff]
+erna: [warmly] Did you calculate the exchange to the end?
+
+[erna-kc82428c5]
+erna: [warmly] How far did you calculate here?
+
+[erna-keaf220ec]
+erna: [warmly] Never mind, dear. You will see it next time.
+
+[erna-kfb2233b7]
+erna: [warmly] Not so hasty, dear. One deep breath helps.
+
+[erna-kcf7dacc7]
+erna: [warmly] You thought it over well, dear. Just a little bit was missing.
+
+[erna-k18ee14c8]
+erna: [warmly] You did see it, dear. Only the price was too high.
+
+[erna-k3d005f85]
+erna: [warmly] I know that feeling, dear. A little plan helps then.
 
 [erna-k9e182447]
 zeigt: König
@@ -4335,6 +4437,57 @@ theo: [calmly] The opening book has a different move here.
 [theo-kac6dd819]
 theo: [calmly] That punishes your opponent’s mistake.
 
+[theo-k62a3fe59]
+theo: [calmly] There was a mate here. Did you see it?
+
+[theo-k4ab2980c]
+theo: [calmly] Did you see the mate that is now threatened?
+
+[theo-k32ba12ab]
+theo: [calmly] Did you see that your pawn is hanging?
+
+[theo-kf925d7bc]
+theo: [calmly] Did you see that your knight is hanging?
+
+[theo-k573a7328]
+theo: [calmly] Did you see that your bishop is hanging?
+
+[theo-ke4beb094]
+theo: [calmly] Did you see that your rook is hanging?
+
+[theo-kf6e88ec7]
+theo: [calmly] Did you see that your queen is hanging?
+
+[theo-ke74c1bde]
+theo: [calmly] Did you see the fork that is coming?
+
+[theo-k6c6a96f7]
+theo: [calmly] Did you see the skewer that is coming?
+
+[theo-ka7929027]
+theo: [calmly] Did you see the pin that is coming?
+
+[theo-k66893fa5]
+theo: [calmly] Did you calculate the exchange to the end?
+
+[theo-kb674aca7]
+theo: [calmly] How far did you calculate here?
+
+[theo-k20551cae]
+theo: [calmly] Good to know. Let’s see where it was hiding.
+
+[theo-k003dd060]
+theo: [calmly] The hand was faster than the head. That can be trained.
+
+[theo-kfc248324]
+theo: [calmly] The idea was there. Just one more step was missing.
+
+[theo-k96c7e978]
+theo: [calmly] You did calculate. Let’s see what the position is worth in the end.
+
+[theo-kbbb32def]
+theo: [calmly] Then perhaps a goal was missing. Let’s look for one.
+
 [theo-ke229dd91]
 zeigt: König
 theo: King,
@@ -4864,6 +5017,57 @@ fridolin: [dryly] The opening book has a different move here.
 [fridolin-k88f89e8e]
 fridolin: [dryly] That punishes your opponent’s mistake.
 
+[fridolin-k57b9d772]
+fridolin: [dryly] There was a mate here. Did you see it?
+
+[fridolin-kd5b2db1b]
+fridolin: [dryly] Did you see the mate that is now threatened?
+
+[fridolin-ka412bab0]
+fridolin: [dryly] Did you see that your pawn is hanging?
+
+[fridolin-k11cd7cf3]
+fridolin: [dryly] Did you see that your knight is hanging?
+
+[fridolin-k86ad750f]
+fridolin: [dryly] Did you see that your bishop is hanging?
+
+[fridolin-k89f5e7e3]
+fridolin: [dryly] Did you see that your rook is hanging?
+
+[fridolin-kfa17f07e]
+fridolin: [dryly] Did you see that your queen is hanging?
+
+[fridolin-kada48b5d]
+fridolin: [dryly] Did you see the fork that is coming?
+
+[fridolin-kaa575c88]
+fridolin: [dryly] Did you see the skewer that is coming?
+
+[fridolin-ke57f905a]
+fridolin: [dryly] Did you see the pin that is coming?
+
+[fridolin-ke956a8ee]
+fridolin: [dryly] Did you calculate the exchange to the end?
+
+[fridolin-kd6b0d4ea]
+fridolin: [dryly] How far did you calculate here?
+
+[fridolin-k8b8170a1]
+fridolin: [dryly] An honest word. Then a close look now, please.
+
+[fridolin-kcb9f6551]
+fridolin: [dryly] Think first, then move. The order matters.
+
+[fridolin-k36179f54]
+fridolin: [dryly] You calculated, and I commend that. Only the end was missing.
+
+[fridolin-kdd62d587]
+fridolin: [dryly] You did see it. Only the verdict was too kind.
+
+[fridolin-k8c5b7fe3]
+fridolin: [dryly] A move without a goal. We shall remedy that now.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: King,
@@ -5392,6 +5596,57 @@ irina: [coolly] The opening book has a different move here.
 
 [irina-k52f94b96]
 irina: [coolly] That punishes your opponent’s mistake.
+
+[irina-k3cb58f3a]
+irina: [coolly] There was a mate here. Did you see it?
+
+[irina-k61e39d53]
+irina: [coolly] Did you see the mate that is now threatened?
+
+[irina-ka8460218]
+irina: [coolly] Did you see that your pawn is hanging?
+
+[irina-kef56abcb]
+irina: [coolly] Did you see that your knight is hanging?
+
+[irina-k8eb9e697]
+irina: [coolly] Did you see that your bishop is hanging?
+
+[irina-k5108124b]
+irina: [coolly] Did you see that your rook is hanging?
+
+[irina-k85e11196]
+irina: [coolly] Did you see that your queen is hanging?
+
+[irina-k4e96caa5]
+irina: [coolly] Did you see the fork that is coming?
+
+[irina-k1f6b37e0]
+irina: [coolly] Did you see the skewer that is coming?
+
+[irina-k86e1c012]
+irina: [coolly] Did you see the pin that is coming?
+
+[irina-ka7722076]
+irina: [coolly] Did you calculate the exchange to the end?
+
+[irina-kea626c62]
+irina: [coolly] How far did you calculate here?
+
+[irina-kbbbd7a4d]
+irina: [coolly] Overlooked. Now look.
+
+[irina-k8f875e26]
+irina: [coolly] Too fast. Check first, then move.
+
+[irina-k06823055]
+irina: [coolly] Calculated, but too short. One more move.
+
+[irina-kd79981fb]
+irina: [coolly] Seen, but misjudged. Compare the end.
+
+[irina-ka5e327e4]
+irina: [coolly] No plan. So we look for one.
 
 [irina-k7d03effc]
 zeigt: König

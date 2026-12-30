@@ -383,6 +383,11 @@ schaut dir ab jetzt|schaut Ihnen ab jetzt`
   ['probierst du es', 'probieren Sie es'],
   ['Nachweis versuche', 'Nachweis versuchen Sie'],
   ['dein Fortschritt', 'Ihr Fortschritt'],
+  ['Hast du', 'Haben Sie'],
+  ['hast du hier', 'haben Sie hier'],
+  ['dein Bauer hängt', 'Ihr Bauer hängt'],
+  ['dein Läufer hängt', 'Ihr Läufer hängt'],
+  ['dein Turm hängt', 'Ihr Turm hängt'],
 ];
 const lehrSie = (t, id = coach().id) =>
   HJ_DE() && id === 'fridolin' ? LEHR_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;

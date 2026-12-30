@@ -76,6 +76,9 @@ function sammeln(){
    // Hinter dem Doppelpunkt folgt der Zug aus einzelnen Aufnahmen (vlTeile), gesprochen wird davor ein ganzer Satz.
    for(const k of ['played','inexact','missed','stark','capture','check','mate','reply','lost','back','fork','center','loesung','theorie']){const x=['ana.'+k+'.'+w,'ana.'+k].find(x=>T(x)!==x);add(w,'analyse',t0(x),'@'+x+'='+T(x).split(':')[0]+'.')}
    an(T('vl.strafe'))
+   // Rückfrage nach einem groben Patzer (21c-rueckfrage.js) und der Satz auf die Antwort
+   for(const x of ['mattaus','matt','p','n','b','r','q','gabel','spiess','fessel','tausch','tiefe'])add(w,'analyse',lehrSie(T('rf.q.'+x)))
+   for(const x of ['miss','rush','calc','wert','plan'])add(w,'analyse',T('rf.a.'+x+'.'+w))
    for(const x of VL_TEILE)out.push([w,'teil',x,'~'+x,vlTeil(w,x)])
    for(const x of ['pp','p','o','m','mm'])an(T('vl.stand.'+x))
    an('Hier verlässt du die Hauptvariante #.','an.book');an(T('vl.lern'))

@@ -12,6 +12,7 @@ for(const z of ZIELE)MOMENTE['goal.'+z]=w=>'goal.'+z+(w==='theo'?'':'.'+w)
 for(const k of ['acht.mate','acht.frei','acht.win','acht.defend','acht.tempo','acht.trade','acht.improve','acht.promote','tipp.check','tipp.take','tipp.back','tipp.loes','tipp.no','tipp.game','tipp.att','rt.tausch','own.ok','own.alt','tn.square','tn.und','tn.mattweg','tn.oh','tn.allein.q','tn.allein.r','tn.allein.b','tn.allein.n'])MOMENTE[k]=w=>k+'.'+w
 for(const k of ['pa.krit','pa.nochmal','pa.nix','pa.start','pa.lern','pa.ende','pa.flug.begeistert','pa.flug.nachdenklich','pa.flug.besorgt'])MOMENTE[k]=w=>k+'.'+w
 for(const a of ['glatt','miss','tipp','zu'])MOMENTE['fin.'+a]=w=>'fin.'+w+'.'+a
+for(const c of ['miss','rush','calc','wert','plan'])MOMENTE['rf.a.'+c]=w=>'rf.a.'+c+'.'+w
 const alle=k=>['','.2','.3'].map(x=>k+x).filter(x=>T[x]),ENDE=/[.!?…。！？]["“”»」]?$/
 test('Zu jedem Moment hat jeder Trainer einen eigenen Satz, in allen Sprachen',()=>{
  for(const [m,k] of Object.entries(MOMENTE))for(const l of SPR){

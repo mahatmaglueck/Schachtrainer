@@ -356,6 +356,7 @@ function pNext() {
 }
 function renderPuzzle() {
   if (!Z.open || Z.mode != 'puzzle') return;
+  rfReihe('');
   if (Z.weg) return zWegZeig();
   setTimeout(zVoice, 0);
   if (!$('zsheet').classList.contains('hide')) renderChat();

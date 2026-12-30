@@ -382,7 +382,7 @@ function goMove(k) {
   Z.hinted = false;
   Z.why = true;
   Z.hint = null;
-  Z.erklaert = null;
+  Z.erklaert = Z.rf = null;
   Z.st = 'view';
   Z.k = k;
   Z.i = k + 1;
@@ -415,7 +415,8 @@ function zNavLbl() {
     t = i ? `${Math.floor((i - 1) / 2) + 1}${(i - 1) % 2 ? '…' : '.'} ${de(GV.san[i - 1] || '')}` : 'Start';
     if (i && GV.cls.length) {
       q = zgArt(i - 1);
-      u = uwHtml(uwZug(i - 1));
+      // Solange der Trainer fragt, steht seine Vermutung nirgends.
+      u = rfDran(Z.k) ? '' : uwHtml(uwZug(i - 1));
     }
   }
   $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}${u}</span>`;
@@ -428,6 +429,7 @@ function goPos(i, summary = false) {
   Z.why = true;
   Z.hinted = false;
   Z.hint = null;
+  Z.rf = null;
   i = Math.max(0, Math.min(GV.san.length, i));
   Z.st = 'view';
   Z.i = i;
@@ -476,6 +478,7 @@ function zSync() {
   renderZen();
 }
 function renderPlain() {
+  rfReihe('');
   if (!Z.open) return;
   const has = GV.loaded,
     n = has ? GV.san.length : 0,
@@ -630,6 +633,7 @@ function zReviewCard() {
   $('zgo').textContent = list.length ? T('review.explain') : trRaw('Weiter');
 }
 function zAdvance() {
+  if (rfUeberspringen()) return;
   if (Z.weg && zWegGeh(1)) return;
   if (['ende', 'schon'].includes(Z.summary)) return zZiel().go();
   if (zOverview()) {
@@ -644,10 +648,14 @@ function zAdvance() {
   else goMove(next);
 }
 function renderZen() {
+  const fragt = rfDran(Z.k);
+  rfReihe(fragt ? rfArt(Z.k) : '');
   // Was der Dozent zu dieser Stelle geschrieben hat (65f-partie-besprechen.js)
   $('zpb').replaceChildren();
   if (GV.talks?.length) pbZug();
-  uwKopf(Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() ? Z.k : null);
+  uwKopf(
+    Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() && !rfDran(Z.k) ? Z.k : null,
+  );
   if (ZV && Z.open && Z.mode != 'puzzle') {
     renderVar();
     return;
@@ -684,9 +692,9 @@ function renderZen() {
   if (badgeSq && bk && BADGE[bk] && bk != 'good')
     bdg[badgeSq] =
       `<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>` +
-      (bk === 'mist' ? '' : uwBrett(uwZug(Z.k), fen, badgeSq, Z.flip));
+      (bk === 'mist' || fragt ? '' : uwBrett(uwZug(Z.k), fen, badgeSq, Z.flip));
   const lesson = !zOverview() && isErr(Z.k) && !isBook(Z.k) ? reviewLesson(Z.k) : null;
-  const mk = lesson?.marks || {};
+  const mk = (!fragt && lesson?.marks) || {};
   renderAnalysisBoard({ fen, flip: Z.flip, last, sel: Z.sel, marks: mk, badges: bdg, onTap: zTap });
   const zb = $('zboard');
   zAnimate();
@@ -739,8 +747,11 @@ function renderZen() {
   $('zen').classList.toggle('reviewSummary', zOverview());
   if (!zOverview()) {
     if (lesson) Z.ast = Z.k;
-    zCard(lesson);
-    zZugliste();
+    if (fragt) rfZeig(Z.k);
+    else {
+      zCard(lesson);
+      zZugliste();
+    }
   }
   // Zeitleiste
   const n = GV.san.length,
@@ -805,15 +816,12 @@ function zTools(first, last, done = false) {
     toolCaption(id, symbol, label, detail);
   }
 }
-function zCard(lesson) {
-  const k = Z.k,
-    ic = $('zicon'),
+// Zugnummer, Einstufung und Bewertung über dem Text
+function zKopf(k) {
+  const ic = $('zicon'),
     lb = $('zlabel'),
-    tx = $('ztext'),
-    src = $('zsrc'),
     num = $('znum'),
     ev = $('zev');
-  if (k === null || Z.summary) return;
   const kd = kind(k) || 'good',
     fen = GV.fens[k],
     mine = myMove(k);
@@ -828,8 +836,16 @@ function zCard(lesson) {
           mate: GV.an[k + 1].mate === null ? null : GV.my == 'w' ? GV.an[k + 1].mate : -GV.an[k + 1].mate,
         })
       : '';
+}
+function zCard(lesson) {
+  const k = Z.k,
+    tx = $('ztext'),
+    src = $('zsrc');
+  if (k === null || Z.summary) return;
+  zKopf(k);
+  const fen = GV.fens[k];
   tx.className = 'ztext';
-  if (!mine) {
+  if (!myMove(k)) {
     tx.textContent = `${sanNum(fen, [GV.san[k]])}${GV.op && GV.op.dev === k ? ' – dein Gegner verlässt hier die Hauptvariante ' + GV.op.line.name + '.' : ''}${GV.cls[k] && ['blun', 'mist', 'mmate'].includes(GV.cls[k].k) ? ' – ein Fehler deines Gegners. Achte darauf, ihn zu bestrafen.' : ''}`;
     src.textContent = '';
     return;
@@ -837,6 +853,7 @@ function zCard(lesson) {
   const c = lesson ? null : GV.cm[k],
     cc = lesson || (c && c.src == 'claude' ? { ...c, label: isBook(k) ? 'Theorie' : '' } : autoComment(k));
   if (cc.besser && isErr(k) && Z.open) pRemember(k, 'help');
+  if (lesson && rfSatz(k)) cc.kurz = rfSatz(k);
   // Bei einem Fehler führt „Warum?“ Zug für Zug durch die bessere Folge.
   renderComment(tx, lesson && cc.besser ? { ...cc, liste: true, warum: '', weg: () => zWegAuf(k) } : cc);
   lpReport(tx, fen, GV.uci[k], k);

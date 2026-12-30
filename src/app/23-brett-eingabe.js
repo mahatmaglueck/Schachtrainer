@@ -337,6 +337,7 @@ function gInit() {
       if (P.n < P.list.length - 1 && !P.busy) startP(P.n + 1);
       return;
     }
+    if (rfUeberspringen()) return;
     goPos(Z.i + 1);
   };
   $('zshow').onclick = () => {
@@ -459,7 +460,7 @@ function gInit() {
       else closeZen();
     }
     if (Z.mode == 'puzzle') return;
-    if (Z.st == 'view' && e.key == 'ArrowRight') goPos(Z.i + 1);
+    if (Z.st == 'view' && e.key == 'ArrowRight' && !rfUeberspringen()) goPos(Z.i + 1);
     if (Z.st == 'view' && e.key == 'ArrowLeft') goPos(Z.i - 1);
   });
   // Die zuletzt geöffnete Partie wartet auf den zweiten Teil des Programms (00-nachladen.js): Er liest ihre Notizen und Uhren.
