@@ -16,6 +16,8 @@ use OCP\IUserManager;
  * Nur wie viel Hilfe jemand möchte (help), sehen beide.
  * secret ist der Geheimauftrag: Eine der beiden soll einmal vom gelernten Weg abweichen. Wer, das lost der Server aus. Die Losnummer steht in
  * der Notiz dieser Person und geht nur an sie. Welcher Zug es ist, wählt damit ihr Gerät, hier steht davon nichts.
+ * wish sind Losnummern, deren Antwort jemand gerade üben sollte, je nach Farbe der Person, die abweicht. Meist zieht der Server daraus, sonst frei:
+ * So sagt ein Auftrag nie, was die andere Person üben muss. Er steht in der Notiz (w), geht an niemanden zurück und nennt keinen Grund.
  * table: Beide sitzen am selben elektronischen Brett (1 = dabei, 2 = mein Gerät ist mit dem Brett verbunden). Erst wenn beide das gesagt haben,
  * darf das verbundene Gerät auch die Züge der anderen Person melden. Deren Notizen bekommt es trotzdem nie zu sehen.
  * told gehört zur Stufe tell („Erklär es mir“): bis zu welchem Halbzug jemand mit Erklären oder Fragen fertig ist (n), und was die Person
@@ -38,6 +40,8 @@ class Pairs {
 	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
 	public const OPEN = 20;
 	private const PLIES = 400;
+	/** So viele Losnummern je Farbe darf sich ein Gerät wünschen */
+	private const WISHES = 6;
 	/** So viele Schlüsselstellen darf eine Partie haben */
 	private const KEYS = 40;
 	/** So lang darf eine geschriebene Erklärung sein */
@@ -50,7 +54,7 @@ class Pairs {
 	}
 
 	/** Einladen. Eine eigene Einladung, auf die dieselbe Person noch nicht geantwortet hat, ist damit ersetzt. */
-	public function create(string $uid, string $to, string $line, int $half, string $stage, string $side, int $now, array $game = []): ?array {
+	public function create(string $uid, string $to, string $line, int $half, string $stage, string $side, int $now, array $game = [], array $wish = []): ?array {
 		if ($stage === 'master') {
 			$game = $this->replay($game);
 			$half = count($game['moves'] ?? []);
@@ -72,7 +76,7 @@ class Pairs {
 			return null;
 		}
 		$q = $this->db->getQueryBuilder();
-		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), $this->notes($stage, ['h' => ''], ['h' => '']) + ($game ? ['game' => json_encode($game)] : []) + ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
+		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), $this->notes($stage, ['h' => ''] + $this->wish($wish), ['h' => ''], $side) + ($game ? ['game' => json_encode($game)] : []) + ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
 			'stage' => $stage, 'status' => 'ask', 'moves' => '', 'run' => 1, 'rev' => 1, 'since' => $now, 'updated' => $now]));
 		$q->executeStatement();
 		return $this->look($uid, (int)$q->getLastInsertId());
@@ -96,13 +100,15 @@ class Pairs {
 	}
 
 	/** Zusagen oder ablehnen */
-	public function answer(string $uid, int $id, bool $join, int $now): ?array {
+	public function answer(string $uid, int $id, bool $join, int $now, array $wish = []): ?array {
 		$r = $this->row($uid, $id);
 		if (!$r || $r['other_uid'] !== $uid || !in_array($r['status'], ['ask', 'on'], true)) {
 			return null;
 		}
 		if ($r['status'] === 'ask') {
-			$this->change($r, ['status' => $join ? 'on' : 'no', 'updated' => $now]);
+			// Beginnt es gleich mit dem Geheimauftrag, wird jetzt gelost, wo beide dabei sind.
+			$this->change($r, ['status' => $join ? 'on' : 'no', 'updated' => $now]
+				+ ($join && $r['stage'] === 'secret' ? $this->notes('secret', $this->lasting($r, 'owner_note'), $this->wish($wish) + $this->lasting($r, 'other_note'), (string)$r['side']) : []));
 		}
 		return $this->look($uid, $id);
 	}
@@ -182,8 +188,9 @@ class Pairs {
 			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < (in_array($r['stage'], ['secret', 'trap'], true) ? 2 : (int)$r['half'])))) {
 			throw new \DomainException('Die Übung ist schon weiter');
 		}
-		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($line !== '' ? ['line' => $line, 'half' => $half] : []) + ($free ? [] : $this->notes($stage, $this->lasting($r, 'owner_note'), $this->lasting($r, 'other_note')) + ['moves' => '', 'run' => (int)$r['run'] + 1,
-			'side' => $swap ? ($r['side'] === 'w' ? 'b' : 'w') : $r['side']]));
+		$side = $swap ? ($r['side'] === 'w' ? 'b' : 'w') : (string)$r['side'];
+		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($line !== '' ? ['line' => $line, 'half' => $half] : [])
+			+ ($free ? [] : $this->notes($stage, $this->lasting($r, 'owner_note'), $this->lasting($r, 'other_note'), $side) + ['moves' => '', 'run' => (int)$r['run'] + 1, 'side' => $side]));
 		return $this->look($uid, $id);
 	}
 
@@ -278,7 +285,7 @@ class Pairs {
 		$with = (string)($own ? $r['other_uid'] : $r['owner_uid']);
 		$moves = $this->moves($r);
 		$note = json_decode((string)$r[$this->own($r, $uid)]) ?: new \stdClass();
-		unset($note->h, $note->b, $note->e, $note->c, $note->g);
+		unset($note->h, $note->b, $note->e, $note->c, $note->g, $note->w);
 		$game = $this->game($r);
 		$guess = $game ? [$this->guesses($r, $own ? 'owner_note' : 'other_note'), array_filter($this->guesses($r, $own ? 'other_note' : 'owner_note'), fn (int $i) => $i < count($moves), ARRAY_FILTER_USE_KEY)] : [];
 		return ['id' => (int)$r['id'], 'status' => $r['status'], 'own' => $own, 'with' => ['uid' => $with, 'name' => $this->users->get($with)?->getDisplayName() ?? $with],
@@ -350,7 +357,8 @@ class Pairs {
 		$c = $note['c'] ?? null;
 		$c = $c === '' || in_array($c, JourneyPlan::MENTORS, true) ? $c : $this->coach($r, $this->own($r, $uid));
 		$g = $this->guess($r, $uid, $note['g'] ?? null);
-		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($g ? ['g' => (object)$g] : []) + ($c !== '' ? ['c' => $c] : []) + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []) + ($e['n'] ? ['e' => $e] : []));
+		$w = is_array($note['w'] ?? null) ? $this->wish($note['w']) : $this->wished($r, $this->own($r, $uid));
+		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($g ? ['g' => (object)$g] : []) + ($c !== '' ? ['c' => $c] : []) + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []) + ($e['n'] ? ['e' => $e] : []) + $w);
 	}
 
 	/** Geratene Züge je Schlüsselstelle: nur an den eigenen, nicht im Voraus, und es zählt der erste. Ein Strich heißt: nachgesehen statt geraten. */
@@ -410,19 +418,35 @@ class Pairs {
 		return in_array($c, JourneyPlan::MENTORS, true) ? $c : '';
 	}
 
-	/** Was über den Durchgang hinaus gilt: die gewählte Hilfe, der Trainer und das gemeinsame Brett */
+	/** Was über den Durchgang hinaus gilt: die gewählte Hilfe, der Trainer, das gemeinsame Brett und die Wünsche fürs Los */
 	private function lasting(array $r, string $column): array {
 		$c = $this->coach($r, $column);
-		return ['h' => $this->help($r, $column)] + ($c !== '' ? ['c' => $c] : []) + ($this->at($r, $column) ? ['b' => $this->at($r, $column)] : []);
+		return ['h' => $this->help($r, $column)] + ($c !== '' ? ['c' => $c] : []) + ($this->at($r, $column) ? ['b' => $this->at($r, $column)] : []) + $this->wished($r, $column);
 	}
 
-	/** Die Notizen für einen neuen Durchgang. Beim Geheimauftrag bekommt eine der beiden eine Losnummer. */
-	private function notes(string $stage, array $owner, array $other): array {
+	/** Die Notizen für einen neuen Durchgang. Beim Geheimauftrag bekommt eine der beiden eine Losnummer, meist eine, die der anderen nützt.
+	 *  side ist die Farbe der Person, die eingeladen hat. */
+	private function notes(string $stage, array $owner, array $other, string $side = 'w'): array {
 		$n = ['owner_note' => $owner, 'other_note' => $other];
 		if ($stage === 'secret') {
-			$n[random_int(0, 1) ? 'owner_note' : 'other_note']['s'] = random_int(1, 9999);
+			$mine = random_int(0, 1) === 1;
+			$wish = ($mine ? $other : $owner)['w'][$mine === ($side === 'w') ? 'w' : 'b'] ?? [];
+			$n[$mine ? 'owner_note' : 'other_note']['s'] = $wish && random_int(1, 3) > 1 ? $wish[random_int(0, count($wish) - 1)] : random_int(1, 9999);
 		}
 		return array_map('json_encode', $n);
+	}
+
+	/** Nur Losnummern, je Farbe höchstens ein paar */
+	private function wish(array $new): array {
+		$w = [];
+		foreach (['w', 'b'] as $c) {
+			$w[$c] = array_slice(array_values(array_unique(array_filter(is_array($new[$c] ?? null) ? $new[$c] : [], fn ($n) => is_int($n) && $n >= 1 && $n <= 9999))), 0, self::WISHES);
+		}
+		return ($w = array_filter($w)) ? ['w' => $w] : [];
+	}
+
+	private function wished(array $r, string $column): array {
+		return $this->wish(json_decode((string)$r[$column], true)['w'] ?? []);
 	}
 
 	private function secret(array $r, string $column): int {

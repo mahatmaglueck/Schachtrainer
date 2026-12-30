@@ -99,6 +99,23 @@ namespace {
 	}
 	check(min($los) > 5, 'mal die eine, mal die andere: ' . json_encode($los)); $x = $als('ada')->next($id, 'see', false, $als('ada')->look($id)->data['rev'])->data; check($note($x) === [] && $note($als('ben')->look($id)->data) === [], 'danach ist das Los weg');
 
+	// Wünsche fürs Los: Meist kommt eine Nummer, die der antwortenden Person nützt. Wer abweicht, sieht nur die Zahl, und keine beweist etwas.
+	$voll = "UPDATE st_pairs SET moves = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5', stage = 'recall' WHERE id = $id"; $db->pdo->exec($voll); $lauf = $als('ada')->look($id)->data['run'];
+	$wunsch = ['ada' => ['w' => [11, 12], 'b' => [21, 22, 21, 0, 10000, '7', null, 23, 24, 25, 26, 27]], 'ben' => ['w' => [31], 'b' => [41]]];
+	foreach ($wunsch as $u => $w) { check($als($u)->remember($id, $lauf, ['w' => $w])->status === 200, 'Wünsche kommen an'); foreach (['ada', 'ben'] as $wem) { check(!isset($note($als($wem)->look($id)->data)['w']), 'Wünsche gehen an niemanden zurück'); } }
+	$notiz = fn (string $u) => json_decode((string)$db->pdo->query('SELECT ' . ($als($u)->look($id)->data['own'] ? 'owner_note' : 'other_note') . " FROM st_pairs WHERE id = $id")->fetchColumn(), true);
+	check($notiz('ada')['w']['b'] === [21, 22, 23, 24, 25, 26], 'nur gültige Nummern, höchstens sechs'); $treffer = ['passt' => 0, 'frei' => 0];
+	for ($i = 0; $i < 120; $i++) {
+		$x = $als('ada')->next($id, 'secret', $i % 3 === 0, $als('ada')->look($id)->data['rev']); check($x->status === 200, 'Wunschlos ' . $i);
+		$s = array_filter(array_map(fn (string $u) => $note($als($u)->look($id)->data)['s'] ?? 0, ['ada' => 'ada', 'ben' => 'ben'])); $wer = array_key_first($s); $andere = $wer === 'ada' ? 'ben' : 'ada';
+		check(count($s) === 1 && array_keys($note($als($wer)->look($id)->data)) === ['s'] && $note($als($andere)->look($id)->data) === [], 'niemand sieht mehr als die Zahl');
+		$treffer[in_array($s[$wer], $notiz($andere)['w'][$als($wer)->look($id)->data['my']], true) ? 'passt' : 'frei']++; $db->pdo->exec($voll);
+	}
+	check($treffer['passt'] > 50 && $treffer['frei'] > 15, 'meist passend, aber nie sicher: ' . json_encode($treffer));
+	$x = $als('ada')->next($id, 'see', false, $als('ada')->look($id)->data['rev'])->data; $w = $x['my'] === 'w' ? 'ada' : 'ben';
+	check($zug($w, 'e2e4', 0, ['f' => []], $x['run'])->status === 200 && $notiz($w)['w'] === ($w === 'ada' ? ['w' => [11, 12], 'b' => [21, 22, 23, 24, 25, 26]] : $wunsch['ben']), 'ein Zug ohne Wünsche lässt sie stehen');
+	check($als($w)->remember($id, $x['run'], ['w' => []])->status === 200 && !isset($notiz($w)['w']), 'fehlt nichts mehr, sind sie weg');
+
 	// Falle stellen: eine eigene Stufe mit eigener Zugfolge. Eine sichere Antwort beendet sie früher, danach folgt auf Wunsch eine andere Falle.
 	$alt = $id; $alt_zug = $zug; $falle = 'falle|schaefer';
 	foreach ([[$falle, 7, 'see'], [$falle, 7, 'secret'], ['e4|Italienisch', 6, 'trap'], [$falle, 0, 'trap'], [$falle, 41, 'trap'], ['falle|', 7, 'trap']] as [$l, $h, $st]) { check($als('ada')->create('ben', $l, $h, $st, 'w')->status === 400, 'ungültige Falle: ' . $l . ' ' . $h . ' ' . $st); }

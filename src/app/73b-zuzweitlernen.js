@@ -112,7 +112,10 @@ function zlStart(n, ich, w) {
   });
   if (mode !== 'duo') return;
   if (w.st === 'secret') {
-    ZZ.lern.ga = gaWahl(ZZ.lern, gaLos(2) ? 'w' : 'b', null, w.alt);
+    // Weicht der Gast ab, passt der Auftrag meist zu dem, was hier geübt werden sollte.
+    const c = gaLos(2) ? 'w' : 'b',
+      P = c === ZZ.ich || !gaLos(3) ? [] : gaPasst(ZZ.lern, c);
+    ZZ.lern.ga = gaWahl(ZZ.lern, c, P.length ? P[gaLos(P.length)] : null, P.length ? null : w.alt);
     gaSeite();
   }
   if (w.st === 'trap') faSeite();

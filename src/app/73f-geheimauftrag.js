@@ -5,15 +5,51 @@
    Die Abweichungen und Antworten sind vorher gerechnet (tools/auftraege.cjs).
    An einem Gerät wird es weitergereicht, und erst ein Tipp zeigt den Auftrag. An zwei Geräten lost der Server aus, wer ihn bekommt, und
    sagt es nur dieser Person (note.s). Das andere Gerät erkennt die Abweichung erst, wenn sie auf dem Brett steht.
+   Meist passt der Auftrag zu dem, was die antwortende Person üben sollte (#300). Ihr Gerät meldet dafür nur Losnummern (note.w), nie den
+   Grund, und ein Drittel der Lose bleibt frei. So verrät der Auftrag niemandem, woran die andere Person arbeitet. Es steht auch nirgends.
    L.ga: {i, u, art, ok, warum, wer}. i ist der Halbzug der Abweichung, ok sind die richtigen Antworten, die erste wird erklärt. */
 const gaListe = L => (AUFTRAEGE[zlSchluessel(L.l)] || []).filter(x => x[0] + 1 < L.halb);
 const gaAus = ([i, u, art, ok, warum]) => ({ i, u, art, ok: ok.split(' '), warum, wer: i % 2 ? 'b' : 'w' });
 function gaLos(n) {
   return Math.floor(Math.random() * n);
 }
+// Welche Antworten bei welcher Ursache helfen, nach dem Grund aus der Liste. Bei Zeitnot hilft hier nichts Bestimmtes.
+const GA_HILFT = {
+    rush: ['win', 'safe', 'weich', 'deckt'],
+    miss: ['win', 'x', 'mate', 'safe', 'weich'],
+    calc: ['win', 'mate', 'check'],
+    plan: ['entw', 'mitte', 'oo', 'att'],
+    wert: ['x'],
+    nach: ['safe', 'weich', 'deckt'],
+  },
+  GA_WUENSCHE = 6,
+  // Was hier schon beantwortet wurde, wünscht sich dieses Gerät nicht noch einmal.
+  GA_DA = new Set();
+const gaKenn = (L, x) => [zlSchluessel(L.l), x[0], x[1]].join('|');
+const gaFarbe = (L, c) => gaListe(L).filter(x => (x[0] % 2 ? 'b' : 'w') === c);
+// Die Aufträge der Farbe c, deren Antwort gerade fehlt, als Stellen in der Liste dieser Farbe
+function gaPasst(L, c) {
+  const m = ixBedarf(),
+    hilft = (m?.art === 'da' && GA_HILFT[m.c]) || [];
+  return gaFarbe(L, c)
+    .map((x, i) => (hilft.includes(x[4].split(' ')[0]) && !GA_DA.has(gaKenn(L, x)) ? i : -1))
+    .filter(i => i >= 0);
+}
+// Als Losnummern, die wie jede andere aussehen. Leer, wenn gerade nichts Bestimmtes fehlt.
+function gaWunsch(L) {
+  if (!L || L.l.falle || L.l.meister) return;
+  const w = {};
+  for (const c of ['w', 'b']) {
+    const n = gaFarbe(L, c).length,
+      P = gaPasst(L, c);
+    while (P.length > GA_WUENSCHE) P.splice(gaLos(P.length), 1);
+    w[c] = P.map(i => i + n * (1 + gaLos(Math.floor((9999 - i) / n))));
+  }
+  return w;
+}
 // Der Auftrag für eine Farbe. los wählt ihn aus, alt ist der von eben, damit nicht gleich derselbe kommt.
 function gaWahl(L, c, los, alt) {
-  const alle = gaListe(L).filter(x => (x[0] % 2 ? 'b' : 'w') === c),
+  const alle = gaFarbe(L, c),
     neu = alle.filter(x => x[1] !== alt?.u || x[0] !== alt?.i),
     W = neu.length ? neu : alle;
   return W.length ? gaAus(W[(los ?? gaLos(W.length)) % W.length]) : null;
@@ -31,6 +67,7 @@ function gaStand(L) {
     // Eine andere Fassung der App kennt vielleicht andere Aufträge. Dann gilt jede Antwort, nur ohne Erklärung.
     L.ga = x ? gaAus(x) : { i, u: U[i], ok: [], wer: i % 2 ? 'b' : 'w' };
   }
+  if (U.length > i + 1 && L.ga.wer !== ZZ.ich) GA_DA.add(gaKenn(L, [i, U[i]]));
   return U.length > i + 1;
 }
 // Diese Züge gelten gerade: der Auftrag, eine richtige Antwort darauf oder der gelernte Zug
