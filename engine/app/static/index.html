@@ -49512,12 +49512,8 @@ function utPartie() {
   utFertig('zeit');
   tdPlay();
 }
-// Die Stellung, vor der man sitzt: nach dem Zug des Gegners
-function utBild(x) {
-  const g = new Chess(x.fen);
-  mvUci(g, x.pre);
-  return { fen: g.fen(), flip: g.turn() === 'b' };
-}
+// Dasselbe Bild wie bei Lernkarten: der Ausschnitt nach dem Zug des Gegners
+const utBild = x => artRow([, x.fen, x.pre]);
 // Eine angefangene Runde behält ihre Aufgaben, bis sie fertig ist.
 let utStand = null;
 function utKarte() {
@@ -49783,7 +49779,8 @@ function ixKarte() {
     war = HJ.s.ix;
   if (!m || (war?.k === m.k && hjToday(IX_PAUSE - 1) <= war.d)) return null;
   const x = ixEigene(m.k)[0];
-  const brett = x ? utBild(x) : bsArt(m.k);
+  // Bei der Struktur zählt das ganze Brett.
+  const brett = x ? { ...utBild(x), zoom: 0 } : bsArt(m.k);
   return {
     id: 'struktur',
     line: T('bs.t'),
