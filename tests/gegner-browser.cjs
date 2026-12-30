@@ -3,9 +3,9 @@
    die ausgespielte Stellung am eigenen und an zwei Geräten und der Weg zurück zur Aufgabe. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs'),{ANSICHT,oeffne}=require('./menueband-browser.cjs')
-// Nirgends: wo schon ein Mensch gegenübersitzt, in Prüfungen, gegen die Uhr, bei Minispielen und ohne Aufgabe
+// Nirgends: wo schon ein Mensch gegenübersitzt, in Prüfungen, gegen die Uhr, bei Minispielen für eine Person und ohne Aufgabe
 const SOLL={lernen:['erklaert','selbst','frei','lektion','lektionFertig'],partie:['bot','botEnde','nachbesprechung','gegner','gegnerLernen','gegnerUeben','duellplan','partie'],meister:['nachspielen'],
- stellung:['gegnerZug','endspiel','taktik','geloest','karte','uebung','offen','nachspielenEnde','analyse','fehlerPuzzle'],'':['freund','zuzweit','zuzweitOhneBrett','zuzweitLernen','endspielUhr','pruefung','minispiel','wuerfel','naschen','eigeneFehler']}
+ stellung:['gegnerZug','endspiel','taktik','geloest','karte','uebung','offen','nachspielenEnde','analyse','fehlerPuzzle'],mini:['minispiel','wuerfel'],'':['freund','zuzweit','zuzweitOhneBrett','zuzweitLernen','endspielUhr','pruefung','miniZuzweit','naschen','eigeneFehler']}
 const KL='#krMenue ',LEUTE=[{id:'ben',name:'Ben <b>'},{id:'bea',name:'Bea'}]
 module.exports=async function gegner(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14}})
@@ -13,8 +13,9 @@ module.exports=async function gegner(browser,out){
  const art=n=>Object.keys(SOLL).find(k=>SOLL[k].includes(n)),N=Object.keys(ANSICHT)
  await Promise.all([0,1,2,3].map(async t=>{for(const n of N.filter((_,i)=>i%4===t))await seite(browser,{width:t%2?390:1280,height:800},'de',n,async p=>{
   await p.waitForFunction(x=>!!document.querySelector('[data-kr=gg]')===x&&(ggZiel()?.art||'')===(x?ggZiel().art:''),!!art(n)).catch(()=>{});assert.deepEqual(await p.evaluate(()=>[ggZiel()?.art||'',kmListe([...document.querySelectorAll('#spKreise,#zkreise')].find(e=>e.getClientRects().length)).filter(b=>b.dataset.kr==='gg').length]),[art(n),+!!art(n)])})}))
+ // Minispiele zu zweit und ihr Weg zurück: minizuzweit-browser.cjs
  // Zurück am Brett: von jeder Aufgabe wieder zu ihr. Eine gelöste Taktik macht der nächsten Platz, eine nachgespielte Partie beginnt von vorn, und wo die App selbst zieht, darf die Stellung weiter sein.
- const weg=N.filter(n=>art(n)&&n!=='botEnde'),frei=['geloest','nachspielenEnde','gegnerUeben','gegnerLernen']
+ const weg=N.filter(n=>art(n)&&art(n)!=='mini'&&n!=='botEnde'),frei=['geloest','nachspielenEnde','gegnerUeben','gegnerLernen']
  await Promise.all([0,1,2,3].map(async t=>{for(const n of weg.filter((_,i)=>i%4===t))await seite(browser,{width:390,height:844},'de',n,async p=>{
   if(n==='bot')await p.evaluate(()=>{game.move('e4');game.move('e5');draw()});const st=()=>p.evaluate(()=>JSON.stringify([view,mode,bzActive()?zVarStartFen():curFullFen()])),vor=await st(),gleich=s=>frei.includes(n)?JSON.stringify(JSON.parse(s).slice(0,2)):s
   await p.evaluate(()=>ggHier(ggZiel(),'Mila'));await p.waitForFunction(()=>mode==='duo');await p.locator('#spback').click();await p.waitForFunction(()=>mode!=='duo');for(let i=0;i<40&&gleich(await st())!==gleich(vor);i++)await p.waitForTimeout(50);await p.waitForTimeout(350);assert.equal(gleich(await st()),gleich(vor))})}))

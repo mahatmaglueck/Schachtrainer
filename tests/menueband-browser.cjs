@@ -15,7 +15,7 @@ const ANSICHT={
  endspiel:"tvGo('end')",endspielUhr:"goTab('train');await warte(100);$('trAll')?.click();await warte(100);document.querySelector('[data-td=clock]').click()",
  taktik:"tvGo('tac');for(let i=0;i<60&&TC.state!=='try';i++)await warte(50)",geloest:"tvGo('tac');for(let i=0;i<60&&TC.state!=='try';i++)await warte(50);for(let n=0;n<4&&TC.state==='try';n++){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4));await warte(800)}",
  eigeneFehler:"TC.own={t:'hang',list:null,i:0};tvGo('tac')",karte:"goTab('train');await warte(100);$('trAll')?.click();await warte(100);document.querySelector('[data-td=lpStart]').click();for(let i=0;i<60&&mode!=='tactic';i++)await warte(50)",
- uebung:"studyStart('intro')",pruefung:"studyStart('erna')",offen:"studyStart('open')",minispiel:"goTab('held');mgStart('bauern')",wuerfel:"goTab('held');mgStart('wuerfel')",naschen:"goTab('held');mgStart('kuchen')",
+ uebung:"studyStart('intro')",pruefung:"studyStart('erna')",offen:"studyStart('open')",minispiel:"goTab('held');mgStart('bauern')",wuerfel:"goTab('held');mgStart('wuerfel')",naschen:"goTab('held');mgStart('kuchen')",miniZuzweit:"goTab('held');mgStart('baeren');mzStart('Mila')",
  nachspielen:gm,nachspielenEnde:gm+"gmRun();for(let i=0;i<80&&GMR.state!=='end';i++)await warte(100)",
  partie:"setView('game');loadGame('[White \"Ada\"]\\n[Black \"Ben\"]\\n\\n1. e4 e5 2. Nf3 Nc6 *');GV.my='w';GV.myKnown=true;gRender()",
  zuzweitOhneBrett:"for(const k of ['hid','bluetooth','serial'])Object.defineProperty(navigator,k,{get:()=>undefined,configurable:true});goTab('spielen');zzStart('Mila','w','5+3');zzZug('e2e4')", // kein Anschluss für ein E-Brett, also kein „Mehr“

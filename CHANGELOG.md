@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.50 – 2026-12-31
+
+- **Minispiele zu zweit**: Alle 16 Minispiele gegen eine Figur gehen jetzt auch zu zweit, vom Bauernlauf bis zu Schaf und Wolf. An einem gemeinsamen Gerät oder zusammen am elektronischen Brett, unter „Mehr“ mit „Gegen einen Gegner spielen“.
+- Der Trainer erklärt am Anfang kurz die Regel und bleibt dann still. „Noch einmal“ tauscht die Seiten, Zurück führt in dein angefangenes Spiel gegen die Figur.
+
 ## 1.95.49 – 2026-12-30
 
 - **Minispiele mit Trainer**: Nach einem schwachen Zug sagt er kurz, was besser war. Droht dieselbe Art Fehler noch einmal, fragt er vorher. Höchstens zwei Fragen je Spiel, in allen 24 Spielen.
