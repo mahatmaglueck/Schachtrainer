@@ -266,7 +266,7 @@ class Sheets {
 		return is_array($a) ? $a : [];
 	}
 
-	private function value(IQueryBuilder $q, int|string $v): string {
+	private function value(IQueryBuilder $q, int|string $v) {
 		return $q->createNamedParameter($v, is_int($v) ? IQueryBuilder::PARAM_INT : IQueryBuilder::PARAM_STR);
 	}
 

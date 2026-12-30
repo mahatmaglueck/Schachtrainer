@@ -109,7 +109,7 @@ async function daRest() {
 /* ---------- Dozenten-Bereich: die Reihe ganz oben ---------- */
 async function daLaden() {
   await daRest();
-  DA.list = (await api('/api/groups/sheets')).sheets;
+  DA.list = (await api('/api/groups/sheets')).sheets || [];
 }
 const daGruppen = x =>
   DZ.groups

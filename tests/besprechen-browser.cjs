@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path')
 const {tippe,server,seed}=require('./browser-fixture.cjs')
 const PGN='[White "Ich"]\n[Black "Otto"]\n[Date "2026.12.28"]\n[Result "0-1"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1'
 // Ein Server für beide Seiten
-const neuerServer=()=>{const L=[],posts=[];let id=0,kaputt=false;return{L,posts,bruch:x=>(kaputt=x),async route(p,uid){await p.route(/\/api\/(groups|tasks|talks|games\/7)/,async r=>{const q=r.request(),u=new URL(q.url()).pathname,m=q.method(),b=q.postDataJSON()||{},ok=json=>r.fulfill({json}),nr=+u.split('/').find(s=>/^\d+$/.test(s)),t=L.find(t=>t.id===nr)
+const neuerServer=()=>{const L=[],posts=[];let id=0,kaputt=false;return{L,posts,bruch:x=>(kaputt=x),async route(p,uid){await p.route(/\/api\/(groups|tasks|talks|games\/7)/,async r=>{if(r.request().url().endsWith('/api/groups/sheets'))return r.fulfill({json:{sheets:[]}});const q=r.request(),u=new URL(q.url()).pathname,m=q.method(),b=q.postDataJSON()||{},ok=json=>r.fulfill({json}),nr=+u.split('/').find(s=>/^\d+$/.test(s)),t=L.find(t=>t.id===nr)
  if(m!=='GET')posts.push([uid,m,u,b]);if(kaputt&&m!=='GET')return r.fulfill({status:500,json:{detail:'x'}})
  const lies=t=>{const{by,...x}=t;return{...x,new:t.noted>t.seen}}
  if(u==='/api/games/7')return ok({id:7,pgn:PGN,my_color:'w',analysis:null});if(u==='/api/groups/weak')return ok({groups:[]})
