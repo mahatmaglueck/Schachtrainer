@@ -13,6 +13,7 @@ for(const k of ['acht.mate','acht.frei','acht.win','acht.defend','acht.tempo','a
 for(const k of ['pa.krit','pa.nochmal','pa.nix','pa.start','pa.lern','pa.ende','pa.flug.begeistert','pa.flug.nachdenklich','pa.flug.besorgt'])MOMENTE[k]=w=>k+'.'+w
 for(const a of ['glatt','miss','tipp','zu'])MOMENTE['fin.'+a]=w=>'fin.'+w+'.'+a
 for(const c of ['miss','rush','calc','wert','plan'])MOMENTE['rf.a.'+c]=w=>'rf.a.'+c+'.'+w
+for(const a of ['ja','anfang','bauch'])MOMENTE['rf.a.lob.'+a]=w=>'rf.a.lob.'+a+'.'+w
 const alle=k=>['','.2','.3'].map(x=>k+x).filter(x=>T[x]),ENDE=/[.!?…。！？]["“”»」]?$/
 test('Zu jedem Moment hat jeder Trainer einen eigenen Satz, in allen Sprachen',()=>{
  for(const [m,k] of Object.entries(MOMENTE))for(const l of SPR){

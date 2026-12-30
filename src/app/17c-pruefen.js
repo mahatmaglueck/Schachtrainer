@@ -43,7 +43,7 @@ async function prfEine(id, { warte, stop = () => false } = {}) {
     const g = await api('/api/games/' + id);
     let summary = g.summary?.err ? null : g.summary;
     const mitUrsache = (s, an) => {
-      const why = s && ixPartie(g.pgn, an, g.my_color, g.puzzles?.why);
+      const why = s && ixPartie(g.pgn, an, g.my_color, g.puzzles?.why, g.puzzles?.lob);
       return why ? { ...s, why } : s;
     };
     if (!g.analysis?.an) {
@@ -109,7 +109,7 @@ async function prfUrsache(id) {
   const g = await api('/api/games/' + id);
   if (!g.summary || g.summary.err || !g.analysis?.an) return false;
   if (g.summary.why?.ix === IX_V) return true;
-  const why = ixPartie(g.pgn, g.analysis.an, g.my_color, g.puzzles?.why);
+  const why = ixPartie(g.pgn, g.analysis.an, g.my_color, g.puzzles?.why, g.puzzles?.lob);
   if (!why) return false;
   const summary = { ...g.summary, why };
   await api('/api/games/' + id, { method: 'PUT', body: JSON.stringify({ summary }) });

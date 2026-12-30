@@ -67,7 +67,7 @@ module.exports=async function ursache(browser,out){
    await p.locator('#uwWahl [data-uw=calc]').click();assert.equal(await p.locator('#uwWahl').count(),0);assert.equal(await p.locator('#uwKopf').innerText(),await T('uw.calc'),'Bestätigt: ohne Fragezeichen')
    await sehen(14,await T('uw.miss')+'?')
    for(let i=0;i<60&&!s.g.puzzles?.why;i++)await p.waitForTimeout(100);assert.deepEqual([s.g.puzzles.why,s.g.summary.why.e.map(e=>e.s||e.c)],[{6:'calc'},['calc','miss']])
-   await p.evaluate(()=>zSchluss());assert.equal(await p.locator('#zsrc').innerText(),`1 × ${await T('uw.calc')}, 1 × ${await T('uw.miss')}`);assert.equal(await p.locator('#uwKopf').count(),0)
+   await p.evaluate(()=>zSchluss());assert.equal(await p.locator('#zsrc').innerText(),(await T('lb.arbeit')).replace('{l}',`1 × ${await T('uw.calc')}, 1 × ${await T('uw.miss')}`));assert.equal(await p.locator('#uwKopf').count(),0)
    if(out)await p.screenshot({path:path.join(out,`ursache-summe-${lang}-${w}-${farbe}.png`)})
    await p.evaluate(()=>localStorage.removeItem('ot-pz-'+GV.id));await s.start();await s.auf();await sehen(6,await T('uw.calc'))
    // Noch einmal getippt: die eigene Wahl ist wieder weg

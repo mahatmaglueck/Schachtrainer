@@ -92,7 +92,8 @@ class Analyser {
 			$o['mot2'] = ['v' => 1, 'moves' => $moves, 'events' => array_values($events)];
 		}
 		if (is_array($s['why']['e'] ?? null)) {
-			$o['why'] = ['v' => 1] + self::cleanIndex($s['why']) + ['e' => self::cleanWhy($s['why']['e'])];
+			$o['why'] = ['v' => 1] + self::cleanIndex($s['why']) + ['e' => self::cleanWhy($s['why']['e'])]
+				+ (is_array($s['why']['l'] ?? null) ? ['l' => self::cleanPraise($s['why']['l'])] : []);
 		}
 		if (isset($s['mot']) && is_array($s['mot'])) {
 			foreach (['hang', 'mate', 'mated', 'other'] as $k) {
@@ -216,6 +217,17 @@ class Analyser {
 			$o['bs'] = ['k' => $b['k'], 'o' => $b['o'], 'n' => max(0, min(999, $b['n']))];
 		}
 		return $o;
+	}
+
+	/** Schlagwörter starker Züge, wie 21e-lob.js sie speichert: Halbzug, Schlagwort, Antwort des Spielers. Höchstens drei je Partie. */
+	public static function cleanPraise(array $list): array {
+		$out = [];
+		foreach (array_slice($list, 0, 3) as $e) {
+			if (is_array($e) && is_int($e['p'] ?? null) && $e['p'] >= 0 && $e['p'] <= 999 && ($e['c'] ?? 'offen') !== 'offen' && in_array($e['c'], self::CAUSES, true)) {
+				$out[] = ['p' => $e['p'], 'c' => $e['c']] + (in_array($e['a'] ?? '', ['ja', 'anfang', 'bauch'], true) ? ['a' => $e['a']] : []);
+			}
+		}
+		return $out;
 	}
 
 	/** Ursachen je Fehler, wie 58b-ursache.js sie speichert. Unbekanntes fällt weg. */

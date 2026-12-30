@@ -79,6 +79,9 @@ function sammeln(){
    // Rückfrage nach einem groben Patzer (21c-rueckfrage.js) und der Satz auf die Antwort
    for(const x of ['mattaus','matt','p','n','b','r','q','gabel','spiess','fessel','tausch','tiefe'])add(w,'analyse',lehrSie(T('rf.q.'+x)))
    for(const x of ['miss','rush','calc','wert','plan'])add(w,'analyse',T('rf.a.'+x+'.'+w))
+   // Die Frage beim stärksten Zug und der Satz auf die Antwort (21e-lob.js)
+   for(const x of ['matt','opfer','gabel','spiess','fessel','droht','plan'])add(w,'analyse',lehrSie(T('rf.q.lob.'+x)))
+   for(const x of ['ja','anfang','bauch'])add(w,'analyse',T('rf.a.lob.'+x+'.'+w))
    for(const x of VL_TEILE)out.push([w,'teil',x,'~'+x,vlTeil(w,x)])
    for(const x of ['pp','p','o','m','mm'])an(T('vl.stand.'+x))
    an('Hier verlässt du die Hauptvariante #.','an.book');an(T('vl.lern'))

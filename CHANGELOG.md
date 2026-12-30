@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.44 – 2026-12-30
+
+- **Der Trainer sagt, was du gut kannst**: Starke Züge bekommen ein Schlagwort, das Gegenstück zu denen bei Fehlern: Aufgepasst, Scharfer Blick, Durchgerechnet, Guter Plan, Gut eingeschätzt, Cool geblieben und Nervenstark. Es steht am Brett, neben dem Zug und in der Zugliste. Passt keines sicher, bleibt es beim „!“.
+- Beim stärksten Zug einer frischen Partie fragt der Trainer kurz nach, zum Beispiel: „Hast du die Gabel geplant?“ Hast du nur den Anfang gesehen oder aus dem Bauch gezogen, zeigt er dir den Rest. Weiterklicken überspringt die Frage.
+- „Warum?“ führt jetzt auch bei starken Zügen Schritt für Schritt durch die Zugfolge.
+- Am Ende der Partie steht zuerst, was stark war, und darunter, woran ihr arbeitet.
+- Wird ein Fehler seltener und sein Gegenstück häufiger, steht das im Profil.
+
 ## 1.95.43 – 2026-12-30
 
 - **Lob nur noch für wirklich starke Züge**: Die Auswertung vergleicht deinen besten Zug jetzt mit dem zweitbesten. Ein „!“ bekommt er, wenn alles andere deutlich schlechter war. Neu ist „!!“: der einzige gute Zug, der erst falsch oder unscheinbar aussieht, etwa ein Opfer.

@@ -109,13 +109,22 @@ function ixTiefe(lauf) {
   return lauf.mate || lauf.net >= 2 ? Math.min(9, Math.ceil(lauf.n / 2)) : 0;
 }
 /* Was zu einer bewerteten Partie gespeichert wird: Ursachen und Merkmale je Fehler, dazu die Struktur der Partie. null: nicht lesbar */
-function ixPartie(pgn, an, my, wahl) {
+function ixPartie(pgn, an, my, wahl, lob) {
   const e = uwAus(pgn, an, my, wahl);
   if (!e) return null;
   // Eine Struktur mit Plan geht vor, auch wenn eine andere länger stand.
-  const { fens } = parseGamePgn(pgn),
+  const p = parseGamePgn(pgn),
+    { fens } = p,
+    stufe = uwStufe(an, my),
+    l = lbAus({ ...p, clocks: lpReadClocks(pgn) }, an, my, i => ['blun', 'mmate'].includes(stufe(i)), lob),
     s = bsLang(fens) || bsLang(fens, ixFind);
-  return { v: 1, ix: IX_V, ...(s ? { bs: { k: s.k, o: s.side === my ? 1 : 0, n: Math.min(999, s.n) } } : {}), e };
+  return {
+    v: 1,
+    ix: IX_V,
+    ...(s ? { bs: { k: s.k, o: s.side === my ? 1 : 0, n: Math.min(999, s.n) } } : {}),
+    e,
+    ...(l ? { l } : {}),
+  };
 }
 
 /* ---- Was der Index über deine Partien weiß ---- */

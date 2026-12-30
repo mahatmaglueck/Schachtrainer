@@ -3337,6 +3337,36 @@ gustav: [warmly] 你听到了。只是它听起来比实际好。
 [gustav-k2bc8303c]
 gustav: [warmly] 没有目标，就像在黑暗里摸索。这个我很懂。
 
+[gustav-k7be5190a]
+gustav: [warmly] 漂亮！你把杀棋一直看到底了吗？
+
+[gustav-kfd216e81]
+gustav: [warmly] 有胆量！你看到后面怎么走了吗？
+
+[gustav-k6e7f4551]
+gustav: [warmly] 漂亮！这个捉双是你计划好的吗？
+
+[gustav-kfadf0076]
+gustav: [warmly] 漂亮！这个串击是你计划好的吗？
+
+[gustav-kc40905cd]
+gustav: [warmly] 漂亮！这个牵制是你计划好的吗？
+
+[gustav-kd5243a30]
+gustav: [warmly] 防得好！你看到对方的威胁了吗？
+
+[gustav-k4b5fe0b8]
+gustav: [warmly] 漂亮！你在这里有计划吗？
+
+[gustav-k3f0db8c4]
+gustav: [warmly] 那你是提前听到了。美妙的对局就是这样诞生的。
+
+[gustav-kffb78b4b]
+gustav: [warmly] 你听到了最初的几个音。我们听听旋律如何继续。
+
+[gustav-k94e6db67]
+gustav: [warmly] 你的耳朵比头脑更快。我们听听为什么是对的。
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: 王、
@@ -3925,6 +3955,36 @@ erna: [warmly] 你看到了，孩子。只是代价太大。
 
 [erna-k386d9cbf]
 erna: [warmly] 这种感觉我懂，孩子。有个小计划就好了。
+
+[erna-k4e325514]
+erna: [warmly] 漂亮！你把杀棋一直看到底了吗？
+
+[erna-ka003f23f]
+erna: [warmly] 有胆量！你看到后面怎么走了吗？
+
+[erna-kb12fe0a3]
+erna: [warmly] 漂亮！这个捉双是你计划好的吗？
+
+[erna-k8fb034d4]
+erna: [warmly] 漂亮！这个串击是你计划好的吗？
+
+[erna-kc0693197]
+erna: [warmly] 漂亮！这个牵制是你计划好的吗？
+
+[erna-k73ba298e]
+erna: [warmly] 防得好！你看到对方的威胁了吗？
+
+[erna-k14ebf2ba]
+erna: [warmly] 漂亮！你在这里有计划吗？
+
+[erna-k2fb5151b]
+erna: [warmly] 你看得真好，孩子。我为你高兴。
+
+[erna-k956b8f2a]
+erna: [warmly] 开头已经对了，孩子。剩下的我们一起看。
+
+[erna-k53572ffc]
+erna: [warmly] 你的感觉很可靠，孩子。我告诉你为什么。
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] 你算过了。我们看看最后的局面到底值多少。
 [theo-kd8fc048c]
 theo: [calmly] 那可能是缺少目标。我们来找一个。
 
+[theo-kfdfef832]
+theo: [calmly] 漂亮！你把杀棋一直看到底了吗？
+
+[theo-k8f403729]
+theo: [calmly] 有胆量！你看到后面怎么走了吗？
+
+[theo-k133234e9]
+theo: [calmly] 漂亮！这个捉双是你计划好的吗？
+
+[theo-k99e5378e]
+theo: [calmly] 漂亮！这个串击是你计划好的吗？
+
+[theo-k1aa866e5]
+theo: [calmly] 漂亮！这个牵制是你计划好的吗？
+
+[theo-kf5b8b518]
+theo: [calmly] 防得好！你看到对方的威胁了吗？
+
+[theo-k142b2d60]
+theo: [calmly] 漂亮！你在这里有计划吗？
+
+[theo-k382c5101]
+theo: [calmly] 强手就是这样找到的。这不是巧合。
+
+[theo-k48c59262]
+theo: [calmly] 开头往往最难。我们看看接下来怎么走。
+
+[theo-k2b2d3ee5]
+theo: [calmly] 直觉真好！我们看看这步为什么这么强。
+
 [theo-ke229dd91]
 zeigt: König
 theo: 王、
@@ -5104,6 +5194,36 @@ fridolin: [dryly] 您看到了。只是判断太客气了。
 [fridolin-k9f2be8b8]
 fridolin: [dryly] 一步没有目标的棋。我们现在就来补救。
 
+[fridolin-k5dd2399f]
+fridolin: [dryly] 漂亮！你把杀棋一直看到底了吗？
+
+[fridolin-kca4e6fec]
+fridolin: [dryly] 有胆量！你看到后面怎么走了吗？
+
+[fridolin-k75a55908]
+fridolin: [dryly] 漂亮！这个捉双是你计划好的吗？
+
+[fridolin-k37eaf3ab]
+fridolin: [dryly] 漂亮！这个串击是你计划好的吗？
+
+[fridolin-kff3c4040]
+fridolin: [dryly] 漂亮！这个牵制是你计划好的吗？
+
+[fridolin-k9c106115]
+fridolin: [dryly] 防得好！你看到对方的威胁了吗？
+
+[fridolin-k56de30c3]
+fridolin: [dryly] 漂亮！你在这里有计划吗？
+
+[fridolin-kc40b4907]
+fridolin: [dryly] 预见到了，也决定对了。我认可。
+
+[fridolin-kb53bf3af]
+fridolin: [dryly] 开头正确。剩下的我很乐意展示。
+
+[fridolin-k1e092f6e]
+fridolin: [dryly] 感觉不错。不过，理由还是应该知道。
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: 王、
@@ -5692,6 +5812,36 @@ irina: [coolly] 看到了，但判断错了。比较最后的局面。
 
 [irina-keaf976eb]
 irina: [coolly] 没有计划。那就找一个。
+
+[irina-k28791c87]
+irina: [coolly] 漂亮！你把杀棋一直看到底了吗？
+
+[irina-k154511f4]
+irina: [coolly] 有胆量！你看到后面怎么走了吗？
+
+[irina-k89816a80]
+irina: [coolly] 漂亮！这个捉双是你计划好的吗？
+
+[irina-k7ae4d463]
+irina: [coolly] 漂亮！这个串击是你计划好的吗？
+
+[irina-k3137eaf8]
+irina: [coolly] 漂亮！这个牵制是你计划好的吗？
+
+[irina-k6a2cd07d]
+irina: [coolly] 防得好！你看到对方的威胁了吗？
+
+[irina-kbd45bbab]
+irina: [coolly] 漂亮！你在这里有计划吗？
+
+[irina-kc7f43362]
+irina: [coolly] 看到了，也走了。就该这样。
+
+[irina-kb8f012e8]
+irina: [coolly] 开头对了。现在看剩下的。
+
+[irina-k0e06babb]
+irina: [coolly] 感觉对。现在看理由。
 
 [irina-k7d03effc]
 zeigt: König

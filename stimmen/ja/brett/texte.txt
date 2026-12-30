@@ -3313,6 +3313,36 @@ gustav: [warmly] 聞こえてはいた。ただ、実際より良く響いたの
 [gustav-k75a8600b]
 gustav: [warmly] 目標がなければ、暗闇で手探りだ。それはよく知っている。
 
+[gustav-k19cc3bca]
+gustav: [warmly] 見事！詰みまで見えていましたか？
+
+[gustav-kf0ee4cb4]
+gustav: [warmly] 勇敢！その先の展開は見えていましたか？
+
+[gustav-kb431280a]
+gustav: [warmly] 見事！フォークは狙っていましたか？
+
+[gustav-k68ed000f]
+gustav: [warmly] 見事！スキュアは狙っていましたか？
+
+[gustav-k8592de6c]
+gustav: [warmly] 見事！ピンは狙っていましたか？
+
+[gustav-k7f4472fa]
+gustav: [warmly] うまく守りました！狙いは見えていましたか？
+
+[gustav-k216877bd]
+gustav: [warmly] 見事！ここで計画はありましたか？
+
+[gustav-k497bd84b]
+gustav: [warmly] 前もって聞こえていたのだな。美しい対局はそうして生まれる。
+
+[gustav-k00adb65f]
+gustav: [warmly] 最初の音は聞こえていた。旋律の続きを聴こう。
+
+[gustav-k91f4a0d4]
+gustav: [warmly] 頭より耳が早かった。なぜ正しいのか聴いてみよう。
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: キング、
@@ -3901,6 +3931,36 @@ erna: [warmly] ちゃんと見えていたのね。ただ、代償が大きす�
 
 [erna-kf2e27c1a]
 erna: [warmly] その気持ち、わかるわ。小さな計画があるといいのよ。
+
+[erna-k9f5fa96c]
+erna: [warmly] 見事！詰みまで見えていましたか？
+
+[erna-kfc7a1e6e]
+erna: [warmly] 勇敢！その先の展開は見えていましたか？
+
+[erna-kb9820220]
+erna: [warmly] 見事！フォークは狙っていましたか？
+
+[erna-k278dcfa5]
+erna: [warmly] 見事！スキュアは狙っていましたか？
+
+[erna-k7b127062]
+erna: [warmly] 見事！ピンは狙っていましたか？
+
+[erna-k53e13a8c]
+erna: [warmly] うまく守りました！狙いは見えていましたか？
+
+[erna-kaf279b83]
+erna: [warmly] 見事！ここで計画はありましたか？
+
+[erna-k5fd3de08]
+erna: [warmly] よく見えていたわね。私もうれしいわ。
+
+[erna-k30a59a13]
+erna: [warmly] はじめは合っていたわ。残りは一緒に見ましょうね。
+
+[erna-ke367dd5f]
+erna: [warmly] あなたの勘は頼りになるわ。理由を見せてあげるわね。
 
 [erna-k9e182447]
 zeigt: König
@@ -4491,6 +4551,36 @@ theo: [calmly] 読みは入れたね。最後の局面がどれくらい良い�
 [theo-kf84cd45b]
 theo: [calmly] じゃあ、目標がなかったのかも。一緒に探そう。
 
+[theo-k3cf5bcf2]
+theo: [calmly] 見事！詰みまで見えていましたか？
+
+[theo-k24034f6c]
+theo: [calmly] 勇敢！その先の展開は見えていましたか？
+
+[theo-k82ff1212]
+theo: [calmly] 見事！フォークは狙っていましたか？
+
+[theo-k438156e7]
+theo: [calmly] 見事！スキュアは狙っていましたか？
+
+[theo-kaa27e604]
+theo: [calmly] 見事！ピンは狙っていましたか？
+
+[theo-k029611f2]
+theo: [calmly] うまく守りました！狙いは見えていましたか？
+
+[theo-k0ff4ab35]
+theo: [calmly] 見事！ここで計画はありましたか？
+
+[theo-k1a862f6b]
+theo: [calmly] 強い手はそうやって見つかるんだ。偶然じゃないね。
+
+[theo-kc3323788]
+theo: [calmly] はじめが一番難しいんだ。続きを見てみよう。
+
+[theo-k91859a8a]
+theo: [calmly] いい勘だ！なぜ強い手だったのか見てみよう。
+
 [theo-ke229dd91]
 zeigt: König
 theo: キング、
@@ -5080,6 +5170,36 @@ fridolin: [dryly] 見えてはいました。ただ、判断が甘すぎまし�
 [fridolin-k94d236a3]
 fridolin: [dryly] 目的のない一手です。今から直しましょう。
 
+[fridolin-kc850a969]
+fridolin: [dryly] 見事！詰みまで見えていましたか？
+
+[fridolin-k0da691f1]
+fridolin: [dryly] 勇敢！その先の展開は見えていましたか？
+
+[fridolin-k01b115b3]
+fridolin: [dryly] 見事！フォークは狙っていましたか？
+
+[fridolin-k63f8382e]
+fridolin: [dryly] 見事！スキュアは狙っていましたか？
+
+[fridolin-keb877c21]
+fridolin: [dryly] 見事！ピンは狙っていましたか？
+
+[fridolin-k5b54d797]
+fridolin: [dryly] うまく守りました！狙いは見えていましたか？
+
+[fridolin-k7101b7be]
+fridolin: [dryly] 見事！ここで計画はありましたか？
+
+[fridolin-k2077a0fe]
+fridolin: [dryly] 先を見通し、正しく決断されました。認めましょう。
+
+[fridolin-kf69b65eb]
+fridolin: [dryly] 正しい出だしです。残りは喜んでお見せしましょう。
+
+[fridolin-k78df707b]
+fridolin: [dryly] 良い勘です。それでも、理由は知っておくべきでしょう。
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: キング、
@@ -5668,6 +5788,36 @@ irina: [coolly] 見えたが、評価が違う。最後を比べて。
 
 [irina-k3bb3aad8]
 irina: [coolly] 計画なし。では探す。
+
+[irina-k8d493c51]
+irina: [coolly] 見事！詰みまで見えていましたか？
+
+[irina-kb9317049]
+irina: [coolly] 勇敢！その先の展開は見えていましたか？
+
+[irina-k86742c7b]
+irina: [coolly] 見事！フォークは狙っていましたか？
+
+[irina-k27498106]
+irina: [coolly] 見事！スキュアは狙っていましたか？
+
+[irina-kd5b41f79]
+irina: [coolly] 見事！ピンは狙っていましたか？
+
+[irina-k273c4b8f]
+irina: [coolly] うまく守りました！狙いは見えていましたか？
+
+[irina-kfad9d956]
+irina: [coolly] 見事！ここで計画はありましたか？
+
+[irina-ka0967031]
+irina: [coolly] 見て、指した。それでいい。
+
+[irina-kf7e66a39]
+irina: [coolly] 出だしは正しい。次は続き。
+
+[irina-kee780e9d]
+irina: [coolly] いい勘。次は理由。
 
 [irina-k7d03effc]
 zeigt: König

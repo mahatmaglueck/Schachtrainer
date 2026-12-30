@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '51cd845c3a') return;
+if (bau === 'fba682ad01') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=b4c8d77473', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=b2b02bc472', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -10247,7 +10247,7 @@ const i = Z.i || 0;
 t = i ? `${Math.floor((i - 1) / 2) + 1}${(i - 1) % 2 ? '…' : '.'} ${de(GV.san[i - 1] || '')}` : 'Start';
 if (i && GV.cls.length) {
 q = zgArt(i - 1);
-u = rfDran(Z.k) ? '' : uwHtml(uwZug(i - 1));
+u = rfStumm(Z.k) ? '' : uwHtml(mkZug(i - 1));
 }
 }
 $('zvlbl').innerHTML = `<span${zgStil(q)}>${esc(t)}${zgHtml(q)}${u}</span>`;
@@ -10475,7 +10475,7 @@ rfReihe(fragt ? rfArt(Z.k) : '');
 $('zpb').replaceChildren();
 if (GV.talks?.length) pbZug();
 uwKopf(
-Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() && !rfDran(Z.k) ? Z.k : null,
+Z.open && !ZV && !Z.weg && Z.mode === 'analysis' && GV.cls.length && !zOverview() && !rfStumm(Z.k) ? Z.k : null,
 );
 if (ZV && Z.open && Z.mode != 'puzzle') {
 renderVar();
@@ -10512,7 +10512,7 @@ const bdg = {};
 if (badgeSq && bk && BADGE[bk] && bk != 'good')
 bdg[badgeSq] =
 `<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>` +
-(bk === 'mist' || fragt ? '' : uwBrett(uwZug(Z.k), fen, badgeSq, Z.flip));
+(bk === 'mist' || rfStumm(Z.k) ? '' : uwBrett(mkZug(Z.k), fen, badgeSq, Z.flip));
 const lesson = !zOverview() && isErr(Z.k) && !isBook(Z.k) ? reviewLesson(Z.k) : null;
 const mk = (!fragt && lesson?.marks) || {};
 renderAnalysisBoard({ fen, flip: Z.flip, last, sel: Z.sel, marks: mk, badges: bdg, onTap: zTap });
@@ -10563,7 +10563,7 @@ $('zevaltx').textContent = fmtEval(mine);
 }
 $('zen').classList.toggle('reviewSummary', zOverview());
 if (!zOverview()) {
-if (lesson) Z.ast = Z.k;
+if (lesson || szStark(Z.k)) Z.ast = Z.k;
 if (fragt) rfZeig(Z.k);
 else {
 zCard(lesson);
@@ -10667,8 +10667,9 @@ return;
 const c = lesson ? null : GV.cm[k],
 cc = lesson || (c && c.src == 'claude' ? { ...c, label: isBook(k) ? 'Theorie' : '' } : autoComment(k));
 if (cc.besser && isErr(k) && Z.open) pRemember(k, 'help');
-if (lesson && rfSatz(k)) cc.kurz = rfSatz(k);
-renderComment(tx, lesson && cc.besser ? { ...cc, liste: true, warum: '', weg: () => zWegAuf(k) } : cc);
+if (rfSatz(k)) cc.kurz = rfSatz(k);
+const weg = lesson ? cc.besser : szStark(k) && lbFolge(k).length > 0;
+renderComment(tx, weg ? { ...cc, liste: true, warum: '', weg: () => zWegAuf(k) } : cc);
 lpReport(tx, fen, GV.uci[k], k);
 lpShowNotes(tx, GV.trainerNotes?.[k]);
 if (c && c.src == 'claude') {
@@ -12301,7 +12302,7 @@ const phase=i=>{if(i<20)return'o';const b=GV.fens[i].split(' ')[0];return(b.matc
 for(let i=0;i<GV.san.length;i++){if(!myMove(i))continue;const p=ph[phase(i)],x=GV.cls[i];p[3]++;
 if(x&&(x.k=='blun'||x.k=='mmate'))p[0]++;else if(x&&x.k=='mist')p[1]++;else if(x&&x.k=='inacc')p[2]++;
 const a=GV.an[i],b=GV.an[i+1];if(a&&b){const d=Math.max(0,pov(a,GV.my)-pov(b,GV.my))*50;acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669)))}}
-s.ph=ph;srvMotifs(s);if(GV.myKnown)s.why={v:1,e:uwPartie()};if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
+s.ph=ph;srvMotifs(s);if(GV.myKnown)s.why={v:1,e:uwPartie(),...(GV.an[0]?.zw?{l:lbSpeichern(lbPartie())}:{})};if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
 return s}
 function srvAfterAnalysis(){
 const keys=keyMoves().filter(k=>isErr(k));const thumb=keys.length?GV.fens[keys[0]]:GV.fens[GV.fens.length-1];

@@ -3337,6 +3337,36 @@ gustav: [warmly] Oírlo, lo oíste. Solo que sonaba mejor de lo que era.
 [gustav-k2a29f839]
 gustav: [warmly] Sin un objetivo se anda a tientas. Lo conozco bien.
 
+[gustav-k9970c77d]
+gustav: [warmly] ¡Fuerte! ¿Viste el mate hasta el final?
+
+[gustav-k97a704b8]
+gustav: [warmly] ¡Valiente! ¿Viste cómo sigue?
+
+[gustav-kec341ca9]
+gustav: [warmly] ¡Fuerte! ¿Planeaste la horquilla?
+
+[gustav-kdde1edb2]
+gustav: [warmly] ¡Fuerte! ¿Planeaste la enfilada?
+
+[gustav-k9fdeb2c2]
+gustav: [warmly] ¡Fuerte! ¿Planeaste la clavada?
+
+[gustav-kfecfaa2a]
+gustav: [warmly] ¡Bien defendido! ¿Viste la amenaza?
+
+[gustav-k37e54e1c]
+gustav: [warmly] ¡Fuerte! ¿Tenías un plan aquí?
+
+[gustav-kb946aafc]
+gustav: [warmly] Entonces lo oíste de antemano. Así nacen las partidas bellas.
+
+[gustav-k158516d2]
+gustav: [warmly] Oíste las primeras notas. Escuchemos cómo sigue la melodía.
+
+[gustav-k6f2a6451]
+gustav: [warmly] Tu oído fue más rápido que tu cabeza. Escuchemos por qué es correcto.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Rey,
@@ -3925,6 +3955,36 @@ erna: [warmly] Verlo, lo viste, cariño. Solo que el precio era demasiado alto.
 
 [erna-k737a4e9e]
 erna: [warmly] Conozco esa sensación, cariño. Un pequeño plan ayuda.
+
+[erna-k9a5b023b]
+erna: [warmly] ¡Fuerte! ¿Viste el mate hasta el final?
+
+[erna-k63548ece]
+erna: [warmly] ¡Valiente! ¿Viste cómo sigue?
+
+[erna-k78548e53]
+erna: [warmly] ¡Fuerte! ¿Planeaste la horquilla?
+
+[erna-kbde09650]
+erna: [warmly] ¡Fuerte! ¿Planeaste la enfilada?
+
+[erna-ke97d05c4]
+erna: [warmly] ¡Fuerte! ¿Planeaste la clavada?
+
+[erna-k5338dba8]
+erna: [warmly] ¡Bien defendido! ¿Viste la amenaza?
+
+[erna-kb00dda4a]
+erna: [warmly] ¡Fuerte! ¿Tenías un plan aquí?
+
+[erna-k60d87eef]
+erna: [warmly] Lo viste muy bien, cariño. Me alegro contigo.
+
+[erna-k2f8e6064]
+erna: [warmly] El inicio ya era correcto, cariño. El resto lo vemos juntos.
+
+[erna-kf64513eb]
+erna: [warmly] Puedes fiarte de tu intuición, cariño. Te enseño por qué.
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] Calcular, calculaste. Veamos cuánto vale la posición al final.
 [theo-k9af5ed67]
 theo: [calmly] Entonces quizá faltaba un objetivo. Busquemos uno.
 
+[theo-k4e00f9c5]
+theo: [calmly] ¡Fuerte! ¿Viste el mate hasta el final?
+
+[theo-k684831a0]
+theo: [calmly] ¡Valiente! ¿Viste cómo sigue?
+
+[theo-k00506391]
+theo: [calmly] ¡Fuerte! ¿Planeaste la horquilla?
+
+[theo-k12909f0a]
+theo: [calmly] ¡Fuerte! ¿Planeaste la enfilada?
+
+[theo-kad8e4d8a]
+theo: [calmly] ¡Fuerte! ¿Planeaste la clavada?
+
+[theo-kda47c452]
+theo: [calmly] ¡Bien defendido! ¿Viste la amenaza?
+
+[theo-kf38838b4]
+theo: [calmly] ¡Fuerte! ¿Tenías un plan aquí?
+
+[theo-k57181dfb]
+theo: [calmly] Así se encuentran las jugadas fuertes. No fue casualidad.
+
+[theo-k6d812f4c]
+theo: [calmly] El inicio suele ser lo más difícil. Veamos cómo sigue.
+
+[theo-k1253dcae]
+theo: [calmly] ¡Buen instinto! Veamos por qué la jugada fue tan fuerte.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Rey,
@@ -5104,6 +5194,36 @@ fridolin: [dryly] La vista fue correcta. Solo el juicio fue demasiado amable.
 [fridolin-k58fadfa9]
 fridolin: [dryly] Una jugada sin objetivo. Eso lo remediamos ahora.
 
+[fridolin-kc23516a8]
+fridolin: [dryly] ¡Fuerte! ¿Viste el mate hasta el final?
+
+[fridolin-kbfd9bd7f]
+fridolin: [dryly] ¡Valiente! ¿Viste cómo sigue?
+
+[fridolin-k859674c4]
+fridolin: [dryly] ¡Fuerte! ¿Planeaste la horquilla?
+
+[fridolin-k641624a9]
+fridolin: [dryly] ¡Fuerte! ¿Planeaste la enfilada?
+
+[fridolin-k3c7c8be3]
+fridolin: [dryly] ¡Fuerte! ¿Planeaste la clavada?
+
+[fridolin-k1cc74c5f]
+fridolin: [dryly] ¡Bien defendido! ¿Viste la amenaza?
+
+[fridolin-kb61c5263]
+fridolin: [dryly] ¡Fuerte! ¿Tenías un plan aquí?
+
+[fridolin-ke461a73f]
+fridolin: [dryly] Previsto y bien decidido. Lo reconozco.
+
+[fridolin-k207598b8]
+fridolin: [dryly] Un inicio correcto. El resto lo mostraré con gusto.
+
+[fridolin-k98a83309]
+fridolin: [dryly] Una buena intuición. Aun así, conviene conocer el motivo.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Rey,
@@ -5692,6 +5812,36 @@ irina: [coolly] Visto, pero mal valorado. Compara el final.
 
 [irina-k14a7b976]
 irina: [coolly] Sin plan. Pues busquemos uno.
+
+[irina-k8e7a73d0]
+irina: [coolly] ¡Fuerte! ¿Viste el mate hasta el final?
+
+[irina-kf32af387]
+irina: [coolly] ¡Valiente! ¿Viste cómo sigue?
+
+[irina-k62acc98c]
+irina: [coolly] ¡Fuerte! ¿Planeaste la horquilla?
+
+[irina-k72b99b81]
+irina: [coolly] ¡Fuerte! ¿Planeaste la enfilada?
+
+[irina-kf2b7aecb]
+irina: [coolly] ¡Fuerte! ¿Planeaste la clavada?
+
+[irina-k95077c67]
+irina: [coolly] ¡Bien defendido! ¿Viste la amenaza?
+
+[irina-k20b9599b]
+irina: [coolly] ¡Fuerte! ¿Tenías un plan aquí?
+
+[irina-k435a9dc9]
+irina: [coolly] Visto y jugado. Así se hace.
+
+[irina-kc1bd9ecf]
+irina: [coolly] El inicio está bien. Ahora el resto.
+
+[irina-k7b9b9866]
+irina: [coolly] Buena intuición. Ahora el motivo.
 
 [irina-k7d03effc]
 zeigt: König

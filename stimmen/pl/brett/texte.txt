@@ -3337,6 +3337,36 @@ gustav: [warmly] Było to słychać. Tylko brzmiało lepiej, niż było.
 [gustav-ka9720c07]
 gustav: [warmly] Bez celu człowiek błądzi po omacku. Dobrze to znam.
 
+[gustav-kc228a806]
+gustav: [warmly] Mocne! Udało się zobaczyć mata do końca?
+
+[gustav-k04c102b0]
+gustav: [warmly] Odważnie! Udało się zobaczyć, co będzie dalej?
+
+[gustav-ka4e79c3a]
+gustav: [warmly] Mocne! Czy widełki były w planie?
+
+[gustav-k37aad8bf]
+gustav: [warmly] Mocne! Czy szpila była w planie?
+
+[gustav-ka67365d4]
+gustav: [warmly] Mocne! Czy związanie było w planie?
+
+[gustav-k325aed9a]
+gustav: [warmly] Dobra obrona! Udało się zauważyć groźbę?
+
+[gustav-k3b327f36]
+gustav: [warmly] Mocne! Czy był tu jakiś plan?
+
+[gustav-k9fae3fd5]
+gustav: [warmly] A więc było to słychać wcześniej. Tak rodzą się piękne partie.
+
+[gustav-k60523862]
+gustav: [warmly] Pierwsze dźwięki było słychać. Posłuchajmy, jak melodia płynie dalej.
+
+[gustav-kf7f9948d]
+gustav: [warmly] Twoje ucho było szybsze niż głowa. Posłuchajmy, dlaczego to się zgadza.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Król,
@@ -3925,6 +3955,36 @@ erna: [warmly] Było to widać, kochanie. Tylko cena była za wysoka.
 
 [erna-k84aa6bbd]
 erna: [warmly] Znam to, kochanie. Wtedy pomaga mały plan.
+
+[erna-k931d0090]
+erna: [warmly] Mocne! Udało się zobaczyć mata do końca?
+
+[erna-k138889ba]
+erna: [warmly] Odważnie! Udało się zobaczyć, co będzie dalej?
+
+[erna-k15b18a38]
+erna: [warmly] Mocne! Czy widełki były w planie?
+
+[erna-k83a523f1]
+erna: [warmly] Mocne! Czy szpila była w planie?
+
+[erna-k41eb74c2]
+erna: [warmly] Mocne! Czy związanie było w planie?
+
+[erna-kdf7d8d08]
+erna: [warmly] Dobra obrona! Udało się zauważyć groźbę?
+
+[erna-kacacb2a8]
+erna: [warmly] Mocne! Czy był tu jakiś plan?
+
+[erna-k0282d4b0]
+erna: [warmly] Pięknie to widzisz, kochanie. Cieszę się razem z tobą.
+
+[erna-k02c5bc95]
+erna: [warmly] Początek był już dobry, kochanie. Resztę obejrzymy razem.
+
+[erna-k4fe1d4f8]
+erna: [warmly] Twojemu wyczuciu można ufać, kochanie. Pokażę ci dlaczego.
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] Liczenie było. Zobaczmy, ile warta jest pozycja na końcu.
 [theo-k545cecd8]
 theo: [calmly] Więc może brakowało celu. Poszukajmy go.
 
+[theo-k04bf7a8e]
+theo: [calmly] Mocne! Udało się zobaczyć mata do końca?
+
+[theo-kbcbb73a8]
+theo: [calmly] Odważnie! Udało się zobaczyć, co będzie dalej?
+
+[theo-ke5f1fa02]
+theo: [calmly] Mocne! Czy widełki były w planie?
+
+[theo-k34348f57]
+theo: [calmly] Mocne! Czy szpila była w planie?
+
+[theo-k0d590ebc]
+theo: [calmly] Mocne! Czy związanie było w planie?
+
+[theo-kd8718672]
+theo: [calmly] Dobra obrona! Udało się zauważyć groźbę?
+
+[theo-k183fbd8e]
+theo: [calmly] Mocne! Czy był tu jakiś plan?
+
+[theo-kce650418]
+theo: [calmly] Właśnie tak znajduje się mocne ruchy. To nie był przypadek.
+
+[theo-k47735c8a]
+theo: [calmly] Początek bywa najtrudniejszy. Zobaczmy, co dalej.
+
+[theo-k2e5763bb]
+theo: [calmly] Dobre wyczucie! Zobaczmy, dlaczego ten ruch był taki mocny.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Król,
@@ -5104,6 +5194,36 @@ fridolin: [dryly] Dostrzeżone było dobrze. Tylko ocena wypadła zbyt łagodnie
 [fridolin-k4434efa2]
 fridolin: [dryly] Ruch bez celu. Zaraz temu zaradzimy.
 
+[fridolin-kc244db2d]
+fridolin: [dryly] Mocne! Udało się zobaczyć mata do końca?
+
+[fridolin-kc33ed8d1]
+fridolin: [dryly] Odważnie! Udało się zobaczyć, co będzie dalej?
+
+[fridolin-k8d109b77]
+fridolin: [dryly] Mocne! Czy widełki były w planie?
+
+[fridolin-k4b765bde]
+fridolin: [dryly] Mocne! Czy szpila była w planie?
+
+[fridolin-k14c066b1]
+fridolin: [dryly] Mocne! Czy związanie było w planie?
+
+[fridolin-k7d2dbc7d]
+fridolin: [dryly] Dobra obrona! Udało się zauważyć groźbę?
+
+[fridolin-kb60473ab]
+fridolin: [dryly] Mocne! Czy był tu jakiś plan?
+
+[fridolin-kb0402608]
+fridolin: [dryly] Przewidziane i słusznie rozstrzygnięte. Uznaję to.
+
+[fridolin-k1dcec8d0]
+fridolin: [dryly] Właściwy początek. Resztę chętnie pokażę.
+
+[fridolin-k031bde1f]
+fridolin: [dryly] Dobre wyczucie. Powód mimo to warto znać.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Król,
@@ -5692,6 +5812,36 @@ irina: [coolly] Dostrzeżone, ale źle ocenione. Porównaj koniec.
 
 [irina-kce856b39]
 irina: [coolly] Bez planu. Więc szukamy.
+
+[irina-k9fed5d35]
+irina: [coolly] Mocne! Udało się zobaczyć mata do końca?
+
+[irina-kb7223a49]
+irina: [coolly] Odważnie! Udało się zobaczyć, co będzie dalej?
+
+[irina-k2f8f59ff]
+irina: [coolly] Mocne! Czy widełki były w planie?
+
+[irina-k7c38d236]
+irina: [coolly] Mocne! Czy szpila była w planie?
+
+[irina-k9b789459]
+irina: [coolly] Mocne! Czy związanie było w planie?
+
+[irina-k8c6f4075]
+irina: [coolly] Dobra obrona! Udało się zauważyć groźbę?
+
+[irina-kbe036903]
+irina: [coolly] Mocne! Czy był tu jakiś plan?
+
+[irina-k2c39e0f9]
+irina: [coolly] Zobaczone i zagrane. Właśnie tak.
+
+[irina-k90347c88]
+irina: [coolly] Początek się zgadza. Teraz reszta.
+
+[irina-kcd7a63c5]
+irina: [coolly] Dobre wyczucie. Teraz powód.
 
 [irina-k7d03effc]
 zeigt: König

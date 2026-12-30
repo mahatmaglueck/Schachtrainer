@@ -3216,6 +3216,36 @@ gustav: [warmly] Gehört hast du es. Nur klang es besser, als es war.
 [gustav-k860f2252]
 gustav: [warmly] Ohne Ziel tastet man im Dunkeln. Das kenne ich gut.
 
+[gustav-k585061fc]
+gustav: [warmly] Stark! Hast du das Matt bis zum Ende gesehen?
+
+[gustav-k785d33b8]
+gustav: [warmly] Mutig! Hast du gesehen, wie es weitergeht?
+
+[gustav-k93eebe75]
+gustav: [warmly] Stark! Hast du die Gabel geplant?
+
+[gustav-kb5a26e08]
+gustav: [warmly] Stark! Hast du den Spieß geplant?
+
+[gustav-k4431584a]
+gustav: [warmly] Stark! Hast du die Fesselung geplant?
+
+[gustav-k17329531]
+gustav: [warmly] Gut abgewehrt! Hast du die Drohung gesehen?
+
+[gustav-kce21a74c]
+gustav: [warmly] Stark! Hast du hier einen Plan gehabt?
+
+[gustav-k44dc7cc3]
+gustav: [warmly] Dann hast du es im Voraus gehört. So entstehen schöne Partien.
+
+[gustav-kb081c706]
+gustav: [warmly] Du hast die ersten Töne gehört. Hören wir, wie die Melodie weitergeht.
+
+[gustav-kd3b04608]
+gustav: [warmly] Dein Ohr war schneller als dein Kopf. Hören wir, warum es stimmt.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: König,
@@ -3804,6 +3834,36 @@ erna: [warmly] Gesehen hast du es, Kind. Nur der Preis war zu hoch.
 
 [erna-keb44c0ad]
 erna: [warmly] Das kenne ich, Kind. Dann hilft ein kleiner Plan.
+
+[erna-kb73ef39a]
+erna: [warmly] Stark! Hast du das Matt bis zum Ende gesehen?
+
+[erna-k36b72a92]
+erna: [warmly] Mutig! Hast du gesehen, wie es weitergeht?
+
+[erna-k270cb44b]
+erna: [warmly] Stark! Hast du die Gabel geplant?
+
+[erna-k20ded832]
+erna: [warmly] Stark! Hast du den Spieß geplant?
+
+[erna-k1a0e1a8c]
+erna: [warmly] Stark! Hast du die Fesselung geplant?
+
+[erna-k61bd385b]
+erna: [warmly] Gut abgewehrt! Hast du die Drohung gesehen?
+
+[erna-k89a295e6]
+erna: [warmly] Stark! Hast du hier einen Plan gehabt?
+
+[erna-k6b530045]
+erna: [warmly] Das hast du fein gesehen, Kind. Da freue ich mich mit dir.
+
+[erna-k0e763987]
+erna: [warmly] Der Anfang war schon richtig, Kind. Den Rest schauen wir zusammen an.
+
+[erna-kcdea0895]
+erna: [warmly] Auf dein Gefühl ist Verlass, Kind. Ich zeige dir, warum.
 
 [erna-k9e182447]
 zeigt: König
@@ -4394,6 +4454,36 @@ theo: [calmly] Gerechnet hast du. Schauen wir, was die Stellung am Ende wert ist
 [theo-k413966e2]
 theo: [calmly] Dann fehlte vielleicht ein Ziel. Suchen wir eins.
 
+[theo-k2c64a0c4]
+theo: [calmly] Stark! Hast du das Matt bis zum Ende gesehen?
+
+[theo-kccb5a990]
+theo: [calmly] Mutig! Hast du gesehen, wie es weitergeht?
+
+[theo-k2391520d]
+theo: [calmly] Stark! Hast du die Gabel geplant?
+
+[theo-k94172b60]
+theo: [calmly] Stark! Hast du den Spieß geplant?
+
+[theo-k17420192]
+theo: [calmly] Stark! Hast du die Fesselung geplant?
+
+[theo-k6fc79729]
+theo: [calmly] Gut abgewehrt! Hast du die Drohung gesehen?
+
+[theo-k5c8021d4]
+theo: [calmly] Stark! Hast du hier einen Plan gehabt?
+
+[theo-k3c0cfa7b]
+theo: [calmly] Genau so findet man starke Züge. Das war kein Zufall.
+
+[theo-kde712304]
+theo: [calmly] Der Anfang ist oft das Schwerste. Schauen wir, wie es weitergeht.
+
+[theo-k05a033f9]
+theo: [calmly] Gutes Gespür! Schauen wir, warum der Zug so stark war.
+
 [theo-ke229dd91]
 zeigt: König
 theo: König,
@@ -4983,6 +5073,36 @@ fridolin: [dryly] Gesehen haben Sie es. Nur das Urteil war zu freundlich.
 [fridolin-kec42284e]
 fridolin: [dryly] Ein Zug ohne Ziel. Dem helfen wir jetzt ab.
 
+[fridolin-k8238feb9]
+fridolin: [dryly] Stark! Haben Sie das Matt bis zum Ende gesehen?
+
+[fridolin-kf272bacb]
+fridolin: [dryly] Mutig! Haben Sie gesehen, wie es weitergeht?
+
+[fridolin-kc2adc490]
+fridolin: [dryly] Stark! Haben Sie die Gabel geplant?
+
+[fridolin-k20a35ff7]
+fridolin: [dryly] Stark! Haben Sie den Spieß geplant?
+
+[fridolin-k5d84e517]
+fridolin: [dryly] Stark! Haben Sie die Fesselung geplant?
+
+[fridolin-k11085070]
+fridolin: [dryly] Gut abgewehrt! Haben Sie die Drohung gesehen?
+
+[fridolin-kcfe34df7]
+fridolin: [dryly] Stark! Haben Sie hier einen Plan gehabt?
+
+[fridolin-kf55d94bb]
+fridolin: [dryly] Vorausgesehen und richtig entschieden. Das erkenne ich an.
+
+[fridolin-k10ff339f]
+fridolin: [dryly] Ein richtiger Anfang. Den Rest zeige ich Ihnen gern.
+
+[fridolin-k8ae96790]
+fridolin: [dryly] Ein gutes Gefühl. Den Grund dafür sollten Sie dennoch kennen.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: König,
@@ -5571,6 +5691,36 @@ irina: [coolly] Gesehen, falsch bewertet. Vergleich das Ende.
 
 [irina-k173dcda6]
 irina: [coolly] Kein Plan. Also suchen wir einen.
+
+[irina-k97e54d2d]
+irina: [coolly] Stark! Hast du das Matt bis zum Ende gesehen?
+
+[irina-k188304e7]
+irina: [coolly] Mutig! Hast du gesehen, wie es weitergeht?
+
+[irina-k5fe885ec]
+irina: [coolly] Stark! Hast du die Gabel geplant?
+
+[irina-kc25c816b]
+irina: [coolly] Stark! Hast du den Spieß geplant?
+
+[irina-kc70b4393]
+irina: [coolly] Stark! Hast du die Fesselung geplant?
+
+[irina-k371521c4]
+irina: [coolly] Gut abgewehrt! Hast du die Drohung gesehen?
+
+[irina-k673c5e6b]
+irina: [coolly] Stark! Hast du hier einen Plan gehabt?
+
+[irina-kd9512093]
+irina: [coolly] Gesehen und gespielt. Genau so.
+
+[irina-k25765b94]
+irina: [coolly] Der Anfang stimmt. Jetzt der Rest.
+
+[irina-k0f2b2499]
+irina: [coolly] Gutes Gefühl. Jetzt der Grund.
 
 [irina-k7d03effc]
 zeigt: König

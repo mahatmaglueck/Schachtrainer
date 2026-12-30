@@ -3337,6 +3337,36 @@ gustav: [warmly] Услышано было верно. Только звучал
 [gustav-k6f09b40e]
 gustav: [warmly] Без цели бредёшь на ощупь. Мне это хорошо знакомо.
 
+[gustav-k1b8c3daa]
+gustav: [warmly] Сильно! Удалось увидеть мат до конца?
+
+[gustav-kbdc544f2]
+gustav: [warmly] Смело! Удалось увидеть, что будет дальше?
+
+[gustav-k2d3fcd46]
+gustav: [warmly] Сильно! Вилка была задумана?
+
+[gustav-k94c8f794]
+gustav: [warmly] Сильно! Линейный удар был задуман?
+
+[gustav-kee2c2e47]
+gustav: [warmly] Сильно! Связка была задумана?
+
+[gustav-k9beb7f9f]
+gustav: [warmly] Хорошая защита! Удалось заметить угрозу?
+
+[gustav-k460238f8]
+gustav: [warmly] Сильно! Был ли здесь план?
+
+[gustav-k49ae19c1]
+gustav: [warmly] Значит, это было слышно заранее. Так рождаются красивые партии.
+
+[gustav-k2488a0b3]
+gustav: [warmly] Первые ноты были услышаны. Послушаем, как мелодия идёт дальше.
+
+[gustav-kba041ce6]
+gustav: [warmly] Слух опередил мысль. Послушаем, почему это верно.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Король,
@@ -3925,6 +3955,36 @@ erna: [warmly] Замечено было верно, солнышко. Толь�
 
 [erna-kb0aaef93]
 erna: [warmly] Мне это знакомо, солнышко. Тогда поможет маленький план.
+
+[erna-kc44d47fc]
+erna: [warmly] Сильно! Удалось увидеть мат до конца?
+
+[erna-k3a1cfc2c]
+erna: [warmly] Смело! Удалось увидеть, что будет дальше?
+
+[erna-k9af2bb28]
+erna: [warmly] Сильно! Вилка была задумана?
+
+[erna-k32c7a3f2]
+erna: [warmly] Сильно! Линейный удар был задуман?
+
+[erna-k24ead40d]
+erna: [warmly] Сильно! Связка была задумана?
+
+[erna-k02fa1821]
+erna: [warmly] Хорошая защита! Удалось заметить угрозу?
+
+[erna-k1cce4dda]
+erna: [warmly] Сильно! Был ли здесь план?
+
+[erna-kd9e30b00]
+erna: [warmly] Как хорошо ты это видишь, солнышко. Радуюсь вместе с тобой.
+
+[erna-kfd6f8554]
+erna: [warmly] Начало было верным, солнышко. Остальное посмотрим вместе.
+
+[erna-k637c71d4]
+erna: [warmly] Твоему чутью можно верить, солнышко. Покажу почему.
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] Расчёт был. Посмотрим, чего стоит по
 [theo-kce0a27af]
 theo: [calmly] Тогда, может быть, не хватало цели. Поищем её.
 
+[theo-kdffd42d2]
+theo: [calmly] Сильно! Удалось увидеть мат до конца?
+
+[theo-kad9f6c2a]
+theo: [calmly] Смело! Удалось увидеть, что будет дальше?
+
+[theo-k84780cde]
+theo: [calmly] Сильно! Вилка была задумана?
+
+[theo-kb006f8fc]
+theo: [calmly] Сильно! Линейный удар был задуман?
+
+[theo-k54d0f74f]
+theo: [calmly] Сильно! Связка была задумана?
+
+[theo-kefe01cd7]
+theo: [calmly] Хорошая защита! Удалось заметить угрозу?
+
+[theo-kbe84a030]
+theo: [calmly] Сильно! Был ли здесь план?
+
+[theo-kebfb554c]
+theo: [calmly] Именно так находят сильные ходы. Это не случайность.
+
+[theo-k4cea6c21]
+theo: [calmly] Начало часто самое трудное. Посмотрим, что дальше.
+
+[theo-k84c61112]
+theo: [calmly] Хорошее чутьё! Посмотрим, почему ход был таким сильным.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Король,
@@ -5104,6 +5194,36 @@ fridolin: [dryly] Увидено верно. Только оценка вышл�
 [fridolin-kc58c6c01]
 fridolin: [dryly] Ход без цели. Сейчас мы это исправим.
 
+[fridolin-k1c5ffaaf]
+fridolin: [dryly] Сильно! Удалось увидеть мат до конца?
+
+[fridolin-k6a3ea375]
+fridolin: [dryly] Смело! Удалось увидеть, что будет дальше?
+
+[fridolin-kc43d226b]
+fridolin: [dryly] Сильно! Вилка была задумана?
+
+[fridolin-kf0e904bf]
+fridolin: [dryly] Сильно! Линейный удар был задуман?
+
+[fridolin-k6354bcfe]
+fridolin: [dryly] Сильно! Связка была задумана?
+
+[fridolin-k2cc23e24]
+fridolin: [dryly] Хорошая защита! Удалось заметить угрозу?
+
+[fridolin-k2c56977f]
+fridolin: [dryly] Сильно! Был ли здесь план?
+
+[fridolin-k58d19db7]
+fridolin: [dryly] Предвидено и верно решено. Признаю это.
+
+[fridolin-k6a1a3298]
+fridolin: [dryly] Верное начало. Остальное охотно покажу.
+
+[fridolin-kd54ffe84]
+fridolin: [dryly] Хорошее чутьё. Но причину всё же следует знать.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Король,
@@ -5692,6 +5812,36 @@ irina: [coolly] Увидено, но оценка неверна. Сравни �
 
 [irina-k9bf867ba]
 irina: [coolly] Плана нет. Значит, ищем.
+
+[irina-k92b008f7]
+irina: [coolly] Сильно! Удалось увидеть мат до конца?
+
+[irina-ke52bb20d]
+irina: [coolly] Смело! Удалось увидеть, что будет дальше?
+
+[irina-kca5fe243]
+irina: [coolly] Сильно! Вилка была задумана?
+
+[irina-k4b92d167]
+irina: [coolly] Сильно! Линейный удар был задуман?
+
+[irina-k22df11c6]
+irina: [coolly] Сильно! Связка была задумана?
+
+[irina-k0e131f3c]
+irina: [coolly] Хорошая защита! Удалось заметить угрозу?
+
+[irina-k79122e17]
+irina: [coolly] Сильно! Был ли здесь план?
+
+[irina-kff884b38]
+irina: [coolly] Увидено и сыграно. Именно так.
+
+[irina-kc7a02fa6]
+irina: [coolly] Начало верное. Теперь остальное.
+
+[irina-k407cb36f]
+irina: [coolly] Хорошее чутьё. Теперь причина.
 
 [irina-k7d03effc]
 zeigt: König

@@ -3337,6 +3337,36 @@ gustav: [warmly] Gehoord heb je het. Alleen klonk het beter dan het was.
 [gustav-kd3a1b7f2]
 gustav: [warmly] Zonder doel tast je in het duister. Dat ken ik goed.
 
+[gustav-k5f92641c]
+gustav: [warmly] Sterk! Heb je het mat tot het einde gezien?
+
+[gustav-ke4c82fac]
+gustav: [warmly] Moedig! Heb je gezien hoe het verdergaat?
+
+[gustav-k8081c4ec]
+gustav: [warmly] Sterk! Had je de vork gepland?
+
+[gustav-kc430709a]
+gustav: [warmly] Sterk! Had je de spies gepland?
+
+[gustav-kbdae4c93]
+gustav: [warmly] Sterk! Had je de penning gepland?
+
+[gustav-kd0d293ba]
+gustav: [warmly] Goed verdedigd! Heb je de dreiging gezien?
+
+[gustav-k608140a1]
+gustav: [warmly] Sterk! Had je hier een plan?
+
+[gustav-k2af32bd9]
+gustav: [warmly] Dan heb je het vooraf gehoord. Zo ontstaan mooie partijen.
+
+[gustav-k8183a367]
+gustav: [warmly] Je hoorde de eerste tonen. Laten we horen hoe de melodie verdergaat.
+
+[gustav-k2105d4ce]
+gustav: [warmly] Je oor was sneller dan je hoofd. Laten we horen waarom het klopt.
+
 [gustav-k37e541a9]
 zeigt: König
 gustav: Koning,
@@ -3925,6 +3955,36 @@ erna: [warmly] Gezien heb je het, schat. Alleen de prijs was te hoog.
 
 [erna-kf7c01b3f]
 erna: [warmly] Dat ken ik, schat. Dan helpt een klein plan.
+
+[erna-k7b6c126a]
+erna: [warmly] Sterk! Heb je het mat tot het einde gezien?
+
+[erna-kaa6932ca]
+erna: [warmly] Moedig! Heb je gezien hoe het verdergaat?
+
+[erna-k28f1cd26]
+erna: [warmly] Sterk! Had je de vork gepland?
+
+[erna-ke0c94c40]
+erna: [warmly] Sterk! Had je de spies gepland?
+
+[erna-k67f11851]
+erna: [warmly] Sterk! Had je de penning gepland?
+
+[erna-k7a078e84]
+erna: [warmly] Goed verdedigd! Heb je de dreiging gezien?
+
+[erna-k6f7c5aff]
+erna: [warmly] Sterk! Had je hier een plan?
+
+[erna-ka7281c56]
+erna: [warmly] Dat heb je mooi gezien, schat. Ik ben blij met je.
+
+[erna-k803f76ed]
+erna: [warmly] Het begin was al goed, schat. De rest bekijken we samen.
+
+[erna-k18402d52]
+erna: [warmly] Op je gevoel kun je vertrouwen, schat. Ik laat je zien waarom.
 
 [erna-k9e182447]
 zeigt: König
@@ -4515,6 +4575,36 @@ theo: [calmly] Gerekend heb je. Eens kijken wat de stelling aan het eind waard i
 [theo-kf7b2498c]
 theo: [calmly] Dan ontbrak er misschien een doel. Laten we er een zoeken.
 
+[theo-kcc4d2eb4]
+theo: [calmly] Sterk! Heb je het mat tot het einde gezien?
+
+[theo-kea3211d4]
+theo: [calmly] Moedig! Heb je gezien hoe het verdergaat?
+
+[theo-k299f4e44]
+theo: [calmly] Sterk! Had je de vork gepland?
+
+[theo-k6eb27312]
+theo: [calmly] Sterk! Had je de spies gepland?
+
+[theo-kc617439b]
+theo: [calmly] Sterk! Had je de penning gepland?
+
+[theo-k7a96d622]
+theo: [calmly] Goed verdedigd! Heb je de dreiging gezien?
+
+[theo-k43161669]
+theo: [calmly] Sterk! Had je hier een plan?
+
+[theo-ka65d56d3]
+theo: [calmly] Precies zo vind je sterke zetten. Dat was geen toeval.
+
+[theo-k43360817]
+theo: [calmly] Het begin is vaak het moeilijkst. Eens kijken hoe het verdergaat.
+
+[theo-k4d23a07c]
+theo: [calmly] Goed gevoel! Eens kijken waarom de zet zo sterk was.
+
 [theo-ke229dd91]
 zeigt: König
 theo: Koning,
@@ -5104,6 +5194,36 @@ fridolin: [dryly] Gezien was het. Alleen het oordeel was te vriendelijk.
 [fridolin-kcc7685a6]
 fridolin: [dryly] Een zet zonder doel. Dat verhelpen we nu.
 
+[fridolin-k18e7e7a5]
+fridolin: [dryly] Sterk! Heb je het mat tot het einde gezien?
+
+[fridolin-k9f177c11]
+fridolin: [dryly] Moedig! Heb je gezien hoe het verdergaat?
+
+[fridolin-k41621b4b]
+fridolin: [dryly] Sterk! Had je de vork gepland?
+
+[fridolin-kb5bb9067]
+fridolin: [dryly] Sterk! Had je de spies gepland?
+
+[fridolin-k2e8258c6]
+fridolin: [dryly] Sterk! Had je de penning gepland?
+
+[fridolin-k8ba81545]
+fridolin: [dryly] Goed verdedigd! Heb je de dreiging gezien?
+
+[fridolin-ke04539a2]
+fridolin: [dryly] Sterk! Had je hier een plan?
+
+[fridolin-k28bf6944]
+fridolin: [dryly] Voorzien en juist besloten. Dat erken ik.
+
+[fridolin-k03ce2be1]
+fridolin: [dryly] Een juist begin. De rest laat ik graag zien.
+
+[fridolin-k3c4ae5eb]
+fridolin: [dryly] Een goed gevoel. De reden is toch het weten waard.
+
 [fridolin-k626f9cb4]
 zeigt: König
 fridolin: Koning,
@@ -5692,6 +5812,36 @@ irina: [coolly] Gezien, maar verkeerd beoordeeld. Vergelijk het einde.
 
 [irina-k78d19c7b]
 irina: [coolly] Geen plan. Dus zoeken we er een.
+
+[irina-kebca0f9d]
+irina: [coolly] Sterk! Heb je het mat tot het einde gezien?
+
+[irina-ka085ad19]
+irina: [coolly] Moedig! Heb je gezien hoe het verdergaat?
+
+[irina-k77a1ab43]
+irina: [coolly] Sterk! Had je de vork gepland?
+
+[irina-kcbeb001f]
+irina: [coolly] Sterk! Had je de spies gepland?
+
+[irina-k3b10fbae]
+irina: [coolly] Sterk! Had je de penning gepland?
+
+[irina-kf9a09f2d]
+irina: [coolly] Goed verdedigd! Heb je de dreiging gezien?
+
+[irina-kb3c6d4ea]
+irina: [coolly] Sterk! Had je hier een plan?
+
+[irina-ke069560a]
+irina: [coolly] Gezien en gespeeld. Precies zo.
+
+[irina-kfda854b6]
+irina: [coolly] Het begin klopt. Nu de rest.
+
+[irina-kf7bcd277]
+irina: [coolly] Goed gevoel. Nu de reden.
 
 [irina-k7d03effc]
 zeigt: König

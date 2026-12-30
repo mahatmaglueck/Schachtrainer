@@ -100,6 +100,10 @@ namespace {
 	check($why(['ix' => 2, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30]]) === ['v' => 1, 'ix' => 2, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30], 'e' => []], 'Struktur der Partie');
 	check($why(['ix' => 2, 'bs' => ['k' => 'wolga', 'o' => 0, 'n' => 12]])['bs']['k'] === 'wolga' && !isset($why(['ix' => 2, 'bs' => ['k' => 'quatsch', 'o' => 0, 'n' => 12]])['bs']), 'auch Strukturen ohne Plan, aber nur bekannte');
 	check($why(['ix' => 2, 'bs' => ['k' => 'iso', 'o' => 3, 'n' => 30]]) === ['v' => 1, 'ix' => 2, 'e' => []] && $why(['ix' => 9]) === ['v' => 1, 'e' => []], 'nur Bekanntes');
+	// Lob für starke Züge: höchstens drei, nur bekannte Schlagwörter und Antworten
+	$l = ['p' => 24, 'c' => 'calc', 'a' => 'ja'];
+	check($why(['l' => [$l, ['p' => 26, 'c' => 'plan', 'a' => 'x'], ['p' => 28, 'c' => 'offen'], $l]])['l'] === [$l, ['p' => 26, 'c' => 'plan']], 'Lob geputzt');
+	check($why(['l' => []])['l'] === [] && !isset($why([])['l']) && $why(['l' => ['x', ['p' => '1', 'c' => 'calc'], ['p' => 4, 'c' => ['calc']]]])['l'] === [], 'Lob nur in gültiger Form');
 	$db->pdo->exec("DELETE FROM st_games WHERE user_id = 'cleo'");
 	check($an->details(60) === 0 && $row(1)['analysis'] === null, 'ältere Engine kann es noch nicht');
 	$en->old = false; $en->asked = [];

@@ -7,7 +7,7 @@
 | Teil | Aufgenommen | Texte | Verzeichnis | Herunterladen |
 |---|---|---|---|---|
 | [Vorlesen](reise/README.md) | 277 von 278 | [texte.txt](reise/texte.txt) | [aufnahmen.json](reise/aufnahmen.json) | [22 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-ja-geschichten-d10ae3099262.bin) |
-| [Am Brett](brett/README.md) | 1828 von 6575 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [31 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-ja-brett-5be4345d3adb.bin) |
+| [Am Brett](brett/README.md) | 1828 von 6625 | [texte.txt](brett/texte.txt) | [aufnahmen.json](brett/aufnahmen.json) | [31 MB](https://github.com/mahatmaglueck/Schachtrainer/releases/download/stimmen/stimmen-ja-brett-5be4345d3adb.bin) |
 
 ## Vorlesen, nach Geschichte
 
@@ -70,17 +70,17 @@
 | Figur | Aufgenommen |
 |---|---|
 | <a id="ben"></a>[Ben](../../inhalte/figuren/ben/README.md) | 49 von 49 |
-| <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 680 von 1229 |
-| <a id="fridolin"></a>[Fridolin](../../inhalte/figuren/fridolin/README.md) | 0 von 1233 |
+| <a id="erna"></a>[Oma Erna](../../inhalte/figuren/erna/README.md) | 680 von 1239 |
+| <a id="fridolin"></a>[Fridolin](../../inhalte/figuren/fridolin/README.md) | 0 von 1243 |
 | <a id="frostine"></a>[Frostine](../../inhalte/figuren/frostine/README.md) | 44 von 44 |
-| <a id="gustav"></a>[Gustav](../../inhalte/figuren/gustav/README.md) | 682 von 1237 |
-| <a id="irina"></a>[Irina](../../inhalte/figuren/irina/README.md) | 0 von 1182 |
+| <a id="gustav"></a>[Gustav](../../inhalte/figuren/gustav/README.md) | 682 von 1247 |
+| <a id="irina"></a>[Irina](../../inhalte/figuren/irina/README.md) | 0 von 1192 |
 | <a id="kai"></a>[Kai](../../inhalte/figuren/kai/README.md) | 43 von 43 |
 | <a id="kasimir"></a>[Gaukler Kasimir](../../inhalte/figuren/kasimir/README.md) | 44 von 44 |
 | <a id="krummbein"></a>[Käpt’n Krummbein](../../inhalte/figuren/krummbein/README.md) | 44 von 44 |
 | <a id="lotte"></a>[Lotte](../../inhalte/figuren/lotte/README.md) | 57 von 57 |
 | <a id="mira"></a>[Mira](../../inhalte/figuren/mira/README.md) | 50 von 50 |
 | <a id="paul"></a>[Pullunder-Paul](../../inhalte/figuren/paul/README.md) | 44 von 44 |
-| <a id="theo"></a>[Theo](../../inhalte/figuren/theo/README.md) | 0 von 1228 |
+| <a id="theo"></a>[Theo](../../inhalte/figuren/theo/README.md) | 0 von 1238 |
 | <a id="turmalin"></a>[Turmalin](../../inhalte/figuren/turmalin/README.md) | 42 von 42 |
 | <a id="vera"></a>[Vera](../../inhalte/figuren/vera/README.md) | 49 von 49 |
