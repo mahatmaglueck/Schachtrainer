@@ -162,7 +162,7 @@ P);
 	check($an->backend() === 'local' && $an->step('anna', 5, 60) === ['done' => 1, 'error' => null], 'nach dem Absturz geht es weiter ' . json_encode($log->m));
 	check($row(1)['summary'] === null && $row(1)['retry_at'] !== null && count($log->m) === 1, 'abgestürzte Partie gilt nicht als fehlerfrei');
 	$d = json_decode($row(2)['analysis'], true)['an'];
-	check(count($d) === 5 && $d[0] === ['cp' => 25, 'mate' => null, 'best' => 'e2e4', 'pv' => ['e2e4', 'e7e5'], 'depth' => 13, 'src' => 'Stockfish'], 'Form wie im Browser ' . json_encode($d[0]));
+	check(count($d) === 5 && $d[0] === ['cp' => 25, 'mate' => null, 'best' => 'e2e4', 'pv' => ['e2e4', 'e7e5'], 'depth' => 13, 'src' => 'Stockfish', 'zw' => []], 'Form wie im Browser ' . json_encode($d[0]));
 	check($d[1]['cp'] === -25, 'immer aus Sicht von Weiß');
 	check($d[4] === ['cp' => -10000, 'mate' => 0, 'best' => null, 'pv' => [], 'depth' => 0, 'src' => 'Regel', 'over' => true], 'Matt gegen Weiß ' . json_encode($d[4]));
 	unlink($bin);
