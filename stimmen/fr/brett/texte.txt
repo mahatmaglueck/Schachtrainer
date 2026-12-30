@@ -9738,8 +9738,8 @@ gustav: Décide d’abord de tête. Quelle pièce mineure développes-tu sans la
 [gustav-k9eec1769]
 gustav: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[gustav-k87a74061]
-gustav: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
+[gustav-ka6fb7182]
+gustav: Et garde encore ceci à l’oreille. Si tu veux seulement replacer une pièce, dis-le avant.
 
 [gustav-k8cbceefc]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -9749,8 +9749,8 @@ gustav: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre s
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 gustav: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[gustav-kdf1b0417]
-gustav: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
+[gustav-k84b54e88]
+gustav: Et garde encore ceci à l’oreille. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [gustav-k3eddfc37]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -9760,8 +9760,8 @@ gustav: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 gustav: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[gustav-kd6d8e5c0]
-gustav: À noter : Une pièce sans défense n’est pas toujours en danger.
+[gustav-k061fcea9]
+gustav: Et garde encore ceci à l’oreille. Une pièce sans défense n’est pas toujours en danger.
 
 [gustav-k416974cc]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -9771,8 +9771,8 @@ gustav: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 gustav: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[gustav-k37d19008]
-gustav: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
+[gustav-kfb1f302b]
+gustav: Et garde encore ceci à l’oreille. Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [gustav-kcc5200bb]
 gustav: Mets en jeu une autre pièce mineure vers le centre.
@@ -9780,8 +9780,8 @@ gustav: Mets en jeu une autre pièce mineure vers le centre.
 [gustav-kbb9ea44a]
 gustav: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[gustav-kf24ae3b3]
-gustav: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
+[gustav-k0896a90c]
+gustav: Et garde encore ceci à l’oreille. Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [gustav-k335c5fa3]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -9790,8 +9790,8 @@ gustav: Ton cavalier est déjà bien placé en F trois. Développe une autre pi�
 [gustav-k10d2c749]
 gustav: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[gustav-k274d941e]
-gustav: À noter : Si la pièce est attaquée, elle peut rejouer.
+[gustav-k8219245b]
+gustav: Et garde encore ceci à l’oreille. Si la pièce est attaquée, elle peut rejouer.
 
 [gustav-ked33d969]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -9801,8 +9801,8 @@ gustav: Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 gustav: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[gustav-ke1bc1dd2]
-gustav: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
+[gustav-ke811efd3]
+gustav: Et garde encore ceci à l’oreille. Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [gustav-ka969354a]
 gustav: Quel coup met ton roi en sécurité ?
@@ -9810,8 +9810,8 @@ gustav: Quel coup met ton roi en sécurité ?
 [gustav-k30f962f7]
 gustav: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[gustav-k5fedc313]
-gustav: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
+[gustav-k971453aa]
+gustav: Et garde encore ceci à l’oreille. Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [gustav-kb3f4a1ca]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -9821,8 +9821,8 @@ gustav: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq 
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 gustav: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[gustav-k837027a1]
-gustav: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
+[gustav-kd230f3fe]
+gustav: Et garde encore ceci à l’oreille. Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [gustav-k25da8474]
 gustav: Il ne reste presque plus de pièces. Avance ton roi.
@@ -9830,8 +9830,8 @@ gustav: Il ne reste presque plus de pièces. Avance ton roi.
 [gustav-k570a4abf]
 gustav: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[gustav-k8494a4b5]
-gustav: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
+[gustav-kea36f110]
+gustav: Et garde encore ceci à l’oreille. Tant qu’il reste des dames ou des tours, attention au mat.
 
 [gustav-k0f5a1e73]
 gustav: Le roi est au bord. Mate-le en un coup.
@@ -9840,8 +9840,8 @@ gustav: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 gustav: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[gustav-kad76ac78]
-gustav: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
+[gustav-kd83b8457]
+gustav: Et garde encore ceci à l’oreille. Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [gustav-kc658df7a]
 gustav: Examine d’abord tous les échecs. Lequel mate ?
@@ -9850,8 +9850,8 @@ gustav: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 gustav: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[gustav-k25b009c7]
-gustav: À noter : Parfois, un coup tout calme gagne aussi.
+[gustav-k4678a6d6]
+gustav: Et garde encore ceci à l’oreille. Parfois, un coup tout calme gagne aussi.
 
 [gustav-k2ad167da]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -9861,8 +9861,8 @@ gustav: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 gustav: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[gustav-kee02ce64]
-gustav: À noter : Un coup intermédiaire peut changer tout le calcul.
+[gustav-k7d665de7]
+gustav: Et garde encore ceci à l’oreille. Un coup intermédiaire peut changer tout le calcul.
 
 [gustav-k0e28f902]
 gustav: Quel cavalier développes-tu sans le mettre au bord ?
@@ -9870,8 +9870,8 @@ gustav: Quel cavalier développes-tu sans le mettre au bord ?
 [gustav-k4d437fc1]
 gustav: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[gustav-k4d816357]
-gustav: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
+[gustav-k8b9db58e]
+gustav: Et garde encore ceci à l’oreille. Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [gustav-kcbaebb78]
 gustav: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -9879,8 +9879,8 @@ gustav: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [gustav-k4db000ee]
 gustav: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[gustav-k42de5072]
-gustav: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
+[gustav-k9fbb817b]
+gustav: Et garde encore ceci à l’oreille. Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [gustav-k302335c5]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -9889,8 +9889,8 @@ gustav: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pa
 [gustav-kb538dc66]
 gustav: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[gustav-k31df9192]
-gustav: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
+[gustav-k99a22331]
+gustav: Et garde encore ceci à l’oreille. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [gustav-kde67137b]
 gustav: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -9898,8 +9898,8 @@ gustav: Une pièce sépare encore tes tours. Fais-la quitter la première rangé
 [gustav-k38768031]
 gustav: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[gustav-ka6438629]
-gustav: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
+[gustav-k448236b0]
+gustav: Et garde encore ceci à l’oreille. Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [gustav-k9fca6a02]
 gustav: Place ta tour sur une colonne sans pion.
@@ -9907,8 +9907,8 @@ gustav: Place ta tour sur une colonne sans pion.
 [gustav-k841a79d5]
 gustav: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[gustav-k10a0f961]
-gustav: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
+[gustav-kb83aea22]
+gustav: Et garde encore ceci à l’oreille. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [gustav-k086edeb3]
 gustav: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -9916,8 +9916,8 @@ gustav: Tu as un cavalier de plus. Échange maintenant les tours.
 [gustav-kee2becd8]
 gustav: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[gustav-ka6d8e075]
-gustav: À noter : N’échange pas vers une finale qui n’est que nulle.
+[gustav-kc5a1cab2]
+gustav: Et garde encore ceci à l’oreille. N’échange pas vers une finale qui n’est que nulle.
 
 [gustav-ka4aeccca]
 zeigt: Place un cavalier qui défend la case h2.
@@ -9927,8 +9927,8 @@ gustav: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 gustav: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[gustav-k34ef8192]
-gustav: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
+[gustav-ka85ed1a1]
+gustav: Et garde encore ceci à l’oreille. Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [gustav-kbd9a9d98]
 gustav: Il manque une case à ton pion passé. Mène-le au but.
@@ -9936,8 +9936,8 @@ gustav: Il manque une case à ton pion passé. Mène-le au but.
 [gustav-kc105f37d]
 gustav: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[gustav-k58ae531f]
-gustav: À noter : Compte d’abord si ton adversaire est plus rapide.
+[gustav-kfa5ec368]
+gustav: Et garde encore ceci à l’oreille. Compte d’abord si ton adversaire est plus rapide.
 
 [gustav-kd38cfe83]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -9947,8 +9947,8 @@ gustav: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 gustav: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[gustav-k7005983b]
-gustav: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
+[gustav-k6470f1ee]
+gustav: Et garde encore ceci à l’oreille. Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [gustav-k63c2de8d]
 gustav: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quelle prise est bonne ?
@@ -9956,8 +9956,8 @@ gustav: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quell
 [gustav-k90ed386f]
 gustav: Bon choix. En tournoi, pièce touchée, pièce jouée. On réfléchit donc avant de tendre la main.
 
-[gustav-k8b30e534]
-gustav: Pas de règle sans exception. Si tu veux seulement replacer une pièce, dis-le avant. Que joues-tu ?
+[gustav-kd6282e78]
+gustav: Écoute, ici ça sonne autrement. Si tu veux seulement replacer une pièce, dis-le avant. Que joues-tu ?
 
 [gustav-k659bc3db]
 gustav: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
@@ -9965,8 +9965,8 @@ gustav: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
 [gustav-k80d2d519]
 gustav: Tu as vu ce que ton adversaire préparait. Maintenant, cela ne marche plus.
 
-[gustav-k20b3008e]
-gustav: Pas de règle sans exception. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que joues-tu ?
+[gustav-k5a8f6b1a]
+gustav: Écoute, ici ça sonne autrement. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que joues-tu ?
 
 [gustav-k96f58ba7]
 gustav: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
@@ -9974,8 +9974,8 @@ gustav: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
 [gustav-kde9bf95a]
 gustav: Personne ne défendait cette pièce. Tu la gagnes sans rien donner.
 
-[gustav-kb615c07d]
-gustav: Pas de règle sans exception. Une pièce sans défense n’est pas toujours en danger. Que joues-tu ?
+[gustav-kcae6f739]
+gustav: Écoute, ici ça sonne autrement. Une pièce sans défense n’est pas toujours en danger. Que joues-tu ?
 
 [gustav-k82c26198]
 gustav: Avance un pion au centre, ou de façon qu’il y attaque une case.
@@ -9983,8 +9983,8 @@ gustav: Avance un pion au centre, ou de façon qu’il y attaque une case.
 [gustav-k7a6f7ce7]
 gustav: Ton pion fait pression sur le centre. De là, tes pièces rejoignent chaque aile au plus vite.
 
-[gustav-k8c103f1b]
-gustav: Pas de règle sans exception. Des pièces éloignées peuvent aussi faire pression sur le centre. Que joues-tu ?
+[gustav-kec06e917]
+gustav: Écoute, ici ça sonne autrement. Des pièces éloignées peuvent aussi faire pression sur le centre. Que joues-tu ?
 
 [gustav-kbf94f2f3]
 gustav: Mets en jeu un cavalier ou un fou, mais pas au bord.
@@ -9992,8 +9992,8 @@ gustav: Mets en jeu un cavalier ou un fou, mais pas au bord.
 [gustav-k340e949c]
 gustav: Une pièce de plus est en jeu. À plusieurs, l’attaque est plus facile.
 
-[gustav-k8a1ca8d6]
-gustav: Pas de règle sans exception. Si tu peux gagner quelque chose tout de suite, fais-le. Que joues-tu ?
+[gustav-k6b7024f2]
+gustav: Écoute, ici ça sonne autrement. Si tu peux gagner quelque chose tout de suite, fais-le. Que joues-tu ?
 
 [gustav-kfcb37fce]
 gustav: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, mais pas au bord.
@@ -10001,8 +10001,8 @@ gustav: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, ma
 [gustav-kc93cfc7a]
 gustav: Encore une pièce de plus en jeu. Rejouer la même aurait coûté du temps.
 
-[gustav-k81014163]
-gustav: Pas de règle sans exception. Si la pièce est attaquée, elle peut rejouer. Que joues-tu ?
+[gustav-kf123d75f]
+gustav: Écoute, ici ça sonne autrement. Si la pièce est attaquée, elle peut rejouer. Que joues-tu ?
 
 [gustav-kfeb1023a]
 gustav: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse aussitôt.
@@ -10010,11 +10010,11 @@ gustav: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse
 [gustav-k1c49824e]
 gustav: Ici, aucune autre pièce ne peut attaquer aussitôt ta dame. Tu ne perds pas de temps.
 
-[gustav-k830ad7f7]
-gustav: Pas de règle sans exception. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que joues-tu ?
+[gustav-k327f61c3]
+gustav: Écoute, ici ça sonne autrement. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que joues-tu ?
 
-[gustav-kc49a6fdc]
-gustav: Pas de règle sans exception. Regarde d’abord si le côté de ton roque est déjà attaqué. Que joues-tu ?
+[gustav-k4b471430]
+gustav: Écoute, ici ça sonne autrement. Regarde d’abord si le côté de ton roque est déjà attaqué. Que joues-tu ?
 
 [gustav-k976f003d]
 zeigt: Place un cavalier au centre, ou de façon qu’il attaque deux des cases d4, e4, d5 et e5.
@@ -10023,8 +10023,8 @@ gustav: Place un cavalier au centre, ou de façon qu’il attaque deux des cases
 [gustav-kde9c6c2e]
 gustav: D’ici, ton cavalier agit au centre. Au bord, il aurait au mieux deux fois moins de cases.
 
-[gustav-kac566d90]
-gustav: Pas de règle sans exception. Au bord, le cavalier est bon s’il y menace quelque chose. Que joues-tu ?
+[gustav-k09647fbc]
+gustav: Écoute, ici ça sonne autrement. Au bord, le cavalier est bon s’il y menace quelque chose. Que joues-tu ?
 
 [gustav-k568092c6]
 gustav: Il ne reste que peu de pièces. Amène ton roi vers le centre.
@@ -10032,47 +10032,47 @@ gustav: Il ne reste que peu de pièces. Amène ton roi vers le centre.
 [gustav-k8d86d2a0]
 gustav: En finale, ton roi est une pièce forte. Depuis le centre, il est vite partout.
 
-[gustav-k350e8986]
-gustav: Pas de règle sans exception. Tant qu’il reste des dames ou des tours, attention au mat. Que joues-tu ?
+[gustav-k8bc711ca]
+gustav: Écoute, ici ça sonne autrement. Tant qu’il reste des dames ou des tours, attention au mat. Que joues-tu ?
 
 [gustav-k3153ae4e]
 gustav: Au bord, le roi a moins de cases de fuite. Ici, il ne lui en reste aucune.
 
-[gustav-kc9a4f9cf]
-gustav: Pas de règle sans exception. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que joues-tu ?
+[gustav-ka0712173]
+gustav: Écoute, ici ça sonne autrement. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que joues-tu ?
 
 [gustav-kb1570113]
 gustav: Ton adversaire doit répondre à un échec. C’est pourquoi il vaut la peine de regarder d’abord tous les échecs.
 
-[gustav-ka55b3fe0]
-gustav: Pas de règle sans exception. Parfois, un coup tout calme gagne aussi. Que joues-tu ?
+[gustav-k0e2e2994]
+gustav: Écoute, ici ça sonne autrement. Parfois, un coup tout calme gagne aussi. Que joues-tu ?
 
 [gustav-k5c1427b1]
 gustav: Tu as calculé jusqu’à la dernière prise. C’est seulement là qu’on sait qui a gagné quelque chose.
 
-[gustav-k7f7986b7]
-gustav: Pas de règle sans exception. Un coup intermédiaire peut changer tout le calcul. Que joues-tu ?
+[gustav-k3be53173]
+gustav: Écoute, ici ça sonne autrement. Un coup intermédiaire peut changer tout le calcul. Que joues-tu ?
 
-[gustav-kc53d7ca0]
-gustav: Pas de règle sans exception. Si ton fou menace quelque chose, il peut sortir d’abord. Que joues-tu ?
+[gustav-k33fb06d4]
+gustav: Écoute, ici ça sonne autrement. Si ton fou menace quelque chose, il peut sortir d’abord. Que joues-tu ?
 
 [gustav-k6b36f54d]
 gustav: Pas de coup de pion maintenant. Développe un cavalier ou un fou.
 
-[gustav-k603121f7]
-gustav: Pas de règle sans exception. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que joues-tu ?
+[gustav-k16acfd53]
+gustav: Écoute, ici ça sonne autrement. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que joues-tu ?
 
 [gustav-kca55d2d6]
 gustav: Donne une meilleure case à une pièce de ta première rangée. Les trois pions devant ton roi ne bougent pas.
 
-[gustav-kfe839d65]
-gustav: Pas de règle sans exception. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que joues-tu ?
+[gustav-ka181ae11]
+gustav: Écoute, ici ça sonne autrement. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que joues-tu ?
 
-[gustav-k1a70e522]
-gustav: Pas de règle sans exception. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que joues-tu ?
+[gustav-k44998e06]
+gustav: Écoute, ici ça sonne autrement. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que joues-tu ?
 
-[gustav-k34240f18]
-gustav: Pas de règle sans exception. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que joues-tu ?
+[gustav-k38dde5ec]
+gustav: Écoute, ici ça sonne autrement. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que joues-tu ?
 
 [gustav-kfff941e9]
 gustav: Tu as plus de matériel. Échange une pièce contre une autre de même valeur.
@@ -10080,11 +10080,11 @@ gustav: Tu as plus de matériel. Échange une pièce contre une autre de même v
 [gustav-kc0ad6336]
 gustav: Ton avantage reste, et ton adversaire a moins de pièces pour attaquer.
 
-[gustav-kb798536c]
-gustav: Pas de règle sans exception. N’échange pas vers une finale qui n’est que nulle. Que joues-tu ?
+[gustav-k24469610]
+gustav: Écoute, ici ça sonne autrement. N’échange pas vers une finale qui n’est que nulle. Que joues-tu ?
 
-[gustav-kf90b1409]
-gustav: Pas de règle sans exception. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que joues-tu ?
+[gustav-k2a9ca9d5]
+gustav: Écoute, ici ça sonne autrement. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que joues-tu ?
 
 [gustav-k78f13270]
 gustav: Tu as un pion passé. Avance-le.
@@ -10092,93 +10092,20 @@ gustav: Tu as un pion passé. Avance-le.
 [gustav-k084444d9]
 gustav: Chaque pas rapproche le pion de la promotion. Ton adversaire doit s’en occuper.
 
-[gustav-k4ad7c56a]
-gustav: Pas de règle sans exception. Compte d’abord si ton adversaire est plus rapide. Que joues-tu ?
+[gustav-k3dd7314e]
+gustav: Écoute, ici ça sonne autrement. Compte d’abord si ton adversaire est plus rapide. Que joues-tu ?
 
 [gustav-k8782537b]
 gustav: Ton roi est maintenant dans le carré du pion. S’il court, tu le rattrapes à temps.
 
-[gustav-k440d0a98]
-gustav: Pas de règle sans exception. Regarde qui a le trait et si le pion peut avancer de deux cases. Que joues-tu ?
+[gustav-kafbce46c]
+gustav: Écoute, ici ça sonne autrement. Regarde qui a le trait et si le pion peut avancer de deux cases. Que joues-tu ?
 
-[gustav-k2f39db04]
-gustav: Exactement. Ici, l’exception valait mieux que la règle.
+[gustav-kdef83ca5]
+gustav: Tu as l’oreille fine ! Ici, c’est l’exception qui comptait.
 
-[gustav-k70a85eae]
-gustav: D’abord un exemple. Décide d’abord de tête. Quelle pièce mineure développes-tu sans la mettre au bord ?
-
-[gustav-k7c2f337c]
-zeigt: D’abord un exemple. Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
-gustav: D’abord un exemple. Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre sans affaiblir ton roi.
-
-[gustav-k5eb8c2b7]
-zeigt: D’abord un exemple. Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
-gustav: D’abord un exemple. Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
-
-[gustav-k6d8e304c]
-zeigt: D’abord un exemple. Attaque le pion d5 avec un de tes pions.
-gustav: D’abord un exemple. Attaque le pion D cinq avec un de tes pions.
-
-[gustav-k1f81293b]
-gustav: D’abord un exemple. Mets en jeu une autre pièce mineure vers le centre.
-
-[gustav-kc8ad2b23]
-zeigt: D’abord un exemple. Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
-gustav: D’abord un exemple. Ton cavalier est déjà bien placé en F trois. Développe une autre pièce mineure vers le centre.
-
-[gustav-ke09b9be9]
-zeigt: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
-gustav: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, Cavalier F trois et les fous ?
-
-[gustav-k747b14ca]
-gustav: D’abord un exemple. Quel coup met ton roi en sécurité ?
-
-[gustav-k37cab04a]
-zeigt: D’abord un exemple. Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
-gustav: D’abord un exemple. Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et E cinq.
-
-[gustav-k5d36eaf4]
-gustav: D’abord un exemple. Il ne reste presque plus de pièces. Avance ton roi.
-
-[gustav-k3b7ed9f3]
-gustav: D’abord un exemple. Le roi est au bord. Mate-le en un coup.
-
-[gustav-k940ae1fa]
-gustav: D’abord un exemple. Examine d’abord tous les échecs. Lequel mate ?
-
-[gustav-k2f462f5a]
-zeigt: D’abord un exemple. Les Blancs ont pris en d5. Reprends le pion tout de suite.
-gustav: D’abord un exemple. Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
-
-[gustav-k081b7e82]
-gustav: D’abord un exemple. Quel cavalier développes-tu sans le mettre au bord ?
-
-[gustav-k6259b1f8]
-gustav: D’abord un exemple. Ton pion est au centre. Développe maintenant un cavalier ou un fou.
-
-[gustav-k977a6d45]
-zeigt: D’abord un exemple. Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
-gustav: D’abord un exemple. Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
-
-[gustav-k5bb411fb]
-gustav: D’abord un exemple. Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
-
-[gustav-k9d9d9482]
-gustav: D’abord un exemple. Place ta tour sur une colonne sans pion.
-
-[gustav-k7c25e233]
-gustav: D’abord un exemple. Tu as un cavalier de plus. Échange maintenant les tours.
-
-[gustav-keff7e54a]
-zeigt: D’abord un exemple. Place un cavalier qui défend la case h2.
-gustav: D’abord un exemple. Place un cavalier qui défend la case H deux.
-
-[gustav-k0bfa3318]
-gustav: D’abord un exemple. Il manque une case à ton pion passé. Mène-le au but.
-
-[gustav-kd31fea03]
-zeigt: D’abord un exemple. Le pion b4 vise b1. Entre dans son carré avec ton roi.
-gustav: D’abord un exemple. Le pion B quatre vise B un. Entre dans son carré avec ton roi.
+[gustav-k4079928d]
+gustav: Écoute d’abord comment je m’y prends.
 
 [gustav-k28d95dce]
 zeigt: On vient de prendre en #. Calcule jusqu’au bout : avec quoi reprends-tu ?
@@ -12569,8 +12496,8 @@ erna: Décide d’abord de tête. Quelle pièce mineure développes-tu sans la m
 [erna-k56b35077]
 erna: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[erna-k3cde9b43]
-erna: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
+[erna-k11d86b84]
+erna: Encore une chose, mon petit cœur. Si tu veux seulement replacer une pièce, dis-le avant.
 
 [erna-k60ae690a]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -12580,8 +12507,8 @@ erna: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre san
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 erna: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[erna-k50ff4b21]
-erna: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
+[erna-kbc53bd92]
+erna: Encore une chose, mon petit cœur. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [erna-k5782a0b9]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -12591,8 +12518,8 @@ erna: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 erna: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[erna-k8cd8b4e6]
-erna: À noter : Une pièce sans défense n’est pas toujours en danger.
+[erna-k69986677]
+erna: Encore une chose, mon petit cœur. Une pièce sans défense n’est pas toujours en danger.
 
 [erna-k4dfdc792]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -12602,8 +12529,8 @@ erna: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 erna: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[erna-k47a607b6]
-erna: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
+[erna-kb8ae1211]
+erna: Encore une chose, mon petit cœur. Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [erna-k9d7d02c1]
 erna: Mets en jeu une autre pièce mineure vers le centre.
@@ -12611,8 +12538,8 @@ erna: Mets en jeu une autre pièce mineure vers le centre.
 [erna-kfa6fedd8]
 erna: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[erna-k27d0d7a9]
-erna: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
+[erna-k1694b77a]
+erna: Encore une chose, mon petit cœur. Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [erna-kb5cd3765]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -12621,8 +12548,8 @@ erna: Ton cavalier est déjà bien placé en F trois. Développe une autre pièc
 [erna-kc3bc7627]
 erna: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[erna-k9aa26154]
-erna: À noter : Si la pièce est attaquée, elle peut rejouer.
+[erna-k541de189]
+erna: Encore une chose, mon petit cœur. Si la pièce est attaquée, elle peut rejouer.
 
 [erna-k7a2799b3]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -12632,8 +12559,8 @@ erna: Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, 
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 erna: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[erna-k0e88dd54]
-erna: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
+[erna-kc565c49d]
+erna: Encore une chose, mon petit cœur. Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [erna-k99acdef8]
 erna: Quel coup met ton roi en sécurité ?
@@ -12641,8 +12568,8 @@ erna: Quel coup met ton roi en sécurité ?
 [erna-kd937b2f9]
 erna: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[erna-kbb3a4715]
-erna: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
+[erna-k57cecd0c]
+erna: Encore une chose, mon petit cœur. Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [erna-k1a05e510]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -12652,8 +12579,8 @@ erna: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 erna: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[erna-k26fbabd3]
-erna: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
+[erna-ke78c4578]
+erna: Encore une chose, mon petit cœur. Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [erna-k532a7c02]
 erna: Il ne reste presque plus de pièces. Avance ton roi.
@@ -12661,8 +12588,8 @@ erna: Il ne reste presque plus de pièces. Avance ton roi.
 [erna-k03d39361]
 erna: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[erna-k93b4c9a7]
-erna: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
+[erna-k3b76a662]
+erna: Encore une chose, mon petit cœur. Tant qu’il reste des dames ou des tours, attention au mat.
 
 [erna-k8455c445]
 erna: Le roi est au bord. Mate-le en un coup.
@@ -12671,8 +12598,8 @@ erna: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 erna: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[erna-k1afa39fe]
-erna: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
+[erna-k8001a0ad]
+erna: Encore une chose, mon petit cœur. Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [erna-k25a2ff94]
 erna: Examine d’abord tous les échecs. Lequel mate ?
@@ -12681,8 +12608,8 @@ erna: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 erna: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[erna-k4675f4e1]
-erna: À noter : Parfois, un coup tout calme gagne aussi.
+[erna-k78e76760]
+erna: Encore une chose, mon petit cœur. Parfois, un coup tout calme gagne aussi.
 
 [erna-ka50f3540]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -12692,8 +12619,8 @@ erna: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 erna: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[erna-k30b2e7fa]
-erna: À noter : Un coup intermédiaire peut changer tout le calcul.
+[erna-k44ed64ad]
+erna: Encore une chose, mon petit cœur. Un coup intermédiaire peut changer tout le calcul.
 
 [erna-kf133fb40]
 erna: Quel cavalier développes-tu sans le mettre au bord ?
@@ -12701,8 +12628,8 @@ erna: Quel cavalier développes-tu sans le mettre au bord ?
 [erna-k50c04a1b]
 erna: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[erna-k00d19ac1]
-erna: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
+[erna-kd20cb1c0]
+erna: Encore une chose, mon petit cœur. Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [erna-kefc55b7e]
 erna: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -12710,8 +12637,8 @@ erna: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [erna-k46a40d64]
 erna: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[erna-kc01d9dec]
-erna: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
+[erna-k9ae5468d]
+erna: Encore une chose, mon petit cœur. Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [erna-k6012a263]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -12720,8 +12647,8 @@ erna: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
 [erna-k712a7320]
 erna: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[erna-k14e59460]
-erna: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
+[erna-k3f55f05f]
+erna: Encore une chose, mon petit cœur. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [erna-ke24629c9]
 erna: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -12729,8 +12656,8 @@ erna: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
 [erna-kaa4c1ee3]
 erna: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[erna-kc392fe67]
-erna: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
+[erna-k95a1026e]
+erna: Encore une chose, mon petit cœur. Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [erna-kdd655384]
 erna: Place ta tour sur une colonne sans pion.
@@ -12738,8 +12665,8 @@ erna: Place ta tour sur une colonne sans pion.
 [erna-ka5f0c2f3]
 erna: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[erna-k22eedd0f]
-erna: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
+[erna-kee596248]
+erna: Encore une chose, mon petit cœur. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [erna-k12937c29]
 erna: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -12747,8 +12674,8 @@ erna: Tu as un cavalier de plus. Échange maintenant les tours.
 [erna-k6effe68e]
 erna: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[erna-kb0e49597]
-erna: À noter : N’échange pas vers une finale qui n’est que nulle.
+[erna-k4f23864c]
+erna: Encore une chose, mon petit cœur. N’échange pas vers une finale qui n’est que nulle.
 
 [erna-k66fb2fe0]
 zeigt: Place un cavalier qui défend la case h2.
@@ -12758,8 +12685,8 @@ erna: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 erna: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[erna-k4d299934]
-erna: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
+[erna-kbbd93963]
+erna: Encore une chose, mon petit cœur. Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [erna-k54a2854e]
 erna: Il manque une case à ton pion passé. Mène-le au but.
@@ -12767,8 +12694,8 @@ erna: Il manque une case à ton pion passé. Mène-le au but.
 [erna-k57913863]
 erna: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[erna-kd15ccd15]
-erna: À noter : Compte d’abord si ton adversaire est plus rapide.
+[erna-ke50e5666]
+erna: Encore une chose, mon petit cœur. Compte d’abord si ton adversaire est plus rapide.
 
 [erna-kd9d00921]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -12778,8 +12705,8 @@ erna: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 erna: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[erna-k1a93d5ed]
-erna: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
+[erna-ke6a430a8]
+erna: Encore une chose, mon petit cœur. Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [erna-kfe01964f]
 erna: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quelle prise est bonne ?
@@ -12787,8 +12714,8 @@ erna: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quelle 
 [erna-k3b6ea821]
 erna: Bon choix. En tournoi, pièce touchée, pièce jouée. On réfléchit donc avant de tendre la main.
 
-[erna-k32c2d616]
-erna: Pas de règle sans exception. Si tu veux seulement replacer une pièce, dis-le avant. Que joues-tu ?
+[erna-kb65f6071]
+erna: Parfois, il faut faire autrement, mon petit cœur. Si tu veux seulement replacer une pièce, dis-le avant. Que joues-tu ?
 
 [erna-kd48ac091]
 erna: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
@@ -12796,8 +12723,8 @@ erna: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
 [erna-k02d5ddb3]
 erna: Tu as vu ce que ton adversaire préparait. Maintenant, cela ne marche plus.
 
-[erna-k4540f0a0]
-erna: Pas de règle sans exception. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que joues-tu ?
+[erna-kce85ca9b]
+erna: Parfois, il faut faire autrement, mon petit cœur. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que joues-tu ?
 
 [erna-kf50b8495]
 erna: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
@@ -12805,8 +12732,8 @@ erna: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
 [erna-ke6146ac8]
 erna: Personne ne défendait cette pièce. Tu la gagnes sans rien donner.
 
-[erna-kd1039a43]
-erna: Pas de règle sans exception. Une pièce sans défense n’est pas toujours en danger. Que joues-tu ?
+[erna-kb11d8f92]
+erna: Parfois, il faut faire autrement, mon petit cœur. Une pièce sans défense n’est pas toujours en danger. Que joues-tu ?
 
 [erna-ka85bf086]
 erna: Avance un pion au centre, ou de façon qu’il y attaque une case.
@@ -12814,8 +12741,8 @@ erna: Avance un pion au centre, ou de façon qu’il y attaque une case.
 [erna-k2abf32c9]
 erna: Ton pion fait pression sur le centre. De là, tes pièces rejoignent chaque aile au plus vite.
 
-[erna-kdd7b2431]
-erna: Pas de règle sans exception. Des pièces éloignées peuvent aussi faire pression sur le centre. Que joues-tu ?
+[erna-k79ad8fe2]
+erna: Parfois, il faut faire autrement, mon petit cœur. Des pièces éloignées peuvent aussi faire pression sur le centre. Que joues-tu ?
 
 [erna-k6e808575]
 erna: Mets en jeu un cavalier ou un fou, mais pas au bord.
@@ -12823,8 +12750,8 @@ erna: Mets en jeu un cavalier ou un fou, mais pas au bord.
 [erna-ke0b02036]
 erna: Une pièce de plus est en jeu. À plusieurs, l’attaque est plus facile.
 
-[erna-k243e4064]
-erna: Pas de règle sans exception. Si tu peux gagner quelque chose tout de suite, fais-le. Que joues-tu ?
+[erna-k9a034503]
+erna: Parfois, il faut faire autrement, mon petit cœur. Si tu peux gagner quelque chose tout de suite, fais-le. Que joues-tu ?
 
 [erna-kb862d95c]
 erna: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, mais pas au bord.
@@ -12832,8 +12759,8 @@ erna: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, mais
 [erna-k20b14f30]
 erna: Encore une pièce de plus en jeu. Rejouer la même aurait coûté du temps.
 
-[erna-k2b10faa1]
-erna: Pas de règle sans exception. Si la pièce est attaquée, elle peut rejouer. Que joues-tu ?
+[erna-kd73be8ec]
+erna: Parfois, il faut faire autrement, mon petit cœur. Si la pièce est attaquée, elle peut rejouer. Que joues-tu ?
 
 [erna-k5da5a4d4]
 erna: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse aussitôt.
@@ -12841,11 +12768,11 @@ erna: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse a
 [erna-k78d7153c]
 erna: Ici, aucune autre pièce ne peut attaquer aussitôt ta dame. Tu ne perds pas de temps.
 
-[erna-kf8794e09]
-erna: Pas de règle sans exception. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que joues-tu ?
+[erna-k43ecbb8c]
+erna: Parfois, il faut faire autrement, mon petit cœur. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que joues-tu ?
 
-[erna-k3f7f9ace]
-erna: Pas de règle sans exception. Regarde d’abord si le côté de ton roque est déjà attaqué. Que joues-tu ?
+[erna-k585fa137]
+erna: Parfois, il faut faire autrement, mon petit cœur. Regarde d’abord si le côté de ton roque est déjà attaqué. Que joues-tu ?
 
 [erna-kcca04673]
 zeigt: Place un cavalier au centre, ou de façon qu’il attaque deux des cases d4, e4, d5 et e5.
@@ -12854,8 +12781,8 @@ erna: Place un cavalier au centre, ou de façon qu’il attaque deux des cases D
 [erna-k832fc3b8]
 erna: D’ici, ton cavalier agit au centre. Au bord, il aurait au mieux deux fois moins de cases.
 
-[erna-ke949b4ca]
-erna: Pas de règle sans exception. Au bord, le cavalier est bon s’il y menace quelque chose. Que joues-tu ?
+[erna-kc9fc8519]
+erna: Parfois, il faut faire autrement, mon petit cœur. Au bord, le cavalier est bon s’il y menace quelque chose. Que joues-tu ?
 
 [erna-k074ebd3c]
 erna: Il ne reste que peu de pièces. Amène ton roi vers le centre.
@@ -12863,47 +12790,47 @@ erna: Il ne reste que peu de pièces. Amène ton roi vers le centre.
 [erna-k986f715a]
 erna: En finale, ton roi est une pièce forte. Depuis le centre, il est vite partout.
 
-[erna-k117f5890]
-erna: Pas de règle sans exception. Tant qu’il reste des dames ou des tours, attention au mat. Que joues-tu ?
+[erna-k5c25ba75]
+erna: Parfois, il faut faire autrement, mon petit cœur. Tant qu’il reste des dames ou des tours, attention au mat. Que joues-tu ?
 
 [erna-k18ecd360]
 erna: Au bord, le roi a moins de cases de fuite. Ici, il ne lui en reste aucune.
 
-[erna-kf48752b5]
-erna: Pas de règle sans exception. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que joues-tu ?
+[erna-k733bda62]
+erna: Parfois, il faut faire autrement, mon petit cœur. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que joues-tu ?
 
 [erna-ke284e7ad]
 erna: Ton adversaire doit répondre à un échec. C’est pourquoi il vaut la peine de regarder d’abord tous les échecs.
 
-[erna-k631e0cca]
-erna: Pas de règle sans exception. Parfois, un coup tout calme gagne aussi. Que joues-tu ?
+[erna-kc2b0ce73]
+erna: Parfois, il faut faire autrement, mon petit cœur. Parfois, un coup tout calme gagne aussi. Que joues-tu ?
 
 [erna-k7c0b14cb]
 erna: Tu as calculé jusqu’à la dernière prise. C’est seulement là qu’on sait qui a gagné quelque chose.
 
-[erna-k46526c4d]
-erna: Pas de règle sans exception. Un coup intermédiaire peut changer tout le calcul. Que joues-tu ?
+[erna-k63e73536]
+erna: Parfois, il faut faire autrement, mon petit cœur. Un coup intermédiaire peut changer tout le calcul. Que joues-tu ?
 
-[erna-kf25eb8e2]
-erna: Pas de règle sans exception. Si ton fou menace quelque chose, il peut sortir d’abord. Que joues-tu ?
+[erna-k9f19a5f3]
+erna: Parfois, il faut faire autrement, mon petit cœur. Si ton fou menace quelque chose, il peut sortir d’abord. Que joues-tu ?
 
 [erna-ka1520383]
 erna: Pas de coup de pion maintenant. Développe un cavalier ou un fou.
 
-[erna-k07eae0d1]
-erna: Pas de règle sans exception. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que joues-tu ?
+[erna-kd99ede64]
+erna: Parfois, il faut faire autrement, mon petit cœur. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que joues-tu ?
 
 [erna-kb69203c0]
 erna: Donne une meilleure case à une pièce de ta première rangée. Les trois pions devant ton roi ne bougent pas.
 
-[erna-k188a323b]
-erna: Pas de règle sans exception. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que joues-tu ?
+[erna-k10ba2e18]
+erna: Parfois, il faut faire autrement, mon petit cœur. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que joues-tu ?
 
-[erna-k18e7f410]
-erna: Pas de règle sans exception. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que joues-tu ?
+[erna-kebf90615]
+erna: Parfois, il faut faire autrement, mon petit cœur. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que joues-tu ?
 
-[erna-k095096f6]
-erna: Pas de règle sans exception. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que joues-tu ?
+[erna-k7877bf7d]
+erna: Parfois, il faut faire autrement, mon petit cœur. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que joues-tu ?
 
 [erna-k4e6a5733]
 erna: Tu as plus de matériel. Échange une pièce contre une autre de même valeur.
@@ -12911,11 +12838,11 @@ erna: Tu as plus de matériel. Échange une pièce contre une autre de même val
 [erna-k96dfe75c]
 erna: Ton avantage reste, et ton adversaire a moins de pièces pour attaquer.
 
-[erna-k1f6d6276]
-erna: Pas de règle sans exception. N’échange pas vers une finale qui n’est que nulle. Que joues-tu ?
+[erna-k8ac3e455]
+erna: Parfois, il faut faire autrement, mon petit cœur. N’échange pas vers une finale qui n’est que nulle. Que joues-tu ?
 
-[erna-k5c25664b]
-erna: Pas de règle sans exception. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que joues-tu ?
+[erna-kf2fde7dc]
+erna: Parfois, il faut faire autrement, mon petit cœur. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que joues-tu ?
 
 [erna-kc0d2159e]
 erna: Tu as un pion passé. Avance-le.
@@ -12923,93 +12850,20 @@ erna: Tu as un pion passé. Avance-le.
 [erna-kd5e8550f]
 erna: Chaque pas rapproche le pion de la promotion. Ton adversaire doit s’en occuper.
 
-[erna-k57585f78]
-erna: Pas de règle sans exception. Compte d’abord si ton adversaire est plus rapide. Que joues-tu ?
+[erna-k4e5df357]
+erna: Parfois, il faut faire autrement, mon petit cœur. Compte d’abord si ton adversaire est plus rapide. Que joues-tu ?
 
 [erna-k4314b109]
 erna: Ton roi est maintenant dans le carré du pion. S’il court, tu le rattrapes à temps.
 
-[erna-k13986c42]
-erna: Pas de règle sans exception. Regarde qui a le trait et si le pion peut avancer de deux cases. Que joues-tu ?
+[erna-ka019e85f]
+erna: Parfois, il faut faire autrement, mon petit cœur. Regarde qui a le trait et si le pion peut avancer de deux cases. Que joues-tu ?
 
-[erna-k9f56dfc6]
-erna: Exactement. Ici, l’exception valait mieux que la règle.
+[erna-k95398061]
+erna: Tu vois, mon petit cœur, on peut aussi faire autrement.
 
-[erna-k9f8fd074]
-erna: D’abord un exemple. Décide d’abord de tête. Quelle pièce mineure développes-tu sans la mettre au bord ?
-
-[erna-k066f5c52]
-zeigt: D’abord un exemple. Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
-erna: D’abord un exemple. Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre sans affaiblir ton roi.
-
-[erna-k62699d51]
-zeigt: D’abord un exemple. Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
-erna: D’abord un exemple. Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
-
-[erna-kc34940da]
-zeigt: D’abord un exemple. Attaque le pion d5 avec un de tes pions.
-erna: D’abord un exemple. Attaque le pion D cinq avec un de tes pions.
-
-[erna-k9c16dfa9]
-erna: D’abord un exemple. Mets en jeu une autre pièce mineure vers le centre.
-
-[erna-k00a910bd]
-zeigt: D’abord un exemple. Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
-erna: D’abord un exemple. Ton cavalier est déjà bien placé en F trois. Développe une autre pièce mineure vers le centre.
-
-[erna-k91811a7b]
-zeigt: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
-erna: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, Cavalier F trois et les fous ?
-
-[erna-k0fbbe190]
-erna: D’abord un exemple. Quel coup met ton roi en sécurité ?
-
-[erna-k79d5bf08]
-zeigt: D’abord un exemple. Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
-erna: D’abord un exemple. Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et E cinq.
-
-[erna-k9548e8fa]
-erna: D’abord un exemple. Il ne reste presque plus de pièces. Avance ton roi.
-
-[erna-k74f5193d]
-erna: D’abord un exemple. Le roi est au bord. Mate-le en un coup.
-
-[erna-kafeca93c]
-erna: D’abord un exemple. Examine d’abord tous les échecs. Lequel mate ?
-
-[erna-kfac76938]
-zeigt: D’abord un exemple. Les Blancs ont pris en d5. Reprends le pion tout de suite.
-erna: D’abord un exemple. Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
-
-[erna-k91125058]
-erna: D’abord un exemple. Quel cavalier développes-tu sans le mettre au bord ?
-
-[erna-ka4ddcb06]
-erna: D’abord un exemple. Ton pion est au centre. Développe maintenant un cavalier ou un fou.
-
-[erna-k21d2579b]
-zeigt: D’abord un exemple. Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
-erna: D’abord un exemple. Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
-
-[erna-k8efa71c1]
-erna: D’abord un exemple. Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
-
-[erna-k23ab729c]
-erna: D’abord un exemple. Place ta tour sur une colonne sans pion.
-
-[erna-kb3621b61]
-erna: D’abord un exemple. Tu as un cavalier de plus. Échange maintenant les tours.
-
-[erna-kbfa295b8]
-zeigt: D’abord un exemple. Place un cavalier qui défend la case h2.
-erna: D’abord un exemple. Place un cavalier qui défend la case H deux.
-
-[erna-k4cb229e6]
-erna: D’abord un exemple. Il manque une case à ton pion passé. Mène-le au but.
-
-[erna-kccd692f9]
-zeigt: D’abord un exemple. Le pion b4 vise b1. Entre dans son carré avec ton roi.
-erna: D’abord un exemple. Le pion B quatre vise B un. Entre dans son carré avec ton roi.
+[erna-kf19cf925]
+erna: Je te montre une fois, mon petit cœur.
 
 [erna-kf77ebcc8]
 zeigt: On vient de prendre en #. Calcule jusqu’au bout : avec quoi reprends-tu ?
@@ -15400,8 +15254,8 @@ theo: Décide d’abord de tête. Quelle pièce mineure développes-tu sans la m
 [theo-k6121e941]
 theo: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[theo-k154b41b9]
-theo: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
+[theo-k715c0f29]
+theo: Il y a quand même un détail. Si tu veux seulement replacer une pièce, dis-le avant.
 
 [theo-k354a6d94]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -15411,8 +15265,8 @@ theo: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre san
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 theo: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[theo-kcc6a434f]
-theo: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
+[theo-kf165fd3f]
+theo: Il y a quand même un détail. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [theo-k7794df1f]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -15422,8 +15276,8 @@ theo: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 theo: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[theo-ke1822d58]
-theo: À noter : Une pièce sans défense n’est pas toujours en danger.
+[theo-k96536d48]
+theo: Il y a quand même un détail. Une pièce sans défense n’est pas toujours en danger.
 
 [theo-k3efea5e4]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -15433,8 +15287,8 @@ theo: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 theo: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[theo-kd7477de0]
-theo: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
+[theo-kb5f4b7d0]
+theo: Il y a quand même un détail. Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [theo-k3fa41613]
 theo: Mets en jeu une autre pièce mineure vers le centre.
@@ -15442,8 +15296,8 @@ theo: Mets en jeu une autre pièce mineure vers le centre.
 [theo-k7b16e8f2]
 theo: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[theo-kebb98a6b]
-theo: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
+[theo-k7f82d25b]
+theo: Il y a quand même un détail. Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [theo-ke900da4b]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -15452,8 +15306,8 @@ theo: Ton cavalier est déjà bien placé en F trois. Développe une autre pièc
 [theo-k35601211]
 theo: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[theo-k06d3b486]
-theo: À noter : Si la pièce est attaquée, elle peut rejouer.
+[theo-k8a50da76]
+theo: Il y a quand même un détail. Si la pièce est attaquée, elle peut rejouer.
 
 [theo-k591ac0e1]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -15463,8 +15317,8 @@ theo: Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, 
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 theo: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[theo-k41c0386a]
-theo: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
+[theo-ka4b91b1a]
+theo: Il y a quand même un détail. Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [theo-k89a42952]
 theo: Quel coup met ton roi en sécurité ?
@@ -15472,8 +15326,8 @@ theo: Quel coup met ton roi en sécurité ?
 [theo-k2c4a84cf]
 theo: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[theo-k9ec0e5eb]
-theo: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
+[theo-k358db43b]
+theo: Il y a quand même un détail. Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [theo-k8d516bf2]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -15483,8 +15337,8 @@ theo: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 theo: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[theo-kd81ea339]
-theo: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
+[theo-k0eedc8c9]
+theo: Il y a quand même un détail. Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [theo-k13e2ab9c]
 theo: Il ne reste presque plus de pièces. Avance ton roi.
@@ -15492,8 +15346,8 @@ theo: Il ne reste presque plus de pièces. Avance ton roi.
 [theo-k7651e5a7]
 theo: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[theo-k2baab24d]
-theo: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
+[theo-ke5fcc69d]
+theo: Il y a quand même un détail. Tant qu’il reste des dames ou des tours, attention au mat.
 
 [theo-k2e004f7b]
 theo: Le roi est au bord. Mate-le en un coup.
@@ -15502,8 +15356,8 @@ theo: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 theo: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[theo-k41fbdf80]
-theo: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
+[theo-k99c66790]
+theo: Il y a quand même un détail. Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [theo-kc280c2d2]
 theo: Examine d’abord tous les échecs. Lequel mate ?
@@ -15512,8 +15366,8 @@ theo: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 theo: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[theo-k7763fecf]
-theo: À noter : Parfois, un coup tout calme gagne aussi.
+[theo-k2b37be3f]
+theo: Il y a quand même un détail. Parfois, un coup tout calme gagne aussi.
 
 [theo-ke15e1c62]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -15523,8 +15377,8 @@ theo: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 theo: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[theo-kabc1aebc]
-theo: À noter : Un coup intermédiaire peut changer tout le calcul.
+[theo-k56a44ecc]
+theo: Il y a quand même un détail. Un coup intermédiaire peut changer tout le calcul.
 
 [theo-kf658ff2a]
 theo: Quel cavalier développes-tu sans le mettre au bord ?
@@ -15532,8 +15386,8 @@ theo: Quel cavalier développes-tu sans le mettre au bord ?
 [theo-k0b37b0b9]
 theo: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[theo-kd8f8443f]
-theo: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
+[theo-ke445044f]
+theo: Il y a quand même un détail. Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [theo-kc8443230]
 theo: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -15541,8 +15395,8 @@ theo: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [theo-kdbec5276]
 theo: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[theo-k16e82cda]
-theo: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
+[theo-k21af49ea]
+theo: Il y a quand même un détail. Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [theo-kd12e518d]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -15551,8 +15405,8 @@ theo: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
 [theo-kcafd7d9e]
 theo: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[theo-k7ce93bba]
-theo: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
+[theo-k05edab6a]
+theo: Il y a quand même un détail. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [theo-k4a1671e3]
 theo: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -15560,8 +15414,8 @@ theo: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
 [theo-k9f4044a9]
 theo: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[theo-kbf684cf1]
-theo: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
+[theo-ke6e03781]
+theo: Il y a quand même un détail. Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [theo-k9526f9ca]
 theo: Place ta tour sur une colonne sans pion.
@@ -15569,8 +15423,8 @@ theo: Place ta tour sur une colonne sans pion.
 [theo-kd64e893d]
 theo: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[theo-k4ef6a729]
-theo: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
+[theo-k161c9c19]
+theo: Il y a quand même un détail. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [theo-kdae1fadb]
 theo: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -15578,8 +15432,8 @@ theo: Tu as un cavalier de plus. Échange maintenant les tours.
 [theo-k5c6bd5c0]
 theo: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[theo-ke059eedd]
-theo: À noter : N’échange pas vers une finale qui n’est que nulle.
+[theo-kc799fd4d]
+theo: Il y a quand même un détail. N’échange pas vers une finale qui n’est que nulle.
 
 [theo-kb12a3372]
 zeigt: Place un cavalier qui défend la case h2.
@@ -15589,8 +15443,8 @@ theo: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 theo: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[theo-kf7f71cea]
-theo: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
+[theo-kd4e5601a]
+theo: Il y a quand même un détail. Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [theo-k41e841c0]
 theo: Il manque une case à ton pion passé. Mène-le au but.
@@ -15598,8 +15452,8 @@ theo: Il manque une case à ton pion passé. Mène-le au but.
 [theo-kac74f2c5]
 theo: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[theo-k50731c77]
-theo: À noter : Compte d’abord si ton adversaire est plus rapide.
+[theo-kcb9e98e7]
+theo: Il y a quand même un détail. Compte d’abord si ton adversaire est plus rapide.
 
 [theo-k1ed317ab]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -15609,8 +15463,8 @@ theo: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 theo: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[theo-kbb3fe103]
-theo: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
+[theo-k13de74d3]
+theo: Il y a quand même un détail. Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [theo-kde2e8d35]
 theo: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quelle prise est bonne ?
@@ -15618,8 +15472,8 @@ theo: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quelle 
 [theo-kbc83ce87]
 theo: Bon choix. En tournoi, pièce touchée, pièce jouée. On réfléchit donc avant de tendre la main.
 
-[theo-kde19ef5c]
-theo: Pas de règle sans exception. Si tu veux seulement replacer une pièce, dis-le avant. Que joues-tu ?
+[theo-ka1286079]
+theo: Attention, ici c’est différent. Si tu veux seulement replacer une pièce, dis-le avant. Que joues-tu ?
 
 [theo-kfb1fbcb3]
 theo: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
@@ -15627,8 +15481,8 @@ theo: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
 [theo-kd33aa281]
 theo: Tu as vu ce que ton adversaire préparait. Maintenant, cela ne marche plus.
 
-[theo-k8e985ad6]
-theo: Pas de règle sans exception. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que joues-tu ?
+[theo-k01a13a03]
+theo: Attention, ici c’est différent. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que joues-tu ?
 
 [theo-kfe21991f]
 theo: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
@@ -15636,8 +15490,8 @@ theo: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
 [theo-ka7ea17b2]
 theo: Personne ne défendait cette pièce. Tu la gagnes sans rien donner.
 
-[theo-k00f755c5]
-theo: Pas de règle sans exception. Une pièce sans défense n’est pas toujours en danger. Que joues-tu ?
+[theo-k8793eeba]
+theo: Attention, ici c’est différent. Une pièce sans défense n’est pas toujours en danger. Que joues-tu ?
 
 [theo-k95b3e570]
 theo: Avance un pion au centre, ou de façon qu’il y attaque une case.
@@ -15645,8 +15499,8 @@ theo: Avance un pion au centre, ou de façon qu’il y attaque une case.
 [theo-kb5abec4f]
 theo: Ton pion fait pression sur le centre. De là, tes pièces rejoignent chaque aile au plus vite.
 
-[theo-k6c304943]
-theo: Pas de règle sans exception. Des pièces éloignées peuvent aussi faire pression sur le centre. Que joues-tu ?
+[theo-kd221f9ea]
+theo: Attention, ici c’est différent. Des pièces éloignées peuvent aussi faire pression sur le centre. Que joues-tu ?
 
 [theo-k9701834b]
 theo: Mets en jeu un cavalier ou un fou, mais pas au bord.
@@ -15654,8 +15508,8 @@ theo: Mets en jeu un cavalier ou un fou, mais pas au bord.
 [theo-k29a1c0a4]
 theo: Une pièce de plus est en jeu. À plusieurs, l’attaque est plus facile.
 
-[theo-k66f99f5e]
-theo: Pas de règle sans exception. Si tu peux gagner quelque chose tout de suite, fais-le. Que joues-tu ?
+[theo-kb2140e0b]
+theo: Attention, ici c’est différent. Si tu peux gagner quelque chose tout de suite, fais-le. Que joues-tu ?
 
 [theo-k83e71c06]
 theo: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, mais pas au bord.
@@ -15663,8 +15517,8 @@ theo: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, mais
 [theo-kdc31ad72]
 theo: Encore une pièce de plus en jeu. Rejouer la même aurait coûté du temps.
 
-[theo-kc03b5d3b]
-theo: Pas de règle sans exception. Si la pièce est attaquée, elle peut rejouer. Que joues-tu ?
+[theo-k2e971224]
+theo: Attention, ici c’est différent. Si la pièce est attaquée, elle peut rejouer. Que joues-tu ?
 
 [theo-k0d242172]
 theo: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse aussitôt.
@@ -15672,11 +15526,11 @@ theo: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse a
 [theo-k4469a076]
 theo: Ici, aucune autre pièce ne peut attaquer aussitôt ta dame. Tu ne perds pas de temps.
 
-[theo-k4a0ad6bf]
-theo: Pas de règle sans exception. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que joues-tu ?
+[theo-kea6d18d4]
+theo: Attention, ici c’est différent. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que joues-tu ?
 
-[theo-k5def0264]
-theo: Pas de règle sans exception. Regarde d’abord si le côté de ton roque est déjà attaqué. Que joues-tu ?
+[theo-k36c2ca3f]
+theo: Attention, ici c’est différent. Regarde d’abord si le côté de ton roque est déjà attaqué. Que joues-tu ?
 
 [theo-kf88bff55]
 zeigt: Place un cavalier au centre, ou de façon qu’il attaque deux des cases d4, e4, d5 et e5.
@@ -15685,8 +15539,8 @@ theo: Place un cavalier au centre, ou de façon qu’il attaque deux des cases D
 [theo-kd7a974a6]
 theo: D’ici, ton cavalier agit au centre. Au bord, il aurait au mieux deux fois moins de cases.
 
-[theo-kcf0e3918]
-theo: Pas de règle sans exception. Au bord, le cavalier est bon s’il y menace quelque chose. Que joues-tu ?
+[theo-k8ac1ec41]
+theo: Attention, ici c’est différent. Au bord, le cavalier est bon s’il y menace quelque chose. Que joues-tu ?
 
 [theo-k5d2a49be]
 theo: Il ne reste que peu de pièces. Amène ton roi vers le centre.
@@ -15694,47 +15548,47 @@ theo: Il ne reste que peu de pièces. Amène ton roi vers le centre.
 [theo-kdf308138]
 theo: En finale, ton roi est une pièce forte. Depuis le centre, il est vite partout.
 
-[theo-k5f487cae]
-theo: Pas de règle sans exception. Tant qu’il reste des dames ou des tours, attention au mat. Que joues-tu ?
+[theo-kdfc0827d]
+theo: Attention, ici c’est différent. Tant qu’il reste des dames ou des tours, attention au mat. Que joues-tu ?
 
 [theo-k99492b06]
 theo: Au bord, le roi a moins de cases de fuite. Ici, il ne lui en reste aucune.
 
-[theo-k21a034c7]
-theo: Pas de règle sans exception. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que joues-tu ?
+[theo-k63a6697a]
+theo: Attention, ici c’est différent. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que joues-tu ?
 
 [theo-k8b9f41fb]
 theo: Ton adversaire doit répondre à un échec. C’est pourquoi il vaut la peine de regarder d’abord tous les échecs.
 
-[theo-k88ac6138]
-theo: Pas de règle sans exception. Parfois, un coup tout calme gagne aussi. Que joues-tu ?
+[theo-k76c362ab]
+theo: Attention, ici c’est différent. Parfois, un coup tout calme gagne aussi. Que joues-tu ?
 
 [theo-k2fe68599]
 theo: Tu as calculé jusqu’à la dernière prise. C’est seulement là qu’on sait qui a gagné quelque chose.
 
-[theo-kf9d338bf]
-theo: Pas de règle sans exception. Un coup intermédiaire peut changer tout le calcul. Que joues-tu ?
+[theo-kcda7f05e]
+theo: Attention, ici c’est différent. Un coup intermédiaire peut changer tout le calcul. Que joues-tu ?
 
-[theo-k9d014078]
-theo: Pas de règle sans exception. Si ton fou menace quelque chose, il peut sortir d’abord. Que joues-tu ?
+[theo-kb0237cab]
+theo: Attention, ici c’est différent. Si ton fou menace quelque chose, il peut sortir d’abord. Que joues-tu ?
 
 [theo-kf5583635]
 theo: Pas de coup de pion maintenant. Développe un cavalier ou un fou.
 
-[theo-kb1444eef]
-theo: Pas de règle sans exception. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que joues-tu ?
+[theo-kf8baf53c]
+theo: Attention, ici c’est différent. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que joues-tu ?
 
 [theo-kf79f35ae]
 theo: Donne une meilleure case à une pièce de ta première rangée. Les trois pions devant ton roi ne bougent pas.
 
-[theo-k560b1a3d]
-theo: Pas de règle sans exception. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que joues-tu ?
+[theo-kfab83970]
+theo: Attention, ici c’est différent. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que joues-tu ?
 
-[theo-k87b55a5a]
-theo: Pas de règle sans exception. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que joues-tu ?
+[theo-k9410aacd]
+theo: Attention, ici c’est différent. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que joues-tu ?
 
-[theo-k1b5c2a10]
-theo: Pas de règle sans exception. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que joues-tu ?
+[theo-k0fe7f135]
+theo: Attention, ici c’est différent. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que joues-tu ?
 
 [theo-k6b4b7141]
 theo: Tu as plus de matériel. Échange une pièce contre une autre de même valeur.
@@ -15742,11 +15596,11 @@ theo: Tu as plus de matériel. Échange une pièce contre une autre de même val
 [theo-k729b9dae]
 theo: Ton avantage reste, et ton adversaire a moins de pièces pour attaquer.
 
-[theo-kb25a4284]
-theo: Pas de règle sans exception. N’échange pas vers une finale qui n’est que nulle. Que joues-tu ?
+[theo-k2a62f46d]
+theo: Attention, ici c’est différent. N’échange pas vers une finale qui n’est que nulle. Que joues-tu ?
 
-[theo-k6bf51631]
-theo: Pas de règle sans exception. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que joues-tu ?
+[theo-ke4ba7844]
+theo: Attention, ici c’est différent. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que joues-tu ?
 
 [theo-k3845af88]
 theo: Tu as un pion passé. Avance-le.
@@ -15754,93 +15608,20 @@ theo: Tu as un pion passé. Avance-le.
 [theo-ka1231221]
 theo: Chaque pas rapproche le pion de la promotion. Ton adversaire doit s’en occuper.
 
-[theo-k7caf0b32]
-theo: Pas de règle sans exception. Compte d’abord si ton adversaire est plus rapide. Que joues-tu ?
+[theo-kd08eb69f]
+theo: Attention, ici c’est différent. Compte d’abord si ton adversaire est plus rapide. Que joues-tu ?
 
 [theo-kc5caecd3]
 theo: Ton roi est maintenant dans le carré du pion. S’il court, tu le rattrapes à temps.
 
-[theo-kc6a7dab0]
-theo: Pas de règle sans exception. Regarde qui a le trait et si le pion peut avancer de deux cases. Que joues-tu ?
+[theo-kbf222bb7]
+theo: Attention, ici c’est différent. Regarde qui a le trait et si le pion peut avancer de deux cases. Que joues-tu ?
 
-[theo-kfb4259dc]
-theo: Exactement. Ici, l’exception valait mieux que la règle.
+[theo-ka6f072a3]
+theo: Super, tu as repéré l’exception !
 
-[theo-kf2eeb4c6]
-theo: D’abord un exemple. Décide d’abord de tête. Quelle pièce mineure développes-tu sans la mettre au bord ?
-
-[theo-k71430f04]
-zeigt: D’abord un exemple. Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
-theo: D’abord un exemple. Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre sans affaiblir ton roi.
-
-[theo-ka205062f]
-zeigt: D’abord un exemple. Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
-theo: D’abord un exemple. Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
-
-[theo-kfccfe014]
-zeigt: D’abord un exemple. Attaque le pion d5 avec un de tes pions.
-theo: D’abord un exemple. Attaque le pion D cinq avec un de tes pions.
-
-[theo-kcba2b923]
-theo: D’abord un exemple. Mets en jeu une autre pièce mineure vers le centre.
-
-[theo-k91716e7b]
-zeigt: D’abord un exemple. Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
-theo: D’abord un exemple. Ton cavalier est déjà bien placé en F trois. Développe une autre pièce mineure vers le centre.
-
-[theo-k16f06af1]
-zeigt: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
-theo: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, Cavalier F trois et les fous ?
-
-[theo-kd4e7a4a2]
-theo: D’abord un exemple. Quel coup met ton roi en sécurité ?
-
-[theo-kc561c522]
-zeigt: D’abord un exemple. Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
-theo: D’abord un exemple. Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et E cinq.
-
-[theo-k93f834cc]
-theo: D’abord un exemple. Il ne reste presque plus de pièces. Avance ton roi.
-
-[theo-kfb614b2b]
-theo: D’abord un exemple. Le roi est au bord. Mate-le en un coup.
-
-[theo-k9db6dde2]
-theo: D’abord un exemple. Examine d’abord tous les échecs. Lequel mate ?
-
-[theo-k390e3f12]
-zeigt: D’abord un exemple. Les Blancs ont pris en d5. Reprends le pion tout de suite.
-theo: D’abord un exemple. Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
-
-[theo-kad35c57a]
-theo: D’abord un exemple. Quel cavalier développes-tu sans le mettre au bord ?
-
-[theo-kb0000e20]
-theo: D’abord un exemple. Ton pion est au centre. Développe maintenant un cavalier ou un fou.
-
-[theo-kcafd88bd]
-zeigt: D’abord un exemple. Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
-theo: D’abord un exemple. Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
-
-[theo-k55d27a13]
-theo: D’abord un exemple. Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
-
-[theo-k5b25ebfa]
-theo: D’abord un exemple. Place ta tour sur une colonne sans pion.
-
-[theo-k9f2ed6eb]
-theo: D’abord un exemple. Tu as un cavalier de plus. Échange maintenant les tours.
-
-[theo-kc3542102]
-zeigt: D’abord un exemple. Place un cavalier qui défend la case h2.
-theo: D’abord un exemple. Place un cavalier qui défend la case H deux.
-
-[theo-ke05ad790]
-theo: D’abord un exemple. Il manque une case à ton pion passé. Mène-le au but.
-
-[theo-k007c533b]
-zeigt: D’abord un exemple. Le pion b4 vise b1. Entre dans son carré avec ton roi.
-theo: D’abord un exemple. Le pion B quatre vise B un. Entre dans son carré avec ton roi.
+[theo-k65155f5e]
+theo: Regarde-moi d’abord.
 
 [theo-kf1b88836]
 zeigt: On vient de prendre en #. Calcule jusqu’au bout : avec quoi reprends-tu ?
@@ -18231,8 +18012,8 @@ fridolin: Décide d’abord de tête. Quelle pièce mineure développes-tu sans 
 [fridolin-kf2789810]
 fridolin: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[fridolin-kd3285866]
-fridolin: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
+[fridolin-k2ba9b755]
+fridolin: Permettez-moi encore une remarque. Si tu veux seulement replacer une pièce, dis-le avant.
 
 [fridolin-kaa921b3f]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -18242,8 +18023,8 @@ fridolin: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 fridolin: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[fridolin-ke77eac24]
-fridolin: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
+[fridolin-ke351a793]
+fridolin: Permettez-moi encore une remarque. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [fridolin-kade28052]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -18253,8 +18034,8 @@ fridolin: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défen
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 fridolin: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[fridolin-kc13e2aa5]
-fridolin: À noter : Une pièce sans défense n’est pas toujours en danger.
+[fridolin-kb1c5c3fc]
+fridolin: Permettez-moi encore une remarque. Une pièce sans défense n’est pas toujours en danger.
 
 [fridolin-k2beb96f9]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -18264,8 +18045,8 @@ fridolin: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 fridolin: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[fridolin-ka8afd2e7]
-fridolin: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
+[fridolin-k8aeaf264]
+fridolin: Permettez-moi encore une remarque. Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [fridolin-kac717474]
 fridolin: Mets en jeu une autre pièce mineure vers le centre.
@@ -18273,8 +18054,8 @@ fridolin: Mets en jeu une autre pièce mineure vers le centre.
 [fridolin-k9879c6dd]
 fridolin: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[fridolin-k0aa25498]
-fridolin: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
+[fridolin-ke5a78dff]
+fridolin: Permettez-moi encore une remarque. Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [fridolin-kb81bade6]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -18283,8 +18064,8 @@ fridolin: Ton cavalier est déjà bien placé en F trois. Développe une autre p
 [fridolin-ke53d7d96]
 fridolin: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[fridolin-k950c7f87]
-fridolin: À noter : Si la pièce est attaquée, elle peut rejouer.
+[fridolin-k6e06a74a]
+fridolin: Permettez-moi encore une remarque. Si la pièce est attaquée, elle peut rejouer.
 
 [fridolin-kd5badb06]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -18294,8 +18075,8 @@ fridolin: Ta dame est attaquée. Où est-elle en sécurité, même contre D quat
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 fridolin: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[fridolin-kf33485cf]
-fridolin: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
+[fridolin-k078f2c3e]
+fridolin: Permettez-moi encore une remarque. Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [fridolin-k2e2218fb]
 fridolin: Quel coup met ton roi en sécurité ?
@@ -18303,8 +18084,8 @@ fridolin: Quel coup met ton roi en sécurité ?
 [fridolin-k6f88c1fc]
 fridolin: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[fridolin-keab9c00e]
-fridolin: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
+[fridolin-k2651c807]
+fridolin: Permettez-moi encore une remarque. Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [fridolin-kfc1d4a11]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -18314,8 +18095,8 @@ fridolin: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cin
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 fridolin: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[fridolin-k016b1caa]
-fridolin: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
+[fridolin-k0ab2c6fd]
+fridolin: Permettez-moi encore une remarque. Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [fridolin-k51361f6f]
 fridolin: Il ne reste presque plus de pièces. Avance ton roi.
@@ -18323,8 +18104,8 @@ fridolin: Il ne reste presque plus de pièces. Avance ton roi.
 [fridolin-kc181faf4]
 fridolin: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[fridolin-k5988ec34]
-fridolin: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
+[fridolin-k46b029a9]
+fridolin: Permettez-moi encore une remarque. Tant qu’il reste des dames ou des tours, attention au mat.
 
 [fridolin-k03f33302]
 fridolin: Le roi est au bord. Mate-le en un coup.
@@ -18333,8 +18114,8 @@ fridolin: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 fridolin: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[fridolin-k3d74b13b]
-fridolin: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
+[fridolin-k8b706ccc]
+fridolin: Permettez-moi encore une remarque. Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [fridolin-ka8edb563]
 fridolin: Examine d’abord tous les échecs. Lequel mate ?
@@ -18343,8 +18124,8 @@ fridolin: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 fridolin: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[fridolin-kd9eba35a]
-fridolin: À noter : Parfois, un coup tout calme gagne aussi.
+[fridolin-k46b06e9b]
+fridolin: Permettez-moi encore une remarque. Parfois, un coup tout calme gagne aussi.
 
 [fridolin-k856179fb]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -18354,8 +18135,8 @@ fridolin: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 fridolin: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[fridolin-kd3a36913]
-fridolin: À noter : Un coup intermédiaire peut changer tout le calcul.
+[fridolin-kb6af52f0]
+fridolin: Permettez-moi encore une remarque. Un coup intermédiaire peut changer tout le calcul.
 
 [fridolin-kce4961cf]
 fridolin: Quel cavalier développes-tu sans le mettre au bord ?
@@ -18363,8 +18144,8 @@ fridolin: Quel cavalier développes-tu sans le mettre au bord ?
 [fridolin-kaa76fecc]
 fridolin: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[fridolin-ka6e33e42]
-fridolin: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
+[fridolin-k21e5147b]
+fridolin: Permettez-moi encore une remarque. Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [fridolin-k70818b2b]
 fridolin: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -18372,8 +18153,8 @@ fridolin: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [fridolin-k10dcf147]
 fridolin: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[fridolin-kdb009237]
-fridolin: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
+[fridolin-kf84454de]
+fridolin: Permettez-moi encore une remarque. Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [fridolin-ke1a26064]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -18382,8 +18163,8 @@ fridolin: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent 
 [fridolin-k84d3b5f5]
 fridolin: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[fridolin-k030a4cfd]
-fridolin: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
+[fridolin-kf27f22ae]
+fridolin: Permettez-moi encore une remarque. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [fridolin-kad13052c]
 fridolin: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -18391,8 +18172,8 @@ fridolin: Une pièce sépare encore tes tours. Fais-la quitter la première rang
 [fridolin-ke15696e6]
 fridolin: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[fridolin-k177fe3c4]
-fridolin: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
+[fridolin-k382b87ad]
+fridolin: Permettez-moi encore une remarque. Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [fridolin-k53c839bd]
 fridolin: Place ta tour sur une colonne sans pion.
@@ -18400,8 +18181,8 @@ fridolin: Place ta tour sur une colonne sans pion.
 [fridolin-k59182204]
 fridolin: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[fridolin-k92bfc656]
-fridolin: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
+[fridolin-k69f171d5]
+fridolin: Permettez-moi encore une remarque. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [fridolin-kc63ea15a]
 fridolin: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -18409,8 +18190,8 @@ fridolin: Tu as un cavalier de plus. Échange maintenant les tours.
 [fridolin-kef842a89]
 fridolin: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[fridolin-k30a05ff6]
-fridolin: À noter : N’échange pas vers une finale qui n’est que nulle.
+[fridolin-k3c4ec0a9]
+fridolin: Permettez-moi encore une remarque. N’échange pas vers une finale qui n’est que nulle.
 
 [fridolin-k4bc50dad]
 zeigt: Place un cavalier qui défend la case h2.
@@ -18420,8 +18201,8 @@ fridolin: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 fridolin: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[fridolin-k60f01bbd]
-fridolin: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
+[fridolin-k757ae95e]
+fridolin: Permettez-moi encore une remarque. Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [fridolin-k93505039]
 fridolin: Il manque une case à ton pion passé. Mène-le au but.
@@ -18429,8 +18210,8 @@ fridolin: Il manque une case à ton pion passé. Mène-le au but.
 [fridolin-ka1cce1d0]
 fridolin: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[fridolin-kf17a3bec]
-fridolin: À noter : Compte d’abord si ton adversaire est plus rapide.
+[fridolin-keec7f763]
+fridolin: Permettez-moi encore une remarque. Compte d’abord si ton adversaire est plus rapide.
 
 [fridolin-k95a7263a]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -18440,8 +18221,8 @@ fridolin: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 fridolin: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[fridolin-k30c0e362]
-fridolin: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
+[fridolin-kcfc3c0ef]
+fridolin: Permettez-moi encore une remarque. Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [fridolin-kc6cbe2e0]
 fridolin: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quelle prise est bonne ?
@@ -18449,8 +18230,8 @@ fridolin: Tu peux prendre de plusieurs façons. Décide d’abord de tête : que
 [fridolin-kef0e430e]
 fridolin: Bon choix. En tournoi, pièce touchée, pièce jouée. On réfléchit donc avant de tendre la main.
 
-[fridolin-k878cf4ef]
-fridolin: Pas de règle sans exception. Si tu veux seulement replacer une pièce, dis-le avant. Que joues-tu ?
+[fridolin-k644f3c29]
+fridolin: Pas de règle sans exception, même chez moi. Si tu veux seulement replacer une pièce, dis-le avant. Que jouez-vous ?
 
 [fridolin-k7a505a06]
 fridolin: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
@@ -18458,8 +18239,8 @@ fridolin: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
 [fridolin-k69be0470]
 fridolin: Tu as vu ce que ton adversaire préparait. Maintenant, cela ne marche plus.
 
-[fridolin-kcbb5c721]
-fridolin: Pas de règle sans exception. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que joues-tu ?
+[fridolin-ka5f3dccf]
+fridolin: Pas de règle sans exception, même chez moi. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que jouez-vous ?
 
 [fridolin-k12ce4f56]
 fridolin: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
@@ -18467,8 +18248,8 @@ fridolin: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
 [fridolin-kf09c0d9f]
 fridolin: Personne ne défendait cette pièce. Tu la gagnes sans rien donner.
 
-[fridolin-k49948b5c]
-fridolin: Pas de règle sans exception. Une pièce sans défense n’est pas toujours en danger. Que joues-tu ?
+[fridolin-kcd1c405c]
+fridolin: Pas de règle sans exception, même chez moi. Une pièce sans défense n’est pas toujours en danger. Que jouez-vous ?
 
 [fridolin-k10be118b]
 fridolin: Avance un pion au centre, ou de façon qu’il y attaque une case.
@@ -18476,8 +18257,8 @@ fridolin: Avance un pion au centre, ou de façon qu’il y attaque une case.
 [fridolin-k14fa6e00]
 fridolin: Ton pion fait pression sur le centre. De là, tes pièces rejoignent chaque aile au plus vite.
 
-[fridolin-k0c2526b4]
-fridolin: Pas de règle sans exception. Des pièces éloignées peuvent aussi faire pression sur le centre. Que joues-tu ?
+[fridolin-ka888ad4e]
+fridolin: Pas de règle sans exception, même chez moi. Des pièces éloignées peuvent aussi faire pression sur le centre. Que jouez-vous ?
 
 [fridolin-k9a7b449c]
 fridolin: Mets en jeu un cavalier ou un fou, mais pas au bord.
@@ -18485,8 +18266,8 @@ fridolin: Mets en jeu un cavalier ou un fou, mais pas au bord.
 [fridolin-k442bd6b1]
 fridolin: Une pièce de plus est en jeu. À plusieurs, l’attaque est plus facile.
 
-[fridolin-kdddc840d]
-fridolin: Pas de règle sans exception. Si tu peux gagner quelque chose tout de suite, fais-le. Que joues-tu ?
+[fridolin-k3e8ebe37]
+fridolin: Pas de règle sans exception, même chez moi. Si tu peux gagner quelque chose tout de suite, fais-le. Que jouez-vous ?
 
 [fridolin-kefef54ff]
 fridolin: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, mais pas au bord.
@@ -18494,8 +18275,8 @@ fridolin: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, 
 [fridolin-ka5b38d27]
 fridolin: Encore une pièce de plus en jeu. Rejouer la même aurait coûté du temps.
 
-[fridolin-kfeba204e]
-fridolin: Pas de règle sans exception. Si la pièce est attaquée, elle peut rejouer. Que joues-tu ?
+[fridolin-k9799b696]
+fridolin: Pas de règle sans exception, même chez moi. Si la pièce est attaquée, elle peut rejouer. Que jouez-vous ?
 
 [fridolin-kab4f91a7]
 fridolin: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse aussitôt.
@@ -18503,11 +18284,11 @@ fridolin: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chas
 [fridolin-kb41f529d]
 fridolin: Ici, aucune autre pièce ne peut attaquer aussitôt ta dame. Tu ne perds pas de temps.
 
-[fridolin-k58b0bbc2]
-fridolin: Pas de règle sans exception. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que joues-tu ?
+[fridolin-kd01834f2]
+fridolin: Pas de règle sans exception, même chez moi. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que jouez-vous ?
 
-[fridolin-ke95dfced]
-fridolin: Pas de règle sans exception. Regarde d’abord si le côté de ton roque est déjà attaqué. Que joues-tu ?
+[fridolin-k3af6e771]
+fridolin: Pas de règle sans exception, même chez moi. Regarde d’abord si le côté de ton roque est déjà attaqué. Que jouez-vous ?
 
 [fridolin-k410bc772]
 zeigt: Place un cavalier au centre, ou de façon qu’il attaque deux des cases d4, e4, d5 et e5.
@@ -18516,8 +18297,8 @@ fridolin: Place un cavalier au centre, ou de façon qu’il attaque deux des cas
 [fridolin-k6999cd1f]
 fridolin: D’ici, ton cavalier agit au centre. Au bord, il aurait au mieux deux fois moins de cases.
 
-[fridolin-kbc12b80f]
-fridolin: Pas de règle sans exception. Au bord, le cavalier est bon s’il y menace quelque chose. Que joues-tu ?
+[fridolin-k652911cd]
+fridolin: Pas de règle sans exception, même chez moi. Au bord, le cavalier est bon s’il y menace quelque chose. Que jouez-vous ?
 
 [fridolin-ke0d39261]
 fridolin: Il ne reste que peu de pièces. Amène ton roi vers le centre.
@@ -18525,47 +18306,47 @@ fridolin: Il ne reste que peu de pièces. Amène ton roi vers le centre.
 [fridolin-k86f2f329]
 fridolin: En finale, ton roi est une pièce forte. Depuis le centre, il est vite partout.
 
-[fridolin-k6b433f33]
-fridolin: Pas de règle sans exception. Tant qu’il reste des dames ou des tours, attention au mat. Que joues-tu ?
+[fridolin-kcd8959e7]
+fridolin: Pas de règle sans exception, même chez moi. Tant qu’il reste des dames ou des tours, attention au mat. Que jouez-vous ?
 
 [fridolin-k1ced1269]
 fridolin: Au bord, le roi a moins de cases de fuite. Ici, il ne lui en reste aucune.
 
-[fridolin-k5c2a7034]
-fridolin: Pas de règle sans exception. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que joues-tu ?
+[fridolin-k57dc1aca]
+fridolin: Pas de règle sans exception, même chez moi. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que jouez-vous ?
 
 [fridolin-k69cc6cf6]
 fridolin: Ton adversaire doit répondre à un échec. C’est pourquoi il vaut la peine de regarder d’abord tous les échecs.
 
-[fridolin-k397473a1]
-fridolin: Pas de règle sans exception. Parfois, un coup tout calme gagne aussi. Que joues-tu ?
+[fridolin-kbc3dcf5d]
+fridolin: Pas de règle sans exception, même chez moi. Parfois, un coup tout calme gagne aussi. Que jouez-vous ?
 
 [fridolin-kc4e4aaea]
 fridolin: Tu as calculé jusqu’à la dernière prise. C’est seulement là qu’on sait qui a gagné quelque chose.
 
-[fridolin-k17d479c0]
-fridolin: Pas de règle sans exception. Un coup intermédiaire peut changer tout le calcul. Que joues-tu ?
+[fridolin-k3688ea92]
+fridolin: Pas de règle sans exception, même chez moi. Un coup intermédiaire peut changer tout le calcul. Que jouez-vous ?
 
-[fridolin-k7bb21231]
-fridolin: Pas de règle sans exception. Si ton fou menace quelque chose, il peut sortir d’abord. Que joues-tu ?
+[fridolin-kc5a05afd]
+fridolin: Pas de règle sans exception, même chez moi. Si ton fou menace quelque chose, il peut sortir d’abord. Que jouez-vous ?
 
 [fridolin-kfd875004]
 fridolin: Pas de coup de pion maintenant. Développe un cavalier ou un fou.
 
-[fridolin-k892608d2]
-fridolin: Pas de règle sans exception. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que joues-tu ?
+[fridolin-k178fc352]
+fridolin: Pas de règle sans exception, même chez moi. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que jouez-vous ?
 
 [fridolin-k7b7b6561]
 fridolin: Donne une meilleure case à une pièce de ta première rangée. Les trois pions devant ton roi ne bougent pas.
 
-[fridolin-ke123fad2]
-fridolin: Pas de règle sans exception. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que joues-tu ?
+[fridolin-kbb8b5ce4]
+fridolin: Pas de règle sans exception, même chez moi. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que jouez-vous ?
 
-[fridolin-k0486f977]
-fridolin: Pas de règle sans exception. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que joues-tu ?
+[fridolin-k9555f37b]
+fridolin: Pas de règle sans exception, même chez moi. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que jouez-vous ?
 
-[fridolin-k5a79da9f]
-fridolin: Pas de règle sans exception. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que joues-tu ?
+[fridolin-kec2ce535]
+fridolin: Pas de règle sans exception, même chez moi. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que jouez-vous ?
 
 [fridolin-ke01e5bae]
 fridolin: Tu as plus de matériel. Échange une pièce contre une autre de même valeur.
@@ -18573,11 +18354,11 @@ fridolin: Tu as plus de matériel. Échange une pièce contre une autre de même
 [fridolin-k304522e3]
 fridolin: Ton avantage reste, et ton adversaire a moins de pièces pour attaquer.
 
-[fridolin-k774aeb63]
-fridolin: Pas de règle sans exception. N’échange pas vers une finale qui n’est que nulle. Que joues-tu ?
+[fridolin-k7879f301]
+fridolin: Pas de règle sans exception, même chez moi. N’échange pas vers une finale qui n’est que nulle. Que jouez-vous ?
 
-[fridolin-k2ea42282]
-fridolin: Pas de règle sans exception. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que joues-tu ?
+[fridolin-k0813f040]
+fridolin: Pas de règle sans exception, même chez moi. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que jouez-vous ?
 
 [fridolin-k1b10d75f]
 fridolin: Tu as un pion passé. Avance-le.
@@ -18585,93 +18366,20 @@ fridolin: Tu as un pion passé. Avance-le.
 [fridolin-k1ece3aa8]
 fridolin: Chaque pas rapproche le pion de la promotion. Ton adversaire doit s’en occuper.
 
-[fridolin-ka60babd9]
-fridolin: Pas de règle sans exception. Compte d’abord si ton adversaire est plus rapide. Que joues-tu ?
+[fridolin-kff0356c3]
+fridolin: Pas de règle sans exception, même chez moi. Compte d’abord si ton adversaire est plus rapide. Que jouez-vous ?
 
 [fridolin-k517fca6c]
 fridolin: Ton roi est maintenant dans le carré du pion. S’il court, tu le rattrapes à temps.
 
-[fridolin-k3310d4b5]
-fridolin: Pas de règle sans exception. Regarde qui a le trait et si le pion peut avancer de deux cases. Que joues-tu ?
+[fridolin-ka880bf95]
+fridolin: Pas de règle sans exception, même chez moi. Regarde qui a le trait et si le pion peut avancer de deux cases. Que jouez-vous ?
 
-[fridolin-k6fc0dbcf]
-fridolin: Exactement. Ici, l’exception valait mieux que la règle.
+[fridolin-k5ef8891f]
+fridolin: Exact. Ici, on pouvait s’écarter de la règle.
 
-[fridolin-k1f962eef]
-fridolin: D’abord un exemple. Décide d’abord de tête. Quelle pièce mineure développes-tu sans la mettre au bord ?
-
-[fridolin-kabd0ff0f]
-zeigt: D’abord un exemple. Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
-fridolin: D’abord un exemple. Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre sans affaiblir ton roi.
-
-[fridolin-k4b8c8782]
-zeigt: D’abord un exemple. Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
-fridolin: D’abord un exemple. Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
-
-[fridolin-kc10add89]
-zeigt: D’abord un exemple. Attaque le pion d5 avec un de tes pions.
-fridolin: D’abord un exemple. Attaque le pion D cinq avec un de tes pions.
-
-[fridolin-k4ec79a24]
-fridolin: D’abord un exemple. Mets en jeu une autre pièce mineure vers le centre.
-
-[fridolin-kb83e2936]
-zeigt: D’abord un exemple. Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
-fridolin: D’abord un exemple. Ton cavalier est déjà bien placé en F trois. Développe une autre pièce mineure vers le centre.
-
-[fridolin-k02b378f6]
-zeigt: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
-fridolin: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, Cavalier F trois et les fous ?
-
-[fridolin-kdbe9862b]
-fridolin: D’abord un exemple. Quel coup met ton roi en sécurité ?
-
-[fridolin-ka9a7ad61]
-zeigt: D’abord un exemple. Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
-fridolin: D’abord un exemple. Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et E cinq.
-
-[fridolin-k98fbd3bf]
-fridolin: D’abord un exemple. Il ne reste presque plus de pièces. Avance ton roi.
-
-[fridolin-kc66058d2]
-fridolin: D’abord un exemple. Le roi est au bord. Mate-le en un coup.
-
-[fridolin-kd721cc13]
-fridolin: D’abord un exemple. Examine d’abord tous les échecs. Lequel mate ?
-
-[fridolin-k0d00c44b]
-zeigt: D’abord un exemple. Les Blancs ont pris en d5. Reprends le pion tout de suite.
-fridolin: D’abord un exemple. Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
-
-[fridolin-k6c1d3b3f]
-fridolin: D’abord un exemple. Quel cavalier développes-tu sans le mettre au bord ?
-
-[fridolin-ke0f0647b]
-fridolin: D’abord un exemple. Ton pion est au centre. Développe maintenant un cavalier ou un fou.
-
-[fridolin-k3c7aecf4]
-zeigt: D’abord un exemple. Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
-fridolin: D’abord un exemple. Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
-
-[fridolin-kb4a95fbc]
-fridolin: D’abord un exemple. Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
-
-[fridolin-kb077708d]
-fridolin: D’abord un exemple. Place ta tour sur une colonne sans pion.
-
-[fridolin-ka6344bca]
-fridolin: D’abord un exemple. Tu as un cavalier de plus. Échange maintenant les tours.
-
-[fridolin-keb22e6dd]
-zeigt: D’abord un exemple. Place un cavalier qui défend la case h2.
-fridolin: D’abord un exemple. Place un cavalier qui défend la case H deux.
-
-[fridolin-k8aca6fa9]
-fridolin: D’abord un exemple. Il manque une case à ton pion passé. Mène-le au but.
-
-[fridolin-k6d3905ea]
-zeigt: D’abord un exemple. Le pion b4 vise b1. Entre dans son carré avec ton roi.
-fridolin: D’abord un exemple. Le pion B quatre vise B un. Entre dans son carré avec ton roi.
+[fridolin-k6a252735]
+fridolin: Je vous le montre une fois. Vraiment une seule.
 
 [fridolin-k8d80ae17]
 zeigt: On vient de prendre en #. Calcule jusqu’au bout : avec quoi reprends-tu ?
@@ -21062,8 +20770,8 @@ irina: Décide d’abord de tête. Quelle pièce mineure développes-tu sans la 
 [irina-k31fa5f68]
 irina: Ta pièce est en jeu. En tournoi, une pièce touchée doit être jouée : décide avant de la saisir.
 
-[irina-k1a5f8d1e]
-irina: À noter : Si tu veux seulement replacer une pièce, dis-le avant.
+[irina-k91a6c27e]
+irina: Autre chose. Si tu veux seulement replacer une pièce, dis-le avant.
 
 [irina-k361dcf17]
 zeigt: Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
@@ -21073,8 +20781,8 @@ irina: Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre sa
 zeigt: Tu as vu la menace sur e5. Ton coup défend le pion ou attaque e4 à son tour.
 irina: Tu as vu la menace sur E cinq. Ton coup défend le pion ou attaque E quatre à son tour.
 
-[irina-k38508cdc]
-irina: À noter : Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
+[irina-k44c3f4fc]
+irina: Autre chose. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée.
 
 [irina-kf63f687a]
 zeigt: Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
@@ -21084,8 +20792,8 @@ irina: Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu 
 zeigt: Personne ne défend le pion e5. Ta dame le gagne et donne échec en même temps.
 irina: Personne ne défend le pion E cinq. Ta dame le gagne et donne échec en même temps.
 
-[irina-ke118849d]
-irina: À noter : Une pièce sans défense n’est pas toujours en danger.
+[irina-k49ae57bd]
+irina: Autre chose. Une pièce sans défense n’est pas toujours en danger.
 
 [irina-kab52b4d1]
 zeigt: Attaque le pion d5 avec un de tes pions.
@@ -21095,8 +20803,8 @@ irina: Attaque le pion D cinq avec un de tes pions.
 zeigt: Ton pion attaque d5. Les Noirs doivent maintenant s’occuper de leur centre.
 irina: Ton pion attaque D cinq. Les Noirs doivent maintenant s’occuper de leur centre.
 
-[irina-k08e44cbf]
-irina: À noter : Des pièces éloignées peuvent aussi faire pression sur le centre.
+[irina-k24b9b41f]
+irina: Autre chose. Des pièces éloignées peuvent aussi faire pression sur le centre.
 
 [irina-k479e340c]
 irina: Mets en jeu une autre pièce mineure vers le centre.
@@ -21104,8 +20812,8 @@ irina: Mets en jeu une autre pièce mineure vers le centre.
 [irina-k810c80e5]
 irina: Deux de tes pièces sont en jeu. Une attaque avec une seule pièce se repousse facilement.
 
-[irina-kfcecb330]
-irina: À noter : Si tu peux gagner quelque chose tout de suite, fais-le.
+[irina-k04592e50]
+irina: Autre chose. Si tu peux gagner quelque chose tout de suite, fais-le.
 
 [irina-kafb48c8e]
 zeigt: Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
@@ -21114,8 +20822,8 @@ irina: Ton cavalier est déjà bien placé en F trois. Développe une autre piè
 [irina-k2469fc5e]
 irina: Deux pièces sont développées. Rejouer le cavalier t’aurait coûté ce progrès.
 
-[irina-k9dc66c2f]
-irina: À noter : Si la pièce est attaquée, elle peut rejouer.
+[irina-kc70084cf]
+irina: Autre chose. Si la pièce est attaquée, elle peut rejouer.
 
 [irina-k6f61135e]
 zeigt: Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
@@ -21125,8 +20833,8 @@ irina: Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre,
 zeigt: Ici, ni d4, ni Cf3, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 irina: Ici, ni D quatre, ni Cavalier F trois, ni un fou ne touchent ta dame. Si elle devait encore fuir, tu perdrais un coup de développement.
 
-[irina-kc7bf0b87]
-irina: À noter : Dans la défense scandinave, la dame reprend tôt. C’est normal.
+[irina-k8aa6d8e7]
+irina: Autre chose. Dans la défense scandinave, la dame reprend tôt. C’est normal.
 
 [irina-kebb394a3]
 irina: Quel coup met ton roi en sécurité ?
@@ -21134,8 +20842,8 @@ irina: Quel coup met ton roi en sécurité ?
 [irina-k11cf9814]
 irina: Ton roi est derrière ses pions. Le même coup rapproche aussi la tour du jeu.
 
-[irina-kaef42dc6]
-irina: À noter : Regarde d’abord si le côté de ton roque est déjà attaqué.
+[irina-k013bdaa6]
+irina: Autre chose. Regarde d’abord si le côté de ton roque est déjà attaqué.
 
 [irina-k4d036ed9]
 zeigt: Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
@@ -21145,8 +20853,8 @@ irina: Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq e
 zeigt: D’ici, ton cavalier contrôle deux cases centrales. En a3 ou h3, il n’en atteindrait aucune.
 irina: D’ici, ton cavalier contrôle deux cases centrales. En A trois ou H trois, il n’en atteindrait aucune.
 
-[irina-k90a0f062]
-irina: À noter : Au bord, le cavalier est bon s’il y menace quelque chose.
+[irina-k03b47482]
+irina: Autre chose. Au bord, le cavalier est bon s’il y menace quelque chose.
 
 [irina-kb0679bd7]
 irina: Il ne reste presque plus de pièces. Avance ton roi.
@@ -21154,8 +20862,8 @@ irina: Il ne reste presque plus de pièces. Avance ton roi.
 [irina-kc55b705c]
 irina: Ton roi participe et peut escorter le pion. Les Noirs n’ont plus de pièces pour le mater.
 
-[irina-kfee5d82c]
-irina: À noter : Tant qu’il reste des dames ou des tours, attention au mat.
+[irina-k6f2a34cc]
+irina: Autre chose. Tant qu’il reste des dames ou des tours, attention au mat.
 
 [irina-k60228bea]
 irina: Le roi est au bord. Mate-le en un coup.
@@ -21164,8 +20872,8 @@ irina: Le roi est au bord. Mate-le en un coup.
 zeigt: La tour donne échec sur la huitième rangée. Ton roi en g6 garde g7 et h7 : aucune fuite.
 irina: La tour donne échec sur la huitième rangée. Ton roi en G six garde G sept et H sept : aucune fuite.
 
-[irina-kdd9bc723]
-irina: À noter : Avant le dernier coup, attention au pat. Un mat est toujours un échec.
+[irina-k881dd8c3]
+irina: Autre chose. Avant le dernier coup, attention au pat. Un mat est toujours un échec.
 
 [irina-k7b589ddb]
 irina: Examine d’abord tous les échecs. Lequel mate ?
@@ -21174,8 +20882,8 @@ irina: Examine d’abord tous les échecs. Lequel mate ?
 zeigt: La dame prend en f7 et mate. Le fou c4 la protège : le roi ne peut pas la prendre.
 irina: La dame prend en F sept et mate. Le fou C quatre la protège : le roi ne peut pas la prendre.
 
-[irina-k5c0771c2]
-irina: À noter : Parfois, un coup tout calme gagne aussi.
+[irina-kc6cacbe2]
+irina: Autre chose. Parfois, un coup tout calme gagne aussi.
 
 [irina-k39d185e3]
 zeigt: Les Blancs ont pris en d5. Reprends le pion tout de suite.
@@ -21185,8 +20893,8 @@ irina: Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
 zeigt: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cc3, ta dame doit rejouer.
 irina: Chacun a perdu un pion, le matériel est égal. Calcule encore : après Cavalier C trois, ta dame doit rejouer.
 
-[irina-k8a32912b]
-irina: À noter : Un coup intermédiaire peut changer tout le calcul.
+[irina-k350c0e0b]
+irina: Autre chose. Un coup intermédiaire peut changer tout le calcul.
 
 [irina-k95ca7657]
 irina: Quel cavalier développes-tu sans le mettre au bord ?
@@ -21194,8 +20902,8 @@ irina: Quel cavalier développes-tu sans le mettre au bord ?
 [irina-k1bd9c944]
 irina: Ton cavalier est en jeu. Il se déplace lentement, mieux vaut donc partir tôt.
 
-[irina-k5c28088a]
-irina: À noter : Si ton fou menace quelque chose, il peut sortir d’abord.
+[irina-k429827aa]
+irina: Autre chose. Si ton fou menace quelque chose, il peut sortir d’abord.
 
 [irina-k40ade203]
 irina: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
@@ -21203,8 +20911,8 @@ irina: Ton pion est au centre. Développe maintenant un cavalier ou un fou.
 [irina-k0473520f]
 irina: Une pièce de plus est en jeu. Un pion ne recule jamais : chaque poussée demande une bonne raison.
 
-[irina-kbb7cab7f]
-irina: À noter : Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
+[irina-k3490545f]
+irina: Autre chose. Dans certaines ouvertures, un coup de pion précoce fait partie du plan.
 
 [irina-kad530d0c]
 zeigt: Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
@@ -21213,8 +20921,8 @@ irina: Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas
 [irina-k6d3cb88d]
 irina: Une pièce de plus participe. Les trois pions devant ton roi restent unis, sans brèche.
 
-[irina-k038ac4a5]
-irina: À noter : Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
+[irina-k8a3ad305]
+irina: Autre chose. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi.
 
 [irina-ke5874d54]
 irina: Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
@@ -21222,8 +20930,8 @@ irina: Une pièce sépare encore tes tours. Fais-la quitter la première rangée
 [irina-k16989ede]
 irina: Tes tours se protègent maintenant. Chacune peut occuper une colonne centrale.
 
-[irina-kf6e268ac]
-irina: À noter : Si ton adversaire menace quelque chose, occupe-t’en d’abord.
+[irina-k9a25924c]
+irina: Autre chose. Si ton adversaire menace quelque chose, occupe-t’en d’abord.
 
 [irina-k1d2ffb25]
 irina: Place ta tour sur une colonne sans pion.
@@ -21231,8 +20939,8 @@ irina: Place ta tour sur une colonne sans pion.
 [irina-k71f2bb6c]
 irina: Aucun pion ne bloque la tour. Elle agit jusqu’au fond de la position adverse.
 
-[irina-ka92769be]
-irina: À noter : Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
+[irina-k7a77559e]
+irina: Autre chose. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour.
 
 [irina-k8076f342]
 irina: Tu as un cavalier de plus. Échange maintenant les tours.
@@ -21240,8 +20948,8 @@ irina: Tu as un cavalier de plus. Échange maintenant les tours.
 [irina-k775840f1]
 irina: Les Noirs reprennent, les tours disparaissent et ton cavalier reste. Moins il y a de pièces, plus il compte.
 
-[irina-k781b777e]
-irina: À noter : N’échange pas vers une finale qui n’est que nulle.
+[irina-k03e9a2de]
+irina: Autre chose. N’échange pas vers une finale qui n’est que nulle.
 
 [irina-k2c810d75]
 zeigt: Place un cavalier qui défend la case h2.
@@ -21251,8 +20959,8 @@ irina: Place un cavalier qui défend la case H deux.
 zeigt: Depuis f3, le cavalier garde h2. Après le petit roque, il y protège ton roi.
 irina: Depuis F trois, le cavalier garde H deux. Après le petit roque, il y protège ton roi.
 
-[irina-kfe6f87f5]
-irina: À noter : Si le cavalier est cloué, il ne protège pas vraiment le pion.
+[irina-k515ff815]
+irina: Autre chose. Si le cavalier est cloué, il ne protège pas vraiment le pion.
 
 [irina-k8fe1b221]
 irina: Il manque une case à ton pion passé. Mène-le au but.
@@ -21260,8 +20968,8 @@ irina: Il manque une case à ton pion passé. Mène-le au but.
 [irina-kc158f1d8]
 irina: Ton pion est promu. Le roi noir était trop loin pour l’arrêter.
 
-[irina-k74abeac4]
-irina: À noter : Compte d’abord si ton adversaire est plus rapide.
+[irina-k2aebf4e4]
+irina: Autre chose. Compte d’abord si ton adversaire est plus rapide.
 
 [irina-k4b3c3702]
 zeigt: Le pion b4 vise b1. Entre dans son carré avec ton roi.
@@ -21271,8 +20979,8 @@ irina: Le pion B quatre vise B un. Entre dans son carré avec ton roi.
 zeigt: Ton roi est dans le carré b4, e4, e1, b1. Si le pion avance, tu le rattrapes à temps.
 irina: Ton roi est dans le carré B quatre, E quatre, E un, B un. Si le pion avance, tu le rattrapes à temps.
 
-[irina-k7e9c3a2a]
-irina: À noter : Regarde qui a le trait et si le pion peut avancer de deux cases.
+[irina-k6d86744a]
+irina: Autre chose. Regarde qui a le trait et si le pion peut avancer de deux cases.
 
 [irina-k8f7bba48]
 irina: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quelle prise est bonne ?
@@ -21280,8 +20988,8 @@ irina: Tu peux prendre de plusieurs façons. Décide d’abord de tête : quelle
 [irina-k1fe70066]
 irina: Bon choix. En tournoi, pièce touchée, pièce jouée. On réfléchit donc avant de tendre la main.
 
-[irina-ka614b717]
-irina: Pas de règle sans exception. Si tu veux seulement replacer une pièce, dis-le avant. Que joues-tu ?
+[irina-kfd4c955d]
+irina: Ceci est une exception. Si tu veux seulement replacer une pièce, dis-le avant. À toi.
 
 [irina-kf9143a3e]
 irina: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
@@ -21289,8 +20997,8 @@ irina: Ton adversaire vient de jouer. Que menace-t-il ? Empêche-le.
 [irina-kfc290798]
 irina: Tu as vu ce que ton adversaire préparait. Maintenant, cela ne marche plus.
 
-[irina-kc9905449]
-irina: Pas de règle sans exception. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. Que joues-tu ?
+[irina-kaa9d7407]
+irina: Ceci est une exception. Parfois, l’attaque n’est qu’apparente, car la pièce est clouée. À toi.
 
 [irina-k65cdef4e]
 irina: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
@@ -21298,8 +21006,8 @@ irina: Une pièce adverse n’est pas défendue. Trouve-la et prends-la.
 [irina-kba6eda57]
 irina: Personne ne défendait cette pièce. Tu la gagnes sans rien donner.
 
-[irina-k955642a4]
-irina: Pas de règle sans exception. Une pièce sans défense n’est pas toujours en danger. Que joues-tu ?
+[irina-k4d3ccbe2]
+irina: Ceci est une exception. Une pièce sans défense n’est pas toujours en danger. À toi.
 
 [irina-kde67ec83]
 irina: Avance un pion au centre, ou de façon qu’il y attaque une case.
@@ -21307,8 +21015,8 @@ irina: Avance un pion au centre, ou de façon qu’il y attaque une case.
 [irina-k3edcc8e8]
 irina: Ton pion fait pression sur le centre. De là, tes pièces rejoignent chaque aile au plus vite.
 
-[irina-k009fe19c]
-irina: Pas de règle sans exception. Des pièces éloignées peuvent aussi faire pression sur le centre. Que joues-tu ?
+[irina-k43f77e78]
+irina: Ceci est une exception. Des pièces éloignées peuvent aussi faire pression sur le centre. À toi.
 
 [irina-k1847b5f4]
 irina: Mets en jeu un cavalier ou un fou, mais pas au bord.
@@ -21316,8 +21024,8 @@ irina: Mets en jeu un cavalier ou un fou, mais pas au bord.
 [irina-k4c6c8b79]
 irina: Une pièce de plus est en jeu. À plusieurs, l’attaque est plus facile.
 
-[irina-kb47cc315]
-irina: Pas de règle sans exception. Si tu peux gagner quelque chose tout de suite, fais-le. Que joues-tu ?
+[irina-k175c0da3]
+irina: Ceci est une exception. Si tu peux gagner quelque chose tout de suite, fais-le. À toi.
 
 [irina-k8ed78377]
 irina: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, mais pas au bord.
@@ -21325,8 +21033,8 @@ irina: Laisse ce qui est déjà en jeu. Développe un autre cavalier ou fou, mai
 [irina-kb3083f5f]
 irina: Encore une pièce de plus en jeu. Rejouer la même aurait coûté du temps.
 
-[irina-ka329b606]
-irina: Pas de règle sans exception. Si la pièce est attaquée, elle peut rejouer. Que joues-tu ?
+[irina-kaa80d188]
+irina: Ceci est une exception. Si la pièce est attaquée, elle peut rejouer. À toi.
 
 [irina-kacd0435f]
 irina: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse aussitôt.
@@ -21334,11 +21042,11 @@ irina: Ta dame est attaquée. Place-la là où aucune autre pièce ne la chasse 
 [irina-k9141d245]
 irina: Ici, aucune autre pièce ne peut attaquer aussitôt ta dame. Tu ne perds pas de temps.
 
-[irina-k840ed04a]
-irina: Pas de règle sans exception. Dans la défense scandinave, la dame reprend tôt. C’est normal. Que joues-tu ?
+[irina-k11a92e10]
+irina: Ceci est une exception. Dans la défense scandinave, la dame reprend tôt. C’est normal. À toi.
 
-[irina-kf0c79e75]
-irina: Pas de règle sans exception. Regarde d’abord si le côté de ton roque est déjà attaqué. Que joues-tu ?
+[irina-k52569015]
+irina: Ceci est une exception. Regarde d’abord si le côté de ton roque est déjà attaqué. À toi.
 
 [irina-k34fb7e4a]
 zeigt: Place un cavalier au centre, ou de façon qu’il attaque deux des cases d4, e4, d5 et e5.
@@ -21347,8 +21055,8 @@ irina: Place un cavalier au centre, ou de façon qu’il attaque deux des cases 
 [irina-k5fced177]
 irina: D’ici, ton cavalier agit au centre. Au bord, il aurait au mieux deux fois moins de cases.
 
-[irina-k3531c597]
-irina: Pas de règle sans exception. Au bord, le cavalier est bon s’il y menace quelque chose. Que joues-tu ?
+[irina-k25ca9531]
+irina: Ceci est une exception. Au bord, le cavalier est bon s’il y menace quelque chose. À toi.
 
 [irina-ka2351eb9]
 irina: Il ne reste que peu de pièces. Amène ton roi vers le centre.
@@ -21356,47 +21064,47 @@ irina: Il ne reste que peu de pièces. Amène ton roi vers le centre.
 [irina-kc9067361]
 irina: En finale, ton roi est une pièce forte. Depuis le centre, il est vite partout.
 
-[irina-k96461b3b]
-irina: Pas de règle sans exception. Tant qu’il reste des dames ou des tours, attention au mat. Que joues-tu ?
+[irina-k8c303d7f]
+irina: Ceci est une exception. Tant qu’il reste des dames ou des tours, attention au mat. À toi.
 
 [irina-kcd480121]
 irina: Au bord, le roi a moins de cases de fuite. Ici, il ne lui en reste aucune.
 
-[irina-kae78e2cc]
-irina: Pas de règle sans exception. Avant le dernier coup, attention au pat. Un mat est toujours un échec. Que joues-tu ?
+[irina-k18c1d13c]
+irina: Ceci est une exception. Avant le dernier coup, attention au pat. Un mat est toujours un échec. À toi.
 
 [irina-kf3a11f9e]
 irina: Ton adversaire doit répondre à un échec. C’est pourquoi il vaut la peine de regarder d’abord tous les échecs.
 
-[irina-k357ff439]
-irina: Pas de règle sans exception. Parfois, un coup tout calme gagne aussi. Que joues-tu ?
+[irina-k3e1ba1b9]
+irina: Ceci est une exception. Parfois, un coup tout calme gagne aussi. À toi.
 
 [irina-k8c4782b2]
 irina: Tu as calculé jusqu’à la dernière prise. C’est seulement là qu’on sait qui a gagné quelque chose.
 
-[irina-k6a822088]
-irina: Pas de règle sans exception. Un coup intermédiaire peut changer tout le calcul. Que joues-tu ?
+[irina-ke3f929ec]
+irina: Ceci est une exception. Un coup intermédiaire peut changer tout le calcul. À toi.
 
-[irina-k89384a89]
-irina: Pas de règle sans exception. Si ton fou menace quelque chose, il peut sortir d’abord. Que joues-tu ?
+[irina-k94931361]
+irina: Ceci est une exception. Si ton fou menace quelque chose, il peut sortir d’abord. À toi.
 
 [irina-k1498d9ec]
 irina: Pas de coup de pion maintenant. Développe un cavalier ou un fou.
 
-[irina-kf73866aa]
-irina: Pas de règle sans exception. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. Que joues-tu ?
+[irina-k04c61388]
+irina: Ceci est une exception. Dans certaines ouvertures, un coup de pion précoce fait partie du plan. À toi.
 
 [irina-k674537b9]
 irina: Donne une meilleure case à une pièce de ta première rangée. Les trois pions devant ton roi ne bougent pas.
 
-[irina-k86f4f18a]
-irina: Pas de règle sans exception. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. Que joues-tu ?
+[irina-k9156c9fa]
+irina: Ceci est une exception. Un petit coup de pion est parfois nécessaire pour donner une case de fuite au roi. À toi.
 
-[irina-k75323d6f]
-irina: Pas de règle sans exception. Si ton adversaire menace quelque chose, occupe-t’en d’abord. Que joues-tu ?
+[irina-kbf45cc1f]
+irina: Ceci est une exception. Si ton adversaire menace quelque chose, occupe-t’en d’abord. À toi.
 
-[irina-k70005e17]
-irina: Pas de règle sans exception. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. Que joues-tu ?
+[irina-kd7bc2a3d]
+irina: Ceci est une exception. Une colonne où il n’y a qu’un pion adverse est bonne aussi pour la tour. À toi.
 
 [irina-k8fbea946]
 irina: Tu as plus de matériel. Échange une pièce contre une autre de même valeur.
@@ -21404,11 +21112,11 @@ irina: Tu as plus de matériel. Échange une pièce contre une autre de même va
 [irina-keb43549b]
 irina: Ton avantage reste, et ton adversaire a moins de pièces pour attaquer.
 
-[irina-kbeb6d8bb]
-irina: Pas de règle sans exception. N’échange pas vers une finale qui n’est que nulle. Que joues-tu ?
+[irina-k2089ae2d]
+irina: Ceci est une exception. N’échange pas vers une finale qui n’est que nulle. À toi.
 
-[irina-k44d447ca]
-irina: Pas de règle sans exception. Si le cavalier est cloué, il ne protège pas vraiment le pion. Que joues-tu ?
+[irina-k5f96d80a]
+irina: Ceci est une exception. Si le cavalier est cloué, il ne protège pas vraiment le pion. À toi.
 
 [irina-k92ad2817]
 irina: Tu as un pion passé. Avance-le.
@@ -21416,93 +21124,20 @@ irina: Tu as un pion passé. Avance-le.
 [irina-kca4e06b0]
 irina: Chaque pas rapproche le pion de la promotion. Ton adversaire doit s’en occuper.
 
-[irina-k7df4db01]
-irina: Pas de règle sans exception. Compte d’abord si ton adversaire est plus rapide. Que joues-tu ?
+[irina-kf20fb0a7]
+irina: Ceci est une exception. Compte d’abord si ton adversaire est plus rapide. À toi.
 
 [irina-kb59b9824]
 irina: Ton roi est maintenant dans le carré du pion. S’il court, tu le rattrapes à temps.
 
-[irina-kc57ca26d]
-irina: Pas de règle sans exception. Regarde qui a le trait et si le pion peut avancer de deux cases. Que joues-tu ?
+[irina-kb89e4741]
+irina: Ceci est une exception. Regarde qui a le trait et si le pion peut avancer de deux cases. À toi.
 
-[irina-k98b4b1e7]
-irina: Exactement. Ici, l’exception valait mieux que la règle.
+[irina-k3e06a87a]
+irina: Juste. Tu as réfléchi par toi-même.
 
-[irina-k215bed27]
-irina: D’abord un exemple. Décide d’abord de tête. Quelle pièce mineure développes-tu sans la mettre au bord ?
-
-[irina-k2848a2d7]
-zeigt: D’abord un exemple. Le cavalier blanc attaque e5. Défends le pion ou attaque e4 sans affaiblir ton roi.
-irina: D’abord un exemple. Le cavalier blanc attaque E cinq. Défends le pion ou attaque E quatre sans affaiblir ton roi.
-
-[irina-k78bd053a]
-zeigt: D’abord un exemple. Ta dame attaque e5, f7 et h7. Quel pion n’est pas défendu ?
-irina: D’abord un exemple. Ta dame attaque E cinq, F sept et H sept. Quel pion n’est pas défendu ?
-
-[irina-kd73c0f11]
-zeigt: D’abord un exemple. Attaque le pion d5 avec un de tes pions.
-irina: D’abord un exemple. Attaque le pion D cinq avec un de tes pions.
-
-[irina-kc80ae9cc]
-irina: D’abord un exemple. Mets en jeu une autre pièce mineure vers le centre.
-
-[irina-kc2c42b4e]
-zeigt: D’abord un exemple. Ton cavalier est déjà bien placé en f3. Développe une autre pièce mineure vers le centre.
-irina: D’abord un exemple. Ton cavalier est déjà bien placé en F trois. Développe une autre pièce mineure vers le centre.
-
-[irina-kd83d631e]
-zeigt: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre d4, Cf3 et les fous ?
-irina: D’abord un exemple. Ta dame est attaquée. Où est-elle en sécurité, même contre D quatre, Cavalier F trois et les fous ?
-
-[irina-kd32dece3]
-irina: D’abord un exemple. Quel coup met ton roi en sécurité ?
-
-[irina-kc1aaaa99]
-zeigt: D’abord un exemple. Place un cavalier qui attaque deux des cases d4, e4, d5 et e5.
-irina: D’abord un exemple. Place un cavalier qui attaque deux des cases D quatre, E quatre, D cinq et E cinq.
-
-[irina-k9e387817]
-irina: D’abord un exemple. Il ne reste presque plus de pièces. Avance ton roi.
-
-[irina-k520396aa]
-irina: D’abord un exemple. Le roi est au bord. Mate-le en un coup.
-
-[irina-k44e19b1b]
-irina: D’abord un exemple. Examine d’abord tous les échecs. Lequel mate ?
-
-[irina-k84d72523]
-zeigt: D’abord un exemple. Les Blancs ont pris en d5. Reprends le pion tout de suite.
-irina: D’abord un exemple. Les Blancs ont pris en D cinq. Reprends le pion tout de suite.
-
-[irina-k1131a917]
-irina: D’abord un exemple. Quel cavalier développes-tu sans le mettre au bord ?
-
-[irina-k70788b43]
-irina: D’abord un exemple. Ton pion est au centre. Développe maintenant un cavalier ou un fou.
-
-[irina-k93a8234c]
-zeigt: D’abord un exemple. Mets une pièce en jeu. Les pions f2, g2 et h2 ne bougent pas.
-irina: D’abord un exemple. Mets une pièce en jeu. Les pions F deux, G deux et H deux ne bougent pas.
-
-[irina-kdee5be14]
-irina: D’abord un exemple. Une pièce sépare encore tes tours. Fais-la quitter la première rangée.
-
-[irina-k4ccf0365]
-irina: D’abord un exemple. Place ta tour sur une colonne sans pion.
-
-[irina-k5609d382]
-irina: D’abord un exemple. Tu as un cavalier de plus. Échange maintenant les tours.
-
-[irina-k8d1fa4b5]
-zeigt: D’abord un exemple. Place un cavalier qui défend la case h2.
-irina: D’abord un exemple. Place un cavalier qui défend la case H deux.
-
-[irina-kce13de61]
-irina: D’abord un exemple. Il manque une case à ton pion passé. Mène-le au but.
-
-[irina-k9dfec642]
-zeigt: D’abord un exemple. Le pion b4 vise b1. Entre dans son carré avec ton roi.
-irina: D’abord un exemple. Le pion B quatre vise B un. Entre dans son carré avec ton roi.
+[irina-kb11c3095]
+irina: Moi d’abord. Ensuite toi.
 
 [irina-k5cdca49f]
 zeigt: On vient de prendre en #. Calcule jusqu’au bout : avec quoi reprends-tu ?

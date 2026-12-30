@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '334a7e1ca1') return;
+if (bau === '0fb2612eac') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=7810624162', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=1298c08831', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -15271,9 +15271,9 @@ return t
 const vlGenau = (who, t) => vlTeil(who, '=' + vlDicht(t));
 const vlHas = (who, t) => [vlGenau(who, t), vlKey(who, t)].find(k => VL_FILES[k]) || '';
 const VL_ALT = new Map();
-function vlAlt(neu, alt) {
+function vlAlt(neu, alt, sie = zAnrede) {
 if (VL_ALT.size > 200) VL_ALT.clear();
-VL_ALT.set(zAnrede(neu), zAnrede(alt));
+VL_ALT.set(sie(neu), sie(alt));
 return neu;
 }
 function vlFind(who, t, miss) {
@@ -31365,9 +31365,15 @@ if (p.lp.rule === 19) return c === 'w' ? 'h2' : 'h7';
 if (p.lp.rule === 21) return grPassed(g, c === 'w' ? 'b' : 'w')[0];
 return p.moves.slice(2, 4);
 }
+function lpEigen(k, i) {
+const v = i == null ? {} : { t: T('lp.limit' + i) },
+key = 'lk.' + k + '.' + coach().id,
+alt = T('lp.' + k, v);
+return T(key) === key ? alt : vlAlt(T(key, v), alt, lehrSie);
+}
 function lpRuleText(p, art) {
 const { rule: i, row } = p.lp;
-if (row?.[0] === 'x') return art === 'g' ? T('lp.aus', { t: T('lp.limit' + i) }) : T('lp.ausw');
+if (row?.[0] === 'x') return art === 'g' ? lpEigen('aus', i) : lpEigen('ausw');
 const k = 'lp.' + art + i;
 return row && T(k) !== k ? T(k, { s: lpRuleSq(p) }) : T((art === 'g' ? 'lp.ask' : 'lp.why') + i);
 }
@@ -31387,7 +31393,7 @@ function lpDemo(serial) {
 const p = TC.p,
 i = p.lp.rule;
 TC.busy = true;
-TC.msg = esc(T('lp.bsp') + ' ' + lpRuleText(p, 'g'));
+TC.msg = esc(lpEigen('bsp') + ' ' + lpRuleText(p, 'g'));
 TC.askBy = coach().id;
 draw();
 setTimeout(() => {
@@ -31399,7 +31405,7 @@ TC.done = TC.hinted = true;
 TC.state = 'solved';
 TC.lpOutcome = 'seen';
 tacVInit();
-TC.msg = esc(lpRuleText(p, 'w')) + '<br>' + esc(T('lp.mind', { t: T('lp.limit' + i) }));
+TC.msg = esc(lpRuleText(p, 'w')) + '<br>' + esc(lpEigen('mind', i));
 lpRuleNote(i, r => (r.demo = hjToday()));
 draw();
 }, 2600);
@@ -32573,7 +32579,7 @@ return `<li${s === next ? ' aria-current="step"' : ''}>${tdArt(biKraft(s.x ? BI_
 const w = hjPage(
 'grW',
 esc(grText(i)),
-`<div class="geCo grCo"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p>${esc(T('gr.intro'))} ${esc(T('lp.mind', { t: T('lp.limit' + i) }))}</p></div><ol class="miList lwSteps">${steps.map(li).join('')}${game ? `<li>${tdArt(naArt(game))}<div><h3>${esc(mgT(MG[game].t))}</h3><small>${esc(T('na.why'))}</small></div><button type="button" class="btn" id="grGame" data-game="${game}" aria-label="${esc(T('na.play', { t: mgT(MG[game].t) }))}">${esc(T('tab.play'))}</button></li>` : ''}</ol>${more != null ? `<p class="trMore"><button type="button" class="pvlink" id="grMore">${esc(grText(more))} ${icon('chevron', 'tdRight')}</button></p>` : ''}`,
+`<div class="geCo grCo"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p>${esc(T('gr.intro'))} ${esc(lpEigen('mind', i))}</p></div><ol class="miList lwSteps">${steps.map(li).join('')}${game ? `<li>${tdArt(naArt(game))}<div><h3>${esc(mgT(MG[game].t))}</h3><small>${esc(T('na.why'))}</small></div><button type="button" class="btn" id="grGame" data-game="${game}" aria-label="${esc(T('na.play', { t: mgT(MG[game].t) }))}">${esc(T('tab.play'))}</button></li>` : ''}</ol>${more != null ? `<p class="trMore"><button type="button" class="pvlink" id="grMore">${esc(grText(more))} ${icon('chevron', 'tdRight')}</button></p>` : ''}`,
 null,
 back,
 );

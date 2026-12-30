@@ -140,7 +140,7 @@ for f in SPAET:
 LOS = "99-los.js"
 # Deutsche Texte, die nur der zweite Teil kennt, kommen auch erst mit ihm. Was eine Datei des ersten Teils nennt, bleibt vorn.
 _vorn = "".join(rd("app/" + f) for f in APP if f not in SPAET) + rd("trainer.html")
-SPAETE_TEXTE = {k: v["de"] for k, v in TEXTS.items() if k.startswith(("cup.", "gl.", "zz.", "zw.", "ga.", "zf.", "mo.", "em.", "gg.", "pf.", "uw.", "ut.", "ix.", "lt.", "fa.", "zc.", "kl.", "ms.", "da.", "tn.", "goal.", "acht.", "tipp.", "rt.", "fin.", "own.ok.", "own.alt.", "pa.", "ana.")) and f"'{k}'" not in _vorn}
+SPAETE_TEXTE = {k: v["de"] for k, v in TEXTS.items() if k.startswith(("cup.", "gl.", "zz.", "zw.", "ga.", "zf.", "mo.", "em.", "gg.", "pf.", "uw.", "ut.", "ix.", "lt.", "fa.", "zc.", "kl.", "ms.", "da.", "tn.", "goal.", "acht.", "tipp.", "rt.", "fin.", "own.ok.", "own.alt.", "pa.", "ana.", "lk.")) and f"'{k}'" not in _vorn}
 learning = rd("learning.js")
 wr("js/learning.js", learning)
 with open(os.path.join(ROOT, "data", "skills.json"), encoding="utf-8") as f:

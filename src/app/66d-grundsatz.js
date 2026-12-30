@@ -300,7 +300,7 @@ function grPage(i, back = T('tab.train')) {
   const w = hjPage(
     'grW',
     esc(grText(i)),
-    `<div class="geCo grCo"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p>${esc(T('gr.intro'))} ${esc(T('lp.mind', { t: T('lp.limit' + i) }))}</p></div><ol class="miList lwSteps">${steps.map(li).join('')}${game ? `<li>${tdArt(naArt(game))}<div><h3>${esc(mgT(MG[game].t))}</h3><small>${esc(T('na.why'))}</small></div><button type="button" class="btn" id="grGame" data-game="${game}" aria-label="${esc(T('na.play', { t: mgT(MG[game].t) }))}">${esc(T('tab.play'))}</button></li>` : ''}</ol>${more != null ? `<p class="trMore"><button type="button" class="pvlink" id="grMore">${esc(grText(more))} ${icon('chevron', 'tdRight')}</button></p>` : ''}`,
+    `<div class="geCo grCo"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p>${esc(T('gr.intro'))} ${esc(lpEigen('mind', i))}</p></div><ol class="miList lwSteps">${steps.map(li).join('')}${game ? `<li>${tdArt(naArt(game))}<div><h3>${esc(mgT(MG[game].t))}</h3><small>${esc(T('na.why'))}</small></div><button type="button" class="btn" id="grGame" data-game="${game}" aria-label="${esc(T('na.play', { t: mgT(MG[game].t) }))}">${esc(T('tab.play'))}</button></li>` : ''}</ol>${more != null ? `<p class="trMore"><button type="button" class="pvlink" id="grMore">${esc(grText(more))} ${icon('chevron', 'tdRight')}</button></p>` : ''}`,
     null,
     back,
   );

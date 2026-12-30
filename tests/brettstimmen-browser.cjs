@@ -72,7 +72,7 @@ module.exports=async function brettstimmen(browser,out){
   if(!sie){await p.evaluate(()=>{trainingCoach=null;TC.inject=null;soPlay({id:null,fen:'4k3/8/8/8/8/2n5/8/R3K2R b KQ - 0 1',moves:'c3e4 e1g1',rating:900,themes:'fork short',themes_de:[],review:1})});await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);await p.evaluate(()=>tacA());await p.waitForFunction(()=>!document.querySelector('#otext [data-typing]'));const alt=await text(),frage=await p.evaluate(()=>TC.msg.replace(/<[^>]+>/g,''));assert.match(alt,/Erna/);assert.ok(alt.includes(frage),alt)
    await p.evaluate(()=>{CO.id='gustav';draw()});await p.waitForFunction(()=>!document.querySelector('#otext [data-typing]'));const neu=await text();assert.match(neu,/Gustav/);assert.ok(!neu.includes(frage),neu);await p.evaluate(()=>{CO.id='erna'})}
   // Eigener Fehler: Den neuen Zug nennt der Trainer. Kein Satz bleibt übrig.
-  const satz=await p.evaluate(who=>{const miss=[],t=lehrSie(['Richtig!',T('own.now',{m:'Dxd4'}),T('lp.ask1'),T('lp.why18'),T('lp.mind',{t:T('lp.limit2')}),T('err.att.r',{d:'a7',t:'b7'})].join('\n'));const ids=vlFind(who,t,miss);return{ids,miss}},who)
+  const satz=await p.evaluate(who=>{const miss=[],t=lehrSie(['Richtig!',T('own.now',{m:'Dxd4'}),T('lp.ask1'),T('lp.why18'),T('lk.mind.'+who,{t:T('lp.limit2')}),T('err.att.r',{d:'a7',t:'b7'})].join('\n'));const ids=vlFind(who,t,miss);return{ids,miss}},who)
   assert.deepEqual(satz.miss,[]);assert.deepEqual(satz.ids.slice(1,4).map(id=>LISTE[id].sagt),['Und schon ist es vorbei.','Dame schlägt,','D vier.'])
 assert.deepEqual(errors,[])
  }finally{await p.close()}}))

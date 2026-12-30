@@ -841,10 +841,17 @@ function lpRuleSq(p) {
   if (p.lp.rule === 21) return grPassed(g, c === 'w' ? 'b' : 'w')[0];
   return p.moves.slice(2, 4);
 }
+// Beispiel, Ausnahme und Merksatz sagt jeder Trainer auf seine Art (lk.<k>.<id>). i ist der Grundsatz, dessen Einschränkung dazugehört.
+function lpEigen(k, i) {
+  const v = i == null ? {} : { t: T('lp.limit' + i) },
+    key = 'lk.' + k + '.' + coach().id,
+    alt = T('lp.' + k, v);
+  return T(key) === key ? alt : vlAlt(T(key, v), alt, lehrSie);
+}
 // Frage und Erklärung: Das Beispiel hat eigene Sätze zu seiner Stellung, die anderen teilen sich einen je Grundsatz.
 function lpRuleText(p, art) {
   const { rule: i, row } = p.lp;
-  if (row?.[0] === 'x') return art === 'g' ? T('lp.aus', { t: T('lp.limit' + i) }) : T('lp.ausw');
+  if (row?.[0] === 'x') return art === 'g' ? lpEigen('aus', i) : lpEigen('ausw');
   const k = 'lp.' + art + i;
   return row && T(k) !== k ? T(k, { s: lpRuleSq(p) }) : T((art === 'g' ? 'lp.ask' : 'lp.why') + i);
 }
@@ -866,7 +873,7 @@ function lpDemo(serial) {
   const p = TC.p,
     i = p.lp.rule;
   TC.busy = true;
-  TC.msg = esc(T('lp.bsp') + ' ' + lpRuleText(p, 'g'));
+  TC.msg = esc(lpEigen('bsp') + ' ' + lpRuleText(p, 'g'));
   TC.askBy = coach().id;
   draw();
   setTimeout(() => {
@@ -878,7 +885,7 @@ function lpDemo(serial) {
     TC.state = 'solved';
     TC.lpOutcome = 'seen';
     tacVInit();
-    TC.msg = esc(lpRuleText(p, 'w')) + '<br>' + esc(T('lp.mind', { t: T('lp.limit' + i) }));
+    TC.msg = esc(lpRuleText(p, 'w')) + '<br>' + esc(lpEigen('mind', i));
     lpRuleNote(i, r => (r.demo = hjToday()));
     draw();
   }, 2600);
