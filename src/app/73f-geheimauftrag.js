@@ -1,7 +1,7 @@
 /* ================= Geheimauftrag (#245) =================
    Zu zweit eine Eröffnung aufsagen, und eine Person soll dabei einmal heimlich vom gelernten Weg abweichen. Die andere muss die richtige
    Antwort finden. Danach erklärt der Trainer beiden, was an dem Zug schwächer oder nur anders war. Damit endet die Runde.
-   Es ist die vierte Stufe der gemeinsamen Lektion (73b-zuzweitlernen.js). Zum Lernstand zählt sie nicht, sie folgt ja nicht der Variante.
+   Es ist die letzte Stufe der gemeinsamen Lektion (73b-zuzweitlernen.js). Zum Lernstand zählt sie nicht, sie folgt ja nicht der Variante.
    Die Abweichungen und Antworten sind vorher gerechnet (tools/auftraege.cjs).
    An einem Gerät wird es weitergereicht, und erst ein Tipp zeigt den Auftrag. An zwei Geräten lost der Server aus, wer ihn bekommt, und
    sagt es nur dieser Person (note.s). Das andere Gerät erkennt die Abweichung erst, wenn sie auf dem Brett steht.

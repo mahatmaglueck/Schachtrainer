@@ -36,7 +36,7 @@ async function one(browser,out,width,height,theme,lang){
   // Früheres noch einmal nachlesen
   await p.locator('.zzZuege [data-sk="1"]').click();assert.ok((await sagt()).includes((await erklaert(0)).slice(0,25)));await p.evaluate(()=>vwSet(6))
   // 3 · Abwechselnd: kein Pfeil. Ein falscher Zug bekommt einen Grund und die Figur, der zweite den ganzen Zug
-  assert.equal(await p.locator('#spKreise .krGolden').textContent().then(t=>t.trim()),await T('zw.guide'));await taste('stufe');if((await stand())[0]==='see')await taste('stufe');assert.deepEqual([await stand(),await pfeile(),await sagt()],[['guide',0,false],'',await T('zw.s.guide')])
+  assert.equal(await p.locator('#spKreise .krGolden').textContent().then(t=>t.trim()),await T('zw.tell'));await taste('stufe');assert.equal((await stand())[0],'tell');await p.evaluate(()=>zlNochmal('guide'));assert.deepEqual([await stand(),await pfeile(),await sagt()],[['guide',0,false],'',await T('zw.s.guide')])
   await zug(U[0]);await daneben('d7d5');assert.deepEqual([await stand(),await p.evaluate(()=>hintSq),await sagt()],[['guide',1,false],'e7',await T('ol.also',{m:'e5'})]);await daneben('a7a6');assert.deepEqual([await pfeile(),await sagt()],[U[1],await T('zw.zeig',{m:'e5'})]);await bild('hinweis');await zug(U[1]);assert.equal(await p.evaluate(()=>hintSq),null)
   // Tipp: erst die Figur, dann der Zug
   await taste('tipp');assert.deepEqual([await p.evaluate(()=>hintSq),await pfeile()],['g1','']);await taste('tipp');assert.equal(await pfeile(),U[2]);for(const u of U.slice(2))await zug(u);assert.deepEqual(await stand(),['guide',6,true])

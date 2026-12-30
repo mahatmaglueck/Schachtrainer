@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.26 – 2026-12-30
+
+- **Erklär es mir**: eine neue Stufe beim gemeinsamen Lernen einer Eröffnung, zwischen „Ansehen“ und „Abwechselnd“. Bei jedem dritten Halbzug erklärt eine Person den Zug in eigenen Worten, die andere fragt nach. Danach zeigt der Trainer seine Erklärung, und ihr vergleicht. Beim nächsten Mal sind die Rollen getauscht.
+- **Zwei Handys an einem Brett**: Wer erklärt, liest nur auf dem eigenen Handy, welcher Zug kommt und wozu er gut ist. Auf dem anderen steht eine Frage dazu. Passt sie nicht, gibt es eine andere.
+- **Jeder für sich über die Nextcloud**: Wer erklärt, schreibt einen Satz. Wer wartet, beantwortet eine Frage des Trainers.
+- **Niemand muss warten**: Überspringen geht jederzeit, am elektronischen Brett genügt der nächste Zug.
+
 ## 1.95.25 – 2026-12-30
 
 - **Modus Brett**: Ist dein elektronisches Brett verbunden, wird das Handy oder der Rechner zum Gespräch mit dem Trainer. Du siehst kurz die Stellung, danach steht dort groß, was er sagt oder fragt. Das gilt beim gemeinsamen Lernen einer Eröffnung und in Partien gegen Bots, auch am zweiten Handy neben dem Brett.

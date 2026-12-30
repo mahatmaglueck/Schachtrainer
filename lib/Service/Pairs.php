@@ -18,16 +18,20 @@ use OCP\IUserManager;
  * der Notiz dieser Person und geht nur an sie. Welcher Zug es ist, wählt damit ihr Gerät, hier steht davon nichts.
  * table: Beide sitzen am selben elektronischen Brett (1 = dabei, 2 = mein Gerät ist mit dem Brett verbunden). Erst wenn beide das gesagt haben,
  * darf das verbundene Gerät auch die Züge der anderen Person melden. Deren Notizen bekommt es trotzdem nie zu sehen.
+ * told gehört zur Stufe tell („Erklär es mir“): bis zu welchem Halbzug jemand mit Erklären oder Fragen fertig ist (n), und was die Person
+ * dazu geschrieben hat (w). Das sehen beide. Die Erklärung des Trainers kennt der Server nicht, die zeigt die App erst, wenn beide fertig sind.
  * line ist entweder eine Variante der App (Eröffnung|Name) oder mit „fen|“ davor eine Stellung, die beide ausspielen. Dann gibt es nur die Stufe free.
- * stage: see, guide, recall, secret, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
+ * stage: see, tell, guide, recall, secret, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
  */
 class Pairs {
-	public const STAGES = ['see', 'guide', 'recall', 'secret'];
+	public const STAGES = ['see', 'tell', 'guide', 'recall', 'secret'];
 	/** Wie viel Hilfe jemand für sich möchte. Das sehen beide, anders als Fehler und Tipps. */
 	public const HELP = ['viel', 'wenig', 'keine'];
 	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
 	public const OPEN = 20;
 	private const PLIES = 400;
+	/** So lang darf eine geschriebene Erklärung sein */
+	private const WORDS = 200;
 	/** Wie lange etwas liegen bleibt: Einladungen und Abgelehntes, dann laufende Übungen */
 	private const KEEP = 30 * 86400;
 	private const REST = 180 * 86400;
@@ -186,12 +190,12 @@ class Pairs {
 		$with = (string)($own ? $r['other_uid'] : $r['owner_uid']);
 		$moves = $this->moves($r);
 		$note = json_decode((string)$r[$this->own($r, $uid)]) ?: new \stdClass();
-		unset($note->h, $note->b);
+		unset($note->h, $note->b, $note->e);
 		return ['id' => (int)$r['id'], 'status' => $r['status'], 'own' => $own, 'with' => ['uid' => $with, 'name' => $this->users->get($with)?->getDisplayName() ?? $with],
 			'my' => $this->side($r, $uid), 'line' => $r['line'], 'half' => (int)$r['half'], 'stage' => $r['stage'], 'moves' => $moves,
 			'turn' => $r['status'] === 'on' && $this->turn($r, $uid, count($moves)) && ($r['stage'] === 'free' || count($moves) < (int)$r['half']),
 			'note' => $note, 'help' => [$this->help($r, $own ? 'owner_note' : 'other_note'), $this->help($r, $own ? 'other_note' : 'owner_note')],
-			'table' => [$this->at($r, $own ? 'owner_note' : 'other_note'), $this->at($r, $own ? 'other_note' : 'owner_note')], 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']];
+			'table' => [$this->at($r, $own ? 'owner_note' : 'other_note'), $this->at($r, $own ? 'other_note' : 'owner_note')], 'told' => [$this->told($r, $own ? 'owner_note' : 'other_note'), $this->told($r, $own ? 'other_note' : 'owner_note')], 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']];
 	}
 
 	/** Falsche Züge je Halbzug (f) und Halbzüge mit Tipp (t), nur an den eigenen Zügen dieser Variante */
@@ -211,7 +215,8 @@ class Pairs {
 		$t = array_values(array_unique(array_map('intval', array_filter(is_array($note['t'] ?? null) ? $note['t'] : [], $mine))));
 		$h = in_array($note['h'] ?? null, self::HELP, true) ? $note['h'] : $this->help($r, $this->own($r, $uid));
 		$s = $this->secret($r, $this->own($r, $uid));
-		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []));
+		$e = $this->tell($r, $this->own($r, $uid), $note['e'] ?? null);
+		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []) + ($e['n'] ? ['e' => $e] : []));
 	}
 
 	/** Was das verbundene Gerät am gemeinsamen Brett über die andere Person meldet: Fehlversuche (f) und der letzte falsche Zug (m).
@@ -261,6 +266,22 @@ class Pairs {
 
 	private function secret(array $r, string $column): int {
 		return $r['stage'] === 'secret' ? (int)(json_decode((string)$r[$column], true)['s'] ?? 0) : 0;
+	}
+
+	/** Womit jemand bei „Erklär es mir“ fertig ist. Zurück geht es nicht, und voraus nur so weit, wie schon gezogen ist. */
+	private function tell(array $r, string $column, mixed $new): array {
+		$old = $this->told($r, $column);
+		$n = is_array($new) && is_int($new['n'] ?? null) ? $new['n'] : 0;
+		if ($r['stage'] !== 'tell' || $n < $old['n'] || $n > count($this->moves($r))) {
+			return $old;
+		}
+		$w = is_string($new['w'] ?? null) ? mb_substr(trim((string)preg_replace('/[\x00-\x1f\x7f]+/u', ' ', $new['w'])), 0, self::WORDS) : '';
+		return ['n' => $n, 'w' => $w !== '' || $n > $old['n'] ? $w : $old['w']];
+	}
+
+	private function told(array $r, string $column): array {
+		$e = $r['stage'] === 'tell' ? json_decode((string)$r[$column], true)['e'] ?? [] : [];
+		return ['n' => (int)($e['n'] ?? 0), 'w' => (string)($e['w'] ?? '')];
 	}
 
 	/** Leer, solange die Person noch nichts gewählt hat */

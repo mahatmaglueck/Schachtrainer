@@ -24,7 +24,12 @@ const zfFen = d => (d.line.startsWith('fen|') ? d.line.slice(4) + ' 0 1' : '');
 const zfTitel = d => (zfFen(d) ? T('gg.stellung') : tdKurz(trRaw(zlLinie(d.line).name)));
 // Eine Variante, die es in dieser Fassung der App nicht mehr gibt, lässt sich nur noch beenden.
 const zfKennt = d => !!zfFen(d) || (zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half);
-const zfNotiz = () => ({ f: ZZ.lern?.fehl || {}, t: [...(ZZ.lern?.tipps || [])], h: ZZ.lern?.hilfe.ich });
+const zfNotiz = () => ({
+  f: ZZ.lern?.fehl || {},
+  t: [...(ZZ.lern?.tipps || [])],
+  h: ZZ.lern?.hilfe.ich,
+  ...(ZZ.lern?.st === 'tell' ? { e: ZZ.lern.em.ich } : {}),
+});
 // Was am gemeinsamen Brett bei der anderen Person danebenging (73g-gleichesbrett.js)
 const zfGast = F => (F.gast.m ? { beside: F.gast } : {});
 const zfHilfe = d => ({ ich: d.help?.[0] || zlHilfeLesen().ich, gast: d.help?.[1] || 'wenig' });
@@ -81,6 +86,7 @@ function zfAuf(d) {
           wort: d.moves.length ? '' : T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
           pfeil: '',
           fertig: false,
+          em: emNeu(d),
           hilfe: zfHilfe(d),
         },
   });
@@ -99,7 +105,7 @@ function zfAuf(d) {
 function zfZiel() {
   const L = ZZ.lern;
   if (!L) return zzVorbei();
-  if (!gaStand(L) && zzZahl() < L.halb) L.pfeil = L.st === 'see' && (zfDran() || gbMeldet()) ? L.l.uci[zzZahl()] : '';
+  if (!gaStand(L) && zzZahl() < L.halb) L.pfeil = zlPfeil(L);
   else if (!L.fertig) zlFertig(L);
   zlHilf();
   return false;
@@ -194,6 +200,7 @@ function zfStand(d) {
     ZZ.lern.hilfe.gast = h.gast;
     if (anders && !neu.length) return draw();
   }
+  if (emGemeldet(d) && !neu.length) return draw();
   if (!neu.length) return brett || daneben ? undefined : krPaint();
   F.brett = false;
   F.seit = Date.now();

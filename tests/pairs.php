@@ -125,6 +125,20 @@ namespace {
 	$rev = $als('ada')->look($id)->data['turn']; check($rev && $zug('ada', 'e7e5', 1, [], 2)->status === 200 && $zug('ada', 'g1f3', 2, [], 2)->status === 409, 'danach zieht jeder wieder nur für sich');
 	$als('ada')->end($id); $id = $alt; $zug = $alt_zug;
 
+	// Erklär es mir (#246): Beide sehen, wer fertig ist und was geschrieben wurde. Voraus geht es nur so weit, wie gezogen ist, zurück nie.
+	$alt = $id; $id = $als('ada')->create('ben', $linie, 6, 'tell', 'w')->data['id']; $als('ben')->answer($id, true); $gesagt = fn (string $u): array => $als($u)->look($id)->data['told'];
+	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1) => $als($u)->move($id, $m, $run, $n, $nt); $nichts = ['n' => 0, 'w' => ''];
+	foreach (array_slice($U, 0, 3, true) as $n => $u) { check($zug($n % 2 ? 'ben' : 'ada', $u, $n)->status === 200, 'Zug ' . $n); }
+	check($gesagt('ada') === [$nichts, $nichts], 'noch nichts erklärt'); $als('ada')->remember($id, 1, ['e' => ['n' => 4, 'w' => 'zu früh']]); check($gesagt('ada') === [$nichts, $nichts], 'nicht voraus');
+	$als('ada')->remember($id, 1, ['e' => ['n' => 3, 'w' => "  Er greift\n<b>e5</b> an \u{0}" . str_repeat('ä', 300)]]); [$x] = $gesagt('ada');
+	check($x['n'] === 3 && str_starts_with($x['w'], 'Er greift <b>e5</b> an ä') && mb_strlen($x['w']) === 200 && $gesagt('ben') === [$nichts, $x], 'eine Zeile, nicht zu lang: ' . json_encode($x));
+	check(!isset($als('ada')->look($id)->data['note']->e) && $als('cem')->remember($id, 1, ['e' => ['n' => 3, 'w' => 'x']])->status === 404, 'nur die beiden');
+	foreach ([['n' => 2, 'w' => 'zurück'], ['n' => 3, 'w' => ''], ['n' => '3', 'w' => 'x'], 'quatsch', ['w' => 'x']] as $e) { $als('ada')->remember($id, 1, ['e' => $e]); check($gesagt('ada')[0] === $x, 'bleibt: ' . json_encode($e)); }
+	$als('ben')->remember($id, 1, ['e' => ['n' => 3, 'w' => ['x']]]); check($gesagt('ada') === [$x, ['n' => 3, 'w' => '']] && $zug('ben', $U[3], 3, ['e' => ['n' => 3, 'w' => '']])->data['told'][0]['n'] === 3, 'beide fertig, und der Zug ändert nichts daran');
+	foreach (array_slice($U, 4, null, true) as $n => $u) { check($zug($n % 2 ? 'ben' : 'ada', $u, $n)->status === 200, 'Zug ' . $n); }
+	$x = $als('ada')->next($id, 'guide', false, $als('ada')->look($id)->data['rev'])->data; $als('ada')->remember($id, 2, ['e' => ['n' => 0, 'w' => 'x']]); check($x['told'] === [$nichts, $nichts] && $gesagt('ben') === [$nichts, $nichts], 'in der nächsten Stufe ist alles weg');
+	$als('ada')->end($id); $id = $alt; $zug = $alt_zug;
+
 	// Beenden: Es verschwindet bei beiden aus der Liste, wer es offen hat, sieht das Ende.
 	check($als('ben')->end($id)->status === 200 && $als('ada')->index()->data['pairs'] === [] && $als('ada')->look($id)->data['status'] === 'end', 'beendet');
 	// Ablehnen: Nur wer eingeladen hat, sieht es noch, bis er es wegräumt. Eine neue Einladung ersetzt die alte.

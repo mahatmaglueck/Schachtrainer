@@ -29,9 +29,9 @@ async function one(browser,out,width,height,theme,lang){
  const ruhig=p=>p.evaluate(async()=>{for(let a='',n=0;n<6;){await new Promise(requestAnimationFrame);const r=document.querySelector('#board cg-board')?.getBoundingClientRect(),b=r&&[r.x,r.y,r.width].join();n=b&&a===b?n+1:0;a=b}})
  try{
   const ada=await auf('ada')
-  /* 1 · An einem Gerät. Der Weg dorthin: die vierte Stufe beim gemeinsamen Lernen */
+  /* 1 · An einem Gerät. Der Weg dorthin: die letzte Stufe beim gemeinsamen Lernen */
   await ada.evaluate(()=>zzSeite('Mila','lernen'));await ada.locator('#zzset .zzForm').waitFor();await ada.locator('#zzset [data-wo=hier]').click();await ada.selectOption('#zzL',LINIE);await ada.locator('#zzset [data-z="5"]').click();await ada.locator('#zzset [data-w=ich]').click();await ada.locator('#zzset [data-st=secret]').click()
-  assert.deepEqual(await ada.evaluate(()=>[...document.querySelectorAll('#zzset [data-st]')].filter(b=>b.scrollWidth>b.clientWidth+1||b.getBoundingClientRect().height<43.5).map(b=>b.textContent)),[],'Alle vier Stufen sind ganz zu lesen'+at);await ganz(ada,'Startseite');await bild(ada,'start')
+  assert.deepEqual(await ada.evaluate(()=>[...document.querySelectorAll('#zzset [data-st]')].filter(b=>b.scrollWidth>b.clientWidth+1||b.getBoundingClientRect().height<43.5).map(b=>b.textContent)),[],'Alle Stufen sind ganz zu lesen'+at);await ganz(ada,'Startseite');await bild(ada,'start')
   await ada.evaluate(()=>{window.__los=0;gaLos=n=>window.__los++%n});await ada.locator('#zzset .btn.pri').click();await ada.locator('#gaZ').waitFor()
   // Vor dem Aufdecken steht nirgends etwas vom Auftrag
   let G=await auftrag(ada);const wer=G.wer==='w'?NAME.ada:'Mila';let seite=await ada.locator('#gaw').innerText();assert.ok(seite.includes(await T(ada,'ga.gib',{n:wer})),seite);assert.ok(!(await ada.locator('body').innerText()).includes(G.text)&&await ada.locator('#gaw .mini,#gaw svg.bd').count()===0,'Noch verdeckt'+at);await ganz(ada,'Weiterreichen');await bild(ada,'weiterreichen')

@@ -67,7 +67,7 @@ function gbZug(u) {
         : [],
     zug = [...zlSoll(), ...geheim].find(x => x.slice(0, 4) === u.slice(0, 4));
   if (!zug) {
-    if (L.st !== 'see') {
+    if (!zlZeigt(L)) {
       F.gast.f[i] = (F.gast.f[i] || 0) + 1;
       F.gast.m = u;
       zlNotiz();

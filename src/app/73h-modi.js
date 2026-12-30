@@ -24,7 +24,9 @@ const moId = () => (mode === 'duo' ? 'duo-' + ZZ.id : game);
 /* ---------- Wo gilt was? ---------- */
 // Hier spricht der Trainer: beim gemeinsamen Lernen einer Eröffnung und in Partien gegen Bots.
 const moFuehrt = () =>
-  view === 'spiel' && !SPV.sel && (mode === 'duo' ? zzLive() && !!ZZ.lern && coOnL() : mode === 'play' && coachOn());
+  view === 'spiel' &&
+  !SPV.sel &&
+  (mode === 'duo' ? zzLive() && !!ZZ.lern && (coOnL() || ZZ.lern.st === 'tell') : mode === 'play' && coachOn());
 // Am Brett sitzt auch, wessen Nachbar das Brett verbunden hat (73g-gleichesbrett.js).
 const moNeben = () => mode === 'duo' && gbDa() && !gbMeldet();
 const moAmBrett = () => !!ebSpiel() && (moNeben() || BG.zustand === 'an' || (MO.war && BG.versucht()));
@@ -44,7 +46,7 @@ function moArt() {
     }
     if (!MO.brett && MO.bereit === id && moSteht() && !vwOk()) return 'g';
   }
-  return MO.f || (mode === 'play' && CO.wait && !CO.arrows.length && !CO.chat) ? 'd' : '';
+  return MO.f || emStand() || (mode === 'play' && CO.wait && !CO.arrows.length && !CO.chat) ? 'd' : '';
 }
 
 /* ---------- Kurze Frage zum letzten Zug ----------
@@ -67,35 +69,42 @@ function moFrage() {
     if (weit < 3 || !/see|guide/.test(L.st) || L.fertig || n >= L.halb || !zzDarf() || gbFrage()) return;
     if (zlHilfe() === 'keine' || L.wort) return;
   } else if (!am || weit < 8 || g.turn() !== side || thinking || CO.wait || CO.busy || ckOn() || moSatz().t) return;
-  const m = g.history({ verbose: true })[n - 1],
-    foe = m.color === 'w' ? 'b' : 'w';
+  const m = g.history({ verbose: true })[n - 1];
   if (g.in_check() || m.piece === 'k') return;
-  const alle = STUDY_SQ.filter(q => g.get(q)?.color === foe && g.get(q).type !== 'k'),
+  // Greift der Zug nichts an, ist das nur ab und zu eine Frage wert.
+  const F = moQuiz(g, m, mode === 'duo' ? zzName(m.color) : curChar().n);
+  if (!F || (!F.was && (mode === 'play' || weit < 5))) return;
+  MO.letzt = n;
+  MO.auge = false;
+  MO.f = F;
+}
+// Drei Antworten, eine stimmt. n: wer gezogen hat
+function moQuiz(g, m, n) {
+  const foe = m.color === 'w' ? 'b' : 'w',
+    alle = STUDY_SQ.filter(q => g.get(q)?.color === foe && g.get(q).type !== 'k'),
     wert = q => MO_WERT[g.get(q).type],
     fern = q => Math.hypot(q.charCodeAt(0) - m.to.charCodeAt(0), q[1] - m.to[1]),
     ja = alle.filter(q => studyHits(g, m.to, q)).sort((a, b) => wert(b) - wert(a)),
     nein = alle.filter(q => !ja.includes(q)).sort((a, b) => fern(a) - fern(b));
-  // Greift der Zug nichts an, ist das nur ab und zu eine Frage wert.
-  if (nein.length < 2 || (!ja.length && (mode === 'play' || weit < 5))) return;
+  if (nein.length < 2) return null;
   const zwei = [ja[0] || nein[1], nein[0]],
     wort = q => trRaw(PIECE_DE[g.get(q).type]) + ' ' + q;
-  if (n % 2) zwei.reverse();
-  MO.letzt = n;
-  MO.auge = false;
-  MO.f = {
+  if (g.history().length % 2) zwei.reverse();
+  return {
     fen: g.fen(),
-    t: T('mo.q', { n: mode === 'duo' ? zzName(m.color) : curChar().n, m: de(m.san) }),
+    t: T('mo.q', { n, m: de(m.san) }),
     wahl: [...zwei.map(wort), T('mo.keine')],
     gut: ja.length ? zwei.indexOf(ja[0]) : 2,
     was: ja.length ? wort(ja[0]) : '',
     ab: null,
   };
 }
-function moAntwort(i) {
-  const F = MO.f,
-    gut = i === F.gut;
+function moSagt(F, i) {
   F.ab = i;
-  F.sagt = T((gut ? 'mo.ja' : 'mo.nein') + (F.was ? '' : '0'), { f: F.was });
+  F.sagt = T((i === F.gut ? 'mo.ja' : 'mo.nein') + (F.was ? '' : '0'), { f: F.was });
+}
+function moAntwort(i) {
+  moSagt(MO.f, i);
   moMalen();
 }
 
@@ -111,14 +120,21 @@ function moSatz() {
 function moHtml(art) {
   const F = MO.f,
     c = coach(),
-    S = moSatz(),
+    // „Erklär es mir“ geht vor (73i-erklaeren.js).
+    X = emSatz(art),
+    S = X ? { t: '', b: [] } : moSatz(),
     dran = mode === 'duo' ? zzStand() : game.turn() === side ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte'),
     brett = art === 'g' ? EB.text || $('otext').querySelector('.zzSagt')?.textContent || '' : '',
     knopf = (attr, t, gold) => `<button type="button" class="btn${gold ? ' pri' : ''}" ${attr}>${esc(t)}</button>`;
   let gross = S.t,
     klein = esc(brett),
     tasten = S.b.map((b, i) => knopf(`data-mob="${i}"`, b.textContent, b.matches('.pri'))).join('');
-  if (F) {
+  if (X) {
+    const sie = s => esc(lehrSie(s));
+    gross = sie(X.t);
+    klein = [klein, ...X.klein.map(sie)].filter(Boolean).join('<br>');
+    tasten = X.b.map(([t, gold], i) => knopf(`data-moem="${i}"`, t, gold)).join('');
+  } else if (F) {
     const fertig = F.ab != null;
     gross = esc(fertig ? F.sagt : F.t);
     if (fertig && art === 'g') klein = [klein, S.t].filter(Boolean).join('<br><br>');
@@ -134,20 +150,26 @@ function moHtml(art) {
     klein = S.t;
   }
   // Den Pfeil sieht man im Gespräch nicht, und nicht jedes Brett hat Lichter.
-  const u = art === 'g' && !F && mode === 'duo' ? ZZ.lern.pfeil : '';
+  const u = art === 'g' && !F && (!X || X.zug) && mode === 'duo' ? ZZ.lern.pfeil : '';
   if (u)
     klein = [klein, `<b class="moZug">${esc(zlSan(u) + ' (' + u.slice(0, 2) + ' → ' + u.slice(2, 4) + ')')}</b>`]
       .filter(Boolean)
       .join('<br><br>');
-  else if (art === 'g' && !F && !klein && mode === 'duo' && hintSq && !ZZ.lern.wort)
+  else if (art === 'g' && !F && !X && !klein && mode === 'duo' && hintSq && !ZZ.lern.wort)
     klein = esc(T('lesson.square', { sq: hintSq }));
   const oben = gross || esc(dran),
-    stand =
-      art === 'g' ? [gross && dran, mode === 'duo' && $('oside').textContent].filter(Boolean).map(esc).join(' · ') : '';
+    stand = X
+      ? [X.stand && lehrSie(X.stand), art === 'g' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
+      : art === 'g'
+        ? [gross && dran, mode === 'duo' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
+        : '';
   return (
     `<span class="coav" aria-hidden="true"${hjAv(c.id)}></span><b>${esc(c.n)}</b>` +
     `<p class="moT${oben.length > 110 ? ' lang' : ''}">${oben}</p>` +
     (klein ? `<p class="moN">${klein}</p>` : '') +
+    (X?.feld
+      ? `<textarea class="moText" rows="2" maxlength="${EM_LANG}" aria-label="${esc(X.feld)}" placeholder="${esc(X.feld)}"></textarea>`
+      : '') +
     (tasten ? `<div class="moB">${tasten}</div>` : '') +
     (stand ? `<small>${stand}</small>` : '')
   );
@@ -163,7 +185,7 @@ function moMalen() {
     war = el.dataset.art || '';
   K.toggle('moG', art === 'g');
   K.toggle('moD', art === 'd');
-  K.toggle('moF', art === 'd' && !!MO.f);
+  K.toggle('moF', art === 'd' && !!(MO.f || emStand()));
   $('board').inert = !!art;
   if (!art) {
     MO.auge = false;
@@ -185,6 +207,8 @@ function moMalen() {
   if (el.__h !== h) {
     const im = el.contains(document.activeElement);
     el.innerHTML = el.__h = h;
+    const feld = el.querySelector('.moText');
+    if (feld) feld.value = ZZ.lern.em.text;
     if (im) el.querySelector('.moB button,.moAuge')?.focus({ preventScroll: true });
   }
   moLegen();
@@ -215,11 +239,19 @@ function moLegen() {
       }
     }
   const oben = Math.min(...R.map(r => r.top)),
-    hoch = Math.max(...R.map(r => r.bottom)) - oben;
+    unten = Math.max(...R.map(r => r.bottom));
+  let hoch = unten - oben;
   el.style.left = B.left - W.left + 'px';
   el.style.top = oben - W.top + 'px';
   el.style.width = B.width + 'px';
   el.style.minHeight = hoch + 'px';
+  // Reicht der Platz über dem Brett nicht, deckt er Name und Pfeile darunter ganz zu, nie halb.
+  if (art === 'd')
+    for (const x of [$('lgBot'), nav]) {
+      const r = x.getBoundingClientRect();
+      if (r.height && r.top >= B.bottom - 1 && oben + el.offsetHeight > r.top + 1)
+        el.style.minHeight = (hoch = Math.max(hoch, r.bottom - oben)) + 'px';
+    }
   const zuviel = Math.ceil(el.offsetHeight - hoch);
   if (art === 'g' && zuviel > 0 && drunter) nav.style.marginBottom = zuviel + 'px';
 }
@@ -249,10 +281,14 @@ function moKnopfNeu() {
     }
     if (!b) return;
     const D = b.dataset;
+    if (D.moem) return emSatz(el.dataset.art)?.b[+D.moem]?.[2]();
     if (D.mof) return moAntwort(+D.mof);
     if (D.mob) return moSatz().b[+D.mob]?.click();
     MO.f = null;
     draw();
+  };
+  el.oninput = e => {
+    if (e.target.matches('.moText')) ZZ.lern.em.text = e.target.value;
   };
   $('krVorn').addEventListener('click', e => {
     if (!e.target.closest('[data-kr=brettsicht]')) return;

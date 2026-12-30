@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.25.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.26.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -39,11 +39,11 @@ In Partien gegen Menschen übernimmt der Trainer erst nach dem Ende, das ist fai
 | Übung | Zu zweit | Zu zweit am Brett | Trainer prüft | Modus Brett | Modus Display |
 |---|---|---|---|---|---|
 | Eröffnung: Ansehen | **ja** | **ja** | **ja**, kurze Frage zwischendurch | **ja** | **ja** |
+| Eröffnung: Erklär es mir | **ja** | **ja** | **ja**, eine Person erklärt, die andere fragt | **ja** | **ja** |
 | Eröffnung: Abwechselnd | **ja** | **ja** | **ja** | **ja** | **ja** |
 | Eröffnung: Auswendig | **ja** | **ja** | **ja** | **ja** | teilweise, hier unterbricht er nicht |
 | Eröffnung: Geheimauftrag | **ja** | **ja** | **ja** | **ja** | teilweise, hier unterbricht er nicht |
 | Stellung ausspielen | **ja** | **ja** | offen | offen | offen |
-| Erklär es mir ([Karte 246](https://github.com/mahatmaglueck/Schachtrainer/issues/246)) | geplant | geplant | geplant | geplant | geplant |
 | Falle stellen ([Karte 248](https://github.com/mahatmaglueck/Schachtrainer/issues/248)) | geplant | geplant | geplant | geplant | geplant |
 | Zwei Trainer ([Karte 249](https://github.com/mahatmaglueck/Schachtrainer/issues/249)) | geplant | geplant | geplant | geplant | geplant |
 | Als Team zählen ([Karte 250](https://github.com/mahatmaglueck/Schachtrainer/issues/250)) | geplant | geplant | geplant | geplant | geplant |
@@ -96,7 +96,7 @@ Die 16 Spiele gegen eine Figur lassen sich auch zu zweit denken. Naschereien, Fa
 
 ## Was daraus folgt
 
-1. **Beide Modi** gibt es seit 1.95.25 in Partien gegen Bots und bei allen vier Stufen der gemeinsamen Eröffnung. Sie entstehen einmal für alle Bretter, nicht je Spiel. Wo Züge vom Brett dazukommen, kommt auch das Gespräch dazu ([Karte 304](https://github.com/mahatmaglueck/Schachtrainer/issues/304)).
+1. **Beide Modi** gibt es seit 1.95.25 in Partien gegen Bots und bei allen fünf Stufen der gemeinsamen Eröffnung. Sie entstehen einmal für alle Bretter, nicht je Spiel. Wo Züge vom Brett dazukommen, kommt auch das Gespräch dazu ([Karte 304](https://github.com/mahatmaglueck/Schachtrainer/issues/304)).
 2. **Allein am Brett** zählt bisher nur in Partien. Übungen und Minispiele fehlen ([Karte 305](https://github.com/mahatmaglueck/Schachtrainer/issues/305)).
 3. **Minispiele** bekommen eine Rückmeldung zum Zug und, wo es passt, das Spiel zu zweit.
 4. In Partien gegen Menschen bleibt der Trainer still, bis sie vorbei sind. Das ist Absicht und fair für beide.
