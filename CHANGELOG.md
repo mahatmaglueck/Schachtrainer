@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.27 – 2026-12-30
+
+- **Bauernstrukturen in allen Partien**: Jede ausgewertete Partie wird eingeordnet, nicht mehr nur die gegen Bots. Ältere Partien kommen nach und nach dazu, solange die App offen ist.
+- **Tipp aus deinen Partien**: Passieren dir in derselben Bauernstruktur immer wieder Fehler, steht sie auf „Heute“ und führt zum passenden Plan. Dafür müssen mindestens drei Partien sprechen.
+- **Üben nach Struktur**: Zuerst kommen Stellungen aus deinen eigenen Partien, dann Lernkarten und Taktik mit derselben Struktur.
+- **Verrechnet?** Die Karte dazu nennt jetzt, wie viele Züge weit du meist hättest rechnen müssen, und die Aufgaben richten sich danach.
+
 ## 1.95.26 – 2026-12-30
 
 - **Erklär es mir**: eine neue Stufe beim gemeinsamen Lernen einer Eröffnung, zwischen „Ansehen“ und „Abwechselnd“. Bei jedem dritten Halbzug erklärt eine Person den Zug in eigenen Worten, die andere fragt nach. Danach zeigt der Trainer seine Erklärung, und ihr vergleicht. Beim nächsten Mal sind die Rollen getauscht.

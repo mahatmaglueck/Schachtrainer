@@ -14,7 +14,7 @@
 <!-- /Weg -->
 
 - **Sinn:** Skripte, die man von Hand startet. Kein Code, den die App zur Laufzeit braucht.
-- **Inhalte:** [make_puzzles.py](make_puzzles.py), [learning_deck.cjs](learning_deck.cjs), [kartenpruefung.cjs](kartenpruefung.cjs), [zugtiefe.cjs](zugtiefe.cjs), [grundsaetze.cjs](grundsaetze.cjs) mit [grundsaetze-regeln.cjs](grundsaetze-regeln.cjs), [lernkarten.cjs](lernkarten.cjs), [stellungskatalog.cjs](stellungskatalog.cjs), [verify_content.cjs](verify_content.cjs) u. a.
+- **Inhalte:** [make_puzzles.py](make_puzzles.py), [learning_deck.cjs](learning_deck.cjs), [kartenpruefung.cjs](kartenpruefung.cjs), [zugtiefe.cjs](zugtiefe.cjs), [stellungsindex.cjs](stellungsindex.cjs), [grundsaetze.cjs](grundsaetze.cjs) mit [grundsaetze-regeln.cjs](grundsaetze-regeln.cjs), [lernkarten.cjs](lernkarten.cjs), [stellungskatalog.cjs](stellungskatalog.cjs), [verify_content.cjs](verify_content.cjs) u. a.
 - **Geschichten:** [inhalte.py](inhalte.py) liest und prüft sie, [storymaker.html](storymaker.html) führt durch eine neue.
 - **Design:** [baukasten.html](baukasten.html) zeigt alle Bausteine der App mit Bild und Code.
 - **Übersichten:** [netz.py](netz.py) verknüpft alle Ordner miteinander.

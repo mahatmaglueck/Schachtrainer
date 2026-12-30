@@ -7,7 +7,9 @@ const PRF_START = 30e3, // die Seite erst in Ruhe laden lassen
   PRF_PAUSE = 15e3, // Luft zwischen zwei Partien
   PRF_RUHE = 10 * 60e3; // nichts zu tun
 const PRF_MS = 200;
-const prfRuhig = () => !document.hidden && !TVA.run && !GV.busy && !wachDenken();
+function prfRuhig() {
+  return !document.hidden && !TVA.run && !GV.busy && !wachDenken();
+}
 const prfZeit = ms => new Promise(r => setTimeout(r, ms));
 /* Was in der Zeile der Liste steht, solange die Partie dran ist */
 function prfStand(id) {
@@ -41,8 +43,8 @@ async function prfEine(id, { warte, stop = () => false } = {}) {
     const g = await api('/api/games/' + id);
     let summary = g.summary?.err ? null : g.summary;
     const mitUrsache = (s, an) => {
-      const e = s && uwAus(g.pgn, an, g.my_color, g.puzzles?.why);
-      return e ? { ...s, why: { v: 1, e } } : s;
+      const why = s && ixPartie(g.pgn, an, g.my_color, g.puzzles?.why);
+      return why ? { ...s, why } : s;
     };
     if (!g.analysis?.an) {
       const r =
@@ -94,15 +96,19 @@ function prfJetzt(id) {
 async function prfWarte(lauf) {
   while (!prfRuhig() && !lauf.stop) await prfZeit(1500);
 }
-/* Ältere Partien sind schon bewertet, nur die Ursachen fehlen noch (58b-ursache.js). Das rechnet das Brett allein aus. */
+/* Ältere Partien sind schon bewertet, nur die Ursachen und Merkmale fehlen noch (58b-ursache.js, 58d-index.js). Das rechnet das Brett allein aus. */
 async function prfUrsachen(ids) {
   for (const id of ids) {
     if (!prfRuhig() || PRF.wahl.length) return;
     PRF.ohne.add(id);
     const g = await api('/api/games/' + id),
-      e = g.summary && !g.summary.err && !g.summary.why && uwAus(g.pgn, g.analysis?.an, g.my_color, g.puzzles?.why);
-    if (!e) continue;
-    const summary = { ...g.summary, why: { v: 1, e } };
+      why =
+        g.summary &&
+        !g.summary.err &&
+        g.summary.why?.ix !== IX_V &&
+        ixPartie(g.pgn, g.analysis?.an, g.my_color, g.puzzles?.why);
+    if (!why) continue;
+    const summary = { ...g.summary, why };
     await api('/api/games/' + id, { method: 'PUT', body: JSON.stringify({ summary }) });
     const x = TV.data?.games?.find(x => x.id === id);
     if (x) x.summary = summary;

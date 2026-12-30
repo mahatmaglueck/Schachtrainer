@@ -203,11 +203,11 @@ async function tacNext() {
     const len = epRun ? 0 : TC.len;
     let mt = null;
     try {
-      mt = epRun || len ? null : hjMisTheme();
+      mt = epRun || len ? null : ixThema() || hjMisTheme();
     } catch (e) {
       stErr(e);
     }
-    TC.mt = mt;
+    TC.mt = mt?.startsWith('bs-') ? null : mt;
     TC.focus = len ? '' : mt || TC.theme;
     try {
       const p = await api(

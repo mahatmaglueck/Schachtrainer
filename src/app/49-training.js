@@ -284,6 +284,7 @@ let trainingCurrent = null,
   trainingPending = null;
 function trainingBar(v) {
   // Die Zugzahl gilt nur, solange man am Taktikbrett bleibt.
+  if (v !== 'taktik') TC.bs = null;
   if (v !== 'taktik' && TC.len) {
     TC.len = 0;
     tacLeer();

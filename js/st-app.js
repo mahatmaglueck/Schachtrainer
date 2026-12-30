@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '2411dc4d29') return;
+if (bau === '181f4a2e39') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=a489ab6003', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=54ff64e546', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -8130,7 +8130,7 @@ function tvDefaultTheme(r) {
 return r < 1300 ? 'hangingPiece' : r < 1700 ? 'fork' : 'discoveredAttack';
 }
 function tvTheme(k, o) {
-const t = T('theme.' + k);
+const t = T(k.startsWith('bs-') ? k.replace('-', '.') : 'theme.' + k);
 return t == 'theme.' + k ? (o && o.name) || k : t;
 }
 const TVICO = { open: '♞', mid: '⚔️', end: '♚', tac: '🧩', safe: '🛡️' };
@@ -21609,7 +21609,7 @@ D = tdSort([...offen, wc].filter(x => x && tdRang(x) > 3)),
 Z = offen.filter(x => x.dz),
 F = tdFaelligAlle(tasks),
 L = tdKarten(F),
-U = MEHR.da ? utKarte() : null,
+U = MEHR.da ? utKarte() || ixKarte() : null,
 W = [U, tdFaellig(F), ...offen.filter(x => !x.dz && !B.includes(x) && !D.includes(x))].filter(Boolean),
 J = [tdTrip()].filter(Boolean),
 H = tdTrain(tasks, first),
@@ -27160,6 +27160,7 @@ if (item.action !== 'tac') $('trainingLabel').textContent = item.t;
 let trainingCurrent = null,
 trainingPending = null;
 function trainingBar(v) {
+if (v !== 'taktik') TC.bs = null;
 if (v !== 'taktik' && TC.len) {
 TC.len = 0;
 tacLeer();
@@ -31891,19 +31892,27 @@ if (a.has('e4') && a.has('d3') && a.has('c3') && b.has('e5') && b.has('d6')) ret
 }
 return null;
 }
-function bsHeld(g) {
-const x = new Chess(g.__start || START_FEN);
+function bsLang(fens) {
 let best = null,
 run = null;
-g.history({ verbose: true }).forEach((m, i) => {
-x.move(m);
-const s = bsFind(x.fen()),
+fens.slice(1).forEach((f, i) => {
+const s = bsFind(f),
 id = s && s.k + s.side;
 if (run?.id === id && id) run.n++;
 else run = id ? { id, ...s, n: 1, ply: i + 1 } : null;
 if (run && run.n >= BS_HELD && (!best || run.n > best.n)) best = { ...run };
 });
 return best;
+}
+function bsHeld(g) {
+const x = new Chess(g.__start || START_FEN);
+return bsLang([
+'',
+...g.history({ verbose: true }).map(m => {
+x.move(m);
+return x.fen();
+}),
+]);
 }
 const bsOf = k => BS.find(b => b.k === k);
 const bsArt = k => ({ fen: bsOf(k).fen.replace(/[^p\d/]/gi, '1') + ' w - - 0 1' });
@@ -31929,7 +31938,9 @@ return null;
 }
 }
 const bsMine = k => {
-const c = HJ.s.bs?.[k];
+const c = HJ.s.bs?.[k],
+s = MEHR.da && ixMine(k);
+if (s) return s;
 return c ? T('bs.mine', { n: c.n, w: c.w }) : '';
 };
 function bsPage(back = T('sub.openings')) {
@@ -31953,7 +31964,8 @@ back,
 w.querySelectorAll('[data-bs]').forEach(b => (b.onclick = () => bsOpen(b.dataset.bs)));
 }
 async function bsOpen(k, { back = T('bs.t'), home = null, done = null } = {}) {
-const b = bsOf(k);
+const b = bsOf(k),
+hat = MEHR.da && ixHat(k);
 const box = (own, h) =>
 `<section class="bsPlan"><h3>${esc(h)}</h3><p>${esc(T('bs.' + k + (own ? '.own' : '.foe')))}</p></section>`;
 const w = hjPage(
@@ -31961,14 +31973,14 @@ const w = hjPage(
 esc(T('bs.' + k)),
 `<div class="bsTop">${tdArt({ fen: b.fen + ' w - - 0 1' })}<div><p>${esc(T('bs.' + k + '.is'))}</p>${bsMine(k) ? `<small>${esc(bsMine(k))}</small>` : ''}</div></div>
  <div class="bsPlans">${box(true, T('bs.' + k + '.a'))}${box(false, T('bs.' + k + '.b'))}</div><div id="bsGm" aria-live="polite"></div>
- <button type="button" class="btn pri" id="bsGo">${esc(T('bs.train', { t: T(LP_SKILLS[b.skill - 1].label) }))}</button>`,
+ <button type="button" class="btn pri" id="bsGo">${esc(T(hat ? 'tr.practise' : 'bs.train', { t: T(LP_SKILLS[b.skill - 1].label) }))}</button>`,
 done,
 back,
 );
 w.querySelector('#bsGo').onclick = () => {
 pgClear();
 TR.back = { td: 'bauern', y: 0 };
-trainingLaunch({ go: () => lpFree(b.skill, true) });
+hat ? ixUeben(k) : trainingLaunch({ go: () => lpFree(b.skill, true) });
 };
 lwRead(k);
 const r = await bsLoad(k),

@@ -90,7 +90,7 @@ class Analyser {
 			$o['mot2'] = ['v' => 1, 'moves' => $moves, 'events' => array_values($events)];
 		}
 		if (is_array($s['why']['e'] ?? null)) {
-			$o['why'] = ['v' => 1, 'e' => self::cleanWhy($s['why']['e'])];
+			$o['why'] = ['v' => 1] + self::cleanIndex($s['why']) + ['e' => self::cleanWhy($s['why']['e'])];
 		}
 		if (isset($s['mot']) && is_array($s['mot'])) {
 			foreach (['hang', 'mate', 'mated', 'other'] as $k) {
@@ -202,6 +202,19 @@ class Analyser {
 	}
 
 	/** Ursachen je Fehler, wie 58b-ursache.js sie speichert. Unbekanntes fällt weg. */
+	/** Merkmale zur Partie und zu jedem Fehler aus dem Index im Browser (58d-index.js). Steigt mit IX_V dort, dann wird nachgeholt. */
+	private const INDEX = 1;
+	private const STRUCTURES = ['ital', 'symm', 'chain', 'iso', 'hole', 'block', 'carls', 'hang', 'wall', 'caro', 'maro', 'igel'];
+
+	private static function cleanIndex(array $why): array {
+		$o = ($why['ix'] ?? null) === self::INDEX ? ['ix' => self::INDEX] : [];
+		$b = $why['bs'] ?? null;
+		if ($o && is_array($b) && in_array($b['k'] ?? '', self::STRUCTURES, true) && in_array($b['o'] ?? null, [0, 1], true) && is_int($b['n'] ?? null)) {
+			$o['bs'] = ['k' => $b['k'], 'o' => $b['o'], 'n' => max(0, min(999, $b['n']))];
+		}
+		return $o;
+	}
+
 	public static function cleanWhy(array $list): array {
 		$out = [];
 		foreach (array_slice($list, 0, 150) as $e) {
@@ -213,7 +226,7 @@ class Analyser {
 			if (($e['s'] ?? 'offen') !== 'offen' && in_array($e['s'], self::CAUSES, true)) {
 				$x['s'] = $e['s'];
 			}
-			foreach (['r' => 86400, 't' => 86400, 'n' => 9, 'x' => 1, 'f' => 1, 'b' => 1] as $k => $max) {
+			foreach (['r' => 86400, 't' => 86400, 'n' => 9, 'x' => 1, 'f' => 1, 'b' => 1, 'z' => 9, 'bo' => 1] as $k => $max) {
 				if (is_int($e[$k] ?? null) && $e[$k] >= 0 && $e[$k] <= $max) {
 					$x[$k] = $e[$k];
 				}
@@ -222,6 +235,12 @@ class Analyser {
 				if (is_string($e[$k] ?? null) && strlen($e[$k]) === 1 && str_contains($ok, $e[$k])) {
 					$x[$k] = $e[$k];
 				}
+			}
+			if (in_array($e['bs'] ?? '', self::STRUCTURES, true)) {
+				$x['bs'] = $e['bs'];
+			}
+			if (is_string($e['w'] ?? null) && preg_match('/^(?=.)d?i?r?f?$/D', $e['w'])) {
+				$x['w'] = $e['w'];
 			}
 			$out[] = $x;
 		}
@@ -481,7 +500,7 @@ class Analyser {
 	}
 
 	/**
-	 * Fertig bewertete Partien, bei denen die Ursachen der Fehler noch fehlen (58b-ursache.js rechnet sie im Browser aus).
+	 * Fertig bewertete Partien, bei denen Ursachen oder Merkmale der Fehler noch fehlen (58b-ursache.js und 58d-index.js rechnen sie im Browser aus).
 	 * @return list<int>
 	 */
 	public function withoutWhy(string $uid, int $max = 20): array {
@@ -489,7 +508,7 @@ class Analyser {
 		$qb->select('id')->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)))
 			->andWhere($qb->expr()->like('analysis', $qb->createNamedParameter('{"an":%')))
 			->andWhere($qb->expr()->isNotNull('summary'))->andWhere($qb->expr()->isNotNull('my_color'))
-			->andWhere($qb->expr()->notLike('summary', $qb->createNamedParameter('%"why":%')))
+			->andWhere($qb->expr()->notLike('summary', $qb->createNamedParameter('%"ix":' . self::INDEX . ',%')))
 			->andWhere($qb->expr()->notLike('summary', $qb->createNamedParameter('%"err":%')))
 			->orderBy('played_at', 'DESC')->setMaxResults($max);
 		return array_map(fn ($r) => (int)$r['id'], $qb->executeQuery()->fetchAll());

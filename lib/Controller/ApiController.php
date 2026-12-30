@@ -674,7 +674,7 @@ class ApiController extends Controller {
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/tactics/next')]
 	public function tacNext(string $theme = '', string $level = 'auto', int $moves = 0): JSONResponse {
-		if ($theme !== '' && !isset(Puzzles::THEMES[$theme])) {
+		if ($theme !== '' && !isset(Puzzles::THEMES[$theme]) && !Puzzles::structure($theme)) {
 			return $this->err(400, 'Unbekanntes Thema');
 		}
 		if ($moves !== 0 && !in_array($moves, Puzzles::LENGTHS, true)) {

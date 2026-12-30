@@ -34,7 +34,7 @@ function utKarten(c) {
       const passt = lpFreeRows(id, true).filter(r => s.cards[r[0]]?.day !== heute && (c !== 'miss' || utWeit(r)));
       // Verrechnet: eine Aufgabe, die einen Zug weiter geht als sonst, wo das Thema so weit reicht
       if (c === 'calc') {
-        const n = Math.min(lpStufe(s, id) + 1, LP_LEITER[id]?.[1] || 0);
+        const n = Math.min(ixMeist('calc') || lpStufe(s, id) + 1, LP_LEITER[id]?.[1] || 0);
         passt.sort((a, b) => Math.abs(lpTiefe(id, a[0]) - n) - Math.abs(lpTiefe(id, b[0]) - n));
       }
       return passt.slice(0, 3).map((r, i) => ({ id, key: r[0], free: true, cause: c, i, fern: Math.abs(r[3] - elo) }));
@@ -68,7 +68,8 @@ function utKarte() {
   if (!zeit && (utStand?.c !== m.c || utStand.d !== hjToday()))
     utStand = { c: m.c, d: hjToday(), cards: utKarten(m.c) };
   if (!zeit && !utStand.cards.length) return null;
-  const brett = zeit ? null : artCard(utStand.cards[0]);
+  const brett = zeit ? null : artCard(utStand.cards[0]),
+    tief = m.c === 'calc' && ixMeist('calc');
   return {
     id: 'ursache',
     line: T('uw.' + m.c),
@@ -76,7 +77,7 @@ function utKarte() {
     ...(brett?.fen ? { brett } : {}),
     t: T('ut.' + m.c),
     r: '',
-    p: T('ut.grund', { n: m.n, m: UW_FENSTER }),
+    p: T('ut.grund', { n: m.n, m: UW_FENSTER }) + (tief ? ' ' + T('ix.tiefe', { n: tief }) : ''),
     direkt: 1,
     acts: [
       {
