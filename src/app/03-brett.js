@@ -546,6 +546,7 @@ function cgRender(el, o) {
       document.addEventListener(t, e => cgWeit(el, e), { capture: true, passive: true }),
     );
   }
+  if (MEHR.da) blass(el);
   const full = cgFull(o.fen, o.turn),
     place = full.split(' ')[0],
     I = cgInfo(full),

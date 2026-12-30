@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'f79c69ef44') return;
+if (bau === '4bb6fa8938') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -1894,6 +1894,7 @@ if (el.__cgPend && !el.__cgQ) cgSync(el);
 document.addEventListener(t, e => cgWeit(el, e), { capture: true, passive: true }),
 );
 }
+if (MEHR.da) blass(el);
 const full = cgFull(o.fen, o.turn),
 place = full.split(' ')[0],
 I = cgInfo(full),

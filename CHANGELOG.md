@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.35 – 2026-12-30
+
+- **Blasses Brett in einer Variante**: Schaust du dir in „Deine Fehler“ oder in der Partieanalyse einen anderen Zug an als den gespielten, werden Brett und Figuren blasser. So siehst du sofort, was wirklich gespielt wurde und was nur eine Möglichkeit war. Pfeile, Schach und der letzte Zug bleiben kräftig.
+- Tippst du auf einen Zug der Partie, ist alles wieder kräftig. Das Brett bewegt sich dabei nicht. Eine gerade gelöste Aufgabe bleibt kräftig, bis du blätterst.
+
 ## 1.95.34 – 2026-12-30
 
 - **Eine Partie zu zweit nachspielen**: Unter „Zu zweit am Brett“ gibt es jetzt „Nachspielen“. Ihr nehmt eine Meisterpartie oder eine eigene, eine Person spielt die weißen Züge, die andere die schwarzen. Der Pfeil zeigt, was damals kam, auf dem elektronischen Brett leuchtet der Zug auf.
