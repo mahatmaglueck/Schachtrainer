@@ -10388,8 +10388,8 @@ gustav: Vamos lá, a gente escuta a solução junto. Que tal?
 [gustav-kbc117f42]
 gustav: Hum, ainda não soou certo.
 
-[gustav-k57564aeb]
-gustav: Opa, quase ainda não é! Conheço isso bem.
+[gustav-k95350da3]
+gustav: Opa, quase ainda não é!
 
 [gustav-k9370d2c6]
 gustav: Esse som eu conheço! Você jogou assim na partida também.
@@ -13216,11 +13216,11 @@ erna: Ah, assim não pode. Pode capturar a peça de volta.
 [erna-k8239b905]
 erna: Quer que eu mostre, meu bem? A gente vê junto, com calma.
 
-[erna-ka838c6b3]
-erna: Ainda não, meu bem. Vai com calma.
+[erna-k1b8be940]
+erna: Ainda não, meu bem.
 
-[erna-ke2c02784]
-erna: Não faz mal, acontece com todo mundo. Olhe de novo.
+[erna-ke72a0a69]
+erna: Não faz mal, acontece com todo mundo.
 
 [erna-k90d326a7]
 erna: Esse lance a gente já teve, meu bem. Tente outra coisa desta vez.
@@ -16047,8 +16047,8 @@ theo: Você não vai deixar por isso mesmo, vai? Capture de volta!
 [theo-kc183d1d6]
 theo: Vamos ver juntos? Lance por lance?
 
-[theo-kfa2daf07]
-theo: Ainda não era esse. Qual era a sua ideia?
+[theo-k0a86388f]
+theo: Ainda não era esse.
 
 [theo-k932a41b3]
 theo: Interessante, mas dá para mais.
@@ -18881,8 +18881,8 @@ fridolin: Quer que eu mostre? Não conto a ninguém.
 [fridolin-k2b040a26]
 fridolin: Não. Mas a tentativa é louvável.
 
-[fridolin-k31fcef71]
-fridolin: Infelizmente não era esse. Por um instante, tive esperança.
+[fridolin-kb41974f1]
+fridolin: Não. Por um instante, tive esperança.
 
 [fridolin-kc73d07af]
 fridolin: Já conhecemos esse lance da sua partida. Ele não melhorou desde então.

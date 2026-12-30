@@ -10386,8 +10386,8 @@ gustav: 来吧，我们一起听听答案。好吗？
 [gustav-k164d91b4]
 gustav: 嗯，听起来还不对。
 
-[gustav-k8b3d1ec0]
-gustav: 哦，差一点也还是没中！这我太熟悉了。
+[gustav-k3e5138f8]
+gustav: 哦，差一点也还是没中！
 
 [gustav-k58632cdd]
 gustav: 这声音我认得！你在对局里也是这么走的。
@@ -13206,11 +13206,11 @@ erna: 哎，这可不行。放心把子吃回来。
 [erna-ka8c8c504]
 erna: 要我给你看看吗，孩子？我们慢慢一起看。
 
-[erna-k7921c82c]
-erna: 还差一点，孩子。慢慢来。
+[erna-ke1558699]
+erna: 还差一点，孩子。
 
-[erna-ka091fd76]
-erna: 没关系，谁都会这样。再看一看。
+[erna-k876f805d]
+erna: 没关系，谁都会这样。
 
 [erna-k0b15e3b9]
 erna: 这步棋已经走过了，孩子。这次试试别的。
@@ -16029,8 +16029,8 @@ theo: 你不会就这么算了吧？吃回来！
 [theo-k4a578d96]
 theo: 我们一起看看好吗？一步一步来？
 
-[theo-k48d39599]
-theo: 还不是这步。你当时是怎么想的？
+[theo-k96e1c34f]
+theo: 还不是这步。
 
 [theo-kb33e8cd2]
 theo: 有意思，不过还有更好的。
@@ -18855,8 +18855,8 @@ fridolin: 要我给您看吗？我不会告诉别人的。
 [fridolin-k20e5b4ac]
 fridolin: 不是。但这份尝试值得尊敬。
 
-[fridolin-k02990c7f]
-fridolin: 很遗憾不是这步。我刚才还抱了一下希望。
+[fridolin-kc4f158fd]
+fridolin: 不是。我刚才还抱了一下希望。
 
 [fridolin-k272722de]
 fridolin: 这步棋我们在您的对局里见过。它并没有变好。

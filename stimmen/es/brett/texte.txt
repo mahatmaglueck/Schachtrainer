@@ -10388,8 +10388,8 @@ gustav: Venga, escuchamos la solución juntos. ¿Te apetece?
 [gustav-k164d4aed]
 gustav: Mmm, todavía no ha sonado bien.
 
-[gustav-kd65831e9]
-gustav: ¡Uy, casi no es suficiente! Lo conozco bien.
+[gustav-kbd6a0525]
+gustav: ¡Uy, casi no es suficiente!
 
 [gustav-k08e8dae5]
 gustav: ¡Ese sonido lo conozco! Así moviste también en la partida.
@@ -13216,11 +13216,11 @@ erna: Ah, no, eso no se hace. Recupera la pieza tranquilamente.
 [erna-k1f677b4d]
 erna: ¿Te lo enseño, cariño? Lo vemos juntos, sin prisas.
 
-[erna-kbf57c86b]
-erna: Todavía no, cariño. Tómate tu tiempo.
+[erna-k3f76bdf1]
+erna: Todavía no, cariño.
 
-[erna-k9f244297]
-erna: No pasa nada, le ocurre a cualquiera. Míralo otra vez.
+[erna-k3f92c57f]
+erna: No pasa nada, le ocurre a cualquiera.
 
 [erna-k191fb03d]
 erna: Esa jugada ya la tuvimos, cariño. Prueba otra cosa esta vez.
@@ -16047,8 +16047,8 @@ theo: No vas a dejarlo así, ¿verdad? ¡Recaptura!
 [theo-kf0f78128]
 theo: ¿Lo miramos juntos? ¿Jugada a jugada?
 
-[theo-k44592967]
-theo: Esa no era. ¿Cuál era tu idea?
+[theo-kb048c403]
+theo: Esa no era.
 
 [theo-k545871b9]
 theo: Interesante, pero hay algo mejor.
@@ -18881,8 +18881,8 @@ fridolin: ¿Se lo enseño? No se lo diré a nadie.
 [fridolin-k9fe5e4f6]
 fridolin: No. Pero el intento le honra.
 
-[fridolin-k9d37e9d8]
-fridolin: Por desgracia, no era esa. Por un momento tuve esperanza.
+[fridolin-kdd9ddc5f]
+fridolin: No. Por un momento tuve esperanza.
 
 [fridolin-k93e769f3]
 fridolin: Esta jugada ya la conocemos de su partida. Desde entonces no ha mejorado.

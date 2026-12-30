@@ -10388,8 +10388,8 @@ gustav: Come on, let’s listen to the solution together. Would you like that?
 [gustav-kcfd15778]
 gustav: Hm, that didn’t sound right yet.
 
-[gustav-kf5989c70]
-gustav: Oh, a near miss is still a miss! I know that well.
+[gustav-k81f49041]
+gustav: Oh, a near miss is still a miss!
 
 [gustav-kc8f66efa]
 gustav: I know that sound! You moved like that in the game too.
@@ -13213,11 +13213,11 @@ erna: Now, that won’t do. Go ahead and take the piece back.
 [erna-k7996780e]
 erna: Shall I show you, dear? We’ll go through it together, nice and slowly.
 
-[erna-k0b7d3ce7]
-erna: Not quite, dear. Take all the time you need.
+[erna-kb438282a]
+erna: Not quite, dear.
 
-[erna-k470b571d]
-erna: Never mind, it happens to everyone. Have another look.
+[erna-k145ebfb9]
+erna: Never mind, it happens to everyone.
 
 [erna-kcfcec59d]
 erna: We’ve had that move already, dear. Try something else this time.
@@ -16041,8 +16041,8 @@ theo: You’re not going to take that, are you? Take back!
 [theo-k3e904b49]
 theo: Shall we look at it together? Move by move?
 
-[theo-k2f24a265]
-theo: That wasn’t it yet. What was your idea?
+[theo-k06cfb3b7]
+theo: That wasn’t it yet.
 
 [theo-k1fd1852e]
 theo: Interesting, but there’s more to be had.
@@ -18872,8 +18872,8 @@ fridolin: Shall I show you? I will not tell anyone.
 [fridolin-kf7a4d381]
 fridolin: No. But the attempt does you credit.
 
-[fridolin-k24188a43]
-fridolin: That was not it, alas. I had hope for a moment.
+[fridolin-k987512bb]
+fridolin: No. I had hope for a moment.
 
 [fridolin-kbac05caf]
 fridolin: We know this move from your game. It has not improved since.

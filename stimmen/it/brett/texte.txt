@@ -10388,8 +10388,8 @@ gustav: Dai, ascoltiamo insieme la soluzione. Ti va?
 [gustav-kc2e47d07]
 gustav: Mmm, non suonava ancora giusto.
 
-[gustav-k33f04891]
-gustav: Oh, quasi non basta! Lo conosco bene.
+[gustav-ke7bca67e]
+gustav: Oh, quasi non basta!
 
 [gustav-k5b5f4cff]
 gustav: Questo suono lo conosco! In partita hai mosso così.
@@ -13216,11 +13216,11 @@ erna: Eh no, così non si fa. Riprenditi pure il pezzo.
 [erna-k88e4e25a]
 erna: Te lo mostro, tesoro? Lo guardiamo insieme, con calma.
 
-[erna-ke9ea7e74]
-erna: Non ancora, tesoro. Fai con calma.
+[erna-k922aa6a8]
+erna: Non ancora, tesoro.
 
-[erna-k4e9c5cab]
-erna: Non fa niente, capita a tutti. Guarda ancora.
+[erna-kd2ab083f]
+erna: Non fa niente, capita a tutti.
 
 [erna-k16aed879]
 erna: Questa mossa l’abbiamo già vista, tesoro. Stavolta prova altro.
@@ -16047,8 +16047,8 @@ theo: Non vorrai mica lasciar correre? Ricattura!
 [theo-ka3d5d156]
 theo: Lo guardiamo insieme? Mossa per mossa?
 
-[theo-kb392cf60]
-theo: Non era ancora quella. Qual era la tua idea?
+[theo-k7dcf04da]
+theo: Non era ancora quella.
 
 [theo-k480a235a]
 theo: Interessante, ma si può fare di meglio.
@@ -18881,8 +18881,8 @@ fridolin: Glielo mostro? Non lo dirò a nessuno.
 [fridolin-kf4f44e63]
 fridolin: No. Ma il tentativo Le fa onore.
 
-[fridolin-k11b82d0b]
-fridolin: Purtroppo non era quella. Per un attimo ci ho sperato.
+[fridolin-k234f1216]
+fridolin: No. Per un attimo ci ho sperato.
 
 [fridolin-kcd446abe]
 fridolin: Conosciamo questa mossa dalla Sua partita. Da allora non è migliorata.

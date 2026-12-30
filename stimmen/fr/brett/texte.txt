@@ -10388,8 +10388,8 @@ gustav: Allez, on écoute la solution ensemble. Tu veux bien ?
 [gustav-k27bebfec]
 gustav: Hum, ça ne sonnait pas encore juste.
 
-[gustav-k24140958]
-gustav: Oh, presque, ce n’est pas encore ça ! Je connais bien.
+[gustav-k557e5378]
+gustav: Oh, presque, ce n’est pas encore ça !
 
 [gustav-k992fc87e]
 gustav: Ce son, je le connais ! Tu as joué comme ça dans la partie.
@@ -13216,11 +13216,11 @@ erna: Ah non, ça ne se fait pas. Reprends donc la pièce.
 [erna-k0052f1be]
 erna: Je te montre, mon petit cœur ? On regarde ensemble, tranquillement.
 
-[erna-kc00fbb5b]
-erna: Pas encore, mon petit cœur. Prends ton temps.
+[erna-kda1ae71b]
+erna: Pas encore, mon petit cœur.
 
-[erna-k7e5910b3]
-erna: Ce n’est rien, ça arrive à tout le monde. Regarde encore.
+[erna-kbdda0bcf]
+erna: Ce n’est rien, ça arrive à tout le monde.
 
 [erna-k0f437463]
 erna: Ce coup, on l’a déjà eu, mon petit cœur. Essaie autre chose cette fois.
@@ -16047,8 +16047,8 @@ theo: Tu ne vas pas laisser passer ça, si ? Reprends !
 [theo-k2f4eeeb3]
 theo: On regarde ça ensemble ? Coup par coup ?
 
-[theo-kbb5487cf]
-theo: Ce n’était pas encore ça. Quelle était ton idée ?
+[theo-kcd10666d]
+theo: Ce n’était pas encore ça.
 
 [theo-k3d745227]
 theo: Intéressant, mais il y a mieux.
@@ -18881,8 +18881,8 @@ fridolin: Dois-je vous montrer ? Je ne le dirai à personne.
 [fridolin-k7a5c79a9]
 fridolin: Non. Mais l’essai vous honore.
 
-[fridolin-kb2515590]
-fridolin: Hélas, ce n’était pas ça. J’ai eu un instant d’espoir.
+[fridolin-kb1d387ab]
+fridolin: Non. J’ai eu un instant d’espoir.
 
 [fridolin-k955d1f5a]
 fridolin: Nous connaissons ce coup de votre partie. Il ne s’est pas amélioré depuis.

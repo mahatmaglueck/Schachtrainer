@@ -22,14 +22,14 @@ module.exports=async function feedback(browser,out){
     return {text:document.querySelector('#otext').innerText,marks:tacArrows().map(x=>x.join(':')),lines:document.querySelectorAll('#ov line').length,over:document.querySelectorAll('.cofly').length,fen:TC.g.fen()===fen,help:TC.help}
    },[LOSS,u])
    const hit=await miss('d8f6')
-   assert.match(hit.text,/Nach Df6 folgt exf6\. Die Dame auf f6 geht verloren\./)
+   assert.match(hit.text,/Nach Df6 kommt exf6, und deine Dame ist weg\./)
    assert.doesNotMatch(hit.text,/Welche gegnerischen Züge/,'Keine allgemeine Frage neben der konkreten Antwort')
    assert.deepEqual([hit.marks,hit.lines,hit.over,hit.fen,hit.help],[['l:d8f6','x:e5f6'],2,0,true,true])
    await shot('taktik')
    await p.evaluate(()=>tacA());assert.deepEqual(await p.evaluate(()=>tacArrows()),[],'Der Tipp ersetzt die alte Antwort')
    // Gegenprobe: d5 deckt den Springer. Ein Abtausch darf nicht als Verlust gelten
    const calm=await miss('d7d5')
-   assert.doesNotMatch(calm.text,/geht verloren|matt/);assert.deepEqual([calm.marks,calm.over],[[],1])
+   assert.doesNotMatch(calm.text,/ist weg|ungedeckt|allein|matt/);assert.deepEqual([calm.marks,calm.over],[[],1])
 
    // 2 · Sprechblase am Feld: auf jedem Zielfeld ganz im Bild
    const clipped=broken=>p.evaluate(broken=>{

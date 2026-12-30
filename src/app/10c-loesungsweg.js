@@ -109,30 +109,35 @@ function tippStart() {
 }
 function tippText(n) {
   const want = TC.sol?.[TC.step],
-    a = new Chess(TC.g.fen()),
+    fen = TC.g.fen(),
+    a = new Chess(fen),
     m = want && mvUci(a, want);
   if (!m) return T('goal.think');
   const z = tippZiel();
   // Matt in einem Zug: Dann darf der Trainer es auch so sagen.
-  if (n === 1) return goalAsk(z === 'mate' && a.in_checkmate() ? 'mate1' : z, TC.g.fen());
+  if (n === 1) return goalAsk(z === 'mate' && a.in_checkmate() ? 'mate1' : z, fen);
   if (n === 2) {
-    if (z === 'mate') return (a.in_checkmate() && tacNudge(TC.g, want)) || tnT('acht.mate');
+    if (z === 'mate') return (a.in_checkmate() && tacNudge(TC.g, want)) || tnT('acht.mate', fen);
     if (z === 'think') return thinkQ(4, coOnL() ? coach().id : '');
-    if (z === 'defend') return wegDroht(TC.g, m.color).mate ? thinkQ(7, coOnL() ? coach().id : '') : tnT('acht.defend');
+    if (z === 'defend')
+      return wegDroht(TC.g, m.color).mate ? thinkQ(7, coOnL() ? coach().id : '') : tnT('acht.defend', fen);
     // „Ungedeckt“ nur sagen, wenn die Figur, die am Ende fällt, es jetzt wirklich ist.
-    if (z === 'win' && m.captured && m.captured !== 'p' && !thinkDefended(TC.g, m.to)) return tnT('acht.frei');
-    return tnT('acht.' + z);
+    if (z === 'win' && m.captured && m.captured !== 'p' && !thinkDefended(TC.g, m.to)) return tnT('acht.frei', fen);
+    return tnT('acht.' + z, fen);
   }
   if (n === 3) {
     if (m.promotion) return T('tipp.pawn', { file: m.from[0] });
     // Bei einem Matt in einem Zug ist „Schach“ keine Hilfe mehr, die Linie schon.
-    if (a.in_check() && !a.in_checkmate()) return tnT('tipp.check');
+    if (a.in_check() && !a.in_checkmate()) return tnT('tipp.check', fen);
     if (m.captured && !a.in_checkmate())
-      return tnT(rtTausch(TC.g.fen(), wegLinie()) ? 'rt.tausch' : tippZurueck(m) ? 'tipp.back' : 'tipp.take');
+      return tnT(
+        rtTausch(TC.g.fen(), wegLinie()) ? 'rt.tausch' : coOnL() && tippZurueck(m) ? 'tipp.back' : 'tipp.take',
+        fen,
+      );
     return T('tipp.file', { file: m.to[0] });
   }
-  if (n === 4) return coOnL() ? tnT('tn.square') : 'Tipp: Diese Figur zieht.';
-  return tnT('tipp.loes');
+  if (n === 4) return coOnL() ? tnT('tn.square', fen) : 'Tipp: Diese Figur zieht.';
+  return tnT('tipp.loes', fen);
 }
 function tippWeiter() {
   TC.tipp = Math.min(5, (TC.tipp || 0) + 1);
@@ -170,7 +175,7 @@ function tippMiss(r) {
   TC.help = true;
   const grund = tippGrund(r);
   // In der höchsten Stufe kommt der nächste Hinweis nur auf „Tipp“.
-  TC.msg = esc(grund) + (zhStufe() === 3 ? '' : '<br>' + tippWeiter());
+  TC.msg = esc(grund) + (zhStufe() === 3 ? '' : ' ' + tippWeiter());
   draw();
   boardNo($('board'), r.u.slice(2, 4));
   // Das Trainerbild läge sonst auf dem Pfeil der Antwort.

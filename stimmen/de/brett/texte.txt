@@ -10280,8 +10280,8 @@ gustav: Na komm, wir hören uns die Lösung zusammen an. Magst du?
 [gustav-ka358ff27]
 gustav: Hm, das klang noch nicht richtig.
 
-[gustav-kc61f814e]
-gustav: Oh, knapp daneben ist auch vorbei! Das kenn ich gut.
+[gustav-ke42f74bc]
+gustav: Oh, knapp daneben ist auch vorbei!
 
 [gustav-k198ca22a]
 gustav: Den Klang kenn ich doch! So hast du in der Partie auch gezogen.
@@ -13129,11 +13129,11 @@ erna: Na, so geht das aber nicht. Hol dir die Figur ruhig zurück.
 [erna-k8a79dc78]
 erna: Soll ich es dir zeigen, Kind? Wir gehen es gemütlich zusammen durch.
 
-[erna-k9c7d6806]
-erna: Noch nicht ganz, Kind. Lass dir ruhig Zeit.
+[erna-k119e52ff]
+erna: Noch nicht ganz, Kind.
 
-[erna-k7b20be02]
-erna: Macht nichts, das passiert jedem. Schau noch mal hin.
+[erna-kf8c350fb]
+erna: Macht nichts, das passiert jedem.
 
 [erna-k5e2155a7]
 erna: Den Zug hatten wir schon, Kind. Probier diesmal etwas anderes.
@@ -15981,8 +15981,8 @@ theo: Das lässt du nicht auf dir sitzen, oder? Schlag zurück!
 [theo-k3af0d81d]
 theo: Wollen wir es uns zusammen ansehen? Zug für Zug?
 
-[theo-kf57152ef]
-theo: Der war es noch nicht. Was war deine Idee dabei?
+[theo-k4e339a40]
+theo: Der war es noch nicht.
 
 [theo-k19ffc50e]
 theo: Interessant, aber da geht noch mehr.
@@ -18836,8 +18836,8 @@ fridolin: Soll ich es Ihnen zeigen? Ich verrate es auch niemandem.
 [fridolin-k3fd15367]
 fridolin: Nein. Aber der Versuch ehrt Sie.
 
-[fridolin-kc5271e9a]
-fridolin: Das war es leider nicht. Ich hatte kurz Hoffnung.
+[fridolin-k754fb70d]
+fridolin: Nein. Ich hatte kurz Hoffnung.
 
 [fridolin-ke5283666]
 fridolin: Diesen Zug kennen wir aus Ihrer Partie. Er ist seitdem nicht besser geworden.

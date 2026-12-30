@@ -10388,8 +10388,8 @@ gustav: No chodź, posłuchamy rozwiązania razem. Masz ochotę?
 [gustav-k77722a0d]
 gustav: Hm, to jeszcze nie zabrzmiało dobrze.
 
-[gustav-kbc706a10]
-gustav: Oj, prawie robi różnicę! Dobrze to znam.
+[gustav-k6243b829]
+gustav: Oj, prawie robi różnicę!
 
 [gustav-k1def352f]
 gustav: Znam ten dźwięk! W partii było tak samo.
@@ -13216,11 +13216,11 @@ erna: No nie, tak się nie robi. Śmiało odbierz figurę.
 [erna-k59cc27c8]
 erna: Pokazać ci, kochanie? Przejdziemy to razem, spokojnie.
 
-[erna-k2306873e]
-erna: Jeszcze nie, kochanie. Nie spiesz się.
+[erna-kb692f15f]
+erna: Jeszcze nie, kochanie.
 
-[erna-k4d57641c]
-erna: Nic nie szkodzi, każdemu się zdarza. Spójrz jeszcze raz.
+[erna-k247db82a]
+erna: Nic nie szkodzi, każdemu się zdarza.
 
 [erna-ka40ef3ed]
 erna: Ten ruch już był, kochanie. Spróbuj tym razem czegoś innego.
@@ -16047,8 +16047,8 @@ theo: Chyba tego tak nie zostawisz? Odbij!
 [theo-kc00bc068]
 theo: Obejrzymy to razem? Ruch po ruchu?
 
-[theo-k1627d5bd]
-theo: To jeszcze nie ten. Jaki był twój pomysł?
+[theo-ka96aa335]
+theo: To jeszcze nie ten.
 
 [theo-kad369d6f]
 theo: Ciekawe, ale da się lepiej.
@@ -18881,8 +18881,8 @@ fridolin: Pokazać rozwiązanie? Nikomu nie powiem.
 [fridolin-k20df4b84]
 fridolin: Nie. Ale próba godna szacunku.
 
-[fridolin-k704ca11d]
-fridolin: Niestety to nie to. Przez chwilę była nadzieja.
+[fridolin-k4a8fa440]
+fridolin: Nie. Przez chwilę była nadzieja.
 
 [fridolin-k255702c4]
 fridolin: Ten ruch znamy już z partii. Od tamtej pory nie stał się lepszy.

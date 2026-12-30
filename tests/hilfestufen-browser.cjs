@@ -60,6 +60,10 @@ module.exports=async function hilfestufen(browser,out){
     assert.equal(await p.evaluate(()=>tacOutcome(true)),'retry','Die Wertung bleibt: gelöst nach Fehlversuch')
     await p.evaluate(()=>tacA());await p.waitForFunction(()=>TC.state==='show')
    }
+   // Nach einem harmlosen Fehlversuch steht die Frage ganz in den drei sichtbaren Zeilen, bei jedem Trainer und in jeder Fassung.
+   if(lang==='de'){const lang3=await p.evaluate(([ART,TRAINER])=>{const zu=[];for(const wer of TRAINER)for(const [art,[fen,line]] of Object.entries(ART)){stell(fen,line,true,wer);TC.help=true
+     for(const x of ['','.2'])for(const n of [1,2,4,5]){TC.msg=esc(T('tipp.no.'+wer+x))+' '+esc(tippText(n));draw();const e=document.querySelector('#otext .cotx>p')||document.querySelector('#otext p'),h=parseFloat(getComputedStyle(e).lineHeight),r=document.createRange();r.selectNodeContents(e)
+      const zeilen=Math.round(r.getBoundingClientRect().height/h);if(zeilen>3)zu.push(wer+' '+art+' '+n+': '+zeilen+' Zeilen: '+e.textContent)}}return zu},[ART,TRAINER]);assert.deepEqual(lang3,[])}
    // 4 · „Tipp“ geht eine Stufe weiter, auch nach einem Fehlversuch. Der Fehlzug aus der Partie wird erkannt.
    await p.evaluate(([f,l])=>{stell(f,l,true,'theo');TC.p.own.mine='h2h3'},[fen,line]);const folge=[]
    for(const w of ['tipp','h2h3','tipp','tipp']){await p.evaluate(w=>w==='tipp'?tacA():(tacTap(w.slice(0,2)),tacTap(w.slice(2,4))),w);await p.waitForFunction(()=>!TC.busy);folge.push(await p.evaluate(()=>[TC.tipp,TC.hintStage,tacOutcome(true),sagt()]))}

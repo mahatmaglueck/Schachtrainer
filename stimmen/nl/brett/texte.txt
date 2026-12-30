@@ -10388,8 +10388,8 @@ gustav: Kom, we luisteren samen naar de oplossing. Heb je zin?
 [gustav-k4206bcb9]
 gustav: Hm, dat klonk nog niet goed.
 
-[gustav-k59c3d556]
-gustav: O, net mis is ook mis! Dat ken ik maar al te goed.
+[gustav-k1ee224c3]
+gustav: O, net mis is ook mis!
 
 [gustav-k3ed16bf4]
 gustav: Dat geluid ken ik! Zo zette je in de partij ook.
@@ -13216,11 +13216,11 @@ erna: Nou, zo gaat dat niet. Pak het stuk gerust terug.
 [erna-k60c8d5a8]
 erna: Zal ik het laten zien, schat? We lopen het rustig samen door.
 
-[erna-kf1dd1b86]
-erna: Nog niet helemaal, schat. Neem gerust de tijd.
+[erna-k110e44ef]
+erna: Nog niet helemaal, schat.
 
-[erna-k0b1fd942]
-erna: Geeft niks, dat overkomt iedereen. Kijk nog eens.
+[erna-k820f7f48]
+erna: Geeft niks, dat overkomt iedereen.
 
 [erna-ka945af69]
 erna: Die zet hadden we al, schat. Probeer nu eens iets anders.
@@ -16047,8 +16047,8 @@ theo: Dat laat je toch niet op je zitten? Sla terug!
 [theo-kde9463f9]
 theo: Zullen we het samen bekijken? Zet voor zet?
 
-[theo-k94870e25]
-theo: Dat was hem nog niet. Wat was je idee?
+[theo-k8d5caeb9]
+theo: Dat was hem nog niet.
 
 [theo-kbf91100a]
 theo: Interessant, maar er zit meer in.
@@ -18881,8 +18881,8 @@ fridolin: Zal ik het u laten zien? Ik vertel het niemand.
 [fridolin-k7c9f2658]
 fridolin: Nee. Maar de poging siert u.
 
-[fridolin-k972613c2]
-fridolin: Dat was het helaas niet. Even had ik hoop.
+[fridolin-kcf7a5c75]
+fridolin: Nee. Even had ik hoop.
 
 [fridolin-k35e37441]
 fridolin: Deze zet kennen we uit uw partij. Hij is er sindsdien niet beter op geworden.

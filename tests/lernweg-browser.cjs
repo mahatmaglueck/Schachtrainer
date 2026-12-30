@@ -33,7 +33,7 @@ async function one(browser,out,width,height,theme,lang){
    const tip=await p.evaluate(()=>{const d=document.createElement('div');d.innerHTML=TC.msg;return d.textContent.trim()})
    assert.ok(tip&&!asked.includes(tip),`${id} ${x.id}: Tipp „${tip}“ steht schon in „${asked}“`);const u=x.moves.split(' ')[1];assert.ok(!tip.includes(u.slice(0,2))&&!tip.includes(u.slice(2)),'Tipp verrät den Zug: '+tip)
   }
-  await p.evaluate(()=>{CO.id='erna';ls.set('ot-coach','erna')});await start(p,MATE);await p.evaluate(()=>tacA());assert.ok((await say(p)).includes(await p.evaluate(()=>T('goal.mate.erna'))),'Der erste Tipp ist die passende Frage');await p.evaluate(()=>tacA());if(de)assert.match(await say(p),/noch 2 Fluchtfelder/);await clean(p);await wide(p,'Tipp');await shot(p,'tipp')
+  await p.evaluate(()=>{CO.id='erna';ls.set('ot-coach','erna')});await start(p,MATE);await p.evaluate(()=>tacA());assert.ok((await say(p)).includes(await p.evaluate(()=>goalAsk('mate1',TC.g.fen()))),'Der erste Tipp ist die passende Frage');await p.evaluate(()=>tacA());if(de)assert.match(await say(p),/noch auf 2 Felder/);await clean(p);await wide(p,'Tipp');await shot(p,'tipp')
   /* 2 · Gemeldet wird, was wirklich war: Tipp allein, Tipp mit Fehlversuch, nur Fehlversuch, ohne Hilfe. */
   p.sent.length=0;await play(p,'b1b8');await p.waitForFunction(()=>TC.state==='solved');await start(p,MATE);await play(p,'b1b7');await p.evaluate(()=>tacA());await play(p,'b1b8');await start(p,MATE);await play(p,'b1b7');await play(p,'b1b8');await start(p,MATE);await play(p,'b1b8');await p.waitForFunction(()=>TC.state==='solved')
   for(let i=0;i<50&&p.sent.length<4;i++)await p.waitForTimeout(30)
