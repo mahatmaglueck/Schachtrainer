@@ -17,7 +17,7 @@ namespace {
 	}
 	require __DIR__ . '/nextcloud-stubs.php';
 	require __DIR__ . '/db-stubs.php';
-	foreach (['PgnPosition', 'MatchRules', 'Tasks', 'Reach', 'Pairs'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
+	foreach (['PgnPosition', 'MatchRules', 'Tasks', 'Reach', 'JourneyPlan', 'Pairs'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
 	require __DIR__ . '/../lib/Controller/PairController.php';
 	use OCA\Schachtrainer\Service\Pairs;
 	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Gemeinsam üben: ' . $what); } }
