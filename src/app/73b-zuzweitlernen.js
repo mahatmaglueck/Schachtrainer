@@ -37,8 +37,11 @@ function zlLaengen(w) {
 const ZL_HILFE = ['viel', 'wenig', 'keine'];
 const zlWer = c => (c === ZZ.ich ? 'ich' : 'gast');
 const zlHilfe = (c = ZZ.g.turn()) => ZZ.lern?.hilfe[zlWer(c)] || 'wenig';
-const zlHilfeLesen = () =>
-  Object.fromEntries(['ich', 'gast'].map(w => [w, ZL_HILFE.find(h => h === ls.get('ot-duo-h-' + w)) || 'wenig']));
+const zlHilfeWort = h => (ZL_HILFE.includes(h) ? h : 'wenig');
+const zlHilfeLesen = () => ({
+  ich: zlHilfeWort(ls.get('ot-duo-h-ich')),
+  gast: zlHilfeWort(ls.get('ot-duo-h-gast')),
+});
 function zlHilfeWechsel(c) {
   const w = zlWer(c),
     L = ZZ.lern;
@@ -50,9 +53,6 @@ function zlHilfeWechsel(c) {
   }
   zlNotiz();
   draw();
-  $(w === 'ich' ? 'lgBot' : 'lgTop')
-    .querySelector('.zlHilfe')
-    ?.focus({ preventScroll: true });
 }
 // Viel Hilfe: Wer dran ist, sieht gleich, welche Figur zieht.
 function zlHilf() {
@@ -64,13 +64,15 @@ function zlHilf() {
   L.tipps.add(i);
   zlNotiz();
 }
-// Neben dem Namen, wo sonst die Uhr steht. Am eigenen Gerät ändert man nur die eigene.
-function zlHilfeHTML(c) {
-  const h = T('zw.h.' + zlHilfe(c));
-  return ZZ.fern && c !== ZZ.ich
-    ? `<span class="zlHilfe">${esc(h)}</span>`
-    : `<button type="button" class="chip zlHilfe" data-c="${c}" aria-label="${esc(T('zw.h.aria', { n: zzName(c), h }))}">${esc(h)}</button>`;
-}
+// Neben dem Namen steht sie nur da, wo sonst die Uhr ist. Geändert wird sie unter „Mehr“, an zwei Geräten nur die eigene.
+const zlHilfeHTML = c => `<span class="zlHilfe">${esc(T('zw.h.' + zlHilfe(c)))}</span>`;
+const zlHilfeTaten = () =>
+  (ZZ.fern ? [ZZ.ich] : [ZZ.ich, zzAnders(ZZ.ich)]).map(c => ({
+    k: 'hilfe-' + zlWer(c),
+    ic: 'user',
+    t: zzName(c) + ': ' + T('zw.h.' + zlHilfe(c)),
+    f: () => zlHilfeWechsel(c),
+  }));
 
 /* ---------- Lektion ---------- */
 function zlStart(n, ich, w) {
@@ -263,6 +265,7 @@ function zlTaten() {
   if (F && (!L.fertig || F.offen))
     return [
       L.st !== 'see' && zlHilfe() !== 'keine' && zzDarf() && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+      ...zlHilfeTaten(),
       zfTatEnde(),
     ];
   return [
@@ -270,6 +273,7 @@ function zlTaten() {
     L.fertig && tausch,
     { k: 'nochmal', ic: 'neustart', t: stT(['Nochmal', 'Again']), f: () => zlNochmal(L.st) },
     !L.fertig && tausch,
+    ...zlHilfeTaten(),
     L.fertig && st && frei,
     F && zfTatEnde(),
     L.fertig && (st ? { k: 'stufe', gold: true, t: T('zw.' + st), f: () => zlNochmal(st) } : { ...frei, gold: true }),
