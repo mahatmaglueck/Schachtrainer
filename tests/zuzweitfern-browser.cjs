@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs'),{antworte}=require('./modi-browser.cjs'),{fake}=require('./brettgeraet-browser.cjs')
 const NAME={ada:'Ada Muster',ben:'Ben Beispiel',cem:'Cem'},LINIE='e4|Italienisch (Giuoco Piano)'
 // los: wer den Geheimauftrag bekommt und mit welcher Nummer. Die Nummer bleibt, was auch immer das Gerät schickt.
-const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0,los:['ada',1]},merk=(x,u,b)=>{const {s,b:t,f}=x.notes[u]||{};x.notes[u]={...b.note,...(t?{b:t,f:hoch(f,b.note.f)}:{}),...(s?{s}:{}),e:weiter(x,u,b)}
+const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0,los:['ada',1]},merk=(x,u,b)=>{const {s,b:t,f}=x.notes[u]||{},e=weiter(x,u,b);x.notes[u]={...b.note,...(t?{b:t,f:hoch(f,b.note.f)}:{}),...(s?{s}:{})};delete x.notes[u].e;if(e.n)x.notes[u].e=e
   // Am gemeinsamen Brett (#302) meldet das verbundene Gerät auch, was bei der anderen Person danebenging.
   if(b.beside&&tisch(x,u)){const w=x.owner===u?x.other:x.owner,n=x.notes[w];x.notes[w]={t:[],...n,f:hoch(n.f,b.beside.f),m:b.beside.m}}},
  told=(x,u)=>x.stage==='tell'&&x.notes[u]?.e||{n:0,w:''},weiter=(x,u,b)=>{const a=told(x,u),e=b.note?.e;return !e||x.stage!=='tell'||e.n<a.n||e.n>x.moves.length?a:{n:e.n,w:e.w||(e.n>a.n?'':a.w)}},
