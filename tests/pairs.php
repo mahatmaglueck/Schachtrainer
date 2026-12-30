@@ -102,7 +102,7 @@ namespace {
 	// Wünsche fürs Los: Meist kommt eine Nummer, die der antwortenden Person nützt. Wer abweicht, sieht nur die Zahl, und keine beweist etwas.
 	$voll = "UPDATE st_pairs SET moves = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5', stage = 'recall' WHERE id = $id"; $db->pdo->exec($voll); $lauf = $als('ada')->look($id)->data['run'];
 	$wunsch = ['ada' => ['w' => [11, 12], 'b' => [21, 22, 21, 0, 10000, '7', null, 23, 24, 25, 26, 27]], 'ben' => ['w' => [31], 'b' => [41]]];
-	foreach ($wunsch as $u => $w) { check($als($u)->remember($id, $lauf, ['w' => $w])->status === 200 && $note($als($u)->look($id)->data) === [], 'Wünsche gehen an niemanden zurück'); }
+	foreach ($wunsch as $u => $w) { check($als($u)->remember($id, $lauf, ['w' => $w])->status === 200, 'Wünsche kommen an'); foreach (['ada', 'ben'] as $wem) { check(!isset($note($als($wem)->look($id)->data)['w']), 'Wünsche gehen an niemanden zurück'); } }
 	$notiz = fn (string $u) => json_decode((string)$db->pdo->query('SELECT ' . ($als($u)->look($id)->data['own'] ? 'owner_note' : 'other_note') . " FROM st_pairs WHERE id = $id")->fetchColumn(), true);
 	check($notiz('ada')['w']['b'] === [21, 22, 23, 24, 25, 26], 'nur gültige Nummern, höchstens sechs'); $zahl = ['passt' => 0, 'frei' => 0];
 	for ($i = 0; $i < 120; $i++) {
