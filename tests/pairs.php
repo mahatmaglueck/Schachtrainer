@@ -171,7 +171,7 @@ namespace {
 	$zug('ben', $U[5], 5, ['f' => [], 't' => [3]]); check($team('ada') === [2, 2, 2] && $team('ben') === [2, 2, 2] && $als('ada')->index()->data['pairs'][0]['team'] === [2, 2, 2], 'am Ende steht der Rekord bei beiden');
 	$x = $weiter('team', true)->data; check([$x['team'], $x['my']] === [[0, 0, 2], 'b'], 'er bleibt, auch mit getauschten Farben: ' . json_encode($x));
 	foreach ($U as $n => $u) { $zug($n % 2 ? 'ada' : 'ben', $u, $n, $n === 5 ? ['f' => ['5' => 1]] : [], 2); } check($team('ada') === [0, 5, 5] && $team('ben') === [0, 5, 5], 'neuer Rekord');
-	$weiter('team'); foreach ($U as $n => $u) { $zug($n % 2 ? 'ada' : 'ben', $u, $n, $n === 3 ? ['t' => [3]] : [], 3); } check($team('ben') === [2, 3, 5], 'weniger ändert ihn nicht');
+	$weiter('team'); foreach ($U as $n => $u) { $zug($n % 2 ? 'ada' : 'ben', $u, $n, $n % 2 && $n > 2 ? ['t' => [3]] : [], 3); } check($team('ben') === [2, 3, 5], 'weniger ändert ihn nicht');
 	check(!isset($weiter('recall')->data['team']), 'sonst gibt es keine Zahl'); $als('ada')->end($id);
 	// Er gehört dem Paar: Lädt Ben ein, gilt derselbe. In einer anderen Eröffnung und mit Cem beginnt er bei null.
 	foreach ([['ben', 'ada', $linie, 5], ['ben', 'ada', 'e4|Vierspringerspiel', 0], ['cem', 'ada', $linie, 0]] as [$a, $b, $l, $soll]) { $x = $als($a)->create($b, $l, 6, 'team', 'b')->data; check($x['team'] === [0, 0, $soll] && $als($b)->look($x['id'])->data['team'][2] === $soll, "Rekord $a und $b: " . json_encode($x)); $als($a)->end($x['id']); }
