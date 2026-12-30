@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.32 – 2026-12-30
+
+- **Als Team**: Lernt ihr zu zweit eine Eröffnung, gibt es nach „Auswendig“ eine neue Stufe. Ihr spielt miteinander statt gegeneinander: Wie viele Züge schafft ihr zusammen am Stück, ohne Fehler und ohne Tipp?
+- Euer gemeinsamer Rekord bleibt je Eröffnung gespeichert und ändert keine Wertung. Über eure Nextcloud gehört er beiden Konten und steht bei beiden gleich.
+- Das geht an einem Gerät, an zwei Geräten und mit elektronischem Brett.
+
 ## 1.95.31 – 2026-12-30
 
 - **Zwei Trainer**: Lernt ihr zu zweit eine Eröffnung oder stellt euch Fallen, hat jetzt jede Person ihren eigenen Trainer. Er spricht nur mit ihr und in seinem Ton. Neben seinem Namen steht, wen er meint.

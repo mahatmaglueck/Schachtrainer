@@ -4,7 +4,7 @@
    Wer hinausgeht, macht eine Pause. Es ist eine Übung und keine Partie: keine Wertung, nichts unter „Partien“.
    In Partien gegen Menschen (Modus „match“) bleibt der Trainer still, daran ändert sich nichts.
    Wie viel Hilfe jemand möchte (help: [meine, deine]), sehen beide.
-   SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t, s}, run, rev, since, updated}
+   SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t, s}, run, rev, since, updated}, bei „Als Team“ dazu team
    ZZ.fern: {id, run, offen, notiz, …}. offen ist der eigene Zug, bis der Server ihn hat, notiz ein Fehler oder Tipp dazu. */
 const ZF_TAKT = 2500,
   ZF_RUHE = 10000,
@@ -71,6 +71,7 @@ function zfAuf(d) {
       letzter,
       gezaehlt: frei || falle || d.stage === 'secret' || d.moves.length > letzter,
       gast: { f: {}, m: '' },
+      rek: d.team?.[2] || 0,
       schlange: [],
       // Beim Hineingehen steht einmal da, dass beide am selben Brett sitzen.
       brett: !(ZZ.fern?.id === d.id) && !!d.table?.every(Boolean),
@@ -202,6 +203,7 @@ function zfStand(d) {
   const trainer = F.d.coach?.[1] !== d.coach?.[1],
     brett = gbNeu(F, d),
     daneben = gbGemeldet(d);
+  const team = String(F.d.team) !== String(d.team);
   F.d = d;
   for (const u of neu) mvUci(ZZ.g, u);
   if (!F.gezaehlt && d.moves.length > F.letzter) {
@@ -215,6 +217,10 @@ function zfStand(d) {
     if (anders && !neu.length) return draw();
   }
   if (emGemeldet(d) && !neu.length) return draw();
+  if (team && !neu.length) {
+    if (ZZ.lern.fertig) ZZ.lern.wort = tmEnde(ZZ.lern);
+    return draw();
+  }
   if (!neu.length) return brett || daneben ? undefined : krPaint();
   F.brett = false;
   F.seit = Date.now();
@@ -398,7 +404,7 @@ function zfSeite(d) {
         ? knopf('zfWeg', T('mt.open.withdraw'))
         : ''
       : knopf('zfJa', T('cup.join'), ' pri') + knopf('zfNein', T('cup.no'))
-  }</div>${d.status === 'no' || zfFen(d) ? '' : `<p class="hint">${esc(T('zf.nur'))}</p>`}`;
+  }</div>${d.status === 'no' || zfFen(d) ? '' : `<p class="hint">${esc(T(d.stage === 'team' ? 'zf.nurteam' : 'zf.nur'))}</p>`}`;
   if ($('zfJa')) $('zfJa').onclick = () => tu(() => zfRuf(d.id, '/me', { join: true }), los);
   if ($('zfNein')) $('zfNein').onclick = () => tu(() => zfRuf(d.id, '/me', { join: false }), zu);
   if ($('zfWeg')) $('zfWeg').onclick = () => tu(() => zfRuf(d.id, '', null, 'DELETE'), zu);

@@ -23,10 +23,12 @@ use OCP\IUserManager;
  * trap ist eine Eröffnungsfalle, line heißt dann „falle|“ und ihr Name. Wer sie stellt, hängt an der Farbe. Sie kann wie der Geheimauftrag
  * vor dem Ende vorbei sein, und danach darf eine andere Falle folgen.
  * line ist entweder eine Variante der App (Eröffnung|Name) oder mit „fen|“ davor eine Stellung, die beide ausspielen. Dann gibt es nur die Stufe free.
- * stage: see, tell, guide, recall, secret oder trap, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
+ * team ist „Als Team“: Beide zählen ihre Züge am Stück ohne Fehler und Tipp zusammen. Die gemeinsame Zahl und den Rekord (st_pair_best) sehen beide,
+ * also auch, dass sie neu beginnt. Was danebenging, steht auch hier nirgends. Gezählt wird ein Zug erst, wenn er auf dem Brett steht.
+ * stage: see, tell, guide, recall, team, secret oder trap, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
  */
 class Pairs {
-	public const STAGES = ['see', 'tell', 'guide', 'recall', 'secret', 'trap'];
+	public const STAGES = ['see', 'tell', 'guide', 'recall', 'team', 'secret', 'trap'];
 	/** Wie viel Hilfe jemand für sich möchte. Das sehen beide, anders als Fehler und Tipps. */
 	public const HELP = ['viel', 'wenig', 'keine'];
 	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
@@ -107,6 +109,9 @@ class Pairs {
 		$moves[] = $move;
 		MatchRules::play($moves, $this->fen($r));
 		$this->change($r, ['moves' => implode(' ', $moves), 'updated' => $now] + ($free ? [] : [$this->own($r, $uid) => $this->note($r, $uid, $note)] + $this->beside($r, $uid, $beside)));
+		if ($r['stage'] === 'team' && count($moves) >= (int)$r['half'] && ($r = $this->row($uid, $id))) {
+			$this->best($r, $this->team($r)[1]);
+		}
 		return $this->look($uid, $id);
 	}
 
@@ -200,7 +205,46 @@ class Pairs {
 			'turn' => $r['status'] === 'on' && $this->turn($r, $uid, count($moves)) && ($r['stage'] === 'free' || count($moves) < (int)$r['half']),
 			'note' => $note, 'help' => [$this->help($r, $own ? 'owner_note' : 'other_note'), $this->help($r, $own ? 'other_note' : 'owner_note')],
 			'coach' => [$this->coach($r, $own ? 'owner_note' : 'other_note'), $this->coach($r, $own ? 'other_note' : 'owner_note')],
-			'table' => [$this->at($r, $own ? 'owner_note' : 'other_note'), $this->at($r, $own ? 'other_note' : 'owner_note')], 'told' => [$this->told($r, $own ? 'owner_note' : 'other_note'), $this->told($r, $own ? 'other_note' : 'owner_note')], 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']];
+			'table' => [$this->at($r, $own ? 'owner_note' : 'other_note'), $this->at($r, $own ? 'other_note' : 'owner_note')], 'told' => [$this->told($r, $own ? 'owner_note' : 'other_note'), $this->told($r, $own ? 'other_note' : 'owner_note')], 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']]
+			+ ($r['stage'] === 'team' ? ['team' => [...$this->team($r), $this->best($r)]] : []);
+	}
+
+	/** Züge beider ohne Fehler und Tipp: wie viele es gerade am Stück sind und wie lang die längste Strecke in diesem Durchgang war */
+	private function team(array $r): array {
+		$bad = [];
+		foreach (['owner_note', 'other_note'] as $k) {
+			$n = json_decode((string)$r[$k], true) ?: [];
+			$bad += array_fill_keys([...array_keys($n['f'] ?? []), ...($n['t'] ?? [])], true);
+		}
+		$now = $top = 0;
+		foreach (array_keys($this->moves($r)) as $i) {
+			$now = isset($bad[$i]) ? 0 : $now + 1;
+			$top = max($top, $now);
+		}
+		return [$now, $top];
+	}
+
+	/** Der gemeinsame Rekord dieser beiden in dieser Eröffnung, gleich wer eingeladen hat. Mit $n wird er erhöht, falls es mehr sind. */
+	private function best(array $r, int $n = 0): int {
+		$both = [(string)$r['owner_uid'], (string)$r['other_uid']];
+		sort($both, SORT_STRING);
+		$key = ['one_uid' => $both[0], 'two_uid' => $both[1], 'line' => (string)$r['line']];
+		$q = $this->db->getQueryBuilder();
+		$q->select('n')->from('st_pair_best')->orderBy('n', 'DESC');
+		$result = $this->only($q, $key)->executeQuery();
+		$old = $result->fetchAll();
+		$result->closeCursor();
+		$best = (int)($old[0]['n'] ?? 0);
+		if ($n <= $best) {
+			return $best;
+		}
+		$q = $this->db->getQueryBuilder();
+		if ($old) {
+			$this->only($q->update('st_pair_best')->set('n', $this->param($q, $n)), $key)->executeStatement();
+		} else {
+			$q->insert('st_pair_best')->values(array_map(fn ($v) => $this->param($q, $v), $key + ['n' => $n]))->executeStatement();
+		}
+		return $n;
 	}
 
 	/** Falsche Züge je Halbzug (f) und Halbzüge mit Tipp (t), nur an den eigenen Zügen dieser Variante */

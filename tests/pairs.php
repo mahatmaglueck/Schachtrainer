@@ -23,6 +23,7 @@ namespace {
 	function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Gemeinsam üben: ' . $what); } }
 	$db = new OCP\IDBConnection();
 	$db->pdo->exec("CREATE TABLE st_pairs (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uid TEXT, other_uid TEXT, side TEXT, line TEXT, half INTEGER, stage TEXT, status TEXT, moves TEXT, owner_note TEXT, other_note TEXT, run INTEGER, rev INTEGER, since INTEGER, updated INTEGER)");
+	$db->pdo->exec('CREATE TABLE st_pair_best (id INTEGER PRIMARY KEY AUTOINCREMENT, one_uid TEXT, two_uid TEXT, line TEXT, n INTEGER)');
 	$users = new OCP\IUserManager(); $nc = new OCP\IGroupManager();
 	$conf = new class extends OCP\IConfig { public string $nur = 'no'; public function getAppValue(string $a, string $k, string $d = ''): string { return $k === 'shareapi_only_share_with_group_members' ? $this->nur : $d; } };
 	$pairs = new Pairs($db, $users, $nc, $conf);
@@ -158,6 +159,23 @@ namespace {
 	foreach (array_slice($U, 4, null, true) as $n => $u) { check($zug($n % 2 ? 'ben' : 'ada', $u, $n)->status === 200, 'Zug ' . $n); }
 	$x = $als('ada')->next($id, 'guide', false, $als('ada')->look($id)->data['rev'])->data; $als('ada')->remember($id, 2, ['e' => ['n' => 0, 'w' => 'x']]); check($x['told'] === [$nichts, $nichts] && $gesagt('ben') === [$nichts, $nichts], 'in der nächsten Stufe ist alles weg');
 	$als('ada')->end($id); $id = $alt; $zug = $alt_zug;
+
+	// Als Team (#250): Züge beider am Stück ohne Fehler und Tipp. Beide sehen dieselbe Zahl und denselben Rekord, aber nicht, was danebenging.
+	$alt = $id; $id = $als('ada')->create('ben', $linie, 6, 'team', 'w')->data['id']; $als('ben')->answer($id, true); $team = fn (string $u): array => $als($u)->look($id)->data['team'] ?? [];
+	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1) => $als($u)->move($id, $m, $run, $n, $nt); $weiter = fn (string $st, bool $tausch = false) => $als('ada')->next($id, $st, $tausch, $als('ada')->look($id)->data['rev']);
+	check($team('ada') === [0, 0, 0] && $team('ben') === [0, 0, 0], 'noch nichts gezählt');
+	$zug('ada', $U[0], 0); $zug('ben', $U[1], 1); check($team('ada') === [2, 2, 0] && $team('ben') === [2, 2, 0], 'beide zählen zusammen');
+	$vor = json_encode($als('ben')->look($id)->data); $als('ada')->remember($id, 1, ['f' => ['2' => 1], 't' => []]); check(json_encode($als('ben')->look($id)->data) === $vor, 'vor dem Zug merkt Ben nichts');
+	$zug('ada', $U[2], 2, ['f' => ['2' => 1], 't' => []]); check($team('ada') === [0, 2, 0] && $team('ben') === [0, 2, 0] && $note($als('ben')->look($id)->data)['f'] === [], 'nach einem Fehler von vorn, und Ben liest nicht, was es war');
+	$zug('ben', $U[3], 3, ['f' => [], 't' => [3]]); $zug('ada', $U[4], 4, ['f' => ['2' => 1], 't' => []]); check($team('ben') === [1, 2, 0], 'auch ein Tipp zählt nicht, und mittendrin gibt es keinen Rekord');
+	$zug('ben', $U[5], 5, ['f' => [], 't' => [3]]); check($team('ada') === [2, 2, 2] && $team('ben') === [2, 2, 2] && $als('ada')->index()->data['pairs'][0]['team'] === [2, 2, 2], 'am Ende steht der Rekord bei beiden');
+	$x = $weiter('team', true)->data; check([$x['team'], $x['my']] === [[0, 0, 2], 'b'], 'er bleibt, auch mit getauschten Farben: ' . json_encode($x));
+	foreach ($U as $n => $u) { $zug($n % 2 ? 'ada' : 'ben', $u, $n, $n === 5 ? ['f' => ['5' => 1]] : [], 2); } check($team('ada') === [0, 5, 5] && $team('ben') === [0, 5, 5], 'neuer Rekord');
+	$weiter('team'); foreach ($U as $n => $u) { $zug($n % 2 ? 'ada' : 'ben', $u, $n, $n === 3 ? ['t' => [3]] : [], 3); } check($team('ben') === [2, 3, 5], 'weniger ändert ihn nicht');
+	check(!isset($weiter('recall')->data['team']), 'sonst gibt es keine Zahl'); $als('ada')->end($id);
+	// Er gehört dem Paar: Lädt Ben ein, gilt derselbe. In einer anderen Eröffnung und mit Cem beginnt er bei null.
+	foreach ([['ben', 'ada', $linie, 5], ['ben', 'ada', 'e4|Vierspringerspiel', 0], ['cem', 'ada', $linie, 0]] as [$a, $b, $l, $soll]) { $x = $als($a)->create($b, $l, 6, 'team', 'b')->data; check($x['team'] === [0, 0, $soll] && $als($b)->look($x['id'])->data['team'][2] === $soll, "Rekord $a und $b: " . json_encode($x)); $als($a)->end($x['id']); }
+	check((int)$db->pdo->query('SELECT COUNT(*) FROM st_pair_best')->fetchColumn() === 1, 'je Paar und Eröffnung eine Zeile'); $id = $alt; $zug = $alt_zug;
 
 	// Beenden: Es verschwindet bei beiden aus der Liste, wer es offen hat, sieht das Ende.
 	check($als('ben')->end($id)->status === 200 && $als('ada')->index()->data['pairs'] === [] && $als('ada')->look($id)->data['status'] === 'end', 'beendet');

@@ -435,7 +435,9 @@ function zzCard() {
   $('oside').textContent = L
     ? L.l.falle
       ? ''
-      : (L.fertig ? '' : T('zw.' + L.st) + ' · ') + Math.ceil(n / 2) + '/' + L.z
+      : L.st === 'team'
+        ? tmSeite(L)
+        : (L.fertig ? '' : T('zw.' + L.st) + ' · ') + Math.ceil(n / 2) + '/' + L.z
     : ZZ.tc === 'off'
       ? ''
       : ZZ.tc;
