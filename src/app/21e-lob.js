@@ -30,3 +30,36 @@ function lbWort(v, i, vor) {
   if (szOpfer(g, m) || (m.captured && m.captured !== 'p')) return pv.length >= 5 ? 'wert' : '';
   return m.captured || h.in_check() ? '' : 'plan';
 }
+// Die Partie auf dem Analysebrett: Halbzug → Schlagwort, leer heißt: nur das Zeichen. Gerechnet wird je Einstufung einmal.
+const LBP = { cls: null, my: '', L: {} };
+function lbAlle() {
+  if (!GV.loaded || !GV.myKnown || GV.cls.length < GV.uci.length) return {};
+  if (LBP.cls === GV.cls && LBP.my === GV.my) return LBP.L;
+  const v = {
+      fens: GV.fens,
+      uci: GV.uci,
+      an: GV.an,
+      my: GV.my,
+      clocks: GV.clockData,
+      tc: GV.headers?.TimeControl,
+    },
+    L = {};
+  let letzter = -9;
+  GV.uci.forEach((u, i) => {
+    if (!myMove(i)) return;
+    if (szStark(i)) L[i] = lbWort(v, i, i - letzter <= 4 ? (i - letzter) / 2 : 0);
+    if (['blun', 'mmate'].includes(kind(i)) && !GV.cls[i].unsure) letzter = i;
+  });
+  Object.assign(LBP, { cls: GV.cls, my: GV.my, L });
+  return L;
+}
+const lbZug = k => lbAlle()[k] || '';
+// „2 × Durchgerechnet, 1 × Cool geblieben“, das Häufigste zuerst
+function lbSumme() {
+  const n = {};
+  for (const w of Object.values(lbAlle())) if (w) n[w] = (n[w] || 0) + 1;
+  return Object.entries(n)
+    .sort((a, b) => b[1] - a[1])
+    .map(([w, z]) => z + ' × ' + T('lb.' + w))
+    .join(', ');
+}
