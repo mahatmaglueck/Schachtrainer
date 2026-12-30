@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.48.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.49.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -46,7 +46,7 @@ In Partien gegen Menschen übernimmt der Trainer erst nach dem Ende, das ist fai
 | Eröffnung: Auswendig | **ja** | **ja** | **ja** | **ja** | **ja**, hier unterbricht er nicht |
 | Eröffnung: Als Team | **ja** | **ja** | **ja** | **ja** | **ja**, hier unterbricht er nicht |
 | Eröffnung: Geheimauftrag | **ja** | **ja** | **ja** | **ja** | **ja**, hier unterbricht er nicht |
-| Stellung ausspielen | **ja** | **ja** | offen | offen | offen |
+| Stellung ausspielen | **ja** | **ja** | **ja**, Rückmeldung zu den eigenen Zügen, an einem gemeinsamen Gerät erst nach der Antwort | **ja** | **ja** |
 | Falle stellen | **ja** | **ja** | **ja** | **ja** | **ja**, hier unterbricht er nicht |
 | Zwei Trainer ([Neckereien](neckereien.md)) | **ja** | **ja** | **ja** | **ja** | **ja** |
 | Klassenrunde ([Karte 252](https://github.com/mahatmaglueck/Schachtrainer/issues/252)) | **ja**, viele Paare zugleich | **ja** | **ja**, wie beim Lernen zu zweit | **ja** | **ja** |
@@ -58,7 +58,7 @@ Alle gehen an einem oder an zwei Geräten. Zwei Handys an einem einzigen Brett g
 
 | Übung | Zu zweit | Allein am Brett | Trainer prüft | Modus Brett | Modus Display |
 |---|---|---|---|---|---|
-| Eröffnung ansehen | **ja**, gemeinsam lernen | **ja** | nein, er erklärt nur | offen | **ja** |
+| Eröffnung ansehen | **ja**, gemeinsam lernen | **ja** | **ja**, kurze Frage etwa nach jedem dritten Zug | offen | **ja** |
 | Eröffnung selbst ziehen und auswendig | **ja**, gemeinsam lernen | **ja** | **ja** | offen | **ja** |
 | Taktikaufgaben | über Stellung | **ja** | **ja** | offen | **ja** |
 | Eigene Fehler | über Stellung | **ja** | **ja** | offen | **ja** |
@@ -75,7 +75,7 @@ Alle gehen an einem oder an zwei Geräten. Zwei Handys an einem einzigen Brett g
 
 ## Minispiele
 
-In allen 24 Minispielen erklärt der Trainer die Regeln und gibt Tipps. Ob ein Zug gut war, sagt er dort noch nicht. Alle 24 gehen seit 1.95.48 allein auf dem elektronischen Brett. Das Spiel zu zweit und der Modus Brett fehlen noch, der Trainer steht dort schon unter dem Brett.
+In allen 24 Minispielen erklärt der Trainer die Regeln und gibt Tipps. Seit 1.95.49 sagt er nach einem schwachen Zug, was besser war, und fragt beim nächsten Mal vorher (höchstens zwei Fragen je Spiel). Alle 24 gehen seit 1.95.48 allein auf dem elektronischen Brett. Das Spiel zu zweit und der Modus Brett fehlen noch, der Trainer steht dort schon unter dem Brett.
 
 | Gegen eine Figur | Allein |
 |---|---|
@@ -102,7 +102,8 @@ Die 16 Spiele gegen eine Figur lassen sich auch zu zweit denken. Naschereien, Fa
 
 1. **Beide Modi** gibt es seit 1.95.25 in Partien gegen Bots und bei allen fünf Stufen der gemeinsamen Eröffnung. Sie entstehen einmal für alle Bretter, nicht je Spiel. Wo Züge vom Brett dazukommen, kommt auch das Gespräch dazu ([Karte 304](https://github.com/mahatmaglueck/Schachtrainer/issues/304)).
 2. **Allein am Brett** gehen seit 1.95.48 alle Übungen und Minispiele, außer dem Endspiel gegen die Uhr ([Karte 305](https://github.com/mahatmaglueck/Schachtrainer/issues/305)). Vor jeder Aufgabe wird aufgebaut. Am Brett kommt deshalb die Aufgabe zuerst, für die am wenigsten umzustellen ist. Lernkarten behalten ihre Reihenfolge, weil sie sich nach dem Wiederholen richtet.
-3. **Minispiele** bekommen eine Rückmeldung zum Zug und, wo es passt, das Spiel zu zweit.
+3. **Minispiele** geben seit 1.95.49 eine Rückmeldung zum Zug ([Karte 306](https://github.com/mahatmaglueck/Schachtrainer/issues/306)). Was fehlt, ist das Spiel zu zweit, wo es passt.
+   Ohne Prüfung durch den Trainer bleiben nur das Endspiel gegen die Uhr, weil es auf Zeit läuft, und „Gemeinsam lösen“, weil dort der Dozent auflöst.
 4. In Partien gegen Menschen bleibt der Trainer still, bis sie vorbei sind. Das ist Absicht und fair für beide.
 
 ## Pflege

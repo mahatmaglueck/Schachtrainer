@@ -62,7 +62,7 @@ test('Strukturen ohne Plan bleiben im Index: kein Text, keine Übung, der Server
  assert.equal(+lies('src/app/58d-index.js').match(/IX_V = (\d+)/)[1],+lies('lib/Service/Analyser.php').match(/INDEX = (\d+)/)[1],'gleiche Fassung')
 })
 test('Jeder Übungsbereich meldet sich im Index (58e-uebungen.js)',()=>{
- const s=lies('src/app/58e-uebungen.js'),Q=[...s.match(/IX_QUELLEN = \{([^}]*)\}/)[1].matchAll(/(\w+): '([\w-]+)'/g)].map(m=>[m[1],m[2]]);assert.equal(Q.length,10)
+ const s=lies('src/app/58e-uebungen.js'),Q=[...s.match(/IX_QUELLEN = \{([^}]*)\}/)[1].matchAll(/(\w+): '([\w-]+)'/g)].map(m=>[m[1],m[2]]);assert.equal(Q.length,12)
  for(const [q,f] of Q){assert.ok(new RegExp("ixNotiz\\([^;]*'"+q+"'").test(s+lies('src/app/'+f+'.js')),q);assert.match(lies('src/app/'+f+'.js'),/\bix(Notiz|Taktik|Puzzle|Ende|Runde)\(|tdEvent\(/,f)}
  // Wer ein Ergebnis an den Tagesplan meldet, liegt in einer Datei, die auch der Index kennt.
  const bekannt=[...new Set(Q.map(x=>x[1])),'40-heute','54-kette','59-karten','73b-zuzweitlernen']

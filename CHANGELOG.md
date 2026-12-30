@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.49 – 2026-12-30
+
+- **Minispiele mit Trainer**: Nach einem schwachen Zug sagt er kurz, was besser war. Droht dieselbe Art Fehler noch einmal, fragt er vorher. Höchstens zwei Fragen je Spiel, in allen 24 Spielen.
+- **Stellung zu zweit ausspielen**: Jeder bekommt eine Rückmeldung zu den eigenen Zügen. Spielt ihr an einem gemeinsamen Gerät, kommt sie erst nach der Antwort, damit sie nichts verrät.
+- **Eröffnung ansehen**: Ab und zu stellt der Trainer eine kurze Frage zum gezeigten Zug.
+- Was dabei herauskommt, zählt in deiner gemeinsamen Auswertung mit. In Partien gegen Menschen bleibt der Trainer still.
+
 ## 1.95.48 – 2026-12-30
 
 - **Üben auf dem elektronischen Brett**: Deine Züge kommen jetzt auch bei Eröffnungen, Taktik, eigenen Fehlern, Lernkarten, Endspielen, Prüfungen und beim Nachspielen vom Brett. Was aufzubauen ist und was der Gegner zieht, leuchtet dort.
