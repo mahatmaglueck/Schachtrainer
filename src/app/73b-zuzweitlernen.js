@@ -162,7 +162,8 @@ function zlFalsch(L, i, u) {
     hintSq = zlSoll()[0].slice(0, 2);
     L.wort = anders || olWarum(L.l, i, u);
   } else L.wort = anders || `${zlSan(u)} ist nicht der Theoriezug. Versuch es nochmal.`;
-  L.wort = [zcTadel(), L.wort].filter(Boolean).join(' ');
+  // Falle und Geheimauftrag haben schon ihren eigenen Satz.
+  L.wort = [!anders && zcTadel(), L.wort].filter(Boolean).join(' ');
   zlNotiz();
   // Auch derselbe Satz gleich noch einmal ist zu hören.
   VLB.seen = { ...VLB.seen, coach: '' };

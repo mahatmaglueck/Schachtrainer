@@ -47,6 +47,8 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(await ada.evaluate(()=>[KS.L.filter(x=>x.gold).map(x=>x.k).join(),ls.get('ot-falle')]),['tausch','schaefer'])
   // Rollen tauschen: dieselbe Falle, jetzt stellt Ada, und Mila tappt hinein
   await taste(ada,'tausch');await ada.locator('#faZ').waitFor();assert.ok((await ada.locator('#faw').innerText()).includes(await T(ada,'fa.gib',{n:NAME.ada})));assert.deepEqual(await ada.evaluate(()=>[ZZ.ich,ZZ.lern.k]),['w',F.k]);await ada.locator('#faw [data-x]').click();await zu(ada);await ruhig(ada)
+  // Die Ansage für Vorlesehilfen hält noch die Auflösung der vorigen Runde. Geprüft wird, was in dieser dazukommt.
+  await ada.evaluate(()=>$('ansage').replaceChildren())
   for(let i=0;i<=F.b+1;i++)await zug(ada,F.u[i]);assert.equal(await sagt(ada),await T(ada,'fa.rein',{n:NAME.ada}));assert.equal(await pfeil(ada),'','Den Strafzug findet Ada selbst');await still(ada,F,'Hineingetappt');await bild(ada,'hinein')
   await zug(ada,F.u[F.b+2]);w=await sagt(ada);assert.ok(w.includes(await T(ada,'fa.e.rein'))&&w.includes(F.name),w);assert.ok(!(await tasten(ada)).includes('frei'),'Nach dem Matt spielt niemand weiter')
   // Danach kommt eine andere Falle, und wer eben gesucht hat, stellt sie
