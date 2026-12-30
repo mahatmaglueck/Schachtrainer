@@ -400,7 +400,7 @@ EXTM.push('mini');
   $('prepa').onclick = e => (mode == 'mini' ? mgBtnA() : a(e));
   $('prepb').onclick = e => (mode == 'mini' ? naOwn() : b(e));
 }
-const mgMyTurn = () => mode == 'mini' && MGS.g && !MGS.res && !MGS.busy && MGS.g.turn() == 'w';
+const mgMyTurn = () => mode == 'mini' && MGS.g && !MGS.res && !MGS.busy && (MGS.zwei || MGS.g.turn() == 'w');
 function mgDests() {
   const S = MGS,
     d = new Map();

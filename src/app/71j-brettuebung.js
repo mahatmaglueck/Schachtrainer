@@ -122,7 +122,7 @@ function ubMini(el) {
   return {
     id: 'mini-' + M.rid,
     g,
-    ich: 'w',
+    ich: M.zwei ? g.turn() : 'w',
     uebung: true,
     erst: true,
     dran,
@@ -157,7 +157,7 @@ function ubLeuchtet(M) {
   if (S.kind === 'reise') return M.g.free.filter(q => !S.asked.has(q) && q !== S.men[0].q).map(naKey);
   if (S.home?.length)
     return S.home.filter(h => !S.men.some(m => m.q === h.q && m.t === h.t && m.c === h.c)).map(h => naKey(h.q));
-  return [...S.food].filter(([, c]) => !S.own || c === 'w').map(([q]) => naKey(q));
+  return [...S.food].filter(([, c]) => !S.own || c === (M.zwei ? S.turn : 'w')).map(([q]) => naKey(q));
 }
 
 /* ---------- Welche Aufgabe kommt als Nächstes? ----------
