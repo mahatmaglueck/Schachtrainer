@@ -155,7 +155,7 @@ function mistKeep() {
       opp: x.opp || '?',
       day: mistDay(x),
       ...(x.game ? { game: x.game } : {}),
-      ...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs } } : {}),
+      ...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs, z: x.why.z } } : {}),
       ...(x.ok ? { ok: 1, line: x.line } : {}),
     }));
   hjSave();

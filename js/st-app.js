@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'fba682ad01') return;
+if (bau === 'f731929662') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -27986,7 +27986,7 @@ ply: x.ply,
 opp: x.opp || '?',
 day: mistDay(x),
 ...(x.game ? { game: x.game } : {}),
-...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs } } : {}),
+...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs, z: x.why.z } } : {}),
 ...(x.ok ? { ok: 1, line: x.line } : {}),
 }));
 hjSave();

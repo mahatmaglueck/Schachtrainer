@@ -33797,7 +33797,7 @@ function mistKeep() {
       opp: x.opp || '?',
       day: mistDay(x),
       ...(x.game ? { game: x.game } : {}),
-      ...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs } } : {}),
+      ...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs, z: x.why.z } } : {}),
       ...(x.ok ? { ok: 1, line: x.line } : {}),
     }));
   hjSave();
@@ -43966,6 +43966,7 @@ async function tacNext() {
       const fertig = o.list.length ? 'own.done' : o.raus ? 'own.gut' : '';
       TC.state = fertig ? 'ownDone' : 'ownEmpty';
       TC.msg = fertig ? T(fertig) + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
+      if (fertig && o.ut) utFertig(o.ut);
       draw();
       return;
     }
@@ -45179,7 +45180,8 @@ function tacB() {
   }
   if (epRun?.done) return epBack();
   if (TC.own && TC.state === 'ownEmpty') return goPartien();
-  if (TC.own && TC.state === 'ownDone') return TDL.run ? trainingEnd().go() : goTab('train');
+  if (TC.own && TC.state === 'ownDone')
+    return TDL.run ? trainingEnd().go() : JR.lehre ? trainingHome().go() : goTab('train');
   const on = TC.done && tacEnd();
   if (on) return on.go();
   // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.
@@ -49438,6 +49440,7 @@ function uwProfil() {
 }
 /* ================= Zu jeder Ursache das passende Training (#269) =================
    Kommt eine Ursache in mindestens drei der letzten fünf Partien vor (uwMuster) oder zusammen mit Übungstagen dreimal (ixBedarf), steht auf „Heute“ eine Karte: was du übst und warum.
+   Zuerst kommen offene Stellungen aus den eigenen Partien, die zur Ursache passen (#300, dritter Teil), sonst Lernkarten.
    Geübt werden Lernkarten mit eigener Denkfrage, bei Zeitnot eine Partie mit mehr Zeit. Danach ruht die Karte zwei Tage.
    Die Karten selbst kommen nach ihrem Plan wieder. Ob es hilft, zeigen die nächsten Partien: Dann ist das Muster weg. */
 const UT_PAUSE = 2,
@@ -49481,6 +49484,19 @@ function utKarten(c) {
     .slice(0, tdMethod().id === 'erna' ? 1 : 3)
     .map(({ i, fern, ...k }) => k);
 }
+// Was heute noch nicht versucht wurde
+const utOffen = L => L.filter(x => mistState().at[mistKey(x)] !== hjToday());
+/* Eigene Fehler mit dieser Ursache. Die ersten nimmt schon der Tagesplan (mistPlan), hier steht nur, was danach noch übrig ist.
+   Bei „Verrechnet“ zuerst, was etwa so tief ist wie die Fehler zuletzt. */
+function utEigene(c) {
+  const t = tdPlan().P.tasks.find(t => t.id === 'own' && !t.done),
+    tief = (c === 'calc' && ixMeist('calc')) || 0,
+    L = mistDue()
+      .slice(t ? Math.max(1, t.target - (t.solved || 0)) : 0)
+      .filter(x => x.why && (x.why.s || x.why.c) === c && !mistState().ok[mistKey(x)]);
+  if (tief) L.sort((a, b) => Math.abs((a.why.z || 9) - tief) - Math.abs((b.why.z || 9) - tief));
+  return L.slice(0, ixMenge());
+}
 const utFertig = c => {
   HJ.s.ut = { c, d: hjToday() };
   hjSave();
@@ -49496,6 +49512,12 @@ function utPartie() {
   utFertig('zeit');
   tdPlay();
 }
+// Die Stellung, vor der man sitzt: nach dem Zug des Gegners
+function utBild(x) {
+  const g = new Chess(x.fen);
+  mvUci(g, x.pre);
+  return { fen: g.fen(), flip: g.turn() === 'b' };
+}
 // Eine angefangene Runde behält ihre Aufgaben, bis sie fertig ist.
 let utStand = null;
 function utKarte() {
@@ -49504,9 +49526,15 @@ function utKarte() {
   if (m?.art !== 'da' || (war?.c === m.c && hjToday(UT_PAUSE - 1) <= war.d)) return null;
   const zeit = m.c === 'zeit';
   if (!zeit && (utStand?.c !== m.c || utStand.d !== hjToday()))
-    utStand = { c: m.c, d: hjToday(), cards: utKarten(m.c) };
-  if (!zeit && !utStand.cards.length) return null;
-  const brett = zeit ? null : artCard(utStand.cards[0]),
+    utStand = { c: m.c, d: hjToday(), own: utEigene(m.c), cards: utKarten(m.c) };
+  const eigene = zeit ? [] : utOffen(utStand.own);
+  // Alle eigenen sind versucht, auch wenn die Runde nicht bis zur letzten Seite ging.
+  if (!zeit && utStand.own.length && !eigene.length) {
+    utFertig(m.c);
+    return null;
+  }
+  if (!zeit && !eigene.length && !utStand.cards.length) return null;
+  const brett = zeit ? null : eigene.length ? utBild(eigene[0]) : artCard(utStand.cards[0]),
     tief = m.c === 'calc' && ixMeist('calc');
   return {
     id: 'ursache',
@@ -49523,7 +49551,8 @@ function utKarte() {
       {
         t: T('start.go'),
         art: brett || { ic: 'clock' },
-        go: () => tdRun(() => (zeit ? utPartie() : utRunde(m.c, utStand.cards))),
+        go: () =>
+          tdRun(() => (zeit ? utPartie() : eigene.length ? ixLos(eigene, { ut: m.c }) : utRunde(m.c, utStand.cards))),
       },
     ],
   };
@@ -49705,6 +49734,19 @@ function ixKarten(k) {
       .map(([id, r]) => ({ id, key: r[0], free: true }))
   );
 }
+// Eigene Stellungen als Runde am Brett. x: was sie sich merken soll
+function ixLos(list, x = {}) {
+  trainingLaunch({
+    go: () => {
+      TC.inject = TC.mt = null;
+      tacLeer();
+      TC.own = { t: list[0].t, list, i: 0, ...x };
+      ls.set('ot-lsub', 'taktik');
+      if (view === 'taktik') tacOpen();
+      else guard(() => setView('taktik'));
+    },
+  });
+}
 const ixMenge = () => (tdMethod().id === 'erna' ? 1 : 3);
 const ixHat = k => ixPlan(k) && !!(ixEigene(k).length || ixKarten(k).length || IX_AUFGABEN.tac[k]);
 function ixUeben(k) {
@@ -49712,17 +49754,7 @@ function ixUeben(k) {
     karten = ixKarten(k).slice(0, ixMenge());
   HJ.s.ix = { k, d: hjToday() };
   hjSave();
-  if (eigene.length)
-    return trainingLaunch({
-      go: () => {
-        TC.inject = TC.mt = null;
-        tacLeer();
-        TC.own = { t: eigene[0].t, list: eigene, i: 0 };
-        ls.set('ot-lsub', 'taktik');
-        if (view === 'taktik') tacOpen();
-        else guard(() => setView('taktik'));
-      },
-    });
+  if (eigene.length) return ixLos(eigene);
   if (karten.length) {
     lpFreeRound = { cards: karten, target: karten.length, solved: 0 };
     return trainingLaunch({ action: 'lp', go: () => lpLaunch(lpFreeRound) });
@@ -49750,10 +49782,8 @@ function ixKarte() {
   const m = ixMuster(),
     war = HJ.s.ix;
   if (!m || (war?.k === m.k && hjToday(IX_PAUSE - 1) <= war.d)) return null;
-  const x = ixEigene(m.k)[0],
-    g = x && new Chess(x.fen);
-  if (g) mvUci(g, x.pre);
-  const brett = g ? { fen: g.fen(), flip: g.turn() === 'b' } : bsArt(m.k);
+  const x = ixEigene(m.k)[0];
+  const brett = x ? utBild(x) : bsArt(m.k);
   return {
     id: 'struktur',
     line: T('bs.t'),
@@ -51185,6 +51215,8 @@ function nbIntro(el, id) {
 /* ================= Reise: die Aufgaben des gewählten Trainers (#297) =================
    Direkt unter der Karte steht eine Reihe mit seinem Namen und Aufgaben zu seinem Schwerpunkt (Zuordnung von René, 30.12.2026).
    Es sind vorhandene Lernkarten, Eröffnungen, Bauernstrukturen und Endspiele. Auch der Stand kommt von dort, hier wird nichts gespeichert.
+   Was du nach deinen Partien und Übungen gerade brauchst (ixBedarf), steht ganz vorn, auch wenn es schon einmal saß. Gibt es dazu offene
+   Stellungen aus deinen Partien, kommen sie vor den Lernkarten (#300, dritter Teil).
    Neues steht vorn, heute Geübtes dahinter, Sicheres am Ende. Für die Hauptgeschichte ist nichts davon Pflicht.
    JR.lehre: Die Übung begann in dieser Reihe, zurück geht es zur Reise (trainingHome in 49-training.js). */
 // k: Fähigkeiten aus LP_SKILLS auf einer Kachel, t: kurzer Name, max: höchstens so viele eigene Züge, eg: Endspiel
@@ -51218,6 +51250,25 @@ const LT = {
     { eg: 'philidor' },
   ],
 };
+// Welche eigenen Fehler zu einer Fähigkeit gehören. Beim Matt zählt, wie weit es war.
+const ltMatt = (x, n) => {
+    const g = new Chess(x.fen),
+      L = [x.pre, ...(x.line?.length ? x.line : [x.best])].slice(0, 2 * n);
+    return x.t === 'mate' && L.length === 2 * n && L.every(u => mvUci(g, u)) && g.in_checkmate();
+  },
+  LT_EIGEN = {
+    9: x => ltMatt(x, 1),
+    13: x => x.t === 'hang',
+    20: x => ltMatt(x, 2),
+    21: x => x.t === 'mated',
+  };
+function ltEigene(k) {
+  const M = mistState();
+  return mistDue()
+    .filter(x => !M.ok[mistKey(x)] && k.some(id => LT_EIGEN[id]?.(x)))
+    .slice(0, ixMenge());
+}
+const ltBraucht = k => k.some(id => UT_THEMEN[uwThema()]?.includes(id));
 function ltGo(action, go) {
   JR.lehre = true;
   trainingLaunch({ action, go });
@@ -51238,20 +51289,27 @@ function ltThema({ k, t, max }) {
       .slice(0, tdMethod().id === 'erna' ? 1 : 3)
       .map(x => x.c),
     mein = Object.values(s.cards).filter(c => k.includes(c?.id) && c.day),
-    n = mein.filter(c => !c.shown).length;
+    n = mein.filter(c => !c.shown).length,
+    eigene = ltEigene(k);
   return (
-    cards.length && {
+    (eigene.length || cards.length) && {
       id: 'thema-' + k[0],
-      art: artCard(cards[0]),
+      art: eigene.length ? utBild(eigene[0]) : artCard(cards[0]),
+      braucht: ltBraucht(k),
       t: T(t),
       r: n ? T('tm.solved', { n }) : T('lt.neu'),
       done: k.every(id => lpReady(s.skills[id]) && !lpRefresh(s.skills[id])),
       heute: mein.some(c => c.day === heute),
-      go: () =>
+      go: () => {
+        if (eigene.length) {
+          JR.lehre = true;
+          return ixLos(eigene);
+        }
         ltGo('lp', () => {
           lpFreeRound = { cards, target: cards.length, solved: 0 };
           lpLaunch(lpFreeRound);
-        }),
+        });
+      },
     }
   );
 }
@@ -51313,7 +51371,7 @@ function ltKacheln(id) {
       id === 'fridolin'
         ? REP.flatMap((_, i) => ltEroeffnung(i))
         : LT[id].map(x => (x.eg ? ltEndspiel(x.eg) : ltThema(x))),
-    rang = x => (x.done ? 2 : x.heute ? 1 : 0);
+    rang = x => (x.braucht && !x.heute ? -1 : x.done ? 2 : x.heute ? 1 : 0);
   return L.filter(Boolean).sort((a, b) => rang(a) - rang(b));
 }
 // Als Reihe für jrShelves. Ohne Trainer gibt es keine.
@@ -53177,7 +53235,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.44', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.45', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -53188,7 +53246,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.44';
+    const draft = fen + '\n' + move + '\n1.95.45';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

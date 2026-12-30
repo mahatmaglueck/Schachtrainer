@@ -1,5 +1,6 @@
 /* ================= Zu jeder Ursache das passende Training (#269) =================
    Kommt eine Ursache in mindestens drei der letzten fünf Partien vor (uwMuster) oder zusammen mit Übungstagen dreimal (ixBedarf), steht auf „Heute“ eine Karte: was du übst und warum.
+   Zuerst kommen offene Stellungen aus den eigenen Partien, die zur Ursache passen (#300, dritter Teil), sonst Lernkarten.
    Geübt werden Lernkarten mit eigener Denkfrage, bei Zeitnot eine Partie mit mehr Zeit. Danach ruht die Karte zwei Tage.
    Die Karten selbst kommen nach ihrem Plan wieder. Ob es hilft, zeigen die nächsten Partien: Dann ist das Muster weg. */
 const UT_PAUSE = 2,
@@ -43,6 +44,19 @@ function utKarten(c) {
     .slice(0, tdMethod().id === 'erna' ? 1 : 3)
     .map(({ i, fern, ...k }) => k);
 }
+// Was heute noch nicht versucht wurde
+const utOffen = L => L.filter(x => mistState().at[mistKey(x)] !== hjToday());
+/* Eigene Fehler mit dieser Ursache. Die ersten nimmt schon der Tagesplan (mistPlan), hier steht nur, was danach noch übrig ist.
+   Bei „Verrechnet“ zuerst, was etwa so tief ist wie die Fehler zuletzt. */
+function utEigene(c) {
+  const t = tdPlan().P.tasks.find(t => t.id === 'own' && !t.done),
+    tief = (c === 'calc' && ixMeist('calc')) || 0,
+    L = mistDue()
+      .slice(t ? Math.max(1, t.target - (t.solved || 0)) : 0)
+      .filter(x => x.why && (x.why.s || x.why.c) === c && !mistState().ok[mistKey(x)]);
+  if (tief) L.sort((a, b) => Math.abs((a.why.z || 9) - tief) - Math.abs((b.why.z || 9) - tief));
+  return L.slice(0, ixMenge());
+}
 const utFertig = c => {
   HJ.s.ut = { c, d: hjToday() };
   hjSave();
@@ -58,6 +72,12 @@ function utPartie() {
   utFertig('zeit');
   tdPlay();
 }
+// Die Stellung, vor der man sitzt: nach dem Zug des Gegners
+function utBild(x) {
+  const g = new Chess(x.fen);
+  mvUci(g, x.pre);
+  return { fen: g.fen(), flip: g.turn() === 'b' };
+}
 // Eine angefangene Runde behält ihre Aufgaben, bis sie fertig ist.
 let utStand = null;
 function utKarte() {
@@ -66,9 +86,15 @@ function utKarte() {
   if (m?.art !== 'da' || (war?.c === m.c && hjToday(UT_PAUSE - 1) <= war.d)) return null;
   const zeit = m.c === 'zeit';
   if (!zeit && (utStand?.c !== m.c || utStand.d !== hjToday()))
-    utStand = { c: m.c, d: hjToday(), cards: utKarten(m.c) };
-  if (!zeit && !utStand.cards.length) return null;
-  const brett = zeit ? null : artCard(utStand.cards[0]),
+    utStand = { c: m.c, d: hjToday(), own: utEigene(m.c), cards: utKarten(m.c) };
+  const eigene = zeit ? [] : utOffen(utStand.own);
+  // Alle eigenen sind versucht, auch wenn die Runde nicht bis zur letzten Seite ging.
+  if (!zeit && utStand.own.length && !eigene.length) {
+    utFertig(m.c);
+    return null;
+  }
+  if (!zeit && !eigene.length && !utStand.cards.length) return null;
+  const brett = zeit ? null : eigene.length ? utBild(eigene[0]) : artCard(utStand.cards[0]),
     tief = m.c === 'calc' && ixMeist('calc');
   return {
     id: 'ursache',
@@ -85,7 +111,8 @@ function utKarte() {
       {
         t: T('start.go'),
         art: brett || { ic: 'clock' },
-        go: () => tdRun(() => (zeit ? utPartie() : utRunde(m.c, utStand.cards))),
+        go: () =>
+          tdRun(() => (zeit ? utPartie() : eigene.length ? ixLos(eigene, { ut: m.c }) : utRunde(m.c, utStand.cards))),
       },
     ],
   };
