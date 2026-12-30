@@ -1,9 +1,10 @@
 /* Erzeugt src/app/73e-auftraege-daten.js: geprüfte Abweichungen für den Geheimauftrag (#245).
    Zu jeder Eröffnung der App stehen dort Züge, mit denen jemand vom gelernten Weg abweichen kann, und die richtigen Antworten darauf.
    Eine Abweichung kostet höchstens zwei Bauern, sonst wäre sie albern. Ab 40 Hundertsteln heißt sie schwächer, darunter nur anders.
-   Als Antwort gilt alles, was höchstens 60 Hundertstel schlechter ist als das Beste. Gibt es zu viele solche Züge, ist es keine Frage.
+   Als Antwort gilt alles, was höchstens 60 Hundertstel schlechter ist als das Beste. Bei mehr als fünf solchen Zügen ist es keine Frage,
+   in ruhigen Eröffnungen ohne anderen Auftrag bei mehr als sieben.
    Was in einer anderen Eröffnung der App an derselben Stelle gelernt wird, ist kein Auftrag.
-   Neu rechnen: node tools/auftraege.cjs (drei Rechenwege nebeneinander). Mit --check nur prüfen, ob Datei und Eröffnungen zusammenpassen. */
+   Neu rechnen: node tools/auftraege.cjs (drei Rechenwege nebeneinander). Mit --luecken nur ergänzen, wo noch keiner steht. Mit --check nur prüfen, ob Datei und Eröffnungen zusammenpassen. */
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process'),{Chess}=require('../src/vendor/chess.js')
 const ZIEL=path.join(__dirname,'../src/app/73e-auftraege-daten.js'),LINIEN=require('../src/openings.json').flatMap(d=>d.lines.map(l=>({k:d.key+'|'+l.name,l})))
@@ -22,7 +23,7 @@ function grund(fen,pv){
  if(m.captured&&ende>=1||ende>=2)return['win']
  if(g.in_check())return['check']
  if(m.flags.includes('k')||m.flags.includes('q'))return['oo']
- const h=andersrum(g),neu=beute(h).filter(x=>x.from===m.to&&x.captured!=='k').map(x=>x.to)
+ const h=andersrum(g),neu=[...new Set(beute(h).filter(x=>x.from===m.to&&x.captured!=='k').map(x=>x.to))]
  const bedroht=beute(andersrum(new Chess(fen))).filter(x=>x.captured!=='k')
  if(bedroht.some(x=>x.to===m.from)&&!beute(g).some(x=>x.to===m.to))return[neu.length?'weich':'safe',...neu]
  if(neu.length)return['att',...neu]
@@ -42,48 +43,63 @@ function maschine(){
    for(const l of await bis('go depth '+tiefe,/^bestmove/)){const m=/^info depth (\d+) .*? score (cp|mate) (-?\d+) .*? pv (.+)$/.exec(l);if(m&&+m[1]===tiefe){const pv=m[4].trim().split(' ');s[pv[0]]=[pv[0],m[2]==='cp'?+m[3]:Math.sign(+m[3])*9000,pv]}}
    return Object.values(s).sort((a,b)=>b[1]-a[1])}}
 }
-async function pruefen(M,fen,theorie){
+// weit: für ruhige Eröffnungen, in denen sonst nichts bleibt. Dann zählen mehr Züge als Frage und bis zu sieben als Antwort.
+async function pruefen(M,fen,theorie,weit){
  const alle=await M.werte(fen,GROB,60),wert=Object.fromEntries(alle),basis=Math.max(alle[0][1],-9000),out=[],hier=new Chess(fen);let mit=null
  const von=hier.moves({verbose:true}).filter(m=>!m.promotion&&!'rk'.includes(m.piece)&&!theorie.has(uci(m))&&uci(m) in wert&&basis-wert[uci(m)]<=KOSTET+40)
  // Naheliegend zuerst: schlagen, entwickeln, Mitte, dann der Rest nach Wert
  const nah=m=>(m.captured?3:0)+('nb'.includes(m.piece)&&'18'.includes(m.from[1])?2:0)+(m.piece==='p'&&/[c-f][3-6]/.test(m.to)?2:0)-(/[ah]/.test(m.to[0])?1:0)
  von.sort((a,b)=>nah(b)-nah(a)||wert[uci(b)]-wert[uci(a)])
- for(const m of von.slice(0,6)){if(out.length>2)break
+ for(const m of von.slice(0,weit?24:6)){if(out.length>(weit?1:2))break
   const g=new Chess(fen);g.move(m);const nach=g.fen()
-  const grob=await M.werte(nach,GROB,12),gut=grob.filter(x=>grob[0][1]-x[1]<=GILT);if(gut.length>6)continue
-  const fein=await M.werte(nach,FEIN,12),ok=fein.filter(x=>fein[0][1]-x[1]<=GILT);if(!ok.length||ok.length>5)continue
+  const grob=await M.werte(nach,GROB,12),gut=grob.filter(x=>grob[0][1]-x[1]<=GILT);if(gut.length>(weit?9:6))continue
+  const fein=await M.werte(nach,FEIN,12),ok=fein.filter(x=>fein[0][1]-x[1]<=GILT);if(!ok.length||ok.length>(weit?7:5))continue
   mit??=await M.werte(fen,FEIN,2);const kostet=mit[0][1]+fein[0][1];if(kostet>KOSTET||Math.abs(fein[0][1])>=9000)continue
   // Für die Erklärung zählt die beste Antwort, die sich begründen lässt.
-  const e=ok.map(x=>[x,grund(nach,x[2])]).find(x=>x[1][0]);if(!e||ok[0][1]-e[0][1]>30)continue
+  const e=ok.map(x=>[x,grund(nach,x[2])]).find(x=>x[1][0]);if(!e||ok[0][1]-e[0][1]>(weit?GILT:30))continue
   out.push([uci(m),kostet>=SCHWACH?1:0,[e[0][0],...ok.map(x=>x[0]).filter(u=>u!==e[0][0])].join(' '),e[1].join(' ')])
  }
  // Schwächere zuerst und solche mit wenigen richtigen Antworten
  return out.sort((a,b)=>b[1]-a[1]||a[2].length-b[2].length).slice(0,3)
 }
+// Was in irgendeiner Eröffnung der App an dieser Stelle gelernt wird
+function lehre(){const T=new Map();for(const {l} of LINIEN)l.uci.forEach((u,i)=>{const k=kurz(l.fen[i]);if(!T.has(k))T.set(k,new Set());T.get(k).add(u)});return T}
+async function alle(jobs,weit){
+ const L=[...jobs.values()],T=lehre();let n=0;const t0=Date.now()
+ await Promise.all([0,1,2].map(async()=>{const M=maschine();await M.start();try{while(n<L.length){const j=L[n++];j.r=await pruefen(M,j.fen,T.get(kurz(j.fen))||T.get(j.k),weit);if(n%20===0)console.error(n+'/'+L.length,Math.round((Date.now()-t0)/1000)+' s')}}finally{M.ende()}}))
+}
 async function rechnen(){
- const jobs=new Map(),theorie=new Map()
- for(const {l} of LINIEN)l.uci.forEach((u,i)=>{const k=kurz(l.fen[i]);if(!theorie.has(k))theorie.set(k,new Set());theorie.get(k).add(u)})
- for(const {l} of LINIEN){const g=new Chess();l.uci.forEach((u,i)=>{const fen=g.fen(),k=fen;if(i>=2&&i<l.uci.length-1&&!jobs.has(k))jobs.set(k,{fen,t:theorie.get(kurz(l.fen[i]))});zug(g,u)})}
- const L=[...jobs.values()];let n=0;const t0=Date.now()
- await Promise.all([0,1,2].map(async()=>{const M=maschine();await M.start();try{while(n<L.length){const j=L[n++];j.r=await pruefen(M,j.fen,j.t);if(n%40===0)console.error(n+'/'+L.length,Math.round((Date.now()-t0)/1000)+' s')}}finally{M.ende()}}))
+ const jobs=new Map()
+ for(const {l} of LINIEN){const g=new Chess();l.uci.forEach((u,i)=>{const fen=g.fen();if(i>=2&&i<l.uci.length-1&&!jobs.has(fen))jobs.set(fen,{fen,k:kurz(l.fen[i])});zug(g,u)})}
+ await alle(jobs)
  const D={};for(const {k,l} of LINIEN){const g=new Chess();D[k]=[];l.uci.forEach((u,i)=>{for(const r of jobs.get(g.fen())?.r||[])D[k].push([i,...r]);zug(g,u)})}
  return D
 }
+// Zweiter Durchgang nur dort, wo in einer Länge für eine Farbe noch kein Auftrag steht
+async function fuellen(D){
+ const jobs=new Map(),orte=[]
+ for(const {k,l,z,c} of luecken(D)){const g=new Chess();l.uci.forEach((u,i)=>{const fen=g.fen();if(i>0&&i%2===c&&i+1<Math.min(l.uci.length,2*z)){if(!jobs.has(fen))jobs.set(fen,{fen,k:kurz(l.fen[i])});orte.push([k,i,fen])}zug(g,u)})}
+ await alle(jobs,true)
+ for(const [k,i,fen] of orte)for(const r of jobs.get(fen).r)if(!D[k].some(x=>x[0]===i&&x[1]===r[0]))D[k].push([i,...r])
+ for(const k in D)D[k].sort((a,b)=>a[0]-b[0])
+ return D
+}
 const lesen=()=>JSON.parse(/= (\{[\s\S]*\});/.exec(fs.readFileSync(ZIEL,'utf8'))[1])
+const luecken=D=>LINIEN.flatMap(({k,l})=>{const L=[];for(let z=3;z<=Math.ceil(l.uci.length/2);z++)for(const c of [0,1])if(!(D[k]||[]).some(x=>x[0]%2===c&&x[0]+1<Math.min(l.uci.length,2*z)))L.push({k,l,z,c});return L})
 // Passt jeder Auftrag zu seiner Eröffnung, und gibt es in jeder Länge für beide Farben einen?
 function fehler(D){
  const F=[]
  for(const {k,l} of LINIEN){
   for(const [i,u,art,ok,why] of D[k]||[]){const g=new Chess();for(const x of l.uci.slice(0,i))zug(g,x);const a=u!==l.uci[i]&&zug(g,u),n=g.fen();if(!a||![0,1].includes(art)||!why||!ok.split(' ').every(x=>zug(new Chess(n),x)))F.push(k+' '+i+' '+u)}
-  for(let z=3;z<=Math.ceil(l.uci.length/2);z++)for(const c of [0,1])if(!(D[k]||[]).some(x=>x[0]%2===c&&x[0]+1<Math.min(l.uci.length,2*z)))F.push(k+' '+z+' Züge '+(c?'Schwarz':'Weiß')+': kein Auftrag')
  }
+ for(const {k,z,c} of luecken(D))F.push(k+' '+z+' Züge '+(c?'Schwarz':'Weiß')+': kein Auftrag')
  for(const k in D)if(!LINIEN.some(x=>x.k===k))F.push(k+' gibt es nicht')
  return F
 }
 module.exports={LINIEN,lesen,fehler}
 if(require.main===module)(async()=>{
  if(!process.argv.includes('--check')){
-  const D=await rechnen()
+  const D=await fuellen(process.argv.includes('--luecken')?lesen():await rechnen())
   fs.writeFileSync(ZIEL,'// Erzeugt von tools/auftraege.cjs, nicht von Hand ändern.\n// Je Eröffnung: [Halbzug, Abweichung, 1 schwächer oder 0 nur anders, richtige Antworten (die erste wird erklärt), Grund mit Feldern]\n// prettier-ignore\nconst AUFTRAEGE = '+JSON.stringify(D,null,0).replace(/\],"/g,'],\n"')+';\n')
  }
  const D=lesen(),F=fehler(D),A=Object.values(D).flat(),n={};A.forEach(x=>{const k=x[4].split(' ')[0];n[k]=(n[k]||0)+1})
