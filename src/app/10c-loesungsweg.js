@@ -90,10 +90,15 @@ function wegLinie() {
   return x.line?.[0] === want ? x.line : [want];
 }
 const tippZiel = () => wegZiel(TC.g.fen(), wegLinie(), TC.p?.own?.t);
-const goalAsk = z => {
+const goalAsk = (z, fen) => {
   const id = coOnL() ? coach().id : 'theo';
-  return T('goal.' + z + (id === 'theo' ? '' : '.' + id));
+  return tnWahl('goal.' + z + (id === 'theo' ? '' : '.' + id), fen);
 };
+// Hat der Gegner gerade geschlagen, und die Lösung nimmt auf demselben Feld zurück?
+function tippZurueck(m) {
+  const vor = TC.g.history({ verbose: true }).at(-1);
+  return !!m.captured && !!vor?.captured && vor.to === m.to;
+}
 
 /* ---- Hilfe in fünf Stufen ----
    1 die passende Frage · 2 worauf man achten soll · 3 ein klarer Hinweis · 4 die Figur leuchtet auf · 5 die Lösung wird angeboten.
@@ -108,24 +113,26 @@ function tippText(n) {
     m = want && mvUci(a, want);
   if (!m) return T('goal.think');
   const z = tippZiel();
-  if (n === 1) return goalAsk(z);
+  // Matt in einem Zug: Dann darf der Trainer es auch so sagen.
+  if (n === 1) return goalAsk(z === 'mate' && a.in_checkmate() ? 'mate1' : z, TC.g.fen());
   if (n === 2) {
-    if (z === 'mate') return (a.in_checkmate() && tacNudge(TC.g, want)) || T('acht.mate');
+    if (z === 'mate') return (a.in_checkmate() && tacNudge(TC.g, want)) || tnT('acht.mate');
     if (z === 'think') return thinkQ(4, coOnL() ? coach().id : '');
-    if (z === 'defend') return wegDroht(TC.g, m.color).mate ? thinkQ(7, coOnL() ? coach().id : '') : T('acht.defend');
+    if (z === 'defend') return wegDroht(TC.g, m.color).mate ? thinkQ(7, coOnL() ? coach().id : '') : tnT('acht.defend');
     // „Ungedeckt“ nur sagen, wenn die Figur, die am Ende fällt, es jetzt wirklich ist.
-    if (z === 'win' && m.captured && m.captured !== 'p' && !thinkDefended(TC.g, m.to)) return T('acht.frei');
-    return T('acht.' + z);
+    if (z === 'win' && m.captured && m.captured !== 'p' && !thinkDefended(TC.g, m.to)) return tnT('acht.frei');
+    return tnT('acht.' + z);
   }
   if (n === 3) {
     if (m.promotion) return T('tipp.pawn', { file: m.from[0] });
     // Bei einem Matt in einem Zug ist „Schach“ keine Hilfe mehr, die Linie schon.
-    if (a.in_check() && !a.in_checkmate()) return T('tipp.check');
-    if (m.captured && !a.in_checkmate()) return T(rtTausch(TC.g.fen(), wegLinie()) ? 'rt.tausch' : 'tipp.take');
+    if (a.in_check() && !a.in_checkmate()) return tnT('tipp.check');
+    if (m.captured && !a.in_checkmate())
+      return tnT(rtTausch(TC.g.fen(), wegLinie()) ? 'rt.tausch' : tippZurueck(m) ? 'tipp.back' : 'tipp.take');
     return T('tipp.file', { file: m.to[0] });
   }
-  if (n === 4) return coOnL() ? T('lesson.square', { sq: m.from }) : 'Tipp: Diese Figur zieht.';
-  return T('tipp.loes');
+  if (n === 4) return coOnL() ? tnT('tn.square') : 'Tipp: Diese Figur zieht.';
+  return tnT('tipp.loes');
 }
 function tippWeiter() {
   TC.tipp = Math.min(5, (TC.tipp || 0) + 1);
@@ -154,10 +161,10 @@ function tippGrund(r) {
   }
   TC.reply = hit ? { fen, line: hit.line } : dann ? { fen, line: [r.u, uciOf(dann)] } : null;
   const m = de(r.mv.san);
-  if (hit) return (tief && tief + ' ') + hit.text;
+  if (hit) return (tief && tief + ' ') + tnWeh(fen, r.u, hit);
   if (tief) return tief;
-  if (weg) return T('tipp.att', { t: r.u.slice(2, 4) });
-  return T(TC.p?.own?.mine === r.u ? 'tipp.game' : 'tipp.no', { m });
+  if (weg) return tnT('tipp.att', fen, { t: r.u.slice(2, 4) });
+  return tnT(TC.p?.own?.mine === r.u ? 'tipp.game' : 'tipp.no', fen + r.u, { m });
 }
 function tippMiss(r) {
   TC.help = true;
@@ -168,9 +175,7 @@ function tippMiss(r) {
   boardNo($('board'), r.u.slice(2, 4));
   // Das Trainerbild läge sonst auf dem Pfeil der Antwort.
   if (TC.reply) return cofCancel();
-  coFly('nachdenklich', r.u.slice(2, 4), {
-    text: L2(`${de(r.mv.san)} ist es nicht – nochmal?`, `${r.mv.san} isn't it – again?`),
-  });
+  coFly('nachdenklich', r.u.slice(2, 4), { noText: true });
 }
 
 /* ---- Ein Satz je Zug ---- */

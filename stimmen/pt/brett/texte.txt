@@ -2045,11 +2045,11 @@ gustav: [warmly] O que mudou o último lance?
 [gustav-kc1fde992]
 gustav: [warmly] O que ameaça você?
 
-[gustav-kee28a1d9]
-gustav: [warmly] Que peças estão desprotegidas?
+[gustav-kda2eb507]
+gustav: [warmly] Quais peças ninguém está vigiando agora?
 
-[gustav-ke9856b90]
-gustav: [warmly] Que xeques, capturas e ameaças são possíveis?
+[gustav-kf9c1fea3]
+gustav: [warmly] Onde você pode dar xeque, capturar ou atacar algo?
 
 [gustav-k1c8bde10]
 gustav: [warmly] O que seu adversário pode fazer depois?
@@ -2057,8 +2057,8 @@ gustav: [warmly] O que seu adversário pode fazer depois?
 [gustav-k284775f3]
 gustav: [warmly] Você pode dar mate agora?
 
-[gustav-kcda151af]
-gustav: [warmly] Onde há uma ameaça de mate em um lance?
+[gustav-k7f76317f]
+gustav: [warmly] Onde seu adversário pode dar mate no próximo lance?
 
 [gustav-k676d9d89]
 gustav: [warmly] O que mudou com o último lance?
@@ -2075,8 +2075,8 @@ gustav: [warmly] Como poderia o meu adversário responder?
 [gustav-kd3a37ff1]
 gustav: [warmly] O meu lance fica seguro depois?
 
-[gustav-k8937489f]
-gustav: [warmly] O que está diferente agora em relação a antes do lance?
+[gustav-k7903cbcc]
+gustav: [warmly] Escuta: o que está diferente de agora há pouco?
 
 [gustav-k4c05cb6d]
 zeigt: Após # que lances adversários chegam à casa livre #?
@@ -2093,72 +2093,72 @@ gustav: [warmly] O que mudou esse lance?
 [gustav-k39b6e9b3]
 gustav: [warmly] Imagine o lance. O que muda depois?
 
-[gustav-kc38ac437]
-gustav: [warmly] Imagine a coluna a. Meu lance termina lá.
+[gustav-k4d9bda5d]
+gustav: [warmly] Olhe a coluna a. É para lá que a peça precisa ir.
 
-[gustav-ka0186a46]
-gustav: [warmly] Imagine a coluna b. Meu lance termina lá.
+[gustav-k97c8021e]
+gustav: [warmly] Olhe a coluna b. É para lá que a peça precisa ir.
 
-[gustav-k794b0a05]
-gustav: [warmly] Imagine a coluna c. Meu lance termina lá.
+[gustav-ke72ed223]
+gustav: [warmly] Olhe a coluna c. É para lá que a peça precisa ir.
 
-[gustav-k1033ec4c]
-gustav: [warmly] Imagine a coluna d. Meu lance termina lá.
+[gustav-k2d9f6c14]
+gustav: [warmly] Olhe a coluna d. É para lá que a peça precisa ir.
 
-[gustav-kd418d8b3]
-gustav: [warmly] Imagine a coluna e. Meu lance termina lá.
+[gustav-ked287201]
+gustav: [warmly] Olhe a coluna e. É para lá que a peça precisa ir.
 
-[gustav-k9dc811c2]
-gustav: [warmly] Imagine a coluna f. Meu lance termina lá.
+[gustav-ke0ab3972]
+gustav: [warmly] Olhe a coluna f. É para lá que a peça precisa ir.
 
-[gustav-k81a82f81]
-gustav: [warmly] Imagine a coluna g. Meu lance termina lá.
+[gustav-kec913b27]
+gustav: [warmly] Olhe a coluna g. É para lá que a peça precisa ir.
 
-[gustav-k31886ea8]
-gustav: [warmly] Imagine a coluna h. Meu lance termina lá.
+[gustav-kb694ecb8]
+gustav: [warmly] Olhe a coluna h. É para lá que a peça precisa ir.
 
-[gustav-k9f10e89e]
-gustav: [warmly] O meu lance dá xeque. Como pode o rei reagir?
+[gustav-k50041cc7]
+gustav: [warmly] Comece com um xeque. Para onde o rei pode ir então?
 
-[gustav-kcec10c53]
-gustav: [warmly] Eu capturaria. O que fica defendido depois?
+[gustav-k7f1379a9]
+gustav: [warmly] Eu capturaria algo aqui. Já viu o quê?
 
-[gustav-k5574f6db]
-gustav: [warmly] O meu lance não captura nem dá xeque. O que muda?
+[gustav-ke8cfdfc1]
+gustav: [warmly] Procura-se um lance bem tranquilo. Qual peça pode ajudar mais?
 
 [gustav-k5ef2e056]
 zeigt: Mova a peça em #.
 gustav: [warmly] É a vez desta peça.
 
-[gustav-k71fdc146]
-zeigt: O rei ainda tem # casas de fuga. Qual xeque tira todas?
+[gustav-kf5196453]
+zeigt: O rei ainda tem # casas. Qual xeque tira todas elas?
 gustav: [warmly] O rei ainda tem casas de fuga. Que xeque lhas tira todas?
 
-[gustav-k560908bf]
-gustav: [warmly] O rei não tem mais casa de fuga. Qual xeque ninguém pode impedir?
+[gustav-k9ea86ba7]
+gustav: [warmly] O rei não pode mais ir a lugar nenhum. Só falta o xeque.
 
-[gustav-k9d4fe55c]
-gustav: [warmly] O rei tem exatamente uma casa de fuga. Qual xeque a tira dele?
+[gustav-k71414307]
+gustav: [warmly] Só resta uma casa ao rei. Qual xeque a tira dele?
 
-[gustav-ke378a070]
-zeigt: Depois de # vem # e é mate.
-gustav: [warmly] Depois vem um xeque, e é mate.
+[gustav-k6460ca74]
+zeigt: Depois de # vem #, e é mate.
+gustav: [warmly] Depois disso, seu adversário dá mate.
 
-[gustav-k5523eb7a]
-zeigt: Depois de # vem #. A dama em # perde-se.
-gustav: [warmly] O teu adversário tem uma resposta forte. A dama perde-se.
+[gustav-k0e57b803]
+zeigt: Depois de # vem #, e lá se vai sua dama.
+gustav: [warmly] Depois seu adversário captura, e lá se vai sua dama.
 
-[gustav-k4b8fccb7]
-zeigt: Depois de # vem #. A torre em # perde-se.
-gustav: [warmly] O teu adversário tem uma resposta forte. A torre perde-se.
+[gustav-kb8120360]
+zeigt: Depois de # vem #, e lá se vai sua torre.
+gustav: [warmly] Depois seu adversário captura, e lá se vai sua torre.
 
-[gustav-k891ddf90]
-zeigt: Depois de # vem #. O bispo em # perde-se.
-gustav: [warmly] O teu adversário tem uma resposta forte. O bispo perde-se.
+[gustav-kc999b70d]
+zeigt: Depois de # vem #, e lá se vai seu bispo.
+gustav: [warmly] Depois seu adversário captura, e lá se vai seu bispo.
 
-[gustav-k0ae5a3cf]
-zeigt: Depois de # vem #. O cavalo em # perde-se.
-gustav: [warmly] O teu adversário tem uma resposta forte. O cavalo perde-se.
+[gustav-kbc7e712c]
+zeigt: Depois de # vem #, e lá se vai seu cavalo.
+gustav: [warmly] Depois seu adversário captura, e lá se vai seu cavalo.
 
 [gustav-k4583ca67]
 gustav: [warmly] A partir daqui você segue o seu próprio caminho. Depois da partida mostro o que os grandes mestres jogaram aqui.
@@ -2267,11 +2267,11 @@ erna: [warmly] O que mudou o último lance?
 [erna-k143eb8dc]
 erna: [warmly] O que ameaça você?
 
-[erna-k39b6a2b3]
-erna: [warmly] Que peças estão desprotegidas?
+[erna-k50119d11]
+erna: [warmly] Quais peças ninguém está vigiando agora?
 
-[erna-kf3b19c6e]
-erna: [warmly] Que xeques, capturas e ameaças são possíveis?
+[erna-kfa5cde85]
+erna: [warmly] Onde você pode dar xeque, capturar ou atacar algo?
 
 [erna-k74139eda]
 erna: [warmly] O que seu adversário pode fazer depois?
@@ -2279,8 +2279,8 @@ erna: [warmly] O que seu adversário pode fazer depois?
 [erna-k5803d37d]
 erna: [warmly] Você pode dar mate agora?
 
-[erna-k538cff99]
-erna: [warmly] Onde há uma ameaça de mate em um lance?
+[erna-kbf3aa9e1]
+erna: [warmly] Onde seu adversário pode dar mate no próximo lance?
 
 [erna-kfba4eba3]
 erna: [warmly] O que mudou com o último lance?
@@ -2297,14 +2297,14 @@ erna: [warmly] Como poderia o meu adversário responder?
 [erna-k8d18e3d3]
 erna: [warmly] O meu lance fica seguro depois?
 
-[erna-kfe3f33e9]
-erna: [warmly] Quem poderia capturar sua peça depois?
+[erna-k4c3e6f60]
+erna: [warmly] Quem poderia tirar sua peça depois, meu bem?
 
-[erna-k14033a79]
-erna: [warmly] Quem poderia capturar sua torre depois?
+[erna-k40d972b4]
+erna: [warmly] Quem poderia tirar sua torre depois, meu bem?
 
-[erna-k15213014]
-erna: [warmly] Quem poderia capturar sua dama depois?
+[erna-k905bc7a3]
+erna: [warmly] Quem poderia tirar sua dama depois, meu bem?
 
 [erna-k7e70ed21]
 zeigt: Depois de #, o adversário pode capturar em #?
@@ -2317,48 +2317,48 @@ erna: [warmly] De onde é o rei atacado agora?
 [erna-k65dc643c]
 erna: [warmly] Com calma, querido. O que ataca o adversário?
 
-[erna-kf1251458]
-erna: [warmly] O meu lance dá xeque. Como pode o rei reagir?
+[erna-kdd274585]
+erna: [warmly] Comece com um xeque. Para onde o rei pode ir então?
 
-[erna-k798f5371]
-erna: [warmly] Eu capturaria. O que fica defendido depois?
+[erna-kbb0427bb]
+erna: [warmly] Eu capturaria algo aqui. Já viu o quê?
 
-[erna-k22739a55]
-erna: [warmly] O meu lance não captura nem dá xeque. O que muda?
+[erna-ke95101c7]
+erna: [warmly] Procura-se um lance bem tranquilo. Qual peça pode ajudar mais?
 
 [erna-kade47e04]
 zeigt: Mova a peça em #.
 erna: [warmly] É a vez desta peça.
 
-[erna-k37c038b8]
-zeigt: O rei ainda tem # casas de fuga. Qual xeque tira todas?
+[erna-k65258fe5]
+zeigt: O rei ainda tem # casas. Qual xeque tira todas elas?
 erna: [warmly] O rei ainda tem casas de fuga. Que xeque lhas tira todas?
 
-[erna-k9dab57bd]
-erna: [warmly] O rei não tem mais casa de fuga. Qual xeque ninguém pode impedir?
+[erna-k62c50e1d]
+erna: [warmly] O rei não pode mais ir a lugar nenhum. Só falta o xeque.
 
-[erna-kbff6bc7a]
-erna: [warmly] O rei tem exatamente uma casa de fuga. Qual xeque a tira dele?
+[erna-k23413bc5]
+erna: [warmly] Só resta uma casa ao rei. Qual xeque a tira dele?
 
-[erna-k81c8dd42]
-zeigt: Depois de # vem # e é mate.
-erna: [warmly] Depois vem um xeque, e é mate.
+[erna-k9bf56d1a]
+zeigt: Depois de # vem #, e é mate.
+erna: [warmly] Depois disso, seu adversário dá mate.
 
-[erna-k7196bad0]
-zeigt: Depois de # vem #. A dama em # perde-se.
-erna: [warmly] O teu adversário tem uma resposta forte. A dama perde-se.
+[erna-k5deeec5d]
+zeigt: Depois de # vem #, e lá se vai sua dama.
+erna: [warmly] Depois seu adversário captura, e lá se vai sua dama.
 
-[erna-k79b103e5]
-zeigt: Depois de # vem #. A torre em # perde-se.
-erna: [warmly] O teu adversário tem uma resposta forte. A torre perde-se.
+[erna-ke5e15d42]
+zeigt: Depois de # vem #, e lá se vai sua torre.
+erna: [warmly] Depois seu adversário captura, e lá se vai sua torre.
 
-[erna-k486e6fe2]
-zeigt: Depois de # vem #. O bispo em # perde-se.
-erna: [warmly] O teu adversário tem uma resposta forte. O bispo perde-se.
+[erna-k1bc6d9e7]
+zeigt: Depois de # vem #, e lá se vai seu bispo.
+erna: [warmly] Depois seu adversário captura, e lá se vai seu bispo.
 
-[erna-k9f2e2e95]
-zeigt: Depois de # vem #. O cavalo em # perde-se.
-erna: [warmly] O teu adversário tem uma resposta forte. O cavalo perde-se.
+[erna-ke17542f2]
+zeigt: Depois de # vem #, e lá se vai seu cavalo.
+erna: [warmly] Depois seu adversário captura, e lá se vai seu cavalo.
 
 [erna-kb9f56fed]
 erna: [warmly] A partir daqui você segue o seu próprio caminho. Depois da partida mostro o que os grandes mestres jogaram aqui.
@@ -2467,11 +2467,11 @@ theo: [calmly] O que mudou o último lance?
 [theo-k4c8dd91a]
 theo: [calmly] O que ameaça você?
 
-[theo-kb9cb13f1]
-theo: [calmly] Que peças estão desprotegidas?
+[theo-kf891004f]
+theo: [calmly] Quais peças ninguém está vigiando agora?
 
-[theo-k4a197cc8]
-theo: [calmly] Que xeques, capturas e ameaças são possíveis?
+[theo-k0af4b4fb]
+theo: [calmly] Onde você pode dar xeque, capturar ou atacar algo?
 
 [theo-k9ad3e4e8]
 theo: [calmly] O que seu adversário pode fazer depois?
@@ -2479,8 +2479,8 @@ theo: [calmly] O que seu adversário pode fazer depois?
 [theo-kb905a14b]
 theo: [calmly] Você pode dar mate agora?
 
-[theo-ka0872547]
-theo: [calmly] Onde há uma ameaça de mate em um lance?
+[theo-k0b7450b7]
+theo: [calmly] Onde seu adversário pode dar mate no próximo lance?
 
 [theo-kb251ad01]
 theo: [calmly] O que mudou com o último lance?
@@ -2497,11 +2497,11 @@ theo: [calmly] Como poderia o meu adversário responder?
 [theo-k60cbb2a9]
 theo: [calmly] O meu lance fica seguro depois?
 
-[theo-k3156c319]
-theo: [calmly] Que lances verificarias?
+[theo-k78194fc4]
+theo: [calmly] Que lances vêm à sua mente aqui?
 
-[theo-kd8c57fd2]
-theo: [calmly] Que dois lances verificarias?
+[theo-ka9210cdb]
+theo: [calmly] Quais são os dois lances de que você mais gosta aqui?
 
 [theo-k98d65c98]
 zeigt: Após #, procura primeiro os xeques do adversário.
@@ -2514,48 +2514,48 @@ theo: [calmly] Que outros xeques havia?
 [theo-k5913367d]
 theo: [calmly] Procure primeiro xeques e capturas.
 
-[theo-k384c6356]
-theo: [calmly] O meu lance dá xeque. Como pode o rei reagir?
+[theo-k9a208d1f]
+theo: [calmly] Comece com um xeque. Para onde o rei pode ir então?
 
-[theo-kb177a2bb]
-theo: [calmly] Eu capturaria. O que fica defendido depois?
+[theo-kf214bf61]
+theo: [calmly] Eu capturaria algo aqui. Já viu o quê?
 
-[theo-k08232cd3]
-theo: [calmly] O meu lance não captura nem dá xeque. O que muda?
+[theo-k14f60f59]
+theo: [calmly] Procura-se um lance bem tranquilo. Qual peça pode ajudar mais?
 
 [theo-k3d70870e]
 zeigt: Mova a peça em #.
 theo: [calmly] É a vez desta peça.
 
-[theo-k54e63b7e]
-zeigt: O rei ainda tem # casas de fuga. Qual xeque tira todas?
+[theo-kf1cea9cb]
+zeigt: O rei ainda tem # casas. Qual xeque tira todas elas?
 theo: [calmly] O rei ainda tem casas de fuga. Que xeque lhas tira todas?
 
-[theo-kc8820c07]
-theo: [calmly] O rei não tem mais casa de fuga. Qual xeque ninguém pode impedir?
+[theo-ke2b771bf]
+theo: [calmly] O rei não pode mais ir a lugar nenhum. Só falta o xeque.
 
-[theo-k9acf7784]
-theo: [calmly] O rei tem exatamente uma casa de fuga. Qual xeque a tira dele?
+[theo-k2b03494f]
+theo: [calmly] Só resta uma casa ao rei. Qual xeque a tira dele?
 
-[theo-k7155fcc8]
-zeigt: Depois de # vem # e é mate.
-theo: [calmly] Depois vem um xeque, e é mate.
+[theo-ka016b58c]
+zeigt: Depois de # vem #, e é mate.
+theo: [calmly] Depois disso, seu adversário dá mate.
 
-[theo-k364a7872]
-zeigt: Depois de # vem #. A dama em # perde-se.
-theo: [calmly] O teu adversário tem uma resposta forte. A dama perde-se.
+[theo-kf7ab78eb]
+zeigt: Depois de # vem #, e lá se vai sua dama.
+theo: [calmly] Depois seu adversário captura, e lá se vai sua dama.
 
-[theo-kc539d37f]
-zeigt: Depois de # vem #. A torre em # perde-se.
-theo: [calmly] O teu adversário tem uma resposta forte. A torre perde-se.
+[theo-kff387978]
+zeigt: Depois de # vem #, e lá se vai sua torre.
+theo: [calmly] Depois seu adversário captura, e lá se vai sua torre.
 
-[theo-k0d6b8e78]
-zeigt: Depois de # vem #. O bispo em # perde-se.
-theo: [calmly] O teu adversário tem uma resposta forte. O bispo perde-se.
+[theo-k1479ddf5]
+zeigt: Depois de # vem #, e lá se vai seu bispo.
+theo: [calmly] Depois seu adversário captura, e lá se vai seu bispo.
 
-[theo-kf3928567]
-zeigt: Depois de # vem #. O cavalo em # perde-se.
-theo: [calmly] O teu adversário tem uma resposta forte. O cavalo perde-se.
+[theo-k39fcf9c4]
+zeigt: Depois de # vem #, e lá se vai seu cavalo.
+theo: [calmly] Depois seu adversário captura, e lá se vai seu cavalo.
 
 [theo-k94fa91bf]
 theo: [calmly] A partir daqui você segue o seu próprio caminho. Depois da partida mostro o que os grandes mestres jogaram aqui.
@@ -2664,11 +2664,11 @@ fridolin: [dryly] O que mudou o último lance?
 [fridolin-k5dfe5671]
 fridolin: [dryly] O que o ameaça?
 
-[fridolin-k8f15723a]
-fridolin: [dryly] Que peças estão desprotegidas?
+[fridolin-k05ce95e2]
+fridolin: [dryly] Quais peças ninguém está vigiando agora?
 
-[fridolin-k82e1ef90]
-fridolin: [dryly] Que xeques, capturas e ameaças tem o senhor ou a senhora?
+[fridolin-k98e6b342]
+fridolin: [dryly] Onde você pode dar xeque, capturar ou atacar algo?
 
 [fridolin-k19d717fe]
 fridolin: [dryly] O que pode o seu adversário fazer depois?
@@ -2676,8 +2676,8 @@ fridolin: [dryly] O que pode o seu adversário fazer depois?
 [fridolin-k0e110a3b]
 fridolin: [dryly] Pode dar mate agora?
 
-[fridolin-k8c9dc355]
-fridolin: [dryly] Onde ameaçam o senhor ou a senhora com mate em um lance?
+[fridolin-kacb5740e]
+fridolin: [dryly] Onde seu adversário pode dar mate no próximo lance?
 
 [fridolin-k4cd282ca]
 fridolin: [dryly] O que mudou com o último lance?
@@ -2694,8 +2694,8 @@ fridolin: [dryly] Como poderia o meu adversário responder?
 [fridolin-k404e1cac]
 fridolin: [dryly] O meu lance fica seguro depois?
 
-[fridolin-k7d2aa4a0]
-fridolin: [dryly] Que resposta poderia refutar o seu plano?
+[fridolin-k1f7ab70d]
+fridolin: [dryly] O que seu adversário teria contra o seu plano?
 
 [fridolin-k9efb316b]
 zeigt: Que alternativas a # tinha com a mesma peça?
@@ -2704,10 +2704,6 @@ fridolin: [dryly] Que alternativas tinha com a mesma peça?
 [fridolin-k24322e94]
 zeigt: Porque é que # é mate?
 fridolin: [dryly] Porque é mate?
-
-[fridolin-kda0c2402]
-zeigt: Com # perdeu um mate.
-fridolin: [dryly] Falhou um mate.
 
 [fridolin-k44326d1b]
 zeigt: Seu lance permite mate com #.
@@ -2724,55 +2720,55 @@ fridolin: [dryly] O que responde o seu adversário a este lance?
 [fridolin-k1b088876]
 fridolin: [dryly] Que lances valem a pena considerar aqui?
 
-[fridolin-k59b464f0]
-zeigt: A peça tem exatamente # lances legais. Qual escolhe?
-fridolin: [dryly] A peça procurada tem vários lances. Qual escolhe?
+[fridolin-kb7098864]
+zeigt: A peça certa tem # lances para escolher. Um deles presta.
+fridolin: [dryly] A peça certa tem vários lances para escolher. Um deles presta.
 
-[fridolin-kb771b58d]
-fridolin: [dryly] A peça procurada só tem um lance legal. Qual é?
+[fridolin-k21c5be7a]
+fridolin: [dryly] A peça certa tem só um lance. Isso facilita a busca.
 
-[fridolin-k16df8755]
-fridolin: [dryly] O meu lance dá xeque. Como pode o rei reagir?
+[fridolin-kaed909e0]
+fridolin: [dryly] Comece com um xeque. Para onde o rei pode ir então?
 
-[fridolin-k37b54bee]
-fridolin: [dryly] Eu capturaria. O que fica defendido depois?
+[fridolin-k7f5c7bfe]
+fridolin: [dryly] Eu capturaria algo aqui. Já viu o quê?
 
-[fridolin-k4d651d4e]
-fridolin: [dryly] O meu lance não captura nem dá xeque. O que muda?
+[fridolin-kd72d316c]
+fridolin: [dryly] Procura-se um lance bem tranquilo. Qual peça pode ajudar mais?
 
 [fridolin-k8b594f55]
 zeigt: Mova a peça em #.
 fridolin: [dryly] É a vez desta peça.
 
-[fridolin-kef3a8527]
-zeigt: O rei ainda tem # casas de fuga. Qual xeque tira todas?
+[fridolin-kbde18210]
+zeigt: O rei ainda tem # casas. Qual xeque tira todas elas?
 fridolin: [dryly] O rei ainda tem casas de fuga. Que xeque lhas tira todas?
 
-[fridolin-k63623be6]
-fridolin: [dryly] O rei não tem mais casa de fuga. Qual xeque ninguém pode impedir?
+[fridolin-k20b55b1c]
+fridolin: [dryly] O rei não pode mais ir a lugar nenhum. Só falta o xeque.
 
-[fridolin-k030c5c9f]
-fridolin: [dryly] O rei tem exatamente uma casa de fuga. Qual xeque a tira dele?
+[fridolin-kf0325194]
+fridolin: [dryly] Só resta uma casa ao rei. Qual xeque a tira dele?
 
-[fridolin-kb66452f3]
-zeigt: Depois de # vem # e é mate.
-fridolin: [dryly] Depois vem um xeque, e é mate.
+[fridolin-ka5059005]
+zeigt: Depois de # vem #, e é mate.
+fridolin: [dryly] Depois disso, seu adversário dá mate.
 
-[fridolin-kac9a5619]
-zeigt: Depois de # vem #. A dama em # perde-se.
-fridolin: [dryly] O teu adversário tem uma resposta forte. A dama perde-se.
+[fridolin-k056ccfae]
+zeigt: Depois de # vem #, e lá se vai sua dama.
+fridolin: [dryly] Depois seu adversário captura, e lá se vai sua dama.
 
-[fridolin-k3a7ec616]
-zeigt: Depois de # vem #. A torre em # perde-se.
-fridolin: [dryly] O teu adversário tem uma resposta forte. A torre perde-se.
+[fridolin-k3a10f627]
+zeigt: Depois de # vem #, e lá se vai sua torre.
+fridolin: [dryly] Depois seu adversário captura, e lá se vai sua torre.
 
-[fridolin-ka2352d91]
-zeigt: Depois de # vem #. O bispo em # perde-se.
-fridolin: [dryly] O teu adversário tem uma resposta forte. O bispo perde-se.
+[fridolin-k96c36f12]
+zeigt: Depois de # vem #, e lá se vai seu bispo.
+fridolin: [dryly] Depois seu adversário captura, e lá se vai seu bispo.
 
-[fridolin-k9abb3dd0]
-zeigt: Depois de # vem #. O cavalo em # perde-se.
-fridolin: [dryly] O teu adversário tem uma resposta forte. O cavalo perde-se.
+[fridolin-k674b39a9]
+zeigt: Depois de # vem #, e lá se vai seu cavalo.
+fridolin: [dryly] Depois seu adversário captura, e lá se vai seu cavalo.
 
 [fridolin-ka73b38e4]
 fridolin: [dryly] A partir daqui você segue o seu próprio caminho. Depois da partida mostro o que os grandes mestres jogaram aqui.
@@ -2877,11 +2873,11 @@ irina: [coolly] O que mudou o último lance?
 [irina-kcd439a85]
 irina: [coolly] O que ameaça você?
 
-[irina-kb2d843f2]
-irina: [coolly] Que peças estão desprotegidas?
+[irina-kb5d8446a]
+irina: [coolly] Quais peças ninguém está vigiando agora?
 
-[irina-ka726134f]
-irina: [coolly] Que xeques, capturas e ameaças são possíveis?
+[irina-k4f81b3fa]
+irina: [coolly] Onde você pode dar xeque, capturar ou atacar algo?
 
 [irina-kea64109f]
 irina: [coolly] O que seu adversário pode fazer depois?
@@ -2889,8 +2885,8 @@ irina: [coolly] O que seu adversário pode fazer depois?
 [irina-k491b4e48]
 irina: [coolly] Você pode dar mate agora?
 
-[irina-k2e946712]
-irina: [coolly] Onde há uma ameaça de mate em um lance?
+[irina-kb9a07166]
+irina: [coolly] Onde seu adversário pode dar mate no próximo lance?
 
 [irina-k83f96222]
 irina: [coolly] O que mudou com o último lance?
@@ -2907,11 +2903,11 @@ irina: [coolly] Como poderia o meu adversário responder?
 [irina-kc1b359e4]
 irina: [coolly] O meu lance fica seguro depois?
 
-[irina-ked358c1c]
-irina: [coolly] Que posição você quer ter depois do seu lance?
+[irina-k216bb139]
+irina: [coolly] Continue calculando. Como o tabuleiro deve ficar depois?
 
-[irina-kd503554b]
-irina: [coolly] Que posição você quer ter depois da troca?
+[irina-kc9813839]
+irina: [coolly] Calcule a troca até o fim. O que sobra no tabuleiro?
 
 [irina-kb9df7578]
 zeigt: Calcule as respostas a #. Quantos lances legais restam?
@@ -2924,58 +2920,58 @@ irina: [coolly] Havia outro lance de mate?
 [irina-kbb8c9cbc]
 irina: [coolly] Calcule. Qual é a melhor resposta?
 
-[irina-k7acf8673]
-zeigt: Após o meu lance restam exatamente # respostas legais. Conte-as.
-irina: [coolly] Depois do meu lance restam poucas respostas legais. Conta-as.
+[irina-k683809d8]
+zeigt: Depois do lance certo, restam # respostas ao adversário. Conte.
+irina: [coolly] Depois do lance certo, restam algumas respostas ao adversário. Conte.
 
-[irina-k86bba8a5]
-irina: [coolly] Após o meu lance resta uma única resposta legal. Qual?
+[irina-k96bf5e22]
+irina: [coolly] Depois do lance certo, resta só uma resposta ao adversário. Qual?
 
-[irina-kc2e0c2f9]
-irina: [coolly] Após o meu lance não resta nenhuma resposta legal.
+[irina-k13604a73]
+irina: [coolly] Depois do lance certo, o adversário não tem mais resposta.
 
-[irina-kd6b894ed]
-irina: [coolly] O meu lance dá xeque. Como pode o rei reagir?
+[irina-kc5d72418]
+irina: [coolly] Comece com um xeque. Para onde o rei pode ir então?
 
-[irina-k3664eb76]
-irina: [coolly] Eu capturaria. O que fica defendido depois?
+[irina-kf4d655f6]
+irina: [coolly] Eu capturaria algo aqui. Já viu o quê?
 
-[irina-ke00765e6]
-irina: [coolly] O meu lance não captura nem dá xeque. O que muda?
+[irina-k9e712144]
+irina: [coolly] Procura-se um lance bem tranquilo. Qual peça pode ajudar mais?
 
 [irina-ke1ac680d]
 zeigt: Mova a peça em #.
 irina: [coolly] É a vez desta peça.
 
-[irina-ke0c229bf]
-zeigt: O rei ainda tem # casas de fuga. Qual xeque tira todas?
+[irina-k465979a8]
+zeigt: O rei ainda tem # casas. Qual xeque tira todas elas?
 irina: [coolly] O rei ainda tem casas de fuga. Que xeque lhas tira todas?
 
-[irina-kde0bacce]
-irina: [coolly] O rei não tem mais casa de fuga. Qual xeque ninguém pode impedir?
+[irina-k9d42c334]
+irina: [coolly] O rei não pode mais ir a lugar nenhum. Só falta o xeque.
 
-[irina-k7e1675a7]
-irina: [coolly] O rei tem exatamente uma casa de fuga. Qual xeque a tira dele?
+[irina-k6275651c]
+irina: [coolly] Só resta uma casa ao rei. Qual xeque a tira dele?
 
-[irina-k217a272b]
-zeigt: Depois de # vem # e é mate.
-irina: [coolly] Depois vem um xeque, e é mate.
+[irina-k8a555e3d]
+zeigt: Depois de # vem #, e é mate.
+irina: [coolly] Depois disso, seu adversário dá mate.
 
-[irina-k1729f3b1]
-zeigt: Depois de # vem #. A dama em # perde-se.
-irina: [coolly] O teu adversário tem uma resposta forte. A dama perde-se.
+[irina-k027bbeb6]
+zeigt: Depois de # vem #, e lá se vai sua dama.
+irina: [coolly] Depois seu adversário captura, e lá se vai sua dama.
 
-[irina-k255b635e]
-zeigt: Depois de # vem #. A torre em # perde-se.
-irina: [coolly] O teu adversário tem uma resposta forte. A torre perde-se.
+[irina-kff59e19f]
+zeigt: Depois de # vem #, e lá se vai sua torre.
+irina: [coolly] Depois seu adversário captura, e lá se vai sua torre.
 
-[irina-k6070c219]
-zeigt: Depois de # vem #. O bispo em # perde-se.
-irina: [coolly] O teu adversário tem uma resposta forte. O bispo perde-se.
+[irina-k2406575a]
+zeigt: Depois de # vem #, e lá se vai seu bispo.
+irina: [coolly] Depois seu adversário captura, e lá se vai seu bispo.
 
-[irina-kbf48ad68]
-zeigt: Depois de # vem #. O cavalo em # perde-se.
-irina: [coolly] O teu adversário tem uma resposta forte. O cavalo perde-se.
+[irina-k942ebf61]
+zeigt: Depois de # vem #, e lá se vai seu cavalo.
+irina: [coolly] Depois seu adversário captura, e lá se vai seu cavalo.
 
 [irina-k69c784fc]
 irina: [coolly] A partir daqui você segue o seu próprio caminho. Depois da partida mostro o que os grandes mestres jogaram aqui.
@@ -3097,9 +3093,9 @@ gustav: [warmly] O teu erro:
 zeigt: Impreciso: #.
 gustav: [warmly] Impreciso foi:
 
-[gustav-k13cd509f]
-zeigt: Na partida jogou-se: #.
-gustav: [warmly] Na partida jogou-se:
+[gustav-k75c712eb]
+zeigt: Na partida jogou-se outro lance: #.
+gustav: [warmly] Na partida jogou-se outro lance.
 
 [gustav-kf2746da0]
 gustav: [warmly] Compare as casas controladas por cada lance.
@@ -3626,9 +3622,9 @@ erna: [warmly] O teu erro:
 zeigt: Impreciso: #.
 erna: [warmly] Impreciso foi:
 
-[erna-k837153d1]
-zeigt: Na partida jogou-se: #.
-erna: [warmly] Na partida jogou-se:
+[erna-k1e122719]
+zeigt: Na partida jogou-se outro lance: #.
+erna: [warmly] Na partida jogou-se outro lance.
 
 [erna-kb6c7c162]
 erna: [warmly] Compare as casas controladas por cada lance.
@@ -4155,9 +4151,9 @@ theo: [calmly] O teu erro:
 zeigt: Impreciso: #.
 theo: [calmly] Impreciso foi:
 
-[theo-k6fd857e7]
-zeigt: Na partida jogou-se: #.
-theo: [calmly] Na partida jogou-se:
+[theo-k5421d333]
+zeigt: Na partida jogou-se outro lance: #.
+theo: [calmly] Na partida jogou-se outro lance.
 
 [theo-k8771a2f8]
 theo: [calmly] Compare as casas controladas por cada lance.
@@ -4684,9 +4680,9 @@ fridolin: [dryly] O teu erro:
 zeigt: Impreciso: #.
 fridolin: [dryly] Impreciso foi:
 
-[fridolin-kd8401c56]
-zeigt: Na partida jogou-se: #.
-fridolin: [dryly] Na partida jogou-se:
+[fridolin-kd0136aea]
+zeigt: Na partida jogou-se outro lance: #.
+fridolin: [dryly] Na partida jogou-se outro lance.
 
 [fridolin-kd94922ae]
 zeigt: Com este lance você perdeu o mate: #.
@@ -5217,9 +5213,9 @@ irina: [coolly] O teu erro:
 zeigt: Impreciso: #.
 irina: [coolly] Impreciso foi:
 
-[irina-k1946fb1e]
-zeigt: Na partida jogou-se: #.
-irina: [coolly] Na partida jogou-se:
+[irina-k1614d252]
+zeigt: Na partida jogou-se outro lance: #.
+irina: [coolly] Na partida jogou-se outro lance.
 
 [irina-kce7ed90f]
 irina: [coolly] Compare as casas controladas por cada lance.
@@ -9488,8 +9484,14 @@ gustav: Lances demais.
 [gustav-k2ce63fa5]
 gustav: Ótimo! Já soou certo ao pousar a peça.
 
+[gustav-k8fc57c60]
+gustav: Ora veja! Eu nunca teria achado.
+
 [gustav-k9f4e6885]
 gustav: Conseguiu! Persistir também é uma arte.
+
+[gustav-k7497c5f3]
+gustav: Esse é o som certo! Valeu insistir.
 
 [gustav-kd7e7c0ec]
 gustav: Bem resolvido! E você também sabe ouvir.
@@ -10276,9 +10278,6 @@ gustav: O adversário recaptura, mas você ganha mais do que dá.
 [gustav-kc3e66329]
 gustav: A peça está indefesa. Não há recaptura.
 
-[gustav-kaa0fde56]
-gustav: Tudo bem, isso também parece bom.
-
 [gustav-k2dbceec1]
 gustav: Verificando seu lance …
 
@@ -10320,29 +10319,123 @@ gustav: Isso põe uma peça em jogo.
 zeigt: Compare # e #. O que o adversário responde a cada um?
 gustav: Compara os dois lances. O que responde o teu adversário a cada um?
 
-[gustav-k038ee074]
-gustav: Olhe para o rei. Você consegue dar xeque-mate?
+[gustav-k3d368fe6]
+gustav: Escuta, o rei ficou bem quietinho. Tem um mate aí!
 
-[gustav-k768e643b]
-gustav: Há algo no tabuleiro. Que chance você tem?
+[gustav-k4f444a91]
+gustav: Espera, espera! O rei não sai mais daí. Você vê o mate?
 
-[gustav-k7b51224d]
-gustav: Faça-o reagir. Como você ganha um tempo?
+[gustav-k40c7bdda]
+gustav: Tem algo rangendo no tabuleiro. Acho que dá para ganhar alguma coisa!
 
-[gustav-ke025d06f]
-gustav: Seu adversário está tramando algo. O que ameaça você?
+[gustav-kbc752178]
+gustav: Ah, você ouviu? Seu adversário deixou algo para trás.
 
-[gustav-k2f912f67]
-gustav: Imagine o tabuleiro depois. A troca vale a pena?
+[gustav-k7bcf0126]
+gustav: Bata bem forte na porta! Com qual lance seu adversário tem que abrir?
 
-[gustav-k24535f63]
-gustav: Qual peça ainda não está ajudando de verdade?
+[gustav-k85466065]
+gustav: Algo mudou, estou ouvindo direitinho. O que seu adversário quer agora?
 
-[gustav-k73c20d66]
-gustav: Olhe para os seus peões. Qual passa?
+[gustav-k28b19a46]
+gustav: Clac, clac, e o tabuleiro fica bem diferente. Você gosta mais assim?
 
-[gustav-k7e3676d6]
-gustav: Comece do início. Que lances você examinaria?
+[gustav-k8eedb99a]
+gustav: Tem uma peça que eu ainda não ouvi. Qual é?
+
+[gustav-k328a7d51]
+gustav: Está ouvindo os passinhos? Um peão está correndo até o fim!
+
+[gustav-kf27930bc]
+gustav: Toque cada peça em pensamento. Qual parece boa?
+
+[gustav-k5b913cb1]
+gustav: Tap, tap, para onde o rei vai escapulir?
+
+[gustav-k6cf26a63]
+gustav: Perto de uma peça adversária está tão quieto. Ninguém cuida dela!
+
+[gustav-ke7f93f4f]
+gustav: Toque em pensamento tudo que você alcança. Onde balança?
+
+[gustav-k71cbde0d]
+gustav: Uma das suas peças está tremendo. Você ouve qual?
+
+[gustav-k0a35198b]
+gustav: Procure um lance que faça seu adversário levar um susto.
+
+[gustav-kf5d2f2af]
+gustav: Conte os clacs. Um seu, um do adversário, e depois?
+
+[gustav-k6767ad2b]
+gustav: No meio é onde tudo acontece. Quem mais quer ir para lá?
+
+[gustav-k91d86db5]
+gustav: Mais uns clacs e seu peão chega ao fim. Conte comigo!
+
+[gustav-kdd034ef8]
+gustav: Bata na porta do rei! Um xeque faz bastante barulho.
+
+[gustav-k368895dd]
+gustav: Acho que vem um clac duplo. Você pode capturar algo!
+
+[gustav-kfd322377]
+gustav: Ah, alguém tirou algo de você! Mas agora você pega de volta.
+
+[gustav-k20b68a30]
+gustav: Vamos lá, a gente escuta a solução junto. Que tal?
+
+[gustav-kbc117f42]
+gustav: Hum, ainda não soou certo.
+
+[gustav-k57564aeb]
+gustav: Opa, quase ainda não é! Conheço isso bem.
+
+[gustav-k9370d2c6]
+gustav: Esse som eu conheço! Você jogou assim na partida também.
+
+[gustav-ka8e28d35]
+gustav: Ui, já tem alguém ali esperando a sua peça!
+
+[gustav-k491e65bb]
+gustav: Primeiro um clac seu, depois um do outro lado. E aí algo fica livre!
+
+[gustav-k4b748d57]
+gustav: Ha! Desta vez soa certo.
+
+[gustav-kfdc1f094]
+gustav: Soa diferente, mas soa bem também!
+
+[gustav-kf8dac0e2]
+gustav: Aquela peça está chamando bem alto! Pegue nela.
+
+[gustav-kd29379d8]
+gustav: Ainda tem mais! Já ouve o próximo lance?
+
+[gustav-k54969c6e]
+gustav: Ai, ai, a luz do seu rei vai se apagar!
+
+[gustav-k35161295]
+gustav: Ai, ai, ai, lá vem um clac bem alto!
+
+[gustav-k50611947]
+gustav: Oh! Alguém do outro lado ficou contente.
+
+[gustav-k8d8f243f]
+gustav: Opa, teve um clac a mais. Sua dama ficou sozinha.
+
+[gustav-k33692858]
+gustav: Opa, teve um clac a mais. Sua torre ficou sozinha.
+
+[gustav-k2f2e104b]
+gustav: Opa, teve um clac a mais. Seu bispo ficou sozinho.
+
+[gustav-k36a8684e]
+gustav: Opa, teve um clac a mais. Seu cavalo ficou sozinho.
+
+[gustav-k2dfecb49]
+zeigt: Mas seu adversário tem uma boa resposta: #.
+gustav: Mas seu adversário tem uma boa resposta.
 
 [gustav-k6e381974]
 gustav: À primeira vista parece bom.
@@ -10352,42 +10445,6 @@ gustav: Isso aguenta também depois da resposta. Calcule mais um lance, há algo
 
 [gustav-k28d99600]
 gustav: A ideia está certa. Mas antes precisa acontecer outra coisa.
-
-[gustav-k842e8440]
-gustav: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
-
-[gustav-k1356dc35]
-gustav: Veja, você poderia dar xeque.
-
-[gustav-k2b95f5a5]
-gustav: Veja, você poderia capturar algo.
-
-[gustav-kb55910c1]
-gustav: Quer que eu mostre a solução? Vamos vê-la lance a lance.
-
-[gustav-ka2f1a3bf]
-gustav: Conte para onde o rei ainda pode fugir.
-
-[gustav-kb628b5b1]
-gustav: Qual peça do seu adversário está sem defesa?
-
-[gustav-k2b9ea0ac]
-gustav: Quais peças do seu adversário você pode atacar ou capturar?
-
-[gustav-k4328f8ff]
-gustav: Qual das suas peças está atacada?
-
-[gustav-kea3aa48e]
-gustav: Que lance cria uma ameaça que o seu adversário precisa responder?
-
-[gustav-k6096843a]
-gustav: Conte quantas vezes cada lado pode capturar naquela casa.
-
-[gustav-k6efb2a56]
-gustav: Procure a melhor casa para cada peça.
-
-[gustav-kacf76843]
-gustav: De quantos lances o seu peão precisa até a última fileira?
 
 [gustav-kec77c292]
 gustav: Mas havia um mate aqui.
@@ -10527,9 +10584,9 @@ gustav: Um peão perto da última fileira é muito forte.
 [gustav-k1fab1471]
 gustav: Verifique xeques, capturas e ameaças antes de jogar.
 
-[gustav-k9b8976f7]
-zeigt: No exercício: #.
-gustav: Agora jogaste:
+[gustav-k842e05f3]
+zeigt: E assim acabou: #.
+gustav: E assim acabou.
 
 [gustav-k577a4124]
 gustav: Correto!
@@ -12258,8 +12315,14 @@ erna: Lances demais.
 [erna-k897c8be5]
 erna: Muito bem, meu bem! De primeira.
 
+[erna-k54118226]
+erna: Ah, que lindo! Isso vale um pedaço de bolo.
+
 [erna-kb96dc0b0]
 erna: Viu só? Mais uma olhada e lá estava.
+
+[erna-k97d5e8af]
+erna: Viu, meu bem? A paciência compensa.
 
 [erna-kdc63221f]
 erna: Com um empurrãozinho, deu tudo certo.
@@ -13046,9 +13109,6 @@ erna: O adversário recaptura, mas você ganha mais do que dá.
 [erna-k3ba589bf]
 erna: A peça está indefesa. Não há recaptura.
 
-[erna-k02de8974]
-erna: Tudo bem, isso também parece bom.
-
 [erna-k4a54c717]
 erna: Verificando seu lance …
 
@@ -13090,29 +13150,123 @@ erna: Isso põe uma peça em jogo.
 zeigt: Compare # e #. O que o adversário responde a cada um?
 erna: Compara os dois lances. O que responde o teu adversário a cada um?
 
-[erna-k108d699b]
-erna: Com calma, querido. Você consegue dar xeque-mate?
+[erna-k3020e9fc]
+erna: Vai com calma, meu bem. O rei já está na armadilha.
 
-[erna-kc26e0f9d]
-erna: Que chance você tem aqui, querido?
+[erna-k6a347593]
+erna: Calma aí! Olhe de novo para o rei, você já pode ganhar.
 
-[erna-kab0b9a4b]
-erna: Com que lance você ganha um tempo, querido?
+[erna-k952f2cac]
+erna: Olha, meu bem, tem algo esperando por você.
 
-[erna-k3160634c]
-erna: Cuidado, querido. O que ameaça você?
+[erna-ke8cbe0a5]
+erna: Seu adversário não arrumou a casa. Pode pegar o que ficou por aí.
 
-[erna-kd6600a38]
-erna: A troca vale a pena, querido?
+[erna-k520458f4]
+erna: Dê algo para seu adversário fazer, meu bem. Aí você fica em paz.
 
-[erna-k32655575]
-erna: Qual das suas peças ainda não está bem colocada, querido?
+[erna-k8639a218]
+erna: Antes de jogar: está tudo seguro em casa?
 
-[erna-k0708c94a]
-erna: Qual peão passa, querido?
+[erna-kd0e0fa26]
+erna: Se você dá algo, meu bem, algo tem que voltar.
 
-[erna-k457f3659]
-erna: Olhe com calma, querido. Que lances você examinaria?
+[erna-kc65ad7dc]
+erna: Uma peça ainda está no cantinho dela, meu bem. Traga-a para o jogo.
+
+[erna-k37aae6d1]
+erna: Um peãozinho quer crescer, meu bem. Ajude-o.
+
+[erna-k4b20f764]
+erna: Olhe com calma, meu bem. O lance certo não vai fugir.
+
+[erna-kc401a3c8]
+erna: Feche todas as portas para o rei, meu bem. Qual ainda está aberta?
+
+[erna-kde37abd6]
+erna: Tem alguém ali sem nenhum amigo, meu bem. Você vê quem?
+
+[erna-k56932b6f]
+erna: Olhe as peças do outro lado, meu bem. Qual está mal colocada?
+
+[erna-ke50fdd36]
+erna: Confira os seus, meu bem. Quem precisa de ajuda agora?
+
+[erna-k37f9132a]
+erna: Como você pode agitar um pouquinho o outro lado, meu bem?
+
+[erna-kf9950dbb]
+erna: Ponha os dois na mesa da cozinha, meu bem. Qual vale mais?
+
+[erna-kece64e14]
+erna: Ache um cantinho bom para ela, meu bem. Um com vista bonita.
+
+[erna-k6099bdff]
+erna: Abra caminho para o pequeno, meu bem. Já falta pouco.
+
+[erna-k928638a2]
+erna: Diga bom dia ao rei, meu bem. Com um xeque.
+
+[erna-kfbf02d48]
+erna: Pode se servir, meu bem. Aqui você pode pegar algo.
+
+[erna-k7492cc3c]
+erna: Ah, assim não pode. Pode capturar a peça de volta.
+
+[erna-k8239b905]
+erna: Quer que eu mostre, meu bem? A gente vê junto, com calma.
+
+[erna-ka838c6b3]
+erna: Ainda não, meu bem. Vai com calma.
+
+[erna-ke2c02784]
+erna: Não faz mal, acontece com todo mundo. Olhe de novo.
+
+[erna-k90d326a7]
+erna: Esse lance a gente já teve, meu bem. Tente outra coisa desta vez.
+
+[erna-k39f105c2]
+erna: Cuidado, meu bem, ali sua peça não está segura.
+
+[erna-k46a31919]
+erna: Troque primeiro, meu bem. E depois veja o que ficou aberto.
+
+[erna-kd52ce6a9]
+erna: Viu só, meu bem! É errando que se aprende.
+
+[erna-k6571590b]
+erna: Esse também é bom, meu bem. Muitos caminhos levam para casa.
+
+[erna-ke1866869]
+erna: É a peça que está brilhando, meu bem. Agora você consegue.
+
+[erna-k0f988f46]
+erna: Que bom, meu bem. E como continua?
+
+[erna-ke35ac0f0]
+erna: Para, meu bem, cuide do seu rei! Senão acaba tudo já, já.
+
+[erna-k8b1a6cd9]
+erna: Ai, meu bem, você deixou passar uma coisa.
+
+[erna-kf42383c2]
+erna: Cuidado, do outro lado tem alguém bem atento!
+
+[erna-kcfb127c5]
+erna: Minha nossa, sua dama está passando frio lá fora. Ninguém cuida dela.
+
+[erna-k5c5efea0]
+erna: Minha nossa, sua torre está passando frio lá fora. Ninguém cuida dela.
+
+[erna-k91a8d295]
+erna: Minha nossa, seu bispo está passando frio lá fora. Ninguém cuida dele.
+
+[erna-ke35d0c4a]
+erna: Minha nossa, seu cavalo está passando frio lá fora. Ninguém cuida dele.
+
+[erna-k74056c6b]
+zeigt: Mas seu adversário tem uma boa resposta: #.
+erna: Mas seu adversário tem uma boa resposta.
 
 [erna-k8921b766]
 erna: À primeira vista parece bom.
@@ -13122,42 +13276,6 @@ erna: Isso aguenta também depois da resposta. Calcule mais um lance, há algo m
 
 [erna-k3f2ce352]
 erna: A ideia está certa. Mas antes precisa acontecer outra coisa.
-
-[erna-kd6e2156e]
-erna: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
-
-[erna-kb4885e7f]
-erna: Veja, você poderia dar xeque.
-
-[erna-k2870533f]
-erna: Veja, você poderia capturar algo.
-
-[erna-kf4a64457]
-erna: Quer que eu mostre a solução? Vamos vê-la lance a lance.
-
-[erna-k8ae0fd91]
-erna: Conte para onde o rei ainda pode fugir.
-
-[erna-k4efbc8c3]
-erna: Qual peça do seu adversário está sem defesa?
-
-[erna-k80868ac6]
-erna: Quais peças do seu adversário você pode atacar ou capturar?
-
-[erna-k847b6f31]
-erna: Qual das suas peças está atacada?
-
-[erna-k7dbbe2a4]
-erna: Que lance cria uma ameaça que o seu adversário precisa responder?
-
-[erna-k381f2194]
-erna: Conte quantas vezes cada lado pode capturar naquela casa.
-
-[erna-k0381b748]
-erna: Procure a melhor casa para cada peça.
-
-[erna-kf9086d65]
-erna: De quantos lances o seu peão precisa até a última fileira?
 
 [erna-k8414bfe8]
 erna: Mas havia um mate aqui.
@@ -13297,9 +13415,9 @@ erna: Um peão perto da última fileira é muito forte.
 [erna-kd3c4fb4f]
 erna: Verifique xeques, capturas e ameaças antes de jogar.
 
-[erna-k2a1c4a99]
-zeigt: No exercício: #.
-erna: Agora jogaste:
+[erna-k5c371bf9]
+zeigt: E assim acabou: #.
+erna: E assim acabou.
 
 [erna-kd522a49e]
 erna: Correto!
@@ -15028,8 +15146,14 @@ theo: Lances demais.
 [theo-k56a34a18]
 theo: Bem calculado. É exatamente assim.
 
+[theo-k08b5dcc2]
+theo: Muito bom! Como você teve essa ideia?
+
 [theo-k7fa7c6ae]
 theo: Você corrigiu o erro por conta própria. Isso conta.
+
+[theo-k63fe712f]
+theo: Aí está! Vale a pena olhar de novo.
 
 [theo-k56a41055]
 theo: Resolvido, com dica. Na próxima, procure primeiro sem ajuda.
@@ -15816,9 +15940,6 @@ theo: O adversário recaptura, mas você ganha mais do que dá.
 [theo-kaaa62601]
 theo: A peça está indefesa. Não há recaptura.
 
-[theo-kf401e7de]
-theo: Tudo bem, isso também parece bom.
-
 [theo-k585bc8c9]
 theo: Verificando seu lance …
 
@@ -15860,26 +15981,123 @@ theo: Isso põe uma peça em jogo.
 zeigt: Compare # e #. O que o adversário responde a cada um?
 theo: Compara os dois lances. O que responde o teu adversário a cada um?
 
-[theo-k663441e3]
-theo: Você consegue dar xeque-mate?
+[theo-k34b3efdc]
+theo: O rei já está balançando. Como você dá o mate?
 
-[theo-k5e6875ce]
-theo: Que chance você tem aqui?
+[theo-ka89c6451]
+theo: Espera, dá para mais! Um lance e a partida acaba. Você acha?
 
-[theo-kb5949783]
-theo: Como você ganha um tempo?
+[theo-k5d2705b4]
+theo: Tem algo para ganhar aqui. Já viu o quê?
 
-[theo-k866eb441]
-theo: A troca vale a pena?
+[theo-k5cb7d17d]
+theo: Seu adversário se distraiu um instante. Como você aproveita?
 
-[theo-keb6a35c9]
-theo: Qual peça ainda não está bem colocada?
+[theo-ke6feab84]
+theo: Como você obriga seu adversário a reagir?
 
-[theo-k44a9c64b]
-theo: Qual peão passa?
+[theo-k853ab5b6]
+theo: Coloque-se no lugar do seu adversário. O que você jogaria agora?
 
-[theo-k4d60319b]
-theo: Que lances você examinaria?
+[theo-k04b720fc]
+theo: Sinceramente: você trocaria aqui?
+
+[theo-ka6b9ed11]
+theo: Qual das suas peças está entediada agora?
+
+[theo-kceb27cb9]
+theo: Qual peão tem mais chance de virar dama?
+
+[theo-k067086fe]
+theo: O que vem à sua mente primeiro? E depois?
+
+[theo-kd7bad573]
+theo: Para onde o rei ainda pode fugir?
+
+[theo-k8a21ec22]
+theo: Qual peça do adversário ninguém está vigiando?
+
+[theo-k3d16d9e4]
+theo: Quais peças você pode atacar? Talvez duas de uma vez?
+
+[theo-kdc24a618]
+theo: Qual das suas peças o adversário poderia capturar agora?
+
+[theo-k1dc8cf3f]
+theo: Com qual lance seu adversário não pode simplesmente seguir jogando?
+
+[theo-k7973c098]
+theo: Jogue a troca na cabeça. Quem captura por último?
+
+[theo-kaad2a549]
+theo: Onde ela teria mais o que fazer? Experimente em pensamento.
+
+[theo-k5b30369d]
+theo: O que ainda está no caminho do seu peão?
+
+[theo-k8eedf49e]
+theo: O que acontece se você der xeque?
+
+[theo-k6c4788da]
+theo: O que você pode capturar aqui? Uma das capturas vale a pena.
+
+[theo-kcbc5d2e7]
+theo: Você não vai deixar por isso mesmo, vai? Capture de volta!
+
+[theo-kc183d1d6]
+theo: Vamos ver juntos? Lance por lance?
+
+[theo-kfa2daf07]
+theo: Ainda não era esse. Qual era a sua ideia?
+
+[theo-k932a41b3]
+theo: Interessante, mas dá para mais.
+
+[theo-k5f4403e2]
+theo: Esse foi seu lance na partida. Desta vez procuramos algo melhor.
+
+[theo-k9721d4fe]
+theo: Veja quem pode capturar ali. Isso vai custar algo.
+
+[theo-k2b178c3e]
+theo: Comece com uma troca. O que você pode capturar depois?
+
+[theo-kb0592d2e]
+theo: Sim, exatamente esse! Você não esquece mais.
+
+[theo-kd3b6dab5]
+theo: Ah, esse também serve! Não estava na minha lista.
+
+[theo-k8991917f]
+theo: Olhe a peça que está brilhando. O que ela pode fazer?
+
+[theo-k717286b2]
+theo: E agora? Seu adversário respondeu.
+
+[theo-k1a9df82b]
+theo: Espera, e o seu rei? Depois disso você leva mate.
+
+[theo-k35d67f7b]
+theo: Espera, o que seu adversário faz agora?
+
+[theo-k15cd9184]
+theo: Bela ideia, mas tem um porém.
+
+[theo-kf53aeb6d]
+theo: Espera, olhe para sua dama. Seu adversário captura de graça, não é?
+
+[theo-kadbebc82]
+theo: Espera, olhe para sua torre. Seu adversário captura de graça, não é?
+
+[theo-k6fb71723]
+theo: Espera, olhe para seu bispo. Seu adversário captura de graça, não é?
+
+[theo-k9121ad1e]
+theo: Espera, olhe para seu cavalo. Seu adversário captura de graça, não é?
+
+[theo-kd1089591]
+zeigt: Mas seu adversário tem uma boa resposta: #.
+theo: Mas seu adversário tem uma boa resposta.
 
 [theo-kb25bfdec]
 theo: À primeira vista parece bom.
@@ -15889,42 +16107,6 @@ theo: Isso aguenta também depois da resposta. Calcule mais um lance, há algo m
 
 [theo-k7283f808]
 theo: A ideia está certa. Mas antes precisa acontecer outra coisa.
-
-[theo-k024191c8]
-theo: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
-
-[theo-k865a936d]
-theo: Veja, você poderia dar xeque.
-
-[theo-kdf7f120d]
-theo: Veja, você poderia capturar algo.
-
-[theo-kd5330089]
-theo: Quer que eu mostre a solução? Vamos vê-la lance a lance.
-
-[theo-kb4318517]
-theo: Conte para onde o rei ainda pode fugir.
-
-[theo-k2c4420d9]
-theo: Qual peça do seu adversário está sem defesa?
-
-[theo-k7f4c50b4]
-theo: Quais peças do seu adversário você pode atacar ou capturar?
-
-[theo-ka9f94487]
-theo: Qual das suas peças está atacada?
-
-[theo-k0e77ad76]
-theo: Que lance cria uma ameaça que o seu adversário precisa responder?
-
-[theo-k85413aa2]
-theo: Conte quantas vezes cada lado pode capturar naquela casa.
-
-[theo-kce7cd58e]
-theo: Procure a melhor casa para cada peça.
-
-[theo-kb484366b]
-theo: De quantos lances o seu peão precisa até a última fileira?
 
 [theo-kedbab4ea]
 theo: Mas havia um mate aqui.
@@ -16064,9 +16246,9 @@ theo: Um peão perto da última fileira é muito forte.
 [theo-k7f7e3589]
 theo: Verifique xeques, capturas e ameaças antes de jogar.
 
-[theo-ka6df44ff]
-zeigt: No exercício: #.
-theo: Agora jogaste:
+[theo-k0fa909fb]
+zeigt: E assim acabou: #.
+theo: E assim acabou.
 
 [theo-kf1ea0f3c]
 theo: Correto!
@@ -17795,8 +17977,14 @@ fridolin: Lances demais.
 [fridolin-k842bcb1b]
 fridolin: Correto. Desta vez, não tenho objeções.
 
+[fridolin-k2edbb33d]
+fridolin: Bom. Procurei um defeito e não achei.
+
 [fridolin-ke49d983c]
 fridolin: Certo, ainda que com um desvio.
+
+[fridolin-kbd29fe27]
+fridolin: Pois bem. O caminho mais longo também chega.
 
 [fridolin-kec380dbf]
 fridolin: Resolvido. Parte do mérito, atribuo a mim.
@@ -18583,9 +18771,6 @@ fridolin: O adversário recaptura, mas você ganha mais do que dá.
 [fridolin-k47e3b8ec]
 fridolin: A peça está indefesa. Não há recaptura.
 
-[fridolin-k33b94b4d]
-fridolin: Tudo bem, isso também parece bom.
-
 [fridolin-k397fb190]
 fridolin: Verificando seu lance …
 
@@ -18627,29 +18812,123 @@ fridolin: Isso põe uma peça em jogo.
 zeigt: Compare # e #. O que o adversário responde a cada um?
 fridolin: Compara os dois lances. O que responde o teu adversário a cada um?
 
-[fridolin-k76466bbb]
-fridolin: O senhor consegue dar xeque-mate aqui?
+[fridolin-k1b4b6820]
+fridolin: O rei tem problemas. Aumente-os, por favor, até o mate.
 
-[fridolin-k14b9bf4e]
-fridolin: Que chance o senhor tem aqui?
+[fridolin-k4db57937]
+fridolin: Você poderia ganhar agora. Leva exatamente um lance.
 
-[fridolin-k5775da01]
-fridolin: Como o senhor ganha um tempo aqui?
+[fridolin-k7127c107]
+fridolin: Seu adversário foi generoso. Descubra onde.
 
-[fridolin-kc5b41ffe]
-fridolin: O que ameaça o senhor aqui?
+[fridolin-k24429a2e]
+fridolin: Estão dando algo de presente aqui. Só falta notar.
 
-[fridolin-kd7c73e0c]
-fridolin: A troca vale a pena para o senhor?
+[fridolin-kc7d56f06]
+fridolin: Faça ao seu adversário uma pergunta que exija resposta.
 
-[fridolin-ka5cb1099]
-fridolin: Qual das peças do senhor ainda não está bem colocada?
+[fridolin-kaa7ff7af]
+fridolin: Seu adversário não joga por tédio. O que ele pretende?
 
-[fridolin-k3d9b34a5]
-fridolin: Qual dos peões do senhor passa?
+[fridolin-k0c481cf1]
+fridolin: Uma troca não é um favor. O que você ganha com ela?
 
-[fridolin-k1d6bb2bf]
-fridolin: Que lances o senhor examinaria?
+[fridolin-k596f80f4]
+fridolin: Uma das suas peças está de férias. Acabe com elas.
+
+[fridolin-kb4560333]
+fridolin: Um dos seus peões sonha alto. Não fique no caminho dele.
+
+[fridolin-k5f84cb31]
+fridolin: A escolha é sua. Fique à vontade para usar o lance melhor.
+
+[fridolin-kde038dec]
+fridolin: O rei procura uma saída. Encontre-a antes dele.
+
+[fridolin-kec83add9]
+fridolin: Uma peça do seu adversário está sem proteção. Que pena.
+
+[fridolin-kb4957340]
+fridolin: Veja tudo o que seu adversário precisa vigiar. É demais.
+
+[fridolin-k52c6be68]
+fridolin: Uma das suas peças está no cardápio. Tire-a de lá.
+
+[fridolin-kbd9c5f87]
+fridolin: Dê trabalho ao seu adversário. Ele merece.
+
+[fridolin-k0c3fc7b5]
+fridolin: Faça as contas. Quanto você gasta e quanto recebe?
+
+[fridolin-kba9dca19]
+fridolin: Uma peça na borda enxerga pouco. O mesmo vale para as pessoas, aliás.
+
+[fridolin-k8457e92d]
+fridolin: Calcule se alguém ainda o alcança. Eu tenho minhas dúvidas.
+
+[fridolin-k1c2e0bf4]
+fridolin: Um xeque agora seria indelicado. E exatamente certo.
+
+[fridolin-kd1138a57]
+fridolin: Está servido. Capture, por favor.
+
+[fridolin-k98ff5c41]
+fridolin: Seu adversário se serviu. Sirva-se também.
+
+[fridolin-k0bc65cfa]
+fridolin: Quer que eu mostre? Não conto a ninguém.
+
+[fridolin-k2b040a26]
+fridolin: Não. Mas a tentativa é louvável.
+
+[fridolin-k31fcef71]
+fridolin: Infelizmente não era esse. Por um instante, tive esperança.
+
+[fridolin-kc73d07af]
+fridolin: Já conhecemos esse lance da sua partida. Ele não melhorou desde então.
+
+[fridolin-k3c50d59b]
+fridolin: Ali sua peça será capturada. Dava para evitar.
+
+[fridolin-ka143d331]
+fridolin: Comece com uma troca. O interessante vem depois.
+
+[fridolin-kaf104dde]
+fridolin: Certo. Por que não assim desde o início?
+
+[fridolin-kcdddb4be]
+fridolin: Não é o meu lance, mas é tão bom quanto. Admito a contragosto.
+
+[fridolin-k08c17686]
+fridolin: É esta peça que joga. Para onde, deixo com você.
+
+[fridolin-k3d90b465]
+fridolin: Até aqui, certo. Termine, por favor.
+
+[fridolin-kac820a88]
+fridolin: Depois disso você leva mate. Seria uma pena para a tarde.
+
+[fridolin-k54ed9b9e]
+fridolin: Era isso que seu adversário esperava.
+
+[fridolin-kf70d10b0]
+fridolin: Corajoso. Infelizmente, também caro.
+
+[fridolin-ka430c311]
+fridolin: Sua dama está bem solitária ali. Seu adversário agradece.
+
+[fridolin-k54d2b906]
+fridolin: Sua torre está bem solitária ali. Seu adversário agradece.
+
+[fridolin-k67a377b7]
+fridolin: Seu bispo está bem solitário ali. Seu adversário agradece.
+
+[fridolin-kf848f9d6]
+fridolin: Seu cavalo está bem solitário ali. Seu adversário agradece.
+
+[fridolin-ke81e418e]
+zeigt: Mas seu adversário tem uma boa resposta: #.
+fridolin: Mas seu adversário tem uma boa resposta.
 
 [fridolin-k2b88a8b9]
 fridolin: À primeira vista parece bom.
@@ -18659,42 +18938,6 @@ fridolin: Isso aguenta também depois da resposta. Calcule mais um lance, há al
 
 [fridolin-k261261ed]
 fridolin: A ideia está certa. Mas antes precisa acontecer outra coisa.
-
-[fridolin-kc83d1263]
-fridolin: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
-
-[fridolin-k4ebae2fa]
-fridolin: Veja, você poderia dar xeque.
-
-[fridolin-k571279c6]
-fridolin: Veja, você poderia capturar algo.
-
-[fridolin-k2ef01534]
-fridolin: Quer que eu mostre a solução? Vamos vê-la lance a lance.
-
-[fridolin-kbb153b26]
-fridolin: Conte para onde o rei ainda pode fugir.
-
-[fridolin-kc4c5cbdc]
-fridolin: Qual peça do seu adversário está sem defesa?
-
-[fridolin-ke5f09143]
-fridolin: Quais peças do seu adversário você pode atacar ou capturar?
-
-[fridolin-k068a101e]
-fridolin: Qual das suas peças está atacada?
-
-[fridolin-k487e836f]
-fridolin: Que lance cria uma ameaça que o seu adversário precisa responder?
-
-[fridolin-k5bf6519b]
-fridolin: Conte quantas vezes cada lado pode capturar naquela casa.
-
-[fridolin-k1afdc46d]
-fridolin: Procure a melhor casa para cada peça.
-
-[fridolin-k70639f72]
-fridolin: De quantos lances o seu peão precisa até a última fileira?
 
 [fridolin-k79d929d3]
 fridolin: Mas havia um mate aqui.
@@ -18834,9 +19077,9 @@ fridolin: Um peão perto da última fileira é muito forte.
 [fridolin-ka268aabc]
 fridolin: Verifique xeques, capturas e ameaças antes de jogar.
 
-[fridolin-ke70a0b8e]
-zeigt: No exercício: #.
-fridolin: Agora jogaste:
+[fridolin-kcde2f65c]
+zeigt: E assim acabou: #.
+fridolin: E assim acabou.
 
 [fridolin-k7080881b]
 fridolin: Correto!
@@ -20565,8 +20808,14 @@ irina: Lances demais.
 [irina-k3940d694]
 irina: Bom. Sem rodeios.
 
+[irina-k503b27b3]
+irina: Limpo. Eu também teria jogado esse.
+
 [irina-k98c88b40]
 irina: Resolvido. Primeiro confira, depois jogue.
+
+[irina-k4a244616]
+irina: Certo. Da próxima vez, de primeira.
 
 [irina-kd88f7a14]
 irina: Resolvido, com ajuda. Num torneio, ninguém ajuda.
@@ -21353,9 +21602,6 @@ irina: O adversário recaptura, mas você ganha mais do que dá.
 [irina-kf41ea4c4]
 irina: A peça está indefesa. Não há recaptura.
 
-[irina-kc6da91f5]
-irina: Tudo bem, isso também parece bom.
-
 [irina-k86e03358]
 irina: Verificando seu lance …
 
@@ -21397,29 +21643,123 @@ irina: Isso põe uma peça em jogo.
 zeigt: Compare # e #. O que o adversário responde a cada um?
 irina: Compara os dois lances. O que responde o teu adversário a cada um?
 
-[irina-k83243f4d]
-irina: Calcule: você consegue dar xeque-mate?
+[irina-k06b47cea]
+irina: Aqui tem mate. Calcule até o fim.
 
-[irina-k4355feb7]
-irina: O que você pode ganhar aqui?
+[irina-k0c3a0573]
+irina: Mate em um. Procure.
 
-[irina-k50991686]
-irina: O que ele precisa responder? Assim você ganha um tempo.
+[irina-kb061cd61]
+irina: Você pode ganhar algo. Encontre.
 
-[irina-k0acbd80b]
-irina: O que ele faz se você não fizer nada? O que ameaça você?
+[irina-k72116d51]
+irina: Há uma fraqueza. Aproveite.
 
-[irina-k6f7b8cb7]
-irina: Calcule a troca. Vale a pena?
+[irina-k4080b711]
+irina: Ameace algo. Seu adversário tem que responder, e você segue no comando.
 
-[irina-k51616563]
-irina: Qual peça pode fazer mais do que faz agora?
+[irina-k14c0a517]
+irina: Qual é a ameaça? Primeiro responda, depois jogue.
 
-[irina-k1bfd0833]
-irina: Conte os lances: qual peão passa?
+[irina-k417b4fbe]
+irina: Calcule a troca. Quem fica melhor depois?
 
-[irina-k4ebc4971]
-irina: Que dois lances você calcularia?
+[irina-ke53bb50e]
+irina: Uma peça faz pouco. Dê uma tarefa a ela.
+
+[irina-k95e406a3]
+irina: Um peão passa. Conte os lances.
+
+[irina-keea391cf]
+irina: Pegue dois lances e compare. Depois decida.
+
+[irina-kab8edca9]
+irina: Conte as casas de fuga. Depois tire todas.
+
+[irina-kd59599df]
+irina: Uma peça adversária está sem defesa. Qual?
+
+[irina-k8b264dc3]
+irina: Procure um alvo. Depois ataque.
+
+[irina-k0de3bfca]
+irina: Uma das suas peças está atacada. Salve-a.
+
+[irina-k02136afe]
+irina: Xeque ou ameaça. O resto é lento demais.
+
+[irina-kd370112d]
+irina: Conte quantas vezes cada lado captura. Aí você sabe.
+
+[irina-k69ac6751]
+irina: Procure a casa onde ela rende mais.
+
+[irina-k4af05e56]
+irina: Conte: quantos lances até a dama?
+
+[irina-kc93dcd56]
+irina: Dê xeque. Mas o certo.
+
+[irina-ke898b4c5]
+irina: Capturar está certo. A questão é o quê.
+
+[irina-k3771eefd]
+irina: Capture de volta. Já.
+
+[irina-kde249e08]
+irina: Já procurou bastante. Quer que eu mostre?
+
+[irina-kb825ce0e]
+irina: Não. De novo.
+
+[irina-kbfe1759e]
+irina: Não basta. Olhe com mais atenção.
+
+[irina-k64d550d4]
+irina: O mesmo erro da partida. Procure outro lance.
+
+[irina-kd4029d2c]
+irina: Ali você perde material. Continue procurando.
+
+[irina-k806abfbe]
+irina: Primeiro troque. Depois ataque.
+
+[irina-k5a80fe9f]
+irina: Certo. Guarde esse.
+
+[irina-k06174e2b]
+irina: Também é bom. Vale.
+
+[irina-k164423dd]
+irina: Esta peça. Agora falta a casa certa.
+
+[irina-kafab3352]
+irina: Certo. Continue.
+
+[irina-k1e64328a]
+irina: Depois disso, mate. Proteja primeiro o rei.
+
+[irina-kfdbbd59a]
+irina: Você não viu a resposta.
+
+[irina-kcc21f853]
+irina: Rápido demais. O adversário também joga.
+
+[irina-kdeab6d96]
+irina: Sua dama está sem defesa. Jogue de novo.
+
+[irina-kc6788a9f]
+irina: Sua torre está sem defesa. Jogue de novo.
+
+[irina-k01872bda]
+irina: Seu bispo está sem defesa. Jogue de novo.
+
+[irina-k7e42fb9d]
+irina: Seu cavalo está sem defesa. Jogue de novo.
+
+[irina-k59c95296]
+zeigt: Mas seu adversário tem uma boa resposta: #.
+irina: Mas seu adversário tem uma boa resposta.
 
 [irina-kc0a4f511]
 irina: À primeira vista parece bom.
@@ -21429,42 +21769,6 @@ irina: Isso aguenta também depois da resposta. Calcule mais um lance, há algo 
 
 [irina-k01947bf5]
 irina: A ideia está certa. Mas antes precisa acontecer outra coisa.
-
-[irina-kf882eb8b]
-irina: Uma troca também pode ser o começo. O que você pode capturar depois que ele recapturar?
-
-[irina-k0c636792]
-irina: Veja, você poderia dar xeque.
-
-[irina-k17c6180e]
-irina: Veja, você poderia capturar algo.
-
-[irina-k4bd4773c]
-irina: Quer que eu mostre a solução? Vamos vê-la lance a lance.
-
-[irina-k8a4a3fde]
-irina: Conte para onde o rei ainda pode fugir.
-
-[irina-kd7581824]
-irina: Qual peça do seu adversário está sem defesa?
-
-[irina-kcb221f8b]
-irina: Quais peças do seu adversário você pode atacar ou capturar?
-
-[irina-k56ec0be6]
-irina: Qual das suas peças está atacada?
-
-[irina-kd9812137]
-irina: Que lance cria uma ameaça que o seu adversário precisa responder?
-
-[irina-kbc92eb03]
-irina: Conte quantas vezes cada lado pode capturar naquela casa.
-
-[irina-kc461c4a5]
-irina: Procure a melhor casa para cada peça.
-
-[irina-k64427e3a]
-irina: De quantos lances o seu peão precisa até a última fileira?
 
 [irina-k0223670b]
 irina: Mas havia um mate aqui.
@@ -21604,9 +21908,9 @@ irina: Um peão perto da última fileira é muito forte.
 [irina-k0352e294]
 irina: Verifique xeques, capturas e ameaças antes de jogar.
 
-[irina-k12b4e896]
-zeigt: No exercício: #.
-irina: Agora jogaste:
+[irina-ke9b8ccc4]
+zeigt: E assim acabou: #.
+irina: E assim acabou.
 
 [irina-k56c60b53]
 irina: Correto!

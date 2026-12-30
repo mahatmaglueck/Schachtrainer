@@ -14,6 +14,29 @@ function mentorScan(fen, id) {
   const squares = [...new Set(moves.map(fields[id] || fields.erna).filter(Boolean))].sort();
   return { side: T(g.turn() === 'w' ? 'pick.white' : 'pick.black'), question: T('scan.' + id), squares };
 }
+/* Derselbe Moment, fünf Stimmen: Zu k hat jeder Trainer eigene Sätze (k.erna), für häufige Momente mehrere (k.erna.2, k.erna.3).
+   Welcher kommt, hängt an der Stellung. So steht beim Neuzeichnen derselbe Satz, bei der nächsten Aufgabe oft ein anderer.
+   Ohne Trainer bleibt der allgemeine Satz (k). Die Sätze nennen weder Zug noch Feld, damit sie auch gesprochen vollständig sind. */
+const tnZahl = s => [...String(s || '')].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
+function tnWahl(k, fen) {
+  const da = [k, k + '.2', k + '.3'].filter(x => T(x) !== x);
+  return da.length ? T(da[tnZahl(fen) % da.length]) : '';
+}
+function tnT(k, fen, v) {
+  return (coOnL() && tnWahl(k + '.' + coach().id, fen)) || T(k, v);
+}
+/* Nach dem Zug u kostet die Antwort des Gegners etwas (hit aus replyExplain). Steht die Figur wirklich ungedeckt, sagt der Trainer
+   genau das. Sonst nennt er nach einem eigenen Ausruf Zug und Antwort. */
+function tnWeh(fen, u, hit) {
+  if (!coOnL()) return hit.text;
+  const a = new Chess(fen),
+    id = coach().id;
+  mvUci(a, u);
+  const m = mvUci(new Chess(a.fen()), hit.line[1]);
+  if (!m?.captured || m.san.endsWith('#')) return tnWahl('tn.mattweg.' + id, fen) || hit.text;
+  if (!m.flags.includes('e') && !thinkDefended(a, m.to)) return tnWahl('tn.allein.' + m.captured + '.' + id, fen);
+  return tnWahl('tn.oh.' + id, fen) + ' ' + hit.text;
+}
 // „Turm auf a8“ statt nur „a8“
 const pieceAt = (g, s) => T('at.' + g.get(s).type, { s });
 // Nach dem Versuch den eigenen Zug prüfen. Keine Alternative verraten, keine Wertung ändern.
@@ -60,14 +83,7 @@ function mentorRetry(fen, u, id) {
   // Fehlversuch die verpasste Gelegenheit erklären, ohne das Zielfeld zu nennen.
   if (mateMissed(fen, u)) {
     const move = de(uciSan(new Chess(fen), u));
-    const prompt = {
-      erna: thinkQ(6, id),
-      gustav: T('help.gustav', { m: move }),
-      theo: T('lesson.theo'),
-      fridolin: T('help.fridolin', { a: move }),
-      irina: T('look.irina', { m: move }),
-    };
-    return (id === 'fridolin' ? T('look.miss', { m: move }) : T('audit.missed', { move })) + ' ' + prompt[id];
+    return tnWahl('goal.mate1' + (id === 'theo' ? '' : '.' + id), fen) || T('audit.missed', { move });
   }
   // Eine konkrete Antwort des Gegners erklärt mehr als jede allgemeine Frage.
   const hit = replyExplain(fen, u);
@@ -77,13 +93,13 @@ function mentorRetry(fen, u, id) {
     if (!move) return T('learn.wrong');
     const replies = pos.moves({ verbose: true });
     const finish = replies.find(x => x.san.endsWith('#'));
-    if (finish) return T('look.mated', { m: de(finish.san) });
+    if (finish) return hit ? tnWeh(fen, u, hit) : T('look.mated', { m: de(finish.san) });
     const danger = errExplain(new Chess(fen), u);
-    if (hit && hit.line[1] !== danger?.line[1]) return hit.text;
+    if (hit && hit.line[1] !== danger?.line[1]) return tnWeh(fen, u, hit);
     if (danger) return T('look.take', { a: danger.line[1].slice(0, 2), b: move.to });
     return replies.some(x => x.san.includes('+')) ? thinkQ(5, id) : T('lesson.fridolin');
   }
-  if (hit) return hit.text;
+  if (hit) return tnWeh(fen, u, hit);
   const look = mentorLook(fen, u, id);
   return look ? look.question : T('learn.wrong');
 }

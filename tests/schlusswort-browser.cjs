@@ -17,7 +17,8 @@ module.exports=async function schlusswort(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.waitForFunction(()=>MEHR.da&&HJ.synced);assert.equal(await p.evaluate(()=>coach().id),trainer)
    for(const [k,tu] of Object.entries(faelle)){
     await p.evaluate(()=>{goTab('heute');TC.p=null});await los();await tu();await p.waitForFunction(()=>TC.done&&!TC.busy)
-    const wort=await p.evaluate(([c,k])=>T('fin.'+c+'.'+k),[trainer,k]);await p.waitForFunction(w=>document.querySelector('#otext').textContent.includes(w),wort)
+    // Für glatte Lösungen und nach einem Fehlversuch gibt es zwei Fassungen, die Stellung wählt eine davon.
+    const wort=await p.evaluate(([c,k])=>tnWahl('fin.'+c+'.'+k,TC.startFen),[trainer,k]);assert.ok(await p.evaluate(([c,k,w])=>['','.2'].some(x=>T('fin.'+c+'.'+k+x)===w),[trainer,k,wort]),wort+at);await p.waitForFunction(w=>document.querySelector('#otext').textContent.includes(w),wort)
     if(lang==='de'){assert.ok(!alle.has(wort),wort+at);alle.set(wort,trainer)}
     if(trainer==='fridolin')assert.doesNotMatch(wort,/\b(du|dir|dich|dein)/i)
     await p.waitForTimeout(80)

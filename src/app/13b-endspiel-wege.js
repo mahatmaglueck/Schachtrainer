@@ -133,6 +133,17 @@ Du hast gesehen, was dein Gegner|Sie haben gesehen, was Ihr Gegner
 Du gewinnst sie, ohne|Sie gewinnen sie, ohne
 Dein Bauer macht Druck auf die Mitte. Von dort erreichen deine|Ihr Bauer macht Druck auf die Mitte. Von dort erreichen Ihre
 So verlierst du keine|So verlieren Sie keine
+und du bist matt|und Sie sind matt
+dein Turm ist weg|Ihr Turm ist weg
+dein Läufer ist weg|Ihr Läufer ist weg
+Schau mal auf die|Schauen Sie mal auf die
+Siehst du schon|Sehen Sie schon
+hat dein Gegner noch|hat Ihr Gegner noch
+hat dein Gegner nur noch eine Antwort|hat Ihr Gegner nur noch eine Antwort
+hat dein Gegner keine Antwort|hat Ihr Gegner keine Antwort
+Zähl nach.|Zählen Sie nach.
+Dein Gegner hat aber eine|Ihr Gegner hat aber eine
+Merke dir das Ziel|Merken Sie sich das Ziel
 wirkt dein Springer|wirkt Ihr Springer
 Im Endspiel ist dein König|Im Endspiel ist Ihr König
 Auf ein Schach muss dein Gegner|Auf ein Schach muss Ihr Gegner

@@ -2045,11 +2045,11 @@ gustav: [warmly] Qu’a changé le dernier coup ?
 [gustav-k394721b7]
 gustav: [warmly] Qu’est-ce qui te menace ?
 
-[gustav-k2d0ff375]
-gustav: [warmly] Quelles pièces ne sont pas protégées ?
+[gustav-kcfd69dd4]
+gustav: [warmly] Quelles pièces ne sont surveillées par personne ?
 
-[gustav-kb052ce0d]
-gustav: [warmly] Quels échecs, prises et menaces sont possibles ?
+[gustav-kb19e4299]
+gustav: [warmly] Où peux-tu donner échec, prendre ou attaquer quelque chose ?
 
 [gustav-k92ac9726]
 gustav: [warmly] Que peut faire ton adversaire ensuite ?
@@ -2057,8 +2057,8 @@ gustav: [warmly] Que peut faire ton adversaire ensuite ?
 [gustav-kc9ad3560]
 gustav: [warmly] Peux-tu faire mat maintenant ?
 
-[gustav-k2ae9ff0f]
-gustav: [warmly] Où ton adversaire menace-t-il mat en un coup ?
+[gustav-kb2f945ad]
+gustav: [warmly] Où ton adversaire pourrait-il te mater au prochain coup ?
 
 [gustav-k90142666]
 gustav: [warmly] Qu’est-ce que le dernier coup a changé ?
@@ -2075,8 +2075,8 @@ gustav: [warmly] Comment mon adversaire pourrait-il répondre ?
 [gustav-k3f4547b3]
 gustav: [warmly] Mon coup est-il sûr ensuite ?
 
-[gustav-k2cca3b05]
-gustav: [warmly] Qu’est-ce qui a changé depuis le coup ?
+[gustav-ke7ee863c]
+gustav: [warmly] Écoute bien : qu’est-ce qui a changé depuis tout à l’heure ?
 
 [gustav-k251064fe]
 zeigt: Après # quels coups adverses atteignent la case libérée # ?
@@ -2093,72 +2093,72 @@ gustav: [warmly] Qu’est-ce que ce coup a changé ?
 [gustav-k24b7eac6]
 gustav: [warmly] Imagine le coup. Qu’est-ce qui change ensuite ?
 
-[gustav-k94f66cd5]
-gustav: [warmly] Imagine la colonne a. Mon coup y aboutit.
+[gustav-kcab1c720]
+gustav: [warmly] Regarde la colonne a. C’est là que la pièce doit aller.
 
-[gustav-kaf71a29a]
-gustav: [warmly] Imagine la colonne b. Mon coup y aboutit.
+[gustav-k2830f0d7]
+gustav: [warmly] Regarde la colonne b. C’est là que la pièce doit aller.
 
-[gustav-k2e3d0a3b]
-gustav: [warmly] Imagine la colonne c. Mon coup y aboutit.
+[gustav-ke00b39da]
+gustav: [warmly] Regarde la colonne c. C’est là que la pièce doit aller.
 
-[gustav-kc58f0f48]
-gustav: [warmly] Imagine la colonne d. Mon coup y aboutit.
+[gustav-kc7b19979]
+gustav: [warmly] Regarde la colonne d. C’est là que la pièce doit aller.
 
-[gustav-k14b7c351]
-gustav: [warmly] Imagine la colonne e. Mon coup y aboutit.
+[gustav-k11f48c6c]
+gustav: [warmly] Regarde la colonne e. C’est là que la pièce doit aller.
 
-[gustav-ke1e5f9a6]
-gustav: [warmly] Imagine la colonne f. Mon coup y aboutit.
+[gustav-k9662ab53]
+gustav: [warmly] Regarde la colonne f. C’est là que la pièce doit aller.
 
-[gustav-ke44f0c97]
-gustav: [warmly] Imagine la colonne g. Mon coup y aboutit.
+[gustav-k0c384de6]
+gustav: [warmly] Regarde la colonne g. C’est là que la pièce doit aller.
 
-[gustav-k8d9448d4]
-gustav: [warmly] Imagine la colonne h. Mon coup y aboutit.
+[gustav-k02b26bf5]
+gustav: [warmly] Regarde la colonne h. C’est là que la pièce doit aller.
 
-[gustav-kdcc382f9]
-gustav: [warmly] Mon coup donne échec. Comment le roi peut-il réagir ?
+[gustav-k18b09371]
+gustav: [warmly] Commence par un échec. Où le roi peut-il aller ensuite ?
 
-[gustav-k7b316df4]
-gustav: [warmly] Je prendrais. Qu’est-ce qui reste protégé ensuite ?
+[gustav-kcb9df705]
+gustav: [warmly] Moi, je prendrais quelque chose ici. Tu vois quoi ?
 
-[gustav-k68e0cbca]
-gustav: [warmly] Mon coup ne prend rien et ne donne pas échec. Que change-t-il ?
+[gustav-kbe2c83c1]
+gustav: [warmly] On cherche un coup très calme. Quelle pièce peut aider davantage ?
 
 [gustav-k907cf123]
 zeigt: Joue la pièce en #.
 gustav: [warmly] C’est au tour de cette pièce.
 
-[gustav-k51e4991b]
-zeigt: Le roi a encore # cases de fuite. Quel échec les lui prend toutes ?
+[gustav-kc57be113]
+zeigt: Il reste # cases au roi. Quel échec les lui prend toutes ?
 gustav: [warmly] Le roi a encore des cases de fuite. Quel échec les lui enlève toutes ?
 
-[gustav-keff9994f]
-gustav: [warmly] Le roi n’a plus de case de fuite. Quel échec personne ne peut parer ?
+[gustav-k390b5f5a]
+gustav: [warmly] Le roi ne peut plus aller nulle part. Il ne manque que l’échec.
 
-[gustav-kda84949c]
-gustav: [warmly] Il reste exactement une case de fuite au roi. Quel échec la lui prend ?
+[gustav-kbbb65c9a]
+gustav: [warmly] Il ne reste qu’une case au roi. Quel échec la lui prend ?
 
 [gustav-k08813f33]
 zeigt: Après # vient #, et c’est mat.
-gustav: [warmly] Un échec suit, et c’est mat.
+gustav: [warmly] Ensuite, ton adversaire te mate.
 
-[gustav-kf9e7e415]
-zeigt: Après # vient #. La dame en # est perdue.
-gustav: [warmly] Ton adversaire a une forte réponse. La dame est perdue.
+[gustav-k482ddc08]
+zeigt: Après # vient #, et ta dame est perdue.
+gustav: [warmly] Ensuite, ton adversaire frappe, et ta dame est perdue.
 
-[gustav-k65129a7c]
-zeigt: Après # vient #. La tour en # est perdue.
-gustav: [warmly] Ton adversaire a une réponse forte et tu perds la tour.
+[gustav-k049777a7]
+zeigt: Après # vient #, et ta tour est perdue.
+gustav: [warmly] Ensuite, ton adversaire frappe, et ta tour est perdue.
 
-[gustav-ka8e1f221]
-zeigt: Après # vient #. Le fou en # est perdu.
-gustav: [warmly] Ton adversaire a une réponse forte et tu perds le fou.
+[gustav-k9ba6965e]
+zeigt: Après # vient #, et ton fou est perdu.
+gustav: [warmly] Ensuite, ton adversaire frappe, et ton fou est perdu.
 
-[gustav-k15812d30]
-zeigt: Après # vient #. Le cavalier en # est perdu.
-gustav: [warmly] Ton adversaire a une forte réponse. Le cavalier est perdu.
+[gustav-k251a7a1b]
+zeigt: Après # vient #, et ton cavalier est perdu.
+gustav: [warmly] Ensuite, ton adversaire frappe, et ton cavalier est perdu.
 
 [gustav-ke59dae52]
 gustav: [warmly] À partir d’ici, tu suis ta propre voie. Après la partie, je te montrerai ce que des grands maîtres ont joué ici.
@@ -2267,11 +2267,11 @@ erna: [warmly] Qu’a changé le dernier coup ?
 [erna-k3fe80ee1]
 erna: [warmly] Qu’est-ce qui te menace ?
 
-[erna-k14ca109f]
-erna: [warmly] Quelles pièces ne sont pas protégées ?
+[erna-kc3ceaf56]
+erna: [warmly] Quelles pièces ne sont surveillées par personne ?
 
-[erna-k4bf0af8f]
-erna: [warmly] Quels échecs, prises et menaces sont possibles ?
+[erna-k0d87fa8f]
+erna: [warmly] Où peux-tu donner échec, prendre ou attaquer quelque chose ?
 
 [erna-k41576fa4]
 erna: [warmly] Que peut faire ton adversaire ensuite ?
@@ -2279,8 +2279,8 @@ erna: [warmly] Que peut faire ton adversaire ensuite ?
 [erna-k94386236]
 erna: [warmly] Peux-tu faire mat maintenant ?
 
-[erna-k41ed88e5]
-erna: [warmly] Où ton adversaire menace-t-il mat en un coup ?
+[erna-k1693313f]
+erna: [warmly] Où ton adversaire pourrait-il te mater au prochain coup ?
 
 [erna-k1aaafb14]
 erna: [warmly] Qu’est-ce que le dernier coup a changé ?
@@ -2297,14 +2297,14 @@ erna: [warmly] Comment mon adversaire pourrait-il répondre ?
 [erna-kdcb452b9]
 erna: [warmly] Mon coup est-il sûr ensuite ?
 
-[erna-k75bbc6fb]
-erna: [warmly] Qui pourrait prendre ta pièce ensuite ?
+[erna-k6b485d7a]
+erna: [warmly] Qui pourrait te prendre la pièce ensuite, mon petit cœur ?
 
-[erna-kf642aad9]
-erna: [warmly] Qui pourrait prendre ta tour ensuite ?
+[erna-ked13416c]
+erna: [warmly] Qui pourrait te prendre la tour ensuite, mon petit cœur ?
 
-[erna-k63a83fc2]
-erna: [warmly] Qui pourrait prendre ta dame ensuite ?
+[erna-k34c0995d]
+erna: [warmly] Qui pourrait te prendre la dame ensuite, mon petit cœur ?
 
 [erna-k10948d8f]
 zeigt: Après #, l’adversaire peut-il prendre en # ?
@@ -2317,48 +2317,48 @@ erna: [warmly] D’où le roi est-il attaqué maintenant ?
 [erna-k4dae3579]
 erna: [warmly] Prends ton temps, mon petit. Que menace ton adversaire ?
 
-[erna-kf07c8ed7]
-erna: [warmly] Mon coup donne échec. Comment le roi peut-il réagir ?
+[erna-k0f75f1af]
+erna: [warmly] Commence par un échec. Où le roi peut-il aller ensuite ?
 
-[erna-k1936972a]
-erna: [warmly] Je prendrais. Qu’est-ce qui reste protégé ensuite ?
+[erna-k676c4567]
+erna: [warmly] Moi, je prendrais quelque chose ici. Tu vois quoi ?
 
-[erna-kb0dee1f8]
-erna: [warmly] Mon coup ne prend rien et ne donne pas échec. Que change-t-il ?
+[erna-kf2f7e0cf]
+erna: [warmly] On cherche un coup très calme. Quelle pièce peut aider davantage ?
 
 [erna-k1776a265]
 zeigt: Joue la pièce en #.
 erna: [warmly] C’est au tour de cette pièce.
 
-[erna-ka3b53f25]
-zeigt: Le roi a encore # cases de fuite. Quel échec les lui prend toutes ?
+[erna-kb52cb905]
+zeigt: Il reste # cases au roi. Quel échec les lui prend toutes ?
 erna: [warmly] Le roi a encore des cases de fuite. Quel échec les lui enlève toutes ?
 
-[erna-kfde3e431]
-erna: [warmly] Le roi n’a plus de case de fuite. Quel échec personne ne peut parer ?
+[erna-kd1d158bc]
+erna: [warmly] Le roi ne peut plus aller nulle part. Il ne manque que l’échec.
 
-[erna-k3023f69e]
-erna: [warmly] Il reste exactement une case de fuite au roi. Quel échec la lui prend ?
+[erna-k03d0c3b0]
+erna: [warmly] Il ne reste qu’une case au roi. Quel échec la lui prend ?
 
 [erna-k14b92179]
 zeigt: Après # vient #, et c’est mat.
-erna: [warmly] Un échec suit, et c’est mat.
+erna: [warmly] Ensuite, ton adversaire te mate.
 
-[erna-k591e2c07]
-zeigt: Après # vient #. La dame en # est perdue.
-erna: [warmly] Ton adversaire a une forte réponse. La dame est perdue.
+[erna-k37365a0e]
+zeigt: Après # vient #, et ta dame est perdue.
+erna: [warmly] Ensuite, ton adversaire frappe, et ta dame est perdue.
 
-[erna-k5634b7c6]
-zeigt: Après # vient #. La tour en # est perdue.
-erna: [warmly] Ton adversaire a une réponse forte et tu perds la tour.
+[erna-kc11191dd]
+zeigt: Après # vient #, et ta tour est perdue.
+erna: [warmly] Ensuite, ton adversaire frappe, et ta tour est perdue.
 
-[erna-k133eacf3]
-zeigt: Après # vient #. Le fou en # est perdu.
-erna: [warmly] Ton adversaire a une réponse forte et tu perds le fou.
+[erna-kd853bdb8]
+zeigt: Après # vient #, et ton fou est perdu.
+erna: [warmly] Ensuite, ton adversaire frappe, et ton fou est perdu.
 
-[erna-k76fdf3ba]
-zeigt: Après # vient #. Le cavalier en # est perdu.
-erna: [warmly] Ton adversaire a une forte réponse. Le cavalier est perdu.
+[erna-k243b620d]
+zeigt: Après # vient #, et ton cavalier est perdu.
+erna: [warmly] Ensuite, ton adversaire frappe, et ton cavalier est perdu.
 
 [erna-k7ce515bc]
 erna: [warmly] À partir d’ici, tu suis ta propre voie. Après la partie, je te montrerai ce que des grands maîtres ont joué ici.
@@ -2467,11 +2467,11 @@ theo: [calmly] Qu’a changé le dernier coup ?
 [theo-k814e8b3f]
 theo: [calmly] Qu’est-ce qui te menace ?
 
-[theo-k2170d62d]
-theo: [calmly] Quelles pièces ne sont pas protégées ?
+[theo-kde5065ec]
+theo: [calmly] Quelles pièces ne sont surveillées par personne ?
 
-[theo-kc8682e45]
-theo: [calmly] Quels échecs, prises et menaces sont possibles ?
+[theo-kad0db6d1]
+theo: [calmly] Où peux-tu donner échec, prendre ou attaquer quelque chose ?
 
 [theo-kc5327bfe]
 theo: [calmly] Que peut faire ton adversaire ensuite ?
@@ -2479,8 +2479,8 @@ theo: [calmly] Que peut faire ton adversaire ensuite ?
 [theo-kbb54ef78]
 theo: [calmly] Peux-tu faire mat maintenant ?
 
-[theo-k8ad6ca97]
-theo: [calmly] Où ton adversaire menace-t-il mat en un coup ?
+[theo-k33a58375]
+theo: [calmly] Où ton adversaire pourrait-il te mater au prochain coup ?
 
 [theo-ka971134e]
 theo: [calmly] Qu’est-ce que le dernier coup a changé ?
@@ -2497,11 +2497,11 @@ theo: [calmly] Comment mon adversaire pourrait-il répondre ?
 [theo-kf434a7bb]
 theo: [calmly] Mon coup est-il sûr ensuite ?
 
-[theo-k7547da6c]
-theo: [calmly] Quels coups vérifierais-tu ?
+[theo-k2b2544e0]
+theo: [calmly] Quels coups te viennent à l’esprit ici ?
 
-[theo-k8448e448]
-theo: [calmly] Quels deux coups vérifierais-tu ?
+[theo-kb0488f18]
+theo: [calmly] Quels sont les deux coups qui te plaisent le plus ici ?
 
 [theo-k20f6558a]
 zeigt: Après #, examine d’abord les échecs adverses.
@@ -2514,48 +2514,48 @@ theo: [calmly] Quels autres échecs y avait-il ?
 [theo-kf49b22ef]
 theo: [calmly] Cherche d’abord les échecs et les prises.
 
-[theo-k2d35ad11]
-theo: [calmly] Mon coup donne échec. Comment le roi peut-il réagir ?
+[theo-k31ee91f9]
+theo: [calmly] Commence par un échec. Où le roi peut-il aller ensuite ?
 
-[theo-kbd97236c]
-theo: [calmly] Je prendrais. Qu’est-ce qui reste protégé ensuite ?
+[theo-kc32bf24d]
+theo: [calmly] Moi, je prendrais quelque chose ici. Tu vois quoi ?
 
-[theo-k1b1473c2]
-theo: [calmly] Mon coup ne prend rien et ne donne pas échec. Que change-t-il ?
+[theo-kf36a3829]
+theo: [calmly] On cherche un coup très calme. Quelle pièce peut aider davantage ?
 
 [theo-k32b899ab]
 zeigt: Joue la pièce en #.
 theo: [calmly] C’est au tour de cette pièce.
 
-[theo-kce1651f3]
-zeigt: Le roi a encore # cases de fuite. Quel échec les lui prend toutes ?
+[theo-k9639383b]
+zeigt: Il reste # cases au roi. Quel échec les lui prend toutes ?
 theo: [calmly] Le roi a encore des cases de fuite. Quel échec les lui enlève toutes ?
 
-[theo-kc3c88367]
-theo: [calmly] Le roi n’a plus de case de fuite. Quel échec personne ne peut parer ?
+[theo-k0ea82bc2]
+theo: [calmly] Le roi ne peut plus aller nulle part. Il ne manque que l’échec.
 
-[theo-k59f577d4]
-theo: [calmly] Il reste exactement une case de fuite au roi. Quel échec la lui prend ?
+[theo-kc1e593f2]
+theo: [calmly] Il ne reste qu’une case au roi. Quel échec la lui prend ?
 
 [theo-kd136340b]
 zeigt: Après # vient #, et c’est mat.
-theo: [calmly] Un échec suit, et c’est mat.
+theo: [calmly] Ensuite, ton adversaire te mate.
 
-[theo-k103960cd]
-zeigt: Après # vient #. La dame en # est perdue.
-theo: [calmly] Ton adversaire a une forte réponse. La dame est perdue.
+[theo-k82d5cca0]
+zeigt: Après # vient #, et ta dame est perdue.
+theo: [calmly] Ensuite, ton adversaire frappe, et ta dame est perdue.
 
-[theo-k43af2714]
-zeigt: Après # vient #. La tour en # est perdue.
-theo: [calmly] Ton adversaire a une réponse forte et tu perds la tour.
+[theo-kbe9372ff]
+zeigt: Après # vient #, et ta tour est perdue.
+theo: [calmly] Ensuite, ton adversaire frappe, et ta tour est perdue.
 
-[theo-k1459a679]
-zeigt: Après # vient #. Le fou en # est perdu.
-theo: [calmly] Ton adversaire a une réponse forte et tu perds le fou.
+[theo-k0da00a46]
+zeigt: Après # vient #, et ton fou est perdu.
+theo: [calmly] Ensuite, ton adversaire frappe, et ton fou est perdu.
 
-[theo-kb017cfa8]
-zeigt: Après # vient #. Le cavalier en # est perdu.
-theo: [calmly] Ton adversaire a une forte réponse. Le cavalier est perdu.
+[theo-kb7c7aba3]
+zeigt: Après # vient #, et ton cavalier est perdu.
+theo: [calmly] Ensuite, ton adversaire frappe, et ton cavalier est perdu.
 
 [theo-k731a2aca]
 theo: [calmly] À partir d’ici, tu suis ta propre voie. Après la partie, je te montrerai ce que des grands maîtres ont joué ici.
@@ -2664,11 +2664,11 @@ fridolin: [dryly] Qu’a changé le dernier coup ?
 [fridolin-kebf9ddce]
 fridolin: [dryly] Qu’est-ce qui vous menace ?
 
-[fridolin-k44195938]
-fridolin: [dryly] Quelles pièces ne sont pas protégées ?
+[fridolin-k7c0d7e39]
+fridolin: [dryly] Quelles pièces ne sont surveillées par personne ?
 
-[fridolin-k828a2b16]
-fridolin: [dryly] Quels échecs, prises et menaces avez-vous ?
+[fridolin-k6873eae1]
+fridolin: [dryly] Où pouvez-vous donner échec, prendre ou attaquer quelque chose ?
 
 [fridolin-k3d580fd8]
 fridolin: [dryly] Que peut faire votre adversaire ensuite ?
@@ -2676,8 +2676,8 @@ fridolin: [dryly] Que peut faire votre adversaire ensuite ?
 [fridolin-kc8d2a41c]
 fridolin: [dryly] Pouvez-vous faire mat maintenant ?
 
-[fridolin-kbcf42f57]
-fridolin: [dryly] Où votre adversaire menace-t-il mat en un coup ?
+[fridolin-kf450e435]
+fridolin: [dryly] Où votre adversaire pourrait-il vous mater au prochain coup ?
 
 [fridolin-k861783e7]
 fridolin: [dryly] Qu’est-ce que le dernier coup a changé ?
@@ -2694,8 +2694,8 @@ fridolin: [dryly] Comment mon adversaire pourrait-il répondre ?
 [fridolin-kdaf0c1ec]
 fridolin: [dryly] Mon coup est-il sûr ensuite ?
 
-[fridolin-k8242828b]
-fridolin: [dryly] Quelle réponse pourrait réfuter votre plan ?
+[fridolin-k6e0a1fde]
+fridolin: [dryly] Qu’aurait votre adversaire à redire à votre plan ?
 
 [fridolin-kb22c63d1]
 zeigt: Quelles alternatives à # aviez-vous avec la même pièce ?
@@ -2704,10 +2704,6 @@ fridolin: [dryly] Quelles autres possibilités aviez-vous avec la même pièce ?
 [fridolin-k24447df8]
 zeigt: Pourquoi # fait-il mat ?
 fridolin: [dryly] Pourquoi est-ce mat ?
-
-[fridolin-k83d62510]
-zeigt: Avec #, vous avez manqué un mat.
-fridolin: [dryly] Vous avez manqué un mat.
 
 [fridolin-kef15ab79]
 zeigt: Votre coup permet le mat par #.
@@ -2724,55 +2720,55 @@ fridolin: [dryly] Que répond votre adversaire à ce coup ?
 [fridolin-ke533ac28]
 fridolin: [dryly] Quels coups méritent d’être envisagés ici ?
 
-[fridolin-k9c0a9b8d]
-zeigt: La pièce a exactement # coups légaux. Lequel choisissez-vous ?
-fridolin: [dryly] La pièce cherchée a plusieurs coups possibles. Lequel choisissez-vous ?
+[fridolin-k5d3451db]
+zeigt: La bonne pièce a # coups au choix. L’un d’eux vaut quelque chose.
+fridolin: [dryly] La bonne pièce a plusieurs coups au choix. L’un d’eux vaut quelque chose.
 
-[fridolin-k9003ad60]
-fridolin: [dryly] La pièce cherchée n’a qu’un seul coup légal. Laquelle est-ce ?
+[fridolin-kfd73ed80]
+fridolin: [dryly] La bonne pièce n’a qu’un seul coup. Voilà qui facilite la recherche.
 
-[fridolin-kc77842a0]
-fridolin: [dryly] Mon coup donne échec. Comment le roi peut-il réagir ?
+[fridolin-k8f9ca102]
+fridolin: [dryly] Commence par un échec. Où le roi peut-il aller ensuite ?
 
-[fridolin-kc9c9146d]
-fridolin: [dryly] Je prendrais. Qu’est-ce qui reste protégé ensuite ?
+[fridolin-k9a626e9c]
+fridolin: [dryly] Moi, je prendrais quelque chose ici. Tu vois quoi ?
 
-[fridolin-k02851bd5]
-fridolin: [dryly] Mon coup ne prend rien et ne donne pas échec. Que change-t-il ?
+[fridolin-k38e8bf6a]
+fridolin: [dryly] On cherche un coup très calme. Quelle pièce peut aider davantage ?
 
 [fridolin-kf5ec0a14]
 zeigt: Joue la pièce en #.
 fridolin: [dryly] C’est au tour de cette pièce.
 
-[fridolin-k706c6dc8]
-zeigt: Le roi a encore # cases de fuite. Quel échec les lui prend toutes ?
+[fridolin-kfbe688da]
+zeigt: Il reste # cases au roi. Quel échec les lui prend toutes ?
 fridolin: [dryly] Le roi a encore des cases de fuite. Quel échec les lui enlève toutes ?
 
-[fridolin-k7a2e2144]
-fridolin: [dryly] Le roi n’a plus de case de fuite. Quel échec personne ne peut parer ?
+[fridolin-k07369985]
+fridolin: [dryly] Le roi ne peut plus aller nulle part. Il ne manque que l’échec.
 
-[fridolin-k3e4dc8bb]
-fridolin: [dryly] Il reste exactement une case de fuite au roi. Quel échec la lui prend ?
+[fridolin-ke4b164b1]
+fridolin: [dryly] Il ne reste qu’une case au roi. Quel échec la lui prend ?
 
 [fridolin-k933e9382]
 zeigt: Après # vient #, et c’est mat.
-fridolin: [dryly] Un échec suit, et c’est mat.
+fridolin: [dryly] Ensuite, ton adversaire te mate.
 
-[fridolin-k25cbdf4e]
-zeigt: Après # vient #. La dame en # est perdue.
-fridolin: [dryly] Ton adversaire a une forte réponse. La dame est perdue.
+[fridolin-k75584d63]
+zeigt: Après # vient #, et ta dame est perdue.
+fridolin: [dryly] Ensuite, ton adversaire frappe, et ta dame est perdue.
 
-[fridolin-k578a42a7]
-zeigt: Après # vient #. La tour en # est perdue.
-fridolin: [dryly] Ton adversaire a une réponse forte et tu perds la tour.
+[fridolin-k6033d55c]
+zeigt: Après # vient #, et ta tour est perdue.
+fridolin: [dryly] Ensuite, ton adversaire frappe, et ta tour est perdue.
 
-[fridolin-k0eb15c96]
-zeigt: Après # vient #. Le fou en # est perdu.
-fridolin: [dryly] Ton adversaire a une réponse forte et tu perds le fou.
+[fridolin-k226fecf7]
+zeigt: Après # vient #, et ton fou est perdu.
+fridolin: [dryly] Ensuite, ton adversaire frappe, et ton fou est perdu.
 
-[fridolin-k4dcb6645]
-zeigt: Après # vient #. Le cavalier en # est perdu.
-fridolin: [dryly] Ton adversaire a une forte réponse. Le cavalier est perdu.
+[fridolin-k61efab94]
+zeigt: Après # vient #, et ton cavalier est perdu.
+fridolin: [dryly] Ensuite, ton adversaire frappe, et ton cavalier est perdu.
 
 [fridolin-k38ad1409]
 fridolin: [dryly] À partir d’ici, tu suis ta propre voie. Après la partie, je te montrerai ce que des grands maîtres ont joué ici.
@@ -2877,11 +2873,11 @@ irina: [coolly] Qu’a changé le dernier coup ?
 [irina-k58d3052a]
 irina: [coolly] Qu’est-ce qui te menace ?
 
-[irina-k0e89be90]
-irina: [coolly] Quelles pièces ne sont pas protégées ?
+[irina-kd2f35651]
+irina: [coolly] Quelles pièces ne sont surveillées par personne ?
 
-[irina-ka9f478d4]
-irina: [coolly] Quels échecs, prises et menaces sont possibles ?
+[irina-kff4e679a]
+irina: [coolly] Où peux-tu donner échec, prendre ou attaquer quelque chose ?
 
 [irina-k692eb48f]
 irina: [coolly] Que peut faire ton adversaire ensuite ?
@@ -2889,8 +2885,8 @@ irina: [coolly] Que peut faire ton adversaire ensuite ?
 [irina-k38038dbb]
 irina: [coolly] Peux-tu faire mat maintenant ?
 
-[irina-kbde2ac12]
-irina: [coolly] Où ton adversaire menace-t-il mat en un coup ?
+[irina-kbf77c866]
+irina: [coolly] Où ton adversaire pourrait-il te mater au prochain coup ?
 
 [irina-k530a124f]
 irina: [coolly] Qu’est-ce que le dernier coup a changé ?
@@ -2907,11 +2903,11 @@ irina: [coolly] Comment mon adversaire pourrait-il répondre ?
 [irina-k7abfb554]
 irina: [coolly] Mon coup est-il sûr ensuite ?
 
-[irina-k17f2e39b]
-irina: [coolly] Quelle position veux-tu après ton coup ?
+[irina-kcd0a3ddf]
+irina: [coolly] Calcule plus loin. À quoi doit ressembler l’échiquier ensuite ?
 
-[irina-kea5d6baa]
-irina: [coolly] Quelle position veux-tu après l’échange ?
+[irina-kf0e855d8]
+irina: [coolly] Calcule l’échange jusqu’au bout. Que reste-t-il ensuite ?
 
 [irina-kb1ee9f1d]
 zeigt: Calcule les réponses à #. Combien de coups légaux reste-t-il ?
@@ -2924,58 +2920,58 @@ irina: [coolly] Y avait-il un autre coup de mat ?
 [irina-k07f7d540]
 irina: [coolly] Calcule. Quelle est la meilleure réponse ?
 
-[irina-k7d475904]
-zeigt: Après mon coup il reste exactement # réponses légales. Compte-les.
-irina: [coolly] Après mon coup, il reste quelques réponses légales. Compte-les.
+[irina-kb784d092]
+zeigt: Après le bon coup, il reste # réponses à ton adversaire. Compte-les.
+irina: [coolly] Après le bon coup, il reste quelques réponses à ton adversaire. Compte-les.
 
-[irina-kca425162]
-irina: [coolly] Après mon coup il ne reste qu’une réponse légale. Laquelle ?
+[irina-k001924eb]
+irina: [coolly] Après le bon coup, il ne reste qu’une réponse à ton adversaire. Laquelle ?
 
-[irina-k3166b0f6]
-irina: [coolly] Après mon coup il ne reste plus aucune réponse légale.
+[irina-k5fa1e755]
+irina: [coolly] Après le bon coup, ton adversaire n’a plus de réponse.
 
-[irina-kb2c0dd18]
-irina: [coolly] Mon coup donne échec. Comment le roi peut-il réagir ?
+[irina-k6e5e9e4a]
+irina: [coolly] Commence par un échec. Où le roi peut-il aller ensuite ?
 
-[irina-k7b7b69c5]
-irina: [coolly] Je prendrais. Qu’est-ce qui reste protégé ensuite ?
+[irina-k7d6dc664]
+irina: [coolly] Moi, je prendrais quelque chose ici. Tu vois quoi ?
 
-[irina-k86cb830d]
-irina: [coolly] Mon coup ne prend rien et ne donne pas échec. Que change-t-il ?
+[irina-k63c24432]
+irina: [coolly] On cherche un coup très calme. Quelle pièce peut aider davantage ?
 
 [irina-k8c0eb31c]
 zeigt: Joue la pièce en #.
 irina: [coolly] C’est au tour de cette pièce.
 
-[irina-k8078b960]
-zeigt: Le roi a encore # cases de fuite. Quel échec les lui prend toutes ?
+[irina-ka3af7722]
+zeigt: Il reste # cases au roi. Quel échec les lui prend toutes ?
 irina: [coolly] Le roi a encore des cases de fuite. Quel échec les lui enlève toutes ?
 
-[irina-ka1c07dfc]
-irina: [coolly] Le roi n’a plus de case de fuite. Quel échec personne ne peut parer ?
+[irina-kd247680d]
+irina: [coolly] Le roi ne peut plus aller nulle part. Il ne manque que l’échec.
 
-[irina-k687b73b3]
-irina: [coolly] Il reste exactement une case de fuite au roi. Quel échec la lui prend ?
+[irina-k24967b49]
+irina: [coolly] Il ne reste qu’une case au roi. Quel échec la lui prend ?
 
 [irina-k119324ba]
 zeigt: Après # vient #, et c’est mat.
-irina: [coolly] Un échec suit, et c’est mat.
+irina: [coolly] Ensuite, ton adversaire te mate.
 
-[irina-k66d01ae6]
-zeigt: Après # vient #. La dame en # est perdue.
-irina: [coolly] Ton adversaire a une forte réponse. La dame est perdue.
+[irina-k748f797b]
+zeigt: Après # vient #, et ta dame est perdue.
+irina: [coolly] Ensuite, ton adversaire frappe, et ta dame est perdue.
 
-[irina-kf2c0cdbf]
-zeigt: Après # vient #. La tour en # est perdue.
-irina: [coolly] Ton adversaire a une réponse forte et tu perds la tour.
+[irina-k9f692174]
+zeigt: Après # vient #, et ta tour est perdue.
+irina: [coolly] Ensuite, ton adversaire frappe, et ta tour est perdue.
 
-[irina-ka77796ce]
-zeigt: Après # vient #. Le fou en # est perdu.
-irina: [coolly] Ton adversaire a une réponse forte et tu perds le fou.
+[irina-k08e3b29f]
+zeigt: Après # vient #, et ton fou est perdu.
+irina: [coolly] Ensuite, ton adversaire frappe, et ton fou est perdu.
 
-[irina-k9c2f9a7d]
-zeigt: Après # vient #. Le cavalier en # est perdu.
-irina: [coolly] Ton adversaire a une forte réponse. Le cavalier est perdu.
+[irina-k7e12229c]
+zeigt: Après # vient #, et ton cavalier est perdu.
+irina: [coolly] Ensuite, ton adversaire frappe, et ton cavalier est perdu.
 
 [irina-k1fc9f881]
 irina: [coolly] À partir d’ici, tu suis ta propre voie. Après la partie, je te montrerai ce que des grands maîtres ont joué ici.
@@ -3097,9 +3093,9 @@ gustav: [warmly] Ton erreur :
 zeigt: Imprécis : #.
 gustav: [warmly] Imprécis :
 
-[gustav-k79742ab6]
-zeigt: Joué dans la partie : #.
-gustav: [warmly] Dans la partie :
+[gustav-k92612078]
+zeigt: Dans la partie, un autre coup a été joué : #.
+gustav: [warmly] Dans la partie, un autre coup a été joué.
 
 [gustav-k73a2ac3f]
 gustav: [warmly] Compare les cases contrôlées par chaque coup.
@@ -3626,9 +3622,9 @@ erna: [warmly] Ton erreur :
 zeigt: Imprécis : #.
 erna: [warmly] Imprécis :
 
-[erna-kd538e63c]
-zeigt: Joué dans la partie : #.
-erna: [warmly] Dans la partie :
+[erna-k34a0b372]
+zeigt: Dans la partie, un autre coup a été joué : #.
+erna: [warmly] Dans la partie, un autre coup a été joué.
 
 [erna-k5dff34bd]
 erna: [warmly] Compare les cases contrôlées par chaque coup.
@@ -4155,9 +4151,9 @@ theo: [calmly] Ton erreur :
 zeigt: Imprécis : #.
 theo: [calmly] Imprécis :
 
-[theo-k4f841fde]
-zeigt: Joué dans la partie : #.
-theo: [calmly] Dans la partie :
+[theo-kf1775580]
+zeigt: Dans la partie, un autre coup a été joué : #.
+theo: [calmly] Dans la partie, un autre coup a été joué.
 
 [theo-k8010f0e7]
 theo: [calmly] Compare les cases contrôlées par chaque coup.
@@ -4684,9 +4680,9 @@ fridolin: [dryly] Ton erreur :
 zeigt: Imprécis : #.
 fridolin: [dryly] Imprécis :
 
-[fridolin-k9299780b]
-zeigt: Joué dans la partie : #.
-fridolin: [dryly] Dans la partie :
+[fridolin-k03fde73b]
+zeigt: Dans la partie, un autre coup a été joué : #.
+fridolin: [dryly] Dans la partie, un autre coup a été joué.
 
 [fridolin-kf984cd8b]
 zeigt: Avec ce coup tu as manqué le mat : #.
@@ -5217,9 +5213,9 @@ irina: [coolly] Ton erreur :
 zeigt: Imprécis : #.
 irina: [coolly] Imprécis :
 
-[irina-kd4a09d53]
-zeigt: Joué dans la partie : #.
-irina: [coolly] Dans la partie :
+[irina-k686f9e43]
+zeigt: Dans la partie, un autre coup a été joué : #.
+irina: [coolly] Dans la partie, un autre coup a été joué.
 
 [irina-kb586d62e]
 irina: [coolly] Compare les cases contrôlées par chaque coup.
@@ -9488,8 +9484,14 @@ gustav: Trop de coups nécessaires.
 [gustav-k24e94495]
 gustav: Formidable ! Ça sonnait juste dès la pose.
 
+[gustav-kd35851b9]
+gustav: Ça alors ! Je ne l’aurais jamais trouvé.
+
 [gustav-kcc4dd2d4]
 gustav: Réussi ! Persévérer aussi est un art.
+
+[gustav-k8cc174cf]
+gustav: Voilà le bon son ! Bien persévéré.
 
 [gustav-k95b0b7fa]
 gustav: Bien résolu ! Et en plus, tu sais écouter.
@@ -10276,9 +10278,6 @@ gustav: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [gustav-k9a218ed0]
 gustav: La pièce est sans défense. Pas de reprise possible.
 
-[gustav-kb00af6d7]
-gustav: Bon, ça a l’air d’aller aussi.
-
 [gustav-kbfd560c9]
 gustav: Je vérifie ton coup …
 
@@ -10320,29 +10319,123 @@ gustav: Cela met une pièce en jeu.
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 gustav: Compare les deux coups. Que répond ton adversaire à chacun ?
 
-[gustav-k944a8834]
-gustav: Regarde le roi. Peux-tu mater ?
+[gustav-ka9368230]
+gustav: Écoute, le roi se fait tout petit. Il y a un mat là-dedans !
 
-[gustav-kba94d75b]
-gustav: Il y a quelque chose sur l’échiquier. Quelle occasion as-tu ?
+[gustav-k396d8a54]
+gustav: Attends, attends ! Le roi ne sort plus de là. Tu vois le mat ?
 
-[gustav-ke2f8a132]
-gustav: Oblige-le à réagir. Comment gagnes-tu un temps ?
+[gustav-kad290c8e]
+gustav: Ça grince quelque part sur l’échiquier. Je crois que tu peux gagner quelque chose !
 
-[gustav-kb3be2bdc]
-gustav: Ton adversaire prépare quelque chose. Qu’est-ce qui te menace ?
+[gustav-k7de76142]
+gustav: Oh, tu as entendu ? Ton adversaire a laissé traîner quelque chose.
 
-[gustav-kefca583c]
-gustav: Imagine l’échiquier après. L’échange en vaut-il la peine ?
+[gustav-kca1274dd]
+gustav: Frappe un bon coup à la porte ! Quel coup oblige ton adversaire à ouvrir ?
 
-[gustav-k7666017e]
-gustav: Quelle pièce n’aide pas encore vraiment ?
+[gustav-k4d228b2c]
+gustav: Quelque chose a changé, je l’entends bien. Que veut ton adversaire ensuite ?
 
-[gustav-k2f2fc2ef]
-gustav: Regarde tes pions. Lequel passe ?
+[gustav-k67f35c8a]
+gustav: Clac, clac, et l’échiquier a bien changé. Il te plaît mieux ainsi ?
 
-[gustav-kafff9ff0]
-gustav: Commence par le début. Quels coups examinerais-tu ?
+[gustav-k223fb4c7]
+gustav: Il y a une pièce que je n’ai pas encore entendue. Laquelle ?
+
+[gustav-ka436c482]
+gustav: Tu entends ces petits pas ? Un pion court jusqu’au bout !
+
+[gustav-k6750c29a]
+gustav: Touche chaque pièce en pensée. Laquelle te paraît bonne ?
+
+[gustav-kb91d5b3c]
+gustav: Tap, tap, où le roi va-t-il se faufiler ?
+
+[gustav-kdb89973c]
+gustav: Autour d’une pièce adverse, quel silence. Personne ne la surveille !
+
+[gustav-k79a48d86]
+gustav: En pensée, touche tout ce que tu peux atteindre. Où est-ce que ça vacille ?
+
+[gustav-k1558b035]
+gustav: L’une de tes pièces tremble. Tu entends laquelle ?
+
+[gustav-k22362abb]
+gustav: Cherche un coup qui fait sursauter ton adversaire.
+
+[gustav-kd0f5e40b]
+gustav: Compte les clacs. Un pour toi, un pour ton adversaire, et ensuite ?
+
+[gustav-k74a0ae96]
+gustav: C’est au milieu qu’il se passe le plus de choses. Qui veut encore y aller ?
+
+[gustav-kd7855007]
+gustav: Encore quelques clacs et ton pion est au bout. Compte avec moi !
+
+[gustav-kd01478df]
+gustav: Frappe chez le roi ! Un échec, ça fait du bruit.
+
+[gustav-k3f7100d3]
+gustav: Je crois qu’on va entendre un double clac. Tu peux prendre quelque chose !
+
+[gustav-ke94286d7]
+gustav: Oh, on t’a pris quelque chose ! Mais tu vas le récupérer.
+
+[gustav-ke35896fd]
+gustav: Allez, on écoute la solution ensemble. Tu veux bien ?
+
+[gustav-k27bebfec]
+gustav: Hum, ça ne sonnait pas encore juste.
+
+[gustav-k24140958]
+gustav: Oh, presque, ce n’est pas encore ça ! Je connais bien.
+
+[gustav-k992fc87e]
+gustav: Ce son, je le connais ! Tu as joué comme ça dans la partie.
+
+[gustav-k56b0a4bc]
+gustav: Ouh là, quelqu’un attend déjà ta pièce là-bas !
+
+[gustav-k76d9db73]
+gustav: D’abord un clac chez toi, puis un en face. Et après, quelque chose est libre !
+
+[gustav-k072271da]
+gustav: Ha ! Cette fois, ça sonne juste.
+
+[gustav-k931a8c1e]
+gustav: Ça sonne autrement, mais ça sonne bien aussi !
+
+[gustav-k3bb62a42]
+gustav: Cette pièce t’appelle à grands cris ! Prends-la en main.
+
+[gustav-k198bff04]
+gustav: Ça continue ! Tu entends déjà le coup suivant ?
+
+[gustav-k402270ad]
+gustav: Aïe aïe aïe, la lumière va s’éteindre chez ton roi !
+
+[gustav-ked886d31]
+gustav: Aïe, il va y avoir un sacré clac !
+
+[gustav-kbe625a17]
+gustav: Oh ! Quelqu’un se réjouit en face.
+
+[gustav-k4c8fae0d]
+gustav: Oups, il y a eu un clac de trop. Ta dame est maintenant toute seule.
+
+[gustav-k9e44f2d6]
+gustav: Oups, il y a eu un clac de trop. Ta tour est maintenant toute seule.
+
+[gustav-ke02ea9a8]
+gustav: Oups, il y a eu un clac de trop. Ton fou est maintenant tout seul.
+
+[gustav-k29ad8ea7]
+gustav: Oups, il y a eu un clac de trop. Ton cavalier est maintenant tout seul.
+
+[gustav-k5ec491d1]
+zeigt: Mais ton adversaire a une bonne réponse : #.
+gustav: Mais ton adversaire a une bonne réponse.
 
 [gustav-kb7026b91]
 gustav: À première vue, ça a l’air bon.
@@ -10352,42 +10445,6 @@ gustav: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mi
 
 [gustav-k74dabcbd]
 gustav: L’idée est bonne. Mais il faut d’abord autre chose.
-
-[gustav-k54f421c6]
-gustav: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
-
-[gustav-k24ab03b0]
-gustav: Regarde, tu pourrais donner échec.
-
-[gustav-k919b7765]
-gustav: Regarde, tu pourrais prendre quelque chose.
-
-[gustav-k3f8b1d0a]
-gustav: Je te montre la solution ? On la parcourt coup par coup.
-
-[gustav-kff0ff1a6]
-gustav: Compte les cases où le roi peut encore fuir.
-
-[gustav-k605abace]
-gustav: Quelle pièce de ton adversaire n’est pas défendue ?
-
-[gustav-k7ba9a46b]
-gustav: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
-
-[gustav-k94fb3398]
-gustav: Laquelle de tes pièces est attaquée ?
-
-[gustav-kf1d2f4aa]
-gustav: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
-
-[gustav-k2dfac595]
-gustav: Compte combien de fois chaque camp peut prendre sur cette case.
-
-[gustav-k683b24fb]
-gustav: Cherche la meilleure case pour chaque pièce.
-
-[gustav-ke89e4c4c]
-gustav: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
 
 [gustav-kf827b572]
 gustav: Mais il y avait un mat ici.
@@ -10527,9 +10584,9 @@ gustav: Un pion proche de la dernière rangée est très fort.
 [gustav-k2d7ca10a]
 gustav: Regarde les échecs, les prises et les menaces avant de jouer.
 
-[gustav-k6204e345]
-zeigt: Dans l’exercice : #.
-gustav: Maintenant, tu as joué :
+[gustav-k372a5354]
+zeigt: Et voilà, c’est fini : #.
+gustav: Et voilà, c’est fini.
 
 [gustav-k9afa46a9]
 gustav: Exact !
@@ -12258,8 +12315,14 @@ erna: Trop de coups nécessaires.
 [erna-k5812fade]
 erna: Bravo, mon petit cœur ! Du premier coup.
 
+[erna-k6c0b99e7]
+erna: Oh, qu’il est beau ! Ça mérite une part de gâteau.
+
 [erna-kf6a1d123]
 erna: Tu vois, mon petit cœur ? Un autre regard, et c’était là.
+
+[erna-ke3a0f48a]
+erna: Tu vois, mon petit cœur, la patience paie.
 
 [erna-k74c4f656]
 erna: Avec un petit coup de pouce, c’était parfait.
@@ -13046,9 +13109,6 @@ erna: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [erna-kd4046ee2]
 erna: La pièce est sans défense. Pas de reprise possible.
 
-[erna-k9670c121]
-erna: Bon, ça a l’air d’aller aussi.
-
 [erna-k28d42a6b]
 erna: Je vérifie ton coup …
 
@@ -13090,29 +13150,123 @@ erna: Cela met une pièce en jeu.
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 erna: Compare les deux coups. Que répond ton adversaire à chacun ?
 
-[erna-kc816124d]
-erna: Prends ton temps, mon petit. Peux-tu mater ?
+[erna-keabb1c49]
+erna: Prends ton temps, mon petit cœur. Le roi est déjà pris au piège.
 
-[erna-k4f7eb75a]
-erna: Quelle occasion as-tu ici, mon petit ?
+[erna-k914ae465]
+erna: Pas si vite ! Regarde encore le roi, tu peux gagner tout de suite.
 
-[erna-kb12136dc]
-erna: Avec quoi gagnes-tu un temps, mon petit ?
+[erna-k3e1cee86]
+erna: Regarde, mon petit cœur, il y a quelque chose pour toi.
 
-[erna-kbe827c73]
-erna: Attention, mon petit. Qu’est-ce qui te menace ?
+[erna-kf4c13b40]
+erna: Ton adversaire n’a pas rangé. Prends donc ce qui traîne.
 
-[erna-kf6b04d22]
-erna: L’échange en vaut-il la peine, mon petit ?
+[erna-k88a89bc1]
+erna: Donne de quoi s’occuper à ton adversaire, mon petit cœur. Tu seras tranquille.
 
-[erna-k44383f33]
-erna: Laquelle de tes pièces n’est pas encore bien placée, mon petit ?
+[erna-k607a73be]
+erna: Avant de jouer : tout est bien à l’abri chez toi ?
 
-[erna-k2d52ad83]
-erna: Quel pion passe, mon petit ?
+[erna-k6d7a1091]
+erna: Si tu donnes quelque chose, mon petit cœur, il faut recevoir quelque chose en retour.
 
-[erna-k78dfc265]
-erna: Regarde tranquillement, mon petit. Quels coups examinerais-tu ?
+[erna-kb968502e]
+erna: Une pièce reste encore dans son coin, mon petit cœur. Fais-la venir.
+
+[erna-k0bcd37f2]
+erna: Un petit pion veut devenir grand, mon petit cœur. Aide-le.
+
+[erna-ke46a96a6]
+erna: Regarde tranquillement, mon petit cœur. Le bon coup ne va pas s’enfuir.
+
+[erna-k97e032c5]
+erna: Ferme toutes les portes au roi, mon petit cœur. Laquelle est encore ouverte ?
+
+[erna-k351f8b10]
+erna: Il y a là quelqu’un sans aucun ami, mon petit cœur. Tu vois qui ?
+
+[erna-kb4cbb8c4]
+erna: Regarde les pièces d’en face, mon petit cœur. Laquelle est mal placée ?
+
+[erna-k5175b473]
+erna: Compte tes petits, mon petit cœur. Qui a besoin d’aide ?
+
+[erna-ked940714]
+erna: Comment mettre un peu d’agitation en face, mon petit cœur ?
+
+[erna-k1189ee42]
+erna: Pose les deux sur la table de la cuisine, mon petit cœur. Lequel vaut plus ?
+
+[erna-k6f1ecccb]
+erna: Trouve-lui une jolie petite place, mon petit cœur. Avec une belle vue.
+
+[erna-k90b3c5c5]
+erna: Dégage la route au petit, mon petit cœur. Il n’est plus loin.
+
+[erna-k89cb9e00]
+erna: Va dire bonjour au roi, mon petit cœur. Avec un échec.
+
+[erna-k5e3eda7b]
+erna: Sers-toi, mon petit cœur. Ici, tu peux prendre quelque chose.
+
+[erna-kf7e3897d]
+erna: Ah non, ça ne se fait pas. Reprends donc la pièce.
+
+[erna-k0052f1be]
+erna: Je te montre, mon petit cœur ? On regarde ensemble, tranquillement.
+
+[erna-kc00fbb5b]
+erna: Pas encore, mon petit cœur. Prends ton temps.
+
+[erna-k7e5910b3]
+erna: Ce n’est rien, ça arrive à tout le monde. Regarde encore.
+
+[erna-k0f437463]
+erna: Ce coup, on l’a déjà eu, mon petit cœur. Essaie autre chose cette fois.
+
+[erna-k5502f697]
+erna: Attention, mon petit cœur, ta pièce n’est pas à l’abri là-bas.
+
+[erna-k2e7ba2ec]
+erna: Échange d’abord, mon petit cœur. Puis regarde ce qui reste à découvert.
+
+[erna-k1e441a29]
+erna: Eh bien voilà, mon petit cœur ! On apprend bien de ses erreurs.
+
+[erna-k63071c6d]
+erna: Il est bon aussi, mon petit cœur. Bien des chemins mènent à la maison.
+
+[erna-keb24d4e1]
+erna: C’est la pièce qui brille, mon petit cœur. Maintenant, tu vas y arriver.
+
+[erna-k2b2905de]
+erna: C’est bien, mon petit cœur. Et la suite ?
+
+[erna-k422f9610]
+erna: Stop, mon petit cœur, protège ton roi ! Sinon tout est fini.
+
+[erna-k9ea90884]
+erna: Oh là là, mon petit cœur, tu as oublié quelque chose.
+
+[erna-k601951e8]
+erna: Attention, en face, on surveille bien !
+
+[erna-k719f0515]
+erna: Oh mon Dieu, ta dame a froid dehors. Personne ne veille sur elle.
+
+[erna-k62319c00]
+erna: Oh mon Dieu, ta tour a froid dehors. Personne ne veille sur elle.
+
+[erna-k8026d750]
+erna: Oh mon Dieu, ton fou a froid dehors. Personne ne veille sur lui.
+
+[erna-k38302213]
+erna: Oh mon Dieu, ton cavalier a froid dehors. Personne ne veille sur lui.
+
+[erna-k78de20ab]
+zeigt: Mais ton adversaire a une bonne réponse : #.
+erna: Mais ton adversaire a une bonne réponse.
 
 [erna-k9e5c9a13]
 erna: À première vue, ça a l’air bon.
@@ -13122,42 +13276,6 @@ erna: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mieu
 
 [erna-kf2e4c5ef]
 erna: L’idée est bonne. Mais il faut d’abord autre chose.
-
-[erna-ka7b56654]
-erna: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
-
-[erna-k99c10506]
-erna: Regarde, tu pourrais donner échec.
-
-[erna-k16be79cf]
-erna: Regarde, tu pourrais prendre quelque chose.
-
-[erna-k1071483c]
-erna: Je te montre la solution ? On la parcourt coup par coup.
-
-[erna-kfcee7724]
-erna: Compte les cases où le roi peut encore fuir.
-
-[erna-kdf5820f8]
-erna: Quelle pièce de ton adversaire n’est pas défendue ?
-
-[erna-kaa040dd5]
-erna: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
-
-[erna-k0c72780e]
-erna: Laquelle de tes pièces est attaquée ?
-
-[erna-kf5528230]
-erna: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
-
-[erna-k7011cf77]
-erna: Compte combien de fois chaque camp peut prendre sur cette case.
-
-[erna-k471d3a5d]
-erna: Cherche la meilleure case pour chaque pièce.
-
-[erna-k997b1b72]
-erna: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
 
 [erna-k563c1b38]
 erna: Mais il y avait un mat ici.
@@ -13297,9 +13415,9 @@ erna: Un pion proche de la dernière rangée est très fort.
 [erna-kfc5663e0]
 erna: Regarde les échecs, les prises et les menaces avant de jouer.
 
-[erna-k05d87e6f]
-zeigt: Dans l’exercice : #.
-erna: Maintenant, tu as joué :
+[erna-kc6b30616]
+zeigt: Et voilà, c’est fini : #.
+erna: Et voilà, c’est fini.
 
 [erna-k67d53887]
 erna: Exact !
@@ -15028,8 +15146,14 @@ theo: Trop de coups nécessaires.
 [theo-kf1bd7529]
 theo: Bien calculé. Exactement comme ça.
 
+[theo-k9c144cd9]
+theo: Fort ! Comment tu as trouvé ça ?
+
 [theo-kb604d07f]
 theo: Tu as corrigé l’erreur sans aide. Ça compte.
+
+[theo-k5783b380]
+theo: Le voilà ! Un deuxième regard, ça paie.
 
 [theo-k5c1d10be]
 theo: Résolu, avec un indice. La prochaine fois, cherche d’abord sans aide.
@@ -15816,9 +15940,6 @@ theo: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [theo-k1cfa0b58]
 theo: La pièce est sans défense. Pas de reprise possible.
 
-[theo-k508d78ef]
-theo: Bon, ça a l’air d’aller aussi.
-
 [theo-k609c4551]
 theo: Je vérifie ton coup …
 
@@ -15860,26 +15981,123 @@ theo: Cela met une pièce en jeu.
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 theo: Compare les deux coups. Que répond ton adversaire à chacun ?
 
-[theo-kcc29c193]
-theo: Peux-tu mater ?
+[theo-kd8dff760]
+theo: Le roi vacille déjà. Comment le mates-tu ?
 
-[theo-kcc8e65c4]
-theo: Quelle occasion as-tu ici ?
+[theo-k745c81d1]
+theo: Attends, il y a mieux ! Un coup et la partie est finie. Tu le trouves ?
 
-[theo-k1c336138]
-theo: Comment gagnes-tu un temps ?
+[theo-k655b67e4]
+theo: Il y a quelque chose à prendre. Tu vois quoi ?
 
-[theo-k6a3c85c8]
-theo: L’échange en vaut-il la peine ?
+[theo-k068d1296]
+theo: Ton adversaire a eu un moment d’inattention. Qu’en fais-tu ?
 
-[theo-k1a7deb64]
-theo: Quelle pièce n’est pas encore bien placée ?
+[theo-k5ba12e16]
+theo: Comment forces-tu ton adversaire à réagir ?
 
-[theo-ka0fe7f9f]
-theo: Quel pion passe ?
+[theo-k36149d97]
+theo: Mets-toi à la place de ton adversaire. Que jouerais-tu maintenant ?
 
-[theo-k49f6d26c]
-theo: Quels coups examinerais-tu ?
+[theo-ka9539118]
+theo: Franchement : est-ce que tu échangerais ici ?
+
+[theo-k5df8384a]
+theo: Laquelle de tes pièces s’ennuie en ce moment ?
+
+[theo-k6724d75a]
+theo: Quel pion a la meilleure chance de devenir dame ?
+
+[theo-k064d78f8]
+theo: Qu’est-ce qui te vient en premier ? Et en deuxième ?
+
+[theo-k191f8157]
+theo: Où le roi peut-il encore s’enfuir ?
+
+[theo-k53911721]
+theo: Quelle pièce adverse n’est surveillée par personne ?
+
+[theo-k0c42e942]
+theo: Quelles pièces peux-tu attaquer ? Peut-être même deux à la fois ?
+
+[theo-k0c1763e6]
+theo: Laquelle de tes pièces ton adversaire pourrait-il prendre ?
+
+[theo-k93a51a6f]
+theo: Quel coup empêche ton adversaire de continuer tranquillement ?
+
+[theo-k26e406c5]
+theo: Joue l’échange dans ta tête. Qui prend en dernier ?
+
+[theo-keb3be5ff]
+theo: Où aurait-elle plus à faire ? Essaie dans ta tête.
+
+[theo-k813f77f3]
+theo: Qu’est-ce qui barre encore la route à ton pion ?
+
+[theo-k2e10626b]
+theo: Que se passe-t-il si tu donnes échec ?
+
+[theo-k73d85260]
+theo: Que peux-tu prendre ici ? L’une des prises en vaut la peine.
+
+[theo-k7c8a2d48]
+theo: Tu ne vas pas laisser passer ça, si ? Reprends !
+
+[theo-k2f4eeeb3]
+theo: On regarde ça ensemble ? Coup par coup ?
+
+[theo-kbb5487cf]
+theo: Ce n’était pas encore ça. Quelle était ton idée ?
+
+[theo-k3d745227]
+theo: Intéressant, mais il y a mieux.
+
+[theo-k20596c88]
+theo: C’était ton coup dans la partie. Cette fois, on cherche mieux.
+
+[theo-k5f50e88f]
+theo: Regarde qui peut prendre là. Ça va te coûter quelque chose.
+
+[theo-kef4ca1a1]
+theo: Commence par un échange. Que peux-tu prendre ensuite ?
+
+[theo-kef929a48]
+theo: Oui, exactement celui-là ! Tu ne l’oublieras plus.
+
+[theo-k6c936652]
+theo: Oh, celui-là marche aussi ! Je ne l’avais pas sur ma liste.
+
+[theo-kcc1a7e7d]
+theo: Regarde la pièce qui brille. Que peut-elle faire ?
+
+[theo-kb35db238]
+theo: Et maintenant ? Ton adversaire a répondu.
+
+[theo-k5dcd1e7d]
+theo: Attends, et ton roi ? Après ça, tu te fais mater.
+
+[theo-k08ebd6b2]
+theo: Attends, que fait ton adversaire maintenant ?
+
+[theo-k88a39b26]
+theo: Jolie idée, mais il y a un hic.
+
+[theo-ka4d008ac]
+theo: Attends, regarde ta dame. Ton adversaire la prend gratuitement, non ?
+
+[theo-kcdef28ed]
+theo: Attends, regarde ta tour. Ton adversaire la prend gratuitement, non ?
+
+[theo-k18599171]
+theo: Attends, regarde ton fou. Ton adversaire le prend gratuitement, non ?
+
+[theo-k3417bad6]
+theo: Attends, regarde ton cavalier. Ton adversaire le prend gratuitement, non ?
+
+[theo-k3d25fe39]
+zeigt: Mais ton adversaire a une bonne réponse : #.
+theo: Mais ton adversaire a une bonne réponse.
 
 [theo-k8a81a629]
 theo: À première vue, ça a l’air bon.
@@ -15889,42 +16107,6 @@ theo: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mieu
 
 [theo-k4e9e1405]
 theo: L’idée est bonne. Mais il faut d’abord autre chose.
-
-[theo-kbcf6848e]
-theo: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
-
-[theo-ke2613648]
-theo: Regarde, tu pourrais donner échec.
-
-[theo-k8d3947ed]
-theo: Regarde, tu pourrais prendre quelque chose.
-
-[theo-k46fadea2]
-theo: Je te montre la solution ? On la parcourt coup par coup.
-
-[theo-k353c66ce]
-theo: Compte les cases où le roi peut encore fuir.
-
-[theo-k791d6056]
-theo: Quelle pièce de ton adversaire n’est pas défendue ?
-
-[theo-k51b21cf3]
-theo: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
-
-[theo-k88e272d0]
-theo: Laquelle de tes pièces est attaquée ?
-
-[theo-k02fad602]
-theo: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
-
-[theo-k49860e5d]
-theo: Compte combien de fois chaque camp peut prendre sur cette case.
-
-[theo-k6fbcd863]
-theo: Cherche la meilleure case pour chaque pièce.
-
-[theo-kd3eada54]
-theo: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
 
 [theo-kec4c6f8a]
 theo: Mais il y avait un mat ici.
@@ -16064,9 +16246,9 @@ theo: Un pion proche de la dernière rangée est très fort.
 [theo-k728bde52]
 theo: Regarde les échecs, les prises et les menaces avant de jouer.
 
-[theo-kdda76f6d]
-zeigt: Dans l’exercice : #.
-theo: Maintenant, tu as joué :
+[theo-k754d3a8c]
+zeigt: Et voilà, c’est fini : #.
+theo: Et voilà, c’est fini.
 
 [theo-k7f435c21]
 theo: Exact !
@@ -17795,8 +17977,14 @@ fridolin: Trop de coups nécessaires.
 [fridolin-k1a47c981]
 fridolin: Correct. Pour une fois, je n’ai rien à redire.
 
+[fridolin-k88f514c8]
+fridolin: Bien. J’ai cherché un défaut, en vain.
+
 [fridolin-k6908857e]
 fridolin: Juste, quoique avec un détour.
+
+[fridolin-k9981dd28]
+fridolin: Eh bien voilà. Le long chemin mène aussi au but.
 
 [fridolin-k626a2215]
 fridolin: Résolu. Je m’attribue une part du mérite.
@@ -18583,9 +18771,6 @@ fridolin: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [fridolin-k522f9af5]
 fridolin: La pièce est sans défense. Pas de reprise possible.
 
-[fridolin-k2f4c603a]
-fridolin: Bon, ça a l’air d’aller aussi.
-
 [fridolin-k973f1632]
 fridolin: Je vérifie ton coup …
 
@@ -18627,29 +18812,123 @@ fridolin: Cela met une pièce en jeu.
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 fridolin: Compare les deux coups. Que répond ton adversaire à chacun ?
 
-[fridolin-k09bd2030]
-fridolin: Pouvez-vous mater ici ?
+[fridolin-kd99f6d07]
+fridolin: Le roi a des soucis. Aggravez-les, je vous prie, jusqu’au mat.
 
-[fridolin-kf233bff9]
-fridolin: Quelle occasion avez-vous ici ?
+[fridolin-k050ed0ed]
+fridolin: Vous pourriez gagner maintenant. Il faut exactement un coup.
 
-[fridolin-ka64da743]
-fridolin: Comment gagnez-vous un temps ici ?
+[fridolin-k5eaa9ece]
+fridolin: Votre adversaire a été généreux. Trouvez où.
 
-[fridolin-k72341509]
-fridolin: Qu’est-ce qui vous menace ici ?
+[fridolin-k83d23e45]
+fridolin: On fait un cadeau ici. Encore faudrait-il le remarquer.
 
-[fridolin-kdf5ff107]
-fridolin: L’échange vous est-il favorable ?
+[fridolin-kcc51d76a]
+fridolin: Posez à votre adversaire une question qui exige une réponse.
 
-[fridolin-kba97322a]
-fridolin: Laquelle de vos pièces n’est pas encore bien placée ?
+[fridolin-k757d69ab]
+fridolin: Votre adversaire ne joue pas par ennui. Que prépare-t-il ?
 
-[fridolin-k956c2d29]
-fridolin: Lequel de vos pions passe ?
+[fridolin-k424d516e]
+fridolin: Un échange n’est pas une faveur. Qu’y gagnez-vous ?
 
-[fridolin-kf439f402]
-fridolin: Quels coups examineriez-vous ?
+[fridolin-k28282168]
+fridolin: L’une de vos pièces est en vacances. Mettez-y fin.
+
+[fridolin-k2039856e]
+fridolin: L’un de vos pions vise plus haut. Ne lui barrez pas la route.
+
+[fridolin-kabeec37c]
+fridolin: Vous avez le choix. Prenez donc le meilleur coup.
+
+[fridolin-kb0ce76ee]
+fridolin: Le roi cherche une sortie. Trouvez-la avant lui.
+
+[fridolin-k1dc52ede]
+fridolin: Une pièce de votre adversaire n’a aucune protection. Quel dommage.
+
+[fridolin-k34a9b387]
+fridolin: Regardez tout ce que votre adversaire doit surveiller. C’est trop.
+
+[fridolin-k855e4f2f]
+fridolin: L’une de vos pièces est au menu. Retirez-la.
+
+[fridolin-k13138ce3]
+fridolin: Donnez du travail à votre adversaire. C’est mérité.
+
+[fridolin-k9000677e]
+fridolin: Tenez vos comptes. Que dépensez-vous, et que gagnez-vous ?
+
+[fridolin-k46f52461]
+fridolin: Une pièce au bord voit peu. C’est vrai aussi pour les gens, du reste.
+
+[fridolin-kf41214e3]
+fridolin: Calculez si quelqu’un peut encore le rattraper. J’en doute.
+
+[fridolin-kb292537a]
+fridolin: Un échec serait impoli maintenant. Et tout à fait juste.
+
+[fridolin-kd15c6d99]
+fridolin: C’est servi. Prenez donc.
+
+[fridolin-kba31a1af]
+fridolin: Votre adversaire s’est servi. Servez-vous aussi.
+
+[fridolin-kac0f281f]
+fridolin: Dois-je vous montrer ? Je ne le dirai à personne.
+
+[fridolin-k7a5c79a9]
+fridolin: Non. Mais l’essai vous honore.
+
+[fridolin-kb2515590]
+fridolin: Hélas, ce n’était pas ça. J’ai eu un instant d’espoir.
+
+[fridolin-k955d1f5a]
+fridolin: Nous connaissons ce coup de votre partie. Il ne s’est pas amélioré depuis.
+
+[fridolin-kf1296877]
+fridolin: Votre pièce sera prise là-bas. Cela peut s’éviter.
+
+[fridolin-k2d662588]
+fridolin: Commencez par un échange. L’intéressant vient après.
+
+[fridolin-kd896844e]
+fridolin: Juste. Pourquoi pas ainsi dès le début ?
+
+[fridolin-kdac8f64d]
+fridolin: Ce n’est pas mon coup, mais il est aussi bon. Je l’admets à contrecœur.
+
+[fridolin-kbe720d62]
+fridolin: C’est cette pièce qui joue. Où, je vous laisse décider.
+
+[fridolin-k9f8b7921]
+fridolin: Juste jusqu’ici. Terminez, je vous prie.
+
+[fridolin-ka24d8fec]
+fridolin: Après cela, vous êtes mat. Dommage pour l’après-midi.
+
+[fridolin-k72955bf1]
+fridolin: Votre adversaire n’attendait que cela.
+
+[fridolin-k3c4d83e4]
+fridolin: Courageux. Hélas, coûteux aussi.
+
+[fridolin-k67c29271]
+fridolin: Votre dame est bien seule là-bas. Votre adversaire vous remerciera.
+
+[fridolin-k607b6c86]
+fridolin: Votre tour est bien seule là-bas. Votre adversaire vous remerciera.
+
+[fridolin-kbf504335]
+fridolin: Votre fou est bien seul là-bas. Votre adversaire vous remerciera.
+
+[fridolin-kc3859e7c]
+fridolin: Votre cavalier est bien seul là-bas. Votre adversaire vous remerciera.
+
+[fridolin-k2062a3c4]
+zeigt: Mais ton adversaire a une bonne réponse : #.
+fridolin: Mais ton adversaire a une bonne réponse.
 
 [fridolin-ka8465c62]
 fridolin: À première vue, ça a l’air bon.
@@ -18659,42 +18938,6 @@ fridolin: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a 
 
 [fridolin-ka5db241a]
 fridolin: L’idée est bonne. Mais il faut d’abord autre chose.
-
-[fridolin-kc693d687]
-fridolin: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
-
-[fridolin-k2c766009]
-fridolin: Regarde, tu pourrais donner échec.
-
-[fridolin-kedf52024]
-fridolin: Regarde, tu pourrais prendre quelque chose.
-
-[fridolin-kc1d9f21d]
-fridolin: Je te montre la solution ? On la parcourt coup par coup.
-
-[fridolin-k6d457e8f]
-fridolin: Compte les cases où le roi peut encore fuir.
-
-[fridolin-k0b01b183]
-fridolin: Quelle pièce de ton adversaire n’est pas défendue ?
-
-[fridolin-kb1ea710e]
-fridolin: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
-
-[fridolin-k78c71b09]
-fridolin: Laquelle de tes pièces est attaquée ?
-
-[fridolin-k9f9a6b85]
-fridolin: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
-
-[fridolin-k4d5f9ad4]
-fridolin: Compte combien de fois chaque camp peut prendre sur cette case.
-
-[fridolin-ka0fcacd2]
-fridolin: Cherche la meilleure case pour chaque pièce.
-
-[fridolin-kc02e572f]
-fridolin: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
 
 [fridolin-kc5f2b367]
 fridolin: Mais il y avait un mat ici.
@@ -18834,9 +19077,9 @@ fridolin: Un pion proche de la dernière rangée est très fort.
 [fridolin-kb7fd54b5]
 fridolin: Regarde les échecs, les prises et les menaces avant de jouer.
 
-[fridolin-k7220db9a]
-zeigt: Dans l’exercice : #.
-fridolin: Maintenant, tu as joué :
+[fridolin-k5ab2e363]
+zeigt: Et voilà, c’est fini : #.
+fridolin: Et voilà, c’est fini.
 
 [fridolin-k5ff727e0]
 fridolin: Exact !
@@ -20565,8 +20808,14 @@ irina: Trop de coups nécessaires.
 [irina-k92079e55]
 irina: Bien. Sans détour.
 
+[irina-k1c3e9eb0]
+irina: Propre. Je l’aurais joué aussi.
+
 [irina-k59e41749]
 irina: Résolu. Vérifie d’abord, joue ensuite.
+
+[irina-k262f7fa7]
+irina: Correct. La prochaine fois, du premier coup.
 
 [irina-k2a1654ac]
 irina: Résolu, avec de l’aide. En tournoi, personne n’aide.
@@ -21353,9 +21602,6 @@ irina: Ton adversaire reprend, mais tu gagnes plus que tu ne donnes.
 [irina-kfcde581d]
 irina: La pièce est sans défense. Pas de reprise possible.
 
-[irina-k42338ef2]
-irina: Bon, ça a l’air d’aller aussi.
-
 [irina-kfb590b9a]
 irina: Je vérifie ton coup …
 
@@ -21397,29 +21643,123 @@ irina: Cela met une pièce en jeu.
 zeigt: Compare # et #. Que répond ton adversaire à chacun ?
 irina: Compare les deux coups. Que répond ton adversaire à chacun ?
 
-[irina-k633a88df]
-irina: Calcule : peux-tu mater ?
+[irina-k46025058]
+irina: Il y a mat ici. Calcule jusqu’au bout.
 
-[irina-k091ae90d]
-irina: Que peux-tu gagner ici ?
+[irina-k68dfb895]
+irina: Mat en un coup. Cherche.
 
-[irina-kc0307a85]
-irina: À quoi doit-il répondre ? C’est ainsi que tu gagnes un temps.
+[irina-kf3407508]
+irina: Tu peux gagner quelque chose. Trouve.
 
-[irina-kc9c4b49f]
-irina: Que fait-il si tu ne fais rien ? Qu’est-ce qui te menace ?
+[irina-k1377a55f]
+irina: Il y a une faiblesse. Exploite-la.
 
-[irina-k0f1fc0a8]
-irina: Calcule l’échange. En vaut-il la peine ?
+[irina-kc95ed91d]
+irina: Menace quelque chose. Ton adversaire doit répondre, tu gardes la main.
 
-[irina-k5dff7bec]
-irina: Quelle pièce peut faire plus qu’en ce moment ?
+[irina-k1d59027c]
+irina: Quelle est la menace ? Réponds d’abord, joue ensuite.
 
-[irina-k3acbbd10]
-irina: Compte les coups : quel pion passe ?
+[irina-k51c1743f]
+irina: Calcule l’échange. Qui est mieux ensuite ?
 
-[irina-kaf10c801]
-irina: Quels deux coups calculerais-tu ?
+[irina-kf6197934]
+irina: Une pièce en fait trop peu. Donne-lui une tâche.
+
+[irina-kabe0baa5]
+irina: Un pion passe. Compte les coups.
+
+[irina-k9a436838]
+irina: Prends deux coups et compare. Puis décide.
+
+[irina-k22276a6b]
+irina: Compte les cases de fuite. Puis prends-les.
+
+[irina-k004949fe]
+irina: Une pièce adverse n’est pas protégée. Laquelle ?
+
+[irina-kf96f16d9]
+irina: Cherche une cible. Puis attaque-la.
+
+[irina-k5bc8ce58]
+irina: L’une de tes pièces est attaquée. Sauve-la.
+
+[irina-k0cac6cf0]
+irina: Échec ou menace. Le reste est trop lent.
+
+[irina-k8627ee48]
+irina: Compte combien de fois chacun peut prendre. Alors tu sauras.
+
+[irina-k2bc8e0df]
+irina: Cherche la case où elle peut le plus.
+
+[irina-k6fa3379b]
+irina: Compte : combien de coups jusqu’à la dame ?
+
+[irina-k84ff2c5d]
+irina: Donne échec. Mais le bon.
+
+[irina-k6e3a442a]
+irina: Prendre est correct. Reste à savoir quoi.
+
+[irina-k9c7ddd98]
+irina: Reprends. Tout de suite.
+
+[irina-kc8879f39]
+irina: Assez cherché. Je te montre ?
+
+[irina-kc1e803a1]
+irina: Non. Encore.
+
+[irina-ke2f350e5]
+irina: Ça ne suffit pas. Regarde mieux.
+
+[irina-k1222eb8e]
+irina: La même erreur que dans la partie. Cherche un autre coup.
+
+[irina-keb1b3de6]
+irina: Tu perds du matériel là-bas. Continue de chercher.
+
+[irina-k4378ce3c]
+irina: Échange d’abord. Puis frappe.
+
+[irina-k40de0908]
+irina: Correct. Retiens-le.
+
+[irina-kfccc0b15]
+irina: Bon aussi. Ça compte.
+
+[irina-kd53420c7]
+irina: Cette pièce. Reste à trouver la bonne case.
+
+[irina-k26b91a85]
+irina: Correct. Continue.
+
+[irina-k0079dbc5]
+irina: Après ça, tu es mat. Protège d’abord le roi.
+
+[irina-k5a48c4d5]
+irina: Tu n’as pas vu la réponse.
+
+[irina-k72d403e2]
+irina: Trop vite. L’adversaire joue aussi.
+
+[irina-k03edee2e]
+irina: Ta dame n’est pas protégée. Rejoue.
+
+[irina-k2eb4729d]
+irina: Ta tour n’est pas protégée. Rejoue.
+
+[irina-k8848cbec]
+irina: Ton fou n’est pas protégé. Rejoue.
+
+[irina-k7e6d2cbf]
+irina: Ton cavalier n’est pas protégé. Rejoue.
+
+[irina-k737c76ec]
+zeigt: Mais ton adversaire a une bonne réponse : #.
+irina: Mais ton adversaire a une bonne réponse.
 
 [irina-k3ef92ffa]
 irina: À première vue, ça a l’air bon.
@@ -21429,42 +21769,6 @@ irina: Ça tient aussi après la réponse. Calcule un coup plus loin, il y a mie
 
 [irina-k9ac3fb42]
 irina: L’idée est bonne. Mais il faut d’abord autre chose.
-
-[irina-k432a396f]
-irina: Un échange peut aussi être le début. Que peux-tu prendre une fois qu’il a repris ?
-
-[irina-kc92250c1]
-irina: Regarde, tu pourrais donner échec.
-
-[irina-k5afdedac]
-irina: Regarde, tu pourrais prendre quelque chose.
-
-[irina-kbe99dc95]
-irina: Je te montre la solution ? On la parcourt coup par coup.
-
-[irina-keec23877]
-irina: Compte les cases où le roi peut encore fuir.
-
-[irina-kc0926e8b]
-irina: Quelle pièce de ton adversaire n’est pas défendue ?
-
-[irina-k28cdccb6]
-irina: Quelles pièces de ton adversaire peux-tu attaquer ou prendre ?
-
-[irina-k55fee6a1]
-irina: Laquelle de tes pièces est attaquée ?
-
-[irina-k7ec5949d]
-irina: Quel coup crée une menace à laquelle ton adversaire doit répondre ?
-
-[irina-k898039bc]
-irina: Compte combien de fois chaque camp peut prendre sur cette case.
-
-[irina-ke52c545a]
-irina: Cherche la meilleure case pour chaque pièce.
-
-[irina-k3518cc37]
-irina: Combien de coups faut-il à ton pion pour atteindre la dernière rangée ?
 
 [irina-k11af509f]
 irina: Mais il y avait un mat ici.
@@ -21604,9 +21908,9 @@ irina: Un pion proche de la dernière rangée est très fort.
 [irina-kcaaa8edd]
 irina: Regarde les échecs, les prises et les menaces avant de jouer.
 
-[irina-kdbdaf942]
-zeigt: Dans l’exercice : #.
-irina: Maintenant, tu as joué :
+[irina-k818ae0fb]
+zeigt: Et voilà, c’est fini : #.
+irina: Et voilà, c’est fini.
 
 [irina-k9c803c58]
 irina: Exact !

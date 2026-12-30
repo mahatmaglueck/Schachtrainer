@@ -1924,11 +1924,11 @@ gustav: [warmly] Was hat der letzte Zug verändert?
 [gustav-k28c94cf5]
 gustav: [warmly] Was droht dir?
 
-[gustav-kedbdadd2]
-gustav: [warmly] Welche Figuren sind ungedeckt?
+[gustav-kceb6279f]
+gustav: [warmly] Auf welche Figuren passt gerade niemand auf?
 
-[gustav-k6fda8be3]
-gustav: [warmly] Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?
+[gustav-keb33abc9]
+gustav: [warmly] Wo kannst du Schach geben, etwas schlagen oder etwas angreifen?
 
 [gustav-k9cc76161]
 gustav: [warmly] Was kann dein Gegner danach tun?
@@ -1936,8 +1936,8 @@ gustav: [warmly] Was kann dein Gegner danach tun?
 [gustav-k07061a0a]
 gustav: [warmly] Kannst du jetzt mattsetzen?
 
-[gustav-k0f7f241f]
-gustav: [warmly] Wo droht Matt im nächsten Zug?
+[gustav-k90b81aa6]
+gustav: [warmly] Wo könnte dein Gegner dich gleich mattsetzen?
 
 [gustav-kcd85ceff]
 gustav: [warmly] Was hat sich durch den letzten Zug verändert?
@@ -1954,8 +1954,8 @@ gustav: [warmly] Wie könnte mein Gegner antworten?
 [gustav-k08a857d8]
 gustav: [warmly] Ist mein Zug danach sicher?
 
-[gustav-kc6dc573e]
-gustav: [warmly] Was ist jetzt anders als vor dem Zug?
+[gustav-k6b66476d]
+gustav: [warmly] Hör mal hin: Was ist jetzt anders als eben noch?
 
 [gustav-k945ff379]
 zeigt: Nach # wird # frei. Welche gegnerischen Züge führen dorthin?
@@ -1972,72 +1972,72 @@ gustav: [warmly] Was hat dieser Zug verändert?
 [gustav-k7fcb9c67]
 gustav: [warmly] Stell dir den Zug vor. Was verändert sich danach?
 
-[gustav-k79de5914]
-gustav: [warmly] Stell dir die a-Linie vor. Dort endet mein Zug.
+[gustav-k8bc85015]
+gustav: [warmly] Schau mal auf die a-Linie. Genau dort muss die Figur hin.
 
-[gustav-k22c54ff1]
-gustav: [warmly] Stell dir die b-Linie vor. Dort endet mein Zug.
+[gustav-k05e194f8]
+gustav: [warmly] Schau mal auf die b-Linie. Genau dort muss die Figur hin.
 
-[gustav-k42440386]
-gustav: [warmly] Stell dir die c-Linie vor. Dort endet mein Zug.
+[gustav-k5ad4dc03]
+gustav: [warmly] Schau mal auf die c-Linie. Genau dort muss die Figur hin.
 
-[gustav-k8039718b]
-gustav: [warmly] Stell dir die d-Linie vor. Dort endet mein Zug.
+[gustav-k63b9f75e]
+gustav: [warmly] Schau mal auf die d-Linie. Genau dort muss die Figur hin.
 
-[gustav-k32872550]
-gustav: [warmly] Stell dir die e-Linie vor. Dort endet mein Zug.
+[gustav-k589ad1b1]
+gustav: [warmly] Schau mal auf die e-Linie. Genau dort muss die Figur hin.
 
-[gustav-k2ac982bd]
-gustav: [warmly] Stell dir die f-Linie vor. Dort endet mein Zug.
+[gustav-k01eb7a84]
+gustav: [warmly] Schau mal auf die f-Linie. Genau dort muss die Figur hin.
 
-[gustav-k78796862]
-gustav: [warmly] Stell dir die g-Linie vor. Dort endet mein Zug.
+[gustav-ke78f46ef]
+gustav: [warmly] Schau mal auf die g-Linie. Genau dort muss die Figur hin.
 
-[gustav-k9a55b0c7]
-gustav: [warmly] Stell dir die h-Linie vor. Dort endet mein Zug.
+[gustav-k31bf4bba]
+gustav: [warmly] Schau mal auf die h-Linie. Genau dort muss die Figur hin.
 
-[gustav-kaa435b9f]
-gustav: [warmly] Mein Zug gibt Schach. Wie kann der König reagieren?
+[gustav-kfa17995e]
+gustav: [warmly] Fang mit einem Schach an. Wohin kann der König dann noch?
 
-[gustav-k5ddc1431]
-gustav: [warmly] Ich würde schlagen. Was ist danach noch gedeckt?
+[gustav-kfe28ee9f]
+gustav: [warmly] Ich würde hier etwas schlagen. Siehst du schon, was?
 
-[gustav-k9621f485]
-gustav: [warmly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+[gustav-k57b4e5c8]
+gustav: [warmly] Gesucht ist ein ganz ruhiger Zug. Welche Figur kann mehr helfen?
 
 [gustav-k37b562fa]
 zeigt: Die Figur auf # ist dran.
 gustav: [warmly] Diese Figur ist dran.
 
-[gustav-k45b23f31]
-zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
-gustav: [warmly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+[gustav-k64249695]
+zeigt: Der König kann noch auf # Felder. Welches Schach nimmt ihm alle weg?
+gustav: [warmly] Der König kann noch fliehen. Welches Schach nimmt ihm alle Felder weg?
 
-[gustav-kd54354e7]
-gustav: [warmly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+[gustav-k5badf77a]
+gustav: [warmly] Der König kann gar nicht mehr weg. Jetzt fehlt nur noch das Schach.
 
-[gustav-k2955dd4f]
-gustav: [warmly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+[gustav-kedf755c6]
+gustav: [warmly] Der König kann nur noch auf ein Feld. Welches Schach nimmt es ihm weg?
 
-[gustav-ka04e0066]
-zeigt: Nach # folgt # und das ist matt.
-gustav: [warmly] Darauf folgt ein Schach, und das ist matt.
+[gustav-k86f4fc6d]
+zeigt: Nach # kommt #, und du bist matt.
+gustav: [warmly] Danach setzt dein Gegner dich matt.
 
-[gustav-kf0e62c60]
-zeigt: Nach # folgt #. Die Dame auf # geht verloren.
-gustav: [warmly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+[gustav-k8cbfb077]
+zeigt: Nach # kommt #, und deine Dame ist weg.
+gustav: [warmly] Danach schlägt dein Gegner zu, und deine Dame ist weg.
 
-[gustav-kac1fd850]
-zeigt: Nach # folgt #. Der Turm auf # geht verloren.
-gustav: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+[gustav-kd6374a99]
+zeigt: Nach # kommt #, und dein Turm ist weg.
+gustav: [warmly] Danach schlägt dein Gegner zu, und dein Turm ist weg.
 
-[gustav-k89d4295f]
-zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
-gustav: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+[gustav-k4eb4d87e]
+zeigt: Nach # kommt #, und dein Läufer ist weg.
+gustav: [warmly] Danach schlägt dein Gegner zu, und dein Läufer ist weg.
 
-[gustav-k34f374b4]
-zeigt: Nach # folgt #. Der Springer auf # geht verloren.
-gustav: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+[gustav-kd8257395]
+zeigt: Nach # kommt #, und dein Springer ist weg.
+gustav: [warmly] Danach schlägt dein Gegner zu, und dein Springer ist weg.
 
 [gustav-k5e53f012]
 gustav: [warmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
@@ -2146,11 +2146,11 @@ erna: [warmly] Was hat der letzte Zug verändert?
 [erna-kefd5beb3]
 erna: [warmly] Was droht dir?
 
-[erna-k94e480a4]
-erna: [warmly] Welche Figuren sind ungedeckt?
+[erna-k0653ea61]
+erna: [warmly] Auf welche Figuren passt gerade niemand auf?
 
-[erna-kebd6a699]
-erna: [warmly] Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?
+[erna-k15ecdc8b]
+erna: [warmly] Wo kannst du Schach geben, etwas schlagen oder etwas angreifen?
 
 [erna-kbdd1bf27]
 erna: [warmly] Was kann dein Gegner danach tun?
@@ -2158,8 +2158,8 @@ erna: [warmly] Was kann dein Gegner danach tun?
 [erna-k0df2ce0c]
 erna: [warmly] Kannst du jetzt mattsetzen?
 
-[erna-k70443ad1]
-erna: [warmly] Wo droht Matt im nächsten Zug?
+[erna-kc39bb480]
+erna: [warmly] Wo könnte dein Gegner dich gleich mattsetzen?
 
 [erna-kc7577511]
 erna: [warmly] Was hat sich durch den letzten Zug verändert?
@@ -2176,14 +2176,14 @@ erna: [warmly] Wie könnte mein Gegner antworten?
 [erna-kd26533da]
 erna: [warmly] Ist mein Zug danach sicher?
 
-[erna-k87b3c817]
-erna: [warmly] Wer könnte deine Figur danach schlagen?
+[erna-kc9568ca2]
+erna: [warmly] Wer könnte dir die Figur danach wegnehmen, Kind?
 
-[erna-k6e7addec]
-erna: [warmly] Wer könnte deinen Turm danach schlagen?
+[erna-k99d33950]
+erna: [warmly] Wer könnte dir den Turm danach wegnehmen, Kind?
 
-[erna-k6fb58545]
-erna: [warmly] Wer könnte deine Dame danach schlagen?
+[erna-k308219c4]
+erna: [warmly] Wer könnte dir die Dame danach wegnehmen, Kind?
 
 [erna-k1e13fe85]
 zeigt: Kann dein Gegner nach # auf # schlagen?
@@ -2196,48 +2196,48 @@ erna: [warmly] Von wo wird der König jetzt angegriffen?
 [erna-k982eacbf]
 erna: [warmly] Ganz in Ruhe, Kind. Was greift die andere Seite an?
 
-[erna-k042bd3a5]
-erna: [warmly] Mein Zug gibt Schach. Wie kann der König reagieren?
+[erna-kd4a8c488]
+erna: [warmly] Fang mit einem Schach an. Wohin kann der König dann noch?
 
-[erna-k6de64e67]
-erna: [warmly] Ich würde schlagen. Was ist danach noch gedeckt?
+[erna-k508920dd]
+erna: [warmly] Ich würde hier etwas schlagen. Siehst du schon, was?
 
-[erna-k814cabe7]
-erna: [warmly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+[erna-k9d4fd446]
+erna: [warmly] Gesucht ist ein ganz ruhiger Zug. Welche Figur kann mehr helfen?
 
 [erna-kcfbf8a18]
 zeigt: Die Figur auf # ist dran.
 erna: [warmly] Diese Figur ist dran.
 
-[erna-ka04d393b]
-zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
-erna: [warmly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+[erna-ka4bbfeab]
+zeigt: Der König kann noch auf # Felder. Welches Schach nimmt ihm alle weg?
+erna: [warmly] Der König kann noch fliehen. Welches Schach nimmt ihm alle Felder weg?
 
-[erna-kc760de19]
-erna: [warmly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+[erna-ke249cf68]
+erna: [warmly] Der König kann gar nicht mehr weg. Jetzt fehlt nur noch das Schach.
 
-[erna-k40f68a81]
-erna: [warmly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+[erna-k760140dc]
+erna: [warmly] Der König kann nur noch auf ein Feld. Welches Schach nimmt es ihm weg?
 
-[erna-kf0c19538]
-zeigt: Nach # folgt # und das ist matt.
-erna: [warmly] Darauf folgt ein Schach, und das ist matt.
+[erna-k996462e7]
+zeigt: Nach # kommt #, und du bist matt.
+erna: [warmly] Danach setzt dein Gegner dich matt.
 
-[erna-k9c2165f6]
-zeigt: Nach # folgt #. Die Dame auf # geht verloren.
-erna: [warmly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+[erna-k29d87801]
+zeigt: Nach # kommt #, und deine Dame ist weg.
+erna: [warmly] Danach schlägt dein Gegner zu, und deine Dame ist weg.
 
-[erna-k6f3c8be6]
-zeigt: Nach # folgt #. Der Turm auf # geht verloren.
-erna: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+[erna-k9c34999b]
+zeigt: Nach # kommt #, und dein Turm ist weg.
+erna: [warmly] Danach schlägt dein Gegner zu, und dein Turm ist weg.
 
-[erna-kee4122d9]
-zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
-erna: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+[erna-k347edbc4]
+zeigt: Nach # kommt #, und dein Läufer ist weg.
+erna: [warmly] Danach schlägt dein Gegner zu, und dein Läufer ist weg.
 
-[erna-kd9e014aa]
-zeigt: Nach # folgt #. Der Springer auf # geht verloren.
-erna: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+[erna-ke6948bf7]
+zeigt: Nach # kommt #, und dein Springer ist weg.
+erna: [warmly] Danach schlägt dein Gegner zu, und dein Springer ist weg.
 
 [erna-k23ec1b38]
 erna: [warmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
@@ -2346,11 +2346,11 @@ theo: [calmly] Was hat der letzte Zug verändert?
 [theo-k5e5bb62d]
 theo: [calmly] Was droht dir?
 
-[theo-k1c7159fa]
-theo: [calmly] Welche Figuren sind ungedeckt?
+[theo-k7bf210c7]
+theo: [calmly] Auf welche Figuren passt gerade niemand auf?
 
-[theo-k4453e6eb]
-theo: [calmly] Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?
+[theo-k46e4bfd1]
+theo: [calmly] Wo kannst du Schach geben, etwas schlagen oder etwas angreifen?
 
 [theo-k81405cd9]
 theo: [calmly] Was kann dein Gegner danach tun?
@@ -2358,8 +2358,8 @@ theo: [calmly] Was kann dein Gegner danach tun?
 [theo-k58c60802]
 theo: [calmly] Kannst du jetzt mattsetzen?
 
-[theo-kfaf30d97]
-theo: [calmly] Wo droht Matt im nächsten Zug?
+[theo-k8384307e]
+theo: [calmly] Wo könnte dein Gegner dich gleich mattsetzen?
 
 [theo-k8236eec7]
 theo: [calmly] Was hat sich durch den letzten Zug verändert?
@@ -2376,11 +2376,11 @@ theo: [calmly] Wie könnte mein Gegner antworten?
 [theo-k8dc81840]
 theo: [calmly] Ist mein Zug danach sicher?
 
-[theo-k000d0da2]
-theo: [calmly] Welche Züge würdest du prüfen?
+[theo-k1caedb98]
+theo: [calmly] Welche Züge fallen dir hier ein?
 
-[theo-kc11272b3]
-theo: [calmly] Welche zwei Züge würdest du prüfen?
+[theo-k0c792f00]
+theo: [calmly] Welche zwei Züge gefallen dir hier am besten?
 
 [theo-kca780adc]
 zeigt: Prüfe nach # zuerst alle Schachgebote der Gegenseite.
@@ -2393,48 +2393,48 @@ theo: [calmly] Welche anderen Schachgebote gab es?
 [theo-ka5e1c3c6]
 theo: [calmly] Prüfe zuerst Schachgebote und Schlagzüge.
 
-[theo-kbd02bcf7]
-theo: [calmly] Mein Zug gibt Schach. Wie kann der König reagieren?
+[theo-k013c0056]
+theo: [calmly] Fang mit einem Schach an. Wohin kann der König dann noch?
 
-[theo-k8f6d1649]
-theo: [calmly] Ich würde schlagen. Was ist danach noch gedeckt?
+[theo-k4780d7a7]
+theo: [calmly] Ich würde hier etwas schlagen. Siehst du schon, was?
 
-[theo-k15928d1d]
-theo: [calmly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+[theo-k9ea0cfa0]
+theo: [calmly] Gesucht ist ein ganz ruhiger Zug. Welche Figur kann mehr helfen?
 
 [theo-k06ec0e92]
 zeigt: Die Figur auf # ist dran.
 theo: [calmly] Diese Figur ist dran.
 
-[theo-k83bb9fb9]
-zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
-theo: [calmly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+[theo-k85f4adad]
+zeigt: Der König kann noch auf # Felder. Welches Schach nimmt ihm alle weg?
+theo: [calmly] Der König kann noch fliehen. Welches Schach nimmt ihm alle Felder weg?
 
-[theo-ke1834ecf]
-theo: [calmly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+[theo-k80c406a2]
+theo: [calmly] Der König kann gar nicht mehr weg. Jetzt fehlt nur noch das Schach.
 
-[theo-k42a153c7]
-theo: [calmly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+[theo-k1d2afa6e]
+theo: [calmly] Der König kann nur noch auf ein Feld. Welches Schach nimmt es ihm weg?
 
-[theo-kfb47bede]
-zeigt: Nach # folgt # und das ist matt.
-theo: [calmly] Darauf folgt ein Schach, und das ist matt.
+[theo-k710bd885]
+zeigt: Nach # kommt #, und du bist matt.
+theo: [calmly] Danach setzt dein Gegner dich matt.
 
-[theo-kfbbbc2c8]
-zeigt: Nach # folgt #. Die Dame auf # geht verloren.
-theo: [calmly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+[theo-kdbb8932f]
+zeigt: Nach # kommt #, und deine Dame ist weg.
+theo: [calmly] Danach schlägt dein Gegner zu, und deine Dame ist weg.
 
-[theo-k5a8c76e8]
-zeigt: Nach # folgt #. Der Turm auf # geht verloren.
-theo: [calmly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+[theo-ke4269061]
+zeigt: Nach # kommt #, und dein Turm ist weg.
+theo: [calmly] Danach schlägt dein Gegner zu, und dein Turm ist weg.
 
-[theo-k4e8a3307]
-zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
-theo: [calmly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+[theo-k311df2f6]
+zeigt: Nach # kommt #, und dein Läufer ist weg.
+theo: [calmly] Danach schlägt dein Gegner zu, und dein Läufer ist weg.
 
-[theo-kf1e0807c]
-zeigt: Nach # folgt #. Der Springer auf # geht verloren.
-theo: [calmly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+[theo-k7de5b46d]
+zeigt: Nach # kommt #, und dein Springer ist weg.
+theo: [calmly] Danach schlägt dein Gegner zu, und dein Springer ist weg.
 
 [theo-kccfdd83a]
 theo: [calmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
@@ -2543,11 +2543,11 @@ fridolin: [dryly] Was hat der letzte Zug verändert?
 [fridolin-k372f677d]
 fridolin: [dryly] Was droht Ihnen?
 
-[fridolin-k1f8dfa9d]
-fridolin: [dryly] Welche Figuren sind ungedeckt?
+[fridolin-ke71d5878]
+fridolin: [dryly] Auf welche Figuren passt gerade niemand auf?
 
-[fridolin-ke209e498]
-fridolin: [dryly] Welche Schachgebote, Schlagzüge und Drohungen kommen für Sie infrage?
+[fridolin-kd855f5be]
+fridolin: [dryly] Wo können Sie Schach geben, etwas schlagen oder etwas angreifen?
 
 [fridolin-k77ba64d3]
 fridolin: [dryly] Was kann Ihr Gegner danach tun?
@@ -2555,8 +2555,8 @@ fridolin: [dryly] Was kann Ihr Gegner danach tun?
 [fridolin-k1441ad11]
 fridolin: [dryly] Können Sie jetzt mattsetzen?
 
-[fridolin-ka81916d8]
-fridolin: [dryly] Wo droht Ihnen Matt im nächsten Zug?
+[fridolin-k24f97ad1]
+fridolin: [dryly] Wo könnte Ihr Gegner Sie gleich mattsetzen?
 
 [fridolin-k9a79d7ec]
 fridolin: [dryly] Was hat sich durch den letzten Zug verändert?
@@ -2573,8 +2573,8 @@ fridolin: [dryly] Wie könnte mein Gegner antworten?
 [fridolin-k5f323391]
 fridolin: [dryly] Ist mein Zug danach sicher?
 
-[fridolin-k0e2634ea]
-fridolin: [dryly] Welche Antwort könnte Ihren Plan widerlegen?
+[fridolin-k7a12dee6]
+fridolin: [dryly] Was hätte Ihr Gegner gegen Ihren Plan einzuwenden?
 
 [fridolin-kb30817ec]
 zeigt: Welche Alternativen zu # hatten Sie mit derselben Figur?
@@ -2583,10 +2583,6 @@ fridolin: [dryly] Welche Alternativen hatten Sie mit derselben Figur?
 [fridolin-kb1ad3846]
 zeigt: Warum ist # matt?
 fridolin: [dryly] Warum ist das matt?
-
-[fridolin-k0114b320]
-zeigt: Mit # haben Sie ein Matt verpasst.
-fridolin: [dryly] Damit haben Sie ein Matt verpasst.
 
 [fridolin-k2f7a0791]
 zeigt: Nach Ihrer Wahl folgt Matt durch #.
@@ -2603,55 +2599,55 @@ fridolin: [dryly] Was antwortet Ihr Gegner auf diesen Zug?
 [fridolin-k25b1c535]
 fridolin: [dryly] Welche Züge kommen hier überhaupt in Frage?
 
-[fridolin-k0661494b]
-zeigt: Die gesuchte Figur hat genau # Zugmöglichkeiten. Welche wählen Sie?
-fridolin: [dryly] Die gesuchte Figur hat mehrere Zugmöglichkeiten. Welche wählen Sie?
+[fridolin-kf7368699]
+zeigt: Die richtige Figur hat # Felder zur Auswahl. Eines davon taugt etwas.
+fridolin: [dryly] Die richtige Figur hat mehrere Felder zur Auswahl. Eines davon taugt etwas.
 
-[fridolin-k5dc4b01a]
-fridolin: [dryly] Die gesuchte Figur hat nur eine Zugmöglichkeit. Welche Figur ist es?
+[fridolin-k5fa10373]
+fridolin: [dryly] Die richtige Figur hat nur einen einzigen Zug. Das erleichtert die Suche.
 
-[fridolin-kf4e87468]
-fridolin: [dryly] Mein Zug gibt Schach. Wie kann der König reagieren?
+[fridolin-kc5ab1531]
+fridolin: [dryly] Fang mit einem Schach an. Wohin kann der König dann noch?
 
-[fridolin-ke7920bd4]
-fridolin: [dryly] Ich würde schlagen. Was ist danach noch gedeckt?
+[fridolin-k06f6f17e]
+fridolin: [dryly] Ich würde hier etwas schlagen. Siehst du schon, was?
 
-[fridolin-k2ce334a4]
-fridolin: [dryly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+[fridolin-kb422ceab]
+fridolin: [dryly] Gesucht ist ein ganz ruhiger Zug. Welche Figur kann mehr helfen?
 
 [fridolin-k72a41de7]
 zeigt: Die Figur auf # ist dran.
 fridolin: [dryly] Diese Figur ist dran.
 
-[fridolin-kda5a9d12]
-zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
-fridolin: [dryly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+[fridolin-kba44aee8]
+zeigt: Der König kann noch auf # Felder. Welches Schach nimmt ihm alle weg?
+fridolin: [dryly] Der König kann noch fliehen. Welches Schach nimmt ihm alle Felder weg?
 
-[fridolin-k8bb01268]
-fridolin: [dryly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+[fridolin-k63a48085]
+fridolin: [dryly] Der König kann gar nicht mehr weg. Jetzt fehlt nur noch das Schach.
 
-[fridolin-ke0b81068]
-fridolin: [dryly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+[fridolin-k29872c13]
+fridolin: [dryly] Der König kann nur noch auf ein Feld. Welches Schach nimmt es ihm weg?
 
-[fridolin-k2398c2b5]
-zeigt: Nach # folgt # und das ist matt.
-fridolin: [dryly] Darauf folgt ein Schach, und das ist matt.
+[fridolin-kc3cae2c8]
+zeigt: Nach # kommt #, und du bist matt.
+fridolin: [dryly] Danach setzt dein Gegner dich matt.
 
-[fridolin-kc2111dbd]
-zeigt: Nach # folgt #. Die Dame auf # geht verloren.
-fridolin: [dryly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+[fridolin-kf4508a2a]
+zeigt: Nach # kommt #, und deine Dame ist weg.
+fridolin: [dryly] Danach schlägt dein Gegner zu, und Ihre Dame ist weg.
 
-[fridolin-k0fff5e45]
-zeigt: Nach # folgt #. Der Turm auf # geht verloren.
-fridolin: [dryly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+[fridolin-k9253cafe]
+zeigt: Nach # kommt #, und dein Turm ist weg.
+fridolin: [dryly] Danach schlägt dein Gegner zu, und Ihr Turm ist weg.
 
-[fridolin-k4fd70c18]
-zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
-fridolin: [dryly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+[fridolin-k462d66fb]
+zeigt: Nach # kommt #, und dein Läufer ist weg.
+fridolin: [dryly] Danach schlägt dein Gegner zu, und Ihr Läufer ist weg.
 
-[fridolin-k39f10f79]
-zeigt: Nach # folgt #. Der Springer auf # geht verloren.
-fridolin: [dryly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+[fridolin-k90f961ba]
+zeigt: Nach # kommt #, und dein Springer ist weg.
+fridolin: [dryly] Danach schlägt dein Gegner zu, und Ihr Springer ist weg.
 
 [fridolin-k6baeeed9]
 fridolin: [dryly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
@@ -2756,11 +2752,11 @@ irina: [coolly] Was hat der letzte Zug verändert?
 [irina-ke951aa5a]
 irina: [coolly] Was droht dir?
 
-[irina-kfc1371c5]
-irina: [coolly] Welche Figuren sind ungedeckt?
+[irina-kc4f0da60]
+irina: [coolly] Auf welche Figuren passt gerade niemand auf?
 
-[irina-kb01623d8]
-irina: [coolly] Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?
+[irina-ka894da20]
+irina: [coolly] Wo kannst du Schach geben, etwas schlagen oder etwas angreifen?
 
 [irina-ke100c8ce]
 irina: [coolly] Was kann dein Gegner danach tun?
@@ -2768,8 +2764,8 @@ irina: [coolly] Was kann dein Gegner danach tun?
 [irina-k87d7d8e3]
 irina: [coolly] Kannst du jetzt mattsetzen?
 
-[irina-kf37fe17e]
-irina: [coolly] Wo droht Matt im nächsten Zug?
+[irina-k2b337af5]
+irina: [coolly] Wo könnte dein Gegner dich gleich mattsetzen?
 
 [irina-ka7d3fb94]
 irina: [coolly] Was hat sich durch den letzten Zug verändert?
@@ -2786,11 +2782,11 @@ irina: [coolly] Wie könnte mein Gegner antworten?
 [irina-kc38fd019]
 irina: [coolly] Ist mein Zug danach sicher?
 
-[irina-k1c82d288]
-irina: [coolly] Welche Stellung möchtest du nach deinem Zug erreichen?
+[irina-k2dd0b925]
+irina: [coolly] Rechne weiter. Wie soll das Brett danach aussehen?
 
-[irina-k073208a6]
-irina: [coolly] Welche Stellung möchtest du nach dem Tausch erreichen?
+[irina-kcbe94e13]
+irina: [coolly] Rechne den Tausch zu Ende. Was steht danach noch da?
 
 [irina-kc67c951e]
 zeigt: Berechne die Antworten auf #. Wie viele legale Züge bleiben?
@@ -2803,58 +2799,58 @@ irina: [coolly] Gab es noch einen anderen Mattzug?
 [irina-kd1a7e6eb]
 irina: [coolly] Rechne voraus. Was ist die stärkste Antwort?
 
-[irina-k1f3d10b2]
-zeigt: Nach meinem Zug bleiben genau # legale Antworten. Zähl nach.
-irina: [coolly] Nach meinem Zug bleiben noch ein paar legale Antworten. Zähl nach.
+[irina-keb2fabb6]
+zeigt: Nach dem richtigen Zug hat dein Gegner noch # Antworten. Zähl nach.
+irina: [coolly] Nach dem richtigen Zug hat dein Gegner noch ein paar Antworten. Zähl nach.
 
-[irina-k43f40d54]
-irina: [coolly] Nach meinem Zug bleibt genau eine legale Antwort. Welche?
+[irina-kb6473ab8]
+irina: [coolly] Nach dem richtigen Zug hat dein Gegner nur noch eine Antwort. Welche?
 
-[irina-kf05ae4f0]
-irina: [coolly] Nach meinem Zug bleibt keine legale Antwort mehr.
+[irina-k9cbc840d]
+irina: [coolly] Nach dem richtigen Zug hat dein Gegner keine Antwort mehr.
 
-[irina-k371f0ea0]
-irina: [coolly] Mein Zug gibt Schach. Wie kann der König reagieren?
+[irina-kd8f5f149]
+irina: [coolly] Fang mit einem Schach an. Wohin kann der König dann noch?
 
-[irina-k874e19ec]
-irina: [coolly] Ich würde schlagen. Was ist danach noch gedeckt?
+[irina-kb069c826]
+irina: [coolly] Ich würde hier etwas schlagen. Siehst du schon, was?
 
-[irina-kb5dedd9c]
-irina: [coolly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+[irina-k5046de03]
+irina: [coolly] Gesucht ist ein ganz ruhiger Zug. Welche Figur kann mehr helfen?
 
 [irina-kf72d873f]
 zeigt: Die Figur auf # ist dran.
 irina: [coolly] Diese Figur ist dran.
 
-[irina-kbdf8399a]
-zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
-irina: [coolly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+[irina-k348902a0]
+zeigt: Der König kann noch auf # Felder. Welches Schach nimmt ihm alle weg?
+irina: [coolly] Der König kann noch fliehen. Welches Schach nimmt ihm alle Felder weg?
 
-[irina-k39f58d30]
-irina: [coolly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+[irina-k0cca168d]
+irina: [coolly] Der König kann gar nicht mehr weg. Jetzt fehlt nur noch das Schach.
 
-[irina-k449d74a0]
-irina: [coolly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+[irina-k581d9fdb]
+irina: [coolly] Der König kann nur noch auf ein Feld. Welches Schach nimmt es ihm weg?
 
-[irina-k546296cd]
-zeigt: Nach # folgt # und das ist matt.
-irina: [coolly] Darauf folgt ein Schach, und das ist matt.
+[irina-k0b768640]
+zeigt: Nach # kommt #, und du bist matt.
+irina: [coolly] Danach setzt dein Gegner dich matt.
 
-[irina-k62190c65]
-zeigt: Nach # folgt #. Die Dame auf # geht verloren.
-irina: [coolly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+[irina-k6c491c02]
+zeigt: Nach # kommt #, und deine Dame ist weg.
+irina: [coolly] Danach schlägt dein Gegner zu, und deine Dame ist weg.
 
-[irina-kdb20c15d]
-zeigt: Nach # folgt #. Der Turm auf # geht verloren.
-irina: [coolly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+[irina-ked5ede26]
+zeigt: Nach # kommt #, und dein Turm ist weg.
+irina: [coolly] Danach schlägt dein Gegner zu, und dein Turm ist weg.
 
-[irina-k6eaba840]
-zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
-irina: [coolly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+[irina-k5b16dfb3]
+zeigt: Nach # kommt #, und dein Läufer ist weg.
+irina: [coolly] Danach schlägt dein Gegner zu, und dein Läufer ist weg.
 
-[irina-k4fa409a1]
-zeigt: Nach # folgt #. Der Springer auf # geht verloren.
-irina: [coolly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+[irina-k83d84732]
+zeigt: Nach # kommt #, und dein Springer ist weg.
+irina: [coolly] Danach schlägt dein Gegner zu, und dein Springer ist weg.
 
 [irina-kbdac3181]
 irina: [coolly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
@@ -2976,9 +2972,9 @@ gustav: [warmly] Dein Fehler:
 zeigt: Ungenau war: #.
 gustav: [warmly] Ungenau war:
 
-[gustav-k46960d12]
-zeigt: In der Partie kam: #.
-gustav: [warmly] In der Partie kam:
+[gustav-k4fdd1459]
+zeigt: In der Partie kam ein anderer Zug: #.
+gustav: [warmly] In der Partie kam ein anderer Zug.
 
 [gustav-k642c411f]
 gustav: [warmly] Vergleiche, welche Felder beide Züge kontrollieren.
@@ -3505,9 +3501,9 @@ erna: [warmly] Dein Fehler:
 zeigt: Ungenau war: #.
 erna: [warmly] Ungenau war:
 
-[erna-k0cacd788]
-zeigt: In der Partie kam: #.
-erna: [warmly] In der Partie kam:
+[erna-k219721a7]
+zeigt: In der Partie kam ein anderer Zug: #.
+erna: [warmly] In der Partie kam ein anderer Zug.
 
 [erna-k816d11c5]
 erna: [warmly] Vergleiche, welche Felder beide Züge kontrollieren.
@@ -4034,9 +4030,9 @@ theo: [calmly] Dein Fehler:
 zeigt: Ungenau war: #.
 theo: [calmly] Ungenau war:
 
-[theo-kd3ede02a]
-zeigt: In der Partie kam: #.
-theo: [calmly] In der Partie kam:
+[theo-kd5402af1]
+zeigt: In der Partie kam ein anderer Zug: #.
+theo: [calmly] In der Partie kam ein anderer Zug.
 
 [theo-k308a3fe7]
 theo: [calmly] Vergleiche, welche Felder beide Züge kontrollieren.
@@ -4563,9 +4559,9 @@ fridolin: [dryly] Ihr Fehler:
 zeigt: Ungenau war: #.
 fridolin: [dryly] Ungenau war:
 
-[fridolin-kdd61d8df]
-zeigt: In der Partie kam: #.
-fridolin: [dryly] In der Partie kam:
+[fridolin-kd46e058c]
+zeigt: In der Partie kam ein anderer Zug: #.
+fridolin: [dryly] In der Partie kam ein anderer Zug.
 
 [fridolin-k5cb208ed]
 zeigt: Damit haben Sie das Matt verpasst: #.
@@ -5096,9 +5092,9 @@ irina: [coolly] Dein Fehler:
 zeigt: Ungenau war: #.
 irina: [coolly] Ungenau war:
 
-[irina-k023415d7]
-zeigt: In der Partie kam: #.
-irina: [coolly] In der Partie kam:
+[irina-k77ea6b04]
+zeigt: In der Partie kam ein anderer Zug: #.
+irina: [coolly] In der Partie kam ein anderer Zug.
 
 [irina-kab638134]
 irina: [coolly] Vergleiche, welche Felder beide Züge kontrollieren.
@@ -9379,8 +9375,14 @@ gustav: Zu viele Züge gebraucht.
 [gustav-k6877e86d]
 gustav: Prima! Das klang schon beim Aufsetzen richtig.
 
+[gustav-kd54b5c7d]
+gustav: Na so was! Den hätte ich nie gefunden.
+
 [gustav-k50a76d30]
 gustav: Geschafft! Dranbleiben ist auch eine Kunst.
+
+[gustav-k90f47380]
+gustav: Da ist der richtige Klang! Gut drangeblieben.
 
 [gustav-k3ea02cf8]
 gustav: Schön gelöst! Und zuhören kannst du auch.
@@ -10168,9 +10170,6 @@ gustav: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
 [gustav-kf7d592c3]
 gustav: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[gustav-k985bff9f]
-gustav: Na gut, das scheint auch okay zu sein.
-
 [gustav-kd0f2cfe8]
 gustav: Ich prüfe deinen Zug …
 
@@ -10212,29 +10211,123 @@ gustav: Damit kommt eine Figur ins Spiel.
 zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
 gustav: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
 
-[gustav-kbced28fd]
-gustav: Sieh dir den König an. Kannst du mattsetzen?
+[gustav-k03974518]
+gustav: Hör mal, der König wird ganz leise. Da ist ein Matt drin!
 
-[gustav-ke2a72096]
-gustav: Da liegt etwas auf dem Brett. Welche Chance hast du?
+[gustav-k8732747f]
+gustav: Warte, warte! Der König kommt da nicht mehr raus. Siehst du das Matt?
 
-[gustav-k4c47ca3e]
-gustav: Lass ihn reagieren. Wie gewinnst du ein Tempo?
+[gustav-k31d23e60]
+gustav: Da knarzt was auf dem Brett. Ich glaube, da kannst du was gewinnen!
 
-[gustav-k02df12cf]
-gustav: Dein Gegner hat etwas vor. Was droht dir?
+[gustav-kdb8b9f16]
+gustav: Oh, hast du das gehört? Da hat dein Gegner was liegen lassen.
 
-[gustav-k2b573757]
-gustav: Stell dir das Brett danach vor. Lohnt sich der Tausch?
+[gustav-k50fdcf03]
+gustav: Klopf mal kräftig an! Bei welchem Zug muss dein Gegner aufmachen?
 
-[gustav-kd161f7fc]
-gustav: Welche Figur hilft noch nicht richtig mit?
+[gustav-k1ba057ee]
+gustav: Da hat sich was verändert, ich hör’s genau. Was will dein Gegner als Nächstes?
 
-[gustav-k5f941f12]
-gustav: Schau auf deine Bauern. Welcher kommt durch?
+[gustav-kbee656df]
+gustav: Zweimal klack, und das Brett sieht ganz anders aus. Gefällt es dir dann besser?
 
-[gustav-kc1cd2283]
-gustav: Fang vorne an. Welche Züge würdest du prüfen?
+[gustav-k2b4337fe]
+gustav: Von einer Figur hab ich noch gar nichts gehört. Welche ist das?
+
+[gustav-k3a554f99]
+gustav: Hörst du die kleinen Schritte? Da läuft ein Bauer nach ganz vorn!
+
+[gustav-kd303993c]
+gustav: Fass in Gedanken mal jede Figur an. Welche fühlt sich gut an?
+
+[gustav-k9f1ed5a8]
+gustav: Tapp, tapp, wohin schleicht sich der König gleich?
+
+[gustav-k67435663]
+gustav: Bei einer fremden Figur ist es so still. Da passt keiner auf!
+
+[gustav-k3b90c7d2]
+gustav: Tipp mal in Gedanken alles an, was du erreichen kannst. Wo wackelt es?
+
+[gustav-k59042860]
+gustav: Eine von deinen Figuren zittert. Hörst du, welche?
+
+[gustav-k91085d98]
+gustav: Such einen Zug, bei dem dein Gegner zusammenzuckt.
+
+[gustav-k6d1f3c09]
+gustav: Zähl die Klacks mit. Einmal du, einmal dein Gegner, und dann?
+
+[gustav-kb74d1e9a]
+gustav: In der Mitte ist am meisten los. Wer möchte da noch hin?
+
+[gustav-kb3b06e47]
+gustav: Noch ein paar Klacks, und dein Bauer ist ganz vorn. Zähl mal mit!
+
+[gustav-kab378153]
+gustav: Klopf beim König an! Ein Schach macht ordentlich Lärm.
+
+[gustav-k436a168b]
+gustav: Ich glaube, gleich klackt es doppelt. Da kannst du was schlagen!
+
+[gustav-k6445456b]
+gustav: Oh, da hat dir jemand was weggenommen! Das holst du dir aber wieder.
+
+[gustav-ke840b03d]
+gustav: Na komm, wir hören uns die Lösung zusammen an. Magst du?
+
+[gustav-ka358ff27]
+gustav: Hm, das klang noch nicht richtig.
+
+[gustav-kc61f814e]
+gustav: Oh, knapp daneben ist auch vorbei! Das kenn ich gut.
+
+[gustav-k198ca22a]
+gustav: Den Klang kenn ich doch! So hast du in der Partie auch gezogen.
+
+[gustav-k06cb96e4]
+gustav: Ui, da wartet schon jemand auf deine Figur!
+
+[gustav-kd742b244]
+gustav: Erst klackt es bei dir, dann drüben. Und danach liegt was frei!
+
+[gustav-k0024c61b]
+gustav: Ha! Diesmal klingt es richtig.
+
+[gustav-k00a09104]
+gustav: Klingt anders, klingt aber auch gut!
+
+[gustav-k7a64967c]
+gustav: Die Figur da ruft doch schon ganz laut! Nimm sie mal in die Hand.
+
+[gustav-kaf71d5e4]
+gustav: Es geht noch weiter! Hörst du schon den nächsten Zug?
+
+[gustav-k2db5612c]
+gustav: Oh weh, bei deinem König geht gleich das Licht aus!
+
+[gustav-k3c7cffc2]
+gustav: Auweia, das gibt gleich einen lauten Klack!
+
+[gustav-ka0ce325c]
+gustav: Oh! Da freut sich jemand auf der anderen Seite.
+
+[gustav-k83cc1946]
+gustav: Hoppla, da war ein Klacken zu viel. Deine Dame steht jetzt ganz allein.
+
+[gustav-ka835be28]
+gustav: Hoppla, da war ein Klacken zu viel. Dein Turm steht jetzt ganz allein.
+
+[gustav-ka542b58b]
+gustav: Hoppla, da war ein Klacken zu viel. Dein Läufer steht jetzt ganz allein.
+
+[gustav-k42dae664]
+gustav: Hoppla, da war ein Klacken zu viel. Dein Springer steht jetzt ganz allein.
+
+[gustav-k1eb3b1f2]
+zeigt: Dein Gegner hat aber eine gute Antwort: #.
+gustav: Dein Gegner hat aber eine gute Antwort.
 
 [gustav-kf6adf3cb]
 gustav: Das sieht erst einmal gut aus.
@@ -10244,42 +10337,6 @@ gustav: Das hält auch nach der Antwort. Rechne noch einen Zug weiter, da ist me
 
 [gustav-ke39a303c]
 gustav: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
-
-[gustav-ka453fbd6]
-gustav: Auch ein Tausch kann der Anfang sein. Was kannst du schlagen, wenn er zurückgenommen hat?
-
-[gustav-kf6e075eb]
-gustav: Schau mal, du könntest Schach geben.
-
-[gustav-k75a366fb]
-gustav: Schau mal, du könntest etwas schlagen.
-
-[gustav-k344e8f32]
-gustav: Soll ich dir die Lösung zeigen? Wir gehen sie Zug für Zug durch.
-
-[gustav-kaf194423]
-gustav: Zähl nach, wohin der König noch fliehen kann.
-
-[gustav-k678b12a6]
-gustav: Welche Figur deines Gegners ist ungedeckt?
-
-[gustav-k601f021d]
-gustav: Welche Figuren deines Gegners kannst du angreifen oder schlagen?
-
-[gustav-k2d84a435]
-gustav: Welche deiner Figuren ist angegriffen?
-
-[gustav-ke460f945]
-gustav: Welcher Zug droht etwas, auf das dein Gegner reagieren muss?
-
-[gustav-kdef6a516]
-gustav: Zähl nach, wer auf dem Feld wie oft schlagen kann.
-
-[gustav-kd314cf38]
-gustav: Such für jede Figur das beste Feld.
-
-[gustav-k25830cd3]
-gustav: Wie viele Züge braucht dein Bauer bis zur letzten Reihe?
 
 [gustav-kbaab0fcb]
 gustav: Dabei war hier ein Matt möglich.
@@ -10419,9 +10476,9 @@ gustav: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
 [gustav-k92a6a32c]
 gustav: Prüfe Schachs, Schläge und Drohungen, bevor du ziehst.
 
-[gustav-kddd4deab]
-zeigt: In der Übung: #.
-gustav: Jetzt gespielt:
+[gustav-kcd09e55d]
+zeigt: Und schon ist es vorbei: #.
+gustav: Und schon ist es vorbei.
 
 [gustav-ka8f6acaa]
 gustav: Richtig!
@@ -12170,8 +12227,14 @@ erna: Zu viele Züge gebraucht.
 [erna-k298adccd]
 erna: Fein gemacht, Kind! Das saß gleich.
 
+[erna-k3fdfdd98]
+erna: Ach, ist der schön! Dafür gibt es ein Stück Kuchen.
+
 [erna-kf737cec8]
 erna: Na siehst du, Kind. Noch mal hingeschaut, und da war es.
+
+[erna-k22a7b4ae]
+erna: Siehst du, Kind, Geduld zahlt sich aus.
 
 [erna-kfe4c78da]
 erna: Mit einem kleinen Schubs ging es doch wunderbar.
@@ -12959,9 +13022,6 @@ erna: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
 [erna-k2fd9da49]
 erna: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[erna-k4d29a551]
-erna: Na gut, das scheint auch okay zu sein.
-
 [erna-k5f9f8762]
 erna: Ich prüfe deinen Zug …
 
@@ -13003,29 +13063,123 @@ erna: Damit kommt eine Figur ins Spiel.
 zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
 erna: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
 
-[erna-k2f98badc]
-erna: Ganz in Ruhe, Kind. Kannst du mattsetzen?
+[erna-k4851c9b5]
+erna: Lass dir Zeit, Kind. Der König sitzt schon in der Falle.
 
-[erna-k4bf2c5c1]
-erna: Welche Chance hast du hier, Kind?
+[erna-kfc07bb46]
+erna: Nicht so schnell! Schau noch mal zum König, du kannst gleich gewinnen.
 
-[erna-k5cfcf269]
-erna: Womit gewinnst du ein Tempo, Kind?
+[erna-k89476729]
+erna: Schau mal, Kind, da liegt etwas für dich bereit.
 
-[erna-k32fb96b7]
-erna: Vorsicht, Kind. Was droht dir?
+[erna-k24e0fc7c]
+erna: Dein Gegner hat nicht aufgeräumt. Hol dir ruhig, was da herumliegt.
 
-[erna-ke5e77e9d]
-erna: Lohnt sich der Tausch, Kind?
+[erna-k7100e16c]
+erna: Gib deinem Gegner mal was zu tun, Kind. Dann hast du Ruhe.
 
-[erna-kfee2d043]
-erna: Welche deiner Figuren steht noch nicht gut, Kind?
+[erna-k629c6e6f]
+erna: Bevor du ziehst: Ist bei dir zu Hause alles sicher?
 
-[erna-k86fbcedb]
-erna: Welcher Bauer kommt durch, Kind?
+[erna-k6404b0c5]
+erna: Gibst du was her, Kind, dann muss auch was zurückkommen.
 
-[erna-k84750ce7]
-erna: Schau dich in Ruhe um, Kind. Welche Züge würdest du prüfen?
+[erna-k8f814875]
+erna: Eine Figur sitzt noch in der Ecke, Kind. Hol sie doch dazu.
+
+[erna-k4403293e]
+erna: Da will ein kleiner Bauer groß werden, Kind. Hilf ihm dabei.
+
+[erna-kfda77918]
+erna: Schau dich in Ruhe um, Kind. Der richtige Zug läuft dir nicht weg.
+
+[erna-k3372f6c4]
+erna: Mach dem König alle Türen zu, Kind. Welche steht noch offen?
+
+[erna-kced4d8cf]
+erna: Da steht jemand ganz ohne Freunde da, Kind. Siehst du, wer?
+
+[erna-k9b333680]
+erna: Schau dir die Figuren drüben an, Kind. Welche steht nicht gut?
+
+[erna-k4f814e9a]
+erna: Zähl deine Lieben durch, Kind. Wer braucht gerade Hilfe?
+
+[erna-k5a48517a]
+erna: Womit kannst du drüben ein bisschen Unruhe machen, Kind?
+
+[erna-k6f9ee3ff]
+erna: Leg beides auf den Küchentisch, Kind. Was ist mehr wert?
+
+[erna-kf3aa596d]
+erna: Such ihr ein schönes Plätzchen, Kind. Eins mit guter Aussicht.
+
+[erna-k8ba090b5]
+erna: Mach dem Kleinen den Weg frei, Kind. Weit hat er es nicht mehr.
+
+[erna-k0d23d5d9]
+erna: Sag dem König mal guten Tag, Kind. Mit einem Schach.
+
+[erna-k8eef1838]
+erna: Greif ruhig zu, Kind. Hier darfst du etwas nehmen.
+
+[erna-k104aafa4]
+erna: Na, so geht das aber nicht. Hol dir die Figur ruhig zurück.
+
+[erna-k8a79dc78]
+erna: Soll ich es dir zeigen, Kind? Wir gehen es gemütlich zusammen durch.
+
+[erna-k9c7d6806]
+erna: Noch nicht ganz, Kind. Lass dir ruhig Zeit.
+
+[erna-k7b20be02]
+erna: Macht nichts, das passiert jedem. Schau noch mal hin.
+
+[erna-k5e2155a7]
+erna: Den Zug hatten wir schon, Kind. Probier diesmal etwas anderes.
+
+[erna-k02f267b6]
+erna: Vorsicht, Kind, dort ist deine Figur nicht sicher.
+
+[erna-kb449053c]
+erna: Tausch ruhig erst einmal, Kind. Und dann schau, was offen liegt.
+
+[erna-ka3f47d7a]
+erna: Na also, Kind! Aus Fehlern wird man eben doch klug.
+
+[erna-kfddafef6]
+erna: Der ist auch gut, Kind. Viele Wege führen nach Hause.
+
+[erna-k5287227e]
+erna: Die leuchtende Figur ist es, Kind. Jetzt schaffst du es bestimmt.
+
+[erna-k0152c617]
+erna: Schön, Kind. Und wie geht es weiter?
+
+[erna-k44d904aa]
+erna: Halt, Kind, pass auf deinen König auf! Sonst ist gleich alles vorbei.
+
+[erna-k3717cfc8]
+erna: Ach je, Kind, da hast du was übersehen.
+
+[erna-ke13bfcdf]
+erna: Vorsicht, da passt drüben jemand gut auf!
+
+[erna-kdab124bf]
+erna: Ach du liebe Zeit, deine Dame friert ja da draußen. Auf die passt gerade keiner auf.
+
+[erna-kd68b19f8]
+erna: Ach du liebe Zeit, dein Turm friert ja da draußen. Auf den passt gerade keiner auf.
+
+[erna-k2565e85b]
+erna: Ach du liebe Zeit, dein Läufer friert ja da draußen. Auf den passt gerade keiner auf.
+
+[erna-k130621fc]
+erna: Ach du liebe Zeit, dein Springer friert ja da draußen. Auf den passt gerade keiner auf.
+
+[erna-k0990bf18]
+zeigt: Dein Gegner hat aber eine gute Antwort: #.
+erna: Dein Gegner hat aber eine gute Antwort.
 
 [erna-k975fc9e1]
 erna: Das sieht erst einmal gut aus.
@@ -13035,42 +13189,6 @@ erna: Das hält auch nach der Antwort. Rechne noch einen Zug weiter, da ist mehr
 
 [erna-kd5f397ba]
 erna: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
-
-[erna-ke16654b0]
-erna: Auch ein Tausch kann der Anfang sein. Was kannst du schlagen, wenn er zurückgenommen hat?
-
-[erna-k2d5bb109]
-erna: Schau mal, du könntest Schach geben.
-
-[erna-k520d3329]
-erna: Schau mal, du könntest etwas schlagen.
-
-[erna-kec865a18]
-erna: Soll ich dir die Lösung zeigen? Wir gehen sie Zug für Zug durch.
-
-[erna-k35649415]
-erna: Zähl nach, wohin der König noch fliehen kann.
-
-[erna-k64e979fc]
-erna: Welche Figur deines Gegners ist ungedeckt?
-
-[erna-k82f54417]
-erna: Welche Figuren deines Gegners kannst du angreifen oder schlagen?
-
-[erna-k25758a97]
-erna: Welche deiner Figuren ist angegriffen?
-
-[erna-kf8705ccf]
-erna: Welcher Zug droht etwas, auf das dein Gegner reagieren muss?
-
-[erna-kb04e2d8c]
-erna: Zähl nach, wer auf dem Feld wie oft schlagen kann.
-
-[erna-kc7d4b59e]
-erna: Such für jede Figur das beste Feld.
-
-[erna-k23e09471]
-erna: Wie viele Züge braucht dein Bauer bis zur letzten Reihe?
 
 [erna-k3496b4c5]
 erna: Dabei war hier ein Matt möglich.
@@ -13210,9 +13328,9 @@ erna: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
 [erna-k3fc26e0a]
 erna: Prüfe Schachs, Schläge und Drohungen, bevor du ziehst.
 
-[erna-k12e7bc49]
-zeigt: In der Übung: #.
-erna: Jetzt gespielt:
+[erna-k3db620bf]
+zeigt: Und schon ist es vorbei: #.
+erna: Und schon ist es vorbei.
 
 [erna-k7a72b2dc]
 erna: Richtig!
@@ -14961,8 +15079,14 @@ theo: Zu viele Züge gebraucht.
 [theo-kfd029ff0]
 theo: Sauber gerechnet. Genau so.
 
+[theo-k31c302ad]
+theo: Stark! Wie bist du denn darauf gekommen?
+
 [theo-k9c74d215]
 theo: Den Fehler selbst berichtigt. Das zählt.
+
+[theo-k7e71fb0c]
+theo: Da ist er! Der zweite Blick lohnt sich.
 
 [theo-k6c0028d8]
 theo: Gelöst, mit Tipp. Beim nächsten Mal erst selbst suchen.
@@ -15750,9 +15874,6 @@ theo: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
 [theo-kf95a433b]
 theo: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[theo-k08ce14c7]
-theo: Na gut, das scheint auch okay zu sein.
-
 [theo-k20fc9560]
 theo: Ich prüfe deinen Zug …
 
@@ -15794,23 +15915,123 @@ theo: Damit kommt eine Figur ins Spiel.
 zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
 theo: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
 
-[theo-kdec595c7]
-theo: Kannst du mattsetzen?
+[theo-kbc243fc4]
+theo: Der König wackelt schon. Wie machst du ihn matt?
 
-[theo-k264cf2f9]
-theo: Welche Chance hast du hier?
+[theo-k723ae449]
+theo: Halt, da geht mehr! Ein Zug, und die Partie ist vorbei. Findest du ihn?
 
-[theo-ka4c8dac8]
-theo: Wie gewinnst du ein Tempo?
+[theo-k3d4fec04]
+theo: Da ist was zu holen. Siehst du schon, was?
 
-[theo-k0f908141]
-theo: Lohnt sich der Tausch?
+[theo-k55db8a3f]
+theo: Dein Gegner war kurz unaufmerksam. Was machst du daraus?
 
-[theo-kbb3d4d39]
-theo: Welche Figur steht noch nicht gut?
+[theo-k28aaae28]
+theo: Wie bringst du deinen Gegner dazu, dass er reagieren muss?
 
-[theo-k426358cf]
-theo: Welcher Bauer kommt durch?
+[theo-kb175de4e]
+theo: Versetz dich mal in deinen Gegner. Was würdest du jetzt spielen?
+
+[theo-kf68246a5]
+theo: Hand aufs Herz: Würdest du hier tauschen?
+
+[theo-k67d9fe3b]
+theo: Welche deiner Figuren langweilt sich gerade?
+
+[theo-kb98c25db]
+theo: Welcher Bauer hat die beste Chance, eine Dame zu werden?
+
+[theo-kb8578d17]
+theo: Was fällt dir als Erstes ein? Und was als Zweites?
+
+[theo-ka48377a1]
+theo: Wohin könnte der König noch weglaufen?
+
+[theo-k2c69aabb]
+theo: Auf welche Figur deines Gegners passt gerade niemand auf?
+
+[theo-k9a970438]
+theo: Welche Figuren kannst du angreifen? Und gehen vielleicht zwei auf einmal?
+
+[theo-kb422dd82]
+theo: Welche von deinen Figuren könnte dein Gegner gleich schlagen?
+
+[theo-k3013455f]
+theo: Bei welchem Zug kann dein Gegner nicht einfach weiterspielen?
+
+[theo-k8e0a3286]
+theo: Spiel den Tausch im Kopf durch. Wer schlägt als Letzter?
+
+[theo-kf6c525f1]
+theo: Wo hätte sie mehr zu tun? Probier es in Gedanken aus.
+
+[theo-k19a33585]
+theo: Was steht deinem Bauern noch im Weg?
+
+[theo-k87f2e062]
+theo: Was passiert eigentlich, wenn du Schach gibst?
+
+[theo-k1e0c7190]
+theo: Was kannst du hier alles schlagen? Eins davon lohnt sich.
+
+[theo-k71fccdfd]
+theo: Das lässt du nicht auf dir sitzen, oder? Schlag zurück!
+
+[theo-k3af0d81d]
+theo: Wollen wir es uns zusammen ansehen? Zug für Zug?
+
+[theo-kf57152ef]
+theo: Der war es noch nicht. Was war deine Idee dabei?
+
+[theo-k19ffc50e]
+theo: Interessant, aber da geht noch mehr.
+
+[theo-k18ed0e9c]
+theo: Das war dein Zug aus der Partie. Diesmal suchen wir was Besseres.
+
+[theo-k5f041fef]
+theo: Schau mal, wer da alles hinschlagen kann. Das kostet dich etwas.
+
+[theo-kf0086776]
+theo: Fang mit einem Tausch an. Was kannst du danach schlagen?
+
+[theo-ke7148d43]
+theo: Ja, genau der! Den vergisst du nicht mehr.
+
+[theo-k3a04b4dc]
+theo: Oh, der geht auch! Den hatte ich gar nicht auf dem Zettel.
+
+[theo-k02fcb6f4]
+theo: Schau dir mal die leuchtende Figur an. Was kann die alles?
+
+[theo-kc55950a9]
+theo: Und jetzt? Dein Gegner hat geantwortet.
+
+[theo-k167a93d0]
+theo: Moment, und was ist mit deinem König? Danach bist du matt.
+
+[theo-k8b380a69]
+theo: Moment, was macht dein Gegner jetzt?
+
+[theo-k0d57c344]
+theo: Hübsche Idee, aber sie hat einen Haken.
+
+[theo-kff6bdf6f]
+theo: Moment, guck mal auf deine Dame. Die kriegt dein Gegner umsonst, oder?
+
+[theo-k19ac20fd]
+theo: Moment, guck mal auf deinen Turm. Den kriegt dein Gegner umsonst, oder?
+
+[theo-kaa816b76]
+theo: Moment, guck mal auf deinen Läufer. Den kriegt dein Gegner umsonst, oder?
+
+[theo-k39118119]
+theo: Moment, guck mal auf deinen Springer. Den kriegt dein Gegner umsonst, oder?
+
+[theo-k939f07aa]
+zeigt: Dein Gegner hat aber eine gute Antwort: #.
+theo: Dein Gegner hat aber eine gute Antwort.
 
 [theo-k27f3e653]
 theo: Das sieht erst einmal gut aus.
@@ -15820,42 +16041,6 @@ theo: Das hält auch nach der Antwort. Rechne noch einen Zug weiter, da ist mehr
 
 [theo-k127fa504]
 theo: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
-
-[theo-k684a997e]
-theo: Auch ein Tausch kann der Anfang sein. Was kannst du schlagen, wenn er zurückgenommen hat?
-
-[theo-kd99bf4a3]
-theo: Schau mal, du könntest Schach geben.
-
-[theo-k7f7decf3]
-theo: Schau mal, du könntest etwas schlagen.
-
-[theo-k854b742a]
-theo: Soll ich dir die Lösung zeigen? Wir gehen sie Zug für Zug durch.
-
-[theo-k20ba3ccb]
-theo: Zähl nach, wohin der König noch fliehen kann.
-
-[theo-k5f20095e]
-theo: Welche Figur deines Gegners ist ungedeckt?
-
-[theo-kb35cee95]
-theo: Welche Figuren deines Gegners kannst du angreifen oder schlagen?
-
-[theo-k44ae711d]
-theo: Welche deiner Figuren ist angegriffen?
-
-[theo-k5b9dae8d]
-theo: Welcher Zug droht etwas, auf das dein Gegner reagieren muss?
-
-[theo-k52ed4a4e]
-theo: Zähl nach, wer auf dem Feld wie oft schlagen kann.
-
-[theo-k0dd40b50]
-theo: Such für jede Figur das beste Feld.
-
-[theo-kd83869fb]
-theo: Wie viele Züge braucht dein Bauer bis zur letzten Reihe?
 
 [theo-k07d59ec3]
 theo: Dabei war hier ein Matt möglich.
@@ -15995,9 +16180,9 @@ theo: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
 [theo-kc6e79794]
 theo: Prüfe Schachs, Schläge und Drohungen, bevor du ziehst.
 
-[theo-k6188f6b3]
-zeigt: In der Übung: #.
-theo: Jetzt gespielt:
+[theo-kde394b35]
+zeigt: Und schon ist es vorbei: #.
+theo: Und schon ist es vorbei.
 
 [theo-kac8d84b2]
 theo: Richtig!
@@ -17746,8 +17931,14 @@ fridolin: Zu viele Züge gebraucht.
 [fridolin-kcbf76bbc]
 fridolin: Korrekt. Ich habe ausnahmsweise nichts zu beanstanden.
 
+[fridolin-k8c826696]
+fridolin: Gut. Ich habe den Haken gesucht und keinen gefunden.
+
 [fridolin-k6e526f72]
 fridolin: Richtig, wenn auch mit einem Umweg.
+
+[fridolin-kbe55cfcf]
+fridolin: Na bitte. Auch der längere Weg führt ans Ziel.
 
 [fridolin-k46bdab62]
 fridolin: Gelöst. Einen Teil davon rechne ich mir selbst an.
@@ -18535,9 +18726,6 @@ fridolin: Der Gegner schlägt zurück, aber Sie gewinnen mehr, als Sie hergeben.
 [fridolin-k14b52e88]
 fridolin: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[fridolin-k4b9616d0]
-fridolin: Na gut, das scheint auch okay zu sein.
-
 [fridolin-k111b0d74]
 fridolin: Ich prüfe Ihren Zug …
 
@@ -18579,29 +18767,123 @@ fridolin: Damit kommt eine Figur ins Spiel.
 zeigt: Vergleichen Sie # und #. Was antwortet Ihr Gegner jeweils?
 fridolin: Vergleichen Sie beide Züge. Was antwortet Ihr Gegner jeweils?
 
-[fridolin-kc95f0b90]
-fridolin: Können Sie hier mattsetzen?
+[fridolin-k18b34f49]
+fridolin: Der König hat Sorgen. Vergrößern Sie sie bitte, bis er matt ist.
 
-[fridolin-kc345be00]
-fridolin: Welche Chance haben Sie hier?
+[fridolin-kda3167ac]
+fridolin: Sie könnten jetzt gewinnen. Es dauert genau einen Zug.
 
-[fridolin-k060ad349]
-fridolin: Wie gewinnen Sie hier ein Tempo?
+[fridolin-k15fb8ac6]
+fridolin: Ihr Gegner war großzügig. Finden Sie heraus, wo.
 
-[fridolin-k13e329fd]
-fridolin: Was droht Ihnen hier?
+[fridolin-kadaf355a]
+fridolin: Hier wird etwas verschenkt. Man müsste es nur bemerken.
 
-[fridolin-k74e561ba]
-fridolin: Lohnt sich der Tausch für Sie?
+[fridolin-kfbd54159]
+fridolin: Stellen Sie Ihrem Gegner eine Frage, die er beantworten muss.
 
-[fridolin-kdce4c4eb]
-fridolin: Welche Ihrer Figuren steht noch nicht gut?
+[fridolin-kf98e32a8]
+fridolin: Ihr Gegner zieht nicht aus Langeweile. Was hat er vor?
 
-[fridolin-ka8013336]
-fridolin: Welcher Ihrer Bauern kommt durch?
+[fridolin-k9bc9d524]
+fridolin: Ein Tausch ist kein Gefallen. Was haben Sie davon?
 
-[fridolin-kc22e601a]
-fridolin: Welche Züge würden Sie prüfen?
+[fridolin-kea3bbf9a]
+fridolin: Eine Ihrer Figuren macht Urlaub. Beenden Sie ihn.
+
+[fridolin-k430e8c81]
+fridolin: Einer Ihrer Bauern strebt nach Höherem. Stehen Sie ihm nicht im Weg.
+
+[fridolin-kf5fae53e]
+fridolin: Sie haben die Wahl. Nehmen Sie ruhig den besseren Zug.
+
+[fridolin-k623e284c]
+fridolin: Der König sucht einen Ausgang. Finden Sie ihn vor ihm.
+
+[fridolin-k5435dcd3]
+fridolin: Eine Figur Ihres Gegners hat keinen Schutz. Wie bedauerlich für ihn.
+
+[fridolin-k529f8dc1]
+fridolin: Sehen Sie sich an, was Ihr Gegner alles bewachen muss. Es ist zu viel.
+
+[fridolin-kc3705b28]
+fridolin: Eine Ihrer Figuren steht auf der Speisekarte. Nehmen Sie sie herunter.
+
+[fridolin-k9cb5e8ee]
+fridolin: Machen Sie Ihrem Gegner Arbeit. Er hat es verdient.
+
+[fridolin-k7155d4ca]
+fridolin: Führen Sie Buch. Was geben Sie aus, und was nehmen Sie ein?
+
+[fridolin-kb11b151a]
+fridolin: Eine Figur am Rand sieht wenig. Das gilt übrigens auch für Menschen.
+
+[fridolin-k31dbbe7d]
+fridolin: Rechnen Sie nach, ob ihn noch jemand einholt. Ich habe da Zweifel.
+
+[fridolin-k310419b7]
+fridolin: Ein Schach wäre jetzt unhöflich. Und genau richtig.
+
+[fridolin-k6035db77]
+fridolin: Es ist angerichtet. Schlagen Sie zu.
+
+[fridolin-k2fe1b38e]
+fridolin: Ihr Gegner hat sich bedient. Bedienen Sie sich ebenfalls.
+
+[fridolin-k0491cb8f]
+fridolin: Soll ich es Ihnen zeigen? Ich verrate es auch niemandem.
+
+[fridolin-k3fd15367]
+fridolin: Nein. Aber der Versuch ehrt Sie.
+
+[fridolin-kc5271e9a]
+fridolin: Das war es leider nicht. Ich hatte kurz Hoffnung.
+
+[fridolin-ke5283666]
+fridolin: Diesen Zug kennen wir aus Ihrer Partie. Er ist seitdem nicht besser geworden.
+
+[fridolin-kb3f9ccac]
+fridolin: Dort wird Ihre Figur geschlagen. Das ließe sich vermeiden.
+
+[fridolin-k93bda5ea]
+fridolin: Beginnen Sie mit einem Tausch. Interessant wird es erst danach.
+
+[fridolin-k5335da9f]
+fridolin: Richtig. Warum nicht gleich so?
+
+[fridolin-k1c53ab88]
+fridolin: Nicht mein Zug, aber ebenso gut. Ich sage das ungern.
+
+[fridolin-ke56759c2]
+fridolin: Diese Figur zieht. Wohin, das überlasse ich Ihnen.
+
+[fridolin-kb7235bda]
+fridolin: Soweit richtig. Bringen Sie es bitte zu Ende.
+
+[fridolin-kf730ad88]
+fridolin: Danach sind Sie matt. Das wäre schade um den Nachmittag.
+
+[fridolin-k96450166]
+fridolin: Darauf hat Ihr Gegner gewartet.
+
+[fridolin-kde4382af]
+fridolin: Mutig. Leider auch teuer.
+
+[fridolin-kde1541c5]
+fridolin: Ihre Dame steht dort recht einsam. Ihr Gegner wird sich bedanken.
+
+[fridolin-kfa01a431]
+fridolin: Ihr Turm steht dort recht einsam. Ihr Gegner wird sich bedanken.
+
+[fridolin-k15d10e0a]
+fridolin: Ihr Läufer steht dort recht einsam. Ihr Gegner wird sich bedanken.
+
+[fridolin-k751bf6b5]
+fridolin: Ihr Springer steht dort recht einsam. Ihr Gegner wird sich bedanken.
+
+[fridolin-k31b53f7c]
+zeigt: Ihr Gegner hat aber eine gute Antwort: #.
+fridolin: Ihr Gegner hat aber eine gute Antwort.
 
 [fridolin-k94217e98]
 fridolin: Das sieht erst einmal gut aus.
@@ -18611,42 +18893,6 @@ fridolin: Das hält auch nach der Antwort. Rechnen Sie noch einen Zug weiter, da
 
 [fridolin-k4fc121bd]
 fridolin: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
-
-[fridolin-k7c0e2b7f]
-fridolin: Auch ein Tausch kann der Anfang sein. Was können Sie schlagen, wenn er zurückgenommen hat?
-
-[fridolin-k70196b83]
-fridolin: Schauen Sie mal, Sie könnten Schach geben.
-
-[fridolin-k75309e93]
-fridolin: Schauen Sie mal, Sie könnten etwas schlagen.
-
-[fridolin-k611d644c]
-fridolin: Soll ich Ihnen die Lösung zeigen? Wir gehen sie Zug für Zug durch.
-
-[fridolin-k25676d32]
-fridolin: Zählen Sie nach, wohin der König noch fliehen kann.
-
-[fridolin-k57c7c534]
-fridolin: Welche Figur Ihres Gegners ist ungedeckt?
-
-[fridolin-k57672a93]
-fridolin: Welche Figuren Ihres Gegners können Sie angreifen oder schlagen?
-
-[fridolin-k0e239a9d]
-fridolin: Welche Ihrer Figuren ist angegriffen?
-
-[fridolin-kb22a7a97]
-fridolin: Welcher Zug droht etwas, auf das Ihr Gegner reagieren muss?
-
-[fridolin-k2c1e4e9b]
-fridolin: Zählen Sie nach, wer auf dem Feld wie oft schlagen kann.
-
-[fridolin-k600883fb]
-fridolin: Suchen Sie für jede Figur das beste Feld.
-
-[fridolin-k281e9321]
-fridolin: Wie viele Züge braucht Ihr Bauer bis zur letzten Reihe?
 
 [fridolin-k095e34aa]
 fridolin: Dabei war hier ein Matt möglich.
@@ -18786,9 +19032,9 @@ fridolin: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
 [fridolin-kf5a83de6]
 fridolin: Prüfen Sie Schachs, Schläge und Drohungen, bevor Sie ziehen.
 
-[fridolin-k5938aa56]
-zeigt: In der Übung: #.
-fridolin: Jetzt gespielt:
+[fridolin-k3c105fb4]
+zeigt: Und schon ist es vorbei: #.
+fridolin: Und schon ist es vorbei.
 
 [fridolin-k40692a5d]
 fridolin: Richtig!
@@ -20537,8 +20783,14 @@ irina: Zu viele Züge gebraucht.
 [irina-kddb9bd78]
 irina: Gut. Keine Umwege.
 
+[irina-k8c63966f]
+irina: Sauber. Den hätte ich auch gespielt.
+
 [irina-kdb024152]
 irina: Gelöst. Erst prüfen, dann ziehen.
+
+[irina-k60481dcf]
+irina: Richtig. Nächstes Mal beim ersten Versuch.
 
 [irina-kad80a0fc]
 irina: Gelöst, mit Hilfe. Im Turnier hilft niemand.
@@ -21326,9 +21578,6 @@ irina: Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.
 [irina-k9524d740]
 irina: Die Figur ist ungedeckt. Niemand kann zurückschlagen.
 
-[irina-kf349a5d8]
-irina: Na gut, das scheint auch okay zu sein.
-
 [irina-k3d217f5d]
 irina: Ich prüfe deinen Zug …
 
@@ -21370,29 +21619,123 @@ irina: Damit kommt eine Figur ins Spiel.
 zeigt: Vergleiche # und #. Was antwortet dein Gegner jeweils?
 irina: Vergleiche beide Züge. Was antwortet dein Gegner jeweils?
 
-[irina-kc43b23fb]
-irina: Rechne es durch: Kannst du mattsetzen?
+[irina-k20a24619]
+irina: Hier ist Matt drin. Rechne es zu Ende.
 
-[irina-k956c414d]
-irina: Was kannst du hier gewinnen?
+[irina-ke3122c62]
+irina: Matt in einem Zug. Such es.
 
-[irina-k0ec0b387]
-irina: Was muss er beantworten? So gewinnst du ein Tempo.
+[irina-kbe6a7deb]
+irina: Du kannst etwas gewinnen. Finde es.
 
-[irina-k37245f34]
-irina: Was macht er, wenn du nichts tust? Was droht dir?
+[irina-kd0ec88b5]
+irina: Da ist eine Schwäche. Nutz sie aus.
 
-[irina-k79eb7e36]
-irina: Rechne den Tausch durch. Lohnt er sich?
+[irina-k77952abb]
+irina: Droh etwas. Er muss antworten, du behältst die Führung.
 
-[irina-kd0f77dfc]
-irina: Welche Figur kann mehr, als sie gerade tut?
+[irina-kd1f566ab]
+irina: Was droht? Erst antworten, dann ziehen.
 
-[irina-k42815f44]
-irina: Zähl die Züge: Welcher Bauer kommt durch?
+[irina-k91dc9032]
+irina: Rechne den Tausch durch. Wer steht danach besser?
 
-[irina-k635d4035]
-irina: Welche zwei Züge würdest du durchrechnen?
+[irina-kd81f7733]
+irina: Eine Figur tut zu wenig. Gib ihr eine Aufgabe.
+
+[irina-k43d752c9]
+irina: Ein Bauer kommt durch. Zähl die Züge.
+
+[irina-keaff119d]
+irina: Nimm zwei Züge und vergleiche. Dann entscheide.
+
+[irina-k9ba105d2]
+irina: Zähl die Fluchtfelder. Dann nimm sie ihm.
+
+[irina-k91c67ee5]
+irina: Eine gegnerische Figur ist ungedeckt. Welche?
+
+[irina-k11dcdba2]
+irina: Such ein Ziel. Dann greif es an.
+
+[irina-k6e19c993]
+irina: Eine deiner Figuren ist angegriffen. Rette sie.
+
+[irina-k505e79e3]
+irina: Schach oder Drohung. Alles andere ist zu langsam.
+
+[irina-k3d7d8fa3]
+irina: Zähl, wer wie oft schlagen kann. Dann weißt du es.
+
+[irina-k426a39e2]
+irina: Such das Feld, auf dem sie am meisten kann.
+
+[irina-k1611559d]
+irina: Zähl: Wie viele Züge bis zur Dame?
+
+[irina-k702775cf]
+irina: Gib Schach. Aber das richtige.
+
+[irina-k99c25fa2]
+irina: Schlagen ist richtig. Die Frage ist nur, was.
+
+[irina-k01f0d19f]
+irina: Schlag zurück. Sofort.
+
+[irina-kd0b32fa1]
+irina: Genug gesucht. Soll ich es dir zeigen?
+
+[irina-kf542c870]
+irina: Nein. Noch mal.
+
+[irina-k0994e0b7]
+irina: Das reicht nicht. Schau genauer hin.
+
+[irina-k446dbce3]
+irina: Derselbe Fehler wie in der Partie. Such einen anderen Zug.
+
+[irina-k6243d804]
+irina: Dort verlierst du Material. Such weiter.
+
+[irina-ka1b672b4]
+irina: Erst tauschen. Dann zuschlagen.
+
+[irina-k1dd83213]
+irina: Richtig. Merk ihn dir.
+
+[irina-k92a755ca]
+irina: Auch gut. Das zählt.
+
+[irina-k66ef118a]
+irina: Diese Figur. Jetzt noch das richtige Feld.
+
+[irina-kfc20fab8]
+irina: Richtig. Weiter.
+
+[irina-kcb4166f9]
+irina: Danach bist du matt. Erst den König sichern.
+
+[irina-k6ab09643]
+irina: Du hast die Antwort nicht gesehen.
+
+[irina-kf6c82b70]
+irina: Zu schnell. Der Gegner darf auch ziehen.
+
+[irina-k6275d748]
+irina: Deine Dame ist ungedeckt. Zieh noch mal.
+
+[irina-kd4dc5dda]
+irina: Dein Turm ist ungedeckt. Zieh noch mal.
+
+[irina-k715079c3]
+irina: Dein Läufer ist ungedeckt. Zieh noch mal.
+
+[irina-kc3effb6e]
+irina: Dein Springer ist ungedeckt. Zieh noch mal.
+
+[irina-k966ae9cd]
+zeigt: Dein Gegner hat aber eine gute Antwort: #.
+irina: Dein Gegner hat aber eine gute Antwort.
 
 [irina-k4d850f80]
 irina: Das sieht erst einmal gut aus.
@@ -21402,42 +21745,6 @@ irina: Das hält auch nach der Antwort. Rechne noch einen Zug weiter, da ist meh
 
 [irina-kac4311c5]
 irina: Die Idee stimmt. Vorher muss aber noch etwas anderes passieren.
-
-[irina-kc93eac45]
-irina: Auch ein Tausch kann der Anfang sein. Was kannst du schlagen, wenn er zurückgenommen hat?
-
-[irina-k136c4cc2]
-irina: Schau mal, du könntest Schach geben.
-
-[irina-k72f0e6ce]
-irina: Schau mal, du könntest etwas schlagen.
-
-[irina-k1877830d]
-irina: Soll ich dir die Lösung zeigen? Wir gehen sie Zug für Zug durch.
-
-[irina-kdcf4d8c2]
-irina: Zähl nach, wohin der König noch fliehen kann.
-
-[irina-kd60763d9]
-irina: Welche Figur deines Gegners ist ungedeckt?
-
-[irina-kaacea866]
-irina: Welche Figuren deines Gegners kannst du angreifen oder schlagen?
-
-[irina-k32cca5fa]
-irina: Welche deiner Figuren ist angegriffen?
-
-[irina-k358fb1ae]
-irina: Welcher Zug droht etwas, auf das dein Gegner reagieren muss?
-
-[irina-k201e2a0b]
-irina: Zähl nach, wer auf dem Feld wie oft schlagen kann.
-
-[irina-ka2100a33]
-irina: Such für jede Figur das beste Feld.
-
-[irina-k5b9b5a22]
-irina: Wie viele Züge braucht dein Bauer bis zur letzten Reihe?
 
 [irina-kd7c458c2]
 irina: Dabei war hier ein Matt möglich.
@@ -21577,9 +21884,9 @@ irina: Ein Bauer kurz vor der letzten Reihe ist sehr stark.
 [irina-kefe3c8fb]
 irina: Prüfe Schachs, Schläge und Drohungen, bevor du ziehst.
 
-[irina-kabdf823e]
-zeigt: In der Übung: #.
-irina: Jetzt gespielt:
+[irina-k3a052b0c]
+zeigt: Und schon ist es vorbei: #.
+irina: Und schon ist es vorbei.
 
 [irina-k7cb9c065]
 irina: Richtig!

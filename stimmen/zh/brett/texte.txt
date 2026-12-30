@@ -2045,11 +2045,11 @@ gustav: [warmly] 上一步棋改变了什么？
 [gustav-k06d90234]
 gustav: [warmly] 你面临什么威胁？
 
-[gustav-ka1698008]
-gustav: [warmly] 哪些棋子没有保护？
+[gustav-ka2e4f591]
+gustav: [warmly] 现在哪些棋子没人看着？
 
-[gustav-k240e5ad9]
-gustav: [warmly] 有哪些将军、吃子和威胁可以考虑？
+[gustav-k011a7526]
+gustav: [warmly] 哪里可以将军、吃子或者攻击？
 
 [gustav-kae25e329]
 gustav: [warmly] 之后对手能怎么走？
@@ -2057,8 +2057,8 @@ gustav: [warmly] 之后对手能怎么走？
 [gustav-kcb9fd242]
 gustav: [warmly] 现在能将死对方吗？
 
-[gustav-k615db852]
-gustav: [warmly] 对方下一步在哪里威胁将死？
+[gustav-k9f44aa91]
+gustav: [warmly] 对手下一步可能在哪里将死你？
 
 [gustav-k3681f175]
 gustav: [warmly] 上一步棋带来了什么变化？
@@ -2075,8 +2075,8 @@ gustav: [warmly] 对手可能怎样应对？
 [gustav-k6a4abe2b]
 gustav: [warmly] 我这步棋之后安全吗？
 
-[gustav-k5e576683]
-gustav: [warmly] 和走这步之前相比，现在有什么不同？
+[gustav-k81b652ff]
+gustav: [warmly] 你听：和刚才相比，有什么不一样了？
 
 [gustav-k8df6f5d4]
 zeigt: #腾出了#。对方可以用哪些走法到达那里？
@@ -2093,72 +2093,72 @@ gustav: [warmly] 这步棋改变了什么？
 [gustav-k783eb5a1]
 gustav: [warmly] 想象走完这步棋。之后有什么变化？
 
-[gustav-k299779bf]
-gustav: [warmly] 想象一下 a 线。我的着法就落在这条线上。
+[gustav-kc0c0f20c]
+gustav: [warmly] 看看 a 线。棋子就该去那里。
 
-[gustav-k35b5a218]
-gustav: [warmly] 想象一下 b 线。我的着法就落在这条线上。
+[gustav-k58cf6583]
+gustav: [warmly] 看看 b 线。棋子就该去那里。
 
-[gustav-k3f0ed325]
-gustav: [warmly] 想象一下 c 线。我的着法就落在这条线上。
+[gustav-k54c7ad76]
+gustav: [warmly] 看看 c 线。棋子就该去那里。
 
-[gustav-k5d4c7d0e]
-gustav: [warmly] 想象一下 d 线。我的着法就落在这条线上。
+[gustav-k7289f32d]
+gustav: [warmly] 看看 d 线。棋子就该去那里。
 
-[gustav-ked4a24f3]
-gustav: [warmly] 想象一下 e 线。我的着法就落在这条线上。
+[gustav-kbafcb5c8]
+gustav: [warmly] 看看 e 线。棋子就该去那里。
 
-[gustav-k7f30c0cc]
-gustav: [warmly] 想象一下 f 线。我的着法就落在这条线上。
+[gustav-ke2c1916f]
+gustav: [warmly] 看看 f 线。棋子就该去那里。
 
-[gustav-k8386e249]
-gustav: [warmly] 想象一下 g 线。我的着法就落在这条线上。
+[gustav-kde99a992]
+gustav: [warmly] 看看 g 线。棋子就该去那里。
 
-[gustav-k383774a2]
-gustav: [warmly] 想象一下 h 线。我的着法就落在这条线上。
+[gustav-kd1b896f9]
+gustav: [warmly] 看看 h 线。棋子就该去那里。
 
-[gustav-kff9b96f0]
-gustav: [warmly] 这一步会将军。对方如何应对？
+[gustav-k5cdd8d30]
+gustav: [warmly] 从将军开始。之后王还能去哪里？
 
-[gustav-k2220b3c8]
-gustav: [warmly] 我会吃子。之后还有什么受到保护？
+[gustav-k0136ad46]
+gustav: [warmly] 要是我，会在这里吃子。你看出吃什么了吗？
 
-[gustav-k891b787c]
-gustav: [warmly] 我这步既不吃子也不将军。它改变了什么？
+[gustav-k8a81087c]
+gustav: [warmly] 要找的是一步很安静的棋。哪枚棋子能多帮点忙？
 
 [gustav-k9edf110c]
 zeigt: 移动 # 上的棋子。
 gustav: [warmly] 轮到这个棋子走了。
 
-[gustav-k9ab71522]
-zeigt: 王还有 # 个逃跑格。哪一步将军能全部封住？
+[gustav-k6f1b7560]
+zeigt: 王还有#个格子可走。哪步将军能全部封住？
 gustav: [warmly] 王还有逃跑的格子。哪一步将军能全部封住？
 
-[gustav-k7cd25e4a]
-gustav: [warmly] 王已无路可逃。哪一步将军谁也挡不住？
+[gustav-kac938c9a]
+gustav: [warmly] 王已经无处可去了。只差一个将军。
 
-[gustav-kcf3e6286]
-gustav: [warmly] 王只剩一个逃跑格。哪一步将军能封住它？
+[gustav-k1e02d9da]
+gustav: [warmly] 王只剩一个格子可走。哪步将军能封住它？
 
-[gustav-kbd94832c]
-zeigt: 走#后，对方走#就是将死。
-gustav: [warmly] 接着是一步将军，而且是将死。
+[gustav-k92d97a70]
+zeigt: 走#后，对方走#，你就被将死了。
+gustav: [warmly] 接着对手就把你将死了。
 
-[gustav-k85b3998c]
-zeigt: 走#后，对方走#，#上的后就丢了。
-gustav: [warmly] 对手有一步强有力的回应，后会丢掉。
+[gustav-kc57d90bd]
+zeigt: 走#后，对方走#，你的后就没了。
+gustav: [warmly] 接着对手出手，你的后就没了。
 
-[gustav-ke64009aa]
-zeigt: 走#后，对方走#，#上的车就丢了。
-gustav: [warmly] 对手有一步强有力的回应，车会丢掉。
+[gustav-k9759bad7]
+zeigt: 走#后，对方走#，你的车就没了。
+gustav: [warmly] 接着对手出手，你的车就没了。
 
-[gustav-kf5f6d513]
-zeigt: 走#后，对方走#，#上的象就丢了。
-gustav: [warmly] 对手有一步强有力的回应，象会丢掉。
+[gustav-k29ef5eb2]
+zeigt: 走#后，对方走#，你的象就没了。
+gustav: [warmly] 接着对手出手，你的象就没了。
 
-[gustav-kf9eb476b]
-zeigt: 走#后，对方走#，#上的马就丢了。
-gustav: [warmly] 对手有一步强有力的回应，马会丢掉。
+[gustav-k60e5cb32]
+zeigt: 走#后，对方走#，你的马就没了。
+gustav: [warmly] 接着对手出手，你的马就没了。
 
 [gustav-kdfe28711]
 gustav: [warmly] 从这里开始你走自己的路。对局结束后，我给你看特级大师在这里怎么走。
@@ -2267,11 +2267,11 @@ erna: [warmly] 上一步棋改变了什么？
 [erna-kf499684e]
 erna: [warmly] 你面临什么威胁？
 
-[erna-k7d184a5e]
-erna: [warmly] 哪些棋子没有保护？
+[erna-k8d833a8b]
+erna: [warmly] 现在哪些棋子没人看着？
 
-[erna-k8e0a51df]
-erna: [warmly] 有哪些将军、吃子和威胁可以考虑？
+[erna-k34ab4f28]
+erna: [warmly] 哪里可以将军、吃子或者攻击？
 
 [erna-k0dbadb6b]
 erna: [warmly] 之后对手能怎么走？
@@ -2279,8 +2279,8 @@ erna: [warmly] 之后对手能怎么走？
 [erna-kbd5faaf4]
 erna: [warmly] 现在能将死对方吗？
 
-[erna-kec12532c]
-erna: [warmly] 对方下一步在哪里威胁将死？
+[erna-kbbf90ed7]
+erna: [warmly] 对手下一步可能在哪里将死你？
 
 [erna-k57492443]
 erna: [warmly] 上一步棋带来了什么变化？
@@ -2297,14 +2297,14 @@ erna: [warmly] 对手可能怎样应对？
 [erna-ka8ec53b1]
 erna: [warmly] 我这步棋之后安全吗？
 
-[erna-k964edd5e]
-erna: [warmly] 之后谁能吃掉你的棋子？
+[erna-k1e2fd5e8]
+erna: [warmly] 之后谁会拿走你的棋子，孩子？
 
-[erna-k35e3b2b9]
-erna: [warmly] 之后谁能吃掉你的车？
+[erna-k5001f6c1]
+erna: [warmly] 之后谁会拿走你的车，孩子？
 
-[erna-k340b4b1b]
-erna: [warmly] 之后谁能吃掉你的后？
+[erna-k144b7bc3]
+erna: [warmly] 之后谁会拿走你的后，孩子？
 
 [erna-kb2a8cf3b]
 zeigt: 走#后，对方能在#吃子吗？
@@ -2317,48 +2317,48 @@ erna: [warmly] 现在王受到哪里的攻击？
 [erna-ka5ef25af]
 erna: [warmly] 别急，孩子。对手在攻击什么？
 
-[erna-k51d7c072]
-erna: [warmly] 这一步会将军。对方如何应对？
+[erna-kd8290c5e]
+erna: [warmly] 从将军开始。之后王还能去哪里？
 
-[erna-kc2b5ac5a]
-erna: [warmly] 我会吃子。之后还有什么受到保护？
+[erna-kbf4cc6c4]
+erna: [warmly] 要是我，会在这里吃子。你看出吃什么了吗？
 
-[erna-k9f86adfe]
-erna: [warmly] 我这步既不吃子也不将军。它改变了什么？
+[erna-k754ba316]
+erna: [warmly] 要找的是一步很安静的棋。哪枚棋子能多帮点忙？
 
 [erna-ke37ff846]
 zeigt: 移动 # 上的棋子。
 erna: [warmly] 轮到这个棋子走了。
 
-[erna-k4aaac4e4]
-zeigt: 王还有 # 个逃跑格。哪一步将军能全部封住？
+[erna-k4585d2ba]
+zeigt: 王还有#个格子可走。哪步将军能全部封住？
 erna: [warmly] 王还有逃跑的格子。哪一步将军能全部封住？
 
-[erna-kbdea6484]
-erna: [warmly] 王已无路可逃。哪一步将军谁也挡不住？
+[erna-kc45071f0]
+erna: [warmly] 王已经无处可去了。只差一个将军。
 
-[erna-k8bdd618c]
-erna: [warmly] 王只剩一个逃跑格。哪一步将军能封住它？
+[erna-kd38e0498]
+erna: [warmly] 王只剩一个格子可走。哪步将军能封住它？
 
-[erna-k4599671e]
-zeigt: 走#后，对方走#就是将死。
-erna: [warmly] 接着是一步将军，而且是将死。
+[erna-k56e1298a]
+zeigt: 走#后，对方走#，你就被将死了。
+erna: [warmly] 接着对手就把你将死了。
 
-[erna-k09928ace]
-zeigt: 走#后，对方走#，#上的后就丢了。
-erna: [warmly] 对手有一步强有力的回应，后会丢掉。
+[erna-ka404eab7]
+zeigt: 走#后，对方走#，你的后就没了。
+erna: [warmly] 接着对手出手，你的后就没了。
 
-[erna-kcf0d76cc]
-zeigt: 走#后，对方走#，#上的车就丢了。
-erna: [warmly] 对手有一步强有力的回应，车会丢掉。
+[erna-k8d4d6c59]
+zeigt: 走#后，对方走#，你的车就没了。
+erna: [warmly] 接着对手出手，你的车就没了。
 
-[erna-k86591a21]
-zeigt: 走#后，对方走#，#上的象就丢了。
-erna: [warmly] 对手有一步强有力的回应，象会丢掉。
+[erna-kf88c59c0]
+zeigt: 走#后，对方走#，你的象就没了。
+erna: [warmly] 接着对手出手，你的象就没了。
 
-[erna-kbed38ab9]
-zeigt: 走#后，对方走#，#上的马就丢了。
-erna: [warmly] 对手有一步强有力的回应，马会丢掉。
+[erna-k44eda268]
+zeigt: 走#后，对方走#，你的马就没了。
+erna: [warmly] 接着对手出手，你的马就没了。
 
 [erna-ka78922df]
 erna: [warmly] 从这里开始你走自己的路。对局结束后，我给你看特级大师在这里怎么走。
@@ -2467,11 +2467,11 @@ theo: [calmly] 上一步棋改变了什么？
 [theo-k21c0080c]
 theo: [calmly] 你面临什么威胁？
 
-[theo-k1bf3cda0]
-theo: [calmly] 哪些棋子没有保护？
+[theo-k773b6fd9]
+theo: [calmly] 现在哪些棋子没人看着？
 
-[theo-k6c077d41]
-theo: [calmly] 有哪些将军、吃子和威胁可以考虑？
+[theo-k302504ce]
+theo: [calmly] 哪里可以将军、吃子或者攻击？
 
 [theo-k9883a791]
 theo: [calmly] 之后对手能怎么走？
@@ -2479,8 +2479,8 @@ theo: [calmly] 之后对手能怎么走？
 [theo-k4e5037da]
 theo: [calmly] 现在能将死对方吗？
 
-[theo-ke1a195aa]
-theo: [calmly] 对方下一步在哪里威胁将死？
+[theo-k1d6cf6f9]
+theo: [calmly] 对手下一步可能在哪里将死你？
 
 [theo-k847186dd]
 theo: [calmly] 上一步棋带来了什么变化？
@@ -2497,11 +2497,11 @@ theo: [calmly] 对手可能怎样应对？
 [theo-k702adb53]
 theo: [calmly] 我这步棋之后安全吗？
 
-[theo-k4acbdc8d]
-theo: [calmly] 你会检查哪些走法？
+[theo-k6ece8e41]
+theo: [calmly] 这里你能想到哪些走法？
 
-[theo-k96a03607]
-theo: [calmly] 你会检查哪两步棋？
+[theo-kd8c0db77]
+theo: [calmly] 这里你最喜欢哪两步？
 
 [theo-k26882bfb]
 zeigt: 走#后，先检查对方所有的将军。
@@ -2514,48 +2514,48 @@ theo: [calmly] 还有哪些将军？
 [theo-k9022ee06]
 theo: [calmly] 先检查将军和吃子的机会。
 
-[theo-k12d80f68]
-theo: [calmly] 这一步会将军。对方如何应对？
+[theo-k928ecb68]
+theo: [calmly] 从将军开始。之后王还能去哪里？
 
-[theo-k41276b50]
-theo: [calmly] 我会吃子。之后还有什么受到保护？
+[theo-k17021d7e]
+theo: [calmly] 要是我，会在这里吃子。你看出吃什么了吗？
 
-[theo-k5b4a1e04]
-theo: [calmly] 我这步既不吃子也不将军。它改变了什么？
+[theo-kdfe0aa84]
+theo: [calmly] 要找的是一步很安静的棋。哪枚棋子能多帮点忙？
 
 [theo-k8f9c7c84]
 zeigt: 移动 # 上的棋子。
 theo: [calmly] 轮到这个棋子走了。
 
-[theo-k50d0091a]
-zeigt: 王还有 # 个逃跑格。哪一步将军能全部封住？
+[theo-kb60e57a8]
+zeigt: 王还有#个格子可走。哪步将军能全部封住？
 theo: [calmly] 王还有逃跑的格子。哪一步将军能全部封住？
 
-[theo-kcf79c9e2]
-theo: [calmly] 王已无路可逃。哪一步将军谁也挡不住？
+[theo-k69922532]
+theo: [calmly] 王已经无处可去了。只差一个将军。
 
-[theo-k75ad158e]
-theo: [calmly] 王只剩一个逃跑格。哪一步将军能封住它？
+[theo-kf2a1d3d2]
+theo: [calmly] 王只剩一个格子可走。哪步将军能封住它？
 
-[theo-k90c29bc4]
-zeigt: 走#后，对方走#就是将死。
-theo: [calmly] 接着是一步将军，而且是将死。
+[theo-k7c3afbc8]
+zeigt: 走#后，对方走#，你就被将死了。
+theo: [calmly] 接着对手就把你将死了。
 
-[theo-kb40a63d4]
-zeigt: 走#后，对方走#，#上的后就丢了。
-theo: [calmly] 对手有一步强有力的回应，后会丢掉。
+[theo-k02b3c715]
+zeigt: 走#后，对方走#，你的后就没了。
+theo: [calmly] 接着对手出手，你的后就没了。
 
-[theo-kf95b11e2]
-zeigt: 走#后，对方走#，#上的车就丢了。
-theo: [calmly] 对手有一步强有力的回应，车会丢掉。
+[theo-kc7ed851f]
+zeigt: 走#后，对方走#，你的车就没了。
+theo: [calmly] 接着对手出手，你的车就没了。
 
-[theo-k5b22a57b]
-zeigt: 走#后，对方走#，#上的象就丢了。
-theo: [calmly] 对手有一步强有力的回应，象会丢掉。
+[theo-kfb83666a]
+zeigt: 走#后，对方走#，你的象就没了。
+theo: [calmly] 接着对手出手，你的象就没了。
 
-[theo-k2e1b3b73]
-zeigt: 走#后，对方走#，#上的马就丢了。
-theo: [calmly] 对手有一步强有力的回应，马会丢掉。
+[theo-k52c12d2a]
+zeigt: 走#后，对方走#，你的马就没了。
+theo: [calmly] 接着对手出手，你的马就没了。
 
 [theo-kda652de9]
 theo: [calmly] 从这里开始你走自己的路。对局结束后，我给你看特级大师在这里怎么走。
@@ -2664,11 +2664,11 @@ fridolin: [dryly] 上一步棋改变了什么？
 [fridolin-k11941fe8]
 fridolin: [dryly] 您面临什么威胁？
 
-[fridolin-k82d83d49]
-fridolin: [dryly] 哪些棋子没有保护？
+[fridolin-k055c8208]
+fridolin: [dryly] 现在哪些棋子没人看着？
 
-[fridolin-kf8fe4526]
-fridolin: [dryly] 您有哪些将军、吃子和威胁可以考虑？
+[fridolin-kbae0a282]
+fridolin: [dryly] 您在哪里可以将军、吃子或者攻击？
 
 [fridolin-k62b7dfad]
 fridolin: [dryly] 之后您的对手能怎么走？
@@ -2676,8 +2676,8 @@ fridolin: [dryly] 之后您的对手能怎么走？
 [fridolin-kc590e87f]
 fridolin: [dryly] 您现在能将死对方吗？
 
-[fridolin-kc9fd3139]
-fridolin: [dryly] 对方下一步在哪里威胁将死您？
+[fridolin-kf120194a]
+fridolin: [dryly] 您的对手下一步可能在哪里将死您？
 
 [fridolin-k4bf714ea]
 fridolin: [dryly] 上一步棋带来了什么变化？
@@ -2694,8 +2694,8 @@ fridolin: [dryly] 对手可能怎样应对？
 [fridolin-k6cfc97cc]
 fridolin: [dryly] 我这步棋之后安全吗？
 
-[fridolin-k313d75f1]
-fridolin: [dryly] 哪一步应着可能驳倒您的计划？
+[fridolin-kdc042f8c]
+fridolin: [dryly] 您的对手会怎么反驳您的计划？
 
 [fridolin-k494a9b1d]
 zeigt: 同一个棋子除了#还能怎么走？
@@ -2704,10 +2704,6 @@ fridolin: [dryly] 用同一个棋子，您还有哪些选择？
 [fridolin-k17a0a2f7]
 zeigt: 为什么 # 是将死？
 fridolin: [dryly] 为什么这是将死？
-
-[fridolin-k23acb776]
-zeigt: 您走 # 错过了将死。
-fridolin: [dryly] 您在这里错过了将死。
 
 [fridolin-kb45114d4]
 zeigt: 您走后对方有 # 将死。
@@ -2724,55 +2720,55 @@ fridolin: [dryly] 对手会怎样回应这步棋？
 [fridolin-keb2c8247]
 fridolin: [dryly] 这里究竟有哪些着法值得考虑？
 
-[fridolin-k6c513537]
-zeigt: 这枚棋子恰好有 # 种合法走法。您选哪一种？
-fridolin: [dryly] 要走的棋子有几种走法。您选哪一种？
+[fridolin-k1349fc69]
+zeigt: 正确的棋子有#种走法可选。其中一种管用。
+fridolin: [dryly] 正确的棋子有好几种走法可选。其中一种管用。
 
-[fridolin-k78f61d8d]
-fridolin: [dryly] 要找的棋子只有一种合法走法。是哪一枚？
+[fridolin-k388129c3]
+fridolin: [dryly] 正确的棋子只有一种走法。这样就好找了。
 
-[fridolin-k8a5cd48f]
-fridolin: [dryly] 这一步会将军。对方如何应对？
+[fridolin-k57a02321]
+fridolin: [dryly] 从将军开始。之后王还能去哪里？
 
-[fridolin-kdcdfbf97]
-fridolin: [dryly] 我会吃子。之后还有什么受到保护？
+[fridolin-kaa9d1135]
+fridolin: [dryly] 要是我，会在这里吃子。你看出吃什么了吗？
 
-[fridolin-kaf1a465d]
-fridolin: [dryly] 我这步既不吃子也不将军。它改变了什么？
+[fridolin-kc46fd40b]
+fridolin: [dryly] 要找的是一步很安静的棋。哪枚棋子能多帮点忙？
 
 [fridolin-k7257090b]
 zeigt: 移动 # 上的棋子。
 fridolin: [dryly] 轮到这个棋子走了。
 
-[fridolin-k8331da21]
-zeigt: 王还有 # 个逃跑格。哪一步将军能全部封住？
+[fridolin-k649741b3]
+zeigt: 王还有#个格子可走。哪步将军能全部封住？
 fridolin: [dryly] 王还有逃跑的格子。哪一步将军能全部封住？
 
-[fridolin-k1a51936d]
-fridolin: [dryly] 王已无路可逃。哪一步将军谁也挡不住？
+[fridolin-k6bc47421]
+fridolin: [dryly] 王已经无处可去了。只差一个将军。
 
-[fridolin-k39d1b7bf]
-fridolin: [dryly] 王只剩一个逃跑格。哪一步将军能封住它？
+[fridolin-k48b564ff]
+fridolin: [dryly] 王只剩一个格子可走。哪步将军能封住它？
 
-[fridolin-kbcc2515d]
-zeigt: 走#后，对方走#就是将死。
-fridolin: [dryly] 接着是一步将军，而且是将死。
+[fridolin-kcf93fc2b]
+zeigt: 走#后，对方走#，你就被将死了。
+fridolin: [dryly] 接着对手就把你将死了。
 
-[fridolin-ke740d7c1]
-zeigt: 走#后，对方走#，#上的后就丢了。
-fridolin: [dryly] 对手有一步强有力的回应，后会丢掉。
+[fridolin-ke7a0d2ee]
+zeigt: 走#后，对方走#，你的后就没了。
+fridolin: [dryly] 接着对手出手，你的后就没了。
 
-[fridolin-k2f7d82d3]
-zeigt: 走#后，对方走#，#上的车就丢了。
-fridolin: [dryly] 对手有一步强有力的回应，车会丢掉。
+[fridolin-k3c4738ac]
+zeigt: 走#后，对方走#，你的车就没了。
+fridolin: [dryly] 接着对手出手，你的车就没了。
 
-[fridolin-ke21b0c0a]
-zeigt: 走#后，对方走#，#上的象就丢了。
-fridolin: [dryly] 对手有一步强有力的回应，象会丢掉。
+[fridolin-kf111edad]
+zeigt: 走#后，对方走#，你的象就没了。
+fridolin: [dryly] 接着对手出手，你的象就没了。
 
-[fridolin-kb725b67a]
-zeigt: 走#后，对方走#，#上的马就丢了。
-fridolin: [dryly] 对手有一步强有力的回应，马会丢掉。
+[fridolin-k57777cf5]
+zeigt: 走#后，对方走#，你的马就没了。
+fridolin: [dryly] 接着对手出手，你的马就没了。
 
 [fridolin-kc8ae8784]
 fridolin: [dryly] 从这里开始你走自己的路。对局结束后，我给你看特级大师在这里怎么走。
@@ -2877,11 +2873,11 @@ irina: [coolly] 上一步棋改变了什么？
 [irina-k81bfeb9b]
 irina: [coolly] 你面临什么威胁？
 
-[irina-keec90121]
-irina: [coolly] 哪些棋子没有保护？
+[irina-k8b043e50]
+irina: [coolly] 现在哪些棋子没人看着？
 
-[irina-k9d64def6]
-irina: [coolly] 有哪些将军、吃子和威胁可以考虑？
+[irina-kb461c20d]
+irina: [coolly] 哪里可以将军、吃子或者攻击？
 
 [irina-k31edd6d8]
 irina: [coolly] 之后对手能怎么走？
@@ -2889,8 +2885,8 @@ irina: [coolly] 之后对手能怎么走？
 [irina-k1deafb6f]
 irina: [coolly] 现在能将死对方吗？
 
-[irina-ked3e50df]
-irina: [coolly] 对方下一步在哪里威胁将死？
+[irina-k3f2f5536]
+irina: [coolly] 对手下一步可能在哪里将死你？
 
 [irina-ke8c288f2]
 irina: [coolly] 上一步棋带来了什么变化？
@@ -2907,11 +2903,11 @@ irina: [coolly] 对手可能怎样应对？
 [irina-kca3a6cb4]
 irina: [coolly] 我这步棋之后安全吗？
 
-[irina-k76bb3187]
-irina: [coolly] 走完这步后你想得到什么局面？
+[irina-k565c7899]
+irina: [coolly] 继续算。之后棋盘应该是什么样？
 
-[irina-k4015383c]
-irina: [coolly] 交换之后你想得到什么局面？
+[irina-k1770cb3e]
+irina: [coolly] 把兑子算到底。之后还剩什么？
 
 [irina-k77d678cf]
 zeigt: 计算#后的应手。还有几种合法走法？
@@ -2924,58 +2920,58 @@ irina: [coolly] 还有别的将死着法吗？
 [irina-k78306692]
 irina: [coolly] 向前计算。最强的应对是什么？
 
-[irina-k78827e95]
-zeigt: 走完这步后，对手恰好有 # 种合法应对。数一数。
-irina: [coolly] 我走之后，只剩几种合法回应。数一数。
+[irina-k19cc9c2e]
+zeigt: 走对之后，对手还有#种应法。数一数。
+irina: [coolly] 走对之后，对手还有几种应法。数一数。
 
-[irina-kf98b124d]
-irina: [coolly] 走完这步后，对手只剩一种合法应对。是哪一种？
+[irina-k3fd07390]
+irina: [coolly] 走对之后，对手只剩一种应法。哪一种？
 
-[irina-ke2c12c0f]
-irina: [coolly] 走完这步后，对手没有任何合法应对。
+[irina-k17b3bc8d]
+irina: [coolly] 走对之后，对手就无法应对了。
 
-[irina-k245325a7]
-irina: [coolly] 这一步会将军。对方如何应对？
+[irina-k24efb8d9]
+irina: [coolly] 从将军开始。之后王还能去哪里？
 
-[irina-kce972fdf]
-irina: [coolly] 我会吃子。之后还有什么受到保护？
+[irina-k91518d2d]
+irina: [coolly] 要是我，会在这里吃子。你看出吃什么了吗？
 
-[irina-k1c6751e5]
-irina: [coolly] 我这步既不吃子也不将军。它改变了什么？
+[irina-kc92ff6f3]
+irina: [coolly] 要找的是一步很安静的棋。哪枚棋子能多帮点忙？
 
 [irina-k7d9feb23]
 zeigt: 移动 # 上的棋子。
 irina: [coolly] 轮到这个棋子走了。
 
-[irina-kb577c299]
-zeigt: 王还有 # 个逃跑格。哪一步将军能全部封住？
+[irina-kcc5346fb]
+zeigt: 王还有#个格子可走。哪步将军能全部封住？
 irina: [coolly] 王还有逃跑的格子。哪一步将军能全部封住？
 
-[irina-kf8a128e5]
-irina: [coolly] 王已无路可逃。哪一步将军谁也挡不住？
+[irina-k2737a1d9]
+irina: [coolly] 王已经无处可去了。只差一个将军。
 
-[irina-k410eb307]
-irina: [coolly] 王只剩一个逃跑格。哪一步将军能封住它？
+[irina-kc6bafb57]
+irina: [coolly] 王只剩一个格子可走。哪步将军能封住它？
 
-[irina-k9a534335]
-zeigt: 走#后，对方走#就是将死。
-irina: [coolly] 接着是一步将军，而且是将死。
+[irina-k4f3f3c63]
+zeigt: 走#后，对方走#，你就被将死了。
+irina: [coolly] 接着对手就把你将死了。
 
-[irina-k0f3c8ec9]
-zeigt: 走#后，对方走#，#上的后就丢了。
-irina: [coolly] 对手有一步强有力的回应，后会丢掉。
+[irina-kfc78d986]
+zeigt: 走#后，对方走#，你的后就没了。
+irina: [coolly] 接着对手出手，你的后就没了。
 
-[irina-k4dfc168b]
-zeigt: 走#后，对方走#，#上的车就丢了。
-irina: [coolly] 对手有一步强有力的回应，车会丢掉。
+[irina-kea6491f4]
+zeigt: 走#后，对方走#，你的车就没了。
+irina: [coolly] 接着对手出手，你的车就没了。
 
-[irina-k9c9bceb2]
-zeigt: 走#后，对方走#，#上的象就丢了。
-irina: [coolly] 对手有一步强有力的回应，象会丢掉。
+[irina-ke1c0d485]
+zeigt: 走#后，对方走#，你的象就没了。
+irina: [coolly] 接着对手出手，你的象就没了。
 
-[irina-ka6cf6222]
-zeigt: 走#后，对方走#，#上的马就丢了。
-irina: [coolly] 对手有一步强有力的回应，马会丢掉。
+[irina-kca74f3ed]
+zeigt: 走#后，对方走#，你的马就没了。
+irina: [coolly] 接着对手出手，你的马就没了。
 
 [irina-k61d2e19c]
 irina: [coolly] 从这里开始你走自己的路。对局结束后，我给你看特级大师在这里怎么走。
@@ -3097,9 +3093,9 @@ gustav: [warmly] 你的失误：
 zeigt: 不够精确：#。
 gustav: [warmly] 不够精确的是：
 
-[gustav-k9c2f2129]
-zeigt: 实战着法：#。
-gustav: [warmly] 实战走的是：
+[gustav-kec3e3373]
+zeigt: 实战中走的是另一步：#。
+gustav: [warmly] 实战中走的是另一步。
 
 [gustav-k107579d3]
 gustav: [warmly] 比较两种走法控制的格子。
@@ -3626,9 +3622,9 @@ erna: [warmly] 你的失误：
 zeigt: 不够精确：#。
 erna: [warmly] 不够精确的是：
 
-[erna-k4386f7ff]
-zeigt: 实战着法：#。
-erna: [warmly] 实战走的是：
+[erna-k27318cf5]
+zeigt: 实战中走的是另一步：#。
+erna: [warmly] 实战中走的是另一步。
 
 [erna-kde8ee2e5]
 erna: [warmly] 比较两种走法控制的格子。
@@ -4155,9 +4151,9 @@ theo: [calmly] 你的失误：
 zeigt: 不够精确：#。
 theo: [calmly] 不够精确的是：
 
-[theo-ked3f5cf1]
-zeigt: 实战着法：#。
-theo: [calmly] 实战走的是：
+[theo-k1b7e568b]
+zeigt: 实战中走的是另一步：#。
+theo: [calmly] 实战中走的是另一步。
 
 [theo-k0b6ccf3b]
 theo: [calmly] 比较两种走法控制的格子。
@@ -4684,9 +4680,9 @@ fridolin: [dryly] 你的失误：
 zeigt: 不够精确：#。
 fridolin: [dryly] 不够精确的是：
 
-[fridolin-k6f22879c]
-zeigt: 实战着法：#。
-fridolin: [dryly] 实战走的是：
+[fridolin-kf1007004]
+zeigt: 实战中走的是另一步：#。
+fridolin: [dryly] 实战中走的是另一步。
 
 [fridolin-k12505321]
 zeigt: 这步棋错过了将杀：#。
@@ -5217,9 +5213,9 @@ irina: [coolly] 你的失误：
 zeigt: 不够精确：#。
 irina: [coolly] 不够精确的是：
 
-[irina-kdc034ae4]
-zeigt: 实战着法：#。
-irina: [coolly] 实战走的是：
+[irina-kf51ec97c]
+zeigt: 实战中走的是另一步：#。
+irina: [coolly] 实战中走的是另一步。
 
 [irina-ka5514b6c]
 irina: [coolly] 比较两种走法控制的格子。
@@ -9488,8 +9484,14 @@ gustav: 步数太多。
 [gustav-kbcb04231]
 gustav: 太好了！棋子一落下，声音就对了。
 
+[gustav-kbc0edd57]
+gustav: 哎呀！我可找不到这步。
+
 [gustav-k0aa5ce96]
 gustav: 成功了！坚持也是一门艺术。
+
+[gustav-k461bf902]
+gustav: 就是这个声音！坚持得好。
 
 [gustav-k20d2e0ec]
 gustav: 解得好！你还很会倾听。
@@ -10274,9 +10276,6 @@ gustav: 对手会吃回来，但你赢得的比付出的多。
 [gustav-k3eb7a9d7]
 gustav: 棋子无保护，对方无法回吃。
 
-[gustav-kcaecab1e]
-gustav: 好吧，这样看来也可以。
-
 [gustav-ke7dafc49]
 gustav: 正在检查你的着法……
 
@@ -10318,29 +10317,123 @@ gustav: 这样就出动了一个棋子。
 zeigt: 比较#和#。对手分别会怎么应？
 gustav: 比较这两步棋。对手分别会怎样回应？
 
-[gustav-kf98cae45]
-gustav: 看看那个王。你能将死他吗？
+[gustav-k233538f4]
+gustav: 你听，王一点声音都没有了。这里藏着将死！
 
-[gustav-k01221c3f]
-gustav: 棋盘上有东西。你有什么机会？
+[gustav-k76d35a2e]
+gustav: 等一下，等一下！王已经出不来了。你看到将死了吗？
 
-[gustav-k43b8046d]
-gustav: 让他来应付。你怎样赢得一先？
+[gustav-kb233df5f]
+gustav: 棋盘上有什么在吱吱响。我想你能赢到点什么！
 
-[gustav-kef79b907]
-gustav: 对手有打算。你受到什么威胁？
+[gustav-ke1f45ba7]
+gustav: 哦，你听到了吗？对手落下了什么。
 
-[gustav-kb1bdcc21]
-gustav: 想象一下之后的棋盘。交换值得吗？
+[gustav-kcf323d93]
+gustav: 用力敲敲门！走哪一步对手必须来开门？
 
-[gustav-kdfa76d30]
-gustav: 哪个棋子还没有真正出力？
+[gustav-k488b9151]
+gustav: 有什么变了，我听得清清楚楚。对手接下来想干什么？
 
-[gustav-k8e505716]
-gustav: 看看你的兵。哪个能冲过去？
+[gustav-k0bd1685a]
+gustav: 咔哒两声，棋盘就完全变样了。那样你更喜欢吗？
 
-[gustav-ke4292cae]
-gustav: 从头开始。你会考虑哪些走法？
+[gustav-k913f900e]
+gustav: 有一枚棋子我到现在都没听到动静。是哪一枚？
+
+[gustav-kd1c3a834]
+gustav: 听到小小的脚步声了吗？有个兵正往最前面跑！
+
+[gustav-k90a1e4c5]
+gustav: 在心里把每枚棋子都摸一摸。哪一枚感觉对？
+
+[gustav-kdf6a9fe0]
+gustav: 哒，哒，王接下来会溜到哪里？
+
+[gustav-kd23ed183]
+gustav: 对手有枚棋子周围静悄悄的。没人看着它！
+
+[gustav-kd36a645d]
+gustav: 在心里碰一碰你够得着的地方。哪里在晃？
+
+[gustav-k9d100a9e]
+gustav: 你有一枚棋子在发抖。听出是哪枚了吗？
+
+[gustav-k3998bbea]
+gustav: 找一步能让对手吓一跳的棋。
+
+[gustav-kf2d42f11]
+gustav: 数一数咔哒声。你一下，对手一下，然后呢？
+
+[gustav-kbebb4e28]
+gustav: 中间最热闹。还有谁想去那儿？
+
+[gustav-k57ea14d1]
+gustav: 再咔哒几下，你的兵就到头了。一起数！
+
+[gustav-k6861128a]
+gustav: 去敲敲王的门！将军的动静可大了。
+
+[gustav-kec0e6575]
+gustav: 我想马上会咔哒两声。你能吃子！
+
+[gustav-k1f69b8d6]
+gustav: 哦，有人拿走了你的东西！你可要拿回来。
+
+[gustav-k446c02b1]
+gustav: 来吧，我们一起听听答案。好吗？
+
+[gustav-k164d91b4]
+gustav: 嗯，听起来还不对。
+
+[gustav-k8b3d1ec0]
+gustav: 哦，差一点也还是没中！这我太熟悉了。
+
+[gustav-k58632cdd]
+gustav: 这声音我认得！你在对局里也是这么走的。
+
+[gustav-k6e81a2ef]
+gustav: 哎呀，那里已经有人等着你的棋子了！
+
+[gustav-kaa8b742b]
+gustav: 先是你这边咔哒，再是对面。然后就有东西露出来了！
+
+[gustav-k4ce44e85]
+gustav: 哈！这次听起来对了。
+
+[gustav-kdbb3fc0f]
+gustav: 听着不一样，但也很好听！
+
+[gustav-k20e638fe]
+gustav: 那枚棋子已经在大声叫你了！把它拿起来。
+
+[gustav-k59ec8117]
+gustav: 还没完呢！听到下一步了吗？
+
+[gustav-k35646f2e]
+gustav: 哎呀，你的王那边马上要熄灯了！
+
+[gustav-k2dbda8d1]
+gustav: 哎哟，马上要响亮地咔哒一声了！
+
+[gustav-k5dc9c69c]
+gustav: 哦！对面有人高兴了。
+
+[gustav-kecc4db96]
+gustav: 哎呀，多响了一声。你的后现在孤零零的。
+
+[gustav-k063b1620]
+gustav: 哎呀，多响了一声。你的车现在孤零零的。
+
+[gustav-k5f980acb]
+gustav: 哎呀，多响了一声。你的象现在孤零零的。
+
+[gustav-ka2f2ab53]
+gustav: 哎呀，多响了一声。你的马现在孤零零的。
+
+[gustav-kf1ff200f]
+zeigt: 不过对手有一步好应手：#。
+gustav: 不过对手有一步好应手。
 
 [gustav-ke80676bd]
 gustav: 乍一看不错。
@@ -10350,42 +10443,6 @@ gustav: 对手应对之后也站得住。再多算一步，还有更好的。
 
 [gustav-k2e8a30a8]
 gustav: 思路是对的。不过之前还得先做一件事。
-
-[gustav-k32ba7820]
-gustav: 兑子也可以是开始。对方吃回之后，你能吃什么？
-
-[gustav-k97192024]
-gustav: 看看，你可以将军。
-
-[gustav-k70e3f208]
-gustav: 看看，你可以吃掉一个子。
-
-[gustav-k01d437eb]
-gustav: 要我给你看答案吗？我们一步一步来。
-
-[gustav-k94c79b6a]
-gustav: 数一数王还能逃到哪里。
-
-[gustav-k0a308cbf]
-gustav: 对手的哪个棋子没有保护？
-
-[gustav-ke443f356]
-gustav: 你能攻击或吃掉对手的哪些棋子？
-
-[gustav-kcffefcf4]
-gustav: 你的哪个棋子正被攻击？
-
-[gustav-k9b0aa790]
-gustav: 哪步棋会造成对手必须应对的威胁？
-
-[gustav-kabfbea20]
-gustav: 数一数双方在那个格子上各能吃几次。
-
-[gustav-k9e9d7659]
-gustav: 为每个棋子找最好的位置。
-
-[gustav-ka924ab62]
-gustav: 你的兵到底线还需要几步？
 
 [gustav-k70da0ce0]
 gustav: 而这里本来可以将死。
@@ -10525,9 +10582,9 @@ gustav: 接近底线的兵非常强。
 [gustav-k456d250a]
 gustav: 走棋之前先看将军、吃子和威胁。
 
-[gustav-k94e51be4]
-zeigt: 本题走法：#。
-gustav: 现在你走的是：
+[gustav-k46bc5f10]
+zeigt: 棋局就这样结束了：#。
+gustav: 棋局就这样结束了。
 
 [gustav-kbcfd4b0b]
 gustav: 正确！
@@ -12250,8 +12307,14 @@ erna: 步数太多。
 [erna-kb5a00ae1]
 erna: 真棒，孩子！一次就对了。
 
+[erna-k44088394]
+erna: 哎呀，真漂亮！奖你一块蛋糕。
+
 [erna-k683129cf]
 erna: 你看，孩子，再看一眼就找到了。
+
+[erna-kc527ab8e]
+erna: 你看，孩子，耐心总有回报。
 
 [erna-k3c9f2e56]
 erna: 轻轻推一把，就很顺利。
@@ -13036,9 +13099,6 @@ erna: 对手会吃回来，但你赢得的比付出的多。
 [erna-k46b91975]
 erna: 棋子无保护，对方无法回吃。
 
-[erna-k34cca2b8]
-erna: 好吧，这样看来也可以。
-
 [erna-k124fb903]
 erna: 正在检查你的着法……
 
@@ -13080,29 +13140,123 @@ erna: 这样就出动了一个棋子。
 zeigt: 比较#和#。对手分别会怎么应？
 erna: 比较这两步棋。对手分别会怎样回应？
 
-[erna-kd3ba0c9f]
-erna: 别急，孩子。你能将死对方吗？
+[erna-kb2e3f110]
+erna: 慢慢来，孩子。王已经掉进陷阱了。
 
-[erna-k5d58fd94]
-erna: 孩子，你在这里有什么机会？
+[erna-k0c2cb60d]
+erna: 别这么急！再看看王，你马上就能赢。
 
-[erna-k92103462]
-erna: 孩子，你怎样赢得一先？
+[erna-kadffc7f2]
+erna: 看，孩子，那儿有东西等着你呢。
 
-[erna-k19b29126]
-erna: 小心，孩子。你受到什么威胁？
+[erna-k1650e0d3]
+erna: 对手没收拾好。放心拿走散落的东西吧。
 
-[erna-kbc8825e0]
-erna: 孩子，这次交换值得吗？
+[erna-kb357f079]
+erna: 给对手找点事做，孩子。这样你就清静了。
 
-[erna-k4983d3de]
-erna: 孩子，你的哪个棋子位置还不好？
+[erna-k748b36ef]
+erna: 走棋之前想想：你家里都安全吗？
 
-[erna-k0dfa8739]
-erna: 孩子，哪个兵能冲过去？
+[erna-k3cf48929]
+erna: 孩子，给出去一样，就得换回一样。
 
-[erna-k5e7b2018]
-erna: 孩子，慢慢看。你会考虑哪些走法？
+[erna-k0b546b29]
+erna: 有枚棋子还待在角落里，孩子。把它叫过来吧。
+
+[erna-kf8314f20]
+erna: 有个小兵想长大呢，孩子。帮帮它。
+
+[erna-k80e99183]
+erna: 慢慢看，孩子。正确的那步不会跑掉的。
+
+[erna-ka54afda2]
+erna: 把王的门都关上，孩子。还有哪扇开着？
+
+[erna-k72669667]
+erna: 那边有个没有朋友的棋子，孩子。你看到是谁了吗？
+
+[erna-kd576634f]
+erna: 看看对面的棋子，孩子。哪一枚站得不好？
+
+[erna-k3882dab8]
+erna: 把你的伙伴们点一遍，孩子。谁现在需要帮忙？
+
+[erna-kf778bcaf]
+erna: 孩子，你能用什么给对面添点小麻烦？
+
+[erna-ke341825f]
+erna: 把两样都摆到厨房桌上，孩子。哪个更值钱？
+
+[erna-kefa0758f]
+erna: 给它找个好位置，孩子。要视野好的那种。
+
+[erna-ke9876f58]
+erna: 给小家伙让开路，孩子。它就快到了。
+
+[erna-kfb997313]
+erna: 去跟王打个招呼，孩子。用将军。
+
+[erna-kcb94ab29]
+erna: 放心拿吧，孩子。这里可以吃子。
+
+[erna-k316e9b8c]
+erna: 哎，这可不行。放心把子吃回来。
+
+[erna-ka8c8c504]
+erna: 要我给你看看吗，孩子？我们慢慢一起看。
+
+[erna-k7921c82c]
+erna: 还差一点，孩子。慢慢来。
+
+[erna-ka091fd76]
+erna: 没关系，谁都会这样。再看一看。
+
+[erna-k0b15e3b9]
+erna: 这步棋已经走过了，孩子。这次试试别的。
+
+[erna-k95462ade]
+erna: 小心，孩子，你的棋子在那里不安全。
+
+[erna-k00bac54c]
+erna: 先放心兑子，孩子。再看看什么露出来了。
+
+[erna-kbd68c5c2]
+erna: 这不就对了，孩子！人就是从错误中学会的。
+
+[erna-kfe1afc48]
+erna: 这步也很好，孩子。回家的路有很多条。
+
+[erna-k4c5f68a4]
+erna: 就是发光的那枚，孩子。现在你一定行。
+
+[erna-kb2dbdaf8]
+erna: 很好，孩子。接下来呢？
+
+[erna-k783d26b2]
+erna: 停，孩子，照顾好你的王！不然马上就全完了。
+
+[erna-k1ced60d7]
+erna: 哎呀，孩子，你漏看了点什么。
+
+[erna-kc86ac72f]
+erna: 小心，对面有人盯得很紧！
+
+[erna-k33c1befb]
+erna: 我的天，你的后在外面挨冻呢。没人照看它。
+
+[erna-k234fa1a1]
+erna: 我的天，你的车在外面挨冻呢。没人照看它。
+
+[erna-k8cf3c286]
+erna: 我的天，你的象在外面挨冻呢。没人照看它。
+
+[erna-kfaf0f48e]
+erna: 我的天，你的马在外面挨冻呢。没人照看它。
+
+[erna-k67d1a04d]
+zeigt: 不过对手有一步好应手：#。
+erna: 不过对手有一步好应手。
 
 [erna-k0179a313]
 erna: 乍一看不错。
@@ -13112,42 +13266,6 @@ erna: 对手应对之后也站得住。再多算一步，还有更好的。
 
 [erna-k53f54a72]
 erna: 思路是对的。不过之前还得先做一件事。
-
-[erna-k4274bbf6]
-erna: 兑子也可以是开始。对方吃回之后，你能吃什么？
-
-[erna-k8fedb8ba]
-erna: 看看，你可以将军。
-
-[erna-kf8644726]
-erna: 看看，你可以吃掉一个子。
-
-[erna-k3c826d95]
-erna: 要我给你看答案吗？我们一步一步来。
-
-[erna-kf144fa28]
-erna: 数一数王还能逃到哪里。
-
-[erna-k43d9f811]
-erna: 对手的哪个棋子没有保护？
-
-[erna-ke69d5eb0]
-erna: 你能攻击或吃掉对手的哪些棋子？
-
-[erna-ke7c0399e]
-erna: 你的哪个棋子正被攻击？
-
-[erna-k85163306]
-erna: 哪步棋会造成对手必须应对的威胁？
-
-[erna-kb65ec0ea]
-erna: 数一数双方在那个格子上各能吃几次。
-
-[erna-kce5a1e1b]
-erna: 为每个棋子找最好的位置。
-
-[erna-k0680a1b0]
-erna: 你的兵到底线还需要几步？
 
 [erna-kcffe23b6]
 erna: 而这里本来可以将死。
@@ -13287,9 +13405,9 @@ erna: 接近底线的兵非常强。
 [erna-k02392070]
 erna: 走棋之前先看将军、吃子和威胁。
 
-[erna-ke580b9f2]
-zeigt: 本题走法：#。
-erna: 现在你走的是：
+[erna-k981dbc8a]
+zeigt: 棋局就这样结束了：#。
+erna: 棋局就这样结束了。
 
 [erna-k9e6f3db1]
 erna: 正确！
@@ -15012,8 +15130,14 @@ theo: 步数太多。
 [theo-k28d9179a]
 theo: 算得清楚，就该这样。
 
+[theo-kf081c4ee]
+theo: 厉害！你是怎么想到的？
+
 [theo-kd59a4dd5]
 theo: 自己纠正了错误，这很重要。
+
+[theo-k3fd7f5b6]
+theo: 就是它！再看一眼很值得。
 
 [theo-k4c61a9fe]
 theo: 借助提示解出。下次先自己找。
@@ -15798,9 +15922,6 @@ theo: 对手会吃回来，但你赢得的比付出的多。
 [theo-kd179396f]
 theo: 棋子无保护，对方无法回吃。
 
-[theo-k0dc72476]
-theo: 好吧，这样看来也可以。
-
 [theo-k312eda51]
 theo: 正在检查你的着法……
 
@@ -15842,29 +15963,123 @@ theo: 这样就出动了一个棋子。
 zeigt: 比较#和#。对手分别会怎么应？
 theo: 比较这两步棋。对手分别会怎样回应？
 
-[theo-ke45f1361]
-theo: 你能将死对方吗？
+[theo-kb7af6762]
+theo: 王已经站不稳了。你怎么将死它？
 
-[theo-k65812482]
-theo: 你在这里有什么机会？
+[theo-k299519b3]
+theo: 等等，还有更好的！走一步棋局就结束了。你能找到吗？
 
-[theo-k868450a8]
-theo: 你怎样赢得一先？
+[theo-k9625b4b0]
+theo: 这里有便宜可占。你看出是什么了吗？
 
-[theo-k1c4d1d34]
-theo: 你受到什么威胁？
+[theo-k220fb016]
+theo: 对手刚才走神了。你怎么利用？
 
-[theo-kf0a12232]
-theo: 这次交换值得吗？
+[theo-kcd666897]
+theo: 你怎样让对手不得不应对？
 
-[theo-kf5d224c1]
-theo: 哪个棋子的位置还不好？
+[theo-k0b0de01a]
+theo: 站在对手的角度想想。你现在会走什么？
 
-[theo-k2d90f49b]
-theo: 哪个兵能冲过去？
+[theo-ke6419a73]
+theo: 说实话，你会在这里兑子吗？
 
-[theo-k0306bb0d]
-theo: 你会考虑哪些走法？
+[theo-k3cd29a81]
+theo: 你的哪枚棋子正闲得无聊？
+
+[theo-k2b14c953]
+theo: 哪个兵最有希望升后？
+
+[theo-kc36f2ded]
+theo: 你首先想到什么？其次呢？
+
+[theo-k344000b3]
+theo: 王还能往哪里逃？
+
+[theo-k303d4f8a]
+theo: 对手的哪枚棋子现在没人看着？
+
+[theo-k64856d16]
+theo: 你能攻击哪些棋子？也许能一次攻击两枚？
+
+[theo-k4d70262c]
+theo: 对手接下来可能吃掉你的哪枚棋子？
+
+[theo-kdf99532d]
+theo: 走哪一步，对手就不能若无其事地继续下？
+
+[theo-k37fe798c]
+theo: 在脑中把兑子走一遍。最后吃子的是谁？
+
+[theo-k3cd337df]
+theo: 它在哪里能发挥更大作用？在脑中试试。
+
+[theo-kca122f9f]
+theo: 还有什么挡着你的兵？
+
+[theo-k14e47d20]
+theo: 如果你将军，会发生什么？
+
+[theo-kd1583ee0]
+theo: 这里你能吃哪些子？其中一个值得吃。
+
+[theo-kb583fdfe]
+theo: 你不会就这么算了吧？吃回来！
+
+[theo-k4a578d96]
+theo: 我们一起看看好吗？一步一步来？
+
+[theo-k48d39599]
+theo: 还不是这步。你当时是怎么想的？
+
+[theo-kb33e8cd2]
+theo: 有意思，不过还有更好的。
+
+[theo-k2a3bc3a6]
+theo: 这是你在对局里走的。这次我们找更好的。
+
+[theo-kfeffd52c]
+theo: 看看谁能吃到那里。这会让你亏子。
+
+[theo-kb80c4734]
+theo: 从兑子开始。之后你能吃什么？
+
+[theo-k2817e7b5]
+theo: 对，就是这步！你不会再忘了。
+
+[theo-k34d33582]
+theo: 哦，这步也行！我都没想到。
+
+[theo-kee02afa1]
+theo: 看看那枚发光的棋子。它能做什么？
+
+[theo-ke298bf4b]
+theo: 现在呢？对手已经应了。
+
+[theo-k9508a076]
+theo: 等等，你的王怎么办？这样之后你就被将死了。
+
+[theo-kf2d9caa9]
+theo: 等等，对手现在会怎么走？
+
+[theo-k0fda7c21]
+theo: 想法不错，但有个问题。
+
+[theo-keb2ad541]
+theo: 等等，看看你的后。对手可以白吃它，对吧？
+
+[theo-kb9ef6aff]
+theo: 等等，看看你的车。对手可以白吃它，对吧？
+
+[theo-k77ca7226]
+theo: 等等，看看你的象。对手可以白吃它，对吧？
+
+[theo-kcb0fbd9e]
+theo: 等等，看看你的马。对手可以白吃它，对吧？
+
+[theo-k2afa65e7]
+zeigt: 不过对手有一步好应手：#。
+theo: 不过对手有一步好应手。
 
 [theo-k131f6105]
 theo: 乍一看不错。
@@ -15874,42 +16089,6 @@ theo: 对手应对之后也站得住。再多算一步，还有更好的。
 
 [theo-ka814ea40]
 theo: 思路是对的。不过之前还得先做一件事。
-
-[theo-k4a43fe98]
-theo: 兑子也可以是开始。对方吃回之后，你能吃什么？
-
-[theo-k06c2a5cc]
-theo: 看看，你可以将军。
-
-[theo-kf7551770]
-theo: 看看，你可以吃掉一个子。
-
-[theo-kbc0d7a93]
-theo: 要我给你看答案吗？我们一步一步来。
-
-[theo-k59db4b02]
-theo: 数一数王还能逃到哪里。
-
-[theo-k00566057]
-theo: 对手的哪个棋子没有保护？
-
-[theo-kc61a364e]
-theo: 你能攻击或吃掉对手的哪些棋子？
-
-[theo-k97dd4f2c]
-theo: 你的哪个棋子正被攻击？
-
-[theo-ke4130d18]
-theo: 哪步棋会造成对手必须应对的威胁？
-
-[theo-k60c962e8]
-theo: 数一数双方在那个格子上各能吃几次。
-
-[theo-ke8269661]
-theo: 为每个棋子找最好的位置。
-
-[theo-k836cb25a]
-theo: 你的兵到底线还需要几步？
 
 [theo-k0f853c08]
 theo: 而这里本来可以将死。
@@ -16049,9 +16228,9 @@ theo: 接近底线的兵非常强。
 [theo-ke626d512]
 theo: 走棋之前先看将军、吃子和威胁。
 
-[theo-k71c9100c]
-zeigt: 本题走法：#。
-theo: 现在你走的是：
+[theo-k51fcd9c8]
+zeigt: 棋局就这样结束了：#。
+theo: 棋局就这样结束了。
 
 [theo-k5c22ff33]
 theo: 正确！
@@ -17774,8 +17953,14 @@ fridolin: 步数太多。
 [fridolin-k9832e1ea]
 fridolin: 正确。这一次我竟挑不出毛病。
 
+[fridolin-k7c9ab295]
+fridolin: 很好。我找过毛病，没找到。
+
 [fridolin-kbd4df110]
 fridolin: 正确，虽然绕了点路。
+
+[fridolin-kec25ed9f]
+fridolin: 这不就行了。绕远路也能到达。
 
 [fridolin-k1d27ca8d]
 fridolin: 解出了。其中有我一份功劳。
@@ -18560,9 +18745,6 @@ fridolin: 对手会吃回来，但你赢得的比付出的多。
 [fridolin-kfc72ba3e]
 fridolin: 棋子无保护，对方无法回吃。
 
-[fridolin-k6064b0b3]
-fridolin: 好吧，这样看来也可以。
-
 [fridolin-k147ff4ae]
 fridolin: 正在检查你的着法……
 
@@ -18604,29 +18786,123 @@ fridolin: 这样就出动了一个棋子。
 zeigt: 比较#和#。对手分别会怎么应？
 fridolin: 比较这两步棋。对手分别会怎样回应？
 
-[fridolin-k522665a6]
-fridolin: 您能在这里将死对方吗？
+[fridolin-kcbd4f754]
+fridolin: 王有烦恼。请您让它更烦恼，直到将死。
 
-[fridolin-k4c1107c6]
-fridolin: 您在这里有什么机会？
+[fridolin-kd4ddbb67]
+fridolin: 您现在可以赢了。正好需要一步。
 
-[fridolin-kfd000699]
-fridolin: 您在这里怎样赢得一先？
+[fridolin-k6c22401e]
+fridolin: 您的对手很慷慨。请找出在哪里。
 
-[fridolin-kcca854a1]
-fridolin: 您在这里受到什么威胁？
+[fridolin-k42e8ebf1]
+fridolin: 这里有东西白送。只需要注意到它。
 
-[fridolin-k92571910]
-fridolin: 这次交换对您值得吗？
+[fridolin-k649ec524]
+fridolin: 向您的对手提一个必须回答的问题。
 
-[fridolin-ka6165868]
-fridolin: 您的哪个棋子位置还不好？
+[fridolin-k706ef6d9]
+fridolin: 您的对手可不是闲着没事才走棋。他有什么打算？
 
-[fridolin-kef96a337]
-fridolin: 您的哪个兵能冲过去？
+[fridolin-k4e2353a4]
+fridolin: 兑子可不是帮忙。您能得到什么？
 
-[fridolin-ka0a43ce9]
-fridolin: 您会考虑哪些走法？
+[fridolin-k9e7291aa]
+fridolin: 您有一枚棋子正在度假。请结束它的假期。
+
+[fridolin-k4cda38d4]
+fridolin: 您有个兵志向高远。请别挡它的路。
+
+[fridolin-k0bec136d]
+fridolin: 您可以选择。请放心选更好的那步。
+
+[fridolin-k76ebf097]
+fridolin: 王在找出口。请您先找到。
+
+[fridolin-kee7ebbb7]
+fridolin: 您对手的一枚棋子没有保护。真遗憾。
+
+[fridolin-k0feb89a5]
+fridolin: 请看看您的对手要看守多少东西。太多了。
+
+[fridolin-k1b0a36d7]
+fridolin: 您有一枚棋子上了对方的菜单。请把它撤下来。
+
+[fridolin-k943df2b4]
+fridolin: 给您的对手找点活干。这是应得的。
+
+[fridolin-k11c66494]
+fridolin: 请记账。您支出什么，收入什么？
+
+[fridolin-k8f79e78c]
+fridolin: 边上的棋子看得少。顺便说，人也一样。
+
+[fridolin-ke3798c8c]
+fridolin: 请算算还有谁追得上它。我表示怀疑。
+
+[fridolin-ke8484187]
+fridolin: 现在将军不太礼貌。但正合适。
+
+[fridolin-k4a81695c]
+fridolin: 菜已上桌。请吃子。
+
+[fridolin-ka8a07071]
+fridolin: 您的对手已经动手拿了。请您也动手。
+
+[fridolin-k6fc56e19]
+fridolin: 要我给您看吗？我不会告诉别人的。
+
+[fridolin-k20e5b4ac]
+fridolin: 不是。但这份尝试值得尊敬。
+
+[fridolin-k02990c7f]
+fridolin: 很遗憾不是这步。我刚才还抱了一下希望。
+
+[fridolin-k272722de]
+fridolin: 这步棋我们在您的对局里见过。它并没有变好。
+
+[fridolin-kf90c5035]
+fridolin: 您的棋子在那里会被吃掉。这是可以避免的。
+
+[fridolin-k09365170]
+fridolin: 请从兑子开始。之后才有意思。
+
+[fridolin-kba904e33]
+fridolin: 正确。为什么一开始不这样呢？
+
+[fridolin-kcef6e561]
+fridolin: 不是我想的那步，但同样好。我不太情愿承认。
+
+[fridolin-k12341f49]
+fridolin: 走这枚棋子。走到哪里，由您决定。
+
+[fridolin-kc7eb57c1]
+fridolin: 到此为止都对。请您走完它。
+
+[fridolin-kfba5961e]
+fridolin: 之后您就被将死了。可惜了这个下午。
+
+[fridolin-k6f45766a]
+fridolin: 您的对手等的就是这个。
+
+[fridolin-kbe31fd1b]
+fridolin: 很勇敢。可惜也很贵。
+
+[fridolin-kea22effe]
+fridolin: 您的后在那里挺孤单的。您的对手会感谢您。
+
+[fridolin-kaa8c4630]
+fridolin: 您的车在那里挺孤单的。您的对手会感谢您。
+
+[fridolin-ka45ee02f]
+fridolin: 您的象在那里挺孤单的。您的对手会感谢您。
+
+[fridolin-k831a3657]
+fridolin: 您的马在那里挺孤单的。您的对手会感谢您。
+
+[fridolin-kc9c8dad6]
+zeigt: 不过对手有一步好应手：#。
+fridolin: 不过对手有一步好应手。
 
 [fridolin-k7b5922d2]
 fridolin: 乍一看不错。
@@ -18636,42 +18912,6 @@ fridolin: 对手应对之后也站得住。再多算一步，还有更好的。
 
 [fridolin-k20f2b8bf]
 fridolin: 思路是对的。不过之前还得先做一件事。
-
-[fridolin-k595574cf]
-fridolin: 兑子也可以是开始。对方吃回之后，你能吃什么？
-
-[fridolin-k232b1099]
-fridolin: 看看，你可以将军。
-
-[fridolin-k09ffa373]
-fridolin: 看看，你可以吃掉一个子。
-
-[fridolin-k814c8b52]
-fridolin: 要我给你看答案吗？我们一步一步来。
-
-[fridolin-k4fcab363]
-fridolin: 数一数王还能逃到哪里。
-
-[fridolin-k6726073c]
-fridolin: 对手的哪个棋子没有保护？
-
-[fridolin-k5cdb691b]
-fridolin: 你能攻击或吃掉对手的哪些棋子？
-
-[fridolin-ke75a9b21]
-fridolin: 你的哪个棋子正被攻击？
-
-[fridolin-k3e76e1bb]
-fridolin: 哪步棋会造成对手必须应对的威胁？
-
-[fridolin-k106faf61]
-fridolin: 数一数双方在那个格子上各能吃几次。
-
-[fridolin-k13ee810a]
-fridolin: 为每个棋子找最好的位置。
-
-[fridolin-ke4fa0935]
-fridolin: 你的兵到底线还需要几步？
 
 [fridolin-k906237c3]
 fridolin: 而这里本来可以将死。
@@ -18811,9 +19051,9 @@ fridolin: 接近底线的兵非常强。
 [fridolin-k8a3e18f3]
 fridolin: 走棋之前先看将军、吃子和威胁。
 
-[fridolin-k2fc28f51]
-zeigt: 本题走法：#。
-fridolin: 现在你走的是：
+[fridolin-k8b937071]
+zeigt: 棋局就这样结束了：#。
+fridolin: 棋局就这样结束了。
 
 [fridolin-k8493aa32]
 fridolin: 正确！
@@ -20536,8 +20776,14 @@ irina: 步数太多。
 [irina-k3cfe111c]
 irina: 好。没有绕路。
 
+[irina-kd8d43ad3]
+irina: 干净。我也会这么走。
+
 [irina-k4a05b1a7]
 irina: 解出了。先检查，再走棋。
+
+[irina-k5f0e6285]
+irina: 对。下次一次就中。
 
 [irina-k9e52a8c0]
 irina: 借助帮助解出。比赛时没人帮你。
@@ -21322,9 +21568,6 @@ irina: 对手会吃回来，但你赢得的比付出的多。
 [irina-kffe0abf6]
 irina: 棋子无保护，对方无法回吃。
 
-[irina-kd83cf5cb]
-irina: 好吧，这样看来也可以。
-
 [irina-kade75276]
 irina: 正在检查你的着法……
 
@@ -21366,29 +21609,123 @@ irina: 这样就出动了一个棋子。
 zeigt: 比较#和#。对手分别会怎么应？
 irina: 比较这两步棋。对手分别会怎样回应？
 
-[irina-k39c73fd1]
-irina: 算一算：你能将死对方吗？
+[irina-ke98439e3]
+irina: 这里有将死。算到底。
 
-[irina-kd63d25d3]
-irina: 你在这里能赢得什么？
+[irina-ka20eb8e8]
+irina: 一步杀。找出来。
 
-[irina-k00ea3d59]
-irina: 他必须应付什么？这样你就赢得一先。
+[irina-k9cde7923]
+irina: 你能赢到东西。找到它。
 
-[irina-k7bf8b28e]
-irina: 如果你什么都不做，他会怎样？有什么威胁？
+[irina-kf2b240b0]
+irina: 有一个弱点。利用它。
 
-[irina-k957fceb9]
-irina: 把交换算清楚。值得吗？
+[irina-k2dc6ba88]
+irina: 制造威胁。对手必须应对，主动权在你。
 
-[irina-kb2a0e3a0]
-irina: 哪个棋子还能发挥更大作用？
+[irina-kd582dece]
+irina: 有什么威胁？先回答，再走棋。
 
-[irina-k472d9b2a]
-irina: 数一数步数：哪个兵能冲过去？
+[irina-ke5f0ef2e]
+irina: 把兑子算清楚。之后谁更好？
 
-[irina-kd71d5992]
-irina: 你会计算哪两步棋？
+[irina-k81f04b3d]
+irina: 有枚棋子干得太少。给它个任务。
+
+[irina-kad4b92dd]
+irina: 有个兵能冲过去。数步数。
+
+[irina-k2f5cf06f]
+irina: 选两步来比较。然后决定。
+
+[irina-k5f5110f8]
+irina: 数一数逃跑格。然后全部封住。
+
+[irina-kf14ac02e]
+irina: 对方有一枚棋子没有保护。哪一枚？
+
+[irina-ka1de3110]
+irina: 找一个目标。然后攻击它。
+
+[irina-kb89b1d70]
+irina: 你有一枚棋子受到攻击。救它。
+
+[irina-k844d9d5d]
+irina: 将军或威胁。其他都太慢。
+
+[irina-k41863d6c]
+irina: 数清双方各能吃几次。你就知道了。
+
+[irina-k8b014d24]
+irina: 找到它最能发挥的格子。
+
+[irina-k997bf3d7]
+irina: 数：还差几步升后？
+
+[irina-k583318e1]
+irina: 将军。但要将对。
+
+[irina-kcbc8c65b]
+irina: 吃子是对的。问题是吃哪个。
+
+[irina-k26ac2016]
+irina: 吃回来。马上。
+
+[irina-k35addc5a]
+irina: 找得够久了。要我给你看吗？
+
+[irina-ka389dcca]
+irina: 不对。再来。
+
+[irina-k622bf00f]
+irina: 不够好。看仔细点。
+
+[irina-k5288554d]
+irina: 和对局中同样的错误。找另一步。
+
+[irina-kb4ddf8f1]
+irina: 在那里你会丢子。继续找。
+
+[irina-kaa123ba2]
+irina: 先兑子。再出击。
+
+[irina-k21d97b53]
+irina: 对。记住它。
+
+[irina-k3b2240c0]
+irina: 也不错。算对。
+
+[irina-k26b35cc5]
+irina: 就是这枚。再找对格子。
+
+[irina-kf883552d]
+irina: 对。继续。
+
+[irina-ka27d1d6c]
+irina: 之后你被将死。先保王。
+
+[irina-kfc04fe6c]
+irina: 你没看到对方的应手。
+
+[irina-k5ca20e12]
+irina: 太快了。对手也要走棋的。
+
+[irina-k74b9ea7b]
+irina: 你的后没有保护。重走。
+
+[irina-k8dfa8e21]
+irina: 你的车没有保护。重走。
+
+[irina-k78da1e04]
+irina: 你的象没有保护。重走。
+
+[irina-k088c3f3c]
+irina: 你的马没有保护。重走。
+
+[irina-kb757e38e]
+zeigt: 不过对手有一步好应手：#。
+irina: 不过对手有一步好应手。
 
 [irina-k31c1357a]
 irina: 乍一看不错。
@@ -21398,42 +21735,6 @@ irina: 对手应对之后也站得住。再多算一步，还有更好的。
 
 [irina-k7c4ca557]
 irina: 思路是对的。不过之前还得先做一件事。
-
-[irina-k783bc247]
-irina: 兑子也可以是开始。对方吃回之后，你能吃什么？
-
-[irina-k1a678661]
-irina: 看看，你可以将军。
-
-[irina-k3a20f1db]
-irina: 看看，你可以吃掉一个子。
-
-[irina-ka872b33a]
-irina: 要我给你看答案吗？我们一步一步来。
-
-[irina-k6783b99b]
-irina: 数一数王还能逃到哪里。
-
-[irina-k83818754]
-irina: 对手的哪个棋子没有保护？
-
-[irina-kd69c9293]
-irina: 你能攻击或吃掉对手的哪些棋子？
-
-[irina-kfe778eb9]
-irina: 你的哪个棋子正被攻击？
-
-[irina-k9bd9c9e3]
-irina: 哪步棋会造成对手必须应对的威胁？
-
-[irina-k5febd649]
-irina: 数一数双方在那个格子上各能吃几次。
-
-[irina-kc9114292]
-irina: 为每个棋子找最好的位置。
-
-[irina-kca5bc3ed]
-irina: 你的兵到底线还需要几步？
 
 [irina-kdd468b6b]
 irina: 而这里本来可以将死。
@@ -21573,9 +21874,9 @@ irina: 接近底线的兵非常强。
 [irina-kffa3e81b]
 irina: 走棋之前先看将军、吃子和威胁。
 
-[irina-k19b4a699]
-zeigt: 本题走法：#。
-irina: 现在你走的是：
+[irina-k60bd5bc9]
+zeigt: 棋局就这样结束了：#。
+irina: 棋局就这样结束了。
 
 [irina-ka0b21e5a]
 irina: 正确！
