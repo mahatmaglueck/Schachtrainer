@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.47 – 2026-12-30
+
+- **Geheimauftrag nach Bedarf**: Der heimliche Zug passt jetzt meist zu dem, was die andere Person gerade üben sollte. Wer etwa Tausche falsch einschätzt, muss öfter richtig zurückschlagen.
+- Niemand erfährt den Grund, auch die Person mit dem Auftrag nicht. Ein Teil der Aufträge bleibt zufällig.
+
 ## 1.95.46 – 2026-12-30
 
 - **Auswertung ohne Warten**: In Partien gegen den Computer rechnet die App gespielte Stellungen leise mit. Tippst du danach auf „Analysieren“, sind deine Fehler sofort da.

@@ -36,6 +36,7 @@ const zfNotiz = () => ({
   t: [...(ZZ.lern?.tipps || [])],
   h: ZZ.lern?.hilfe.ich,
   c: zcEigen(),
+  w: gaWunsch(ZZ.lern),
   ...(ZZ.lern?.l.meister ? { g: ZZ.lern.raten } : {}),
   ...(ZZ.lern?.st === 'tell' ? { e: ZZ.lern.em.ich } : {}),
 });
@@ -122,7 +123,8 @@ function zfAuf(d) {
   if (falle && !d.moves.length && faHat(ZZ.lern)) faSeite();
   zfTakt(ZF_TAKT);
   // Die eigene Wahl vom letzten Mal gilt auch hier, sobald die andere Person sie sehen kann.
-  if (ZZ.lern && (!d.help?.[0] || (d.coach && d.coach[0] !== zcEigen()))) zlNotiz();
+  // Dazu gehören auch die Wünsche fürs Los, wenn etwas Bestimmtes fehlt.
+  if (ZZ.lern && (!d.help?.[0] || (d.coach && d.coach[0] !== zcEigen()) || (!alt && zfWunsch(d).w.length))) zlNotiz();
 }
 // Was nach einem Zug gilt: der Pfeil für den nächsten eigenen, das Ende der Variante oder der Partie danach
 function zfZiel() {
@@ -351,6 +353,8 @@ function zfWahl(p, w, malen) {
       .then(L => offen() && bekannt(L))
       .catch(stErr);
 }
+// Beginnt es gleich mit dem Geheimauftrag, gehen die Wünsche schon mit der Einladung oder der Zusage hinaus.
+const zfWunsch = d => gaWunsch({ l: zlLinie(d.line), halb: d.half }) || { w: [], b: [] };
 const zfLaden = (w, ich) =>
   api('/api/pairs', {
     method: 'POST',
@@ -360,7 +364,14 @@ const zfLaden = (w, ich) =>
         ? { stage: 'master', game: { ...w.meister, moves: w.meister.moves.join(' ') } }
         : w.fen
           ? { line: 'fen|' + w.fen.split(' ').slice(0, 4).join(' '), half: 0, stage: 'free' }
-          : { line: w.k, half: Math.min(zlLinie(w.k).uci.length, 2 * w.z, 40), stage: w.st }),
+          : {
+              line: w.k,
+              half: Math.min(zlLinie(w.k).uci.length, 2 * w.z, 40),
+              stage: w.st,
+              ...(w.st === 'secret'
+                ? { wish: zfWunsch({ line: w.k, half: Math.min(zlLinie(w.k).uci.length, 2 * w.z, 40) }) }
+                : {}),
+            }),
       side: ich,
     }),
   });
@@ -426,7 +437,9 @@ function zfSeite(d) {
         : ''
       : knopf('zfJa', T('cup.join'), ' pri') + knopf('zfNein', T('cup.no'))
   }</div>${d.status === 'no' || zfFen(d) ? '' : `<p class="hint">${esc(T(d.stage === 'team' ? 'zf.nurteam' : d.game ? 'ms.nur' : 'zf.nur', { n: d.with.name }))}</p>`}`;
-  if ($('zfJa')) $('zfJa').onclick = () => tu(() => zfRuf(d.id, '/me', { join: true }), los);
+  if ($('zfJa'))
+    $('zfJa').onclick = () =>
+      tu(() => zfRuf(d.id, '/me', { join: true, ...(d.stage === 'secret' ? { wish: zfWunsch(d) } : {}) }), los);
   if ($('zfNein')) $('zfNein').onclick = () => tu(() => zfRuf(d.id, '/me', { join: false }), zu);
   if ($('zfWeg')) $('zfWeg').onclick = () => tu(() => zfRuf(d.id, '', null, 'DELETE'), zu);
   if (warte) lauschen();
