@@ -520,10 +520,18 @@ function vlBoard() {
     });
 }
 // Zufälliger Satz des Trainers; gibt den Text zurück und spricht ihn.
-function vlPick(c, kind) {
-  const i = Math.floor(Math.random() * c[kind].length);
+function vlPick(c, kind, ok) {
+  const da = c[kind].map((_, i) => i).filter(i => !ok || ok(i)),
+    i = da[Math.floor(Math.random() * da.length)];
   vlSay(c.id + '-' + kind + (i + 1));
   return c[kind][i];
+}
+// Wie vlPick, dazu die neueren Sätze k.<Trainer>. Ist die Stimme an, kommen nur Sätze dran, die es als Aufnahme gibt.
+function vlMix(c, kind, k, ok) {
+  const neu = ['', '.2'].map(x => k + '.' + c.id + x).filter(x => T(x) !== x);
+  const t = neu.map(x => T(x)).filter(x => !vlCoachOn() || vlFind(c.id, x).length),
+    i = Math.floor(Math.random() * (t.length + c[kind].filter((_, i) => !ok || ok(i)).length));
+  return t[i] || vlPick(c, kind, ok);
 }
 /* Handys geben den Ton erst nach einer Berührung frei. Einmal stumm anspielen, damit schon der erste Satz zu hören ist.
    iPhone und iPad zählen nur touchend und click, pointerup nicht. Ein touchend nach dem Wischen zählt auch nicht, deshalb

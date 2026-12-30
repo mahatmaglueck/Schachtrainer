@@ -440,7 +440,7 @@ function coEnd() {
   // Den Satz zeigt die Karte nach der Partie (48c-partieende.js).
   // Die allgemeinen Abschiedssätze loben. Nach einer Niederlage passt nur, was wirklich zu sehen war.
   const lost = hjEloRes() === (side === 'w' ? '0-1' : '1-0');
-  if (game) game.__say = hs || (coachOn() && CO.stats && !lost ? vlPick(coach(), 'end') : '');
+  if (game) game.__say = hs || (coachOn() && CO.stats && !lost ? vlMix(coach(), 'end', 'pa.ende') : '');
 }
 function renderCoaches() {
   $('colist').innerHTML = COACHES.map(c =>
@@ -459,7 +459,7 @@ function renderCoaches() {
           ls.set('ot-coach', CO.id);
           ls.set('ot-coach-on', '1');
           closeCoaches();
-          coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`, '');
+          coSay(tnOder('pa.start', '', `${coach().n} schaut dir ab jetzt über die Schulter.`), '');
           coPrefetch();
           draw();
           coMenu();
@@ -543,8 +543,8 @@ $('cohint').onclick = async () => {
     CO.pendingTip = { game: g, fen: f, coach: c.id, best: e.best };
     CO.arrows = [];
     hintSq = e.best.slice(0, 2);
-    coSay(T('lesson.square', { sq: hintSq }), '');
-  } else coSay('Mir fällt gerade nichts ein.', '');
+    coSay(tnOder('tn.square', f, T('lesson.square', { sq: hintSq })), '');
+  } else coSay(tnOder('pa.nix', f, 'Mir fällt gerade nichts ein.'), '');
   draw();
 };
 

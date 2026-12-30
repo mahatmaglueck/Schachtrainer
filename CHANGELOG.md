@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.38 – 2026-12-30
+
+- **Die Trainer reden auch in der Partie natürlicher**: Bei einem Fehler sagt der Trainer jetzt, was wirklich passiert: Eine Figur steht ungedeckt, dir droht Matt oder du hättest selbst mattsetzen können. Lässt sich nichts zeigen, bleibt er allgemein und behauptet nichts.
+- Zurücknehmen, besserer Zug, Lernpartie, Abschied: Jeder Trainer hat dafür eigene Sätze in allen elf Sprachen. Fridolin bleibt auch hier beim Sie.
+- Die neuen Sätze stehen erst einmal nur in der Sprechblase. Ist die Stimme an, hörst du davor einen Satz, den es schon als Aufnahme gibt.
+
 ## 1.95.37 – 2026-12-30
 
 - **Die Trainer sprechen natürlicher**: In Taktik und „Deine Fehler“ hat jeder Trainer jetzt eigene Sätze. Gustav staunt, Oma Erna sorgt sich, Theo fragt nach, Fridolin bleibt trocken, Irina fasst sich kurz. Für häufige Momente gibt es mehrere Fassungen.

@@ -2244,18 +2244,33 @@ gustav: [warmly] Desta vez pensa nisto: Avance peões passados.
 [gustav-k2c94878e]
 gustav: [warmly] Desta vez pensa nisto: Use a regra do quadrado.
 
-[gustav-k32a71e7d]
-zeigt: # era melhor.
-gustav: [warmly] Havia um lance melhor. Eu mostro-te.
+[gustav-k4bad7510]
+gustav: [warmly] Opa, isso soou desafinado!
 
-[gustav-kb7ac2094]
-gustav: [warmly] Tudo bem, tente de novo.
+[gustav-k6987dada]
+gustav: [warmly] Hum, as vigas rangeram. Não gosto nada desse som.
 
-[gustav-k0c28926e]
-gustav: [warmly] Não me ocorre nada agora.
+[gustav-k554e8f0b]
+gustav: [warmly] Zup, tudo como antes! Agora com sentimento.
 
-[gustav-ke343fd81]
-gustav: [warmly] Partida de aprendizagem: se você errar, eu paro e você pode voltar o lance.
+[gustav-kc092c360]
+gustav: [warmly] Hum, agora não ouço nada. Escute você!
+
+[gustav-k7f770bbd]
+gustav: [warmly] Sou todo ouvidos. Faça as peças estalarem!
+
+[gustav-k062a164c]
+gustav: [warmly] Uma partida de treino! Se algo soar mal, eu chamo e você joga de novo.
+
+[gustav-k51c34096]
+gustav: [warmly] Soou bem do começo ao fim!
+
+[gustav-k10f21bd4]
+gustav: [warmly] Ah, que beleza. Hoje mesmo conto na aldeia!
+
+[gustav-kbdae27da]
+zeigt: Escute, isto teria soado mais bonito: #.
+gustav: [warmly] Escute, isto teria soado mais bonito.
 
 [gustav-k9feb99bb]
 zeigt: Acho que eu jogaria #. Mas nunca tenho certeza.
@@ -2444,18 +2459,33 @@ erna: [warmly] Desta vez pensa nisto: Avance peões passados.
 [erna-kb94ca2fc]
 erna: [warmly] Desta vez pensa nisto: Use a regra do quadrado.
 
-[erna-k35349083]
-zeigt: # era melhor.
-erna: [warmly] Havia um lance melhor. Eu mostro-te.
+[erna-kbb10e894]
+erna: [warmly] Hum, meu bem, dava para fazer algo mais bonito.
 
-[erna-ke5a38772]
-erna: [warmly] Tudo bem, tente de novo.
+[erna-kc72c5ede]
+erna: [warmly] Ah, isso foi um pouco apressado, meu amor.
 
-[erna-k9aa06bc4]
-erna: [warmly] Não me ocorre nada agora.
+[erna-kb7b2bb8d]
+erna: [warmly] Isso mesmo, meu bem. Pense com calma.
 
-[erna-kc77663e3]
-erna: [warmly] Partida de aprendizagem: se você errar, eu paro e você pode voltar o lance.
+[erna-k13ccb737]
+erna: [warmly] Agora eu também não sei, meu bem.
+
+[erna-kb4324cbf]
+erna: [warmly] Pronto, meu bem, vou sentar um pouquinho com você.
+
+[erna-k2f9f5f31]
+erna: [warmly] É só para treinar, meu bem. Se algo der errado, a gente volta.
+
+[erna-k736de667]
+erna: [warmly] Foi uma linda partida, meu bem. Agora tem chá.
+
+[erna-k007caafb]
+erna: [warmly] Muito bem jogado! Torci o tempo todo.
+
+[erna-kd446d54e]
+zeigt: Olhe, meu bem, assim seria mais aconchegante: #.
+erna: [warmly] Olhe, meu bem, assim seria mais aconchegante.
 
 [erna-kf095107a]
 zeigt: Experimente #, meu querido.
@@ -2641,18 +2671,33 @@ theo: [calmly] Desta vez pensa nisto: Avance peões passados.
 [theo-kd2259146]
 theo: [calmly] Desta vez pensa nisto: Use a regra do quadrado.
 
-[theo-kbcee9e75]
-zeigt: # era melhor.
-theo: [calmly] Havia um lance melhor. Eu mostro-te.
+[theo-k07c4b8c2]
+theo: [calmly] Espere, havia algo melhor.
 
-[theo-k8935660c]
-theo: [calmly] Tudo bem, tente de novo.
+[theo-k75c94c7c]
+theo: [calmly] Esse lance complica a sua vida. O que o adversário quer agora?
 
-[theo-k4c53ca86]
-theo: [calmly] Não me ocorre nada agora.
+[theo-k2e8a3e36]
+theo: [calmly] Bom, nova tentativa. O que você vê agora?
 
-[theo-k955950d9]
-theo: [calmly] Partida de aprendizagem: se você errar, eu paro e você pode voltar o lance.
+[theo-k641c30e7]
+theo: [calmly] Dessa vez eu passo. O que você acha?
+
+[theo-kacbcc7fc]
+theo: [calmly] Bom, vou pensando junto em silêncio. Vai lá!
+
+[theo-k7a327759]
+theo: [calmly] Hoje é treino. Se houver um erro, eu paro e você pode voltar.
+
+[theo-k2ef1e0c8]
+theo: [calmly] Teve muita coisa aí! De qual lance você mais gostou?
+
+[theo-kefc7373d]
+theo: [calmly] Boa luta. Vamos ver os momentos complicados?
+
+[theo-kc8083773]
+zeigt: Olhe, assim teria dado certo: #.
+theo: [calmly] Olhe, assim teria dado certo.
 
 [theo-kafa1d890]
 zeigt: Olhe #.
@@ -2850,18 +2895,33 @@ fridolin: [dryly] Desta vez pensa nisto: Avance peões passados.
 [fridolin-k707271d3]
 fridolin: [dryly] Desta vez pensa nisto: Use a regra do quadrado.
 
-[fridolin-k2ccc6028]
-zeigt: # era melhor.
-fridolin: [dryly] Havia um lance melhor. Eu mostro-te.
+[fridolin-kbee987c3]
+fridolin: [dryly] Dava para fazer melhor. Nós dois sabemos disso.
 
-[fridolin-kcc497ecf]
-fridolin: [dryly] Tudo bem, tente de novo.
+[fridolin-kab07e357]
+fridolin: [dryly] Eu esperava um pouco mais.
 
-[fridolin-k8671b351]
-fridolin: [dryly] Não me ocorre nada agora.
+[fridolin-k22fe314c]
+fridolin: [dryly] Uma decisão sensata. Mais uma vez, por favor.
 
-[fridolin-ke8ab01d0]
-fridolin: [dryly] Partida de aprendizagem: se você errar, eu paro e você pode voltar o lance.
+[fridolin-k5c8623d2]
+fridolin: [dryly] Por incrível que pareça, nada me ocorre.
+
+[fridolin-kb62beba7]
+fridolin: [dryly] Vou observar com muita atenção. Por favor.
+
+[fridolin-k5365ec6a]
+fridolin: [dryly] Uma partida de treino. Em caso de erro, eu paro e o lance pode ser refeito.
+
+[fridolin-k075994cf]
+fridolin: [dryly] Foi correto. Ainda falaremos dos detalhes.
+
+[fridolin-k10d31e73]
+fridolin: [dryly] Não me entediei. Isso é um elogio.
+
+[fridolin-k02f560b6]
+zeigt: Eu teria jogado outra coisa, e com razão: #.
+fridolin: [dryly] Eu teria jogado outra coisa, e com razão.
 
 [fridolin-k24ec8bf3]
 zeigt: Está bem, uma dica: #. Mais nada.
@@ -3057,18 +3117,33 @@ irina: [coolly] Desta vez pensa nisto: Avance peões passados.
 [irina-kbf3fd08b]
 irina: [coolly] Desta vez pensa nisto: Use a regra do quadrado.
 
-[irina-k77312fe0]
-zeigt: # era melhor.
-irina: [coolly] Havia um lance melhor. Eu mostro-te.
+[irina-k6a62e227]
+irina: [coolly] Não foi o seu melhor lance.
 
-[irina-kca932827]
-irina: [coolly] Tudo bem, tente de novo.
+[irina-k0f9a8a2c]
+irina: [coolly] Impreciso demais. Concentre-se.
 
-[irina-ke80d2fc9]
-irina: [coolly] Não me ocorre nada agora.
+[irina-kb1f8acc9]
+irina: [coolly] De volta. Agora direito.
 
-[irina-k86a83ca8]
-irina: [coolly] Partida de aprendizagem: se você errar, eu paro e você pode voltar o lance.
+[irina-kfb96d318]
+irina: [coolly] Sem conselho. Decida.
+
+[irina-k98beb6f2]
+irina: [coolly] Estou vendo. Jogue.
+
+[irina-k966689b1]
+irina: [coolly] Treino. No erro, eu paro. Depois você joga de novo.
+
+[irina-k6d6c2121]
+irina: [coolly] Bom. Amanhã, melhor ainda.
+
+[irina-kcbeec08e]
+irina: [coolly] Sólido. Agora, a análise.
+
+[irina-kfaa30104]
+zeigt: Isto era mais forte: #.
+irina: [coolly] Isto era mais forte.
 
 [gustav-kfb1b70b0]
 gustav: [warmly] Sem posições para treinar. Você pode rever a partida lance a lance.
@@ -21736,8 +21811,8 @@ irina: Esta peça. Agora falta a casa certa.
 [irina-kafab3352]
 irina: Certo. Continue.
 
-[irina-k1e64328a]
-irina: Depois disso, mate. Proteja primeiro o rei.
+[irina-kf0d55fb7]
+irina: Depois disso, mate. Isso tem que ser visto.
 
 [irina-kfdbbd59a]
 irina: Você não viu a resposta.
@@ -21745,17 +21820,17 @@ irina: Você não viu a resposta.
 [irina-kcc21f853]
 irina: Rápido demais. O adversário também joga.
 
-[irina-kdeab6d96]
-irina: Sua dama está sem defesa. Jogue de novo.
+[irina-k1dc3b058]
+irina: Sua dama está sem defesa. Está vendo?
 
-[irina-kc6788a9f]
-irina: Sua torre está sem defesa. Jogue de novo.
+[irina-k15c677b9]
+irina: Sua torre está sem defesa. Está vendo?
 
-[irina-k01872bda]
-irina: Seu bispo está sem defesa. Jogue de novo.
+[irina-k81ae27c4]
+irina: Seu bispo está sem defesa. Está vendo?
 
-[irina-k7e42fb9d]
-irina: Seu cavalo está sem defesa. Jogue de novo.
+[irina-k181c003f]
+irina: Seu cavalo está sem defesa. Está vendo?
 
 [irina-k59c95296]
 zeigt: Mas seu adversário tem uma boa resposta: #.

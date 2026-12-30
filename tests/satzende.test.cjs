@@ -10,6 +10,7 @@ const TRAINER=['theo','erna','gustav','fridolin','irina'],ZIELE=['mate','mate1',
 const MOMENTE={}
 for(const z of ZIELE)MOMENTE['goal.'+z]=w=>'goal.'+z+(w==='theo'?'':'.'+w)
 for(const k of ['acht.mate','acht.frei','acht.win','acht.defend','acht.tempo','acht.trade','acht.improve','acht.promote','tipp.check','tipp.take','tipp.back','tipp.loes','tipp.no','tipp.game','tipp.att','rt.tausch','own.ok','own.alt','tn.square','tn.und','tn.mattweg','tn.oh','tn.allein.q','tn.allein.r','tn.allein.b','tn.allein.n'])MOMENTE[k]=w=>k+'.'+w
+for(const k of ['pa.krit','pa.nochmal','pa.nix','pa.start','pa.lern','pa.ende','pa.flug.begeistert','pa.flug.nachdenklich','pa.flug.besorgt'])MOMENTE[k]=w=>k+'.'+w
 for(const a of ['glatt','miss','tipp','zu'])MOMENTE['fin.'+a]=w=>'fin.'+w+'.'+a
 const alle=k=>['','.2','.3'].map(x=>k+x).filter(x=>T[x]),ENDE=/[.!?…。！？]["“”»」]?$/
 test('Zu jedem Moment hat jeder Trainer einen eigenen Satz, in allen Sprachen',()=>{
@@ -24,6 +25,10 @@ test('Diese Sätze nennen weder Zug noch Feld und sind ganze Sätze',()=>{
   // Drei Zeilen in der Blase am Handy
   if(l==='de')assert.ok(t.length<=100,`${k}: ${t.length} Zeichen`)
  }
+})
+test('Vor dem gezeigten Zug steht ein ganzer Satz',()=>{
+ for(const l of SPR){const s=TRAINER.map(w=>T['pa.besser.'+w][l]);assert.equal(new Set(s).size,5,l)
+  for(const t of s){assert.match(t,/^[^{}:：]{4,}\s?[:：]\s?\{m\}[.。]$/,l+': '+t);if(l==='de')assert.doesNotMatch(t,/\b(war|ist|nach|auf|mit|wäre):/,t)}}
 })
 test('Fridolin siezt, die anderen duzen',()=>{
  for(const f of Object.values(MOMENTE)){

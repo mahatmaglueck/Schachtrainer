@@ -2244,18 +2244,33 @@ gustav: [warmly] Cette fois, penses-y : Avance les pions passés.
 [gustav-k909c16df]
 gustav: [warmly] Cette fois, penses-y : Utilise la règle du carré.
 
-[gustav-k59b68519]
-zeigt: # était meilleur.
-gustav: [warmly] Un autre coup était meilleur. Je te le montre.
+[gustav-k95eff717]
+gustav: [warmly] Oh, là, ça sonnait faux !
 
-[gustav-kb1290a0b]
-gustav: [warmly] Bien, réessaie.
+[gustav-ka2a1024b]
+gustav: [warmly] Hum, la charpente a grincé. Je n’aime pas du tout ce bruit.
 
-[gustav-k7d9598c5]
-gustav: [warmly] Rien ne me vient à l’esprit.
+[gustav-kef05f8ae]
+gustav: [warmly] Hop, tout est revenu en place ! Et maintenant, en douceur.
 
-[gustav-ka5c2a04b]
-gustav: [warmly] Partie d’apprentissage : si tu fais une erreur, je m’arrête et tu peux reprendre ton coup.
+[gustav-k12b46eda]
+gustav: [warmly] Hum, là, je n’entends rien. À toi d’écouter !
+
+[gustav-k78933685]
+gustav: [warmly] Je suis tout ouïe. Fais claquer les pièces !
+
+[gustav-k90749be7]
+gustav: [warmly] Une partie d’entraînement ! Si ça sonne faux, j’appelle et tu rejoues.
+
+[gustav-ke0e9d7b4]
+gustav: [warmly] Ça sonnait bien du début à la fin !
+
+[gustav-ke011aa8a]
+gustav: [warmly] Ah, que c’était beau. J’en parle au village dès ce soir !
+
+[gustav-k7687f333]
+zeigt: Écoute, ça aurait mieux sonné : #.
+gustav: [warmly] Écoute, ça aurait mieux sonné.
 
 [gustav-k97b58a8f]
 zeigt: Je crois que je jouerais #. Mais je n’en suis jamais tout à fait sûr.
@@ -2444,18 +2459,33 @@ erna: [warmly] Cette fois, penses-y : Avance les pions passés.
 [erna-k0a077ca5]
 erna: [warmly] Cette fois, penses-y : Utilise la règle du carré.
 
-[erna-k6d3f6827]
-zeigt: # était meilleur.
-erna: [warmly] Un autre coup était meilleur. Je te le montre.
+[erna-k48278fb8]
+erna: [warmly] Hum, mon petit cœur, il y avait plus joli.
 
-[erna-k414b8695]
-erna: [warmly] Bien, réessaie.
+[erna-kc17b5cce]
+erna: [warmly] Oh, c’était un peu précipité, mon trésor.
 
-[erna-k60a86cc7]
-erna: [warmly] Rien ne me vient à l’esprit.
+[erna-k0af643f9]
+erna: [warmly] C’est bien, mon petit cœur. Réfléchis tranquillement.
 
-[erna-k6e3d5d0d]
-erna: [warmly] Partie d’apprentissage : si tu fais une erreur, je m’arrête et tu peux reprendre ton coup.
+[erna-k089e9631]
+erna: [warmly] Là, je ne sais pas non plus, mon petit cœur.
+
+[erna-k24a35175]
+erna: [warmly] Voilà, mon petit cœur, je m’assieds un peu près de toi.
+
+[erna-k60848009]
+erna: [warmly] C’est juste pour s’exercer, mon petit cœur. Si ça tourne mal, on reprend.
+
+[erna-k3714d374]
+erna: [warmly] C’était une belle partie, mon petit cœur. Maintenant, un thé.
+
+[erna-k7b3a4b38]
+erna: [warmly] Bien joué ! J’ai tremblé tout du long.
+
+[erna-k62880980]
+zeigt: Tu vois, mon petit cœur, c’était plus douillet ainsi : #.
+erna: [warmly] Tu vois, mon petit cœur, c’était plus douillet ainsi.
 
 [erna-k5e69392e]
 zeigt: Essaie donc #, mon petit.
@@ -2641,18 +2671,33 @@ theo: [calmly] Cette fois, penses-y : Avance les pions passés.
 [theo-k3bc89737]
 theo: [calmly] Cette fois, penses-y : Utilise la règle du carré.
 
-[theo-k93aa6401]
-zeigt: # était meilleur.
-theo: [calmly] Un autre coup était meilleur. Je te le montre.
+[theo-k52855169]
+theo: [calmly] Attends, il y avait mieux.
 
-[theo-ka6a2c243]
-theo: [calmly] Bien, réessaie.
+[theo-ke750c947]
+theo: [calmly] Ce coup te complique la vie. Que veut ton adversaire maintenant ?
 
-[theo-k2486476d]
-theo: [calmly] Rien ne me vient à l’esprit.
+[theo-k93279e55]
+theo: [calmly] Bien, nouvel essai. Que vois-tu maintenant ?
 
-[theo-k6c7393e3]
-theo: [calmly] Partie d’apprentissage : si tu fais une erreur, je m’arrête et tu peux reprendre ton coup.
+[theo-k0ee8fd15]
+theo: [calmly] Là, je donne ma langue au chat. Et toi, qu’en penses-tu ?
+
+[theo-k9ad3ae5b]
+theo: [calmly] Bien, je réfléchis avec toi en silence. Vas-y !
+
+[theo-k71095b1a]
+theo: [calmly] Aujourd’hui, on s’entraîne. En cas d’erreur, j’arrête et tu peux reprendre.
+
+[theo-k7ccb8179]
+theo: [calmly] Quelle partie riche ! Quel coup t’a plu le plus ?
+
+[theo-kc243f517]
+theo: [calmly] Bien lutté. On regarde les moments délicats ?
+
+[theo-kb6d2d2d8]
+zeigt: Regarde, ça aurait marché : #.
+theo: [calmly] Regarde, ça aurait marché.
 
 [theo-k600f8554]
 zeigt: Regarde #.
@@ -2850,18 +2895,33 @@ fridolin: [dryly] Cette fois, penses-y : Avance les pions passés.
 [fridolin-k871f699e]
 fridolin: [dryly] Cette fois, penses-y : Utilise la règle du carré.
 
-[fridolin-k144098aa]
-zeigt: # était meilleur.
-fridolin: [dryly] Un autre coup était meilleur. Je te le montre.
+[fridolin-k91c97125]
+fridolin: [dryly] On pouvait mieux faire. Vous le savez, je le sais.
 
-[fridolin-kc54c0a34]
-fridolin: [dryly] Bien, réessaie.
+[fridolin-k7d425e61]
+fridolin: [dryly] J’espérais un peu mieux.
 
-[fridolin-kd828e73c]
-fridolin: [dryly] Rien ne me vient à l’esprit.
+[fridolin-ke8fdb89a]
+fridolin: [dryly] Sage décision. Encore une fois, je vous prie.
 
-[fridolin-kb21f9812]
-fridolin: [dryly] Partie d’apprentissage : si tu fais une erreur, je m’arrête et tu peux reprendre ton coup.
+[fridolin-kb9a3ab09]
+fridolin: [dryly] Pour une fois, rien ne me vient à l’esprit.
+
+[fridolin-k3f210aaa]
+fridolin: [dryly] Je vais regarder de très près. Je vous en prie.
+
+[fridolin-k9774b3f4]
+fridolin: [dryly] Une partie d’entraînement. En cas d’erreur, j’arrête et vous pouvez reprendre.
+
+[fridolin-k46c2e068]
+fridolin: [dryly] C’était convenable. Nous reparlerons des détails.
+
+[fridolin-kc112ad54]
+fridolin: [dryly] Je ne me suis pas ennuyé. C’est un compliment.
+
+[fridolin-k8546d99c]
+zeigt: J’aurais joué autre chose, et pour cause : #.
+fridolin: [dryly] J’aurais joué autre chose, et pour cause.
 
 [fridolin-k96038c3d]
 zeigt: Bon, un indice : #. Pas plus.
@@ -3057,18 +3117,33 @@ irina: [coolly] Cette fois, penses-y : Avance les pions passés.
 [irina-kcb5ca2d6]
 irina: [coolly] Cette fois, penses-y : Utilise la règle du carré.
 
-[irina-k5a925d52]
-zeigt: # était meilleur.
-irina: [coolly] Un autre coup était meilleur. Je te le montre.
+[irina-k0fe19cf8]
+irina: [coolly] Ce n’était pas ton meilleur coup.
 
-[irina-kc8f7dd0c]
-irina: [coolly] Bien, réessaie.
+[irina-kf4b7e5ba]
+irina: [coolly] Trop imprécis. Concentre-toi.
 
-[irina-k63715d44]
-irina: [coolly] Rien ne me vient à l’esprit.
+[irina-ka0d3463d]
+irina: [coolly] Retour. Maintenant, correctement.
 
-[irina-k2339982a]
-irina: [coolly] Partie d’apprentissage : si tu fais une erreur, je m’arrête et tu peux reprendre ton coup.
+[irina-k6270986b]
+irina: [coolly] Pas de conseil. Décide.
+
+[irina-k7980a1c6]
+irina: [coolly] Je regarde. Joue.
+
+[irina-kf716e1f8]
+irina: [coolly] Entraînement. À l’erreur, j’arrête. Puis tu rejoues.
+
+[irina-ke172f6ec]
+irina: [coolly] Bien. Demain, mieux encore.
+
+[irina-k7b62b361]
+irina: [coolly] Solide. Maintenant, l’analyse.
+
+[irina-k20637396]
+zeigt: Ceci était plus fort : #.
+irina: [coolly] Ceci était plus fort.
 
 [gustav-k6a827822]
 gustav: [warmly] Aucune position à travailler. Tu peux rejouer la partie coup par coup.
@@ -21736,8 +21811,8 @@ irina: Cette pièce. Reste à trouver la bonne case.
 [irina-k26b91a85]
 irina: Correct. Continue.
 
-[irina-k0079dbc5]
-irina: Après ça, tu es mat. Protège d’abord le roi.
+[irina-kce83949b]
+irina: Après ça, tu es mat. Il faut le voir.
 
 [irina-k5a48c4d5]
 irina: Tu n’as pas vu la réponse.
@@ -21745,17 +21820,17 @@ irina: Tu n’as pas vu la réponse.
 [irina-k72d403e2]
 irina: Trop vite. L’adversaire joue aussi.
 
-[irina-k03edee2e]
-irina: Ta dame n’est pas protégée. Rejoue.
+[irina-k4175e758]
+irina: Ta dame n’est pas protégée. Tu le vois ?
 
-[irina-k2eb4729d]
-irina: Ta tour n’est pas protégée. Rejoue.
+[irina-ke537b7d9]
+irina: Ta tour n’est pas protégée. Tu le vois ?
 
-[irina-k8848cbec]
-irina: Ton fou n’est pas protégé. Rejoue.
+[irina-k347594f2]
+irina: Ton fou n’est pas protégé. Tu le vois ?
 
-[irina-k7e6d2cbf]
-irina: Ton cavalier n’est pas protégé. Rejoue.
+[irina-k29b0ac97]
+irina: Ton cavalier n’est pas protégé. Tu le vois ?
 
 [irina-k737c76ec]
 zeigt: Mais ton adversaire a une bonne réponse : #.

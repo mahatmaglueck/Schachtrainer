@@ -2123,18 +2123,33 @@ gustav: [warmly] Denk diesmal daran: Nutze den Freibauern.
 [gustav-k2fb30e89]
 gustav: [warmly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
 
-[gustav-k0af3872a]
-zeigt: Besser war #.
-gustav: [warmly] Besser war ein anderer Zug. Ich zeige ihn dir.
+[gustav-kd705d977]
+gustav: [warmly] Oh, das hat jetzt aber schief geklungen!
 
-[gustav-k0dcfd1f9]
-gustav: [warmly] Gut, versuch es nochmal.
+[gustav-kf5808bed]
+gustav: [warmly] Hm, da hat es im Gebälk geknirscht. Das mag ich gar nicht hören.
 
-[gustav-k81759405]
-gustav: [warmly] Mir fällt gerade nichts ein.
+[gustav-k3f8b31b1]
+gustav: [warmly] Schwupp, da steht alles wieder wie vorher! Jetzt mit Gefühl.
 
-[gustav-k763bb715]
-gustav: [warmly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+[gustav-k6386e37d]
+gustav: [warmly] Hm, gerade höre ich gar nichts. Hör du mal hin!
+
+[gustav-kdbdaf4c2]
+gustav: [warmly] Ich bin ganz Ohr. Lass die Figuren klacken!
+
+[gustav-k47168a7b]
+gustav: [warmly] Eine Übungspartie! Klingt was schief, rufe ich, und du ziehst noch mal.
+
+[gustav-kd3c9cfb4]
+gustav: [warmly] Das hat gut geklungen, von vorne bis hinten!
+
+[gustav-kdcf6ac2a]
+gustav: [warmly] Ach, war das schön. Das erzähle ich heute noch im Dorf!
+
+[gustav-k7dcdabc0]
+zeigt: Horch mal, das hätte schöner geklungen: #.
+gustav: [warmly] Horch mal, das hätte schöner geklungen.
 
 [gustav-k0ff91406]
 zeigt: Ich glaube, ich würde # spielen. Ganz sicher bin ich mir aber nie.
@@ -2323,18 +2338,33 @@ erna: [warmly] Denk diesmal daran: Nutze den Freibauern.
 [erna-kc2c890bf]
 erna: [warmly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
 
-[erna-k7cf721b4]
-zeigt: Besser war #.
-erna: [warmly] Besser war ein anderer Zug. Ich zeige ihn dir.
+[erna-k2762953e]
+erna: [warmly] Hm, Kind, da war noch etwas Schöneres drin.
 
-[erna-kf2228147]
-erna: [warmly] Gut, versuch es nochmal.
+[erna-kc215739c]
+erna: [warmly] Ach, das war ein bisschen hastig, mein Schatz.
 
-[erna-kbf2dce37]
-erna: [warmly] Mir fällt gerade nichts ein.
+[erna-k3ba564de]
+erna: [warmly] So ist es recht, Kind. Überleg in aller Ruhe.
 
-[erna-k0dfc3b6f]
-erna: [warmly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+[erna-k26d19cf6]
+erna: [warmly] Da weiß ich jetzt auch keinen Rat, Kind.
+
+[erna-k650b525f]
+erna: [warmly] So, Kind, ich setz mich ein bisschen zu dir.
+
+[erna-k2c37e80f]
+erna: [warmly] Das ist nur zum Üben, Kind. Geht etwas schief, nehmen wir es zurück.
+
+[erna-kc79656f8]
+erna: [warmly] Das war eine schöne Partie, Kind. Jetzt gibt es Tee.
+
+[erna-kac192726]
+erna: [warmly] Fein gespielt! Ich hab die ganze Zeit mitgefiebert.
+
+[erna-k074e689b]
+zeigt: Sieh mal, Kind, so wäre es gemütlicher gewesen: #.
+erna: [warmly] Sieh mal, Kind, so wäre es gemütlicher gewesen.
 
 [erna-k62e1ae79]
 zeigt: Probier doch mal #, Kind.
@@ -2520,18 +2550,33 @@ theo: [calmly] Denk diesmal daran: Nutze den Freibauern.
 [theo-kc7b967b1]
 theo: [calmly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
 
-[theo-ke9b60802]
-zeigt: Besser war #.
-theo: [calmly] Besser war ein anderer Zug. Ich zeige ihn dir.
+[theo-kccf3e192]
+theo: [calmly] Moment, da gab es etwas Besseres.
 
-[theo-kb53c0191]
-theo: [calmly] Gut, versuch es nochmal.
+[theo-k2fefe45f]
+theo: [calmly] Der Zug macht es dir unnötig schwer. Was will dein Gegner jetzt?
 
-[theo-k51c0496d]
-theo: [calmly] Mir fällt gerade nichts ein.
+[theo-kb365d8be]
+theo: [calmly] Gut, neuer Versuch. Was siehst du jetzt?
 
-[theo-kb32b11ed]
-theo: [calmly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+[theo-kf849198e]
+theo: [calmly] Da muss ich selbst passen. Was meinst du?
+
+[theo-k266ae717]
+theo: [calmly] Gut, ich denke still mit. Leg los!
+
+[theo-kb179dcaa]
+theo: [calmly] Heute üben wir. Passiert ein Fehler, halte ich an, und du darfst zurück.
+
+[theo-k01c31ac2]
+theo: [calmly] Da war viel drin! Welcher Zug hat dir am besten gefallen?
+
+[theo-k3113d5a3]
+theo: [calmly] Gut gekämpft. Schauen wir uns die kniffligen Stellen noch an?
+
+[theo-kaaee74b5]
+zeigt: Schau mal, so wäre es gegangen: #.
+theo: [calmly] Schau mal, so wäre es gegangen.
 
 [theo-k6b17d04c]
 zeigt: Schau dir # an.
@@ -2729,18 +2774,33 @@ fridolin: [dryly] Denk diesmal daran: Nutze den Freibauern.
 [fridolin-k13a9d8ba]
 fridolin: [dryly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
 
-[fridolin-kbc7d8f7f]
-zeigt: Besser war #.
-fridolin: [dryly] Besser war ein anderer Zug. Ich zeige ihn dir.
+[fridolin-kdd38834c]
+fridolin: [dryly] Das ging besser. Sie wissen es, ich weiß es.
 
-[fridolin-ke039d65e]
-fridolin: [dryly] Gut, versuch es nochmal.
+[fridolin-kded68548]
+fridolin: [dryly] Ich hatte mir ein wenig mehr erhofft.
 
-[fridolin-k82324004]
-fridolin: [dryly] Mir fällt gerade nichts ein.
+[fridolin-kb1ee0b02]
+fridolin: [dryly] Eine kluge Entscheidung. Bitte, noch einmal.
 
-[fridolin-k857e1384]
-fridolin: [dryly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+[fridolin-k5140f587]
+fridolin: [dryly] Dazu fällt mir ausnahmsweise nichts ein.
+
+[fridolin-kc581cdd1]
+fridolin: [dryly] Ich werde sehr genau hinsehen. Bitte sehr.
+
+[fridolin-kb3f62f36]
+fridolin: [dryly] Eine Übungspartie. Bei Fehlern halte ich an, und Sie dürfen zurücknehmen.
+
+[fridolin-k2849581c]
+fridolin: [dryly] Das war ordentlich. Über Einzelheiten sprechen wir noch.
+
+[fridolin-kc0786a69]
+fridolin: [dryly] Ich habe mich nicht gelangweilt. Das ist ein Lob.
+
+[fridolin-ke074ff77]
+zeigt: Ich hätte etwas anderes gespielt, und zwar mit Grund: #.
+fridolin: [dryly] Ich hätte etwas anderes gespielt, und zwar mit Grund.
 
 [fridolin-k9fc05ad9]
 zeigt: Na gut, ein Hinweis: #. Mehr gibt es nicht.
@@ -2936,18 +2996,33 @@ irina: [coolly] Denk diesmal daran: Nutze den Freibauern.
 [irina-k5df300c2]
 irina: [coolly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
 
-[irina-kc9559f17]
-zeigt: Besser war #.
-irina: [coolly] Besser war ein anderer Zug. Ich zeige ihn dir.
+[irina-k28a1a223]
+irina: [coolly] Das war nicht dein bester Zug.
 
-[irina-k347e0156]
-irina: [coolly] Gut, versuch es nochmal.
+[irina-k7f418d75]
+irina: [coolly] Zu ungenau. Konzentrier dich.
 
-[irina-k71ded8ec]
-irina: [coolly] Mir fällt gerade nichts ein.
+[irina-k74722a09]
+irina: [coolly] Zurück. Jetzt richtig.
 
-[irina-kc07dc6dc]
-irina: [coolly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+[irina-k529ac39f]
+irina: [coolly] Kein Rat. Entscheide selbst.
+
+[irina-k1f660ee5]
+irina: [coolly] Ich sehe zu. Spiel.
+
+[irina-k08e26b39]
+irina: [coolly] Übung. Bei Fehlern halte ich an. Dann ziehst du neu.
+
+[irina-kc713f19c]
+irina: [coolly] Gut. Morgen noch besser.
+
+[irina-k254be53b]
+irina: [coolly] Solide. Und jetzt die Analyse.
+
+[irina-ka28ef275]
+zeigt: Das hier war stärker: #.
+irina: [coolly] Das hier war stärker.
 
 [gustav-k8a9dc086]
 gustav: [warmly] Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.
@@ -21712,8 +21787,8 @@ irina: Diese Figur. Jetzt noch das richtige Feld.
 [irina-kfc20fab8]
 irina: Richtig. Weiter.
 
-[irina-kcb4166f9]
-irina: Danach bist du matt. Erst den König sichern.
+[irina-k857f066a]
+irina: Danach bist du matt. Das musst du sehen.
 
 [irina-k6ab09643]
 irina: Du hast die Antwort nicht gesehen.
@@ -21721,17 +21796,17 @@ irina: Du hast die Antwort nicht gesehen.
 [irina-kf6c82b70]
 irina: Zu schnell. Der Gegner darf auch ziehen.
 
-[irina-k6275d748]
-irina: Deine Dame ist ungedeckt. Zieh noch mal.
+[irina-k0fe9b65e]
+irina: Deine Dame ist ungedeckt. Siehst du das?
 
-[irina-kd4dc5dda]
-irina: Dein Turm ist ungedeckt. Zieh noch mal.
+[irina-k6ca72f5c]
+irina: Dein Turm ist ungedeckt. Siehst du das?
 
-[irina-k715079c3]
-irina: Dein Läufer ist ungedeckt. Zieh noch mal.
+[irina-k62cc4d65]
+irina: Dein Läufer ist ungedeckt. Siehst du das?
 
-[irina-kc3effb6e]
-irina: Dein Springer ist ungedeckt. Zieh noch mal.
+[irina-k4bfb3ae0]
+irina: Dein Springer ist ungedeckt. Siehst du das?
 
 [irina-k966ae9cd]
 zeigt: Dein Gegner hat aber eine gute Antwort: #.

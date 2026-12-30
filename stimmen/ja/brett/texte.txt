@@ -2238,18 +2238,33 @@ gustav: [warmly] 今回はこれを意識しよう：パスポーンを進める
 [gustav-k13546239]
 gustav: [warmly] 今回はこれを意識しよう：正方形の法則を使う。
 
-[gustav-kb4dbbb27]
-zeigt: # の方が良かった。
-gustav: [warmly] もっといい手があったよ。見せてあげるね。
+[gustav-k8626fd42]
+gustav: [warmly] おや、今のは音が外れたぞ！
 
-[gustav-k6d2aba1d]
-gustav: [warmly] いいよ、もう一度。
+[gustav-k827c375f]
+gustav: [warmly] ふむ、梁がきしんだぞ。この音はどうも好かん。
 
-[gustav-k6e20a24b]
-gustav: [warmly] 今は何も思いつかないな。
+[gustav-kc85fecc8]
+gustav: [warmly] ひょいっ、元どおりだ！今度は心をこめてな。
 
-[gustav-k0942dcd8]
-gustav: [warmly] 学習対局：ミスをしたら止めるので、待ったしていい。
+[gustav-kd5d8e0c7]
+gustav: [warmly] ふむ、今は何も聞こえん。君が耳をすましてごらん！
+
+[gustav-k62b01b74]
+gustav: [warmly] 耳をすましておるぞ。駒を鳴らしておくれ！
+
+[gustav-kbea2c5b4]
+gustav: [warmly] 練習試合だ！変な音がしたら声をかけるから、指し直すんだぞ。
+
+[gustav-kda9332c8]
+gustav: [warmly] 始めから終わりまで、いい音だった！
+
+[gustav-k3db79a27]
+gustav: [warmly] ああ、よかったなあ。今日のうちに村で話してこよう！
+
+[gustav-kc3bd35ba]
+zeigt: 聞いてごらん、こっちのほうがいい音だ：#。
+gustav: [warmly] 聞いてごらん、こっちのほうがいい音だ。
 
 [gustav-k567c3acf]
 zeigt: わしなら # を指したかな。でも、いつも自信はないんだ。
@@ -2432,18 +2447,33 @@ erna: [warmly] 今回はこれを意識しよう：パスポーンを進める�
 [erna-kbae9c15b]
 erna: [warmly] 今回はこれを意識しよう：正方形の法則を使う。
 
-[erna-k898d6619]
-zeigt: # の方が良かった。
-erna: [warmly] もっといい手があったよ。見せてあげるね。
+[erna-kd5fdda52]
+erna: [warmly] うーん、もっと素敵な手があったのよ。
 
-[erna-k96bc8657]
-erna: [warmly] いいよ、もう一度。
+[erna-k34ddc036]
+erna: [warmly] あら、ちょっと急ぎすぎたわね。
 
-[erna-k851c64d5]
-erna: [warmly] 今は何も思いつかないな。
+[erna-k49966935]
+erna: [warmly] それでいいのよ。ゆっくり考えてね。
 
-[erna-k6afcbfae]
-erna: [warmly] 学習対局：ミスをしたら止めるので、待ったしていい。
+[erna-ke3304e88]
+erna: [warmly] 今は私にもわからないわ。
+
+[erna-k7c3c75e1]
+erna: [warmly] さあ、少しそばに座らせてもらうわね。
+
+[erna-kacb3e83a]
+erna: [warmly] これは練習よ。うまくいかなかったら、戻せばいいの。
+
+[erna-k73c82cc2]
+erna: [warmly] いい対局だったわね。さあ、お茶にしましょう。
+
+[erna-kb1998b48]
+erna: [warmly] 上手だったわ！ずっとドキドキしてたのよ。
+
+[erna-k29395b1a]
+zeigt: ほらね、こっちのほうが落ち着いたのよ：#。
+erna: [warmly] ほらね、こっちのほうが落ち着いたのよ。
 
 [erna-k60a242f2]
 zeigt: # を試してごらん。
@@ -2623,18 +2653,33 @@ theo: [calmly] 今回はこれを意識しよう：パスポーンを進める�
 [theo-kd109d601]
 theo: [calmly] 今回はこれを意識しよう：正方形の法則を使う。
 
-[theo-k4a97291f]
-zeigt: # の方が良かった。
-theo: [calmly] もっといい手があったよ。見せてあげるね。
+[theo-k07d5935a]
+theo: [calmly] ちょっと待って、もっといい手があったよ。
 
-[theo-kd0ef5115]
-theo: [calmly] いいよ、もう一度。
+[theo-k701bc98a]
+theo: [calmly] その手は自分を苦しくするね。相手は今、何をしたいかな？
 
-[theo-kaf8a93c3]
-theo: [calmly] 今は何も思いつかないな。
+[theo-k42f72d71]
+theo: [calmly] よし、もう一回。今度は何が見える？
 
-[theo-ke8fbdb00]
-theo: [calmly] 学習対局：ミスをしたら止めるので、待ったしていい。
+[theo-k85466faf]
+theo: [calmly] これは僕もパスだな。君はどう思う？
+
+[theo-kc132021b]
+theo: [calmly] よし、黙って一緒に考えるよ。さあ、どうぞ！
+
+[theo-k5f2dea43]
+theo: [calmly] 今日は練習だよ。ミスがあったら止めるから、やり直していいよ。
+
+[theo-k3f7366db]
+theo: [calmly] 見どころが多かったね！どの手が一番気に入った？
+
+[theo-k4998c5cc]
+theo: [calmly] よく戦ったね。難しかった場面を見てみようか？
+
+[theo-k46f9cdce]
+zeigt: ほら、こうすればよかったんだ：#。
+theo: [calmly] ほら、こうすればよかったんだ。
 
 [theo-k7881c6fb]
 zeigt: # を見てごらん。
@@ -2832,18 +2877,33 @@ fridolin: [dryly] 今回はこれを意識しよう：パスポーンを進め�
 [fridolin-k00122952]
 fridolin: [dryly] 今回はこれを意識しよう：正方形の法則を使う。
 
-[fridolin-kb39a9a30]
-zeigt: # の方が良かった。
-fridolin: [dryly] もっといい手があったよ。見せてあげるね。
+[fridolin-k2ef6ea23]
+fridolin: [dryly] もっと良い手がありました。お互いわかっていますね。
 
-[fridolin-k04448c3c]
-fridolin: [dryly] いいよ、もう一度。
+[fridolin-ke1d97fc6]
+fridolin: [dryly] もう少し期待しておりました。
 
-[fridolin-k22e51790]
-fridolin: [dryly] 今は何も思いつかないな。
+[fridolin-k0a2285de]
+fridolin: [dryly] 賢明なご判断です。では、もう一度どうぞ。
 
-[fridolin-k21585e51]
-fridolin: [dryly] 学習対局：ミスをしたら止めるので、待ったしていい。
+[fridolin-k45586f79]
+fridolin: [dryly] 珍しいことに、何も思いつきません。
+
+[fridolin-kf37dd9eb]
+fridolin: [dryly] じっくり拝見します。どうぞ。
+
+[fridolin-kdfab46ce]
+fridolin: [dryly] 練習対局です。誤りがあれば止めますので、お戻しいただけます。
+
+[fridolin-k1c333822]
+fridolin: [dryly] まずまずでした。細かい点は、後ほどお話ししましょう。
+
+[fridolin-ke34c305c]
+fridolin: [dryly] 退屈しませんでした。褒め言葉です。
+
+[fridolin-k23b5250e]
+zeigt: 私なら別の手を選びます。理由もあります：#。
+fridolin: [dryly] 私なら別の手を選びます。理由もあります。
 
 [fridolin-k996f1a8d]
 zeigt: よろしい、ヒントを一つ：#。それ以上はありません。
@@ -3033,18 +3093,33 @@ irina: [coolly] 今回はこれを意識しよう：パスポーンを進める�
 [irina-k762552da]
 irina: [coolly] 今回はこれを意識しよう：正方形の法則を使う。
 
-[irina-ka97ae848]
-zeigt: # の方が良かった。
-irina: [coolly] もっといい手があったよ。見せてあげるね。
+[irina-k0f02d2cc]
+irina: [coolly] 今のは最善ではない。
 
-[irina-ka65c6e54]
-irina: [coolly] いいよ、もう一度。
+[irina-k01dbdf45]
+irina: [coolly] 不正確すぎる。集中して。
 
-[irina-kd75c3948]
-irina: [coolly] 今は何も思いつかないな。
+[irina-ke5a2e7c2]
+irina: [coolly] 戻した。今度は正しく。
 
-[irina-k14262d99]
-irina: [coolly] 学習対局：ミスをしたら止めるので、待ったしていい。
+[irina-k117f7905]
+irina: [coolly] 助言なし。自分で決めて。
+
+[irina-k9bd781b5]
+irina: [coolly] 見ている。指して。
+
+[irina-kd191f839]
+irina: [coolly] 練習。ミスで止める。その後、指し直し。
+
+[irina-k4caf2f10]
+irina: [coolly] よし。明日はもっと良く。
+
+[irina-kb3c632b5]
+irina: [coolly] 堅実だ。次は分析。
+
+[irina-k2a8101b1]
+zeigt: こちらが強い：#。
+irina: [coolly] こちらが強い。
 
 [gustav-k92c09431]
 gustav: [warmly] 練習に適した局面はありません。一手ずつ振り返れます。
@@ -21652,8 +21727,8 @@ irina: この駒。あとは正しいマスだけ。
 [irina-kaef2a90e]
 irina: 正解。続けて。
 
-[irina-kdcd93e9a]
-irina: そのあと詰み。まずキングを守って。
+[irina-k5c6913e5]
+irina: そのあと詰み。見落とさないで。
 
 [irina-ka019786d]
 irina: 相手の応手を見落としている。
@@ -21661,17 +21736,17 @@ irina: 相手の応手を見落としている。
 [irina-k7e499785]
 irina: 早すぎる。相手にも手番がある。
 
-[irina-k3988a402]
-irina: クイーンが浮いている。指し直して。
+[irina-k41c31a03]
+irina: クイーンが浮いている。見えてる？
 
-[irina-ke95238d3]
-irina: ルークが浮いている。指し直して。
+[irina-kfc77b650]
+irina: ルークが浮いている。見えてる？
 
-[irina-k4cb3b916]
-irina: ビショップが浮いている。指し直して。
+[irina-k79fc5de7]
+irina: ビショップが浮いている。見えてる？
 
-[irina-k113b58bb]
-irina: ナイトが浮いている。指し直して。
+[irina-kb29a8818]
+irina: ナイトが浮いている。見えてる？
 
 [irina-k71e5f193]
 zeigt: でも相手には良い応手があります：#。

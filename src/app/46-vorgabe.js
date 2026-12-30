@@ -82,10 +82,14 @@ function vgApply(k, c) {
     game.__learn = 1;
     game.__elo = 1;
     coSay(
-      stT([
-        'Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.',
-        'Learning game: if you make a mistake, I’ll stop and you may take it back.',
-      ]),
+      tnOder(
+        'pa.lern',
+        '',
+        stT([
+          'Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.',
+          'Learning game: if you make a mistake, I’ll stop and you may take it back.',
+        ]),
+      ),
       '',
       [],
       { force: true },
