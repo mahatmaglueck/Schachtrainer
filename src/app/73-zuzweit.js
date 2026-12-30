@@ -20,6 +20,7 @@ const ZZ = {
   fern: null, // jeder am eigenen Gerät (73c-zuzweitfern.js)
   fen: '', // eine Stellung ausspielen statt einer ganzen Partie (73d-gegner.js)
   heim: null, // von welcher Aufgabe man kam
+  runde: 0, // die Klassenrunde, an deren Brett man sitzt (65i-klassenrunde.js)
 };
 const ZZ_KEY = 'ot-duo',
   ZZ_ZEIT = [...PR_ZEIT, '30+0'];
@@ -204,13 +205,14 @@ function zzWeiter() {
 }
 function zzAuf(x) {
   // Noch einmal oder mit getauschten Farben: Der Weg zurück bleibt derselbe.
-  const heim = ZZ.on ? ZZ.heim : null;
+  const heim = ZZ.on ? ZZ.heim : null,
+    runde = ZZ.on ? ZZ.runde : 0;
   if (view !== 'spiel') setView('spiel');
   pgClear();
   SPV.y = 0;
   extEnter('duo');
   if (mode !== 'duo') return;
-  Object.assign(ZZ, { lern: null, fern: null, fen: '', heim }, x, {
+  Object.assign(ZZ, { lern: null, fern: null, fen: '', heim, runde }, x, {
     on: true,
     id: ZZ.id + 1,
     at: Date.now(),
@@ -420,7 +422,11 @@ function zzCard() {
     L = ZZ.lern,
     F = ZZ.fern,
     // Beendet oder ohne Netz: Das steht vor allem anderen.
-    sagt = F?.zu ? T('zf.aus', { n: ZZ.n }) : F?.aus ? T('zf.netz') : (F && gbSagt()) || ZZ.msg;
+    sagt = F?.zu
+      ? T(ZZ.runde && !klMein() ? 'gl.over' : 'zf.aus', { n: ZZ.n })
+      : F?.aus
+        ? T('zf.netz')
+        : (F && gbSagt()) || ZZ.msg;
   zzLeisten();
   $('otitle').textContent = L
     ? L.l.falle
@@ -430,7 +436,7 @@ function zzCard() {
       : trRaw(L.l.name)
     : T(ZZ.fen ? 'gg.stellung' : F ? 'zf.t' : 'zz.t');
   for (const id of ['oprogtx', 'otrack', 'onum']) $(id).textContent = '';
-  $('olabel').textContent = zzStand();
+  $('olabel').textContent = zzStand() + klRest();
   // Wie lang eine Falle ist, verriete schon etwas.
   $('oside').textContent = L
     ? L.l.falle
