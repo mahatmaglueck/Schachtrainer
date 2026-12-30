@@ -42,8 +42,8 @@ class PairController extends Controller {
 	#[NoAdminRequired]
 	#[UserRateLimit(limit: 20, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/pairs')]
-	public function create(string $to = '', string $line = '', int $half = 0, string $stage = '', string $side = ''): JSONResponse {
-		$pair = $this->pairs->create($this->uid(), $to, $line, $half, $stage, $side, time());
+	public function create(string $to = '', string $line = '', int $half = 0, string $stage = '', string $side = '', array $game = []): JSONResponse {
+		$pair = $this->pairs->create($this->uid(), $to, $line, $half, $stage, $side, time(), $game);
 		return $pair ? new JSONResponse($pair) : new JSONResponse(['detail' => 'So lässt sich niemand einladen'], 400);
 	}
 
@@ -84,8 +84,8 @@ class PairController extends Controller {
 	#[NoAdminRequired]
 	#[UserRateLimit(limit: 240, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/pairs/{id}/next', requirements: ['id' => '\d{1,18}'])]
-	public function next(int $id, string $stage = '', bool $swap = false, int $rev = 0, string $line = '', int $half = 0): JSONResponse {
-		return $this->attempt(fn () => $this->pairs->next($this->uid(), $id, $stage, $swap, $rev, time(), $line, $half));
+	public function next(int $id, string $stage = '', bool $swap = false, int $rev = 0, string $line = '', int $half = 0, int $at = -1): JSONResponse {
+		return $this->attempt(fn () => $this->pairs->next($this->uid(), $id, $stage, $swap, $rev, time(), $line, $half, $at));
 	}
 
 	#[NoAdminRequired]

@@ -21,7 +21,14 @@ const zfZuege = () => ZZ.g.history({ verbose: true }).map(m => m.from + m.to + (
 const zfName = d => dzVor(d.with.name);
 // Statt einer Variante kann es auch eine Stellung sein, die beide ausspielen (73d-gegner.js).
 const zfFen = d => (d.line.startsWith('fen|') ? d.line.slice(4) + ' 0 1' : '');
-const zfTitel = d => (zfFen(d) ? T('gg.stellung') : faIst(d.line) ? T('zw.trap') : tdKurz(trRaw(zlLinie(d.line).name)));
+const zfTitel = d =>
+  zfFen(d)
+    ? T('gg.stellung')
+    : faIst(d.line)
+      ? T('zw.trap')
+      : d.game
+        ? dzfTitel(d.game)
+        : tdKurz(trRaw(zlLinie(d.line).name));
 // Eine Variante, die es in dieser Fassung der App nicht mehr gibt, lässt sich nur noch beenden.
 const zfKennt = d => !!zfFen(d) || (zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half);
 const zfNotiz = () => ({
@@ -29,10 +36,11 @@ const zfNotiz = () => ({
   t: [...(ZZ.lern?.tipps || [])],
   h: ZZ.lern?.hilfe.ich,
   c: zcEigen(),
+  ...(ZZ.lern?.l.meister ? { g: ZZ.lern.raten } : {}),
   ...(ZZ.lern?.st === 'tell' ? { e: ZZ.lern.em.ich } : {}),
 });
 // Was am gemeinsamen Brett bei der anderen Person danebenging (73g-gleichesbrett.js)
-const zfGast = F => (F.gast.m ? { beside: F.gast } : {});
+const zfGast = F => (F.gast.m || Object.keys(F.gast.g).length ? { beside: F.gast } : {});
 const zfHilfe = d => ({ ich: d.help?.[0] || zlHilfeLesen().ich, gast: d.help?.[1] || 'wenig' });
 
 function zfMerk(d) {
@@ -44,6 +52,7 @@ function zfMerk(d) {
 /* ---------- Am Brett ---------- */
 function zfAuf(d) {
   zfMerk(d);
+  if (d.game?.moves) msBau(d.line, d.game);
   if (!zfKennt(d)) return zfEnde(d);
   const wechsel = klWechsel(d);
   const frei = d.stage === 'free',
@@ -70,8 +79,8 @@ function zfAuf(d) {
       rev: d.rev,
       seit: Date.now(),
       letzter,
-      gezaehlt: frei || falle || d.stage === 'secret' || d.moves.length > letzter,
-      gast: { f: {}, m: '' },
+      gezaehlt: frei || falle || /secret|master/.test(d.stage) || d.moves.length > letzter,
+      gast: { f: {}, m: '', g: {} },
       rek: d.team?.[2] || 0,
       schlange: [],
       // Beim Hineingehen steht einmal da, dass beide am selben Brett sitzen.
@@ -80,6 +89,7 @@ function zfAuf(d) {
     lern: frei
       ? null
       : {
+          ...msLeer({ ...d.guess?.[0], ...d.guess?.[1] }),
           k: d.line,
           z: Math.ceil(d.half / 2),
           st: d.stage,
@@ -122,6 +132,7 @@ function zfZiel() {
     L.pfeil = zlPfeil(L);
     if (L.l.falle && zzZahl()) L.wort = faSagt(L);
   } else if (!L.fertig) zlFertig(L);
+  if (L.l.meister) msNach(L);
   zlHilf();
   return false;
 }
@@ -203,7 +214,7 @@ function zfStand(d) {
   zfMerk(d);
   const trainer = F.d.coach?.[1] !== d.coach?.[1],
     brett = gbNeu(F, d),
-    daneben = gbGemeldet(d);
+    daneben = gbGemeldet(d) || msGemeldet(d);
   const team = String(F.d.team) !== String(d.team);
   F.d = d;
   for (const u of neu) mvUci(ZZ.g, u);
@@ -279,7 +290,7 @@ function zfEnde(d) {
 }
 const zfTatEnde = () => ({ k: 'ende', ic: 'flag', t: T('zf.ende'), f: () => zfEnde(ZZ.fern.d) });
 // Womit es von vorn losgeht
-const zfAnfang = () => (ZZ.fen ? 'free' : faIst(ZZ.fern.d.line) ? 'trap' : 'see');
+const zfAnfang = () => (ZZ.fen ? 'free' : msIst(ZZ.fern.d.line) ? 'master' : faIst(ZZ.fern.d.line) ? 'trap' : 'see');
 const zfTaten = () =>
   ZZ.fern.zu
     ? [{ k: 'raus', gold: true, t: trRaw('Zur Spielauswahl'), f: () => spSelEnter() }]
@@ -290,10 +301,15 @@ const zfTaten = () =>
           k: 'nochmal',
           gold: !!ZZ.res && !gbFrage(),
           ic: ZZ.res ? 'neustart' : 'route',
-          t: stT(['Nochmal', 'Again']),
+          t: msIst(ZZ.fern.d.line) ? T('ms.zurueck') : stT(['Nochmal', 'Again']),
           f: () => zfWeiter(zfAnfang()),
         },
-        { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zfWeiter(zfAnfang(), true) },
+        !msIst(ZZ.fern.d.line) && {
+          k: 'tausch',
+          ic: 'wechsel',
+          t: T('zw.tausch'),
+          f: () => zfWeiter(zfAnfang(), true),
+        },
         zfTatEnde(),
       ];
 KS_BAND.unshift([() => mode === 'duo' && ZZ.fern && (ZZ.fern.zu || !ZZ.lern), zfTaten]);
@@ -340,9 +356,11 @@ const zfLaden = (w, ich) =>
     method: 'POST',
     body: JSON.stringify({
       to: w.to.uid,
-      ...(w.fen
-        ? { line: 'fen|' + w.fen.split(' ').slice(0, 4).join(' '), half: 0, stage: 'free' }
-        : { line: w.k, half: Math.min(zlLinie(w.k).uci.length, 2 * w.z, 40), stage: w.st }),
+      ...(w.meister
+        ? { stage: 'master', game: { ...w.meister, moves: w.meister.moves.join(' ') } }
+        : w.fen
+          ? { line: 'fen|' + w.fen.split(' ').slice(0, 4).join(' '), half: 0, stage: 'free' }
+          : { line: w.k, half: Math.min(zlLinie(w.k).uci.length, 2 * w.z, 40), stage: w.st }),
       side: ich,
     }),
   });
@@ -399,7 +417,7 @@ function zfSeite(d) {
   $('zfB').innerHTML = `${
     d.own
       ? `<p class="hint">${esc(T(warte ? 'zf.wartet' : 'zf.nein', { n: d.with.name }))}</p>`
-      : pbSagt(d.with, T(zfFen(d) ? 'gg.sagt' : faIst(d.line) ? 'fa.sagt' : 'zf.sagt'))
+      : pbSagt(d.with, T(zfFen(d) ? 'gg.sagt' : faIst(d.line) ? 'fa.sagt' : d.game ? 'ms.sagt' : 'zf.sagt'))
   }<div class="cupMein">${tdArt(zfArt(d))}<span><b>${esc(zfTitel(d))}</b><small>${esc([d.half && !faIst(d.line) && T('zw.n', { n: Math.ceil(d.half / 2) }), T(d.my === 'w' ? 'mt.youw' : 'mt.youb')].filter(Boolean).join(' · '))}</small></span></div>
 <div class="cupTun">${
     d.own
@@ -407,7 +425,7 @@ function zfSeite(d) {
         ? knopf('zfWeg', T('mt.open.withdraw'))
         : ''
       : knopf('zfJa', T('cup.join'), ' pri') + knopf('zfNein', T('cup.no'))
-  }</div>${d.status === 'no' || zfFen(d) ? '' : `<p class="hint">${esc(T(d.stage === 'team' ? 'zf.nurteam' : 'zf.nur'))}</p>`}`;
+  }</div>${d.status === 'no' || zfFen(d) ? '' : `<p class="hint">${esc(T(d.stage === 'team' ? 'zf.nurteam' : d.game ? 'ms.nur' : 'zf.nur', { n: d.with.name }))}</p>`}`;
   if ($('zfJa')) $('zfJa').onclick = () => tu(() => zfRuf(d.id, '/me', { join: true }), los);
   if ($('zfNein')) $('zfNein').onclick = () => tu(() => zfRuf(d.id, '/me', { join: false }), zu);
   if ($('zfWeg')) $('zfWeg').onclick = () => tu(() => zfRuf(d.id, '', null, 'DELETE'), zu);
@@ -433,7 +451,8 @@ async function zfGo(d) {
 /* ---------- Karten auf „Heute“, Kacheln unter „Spielen“ ---------- */
 // Vor dem Beginn die Stellung, auf die es hinausläuft, danach die, die gerade am Brett steht
 const zfArt = d => {
-  const U = d.status === 'on' ? d.moves : zfFen(d) || faIst(d.line) ? [] : zlLinie(d.line).uci.slice(0, d.half);
+  const U =
+    d.status === 'on' ? d.moves : zfFen(d) || faIst(d.line) || d.game ? [] : zlLinie(d.line).uci.slice(0, d.half);
   return { fen: tdFen(zfFen(d), U), flip: d.my === 'b', last: U.at(-1) };
 };
 const zfFertig = d => {

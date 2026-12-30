@@ -25,7 +25,11 @@ use OCP\IUserManager;
  * line ist entweder eine Variante der App (Eröffnung|Name) oder mit „fen|“ davor eine Stellung, die beide ausspielen. Dann gibt es nur die Stufe free.
  * team ist „Als Team“: Beide zählen ihre Züge am Stück ohne Fehler und Tipp zusammen. Die gemeinsame Zahl und den Rekord (st_pair_best) sehen beide,
  * also auch, dass sie neu beginnt. Was danebenging, steht auch hier nirgends. Gezählt wird ein Zug erst, wenn er auf dem Brett steht.
- * stage: see, tell, guide, recall, team, secret oder trap, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
+ * game ist eine ganze Partie zum Nachspielen (Stufe master, line heißt dann „meister|“ und eine Kennung): Namen, Züge (moves) und Schlüsselstellen (keys).
+ * Gezogen wird genau das, was damals gespielt wurde. An einer Schlüsselstelle rät vorher, wer am Zug ist. Der geratene Zug steht in der eigenen
+ * Notiz (g), die andere Person bekommt ihn erst, wenn der richtige auf dem Brett steht (guess). Ab jeder Stellung dürfen beide selbst
+ * weiterspielen (free). back merkt sich, bis wohin sie nachgespielt hatten, von dort geht es später weiter.
+ * stage: see, tell, guide, recall, team, secret, trap oder master, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
  */
 class Pairs {
 	public const STAGES = ['see', 'tell', 'guide', 'recall', 'team', 'secret', 'trap'];
@@ -34,6 +38,8 @@ class Pairs {
 	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
 	public const OPEN = 20;
 	private const PLIES = 400;
+	/** So viele Schlüsselstellen darf eine Partie haben */
+	private const KEYS = 40;
 	/** So lang darf eine geschriebene Erklärung sein */
 	private const WORDS = 200;
 	/** Wie lange etwas liegen bleibt: Einladungen und Abgelehntes, dann laufende Übungen */
@@ -44,9 +50,16 @@ class Pairs {
 	}
 
 	/** Einladen. Eine eigene Einladung, auf die dieselbe Person noch nicht geantwortet hat, ist damit ersetzt. */
-	public function create(string $uid, string $to, string $line, int $half, string $stage, string $side, int $now): ?array {
-		$fits = str_starts_with($line, 'fen|') ? $stage === 'free' && $half === 0 && $this->playable(substr($line, 4))
-			: in_array($stage, self::STAGES, true) && $this->lesson($line, $half) && ($stage === 'trap') === $this->trap($line);
+	public function create(string $uid, string $to, string $line, int $half, string $stage, string $side, int $now, array $game = []): ?array {
+		if ($stage === 'master') {
+			$game = $this->replay($game);
+			$half = count($game['moves'] ?? []);
+			$line = 'meister|' . substr(hash('sha256', implode(' ', $game['moves'] ?? [])), 0, 16);
+		} else {
+			$game = null;
+		}
+		$fits = $stage === 'master' ? $game !== null : (str_starts_with($line, 'fen|') ? $stage === 'free' && $half === 0 && $this->playable(substr($line, 4))
+			: in_array($stage, self::STAGES, true) && $this->lesson($line, $half) && ($stage === 'trap') === $this->trap($line));
 		if ($uid === '' || $uid === $to || !in_array($side, ['w', 'b'], true) || !$fits || !Reach::may($this->users, $this->groups, $this->config, $uid, $to)) {
 			return null;
 		}
@@ -59,13 +72,14 @@ class Pairs {
 			return null;
 		}
 		$q = $this->db->getQueryBuilder();
-		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), $this->notes($stage, ['h' => ''], ['h' => '']) + ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
+		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), $this->notes($stage, ['h' => ''], ['h' => '']) + ($game ? ['game' => json_encode($game)] : []) + ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
 			'stage' => $stage, 'status' => 'ask', 'moves' => '', 'run' => 1, 'rev' => 1, 'since' => $now, 'updated' => $now]));
 		$q->executeStatement();
 		return $this->look($uid, (int)$q->getLastInsertId());
 	}
 
-	/** Einladungen und laufende Übungen, das Neueste zuerst. Eine abgelehnte sieht nur noch, wer eingeladen hat. */
+	/** Einladungen und laufende Übungen, das Neueste zuerst. Eine abgelehnte sieht nur noch, wer eingeladen hat. Von einer Partie zum
+	 *  Nachspielen stehen hier nur die Namen, die Züge gibt es beim Öffnen. */
 	public function mine(string $uid): array {
 		if ($uid === '') {
 			return [];
@@ -73,7 +87,7 @@ class Pairs {
 		$rows = array_filter([...$this->fetch(['owner_uid' => $uid]), ...$this->fetch(['other_uid' => $uid])],
 			fn (array $r) => in_array($r['status'], ['ask', 'on'], true) || ($r['status'] === 'no' && $r['owner_uid'] === $uid));
 		usort($rows, fn (array $a, array $b) => [(int)$b['updated'], (int)$b['id']] <=> [(int)$a['updated'], (int)$a['id']]);
-		return array_map(fn (array $r) => $this->view($r, $uid), $rows);
+		return array_map(fn (array $r) => $this->view($r, $uid, false), $rows);
 	}
 
 	public function look(string $uid, int $id): ?array {
@@ -103,7 +117,7 @@ class Pairs {
 		$moves = $this->moves($r);
 		$free = $r['stage'] === 'free';
 		if ($r['status'] !== 'on' || $run !== (int)$r['run'] || $n !== count($moves) || (!$this->turn($r, $uid, $n) && !$this->shared($r, $uid)) || (!$free && $n >= (int)$r['half']) || $n >= self::PLIES
-			|| preg_match('/^' . Tasks::MOVE . '$/D', $move) !== 1 || ($free && MatchRules::play($moves, $this->fen($r))['end'])) {
+			|| preg_match('/^' . Tasks::MOVE . '$/D', $move) !== 1 || ($r['stage'] === 'master' && $move !== ($this->game($r)['moves'][$n] ?? '')) || ($free && MatchRules::play($moves, $this->fen($r))['end'])) {
 			throw new \DomainException('Der Zug passt nicht mehr');
 		}
 		$moves[] = $move;
@@ -150,11 +164,15 @@ class Pairs {
 
 	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. Ein Geheimauftrag endet früher,
 	 *  nämlich mit der richtigen Antwort. Die kennt nur die App, deshalb reicht hier ein Zug von beiden. free: ab hier weiterspielen,
-	 *  bei einer Stellung von vorn. line und half: die nächste Falle */
-	public function next(string $uid, int $id, string $stage, bool $swap, int $rev, int $now, string $line = '', int $half = 0): ?array {
+	 *  bei einer Stellung von vorn. line und half: die nächste Falle. at: ab welchem Halbzug einer nachgespielten Partie beide selbst weiterspielen */
+	public function next(string $uid, int $id, string $stage, bool $swap, int $rev, int $now, string $line = '', int $half = 0, int $at = -1): ?array {
 		$r = $this->row($uid, $id);
 		if (!$r) {
 			return null;
+		}
+		if ($this->master($r)) {
+			$this->onward($r, $stage, $swap, $rev, $now, $at);
+			return $this->look($uid, $id);
 		}
 		$fen = $this->fen($r) !== '';
 		$free = $stage === 'free' && !$fen;
@@ -167,6 +185,31 @@ class Pairs {
 		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($line !== '' ? ['line' => $line, 'half' => $half] : []) + ($free ? [] : $this->notes($stage, $this->lasting($r, 'owner_note'), $this->lasting($r, 'other_note')) + ['moves' => '', 'run' => (int)$r['run'] + 1,
 			'side' => $swap ? ($r['side'] === 'w' ? 'b' : 'w') : $r['side']]));
 		return $this->look($uid, $id);
+	}
+
+	/** Beim Nachspielen: jederzeit ab einer schon gezeigten Stellung selbst weiterspielen (free), von dort zurück in die Partie, oder die
+	 *  ganze Partie noch einmal, wenn sie zu Ende ist. */
+	private function onward(array $r, string $stage, bool $swap, int $rev, int $now, int $at): void {
+		$game = $this->game($r);
+		$moves = $this->moves($r);
+		$free = $r['stage'] === 'free';
+		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || !match ($stage) {
+			'free' => !$free && $at >= 0 && $at <= count($moves) && !MatchRules::play(array_slice($moves, 0, $at))['end'],
+			'master' => $free || count($moves) >= (int)$r['half'],
+			default => false,
+		}) {
+			throw new \DomainException('Die Übung ist schon weiter');
+		}
+		$set = ['stage' => $stage, 'run' => (int)$r['run'] + 1, 'updated' => $now];
+		if ($stage === 'free') {
+			$set += ['moves' => implode(' ', array_slice($moves, 0, $at)), 'game' => json_encode(['back' => count($moves)] + $game)];
+		} elseif ($free) {
+			$set += ['moves' => implode(' ', array_slice($game['moves'], 0, (int)($game['back'] ?? 0)))];
+		} else {
+			$set += $this->notes($stage, $this->lasting($r, 'owner_note'), $this->lasting($r, 'other_note'))
+				+ ['moves' => '', 'side' => $swap ? ($r['side'] === 'w' ? 'b' : 'w') : $r['side']];
+		}
+		$this->change($r, $set);
 	}
 
 	/** Beenden, eine Einladung zurückziehen oder eine abgelehnte wegräumen */
@@ -230,19 +273,22 @@ class Pairs {
 		}
 	}
 
-	private function view(array $r, string $uid): array {
+	private function view(array $r, string $uid, bool $full = true): array {
 		$own = $r['owner_uid'] === $uid;
 		$with = (string)($own ? $r['other_uid'] : $r['owner_uid']);
 		$moves = $this->moves($r);
 		$note = json_decode((string)$r[$this->own($r, $uid)]) ?: new \stdClass();
-		unset($note->h, $note->b, $note->e, $note->c);
+		unset($note->h, $note->b, $note->e, $note->c, $note->g);
+		$game = $this->game($r);
+		$guess = $game ? [$this->guesses($r, $own ? 'owner_note' : 'other_note'), array_filter($this->guesses($r, $own ? 'other_note' : 'owner_note'), fn (int $i) => $i < count($moves), ARRAY_FILTER_USE_KEY)] : [];
 		return ['id' => (int)$r['id'], 'status' => $r['status'], 'own' => $own, 'with' => ['uid' => $with, 'name' => $this->users->get($with)?->getDisplayName() ?? $with],
 			'my' => $this->side($r, $uid), 'line' => $r['line'], 'half' => (int)$r['half'], 'stage' => $r['stage'], 'moves' => $moves,
 			'turn' => $r['status'] === 'on' && $this->turn($r, $uid, count($moves)) && ($r['stage'] === 'free' || count($moves) < (int)$r['half']),
 			'note' => $note, 'help' => [$this->help($r, $own ? 'owner_note' : 'other_note'), $this->help($r, $own ? 'other_note' : 'owner_note')],
 			'coach' => [$this->coach($r, $own ? 'owner_note' : 'other_note'), $this->coach($r, $own ? 'other_note' : 'owner_note')],
 			'table' => [$this->at($r, $own ? 'owner_note' : 'other_note'), $this->at($r, $own ? 'other_note' : 'owner_note')], 'told' => [$this->told($r, $own ? 'owner_note' : 'other_note'), $this->told($r, $own ? 'other_note' : 'owner_note')], 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']]
-			+ ($r['stage'] === 'team' ? ['team' => [...$this->team($r), $this->best($r)]] : []);
+			+ ($r['stage'] === 'team' ? ['team' => [...$this->team($r), $this->best($r)]] : [])
+			+ ($game ? ['game' => $full ? $game : array_diff_key($game, ['moves' => 0, 'keys' => 0]), 'guess' => array_map(fn (array $g) => (object)$g, $guess)] : []);
 	}
 
 	/** Züge beider ohne Fehler und Tipp: wie viele es gerade am Stück sind und wie lang die längste Strecke in diesem Durchgang war */
@@ -303,10 +349,28 @@ class Pairs {
 		$e = $this->tell($r, $this->own($r, $uid), $note['e'] ?? null);
 		$c = $note['c'] ?? null;
 		$c = $c === '' || in_array($c, JourneyPlan::MENTORS, true) ? $c : $this->coach($r, $this->own($r, $uid));
-		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($c !== '' ? ['c' => $c] : []) + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []) + ($e['n'] ? ['e' => $e] : []));
+		$g = $this->guess($r, $uid, $note['g'] ?? null);
+		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($g ? ['g' => (object)$g] : []) + ($c !== '' ? ['c' => $c] : []) + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []) + ($e['n'] ? ['e' => $e] : []));
 	}
 
-	/** Was das verbundene Gerät am gemeinsamen Brett über die andere Person meldet: Fehlversuche (f) und der letzte falsche Zug (m).
+	/** Geratene Züge je Schlüsselstelle: nur an den eigenen, nicht im Voraus, und es zählt der erste. Ein Strich heißt: nachgesehen statt geraten. */
+	private function guess(array $r, string $uid, mixed $new): array {
+		$g = $this->guesses($r, $this->own($r, $uid));
+		$keys = $r['stage'] === 'master' ? array_column($this->game($r)['keys'], 0) : [];
+		foreach (is_array($new) ? $new : [] as $i => $u) {
+			if (in_array($i, $keys, true) && $i <= count($this->moves($r)) && $this->turn($r, $uid, $i) && !isset($g[$i]) && is_string($u)
+				&& preg_match('/^(-|' . Tasks::MOVE . ')$/D', $u) === 1) {
+				$g[$i] = $u;
+			}
+		}
+		return $g;
+	}
+
+	private function guesses(array $r, string $column): array {
+		return json_decode((string)$r[$column], true)['g'] ?? [];
+	}
+
+	/** Was das verbundene Gerät am gemeinsamen Brett über die andere Person meldet: Fehlversuche (f), der letzte falsche Zug (m) und was sie geraten hat (g).
 	 *  Es kommt in deren Notiz, lesen kann es nur sie. */
 	private function beside(array $r, string $uid, array $seen): array {
 		if (!$seen || !$this->shared($r, $uid)) {
@@ -322,6 +386,9 @@ class Pairs {
 			}
 		}
 		$n->f = (object)$f;
+		if ($g = $this->guess($r, $with, $seen['g'] ?? null)) {
+			$n->g = (object)$g;
+		}
 		if (is_string($seen['m'] ?? null) && preg_match('/^' . Tasks::MOVE . '$/D', $seen['m']) === 1) {
 			$n->m = $seen['m'];
 		}
@@ -399,11 +466,44 @@ class Pairs {
 
 	/** Eine Variante der App oder eine Falle, mit so vielen Halbzügen */
 	private function lesson(string $line, int $half): bool {
-		return $half >= 2 && $half <= 40 && preg_match('/^[^\x00-\x1f|]{1,40}\|[^\x00-\x1f]{1,110}$/Du', $line) === 1;
+		return $half >= 2 && $half <= 40 && !str_starts_with($line, 'meister|') && preg_match('/^[^\x00-\x1f|]{1,40}\|[^\x00-\x1f]{1,110}$/Du', $line) === 1;
 	}
 
 	private function trap(string $line): bool {
 		return str_starts_with($line, 'falle|');
+	}
+
+	private function master(array $r): bool {
+		return str_starts_with((string)$r['line'], 'meister|');
+	}
+
+	private function game(array $r): array {
+		return $this->master($r) ? json_decode((string)$r['game'], true) ?? [] : [];
+	}
+
+	/** Eine Partie zum Nachspielen, wie die App sie schickt. Übrig bleibt nur, was hierher gehört, null bei unerlaubten Zügen. */
+	private function replay(array $in): ?array {
+		$text = fn (string $k, int $max): string => is_string($in[$k] ?? null) ? mb_substr(trim((string)preg_replace('/[\s\x00-\x1f\x7f]+/u', ' ', $in[$k])), 0, $max) : '';
+		$moves = is_string($in['moves'] ?? null) ? explode(' ', $in['moves']) : [];
+		$keys = is_array($in['keys'] ?? null) ? $in['keys'] : [];
+		$last = -1;
+		foreach ($keys as $k) {
+			if (!is_array($k) || count($k) !== 2 || !is_int($k[0] ?? null) || !in_array($k[1] ?? null, [0, 1, 2, 3], true) || $k[0] <= $last || $k[0] >= count($moves)) {
+				return null;
+			}
+			$last = $k[0];
+		}
+		if (count($moves) < 2 || count($moves) > self::PLIES || count($keys) > self::KEYS || preg_grep('/^' . Tasks::MOVE . '$/D', $moves, PREG_GREP_INVERT)) {
+			return null;
+		}
+		try {
+			MatchRules::play($moves);
+		} catch (\InvalidArgumentException) {
+			return null;
+		}
+		return ['white' => $text('white', 80), 'black' => $text('black', 80), 'event' => $text('event', 120), 'date' => $text('date', 10),
+			'result' => in_array($in['result'] ?? '', ['1-0', '0-1', '1/2-1/2'], true) ? $in['result'] : '',
+			'from' => in_array($in['from'] ?? '', ['lichess', 'pgnmentor'], true) ? $in['from'] : '', 'moves' => $moves, 'keys' => array_values($keys)];
 	}
 
 	private function fen(array $r): string {

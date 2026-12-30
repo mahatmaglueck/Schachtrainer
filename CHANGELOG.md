@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.34 – 2026-12-30
+
+- **Eine Partie zu zweit nachspielen**: Unter „Zu zweit am Brett“ gibt es jetzt „Nachspielen“. Ihr nehmt eine Meisterpartie oder eine eigene, eine Person spielt die weißen Züge, die andere die schwarzen. Der Pfeil zeigt, was damals kam, auf dem elektronischen Brett leuchtet der Zug auf.
+- An den Schlüsselstellen fehlt der Pfeil. Dort rät, wer am Zug ist, und danach erklärt der Trainer euch beiden, was der gespielte Zug bewirkt. Am Ende steht da, wer wie oft richtig lag.
+- Ab jeder Stellung könnt ihr mit „Ab hier spielen“ selbst weiterspielen und danach in die Partie zurück.
+- Das geht an einem Gerät und über eure Nextcloud an zwei. Dort sieht die andere Person deinen geratenen Zug erst nach der Auflösung. Unterbrochene Partien stehen unter „Spielen“ und gehen an derselben Stelle weiter.
+- Beim Nachspielen allein nimmt „Gegen einen Gegner spielen“ die ganze Partie mit.
+
 ## 1.95.33 – 2026-12-30
 
 - **Klassenrunde**: Im Dozenten-Bereich verteilst du deine Gruppe auf Bretter. An jedem liegt eine andere Eröffnung, und nach zehn Minuten wechseln alle zugleich. Kein Brett bekommt eine Eröffnung zweimal.

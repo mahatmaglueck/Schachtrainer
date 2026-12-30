@@ -7,12 +7,13 @@
 const ZL_STUFEN = ['see', 'tell', 'guide', 'recall', 'team', 'secret'];
 const zlName = (d, l) => d.key + '|' + l.name;
 const zlLinie = k => {
-  const f = faIst(k) && faLinie(k);
+  const f = (faIst(k) && faLinie(k)) || msLinie(k);
   if (f) return f;
   for (const d of DATA) for (const l of d.lines) if (zlName(d, l) === k) return l;
   return REP[0].line;
 };
-const zlSchluessel = l => (l.falle ? FA_VOR + l.falle.id : zlName(DATA.find(d => d.lines.includes(l)) || DATA[0], l));
+const zlSchluessel = l =>
+  l.meister ? l.name : l.falle ? FA_VOR + l.falle.id : zlName(DATA.find(d => d.lines.includes(l)) || DATA[0], l);
 
 /* ---------- Auf der Startseite ---------- */
 const zlVorgabe = () => ({
@@ -68,7 +69,9 @@ function zlHilf() {
   zlNotiz();
 }
 // Neben dem Namen steht sie nur da, wo sonst die Uhr ist. Geändert wird sie unter „Mehr“, an zwei Geräten nur die eigene.
-const zlHilfeHTML = c => `<span class="zlHilfe">${esc(T('zw.h.' + zlHilfe(c)))}</span>`;
+// Beim Nachspielen steht dort, wessen Züge man spielt.
+const zlHilfeHTML = c =>
+  `<span class="zlHilfe">${esc(ZZ.lern.l.meister ? msName(ZZ.lern, c) : T('zw.h.' + zlHilfe(c)))}</span>`;
 const zlHilfeTaten = () =>
   (ZZ.fern ? [ZZ.ich] : [ZZ.ich, zzAnders(ZZ.ich)]).map(c => ({
     k: 'hilfe-' + zlWer(c),
@@ -79,15 +82,19 @@ const zlHilfeTaten = () =>
 
 /* ---------- Lektion ---------- */
 function zlStart(n, ich, w) {
-  const l = zlLinie(w.k);
+  const l = zlLinie(w.k),
+    g = new Chess();
+  // Eine unterbrochene Partie geht da weiter, wo beide aufgehört haben.
+  if (l.meister) for (const u of l.uci.slice(0, w.m || 0)) mvUci(g, u);
   zzAuf({
     n,
     ich,
     tc: 'off',
-    g: new Chess(),
+    g,
     t: { w: 0, b: 0 },
     uhr: [],
     lern: {
+      ...msLeer(w.raten),
       ...w,
       l,
       halb: Math.min(l.uci.length, 2 * w.z),
@@ -109,6 +116,7 @@ function zlStart(n, ich, w) {
     gaSeite();
   }
   if (w.st === 'trap') faSeite();
+  if (l.meister) msNach(ZZ.lern);
   zlHilf();
   draw();
 }
@@ -131,7 +139,7 @@ function zlZeigen() {
 function zlZug(u) {
   const L = ZZ.lern,
     i = zzZahl();
-  if (L.fertig) return;
+  if (L.fertig || (msOffen(L) && msRaet(L, i, u))) return;
   const zug = zlSoll().find(x => x.slice(0, 4) === u.slice(0, 4));
   if (!zug) return zlFalsch(L, i, u);
   const wer = ZZ.g.turn();
@@ -145,6 +153,7 @@ function zlZug(u) {
   if (ZZ.fern) zfSenden(zug);
   if (gaStand(L) || i + 1 >= L.halb) zlFertig(L);
   else if (L.l.falle) L.wort = faSagt(L);
+  if (L.l.meister) msNach(L);
   zlHilf();
   draw();
 }
@@ -164,6 +173,10 @@ function zlFalsch(L, i, u) {
   } else L.wort = anders || `${zlSan(u)} ist nicht der Theoriezug. Versuch es nochmal.`;
   // Falle und Geheimauftrag haben schon ihren eigenen Satz.
   L.wort = [!anders && zcTadel(), L.wort].filter(Boolean).join(' ');
+  zlAb();
+}
+// Der Zug galt nicht.
+function zlAb() {
   zlNotiz();
   // Auch derselbe Satz gleich noch einmal ist zu hören.
   VLB.seen = { ...VLB.seen, coach: '' };
@@ -200,6 +213,8 @@ const zlSumme = (L, c) => Object.entries(L.fehl).reduce((s, [i, n]) => s + (+i %
 function zlFertig(L) {
   L.fertig = true;
   L.pfeil = '';
+  // Sein Schlusswort sagt msNach.
+  if (L.l.meister) return;
   if (L.st === 'secret') return void (L.wort = gaWort(L));
   if (L.l.falle) return void (L.wort = faEnde(L));
   // Am eigenen Gerät zählt es, sobald der Server den letzten eigenen Zug hat (zfStand). Von den Fehlern der anderen Person weiß es nichts.
@@ -273,6 +288,7 @@ function zlBlase(n, bis) {
     sinn =
       bis &&
       !L.l.falle &&
+      !L.l.meister &&
       !vor &&
       !(bis === n && emStand()?.offen) &&
       (!/recall|team|secret/.test(L.st) || (L.fertig && bis < n)) &&
@@ -280,9 +296,10 @@ function zlBlase(n, bis) {
         ? zugText(L.l, bis - 1)
         : '',
     wort = bis === n ? L.wort || vor : '',
+    damals = L.l.meister && bis < n ? msSagt(L, bis) : '',
     lob = bis === n && !wort && L.lob?.n === n ? L.lob.t : '',
     r = zcBlase(bis, wort),
-    tx = [lob, L.fertig || !wort ? sinn : '', wort]
+    tx = [lob, damals, L.fertig || !wort ? sinn : '', wort]
       .filter(Boolean)
       .map(t => esc(lehrSie(t, r.c.id)))
       .join('<br><br>'),
@@ -295,6 +312,7 @@ function zlTaten() {
     F = ZZ.fern;
   if (!L) return [];
   if (L.l.falle) return faBand(L);
+  if (L.l.meister) return msBand(L);
   const tausch = {
       k: 'tausch',
       ic: 'wechsel',

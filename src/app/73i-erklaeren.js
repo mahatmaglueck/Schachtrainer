@@ -8,7 +8,7 @@
    L.em: {ich, gast: {n: bis zu welchem Halbzug erledigt, w: geschriebene Erklärung}, auf: aufgelöst bis, frage, quiz, text}.
    Der Server kennt nur n und w (Pairs.php, told). Die Erklärung des Trainers schickt er nie, sie steht erst da, wenn beide fertig sind. */
 const EM_LANG = 200;
-const zlZeigt = L => /^(see|tell)$/.test(L.st);
+const zlZeigt = L => /^(see|tell|master)$/.test(L.st);
 // Bei diesen Halbzügen wird erklärt, immer abwechselnd Weiß und Schwarz.
 function emZuege(L) {
   const Z = [];
@@ -44,7 +44,7 @@ function emStand(L = ZZ.lern) {
 function zlPfeil(L) {
   if (L.l.falle) return faPfeil(L);
   const i = zzZahl();
-  if (!zlZeigt(L) || i >= L.halb || emStand(L)) return '';
+  if (!zlZeigt(L) || i >= L.halb || emStand(L) || msOffen(L)) return '';
   if (ZZ.fern && !zfDran() && (!gbMeldet() || (L.st === 'tell' && emZuege(L).includes(i)))) return '';
   return L.l.uci[i];
 }

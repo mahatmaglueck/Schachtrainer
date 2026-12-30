@@ -58,7 +58,10 @@ function zcSpricht(person, n = zzZahl()) {
 // Der Satz in der Blase: ein Hinweis gilt der Person am Zug, die Erklärung der, die eben gezogen hat, Anfang und Ende gelten beiden.
 function zcBlase(bis, wort) {
   const L = ZZ.lern;
-  return zcSpricht(wort ? (L.fertig || wort === L.start ? '' : ZZ.g.turn()) : zcNach(bis), bis);
+  return zcSpricht(
+    wort ? (L.fertig || wort === L.start || (L.l.meister && !msOffen(L)) ? '' : ZZ.g.turn()) : zcNach(bis),
+    bis,
+  );
 }
 const zcName = r => esc(r.c.n) + (r.wen ? ` <small class="zcWen">${esc(r.wen)}</small>` : '');
 const zcTon = (c, k) => (ZC_TON[c.id]?.[k] == null ? '' : trRaw(c[k ? 'cr' : 'pr'][ZC_TON[c.id][k]]));
@@ -95,7 +98,7 @@ function zcBeginnt(n) {
 // Was jetzt dasteht: {c, t}
 function zcNeckt(n, bis) {
   const L = ZZ.lern;
-  if (bis !== n || !n || L.versuch || L.l.falle || emStand()?.offen || !zcZwei()) return null;
+  if (bis !== n || !n || L.versuch || L.l.falle || L.l.meister || emStand()?.offen || !zcZwei()) return null;
   let von, an, k;
   if (L.fertig) {
     // Das Schlusswort hat einer für beide gesagt, das letzte hat der andere.

@@ -782,7 +782,8 @@ async function gmExplain(r, k) {
     }
   }
   const next = r.san.slice(i + 1, i + 4);
-  if (next.length) out.push(T('gm.then', { l: sanNum(r.fens[i + 1], next) }));
+  // Zu zweit kommen diese Züge erst noch.
+  if (next.length && !r.zwei) out.push(T('gm.then', { l: sanNum(r.fens[i + 1], next) }));
   if (!g.game_over()) out.push(gmVerdict(r.ev[i + 1]));
   return {
     out,
@@ -826,9 +827,8 @@ async function gmOpen(gid, pid) {
     stErr(e);
   }
 }
-/* Eine Partie geführt nachspielen. d: Züge, Bewertungen und Angaben. d.plain nennt die Quelle einer Partie ohne Großmeister.
-   quiz: eine Aufgabe mit Fragen, dann führt 64b-partiefragen.js durch die Partie. */
-async function gmPlay(d, { gid = '', side, label, back, study = false, quiz = null, ready = () => {} }) {
+// Züge, Stellungen und Bewertungen einer Partie. Zu zweit braucht sie 73m-meister.js auch.
+function gmLesen(d) {
   const g = new Chess(),
     fens = [g.fen()],
     uci = [],
@@ -843,6 +843,12 @@ async function gmPlay(d, { gid = '', side, label, back, study = false, quiz = nu
   // Der erste Eintrag gilt der Grundstellung. Fehlt nach dem Matt der letzte, kommt er aus den Regeln.
   const ev = [{ cp: 20, mate: null }, ...uci.map((_, i) => gmEval(d.eval?.[i]))];
   if (g.in_checkmate()) ev[uci.length] = { cp: g.turn() === 'w' ? -10000 : 10000, mate: 0 };
+  return { fens, uci, san, ev };
+}
+/* Eine Partie geführt nachspielen. d: Züge, Bewertungen und Angaben. d.plain nennt die Quelle einer Partie ohne Großmeister.
+   quiz: eine Aufgabe mit Fragen, dann führt 64b-partiefragen.js durch die Partie. */
+async function gmPlay(d, { gid = '', side, label, back, study = false, quiz = null, ready = () => {} }) {
+  const { fens, uci, san, ev } = gmLesen(d);
   ready();
   if (view !== 'spiel') setView('spiel');
   mtStop();
@@ -885,14 +891,26 @@ async function gmPlay(d, { gid = '', side, label, back, study = false, quiz = nu
   $('spback').focus({ preventScroll: true });
   if (!study && !quiz) await gmPrepare(GMR);
 }
-async function gmPrepare(r) {
+// Fehlende Bewertungen nachholen. da: ob es noch jemand braucht, sagt: wie weit es ist, in Prozent
+async function gmWerten(r, da, sagt) {
   const miss = r.ev.map((e, i) => (e ? -1 : i)).filter(i => i >= 0);
   for (const [n, i] of miss.entries()) {
     r.ev[i] = await evalPos(r.fens[i], 120);
-    if (GMR !== r) return;
-    r.pct = Math.round(((n + 1) / miss.length) * 100);
-    if (mode === 'gm') gmCard();
+    if (!da()) return false;
+    sagt(Math.round(((n + 1) / miss.length) * 100));
   }
+  return true;
+}
+async function gmPrepare(r) {
+  const fertig = await gmWerten(
+    r,
+    () => GMR === r,
+    p => {
+      r.pct = p;
+      if (mode === 'gm') gmCard();
+    },
+  );
+  if (!fertig) return;
   r.keys = gmMoments(r);
   r.state = 'intro';
   draw();
@@ -978,6 +996,19 @@ function gmTap(n) {
   const pick = extSel(n);
   if (pick) gmAnswer(pick.u);
 }
+// Ein anderer Zug als der gespielte: auch gut, schwächer, oder es lässt sich nicht sagen. reply: was darauf stark wäre
+async function gmUrteil(fen, seite, best, u) {
+  const g = new Chess(fen),
+    a = sanNum(fen, [mvUci(g, u).san]),
+    e = await evalPos(g.fen(), 500),
+    drop = best && e.src !== 'keine' ? gmFor(best, seite) - gmFor(e, seite) : null,
+    reply = drop !== null && drop >= 0.08 && reviewLine(g.fen(), e, 1);
+  return {
+    a,
+    k: drop === null ? 'other' : drop < 0.08 ? 'good' : 'weak',
+    reply: reply?.m ? T('gm.reply', { a, b: reply.san }) : '',
+  };
+}
 async function gmAnswer(u) {
   const r = GMR,
     k = r.keys[r.k],
@@ -997,14 +1028,10 @@ async function gmAnswer(u) {
     if (!u) head = T('gm.other', { n, m });
     else if (same) head = T('gm.same', { n, m });
     else {
-      const g = new Chess(fen),
-        a = sanNum(fen, [mvUci(g, u).san]),
-        e = await evalPos(g.fen(), 500);
+      const x = await gmUrteil(fen, r.side, told.best, u);
       if (GMR !== r) return;
-      const drop = told.best && e.src !== 'keine' ? gmFor(told.best, r.side) - gmFor(e, r.side) : null;
-      head = T(drop === null ? 'gm.other' : drop < 0.08 ? 'gm.good' : 'gm.weak', { n, m, a });
-      const reply = drop !== null && drop >= 0.08 && reviewLine(g.fen(), e, 1);
-      if (reply?.m) told.reply = T('gm.reply', { a, b: reply.san });
+      head = T('gm.' + x.k, { n, m, a: x.a });
+      if (x.reply) told.reply = x.reply;
     }
   } catch (e) {
     if (GMR !== r) return;

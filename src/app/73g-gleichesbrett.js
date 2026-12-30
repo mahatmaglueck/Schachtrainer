@@ -58,6 +58,14 @@ function gbZug(u) {
     i = zzZahl();
   if (!L) return zfFrei(u);
   if (L.fertig) return;
+  if (msOffen(L)) {
+    // Was die andere Person rät, bekommt ihr Gerät. Hier leuchtet danach nur der gespielte Zug.
+    F.gast.g[i] = L.raten[i] = u;
+    if (!msGleich(L, i)) {
+      Object.assign(L, { pfeil: zlPfeil(L), wort: '' });
+      return zlAb();
+    }
+  }
   // Ob die andere Person einen Geheimauftrag hat, weiß dieses Gerät nicht. Es nimmt jede Abweichung an, die einer sein kann.
   const geheim =
       L.st === 'secret' && !L.ga
