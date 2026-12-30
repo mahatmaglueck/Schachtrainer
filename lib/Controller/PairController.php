@@ -63,15 +63,22 @@ class PairController extends Controller {
 	#[NoAdminRequired]
 	#[UserRateLimit(limit: 1200, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/pairs/{id}/move', requirements: ['id' => '\d{1,18}'])]
-	public function move(int $id, string $move = '', int $run = 0, int $n = -1, array $note = []): JSONResponse {
-		return $this->attempt(fn () => $this->pairs->move($this->uid(), $id, $move, $run, $n, $note, time()));
+	public function move(int $id, string $move = '', int $run = 0, int $n = -1, array $note = [], array $beside = []): JSONResponse {
+		return $this->attempt(fn () => $this->pairs->move($this->uid(), $id, $move, $run, $n, $note, $beside, time()));
 	}
 
 	#[NoAdminRequired]
 	#[UserRateLimit(limit: 1200, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/pairs/{id}/note', requirements: ['id' => '\d{1,18}'])]
-	public function remember(int $id, int $run = 0, array $note = []): JSONResponse {
-		return $this->attempt(fn () => $this->pairs->remember($this->uid(), $id, $run, $note) ? ['ok' => true] : null);
+	public function remember(int $id, int $run = 0, array $note = [], array $beside = []): JSONResponse {
+		return $this->attempt(fn () => $this->pairs->remember($this->uid(), $id, $run, $note, $beside) ? ['ok' => true] : null);
+	}
+
+	#[NoAdminRequired]
+	#[UserRateLimit(limit: 120, period: 3600)]
+	#[FrontpageRoute(verb: 'POST', url: '/api/pairs/{id}/table', requirements: ['id' => '\d{1,18}'])]
+	public function table(int $id, int $how = 0): JSONResponse {
+		return $this->attempt(fn () => $this->pairs->table($this->uid(), $id, $how, time()));
 	}
 
 	#[NoAdminRequired]

@@ -282,12 +282,14 @@ function zlTaten() {
   if (F && (!L.fertig || F.offen))
     return [
       L.st !== 'see' && zlHilfe() !== 'keine' && zzDarf() && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+      ...gbTaten(),
       ...gaTaten(),
       ...zlHilfeTaten(),
       zfTatEnde(),
     ];
   return [
     !L.fertig && L.st !== 'see' && zlHilfe() !== 'keine' && { k: 'tipp', ic: 'bulb', t: trRaw('Tipp'), f: zlTippen },
+    ...(F ? gbTaten() : []),
     L.fertig && tausch,
     { k: 'nochmal', ic: 'neustart', t: stT(['Nochmal', 'Again']), f: () => zlNochmal(L.st) },
     !L.fertig && tausch,
@@ -295,7 +297,9 @@ function zlTaten() {
     ...zlHilfeTaten(),
     L.fertig && st && frei,
     F && zfTatEnde(),
-    L.fertig && (st ? { k: 'stufe', gold: true, t: T('zw.' + st), f: () => zlNochmal(st) } : { ...frei, gold: true }),
+    L.fertig &&
+      !gbFrage() &&
+      (st ? { k: 'stufe', gold: true, t: T('zw.' + st), f: () => zlNochmal(st) } : { ...frei, gold: true }),
   ];
 }
 KS_BAND.push([() => mode === 'duo' && ZZ.lern, zlTaten]);

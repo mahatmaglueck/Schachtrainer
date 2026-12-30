@@ -54,7 +54,8 @@ function ebSpiel() {
       zug: m => doHuman({ from: m.from, to: m.to, promotion: m.promotion }),
     };
   // Gemeinsam üben, jeder am eigenen Gerät: Von hier kommen nur die eigenen Züge, die anderen leuchten zum Nachstellen.
-  if (mode === 'duo' && ZZ.fern && zzLive())
+  // Sitzen beide vor demselben Brett, zählen dort die Züge beider Farben (73g-gleichesbrett.js).
+  if (mode === 'duo' && ZZ.fern && zzLive() && !gbMeldet())
     return {
       id: 'duo-' + ZZ.id,
       g: ZZ.g,
@@ -72,7 +73,7 @@ function ebSpiel() {
       dran: !ZZ.lern?.fertig,
       beide: true,
       ruhe: EB_RUHE,
-      zug: (m, ms) => zzZug(m.from + m.to + (m.promotion || ''), ms),
+      zug: (m, ms) => (ZZ.fern ? gbZug : zzZug)(m.from + m.to + (m.promotion || ''), ms),
     };
   const d = MT.d;
   if (mode === 'match' && MT.g && d?.status === 'active')
@@ -274,7 +275,9 @@ function ebPruefen() {
     // Ein Tipp des Trainers leuchtet auch auf dem Brett: erst die Figur, dann der ganze Zug.
     const tipp =
       mode === 'duo'
-        ? ZZ.lern?.pfeil || hintSq
+        ? ZZ.fern && gbMeldet() && ZZ.lern?.st !== 'see'
+          ? ''
+          : ZZ.lern?.pfeil || hintSq
         : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
     return ebLicht(tipp ? tipp.slice(0, 4).match(/../g) : []);
   }

@@ -411,7 +411,7 @@ function zzCard() {
     L = ZZ.lern,
     F = ZZ.fern,
     // Beendet oder ohne Netz: Das steht vor allem anderen.
-    sagt = F?.zu ? T('zf.aus', { n: ZZ.n }) : F?.aus ? T('zf.netz') : ZZ.msg;
+    sagt = F?.zu ? T('zf.aus', { n: ZZ.n }) : F?.aus ? T('zf.netz') : (F && gbSagt()) || ZZ.msg;
   zzLeisten();
   $('otitle').textContent = L ? trRaw(L.l.name) : T(ZZ.fen ? 'gg.stellung' : F ? 'zf.t' : 'zz.t');
   for (const id of ['oprogtx', 'otrack', 'onum']) $(id).textContent = '';

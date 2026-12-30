@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.24 – 2026-12-30
+
+- **Zwei Handys, ein elektronisches Brett**: Übt ihr gemeinsam und sitzt vor demselben Brett, zieht ihr jetzt beide direkt dort. Verbunden ist nur ein Gerät, das andere ist über die Nextcloud dabei. So geht es auch mit einem iPhone, das sich nicht selbst mit dem Brett verbinden kann.
+- Wer das Brett verbunden hat, tippt unter „Mehr“ auf „Zusammen am Brett“. Es gilt erst, wenn die andere Person zustimmt.
+- Jeder behält am eigenen Gerät seinen Trainer, seine Tipps und seinen Geheimauftrag. Greift jemand am Brett daneben, erfährt das nur sein eigenes Gerät.
+
 ## 1.95.23 – 2026-12-30
 
 - **Geheimauftrag**: Die neue vierte Stufe, wenn ihr zu zweit eine Eröffnung lernt. Eine Person weicht heimlich einmal vom gelernten Weg ab, die andere sucht die richtige Antwort. Danach erklärt der Trainer beiden, ob der Zug schwächer oder nur anders war und wozu die Antwort gut ist.

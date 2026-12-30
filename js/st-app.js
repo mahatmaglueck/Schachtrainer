@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'c97815f524') return;
+if (bau === '10b961cdf3') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=6c54792127', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=dc5deca69e', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -34795,7 +34795,7 @@ warnung: coachOn() && CO.wait,
 ruhe: EB_RUHE,
 zug: m => doHuman({ from: m.from, to: m.to, promotion: m.promotion }),
 };
-if (mode === 'duo' && ZZ.fern && zzLive())
+if (mode === 'duo' && ZZ.fern && zzLive() && !gbMeldet())
 return {
 id: 'duo-' + ZZ.id,
 g: ZZ.g,
@@ -34812,7 +34812,7 @@ ich: ZZ.g.turn(),
 dran: !ZZ.lern?.fertig,
 beide: true,
 ruhe: EB_RUHE,
-zug: (m, ms) => zzZug(m.from + m.to + (m.promotion || ''), ms),
+zug: (m, ms) => (ZZ.fern ? gbZug : zzZug)(m.from + m.to + (m.promotion || ''), ms),
 };
 const d = MT.d;
 if (mode === 'match' && MT.g && d?.status === 'active')
@@ -34994,7 +34994,9 @@ if (S.warnung && letzter) return ebWarnen(letzter);
 ebSagen('');
 const tipp =
 mode === 'duo'
-? ZZ.lern?.pfeil || hintSq
+? ZZ.fern && gbMeldet() && ZZ.lern?.st !== 'see'
+? ''
+: ZZ.lern?.pfeil || hintSq
 : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);
 return ebLicht(tipp ? tipp.slice(0, 4).match(/../g) : []);
 }
@@ -35205,7 +35207,9 @@ frei = alle.filter(b => b !== gold && !b.closest('#krVorn,#krVornZ,#krSpiele .kr
 hilfe = frei.find(b => KM_HILFE.includes(kmZeichen(b))),
 paar = frei.filter(b => b.closest('.krPaar')),
 ruf = frei.find(
-b => (b.id === 'prepa' || (b.id === 'prepb' && mode === 'lichess')) && b.classList.contains('mtDot'),
+b =>
+b.dataset.kr === 'brettnein' ||
+((b.id === 'prepa' || (b.id === 'prepb' && mode === 'lichess')) && b.classList.contains('mtDot')),
 ),
 mitte = KM_MITTE.filter(ic => ic !== 'swords' || !gold || gold.dataset.kr === 'ueben')
 .map(ic => frei.find(b => kmZeichen(b) === ic && !b.disabled) || frei.find(b => kmZeichen(b) === ic))

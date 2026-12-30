@@ -7,7 +7,9 @@
    SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t, s}, run, rev, since, updated}
    ZZ.fern: {id, run, offen, notiz, …}. offen ist der eigene Zug, bis der Server ihn hat, notiz ein Fehler oder Tipp dazu. */
 const ZF_TAKT = 2500,
-  ZF_RUHE = 10000;
+  ZF_RUHE = 10000,
+  // Wer am selben Brett sitzt, aber nicht verbunden ist, soll dem Brett nicht hinterherhinken.
+  ZF_TISCH = 1200;
 const zfRuf = (id, p, body, method = 'POST') =>
   api('/api/pairs/' + id + p, {
     method,
@@ -23,6 +25,8 @@ const zfTitel = d => (zfFen(d) ? T('gg.stellung') : tdKurz(trRaw(zlLinie(d.line)
 // Eine Variante, die es in dieser Fassung der App nicht mehr gibt, lässt sich nur noch beenden.
 const zfKennt = d => !!zfFen(d) || (zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half);
 const zfNotiz = () => ({ f: ZZ.lern?.fehl || {}, t: [...(ZZ.lern?.tipps || [])], h: ZZ.lern?.hilfe.ich });
+// Was am gemeinsamen Brett bei der anderen Person danebenging (73g-gleichesbrett.js)
+const zfGast = F => (F.gast.m ? { beside: F.gast } : {});
 const zfHilfe = d => ({ ich: d.help?.[0] || zlHilfeLesen().ich, gast: d.help?.[1] || 'wenig' });
 
 function zfMerk(d) {
@@ -58,6 +62,10 @@ function zfAuf(d) {
       seit: Date.now(),
       letzter,
       gezaehlt: frei || d.stage === 'secret' || d.moves.length > letzter,
+      gast: { f: {}, m: '' },
+      schlange: [],
+      // Beim Hineingehen steht einmal da, dass beide am selben Brett sitzen.
+      brett: !(ZZ.fern?.id === d.id) && !!d.table?.every(Boolean),
     },
     lern: frei
       ? null
@@ -91,7 +99,7 @@ function zfAuf(d) {
 function zfZiel() {
   const L = ZZ.lern;
   if (!L) return zzVorbei();
-  if (!gaStand(L) && zzZahl() < L.halb) L.pfeil = L.st === 'see' && zfDran() ? L.l.uci[zzZahl()] : '';
+  if (!gaStand(L) && zzZahl() < L.halb) L.pfeil = L.st === 'see' && (zfDran() || gbMeldet()) ? L.l.uci[zzZahl()] : '';
   else if (!L.fertig) zlFertig(L);
   zlHilf();
   return false;
@@ -104,7 +112,11 @@ function zfFrei(u) {
 }
 function zfSenden(u) {
   const F = ZZ.fern;
-  F.offen = { move: u, run: F.run, n: zzZahl() - 1 };
+  const z = { move: u, run: F.run, n: zzZahl() - 1 };
+  F.brett = false;
+  // Am gemeinsamen Brett kommt der nächste Zug manchmal, bevor der letzte beim Server ist.
+  if (F.offen) F.schlange.push(z);
+  else F.offen = z;
   F.seit = Date.now();
   zfTakt(0);
 }
@@ -127,13 +139,14 @@ async function zfRunde(F) {
   F.gleich = F.notiz = false;
   try {
     const d = zug
-      ? await zfRuf(F.id, '/move', { ...zug, note: zfNotiz() })
+      ? await zfRuf(F.id, '/move', { ...zug, note: zfNotiz(), ...zfGast(F) })
       : notiz
-        ? await zfRuf(F.id, '/note', { run: F.run, note: zfNotiz() })
+        ? await zfRuf(F.id, '/note', { run: F.run, note: zfNotiz(), ...zfGast(F) })
         : await zfRuf(F.id, '', null, 'GET');
     F.laeuft = false;
     if (!da()) return;
-    if (zug) F.offen = null;
+    if (zug) F.offen = F.schlange.shift() || null;
+    if (F.offen) gleich = true;
     if (!notiz && !F.offen && !F.wahl) zfStand(d);
   } catch (e) {
     stErr(e);
@@ -142,6 +155,7 @@ async function zfRunde(F) {
     if (zug && e.status === 409) {
       // Der Stand ist ein anderer, vielleicht vom zweiten Gerät. Es gilt, was der Server hat.
       F.offen = null;
+      F.schlange = [];
       gleich = true;
     } else if (e.status === 404 && !notiz) return zfZu();
     else if (!e.status || e.status >= 500) {
@@ -154,16 +168,20 @@ async function zfRunde(F) {
     F.aus = aus;
     draw();
   }
-  zfTakt(gleich || F.gleich ? 0 : Date.now() - F.seit < 300000 ? ZF_TAKT : ZF_RUHE);
+  zfTakt(gleich || F.gleich ? 0 : Date.now() - F.seit > 300000 ? ZF_RUHE : gbDa() && !gbMeldet() ? ZF_TISCH : ZF_TAKT);
 }
 function zfStand(d) {
   const F = ZZ.fern,
     H = zfZuege(),
     neu = d.moves.slice(H.length);
+  // Eine Antwort, die unterwegs überholt wurde
+  if (d.rev < F.rev) return zfTakt(0);
   if (d.status !== 'on') return zfZu();
   F.rev = d.rev;
   if (d.run !== F.run || d.stage !== (ZZ.lern?.st || 'free') || H.some((u, i) => u !== d.moves[i])) return zfAuf(d);
   zfMerk(d);
+  const brett = gbNeu(F, d),
+    daneben = gbGemeldet(d);
   F.d = d;
   for (const u of neu) mvUci(ZZ.g, u);
   if (!F.gezaehlt && d.moves.length > F.letzter) {
@@ -176,7 +194,8 @@ function zfStand(d) {
     ZZ.lern.hilfe.gast = h.gast;
     if (anders && !neu.length) return draw();
   }
-  if (!neu.length) return krPaint();
+  if (!neu.length) return brett || daneben ? undefined : krPaint();
+  F.brett = false;
   F.seit = Date.now();
   hintSq = null;
   if (ZZ.lern) Object.assign(ZZ.lern, { versuch: 0, wort: '' });
@@ -233,10 +252,11 @@ const zfTaten = () =>
   ZZ.fern.zu
     ? [{ k: 'raus', gold: true, t: trRaw('Zur Spielauswahl'), f: () => spSelEnter() }]
     : [
+        ...gbTaten(),
         // Mitten im Spiel steht es unter „Mehr“: Es fängt für beide neu an.
         {
           k: 'nochmal',
-          gold: !!ZZ.res,
+          gold: !!ZZ.res && !gbFrage(),
           ic: ZZ.res ? 'neustart' : 'route',
           t: stT(['Nochmal', 'Again']),
           f: () => zfWeiter(ZZ.fen ? 'free' : 'see'),

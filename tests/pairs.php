@@ -44,7 +44,7 @@ namespace {
 	check([$x['status'], $x['own'], $x['my'], $x['turn'], $x['with'], $x['moves'], $x['stage'], $x['half']] === ['ask', true, 'w', false, ['uid' => 'ben', 'name' => 'Ben'], [], 'guide', 6], 'eingeladen: ' . json_encode($x));
 	$b = $als('ben')->index()->data['pairs']; check(count($b) === 1 && [$b[0]['own'], $b[0]['my'], $b[0]['with']['name'], $b[0]['line']] === [false, 'b', 'Ada', $linie], 'Ben sieht sie');
 	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1) => $als($u)->move($id, $m, $run, $n, $nt);
-	check($zug('ada', 'e2e4', 0)->status === 409, 'vor der Zusage zieht niemand');
+	check($zug('ada', 'e2e4', 0)->status === 409 && $als('ada')->table($id, 2)->status === 409, 'vor der Zusage zieht niemand');
 	// Fremde sehen und ändern nichts, und niemand sagt für sich selbst zu.
 	foreach (['cem', null] as $f) { $k = $als($f); check([$k->look($id)->status, $k->answer($id, true)->status, $k->move($id, 'e2e4', 1, 0)->status, $k->remember($id, 1)->status, $k->next($id, 'see', false, 1)->status, $k->end($id)->status] === [404, 404, 404, 404, 404, 404], 'Fremde'); }
 	check($als('ada')->answer($id, true)->status === 404 && $als('ben')->answer($id, true)->data['status'] === 'on', 'nur Ben sagt zu');
@@ -103,6 +103,27 @@ namespace {
 	$rev = $als('ben')->look($id)->data['rev']; check($als('ben')->next($id, 'see', false, $rev)->status === 409 && $als('ben')->next($id, 'recall', false, $rev)->status === 409, 'Lernstufen gibt es hier nicht');
 	$x = $als('ben')->next($id, 'free', true, $rev)->data; check([$x['moves'], $x['run'], $x['my'], $x['turn'], $x['stage']] === [[], 2, 'w', false, 'free'] && $als('ada')->next($id, 'free', false, $rev)->status === 409 && $zug('ada', 'e8d7', 0, [], 2)->status === 200, 'von vorn mit getauschten Farben: ' . json_encode($x));
 	check($als('ada')->end($id)->status === 200, 'Stellung beendet'); $als('ben')->end($id); $id = $alt; $zug = $alt_zug;
+
+	// Ein Brett für beide (#302): Erst wenn beide zusagen, meldet das verbundene Gerät auch die Züge der anderen Person. Was sie falsch macht, liest nur sie.
+	$alt = $id; $id = $als('ada')->create('ben', $linie, 6, 'guide', 'w')->data['id']; $als('ben')->answer($id, true); $tisch = fn (string $u): array => $als($u)->look($id)->data['table'];
+	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1, array $da = []) => $als($u)->move($id, $m, $run, $n, $nt, $da);
+	check($tisch('ada') === [0, 0] && $als('cem')->table($id, 1)->status === 404 && $als('ada')->table($id, 3)->status === 409 && $als('ada')->table($id, -1)->status === 409, 'nur die beiden und nur sinnvolle Angaben');
+	check($als('ada')->table($id, 2)->data['table'] === [2, 0] && $tisch('ben') === [0, 2] && $zug('ada', 'e2e4', 0)->status === 200 && $zug('ada', 'e7e5', 1)->status === 409, 'ohne Zusage zieht Ada nur für sich');
+	$als('ada')->remember($id, 1, [], ['f' => ['1' => 4], 'm' => 'a7a6']); check($note($als('ben')->look($id)->data) === [], 'ohne Zusage meldet Ada nichts über Ben');
+	check($als('ben')->table($id, 1)->data['table'] === [1, 2] && $zug('ben', 'e7e5', 1)->status === 200 && $zug('ben', 'g1f3', 2)->status === 409, 'Bens Gerät ist nicht verbunden und meldet nur Ben');
+	check($zug('ada', 'g1f3', 2)->status === 200, 'Ada zieht selbst'); $vor = json_encode($als('ada')->look($id)->data);
+	check($als('ada')->remember($id, 1, [], ['f' => ['3' => 1, '2' => 9, '77' => 1, 'x' => 1], 'm' => 'b8a6', 's' => 5])->status === 200, 'Ben hat danebengegriffen');
+	check($note($als('ben')->look($id)->data) === ['f' => ['3' => 1], 't' => [], 'm' => 'b8a6'] && $note($als('ada')->look($id)->data)['f'] === [], 'nur Ben liest es, und nur an seinen Zügen: ' . json_encode($als('ben')->look($id)->data));
+	check(json_encode($als('ada')->look($id)->data['table']) === '[2,1]' && !str_contains(json_encode($als('ada')->look($id)->data), 'b8a6') && !str_contains(json_encode($als('ada')->index()->data), 'b8a6') && !str_contains($vor, 'b8a6'), 'Ada bekommt es nie zurück');
+	$als('ada')->remember($id, 1, [], ['f' => ['3' => 1], 'm' => 'quatsch']); check($note($als('ben')->look($id)->data)['m'] === 'b8a6', 'nur Züge');
+	// Bens Gerät weiß noch nichts von dem Fehlversuch und schickt einen Tipp. Beides bleibt.
+	$als('ben')->remember($id, 1, ['f' => [], 't' => [3], 'h' => 'viel']); check($note($als('ben')->look($id)->data) === ['f' => ['3' => 1], 't' => [3]] && $tisch('ben') === [1, 2], 'nichts geht verloren: ' . json_encode($als('ben')->look($id)->data));
+	$x = $zug('ada', 'b8c6', 3, [], 1, ['f' => ['3' => 2], 'm' => 'b8a6']); check($x->status === 200 && $x->data['moves'] === array_slice($U, 0, 4) && $note($als('ben')->look($id)->data)['f'] === ['3' => 2], 'Bens Zug kommt von Adas Gerät');
+	check($zug('ada', 'b8c6', 3)->status === 409 && $zug('ada', 'f1c4', 4)->status === 200 && $zug('ada', 'f8c5', 5)->status === 200, 'jeder Zug einmal');
+	$x = $als('ben')->next($id, 'recall', true, $als('ben')->look($id)->data['rev'])->data; check($x['table'] === [1, 2] && $x['help'][0] === 'viel' && $note($x) === [] && $zug('ada', 'e2e4', 0, [], 2)->status === 200, 'gilt auch in der nächsten Stufe und mit getauschten Farben');
+	check($als('ben')->table($id, 0)->data['table'] === [0, 0] && $tisch('ada') === [0, 0] && $als('ben')->look($id)->data['help'][0] === 'viel' && $zug('ada', 'g1f3', 2, [], 2)->status === 409, 'Sagt eine Person nein, gilt es für beide nicht mehr');
+	$rev = $als('ada')->look($id)->data['turn']; check($rev && $zug('ada', 'e7e5', 1, [], 2)->status === 200 && $zug('ada', 'g1f3', 2, [], 2)->status === 409, 'danach zieht jeder wieder nur für sich');
+	$als('ada')->end($id); $id = $alt; $zug = $alt_zug;
 
 	// Beenden: Es verschwindet bei beiden aus der Liste, wer es offen hat, sieht das Ende.
 	check($als('ben')->end($id)->status === 200 && $als('ada')->index()->data['pairs'] === [] && $als('ada')->look($id)->data['status'] === 'end', 'beendet');
