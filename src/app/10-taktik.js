@@ -928,7 +928,7 @@ async function tacDone(ok, from) {
         T('own.title') + ' · ' + c.source + ' · ' + c.mine + ' → ' + TC.sol[1] + ' · ' + T('think.' + tdMethod().id),
       );
     else if (c.rule != null && !c.pace) {
-      if (c.row?.[0] !== 'x') TC.msg += '<br>' + esc(T('lp.mind', { t: T('lp.limit' + c.rule) }));
+      if (c.row?.[0] !== 'x') TC.msg += '<br>' + esc(lpEigen('mind', c.rule));
       if (ok) {
         const s = lpLoad(),
           rules = (s.rules ||= {});

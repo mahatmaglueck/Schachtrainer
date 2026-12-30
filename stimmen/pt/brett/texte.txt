@@ -9738,8 +9738,8 @@ gustav: Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá
 [gustav-k2c7a7fd5]
 gustav: Sua peça está em jogo. Num torneio, peça tocada é peça jogada. Decida antes de pegá-la.
 
-[gustav-k8b000e06]
-gustav: Atenção: Se só quiser ajeitar uma peça, avise antes.
+[gustav-k7901bf9a]
+gustav: E guarde isto no ouvido. Se só quiser ajeitar uma peça, avise antes.
 
 [gustav-kcbc81251]
 zeigt: O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
@@ -9749,8 +9749,8 @@ gustav: O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem en
 zeigt: Você viu a ameaça a e5. Seu lance defende o peão ou ataca e4 em resposta.
 gustav: Você viu a ameaça a E cinco. Seu lance defende o peão ou ataca E quatro em resposta.
 
-[gustav-k8bf64302]
-gustav: Atenção: Às vezes só parece um ataque, porque a peça está cravada.
+[gustav-ke6f224fe]
+gustav: E guarde isto no ouvido. Às vezes só parece um ataque, porque a peça está cravada.
 
 [gustav-k41a30532]
 zeigt: Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
@@ -9760,8 +9760,8 @@ gustav: Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
 zeigt: Ninguém defende o peão de e5. Sua dama o ganha e ainda dá xeque.
 gustav: Ninguém defende o peão de E cinco. Sua dama o ganha e ainda dá xeque.
 
-[gustav-kccee0388]
-gustav: Atenção: Uma peça sem defesa nem sempre está em perigo.
+[gustav-k4fc7ae44]
+gustav: E guarde isto no ouvido. Uma peça sem defesa nem sempre está em perigo.
 
 [gustav-k3640ccbb]
 zeigt: Ataque o peão de d5 com um dos seus peões.
@@ -9771,8 +9771,8 @@ gustav: Ataque o peão de D cinco com um dos seus peões.
 zeigt: Seu peão ataca d5. Agora as pretas têm de cuidar do centro.
 gustav: Seu peão ataca D cinco. Agora as pretas têm de cuidar do centro.
 
-[gustav-kce59847a]
-gustav: Atenção: Peças distantes também podem pressionar o centro.
+[gustav-kaa6d4ae6]
+gustav: E guarde isto no ouvido. Peças distantes também podem pressionar o centro.
 
 [gustav-k6cdd7b4e]
 gustav: Coloque em jogo mais uma peça menor em direção ao centro.
@@ -9780,8 +9780,8 @@ gustav: Coloque em jogo mais uma peça menor em direção ao centro.
 [gustav-k2829dab9]
 gustav: Você já tem duas peças em jogo. Um ataque com uma só peça é fácil de repelir.
 
-[gustav-kc1c01f30]
-gustav: Atenção: Se puder ganhar algo na hora, ganhe.
+[gustav-k86356c7c]
+gustav: E guarde isto no ouvido. Se puder ganhar algo na hora, ganhe.
 
 [gustav-k788a1d0a]
 zeigt: Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
@@ -9790,8 +9790,8 @@ gustav: Seu cavalo já está bem em F três. Desenvolva outra peça menor em dir
 [gustav-kbb12c511]
 gustav: Agora você tem duas peças desenvolvidas. Mover o cavalo de novo custaria essa vantagem.
 
-[gustav-k8fbcc525]
-gustav: Atenção: Se a peça for atacada, pode mover de novo.
+[gustav-k5730ce89]
+gustav: E guarde isto no ouvido. Se a peça for atacada, pode mover de novo.
 
 [gustav-kb8a1003a]
 zeigt: Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
@@ -9801,8 +9801,8 @@ gustav: Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Cav
 zeigt: Aqui nem d4, nem Cf3, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 gustav: Aqui nem D quatro, nem Cavalo F três, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 
-[gustav-k67acebac]
-gustav: Atenção: Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
+[gustav-k8b44b958]
+gustav: E guarde isto no ouvido. Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
 
 [gustav-k3efef3fa]
 gustav: Que lance põe seu rei em segurança?
@@ -9810,8 +9810,8 @@ gustav: Que lance põe seu rei em segurança?
 [gustav-k6814d9df]
 gustav: Seu rei está atrás dos peões. O mesmo lance também aproxima a torre do jogo.
 
-[gustav-kd2013310]
-gustav: Atenção: Veja antes se o lado do seu roque já está sendo atacado.
+[gustav-kd1a28764]
+gustav: E guarde isto no ouvido. Veja antes se o lado do seu roque já está sendo atacado.
 
 [gustav-k60aa7540]
 zeigt: Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
@@ -9821,8 +9821,8 @@ gustav: Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco 
 zeigt: Daqui seu cavalo controla duas casas centrais. Em a3 ou h3 não alcançaria nenhuma.
 gustav: Daqui seu cavalo controla duas casas centrais. Em A três ou H três não alcançaria nenhuma.
 
-[gustav-ke736afc2]
-gustav: Atenção: Na borda, o cavalo é bom se ali ameaça algo.
+[gustav-ka3b98576]
+gustav: E guarde isto no ouvido. Na borda, o cavalo é bom se ali ameaça algo.
 
 [gustav-kfec18dd7]
 gustav: Quase não há peças. Avance seu rei.
@@ -9830,8 +9830,8 @@ gustav: Quase não há peças. Avance seu rei.
 [gustav-k9a8b405c]
 gustav: Seu rei já ajuda e pode acompanhar o peão. As pretas não têm peças para dar mate nele.
 
-[gustav-kea2c60fb]
-gustav: Atenção: Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
+[gustav-kca96a17f]
+gustav: E guarde isto no ouvido. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
 
 [gustav-k4aac3290]
 gustav: O rei está na borda. Dê mate em um lance.
@@ -9840,8 +9840,8 @@ gustav: O rei está na borda. Dê mate em um lance.
 zeigt: A torre dá xeque na oitava fila. Seu rei em g6 vigia g7 e h7. Não resta fuga.
 gustav: A torre dá xeque na oitava fila. Seu rei em G seis vigia G sete e H sete. Não resta fuga.
 
-[gustav-k1d2af175]
-gustav: Atenção: Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
+[gustav-kdb7809a9]
+gustav: E guarde isto no ouvido. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
 
 [gustav-ke61ca190]
 gustav: Veja primeiro todos os xeques. Qual deles é mate?
@@ -9850,8 +9850,8 @@ gustav: Veja primeiro todos os xeques. Qual deles é mate?
 zeigt: A dama captura em f7 e dá mate. O bispo de c4 protege-a, por isso o rei não pode capturar.
 gustav: A dama captura em F sete e dá mate. O bispo de C quatro protege-a, por isso o rei não pode capturar.
 
-[gustav-kd7595eea]
-gustav: Atenção: Às vezes um lance bem calmo também ganha.
+[gustav-kc97af146]
+gustav: E guarde isto no ouvido. Às vezes um lance bem calmo também ganha.
 
 [gustav-kcca45fc1]
 zeigt: As brancas capturaram em d5. Recupere logo o peão.
@@ -9861,8 +9861,8 @@ gustav: As brancas capturaram em D cinco. Recupere logo o peão.
 zeigt: Cada lado perdeu um peão: material igual. Continue calculando: após Cc3 sua dama tem de se mover de novo.
 gustav: Cada lado perdeu um peão: material igual. Continue calculando: após Cavalo C três sua dama tem de se mover de novo.
 
-[gustav-k05c13ef3]
-gustav: Atenção: Um lance intermediário pode mudar toda a conta.
+[gustav-k9fa061a7]
+gustav: E guarde isto no ouvido. Um lance intermediário pode mudar toda a conta.
 
 [gustav-k9b68cd39]
 gustav: Que cavalo desenvolves sem o pôr na borda?
@@ -9870,8 +9870,8 @@ gustav: Que cavalo desenvolves sem o pôr na borda?
 [gustav-k736134d5]
 gustav: Seu cavalo está em jogo. Ele avança devagar, por isso compensa começar cedo.
 
-[gustav-ka3e47f5d]
-gustav: Atenção: Se o seu bispo ameaça algo, ele pode sair primeiro.
+[gustav-k5e75fda9]
+gustav: E guarde isto no ouvido. Se o seu bispo ameaça algo, ele pode sair primeiro.
 
 [gustav-k5d9b153a]
 gustav: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
@@ -9879,8 +9879,8 @@ gustav: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
 [gustav-k334d9d83]
 gustav: Há mais uma peça em jogo. Os peões nunca recuam, por isso cada avanço precisa de um bom motivo.
 
-[gustav-kc567b532]
-gustav: Atenção: Em algumas aberturas, um lance de peão cedo faz parte do plano.
+[gustav-k2b9d3e26]
+gustav: E guarde isto no ouvido. Em algumas aberturas, um lance de peão cedo faz parte do plano.
 
 [gustav-ke61f77bc]
 zeigt: Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
@@ -9889,8 +9889,8 @@ gustav: Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam on
 [gustav-kd3f0839c]
 gustav: Mais uma peça ajuda. Os três peões à frente do seu rei ficam juntos e não deixam brechas.
 
-[gustav-kf3a1feeb]
-gustav: Atenção: Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
+[gustav-k8ff02877]
+gustav: E guarde isto no ouvido. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
 
 [gustav-k1f47e8ce]
 gustav: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
@@ -9898,8 +9898,8 @@ gustav: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
 [gustav-k1f38c9c8]
 gustav: Agora suas torres se protegem. Qualquer uma pode ocupar uma coluna central.
 
-[gustav-k49995399]
-gustav: Atenção: Se o adversário ameaça algo, isso vem primeiro.
+[gustav-kf4267195]
+gustav: E guarde isto no ouvido. Se o adversário ameaça algo, isso vem primeiro.
 
 [gustav-kf6adf467]
 gustav: Coloque sua torre numa coluna sem peões.
@@ -9907,8 +9907,8 @@ gustav: Coloque sua torre numa coluna sem peões.
 [gustav-k4f61484f]
 gustav: Nenhum peão bloqueia a torre. Agora ela chega ao fundo da posição adversária.
 
-[gustav-k4ccbceef]
-gustav: Atenção: Uma coluna onde só há um peão adversário também é boa para a torre.
+[gustav-k8aa824f3]
+gustav: E guarde isto no ouvido. Uma coluna onde só há um peão adversário também é boa para a torre.
 
 [gustav-k7a970fe2]
 gustav: Você tem um cavalo a mais. Troque agora as torres.
@@ -9916,8 +9916,8 @@ gustav: Você tem um cavalo a mais. Troque agora as torres.
 [gustav-k5f23c68f]
 gustav: As pretas recapturam, as torres desaparecem e fica o seu cavalo. Quanto menos peças, mais ele conta.
 
-[gustav-k360ffc15]
-gustav: Atenção: Não troque para um final que é só empate.
+[gustav-kd68b8cd1]
+gustav: E guarde isto no ouvido. Não troque para um final que é só empate.
 
 [gustav-k45218f63]
 zeigt: Coloque um cavalo que defenda a casa h2.
@@ -9927,8 +9927,8 @@ gustav: Coloque um cavalo que defenda a casa H dois.
 zeigt: De f3 o cavalo vigia h2. Depois do roque pequeno, ele protege ali o seu rei.
 gustav: De F três o cavalo vigia H dois. Depois do roque pequeno, ele protege ali o seu rei.
 
-[gustav-k47b0ef7a]
-gustav: Atenção: Se o cavalo está cravado, não defende o peão de verdade.
+[gustav-k06f4d7a6]
+gustav: E guarde isto no ouvido. Se o cavalo está cravado, não defende o peão de verdade.
 
 [gustav-k5e4f4e8e]
 gustav: Falta uma casa ao seu peão passado. Leve-o até o fim.
@@ -9936,8 +9936,8 @@ gustav: Falta uma casa ao seu peão passado. Leve-o até o fim.
 [gustav-kf304ab99]
 gustav: Seu peão foi promovido. O rei preto estava longe demais para pará-lo.
 
-[gustav-k70e8ca6c]
-gustav: Atenção: Conte antes se o adversário é mais rápido.
+[gustav-ke3fc8878]
+gustav: E guarde isto no ouvido. Conte antes se o adversário é mais rápido.
 
 [gustav-kd95a6968]
 zeigt: O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
@@ -9947,8 +9947,8 @@ gustav: O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu
 zeigt: Seu rei está no quadrado b4, e4, e1, b1. Se o peão correr, ele o alcança a tempo.
 gustav: Seu rei está no quadrado B quatro, E quatro, E um, B um. Se o peão correr, ele o alcança a tempo.
 
-[gustav-k1a5fd3b3]
-gustav: Atenção: Veja de quem é a vez e se o peão pode andar duas casas.
+[gustav-k967c1227]
+gustav: E guarde isto no ouvido. Veja de quem é a vez e se o peão pode andar duas casas.
 
 [gustav-kd792674c]
 gustav: Você pode capturar de várias formas. Decida primeiro de cabeça: qual captura é boa?
@@ -9956,8 +9956,8 @@ gustav: Você pode capturar de várias formas. Decida primeiro de cabeça: qual 
 [gustav-k8645b60d]
 gustav: Boa decisão. Em torneio, peça tocada é peça jogada. Por isso, primeiro se pensa e depois se toca.
 
-[gustav-ka54b9623]
-gustav: Toda regra tem exceção. Se só quiser ajeitar uma peça, avise antes. O que você joga?
+[gustav-k11768a82]
+gustav: Escute, aqui soa diferente. Se só quiser ajeitar uma peça, avise antes. O que você joga?
 
 [gustav-k108a3548]
 gustav: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
@@ -9965,8 +9965,8 @@ gustav: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
 [gustav-k9f3f1710]
 gustav: Você viu o que seu adversário planejava. Agora não funciona mais.
 
-[gustav-k460128c7]
-gustav: Toda regra tem exceção. Às vezes só parece um ataque, porque a peça está cravada. O que você joga?
+[gustav-k932e83ca]
+gustav: Escute, aqui soa diferente. Às vezes só parece um ataque, porque a peça está cravada. O que você joga?
 
 [gustav-ke0877915]
 gustav: Uma peça adversária está sem defesa. Encontre e capture.
@@ -9974,8 +9974,8 @@ gustav: Uma peça adversária está sem defesa. Encontre e capture.
 [gustav-k10a84acd]
 gustav: Ninguém defendia essa peça. Você a ganha sem dar nada em troca.
 
-[gustav-k70524945]
-gustav: Toda regra tem exceção. Uma peça sem defesa nem sempre está em perigo. O que você joga?
+[gustav-k94ec1472]
+gustav: Escute, aqui soa diferente. Uma peça sem defesa nem sempre está em perigo. O que você joga?
 
 [gustav-ke0ba59d1]
 gustav: Leve um peão ao centro ou faça com que ele ataque uma casa central.
@@ -9983,8 +9983,8 @@ gustav: Leve um peão ao centro ou faça com que ele ataque uma casa central.
 [gustav-k28556c71]
 gustav: Seu peão pressiona o centro. Dali suas peças chegam mais rápido a qualquer lado.
 
-[gustav-kef147d9f]
-gustav: Toda regra tem exceção. Peças distantes também podem pressionar o centro. O que você joga?
+[gustav-k315cb87a]
+gustav: Escute, aqui soa diferente. Peças distantes também podem pressionar o centro. O que você joga?
 
 [gustav-k97a89098]
 gustav: Coloque um cavalo ou bispo em jogo, mas não na borda.
@@ -9992,8 +9992,8 @@ gustav: Coloque um cavalo ou bispo em jogo, mas não na borda.
 [gustav-k0d48114a]
 gustav: Mais uma peça está em jogo. Com várias peças é mais fácil atacar.
 
-[gustav-kafeb0e9d]
-gustav: Toda regra tem exceção. Se puder ganhar algo na hora, ganhe. O que você joga?
+[gustav-k36d9255a]
+gustav: Escute, aqui soa diferente. Se puder ganhar algo na hora, ganhe. O que você joga?
 
 [gustav-kd3cf9526]
 gustav: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, mas não na borda.
@@ -10001,8 +10001,8 @@ gustav: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, 
 [gustav-ka0ecdf4b]
 gustav: Mais uma peça em jogo. Mover a mesma duas vezes teria custado tempo.
 
-[gustav-k8b054f74]
-gustav: Toda regra tem exceção. Se a peça for atacada, pode mover de novo. O que você joga?
+[gustav-k95f0f30d]
+gustav: Escute, aqui soa diferente. Se a peça for atacada, pode mover de novo. O que você joga?
 
 [gustav-kd8d26e12]
 gustav: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga logo em seguida.
@@ -10010,11 +10010,11 @@ gustav: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga l
 [gustav-kc712a6b3]
 gustav: Aqui nenhuma outra peça pode atacar sua dama logo em seguida. Assim você não perde tempo.
 
-[gustav-k9ed2d4e9]
-gustav: Toda regra tem exceção. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. O que você joga?
+[gustav-k01df96b2]
+gustav: Escute, aqui soa diferente. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. O que você joga?
 
-[gustav-k1387a855]
-gustav: Toda regra tem exceção. Veja antes se o lado do seu roque já está sendo atacado. O que você joga?
+[gustav-kebc7dcd2]
+gustav: Escute, aqui soa diferente. Veja antes se o lado do seu roque já está sendo atacado. O que você joga?
 
 [gustav-k3a7ad71e]
 zeigt: Coloque um cavalo no centro ou de modo que ataque duas das casas d4, e4, d5 e e5.
@@ -10023,8 +10023,8 @@ gustav: Coloque um cavalo no centro ou de modo que ataque duas das casas D quatr
 [gustav-k3c0177e5]
 gustav: Daqui seu cavalo atua no centro. Na borda ele teria no máximo metade das casas.
 
-[gustav-k8440d18f]
-gustav: Toda regra tem exceção. Na borda, o cavalo é bom se ali ameaça algo. O que você joga?
+[gustav-k33e9aa14]
+gustav: Escute, aqui soa diferente. Na borda, o cavalo é bom se ali ameaça algo. O que você joga?
 
 [gustav-k1824d8d4]
 gustav: Restam poucas peças. Leve seu rei em direção ao centro.
@@ -10032,47 +10032,47 @@ gustav: Restam poucas peças. Leve seu rei em direção ao centro.
 [gustav-k13ca4384]
 gustav: No final seu rei é uma peça forte. Do centro ele chega rápido a qualquer lugar.
 
-[gustav-ke1e47ad2]
-gustav: Toda regra tem exceção. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. O que você joga?
+[gustav-kcc1c18b7]
+gustav: Escute, aqui soa diferente. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. O que você joga?
 
 [gustav-k4257f4da]
 gustav: Na borda o rei tem menos casas de fuga. Aqui não resta nenhuma.
 
-[gustav-kb9c571d4]
-gustav: Toda regra tem exceção. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. O que você joga?
+[gustav-k4c72069f]
+gustav: Escute, aqui soa diferente. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. O que você joga?
 
 [gustav-kfd09c5aa]
 gustav: Seu adversário precisa responder a um xeque. Por isso vale a pena olhar todos os xeques primeiro.
 
-[gustav-kdcf234df]
-gustav: Toda regra tem exceção. Às vezes um lance bem calmo também ganha. O que você joga?
+[gustav-kbb71db1e]
+gustav: Escute, aqui soa diferente. Às vezes um lance bem calmo também ganha. O que você joga?
 
 [gustav-kfbc92ea6]
 gustav: Você calculou até a última captura. Só então fica claro quem ganhou algo.
 
-[gustav-k92632b4a]
-gustav: Toda regra tem exceção. Um lance intermediário pode mudar toda a conta. O que você joga?
+[gustav-k44a9b5a1]
+gustav: Escute, aqui soa diferente. Um lance intermediário pode mudar toda a conta. O que você joga?
 
-[gustav-k41b24624]
-gustav: Toda regra tem exceção. Se o seu bispo ameaça algo, ele pode sair primeiro. O que você joga?
+[gustav-k2f8121af]
+gustav: Escute, aqui soa diferente. Se o seu bispo ameaça algo, ele pode sair primeiro. O que você joga?
 
 [gustav-ke0f271b8]
 gustav: Agora não mova peões. Desenvolva um cavalo ou bispo.
 
-[gustav-k7f854dbf]
-gustav: Toda regra tem exceção. Em algumas aberturas, um lance de peão cedo faz parte do plano. O que você joga?
+[gustav-kad408e14]
+gustav: Escute, aqui soa diferente. Em algumas aberturas, um lance de peão cedo faz parte do plano. O que você joga?
 
 [gustav-k02f0fca4]
 gustav: Dê uma casa melhor a uma peça da sua primeira fileira. Os três peões à frente do seu rei ficam onde estão.
 
-[gustav-k5bc8766a]
-gustav: Toda regra tem exceção. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. O que você joga?
+[gustav-k5f21578d]
+gustav: Escute, aqui soa diferente. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. O que você joga?
 
-[gustav-kf4c345a0]
-gustav: Toda regra tem exceção. Se o adversário ameaça algo, isso vem primeiro. O que você joga?
+[gustav-kead50745]
+gustav: Escute, aqui soa diferente. Se o adversário ameaça algo, isso vem primeiro. O que você joga?
 
-[gustav-k2abe5d36]
-gustav: Toda regra tem exceção. Uma coluna onde só há um peão adversário também é boa para a torre. O que você joga?
+[gustav-k6e4bbdef]
+gustav: Escute, aqui soa diferente. Uma coluna onde só há um peão adversário também é boa para a torre. O que você joga?
 
 [gustav-k65da54ce]
 gustav: Você tem mais material. Troque uma peça por outra de mesmo valor.
@@ -10080,11 +10080,11 @@ gustav: Você tem mais material. Troque uma peça por outra de mesmo valor.
 [gustav-k19269332]
 gustav: Sua vantagem continua, e seu adversário tem menos peças para atacar.
 
-[gustav-k045c8e1c]
-gustav: Toda regra tem exceção. Não troque para um final que é só empate. O que você joga?
+[gustav-k8e2e497f]
+gustav: Escute, aqui soa diferente. Não troque para um final que é só empate. O que você joga?
 
-[gustav-k0a125acf]
-gustav: Toda regra tem exceção. Se o cavalo está cravado, não defende o peão de verdade. O que você joga?
+[gustav-ke67ccd62]
+gustav: Escute, aqui soa diferente. Se o cavalo está cravado, não defende o peão de verdade. O que você joga?
 
 [gustav-k51716a61]
 gustav: Você tem um peão passado. Avance-o.
@@ -10092,93 +10092,20 @@ gustav: Você tem um peão passado. Avance-o.
 [gustav-k85a509c5]
 gustav: Cada passo leva o peão mais perto da promoção. Seu adversário precisa cuidar dele.
 
-[gustav-kb2776879]
-gustav: Toda regra tem exceção. Conte antes se o adversário é mais rápido. O que você joga?
+[gustav-kf4263898]
+gustav: Escute, aqui soa diferente. Conte antes se o adversário é mais rápido. O que você joga?
 
 [gustav-k2914f9bd]
 gustav: Seu rei está agora no quadrado do peão. Se o peão correr, você o alcança a tempo.
 
-[gustav-k04ed769a]
-gustav: Toda regra tem exceção. Veja de quem é a vez e se o peão pode andar duas casas. O que você joga?
+[gustav-k37c13ceb]
+gustav: Escute, aqui soa diferente. Veja de quem é a vez e se o peão pode andar duas casas. O que você joga?
 
-[gustav-ke8c70f27]
-gustav: Isso mesmo. Aqui a exceção era melhor que a regra.
+[gustav-k4716ff27]
+gustav: Que bom ouvido! Aqui valia a exceção.
 
-[gustav-k576b84fb]
-gustav: Primeiro, um exemplo. Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá-la na borda?
-
-[gustav-ka2e34d32]
-zeigt: Primeiro, um exemplo. O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
-gustav: Primeiro, um exemplo. O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem enfraquecer seu rei.
-
-[gustav-k2d47536d]
-zeigt: Primeiro, um exemplo. Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
-gustav: Primeiro, um exemplo. Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
-
-[gustav-k9100d200]
-zeigt: Primeiro, um exemplo. Ataque o peão de d5 com um dos seus peões.
-gustav: Primeiro, um exemplo. Ataque o peão de D cinco com um dos seus peões.
-
-[gustav-k26322c8f]
-gustav: Primeiro, um exemplo. Coloque em jogo mais uma peça menor em direção ao centro.
-
-[gustav-k8c5ed909]
-zeigt: Primeiro, um exemplo. Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
-gustav: Primeiro, um exemplo. Seu cavalo já está bem em F três. Desenvolva outra peça menor em direção ao centro.
-
-[gustav-kbd99074f]
-zeigt: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
-gustav: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Cavalo F três e os bispos?
-
-[gustav-kf75afeb1]
-gustav: Primeiro, um exemplo. Que lance põe seu rei em segurança?
-
-[gustav-kc8d9e035]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
-gustav: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco e E cinco.
-
-[gustav-k91d5e44a]
-gustav: Primeiro, um exemplo. Quase não há peças. Avance seu rei.
-
-[gustav-kc1d4af9f]
-gustav: Primeiro, um exemplo. O rei está na borda. Dê mate em um lance.
-
-[gustav-k414cc769]
-gustav: Primeiro, um exemplo. Veja primeiro todos os xeques. Qual deles é mate?
-
-[gustav-kb2bbf870]
-zeigt: Primeiro, um exemplo. As brancas capturaram em d5. Recupere logo o peão.
-gustav: Primeiro, um exemplo. As brancas capturaram em D cinco. Recupere logo o peão.
-
-[gustav-ke64ceef6]
-gustav: Primeiro, um exemplo. Que cavalo desenvolves sem o pôr na borda?
-
-[gustav-kd0d7b7e7]
-gustav: Primeiro, um exemplo. Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
-
-[gustav-k8ba709c3]
-zeigt: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
-gustav: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam onde estão.
-
-[gustav-kbc77f245]
-gustav: Primeiro, um exemplo. Ainda há uma peça entre suas torres. Tire-a da primeira fila.
-
-[gustav-k6b072640]
-gustav: Primeiro, um exemplo. Coloque sua torre numa coluna sem peões.
-
-[gustav-k8d465bb1]
-gustav: Primeiro, um exemplo. Você tem um cavalo a mais. Troque agora as torres.
-
-[gustav-kda8cdfa0]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que defenda a casa h2.
-gustav: Primeiro, um exemplo. Coloque um cavalo que defenda a casa H dois.
-
-[gustav-ke6feccf1]
-gustav: Primeiro, um exemplo. Falta uma casa ao seu peão passado. Leve-o até o fim.
-
-[gustav-kebb4052f]
-zeigt: Primeiro, um exemplo. O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
-gustav: Primeiro, um exemplo. O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu rei.
+[gustav-k4a8d8e71]
+gustav: Escute primeiro como eu faço.
 
 [gustav-k7f6d389c]
 zeigt: Acabaram de capturar em #. Calcule até o fim: com o que você recaptura?
@@ -12569,8 +12496,8 @@ erna: Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá-l
 [erna-kcc8b213f]
 erna: Sua peça está em jogo. Num torneio, peça tocada é peça jogada. Decida antes de pegá-la.
 
-[erna-k77f220bc]
-erna: Atenção: Se só quiser ajeitar uma peça, avise antes.
+[erna-kb2e7c75c]
+erna: Mais uma coisa, meu bem. Se só quiser ajeitar uma peça, avise antes.
 
 [erna-k4b7a3a57]
 zeigt: O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
@@ -12580,8 +12507,8 @@ erna: O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem enfr
 zeigt: Você viu a ameaça a e5. Seu lance defende o peão ou ataca e4 em resposta.
 erna: Você viu a ameaça a E cinco. Seu lance defende o peão ou ataca E quatro em resposta.
 
-[erna-k1bef2fd4]
-erna: Atenção: Às vezes só parece um ataque, porque a peça está cravada.
+[erna-kd3c494f4]
+erna: Mais uma coisa, meu bem. Às vezes só parece um ataque, porque a peça está cravada.
 
 [erna-k4251417c]
 zeigt: Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
@@ -12591,8 +12518,8 @@ erna: Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
 zeigt: Ninguém defende o peão de e5. Sua dama o ganha e ainda dá xeque.
 erna: Ninguém defende o peão de E cinco. Sua dama o ganha e ainda dá xeque.
 
-[erna-k3689207e]
-erna: Atenção: Uma peça sem defesa nem sempre está em perigo.
+[erna-k56d8b19e]
+erna: Mais uma coisa, meu bem. Uma peça sem defesa nem sempre está em perigo.
 
 [erna-kd88a6215]
 zeigt: Ataque o peão de d5 com um dos seus peões.
@@ -12602,8 +12529,8 @@ erna: Ataque o peão de D cinco com um dos seus peões.
 zeigt: Seu peão ataca d5. Agora as pretas têm de cuidar do centro.
 erna: Seu peão ataca D cinco. Agora as pretas têm de cuidar do centro.
 
-[erna-k2688aab0]
-erna: Atenção: Peças distantes também podem pressionar o centro.
+[erna-kb9694550]
+erna: Mais uma coisa, meu bem. Peças distantes também podem pressionar o centro.
 
 [erna-k4bdc0650]
 erna: Coloque em jogo mais uma peça menor em direção ao centro.
@@ -12611,8 +12538,8 @@ erna: Coloque em jogo mais uma peça menor em direção ao centro.
 [erna-k19816a27]
 erna: Você já tem duas peças em jogo. Um ataque com uma só peça é fácil de repelir.
 
-[erna-kb4cba95a]
-erna: Atenção: Se puder ganhar algo na hora, ganhe.
+[erna-k68faaf7a]
+erna: Mais uma coisa, meu bem. Se puder ganhar algo na hora, ganhe.
 
 [erna-k145720e8]
 zeigt: Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
@@ -12621,8 +12548,8 @@ erna: Seu cavalo já está bem em F três. Desenvolva outra peça menor em dire�
 [erna-kedf98b2f]
 erna: Agora você tem duas peças desenvolvidas. Mover o cavalo de novo custaria essa vantagem.
 
-[erna-k66fa97a7]
-erna: Atenção: Se a peça for atacada, pode mover de novo.
+[erna-kfcbaf107]
+erna: Mais uma coisa, meu bem. Se a peça for atacada, pode mover de novo.
 
 [erna-k8c7378dc]
 zeigt: Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
@@ -12632,8 +12559,8 @@ erna: Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Caval
 zeigt: Aqui nem d4, nem Cf3, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 erna: Aqui nem D quatro, nem Cavalo F três, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 
-[erna-kb13072b6]
-erna: Atenção: Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
+[erna-k0cf53d16]
+erna: Mais uma coisa, meu bem. Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
 
 [erna-kcf05a64c]
 erna: Que lance põe seu rei em segurança?
@@ -12641,8 +12568,8 @@ erna: Que lance põe seu rei em segurança?
 [erna-k7e29ea75]
 erna: Seu rei está atrás dos peões. O mesmo lance também aproxima a torre do jogo.
 
-[erna-k03ba84e2]
-erna: Atenção: Veja antes se o lado do seu roque já está sendo atacado.
+[erna-k4a4ab482]
+erna: Mais uma coisa, meu bem. Veja antes se o lado do seu roque já está sendo atacado.
 
 [erna-k9bc88af6]
 zeigt: Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
@@ -12652,8 +12579,8 @@ erna: Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco e 
 zeigt: Daqui seu cavalo controla duas casas centrais. Em a3 ou h3 não alcançaria nenhuma.
 erna: Daqui seu cavalo controla duas casas centrais. Em A três ou H três não alcançaria nenhuma.
 
-[erna-ke2d4a61c]
-erna: Atenção: Na borda, o cavalo é bom se ali ameaça algo.
+[erna-k9fee9a3c]
+erna: Mais uma coisa, meu bem. Na borda, o cavalo é bom se ali ameaça algo.
 
 [erna-kea4231a5]
 erna: Quase não há peças. Avance seu rei.
@@ -12661,8 +12588,8 @@ erna: Quase não há peças. Avance seu rei.
 [erna-kb76f5122]
 erna: Seu rei já ajuda e pode acompanhar o peão. As pretas não têm peças para dar mate nele.
 
-[erna-kbef0ca11]
-erna: Atenção: Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
+[erna-kf8a15cb1]
+erna: Mais uma coisa, meu bem. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
 
 [erna-k352e72aa]
 erna: O rei está na borda. Dê mate em um lance.
@@ -12671,8 +12598,8 @@ erna: O rei está na borda. Dê mate em um lance.
 zeigt: A torre dá xeque na oitava fila. Seu rei em g6 vigia g7 e h7. Não resta fuga.
 erna: A torre dá xeque na oitava fila. Seu rei em G seis vigia G sete e H sete. Não resta fuga.
 
-[erna-k8c164e1f]
-erna: Atenção: Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
+[erna-ka185343f]
+erna: Mais uma coisa, meu bem. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
 
 [erna-k987e31c2]
 erna: Veja primeiro todos os xeques. Qual deles é mate?
@@ -12681,8 +12608,8 @@ erna: Veja primeiro todos os xeques. Qual deles é mate?
 zeigt: A dama captura em f7 e dá mate. O bispo de c4 protege-a, por isso o rei não pode capturar.
 erna: A dama captura em F sete e dá mate. O bispo de C quatro protege-a, por isso o rei não pode capturar.
 
-[erna-k79b6ff38]
-erna: Atenção: Às vezes um lance bem calmo também ganha.
+[erna-ka45bb058]
+erna: Mais uma coisa, meu bem. Às vezes um lance bem calmo também ganha.
 
 [erna-k9725e5e7]
 zeigt: As brancas capturaram em d5. Recupere logo o peão.
@@ -12692,8 +12619,8 @@ erna: As brancas capturaram em D cinco. Recupere logo o peão.
 zeigt: Cada lado perdeu um peão: material igual. Continue calculando: após Cc3 sua dama tem de se mover de novo.
 erna: Cada lado perdeu um peão: material igual. Continue calculando: após Cavalo C três sua dama tem de se mover de novo.
 
-[erna-ka345ced1]
-erna: Atenção: Um lance intermediário pode mudar toda a conta.
+[erna-kf6dc1931]
+erna: Mais uma coisa, meu bem. Um lance intermediário pode mudar toda a conta.
 
 [erna-k6b03391b]
 erna: Que cavalo desenvolves sem o pôr na borda?
@@ -12701,8 +12628,8 @@ erna: Que cavalo desenvolves sem o pôr na borda?
 [erna-kb88d15a3]
 erna: Seu cavalo está em jogo. Ele avança devagar, por isso compensa começar cedo.
 
-[erna-k60d00687]
-erna: Atenção: Se o seu bispo ameaça algo, ele pode sair primeiro.
+[erna-k94feec67]
+erna: Mais uma coisa, meu bem. Se o seu bispo ameaça algo, ele pode sair primeiro.
 
 [erna-kfbc3168c]
 erna: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
@@ -12710,8 +12637,8 @@ erna: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
 [erna-k722ca3b5]
 erna: Há mais uma peça em jogo. Os peões nunca recuam, por isso cada avanço precisa de um bom motivo.
 
-[erna-kea60fc30]
-erna: Atenção: Em algumas aberturas, um lance de peão cedo faz parte do plano.
+[erna-kf1afe710]
+erna: Mais uma coisa, meu bem. Em algumas aberturas, um lance de peão cedo faz parte do plano.
 
 [erna-k9da7862e]
 zeigt: Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
@@ -12720,8 +12647,8 @@ erna: Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam onde
 [erna-k4933e856]
 erna: Mais uma peça ajuda. Os três peões à frente do seu rei ficam juntos e não deixam brechas.
 
-[erna-k54f35eb9]
-erna: Atenção: Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
+[erna-k83d44d19]
+erna: Mais uma coisa, meu bem. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
 
 [erna-k6a4c8ca0]
 erna: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
@@ -12729,8 +12656,8 @@ erna: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
 [erna-k6e483a62]
 erna: Agora suas torres se protegem. Qualquer uma pode ocupar uma coluna central.
 
-[erna-ka0fc6af3]
-erna: Atenção: Se o adversário ameaça algo, isso vem primeiro.
+[erna-k4b1afc93]
+erna: Mais uma coisa, meu bem. Se o adversário ameaça algo, isso vem primeiro.
 
 [erna-k434b1305]
 erna: Coloque sua torre numa coluna sem peões.
@@ -12738,8 +12665,8 @@ erna: Coloque sua torre numa coluna sem peões.
 [erna-k60962d8d]
 erna: Nenhum peão bloqueia a torre. Agora ela chega ao fundo da posição adversária.
 
-[erna-k31a656c9]
-erna: Atenção: Uma coluna onde só há um peão adversário também é boa para a torre.
+[erna-k96f754e9]
+erna: Mais uma coisa, meu bem. Uma coluna onde só há um peão adversário também é boa para a torre.
 
 [erna-k09bdb6b0]
 erna: Você tem um cavalo a mais. Troque agora as torres.
@@ -12747,8 +12674,8 @@ erna: Você tem um cavalo a mais. Troque agora as torres.
 [erna-k502ea3f5]
 erna: As pretas recapturam, as torres desaparecem e fica o seu cavalo. Quanto menos peças, mais ele conta.
 
-[erna-k2608411b]
-erna: Atenção: Não troque para um final que é só empate.
+[erna-k9d9c78fb]
+erna: Mais uma coisa, meu bem. Não troque para um final que é só empate.
 
 [erna-kdd81f7fd]
 zeigt: Coloque um cavalo que defenda a casa h2.
@@ -12758,8 +12685,8 @@ erna: Coloque um cavalo que defenda a casa H dois.
 zeigt: De f3 o cavalo vigia h2. Depois do roque pequeno, ele protege ali o seu rei.
 erna: De F três o cavalo vigia H dois. Depois do roque pequeno, ele protege ali o seu rei.
 
-[erna-kbaa6584c]
-erna: Atenção: Se o cavalo está cravado, não defende o peão de verdade.
+[erna-k1e578aac]
+erna: Mais uma coisa, meu bem. Se o cavalo está cravado, não defende o peão de verdade.
 
 [erna-k477c94b8]
 erna: Falta uma casa ao seu peão passado. Leve-o até o fim.
@@ -12767,8 +12694,8 @@ erna: Falta uma casa ao seu peão passado. Leve-o até o fim.
 [erna-kc80dbbbf]
 erna: Seu peão foi promovido. O rei preto estava longe demais para pará-lo.
 
-[erna-k2be5e04a]
-erna: Atenção: Conte antes se o adversário é mais rápido.
+[erna-kd722dd2a]
+erna: Mais uma coisa, meu bem. Conte antes se o adversário é mais rápido.
 
 [erna-kc26a74fe]
 zeigt: O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
@@ -12778,8 +12705,8 @@ erna: O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu r
 zeigt: Seu rei está no quadrado b4, e4, e1, b1. Se o peão correr, ele o alcança a tempo.
 erna: Seu rei está no quadrado B quatro, E quatro, E um, B um. Se o peão correr, ele o alcança a tempo.
 
-[erna-kf912dd8d]
-erna: Atenção: Veja de quem é a vez e se o peão pode andar duas casas.
+[erna-kc5fc302d]
+erna: Mais uma coisa, meu bem. Veja de quem é a vez e se o peão pode andar duas casas.
 
 [erna-kcc12fbf2]
 erna: Você pode capturar de várias formas. Decida primeiro de cabeça: qual captura é boa?
@@ -12787,8 +12714,8 @@ erna: Você pode capturar de várias formas. Decida primeiro de cabeça: qual ca
 [erna-kf8160c27]
 erna: Boa decisão. Em torneio, peça tocada é peça jogada. Por isso, primeiro se pensa e depois se toca.
 
-[erna-k2741d7ad]
-erna: Toda regra tem exceção. Se só quiser ajeitar uma peça, avise antes. O que você joga?
+[erna-k19d321f5]
+erna: Às vezes é preciso fazer diferente, meu bem. Se só quiser ajeitar uma peça, avise antes. O que você joga?
 
 [erna-k83b888ea]
 erna: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
@@ -12796,8 +12723,8 @@ erna: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
 [erna-k3444e0ce]
 erna: Você viu o que seu adversário planejava. Agora não funciona mais.
 
-[erna-kc7130275]
-erna: Toda regra tem exceção. Às vezes só parece um ataque, porque a peça está cravada. O que você joga?
+[erna-k380fa18d]
+erna: Às vezes é preciso fazer diferente, meu bem. Às vezes só parece um ataque, porque a peça está cravada. O que você joga?
 
 [erna-k4224843b]
 erna: Uma peça adversária está sem defesa. Encontre e capture.
@@ -12805,8 +12732,8 @@ erna: Uma peça adversária está sem defesa. Encontre e capture.
 [erna-ka45278a7]
 erna: Ninguém defendia essa peça. Você a ganha sem dar nada em troca.
 
-[erna-kcebc4f07]
-erna: Toda regra tem exceção. Uma peça sem defesa nem sempre está em perigo. O que você joga?
+[erna-k95b3030f]
+erna: Às vezes é preciso fazer diferente, meu bem. Uma peça sem defesa nem sempre está em perigo. O que você joga?
 
 [erna-kdc0cb367]
 erna: Leve um peão ao centro ou faça com que ele ataque uma casa central.
@@ -12814,8 +12741,8 @@ erna: Leve um peão ao centro ou faça com que ele ataque uma casa central.
 [erna-k6216d5e7]
 erna: Seu peão pressiona o centro. Dali suas peças chegam mais rápido a qualquer lado.
 
-[erna-kb355a3c1]
-erna: Toda regra tem exceção. Peças distantes também podem pressionar o centro. O que você joga?
+[erna-kfa67e589]
+erna: Às vezes é preciso fazer diferente, meu bem. Peças distantes também podem pressionar o centro. O que você joga?
 
 [erna-keb4b061e]
 erna: Coloque um cavalo ou bispo em jogo, mas não na borda.
@@ -12823,8 +12750,8 @@ erna: Coloque um cavalo ou bispo em jogo, mas não na borda.
 [erna-k088ea7b8]
 erna: Mais uma peça está em jogo. Com várias peças é mais fácil atacar.
 
-[erna-kde2d2093]
-erna: Toda regra tem exceção. Se puder ganhar algo na hora, ganhe. O que você joga?
+[erna-kc571089b]
+erna: Às vezes é preciso fazer diferente, meu bem. Se puder ganhar algo na hora, ganhe. O que você joga?
 
 [erna-kb0a3a944]
 erna: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, mas não na borda.
@@ -12832,8 +12759,8 @@ erna: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, ma
 [erna-kcf5268e5]
 erna: Mais uma peça em jogo. Mover a mesma duas vezes teria custado tempo.
 
-[erna-k9f661d0a]
-erna: Toda regra tem exceção. Se a peça for atacada, pode mover de novo. O que você joga?
+[erna-k587d3a82]
+erna: Às vezes é preciso fazer diferente, meu bem. Se a peça for atacada, pode mover de novo. O que você joga?
 
 [erna-k5b312a04]
 erna: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga logo em seguida.
@@ -12841,11 +12768,11 @@ erna: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga log
 [erna-k53d853b1]
 erna: Aqui nenhuma outra peça pode atacar sua dama logo em seguida. Assim você não perde tempo.
 
-[erna-k8900292f]
-erna: Toda regra tem exceção. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. O que você joga?
+[erna-k1d9a8ee7]
+erna: Às vezes é preciso fazer diferente, meu bem. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. O que você joga?
 
-[erna-k9e65e84b]
-erna: Toda regra tem exceção. Veja antes se o lado do seu roque já está sendo atacado. O que você joga?
+[erna-k9ad0fb83]
+erna: Às vezes é preciso fazer diferente, meu bem. Veja antes se o lado do seu roque já está sendo atacado. O que você joga?
 
 [erna-ke4f92c8c]
 zeigt: Coloque um cavalo no centro ou de modo que ataque duas das casas d4, e4, d5 e e5.
@@ -12854,8 +12781,8 @@ erna: Coloque um cavalo no centro ou de modo que ataque duas das casas D quatro,
 [erna-ka1c6f4ff]
 erna: Daqui seu cavalo atua no centro. Na borda ele teria no máximo metade das casas.
 
-[erna-kbfb3002d]
-erna: Toda regra tem exceção. Na borda, o cavalo é bom se ali ameaça algo. O que você joga?
+[erna-kc4518fd5]
+erna: Às vezes é preciso fazer diferente, meu bem. Na borda, o cavalo é bom se ali ameaça algo. O que você joga?
 
 [erna-ke008608a]
 erna: Restam poucas peças. Leve seu rei em direção ao centro.
@@ -12863,47 +12790,47 @@ erna: Restam poucas peças. Leve seu rei em direção ao centro.
 [erna-ka2ef02ae]
 erna: No final seu rei é uma peça forte. Do centro ele chega rápido a qualquer lugar.
 
-[erna-kf3dc91cc]
-erna: Toda regra tem exceção. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. O que você joga?
+[erna-kbc4f4944]
+erna: Às vezes é preciso fazer diferente, meu bem. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. O que você joga?
 
 [erna-k40916710]
 erna: Na borda o rei tem menos casas de fuga. Aqui não resta nenhuma.
 
-[erna-k0bc1a542]
-erna: Toda regra tem exceção. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. O que você joga?
+[erna-kc3c8697a]
+erna: Às vezes é preciso fazer diferente, meu bem. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. O que você joga?
 
 [erna-k72044f14]
 erna: Seu adversário precisa responder a um xeque. Por isso vale a pena olhar todos os xeques primeiro.
 
-[erna-k1c812729]
-erna: Toda regra tem exceção. Às vezes um lance bem calmo também ganha. O que você joga?
+[erna-k8869c531]
+erna: Às vezes é preciso fazer diferente, meu bem. Às vezes um lance bem calmo também ganha. O que você joga?
 
 [erna-k41d1ba6c]
 erna: Você calculou até a última captura. Só então fica claro quem ganhou algo.
 
-[erna-k8f2fcedc]
-erna: Toda regra tem exceção. Um lance intermediário pode mudar toda a conta. O que você joga?
+[erna-kc0d73404]
+erna: Às vezes é preciso fazer diferente, meu bem. Um lance intermediário pode mudar toda a conta. O que você joga?
 
-[erna-k3772ef3a]
-erna: Toda regra tem exceção. Se o seu bispo ameaça algo, ele pode sair primeiro. O que você joga?
+[erna-kda0775e2]
+erna: Às vezes é preciso fazer diferente, meu bem. Se o seu bispo ameaça algo, ele pode sair primeiro. O que você joga?
 
 [erna-k41280d8a]
 erna: Agora não mova peões. Desenvolva um cavalo ou bispo.
 
-[erna-kebdcfe01]
-erna: Toda regra tem exceção. Em algumas aberturas, um lance de peão cedo faz parte do plano. O que você joga?
+[erna-kecf1f909]
+erna: Às vezes é preciso fazer diferente, meu bem. Em algumas aberturas, um lance de peão cedo faz parte do plano. O que você joga?
 
 [erna-k95c073c2]
 erna: Dê uma casa melhor a uma peça da sua primeira fileira. Os três peões à frente do seu rei ficam onde estão.
 
-[erna-k6e5d4314]
-erna: Toda regra tem exceção. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. O que você joga?
+[erna-ka1056c8c]
+erna: Às vezes é preciso fazer diferente, meu bem. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. O que você joga?
 
-[erna-kbbee4f96]
-erna: Toda regra tem exceção. Se o adversário ameaça algo, isso vem primeiro. O que você joga?
+[erna-kb171acee]
+erna: Às vezes é preciso fazer diferente, meu bem. Se o adversário ameaça algo, isso vem primeiro. O que você joga?
 
-[erna-kffd68234]
-erna: Toda regra tem exceção. Uma coluna onde só há um peão adversário também é boa para a torre. O que você joga?
+[erna-kd5d6b95c]
+erna: Às vezes é preciso fazer diferente, meu bem. Uma coluna onde só há um peão adversário também é boa para a torre. O que você joga?
 
 [erna-kd7130688]
 erna: Você tem mais material. Troque uma peça por outra de mesmo valor.
@@ -12911,11 +12838,11 @@ erna: Você tem mais material. Troque uma peça por outra de mesmo valor.
 [erna-k49762e4c]
 erna: Sua vantagem continua, e seu adversário tem menos peças para atacar.
 
-[erna-k82f3b4be]
-erna: Toda regra tem exceção. Não troque para um final que é só empate. O que você joga?
+[erna-k8beece96]
+erna: Às vezes é preciso fazer diferente, meu bem. Não troque para um final que é só empate. O que você joga?
 
-[erna-k60658f4d]
-erna: Toda regra tem exceção. Se o cavalo está cravado, não defende o peão de verdade. O que você joga?
+[erna-k18caf805]
+erna: Às vezes é preciso fazer diferente, meu bem. Se o cavalo está cravado, não defende o peão de verdade. O que você joga?
 
 [erna-ke30f33cf]
 erna: Você tem um peão passado. Avance-o.
@@ -12923,93 +12850,20 @@ erna: Você tem um peão passado. Avance-o.
 [erna-kd198433b]
 erna: Cada passo leva o peão mais perto da promoção. Seu adversário precisa cuidar dele.
 
-[erna-kaca1ac43]
-erna: Toda regra tem exceção. Conte antes se o adversário é mais rápido. O que você joga?
+[erna-ke07c2a4b]
+erna: Às vezes é preciso fazer diferente, meu bem. Conte antes se o adversário é mais rápido. O que você joga?
 
 [erna-ka3bf005b]
 erna: Seu rei está agora no quadrado do peão. Se o peão correr, você o alcança a tempo.
 
-[erna-k87d92be8]
-erna: Toda regra tem exceção. Veja de quem é a vez e se o peão pode andar duas casas. O que você joga?
+[erna-k17709fe0]
+erna: Às vezes é preciso fazer diferente, meu bem. Veja de quem é a vez e se o peão pode andar duas casas. O que você joga?
 
-[erna-k69a07039]
-erna: Isso mesmo. Aqui a exceção era melhor que a regra.
+[erna-kec626d12]
+erna: Viu, meu bem? Às vezes dá para fazer diferente.
 
-[erna-k067e71fd]
-erna: Primeiro, um exemplo. Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá-la na borda?
-
-[erna-k597718dc]
-zeigt: Primeiro, um exemplo. O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
-erna: Primeiro, um exemplo. O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem enfraquecer seu rei.
-
-[erna-ked50ec73]
-zeigt: Primeiro, um exemplo. Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
-erna: Primeiro, um exemplo. Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
-
-[erna-kf64b6d4e]
-zeigt: Primeiro, um exemplo. Ataque o peão de d5 com um dos seus peões.
-erna: Primeiro, um exemplo. Ataque o peão de D cinco com um dos seus peões.
-
-[erna-k1dbd31ad]
-erna: Primeiro, um exemplo. Coloque em jogo mais uma peça menor em direção ao centro.
-
-[erna-kea0bbcf3]
-zeigt: Primeiro, um exemplo. Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
-erna: Primeiro, um exemplo. Seu cavalo já está bem em F três. Desenvolva outra peça menor em direção ao centro.
-
-[erna-kf75a613d]
-zeigt: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
-erna: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Cavalo F três e os bispos?
-
-[erna-k7480e1bf]
-erna: Primeiro, um exemplo. Que lance põe seu rei em segurança?
-
-[erna-k7e8f5637]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
-erna: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco e E cinco.
-
-[erna-k67bee5bc]
-erna: Primeiro, um exemplo. Quase não há peças. Avance seu rei.
-
-[erna-k6944f1a5]
-erna: Primeiro, um exemplo. O rei está na borda. Dê mate em um lance.
-
-[erna-kfa99354f]
-erna: Primeiro, um exemplo. Veja primeiro todos os xeques. Qual deles é mate?
-
-[erna-ke1db0982]
-zeigt: Primeiro, um exemplo. As brancas capturaram em d5. Recupere logo o peão.
-erna: Primeiro, um exemplo. As brancas capturaram em D cinco. Recupere logo o peão.
-
-[erna-kbab31034]
-erna: Primeiro, um exemplo. Que cavalo desenvolves sem o pôr na borda?
-
-[erna-kc700a575]
-erna: Primeiro, um exemplo. Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
-
-[erna-k7d436961]
-zeigt: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
-erna: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam onde estão.
-
-[erna-k1b9c5563]
-erna: Primeiro, um exemplo. Ainda há uma peça entre suas torres. Tire-a da primeira fila.
-
-[erna-kc6a141a2]
-erna: Primeiro, um exemplo. Coloque sua torre numa coluna sem peões.
-
-[erna-k2a3930b3]
-erna: Primeiro, um exemplo. Você tem um cavalo a mais. Troque agora as torres.
-
-[erna-k5a4f5ffe]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que defenda a casa h2.
-erna: Primeiro, um exemplo. Coloque um cavalo que defenda a casa H dois.
-
-[erna-kda5a9c57]
-erna: Primeiro, um exemplo. Falta uma casa ao seu peão passado. Leve-o até o fim.
-
-[erna-k81697939]
-zeigt: Primeiro, um exemplo. O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
-erna: Primeiro, um exemplo. O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu rei.
+[erna-k4083d9f4]
+erna: Eu mostro uma vez, meu bem.
 
 [erna-k40698e6e]
 zeigt: Acabaram de capturar em #. Calcule até o fim: com o que você recaptura?
@@ -15400,8 +15254,8 @@ theo: Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá-l
 [theo-k1b36e8bd]
 theo: Sua peça está em jogo. Num torneio, peça tocada é peça jogada. Decida antes de pegá-la.
 
-[theo-k3cc086ee]
-theo: Atenção: Se só quiser ajeitar uma peça, avise antes.
+[theo-kc5449535]
+theo: Mas há um detalhe. Se só quiser ajeitar uma peça, avise antes.
 
 [theo-ka5f344d9]
 zeigt: O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
@@ -15411,8 +15265,8 @@ theo: O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem enfr
 zeigt: Você viu a ameaça a e5. Seu lance defende o peão ou ataca e4 em resposta.
 theo: Você viu a ameaça a E cinco. Seu lance defende o peão ou ataca E quatro em resposta.
 
-[theo-kff6c791a]
-theo: Atenção: Às vezes só parece um ataque, porque a peça está cravada.
+[theo-k54b61e49]
+theo: Mas há um detalhe. Às vezes só parece um ataque, porque a peça está cravada.
 
 [theo-k6b4c5e1a]
 zeigt: Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
@@ -15422,8 +15276,8 @@ theo: Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
 zeigt: Ninguém defende o peão de e5. Sua dama o ganha e ainda dá xeque.
 theo: Ninguém defende o peão de E cinco. Sua dama o ganha e ainda dá xeque.
 
-[theo-k250eec90]
-theo: Atenção: Uma peça sem defesa nem sempre está em perigo.
+[theo-kfc7614dd]
+theo: Mas há um detalhe. Uma peça sem defesa nem sempre está em perigo.
 
 [theo-k7a381c93]
 zeigt: Ataque o peão de d5 com um dos seus peões.
@@ -15433,8 +15287,8 @@ theo: Ataque o peão de D cinco com um dos seus peões.
 zeigt: Seu peão ataca d5. Agora as pretas têm de cuidar do centro.
 theo: Seu peão ataca D cinco. Agora as pretas têm de cuidar do centro.
 
-[theo-k8f88db42]
-theo: Atenção: Peças distantes também podem pressionar o centro.
+[theo-kdfaa38bd]
+theo: Mas há um detalhe. Peças distantes também podem pressionar o centro.
 
 [theo-k4eca92c6]
 theo: Coloque em jogo mais uma peça menor em direção ao centro.
@@ -15442,8 +15296,8 @@ theo: Coloque em jogo mais uma peça menor em direção ao centro.
 [theo-kd9211501]
 theo: Você já tem duas peças em jogo. Um ataque com uma só peça é fácil de repelir.
 
-[theo-k8f4a40d8]
-theo: Atenção: Se puder ganhar algo na hora, ganhe.
+[theo-k1d0bac59]
+theo: Mas há um detalhe. Se puder ganhar algo na hora, ganhe.
 
 [theo-kfff311f2]
 zeigt: Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
@@ -15452,8 +15306,8 @@ theo: Seu cavalo já está bem em F três. Desenvolva outra peça menor em dire�
 [theo-kdc3bb689]
 theo: Agora você tem duas peças desenvolvidas. Mover o cavalo de novo custaria essa vantagem.
 
-[theo-k7819fedd]
-theo: Atenção: Se a peça for atacada, pode mover de novo.
+[theo-k56bc6ca6]
+theo: Mas há um detalhe. Se a peça for atacada, pode mover de novo.
 
 [theo-keb9e10c2]
 zeigt: Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
@@ -15463,8 +15317,8 @@ theo: Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Caval
 zeigt: Aqui nem d4, nem Cf3, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 theo: Aqui nem D quatro, nem Cavalo F três, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 
-[theo-k14172264]
-theo: Atenção: Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
+[theo-ka2a7dd31]
+theo: Mas há um detalhe. Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
 
 [theo-k8592b382]
 theo: Que lance põe seu rei em segurança?
@@ -15472,8 +15326,8 @@ theo: Que lance põe seu rei em segurança?
 [theo-k41ac4a17]
 theo: Seu rei está atrás dos peões. O mesmo lance também aproxima a torre do jogo.
 
-[theo-k3d5eb9e8]
-theo: Atenção: Veja antes se o lado do seu roque já está sendo atacado.
+[theo-k6bd1c7e9]
+theo: Mas há um detalhe. Veja antes se o lado do seu roque já está sendo atacado.
 
 [theo-ked4b77a8]
 zeigt: Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
@@ -15483,8 +15337,8 @@ theo: Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco e 
 zeigt: Daqui seu cavalo controla duas casas centrais. Em a3 ou h3 não alcançaria nenhuma.
 theo: Daqui seu cavalo controla duas casas centrais. Em A três ou H três não alcançaria nenhuma.
 
-[theo-kf1067a2a]
-theo: Atenção: Na borda, o cavalo é bom se ali ameaça algo.
+[theo-ka2877d13]
+theo: Mas há um detalhe. Na borda, o cavalo é bom se ali ameaça algo.
 
 [theo-kb71dd71f]
 theo: Quase não há peças. Avance seu rei.
@@ -15492,8 +15346,8 @@ theo: Quase não há peças. Avance seu rei.
 [theo-k81a6a2d4]
 theo: Seu rei já ajuda e pode acompanhar o peão. As pretas não têm peças para dar mate nele.
 
-[theo-k998d4413]
-theo: Atenção: Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
+[theo-k9d605d9c]
+theo: Mas há um detalhe. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
 
 [theo-keefb2178]
 theo: O rei está na borda. Dê mate em um lance.
@@ -15502,8 +15356,8 @@ theo: O rei está na borda. Dê mate em um lance.
 zeigt: A torre dá xeque na oitava fila. Seu rei em g6 vigia g7 e h7. Não resta fuga.
 theo: A torre dá xeque na oitava fila. Seu rei em G seis vigia G sete e H sete. Não resta fuga.
 
-[theo-kbe0d5b0d]
-theo: Atenção: Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
+[theo-k1d86c5c0]
+theo: Mas há um detalhe. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
 
 [theo-k88971d58]
 theo: Veja primeiro todos os xeques. Qual deles é mate?
@@ -15512,8 +15366,8 @@ theo: Veja primeiro todos os xeques. Qual deles é mate?
 zeigt: A dama captura em f7 e dá mate. O bispo de c4 protege-a, por isso o rei não pode capturar.
 theo: A dama captura em F sete e dá mate. O bispo de C quatro protege-a, por isso o rei não pode capturar.
 
-[theo-kbd56f772]
-theo: Atenção: Às vezes um lance bem calmo também ganha.
+[theo-k9d147471]
+theo: Mas há um detalhe. Às vezes um lance bem calmo também ganha.
 
 [theo-kc1f457b9]
 zeigt: As brancas capturaram em d5. Recupere logo o peão.
@@ -15523,8 +15377,8 @@ theo: As brancas capturaram em D cinco. Recupere logo o peão.
 zeigt: Cada lado perdeu um peão: material igual. Continue calculando: após Cc3 sua dama tem de se mover de novo.
 theo: Cada lado perdeu um peão: material igual. Continue calculando: após Cavalo C três sua dama tem de se mover de novo.
 
-[theo-kdebb463b]
-theo: Atenção: Um lance intermediário pode mudar toda a conta.
+[theo-k749dc2ee]
+theo: Mas há um detalhe. Um lance intermediário pode mudar toda a conta.
 
 [theo-k4064bf41]
 theo: Que cavalo desenvolves sem o pôr na borda?
@@ -15532,8 +15386,8 @@ theo: Que cavalo desenvolves sem o pôr na borda?
 [theo-k125166dd]
 theo: Seu cavalo está em jogo. Ele avança devagar, por isso compensa começar cedo.
 
-[theo-k5a284fe5]
-theo: Atenção: Se o seu bispo ameaça algo, ele pode sair primeiro.
+[theo-k5fb2b4e8]
+theo: Mas há um detalhe. Se o seu bispo ameaça algo, ele pode sair primeiro.
 
 [theo-k82ac9bd2]
 theo: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
@@ -15541,8 +15395,8 @@ theo: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
 [theo-k6038448b]
 theo: Há mais uma peça em jogo. Os peões nunca recuam, por isso cada avanço precisa de um bom motivo.
 
-[theo-k4dab52da]
-theo: Atenção: Em algumas aberturas, um lance de peão cedo faz parte do plano.
+[theo-k3b2aef17]
+theo: Mas há um detalhe. Em algumas aberturas, um lance de peão cedo faz parte do plano.
 
 [theo-k4c148294]
 zeigt: Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
@@ -15551,8 +15405,8 @@ theo: Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam onde
 [theo-k24692df4]
 theo: Mais uma peça ajuda. Os três peões à frente do seu rei ficam juntos e não deixam brechas.
 
-[theo-kf4bdee23]
-theo: Atenção: Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
+[theo-k32e28a02]
+theo: Mas há um detalhe. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
 
 [theo-k2dffa6c6]
 theo: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
@@ -15560,8 +15414,8 @@ theo: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
 [theo-k379c48b0]
 theo: Agora suas torres se protegem. Qualquer uma pode ocupar uma coluna central.
 
-[theo-kec2c82b1]
-theo: Atenção: Se o adversário ameaça algo, isso vem primeiro.
+[theo-keec1de5e]
+theo: Mas há um detalhe. Se o adversário ameaça algo, isso vem primeiro.
 
 [theo-k4e2eba7f]
 theo: Coloque sua torre numa coluna sem peões.
@@ -15569,8 +15423,8 @@ theo: Coloque sua torre numa coluna sem peões.
 [theo-kd4b481e7]
 theo: Nenhum peão bloqueia a torre. Agora ela chega ao fundo da posição adversária.
 
-[theo-kc11f7b97]
-theo: Atenção: Uma coluna onde só há um peão adversário também é boa para a torre.
+[theo-k6b70e5e0]
+theo: Mas há um detalhe. Uma coluna onde só há um peão adversário também é boa para a torre.
 
 [theo-kd00dfd9a]
 theo: Você tem um cavalo a mais. Troque agora as torres.
@@ -15578,8 +15432,8 @@ theo: Você tem um cavalo a mais. Troque agora as torres.
 [theo-k3e65ff87]
 theo: As pretas recapturam, as torres desaparecem e fica o seu cavalo. Quanto menos peças, mais ele conta.
 
-[theo-k7959fdad]
-theo: Atenção: Não troque para um final que é só empate.
+[theo-k32073964]
+theo: Mas há um detalhe. Não troque para um final que é só empate.
 
 [theo-kb02df24b]
 zeigt: Coloque um cavalo que defenda a casa h2.
@@ -15589,8 +15443,8 @@ theo: Coloque um cavalo que defenda a casa H dois.
 zeigt: De f3 o cavalo vigia h2. Depois do roque pequeno, ele protege ali o seu rei.
 theo: De F três o cavalo vigia H dois. Depois do roque pequeno, ele protege ali o seu rei.
 
-[theo-k86cebcf2]
-theo: Atenção: Se o cavalo está cravado, não defende o peão de verdade.
+[theo-k2b050231]
+theo: Mas há um detalhe. Se o cavalo está cravado, não defende o peão de verdade.
 
 [theo-k8ad4e6f6]
 theo: Falta uma casa ao seu peão passado. Leve-o até o fim.
@@ -15598,8 +15452,8 @@ theo: Falta uma casa ao seu peão passado. Leve-o até o fim.
 [theo-kf33a2ef1]
 theo: Seu peão foi promovido. O rei preto estava longe demais para pará-lo.
 
-[theo-k55637634]
-theo: Atenção: Conte antes se o adversário é mais rápido.
+[theo-kde32bbc3]
+theo: Mas há um detalhe. Conte antes se o adversário é mais rápido.
 
 [theo-k0f099650]
 zeigt: O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
@@ -15609,8 +15463,8 @@ theo: O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu r
 zeigt: Seu rei está no quadrado b4, e4, e1, b1. Se o peão correr, ele o alcança a tempo.
 theo: Seu rei está no quadrado B quatro, E quatro, E um, B um. Se o peão correr, ele o alcança a tempo.
 
-[theo-k4fbbec8b]
-theo: Atenção: Veja de quem é a vez e se o peão pode andar duas casas.
+[theo-kdb27a5fc]
+theo: Mas há um detalhe. Veja de quem é a vez e se o peão pode andar duas casas.
 
 [theo-k2d4e7a64]
 theo: Você pode capturar de várias formas. Decida primeiro de cabeça: qual captura é boa?
@@ -15618,8 +15472,8 @@ theo: Você pode capturar de várias formas. Decida primeiro de cabeça: qual ca
 [theo-k9a46be35]
 theo: Boa decisão. Em torneio, peça tocada é peça jogada. Por isso, primeiro se pensa e depois se toca.
 
-[theo-k302a403b]
-theo: Toda regra tem exceção. Se só quiser ajeitar uma peça, avise antes. O que você joga?
+[theo-kb91c9fbb]
+theo: Atenção, aqui é diferente. Se só quiser ajeitar uma peça, avise antes. O que você joga?
 
 [theo-k5e890760]
 theo: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
@@ -15627,8 +15481,8 @@ theo: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
 [theo-kc2bb97e8]
 theo: Você viu o que seu adversário planejava. Agora não funciona mais.
 
-[theo-k8f4e796f]
-theo: Toda regra tem exceção. Às vezes só parece um ataque, porque a peça está cravada. O que você joga?
+[theo-kda34acef]
+theo: Atenção, aqui é diferente. Às vezes só parece um ataque, porque a peça está cravada. O que você joga?
 
 [theo-kacefbc5d]
 theo: Uma peça adversária está sem defesa. Encontre e capture.
@@ -15636,8 +15490,8 @@ theo: Uma peça adversária está sem defesa. Encontre e capture.
 [theo-ka5863255]
 theo: Ninguém defendia essa peça. Você a ganha sem dar nada em troca.
 
-[theo-k8278855d]
-theo: Toda regra tem exceção. Uma peça sem defesa nem sempre está em perigo. O que você joga?
+[theo-k825b71dd]
+theo: Atenção, aqui é diferente. Uma peça sem defesa nem sempre está em perigo. O que você joga?
 
 [theo-kc2b991b9]
 theo: Leve um peão ao centro ou faça com que ele ataque uma casa central.
@@ -15645,8 +15499,8 @@ theo: Leve um peão ao centro ou faça com que ele ataque uma casa central.
 [theo-k72204339]
 theo: Seu peão pressiona o centro. Dali suas peças chegam mais rápido a qualquer lado.
 
-[theo-k1aa84437]
-theo: Toda regra tem exceção. Peças distantes também podem pressionar o centro. O que você joga?
+[theo-kfd7e25b7]
+theo: Atenção, aqui é diferente. Peças distantes também podem pressionar o centro. O que você joga?
 
 [theo-k6eee9710]
 theo: Coloque um cavalo ou bispo em jogo, mas não na borda.
@@ -15654,8 +15508,8 @@ theo: Coloque um cavalo ou bispo em jogo, mas não na borda.
 [theo-k21673122]
 theo: Mais uma peça está em jogo. Com várias peças é mais fácil atacar.
 
-[theo-k16715d15]
-theo: Toda regra tem exceção. Se puder ganhar algo na hora, ganhe. O que você joga?
+[theo-k249ae195]
+theo: Atenção, aqui é diferente. Se puder ganhar algo na hora, ganhe. O que você joga?
 
 [theo-k945f7dde]
 theo: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, mas não na borda.
@@ -15663,8 +15517,8 @@ theo: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, ma
 [theo-k26e96b33]
 theo: Mais uma peça em jogo. Mover a mesma duas vezes teria custado tempo.
 
-[theo-kfb75c9bc]
-theo: Toda regra tem exceção. Se a peça for atacada, pode mover de novo. O que você joga?
+[theo-ka948c13c]
+theo: Atenção, aqui é diferente. Se a peça for atacada, pode mover de novo. O que você joga?
 
 [theo-ka2e689da]
 theo: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga logo em seguida.
@@ -15672,11 +15526,11 @@ theo: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga log
 [theo-k215c7d7b]
 theo: Aqui nenhuma outra peça pode atacar sua dama logo em seguida. Assim você não perde tempo.
 
-[theo-k47a79a71]
-theo: Toda regra tem exceção. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. O que você joga?
+[theo-k38f572f1]
+theo: Atenção, aqui é diferente. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. O que você joga?
 
-[theo-k20ea367d]
-theo: Toda regra tem exceção. Veja antes se o lado do seu roque já está sendo atacado. O que você joga?
+[theo-ke20eccfd]
+theo: Atenção, aqui é diferente. Veja antes se o lado do seu roque já está sendo atacado. O que você joga?
 
 [theo-k9cd8d736]
 zeigt: Coloque um cavalo no centro ou de modo que ataque duas das casas d4, e4, d5 e e5.
@@ -15685,8 +15539,8 @@ theo: Coloque um cavalo no centro ou de modo que ataque duas das casas D quatro,
 [theo-kcc64bccd]
 theo: Daqui seu cavalo atua no centro. Na borda ele teria no máximo metade das casas.
 
-[theo-k36541907]
-theo: Toda regra tem exceção. Na borda, o cavalo é bom se ali ameaça algo. O que você joga?
+[theo-k1f259187]
+theo: Atenção, aqui é diferente. Na borda, o cavalo é bom se ali ameaça algo. O que você joga?
 
 [theo-kff88cb2c]
 theo: Restam poucas peças. Leve seu rei em direção ao centro.
@@ -15694,47 +15548,47 @@ theo: Restam poucas peças. Leve seu rei em direção ao centro.
 [theo-k1e1bea9c]
 theo: No final seu rei é uma peça forte. Do centro ele chega rápido a qualquer lugar.
 
-[theo-k298d9a3a]
-theo: Toda regra tem exceção. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. O que você joga?
+[theo-keb6291ba]
+theo: Atenção, aqui é diferente. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. O que você joga?
 
 [theo-kd0f065c2]
 theo: Na borda o rei tem menos casas de fuga. Aqui não resta nenhuma.
 
-[theo-k70ccbd9c]
-theo: Toda regra tem exceção. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. O que você joga?
+[theo-ke7ad641c]
+theo: Atenção, aqui é diferente. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. O que você joga?
 
 [theo-k994bc112]
 theo: Seu adversário precisa responder a um xeque. Por isso vale a pena olhar todos os xeques primeiro.
 
-[theo-k80853897]
-theo: Toda regra tem exceção. Às vezes um lance bem calmo também ganha. O que você joga?
+[theo-k4f561e17]
+theo: Atenção, aqui é diferente. Às vezes um lance bem calmo também ganha. O que você joga?
 
 [theo-k0af30fee]
 theo: Você calculou até a última captura. Só então fica claro quem ganhou algo.
 
-[theo-k7b7384a2]
-theo: Toda regra tem exceção. Um lance intermediário pode mudar toda a conta. O que você joga?
+[theo-k9642ff22]
+theo: Atenção, aqui é diferente. Um lance intermediário pode mudar toda a conta. O que você joga?
 
-[theo-k9113ab5c]
-theo: Toda regra tem exceção. Se o seu bispo ameaça algo, ele pode sair primeiro. O que você joga?
+[theo-kf9ccf9dc]
+theo: Atenção, aqui é diferente. Se o seu bispo ameaça algo, ele pode sair primeiro. O que você joga?
 
 [theo-k5da5c9d0]
 theo: Agora não mova peões. Desenvolva um cavalo ou bispo.
 
-[theo-k62e30437]
-theo: Toda regra tem exceção. Em algumas aberturas, um lance de peão cedo faz parte do plano. O que você joga?
+[theo-k903334b7]
+theo: Atenção, aqui é diferente. Em algumas aberturas, um lance de peão cedo faz parte do plano. O que você joga?
 
 [theo-kf3d4b82c]
 theo: Dê uma casa melhor a uma peça da sua primeira fileira. Os três peões à frente do seu rei ficam onde estão.
 
-[theo-k73539532]
-theo: Toda regra tem exceção. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. O que você joga?
+[theo-k8971e5b2]
+theo: Atenção, aqui é diferente. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. O que você joga?
 
-[theo-k6fd26f68]
-theo: Toda regra tem exceção. Se o adversário ameaça algo, isso vem primeiro. O que você joga?
+[theo-k78fde2e8]
+theo: Atenção, aqui é diferente. Se o adversário ameaça algo, isso vem primeiro. O que você joga?
 
-[theo-k7e78d1ce]
-theo: Toda regra tem exceção. Uma coluna onde só há um peão adversário também é boa para a torre. O que você joga?
+[theo-k6742474e]
+theo: Atenção, aqui é diferente. Uma coluna onde só há um peão adversário também é boa para a torre. O que você joga?
 
 [theo-k23c7b7e6]
 theo: Você tem mais material. Troque uma peça por outra de mesmo valor.
@@ -15742,11 +15596,11 @@ theo: Você tem mais material. Troque uma peça por outra de mesmo valor.
 [theo-kb9a76b2a]
 theo: Sua vantagem continua, e seu adversário tem menos peças para atacar.
 
-[theo-k3c9b32a4]
-theo: Toda regra tem exceção. Não troque para um final que é só empate. O que você joga?
+[theo-kb6923324]
+theo: Atenção, aqui é diferente. Não troque para um final que é só empate. O que você joga?
 
-[theo-ka6d64137]
-theo: Toda regra tem exceção. Se o cavalo está cravado, não defende o peão de verdade. O que você joga?
+[theo-k7f0ca4b7]
+theo: Atenção, aqui é diferente. Se o cavalo está cravado, não defende o peão de verdade. O que você joga?
 
 [theo-k9ecf20b9]
 theo: Você tem um peão passado. Avance-o.
@@ -15754,93 +15608,20 @@ theo: Você tem um peão passado. Avance-o.
 [theo-kdbe837bd]
 theo: Cada passo leva o peão mais perto da promoção. Seu adversário precisa cuidar dele.
 
-[theo-ke531a911]
-theo: Toda regra tem exceção. Conte antes se o adversário é mais rápido. O que você joga?
+[theo-kbac87891]
+theo: Atenção, aqui é diferente. Conte antes se o adversário é mais rápido. O que você joga?
 
 [theo-k7a2476b5]
 theo: Seu rei está agora no quadrado do peão. Se o peão correr, você o alcança a tempo.
 
-[theo-ke9698062]
-theo: Toda regra tem exceção. Veja de quem é a vez e se o peão pode andar duas casas. O que você joga?
+[theo-ka7bb67e2]
+theo: Atenção, aqui é diferente. Veja de quem é a vez e se o peão pode andar duas casas. O que você joga?
 
-[theo-kf01d3b3f]
-theo: Isso mesmo. Aqui a exceção era melhor que a regra.
+[theo-k6cd97bcc]
+theo: Ótimo, você percebeu a exceção!
 
-[theo-k1ffce4c3]
-theo: Primeiro, um exemplo. Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá-la na borda?
-
-[theo-k4d25b96a]
-zeigt: Primeiro, um exemplo. O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
-theo: Primeiro, um exemplo. O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem enfraquecer seu rei.
-
-[theo-k676b02e5]
-zeigt: Primeiro, um exemplo. Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
-theo: Primeiro, um exemplo. Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
-
-[theo-k36e903a8]
-zeigt: Primeiro, um exemplo. Ataque o peão de d5 com um dos seus peões.
-theo: Primeiro, um exemplo. Ataque o peão de D cinco com um dos seus peões.
-
-[theo-ke48df657]
-theo: Primeiro, um exemplo. Coloque em jogo mais uma peça menor em direção ao centro.
-
-[theo-ka9dc6941]
-zeigt: Primeiro, um exemplo. Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
-theo: Primeiro, um exemplo. Seu cavalo já está bem em F três. Desenvolva outra peça menor em direção ao centro.
-
-[theo-k40368fa7]
-zeigt: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
-theo: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Cavalo F três e os bispos?
-
-[theo-k57fb0ae9]
-theo: Primeiro, um exemplo. Que lance põe seu rei em segurança?
-
-[theo-k68927eed]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
-theo: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco e E cinco.
-
-[theo-k260eedc2]
-theo: Primeiro, um exemplo. Quase não há peças. Avance seu rei.
-
-[theo-k0abc0417]
-theo: Primeiro, um exemplo. O rei está na borda. Dê mate em um lance.
-
-[theo-kf3b32f21]
-theo: Primeiro, um exemplo. Veja primeiro todos os xeques. Qual deles é mate?
-
-[theo-kfb56fcd8]
-zeigt: Primeiro, um exemplo. As brancas capturaram em d5. Recupere logo o peão.
-theo: Primeiro, um exemplo. As brancas capturaram em D cinco. Recupere logo o peão.
-
-[theo-k46dbf82e]
-theo: Primeiro, um exemplo. Que cavalo desenvolves sem o pôr na borda?
-
-[theo-kc58fb20f]
-theo: Primeiro, um exemplo. Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
-
-[theo-k474a8b4b]
-zeigt: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
-theo: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam onde estão.
-
-[theo-kfeae0e4d]
-theo: Primeiro, um exemplo. Ainda há uma peça entre suas torres. Tire-a da primeira fila.
-
-[theo-k1d62d648]
-theo: Primeiro, um exemplo. Coloque sua torre numa coluna sem peões.
-
-[theo-kcd03a799]
-theo: Primeiro, um exemplo. Você tem um cavalo a mais. Troque agora as torres.
-
-[theo-k90cdd4d8]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que defenda a casa h2.
-theo: Primeiro, um exemplo. Coloque um cavalo que defenda a casa H dois.
-
-[theo-kb97d1849]
-theo: Primeiro, um exemplo. Falta uma casa ao seu peão passado. Leve-o até o fim.
-
-[theo-kc5853727]
-zeigt: Primeiro, um exemplo. O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
-theo: Primeiro, um exemplo. O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu rei.
+[theo-k9f31b47c]
+theo: Primeiro, veja como eu faço.
 
 [theo-ka45d9ac4]
 zeigt: Acabaram de capturar em #. Calcule até o fim: com o que você recaptura?
@@ -18231,8 +18012,8 @@ fridolin: Decida primeiro de cabeça. Que peça menor você desenvolve sem coloc
 [fridolin-ka1ca85d0]
 fridolin: Sua peça está em jogo. Num torneio, peça tocada é peça jogada. Decida antes de pegá-la.
 
-[fridolin-k5dd3e479]
-fridolin: Atenção: Se só quiser ajeitar uma peça, avise antes.
+[fridolin-kd7d62acd]
+fridolin: Permita-me mais uma observação. Se só quiser ajeitar uma peça, avise antes.
 
 [fridolin-ke269dcc4]
 zeigt: O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
@@ -18242,8 +18023,8 @@ fridolin: O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem 
 zeigt: Você viu a ameaça a e5. Seu lance defende o peão ou ataca e4 em resposta.
 fridolin: Você viu a ameaça a E cinco. Seu lance defende o peão ou ataca E quatro em resposta.
 
-[fridolin-k78d18995]
-fridolin: Atenção: Às vezes só parece um ataque, porque a peça está cravada.
+[fridolin-kefc000f1]
+fridolin: Permita-me mais uma observação. Às vezes só parece um ataque, porque a peça está cravada.
 
 [fridolin-k88c243bb]
 zeigt: Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
@@ -18253,8 +18034,8 @@ fridolin: Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
 zeigt: Ninguém defende o peão de e5. Sua dama o ganha e ainda dá xeque.
 fridolin: Ninguém defende o peão de E cinco. Sua dama o ganha e ainda dá xeque.
 
-[fridolin-kb0f08c19]
-fridolin: Atenção: Uma peça sem defesa nem sempre está em perigo.
+[fridolin-k930a7875]
+fridolin: Permita-me mais uma observação. Uma peça sem defesa nem sempre está em perigo.
 
 [fridolin-k00329006]
 zeigt: Ataque o peão de d5 com um dos seus peões.
@@ -18264,8 +18045,8 @@ fridolin: Ataque o peão de D cinco com um dos seus peões.
 zeigt: Seu peão ataca d5. Agora as pretas têm de cuidar do centro.
 fridolin: Seu peão ataca D cinco. Agora as pretas têm de cuidar do centro.
 
-[fridolin-kffa5f609]
-fridolin: Atenção: Peças distantes também podem pressionar o centro.
+[fridolin-k7be447f5]
+fridolin: Permita-me mais uma observação. Peças distantes também podem pressionar o centro.
 
 [fridolin-k0b98db25]
 fridolin: Coloque em jogo mais uma peça menor em direção ao centro.
@@ -18273,8 +18054,8 @@ fridolin: Coloque em jogo mais uma peça menor em direção ao centro.
 [fridolin-k276054a6]
 fridolin: Você já tem duas peças em jogo. Um ataque com uma só peça é fácil de repelir.
 
-[fridolin-k900fcf35]
-fridolin: Atenção: Se puder ganhar algo na hora, ganhe.
+[fridolin-kffb2ef91]
+fridolin: Permita-me mais uma observação. Se puder ganhar algo na hora, ganhe.
 
 [fridolin-k93a89d5b]
 zeigt: Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
@@ -18283,8 +18064,8 @@ fridolin: Seu cavalo já está bem em F três. Desenvolva outra peça menor em d
 [fridolin-k1c24f3ec]
 fridolin: Agora você tem duas peças desenvolvidas. Mover o cavalo de novo custaria essa vantagem.
 
-[fridolin-k9da2eeba]
-fridolin: Atenção: Se a peça for atacada, pode mover de novo.
+[fridolin-kb5e2f2ee]
+fridolin: Permita-me mais uma observação. Se a peça for atacada, pode mover de novo.
 
 [fridolin-k1e6aeb65]
 zeigt: Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
@@ -18294,8 +18075,8 @@ fridolin: Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, C
 zeigt: Aqui nem d4, nem Cf3, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 fridolin: Aqui nem D quatro, nem Cavalo F três, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 
-[fridolin-k298ec82d]
-fridolin: Atenção: Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
+[fridolin-kf1849a99]
+fridolin: Permita-me mais uma observação. Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
 
 [fridolin-k676a4227]
 fridolin: Que lance põe seu rei em segurança?
@@ -18303,8 +18084,8 @@ fridolin: Que lance põe seu rei em segurança?
 [fridolin-k075f7544]
 fridolin: Seu rei está atrás dos peões. O mesmo lance também aproxima a torre do jogo.
 
-[fridolin-k6577fe0d]
-fridolin: Atenção: Veja antes se o lado do seu roque já está sendo atacado.
+[fridolin-k3176b6b1]
+fridolin: Permita-me mais uma observação. Veja antes se o lado do seu roque já está sendo atacado.
 
 [fridolin-kaa3eb45f]
 zeigt: Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
@@ -18314,8 +18095,8 @@ fridolin: Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinc
 zeigt: Daqui seu cavalo controla duas casas centrais. Em a3 ou h3 não alcançaria nenhuma.
 fridolin: Daqui seu cavalo controla duas casas centrais. Em A três ou H três não alcançaria nenhuma.
 
-[fridolin-k3ef144d7]
-fridolin: Atenção: Na borda, o cavalo é bom se ali ameaça algo.
+[fridolin-kea00c4ab]
+fridolin: Permita-me mais uma observação. Na borda, o cavalo é bom se ali ameaça algo.
 
 [fridolin-kd1ad68e4]
 fridolin: Quase não há peças. Avance seu rei.
@@ -18323,8 +18104,8 @@ fridolin: Quase não há peças. Avance seu rei.
 [fridolin-k0cc36219]
 fridolin: Seu rei já ajuda e pode acompanhar o peão. As pretas não têm peças para dar mate nele.
 
-[fridolin-k78660d90]
-fridolin: Atenção: Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
+[fridolin-k32f05ac4]
+fridolin: Permita-me mais uma observação. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
 
 [fridolin-k970e864d]
 fridolin: O rei está na borda. Dê mate em um lance.
@@ -18333,8 +18114,8 @@ fridolin: O rei está na borda. Dê mate em um lance.
 zeigt: A torre dá xeque na oitava fila. Seu rei em g6 vigia g7 e h7. Não resta fuga.
 fridolin: A torre dá xeque na oitava fila. Seu rei em G seis vigia G sete e H sete. Não resta fuga.
 
-[fridolin-keb572704]
-fridolin: Atenção: Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
+[fridolin-k9a7af768]
+fridolin: Permita-me mais uma observação. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
 
 [fridolin-kb146f477]
 fridolin: Veja primeiro todos os xeques. Qual deles é mate?
@@ -18343,8 +18124,8 @@ fridolin: Veja primeiro todos os xeques. Qual deles é mate?
 zeigt: A dama captura em f7 e dá mate. O bispo de c4 protege-a, por isso o rei não pode capturar.
 fridolin: A dama captura em F sete e dá mate. O bispo de C quatro protege-a, por isso o rei não pode capturar.
 
-[fridolin-ka2a58b4d]
-fridolin: Atenção: Às vezes um lance bem calmo também ganha.
+[fridolin-k853afe49]
+fridolin: Permita-me mais uma observação. Às vezes um lance bem calmo também ganha.
 
 [fridolin-k1191a13a]
 zeigt: As brancas capturaram em d5. Recupere logo o peão.
@@ -18354,8 +18135,8 @@ fridolin: As brancas capturaram em D cinco. Recupere logo o peão.
 zeigt: Cada lado perdeu um peão: material igual. Continue calculando: após Cc3 sua dama tem de se mover de novo.
 fridolin: Cada lado perdeu um peão: material igual. Continue calculando: após Cavalo C três sua dama tem de se mover de novo.
 
-[fridolin-kd2a90a02]
-fridolin: Atenção: Um lance intermediário pode mudar toda a conta.
+[fridolin-k6116da26]
+fridolin: Permita-me mais uma observação. Um lance intermediário pode mudar toda a conta.
 
 [fridolin-k5e29c57c]
 fridolin: Que cavalo desenvolves sem o pôr na borda?
@@ -18363,8 +18144,8 @@ fridolin: Que cavalo desenvolves sem o pôr na borda?
 [fridolin-k9801c71c]
 fridolin: Seu cavalo está em jogo. Ele avança devagar, por isso compensa começar cedo.
 
-[fridolin-k22f51b44]
-fridolin: Atenção: Se o seu bispo ameaça algo, ele pode sair primeiro.
+[fridolin-k6f5585e0]
+fridolin: Permita-me mais uma observação. Se o seu bispo ameaça algo, ele pode sair primeiro.
 
 [fridolin-k1d4d924d]
 fridolin: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
@@ -18372,8 +18153,8 @@ fridolin: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
 [fridolin-k9bfd36a6]
 fridolin: Há mais uma peça em jogo. Os peões nunca recuam, por isso cada avanço precisa de um bom motivo.
 
-[fridolin-k92e6f32b]
-fridolin: Atenção: Em algumas aberturas, um lance de peão cedo faz parte do plano.
+[fridolin-kc4f5208f]
+fridolin: Permita-me mais uma observação. Em algumas aberturas, um lance de peão cedo faz parte do plano.
 
 [fridolin-k09e0b299]
 zeigt: Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
@@ -18382,8 +18163,8 @@ fridolin: Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam 
 [fridolin-k69bdae73]
 fridolin: Mais uma peça ajuda. Os três peões à frente do seu rei ficam juntos e não deixam brechas.
 
-[fridolin-k4aa7c8ee]
-fridolin: Atenção: Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
+[fridolin-kef75e40a]
+fridolin: Permita-me mais uma observação. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
 
 [fridolin-k3b08dc9b]
 fridolin: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
@@ -18391,8 +18172,8 @@ fridolin: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
 [fridolin-k48418da5]
 fridolin: Agora suas torres se protegem. Qualquer uma pode ocupar uma coluna central.
 
-[fridolin-ke787a7da]
-fridolin: Atenção: Se o adversário ameaça algo, isso vem primeiro.
+[fridolin-k56d95426]
+fridolin: Permita-me mais uma observação. Se o adversário ameaça algo, isso vem primeiro.
 
 [fridolin-k5db60afa]
 fridolin: Coloque sua torre numa coluna sem peões.
@@ -18400,8 +18181,8 @@ fridolin: Coloque sua torre numa coluna sem peões.
 [fridolin-kbf364ec2]
 fridolin: Nenhum peão bloqueia a torre. Agora ela chega ao fundo da posição adversária.
 
-[fridolin-k893db774]
-fridolin: Atenção: Uma coluna onde só há um peão adversário também é boa para a torre.
+[fridolin-kf5856f38]
+fridolin: Permita-me mais uma observação. Uma coluna onde só há um peão adversário também é boa para a torre.
 
 [fridolin-k30a34ecb]
 fridolin: Você tem um cavalo a mais. Troque agora as torres.
@@ -18409,8 +18190,8 @@ fridolin: Você tem um cavalo a mais. Troque agora as torres.
 [fridolin-k82ff6dda]
 fridolin: As pretas recapturam, as torres desaparecem e fica o seu cavalo. Quanto menos peças, mais ele conta.
 
-[fridolin-kfc8d9450]
-fridolin: Atenção: Não troque para um final que é só empate.
+[fridolin-k2ebdfb6c]
+fridolin: Permita-me mais uma observação. Não troque para um final que é só empate.
 
 [fridolin-k1be16bc6]
 zeigt: Coloque um cavalo que defenda a casa h2.
@@ -18420,8 +18201,8 @@ fridolin: Coloque um cavalo que defenda a casa H dois.
 zeigt: De f3 o cavalo vigia h2. Depois do roque pequeno, ele protege ali o seu rei.
 fridolin: De F três o cavalo vigia H dois. Depois do roque pequeno, ele protege ali o seu rei.
 
-[fridolin-k4c8e526d]
-fridolin: Atenção: Se o cavalo está cravado, não defende o peão de verdade.
+[fridolin-k81911a19]
+fridolin: Permita-me mais uma observação. Se o cavalo está cravado, não defende o peão de verdade.
 
 [fridolin-k8569449f]
 fridolin: Falta uma casa ao seu peão passado. Leve-o até o fim.
@@ -18429,8 +18210,8 @@ fridolin: Falta uma casa ao seu peão passado. Leve-o até o fim.
 [fridolin-k901c2810]
 fridolin: Seu peão foi promovido. O rei preto estava longe demais para pará-lo.
 
-[fridolin-k95f153af]
-fridolin: Atenção: Conte antes se o adversário é mais rápido.
+[fridolin-k9715541b]
+fridolin: Permita-me mais uma observação. Conte antes se o adversário é mais rápido.
 
 [fridolin-k73ebaa41]
 zeigt: O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
@@ -18440,8 +18221,8 @@ fridolin: O peão de B quatro quer chegar a B um. Entre no quadrado dele com o s
 zeigt: Seu rei está no quadrado b4, e4, e1, b1. Se o peão correr, ele o alcança a tempo.
 fridolin: Seu rei está no quadrado B quatro, E quatro, E um, B um. Se o peão correr, ele o alcança a tempo.
 
-[fridolin-k65f053d0]
-fridolin: Atenção: Veja de quem é a vez e se o peão pode andar duas casas.
+[fridolin-k763ca7c4]
+fridolin: Permita-me mais uma observação. Veja de quem é a vez e se o peão pode andar duas casas.
 
 [fridolin-ka928ac59]
 fridolin: Você pode capturar de várias formas. Decida primeiro de cabeça: qual captura é boa?
@@ -18449,8 +18230,8 @@ fridolin: Você pode capturar de várias formas. Decida primeiro de cabeça: qua
 [fridolin-k21f80724]
 fridolin: Boa decisão. Em torneio, peça tocada é peça jogada. Por isso, primeiro se pensa e depois se toca.
 
-[fridolin-k804763ce]
-fridolin: Toda regra tem exceção. Se só quiser ajeitar uma peça, avise antes. O que você joga?
+[fridolin-k2d4e5429]
+fridolin: Não há regra sem exceção, nem comigo. Se só quiser ajeitar uma peça, avise antes. Qual é o lance?
 
 [fridolin-k008530ef]
 fridolin: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
@@ -18458,8 +18239,8 @@ fridolin: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
 [fridolin-k53a6aca3]
 fridolin: Você viu o que seu adversário planejava. Agora não funciona mais.
 
-[fridolin-k2f47b29e]
-fridolin: Toda regra tem exceção. Às vezes só parece um ataque, porque a peça está cravada. O que você joga?
+[fridolin-k77bb43e1]
+fridolin: Não há regra sem exceção, nem comigo. Às vezes só parece um ataque, porque a peça está cravada. Qual é o lance?
 
 [fridolin-kf1c14484]
 fridolin: Uma peça adversária está sem defesa. Encontre e capture.
@@ -18467,8 +18248,8 @@ fridolin: Uma peça adversária está sem defesa. Encontre e capture.
 [fridolin-k19bf840e]
 fridolin: Ninguém defendia essa peça. Você a ganha sem dar nada em troca.
 
-[fridolin-k71566626]
-fridolin: Toda regra tem exceção. Uma peça sem defesa nem sempre está em perigo. O que você joga?
+[fridolin-k02ebacb9]
+fridolin: Não há regra sem exceção, nem comigo. Uma peça sem defesa nem sempre está em perigo. Qual é o lance?
 
 [fridolin-k27d8b2d8]
 fridolin: Leve um peão ao centro ou faça com que ele ataque uma casa central.
@@ -18476,8 +18257,8 @@ fridolin: Leve um peão ao centro ou faça com que ele ataque uma casa central.
 [fridolin-ke12de910]
 fridolin: Seu peão pressiona o centro. Dali suas peças chegam mais rápido a qualquer lado.
 
-[fridolin-k28ad420e]
-fridolin: Toda regra tem exceção. Peças distantes também podem pressionar o centro. O que você joga?
+[fridolin-k2491ebd1]
+fridolin: Não há regra sem exceção, nem comigo. Peças distantes também podem pressionar o centro. Qual é o lance?
 
 [fridolin-k1fc19e37]
 fridolin: Coloque um cavalo ou bispo em jogo, mas não na borda.
@@ -18485,8 +18266,8 @@ fridolin: Coloque um cavalo ou bispo em jogo, mas não na borda.
 [fridolin-k37ae65cb]
 fridolin: Mais uma peça está em jogo. Com várias peças é mais fácil atacar.
 
-[fridolin-k6d95611e]
-fridolin: Toda regra tem exceção. Se puder ganhar algo na hora, ganhe. O que você joga?
+[fridolin-k0618f5b1]
+fridolin: Não há regra sem exceção, nem comigo. Se puder ganhar algo na hora, ganhe. Qual é o lance?
 
 [fridolin-ka0193479]
 fridolin: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, mas não na borda.
@@ -18494,8 +18275,8 @@ fridolin: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo
 [fridolin-k7222ef5a]
 fridolin: Mais uma peça em jogo. Mover a mesma duas vezes teria custado tempo.
 
-[fridolin-kde085699]
-fridolin: Toda regra tem exceção. Se a peça for atacada, pode mover de novo. O que você joga?
+[fridolin-k6f05a858]
+fridolin: Não há regra sem exceção, nem comigo. Se a peça for atacada, pode mover de novo. Qual é o lance?
 
 [fridolin-k772ca193]
 fridolin: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga logo em seguida.
@@ -18503,11 +18284,11 @@ fridolin: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga
 [fridolin-k8035cfb8]
 fridolin: Aqui nenhuma outra peça pode atacar sua dama logo em seguida. Assim você não perde tempo.
 
-[fridolin-k3c2e5726]
-fridolin: Toda regra tem exceção. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. O que você joga?
+[fridolin-k754435d9]
+fridolin: Não há regra sem exceção, nem comigo. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. Qual é o lance?
 
-[fridolin-k44308a5e]
-fridolin: Toda regra tem exceção. Veja antes se o lado do seu roque já está sendo atacado. O que você joga?
+[fridolin-k15f91059]
+fridolin: Não há regra sem exceção, nem comigo. Veja antes se o lado do seu roque já está sendo atacado. Qual é o lance?
 
 [fridolin-k84d5e0d7]
 zeigt: Coloque um cavalo no centro ou de modo que ataque duas das casas d4, e4, d5 e e5.
@@ -18516,8 +18297,8 @@ fridolin: Coloque um cavalo no centro ou de modo que ataque duas das casas D qua
 [fridolin-k8a4e268e]
 fridolin: Daqui seu cavalo atua no centro. Na borda ele teria no máximo metade das casas.
 
-[fridolin-kdf01fd50]
-fridolin: Toda regra tem exceção. Na borda, o cavalo é bom se ali ameaça algo. O que você joga?
+[fridolin-k429e29f3]
+fridolin: Não há regra sem exceção, nem comigo. Na borda, o cavalo é bom se ali ameaça algo. Qual é o lance?
 
 [fridolin-kf78a684f]
 fridolin: Restam poucas peças. Leve seu rei em direção ao centro.
@@ -18525,47 +18306,47 @@ fridolin: Restam poucas peças. Leve seu rei em direção ao centro.
 [fridolin-k359bb393]
 fridolin: No final seu rei é uma peça forte. Do centro ele chega rápido a qualquer lugar.
 
-[fridolin-ka39284b3]
-fridolin: Toda regra tem exceção. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. O que você joga?
+[fridolin-k0eef747a]
+fridolin: Não há regra sem exceção, nem comigo. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. Qual é o lance?
 
 [fridolin-k2cb8afed]
 fridolin: Na borda o rei tem menos casas de fuga. Aqui não resta nenhuma.
 
-[fridolin-k3177f87b]
-fridolin: Toda regra tem exceção. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. O que você joga?
+[fridolin-k33d17672]
+fridolin: Não há regra sem exceção, nem comigo. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. Qual é o lance?
 
 [fridolin-k2a8d7d25]
 fridolin: Seu adversário precisa responder a um xeque. Por isso vale a pena olhar todos os xeques primeiro.
 
-[fridolin-k6aab5152]
-fridolin: Toda regra tem exceção. Às vezes um lance bem calmo também ganha. O que você joga?
+[fridolin-k47bcfe65]
+fridolin: Não há regra sem exceção, nem comigo. Às vezes um lance bem calmo também ganha. Qual é o lance?
 
 [fridolin-ka3075051]
 fridolin: Você calculou até a última captura. Só então fica claro quem ganhou algo.
 
-[fridolin-k3f4efb4d]
-fridolin: Toda regra tem exceção. Um lance intermediário pode mudar toda a conta. O que você joga?
+[fridolin-kbe12f04c]
+fridolin: Não há regra sem exceção, nem comigo. Um lance intermediário pode mudar toda a conta. Qual é o lance?
 
-[fridolin-kcd584ea3]
-fridolin: Toda regra tem exceção. Se o seu bispo ameaça algo, ele pode sair primeiro. O que você joga?
+[fridolin-k0913a3c2]
+fridolin: Não há regra sem exceção, nem comigo. Se o seu bispo ameaça algo, ele pode sair primeiro. Qual é o lance?
 
 [fridolin-k1eac83d7]
 fridolin: Agora não mova peões. Desenvolva um cavalo ou bispo.
 
-[fridolin-k350a9110]
-fridolin: Toda regra tem exceção. Em algumas aberturas, um lance de peão cedo faz parte do plano. O que você joga?
+[fridolin-kdc320f53]
+fridolin: Não há regra sem exceção, nem comigo. Em algumas aberturas, um lance de peão cedo faz parte do plano. Qual é o lance?
 
 [fridolin-kbddaf787]
 fridolin: Dê uma casa melhor a uma peça da sua primeira fileira. Os três peões à frente do seu rei ficam onde estão.
 
-[fridolin-k29c81ea1]
-fridolin: Toda regra tem exceção. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. O que você joga?
+[fridolin-k30d7a498]
+fridolin: Não há regra sem exceção, nem comigo. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. Qual é o lance?
 
-[fridolin-k89cc7b59]
-fridolin: Toda regra tem exceção. Se o adversário ameaça algo, isso vem primeiro. O que você joga?
+[fridolin-kdfe67c60]
+fridolin: Não há regra sem exceção, nem comigo. Se o adversário ameaça algo, isso vem primeiro. Qual é o lance?
 
-[fridolin-k78bcf54b]
-fridolin: Toda regra tem exceção. Uma coluna onde só há um peão adversário também é boa para a torre. O que você joga?
+[fridolin-kb336eb02]
+fridolin: Não há regra sem exceção, nem comigo. Uma coluna onde só há um peão adversário também é boa para a torre. Qual é o lance?
 
 [fridolin-kc3fe9833]
 fridolin: Você tem mais material. Troque uma peça por outra de mesmo valor.
@@ -18573,11 +18354,11 @@ fridolin: Você tem mais material. Troque uma peça por outra de mesmo valor.
 [fridolin-k571727c1]
 fridolin: Sua vantagem continua, e seu adversário tem menos peças para atacar.
 
-[fridolin-k20870183]
-fridolin: Toda regra tem exceção. Não troque para um final que é só empate. O que você joga?
+[fridolin-k92427092]
+fridolin: Não há regra sem exceção, nem comigo. Não troque para um final que é só empate. Qual é o lance?
 
-[fridolin-ke48d36c6]
-fridolin: Toda regra tem exceção. Se o cavalo está cravado, não defende o peão de verdade. O que você joga?
+[fridolin-kc1188a09]
+fridolin: Não há regra sem exceção, nem comigo. Se o cavalo está cravado, não defende o peão de verdade. Qual é o lance?
 
 [fridolin-kef1c5890]
 fridolin: Você tem um peão passado. Avance-o.
@@ -18585,93 +18366,20 @@ fridolin: Você tem um peão passado. Avance-o.
 [fridolin-k79763bde]
 fridolin: Cada passo leva o peão mais perto da promoção. Seu adversário precisa cuidar dele.
 
-[fridolin-ke3b36b8c]
-fridolin: Toda regra tem exceção. Conte antes se o adversário é mais rápido. O que você joga?
+[fridolin-kbbcc3c07]
+fridolin: Não há regra sem exceção, nem comigo. Conte antes se o adversário é mais rápido. Qual é o lance?
 
 [fridolin-k4f287562]
 fridolin: Seu rei está agora no quadrado do peão. Se o peão correr, você o alcança a tempo.
 
-[fridolin-kbd7a63f7]
-fridolin: Toda regra tem exceção. Veja de quem é a vez e se o peão pode andar duas casas. O que você joga?
+[fridolin-kbf54fb6e]
+fridolin: Não há regra sem exceção, nem comigo. Veja de quem é a vez e se o peão pode andar duas casas. Qual é o lance?
 
-[fridolin-k56fe5624]
-fridolin: Isso mesmo. Aqui a exceção era melhor que a regra.
+[fridolin-ke1a4c100]
+fridolin: Correto. Aqui se podia fugir da regra.
 
-[fridolin-k7281bc06]
-fridolin: Primeiro, um exemplo. Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá-la na borda?
-
-[fridolin-k501c2a27]
-zeigt: Primeiro, um exemplo. O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
-fridolin: Primeiro, um exemplo. O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem enfraquecer seu rei.
-
-[fridolin-k41c881ac]
-zeigt: Primeiro, um exemplo. Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
-fridolin: Primeiro, um exemplo. Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
-
-[fridolin-kcd13cf65]
-zeigt: Primeiro, um exemplo. Ataque o peão de d5 com um dos seus peões.
-fridolin: Primeiro, um exemplo. Ataque o peão de D cinco com um dos seus peões.
-
-[fridolin-k784df220]
-fridolin: Primeiro, um exemplo. Coloque em jogo mais uma peça menor em direção ao centro.
-
-[fridolin-k29406b78]
-zeigt: Primeiro, um exemplo. Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
-fridolin: Primeiro, um exemplo. Seu cavalo já está bem em F três. Desenvolva outra peça menor em direção ao centro.
-
-[fridolin-ke4b7c44c]
-zeigt: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
-fridolin: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Cavalo F três e os bispos?
-
-[fridolin-k9f786c3c]
-fridolin: Primeiro, um exemplo. Que lance põe seu rei em segurança?
-
-[fridolin-k125a6aa6]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
-fridolin: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco e E cinco.
-
-[fridolin-k8081fa75]
-fridolin: Primeiro, um exemplo. Quase não há peças. Avance seu rei.
-
-[fridolin-k7ed7aa7a]
-fridolin: Primeiro, um exemplo. O rei está na borda. Dê mate em um lance.
-
-[fridolin-k2f2f0932]
-fridolin: Primeiro, um exemplo. Veja primeiro todos os xeques. Qual deles é mate?
-
-[fridolin-k3eaa69f7]
-zeigt: Primeiro, um exemplo. As brancas capturaram em d5. Recupere logo o peão.
-fridolin: Primeiro, um exemplo. As brancas capturaram em D cinco. Recupere logo o peão.
-
-[fridolin-kf35b764b]
-fridolin: Primeiro, um exemplo. Que cavalo desenvolves sem o pôr na borda?
-
-[fridolin-k4aa68fdc]
-fridolin: Primeiro, um exemplo. Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
-
-[fridolin-k6463c3be]
-zeigt: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
-fridolin: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam onde estão.
-
-[fridolin-k5a45bf70]
-fridolin: Primeiro, um exemplo. Ainda há uma peça entre suas torres. Tire-a da primeira fila.
-
-[fridolin-kc5e85d35]
-fridolin: Primeiro, um exemplo. Coloque sua torre numa coluna sem peões.
-
-[fridolin-kd309dc60]
-fridolin: Primeiro, um exemplo. Você tem um cavalo a mais. Troque agora as torres.
-
-[fridolin-k0d37c5ad]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que defenda a casa h2.
-fridolin: Primeiro, um exemplo. Coloque um cavalo que defenda a casa H dois.
-
-[fridolin-kf59cb2a8]
-fridolin: Primeiro, um exemplo. Falta uma casa ao seu peão passado. Leve-o até o fim.
-
-[fridolin-kfef504ae]
-zeigt: Primeiro, um exemplo. O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
-fridolin: Primeiro, um exemplo. O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu rei.
+[fridolin-k90aa643f]
+fridolin: Mostro uma vez. Realmente só uma.
 
 [fridolin-k938f05d1]
 zeigt: Acabaram de capturar em #. Calcule até o fim: com o que você recaptura?
@@ -21062,8 +20770,8 @@ irina: Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá-
 [irina-k661fd8d8]
 irina: Sua peça está em jogo. Num torneio, peça tocada é peça jogada. Decida antes de pegá-la.
 
-[irina-ka2f8e201]
-irina: Atenção: Se só quiser ajeitar uma peça, avise antes.
+[irina-k64547bb2]
+irina: Mais uma coisa. Se só quiser ajeitar uma peça, avise antes.
 
 [irina-k455318ac]
 zeigt: O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
@@ -21073,8 +20781,8 @@ irina: O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem enf
 zeigt: Você viu a ameaça a e5. Seu lance defende o peão ou ataca e4 em resposta.
 irina: Você viu a ameaça a E cinco. Seu lance defende o peão ou ataca E quatro em resposta.
 
-[irina-k14f6e28d]
-irina: Atenção: Às vezes só parece um ataque, porque a peça está cravada.
+[irina-k3b689646]
+irina: Mais uma coisa. Às vezes só parece um ataque, porque a peça está cravada.
 
 [irina-k3ed619a3]
 zeigt: Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
@@ -21084,8 +20792,8 @@ irina: Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
 zeigt: Ninguém defende o peão de e5. Sua dama o ganha e ainda dá xeque.
 irina: Ninguém defende o peão de E cinco. Sua dama o ganha e ainda dá xeque.
 
-[irina-kcc602401]
-irina: Atenção: Uma peça sem defesa nem sempre está em perigo.
+[irina-kf6297a1c]
+irina: Mais uma coisa. Uma peça sem defesa nem sempre está em perigo.
 
 [irina-ke102325e]
 zeigt: Ataque o peão de d5 com um dos seus peões.
@@ -21095,8 +20803,8 @@ irina: Ataque o peão de D cinco com um dos seus peões.
 zeigt: Seu peão ataca d5. Agora as pretas têm de cuidar do centro.
 irina: Seu peão ataca D cinco. Agora as pretas têm de cuidar do centro.
 
-[irina-kb9567e91]
-irina: Atenção: Peças distantes também podem pressionar o centro.
+[irina-kde4770fe]
+irina: Mais uma coisa. Peças distantes também podem pressionar o centro.
 
 [irina-ka172f7bd]
 irina: Coloque em jogo mais uma peça menor em direção ao centro.
@@ -21104,8 +20812,8 @@ irina: Coloque em jogo mais uma peça menor em direção ao centro.
 [irina-k776e198e]
 irina: Você já tem duas peças em jogo. Um ataque com uma só peça é fácil de repelir.
 
-[irina-k055f6f9d]
-irina: Atenção: Se puder ganhar algo na hora, ganhe.
+[irina-k6f4b6b14]
+irina: Mais uma coisa. Se puder ganhar algo na hora, ganhe.
 
 [irina-k6933fe03]
 zeigt: Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
@@ -21114,8 +20822,8 @@ irina: Seu cavalo já está bem em F três. Desenvolva outra peça menor em dire
 [irina-kd307bac4]
 irina: Agora você tem duas peças desenvolvidas. Mover o cavalo de novo custaria essa vantagem.
 
-[irina-k4be91792]
-irina: Atenção: Se a peça for atacada, pode mover de novo.
+[irina-k7d2bd6d1]
+irina: Mais uma coisa. Se a peça for atacada, pode mover de novo.
 
 [irina-k2b7bf92d]
 zeigt: Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
@@ -21125,8 +20833,8 @@ irina: Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Cava
 zeigt: Aqui nem d4, nem Cf3, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 irina: Aqui nem D quatro, nem Cavalo F três, nem um bispo atacam sua dama. Se ela tivesse de fugir de novo, você perderia um lance de desenvolvimento.
 
-[irina-kdb410205]
-irina: Atenção: Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
+[irina-k6eb459c0]
+irina: Mais uma coisa. Na Defesa Escandinava a dama recaptura cedo. Tudo bem.
 
 [irina-k768d712f]
 irina: Que lance põe seu rei em segurança?
@@ -21134,8 +20842,8 @@ irina: Que lance põe seu rei em segurança?
 [irina-kdbc6a49c]
 irina: Seu rei está atrás dos peões. O mesmo lance também aproxima a torre do jogo.
 
-[irina-keccea3a5]
-irina: Atenção: Veja antes se o lado do seu roque já está sendo atacado.
+[irina-k01c5da6c]
+irina: Mais uma coisa. Veja antes se o lado do seu roque já está sendo atacado.
 
 [irina-k218e8127]
 zeigt: Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
@@ -21145,8 +20853,8 @@ irina: Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco e
 zeigt: Daqui seu cavalo controla duas casas centrais. Em a3 ou h3 não alcançaria nenhuma.
 irina: Daqui seu cavalo controla duas casas centrais. Em A três ou H três não alcançaria nenhuma.
 
-[irina-k5be3c3ff]
-irina: Atenção: Na borda, o cavalo é bom se ali ameaça algo.
+[irina-k365d870e]
+irina: Mais uma coisa. Na borda, o cavalo é bom se ali ameaça algo.
 
 [irina-kf650f7cc]
 irina: Quase não há peças. Avance seu rei.
@@ -21154,8 +20862,8 @@ irina: Quase não há peças. Avance seu rei.
 [irina-k0d616971]
 irina: Seu rei já ajuda e pode acompanhar o peão. As pretas não têm peças para dar mate nele.
 
-[irina-k013ac908]
-irina: Atenção: Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
+[irina-kf369ede7]
+irina: Mais uma coisa. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate.
 
 [irina-k516145f5]
 irina: O rei está na borda. Dê mate em um lance.
@@ -21164,8 +20872,8 @@ irina: O rei está na borda. Dê mate em um lance.
 zeigt: A torre dá xeque na oitava fila. Seu rei em g6 vigia g7 e h7. Não resta fuga.
 irina: A torre dá xeque na oitava fila. Seu rei em G seis vigia G sete e H sete. Não resta fuga.
 
-[irina-kd6c32b1c]
-irina: Atenção: Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
+[irina-k87f7f371]
+irina: Mais uma coisa. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque.
 
 [irina-k546d67bf]
 irina: Veja primeiro todos os xeques. Qual deles é mate?
@@ -21174,8 +20882,8 @@ irina: Veja primeiro todos os xeques. Qual deles é mate?
 zeigt: A dama captura em f7 e dá mate. O bispo de c4 protege-a, por isso o rei não pode capturar.
 irina: A dama captura em F sete e dá mate. O bispo de C quatro protege-a, por isso o rei não pode capturar.
 
-[irina-k8ec65c35]
-irina: Atenção: Às vezes um lance bem calmo também ganha.
+[irina-kba41d9de]
+irina: Mais uma coisa. Às vezes um lance bem calmo também ganha.
 
 [irina-kdbceaed2]
 zeigt: As brancas capturaram em d5. Recupere logo o peão.
@@ -21185,8 +20893,8 @@ irina: As brancas capturaram em D cinco. Recupere logo o peão.
 zeigt: Cada lado perdeu um peão: material igual. Continue calculando: após Cc3 sua dama tem de se mover de novo.
 irina: Cada lado perdeu um peão: material igual. Continue calculando: após Cavalo C três sua dama tem de se mover de novo.
 
-[irina-k8b91c8aa]
-irina: Atenção: Um lance intermediário pode mudar toda a conta.
+[irina-kf414d97f]
+irina: Mais uma coisa. Um lance intermediário pode mudar toda a conta.
 
 [irina-kd92b4724]
 irina: Que cavalo desenvolves sem o pôr na borda?
@@ -21194,8 +20902,8 @@ irina: Que cavalo desenvolves sem o pôr na borda?
 [irina-k67cd5504]
 irina: Seu cavalo está em jogo. Ele avança devagar, por isso compensa começar cedo.
 
-[irina-k0724796c]
-irina: Atenção: Se o seu bispo ameaça algo, ele pode sair primeiro.
+[irina-k28ee2701]
+irina: Mais uma coisa. Se o seu bispo ameaça algo, ele pode sair primeiro.
 
 [irina-kb9d6ea45]
 irina: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
@@ -21203,8 +20911,8 @@ irina: Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
 [irina-k613e73ee]
 irina: Há mais uma peça em jogo. Os peões nunca recuam, por isso cada avanço precisa de um bom motivo.
 
-[irina-k9e180bf3]
-irina: Atenção: Em algumas aberturas, um lance de peão cedo faz parte do plano.
+[irina-k96128b9e]
+irina: Mais uma coisa. Em algumas aberturas, um lance de peão cedo faz parte do plano.
 
 [irina-k25b2fc31]
 zeigt: Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
@@ -21213,8 +20921,8 @@ irina: Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam ond
 [irina-k059516eb]
 irina: Mais uma peça ajuda. Os três peões à frente do seu rei ficam juntos e não deixam brechas.
 
-[irina-k16bdce46]
-irina: Atenção: Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
+[irina-k1051d5df]
+irina: Mais uma coisa. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga.
 
 [irina-k533a88b3]
 irina: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
@@ -21222,8 +20930,8 @@ irina: Ainda há uma peça entre suas torres. Tire-a da primeira fila.
 [irina-k83d2f12d]
 irina: Agora suas torres se protegem. Qualquer uma pode ocupar uma coluna central.
 
-[irina-k74088d92]
-irina: Atenção: Se o adversário ameaça algo, isso vem primeiro.
+[irina-k6aa2543d]
+irina: Mais uma coisa. Se o adversário ameaça algo, isso vem primeiro.
 
 [irina-k4aeee992]
 irina: Coloque sua torre numa coluna sem peões.
@@ -21231,8 +20939,8 @@ irina: Coloque sua torre numa coluna sem peões.
 [irina-k47134cda]
 irina: Nenhum peão bloqueia a torre. Agora ela chega ao fundo da posição adversária.
 
-[irina-k0f9d4dfc]
-irina: Atenção: Uma coluna onde só há um peão adversário também é boa para a torre.
+[irina-k5477754b]
+irina: Mais uma coisa. Uma coluna onde só há um peão adversário também é boa para a torre.
 
 [irina-k10797223]
 irina: Você tem um cavalo a mais. Troque agora as torres.
@@ -21240,8 +20948,8 @@ irina: Você tem um cavalo a mais. Troque agora as torres.
 [irina-kf6422192]
 irina: As pretas recapturam, as torres desaparecem e fica o seu cavalo. Quanto menos peças, mais ele conta.
 
-[irina-ke3b3c528]
-irina: Atenção: Não troque para um final que é só empate.
+[irina-kf0273719]
+irina: Mais uma coisa. Não troque para um final que é só empate.
 
 [irina-kaa3391ae]
 zeigt: Coloque um cavalo que defenda a casa h2.
@@ -21251,8 +20959,8 @@ irina: Coloque um cavalo que defenda a casa H dois.
 zeigt: De f3 o cavalo vigia h2. Depois do roque pequeno, ele protege ali o seu rei.
 irina: De F três o cavalo vigia H dois. Depois do roque pequeno, ele protege ali o seu rei.
 
-[irina-kede34085]
-irina: Atenção: Se o cavalo está cravado, não defende o peão de verdade.
+[irina-k5b11f1ee]
+irina: Mais uma coisa. Se o cavalo está cravado, não defende o peão de verdade.
 
 [irina-k19f6f5c7]
 irina: Falta uma casa ao seu peão passado. Leve-o até o fim.
@@ -21260,8 +20968,8 @@ irina: Falta uma casa ao seu peão passado. Leve-o até o fim.
 [irina-k3875f1a8]
 irina: Seu peão foi promovido. O rei preto estava longe demais para pará-lo.
 
-[irina-k31b43c37]
-irina: Atenção: Conte antes se o adversário é mais rápido.
+[irina-k560bbc50]
+irina: Mais uma coisa. Conte antes se o adversário é mais rápido.
 
 [irina-k5de63ca9]
 zeigt: O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
@@ -21271,8 +20979,8 @@ irina: O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu 
 zeigt: Seu rei está no quadrado b4, e4, e1, b1. Se o peão correr, ele o alcança a tempo.
 irina: Seu rei está no quadrado B quatro, E quatro, E um, B um. Se o peão correr, ele o alcança a tempo.
 
-[irina-kf4d64fa8]
-irina: Atenção: Veja de quem é a vez e se o peão pode andar duas casas.
+[irina-kcaa85f2f]
+irina: Mais uma coisa. Veja de quem é a vez e se o peão pode andar duas casas.
 
 [irina-k90fa6f91]
 irina: Você pode capturar de várias formas. Decida primeiro de cabeça: qual captura é boa?
@@ -21280,8 +20988,8 @@ irina: Você pode capturar de várias formas. Decida primeiro de cabeça: qual c
 [irina-kccfc3c8c]
 irina: Boa decisão. Em torneio, peça tocada é peça jogada. Por isso, primeiro se pensa e depois se toca.
 
-[irina-k5779e126]
-irina: Toda regra tem exceção. Se só quiser ajeitar uma peça, avise antes. O que você joga?
+[irina-kec1eae3c]
+irina: Isto é uma exceção. Se só quiser ajeitar uma peça, avise antes. Sua vez.
 
 [irina-k68cea7e7]
 irina: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
@@ -21289,8 +20997,8 @@ irina: Seu adversário acabou de jogar. O que ele ameaça agora? Impeça.
 [irina-kf4c437db]
 irina: Você viu o que seu adversário planejava. Agora não funciona mais.
 
-[irina-kcd376526]
-irina: Toda regra tem exceção. Às vezes só parece um ataque, porque a peça está cravada. O que você joga?
+[irina-kf30846bc]
+irina: Isto é uma exceção. Às vezes só parece um ataque, porque a peça está cravada. Sua vez.
 
 [irina-k9d9ca92c]
 irina: Uma peça adversária está sem defesa. Encontre e capture.
@@ -21298,8 +21006,8 @@ irina: Uma peça adversária está sem defesa. Encontre e capture.
 [irina-k535148f6]
 irina: Ninguém defendia essa peça. Você a ganha sem dar nada em troca.
 
-[irina-k87860fbe]
-irina: Toda regra tem exceção. Uma peça sem defesa nem sempre está em perigo. O que você joga?
+[irina-k23354822]
+irina: Isto é uma exceção. Uma peça sem defesa nem sempre está em perigo. Sua vez.
 
 [irina-kd9d67020]
 irina: Leve um peão ao centro ou faça com que ele ataque uma casa central.
@@ -21307,8 +21015,8 @@ irina: Leve um peão ao centro ou faça com que ele ataque uma casa central.
 [irina-kadb575d8]
 irina: Seu peão pressiona o centro. Dali suas peças chegam mais rápido a qualquer lado.
 
-[irina-kc3a5c746]
-irina: Toda regra tem exceção. Peças distantes também podem pressionar o centro. O que você joga?
+[irina-k4c9637e0]
+irina: Isto é uma exceção. Peças distantes também podem pressionar o centro. Sua vez.
 
 [irina-kd105730f]
 irina: Coloque um cavalo ou bispo em jogo, mas não na borda.
@@ -21316,8 +21024,8 @@ irina: Coloque um cavalo ou bispo em jogo, mas não na borda.
 [irina-kecd556a3]
 irina: Mais uma peça está em jogo. Com várias peças é mais fácil atacar.
 
-[irina-k76b1a156]
-irina: Toda regra tem exceção. Se puder ganhar algo na hora, ganhe. O que você joga?
+[irina-kda290696]
+irina: Isto é uma exceção. Se puder ganhar algo na hora, ganhe. Sua vez.
 
 [irina-k1c1f4ab1]
 irina: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, mas não na borda.
@@ -21325,8 +21033,8 @@ irina: Deixe quieto o que já está em jogo. Desenvolva outro cavalo ou bispo, m
 [irina-k8db8da02]
 irina: Mais uma peça em jogo. Mover a mesma duas vezes teria custado tempo.
 
-[irina-kb9fe1741]
-irina: Toda regra tem exceção. Se a peça for atacada, pode mover de novo. O que você joga?
+[irina-kf4664d89]
+irina: Isto é uma exceção. Se a peça for atacada, pode mover de novo. Sua vez.
 
 [irina-kf91c0afb]
 irina: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga logo em seguida.
@@ -21334,11 +21042,11 @@ irina: Sua dama está atacada. Leve-a para onde nenhuma outra peça a persiga lo
 [irina-ka966c380]
 irina: Aqui nenhuma outra peça pode atacar sua dama logo em seguida. Assim você não perde tempo.
 
-[irina-k5fdcb5ce]
-irina: Toda regra tem exceção. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. O que você joga?
+[irina-k924ede7a]
+irina: Isto é uma exceção. Na Defesa Escandinava a dama recaptura cedo. Tudo bem. Sua vez.
 
-[irina-kb20d8766]
-irina: Toda regra tem exceção. Veja antes se o lado do seu roque já está sendo atacado. O que você joga?
+[irina-ke5f0b7b6]
+irina: Isto é uma exceção. Veja antes se o lado do seu roque já está sendo atacado. Sua vez.
 
 [irina-ke01b5e0f]
 zeigt: Coloque um cavalo no centro ou de modo que ataque duas das casas d4, e4, d5 e e5.
@@ -21347,8 +21055,8 @@ irina: Coloque um cavalo no centro ou de modo que ataque duas das casas D quatro
 [irina-kfec40bf6]
 irina: Daqui seu cavalo atua no centro. Na borda ele teria no máximo metade das casas.
 
-[irina-k9b862a48]
-irina: Toda regra tem exceção. Na borda, o cavalo é bom se ali ameaça algo. O que você joga?
+[irina-k34f97d4c]
+irina: Isto é uma exceção. Na borda, o cavalo é bom se ali ameaça algo. Sua vez.
 
 [irina-k301bdb07]
 irina: Restam poucas peças. Leve seu rei em direção ao centro.
@@ -21356,47 +21064,47 @@ irina: Restam poucas peças. Leve seu rei em direção ao centro.
 [irina-kcb1c034b]
 irina: No final seu rei é uma peça forte. Do centro ele chega rápido a qualquer lugar.
 
-[irina-k1c7e943b]
-irina: Toda regra tem exceção. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. O que você joga?
+[irina-kf844d76f]
+irina: Isto é uma exceção. Enquanto houver damas ou torres no tabuleiro, cuidado com o mate. Sua vez.
 
 [irina-ka72c81b5]
 irina: Na borda o rei tem menos casas de fuga. Aqui não resta nenhuma.
 
-[irina-k65c5a3c3]
-irina: Toda regra tem exceção. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. O que você joga?
+[irina-k58130d61]
+irina: Isto é uma exceção. Antes do último lance, cuidado com o afogamento. Todo mate é também um xeque. Sua vez.
 
 [irina-k9a65038d]
 irina: Seu adversário precisa responder a um xeque. Por isso vale a pena olhar todos os xeques primeiro.
 
-[irina-kced54d2a]
-irina: Toda regra tem exceção. Às vezes um lance bem calmo também ganha. O que você joga?
+[irina-k6dc45338]
+irina: Isto é uma exceção. Às vezes um lance bem calmo também ganha. Sua vez.
 
 [irina-ka6ac9d39]
 irina: Você calculou até a última captura. Só então fica claro quem ganhou algo.
 
-[irina-k52994a65]
-irina: Toda regra tem exceção. Um lance intermediário pode mudar toda a conta. O que você joga?
+[irina-ke7b5774f]
+irina: Isto é uma exceção. Um lance intermediário pode mudar toda a conta. Sua vez.
 
-[irina-k503b091b]
-irina: Toda regra tem exceção. Se o seu bispo ameaça algo, ele pode sair primeiro. O que você joga?
+[irina-k9868e811]
+irina: Isto é uma exceção. Se o seu bispo ameaça algo, ele pode sair primeiro. Sua vez.
 
 [irina-k70e29d0f]
 irina: Agora não mova peões. Desenvolva um cavalo ou bispo.
 
-[irina-k39414868]
-irina: Toda regra tem exceção. Em algumas aberturas, um lance de peão cedo faz parte do plano. O que você joga?
+[irina-k115694a8]
+irina: Isto é uma exceção. Em algumas aberturas, um lance de peão cedo faz parte do plano. Sua vez.
 
 [irina-k3e3166ef]
 irina: Dê uma casa melhor a uma peça da sua primeira fileira. Os três peões à frente do seu rei ficam onde estão.
 
-[irina-ke5494ae9]
-irina: Toda regra tem exceção. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. O que você joga?
+[irina-kad2e334f]
+irina: Isto é uma exceção. Às vezes é preciso um pequeno lance de peão para dar ao rei uma casa de fuga. Sua vez.
 
-[irina-k1619faa1]
-irina: Toda regra tem exceção. Se o adversário ameaça algo, isso vem primeiro. O que você joga?
+[irina-kb9591045]
+irina: Isto é uma exceção. Se o adversário ameaça algo, isso vem primeiro. Sua vez.
 
-[irina-kde46a123]
-irina: Toda regra tem exceção. Uma coluna onde só há um peão adversário também é boa para a torre. O que você joga?
+[irina-k056540b7]
+irina: Isto é uma exceção. Uma coluna onde só há um peão adversário também é boa para a torre. Sua vez.
 
 [irina-kbf9b0fab]
 irina: Você tem mais material. Troque uma peça por outra de mesmo valor.
@@ -21404,11 +21112,11 @@ irina: Você tem mais material. Troque uma peça por outra de mesmo valor.
 [irina-k89777cf9]
 irina: Sua vantagem continua, e seu adversário tem menos peças para atacar.
 
-[irina-k9c9031cb]
-irina: Toda regra tem exceção. Não troque para um final que é só empate. O que você joga?
+[irina-kfd82473d]
+irina: Isto é uma exceção. Não troque para um final que é só empate. Sua vez.
 
-[irina-k1087e30e]
-irina: Toda regra tem exceção. Se o cavalo está cravado, não defende o peão de verdade. O que você joga?
+[irina-kc9e37d44]
+irina: Isto é uma exceção. Se o cavalo está cravado, não defende o peão de verdade. Sua vez.
 
 [irina-k46cc8448]
 irina: Você tem um peão passado. Avance-o.
@@ -21416,93 +21124,20 @@ irina: Você tem um peão passado. Avance-o.
 [irina-kc768a7d6]
 irina: Cada passo leva o peão mais perto da promoção. Seu adversário precisa cuidar dele.
 
-[irina-kbb43ef44]
-irina: Toda regra tem exceção. Conte antes se o adversário é mais rápido. O que você joga?
+[irina-k610707f6]
+irina: Isto é uma exceção. Conte antes se o adversário é mais rápido. Sua vez.
 
 [irina-k65eeedfa]
 irina: Seu rei está agora no quadrado do peão. Se o peão correr, você o alcança a tempo.
 
-[irina-k695d4ddf]
-irina: Toda regra tem exceção. Veja de quem é a vez e se o peão pode andar duas casas. O que você joga?
+[irina-k4cf429e3]
+irina: Isto é uma exceção. Veja de quem é a vez e se o peão pode andar duas casas. Sua vez.
 
-[irina-kb228221c]
-irina: Isso mesmo. Aqui a exceção era melhor que a regra.
+[irina-k63b4c8f9]
+irina: Correto. Você pensou por conta própria.
 
-[irina-kf7cbea0e]
-irina: Primeiro, um exemplo. Decida primeiro de cabeça. Que peça menor você desenvolve sem colocá-la na borda?
-
-[irina-k8d1584ff]
-zeigt: Primeiro, um exemplo. O cavalo branco ataca e5. Defenda o peão ou ataque e4 sem enfraquecer seu rei.
-irina: Primeiro, um exemplo. O cavalo branco ataca E cinco. Defenda o peão ou ataque E quatro sem enfraquecer seu rei.
-
-[irina-k45d39804]
-zeigt: Primeiro, um exemplo. Sua dama ataca e5, f7 e h7. Que peão não tem defesa?
-irina: Primeiro, um exemplo. Sua dama ataca E cinco, F sete e H sete. Que peão não tem defesa?
-
-[irina-k81a0096d]
-zeigt: Primeiro, um exemplo. Ataque o peão de d5 com um dos seus peões.
-irina: Primeiro, um exemplo. Ataque o peão de D cinco com um dos seus peões.
-
-[irina-kc41b6b68]
-irina: Primeiro, um exemplo. Coloque em jogo mais uma peça menor em direção ao centro.
-
-[irina-k7e772d90]
-zeigt: Primeiro, um exemplo. Seu cavalo já está bem em f3. Desenvolva outra peça menor em direção ao centro.
-irina: Primeiro, um exemplo. Seu cavalo já está bem em F três. Desenvolva outra peça menor em direção ao centro.
-
-[irina-kba909aa4]
-zeigt: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra d4, Cf3 e os bispos?
-irina: Primeiro, um exemplo. Sua dama está atacada. Onde ela fica segura, mesmo contra D quatro, Cavalo F três e os bispos?
-
-[irina-k781f4134]
-irina: Primeiro, um exemplo. Que lance põe seu rei em segurança?
-
-[irina-kc025c31e]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas d4, e4, d5 e e5.
-irina: Primeiro, um exemplo. Coloque um cavalo que ataque duas das casas D quatro, E quatro, D cinco e E cinco.
-
-[irina-k529f684d]
-irina: Primeiro, um exemplo. Quase não há peças. Avance seu rei.
-
-[irina-ka195aaf2]
-irina: Primeiro, um exemplo. O rei está na borda. Dê mate em um lance.
-
-[irina-k6b0d5fea]
-irina: Primeiro, um exemplo. Veja primeiro todos os xeques. Qual deles é mate?
-
-[irina-k31ec717f]
-zeigt: Primeiro, um exemplo. As brancas capturaram em d5. Recupere logo o peão.
-irina: Primeiro, um exemplo. As brancas capturaram em D cinco. Recupere logo o peão.
-
-[irina-k076c4ba3]
-irina: Primeiro, um exemplo. Que cavalo desenvolves sem o pôr na borda?
-
-[irina-kb0acd464]
-irina: Primeiro, um exemplo. Seu peão está no centro. Agora desenvolva um cavalo ou um bispo.
-
-[irina-kcee72e26]
-zeigt: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de f2, g2 e h2 ficam onde estão.
-irina: Primeiro, um exemplo. Coloque uma peça em jogo. Os peões de F dois, G dois e H dois ficam onde estão.
-
-[irina-k42e78b58]
-irina: Primeiro, um exemplo. Ainda há uma peça entre suas torres. Tire-a da primeira fila.
-
-[irina-ka213b1fd]
-irina: Primeiro, um exemplo. Coloque sua torre numa coluna sem peões.
-
-[irina-k0a577c08]
-irina: Primeiro, um exemplo. Você tem um cavalo a mais. Troque agora as torres.
-
-[irina-k96ceb725]
-zeigt: Primeiro, um exemplo. Coloque um cavalo que defenda a casa h2.
-irina: Primeiro, um exemplo. Coloque um cavalo que defenda a casa H dois.
-
-[irina-kf801f9a0]
-irina: Primeiro, um exemplo. Falta uma casa ao seu peão passado. Leve-o até o fim.
-
-[irina-k7b78b6e6]
-zeigt: Primeiro, um exemplo. O peão de b4 quer chegar a b1. Entre no quadrado dele com o seu rei.
-irina: Primeiro, um exemplo. O peão de B quatro quer chegar a B um. Entre no quadrado dele com o seu rei.
+[irina-k631957ce]
+irina: Primeiro eu. Depois você.
 
 [irina-k72faaef9]
 zeigt: Acabaram de capturar em #. Calcule até o fim: com o que você recaptura?

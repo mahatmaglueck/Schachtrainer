@@ -9629,8 +9629,8 @@ gustav: Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne 
 [gustav-k8a2cb763]
 gustav: Deine Figur ist im Spiel. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
 
-[gustav-k9ce33fbe]
-gustav: Beachte: Willst du eine Figur nur zurechtrücken, sag das vorher.
+[gustav-k9e52b24b]
+gustav: Und das behalte noch im Ohr. Willst du eine Figur nur zurechtrücken, sag das vorher.
 
 [gustav-kb5ef105a]
 zeigt: Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
@@ -9640,8 +9640,8 @@ gustav: Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vie
 zeigt: Du hast die Drohung gegen e5 erkannt. Dein Zug deckt den Bauern oder greift selbst e4 an.
 gustav: Du hast die Drohung gegen E fünf erkannt. Dein Zug deckt den Bauern oder greift selbst E vier an.
 
-[gustav-k793a8c5c]
-gustav: Beachte: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+[gustav-ka03d7d23]
+gustav: Und das behalte noch im Ohr. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
 
 [gustav-k6188baa1]
 zeigt: Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
@@ -9651,8 +9651,8 @@ gustav: Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist u
 zeigt: Den Bauern e5 deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
 gustav: Den Bauern E fünf deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
 
-[gustav-k82d843a8]
-gustav: Beachte: Eine ungedeckte Figur ist nicht immer in Gefahr.
+[gustav-k48a6ada9]
+gustav: Und das behalte noch im Ohr. Eine ungedeckte Figur ist nicht immer in Gefahr.
 
 [gustav-kba5fbdd6]
 zeigt: Greif den Bauern auf d5 mit einem eigenen Bauern an.
@@ -9662,8 +9662,8 @@ gustav: Greif den Bauern auf D fünf mit einem eigenen Bauern an.
 zeigt: Dein Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 gustav: Dein Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 
-[gustav-kdf71ad06]
-gustav: Beachte: Auch Figuren aus der Ferne können auf die Mitte drücken.
+[gustav-kd35b930f]
+gustav: Und das behalte noch im Ohr. Auch Figuren aus der Ferne können auf die Mitte drücken.
 
 [gustav-kdfea2116]
 gustav: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
@@ -9671,8 +9671,8 @@ gustav: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
 [gustav-k6b5ab517]
 gustav: Zwei deiner Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
 
-[gustav-kef039022]
-gustav: Beachte: Kannst du sofort etwas gewinnen, tu es.
+[gustav-k05d5b375]
+gustav: Und das behalte noch im Ohr. Kannst du sofort etwas gewinnen, tu es.
 
 [gustav-kcb342d61]
 zeigt: Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
@@ -9681,8 +9681,8 @@ gustav: Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfi
 [gustav-ka6d4a227]
 gustav: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte dich diesen Vorsprung gekostet.
 
-[gustav-k2426d6c1]
-gustav: Beachte: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+[gustav-k37d069d4]
+gustav: Und das behalte noch im Ohr. Wird die Figur angegriffen, darf sie noch einmal ziehen.
 
 [gustav-k08f6b1f2]
 zeigt: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
@@ -9692,8 +9692,8 @@ gustav: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Spring
 zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
 gustav: Hier treffen weder D vier noch Springer F drei noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
 
-[gustav-k98bfad85]
-gustav: Beachte: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+[gustav-k746f0f94]
+gustav: Und das behalte noch im Ohr. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
 
 [gustav-k73c179fe]
 gustav: Welcher Zug bringt deinen König in Sicherheit?
@@ -9701,8 +9701,8 @@ gustav: Welcher Zug bringt deinen König in Sicherheit?
 [gustav-k5fa12f6c]
 gustav: Dein König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
 
-[gustav-ka7cf7470]
-gustav: Beachte: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+[gustav-kd12e5713]
+gustav: Und das behalte noch im Ohr. Schau vorher, ob deine Rochadeseite schon angegriffen wird.
 
 [gustav-kc10fac63]
 zeigt: Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -9712,8 +9712,8 @@ gustav: Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf
 zeigt: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
 gustav: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf A drei oder H drei würde er keines davon erreichen.
 
-[gustav-k6555d0f2]
-gustav: Beachte: Am Rand ist der Springer gut, wenn er dort etwas droht.
+[gustav-k15a2f7e9]
+gustav: Und das behalte noch im Ohr. Am Rand ist der Springer gut, wenn er dort etwas droht.
 
 [gustav-kf07e7904]
 gustav: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
@@ -9721,8 +9721,8 @@ gustav: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
 [gustav-kf4a43a88]
 gustav: Dein König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
 
-[gustav-ka14776a6]
-gustav: Beachte: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+[gustav-k0b6d321d]
+gustav: Und das behalte noch im Ohr. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
 
 [gustav-kd65272c2]
 gustav: Der König steht am Rand. Setze ihn in einem Zug matt.
@@ -9731,8 +9731,8 @@ gustav: Der König steht am Rand. Setze ihn in einem Zug matt.
 zeigt: Der Turm gibt auf der achten Reihe Schach. Dein König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
 gustav: Der Turm gibt auf der achten Reihe Schach. Dein König auf G sechs bewacht G sieben und H sieben. So bleibt kein Fluchtfeld.
 
-[gustav-k484cb2a7]
-gustav: Beachte: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+[gustav-k66899c2e]
+gustav: Und das behalte noch im Ohr. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
 
 [gustav-k3b032088]
 gustav: Prüfe zuerst alle Schachgebote. Welches setzt matt?
@@ -9741,8 +9741,8 @@ gustav: Prüfe zuerst alle Schachgebote. Welches setzt matt?
 zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
 gustav: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
 
-[gustav-k081c46f5]
-gustav: Beachte: Manchmal gewinnt auch ein ganz ruhiger Zug.
+[gustav-k78e897b6]
+gustav: Und das behalte noch im Ohr. Manchmal gewinnt auch ein ganz ruhiger Zug.
 
 [gustav-k05aed62a]
 zeigt: Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
@@ -9752,8 +9752,8 @@ gustav: Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
 zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Sc3 muss deine Dame noch einmal ziehen.
 gustav: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Springer C drei muss deine Dame noch einmal ziehen.
 
-[gustav-k0b4a222c]
-gustav: Beachte: Ein Zug dazwischen kann die ganze Rechnung ändern.
+[gustav-ka5f45977]
+gustav: Und das behalte noch im Ohr. Ein Zug dazwischen kann die ganze Rechnung ändern.
 
 [gustav-ked946d3a]
 gustav: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
@@ -9761,8 +9761,8 @@ gustav: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
 [gustav-k2dd149f8]
 gustav: Dein Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
 
-[gustav-k5569670f]
-gustav: Beachte: Droht dein Läufer gerade etwas, darf er zuerst ziehen.
+[gustav-k4feeb354]
+gustav: Und das behalte noch im Ohr. Droht dein Läufer gerade etwas, darf er zuerst ziehen.
 
 [gustav-k54bd511c]
 gustav: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
@@ -9770,8 +9770,8 @@ gustav: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer
 [gustav-k175717d5]
 gustav: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
 
-[gustav-ka1589a4e]
-gustav: Beachte: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+[gustav-k02f82b65]
+gustav: Und das behalte noch im Ohr. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
 
 [gustav-kbc990ebd]
 zeigt: Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
@@ -9780,8 +9780,8 @@ gustav: Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben
 [gustav-ka4bed0ef]
 gustav: Eine weitere Figur hilft mit. Die drei Bauern vor deinem König bleiben zusammen und lassen keine Lücke.
 
-[gustav-kb764fd95]
-gustav: Beachte: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+[gustav-k6f629aa2]
+gustav: Und das behalte noch im Ohr. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
 
 [gustav-ke41986c1]
 gustav: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
@@ -9789,8 +9789,8 @@ gustav: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundrei
 [gustav-ka1dce45f]
 gustav: Jetzt decken sich deine Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
 
-[gustav-k5a7e0a29]
-gustav: Beachte: Droht dein Gegner etwas, geht das vor.
+[gustav-kac676140]
+gustav: Und das behalte noch im Ohr. Droht dein Gegner etwas, geht das vor.
 
 [gustav-k6ddc8ae5]
 gustav: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
@@ -9798,8 +9798,8 @@ gustav: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
 [gustav-kc1c90428]
 gustav: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
 
-[gustav-k748e1e73]
-gustav: Beachte: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+[gustav-k9d95f5ac]
+gustav: Und das behalte noch im Ohr. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
 
 [gustav-k0fdf1268]
 gustav: Du hast einen Springer mehr. Tausche jetzt die Türme.
@@ -9807,8 +9807,8 @@ gustav: Du hast einen Springer mehr. Tausche jetzt die Türme.
 [gustav-kfd65629f]
 gustav: Schwarz schlägt zurück, die Türme sind weg und dein Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
 
-[gustav-kd780333c]
-gustav: Beachte: Tausche nicht in ein Endspiel, das nur remis ist.
+[gustav-k9170ba03]
+gustav: Und das behalte noch im Ohr. Tausche nicht in ein Endspiel, das nur remis ist.
 
 [gustav-ka207ef6f]
 zeigt: Stell einen Springer so, dass er das Feld h2 deckt.
@@ -9818,8 +9818,8 @@ gustav: Stell einen Springer so, dass er das Feld H zwei deckt.
 zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort deinen König.
 gustav: Von F drei aus bewacht der Springer H zwei. Nach der kurzen Rochade schützt er dort deinen König.
 
-[gustav-k3d69f683]
-gustav: Beachte: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+[gustav-kb98e087c]
+gustav: Und das behalte noch im Ohr. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
 
 [gustav-k25bb5bf9]
 gustav: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
@@ -9827,8 +9827,8 @@ gustav: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
 [gustav-k0502255c]
 gustav: Dein Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
 
-[gustav-kca5373b7]
-gustav: Beachte: Zähl vorher nach, ob dein Gegner schneller ist.
+[gustav-k4fb3fe12]
+gustav: Und das behalte noch im Ohr. Zähl vorher nach, ob dein Gegner schneller ist.
 
 [gustav-ke84bdde2]
 zeigt: Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
@@ -9838,8 +9838,8 @@ gustav: Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Q
 zeigt: Dein König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 gustav: Dein König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 
-[gustav-k47417fa5]
-gustav: Beachte: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+[gustav-kc78f2a46]
+gustav: Und das behalte noch im Ohr. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
 
 [gustav-k4fff45ff]
 gustav: Du kannst auf verschiedene Arten schlagen. Entscheide dich zuerst im Kopf: Welcher Schlag ist gut?
@@ -9847,8 +9847,8 @@ gustav: Du kannst auf verschiedene Arten schlagen. Entscheide dich zuerst im Kop
 [gustav-k23a00a9f]
 gustav: Gut entschieden. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb kommt erst das Denken und dann der Griff.
 
-[gustav-kb6629e77]
-gustav: Keine Regel ohne Ausnahme. Willst du eine Figur nur zurechtrücken, sag das vorher. Was ziehst du?
+[gustav-k1e7a1bcd]
+gustav: Horch, hier klingt es anders als sonst. Willst du eine Figur nur zurechtrücken, sag das vorher. Was ziehst du?
 
 [gustav-k3735b70a]
 gustav: Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es.
@@ -9856,8 +9856,8 @@ gustav: Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es.
 [gustav-kaea218a2]
 gustav: Du hast gesehen, was dein Gegner vorhatte. Jetzt klappt es nicht mehr.
 
-[gustav-kd5f87f67]
-gustav: Keine Regel ohne Ausnahme. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehst du?
+[gustav-k735b5c55]
+gustav: Horch, hier klingt es anders als sonst. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehst du?
 
 [gustav-kae7de7ba]
 gustav: Eine gegnerische Figur ist ungedeckt. Finde sie und hol sie dir.
@@ -9865,8 +9865,8 @@ gustav: Eine gegnerische Figur ist ungedeckt. Finde sie und hol sie dir.
 [gustav-k9f109d4d]
 gustav: Diese Figur hat niemand gedeckt. Du gewinnst sie, ohne etwas dafür zu geben.
 
-[gustav-k4186f899]
-gustav: Keine Regel ohne Ausnahme. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehst du?
+[gustav-k2ac854e3]
+gustav: Horch, hier klingt es anders als sonst. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehst du?
 
 [gustav-kf0042cd1]
 gustav: Zieh einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
@@ -9874,8 +9874,8 @@ gustav: Zieh einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
 [gustav-k3455676a]
 gustav: Dein Bauer macht Druck auf die Mitte. Von dort erreichen deine Figuren jede Seite am schnellsten.
 
-[gustav-k143da397]
-gustav: Keine Regel ohne Ausnahme. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehst du?
+[gustav-k924f0c79]
+gustav: Horch, hier klingt es anders als sonst. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehst du?
 
 [gustav-k9daab175]
 gustav: Bring einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
@@ -9883,8 +9883,8 @@ gustav: Bring einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
 [gustav-k82c9ad17]
 gustav: Eine Figur mehr ist im Spiel. Mit mehreren Figuren greift es sich leichter an.
 
-[gustav-k97133edd]
-gustav: Keine Regel ohne Ausnahme. Kannst du sofort etwas gewinnen, tu es. Was ziehst du?
+[gustav-kb65203c7]
+gustav: Horch, hier klingt es anders als sonst. Kannst du sofort etwas gewinnen, tu es. Was ziehst du?
 
 [gustav-k53786458]
 gustav: Lass stehen, was schon im Spiel ist. Entwickle einen neuen Springer oder Läufer, aber nicht an den Rand.
@@ -9892,8 +9892,8 @@ gustav: Lass stehen, was schon im Spiel ist. Entwickle einen neuen Springer oder
 [gustav-k5ebcde61]
 gustav: Wieder ist eine Figur mehr im Spiel. Ein zweiter Zug mit derselben Figur hätte Zeit gekostet.
 
-[gustav-k0546a1d2]
-gustav: Keine Regel ohne Ausnahme. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehst du?
+[gustav-k84dfdea8]
+gustav: Horch, hier klingt es anders als sonst. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehst du?
 
 [gustav-kf5918981]
 gustav: Deine Dame ist angegriffen. Zieh sie dorthin, wo keine andere Figur sie gleich wieder jagt.
@@ -9901,11 +9901,11 @@ gustav: Deine Dame ist angegriffen. Zieh sie dorthin, wo keine andere Figur sie 
 [gustav-ke9ee10b7]
 gustav: Hier kann keine andere Figur deine Dame gleich wieder angreifen. So verlierst du keine Zeit.
 
-[gustav-kcefd0756]
-gustav: Keine Regel ohne Ausnahme. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehst du?
+[gustav-k3f73ed08]
+gustav: Horch, hier klingt es anders als sonst. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehst du?
 
-[gustav-k75b5844f]
-gustav: Keine Regel ohne Ausnahme. Schau vorher, ob deine Rochadeseite schon angegriffen wird. Was ziehst du?
+[gustav-ke9a1dc45]
+gustav: Horch, hier klingt es anders als sonst. Schau vorher, ob deine Rochadeseite schon angegriffen wird. Was ziehst du?
 
 [gustav-k50f91af3]
 zeigt: Stell einen Springer in die Mitte oder so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -9914,8 +9914,8 @@ gustav: Stell einen Springer in die Mitte oder so, dass er zwei der Felder D vie
 [gustav-k7488d1a8]
 gustav: Von hier wirkt dein Springer in die Mitte. Am Rand hätte er höchstens halb so viele Felder.
 
-[gustav-k3f775f35]
-gustav: Keine Regel ohne Ausnahme. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehst du?
+[gustav-k6fd10283]
+gustav: Horch, hier klingt es anders als sonst. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehst du?
 
 [gustav-kc6a84f5a]
 gustav: Es sind nur noch wenige Figuren da. Zieh deinen König Richtung Mitte.
@@ -9923,47 +9923,47 @@ gustav: Es sind nur noch wenige Figuren da. Zieh deinen König Richtung Mitte.
 [gustav-kf0a39b43]
 gustav: Im Endspiel ist dein König eine starke Figur. In der Mitte ist er überall schnell zur Stelle.
 
-[gustav-k3a08a491]
-gustav: Keine Regel ohne Ausnahme. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt. Was ziehst du?
+[gustav-k95a1ac5f]
+gustav: Horch, hier klingt es anders als sonst. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt. Was ziehst du?
 
 [gustav-kfb4317cf]
 gustav: Am Rand hat der König weniger Fluchtfelder. Hier bleibt ihm keins mehr.
 
-[gustav-k6d8ae40c]
-gustav: Keine Regel ohne Ausnahme. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehst du?
+[gustav-k0b321ee2]
+gustav: Horch, hier klingt es anders als sonst. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehst du?
 
 [gustav-k551afe2a]
 gustav: Auf ein Schach muss dein Gegner antworten. Deshalb lohnt es sich, alle Schachgebote zuerst anzusehen.
 
-[gustav-k38cee394]
-gustav: Keine Regel ohne Ausnahme. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehst du?
+[gustav-kf7b1169a]
+gustav: Horch, hier klingt es anders als sonst. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehst du?
 
 [gustav-kdf081700]
 gustav: Du hast bis zum letzten Schlag gerechnet. Erst dann steht fest, wer etwas gewonnen hat.
 
-[gustav-kfc6468ff]
-gustav: Keine Regel ohne Ausnahme. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehst du?
+[gustav-k739d7311]
+gustav: Horch, hier klingt es anders als sonst. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehst du?
 
-[gustav-k0cf4287a]
-gustav: Keine Regel ohne Ausnahme. Droht dein Läufer gerade etwas, darf er zuerst ziehen. Was ziehst du?
+[gustav-kfbe36508]
+gustav: Horch, hier klingt es anders als sonst. Droht dein Läufer gerade etwas, darf er zuerst ziehen. Was ziehst du?
 
 [gustav-k4f2a218f]
 gustav: Zieh jetzt keinen Bauern. Entwickle einen Springer oder Läufer.
 
-[gustav-k01cfbf8d]
-gustav: Keine Regel ohne Ausnahme. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehst du?
+[gustav-k9d5e2c17]
+gustav: Horch, hier klingt es anders als sonst. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehst du?
 
 [gustav-k4c179377]
 gustav: Gib einer Figur von der Grundreihe einen besseren Platz. Die drei Bauern vor deinem König bleiben stehen.
 
-[gustav-kc8284d4c]
-gustav: Keine Regel ohne Ausnahme. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehst du?
+[gustav-k5f9cb1ce]
+gustav: Horch, hier klingt es anders als sonst. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehst du?
 
-[gustav-k94ae4f7a]
-gustav: Keine Regel ohne Ausnahme. Droht dein Gegner etwas, geht das vor. Was ziehst du?
+[gustav-k3ab864dc]
+gustav: Horch, hier klingt es anders als sonst. Droht dein Gegner etwas, geht das vor. Was ziehst du?
 
-[gustav-k42921de6]
-gustav: Keine Regel ohne Ausnahme. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehst du?
+[gustav-k9f08df70]
+gustav: Horch, hier klingt es anders als sonst. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehst du?
 
 [gustav-k09e7815f]
 gustav: Du hast mehr Material. Tausche eine Figur gegen eine gleich starke.
@@ -9971,11 +9971,11 @@ gustav: Du hast mehr Material. Tausche eine Figur gegen eine gleich starke.
 [gustav-k0559e761]
 gustav: Dein Vorsprung bleibt, und dein Gegner hat weniger Figuren für einen Angriff.
 
-[gustav-k456e76a7]
-gustav: Keine Regel ohne Ausnahme. Tausche nicht in ein Endspiel, das nur remis ist. Was ziehst du?
+[gustav-k125daed5]
+gustav: Horch, hier klingt es anders als sonst. Tausche nicht in ein Endspiel, das nur remis ist. Was ziehst du?
 
-[gustav-k4270423a]
-gustav: Keine Regel ohne Ausnahme. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehst du?
+[gustav-ka1336320]
+gustav: Horch, hier klingt es anders als sonst. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehst du?
 
 [gustav-k03d7faf8]
 gustav: Du hast einen Freibauern. Schieb ihn vor.
@@ -9983,93 +9983,20 @@ gustav: Du hast einen Freibauern. Schieb ihn vor.
 [gustav-k6da0ac7a]
 gustav: Jeder Schritt bringt den Bauern näher an die Umwandlung. Dein Gegner muss sich um ihn kümmern.
 
-[gustav-k746a92e4]
-gustav: Keine Regel ohne Ausnahme. Zähl vorher nach, ob dein Gegner schneller ist. Was ziehst du?
+[gustav-kdbfb215e]
+gustav: Horch, hier klingt es anders als sonst. Zähl vorher nach, ob dein Gegner schneller ist. Was ziehst du?
 
 [gustav-k88eb8c4f]
 gustav: Dein König steht jetzt im Quadrat des Bauern. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 
-[gustav-kbefb1bd8]
-gustav: Keine Regel ohne Ausnahme. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehst du?
+[gustav-k15d786ca]
+gustav: Horch, hier klingt es anders als sonst. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehst du?
 
-[gustav-k5bf92e7a]
-gustav: Genau. Hier war die Ausnahme besser als die Regel.
+[gustav-k61395012]
+gustav: Das hast du fein herausgehört! Hier zählte die Ausnahme.
 
-[gustav-k1d29b03b]
-gustav: Zuerst ein Beispiel. Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne sie an den Rand zu stellen?
-
-[gustav-k2b953d1a]
-zeigt: Zuerst ein Beispiel. Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
-gustav: Zuerst ein Beispiel. Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier an, ohne deinen König zu schwächen.
-
-[gustav-ka5e79361]
-zeigt: Zuerst ein Beispiel. Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
-gustav: Zuerst ein Beispiel. Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ungedeckt?
-
-[gustav-k8325a796]
-zeigt: Zuerst ein Beispiel. Greif den Bauern auf d5 mit einem eigenen Bauern an.
-gustav: Zuerst ein Beispiel. Greif den Bauern auf D fünf mit einem eigenen Bauern an.
-
-[gustav-k84ddbfd6]
-gustav: Zuerst ein Beispiel. Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
-
-[gustav-k487c2da1]
-zeigt: Zuerst ein Beispiel. Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
-gustav: Zuerst ein Beispiel. Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigur zum Zentrum hin.
-
-[gustav-k5c4f8ab2]
-zeigt: Zuerst ein Beispiel. Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
-gustav: Zuerst ein Beispiel. Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
-
-[gustav-kc4147f3e]
-gustav: Zuerst ein Beispiel. Welcher Zug bringt deinen König in Sicherheit?
-
-[gustav-ka66374a3]
-zeigt: Zuerst ein Beispiel. Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
-gustav: Zuerst ein Beispiel. Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
-
-[gustav-k937bfdc4]
-gustav: Zuerst ein Beispiel. Es sind kaum noch Figuren da. Bring deinen König nach vorn.
-
-[gustav-k07a83e82]
-gustav: Zuerst ein Beispiel. Der König steht am Rand. Setze ihn in einem Zug matt.
-
-[gustav-k3a5b9348]
-gustav: Zuerst ein Beispiel. Prüfe zuerst alle Schachgebote. Welches setzt matt?
-
-[gustav-k6385a5ea]
-zeigt: Zuerst ein Beispiel. Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
-gustav: Zuerst ein Beispiel. Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
-
-[gustav-k5ad7887a]
-gustav: Zuerst ein Beispiel. Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
-
-[gustav-k587d81dc]
-gustav: Zuerst ein Beispiel. Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
-
-[gustav-k8a0025fd]
-zeigt: Zuerst ein Beispiel. Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
-gustav: Zuerst ein Beispiel. Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben stehen.
-
-[gustav-k3a990c81]
-gustav: Zuerst ein Beispiel. Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
-
-[gustav-kef8b4925]
-gustav: Zuerst ein Beispiel. Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
-
-[gustav-kc081eb28]
-gustav: Zuerst ein Beispiel. Du hast einen Springer mehr. Tausche jetzt die Türme.
-
-[gustav-kc6630baf]
-zeigt: Zuerst ein Beispiel. Stell einen Springer so, dass er das Feld h2 deckt.
-gustav: Zuerst ein Beispiel. Stell einen Springer so, dass er das Feld H zwei deckt.
-
-[gustav-k8366e4b9]
-gustav: Zuerst ein Beispiel. Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
-
-[gustav-k6edde822]
-zeigt: Zuerst ein Beispiel. Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
-gustav: Zuerst ein Beispiel. Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Quadrat.
+[gustav-k5c5975d2]
+gustav: Hör erst mal zu, wie ich das mache.
 
 [gustav-k3b74f186]
 zeigt: Auf # wurde gerade geschlagen. Rechne zu Ende: Womit schlägst du dort zurück?
@@ -12481,8 +12408,8 @@ erna: Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne si
 [erna-k9892e409]
 erna: Deine Figur ist im Spiel. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
 
-[erna-k5ae8e474]
-erna: Beachte: Willst du eine Figur nur zurechtrücken, sag das vorher.
+[erna-k43c6844d]
+erna: Eins noch, Kind. Willst du eine Figur nur zurechtrücken, sag das vorher.
 
 [erna-kcbf0e08c]
 zeigt: Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
@@ -12492,8 +12419,8 @@ erna: Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier 
 zeigt: Du hast die Drohung gegen e5 erkannt. Dein Zug deckt den Bauern oder greift selbst e4 an.
 erna: Du hast die Drohung gegen E fünf erkannt. Dein Zug deckt den Bauern oder greift selbst E vier an.
 
-[erna-k06ec3a4a]
-erna: Beachte: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+[erna-k419faa5d]
+erna: Eins noch, Kind. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
 
 [erna-k0d1410df]
 zeigt: Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
@@ -12503,8 +12430,8 @@ erna: Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ung
 zeigt: Den Bauern e5 deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
 erna: Den Bauern E fünf deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
 
-[erna-kffb071ca]
-erna: Beachte: Eine ungedeckte Figur ist nicht immer in Gefahr.
+[erna-kcdb11977]
+erna: Eins noch, Kind. Eine ungedeckte Figur ist nicht immer in Gefahr.
 
 [erna-k1790de90]
 zeigt: Greif den Bauern auf d5 mit einem eigenen Bauern an.
@@ -12514,8 +12441,8 @@ erna: Greif den Bauern auf D fünf mit einem eigenen Bauern an.
 zeigt: Dein Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 erna: Dein Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 
-[erna-k5c8b5048]
-erna: Beachte: Auch Figuren aus der Ferne können auf die Mitte drücken.
+[erna-ka6f3725d]
+erna: Eins noch, Kind. Auch Figuren aus der Ferne können auf die Mitte drücken.
 
 [erna-ke157c890]
 erna: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
@@ -12523,8 +12450,8 @@ erna: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
 [erna-k0bdb345d]
 erna: Zwei deiner Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
 
-[erna-kddbaa4f4]
-erna: Beachte: Kannst du sofort etwas gewinnen, tu es.
+[erna-k08b083e3]
+erna: Eins noch, Kind. Kannst du sofort etwas gewinnen, tu es.
 
 [erna-kae855fe3]
 zeigt: Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
@@ -12533,8 +12460,8 @@ erna: Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigu
 [erna-k4509b299]
 erna: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte dich diesen Vorsprung gekostet.
 
-[erna-k4358e91f]
-erna: Beachte: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+[erna-k158a1146]
+erna: Eins noch, Kind. Wird die Figur angegriffen, darf sie noch einmal ziehen.
 
 [erna-ka6181048]
 zeigt: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
@@ -12544,8 +12471,8 @@ erna: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer
 zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
 erna: Hier treffen weder D vier noch Springer F drei noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
 
-[erna-kfb142dbf]
-erna: Beachte: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+[erna-ka5016512]
+erna: Eins noch, Kind. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
 
 [erna-kefc2dc34]
 erna: Welcher Zug bringt deinen König in Sicherheit?
@@ -12553,8 +12480,8 @@ erna: Welcher Zug bringt deinen König in Sicherheit?
 [erna-k63de1582]
 erna: Dein König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
 
-[erna-kef2a71ae]
-erna: Beachte: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+[erna-k2f235b05]
+erna: Eins noch, Kind. Schau vorher, ob deine Rochadeseite schon angegriffen wird.
 
 [erna-kb8c86191]
 zeigt: Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -12564,8 +12491,8 @@ erna: Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf u
 zeigt: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
 erna: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf A drei oder H drei würde er keines davon erreichen.
 
-[erna-k2c959438]
-erna: Beachte: Am Rand ist der Springer gut, wenn er dort etwas droht.
+[erna-kabf6dbdb]
+erna: Eins noch, Kind. Am Rand ist der Springer gut, wenn er dort etwas droht.
 
 [erna-kc8ae8d1a]
 erna: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
@@ -12573,8 +12500,8 @@ erna: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
 [erna-kf8c654c6]
 erna: Dein König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
 
-[erna-kcd29f1dc]
-erna: Beachte: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+[erna-k7c54848f]
+erna: Eins noch, Kind. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
 
 [erna-k6c486c70]
 erna: Der König steht am Rand. Setze ihn in einem Zug matt.
@@ -12583,8 +12510,8 @@ erna: Der König steht am Rand. Setze ihn in einem Zug matt.
 zeigt: Der Turm gibt auf der achten Reihe Schach. Dein König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
 erna: Der Turm gibt auf der achten Reihe Schach. Dein König auf G sechs bewacht G sieben und H sieben. So bleibt kein Fluchtfeld.
 
-[erna-k0b64ab0d]
-erna: Beachte: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+[erna-k95fd0888]
+erna: Eins noch, Kind. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
 
 [erna-k56136e02]
 erna: Prüfe zuerst alle Schachgebote. Welches setzt matt?
@@ -12593,8 +12520,8 @@ erna: Prüfe zuerst alle Schachgebote. Welches setzt matt?
 zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
 erna: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
 
-[erna-k5d97838b]
-erna: Beachte: Manchmal gewinnt auch ein ganz ruhiger Zug.
+[erna-keb8b75b0]
+erna: Eins noch, Kind. Manchmal gewinnt auch ein ganz ruhiger Zug.
 
 [erna-keaf12070]
 zeigt: Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
@@ -12604,8 +12531,8 @@ erna: Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
 zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Sc3 muss deine Dame noch einmal ziehen.
 erna: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Springer C drei muss deine Dame noch einmal ziehen.
 
-[erna-k468bcfd6]
-erna: Beachte: Ein Zug dazwischen kann die ganze Rechnung ändern.
+[erna-kfd638fe5]
+erna: Eins noch, Kind. Ein Zug dazwischen kann die ganze Rechnung ändern.
 
 [erna-k7264e8a4]
 erna: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
@@ -12613,8 +12540,8 @@ erna: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
 [erna-k813a305e]
 erna: Dein Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
 
-[erna-k7e136385]
-erna: Beachte: Droht dein Läufer gerade etwas, darf er zuerst ziehen.
+[erna-kcf4fa58e]
+erna: Eins noch, Kind. Droht dein Läufer gerade etwas, darf er zuerst ziehen.
 
 [erna-kc83d9c32]
 erna: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
@@ -12622,8 +12549,8 @@ erna: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
 [erna-k7d906237]
 erna: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
 
-[erna-k3a893028]
-erna: Beachte: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+[erna-kcef24373]
+erna: Eins noch, Kind. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
 
 [erna-kc9a86153]
 zeigt: Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
@@ -12632,8 +12559,8 @@ erna: Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben s
 [erna-k77e1f36d]
 erna: Eine weitere Figur hilft mit. Die drei Bauern vor deinem König bleiben zusammen und lassen keine Lücke.
 
-[erna-k9bf1770f]
-erna: Beachte: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+[erna-kd2554fa8]
+erna: Eins noch, Kind. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
 
 [erna-k157762c3]
 erna: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
@@ -12641,8 +12568,8 @@ erna: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe
 [erna-k3fe98301]
 erna: Jetzt decken sich deine Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
 
-[erna-k12bfb223]
-erna: Beachte: Droht dein Gegner etwas, geht das vor.
+[erna-k1b233aae]
+erna: Eins noch, Kind. Droht dein Gegner etwas, geht das vor.
 
 [erna-kb62ccbb3]
 erna: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
@@ -12650,8 +12577,8 @@ erna: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
 [erna-k6fa52632]
 erna: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
 
-[erna-k45b578d5]
-erna: Beachte: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+[erna-k729a0532]
+erna: Eins noch, Kind. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
 
 [erna-k56dbd672]
 erna: Du hast einen Springer mehr. Tausche jetzt die Türme.
@@ -12659,8 +12586,8 @@ erna: Du hast einen Springer mehr. Tausche jetzt die Türme.
 [erna-k7de99515]
 erna: Schwarz schlägt zurück, die Türme sind weg und dein Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
 
-[erna-k1fecea62]
-erna: Beachte: Tausche nicht in ein Endspiel, das nur remis ist.
+[erna-k048f011d]
+erna: Eins noch, Kind. Tausche nicht in ein Endspiel, das nur remis ist.
 
 [erna-kaf6ea771]
 zeigt: Stell einen Springer so, dass er das Feld h2 deckt.
@@ -12670,8 +12597,8 @@ erna: Stell einen Springer so, dass er das Feld H zwei deckt.
 zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort deinen König.
 erna: Von F drei aus bewacht der Springer H zwei. Nach der kurzen Rochade schützt er dort deinen König.
 
-[erna-k274f23a9]
-erna: Beachte: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+[erna-ke28bca3e]
+erna: Eins noch, Kind. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
 
 [erna-kc8cb745f]
 erna: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
@@ -12679,8 +12606,8 @@ erna: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
 [erna-k8104446a]
 erna: Dein Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
 
-[erna-kfdd32081]
-erna: Beachte: Zähl vorher nach, ob dein Gegner schneller ist.
+[erna-ka8bffb40]
+erna: Eins noch, Kind. Zähl vorher nach, ob dein Gegner schneller ist.
 
 [erna-kb43378fc]
 zeigt: Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
@@ -12690,8 +12617,8 @@ erna: Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Qua
 zeigt: Dein König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 erna: Dein König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 
-[erna-ka33b6637]
-erna: Beachte: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+[erna-ka661a39c]
+erna: Eins noch, Kind. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
 
 [erna-kddafa121]
 erna: Du kannst auf verschiedene Arten schlagen. Entscheide dich zuerst im Kopf: Welcher Schlag ist gut?
@@ -12699,8 +12626,8 @@ erna: Du kannst auf verschiedene Arten schlagen. Entscheide dich zuerst im Kopf:
 [erna-kd98091a9]
 erna: Gut entschieden. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb kommt erst das Denken und dann der Griff.
 
-[erna-k8bf3e6d5]
-erna: Keine Regel ohne Ausnahme. Willst du eine Figur nur zurechtrücken, sag das vorher. Was ziehst du?
+[erna-kc9b34e70]
+erna: Manchmal muss man es anders machen, Kind. Willst du eine Figur nur zurechtrücken, sag das vorher. Was ziehst du?
 
 [erna-kca5d60dc]
 erna: Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es.
@@ -12708,8 +12635,8 @@ erna: Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es.
 [erna-k4f5f1c74]
 erna: Du hast gesehen, was dein Gegner vorhatte. Jetzt klappt es nicht mehr.
 
-[erna-k25a20b7d]
-erna: Keine Regel ohne Ausnahme. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehst du?
+[erna-k0657a42e]
+erna: Manchmal muss man es anders machen, Kind. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehst du?
 
 [erna-k56f6a128]
 erna: Eine gegnerische Figur ist ungedeckt. Finde sie und hol sie dir.
@@ -12717,8 +12644,8 @@ erna: Eine gegnerische Figur ist ungedeckt. Finde sie und hol sie dir.
 [erna-kd089b137]
 erna: Diese Figur hat niemand gedeckt. Du gewinnst sie, ohne etwas dafür zu geben.
 
-[erna-ke6973d0b]
-erna: Keine Regel ohne Ausnahme. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehst du?
+[erna-kb70546ee]
+erna: Manchmal muss man es anders machen, Kind. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehst du?
 
 [erna-kcaa307df]
 erna: Zieh einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
@@ -12726,8 +12653,8 @@ erna: Zieh einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
 [erna-k564a73d0]
 erna: Dein Bauer macht Druck auf die Mitte. Von dort erreichen deine Figuren jede Seite am schnellsten.
 
-[erna-kbaadb331]
-erna: Keine Regel ohne Ausnahme. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehst du?
+[erna-k3564a22c]
+erna: Manchmal muss man es anders machen, Kind. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehst du?
 
 [erna-kc5d96fd3]
 erna: Bring einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
@@ -12735,8 +12662,8 @@ erna: Bring einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
 [erna-k96734f31]
 erna: Eine Figur mehr ist im Spiel. Mit mehreren Figuren greift es sich leichter an.
 
-[erna-k3c16650f]
-erna: Keine Regel ohne Ausnahme. Kannst du sofort etwas gewinnen, tu es. Was ziehst du?
+[erna-k8983b5b0]
+erna: Manchmal muss man es anders machen, Kind. Kannst du sofort etwas gewinnen, tu es. Was ziehst du?
 
 [erna-kf08902a2]
 erna: Lass stehen, was schon im Spiel ist. Entwickle einen neuen Springer oder Läufer, aber nicht an den Rand.
@@ -12744,8 +12671,8 @@ erna: Lass stehen, was schon im Spiel ist. Entwickle einen neuen Springer oder L
 [erna-k5c799eff]
 erna: Wieder ist eine Figur mehr im Spiel. Ein zweiter Zug mit derselben Figur hätte Zeit gekostet.
 
-[erna-k434bf3f0]
-erna: Keine Regel ohne Ausnahme. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehst du?
+[erna-kcbf6ff31]
+erna: Manchmal muss man es anders machen, Kind. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehst du?
 
 [erna-ka4955e33]
 erna: Deine Dame ist angegriffen. Zieh sie dorthin, wo keine andere Figur sie gleich wieder jagt.
@@ -12753,11 +12680,11 @@ erna: Deine Dame ist angegriffen. Zieh sie dorthin, wo keine andere Figur sie gl
 [erna-k25c34f25]
 erna: Hier kann keine andere Figur deine Dame gleich wieder angreifen. So verlierst du keine Zeit.
 
-[erna-k8c733000]
-erna: Keine Regel ohne Ausnahme. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehst du?
+[erna-kdd2096c1]
+erna: Manchmal muss man es anders machen, Kind. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehst du?
 
-[erna-k66afba9d]
-erna: Keine Regel ohne Ausnahme. Schau vorher, ob deine Rochadeseite schon angegriffen wird. Was ziehst du?
+[erna-ka3eaf7fa]
+erna: Manchmal muss man es anders machen, Kind. Schau vorher, ob deine Rochadeseite schon angegriffen wird. Was ziehst du?
 
 [erna-kab20c2b5]
 zeigt: Stell einen Springer in die Mitte oder so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -12766,8 +12693,8 @@ erna: Stell einen Springer in die Mitte oder so, dass er zwei der Felder D vier,
 [erna-kdfc43d62]
 erna: Von hier wirkt dein Springer in die Mitte. Am Rand hätte er höchstens halb so viele Felder.
 
-[erna-kf6d80e9b]
-erna: Keine Regel ohne Ausnahme. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehst du?
+[erna-k521dbfdc]
+erna: Manchmal muss man es anders machen, Kind. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehst du?
 
 [erna-k868cf334]
 erna: Es sind nur noch wenige Figuren da. Zieh deinen König Richtung Mitte.
@@ -12775,47 +12702,47 @@ erna: Es sind nur noch wenige Figuren da. Zieh deinen König Richtung Mitte.
 [erna-kdeb2ad29]
 erna: Im Endspiel ist dein König eine starke Figur. In der Mitte ist er überall schnell zur Stelle.
 
-[erna-k8b97a297]
-erna: Keine Regel ohne Ausnahme. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt. Was ziehst du?
+[erna-k8c96f618]
+erna: Manchmal muss man es anders machen, Kind. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt. Was ziehst du?
 
 [erna-k5ad0f7b9]
 erna: Am Rand hat der König weniger Fluchtfelder. Hier bleibt ihm keins mehr.
 
-[erna-k63e0495a]
-erna: Keine Regel ohne Ausnahme. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehst du?
+[erna-ka48fb2c7]
+erna: Manchmal muss man es anders machen, Kind. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehst du?
 
 [erna-kb0e8f1c8]
 erna: Auf ein Schach muss dein Gegner antworten. Deshalb lohnt es sich, alle Schachgebote zuerst anzusehen.
 
-[erna-k7c9cfd02]
-erna: Keine Regel ohne Ausnahme. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehst du?
+[erna-k4bc2fb15]
+erna: Manchmal muss man es anders machen, Kind. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehst du?
 
 [erna-kd171dce2]
 erna: Du hast bis zum letzten Schlag gerechnet. Erst dann steht fest, wer etwas gewonnen hat.
 
-[erna-ke16a5839]
-erna: Keine Regel ohne Ausnahme. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehst du?
+[erna-k9e7e6ae2]
+erna: Manchmal muss man es anders machen, Kind. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehst du?
 
-[erna-k845e30e0]
-erna: Keine Regel ohne Ausnahme. Droht dein Läufer gerade etwas, darf er zuerst ziehen. Was ziehst du?
+[erna-k91164ccf]
+erna: Manchmal muss man es anders machen, Kind. Droht dein Läufer gerade etwas, darf er zuerst ziehen. Was ziehst du?
 
 [erna-k1be740e1]
 erna: Zieh jetzt keinen Bauern. Entwickle einen Springer oder Läufer.
 
-[erna-ke888301f]
-erna: Keine Regel ohne Ausnahme. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehst du?
+[erna-k0c7d75fc]
+erna: Manchmal muss man es anders machen, Kind. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehst du?
 
 [erna-kbaf07a39]
 erna: Gib einer Figur von der Grundreihe einen besseren Platz. Die drei Bauern vor deinem König bleiben stehen.
 
-[erna-k8b8f9346]
-erna: Keine Regel ohne Ausnahme. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehst du?
+[erna-k955c7731]
+erna: Manchmal muss man es anders machen, Kind. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehst du?
 
-[erna-k6b420494]
-erna: Keine Regel ohne Ausnahme. Droht dein Gegner etwas, geht das vor. Was ziehst du?
+[erna-kaff6a48d]
+erna: Manchmal muss man es anders machen, Kind. Droht dein Gegner etwas, geht das vor. Was ziehst du?
 
-[erna-k3872b618]
-erna: Keine Regel ohne Ausnahme. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehst du?
+[erna-k9715668f]
+erna: Manchmal muss man es anders machen, Kind. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehst du?
 
 [erna-k0c481281]
 erna: Du hast mehr Material. Tausche eine Figur gegen eine gleich starke.
@@ -12823,11 +12750,11 @@ erna: Du hast mehr Material. Tausche eine Figur gegen eine gleich starke.
 [erna-kf22ac963]
 erna: Dein Vorsprung bleibt, und dein Gegner hat weniger Figuren für einen Angriff.
 
-[erna-k1b4788bd]
-erna: Keine Regel ohne Ausnahme. Tausche nicht in ein Endspiel, das nur remis ist. Was ziehst du?
+[erna-kdc15e296]
+erna: Manchmal muss man es anders machen, Kind. Tausche nicht in ein Endspiel, das nur remis ist. Was ziehst du?
 
-[erna-k1a15d708]
-erna: Keine Regel ohne Ausnahme. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehst du?
+[erna-k715ac94b]
+erna: Manchmal muss man es anders machen, Kind. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehst du?
 
 [erna-k5295a476]
 erna: Du hast einen Freibauern. Schieb ihn vor.
@@ -12835,93 +12762,20 @@ erna: Du hast einen Freibauern. Schieb ihn vor.
 [erna-k41218844]
 erna: Jeder Schritt bringt den Bauern näher an die Umwandlung. Dein Gegner muss sich um ihn kümmern.
 
-[erna-k17c4ece6]
-erna: Keine Regel ohne Ausnahme. Zähl vorher nach, ob dein Gegner schneller ist. Was ziehst du?
+[erna-ke169ef33]
+erna: Manchmal muss man es anders machen, Kind. Zähl vorher nach, ob dein Gegner schneller ist. Was ziehst du?
 
 [erna-k1cd4a8c1]
 erna: Dein König steht jetzt im Quadrat des Bauern. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 
-[erna-k9564cd02]
-erna: Keine Regel ohne Ausnahme. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehst du?
+[erna-k53280509]
+erna: Manchmal muss man es anders machen, Kind. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehst du?
 
-[erna-k6548f0f8]
-erna: Genau. Hier war die Ausnahme besser als die Regel.
+[erna-k01ee8688]
+erna: Siehst du, Kind, es geht auch mal anders.
 
-[erna-k63dcbad9]
-erna: Zuerst ein Beispiel. Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne sie an den Rand zu stellen?
-
-[erna-k4ac698fc]
-zeigt: Zuerst ein Beispiel. Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
-erna: Zuerst ein Beispiel. Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier an, ohne deinen König zu schwächen.
-
-[erna-ke85ea22f]
-zeigt: Zuerst ein Beispiel. Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
-erna: Zuerst ein Beispiel. Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ungedeckt?
-
-[erna-k57bd5700]
-zeigt: Zuerst ein Beispiel. Greif den Bauern auf d5 mit einem eigenen Bauern an.
-erna: Zuerst ein Beispiel. Greif den Bauern auf D fünf mit einem eigenen Bauern an.
-
-[erna-k5c9b6a60]
-erna: Zuerst ein Beispiel. Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
-
-[erna-k9a8488d3]
-zeigt: Zuerst ein Beispiel. Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
-erna: Zuerst ein Beispiel. Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigur zum Zentrum hin.
-
-[erna-keac47a58]
-zeigt: Zuerst ein Beispiel. Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
-erna: Zuerst ein Beispiel. Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
-
-[erna-kbd458fe4]
-erna: Zuerst ein Beispiel. Welcher Zug bringt deinen König in Sicherheit?
-
-[erna-kebf4a461]
-zeigt: Zuerst ein Beispiel. Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
-erna: Zuerst ein Beispiel. Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
-
-[erna-k1500a3aa]
-erna: Zuerst ein Beispiel. Es sind kaum noch Figuren da. Bring deinen König nach vorn.
-
-[erna-k79624340]
-erna: Zuerst ein Beispiel. Der König steht am Rand. Setze ihn in einem Zug matt.
-
-[erna-k1deabd12]
-erna: Zuerst ein Beispiel. Prüfe zuerst alle Schachgebote. Welches setzt matt?
-
-[erna-ka36d1980]
-zeigt: Zuerst ein Beispiel. Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
-erna: Zuerst ein Beispiel. Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
-
-[erna-k39ed30f4]
-erna: Zuerst ein Beispiel. Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
-
-[erna-k3c08e022]
-erna: Zuerst ein Beispiel. Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
-
-[erna-k527a76c3]
-zeigt: Zuerst ein Beispiel. Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
-erna: Zuerst ein Beispiel. Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben stehen.
-
-[erna-k3a9be433]
-erna: Zuerst ein Beispiel. Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
-
-[erna-k9f7899a3]
-erna: Zuerst ein Beispiel. Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
-
-[erna-k3a474702]
-erna: Zuerst ein Beispiel. Du hast einen Springer mehr. Tausche jetzt die Türme.
-
-[erna-ke3a322e1]
-zeigt: Zuerst ein Beispiel. Stell einen Springer so, dass er das Feld h2 deckt.
-erna: Zuerst ein Beispiel. Stell einen Springer so, dass er das Feld H zwei deckt.
-
-[erna-kd71aafaf]
-erna: Zuerst ein Beispiel. Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
-
-[erna-k6939cb0c]
-zeigt: Zuerst ein Beispiel. Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
-erna: Zuerst ein Beispiel. Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Quadrat.
+[erna-k97259ec8]
+erna: Ich mach es dir einmal vor, Kind.
 
 [erna-kdc93f804]
 zeigt: Auf # wurde gerade geschlagen. Rechne zu Ende: Womit schlägst du dort zurück?
@@ -15333,8 +15187,8 @@ theo: Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne si
 [theo-k3c6e39bb]
 theo: Deine Figur ist im Spiel. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
 
-[theo-k086c6a06]
-theo: Beachte: Willst du eine Figur nur zurechtrücken, sag das vorher.
+[theo-k2cc27916]
+theo: Einen Haken gibt es noch. Willst du eine Figur nur zurechtrücken, sag das vorher.
 
 [theo-k97ce36b2]
 zeigt: Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
@@ -15344,8 +15198,8 @@ theo: Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier 
 zeigt: Du hast die Drohung gegen e5 erkannt. Dein Zug deckt den Bauern oder greift selbst e4 an.
 theo: Du hast die Drohung gegen E fünf erkannt. Dein Zug deckt den Bauern oder greift selbst E vier an.
 
-[theo-kdadb9664]
-theo: Beachte: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+[theo-kd74637b4]
+theo: Einen Haken gibt es noch. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
 
 [theo-k3af43c89]
 zeigt: Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
@@ -15355,8 +15209,8 @@ theo: Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ung
 zeigt: Den Bauern e5 deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
 theo: Den Bauern E fünf deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
 
-[theo-k282a5f70]
-theo: Beachte: Eine ungedeckte Figur ist nicht immer in Gefahr.
+[theo-kab855280]
+theo: Einen Haken gibt es noch. Eine ungedeckte Figur ist nicht immer in Gefahr.
 
 [theo-k74dfdefe]
 zeigt: Greif den Bauern auf d5 mit einem eigenen Bauern an.
@@ -15366,8 +15220,8 @@ theo: Greif den Bauern auf D fünf mit einem eigenen Bauern an.
 zeigt: Dein Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 theo: Dein Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 
-[theo-k3a5d8a3e]
-theo: Beachte: Auch Figuren aus der Ferne können auf die Mitte drücken.
+[theo-kb8931a8e]
+theo: Einen Haken gibt es noch. Auch Figuren aus der Ferne können auf die Mitte drücken.
 
 [theo-kb6d4bd7e]
 theo: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
@@ -15375,8 +15229,8 @@ theo: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
 [theo-k5ebc22ef]
 theo: Zwei deiner Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
 
-[theo-k524e070a]
-theo: Beachte: Kannst du sofort etwas gewinnen, tu es.
+[theo-kffb003fa]
+theo: Einen Haken gibt es noch. Kannst du sofort etwas gewinnen, tu es.
 
 [theo-ka9d358b9]
 zeigt: Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
@@ -15385,8 +15239,8 @@ theo: Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigu
 [theo-k76af39df]
 theo: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte dich diesen Vorsprung gekostet.
 
-[theo-k80a9c529]
-theo: Beachte: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+[theo-kce864f59]
+theo: Einen Haken gibt es noch. Wird die Figur angegriffen, darf sie noch einmal ziehen.
 
 [theo-k3bc8dc4a]
 zeigt: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
@@ -15396,8 +15250,8 @@ theo: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer
 zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
 theo: Hier treffen weder D vier noch Springer F drei noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
 
-[theo-k40e51b3d]
-theo: Beachte: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+[theo-k6632de8d]
+theo: Einen Haken gibt es noch. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
 
 [theo-k936afec6]
 theo: Welcher Zug bringt deinen König in Sicherheit?
@@ -15405,8 +15259,8 @@ theo: Welcher Zug bringt deinen König in Sicherheit?
 [theo-k1c29af64]
 theo: Dein König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
 
-[theo-kbfdaa3e8]
-theo: Beachte: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+[theo-k276bcdf8]
+theo: Einen Haken gibt es noch. Schau vorher, ob deine Rochadeseite schon angegriffen wird.
 
 [theo-kd76909bb]
 zeigt: Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -15416,8 +15270,8 @@ theo: Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf u
 zeigt: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
 theo: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf A drei oder H drei würde er keines davon erreichen.
 
-[theo-kaaae634a]
-theo: Beachte: Am Rand ist der Springer gut, wenn er dort etwas droht.
+[theo-k18ec7f3a]
+theo: Einen Haken gibt es noch. Am Rand ist der Springer gut, wenn er dort etwas droht.
 
 [theo-k8e041b6c]
 theo: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
@@ -15425,8 +15279,8 @@ theo: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
 [theo-k2cfddfb0]
 theo: Dein König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
 
-[theo-k881dc39e]
-theo: Beachte: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+[theo-kfc590c6e]
+theo: Einen Haken gibt es noch. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
 
 [theo-k9851deca]
 theo: Der König steht am Rand. Setze ihn in einem Zug matt.
@@ -15435,8 +15289,8 @@ theo: Der König steht am Rand. Setze ihn in einem Zug matt.
 zeigt: Der Turm gibt auf der achten Reihe Schach. Dein König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
 theo: Der Turm gibt auf der achten Reihe Schach. Dein König auf G sechs bewacht G sieben und H sieben. So bleibt kein Fluchtfeld.
 
-[theo-k0ac239bf]
-theo: Beachte: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+[theo-kdc47d9af]
+theo: Einen Haken gibt es noch. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
 
 [theo-kd38c9090]
 theo: Prüfe zuerst alle Schachgebote. Welches setzt matt?
@@ -15445,8 +15299,8 @@ theo: Prüfe zuerst alle Schachgebote. Welches setzt matt?
 zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
 theo: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
 
-[theo-kd9d17f9d]
-theo: Beachte: Manchmal gewinnt auch ein ganz ruhiger Zug.
+[theo-kd4fea60d]
+theo: Einen Haken gibt es noch. Manchmal gewinnt auch ein ganz ruhiger Zug.
 
 [theo-kbe8f2e32]
 zeigt: Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
@@ -15456,8 +15310,8 @@ theo: Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
 zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Sc3 muss deine Dame noch einmal ziehen.
 theo: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Springer C drei muss deine Dame noch einmal ziehen.
 
-[theo-k06dac314]
-theo: Beachte: Ein Zug dazwischen kann die ganze Rechnung ändern.
+[theo-k5adaa804]
+theo: Einen Haken gibt es noch. Ein Zug dazwischen kann die ganze Rechnung ändern.
 
 [theo-k2ccff0c2]
 theo: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
@@ -15465,8 +15319,8 @@ theo: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
 [theo-kbbb06900]
 theo: Dein Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
 
-[theo-k2cb2a527]
-theo: Beachte: Droht dein Läufer gerade etwas, darf er zuerst ziehen.
+[theo-k8450c277]
+theo: Einen Haken gibt es noch. Droht dein Läufer gerade etwas, darf er zuerst ziehen.
 
 [theo-k48093714]
 theo: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
@@ -15474,8 +15328,8 @@ theo: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
 [theo-ka0a6f0cd]
 theo: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
 
-[theo-k76721736]
-theo: Beachte: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+[theo-kcbf5e306]
+theo: Einen Haken gibt es noch. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
 
 [theo-kd3c16d25]
 zeigt: Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
@@ -15484,8 +15338,8 @@ theo: Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben s
 [theo-k2cd6d0e7]
 theo: Eine weitere Figur hilft mit. Die drei Bauern vor deinem König bleiben zusammen und lassen keine Lücke.
 
-[theo-kacb84e2d]
-theo: Beachte: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+[theo-kbc66f5dd]
+theo: Einen Haken gibt es noch. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
 
 [theo-k39accbe9]
 theo: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
@@ -15493,8 +15347,8 @@ theo: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe
 [theo-kcd51e047]
 theo: Jetzt decken sich deine Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
 
-[theo-k348daa01]
-theo: Beachte: Droht dein Gegner etwas, geht das vor.
+[theo-kfc417c31]
+theo: Einen Haken gibt es noch. Droht dein Gegner etwas, geht das vor.
 
 [theo-k3f638d6d]
 theo: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
@@ -15502,8 +15356,8 @@ theo: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
 [theo-k6cb172a0]
 theo: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
 
-[theo-k147283bb]
-theo: Beachte: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+[theo-kcf6543cb]
+theo: Einen Haken gibt es noch. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
 
 [theo-k596ca360]
 theo: Du hast einen Springer mehr. Tausche jetzt die Türme.
@@ -15511,8 +15365,8 @@ theo: Du hast einen Springer mehr. Tausche jetzt die Türme.
 [theo-k658ec217]
 theo: Schwarz schlägt zurück, die Türme sind weg und dein Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
 
-[theo-kd11e4044]
-theo: Beachte: Tausche nicht in ein Endspiel, das nur remis ist.
+[theo-kd2b89a34]
+theo: Einen Haken gibt es noch. Tausche nicht in ein Endspiel, das nur remis ist.
 
 [theo-kaaf112a7]
 zeigt: Stell einen Springer so, dass er das Feld h2 deckt.
@@ -15522,8 +15376,8 @@ theo: Stell einen Springer so, dass er das Feld H zwei deckt.
 zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort deinen König.
 theo: Von F drei aus bewacht der Springer H zwei. Nach der kurzen Rochade schützt er dort deinen König.
 
-[theo-k371b7bab]
-theo: Beachte: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+[theo-k4cb59c9b]
+theo: Einen Haken gibt es noch. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
 
 [theo-k54c18e71]
 theo: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
@@ -15531,8 +15385,8 @@ theo: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
 [theo-k1aaa3cf4]
 theo: Dein Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
 
-[theo-ka7ddc81f]
-theo: Beachte: Zähl vorher nach, ob dein Gegner schneller ist.
+[theo-k31336a6f]
+theo: Einen Haken gibt es noch. Zähl vorher nach, ob dein Gegner schneller ist.
 
 [theo-k3aa7222a]
 zeigt: Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
@@ -15542,8 +15396,8 @@ theo: Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Qua
 zeigt: Dein König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 theo: Dein König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 
-[theo-kd640c5dd]
-theo: Beachte: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+[theo-k4c56486d]
+theo: Einen Haken gibt es noch. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
 
 [theo-kbe2c71d7]
 theo: Du kannst auf verschiedene Arten schlagen. Entscheide dich zuerst im Kopf: Welcher Schlag ist gut?
@@ -15551,8 +15405,8 @@ theo: Du kannst auf verschiedene Arten schlagen. Entscheide dich zuerst im Kopf:
 [theo-k81ed8d67]
 theo: Gut entschieden. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb kommt erst das Denken und dann der Griff.
 
-[theo-ke5d4151f]
-theo: Keine Regel ohne Ausnahme. Willst du eine Figur nur zurechtrücken, sag das vorher. Was ziehst du?
+[theo-k057db2fb]
+theo: Aufgepasst, hier ist es anders als sonst. Willst du eine Figur nur zurechtrücken, sag das vorher. Was ziehst du?
 
 [theo-k4c388c12]
 theo: Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es.
@@ -15560,8 +15414,8 @@ theo: Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es.
 [theo-kf7b6f2da]
 theo: Du hast gesehen, was dein Gegner vorhatte. Jetzt klappt es nicht mehr.
 
-[theo-k3ef1b4af]
-theo: Keine Regel ohne Ausnahme. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehst du?
+[theo-k6ba856b3]
+theo: Aufgepasst, hier ist es anders als sonst. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehst du?
 
 [theo-k5d1f1972]
 theo: Eine gegnerische Figur ist ungedeckt. Finde sie und hol sie dir.
@@ -15569,8 +15423,8 @@ theo: Eine gegnerische Figur ist ungedeckt. Finde sie und hol sie dir.
 [theo-kff31df65]
 theo: Diese Figur hat niemand gedeckt. Du gewinnst sie, ohne etwas dafür zu geben.
 
-[theo-k8a5e4381]
-theo: Keine Regel ohne Ausnahme. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehst du?
+[theo-kead9925d]
+theo: Aufgepasst, hier ist es anders als sonst. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehst du?
 
 [theo-k4b451d79]
 theo: Zieh einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
@@ -15578,8 +15432,8 @@ theo: Zieh einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
 [theo-k66874512]
 theo: Dein Bauer macht Druck auf die Mitte. Von dort erreichen deine Figuren jede Seite am schnellsten.
 
-[theo-k10e86caf]
-theo: Keine Regel ohne Ausnahme. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehst du?
+[theo-k4d5d3c5b]
+theo: Aufgepasst, hier ist es anders als sonst. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehst du?
 
 [theo-k1fcdc2fd]
 theo: Bring einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
@@ -15587,8 +15441,8 @@ theo: Bring einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
 [theo-kf2c4522f]
 theo: Eine Figur mehr ist im Spiel. Mit mehreren Figuren greift es sich leichter an.
 
-[theo-k23d45e65]
-theo: Keine Regel ohne Ausnahme. Kannst du sofort etwas gewinnen, tu es. Was ziehst du?
+[theo-kb78e4391]
+theo: Aufgepasst, hier ist es anders als sonst. Kannst du sofort etwas gewinnen, tu es. Was ziehst du?
 
 [theo-kd5a0af20]
 theo: Lass stehen, was schon im Spiel ist. Entwickle einen neuen Springer oder Läufer, aber nicht an den Rand.
@@ -15596,8 +15450,8 @@ theo: Lass stehen, was schon im Spiel ist. Entwickle einen neuen Springer oder L
 [theo-keff22f19]
 theo: Wieder ist eine Figur mehr im Spiel. Ein zweiter Zug mit derselben Figur hätte Zeit gekostet.
 
-[theo-k814c671a]
-theo: Keine Regel ohne Ausnahme. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehst du?
+[theo-kea9595c6]
+theo: Aufgepasst, hier ist es anders als sonst. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehst du?
 
 [theo-kec6ad569]
 theo: Deine Dame ist angegriffen. Zieh sie dorthin, wo keine andere Figur sie gleich wieder jagt.
@@ -15605,11 +15459,11 @@ theo: Deine Dame ist angegriffen. Zieh sie dorthin, wo keine andere Figur sie gl
 [theo-kae56c3af]
 theo: Hier kann keine andere Figur deine Dame gleich wieder angreifen. So verlierst du keine Zeit.
 
-[theo-ka25df7ee]
-theo: Keine Regel ohne Ausnahme. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehst du?
+[theo-k14f469e2]
+theo: Aufgepasst, hier ist es anders als sonst. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehst du?
 
-[theo-k61740887]
-theo: Keine Regel ohne Ausnahme. Schau vorher, ob deine Rochadeseite schon angegriffen wird. Was ziehst du?
+[theo-kcdaea90b]
+theo: Aufgepasst, hier ist es anders als sonst. Schau vorher, ob deine Rochadeseite schon angegriffen wird. Was ziehst du?
 
 [theo-kb142588b]
 zeigt: Stell einen Springer in die Mitte oder so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -15618,8 +15472,8 @@ theo: Stell einen Springer in die Mitte oder so, dass er zwei der Felder D vier,
 [theo-k8b976d20]
 theo: Von hier wirkt dein Springer in die Mitte. Am Rand hätte er höchstens halb so viele Felder.
 
-[theo-kc409ab6d]
-theo: Keine Regel ohne Ausnahme. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehst du?
+[theo-k97045739]
+theo: Aufgepasst, hier ist es anders als sonst. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehst du?
 
 [theo-k50ce6bd2]
 theo: Es sind nur noch wenige Figuren da. Zieh deinen König Richtung Mitte.
@@ -15627,47 +15481,47 @@ theo: Es sind nur noch wenige Figuren da. Zieh deinen König Richtung Mitte.
 [theo-k33f1cd8b]
 theo: Im Endspiel ist dein König eine starke Figur. In der Mitte ist er überall schnell zur Stelle.
 
-[theo-kd3f6d5c9]
-theo: Keine Regel ohne Ausnahme. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt. Was ziehst du?
+[theo-k88233c1d]
+theo: Aufgepasst, hier ist es anders als sonst. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt. Was ziehst du?
 
 [theo-k70850897]
 theo: Am Rand hat der König weniger Fluchtfelder. Hier bleibt ihm keins mehr.
 
-[theo-kfb044464]
-theo: Keine Regel ohne Ausnahme. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehst du?
+[theo-k652145d8]
+theo: Aufgepasst, hier ist es anders als sonst. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehst du?
 
 [theo-kdc23edd2]
 theo: Auf ein Schach muss dein Gegner antworten. Deshalb lohnt es sich, alle Schachgebote zuerst anzusehen.
 
-[theo-k2ae912bc]
-theo: Keine Regel ohne Ausnahme. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehst du?
+[theo-k705427d0]
+theo: Aufgepasst, hier ist es anders als sonst. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehst du?
 
 [theo-k0e862d28]
 theo: Du hast bis zum letzten Schlag gerechnet. Erst dann steht fest, wer etwas gewonnen hat.
 
-[theo-k2905a6a7]
-theo: Keine Regel ohne Ausnahme. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehst du?
+[theo-k350452e3]
+theo: Aufgepasst, hier ist es anders als sonst. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehst du?
 
-[theo-kecc1e172]
-theo: Keine Regel ohne Ausnahme. Droht dein Läufer gerade etwas, darf er zuerst ziehen. Was ziehst du?
+[theo-k773faa56]
+theo: Aufgepasst, hier ist es anders als sonst. Droht dein Läufer gerade etwas, darf er zuerst ziehen. Was ziehst du?
 
 [theo-k3bc8f5b7]
 theo: Zieh jetzt keinen Bauern. Entwickle einen Springer oder Läufer.
 
-[theo-k8e13f835]
-theo: Keine Regel ohne Ausnahme. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehst du?
+[theo-k426377c1]
+theo: Aufgepasst, hier ist es anders als sonst. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehst du?
 
 [theo-k79cc95cf]
 theo: Gib einer Figur von der Grundreihe einen besseren Platz. Die drei Bauern vor deinem König bleiben stehen.
 
-[theo-kd9882bc4]
-theo: Keine Regel ohne Ausnahme. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehst du?
+[theo-k017c64e0]
+theo: Aufgepasst, hier ist es anders als sonst. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehst du?
 
-[theo-kdfa469d2]
-theo: Keine Regel ohne Ausnahme. Droht dein Gegner etwas, geht das vor. Was ziehst du?
+[theo-k27254036]
+theo: Aufgepasst, hier ist es anders als sonst. Droht dein Gegner etwas, geht das vor. Was ziehst du?
 
-[theo-k06856ace]
-theo: Keine Regel ohne Ausnahme. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehst du?
+[theo-k9ec937f2]
+theo: Aufgepasst, hier ist es anders als sonst. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehst du?
 
 [theo-kaa920b17]
 theo: Du hast mehr Material. Tausche eine Figur gegen eine gleich starke.
@@ -15675,11 +15529,11 @@ theo: Du hast mehr Material. Tausche eine Figur gegen eine gleich starke.
 [theo-kb6f04f29]
 theo: Dein Vorsprung bleibt, und dein Gegner hat weniger Figuren für einen Angriff.
 
-[theo-k9ba76d6f]
-theo: Keine Regel ohne Ausnahme. Tausche nicht in ein Endspiel, das nur remis ist. Was ziehst du?
+[theo-k74ff1153]
+theo: Aufgepasst, hier ist es anders als sonst. Tausche nicht in ein Endspiel, das nur remis ist. Was ziehst du?
 
-[theo-k18c050e2]
-theo: Keine Regel ohne Ausnahme. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehst du?
+[theo-k571c35d6]
+theo: Aufgepasst, hier ist es anders als sonst. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehst du?
 
 [theo-kde4ac400]
 theo: Du hast einen Freibauern. Schieb ihn vor.
@@ -15687,93 +15541,20 @@ theo: Du hast einen Freibauern. Schieb ihn vor.
 [theo-ka04c0532]
 theo: Jeder Schritt bringt den Bauern näher an die Umwandlung. Dein Gegner muss sich um ihn kümmern.
 
-[theo-k0d5ec44c]
-theo: Keine Regel ohne Ausnahme. Zähl vorher nach, ob dein Gegner schneller ist. Was ziehst du?
+[theo-k22c59f58]
+theo: Aufgepasst, hier ist es anders als sonst. Zähl vorher nach, ob dein Gegner schneller ist. Was ziehst du?
 
 [theo-k27253597]
 theo: Dein König steht jetzt im Quadrat des Bauern. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 
-[theo-k7f357b70]
-theo: Keine Regel ohne Ausnahme. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehst du?
+[theo-kb01a37dc]
+theo: Aufgepasst, hier ist es anders als sonst. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehst du?
 
-[theo-k08e1b552]
-theo: Genau. Hier war die Ausnahme besser als die Regel.
+[theo-kdcb39677]
+theo: Stark, du hast die Ausnahme erkannt!
 
-[theo-kac7b0fa3]
-theo: Zuerst ein Beispiel. Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne sie an den Rand zu stellen?
-
-[theo-kd2d370f2]
-zeigt: Zuerst ein Beispiel. Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
-theo: Zuerst ein Beispiel. Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier an, ohne deinen König zu schwächen.
-
-[theo-k028736c9]
-zeigt: Zuerst ein Beispiel. Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
-theo: Zuerst ein Beispiel. Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ungedeckt?
-
-[theo-kb1d2643e]
-zeigt: Zuerst ein Beispiel. Greif den Bauern auf d5 mit einem eigenen Bauern an.
-theo: Zuerst ein Beispiel. Greif den Bauern auf D fünf mit einem eigenen Bauern an.
-
-[theo-k5ee401be]
-theo: Zuerst ein Beispiel. Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
-
-[theo-k488e7f79]
-zeigt: Zuerst ein Beispiel. Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
-theo: Zuerst ein Beispiel. Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigur zum Zentrum hin.
-
-[theo-k22bb798a]
-zeigt: Zuerst ein Beispiel. Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
-theo: Zuerst ein Beispiel. Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
-
-[theo-kc0f69586]
-theo: Zuerst ein Beispiel. Welcher Zug bringt deinen König in Sicherheit?
-
-[theo-kfc791e7b]
-zeigt: Zuerst ein Beispiel. Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
-theo: Zuerst ein Beispiel. Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
-
-[theo-k371025ac]
-theo: Zuerst ein Beispiel. Es sind kaum noch Figuren da. Bring deinen König nach vorn.
-
-[theo-ke3a7410a]
-theo: Zuerst ein Beispiel. Der König steht am Rand. Setze ihn in einem Zug matt.
-
-[theo-kffc6ded0]
-theo: Zuerst ein Beispiel. Prüfe zuerst alle Schachgebote. Welches setzt matt?
-
-[theo-k5e1f4672]
-zeigt: Zuerst ein Beispiel. Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
-theo: Zuerst ein Beispiel. Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
-
-[theo-kd000e482]
-theo: Zuerst ein Beispiel. Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
-
-[theo-k8ace3a54]
-theo: Zuerst ein Beispiel. Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
-
-[theo-kfa353ae5]
-zeigt: Zuerst ein Beispiel. Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
-theo: Zuerst ein Beispiel. Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben stehen.
-
-[theo-kc873f629]
-theo: Zuerst ein Beispiel. Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
-
-[theo-k01c7272d]
-theo: Zuerst ein Beispiel. Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
-
-[theo-k40b98ca0]
-theo: Zuerst ein Beispiel. Du hast einen Springer mehr. Tausche jetzt die Türme.
-
-[theo-ke37c3867]
-zeigt: Zuerst ein Beispiel. Stell einen Springer so, dass er das Feld h2 deckt.
-theo: Zuerst ein Beispiel. Stell einen Springer so, dass er das Feld H zwei deckt.
-
-[theo-kceb77fb1]
-theo: Zuerst ein Beispiel. Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
-
-[theo-k1bb5a8ea]
-zeigt: Zuerst ein Beispiel. Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
-theo: Zuerst ein Beispiel. Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Quadrat.
+[theo-kadbdebe4]
+theo: Schau mir erst mal zu.
 
 [theo-k481f87fe]
 zeigt: Auf # wurde gerade geschlagen. Rechne zu Ende: Womit schlägst du dort zurück?
@@ -18185,8 +17966,8 @@ fridolin: Entscheiden Sie sich zuerst im Kopf. Welche Leichtfigur entwickeln Sie
 [fridolin-kb62b3790]
 fridolin: Ihre Figur ist im Spiel. Am Turnierbrett müssen Sie eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
 
-[fridolin-k378a65a4]
-fridolin: Beachten Sie: Wollen Sie eine Figur nur zurechtrücken, sagen Sie das vorher.
+[fridolin-kdd19f9bc]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Wollen Sie eine Figur nur zurechtrücken, sagen Sie das vorher.
 
 [fridolin-ke0639d4d]
 zeigt: Der weiße Springer greift e5 an. Decken Sie den Bauern oder greifen Sie e4 an, ohne Ihren König zu schwächen.
@@ -18196,8 +17977,8 @@ fridolin: Der weiße Springer greift E fünf an. Decken Sie den Bauern oder grei
 zeigt: Sie haben die Drohung gegen e5 erkannt. Ihr Zug deckt den Bauern oder greift selbst e4 an.
 fridolin: Sie haben die Drohung gegen E fünf erkannt. Ihr Zug deckt den Bauern oder greift selbst E vier an.
 
-[fridolin-k8570e7c8]
-fridolin: Beachten Sie: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+[fridolin-k4dbbbb70]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
 
 [fridolin-k8cddabb3]
 zeigt: Ihre Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
@@ -18207,8 +17988,8 @@ fridolin: Ihre Dame greift E fünf, F sieben und Ha sieben an. Welcher Bauer ist
 zeigt: Den Bauern e5 deckt niemand. Ihre Dame gewinnt ihn und gibt gleichzeitig Schach.
 fridolin: Den Bauern E fünf deckt niemand. Ihre Dame gewinnt ihn und gibt gleichzeitig Schach.
 
-[fridolin-kad0ad65c]
-fridolin: Beachten Sie: Eine ungedeckte Figur ist nicht immer in Gefahr.
+[fridolin-k4e2e2584]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Eine ungedeckte Figur ist nicht immer in Gefahr.
 
 [fridolin-k2015ecab]
 zeigt: Greifen Sie den Bauern auf d5 mit einem eigenen Bauern an.
@@ -18218,8 +17999,8 @@ fridolin: Greifen Sie den Bauern auf D fünf mit einem eigenen Bauern an.
 zeigt: Ihr Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 fridolin: Ihr Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 
-[fridolin-ka121e27a]
-fridolin: Beachten Sie: Auch Figuren aus der Ferne können auf die Mitte drücken.
+[fridolin-k547892d2]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Auch Figuren aus der Ferne können auf die Mitte drücken.
 
 [fridolin-k5a572f9b]
 fridolin: Bringen Sie eine weitere Leichtfigur zum Zentrum hin ins Spiel.
@@ -18227,8 +18008,8 @@ fridolin: Bringen Sie eine weitere Leichtfigur zum Zentrum hin ins Spiel.
 [fridolin-kc20b0ee5]
 fridolin: Zwei Ihrer Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
 
-[fridolin-k8984fa4d]
-fridolin: Beachten Sie: Können Sie sofort etwas gewinnen, tun Sie es.
+[fridolin-kce1c3b45]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Können Sie sofort etwas gewinnen, tun Sie es.
 
 [fridolin-k9a5a0bc0]
 zeigt: Ihr Springer steht schon gut auf f3. Entwickeln Sie eine andere Leichtfigur zum Zentrum hin.
@@ -18237,8 +18018,8 @@ fridolin: Ihr Springer steht schon gut auf F drei. Entwickeln Sie eine andere Le
 [fridolin-k1344b30b]
 fridolin: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte Sie diesen Vorsprung gekostet.
 
-[fridolin-kd027b4e5]
-fridolin: Beachten Sie: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+[fridolin-k586fb1ed]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Wird die Figur angegriffen, darf sie noch einmal ziehen.
 
 [fridolin-kf960f034]
 zeigt: Ihre Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
@@ -18248,8 +18029,8 @@ fridolin: Ihre Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Sprin
 zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer Ihre Dame. Müsste sie gleich wieder fliehen, würde Ihnen ein Zug zum Entwickeln fehlen.
 fridolin: Hier treffen weder D vier noch Springer F drei noch ein Läufer Ihre Dame. Müsste sie gleich wieder fliehen, würde Ihnen ein Zug zum Entwickeln fehlen.
 
-[fridolin-ka0902571]
-fridolin: Beachten Sie: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+[fridolin-kf0847d09]
+fridolin: Eine Anmerkung gestatten Sie mir noch. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
 
 [fridolin-k47ecd1e6]
 fridolin: Welcher Zug bringt Ihren König in Sicherheit?
@@ -18257,8 +18038,8 @@ fridolin: Welcher Zug bringt Ihren König in Sicherheit?
 [fridolin-kb96bf616]
 fridolin: Ihr König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
 
-[fridolin-kff826919]
-fridolin: Beachten Sie: Schauen Sie vorher, ob Ihre Rochadeseite schon angegriffen wird.
+[fridolin-kb8272ae1]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Schauen Sie vorher, ob Ihre Rochadeseite schon angegriffen wird.
 
 [fridolin-ke79ffd58]
 zeigt: Stellen Sie einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -18268,8 +18049,8 @@ fridolin: Stellen Sie einen Springer so, dass er zwei der Felder D vier, E vier,
 zeigt: Von hier wirkt Ihr Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
 fridolin: Von hier wirkt Ihr Springer auf zwei Zentrumsfelder. Auf A drei oder Ha drei würde er keines davon erreichen.
 
-[fridolin-k28ec4e86]
-fridolin: Beachten Sie: Am Rand ist der Springer gut, wenn er dort etwas droht.
+[fridolin-k59e76f7e]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Am Rand ist der Springer gut, wenn er dort etwas droht.
 
 [fridolin-ke61a3974]
 fridolin: Es sind kaum noch Figuren da. Bringen Sie Ihren König nach vorn.
@@ -18277,8 +18058,8 @@ fridolin: Es sind kaum noch Figuren da. Bringen Sie Ihren König nach vorn.
 [fridolin-k14828d6a]
 fridolin: Ihr König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
 
-[fridolin-ke7b98943]
-fridolin: Beachten Sie: Stehen noch Dame oder Türme auf dem Brett, achten Sie auf Matt.
+[fridolin-kec35160b]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Stehen noch Dame oder Türme auf dem Brett, achten Sie auf Matt.
 
 [fridolin-k9a9bb564]
 fridolin: Der König steht am Rand. Setzen Sie ihn in einem Zug matt.
@@ -18287,8 +18068,8 @@ fridolin: Der König steht am Rand. Setzen Sie ihn in einem Zug matt.
 zeigt: Der Turm gibt auf der achten Reihe Schach. Ihr König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
 fridolin: Der Turm gibt auf der achten Reihe Schach. Ihr König auf G sechs bewacht G sieben und Ha sieben. So bleibt kein Fluchtfeld.
 
-[fridolin-kbe3a3c5c]
-fridolin: Beachten Sie: Achten Sie vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+[fridolin-k9225f944]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Achten Sie vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
 
 [fridolin-kd40cf2d2]
 fridolin: Prüfen Sie zuerst alle Schachgebote. Welches setzt matt?
@@ -18297,8 +18078,8 @@ fridolin: Prüfen Sie zuerst alle Schachgebote. Welches setzt matt?
 zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
 fridolin: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
 
-[fridolin-kb6c72831]
-fridolin: Beachten Sie: Manchmal gewinnt auch ein ganz ruhiger Zug.
+[fridolin-k969ebbd9]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Manchmal gewinnt auch ein ganz ruhiger Zug.
 
 [fridolin-k933d55b3]
 zeigt: Weiß hat auf d5 geschlagen. Holen Sie sich den Bauern sofort zurück.
@@ -18308,8 +18089,8 @@ fridolin: Weiß hat auf D fünf geschlagen. Holen Sie sich den Bauern sofort zur
 zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechnen Sie weiter: Nach Sc3 muss Ihre Dame noch einmal ziehen.
 fridolin: Jeder hat einen Bauern verloren, das Material ist gleich. Rechnen Sie weiter: Nach Springer C drei muss Ihre Dame noch einmal ziehen.
 
-[fridolin-kcc076b60]
-fridolin: Beachten Sie: Ein Zug dazwischen kann die ganze Rechnung ändern.
+[fridolin-ke6bcbc08]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Ein Zug dazwischen kann die ganze Rechnung ändern.
 
 [fridolin-k9e1ff748]
 fridolin: Welchen Springer entwickeln Sie, ohne ihn an den Rand zu stellen?
@@ -18317,8 +18098,8 @@ fridolin: Welchen Springer entwickeln Sie, ohne ihn an den Rand zu stellen?
 [fridolin-k27e9714a]
 fridolin: Ihr Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
 
-[fridolin-kcd7d1f54]
-fridolin: Beachten Sie: Droht Ihr Läufer gerade etwas, darf er zuerst ziehen.
+[fridolin-k0f88b25c]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Droht Ihr Läufer gerade etwas, darf er zuerst ziehen.
 
 [fridolin-k60e40c6d]
 fridolin: Ihr Bauer steht im Zentrum. Entwickeln Sie jetzt einen Springer oder Läufer.
@@ -18326,8 +18107,8 @@ fridolin: Ihr Bauer steht im Zentrum. Entwickeln Sie jetzt einen Springer oder L
 [fridolin-k3bd62c86]
 fridolin: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
 
-[fridolin-k721911b2]
-fridolin: Beachten Sie: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+[fridolin-kb8e0aa3a]
+fridolin: Eine Anmerkung gestatten Sie mir noch. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
 
 [fridolin-k5095ee8c]
 zeigt: Bringen Sie eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
@@ -18336,8 +18117,8 @@ fridolin: Bringen Sie eine Figur ins Spiel. Die Bauern F zwei, G zwei und Ha zwe
 [fridolin-kd18cbd25]
 fridolin: Eine weitere Figur hilft mit. Die drei Bauern vor Ihrem König bleiben zusammen und lassen keine Lücke.
 
-[fridolin-k9cfd6929]
-fridolin: Beachten Sie: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+[fridolin-k7f8d0b61]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
 
 [fridolin-kedb909d7]
 fridolin: Zwischen Ihren Türmen steht noch eine Figur. Ziehen Sie sie von der Grundreihe weg.
@@ -18345,8 +18126,8 @@ fridolin: Zwischen Ihren Türmen steht noch eine Figur. Ziehen Sie sie von der G
 [fridolin-kf5676485]
 fridolin: Jetzt decken sich Ihre Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
 
-[fridolin-k60f1c540]
-fridolin: Beachten Sie: Droht Ihr Gegner etwas, geht das vor.
+[fridolin-k336f0ae8]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Droht Ihr Gegner etwas, geht das vor.
 
 [fridolin-ka3ec118b]
 fridolin: Stellen Sie Ihren Turm auf eine Linie, auf der kein Bauer steht.
@@ -18354,8 +18135,8 @@ fridolin: Stellen Sie Ihren Turm auf eine Linie, auf der kein Bauer steht.
 [fridolin-k117fe829]
 fridolin: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
 
-[fridolin-k8f02468f]
-fridolin: Beachten Sie: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+[fridolin-kcf8c9d57]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
 
 [fridolin-kd97ff6ee]
 fridolin: Sie haben einen Springer mehr. Tauschen Sie jetzt die Türme.
@@ -18363,8 +18144,8 @@ fridolin: Sie haben einen Springer mehr. Tauschen Sie jetzt die Türme.
 [fridolin-k14e29263]
 fridolin: Schwarz schlägt zurück, die Türme sind weg und Ihr Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
 
-[fridolin-k464d12a9]
-fridolin: Beachten Sie: Tauschen Sie nicht in ein Endspiel, das nur remis ist.
+[fridolin-k210a7fe1]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Tauschen Sie nicht in ein Endspiel, das nur remis ist.
 
 [fridolin-k6a62964c]
 zeigt: Stellen Sie einen Springer so, dass er das Feld h2 deckt.
@@ -18374,8 +18155,8 @@ fridolin: Stellen Sie einen Springer so, dass er das Feld Ha zwei deckt.
 zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort Ihren König.
 fridolin: Von F drei aus bewacht der Springer Ha zwei. Nach der kurzen Rochade schützt er dort Ihren König.
 
-[fridolin-k38abd14f]
-fridolin: Beachten Sie: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+[fridolin-k21e0c237]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
 
 [fridolin-k7b4b1483]
 fridolin: Ihrem Freibauern fehlt noch ein Feld. Bringen Sie ihn ans Ziel.
@@ -18383,8 +18164,8 @@ fridolin: Ihrem Freibauern fehlt noch ein Feld. Bringen Sie ihn ans Ziel.
 [fridolin-k95ea2606]
 fridolin: Ihr Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
 
-[fridolin-k3512510c]
-fridolin: Beachten Sie: Zählen Sie vorher nach, ob Ihr Gegner schneller ist.
+[fridolin-kb1b67364]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Zählen Sie vorher nach, ob Ihr Gegner schneller ist.
 
 [fridolin-kbfa02c9e]
 zeigt: Der Bauer auf b4 will nach b1. Treten Sie mit Ihrem König in sein Quadrat.
@@ -18394,8 +18175,8 @@ fridolin: Der Bauer auf B vier will nach B eins. Treten Sie mit Ihrem König in 
 zeigt: Ihr König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holen Sie ihn rechtzeitig ein.
 fridolin: Ihr König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holen Sie ihn rechtzeitig ein.
 
-[fridolin-kbdf0f7b8]
-fridolin: Beachten Sie: Achten Sie darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+[fridolin-k098dad20]
+fridolin: Eine Anmerkung gestatten Sie mir noch. Achten Sie darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
 
 [fridolin-k98b659e2]
 fridolin: Sie können auf verschiedene Arten schlagen. Entscheiden Sie sich zuerst im Kopf: Welcher Schlag ist gut?
@@ -18403,8 +18184,8 @@ fridolin: Sie können auf verschiedene Arten schlagen. Entscheiden Sie sich zuer
 [fridolin-k6b68e76f]
 fridolin: Gut entschieden. Am Turnierbrett müssen Sie eine berührte Figur ziehen. Deshalb kommt erst das Denken und dann der Griff.
 
-[fridolin-kbb57654a]
-fridolin: Keine Regel ohne Ausnahme. Wollen Sie eine Figur nur zurechtrücken, sagen Sie das vorher. Was ziehen Sie?
+[fridolin-k8c56dd23]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Wollen Sie eine Figur nur zurechtrücken, sagen Sie das vorher. Was ziehen Sie?
 
 [fridolin-kbf36192a]
 fridolin: Ihr Gegner hat gerade gezogen. Was droht er jetzt? Verhindern Sie es.
@@ -18412,8 +18193,8 @@ fridolin: Ihr Gegner hat gerade gezogen. Was droht er jetzt? Verhindern Sie es.
 [fridolin-k2568fb9c]
 fridolin: Du hast gesehen, was Ihr Gegner vorhatte. Jetzt klappt es nicht mehr.
 
-[fridolin-k416dc1c2]
-fridolin: Keine Regel ohne Ausnahme. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehen Sie?
+[fridolin-ke2f009a7]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehen Sie?
 
 [fridolin-k22e862c8]
 fridolin: Eine gegnerische Figur ist ungedeckt. Finden Sie sie und holen Sie sie sich.
@@ -18421,8 +18202,8 @@ fridolin: Eine gegnerische Figur ist ungedeckt. Finden Sie sie und holen Sie sie
 [fridolin-k78ef757e]
 fridolin: Diese Figur hat niemand gedeckt. Sie gewinnen sie, ohne etwas dafür zu geben.
 
-[fridolin-kdf02c082]
-fridolin: Keine Regel ohne Ausnahme. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehen Sie?
+[fridolin-ke6213d7d]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehen Sie?
 
 [fridolin-k080abba0]
 fridolin: Ziehen Sie einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
@@ -18430,8 +18211,8 @@ fridolin: Ziehen Sie einen Bauern in die Mitte oder so, dass er dort ein Feld an
 [fridolin-kadc394c1]
 fridolin: Ihr Bauer macht Druck auf die Mitte. Von dort erreichen Ihre Figuren jede Seite am schnellsten.
 
-[fridolin-k49d63ea8]
-fridolin: Keine Regel ohne Ausnahme. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehen Sie?
+[fridolin-k6ccd5d6b]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehen Sie?
 
 [fridolin-k06e996a2]
 fridolin: Bringen Sie einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
@@ -18439,8 +18220,8 @@ fridolin: Bringen Sie einen Springer oder Läufer ins Spiel, aber nicht an den R
 [fridolin-k87c13088]
 fridolin: Eine Figur mehr ist im Spiel. Mit mehreren Figuren greift es sich leichter an.
 
-[fridolin-ke902275b]
-fridolin: Keine Regel ohne Ausnahme. Können Sie sofort etwas gewinnen, tun Sie es. Was ziehen Sie?
+[fridolin-k0af73178]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Können Sie sofort etwas gewinnen, tun Sie es. Was ziehen Sie?
 
 [fridolin-k63d8fcbe]
 fridolin: Lassen Sie stehen, was schon im Spiel ist. Entwickeln Sie einen neuen Springer oder Läufer, aber nicht an den Rand.
@@ -18448,8 +18229,8 @@ fridolin: Lassen Sie stehen, was schon im Spiel ist. Entwickeln Sie einen neuen 
 [fridolin-k9b9a8d32]
 fridolin: Wieder ist eine Figur mehr im Spiel. Ein zweiter Zug mit derselben Figur hätte Zeit gekostet.
 
-[fridolin-k036f12df]
-fridolin: Keine Regel ohne Ausnahme. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehen Sie?
+[fridolin-k8d83eeb0]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehen Sie?
 
 [fridolin-ke7cb3d87]
 fridolin: Ihre Dame ist angegriffen. Ziehen Sie sie dorthin, wo keine andere Figur sie gleich wieder jagt.
@@ -18457,11 +18238,11 @@ fridolin: Ihre Dame ist angegriffen. Ziehen Sie sie dorthin, wo keine andere Fig
 [fridolin-kad9cb877]
 fridolin: Hier kann keine andere Figur Ihre Dame gleich wieder angreifen. So verlieren Sie keine Zeit.
 
-[fridolin-k72d09d1f]
-fridolin: Keine Regel ohne Ausnahme. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehen Sie?
+[fridolin-k380e21f8]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehen Sie?
 
-[fridolin-k5f175fe7]
-fridolin: Keine Regel ohne Ausnahme. Schauen Sie vorher, ob Ihre Rochadeseite schon angegriffen wird. Was ziehen Sie?
+[fridolin-ka5aeac3c]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Schauen Sie vorher, ob Ihre Rochadeseite schon angegriffen wird. Was ziehen Sie?
 
 [fridolin-k8fc82ff4]
 zeigt: Stellen Sie einen Springer in die Mitte oder so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -18470,8 +18251,8 @@ fridolin: Stellen Sie einen Springer in die Mitte oder so, dass er zwei der Feld
 [fridolin-ka9c27244]
 fridolin: Von hier wirkt Ihr Springer in die Mitte. Am Rand hätte er höchstens halb so viele Felder.
 
-[fridolin-ka7738d58]
-fridolin: Keine Regel ohne Ausnahme. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehen Sie?
+[fridolin-k832bf36d]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehen Sie?
 
 [fridolin-k17e27398]
 fridolin: Es sind nur noch wenige Figuren da. Ziehen Sie Ihren König Richtung Mitte.
@@ -18479,47 +18260,47 @@ fridolin: Es sind nur noch wenige Figuren da. Ziehen Sie Ihren König Richtung M
 [fridolin-kd2a3305d]
 fridolin: Im Endspiel ist Ihr König eine starke Figur. In der Mitte ist er überall schnell zur Stelle.
 
-[fridolin-k2e6c3a61]
-fridolin: Keine Regel ohne Ausnahme. Stehen noch Dame oder Türme auf dem Brett, achten Sie auf Matt. Was ziehen Sie?
+[fridolin-k52312a9e]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Stehen noch Dame oder Türme auf dem Brett, achten Sie auf Matt. Was ziehen Sie?
 
 [fridolin-k1197412c]
 fridolin: Am Rand hat der König weniger Fluchtfelder. Hier bleibt ihm keins mehr.
 
-[fridolin-k4a81caf2]
-fridolin: Keine Regel ohne Ausnahme. Achten Sie vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehen Sie?
+[fridolin-ke1edbfd7]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Achten Sie vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehen Sie?
 
 [fridolin-k22cf0400]
 fridolin: Auf ein Schach muss Ihr Gegner antworten. Deshalb lohnt es sich, alle Schachgebote zuerst anzusehen.
 
-[fridolin-k0a2b45bb]
-fridolin: Keine Regel ohne Ausnahme. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehen Sie?
+[fridolin-kc6fe34a2]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehen Sie?
 
 [fridolin-k14d5a307]
 fridolin: Sie haben bis zum letzten Schlag gerechnet. Erst dann steht fest, wer etwas gewonnen hat.
 
-[fridolin-k88de9fbe]
-fridolin: Keine Regel ohne Ausnahme. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehen Sie?
+[fridolin-kb32b48e3]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehen Sie?
 
-[fridolin-k66ba4fca]
-fridolin: Keine Regel ohne Ausnahme. Droht Ihr Läufer gerade etwas, darf er zuerst ziehen. Was ziehen Sie?
+[fridolin-kab544349]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Droht Ihr Läufer gerade etwas, darf er zuerst ziehen. Was ziehen Sie?
 
 [fridolin-kd231613d]
 fridolin: Ziehen Sie jetzt keinen Bauern. Entwickeln Sie einen Springer oder Läufer.
 
-[fridolin-k71ad2148]
-fridolin: Keine Regel ohne Ausnahme. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehen Sie?
+[fridolin-ke16271b9]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehen Sie?
 
 [fridolin-k7ada7a3f]
 fridolin: Geben Sie einer Figur von der Grundreihe einen besseren Platz. Die drei Bauern vor Ihrem König bleiben stehen.
 
-[fridolin-kac45e3ef]
-fridolin: Keine Regel ohne Ausnahme. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehen Sie?
+[fridolin-ke2e06516]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehen Sie?
 
-[fridolin-k74660cca]
-fridolin: Keine Regel ohne Ausnahme. Droht Ihr Gegner etwas, geht das vor. Was ziehen Sie?
+[fridolin-k0344040f]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Droht Ihr Gegner etwas, geht das vor. Was ziehen Sie?
 
-[fridolin-kc875b14d]
-fridolin: Keine Regel ohne Ausnahme. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehen Sie?
+[fridolin-k08d44690]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehen Sie?
 
 [fridolin-k782dc895]
 fridolin: Sie haben mehr Material. Tauschen Sie eine Figur gegen eine gleich starke.
@@ -18527,11 +18308,11 @@ fridolin: Sie haben mehr Material. Tauschen Sie eine Figur gegen eine gleich sta
 [fridolin-k789f3b40]
 fridolin: Ihr Vorsprung bleibt, und Ihr Gegner hat weniger Figuren für einen Angriff.
 
-[fridolin-kf45618df]
-fridolin: Keine Regel ohne Ausnahme. Tauschen Sie nicht in ein Endspiel, das nur remis ist. Was ziehen Sie?
+[fridolin-k02aca4b8]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Tauschen Sie nicht in ein Endspiel, das nur remis ist. Was ziehen Sie?
 
-[fridolin-kf82ad1d1]
-fridolin: Keine Regel ohne Ausnahme. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehen Sie?
+[fridolin-kc30e7a30]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehen Sie?
 
 [fridolin-k1e604b2f]
 fridolin: Sie haben einen Freibauern. Schieben Sie ihn vor.
@@ -18539,93 +18320,20 @@ fridolin: Sie haben einen Freibauern. Schieben Sie ihn vor.
 [fridolin-k5f68bb08]
 fridolin: Jeder Schritt bringt den Bauern näher an die Umwandlung. Ihr Gegner muss sich um ihn kümmern.
 
-[fridolin-k35aa3f66]
-fridolin: Keine Regel ohne Ausnahme. Zählen Sie vorher nach, ob Ihr Gegner schneller ist. Was ziehen Sie?
+[fridolin-k688c921b]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Zählen Sie vorher nach, ob Ihr Gegner schneller ist. Was ziehen Sie?
 
 [fridolin-kcf25a5bb]
 fridolin: Ihr König steht jetzt im Quadrat des Bauern. Läuft der Bauer los, holen Sie ihn rechtzeitig ein.
 
-[fridolin-k69d063f2]
-fridolin: Keine Regel ohne Ausnahme. Achten Sie darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehen Sie?
+[fridolin-kd0b378ad]
+fridolin: Keine Regel ohne Ausnahme, auch bei mir nicht. Achten Sie darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehen Sie?
 
-[fridolin-kdf378d41]
-fridolin: Genau. Hier war die Ausnahme besser als die Regel.
+[fridolin-ke3aabb49]
+fridolin: Richtig. Hier durfte man von der Regel abweichen.
 
-[fridolin-k8437de93]
-fridolin: Zuerst ein Beispiel. Entscheiden Sie sich zuerst im Kopf. Welche Leichtfigur entwickeln Sie, ohne sie an den Rand zu stellen?
-
-[fridolin-kfd1f0acf]
-zeigt: Zuerst ein Beispiel. Der weiße Springer greift e5 an. Decken Sie den Bauern oder greifen Sie e4 an, ohne Ihren König zu schwächen.
-fridolin: Zuerst ein Beispiel. Der weiße Springer greift E fünf an. Decken Sie den Bauern oder greifen Sie E vier an, ohne Ihren König zu schwächen.
-
-[fridolin-k8a680eed]
-zeigt: Zuerst ein Beispiel. Ihre Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
-fridolin: Zuerst ein Beispiel. Ihre Dame greift E fünf, F sieben und Ha sieben an. Welcher Bauer ist ungedeckt?
-
-[fridolin-k45ad6d95]
-zeigt: Zuerst ein Beispiel. Greifen Sie den Bauern auf d5 mit einem eigenen Bauern an.
-fridolin: Zuerst ein Beispiel. Greifen Sie den Bauern auf D fünf mit einem eigenen Bauern an.
-
-[fridolin-kad15b655]
-fridolin: Zuerst ein Beispiel. Bringen Sie eine weitere Leichtfigur zum Zentrum hin ins Spiel.
-
-[fridolin-kc902fd3a]
-zeigt: Zuerst ein Beispiel. Ihr Springer steht schon gut auf f3. Entwickeln Sie eine andere Leichtfigur zum Zentrum hin.
-fridolin: Zuerst ein Beispiel. Ihr Springer steht schon gut auf F drei. Entwickeln Sie eine andere Leichtfigur zum Zentrum hin.
-
-[fridolin-k77634916]
-zeigt: Zuerst ein Beispiel. Ihre Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
-fridolin: Zuerst ein Beispiel. Ihre Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
-
-[fridolin-keb7fd648]
-fridolin: Zuerst ein Beispiel. Welcher Zug bringt Ihren König in Sicherheit?
-
-[fridolin-kb46c7abe]
-zeigt: Zuerst ein Beispiel. Stellen Sie einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
-fridolin: Zuerst ein Beispiel. Stellen Sie einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
-
-[fridolin-kbd59a9de]
-fridolin: Zuerst ein Beispiel. Es sind kaum noch Figuren da. Bringen Sie Ihren König nach vorn.
-
-[fridolin-kd0bd2fe6]
-fridolin: Zuerst ein Beispiel. Der König steht am Rand. Setzen Sie ihn in einem Zug matt.
-
-[fridolin-k21b181f8]
-fridolin: Zuerst ein Beispiel. Prüfen Sie zuerst alle Schachgebote. Welches setzt matt?
-
-[fridolin-k1eb6a599]
-zeigt: Zuerst ein Beispiel. Weiß hat auf d5 geschlagen. Holen Sie sich den Bauern sofort zurück.
-fridolin: Zuerst ein Beispiel. Weiß hat auf D fünf geschlagen. Holen Sie sich den Bauern sofort zurück.
-
-[fridolin-k17575d5e]
-fridolin: Zuerst ein Beispiel. Welchen Springer entwickeln Sie, ohne ihn an den Rand zu stellen?
-
-[fridolin-k81a0fd93]
-fridolin: Zuerst ein Beispiel. Ihr Bauer steht im Zentrum. Entwickeln Sie jetzt einen Springer oder Läufer.
-
-[fridolin-kad5d4742]
-zeigt: Zuerst ein Beispiel. Bringen Sie eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
-fridolin: Zuerst ein Beispiel. Bringen Sie eine Figur ins Spiel. Die Bauern F zwei, G zwei und Ha zwei bleiben stehen.
-
-[fridolin-k707f8e35]
-fridolin: Zuerst ein Beispiel. Zwischen Ihren Türmen steht noch eine Figur. Ziehen Sie sie von der Grundreihe weg.
-
-[fridolin-ka88eda35]
-fridolin: Zuerst ein Beispiel. Stellen Sie Ihren Turm auf eine Linie, auf der kein Bauer steht.
-
-[fridolin-kb26f503c]
-fridolin: Zuerst ein Beispiel. Sie haben einen Springer mehr. Tauschen Sie jetzt die Türme.
-
-[fridolin-k78769ff6]
-zeigt: Zuerst ein Beispiel. Stellen Sie einen Springer so, dass er das Feld h2 deckt.
-fridolin: Zuerst ein Beispiel. Stellen Sie einen Springer so, dass er das Feld Ha zwei deckt.
-
-[fridolin-k735eb2f5]
-fridolin: Zuerst ein Beispiel. Ihrem Freibauern fehlt noch ein Feld. Bringen Sie ihn ans Ziel.
-
-[fridolin-k403f2ae8]
-zeigt: Zuerst ein Beispiel. Der Bauer auf b4 will nach b1. Treten Sie mit Ihrem König in sein Quadrat.
-fridolin: Zuerst ein Beispiel. Der Bauer auf B vier will nach B eins. Treten Sie mit Ihrem König in sein Quadrat.
+[fridolin-k4b42795c]
+fridolin: Ich zeige es Ihnen einmal. Wirklich nur einmal.
 
 [fridolin-kdedef178]
 zeigt: Auf # wurde gerade geschlagen. Rechnen Sie zu Ende: Womit schlagen Sie dort zurück?
@@ -21037,8 +20745,8 @@ irina: Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne s
 [irina-k37bb1fe8]
 irina: Deine Figur ist im Spiel. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb fällt die Entscheidung vor dem Griff.
 
-[irina-k6a7bc4af]
-irina: Beachte: Willst du eine Figur nur zurechtrücken, sag das vorher.
+[irina-k897d5c91]
+irina: Noch etwas. Willst du eine Figur nur zurechtrücken, sag das vorher.
 
 [irina-kab2aecf9]
 zeigt: Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
@@ -21048,8 +20756,8 @@ irina: Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier
 zeigt: Du hast die Drohung gegen e5 erkannt. Dein Zug deckt den Bauern oder greift selbst e4 an.
 irina: Du hast die Drohung gegen E fünf erkannt. Dein Zug deckt den Bauern oder greift selbst E vier an.
 
-[irina-k38437fef]
-irina: Beachte: Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
+[irina-kdc7a7f59]
+irina: Noch etwas. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist.
 
 [irina-k7420ef2c]
 zeigt: Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
@@ -21059,8 +20767,8 @@ irina: Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist un
 zeigt: Den Bauern e5 deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
 irina: Den Bauern E fünf deckt niemand. Deine Dame gewinnt ihn und gibt gleichzeitig Schach.
 
-[irina-k7fdeaded]
-irina: Beachte: Eine ungedeckte Figur ist nicht immer in Gefahr.
+[irina-k54e39e3b]
+irina: Noch etwas. Eine ungedeckte Figur ist nicht immer in Gefahr.
 
 [irina-kb22680f3]
 zeigt: Greif den Bauern auf d5 mit einem eigenen Bauern an.
@@ -21070,8 +20778,8 @@ irina: Greif den Bauern auf D fünf mit einem eigenen Bauern an.
 zeigt: Dein Bauer greift d5 an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 irina: Dein Bauer greift D fünf an. Schwarz muss sich jetzt um sein Zentrum kümmern.
 
-[irina-k6af4b2d3]
-irina: Beachte: Auch Figuren aus der Ferne können auf die Mitte drücken.
+[irina-k6a23a831]
+irina: Noch etwas. Auch Figuren aus der Ferne können auf die Mitte drücken.
 
 [irina-k7a03658b]
 irina: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
@@ -21079,8 +20787,8 @@ irina: Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
 [irina-k6cb30bb8]
 irina: Zwei deiner Figuren sind jetzt im Spiel. Einen Angriff mit nur einer Figur wehrt der Gegner leicht ab.
 
-[irina-k004d2759]
-irina: Beachte: Kannst du sofort etwas gewinnen, tu es.
+[irina-k48fe62d7]
+irina: Noch etwas. Kannst du sofort etwas gewinnen, tu es.
 
 [irina-k0bfc12c4]
 zeigt: Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
@@ -21089,8 +20797,8 @@ irina: Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfig
 [irina-k9e3ccd92]
 irina: Jetzt sind zwei Figuren entwickelt. Ein zweiter Zug mit dem Springer hätte dich diesen Vorsprung gekostet.
 
-[irina-k48becf38]
-irina: Beachte: Wird die Figur angegriffen, darf sie noch einmal ziehen.
+[irina-k5289376a]
+irina: Noch etwas. Wird die Figur angegriffen, darf sie noch einmal ziehen.
 
 [irina-k2c283c21]
 zeigt: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
@@ -21100,8 +20808,8 @@ irina: Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springe
 zeigt: Hier treffen weder d4 noch Sf3 noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
 irina: Hier treffen weder D vier noch Springer F drei noch ein Läufer deine Dame. Müsste sie gleich wieder fliehen, würde dir ein Zug zum Entwickeln fehlen.
 
-[irina-k98a48550]
-irina: Beachte: In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
+[irina-k574d1b6e]
+irina: Noch etwas. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung.
 
 [irina-k133b55ab]
 irina: Welcher Zug bringt deinen König in Sicherheit?
@@ -21109,8 +20817,8 @@ irina: Welcher Zug bringt deinen König in Sicherheit?
 [irina-k7d3e2331]
 irina: Dein König steht hinter seinen Bauern. Mit demselben Zug kommt auch der Turm näher ins Spiel.
 
-[irina-k9db7ea6f]
-irina: Beachte: Schau vorher, ob deine Rochadeseite schon angegriffen wird.
+[irina-k166e1921]
+irina: Noch etwas. Schau vorher, ob deine Rochadeseite schon angegriffen wird.
 
 [irina-k16193770]
 zeigt: Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -21120,8 +20828,8 @@ irina: Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf 
 zeigt: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf a3 oder h3 würde er keines davon erreichen.
 irina: Von hier wirkt dein Springer auf zwei Zentrumsfelder. Auf A drei oder H drei würde er keines davon erreichen.
 
-[irina-k287ed88d]
-irina: Beachte: Am Rand ist der Springer gut, wenn er dort etwas droht.
+[irina-k60bc344f]
+irina: Noch etwas. Am Rand ist der Springer gut, wenn er dort etwas droht.
 
 [irina-k2230ef13]
 irina: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
@@ -21129,8 +20837,8 @@ irina: Es sind kaum noch Figuren da. Bring deinen König nach vorn.
 [irina-k373551bb]
 irina: Dein König hilft jetzt mit und kann den Bauern begleiten. Schwarz hat keine Figuren mehr, die ihn mattsetzen.
 
-[irina-k93fb2ee9]
-irina: Beachte: Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
+[irina-ke1974b3b]
+irina: Noch etwas. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt.
 
 [irina-k691d7b6d]
 irina: Der König steht am Rand. Setze ihn in einem Zug matt.
@@ -21139,8 +20847,8 @@ irina: Der König steht am Rand. Setze ihn in einem Zug matt.
 zeigt: Der Turm gibt auf der achten Reihe Schach. Dein König auf g6 bewacht g7 und h7. So bleibt kein Fluchtfeld.
 irina: Der Turm gibt auf der achten Reihe Schach. Dein König auf G sechs bewacht G sieben und H sieben. So bleibt kein Fluchtfeld.
 
-[irina-ke4a221da]
-irina: Beachte: Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
+[irina-k2891c7e4]
+irina: Noch etwas. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach.
 
 [irina-kbdc2fdaf]
 irina: Prüfe zuerst alle Schachgebote. Welches setzt matt?
@@ -21149,8 +20857,8 @@ irina: Prüfe zuerst alle Schachgebote. Welches setzt matt?
 zeigt: Die Dame schlägt auf f7 und setzt matt. Der Läufer auf c4 deckt sie, deshalb darf der König nicht schlagen.
 irina: Die Dame schlägt auf F sieben und setzt matt. Der Läufer auf C vier deckt sie, deshalb darf der König nicht schlagen.
 
-[irina-ke3ee2312]
-irina: Beachte: Manchmal gewinnt auch ein ganz ruhiger Zug.
+[irina-ka9cbad4c]
+irina: Noch etwas. Manchmal gewinnt auch ein ganz ruhiger Zug.
 
 [irina-kb6a32df5]
 zeigt: Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
@@ -21160,8 +20868,8 @@ irina: Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
 zeigt: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Sc3 muss deine Dame noch einmal ziehen.
 irina: Jeder hat einen Bauern verloren, das Material ist gleich. Rechne weiter: Nach Springer C drei muss deine Dame noch einmal ziehen.
 
-[irina-kf70a171b]
-irina: Beachte: Ein Zug dazwischen kann die ganze Rechnung ändern.
+[irina-kfdf48de9]
+irina: Noch etwas. Ein Zug dazwischen kann die ganze Rechnung ändern.
 
 [irina-kddd6c403]
 irina: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
@@ -21169,8 +20877,8 @@ irina: Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
 [irina-kd2764d65]
 irina: Dein Springer ist im Spiel. Er kommt nur langsam voran, deshalb lohnt sich ein früher Start.
 
-[irina-k5d3a65c0]
-irina: Beachte: Droht dein Läufer gerade etwas, darf er zuerst ziehen.
+[irina-kd86dab5a]
+irina: Noch etwas. Droht dein Läufer gerade etwas, darf er zuerst ziehen.
 
 [irina-k7fb8d00d]
 irina: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
@@ -21178,8 +20886,8 @@ irina: Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
 [irina-kd6fc0a5e]
 irina: Eine Figur mehr ist im Spiel. Bauern können nie zurück, deshalb braucht jeder Bauernzug einen guten Grund.
 
-[irina-k03010639]
-irina: Beachte: In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
+[irina-kdbbc9767]
+irina: Noch etwas. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan.
 
 [irina-kae7dcb9c]
 zeigt: Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
@@ -21188,8 +20896,8 @@ irina: Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben 
 [irina-kc2ac2e16]
 irina: Eine weitere Figur hilft mit. Die drei Bauern vor deinem König bleiben zusammen und lassen keine Lücke.
 
-[irina-k76acba26]
-irina: Beachte: Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
+[irina-k82537e9c]
+irina: Noch etwas. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig.
 
 [irina-k9aaeced8]
 irina: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
@@ -21197,8 +20905,8 @@ irina: Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreih
 [irina-k7fd969a2]
 irina: Jetzt decken sich deine Türme gegenseitig. Jeder von ihnen kann eine Linie in der Mitte übernehmen.
 
-[irina-k2a7d960c]
-irina: Beachte: Droht dein Gegner etwas, geht das vor.
+[irina-k08fc53da]
+irina: Noch etwas. Droht dein Gegner etwas, geht das vor.
 
 [irina-k91751538]
 irina: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
@@ -21206,8 +20914,8 @@ irina: Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
 [irina-kd2192b61]
 irina: Kein Bauer versperrt dem Turm den Weg. Er wirkt jetzt bis tief in die gegnerische Stellung.
 
-[irina-kb83f8118]
-irina: Beachte: Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
+[irina-k423d667e]
+irina: Noch etwas. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm.
 
 [irina-kb6ea6c33]
 irina: Du hast einen Springer mehr. Tausche jetzt die Türme.
@@ -21215,8 +20923,8 @@ irina: Du hast einen Springer mehr. Tausche jetzt die Türme.
 [irina-kecb43c28]
 irina: Schwarz schlägt zurück, die Türme sind weg und dein Springer bleibt übrig. Je weniger Figuren da sind, desto mehr zählt er.
 
-[irina-kebc0f14f]
-irina: Beachte: Tausche nicht in ein Endspiel, das nur remis ist.
+[irina-kedf0bd19]
+irina: Noch etwas. Tausche nicht in ein Endspiel, das nur remis ist.
 
 [irina-k69347ce4]
 zeigt: Stell einen Springer so, dass er das Feld h2 deckt.
@@ -21226,8 +20934,8 @@ irina: Stell einen Springer so, dass er das Feld H zwei deckt.
 zeigt: Von f3 aus bewacht der Springer h2. Nach der kurzen Rochade schützt er dort deinen König.
 irina: Von F drei aus bewacht der Springer H zwei. Nach der kurzen Rochade schützt er dort deinen König.
 
-[irina-k0021cb38]
-irina: Beachte: Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
+[irina-k57a0263a]
+irina: Noch etwas. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich.
 
 [irina-k9222dbf6]
 irina: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
@@ -21235,8 +20943,8 @@ irina: Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
 [irina-kcc3a08eb]
 irina: Dein Bauer ist umgewandelt. Der schwarze König war zu weit weg, um ihn aufzuhalten.
 
-[irina-k3eb202d6]
-irina: Beachte: Zähl vorher nach, ob dein Gegner schneller ist.
+[irina-kc74adb44]
+irina: Noch etwas. Zähl vorher nach, ob dein Gegner schneller ist.
 
 [irina-ked654853]
 zeigt: Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
@@ -21246,8 +20954,8 @@ irina: Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Qu
 zeigt: Dein König steht im Quadrat b4, e4, e1, b1. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 irina: Dein König steht im Quadrat B vier, E vier, E eins, B eins. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 
-[irina-k7182463a]
-irina: Beachte: Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
+[irina-kb7d0c600]
+irina: Noch etwas. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann.
 
 [irina-k11caa354]
 irina: Du kannst auf verschiedene Arten schlagen. Entscheide dich zuerst im Kopf: Welcher Schlag ist gut?
@@ -21255,8 +20963,8 @@ irina: Du kannst auf verschiedene Arten schlagen. Entscheide dich zuerst im Kopf
 [irina-ke65788d8]
 irina: Gut entschieden. Am Turnierbrett musst du eine berührte Figur ziehen. Deshalb kommt erst das Denken und dann der Griff.
 
-[irina-k2a7b9730]
-irina: Keine Regel ohne Ausnahme. Willst du eine Figur nur zurechtrücken, sag das vorher. Was ziehst du?
+[irina-k5923d9ae]
+irina: Das hier ist eine Ausnahme. Willst du eine Figur nur zurechtrücken, sag das vorher. Dein Zug.
 
 [irina-k9d619e9d]
 irina: Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es.
@@ -21264,8 +20972,8 @@ irina: Dein Gegner hat gerade gezogen. Was droht er jetzt? Verhindere es.
 [irina-k46400665]
 irina: Du hast gesehen, was dein Gegner vorhatte. Jetzt klappt es nicht mehr.
 
-[irina-kfe9f576e]
-irina: Keine Regel ohne Ausnahme. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Was ziehst du?
+[irina-k518e6a54]
+irina: Das hier ist eine Ausnahme. Manchmal sieht es nur nach einem Angriff aus, weil die Figur gefesselt ist. Dein Zug.
 
 [irina-k6a9b5cc1]
 irina: Eine gegnerische Figur ist ungedeckt. Finde sie und hol sie dir.
@@ -21273,8 +20981,8 @@ irina: Eine gegnerische Figur ist ungedeckt. Finde sie und hol sie dir.
 [irina-ka490a1b0]
 irina: Diese Figur hat niemand gedeckt. Du gewinnst sie, ohne etwas dafür zu geben.
 
-[irina-k4441df2e]
-irina: Keine Regel ohne Ausnahme. Eine ungedeckte Figur ist nicht immer in Gefahr. Was ziehst du?
+[irina-k1deaf7c8]
+irina: Das hier ist eine Ausnahme. Eine ungedeckte Figur ist nicht immer in Gefahr. Dein Zug.
 
 [irina-k434036d8]
 irina: Zieh einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
@@ -21282,8 +20990,8 @@ irina: Zieh einen Bauern in die Mitte oder so, dass er dort ein Feld angreift.
 [irina-k816a116f]
 irina: Dein Bauer macht Druck auf die Mitte. Von dort erreichen deine Figuren jede Seite am schnellsten.
 
-[irina-kb150456c]
-irina: Keine Regel ohne Ausnahme. Auch Figuren aus der Ferne können auf die Mitte drücken. Was ziehst du?
+[irina-k626eae66]
+irina: Das hier ist eine Ausnahme. Auch Figuren aus der Ferne können auf die Mitte drücken. Dein Zug.
 
 [irina-kc317e2b2]
 irina: Bring einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
@@ -21291,8 +20999,8 @@ irina: Bring einen Springer oder Läufer ins Spiel, aber nicht an den Rand.
 [irina-k36cc9360]
 irina: Eine Figur mehr ist im Spiel. Mit mehreren Figuren greift es sich leichter an.
 
-[irina-kd9117af0]
-irina: Keine Regel ohne Ausnahme. Kannst du sofort etwas gewinnen, tu es. Was ziehst du?
+[irina-keecb7412]
+irina: Das hier ist eine Ausnahme. Kannst du sofort etwas gewinnen, tu es. Dein Zug.
 
 [irina-k909228f1]
 irina: Lass stehen, was schon im Spiel ist. Entwickle einen neuen Springer oder Läufer, aber nicht an den Rand.
@@ -21300,8 +21008,8 @@ irina: Lass stehen, was schon im Spiel ist. Entwickle einen neuen Springer oder 
 [irina-kbbec878a]
 irina: Wieder ist eine Figur mehr im Spiel. Ein zweiter Zug mit derselben Figur hätte Zeit gekostet.
 
-[irina-k2a0eb571]
-irina: Keine Regel ohne Ausnahme. Wird die Figur angegriffen, darf sie noch einmal ziehen. Was ziehst du?
+[irina-k95da3b85]
+irina: Das hier ist eine Ausnahme. Wird die Figur angegriffen, darf sie noch einmal ziehen. Dein Zug.
 
 [irina-k893928ec]
 irina: Deine Dame ist angegriffen. Zieh sie dorthin, wo keine andere Figur sie gleich wieder jagt.
@@ -21309,11 +21017,11 @@ irina: Deine Dame ist angegriffen. Zieh sie dorthin, wo keine andere Figur sie g
 [irina-kdfc2d374]
 irina: Hier kann keine andere Figur deine Dame gleich wieder angreifen. So verlierst du keine Zeit.
 
-[irina-k38eca481]
-irina: Keine Regel ohne Ausnahme. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Was ziehst du?
+[irina-k161f3981]
+irina: Das hier ist eine Ausnahme. In der Skandinavischen Verteidigung schlägt die Dame früh zurück. Das ist in Ordnung. Dein Zug.
 
-[irina-kc10dddba]
-irina: Keine Regel ohne Ausnahme. Schau vorher, ob deine Rochadeseite schon angegriffen wird. Was ziehst du?
+[irina-k919ab0e8]
+irina: Das hier ist eine Ausnahme. Schau vorher, ob deine Rochadeseite schon angegriffen wird. Dein Zug.
 
 [irina-k4bf863cc]
 zeigt: Stell einen Springer in die Mitte oder so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
@@ -21322,8 +21030,8 @@ irina: Stell einen Springer in die Mitte oder so, dass er zwei der Felder D vier
 [irina-k080cfa21]
 irina: Von hier wirkt dein Springer in die Mitte. Am Rand hätte er höchstens halb so viele Felder.
 
-[irina-kf7ae611c]
-irina: Keine Regel ohne Ausnahme. Am Rand ist der Springer gut, wenn er dort etwas droht. Was ziehst du?
+[irina-k662621b2]
+irina: Das hier ist eine Ausnahme. Am Rand ist der Springer gut, wenn er dort etwas droht. Dein Zug.
 
 [irina-k29e7e46d]
 irina: Es sind nur noch wenige Figuren da. Zieh deinen König Richtung Mitte.
@@ -21331,47 +21039,47 @@ irina: Es sind nur noch wenige Figuren da. Zieh deinen König Richtung Mitte.
 [irina-kb8fd280a]
 irina: Im Endspiel ist dein König eine starke Figur. In der Mitte ist er überall schnell zur Stelle.
 
-[irina-k13aed5d8]
-irina: Keine Regel ohne Ausnahme. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt. Was ziehst du?
+[irina-k8f4a9bbe]
+irina: Das hier ist eine Ausnahme. Stehen noch Dame oder Türme auf dem Brett, achte auf Matt. Dein Zug.
 
 [irina-k6ddcdfd4]
 irina: Am Rand hat der König weniger Fluchtfelder. Hier bleibt ihm keins mehr.
 
-[irina-k7dfe6207]
-irina: Keine Regel ohne Ausnahme. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Was ziehst du?
+[irina-kb8c09893]
+irina: Das hier ist eine Ausnahme. Achte vor dem letzten Zug auf Patt. Zum Matt gehört ein Schach. Dein Zug.
 
 [irina-kb086d09f]
 irina: Auf ein Schach muss dein Gegner antworten. Deshalb lohnt es sich, alle Schachgebote zuerst anzusehen.
 
-[irina-kf8812bd5]
-irina: Keine Regel ohne Ausnahme. Manchmal gewinnt auch ein ganz ruhiger Zug. Was ziehst du?
+[irina-k210335a1]
+irina: Das hier ist eine Ausnahme. Manchmal gewinnt auch ein ganz ruhiger Zug. Dein Zug.
 
 [irina-k5741da19]
 irina: Du hast bis zum letzten Schlag gerechnet. Erst dann steht fest, wer etwas gewonnen hat.
 
-[irina-k27bfcaa2]
-irina: Keine Regel ohne Ausnahme. Ein Zug dazwischen kann die ganze Rechnung ändern. Was ziehst du?
+[irina-k0ea8c10c]
+irina: Das hier ist eine Ausnahme. Ein Zug dazwischen kann die ganze Rechnung ändern. Dein Zug.
 
-[irina-k7165068f]
-irina: Keine Regel ohne Ausnahme. Droht dein Läufer gerade etwas, darf er zuerst ziehen. Was ziehst du?
+[irina-k1a66bf1b]
+irina: Das hier ist eine Ausnahme. Droht dein Läufer gerade etwas, darf er zuerst ziehen. Dein Zug.
 
 [irina-k1097514c]
 irina: Zieh jetzt keinen Bauern. Entwickle einen Springer oder Läufer.
 
-[irina-k6de2123c]
-irina: Keine Regel ohne Ausnahme. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Was ziehst du?
+[irina-ke6ddf69e]
+irina: Das hier ist eine Ausnahme. In manchen Eröffnungen gehört ein früher Bauernzug zum Plan. Dein Zug.
 
 [irina-k360aa258]
 irina: Gib einer Figur von der Grundreihe einen besseren Platz. Die drei Bauern vor deinem König bleiben stehen.
 
-[irina-k1f8d0971]
-irina: Keine Regel ohne Ausnahme. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Was ziehst du?
+[irina-k244b3739]
+irina: Das hier ist eine Ausnahme. Ein kleiner Bauernzug als Fluchtfeld für den König ist manchmal nötig. Dein Zug.
 
-[irina-kea45c7cd]
-irina: Keine Regel ohne Ausnahme. Droht dein Gegner etwas, geht das vor. Was ziehst du?
+[irina-kc498bb95]
+irina: Das hier ist eine Ausnahme. Droht dein Gegner etwas, geht das vor. Dein Zug.
 
-[irina-k4735c4cf]
-irina: Keine Regel ohne Ausnahme. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Was ziehst du?
+[irina-kaf4557bf]
+irina: Das hier ist eine Ausnahme. Auch eine Linie, auf der nur ein gegnerischer Bauer steht, ist gut für den Turm. Dein Zug.
 
 [irina-k00da1262]
 irina: Du hast mehr Material. Tausche eine Figur gegen eine gleich starke.
@@ -21379,11 +21087,11 @@ irina: Du hast mehr Material. Tausche eine Figur gegen eine gleich starke.
 [irina-kc090b14a]
 irina: Dein Vorsprung bleibt, und dein Gegner hat weniger Figuren für einen Angriff.
 
-[irina-ke15d7bd6]
-irina: Keine Regel ohne Ausnahme. Tausche nicht in ein Endspiel, das nur remis ist. Was ziehst du?
+[irina-k28081194]
+irina: Das hier ist eine Ausnahme. Tausche nicht in ein Endspiel, das nur remis ist. Dein Zug.
 
-[irina-k1b91fd0b]
-irina: Keine Regel ohne Ausnahme. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Was ziehst du?
+[irina-k8638c29f]
+irina: Das hier ist eine Ausnahme. Ist der Springer gefesselt, deckt er den Bauern nicht wirklich. Dein Zug.
 
 [irina-k4df9e195]
 irina: Du hast einen Freibauern. Schieb ihn vor.
@@ -21391,93 +21099,20 @@ irina: Du hast einen Freibauern. Schieb ihn vor.
 [irina-k0d05d83d]
 irina: Jeder Schritt bringt den Bauern näher an die Umwandlung. Dein Gegner muss sich um ihn kümmern.
 
-[irina-kc6be2473]
-irina: Keine Regel ohne Ausnahme. Zähl vorher nach, ob dein Gegner schneller ist. Was ziehst du?
+[irina-k0fad366b]
+irina: Das hier ist eine Ausnahme. Zähl vorher nach, ob dein Gegner schneller ist. Dein Zug.
 
 [irina-kf0a4af64]
 irina: Dein König steht jetzt im Quadrat des Bauern. Läuft der Bauer los, holst du ihn rechtzeitig ein.
 
-[irina-k37dcccc9]
-irina: Keine Regel ohne Ausnahme. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Was ziehst du?
+[irina-kfda45fa9]
+irina: Das hier ist eine Ausnahme. Achte darauf, wer am Zug ist und ob der Bauer zwei Felder gehen kann. Dein Zug.
 
-[irina-k15819a39]
-irina: Genau. Hier war die Ausnahme besser als die Regel.
+[irina-kbd26e2a8]
+irina: Richtig. Du hast selbst gedacht.
 
-[irina-k39b3341c]
-irina: Zuerst ein Beispiel. Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du, ohne sie an den Rand zu stellen?
-
-[irina-k2bfc71eb]
-zeigt: Zuerst ein Beispiel. Der weiße Springer greift e5 an. Decke den Bauern oder greif e4 an, ohne deinen König zu schwächen.
-irina: Zuerst ein Beispiel. Der weiße Springer greift E fünf an. Decke den Bauern oder greif E vier an, ohne deinen König zu schwächen.
-
-[irina-k763f6b6a]
-zeigt: Zuerst ein Beispiel. Deine Dame greift e5, f7 und h7 an. Welcher Bauer ist ungedeckt?
-irina: Zuerst ein Beispiel. Deine Dame greift E fünf, F sieben und H sieben an. Welcher Bauer ist ungedeckt?
-
-[irina-k02782805]
-zeigt: Zuerst ein Beispiel. Greif den Bauern auf d5 mit einem eigenen Bauern an.
-irina: Zuerst ein Beispiel. Greif den Bauern auf D fünf mit einem eigenen Bauern an.
-
-[irina-k6acebc7d]
-irina: Zuerst ein Beispiel. Bring eine weitere Leichtfigur zum Zentrum hin ins Spiel.
-
-[irina-k387f4166]
-zeigt: Zuerst ein Beispiel. Dein Springer steht schon gut auf f3. Entwickle eine andere Leichtfigur zum Zentrum hin.
-irina: Zuerst ein Beispiel. Dein Springer steht schon gut auf F drei. Entwickle eine andere Leichtfigur zum Zentrum hin.
-
-[irina-kea062237]
-zeigt: Zuerst ein Beispiel. Deine Dame ist angegriffen. Wo steht sie sicher, auch vor d4, Sf3 und den Läufern?
-irina: Zuerst ein Beispiel. Deine Dame ist angegriffen. Wo steht sie sicher, auch vor D vier, Springer F drei und den Läufern?
-
-[irina-kabe4dad1]
-irina: Zuerst ein Beispiel. Welcher Zug bringt deinen König in Sicherheit?
-
-[irina-k84b150ee]
-zeigt: Zuerst ein Beispiel. Stell einen Springer so, dass er zwei der Felder d4, e4, d5 und e5 angreift.
-irina: Zuerst ein Beispiel. Stell einen Springer so, dass er zwei der Felder D vier, E vier, D fünf und E fünf angreift.
-
-[irina-kd6dd7479]
-irina: Zuerst ein Beispiel. Es sind kaum noch Figuren da. Bring deinen König nach vorn.
-
-[irina-k621a39b3]
-irina: Zuerst ein Beispiel. Der König steht am Rand. Setze ihn in einem Zug matt.
-
-[irina-k2b42aff1]
-irina: Zuerst ein Beispiel. Prüfe zuerst alle Schachgebote. Welches setzt matt?
-
-[irina-k00982c23]
-zeigt: Zuerst ein Beispiel. Weiß hat auf d5 geschlagen. Hol dir den Bauern sofort zurück.
-irina: Zuerst ein Beispiel. Weiß hat auf D fünf geschlagen. Hol dir den Bauern sofort zurück.
-
-[irina-k8e6d28ed]
-irina: Zuerst ein Beispiel. Welchen Springer entwickelst du, ohne ihn an den Rand zu stellen?
-
-[irina-kecff2bf3]
-irina: Zuerst ein Beispiel. Dein Bauer steht im Zentrum. Entwickle jetzt einen Springer oder Läufer.
-
-[irina-k1915028a]
-zeigt: Zuerst ein Beispiel. Bring eine Figur ins Spiel. Die Bauern f2, g2 und h2 bleiben stehen.
-irina: Zuerst ein Beispiel. Bring eine Figur ins Spiel. Die Bauern F zwei, G zwei und H zwei bleiben stehen.
-
-[irina-k5495bf4a]
-irina: Zuerst ein Beispiel. Zwischen deinen Türmen steht noch eine Figur. Zieh sie von der Grundreihe weg.
-
-[irina-k6c645a0e]
-irina: Zuerst ein Beispiel. Stell deinen Turm auf eine Linie, auf der kein Bauer steht.
-
-[irina-k3d10b355]
-irina: Zuerst ein Beispiel. Du hast einen Springer mehr. Tausche jetzt die Türme.
-
-[irina-k03025c46]
-zeigt: Zuerst ein Beispiel. Stell einen Springer so, dass er das Feld h2 deckt.
-irina: Zuerst ein Beispiel. Stell einen Springer so, dass er das Feld H zwei deckt.
-
-[irina-kd4b11db4]
-irina: Zuerst ein Beispiel. Deinem Freibauern fehlt noch ein Feld. Bring ihn ans Ziel.
-
-[irina-k4573e295]
-zeigt: Zuerst ein Beispiel. Der Bauer auf b4 will nach b1. Tritt mit deinem König in sein Quadrat.
-irina: Zuerst ein Beispiel. Der Bauer auf B vier will nach B eins. Tritt mit deinem König in sein Quadrat.
+[irina-k020439f6]
+irina: Erst ich. Dann du.
 
 [irina-ka68e8303]
 zeigt: Auf # wurde gerade geschlagen. Rechne zu Ende: Womit schlägst du dort zurück?

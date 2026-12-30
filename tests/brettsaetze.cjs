@@ -116,10 +116,10 @@ function sammeln(){
    L(T('zt.hoch'));L(T('zt.runter'))
    // Lernkarten: Thema, Frage, Erklärung und was dabei zu beachten ist
    for(const s of LP_SKILLS)L(T(s.label))
-   for(let i=0;i<22;i++){L(T('lp.ask'+i),'~zug');L(T('lp.why'+i),'~zug');L(T('lp.mind',{t:T('lp.limit'+i)}),'~zug')}
+   for(let i=0;i<22;i++){L(T('lp.ask'+i),'~zug');L(T('lp.why'+i),'~zug');L(T('lk.mind.'+w,{t:T('lp.limit'+i)}),'~zug')}
    // Fragen und Erklärungen zu den weiteren Stellungen. Nennt der Satz ein Feld, wird er ohne das Feld gesprochen.
-   for(let i=0;i<22;i++){for(const k of ['lp.g'+i,'lp.w'+i])if(T(k)!==k&&T(k,{s:'a1'})===T(k,{s:'b2'}))L(T(k),'~zug');L(T('lp.aus',{t:T('lp.limit'+i)}),'~zug')}
-   L(T('lp.ausw'));for(let i=0;i<22;i++)L(T('lp.bsp')+' '+T('lp.ask'+i),'~zug')
+   for(let i=0;i<22;i++){for(const k of ['lp.g'+i,'lp.w'+i])if(T(k)!==k&&T(k,{s:'a1'})===T(k,{s:'b2'}))L(T(k),'~zug');L(T('lk.aus.'+w,{t:T('lp.limit'+i)}),'~zug')}
+   L(T('lk.ausw.'+w));L(T('lk.bsp.'+w))
    L(t0('lp.g12'),'@lp.g12='+(sie?'Hier wurde gerade geschlagen. Rechnen Sie zu Ende: Womit schlagen Sie zurück?':'Hier wurde gerade geschlagen. Rechne zu Ende: Womit schlägst du zurück?'))
    L(t0('lp.g19'),'@lp.g19='+(sie?'Stellen Sie einen Springer so, dass er den Randbauern vor dem König deckt.':'Stell einen Springer so, dass er den Randbauern vor dem König deckt.'))
    L(t0('lp.w19'),'@lp.w19='+(sie?'Von dort deckt Ihr Springer den Randbauern. Auf dieses Feld zielen viele Angriffe gegen den König.':'Von dort deckt dein Springer den Randbauern. Auf dieses Feld zielen viele Angriffe gegen den König.'))

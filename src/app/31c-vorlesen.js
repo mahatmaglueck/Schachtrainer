@@ -377,9 +377,9 @@ const vlGenau = (who, t) => vlTeil(who, '=' + vlDicht(t));
 const vlHas = (who, t) => [vlGenau(who, t), vlKey(who, t)].find(k => VL_FILES[k]) || '';
 // Neue Sätze, zu denen es die Aufnahme noch nicht gibt: neu → der alte Satz mit demselben Sinn.
 const VL_ALT = new Map();
-function vlAlt(neu, alt) {
+function vlAlt(neu, alt, sie = zAnrede) {
   if (VL_ALT.size > 200) VL_ALT.clear();
-  VL_ALT.set(zAnrede(neu), zAnrede(alt));
+  VL_ALT.set(sie(neu), sie(alt));
   return neu;
 }
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.

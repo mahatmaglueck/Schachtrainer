@@ -9738,8 +9738,8 @@ gustav: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla 
 [gustav-kab5ab536]
 gustav: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[gustav-k919e946f]
-gustav: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
+[gustav-kbe5bcd03]
+gustav: Y guarda esto en el oído. Si solo quieres colocar bien una pieza, dilo antes.
 
 [gustav-kc96af1ff]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -9749,8 +9749,8 @@ gustav: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin 
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 gustav: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[gustav-k9b82b27d]
-gustav: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
+[gustav-k1c22bdf9]
+gustav: Y guarda esto en el oído. A veces solo parece un ataque, porque la pieza está clavada.
 
 [gustav-k52eda834]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -9760,8 +9760,8 @@ gustav: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 gustav: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[gustav-k9c0ec211]
-gustav: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
+[gustav-k8a338c25]
+gustav: Y guarda esto en el oído. Una pieza sin defensa no siempre está en peligro.
 
 [gustav-k02208d8a]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -9771,8 +9771,8 @@ gustav: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 gustav: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[gustav-k506e1224]
-gustav: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
+[gustav-k02533a80]
+gustav: Y guarda esto en el oído. También las piezas lejanas pueden presionar el centro.
 
 [gustav-kd33f5e47]
 gustav: Pon en juego otra pieza menor hacia el centro.
@@ -9780,8 +9780,8 @@ gustav: Pon en juego otra pieza menor hacia el centro.
 [gustav-kcb557bcb]
 gustav: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[gustav-ka6e057d6]
-gustav: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
+[gustav-k439e84ba]
+gustav: Y guarda esto en el oído. Si puedes ganar algo enseguida, hazlo.
 
 [gustav-k2eba891b]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -9790,8 +9790,8 @@ gustav: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el
 [gustav-k76d3c7ab]
 gustav: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[gustav-kf98203f2]
-gustav: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
+[gustav-kdf4b8ae6]
+gustav: Y guarda esto en el oído. Si atacan la pieza, puede volver a moverse.
 
 [gustav-k121d154b]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -9801,8 +9801,8 @@ gustav: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F 
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 gustav: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[gustav-k08629a2c]
-gustav: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
+[gustav-ked091ac8]
+gustav: Y guarda esto en el oído. En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [gustav-ke3f1a69f]
 gustav: ¿Qué jugada pone a salvo a tu rey?
@@ -9810,8 +9810,8 @@ gustav: ¿Qué jugada pone a salvo a tu rey?
 [gustav-k4abab21b]
 gustav: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[gustav-kb9b374f4]
-gustav: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
+[gustav-k5e9e28b0]
+gustav: Y guarda esto en el oído. Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [gustav-k70d6cf6f]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -9821,8 +9821,8 @@ gustav: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D c
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 gustav: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[gustav-k8ee632c8]
-gustav: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
+[gustav-k9531829c]
+gustav: Y guarda esto en el oído. En el borde, el caballo es bueno si allí amenaza algo.
 
 [gustav-kc0325522]
 gustav: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -9830,8 +9830,8 @@ gustav: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [gustav-ke6cf7f7f]
 gustav: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[gustav-k84f1dd36]
-gustav: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
+[gustav-k0594a7a2]
+gustav: Y guarda esto en el oído. Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [gustav-kb1321df5]
 gustav: El rey está en el borde. Da mate en una jugada.
@@ -9840,8 +9840,8 @@ gustav: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 gustav: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[gustav-k7f7ed338]
-gustav: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
+[gustav-kc3cd9bbc]
+gustav: Y guarda esto en el oído. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [gustav-ka3a9f66d]
 gustav: Mira primero todos los jaques. ¿Cuál es mate?
@@ -9850,8 +9850,8 @@ gustav: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 gustav: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[gustav-kb4c7a2a4]
-gustav: Ten en cuenta: A veces también gana una jugada muy tranquila.
+[gustav-kdbd0ee28]
+gustav: Y guarda esto en el oído. A veces también gana una jugada muy tranquila.
 
 [gustav-k8cae588b]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -9861,8 +9861,8 @@ gustav: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 gustav: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[gustav-kf28e8440]
-gustav: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
+[gustav-k81ae043c]
+gustav: Y guarda esto en el oído. Una jugada intermedia puede cambiar todo el cálculo.
 
 [gustav-k2cdbf131]
 gustav: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -9870,8 +9870,8 @@ gustav: ¿Qué caballo desarrollas sin llevarlo al borde?
 [gustav-k9aabab1a]
 gustav: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[gustav-k2457c6f8]
-gustav: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
+[gustav-k6d73bd9c]
+gustav: Y guarda esto en el oído. Si tu alfil amenaza algo, puede salir primero.
 
 [gustav-k920a6615]
 gustav: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -9879,8 +9879,8 @@ gustav: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [gustav-ka2058a19]
 gustav: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[gustav-k588e15b6]
-gustav: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
+[gustav-k045282a2]
+gustav: Y guarda esto en el oído. En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [gustav-kff922e74]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -9889,8 +9889,8 @@ gustav: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
 [gustav-k763babba]
 gustav: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[gustav-ke38d84bb]
-gustav: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
+[gustav-kea30931f]
+gustav: Y guarda esto en el oído. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [gustav-k2964edbd]
 gustav: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -9898,8 +9898,8 @@ gustav: Queda una pieza entre tus torres. Sácala de la primera fila.
 [gustav-kac58cd02]
 gustav: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[gustav-k965ce980]
-gustav: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
+[gustav-kade2c0d4]
+gustav: Y guarda esto en el oído. Si tu rival amenaza algo, eso va primero.
 
 [gustav-k993568bb]
 gustav: Pon tu torre en una columna sin peones.
@@ -9907,8 +9907,8 @@ gustav: Pon tu torre en una columna sin peones.
 [gustav-keae3a890]
 gustav: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[gustav-kc26910dc]
-gustav: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
+[gustav-k479d4190]
+gustav: Y guarda esto en el oído. También es buena para la torre una columna donde solo hay un peón rival.
 
 [gustav-k1c190948]
 gustav: Tienes un caballo de más. Cambia ahora las torres.
@@ -9916,8 +9916,8 @@ gustav: Tienes un caballo de más. Cambia ahora las torres.
 [gustav-ka6ab3651]
 gustav: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[gustav-k93500910]
-gustav: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
+[gustav-k79257e44]
+gustav: Y guarda esto en el oído. No cambies piezas para llegar a un final que solo es tablas.
 
 [gustav-ka2d06907]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -9927,8 +9927,8 @@ gustav: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 gustav: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[gustav-ke5c38d74]
-gustav: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
+[gustav-k2f2f45a0]
+gustav: Y guarda esto en el oído. Si el caballo está clavado, no defiende de verdad el peón.
 
 [gustav-ka0cce0a5]
 gustav: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -9936,8 +9936,8 @@ gustav: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [gustav-k6f7b8c24]
 gustav: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[gustav-kaa9a1a17]
-gustav: Ten en cuenta: Cuenta antes si tu rival es más rápido.
+[gustav-kcac16bcb]
+gustav: Y guarda esto en el oído. Cuenta antes si tu rival es más rápido.
 
 [gustav-kf82833aa]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -9947,8 +9947,8 @@ gustav: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu 
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 gustav: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[gustav-ke8e5e62c]
-gustav: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
+[gustav-k9a017040]
+gustav: Y guarda esto en el oído. Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [gustav-k2f807e3c]
 gustav: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué captura es buena?
@@ -9956,8 +9956,8 @@ gustav: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué c
 [gustav-kfec717ee]
 gustav: Buena decisión. En un tablero de torneo, pieza tocada es pieza movida. Por eso primero se piensa y luego se toca.
 
-[gustav-ked85c9d7]
-gustav: No hay regla sin excepción. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juegas?
+[gustav-k54169751]
+gustav: Escucha, aquí suena distinto. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juegas?
 
 [gustav-k11185804]
 gustav: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
@@ -9965,8 +9965,8 @@ gustav: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
 [gustav-k634e09fe]
 gustav: Has visto lo que tramaba tu rival. Ahora ya no funciona.
 
-[gustav-k7d45f565]
-gustav: No hay regla sin excepción. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juegas?
+[gustav-kb8bf2697]
+gustav: Escucha, aquí suena distinto. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juegas?
 
 [gustav-kd753de01]
 gustav: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
@@ -9974,8 +9974,8 @@ gustav: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
 [gustav-k36522ded]
 gustav: Nadie defendía esa pieza. La ganas sin dar nada a cambio.
 
-[gustav-kabec3b4b]
-gustav: No hay regla sin excepción. Una pieza sin defensa no siempre está en peligro. ¿Qué juegas?
+[gustav-k0cd793cd]
+gustav: Escucha, aquí suena distinto. Una pieza sin defensa no siempre está en peligro. ¿Qué juegas?
 
 [gustav-k59e54a63]
 gustav: Lleva un peón al centro o haz que ataque una casilla central.
@@ -9983,8 +9983,8 @@ gustav: Lleva un peón al centro o haz que ataque una casilla central.
 [gustav-kd6b6cd9c]
 gustav: Tu peón presiona el centro. Desde ahí tus piezas llegan antes a cualquier lado.
 
-[gustav-kde0256be]
-gustav: No hay regla sin excepción. También las piezas lejanas pueden presionar el centro. ¿Qué juegas?
+[gustav-k216d095c]
+gustav: Escucha, aquí suena distinto. También las piezas lejanas pueden presionar el centro. ¿Qué juegas?
 
 [gustav-kcbbb7ea9]
 gustav: Pon en juego un caballo o un alfil, pero no en el borde.
@@ -9992,8 +9992,8 @@ gustav: Pon en juego un caballo o un alfil, pero no en el borde.
 [gustav-k50283bef]
 gustav: Hay una pieza más en juego. Con varias piezas es más fácil atacar.
 
-[gustav-kb61d5fae]
-gustav: No hay regla sin excepción. Si puedes ganar algo enseguida, hazlo. ¿Qué juegas?
+[gustav-k9a5c1f0c]
+gustav: Escucha, aquí suena distinto. Si puedes ganar algo enseguida, hazlo. ¿Qué juegas?
 
 [gustav-kf86a2374]
 gustav: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, pero no en el borde.
@@ -10001,8 +10001,8 @@ gustav: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, p
 [gustav-k55daa225]
 gustav: Otra pieza más en juego. Mover dos veces la misma habría costado tiempo.
 
-[gustav-ke78e0a50]
-gustav: No hay regla sin excepción. Si atacan la pieza, puede volver a moverse. ¿Qué juegas?
+[gustav-kbd6c000a]
+gustav: Escucha, aquí suena distinto. Si atacan la pieza, puede volver a moverse. ¿Qué juegas?
 
 [gustav-kb916a278]
 gustav: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida.
@@ -10010,11 +10010,11 @@ gustav: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida
 [gustav-k3b91e302]
 gustav: Aquí ninguna otra pieza puede atacar enseguida tu dama. Así no pierdes tiempo.
 
-[gustav-k7e87956a]
-gustav: No hay regla sin excepción. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juegas?
+[gustav-k254c0260]
+gustav: Escucha, aquí suena distinto. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juegas?
 
-[gustav-k6af7c386]
-gustav: No hay regla sin excepción. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juegas?
+[gustav-k9c25476c]
+gustav: Escucha, aquí suena distinto. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juegas?
 
 [gustav-k867277c5]
 zeigt: Coloca un caballo en el centro o de modo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -10023,8 +10023,8 @@ gustav: Coloca un caballo en el centro o de modo que ataque dos de las casillas 
 [gustav-kb2cc9b60]
 gustav: Desde aquí tu caballo actúa en el centro. En el borde tendría como mucho la mitad de casillas.
 
-[gustav-kf1f2bee2]
-gustav: No hay regla sin excepción. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juegas?
+[gustav-k06a51de0]
+gustav: Escucha, aquí suena distinto. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juegas?
 
 [gustav-kb3ebf1ca]
 gustav: Quedan pocas piezas. Lleva tu rey hacia el centro.
@@ -10032,47 +10032,47 @@ gustav: Quedan pocas piezas. Lleva tu rey hacia el centro.
 [gustav-k308907af]
 gustav: En el final tu rey es una pieza fuerte. Desde el centro llega rápido a todas partes.
 
-[gustav-k6d46f6aa]
-gustav: No hay regla sin excepción. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juegas?
+[gustav-kd120cd6c]
+gustav: Escucha, aquí suena distinto. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juegas?
 
 [gustav-ke471e8b8]
 gustav: En el borde el rey tiene menos casillas de escape. Aquí no le queda ninguna.
 
-[gustav-kf91467b6]
-gustav: No hay regla sin excepción. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juegas?
+[gustav-k0cba5738]
+gustav: Escucha, aquí suena distinto. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juegas?
 
 [gustav-k45e7134c]
 gustav: Tu rival tiene que responder a un jaque. Por eso conviene mirar primero todos los jaques.
 
-[gustav-kf2f1589e]
-gustav: No hay regla sin excepción. A veces también gana una jugada muy tranquila. ¿Qué juegas?
+[gustav-k65e134ec]
+gustav: Escucha, aquí suena distinto. A veces también gana una jugada muy tranquila. ¿Qué juegas?
 
 [gustav-k9426e28d]
 gustav: Has calculado hasta la última captura. Solo entonces se sabe quién ha ganado algo.
 
-[gustav-k063f8ada]
-gustav: No hay regla sin excepción. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juegas?
+[gustav-k2b1a99a4]
+gustav: Escucha, aquí suena distinto. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juegas?
 
-[gustav-k357f44c8]
-gustav: No hay regla sin excepción. Si tu alfil amenaza algo, puede salir primero. ¿Qué juegas?
+[gustav-kbedef4fa]
+gustav: Escucha, aquí suena distinto. Si tu alfil amenaza algo, puede salir primero. ¿Qué juegas?
 
 [gustav-k17e98774]
 gustav: Ahora no muevas peones. Desarrolla un caballo o un alfil.
 
-[gustav-k7bdf9d18]
-gustav: No hay regla sin excepción. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juegas?
+[gustav-k2525529a]
+gustav: Escucha, aquí suena distinto. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juegas?
 
 [gustav-k9e372516]
 gustav: Da una casilla mejor a una pieza de tu primera fila. Los tres peones delante de tu rey no se mueven.
 
-[gustav-kca143927]
-gustav: No hay regla sin excepción. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juegas?
+[gustav-kd9201379]
+gustav: Escucha, aquí suena distinto. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juegas?
 
-[gustav-kcc651b1e]
-gustav: No hay regla sin excepción. Si tu rival amenaza algo, eso va primero. ¿Qué juegas?
+[gustav-kdefc6fcc]
+gustav: Escucha, aquí suena distinto. Si tu rival amenaza algo, eso va primero. ¿Qué juegas?
 
-[gustav-kb5cdeb9c]
-gustav: No hay regla sin excepción. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juegas?
+[gustav-kafd326f6]
+gustav: Escucha, aquí suena distinto. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juegas?
 
 [gustav-k9ebd31b5]
 gustav: Tienes más material. Cambia una pieza por otra del mismo valor.
@@ -10080,11 +10080,11 @@ gustav: Tienes más material. Cambia una pieza por otra del mismo valor.
 [gustav-k41f9807a]
 gustav: Tu ventaja sigue ahí y tu rival tiene menos piezas para atacar.
 
-[gustav-k82aab160]
-gustav: No hay regla sin excepción. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juegas?
+[gustav-k699bbd8a]
+gustav: Escucha, aquí suena distinto. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juegas?
 
-[gustav-k6f1a9bd4]
-gustav: No hay regla sin excepción. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juegas?
+[gustav-kb2150952]
+gustav: Escucha, aquí suena distinto. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juegas?
 
 [gustav-k6f5ce256]
 gustav: Tienes un peón pasado. Avánzalo.
@@ -10092,93 +10092,20 @@ gustav: Tienes un peón pasado. Avánzalo.
 [gustav-k1e6dbca4]
 gustav: Cada paso acerca el peón a la coronación. Tu rival tiene que ocuparse de él.
 
-[gustav-k9b8be6c7]
-gustav: No hay regla sin excepción. Cuenta antes si tu rival es más rápido. ¿Qué juegas?
+[gustav-k4eed3635]
+gustav: Escucha, aquí suena distinto. Cuenta antes si tu rival es más rápido. ¿Qué juegas?
 
 [gustav-k2e261fe6]
 gustav: Tu rey está ahora en el cuadrado del peón. Si el peón corre, lo alcanzas a tiempo.
 
-[gustav-k44abc4e6]
-gustav: No hay regla sin excepción. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juegas?
+[gustav-ke964bd28]
+gustav: Escucha, aquí suena distinto. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juegas?
 
-[gustav-k32241ed0]
-gustav: Exacto. Aquí la excepción era mejor que la regla.
+[gustav-k3ae7bec4]
+gustav: ¡Qué buen oído! Aquí contaba la excepción.
 
-[gustav-ke1454caa]
-gustav: Primero, un ejemplo. Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al borde?
-
-[gustav-k8f780cd6]
-zeigt: Primero, un ejemplo. El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
-gustav: Primero, un ejemplo. El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin debilitar tu rey.
-
-[gustav-k2c538ddd]
-zeigt: Primero, un ejemplo. Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
-gustav: Primero, un ejemplo. Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
-
-[gustav-k4ea8527b]
-zeigt: Primero, un ejemplo. Ataca el peón de d5 con uno de tus peones.
-gustav: Primero, un ejemplo. Ataca el peón de D cinco con uno de tus peones.
-
-[gustav-k705e74a2]
-gustav: Primero, un ejemplo. Pon en juego otra pieza menor hacia el centro.
-
-[gustav-kdbd267a8]
-zeigt: Primero, un ejemplo. Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
-gustav: Primero, un ejemplo. Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el centro.
-
-[gustav-k017c89cc]
-zeigt: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
-gustav: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tres y los alfiles?
-
-[gustav-kdb64d146]
-gustav: Primero, un ejemplo. ¿Qué jugada pone a salvo a tu rey?
-
-[gustav-k5b7e39cc]
-zeigt: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
-gustav: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cinco y E cinco.
-
-[gustav-kae66eb9b]
-gustav: Primero, un ejemplo. Quedan muy pocas piezas. Lleva tu rey hacia delante.
-
-[gustav-kf4b8ed7c]
-gustav: Primero, un ejemplo. El rey está en el borde. Da mate en una jugada.
-
-[gustav-k3be1a9d0]
-gustav: Primero, un ejemplo. Mira primero todos los jaques. ¿Cuál es mate?
-
-[gustav-k8d24f342]
-zeigt: Primero, un ejemplo. Las blancas han capturado en d5. Recupera el peón enseguida.
-gustav: Primero, un ejemplo. Las blancas han capturado en D cinco. Recupera el peón enseguida.
-
-[gustav-k44187852]
-gustav: Primero, un ejemplo. ¿Qué caballo desarrollas sin llevarlo al borde?
-
-[gustav-k5dae6388]
-gustav: Primero, un ejemplo. Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
-
-[gustav-ke0273575]
-zeigt: Primero, un ejemplo. Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
-gustav: Primero, un ejemplo. Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
-
-[gustav-ka5c334b6]
-gustav: Primero, un ejemplo. Queda una pieza entre tus torres. Sácala de la primera fila.
-
-[gustav-k78d7e7e4]
-gustav: Primero, un ejemplo. Pon tu torre en una columna sin peones.
-
-[gustav-kcb989017]
-gustav: Primero, un ejemplo. Tienes un caballo de más. Cambia ahora las torres.
-
-[gustav-k2b9de422]
-zeigt: Primero, un ejemplo. Coloca un caballo que defienda la casilla h2.
-gustav: Primero, un ejemplo. Coloca un caballo que defienda la casilla H dos.
-
-[gustav-k656bc052]
-gustav: Primero, un ejemplo. A tu peón pasado le falta una casilla. Llévalo a la meta.
-
-[gustav-k593ecd49]
-zeigt: Primero, un ejemplo. El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
-gustav: Primero, un ejemplo. El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu rey.
+[gustav-ka96ec75c]
+gustav: Escucha primero cómo lo hago yo.
 
 [gustav-kad0b3277]
 zeigt: Acaban de capturar en #. Calcula hasta el final: ¿con qué recapturas?
@@ -12569,8 +12496,8 @@ erna: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al
 [erna-k3c9291d4]
 erna: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[erna-k2676d965]
-erna: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
+[erna-k327c8d4b]
+erna: Una cosa más, cariño. Si solo quieres colocar bien una pieza, dilo antes.
 
 [erna-kbdecc2ed]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -12580,8 +12507,8 @@ erna: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin de
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 erna: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[erna-k1b4877a3]
-erna: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
+[erna-k1d6d3181]
+erna: Una cosa más, cariño. A veces solo parece un ataque, porque la pieza está clavada.
 
 [erna-k4c96d9f2]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -12591,8 +12518,8 @@ erna: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 erna: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[erna-kfdc65737]
-erna: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
+[erna-ka232795d]
+erna: Una cosa más, cariño. Una pieza sin defensa no siempre está en peligro.
 
 [erna-kc565b1a4]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -12602,8 +12529,8 @@ erna: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 erna: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[erna-k88907706]
-erna: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
+[erna-k2064a658]
+erna: Una cosa más, cariño. También las piezas lejanas pueden presionar el centro.
 
 [erna-k1e3b595d]
 erna: Pon en juego otra pieza menor hacia el centro.
@@ -12611,8 +12538,8 @@ erna: Pon en juego otra pieza menor hacia el centro.
 [erna-kae7dbb4d]
 erna: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[erna-k740459f8]
-erna: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
+[erna-k397c26c2]
+erna: Una cosa más, cariño. Si puedes ganar algo enseguida, hazlo.
 
 [erna-k2f5a9c6d]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -12621,8 +12548,8 @@ erna: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el c
 [erna-k1d0f0345]
 erna: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[erna-kec5a81b8]
-erna: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
+[erna-k81a01c0e]
+erna: Una cosa más, cariño. Si atacan la pieza, puede volver a moverse.
 
 [erna-ke7323769]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -12632,8 +12559,8 @@ erna: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tr
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 erna: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[erna-k623355c6]
-erna: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
+[erna-ka1ebc820]
+erna: Una cosa más, cariño. En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [erna-kb87c7de5]
 erna: ¿Qué jugada pone a salvo a tu rey?
@@ -12641,8 +12568,8 @@ erna: ¿Qué jugada pone a salvo a tu rey?
 [erna-kb4b4bed9]
 erna: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[erna-k61ef941e]
-erna: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
+[erna-kdc172f58]
+erna: Una cosa más, cariño. Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [erna-kf6338f1d]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -12652,8 +12579,8 @@ erna: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cin
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 erna: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[erna-k710b8bda]
-erna: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
+[erna-k110ef294]
+erna: Una cosa más, cariño. En el borde, el caballo es bueno si allí amenaza algo.
 
 [erna-k8920a330]
 erna: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -12661,8 +12588,8 @@ erna: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [erna-kac6e0225]
 erna: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[erna-k5cb858c4]
-erna: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
+[erna-keed3bf3a]
+erna: Una cosa más, cariño. Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [erna-k0a786e3f]
 erna: El rey está en el borde. Da mate en una jugada.
@@ -12671,8 +12598,8 @@ erna: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 erna: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[erna-k317d3b26]
-erna: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
+[erna-kd9ed63c4]
+erna: Una cosa más, cariño. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [erna-k43e9263b]
 erna: Mira primero todos los jaques. ¿Cuál es mate?
@@ -12681,8 +12608,8 @@ erna: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 erna: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[erna-k59dfbcce]
-erna: Ten en cuenta: A veces también gana una jugada muy tranquila.
+[erna-k9adf6b50]
+erna: Una cosa más, cariño. A veces también gana una jugada muy tranquila.
 
 [erna-ka3ddbb29]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -12692,8 +12619,8 @@ erna: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 erna: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[erna-ke51dc0f6]
-erna: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
+[erna-k8b4c8504]
+erna: Una cosa más, cariño. Una jugada intermedia puede cambiar todo el cálculo.
 
 [erna-k0402d0cb]
 erna: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -12701,8 +12628,8 @@ erna: ¿Qué caballo desarrollas sin llevarlo al borde?
 [erna-kc8d97588]
 erna: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[erna-kbeaa0ece]
-erna: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
+[erna-k3bd27a04]
+erna: Una cosa más, cariño. Si tu alfil amenaza algo, puede salir primero.
 
 [erna-ka4effb5f]
 erna: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -12710,8 +12637,8 @@ erna: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [erna-k48a9453b]
 erna: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[erna-kc6b744f4]
-erna: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
+[erna-k51f4621a]
+erna: Una cosa más, cariño. En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [erna-k1df09766]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -12720,8 +12647,8 @@ erna: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
 [erna-kcbd4d2b8]
 erna: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[erna-ke70af3b1]
-erna: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
+[erna-k7aa62c37]
+erna: Una cosa más, cariño. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [erna-k24b270c3]
 erna: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -12729,8 +12656,8 @@ erna: Queda una pieza entre tus torres. Sácala de la primera fila.
 [erna-k100e0910]
 erna: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[erna-k4b94b292]
-erna: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
+[erna-k5242486c]
+erna: Una cosa más, cariño. Si tu rival amenaza algo, eso va primero.
 
 [erna-k85f200fd]
 erna: Pon tu torre en una columna sin peones.
@@ -12738,8 +12665,8 @@ erna: Pon tu torre en una columna sin peones.
 [erna-kea427612]
 erna: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[erna-k9a202902]
-erna: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
+[erna-kf3f74938]
+erna: Una cosa más, cariño. También es buena para la torre una columna donde solo hay un peón rival.
 
 [erna-k18ef803e]
 erna: Tienes un caballo de más. Cambia ahora las torres.
@@ -12747,8 +12674,8 @@ erna: Tienes un caballo de más. Cambia ahora las torres.
 [erna-kbd0d405b]
 erna: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[erna-k7ed3cb56]
-erna: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
+[erna-k0be3917c]
+erna: Una cosa más, cariño. No cambies piezas para llegar a un final que solo es tablas.
 
 [erna-k3d80a325]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -12758,8 +12685,8 @@ erna: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 erna: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[erna-ke23c16f6]
-erna: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
+[erna-k82971118]
+erna: Una cosa más, cariño. Si el caballo está clavado, no defiende de verdad el peón.
 
 [erna-k4f0044e7]
 erna: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -12767,8 +12694,8 @@ erna: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [erna-kbc1f4d42]
 erna: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[erna-k443ba139]
-erna: Ten en cuenta: Cuenta antes si tu rival es más rápido.
+[erna-k7c9c5653]
+erna: Una cosa más, cariño. Cuenta antes si tu rival es más rápido.
 
 [erna-kb0ce0998]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -12778,8 +12705,8 @@ erna: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu re
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 erna: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[erna-k9cd764a2]
-erna: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
+[erna-k322c82b8]
+erna: Una cosa más, cariño. Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [erna-kb1f377ae]
 erna: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué captura es buena?
@@ -12787,8 +12714,8 @@ erna: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué cap
 [erna-k756cf4a8]
 erna: Buena decisión. En un tablero de torneo, pieza tocada es pieza movida. Por eso primero se piensa y luego se toca.
 
-[erna-k1e4f8b01]
-erna: No hay regla sin excepción. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juegas?
+[erna-kbbd8a0b9]
+erna: A veces hay que hacerlo de otra manera, cariño. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juegas?
 
 [erna-k095be9ca]
 erna: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
@@ -12796,8 +12723,8 @@ erna: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
 [erna-k0e6d048c]
 erna: Has visto lo que tramaba tu rival. Ahora ya no funciona.
 
-[erna-ka4fb3747]
-erna: No hay regla sin excepción. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juegas?
+[erna-k31b5aa9f]
+erna: A veces hay que hacerlo de otra manera, cariño. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juegas?
 
 [erna-kac7080e3]
 erna: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
@@ -12805,8 +12732,8 @@ erna: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
 [erna-k1ba59e93]
 erna: Nadie defendía esa pieza. La ganas sin dar nada a cambio.
 
-[erna-k216d2a1d]
-erna: No hay regla sin excepción. Una pieza sin defensa no siempre está en peligro. ¿Qué juegas?
+[erna-kcd093cc5]
+erna: A veces hay que hacerlo de otra manera, cariño. Una pieza sin defensa no siempre está en peligro. ¿Qué juegas?
 
 [erna-k9e893821]
 erna: Lleva un peón al centro o haz que ataque una casilla central.
@@ -12814,8 +12741,8 @@ erna: Lleva un peón al centro o haz que ataque una casilla central.
 [erna-kffc1e4d2]
 erna: Tu peón presiona el centro. Desde ahí tus piezas llegan antes a cualquier lado.
 
-[erna-k1eb7670c]
-erna: No hay regla sin excepción. También las piezas lejanas pueden presionar el centro. ¿Qué juegas?
+[erna-k82cce8b4]
+erna: A veces hay que hacerlo de otra manera, cariño. También las piezas lejanas pueden presionar el centro. ¿Qué juegas?
 
 [erna-k0a6899e7]
 erna: Pon en juego un caballo o un alfil, pero no en el borde.
@@ -12823,8 +12750,8 @@ erna: Pon en juego un caballo o un alfil, pero no en el borde.
 [erna-k7798a489]
 erna: Hay una pieza más en juego. Con varias piezas es más fácil atacar.
 
-[erna-k5c17b35c]
-erna: No hay regla sin excepción. Si puedes ganar algo enseguida, hazlo. ¿Qué juegas?
+[erna-k3815b054]
+erna: A veces hay que hacerlo de otra manera, cariño. Si puedes ganar algo enseguida, hazlo. ¿Qué juegas?
 
 [erna-k9755299a]
 erna: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, pero no en el borde.
@@ -12832,8 +12759,8 @@ erna: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, per
 [erna-kf1823b0b]
 erna: Otra pieza más en juego. Mover dos veces la misma habría costado tiempo.
 
-[erna-kf003a0ba]
-erna: No hay regla sin excepción. Si atacan la pieza, puede volver a moverse. ¿Qué juegas?
+[erna-ka6f0e0b2]
+erna: A veces hay que hacerlo de otra manera, cariño. Si atacan la pieza, puede volver a moverse. ¿Qué juegas?
 
 [erna-k27d6c5d6]
 erna: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida.
@@ -12841,11 +12768,11 @@ erna: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida.
 [erna-k51b099e0]
 erna: Aquí ninguna otra pieza puede atacar enseguida tu dama. Así no pierdes tiempo.
 
-[erna-kef2b3a90]
-erna: No hay regla sin excepción. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juegas?
+[erna-ka3096f18]
+erna: A veces hay que hacerlo de otra manera, cariño. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juegas?
 
-[erna-kb2842abc]
-erna: No hay regla sin excepción. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juegas?
+[erna-k20ceb634]
+erna: A veces hay que hacerlo de otra manera, cariño. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juegas?
 
 [erna-kae9f58ff]
 zeigt: Coloca un caballo en el centro o de modo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -12854,8 +12781,8 @@ erna: Coloca un caballo en el centro o de modo que ataque dos de las casillas D 
 [erna-k8a5deab2]
 erna: Desde aquí tu caballo actúa en el centro. En el borde tendría como mucho la mitad de casillas.
 
-[erna-k2d38fe30]
-erna: No hay regla sin excepción. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juegas?
+[erna-k9cb25e38]
+erna: A veces hay que hacerlo de otra manera, cariño. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juegas?
 
 [erna-kae4fbbec]
 erna: Quedan pocas piezas. Lleva tu rey hacia el centro.
@@ -12863,47 +12790,47 @@ erna: Quedan pocas piezas. Lleva tu rey hacia el centro.
 [erna-k299c8309]
 erna: En el final tu rey es una pieza fuerte. Desde el centro llega rápido a todas partes.
 
-[erna-k1ffe583c]
-erna: No hay regla sin excepción. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juegas?
+[erna-k6b0eacc4]
+erna: A veces hay que hacerlo de otra manera, cariño. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juegas?
 
 [erna-kb01e992e]
 erna: En el borde el rey tiene menos casillas de escape. Aquí no le queda ninguna.
 
-[erna-kda2ac448]
-erna: No hay regla sin excepción. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juegas?
+[erna-k47f8e1e0]
+erna: A veces hay que hacerlo de otra manera, cariño. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juegas?
 
 [erna-kc766381a]
 erna: Tu rival tiene que responder a un jaque. Por eso conviene mirar primero todos los jaques.
 
-[erna-k68ee717c]
-erna: No hay regla sin excepción. A veces también gana una jugada muy tranquila. ¿Qué juegas?
+[erna-k6f3760b4]
+erna: A veces hay que hacerlo de otra manera, cariño. A veces también gana una jugada muy tranquila. ¿Qué juegas?
 
 [erna-kf49ba2f7]
 erna: Has calculado hasta la última captura. Solo entonces se sabe quién ha ganado algo.
 
-[erna-kc14dbc34]
-erna: No hay regla sin excepción. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juegas?
+[erna-k780e508c]
+erna: A veces hay que hacerlo de otra manera, cariño. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juegas?
 
-[erna-k0b7bd6ea]
-erna: No hay regla sin excepción. Si tu alfil amenaza algo, puede salir primero. ¿Qué juegas?
+[erna-kb6b4e082]
+erna: A veces hay que hacerlo de otra manera, cariño. Si tu alfil amenaza algo, puede salir primero. ¿Qué juegas?
 
 [erna-k0ae29f1e]
 erna: Ahora no muevas peones. Desarrolla un caballo o un alfil.
 
-[erna-k517a6b4a]
-erna: No hay regla sin excepción. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juegas?
+[erna-k67d73532]
+erna: A veces hay que hacerlo de otra manera, cariño. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juegas?
 
 [erna-k43f5d348]
 erna: Da una casilla mejor a una pieza de tu primera fila. Los tres peones delante de tu rey no se mueven.
 
-[erna-k29dff829]
-erna: No hay regla sin excepción. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juegas?
+[erna-kfe3aeed1]
+erna: A veces hay que hacerlo de otra manera, cariño. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juegas?
 
-[erna-k1e99109c]
-erna: No hay regla sin excepción. Si tu rival amenaza algo, eso va primero. ¿Qué juegas?
+[erna-k382aea44]
+erna: A veces hay que hacerlo de otra manera, cariño. Si tu rival amenaza algo, eso va primero. ¿Qué juegas?
 
-[erna-k5a2fac66]
-erna: No hay regla sin excepción. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juegas?
+[erna-k660c789e]
+erna: A veces hay que hacerlo de otra manera, cariño. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juegas?
 
 [erna-kd5aa0da3]
 erna: Tienes más material. Cambia una pieza por otra del mismo valor.
@@ -12911,11 +12838,11 @@ erna: Tienes más material. Cambia una pieza por otra del mismo valor.
 [erna-k1ae78dd0]
 erna: Tu ventaja sigue ahí y tu rival tiene menos piezas para atacar.
 
-[erna-k820e1cda]
-erna: No hay regla sin excepción. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juegas?
+[erna-k53678cc2]
+erna: A veces hay que hacerlo de otra manera, cariño. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juegas?
 
-[erna-kcab2f5a2]
-erna: No hay regla sin excepción. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juegas?
+[erna-kcdfe556a]
+erna: A veces hay que hacerlo de otra manera, cariño. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juegas?
 
 [erna-k207a43c0]
 erna: Tienes un peón pasado. Avánzalo.
@@ -12923,93 +12850,20 @@ erna: Tienes un peón pasado. Avánzalo.
 [erna-ka8278206]
 erna: Cada paso acerca el peón a la coronación. Tu rival tiene que ocuparse de él.
 
-[erna-kfdafd305]
-erna: No hay regla sin excepción. Cuenta antes si tu rival es más rápido. ¿Qué juegas?
+[erna-k3287f0bd]
+erna: A veces hay que hacerlo de otra manera, cariño. Cuenta antes si tu rival es más rápido. ¿Qué juegas?
 
 [erna-k6b6807b8]
 erna: Tu rey está ahora en el cuadrado del peón. Si el peón corre, lo alcanzas a tiempo.
 
-[erna-ke32cc1f8]
-erna: No hay regla sin excepción. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juegas?
+[erna-k8522b220]
+erna: A veces hay que hacerlo de otra manera, cariño. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juegas?
 
-[erna-k1dc22242]
-erna: Exacto. Aquí la excepción era mejor que la regla.
+[erna-keff5d4ed]
+erna: ¿Ves, cariño? A veces también vale otra cosa.
 
-[erna-k19d2a1b0]
-erna: Primero, un ejemplo. Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al borde?
-
-[erna-kd0d8e5cc]
-zeigt: Primero, un ejemplo. El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
-erna: Primero, un ejemplo. El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin debilitar tu rey.
-
-[erna-k70db96eb]
-zeigt: Primero, un ejemplo. Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
-erna: Primero, un ejemplo. Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
-
-[erna-k6af35c95]
-zeigt: Primero, un ejemplo. Ataca el peón de d5 con uno de tus peones.
-erna: Primero, un ejemplo. Ataca el peón de D cinco con uno de tus peones.
-
-[erna-k31b61600]
-erna: Primero, un ejemplo. Pon en juego otra pieza menor hacia el centro.
-
-[erna-k462ba4ba]
-zeigt: Primero, un ejemplo. Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
-erna: Primero, un ejemplo. Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el centro.
-
-[erna-k0648ef62]
-zeigt: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
-erna: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tres y los alfiles?
-
-[erna-k7f89bea4]
-erna: Primero, un ejemplo. ¿Qué jugada pone a salvo a tu rey?
-
-[erna-kba0ad922]
-zeigt: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
-erna: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cinco y E cinco.
-
-[erna-kacfdeb81]
-erna: Primero, un ejemplo. Quedan muy pocas piezas. Lleva tu rey hacia delante.
-
-[erna-k19eb900e]
-erna: Primero, un ejemplo. El rey está en el borde. Da mate en una jugada.
-
-[erna-k543d255e]
-erna: Primero, un ejemplo. Mira primero todos los jaques. ¿Cuál es mate?
-
-[erna-kf28b4708]
-zeigt: Primero, un ejemplo. Las blancas han capturado en d5. Recupera el peón enseguida.
-erna: Primero, un ejemplo. Las blancas han capturado en D cinco. Recupera el peón enseguida.
-
-[erna-kd5e442bc]
-erna: Primero, un ejemplo. ¿Qué caballo desarrollas sin llevarlo al borde?
-
-[erna-k72f29252]
-erna: Primero, un ejemplo. Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
-
-[erna-k131035d7]
-zeigt: Primero, un ejemplo. Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
-erna: Primero, un ejemplo. Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
-
-[erna-k3ee1dc2c]
-erna: Primero, un ejemplo. Queda una pieza entre tus torres. Sácala de la primera fila.
-
-[erna-kb76f65ae]
-erna: Primero, un ejemplo. Pon tu torre en una columna sin peones.
-
-[erna-k27f8d1f5]
-erna: Primero, un ejemplo. Tienes un caballo de más. Cambia ahora las torres.
-
-[erna-k261b6918]
-zeigt: Primero, un ejemplo. Coloca un caballo que defienda la casilla h2.
-erna: Primero, un ejemplo. Coloca un caballo que defienda la casilla H dos.
-
-[erna-k66b09234]
-erna: Primero, un ejemplo. A tu peón pasado le falta una casilla. Llévalo a la meta.
-
-[erna-k68eab3e7]
-zeigt: Primero, un ejemplo. El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
-erna: Primero, un ejemplo. El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu rey.
+[erna-k718c1dac]
+erna: Te lo enseño una vez, cariño.
 
 [erna-kab992399]
 zeigt: Acaban de capturar en #. Calcula hasta el final: ¿con qué recapturas?
@@ -15400,8 +15254,8 @@ theo: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al
 [theo-k2aeeeabe]
 theo: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[theo-kf536cff7]
-theo: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
+[theo-k9d620f77]
+theo: Pero hay un detalle. Si solo quieres colocar bien una pieza, dilo antes.
 
 [theo-kf288ce37]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -15411,8 +15265,8 @@ theo: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin de
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 theo: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[theo-k6727fd85]
-theo: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
+[theo-kd2bad705]
+theo: Pero hay un detalle. A veces solo parece un ataque, porque la pieza está clavada.
 
 [theo-ke3c3917c]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -15422,8 +15276,8 @@ theo: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 theo: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[theo-k71195d09]
-theo: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
+[theo-k7a220b89]
+theo: Pero hay un detalle. Una pieza sin defensa no siempre está en peligro.
 
 [theo-kbdb1fbf2]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -15433,8 +15287,8 @@ theo: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 theo: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[theo-kc59e3e7c]
-theo: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
+[theo-k8e7cf9fc]
+theo: Pero hay un detalle. También las piezas lejanas pueden presionar el centro.
 
 [theo-kb53f656f]
 theo: Pon en juego otra pieza menor hacia el centro.
@@ -15442,8 +15296,8 @@ theo: Pon en juego otra pieza menor hacia el centro.
 [theo-k7d9e0343]
 theo: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[theo-kbb5395fe]
-theo: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
+[theo-k9512107e]
+theo: Pero hay un detalle. Si puedes ganar algo enseguida, hazlo.
 
 [theo-kfd4686d3]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -15452,8 +15306,8 @@ theo: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el c
 [theo-kd9d5aec3]
 theo: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[theo-k98a9513a]
-theo: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
+[theo-k323a20ba]
+theo: Pero hay un detalle. Si atacan la pieza, puede volver a moverse.
 
 [theo-kb4001033]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -15463,8 +15317,8 @@ theo: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tr
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 theo: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[theo-ke67e8564]
-theo: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
+[theo-k16367ee4]
+theo: Pero hay un detalle. En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [theo-k5b0173a7]
 theo: ¿Qué jugada pone a salvo a tu rey?
@@ -15472,8 +15326,8 @@ theo: ¿Qué jugada pone a salvo a tu rey?
 [theo-kf7e54d43]
 theo: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[theo-kf35336dc]
-theo: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
+[theo-k6482d05c]
+theo: Pero hay un detalle. Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [theo-k62cb2937]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -15483,8 +15337,8 @@ theo: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cin
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 theo: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[theo-k05657f80]
-theo: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
+[theo-k7d461d00]
+theo: Pero hay un detalle. En el borde, el caballo es bueno si allí amenaza algo.
 
 [theo-kf5f263ea]
 theo: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -15492,8 +15346,8 @@ theo: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [theo-kb80bfa87]
 theo: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[theo-k05f6cf0e]
-theo: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
+[theo-k5205e18e]
+theo: Pero hay un detalle. Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [theo-ked0d1e1d]
 theo: El rey está en el borde. Da mate en una jugada.
@@ -15502,8 +15356,8 @@ theo: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 theo: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[theo-k511ed140]
-theo: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
+[theo-kf4d7b8c0]
+theo: Pero hay un detalle. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [theo-k750db875]
 theo: Mira primero todos los jaques. ¿Cuál es mate?
@@ -15512,8 +15366,8 @@ theo: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 theo: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[theo-k896686cc]
-theo: Ten en cuenta: A veces también gana una jugada muy tranquila.
+[theo-kb178f84c]
+theo: Pero hay un detalle. A veces también gana una jugada muy tranquila.
 
 [theo-k0a2d1b73]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -15523,8 +15377,8 @@ theo: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 theo: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[theo-k31df5ea8]
-theo: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
+[theo-k3add4428]
+theo: Pero hay un detalle. Una jugada intermedia puede cambiar todo el cálculo.
 
 [theo-k2d2b01e9]
 theo: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -15532,8 +15386,8 @@ theo: ¿Qué caballo desarrollas sin llevarlo al borde?
 [theo-ka56a47e2]
 theo: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[theo-k07bfa800]
-theo: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
+[theo-kb342f280]
+theo: Pero hay un detalle. Si tu alfil amenaza algo, puede salir primero.
 
 [theo-k1d0caa7d]
 theo: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -15541,8 +15395,8 @@ theo: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [theo-k6bd36d01]
 theo: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[theo-kc59093ce]
-theo: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
+[theo-k5c60174e]
+theo: Pero hay un detalle. En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [theo-k5a191ccc]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -15551,8 +15405,8 @@ theo: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
 [theo-kbae4fee2]
 theo: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[theo-k33d11053]
-theo: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
+[theo-kff1a25d3]
+theo: Pero hay un detalle. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [theo-k32193135]
 theo: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -15560,8 +15414,8 @@ theo: Queda una pieza entre tus torres. Sácala de la primera fila.
 [theo-k6bd5488a]
 theo: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[theo-k9f077cd8]
-theo: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
+[theo-ka87ce058]
+theo: Pero hay un detalle. Si tu rival amenaza algo, eso va primero.
 
 [theo-k3f2fff43]
 theo: Pon tu torre en una columna sin peones.
@@ -15569,8 +15423,8 @@ theo: Pon tu torre en una columna sin peones.
 [theo-kf49149f8]
 theo: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[theo-kb53ef6c4]
-theo: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
+[theo-k8c109b44]
+theo: Pero hay un detalle. También es buena para la torre una columna donde solo hay un peón rival.
 
 [theo-k02badf60]
 theo: Tienes un caballo de más. Cambia ahora las torres.
@@ -15578,8 +15432,8 @@ theo: Tienes un caballo de más. Cambia ahora las torres.
 [theo-k25944789]
 theo: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[theo-kdfc83da8]
-theo: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
+[theo-k4c758428]
+theo: Pero hay un detalle. No cambies piezas para llegar a un final que solo es tablas.
 
 [theo-k1efbacdf]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -15589,8 +15443,8 @@ theo: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 theo: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[theo-k2b91f6cc]
-theo: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
+[theo-kbeb9034c]
+theo: Pero hay un detalle. Si el caballo está clavado, no defiende de verdad el peón.
 
 [theo-k47838bdd]
 theo: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -15598,8 +15452,8 @@ theo: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [theo-k4d6863ac]
 theo: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[theo-k997dc07f]
-theo: Ten en cuenta: Cuenta antes si tu rival es más rápido.
+[theo-k29c69dff]
+theo: Pero hay un detalle. Cuenta antes si tu rival es más rápido.
 
 [theo-ked0836c2]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -15609,8 +15463,8 @@ theo: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu re
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 theo: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[theo-ka681e144]
-theo: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
+[theo-k08a554c4]
+theo: Pero hay un detalle. Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [theo-k338278f4]
 theo: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué captura es buena?
@@ -15618,8 +15472,8 @@ theo: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué cap
 [theo-ka1177866]
 theo: Buena decisión. En un tablero de torneo, pieza tocada es pieza movida. Por eso primero se piensa y luego se toca.
 
-[theo-k54f4011f]
-theo: No hay regla sin excepción. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juegas?
+[theo-k29e8cbfb]
+theo: Atención, aquí es distinto. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juegas?
 
 [theo-k80fd99bc]
 theo: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
@@ -15627,8 +15481,8 @@ theo: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
 [theo-k169681a6]
 theo: Has visto lo que tramaba tu rival. Ahora ya no funciona.
 
-[theo-k5c498fed]
-theo: No hay regla sin excepción. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juegas?
+[theo-k5bf7e811]
+theo: Atención, aquí es distinto. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juegas?
 
 [theo-k6e0fefe9]
 theo: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
@@ -15636,8 +15490,8 @@ theo: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
 [theo-k6d4cab65]
 theo: Nadie defendía esa pieza. La ganas sin dar nada a cambio.
 
-[theo-k7ef7ca63]
-theo: No hay regla sin excepción. Una pieza sin defensa no siempre está en peligro. ¿Qué juegas?
+[theo-kb655a71f]
+theo: Atención, aquí es distinto. Una pieza sin defensa no siempre está en peligro. ¿Qué juegas?
 
 [theo-kd533184b]
 theo: Lleva un peón al centro o haz que ataque una casilla central.
@@ -15645,8 +15499,8 @@ theo: Lleva un peón al centro o haz que ataque una casilla central.
 [theo-k257d3ad4]
 theo: Tu peón presiona el centro. Desde ahí tus piezas llegan antes a cualquier lado.
 
-[theo-k826b6db6]
-theo: No hay regla sin excepción. También las piezas lejanas pueden presionar el centro. ¿Qué juegas?
+[theo-k0c92242a]
+theo: Atención, aquí es distinto. También las piezas lejanas pueden presionar el centro. ¿Qué juegas?
 
 [theo-k59ac6061]
 theo: Pon en juego un caballo o un alfil, pero no en el borde.
@@ -15654,8 +15508,8 @@ theo: Pon en juego un caballo o un alfil, pero no en el borde.
 [theo-k55cf53a7]
 theo: Hay una pieza más en juego. Con varias piezas es más fácil atacar.
 
-[theo-k5f20ed96]
-theo: No hay regla sin excepción. Si puedes ganar algo enseguida, hazlo. ¿Qué juegas?
+[theo-kc10f8872]
+theo: Atención, aquí es distinto. Si puedes ganar algo enseguida, hazlo. ¿Qué juegas?
 
 [theo-kcf2de1fc]
 theo: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, pero no en el borde.
@@ -15663,8 +15517,8 @@ theo: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, per
 [theo-k616a788d]
 theo: Otra pieza más en juego. Mover dos veces la misma habría costado tiempo.
 
-[theo-k9e33c7f8]
-theo: No hay regla sin excepción. Si atacan la pieza, puede volver a moverse. ¿Qué juegas?
+[theo-k81bebf84]
+theo: Atención, aquí es distinto. Si atacan la pieza, puede volver a moverse. ¿Qué juegas?
 
 [theo-k70fd41b0]
 theo: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida.
@@ -15672,11 +15526,11 @@ theo: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida.
 [theo-k4113173a]
 theo: Aquí ninguna otra pieza puede atacar enseguida tu dama. Así no pierdes tiempo.
 
-[theo-k0b86cb82]
-theo: No hay regla sin excepción. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juegas?
+[theo-k9ff7f126]
+theo: Atención, aquí es distinto. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juegas?
 
-[theo-k7562700e]
-theo: No hay regla sin excepción. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juegas?
+[theo-k7b2793c2]
+theo: Atención, aquí es distinto. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juegas?
 
 [theo-k685984bd]
 zeigt: Coloca un caballo en el centro o de modo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -15685,8 +15539,8 @@ theo: Coloca un caballo en el centro o de modo que ataque dos de las casillas D 
 [theo-k64e249c8]
 theo: Desde aquí tu caballo actúa en el centro. En el borde tendría como mucho la mitad de casillas.
 
-[theo-k53d674ba]
-theo: No hay regla sin excepción. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juegas?
+[theo-kc5c8bd26]
+theo: Atención, aquí es distinto. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juegas?
 
 [theo-k3f43bea2]
 theo: Quedan pocas piezas. Lleva tu rey hacia el centro.
@@ -15694,47 +15548,47 @@ theo: Quedan pocas piezas. Lleva tu rey hacia el centro.
 [theo-k19e81627]
 theo: En el final tu rey es una pieza fuerte. Desde el centro llega rápido a todas partes.
 
-[theo-ka36dd6c2]
-theo: No hay regla sin excepción. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juegas?
+[theo-k09146c96]
+theo: Atención, aquí es distinto. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juegas?
 
 [theo-k10f773f0]
 theo: En el borde el rey tiene menos casillas de escape. Aquí no le queda ninguna.
 
-[theo-k9186ee3e]
-theo: No hay regla sin excepción. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juegas?
+[theo-k959cccda]
+theo: Atención, aquí es distinto. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juegas?
 
 [theo-kacc7bcf4]
 theo: Tu rival tiene que responder a un jaque. Por eso conviene mirar primero todos los jaques.
 
-[theo-kedead2e6]
-theo: No hay regla sin excepción. A veces también gana una jugada muy tranquila. ¿Qué juegas?
+[theo-k07add082]
+theo: Atención, aquí es distinto. A veces también gana una jugada muy tranquila. ¿Qué juegas?
 
 [theo-k071f3365]
 theo: Has calculado hasta la última captura. Solo entonces se sabe quién ha ganado algo.
 
-[theo-k3c445542]
-theo: No hay regla sin excepción. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juegas?
+[theo-k44780366]
+theo: Atención, aquí es distinto. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juegas?
 
-[theo-k7147b6b0]
-theo: No hay regla sin excepción. Si tu alfil amenaza algo, puede salir primero. ¿Qué juegas?
+[theo-k996a20ac]
+theo: Atención, aquí es distinto. Si tu alfil amenaza algo, puede salir primero. ¿Qué juegas?
 
 [theo-kee619eac]
 theo: Ahora no muevas peones. Desarrolla un caballo o un alfil.
 
-[theo-k794c1bb0]
-theo: No hay regla sin excepción. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juegas?
+[theo-k0529dcd4]
+theo: Atención, aquí es distinto. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juegas?
 
 [theo-k2f55f97e]
 theo: Da una casilla mejor a una pieza de tu primera fila. Los tres peones delante de tu rey no se mueven.
 
-[theo-k932c333f]
-theo: No hay regla sin excepción. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juegas?
+[theo-k4124a49b]
+theo: Atención, aquí es distinto. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juegas?
 
-[theo-kb368c7d6]
-theo: No hay regla sin excepción. Si tu rival amenaza algo, eso va primero. ¿Qué juegas?
+[theo-kae61f0b2]
+theo: Atención, aquí es distinto. Si tu rival amenaza algo, eso va primero. ¿Qué juegas?
 
-[theo-ke090f584]
-theo: No hay regla sin excepción. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juegas?
+[theo-kb1d90200]
+theo: Atención, aquí es distinto. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juegas?
 
 [theo-kef82492d]
 theo: Tienes más material. Cambia una pieza por otra del mismo valor.
@@ -15742,11 +15596,11 @@ theo: Tienes más material. Cambia una pieza por otra del mismo valor.
 [theo-kb206dd72]
 theo: Tu ventaja sigue ahí y tu rival tiene menos piezas para atacar.
 
-[theo-k20385d58]
-theo: No hay regla sin excepción. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juegas?
+[theo-k0ff253d4]
+theo: Atención, aquí es distinto. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juegas?
 
-[theo-kaa7ed26c]
-theo: No hay regla sin excepción. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juegas?
+[theo-kf52e1d30]
+theo: Atención, aquí es distinto. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juegas?
 
 [theo-kb52fb13e]
 theo: Tienes un peón pasado. Avánzalo.
@@ -15754,93 +15608,20 @@ theo: Tienes un peón pasado. Avánzalo.
 [theo-kc30b92cc]
 theo: Cada paso acerca el peón a la coronación. Tu rival tiene que ocuparse de él.
 
-[theo-kd0e02caf]
-theo: No hay regla sin excepción. Cuenta antes si tu rival es más rápido. ¿Qué juegas?
+[theo-k8f34d9cb]
+theo: Atención, aquí es distinto. Cuenta antes si tu rival es más rápido. ¿Qué juegas?
 
 [theo-k3e2805de]
 theo: Tu rey está ahora en el cuadrado del peón. Si el peón corre, lo alcanzas a tiempo.
 
-[theo-k62bb1e1e]
-theo: No hay regla sin excepción. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juegas?
+[theo-kb7eba1ba]
+theo: Atención, aquí es distinto. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juegas?
 
-[theo-kca9c11b8]
-theo: Exacto. Aquí la excepción era mejor que la regla.
+[theo-kf5330634]
+theo: ¡Genial, has visto la excepción!
 
-[theo-ke4cdc022]
-theo: Primero, un ejemplo. Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al borde?
-
-[theo-k49b1209e]
-zeigt: Primero, un ejemplo. El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
-theo: Primero, un ejemplo. El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin debilitar tu rey.
-
-[theo-k1ab8b9b5]
-zeigt: Primero, un ejemplo. Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
-theo: Primero, un ejemplo. Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
-
-[theo-kf850ca73]
-zeigt: Primero, un ejemplo. Ataca el peón de d5 con uno de tus peones.
-theo: Primero, un ejemplo. Ataca el peón de D cinco con uno de tus peones.
-
-[theo-k3583abba]
-theo: Primero, un ejemplo. Pon en juego otra pieza menor hacia el centro.
-
-[theo-k0671b3d0]
-zeigt: Primero, un ejemplo. Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
-theo: Primero, un ejemplo. Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el centro.
-
-[theo-k3a285c64]
-zeigt: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
-theo: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tres y los alfiles?
-
-[theo-k53d841be]
-theo: Primero, un ejemplo. ¿Qué jugada pone a salvo a tu rey?
-
-[theo-kfe282064]
-zeigt: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
-theo: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cinco y E cinco.
-
-[theo-k4480add3]
-theo: Primero, un ejemplo. Quedan muy pocas piezas. Lleva tu rey hacia delante.
-
-[theo-k400eb5b4]
-theo: Primero, un ejemplo. El rey está en el borde. Da mate en una jugada.
-
-[theo-kd16759c8]
-theo: Primero, un ejemplo. Mira primero todos los jaques. ¿Cuál es mate?
-
-[theo-kcaf75a3a]
-zeigt: Primero, un ejemplo. Las blancas han capturado en d5. Recupera el peón enseguida.
-theo: Primero, un ejemplo. Las blancas han capturado en D cinco. Recupera el peón enseguida.
-
-[theo-kc9b0d05a]
-theo: Primero, un ejemplo. ¿Qué caballo desarrollas sin llevarlo al borde?
-
-[theo-k4d9b9120]
-theo: Primero, un ejemplo. Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
-
-[theo-kc9a4301d]
-zeigt: Primero, un ejemplo. Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
-theo: Primero, un ejemplo. Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
-
-[theo-k2cd9883e]
-theo: Primero, un ejemplo. Queda una pieza entre tus torres. Sácala de la primera fila.
-
-[theo-kc9df2c1c]
-theo: Primero, un ejemplo. Pon tu torre en una columna sin peones.
-
-[theo-k5af3e13f]
-theo: Primero, un ejemplo. Tienes un caballo de más. Cambia ahora las torres.
-
-[theo-kbbb543aa]
-zeigt: Primero, un ejemplo. Coloca un caballo que defienda la casilla h2.
-theo: Primero, un ejemplo. Coloca un caballo que defienda la casilla H dos.
-
-[theo-k3382dcba]
-theo: Primero, un ejemplo. A tu peón pasado le falta una casilla. Llévalo a la meta.
-
-[theo-kf70d9191]
-zeigt: Primero, un ejemplo. El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
-theo: Primero, un ejemplo. El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu rey.
+[theo-kdc007b79]
+theo: Primero mírame a mí.
 
 [theo-kf68608df]
 zeigt: Acaban de capturar en #. Calcula hasta el final: ¿con qué recapturas?
@@ -18231,8 +18012,8 @@ fridolin: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarl
 [fridolin-ke3b7e839]
 fridolin: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[fridolin-k9f0712d0]
-fridolin: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
+[fridolin-k0f4cd359]
+fridolin: Permítame una observación más. Si solo quieres colocar bien una pieza, dilo antes.
 
 [fridolin-kcd8123ac]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -18242,8 +18023,8 @@ fridolin: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro si
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 fridolin: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[fridolin-kfd49dd96]
-fridolin: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
+[fridolin-k69fcca2f]
+fridolin: Permítame una observación más. A veces solo parece un ataque, porque la pieza está clavada.
 
 [fridolin-k3e46d0cb]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -18253,8 +18034,8 @@ fridolin: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defens
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 fridolin: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[fridolin-kc8ddcf4c]
-fridolin: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
+[fridolin-k73103e6b]
+fridolin: Permítame una observación más. Una pieza sin defensa no siempre está en peligro.
 
 [fridolin-kbeecb2b5]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -18264,8 +18045,8 @@ fridolin: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 fridolin: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[fridolin-k274aefb7]
-fridolin: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
+[fridolin-k3ac9b1d2]
+fridolin: Permítame una observación más. También las piezas lejanas pueden presionar el centro.
 
 [fridolin-ka4cc3d60]
 fridolin: Pon en juego otra pieza menor hacia el centro.
@@ -18273,8 +18054,8 @@ fridolin: Pon en juego otra pieza menor hacia el centro.
 [fridolin-kec5aad16]
 fridolin: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[fridolin-kc2fba5af]
-fridolin: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
+[fridolin-kb3a168ac]
+fridolin: Permítame una observación más. Si puedes ganar algo enseguida, hazlo.
 
 [fridolin-k2e62bf9a]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -18283,8 +18064,8 @@ fridolin: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia 
 [fridolin-k5e08b81a]
 fridolin: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[fridolin-kacce43a1]
-fridolin: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
+[fridolin-ka1b1cc5c]
+fridolin: Permítame una observación más. Si atacan la pieza, puede volver a moverse.
 
 [fridolin-k7e735a02]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -18294,8 +18075,8 @@ fridolin: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo 
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 fridolin: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[fridolin-kf1082c7b]
-fridolin: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
+[fridolin-k91815eb2]
+fridolin: Permítame una observación más. En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [fridolin-k65824a84]
 fridolin: ¿Qué jugada pone a salvo a tu rey?
@@ -18303,8 +18084,8 @@ fridolin: ¿Qué jugada pone a salvo a tu rey?
 [fridolin-k99a88fd2]
 fridolin: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[fridolin-kfcfe685f]
-fridolin: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
+[fridolin-k57d9622a]
+fridolin: Permítame una observación más. Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [fridolin-k2003f382]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -18314,8 +18095,8 @@ fridolin: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 fridolin: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[fridolin-kaa6a941b]
-fridolin: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
+[fridolin-k486adb3e]
+fridolin: Permítame una observación más. En el borde, el caballo es bueno si allí amenaza algo.
 
 [fridolin-k608cb921]
 fridolin: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -18323,8 +18104,8 @@ fridolin: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [fridolin-k3650f142]
 fridolin: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[fridolin-k8387fc2b]
-fridolin: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
+[fridolin-k1d7d2d10]
+fridolin: Permítame una observación más. Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [fridolin-kd3ae896e]
 fridolin: El rey está en el borde. Da mate en una jugada.
@@ -18333,8 +18114,8 @@ fridolin: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 fridolin: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[fridolin-k3116c727]
-fridolin: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
+[fridolin-kd8e36a5a]
+fridolin: Permítame una observación más. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [fridolin-k1ee937be]
 fridolin: Mira primero todos los jaques. ¿Cuál es mate?
@@ -18343,8 +18124,8 @@ fridolin: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 fridolin: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[fridolin-kb02ea49f]
-fridolin: Ten en cuenta: A veces también gana una jugada muy tranquila.
+[fridolin-k2bf81162]
+fridolin: Permítame una observación más. A veces también gana una jugada muy tranquila.
 
 [fridolin-k24de6e68]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -18354,8 +18135,8 @@ fridolin: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 fridolin: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[fridolin-ka528c91b]
-fridolin: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
+[fridolin-k3d3023f2]
+fridolin: Permítame una observación más. Una jugada intermedia puede cambiar todo el cálculo.
 
 [fridolin-ke859f49c]
 fridolin: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -18363,8 +18144,8 @@ fridolin: ¿Qué caballo desarrollas sin llevarlo al borde?
 [fridolin-k80dff39d]
 fridolin: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[fridolin-ka3e7b439]
-fridolin: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
+[fridolin-kdca50162]
+fridolin: Permítame una observación más. Si tu alfil amenaza algo, puede salir primero.
 
 [fridolin-kee831872]
 fridolin: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -18372,8 +18153,8 @@ fridolin: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [fridolin-k8f14c836]
 fridolin: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[fridolin-ka8328b91]
-fridolin: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
+[fridolin-kf219c540]
+fridolin: Permítame una observación más. En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [fridolin-k623589f7]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -18382,8 +18163,8 @@ fridolin: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueve
 [fridolin-k7a8fb261]
 fridolin: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[fridolin-kf1d96f30]
-fridolin: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
+[fridolin-k6d3a9ac5]
+fridolin: Permítame una observación más. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [fridolin-ka156528c]
 fridolin: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -18391,8 +18172,8 @@ fridolin: Queda una pieza entre tus torres. Sácala de la primera fila.
 [fridolin-k24c6dff9]
 fridolin: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[fridolin-k53fc022f]
-fridolin: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
+[fridolin-k3f0b8976]
+fridolin: Permítame una observación más. Si tu rival amenaza algo, eso va primero.
 
 [fridolin-kb85ab90e]
 fridolin: Pon tu torre en una columna sin peones.
@@ -18400,8 +18181,8 @@ fridolin: Pon tu torre en una columna sin peones.
 [fridolin-kd6e8f4d9]
 fridolin: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[fridolin-kcbdbd935]
-fridolin: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
+[fridolin-kfc7c3a36]
+fridolin: Permítame una observación más. También es buena para la torre una columna donde solo hay un peón rival.
 
 [fridolin-k23f54155]
 fridolin: Tienes un caballo de más. Cambia ahora las torres.
@@ -18409,8 +18190,8 @@ fridolin: Tienes un caballo de más. Cambia ahora las torres.
 [fridolin-k390c4032]
 fridolin: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[fridolin-kf169faf1]
-fridolin: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
+[fridolin-k44a490aa]
+fridolin: Permítame una observación más. No cambies piezas para llegar a un final que solo es tablas.
 
 [fridolin-k73c1df78]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -18420,8 +18201,8 @@ fridolin: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 fridolin: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[fridolin-kf46c6ee5]
-fridolin: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
+[fridolin-k98e22962]
+fridolin: Permítame una observación más. Si el caballo está clavado, no defiende de verdad el peón.
 
 [fridolin-kc2cb3fd4]
 fridolin: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -18429,8 +18210,8 @@ fridolin: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [fridolin-keae01ad1]
 fridolin: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[fridolin-k90625160]
-fridolin: Ten en cuenta: Cuenta antes si tu rival es más rápido.
+[fridolin-kde6e96ad]
+fridolin: Permítame una observación más. Cuenta antes si tu rival es más rápido.
 
 [fridolin-k7725f447]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -18440,8 +18221,8 @@ fridolin: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con t
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 fridolin: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[fridolin-k2fde9347]
-fridolin: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
+[fridolin-kae9829b6]
+fridolin: Permítame una observación más. Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [fridolin-k72a8ed4f]
 fridolin: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué captura es buena?
@@ -18449,8 +18230,8 @@ fridolin: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué
 [fridolin-k3ff54335]
 fridolin: Buena decisión. En un tablero de torneo, pieza tocada es pieza movida. Por eso primero se piensa y luego se toca.
 
-[fridolin-k0593a48a]
-fridolin: No hay regla sin excepción. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juegas?
+[fridolin-kb5f4251a]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juega usted?
 
 [fridolin-k8d766125]
 fridolin: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
@@ -18458,8 +18239,8 @@ fridolin: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
 [fridolin-k2fdf0341]
 fridolin: Has visto lo que tramaba tu rival. Ahora ya no funciona.
 
-[fridolin-k6098cb90]
-fridolin: No hay regla sin excepción. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juegas?
+[fridolin-k887fabac]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juega usted?
 
 [fridolin-k0f6eecbe]
 fridolin: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
@@ -18467,8 +18248,8 @@ fridolin: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
 [fridolin-ke665ef0e]
 fridolin: Nadie defendía esa pieza. La ganas sin dar nada a cambio.
 
-[fridolin-k2b4f02dc]
-fridolin: No hay regla sin excepción. Una pieza sin defensa no siempre está en peligro. ¿Qué juegas?
+[fridolin-ka2223d60]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Una pieza sin defensa no siempre está en peligro. ¿Qué juega usted?
 
 [fridolin-kab2f90c0]
 fridolin: Lleva un peón al centro o haz que ataque una casilla central.
@@ -18476,8 +18257,8 @@ fridolin: Lleva un peón al centro o haz que ataque una casilla central.
 [fridolin-k1cff1afd]
 fridolin: Tu peón presiona el centro. Desde ahí tus piezas llegan antes a cualquier lado.
 
-[fridolin-k0a21e5ef]
-fridolin: No hay regla sin excepción. También las piezas lejanas pueden presionar el centro. ¿Qué juegas?
+[fridolin-k78284c4d]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. También las piezas lejanas pueden presionar el centro. ¿Qué juega usted?
 
 [fridolin-kd8279342]
 fridolin: Pon en juego un caballo o un alfil, pero no en el borde.
@@ -18485,8 +18266,8 @@ fridolin: Pon en juego un caballo o un alfil, pero no en el borde.
 [fridolin-k3ff0d082]
 fridolin: Hay una pieza más en juego. Con varias piezas es más fácil atacar.
 
-[fridolin-kbe451f09]
-fridolin: No hay regla sin excepción. Si puedes ganar algo enseguida, hazlo. ¿Qué juegas?
+[fridolin-ka12a3e43]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Si puedes ganar algo enseguida, hazlo. ¿Qué juega usted?
 
 [fridolin-k2de26f35]
 fridolin: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, pero no en el borde.
@@ -18494,8 +18275,8 @@ fridolin: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil,
 [fridolin-k40c1aa4a]
 fridolin: Otra pieza más en juego. Mover dos veces la misma habría costado tiempo.
 
-[fridolin-k1bec3f5d]
-fridolin: No hay regla sin excepción. Si atacan la pieza, puede volver a moverse. ¿Qué juegas?
+[fridolin-k798d493f]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Si atacan la pieza, puede volver a moverse. ¿Qué juega usted?
 
 [fridolin-k9c6bec09]
 fridolin: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida.
@@ -18503,11 +18284,11 @@ fridolin: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga ensegui
 [fridolin-k4b7e2be1]
 fridolin: Aquí ninguna otra pieza puede atacar enseguida tu dama. Así no pierdes tiempo.
 
-[fridolin-k0b5876a7]
-fridolin: No hay regla sin excepción. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juegas?
+[fridolin-kf13cff15]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juega usted?
 
-[fridolin-k1e6b16af]
-fridolin: No hay regla sin excepción. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juegas?
+[fridolin-k8e0b27dd]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juega usted?
 
 [fridolin-k3583b586]
 zeigt: Coloca un caballo en el centro o de modo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -18516,8 +18297,8 @@ fridolin: Coloca un caballo en el centro o de modo que ataque dos de las casilla
 [fridolin-k424ff055]
 fridolin: Desde aquí tu caballo actúa en el centro. En el borde tendría como mucho la mitad de casillas.
 
-[fridolin-k5de257cb]
-fridolin: No hay regla sin excepción. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juegas?
+[fridolin-k405f71e1]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juega usted?
 
 [fridolin-kdbe8660d]
 fridolin: Quedan pocas piezas. Lleva tu rey hacia el centro.
@@ -18525,47 +18306,47 @@ fridolin: Quedan pocas piezas. Lleva tu rey hacia el centro.
 [fridolin-k55e21ba6]
 fridolin: En el final tu rey es una pieza fuerte. Desde el centro llega rápido a todas partes.
 
-[fridolin-ka3f3c0f9]
-fridolin: No hay regla sin excepción. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juegas?
+[fridolin-k117e4ee3]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juega usted?
 
 [fridolin-kb5c58b9d]
 fridolin: En el borde el rey tiene menos casillas de escape. Aquí no le queda ninguna.
 
-[fridolin-kf8d15e8b]
-fridolin: No hay regla sin excepción. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juegas?
+[fridolin-k7120ec91]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juega usted?
 
 [fridolin-k38882279]
 fridolin: Tu rival tiene que responder a un jaque. Por eso conviene mirar primero todos los jaques.
 
-[fridolin-k2f5a18ff]
-fridolin: No hay regla sin excepción. A veces también gana una jugada muy tranquila. ¿Qué juegas?
+[fridolin-k71e4454d]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. A veces también gana una jugada muy tranquila. ¿Qué juega usted?
 
 [fridolin-kaf60ad46]
 fridolin: Has calculado hasta la última captura. Solo entonces se sabe quién ha ganado algo.
 
-[fridolin-ke3bd86c3]
-fridolin: No hay regla sin excepción. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juegas?
+[fridolin-ke186ccd9]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juega usted?
 
-[fridolin-k54b569ab]
-fridolin: No hay regla sin excepción. Si tu alfil amenaza algo, puede salir primero. ¿Qué juegas?
+[fridolin-k0810fcd1]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Si tu alfil amenaza algo, puede salir primero. ¿Qué juega usted?
 
 [fridolin-k4fbed035]
 fridolin: Ahora no muevas peones. Desarrolla un caballo o un alfil.
 
-[fridolin-k58dbbc59]
-fridolin: No hay regla sin excepción. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juegas?
+[fridolin-k29c29923]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juega usted?
 
 [fridolin-k39f1f58d]
 fridolin: Da una casilla mejor a una pieza de tu primera fila. Los tres peones delante de tu rey no se mueven.
 
-[fridolin-kc0d428ee]
-fridolin: No hay regla sin excepción. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juegas?
+[fridolin-kf3561166]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juega usted?
 
-[fridolin-k7d8d59d3]
-fridolin: No hay regla sin excepción. Si tu rival amenaza algo, eso va primero. ¿Qué juegas?
+[fridolin-k2de510d9]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Si tu rival amenaza algo, eso va primero. ¿Qué juega usted?
 
-[fridolin-k22c99487]
-fridolin: No hay regla sin excepción. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juegas?
+[fridolin-k6abaa185]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juega usted?
 
 [fridolin-k280011e2]
 fridolin: Tienes más material. Cambia una pieza por otra del mismo valor.
@@ -18573,11 +18354,11 @@ fridolin: Tienes más material. Cambia una pieza por otra del mismo valor.
 [fridolin-kaa75850d]
 fridolin: Tu ventaja sigue ahí y tu rival tiene menos piezas para atacar.
 
-[fridolin-k428541c3]
-fridolin: No hay regla sin excepción. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juegas?
+[fridolin-ka82fdce9]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juega usted?
 
-[fridolin-kb11fc57f]
-fridolin: No hay regla sin excepción. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juegas?
+[fridolin-k883f4fdd]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juega usted?
 
 [fridolin-k960a547d]
 fridolin: Tienes un peón pasado. Avánzalo.
@@ -18585,93 +18366,20 @@ fridolin: Tienes un peón pasado. Avánzalo.
 [fridolin-k98f10895]
 fridolin: Cada paso acerca el peón a la coronación. Tu rival tiene que ocuparse de él.
 
-[fridolin-kb12a8842]
-fridolin: No hay regla sin excepción. Cuenta antes si tu rival es más rápido. ¿Qué juegas?
+[fridolin-k5038e2e2]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Cuenta antes si tu rival es más rápido. ¿Qué juega usted?
 
 [fridolin-k96e35cab]
 fridolin: Tu rey está ahora en el cuadrado del peón. Si el peón corre, lo alcanzas a tiempo.
 
-[fridolin-kc97bb4a7]
-fridolin: No hay regla sin excepción. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juegas?
+[fridolin-kb23fa4d5]
+fridolin: No hay regla sin excepción, ni siquiera conmigo. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juega usted?
 
-[fridolin-k747162d1]
-fridolin: Exacto. Aquí la excepción era mejor que la regla.
+[fridolin-k71551847]
+fridolin: Correcto. Aquí se podía dejar de lado la regla.
 
-[fridolin-k28e57869]
-fridolin: Primero, un ejemplo. Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al borde?
-
-[fridolin-k2e01ed13]
-zeigt: Primero, un ejemplo. El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
-fridolin: Primero, un ejemplo. El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin debilitar tu rey.
-
-[fridolin-k4c67c7f0]
-zeigt: Primero, un ejemplo. Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
-fridolin: Primero, un ejemplo. Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
-
-[fridolin-kd3050fa6]
-zeigt: Primero, un ejemplo. Ataca el peón de d5 con uno de tus peones.
-fridolin: Primero, un ejemplo. Ataca el peón de D cinco con uno de tus peones.
-
-[fridolin-k2caa52bb]
-fridolin: Primero, un ejemplo. Pon en juego otra pieza menor hacia el centro.
-
-[fridolin-k035e598f]
-zeigt: Primero, un ejemplo. Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
-fridolin: Primero, un ejemplo. Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el centro.
-
-[fridolin-k6775729f]
-zeigt: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
-fridolin: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tres y los alfiles?
-
-[fridolin-k68b09a6b]
-fridolin: Primero, un ejemplo. ¿Qué jugada pone a salvo a tu rey?
-
-[fridolin-k73f5c8f3]
-zeigt: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
-fridolin: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cinco y E cinco.
-
-[fridolin-k28c4153e]
-fridolin: Primero, un ejemplo. Quedan muy pocas piezas. Lleva tu rey hacia delante.
-
-[fridolin-kcb5575b1]
-fridolin: Primero, un ejemplo. El rey está en el borde. Da mate en una jugada.
-
-[fridolin-k0a7d2891]
-fridolin: Primero, un ejemplo. Mira primero todos los jaques. ¿Cuál es mate?
-
-[fridolin-ke3579077]
-zeigt: Primero, un ejemplo. Las blancas han capturado en d5. Recupera el peón enseguida.
-fridolin: Primero, un ejemplo. Las blancas han capturado en D cinco. Recupera el peón enseguida.
-
-[fridolin-k83f5215d]
-fridolin: Primero, un ejemplo. ¿Qué caballo desarrollas sin llevarlo al borde?
-
-[fridolin-k48fe0b61]
-fridolin: Primero, un ejemplo. Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
-
-[fridolin-kfc046ce0]
-zeigt: Primero, un ejemplo. Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
-fridolin: Primero, un ejemplo. Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
-
-[fridolin-k93ae64c1]
-fridolin: Primero, un ejemplo. Queda una pieza entre tus torres. Sácala de la primera fila.
-
-[fridolin-k901fe437]
-fridolin: Primero, un ejemplo. Pon tu torre en una columna sin peones.
-
-[fridolin-k4c2c2794]
-fridolin: Primero, un ejemplo. Tienes un caballo de más. Cambia ahora las torres.
-
-[fridolin-k8a4179eb]
-zeigt: Primero, un ejemplo. Coloca un caballo que defienda la casilla h2.
-fridolin: Primero, un ejemplo. Coloca un caballo que defienda la casilla H dos.
-
-[fridolin-k2e3f2b01]
-fridolin: Primero, un ejemplo. A tu peón pasado le falta una casilla. Llévalo a la meta.
-
-[fridolin-k7df0db66]
-zeigt: Primero, un ejemplo. El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
-fridolin: Primero, un ejemplo. El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu rey.
+[fridolin-k8aa42ccc]
+fridolin: Se lo enseño una vez. De verdad, solo una.
 
 [fridolin-kcd7da912]
 zeigt: Acaban de capturar en #. Calcula hasta el final: ¿con qué recapturas?
@@ -21062,8 +20770,8 @@ irina: Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla a
 [irina-k44071941]
 irina: Tu pieza ya juega. En un torneo hay que mover la pieza tocada, así que decide antes de cogerla.
 
-[irina-k0d6a3f18]
-irina: Ten en cuenta: Si solo quieres colocar bien una pieza, dilo antes.
+[irina-k34fa4415]
+irina: Algo más. Si solo quieres colocar bien una pieza, dilo antes.
 
 [irina-kc936f0c4]
 zeigt: El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
@@ -21073,8 +20781,8 @@ irina: El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin d
 zeigt: Has visto la amenaza sobre e5. Tu jugada defiende el peón o ataca a su vez e4.
 irina: Has visto la amenaza sobre E cinco. Tu jugada defiende el peón o ataca a su vez E cuatro.
 
-[irina-k8f2ca93e]
-irina: Ten en cuenta: A veces solo parece un ataque, porque la pieza está clavada.
+[irina-k327b2ad3]
+irina: Algo más. A veces solo parece un ataque, porque la pieza está clavada.
 
 [irina-k8160fc13]
 zeigt: Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
@@ -21084,8 +20792,8 @@ irina: Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
 zeigt: Nadie defiende el peón de e5. Tu dama lo gana y además da jaque.
 irina: Nadie defiende el peón de E cinco. Tu dama lo gana y además da jaque.
 
-[irina-k3e3ea404]
-irina: Ten en cuenta: Una pieza sin defensa no siempre está en peligro.
+[irina-k72c44d07]
+irina: Algo más. Una pieza sin defensa no siempre está en peligro.
 
 [irina-k7804ce5d]
 zeigt: Ataca el peón de d5 con uno de tus peones.
@@ -21095,8 +20803,8 @@ irina: Ataca el peón de D cinco con uno de tus peones.
 zeigt: Tu peón ataca d5. Ahora las negras deben ocuparse de su centro.
 irina: Tu peón ataca D cinco. Ahora las negras deben ocuparse de su centro.
 
-[irina-k0856fa0f]
-irina: Ten en cuenta: También las piezas lejanas pueden presionar el centro.
+[irina-k4bac10b6]
+irina: Algo más. También las piezas lejanas pueden presionar el centro.
 
 [irina-k17a56728]
 irina: Pon en juego otra pieza menor hacia el centro.
@@ -21104,8 +20812,8 @@ irina: Pon en juego otra pieza menor hacia el centro.
 [irina-kede5852e]
 irina: Ya tienes dos piezas en juego. Un ataque con una sola pieza se rechaza fácilmente.
 
-[irina-k0e5d7ad7]
-irina: Ten en cuenta: Si puedes ganar algo enseguida, hazlo.
+[irina-k15c29148]
+irina: Algo más. Si puedes ganar algo enseguida, hazlo.
 
 [irina-k35197952]
 zeigt: Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
@@ -21114,8 +20822,8 @@ irina: Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el 
 [irina-ka374ec32]
 irina: Ahora tienes dos piezas desarrolladas. Mover otra vez el caballo te habría costado ese avance.
 
-[irina-kd0de4889]
-irina: Ten en cuenta: Si atacan la pieza, puede volver a moverse.
+[irina-k5462e268]
+irina: Algo más. Si atacan la pieza, puede volver a moverse.
 
 [irina-ka1911c6a]
 zeigt: Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
@@ -21125,8 +20833,8 @@ irina: Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F t
 zeigt: Aquí ni d4, ni Cf3, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 irina: Aquí ni D cuatro, ni Caballo F tres, ni un alfil atacan tu dama. Si tuviera que huir otra vez, perderías una jugada de desarrollo.
 
-[irina-k30d6c2f3]
-irina: Ten en cuenta: En la defensa escandinava la dama recaptura pronto. Eso está bien.
+[irina-k1d613eb6]
+irina: Algo más. En la defensa escandinava la dama recaptura pronto. Eso está bien.
 
 [irina-k05d4730c]
 irina: ¿Qué jugada pone a salvo a tu rey?
@@ -21134,8 +20842,8 @@ irina: ¿Qué jugada pone a salvo a tu rey?
 [irina-k367aa4ba]
 irina: Tu rey está detrás de sus peones. Con la misma jugada, la torre se acerca al juego.
 
-[irina-k4476bde7]
-irina: Ten en cuenta: Mira antes si el lado de tu enroque ya está siendo atacado.
+[irina-kabe63f2e]
+irina: Algo más. Mira antes si el lado de tu enroque ya está siendo atacado.
 
 [irina-kc9fb4aca]
 zeigt: Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -21145,8 +20853,8 @@ irina: Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D ci
 zeigt: Desde aquí tu caballo controla dos casillas centrales. En a3 o h3 no alcanzaría ninguna.
 irina: Desde aquí tu caballo controla dos casillas centrales. En A tres o H tres no alcanzaría ninguna.
 
-[irina-ka83986d3]
-irina: Ten en cuenta: En el borde, el caballo es bueno si allí amenaza algo.
+[irina-k0914c8aa]
+irina: Algo más. En el borde, el caballo es bueno si allí amenaza algo.
 
 [irina-kaa5e9b09]
 irina: Quedan muy pocas piezas. Lleva tu rey hacia delante.
@@ -21154,8 +20862,8 @@ irina: Quedan muy pocas piezas. Lleva tu rey hacia delante.
 [irina-k5e9e81aa]
 irina: Tu rey ya ayuda y puede acompañar al peón. A las negras no les quedan piezas para darle mate.
 
-[irina-k2f8ec3e3]
-irina: Ten en cuenta: Mientras queden damas o torres en el tablero, cuidado con el mate.
+[irina-kc91255d4]
+irina: Algo más. Mientras queden damas o torres en el tablero, cuidado con el mate.
 
 [irina-kf7415296]
 irina: El rey está en el borde. Da mate en una jugada.
@@ -21164,8 +20872,8 @@ irina: El rey está en el borde. Da mate en una jugada.
 zeigt: La torre da jaque en la octava fila. Tu rey en g6 vigila g7 y h7, así que no queda escape.
 irina: La torre da jaque en la octava fila. Tu rey en G seis vigila G siete y H siete, así que no queda escape.
 
-[irina-k438bde6f]
-irina: Ten en cuenta: Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
+[irina-kad1954f6]
+irina: Algo más. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque.
 
 [irina-k20ae6466]
 irina: Mira primero todos los jaques. ¿Cuál es mate?
@@ -21174,8 +20882,8 @@ irina: Mira primero todos los jaques. ¿Cuál es mate?
 zeigt: La dama captura en f7 y da mate. El alfil de c4 la protege, así que el rey no puede tomarla.
 irina: La dama captura en F siete y da mate. El alfil de C cuatro la protege, así que el rey no puede tomarla.
 
-[irina-k3ff0af47]
-irina: Ten en cuenta: A veces también gana una jugada muy tranquila.
+[irina-kdba73b5e]
+irina: Algo más. A veces también gana una jugada muy tranquila.
 
 [irina-kbaf324d0]
 zeigt: Las blancas han capturado en d5. Recupera el peón enseguida.
@@ -21185,8 +20893,8 @@ irina: Las blancas han capturado en D cinco. Recupera el peón enseguida.
 zeigt: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Cc3 tu dama debe volver a moverse.
 irina: Cada bando ha perdido un peón: hay igualdad. Sigue calculando: tras Caballo C tres tu dama debe volver a moverse.
 
-[irina-kd075c3c3]
-irina: Ten en cuenta: Una jugada intermedia puede cambiar todo el cálculo.
+[irina-kb88e0ac6]
+irina: Algo más. Una jugada intermedia puede cambiar todo el cálculo.
 
 [irina-k08fa6994]
 irina: ¿Qué caballo desarrollas sin llevarlo al borde?
@@ -21194,8 +20902,8 @@ irina: ¿Qué caballo desarrollas sin llevarlo al borde?
 [irina-kfdf3f1c5]
 irina: Tu caballo ya juega. Avanza despacio, por eso conviene empezar pronto.
 
-[irina-k8f7f2b21]
-irina: Ten en cuenta: Si tu alfil amenaza algo, puede salir primero.
+[irina-kbcee047e]
+irina: Algo más. Si tu alfil amenaza algo, puede salir primero.
 
 [irina-k9826eb1a]
 irina: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
@@ -21203,8 +20911,8 @@ irina: Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
 [irina-kb354491e]
 irina: Hay una pieza más en juego. Los peones nunca retroceden: cada avance necesita un buen motivo.
 
-[irina-ke7ea8b89]
-irina: Ten en cuenta: En algunas aperturas, un avance temprano de peón forma parte del plan.
+[irina-k4631dea4]
+irina: Algo más. En algunas aperturas, un avance temprano de peón forma parte del plan.
 
 [irina-k67273daf]
 zeigt: Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
@@ -21213,8 +20921,8 @@ irina: Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
 [irina-k031539e9]
 irina: Otra pieza ayuda. Los tres peones delante de tu rey siguen juntos y no dejan huecos.
 
-[irina-k198f4948]
-irina: Ten en cuenta: A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
+[irina-kd65d14a1]
+irina: Algo más. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape.
 
 [irina-kd68f0204]
 irina: Queda una pieza entre tus torres. Sácala de la primera fila.
@@ -21222,8 +20930,8 @@ irina: Queda una pieza entre tus torres. Sácala de la primera fila.
 [irina-kb790be61]
 irina: Ahora tus torres se protegen. Cualquiera puede ocupar una columna central.
 
-[irina-ke9cee5a7]
-irina: Ten en cuenta: Si tu rival amenaza algo, eso va primero.
+[irina-ka1f634a2]
+irina: Algo más. Si tu rival amenaza algo, eso va primero.
 
 [irina-kdcc071b6]
 irina: Pon tu torre en una columna sin peones.
@@ -21231,8 +20939,8 @@ irina: Pon tu torre en una columna sin peones.
 [irina-k05953061]
 irina: Ningún peón bloquea la torre. Ahora llega hasta el fondo de la posición rival.
 
-[irina-k2f6cbd3d]
-irina: Ten en cuenta: También es buena para la torre una columna donde solo hay un peón rival.
+[irina-ka9e94cb2]
+irina: Algo más. También es buena para la torre una columna donde solo hay un peón rival.
 
 [irina-kdb8b608d]
 irina: Tienes un caballo de más. Cambia ahora las torres.
@@ -21240,8 +20948,8 @@ irina: Tienes un caballo de más. Cambia ahora las torres.
 [irina-kca3ea5aa]
 irina: Las negras recapturan, desaparecen las torres y queda tu caballo. Cuantas menos piezas, más cuenta.
 
-[irina-k56ee23e9]
-irina: Ten en cuenta: No cambies piezas para llegar a un final que solo es tablas.
+[irina-k7924da26]
+irina: Algo más. No cambies piezas para llegar a un final que solo es tablas.
 
 [irina-kd3eac450]
 zeigt: Coloca un caballo que defienda la casilla h2.
@@ -21251,8 +20959,8 @@ irina: Coloca un caballo que defienda la casilla H dos.
 zeigt: Desde f3 el caballo vigila h2. Tras el enroque corto, protege ahí a tu rey.
 irina: Desde F tres el caballo vigila H dos. Tras el enroque corto, protege ahí a tu rey.
 
-[irina-k6ac1a19d]
-irina: Ten en cuenta: Si el caballo está clavado, no defiende de verdad el peón.
+[irina-ka4d38506]
+irina: Algo más. Si el caballo está clavado, no defiende de verdad el peón.
 
 [irina-k0b0693ec]
 irina: A tu peón pasado le falta una casilla. Llévalo a la meta.
@@ -21260,8 +20968,8 @@ irina: A tu peón pasado le falta una casilla. Llévalo a la meta.
 [irina-kca91a7b9]
 irina: Tu peón ha coronado. El rey negro estaba demasiado lejos para pararlo.
 
-[irina-k519deac8]
-irina: Ten en cuenta: Cuenta antes si tu rival es más rápido.
+[irina-kd0fe3409]
+irina: Algo más. Cuenta antes si tu rival es más rápido.
 
 [irina-k23d504df]
 zeigt: El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
@@ -21271,8 +20979,8 @@ irina: El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu r
 zeigt: Tu rey está en el cuadrado b4, e4, e1, b1. Si el peón corre, lo alcanzas a tiempo.
 irina: Tu rey está en el cuadrado B cuatro, E cuatro, E uno, B uno. Si el peón corre, lo alcanzas a tiempo.
 
-[irina-kd8c9fc9f]
-irina: Ten en cuenta: Fíjate en quién mueve y si el peón puede avanzar dos casillas.
+[irina-k5718d432]
+irina: Algo más. Fíjate en quién mueve y si el peón puede avanzar dos casillas.
 
 [irina-k03cd2fc7]
 irina: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué captura es buena?
@@ -21280,8 +20988,8 @@ irina: Puedes capturar de varias maneras. Decide primero en la cabeza: ¿qué ca
 [irina-kbe910c6d]
 irina: Buena decisión. En un tablero de torneo, pieza tocada es pieza movida. Por eso primero se piensa y luego se toca.
 
-[irina-k4f9aa972]
-irina: No hay regla sin excepción. Si solo quieres colocar bien una pieza, dilo antes. ¿Qué juegas?
+[irina-k23687b6e]
+irina: Esto es una excepción. Si solo quieres colocar bien una pieza, dilo antes. Te toca.
 
 [irina-k3c2c085d]
 irina: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
@@ -21289,8 +20997,8 @@ irina: Tu rival acaba de mover. ¿Qué amenaza ahora? Impídelo.
 [irina-k99e0b8c9]
 irina: Has visto lo que tramaba tu rival. Ahora ya no funciona.
 
-[irina-kad5c7b78]
-irina: No hay regla sin excepción. A veces solo parece un ataque, porque la pieza está clavada. ¿Qué juegas?
+[irina-k16ac9534]
+irina: Esto es una excepción. A veces solo parece un ataque, porque la pieza está clavada. Te toca.
 
 [irina-kc65f61e6]
 irina: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
@@ -21298,8 +21006,8 @@ irina: Una pieza rival no tiene defensa. Encuéntrala y captúrala.
 [irina-k239fd3c6]
 irina: Nadie defendía esa pieza. La ganas sin dar nada a cambio.
 
-[irina-kf07be214]
-irina: No hay regla sin excepción. Una pieza sin defensa no siempre está en peligro. ¿Qué juegas?
+[irina-k0827f5ca]
+irina: Esto es una excepción. Una pieza sin defensa no siempre está en peligro. Te toca.
 
 [irina-k966b6c88]
 irina: Lleva un peón al centro o haz que ataque una casilla central.
@@ -21307,8 +21015,8 @@ irina: Lleva un peón al centro o haz que ataque una casilla central.
 [irina-k3a8b0175]
 irina: Tu peón presiona el centro. Desde ahí tus piezas llegan antes a cualquier lado.
 
-[irina-k34a8a727]
-irina: No hay regla sin excepción. También las piezas lejanas pueden presionar el centro. ¿Qué juegas?
+[irina-kad871483]
+irina: Esto es una excepción. También las piezas lejanas pueden presionar el centro. Te toca.
 
 [irina-k2dbe625a]
 irina: Pon en juego un caballo o un alfil, pero no en el borde.
@@ -21316,8 +21024,8 @@ irina: Pon en juego un caballo o un alfil, pero no en el borde.
 [irina-ke121285a]
 irina: Hay una pieza más en juego. Con varias piezas es más fácil atacar.
 
-[irina-kb335a711]
-irina: No hay regla sin excepción. Si puedes ganar algo enseguida, hazlo. ¿Qué juegas?
+[irina-k48603203]
+irina: Esto es una excepción. Si puedes ganar algo enseguida, hazlo. Te toca.
 
 [irina-kfc07e23d]
 irina: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, pero no en el borde.
@@ -21325,8 +21033,8 @@ irina: Deja quieto lo que ya está en juego. Desarrolla otro caballo o alfil, pe
 [irina-k4f4e72b2]
 irina: Otra pieza más en juego. Mover dos veces la misma habría costado tiempo.
 
-[irina-ka8cdbe25]
-irina: No hay regla sin excepción. Si atacan la pieza, puede volver a moverse. ¿Qué juegas?
+[irina-kd10f3ee5]
+irina: Esto es una excepción. Si atacan la pieza, puede volver a moverse. Te toca.
 
 [irina-k0240fe41]
 irina: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida.
@@ -21334,11 +21042,11 @@ irina: Atacan tu dama. Llévala a donde ninguna otra pieza la persiga enseguida.
 [irina-k85152b39]
 irina: Aquí ninguna otra pieza puede atacar enseguida tu dama. Así no pierdes tiempo.
 
-[irina-ka24404ff]
-irina: No hay regla sin excepción. En la defensa escandinava la dama recaptura pronto. Eso está bien. ¿Qué juegas?
+[irina-k46dbe017]
+irina: Esto es una excepción. En la defensa escandinava la dama recaptura pronto. Eso está bien. Te toca.
 
-[irina-k58f8d3f7]
-irina: No hay regla sin excepción. Mira antes si el lado de tu enroque ya está siendo atacado. ¿Qué juegas?
+[irina-kcfeac1db]
+irina: Esto es una excepción. Mira antes si el lado de tu enroque ya está siendo atacado. Te toca.
 
 [irina-kcf508a3e]
 zeigt: Coloca un caballo en el centro o de modo que ataque dos de las casillas d4, e4, d5 y e5.
@@ -21347,8 +21055,8 @@ irina: Coloca un caballo en el centro o de modo que ataque dos de las casillas D
 [irina-kfa95941d]
 irina: Desde aquí tu caballo actúa en el centro. En el borde tendría como mucho la mitad de casillas.
 
-[irina-ke12adb63]
-irina: No hay regla sin excepción. En el borde, el caballo es bueno si allí amenaza algo. ¿Qué juegas?
+[irina-kadfd79ef]
+irina: Esto es una excepción. En el borde, el caballo es bueno si allí amenaza algo. Te toca.
 
 [irina-k0d612265]
 irina: Quedan pocas piezas. Lleva tu rey hacia el centro.
@@ -21356,47 +21064,47 @@ irina: Quedan pocas piezas. Lleva tu rey hacia el centro.
 [irina-ke1502a9e]
 irina: En el final tu rey es una pieza fuerte. Desde el centro llega rápido a todas partes.
 
-[irina-k846af071]
-irina: No hay regla sin excepción. Mientras queden damas o torres en el tablero, cuidado con el mate. ¿Qué juegas?
+[irina-kc6612f77]
+irina: Esto es una excepción. Mientras queden damas o torres en el tablero, cuidado con el mate. Te toca.
 
 [irina-k09a23c55]
 irina: En el borde el rey tiene menos casillas de escape. Aquí no le queda ninguna.
 
-[irina-kba190f33]
-irina: No hay regla sin excepción. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. ¿Qué juegas?
+[irina-kbd36a44b]
+irina: Esto es una excepción. Antes de la última jugada, cuidado con el ahogado. El mate siempre es con jaque. Te toca.
 
 [irina-k100177c1]
 irina: Tu rival tiene que responder a un jaque. Por eso conviene mirar primero todos los jaques.
 
-[irina-kca8a7ec7]
-irina: No hay regla sin excepción. A veces también gana una jugada muy tranquila. ¿Qué juegas?
+[irina-k3a7a8693]
+irina: Esto es una excepción. A veces también gana una jugada muy tranquila. Te toca.
 
 [irina-k81215a7e]
 irina: Has calculado hasta la última captura. Solo entonces se sabe quién ha ganado algo.
 
-[irina-k3ebbf08b]
-irina: No hay regla sin excepción. Una jugada intermedia puede cambiar todo el cálculo. ¿Qué juegas?
+[irina-k9f3783b7]
+irina: Esto es una excepción. Una jugada intermedia puede cambiar todo el cálculo. Te toca.
 
-[irina-kb8808f93]
-irina: No hay regla sin excepción. Si tu alfil amenaza algo, puede salir primero. ¿Qué juegas?
+[irina-k22a65c1d]
+irina: Esto es una excepción. Si tu alfil amenaza algo, puede salir primero. Te toca.
 
 [irina-k9a1cae0d]
 irina: Ahora no muevas peones. Desarrolla un caballo o un alfil.
 
-[irina-ke2e939d1]
-irina: No hay regla sin excepción. En algunas aperturas, un avance temprano de peón forma parte del plan. ¿Qué juegas?
+[irina-kf768fc1d]
+irina: Esto es una excepción. En algunas aperturas, un avance temprano de peón forma parte del plan. Te toca.
 
 [irina-k053f84b5]
 irina: Da una casilla mejor a una pieza de tu primera fila. Los tres peones delante de tu rey no se mueven.
 
-[irina-k6a7d1a06]
-irina: No hay regla sin excepción. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. ¿Qué juegas?
+[irina-k19b239ce]
+irina: Esto es una excepción. A veces hace falta un pequeño avance de peón para darle al rey una casilla de escape. Te toca.
 
-[irina-ka30d0e4b]
-irina: No hay regla sin excepción. Si tu rival amenaza algo, eso va primero. ¿Qué juegas?
+[irina-k40acc143]
+irina: Esto es una excepción. Si tu rival amenaza algo, eso va primero. Te toca.
 
-[irina-k3017a64f]
-irina: No hay regla sin excepción. También es buena para la torre una columna donde solo hay un peón rival. ¿Qué juegas?
+[irina-kfc6cb1f9]
+irina: Esto es una excepción. También es buena para la torre una columna donde solo hay un peón rival. Te toca.
 
 [irina-kbd3648ba]
 irina: Tienes más material. Cambia una pieza por otra del mismo valor.
@@ -21404,11 +21112,11 @@ irina: Tienes más material. Cambia una pieza por otra del mismo valor.
 [irina-k71817825]
 irina: Tu ventaja sigue ahí y tu rival tiene menos piezas para atacar.
 
-[irina-k3fd3c23b]
-irina: No hay regla sin excepción. No cambies piezas para llegar a un final que solo es tablas. ¿Qué juegas?
+[irina-kfa4b47a5]
+irina: Esto es una excepción. No cambies piezas para llegar a un final que solo es tablas. Te toca.
 
-[irina-kdf47b337]
-irina: No hay regla sin excepción. Si el caballo está clavado, no defiende de verdad el peón. ¿Qué juegas?
+[irina-k56f6b741]
+irina: Esto es una excepción. Si el caballo está clavado, no defiende de verdad el peón. Te toca.
 
 [irina-kee0a14c5]
 irina: Tienes un peón pasado. Avánzalo.
@@ -21416,93 +21124,20 @@ irina: Tienes un peón pasado. Avánzalo.
 [irina-k35f6f27d]
 irina: Cada paso acerca el peón a la coronación. Tu rival tiene que ocuparse de él.
 
-[irina-k3603788a]
-irina: No hay regla sin excepción. Cuenta antes si tu rival es más rápido. ¿Qué juegas?
+[irina-ke3084b5e]
+irina: Esto es una excepción. Cuenta antes si tu rival es más rápido. Te toca.
 
 [irina-k89dfa2e3]
 irina: Tu rey está ahora en el cuadrado del peón. Si el peón corre, lo alcanzas a tiempo.
 
-[irina-k0fccf59f]
-irina: No hay regla sin excepción. Fíjate en quién mueve y si el peón puede avanzar dos casillas. ¿Qué juegas?
+[irina-k04de60eb]
+irina: Esto es una excepción. Fíjate en quién mueve y si el peón puede avanzar dos casillas. Te toca.
 
-[irina-kc4d14d59]
-irina: Exacto. Aquí la excepción era mejor que la regla.
+[irina-k44523645]
+irina: Correcto. Has pensado por tu cuenta.
 
-[irina-kb7333c41]
-irina: Primero, un ejemplo. Decide primero mentalmente. ¿Qué pieza menor desarrollas sin llevarla al borde?
-
-[irina-k5a3dc39b]
-zeigt: Primero, un ejemplo. El caballo blanco ataca e5. Defiende el peón o ataca e4 sin debilitar tu rey.
-irina: Primero, un ejemplo. El caballo blanco ataca E cinco. Defiende el peón o ataca E cuatro sin debilitar tu rey.
-
-[irina-k823d1c08]
-zeigt: Primero, un ejemplo. Tu dama ataca e5, f7 y h7. ¿Qué peón no tiene defensa?
-irina: Primero, un ejemplo. Tu dama ataca E cinco, F siete y H siete. ¿Qué peón no tiene defensa?
-
-[irina-kd0d5455e]
-zeigt: Primero, un ejemplo. Ataca el peón de d5 con uno de tus peones.
-irina: Primero, un ejemplo. Ataca el peón de D cinco con uno de tus peones.
-
-[irina-k3a3dba93]
-irina: Primero, un ejemplo. Pon en juego otra pieza menor hacia el centro.
-
-[irina-kdbbd0517]
-zeigt: Primero, un ejemplo. Tu caballo ya está bien en f3. Desarrolla otra pieza menor hacia el centro.
-irina: Primero, un ejemplo. Tu caballo ya está bien en F tres. Desarrolla otra pieza menor hacia el centro.
-
-[irina-k3245a877]
-zeigt: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de d4, Cf3 y los alfiles?
-irina: Primero, un ejemplo. Atacan tu dama. ¿Dónde está a salvo, también de D cuatro, Caballo F tres y los alfiles?
-
-[irina-k38c7fb63]
-irina: Primero, un ejemplo. ¿Qué jugada pone a salvo a tu rey?
-
-[irina-k6752bdeb]
-zeigt: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas d4, e4, d5 y e5.
-irina: Primero, un ejemplo. Coloca un caballo que ataque dos de las casillas D cuatro, E cuatro, D cinco y E cinco.
-
-[irina-k0cbbb976]
-irina: Primero, un ejemplo. Quedan muy pocas piezas. Lleva tu rey hacia delante.
-
-[irina-kd0403ee9]
-irina: Primero, un ejemplo. El rey está en el borde. Da mate en una jugada.
-
-[irina-k20accb89]
-irina: Primero, un ejemplo. Mira primero todos los jaques. ¿Cuál es mate?
-
-[irina-kf4b16aef]
-zeigt: Primero, un ejemplo. Las blancas han capturado en d5. Recupera el peón enseguida.
-irina: Primero, un ejemplo. Las blancas han capturado en D cinco. Recupera el peón enseguida.
-
-[irina-kf87b3645]
-irina: Primero, un ejemplo. ¿Qué caballo desarrollas sin llevarlo al borde?
-
-[irina-kda4393d9]
-irina: Primero, un ejemplo. Tu peón está en el centro. Ahora desarrolla un caballo o un alfil.
-
-[irina-kfd2b0ec8]
-zeigt: Primero, un ejemplo. Pon una pieza en juego. Los peones de f2, g2 y h2 no se mueven.
-irina: Primero, un ejemplo. Pon una pieza en juego. Los peones de F dos, G dos y H dos no se mueven.
-
-[irina-kbc52d7a9]
-irina: Primero, un ejemplo. Queda una pieza entre tus torres. Sácala de la primera fila.
-
-[irina-k4081478f]
-irina: Primero, un ejemplo. Pon tu torre en una columna sin peones.
-
-[irina-k2f5514dc]
-irina: Primero, un ejemplo. Tienes un caballo de más. Cambia ahora las torres.
-
-[irina-k6ad4a053]
-zeigt: Primero, un ejemplo. Coloca un caballo que defienda la casilla h2.
-irina: Primero, un ejemplo. Coloca un caballo que defienda la casilla H dos.
-
-[irina-kb7bb9b09]
-irina: Primero, un ejemplo. A tu peón pasado le falta una casilla. Llévalo a la meta.
-
-[irina-kf99d7a8e]
-zeigt: Primero, un ejemplo. El peón de b4 quiere llegar a b1. Entra en su cuadrado con tu rey.
-irina: Primero, un ejemplo. El peón de B cuatro quiere llegar a B uno. Entra en su cuadrado con tu rey.
+[irina-k41773e6f]
+irina: Primero yo. Luego tú.
 
 [irina-k6550fb3a]
 zeigt: Acaban de capturar en #. Calcula hasta el final: ¿con qué recapturas?

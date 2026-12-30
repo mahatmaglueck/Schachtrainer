@@ -48,6 +48,13 @@ test('Partieanalyse: Jeder Satz steht auch ohne den Zug für sich, Fridolin siez
  // Redet der gemeinsame Satz jemanden an, hat Fridolin seinen eigenen.
  for(const k of ANA)if(k.split('.').length===2&&/\b(du|dir|dich|dein\w*)\b/i.test(T[k].de))assert.ok(T[k+'.fridolin'],k)
 })
+test('Lernkarten: Beispiel, Ausnahme und Merksatz klingen bei jedem Trainer anders, die Einschränkung steht als eigener Satz da',()=>{
+ for(const k of ['bsp','aus','ausw','mind'])for(const l of SPR){
+  const s=TRAINER.map(w=>T['lk.'+k+'.'+w][l]);assert.equal(new Set(s).size,5,k+' '+l)
+  for(const t of s){if(k==='bsp'||k==='ausw')assert.doesNotMatch(t,/\{/);else assert.match(t,/^[^{}:：]+[.!。！] ?\{t\}/,k+' '+l+': '+t);assert.match(t.replace(/ ?\{t\}$/,''),ENDE,t)}
+ }
+ for(const w of TRAINER)for(const k of ['bsp','aus','ausw','mind'])assert.doesNotMatch(T['lk.'+k+'.'+w].de,w==='fridolin'?/\b(du|dir|dich|dein\w*)\b/i:/\b(Ihnen|Ihr\w*)\b/,w)
+})
 test('Kein gesprochener Satz endet mit einem Doppelpunkt',()=>assert.deepEqual(Object.keys(B.GESPROCHEN).filter(k=>/[:：]$/.test(B.GESPROCHEN[k])),[]))
 test('Auf der Sprechliste steht nichts, was in der Luft endet',()=>{
  // Diese Wörter verlangen danach noch etwas: „Kann dein Gegner danach auf“, „Der Springer deckt den“

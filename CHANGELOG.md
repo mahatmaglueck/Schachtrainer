@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.40 – 2026-12-30
+
+- **Auch bei den Lernkarten spricht jeder Trainer auf seine Art**: wenn er ein Beispiel vormacht, wenn eine Regel einmal nicht gilt und wenn er dir zum Schluss noch etwas mitgibt. In allen elf Sprachen.
+- Bis die neuen Sätze aufgenommen sind, hörst du die bisherigen.
+
 ## 1.95.39 – 2026-12-30
 
 - **Auch in der Analyse reden die Trainer natürlicher**: Zu einem Fehler, einem ungenauen Zug, einem verpassten Matt und einem starken Zug hat jeder Trainer eigene Sätze, in allen elf Sprachen. Alle übrigen Sätze sind jetzt ganze Sätze.
