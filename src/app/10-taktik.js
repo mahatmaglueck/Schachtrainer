@@ -166,6 +166,7 @@ async function tacNext() {
       o.list = mistSort(list.map(x => mistLine({ ...x, t: o.t })).filter(x => !mistState().nix[mistKey(x)]));
       renderTac();
     }
+    ubNaechste(o.list, o.i, x => x.fen);
     const x = o.list[o.i];
     if (x && o.plan && o.t !== x.t) {
       o.t = x.t;
@@ -211,7 +212,7 @@ async function tacNext() {
     TC.mt = mt?.startsWith('bs-') ? null : mt;
     TC.focus = len ? '' : mt || TC.theme;
     try {
-      const p = await api(
+      const p = await ubHol(
         len
           ? '/api/tactics/next?moves=' + len
           : `/api/tactics/next?theme=${encodeURIComponent(mt || TC.theme)}&level=${mt ? 'auto' : TC.level}`,

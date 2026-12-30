@@ -37,6 +37,10 @@ function blasePaint(id, an, c, mood) {
 }
 // „Gegen einen Gegner spielen“, sobald 73d-gegner.js da ist
 let ggDa = () => '';
+// Am elektronischen Brett, sobald 71j-brettuebung.js da ist: nächste Aufgabe mit wenig Umbau, Warten aufs Nachstellen
+let ubNaechste = () => {},
+  ubHol = url => api(url),
+  ubHinten = () => false;
 // „Brett zeigen“, sobald 73h-modi.js da ist
 let moDa = () => '';
 function krPaint() {

@@ -21,7 +21,7 @@ function efPaare(felder, ist, soll) {
 function efMalen() {
   const F = EB.fehl,
     // Im Rahmen von Chessground: Er rundet seine Größe, und die Randbeschriftung bleibt draußen.
-    rahmen = $('board').querySelector('cg-container');
+    rahmen = ebBrett().querySelector('cg-container');
   let el = $('ebFehl');
   if (!F || !rahmen) return el?.remove();
   if (!el) {
@@ -30,7 +30,7 @@ function efMalen() {
     el.ariaHidden = 'true';
   }
   if (el.parentNode !== rahmen) rahmen.append(el);
-  const dreh = i => ($('board').__cgFlip ? 63 - i : i),
+  const dreh = i => (ebBrett().__cgFlip ? 63 - i : i),
     // Steht die Figur auf dem Bildschirm schon da, genügt der Rahmen.
     figur = (i, p) =>
       p === '?' || p === F.bild[i] ? '' : `<i class="pc ${p < 'a' ? 'w' : 'b'} p${p.toLowerCase()}"></i>`,
