@@ -3,17 +3,23 @@
 const fs=require('node:fs'),path=require('node:path')
 // design-browser.cjs ist der Ablauf selbst. learning-browser.cjs prüft einen Stand vor dem Umbau und lief nie in GitHub.
 const AUS=['design','learning']
-// Gemessene Sekunden auf GitHub, nur für eine gleichmäßige Verteilung. Fehlt ein Wert, zählt er als 30.
-const DAUER={altgeraet:15,zugang:12,funkloch:22,konto:25,frage:8,hauptknopf:12,sprachen:45,geraete:25,markierung:8,waechter:4,suche:10,rival:6,ordnung:13,ki:27,kalender:43,vorlesen:75,heute:24,spielen:26,trainieren:34,brett:13,brettkopf:20,einstellungen:3,endspiel:25,fenster:5,
- 'lichess-partie':8,lernweg:58,zweiterweg:40,wege:25,partieende:20,empfehlung:20,fehler:15,vorbild:10,bauern:12,lernpfad:15,kacheln:15,naschen:20,rennen:20,knobeln:15,brettstimmen:15,persoenlich:10,geschichten:15,richtung:12,analysestimmen:15,willkommen:14,neuigkeiten:6,grundsatz:20,toene:15,figuren:12,start:20,seiten:15,fortschritt:15,lichess:9,taktik:8,tagesplan:20,reise:27,rueckmeldung:21,profil:18,gm:109,cards:30,pgn:5}
+// Gemessene Sekunden auf GitHub (30.12.2026), nur für eine gleichmäßige Verteilung. Fehlt ein Wert, zählt er als 30.
+const DAUER={gm:113,vorlesen:112,lernweg:65,trainieren:61,endspiel:56,menueband:52,gegner:50,cards:48,hilfestufen:46,spielen:46,brettspiel:43,kalender:43,geheimauftrag:38,reisekarte:38,nachladen:36,reise:34,fallen:33,heute:31,ki:30,
+ klassenrunde:28,start:28,trainerreihe:24,zweiterweg:24,brettmarken:23,geraete:23,loesungsweg:23,rueckmeldung:23,analysestimmen:22,'dozent-analyse':22,besprechen:20,meister:20,zuzweit:20,profil:19,wechseln:19,modi:18,brettgeraet:17,
+ gleichesbrett:17,brettstimmen:16,grundsaetze:16,sprachen:16,zuzweitfern:16,zuzweitlernen:16,zweitrainer:16,brett:15,ordnung:15,taktik:15,'turnier-online':15,wege:15,baukasten:13,gemeinsam:13,grundsatz:13,tagesplan:13,aufgaben:12,
+ erklaeren:12,funkloch:12,zughilfe:12,brettkopf:11,fehler:11,konto:11,'lichess-partie':11,toene:11,lichess:10,mitlesen:10,partiefragen:10,pruefen:10,alsteam:9,zugliste:9,blass:8,feinschliff:8,neuigkeiten:8,persoenlich:8,
+ seitenkreise:8,weiterspielen:8,analyseende:7,champions:7,fortschritt:7,loslassen:7,partieende:7,rival:7,seiten:7,ursache:7,ursachentraining:7,zugtiefe:7,altgeraet:6,bauern:6,fuehrung:6,lernpfad:6,partiekreise:6,rechentiefe:6,
+ rundgang:6,schlusswort:6,storymaker:6,uebungsindex:6,weltmeister:6,wiederholen:6,willkommen:6,fenster:5,frage:5,hauptknopf:5,knobeln:5,naschen:5,reisepartie:5,rennen:5,sprechverlauf:5,stellungsindex:5,suche:5,teilen:5,vorbild:5,
+ zugang:5,einstellungen:4,empfehlung:4,ersterton:4,gegnerwahl:4,herausforderung:4,reisetrainer:4,chatkreuz:3,geschichten:3,lernkartenkarte:3,menschlich:3,neulinge:3,pgn:3,vorschau:3,wach:3,dozenten:2,eroeffnungstexte:2,faellig:2,
+ figuren:2,freundchat:2,freundepost:2,indexieren:2,kacheln:2,markierung:2,richtung:2,schwaechen:2,trainerwahl:2,waechter:2,elo:1}
 const suites=()=>fs.readdirSync(__dirname).map(f=>/^(.+)-browser\.cjs$/.exec(f)?.[1]).filter(n=>n&&!AUS.includes(n)).sort()
 // Ansichten: alle Seiten als Bild in vier Größen, hell und dunkel, dazu Prolog und Breitenwechsel
 const SIZES=[[390,844],[768,1024],[1024,768],[1280,900]],THEMES=['light','dark']
 function units(){
  return[
   ...suites().map(name=>({id:name,art:'test',name,s:DAUER[name]??30})),
-  ...SIZES.flatMap(([w,h])=>THEMES.map(theme=>({id:`ansichten-${w}-${theme}`,art:'ansichten',w,h,theme,s:12}))),
-  {id:'prolog',art:'prolog',s:8},{id:'breiten',art:'breiten',s:8}
+  ...SIZES.flatMap(([w,h])=>THEMES.map(theme=>({id:`ansichten-${w}-${theme}`,art:'ansichten',w,h,theme,s:17}))),
+  {id:'prolog',art:'prolog',s:12},{id:'breiten',art:'breiten',s:4}
  ]
 }
 // Das Längste zuerst, immer in die bisher kürzeste Gruppe. Gleiche Dateien ergeben immer dieselbe Aufteilung.

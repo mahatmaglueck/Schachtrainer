@@ -2045,11 +2045,11 @@ gustav: [warmly] What did the last move change?
 [gustav-k3d37a606]
 gustav: [warmly] What is threatening you?
 
-[gustav-kfb1b3342]
-gustav: [warmly] Which pieces are undefended?
+[gustav-k266e1188]
+gustav: [warmly] Which pieces is nobody watching right now?
 
-[gustav-k4b995450]
-gustav: [warmly] Which checks, captures and threats are possible?
+[gustav-ke02b45c5]
+gustav: [warmly] Where can you give check, take something or attack something?
 
 [gustav-k9d0ea89a]
 gustav: [warmly] What can your opponent do afterwards?
@@ -2057,8 +2057,8 @@ gustav: [warmly] What can your opponent do afterwards?
 [gustav-kf914bfe7]
 gustav: [warmly] Can you give mate now?
 
-[gustav-k99f8bede]
-gustav: [warmly] Where is mate threatened next move?
+[gustav-k30a0808a]
+gustav: [warmly] Where could your opponent mate you next move?
 
 [gustav-k23399562]
 gustav: [warmly] What changed with the last move?
@@ -2075,8 +2075,8 @@ gustav: [warmly] How could my opponent reply?
 [gustav-k9672632b]
 gustav: [warmly] Is my move safe afterwards?
 
-[gustav-ke432c1fd]
-gustav: [warmly] What is different now compared with before the move?
+[gustav-kdcd407d6]
+gustav: [warmly] Listen: what is different now from a moment ago?
 
 [gustav-k213cd907]
 zeigt: After # which opposing moves reach the vacated square #?
@@ -2093,72 +2093,72 @@ gustav: [warmly] What did that move change?
 [gustav-k63a1e79e]
 gustav: [warmly] Picture the move. What changes afterwards?
 
-[gustav-k74ded6f3]
-gustav: [warmly] Picture the a-file. My move ends there.
+[gustav-k50229625]
+gustav: [warmly] Look at the a-file. That’s where the piece needs to go.
 
-[gustav-k2ff4801a]
-gustav: [warmly] Picture the b-file. My move ends there.
+[gustav-kb8d71048]
+gustav: [warmly] Look at the b-file. That’s where the piece needs to go.
 
-[gustav-k6f34ad49]
-gustav: [warmly] Picture the c-file. My move ends there.
+[gustav-k63de5923]
+gustav: [warmly] Look at the c-file. That’s where the piece needs to go.
 
-[gustav-k69342228]
-gustav: [warmly] Picture the d-file. My move ends there.
+[gustav-kb7583e66]
+gustav: [warmly] Look at the d-file. That’s where the piece needs to go.
 
-[gustav-k4e078a9f]
-gustav: [warmly] Picture the e-file. My move ends there.
+[gustav-k3a5644f9]
+gustav: [warmly] Look at the e-file. That’s where the piece needs to go.
 
-[gustav-keda46f86]
-gustav: [warmly] Picture the f-file. My move ends there.
+[gustav-k966b796c]
+gustav: [warmly] Look at the f-file. That’s where the piece needs to go.
 
-[gustav-k44e262e5]
-gustav: [warmly] Picture the g-file. My move ends there.
+[gustav-ke2228bf7]
+gustav: [warmly] Look at the g-file. That’s where the piece needs to go.
 
-[gustav-k23078174]
-gustav: [warmly] Picture the h-file. My move ends there.
+[gustav-k831ddada]
+gustav: [warmly] Look at the h-file. That’s where the piece needs to go.
 
-[gustav-k4146cbf2]
-gustav: [warmly] My move gives check. How can the king respond?
+[gustav-k8e0e4c33]
+gustav: [warmly] Start with a check. Where can the king go then?
 
-[gustav-ke914e6e6]
-gustav: [warmly] I’d capture. What is still defended afterwards?
+[gustav-kca2cc6fb]
+gustav: [warmly] I would take something here. Can you see what?
 
-[gustav-kf5cea436]
-gustav: [warmly] My move is neither a capture nor a check. What changes?
+[gustav-kfc9c0472]
+gustav: [warmly] You’re looking for a very quiet move. Which piece can help more?
 
 [gustav-k43e53861]
 zeigt: Move the piece on #.
 gustav: [warmly] This piece has to move.
 
-[gustav-kb3c39f4a]
-zeigt: The king still has # escape squares. Which check takes them all away?
+[gustav-k007cf8a1]
+zeigt: The king still has # squares. Which check takes them all away?
 gustav: [warmly] The king still has escape squares. Which check takes them all away?
 
-[gustav-k4528d24e]
-gustav: [warmly] The king has no escape square left. Which check can nobody stop?
+[gustav-k4a47b8dd]
+gustav: [warmly] The king can’t go anywhere any more. All that’s missing is the check.
 
-[gustav-kafd1669f]
-gustav: [warmly] The king has exactly one escape square left. Which check takes it away?
+[gustav-k9c05d912]
+gustav: [warmly] The king has only one square left. Which check takes it away?
 
-[gustav-kdc5a8f7d]
-zeigt: After # comes #, and that is mate.
-gustav: [warmly] A check follows, and it is mate.
+[gustav-ke64bb92d]
+zeigt: After # comes #, and you are mated.
+gustav: [warmly] After that your opponent mates you.
 
-[gustav-k603e886d]
-zeigt: After # comes #. The queen on # is lost.
-gustav: [warmly] Your opponent has a strong reply. The queen is lost.
+[gustav-kc42adf13]
+zeigt: After # comes #, and your queen is gone.
+gustav: [warmly] Then your opponent strikes, and your queen is gone.
 
-[gustav-k2b456ec8]
-zeigt: After # comes #. The rook on # is lost.
-gustav: [warmly] Your opponent has a strong reply. The rook is lost.
+[gustav-kc6d660f2]
+zeigt: After # comes #, and your rook is gone.
+gustav: [warmly] Then your opponent strikes, and your rook is gone.
 
-[gustav-kc319fdf8]
-zeigt: After # comes #. The bishop on # is lost.
-gustav: [warmly] Your opponent has a strong reply. The bishop is lost.
+[gustav-ka6691bba]
+zeigt: After # comes #, and your bishop is gone.
+gustav: [warmly] Then your opponent strikes, and your bishop is gone.
 
-[gustav-ka2e7de7c]
-zeigt: After # comes #. The knight on # is lost.
-gustav: [warmly] Your opponent has a strong reply. The knight is lost.
+[gustav-k9b366cf6]
+zeigt: After # comes #, and your knight is gone.
+gustav: [warmly] Then your opponent strikes, and your knight is gone.
 
 [gustav-k146c79df]
 gustav: [warmly] From here you go your own way. After the game I’ll show you what grandmasters played here.
@@ -2267,11 +2267,11 @@ erna: [warmly] What did the last move change?
 [erna-k466a342c]
 erna: [warmly] What is threatening you?
 
-[erna-k68a1a554]
-erna: [warmly] Which pieces are undefended?
+[erna-k53c4ebfa]
+erna: [warmly] Which pieces is nobody watching right now?
 
-[erna-kd3d91dee]
-erna: [warmly] Which checks, captures and threats are possible?
+[erna-k75306fe7]
+erna: [warmly] Where can you give check, take something or attack something?
 
 [erna-k58a6a2ac]
 erna: [warmly] What can your opponent do afterwards?
@@ -2279,8 +2279,8 @@ erna: [warmly] What can your opponent do afterwards?
 [erna-kee7c2379]
 erna: [warmly] Can you give mate now?
 
-[erna-k5ffb15cc]
-erna: [warmly] Where is mate threatened next move?
+[erna-kc6f0a060]
+erna: [warmly] Where could your opponent mate you next move?
 
 [erna-k9b25255c]
 erna: [warmly] What changed with the last move?
@@ -2297,14 +2297,14 @@ erna: [warmly] How could my opponent reply?
 [erna-k9c0141f9]
 erna: [warmly] Is my move safe afterwards?
 
-[erna-k3ea45cf0]
-erna: [warmly] Who could take your piece afterwards?
+[erna-k8554f85e]
+erna: [warmly] Who could take your piece after that, dear?
 
-[erna-kd597547f]
-erna: [warmly] Who could take your rook afterwards?
+[erna-ka6ebff59]
+erna: [warmly] Who could take your rook after that, dear?
 
-[erna-k0c222c80]
-erna: [warmly] Who could take your queen afterwards?
+[erna-k69d1306e]
+erna: [warmly] Who could take your queen after that, dear?
 
 [erna-k0235ba9f]
 zeigt: Can your opponent capture on # after #?
@@ -2317,48 +2317,48 @@ erna: [warmly] Where is the king attacked from now?
 [erna-k7571f90f]
 erna: [warmly] Take your time, dear. What is your opponent attacking?
 
-[erna-kf4f6b2bc]
-erna: [warmly] My move gives check. How can the king respond?
+[erna-k586c44a5]
+erna: [warmly] Start with a check. Where can the king go then?
 
-[erna-k0fb4505c]
-erna: [warmly] I’d capture. What is still defended afterwards?
+[erna-kfb335825]
+erna: [warmly] I would take something here. Can you see what?
 
-[erna-k035e9870]
-erna: [warmly] My move is neither a capture nor a check. What changes?
+[erna-ke1bf1ab8]
+erna: [warmly] You’re looking for a very quiet move. Which piece can help more?
 
 [erna-k4b9b85d3]
 zeigt: Move the piece on #.
 erna: [warmly] This piece has to move.
 
-[erna-k21cf5150]
-zeigt: The king still has # escape squares. Which check takes them all away?
+[erna-kc2b7e09b]
+zeigt: The king still has # squares. Which check takes them all away?
 erna: [warmly] The king still has escape squares. Which check takes them all away?
 
-[erna-k5a8a55cc]
-erna: [warmly] The king has no escape square left. Which check can nobody stop?
+[erna-k0c7e29b7]
+erna: [warmly] The king can’t go anywhere any more. All that’s missing is the check.
 
-[erna-kb85a1139]
-erna: [warmly] The king has exactly one escape square left. Which check takes it away?
+[erna-k668b41d8]
+erna: [warmly] The king has only one square left. Which check takes it away?
 
-[erna-ka7299bfb]
-zeigt: After # comes #, and that is mate.
-erna: [warmly] A check follows, and it is mate.
+[erna-kd8f2d003]
+zeigt: After # comes #, and you are mated.
+erna: [warmly] After that your opponent mates you.
 
-[erna-k82136ff3]
-zeigt: After # comes #. The queen on # is lost.
-erna: [warmly] Your opponent has a strong reply. The queen is lost.
+[erna-k0015e0f9]
+zeigt: After # comes #, and your queen is gone.
+erna: [warmly] Then your opponent strikes, and your queen is gone.
 
-[erna-k29344526]
-zeigt: After # comes #. The rook on # is lost.
-erna: [warmly] Your opponent has a strong reply. The rook is lost.
+[erna-k340d83b8]
+zeigt: After # comes #, and your rook is gone.
+erna: [warmly] Then your opponent strikes, and your rook is gone.
 
-[erna-kabe37f52]
-zeigt: After # comes #. The bishop on # is lost.
-erna: [warmly] Your opponent has a strong reply. The bishop is lost.
+[erna-kb0fe46ac]
+zeigt: After # comes #, and your bishop is gone.
+erna: [warmly] Then your opponent strikes, and your bishop is gone.
 
-[erna-kda762d2e]
-zeigt: After # comes #. The knight on # is lost.
-erna: [warmly] Your opponent has a strong reply. The knight is lost.
+[erna-k560b6bb8]
+zeigt: After # comes #, and your knight is gone.
+erna: [warmly] Then your opponent strikes, and your knight is gone.
 
 [erna-k935b8af9]
 erna: [warmly] From here you go your own way. After the game I’ll show you what grandmasters played here.
@@ -2467,11 +2467,11 @@ theo: [calmly] What did the last move change?
 [theo-ke495b64e]
 theo: [calmly] What is threatening you?
 
-[theo-k6b17270a]
-theo: [calmly] Which pieces are undefended?
+[theo-kdd489ef0]
+theo: [calmly] Which pieces is nobody watching right now?
 
-[theo-kb0e89ac8]
-theo: [calmly] Which checks, captures and threats are possible?
+[theo-k304bbaed]
+theo: [calmly] Where can you give check, take something or attack something?
 
 [theo-kacd5cf22]
 theo: [calmly] What can your opponent do afterwards?
@@ -2479,8 +2479,8 @@ theo: [calmly] What can your opponent do afterwards?
 [theo-k877e265f]
 theo: [calmly] Can you give mate now?
 
-[theo-kab41ac86]
-theo: [calmly] Where is mate threatened next move?
+[theo-kd0c42742]
+theo: [calmly] Where could your opponent mate you next move?
 
 [theo-k04bc4bba]
 theo: [calmly] What changed with the last move?
@@ -2497,11 +2497,11 @@ theo: [calmly] How could my opponent reply?
 [theo-k85b46fd3]
 theo: [calmly] Is my move safe afterwards?
 
-[theo-kbd10391d]
-theo: [calmly] Which moves would you check?
+[theo-k316226d6]
+theo: [calmly] Which moves come to mind here?
 
-[theo-kc9cfffcb]
-theo: [calmly] Which two moves would you check?
+[theo-k06e7faee]
+theo: [calmly] Which two moves do you like best here?
 
 [theo-kd7eb35bb]
 zeigt: After #, check the opponent’s checks first.
@@ -2514,48 +2514,48 @@ theo: [calmly] Which other checks were there?
 [theo-kc4f06aef]
 theo: [calmly] Check for checks and captures first.
 
-[theo-kacae53ea]
-theo: [calmly] My move gives check. How can the king respond?
+[theo-kd960a12b]
+theo: [calmly] Start with a check. Where can the king go then?
 
-[theo-k1cda62ce]
-theo: [calmly] I’d capture. What is still defended afterwards?
+[theo-k19cf0473]
+theo: [calmly] I would take something here. Can you see what?
 
-[theo-k21dea6ce]
-theo: [calmly] My move is neither a capture nor a check. What changes?
+[theo-k3068b15a]
+theo: [calmly] You’re looking for a very quiet move. Which piece can help more?
 
 [theo-k0c2d0b49]
 zeigt: Move the piece on #.
 theo: [calmly] This piece has to move.
 
-[theo-k5acb0a22]
-zeigt: The king still has # escape squares. Which check takes them all away?
+[theo-ked68ab89]
+zeigt: The king still has # squares. Which check takes them all away?
 theo: [calmly] The king still has escape squares. Which check takes them all away?
 
-[theo-ke67e9096]
-theo: [calmly] The king has no escape square left. Which check can nobody stop?
+[theo-kbbf7dfa5]
+theo: [calmly] The king can’t go anywhere any more. All that’s missing is the check.
 
-[theo-k1fc6eeb7]
-theo: [calmly] The king has exactly one escape square left. Which check takes it away?
+[theo-k42b9923a]
+theo: [calmly] The king has only one square left. Which check takes it away?
 
-[theo-k31e3a075]
-zeigt: After # comes #, and that is mate.
-theo: [calmly] A check follows, and it is mate.
+[theo-k3d721eb5]
+zeigt: After # comes #, and you are mated.
+theo: [calmly] After that your opponent mates you.
 
-[theo-k325db4f5]
-zeigt: After # comes #. The queen on # is lost.
-theo: [calmly] Your opponent has a strong reply. The queen is lost.
+[theo-k045f39bb]
+zeigt: After # comes #, and your queen is gone.
+theo: [calmly] Then your opponent strikes, and your queen is gone.
 
-[theo-k8cf413a0]
-zeigt: After # comes #. The rook on # is lost.
-theo: [calmly] Your opponent has a strong reply. The rook is lost.
+[theo-kdba62aca]
+zeigt: After # comes #, and your rook is gone.
+theo: [calmly] Then your opponent strikes, and your rook is gone.
 
-[theo-k912c3e10]
-zeigt: After # comes #. The bishop on # is lost.
-theo: [calmly] Your opponent has a strong reply. The bishop is lost.
+[theo-kc8ab3d92]
+zeigt: After # comes #, and your bishop is gone.
+theo: [calmly] Then your opponent strikes, and your bishop is gone.
 
-[theo-k633304c4]
-zeigt: After # comes #. The knight on # is lost.
-theo: [calmly] Your opponent has a strong reply. The knight is lost.
+[theo-k590b237e]
+zeigt: After # comes #, and your knight is gone.
+theo: [calmly] Then your opponent strikes, and your knight is gone.
 
 [theo-kfc09f9a7]
 theo: [calmly] From here you go your own way. After the game I’ll show you what grandmasters played here.
@@ -2664,11 +2664,11 @@ fridolin: [dryly] What did the last move change?
 [fridolin-k744077b9]
 fridolin: [dryly] What is threatening you?
 
-[fridolin-kba6a15fd]
-fridolin: [dryly] Which pieces are undefended?
+[fridolin-kdb5e2bbb]
+fridolin: [dryly] Which pieces is nobody watching right now?
 
-[fridolin-k807b1a2f]
-fridolin: [dryly] Which checks, captures and threats are possible for you?
+[fridolin-kab84a340]
+fridolin: [dryly] Where can you give check, take something or attack something?
 
 [fridolin-kffa3642f]
 fridolin: [dryly] What can your opponent do afterwards?
@@ -2676,8 +2676,8 @@ fridolin: [dryly] What can your opponent do afterwards?
 [fridolin-k5be04434]
 fridolin: [dryly] Can you give mate now?
 
-[fridolin-k077320a3]
-fridolin: [dryly] Where is mate threatened against you next move?
+[fridolin-kc10ff71f]
+fridolin: [dryly] Where could your opponent mate you next move?
 
 [fridolin-k14890171]
 fridolin: [dryly] What changed with the last move?
@@ -2694,8 +2694,8 @@ fridolin: [dryly] How could my opponent reply?
 [fridolin-ka4382302]
 fridolin: [dryly] Is my move safe afterwards?
 
-[fridolin-k1955c14e]
-fridolin: [dryly] Which reply could refute your plan?
+[fridolin-kf1b0512f]
+fridolin: [dryly] What would your opponent have against your plan?
 
 [fridolin-kb6bf6c40]
 zeigt: What alternatives to # did you have with the same piece?
@@ -2704,10 +2704,6 @@ fridolin: [dryly] Which alternatives did you have with the same piece?
 [fridolin-k48c5c47d]
 zeigt: Why is # mate?
 fridolin: [dryly] Why is that mate?
-
-[fridolin-k671c75f0]
-zeigt: You missed mate with #.
-fridolin: [dryly] You missed a checkmate there.
 
 [fridolin-k33d32e49]
 zeigt: Your move allows mate by #.
@@ -2724,55 +2720,55 @@ fridolin: [dryly] How does your opponent answer this move?
 [fridolin-ke8f6cdcd]
 fridolin: [dryly] Which moves are worth considering here at all?
 
-[fridolin-k4d045b0a]
-zeigt: The piece has exactly # legal moves. Which do you choose?
-fridolin: [dryly] The piece in question has several moves. Which do you choose?
+[fridolin-k9c994c6c]
+zeigt: The right piece has # moves to choose from. One of them is any good.
+fridolin: [dryly] The right piece has several moves to choose from. One of them is any good.
 
-[fridolin-kc45b252b]
-fridolin: [dryly] The piece you need has only one legal move. Which piece is it?
+[fridolin-k125ebc12]
+fridolin: [dryly] The right piece has only one single move. That makes the search easier.
 
-[fridolin-k59ce968d]
-fridolin: [dryly] My move gives check. How can the king respond?
+[fridolin-k5851ff6e]
+fridolin: [dryly] Start with a check. Where can the king go then?
 
-[fridolin-ke79efebf]
-fridolin: [dryly] I’d capture. What is still defended afterwards?
+[fridolin-ka7b8d554]
+fridolin: [dryly] I would take something here. Can you see what?
 
-[fridolin-kf4078f07]
-fridolin: [dryly] My move is neither a capture nor a check. What changes?
+[fridolin-k43f2d201]
+fridolin: [dryly] You’re looking for a very quiet move. Which piece can help more?
 
 [fridolin-ke3867b2a]
 zeigt: Move the piece on #.
 fridolin: [dryly] This piece has to move.
 
-[fridolin-k12cee803]
-zeigt: The king still has # escape squares. Which check takes them all away?
+[fridolin-kb0ebb446]
+zeigt: The king still has # squares. Which check takes them all away?
 fridolin: [dryly] The king still has escape squares. Which check takes them all away?
 
-[fridolin-k9a439865]
-fridolin: [dryly] The king has no escape square left. Which check can nobody stop?
+[fridolin-kd9ed82d8]
+fridolin: [dryly] The king can’t go anywhere any more. All that’s missing is the check.
 
-[fridolin-k929abe26]
-fridolin: [dryly] The king has exactly one escape square left. Which check takes it away?
+[fridolin-k4ddf0a43]
+fridolin: [dryly] The king has only one square left. Which check takes it away?
 
-[fridolin-kf2ca5dda]
-zeigt: After # comes #, and that is mate.
-fridolin: [dryly] A check follows, and it is mate.
+[fridolin-k1d96bf28]
+zeigt: After # comes #, and you are mated.
+fridolin: [dryly] After that your opponent mates you.
 
-[fridolin-kd9df68aa]
-zeigt: After # comes #. The queen on # is lost.
-fridolin: [dryly] Your opponent has a strong reply. The queen is lost.
+[fridolin-k3da8fdfc]
+zeigt: After # comes #, and your queen is gone.
+fridolin: [dryly] Then your opponent strikes, and your queen is gone.
 
-[fridolin-kda3b3745]
-zeigt: After # comes #. The rook on # is lost.
-fridolin: [dryly] Your opponent has a strong reply. The rook is lost.
+[fridolin-k44d962cf]
+zeigt: After # comes #, and your rook is gone.
+fridolin: [dryly] Then your opponent strikes, and your rook is gone.
 
-[fridolin-kd906f509]
-zeigt: After # comes #. The bishop on # is lost.
-fridolin: [dryly] Your opponent has a strong reply. The bishop is lost.
+[fridolin-k685351f7]
+zeigt: After # comes #, and your bishop is gone.
+fridolin: [dryly] Then your opponent strikes, and your bishop is gone.
 
-[fridolin-k5a724845]
-zeigt: After # comes #. The knight on # is lost.
-fridolin: [dryly] Your opponent has a strong reply. The knight is lost.
+[fridolin-k4168782b]
+zeigt: After # comes #, and your knight is gone.
+fridolin: [dryly] Then your opponent strikes, and your knight is gone.
 
 [fridolin-k65cf0258]
 fridolin: [dryly] From here you go your own way. After the game I’ll show you what grandmasters played here.
@@ -2877,11 +2873,11 @@ irina: [coolly] What did the last move change?
 [irina-k0ef06b21]
 irina: [coolly] What is threatening you?
 
-[irina-kdfc22fe5]
-irina: [coolly] Which pieces are undefended?
+[irina-kb69ab4a3]
+irina: [coolly] Which pieces is nobody watching right now?
 
-[irina-k90460b8b]
-irina: [coolly] Which checks, captures and threats are possible?
+[irina-k9c0d9a28]
+irina: [coolly] Where can you give check, take something or attack something?
 
 [irina-kca331637]
 irina: [coolly] What can your opponent do afterwards?
@@ -2889,8 +2885,8 @@ irina: [coolly] What can your opponent do afterwards?
 [irina-kcd6b26cc]
 irina: [coolly] Can you give mate now?
 
-[irina-k4a6cc403]
-irina: [coolly] Where is mate threatened next move?
+[irina-k21ffdff7]
+irina: [coolly] Where could your opponent mate you next move?
 
 [irina-k6a948ac9]
 irina: [coolly] What changed with the last move?
@@ -2907,11 +2903,11 @@ irina: [coolly] How could my opponent reply?
 [irina-ke77012ca]
 irina: [coolly] Is my move safe afterwards?
 
-[irina-k403d25ab]
-irina: [coolly] Which position do you want after your move?
+[irina-k70e89384]
+irina: [coolly] Calculate further. What should the board look like then?
 
-[irina-k16b13df7]
-irina: [coolly] Which position do you want after the exchange?
+[irina-k0065ae6e]
+irina: [coolly] Calculate the trade to the end. What is left on the board?
 
 [irina-kc842b0b8]
 zeigt: Calculate the replies to #. How many legal moves remain?
@@ -2924,58 +2920,58 @@ irina: [coolly] Was there another mating move?
 [irina-ka85fc742]
 irina: [coolly] Calculate ahead. What is the strongest reply?
 
-[irina-ke3f06baa]
-zeigt: My move leaves exactly # legal replies. Count them.
-irina: [coolly] After my move only a few legal replies remain. Count them.
+[irina-k668e342b]
+zeigt: After the right move your opponent has # replies left. Count them.
+irina: [coolly] After the right move your opponent has a few replies left. Count them.
 
-[irina-k59bb33ec]
-irina: [coolly] My move leaves exactly one legal reply. Which one?
+[irina-k5de4e917]
+irina: [coolly] After the right move your opponent has just one reply left. Which?
 
-[irina-ka6bc0255]
-irina: [coolly] My move leaves no legal reply at all.
+[irina-ka5db6802]
+irina: [coolly] After the right move your opponent has no reply left.
 
-[irina-ka554f065]
-irina: [coolly] My move gives check. How can the king respond?
+[irina-k7c2633a6]
+irina: [coolly] Start with a check. Where can the king go then?
 
-[irina-k7274a387]
-irina: [coolly] I’d capture. What is still defended afterwards?
+[irina-kd388a96c]
+irina: [coolly] I would take something here. Can you see what?
 
-[irina-k71b053df]
-irina: [coolly] My move is neither a capture nor a check. What changes?
+[irina-k89c653c9]
+irina: [coolly] You’re looking for a very quiet move. Which piece can help more?
 
 [irina-k0bd4cdf2]
 zeigt: Move the piece on #.
 irina: [coolly] This piece has to move.
 
-[irina-k844250fb]
-zeigt: The king still has # escape squares. Which check takes them all away?
+[irina-k92eb6f4e]
+zeigt: The king still has # squares. Which check takes them all away?
 irina: [coolly] The king still has escape squares. Which check takes them all away?
 
-[irina-k5a2fafad]
-irina: [coolly] The king has no escape square left. Which check can nobody stop?
+[irina-k0ea96300]
+irina: [coolly] The king can’t go anywhere any more. All that’s missing is the check.
 
-[irina-k4bd32cde]
-irina: [coolly] The king has exactly one escape square left. Which check takes it away?
+[irina-k1c48980b]
+irina: [coolly] The king has only one square left. Which check takes it away?
 
-[irina-k502b3ab2]
-zeigt: After # comes #, and that is mate.
-irina: [coolly] A check follows, and it is mate.
+[irina-kd65158b0]
+zeigt: After # comes #, and you are mated.
+irina: [coolly] After that your opponent mates you.
 
-[irina-kea48d2b2]
-zeigt: After # comes #. The queen on # is lost.
-irina: [coolly] Your opponent has a strong reply. The queen is lost.
+[irina-k9d188ce4]
+zeigt: After # comes #, and your queen is gone.
+irina: [coolly] Then your opponent strikes, and your queen is gone.
 
-[irina-k2c422c9d]
-zeigt: After # comes #. The rook on # is lost.
-irina: [coolly] Your opponent has a strong reply. The rook is lost.
+[irina-kd792bb27]
+zeigt: After # comes #, and your rook is gone.
+irina: [coolly] Then your opponent strikes, and your rook is gone.
 
-[irina-kf8188661]
-zeigt: After # comes #. The bishop on # is lost.
-irina: [coolly] Your opponent has a strong reply. The bishop is lost.
+[irina-k0102460f]
+zeigt: After # comes #, and your bishop is gone.
+irina: [coolly] Then your opponent strikes, and your bishop is gone.
 
-[irina-k7dff088d]
-zeigt: After # comes #. The knight on # is lost.
-irina: [coolly] Your opponent has a strong reply. The knight is lost.
+[irina-k5c3bfef3]
+zeigt: After # comes #, and your knight is gone.
+irina: [coolly] Then your opponent strikes, and your knight is gone.
 
 [irina-kf8b773a0]
 irina: [coolly] From here you go your own way. After the game I’ll show you what grandmasters played here.
@@ -3097,9 +3093,9 @@ gustav: [warmly] Your mistake:
 zeigt: Not precise: #.
 gustav: [warmly] Inaccurate was:
 
-[gustav-k70a70b5d]
-zeigt: Played in the game: #.
-gustav: [warmly] The game continued:
+[gustav-ka9f85cb5]
+zeigt: A different move was played in the game: #.
+gustav: [warmly] A different move was played in the game.
 
 [gustav-k5b08312a]
 gustav: [warmly] Compare the squares controlled by each move.
@@ -3626,9 +3622,9 @@ erna: [warmly] Your mistake:
 zeigt: Not precise: #.
 erna: [warmly] Inaccurate was:
 
-[erna-k2cd21e37]
-zeigt: Played in the game: #.
-erna: [warmly] The game continued:
+[erna-kc8b67853]
+zeigt: A different move was played in the game: #.
+erna: [warmly] A different move was played in the game.
 
 [erna-kd7f793b0]
 erna: [warmly] Compare the squares controlled by each move.
@@ -4155,9 +4151,9 @@ theo: [calmly] Your mistake:
 zeigt: Not precise: #.
 theo: [calmly] Inaccurate was:
 
-[theo-ka4d46615]
-zeigt: Played in the game: #.
-theo: [calmly] The game continued:
+[theo-k8b0b48fd]
+zeigt: A different move was played in the game: #.
+theo: [calmly] A different move was played in the game.
 
 [theo-k0a898852]
 theo: [calmly] Compare the squares controlled by each move.
@@ -4684,9 +4680,9 @@ fridolin: [dryly] Your mistake:
 zeigt: Not precise: #.
 fridolin: [dryly] Inaccurate was:
 
-[fridolin-k0cff9d36]
-zeigt: Played in the game: #.
-fridolin: [dryly] The game continued:
+[fridolin-ka1771e60]
+zeigt: A different move was played in the game: #.
+fridolin: [dryly] A different move was played in the game.
 
 [fridolin-kaa5680d1]
 zeigt: You missed mate with this move: #.
@@ -5217,9 +5213,9 @@ irina: [coolly] Your mistake:
 zeigt: Not precise: #.
 irina: [coolly] Inaccurate was:
 
-[irina-k6a20556e]
-zeigt: Played in the game: #.
-irina: [coolly] The game continued:
+[irina-k06ce43c8]
+zeigt: A different move was played in the game: #.
+irina: [coolly] A different move was played in the game.
 
 [irina-k1d024f61]
 irina: [coolly] Compare the squares controlled by each move.
@@ -9488,8 +9484,14 @@ gustav: Too many moves needed.
 [gustav-k1d33c3c0]
 gustav: Splendid! It sounded right the moment it landed.
 
+[gustav-k2bcd9823]
+gustav: Well, well! I’d never have found that.
+
 [gustav-k1f946e5f]
 gustav: Done! Sticking with it is an art too.
+
+[gustav-k5b283d97]
+gustav: There’s the right sound! Well persisted.
 
 [gustav-ke73222f6]
 gustav: Nicely solved! And you know how to listen.
@@ -10276,9 +10278,6 @@ gustav: Your opponent takes back, but you win more than you give.
 [gustav-k9a98d38e]
 gustav: The piece is undefended. No one can recapture.
 
-[gustav-k9267330d]
-gustav: Fair enough, that seems fine too.
-
 [gustav-k0cdcb097]
 gustav: Checking your move …
 
@@ -10320,29 +10319,123 @@ gustav: That brings a piece into play.
 zeigt: Compare # and #. How does your opponent reply to each?
 gustav: Compare the two moves. What does your opponent answer to each?
 
-[gustav-k975203d1]
-gustav: Look at the king. Can you give checkmate?
+[gustav-k6d71a2bc]
+gustav: Listen, the king has gone all quiet. There’s a mate in this!
 
-[gustav-ka9ee6dec]
-gustav: There is something on the board. What chance do you have?
+[gustav-k20b4f9b1]
+gustav: Wait, wait! The king can’t get out of there any more. Do you see the mate?
 
-[gustav-k3b2a9934]
-gustav: Make him respond. How do you gain a tempo?
+[gustav-k904fd3f0]
+gustav: Something’s creaking on the board. I think you can win something!
 
-[gustav-k47b1f001]
-gustav: Your opponent is up to something. What is the threat?
+[gustav-kffe9fd43]
+gustav: Oh, did you hear that? Your opponent left something behind.
 
-[gustav-k67fc47cc]
-gustav: Picture the board afterwards. Is the trade worth it?
+[gustav-k4c08cba0]
+gustav: Give a good knock! Which move makes your opponent open the door?
 
-[gustav-k5f1f1f3e]
-gustav: Which piece is not really helping yet?
+[gustav-k1a54a16c]
+gustav: Something has changed, I can hear it. What does your opponent want next?
 
-[gustav-kea18f2a3]
-gustav: Look at your pawns. Which one gets through?
+[gustav-k663e84d6]
+gustav: Clack, clack, and the board looks quite different. Do you like it better then?
 
-[gustav-k0b32e846]
-gustav: Start from the beginning. Which moves would you consider?
+[gustav-kced7dc6e]
+gustav: There’s one piece I haven’t heard from at all. Which one is it?
+
+[gustav-k5d75f527]
+gustav: Do you hear those little steps? A pawn is running all the way up!
+
+[gustav-ke4864d30]
+gustav: Touch each piece in your mind. Which one feels right?
+
+[gustav-k13cc1fed]
+gustav: Tap, tap, where will the king sneak off to?
+
+[gustav-k10162605]
+gustav: It’s so quiet around one of their pieces. Nobody’s watching it!
+
+[gustav-k4393e9f6]
+gustav: In your mind, tap everything you can reach. Where does it wobble?
+
+[gustav-k320478c3]
+gustav: One of your pieces is trembling. Can you hear which?
+
+[gustav-k0eb03050]
+gustav: Find a move that makes your opponent jump.
+
+[gustav-k9614be7c]
+gustav: Count the clacks. Once for you, once for your opponent, and then?
+
+[gustav-kd11faa3e]
+gustav: The middle is where it’s all happening. Who else wants to go there?
+
+[gustav-kdafc8bc2]
+gustav: A few more clacks and your pawn is all the way there. Count along!
+
+[gustav-k1a5dbefc]
+gustav: Knock on the king’s door! A check makes plenty of noise.
+
+[gustav-kbab5ee22]
+gustav: I think there’s a double clack coming. You can take something!
+
+[gustav-k92d3b3d6]
+gustav: Oh, someone took something from you! You’ll be getting that back.
+
+[gustav-k6927e3ae]
+gustav: Come on, let’s listen to the solution together. Would you like that?
+
+[gustav-kcfd15778]
+gustav: Hm, that didn’t sound right yet.
+
+[gustav-k81f49041]
+gustav: Oh, a near miss is still a miss!
+
+[gustav-kc8f66efa]
+gustav: I know that sound! You moved like that in the game too.
+
+[gustav-k979713b1]
+gustav: Ooh, someone’s already waiting there for your piece!
+
+[gustav-ka7fb6d3d]
+gustav: First a clack from you, then one over there. And then something’s free!
+
+[gustav-k0a73bdfb]
+gustav: Ha! This time it sounds right.
+
+[gustav-k7c13b699]
+gustav: Sounds different, but sounds good too!
+
+[gustav-k64b1f5c8]
+gustav: That piece is calling out loud! Pick it up.
+
+[gustav-k5c1ff861]
+gustav: There’s more to come! Can you hear the next move yet?
+
+[gustav-k7d650028]
+gustav: Oh dear, the lights are about to go out on your king!
+
+[gustav-kc2e7c3b1]
+gustav: Uh-oh, there’s a loud clack coming!
+
+[gustav-kf89c1416]
+gustav: Oh! Someone on the other side is delighted.
+
+[gustav-k64432c61]
+gustav: Whoops, that was one clack too many. Your queen is all alone now.
+
+[gustav-kd04cb87c]
+gustav: Whoops, that was one clack too many. Your rook is all alone now.
+
+[gustav-k4fa66b50]
+gustav: Whoops, that was one clack too many. Your bishop is all alone now.
+
+[gustav-kbb7ed5fc]
+gustav: Whoops, that was one clack too many. Your knight is all alone now.
+
+[gustav-kd0024819]
+zeigt: But your opponent has a good reply: #.
+gustav: But your opponent has a good reply.
 
 [gustav-k1015909c]
 gustav: That looks good at first.
@@ -10352,42 +10445,6 @@ gustav: That still holds after the reply. Look one move further, there is more i
 
 [gustav-k143948dc]
 gustav: The idea is right. But something else has to happen first.
-
-[gustav-k3e15d6cb]
-gustav: A trade can be the beginning. What can you capture once he has taken back?
-
-[gustav-k70ba0fab]
-gustav: Look, you could give check.
-
-[gustav-k5c3f5710]
-gustav: Look, there is something you could capture.
-
-[gustav-k27ee1172]
-gustav: Shall I show you the solution? We will go through it move by move.
-
-[gustav-k03cbc792]
-gustav: Count where the king can still escape.
-
-[gustav-kab3e69d9]
-gustav: Which of your opponent’s pieces is undefended?
-
-[gustav-kbd2894f9]
-gustav: Which of your opponent’s pieces can you attack or capture?
-
-[gustav-k472101ee]
-gustav: Which of your pieces is under attack?
-
-[gustav-kde09e1f3]
-gustav: Which move makes a threat your opponent must answer?
-
-[gustav-kcd50bdc1]
-gustav: Count how often each side can capture on that square.
-
-[gustav-k890684c1]
-gustav: Look for the best square for each piece.
-
-[gustav-k89a96cea]
-gustav: How many moves does your pawn need to reach the last rank?
 
 [gustav-kaea2b2e7]
 gustav: But there was a checkmate here.
@@ -10527,9 +10584,9 @@ gustav: A pawn close to the last rank is very strong.
 [gustav-k31c4cc5d]
 gustav: Check for checks, captures and threats before you move.
 
-[gustav-kca737af0]
-zeigt: In the exercise: #.
-gustav: Now you played:
+[gustav-k0c144c32]
+zeigt: And just like that it’s over: #.
+gustav: And just like that it’s over.
 
 [gustav-k6d7b1a46]
 gustav: Correct!
@@ -12255,8 +12312,14 @@ erna: Too many moves needed.
 [erna-k4e29c3f0]
 erna: Well done, dear! Right the first time.
 
+[erna-kac0789ff]
+erna: Oh, that’s a beauty! You’ve earned a slice of cake.
+
 [erna-k559b6c6f]
 erna: There you are, dear. One more look and there it was.
+
+[erna-k5e78a2c4]
+erna: You see, dear, patience pays off.
 
 [erna-k119f5532]
 erna: With a little nudge it went beautifully.
@@ -13043,9 +13106,6 @@ erna: Your opponent takes back, but you win more than you give.
 [erna-k85ff75ac]
 erna: The piece is undefended. No one can recapture.
 
-[erna-k5d15ae1f]
-erna: Fair enough, that seems fine too.
-
 [erna-k49adda31]
 erna: Checking your move …
 
@@ -13087,29 +13147,123 @@ erna: That brings a piece into play.
 zeigt: Compare # and #. How does your opponent reply to each?
 erna: Compare the two moves. What does your opponent answer to each?
 
-[erna-kfecd59f8]
-erna: Take your time, dear. Can you give checkmate?
+[erna-kab0805c1]
+erna: Take your time, dear. The king is already in the trap.
 
-[erna-k10ff1f66]
-erna: What chance do you have here, dear?
+[erna-kcc7b7260]
+erna: Not so fast! Look at the king again, you can win right now.
 
-[erna-ka4e31c67]
-erna: How could you gain a tempo, dear?
+[erna-k9990899d]
+erna: Look, dear, there’s something waiting for you.
 
-[erna-k9032e10c]
-erna: Careful, dear. What is threatening you?
+[erna-kea84f863]
+erna: Your opponent hasn’t tidied up. Go ahead and take what’s lying around.
 
-[erna-k2a970d22]
-erna: Is the trade worth it, dear?
+[erna-k0595731d]
+erna: Give your opponent something to do, dear. Then you’ll have some peace.
 
-[erna-k77cfb456]
-erna: Which of your pieces is not well placed yet, dear?
+[erna-kf0f23c4f]
+erna: Before you move: is everything safe at home?
 
-[erna-kc26cab65]
-erna: Which pawn gets through, dear?
+[erna-k4c0d3bf8]
+erna: If you give something away, dear, something has to come back.
 
-[erna-k005f8906]
-erna: Have a calm look around, dear. Which moves would you consider?
+[erna-k5a282090]
+erna: One piece is still sitting in the corner, dear. Bring it into the game.
+
+[erna-kefeab0cd]
+erna: A little pawn wants to grow up, dear. Help it along.
+
+[erna-k3bc4707b]
+erna: Have a good look around, dear. The right move won’t run away.
+
+[erna-k03fb379d]
+erna: Close all the doors on the king, dear. Which one is still open?
+
+[erna-k450c15db]
+erna: Someone over there has no friends at all, dear. Do you see who?
+
+[erna-k98434c32]
+erna: Look at the pieces over there, dear. Which one is badly placed?
+
+[erna-k7407d4db]
+erna: Count your little ones, dear. Who needs help right now?
+
+[erna-k31f4501d]
+erna: How could you stir things up a little over there, dear?
+
+[erna-k3cbfa7f2]
+erna: Put both on the kitchen table, dear. Which is worth more?
+
+[erna-k70147e74]
+erna: Find it a nice little spot, dear. One with a good view.
+
+[erna-k51314bb9]
+erna: Clear the way for the little one, dear. It isn’t far now.
+
+[erna-kd4f14aa2]
+erna: Say hello to the king, dear. With a check.
+
+[erna-kdb06f069]
+erna: Go ahead, dear. You may take something here.
+
+[erna-k7643e063]
+erna: Now, that won’t do. Go ahead and take the piece back.
+
+[erna-k7996780e]
+erna: Shall I show you, dear? We’ll go through it together, nice and slowly.
+
+[erna-kb438282a]
+erna: Not quite, dear.
+
+[erna-k145ebfb9]
+erna: Never mind, it happens to everyone.
+
+[erna-kcfcec59d]
+erna: We’ve had that move already, dear. Try something else this time.
+
+[erna-kaaef918c]
+erna: Careful, dear, your piece isn’t safe there.
+
+[erna-kb22ad6e6]
+erna: Go ahead and trade first, dear. Then see what’s left open.
+
+[erna-k85f01853]
+erna: There you go, dear! We do learn from our mistakes.
+
+[erna-ka8d11cd0]
+erna: That’s good too, dear. Many roads lead home.
+
+[erna-k9a49ed01]
+erna: It’s the glowing piece, dear. I’m sure you’ll manage now.
+
+[erna-kd278a92e]
+erna: Lovely, dear. And what comes next?
+
+[erna-k308a5c01]
+erna: Stop, dear, look after your king! Otherwise it’s all over.
+
+[erna-k8b9cfc63]
+erna: Oh my, dear, you’ve overlooked something.
+
+[erna-k8c59982a]
+erna: Careful, someone over there is paying attention!
+
+[erna-ke8d59c09]
+erna: Goodness me, your queen is freezing out there. Nobody is looking after it.
+
+[erna-ka9909018]
+erna: Goodness me, your rook is freezing out there. Nobody is looking after it.
+
+[erna-k32be2394]
+erna: Goodness me, your bishop is freezing out there. Nobody is looking after it.
+
+[erna-kded4af58]
+erna: Goodness me, your knight is freezing out there. Nobody is looking after it.
+
+[erna-k44517c13]
+zeigt: But your opponent has a good reply: #.
+erna: But your opponent has a good reply.
 
 [erna-k835d5882]
 erna: That looks good at first.
@@ -13119,42 +13273,6 @@ erna: That still holds after the reply. Look one move further, there is more in 
 
 [erna-kcb6a6236]
 erna: The idea is right. But something else has to happen first.
-
-[erna-k25e241e5]
-erna: A trade can be the beginning. What can you capture once he has taken back?
-
-[erna-k4db9c05d]
-erna: Look, you could give check.
-
-[erna-kf0ccba0e]
-erna: Look, there is something you could capture.
-
-[erna-kc5044854]
-erna: Shall I show you the solution? We will go through it move by move.
-
-[erna-kfa9798f8]
-erna: Count where the king can still escape.
-
-[erna-k2ce0c303]
-erna: Which of your opponent’s pieces is undefended?
-
-[erna-k61014cff]
-erna: Which of your opponent’s pieces can you attack or capture?
-
-[erna-kcf0145e8]
-erna: Which of your pieces is under attack?
-
-[erna-kbe297235]
-erna: Which move makes a threat your opponent must answer?
-
-[erna-k9e060e37]
-erna: Count how often each side can capture on that square.
-
-[erna-k7080a977]
-erna: Look for the best square for each piece.
-
-[erna-k583d01fc]
-erna: How many moves does your pawn need to reach the last rank?
 
 [erna-kc5bf22b5]
 erna: But there was a checkmate here.
@@ -13294,9 +13412,9 @@ erna: A pawn close to the last rank is very strong.
 [erna-ke6fdd50f]
 erna: Check for checks, captures and threats before you move.
 
-[erna-kfac36c8e]
-zeigt: In the exercise: #.
-erna: Now you played:
+[erna-kc7f05a50]
+zeigt: And just like that it’s over: #.
+erna: And just like that it’s over.
 
 [erna-k56f6db20]
 erna: Correct!
@@ -15022,8 +15140,14 @@ theo: Too many moves needed.
 [theo-k3f53690d]
 theo: Clean calculation. Exactly like that.
 
+[theo-kfe5b21e4]
+theo: Great! How did you come up with that?
+
 [theo-k14024fe9]
 theo: You fixed the mistake yourself. That counts.
+
+[theo-k62249973]
+theo: There it is! A second look pays off.
 
 [theo-k18a6d20e]
 theo: Solved, with a hint. Next time, search on your own first.
@@ -15810,9 +15934,6 @@ theo: Your opponent takes back, but you win more than you give.
 [theo-k459577c6]
 theo: The piece is undefended. No one can recapture.
 
-[theo-ke3815f35]
-theo: Fair enough, that seems fine too.
-
 [theo-kbb29d0ef]
 theo: Checking your move …
 
@@ -15854,26 +15975,123 @@ theo: That brings a piece into play.
 zeigt: Compare # and #. How does your opponent reply to each?
 theo: Compare the two moves. What does your opponent answer to each?
 
-[theo-kf8521185]
-theo: Can you give checkmate?
+[theo-k575fb335]
+theo: The king is already wobbling. How do you mate him?
 
-[theo-kdfac7918]
-theo: What chance do you have here?
+[theo-kf318c1ab]
+theo: Wait, there’s more! One move and the game is over. Can you find it?
 
-[theo-k8b57936f]
-theo: How do you gain a tempo?
+[theo-kf914cc51]
+theo: There’s something to win here. Can you see what?
 
-[theo-k319bcaf4]
-theo: Is the trade worth it?
+[theo-kf3660966]
+theo: Your opponent let their guard down. What do you make of it?
 
-[theo-k0bd5b055]
-theo: Which piece is not well placed yet?
+[theo-kce06904b]
+theo: How do you force your opponent to react?
 
-[theo-kd58d088f]
-theo: Which pawn gets through?
+[theo-ke167a847]
+theo: Put yourself in your opponent’s shoes. What would you play now?
 
-[theo-kac8c9a60]
-theo: Which moves would you consider?
+[theo-k1f25b3e4]
+theo: Honestly now: would you trade here?
+
+[theo-kfa78acf6]
+theo: Which of your pieces is bored right now?
+
+[theo-kb2108f7c]
+theo: Which pawn has the best chance of becoming a queen?
+
+[theo-k8e9b9f02]
+theo: What comes to mind first? And what second?
+
+[theo-k4c477806]
+theo: Where could the king still run to?
+
+[theo-k9a0e3333]
+theo: Which of your opponent’s pieces is nobody watching?
+
+[theo-k482b509a]
+theo: Which pieces can you attack? Maybe even two at once?
+
+[theo-kf6e55afb]
+theo: Which of your pieces could your opponent take next?
+
+[theo-ka707d1b9]
+theo: Which move stops your opponent from just carrying on?
+
+[theo-k3f9c882a]
+theo: Play the trade through in your head. Who takes last?
+
+[theo-k3509b006]
+theo: Where would it have more to do? Try it out in your head.
+
+[theo-k98494705]
+theo: What is still standing in your pawn’s way?
+
+[theo-k7114fb33]
+theo: What actually happens if you give check?
+
+[theo-kebe81576]
+theo: What can you take here? One of them is worth it.
+
+[theo-k368c0145]
+theo: You’re not going to take that, are you? Take back!
+
+[theo-k3e904b49]
+theo: Shall we look at it together? Move by move?
+
+[theo-k06cfb3b7]
+theo: That wasn’t it yet.
+
+[theo-k1fd1852e]
+theo: Interesting, but there’s more to be had.
+
+[theo-k4f3ea346]
+theo: That was your move in the game. This time we want something better.
+
+[theo-kb4c772e3]
+theo: Look who can capture there. That will cost you.
+
+[theo-k7333d386]
+theo: Start with a trade. What can you take after that?
+
+[theo-k147757ab]
+theo: Yes, that’s the one! You won’t forget it now.
+
+[theo-kec62e4f3]
+theo: Oh, that works too! I didn’t have that one on my list.
+
+[theo-k932e9fb9]
+theo: Have a look at the glowing piece. What can it do?
+
+[theo-k31c15fae]
+theo: And now? Your opponent has replied.
+
+[theo-k639ae1c9]
+theo: Hang on, what about your king? You get mated after that.
+
+[theo-kd1bb1149]
+theo: Hang on, what does your opponent do now?
+
+[theo-k64f7f3f2]
+theo: Nice idea, but there’s a catch.
+
+[theo-k3bba1209]
+theo: Hang on, look at your queen. Your opponent gets it for free, right?
+
+[theo-k9ada5e08]
+theo: Hang on, look at your rook. Your opponent gets it for free, right?
+
+[theo-k6dcb7cf8]
+theo: Hang on, look at your bishop. Your opponent gets it for free, right?
+
+[theo-k7e77aa6c]
+theo: Hang on, look at your knight. Your opponent gets it for free, right?
+
+[theo-kf953ffa1]
+zeigt: But your opponent has a good reply: #.
+theo: But your opponent has a good reply.
 
 [theo-k4b8dba94]
 theo: That looks good at first.
@@ -15883,42 +16101,6 @@ theo: That still holds after the reply. Look one move further, there is more in 
 
 [theo-k268aa714]
 theo: The idea is right. But something else has to happen first.
-
-[theo-kc7307123]
-theo: A trade can be the beginning. What can you capture once he has taken back?
-
-[theo-k0146e063]
-theo: Look, you could give check.
-
-[theo-k481d5cc8]
-theo: Look, there is something you could capture.
-
-[theo-k5eb6d55a]
-theo: Shall I show you the solution? We will go through it move by move.
-
-[theo-k8d62854a]
-theo: Count where the king can still escape.
-
-[theo-kd09f6ab1]
-theo: Which of your opponent’s pieces is undefended?
-
-[theo-k3a5479f1]
-theo: Which of your opponent’s pieces can you attack or capture?
-
-[theo-kb66521a6]
-theo: Which of your pieces is under attack?
-
-[theo-k9a51b81b]
-theo: Which move makes a threat your opponent must answer?
-
-[theo-kec9eb559]
-theo: Count how often each side can capture on that square.
-
-[theo-k5e7f44d9]
-theo: Look for the best square for each piece.
-
-[theo-k28493852]
-theo: How many moves does your pawn need to reach the last rank?
 
 [theo-k84f732af]
 theo: But there was a checkmate here.
@@ -16058,9 +16240,9 @@ theo: A pawn close to the last rank is very strong.
 [theo-kdb91ef85]
 theo: Check for checks, captures and threats before you move.
 
-[theo-kba0d9208]
-zeigt: In the exercise: #.
-theo: Now you played:
+[theo-k7f04609a]
+zeigt: And just like that it’s over: #.
+theo: And just like that it’s over.
 
 [theo-kc587928e]
 theo: Correct!
@@ -17786,8 +17968,14 @@ fridolin: Too many moves needed.
 [fridolin-kb3b9c444]
 fridolin: Correct. For once, I have no objections.
 
+[fridolin-ka8dcb4c6]
+fridolin: Good. I looked for a catch and found none.
+
 [fridolin-kacc7c7e2]
 fridolin: Correct, albeit by a detour.
+
+[fridolin-k4d4f6b71]
+fridolin: There we are. The longer road gets there too.
 
 [fridolin-k3b6f907c]
 fridolin: Solved. Part of the credit I claim myself.
@@ -18574,9 +18762,6 @@ fridolin: Your opponent takes back, but you win more than you give.
 [fridolin-kde013c8d]
 fridolin: The piece is undefended. No one can recapture.
 
-[fridolin-k9adc8480]
-fridolin: Fair enough, that seems fine too.
-
 [fridolin-kfdb3c25c]
 fridolin: Checking your move …
 
@@ -18618,29 +18803,123 @@ fridolin: That brings a piece into play.
 zeigt: Compare # and #. How does your opponent reply to each?
 fridolin: Compare the two moves. What does your opponent answer to each?
 
-[fridolin-keae1a888]
-fridolin: Can you give checkmate here?
+[fridolin-kd5093626]
+fridolin: The king has worries. Kindly add to them until he is mated.
 
-[fridolin-k139e8369]
-fridolin: What chance do you have here, if I may ask?
+[fridolin-k6ef5f8d6]
+fridolin: You could win now. It takes exactly one move.
 
-[fridolin-kcd124086]
-fridolin: How might you gain a tempo here?
+[fridolin-k49fe929c]
+fridolin: Your opponent has been generous. Find out where.
 
-[fridolin-k3c2bd29a]
-fridolin: What is threatening you here, may I ask?
+[fridolin-kbd0bc324]
+fridolin: Something is being given away here. One would only have to notice.
 
-[fridolin-k4b16c6bd]
-fridolin: Is the trade worth it for you, do you think?
+[fridolin-k51ea2f82]
+fridolin: Ask your opponent a question that demands an answer.
 
-[fridolin-kc766196a]
-fridolin: Which of your pieces would you like to place better?
+[fridolin-k015a8213]
+fridolin: Your opponent does not move out of boredom. What is the plan?
 
-[fridolin-kef80d7f8]
-fridolin: Which of your pawns gets through, would you say?
+[fridolin-kf751a897]
+fridolin: A trade is not a favour. What do you get out of it?
 
-[fridolin-kd6c8c04d]
-fridolin: Which moves would you consider, if I may ask?
+[fridolin-k3b3eacf0]
+fridolin: One of your pieces is on holiday. End it.
+
+[fridolin-kdc93dc62]
+fridolin: One of your pawns has higher ambitions. Do not stand in its way.
+
+[fridolin-k90dd7e47]
+fridolin: The choice is yours. Do feel free to take the better move.
+
+[fridolin-k7f897e83]
+fridolin: The king is looking for an exit. Find it first.
+
+[fridolin-k9f6c7c5f]
+fridolin: One of your opponent’s pieces has no protection. How unfortunate.
+
+[fridolin-k63801b83]
+fridolin: Look at everything your opponent has to guard. It is too much.
+
+[fridolin-kad9d8d27]
+fridolin: One of your pieces is on the menu. Take it off.
+
+[fridolin-kcfbec16f]
+fridolin: Give your opponent some work. It is well deserved.
+
+[fridolin-k0a7576f8]
+fridolin: Keep the books. What do you spend, and what do you earn?
+
+[fridolin-k2ac394fc]
+fridolin: A piece at the edge sees little. The same applies to people, by the way.
+
+[fridolin-kda4fcf20]
+fridolin: Work out whether anyone can still catch it. I have my doubts.
+
+[fridolin-k2ec7f047]
+fridolin: A check would be impolite now. And exactly right.
+
+[fridolin-kec37a8b4]
+fridolin: Dinner is served. Do help yourself.
+
+[fridolin-kb31cbab6]
+fridolin: Your opponent has helped themselves. Do likewise.
+
+[fridolin-k122f56e5]
+fridolin: Shall I show you? I will not tell anyone.
+
+[fridolin-kf7a4d381]
+fridolin: No. But the attempt does you credit.
+
+[fridolin-k987512bb]
+fridolin: No. I had hope for a moment.
+
+[fridolin-kbac05caf]
+fridolin: We know this move from your game. It has not improved since.
+
+[fridolin-k8d53aadb]
+fridolin: Your piece will be captured there. That could be avoided.
+
+[fridolin-k43d9a879]
+fridolin: Begin with a trade. It only gets interesting afterwards.
+
+[fridolin-kdad4ae00]
+fridolin: Correct. Why not like that the first time?
+
+[fridolin-k2f9b4e6d]
+fridolin: Not my move, but just as good. I say so reluctantly.
+
+[fridolin-ke5bc513e]
+fridolin: This piece moves. Where to, I leave to you.
+
+[fridolin-k6a70a030]
+fridolin: Correct so far. Kindly finish it.
+
+[fridolin-k9b1cc2aa]
+fridolin: After that you are mated. A pity about the afternoon.
+
+[fridolin-kd30e9dff]
+fridolin: Your opponent has been waiting for that.
+
+[fridolin-k2a3d3764]
+fridolin: Brave. Unfortunately also expensive.
+
+[fridolin-kb06549bf]
+fridolin: Your queen is rather lonely there. Your opponent will be grateful.
+
+[fridolin-k7156080e]
+fridolin: Your rook is rather lonely there. Your opponent will be grateful.
+
+[fridolin-kd98273a6]
+fridolin: Your bishop is rather lonely there. Your opponent will be grateful.
+
+[fridolin-ke03ee6ea]
+fridolin: Your knight is rather lonely there. Your opponent will be grateful.
+
+[fridolin-kb067d536]
+zeigt: But your opponent has a good reply: #.
+fridolin: But your opponent has a good reply.
 
 [fridolin-kf38dd6d9]
 fridolin: That looks good at first.
@@ -18650,42 +18929,6 @@ fridolin: That still holds after the reply. Look one move further, there is more
 
 [fridolin-k9a1826b3]
 fridolin: The idea is right. But something else has to happen first.
-
-[fridolin-k356f9454]
-fridolin: A trade can be the beginning. What can you capture once he has taken back?
-
-[fridolin-k229a09ca]
-fridolin: Look, you could give check.
-
-[fridolin-k6df1b9f5]
-fridolin: Look, there is something you could capture.
-
-[fridolin-kd276b451]
-fridolin: Shall I show you the solution? We will go through it move by move.
-
-[fridolin-k8555f159]
-fridolin: Count where the king can still escape.
-
-[fridolin-kcadc52ee]
-fridolin: Which of your opponent’s pieces is undefended?
-
-[fridolin-kaac63f1a]
-fridolin: Which of your opponent’s pieces can you attack or capture?
-
-[fridolin-kf3932317]
-fridolin: Which of your pieces is under attack?
-
-[fridolin-k7944bc54]
-fridolin: Which move makes a threat your opponent must answer?
-
-[fridolin-k1ae588c8]
-fridolin: Count how often each side can capture on that square.
-
-[fridolin-k4691ad82]
-fridolin: Look for the best square for each piece.
-
-[fridolin-k58a088fd]
-fridolin: How many moves does your pawn need to reach the last rank?
 
 [fridolin-k48df811e]
 fridolin: But there was a checkmate here.
@@ -18825,9 +19068,9 @@ fridolin: A pawn close to the last rank is very strong.
 [fridolin-k099046a4]
 fridolin: Check for checks, captures and threats before you move.
 
-[fridolin-kc5598889]
-zeigt: In the exercise: #.
-fridolin: Now you played:
+[fridolin-kd9b15f05]
+zeigt: And just like that it’s over: #.
+fridolin: And just like that it’s over.
 
 [fridolin-ke72d93ad]
 fridolin: Correct!
@@ -20553,8 +20796,14 @@ irina: Too many moves needed.
 [irina-k37d00248]
 irina: Good. No detours.
 
+[irina-k8554441d]
+irina: Clean. I would have played that too.
+
 [irina-k3edfd275]
 irina: Solved. Check first, then move.
+
+[irina-k18098953]
+irina: Correct. Next time on the first try.
 
 [irina-k03880e91]
 irina: Solved, with help. No one helps you in a tournament.
@@ -21341,9 +21590,6 @@ irina: Your opponent takes back, but you win more than you give.
 [irina-k85429825]
 irina: The piece is undefended. No one can recapture.
 
-[irina-ka15524e8]
-irina: Fair enough, that seems fine too.
-
 [irina-kdbce9634]
 irina: Checking your move …
 
@@ -21385,29 +21631,123 @@ irina: That brings a piece into play.
 zeigt: Compare # and #. How does your opponent reply to each?
 irina: Compare the two moves. What does your opponent answer to each?
 
-[irina-k9bf914ac]
-irina: Work it out: can you give checkmate?
+[irina-k91c7b41c]
+irina: There is a mate here. Calculate it to the end.
 
-[irina-k253a5aa6]
-irina: What can you win here?
+[irina-k9c97a3c0]
+irina: Mate in one. Find it.
 
-[irina-k8c84f370]
-irina: What must he answer? That is how you gain a tempo.
+[irina-ked040753]
+irina: You can win something. Find it.
 
-[irina-k3e02f324]
-irina: What does he do if you do nothing? What is the threat?
+[irina-k9198954c]
+irina: There is a weakness. Use it.
 
-[irina-kc9dfd3d2]
-irina: Calculate the trade. Is it worth it?
+[irina-k4f7cc52f]
+irina: Threaten something. Your opponent must answer, you stay in charge.
 
-[irina-k1c8ab93f]
-irina: Which piece can do more than it is doing now?
+[irina-k96265cde]
+irina: What is the threat? Answer first, then move.
 
-[irina-ke4a92a84]
-irina: Count the moves: which pawn gets through?
+[irina-k14970fbd]
+irina: Calculate the trade. Who is better afterwards?
 
-[irina-k398b16d0]
-irina: Which two moves would you calculate?
+[irina-k3651aee7]
+irina: One piece is doing too little. Give it a job.
+
+[irina-k6817e50b]
+irina: A pawn gets through. Count the moves.
+
+[irina-k8f59a5a6]
+irina: Take two moves and compare. Then decide.
+
+[irina-ka93173d5]
+irina: Count the escape squares. Then take them away.
+
+[irina-k9746d674]
+irina: One enemy piece is undefended. Which one?
+
+[irina-ke977e24b]
+irina: Pick a target. Then attack it.
+
+[irina-ke28cea1f]
+irina: One of your pieces is under attack. Save it.
+
+[irina-kc16daa67]
+irina: Check or threat. Anything else is too slow.
+
+[irina-ke2d9f8bf]
+irina: Count how often each side can take. Then you know.
+
+[irina-k75963150]
+irina: Find the square where it can do the most.
+
+[irina-k7e08f297]
+irina: Count: how many moves to the queen?
+
+[irina-k56593337]
+irina: Give check. But the right one.
+
+[irina-ka86401b0]
+irina: Capturing is right. The only question is what.
+
+[irina-ka848fb32]
+irina: Take back. Now.
+
+[irina-k268ec790]
+irina: Enough searching. Shall I show you?
+
+[irina-k2ea63387]
+irina: No. Again.
+
+[irina-k5cb75e5b]
+irina: Not good enough. Look closer.
+
+[irina-kbccc1b14]
+irina: The same mistake as in the game. Find another move.
+
+[irina-k4a0ea4ad]
+irina: You lose material there. Keep looking.
+
+[irina-k855fbf3d]
+irina: Trade first. Then strike.
+
+[irina-k47827892]
+irina: Correct. Remember it.
+
+[irina-k4fe7ed19]
+irina: Also good. That counts.
+
+[irina-k00ba3061]
+irina: This piece. Now find the right square.
+
+[irina-k1e955cff]
+irina: Correct. Go on.
+
+[irina-k41098110]
+irina: After that you are mated. Secure the king first.
+
+[irina-k7a557adb]
+irina: You missed the reply.
+
+[irina-k3c536337]
+irina: Too fast. Your opponent gets to move too.
+
+[irina-k33cdcc52]
+irina: Your queen is undefended. Move again.
+
+[irina-k0212139d]
+irina: Your rook is undefended. Move again.
+
+[irina-kbab3f7f5]
+irina: Your bishop is undefended. Move again.
+
+[irina-k242c8a91]
+irina: Your knight is undefended. Move again.
+
+[irina-k2097d21e]
+zeigt: But your opponent has a good reply: #.
+irina: But your opponent has a good reply.
 
 [irina-k1d300251]
 irina: That looks good at first.
@@ -21417,42 +21757,6 @@ irina: That still holds after the reply. Look one move further, there is more in
 
 [irina-k1ac5d34b]
 irina: The idea is right. But something else has to happen first.
-
-[irina-k3d4a1dac]
-irina: A trade can be the beginning. What can you capture once he has taken back?
-
-[irina-k9a90ae42]
-irina: Look, you could give check.
-
-[irina-k3e96352d]
-irina: Look, there is something you could capture.
-
-[irina-kda608839]
-irina: Shall I show you the solution? We will go through it move by move.
-
-[irina-k998e4411]
-irina: Count where the king can still escape.
-
-[irina-k0374d0e6]
-irina: Which of your opponent’s pieces is undefended?
-
-[irina-k72a10b12]
-irina: Which of your opponent’s pieces can you attack or capture?
-
-[irina-k594d39ef]
-irina: Which of your pieces is under attack?
-
-[irina-k6595599c]
-irina: Which move makes a threat your opponent must answer?
-
-[irina-k50525180]
-irina: Count how often each side can capture on that square.
-
-[irina-ka5751bfa]
-irina: Look for the best square for each piece.
-
-[irina-kd94ece05]
-irina: How many moves does your pawn need to reach the last rank?
 
 [irina-k6239e686]
 irina: But there was a checkmate here.
@@ -21592,9 +21896,9 @@ irina: A pawn close to the last rank is very strong.
 [irina-k2f752b6c]
 irina: Check for checks, captures and threats before you move.
 
-[irina-k7a80e8a1]
-zeigt: In the exercise: #.
-irina: Now you played:
+[irina-ke2bc714d]
+zeigt: And just like that it’s over: #.
+irina: And just like that it’s over.
 
 [irina-k6d4b7055]
 irina: Correct!

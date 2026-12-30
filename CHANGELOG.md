@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.37 – 2026-12-30
+
+- **Die Trainer sprechen natürlicher**: In Taktik und „Deine Fehler“ hat jeder Trainer jetzt eigene Sätze. Gustav staunt, Oma Erna sorgt sich, Theo fragt nach, Fridolin bleibt trocken, Irina fasst sich kurz. Für häufige Momente gibt es mehrere Fassungen.
+- Steht deine Figur nach einem Zug ungedeckt, sagt der Trainer genau das. Hat dein Gegner gerade geschlagen, erinnert er ans Zurückschlagen.
+- Kein Satz verlangt mehr nach einem Zug oder Feld, das die Stimme gar nicht mitspricht. Alle elf Sprachen haben eine eigene Fassung.
+- Die neuen Sätze stehen erst einmal nur in der Sprechblase. Die Stimmen dazu werden später aufgenommen.
+
 ## 1.95.36 – 2026-12-30
 
 - **Analyse-Seite für Dozenten**: Im Dozenten-Bereich steht ganz oben die neue Reihe „Analysen“. Dort bereitest du eine Partie oder Stellung vor: Züge bewerten, Kommentare schreiben, Varianten anlegen, Felder und Pfeile einzeichnen. Am Rechner stehen Brett und Zugliste nebeneinander, am Handy untereinander.

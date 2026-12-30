@@ -2045,11 +2045,11 @@ gustav: [warmly] Co zmienił ostatni ruch?
 [gustav-kc7a655f9]
 gustav: [warmly] Co ci grozi?
 
-[gustav-k8b56a86e]
-gustav: [warmly] Które bierki są niebronione?
+[gustav-k9eaa8dbd]
+gustav: [warmly] Których figur nikt teraz nie pilnuje?
 
-[gustav-k673517c0]
-gustav: [warmly] Jakie szachy, bicia i groźby wchodzą w grę?
+[gustav-kcca5fea2]
+gustav: [warmly] Gdzie możesz dać szacha, coś zbić albo coś zaatakować?
 
 [gustav-k6f3752fd]
 gustav: [warmly] Co może potem zrobić twój przeciwnik?
@@ -2057,8 +2057,8 @@ gustav: [warmly] Co może potem zrobić twój przeciwnik?
 [gustav-k2aad2bd8]
 gustav: [warmly] Czy możesz teraz dać mata?
 
-[gustav-k1053b1f5]
-gustav: [warmly] Gdzie grozi mat w jednym ruchu?
+[gustav-k8bfedf14]
+gustav: [warmly] Gdzie przeciwnik może ci zaraz dać mata?
 
 [gustav-k5882f172]
 gustav: [warmly] Co się zmieniło po ostatnim ruchu?
@@ -2075,8 +2075,8 @@ gustav: [warmly] Jak może odpowiedzieć przeciwnik?
 [gustav-k2ff46a11]
 gustav: [warmly] Czy mój ruch jest potem bezpieczny?
 
-[gustav-keb93a44b]
-gustav: [warmly] Co jest teraz inaczej niż przed ruchem?
+[gustav-k05deed0b]
+gustav: [warmly] Posłuchaj: co jest teraz inaczej niż przed chwilą?
 
 [gustav-k451c7a61]
 zeigt: Jakie ruchy przeciwnika prowadzą na zwolnione po # pole #?
@@ -2093,72 +2093,72 @@ gustav: [warmly] Co zmienił ten ruch?
 [gustav-k110bc989]
 gustav: [warmly] Wyobraź sobie ruch. Co się potem zmieni?
 
-[gustav-kc42ec675]
-gustav: [warmly] Wyobraź sobie linię a. Tam kończy się mój ruch.
+[gustav-k8cf3a7f6]
+gustav: [warmly] Spójrz na linię a. Właśnie tam musi iść figura.
 
-[gustav-k34eaf982]
-gustav: [warmly] Wyobraź sobie linię b. Tam kończy się mój ruch.
+[gustav-kc4eb642f]
+gustav: [warmly] Spójrz na linię b. Właśnie tam musi iść figura.
 
-[gustav-k51d3ed3f]
-gustav: [warmly] Wyobraź sobie linię c. Tam kończy się mój ruch.
+[gustav-k12087dd8]
+gustav: [warmly] Spójrz na linię c. Właśnie tam musi iść figura.
 
-[gustav-k292c106c]
-gustav: [warmly] Wyobraź sobie linię d. Tam kończy się mój ruch.
+[gustav-kff8fe319]
+gustav: [warmly] Spójrz na linię d. Właśnie tam musi iść figura.
 
-[gustav-kbd93dd21]
-gustav: [warmly] Wyobraź sobie linię e. Tam kończy się mój ruch.
+[gustav-k4afaac52]
+gustav: [warmly] Spójrz na linię e. Właśnie tam musi iść figura.
 
-[gustav-k1761890e]
-gustav: [warmly] Wyobraź sobie linię f. Tam kończy się mój ruch.
+[gustav-kb5e057bb]
+gustav: [warmly] Spójrz na linię f. Właśnie tam musi iść figura.
 
-[gustav-k1fa178ab]
-gustav: [warmly] Wyobraź sobie linię g. Tam kończy się mój ruch.
+[gustav-k1b82fcc4]
+gustav: [warmly] Spójrz na linię g. Właśnie tam musi iść figura.
 
-[gustav-k12f6a718]
-gustav: [warmly] Wyobraź sobie linię h. Tam kończy się mój ruch.
+[gustav-k4fd38325]
+gustav: [warmly] Spójrz na linię h. Właśnie tam musi iść figura.
 
-[gustav-kdaf1d776]
-gustav: [warmly] Mój ruch daje szacha. Jak może zareagować król?
+[gustav-k6a1a6df1]
+gustav: [warmly] Zacznij od szacha. Dokąd może wtedy iść król?
 
-[gustav-k63261de2]
-gustav: [warmly] Wybrałbym bicie. Co potem pozostaje bronione?
+[gustav-k970b9012]
+gustav: [warmly] Warto tu coś zbić. Widzisz już co?
 
-[gustav-kb6348f51]
-gustav: [warmly] Mój ruch nie bije ani nie szachuje. Co zmienia?
+[gustav-k3af8b94e]
+gustav: [warmly] Szukamy bardzo spokojnego ruchu. Która figura może bardziej pomóc?
 
 [gustav-ka9aa0c12]
 zeigt: Rusz bierką z pola #.
 gustav: [warmly] Kolej na tę figurę.
 
-[gustav-k5e5aa480]
-zeigt: Pola ucieczki króla: #. Który szach odbierze mu wszystkie?
+[gustav-k338faaea]
+zeigt: Wolne pola króla: #. Który szach zabierze mu wszystkie?
 gustav: [warmly] Król ma jeszcze pola ucieczki. Który szach zabiera mu wszystkie?
 
-[gustav-k2e1b56b7]
-gustav: [warmly] Król nie ma już pola ucieczki. Którego szacha nikt nie odeprze?
+[gustav-k3fbe624d]
+gustav: [warmly] Król nie ma już dokąd pójść. Brakuje tylko szacha.
 
-[gustav-k66e1c0ac]
-gustav: [warmly] Królowi zostało dokładnie jedno pole ucieczki. Który szach mu je odbierze?
+[gustav-k802156ed]
+gustav: [warmly] Królowi zostało jedno pole. Który szach mu je zabierze?
 
-[gustav-kf49b011e]
-zeigt: Po # następuje # i jest mat.
-gustav: [warmly] Potem jest szach i to jest mat.
+[gustav-k09452d1d]
+zeigt: Po # przychodzi # i masz mata.
+gustav: [warmly] Potem przeciwnik daje ci mata.
 
-[gustav-k49419775]
-zeigt: Po # następuje #. Hetman na # jest stracony.
-gustav: [warmly] Przeciwnik ma mocną odpowiedź. Hetman ginie.
+[gustav-keb730dd4]
+zeigt: Po # przychodzi # i nie masz już hetmana.
+gustav: [warmly] Potem przeciwnik uderza i nie masz już hetmana.
 
-[gustav-k9864ceeb]
-zeigt: Po # następuje #. Wieża na # jest stracona.
-gustav: [warmly] Przeciwnik ma mocną odpowiedź. Wieża ginie.
+[gustav-k2b2c7961]
+zeigt: Po # przychodzi # i nie masz już wieży.
+gustav: [warmly] Potem przeciwnik uderza i nie masz już wieży.
 
-[gustav-k8c52cb0d]
-zeigt: Po # następuje #. Goniec na # jest stracony.
-gustav: [warmly] Przeciwnik ma mocną odpowiedź. Goniec ginie.
+[gustav-ka571aa0f]
+zeigt: Po # przychodzi # i nie masz już gońca.
+gustav: [warmly] Potem przeciwnik uderza i nie masz już gońca.
 
-[gustav-k63d1d28e]
-zeigt: Po # następuje #. Skoczek na # jest stracony.
-gustav: [warmly] Przeciwnik ma mocną odpowiedź. Skoczek ginie.
+[gustav-k850a3930]
+zeigt: Po # przychodzi # i nie masz już skoczka.
+gustav: [warmly] Potem przeciwnik uderza i nie masz już skoczka.
 
 [gustav-k8116dfd0]
 gustav: [warmly] Odtąd idziesz własną drogą. Po partii pokażę ci, co grali tu arcymistrzowie.
@@ -2267,11 +2267,11 @@ erna: [warmly] Co zmienił ostatni ruch?
 [erna-kac9f3037]
 erna: [warmly] Co ci grozi?
 
-[erna-k0a4341ac]
-erna: [warmly] Które bierki są niebronione?
+[erna-kd2a5f34b]
+erna: [warmly] Których figur nikt teraz nie pilnuje?
 
-[erna-kbe749e6e]
-erna: [warmly] Jakie szachy, bicia i groźby wchodzą w grę?
+[erna-kc175b590]
+erna: [warmly] Gdzie możesz dać szacha, coś zbić albo coś zaatakować?
 
 [erna-kdf88022b]
 erna: [warmly] Co może potem zrobić twój przeciwnik?
@@ -2279,8 +2279,8 @@ erna: [warmly] Co może potem zrobić twój przeciwnik?
 [erna-k9b0645ca]
 erna: [warmly] Czy możesz teraz dać mata?
 
-[erna-ka4674bbf]
-erna: [warmly] Gdzie grozi mat w jednym ruchu?
+[erna-k08d774a6]
+erna: [warmly] Gdzie przeciwnik może ci zaraz dać mata?
 
 [erna-k7508a998]
 erna: [warmly] Co się zmieniło po ostatnim ruchu?
@@ -2297,14 +2297,14 @@ erna: [warmly] Jak może odpowiedzieć przeciwnik?
 [erna-kf625cbc7]
 erna: [warmly] Czy mój ruch jest potem bezpieczny?
 
-[erna-k150d1676]
-erna: [warmly] Kto mógłby potem zbić twoją bierkę?
+[erna-k986d5286]
+erna: [warmly] Kto mógłby ci potem zabrać figurę, kochanie?
 
-[erna-kb7e0441d]
-erna: [warmly] Kto mógłby potem zbić twoją wieżę?
+[erna-k81cd7727]
+erna: [warmly] Kto mógłby ci potem zabrać wieżę, kochanie?
 
-[erna-kd655fe8a]
-erna: [warmly] Kto mógłby potem zbić twojego hetmana?
+[erna-k90977e3a]
+erna: [warmly] Kto mógłby ci potem zabrać hetmana, kochanie?
 
 [erna-ka85893ae]
 zeigt: Czy po # przeciwnik może zbić na #?
@@ -2317,48 +2317,48 @@ erna: [warmly] Skąd król jest teraz atakowany?
 [erna-kcd65c7e5]
 erna: [warmly] Spokojnie. Co atakuje przeciwnik?
 
-[erna-kbe6b2778]
-erna: [warmly] Mój ruch daje szacha. Jak może zareagować król?
+[erna-ka0502793]
+erna: [warmly] Zacznij od szacha. Dokąd może wtedy iść król?
 
-[erna-kcfa1de2c]
-erna: [warmly] Wybrałbym bicie. Co potem pozostaje bronione?
+[erna-kd0a4176c]
+erna: [warmly] Warto tu coś zbić. Widzisz już co?
 
-[erna-k909678df]
-erna: [warmly] Mój ruch nie bije ani nie szachuje. Co zmienia?
+[erna-ka146b8e4]
+erna: [warmly] Szukamy bardzo spokojnego ruchu. Która figura może bardziej pomóc?
 
 [erna-k2a67d458]
 zeigt: Rusz bierką z pola #.
 erna: [warmly] Kolej na tę figurę.
 
-[erna-k39afbc7a]
-zeigt: Pola ucieczki króla: #. Który szach odbierze mu wszystkie?
+[erna-k1088ddbc]
+zeigt: Wolne pola króla: #. Który szach zabierze mu wszystkie?
 erna: [warmly] Król ma jeszcze pola ucieczki. Który szach zabiera mu wszystkie?
 
-[erna-kd401e4bd]
-erna: [warmly] Król nie ma już pola ucieczki. Którego szacha nikt nie odeprze?
+[erna-k106bbe43]
+erna: [warmly] Król nie ma już dokąd pójść. Brakuje tylko szacha.
 
-[erna-kaa6a50de]
-erna: [warmly] Królowi zostało dokładnie jedno pole ucieczki. Który szach mu je odbierze?
+[erna-k619f11bf]
+erna: [warmly] Królowi zostało jedno pole. Który szach mu je zabierze?
 
-[erna-k82db5c94]
-zeigt: Po # następuje # i jest mat.
-erna: [warmly] Potem jest szach i to jest mat.
+[erna-ke8c55a1f]
+zeigt: Po # przychodzi # i masz mata.
+erna: [warmly] Potem przeciwnik daje ci mata.
 
-[erna-ke9118667]
-zeigt: Po # następuje #. Hetman na # jest stracony.
-erna: [warmly] Przeciwnik ma mocną odpowiedź. Hetman ginie.
+[erna-kce6ca91a]
+zeigt: Po # przychodzi # i nie masz już hetmana.
+erna: [warmly] Potem przeciwnik uderza i nie masz już hetmana.
 
-[erna-k9a637b25]
-zeigt: Po # następuje #. Wieża na # jest stracona.
-erna: [warmly] Przeciwnik ma mocną odpowiedź. Wieża ginie.
+[erna-kd2c3f08b]
+zeigt: Po # przychodzi # i nie masz już wieży.
+erna: [warmly] Potem przeciwnik uderza i nie masz już wieży.
 
-[erna-kcc5279c3]
-zeigt: Po # następuje #. Goniec na # jest stracony.
-erna: [warmly] Przeciwnik ma mocną odpowiedź. Goniec ginie.
+[erna-ka40b66a1]
+zeigt: Po # przychodzi # i nie masz już gońca.
+erna: [warmly] Potem przeciwnik uderza i nie masz już gońca.
 
-[erna-kea22d698]
-zeigt: Po # następuje #. Skoczek na # jest stracony.
-erna: [warmly] Przeciwnik ma mocną odpowiedź. Skoczek ginie.
+[erna-k66ce1c52]
+zeigt: Po # przychodzi # i nie masz już skoczka.
+erna: [warmly] Potem przeciwnik uderza i nie masz już skoczka.
 
 [erna-k5995bfe2]
 erna: [warmly] Odtąd idziesz własną drogą. Po partii pokażę ci, co grali tu arcymistrzowie.
@@ -2467,11 +2467,11 @@ theo: [calmly] Co zmienił ostatni ruch?
 [theo-k2c937e71]
 theo: [calmly] Co ci grozi?
 
-[theo-k424599c6]
-theo: [calmly] Które bierki są niebronione?
+[theo-k6d52be25]
+theo: [calmly] Których figur nikt teraz nie pilnuje?
 
-[theo-kba4638f8]
-theo: [calmly] Jakie szachy, bicia i groźby wchodzą w grę?
+[theo-k4f69d14a]
+theo: [calmly] Gdzie możesz dać szacha, coś zbić albo coś zaatakować?
 
 [theo-kafb990d5]
 theo: [calmly] Co może potem zrobić twój przeciwnik?
@@ -2479,8 +2479,8 @@ theo: [calmly] Co może potem zrobić twój przeciwnik?
 [theo-kab34dfe0]
 theo: [calmly] Czy możesz teraz dać mata?
 
-[theo-k5519e87d]
-theo: [calmly] Gdzie grozi mat w jednym ruchu?
+[theo-k36603c1c]
+theo: [calmly] Gdzie przeciwnik może ci zaraz dać mata?
 
 [theo-k259e500a]
 theo: [calmly] Co się zmieniło po ostatnim ruchu?
@@ -2497,11 +2497,11 @@ theo: [calmly] Jak może odpowiedzieć przeciwnik?
 [theo-k16536769]
 theo: [calmly] Czy mój ruch jest potem bezpieczny?
 
-[theo-ka4b0255f]
-theo: [calmly] Które ruchy byś sprawdził?
+[theo-k505f0b44]
+theo: [calmly] Jakie ruchy przychodzą ci tu do głowy?
 
-[theo-k2ee2d91f]
-theo: [calmly] Które dwa ruchy byś sprawdził?
+[theo-k40161d87]
+theo: [calmly] Które dwa ruchy najbardziej ci się tu podobają?
 
 [theo-kafcb1768]
 zeigt: Po # sprawdź najpierw szachy przeciwnika.
@@ -2514,48 +2514,48 @@ theo: [calmly] Jakie były inne szachy?
 [theo-ka974d9dc]
 theo: [calmly] Najpierw sprawdź szachy i bicia.
 
-[theo-k624836ce]
-theo: [calmly] Mój ruch daje szacha. Jak może zareagować król?
+[theo-k5cb4cba9]
+theo: [calmly] Zacznij od szacha. Dokąd może wtedy iść król?
 
-[theo-k1919b62a]
-theo: [calmly] Wybrałbym bicie. Co potem pozostaje bronione?
+[theo-k354aebda]
+theo: [calmly] Warto tu coś zbić. Widzisz już co?
 
-[theo-k78c760e9]
-theo: [calmly] Mój ruch nie bije ani nie szachuje. Co zmienia?
+[theo-k67884166]
+theo: [calmly] Szukamy bardzo spokojnego ruchu. Która figura może bardziej pomóc?
 
 [theo-kd3b283fa]
 zeigt: Rusz bierką z pola #.
 theo: [calmly] Kolej na tę figurę.
 
-[theo-k80a19fc8]
-zeigt: Pola ucieczki króla: #. Który szach odbierze mu wszystkie?
+[theo-keecd2692]
+zeigt: Wolne pola króla: #. Który szach zabierze mu wszystkie?
 theo: [calmly] Król ma jeszcze pola ucieczki. Który szach zabiera mu wszystkie?
 
-[theo-kb460388f]
-theo: [calmly] Król nie ma już pola ucieczki. Którego szacha nikt nie odeprze?
+[theo-kcffed3f5]
+theo: [calmly] Król nie ma już dokąd pójść. Brakuje tylko szacha.
 
-[theo-kc9aca814]
-theo: [calmly] Królowi zostało dokładnie jedno pole ucieczki. Który szach mu je odbierze?
+[theo-k05dd96b5]
+theo: [calmly] Królowi zostało jedno pole. Który szach mu je zabierze?
 
-[theo-k24d56546]
-zeigt: Po # następuje # i jest mat.
-theo: [calmly] Potem jest szach i to jest mat.
+[theo-kebd4e1f5]
+zeigt: Po # przychodzi # i masz mata.
+theo: [calmly] Potem przeciwnik daje ci mata.
 
-[theo-kad13bddd]
-zeigt: Po # następuje #. Hetman na # jest stracony.
-theo: [calmly] Przeciwnik ma mocną odpowiedź. Hetman ginie.
+[theo-k60af154c]
+zeigt: Po # przychodzi # i nie masz już hetmana.
+theo: [calmly] Potem przeciwnik uderza i nie masz już hetmana.
 
-[theo-k7502e953]
-zeigt: Po # następuje #. Wieża na # jest stracona.
-theo: [calmly] Przeciwnik ma mocną odpowiedź. Wieża ginie.
+[theo-kc9b47789]
+zeigt: Po # przychodzi # i nie masz już wieży.
+theo: [calmly] Potem przeciwnik uderza i nie masz już wieży.
 
-[theo-k8afb3155]
-zeigt: Po # następuje #. Goniec na # jest stracony.
-theo: [calmly] Przeciwnik ma mocną odpowiedź. Goniec ginie.
+[theo-k3f5f0957]
+zeigt: Po # przychodzi # i nie masz już gońca.
+theo: [calmly] Potem przeciwnik uderza i nie masz już gońca.
 
-[theo-k57469696]
-zeigt: Po # następuje #. Skoczek na # jest stracony.
-theo: [calmly] Przeciwnik ma mocną odpowiedź. Skoczek ginie.
+[theo-k5f974e98]
+zeigt: Po # przychodzi # i nie masz już skoczka.
+theo: [calmly] Potem przeciwnik uderza i nie masz już skoczka.
 
 [theo-k61e25858]
 theo: [calmly] Odtąd idziesz własną drogą. Po partii pokażę ci, co grali tu arcymistrzowie.
@@ -2664,11 +2664,11 @@ fridolin: [dryly] Co zmienił ostatni ruch?
 [fridolin-k9fb24de1]
 fridolin: [dryly] Co Panu lub Pani grozi?
 
-[fridolin-k37e7afa5]
-fridolin: [dryly] Które bierki są niebronione?
+[fridolin-k45fd243e]
+fridolin: [dryly] Których figur nikt teraz nie pilnuje?
 
-[fridolin-ke92b2f96]
-fridolin: [dryly] Jakie szachy, bicia i groźby ma Pan lub Pani?
+[fridolin-ke3030a54]
+fridolin: [dryly] Gdzie można dać szacha, coś zbić albo coś zaatakować?
 
 [fridolin-k8b72eddc]
 fridolin: [dryly] Co może potem zrobić Pana lub Pani przeciwnik?
@@ -2676,8 +2676,8 @@ fridolin: [dryly] Co może potem zrobić Pana lub Pani przeciwnik?
 [fridolin-k6e4e8576]
 fridolin: [dryly] Czy może Pan lub Pani teraz dać mata?
 
-[fridolin-k3e4f105d]
-fridolin: [dryly] Gdzie grozi Panu lub Pani mat w jednym ruchu?
+[fridolin-k2e058f41]
+fridolin: [dryly] Gdzie przeciwnik może zaraz dać mata?
 
 [fridolin-k4c22413d]
 fridolin: [dryly] Co się zmieniło po ostatnim ruchu?
@@ -2694,8 +2694,8 @@ fridolin: [dryly] Jak może odpowiedzieć przeciwnik?
 [fridolin-k23344b26]
 fridolin: [dryly] Czy mój ruch jest potem bezpieczny?
 
-[fridolin-ka1f87b14]
-fridolin: [dryly] Jaka odpowiedź mogłaby obalić pański plan?
+[fridolin-k59b39688]
+fridolin: [dryly] Co przeciwnik mógłby mieć przeciwko temu planowi?
 
 [fridolin-k2bf09c12]
 zeigt: Jakie inne ruchy tą samą bierką były możliwe zamiast #?
@@ -2704,10 +2704,6 @@ fridolin: [dryly] Jakie inne ruchy miał pan tą samą figurą?
 [fridolin-k9ec039da]
 zeigt: Dlaczego # daje mata?
 fridolin: [dryly] Dlaczego to jest mat?
-
-[fridolin-k81c727e6]
-zeigt: Po # przepadła możliwość mata.
-fridolin: [dryly] Przeoczył pan mata.
 
 [fridolin-k1a377c3d]
 zeigt: Po tym ruchu następuje mat przez #.
@@ -2724,55 +2720,55 @@ fridolin: [dryly] Co odpowie pański przeciwnik na ten ruch?
 [fridolin-k4ad1821e]
 fridolin: [dryly] Które ruchy w ogóle warto tu rozważyć?
 
-[fridolin-kc2bd15ad]
-zeigt: Liczba legalnych ruchów tej bierki wynosi #. Który ruch wybrać?
-fridolin: [dryly] Szukana figura ma kilka ruchów. Który pan wybiera?
+[fridolin-k1296074e]
+zeigt: Właściwa figura ma wybór, liczba ruchów: #. Jeden z nich jest coś wart.
+fridolin: [dryly] Właściwa figura ma kilka ruchów do wyboru. Jeden z nich jest coś wart.
 
-[fridolin-kfcae7fbc]
-fridolin: [dryly] Szukana bierka ma tylko jeden legalny ruch. Która to bierka?
+[fridolin-k80443899]
+fridolin: [dryly] Właściwa figura ma tylko jeden ruch. To ułatwia szukanie.
 
-[fridolin-kfd481457]
-fridolin: [dryly] Mój ruch daje szacha. Jak może zareagować król?
+[fridolin-k9c407eb6]
+fridolin: [dryly] Zacznij od szacha. Dokąd może wtedy iść król?
 
-[fridolin-k9ebc3229]
-fridolin: [dryly] Wybrałbym bicie. Co potem pozostaje bronione?
+[fridolin-kec6d065f]
+fridolin: [dryly] Warto tu coś zbić. Widzisz już co?
 
-[fridolin-k54919dee]
-fridolin: [dryly] Mój ruch nie bije ani nie szachuje. Co zmienia?
+[fridolin-k87ecb787]
+fridolin: [dryly] Szukamy bardzo spokojnego ruchu. Która figura może bardziej pomóc?
 
 [fridolin-k156428d9]
 zeigt: Rusz bierką z pola #.
 fridolin: [dryly] Kolej na tę figurę.
 
-[fridolin-kb9ea4187]
-zeigt: Pola ucieczki króla: #. Który szach odbierze mu wszystkie?
+[fridolin-kc0212993]
+zeigt: Wolne pola króla: #. Który szach zabierze mu wszystkie?
 fridolin: [dryly] Król ma jeszcze pola ucieczki. Który szach zabiera mu wszystkie?
 
-[fridolin-k49863dd4]
-fridolin: [dryly] Król nie ma już pola ucieczki. Którego szacha nikt nie odeprze?
+[fridolin-k10dfa92a]
+fridolin: [dryly] Król nie ma już dokąd pójść. Brakuje tylko szacha.
 
-[fridolin-kce581193]
-fridolin: [dryly] Królowi zostało dokładnie jedno pole ucieczki. Który szach mu je odbierze?
+[fridolin-kd7444962]
+fridolin: [dryly] Królowi zostało jedno pole. Który szach mu je zabierze?
 
-[fridolin-ka94fe04b]
-zeigt: Po # następuje # i jest mat.
-fridolin: [dryly] Potem jest szach i to jest mat.
+[fridolin-k9dbb7442]
+zeigt: Po # przychodzi # i masz mata.
+fridolin: [dryly] Potem przeciwnik daje ci mata.
 
-[fridolin-k48470e20]
-zeigt: Po # następuje #. Hetman na # jest stracony.
-fridolin: [dryly] Przeciwnik ma mocną odpowiedź. Hetman ginie.
+[fridolin-kaf0b271b]
+zeigt: Po # przychodzi # i nie masz już hetmana.
+fridolin: [dryly] Potem przeciwnik uderza i nie masz już hetmana.
 
-[fridolin-kcd32c58e]
-zeigt: Po # następuje #. Wieża na # jest stracona.
-fridolin: [dryly] Przeciwnik ma mocną odpowiedź. Wieża ginie.
+[fridolin-k7b7efb3c]
+zeigt: Po # przychodzi # i nie masz już wieży.
+fridolin: [dryly] Potem przeciwnik uderza i nie masz już wieży.
 
-[fridolin-k0529cf40]
-zeigt: Po # następuje #. Goniec na # jest stracony.
-fridolin: [dryly] Przeciwnik ma mocną odpowiedź. Goniec ginie.
+[fridolin-k977e63e2]
+zeigt: Po # przychodzi # i nie masz już gońca.
+fridolin: [dryly] Potem przeciwnik uderza i nie masz już gońca.
 
-[fridolin-k3ea3e4d1]
-zeigt: Po # następuje #. Skoczek na # jest stracony.
-fridolin: [dryly] Przeciwnik ma mocną odpowiedź. Skoczek ginie.
+[fridolin-ka17bb44f]
+zeigt: Po # przychodzi # i nie masz już skoczka.
+fridolin: [dryly] Potem przeciwnik uderza i nie masz już skoczka.
 
 [fridolin-kf508835f]
 fridolin: [dryly] Odtąd idziesz własną drogą. Po partii pokażę ci, co grali tu arcymistrzowie.
@@ -2877,11 +2873,11 @@ irina: [coolly] Co zmienił ostatni ruch?
 [irina-kf15994ba]
 irina: [coolly] Co ci grozi?
 
-[irina-kcd15685d]
-irina: [coolly] Które bierki są niebronione?
+[irina-k9a6c10a6]
+irina: [coolly] Których figur nikt teraz nie pilnuje?
 
-[irina-kf0999adf]
-irina: [coolly] Jakie szachy, bicia i groźby wchodzą w grę?
+[irina-k5de9a179]
+irina: [coolly] Gdzie możesz dać szacha, coś zbić albo coś zaatakować?
 
 [irina-ka5034cea]
 irina: [coolly] Co może potem zrobić twój przeciwnik?
@@ -2889,8 +2885,8 @@ irina: [coolly] Co może potem zrobić twój przeciwnik?
 [irina-kacde8d8b]
 irina: [coolly] Czy możesz teraz dać mata?
 
-[irina-k936b277c]
-irina: [coolly] Gdzie grozi mat w jednym ruchu?
+[irina-k8f68ad1b]
+irina: [coolly] Gdzie przeciwnik może ci zaraz dać mata?
 
 [irina-k48f0bbb5]
 irina: [coolly] Co się zmieniło po ostatnim ruchu?
@@ -2907,11 +2903,11 @@ irina: [coolly] Jak może odpowiedzieć przeciwnik?
 [irina-k3829d1de]
 irina: [coolly] Czy mój ruch jest potem bezpieczny?
 
-[irina-ke2b1fcba]
-irina: [coolly] Jaką pozycję chcesz osiągnąć po swoim ruchu?
+[irina-ke44852f4]
+irina: [coolly] Licz dalej. Jak ma potem wyglądać szachownica?
 
-[irina-ke0ed0621]
-irina: [coolly] Jaką pozycję chcesz osiągnąć po wymianie?
+[irina-kf5fc906c]
+irina: [coolly] Policz wymianę do końca. Co potem zostanie?
 
 [irina-keba8515e]
 zeigt: Oblicz odpowiedzi na #. Ile legalnych ruchów pozostało?
@@ -2924,58 +2920,58 @@ irina: [coolly] Czy był inny ruch matujący?
 [irina-kdc77f376]
 irina: [coolly] Policz wariant. Jaka jest najsilniejsza odpowiedź?
 
-[irina-keab1c40e]
-zeigt: Po moim ruchu liczba legalnych odpowiedzi wynosi #. Sprawdź.
-irina: [coolly] Po moim ruchu zostaje kilka legalnych odpowiedzi. Policz je.
+[irina-k1b947d77]
+zeigt: Po właściwym ruchu liczba odpowiedzi przeciwnika to #. Policz.
+irina: [coolly] Po właściwym ruchu przeciwnik ma jeszcze kilka odpowiedzi. Policz.
 
-[irina-kd9a827db]
-irina: [coolly] Po moim ruchu zostaje tylko jedna legalna odpowiedź. Jaka?
+[irina-k2092f92f]
+irina: [coolly] Po właściwym ruchu przeciwnik ma tylko jedną odpowiedź. Jaką?
 
-[irina-kc32e1dad]
-irina: [coolly] Po moim ruchu nie zostaje żadna legalna odpowiedź.
+[irina-kce547bcc]
+irina: [coolly] Po właściwym ruchu przeciwnik nie ma już odpowiedzi.
 
-[irina-k5563ae8f]
-irina: [coolly] Mój ruch daje szacha. Jak może zareagować król?
+[irina-k040d136e]
+irina: [coolly] Zacznij od szacha. Dokąd może wtedy iść król?
 
-[irina-k7c5b79d1]
-irina: [coolly] Wybrałbym bicie. Co potem pozostaje bronione?
+[irina-k22fa69a7]
+irina: [coolly] Warto tu coś zbić. Widzisz już co?
 
-[irina-ka94be2c6]
-irina: [coolly] Mój ruch nie bije ani nie szachuje. Co zmienia?
+[irina-k463fd0df]
+irina: [coolly] Szukamy bardzo spokojnego ruchu. Która figura może bardziej pomóc?
 
 [irina-kebeead41]
 zeigt: Rusz bierką z pola #.
 irina: [coolly] Kolej na tę figurę.
 
-[irina-kf0caf54f]
-zeigt: Pola ucieczki króla: #. Który szach odbierze mu wszystkie?
+[irina-k1753af3b]
+zeigt: Wolne pola króla: #. Który szach zabierze mu wszystkie?
 irina: [coolly] Król ma jeszcze pola ucieczki. Który szach zabiera mu wszystkie?
 
-[irina-k6ab9ad0c]
-irina: [coolly] Król nie ma już pola ucieczki. Którego szacha nikt nie odeprze?
+[irina-k14153572]
+irina: [coolly] Król nie ma już dokąd pójść. Brakuje tylko szacha.
 
-[irina-ka718befb]
-irina: [coolly] Królowi zostało dokładnie jedno pole ucieczki. Który szach mu je odbierze?
+[irina-k34c52d6a]
+irina: [coolly] Królowi zostało jedno pole. Który szach mu je zabierze?
 
-[irina-k99a8c2f3]
-zeigt: Po # następuje # i jest mat.
-irina: [coolly] Potem jest szach i to jest mat.
+[irina-ke2dcc6fa]
+zeigt: Po # przychodzi # i masz mata.
+irina: [coolly] Potem przeciwnik daje ci mata.
 
-[irina-ka8ce52a8]
-zeigt: Po # następuje #. Hetman na # jest stracony.
-irina: [coolly] Przeciwnik ma mocną odpowiedź. Hetman ginie.
+[irina-k6965eaf3]
+zeigt: Po # przychodzi # i nie masz już hetmana.
+irina: [coolly] Potem przeciwnik uderza i nie masz już hetmana.
 
-[irina-k8ef9a9f6]
-zeigt: Po # następuje #. Wieża na # jest stracona.
-irina: [coolly] Przeciwnik ma mocną odpowiedź. Wieża ginie.
+[irina-kbf70eee4]
+zeigt: Po # przychodzi # i nie masz już wieży.
+irina: [coolly] Potem przeciwnik uderza i nie masz już wieży.
 
-[irina-k6a015988]
-zeigt: Po # następuje #. Goniec na # jest stracony.
-irina: [coolly] Przeciwnik ma mocną odpowiedź. Goniec ginie.
+[irina-kc85a81aa]
+zeigt: Po # przychodzi # i nie masz już gońca.
+irina: [coolly] Potem przeciwnik uderza i nie masz już gońca.
 
-[irina-kdc921159]
-zeigt: Po # następuje #. Skoczek na # jest stracony.
-irina: [coolly] Przeciwnik ma mocną odpowiedź. Skoczek ginie.
+[irina-kd1cb5717]
+zeigt: Po # przychodzi # i nie masz już skoczka.
+irina: [coolly] Potem przeciwnik uderza i nie masz już skoczka.
 
 [irina-kaa54ed87]
 irina: [coolly] Odtąd idziesz własną drogą. Po partii pokażę ci, co grali tu arcymistrzowie.
@@ -3097,9 +3093,9 @@ gustav: [warmly] Twój błąd:
 zeigt: Niedokładne: #.
 gustav: [warmly] Niedokładne było:
 
-[gustav-kb352416b]
-zeigt: W partii było: #.
-gustav: [warmly] W partii zagrano:
+[gustav-kd5a63b3e]
+zeigt: W partii padł inny ruch: #.
+gustav: [warmly] W partii padł inny ruch.
 
 [gustav-kac395466]
 gustav: [warmly] Porównaj pola kontrolowane po obu ruchach.
@@ -3626,9 +3622,9 @@ erna: [warmly] Twój błąd:
 zeigt: Niedokładne: #.
 erna: [warmly] Niedokładne było:
 
-[erna-k0349ace9]
-zeigt: W partii było: #.
-erna: [warmly] W partii zagrano:
+[erna-k407f8554]
+zeigt: W partii padł inny ruch: #.
+erna: [warmly] W partii padł inny ruch.
 
 [erna-k6abec74c]
 erna: [warmly] Porównaj pola kontrolowane po obu ruchach.
@@ -4155,9 +4151,9 @@ theo: [calmly] Twój błąd:
 zeigt: Niedokładne: #.
 theo: [calmly] Niedokładne było:
 
-[theo-k92a9a0a3]
-zeigt: W partii było: #.
-theo: [calmly] W partii zagrano:
+[theo-kba6dca46]
+zeigt: W partii padł inny ruch: #.
+theo: [calmly] W partii padł inny ruch.
 
 [theo-k0835ea9e]
 theo: [calmly] Porównaj pola kontrolowane po obu ruchach.
@@ -4684,9 +4680,9 @@ fridolin: [dryly] Twój błąd:
 zeigt: Niedokładne: #.
 fridolin: [dryly] Niedokładne było:
 
-[fridolin-kc52b2ca0]
-zeigt: W partii było: #.
-fridolin: [dryly] W partii zagrano:
+[fridolin-k562c8825]
+zeigt: W partii padł inny ruch: #.
+fridolin: [dryly] W partii padł inny ruch.
 
 [fridolin-kebe2782c]
 zeigt: Tym ruchem umknął mat: #.
@@ -5217,9 +5213,9 @@ irina: [coolly] Twój błąd:
 zeigt: Niedokładne: #.
 irina: [coolly] Niedokładne było:
 
-[irina-k3d4472f8]
-zeigt: W partii było: #.
-irina: [coolly] W partii zagrano:
+[irina-k4025084d]
+zeigt: W partii padł inny ruch: #.
+irina: [coolly] W partii padł inny ruch.
 
 [irina-k8ae0c94b]
 irina: [coolly] Porównaj pola kontrolowane po obu ruchach.
@@ -9488,8 +9484,14 @@ gustav: Za dużo ruchów.
 [gustav-kbd6fb00d]
 gustav: Świetnie! Już przy stawianiu brzmiało dobrze.
 
+[gustav-k61c36d3f]
+gustav: No proszę! Ja bym tego nie znalazł.
+
 [gustav-ka44296db]
 gustav: Udało się! Wytrwałość to też sztuka.
+
+[gustav-k97fff41f]
+gustav: To jest ten dźwięk! Wytrwałość popłaca.
 
 [gustav-ke5889123]
 gustav: Ładnie rozwiązane! I słuchać też umiesz.
@@ -10276,9 +10278,6 @@ gustav: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [gustav-kcdc8edea]
 gustav: Figura nie jest broniona. Nie ma odbicia.
 
-[gustav-k2f1f8c2f]
-gustav: No dobrze, to też wygląda w porządku.
-
 [gustav-kf881c70d]
 gustav: Sprawdzam twój ruch …
 
@@ -10320,29 +10319,123 @@ gustav: To wprowadza figurę do gry.
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 gustav: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
 
-[gustav-kdd5bce72]
-gustav: Spójrz na króla. Czy możesz dać mata?
+[gustav-kbe25253c]
+gustav: Posłuchaj, król całkiem ucichł. Tu jest mat!
 
-[gustav-kf6ee3384]
-gustav: Coś leży na szachownicy. Jaką masz szansę?
+[gustav-k47624b07]
+gustav: Czekaj, czekaj! Król już stamtąd nie wyjdzie. Widzisz mata?
 
-[gustav-k2aabcb89]
-gustav: Zmuś go do odpowiedzi. Jak zyskać tempo?
+[gustav-k6392b6ec]
+gustav: Coś skrzypi na szachownicy. Chyba możesz coś zdobyć!
 
-[gustav-keb54c138]
-gustav: Przeciwnik coś knuje. Co ci grozi?
+[gustav-k57409cbb]
+gustav: O, słyszysz? Przeciwnik coś zostawił.
 
-[gustav-k782bb664]
-gustav: Wyobraź sobie szachownicę potem. Czy wymiana się opłaca?
+[gustav-ke6596e91]
+gustav: Zapukaj porządnie! Przy którym ruchu przeciwnik musi otworzyć?
 
-[gustav-k0d20da27]
-gustav: Która figura jeszcze naprawdę nie pomaga?
+[gustav-k09ea85fa]
+gustav: Coś się zmieniło, dobrze to słyszę. Czego teraz chce przeciwnik?
 
-[gustav-k7436d110]
-gustav: Spójrz na swoje piony. Który przejdzie?
+[gustav-k2e9262ea]
+gustav: Stuk, stuk i szachownica wygląda całkiem inaczej. Podoba ci się bardziej?
 
-[gustav-k084e4ee0]
-gustav: Zacznij od początku. Jakie ruchy warto sprawdzić?
+[gustav-k26b363cc]
+gustav: Jednej figury jeszcze wcale nie słyszałem. Której?
+
+[gustav-k149cab58]
+gustav: Słyszysz te małe kroczki? To pionek biegnie na sam koniec!
+
+[gustav-k0cb9d1d9]
+gustav: Dotknij w myślach każdej figury. Która dobrze leży w dłoni?
+
+[gustav-k827d5b41]
+gustav: Tup, tup, dokąd zaraz przemknie król?
+
+[gustav-k73fd6e28]
+gustav: Przy jednej obcej figurze jest tak cicho. Nikt jej nie pilnuje!
+
+[gustav-kc1f46191]
+gustav: Dotknij w myślach wszystkiego, czego dosięgasz. Gdzie się chwieje?
+
+[gustav-kbc61c15f]
+gustav: Jedna z twoich figur drży. Słyszysz która?
+
+[gustav-kcdf41e9c]
+gustav: Poszukaj ruchu, na który przeciwnik aż podskoczy.
+
+[gustav-k22edf4d9]
+gustav: Licz stuknięcia. Raz ty, raz przeciwnik, a potem?
+
+[gustav-kc451bbc9]
+gustav: Na środku dzieje się najwięcej. Kto jeszcze chce tam iść?
+
+[gustav-ka4544ba7]
+gustav: Jeszcze parę stuknięć i twój pionek jest na końcu. Licz ze mną!
+
+[gustav-k358a8252]
+gustav: Zapukaj do króla! Szach robi sporo hałasu.
+
+[gustav-k1298b295]
+gustav: Chyba zaraz stuknie podwójnie. Możesz coś zbić!
+
+[gustav-k63caba21]
+gustav: O, ktoś ci coś zabrał! Ale zaraz to odzyskasz.
+
+[gustav-k191ed97d]
+gustav: No chodź, posłuchamy rozwiązania razem. Masz ochotę?
+
+[gustav-k77722a0d]
+gustav: Hm, to jeszcze nie zabrzmiało dobrze.
+
+[gustav-k6243b829]
+gustav: Oj, prawie robi różnicę!
+
+[gustav-k1def352f]
+gustav: Znam ten dźwięk! W partii było tak samo.
+
+[gustav-kb6e42011]
+gustav: Oj, tam już ktoś czeka na twoją figurę!
+
+[gustav-kfdc6ee02]
+gustav: Najpierw stuknie u ciebie, potem tam. A potem coś będzie wolne!
+
+[gustav-kd24cd574]
+gustav: Ha! Tym razem brzmi dobrze.
+
+[gustav-kcd63e068]
+gustav: Brzmi inaczej, ale też dobrze!
+
+[gustav-k944d3671]
+gustav: Ta figura już głośno woła! Weź ją do ręki.
+
+[gustav-kd14208db]
+gustav: To jeszcze nie koniec! Słyszysz już następny ruch?
+
+[gustav-k60237c5d]
+gustav: Ojej, u twojego króla zaraz zgaśnie światło!
+
+[gustav-k4efbd958]
+gustav: Oj, zaraz będzie głośne stuknięcie!
+
+[gustav-k568b3664]
+gustav: O! Po drugiej stronie ktoś się cieszy.
+
+[gustav-kd10426bf]
+gustav: Ojej, to było o jedno stuknięcie za dużo. Twój hetman stoi teraz całkiem sam.
+
+[gustav-k300eb1ea]
+gustav: Ojej, to było o jedno stuknięcie za dużo. Twoja wieża stoi teraz całkiem sama.
+
+[gustav-k9fefe8d3]
+gustav: Ojej, to było o jedno stuknięcie za dużo. Twój goniec stoi teraz całkiem sam.
+
+[gustav-kb0013dde]
+gustav: Ojej, to było o jedno stuknięcie za dużo. Twój skoczek stoi teraz całkiem sam.
+
+[gustav-k9f5b4cd4]
+zeigt: Ale przeciwnik ma dobrą odpowiedź: #.
+gustav: Ale przeciwnik ma dobrą odpowiedź.
 
 [gustav-k6c4d008c]
 gustav: Na pierwszy rzut oka wygląda dobrze.
@@ -10352,42 +10445,6 @@ gustav: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest c
 
 [gustav-k38db999d]
 gustav: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
-
-[gustav-k5ea07fb4]
-gustav: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
-
-[gustav-k55858835]
-gustav: Zobacz, możesz dać szacha.
-
-[gustav-kb3a963bf]
-gustav: Zobacz, możesz coś zbić.
-
-[gustav-ke09a1524]
-gustav: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
-
-[gustav-k7865bda1]
-gustav: Policz, dokąd król może jeszcze uciec.
-
-[gustav-k7b1fb777]
-gustav: Która figura przeciwnika jest niebroniona?
-
-[gustav-k1f60bf1d]
-gustav: Które figury przeciwnika możesz zaatakować lub zbić?
-
-[gustav-kea72c85e]
-gustav: Która z twoich figur jest atakowana?
-
-[gustav-kf3bbf443]
-gustav: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
-
-[gustav-kfca1a27c]
-gustav: Policz, ile razy każda strona może bić na tym polu.
-
-[gustav-kc4a63c27]
-gustav: Poszukaj najlepszego pola dla każdej figury.
-
-[gustav-k9e88a05b]
-gustav: Ilu ruchów potrzebuje twój pion do ostatniej linii?
 
 [gustav-k37278e98]
 gustav: A tutaj był możliwy mat.
@@ -10527,9 +10584,9 @@ gustav: Pion tuż przed ostatnią linią jest bardzo silny.
 [gustav-k97bc4097]
 gustav: Przed ruchem sprawdź szachy, bicia i groźby.
 
-[gustav-k9e10ca4e]
-zeigt: W ćwiczeniu: #.
-gustav: Teraz zagrałeś:
+[gustav-k57bbc5f3]
+zeigt: I już po wszystkim: #.
+gustav: I już po wszystkim.
 
 [gustav-k50ee44a6]
 gustav: Dobrze!
@@ -12258,8 +12315,14 @@ erna: Za dużo ruchów.
 [erna-kc7e32cd0]
 erna: Ślicznie, kochanie! Od razu trafione.
 
+[erna-k799591c8]
+erna: Och, jaki piękny! Za to będzie kawałek ciasta.
+
 [erna-k4ae798b0]
 erna: No widzisz, kochanie. Jeszcze jedno spojrzenie i jest.
+
+[erna-kdc9e3bce]
+erna: Widzisz, kochanie, cierpliwość się opłaca.
 
 [erna-ke1c9c0f0]
 erna: Z małą pomocą poszło cudownie.
@@ -13046,9 +13109,6 @@ erna: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [erna-kc2260e64]
 erna: Figura nie jest broniona. Nie ma odbicia.
 
-[erna-k73078031]
-erna: No dobrze, to też wygląda w porządku.
-
 [erna-kd070c05b]
 erna: Sprawdzam twój ruch …
 
@@ -13090,29 +13150,123 @@ erna: To wprowadza figurę do gry.
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 erna: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
 
-[erna-k1457804a]
-erna: Spokojnie. Czy możesz dać mata?
+[erna-kdbacb6d6]
+erna: Spokojnie, kochanie. Król już siedzi w pułapce.
 
-[erna-ka9702b0b]
-erna: No proszę, jaką masz tu szansę?
+[erna-k210bcd9f]
+erna: Nie tak szybko! Spójrz jeszcze raz na króla, możesz zaraz wygrać.
 
-[erna-k8bce2c76]
-erna: Pomyśl, czym zyskasz tempo?
+[erna-k2108f20a]
+erna: Spójrz, kochanie, coś tam na ciebie czeka.
 
-[erna-k6a8b927d]
-erna: Ostrożnie. Co ci grozi?
+[erna-kb3dd914d]
+erna: Przeciwnik nie posprzątał. Śmiało bierz to, co zostawił.
 
-[erna-k8c78f977]
-erna: Pomyśl, czy wymiana się opłaca?
+[erna-kee9b5b46]
+erna: Daj przeciwnikowi zajęcie, kochanie. Wtedy będziesz mieć spokój.
 
-[erna-k79f42aab]
-erna: Zobacz, która z twoich figur nie stoi jeszcze dobrze?
+[erna-k1a47223c]
+erna: Zanim ruszysz: czy u ciebie w domu wszystko bezpieczne?
 
-[erna-k4cd17ff0]
-erna: Zobacz, który pion przejdzie?
+[erna-k5c0ad45d]
+erna: Jak coś dajesz, kochanie, to coś musi wrócić.
 
-[erna-k49fdbe13]
-erna: Rozejrzyj się spokojnie. Jakie ruchy warto sprawdzić?
+[erna-k8aef6bf8]
+erna: Jedna figura wciąż siedzi w kącie, kochanie. Zaproś ją do gry.
+
+[erna-kc80985ea]
+erna: Mały pionek chce urosnąć, kochanie. Pomóż mu.
+
+[erna-k5ef8339a]
+erna: Rozejrzyj się spokojnie, kochanie. Dobry ruch nie ucieknie.
+
+[erna-k1c3fcddf]
+erna: Zamknij królowi wszystkie drzwi, kochanie. Które są jeszcze otwarte?
+
+[erna-k531aefae]
+erna: Ktoś tam stoi zupełnie bez przyjaciół, kochanie. Widzisz kto?
+
+[erna-k8dadd958]
+erna: Spójrz na figury po drugiej stronie, kochanie. Która stoi źle?
+
+[erna-k12021db8]
+erna: Policz swoje pociechy, kochanie. Kto teraz potrzebuje pomocy?
+
+[erna-kfa992891]
+erna: Czym możesz tam narobić trochę zamieszania, kochanie?
+
+[erna-kaaae41b4]
+erna: Połóż jedno i drugie na kuchennym stole, kochanie. Co jest więcej warte?
+
+[erna-kf0c8d0e3]
+erna: Znajdź jej ładne miejsce, kochanie. Takie z dobrym widokiem.
+
+[erna-k8a4a715f]
+erna: Zrób maluchowi drogę, kochanie. Już ma niedaleko.
+
+[erna-k21bd4c1e]
+erna: Przywitaj się z królem, kochanie. Szachem.
+
+[erna-kcf62348b]
+erna: Częstuj się śmiało, kochanie. Tu możesz coś wziąć.
+
+[erna-k0193c7fe]
+erna: No nie, tak się nie robi. Śmiało odbierz figurę.
+
+[erna-k59cc27c8]
+erna: Pokazać ci, kochanie? Przejdziemy to razem, spokojnie.
+
+[erna-kb692f15f]
+erna: Jeszcze nie, kochanie.
+
+[erna-k247db82a]
+erna: Nic nie szkodzi, każdemu się zdarza.
+
+[erna-ka40ef3ed]
+erna: Ten ruch już był, kochanie. Spróbuj tym razem czegoś innego.
+
+[erna-k79d01c01]
+erna: Ostrożnie, kochanie, tam twoja figura nie jest bezpieczna.
+
+[erna-k57df7bd9]
+erna: Najpierw śmiało wymień, kochanie. A potem zobacz, co zostało odsłonięte.
+
+[erna-ke207afce]
+erna: No proszę, kochanie! Na błędach naprawdę można się uczyć.
+
+[erna-kaa53cff7]
+erna: Ten też jest dobry, kochanie. Do domu prowadzi wiele dróg.
+
+[erna-k329d67ab]
+erna: To ta podświetlona figura, kochanie. Teraz na pewno dasz radę.
+
+[erna-k80f2da2a]
+erna: Ładnie, kochanie. A co dalej?
+
+[erna-k8f092788]
+erna: Stój, kochanie, pilnuj króla! Inaczej zaraz będzie po wszystkim.
+
+[erna-kd3f3191f]
+erna: Ojej, kochanie, coś ci umknęło.
+
+[erna-ke88ddba9]
+erna: Uważaj, po drugiej stronie ktoś dobrze pilnuje!
+
+[erna-k536a9fab]
+erna: O rety, twój hetman marznie tam na dworze. Nikt go nie pilnuje.
+
+[erna-kc95037b0]
+erna: O rety, twoja wieża marznie tam na dworze. Nikt jej nie pilnuje.
+
+[erna-ka2f79ba3]
+erna: O rety, twój goniec marznie tam na dworze. Nikt go nie pilnuje.
+
+[erna-k378f17fc]
+erna: O rety, twój skoczek marznie tam na dworze. Nikt go nie pilnuje.
+
+[erna-kf746e26e]
+zeigt: Ale przeciwnik ma dobrą odpowiedź: #.
+erna: Ale przeciwnik ma dobrą odpowiedź.
 
 [erna-k24eb632e]
 erna: Na pierwszy rzut oka wygląda dobrze.
@@ -13122,42 +13276,6 @@ erna: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest co�
 
 [erna-k16d74b83]
 erna: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
-
-[erna-k5a6a05d2]
-erna: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
-
-[erna-k7b9fd84f]
-erna: Zobacz, możesz dać szacha.
-
-[erna-k5a98082d]
-erna: Zobacz, możesz coś zbić.
-
-[erna-k0203745a]
-erna: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
-
-[erna-kca26ce9b]
-erna: Policz, dokąd król może jeszcze uciec.
-
-[erna-k36ee5a9d]
-erna: Która figura przeciwnika jest niebroniona?
-
-[erna-k801af843]
-erna: Które figury przeciwnika możesz zaatakować lub zbić?
-
-[erna-ka6e28648]
-erna: Która z twoich figur jest atakowana?
-
-[erna-kdbaba2e9]
-erna: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
-
-[erna-k91b3ebba]
-erna: Policz, ile razy każda strona może bić na tym polu.
-
-[erna-k15e94ed1]
-erna: Poszukaj najlepszego pola dla każdej figury.
-
-[erna-k45642db9]
-erna: Ilu ruchów potrzebuje twój pion do ostatniej linii?
 
 [erna-k3b05001e]
 erna: A tutaj był możliwy mat.
@@ -13297,9 +13415,9 @@ erna: Pion tuż przed ostatnią linią jest bardzo silny.
 [erna-ke9cd03c9]
 erna: Przed ruchem sprawdź szachy, bicia i groźby.
 
-[erna-k40eb22b0]
-zeigt: W ćwiczeniu: #.
-erna: Teraz zagrałeś:
+[erna-kd467b6f5]
+zeigt: I już po wszystkim: #.
+erna: I już po wszystkim.
 
 [erna-kd10da9f0]
 erna: Dobrze!
@@ -15028,8 +15146,14 @@ theo: Za dużo ruchów.
 [theo-k87481106]
 theo: Czysto policzone. Dokładnie tak.
 
+[theo-k2bbd2985]
+theo: Mocne! Jak na to wpadasz?
+
 [theo-k549b9a2a]
 theo: Błąd poprawiony bez pomocy. To się liczy.
+
+[theo-k0d8f93cb]
+theo: Jest! Warto spojrzeć drugi raz.
 
 [theo-kaacebf4b]
 theo: Rozwiązane z podpowiedzią. Następnym razem najpierw szukaj bez niej.
@@ -15816,9 +15940,6 @@ theo: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [theo-kcde2aec2]
 theo: Figura nie jest broniona. Nie ma odbicia.
 
-[theo-k3f50ea77]
-theo: No dobrze, to też wygląda w porządku.
-
 [theo-kb2b7a765]
 theo: Sprawdzam twój ruch …
 
@@ -15860,26 +15981,123 @@ theo: To wprowadza figurę do gry.
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 theo: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
 
-[theo-kd93cc1cc]
-theo: Czy możesz dać mata?
+[theo-kc4f7836a]
+theo: Król już się chwieje. Jak dasz mu mata?
 
-[theo-k1219cb97]
-theo: Jaką masz tu szansę?
+[theo-ke10f3327]
+theo: Czekaj, da się lepiej! Jeden ruch i po partii. Znajdziesz go?
 
-[theo-k18e83c08]
-theo: Jak zyskać tempo?
+[theo-ked65c1fd]
+theo: Jest tu coś do zdobycia. Widzisz już co?
 
-[theo-k75bcdbd8]
-theo: Czy wymiana się opłaca?
+[theo-k9e043212]
+theo: Przeciwnik na chwilę się zagapił. Co z tym zrobisz?
 
-[theo-kbb676239]
-theo: Która figura nie stoi jeszcze dobrze?
+[theo-ka19fdd2c]
+theo: Jak zmusisz przeciwnika do reakcji?
 
-[theo-kd13c2851]
-theo: Który pion przejdzie?
+[theo-ke67afff8]
+theo: Postaw się na miejscu przeciwnika. Jaki byłby twój ruch?
 
-[theo-k93c71175]
-theo: Jakie ruchy warto sprawdzić?
+[theo-k51e36b8f]
+theo: Tak szczerze: czy warto się tu wymieniać?
+
+[theo-kfcd35456]
+theo: Która z twoich figur się teraz nudzi?
+
+[theo-k3300276c]
+theo: Który pionek ma największą szansę zostać hetmanem?
+
+[theo-k301cf497]
+theo: Co ci przychodzi do głowy najpierw? A co potem?
+
+[theo-k9e04a0ff]
+theo: Dokąd król może jeszcze uciec?
+
+[theo-kbf2a84ac]
+theo: Której figury przeciwnika nikt teraz nie pilnuje?
+
+[theo-kb93a8fdc]
+theo: Które figury możesz zaatakować? A może dwie naraz?
+
+[theo-kb365e4eb]
+theo: Którą z twoich figur przeciwnik może zaraz zbić?
+
+[theo-k2fd26aa4]
+theo: Przy którym ruchu przeciwnik nie może grać dalej, jak gdyby nigdy nic?
+
+[theo-kec91a6f5]
+theo: Rozegraj wymianę w głowie. Kto bije ostatni?
+
+[theo-k21a775c7]
+theo: Gdzie miałaby więcej do roboty? Wypróbuj to w myślach.
+
+[theo-k08289661]
+theo: Co jeszcze stoi twojemu pionkowi na drodze?
+
+[theo-kc2095071]
+theo: Co się właściwie stanie, jeśli dasz szacha?
+
+[theo-k58c89aa6]
+theo: Co możesz tu zbić? Jedno z tych bić się opłaca.
+
+[theo-k11d8b775]
+theo: Chyba tego tak nie zostawisz? Odbij!
+
+[theo-kc00bc068]
+theo: Obejrzymy to razem? Ruch po ruchu?
+
+[theo-ka96aa335]
+theo: To jeszcze nie ten.
+
+[theo-kad369d6f]
+theo: Ciekawe, ale da się lepiej.
+
+[theo-k6cb2a92a]
+theo: To był twój ruch z partii. Tym razem szukamy czegoś lepszego.
+
+[theo-k238100d6]
+theo: Zobacz, kto może tam bić. To cię będzie kosztować.
+
+[theo-k26c7f4c2]
+theo: Zacznij od wymiany. Co możesz potem zbić?
+
+[theo-kefdaa47b]
+theo: Tak, właśnie ten! Już go nie zapomnisz.
+
+[theo-kc5a7c6af]
+theo: O, ten też jest dobry! Nie miałem go na liście.
+
+[theo-k2734165f]
+theo: Spójrz na podświetloną figurę. Co ona potrafi?
+
+[theo-kc01155af]
+theo: I co teraz? Przeciwnik odpowiedział.
+
+[theo-kdab6f6a7]
+theo: Zaraz, a co z twoim królem? Potem dostajesz mata.
+
+[theo-k245291c2]
+theo: Zaraz, co teraz zrobi przeciwnik?
+
+[theo-kaff51f8c]
+theo: Ładny pomysł, ale jest haczyk.
+
+[theo-k36f81150]
+theo: Zaraz, spójrz na swojego hetmana. Przeciwnik dostanie go za darmo, prawda?
+
+[theo-kcb0c06d4]
+theo: Zaraz, spójrz na swoją wieżę. Przeciwnik dostanie ją za darmo, prawda?
+
+[theo-kb38481fb]
+theo: Zaraz, spójrz na swojego gońca. Przeciwnik dostanie go za darmo, prawda?
+
+[theo-keb1ace6c]
+theo: Zaraz, spójrz na swojego skoczka. Przeciwnik dostanie go za darmo, prawda?
+
+[theo-k80a34b9c]
+zeigt: Ale przeciwnik ma dobrą odpowiedź: #.
+theo: Ale przeciwnik ma dobrą odpowiedź.
 
 [theo-k1f529d74]
 theo: Na pierwszy rzut oka wygląda dobrze.
@@ -15889,42 +16107,6 @@ theo: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest co�
 
 [theo-ka3144e75]
 theo: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
-
-[theo-k5c699bdc]
-theo: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
-
-[theo-k10870f7d]
-theo: Zobacz, możesz dać szacha.
-
-[theo-k61e2bd57]
-theo: Zobacz, możesz coś zbić.
-
-[theo-kaeb5e58c]
-theo: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
-
-[theo-kc627d799]
-theo: Policz, dokąd król może jeszcze uciec.
-
-[theo-k062b5ebf]
-theo: Która figura przeciwnika jest niebroniona?
-
-[theo-ke6286fa5]
-theo: Które figury przeciwnika możesz zaatakować lub zbić?
-
-[theo-k17367c76]
-theo: Która z twoich figur jest atakowana?
-
-[theo-kbb5c957b]
-theo: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
-
-[theo-k1c4e7be4]
-theo: Policz, ile razy każda strona może bić na tym polu.
-
-[theo-k82ea542f]
-theo: Poszukaj najlepszego pola dla każdej figury.
-
-[theo-kf0a5f4b3]
-theo: Ilu ruchów potrzebuje twój pion do ostatniej linii?
 
 [theo-k97747490]
 theo: A tutaj był możliwy mat.
@@ -16064,9 +16246,9 @@ theo: Pion tuż przed ostatnią linią jest bardzo silny.
 [theo-k95b4695f]
 theo: Przed ruchem sprawdź szachy, bicia i groźby.
 
-[theo-ka24b7ae6]
-zeigt: W ćwiczeniu: #.
-theo: Teraz zagrałeś:
+[theo-kc7908e8b]
+zeigt: I już po wszystkim: #.
+theo: I już po wszystkim.
 
 [theo-k85785cae]
 theo: Dobrze!
@@ -17795,8 +17977,14 @@ fridolin: Za dużo ruchów.
 [fridolin-kb20d6351]
 fridolin: Poprawnie. Wyjątkowo nie mam zastrzeżeń.
 
+[fridolin-k0463a60e]
+fridolin: Dobrze. Szukałem haczyka i nie znalazłem.
+
 [fridolin-kf2b79543]
 fridolin: Dobrze, choć okrężną drogą.
+
+[fridolin-k0240cb8f]
+fridolin: Proszę bardzo. Dłuższa droga też prowadzi do celu.
 
 [fridolin-k61941df2]
 fridolin: Rozwiązane. Część zasługi przypisuję sobie.
@@ -18583,9 +18771,6 @@ fridolin: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [fridolin-kb6526d9f]
 fridolin: Figura nie jest broniona. Nie ma odbicia.
 
-[fridolin-ke26d5704]
-fridolin: No dobrze, to też wygląda w porządku.
-
 [fridolin-k692e6aaa]
 fridolin: Sprawdzam twój ruch …
 
@@ -18627,29 +18812,123 @@ fridolin: To wprowadza figurę do gry.
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 fridolin: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
 
-[fridolin-k309d5055]
-fridolin: Czy można tu dać mata?
+[fridolin-k7d8e1b81]
+fridolin: Król ma kłopoty. Proszę mu ich dołożyć, aż do mata.
 
-[fridolin-k7b64cb96]
-fridolin: Jaka jest tu szansa, jeśli wolno spytać?
+[fridolin-kc18627c5]
+fridolin: Można teraz wygrać. Potrzeba dokładnie jednego ruchu.
 
-[fridolin-kcf97577a]
-fridolin: Jak można tu zyskać tempo?
+[fridolin-k4a1fbd62]
+fridolin: Przeciwnik okazał hojność. Proszę odkryć gdzie.
 
-[fridolin-k4fdfb63e]
-fridolin: Co tu grozi, jeśli wolno spytać?
+[fridolin-kc454fb53]
+fridolin: Coś tu rozdają za darmo. Wystarczy zauważyć.
 
-[fridolin-k91412ef9]
-fridolin: Czy ta wymiana jest korzystna?
+[fridolin-kd3d6e982]
+fridolin: Proszę zadać przeciwnikowi pytanie, na które trzeba odpowiedzieć.
 
-[fridolin-ked017d52]
-fridolin: Którą figurę można ustawić lepiej?
+[fridolin-k853b8334]
+fridolin: Przeciwnik nie gra z nudów. Co zamierza?
 
-[fridolin-kfa95e38d]
-fridolin: Który z pionów przejdzie?
+[fridolin-kb9e913e9]
+fridolin: Wymiana to nie przysługa. Co z niej wynika?
 
-[fridolin-k54b7577b]
-fridolin: Jakie ruchy warto tu sprawdzić?
+[fridolin-k51722054]
+fridolin: Jedna z figur jest na urlopie. Proszę go zakończyć.
+
+[fridolin-k1d6c664b]
+fridolin: Jeden z pionków mierzy wyżej. Proszę mu nie przeszkadzać.
+
+[fridolin-k7726581a]
+fridolin: Wybór jest wolny. Proszę śmiało wziąć lepszy ruch.
+
+[fridolin-k7da8c243]
+fridolin: Król szuka wyjścia. Proszę znaleźć je pierwsze.
+
+[fridolin-k6c0e4f69]
+fridolin: Jedna figura przeciwnika nie ma ochrony. Jakie to przykre.
+
+[fridolin-kbecb027f]
+fridolin: Proszę spojrzeć, ile przeciwnik musi pilnować. To za dużo.
+
+[fridolin-k6e701cc1]
+fridolin: Jedna z figur trafiła do menu. Proszę ją stamtąd zdjąć.
+
+[fridolin-k1f8e23ee]
+fridolin: Proszę dać przeciwnikowi zajęcie. Zasłużone.
+
+[fridolin-k298fd8a1]
+fridolin: Proszę prowadzić rachunki. Jakie są wydatki, a jakie wpływy?
+
+[fridolin-ke32e4094]
+fridolin: Figura na brzegu mało widzi. Z ludźmi jest zresztą podobnie.
+
+[fridolin-k81c190bc]
+fridolin: Proszę policzyć, czy ktoś go jeszcze dogoni. Mam wątpliwości.
+
+[fridolin-ka3c8a2de]
+fridolin: Szach byłby teraz nieuprzejmy. I dokładnie na miejscu.
+
+[fridolin-kd8e828e9]
+fridolin: Podano do stołu. Proszę bić.
+
+[fridolin-ke6c9a073]
+fridolin: Przeciwnik się poczęstował. Proszę również się poczęstować.
+
+[fridolin-k6437b045]
+fridolin: Pokazać rozwiązanie? Nikomu nie powiem.
+
+[fridolin-k20df4b84]
+fridolin: Nie. Ale próba godna szacunku.
+
+[fridolin-k4a8fa440]
+fridolin: Nie. Przez chwilę była nadzieja.
+
+[fridolin-k255702c4]
+fridolin: Ten ruch znamy już z partii. Od tamtej pory nie stał się lepszy.
+
+[fridolin-k21ecf32f]
+fridolin: Tam figura zostanie zbita. Można tego uniknąć.
+
+[fridolin-k8358494c]
+fridolin: Proszę zacząć od wymiany. Ciekawie robi się dopiero potem.
+
+[fridolin-kd487508a]
+fridolin: Dobrze. Czemu nie tak od razu?
+
+[fridolin-k31f7ab08]
+fridolin: Nie mój ruch, ale równie dobry. Przyznaję to niechętnie.
+
+[fridolin-k338d6867]
+fridolin: Rusza się ta figura. Dokąd, pozostawiam do decyzji.
+
+[fridolin-k4e060db5]
+fridolin: Jak dotąd dobrze. Proszę to dokończyć.
+
+[fridolin-k101a9cc1]
+fridolin: Potem jest mat. Szkoda byłoby popołudnia.
+
+[fridolin-k01992a3e]
+fridolin: Na to właśnie czekał przeciwnik.
+
+[fridolin-k7df5632c]
+fridolin: Odważnie. Niestety także drogo.
+
+[fridolin-k91599f50]
+fridolin: Hetman stoi tam dość samotnie. Przeciwnik będzie wdzięczny.
+
+[fridolin-k2d35f31e]
+fridolin: Wieża stoi tam dość samotnie. Przeciwnik będzie wdzięczny.
+
+[fridolin-k4c688b70]
+fridolin: Goniec stoi tam dość samotnie. Przeciwnik będzie wdzięczny.
+
+[fridolin-k057a621b]
+fridolin: Skoczek stoi tam dość samotnie. Przeciwnik będzie wdzięczny.
+
+[fridolin-k1c6fff35]
+zeigt: Ale przeciwnik ma dobrą odpowiedź: #.
+fridolin: Ale przeciwnik ma dobrą odpowiedź.
 
 [fridolin-k162947f1]
 fridolin: Na pierwszy rzut oka wygląda dobrze.
@@ -18659,42 +18938,6 @@ fridolin: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest
 
 [fridolin-k6351301a]
 fridolin: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
-
-[fridolin-k6fe674a9]
-fridolin: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
-
-[fridolin-k530a87b6]
-fridolin: Zobacz, możesz dać szacha.
-
-[fridolin-kffa51fa6]
-fridolin: Zobacz, możesz coś zbić.
-
-[fridolin-k76608c8d]
-fridolin: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
-
-[fridolin-k4e55aea8]
-fridolin: Policz, dokąd król może jeszcze uciec.
-
-[fridolin-kb370aa8a]
-fridolin: Która figura przeciwnika jest niebroniona?
-
-[fridolin-kf63c8ebe]
-fridolin: Które figury przeciwnika możesz zaatakować lub zbić?
-
-[fridolin-kd59fd90b]
-fridolin: Która z twoich figur jest atakowana?
-
-[fridolin-k2fefa682]
-fridolin: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
-
-[fridolin-k6e2f4cc3]
-fridolin: Policz, ile razy każda strona może bić na tym polu.
-
-[fridolin-k3bdb0a06]
-fridolin: Poszukaj najlepszego pola dla każdej figury.
-
-[fridolin-kfc90d47a]
-fridolin: Ilu ruchów potrzebuje twój pion do ostatniej linii?
 
 [fridolin-k4300b45b]
 fridolin: A tutaj był możliwy mat.
@@ -18834,9 +19077,9 @@ fridolin: Pion tuż przed ostatnią linią jest bardzo silny.
 [fridolin-k25b58774]
 fridolin: Przed ruchem sprawdź szachy, bicia i groźby.
 
-[fridolin-k36be6d71]
-zeigt: W ćwiczeniu: #.
-fridolin: Teraz zagrałeś:
+[fridolin-kbe2b8a3e]
+zeigt: I już po wszystkim: #.
+fridolin: I już po wszystkim.
 
 [fridolin-k5057a5ef]
 fridolin: Dobrze!
@@ -20565,8 +20808,14 @@ irina: Za dużo ruchów.
 [irina-kf04d7274]
 irina: Dobrze. Bez zbędnych kroków.
 
+[irina-k0df2a9e4]
+irina: Czysto. Mój wybór byłby taki sam.
+
 [irina-ka470f2c7]
 irina: Rozwiązane. Najpierw sprawdź, potem ruch.
+
+[irina-k98549cce]
+irina: Dobrze. Następnym razem za pierwszym razem.
 
 [irina-k951b1111]
 irina: Rozwiązane z pomocą. Na turnieju nikt nie pomoże.
@@ -21353,9 +21602,6 @@ irina: Przeciwnik odbije, ale zyskujesz więcej, niż oddajesz.
 [irina-keabc6f97]
 irina: Figura nie jest broniona. Nie ma odbicia.
 
-[irina-k2fc2af0c]
-irina: No dobrze, to też wygląda w porządku.
-
 [irina-ka7bb0262]
 irina: Sprawdzam twój ruch …
 
@@ -21397,29 +21643,123 @@ irina: To wprowadza figurę do gry.
 zeigt: Porównaj # i #. Co odpowie przeciwnik na każdy?
 irina: Porównaj oba ruchy. Co odpowie przeciwnik na każdy z nich?
 
-[irina-kcd5577a1]
-irina: Policz to: czy możesz dać mata?
+[irina-kfda719a0]
+irina: Jest tu mat. Policz do końca.
 
-[irina-k0fbf74e0]
-irina: Co możesz tu wygrać?
+[irina-k9f9939b5]
+irina: Mat w jednym ruchu. Szukaj.
 
-[irina-k38015c43]
-irina: Na co musi odpowiedzieć? Tak zyskuje się tempo.
+[irina-k747cfabb]
+irina: Możesz coś zdobyć. Znajdź to.
 
-[irina-ke891c08e]
-irina: Co zrobi, jeśli nic nie zrobisz? Co ci grozi?
+[irina-kfd43e763]
+irina: Jest tam słabość. Wykorzystaj ją.
 
-[irina-k1070089e]
-irina: Policz wymianę. Czy się opłaca?
+[irina-ka085210a]
+irina: Zagroź czymś. Przeciwnik musi odpowiedzieć, a ty prowadzisz.
 
-[irina-k22ff40dc]
-irina: Która figura może więcej, niż teraz robi?
+[irina-k488536d7]
+irina: Co grozi? Najpierw odpowiedz, potem ruszaj.
 
-[irina-k84bddd22]
-irina: Policz ruchy: który pion przejdzie?
+[irina-kd41b15e3]
+irina: Policz wymianę. Kto stoi potem lepiej?
 
-[irina-k0c2af332]
-irina: Które dwa ruchy warto policzyć?
+[irina-k5f5c20cf]
+irina: Jedna figura robi za mało. Daj jej zadanie.
+
+[irina-k783cfe05]
+irina: Jeden pionek przejdzie. Policz ruchy.
+
+[irina-kc18e8651]
+irina: Weź dwa ruchy i porównaj. Potem zdecyduj.
+
+[irina-k29a65aab]
+irina: Policz pola ucieczki. Potem je odbierz.
+
+[irina-k3b618946]
+irina: Jedna figura przeciwnika jest niebroniona. Która?
+
+[irina-kf228a686]
+irina: Znajdź cel. Potem go zaatakuj.
+
+[irina-k27d81ab4]
+irina: Jedna z twoich figur jest atakowana. Uratuj ją.
+
+[irina-k1f5b513f]
+irina: Szach albo groźba. Wszystko inne jest za wolne.
+
+[irina-k86cda401]
+irina: Policz, ile razy każda strona może bić. Wtedy będziesz wiedzieć.
+
+[irina-k7e8f7030]
+irina: Znajdź pole, na którym może najwięcej.
+
+[irina-kdab96431]
+irina: Licz: ile ruchów do hetmana?
+
+[irina-k5191720b]
+irina: Daj szacha. Ale tego właściwego.
+
+[irina-k59500a23]
+irina: Bicie jest dobre. Pytanie tylko, czego.
+
+[irina-k1135376b]
+irina: Odbij. Natychmiast.
+
+[irina-k8ddd1ef2]
+irina: Dość szukania. Pokazać ci?
+
+[irina-k7170a3c3]
+irina: Nie. Jeszcze raz.
+
+[irina-k80489e7f]
+irina: To za mało. Patrz uważniej.
+
+[irina-kd934d041]
+irina: Ten sam błąd co w partii. Szukaj innego ruchu.
+
+[irina-kcc3e7f56]
+irina: Tam tracisz materiał. Szukaj dalej.
+
+[irina-k230356b1]
+irina: Najpierw wymiana. Potem cios.
+
+[irina-ka930e372]
+irina: Dobrze. Zapamiętaj.
+
+[irina-k0efca25d]
+irina: Też dobrze. Zaliczone.
+
+[irina-k00e7a38e]
+irina: Ta figura. Teraz jeszcze właściwe pole.
+
+[irina-k73b4ab76]
+irina: Dobrze. Dalej.
+
+[irina-k25cac6a8]
+irina: Potem masz mata. Najpierw zabezpiecz króla.
+
+[irina-k914f04ec]
+irina: Nie widzisz odpowiedzi.
+
+[irina-k5fd794b7]
+irina: Za szybko. Przeciwnik też ma ruch.
+
+[irina-k5ca605f6]
+irina: Twój hetman nie ma ochrony. Zagraj jeszcze raz.
+
+[irina-k70c85a9c]
+irina: Twoja wieża nie ma ochrony. Zagraj jeszcze raz.
+
+[irina-k9c3c164e]
+irina: Twój goniec nie ma ochrony. Zagraj jeszcze raz.
+
+[irina-kc498ad75]
+irina: Twój skoczek nie ma ochrony. Zagraj jeszcze raz.
+
+[irina-k07c4703d]
+zeigt: Ale przeciwnik ma dobrą odpowiedź: #.
+irina: Ale przeciwnik ma dobrą odpowiedź.
 
 [irina-k031fc119]
 irina: Na pierwszy rzut oka wygląda dobrze.
@@ -21429,42 +21769,6 @@ irina: To działa także po odpowiedzi. Policz jeszcze jeden ruch dalej, jest co
 
 [irina-k018503b2]
 irina: Pomysł jest dobry. Najpierw jednak musi stać się coś innego.
-
-[irina-kbddfd491]
-irina: Wymiana też może być początkiem. Co możesz zbić, gdy on odbije?
-
-[irina-k755ef89e]
-irina: Zobacz, możesz dać szacha.
-
-[irina-k17633c3e]
-irina: Zobacz, możesz coś zbić.
-
-[irina-k70ebebb5]
-irina: Pokazać ci rozwiązanie? Przejdziemy je ruch po ruchu.
-
-[irina-k024decc0]
-irina: Policz, dokąd król może jeszcze uciec.
-
-[irina-kc9ac1792]
-irina: Która figura przeciwnika jest niebroniona?
-
-[irina-kff309a26]
-irina: Które figury przeciwnika możesz zaatakować lub zbić?
-
-[irina-k0d4380a3]
-irina: Która z twoich figur jest atakowana?
-
-[irina-k181a133a]
-irina: Który ruch stwarza groźbę, na którą przeciwnik musi odpowiedzieć?
-
-[irina-k668c01cb]
-irina: Policz, ile razy każda strona może bić na tym polu.
-
-[irina-k4e000a8e]
-irina: Poszukaj najlepszego pola dla każdej figury.
-
-[irina-k2b5dba52]
-irina: Ilu ruchów potrzebuje twój pion do ostatniej linii?
 
 [irina-kcc4a72d3]
 irina: A tutaj był możliwy mat.
@@ -21604,9 +21908,9 @@ irina: Pion tuż przed ostatnią linią jest bardzo silny.
 [irina-kfe4f605c]
 irina: Przed ruchem sprawdź szachy, bicia i groźby.
 
-[irina-ke39fd549]
-zeigt: W ćwiczeniu: #.
-irina: Teraz zagrałeś:
+[irina-k27cbf7b6]
+zeigt: I już po wszystkim: #.
+irina: I już po wszystkim.
 
 [irina-kdb28f357]
 irina: Dobrze!

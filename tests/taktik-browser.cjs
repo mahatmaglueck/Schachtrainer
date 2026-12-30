@@ -64,7 +64,7 @@ async function one(browser,out,width,height,theme,lang){
    await p.evaluate(x=>soPlay({id:null,fen:x[1],moves:x[2],rating:x[3],themes:x[4],themes_de:[],review:1}),x);await ready(2)
    assert.ok(!(await p.locator('#otext').innerText()).includes(name),at+' verrät das Motiv vorher: '+name)
    for(let i=0;i<2;i++){await p.waitForFunction(i=>TC.step===2*i+1&&!TC.busy&&TC.state==='try',i);await p.evaluate(()=>{const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})}
-   await p.waitForFunction(()=>TC.done&&TC.msg!=='Und jetzt?');const t=(await p.locator('#otext').innerText()).replace(/\s+/g,' ')
+   await p.waitForFunction(()=>TC.done&&TC.msg!==esc(tnT('tn.und')));const t=(await p.locator('#otext').innerText()).replace(/\s+/g,' ')
    assert.ok(says?t.includes(says):!t.includes('Das Motiv'),at+' '+themes+': '+t);assert.equal(await p.locator('#otext .mentorRecap').count(),0,at+' Frage ohne Bezug')
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);return t
   }

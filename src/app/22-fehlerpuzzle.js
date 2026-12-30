@@ -228,7 +228,7 @@ async function pTap(n, promotion) {
     coFly('nachdenklich', m.to, {
       board: $('zboard'),
       flip: Z.flip,
-      text: L2(`${de(m.san)} ist es nicht – nochmal?`, `${m.san} isn't it – again?`),
+      noText: true,
     });
     return;
   }
@@ -272,7 +272,7 @@ async function pTap(n, promotion) {
       return;
     }
     P.busy = false;
-    P.msg = 'Und jetzt?';
+    P.msg = coOnL() ? tnT('tn.und') : 'Und jetzt?';
     renderPuzzle();
   }, 550);
 }
@@ -314,7 +314,7 @@ function pHint() {
     P.msg = mentorClue(g, u, id) || thinkText(g, id) || T('think.q4');
   } else {
     P.hint = u.slice(0, 2);
-    P.msg = T('lesson.square', { sq: P.hint });
+    P.msg = coOnL() ? tnT('tn.square') : T('lesson.square', { sq: P.hint });
   }
   renderPuzzle();
 }

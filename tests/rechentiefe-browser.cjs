@@ -40,7 +40,7 @@ module.exports=async function rechentiefe(browser,out){
    assert.deepEqual(await p.evaluate(()=>HJ.s.tief),[[2,0]])
    // 3 · Lxb8 nimmt etwas, der Turm nimmt zurück: Der Trainer nennt die Antwort. Ein ruhiger Zug ohne Bezug bekommt weder Lob noch Vermutung.
    await zieh('e5b8');t=await sagt();assert.ok(t.startsWith((await T('rt.eins'))+' '+(await T('rt.antwort',{r:await p.evaluate(()=>de('Rxb8'))}))),t+at);await zieh('b2b3');t=await sagt();for(const k of ['rt.eins','rt.zwei','rt.spaeter'])assert.ok(!t.includes(await T(k)),t+at)
-   assert.ok(t.includes(await T('rt.tausch')),'Der dritte Hinweis zeigt über den Tausch hinaus: '+t+at);assert.deepEqual(await p.evaluate(()=>HJ.s.tief),[[2,0]],'Nur der erste Fehlversuch zählt')
+   assert.ok(t.includes(await p.evaluate(()=>tnT('rt.tausch',TC.g.fen()))),'Der dritte Hinweis zeigt über den Tausch hinaus: '+t+at);assert.deepEqual(await p.evaluate(()=>HJ.s.tief),[[2,0]],'Nur der erste Fehlversuch zählt')
    if(trainer==='fridolin')assert.match(await T('rt.zwei')+await T('rt.tausch'),/Rechnen Sie.*können Sie/)
    // 4 · Ohne Hilfe gelöst zählt mit drei eigenen Zügen
    await p.evaluate(()=>{MISTS.by=null;goTab('train');tvGo('mist:other')});await p.waitForFunction(()=>TC.own&&TC.state==='try'&&!TC.busy);await zieh('e5g7');await p.waitForFunction(()=>TC.state==='solved');assert.deepEqual(await p.evaluate(()=>HJ.s.tief),[[2,0],[3,1]])

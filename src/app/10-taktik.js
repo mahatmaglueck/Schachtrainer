@@ -749,7 +749,7 @@ function tacAttempt(r) {
       TC.step++;
       TC.hintStage = 0;
       TC.tipp = 0;
-      TC.msg = 'Und jetzt?';
+      TC.msg = coOnL() ? esc(tnT('tn.und')) : 'Und jetzt?';
       draw();
     }, 500);
     return;
@@ -842,9 +842,7 @@ function tacMiss(r) {
   boardNo($('board'), r.u.slice(2, 4));
   // Das Trainerbild läge sonst auf dem Pfeil der Antwort.
   if (hit) return cofCancel();
-  coFly('nachdenklich', r.u.slice(2, 4), {
-    text: L2(`${de(r.mv.san)} ist es nicht – nochmal?`, `${r.mv.san} isn't it – again?`),
-  });
+  coFly('nachdenklich', r.u.slice(2, 4), { noText: true });
 }
 // TC.help schließt Fehlversuche ein. Nur TC.hinted belegt eine angeforderte Hilfe.
 function tacOutcome(ok, state = TC) {
@@ -875,7 +873,7 @@ function tacRecord(ok, from) {
    Solange es davon keine Aufnahme gibt, steht es nur da. Sonst bliebe auch die Erklärung danach stumm. */
 function tacSchluss(art) {
   const id = coach().id,
-    t = T('fin.' + id + '.' + art);
+    t = tnWahl('fin.' + id + '.' + art, TC.startFen);
   return vlFind(vlWho(id), t).length ? esc(t) : `<span data-still>${esc(t)}</span>`;
 }
 async function tacDone(ok, from) {
@@ -998,7 +996,7 @@ async function tacDone(ok, from) {
     wegNeu(!ok);
     // Allein gefunden: kurz sagen, was es bringt. Den ganzen Weg gibt es auf „Warum?“.
     const kern = TC.weg?.steps.findLast(s => s.k != null)?.x;
-    TC.msg = ok ? [T(TC.alt ? 'own.alt' : 'own.ok'), ...(kern || [])].map(esc).join(' ') : '';
+    TC.msg = ok ? [tnT(TC.alt ? 'own.alt' : 'own.ok', TC.startFen), ...(kern || [])].map(esc).join(' ') : '';
     if (ok)
       try {
         wmPuzzle(true, TC.own && TC.own.t);

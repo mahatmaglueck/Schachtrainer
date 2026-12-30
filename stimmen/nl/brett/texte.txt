@@ -2045,11 +2045,11 @@ gustav: [warmly] Wat heeft de laatste zet veranderd?
 [gustav-kc90d3086]
 gustav: [warmly] Wat dreigt er voor jou?
 
-[gustav-k88040b89]
-gustav: [warmly] Welke stukken zijn ongedekt?
+[gustav-k63af5be0]
+gustav: [warmly] Op welke stukken let nu niemand?
 
-[gustav-k75874f70]
-gustav: [warmly] Welke schaakjes, slagzetten en dreigingen zijn mogelijk?
+[gustav-k23e8c5ba]
+gustav: [warmly] Waar kun je schaak geven, iets slaan of iets aanvallen?
 
 [gustav-kccd6438c]
 gustav: [warmly] Wat kan je tegenstander daarna doen?
@@ -2057,8 +2057,8 @@ gustav: [warmly] Wat kan je tegenstander daarna doen?
 [gustav-k1a65f310]
 gustav: [warmly] Kun je nu mat zetten?
 
-[gustav-k3435086e]
-gustav: [warmly] Waar dreigt mat in één zet?
+[gustav-k27fd4443]
+gustav: [warmly] Waar zou je tegenstander je zo mat kunnen zetten?
 
 [gustav-k9dfd9cf2]
 gustav: [warmly] Wat is er door de laatste zet veranderd?
@@ -2075,8 +2075,8 @@ gustav: [warmly] Hoe zou mijn tegenstander kunnen antwoorden?
 [gustav-k43cd102c]
 gustav: [warmly] Is mijn zet daarna veilig?
 
-[gustav-kea94743e]
-gustav: [warmly] Wat is er nu anders dan vóór de zet?
+[gustav-k3a8ff1ee]
+gustav: [warmly] Luister eens: wat is er nu anders dan net?
 
 [gustav-k2e1c7709]
 zeigt: Welke zetten van de tegenstander bereiken na # het vrijgekomen veld #?
@@ -2093,72 +2093,72 @@ gustav: [warmly] Wat heeft die zet veranderd?
 [gustav-k106a8702]
 gustav: [warmly] Stel je de zet voor. Wat verandert er daarna?
 
-[gustav-k92abc437]
-gustav: [warmly] Stel je de a-lijn voor. Daar eindigt mijn zet.
+[gustav-k352beb2c]
+gustav: [warmly] Kijk eens naar de a-lijn. Daar moet het stuk naartoe.
 
-[gustav-k5159b25e]
-gustav: [warmly] Stel je de b-lijn voor. Daar eindigt mijn zet.
+[gustav-k8ce50e5d]
+gustav: [warmly] Kijk eens naar de b-lijn. Daar moet het stuk naartoe.
 
-[gustav-k85306fd1]
-gustav: [warmly] Stel je de c-lijn voor. Daar eindigt mijn zet.
+[gustav-kf02b0706]
+gustav: [warmly] Kijk eens naar de c-lijn. Daar moet het stuk naartoe.
 
-[gustav-kbadd0c38]
-gustav: [warmly] Stel je de d-lijn voor. Daar eindigt mijn zet.
+[gustav-kc40ab60f]
+gustav: [warmly] Kijk eens naar de d-lijn. Daar moet het stuk naartoe.
 
-[gustav-kb3201973]
-gustav: [warmly] Stel je de e-lijn voor. Daar eindigt mijn zet.
+[gustav-k6072fb80]
+gustav: [warmly] Kijk eens naar de e-lijn. Daar moet het stuk naartoe.
 
-[gustav-kc790a2ba]
-gustav: [warmly] Stel je de f-lijn voor. Daar eindigt mijn zet.
+[gustav-k3089b821]
+gustav: [warmly] Kijk eens naar de f-lijn. Daar moet het stuk naartoe.
 
-[gustav-k96137a5d]
-gustav: [warmly] Stel je de g-lijn voor. Daar eindigt mijn zet.
+[gustav-kcbd509ba]
+gustav: [warmly] Kijk eens naar de g-lijn. Daar moet het stuk naartoe.
 
-[gustav-kf81df204]
-gustav: [warmly] Stel je de h-lijn voor. Daar eindigt mijn zet.
+[gustav-k1de687f3]
+gustav: [warmly] Kijk eens naar de h-lijn. Daar moet het stuk naartoe.
 
-[gustav-k9968587f]
-gustav: [warmly] Mijn zet geeft schaak. Hoe kan de koning reageren?
+[gustav-k226a8ceb]
+gustav: [warmly] Begin met een schaak. Waar kan de koning dan nog heen?
 
-[gustav-kf5627bb7]
-gustav: [warmly] Ik zou slaan. Wat blijft daarna gedekt?
+[gustav-k6c318b8a]
+gustav: [warmly] Ik zou hier iets slaan. Zie je al wat?
 
-[gustav-k121b25eb]
-gustav: [warmly] Mijn zet slaat niets en geeft geen schaak. Wat verandert er?
+[gustav-k669ec2d7]
+gustav: [warmly] Gezocht: een heel rustige zet. Welk stuk kan meer helpen?
 
 [gustav-kaa09dcea]
 zeigt: Zet het stuk op #.
 gustav: [warmly] Dit stuk is aan de beurt.
 
-[gustav-k4df00fc2]
-zeigt: De koning heeft nog # vluchtvelden. Welk schaak neemt ze allemaal af?
+[gustav-kd9f0561c]
+zeigt: De koning kan nog naar # velden. Welk schaak neemt ze allemaal af?
 gustav: [warmly] De koning heeft nog vluchtvelden. Welk schaak neemt ze allemaal weg?
 
-[gustav-k967899e4]
-gustav: [warmly] De koning heeft geen vluchtveld meer. Welk schaak kan niemand afweren?
+[gustav-k72e130ae]
+gustav: [warmly] De koning kan nergens meer heen. Alleen het schaak ontbreekt nog.
 
-[gustav-k9e8257fe]
-gustav: [warmly] De koning heeft nog precies één vluchtveld. Welk schaak neemt dat af?
+[gustav-k04eb206e]
+gustav: [warmly] De koning kan nog maar naar één veld. Welk schaak neemt dat af?
 
-[gustav-ke016dab2]
-zeigt: Na # volgt # en dat is mat.
-gustav: [warmly] Daarna volgt een schaak, en het is mat.
+[gustav-k69867c2a]
+zeigt: Na # komt #, en je staat mat.
+gustav: [warmly] Daarna zet je tegenstander je mat.
 
-[gustav-kfd9318a0]
-zeigt: Na # volgt #. De dame op # gaat verloren.
-gustav: [warmly] Je tegenstander heeft een sterk antwoord. De dame gaat verloren.
+[gustav-k6409b5ff]
+zeigt: Na # komt #, en je dame is weg.
+gustav: [warmly] Daarna slaat je tegenstander toe, en je dame is weg.
 
-[gustav-k14cd87c9]
-zeigt: Na # volgt #. De toren op # gaat verloren.
-gustav: [warmly] Je tegenstander heeft een sterk antwoord. De toren gaat verloren.
+[gustav-kd571229e]
+zeigt: Na # komt #, en je toren is weg.
+gustav: [warmly] Daarna slaat je tegenstander toe, en je toren is weg.
 
-[gustav-k6e07c49b]
-zeigt: Na # volgt #. De loper op # gaat verloren.
-gustav: [warmly] Je tegenstander heeft een sterk antwoord. De loper gaat verloren.
+[gustav-k73487a7c]
+zeigt: Na # komt #, en je loper is weg.
+gustav: [warmly] Daarna slaat je tegenstander toe, en je loper is weg.
 
-[gustav-k76a9420d]
-zeigt: Na # volgt #. Het paard op # gaat verloren.
-gustav: [warmly] Je tegenstander heeft een sterk antwoord. Het paard gaat verloren.
+[gustav-k813c3164]
+zeigt: Na # komt #, en je paard is weg.
+gustav: [warmly] Daarna slaat je tegenstander toe, en je paard is weg.
 
 [gustav-kaf3bf4dd]
 gustav: [warmly] Vanaf hier ga je je eigen weg. Na de partij laat ik zien wat grootmeesters hier speelden.
@@ -2267,11 +2267,11 @@ erna: [warmly] Wat heeft de laatste zet veranderd?
 [erna-k7abbed0c]
 erna: [warmly] Wat dreigt er voor jou?
 
-[erna-k01930d97]
-erna: [warmly] Welke stukken zijn ongedekt?
+[erna-k326d403a]
+erna: [warmly] Op welke stukken let nu niemand?
 
-[erna-k6da9ee42]
-erna: [warmly] Welke schaakjes, slagzetten en dreigingen zijn mogelijk?
+[erna-k8ec8ada8]
+erna: [warmly] Waar kun je schaak geven, iets slaan of iets aanvallen?
 
 [erna-k911ecdda]
 erna: [warmly] Wat kan je tegenstander daarna doen?
@@ -2279,8 +2279,8 @@ erna: [warmly] Wat kan je tegenstander daarna doen?
 [erna-kaddcde8e]
 erna: [warmly] Kun je nu mat zetten?
 
-[erna-k4687c450]
-erna: [warmly] Waar dreigt mat in één zet?
+[erna-k5f0ffeb5]
+erna: [warmly] Waar zou je tegenstander je zo mat kunnen zetten?
 
 [erna-kefa3230c]
 erna: [warmly] Wat is er door de laatste zet veranderd?
@@ -2297,14 +2297,14 @@ erna: [warmly] Hoe zou mijn tegenstander kunnen antwoorden?
 [erna-ka8c2adbe]
 erna: [warmly] Is mijn zet daarna veilig?
 
-[erna-k58a37373]
-erna: [warmly] Wie kan je stuk daarna slaan?
+[erna-k811c41ef]
+erna: [warmly] Wie zou je stuk daarna kunnen afpakken, schat?
 
-[erna-k17749788]
-erna: [warmly] Wie kan je toren daarna slaan?
+[erna-k35987c26]
+erna: [warmly] Wie zou je toren daarna kunnen afpakken, schat?
 
-[erna-k9c5270a1]
-erna: [warmly] Wie kan je dame daarna slaan?
+[erna-k13924bb9]
+erna: [warmly] Wie zou je dame daarna kunnen afpakken, schat?
 
 [erna-kc3e053f0]
 zeigt: Kan je tegenstander na # op # slaan?
@@ -2317,48 +2317,48 @@ erna: [warmly] Waarvandaan wordt de koning nu aangevallen?
 [erna-k7c78e317]
 erna: [warmly] Rustig aan, lieverd. Wat valt je tegenstander aan?
 
-[erna-kc1888015]
-erna: [warmly] Mijn zet geeft schaak. Hoe kan de koning reageren?
+[erna-k2342b84d]
+erna: [warmly] Begin met een schaak. Waar kan de koning dan nog heen?
 
-[erna-k71c2c27d]
-erna: [warmly] Ik zou slaan. Wat blijft daarna gedekt?
+[erna-k325e2918]
+erna: [warmly] Ik zou hier iets slaan. Zie je al wat?
 
-[erna-kf84778b1]
-erna: [warmly] Mijn zet slaat niets en geeft geen schaak. Wat verandert er?
+[erna-kd0806439]
+erna: [warmly] Gezocht: een heel rustige zet. Welk stuk kan meer helpen?
 
 [erna-k54740c18]
 zeigt: Zet het stuk op #.
 erna: [warmly] Dit stuk is aan de beurt.
 
-[erna-kad61b7bc]
-zeigt: De koning heeft nog # vluchtvelden. Welk schaak neemt ze allemaal af?
+[erna-k3b5655fe]
+zeigt: De koning kan nog naar # velden. Welk schaak neemt ze allemaal af?
 erna: [warmly] De koning heeft nog vluchtvelden. Welk schaak neemt ze allemaal weg?
 
-[erna-kcdf05c36]
-erna: [warmly] De koning heeft geen vluchtveld meer. Welk schaak kan niemand afweren?
+[erna-kb3a795c0]
+erna: [warmly] De koning kan nergens meer heen. Alleen het schaak ontbreekt nog.
 
-[erna-k734b68dc]
-erna: [warmly] De koning heeft nog precies één vluchtveld. Welk schaak neemt dat af?
+[erna-k862d27d8]
+erna: [warmly] De koning kan nog maar naar één veld. Welk schaak neemt dat af?
 
-[erna-k8f3c1428]
-zeigt: Na # volgt # en dat is mat.
-erna: [warmly] Daarna volgt een schaak, en het is mat.
+[erna-k192e6a98]
+zeigt: Na # komt #, en je staat mat.
+erna: [warmly] Daarna zet je tegenstander je mat.
 
-[erna-k5d95d4ba]
-zeigt: Na # volgt #. De dame op # gaat verloren.
-erna: [warmly] Je tegenstander heeft een sterk antwoord. De dame gaat verloren.
+[erna-kb64c7365]
+zeigt: Na # komt #, en je dame is weg.
+erna: [warmly] Daarna slaat je tegenstander toe, en je dame is weg.
 
-[erna-k5933908b]
-zeigt: Na # volgt #. De toren op # gaat verloren.
-erna: [warmly] Je tegenstander heeft een sterk antwoord. De toren gaat verloren.
+[erna-k4b528e6c]
+zeigt: Na # komt #, en je toren is weg.
+erna: [warmly] Daarna slaat je tegenstander toe, en je toren is weg.
 
-[erna-kca77a5c1]
-zeigt: Na # volgt #. De loper op # gaat verloren.
-erna: [warmly] Je tegenstander heeft een sterk antwoord. De loper gaat verloren.
+[erna-k7427e486]
+zeigt: Na # komt #, en je loper is weg.
+erna: [warmly] Daarna slaat je tegenstander toe, en je loper is weg.
 
-[erna-kbd08347b]
-zeigt: Na # volgt #. Het paard op # gaat verloren.
-erna: [warmly] Je tegenstander heeft een sterk antwoord. Het paard gaat verloren.
+[erna-kf584112a]
+zeigt: Na # komt #, en je paard is weg.
+erna: [warmly] Daarna slaat je tegenstander toe, en je paard is weg.
 
 [erna-k5a69fb8f]
 erna: [warmly] Vanaf hier ga je je eigen weg. Na de partij laat ik zien wat grootmeesters hier speelden.
@@ -2467,11 +2467,11 @@ theo: [calmly] Wat heeft de laatste zet veranderd?
 [theo-ka6ffc8ae]
 theo: [calmly] Wat dreigt er voor jou?
 
-[theo-ke5618bf1]
-theo: [calmly] Welke stukken zijn ongedekt?
+[theo-k41899d48]
+theo: [calmly] Op welke stukken let nu niemand?
 
-[theo-kc34e1778]
-theo: [calmly] Welke schaakjes, slagzetten en dreigingen zijn mogelijk?
+[theo-k31fa4d52]
+theo: [calmly] Waar kun je schaak geven, iets slaan of iets aanvallen?
 
 [theo-kdce52594]
 theo: [calmly] Wat kan je tegenstander daarna doen?
@@ -2479,8 +2479,8 @@ theo: [calmly] Wat kan je tegenstander daarna doen?
 [theo-kb7c25658]
 theo: [calmly] Kun je nu mat zetten?
 
-[theo-kf4390c06]
-theo: [calmly] Waar dreigt mat in één zet?
+[theo-k633b6beb]
+theo: [calmly] Waar zou je tegenstander je zo mat kunnen zetten?
 
 [theo-k11177ada]
 theo: [calmly] Wat is er door de laatste zet veranderd?
@@ -2497,11 +2497,11 @@ theo: [calmly] Hoe zou mijn tegenstander kunnen antwoorden?
 [theo-kc737dd94]
 theo: [calmly] Is mijn zet daarna veilig?
 
-[theo-k9c0b5862]
-theo: [calmly] Welke zetten zou je controleren?
+[theo-k9a76b69a]
+theo: [calmly] Welke zetten vallen je hier in?
 
-[theo-k2e38e9e5]
-theo: [calmly] Welke twee zetten zou je controleren?
+[theo-k22a5d094]
+theo: [calmly] Welke twee zetten bevallen je hier het best?
 
 [theo-k79548bac]
 zeigt: Onderzoek na # eerst alle schaakzetten van de tegenstander.
@@ -2514,48 +2514,48 @@ theo: [calmly] Welke andere schaakzetten waren er?
 [theo-k24f10a3c]
 theo: [calmly] Kijk eerst naar schaakzetten en slagzetten.
 
-[theo-ka58f41c7]
-theo: [calmly] Mijn zet geeft schaak. Hoe kan de koning reageren?
+[theo-k53ddd043]
+theo: [calmly] Begin met een schaak. Waar kan de koning dan nog heen?
 
-[theo-k731a3cef]
-theo: [calmly] Ik zou slaan. Wat blijft daarna gedekt?
+[theo-k814acc72]
+theo: [calmly] Ik zou hier iets slaan. Zie je al wat?
 
-[theo-k1fbc57d3]
-theo: [calmly] Mijn zet slaat niets en geeft geen schaak. Wat verandert er?
+[theo-k9f6329ff]
+theo: [calmly] Gezocht: een heel rustige zet. Welk stuk kan meer helpen?
 
 [theo-kf43fd8d2]
 zeigt: Zet het stuk op #.
 theo: [calmly] Dit stuk is aan de beurt.
 
-[theo-k0e70a53a]
-zeigt: De koning heeft nog # vluchtvelden. Welk schaak neemt ze allemaal af?
+[theo-k456bdb64]
+zeigt: De koning kan nog naar # velden. Welk schaak neemt ze allemaal af?
 theo: [calmly] De koning heeft nog vluchtvelden. Welk schaak neemt ze allemaal weg?
 
-[theo-kdc19887c]
-theo: [calmly] De koning heeft geen vluchtveld meer. Welk schaak kan niemand afweren?
+[theo-k40118a26]
+theo: [calmly] De koning kan nergens meer heen. Alleen het schaak ontbreekt nog.
 
-[theo-k4c0d1f96]
-theo: [calmly] De koning heeft nog precies één vluchtveld. Welk schaak neemt dat af?
+[theo-k86d147e6]
+theo: [calmly] De koning kan nog maar naar één veld. Welk schaak neemt dat af?
 
-[theo-k66c87eea]
-zeigt: Na # volgt # en dat is mat.
-theo: [calmly] Daarna volgt een schaak, en het is mat.
+[theo-k6fc13222]
+zeigt: Na # komt #, en je staat mat.
+theo: [calmly] Daarna zet je tegenstander je mat.
 
-[theo-kd232c9a8]
-zeigt: Na # volgt #. De dame op # gaat verloren.
-theo: [calmly] Je tegenstander heeft een sterk antwoord. De dame gaat verloren.
+[theo-k566ae447]
+zeigt: Na # komt #, en je dame is weg.
+theo: [calmly] Daarna slaat je tegenstander toe, en je dame is weg.
 
-[theo-kc5ff0471]
-zeigt: Na # volgt #. De toren op # gaat verloren.
-theo: [calmly] Je tegenstander heeft een sterk antwoord. De toren gaat verloren.
+[theo-kb08b0b06]
+zeigt: Na # komt #, en je toren is weg.
+theo: [calmly] Daarna slaat je tegenstander toe, en je toren is weg.
 
-[theo-k630dafe3]
-zeigt: Na # volgt #. De loper op # gaat verloren.
-theo: [calmly] Je tegenstander heeft een sterk antwoord. De loper gaat verloren.
+[theo-k77823584]
+zeigt: Na # komt #, en je loper is weg.
+theo: [calmly] Daarna slaat je tegenstander toe, en je loper is weg.
 
-[theo-k46286395]
-zeigt: Na # volgt #. Het paard op # gaat verloren.
-theo: [calmly] Je tegenstander heeft een sterk antwoord. Het paard gaat verloren.
+[theo-k3108cf6c]
+zeigt: Na # komt #, en je paard is weg.
+theo: [calmly] Daarna slaat je tegenstander toe, en je paard is weg.
 
 [theo-kded52e75]
 theo: [calmly] Vanaf hier ga je je eigen weg. Na de partij laat ik zien wat grootmeesters hier speelden.
@@ -2664,11 +2664,11 @@ fridolin: [dryly] Wat heeft de laatste zet veranderd?
 [fridolin-ke3f42190]
 fridolin: [dryly] Wat dreigt er voor u?
 
-[fridolin-k9c0ac0ba]
-fridolin: [dryly] Welke stukken zijn ongedekt?
+[fridolin-kdb7e7c7b]
+fridolin: [dryly] Op welke stukken let nu niemand?
 
-[fridolin-kb7ef2dfb]
-fridolin: [dryly] Welke schaakjes, slagzetten en dreigingen heeft u?
+[fridolin-k8ab716b1]
+fridolin: [dryly] Waar kunt u schaak geven, iets slaan of iets aanvallen?
 
 [fridolin-k5fedc0ba]
 fridolin: [dryly] Wat kan uw tegenstander daarna doen?
@@ -2676,8 +2676,8 @@ fridolin: [dryly] Wat kan uw tegenstander daarna doen?
 [fridolin-k3b899d77]
 fridolin: [dryly] Kunt u nu mat zetten?
 
-[fridolin-k0a218100]
-fridolin: [dryly] Waar dreigt mat in één zet voor u?
+[fridolin-kf137564b]
+fridolin: [dryly] Waar zou uw tegenstander u zo mat kunnen zetten?
 
 [fridolin-k0acee3d1]
 fridolin: [dryly] Wat is er door de laatste zet veranderd?
@@ -2694,8 +2694,8 @@ fridolin: [dryly] Hoe zou mijn tegenstander kunnen antwoorden?
 [fridolin-k725ec10f]
 fridolin: [dryly] Is mijn zet daarna veilig?
 
-[fridolin-k1593655d]
-fridolin: [dryly] Welk antwoord zou uw plan kunnen weerleggen?
+[fridolin-kd202d44b]
+fridolin: [dryly] Wat zou uw tegenstander tegen uw plan inbrengen?
 
 [fridolin-k03bc624c]
 zeigt: Welke alternatieven voor # had u met hetzelfde stuk?
@@ -2704,10 +2704,6 @@ fridolin: [dryly] Welke alternatieven had u met hetzelfde stuk?
 [fridolin-kc2aebdbb]
 zeigt: Waarom is # mat?
 fridolin: [dryly] Waarom is dat mat?
-
-[fridolin-kb3d35370]
-zeigt: Met # hebt u mat gemist.
-fridolin: [dryly] U hebt een mat gemist.
 
 [fridolin-kdba187a7]
 zeigt: Na uw zet volgt mat met #.
@@ -2724,55 +2720,55 @@ fridolin: [dryly] Wat antwoordt uw tegenstander op deze zet?
 [fridolin-ke343feb9]
 fridolin: [dryly] Welke zetten komen hier überhaupt in aanmerking?
 
-[fridolin-k94087ca8]
-zeigt: Dit stuk heeft precies # legale zetten. Welke kiest u?
-fridolin: [dryly] Het gezochte stuk heeft meerdere zetten. Welke kiest u?
+[fridolin-k3ee1f0f1]
+zeigt: Het juiste stuk heeft # zetten om uit te kiezen. Eén daarvan deugt.
+fridolin: [dryly] Het juiste stuk heeft meerdere zetten om uit te kiezen. Eén daarvan deugt.
 
-[fridolin-kaf049c17]
-fridolin: [dryly] Het gezochte stuk heeft maar één legale zet. Welk stuk is het?
+[fridolin-k76b40f7e]
+fridolin: [dryly] Het juiste stuk heeft maar één zet. Dat maakt het zoeken makkelijker.
 
-[fridolin-kab1f2604]
-fridolin: [dryly] Mijn zet geeft schaak. Hoe kan de koning reageren?
+[fridolin-ke4c847f0]
+fridolin: [dryly] Begin met een schaak. Waar kan de koning dan nog heen?
 
-[fridolin-kd5efc146]
-fridolin: [dryly] Ik zou slaan. Wat blijft daarna gedekt?
+[fridolin-k8711b3ed]
+fridolin: [dryly] Ik zou hier iets slaan. Zie je al wat?
 
-[fridolin-k9a3eab04]
-fridolin: [dryly] Mijn zet slaat niets en geeft geen schaak. Wat verandert er?
+[fridolin-kd94815a6]
+fridolin: [dryly] Gezocht: een heel rustige zet. Welk stuk kan meer helpen?
 
 [fridolin-k84e14ca9]
 zeigt: Zet het stuk op #.
 fridolin: [dryly] Dit stuk is aan de beurt.
 
-[fridolin-k4581e413]
-zeigt: De koning heeft nog # vluchtvelden. Welk schaak neemt ze allemaal af?
+[fridolin-k6fe25b33]
+zeigt: De koning kan nog naar # velden. Welk schaak neemt ze allemaal af?
 fridolin: [dryly] De koning heeft nog vluchtvelden. Welk schaak neemt ze allemaal weg?
 
-[fridolin-k2788ada7]
-fridolin: [dryly] De koning heeft geen vluchtveld meer. Welk schaak kan niemand afweren?
+[fridolin-kc0553c2b]
+fridolin: [dryly] De koning kan nergens meer heen. Alleen het schaak ontbreekt nog.
 
-[fridolin-k8b2d024b]
-fridolin: [dryly] De koning heeft nog precies één vluchtveld. Welk schaak neemt dat af?
+[fridolin-k61b3b6b3]
+fridolin: [dryly] De koning kan nog maar naar één veld. Welk schaak neemt dat af?
 
-[fridolin-k6c6ae91b]
-zeigt: Na # volgt # en dat is mat.
-fridolin: [dryly] Daarna volgt een schaak, en het is mat.
+[fridolin-kfe5d0fef]
+zeigt: Na # komt #, en je staat mat.
+fridolin: [dryly] Daarna zet je tegenstander je mat.
 
-[fridolin-kf91bf401]
-zeigt: Na # volgt #. De dame op # gaat verloren.
-fridolin: [dryly] Je tegenstander heeft een sterk antwoord. De dame gaat verloren.
+[fridolin-kcc788792]
+zeigt: Na # komt #, en je dame is weg.
+fridolin: [dryly] Daarna slaat je tegenstander toe, en je dame is weg.
 
-[fridolin-k63a132f6]
-zeigt: Na # volgt #. De toren op # gaat verloren.
-fridolin: [dryly] Je tegenstander heeft een sterk antwoord. De toren gaat verloren.
+[fridolin-kf5f4e2cd]
+zeigt: Na # komt #, en je toren is weg.
+fridolin: [dryly] Daarna slaat je tegenstander toe, en je toren is weg.
 
-[fridolin-k2b6a2f00]
-zeigt: Na # volgt #. De loper op # gaat verloren.
-fridolin: [dryly] Je tegenstander heeft een sterk antwoord. De loper gaat verloren.
+[fridolin-kf12363f3]
+zeigt: Na # komt #, en je loper is weg.
+fridolin: [dryly] Daarna slaat je tegenstander toe, en je loper is weg.
 
-[fridolin-k51a064d0]
-zeigt: Na # volgt #. Het paard op # gaat verloren.
-fridolin: [dryly] Je tegenstander heeft een sterk antwoord. Het paard gaat verloren.
+[fridolin-k7d8b7b1f]
+zeigt: Na # komt #, en je paard is weg.
+fridolin: [dryly] Daarna slaat je tegenstander toe, en je paard is weg.
 
 [fridolin-kd97904dc]
 fridolin: [dryly] Vanaf hier ga je je eigen weg. Na de partij laat ik zien wat grootmeesters hier speelden.
@@ -2877,11 +2873,11 @@ irina: [coolly] Wat heeft de laatste zet veranderd?
 [irina-k9efba52f]
 irina: [coolly] Wat dreigt er voor jou?
 
-[irina-kcec2cd82]
-irina: [coolly] Welke stukken zijn ongedekt?
+[irina-k102adc03]
+irina: [coolly] Op welke stukken let nu niemand?
 
-[irina-k7ce3c41f]
-irina: [coolly] Welke schaakjes, slagzetten en dreigingen zijn mogelijk?
+[irina-keaa697e3]
+irina: [coolly] Waar kun je schaak geven, iets slaan of iets aanvallen?
 
 [irina-k31e380e7]
 irina: [coolly] Wat kan je tegenstander daarna doen?
@@ -2889,8 +2885,8 @@ irina: [coolly] Wat kan je tegenstander daarna doen?
 [irina-kf0d16b15]
 irina: [coolly] Kun je nu mat zetten?
 
-[irina-k9c7e66d3]
-irina: [coolly] Waar dreigt mat in één zet?
+[irina-kae653a8a]
+irina: [coolly] Waar zou je tegenstander je zo mat kunnen zetten?
 
 [irina-k4e71abf9]
 irina: [coolly] Wat is er door de laatste zet veranderd?
@@ -2907,11 +2903,11 @@ irina: [coolly] Hoe zou mijn tegenstander kunnen antwoorden?
 [irina-ke7a64517]
 irina: [coolly] Is mijn zet daarna veilig?
 
-[irina-k86ddcd3e]
-irina: [coolly] Welke stelling wil je na je zet bereiken?
+[irina-k4169c77b]
+irina: [coolly] Reken verder. Hoe moet het bord er daarna uitzien?
 
-[irina-kce4b4141]
-irina: [coolly] Welke stelling wil je na de ruil bereiken?
+[irina-k20bd20db]
+irina: [coolly] Reken de ruil helemaal uit. Wat staat er daarna nog?
 
 [irina-k5313faee]
 zeigt: Bereken de antwoorden op #. Hoeveel legale zetten blijven er over?
@@ -2924,58 +2920,58 @@ irina: [coolly] Was er nog een andere matzet?
 [irina-ka51ae4dc]
 irina: [coolly] Reken vooruit. Wat is het sterkste antwoord?
 
-[irina-k53e565df]
-zeigt: Na mijn zet zijn er precies # legale antwoorden. Tel ze.
-irina: [coolly] Na mijn zet blijven er nog een paar geldige antwoorden over. Tel ze.
+[irina-kb4b39884]
+zeigt: Na de juiste zet heeft je tegenstander nog # antwoorden. Tel ze.
+irina: [coolly] Na de juiste zet heeft je tegenstander nog een paar antwoorden. Tel ze.
 
-[irina-k126fac41]
-irina: [coolly] Na mijn zet blijft er precies één legaal antwoord over. Welk?
+[irina-k4ebc18f1]
+irina: [coolly] Na de juiste zet heeft je tegenstander nog maar één antwoord. Welk?
 
-[irina-k2545f500]
-irina: [coolly] Na mijn zet is er geen enkel legaal antwoord meer.
+[irina-k21e8b65e]
+irina: [coolly] Na de juiste zet heeft je tegenstander geen antwoord meer.
 
-[irina-k63e725ac]
-irina: [coolly] Mijn zet geeft schaak. Hoe kan de koning reageren?
+[irina-k4e10a348]
+irina: [coolly] Begin met een schaak. Waar kan de koning dan nog heen?
 
-[irina-k661b4bfe]
-irina: [coolly] Ik zou slaan. Wat blijft daarna gedekt?
+[irina-k27fb8755]
+irina: [coolly] Ik zou hier iets slaan. Zie je al wat?
 
-[irina-k0ff9832c]
-irina: [coolly] Mijn zet slaat niets en geeft geen schaak. Wat verandert er?
+[irina-kdec507ce]
+irina: [coolly] Gezocht: een heel rustige zet. Welk stuk kan meer helpen?
 
 [irina-k2ea21db1]
 zeigt: Zet het stuk op #.
 irina: [coolly] Dit stuk is aan de beurt.
 
-[irina-k992d2a2b]
-zeigt: De koning heeft nog # vluchtvelden. Welk schaak neemt ze allemaal af?
+[irina-k0dcde47b]
+zeigt: De koning kan nog naar # velden. Welk schaak neemt ze allemaal af?
 irina: [coolly] De koning heeft nog vluchtvelden. Welk schaak neemt ze allemaal weg?
 
-[irina-k99f2a3bf]
-irina: [coolly] De koning heeft geen vluchtveld meer. Welk schaak kan niemand afweren?
+[irina-k689444a3]
+irina: [coolly] De koning kan nergens meer heen. Alleen het schaak ontbreekt nog.
 
-[irina-kb38d55a3]
-irina: [coolly] De koning heeft nog precies één vluchtveld. Welk schaak neemt dat af?
+[irina-k99e5f2cb]
+irina: [coolly] De koning kan nog maar naar één veld. Welk schaak neemt dat af?
 
-[irina-k96dee5f3]
-zeigt: Na # volgt # en dat is mat.
-irina: [coolly] Daarna volgt een schaak, en het is mat.
+[irina-k89dbca47]
+zeigt: Na # komt #, en je staat mat.
+irina: [coolly] Daarna zet je tegenstander je mat.
 
-[irina-k9e085ea9]
-zeigt: Na # volgt #. De dame op # gaat verloren.
-irina: [coolly] Je tegenstander heeft een sterk antwoord. De dame gaat verloren.
+[irina-k1779143a]
+zeigt: Na # komt #, en je dame is weg.
+irina: [coolly] Daarna slaat je tegenstander toe, en je dame is weg.
 
-[irina-k34cdd73e]
-zeigt: Na # volgt #. De toren op # gaat verloren.
-irina: [coolly] Je tegenstander heeft een sterk antwoord. De toren gaat verloren.
+[irina-k42f0b5f5]
+zeigt: Na # komt #, en je toren is weg.
+irina: [coolly] Daarna slaat je tegenstander toe, en je toren is weg.
 
-[irina-k1b089988]
-zeigt: Na # volgt #. De loper op # gaat verloren.
-irina: [coolly] Je tegenstander heeft een sterk antwoord. De loper gaat verloren.
+[irina-k280e52fb]
+zeigt: Na # komt #, en je loper is weg.
+irina: [coolly] Daarna slaat je tegenstander toe, en je loper is weg.
 
-[irina-kd3cb3e98]
-zeigt: Na # volgt #. Het paard op # gaat verloren.
-irina: [coolly] Je tegenstander heeft een sterk antwoord. Het paard gaat verloren.
+[irina-kd6bce467]
+zeigt: Na # komt #, en je paard is weg.
+irina: [coolly] Daarna slaat je tegenstander toe, en je paard is weg.
 
 [irina-k1adaddf4]
 irina: [coolly] Vanaf hier ga je je eigen weg. Na de partij laat ik zien wat grootmeesters hier speelden.
@@ -3097,9 +3093,9 @@ gustav: [warmly] Je fout:
 zeigt: Niet precies: #.
 gustav: [warmly] Onnauwkeurig was:
 
-[gustav-k08cda4b6]
-zeigt: In de partij kwam: #.
-gustav: [warmly] In de partij kwam:
+[gustav-k1255f8d2]
+zeigt: In de partij kwam een andere zet: #.
+gustav: [warmly] In de partij kwam een andere zet.
 
 [gustav-kbcf3ba98]
 gustav: [warmly] Vergelijk welke velden elke zet beheerst.
@@ -3626,9 +3622,9 @@ erna: [warmly] Je fout:
 zeigt: Niet precies: #.
 erna: [warmly] Onnauwkeurig was:
 
-[erna-k8187e808]
-zeigt: In de partij kwam: #.
-erna: [warmly] In de partij kwam:
+[erna-k9baa6740]
+zeigt: In de partij kwam een andere zet: #.
+erna: [warmly] In de partij kwam een andere zet.
 
 [erna-k9708b2e6]
 erna: [warmly] Vergelijk welke velden elke zet beheerst.
@@ -4155,9 +4151,9 @@ theo: [calmly] Je fout:
 zeigt: Niet precies: #.
 theo: [calmly] Onnauwkeurig was:
 
-[theo-kac84b51e]
-zeigt: In de partij kwam: #.
-theo: [calmly] In de partij kwam:
+[theo-k5c0beafa]
+zeigt: In de partij kwam een andere zet: #.
+theo: [calmly] In de partij kwam een andere zet.
 
 [theo-ke2712c10]
 theo: [calmly] Vergelijk welke velden elke zet beheerst.
@@ -4684,9 +4680,9 @@ fridolin: [dryly] Je fout:
 zeigt: Niet precies: #.
 fridolin: [dryly] Onnauwkeurig was:
 
-[fridolin-k705a1f03]
-zeigt: In de partij kwam: #.
-fridolin: [dryly] In de partij kwam:
+[fridolin-kf4694c15]
+zeigt: In de partij kwam een andere zet: #.
+fridolin: [dryly] In de partij kwam een andere zet.
 
 [fridolin-k98c94b01]
 zeigt: Met deze zet miste je mat: #.
@@ -5217,9 +5213,9 @@ irina: [coolly] Je fout:
 zeigt: Niet precies: #.
 irina: [coolly] Onnauwkeurig was:
 
-[irina-kfb40272b]
-zeigt: In de partij kwam: #.
-irina: [coolly] In de partij kwam:
+[irina-k14d5825d]
+zeigt: In de partij kwam een andere zet: #.
+irina: [coolly] In de partij kwam een andere zet.
 
 [irina-k747666cd]
 irina: [coolly] Vergelijk welke velden elke zet beheerst.
@@ -9488,8 +9484,14 @@ gustav: Te veel zetten nodig.
 [gustav-kfe4fb663]
 gustav: Prima! Dat klonk meteen al goed.
 
+[gustav-kedcdd2ab]
+gustav: Nee maar! Die had ik nooit gevonden.
+
 [gustav-k6dfc5b94]
 gustav: Gelukt! Volhouden is ook een kunst.
+
+[gustav-k2350cabb]
+gustav: Daar is de juiste klank! Goed volgehouden.
 
 [gustav-kaf0b11e9]
 gustav: Mooi opgelost! En luisteren kun je ook.
@@ -10276,9 +10278,6 @@ gustav: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [gustav-k9aed2e27]
 gustav: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[gustav-k217925c7]
-gustav: Nou goed, dat lijkt ook prima te zijn.
-
 [gustav-k9446a6a0]
 gustav: Je zet wordt gecontroleerd …
 
@@ -10320,29 +10319,123 @@ gustav: Daarmee komt een stuk in het spel.
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 gustav: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
 
-[gustav-kfb545522]
-gustav: Kijk naar de koning. Kun je mat geven?
+[gustav-kf96d2330]
+gustav: Hoor eens, de koning wordt heel stil. Daar zit mat in!
 
-[gustav-k6745a2e8]
-gustav: Er ligt iets op het bord. Welke kans heb je?
+[gustav-kc85251dc]
+gustav: Wacht, wacht! De koning komt daar niet meer uit. Zie je het mat?
 
-[gustav-ka4579a23]
-gustav: Laat hem reageren. Hoe win je een tempo?
+[gustav-k332a8964]
+gustav: Er kraakt iets op het bord. Volgens mij kun je iets winnen!
 
-[gustav-k6842c3d4]
-gustav: Je tegenstander is iets van plan. Wat dreigt er?
+[gustav-ka1555744]
+gustav: O, hoorde je dat? Je tegenstander heeft iets laten liggen.
 
-[gustav-k749b1ddd]
-gustav: Stel je het bord daarna voor. Loont de ruil?
+[gustav-k8cee40e6]
+gustav: Klop eens flink aan! Bij welke zet moet je tegenstander opendoen?
 
-[gustav-ka7a6ba1e]
-gustav: Welk stuk helpt nog niet echt mee?
+[gustav-k52894f41]
+gustav: Er is iets veranderd, ik hoor het precies. Wat wil je tegenstander nu?
 
-[gustav-k4aa7b9e9]
-gustav: Kijk naar je pionnen. Welke komt erdoor?
+[gustav-k7a53c4a5]
+gustav: Twee keer klak, en het bord ziet er heel anders uit. Bevalt het je dan beter?
 
-[gustav-k20423887]
-gustav: Begin vooraan. Welke zetten zou je bekijken?
+[gustav-k6c65f2de]
+gustav: Van één stuk heb ik nog niets gehoord. Welk is dat?
+
+[gustav-kdbd0144f]
+gustav: Hoor je die kleine stapjes? Daar loopt een pion helemaal naar voren!
+
+[gustav-k43096100]
+gustav: Raak in gedachten elk stuk even aan. Welk voelt goed?
+
+[gustav-k0eb462b0]
+gustav: Tip, tap, waar sluipt de koning zo heen?
+
+[gustav-kba9466e7]
+gustav: Bij één vreemd stuk is het zo stil. Daar let niemand op!
+
+[gustav-kc1baf76c]
+gustav: Tik in gedachten alles aan waar je bij kunt. Waar wiebelt het?
+
+[gustav-k0784b720]
+gustav: Een van je stukken trilt. Hoor je welk?
+
+[gustav-k69e78307]
+gustav: Zoek een zet waar je tegenstander van opschrikt.
+
+[gustav-k3b4f7c0f]
+gustav: Tel de klakken mee. Eén keer jij, één keer je tegenstander, en dan?
+
+[gustav-kb1b31a38]
+gustav: In het midden gebeurt het meeste. Wie wil daar nog heen?
+
+[gustav-kde72d87a]
+gustav: Nog een paar klakken en je pion is helemaal vooraan. Tel mee!
+
+[gustav-kf7ea8d2a]
+gustav: Klop bij de koning aan! Een schaak maakt flink wat lawaai.
+
+[gustav-kc3054192]
+gustav: Volgens mij klakt het zo dubbel. Je kunt iets slaan!
+
+[gustav-k07674c30]
+gustav: O, iemand heeft iets van je afgepakt! Dat haal je wel terug.
+
+[gustav-k7c1a14c0]
+gustav: Kom, we luisteren samen naar de oplossing. Heb je zin?
+
+[gustav-k4206bcb9]
+gustav: Hm, dat klonk nog niet goed.
+
+[gustav-k1ee224c3]
+gustav: O, net mis is ook mis!
+
+[gustav-k3ed16bf4]
+gustav: Dat geluid ken ik! Zo zette je in de partij ook.
+
+[gustav-k6655d524]
+gustav: Oei, daar wacht al iemand op je stuk!
+
+[gustav-k3063ced3]
+gustav: Eerst klakt het bij jou, dan aan de overkant. En daarna ligt er iets vrij!
+
+[gustav-k3f4e468b]
+gustav: Ha! Deze keer klinkt het goed.
+
+[gustav-kd8d1d864]
+gustav: Klinkt anders, maar klinkt ook goed!
+
+[gustav-k609a9a1c]
+gustav: Dat stuk roept je al heel hard! Pak het maar op.
+
+[gustav-k938ab575]
+gustav: Het gaat nog door! Hoor je de volgende zet al?
+
+[gustav-k5488a8cc]
+gustav: O jee, bij je koning gaat zo het licht uit!
+
+[gustav-k4db90132]
+gustav: O jee, dat wordt zo een harde klak!
+
+[gustav-kd67eea8d]
+gustav: O! Aan de overkant is iemand blij.
+
+[gustav-k8788a788]
+gustav: Oeps, dat was één klak te veel. Je dame staat nu helemaal alleen.
+
+[gustav-k662c02d5]
+gustav: Oeps, dat was één klak te veel. Je toren staat nu helemaal alleen.
+
+[gustav-k7695e9f3]
+gustav: Oeps, dat was één klak te veel. Je loper staat nu helemaal alleen.
+
+[gustav-k9b008f7b]
+gustav: Oeps, dat was één klak te veel. Je paard staat nu helemaal alleen.
+
+[gustav-k388a262b]
+zeigt: Maar je tegenstander heeft een goed antwoord: #.
+gustav: Maar je tegenstander heeft een goed antwoord.
 
 [gustav-kb721a8b1]
 gustav: Dat ziet er eerst goed uit.
@@ -10352,42 +10445,6 @@ gustav: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer
 
 [gustav-k39e959a0]
 gustav: Het idee klopt. Maar eerst moet er iets anders gebeuren.
-
-[gustav-k007b4ad0]
-gustav: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
-
-[gustav-k02b72a23]
-gustav: Kijk eens, je zou schaak kunnen geven.
-
-[gustav-kebc53f69]
-gustav: Kijk eens, je zou iets kunnen slaan.
-
-[gustav-kdf9bbfaf]
-gustav: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
-
-[gustav-ka87ab5e5]
-gustav: Tel waar de koning nog heen kan vluchten.
-
-[gustav-k1555aa70]
-gustav: Welk stuk van je tegenstander staat ongedekt?
-
-[gustav-k7945f45a]
-gustav: Welke stukken van je tegenstander kun je aanvallen of slaan?
-
-[gustav-k12cee231]
-gustav: Welk stuk van jou wordt aangevallen?
-
-[gustav-k6623cb90]
-gustav: Welke zet dreigt iets waarop je tegenstander moet reageren?
-
-[gustav-k05bee076]
-gustav: Tel hoe vaak elke kant op dat veld kan slaan.
-
-[gustav-k063d52ba]
-gustav: Zoek voor elk stuk het beste veld.
-
-[gustav-k97d277fd]
-gustav: Hoeveel zetten heeft je pion nodig tot de laatste rij?
 
 [gustav-k5e09590f]
 gustav: Maar hier was mat mogelijk.
@@ -10527,9 +10584,9 @@ gustav: Een pion vlak voor de laatste rij is heel sterk.
 [gustav-kd9fce76c]
 gustav: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
-[gustav-k62b81f21]
-zeigt: In de oefening: #.
-gustav: Nu speelde je:
+[gustav-ka5270bfc]
+zeigt: En zo is het voorbij: #.
+gustav: En zo is het voorbij.
 
 [gustav-kf97503ef]
 gustav: Goed!
@@ -12258,8 +12315,14 @@ erna: Te veel zetten nodig.
 [erna-kf7617ee6]
 erna: Goed zo, schat! Meteen raak.
 
+[erna-k8f4d376b]
+erna: Ach, wat een mooie! Daar hoort een stuk taart bij.
+
 [erna-k49f3c671]
 erna: Zie je wel, schat. Nog eens kijken en daar was het.
+
+[erna-kb911c14a]
+erna: Zie je, schat, geduld loont.
 
 [erna-kdc33a301]
 erna: Met een klein duwtje ging het prachtig.
@@ -13046,9 +13109,6 @@ erna: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [erna-ka74b2571]
 erna: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[erna-k9cd3bcb5]
-erna: Nou goed, dat lijkt ook prima te zijn.
-
 [erna-k969f335e]
 erna: Je zet wordt gecontroleerd …
 
@@ -13090,29 +13150,123 @@ erna: Daarmee komt een stuk in het spel.
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 erna: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
 
-[erna-k1fbbb4eb]
-erna: Rustig aan, lieverd. Kun je mat geven?
+[erna-k616addd5]
+erna: Neem de tijd, schat. De koning zit al in de val.
 
-[erna-k60f0d084]
-erna: Welke kans heb je hier, lieverd?
+[erna-kb3d4fb9c]
+erna: Niet zo snel! Kijk nog eens naar de koning, je kunt meteen winnen.
 
-[erna-k90d8b0df]
-erna: Waarmee win je een tempo, lieverd?
+[erna-k6578e153]
+erna: Kijk eens, schat, daar ligt iets voor je klaar.
 
-[erna-k3c38ab0a]
-erna: Voorzichtig, lieverd. Wat dreigt er tegen jou?
+[erna-kfbef158e]
+erna: Je tegenstander heeft niet opgeruimd. Pak gerust wat er rondslingert.
 
-[erna-k6e661624]
-erna: Loont de ruil, lieverd?
+[erna-k7c990ea3]
+erna: Geef je tegenstander iets te doen, schat. Dan heb jij rust.
 
-[erna-kba73c933]
-erna: Welk van je stukken staat nog niet goed, lieverd?
+[erna-kccc38a57]
+erna: Voor je zet: is bij jou thuis alles veilig?
 
-[erna-k2c424dab]
-erna: Welke pion komt erdoor, lieverd?
+[erna-kf97d0c1a]
+erna: Als je iets geeft, schat, moet er ook iets terugkomen.
 
-[erna-kd7ded2db]
-erna: Kijk rustig rond, lieverd. Welke zetten zou je bekijken?
+[erna-kfae9ec09]
+erna: Eén stuk zit nog in een hoekje, schat. Haal het er toch bij.
+
+[erna-kdd0ce84f]
+erna: Een klein pionnetje wil groot worden, schat. Help het een handje.
+
+[erna-k3bf93053]
+erna: Kijk rustig rond, schat. De goede zet loopt niet weg.
+
+[erna-k449d05e8]
+erna: Doe alle deuren voor de koning dicht, schat. Welke staat nog open?
+
+[erna-kb3851a62]
+erna: Daar staat iemand helemaal zonder vrienden, schat. Zie je wie?
+
+[erna-ka877a175]
+erna: Kijk eens naar de stukken aan de overkant, schat. Welk staat niet goed?
+
+[erna-k9b782d3a]
+erna: Tel je lieverds even, schat. Wie heeft er nu hulp nodig?
+
+[erna-k819577ee]
+erna: Waarmee kun je daar een beetje onrust maken, schat?
+
+[erna-k57f89340]
+erna: Leg allebei op de keukentafel, schat. Wat is meer waard?
+
+[erna-k760e2d09]
+erna: Zoek er een mooi plekje voor, schat. Eentje met goed uitzicht.
+
+[erna-k53683f7b]
+erna: Maak de weg vrij voor de kleine, schat. Het is niet ver meer.
+
+[erna-k39641972]
+erna: Zeg de koning eens gedag, schat. Met een schaakje.
+
+[erna-kabbab0c0]
+erna: Tast gerust toe, schat. Hier mag je iets nemen.
+
+[erna-k7eca668d]
+erna: Nou, zo gaat dat niet. Pak het stuk gerust terug.
+
+[erna-k60c8d5a8]
+erna: Zal ik het laten zien, schat? We lopen het rustig samen door.
+
+[erna-k110e44ef]
+erna: Nog niet helemaal, schat.
+
+[erna-k820f7f48]
+erna: Geeft niks, dat overkomt iedereen.
+
+[erna-ka945af69]
+erna: Die zet hadden we al, schat. Probeer nu eens iets anders.
+
+[erna-k8127a2ec]
+erna: Voorzichtig, schat, daar is je stuk niet veilig.
+
+[erna-k5f304625]
+erna: Ruil eerst gerust, schat. En kijk dan wat er open ligt.
+
+[erna-k728c6aab]
+erna: Zie je wel, schat! Van fouten leer je echt.
+
+[erna-k26e902a7]
+erna: Die is ook goed, schat. Er leiden veel wegen naar huis.
+
+[erna-k092a5199]
+erna: Het is het oplichtende stuk, schat. Nu lukt het je vast.
+
+[erna-kebb3601a]
+erna: Mooi, schat. En hoe gaat het verder?
+
+[erna-kf127fb80]
+erna: Stop, schat, let op je koning! Anders is het zo voorbij.
+
+[erna-k925d0776]
+erna: Ach, schat, je hebt iets over het hoofd gezien.
+
+[erna-k9c3cbdee]
+erna: Voorzichtig, aan de overkant let iemand goed op!
+
+[erna-keee94bc1]
+erna: Lieve help, je dame heeft het koud daarbuiten. Niemand let erop.
+
+[erna-k9a84a4a4]
+erna: Lieve help, je toren heeft het koud daarbuiten. Niemand let erop.
+
+[erna-k507a3366]
+erna: Lieve help, je loper heeft het koud daarbuiten. Niemand let erop.
+
+[erna-kca6eceea]
+erna: Lieve help, je paard heeft het koud daarbuiten. Niemand let erop.
+
+[erna-k480a8b5d]
+zeigt: Maar je tegenstander heeft een goed antwoord: #.
+erna: Maar je tegenstander heeft een goed antwoord.
 
 [erna-k87d331a7]
 erna: Dat ziet er eerst goed uit.
@@ -13122,42 +13276,6 @@ erna: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer i
 
 [erna-kc37d588a]
 erna: Het idee klopt. Maar eerst moet er iets anders gebeuren.
-
-[erna-k7eac73b6]
-erna: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
-
-[erna-k3230435d]
-erna: Kijk eens, je zou schaak kunnen geven.
-
-[erna-k7cc338e7]
-erna: Kijk eens, je zou iets kunnen slaan.
-
-[erna-kc1f7c73d]
-erna: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
-
-[erna-k73d7898b]
-erna: Tel waar de koning nog heen kan vluchten.
-
-[erna-kaf2f7882]
-erna: Welk stuk van je tegenstander staat ongedekt?
-
-[erna-ke9acdb64]
-erna: Welke stukken van je tegenstander kun je aanvallen of slaan?
-
-[erna-kdee11e17]
-erna: Welk stuk van jou wordt aangevallen?
-
-[erna-k04be330e]
-erna: Welke zet dreigt iets waarop je tegenstander moet reageren?
-
-[erna-k1bdf92ac]
-erna: Tel hoe vaak elke kant op dat veld kan slaan.
-
-[erna-k321e2850]
-erna: Zoek voor elk stuk het beste veld.
-
-[erna-k1a2db1db]
-erna: Hoeveel zetten heeft je pion nodig tot de laatste rij?
 
 [erna-k18eff4f5]
 erna: Maar hier was mat mogelijk.
@@ -13297,9 +13415,9 @@ erna: Een pion vlak voor de laatste rij is heel sterk.
 [erna-k9b3ab156]
 erna: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
-[erna-k72c4f06b]
-zeigt: In de oefening: #.
-erna: Nu speelde je:
+[erna-k6ffe93ce]
+zeigt: En zo is het voorbij: #.
+erna: En zo is het voorbij.
 
 [erna-ke183af21]
 erna: Goed!
@@ -15028,8 +15146,14 @@ theo: Te veel zetten nodig.
 [theo-k6b6f47b1]
 theo: Netjes gerekend. Precies zo.
 
+[theo-k820a055a]
+theo: Sterk! Hoe kwam je daarop?
+
 [theo-ke8b28948]
 theo: De fout zelf hersteld. Dat telt.
+
+[theo-k69abc645]
+theo: Daar is hij! Twee keer kijken loont.
 
 [theo-kb7a4b9e6]
 theo: Opgelost, met een hint. Zoek de volgende keer eerst zelf.
@@ -15816,9 +15940,6 @@ theo: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [theo-k36699f3f]
 theo: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[theo-k6683f65f]
-theo: Nou goed, dat lijkt ook prima te zijn.
-
 [theo-k1b15fda8]
 theo: Je zet wordt gecontroleerd …
 
@@ -15860,29 +15981,123 @@ theo: Daarmee komt een stuk in het spel.
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 theo: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
 
-[theo-k2e1aeee0]
-theo: Kun je mat geven?
+[theo-k4837fdca]
+theo: De koning wankelt al. Hoe zet je hem mat?
 
-[theo-ke256d0a9]
-theo: Welke kans heb je hier?
+[theo-kaffc7727]
+theo: Wacht, er zit meer in! Eén zet en de partij is voorbij. Vind je hem?
 
-[theo-k4cb9b3f8]
-theo: Hoe win je een tempo?
+[theo-k933281c8]
+theo: Er valt iets te halen. Zie je al wat?
 
-[theo-k59e04fb3]
-theo: Wat dreigt er tegen jou?
+[theo-kd6f4d163]
+theo: Je tegenstander lette even niet op. Wat doe je ermee?
 
-[theo-k395fd04d]
-theo: Loont de ruil?
+[theo-k0c67b583]
+theo: Hoe dwing je je tegenstander om te reageren?
 
-[theo-kd194a432]
-theo: Welk stuk staat nog niet goed?
+[theo-ka3095d89]
+theo: Verplaats je eens in je tegenstander. Wat zou jij nu spelen?
 
-[theo-ka0684474]
-theo: Welke pion komt erdoor?
+[theo-kaf78a680]
+theo: Eerlijk zeggen: zou jij hier ruilen?
 
-[theo-ke1fc0f86]
-theo: Welke zetten zou je bekijken?
+[theo-k52858e97]
+theo: Welk stuk van jou verveelt zich nu?
+
+[theo-k252c1838]
+theo: Welke pion heeft de beste kans om dame te worden?
+
+[theo-k38ac6ac3]
+theo: Wat valt je als eerste in? En als tweede?
+
+[theo-kbe372bd3]
+theo: Waar kan de koning nog heen vluchten?
+
+[theo-k4dd79b7a]
+theo: Op welk stuk van je tegenstander let niemand?
+
+[theo-k6d2d67c4]
+theo: Welke stukken kun je aanvallen? Misschien zelfs twee tegelijk?
+
+[theo-kf15b7138]
+theo: Welk van jouw stukken zou je tegenstander nu kunnen slaan?
+
+[theo-k85083098]
+theo: Bij welke zet kan je tegenstander niet zomaar doorspelen?
+
+[theo-k23029574]
+theo: Speel de ruil in je hoofd na. Wie slaat er als laatste?
+
+[theo-k67e59ad4]
+theo: Waar zou het meer te doen hebben? Probeer het in gedachten.
+
+[theo-kbb9ff999]
+theo: Wat staat je pion nog in de weg?
+
+[theo-k8ef89ab8]
+theo: Wat gebeurt er eigenlijk als je schaak geeft?
+
+[theo-k698b10b1]
+theo: Wat kun je hier allemaal slaan? Eén daarvan loont.
+
+[theo-kb09f960a]
+theo: Dat laat je toch niet op je zitten? Sla terug!
+
+[theo-kde9463f9]
+theo: Zullen we het samen bekijken? Zet voor zet?
+
+[theo-k8d5caeb9]
+theo: Dat was hem nog niet.
+
+[theo-kbf91100a]
+theo: Interessant, maar er zit meer in.
+
+[theo-ke9892fb7]
+theo: Dat was je zet uit de partij. Nu zoeken we iets beters.
+
+[theo-k590ba02a]
+theo: Kijk eens wie daar allemaal kan slaan. Dat kost je iets.
+
+[theo-k33e07c86]
+theo: Begin met een ruil. Wat kun je daarna slaan?
+
+[theo-kb0c891b4]
+theo: Ja, precies die! Die vergeet je niet meer.
+
+[theo-k389aeacf]
+theo: O, die kan ook! Die had ik niet op mijn lijstje.
+
+[theo-kbf2aec37]
+theo: Kijk eens naar het oplichtende stuk. Wat kan dat allemaal?
+
+[theo-k04311c7b]
+theo: En nu? Je tegenstander heeft geantwoord.
+
+[theo-ka88873f6]
+theo: Wacht, en jouw koning dan? Daarna sta je mat.
+
+[theo-ke00143bb]
+theo: Wacht, wat doet je tegenstander nu?
+
+[theo-kdf75c21b]
+theo: Leuk idee, maar er zit een addertje onder het gras.
+
+[theo-k3058e677]
+theo: Wacht, kijk eens naar je dame. Die krijgt je tegenstander gratis, toch?
+
+[theo-k3c7210ca]
+theo: Wacht, kijk eens naar je toren. Die krijgt je tegenstander gratis, toch?
+
+[theo-k71623638]
+theo: Wacht, kijk eens naar je loper. Die krijgt je tegenstander gratis, toch?
+
+[theo-k676932b9]
+theo: Wacht, kijk eens naar je paard. Dat krijgt je tegenstander gratis, toch?
+
+[theo-kf52451e3]
+zeigt: Maar je tegenstander heeft een goed antwoord: #.
+theo: Maar je tegenstander heeft een goed antwoord.
 
 [theo-k874deda9]
 theo: Dat ziet er eerst goed uit.
@@ -15892,42 +16107,6 @@ theo: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer i
 
 [theo-ka9f16d08]
 theo: Het idee klopt. Maar eerst moet er iets anders gebeuren.
-
-[theo-k28b98ff8]
-theo: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
-
-[theo-kce826a2b]
-theo: Kijk eens, je zou schaak kunnen geven.
-
-[theo-k7b49e8d1]
-theo: Kijk eens, je zou iets kunnen slaan.
-
-[theo-k792f3ec7]
-theo: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
-
-[theo-k4111dbcd]
-theo: Tel waar de koning nog heen kan vluchten.
-
-[theo-kcc313f68]
-theo: Welk stuk van je tegenstander staat ongedekt?
-
-[theo-k6728edf2]
-theo: Welke stukken van je tegenstander kun je aanvallen of slaan?
-
-[theo-kfe50e329]
-theo: Welk stuk van jou wordt aangevallen?
-
-[theo-k10fb9728]
-theo: Welke zet dreigt iets waarop je tegenstander moet reageren?
-
-[theo-kf9b3532e]
-theo: Tel hoe vaak elke kant op dat veld kan slaan.
-
-[theo-k4e4b4082]
-theo: Zoek voor elk stuk het beste veld.
-
-[theo-k71eb7a95]
-theo: Hoeveel zetten heeft je pion nodig tot de laatste rij?
 
 [theo-kb6408687]
 theo: Maar hier was mat mogelijk.
@@ -16067,9 +16246,9 @@ theo: Een pion vlak voor de laatste rij is heel sterk.
 [theo-kcbc8eb04]
 theo: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
-[theo-k4a484019]
-zeigt: In de oefening: #.
-theo: Nu speelde je:
+[theo-k76032784]
+zeigt: En zo is het voorbij: #.
+theo: En zo is het voorbij.
 
 [theo-kbbeccea7]
 theo: Goed!
@@ -17798,8 +17977,14 @@ fridolin: Te veel zetten nodig.
 [fridolin-k699d2900]
 fridolin: Correct. Bij uitzondering heb ik niets aan te merken.
 
+[fridolin-k78e81570]
+fridolin: Goed. Ik zocht een foutje en vond er geen.
+
 [fridolin-ke192f164]
 fridolin: Juist, zij het met een omweg.
+
+[fridolin-k8f13eedb]
+fridolin: Ziet u wel. Ook de langere weg leidt naar het doel.
 
 [fridolin-k251f6dee]
 fridolin: Opgelost. Een deel daarvan reken ik mezelf aan.
@@ -18586,9 +18771,6 @@ fridolin: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [fridolin-kb31bac9e]
 fridolin: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[fridolin-kd0bf0bb0]
-fridolin: Nou goed, dat lijkt ook prima te zijn.
-
 [fridolin-k6df5859b]
 fridolin: Je zet wordt gecontroleerd …
 
@@ -18630,29 +18812,123 @@ fridolin: Daarmee komt een stuk in het spel.
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 fridolin: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
 
-[fridolin-kadec88ed]
-fridolin: Kunt u hier mat geven?
+[fridolin-k09152602]
+fridolin: De koning heeft zorgen. Maakt u ze gerust groter, tot hij mat staat.
 
-[fridolin-k5b88a5c2]
-fridolin: Welke kans hebt u hier?
+[fridolin-kdab1b3df]
+fridolin: U zou nu kunnen winnen. Het duurt precies één zet.
 
-[fridolin-k409ebf3d]
-fridolin: Hoe wint u hier een tempo?
+[fridolin-k51cabf8c]
+fridolin: Uw tegenstander was gul. Zoekt u uit waar.
 
-[fridolin-kd3f2ad33]
-fridolin: Wat dreigt er hier tegen u?
+[fridolin-k93d89b2f]
+fridolin: Hier wordt iets weggegeven. Men moet het alleen even opmerken.
 
-[fridolin-k9f118933]
-fridolin: Loont de ruil voor u?
+[fridolin-k3b1de059]
+fridolin: Stelt u uw tegenstander een vraag die beantwoord moet worden.
 
-[fridolin-kaaaf5d2c]
-fridolin: Welk van uw stukken staat nog niet goed?
+[fridolin-k7dae71fa]
+fridolin: Uw tegenstander zet niet uit verveling. Wat is het plan?
 
-[fridolin-k1077f69f]
-fridolin: Welke van uw pionnen komt erdoor?
+[fridolin-k60a4d47c]
+fridolin: Een ruil is geen gunst. Wat hebt u eraan?
 
-[fridolin-ka6b12465]
-fridolin: Welke zetten zou u bekijken?
+[fridolin-k411c8964]
+fridolin: Een van uw stukken is op vakantie. Maakt u daar een einde aan.
+
+[fridolin-k1efddcc1]
+fridolin: Een van uw pionnen wil hogerop. Staat u hem niet in de weg.
+
+[fridolin-k64df4dc0]
+fridolin: U hebt de keuze. Neemt u gerust de betere zet.
+
+[fridolin-k6ba4e48f]
+fridolin: De koning zoekt een uitgang. Vindt u die als eerste.
+
+[fridolin-k70e6e1b3]
+fridolin: Eén stuk van uw tegenstander heeft geen bescherming. Wat jammer nou.
+
+[fridolin-kf9869d80]
+fridolin: Kijkt u eens wat uw tegenstander allemaal moet bewaken. Het is te veel.
+
+[fridolin-kb0f59382]
+fridolin: Een van uw stukken staat op het menu. Haalt u het eraf.
+
+[fridolin-k8e923561]
+fridolin: Geeft u uw tegenstander werk. Dat is verdiend.
+
+[fridolin-k37d3d8ed]
+fridolin: Houdt u de boeken bij. Wat geeft u uit, en wat komt er binnen?
+
+[fridolin-k2f1d504d]
+fridolin: Een stuk aan de rand ziet weinig. Dat geldt trouwens ook voor mensen.
+
+[fridolin-kd5a32757]
+fridolin: Rekent u na of iemand hem nog inhaalt. Ik heb zo mijn twijfels.
+
+[fridolin-k80a81196]
+fridolin: Een schaak zou nu onbeleefd zijn. En precies goed.
+
+[fridolin-k193a56cc]
+fridolin: Er is opgediend. Slaat u toe.
+
+[fridolin-kc4e2248a]
+fridolin: Uw tegenstander heeft toegetast. Tast u ook toe.
+
+[fridolin-k1c057cf5]
+fridolin: Zal ik het u laten zien? Ik vertel het niemand.
+
+[fridolin-k7c9f2658]
+fridolin: Nee. Maar de poging siert u.
+
+[fridolin-kcf7a5c75]
+fridolin: Nee. Even had ik hoop.
+
+[fridolin-k35e37441]
+fridolin: Deze zet kennen we uit uw partij. Hij is er sindsdien niet beter op geworden.
+
+[fridolin-k1c3e56bc]
+fridolin: Daar wordt uw stuk geslagen. Dat was te vermijden.
+
+[fridolin-k4b27f784]
+fridolin: Begint u met een ruil. Interessant wordt het pas daarna.
+
+[fridolin-k3c43fe0c]
+fridolin: Juist. Waarom niet meteen zo?
+
+[fridolin-k784a7e8e]
+fridolin: Niet mijn zet, maar net zo goed. Ik zeg het niet graag.
+
+[fridolin-kd22fb432]
+fridolin: Dit stuk zet. Waarheen, dat laat ik aan u over.
+
+[fridolin-k773a3e0e]
+fridolin: Tot zover juist. Maakt u het alstublieft af.
+
+[fridolin-k7d4bc2d1]
+fridolin: Daarna staat u mat. Zonde van de middag.
+
+[fridolin-k5219f99e]
+fridolin: Daar heeft uw tegenstander op gewacht.
+
+[fridolin-kf2ef9732]
+fridolin: Moedig. Helaas ook duur.
+
+[fridolin-k6823564b]
+fridolin: Uw dame staat daar nogal eenzaam. Uw tegenstander zal u dankbaar zijn.
+
+[fridolin-k0ad417ea]
+fridolin: Uw toren staat daar nogal eenzaam. Uw tegenstander zal u dankbaar zijn.
+
+[fridolin-k858380b4]
+fridolin: Uw loper staat daar nogal eenzaam. Uw tegenstander zal u dankbaar zijn.
+
+[fridolin-kf88933dc]
+fridolin: Uw paard staat daar nogal eenzaam. Uw tegenstander zal u dankbaar zijn.
+
+[fridolin-ke1f0909c]
+zeigt: Maar je tegenstander heeft een goed antwoord: #.
+fridolin: Maar je tegenstander heeft een goed antwoord.
 
 [fridolin-k7b5e33ac]
 fridolin: Dat ziet er eerst goed uit.
@@ -18662,42 +18938,6 @@ fridolin: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit me
 
 [fridolin-k1ab00197]
 fridolin: Het idee klopt. Maar eerst moet er iets anders gebeuren.
-
-[fridolin-k7f8d394b]
-fridolin: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
-
-[fridolin-k34bed320]
-fridolin: Kijk eens, je zou schaak kunnen geven.
-
-[fridolin-kd95ec04e]
-fridolin: Kijk eens, je zou iets kunnen slaan.
-
-[fridolin-kfc65500c]
-fridolin: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
-
-[fridolin-k838258b4]
-fridolin: Tel waar de koning nog heen kan vluchten.
-
-[fridolin-kdc905855]
-fridolin: Welk stuk van je tegenstander staat ongedekt?
-
-[fridolin-kb0164721]
-fridolin: Welke stukken van je tegenstander kun je aanvallen of slaan?
-
-[fridolin-k972bcf72]
-fridolin: Welk stuk van jou wordt aangevallen?
-
-[fridolin-kb39b4f31]
-fridolin: Welke zet dreigt iets waarop je tegenstander moet reageren?
-
-[fridolin-k66b3cabf]
-fridolin: Tel hoe vaak elke kant op dat veld kan slaan.
-
-[fridolin-kcb7446a9]
-fridolin: Zoek voor elk stuk het beste veld.
-
-[fridolin-k6b73a7aa]
-fridolin: Hoeveel zetten heeft je pion nodig tot de laatste rij?
 
 [fridolin-k7c15505a]
 fridolin: Maar hier was mat mogelijk.
@@ -18837,9 +19077,9 @@ fridolin: Een pion vlak voor de laatste rij is heel sterk.
 [fridolin-k0ef7d3cb]
 fridolin: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
-[fridolin-k10c1f5b2]
-zeigt: In de oefening: #.
-fridolin: Nu speelde je:
+[fridolin-kb77d02ab]
+zeigt: En zo is het voorbij: #.
+fridolin: En zo is het voorbij.
 
 [fridolin-ka85f57aa]
 fridolin: Goed!
@@ -20568,8 +20808,14 @@ irina: Te veel zetten nodig.
 [irina-k9c73ee21]
 irina: Goed. Zonder omwegen.
 
+[irina-k4be1f1e6]
+irina: Netjes. Die had ik ook gespeeld.
+
 [irina-ka76a5b5e]
 irina: Opgelost. Eerst controleren, dan zetten.
+
+[irina-kd5dbd4a8]
+irina: Goed. Volgende keer bij de eerste poging.
 
 [irina-k1b480903]
 irina: Opgelost, met hulp. Op een toernooi helpt niemand.
@@ -21356,9 +21602,6 @@ irina: Je tegenstander slaat terug, maar je wint meer dan je weggeeft.
 [irina-k3b7b2ab6]
 irina: Het stuk staat ongedekt. Terugslaan kan niet.
 
-[irina-kebf1ffe8]
-irina: Nou goed, dat lijkt ook prima te zijn.
-
 [irina-ke9a7b663]
 irina: Je zet wordt gecontroleerd …
 
@@ -21400,29 +21643,123 @@ irina: Daarmee komt een stuk in het spel.
 zeigt: Vergelijk # en #. Wat antwoordt je tegenstander telkens?
 irina: Vergelijk beide zetten. Wat antwoordt je tegenstander telkens?
 
-[irina-k519f92e5]
-irina: Reken het uit: kun je mat geven?
+[irina-k57524909]
+irina: Hier zit mat in. Reken het uit tot het einde.
 
-[irina-keab26711]
-irina: Wat kun je hier winnen?
+[irina-k4179b7fa]
+irina: Mat in één zet. Zoek het.
 
-[irina-k235279fd]
-irina: Waarop moet hij antwoorden? Zo win je een tempo.
+[irina-k72aa71a7]
+irina: Je kunt iets winnen. Vind het.
 
-[irina-k4eeb191b]
-irina: Wat doet hij als jij niets doet? Wat dreigt er?
+[irina-k6f541343]
+irina: Daar zit een zwakte. Benut die.
 
-[irina-k62724359]
-irina: Reken de ruil door. Loont die?
+[irina-k792a954b]
+irina: Dreig iets. Je tegenstander moet antwoorden, jij houdt de leiding.
 
-[irina-kffc9195b]
-irina: Welk stuk kan meer dan het nu doet?
+[irina-kd1e31aa8]
+irina: Wat dreigt er? Eerst antwoorden, dan zetten.
 
-[irina-k22743711]
-irina: Tel de zetten: welke pion komt erdoor?
+[irina-k92284d17]
+irina: Reken de ruil door. Wie staat er daarna beter?
 
-[irina-k8abb1125]
-irina: Welke twee zetten zou je doorrekenen?
+[irina-k481e7197]
+irina: Eén stuk doet te weinig. Geef het een taak.
+
+[irina-kbe5f7fe3]
+irina: Eén pion komt erdoor. Tel de zetten.
+
+[irina-k2343b169]
+irina: Neem twee zetten en vergelijk. Beslis dan.
+
+[irina-k980cadb6]
+irina: Tel de vluchtvelden. Neem ze dan af.
+
+[irina-k073017d8]
+irina: Eén vijandelijk stuk is ongedekt. Welk?
+
+[irina-k3fa0e7ae]
+irina: Zoek een doel. Val het dan aan.
+
+[irina-k14621dad]
+irina: Een van je stukken wordt aangevallen. Red het.
+
+[irina-k20434ddc]
+irina: Schaak of dreiging. Al het andere is te traag.
+
+[irina-k39628ce8]
+irina: Tel hoe vaak elke kant kan slaan. Dan weet je het.
+
+[irina-k0db7378d]
+irina: Zoek het veld waar het het meeste kan.
+
+[irina-k9c0f8bf3]
+irina: Tel: hoeveel zetten tot de dame?
+
+[irina-k99abdffa]
+irina: Geef schaak. Maar wel het juiste.
+
+[irina-k2cc20bdd]
+irina: Slaan is goed. De vraag is alleen wat.
+
+[irina-kef5e7b09]
+irina: Sla terug. Meteen.
+
+[irina-ke5f5f3ec]
+irina: Genoeg gezocht. Zal ik het laten zien?
+
+[irina-k7f7e4327]
+irina: Nee. Nog eens.
+
+[irina-k5fdd27e9]
+irina: Dat is niet genoeg. Kijk beter.
+
+[irina-k09b935e6]
+irina: Dezelfde fout als in de partij. Zoek een andere zet.
+
+[irina-ke6f8cf26]
+irina: Daar verlies je materiaal. Zoek verder.
+
+[irina-kdf1339e2]
+irina: Eerst ruilen. Dan toeslaan.
+
+[irina-ke6608824]
+irina: Goed. Onthoud hem.
+
+[irina-k265324ae]
+irina: Ook goed. Dat telt.
+
+[irina-k1c3dbc81]
+irina: Dit stuk. Nu nog het juiste veld.
+
+[irina-k173524ed]
+irina: Goed. Verder.
+
+[irina-k33ff3048]
+irina: Daarna sta je mat. Eerst de koning veilig.
+
+[irina-kdaec89e5]
+irina: Je hebt het antwoord niet gezien.
+
+[irina-k2aeaef50]
+irina: Te snel. Je tegenstander mag ook zetten.
+
+[irina-k64c2eab9]
+irina: Je dame is ongedekt. Zet opnieuw.
+
+[irina-k33bdb7cc]
+irina: Je toren is ongedekt. Zet opnieuw.
+
+[irina-k5cc72a4e]
+irina: Je loper is ongedekt. Zet opnieuw.
+
+[irina-k38ba5be6]
+irina: Je paard is ongedekt. Zet opnieuw.
+
+[irina-kc5b98a14]
+zeigt: Maar je tegenstander heeft een goed antwoord: #.
+irina: Maar je tegenstander heeft een goed antwoord.
 
 [irina-k82bdcb64]
 irina: Dat ziet er eerst goed uit.
@@ -21432,42 +21769,6 @@ irina: Dat houdt ook na het antwoord stand. Reken één zet verder, er zit meer 
 
 [irina-k21604b1f]
 irina: Het idee klopt. Maar eerst moet er iets anders gebeuren.
-
-[irina-k588faa93]
-irina: Ook een ruil kan het begin zijn. Wat kun je slaan als hij heeft teruggeslagen?
-
-[irina-k17330708]
-irina: Kijk eens, je zou schaak kunnen geven.
-
-[irina-k9e0ff116]
-irina: Kijk eens, je zou iets kunnen slaan.
-
-[irina-k306f8d64]
-irina: Zal ik je de oplossing laten zien? We lopen hem zet voor zet door.
-
-[irina-k8571729c]
-irina: Tel waar de koning nog heen kan vluchten.
-
-[irina-kee99a46d]
-irina: Welk stuk van je tegenstander staat ongedekt?
-
-[irina-kcb346679]
-irina: Welke stukken van je tegenstander kun je aanvallen of slaan?
-
-[irina-k115583ca]
-irina: Welk stuk van jou wordt aangevallen?
-
-[irina-k1d65f589]
-irina: Welke zet dreigt iets waarop je tegenstander moet reageren?
-
-[irina-k136e6cd7]
-irina: Tel hoe vaak elke kant op dat veld kan slaan.
-
-[irina-kddbf44b1]
-irina: Zoek voor elk stuk het beste veld.
-
-[irina-k681d1f02]
-irina: Hoeveel zetten heeft je pion nodig tot de laatste rij?
 
 [irina-k3539f672]
 irina: Maar hier was mat mogelijk.
@@ -21607,9 +21908,9 @@ irina: Een pion vlak voor de laatste rij is heel sterk.
 [irina-k6b073ec3]
 irina: Bekijk schaaks, slagzetten en dreigingen voordat je zet.
 
-[irina-k0394194a]
-zeigt: In de oefening: #.
-irina: Nu speelde je:
+[irina-k65de0f93]
+zeigt: En zo is het voorbij: #.
+irina: En zo is het voorbij.
 
 [irina-k6dcb1902]
 irina: Goed!

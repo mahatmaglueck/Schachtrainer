@@ -2045,11 +2045,11 @@ gustav: [warmly] 最後の一手で何が変わった？
 [gustav-k33fd3bcc]
 gustav: [warmly] 何をねらわれている？
 
-[gustav-ka3c9cf4a]
-gustav: [warmly] 守られていない駒はどれ？
+[gustav-kd9361b7b]
+gustav: [warmly] 今、誰にも守られていない駒はどれ？
 
-[gustav-k5548d49b]
-gustav: [warmly] チェック、駒取り、ねらいの候補は？
+[gustav-k5080ec36]
+gustav: [warmly] チェック、駒取り、攻撃。どこでできる？
 
 [gustav-kb983d277]
 gustav: [warmly] そのあと相手は何ができる？
@@ -2057,8 +2057,8 @@ gustav: [warmly] そのあと相手は何ができる？
 [gustav-k1182a3f0]
 gustav: [warmly] 今すぐ詰ませられる？
 
-[gustav-ka6b07a67]
-gustav: [warmly] 次の手でどこに詰みの脅威がある？
+[gustav-k7620184c]
+gustav: [warmly] 次の手で詰まされるとしたら、どこ？
 
 [gustav-kc123a63d]
 gustav: [warmly] 何を得られる？
@@ -2069,8 +2069,8 @@ gustav: [warmly] 相手はどう応じそう？
 [gustav-k5a967186]
 gustav: [warmly] その手のあと安全？
 
-[gustav-k3ff039b0]
-gustav: [warmly] その一手の前と比べて、何が違う？
+[gustav-kc3b37e18]
+gustav: [warmly] 耳をすまして。さっきと何が変わったかな？
 
 [gustav-kafb734a3]
 zeigt: #で空いた#に相手はどの手で移動できる？
@@ -2087,72 +2087,72 @@ gustav: [warmly] この手で何が変わったかな？
 [gustav-k8212d6e8]
 gustav: [warmly] 指した後を想像して。何が変わるかな？
 
-[gustav-kbc825b86]
-gustav: [warmly] A筋を思い浮かべて。そこに駒を動かすよ。
+[gustav-k34fa3ffe]
+gustav: [warmly] A筋を見てごらん。駒が行くのはまさにそこだ。
 
-[gustav-k810c4181]
-gustav: [warmly] B筋を思い浮かべて。そこに駒を動かすよ。
+[gustav-k771b0e01]
+gustav: [warmly] B筋を見てごらん。駒が行くのはまさにそこだ。
 
-[gustav-kafeeb15c]
-gustav: [warmly] C筋を思い浮かべて。そこに駒を動かすよ。
+[gustav-k1e314b98]
+gustav: [warmly] C筋を見てごらん。駒が行くのはまさにそこだ。
 
-[gustav-k8999f44f]
-gustav: [warmly] D筋を思い浮かべて。そこに駒を動かすよ。
+[gustav-k02bb0d73]
+gustav: [warmly] D筋を見てごらん。駒が行くのはまさにそこだ。
 
-[gustav-ked6732fa]
-gustav: [warmly] E筋を思い浮かべて。そこに駒を動かすよ。
+[gustav-kd34844da]
+gustav: [warmly] E筋を見てごらん。駒が行くのはまさにそこだ。
 
-[gustav-k6417af85]
-gustav: [warmly] F筋を思い浮かべて。そこに駒を動かすよ。
+[gustav-keaefc25d]
+gustav: [warmly] F筋を見てごらん。駒が行くのはまさにそこだ。
 
-[gustav-k44241b50]
-gustav: [warmly] G筋を思い浮かべて。そこに駒を動かすよ。
+[gustav-k9178d4a4]
+gustav: [warmly] G筋を見てごらん。駒が行くのはまさにそこだ。
 
-[gustav-k9ec92bf3]
-gustav: [warmly] H筋を思い浮かべて。そこに駒を動かすよ。
+[gustav-k42e38f7f]
+gustav: [warmly] H筋を見てごらん。駒が行くのはまさにそこだ。
 
-[gustav-k6fd009cc]
-gustav: [warmly] 私の手は王手だよ。相手はどう応じるかな？
+[gustav-k7c3e2039]
+gustav: [warmly] まずチェックから。するとキングはどこへ行ける？
 
-[gustav-kb2b6125f]
-gustav: [warmly] 駒を取るよ。その後も守られているのはどれかな？
+[gustav-kfb231bc2]
+gustav: [warmly] 私ならここで何か取るよ。何だかわかる？
 
-[gustav-k365644f9]
-gustav: [warmly] 駒も取らず王手でもない手だよ。何が変わるかな？
+[gustav-k9ed82eec]
+gustav: [warmly] 探しているのは静かな一手。もっと役に立てる駒はどれ？
 
 [gustav-kf85f9b2d]
 zeigt: #の駒を動かそう。
 gustav: [warmly] この駒の番だよ。
 
-[gustav-ke1867b57]
-zeigt: キングの逃げ道はあと#マスあります。すべて奪うチェックはどれですか？
+[gustav-k17da43ee]
+zeigt: キングはまだ#マスに行けます。全部奪うチェックはどれですか？
 gustav: [warmly] キングにはまだ逃げ道があるよ。どのチェックが全部ふさぐかな？
 
-[gustav-k63fdc8cf]
-gustav: [warmly] キングに逃げ道はもうありません。誰にも防げないチェックはどれですか？
+[gustav-k38d735db]
+gustav: [warmly] キングはもうどこへも行けません。あとはチェックだけです。
 
-[gustav-k493f0d31]
-gustav: [warmly] キングの逃げ道はあと1マスだけです。それを奪うチェックはどれですか？
+[gustav-k2dd87984]
+gustav: [warmly] キングが行けるのはあと1マスだけ。それを奪うチェックはどれですか？
 
-[gustav-k864e4393]
-zeigt: #のあと#でメイトです。
-gustav: [warmly] そのあとチェックが来て、メイトになるよ。
+[gustav-kf1a110e9]
+zeigt: #のあと#で、詰まされます。
+gustav: [warmly] そのあと相手に詰まされます。
 
-[gustav-k64620236]
-zeigt: #のあと#で、#のクイーンを失います。
-gustav: [warmly] 相手に強い手があるよ。クイーンを失ってしまう。
+[gustav-kb6f1cd4c]
+zeigt: #のあと#で、クイーンがなくなります。
+gustav: [warmly] そのあと相手に取られて、クイーンがなくなります。
 
-[gustav-ke9a64623]
-zeigt: #のあと#で、#のルークを失います。
-gustav: [warmly] 相手に強い手があるよ。ルークを失ってしまう。
+[gustav-k1b0042db]
+zeigt: #のあと#で、ルークがなくなります。
+gustav: [warmly] そのあと相手に取られて、ルークがなくなります。
 
-[gustav-kbb07ee9c]
-zeigt: #のあと#で、#のビショップを失います。
-gustav: [warmly] 相手に強い手があるよ。ビショップを失ってしまう。
+[gustav-k28f74330]
+zeigt: #のあと#で、ビショップがなくなります。
+gustav: [warmly] そのあと相手に取られて、ビショップがなくなります。
 
-[gustav-ke975258f]
-zeigt: #のあと#で、#のナイトを失います。
-gustav: [warmly] 相手に強い手があるよ。ナイトを失ってしまう。
+[gustav-ka8f7d03b]
+zeigt: #のあと#で、ナイトがなくなります。
+gustav: [warmly] そのあと相手に取られて、ナイトがなくなります。
 
 [gustav-k246c9c55]
 gustav: [warmly] ここからは自分の道です。対局後に、グランドマスターがここで何を指したか見せます。
@@ -2261,11 +2261,11 @@ erna: [warmly] 最後の一手で何が変わった？
 [erna-k287336ce]
 erna: [warmly] 何をねらわれている？
 
-[erna-k29eed788]
-erna: [warmly] 守られていない駒はどれ？
+[erna-kbf5ffe11]
+erna: [warmly] 今、誰にも守られていない駒はどれ？
 
-[erna-kde212719]
-erna: [warmly] チェック、駒取り、ねらいの候補は？
+[erna-kfabcc708]
+erna: [warmly] チェック、駒取り、攻撃。どこでできる？
 
 [erna-ke612408d]
 erna: [warmly] そのあと相手は何ができる？
@@ -2273,8 +2273,8 @@ erna: [warmly] そのあと相手は何ができる？
 [erna-k746ac16a]
 erna: [warmly] 今すぐ詰ませられる？
 
-[erna-k5986eb5d]
-erna: [warmly] 次の手でどこに詰みの脅威がある？
+[erna-k65bd88b6]
+erna: [warmly] 次の手で詰まされるとしたら、どこ？
 
 [erna-ka135b57f]
 erna: [warmly] 何を得られる？
@@ -2285,14 +2285,14 @@ erna: [warmly] 相手はどう応じそう？
 [erna-k1fdd84ac]
 erna: [warmly] その手のあと安全？
 
-[erna-kc2bdb0fb]
-erna: [warmly] そのあと誰があなたの駒を取れる？
+[erna-kf86ca855]
+erna: [warmly] そのあと駒を取りに来るのは誰かな？
 
-[erna-k5ea55320]
-erna: [warmly] そのあと誰があなたのルークを取れる？
+[erna-k4e5ce1e4]
+erna: [warmly] そのあとルークを取りに来るのは誰かな？
 
-[erna-kf6061b67]
-erna: [warmly] そのあと誰があなたのクイーンを取れる？
+[erna-k9895e65f]
+erna: [warmly] そのあとクイーンを取りに来るのは誰かな？
 
 [erna-k98a2b758]
 zeigt: #の後、相手は#で駒を取れる？
@@ -2305,48 +2305,48 @@ erna: [warmly] 今、キングはどこから攻撃されているかな？
 [erna-kacc69ee0]
 erna: [warmly] 焦らなくていいよ。相手は何を狙っているかな？
 
-[erna-k728ca21a]
-erna: [warmly] 私の手は王手だよ。相手はどう応じるかな？
+[erna-k4699f307]
+erna: [warmly] まずチェックから。するとキングはどこへ行ける？
 
-[erna-k080efb35]
-erna: [warmly] 駒を取るよ。その後も守られているのはどれかな？
+[erna-k584cd0bc]
+erna: [warmly] 私ならここで何か取るよ。何だかわかる？
 
-[erna-kbf70ae0b]
-erna: [warmly] 駒も取らず王手でもない手だよ。何が変わるかな？
+[erna-kbfd16c2a]
+erna: [warmly] 探しているのは静かな一手。もっと役に立てる駒はどれ？
 
 [erna-k76e659ef]
 zeigt: #の駒を動かそう。
 erna: [warmly] この駒の番だよ。
 
-[erna-k128949e5]
-zeigt: キングの逃げ道はあと#マスあります。すべて奪うチェックはどれですか？
+[erna-k645177c0]
+zeigt: キングはまだ#マスに行けます。全部奪うチェックはどれですか？
 erna: [warmly] キングにはまだ逃げ道があるよ。どのチェックが全部ふさぐかな？
 
-[erna-k73264cf1]
-erna: [warmly] キングに逃げ道はもうありません。誰にも防げないチェックはどれですか？
+[erna-k28d1d5c1]
+erna: [warmly] キングはもうどこへも行けません。あとはチェックだけです。
 
-[erna-kb5397c3b]
-erna: [warmly] キングの逃げ道はあと1マスだけです。それを奪うチェックはどれですか？
+[erna-k00363652]
+erna: [warmly] キングが行けるのはあと1マスだけ。それを奪うチェックはどれですか？
 
-[erna-kbd245c49]
-zeigt: #のあと#でメイトです。
-erna: [warmly] そのあとチェックが来て、メイトになるよ。
+[erna-k6ab4a3af]
+zeigt: #のあと#で、詰まされます。
+erna: [warmly] そのあと相手に詰まされます。
 
-[erna-k0c711700]
-zeigt: #のあと#で、#のクイーンを失います。
-erna: [warmly] 相手に強い手があるよ。クイーンを失ってしまう。
+[erna-k7349cac2]
+zeigt: #のあと#で、クイーンがなくなります。
+erna: [warmly] そのあと相手に取られて、クイーンがなくなります。
 
-[erna-kada9ce21]
-zeigt: #のあと#で、#のルークを失います。
-erna: [warmly] 相手に強い手があるよ。ルークを失ってしまう。
+[erna-k401a2e45]
+zeigt: #のあと#で、ルークがなくなります。
+erna: [warmly] そのあと相手に取られて、ルークがなくなります。
 
-[erna-k126f83fe]
-zeigt: #のあと#で、#のビショップを失います。
-erna: [warmly] 相手に強い手があるよ。ビショップを失ってしまう。
+[erna-kc3affaee]
+zeigt: #のあと#で、ビショップがなくなります。
+erna: [warmly] そのあと相手に取られて、ビショップがなくなります。
 
-[erna-k19a82af1]
-zeigt: #のあと#で、#のナイトを失います。
-erna: [warmly] 相手に強い手があるよ。ナイトを失ってしまう。
+[erna-kbaf69809]
+zeigt: #のあと#で、ナイトがなくなります。
+erna: [warmly] そのあと相手に取られて、ナイトがなくなります。
 
 [erna-k04fdb5e7]
 erna: [warmly] ここからは自分の道です。対局後に、グランドマスターがここで何を指したか見せます。
@@ -2455,11 +2455,11 @@ theo: [calmly] 最後の一手で何が変わった？
 [theo-k45ebe3f4]
 theo: [calmly] 何をねらわれている？
 
-[theo-kdb4b8422]
-theo: [calmly] 守られていない駒はどれ？
+[theo-k6b0fe0b3]
+theo: [calmly] 今、誰にも守られていない駒はどれ？
 
-[theo-k72aabe43]
-theo: [calmly] チェック、駒取り、ねらいの候補は？
+[theo-k515155ae]
+theo: [calmly] チェック、駒取り、攻撃。どこでできる？
 
 [theo-k72f46eef]
 theo: [calmly] そのあと相手は何ができる？
@@ -2467,8 +2467,8 @@ theo: [calmly] そのあと相手は何ができる？
 [theo-kfbe71d38]
 theo: [calmly] 今すぐ詰ませられる？
 
-[theo-k3d5d680f]
-theo: [calmly] 次の手でどこに詰みの脅威がある？
+[theo-k1fb9d934]
+theo: [calmly] 次の手で詰まされるとしたら、どこ？
 
 [theo-k1709d005]
 theo: [calmly] 何を得られる？
@@ -2479,11 +2479,11 @@ theo: [calmly] 相手はどう応じそう？
 [theo-k0c19224e]
 theo: [calmly] その手のあと安全？
 
-[theo-kd596abf1]
-theo: [calmly] どの手を確かめる？
+[theo-kde7307b7]
+theo: [calmly] ここではどんな手が思い浮かぶ？
 
-[theo-kc4b0b53e]
-theo: [calmly] どの2手を確かめる？
+[theo-kd0e67391]
+theo: [calmly] ここで一番気に入る手を二つ挙げるなら？
 
 [theo-kd336b815]
 zeigt: #の後、まず相手のチェックをすべて確認しよう。
@@ -2496,48 +2496,48 @@ theo: [calmly] ほかにどんなチェックがあったかな？
 [theo-kdfd48184]
 theo: [calmly] まずは王手と駒を取る手を探そう。
 
-[theo-ke40506c4]
-theo: [calmly] 私の手は王手だよ。相手はどう応じるかな？
+[theo-kcfed4261]
+theo: [calmly] まずチェックから。するとキングはどこへ行ける？
 
-[theo-k5dc44907]
-theo: [calmly] 駒を取るよ。その後も守られているのはどれかな？
+[theo-k96bab65a]
+theo: [calmly] 私ならここで何か取るよ。何だかわかる？
 
-[theo-k0be681a1]
-theo: [calmly] 駒も取らず王手でもない手だよ。何が変わるかな？
+[theo-k484a01e4]
+theo: [calmly] 探しているのは静かな一手。もっと役に立てる駒はどれ？
 
 [theo-kba60c005]
 zeigt: #の駒を動かそう。
 theo: [calmly] この駒の番だよ。
 
-[theo-k162ae4ff]
-zeigt: キングの逃げ道はあと#マスあります。すべて奪うチェックはどれですか？
+[theo-k0b704ed6]
+zeigt: キングはまだ#マスに行けます。全部奪うチェックはどれですか？
 theo: [calmly] キングにはまだ逃げ道があるよ。どのチェックが全部ふさぐかな？
 
-[theo-k542ea8d7]
-theo: [calmly] キングに逃げ道はもうありません。誰にも防げないチェックはどれですか？
+[theo-k21ef6c33]
+theo: [calmly] キングはもうどこへも行けません。あとはチェックだけです。
 
-[theo-ka9661199]
-theo: [calmly] キングの逃げ道はあと1マスだけです。それを奪うチェックはどれですか？
+[theo-k7d4423ac]
+theo: [calmly] キングが行けるのはあと1マスだけ。それを奪うチェックはどれですか？
 
-[theo-k3b9eeb2b]
-zeigt: #のあと#でメイトです。
-theo: [calmly] そのあとチェックが来て、メイトになるよ。
+[theo-kc08c44a1]
+zeigt: #のあと#で、詰まされます。
+theo: [calmly] そのあと相手に詰まされます。
 
-[theo-kc345a7ee]
-zeigt: #のあと#で、#のクイーンを失います。
-theo: [calmly] 相手に強い手があるよ。クイーンを失ってしまう。
+[theo-k5c2e73a4]
+zeigt: #のあと#で、クイーンがなくなります。
+theo: [calmly] そのあと相手に取られて、クイーンがなくなります。
 
-[theo-kadf14f9b]
-zeigt: #のあと#で、#のルークを失います。
-theo: [calmly] 相手に強い手があるよ。ルークを失ってしまう。
+[theo-k5e7d4ad3]
+zeigt: #のあと#で、ルークがなくなります。
+theo: [calmly] そのあと相手に取られて、ルークがなくなります。
 
-[theo-kf5f57364]
-zeigt: #のあと#で、#のビショップを失います。
-theo: [calmly] 相手に強い手があるよ。ビショップを失ってしまう。
+[theo-k3519eff8]
+zeigt: #のあと#で、ビショップがなくなります。
+theo: [calmly] そのあと相手に取られて、ビショップがなくなります。
 
-[theo-k8042a897]
-zeigt: #のあと#で、#のナイトを失います。
-theo: [calmly] 相手に強い手があるよ。ナイトを失ってしまう。
+[theo-ke75721c3]
+zeigt: #のあと#で、ナイトがなくなります。
+theo: [calmly] そのあと相手に取られて、ナイトがなくなります。
 
 [theo-k35457b0d]
 theo: [calmly] ここからは自分の道です。対局後に、グランドマスターがここで何を指したか見せます。
@@ -2646,11 +2646,11 @@ fridolin: [dryly] 最後の一手で何が変わりましたか？
 [fridolin-k93b2dbd7]
 fridolin: [dryly] 何をねらわれていますか？
 
-[fridolin-k473cab10]
-fridolin: [dryly] 守られていない駒はどれですか？
+[fridolin-ka889be5f]
+fridolin: [dryly] 今、誰にも守られていない駒はどれでしょう。
 
-[fridolin-k01ea186b]
-fridolin: [dryly] チェック、駒取り、ねらいの候補はどれですか？
+[fridolin-kfd5688f4]
+fridolin: [dryly] チェック、駒取り、攻撃。どこでできますか。
 
 [fridolin-ka24097ae]
 fridolin: [dryly] そのあと相手は何ができますか？
@@ -2658,8 +2658,8 @@ fridolin: [dryly] そのあと相手は何ができますか？
 [fridolin-k97045013]
 fridolin: [dryly] 今すぐ詰ませられますか？
 
-[fridolin-k95d6de61]
-fridolin: [dryly] 次の手でどこに詰みの脅威がありますか？
+[fridolin-kb5fa36d0]
+fridolin: [dryly] 次の手で詰まされるとしたら、どこでしょう。
 
 [fridolin-k70b98bf0]
 fridolin: [dryly] 最後の一手で何が変わった？
@@ -2676,8 +2676,8 @@ fridolin: [dryly] 相手はどう応じそう？
 [fridolin-kc0e227bf]
 fridolin: [dryly] その手のあと安全？
 
-[fridolin-k2b1b0134]
-fridolin: [dryly] どの応手があなたの計画を崩しうるでしょう？
+[fridolin-k4bc3c397]
+fridolin: [dryly] その計画に、お相手はどう異議を唱えるでしょう。
 
 [fridolin-k6f914f7a]
 zeigt: #の代わりに同じ駒で他にどんな手がありましたか？
@@ -2686,10 +2686,6 @@ fridolin: [dryly] 同じ駒で、ほかにどんな手がありましたか？
 [fridolin-k7d14d0f3]
 zeigt: なぜ # はメイトですか？
 fridolin: [dryly] なぜこれがメイトなのかな？
-
-[fridolin-kb93a1d63]
-zeigt: # でメイトを逃しました。
-fridolin: [dryly] メイトを見逃しましたね。
 
 [fridolin-k4b84a108]
 zeigt: その手には # でメイトです。
@@ -2706,55 +2702,55 @@ fridolin: [dryly] この手に相手はどう応じますか？
 [fridolin-kf271130d]
 fridolin: [dryly] ここで検討に値する手はどれでしょう？
 
-[fridolin-k06836859]
-zeigt: その駒の合法手はちょうど#通りです。どれを選ばれますか？
-fridolin: [dryly] 目的の駒にはいくつか手があります。どれを選びますか？
+[fridolin-ka7bafd9a]
+zeigt: 正しい駒には#通りの手があります。役に立つのはひとつです。
+fridolin: [dryly] 正しい駒にはいくつかの手があります。役に立つのはひとつです。
 
-[fridolin-kda88f40a]
-fridolin: [dryly] 探している駒の合法手は一つだけです。どの駒でしょう？
+[fridolin-kc6cae220]
+fridolin: [dryly] 正しい駒が動けるのは一通りだけ。探すのが楽になりますね。
 
-[fridolin-k25c0024f]
-fridolin: [dryly] 私の手は王手だよ。相手はどう応じるかな？
+[fridolin-k9e9ef70c]
+fridolin: [dryly] まずチェックから。するとキングはどこへ行ける？
 
-[fridolin-k7c2e19f6]
-fridolin: [dryly] 駒を取るよ。その後も守られているのはどれかな？
+[fridolin-kbe38ee97]
+fridolin: [dryly] 私ならここで何か取るよ。何だかわかる？
 
-[fridolin-k95cca14c]
-fridolin: [dryly] 駒も取らず王手でもない手だよ。何が変わるかな？
+[fridolin-kcd6a416f]
+fridolin: [dryly] 探しているのは静かな一手。もっと役に立てる駒はどれ？
 
 [fridolin-k55e46988]
 zeigt: #の駒を動かそう。
 fridolin: [dryly] この駒の番だよ。
 
-[fridolin-kbbb34668]
-zeigt: キングの逃げ道はあと#マスあります。すべて奪うチェックはどれですか？
+[fridolin-kbe6d0dbd]
+zeigt: キングはまだ#マスに行けます。全部奪うチェックはどれですか？
 fridolin: [dryly] キングにはまだ逃げ道があるよ。どのチェックが全部ふさぐかな？
 
-[fridolin-k4dcf2ce0]
-fridolin: [dryly] キングに逃げ道はもうありません。誰にも防げないチェックはどれですか？
+[fridolin-kd36e2ab4]
+fridolin: [dryly] キングはもうどこへも行けません。あとはチェックだけです。
 
-[fridolin-k8afff0f2]
-fridolin: [dryly] キングの逃げ道はあと1マスだけです。それを奪うチェックはどれですか？
+[fridolin-k761df84d]
+fridolin: [dryly] キングが行けるのはあと1マスだけ。それを奪うチェックはどれですか？
 
-[fridolin-kfdc46694]
-zeigt: #のあと#でメイトです。
-fridolin: [dryly] そのあとチェックが来て、メイトになるよ。
+[fridolin-k30fa5992]
+zeigt: #のあと#で、詰まされます。
+fridolin: [dryly] そのあと相手に詰まされます。
 
-[fridolin-k8e4a3313]
-zeigt: #のあと#で、#のクイーンを失います。
-fridolin: [dryly] 相手に強い手があるよ。クイーンを失ってしまう。
+[fridolin-kaeaacab1]
+zeigt: #のあと#で、クイーンがなくなります。
+fridolin: [dryly] そのあと相手に取られて、クイーンがなくなります。
 
-[fridolin-kd9885e04]
-zeigt: #のあと#で、#のルークを失います。
-fridolin: [dryly] 相手に強い手があるよ。ルークを失ってしまう。
+[fridolin-k4c366800]
+zeigt: #のあと#で、ルークがなくなります。
+fridolin: [dryly] そのあと相手に取られて、ルークがなくなります。
 
-[fridolin-kbf6b7277]
-zeigt: #のあと#で、#のビショップを失います。
-fridolin: [dryly] 相手に強い手があるよ。ビショップを失ってしまう。
+[fridolin-kfc432d07]
+zeigt: #のあと#で、ビショップがなくなります。
+fridolin: [dryly] そのあと相手に取られて、ビショップがなくなります。
 
-[fridolin-k86cc39ac]
-zeigt: #のあと#で、#のナイトを失います。
-fridolin: [dryly] 相手に強い手があるよ。ナイトを失ってしまう。
+[fridolin-k4f989614]
+zeigt: #のあと#で、ナイトがなくなります。
+fridolin: [dryly] そのあと相手に取られて、ナイトがなくなります。
 
 [fridolin-k070d6232]
 fridolin: [dryly] ここからは自分の道です。対局後に、グランドマスターがここで何を指したか見せます。
@@ -2859,11 +2855,11 @@ irina: [coolly] 最後の一手で何が変わった？
 [irina-kcb3ccc67]
 irina: [coolly] 何をねらわれている？
 
-[irina-k61897f45]
-irina: [coolly] 守られていない駒はどれ？
+[irina-k861743d2]
+irina: [coolly] 今、誰にも守られていない駒はどれ？
 
-[irina-k51ddad2a]
-irina: [coolly] チェック、駒取り、ねらいの候補は？
+[irina-kd1d7198b]
+irina: [coolly] チェック、駒取り、攻撃。どこでできる？
 
 [irina-k7d40f9c6]
 irina: [coolly] そのあと相手は何ができる？
@@ -2871,8 +2867,8 @@ irina: [coolly] そのあと相手は何ができる？
 [irina-ke4165c8b]
 irina: [coolly] 今すぐ詰ませられる？
 
-[irina-k80a3c79c]
-irina: [coolly] 次の手でどこに詰みの脅威がある？
+[irina-k3c1f946d]
+irina: [coolly] 次の手で詰まされるとしたら、どこ？
 
 [irina-k2ba56884]
 irina: [coolly] 何を得られる？
@@ -2883,11 +2879,11 @@ irina: [coolly] 相手はどう応じそう？
 [irina-kdfd6cb67]
 irina: [coolly] その手のあと安全？
 
-[irina-k12dcc123]
-irina: [coolly] その一手のあと、どんな局面にしたい？
+[irina-k0279dc0a]
+irina: [coolly] もっと先まで読んで。そのあと盤はどうなっているべき？
 
-[irina-k4c079f38]
-irina: [coolly] 交換のあと、どんな局面にしたい？
+[irina-ke42a35e0]
+irina: [coolly] 交換を最後まで読んで。そのあと何が残る？
 
 [irina-k441c3253]
 zeigt: #への応手を読もう。合法手はいくつ残る？
@@ -2900,58 +2896,58 @@ irina: [coolly] ほかにメイトの手はあった？
 [irina-k998207a1]
 irina: [coolly] 先を読んで。最強の応手は？
 
-[irina-k1419949b]
-zeigt: 私の手の後に相手の合法手はちょうど#通り。数えて。
-irina: [coolly] 私の手のあと、残る応手はわずか。数えてみて。
+[irina-ke3afce9c]
+zeigt: 正しい手のあと、相手の応手は#通り。数えて。
+irina: [coolly] 正しい手のあと、相手の応手はいくつか残る。数えて。
 
-[irina-kc34b3829]
-irina: [coolly] 私の手の後、相手の合法手は一つだけ。どれかな？
+[irina-k1b1ab78c]
+irina: [coolly] 正しい手のあと、相手の応手はひとつだけ。どれ？
 
-[irina-kc6cd21ed]
-irina: [coolly] 私の手の後、相手に合法手は残りません。
+[irina-kaee20ea7]
+irina: [coolly] 正しい手のあと、相手にはもう応手がない。
 
-[irina-k57b1e927]
-irina: [coolly] 私の手は王手だよ。相手はどう応じるかな？
+[irina-kf1884b74]
+irina: [coolly] まずチェックから。するとキングはどこへ行ける？
 
-[irina-k5dac209e]
-irina: [coolly] 駒を取るよ。その後も守られているのはどれかな？
+[irina-ke6e5c4cf]
+irina: [coolly] 私ならここで何か取るよ。何だかわかる？
 
-[irina-k504c54b4]
-irina: [coolly] 駒も取らず王手でもない手だよ。何が変わるかな？
+[irina-k2c90ba67]
+irina: [coolly] 探しているのは静かな一手。もっと役に立てる駒はどれ？
 
 [irina-k089ab2e0]
 zeigt: #の駒を動かそう。
 irina: [coolly] この駒の番だよ。
 
-[irina-k9b664ed0]
-zeigt: キングの逃げ道はあと#マスあります。すべて奪うチェックはどれですか？
+[irina-kaf621605]
+zeigt: キングはまだ#マスに行けます。全部奪うチェックはどれですか？
 irina: [coolly] キングにはまだ逃げ道があるよ。どのチェックが全部ふさぐかな？
 
-[irina-k56184328]
-irina: [coolly] キングに逃げ道はもうありません。誰にも防げないチェックはどれですか？
+[irina-k39374bac]
+irina: [coolly] キングはもうどこへも行けません。あとはチェックだけです。
 
-[irina-kd0ad56ba]
-irina: [coolly] キングの逃げ道はあと1マスだけです。それを奪うチェックはどれですか？
+[irina-kd96e9cb5]
+irina: [coolly] キングが行けるのはあと1マスだけ。それを奪うチェックはどれですか？
 
-[irina-k1b24e36c]
-zeigt: #のあと#でメイトです。
-irina: [coolly] そのあとチェックが来て、メイトになるよ。
+[irina-kb2fcf1ca]
+zeigt: #のあと#で、詰まされます。
+irina: [coolly] そのあと相手に詰まされます。
 
-[irina-k15995f8b]
-zeigt: #のあと#で、#のクイーンを失います。
-irina: [coolly] 相手に強い手があるよ。クイーンを失ってしまう。
+[irina-k651acbc9]
+zeigt: #のあと#で、クイーンがなくなります。
+irina: [coolly] そのあと相手に取られて、クイーンがなくなります。
 
-[irina-ka901fe9c]
-zeigt: #のあと#で、#のルークを失います。
-irina: [coolly] 相手に強い手があるよ。ルークを失ってしまう。
+[irina-kb1bf2c38]
+zeigt: #のあと#で、ルークがなくなります。
+irina: [coolly] そのあと相手に取られて、ルークがなくなります。
 
-[irina-k2044d05f]
-zeigt: #のあと#で、#のビショップを失います。
-irina: [coolly] 相手に強い手があるよ。ビショップを失ってしまう。
+[irina-k89c68f2f]
+zeigt: #のあと#で、ビショップがなくなります。
+irina: [coolly] そのあと相手に取られて、ビショップがなくなります。
 
-[irina-k5decd914]
-zeigt: #のあと#で、#のナイトを失います。
-irina: [coolly] 相手に強い手があるよ。ナイトを失ってしまう。
+[irina-k1b56fb5c]
+zeigt: #のあと#で、ナイトがなくなります。
+irina: [coolly] そのあと相手に取られて、ナイトがなくなります。
 
 [irina-kd596762a]
 irina: [coolly] ここからは自分の道です。対局後に、グランドマスターがここで何を指したか見せます。
@@ -3073,9 +3069,9 @@ gustav: [warmly] ミスの手は、
 zeigt: 不正確な手：#。
 gustav: [warmly] 不正確だった手は、
 
-[gustav-k9bc44532]
-zeigt: 実戦の手：#。
-gustav: [warmly] 実戦の手は、
+[gustav-k2608a251]
+zeigt: 実戦では別の手でした：#。
+gustav: [warmly] 実戦では別の手でした。
 
 [gustav-k3141ac6a]
 gustav: [warmly] 両方の手で利くマスを比べよう。
@@ -3602,9 +3598,9 @@ erna: [warmly] ミスの手は、
 zeigt: 不正確な手：#。
 erna: [warmly] 不正確だった手は、
 
-[erna-k44334ec8]
-zeigt: 実戦の手：#。
-erna: [warmly] 実戦の手は、
+[erna-ka5e0ce87]
+zeigt: 実戦では別の手でした：#。
+erna: [warmly] 実戦では別の手でした。
 
 [erna-kba1c1788]
 erna: [warmly] 両方の手で利くマスを比べよう。
@@ -4131,9 +4127,9 @@ theo: [calmly] ミスの手は、
 zeigt: 不正確な手：#。
 theo: [calmly] 不正確だった手は、
 
-[theo-k88e6182a]
-zeigt: 実戦の手：#。
-theo: [calmly] 実戦の手は、
+[theo-kb79f52d9]
+zeigt: 実戦では別の手でした：#。
+theo: [calmly] 実戦では別の手でした。
 
 [theo-k02ffdde2]
 theo: [calmly] 両方の手で利くマスを比べよう。
@@ -4660,9 +4656,9 @@ fridolin: [dryly] ミスの手は、
 zeigt: 不正確な手：#。
 fridolin: [dryly] 不正確だった手は、
 
-[fridolin-k24c40b83]
-zeigt: 実戦の手：#。
-fridolin: [dryly] 実戦の手は、
+[fridolin-k3faa6214]
+zeigt: 実戦では別の手でした：#。
+fridolin: [dryly] 実戦では別の手でした。
 
 [fridolin-keaa3170d]
 zeigt: この手でメイトを逃しました：#。
@@ -5193,9 +5189,9 @@ irina: [coolly] ミスの手は、
 zeigt: 不正確な手：#。
 irina: [coolly] 不正確だった手は、
 
-[irina-ka5ef00bb]
-zeigt: 実戦の手：#。
-irina: [coolly] 実戦の手は、
+[irina-k8beff4bc]
+zeigt: 実戦では別の手でした：#。
+irina: [coolly] 実戦では別の手でした。
 
 [irina-k02b8526f]
 irina: [coolly] 両方の手で利くマスを比べよう。
@@ -9461,8 +9457,14 @@ gustav: 手数が多すぎます。
 [gustav-k1e83c4fd]
 gustav: すばらしい！置いた音からして正解だったよ。
 
+[gustav-k0e246bf5]
+gustav: なんとまあ！わしなら見つけられなかった。
+
 [gustav-k6af30598]
 gustav: できた！あきらめないのも才能だよ。
+
+[gustav-k1f2a0d29]
+gustav: それがいい音だ！よく粘ったね。
 
 [gustav-k47ad8879]
 gustav: いい解き方だ！人の話を聞くのも上手だね。
@@ -10240,9 +10242,6 @@ gustav: 相手は取り返すが、渡すより多くを得る。
 [gustav-k0987aadc]
 gustav: 守りがないので取り返されません。
 
-[gustav-k0d9b7e54]
-gustav: なるほど、それでもよさそうですね。
-
 [gustav-k3b1f2b35]
 gustav: あなたの手を確認しています…
 
@@ -10284,29 +10283,123 @@ gustav: これで駒が一つ働き出したね。
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 gustav: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
 
-[gustav-k97509e60]
-gustav: キングを見てごらん。チェックメイトにできるか？
+[gustav-k6f29a0f4]
+gustav: ほら、キングがすっかり静かになった。ここには詰みがあるぞ！
 
-[gustav-k1895baf8]
-gustav: 盤の上に何かあるぞ。どんなチャンスだ？
+[gustav-k33c2c8c0]
+gustav: 待った、待った！キングはもうそこから出られないぞ。詰みが見えるかい？
 
-[gustav-k2168ed7d]
-gustav: 相手に応じさせるんだ。どうやって一手得する？
+[gustav-k0e1aab3a]
+gustav: 盤のどこかがきしんでるぞ。何か得できそうだ！
 
-[gustav-k4ac4c446]
-gustav: 相手は何か企んでいる。どんな狙いだ？
+[gustav-k96368979]
+gustav: おや、聞こえたかい？相手が何か置き忘れたぞ。
 
-[gustav-kdbaf4bab]
-gustav: その後の盤を思い浮かべろ。交換は得か？
+[gustav-k50187d7f]
+gustav: どんどんと強くノックだ！どの手なら相手は出てくるかな？
 
-[gustav-k0ea3acc9]
-gustav: まだ働いていない駒はどれだ？
+[gustav-k4575f5f1]
+gustav: 何かが変わったぞ、ちゃんと聞こえる。相手の次の狙いは何だい？
 
-[gustav-k9fbb0985]
-gustav: 自分のポーンを見ろ。どれが突破できる？
+[gustav-k9bba9c4c]
+gustav: カチッ、カチッで盤の景色が変わる。そのほうが気に入るかい？
 
-[gustav-k152538b7]
-gustav: 最初から考えろ。どの手を検討する？
+[gustav-k5259f5a1]
+gustav: まだ音を聞いていない駒があるぞ。どれだろう？
+
+[gustav-kd0ce2c61]
+gustav: 小さな足音が聞こえるかい？ポーンが一番奥まで走っているぞ！
+
+[gustav-ka9b4e1e5]
+gustav: 頭の中でひとつずつ駒に触れてごらん。しっくりくるのはどれだい？
+
+[gustav-k6bd9d3f1]
+gustav: トコトコ、キングは次にどこへ忍び出るかな？
+
+[gustav-k731a0fe9]
+gustav: 相手の駒のまわりがやけに静かだ。誰も見張っていないぞ！
+
+[gustav-k84f92c28]
+gustav: 届くところを頭の中でつついてごらん。ぐらつくのはどこかな？
+
+[gustav-kf6d313b7]
+gustav: 君の駒がひとつ震えているぞ。どれだかわかるかい？
+
+[gustav-k2c5a796a]
+gustav: 相手がびくっとする手を探してごらん。
+
+[gustav-k501993ea]
+gustav: カチッの数を数えて。君が一回、相手が一回、それから？
+
+[gustav-kd9aa5752]
+gustav: 真ん中が一番にぎやかだ。ほかに行きたいのは誰かな？
+
+[gustav-k2a02e150]
+gustav: あと何回かカチッと鳴れば一番奥だ。一緒に数えよう！
+
+[gustav-kef22aaf6]
+gustav: キングの扉をノックだ！チェックは大きな音がするぞ。
+
+[gustav-k303147fc]
+gustav: もうすぐ二回カチッと鳴りそうだ。何か取れるぞ！
+
+[gustav-k2a8f1eb6]
+gustav: おや、誰かに取られたな！でも取り返せるぞ。
+
+[gustav-k3a393b1d]
+gustav: さあ、一緒に答えを聞いてみよう。どうだい？
+
+[gustav-kec4f7e3e]
+gustav: ふむ、まだしっくりこない音だったな。
+
+[gustav-ke750e813]
+gustav: おっと、惜しくても外れは外れ！
+
+[gustav-k1571aa51]
+gustav: その音には聞き覚えがあるぞ！対局でもそう指したね。
+
+[gustav-k9f8da2cf]
+gustav: おっと、そこには待ち伏せがいるぞ！
+
+[gustav-kf9522678]
+gustav: まず君がカチッ、次に向こうがカチッ。すると何かがあくぞ！
+
+[gustav-kb388e028]
+gustav: ほっ！今度はいい音だ。
+
+[gustav-k4f5868b7]
+gustav: 違う音だが、これもいい音だ！
+
+[gustav-k5d8ea73e]
+gustav: あの駒が大声で呼んでいるぞ！手に取ってごらん。
+
+[gustav-k1d693f33]
+gustav: まだ続くぞ！次の手が聞こえるかい？
+
+[gustav-kce978478]
+gustav: ああ、君のキングのところはもうすぐ明かりが消えてしまう！
+
+[gustav-kd3874f7d]
+gustav: あちゃあ、もうすぐ大きなカチッが鳴るぞ！
+
+[gustav-ka9631e15]
+gustav: おお！向こう側で誰かが喜んでいるぞ。
+
+[gustav-keb3d5fda]
+gustav: おっと、カチッが一回多かったな。君のクイーンはひとりぼっちだ。
+
+[gustav-k591f8039]
+gustav: おっと、カチッが一回多かったな。君のルークはひとりぼっちだ。
+
+[gustav-ka668f52c]
+gustav: おっと、カチッが一回多かったな。君のビショップはひとりぼっちだ。
+
+[gustav-k2c8dcfb1]
+gustav: おっと、カチッが一回多かったな。君のナイトはひとりぼっちだ。
+
+[gustav-kc5e519f4]
+zeigt: でも相手には良い応手があります：#。
+gustav: でも相手には良い応手があります。
 
 [gustav-k9b48f75a]
 gustav: 一見よさそうに見える。
@@ -10316,42 +10409,6 @@ gustav: 相手の応手のあとでも大丈夫。もう1手先まで読むと�
 
 [gustav-k2a4e3237]
 gustav: アイデアは正しい。でも、その前に別のことが必要だ。
-
-[gustav-k074cac3d]
-gustav: 交換が始まりになることもある。相手が取り返したら、何を取れる？
-
-[gustav-kff81b2c3]
-gustav: よく見て。チェックをかけられます。
-
-[gustav-kc5d9283f]
-gustav: よく見て。取れる駒があります。
-
-[gustav-k72515987]
-gustav: 答えを見せましょうか？一手ずつ一緒に見ていきます。
-
-[gustav-kf333fec0]
-gustav: キングがまだ逃げられるマスを数えましょう。
-
-[gustav-kfff6767a]
-gustav: 相手のどの駒が守られていませんか？
-
-[gustav-k34614029]
-gustav: 相手のどの駒を攻撃したり取ったりできますか？
-
-[gustav-k4ef543ba]
-gustav: 自分のどの駒が攻撃されていますか？
-
-[gustav-ka5b6814d]
-gustav: 相手が必ず応じなければならない狙いを作る手はどれですか？
-
-[gustav-k0127503c]
-gustav: そのマスでお互い何回取れるか数えましょう。
-
-[gustav-kc6ff5e50]
-gustav: それぞれの駒にとって一番良いマスを探しましょう。
-
-[gustav-k2fed988d]
-gustav: ポーンが最終段まで進むのに何手必要ですか？
 
 [gustav-k7c3a2a01]
 gustav: ところがここではメイトが可能でした。
@@ -10491,9 +10548,9 @@ gustav: 最終段に近いポーンはとても強力です。
 [gustav-k50d06883]
 gustav: 指す前にチェック、駒取り、狙いを確認しましょう。
 
-[gustav-kb1ba7c35]
-zeigt: 練習での手：#。
-gustav: 今度の手は、
+[gustav-k73867b5c]
+zeigt: これで終わりです：#。
+gustav: これで終わりです。
 
 [gustav-kccb61513]
 gustav: 正解！
@@ -12219,8 +12276,14 @@ erna: 手数が多すぎます。
 [erna-k311c3d69]
 erna: よくできたね！一発で決まったよ。
 
+[erna-k3174233d]
+erna: まあ、きれいな手！ごほうびにケーキをどうぞ。
+
 [erna-kc58e3b40]
 erna: ほらね。もう一度見たら、ちゃんとあったでしょう。
+
+[erna-kb97cdbb0]
+erna: ほらね、焦らずにいればうまくいくのよ。
 
 [erna-k4982f89f]
 erna: ちょっと背中を押したら、うまくいったね。
@@ -12998,9 +13061,6 @@ erna: 相手は取り返すが、渡すより多くを得る。
 [erna-kefbe4dda]
 erna: 守りがないので取り返されません。
 
-[erna-k93ee6c12]
-erna: なるほど、それでもよさそうですね。
-
 [erna-k24a2b817]
 erna: あなたの手を確認しています…
 
@@ -13042,29 +13102,123 @@ erna: これで駒が一つ働き出したね。
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 erna: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
 
-[erna-k4ed66169]
-erna: 焦らなくていいよ。チェックメイトにできるかな？
+[erna-k40999d5c]
+erna: ゆっくりでいいよ。キングはもう罠の中だからね。
 
-[erna-k868eb745]
-erna: さあ、ここにはどんなチャンスがあるかな？
+[erna-kadd8036a]
+erna: そんなに急がないの！もう一度キングを見て。すぐに勝てるよ。
 
-[erna-k58a6074c]
-erna: どの手で一手得できるかな？
+[erna-kf9b570c0]
+erna: ほら、あなたのために何か用意されているよ。
 
-[erna-kadcfeb5a]
-erna: 気をつけて。どんな狙いがあるかな？
+[erna-ka002bf03]
+erna: 相手は片づけをしていないね。散らかっているものをもらっておいで。
 
-[erna-k6a359e18]
-erna: この交換は得かな？
+[erna-kd3ca6841]
+erna: 相手に仕事をあげるんだよ。そうすれば落ち着けるからね。
 
-[erna-k27930682]
-erna: まだ良い位置にいない駒はどれかな？
+[erna-k05c62ba2]
+erna: 指す前にね、おうちの中は全部安全かな？
 
-[erna-k781d054a]
-erna: どのポーンが突破できるかな？
+[erna-kdc19950b]
+erna: 何かをあげるなら、何か返ってこなくちゃね。
 
-[erna-k68ebf530]
-erna: 落ち着いて見てね。どの手を考えるかな？
+[erna-kde23f70f]
+erna: まだ隅っこにいる駒があるね。仲間に入れてあげて。
+
+[erna-k144d72cc]
+erna: 小さなポーンが大きくなりたがっているよ。手伝ってあげて。
+
+[erna-kff985c20]
+erna: 落ち着いて見回してごらん。いい手は逃げないからね。
+
+[erna-k122ba7eb]
+erna: キングの扉を全部閉めようね。まだ開いているのはどれかな？
+
+[erna-k81796606]
+erna: お友だちが誰もいない駒がいるね。誰だかわかる？
+
+[erna-k3ede48ad]
+erna: 向こう側の駒を見てごらん。居心地の悪そうなのはどれかな？
+
+[erna-k335ca5af]
+erna: 自分の子たちを数えてごらん。助けがいるのは誰かな？
+
+[erna-k698f4e0e]
+erna: 向こうをちょっとあわてさせるには、どうするといいかな？
+
+[erna-kee81b375]
+erna: 両方を台所のテーブルに並べてごらん。値打ちがあるのはどっち？
+
+[erna-k8d394392]
+erna: いい場所を見つけてあげて。眺めのいいところをね。
+
+[erna-kd2a50377]
+erna: 小さな子に道をあけてあげて。もうすぐそこだよ。
+
+[erna-k16dc0f1b]
+erna: キングにごあいさつしておいで。チェックでね。
+
+[erna-kb8849fa6]
+erna: 遠慮なくどうぞ。ここは取っていいところだよ。
+
+[erna-k0d2ad80c]
+erna: あらあら、それはいけないね。遠慮なく取り返しておいで。
+
+[erna-k42fc0d98]
+erna: 見せてあげようか？一緒にゆっくり見ていこうね。
+
+[erna-ka7ea4844]
+erna: まだちょっと違うね。
+
+[erna-ka4edd30b]
+erna: 大丈夫、誰にでもあることよ。
+
+[erna-kcd201c61]
+erna: その手はもう見たね。今度は別の手を試してごらん。
+
+[erna-kb1c019be]
+erna: 気をつけて。そこだと駒が危ないよ。
+
+[erna-kcee01f60]
+erna: まずは交換してごらん。それから何があいたか見てみて。
+
+[erna-k1cc00987]
+erna: ほらね、できた！失敗から学べるものなのよ。
+
+[erna-kdca09f8b]
+erna: それもいい手だね。おうちへの道はひとつじゃないもの。
+
+[erna-k8e74b249]
+erna: 光っている駒だよ。今度はきっとできるからね。
+
+[erna-kef52ae92]
+erna: いいね。それで、次はどうする？
+
+[erna-k591e02b0]
+erna: 待って、キングを守らないと！すぐに終わってしまうよ。
+
+[erna-kc3611c2e]
+erna: あらまあ、見落としがあるね。
+
+[erna-k6db1287e]
+erna: 気をつけて。向こうはちゃんと見ているよ！
+
+[erna-k0411cdc7]
+erna: あらまあ、クイーンが外で凍えているよ。誰も守っていないね。
+
+[erna-k15f4d69a]
+erna: あらまあ、ルークが外で凍えているよ。誰も守っていないね。
+
+[erna-k6944cff1]
+erna: あらまあ、ビショップが外で凍えているよ。誰も守っていないね。
+
+[erna-kfda583ca]
+erna: あらまあ、ナイトが外で凍えているよ。誰も守っていないね。
+
+[erna-k5b311ed2]
+zeigt: でも相手には良い応手があります：#。
+erna: でも相手には良い応手があります。
 
 [erna-kefb49dc4]
 erna: 一見よさそうに見える。
@@ -13074,42 +13228,6 @@ erna: 相手の応手のあとでも大丈夫。もう1手先まで読むと、�
 
 [erna-k668d8049]
 erna: アイデアは正しい。でも、その前に別のことが必要だ。
-
-[erna-k7f0756f7]
-erna: 交換が始まりになることもある。相手が取り返したら、何を取れる？
-
-[erna-k2c7d5d35]
-erna: よく見て。チェックをかけられます。
-
-[erna-kc341bdf9]
-erna: よく見て。取れる駒があります。
-
-[erna-k3085d76d]
-erna: 答えを見せましょうか？一手ずつ一緒に見ていきます。
-
-[erna-k5c85539a]
-erna: キングがまだ逃げられるマスを数えましょう。
-
-[erna-k5b6df6f0]
-erna: 相手のどの駒が守られていませんか？
-
-[erna-k642037a3]
-erna: 相手のどの駒を攻撃したり取ったりできますか？
-
-[erna-k0adffca8]
-erna: 自分のどの駒が攻撃されていますか？
-
-[erna-kc2281343]
-erna: 相手が必ず応じなければならない狙いを作る手はどれですか？
-
-[erna-k648d32c2]
-erna: そのマスでお互い何回取れるか数えましょう。
-
-[erna-k82f04b76]
-erna: それぞれの駒にとって一番良いマスを探しましょう。
-
-[erna-k650211a3]
-erna: ポーンが最終段まで進むのに何手必要ですか？
 
 [erna-k285539d7]
 erna: ところがここではメイトが可能でした。
@@ -13249,9 +13367,9 @@ erna: 最終段に近いポーンはとても強力です。
 [erna-kb50ec379]
 erna: 指す前にチェック、駒取り、狙いを確認しましょう。
 
-[erna-kf25a82b3]
-zeigt: 練習での手：#。
-erna: 今度の手は、
+[erna-k025e260e]
+zeigt: これで終わりです：#。
+erna: これで終わりです。
 
 [erna-k8724b699]
 erna: 正解！
@@ -14977,8 +15095,14 @@ theo: 手数が多すぎます。
 [theo-k27005b82]
 theo: 正確な読みだ。その調子。
 
+[theo-k849a2ce7]
+theo: すごい！どうやって思いついたの？
+
 [theo-kd0d5b513]
 theo: 自分で間違いを直した。それが大事だ。
+
+[theo-kf7262b29]
+theo: それだ！見直すとわかるものだね。
 
 [theo-k871cd3c6]
 theo: ヒントありで正解。次はまず自分で探そう。
@@ -15756,9 +15880,6 @@ theo: 相手は取り返すが、渡すより多くを得る。
 [theo-kf54d54a4]
 theo: 守りがないので取り返されません。
 
-[theo-k6936835c]
-theo: なるほど、それでもよさそうですね。
-
 [theo-k5be9dc1d]
 theo: あなたの手を確認しています…
 
@@ -15800,29 +15921,123 @@ theo: これで駒が一つ働き出したね。
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 theo: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
 
-[theo-kf4a683f8]
-theo: チェックメイトにできますか？
+[theo-k0112e71f]
+theo: キングはもうぐらついてる。どうやって詰ます？
 
-[theo-k97875198]
-theo: ここにはどんなチャンスがありますか？
+[theo-k5799d3db]
+theo: 待って、もっといい手がある！一手で対局が終わるよ。見つかる？
 
-[theo-kc404b4ce]
-theo: どうすれば一手得できますか？
+[theo-k320fedc4]
+theo: ここには取れるものがある。何かわかる？
 
-[theo-k42d62c12]
-theo: どんな狙いを受けていますか？
+[theo-k9ff78d40]
+theo: 相手が一瞬油断したみたい。どう生かす？
 
-[theo-kdf7479c0]
-theo: この交換は得ですか？
+[theo-kbe81d90e]
+theo: どうすれば相手に受けさせられる？
 
-[theo-k944d7c62]
-theo: まだ良い位置にいない駒はどれですか？
+[theo-k48a2434a]
+theo: 相手の立場になってみて。あなたなら今、何を指す？
 
-[theo-kaaaaf0e3]
-theo: どのポーンが突破できますか？
+[theo-kb44725c2]
+theo: 正直なところ、ここで交換する？
 
-[theo-k4307852e]
-theo: どの手を検討しますか？
+[theo-ke56a8fea]
+theo: 今、退屈している駒はどれかな？
+
+[theo-k103a5638]
+theo: クイーンになれそうなのは、どのポーン？
+
+[theo-kc7ce683c]
+theo: 最初に思いつくのは何？二番目は？
+
+[theo-k373f687f]
+theo: キングはまだどこへ逃げられる？
+
+[theo-ke41b70f7]
+theo: 相手の駒で、誰にも守られていないのはどれ？
+
+[theo-k995a0f9c]
+theo: どの駒を攻撃できる？もしかして二つ同時に？
+
+[theo-kb1ce89f1]
+theo: 相手が次に取れそうなのは、どの駒？
+
+[theo-k8afe5f3f]
+theo: どの手なら、相手は知らん顔で続けられなくなる？
+
+[theo-k10e82ca7]
+theo: 交換を頭の中で並べてみて。最後に取るのはどっち？
+
+[theo-kc05afc19]
+theo: どこならもっと働ける？頭の中で試してみて。
+
+[theo-k4a4f694a]
+theo: ポーンの行く手をまだふさいでいるのは何？
+
+[theo-k358d0f5d]
+theo: チェックをかけたらどうなるかな？
+
+[theo-k39191423]
+theo: ここで取れるものは？そのうちひとつは取る価値がある。
+
+[theo-k2fc199b5]
+theo: このまま黙ってないよね？取り返そう！
+
+[theo-kaec02210]
+theo: 一緒に見てみようか？一手ずつ？
+
+[theo-k1faf480a]
+theo: まだ違うね。
+
+[theo-k1c2db0f2]
+theo: 面白いけど、もっといい手があるよ。
+
+[theo-kc9af1192]
+theo: それは対局で指した手だね。今度はもっといい手を探そう。
+
+[theo-k1efd19fb]
+theo: そこを取れる相手の駒を見て。損してしまうよ。
+
+[theo-k8b0f2c69]
+theo: まず交換から。そのあと何が取れる？
+
+[theo-kc84ebe01]
+theo: そう、まさにその手！もう忘れないね。
+
+[theo-k8acd14e7]
+theo: おっ、それもありだね！考えていなかったよ。
+
+[theo-k8aa2dab5]
+theo: 光っている駒を見て。何ができるかな？
+
+[theo-k7ac08741]
+theo: さて次は？相手は応じてきたよ。
+
+[theo-k5ac386f1]
+theo: ちょっと待って、自分のキングは？そのあと詰まされるよ。
+
+[theo-k211951d1]
+theo: ちょっと待って、相手は次にどうする？
+
+[theo-k3c7da7b9]
+theo: いいアイデアだけど、落とし穴があるよ。
+
+[theo-k16b4d2d4]
+theo: 待って、クイーンを見て。相手にただで取られちゃうよね？
+
+[theo-k7ac946a5]
+theo: 待って、ルークを見て。相手にただで取られちゃうよね？
+
+[theo-ke3d7a400]
+theo: 待って、ビショップを見て。相手にただで取られちゃうよね？
+
+[theo-ka48be205]
+theo: 待って、ナイトを見て。相手にただで取られちゃうよね？
+
+[theo-k0a11574c]
+zeigt: でも相手には良い応手があります：#。
+theo: でも相手には良い応手があります。
 
 [theo-k9ab11e62]
 theo: 一見よさそうに見える。
@@ -15832,42 +16047,6 @@ theo: 相手の応手のあとでも大丈夫。もう1手先まで読むと、�
 
 [theo-kf4ebfc8f]
 theo: アイデアは正しい。でも、その前に別のことが必要だ。
-
-[theo-k8bdb5365]
-theo: 交換が始まりになることもある。相手が取り返したら、何を取れる？
-
-[theo-kee44b60b]
-theo: よく見て。チェックをかけられます。
-
-[theo-k7598caa7]
-theo: よく見て。取れる駒があります。
-
-[theo-k0caef25f]
-theo: 答えを見せましょうか？一手ずつ一緒に見ていきます。
-
-[theo-k932a39d8]
-theo: キングがまだ逃げられるマスを数えましょう。
-
-[theo-k171365f2]
-theo: 相手のどの駒が守られていませんか？
-
-[theo-k827d4a31]
-theo: 相手のどの駒を攻撃したり取ったりできますか？
-
-[theo-k733b2b62]
-theo: 自分のどの駒が攻撃されていますか？
-
-[theo-k897c52a5]
-theo: 相手が必ず応じなければならない狙いを作る手はどれですか？
-
-[theo-k02af8114]
-theo: そのマスでお互い何回取れるか数えましょう。
-
-[theo-k79be67f8]
-theo: それぞれの駒にとって一番良いマスを探しましょう。
-
-[theo-k13a2c5e5]
-theo: ポーンが最終段まで進むのに何手必要ですか？
 
 [theo-ka41e4569]
 theo: ところがここではメイトが可能でした。
@@ -16007,9 +16186,9 @@ theo: 最終段に近いポーンはとても強力です。
 [theo-kadd8cd1b]
 theo: 指す前にチェック、駒取り、狙いを確認しましょう。
 
-[theo-k745a1c3d]
-zeigt: 練習での手：#。
-theo: 今度の手は、
+[theo-kb5bbb834]
+zeigt: これで終わりです：#。
+theo: これで終わりです。
 
 [theo-k10c4c1db]
 theo: 正解！
@@ -17735,8 +17914,14 @@ fridolin: 手数が多すぎます。
 [fridolin-k2dbee4d0]
 fridolin: 正解。今回ばかりは文句のつけようがない。
 
+[fridolin-k104732cf]
+fridolin: お見事。あら探しをしましたが、ありません。
+
 [fridolin-k47e1da81]
 fridolin: 正解。少々回り道だったがね。
+
+[fridolin-k24249728]
+fridolin: はい、結構です。遠回りでも目的地には着きます。
 
 [fridolin-k0a8ed449]
 fridolin: 正解。手柄の一部は私のものだがね。
@@ -18514,9 +18699,6 @@ fridolin: 相手は取り返すが、渡すより多くを得る。
 [fridolin-kc4bae1ff]
 fridolin: 守りがないので取り返されません。
 
-[fridolin-kbc9683bd]
-fridolin: なるほど、それでもよさそうですね。
-
 [fridolin-k946f03ee]
 fridolin: あなたの手を確認しています…
 
@@ -18558,29 +18740,123 @@ fridolin: これで駒が一つ働き出したね。
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 fridolin: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
 
-[fridolin-k27121874]
-fridolin: ここでチェックメイトにできますか？
+[fridolin-kc3b56aef]
+fridolin: キングは悩みを抱えております。詰むまで増やして差し上げてください。
 
-[fridolin-k958ceb4f]
-fridolin: ここにはどのようなチャンスがございますか？
+[fridolin-k4a3c15c9]
+fridolin: 今なら勝てますよ。ちょうど一手で済みます。
 
-[fridolin-k1701a3af]
-fridolin: ここでどのように一手得なさいますか？
+[fridolin-k304582ba]
+fridolin: お相手は気前がよろしい。どこがそうか、お探しください。
 
-[fridolin-k08b29aa1]
-fridolin: ここではどのような狙いがございますか？
+[fridolin-k8a229e9b]
+fridolin: ここでは何かがただでもらえます。気づきさえすれば、ですが。
 
-[fridolin-kfdd3ead4]
-fridolin: この交換は得になりますか？
+[fridolin-k0352c558]
+fridolin: お相手に、答えざるをえない問いを投げてください。
 
-[fridolin-k21b260d7]
-fridolin: まだ良い位置にいない駒はどれでしょうか？
+[fridolin-kcf40dbbc]
+fridolin: お相手は退屈しのぎに指しているわけではありません。何を企んでいるのでしょう。
 
-[fridolin-k4ad449b5]
-fridolin: どのポーンが突破できるでしょうか？
+[fridolin-k13b62bac]
+fridolin: 交換は親切心ではありません。何の得がございますか。
 
-[fridolin-k999abf31]
-fridolin: どの手を検討なさいますか？
+[fridolin-k99df8826]
+fridolin: 駒がひとつ休暇中です。呼び戻してください。
+
+[fridolin-ke430fedc]
+fridolin: 志の高いポーンがおります。邪魔をなさらぬように。
+
+[fridolin-kaa3414d3]
+fridolin: お選びいただけます。どうぞ遠慮なく、良いほうの手を。
+
+[fridolin-k33416f62]
+fridolin: キングは出口を探しています。先に見つけてください。
+
+[fridolin-ke0cb9032]
+fridolin: お相手の駒がひとつ無防備です。お気の毒に。
+
+[fridolin-k1a472c3d]
+fridolin: お相手が守るべきものをご覧ください。多すぎます。
+
+[fridolin-k56d6c9b9]
+fridolin: 駒がひとつ、お品書きに載っております。下げてください。
+
+[fridolin-kb2fb429b]
+fridolin: お相手に仕事を与えてください。当然の報いです。
+
+[fridolin-kecf141cf]
+fridolin: 帳簿をおつけください。支出はいくら、収入はいくらですか。
+
+[fridolin-ked3655f6]
+fridolin: 端の駒は視野が狭い。人間も同じですがね。
+
+[fridolin-k9fb2a96d]
+fridolin: まだ追いつける者がいるかお確かめを。私は疑わしいと思います。
+
+[fridolin-kd9b3298a]
+fridolin: 今チェックをかけるのは無作法です。そして、まさに正解です。
+
+[fridolin-k35d01f85]
+fridolin: お食事の用意ができました。お取りください。
+
+[fridolin-k1c016d4b]
+fridolin: お相手は遠慮なく召し上がりました。どうぞ同じように。
+
+[fridolin-k51b58a11]
+fridolin: お見せしましょうか。誰にも言いませんよ。
+
+[fridolin-kc2a523f1]
+fridolin: 違います。ですが、その挑戦は見事です。
+
+[fridolin-kde494fca]
+fridolin: 違います。一瞬、期待したのですが。
+
+[fridolin-kb469f048]
+fridolin: その手は対局で拝見しました。あれから良くなってはおりません。
+
+[fridolin-k658ca5a3]
+fridolin: そこでは駒を取られます。避けられることですが。
+
+[fridolin-k04cbd7fc]
+fridolin: まず交換から。面白くなるのはその後です。
+
+[fridolin-kb02b6df8]
+fridolin: 正解です。なぜ最初からそうなさらなかったので？
+
+[fridolin-kc0b58e52]
+fridolin: 私の手とは違いますが、同じくらい良い。認めたくはありませんが。
+
+[fridolin-kf3b6afd3]
+fridolin: 動かすのはこの駒です。どこへ、はお任せします。
+
+[fridolin-k4cd34997]
+fridolin: ここまでは正解。どうぞ最後まで。
+
+[fridolin-k675a779b]
+fridolin: そのあと詰まされます。せっかくの午後が台無しです。
+
+[fridolin-k970c32f0]
+fridolin: お相手はそれを待っていました。
+
+[fridolin-k3eefc341]
+fridolin: 勇敢です。残念ながら高くつきます。
+
+[fridolin-k472dbbd1]
+fridolin: クイーンがずいぶん寂しそうです。お相手に感謝されますよ。
+
+[fridolin-ke00eff1e]
+fridolin: ルークがずいぶん寂しそうです。お相手に感謝されますよ。
+
+[fridolin-k4e00435d]
+fridolin: ビショップがずいぶん寂しそうです。お相手に感謝されますよ。
+
+[fridolin-k492a25a6]
+fridolin: ナイトがずいぶん寂しそうです。お相手に感謝されますよ。
+
+[fridolin-k1ee4d47b]
+zeigt: でも相手には良い応手があります：#。
+fridolin: でも相手には良い応手があります。
 
 [fridolin-k753e80cb]
 fridolin: 一見よさそうに見える。
@@ -18590,42 +18866,6 @@ fridolin: 相手の応手のあとでも大丈夫。もう1手先まで読むと
 
 [fridolin-k30fc673a]
 fridolin: アイデアは正しい。でも、その前に別のことが必要だ。
-
-[fridolin-k3fe27724]
-fridolin: 交換が始まりになることもある。相手が取り返したら、何を取れる？
-
-[fridolin-k08d1175e]
-fridolin: よく見て。チェックをかけられます。
-
-[fridolin-k41ecf32a]
-fridolin: よく見て。取れる駒があります。
-
-[fridolin-k24969ca2]
-fridolin: 答えを見せましょうか？一手ずつ一緒に見ていきます。
-
-[fridolin-k28e7a45d]
-fridolin: キングがまだ逃げられるマスを数えましょう。
-
-[fridolin-k0a99a15f]
-fridolin: 相手のどの駒が守られていませんか？
-
-[fridolin-kd542f926]
-fridolin: 相手のどの駒を攻撃したり取ったりできますか？
-
-[fridolin-ke242ab97]
-fridolin: 自分のどの駒が攻撃されていますか？
-
-[fridolin-ka327d75a]
-fridolin: 相手が必ず応じなければならない狙いを作る手はどれですか？
-
-[fridolin-kf1c1bbe9]
-fridolin: そのマスでお互い何回取れるか数えましょう。
-
-[fridolin-k830e7047]
-fridolin: それぞれの駒にとって一番良いマスを探しましょう。
-
-[fridolin-k12b71290]
-fridolin: ポーンが最終段まで進むのに何手必要ですか？
 
 [fridolin-k9243f77a]
 fridolin: ところがここではメイトが可能でした。
@@ -18765,9 +19005,9 @@ fridolin: 最終段に近いポーンはとても強力です。
 [fridolin-kdd6b32e8]
 fridolin: 指す前にチェック、駒取り、狙いを確認しましょう。
 
-[fridolin-k8d25c61e]
-zeigt: 練習での手：#。
-fridolin: 今度の手は、
+[fridolin-k510bcc01]
+zeigt: これで終わりです：#。
+fridolin: これで終わりです。
 
 [fridolin-k6c2e1736]
 fridolin: 正解！
@@ -20493,8 +20733,14 @@ irina: 手数が多すぎます。
 [irina-k52cbd4bc]
 irina: よし。無駄がない。
 
+[irina-k883db147]
+irina: きれい。私でもそう指した。
+
 [irina-k4fe6ac20]
 irina: 正解。まず確かめてから指すこと。
+
+[irina-k31f711fb]
+irina: 正解。次は一回で。
 
 [irina-k62700463]
 irina: 助けありで正解。大会では誰も助けない。
@@ -21272,9 +21518,6 @@ irina: 相手は取り返すが、渡すより多くを得る。
 [irina-kabb13627]
 irina: 守りがないので取り返されません。
 
-[irina-k0eddb6a5]
-irina: なるほど、それでもよさそうですね。
-
 [irina-k47671696]
 irina: あなたの手を確認しています…
 
@@ -21316,29 +21559,123 @@ irina: これで駒が一つ働き出したね。
 zeigt: #と#を比べよう。相手はそれぞれどう応じる？
 irina: 二つの手を比べてみよう。相手はそれぞれどう応じるかな？
 
-[irina-kacb68657]
-irina: 読み切って。チェックメイトにできる？
+[irina-k84d962ac]
+irina: ここには詰みがある。最後まで読んで。
 
-[irina-k9e660bb9]
-irina: ここで何を得られる？
+[irina-kb3edbaca]
+irina: 一手詰め。探して。
 
-[irina-k06efdca9]
-irina: 相手は何に応じるしかない？それで一手得よ。
+[irina-k681dab85]
+irina: 何か得できる。見つけて。
 
-[irina-k1e41496e]
-irina: 何もしなければ相手はどう来る？狙いは何？
+[irina-kd06ac056]
+irina: 弱点がある。突いて。
 
-[irina-kc8c62336]
-irina: 交換を読み切って。得になる？
+[irina-k2a23e0aa]
+irina: 何かを狙って。相手は受けるしかない。主導権はあなたに。
 
-[irina-k55ea823b]
-irina: 今以上に働ける駒はどれ？
+[irina-kf86dc8b8]
+irina: 何が狙われている？まず答えて、それから指す。
 
-[irina-k928c471e]
-irina: 手数を数えて。どのポーンが突破できる？
+[irina-kf137096b]
+irina: 交換を読み切って。そのあと良いのはどちら？
 
-[irina-k88787058]
-irina: どの二手を読む？
+[irina-kc241b362]
+irina: 働きの足りない駒がある。仕事を与えて。
+
+[irina-k58a61ade]
+irina: 通るポーンがある。手数を数えて。
+
+[irina-k1e69b6f5]
+irina: 二つの手を比べて。それから決める。
+
+[irina-kdafa37f6]
+irina: 逃げ道を数えて。それから奪う。
+
+[irina-k17d537b4]
+irina: 相手の駒がひとつ浮いている。どれ？
+
+[irina-kad38fb87]
+irina: 標的を見つけて。それから攻める。
+
+[irina-kef171e99]
+irina: 駒がひとつ攻撃されている。救って。
+
+[irina-k41e90610]
+irina: チェックか狙い。それ以外は遅すぎる。
+
+[irina-k1bd638c0]
+irina: 双方が何回取れるか数えて。それでわかる。
+
+[irina-k45956d65]
+irina: 一番働けるマスを探して。
+
+[irina-kae3496cf]
+irina: 数えて。クイーンまであと何手？
+
+[irina-k97397f4a]
+irina: チェックして。ただし正しいものを。
+
+[irina-k326e38a1]
+irina: 取るのが正しい。問題は何を取るか。
+
+[irina-kb20e70f3]
+irina: 取り返して。すぐに。
+
+[irina-kc04f623c]
+irina: もう十分探した。見せようか？
+
+[irina-k4cab0785]
+irina: 違う。もう一度。
+
+[irina-k4fe70d95]
+irina: 足りない。もっとよく見て。
+
+[irina-k89812f98]
+irina: 対局と同じミス。別の手を探して。
+
+[irina-k7baa4088]
+irina: そこは駒損になる。探し続けて。
+
+[irina-k4c5ffa38]
+irina: まず交換。それから一撃。
+
+[irina-k51d8fba0]
+irina: 正解。覚えておいて。
+
+[irina-kcfe404f8]
+irina: それも良い。正解とする。
+
+[irina-k97b4c4ea]
+irina: この駒。あとは正しいマスだけ。
+
+[irina-kaef2a90e]
+irina: 正解。続けて。
+
+[irina-kdcd93e9a]
+irina: そのあと詰み。まずキングを守って。
+
+[irina-ka019786d]
+irina: 相手の応手を見落としている。
+
+[irina-k7e499785]
+irina: 早すぎる。相手にも手番がある。
+
+[irina-k3988a402]
+irina: クイーンが浮いている。指し直して。
+
+[irina-ke95238d3]
+irina: ルークが浮いている。指し直して。
+
+[irina-k4cb3b916]
+irina: ビショップが浮いている。指し直して。
+
+[irina-k113b58bb]
+irina: ナイトが浮いている。指し直して。
+
+[irina-k71e5f193]
+zeigt: でも相手には良い応手があります：#。
+irina: でも相手には良い応手があります。
 
 [irina-k984c4e53]
 irina: 一見よさそうに見える。
@@ -21348,42 +21685,6 @@ irina: 相手の応手のあとでも大丈夫。もう1手先まで読むと、
 
 [irina-k341880d2]
 irina: アイデアは正しい。でも、その前に別のことが必要だ。
-
-[irina-k2ceea0ac]
-irina: 交換が始まりになることもある。相手が取り返したら、何を取れる？
-
-[irina-k11ba94a6]
-irina: よく見て。チェックをかけられます。
-
-[irina-k620c6552]
-irina: よく見て。取れる駒があります。
-
-[irina-kf13e1a5a]
-irina: 答えを見せましょうか？一手ずつ一緒に見ていきます。
-
-[irina-ke4a41215]
-irina: キングがまだ逃げられるマスを数えましょう。
-
-[irina-kba30f997]
-irina: 相手のどの駒が守られていませんか？
-
-[irina-k06e440ee]
-irina: 相手のどの駒を攻撃したり取ったりできますか？
-
-[irina-k53376e9f]
-irina: 自分のどの駒が攻撃されていますか？
-
-[irina-k78eaec52]
-irina: 相手が必ず応じなければならない狙いを作る手はどれですか？
-
-[irina-k80a57ba1]
-irina: そのマスでお互い何回取れるか数えましょう。
-
-[irina-kadd6ed4f]
-irina: それぞれの駒にとって一番良いマスを探しましょう。
-
-[irina-k891b4c68]
-irina: ポーンが最終段まで進むのに何手必要ですか？
 
 [irina-k0e639022]
 irina: ところがここではメイトが可能でした。
@@ -21523,9 +21824,9 @@ irina: 最終段に近いポーンはとても強力です。
 [irina-k57344700]
 irina: 指す前にチェック、駒取り、狙いを確認しましょう。
 
-[irina-k19644046]
-zeigt: 練習での手：#。
-irina: 今度の手は、
+[irina-k596616b9]
+zeigt: これで終わりです：#。
+irina: これで終わりです。
 
 [irina-k15ad2ebe]
 irina: 正解！

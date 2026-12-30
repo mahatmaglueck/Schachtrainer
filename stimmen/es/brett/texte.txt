@@ -2045,11 +2045,11 @@ gustav: [warmly] ¿Qué cambió la última jugada?
 [gustav-k9604b675]
 gustav: [warmly] ¿Qué te amenaza?
 
-[gustav-k3c17d4cf]
-gustav: [warmly] ¿Qué piezas están sin defensa?
+[gustav-kb0683201]
+gustav: [warmly] ¿Qué piezas no vigila nadie ahora mismo?
 
-[gustav-k1fe0fc90]
-gustav: [warmly] ¿Qué jaques, capturas y amenazas hay?
+[gustav-k60397503]
+gustav: [warmly] ¿Dónde puedes dar jaque, capturar o atacar algo?
 
 [gustav-kf3f1be26]
 gustav: [warmly] ¿Qué puede hacer tu rival después?
@@ -2057,8 +2057,8 @@ gustav: [warmly] ¿Qué puede hacer tu rival después?
 [gustav-kbc2b84aa]
 gustav: [warmly] ¿Puedes dar mate ahora?
 
-[gustav-k5e5338af]
-gustav: [warmly] ¿Dónde amenazan mate en una?
+[gustav-k6f03dfab]
+gustav: [warmly] ¿Dónde podría darte mate tu rival en la próxima jugada?
 
 [gustav-k57967958]
 gustav: [warmly] ¿Qué cambió con la última jugada?
@@ -2075,8 +2075,8 @@ gustav: [warmly] ¿Cómo podría responder mi rival?
 [gustav-k2ea58f1c]
 gustav: [warmly] ¿Es segura mi jugada después?
 
-[gustav-k13ff451e]
-gustav: [warmly] ¿Qué es distinto ahora que antes de la jugada?
+[gustav-kcd0b53d2]
+gustav: [warmly] Escucha: ¿qué ha cambiado desde hace un momento?
 
 [gustav-k025f2d73]
 zeigt: Tras # ¿qué jugadas rivales llegan a # ahora libre ?
@@ -2093,72 +2093,72 @@ gustav: [warmly] ¿Qué ha cambiado esa jugada?
 [gustav-kcc0fad23]
 gustav: [warmly] Imagina la jugada. ¿Qué cambia después?
 
-[gustav-k83e3eb17]
-gustav: [warmly] Imagina la columna a. Mi jugada acaba ahí.
+[gustav-k489d237b]
+gustav: [warmly] Mira la columna a. Ahí es donde tiene que ir la pieza.
 
-[gustav-k03543d98]
-gustav: [warmly] Imagina la columna b. Mi jugada acaba ahí.
+[gustav-ka22c9afe]
+gustav: [warmly] Mira la columna b. Ahí es donde tiene que ir la pieza.
 
-[gustav-k250c7f71]
-gustav: [warmly] Imagina la columna c. Mi jugada acaba ahí.
+[gustav-k6251f4d1]
+gustav: [warmly] Mira la columna c. Ahí es donde tiene que ir la pieza.
 
-[gustav-k9ca4d5da]
-gustav: [warmly] Imagina la columna d. Mi jugada acaba ahí.
+[gustav-kc9ea3404]
+gustav: [warmly] Mira la columna d. Ahí es donde tiene que ir la pieza.
 
-[gustav-k2bbc6f4b]
-gustav: [warmly] Imagina la columna e. Mi jugada acaba ahí.
+[gustav-k8a7d43bf]
+gustav: [warmly] Mira la columna e. Ahí es donde tiene que ir la pieza.
 
-[gustav-k566e78cc]
-gustav: [warmly] Imagina la columna f. Mi jugada acaba ahí.
+[gustav-k0803a112]
+gustav: [warmly] Mira la columna f. Ahí es donde tiene que ir la pieza.
 
-[gustav-k7f397455]
-gustav: [warmly] Imagina la columna g. Mi jugada acaba ahí.
+[gustav-ke9d31eb5]
+gustav: [warmly] Mira la columna g. Ahí es donde tiene que ir la pieza.
 
-[gustav-k3f341f0e]
-gustav: [warmly] Imagina la columna h. Mi jugada acaba ahí.
+[gustav-k81f25978]
+gustav: [warmly] Mira la columna h. Ahí es donde tiene que ir la pieza.
 
-[gustav-kc4c6bf93]
-gustav: [warmly] Mi jugada da jaque. ¿Cómo puede responder el rey?
+[gustav-kdcbaafbf]
+gustav: [warmly] Empieza con un jaque. ¿Adónde puede ir entonces el rey?
 
-[gustav-k94887827]
-gustav: [warmly] Yo capturaría. ¿Qué sigue defendido después?
+[gustav-kcf84135b]
+gustav: [warmly] Yo capturaría algo aquí. ¿Ya ves el qué?
 
-[gustav-k2679e77d]
-gustav: [warmly] Mi jugada no captura ni da jaque. ¿Qué cambia?
+[gustav-k4eebdac7]
+gustav: [warmly] Se busca una jugada muy tranquila. ¿Qué pieza puede ayudar más?
 
 [gustav-k897ec6eb]
 zeigt: Mueve la pieza de #.
 gustav: [warmly] Le toca a esta pieza.
 
-[gustav-k2ec7c773]
-zeigt: Al rey le quedan # casillas de escape. ¿Qué jaque se las quita todas?
+[gustav-k70cd0951]
+zeigt: Al rey aún le quedan # casillas. ¿Qué jaque se las quita todas?
 gustav: [warmly] Al rey aún le quedan casillas de fuga. ¿Qué jaque se las quita todas?
 
-[gustav-k5e574460]
-gustav: [warmly] El rey ya no tiene casilla de escape. ¿Qué jaque no puede parar nadie?
+[gustav-k1ba23058]
+gustav: [warmly] El rey ya no puede ir a ninguna parte. Solo falta el jaque.
 
-[gustav-k8a75b226]
-gustav: [warmly] Al rey le queda exactamente una casilla de escape. ¿Qué jaque se la quita?
+[gustav-k3d431134]
+gustav: [warmly] Al rey solo le queda una casilla. ¿Qué jaque se la quita?
 
-[gustav-k176c1f4e]
-zeigt: Tras # llega # y es mate.
-gustav: [warmly] Después viene un jaque, y es mate.
+[gustav-k9f3788e6]
+zeigt: Tras # llega #, y es mate.
+gustav: [warmly] Después tu rival te da mate.
 
-[gustav-k9ef0c873]
-zeigt: Tras # llega #. Se pierde la dama de #.
-gustav: [warmly] Tu rival tiene una respuesta fuerte. Se pierde la dama.
+[gustav-k33afedeb]
+zeigt: Tras # llega #, y adiós a tu dama.
+gustav: [warmly] Después tu rival captura, y adiós a tu dama.
 
-[gustav-k70431dbe]
-zeigt: Tras # llega #. Se pierde la torre de #.
-gustav: [warmly] Tu rival tiene una respuesta fuerte. Se pierde la torre.
+[gustav-k7a3ca878]
+zeigt: Tras # llega #, y adiós a tu torre.
+gustav: [warmly] Después tu rival captura, y adiós a tu torre.
 
-[gustav-kb28436e8]
-zeigt: Tras # llega #. Se pierde el alfil de #.
-gustav: [warmly] Tu rival tiene una respuesta fuerte. Se pierde el alfil.
+[gustav-k76dd0ba0]
+zeigt: Tras # llega #, y adiós a tu alfil.
+gustav: [warmly] Después tu rival captura, y adiós a tu alfil.
 
-[gustav-ka6efd16a]
-zeigt: Tras # llega #. Se pierde el caballo de #.
-gustav: [warmly] Tu rival tiene una respuesta fuerte. Se pierde el caballo.
+[gustav-kbc154d72]
+zeigt: Tras # llega #, y adiós a tu caballo.
+gustav: [warmly] Después tu rival captura, y adiós a tu caballo.
 
 [gustav-kce0ee6fe]
 gustav: [warmly] A partir de aquí sigues tu propio camino. Después de la partida te enseño qué jugaron aquí los grandes maestros.
@@ -2267,11 +2267,11 @@ erna: [warmly] ¿Qué cambió la última jugada?
 [erna-kb717cd13]
 erna: [warmly] ¿Qué te amenaza?
 
-[erna-kd7d87421]
-erna: [warmly] ¿Qué piezas están sin defensa?
+[erna-k8fa68763]
+erna: [warmly] ¿Qué piezas no vigila nadie ahora mismo?
 
-[erna-k8ea013ca]
-erna: [warmly] ¿Qué jaques, capturas y amenazas hay?
+[erna-k0b827d1d]
+erna: [warmly] ¿Dónde puedes dar jaque, capturar o atacar algo?
 
 [erna-k87a05624]
 erna: [warmly] ¿Qué puede hacer tu rival después?
@@ -2279,8 +2279,8 @@ erna: [warmly] ¿Qué puede hacer tu rival después?
 [erna-k3915f7cc]
 erna: [warmly] ¿Puedes dar mate ahora?
 
-[erna-k5fb5c2f9]
-erna: [warmly] ¿Dónde amenazan mate en una?
+[erna-k8843bcdd]
+erna: [warmly] ¿Dónde podría darte mate tu rival en la próxima jugada?
 
 [erna-kac775886]
 erna: [warmly] ¿Qué cambió con la última jugada?
@@ -2297,14 +2297,14 @@ erna: [warmly] ¿Cómo podría responder mi rival?
 [erna-k2e63594e]
 erna: [warmly] ¿Es segura mi jugada después?
 
-[erna-kb4ef68c0]
-erna: [warmly] ¿Quién podría capturar tu pieza después?
+[erna-k8d5f530f]
+erna: [warmly] ¿Quién podría quitarte la pieza después, cariño?
 
-[erna-k59a2d0b3]
-erna: [warmly] ¿Quién podría capturar tu torre después?
+[erna-k3f4bc21e]
+erna: [warmly] ¿Quién podría quitarte la torre después, cariño?
 
-[erna-kb5cec16a]
-erna: [warmly] ¿Quién podría capturar tu dama después?
+[erna-k96f7dbd3]
+erna: [warmly] ¿Quién podría quitarte la dama después, cariño?
 
 [erna-kbcba1de4]
 zeigt: Tras #, ¿puede tu rival capturar en #?
@@ -2317,48 +2317,48 @@ erna: [warmly] ¿Desde dónde atacan ahora al rey?
 [erna-k060290b6]
 erna: [warmly] Con calma, cariño. ¿Qué ataca tu rival?
 
-[erna-k30bcf4c1]
-erna: [warmly] Mi jugada da jaque. ¿Cómo puede responder el rey?
+[erna-kfcc79ee9]
+erna: [warmly] Empieza con un jaque. ¿Adónde puede ir entonces el rey?
 
-[erna-k349f2805]
-erna: [warmly] Yo capturaría. ¿Qué sigue defendido después?
+[erna-kc543aeb5]
+erna: [warmly] Yo capturaría algo aquí. ¿Ya ves el qué?
 
-[erna-k51a09187]
-erna: [warmly] Mi jugada no captura ni da jaque. ¿Qué cambia?
+[erna-kec8b8b75]
+erna: [warmly] Se busca una jugada muy tranquila. ¿Qué pieza puede ayudar más?
 
 [erna-k5d5fede1]
 zeigt: Mueve la pieza de #.
 erna: [warmly] Le toca a esta pieza.
 
-[erna-k9a5f7e05]
-zeigt: Al rey le quedan # casillas de escape. ¿Qué jaque se las quita todas?
+[erna-k79003703]
+zeigt: Al rey aún le quedan # casillas. ¿Qué jaque se las quita todas?
 erna: [warmly] Al rey aún le quedan casillas de fuga. ¿Qué jaque se las quita todas?
 
-[erna-kd62f091a]
-erna: [warmly] El rey ya no tiene casilla de escape. ¿Qué jaque no puede parar nadie?
+[erna-ke499798a]
+erna: [warmly] El rey ya no puede ir a ninguna parte. Solo falta el jaque.
 
-[erna-k04254ab0]
-erna: [warmly] Al rey le queda exactamente una casilla de escape. ¿Qué jaque se la quita?
+[erna-kdd290646]
+erna: [warmly] Al rey solo le queda una casilla. ¿Qué jaque se la quita?
 
-[erna-k1e62b714]
-zeigt: Tras # llega # y es mate.
-erna: [warmly] Después viene un jaque, y es mate.
+[erna-kfc6a1d18]
+zeigt: Tras # llega #, y es mate.
+erna: [warmly] Después tu rival te da mate.
 
-[erna-k8ee72065]
-zeigt: Tras # llega #. Se pierde la dama de #.
-erna: [warmly] Tu rival tiene una respuesta fuerte. Se pierde la dama.
+[erna-k3ea14589]
+zeigt: Tras # llega #, y adiós a tu dama.
+erna: [warmly] Después tu rival captura, y adiós a tu dama.
 
-[erna-k9bf3b950]
-zeigt: Tras # llega #. Se pierde la torre de #.
-erna: [warmly] Tu rival tiene una respuesta fuerte. Se pierde la torre.
+[erna-kae4841fe]
+zeigt: Tras # llega #, y adiós a tu torre.
+erna: [warmly] Después tu rival captura, y adiós a tu torre.
 
-[erna-kb0b7e1a2]
-zeigt: Tras # llega #. Se pierde el alfil de #.
-erna: [warmly] Tu rival tiene una respuesta fuerte. Se pierde el alfil.
+[erna-kf9932d66]
+zeigt: Tras # llega #, y adiós a tu alfil.
+erna: [warmly] Después tu rival captura, y adiós a tu alfil.
 
-[erna-kd1a30b1c]
-zeigt: Tras # llega #. Se pierde el caballo de #.
-erna: [warmly] Tu rival tiene una respuesta fuerte. Se pierde el caballo.
+[erna-ke71e4cb8]
+zeigt: Tras # llega #, y adiós a tu caballo.
+erna: [warmly] Después tu rival captura, y adiós a tu caballo.
 
 [erna-k8226c654]
 erna: [warmly] A partir de aquí sigues tu propio camino. Después de la partida te enseño qué jugaron aquí los grandes maestros.
@@ -2467,11 +2467,11 @@ theo: [calmly] ¿Qué cambió la última jugada?
 [theo-kd990cf6d]
 theo: [calmly] ¿Qué te amenaza?
 
-[theo-kd1499ba7]
-theo: [calmly] ¿Qué piezas están sin defensa?
+[theo-k4f948799]
+theo: [calmly] ¿Qué piezas no vigila nadie ahora mismo?
 
-[theo-k7a287ba8]
-theo: [calmly] ¿Qué jaques, capturas y amenazas hay?
+[theo-k9192a8db]
+theo: [calmly] ¿Dónde puedes dar jaque, capturar o atacar algo?
 
 [theo-k385cb55e]
 theo: [calmly] ¿Qué puede hacer tu rival después?
@@ -2479,8 +2479,8 @@ theo: [calmly] ¿Qué puede hacer tu rival después?
 [theo-ke1987232]
 theo: [calmly] ¿Puedes dar mate ahora?
 
-[theo-k2794d9a7]
-theo: [calmly] ¿Dónde amenazan mate en una?
+[theo-ke79a6193]
+theo: [calmly] ¿Dónde podría darte mate tu rival en la próxima jugada?
 
 [theo-k2ca3d430]
 theo: [calmly] ¿Qué cambió con la última jugada?
@@ -2497,11 +2497,11 @@ theo: [calmly] ¿Cómo podría responder mi rival?
 [theo-kdd3190a4]
 theo: [calmly] ¿Es segura mi jugada después?
 
-[theo-kdaaf8981]
-theo: [calmly] ¿Qué jugadas comprobarías?
+[theo-kd0272756]
+theo: [calmly] ¿Qué jugadas se te ocurren aquí?
 
-[theo-ke6e3ab93]
-theo: [calmly] ¿Qué dos jugadas comprobarías?
+[theo-kbee08674]
+theo: [calmly] ¿Qué dos jugadas te gustan más aquí?
 
 [theo-ka056b9f1]
 zeigt: Tras #, revisa primero los jaques rivales.
@@ -2514,48 +2514,48 @@ theo: [calmly] ¿Qué otros jaques había?
 [theo-kf97be1a2]
 theo: [calmly] Busca primero jaques y capturas.
 
-[theo-k36cd5b8b]
-theo: [calmly] Mi jugada da jaque. ¿Cómo puede responder el rey?
+[theo-kc3a98257]
+theo: [calmly] Empieza con un jaque. ¿Adónde puede ir entonces el rey?
 
-[theo-k8c7d67ff]
-theo: [calmly] Yo capturaría. ¿Qué sigue defendido después?
+[theo-k21975b33]
+theo: [calmly] Yo capturaría algo aquí. ¿Ya ves el qué?
 
-[theo-k6ac4a615]
-theo: [calmly] Mi jugada no captura ni da jaque. ¿Qué cambia?
+[theo-kec318b4f]
+theo: [calmly] Se busca una jugada muy tranquila. ¿Qué pieza puede ayudar más?
 
 [theo-kf9d319f3]
 zeigt: Mueve la pieza de #.
 theo: [calmly] Le toca a esta pieza.
 
-[theo-kff0e6e6b]
-zeigt: Al rey le quedan # casillas de escape. ¿Qué jaque se las quita todas?
+[theo-k540f6b99]
+zeigt: Al rey aún le quedan # casillas. ¿Qué jaque se las quita todas?
 theo: [calmly] Al rey aún le quedan casillas de fuga. ¿Qué jaque se las quita todas?
 
-[theo-k31155cc8]
-theo: [calmly] El rey ya no tiene casilla de escape. ¿Qué jaque no puede parar nadie?
+[theo-k6c5cb460]
+theo: [calmly] El rey ya no puede ir a ninguna parte. Solo falta el jaque.
 
-[theo-k392c404e]
-theo: [calmly] Al rey le queda exactamente una casilla de escape. ¿Qué jaque se la quita?
+[theo-kcb2011ac]
+theo: [calmly] Al rey solo le queda una casilla. ¿Qué jaque se la quita?
 
-[theo-kde2b9ea6]
-zeigt: Tras # llega # y es mate.
-theo: [calmly] Después viene un jaque, y es mate.
+[theo-ka31838fe]
+zeigt: Tras # llega #, y es mate.
+theo: [calmly] Después tu rival te da mate.
 
-[theo-k95daf22b]
-zeigt: Tras # llega #. Se pierde la dama de #.
-theo: [calmly] Tu rival tiene una respuesta fuerte. Se pierde la dama.
+[theo-k859304e3]
+zeigt: Tras # llega #, y adiós a tu dama.
+theo: [calmly] Después tu rival captura, y adiós a tu dama.
 
-[theo-k1e156b86]
-zeigt: Tras # llega #. Se pierde la torre de #.
-theo: [calmly] Tu rival tiene una respuesta fuerte. Se pierde la torre.
+[theo-k1ae39640]
+zeigt: Tras # llega #, y adiós a tu torre.
+theo: [calmly] Después tu rival captura, y adiós a tu torre.
 
-[theo-ka9d25810]
-zeigt: Tras # llega #. Se pierde el alfil de #.
-theo: [calmly] Tu rival tiene una respuesta fuerte. Se pierde el alfil.
+[theo-kfe74ff48]
+zeigt: Tras # llega #, y adiós a tu alfil.
+theo: [calmly] Después tu rival captura, y adiós a tu alfil.
 
-[theo-k46ef1312]
-zeigt: Tras # llega #. Se pierde el caballo de #.
-theo: [calmly] Tu rival tiene una respuesta fuerte. Se pierde el caballo.
+[theo-k5c2a437a]
+zeigt: Tras # llega #, y adiós a tu caballo.
+theo: [calmly] Después tu rival captura, y adiós a tu caballo.
 
 [theo-k6ca46ed6]
 theo: [calmly] A partir de aquí sigues tu propio camino. Después de la partida te enseño qué jugaron aquí los grandes maestros.
@@ -2664,11 +2664,11 @@ fridolin: [dryly] ¿Qué cambió la última jugada?
 [fridolin-k7034ef02]
 fridolin: [dryly] ¿Qué le amenaza?
 
-[fridolin-k0a457a56]
-fridolin: [dryly] ¿Qué piezas están sin defensa?
+[fridolin-kf11c4656]
+fridolin: [dryly] ¿Qué piezas no vigila nadie ahora mismo?
 
-[fridolin-ke23e9d45]
-fridolin: [dryly] ¿Qué jaques, capturas y amenazas tiene usted?
+[fridolin-k82e1a9d2]
+fridolin: [dryly] ¿Dónde puede usted dar jaque, capturar o atacar algo?
 
 [fridolin-k387e2a74]
 fridolin: [dryly] ¿Qué puede hacer su rival después?
@@ -2676,8 +2676,8 @@ fridolin: [dryly] ¿Qué puede hacer su rival después?
 [fridolin-k1e207dd4]
 fridolin: [dryly] ¿Puede dar mate ahora?
 
-[fridolin-ka68e305f]
-fridolin: [dryly] ¿Dónde le amenazan mate en una?
+[fridolin-kf5f3ccff]
+fridolin: [dryly] ¿Dónde podría darle mate su rival en la próxima jugada?
 
 [fridolin-k756ac635]
 fridolin: [dryly] ¿Qué cambió con la última jugada?
@@ -2694,8 +2694,8 @@ fridolin: [dryly] ¿Cómo podría responder mi rival?
 [fridolin-k2639bd35]
 fridolin: [dryly] ¿Es segura mi jugada después?
 
-[fridolin-k5cbfc39e]
-fridolin: [dryly] ¿Qué respuesta podría refutar su plan?
+[fridolin-k6f06818c]
+fridolin: [dryly] ¿Qué tendría su rival en contra de su plan?
 
 [fridolin-kee9f639f]
 zeigt: ¿Qué alternativas a # tenía con la misma pieza?
@@ -2704,10 +2704,6 @@ fridolin: [dryly] ¿Qué alternativas tenía con la misma pieza?
 [fridolin-kf4cb074b]
 zeigt: ¿Por qué es mate #?
 fridolin: [dryly] ¿Por qué es mate?
-
-[fridolin-k2ff905f3]
-zeigt: Con # dejó pasar un mate.
-fridolin: [dryly] Se le escapó un mate.
 
 [fridolin-k5cb1467a]
 zeigt: Su jugada permite mate con #.
@@ -2724,55 +2720,55 @@ fridolin: [dryly] ¿Qué responde su rival a esta jugada?
 [fridolin-k7f72885b]
 fridolin: [dryly] ¿Qué jugadas merecen considerarse aquí?
 
-[fridolin-kc4553fa7]
-zeigt: La pieza tiene exactamente # movimientos legales. ¿Cuál elige usted?
-fridolin: [dryly] La pieza buscada tiene varias jugadas. ¿Cuál elige?
+[fridolin-k57d960ff]
+zeigt: La pieza correcta tiene # jugadas para elegir. Una de ellas sirve.
+fridolin: [dryly] La pieza correcta tiene varias jugadas para elegir. Una de ellas sirve.
 
-[fridolin-k07817918]
-fridolin: [dryly] La pieza buscada solo tiene un movimiento legal. ¿Cuál es?
+[fridolin-ked083558]
+fridolin: [dryly] La pieza correcta solo tiene una jugada. Eso facilita la búsqueda.
 
-[fridolin-kac7fcd5e]
-fridolin: [dryly] Mi jugada da jaque. ¿Cómo puede responder el rey?
+[fridolin-k37225db2]
+fridolin: [dryly] Empieza con un jaque. ¿Adónde puede ir entonces el rey?
 
-[fridolin-k80fad5a4]
-fridolin: [dryly] Yo capturaría. ¿Qué sigue defendido después?
+[fridolin-k0f80bdf8]
+fridolin: [dryly] Yo capturaría algo aquí. ¿Ya ves el qué?
 
-[fridolin-k47b81fde]
-fridolin: [dryly] Mi jugada no captura ni da jaque. ¿Qué cambia?
+[fridolin-k83b55268]
+fridolin: [dryly] Se busca una jugada muy tranquila. ¿Qué pieza puede ayudar más?
 
 [fridolin-k0f474e54]
 zeigt: Mueve la pieza de #.
 fridolin: [dryly] Le toca a esta pieza.
 
-[fridolin-k55f953ae]
-zeigt: Al rey le quedan # casillas de escape. ¿Qué jaque se las quita todas?
+[fridolin-k1e10ed76]
+zeigt: Al rey aún le quedan # casillas. ¿Qué jaque se las quita todas?
 fridolin: [dryly] Al rey aún le quedan casillas de fuga. ¿Qué jaque se las quita todas?
 
-[fridolin-k928e3573]
-fridolin: [dryly] El rey ya no tiene casilla de escape. ¿Qué jaque no puede parar nadie?
+[fridolin-k445d74b1]
+fridolin: [dryly] El rey ya no puede ir a ninguna parte. Solo falta el jaque.
 
-[fridolin-kb14ca2e1]
-fridolin: [dryly] Al rey le queda exactamente una casilla de escape. ¿Qué jaque se la quita?
+[fridolin-k8e3a0495]
+fridolin: [dryly] Al rey solo le queda una casilla. ¿Qué jaque se la quita?
 
-[fridolin-k6a93cc77]
-zeigt: Tras # llega # y es mate.
-fridolin: [dryly] Después viene un jaque, y es mate.
+[fridolin-k67b0c3d9]
+zeigt: Tras # llega #, y es mate.
+fridolin: [dryly] Después tu rival te da mate.
 
-[fridolin-kd86ad3be]
-zeigt: Tras # llega #. Se pierde la dama de #.
-fridolin: [dryly] Tu rival tiene una respuesta fuerte. Se pierde la dama.
+[fridolin-k9626a9b2]
+zeigt: Tras # llega #, y adiós a tu dama.
+fridolin: [dryly] Después tu rival captura, y adiós a tu dama.
 
-[fridolin-ka3b282e1]
-zeigt: Tras # llega #. Se pierde la torre de #.
-fridolin: [dryly] Tu rival tiene una respuesta fuerte. Se pierde la torre.
+[fridolin-k434d952b]
+zeigt: Tras # llega #, y adiós a tu torre.
+fridolin: [dryly] Después tu rival captura, y adiós a tu torre.
 
-[fridolin-k5952fc67]
-zeigt: Tras # llega #. Se pierde el alfil de #.
-fridolin: [dryly] Tu rival tiene una respuesta fuerte. Se pierde el alfil.
+[fridolin-k0f3a4e53]
+zeigt: Tras # llega #, y adiós a tu alfil.
+fridolin: [dryly] Después tu rival captura, y adiós a tu alfil.
 
-[fridolin-kab4f1d05]
-zeigt: Tras # llega #. Se pierde el caballo de #.
-fridolin: [dryly] Tu rival tiene una respuesta fuerte. Se pierde el caballo.
+[fridolin-k4d55ed49]
+zeigt: Tras # llega #, y adiós a tu caballo.
+fridolin: [dryly] Después tu rival captura, y adiós a tu caballo.
 
 [fridolin-k652f0c6b]
 fridolin: [dryly] A partir de aquí sigues tu propio camino. Después de la partida te enseño qué jugaron aquí los grandes maestros.
@@ -2877,11 +2873,11 @@ irina: [coolly] ¿Qué cambió la última jugada?
 [irina-kdff48752]
 irina: [coolly] ¿Qué te amenaza?
 
-[irina-k9f41ffce]
-irina: [coolly] ¿Qué piezas están sin defensa?
+[irina-k26f8458e]
+irina: [coolly] ¿Qué piezas no vigila nadie ahora mismo?
 
-[irina-kd6ea4405]
-irina: [coolly] ¿Qué jaques, capturas y amenazas hay?
+[irina-k237f2594]
+irina: [coolly] ¿Dónde puedes dar jaque, capturar o atacar algo?
 
 [irina-k8faa5803]
 irina: [coolly] ¿Qué puede hacer tu rival después?
@@ -2889,8 +2885,8 @@ irina: [coolly] ¿Qué puede hacer tu rival después?
 [irina-k3bc328d9]
 irina: [coolly] ¿Puedes dar mate ahora?
 
-[irina-k11b2a20c]
-irina: [coolly] ¿Dónde amenazan mate en una?
+[irina-k5a4cd7a2]
+irina: [coolly] ¿Dónde podría darte mate tu rival en la próxima jugada?
 
 [irina-k5582744d]
 irina: [coolly] ¿Qué cambió con la última jugada?
@@ -2907,11 +2903,11 @@ irina: [coolly] ¿Cómo podría responder mi rival?
 [irina-k4eb4b55d]
 irina: [coolly] ¿Es segura mi jugada después?
 
-[irina-k99426aba]
-irina: [coolly] ¿Qué posición quieres tener tras tu jugada?
+[irina-k6c1482ec]
+irina: [coolly] Sigue calculando. ¿Cómo debe quedar el tablero?
 
-[irina-k2dbd748f]
-irina: [coolly] ¿Qué posición quieres tener tras el cambio?
+[irina-kcdd21b44]
+irina: [coolly] Calcula el cambio hasta el final. ¿Qué queda en el tablero?
 
 [irina-k39c80db0]
 zeigt: Calcula las respuestas a #. ¿Cuántas jugadas legales quedan?
@@ -2924,58 +2920,58 @@ irina: [coolly] ¿Había otra jugada de mate?
 [irina-k8d54117f]
 irina: [coolly] Calcula. ¿Cuál es la respuesta más fuerte?
 
-[irina-kbd935885]
-zeigt: Tras mi jugada quedan exactamente # respuestas legales. Cuéntalas.
-irina: [coolly] Tras mi jugada quedan pocas respuestas legales. Cuéntalas.
+[irina-kf972dfdc]
+zeigt: Tras la jugada correcta, a tu rival le quedan # respuestas. Cuéntalas.
+irina: [coolly] Tras la jugada correcta, a tu rival le quedan algunas respuestas. Cuéntalas.
 
-[irina-kc7270594]
-irina: [coolly] Tras mi jugada queda una sola respuesta legal. ¿Cuál?
+[irina-k08d71b00]
+irina: [coolly] Tras la jugada correcta, a tu rival solo le queda una respuesta. ¿Cuál?
 
-[irina-k9ee76992]
-irina: [coolly] Tras mi jugada no queda ninguna respuesta legal.
+[irina-ke3cb838d]
+irina: [coolly] Tras la jugada correcta, tu rival ya no tiene respuesta.
 
-[irina-kad4043f6]
-irina: [coolly] Mi jugada da jaque. ¿Cómo puede responder el rey?
+[irina-k99fe6aea]
+irina: [coolly] Empieza con un jaque. ¿Adónde puede ir entonces el rey?
 
-[irina-k4ff1903c]
-irina: [coolly] Yo capturaría. ¿Qué sigue defendido después?
+[irina-kf397ef90]
+irina: [coolly] Yo capturaría algo aquí. ¿Ya ves el qué?
 
-[irina-k67b4a9b6]
-irina: [coolly] Mi jugada no captura ni da jaque. ¿Qué cambia?
+[irina-k7ad3fe10]
+irina: [coolly] Se busca una jugada muy tranquila. ¿Qué pieza puede ayudar más?
 
 [irina-k6923c5bc]
 zeigt: Mueve la pieza de #.
 irina: [coolly] Le toca a esta pieza.
 
-[irina-k637d4326]
-zeigt: Al rey le quedan # casillas de escape. ¿Qué jaque se las quita todas?
+[irina-k387af9de]
+zeigt: Al rey aún le quedan # casillas. ¿Qué jaque se las quita todas?
 irina: [coolly] Al rey aún le quedan casillas de fuga. ¿Qué jaque se las quita todas?
 
-[irina-k91df173b]
-irina: [coolly] El rey ya no tiene casilla de escape. ¿Qué jaque no puede parar nadie?
+[irina-k04e7f899]
+irina: [coolly] El rey ya no puede ir a ninguna parte. Solo falta el jaque.
 
-[irina-ka97dfc29]
-irina: [coolly] Al rey le queda exactamente una casilla de escape. ¿Qué jaque se la quita?
+[irina-k1f6a382d]
+irina: [coolly] Al rey solo le queda una casilla. ¿Qué jaque se la quita?
 
-[irina-k7fbdbdef]
-zeigt: Tras # llega # y es mate.
-irina: [coolly] Después viene un jaque, y es mate.
+[irina-k2a0fd1b1]
+zeigt: Tras # llega #, y es mate.
+irina: [coolly] Después tu rival te da mate.
 
-[irina-k57563836]
-zeigt: Tras # llega #. Se pierde la dama de #.
-irina: [coolly] Tu rival tiene una respuesta fuerte. Se pierde la dama.
+[irina-k99f6c6ca]
+zeigt: Tras # llega #, y adiós a tu dama.
+irina: [coolly] Después tu rival captura, y adiós a tu dama.
 
-[irina-ka16c9d09]
-zeigt: Tras # llega #. Se pierde la torre de #.
-irina: [coolly] Tu rival tiene una respuesta fuerte. Se pierde la torre.
+[irina-k4f013693]
+zeigt: Tras # llega #, y adiós a tu torre.
+irina: [coolly] Después tu rival captura, y adiós a tu torre.
 
-[irina-kc3fd39af]
-zeigt: Tras # llega #. Se pierde el alfil de #.
-irina: [coolly] Tu rival tiene una respuesta fuerte. Se pierde el alfil.
+[irina-kbdc7f77b]
+zeigt: Tras # llega #, y adiós a tu alfil.
+irina: [coolly] Después tu rival captura, y adiós a tu alfil.
 
-[irina-kc97d338d]
-zeigt: Tras # llega #. Se pierde el caballo de #.
-irina: [coolly] Tu rival tiene una respuesta fuerte. Se pierde el caballo.
+[irina-ka1bf6b91]
+zeigt: Tras # llega #, y adiós a tu caballo.
+irina: [coolly] Después tu rival captura, y adiós a tu caballo.
 
 [irina-k16b85263]
 irina: [coolly] A partir de aquí sigues tu propio camino. Después de la partida te enseño qué jugaron aquí los grandes maestros.
@@ -3097,9 +3093,9 @@ gustav: [warmly] Tu error:
 zeigt: Impreciso: #.
 gustav: [warmly] Impreciso fue:
 
-[gustav-kf9181c03]
-zeigt: En la partida se jugó: #.
-gustav: [warmly] En la partida se jugó:
+[gustav-k934899c7]
+zeigt: En la partida se jugó otra cosa: #.
+gustav: [warmly] En la partida se jugó otra cosa.
 
 [gustav-kbe69338c]
 gustav: [warmly] Compara las casillas que controla cada jugada.
@@ -3626,9 +3622,9 @@ erna: [warmly] Tu error:
 zeigt: Impreciso: #.
 erna: [warmly] Impreciso fue:
 
-[erna-ke3e5d1d1]
-zeigt: En la partida se jugó: #.
-erna: [warmly] En la partida se jugó:
+[erna-ke4387ef1]
+zeigt: En la partida se jugó otra cosa: #.
+erna: [warmly] En la partida se jugó otra cosa.
 
 [erna-k8c08ae22]
 erna: [warmly] Compara las casillas que controla cada jugada.
@@ -4155,9 +4151,9 @@ theo: [calmly] Tu error:
 zeigt: Impreciso: #.
 theo: [calmly] Impreciso fue:
 
-[theo-k56b1ac7b]
-zeigt: En la partida se jugó: #.
-theo: [calmly] En la partida se jugó:
+[theo-kb4f1bcff]
+zeigt: En la partida se jugó otra cosa: #.
+theo: [calmly] En la partida se jugó otra cosa.
 
 [theo-k9c0618c4]
 theo: [calmly] Compara las casillas que controla cada jugada.
@@ -4684,9 +4680,9 @@ fridolin: [dryly] Tu error:
 zeigt: Impreciso: #.
 fridolin: [dryly] Impreciso fue:
 
-[fridolin-k9afa9468]
-zeigt: En la partida se jugó: #.
-fridolin: [dryly] En la partida se jugó:
+[fridolin-kdf1eef78]
+zeigt: En la partida se jugó otra cosa: #.
+fridolin: [dryly] En la partida se jugó otra cosa.
 
 [fridolin-k95310f9e]
 zeigt: Con esta jugada omitiste el mate: #.
@@ -5217,9 +5213,9 @@ irina: [coolly] Tu error:
 zeigt: Impreciso: #.
 irina: [coolly] Impreciso fue:
 
-[irina-k09904660]
-zeigt: En la partida se jugó: #.
-irina: [coolly] En la partida se jugó:
+[irina-kb08d9450]
+zeigt: En la partida se jugó otra cosa: #.
+irina: [coolly] En la partida se jugó otra cosa.
 
 [irina-ka6dcf68f]
 irina: [coolly] Compara las casillas que controla cada jugada.
@@ -9488,8 +9484,14 @@ gustav: Demasiadas jugadas.
 [gustav-k5e10b4ec]
 gustav: ¡Estupendo! Ya sonaba bien al posar la pieza.
 
+[gustav-kf0205fa5]
+gustav: ¡Vaya! Yo nunca la habría encontrado.
+
 [gustav-kfaca1608]
 gustav: ¡Conseguido! Insistir también es un arte.
+
+[gustav-k2e37834b]
+gustav: ¡Ese es el sonido! Bien insistido.
 
 [gustav-kbae7545b]
 gustav: ¡Bien resuelto! Y además sabes escuchar.
@@ -10276,9 +10278,6 @@ gustav: Tu rival recaptura, pero ganas más de lo que das.
 [gustav-k620ff2c9]
 gustav: La pieza está indefensa. No pueden recapturar.
 
-[gustav-k8f1c8e57]
-gustav: Bueno, eso también parece estar bien.
-
 [gustav-kb1b74cb8]
 gustav: Compruebo tu jugada …
 
@@ -10320,29 +10319,123 @@ gustav: Eso pone una pieza en juego.
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 gustav: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
 
-[gustav-kb80ab761]
-gustav: Mira el rey. ¿Puedes dar jaque mate?
+[gustav-k9a53d9dc]
+gustav: Escucha, el rey se ha quedado muy callado. ¡Aquí hay un mate!
 
-[gustav-kc40f772a]
-gustav: Hay algo en el tablero. ¿Qué oportunidad tienes?
+[gustav-kb69b0662]
+gustav: ¡Espera, espera! El rey ya no sale de ahí. ¿Ves el mate?
 
-[gustav-k84f92c8c]
-gustav: Oblígale a responder. ¿Cómo ganas un tiempo?
+[gustav-k2468a00e]
+gustav: Algo cruje en el tablero. ¡Creo que puedes ganar algo!
 
-[gustav-kaf15e46a]
-gustav: Tu rival trama algo. ¿Qué te amenaza?
+[gustav-kb43b2dc7]
+gustav: Oh, ¿lo has oído? Tu rival se ha dejado algo.
 
-[gustav-k4052e690]
-gustav: Imagina el tablero después. ¿Vale la pena el cambio?
+[gustav-k4a6c2843]
+gustav: ¡Llama fuerte a la puerta! ¿Con qué jugada tiene que abrir tu rival?
 
-[gustav-k8b025633]
-gustav: ¿Qué pieza todavía no ayuda de verdad?
+[gustav-kbc6812b4]
+gustav: Algo ha cambiado, lo oigo bien. ¿Qué quiere hacer ahora tu rival?
 
-[gustav-k05b37635]
-gustav: Mira tus peones. ¿Cuál pasa?
+[gustav-k58ac8300]
+gustav: Clac, clac, y el tablero queda muy distinto. ¿Te gusta más así?
 
-[gustav-k84f4aef7]
-gustav: Empieza por el principio. ¿Qué jugadas mirarías?
+[gustav-kd299a2f9]
+gustav: Hay una pieza de la que aún no he oído nada. ¿Cuál es?
+
+[gustav-k61e9d5df]
+gustav: ¿Oyes esos pasitos? ¡Un peón corre hasta el final!
+
+[gustav-k27da6286]
+gustav: Toca cada pieza con la imaginación. ¿Cuál te da buena sensación?
+
+[gustav-kba120378]
+gustav: Tap, tap, ¿adónde se va a escabullir el rey?
+
+[gustav-k53f72f8f]
+gustav: Junto a una pieza rival hay mucho silencio. ¡Nadie la vigila!
+
+[gustav-kec9c9a46]
+gustav: Toca con la imaginación todo lo que alcanzas. ¿Dónde se tambalea?
+
+[gustav-k6fc1daf6]
+gustav: Una de tus piezas está temblando. ¿Oyes cuál?
+
+[gustav-k8285e0da]
+gustav: Busca una jugada que haga dar un respingo a tu rival.
+
+[gustav-k876fbef5]
+gustav: Cuenta los clacs. Uno tuyo, uno de tu rival, ¿y después?
+
+[gustav-kf0a3e424]
+gustav: En el centro es donde pasa todo. ¿Quién más quiere ir?
+
+[gustav-k54e363bb]
+gustav: Unos clacs más y tu peón llega al final. ¡Cuenta conmigo!
+
+[gustav-kd8c6f3d1]
+gustav: ¡Llama a la puerta del rey! Un jaque hace mucho ruido.
+
+[gustav-ka38a7468]
+gustav: Creo que ahora sonará un doble clac. ¡Puedes capturar algo!
+
+[gustav-kdb9c54ef]
+gustav: ¡Oh, alguien te ha quitado algo! Pero ahora lo recuperas.
+
+[gustav-kcd611ca0]
+gustav: Venga, escuchamos la solución juntos. ¿Te apetece?
+
+[gustav-k164d4aed]
+gustav: Mmm, todavía no ha sonado bien.
+
+[gustav-kbd6a0525]
+gustav: ¡Uy, casi no es suficiente!
+
+[gustav-k08e8dae5]
+gustav: ¡Ese sonido lo conozco! Así moviste también en la partida.
+
+[gustav-k9b3d5f69]
+gustav: ¡Uy, ahí ya hay alguien esperando a tu pieza!
+
+[gustav-k1ffde669]
+gustav: Primero un clac tuyo, luego uno enfrente. ¡Y después queda algo libre!
+
+[gustav-k53c2442e]
+gustav: ¡Ja! Esta vez suena bien.
+
+[gustav-k2d1f8b6e]
+gustav: Suena distinto, ¡pero también suena bien!
+
+[gustav-k427770d1]
+gustav: ¡Esa pieza te está llamando a gritos! Cógela.
+
+[gustav-ka12f42f5]
+gustav: ¡Todavía sigue! ¿Oyes ya la próxima jugada?
+
+[gustav-kee96f68e]
+gustav: ¡Ay, a tu rey se le va a apagar la luz!
+
+[gustav-k4dbf202e]
+gustav: ¡Ay, ay, ay, ahora viene un clac bien fuerte!
+
+[gustav-k2ec65840]
+gustav: ¡Oh! Alguien se alegra al otro lado.
+
+[gustav-kc5213d23]
+gustav: Vaya, ha sonado un clac de más. Tu dama se ha quedado sola.
+
+[gustav-kc3d72e70]
+gustav: Vaya, ha sonado un clac de más. Tu torre se ha quedado sola.
+
+[gustav-ka2a4136e]
+gustav: Vaya, ha sonado un clac de más. Tu alfil se ha quedado solo.
+
+[gustav-kd23a6edc]
+gustav: Vaya, ha sonado un clac de más. Tu caballo se ha quedado solo.
+
+[gustav-kb9569d57]
+zeigt: Pero tu rival tiene una buena respuesta: #.
+gustav: Pero tu rival tiene una buena respuesta.
 
 [gustav-kd0ebad04]
 gustav: A primera vista parece bueno.
@@ -10352,42 +10445,6 @@ gustav: Eso aguanta también tras la respuesta. Calcula una jugada más, hay alg
 
 [gustav-kc103aada]
 gustav: La idea es correcta. Pero antes tiene que pasar otra cosa.
-
-[gustav-k2e564e51]
-gustav: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
-
-[gustav-kdfac87ac]
-gustav: Mira, podrías dar jaque.
-
-[gustav-k0674a32e]
-gustav: Mira, podrías capturar algo.
-
-[gustav-kfc4f4d24]
-gustav: ¿Te enseño la solución? La vemos jugada a jugada.
-
-[gustav-k910ca58d]
-gustav: Cuenta adónde puede escapar todavía el rey.
-
-[gustav-kd80bc719]
-gustav: ¿Qué pieza de tu rival está sin defender?
-
-[gustav-k7657f80c]
-gustav: ¿Qué piezas de tu rival puedes atacar o capturar?
-
-[gustav-k77ce8123]
-gustav: ¿Cuál de tus piezas está atacada?
-
-[gustav-kd105285c]
-gustav: ¿Qué jugada amenaza algo que tu rival debe atender?
-
-[gustav-k6988dd80]
-gustav: Cuenta cuántas veces puede capturar cada bando en esa casilla.
-
-[gustav-k8dad0190]
-gustav: Busca la mejor casilla para cada pieza.
-
-[gustav-k659c532f]
-gustav: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
 
 [gustav-k903bab4e]
 gustav: Pero aquí había un mate.
@@ -10527,9 +10584,9 @@ gustav: Un peón cerca de la última fila es muy fuerte.
 [gustav-k295f835a]
 gustav: Mira jaques, capturas y amenazas antes de jugar.
 
-[gustav-k626aaa2f]
-zeigt: En el ejercicio: #.
-gustav: Ahora has jugado:
+[gustav-k2d373fc3]
+zeigt: Y así se acaba todo: #.
+gustav: Y así se acaba todo.
 
 [gustav-k19a325cc]
 gustav: ¡Correcto!
@@ -12258,8 +12315,14 @@ erna: Demasiadas jugadas.
 [erna-k0726372e]
 erna: ¡Muy bien, cariño! A la primera.
 
+[erna-k1f8e5123]
+erna: ¡Ay, qué bonita! Te ganas un trozo de tarta.
+
 [erna-k679f8e58]
 erna: ¿Lo ves, cariño? Otra mirada y ahí estaba.
+
+[erna-kd5a75cec]
+erna: ¿Ves, cariño? La paciencia tiene premio.
 
 [erna-k258e04f8]
 erna: Con un empujoncito ha salido de maravilla.
@@ -13046,9 +13109,6 @@ erna: Tu rival recaptura, pero ganas más de lo que das.
 [erna-k812b6cbb]
 erna: La pieza está indefensa. No pueden recapturar.
 
-[erna-kb6e8e0d1]
-erna: Bueno, eso también parece estar bien.
-
 [erna-k189f6fde]
 erna: Compruebo tu jugada …
 
@@ -13090,29 +13150,123 @@ erna: Eso pone una pieza en juego.
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 erna: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
 
-[erna-kdcce5941]
-erna: Con calma, cariño. ¿Puedes dar jaque mate?
+[erna-k2f719ff5]
+erna: Tómate tu tiempo, cariño. El rey ya está en la trampa.
 
-[erna-ke70ccbe1]
-erna: ¿Qué oportunidad tienes aquí, cariño?
+[erna-k0360c6fc]
+erna: ¡No tan deprisa! Mira otra vez al rey, puedes ganar ya mismo.
 
-[erna-kc9398c40]
-erna: ¿Con qué ganas un tiempo, cariño?
+[erna-kc4d93215]
+erna: Mira, cariño, ahí hay algo preparado para ti.
 
-[erna-k5f574d68]
-erna: Cuidado, cariño. ¿Qué te amenaza?
+[erna-kcaaf4a10]
+erna: Tu rival no ha recogido. Coge tranquilamente lo que ha dejado por ahí.
 
-[erna-k1d2395f0]
-erna: ¿Vale la pena el cambio, cariño?
+[erna-k6521757a]
+erna: Dale algo que hacer a tu rival, cariño. Así tendrás tranquilidad.
 
-[erna-k85199578]
-erna: ¿Cuál de tus piezas no está bien colocada todavía, cariño?
+[erna-kf74d7512]
+erna: Antes de mover: ¿está todo seguro en casa?
 
-[erna-kbe43aa9b]
-erna: ¿Qué peón pasa, cariño?
+[erna-k83e5cbcf]
+erna: Si das algo, cariño, algo tiene que volver.
 
-[erna-kd880c3ea]
-erna: Mira con calma, cariño. ¿Qué jugadas mirarías?
+[erna-kf2377490]
+erna: Una pieza sigue en su rincón, cariño. Haz que se una.
+
+[erna-kd675b704]
+erna: Un peoncito quiere hacerse mayor, cariño. Ayúdalo.
+
+[erna-ka31f6fa6]
+erna: Mira con calma, cariño. La jugada buena no se va a escapar.
+
+[erna-kbd9fbc30]
+erna: Ciérrale al rey todas las puertas, cariño. ¿Cuál sigue abierta?
+
+[erna-k68a9df41]
+erna: Por ahí hay alguien sin ningún amigo, cariño. ¿Ves quién?
+
+[erna-kfcdde53e]
+erna: Mira las piezas de enfrente, cariño. ¿Cuál está mal colocada?
+
+[erna-kaf891a49]
+erna: Repasa a los tuyos, cariño. ¿Quién necesita ayuda?
+
+[erna-k2ab4cad2]
+erna: ¿Cómo puedes armar un poco de jaleo enfrente, cariño?
+
+[erna-kda27ef5e]
+erna: Pon las dos cosas en la mesa de la cocina, cariño. ¿Cuál vale más?
+
+[erna-kf6f7911e]
+erna: Búscale un sitio bonito, cariño. Uno con buenas vistas.
+
+[erna-k88ef031f]
+erna: Despéjale el camino al pequeño, cariño. Ya no le falta mucho.
+
+[erna-k336d7bef]
+erna: Saluda al rey, cariño. Con un jaque.
+
+[erna-k55e69b07]
+erna: Sírvete tranquilamente, cariño. Aquí puedes tomar algo.
+
+[erna-ke17cc1d1]
+erna: Ah, no, eso no se hace. Recupera la pieza tranquilamente.
+
+[erna-k1f677b4d]
+erna: ¿Te lo enseño, cariño? Lo vemos juntos, sin prisas.
+
+[erna-k3f76bdf1]
+erna: Todavía no, cariño.
+
+[erna-k3f92c57f]
+erna: No pasa nada, le ocurre a cualquiera.
+
+[erna-k191fb03d]
+erna: Esa jugada ya la tuvimos, cariño. Prueba otra cosa esta vez.
+
+[erna-k0ee22bb7]
+erna: Cuidado, cariño, ahí tu pieza no está segura.
+
+[erna-k4a9b5940]
+erna: Cambia primero con calma, cariño. Y luego mira qué ha quedado suelto.
+
+[erna-ke02612b1]
+erna: ¡Ya ves, cariño! De los errores se aprende.
+
+[erna-k7e692bb2]
+erna: Esa también es buena, cariño. Muchos caminos llevan a casa.
+
+[erna-k812f169a]
+erna: Es la pieza que brilla, cariño. Ahora seguro que lo consigues.
+
+[erna-k45c0b9f7]
+erna: Muy bien, cariño. ¿Y cómo sigue?
+
+[erna-kc1e7071b]
+erna: ¡Alto, cariño, cuida a tu rey! Si no, se acaba todo enseguida.
+
+[erna-kc4de25c6]
+erna: Ay, cariño, se te ha escapado algo.
+
+[erna-k15fea520]
+erna: ¡Cuidado, enfrente hay alguien muy atento!
+
+[erna-kb40aa1c8]
+erna: Ay, Dios mío, tu dama pasa frío ahí fuera. Nadie la cuida.
+
+[erna-k9e418421]
+erna: Ay, Dios mío, tu torre pasa frío ahí fuera. Nadie la cuida.
+
+[erna-k58d177ab]
+erna: Ay, Dios mío, tu alfil pasa frío ahí fuera. Nadie lo cuida.
+
+[erna-kf9db9dd9]
+erna: Ay, Dios mío, tu caballo pasa frío ahí fuera. Nadie lo cuida.
+
+[erna-k99c32831]
+zeigt: Pero tu rival tiene una buena respuesta: #.
+erna: Pero tu rival tiene una buena respuesta.
 
 [erna-ke1e668be]
 erna: A primera vista parece bueno.
@@ -13122,42 +13276,6 @@ erna: Eso aguanta también tras la respuesta. Calcula una jugada más, hay algo 
 
 [erna-k5fc9d290]
 erna: La idea es correcta. Pero antes tiene que pasar otra cosa.
-
-[erna-kf4fde943]
-erna: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
-
-[erna-k8f95b0aa]
-erna: Mira, podrías dar jaque.
-
-[erna-kf196b348]
-erna: Mira, podrías capturar algo.
-
-[erna-k11318656]
-erna: ¿Te enseño la solución? La vemos jugada a jugada.
-
-[erna-k78c84de3]
-erna: Cuenta adónde puede escapar todavía el rey.
-
-[erna-k743ea0ff]
-erna: ¿Qué pieza de tu rival está sin defender?
-
-[erna-k358e46b2]
-erna: ¿Qué piezas de tu rival puedes atacar o capturar?
-
-[erna-k429a0315]
-erna: ¿Cuál de tus piezas está atacada?
-
-[erna-kb4756bd2]
-erna: ¿Qué jugada amenaza algo que tu rival debe atender?
-
-[erna-k8be13876]
-erna: Cuenta cuántas veces puede capturar cada bando en esa casilla.
-
-[erna-k6f4543ba]
-erna: Busca la mejor casilla para cada pieza.
-
-[erna-k550b49d9]
-erna: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
 
 [erna-ka19ce7f0]
 erna: Pero aquí había un mate.
@@ -13297,9 +13415,9 @@ erna: Un peón cerca de la última fila es muy fuerte.
 [erna-k007a9280]
 erna: Mira jaques, capturas y amenazas antes de jugar.
 
-[erna-kfe2e7cf5]
-zeigt: En el ejercicio: #.
-erna: Ahora has jugado:
+[erna-k44c55cb1]
+zeigt: Y así se acaba todo: #.
+erna: Y así se acaba todo.
 
 [erna-k529decda]
 erna: ¡Correcto!
@@ -15028,8 +15146,14 @@ theo: Demasiadas jugadas.
 [theo-k99fb3dcc]
 theo: Bien calculado. Exactamente así.
 
+[theo-k32fc7809]
+theo: ¡Genial! ¿Cómo se te ha ocurrido?
+
 [theo-kc35eb192]
 theo: Corregiste el error por tu cuenta. Eso cuenta.
+
+[theo-k7bf4bc5b]
+theo: ¡Ahí está! Mirar dos veces compensa.
 
 [theo-kc7ce65dc]
 theo: Resuelto, con pista. La próxima vez, busca primero por tu cuenta.
@@ -15816,9 +15940,6 @@ theo: Tu rival recaptura, pero ganas más de lo que das.
 [theo-kc392a601]
 theo: La pieza está indefensa. No pueden recapturar.
 
-[theo-k4a3352bf]
-theo: Bueno, eso también parece estar bien.
-
 [theo-kdaf70780]
 theo: Compruebo tu jugada …
 
@@ -15860,26 +15981,123 @@ theo: Eso pone una pieza en juego.
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 theo: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
 
-[theo-ke20ff00d]
-theo: ¿Puedes dar jaque mate?
+[theo-kdc81b0ea]
+theo: El rey ya se tambalea. ¿Cómo le das mate?
 
-[theo-k79fdbad5]
-theo: ¿Qué oportunidad tienes aquí?
+[theo-kd745a150]
+theo: ¡Espera, hay algo mejor! Una jugada y se acabó la partida. ¿La encuentras?
 
-[theo-k9fc373c1]
-theo: ¿Cómo ganas un tiempo?
+[theo-k773491da]
+theo: Aquí hay algo que ganar. ¿Ya ves el qué?
 
-[theo-k877a18fe]
-theo: ¿Vale la pena el cambio?
+[theo-k747961e3]
+theo: Tu rival se ha despistado un momento. ¿Cómo lo aprovechas?
 
-[theo-k0ecebc2e]
-theo: ¿Qué pieza no está bien colocada todavía?
+[theo-kff6dcc4d]
+theo: ¿Cómo obligas a tu rival a reaccionar?
 
-[theo-kf11c7c6f]
-theo: ¿Qué peón pasa?
+[theo-ka8e98a94]
+theo: Ponte en el lugar de tu rival. ¿Qué jugarías ahora?
 
-[theo-k47d7ea83]
-theo: ¿Qué jugadas mirarías?
+[theo-k5f4f78ce]
+theo: Con la mano en el corazón: ¿cambiarías aquí?
+
+[theo-kd8dddd93]
+theo: ¿Cuál de tus piezas se está aburriendo?
+
+[theo-k41de2dfb]
+theo: ¿Qué peón tiene más posibilidades de ser dama?
+
+[theo-kf03f0d97]
+theo: ¿Qué se te ocurre primero? ¿Y después?
+
+[theo-k13e2230d]
+theo: ¿Adónde podría escapar aún el rey?
+
+[theo-k23f455d2]
+theo: ¿Qué pieza de tu rival no vigila nadie?
+
+[theo-kc9f67e4c]
+theo: ¿Qué piezas puedes atacar? ¿Y quizá dos a la vez?
+
+[theo-k69e760ce]
+theo: ¿Cuál de tus piezas podría capturar ahora tu rival?
+
+[theo-k0d7dc565]
+theo: ¿Con qué jugada no puede tu rival seguir como si nada?
+
+[theo-kf7fccaa1]
+theo: Juega el cambio en tu cabeza. ¿Quién captura el último?
+
+[theo-k5294356b]
+theo: ¿Dónde tendría más que hacer? Pruébalo mentalmente.
+
+[theo-k79d4d70b]
+theo: ¿Qué le estorba aún a tu peón?
+
+[theo-k9ee7cb16]
+theo: ¿Qué pasa si das jaque?
+
+[theo-k09a81e1f]
+theo: ¿Qué puedes capturar aquí? Una de las capturas vale la pena.
+
+[theo-k1a9cabc7]
+theo: No vas a dejarlo así, ¿verdad? ¡Recaptura!
+
+[theo-kf0f78128]
+theo: ¿Lo miramos juntos? ¿Jugada a jugada?
+
+[theo-kb048c403]
+theo: Esa no era.
+
+[theo-k545871b9]
+theo: Interesante, pero hay algo mejor.
+
+[theo-k19b179bf]
+theo: Esa fue tu jugada en la partida. Esta vez buscamos algo mejor.
+
+[theo-kcac29098]
+theo: Mira quién puede capturar ahí. Eso te costará algo.
+
+[theo-kda4c31d6]
+theo: Empieza con un cambio. ¿Qué puedes capturar después?
+
+[theo-k4a00dd24]
+theo: ¡Sí, justo esa! Ya no la olvidas.
+
+[theo-k58e17b1f]
+theo: ¡Oh, esa también vale! No la tenía en la lista.
+
+[theo-ka7fed2e1]
+theo: Fíjate en la pieza que brilla. ¿Qué puede hacer?
+
+[theo-k2bcdcd16]
+theo: ¿Y ahora? Tu rival ha respondido.
+
+[theo-k15ab66c0]
+theo: Un momento, ¿y tu rey? Después te dan mate.
+
+[theo-kea086650]
+theo: Un momento, ¿qué hace ahora tu rival?
+
+[theo-kf25a3b25]
+theo: Bonita idea, pero tiene truco.
+
+[theo-k4e201a0b]
+theo: Un momento, mira tu dama. Tu rival se la lleva gratis, ¿no?
+
+[theo-ke662344c]
+theo: Un momento, mira tu torre. Tu rival se la lleva gratis, ¿no?
+
+[theo-k19dc2ffa]
+theo: Un momento, mira tu alfil. Tu rival se lo lleva gratis, ¿no?
+
+[theo-k8e5dad10]
+theo: Un momento, mira tu caballo. Tu rival se lo lleva gratis, ¿no?
+
+[theo-k243bd2af]
+zeigt: Pero tu rival tiene una buena respuesta: #.
+theo: Pero tu rival tiene una buena respuesta.
 
 [theo-kab446acc]
 theo: A primera vista parece bueno.
@@ -15889,42 +16107,6 @@ theo: Eso aguanta también tras la respuesta. Calcula una jugada más, hay algo 
 
 [theo-k73de6ca2]
 theo: La idea es correcta. Pero antes tiene que pasar otra cosa.
-
-[theo-k50711559]
-theo: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
-
-[theo-kb8f55c14]
-theo: Mira, podrías dar jaque.
-
-[theo-k7f0ba6a6]
-theo: Mira, podrías capturar algo.
-
-[theo-ka6d1614c]
-theo: ¿Te enseño la solución? La vemos jugada a jugada.
-
-[theo-ka79ae425]
-theo: Cuenta adónde puede escapar todavía el rey.
-
-[theo-k1ea029b1]
-theo: ¿Qué pieza de tu rival está sin defender?
-
-[theo-k2ef98ab4]
-theo: ¿Qué piezas de tu rival puedes atacar o capturar?
-
-[theo-kce8f99eb]
-theo: ¿Cuál de tus piezas está atacada?
-
-[theo-kcf5e2664]
-theo: ¿Qué jugada amenaza algo que tu rival debe atender?
-
-[theo-k2fdbebf8]
-theo: Cuenta cuántas veces puede capturar cada bando en esa casilla.
-
-[theo-kd8f9e8d8]
-theo: Busca la mejor casilla para cada pieza.
-
-[theo-k5ee88f57]
-theo: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
 
 [theo-k1a1cf3b6]
 theo: Pero aquí había un mate.
@@ -16064,9 +16246,9 @@ theo: Un peón cerca de la última fila es muy fuerte.
 [theo-k142349b2]
 theo: Mira jaques, capturas y amenazas antes de jugar.
 
-[theo-k472b3e57]
-zeigt: En el ejercicio: #.
-theo: Ahora has jugado:
+[theo-k7da066bb]
+zeigt: Y así se acaba todo: #.
+theo: Y así se acaba todo.
 
 [theo-k51575534]
 theo: ¡Correcto!
@@ -17795,8 +17977,14 @@ fridolin: Demasiadas jugadas.
 [fridolin-ke277599d]
 fridolin: Correcto. Por una vez, no tengo nada que objetar.
 
+[fridolin-kaf80c26c]
+fridolin: Bien. He buscado una pega y no la hay.
+
 [fridolin-kc8401c6a]
 fridolin: Correcto, aunque con un rodeo.
+
+[fridolin-k537d4be8]
+fridolin: Ahí lo tiene. El camino largo también llega.
 
 [fridolin-k713f363d]
 fridolin: Resuelto. Parte del mérito me la atribuyo yo.
@@ -18583,9 +18771,6 @@ fridolin: Tu rival recaptura, pero ganas más de lo que das.
 [fridolin-k5242db90]
 fridolin: La pieza está indefensa. No pueden recapturar.
 
-[fridolin-kd587087c]
-fridolin: Bueno, eso también parece estar bien.
-
 [fridolin-k2f2885bd]
 fridolin: Compruebo tu jugada …
 
@@ -18627,29 +18812,123 @@ fridolin: Eso pone una pieza en juego.
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 fridolin: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
 
-[fridolin-kc07c955c]
-fridolin: ¿Puede dar jaque mate aquí?
+[fridolin-kbd9e7e07]
+fridolin: El rey tiene problemas. Auménteselos, por favor, hasta el mate.
 
-[fridolin-k47a8f320]
-fridolin: ¿Qué oportunidad tiene usted aquí?
+[fridolin-k3936a9f7]
+fridolin: Podría usted ganar ahora. Hace falta exactamente una jugada.
 
-[fridolin-k0cfb8ed3]
-fridolin: ¿Cómo gana usted un tiempo aquí?
+[fridolin-k644e5247]
+fridolin: Su rival ha sido generoso. Averigüe dónde.
 
-[fridolin-k6a4bf7e1]
-fridolin: ¿Qué le amenaza aquí?
+[fridolin-k28337b23]
+fridolin: Aquí regalan algo. Solo habría que darse cuenta.
 
-[fridolin-kbb1a1a8c]
-fridolin: ¿Le conviene a usted el cambio?
+[fridolin-k5c233b12]
+fridolin: Hágale a su rival una pregunta que tenga que contestar.
 
-[fridolin-kff74ae44]
-fridolin: ¿Cuál de sus piezas no está bien colocada todavía?
+[fridolin-k25b62ab0]
+fridolin: Su rival no mueve por aburrimiento. ¿Qué se propone?
 
-[fridolin-kc9ad4591]
-fridolin: ¿Cuál de sus peones pasa?
+[fridolin-k7eef5fa0]
+fridolin: Un cambio no es un favor. ¿Qué gana usted con él?
 
-[fridolin-k5084ec06]
-fridolin: ¿Qué jugadas miraría usted?
+[fridolin-k96209206]
+fridolin: Una de sus piezas está de vacaciones. Póngales fin.
+
+[fridolin-k8d0ff325]
+fridolin: Uno de sus peones aspira a más. No se interponga.
+
+[fridolin-k4983d392]
+fridolin: Usted elige. Quédese sin reparos con la jugada mejor.
+
+[fridolin-kf2c3a1f4]
+fridolin: El rey busca una salida. Encuéntrela antes que él.
+
+[fridolin-kbe9f390d]
+fridolin: Una pieza de su rival no tiene protección. Qué lástima.
+
+[fridolin-kba35064a]
+fridolin: Mire todo lo que su rival tiene que vigilar. Es demasiado.
+
+[fridolin-k9f2efcfe]
+fridolin: Una de sus piezas está en el menú. Retírela.
+
+[fridolin-kbb990f98]
+fridolin: Dele trabajo a su rival. Se lo ha ganado.
+
+[fridolin-k5bf371cf]
+fridolin: Lleve las cuentas. ¿Cuánto gasta y cuánto ingresa?
+
+[fridolin-k5ee6bd32]
+fridolin: Una pieza en el borde ve poco. Lo mismo ocurre con las personas.
+
+[fridolin-k1a48ef52]
+fridolin: Calcule si alguien puede alcanzarlo todavía. Yo tengo mis dudas.
+
+[fridolin-kfbdd9a96]
+fridolin: Un jaque sería ahora una descortesía. Y justo lo correcto.
+
+[fridolin-kb8fa434a]
+fridolin: La mesa está servida. Capture usted.
+
+[fridolin-k03a71205]
+fridolin: Su rival se ha servido. Sírvase usted también.
+
+[fridolin-k877ba5e2]
+fridolin: ¿Se lo enseño? No se lo diré a nadie.
+
+[fridolin-k9fe5e4f6]
+fridolin: No. Pero el intento le honra.
+
+[fridolin-kdd9ddc5f]
+fridolin: No. Por un momento tuve esperanza.
+
+[fridolin-k93e769f3]
+fridolin: Esta jugada ya la conocemos de su partida. Desde entonces no ha mejorado.
+
+[fridolin-k31674b37]
+fridolin: Ahí le capturarán la pieza. Se podría evitar.
+
+[fridolin-k11839d58]
+fridolin: Empiece con un cambio. Lo interesante viene después.
+
+[fridolin-ka5cedffe]
+fridolin: Correcto. ¿Por qué no así desde el principio?
+
+[fridolin-k1de094f3]
+fridolin: No es mi jugada, pero es igual de buena. Me cuesta admitirlo.
+
+[fridolin-kf53a752b]
+fridolin: Mueve esta pieza. Adónde, se lo dejo a usted.
+
+[fridolin-kd1f71cf4]
+fridolin: Hasta aquí, correcto. Termínelo, por favor.
+
+[fridolin-kafdf8fb9]
+fridolin: Después le dan mate. Sería una lástima para la tarde.
+
+[fridolin-k4f03b69e]
+fridolin: Eso es lo que esperaba su rival.
+
+[fridolin-k8b072ada]
+fridolin: Valiente. Por desgracia, también caro.
+
+[fridolin-k908cfce5]
+fridolin: Su dama está muy sola ahí. Su rival se lo agradecerá.
+
+[fridolin-kdddd268a]
+fridolin: Su torre está muy sola ahí. Su rival se lo agradecerá.
+
+[fridolin-k41056104]
+fridolin: Su alfil está muy solo ahí. Su rival se lo agradecerá.
+
+[fridolin-k9f019b1a]
+fridolin: Su caballo está muy solo ahí. Su rival se lo agradecerá.
+
+[fridolin-k2404e7f6]
+zeigt: Pero tu rival tiene una buena respuesta: #.
+fridolin: Pero tu rival tiene una buena respuesta.
 
 [fridolin-k6e51fe19]
 fridolin: A primera vista parece bueno.
@@ -18659,42 +18938,6 @@ fridolin: Eso aguanta también tras la respuesta. Calcula una jugada más, hay a
 
 [fridolin-kf5fc908d]
 fridolin: La idea es correcta. Pero antes tiene que pasar otra cosa.
-
-[fridolin-kdcaff618]
-fridolin: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
-
-[fridolin-kd8866dab]
-fridolin: Mira, podrías dar jaque.
-
-[fridolin-k3cce0a35]
-fridolin: Mira, podrías capturar algo.
-
-[fridolin-kf6e2af57]
-fridolin: ¿Te enseño la solución? La vemos jugada a jugada.
-
-[fridolin-k37bc19f4]
-fridolin: Cuenta adónde puede escapar todavía el rey.
-
-[fridolin-k647d8056]
-fridolin: ¿Qué pieza de tu rival está sin defender?
-
-[fridolin-k78c0f751]
-fridolin: ¿Qué piezas de tu rival puedes atacar o capturar?
-
-[fridolin-k52bbc5a4]
-fridolin: ¿Cuál de tus piezas está atacada?
-
-[fridolin-k2412528d]
-fridolin: ¿Qué jugada amenaza algo que tu rival debe atender?
-
-[fridolin-k66a26a95]
-fridolin: Cuenta cuántas veces puede capturar cada bando en esa casilla.
-
-[fridolin-kc6779b75]
-fridolin: Busca la mejor casilla para cada pieza.
-
-[fridolin-k1b1bb2ce]
-fridolin: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
 
 [fridolin-ke86b7a91]
 fridolin: Pero aquí había un mate.
@@ -18834,9 +19077,9 @@ fridolin: Un peón cerca de la última fila es muy fuerte.
 [fridolin-kdda8a767]
 fridolin: Mira jaques, capturas y amenazas antes de jugar.
 
-[fridolin-k59cdd942]
-zeigt: En el ejercicio: #.
-fridolin: Ahora has jugado:
+[fridolin-k0cc11bd0]
+zeigt: Y así se acaba todo: #.
+fridolin: Y así se acaba todo.
 
 [fridolin-kf3ad9bd1]
 fridolin: ¡Correcto!
@@ -20565,8 +20808,14 @@ irina: Demasiadas jugadas.
 [irina-k9dda7396]
 irina: Bien. Sin rodeos.
 
+[irina-k44358582]
+irina: Limpio. Yo también la habría jugado.
+
 [irina-k30fa72e3]
 irina: Resuelto. Primero comprueba, luego mueve.
+
+[irina-k2fbfb558]
+irina: Correcto. La próxima vez, a la primera.
 
 [irina-kd34108bf]
 irina: Resuelto, con ayuda. En un torneo nadie ayuda.
@@ -21353,9 +21602,6 @@ irina: Tu rival recaptura, pero ganas más de lo que das.
 [irina-k2e296508]
 irina: La pieza está indefensa. No pueden recapturar.
 
-[irina-ka90fd244]
-irina: Bueno, eso también parece estar bien.
-
 [irina-k1a767be5]
 irina: Compruebo tu jugada …
 
@@ -21397,29 +21643,123 @@ irina: Eso pone una pieza en juego.
 zeigt: Compara # y #. ¿Qué responde tu rival en cada caso?
 irina: Compara las dos jugadas. ¿Qué responde tu rival a cada una?
 
-[irina-k9a4daf4e]
-irina: Calcúlalo: ¿puedes dar jaque mate?
+[irina-k4579011e]
+irina: Aquí hay mate. Calcúlalo hasta el final.
 
-[irina-k9df2649a]
-irina: ¿Qué puedes ganar aquí?
+[irina-k24d04dd9]
+irina: Mate en una. Búscalo.
 
-[irina-kc03c9ff1]
-irina: ¿Qué tiene que responder? Así ganas un tiempo.
+[irina-k6a5512a1]
+irina: Puedes ganar algo. Encuéntralo.
 
-[irina-k3098228a]
-irina: ¿Qué hace él si no haces nada? ¿Qué te amenaza?
+[irina-ka3867e8d]
+irina: Hay una debilidad. Aprovéchala.
 
-[irina-ke61b4b6c]
-irina: Calcula el cambio. ¿Vale la pena?
+[irina-kc2319739]
+irina: Amenaza algo. Tu rival tiene que responder y tú mandas.
 
-[irina-k33bc3b98]
-irina: ¿Qué pieza puede hacer más de lo que hace ahora?
+[irina-k11f854cf]
+irina: ¿Qué amenaza hay? Primero responde, luego mueve.
 
-[irina-k4c43bb2d]
-irina: Cuenta las jugadas: ¿qué peón pasa?
+[irina-keb7065bd]
+irina: Calcula el cambio. ¿Quién queda mejor después?
 
-[irina-kad5484cc]
-irina: ¿Qué dos jugadas calcularías?
+[irina-k3d3efc64]
+irina: Una pieza hace poco. Dale una tarea.
+
+[irina-k8262f34a]
+irina: Un peón pasa. Cuenta las jugadas.
+
+[irina-kd48d9d2e]
+irina: Toma dos jugadas y compara. Luego decide.
+
+[irina-k9fecb62f]
+irina: Cuenta las casillas de escape. Luego quítaselas.
+
+[irina-k7867f18b]
+irina: Una pieza rival está sin defensa. ¿Cuál?
+
+[irina-kb19a54a1]
+irina: Busca un objetivo. Luego atácalo.
+
+[irina-kd6b28023]
+irina: Una de tus piezas está atacada. Sálvala.
+
+[irina-ke3ad9e07]
+irina: Jaque o amenaza. Lo demás es demasiado lento.
+
+[irina-k3801b31c]
+irina: Cuenta cuántas veces captura cada bando. Entonces lo sabrás.
+
+[irina-k5ec19f4c]
+irina: Busca la casilla donde más puede hacer.
+
+[irina-kd91ab170]
+irina: Cuenta: ¿cuántas jugadas hasta la dama?
+
+[irina-kfcd1c12f]
+irina: Da jaque. Pero el correcto.
+
+[irina-kf6fa13d5]
+irina: Capturar es correcto. La cuestión es qué.
+
+[irina-k2e5d719d]
+irina: Recaptura. Ya.
+
+[irina-ka381caf9]
+irina: Ya has buscado bastante. ¿Te lo enseño?
+
+[irina-k978cf080]
+irina: No. Otra vez.
+
+[irina-kf7833631]
+irina: No basta. Mira con más atención.
+
+[irina-k543601c6]
+irina: El mismo error que en la partida. Busca otra jugada.
+
+[irina-k0902f8ca]
+irina: Ahí pierdes material. Sigue buscando.
+
+[irina-ke0b0947f]
+irina: Primero cambia. Luego golpea.
+
+[irina-k4c2e57d4]
+irina: Correcto. Recuérdala.
+
+[irina-k0228cca4]
+irina: También es buena. Cuenta.
+
+[irina-ka7c9462e]
+irina: Esta pieza. Ahora falta la casilla correcta.
+
+[irina-k863ae132]
+irina: Correcto. Sigue.
+
+[irina-kf8c20cfa]
+irina: Después te dan mate. Primero asegura el rey.
+
+[irina-k511c52b1]
+irina: No has visto la respuesta.
+
+[irina-k03904163]
+irina: Demasiado rápido. Tu rival también mueve.
+
+[irina-k1b276af3]
+irina: Tu dama está sin defensa. Mueve otra vez.
+
+[irina-k7d3b6c3e]
+irina: Tu torre está sin defensa. Mueve otra vez.
+
+[irina-k21f02106]
+irina: Tu alfil está sin defensa. Mueve otra vez.
+
+[irina-k899a8dc0]
+irina: Tu caballo está sin defensa. Mueve otra vez.
+
+[irina-k9d8b1b2e]
+zeigt: Pero tu rival tiene una buena respuesta: #.
+irina: Pero tu rival tiene una buena respuesta.
 
 [irina-kc6011201]
 irina: A primera vista parece bueno.
@@ -21429,42 +21769,6 @@ irina: Eso aguanta también tras la respuesta. Calcula una jugada más, hay algo
 
 [irina-ka9aaf335]
 irina: La idea es correcta. Pero antes tiene que pasar otra cosa.
-
-[irina-k0dbdb0c0]
-irina: Un cambio también puede ser el comienzo. ¿Qué puedes capturar cuando haya recapturado?
-
-[irina-k2e4ba6d3]
-irina: Mira, podrías dar jaque.
-
-[irina-k37b97b2d]
-irina: Mira, podrías capturar algo.
-
-[irina-k2e30429f]
-irina: ¿Te enseño la solución? La vemos jugada a jugada.
-
-[irina-kcb7aab6c]
-irina: Cuenta adónde puede escapar todavía el rey.
-
-[irina-k207d9c6e]
-irina: ¿Qué pieza de tu rival está sin defender?
-
-[irina-k4d4a10d9]
-irina: ¿Qué piezas de tu rival puedes atacar o capturar?
-
-[irina-ka77858ec]
-irina: ¿Cuál de tus piezas está atacada?
-
-[irina-k82cbb375]
-irina: ¿Qué jugada amenaza algo que tu rival debe atender?
-
-[irina-ka98ac8ed]
-irina: Cuenta cuántas veces puede capturar cada bando en esa casilla.
-
-[irina-k43779e7d]
-irina: Busca la mejor casilla para cada pieza.
-
-[irina-k335c8836]
-irina: ¿Cuántas jugadas necesita tu peón para llegar a la última fila?
 
 [irina-k3fd2d539]
 irina: Pero aquí había un mate.
@@ -21604,9 +21908,9 @@ irina: Un peón cerca de la última fila es muy fuerte.
 [irina-kd4b5cf1f]
 irina: Mira jaques, capturas y amenazas antes de jugar.
 
-[irina-k2589260a]
-zeigt: En el ejercicio: #.
-irina: Ahora has jugado:
+[irina-k1672d288]
+zeigt: Y así se acaba todo: #.
+irina: Y así se acaba todo.
 
 [irina-k1edb86b9]
 irina: ¡Correcto!

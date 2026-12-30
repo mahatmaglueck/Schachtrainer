@@ -26,7 +26,7 @@ module.exports=async function brettstimmen(browser,out){
   assert.equal(B.liste(L,B.stimmen()),fs.readFileSync(B.ZIEL,'utf8'),'stimmen/de/brett/texte.txt ist veraltet')
   // Züge, Felder, Zahlen, Gegner und der eigene Name ändern die Aufnahme nicht. Ein anderer Satz schon.
   assert.deepEqual(await p.evaluate(()=>{HJ.me={...HJ.me,name:'Rosa'};const k=(a,b)=>JSON.stringify(vlFind('erna',a))===JSON.stringify(vlFind('erna',b))&&vlFind('erna',a).length>0
-   return[k('Nach Lxf7+ folgt Dd8#. Der Turm auf h1 geht verloren.','Nach e4 folgt O-O-O. Der Turm auf a1 geht verloren.'),k('Als Nächstes wartet Ben (≈ 900).','Als Nächstes wartet Pullunder-Paul (≈ 1050).'),vlFind('erna','Hier steht etwas Neues. Was droht dir?').length,vlFind('erna','Was droht dir? Hier steht etwas Neues.').length,
+   return[k('Nach Lxf7+ kommt Dd8+, und dein Turm ist weg.','Nach e4 kommt O-O-O, und dein Turm ist weg.'),k('Als Nächstes wartet Ben (≈ 900).','Als Nächstes wartet Pullunder-Paul (≈ 1050).'),vlFind('erna','Hier steht etwas Neues. Was droht dir?').length,vlFind('erna','Was droht dir? Hier steht etwas Neues.').length,
     vlFind('turmalin','Du bist weit gekommen, Rosa. Zeig mir alles, was du gelernt hast.').length,vlFind('schatten','Ich kenne deine Züge.').length]}),[true,true,0,1,1,0]);assert.deepEqual(errors,[])
  }finally{await p.close()}}
  await Promise.all([[320,'dark'],[390,'light'],[1280,'dark']].map(async([width,theme])=>{const {p,errors,heard,len,names,quiet,read}=await open(width,theme);try{
@@ -64,8 +64,8 @@ module.exports=async function brettstimmen(browser,out){
   heard.length=0;await p.evaluate(()=>{EG.state='miss';EG.msg='<strong>'+esc(T('end.misswin',{m:'Kd5'}))+'</strong> '+esc(endStepText('krk',0));draw()});await hoert('Damit ist der Gewinn weg.');assert.ok(gesagt()[1].startsWith('Abschneiden:'))
   heard.length=0;await p.route('**/api/tactics/result',r=>r.fulfill({json:{rating:990,delta:-10}}))
   await p.evaluate(()=>soPlay({id:null,fen:'4k3/8/8/8/8/2n5/8/R3K2R b KQ - 0 1',moves:'c3e4 e1g1',rating:900,themes:'fork short',themes_de:[],review:1}));await p.waitForFunction(()=>TC.state==='try'&&!TC.busy)
-  await p.evaluate(()=>{tacTap('e1');tacTap('g1')});await p.waitForFunction(()=>TC.done&&TC.msg!=='Und jetzt?');await hoert('Das Motiv: Gabel.')
-  assert.equal(gesagt().at(-1).slice(0,17),'Das Motiv: Gabel.');{const wort=await p.evaluate(()=>T('fin.'+coach().id+'.glatt'));assert.ok(gesagt().join(' ').includes(wort),wort)};assert.match(await text(),/2\. O-O/)
+  await p.evaluate(()=>{tacTap('e1');tacTap('g1')});await p.waitForFunction(()=>TC.done&&TC.msg!==esc(tnT('tn.und')));await hoert('Das Motiv: Gabel.')
+  assert.equal(gesagt().at(-1).slice(0,17),'Das Motiv: Gabel.');{const wort=await p.evaluate(()=>tnWahl('fin.'+coach().id+'.glatt',TC.startFen));assert.ok(gesagt().join(' ').includes(wort),wort)};assert.match(await text(),/2\. O-O/)
   // Lernkarte: Thema und Frage, nach der Lösung das Motiv. Bei einem Grundsatz die Frage, der Grund und was zu beachten ist.
   heard.length=0;await p.evaluate(()=>{const [key,fen,moves,rating,kind,answers]=LP_DECK[16][3];lessonStart({id:key,fen,moves,rating,lp:{travel:true,id:16,pace:false,kind,answers,number:1,total:1}})});await hoert('Springergabel erkennen')
   // Trainer mitten in der Aufgabe gewechselt: Der neue fragt selbst, statt die Frage des alten vorzutragen.
@@ -73,7 +73,7 @@ module.exports=async function brettstimmen(browser,out){
    await p.evaluate(()=>{CO.id='gustav';draw()});await p.waitForFunction(()=>!document.querySelector('#otext [data-typing]'));const neu=await text();assert.match(neu,/Gustav/);assert.ok(!neu.includes(frage),neu);await p.evaluate(()=>{CO.id='erna'})}
   // Eigener Fehler: Den neuen Zug nennt der Trainer. Kein Satz bleibt übrig.
   const satz=await p.evaluate(who=>{const miss=[],t=lehrSie(['Richtig!',T('own.now',{m:'Dxd4'}),T('lp.ask1'),T('lp.why18'),T('lp.mind',{t:T('lp.limit2')}),T('err.att.r',{d:'a7',t:'b7'})].join('\n'));const ids=vlFind(who,t,miss);return{ids,miss}},who)
-  assert.deepEqual(satz.miss,[]);assert.deepEqual(satz.ids.slice(1,4).map(id=>LISTE[id].sagt),['Jetzt gespielt:','Dame schlägt,','D vier.'])
+  assert.deepEqual(satz.miss,[]);assert.deepEqual(satz.ids.slice(1,4).map(id=>LISTE[id].sagt),['Und schon ist es vorbei.','Dame schlägt,','D vier.'])
 assert.deepEqual(errors,[])
  }finally{await p.close()}}))
  // 6 · Von Anfang an an. Still bleibt es, wenn man es abschaltet, wenn der Ton am Brett aus ist und in anderen Sprachen.

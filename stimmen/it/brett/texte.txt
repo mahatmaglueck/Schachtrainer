@@ -2045,11 +2045,11 @@ gustav: [warmly] Che cosa ha cambiato l’ultima mossa?
 [gustav-kee854aea]
 gustav: [warmly] Che cosa ti minaccia?
 
-[gustav-kd961b540]
-gustav: [warmly] Quali pezzi sono indifesi?
+[gustav-k4afbd0ef]
+gustav: [warmly] Quali pezzi non sono sorvegliati da nessuno?
 
-[gustav-k126010a5]
-gustav: [warmly] Quali scacchi, prese e minacce sono possibili?
+[gustav-k693d25e6]
+gustav: [warmly] Dove puoi dare scacco, catturare o attaccare qualcosa?
 
 [gustav-kc3692f43]
 gustav: [warmly] Che cosa può fare dopo il tuo avversario?
@@ -2057,8 +2057,8 @@ gustav: [warmly] Che cosa può fare dopo il tuo avversario?
 [gustav-k7d166d2e]
 gustav: [warmly] Puoi dare matto ora?
 
-[gustav-kec10f32a]
-gustav: [warmly] Dove c’è una minaccia di matto in una mossa?
+[gustav-kc8203830]
+gustav: [warmly] Dove potrebbe darti matto l’avversario alla prossima mossa?
 
 [gustav-ka56aa2ef]
 gustav: [warmly] Che cosa è cambiato con l’ultima mossa?
@@ -2075,8 +2075,8 @@ gustav: [warmly] Come potrebbe rispondere il mio avversario?
 [gustav-k0205c7c9]
 gustav: [warmly] La mia mossa è sicura dopo?
 
-[gustav-k219a6186]
-gustav: [warmly] Che cosa è diverso rispetto a prima della mossa?
+[gustav-k17173ef9]
+gustav: [warmly] Ascolta: che cosa è cambiato rispetto a un attimo fa?
 
 [gustav-k1653a845]
 zeigt: Dopo # quali mosse avversarie raggiungono la casa libera #?
@@ -2093,72 +2093,72 @@ gustav: [warmly] Che cosa ha cambiato questa mossa?
 [gustav-k782553d2]
 gustav: [warmly] Immagina la mossa. Che cosa cambia dopo?
 
-[gustav-kf116ad1f]
-gustav: [warmly] Immagina la colonna a. La mia mossa finisce lì.
+[gustav-k165137d1]
+gustav: [warmly] Guarda la colonna a. Il pezzo deve andare proprio lì.
 
-[gustav-k57f50cbc]
-gustav: [warmly] Immagina la colonna b. La mia mossa finisce lì.
+[gustav-k333c1b82]
+gustav: [warmly] Guarda la colonna b. Il pezzo deve andare proprio lì.
 
-[gustav-kc4a1df69]
-gustav: [warmly] Immagina la colonna c. La mia mossa finisce lì.
+[gustav-kd7908b67]
+gustav: [warmly] Guarda la colonna c. Il pezzo deve andare proprio lì.
 
-[gustav-k4fd7657e]
-gustav: [warmly] Immagina la colonna d. La mia mossa finisce lì.
+[gustav-k0fd43c38]
+gustav: [warmly] Guarda la colonna d. Il pezzo deve andare proprio lì.
 
-[gustav-k54aea14b]
-gustav: [warmly] Immagina la colonna e. La mia mossa finisce lì.
+[gustav-k9b1d832d]
+gustav: [warmly] Guarda la colonna e. Il pezzo deve andare proprio lì.
 
-[gustav-k8e09d428]
-gustav: [warmly] Immagina la colonna f. La mia mossa finisce lì.
+[gustav-k45b433be]
+gustav: [warmly] Guarda la colonna f. Il pezzo deve andare proprio lì.
 
-[gustav-k060d40f5]
-gustav: [warmly] Immagina la colonna g. La mia mossa finisce lì.
+[gustav-k725deab3]
+gustav: [warmly] Guarda la colonna g. Il pezzo deve andare proprio lì.
 
-[gustav-k997ef56a]
-gustav: [warmly] Immagina la colonna h. La mia mossa finisce lì.
+[gustav-k902583a4]
+gustav: [warmly] Guarda la colonna h. Il pezzo deve andare proprio lì.
 
-[gustav-ka97f729d]
-gustav: [warmly] La mia mossa dà scacco. Come può reagire il re?
+[gustav-kc4a5e31e]
+gustav: [warmly] Comincia con uno scacco. Dove può andare poi il re?
 
-[gustav-k514cfa75]
-gustav: [warmly] Io prenderei. Cosa resta difeso dopo?
+[gustav-k32c4ee2f]
+gustav: [warmly] Io qui catturerei qualcosa. Vedi già cosa?
 
-[gustav-k342c1310]
-gustav: [warmly] La mia mossa non cattura e non dà scacco. Cosa cambia?
+[gustav-k017665f8]
+gustav: [warmly] Si cerca una mossa molto tranquilla. Quale pezzo può aiutare di più?
 
 [gustav-k103ce024]
 zeigt: Muovi il pezzo in #.
 gustav: [warmly] Tocca a questo pezzo.
 
-[gustav-ke66e83f6]
-zeigt: Il re ha ancora # case di fuga. Quale scacco gliele toglie tutte?
+[gustav-k705ecde1]
+zeigt: Al re restano # case. Quale scacco gliele toglie tutte?
 gustav: [warmly] Il re ha ancora case di fuga. Quale scacco gliele toglie tutte?
 
-[gustav-k163f3253]
-gustav: [warmly] Il re non ha più case di fuga. Quale scacco nessuno può parare?
+[gustav-ka72e2f52]
+gustav: [warmly] Il re non può più andare da nessuna parte. Manca solo lo scacco.
 
-[gustav-k3f1f827e]
-gustav: [warmly] Al re resta esattamente una casa di fuga. Quale scacco gliela toglie?
+[gustav-k94874262]
+gustav: [warmly] Al re resta una sola casa. Quale scacco gliela toglie?
 
-[gustav-k5d7db2cb]
-zeigt: Dopo # arriva # ed è matto.
-gustav: [warmly] Segue uno scacco, ed è matto.
+[gustav-ked2f98ff]
+zeigt: Dopo # arriva #, ed è matto.
+gustav: [warmly] Dopo, l’avversario ti dà matto.
 
-[gustav-k280e8247]
-zeigt: Dopo # arriva #. La donna in # è persa.
-gustav: [warmly] Il tuo avversario ha una risposta forte. La donna è persa.
+[gustav-k9d651ae0]
+zeigt: Dopo # arriva #, e addio alla donna.
+gustav: [warmly] Dopo, l’avversario colpisce, e addio alla donna.
 
-[gustav-kcc338cb3]
-zeigt: Dopo # arriva #. La torre in # è persa.
-gustav: [warmly] Il tuo avversario ha una risposta forte. La torre è persa.
+[gustav-k3c0c9d64]
+zeigt: Dopo # arriva #, e addio alla torre.
+gustav: [warmly] Dopo, l’avversario colpisce, e addio alla torre.
 
-[gustav-k9cd5df27]
-zeigt: Dopo # arriva #. L’alfiere in # è perso.
-gustav: [warmly] Il tuo avversario ha una risposta forte. L’alfiere è perso.
+[gustav-k27ba8d9c]
+zeigt: Dopo # arriva #, e addio all’alfiere.
+gustav: [warmly] Dopo, l’avversario colpisce, e addio all’alfiere.
 
-[gustav-k2a5612b1]
-zeigt: Dopo # arriva #. Il cavallo in # è perso.
-gustav: [warmly] Il tuo avversario ha una risposta forte. Il cavallo è perso.
+[gustav-k87a6844b]
+zeigt: Dopo # arriva #, e addio al cavallo.
+gustav: [warmly] Dopo, l’avversario colpisce, e addio al cavallo.
 
 [gustav-kb1919b05]
 gustav: [warmly] Da qui segui la tua strada. Dopo la partita ti mostro cosa hanno giocato qui i grandi maestri.
@@ -2267,11 +2267,11 @@ erna: [warmly] Che cosa ha cambiato l’ultima mossa?
 [erna-ka17900c4]
 erna: [warmly] Che cosa ti minaccia?
 
-[erna-ka16a1a8e]
-erna: [warmly] Quali pezzi sono indifesi?
+[erna-kc25fd60d]
+erna: [warmly] Quali pezzi non sono sorvegliati da nessuno?
 
-[erna-k416e343b]
-erna: [warmly] Quali scacchi, prese e minacce sono possibili?
+[erna-kf1ccc104]
+erna: [warmly] Dove puoi dare scacco, catturare o attaccare qualcosa?
 
 [erna-ke36a9d81]
 erna: [warmly] Che cosa può fare dopo il tuo avversario?
@@ -2279,8 +2279,8 @@ erna: [warmly] Che cosa può fare dopo il tuo avversario?
 [erna-k643ffcbc]
 erna: [warmly] Puoi dare matto ora?
 
-[erna-k028e6594]
-erna: [warmly] Dove c’è una minaccia di matto in una mossa?
+[erna-k8123ebce]
+erna: [warmly] Dove potrebbe darti matto l’avversario alla prossima mossa?
 
 [erna-k24d19c55]
 erna: [warmly] Che cosa è cambiato con l’ultima mossa?
@@ -2297,14 +2297,14 @@ erna: [warmly] Come potrebbe rispondere il mio avversario?
 [erna-kd8c5c73f]
 erna: [warmly] La mia mossa è sicura dopo?
 
-[erna-k498e0bc7]
-erna: [warmly] Chi potrebbe prendere il tuo pezzo dopo?
+[erna-k41634a1d]
+erna: [warmly] Chi potrebbe portarti via il pezzo dopo, tesoro?
 
-[erna-kf66c45a7]
-erna: [warmly] Chi potrebbe prendere la tua torre dopo?
+[erna-k5d4ad1b7]
+erna: [warmly] Chi potrebbe portarti via la torre dopo, tesoro?
 
-[erna-k75928643]
-erna: [warmly] Chi potrebbe prendere la tua donna dopo?
+[erna-k7a49971b]
+erna: [warmly] Chi potrebbe portarti via la donna dopo, tesoro?
 
 [erna-k372d71bd]
 zeigt: Dopo # il tuo avversario può catturare in #?
@@ -2317,48 +2317,48 @@ erna: [warmly] Da dove è attaccato ora il re?
 [erna-kcff19f0e]
 erna: [warmly] Con calma, tesoro. Cosa attacca il tuo avversario?
 
-[erna-k2e23bf5b]
-erna: [warmly] La mia mossa dà scacco. Come può reagire il re?
+[erna-k511e0cec]
+erna: [warmly] Comincia con uno scacco. Dove può andare poi il re?
 
-[erna-k9ec31b17]
-erna: [warmly] Io prenderei. Cosa resta difeso dopo?
+[erna-kb628c475]
+erna: [warmly] Io qui catturerei qualcosa. Vedi già cosa?
 
-[erna-k3ba244d2]
-erna: [warmly] La mia mossa non cattura e non dà scacco. Cosa cambia?
+[erna-k98f4635a]
+erna: [warmly] Si cerca una mossa molto tranquilla. Quale pezzo può aiutare di più?
 
 [erna-k3a51428a]
 zeigt: Muovi il pezzo in #.
 erna: [warmly] Tocca a questo pezzo.
 
-[erna-k0b5703a0]
-zeigt: Il re ha ancora # case di fuga. Quale scacco gliele toglie tutte?
+[erna-k3422d823]
+zeigt: Al re restano # case. Quale scacco gliele toglie tutte?
 erna: [warmly] Il re ha ancora case di fuga. Quale scacco gliele toglie tutte?
 
-[erna-k98cd5471]
-erna: [warmly] Il re non ha più case di fuga. Quale scacco nessuno può parare?
+[erna-ke859b55c]
+erna: [warmly] Il re non può più andare da nessuna parte. Manca solo lo scacco.
 
-[erna-k53126d80]
-erna: [warmly] Al re resta esattamente una casa di fuga. Quale scacco gliela toglie?
+[erna-k16958160]
+erna: [warmly] Al re resta una sola casa. Quale scacco gliela toglie?
 
-[erna-kaf3db6f9]
-zeigt: Dopo # arriva # ed è matto.
-erna: [warmly] Segue uno scacco, ed è matto.
+[erna-k35e51ac1]
+zeigt: Dopo # arriva #, ed è matto.
+erna: [warmly] Dopo, l’avversario ti dà matto.
 
-[erna-kcf02e091]
-zeigt: Dopo # arriva #. La donna in # è persa.
-erna: [warmly] Il tuo avversario ha una risposta forte. La donna è persa.
+[erna-k1a641406]
+zeigt: Dopo # arriva #, e addio alla donna.
+erna: [warmly] Dopo, l’avversario colpisce, e addio alla donna.
 
-[erna-k2533f79d]
-zeigt: Dopo # arriva #. La torre in # è persa.
-erna: [warmly] Il tuo avversario ha una risposta forte. La torre è persa.
+[erna-k67837e42]
+zeigt: Dopo # arriva #, e addio alla torre.
+erna: [warmly] Dopo, l’avversario colpisce, e addio alla torre.
 
-[erna-kaa517de1]
-zeigt: Dopo # arriva #. L’alfiere in # è perso.
-erna: [warmly] Il tuo avversario ha una risposta forte. L’alfiere è perso.
+[erna-k8d1b4906]
+zeigt: Dopo # arriva #, e addio all’alfiere.
+erna: [warmly] Dopo, l’avversario colpisce, e addio all’alfiere.
 
-[erna-kd5283c67]
-zeigt: Dopo # arriva #. Il cavallo in # è perso.
-erna: [warmly] Il tuo avversario ha una risposta forte. Il cavallo è perso.
+[erna-k4e7bf4c9]
+zeigt: Dopo # arriva #, e addio al cavallo.
+erna: [warmly] Dopo, l’avversario colpisce, e addio al cavallo.
 
 [erna-k9398dc0b]
 erna: [warmly] Da qui segui la tua strada. Dopo la partita ti mostro cosa hanno giocato qui i grandi maestri.
@@ -2467,11 +2467,11 @@ theo: [calmly] Che cosa ha cambiato l’ultima mossa?
 [theo-k5042d172]
 theo: [calmly] Che cosa ti minaccia?
 
-[theo-k326066e8]
-theo: [calmly] Quali pezzi sono indifesi?
+[theo-kda75bd97]
+theo: [calmly] Quali pezzi non sono sorvegliati da nessuno?
 
-[theo-k20cb842d]
-theo: [calmly] Quali scacchi, prese e minacce sono possibili?
+[theo-k2979c02e]
+theo: [calmly] Dove puoi dare scacco, catturare o attaccare qualcosa?
 
 [theo-k34bc969b]
 theo: [calmly] Che cosa può fare dopo il tuo avversario?
@@ -2479,8 +2479,8 @@ theo: [calmly] Che cosa può fare dopo il tuo avversario?
 [theo-kf632cfe6]
 theo: [calmly] Puoi dare matto ora?
 
-[theo-kdf0aa842]
-theo: [calmly] Dove c’è una minaccia di matto in una mossa?
+[theo-kce7e1a68]
+theo: [calmly] Dove potrebbe darti matto l’avversario alla prossima mossa?
 
 [theo-kaa5adc87]
 theo: [calmly] Che cosa è cambiato con l’ultima mossa?
@@ -2497,11 +2497,11 @@ theo: [calmly] Come potrebbe rispondere il mio avversario?
 [theo-kb8b8f9c1]
 theo: [calmly] La mia mossa è sicura dopo?
 
-[theo-k32c16592]
-theo: [calmly] Quali mosse controlleresti?
+[theo-k7adcceeb]
+theo: [calmly] Quali mosse ti vengono in mente qui?
 
-[theo-k1b6bb34c]
-theo: [calmly] Quali due mosse controlleresti?
+[theo-kaef1a9cc]
+theo: [calmly] Quali due mosse ti piacciono di più qui?
 
 [theo-ke6446c02]
 zeigt: Dopo # controlla prima gli scacchi avversari.
@@ -2514,48 +2514,48 @@ theo: [calmly] Quali altri scacchi c’erano?
 [theo-ke0767d29]
 theo: [calmly] Cerca prima scacchi e catture.
 
-[theo-kb2cf9db5]
-theo: [calmly] La mia mossa dà scacco. Come può reagire il re?
+[theo-k3643efb6]
+theo: [calmly] Comincia con uno scacco. Dove può andare poi il re?
 
-[theo-k2ccac88d]
-theo: [calmly] Io prenderei. Cosa resta difeso dopo?
+[theo-k37ed9b27]
+theo: [calmly] Io qui catturerei qualcosa. Vedi già cosa?
 
-[theo-kaf3b7e88]
-theo: [calmly] La mia mossa non cattura e non dà scacco. Cosa cambia?
+[theo-ke9cb2950]
+theo: [calmly] Si cerca una mossa molto tranquilla. Quale pezzo può aiutare di più?
 
 [theo-k3cf9cb6c]
 zeigt: Muovi il pezzo in #.
 theo: [calmly] Tocca a questo pezzo.
 
-[theo-k231dccfe]
-zeigt: Il re ha ancora # case di fuga. Quale scacco gliele toglie tutte?
+[theo-ka135d419]
+zeigt: Al re restano # case. Quale scacco gliele toglie tutte?
 theo: [calmly] Il re ha ancora case di fuga. Quale scacco gliele toglie tutte?
 
-[theo-k76d8081b]
-theo: [calmly] Il re non ha più case di fuga. Quale scacco nessuno può parare?
+[theo-kb18b28ea]
+theo: [calmly] Il re non può più andare da nessuna parte. Manca solo lo scacco.
 
-[theo-kf4cdecb6]
-theo: [calmly] Al re resta esattamente una casa di fuga. Quale scacco gliela toglie?
+[theo-k85dd5dda]
+theo: [calmly] Al re resta una sola casa. Quale scacco gliela toglie?
 
-[theo-kcbde1b33]
-zeigt: Dopo # arriva # ed è matto.
-theo: [calmly] Segue uno scacco, ed è matto.
+[theo-k58093827]
+zeigt: Dopo # arriva #, ed è matto.
+theo: [calmly] Dopo, l’avversario ti dà matto.
 
-[theo-k5422e99f]
-zeigt: Dopo # arriva #. La donna in # è persa.
-theo: [calmly] Il tuo avversario ha una risposta forte. La donna è persa.
+[theo-kb36650d8]
+zeigt: Dopo # arriva #, e addio alla donna.
+theo: [calmly] Dopo, l’avversario colpisce, e addio alla donna.
 
-[theo-ke49763ab]
-zeigt: Dopo # arriva #. La torre in # è persa.
-theo: [calmly] Il tuo avversario ha una risposta forte. La torre è persa.
+[theo-k99fae45c]
+zeigt: Dopo # arriva #, e addio alla torre.
+theo: [calmly] Dopo, l’avversario colpisce, e addio alla torre.
 
-[theo-kd36a4f1f]
-zeigt: Dopo # arriva #. L’alfiere in # è perso.
-theo: [calmly] Il tuo avversario ha una risposta forte. L’alfiere è perso.
+[theo-k881b1684]
+zeigt: Dopo # arriva #, e addio all’alfiere.
+theo: [calmly] Dopo, l’avversario colpisce, e addio all’alfiere.
 
-[theo-k703eaea9]
-zeigt: Dopo # arriva #. Il cavallo in # è perso.
-theo: [calmly] Il tuo avversario ha una risposta forte. Il cavallo è perso.
+[theo-k9bb7eeb3]
+zeigt: Dopo # arriva #, e addio al cavallo.
+theo: [calmly] Dopo, l’avversario colpisce, e addio al cavallo.
 
 [theo-kad4c0e4d]
 theo: [calmly] Da qui segui la tua strada. Dopo la partita ti mostro cosa hanno giocato qui i grandi maestri.
@@ -2664,11 +2664,11 @@ fridolin: [dryly] Che cosa ha cambiato l’ultima mossa?
 [fridolin-kfa1d0f63]
 fridolin: [dryly] Che cosa La minaccia?
 
-[fridolin-k8bb83967]
-fridolin: [dryly] Quali pezzi sono indifesi?
+[fridolin-k349bd034]
+fridolin: [dryly] Quali pezzi non sono sorvegliati da nessuno?
 
-[fridolin-k2db10c69]
-fridolin: [dryly] Quali scacchi, prese e minacce ha a disposizione?
+[fridolin-k8c32a4f6]
+fridolin: [dryly] Dove può dare scacco, catturare o attaccare qualcosa?
 
 [fridolin-k0aba9fd1]
 fridolin: [dryly] Che cosa può fare dopo il Suo avversario?
@@ -2676,8 +2676,8 @@ fridolin: [dryly] Che cosa può fare dopo il Suo avversario?
 [fridolin-k9dd26f20]
 fridolin: [dryly] Può dare matto ora?
 
-[fridolin-k5931f786]
-fridolin: [dryly] Dove La minacciano di matto in una mossa?
+[fridolin-k28402aa9]
+fridolin: [dryly] Dove potrebbe darLe matto l’avversario alla prossima mossa?
 
 [fridolin-kd055f7d4]
 fridolin: [dryly] Che cosa è cambiato con l’ultima mossa?
@@ -2694,8 +2694,8 @@ fridolin: [dryly] Come potrebbe rispondere il mio avversario?
 [fridolin-kcd081e1a]
 fridolin: [dryly] La mia mossa è sicura dopo?
 
-[fridolin-k769dc34b]
-fridolin: [dryly] Quale risposta potrebbe confutare il Suo piano?
+[fridolin-k5c4d228b]
+fridolin: [dryly] Che cosa avrebbe da obiettare il Suo avversario al Suo piano?
 
 [fridolin-k73d0493f]
 zeigt: Quali alternative aveva a # con lo stesso pezzo?
@@ -2704,10 +2704,6 @@ fridolin: [dryly] Quali alternative aveva con lo stesso pezzo?
 [fridolin-kb4d8c0dc]
 zeigt: Perché # è matto?
 fridolin: [dryly] Perché è matto?
-
-[fridolin-k07784edd]
-zeigt: Con # ha mancato il matto.
-fridolin: [dryly] Ha mancato un matto.
 
 [fridolin-kf95f6956]
 zeigt: Dopo la sua mossa segue matto con #.
@@ -2724,55 +2720,55 @@ fridolin: [dryly] Che cosa risponde il suo avversario a questa mossa?
 [fridolin-k35a61ca3]
 fridolin: [dryly] Quali mosse vale la pena considerare qui?
 
-[fridolin-k1a499ea2]
-zeigt: Il pezzo ha esattamente # mosse legali. Quale sceglie?
-fridolin: [dryly] Il pezzo cercato ha più mosse. Quale sceglie?
+[fridolin-k8ed4a389]
+zeigt: Il pezzo giusto ha # mosse tra cui scegliere. Una vale qualcosa.
+fridolin: [dryly] Il pezzo giusto ha varie mosse tra cui scegliere. Una vale qualcosa.
 
-[fridolin-kd1506411]
-fridolin: [dryly] Il pezzo cercato ha una sola mossa legale. Quale pezzo è?
+[fridolin-k26d20de9]
+fridolin: [dryly] Il pezzo giusto ha una sola mossa. Questo facilita la ricerca.
 
-[fridolin-k0fb391a4]
-fridolin: [dryly] La mia mossa dà scacco. Come può reagire il re?
+[fridolin-ka0df5749]
+fridolin: [dryly] Comincia con uno scacco. Dove può andare poi il re?
 
-[fridolin-k99f3a3d4]
-fridolin: [dryly] Io prenderei. Cosa resta difeso dopo?
+[fridolin-kfbe62b56]
+fridolin: [dryly] Io qui catturerei qualcosa. Vedi già cosa?
 
-[fridolin-kfaed1f8d]
-fridolin: [dryly] La mia mossa non cattura e non dà scacco. Cosa cambia?
+[fridolin-k869fb723]
+fridolin: [dryly] Si cerca una mossa molto tranquilla. Quale pezzo può aiutare di più?
 
 [fridolin-ke076f983]
 zeigt: Muovi il pezzo in #.
 fridolin: [dryly] Tocca a questo pezzo.
 
-[fridolin-kc4c1fc27]
-zeigt: Il re ha ancora # case di fuga. Quale scacco gliele toglie tutte?
+[fridolin-kc092f140]
+zeigt: Al re restano # case. Quale scacco gliele toglie tutte?
 fridolin: [dryly] Il re ha ancora case di fuga. Quale scacco gliele toglie tutte?
 
-[fridolin-k7622b472]
-fridolin: [dryly] Il re non ha più case di fuga. Quale scacco nessuno può parare?
+[fridolin-k62d9b8dd]
+fridolin: [dryly] Il re non può più andare da nessuna parte. Manca solo lo scacco.
 
-[fridolin-k8587517f]
-fridolin: [dryly] Al re resta esattamente una casa di fuga. Quale scacco gliela toglie?
+[fridolin-k00f385ed]
+fridolin: [dryly] Al re resta una sola casa. Quale scacco gliela toglie?
 
-[fridolin-kcda4ea40]
-zeigt: Dopo # arriva # ed è matto.
-fridolin: [dryly] Segue uno scacco, ed è matto.
+[fridolin-kb0172856]
+zeigt: Dopo # arriva #, ed è matto.
+fridolin: [dryly] Dopo, l’avversario ti dà matto.
 
-[fridolin-k2f97020c]
-zeigt: Dopo # arriva #. La donna in # è persa.
-fridolin: [dryly] Il tuo avversario ha una risposta forte. La donna è persa.
+[fridolin-kf193a8b3]
+zeigt: Dopo # arriva #, e addio alla donna.
+fridolin: [dryly] Dopo, l’avversario colpisce, e addio alla donna.
 
-[fridolin-k43222e60]
-zeigt: Dopo # arriva #. La torre in # è persa.
-fridolin: [dryly] Il tuo avversario ha una risposta forte. La torre è persa.
+[fridolin-k0bfe4d67]
+zeigt: Dopo # arriva #, e addio alla torre.
+fridolin: [dryly] Dopo, l’avversario colpisce, e addio alla torre.
 
-[fridolin-ka6b85d82]
-zeigt: Dopo # arriva #. L’alfiere in # è perso.
-fridolin: [dryly] Il tuo avversario ha una risposta forte. L’alfiere è perso.
+[fridolin-kae7c01fd]
+zeigt: Dopo # arriva #, e addio all’alfiere.
+fridolin: [dryly] Dopo, l’avversario colpisce, e addio all’alfiere.
 
-[fridolin-k29ec76fa]
-zeigt: Dopo # arriva #. Il cavallo in # è perso.
-fridolin: [dryly] Il tuo avversario ha una risposta forte. Il cavallo è perso.
+[fridolin-k9bd96908]
+zeigt: Dopo # arriva #, e addio al cavallo.
+fridolin: [dryly] Dopo, l’avversario colpisce, e addio al cavallo.
 
 [fridolin-kb4d3dd52]
 fridolin: [dryly] Da qui segui la tua strada. Dopo la partita ti mostro cosa hanno giocato qui i grandi maestri.
@@ -2877,11 +2873,11 @@ irina: [coolly] Che cosa ha cambiato l’ultima mossa?
 [irina-kafc8bd5b]
 irina: [coolly] Che cosa ti minaccia?
 
-[irina-k6d6721cf]
-irina: [coolly] Quali pezzi sono indifesi?
+[irina-kb9306ddc]
+irina: [coolly] Quali pezzi non sono sorvegliati da nessuno?
 
-[irina-k03e06afa]
-irina: [coolly] Quali scacchi, prese e minacce sono possibili?
+[irina-kc6dbc2c9]
+irina: [coolly] Dove puoi dare scacco, catturare o attaccare qualcosa?
 
 [irina-k3c354024]
 irina: [coolly] Che cosa può fare dopo il tuo avversario?
@@ -2889,8 +2885,8 @@ irina: [coolly] Che cosa può fare dopo il tuo avversario?
 [irina-kd76c963d]
 irina: [coolly] Puoi dare matto ora?
 
-[irina-ke18f7407]
-irina: [coolly] Dove c’è una minaccia di matto in una mossa?
+[irina-k50bf0825]
+irina: [coolly] Dove potrebbe darti matto l’avversario alla prossima mossa?
 
 [irina-kfd870a4c]
 irina: [coolly] Che cosa è cambiato con l’ultima mossa?
@@ -2907,11 +2903,11 @@ irina: [coolly] Come potrebbe rispondere il mio avversario?
 [irina-k4047f892]
 irina: [coolly] La mia mossa è sicura dopo?
 
-[irina-k83e965ca]
-irina: [coolly] Quale posizione vuoi ottenere dopo la tua mossa?
+[irina-k099519e8]
+irina: [coolly] Calcola ancora. Come deve essere la scacchiera dopo?
 
-[irina-k7726b380]
-irina: [coolly] Quale posizione vuoi ottenere dopo il cambio?
+[irina-k9ee1f2ee]
+irina: [coolly] Calcola il cambio fino in fondo. Che cosa resta?
 
 [irina-ka351c79b]
 zeigt: Calcola le risposte a #. Quante mosse legali restano?
@@ -2924,58 +2920,58 @@ irina: [coolly] C’era un’altra mossa di matto?
 [irina-k9fe46569]
 irina: [coolly] Calcola. Qual è la risposta più forte?
 
-[irina-k05dfd488]
-zeigt: Dopo la mia mossa restano esattamente # risposte legali. Contale.
-irina: [coolly] Dopo la mia mossa restano poche risposte legali. Contale.
+[irina-keca2d135]
+zeigt: Dopo la mossa giusta all’avversario restano # risposte. Contale.
+irina: [coolly] Dopo la mossa giusta all’avversario restano alcune risposte. Contale.
 
-[irina-k42c681f1]
-irina: [coolly] Dopo la mia mossa resta una sola risposta legale. Quale?
+[irina-k03dd91a3]
+irina: [coolly] Dopo la mossa giusta all’avversario resta una sola risposta. Quale?
 
-[irina-k9c762c90]
-irina: [coolly] Dopo la mia mossa non resta alcuna risposta legale.
+[irina-k786ed742]
+irina: [coolly] Dopo la mossa giusta l’avversario non ha più risposte.
 
-[irina-k07df9cbc]
-irina: [coolly] La mia mossa dà scacco. Come può reagire il re?
+[irina-kfbd17ea1]
+irina: [coolly] Comincia con uno scacco. Dove può andare poi il re?
 
-[irina-k6761c14c]
-irina: [coolly] Io prenderei. Cosa resta difeso dopo?
+[irina-kca86874e]
+irina: [coolly] Io qui catturerei qualcosa. Vedi già cosa?
 
-[irina-kf01477c5]
-irina: [coolly] La mia mossa non cattura e non dà scacco. Cosa cambia?
+[irina-kc2301d1b]
+irina: [coolly] Si cerca una mossa molto tranquilla. Quale pezzo può aiutare di più?
 
 [irina-kea92476b]
 zeigt: Muovi il pezzo in #.
 irina: [coolly] Tocca a questo pezzo.
 
-[irina-kdb5d3c6f]
-zeigt: Il re ha ancora # case di fuga. Quale scacco gliele toglie tutte?
+[irina-k62e72658]
+zeigt: Al re restano # case. Quale scacco gliele toglie tutte?
 irina: [coolly] Il re ha ancora case di fuga. Quale scacco gliele toglie tutte?
 
-[irina-kb17364ba]
-irina: [coolly] Il re non ha più case di fuga. Quale scacco nessuno può parare?
+[irina-ke07a5d55]
+irina: [coolly] Il re non può più andare da nessuna parte. Manca solo lo scacco.
 
-[irina-k22131717]
-irina: [coolly] Al re resta esattamente una casa di fuga. Quale scacco gliela toglie?
+[irina-kb2469fc5]
+irina: [coolly] Al re resta una sola casa. Quale scacco gliela toglie?
 
-[irina-k635a5b28]
-zeigt: Dopo # arriva # ed è matto.
-irina: [coolly] Segue uno scacco, ed è matto.
+[irina-k84f0dede]
+zeigt: Dopo # arriva #, ed è matto.
+irina: [coolly] Dopo, l’avversario ti dà matto.
 
-[irina-k78be8aa4]
-zeigt: Dopo # arriva #. La donna in # è persa.
-irina: [coolly] Il tuo avversario ha una risposta forte. La donna è persa.
+[irina-kd916068b]
+zeigt: Dopo # arriva #, e addio alla donna.
+irina: [coolly] Dopo, l’avversario colpisce, e addio alla donna.
 
-[irina-k22cf29b8]
-zeigt: Dopo # arriva #. La torre in # è persa.
-irina: [coolly] Il tuo avversario ha una risposta forte. La torre è persa.
+[irina-k479ae85f]
+zeigt: Dopo # arriva #, e addio alla torre.
+irina: [coolly] Dopo, l’avversario colpisce, e addio alla torre.
 
-[irina-k38302bda]
-zeigt: Dopo # arriva #. L’alfiere in # è perso.
-irina: [coolly] Il tuo avversario ha una risposta forte. L’alfiere è perso.
+[irina-k837fdda5]
+zeigt: Dopo # arriva #, e addio all’alfiere.
+irina: [coolly] Dopo, l’avversario colpisce, e addio all’alfiere.
 
-[irina-k42964e72]
-zeigt: Dopo # arriva #. Il cavallo in # è perso.
-irina: [coolly] Il tuo avversario ha una risposta forte. Il cavallo è perso.
+[irina-k59b118f0]
+zeigt: Dopo # arriva #, e addio al cavallo.
+irina: [coolly] Dopo, l’avversario colpisce, e addio al cavallo.
 
 [irina-kaa95d13a]
 irina: [coolly] Da qui segui la tua strada. Dopo la partita ti mostro cosa hanno giocato qui i grandi maestri.
@@ -3097,9 +3093,9 @@ gustav: [warmly] Il tuo errore:
 zeigt: Impreciso: #.
 gustav: [warmly] Impreciso era:
 
-[gustav-ka36c552b]
-zeigt: In partita si è giocato: #.
-gustav: [warmly] In partita si giocò:
+[gustav-k2add75b2]
+zeigt: In partita si è giocata un’altra mossa: #.
+gustav: [warmly] In partita si è giocata un’altra mossa.
 
 [gustav-kc26bc2fa]
 gustav: [warmly] Confronta le case controllate da ogni mossa.
@@ -3626,9 +3622,9 @@ erna: [warmly] Il tuo errore:
 zeigt: Impreciso: #.
 erna: [warmly] Impreciso era:
 
-[erna-k74128975]
-zeigt: In partita si è giocato: #.
-erna: [warmly] In partita si giocò:
+[erna-k27197984]
+zeigt: In partita si è giocata un’altra mossa: #.
+erna: [warmly] In partita si è giocata un’altra mossa.
 
 [erna-kfba1f49c]
 erna: [warmly] Confronta le case controllate da ogni mossa.
@@ -4155,9 +4151,9 @@ theo: [calmly] Il tuo errore:
 zeigt: Impreciso: #.
 theo: [calmly] Impreciso era:
 
-[theo-kcbc28bc3]
-zeigt: In partita si è giocato: #.
-theo: [calmly] In partita si giocò:
+[theo-k42a149ba]
+zeigt: In partita si è giocata un’altra mossa: #.
+theo: [calmly] In partita si è giocata un’altra mossa.
 
 [theo-k01e4ccd2]
 theo: [calmly] Confronta le case controllate da ogni mossa.
@@ -4684,9 +4680,9 @@ fridolin: [dryly] Il tuo errore:
 zeigt: Impreciso: #.
 fridolin: [dryly] Impreciso era:
 
-[fridolin-k5ef0f160]
-zeigt: In partita si è giocato: #.
-fridolin: [dryly] In partita si giocò:
+[fridolin-kff4dffcf]
+zeigt: In partita si è giocata un’altra mossa: #.
+fridolin: [dryly] In partita si è giocata un’altra mossa.
 
 [fridolin-kfa123bc4]
 zeigt: Con questa mossa hai mancato il matto: #.
@@ -5217,9 +5213,9 @@ irina: [coolly] Il tuo errore:
 zeigt: Impreciso: #.
 irina: [coolly] Impreciso era:
 
-[irina-k44a8a178]
-zeigt: In partita si è giocato: #.
-irina: [coolly] In partita si giocò:
+[irina-k223de8b7]
+zeigt: In partita si è giocata un’altra mossa: #.
+irina: [coolly] In partita si è giocata un’altra mossa.
 
 [irina-kb7d46c35]
 irina: [coolly] Confronta le case controllate da ogni mossa.
@@ -9488,8 +9484,14 @@ gustav: Troppe mosse.
 [gustav-k12b54b83]
 gustav: Ottimo! Suonava giusto già all’appoggio.
 
+[gustav-k4140696b]
+gustav: Ma guarda! Io non l’avrei mai trovata.
+
 [gustav-k4ed2fef0]
 gustav: Fatto! Anche insistere è un’arte.
+
+[gustav-ka791c49d]
+gustav: Ecco il suono giusto! Bella tenacia.
 
 [gustav-ka9e7ac62]
 gustav: Ben risolto! E sai anche ascoltare.
@@ -10276,9 +10278,6 @@ gustav: L’avversario riprende, ma vinci più di quanto dai.
 [gustav-k017fb0cb]
 gustav: Il pezzo è indifeso. Nessuno può riprendere.
 
-[gustav-kabc2531a]
-gustav: Va bene, sembra andare bene anche così.
-
 [gustav-k05562dbc]
 gustav: Controllo della tua mossa …
 
@@ -10320,29 +10319,123 @@ gustav: Così un pezzo entra in gioco.
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 gustav: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
 
-[gustav-kfa2781a2]
-gustav: Guarda il re. Puoi dare scacco matto?
+[gustav-k10b39d64]
+gustav: Senti, il re si è fatto zitto zitto. Qui c’è un matto!
 
-[gustav-kb99418e3]
-gustav: C’è qualcosa sulla scacchiera. Che occasione hai?
+[gustav-k6f2c7313]
+gustav: Aspetta, aspetta! Il re da lì non esce più. Vedi il matto?
 
-[gustav-k62a1f859]
-gustav: Fallo reagire. Come guadagni un tempo?
+[gustav-kde35cf88]
+gustav: Qualcosa scricchiola sulla scacchiera. Credo che tu possa guadagnare qualcosa!
 
-[gustav-ke85ec193]
-gustav: Il tuo avversario ha in mente qualcosa. Che cosa ti minaccia?
+[gustav-k5438bcab]
+gustav: Oh, hai sentito? Il tuo avversario ha lasciato lì qualcosa.
 
-[gustav-ke2a06475]
-gustav: Immagina la scacchiera dopo. Conviene il cambio?
+[gustav-k755cdd24]
+gustav: Bussa forte! Con quale mossa il tuo avversario deve aprire?
 
-[gustav-kd5a55cc4]
-gustav: Quale pezzo non aiuta ancora davvero?
+[gustav-k7b1d0e5a]
+gustav: Qualcosa è cambiato, lo sento bene. Che cosa vuole ora il tuo avversario?
 
-[gustav-k64a7333b]
-gustav: Guarda i tuoi pedoni. Quale passa?
+[gustav-kd6bb5984]
+gustav: Clac, clac, e la scacchiera è tutta diversa. Così ti piace di più?
 
-[gustav-k71714917]
-gustav: Comincia dall’inizio. Quali mosse prenderesti in esame?
+[gustav-k7088b46e]
+gustav: C’è un pezzo che non ho ancora sentito. Qual è?
+
+[gustav-k6aa9339d]
+gustav: Senti quei passettini? C’è un pedone che corre fino in fondo!
+
+[gustav-k064d8a4a]
+gustav: Tocca ogni pezzo col pensiero. Quale ti dà una buona sensazione?
+
+[gustav-kce2a62c6]
+gustav: Tap, tap, dove sgattaiola adesso il re?
+
+[gustav-k2654a23c]
+gustav: Attorno a un pezzo avversario c’è un gran silenzio. Nessuno lo sorveglia!
+
+[gustav-k30c834cd]
+gustav: Col pensiero tocca tutto quello che raggiungi. Dove traballa?
+
+[gustav-kd72b2671]
+gustav: Uno dei tuoi pezzi trema. Senti quale?
+
+[gustav-k619842b9]
+gustav: Cerca una mossa che faccia sobbalzare l’avversario.
+
+[gustav-kadc889f6]
+gustav: Conta i clac. Uno tu, uno l’avversario, e poi?
+
+[gustav-k1faea13c]
+gustav: Al centro succede di tutto. Chi altro vuole andarci?
+
+[gustav-k4a0f143c]
+gustav: Ancora qualche clac e il tuo pedone è in fondo. Conta con me!
+
+[gustav-kd7604f19]
+gustav: Bussa alla porta del re! Uno scacco fa un bel rumore.
+
+[gustav-k36cd34db]
+gustav: Credo che stia per arrivare un doppio clac. Puoi catturare qualcosa!
+
+[gustav-kbf2c988f]
+gustav: Oh, qualcuno ti ha portato via qualcosa! Ma adesso te lo riprendi.
+
+[gustav-kb8d60675]
+gustav: Dai, ascoltiamo insieme la soluzione. Ti va?
+
+[gustav-kc2e47d07]
+gustav: Mmm, non suonava ancora giusto.
+
+[gustav-ke7bca67e]
+gustav: Oh, quasi non basta!
+
+[gustav-k5b5f4cff]
+gustav: Questo suono lo conosco! In partita hai mosso così.
+
+[gustav-k382de8a4]
+gustav: Ahi, lì c’è già qualcuno che aspetta il tuo pezzo!
+
+[gustav-k535cd47b]
+gustav: Prima un clac da te, poi uno di là. E dopo qualcosa resta libero!
+
+[gustav-ka62918c2]
+gustav: Ah! Stavolta suona giusto.
+
+[gustav-kd27cd7a8]
+gustav: Suona diverso, ma suona bene lo stesso!
+
+[gustav-k4725fa43]
+gustav: Quel pezzo ti sta chiamando a gran voce! Prendilo in mano.
+
+[gustav-k2d1150d2]
+gustav: C’è ancora dell’altro! Senti già la prossima mossa?
+
+[gustav-k2104a5c3]
+gustav: Ahimè, al tuo re sta per spegnersi la luce!
+
+[gustav-k68757786]
+gustav: Ahi ahi, tra poco si sentirà un gran clac!
+
+[gustav-k06066bc0]
+gustav: Oh! Dall’altra parte qualcuno è contento.
+
+[gustav-k2758b1e6]
+gustav: Ops, c’è stato un clac di troppo. La tua donna adesso è tutta sola.
+
+[gustav-k938cf6fa]
+gustav: Ops, c’è stato un clac di troppo. La tua torre adesso è tutta sola.
+
+[gustav-kdea498cc]
+gustav: Ops, c’è stato un clac di troppo. Il tuo alfiere adesso è tutto solo.
+
+[gustav-kc188a708]
+gustav: Ops, c’è stato un clac di troppo. Il tuo cavallo adesso è tutto solo.
+
+[gustav-k00fd08c2]
+zeigt: Ma l’avversario ha una buona risposta: #.
+gustav: Ma l’avversario ha una buona risposta.
 
 [gustav-kd54aa279]
 gustav: A prima vista sembra buona.
@@ -10352,42 +10445,6 @@ gustav: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
 
 [gustav-k5316fffb]
 gustav: L’idea è giusta. Prima però deve succedere altro.
-
-[gustav-k1b55248c]
-gustav: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
-
-[gustav-k27487ed5]
-gustav: Guarda, potresti dare scacco.
-
-[gustav-k6038a939]
-gustav: Guarda, potresti catturare qualcosa.
-
-[gustav-k0f016145]
-gustav: Ti mostro la soluzione? La vediamo mossa per mossa.
-
-[gustav-kceb4ea13]
-gustav: Conta dove il re può ancora scappare.
-
-[gustav-k594dc263]
-gustav: Quale pezzo del tuo avversario è indifeso?
-
-[gustav-kf327501a]
-gustav: Quali pezzi del tuo avversario puoi attaccare o catturare?
-
-[gustav-k45c39db4]
-gustav: Quale dei tuoi pezzi è attaccato?
-
-[gustav-k6c6c1e2d]
-gustav: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
-
-[gustav-k2ae824f8]
-gustav: Conta quante volte ciascuno può catturare su quella casa.
-
-[gustav-kedfe1336]
-gustav: Cerca la casa migliore per ogni pezzo.
-
-[gustav-k480e7a59]
-gustav: Quante mosse servono al tuo pedone per l’ultima traversa?
 
 [gustav-k2dc843ce]
 gustav: Ma qui c’era un matto.
@@ -10527,9 +10584,9 @@ gustav: Un pedone vicino all’ultima traversa è molto forte.
 [gustav-kf245e465]
 gustav: Controlla scacchi, catture e minacce prima di muovere.
 
-[gustav-kd7769851]
-zeigt: Nell’esercizio: #.
-gustav: Ora hai giocato:
+[gustav-k4c71366b]
+zeigt: E così è finita: #.
+gustav: E così è finita.
 
 [gustav-k3bf84755]
 gustav: Giusto!
@@ -12258,8 +12315,14 @@ erna: Troppe mosse.
 [erna-kda0c70bc]
 erna: Benissimo, tesoro! Al primo colpo.
 
+[erna-k8465f768]
+erna: Oh, che bella! Ti spetta una fetta di torta.
+
 [erna-k293d215e]
 erna: Visto, tesoro? Un’altra occhiata ed eccola lì.
+
+[erna-k367ea7c6]
+erna: Vedi, tesoro, la pazienza premia.
 
 [erna-k62adb6a7]
 erna: Con una spintarella è andata benissimo.
@@ -13046,9 +13109,6 @@ erna: L’avversario riprende, ma vinci più di quanto dai.
 [erna-k7d9b2185]
 erna: Il pezzo è indifeso. Nessuno può riprendere.
 
-[erna-k111539ac]
-erna: Va bene, sembra andare bene anche così.
-
 [erna-k990fdc7a]
 erna: Controllo della tua mossa …
 
@@ -13090,29 +13150,123 @@ erna: Così un pezzo entra in gioco.
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 erna: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
 
-[erna-k832b3024]
-erna: Con calma, tesoro. Puoi dare scacco matto?
+[erna-k3592fbff]
+erna: Fai con calma, tesoro. Il re è già in trappola.
 
-[erna-kf79ee367]
-erna: Che occasione hai qui, tesoro?
+[erna-k2af54e19]
+erna: Non così in fretta! Guarda ancora il re, puoi vincere subito.
 
-[erna-kc1bb9422]
-erna: Con cosa guadagni un tempo, tesoro?
+[erna-k202c11b8]
+erna: Guarda, tesoro, lì c’è qualcosa per te.
 
-[erna-k90254f59]
-erna: Attento, tesoro. Che cosa ti minaccia?
+[erna-kec048092]
+erna: Il tuo avversario non ha riordinato. Prendi pure quello che ha lasciato in giro.
 
-[erna-k1d26d923]
-erna: Conviene il cambio, tesoro?
+[erna-k17c9975d]
+erna: Da’ qualcosa da fare al tuo avversario, tesoro. Così hai un po’ di pace.
 
-[erna-kc527e83c]
-erna: Quale dei tuoi pezzi non è ancora ben piazzato, tesoro?
+[erna-k347e334d]
+erna: Prima di muovere: a casa tua è tutto al sicuro?
 
-[erna-k52245b9b]
-erna: Quale pedone passa, tesoro?
+[erna-kf6db3420]
+erna: Se dai qualcosa, tesoro, qualcosa deve tornare.
 
-[erna-k5ca469ee]
-erna: Guarda con calma, tesoro. Quali mosse prenderesti in esame?
+[erna-k22a9ca4c]
+erna: Un pezzo è ancora nel suo angolino, tesoro. Fallo venire a giocare.
+
+[erna-ka50797d0]
+erna: Un pedoncino vuole diventare grande, tesoro. Aiutalo.
+
+[erna-k284cd171]
+erna: Guardati intorno con calma, tesoro. La mossa giusta non scappa.
+
+[erna-k11ef6e59]
+erna: Chiudi tutte le porte al re, tesoro. Quale è ancora aperta?
+
+[erna-kddeded14]
+erna: Lì c’è qualcuno senza nemmeno un amico, tesoro. Vedi chi?
+
+[erna-k9cd92d21]
+erna: Guarda i pezzi dall’altra parte, tesoro. Quale sta messo male?
+
+[erna-kc4274f71]
+erna: Conta i tuoi cari, tesoro. Chi ha bisogno di aiuto?
+
+[erna-k229eda7d]
+erna: Come puoi creare un po’ di scompiglio dall’altra parte, tesoro?
+
+[erna-kfc6bcff1]
+erna: Metti tutti e due sul tavolo di cucina, tesoro. Quale vale di più?
+
+[erna-kb021028a]
+erna: Trovagli un bel posticino, tesoro. Uno con una bella vista.
+
+[erna-k58906be6]
+erna: Libera la strada al piccolino, tesoro. Ormai manca poco.
+
+[erna-k9385d893]
+erna: Saluta il re, tesoro. Con uno scacco.
+
+[erna-k4dfa6d9b]
+erna: Serviti pure, tesoro. Qui puoi prendere qualcosa.
+
+[erna-ke583d7b4]
+erna: Eh no, così non si fa. Riprenditi pure il pezzo.
+
+[erna-k88e4e25a]
+erna: Te lo mostro, tesoro? Lo guardiamo insieme, con calma.
+
+[erna-k922aa6a8]
+erna: Non ancora, tesoro.
+
+[erna-kd2ab083f]
+erna: Non fa niente, capita a tutti.
+
+[erna-k16aed879]
+erna: Questa mossa l’abbiamo già vista, tesoro. Stavolta prova altro.
+
+[erna-k572fd4f8]
+erna: Attenzione, tesoro, lì il tuo pezzo non è al sicuro.
+
+[erna-k8719805c]
+erna: Prima fai pure il cambio, tesoro. Poi guarda che cosa resta scoperto.
+
+[erna-kb894925d]
+erna: Ecco fatto, tesoro! Sbagliando s’impara davvero.
+
+[erna-k6fe9ca41]
+erna: Va bene anche questa, tesoro. Tante strade portano a casa.
+
+[erna-k158107b4]
+erna: È il pezzo che si illumina, tesoro. Adesso ce la fai di sicuro.
+
+[erna-k834d0355]
+erna: Bene, tesoro. E adesso come si continua?
+
+[erna-kc3b49610]
+erna: Alt, tesoro, bada al tuo re! Altrimenti è subito finita.
+
+[erna-kbb8155ba]
+erna: Ahi, tesoro, ti è sfuggito qualcosa.
+
+[erna-k7aaddb86]
+erna: Attenzione, dall’altra parte qualcuno sta bene attento!
+
+[erna-kd8b6d1f0]
+erna: Santo cielo, la tua donna sta gelando là fuori. Nessuno la protegge.
+
+[erna-k1ef4d4fc]
+erna: Santo cielo, la tua torre sta gelando là fuori. Nessuno la protegge.
+
+[erna-kc5a42830]
+erna: Santo cielo, il tuo alfiere sta gelando là fuori. Nessuno lo protegge.
+
+[erna-k6159dd6c]
+erna: Santo cielo, il tuo cavallo sta gelando là fuori. Nessuno lo protegge.
+
+[erna-ka6758024]
+zeigt: Ma l’avversario ha una buona risposta: #.
+erna: Ma l’avversario ha una buona risposta.
 
 [erna-kdae44bfb]
 erna: A prima vista sembra buona.
@@ -13122,42 +13276,6 @@ erna: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
 
 [erna-k7849d1f9]
 erna: L’idea è giusta. Prima però deve succedere altro.
-
-[erna-kbfe26a8a]
-erna: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
-
-[erna-k65e971bf]
-erna: Guarda, potresti dare scacco.
-
-[erna-kad1eeb9f]
-erna: Guarda, potresti catturare qualcosa.
-
-[erna-k6c92906f]
-erna: Ti mostro la soluzione? La vediamo mossa per mossa.
-
-[erna-k77e066b1]
-erna: Conta dove il re può ancora scappare.
-
-[erna-k31fb3895]
-erna: Quale pezzo del tuo avversario è indifeso?
-
-[erna-kbae86230]
-erna: Quali pezzi del tuo avversario puoi attaccare o catturare?
-
-[erna-kea28c49a]
-erna: Quale dei tuoi pezzi è attaccato?
-
-[erna-k59bde183]
-erna: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
-
-[erna-kc3d30bd6]
-erna: Conta quante volte ciascuno può catturare su quella casa.
-
-[erna-kdf869a4c]
-erna: Cerca la casa migliore per ogni pezzo.
-
-[erna-k6eb846a3]
-erna: Quante mosse servono al tuo pedone per l’ultima traversa?
 
 [erna-kf1029c4c]
 erna: Ma qui c’era un matto.
@@ -13297,9 +13415,9 @@ erna: Un pedone vicino all’ultima traversa è molto forte.
 [erna-k3478e847]
 erna: Controlla scacchi, catture e minacce prima di muovere.
 
-[erna-k85b66e27]
-zeigt: Nell’esercizio: #.
-erna: Ora hai giocato:
+[erna-k1964e365]
+zeigt: E così è finita: #.
+erna: E così è finita.
 
 [erna-ke2e02673]
 erna: Giusto!
@@ -15028,8 +15146,14 @@ theo: Troppe mosse.
 [theo-k539195c8]
 theo: Calcolo pulito. Proprio così.
 
+[theo-k9bb11fde]
+theo: Forte! Come ti è venuto in mente?
+
 [theo-kc9905e0b]
 theo: Errore corretto da te. Conta.
+
+[theo-k687ffdf3]
+theo: Eccola! Guardare due volte conviene.
 
 [theo-kc879534e]
 theo: Risolto, con un indizio. La prossima volta cerca prima da te.
@@ -15816,9 +15940,6 @@ theo: L’avversario riprende, ma vinci più di quanto dai.
 [theo-kaf6d3733]
 theo: Il pezzo è indifeso. Nessuno può riprendere.
 
-[theo-k1a54ae92]
-theo: Va bene, sembra andare bene anche così.
-
 [theo-keb960e24]
 theo: Controllo della tua mossa …
 
@@ -15860,26 +15981,123 @@ theo: Così un pezzo entra in gioco.
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 theo: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
 
-[theo-k28b256e2]
-theo: Puoi dare scacco matto?
+[theo-k163b8f71]
+theo: Il re già traballa. Come gli dai matto?
 
-[theo-k1e2960ff]
-theo: Che occasione hai qui?
+[theo-kb394cbd5]
+theo: Aspetta, c’è di più! Una mossa e la partita è finita. La trovi?
 
-[theo-kd3c98b54]
-theo: Come guadagni un tempo?
+[theo-k98aeb4fd]
+theo: C’è qualcosa da guadagnare. Vedi già cosa?
 
-[theo-k1c1472f3]
-theo: Conviene il cambio?
+[theo-k0648d9a8]
+theo: Il tuo avversario si è distratto un attimo. Come ne approfitti?
 
-[theo-k16db628d]
-theo: Quale pezzo non è ancora ben piazzato?
+[theo-kc31afe83]
+theo: Come costringi il tuo avversario a reagire?
 
-[theo-kcb54ed6b]
-theo: Quale pedone passa?
+[theo-kb62bbc02]
+theo: Mettiti nei panni del tuo avversario. Che cosa giocheresti adesso?
 
-[theo-k1655edda]
-theo: Quali mosse prenderesti in esame?
+[theo-k0e953273]
+theo: Sinceramente: qui faresti il cambio?
+
+[theo-kda6a30d2]
+theo: Quale dei tuoi pezzi si sta annoiando?
+
+[theo-k222cc63d]
+theo: Quale pedone ha più possibilità di diventare donna?
+
+[theo-k0c62324a]
+theo: Che cosa ti viene in mente per prima? E per seconda?
+
+[theo-k802e3231]
+theo: Dove può ancora scappare il re?
+
+[theo-k68dddf95]
+theo: Quale pezzo avversario non è sorvegliato da nessuno?
+
+[theo-kf9b25e45]
+theo: Quali pezzi puoi attaccare? Magari due insieme?
+
+[theo-kf318e024]
+theo: Quale dei tuoi pezzi potrebbe catturare ora l’avversario?
+
+[theo-kc53f19aa]
+theo: Con quale mossa l’avversario non può andare avanti come se niente fosse?
+
+[theo-kd4531365]
+theo: Gioca il cambio nella tua testa. Chi cattura per ultimo?
+
+[theo-ke443d939]
+theo: Dove avrebbe più da fare? Provalo col pensiero.
+
+[theo-kc2d98d6f]
+theo: Che cosa sbarra ancora la strada al tuo pedone?
+
+[theo-kc97af0f0]
+theo: Che cosa succede se dai scacco?
+
+[theo-keafe1ba2]
+theo: Che cosa puoi catturare qui? Una delle catture conviene.
+
+[theo-k9b43a397]
+theo: Non vorrai mica lasciar correre? Ricattura!
+
+[theo-ka3d5d156]
+theo: Lo guardiamo insieme? Mossa per mossa?
+
+[theo-k7dcf04da]
+theo: Non era ancora quella.
+
+[theo-k480a235a]
+theo: Interessante, ma si può fare di meglio.
+
+[theo-k1f077194]
+theo: Era la tua mossa in partita. Stavolta cerchiamo di meglio.
+
+[theo-k98401ae0]
+theo: Guarda chi può catturare lì. Ti costerà qualcosa.
+
+[theo-k77e51c23]
+theo: Comincia con un cambio. Che cosa puoi catturare dopo?
+
+[theo-ka3a878de]
+theo: Sì, proprio quella! Non la dimentichi più.
+
+[theo-kb93d5a29]
+theo: Oh, va bene anche questa! Non ce l’avevo in lista.
+
+[theo-k3391d098]
+theo: Guarda il pezzo che si illumina. Che cosa può fare?
+
+[theo-k4b6955a5]
+theo: E adesso? L’avversario ha risposto.
+
+[theo-ka55ab697]
+theo: Un momento, e il tuo re? Dopo ti danno matto.
+
+[theo-k0e747b29]
+theo: Un momento, che cosa fa adesso l’avversario?
+
+[theo-kb261f489]
+theo: Bella idea, ma c’è un intoppo.
+
+[theo-k6c460ca4]
+theo: Un momento, guarda la tua donna. L’avversario la prende gratis, no?
+
+[theo-kb8f75308]
+theo: Un momento, guarda la tua torre. L’avversario la prende gratis, no?
+
+[theo-k1d539190]
+theo: Un momento, guarda il tuo alfiere. L’avversario lo prende gratis, no?
+
+[theo-k9c1bbf88]
+theo: Un momento, guarda il tuo cavallo. L’avversario lo prende gratis, no?
+
+[theo-k6084c6ba]
+zeigt: Ma l’avversario ha una buona risposta: #.
+theo: Ma l’avversario ha una buona risposta.
 
 [theo-kb9104411]
 theo: A prima vista sembra buona.
@@ -15889,42 +16107,6 @@ theo: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
 
 [theo-k252d7af3]
 theo: L’idea è giusta. Prima però deve succedere altro.
-
-[theo-k4cc322b4]
-theo: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
-
-[theo-k81b5d6ed]
-theo: Guarda, potresti dare scacco.
-
-[theo-k5b102871]
-theo: Guarda, potresti catturare qualcosa.
-
-[theo-k881459dd]
-theo: Ti mostro la soluzione? La vediamo mossa per mossa.
-
-[theo-k5c96e90b]
-theo: Conta dove il re può ancora scappare.
-
-[theo-kb16da1ab]
-theo: Quale pezzo del tuo avversario è indifeso?
-
-[theo-k31c3f3a2]
-theo: Quali pezzi del tuo avversario puoi attaccare o catturare?
-
-[theo-k8074d0ec]
-theo: Quale dei tuoi pezzi è attaccato?
-
-[theo-kfa2b9aa5]
-theo: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
-
-[theo-k4b310de0]
-theo: Conta quante volte ciascuno può catturare su quella casa.
-
-[theo-kf27aa47e]
-theo: Cerca la casa migliore per ogni pezzo.
-
-[theo-k5c54b4e1]
-theo: Quante mosse servono al tuo pedone per l’ultima traversa?
 
 [theo-ke066a9f6]
 theo: Ma qui c’era un matto.
@@ -16064,9 +16246,9 @@ theo: Un pedone vicino all’ultima traversa è molto forte.
 [theo-k2e6bdb4d]
 theo: Controlla scacchi, catture e minacce prima di muovere.
 
-[theo-k98d9d5a9]
-zeigt: Nell’esercizio: #.
-theo: Ora hai giocato:
+[theo-k9cb70233]
+zeigt: E così è finita: #.
+theo: E così è finita.
 
 [theo-k32cc73dd]
 theo: Giusto!
@@ -17795,8 +17977,14 @@ fridolin: Troppe mosse.
 [fridolin-k54f2f54f]
 fridolin: Corretto. Per una volta non ho nulla da obiettare.
 
+[fridolin-k781a8409]
+fridolin: Bene. Ho cercato un difetto e non c’è.
+
 [fridolin-kddfd0f0d]
 fridolin: Giusto, seppure con una deviazione.
+
+[fridolin-k6b90eafa]
+fridolin: Ecco. Anche la strada più lunga porta alla meta.
 
 [fridolin-kac46043c]
 fridolin: Risolto. Parte del merito me la prendo io.
@@ -18583,9 +18771,6 @@ fridolin: L’avversario riprende, ma vinci più di quanto dai.
 [fridolin-k514879e8]
 fridolin: Il pezzo è indifeso. Nessuno può riprendere.
 
-[fridolin-k81974909]
-fridolin: Va bene, sembra andare bene anche così.
-
 [fridolin-k9270ba59]
 fridolin: Controllo della tua mossa …
 
@@ -18627,29 +18812,123 @@ fridolin: Così un pezzo entra in gioco.
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 fridolin: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
 
-[fridolin-k7428950f]
-fridolin: Può dare scacco matto qui?
+[fridolin-k49550df9]
+fridolin: Il re ha dei problemi. Li aumenti pure, fino al matto.
 
-[fridolin-ke4146beb]
-fridolin: Che occasione ha qui?
+[fridolin-k215d5a95]
+fridolin: Potrebbe vincere adesso. Ci vuole esattamente una mossa.
 
-[fridolin-ka9e43512]
-fridolin: Come guadagna un tempo qui?
+[fridolin-k17c0ed4e]
+fridolin: Il Suo avversario è stato generoso. Scopra dove.
 
-[fridolin-kc125abf0]
-fridolin: Che cosa La minaccia qui?
+[fridolin-k1af4c71a]
+fridolin: Qui si regala qualcosa. Basterebbe accorgersene.
 
-[fridolin-kb32db3d5]
-fridolin: Le conviene il cambio?
+[fridolin-k5eddef78]
+fridolin: Ponga al Suo avversario una domanda a cui deve rispondere.
 
-[fridolin-ke48ebbe4]
-fridolin: Quale dei Suoi pezzi non è ancora ben piazzato?
+[fridolin-k4072748b]
+fridolin: Il Suo avversario non muove per noia. Che cosa ha in mente?
 
-[fridolin-k66787458]
-fridolin: Quale dei Suoi pedoni passa?
+[fridolin-ke8a81681]
+fridolin: Un cambio non è un favore. Che cosa ci guadagna?
 
-[fridolin-k7f8993fa]
-fridolin: Quali mosse prenderebbe in esame?
+[fridolin-k9b201e85]
+fridolin: Uno dei Suoi pezzi è in vacanza. Lo richiami.
+
+[fridolin-k59544278]
+fridolin: Uno dei Suoi pedoni punta in alto. Non gli sbarri la strada.
+
+[fridolin-k30b1e091]
+fridolin: La scelta è Sua. Prenda pure la mossa migliore.
+
+[fridolin-k35b19e12]
+fridolin: Il re cerca un’uscita. La trovi prima di lui.
+
+[fridolin-kf4025da9]
+fridolin: Un pezzo del Suo avversario è senza protezione. Che peccato.
+
+[fridolin-k3d9b33d2]
+fridolin: Guardi quante cose deve sorvegliare il Suo avversario. Sono troppe.
+
+[fridolin-k9058697e]
+fridolin: Uno dei Suoi pezzi è nel menù. Lo tolga.
+
+[fridolin-kfdf748dd]
+fridolin: Dia del lavoro al Suo avversario. Se lo merita.
+
+[fridolin-k62b1a0d6]
+fridolin: Tenga i conti. Quanto spende e quanto incassa?
+
+[fridolin-k5a970b17]
+fridolin: Un pezzo sul bordo vede poco. Vale anche per le persone, del resto.
+
+[fridolin-kdc79b797]
+fridolin: Calcoli se qualcuno può ancora raggiungerlo. Io ho i miei dubbi.
+
+[fridolin-k30f728ae]
+fridolin: Uno scacco adesso sarebbe scortese. Ed esattamente giusto.
+
+[fridolin-kc02224c3]
+fridolin: È servito. Catturi pure.
+
+[fridolin-k6cd32f83]
+fridolin: Il Suo avversario si è servito. Si serva anche Lei.
+
+[fridolin-kbc2d9343]
+fridolin: Glielo mostro? Non lo dirò a nessuno.
+
+[fridolin-kf4f44e63]
+fridolin: No. Ma il tentativo Le fa onore.
+
+[fridolin-k234f1216]
+fridolin: No. Per un attimo ci ho sperato.
+
+[fridolin-kcd446abe]
+fridolin: Conosciamo questa mossa dalla Sua partita. Da allora non è migliorata.
+
+[fridolin-k7c6de295]
+fridolin: Lì il Suo pezzo verrà catturato. Si potrebbe evitare.
+
+[fridolin-k45b20602]
+fridolin: Cominci con un cambio. Il bello viene dopo.
+
+[fridolin-ka4120c93]
+fridolin: Giusto. Perché non subito così?
+
+[fridolin-kecb2a941]
+fridolin: Non è la mia mossa, ma vale altrettanto. Lo ammetto a malincuore.
+
+[fridolin-k5f6cec2c]
+fridolin: Muove questo pezzo. Dove, lo lascio a Lei.
+
+[fridolin-kb496e8e0]
+fridolin: Fin qui giusto. Lo porti a termine, prego.
+
+[fridolin-ka9b32257]
+fridolin: Dopo è scacco matto per Lei. Un peccato per il pomeriggio.
+
+[fridolin-ke94ce330]
+fridolin: Il Suo avversario non aspettava altro.
+
+[fridolin-kde571477]
+fridolin: Coraggioso. Purtroppo anche costoso.
+
+[fridolin-k900d9aec]
+fridolin: La Sua donna è piuttosto sola lì. Il Suo avversario ringrazierà.
+
+[fridolin-k8ca6ea10]
+fridolin: La Sua torre è piuttosto sola lì. Il Suo avversario ringrazierà.
+
+[fridolin-k8fc25388]
+fridolin: Il Suo alfiere è piuttosto solo lì. Il Suo avversario ringrazierà.
+
+[fridolin-k5523da24]
+fridolin: Il Suo cavallo è piuttosto solo lì. Il Suo avversario ringrazierà.
+
+[fridolin-k937fb1e7]
+zeigt: Ma l’avversario ha una buona risposta: #.
+fridolin: Ma l’avversario ha una buona risposta.
 
 [fridolin-kc77a22f4]
 fridolin: A prima vista sembra buona.
@@ -18659,42 +18938,6 @@ fridolin: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più
 
 [fridolin-k15446512]
 fridolin: L’idea è giusta. Prima però deve succedere altro.
-
-[fridolin-kc964cc2b]
-fridolin: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
-
-[fridolin-k8a27fda0]
-fridolin: Guarda, potresti dare scacco.
-
-[fridolin-kdfecde56]
-fridolin: Guarda, potresti catturare qualcosa.
-
-[fridolin-k222be1a0]
-fridolin: Ti mostro la soluzione? La vediamo mossa per mossa.
-
-[fridolin-kdcd700d4]
-fridolin: Conta dove il re può ancora scappare.
-
-[fridolin-kda8865aa]
-fridolin: Quale pezzo del tuo avversario è indifeso?
-
-[fridolin-k48f9c009]
-fridolin: Quali pezzi del tuo avversario puoi attaccare o catturare?
-
-[fridolin-k73f0580b]
-fridolin: Quale dei tuoi pezzi è attaccato?
-
-[fridolin-kc7b5370e]
-fridolin: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
-
-[fridolin-k7ab93667]
-fridolin: Conta quante volte ciascuno può catturare su quella casa.
-
-[fridolin-kcfe66e75]
-fridolin: Cerca la casa migliore per ogni pezzo.
-
-[fridolin-k3116fe20]
-fridolin: Quante mosse servono al tuo pedone per l’ultima traversa?
 
 [fridolin-k314ce049]
 fridolin: Ma qui c’era un matto.
@@ -18834,9 +19077,9 @@ fridolin: Un pedone vicino all’ultima traversa è molto forte.
 [fridolin-k23911a42]
 fridolin: Controlla scacchi, catture e minacce prima di muovere.
 
-[fridolin-k3963f11e]
-zeigt: Nell’esercizio: #.
-fridolin: Ora hai giocato:
+[fridolin-k31b270fa]
+zeigt: E così è finita: #.
+fridolin: E così è finita.
 
 [fridolin-k97d71618]
 fridolin: Giusto!
@@ -20565,8 +20808,14 @@ irina: Troppe mosse.
 [irina-kee423b9b]
 irina: Bene. Nessuna deviazione.
 
+[irina-kba59bc26]
+irina: Pulito. L’avrei giocata anch’io.
+
 [irina-kc885376b]
 irina: Risolto. Prima controlla, poi muovi.
+
+[irina-k76c0d8e6]
+irina: Giusto. La prossima volta al primo tentativo.
 
 [irina-kc1e2c6ab]
 irina: Risolto, con un aiuto. In torneo non aiuta nessuno.
@@ -21353,9 +21602,6 @@ irina: L’avversario riprende, ma vinci più di quanto dai.
 [irina-ka864a5b0]
 irina: Il pezzo è indifeso. Nessuno può riprendere.
 
-[irina-k4f890481]
-irina: Va bene, sembra andare bene anche così.
-
 [irina-k475921e1]
 irina: Controllo della tua mossa …
 
@@ -21397,29 +21643,123 @@ irina: Così un pezzo entra in gioco.
 zeigt: Confronta # e #. Come risponde l’avversario a ciascuna?
 irina: Confronta le due mosse. Che cosa risponde l’avversario a ciascuna?
 
-[irina-k36e129ba]
-irina: Calcola: puoi dare scacco matto?
+[irina-ka570deaf]
+irina: Qui c’è matto. Calcola fino in fondo.
 
-[irina-keb70b302]
-irina: Che cosa puoi guadagnare qui?
+[irina-k2c27766c]
+irina: Matto in una mossa. Cercalo.
 
-[irina-k43d73699]
-irina: A cosa deve rispondere? Così guadagni un tempo.
+[irina-k0d33e870]
+irina: Puoi guadagnare qualcosa. Trovalo.
 
-[irina-k7ae54487]
-irina: Cosa fa se tu non fai nulla? Che cosa ti minaccia?
+[irina-kf02c2d21]
+irina: C’è una debolezza. Sfruttala.
 
-[irina-ka76f117f]
-irina: Calcola il cambio. Conviene?
+[irina-k1767d3a8]
+irina: Minaccia qualcosa. L’avversario deve rispondere, tu resti al comando.
 
-[irina-kd07c17f0]
-irina: Quale pezzo può fare più di quanto fa ora?
+[irina-k9530c3ed]
+irina: Che cosa minaccia? Prima rispondi, poi muovi.
 
-[irina-k8bc7935d]
-irina: Conta le mosse: quale pedone passa?
+[irina-k43ffee4b]
+irina: Calcola il cambio. Chi sta meglio dopo?
 
-[irina-k2410f21e]
-irina: Quali due mosse calcoleresti?
+[irina-k594ced6a]
+irina: Un pezzo fa troppo poco. Dagli un compito.
+
+[irina-kd063d133]
+irina: Un pedone passa. Conta le mosse.
+
+[irina-k30a73714]
+irina: Prendi due mosse e confronta. Poi decidi.
+
+[irina-k64150b1c]
+irina: Conta le case di fuga. Poi toglile.
+
+[irina-k58597e1c]
+irina: Un pezzo avversario è indifeso. Quale?
+
+[irina-k6d72dea5]
+irina: Cerca un bersaglio. Poi attaccalo.
+
+[irina-k8bf5932c]
+irina: Uno dei tuoi pezzi è attaccato. Salvalo.
+
+[irina-k29d4ec73]
+irina: Scacco o minaccia. Tutto il resto è troppo lento.
+
+[irina-k6ec669e9]
+irina: Conta quante volte può catturare ognuno. Allora lo sai.
+
+[irina-kea92edd1]
+irina: Cerca la casa dove rende di più.
+
+[irina-k50f2a327]
+irina: Conta: quante mosse fino alla donna?
+
+[irina-kca461985]
+irina: Dai scacco. Ma quello giusto.
+
+[irina-k3bd356b3]
+irina: Catturare è giusto. Resta da capire che cosa.
+
+[irina-kf5b9dc47]
+irina: Ricattura. Subito.
+
+[irina-k3f18848f]
+irina: Hai cercato abbastanza. Te lo mostro?
+
+[irina-k72b14acd]
+irina: No. Ancora.
+
+[irina-k8cbe5dfd]
+irina: Non basta. Guarda meglio.
+
+[irina-k5fdc321d]
+irina: Lo stesso errore della partita. Cerca un’altra mossa.
+
+[irina-k823ac726]
+irina: Lì perdi materiale. Continua a cercare.
+
+[irina-k92f427ab]
+irina: Prima il cambio. Poi il colpo.
+
+[irina-k667b247c]
+irina: Giusto. Ricordala.
+
+[irina-k9439ac05]
+irina: Buona anche questa. Vale.
+
+[irina-k1a677efd]
+irina: Questo pezzo. Ora manca la casa giusta.
+
+[irina-k6b994656]
+irina: Giusto. Avanti.
+
+[irina-kba4f0ed4]
+irina: Dopo è matto. Prima metti al sicuro il re.
+
+[irina-k538d8fbe]
+irina: Non hai visto la risposta.
+
+[irina-ke2a935a5]
+irina: Troppo in fretta. Anche l’avversario muove.
+
+[irina-k9001b717]
+irina: La tua donna è indifesa. Muovi di nuovo.
+
+[irina-k51dfe2a3]
+irina: La tua torre è indifesa. Muovi di nuovo.
+
+[irina-k55b3a0d7]
+irina: Il tuo alfiere è indifeso. Muovi di nuovo.
+
+[irina-kaa8078a7]
+irina: Il tuo cavallo è indifeso. Muovi di nuovo.
+
+[irina-kb1768edf]
+zeigt: Ma l’avversario ha una buona risposta: #.
+irina: Ma l’avversario ha una buona risposta.
 
 [irina-k3ad7e06c]
 irina: A prima vista sembra buona.
@@ -21429,42 +21769,6 @@ irina: Regge anche dopo la risposta. Calcola ancora una mossa, c’è di più.
 
 [irina-k554ea6ca]
 irina: L’idea è giusta. Prima però deve succedere altro.
-
-[irina-kac1dd4b3]
-irina: Anche uno scambio può essere l’inizio. Che cosa puoi catturare dopo che ha ripreso?
-
-[irina-k3bd3aa38]
-irina: Guarda, potresti dare scacco.
-
-[irina-kfc93c50e]
-irina: Guarda, potresti catturare qualcosa.
-
-[irina-kca527678]
-irina: Ti mostro la soluzione? La vediamo mossa per mossa.
-
-[irina-k38b8a7ec]
-irina: Conta dove il re può ancora scappare.
-
-[irina-k5db3e0d2]
-irina: Quale pezzo del tuo avversario è indifeso?
-
-[irina-kcf178f71]
-irina: Quali pezzi del tuo avversario puoi attaccare o catturare?
-
-[irina-k112101e3]
-irina: Quale dei tuoi pezzi è attaccato?
-
-[irina-k9d2a7826]
-irina: Quale mossa crea una minaccia a cui il tuo avversario deve rispondere?
-
-[irina-k782c17ef]
-irina: Conta quante volte ciascuno può catturare su quella casa.
-
-[irina-k37dc5ebd]
-irina: Cerca la casa migliore per ogni pezzo.
-
-[irina-k46b58508]
-irina: Quante mosse servono al tuo pedone per l’ultima traversa?
 
 [irina-k8de818f1]
 irina: Ma qui c’era un matto.
@@ -21604,9 +21908,9 @@ irina: Un pedone vicino all’ultima traversa è molto forte.
 [irina-ke38804aa]
 irina: Controlla scacchi, catture e minacce prima di muovere.
 
-[irina-ka5895dd6]
-zeigt: Nell’esercizio: #.
-irina: Ora hai giocato:
+[irina-k30e60b22]
+zeigt: E così è finita: #.
+irina: E così è finita.
 
 [irina-k3c642860]
 irina: Giusto!

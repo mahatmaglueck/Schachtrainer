@@ -586,13 +586,13 @@ async function checkThinkB(w){
    seen[id]=txt('#otext .thinkQ')
    assert.equal(run('STUDY.move'),'a1a6');assert.ok(run('STUDY.plan.sol.length>0'));assert.ok(!txt('#otext').includes(run('STUDY.plan.sol')))
   }
-  assert.equal(seen.erna,'Wer könnte deinen Turm danach schlagen?');assert.equal(seen.theo,'Welche Züge würdest du prüfen?')
-  assert.equal(seen.fridolin,'Welche Antwort könnte Ihren Plan widerlegen?');assert.equal(seen.irina,'Welche Stellung möchtest du nach dem Tausch erreichen?')
+  assert.equal(seen.erna,'Wer könnte dir den Turm danach wegnehmen, Kind?');assert.equal(seen.theo,'Welche Züge fallen dir hier ein?')
+  assert.equal(seen.fridolin,'Was hätte Ihr Gegner gegen Ihren Plan einzuwenden?');assert.equal(seen.irina,'Rechne den Tausch zu Ende. Was steht danach noch da?')
   assert.equal(seen.gustav,run("T('think.q5')"),'Gustav ohne vorherigen Zug: Situationsfrage')
   assert.equal(new Set(Object.values(seen)).size,5)
-  assert.equal(run("(()=>{const g=new Chess();g.move('e4');return thinkText(g,'gustav')})()"),'Was ist jetzt anders als vor dem Zug?')
+  assert.equal(run("(()=>{const g=new Chess();g.move('e4');return thinkText(g,'gustav')})()"),'Hör mal hin: Was ist jetzt anders als eben noch?')
   assert.equal(run("thinkText(new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1'),'theo')"),run("T('think.q6')"))
-  assert.equal(run("thinkText(new Chess('k7/8/8/8/8/8/8/K6R w - - 0 1'),'theo')"),'Welche Züge würdest du prüfen?','Zahl nur, wenn sie passt')
+  assert.equal(run("thinkText(new Chess('k7/8/8/8/8/8/8/K6R w - - 0 1'),'theo')"),'Welche Züge fallen dir hier ein?','Zahl nur, wenn sie passt')
   run(keep.coach?`trainingCoach=COACHES.find(c=>c.id==='${keep.coach}')`:'trainingCoach=null')
  }
  // 06 · Hilfen nach selbstständigen Lösungen zurücknehmen, auf Wunsch wieder einblenden
@@ -631,11 +631,11 @@ async function checkThinkB(w){
  assert.equal(ex('6k1/8/8/8/8/8/1q6/K7 b','b2b1').text,'Der König auf a1 greift b1 an. Was passiert nach deinem Zug?')
  // Konkrete Antwort des Gegners: Matt vor Materialverlust, Gegenschläge abgezogen, sonst keine Behauptung
  const reply=(fen,u)=>JSON.parse(run(`JSON.stringify(replyExplain('${fen} - - 0 1','${u}'))`))
- {const x=reply('6k1/8/8/3r4/8/8/3Q4/3K4 w','d1c1');assert.equal(x.text,'Nach Kc1 folgt Txd2. Die Dame auf d2 geht verloren.');assert.equal(x.line.join(),'d1c1,d5d2')}
+ {const x=reply('6k1/8/8/3r4/8/8/3Q4/3K4 w','d1c1');assert.equal(x.text,'Nach Kc1 kommt Txd2, und deine Dame ist weg.');assert.equal(x.line.join(),'d1c1,d5d2')}
  assert.equal(reply('6k1/5ppp/8/8/8/8/r4PPP/1R4K1 w','b1c1'),null,'gedeckte Grundreihe')
- assert.match(reply('1r4k1/5ppp/8/8/8/4P3/5PPP/6K1 w','e3e4').text,/^Nach e4 folgt Tb1# und das ist matt\.$/)
+ assert.match(reply('1r4k1/5ppp/8/8/8/4P3/5PPP/6K1 w','e3e4').text,/^Nach e4 kommt Tb1#, und du bist matt\.$/)
  assert.equal(reply('r5k1/5ppp/8/8/8/8/5PPP/1R4K1 w','b1b7'),null,'Der Turm kehrt nach b1 zurück, kein Matt')
- assert.equal(reply('6k1/1p6/n7/8/8/8/8/R5K1 w','a1a6').text,'Nach Txa6 folgt bxa6. Der Turm auf a6 geht verloren.')
+ assert.equal(reply('6k1/1p6/n7/8/8/8/8/R5K1 w','a1a6').text,'Nach Txa6 kommt bxa6, und dein Turm ist weg.')
  assert.equal(reply('6k1/1p6/r7/8/8/8/8/R5K1 w','a1a6'),null,'Turmtausch ist kein Verlust')
  assert.equal(reply('6k1/8/n7/8/8/8/8/R5K1 w','a1a6'),null,'ohne Deckung keine Behauptung')
  assert.equal(reply('6k1/1p6/8/2P5/8/8/8/6K1 w','c5c6'),null,'Ein einzelner Bauer reicht nicht')
@@ -2884,10 +2884,12 @@ async function checkReview(w){
  })()`),'Schwarz · Vera|Weiß · Vera|Weiß · Vera – A. Schwarz · Vera – B.')
  const retry=ids.map(id=>run(`mentorRetry(GV.fens[3],'b8c6','${id}')`))
  assert.equal(new Set(retry).size,5)
- for(const prompt of retry){
-  assert.match(prompt,/Sc6.*Matt|Matt verpasst: Sc6/)
-  assert.doesNotMatch(prompt,/h4/)
- }
+ // Jeder Trainer sagt auf seine Art, dass ein Zug gereicht hätte. Den Zug und das Feld verrät keiner.
+ retry.forEach((prompt,i)=>{
+  const eigen=JSON.parse(run(`JSON.stringify(['','.2','.3'].map(x=>'goal.mate1'+('${ids[i]}'==='theo'?'':'.${ids[i]}')+x).filter(k=>T(k)!==k).map(k=>T(k)))`))
+  assert.ok(eigen.includes(prompt),ids[i]+': '+prompt)
+  assert.doesNotMatch(prompt,/h4|Dame|\b[a-h][1-8]\b/)
+ })
  const looks=ids.map(id=>run(`mentorLook(GV.fens[3],'d8h4','${id}')`))
  assert.equal(new Set(looks.map(x=>x.question)).size,5)
  assert.equal(looks[0].answer,run("T('at.q',{s:'h4'})"))
@@ -3529,7 +3531,7 @@ function checkAtlas(w,lang){
  const weg=(x)=>ev("wegBauen('4k3/8/8/3p4/8/8/5N2/4K3 w - - 0 1',['f2d3'],"+JSON.stringify({t:'other',opp:'Test',...x})+").steps.map(s=>s.x.join(' ')).join(' ')")
  assert.match(weg({mine:'f2g4',reply:'e8e7'}),/Ke7/)
  assert.doesNotMatch(weg({mine:'f2g4',reply:'e8e5'}),/Ke5/)
- assert.match(weg({mine:'f2e4',reply:'d5e4'}),/dxe4\. Der Springer auf e4 geht verloren.*was dein Gegner vorhat/)
+ assert.match(weg({mine:'f2e4',reply:'d5e4'}),/dxe4, und dein Springer ist weg\..*was dein Gegner vorhat/)
  ev("TC.theme=''")
  await ev('tacNext()')
  assert.equal(ev('TC.state'),'ownDone')

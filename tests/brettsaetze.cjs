@@ -9,22 +9,22 @@ const GESPROCHEN={
  'na.caught':'Du wurdest geschlagen. Schau vor jedem Zug, wohin die andere Figur ziehen kann.','na.lost':'Die andere Seite war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.',
  're.lost.lauf':'Der andere König war zuerst im Ziel.','kn.won.suche':'Alle gefunden!','kn.lost.reise':'Sackgasse. Ein paar Felder fehlen noch. Versuch es noch einmal von vorn.',
  'kn.suche.r':'Auf dem Feld sind Figuren versteckt. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.','kn.frieden.r':'Stell alle Figuren auf. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.','kn.wache.r':'Stell alle Figuren auf. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.',
- 'mg.next':'Der Nächste wartet schon.','reply.mate':'Darauf folgt ein Schach, und das ist matt.','reply.q':'Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.',
- 'reply.r':'Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.','reply.b':'Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.',
- 'reply.n':'Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.','audit.missed':'Damit hast du das Matt verpasst.','look.miss':'Damit haben Sie ein Matt verpasst.',
+ 'mg.next':'Der Nächste wartet schon.','reply.mate':'Danach setzt dein Gegner dich matt.','reply.q':'Danach schlägt dein Gegner zu, und deine Dame ist weg.',
+ 'reply.r':'Danach schlägt dein Gegner zu, und dein Turm ist weg.','reply.b':'Danach schlägt dein Gegner zu, und dein Läufer ist weg.',
+ 'reply.n':'Danach schlägt dein Gegner zu, und dein Springer ist weg.','audit.missed':'Damit hast du das Matt verpasst.',
  'look.erna':'Kann dein Gegner danach dort schlagen?','look.gustav':'Da wird ein Feld frei. Welche gegnerischen Züge führen dorthin?','look.theo':'Prüfe danach zuerst alle Schachgebote der Gegenseite.',
  'look.fridolin':'Welche Alternativen hatten Sie mit derselben Figur?','look.irina':'Berechne die Antworten darauf. Wie viele legale Züge bleiben?','look.finish':'Warum ist das matt?',
  'look.mated':'Nach Ihrer Wahl folgt Matt.','look.take':'Von dort aus kann Ihr Gegner schlagen. Was folgt dann?','finish.erna':'Von wo wird der König jetzt angegriffen?',
  'finish.gustav':'Verfolge den Angriff bis zum König. Welche Felder liegen auf dem Weg?','finish.theo':'Welche anderen Schachgebote gab es?','finish.irina':'Gab es noch einen anderen Mattzug?',
- 'help.gustav':'Was hat dieser Zug verändert?','help.fridolin':'Was antwortet Ihr Gegner auf diesen Zug?','lesson.options':'Die gesuchte Figur hat mehrere Zugmöglichkeiten. Welche wählen Sie?',
- 'lesson.answers':'Nach meinem Zug bleiben noch ein paar legale Antworten. Zähl nach.','lesson.square':'Diese Figur ist dran.','tip.mate':'Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?',
+ 'help.gustav':'Was hat dieser Zug verändert?','help.fridolin':'Was antwortet Ihr Gegner auf diesen Zug?','lesson.options':'Die richtige Figur hat mehrere Felder zur Auswahl. Eines davon taugt etwas.',
+ 'lesson.answers':'Nach dem richtigen Zug hat dein Gegner noch ein paar Antworten. Zähl nach.','lesson.square':'Diese Figur ist dran.','tip.mate':'Der König kann noch fliehen. Welches Schach nimmt ihm alle Felder weg?',
  'gmv.talk':'Diesen Zug spielten hier auch Großmeister.','lp19':'Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.',
  'best':'Besser war ein anderer Zug. Ich zeige ihn dir.','free.his':'Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!','free.mine':'Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!',
  'hill.his':'Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!',
  // Partieanalyse: Felder und Züge sieht man markiert auf dem Brett
  'audit.overview.mate':'In dieser Partie hast du ein Matt verpasst.','audit.overview.mate.sie':'In dieser Partie haben Sie ein Matt verpasst.','audit.overview.book':'Hier weicht die Partie von der Eröffnungslinie ab.','audit.overview.focus':'An dieser Stelle gab es eine stärkere Fortsetzung.',
  // Endet ein Satz mit Doppelpunkt, folgt der Zug aus einzelnen Aufnahmen (vlTeile)
- 'audit.played':'Dein Fehler:','audit.played.sie':'Ihr Fehler:','audit.inexact':'Ungenau war:','audit.game':'In der Partie kam:','audit.missed':'Damit hast du das Matt verpasst:','audit.missed.sie':'Damit haben Sie das Matt verpasst:',
+ 'audit.played':'Dein Fehler:','audit.played.sie':'Ihr Fehler:','audit.inexact':'Ungenau war:','audit.game':'In der Partie kam ein anderer Zug.','audit.missed':'Damit hast du das Matt verpasst:','audit.missed.sie':'Damit haben Sie das Matt verpasst:',
  'audit.lost':'Nicht mehr gedeckt ist:','audit.capture':'Jetzt kann dein Gegner schlagen:','audit.capture.sie':'Jetzt kann Ihr Gegner schlagen:','audit.check':'Jetzt droht Schach:','audit.mate':'Jetzt droht Matt:',
  'audit.reply':'Dein Gegner antwortet stark:','audit.reply.sie':'Ihr Gegner antwortet stark:','audit.back':'Du kannst zurückschlagen:','audit.back.sie':'Sie können zurückschlagen:',
  'why.fork':'Damit greifst du an:','why.fork.sie':'Damit greifen Sie an:','audit.center':'Damit kontrollierst du ein wichtiges Feld in der Mitte:','audit.center.sie':'Damit kontrollieren Sie ein wichtiges Feld in der Mitte:',
@@ -61,7 +61,7 @@ function sammeln(){
   const w=c.id,say=(k,art,o)=>{const t=t0(k,o);if(t!==k)add(w,art||'talk',t,k)},sie=w==='fridolin'
   for(let i=1;i<8;i++)say('think.q'+i+(sie?'.sie':''),'ask');for(let i=1;i<6;i++)say('think.step'+i,'ask')
   for(const k of ({erna:['think.erna','think.erna.r','think.erna.q','look.erna','finish.erna','lesson.erna'],gustav:['think.gustav','look.gustav','finish.gustav','help.gustav','lesson.gustav'],theo:['think.theo','think.theo2','look.theo','finish.theo','lesson.theo'],
-   fridolin:['think.fridolin','look.fridolin','look.finish','look.miss','look.mated','look.take','help.fridolin','lesson.fridolin','lesson.options','lesson.options1'],irina:['think.irina','think.irina.x','look.irina','finish.irina','lesson.irina','lesson.answers','lesson.answers1','lesson.answers0']})[w])say(k,'ask')
+   fridolin:['think.fridolin','look.fridolin','look.finish','look.mated','look.take','help.fridolin','lesson.fridolin','lesson.options','lesson.options1'],irina:['think.irina','think.irina.x','look.irina','finish.irina','lesson.irina','lesson.answers','lesson.answers1','lesson.answers0']})[w])say(k,'ask')
   if(w==='gustav')for(const f of 'abcdefgh')say('lesson.file','ask',{file:f})
   for(const k of ['lesson.check','lesson.take','lesson.quiet','lesson.square','tip.mate','tip.mate0','tip.mate1','reply.mate','reply.q','reply.r','reply.b','reply.n','gmv.leave','gmv.talk',...(sie?[]:['audit.missed'])])say(k)
   for(const f of ['white','black'])say('own.find','ask',{c:T('own.'+f)})
@@ -112,7 +112,7 @@ function sammeln(){
    for(const e of ENDG)for(const x of ['q','1','2','3'])L(T('end.'+e.id+'.'+x),'~zug')
    for(const k of ['end.misswin','end.missdraw','end.piece','end.show','end.best','learn.promoted','learn.held'])L(t0(k),k)
    for(const t of ['Matt – das ist mehr als Remis!','Matt!','Du bist matt.','Remis – gut verteidigt!','Patt! Der König hatte kein Feld mehr.','Remis – das reicht hier nicht.','Der Bauer ist durch.','Zu viele Züge gebraucht.'])L(t)
-   for(const k of ['glatt','miss','tipp','zu'])L(T('fin.'+w+'.'+k))
+   for(const k of ['glatt','miss','tipp','zu'])for(const x of ['','.2'])if(T('fin.'+w+'.'+k+x)!=='fin.'+w+'.'+k+x)L(T('fin.'+w+'.'+k+x))
    for(let n=0;n<4;n++)L(T('zh.'+n))
    L(T('zt.hoch'));L(T('zt.runter'))
    // Lernkarten: Thema, Frage, Erklärung und was dabei zu beachten ist
@@ -127,20 +127,23 @@ function sammeln(){
    L(t0('lp.g21'),'@lp.g21='+(sie?'Der Bauer will sich umwandeln. Mit welchem Königszug holen Sie ihn noch ein?':'Der Bauer will sich umwandeln. Mit welchem Königszug holst du ihn noch ein?'))
    for(const s of LP_SKILLS)lpIntroduction(LP_SKILLS.indexOf(s)+1).split(' · ').forEach(t=>t&&L(t))
    T('lp.pace').split(' · ').forEach(t=>L(t,/\d/.test(t)?'@lp.pace2=Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.':''))
-   for(const k of ['lp.take','lp.isolated','lp.hold','lp.save','lp.central','skill.retry','open.unclear','class.ask','class.rook','class.b5','class.b7','class.check','class.loss','class.count','class.look','learn.pin','learn.hold','learn.trade','learn.take','own.alt','own.check','own.empty','own.unavailable'])L(T(k),'~zug')
+   for(const k of ['lp.take','lp.isolated','lp.hold','lp.save','lp.central','skill.retry','open.unclear','class.ask','class.rook','class.b5','class.b7','class.check','class.loss','class.count','class.look','learn.pin','learn.hold','learn.trade','learn.take','own.check','own.empty','own.unavailable'])L(T(k),'~zug')
    {L(t0('lp.destination').split(' · ').at(-1),sie?'@lp.ziel=Achten Sie auf das Zielfeld.':'@lp.ziel=Achte auf das Zielfeld.')}
    for(const [k,du,Sie] of [['lp.notyet','Das löst die Aufgabe noch nicht.'],['lp.aims','Der Springer wacht jetzt über zwei Zentrumsfelder.'],['lp.blockd','Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.','Damit kommt eine Figur ins Spiel, aber sie versperrt Ihrem D-Bauern den Weg. Suchen Sie ein besseres Feld.'],
     // Eigene Fehler
     ['own.wrong','Das ist es noch nicht. Nochmal oder Tipp?'],['own.done','Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.'],
     ['open.good.develop','Damit kommt eine Figur ins Spiel.'],['help.theo','Vergleiche beide Züge. Was antwortet dein Gegner jeweils?','Vergleichen Sie beide Züge. Was antwortet Ihr Gegner jeweils?']])L(t0(k),'@'+k+'='+(sie&&Sie||du))
    // Hilfe in fünf Stufen und Lösungsweg (10c-loesungsweg.js), die Fragen im Ton des Trainers
-   for(const z of ['mate','win','tempo','defend','trade','improve','promote','think'])L(T('goal.'+z+(w==='theo'?'':'.'+w)))
-   for(const k of ['rt.eins','rt.zwei','rt.spaeter','rt.tausch','tipp.check','tipp.take','tipp.loes','acht.mate','acht.frei','acht.win','acht.defend','acht.tempo','acht.trade','acht.improve','acht.promote','weg.miss','weg.back','weg.promo','weg.dazu','weg.was','weg.safe','weg.sonst','weg.wenn','weg.wenn2','weg.er.back','weg.er.tausch','merk.t','probe.start','zwei.run','zwei.weg','zwei.nein','own.gut','ende.t','ol.free'])L(T(k))
+   const eigen=k=>['','.2','.3'].forEach(x=>T(k+x)!==k+x&&L(T(k+x)))
+   for(const z of ['mate','mate1','win','tempo','defend','trade','improve','promote','think'])eigen('goal.'+z+(w==='theo'?'':'.'+w))
+   for(const k of ['acht.mate','acht.frei','acht.win','acht.defend','acht.tempo','acht.trade','acht.improve','acht.promote','tipp.check','tipp.take','tipp.back','tipp.loes','tipp.no','tipp.game','tipp.att','rt.tausch','own.ok','own.alt','tn.square','tn.und','tn.mattweg','tn.oh','tn.allein.q','tn.allein.r','tn.allein.b','tn.allein.n'])eigen(k+'.'+w)
+   L(t0('rt.antwort'),'@rt.antwort='+(sie?'Ihr':'Dein')+' Gegner hat aber eine gute Antwort.')
+   for(const k of ['rt.eins','rt.zwei','rt.spaeter','weg.miss','weg.back','weg.promo','weg.dazu','weg.was','weg.safe','weg.sonst','weg.wenn','weg.wenn2','weg.er.back','weg.er.tausch','merk.t','probe.start','zwei.run','zwei.weg','zwei.nein','own.gut','ende.t','ol.free'])L(T(k))
    for(const f of 'pnbrq'){L(T('weg.x.'+f));L(T('weg.er.x.'+f));L(T('weg.end.'+f))}
    for(const k of ['mat','stop','save','better'])L(T('weg.end.'+k))
    for(const k of ['mate','win','tief','defend','tempo','trade','improve','promote','think'])L(T('merk.'+k))
    // Endet mit Doppelpunkt, der Zug folgt aus einzelnen Aufnahmen (vlTeile)
-   L(t0('own.now'),'@own.now=Jetzt gespielt:');L(T('own.ok'));L(T('tac.st.mate'));L(T('tac.st.check'))
+   L(t0('own.now'),'@own.now=Und schon ist es vorbei.');L(T('own.ok'));L(T('tac.st.mate'));L(T('tac.st.check'))
    for(const [p,n] of Object.entries({p:'Der Bauer',n:'Der Springer',b:'Der Läufer',r:'Der Turm',q:'Die Dame',k:'Der König'}))for(const [a,b] of [['cover',' deckt das Feld.'],['att',' greift an.']]){const [x,y]=satz(t0('err.'+a+'.'+p));L(x,'@err.'+a+'.'+p+'='+n+b);if(y)L(y)}
    {const [x,y]=satz(t0('err.free'));L(x,'@err.free=Die Figur ist ungedeckt.');if(y)L(y)}
    // Grundsätze nach dem Minispiel, Prüfung, Lösung zum Blättern, Geschichten zu den Namen

@@ -34,15 +34,15 @@ module.exports=async function hilfestufen(browser,out){
    })
    // 1 · Zu jeder Art, bei jedem Trainer: erst keine Frage, dann genau die passende, danach vier weitere Hilfen, die sich nicht wiederholen
    const r=await p.evaluate(([ART,TRAINER])=>{const aus=[];for(const [art,[fen,line]] of Object.entries(ART))for(const wer of TRAINER)for(const own of [true,false]){
-     stell(fen,line,own,wer);const start=sagt(),ziel=tippZiel(),stufen=[1,2,3,4,5].map(n=>new DOMParser().parseFromString(lehrSie(esc(tippText(n))),'text/html').body.textContent);aus.push({art,wer,own,start,ziel,stufen,frage:T('goal.'+art+(wer==='theo'?'':'.'+wer))})}return aus},[ART,TRAINER])
+     stell(fen,line,own,wer);const start=sagt(),ziel=tippZiel(),stufen=[1,2,3,4,5].map(n=>new DOMParser().parseFromString(lehrSie(esc(tippText(n))),'text/html').body.textContent);aus.push({art,wer,own,start,ziel,stufen,frage:['','.2','.3'].map(x=>T('goal.'+(art==='mate'?'mate1':art)+(wer==='theo'?'':'.'+wer)+x))})}return aus},[ART,TRAINER])
    for(const x of r){const wo=[lang,x.art,x.wer,x.own?'eigen':'Taktik'].join(' ')
-    assert.equal(x.ziel,x.art,wo);assert.equal(x.stufen[0],x.frage,wo);assert.doesNotMatch(x.start,/[?？]/,wo+': Am Anfang keine Frage: '+x.start);assert.ok(x.start,wo+': Am Zug steht da')
+    assert.equal(x.ziel,x.art,wo);assert.ok(x.frage.includes(x.stufen[0]),wo+': '+x.stufen[0]);assert.doesNotMatch(x.start,/[?？]/,wo+': Am Anfang keine Frage: '+x.start);assert.ok(x.start,wo+': Am Zug steht da')
     assert.equal(new Set([x.start,...x.stufen]).size,6,wo+': fünf verschiedene Hilfen '+x.stufen.join(' | '))
     assert.doesNotMatch(x.stufen.join(' '),/\b(goal|acht|tipp|think|lesson|tip)\.\w|\{\w+\}|undefined/,wo)
-    const [f,z]=[ART[x.art][1].slice(0,2),ART[x.art][1].slice(2,4)];x.stufen.forEach((t,i)=>{if(i<3)assert.ok(!t.includes(f)&&!t.includes(z),wo+': Stufe '+(i+1)+' verrät Figur oder Feld: '+t)});assert.ok(x.stufen[3].includes(f),wo+': Stufe 4 nennt die Figur')
+    const [f,z]=[ART[x.art][1].slice(0,2),ART[x.art][1].slice(2,4)];x.stufen.forEach((t,i)=>{assert.ok(!t.includes(f)&&!t.includes(z),wo+': Stufe '+(i+1)+' nennt ein Feld: '+t)})
     if(lang==='de'&&x.wer==='fridolin')assert.doesNotMatch(x.stufen.join(' '),/\b(du|dir|dich|dein\w*|kannst|Schau mal,|Achte|Such|Zähl)\b/,'Fridolin siezt: '+x.stufen.join(' | '))}
    // Jeder Trainer hat seinen eigenen Ton
-   for(const art of Object.keys(ART))assert.equal(new Set(r.filter(x=>x.art===art&&x.own).map(x=>x.stufen[0])).size,5,lang+' '+art+': fünf Trainer, fünf Fragen')
+   for(const art of Object.keys(ART))for(const n of [0,3,4])assert.equal(new Set(r.filter(x=>x.art===art&&x.own).map(x=>x.stufen[n])).size,5,lang+' '+art+': fünf Trainer, fünf Sätze in Stufe '+(n+1))
    // 2 · „Was droht dir?“ kommt nur, wenn der gesuchte Zug die Drohung wirklich abwehrt. Im Schach darf es von Anfang an dastehen.
    const schach=await p.evaluate(()=>{stell('4k3/8/8/8/8/8/4r3/K3R3 b - - 0 1','e2e1',true,'erna');stell('4r1k1/8/8/8/8/8/3P4/4K3 w - - 0 1','e1f2',true,'erna');return[sagt(),T('tipp.startx',{c:T('own.white')})]});assert.ok(schach[0].endsWith(schach[1]),lang+': '+schach[0])
    if(!['de','en','ja'].includes(lang))return assert.deepEqual(errors,[])
@@ -60,12 +60,16 @@ module.exports=async function hilfestufen(browser,out){
     assert.equal(await p.evaluate(()=>tacOutcome(true)),'retry','Die Wertung bleibt: gelöst nach Fehlversuch')
     await p.evaluate(()=>tacA());await p.waitForFunction(()=>TC.state==='show')
    }
+   // Nach einem harmlosen Fehlversuch steht die Frage ganz in den drei sichtbaren Zeilen, bei jedem Trainer und in jeder Fassung.
+   if(lang==='de'){const lang3=await p.evaluate(([ART,TRAINER])=>{const zu=[];for(const wer of TRAINER)for(const [art,[fen,line]] of Object.entries(ART)){stell(fen,line,true,wer);TC.help=true
+     for(const x of ['','.2'])for(const n of [1,2,4,5]){TC.msg=esc(T('tipp.no.'+wer+x))+' '+esc(tippText(n));draw();const e=document.querySelector('#otext .cotx>p')||document.querySelector('#otext p'),h=parseFloat(getComputedStyle(e).lineHeight),r=document.createRange();r.selectNodeContents(e)
+      const zeilen=Math.round(r.getBoundingClientRect().height/h);if(zeilen>3)zu.push(wer+' '+art+' '+n+': '+zeilen+' Zeilen: '+e.textContent)}}return zu},[ART,TRAINER]);assert.deepEqual(lang3,[])}
    // 4 · „Tipp“ geht eine Stufe weiter, auch nach einem Fehlversuch. Der Fehlzug aus der Partie wird erkannt.
    await p.evaluate(([f,l])=>{stell(f,l,true,'theo');TC.p.own.mine='h2h3'},[fen,line]);const folge=[]
    for(const w of ['tipp','h2h3','tipp','tipp']){await p.evaluate(w=>w==='tipp'?tacA():(tacTap(w.slice(0,2)),tacTap(w.slice(2,4))),w);await p.waitForFunction(()=>!TC.busy);folge.push(await p.evaluate(()=>[TC.tipp,TC.hintStage,tacOutcome(true),sagt()]))}
-   assert.deepEqual(folge.map(x=>x.slice(0,3)),[[1,1,'clue'],[2,1,'clue'],[3,1,'clue'],[4,2,'piece']]);assert.equal(new Set(folge.map(x=>x[3])).size,4);assert.ok(folge[1][3].includes(await p.evaluate(()=>T('tipp.game',{m:de('h3')}))))
+   assert.deepEqual(folge.map(x=>x.slice(0,3)),[[1,1,'clue'],[2,1,'clue'],[3,1,'clue'],[4,2,'piece']]);assert.equal(new Set(folge.map(x=>x[3])).size,4);assert.ok(folge[1][3].includes(await p.evaluate(()=>T('tipp.game.theo'))))
    // 5 · Bei mehreren Zügen beginnt die Hilfe mit jedem Zug neu
-   await p.evaluate(([f,l])=>{stell(f,l,false,'erna');tacA();tacA();tacTap('e5');tacTap('g7')},[fen,line]);await p.waitForFunction(()=>TC.step===3&&!TC.busy);assert.deepEqual(await p.evaluate(()=>[TC.tipp,TC.hintStage,tippText(1)===goalAsk(tippZiel())]),[0,0,true])
+   await p.evaluate(([f,l])=>{stell(f,l,false,'erna');tacA();tacA();tacTap('e5');tacTap('g7')},[fen,line]);await p.waitForFunction(()=>TC.step===3&&!TC.busy);assert.deepEqual(await p.evaluate(()=>[TC.tipp,TC.hintStage,tippText(1)===goalAsk(tippZiel(),TC.g.fen())]),[0,0,true])
    assert.deepEqual(errors,[])
   }finally{await c.close()}
  }))
