@@ -16,6 +16,8 @@ const IX_QUELLEN = {
     zug: '13-endspiele',
     struktur: '66b-bauern',
     mini: '43-minispiele',
+    frage: '73h-modi',
+    zweit: '73n-ausspielen',
   },
   IX_LISTE = 150,
   IX_TAGE = 14,

@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '4b89b45c77') return;
+if (bau === '53d3c6be53') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=b2b02bc472', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=7b98e2447e', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -24269,7 +24269,7 @@ c = mgChar();
 S.res = r;
 S.busy = false;
 S.die = null;
-if (MEHR.da) ixNotiz('mini', r == 'w', { id: S.id });
+if (MEHR.da) ixNotiz('mini', r == 'w', { id: S.id, ...mpBilanz() });
 boardClear();
 if (r == 'w') {
 const fast = d.na || S.mine <= d.fast,

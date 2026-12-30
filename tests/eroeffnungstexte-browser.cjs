@@ -20,6 +20,8 @@ module.exports=async function eroeffnungstexte(browser,out){
    await p.evaluate(()=>{setView('auto');setLine(DATA.flatMap(d=>d.lines).find(l=>!l.ch&&l.uci.length>8));setMode('learn',true)})
    for(let i=1;i<=4;i++){
     await p.evaluate(()=>$('bn').click());await p.waitForFunction(i=>ply===i,i)
+    // Fragt der Trainer gerade etwas zum Zug (73h-modi.js), kommt seine Erklärung gleich nach der Antwort.
+    if(await p.evaluate(()=>!!MO.f)){assert.equal(i,3,wo+': erst beim dritten Zug');await p.locator('#moG [data-mof]').first().click()}
     const z=await p.evaluate(()=>({t:lehrSie(zugText(line,ply-1)),o:$('otext').innerText}));assert.ok(z.o.includes(z.t),wo+' Zug '+i+' steht in der Blase: '+z.t+' / '+z.o)
    }
    // Die Lektion „Kennenlernen“: Gesprochen wird erst der Anfang, dann der Zug.
@@ -32,7 +34,10 @@ module.exports=async function eroeffnungstexte(browser,out){
    if(trainer==='fridolin')assert.doesNotMatch(start.t,/\bdir\b|\bdu\b/i,'Fridolin siezt')
    const n=await p.evaluate(()=>olLimit())
    for(let i=1;i<=n;i++){
-    await p.evaluate(()=>{gesagt=[];$('bn').click()});await p.waitForFunction(i=>ply===i&&gesagt.length,i)
+    await p.evaluate(()=>{gesagt=[];$('bn').click()});await p.waitForFunction(i=>ply===i,i)
+    // Eine offene Frage deckt die Erklärung zu, auch für die Ohren. Nach der Antwort ist sie zu sehen und zu hören.
+    if(await p.evaluate(()=>!!MO.f)){await p.waitForTimeout(80);assert.equal(await p.evaluate(()=>gesagt.flat().includes(lehrSie(zugText(line,ply-1)))),false,wo+': verrät nichts');await p.locator('#moG [data-mof]').first().click()}
+    await p.waitForFunction(()=>gesagt.length)
     const z=await p.evaluate(()=>({t:lehrSie(zugText(line,ply-1)),o:$('otext').innerText,g:gesagt.flat().join('\n')}))
     assert.ok(z.o.includes(z.t),wo+' Zug '+i+' steht in der Blase: '+z.t);assert.ok(z.g.includes(z.t),wo+' Zug '+i+' wird gesprochen')
    }

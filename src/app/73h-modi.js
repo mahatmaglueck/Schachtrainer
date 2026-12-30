@@ -19,6 +19,7 @@ const MO = {
   letzt: 0,
   f: null,
   auge: false,
+  vor: 0,
   hin: '',
   sagt: '',
 };
@@ -31,7 +32,9 @@ const moId = () => (mode === 'duo' ? 'duo-' + ZZ.id : game);
 const moFuehrt = () =>
   view === 'spiel' &&
   !SPV.sel &&
-  (mode === 'duo' ? zzLive() && !!ZZ.lern && (coOnL() || ZZ.lern.st === 'tell') : mode === 'play' && coachOn());
+  (mode === 'duo'
+    ? zzLive() && (ZZ.lern ? coOnL() || ZZ.lern.st === 'tell' : !!ZZ.fen && coOnL())
+    : mode === 'play' && coachOn());
 // Am Brett sitzt auch, wessen Nachbar das Brett verbunden hat (73g-gleichesbrett.js).
 const moNeben = () => mode === 'duo' && gbDa() && !gbMeldet();
 const moAmBrett = () => !!ebSpiel() && (moNeben() || BG.zustand === 'an' || (MO.war && BG.versucht()));
@@ -39,6 +42,8 @@ const moAmBrett = () => !!ebSpiel() && (moNeben() || BG.zustand === 'an' || (MO.
 const moSteht = () => moNeben() || (EB.da && EB.id === ebSpiel()?.id && !(EB.fehl && !EB.fehl.offen));
 // g: das Gespräch statt des Bretts, d: über dem Brett, u: unter dem Brett, sonst steht alles in seiner gewohnten Blase.
 function moArt() {
+  if (mode === 'mini') return view === 'mini' && MO.f && !ZEN.on ? 'u' : '';
+  if (mode === 'learn') return MO.f && !ZEN.on ? 'u' : '';
   if (!moFuehrt() || ZEN.on || pendingPromo) return '';
   const am = moAmBrett();
   if (am) {
@@ -61,7 +66,12 @@ function moArt() {
    Beim Lernen etwa nach jedem dritten Zug, in Botpartien nur im Modus Brett und viel seltener. Sie hat immer genau eine richtige
    Antwort: Angegriffen ist, was die gezogene Figur schlagen könnte. Beim Aufsagen und beim Geheimauftrag fragt niemand. */
 function moFrage() {
+  // In Minispielen fragt 43f-minipruefen.js.
+  if (mode === 'mini') return mpFrage();
+  if (mode === 'learn') return moAnsehen();
   if (!moFuehrt()) return (MO.f = null);
+  // Eine Stellung ausspielen: 73n-ausspielen.js
+  if (mode === 'duo' && !ZZ.lern) return apFrage();
   const g = mode === 'duo' ? ZZ.g : game,
     n = g.history().length,
     id = moId(),
@@ -86,6 +96,27 @@ function moFrage() {
   MO.auge = false;
   MO.f = F;
 }
+/* „Ansehen“ allein: dieselbe Frage zum gezeigten Zug, etwa nach jedem dritten. Nur beim Weitergehen um einen Zug, nicht beim Springen,
+   und nicht am Ende des Abschnitts, dort steht schon, wie es weitergeht. Wer sie liegen lässt, geht einfach weiter. */
+function moAnsehen() {
+  const id = line,
+    vor = MO.id === id ? MO.vor : ply;
+  if (MO.id !== id) Object.assign(MO, { id, letzt: 0, f: null });
+  MO.vor = ply;
+  MO.letzt = Math.min(MO.letzt, ply);
+  if (MO.f && MO.f.ply !== ply) MO.f = null;
+  const weit = ply - MO.letzt;
+  if (MO.f || ply !== vor + 1 || weit < 3 || ply >= olLimit() || !coOnL() || ZEN.on || !['auto', 'man'].includes(view))
+    return;
+  const g = new Chess();
+  let m = null;
+  for (const u of line.uci.slice(0, ply)) m = mvUci(g, u);
+  if (!m || m.piece === 'k' || g.in_check()) return;
+  const F = moQuiz(g, m, trRaw(m.color === 'w' ? 'Weiß' : 'Schwarz'));
+  if (!F || (!F.was && weit < 5)) return;
+  MO.letzt = ply;
+  MO.f = { ...F, ply };
+}
 // Drei Antworten, eine stimmt. n: wer gezogen hat
 function moQuiz(g, m, n) {
   const foe = m.color === 'w' ? 'b' : 'w',
@@ -109,10 +140,16 @@ function moQuiz(g, m, n) {
 }
 function moSagt(F, i) {
   F.ab = i;
+  F.fertig?.(i === F.gut);
+  if (F.nein) return void (F.sagt = i === F.gut ? T('mo.ja', { f: F.was }) : F.nein);
   F.sagt = T((i === F.gut ? 'mo.ja' : 'mo.nein') + (F.was ? '' : '0'), { f: F.was });
 }
 function moAntwort(i) {
-  moSagt(MO.f, i);
+  const F = MO.f;
+  moSagt(F, i);
+  // Nur am eigenen Gerät ist klar, wer geantwortet hat. Minispiele und Ausspielen zählen ihre Fragen selbst.
+  if (!F.fertig && (mode !== 'duo' || ZZ.fern))
+    ixNotiz('frage', i === F.gut, { id: 'angriff', fen: F.fen, my: mode === 'duo' ? ZZ.ich : side });
   moMalen();
 }
 
@@ -132,17 +169,17 @@ function moHtml(art) {
     S = X ? { t: '', b: [] } : moSatz(),
     // Zu zweit spricht der Trainer der Person, der es gilt (73k-zweitrainer.js).
     r =
-      mode !== 'duo'
-        ? { c: coach() }
+      mode !== 'duo' || F?.c
+        ? { c: coach(), wen: F?.wen }
         : X || F || !S.t
           ? zcSpricht((X && emStand()?.wer) || ZZ.g.turn())
-          : zcBlase(vwCur(), ZZ.lern.wort),
+          : zcBlase(vwCur(), ZZ.lern?.wort),
     c = r.c,
-    neckt = art === 'g' && !X && !F && mode === 'duo' ? zcNeckt(zzZahl(), vwCur()) : null,
+    neckt = art === 'g' && !X && !F && mode === 'duo' && ZZ.lern ? zcNeckt(zzZahl(), vwCur()) : null,
     dran =
       mode === 'duo'
         ? zzStand() + klRest()
-        : game.turn() === side
+        : mode === 'mini' || mode === 'learn' || game.turn() === side
           ? stT(['Du bist am Zug', 'Your move'])
           : T('ed.warte'),
     brett = art === 'g' ? EB.text || $('otext').querySelector('.zzSagt')?.textContent || '' : '',
@@ -160,7 +197,7 @@ function moHtml(art) {
     gross = esc(fertig ? F.sagt : F.t);
     if (fertig && art === 'g') klein = [klein, S.t].filter(Boolean).join('<br><br>');
     tasten = fertig
-      ? art !== 'g'
+      ? art !== 'g' && mode !== 'learn'
         ? knopf('data-moweiter', trRaw('Weiter'), true)
         : ''
       : F.wahl.map((t, i) => knopf(`data-mof="${i}"`, t)).join('');
@@ -171,12 +208,12 @@ function moHtml(art) {
     klein = S.t;
   }
   // Den Pfeil sieht man im Gespräch nicht, und nicht jedes Brett hat Lichter.
-  const u = art === 'g' && !F && (!X || X.zug) && mode === 'duo' ? ZZ.lern.pfeil : '';
+  const u = art === 'g' && !F && (!X || X.zug) && mode === 'duo' ? ZZ.lern?.pfeil : '';
   if (u)
     klein = [klein, `<b class="moZug">${esc(zlSan(u) + ' (' + u.slice(0, 2) + ' → ' + u.slice(2, 4) + ')')}</b>`]
       .filter(Boolean)
       .join('<br><br>');
-  else if (art === 'g' && !F && !X && !klein && mode === 'duo' && hintSq && !ZZ.lern.wort)
+  else if (art === 'g' && !F && !X && !klein && mode === 'duo' && hintSq && !ZZ.lern?.wort)
     klein = esc(T('lesson.square', { sq: hintSq }));
   if (neckt) klein = [klein, `<b>${esc(neckt.c.n)}</b>: ${esc(neckt.t)}`].filter(Boolean).join('<br><br>');
   const oben = gross || esc(dran),
@@ -213,7 +250,13 @@ function moMalen() {
   K.toggle('moD', art === 'd');
   K.toggle('moF', art === 'd' && !!(MO.f || emStand()));
   // Zieht jemand trotz der Frage und liegt daneben, muss auch das zu lesen sein.
-  K.toggle('moU', art === 'u' && !ZZ.lern?.wort);
+  // Beim Ansehen allein verrieten die Pfeile die Antwort. Danach kommen sie zurück, und die Erklärung steht unter der Antwort.
+  const an = art === 'u' && mode === 'learn',
+    stumm = K.contains('moU');
+  K.toggle('moO', an && MO.f?.ab == null);
+  K.toggle('moU', art === 'u' && !ZZ.lern?.wort && !(an && MO.f?.ab != null));
+  // Die Erklärung war bis zur Antwort verdeckt. Jetzt ist sie zu sehen, also wird sie auch vorgelesen.
+  if (stumm && an && MO.f?.ab != null) vlBoard();
   // Neben einer offenen Frage neckt sich niemand (73k-zweitrainer.js).
   K.toggle('zcRuhe', !!MO.f && MO.f.ab == null);
   $('board').inert = art === 'g' || art === 'd';
