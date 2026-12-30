@@ -3160,14 +3160,6 @@ gustav: [warmly] Hier wijkt de partij af van de openingslijn.
 zeigt: Op zet # was er een sterker vervolg.
 gustav: [warmly] Hier was een sterkere voortzetting.
 
-[gustav-ka838867f]
-zeigt: Je fout: #.
-gustav: [warmly] Je fout:
-
-[gustav-k313ea9fd]
-zeigt: Niet precies: #.
-gustav: [warmly] Onnauwkeurig was:
-
 [gustav-k1255f8d2]
 zeigt: In de partij kwam een andere zet: #.
 gustav: [warmly] In de partij kwam een andere zet.
@@ -3181,43 +3173,11 @@ gustav: [warmly] Bekijk eerst schaakzetten en vluchtvelden.
 [gustav-kc9e7b050]
 gustav: [warmly] Kijk wat na je zet gedekt blijft.
 
-[gustav-k5db2d0bf]
-zeigt: Nu kan je tegenstander slaan: #.
-gustav: [warmly] Nu kan je tegenstander slaan:
-
-[gustav-k87be0a31]
-zeigt: Nu dreigt schaak: #.
-gustav: [warmly] Nu dreigt schaak:
-
-[gustav-k0c6ea890]
-zeigt: Nu dreigt mat: #.
-gustav: [warmly] Nu dreigt mat:
-
-[gustav-k7a7fc5b4]
-zeigt: Je tegenstander antwoordt sterk: #.
-gustav: [warmly] Je tegenstander antwoordt sterk:
-
-[gustav-k528f1057]
-zeigt: Niet meer gedekt: #.
-gustav: [warmly] Niet meer gedekt is:
-
-[gustav-k1f2156af]
-zeigt: Je kunt terugslaan: #.
-gustav: [warmly] Je kunt terugslaan:
-
-[gustav-k0e10253f]
-zeigt: Zo val je aan: #.
-gustav: [warmly] Daarmee val je aan:
-
 [gustav-kc96fcfab]
 gustav: [warmly] Zo staat je koning veiliger.
 
 [gustav-kd015b0a0]
 gustav: [warmly] Zo komt een nieuw stuk in het spel.
-
-[gustav-ka3d7401e]
-zeigt: Zo beheers je een belangrijk veld in het centrum: #.
-gustav: [warmly] Daarmee controleer je een belangrijk centrumveld:
 
 [gustav-ka8d58469]
 gustav: [warmly] De dame geeft schaak.
@@ -3258,20 +3218,64 @@ gustav: [warmly] De eigen stukken staan de koning in de weg, alle andere velden 
 [gustav-k8b5836d5]
 gustav: [warmly] Elk veld waar de koning heen zou kunnen, is aangevallen.
 
-[gustav-k927c3e73]
-zeigt: Sterk: #.
-gustav: [warmly] Sterk:
+[gustav-kf32e3f6f]
+zeigt: Hier kraakten de balken: #.
+gustav: [warmly] Hier kraakten de balken.
+
+[gustav-kc80c5f1d]
+zeigt: Die klonk een klein beetje vals: #.
+gustav: [warmly] Die klonk een klein beetje vals.
+
+[gustav-k0ad3e672]
+zeigt: Het mat riep, maar je speelde dit: #.
+gustav: [warmly] Het mat riep, maar je speelde dit.
+
+[gustav-k3d0d0e93]
+zeigt: O, die klinkt nog steeds prachtig na: #.
+gustav: [warmly] O, die klinkt nog steeds prachtig na.
+
+[gustav-k724963a7]
+zeigt: Nu kan je tegenstander hier toeslaan: #.
+gustav: [warmly] Nu kan je tegenstander hier toeslaan.
+
+[gustav-k527ce6dd]
+zeigt: Nu kan je tegenstander je schaak geven: #.
+gustav: [warmly] Nu kan je tegenstander je schaak geven.
+
+[gustav-ke6db8961]
+zeigt: Nu kan je tegenstander je matzetten: #.
+gustav: [warmly] Nu kan je tegenstander je matzetten.
+
+[gustav-k50bb7921]
+zeigt: Daarop heeft je tegenstander een sterk antwoord: #.
+gustav: [warmly] Daarop heeft je tegenstander een sterk antwoord.
+
+[gustav-k7ea48f51]
+zeigt: Dit stuk is daardoor niet meer gedekt: #.
+gustav: [warmly] Dit stuk is daardoor niet meer gedekt.
+
+[gustav-k8964e7e0]
+zeigt: Daarna kun je terugslaan: #.
+gustav: [warmly] Daarna kun je terugslaan.
+
+[gustav-k250bf6e4]
+zeigt: Daarmee val je meerdere stukken tegelijk aan: #.
+gustav: [warmly] Daarmee val je meerdere stukken tegelijk aan.
+
+[gustav-k87acccf0]
+zeigt: Zo heb je een belangrijk veld in het centrum in handen: #.
+gustav: [warmly] Zo heb je een belangrijk veld in het centrum in handen.
+
+[gustav-kc512674e]
+zeigt: Zo los je het op: #.
+gustav: [warmly] Zo los je het op.
+
+[gustav-k8fea4753]
+zeigt: In het openingsboek staat hier een andere zet: #.
+gustav: [warmly] In het openingsboek staat hier een andere zet.
 
 [gustav-k23afd2c5]
 gustav: [warmly] Zo straf je de fout van je tegenstander af.
-
-[gustav-ke93a012b]
-zeigt: Beter was: #.
-gustav: [warmly] Beter was:
-
-[gustav-k883002e3]
-zeigt: De oplossing: #.
-gustav: [warmly] De oplossing:
 
 [gustav-k37e541a9]
 zeigt: König
@@ -3628,10 +3632,6 @@ gustav: [warmly] Je stelling is nu duidelijk slechter.
 zeigt: Hier verlaat je de hoofdvariant #.
 gustav: [warmly] Hier verlaat je de hoofdvariant.
 
-[gustav-k9cc88d50]
-zeigt: De theorie speelt hier: #.
-gustav: [warmly] De theorie speelt hier:
-
 [gustav-k1352c500]
 gustav: [warmly] Leer het vervolg in je repertoire of in de catalogus.
 
@@ -3689,14 +3689,6 @@ erna: [warmly] Hier wijkt de partij af van de openingslijn.
 zeigt: Op zet # was er een sterker vervolg.
 erna: [warmly] Hier was een sterkere voortzetting.
 
-[erna-k9c36d911]
-zeigt: Je fout: #.
-erna: [warmly] Je fout:
-
-[erna-ke83dd45f]
-zeigt: Niet precies: #.
-erna: [warmly] Onnauwkeurig was:
-
 [erna-k9baa6740]
 zeigt: In de partij kwam een andere zet: #.
 erna: [warmly] In de partij kwam een andere zet.
@@ -3710,43 +3702,11 @@ erna: [warmly] Bekijk eerst schaakzetten en vluchtvelden.
 [erna-kb138a986]
 erna: [warmly] Kijk wat na je zet gedekt blijft.
 
-[erna-k53b4467d]
-zeigt: Nu kan je tegenstander slaan: #.
-erna: [warmly] Nu kan je tegenstander slaan:
-
-[erna-k0be59313]
-zeigt: Nu dreigt schaak: #.
-erna: [warmly] Nu dreigt schaak:
-
-[erna-k1ed7dbd2]
-zeigt: Nu dreigt mat: #.
-erna: [warmly] Nu dreigt mat:
-
-[erna-ka20f961a]
-zeigt: Je tegenstander antwoordt sterk: #.
-erna: [warmly] Je tegenstander antwoordt sterk:
-
-[erna-ka00ca641]
-zeigt: Niet meer gedekt: #.
-erna: [warmly] Niet meer gedekt is:
-
-[erna-k408bc92d]
-zeigt: Je kunt terugslaan: #.
-erna: [warmly] Je kunt terugslaan:
-
-[erna-k69891fb1]
-zeigt: Zo val je aan: #.
-erna: [warmly] Daarmee val je aan:
-
 [erna-k19ad4e05]
 erna: [warmly] Zo staat je koning veiliger.
 
 [erna-kbc6e4652]
 erna: [warmly] Zo komt een nieuw stuk in het spel.
-
-[erna-k3e8af388]
-zeigt: Zo beheers je een belangrijk veld in het centrum: #.
-erna: [warmly] Daarmee controleer je een belangrijk centrumveld:
 
 [erna-k497d1603]
 erna: [warmly] De dame geeft schaak.
@@ -3787,20 +3747,64 @@ erna: [warmly] De eigen stukken staan de koning in de weg, alle andere velden zi
 [erna-k0019cecb]
 erna: [warmly] Elk veld waar de koning heen zou kunnen, is aangevallen.
 
-[erna-k6c145425]
-zeigt: Sterk: #.
-erna: [warmly] Sterk:
+[erna-kc87c7164]
+zeigt: Daar vergiste je je, schat: #.
+erna: [warmly] Daar vergiste je je, schat.
+
+[erna-k4fec4b95]
+zeigt: Die zat er maar een klein beetje naast, schat: #.
+erna: [warmly] Die zat er maar een klein beetje naast, schat.
+
+[erna-kc5c70994]
+zeigt: Ach schat, er lag een mat en je liep eraan voorbij: #.
+erna: [warmly] Ach schat, er lag een mat en je liep eraan voorbij.
+
+[erna-k75383b8e]
+zeigt: Goed gedaan, schat, die was heel goed: #.
+erna: [warmly] Goed gedaan, schat, die was heel goed.
+
+[erna-k568145ad]
+zeigt: Nu kan je tegenstander hier toeslaan: #.
+erna: [warmly] Nu kan je tegenstander hier toeslaan.
+
+[erna-k5fdc237f]
+zeigt: Nu kan je tegenstander je schaak geven: #.
+erna: [warmly] Nu kan je tegenstander je schaak geven.
+
+[erna-k02af7797]
+zeigt: Nu kan je tegenstander je matzetten: #.
+erna: [warmly] Nu kan je tegenstander je matzetten.
+
+[erna-kf90b5fa7]
+zeigt: Daarop heeft je tegenstander een sterk antwoord: #.
+erna: [warmly] Daarop heeft je tegenstander een sterk antwoord.
+
+[erna-kd3973483]
+zeigt: Dit stuk is daardoor niet meer gedekt: #.
+erna: [warmly] Dit stuk is daardoor niet meer gedekt.
+
+[erna-k090af606]
+zeigt: Daarna kun je terugslaan: #.
+erna: [warmly] Daarna kun je terugslaan.
+
+[erna-k836cbb0a]
+zeigt: Daarmee val je meerdere stukken tegelijk aan: #.
+erna: [warmly] Daarmee val je meerdere stukken tegelijk aan.
+
+[erna-kc14b1f96]
+zeigt: Zo heb je een belangrijk veld in het centrum in handen: #.
+erna: [warmly] Zo heb je een belangrijk veld in het centrum in handen.
+
+[erna-k64499258]
+zeigt: Zo los je het op: #.
+erna: [warmly] Zo los je het op.
+
+[erna-ka51f1de5]
+zeigt: In het openingsboek staat hier een andere zet: #.
+erna: [warmly] In het openingsboek staat hier een andere zet.
 
 [erna-k279fd237]
 erna: [warmly] Zo straf je de fout van je tegenstander af.
-
-[erna-k5cbbfe11]
-zeigt: Beter was: #.
-erna: [warmly] Beter was:
-
-[erna-k31042a25]
-zeigt: De oplossing: #.
-erna: [warmly] De oplossing:
 
 [erna-k9e182447]
 zeigt: König
@@ -4157,10 +4161,6 @@ erna: [warmly] Je stelling is nu duidelijk slechter.
 zeigt: Hier verlaat je de hoofdvariant #.
 erna: [warmly] Hier verlaat je de hoofdvariant.
 
-[erna-k26825512]
-zeigt: De theorie speelt hier: #.
-erna: [warmly] De theorie speelt hier:
-
 [erna-kf976c9b2]
 erna: [warmly] Leer het vervolg in je repertoire of in de catalogus.
 
@@ -4218,14 +4218,6 @@ theo: [calmly] Hier wijkt de partij af van de openingslijn.
 zeigt: Op zet # was er een sterker vervolg.
 theo: [calmly] Hier was een sterkere voortzetting.
 
-[theo-k11e51267]
-zeigt: Je fout: #.
-theo: [calmly] Je fout:
-
-[theo-k45e53c65]
-zeigt: Niet precies: #.
-theo: [calmly] Onnauwkeurig was:
-
 [theo-k5c0beafa]
 zeigt: In de partij kwam een andere zet: #.
 theo: [calmly] In de partij kwam een andere zet.
@@ -4239,43 +4231,11 @@ theo: [calmly] Bekijk eerst schaakzetten en vluchtvelden.
 [theo-k4cb5f8b8]
 theo: [calmly] Kijk wat na je zet gedekt blijft.
 
-[theo-k8c2d3d17]
-zeigt: Nu kan je tegenstander slaan: #.
-theo: [calmly] Nu kan je tegenstander slaan:
-
-[theo-kc59a3b69]
-zeigt: Nu dreigt schaak: #.
-theo: [calmly] Nu dreigt schaak:
-
-[theo-k3ed59788]
-zeigt: Nu dreigt mat: #.
-theo: [calmly] Nu dreigt mat:
-
-[theo-kf36cbbec]
-zeigt: Je tegenstander antwoordt sterk: #.
-theo: [calmly] Je tegenstander antwoordt sterk:
-
-[theo-ka699238f]
-zeigt: Niet meer gedekt: #.
-theo: [calmly] Niet meer gedekt is:
-
-[theo-kb78ae1d7]
-zeigt: Je kunt terugslaan: #.
-theo: [calmly] Je kunt terugslaan:
-
-[theo-kdc91f517]
-zeigt: Zo val je aan: #.
-theo: [calmly] Daarmee val je aan:
-
 [theo-kfae8d883]
 theo: [calmly] Zo staat je koning veiliger.
 
 [theo-keb1da8c8]
 theo: [calmly] Zo komt een nieuw stuk in het spel.
-
-[theo-k6674c616]
-zeigt: Zo beheers je een belangrijk veld in het centrum: #.
-theo: [calmly] Daarmee controleer je een belangrijk centrumveld:
 
 [theo-kb98785f1]
 theo: [calmly] De dame geeft schaak.
@@ -4316,20 +4276,64 @@ theo: [calmly] De eigen stukken staan de koning in de weg, alle andere velden zi
 [theo-k996fd51d]
 theo: [calmly] Elk veld waar de koning heen zou kunnen, is aangevallen.
 
-[theo-k9acc7e2b]
-zeigt: Sterk: #.
-theo: [calmly] Sterk:
+[theo-kdd0d08df]
+zeigt: Met deze zet heb je iets over het hoofd gezien: #.
+theo: [calmly] Met deze zet heb je iets over het hoofd gezien.
+
+[theo-k1ebdeb29]
+zeigt: Deze zet was bijna goed: #.
+theo: [calmly] Deze zet was bijna goed.
+
+[theo-kf9cfc34d]
+zeigt: Met deze zet glipte een mat weg: #.
+theo: [calmly] Met deze zet glipte een mat weg.
+
+[theo-kc4baef74]
+zeigt: Dat heb je echt goed gezien: #.
+theo: [calmly] Dat heb je echt goed gezien.
+
+[theo-k9def28cf]
+zeigt: Nu kan je tegenstander hier toeslaan: #.
+theo: [calmly] Nu kan je tegenstander hier toeslaan.
+
+[theo-kf8d60b35]
+zeigt: Nu kan je tegenstander je schaak geven: #.
+theo: [calmly] Nu kan je tegenstander je schaak geven.
+
+[theo-k20e79329]
+zeigt: Nu kan je tegenstander je matzetten: #.
+theo: [calmly] Nu kan je tegenstander je matzetten.
+
+[theo-k55a22029]
+zeigt: Daarop heeft je tegenstander een sterk antwoord: #.
+theo: [calmly] Daarop heeft je tegenstander een sterk antwoord.
+
+[theo-ke66489a9]
+zeigt: Dit stuk is daardoor niet meer gedekt: #.
+theo: [calmly] Dit stuk is daardoor niet meer gedekt.
+
+[theo-k2d409e18]
+zeigt: Daarna kun je terugslaan: #.
+theo: [calmly] Daarna kun je terugslaan.
+
+[theo-k702d8efc]
+zeigt: Daarmee val je meerdere stukken tegelijk aan: #.
+theo: [calmly] Daarmee val je meerdere stukken tegelijk aan.
+
+[theo-kb11cf5f8]
+zeigt: Zo heb je een belangrijk veld in het centrum in handen: #.
+theo: [calmly] Zo heb je een belangrijk veld in het centrum in handen.
+
+[theo-k42a66bb6]
+zeigt: Zo los je het op: #.
+theo: [calmly] Zo los je het op.
+
+[theo-k9490409b]
+zeigt: In het openingsboek staat hier een andere zet: #.
+theo: [calmly] In het openingsboek staat hier een andere zet.
 
 [theo-k8467393d]
 theo: [calmly] Zo straf je de fout van je tegenstander af.
-
-[theo-k78bcadd3]
-zeigt: Beter was: #.
-theo: [calmly] Beter was:
-
-[theo-kaa4d8c0b]
-zeigt: De oplossing: #.
-theo: [calmly] De oplossing:
 
 [theo-ke229dd91]
 zeigt: König
@@ -4686,10 +4690,6 @@ theo: [calmly] Je stelling is nu duidelijk slechter.
 zeigt: Hier verlaat je de hoofdvariant #.
 theo: [calmly] Hier verlaat je de hoofdvariant.
 
-[theo-kcc1a01a8]
-zeigt: De theorie speelt hier: #.
-theo: [calmly] De theorie speelt hier:
-
 [theo-k80b760b8]
 theo: [calmly] Leer het vervolg in je repertoire of in de catalogus.
 
@@ -4747,21 +4747,9 @@ fridolin: [dryly] Hier wijkt de partij af van de openingslijn.
 zeigt: Op zet # was er een sterker vervolg.
 fridolin: [dryly] Hier was een sterkere voortzetting.
 
-[fridolin-k0232676a]
-zeigt: Je fout: #.
-fridolin: [dryly] Je fout:
-
-[fridolin-k867a6e12]
-zeigt: Niet precies: #.
-fridolin: [dryly] Onnauwkeurig was:
-
 [fridolin-kf4694c15]
 zeigt: In de partij kwam een andere zet: #.
 fridolin: [dryly] In de partij kwam een andere zet.
-
-[fridolin-k98c94b01]
-zeigt: Met deze zet miste je mat: #.
-fridolin: [dryly] Zo heb je het mat gemist.
 
 [fridolin-kc4e3df15]
 fridolin: [dryly] Vergelijk welke velden elke zet beheerst.
@@ -4772,43 +4760,11 @@ fridolin: [dryly] Bekijk eerst schaakzetten en vluchtvelden.
 [fridolin-kf864a1d9]
 fridolin: [dryly] Kijk wat na je zet gedekt blijft.
 
-[fridolin-kd762f500]
-zeigt: Nu kan je tegenstander slaan: #.
-fridolin: [dryly] Nu kan je tegenstander slaan:
-
-[fridolin-k3559eb96]
-zeigt: Nu dreigt schaak: #.
-fridolin: [dryly] Nu dreigt schaak:
-
-[fridolin-k4f5c93f9]
-zeigt: Nu dreigt mat: #.
-fridolin: [dryly] Nu dreigt mat:
-
-[fridolin-k8fa37fe5]
-zeigt: Je tegenstander antwoordt sterk: #.
-fridolin: [dryly] Je tegenstander antwoordt sterk:
-
-[fridolin-k426a86a4]
-zeigt: Niet meer gedekt: #.
-fridolin: [dryly] Niet meer gedekt is:
-
-[fridolin-k89f1749c]
-zeigt: Je kunt terugslaan: #.
-fridolin: [dryly] Je kunt terugslaan:
-
-[fridolin-k569724f2]
-zeigt: Zo val je aan: #.
-fridolin: [dryly] Daarmee val je aan:
-
 [fridolin-k9a20ebe8]
 fridolin: [dryly] Zo staat je koning veiliger.
 
 [fridolin-k61c56519]
 fridolin: [dryly] Zo komt een nieuw stuk in het spel.
-
-[fridolin-k966bb569]
-zeigt: Zo beheers je een belangrijk veld in het centrum: #.
-fridolin: [dryly] Daarmee controleer je een belangrijk centrumveld:
 
 [fridolin-kc6240fe0]
 fridolin: [dryly] De dame geeft schaak.
@@ -4849,20 +4805,64 @@ fridolin: [dryly] De eigen stukken staan de koning in de weg, alle andere velden
 [fridolin-k4a1efcce]
 fridolin: [dryly] Elk veld waar de koning heen zou kunnen, is aangevallen.
 
-[fridolin-ke034fbf6]
-zeigt: Sterk: #.
-fridolin: [dryly] Sterk:
+[fridolin-k4aabd75d]
+zeigt: Met deze zet was ik het niet eens: #.
+fridolin: [dryly] Met deze zet was ik het niet eens.
+
+[fridolin-kd349978a]
+zeigt: Deze zet was mij niet nauwkeurig genoeg: #.
+fridolin: [dryly] Deze zet was mij niet nauwkeurig genoeg.
+
+[fridolin-kf0e738c9]
+zeigt: Mat was mogelijk, maar u speelde dit: #.
+fridolin: [dryly] Mat was mogelijk, maar u speelde dit.
+
+[fridolin-k7f96eb02]
+zeigt: Hier moet ik prijzen, en dat doe ik zelden: #.
+fridolin: [dryly] Hier moet ik prijzen, en dat doe ik zelden.
+
+[fridolin-k83b1c6db]
+zeigt: Nu kan uw tegenstander hier toeslaan: #.
+fridolin: [dryly] Nu kan uw tegenstander hier toeslaan.
+
+[fridolin-k775c14a9]
+zeigt: Nu kan uw tegenstander u schaak geven: #.
+fridolin: [dryly] Nu kan uw tegenstander u schaak geven.
+
+[fridolin-ke09f3985]
+zeigt: Nu kan uw tegenstander u matzetten: #.
+fridolin: [dryly] Nu kan uw tegenstander u matzetten.
+
+[fridolin-k86ef6151]
+zeigt: Daarop heeft uw tegenstander een sterk antwoord: #.
+fridolin: [dryly] Daarop heeft uw tegenstander een sterk antwoord.
+
+[fridolin-k4858eedc]
+zeigt: Dit stuk is daardoor niet meer gedekt: #.
+fridolin: [dryly] Dit stuk is daardoor niet meer gedekt.
+
+[fridolin-k3e6827f5]
+zeigt: Daarna kunt u terugslaan: #.
+fridolin: [dryly] Daarna kunt u terugslaan.
+
+[fridolin-k8be61aa5]
+zeigt: Daarmee valt u meerdere stukken tegelijk aan: #.
+fridolin: [dryly] Daarmee valt u meerdere stukken tegelijk aan.
+
+[fridolin-kf923b50d]
+zeigt: Zo hebt u een belangrijk veld in het centrum in handen: #.
+fridolin: [dryly] Zo hebt u een belangrijk veld in het centrum in handen.
+
+[fridolin-kf95bc6d1]
+zeigt: Zo los je het op: #.
+fridolin: [dryly] Zo los je het op.
+
+[fridolin-k70b0bd1e]
+zeigt: In het openingsboek staat hier een andere zet: #.
+fridolin: [dryly] In het openingsboek staat hier een andere zet.
 
 [fridolin-k6aa328e0]
 fridolin: [dryly] Zo straf je de fout van je tegenstander af.
-
-[fridolin-k38a7f75a]
-zeigt: Beter was: #.
-fridolin: [dryly] Beter was:
-
-[fridolin-k17882aec]
-zeigt: De oplossing: #.
-fridolin: [dryly] De oplossing:
 
 [fridolin-k626f9cb4]
 zeigt: König
@@ -5219,10 +5219,6 @@ fridolin: [dryly] Je stelling is nu duidelijk slechter.
 zeigt: Hier verlaat je de hoofdvariant #.
 fridolin: [dryly] Hier verlaat je de hoofdvariant.
 
-[fridolin-ka2af191f]
-zeigt: De theorie speelt hier: #.
-fridolin: [dryly] De theorie speelt hier:
-
 [fridolin-k1136f489]
 fridolin: [dryly] Leer het vervolg in je repertoire of in de catalogus.
 
@@ -5280,14 +5276,6 @@ irina: [coolly] Hier wijkt de partij af van de openingslijn.
 zeigt: Op zet # was er een sterker vervolg.
 irina: [coolly] Hier was een sterkere voortzetting.
 
-[irina-kd9a2ffd2]
-zeigt: Je fout: #.
-irina: [coolly] Je fout:
-
-[irina-k6d7fb3fa]
-zeigt: Niet precies: #.
-irina: [coolly] Onnauwkeurig was:
-
 [irina-k14d5825d]
 zeigt: In de partij kwam een andere zet: #.
 irina: [coolly] In de partij kwam een andere zet.
@@ -5301,43 +5289,11 @@ irina: [coolly] Bekijk eerst schaakzetten en vluchtvelden.
 [irina-kdf5f23c1]
 irina: [coolly] Kijk wat na je zet gedekt blijft.
 
-[irina-k42cf9a98]
-zeigt: Nu kan je tegenstander slaan: #.
-irina: [coolly] Nu kan je tegenstander slaan:
-
-[irina-k01bc962e]
-zeigt: Nu dreigt schaak: #.
-irina: [coolly] Nu dreigt schaak:
-
-[irina-kff6e1971]
-zeigt: Nu dreigt mat: #.
-irina: [coolly] Nu dreigt mat:
-
-[irina-k0a1eb55d]
-zeigt: Je tegenstander antwoordt sterk: #.
-irina: [coolly] Je tegenstander antwoordt sterk:
-
-[irina-k3eb218bc]
-zeigt: Niet meer gedekt: #.
-irina: [coolly] Niet meer gedekt is:
-
-[irina-k4eb30fe4]
-zeigt: Je kunt terugslaan: #.
-irina: [coolly] Je kunt terugslaan:
-
-[irina-k032e466a]
-zeigt: Zo val je aan: #.
-irina: [coolly] Daarmee val je aan:
-
 [irina-k6a20b0a0]
 irina: [coolly] Zo staat je koning veiliger.
 
 [irina-kdb4cb7e1]
 irina: [coolly] Zo komt een nieuw stuk in het spel.
-
-[irina-ka7b670e1]
-zeigt: Zo beheers je een belangrijk veld in het centrum: #.
-irina: [coolly] Daarmee controleer je een belangrijk centrumveld:
 
 [irina-kea4f7948]
 irina: [coolly] De dame geeft schaak.
@@ -5378,20 +5334,64 @@ irina: [coolly] De eigen stukken staan de koning in de weg, alle andere velden z
 [irina-k5bf8c8d6]
 irina: [coolly] Elk veld waar de koning heen zou kunnen, is aangevallen.
 
-[irina-kae4719ce]
-zeigt: Sterk: #.
-irina: [coolly] Sterk:
+[irina-kc5c9f099]
+zeigt: Deze zet was een fout: #.
+irina: [coolly] Deze zet was een fout.
+
+[irina-kaeaa689c]
+zeigt: Deze zet was onnauwkeurig: #.
+irina: [coolly] Deze zet was onnauwkeurig.
+
+[irina-k178650d9]
+zeigt: Het mat was er, en je speelde het niet: #.
+irina: [coolly] Het mat was er, en je speelde het niet.
+
+[irina-kb1874846]
+zeigt: Deze zet was sterk: #.
+irina: [coolly] Deze zet was sterk.
+
+[irina-kb75959bc]
+zeigt: Nu kan je tegenstander hier toeslaan: #.
+irina: [coolly] Nu kan je tegenstander hier toeslaan.
+
+[irina-k329aff52]
+zeigt: Nu kan je tegenstander je schaak geven: #.
+irina: [coolly] Nu kan je tegenstander je schaak geven.
+
+[irina-k45936a10]
+zeigt: Nu kan je tegenstander je matzetten: #.
+irina: [coolly] Nu kan je tegenstander je matzetten.
+
+[irina-k869cc6c0]
+zeigt: Daarop heeft je tegenstander een sterk antwoord: #.
+irina: [coolly] Daarop heeft je tegenstander een sterk antwoord.
+
+[irina-kfbdfdc34]
+zeigt: Dit stuk is daardoor niet meer gedekt: #.
+irina: [coolly] Dit stuk is daardoor niet meer gedekt.
+
+[irina-k3a2884cb]
+zeigt: Daarna kun je terugslaan: #.
+irina: [coolly] Daarna kun je terugslaan.
+
+[irina-ka5f622d3]
+zeigt: Daarmee val je meerdere stukken tegelijk aan: #.
+irina: [coolly] Daarmee val je meerdere stukken tegelijk aan.
+
+[irina-kd5ce50c7]
+zeigt: Zo heb je een belangrijk veld in het centrum in handen: #.
+irina: [coolly] Zo heb je een belangrijk veld in het centrum in handen.
+
+[irina-k060c1499]
+zeigt: Zo los je het op: #.
+irina: [coolly] Zo los je het op.
+
+[irina-k24dd13a6]
+zeigt: In het openingsboek staat hier een andere zet: #.
+irina: [coolly] In het openingsboek staat hier een andere zet.
 
 [irina-k461f49f8]
 irina: [coolly] Zo straf je de fout van je tegenstander af.
-
-[irina-k6ee77942]
-zeigt: Beter was: #.
-irina: [coolly] Beter was:
-
-[irina-k46575814]
-zeigt: De oplossing: #.
-irina: [coolly] De oplossing:
 
 [irina-k7d03effc]
 zeigt: König
@@ -5747,10 +5747,6 @@ irina: [coolly] Je stelling is nu duidelijk slechter.
 [irina-k652ddefd]
 zeigt: Hier verlaat je de hoofdvariant #.
 irina: [coolly] Hier verlaat je de hoofdvariant.
-
-[irina-k966dd037]
-zeigt: De theorie speelt hier: #.
-irina: [coolly] De theorie speelt hier:
 
 [irina-kc17ee5a1]
 irina: [coolly] Leer het vervolg in je repertoire of in de catalogus.

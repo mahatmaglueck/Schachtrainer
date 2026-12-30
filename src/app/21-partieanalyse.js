@@ -137,15 +137,30 @@ function reviewLine(fen, e, limit = 4) {
     ),
   };
 }
+/* Ein Satz der Analyse: erst der des Trainers (ana.<k>.<id>), dann der für alle (ana.<k>), sonst der alte Text. Hier spricht immer der
+   Trainer, auch wer ihn in der Partie abgeschaltet hat, sieht seine Blase. Jeder Satz ist auch ohne den Zug dahinter vollständig.
+   Solange es zu einem neuen Satz keine Aufnahme gibt, spricht die Stimme den alten (VL_ALT). */
+const ANA_ALT = {
+  fork: 'why.fork',
+  stark: 'vl.stark',
+  loesung: 'vl.loesung',
+  theorie: 'vl.theorie',
+};
+function ana(k, v) {
+  const id = coach().id,
+    alt = T(ANA_ALT[k] || 'audit.' + k, v),
+    key = ['ana.' + k + '.' + id, 'ana.' + k].find(x => T(x) !== x);
+  return key ? vlAlt(T(key, v), alt) : alt;
+}
 // Angriffe beschreiben, ohne aus einer Gabel einen Materialgewinn abzuleiten.
 function reviewIdea(g, m, before) {
   const targets = studyFind(g, (p, s) => p.color !== m.color && p.type !== 'p' && studyHits(g, m.to, s));
-  if (targets.length >= 2) return T('why.fork', { l: targets.map(s => pieceAt(g, s)).join(', ') });
+  if (targets.length >= 2) return ana('fork', { l: targets.map(s => pieceAt(g, s)).join(', ') });
   if (m.piece === 'k' && /[kq]/.test(m.flags)) return T('audit.castle');
   if ('nb'.includes(m.piece) && m.from[1] === (m.color === 'w' ? '1' : '8') && m.to[1] !== m.from[1])
     return T('audit.develop');
   const sq = ['e4', 'd4', 'e5', 'd5'].find(s => studyHits(g, m.to, s) && !studyHits(before, m.from, s));
-  return sq ? T('audit.center', { b: sq }) : '';
+  return sq ? ana('center', { b: sq }) : '';
 }
 // Reihenfolge wie ein Trainer am Brett: dein Fehler (kurz), was der Gegner damit macht (folge), der bessere Zug (besser), warum er besser ist (warum).
 function reviewLesson(k) {
@@ -157,7 +172,7 @@ function reviewLesson(k) {
   if (GV.cls[k]?.unsure || !best.m) return neutral;
   const mate = kind(k) === 'mmate';
   const c = {
-    kurz: T(mate ? 'audit.missed' : kind(k) === 'inacc' ? 'audit.inexact' : 'audit.played', { move: played }),
+    kurz: ana(mate ? 'missed' : kind(k) === 'inacc' ? 'inexact' : 'played', { move: played }),
     besser: best.san,
     warum: T('audit.compare'),
   };
@@ -184,9 +199,10 @@ function reviewLesson(k) {
   const alternative = reviewLine(fen, GV.an[k], 1).g;
   const idea = reviewIdea(alternative, best.m, before);
   c.folge = [
-    lost ? T('audit.lost', { p: pieceAt(now, m.to) }) : '',
-    T('audit.' + key, { move: after.san }),
-    back ? T('audit.back', { m: de(back.san) }) : '',
+    // Wer zurückschlagen kann, hat die Figur noch gedeckt.
+    lost && !back ? ana('lost', { p: pieceAt(now, m.to) }) : '',
+    ana(key, { move: after.san }),
+    back ? ana('back', { m: de(back.san) }) : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -202,7 +218,7 @@ function autoComment(k) {
       label: 'Theorie',
       kurz: `Hier verlässt du die Hauptvariante ${L.name}.`,
       besser: theoryLine(k, 3),
-      warum: ex ? `Der Theoriezug: ${ex}` : T('vl.theorie', { m: sanNum(GV.fens[k], [L.san[k]]) }) + ' ' + T('vl.lern'),
+      warum: ex ? `Der Theoriezug: ${ex}` : ana('theorie', { m: sanNum(GV.fens[k], [L.san[k]]) }) + ' ' + T('vl.lern'),
     };
   }
   if (isErr(k)) return reviewLesson(k);
@@ -217,7 +233,7 @@ function autoComment(k) {
   };
   if (kd == 'great')
     return {
-      kurz: T('vl.stark', { m: played }) + ' ' + T('vl.strafe'),
+      kurz: ana('stark', { m: played }) + ' ' + T('vl.strafe'),
       besser: '',
       warum: T('vl.stand.' + ev(b)),
     };

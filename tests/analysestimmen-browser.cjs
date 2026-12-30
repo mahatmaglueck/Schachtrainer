@@ -34,7 +34,7 @@ module.exports=async function analysestimmen(browser){
  for(const coach of ['erna','fridolin','gustav','theo','irina']){const {p,errors}=await open(coach);try{
   const R=await p.evaluate(stellungen,{puzzles:AUFGABEN,coach})
   // Jede Schreibweise eines Zugs, dazu ein echter Fehler von Anfang bis Ende.
-  const Z=await p.evaluate(who=>['Dein Fehler: 23. Sg7.','Dein Fehler: 5… Tad8.','Dein Fehler: 10. e4.','Dein Fehler: 10. exd5+.','Dein Fehler: 40. gxh8=D#.','Dein Fehler: 8… O-O-O.','Damit greifst du an: Turm auf e8, König auf g8.','Damit kontrollierst du ein wichtiges Feld in der Mitte: d4.'].map(t=>vlFind(who,zAnrede(t)).slice(1)),coach)
+  const Z=await p.evaluate(who=>[...['23. Sg7','5… Tad8','10. e4','10. exd5+','40. gxh8=D#','8… O-O-O'].map(move=>ana('played',{move})),ana('fork',{l:'Turm auf e8, König auf g8'}),ana('center',{b:'d4'})].map(t=>vlFind(who,zAnrede(t)).slice(1)),coach)
   assert.deepEqual(Z.map(x=>x.map(id=>SAGT[id].replace(/^Ha /,'H ')).join(' ')),['Springer, G sieben.','Turm, D acht.','Bauer, E vier.','Bauer schlägt, D fünf. Schach.','Bauer schlägt, H acht. wird Dame. Matt.','Lange Rochade.','Turm, E acht. König, G acht.','D vier.'],coach)
   assert.deepEqual(R.bad,[],coach);assert.ok(R.n>=600&&R.k>=18,JSON.stringify(R));assert.deepEqual(errors,[])
   // Auch die Aufnahme selbst siezt. Als Gegner am Brett darf er duzen, deshalb nur die Sätze der Analyse.
@@ -45,15 +45,24 @@ module.exports=async function analysestimmen(browser){
   await p.evaluate(require('./review-fixture.cjs'));assert.deepEqual(await say(),['In dieser Partie hast du ein Matt verpasst.'])
   // Der ganze Satz, mit dem gespielten und dem besseren Zug.
   await p.evaluate(()=>{renderZen();renderZen()});await p.waitForTimeout(150);assert.deepEqual(heard,[],'Neuzeichnen wiederholt nichts')
-  await p.locator('#zgo').click();const L=await say();assert.deepEqual(L.slice(0,7),['Damit hast du das Matt verpasst:','Springer,','C sechs.','Besser war:','Dame,','H vier.','Matt.'],L.join(' | '))
+  await p.locator('#zgo').click();const L=await say();assert.deepEqual(L.slice(0,7),['Ach Kind, da lag ein Matt, und du bist vorbeigelaufen.','Springer,','C sechs.','Sieh mal, Kind, so wäre es gemütlicher gewesen.','Dame,','H vier.','Matt.'],L.join(' | '))
   // Auf „Warum?“ geht es Schritt für Schritt weiter, auch das Matt wird erklärt.
   await p.locator('#ztext .zwhy').click();while(await p.evaluate(()=>Z.weg.steps[Z.weg.i].art!=='matt'))await p.evaluate(()=>zWegGeh(1));assert.ok((await say()).includes('Die Dame gibt Schach.'));await p.evaluate(()=>goMove(Z.k));await say();
   await p.locator('#zprev').click();await p.waitForTimeout(250);assert.deepEqual(heard,[],'Beim Zug des Gegners schweigt der Trainer');assert.equal(await p.locator('#zen .zcard[data-voice]').count(),0)
   await p.evaluate(()=>openPuzzle(false));assert.deepEqual(await say(),['Finde das Matt.'],'Beim Üben verrät er nichts')
   // Nach der Lösung erklärt er das Matt.
-  await p.evaluate(()=>pSolution());await p.waitForFunction(()=>P.state!=='try'&&!P.busy&&document.querySelector('#ztext .zlehr'));const M=await say();assert.ok(M.includes('Die Dame gibt Schach.')&&M.join(' ').includes('Die Lösung: Dame, H vier. Matt.'),'Lösung: '+M.join(' | '))
+  await p.evaluate(()=>pSolution());await p.waitForFunction(()=>P.state!=='try'&&!P.busy&&document.querySelector('#ztext .zlehr'));const M=await say();assert.ok(M.includes('Die Dame gibt Schach.')&&M.join(' ').includes('So wird die Aufgabe gelöst. Dame, H vier. Matt.'),'Lösung: '+M.join(' | '))
   // Wer die Analyse verlässt, hört nichts mehr.
   await p.evaluate(()=>{closeZen()});await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!VL.say&&!VLB.q.length,null,{timeout:3000});assert.deepEqual(errors,[])
+ }finally{await p.close()}}
+ // 2b · Zu den neuen Sätzen gibt es noch keine Aufnahme: Zu lesen ist der neue, zu hören der alte mit demselben Sinn. Verstummen darf nichts.
+ for(const coach of ['erna','fridolin']){const {p,errors}=await open(coach);try{
+  const R=await p.evaluate(who=>{
+   const alt=['Dein Fehler: #.','Ungenau war: #.','Damit hast du das Matt verpasst: #.','Stark: #.','Jetzt kann dein Gegner schlagen: #.','Dein Gegner antwortet stark: #.','Nicht mehr gedeckt ist: #.','Du kannst zurückschlagen: #.','Damit greifst du an: #.','Damit kontrollierst du ein wichtiges Feld in der Mitte: #.'].map(zAnrede),K=['played','inexact','missed','stark','capture','reply','lost','back','fork','center']
+   for(const k of K)for(const x of ['ana.'+k,'ana.'+k+'.'+who])delete VL_FILES[vlKey(who,T(x,{move:'#',m:'#',p:'#',l:'#',b:'#'}))]
+   for(const t of alt)VL_FILES[vlKey(who,t)]='abc'
+   return K.map((k,i)=>{const z='23. Sg7',t=zAnrede(ana(k,{move:z,m:z,p:'Turm auf e8',l:'Turm auf e8, König auf g8',b:'d4'})),L=vlFind(who,t);return[k,L[0]===vlKey(who,alt[i]),L.length>1]})},coach)
+  assert.deepEqual(R.filter(x=>!x[1]||!x[2]),[],coach);assert.deepEqual(errors,[])
  }finally{await p.close()}}
  // 3 · Abgeschaltet in den persönlichen Einstellungen: still.
  {const {p,heard}=await open('erna',{voices:'0',sound:'1'});try{await p.evaluate(require('./review-fixture.cjs'));await p.locator('#zgo').click();await p.waitForTimeout(300);assert.deepEqual(heard,[])}finally{await p.close()}}

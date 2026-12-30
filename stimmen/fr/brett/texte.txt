@@ -3160,14 +3160,6 @@ gustav: [warmly] Ici, la partie quitte la ligne d’ouverture.
 zeigt: Une meilleure suite existait au coup #.
 gustav: [warmly] Il y avait ici une suite plus forte.
 
-[gustav-k6dff0044]
-zeigt: Ton erreur : #.
-gustav: [warmly] Ton erreur :
-
-[gustav-k1b15e65b]
-zeigt: Imprécis : #.
-gustav: [warmly] Imprécis :
-
 [gustav-k92612078]
 zeigt: Dans la partie, un autre coup a été joué : #.
 gustav: [warmly] Dans la partie, un autre coup a été joué.
@@ -3181,43 +3173,11 @@ gustav: [warmly] Examine les échecs et les cases de fuite du roi.
 [gustav-k9a0ea124]
 gustav: [warmly] Vérifie ce qui restera défendu après ton coup.
 
-[gustav-ka85345da]
-zeigt: Maintenant ton adversaire peut prendre : #.
-gustav: [warmly] Maintenant, ton adversaire peut prendre :
-
-[gustav-k8fc64b90]
-zeigt: Maintenant, menace d’échec : #.
-gustav: [warmly] Maintenant, il menace échec :
-
-[gustav-k1dd50fd1]
-zeigt: Maintenant, menace de mat : #.
-gustav: [warmly] Maintenant, il menace mat :
-
-[gustav-kefc0d979]
-zeigt: Ton adversaire répond fort : #.
-gustav: [warmly] Ton adversaire répond fort :
-
-[gustav-k30ea0f09]
-zeigt: N’est plus défendu : #.
-gustav: [warmly] N’est plus protégé :
-
-[gustav-kceba44b6]
-zeigt: Tu peux reprendre : #.
-gustav: [warmly] Tu peux reprendre :
-
-[gustav-k9d2ac8cb]
-zeigt: Ainsi tu attaques : #.
-gustav: [warmly] Avec cela, tu attaques :
-
 [gustav-ke8b1a2d7]
 gustav: [warmly] Ainsi ton roi est plus en sécurité.
 
 [gustav-k4d0ea422]
 gustav: [warmly] Ainsi une nouvelle pièce entre en jeu.
-
-[gustav-k389c9cd5]
-zeigt: Ainsi tu contrôles une case importante du centre : #.
-gustav: [warmly] Avec cela, tu contrôles une case centrale importante :
 
 [gustav-kfd35745a]
 gustav: [warmly] La dame donne échec.
@@ -3258,20 +3218,64 @@ gustav: [warmly] Ses propres pièces gênent le roi et les autres cases sont att
 [gustav-k0c4268be]
 gustav: [warmly] Toutes les cases où le roi pourrait fuir sont attaquées.
 
-[gustav-kfaa029d9]
-zeigt: Fort : #.
-gustav: [warmly] Fort :
+[gustav-ke57d50cb]
+zeigt: C’est ici que la charpente a grincé : #.
+gustav: [warmly] C’est ici que la charpente a grincé.
+
+[gustav-kb45f132a]
+zeigt: Celui-ci sonnait un tout petit peu faux : #.
+gustav: [warmly] Celui-ci sonnait un tout petit peu faux.
+
+[gustav-k1cb69d5d]
+zeigt: Le mat t’appelait, mais tu as joué ceci : #.
+gustav: [warmly] Le mat t’appelait, mais tu as joué ceci.
+
+[gustav-k4b0ceb7b]
+zeigt: Oh, celui-ci résonne encore à merveille : #.
+gustav: [warmly] Oh, celui-ci résonne encore à merveille.
+
+[gustav-kf77c4c1d]
+zeigt: Maintenant, ton adversaire peut frapper ici : #.
+gustav: [warmly] Maintenant, ton adversaire peut frapper ici.
+
+[gustav-k868d97b0]
+zeigt: Maintenant, ton adversaire peut te mettre en échec : #.
+gustav: [warmly] Maintenant, ton adversaire peut te mettre en échec.
+
+[gustav-k8746d2e4]
+zeigt: Maintenant, ton adversaire peut te mater : #.
+gustav: [warmly] Maintenant, ton adversaire peut te mater.
+
+[gustav-k093246bd]
+zeigt: Ton adversaire a une forte réponse à cela : #.
+gustav: [warmly] Ton adversaire a une forte réponse à cela.
+
+[gustav-k476b72a9]
+zeigt: Cette pièce n’est plus protégée : #.
+gustav: [warmly] Cette pièce n’est plus protégée.
+
+[gustav-kc5763934]
+zeigt: Après ça, tu peux reprendre : #.
+gustav: [warmly] Après ça, tu peux reprendre.
+
+[gustav-kc7a8b275]
+zeigt: Ainsi, tu attaques plusieurs pièces à la fois : #.
+gustav: [warmly] Ainsi, tu attaques plusieurs pièces à la fois.
+
+[gustav-ke9be86c9]
+zeigt: Ainsi, tu tiens une case importante du centre : #.
+gustav: [warmly] Ainsi, tu tiens une case importante du centre.
+
+[gustav-kf8f70dd4]
+zeigt: Voici comment la résoudre : #.
+gustav: [warmly] Voici comment la résoudre.
+
+[gustav-kcc6f2996]
+zeigt: Le livre d’ouvertures donne ici un autre coup : #.
+gustav: [warmly] Le livre d’ouvertures donne ici un autre coup.
 
 [gustav-k243612d7]
 gustav: [warmly] Tu punis ainsi l’erreur de ton adversaire.
-
-[gustav-k55b3678d]
-zeigt: Meilleur était : #.
-gustav: [warmly] Meilleur était :
-
-[gustav-k8592901e]
-zeigt: La solution : #.
-gustav: [warmly] La solution :
 
 [gustav-k37e541a9]
 zeigt: König
@@ -3628,10 +3632,6 @@ gustav: [warmly] Ta position est maintenant nettement moins bonne.
 zeigt: Ici tu quittes la ligne principale #.
 gustav: [warmly] Ici, tu quittes la ligne principale.
 
-[gustav-k0ce7ad96]
-zeigt: La théorie joue ici : #.
-gustav: [warmly] La théorie joue ici :
-
 [gustav-kc9828cd8]
 gustav: [warmly] Apprends la suite dans ton répertoire ou dans le catalogue.
 
@@ -3689,14 +3689,6 @@ erna: [warmly] Ici, la partie quitte la ligne d’ouverture.
 zeigt: Une meilleure suite existait au coup #.
 erna: [warmly] Il y avait ici une suite plus forte.
 
-[erna-kf2fba24e]
-zeigt: Ton erreur : #.
-erna: [warmly] Ton erreur :
-
-[erna-k018bccbd]
-zeigt: Imprécis : #.
-erna: [warmly] Imprécis :
-
 [erna-k34a0b372]
 zeigt: Dans la partie, un autre coup a été joué : #.
 erna: [warmly] Dans la partie, un autre coup a été joué.
@@ -3710,43 +3702,11 @@ erna: [warmly] Examine les échecs et les cases de fuite du roi.
 [erna-kf72b2722]
 erna: [warmly] Vérifie ce qui restera défendu après ton coup.
 
-[erna-k984af1b0]
-zeigt: Maintenant ton adversaire peut prendre : #.
-erna: [warmly] Maintenant, ton adversaire peut prendre :
-
-[erna-k7369cf96]
-zeigt: Maintenant, menace d’échec : #.
-erna: [warmly] Maintenant, il menace échec :
-
-[erna-kf156a42f]
-zeigt: Maintenant, menace de mat : #.
-erna: [warmly] Maintenant, il menace mat :
-
-[erna-kcb249d97]
-zeigt: Ton adversaire répond fort : #.
-erna: [warmly] Ton adversaire répond fort :
-
-[erna-k6d294b5f]
-zeigt: N’est plus défendu : #.
-erna: [warmly] N’est plus protégé :
-
-[erna-ka63eb530]
-zeigt: Tu peux reprendre : #.
-erna: [warmly] Tu peux reprendre :
-
-[erna-kf2053e39]
-zeigt: Ainsi tu attaques : #.
-erna: [warmly] Avec cela, tu attaques :
-
 [erna-kd40d82f5]
 erna: [warmly] Ainsi ton roi est plus en sécurité.
 
 [erna-kdef33f58]
 erna: [warmly] Ainsi une nouvelle pièce entre en jeu.
-
-[erna-k0de5b92b]
-zeigt: Ainsi tu contrôles une case importante du centre : #.
-erna: [warmly] Avec cela, tu contrôles une case centrale importante :
 
 [erna-k04a03ff8]
 erna: [warmly] La dame donne échec.
@@ -3787,20 +3747,64 @@ erna: [warmly] Ses propres pièces gênent le roi et les autres cases sont attaq
 [erna-kea74efa8]
 erna: [warmly] Toutes les cases où le roi pourrait fuir sont attaquées.
 
-[erna-ka7f7cc6b]
-zeigt: Fort : #.
-erna: [warmly] Fort :
+[erna-k00b3b089]
+zeigt: Là, il y a eu une petite bêtise, mon petit cœur : #.
+erna: [warmly] Là, il y a eu une petite bêtise, mon petit cœur.
+
+[erna-k031fa180]
+zeigt: Celui-ci était juste un tout petit peu à côté, mon petit cœur : #.
+erna: [warmly] Celui-ci était juste un tout petit peu à côté, mon petit cœur.
+
+[erna-k85abe917]
+zeigt: Oh, mon petit cœur, il y avait un mat, et il t’a échappé : #.
+erna: [warmly] Oh, mon petit cœur, il y avait un mat, et il t’a échappé.
+
+[erna-k772f5f26]
+zeigt: Bravo, mon petit cœur, celui-ci était très bon : #.
+erna: [warmly] Bravo, mon petit cœur, celui-ci était très bon.
+
+[erna-k28163edb]
+zeigt: Maintenant, ton adversaire peut frapper ici : #.
+erna: [warmly] Maintenant, ton adversaire peut frapper ici.
+
+[erna-k85b64aaa]
+zeigt: Maintenant, ton adversaire peut te mettre en échec : #.
+erna: [warmly] Maintenant, ton adversaire peut te mettre en échec.
+
+[erna-kcfe5cf82]
+zeigt: Maintenant, ton adversaire peut te mater : #.
+erna: [warmly] Maintenant, ton adversaire peut te mater.
+
+[erna-kaea56543]
+zeigt: Ton adversaire a une forte réponse à cela : #.
+erna: [warmly] Ton adversaire a une forte réponse à cela.
+
+[erna-k36c0869f]
+zeigt: Cette pièce n’est plus protégée : #.
+erna: [warmly] Cette pièce n’est plus protégée.
+
+[erna-k2b1c2102]
+zeigt: Après ça, tu peux reprendre : #.
+erna: [warmly] Après ça, tu peux reprendre.
+
+[erna-ke9eea9bb]
+zeigt: Ainsi, tu attaques plusieurs pièces à la fois : #.
+erna: [warmly] Ainsi, tu attaques plusieurs pièces à la fois.
+
+[erna-k86699edf]
+zeigt: Ainsi, tu tiens une case importante du centre : #.
+erna: [warmly] Ainsi, tu tiens une case importante du centre.
+
+[erna-k9fa9484e]
+zeigt: Voici comment la résoudre : #.
+erna: [warmly] Voici comment la résoudre.
+
+[erna-k8603e400]
+zeigt: Le livre d’ouvertures donne ici un autre coup : #.
+erna: [warmly] Le livre d’ouvertures donne ici un autre coup.
 
 [erna-k7399d061]
 erna: [warmly] Tu punis ainsi l’erreur de ton adversaire.
-
-[erna-kbbb7b3cf]
-zeigt: Meilleur était : #.
-erna: [warmly] Meilleur était :
-
-[erna-k9db36d98]
-zeigt: La solution : #.
-erna: [warmly] La solution :
 
 [erna-k9e182447]
 zeigt: König
@@ -4157,10 +4161,6 @@ erna: [warmly] Ta position est maintenant nettement moins bonne.
 zeigt: Ici tu quittes la ligne principale #.
 erna: [warmly] Ici, tu quittes la ligne principale.
 
-[erna-keffa54cc]
-zeigt: La théorie joue ici : #.
-erna: [warmly] La théorie joue ici :
-
 [erna-ka4044a5e]
 erna: [warmly] Apprends la suite dans ton répertoire ou dans le catalogue.
 
@@ -4218,14 +4218,6 @@ theo: [calmly] Ici, la partie quitte la ligne d’ouverture.
 zeigt: Une meilleure suite existait au coup #.
 theo: [calmly] Il y avait ici une suite plus forte.
 
-[theo-k49643e4c]
-zeigt: Ton erreur : #.
-theo: [calmly] Ton erreur :
-
-[theo-k56611d53]
-zeigt: Imprécis : #.
-theo: [calmly] Imprécis :
-
 [theo-kf1775580]
 zeigt: Dans la partie, un autre coup a été joué : #.
 theo: [calmly] Dans la partie, un autre coup a été joué.
@@ -4239,43 +4231,11 @@ theo: [calmly] Examine les échecs et les cases de fuite du roi.
 [theo-k3a2e4a1c]
 theo: [calmly] Vérifie ce qui restera défendu après ton coup.
 
-[theo-k1d879192]
-zeigt: Maintenant ton adversaire peut prendre : #.
-theo: [calmly] Maintenant, ton adversaire peut prendre :
-
-[theo-kf7e4e7d8]
-zeigt: Maintenant, menace d’échec : #.
-theo: [calmly] Maintenant, il menace échec :
-
-[theo-k8488ed79]
-zeigt: Maintenant, menace de mat : #.
-theo: [calmly] Maintenant, il menace mat :
-
-[theo-ka088f2c1]
-zeigt: Ton adversaire répond fort : #.
-theo: [calmly] Ton adversaire répond fort :
-
-[theo-k7f3926d1]
-zeigt: N’est plus défendu : #.
-theo: [calmly] N’est plus protégé :
-
-[theo-k3553642e]
-zeigt: Tu peux reprendre : #.
-theo: [calmly] Tu peux reprendre :
-
-[theo-k71b83cb3]
-zeigt: Ainsi tu attaques : #.
-theo: [calmly] Avec cela, tu attaques :
-
 [theo-kfc8312cf]
 theo: [calmly] Ainsi ton roi est plus en sécurité.
 
 [theo-k859a77ea]
 theo: [calmly] Ainsi une nouvelle pièce entre en jeu.
-
-[theo-k3642d46d]
-zeigt: Ainsi tu contrôles une case importante du centre : #.
-theo: [calmly] Avec cela, tu contrôles une case centrale importante :
 
 [theo-kcb353f42]
 theo: [calmly] La dame donne échec.
@@ -4316,20 +4276,64 @@ theo: [calmly] Ses propres pièces gênent le roi et les autres cases sont attaq
 [theo-ked9d00b6]
 theo: [calmly] Toutes les cases où le roi pourrait fuir sont attaquées.
 
-[theo-k3c0603f1]
-zeigt: Fort : #.
-theo: [calmly] Fort :
+[theo-kf660ea2e]
+zeigt: Avec ce coup, quelque chose t’a échappé : #.
+theo: [calmly] Avec ce coup, quelque chose t’a échappé.
+
+[theo-kf9486697]
+zeigt: Ce coup était presque bon : #.
+theo: [calmly] Ce coup était presque bon.
+
+[theo-k57f7b3f6]
+zeigt: Avec ce coup, un mat t’a filé entre les doigts : #.
+theo: [calmly] Avec ce coup, un mat t’a filé entre les doigts.
+
+[theo-k39cae767]
+zeigt: Tu as vraiment bien vu ça : #.
+theo: [calmly] Tu as vraiment bien vu ça.
+
+[theo-k8cffcf65]
+zeigt: Maintenant, ton adversaire peut frapper ici : #.
+theo: [calmly] Maintenant, ton adversaire peut frapper ici.
+
+[theo-k9c489178]
+zeigt: Maintenant, ton adversaire peut te mettre en échec : #.
+theo: [calmly] Maintenant, ton adversaire peut te mettre en échec.
+
+[theo-k2bfb818c]
+zeigt: Maintenant, ton adversaire peut te mater : #.
+theo: [calmly] Maintenant, ton adversaire peut te mater.
+
+[theo-k0f194fc5]
+zeigt: Ton adversaire a une forte réponse à cela : #.
+theo: [calmly] Ton adversaire a une forte réponse à cela.
+
+[theo-kcf347831]
+zeigt: Cette pièce n’est plus protégée : #.
+theo: [calmly] Cette pièce n’est plus protégée.
+
+[theo-k4024f10c]
+zeigt: Après ça, tu peux reprendre : #.
+theo: [calmly] Après ça, tu peux reprendre.
+
+[theo-k66a99d5d]
+zeigt: Ainsi, tu attaques plusieurs pièces à la fois : #.
+theo: [calmly] Ainsi, tu attaques plusieurs pièces à la fois.
+
+[theo-k0d0cece1]
+zeigt: Ainsi, tu tiens une case importante du centre : #.
+theo: [calmly] Ainsi, tu tiens une case importante du centre.
+
+[theo-k940355bc]
+zeigt: Voici comment la résoudre : #.
+theo: [calmly] Voici comment la résoudre.
+
+[theo-k329cab6e]
+zeigt: Le livre d’ouvertures donne ici un autre coup : #.
+theo: [calmly] Le livre d’ouvertures donne ici un autre coup.
 
 [theo-kdbe5c2bf]
 theo: [calmly] Tu punis ainsi l’erreur de ton adversaire.
-
-[theo-keac4c025]
-zeigt: Meilleur était : #.
-theo: [calmly] Meilleur était :
-
-[theo-k415b6c56]
-zeigt: La solution : #.
-theo: [calmly] La solution :
 
 [theo-ke229dd91]
 zeigt: König
@@ -4686,10 +4690,6 @@ theo: [calmly] Ta position est maintenant nettement moins bonne.
 zeigt: Ici tu quittes la ligne principale #.
 theo: [calmly] Ici, tu quittes la ligne principale.
 
-[theo-kc05d418e]
-zeigt: La théorie joue ici : #.
-theo: [calmly] La théorie joue ici :
-
 [theo-k4977cce0]
 theo: [calmly] Apprends la suite dans ton répertoire ou dans le catalogue.
 
@@ -4747,21 +4747,9 @@ fridolin: [dryly] Ici, la partie quitte la ligne d’ouverture.
 zeigt: Une meilleure suite existait au coup #.
 fridolin: [dryly] Il y avait ici une suite plus forte.
 
-[fridolin-k3c6ddc6d]
-zeigt: Ton erreur : #.
-fridolin: [dryly] Ton erreur :
-
-[fridolin-k2ab74604]
-zeigt: Imprécis : #.
-fridolin: [dryly] Imprécis :
-
 [fridolin-k03fde73b]
 zeigt: Dans la partie, un autre coup a été joué : #.
 fridolin: [dryly] Dans la partie, un autre coup a été joué.
-
-[fridolin-kf984cd8b]
-zeigt: Avec ce coup tu as manqué le mat : #.
-fridolin: [dryly] Tu as manqué le mat.
 
 [fridolin-kdf966be6]
 fridolin: [dryly] Compare les cases contrôlées par chaque coup.
@@ -4772,43 +4760,11 @@ fridolin: [dryly] Examine les échecs et les cases de fuite du roi.
 [fridolin-k4ab9bebd]
 fridolin: [dryly] Vérifie ce qui restera défendu après ton coup.
 
-[fridolin-k88c6f49f]
-zeigt: Maintenant ton adversaire peut prendre : #.
-fridolin: [dryly] Maintenant, ton adversaire peut prendre :
-
-[fridolin-kbaa07617]
-zeigt: Maintenant, menace d’échec : #.
-fridolin: [dryly] Maintenant, il menace échec :
-
-[fridolin-ka5ad351e]
-zeigt: Maintenant, menace de mat : #.
-fridolin: [dryly] Maintenant, il menace mat :
-
-[fridolin-k7387c7ea]
-zeigt: Ton adversaire répond fort : #.
-fridolin: [dryly] Ton adversaire répond fort :
-
-[fridolin-k1253caa6]
-zeigt: N’est plus défendu : #.
-fridolin: [dryly] N’est plus protégé :
-
-[fridolin-kf2bf2439]
-zeigt: Tu peux reprendre : #.
-fridolin: [dryly] Tu peux reprendre :
-
-[fridolin-k3697b674]
-zeigt: Ainsi tu attaques : #.
-fridolin: [dryly] Avec cela, tu attaques :
-
 [fridolin-kf98524de]
 fridolin: [dryly] Ainsi ton roi est plus en sécurité.
 
 [fridolin-k87ccb6e3]
 fridolin: [dryly] Ainsi une nouvelle pièce entre en jeu.
-
-[fridolin-ka843de82]
-zeigt: Ainsi tu contrôles une case importante du centre : #.
-fridolin: [dryly] Avec cela, tu contrôles une case centrale importante :
 
 [fridolin-k0c36df4f]
 fridolin: [dryly] La dame donne échec.
@@ -4849,20 +4805,64 @@ fridolin: [dryly] Ses propres pièces gênent le roi et les autres cases sont at
 [fridolin-k9cafda01]
 fridolin: [dryly] Toutes les cases où le roi pourrait fuir sont attaquées.
 
-[fridolin-k7585a898]
-zeigt: Fort : #.
-fridolin: [dryly] Fort :
+[fridolin-k14f937fb]
+zeigt: Je n’étais pas d’accord avec ce coup : #.
+fridolin: [dryly] Je n’étais pas d’accord avec ce coup.
+
+[fridolin-k9c1a74f1]
+zeigt: Ce coup n’était pas assez précis à mon goût : #.
+fridolin: [dryly] Ce coup n’était pas assez précis à mon goût.
+
+[fridolin-kff2d8298]
+zeigt: Un mat était possible, mais vous avez joué ainsi : #.
+fridolin: [dryly] Un mat était possible, mais vous avez joué ainsi.
+
+[fridolin-k095f04e4]
+zeigt: Ici, je dois féliciter, ce qui m’arrive rarement : #.
+fridolin: [dryly] Ici, je dois féliciter, ce qui m’arrive rarement.
+
+[fridolin-k8d742e23]
+zeigt: Votre adversaire peut maintenant frapper ici : #.
+fridolin: [dryly] Votre adversaire peut maintenant frapper ici.
+
+[fridolin-kd7393442]
+zeigt: Votre adversaire peut maintenant vous mettre en échec : #.
+fridolin: [dryly] Votre adversaire peut maintenant vous mettre en échec.
+
+[fridolin-k86af9bda]
+zeigt: Votre adversaire peut maintenant vous mater : #.
+fridolin: [dryly] Votre adversaire peut maintenant vous mater.
+
+[fridolin-ke7ab2465]
+zeigt: Votre adversaire a une forte réponse à cela : #.
+fridolin: [dryly] Votre adversaire a une forte réponse à cela.
+
+[fridolin-k5d41f288]
+zeigt: Cette pièce n’est plus protégée : #.
+fridolin: [dryly] Cette pièce n’est plus protégée.
+
+[fridolin-k1ec5de3a]
+zeigt: Après cela, vous pouvez reprendre : #.
+fridolin: [dryly] Après cela, vous pouvez reprendre.
+
+[fridolin-kad411dd1]
+zeigt: Ainsi, vous attaquez plusieurs pièces à la fois : #.
+fridolin: [dryly] Ainsi, vous attaquez plusieurs pièces à la fois.
+
+[fridolin-kb261c8d5]
+zeigt: Ainsi, vous tenez une case importante du centre : #.
+fridolin: [dryly] Ainsi, vous tenez une case importante du centre.
+
+[fridolin-k823b61e9]
+zeigt: Voici comment la résoudre : #.
+fridolin: [dryly] Voici comment la résoudre.
+
+[fridolin-k4200b141]
+zeigt: Le livre d’ouvertures donne ici un autre coup : #.
+fridolin: [dryly] Le livre d’ouvertures donne ici un autre coup.
 
 [fridolin-k5d77c7d4]
 fridolin: [dryly] Tu punis ainsi l’erreur de ton adversaire.
-
-[fridolin-kf6ec376e]
-zeigt: Meilleur était : #.
-fridolin: [dryly] Meilleur était :
-
-[fridolin-kf27d6ccd]
-zeigt: La solution : #.
-fridolin: [dryly] La solution :
 
 [fridolin-k626f9cb4]
 zeigt: König
@@ -5219,10 +5219,6 @@ fridolin: [dryly] Ta position est maintenant nettement moins bonne.
 zeigt: Ici tu quittes la ligne principale #.
 fridolin: [dryly] Ici, tu quittes la ligne principale.
 
-[fridolin-k488a6e4b]
-zeigt: La théorie joue ici : #.
-fridolin: [dryly] La théorie joue ici :
-
 [fridolin-kd69155d7]
 fridolin: [dryly] Apprends la suite dans ton répertoire ou dans le catalogue.
 
@@ -5280,14 +5276,6 @@ irina: [coolly] Ici, la partie quitte la ligne d’ouverture.
 zeigt: Une meilleure suite existait au coup #.
 irina: [coolly] Il y avait ici une suite plus forte.
 
-[irina-k0b043f15]
-zeigt: Ton erreur : #.
-irina: [coolly] Ton erreur :
-
-[irina-kefaf7abc]
-zeigt: Imprécis : #.
-irina: [coolly] Imprécis :
-
 [irina-k686f9e43]
 zeigt: Dans la partie, un autre coup a été joué : #.
 irina: [coolly] Dans la partie, un autre coup a été joué.
@@ -5301,43 +5289,11 @@ irina: [coolly] Examine les échecs et les cases de fuite du roi.
 [irina-k14f143d5]
 irina: [coolly] Vérifie ce qui restera défendu après ton coup.
 
-[irina-kb72338d7]
-zeigt: Maintenant ton adversaire peut prendre : #.
-irina: [coolly] Maintenant, ton adversaire peut prendre :
-
-[irina-k002fbadf]
-zeigt: Maintenant, menace d’échec : #.
-irina: [coolly] Maintenant, il menace échec :
-
-[irina-ka1ebe106]
-zeigt: Maintenant, menace de mat : #.
-irina: [coolly] Maintenant, il menace mat :
-
-[irina-kc58ce3d2]
-zeigt: Ton adversaire répond fort : #.
-irina: [coolly] Ton adversaire répond fort :
-
-[irina-k1c2fabae]
-zeigt: N’est plus défendu : #.
-irina: [coolly] N’est plus protégé :
-
-[irina-kd565f511]
-zeigt: Tu peux reprendre : #.
-irina: [coolly] Tu peux reprendre :
-
-[irina-k585fe35c]
-zeigt: Ainsi tu attaques : #.
-irina: [coolly] Avec cela, tu attaques :
-
 [irina-k871ebb56]
 irina: [coolly] Ainsi ton roi est plus en sécurité.
 
 [irina-k21132f8b]
 irina: [coolly] Ainsi une nouvelle pièce entre en jeu.
-
-[irina-kae561e1a]
-zeigt: Ainsi tu contrôles une case importante du centre : #.
-irina: [coolly] Avec cela, tu contrôles une case centrale importante :
 
 [irina-kf6f32f37]
 irina: [coolly] La dame donne échec.
@@ -5378,20 +5334,64 @@ irina: [coolly] Ses propres pièces gênent le roi et les autres cases sont atta
 [irina-ke738d799]
 irina: [coolly] Toutes les cases où le roi pourrait fuir sont attaquées.
 
-[irina-k79b53a10]
-zeigt: Fort : #.
-irina: [coolly] Fort :
+[irina-k034b4e71]
+zeigt: Ce coup était une erreur : #.
+irina: [coolly] Ce coup était une erreur.
+
+[irina-k12ec95a9]
+zeigt: Ce coup était imprécis : #.
+irina: [coolly] Ce coup était imprécis.
+
+[irina-k58db7f41]
+zeigt: Le mat était là, et tu ne l’as pas joué : #.
+irina: [coolly] Le mat était là, et tu ne l’as pas joué.
+
+[irina-k6e2dd1df]
+zeigt: Ce coup était fort : #.
+irina: [coolly] Ce coup était fort.
+
+[irina-kfa8d4242]
+zeigt: Maintenant, ton adversaire peut frapper ici : #.
+irina: [coolly] Maintenant, ton adversaire peut frapper ici.
+
+[irina-k237181ff]
+zeigt: Maintenant, ton adversaire peut te mettre en échec : #.
+irina: [coolly] Maintenant, ton adversaire peut te mettre en échec.
+
+[irina-k0f6e9209]
+zeigt: Maintenant, ton adversaire peut te mater : #.
+irina: [coolly] Maintenant, ton adversaire peut te mater.
+
+[irina-k4972f12e]
+zeigt: Ton adversaire a une forte réponse à cela : #.
+irina: [coolly] Ton adversaire a une forte réponse à cela.
+
+[irina-k34a55290]
+zeigt: Cette pièce n’est plus protégée : #.
+irina: [coolly] Cette pièce n’est plus protégée.
+
+[irina-kdcbf4f67]
+zeigt: Après ça, tu peux reprendre : #.
+irina: [coolly] Après ça, tu peux reprendre.
+
+[irina-k7464db5e]
+zeigt: Ainsi, tu attaques plusieurs pièces à la fois : #.
+irina: [coolly] Ainsi, tu attaques plusieurs pièces à la fois.
+
+[irina-ke5400ee6]
+zeigt: Ainsi, tu tiens une case importante du centre : #.
+irina: [coolly] Ainsi, tu tiens une case importante du centre.
+
+[irina-k27a518d1]
+zeigt: Voici comment la résoudre : #.
+irina: [coolly] Voici comment la résoudre.
+
+[irina-kf29f1519]
+zeigt: Le livre d’ouvertures donne ici un autre coup : #.
+irina: [coolly] Le livre d’ouvertures donne ici un autre coup.
 
 [irina-k1252d8dc]
 irina: [coolly] Tu punis ainsi l’erreur de ton adversaire.
-
-[irina-k25ea83c6]
-zeigt: Meilleur était : #.
-irina: [coolly] Meilleur était :
-
-[irina-k3937d085]
-zeigt: La solution : #.
-irina: [coolly] La solution :
 
 [irina-k7d03effc]
 zeigt: König
@@ -5747,10 +5747,6 @@ irina: [coolly] Ta position est maintenant nettement moins bonne.
 [irina-k2ae8af35]
 zeigt: Ici tu quittes la ligne principale #.
 irina: [coolly] Ici, tu quittes la ligne principale.
-
-[irina-kd603caa3]
-zeigt: La théorie joue ici : #.
-irina: [coolly] La théorie joue ici :
 
 [irina-k3fc2febf]
 irina: [coolly] Apprends la suite dans ton répertoire ou dans le catalogue.

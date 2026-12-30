@@ -3160,14 +3160,6 @@ gustav: [warmly] Tutaj partia odchodzi od linii debiutowej.
 zeigt: W ruchu # była lepsza kontynuacja.
 gustav: [warmly] Tutaj była mocniejsza kontynuacja.
 
-[gustav-ka4fe129f]
-zeigt: Twój błąd: #.
-gustav: [warmly] Twój błąd:
-
-[gustav-k7d0a9ee5]
-zeigt: Niedokładne: #.
-gustav: [warmly] Niedokładne było:
-
 [gustav-kd5a63b3e]
 zeigt: W partii padł inny ruch: #.
 gustav: [warmly] W partii padł inny ruch.
@@ -3181,43 +3173,11 @@ gustav: [warmly] Sprawdź szachy i pola ucieczki króla.
 [gustav-k51420135]
 gustav: [warmly] Sprawdź, co pozostanie bronione po ruchu.
 
-[gustav-kbdb39ee1]
-zeigt: Teraz rywal może bić: #.
-gustav: [warmly] Teraz przeciwnik może zbić:
-
-[gustav-kf7d4130a]
-zeigt: Teraz grozi szach: #.
-gustav: [warmly] Teraz grozi szach:
-
-[gustav-k1a5b2a6b]
-zeigt: Teraz grozi mat: #.
-gustav: [warmly] Teraz grozi mat:
-
-[gustav-k33869011]
-zeigt: Rywal odpowiada mocno: #.
-gustav: [warmly] Mocna odpowiedź przeciwnika:
-
-[gustav-k3035ebf2]
-zeigt: Nie jest już bronione: #.
-gustav: [warmly] Już nie jest bronione:
-
-[gustav-k0a24fd38]
-zeigt: Możesz odbić: #.
-gustav: [warmly] Możesz odbić:
-
-[gustav-k21aa07ab]
-zeigt: Dzięki temu atakujesz: #.
-gustav: [warmly] W ten sposób atakujesz:
-
 [gustav-k8441571c]
 gustav: [warmly] Dzięki temu twój król jest bezpieczniejszy.
 
 [gustav-kcf06254a]
 gustav: [warmly] Dzięki temu do gry wchodzi nowa figura.
-
-[gustav-k8758d76e]
-zeigt: Dzięki temu kontrolujesz ważne pole w centrum: #.
-gustav: [warmly] W ten sposób kontrolujesz ważne pole w centrum:
 
 [gustav-k0fa74f3e]
 gustav: [warmly] Hetman daje szacha.
@@ -3258,20 +3218,64 @@ gustav: [warmly] Królowi przeszkadzają własne figury, a pozostałe pola są a
 [gustav-ke2f8aa25]
 gustav: [warmly] Każde pole, na które król mógłby uciec, jest atakowane.
 
-[gustav-k29a19dde]
-zeigt: Mocne: #.
-gustav: [warmly] Mocne:
+[gustav-k5d222cb1]
+zeigt: Tu zatrzeszczało w belkach: #.
+gustav: [warmly] Tu zatrzeszczało w belkach.
+
+[gustav-k51fe931a]
+zeigt: Ten zabrzmiał trochę fałszywie: #.
+gustav: [warmly] Ten zabrzmiał trochę fałszywie.
+
+[gustav-kebf45ed8]
+zeigt: Mat wołał, ale ruch był taki: #.
+gustav: [warmly] Mat wołał, ale ruch był taki.
+
+[gustav-kd18681f7]
+zeigt: Och, ten wciąż pięknie brzmi: #.
+gustav: [warmly] Och, ten wciąż pięknie brzmi.
+
+[gustav-ke0780a6d]
+zeigt: Teraz przeciwnik może tu uderzyć: #.
+gustav: [warmly] Teraz przeciwnik może tu uderzyć.
+
+[gustav-k30fc9d04]
+zeigt: Teraz przeciwnik może dać ci szacha: #.
+gustav: [warmly] Teraz przeciwnik może dać ci szacha.
+
+[gustav-kf487f887]
+zeigt: Teraz przeciwnik może dać ci mata: #.
+gustav: [warmly] Teraz przeciwnik może dać ci mata.
+
+[gustav-k32fd6952]
+zeigt: Przeciwnik ma na to mocną odpowiedź: #.
+gustav: [warmly] Przeciwnik ma na to mocną odpowiedź.
+
+[gustav-k72ae4b26]
+zeigt: Ta figura została bez obrony: #.
+gustav: [warmly] Ta figura została bez obrony.
+
+[gustav-ke29bc94b]
+zeigt: Potem możesz odbić: #.
+gustav: [warmly] Potem możesz odbić.
+
+[gustav-k57d9a848]
+zeigt: W ten sposób atakujesz kilka figur naraz: #.
+gustav: [warmly] W ten sposób atakujesz kilka figur naraz.
+
+[gustav-k1096d586]
+zeigt: Tak trzymasz w garści ważne pole w centrum: #.
+gustav: [warmly] Tak trzymasz w garści ważne pole w centrum.
+
+[gustav-k2f6282c6]
+zeigt: Tak się to rozwiązuje: #.
+gustav: [warmly] Tak się to rozwiązuje.
+
+[gustav-k8b1a22a9]
+zeigt: W książce debiutowej jest tu inny ruch: #.
+gustav: [warmly] W książce debiutowej jest tu inny ruch.
 
 [gustav-kd7e20f31]
 gustav: [warmly] W ten sposób karzesz błąd przeciwnika.
-
-[gustav-k50d7b940]
-zeigt: Lepsze było: #.
-gustav: [warmly] Lepsze było:
-
-[gustav-kf0ee5723]
-zeigt: Rozwiązanie: #.
-gustav: [warmly] Rozwiązanie:
 
 [gustav-k37e541a9]
 zeigt: König
@@ -3628,10 +3632,6 @@ gustav: [warmly] Twoja pozycja jest teraz wyraźnie gorsza.
 zeigt: Tu opuszczasz główny wariant #.
 gustav: [warmly] Tutaj odchodzisz od głównego wariantu.
 
-[gustav-k7ad83336]
-zeigt: Teoria gra tutaj: #.
-gustav: [warmly] Teoria gra tutaj:
-
 [gustav-k3ed7bb95]
 gustav: [warmly] Naucz się dalszego ciągu w swoim repertuarze albo w katalogu.
 
@@ -3689,14 +3689,6 @@ erna: [warmly] Tutaj partia odchodzi od linii debiutowej.
 zeigt: W ruchu # była lepsza kontynuacja.
 erna: [warmly] Tutaj była mocniejsza kontynuacja.
 
-[erna-k17c49d91]
-zeigt: Twój błąd: #.
-erna: [warmly] Twój błąd:
-
-[erna-k36dabf8b]
-zeigt: Niedokładne: #.
-erna: [warmly] Niedokładne było:
-
 [erna-k407f8554]
 zeigt: W partii padł inny ruch: #.
 erna: [warmly] W partii padł inny ruch.
@@ -3710,43 +3702,11 @@ erna: [warmly] Sprawdź szachy i pola ucieczki króla.
 [erna-k68da42df]
 erna: [warmly] Sprawdź, co pozostanie bronione po ruchu.
 
-[erna-k1185c557]
-zeigt: Teraz rywal może bić: #.
-erna: [warmly] Teraz przeciwnik może zbić:
-
-[erna-k2685ec6c]
-zeigt: Teraz grozi szach: #.
-erna: [warmly] Teraz grozi szach:
-
-[erna-k04a57ed9]
-zeigt: Teraz grozi mat: #.
-erna: [warmly] Teraz grozi mat:
-
-[erna-kae0246f3]
-zeigt: Rywal odpowiada mocno: #.
-erna: [warmly] Mocna odpowiedź przeciwnika:
-
-[erna-kd5df49e4]
-zeigt: Nie jest już bronione: #.
-erna: [warmly] Już nie jest bronione:
-
-[erna-kd33d486a]
-zeigt: Możesz odbić: #.
-erna: [warmly] Możesz odbić:
-
-[erna-kad2142c5]
-zeigt: Dzięki temu atakujesz: #.
-erna: [warmly] W ten sposób atakujesz:
-
 [erna-k1c08acde]
 erna: [warmly] Dzięki temu twój król jest bezpieczniejszy.
 
 [erna-k483c7938]
 erna: [warmly] Dzięki temu do gry wchodzi nowa figura.
-
-[erna-k6404f6d8]
-zeigt: Dzięki temu kontrolujesz ważne pole w centrum: #.
-erna: [warmly] W ten sposób kontrolujesz ważne pole w centrum:
 
 [erna-kd2f83ce0]
 erna: [warmly] Hetman daje szacha.
@@ -3787,20 +3747,64 @@ erna: [warmly] Królowi przeszkadzają własne figury, a pozostałe pola są ata
 [erna-kfcea1767]
 erna: [warmly] Każde pole, na które król mógłby uciec, jest atakowane.
 
-[erna-kc3ee1ef8]
-zeigt: Mocne: #.
-erna: [warmly] Mocne:
+[erna-k3e9848cb]
+zeigt: Tu coś poszło nie tak, kochanie: #.
+erna: [warmly] Tu coś poszło nie tak, kochanie.
+
+[erna-k4cbb727d]
+zeigt: Ten był tylko odrobinę obok, kochanie: #.
+erna: [warmly] Ten był tylko odrobinę obok, kochanie.
+
+[erna-kcc694368]
+zeigt: Oj, kochanie, był tam mat, a ty obok: #.
+erna: [warmly] Oj, kochanie, był tam mat, a ty obok.
+
+[erna-kcbcfa272]
+zeigt: Ślicznie, kochanie, ten był naprawdę dobry: #.
+erna: [warmly] Ślicznie, kochanie, ten był naprawdę dobry.
+
+[erna-k503c2967]
+zeigt: Teraz przeciwnik może tu uderzyć: #.
+erna: [warmly] Teraz przeciwnik może tu uderzyć.
+
+[erna-k125e388a]
+zeigt: Teraz przeciwnik może dać ci szacha: #.
+erna: [warmly] Teraz przeciwnik może dać ci szacha.
+
+[erna-k355ae089]
+zeigt: Teraz przeciwnik może dać ci mata: #.
+erna: [warmly] Teraz przeciwnik może dać ci mata.
+
+[erna-k7ca7fc1c]
+zeigt: Przeciwnik ma na to mocną odpowiedź: #.
+erna: [warmly] Przeciwnik ma na to mocną odpowiedź.
+
+[erna-kcbdfbdcc]
+zeigt: Ta figura została bez obrony: #.
+erna: [warmly] Ta figura została bez obrony.
+
+[erna-k2570ce59]
+zeigt: Potem możesz odbić: #.
+erna: [warmly] Potem możesz odbić.
+
+[erna-kc5ed328e]
+zeigt: W ten sposób atakujesz kilka figur naraz: #.
+erna: [warmly] W ten sposób atakujesz kilka figur naraz.
+
+[erna-ka96fa2fc]
+zeigt: Tak trzymasz w garści ważne pole w centrum: #.
+erna: [warmly] Tak trzymasz w garści ważne pole w centrum.
+
+[erna-kbcab71a8]
+zeigt: Tak się to rozwiązuje: #.
+erna: [warmly] Tak się to rozwiązuje.
+
+[erna-kd3125c93]
+zeigt: W książce debiutowej jest tu inny ruch: #.
+erna: [warmly] W książce debiutowej jest tu inny ruch.
 
 [erna-k237aabd3]
 erna: [warmly] W ten sposób karzesz błąd przeciwnika.
-
-[erna-k3ac6ed96]
-zeigt: Lepsze było: #.
-erna: [warmly] Lepsze było:
-
-[erna-k23879c05]
-zeigt: Rozwiązanie: #.
-erna: [warmly] Rozwiązanie:
 
 [erna-k9e182447]
 zeigt: König
@@ -4157,10 +4161,6 @@ erna: [warmly] Twoja pozycja jest teraz wyraźnie gorsza.
 zeigt: Tu opuszczasz główny wariant #.
 erna: [warmly] Tutaj odchodzisz od głównego wariantu.
 
-[erna-k31e4952c]
-zeigt: Teoria gra tutaj: #.
-erna: [warmly] Teoria gra tutaj:
-
 [erna-k7080274b]
 erna: [warmly] Naucz się dalszego ciągu w swoim repertuarze albo w katalogu.
 
@@ -4218,14 +4218,6 @@ theo: [calmly] Tutaj partia odchodzi od linii debiutowej.
 zeigt: W ruchu # była lepsza kontynuacja.
 theo: [calmly] Tutaj była mocniejsza kontynuacja.
 
-[theo-k3e66d487]
-zeigt: Twój błąd: #.
-theo: [calmly] Twój błąd:
-
-[theo-k25190acd]
-zeigt: Niedokładne: #.
-theo: [calmly] Niedokładne było:
-
 [theo-kba6dca46]
 zeigt: W partii padł inny ruch: #.
 theo: [calmly] W partii padł inny ruch.
@@ -4239,43 +4231,11 @@ theo: [calmly] Sprawdź szachy i pola ucieczki króla.
 [theo-k85567f4d]
 theo: [calmly] Sprawdź, co pozostanie bronione po ruchu.
 
-[theo-k639ad009]
-zeigt: Teraz rywal może bić: #.
-theo: [calmly] Teraz przeciwnik może zbić:
-
-[theo-kdffc4972]
-zeigt: Teraz grozi szach: #.
-theo: [calmly] Teraz grozi szach:
-
-[theo-k9481d4c3]
-zeigt: Teraz grozi mat: #.
-theo: [calmly] Teraz grozi mat:
-
-[theo-k0a1e1549]
-zeigt: Rywal odpowiada mocno: #.
-theo: [calmly] Mocna odpowiedź przeciwnika:
-
-[theo-k85915e8a]
-zeigt: Nie jest już bronione: #.
-theo: [calmly] Już nie jest bronione:
-
-[theo-k2a70c2b0]
-zeigt: Możesz odbić: #.
-theo: [calmly] Możesz odbić:
-
-[theo-k6191cfd3]
-zeigt: Dzięki temu atakujesz: #.
-theo: [calmly] W ten sposób atakujesz:
-
 [theo-k17ad1a44]
 theo: [calmly] Dzięki temu twój król jest bezpieczniejszy.
 
 [theo-k54563aa2]
 theo: [calmly] Dzięki temu do gry wchodzi nowa figura.
-
-[theo-k64b58d46]
-zeigt: Dzięki temu kontrolujesz ważne pole w centrum: #.
-theo: [calmly] W ten sposób kontrolujesz ważne pole w centrum:
 
 [theo-kfa006096]
 theo: [calmly] Hetman daje szacha.
@@ -4316,20 +4276,64 @@ theo: [calmly] Królowi przeszkadzają własne figury, a pozostałe pola są ata
 [theo-kcb31ec7d]
 theo: [calmly] Każde pole, na które król mógłby uciec, jest atakowane.
 
-[theo-kec12b756]
-zeigt: Mocne: #.
-theo: [calmly] Mocne:
+[theo-kaf402a76]
+zeigt: Przy tym ruchu coś ci umknęło: #.
+theo: [calmly] Przy tym ruchu coś ci umknęło.
+
+[theo-k825d3abd]
+zeigt: Ten ruch był prawie dobry: #.
+theo: [calmly] Ten ruch był prawie dobry.
+
+[theo-kf636a8c0]
+zeigt: Przy tym ruchu uciekł ci mat: #.
+theo: [calmly] Przy tym ruchu uciekł ci mat.
+
+[theo-k47dfb4dd]
+zeigt: Świetnie wypatrzone: #.
+theo: [calmly] Świetnie wypatrzone.
+
+[theo-kb239f555]
+zeigt: Teraz przeciwnik może tu uderzyć: #.
+theo: [calmly] Teraz przeciwnik może tu uderzyć.
+
+[theo-kb7aa4d4c]
+zeigt: Teraz przeciwnik może dać ci szacha: #.
+theo: [calmly] Teraz przeciwnik może dać ci szacha.
+
+[theo-ka576597f]
+zeigt: Teraz przeciwnik może dać ci mata: #.
+theo: [calmly] Teraz przeciwnik może dać ci mata.
+
+[theo-ke9c8c28a]
+zeigt: Przeciwnik ma na to mocną odpowiedź: #.
+theo: [calmly] Przeciwnik ma na to mocną odpowiedź.
+
+[theo-kcddc11ce]
+zeigt: Ta figura została bez obrony: #.
+theo: [calmly] Ta figura została bez obrony.
+
+[theo-kdb96bfe3]
+zeigt: Potem możesz odbić: #.
+theo: [calmly] Potem możesz odbić.
+
+[theo-kecf5ac70]
+zeigt: W ten sposób atakujesz kilka figur naraz: #.
+theo: [calmly] W ten sposób atakujesz kilka figur naraz.
+
+[theo-kab55e0ae]
+zeigt: Tak trzymasz w garści ważne pole w centrum: #.
+theo: [calmly] Tak trzymasz w garści ważne pole w centrum.
+
+[theo-k2ad6ea3e]
+zeigt: Tak się to rozwiązuje: #.
+theo: [calmly] Tak się to rozwiązuje.
+
+[theo-k2b5c2141]
+zeigt: W książce debiutowej jest tu inny ruch: #.
+theo: [calmly] W książce debiutowej jest tu inny ruch.
 
 [theo-k9622b8e9]
 theo: [calmly] W ten sposób karzesz błąd przeciwnika.
-
-[theo-kd2e28398]
-zeigt: Lepsze było: #.
-theo: [calmly] Lepsze było:
-
-[theo-k8e68f1fb]
-zeigt: Rozwiązanie: #.
-theo: [calmly] Rozwiązanie:
 
 [theo-ke229dd91]
 zeigt: König
@@ -4686,10 +4690,6 @@ theo: [calmly] Twoja pozycja jest teraz wyraźnie gorsza.
 zeigt: Tu opuszczasz główny wariant #.
 theo: [calmly] Tutaj odchodzisz od głównego wariantu.
 
-[theo-k3110933e]
-zeigt: Teoria gra tutaj: #.
-theo: [calmly] Teoria gra tutaj:
-
 [theo-k609e21fd]
 theo: [calmly] Naucz się dalszego ciągu w swoim repertuarze albo w katalogu.
 
@@ -4747,21 +4747,9 @@ fridolin: [dryly] Tutaj partia odchodzi od linii debiutowej.
 zeigt: W ruchu # była lepsza kontynuacja.
 fridolin: [dryly] Tutaj była mocniejsza kontynuacja.
 
-[fridolin-kc6f3325c]
-zeigt: Twój błąd: #.
-fridolin: [dryly] Twój błąd:
-
-[fridolin-kd9c9bdb6]
-zeigt: Niedokładne: #.
-fridolin: [dryly] Niedokładne było:
-
 [fridolin-k562c8825]
 zeigt: W partii padł inny ruch: #.
 fridolin: [dryly] W partii padł inny ruch.
-
-[fridolin-kebe2782c]
-zeigt: Tym ruchem umknął mat: #.
-fridolin: [dryly] W ten sposób przegapiłeś mata.
 
 [fridolin-k8b680e53]
 fridolin: [dryly] Porównaj pola kontrolowane po obu ruchach.
@@ -4772,43 +4760,11 @@ fridolin: [dryly] Sprawdź szachy i pola ucieczki króla.
 [fridolin-kc8bb1c32]
 fridolin: [dryly] Sprawdź, co pozostanie bronione po ruchu.
 
-[fridolin-k9af3b5ba]
-zeigt: Teraz rywal może bić: #.
-fridolin: [dryly] Teraz przeciwnik może zbić:
-
-[fridolin-k7209950b]
-zeigt: Teraz grozi szach: #.
-fridolin: [dryly] Teraz grozi szach:
-
-[fridolin-k8c17b86a]
-zeigt: Teraz grozi mat: #.
-fridolin: [dryly] Teraz grozi mat:
-
-[fridolin-k5d238690]
-zeigt: Rywal odpowiada mocno: #.
-fridolin: [dryly] Mocna odpowiedź przeciwnika:
-
-[fridolin-kbd40cc51]
-zeigt: Nie jest już bronione: #.
-fridolin: [dryly] Już nie jest bronione:
-
-[fridolin-ke3f35d9f]
-zeigt: Możesz odbić: #.
-fridolin: [dryly] Możesz odbić:
-
-[fridolin-k68b50ac4]
-zeigt: Dzięki temu atakujesz: #.
-fridolin: [dryly] W ten sposób atakujesz:
-
 [fridolin-k58eee1cb]
 fridolin: [dryly] Dzięki temu twój król jest bezpieczniejszy.
 
 [fridolin-k1f767ec1]
 fridolin: [dryly] Dzięki temu do gry wchodzi nowa figura.
-
-[fridolin-k07285063]
-zeigt: Dzięki temu kontrolujesz ważne pole w centrum: #.
-fridolin: [dryly] W ten sposób kontrolujesz ważne pole w centrum:
 
 [fridolin-k37791fbf]
 fridolin: [dryly] Hetman daje szacha.
@@ -4849,20 +4805,64 @@ fridolin: [dryly] Królowi przeszkadzają własne figury, a pozostałe pola są 
 [fridolin-k0e87bb1e]
 fridolin: [dryly] Każde pole, na które król mógłby uciec, jest atakowane.
 
-[fridolin-kb14e9987]
-zeigt: Mocne: #.
-fridolin: [dryly] Mocne:
+[fridolin-kef2cb902]
+zeigt: Z tym ruchem trudno się zgodzić: #.
+fridolin: [dryly] Z tym ruchem trudno się zgodzić.
+
+[fridolin-k22f68cfd]
+zeigt: Ten ruch nie był dla mnie dość dokładny: #.
+fridolin: [dryly] Ten ruch nie był dla mnie dość dokładny.
+
+[fridolin-ka6ecd2ce]
+zeigt: Mat był możliwy, a jednak padł ten ruch: #.
+fridolin: [dryly] Mat był możliwy, a jednak padł ten ruch.
+
+[fridolin-k62a0d958]
+zeigt: Tu wypada pochwalić, a to rzadkość: #.
+fridolin: [dryly] Tu wypada pochwalić, a to rzadkość.
+
+[fridolin-k682417ba]
+zeigt: Przeciwnik może teraz tu uderzyć: #.
+fridolin: [dryly] Przeciwnik może teraz tu uderzyć.
+
+[fridolin-k8ed3f8a1]
+zeigt: Przeciwnik może teraz dać szacha: #.
+fridolin: [dryly] Przeciwnik może teraz dać szacha.
+
+[fridolin-kca60ac62]
+zeigt: Przeciwnik może teraz dać mata: #.
+fridolin: [dryly] Przeciwnik może teraz dać mata.
+
+[fridolin-k5ffd1767]
+zeigt: Na to przeciwnik ma mocną odpowiedź: #.
+fridolin: [dryly] Na to przeciwnik ma mocną odpowiedź.
+
+[fridolin-ke2125663]
+zeigt: Ta figura została bez obrony: #.
+fridolin: [dryly] Ta figura została bez obrony.
+
+[fridolin-kf997a9fd]
+zeigt: Potem można odbić: #.
+fridolin: [dryly] Potem można odbić.
+
+[fridolin-k9ff5f0fb]
+zeigt: To atak na kilka figur naraz: #.
+fridolin: [dryly] To atak na kilka figur naraz.
+
+[fridolin-k3dd22c77]
+zeigt: Tak ważne pole w centrum jest pod kontrolą: #.
+fridolin: [dryly] Tak ważne pole w centrum jest pod kontrolą.
+
+[fridolin-k21f2f18f]
+zeigt: Tak się to rozwiązuje: #.
+fridolin: [dryly] Tak się to rozwiązuje.
+
+[fridolin-k32f4b756]
+zeigt: W książce debiutowej jest tu inny ruch: #.
+fridolin: [dryly] W książce debiutowej jest tu inny ruch.
 
 [fridolin-ka8145740]
 fridolin: [dryly] W ten sposób karzesz błąd przeciwnika.
-
-[fridolin-k325c5197]
-zeigt: Lepsze było: #.
-fridolin: [dryly] Lepsze było:
-
-[fridolin-k9204d808]
-zeigt: Rozwiązanie: #.
-fridolin: [dryly] Rozwiązanie:
 
 [fridolin-k626f9cb4]
 zeigt: König
@@ -5219,10 +5219,6 @@ fridolin: [dryly] Twoja pozycja jest teraz wyraźnie gorsza.
 zeigt: Tu opuszczasz główny wariant #.
 fridolin: [dryly] Tutaj odchodzisz od głównego wariantu.
 
-[fridolin-kad8b3b79]
-zeigt: Teoria gra tutaj: #.
-fridolin: [dryly] Teoria gra tutaj:
-
 [fridolin-k37599f84]
 fridolin: [dryly] Naucz się dalszego ciągu w swoim repertuarze albo w katalogu.
 
@@ -5280,14 +5276,6 @@ irina: [coolly] Tutaj partia odchodzi od linii debiutowej.
 zeigt: W ruchu # była lepsza kontynuacja.
 irina: [coolly] Tutaj była mocniejsza kontynuacja.
 
-[irina-k8767fe44]
-zeigt: Twój błąd: #.
-irina: [coolly] Twój błąd:
-
-[irina-k9922e4de]
-zeigt: Niedokładne: #.
-irina: [coolly] Niedokładne było:
-
 [irina-k4025084d]
 zeigt: W partii padł inny ruch: #.
 irina: [coolly] W partii padł inny ruch.
@@ -5301,43 +5289,11 @@ irina: [coolly] Sprawdź szachy i pola ucieczki króla.
 [irina-k44b24bca]
 irina: [coolly] Sprawdź, co pozostanie bronione po ruchu.
 
-[irina-kebb62d02]
-zeigt: Teraz rywal może bić: #.
-irina: [coolly] Teraz przeciwnik może zbić:
-
-[irina-kde1454f3]
-zeigt: Teraz grozi szach: #.
-irina: [coolly] Teraz grozi szach:
-
-[irina-kbb532f02]
-zeigt: Teraz grozi mat: #.
-irina: [coolly] Teraz grozi mat:
-
-[irina-k8deb2728]
-zeigt: Rywal odpowiada mocno: #.
-irina: [coolly] Mocna odpowiedź przeciwnika:
-
-[irina-k8a3a8449]
-zeigt: Nie jest już bronione: #.
-irina: [coolly] Już nie jest bronione:
-
-[irina-k2548ea97]
-zeigt: Możesz odbić: #.
-irina: [coolly] Możesz odbić:
-
-[irina-k9f1ad6cc]
-zeigt: Dzięki temu atakujesz: #.
-irina: [coolly] W ten sposób atakujesz:
-
 [irina-k2aed9d33]
 irina: [coolly] Dzięki temu twój król jest bezpieczniejszy.
 
 [irina-kc26cd119]
 irina: [coolly] Dzięki temu do gry wchodzi nowa figura.
-
-[irina-k5d6646bb]
-zeigt: Dzięki temu kontrolujesz ważne pole w centrum: #.
-irina: [coolly] W ten sposób kontrolujesz ważne pole w centrum:
 
 [irina-kff1ced77]
 irina: [coolly] Hetman daje szacha.
@@ -5378,20 +5334,64 @@ irina: [coolly] Królowi przeszkadzają własne figury, a pozostałe pola są at
 [irina-k962521b6]
 irina: [coolly] Każde pole, na które król mógłby uciec, jest atakowane.
 
-[irina-k1614b9bf]
-zeigt: Mocne: #.
-irina: [coolly] Mocne:
+[irina-k814648fe]
+zeigt: Ten ruch był błędem: #.
+irina: [coolly] Ten ruch był błędem.
+
+[irina-kbb6f2117]
+zeigt: Ten ruch był niedokładny: #.
+irina: [coolly] Ten ruch był niedokładny.
+
+[irina-ke6024e7d]
+zeigt: Mat był na desce, a padł inny ruch: #.
+irina: [coolly] Mat był na desce, a padł inny ruch.
+
+[irina-k357be16c]
+zeigt: Ten ruch był mocny: #.
+irina: [coolly] Ten ruch był mocny.
+
+[irina-kd95ad31a]
+zeigt: Teraz przeciwnik może tu uderzyć: #.
+irina: [coolly] Teraz przeciwnik może tu uderzyć.
+
+[irina-ka9214d91]
+zeigt: Teraz przeciwnik może dać ci szacha: #.
+irina: [coolly] Teraz przeciwnik może dać ci szacha.
+
+[irina-k085884b2]
+zeigt: Teraz przeciwnik może dać ci mata: #.
+irina: [coolly] Teraz przeciwnik może dać ci mata.
+
+[irina-k36b43377]
+zeigt: Przeciwnik ma na to mocną odpowiedź: #.
+irina: [coolly] Przeciwnik ma na to mocną odpowiedź.
+
+[irina-k051042cb]
+zeigt: Ta figura została bez obrony: #.
+irina: [coolly] Ta figura została bez obrony.
+
+[irina-k2cb62f58]
+zeigt: Potem możesz odbić: #.
+irina: [coolly] Potem możesz odbić.
+
+[irina-kf2a6a855]
+zeigt: W ten sposób atakujesz kilka figur naraz: #.
+irina: [coolly] W ten sposób atakujesz kilka figur naraz.
+
+[irina-k5580eed1]
+zeigt: Tak trzymasz w garści ważne pole w centrum: #.
+irina: [coolly] Tak trzymasz w garści ważne pole w centrum.
+
+[irina-k593819c7]
+zeigt: Tak się to rozwiązuje: #.
+irina: [coolly] Tak się to rozwiązuje.
+
+[irina-k51d8762e]
+zeigt: W książce debiutowej jest tu inny ruch: #.
+irina: [coolly] W książce debiutowej jest tu inny ruch.
 
 [irina-kdacaec38]
 irina: [coolly] W ten sposób karzesz błąd przeciwnika.
-
-[irina-k06d36eaf]
-zeigt: Lepsze było: #.
-irina: [coolly] Lepsze było:
-
-[irina-k25685b20]
-zeigt: Rozwiązanie: #.
-irina: [coolly] Rozwiązanie:
 
 [irina-k7d03effc]
 zeigt: König
@@ -5747,10 +5747,6 @@ irina: [coolly] Twoja pozycja jest teraz wyraźnie gorsza.
 [irina-k37b2d7a2]
 zeigt: Tu opuszczasz główny wariant #.
 irina: [coolly] Tutaj odchodzisz od głównego wariantu.
-
-[irina-kdf930f21]
-zeigt: Teoria gra tutaj: #.
-irina: [coolly] Teoria gra tutaj:
 
 [irina-k1835496c]
 irina: [coolly] Naucz się dalszego ciągu w swoim repertuarze albo w katalogu.

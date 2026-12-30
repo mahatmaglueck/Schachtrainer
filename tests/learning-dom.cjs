@@ -2778,10 +2778,12 @@ async function checkReview(w){
    GV.cls[0].unsure=true;window.__uncertain=reviewLesson(0)
   }finally{Object.assign(GV,old)}
  })()`)
- assert.match(w.__capture.kurz,/^Dein Fehler: 1\. Sf3\.$/)
- assert.match(w.__capture.folge,/gedeckt.*Läufer auf c4.*schlagen: 1… dxc4/)
+ assert.equal(w.__capture.kurz,run("T('ana.played.'+coach().id,{move:'1. Sf3'})"))
+ assert.match(w.__capture.folge,/gedeckt.*Läufer auf c4.*zuschlagen: 1… dxc4/)
  assert.doesNotMatch(w.__capture.folge,/zurückschlagen/)
  assert.match(w.__back.folge,/zurückschlagen: bxc4/)
+ // Wer zurückschlagen kann, dessen Figur ist noch gedeckt.
+ assert.doesNotMatch(w.__back.folge,/nicht mehr gedeckt/)
  assert.equal(w.__capture.marks.d5,'hint')
  assert.equal(w.__illegal.marks,undefined)
  assert.equal(w.__uncertain.besser,'')

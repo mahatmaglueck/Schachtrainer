@@ -3136,14 +3136,6 @@ gustav: [warmly] ここで対局は定跡から外れているよ。
 zeigt: 第#手により良い手順がありました。
 gustav: [warmly] ここにはもっと強い続け方があったよ。
 
-[gustav-kd5e15b0a]
-zeigt: あなたのミス：#。
-gustav: [warmly] ミスの手は、
-
-[gustav-ka8bd6b0c]
-zeigt: 不正確な手：#。
-gustav: [warmly] 不正確だった手は、
-
 [gustav-k2608a251]
 zeigt: 実戦では別の手でした：#。
 gustav: [warmly] 実戦では別の手でした。
@@ -3157,43 +3149,11 @@ gustav: [warmly] まず王手と王の逃げ場を確認しよう。
 [gustav-kc56e85c0]
 gustav: [warmly] 指した後も守られている駒を確認しよう。
 
-[gustav-k3a24220a]
-zeigt: 相手は駒を取れます：#。
-gustav: [warmly] 相手が取れるのは、
-
-[gustav-k4e001f10]
-zeigt: 王手のおそれ：#。
-gustav: [warmly] チェックの狙いは、
-
-[gustav-k149dc298]
-zeigt: メイトのおそれ：#。
-gustav: [warmly] メイトの狙いは、
-
-[gustav-k99f49ae7]
-zeigt: 相手の有力な応手：#。
-gustav: [warmly] 相手の強い応手は、
-
-[gustav-kd74c1cbd]
-zeigt: 守りがなくなった駒：#。
-gustav: [warmly] もう守られていないのは、
-
-[gustav-kc8121bcc]
-zeigt: 取り返せます：#。
-gustav: [warmly] 取り返せる手は、
-
-[gustav-kaa332e07]
-zeigt: これで次の駒をねらいます：#。
-gustav: [warmly] これで攻撃するのは、
-
 [gustav-k7ec71e70]
 gustav: [warmly] これで王がより安全になります。
 
 [gustav-k8dc24f52]
 gustav: [warmly] これで新しい駒が活躍します。
-
-[gustav-k3041d071]
-zeigt: これで中央の大事なマスに利きます：#。
-gustav: [warmly] これで押さえる中央の大事なマスは、
 
 [gustav-k274ba54f]
 gustav: [warmly] クイーンがチェックしている。
@@ -3234,20 +3194,64 @@ gustav: [warmly] 自分の駒がじゃまで、残りのマスも攻撃されて
 [gustav-k83d542f6]
 gustav: [warmly] キングが逃げられるマスはすべて攻撃されている。
 
-[gustav-k42a65018]
-zeigt: 強い手：#。
-gustav: [warmly] 強い手は、
+[gustav-k961040fc]
+zeigt: ここで梁がきしんだぞ：#。
+gustav: [warmly] ここで梁がきしんだぞ。
+
+[gustav-kbca405e0]
+zeigt: この手は少し音が外れておった：#。
+gustav: [warmly] この手は少し音が外れておった。
+
+[gustav-k4824f63c]
+zeigt: メイトが呼んでおったのに、こう指したな：#。
+gustav: [warmly] メイトが呼んでおったのに、こう指したな。
+
+[gustav-k76914c2c]
+zeigt: おお、この手は今も美しく響いておる：#。
+gustav: [warmly] おお、この手は今も美しく響いておる。
+
+[gustav-k918e7b96]
+zeigt: これで相手はここで駒を取れます：#。
+gustav: [warmly] これで相手はここで駒を取れます。
+
+[gustav-k2d349fe7]
+zeigt: これで相手は王手をかけられます：#。
+gustav: [warmly] これで相手は王手をかけられます。
+
+[gustav-kb9ff7d5c]
+zeigt: これで相手はチェックメイトにできます：#。
+gustav: [warmly] これで相手はチェックメイトにできます。
+
+[gustav-k6355199a]
+zeigt: 相手には強い返し手があります：#。
+gustav: [warmly] 相手には強い返し手があります。
+
+[gustav-k46ff7d5b]
+zeigt: この駒の守りがなくなりました：#。
+gustav: [warmly] この駒の守りがなくなりました。
+
+[gustav-k99be82d7]
+zeigt: そのあと取り返せます：#。
+gustav: [warmly] そのあと取り返せます。
+
+[gustav-k9904588f]
+zeigt: これで複数の駒を同時にねらえます：#。
+gustav: [warmly] これで複数の駒を同時にねらえます。
+
+[gustav-k9ef96eea]
+zeigt: これで中央の大事なマスを押さえられます：#。
+gustav: [warmly] これで中央の大事なマスを押さえられます。
+
+[gustav-k4ba6c4cb]
+zeigt: こうすれば解けます：#。
+gustav: [warmly] こうすれば解けます。
+
+[gustav-kd80fce42]
+zeigt: 定跡の本では、ここは別の手です：#。
+gustav: [warmly] 定跡の本では、ここは別の手です。
 
 [gustav-k6a4ed1e0]
 gustav: [warmly] 相手のミスをとがめたね。
-
-[gustav-ke910c232]
-zeigt: もっといい手：#。
-gustav: [warmly] もっといい手は、
-
-[gustav-kb64ac5ae]
-zeigt: 答え：#。
-gustav: [warmly] 答えは、
 
 [gustav-k37e541a9]
 zeigt: König
@@ -3604,10 +3608,6 @@ gustav: [warmly] 君の局面は今、はっきり不利だよ。
 zeigt: ここであなたは # の本線から外れます。
 gustav: [warmly] ここで本筋から外れるよ。
 
-[gustav-k8be26689]
-zeigt: 定跡の手：#。
-gustav: [warmly] 定跡の手は、
-
 [gustav-k57061d8c]
 gustav: [warmly] 続きはレパートリーかカタログで学べるよ。
 
@@ -3665,14 +3665,6 @@ erna: [warmly] ここで対局は定跡から外れているよ。
 zeigt: 第#手により良い手順がありました。
 erna: [warmly] ここにはもっと強い続け方があったよ。
 
-[erna-k1f6dfc34]
-zeigt: あなたのミス：#。
-erna: [warmly] ミスの手は、
-
-[erna-k79fba0d2]
-zeigt: 不正確な手：#。
-erna: [warmly] 不正確だった手は、
-
 [erna-ka5e0ce87]
 zeigt: 実戦では別の手でした：#。
 erna: [warmly] 実戦では別の手でした。
@@ -3686,43 +3678,11 @@ erna: [warmly] まず王手と王の逃げ場を確認しよう。
 [erna-ke18304fa]
 erna: [warmly] 指した後も守られている駒を確認しよう。
 
-[erna-k5b9e28d4]
-zeigt: 相手は駒を取れます：#。
-erna: [warmly] 相手が取れるのは、
-
-[erna-kb8eab886]
-zeigt: 王手のおそれ：#。
-erna: [warmly] チェックの狙いは、
-
-[erna-k5d66a71e]
-zeigt: メイトのおそれ：#。
-erna: [warmly] メイトの狙いは、
-
-[erna-kb18ee465]
-zeigt: 相手の有力な応手：#。
-erna: [warmly] 相手の強い応手は、
-
-[erna-kdc209cf3]
-zeigt: 守りがなくなった駒：#。
-erna: [warmly] もう守られていないのは、
-
-[erna-kc23a8706]
-zeigt: 取り返せます：#。
-erna: [warmly] 取り返せる手は、
-
-[erna-k3dfd1179]
-zeigt: これで次の駒をねらいます：#。
-erna: [warmly] これで攻撃するのは、
-
 [erna-keed7905a]
 erna: [warmly] これで王がより安全になります。
 
 [erna-k58a79b58]
 erna: [warmly] これで新しい駒が活躍します。
-
-[erna-kad4506b3]
-zeigt: これで中央の大事なマスに利きます：#。
-erna: [warmly] これで押さえる中央の大事なマスは、
 
 [erna-kc5eee0ed]
 erna: [warmly] クイーンがチェックしている。
@@ -3763,20 +3723,64 @@ erna: [warmly] 自分の駒がじゃまで、残りのマスも攻撃されて�
 [erna-kcf04c81c]
 erna: [warmly] キングが逃げられるマスはすべて攻撃されている。
 
-[erna-k9b5b8f2a]
-zeigt: 強い手：#。
-erna: [warmly] 強い手は、
+[erna-k93ceb8e2]
+zeigt: ここで間違えちゃったのね：#。
+erna: [warmly] ここで間違えちゃったのね。
+
+[erna-k52818ec8]
+zeigt: ほんの少しだけずれちゃったわね：#。
+erna: [warmly] ほんの少しだけずれちゃったわね。
+
+[erna-k274b3f30]
+zeigt: あらまあ、メイトがあったのに通り過ぎちゃったわ：#。
+erna: [warmly] あらまあ、メイトがあったのに通り過ぎちゃったわ。
+
+[erna-k2dcaf5b5]
+zeigt: 上手ねえ、とってもいい手だったわ：#。
+erna: [warmly] 上手ねえ、とってもいい手だったわ。
+
+[erna-k828013f8]
+zeigt: これで相手はここで駒を取れます：#。
+erna: [warmly] これで相手はここで駒を取れます。
+
+[erna-kae4aec01]
+zeigt: これで相手は王手をかけられます：#。
+erna: [warmly] これで相手は王手をかけられます。
+
+[erna-kcb6aadb6]
+zeigt: これで相手はチェックメイトにできます：#。
+erna: [warmly] これで相手はチェックメイトにできます。
+
+[erna-k318ec750]
+zeigt: 相手には強い返し手があります：#。
+erna: [warmly] 相手には強い返し手があります。
+
+[erna-kb53186b9]
+zeigt: この駒の守りがなくなりました：#。
+erna: [warmly] この駒の守りがなくなりました。
+
+[erna-ke25bf3c9]
+zeigt: そのあと取り返せます：#。
+erna: [warmly] そのあと取り返せます。
+
+[erna-k00e84fdd]
+zeigt: これで複数の駒を同時にねらえます：#。
+erna: [warmly] これで複数の駒を同時にねらえます。
+
+[erna-k4a029a60]
+zeigt: これで中央の大事なマスを押さえられます：#。
+erna: [warmly] これで中央の大事なマスを押さえられます。
+
+[erna-kb92c2115]
+zeigt: こうすれば解けます：#。
+erna: [warmly] こうすれば解けます。
+
+[erna-k19e36574]
+zeigt: 定跡の本では、ここは別の手です：#。
+erna: [warmly] 定跡の本では、ここは別の手です。
 
 [erna-k76af1bca]
 erna: [warmly] 相手のミスをとがめたね。
-
-[erna-kac840b08]
-zeigt: もっといい手：#。
-erna: [warmly] もっといい手は、
-
-[erna-kcd537c5c]
-zeigt: 答え：#。
-erna: [warmly] 答えは、
 
 [erna-k9e182447]
 zeigt: König
@@ -4133,10 +4137,6 @@ erna: [warmly] 君の局面は今、はっきり不利だよ。
 zeigt: ここであなたは # の本線から外れます。
 erna: [warmly] ここで本筋から外れるよ。
 
-[erna-ka1052433]
-zeigt: 定跡の手：#。
-erna: [warmly] 定跡の手は、
-
 [erna-kb525037a]
 erna: [warmly] 続きはレパートリーかカタログで学べるよ。
 
@@ -4194,14 +4194,6 @@ theo: [calmly] ここで対局は定跡から外れているよ。
 zeigt: 第#手により良い手順がありました。
 theo: [calmly] ここにはもっと強い続け方があったよ。
 
-[theo-k3dafe712]
-zeigt: あなたのミス：#。
-theo: [calmly] ミスの手は、
-
-[theo-k47348ac4]
-zeigt: 不正確な手：#。
-theo: [calmly] 不正確だった手は、
-
 [theo-kb79f52d9]
 zeigt: 実戦では別の手でした：#。
 theo: [calmly] 実戦では別の手でした。
@@ -4215,43 +4207,11 @@ theo: [calmly] まず王手と王の逃げ場を確認しよう。
 [theo-k05f1c058]
 theo: [calmly] 指した後も守られている駒を確認しよう。
 
-[theo-kc3d26cd2]
-zeigt: 相手は駒を取れます：#。
-theo: [calmly] 相手が取れるのは、
-
-[theo-k3786f5c8]
-zeigt: 王手のおそれ：#。
-theo: [calmly] チェックの狙いは、
-
-[theo-kda9eb2b0]
-zeigt: メイトのおそれ：#。
-theo: [calmly] メイトの狙いは、
-
-[theo-kf9c1009f]
-zeigt: 相手の有力な応手：#。
-theo: [calmly] 相手の強い応手は、
-
-[theo-kf8d39935]
-zeigt: 守りがなくなった駒：#。
-theo: [calmly] もう守られていないのは、
-
-[theo-k704129b4]
-zeigt: 取り返せます：#。
-theo: [calmly] 取り返せる手は、
-
-[theo-k213eb2bf]
-zeigt: これで次の駒をねらいます：#。
-theo: [calmly] これで攻撃するのは、
-
 [theo-k78453bf8]
 theo: [calmly] これで王がより安全になります。
 
 [theo-kb309b71a]
 theo: [calmly] これで新しい駒が活躍します。
-
-[theo-k16fe9bc9]
-zeigt: これで中央の大事なマスに利きます：#。
-theo: [calmly] これで押さえる中央の大事なマスは、
 
 [theo-kcbd16197]
 theo: [calmly] クイーンがチェックしている。
@@ -4292,20 +4252,64 @@ theo: [calmly] 自分の駒がじゃまで、残りのマスも攻撃されて�
 [theo-k3ef7215e]
 theo: [calmly] キングが逃げられるマスはすべて攻撃されている。
 
-[theo-kd2b61070]
-zeigt: 強い手：#。
-theo: [calmly] 強い手は、
+[theo-ka9f828e7]
+zeigt: この手では何か見落としていたね：#。
+theo: [calmly] この手では何か見落としていたね。
+
+[theo-k43d53a32]
+zeigt: この手はあと少しだったね：#。
+theo: [calmly] この手はあと少しだったね。
+
+[theo-k859b0e51]
+zeigt: この手でメイトが逃げちゃった：#。
+theo: [calmly] この手でメイトが逃げちゃった。
+
+[theo-ke35e7342]
+zeigt: これはよく見えていたね：#。
+theo: [calmly] これはよく見えていたね。
+
+[theo-kdf36308e]
+zeigt: これで相手はここで駒を取れます：#。
+theo: [calmly] これで相手はここで駒を取れます。
+
+[theo-kf7071fff]
+zeigt: これで相手は王手をかけられます：#。
+theo: [calmly] これで相手は王手をかけられます。
+
+[theo-kfb5191b4]
+zeigt: これで相手はチェックメイトにできます：#。
+theo: [calmly] これで相手はチェックメイトにできます。
+
+[theo-k8d798f02]
+zeigt: 相手には強い返し手があります：#。
+theo: [calmly] 相手には強い返し手があります。
+
+[theo-k3512cbc3]
+zeigt: この駒の守りがなくなりました：#。
+theo: [calmly] この駒の守りがなくなりました。
+
+[theo-kcb477a2f]
+zeigt: そのあと取り返せます：#。
+theo: [calmly] そのあと取り返せます。
+
+[theo-k4201d287]
+zeigt: これで複数の駒を同時にねらえます：#。
+theo: [calmly] これで複数の駒を同時にねらえます。
+
+[theo-k38deb0e2]
+zeigt: これで中央の大事なマスを押さえられます：#。
+theo: [calmly] これで中央の大事なマスを押さえられます。
+
+[theo-k2d0d7ee3]
+zeigt: こうすれば解けます：#。
+theo: [calmly] こうすれば解けます。
+
+[theo-kcc4bcdba]
+zeigt: 定跡の本では、ここは別の手です：#。
+theo: [calmly] 定跡の本では、ここは別の手です。
 
 [theo-kea764668]
 theo: [calmly] 相手のミスをとがめたね。
-
-[theo-kb341a4ba]
-zeigt: もっといい手：#。
-theo: [calmly] もっといい手は、
-
-[theo-kf3ded9a6]
-zeigt: 答え：#。
-theo: [calmly] 答えは、
 
 [theo-ke229dd91]
 zeigt: König
@@ -4662,10 +4666,6 @@ theo: [calmly] 君の局面は今、はっきり不利だよ。
 zeigt: ここであなたは # の本線から外れます。
 theo: [calmly] ここで本筋から外れるよ。
 
-[theo-ke9f48781]
-zeigt: 定跡の手：#。
-theo: [calmly] 定跡の手は、
-
 [theo-ka8874644]
 theo: [calmly] 続きはレパートリーかカタログで学べるよ。
 
@@ -4723,21 +4723,9 @@ fridolin: [dryly] ここで対局は定跡から外れているよ。
 zeigt: 第#手により良い手順がありました。
 fridolin: [dryly] ここにはもっと強い続け方があったよ。
 
-[fridolin-k2cf81177]
-zeigt: あなたのミス：#。
-fridolin: [dryly] ミスの手は、
-
-[fridolin-k7f5a88cf]
-zeigt: 不正確な手：#。
-fridolin: [dryly] 不正確だった手は、
-
 [fridolin-k3faa6214]
 zeigt: 実戦では別の手でした：#。
 fridolin: [dryly] 実戦では別の手でした。
-
-[fridolin-keaa3170d]
-zeigt: この手でメイトを逃しました：#。
-fridolin: [dryly] これでメイトを逃してしまったね。
 
 [fridolin-kba1e1357]
 fridolin: [dryly] 両方の手で利くマスを比べよう。
@@ -4748,43 +4736,11 @@ fridolin: [dryly] まず王手と王の逃げ場を確認しよう。
 [fridolin-kd7ad5f31]
 fridolin: [dryly] 指した後も守られている駒を確認しよう。
 
-[fridolin-k82d9ef39]
-zeigt: 相手は駒を取れます：#。
-fridolin: [dryly] 相手が取れるのは、
-
-[fridolin-k8e021359]
-zeigt: 王手のおそれ：#。
-fridolin: [dryly] チェックの狙いは、
-
-[fridolin-k11aa56b3]
-zeigt: メイトのおそれ：#。
-fridolin: [dryly] メイトの狙いは、
-
-[fridolin-kd485581a]
-zeigt: 相手の有力な応手：#。
-fridolin: [dryly] 相手の強い応手は、
-
-[fridolin-k8ea019aa]
-zeigt: 守りがなくなった駒：#。
-fridolin: [dryly] もう守られていないのは、
-
-[fridolin-kbf7dfe39]
-zeigt: 取り返せます：#。
-fridolin: [dryly] 取り返せる手は、
-
-[fridolin-ke642fea2]
-zeigt: これで次の駒をねらいます：#。
-fridolin: [dryly] これで攻撃するのは、
-
 [fridolin-k8411f8bd]
 fridolin: [dryly] これで王がより安全になります。
 
 [fridolin-k81bd1441]
 fridolin: [dryly] これで新しい駒が活躍します。
-
-[fridolin-kb9ec10f4]
-zeigt: これで中央の大事なマスに利きます：#。
-fridolin: [dryly] これで押さえる中央の大事なマスは、
 
 [fridolin-kee704b88]
 fridolin: [dryly] クイーンがチェックしている。
@@ -4825,20 +4781,64 @@ fridolin: [dryly] 自分の駒がじゃまで、残りのマスも攻撃され�
 [fridolin-k2606222b]
 fridolin: [dryly] キングが逃げられるマスはすべて攻撃されている。
 
-[fridolin-k85adc88b]
-zeigt: 強い手：#。
-fridolin: [dryly] 強い手は、
+[fridolin-kec367f9c]
+zeigt: この手には賛成できませんでした：#。
+fridolin: [dryly] この手には賛成できませんでした。
+
+[fridolin-kcef6b897]
+zeigt: この手は、私には正確さが足りません：#。
+fridolin: [dryly] この手は、私には正確さが足りません。
+
+[fridolin-kb1146eb7]
+zeigt: メイトが可能でしたが、こう指されました：#。
+fridolin: [dryly] メイトが可能でしたが、こう指されました。
+
+[fridolin-kdcf13921]
+zeigt: ここは褒めねばなりません。珍しいことですが：#。
+fridolin: [dryly] ここは褒めねばなりません。珍しいことですが。
+
+[fridolin-k8c9f8dd0]
+zeigt: お相手はここで駒を取れます：#。
+fridolin: [dryly] お相手はここで駒を取れます。
+
+[fridolin-k54d30579]
+zeigt: お相手は王手をかけられます：#。
+fridolin: [dryly] お相手は王手をかけられます。
+
+[fridolin-kf13a544e]
+zeigt: お相手はチェックメイトにできます：#。
+fridolin: [dryly] お相手はチェックメイトにできます。
+
+[fridolin-k6f7b1c49]
+zeigt: お相手には強い返し手があります：#。
+fridolin: [dryly] お相手には強い返し手があります。
+
+[fridolin-k2afbf522]
+zeigt: この駒の守りがなくなりました：#。
+fridolin: [dryly] この駒の守りがなくなりました。
+
+[fridolin-kb4ba7292]
+zeigt: そのあとお取り返しになれます：#。
+fridolin: [dryly] そのあとお取り返しになれます。
+
+[fridolin-k9c3f7639]
+zeigt: これで複数の駒を同時にねらえますね：#。
+fridolin: [dryly] これで複数の駒を同時にねらえますね。
+
+[fridolin-kf670b5c2]
+zeigt: これで中央の大事なマスを押さえましたね：#。
+fridolin: [dryly] これで中央の大事なマスを押さえましたね。
+
+[fridolin-kb0eaccf4]
+zeigt: こうすれば解けます：#。
+fridolin: [dryly] こうすれば解けます。
+
+[fridolin-k11726b8d]
+zeigt: 定跡の本では、ここは別の手です：#。
+fridolin: [dryly] 定跡の本では、ここは別の手です。
 
 [fridolin-k4299ba0f]
 fridolin: [dryly] 相手のミスをとがめたね。
-
-[fridolin-k25117bdf]
-zeigt: もっといい手：#。
-fridolin: [dryly] もっといい手は、
-
-[fridolin-k0079c227]
-zeigt: 答え：#。
-fridolin: [dryly] 答えは、
 
 [fridolin-k626f9cb4]
 zeigt: König
@@ -5195,10 +5195,6 @@ fridolin: [dryly] 君の局面は今、はっきり不利だよ。
 zeigt: ここであなたは # の本線から外れます。
 fridolin: [dryly] ここで本筋から外れるよ。
 
-[fridolin-k2dfad0e4]
-zeigt: 定跡の手：#。
-fridolin: [dryly] 定跡の手は、
-
 [fridolin-k3a2654f3]
 fridolin: [dryly] 続きはレパートリーかカタログで学べるよ。
 
@@ -5256,14 +5252,6 @@ irina: [coolly] ここで対局は定跡から外れているよ。
 zeigt: 第#手により良い手順がありました。
 irina: [coolly] ここにはもっと強い続け方があったよ。
 
-[irina-k89437c7f]
-zeigt: あなたのミス：#。
-irina: [coolly] ミスの手は、
-
-[irina-k253854c7]
-zeigt: 不正確な手：#。
-irina: [coolly] 不正確だった手は、
-
 [irina-k8beff4bc]
 zeigt: 実戦では別の手でした：#。
 irina: [coolly] 実戦では別の手でした。
@@ -5277,43 +5265,11 @@ irina: [coolly] まず王手と王の逃げ場を確認しよう。
 [irina-k2d079969]
 irina: [coolly] 指した後も守られている駒を確認しよう。
 
-[irina-ke34563c1]
-zeigt: 相手は駒を取れます：#。
-irina: [coolly] 相手が取れるのは、
-
-[irina-ked30c611]
-zeigt: 王手のおそれ：#。
-irina: [coolly] チェックの狙いは、
-
-[irina-kdebd5f8b]
-zeigt: メイトのおそれ：#。
-irina: [coolly] メイトの狙いは、
-
-[irina-ka4a5a4b2]
-zeigt: 相手の有力な応手：#。
-irina: [coolly] 相手の強い応手は、
-
-[irina-ke453ee42]
-zeigt: 守りがなくなった駒：#。
-irina: [coolly] もう守られていないのは、
-
-[irina-k716a6581]
-zeigt: 取り返せます：#。
-irina: [coolly] 取り返せる手は、
-
-[irina-k8f830dfa]
-zeigt: これで次の駒をねらいます：#。
-irina: [coolly] これで攻撃するのは、
-
 [irina-k7d9a3cc5]
 irina: [coolly] これで王がより安全になります。
 
 [irina-kce3dbb09]
 irina: [coolly] これで新しい駒が活躍します。
-
-[irina-k93eef76c]
-zeigt: これで中央の大事なマスに利きます：#。
-irina: [coolly] これで押さえる中央の大事なマスは、
 
 [irina-ka4bbabb0]
 irina: [coolly] クイーンがチェックしている。
@@ -5354,20 +5310,64 @@ irina: [coolly] 自分の駒がじゃまで、残りのマスも攻撃されて�
 [irina-kfc6adbd3]
 irina: [coolly] キングが逃げられるマスはすべて攻撃されている。
 
-[irina-k9f2b1e03]
-zeigt: 強い手：#。
-irina: [coolly] 強い手は、
+[irina-k0cd59d7a]
+zeigt: この手はミスだった：#。
+irina: [coolly] この手はミスだった。
+
+[irina-kc2e5d0ff]
+zeigt: この手は不正確だった：#。
+irina: [coolly] この手は不正確だった。
+
+[irina-kbb2cf639]
+zeigt: メイトがあった。指さなかった：#。
+irina: [coolly] メイトがあった。指さなかった。
+
+[irina-kc60a2f26]
+zeigt: この手は強かった：#。
+irina: [coolly] この手は強かった。
+
+[irina-kd122b879]
+zeigt: これで相手はここで駒を取れます：#。
+irina: [coolly] これで相手はここで駒を取れます。
+
+[irina-kaa3be1f0]
+zeigt: これで相手は王手をかけられます：#。
+irina: [coolly] これで相手は王手をかけられます。
+
+[irina-k3cbc9fc1]
+zeigt: これで相手はチェックメイトにできます：#。
+irina: [coolly] これで相手はチェックメイトにできます。
+
+[irina-k25cd85e3]
+zeigt: 相手には強い返し手があります：#。
+irina: [coolly] 相手には強い返し手があります。
+
+[irina-k85770faa]
+zeigt: この駒の守りがなくなりました：#。
+irina: [coolly] この駒の守りがなくなりました。
+
+[irina-k65b3af62]
+zeigt: そのあと取り返せます：#。
+irina: [coolly] そのあと取り返せます。
+
+[irina-kfb4f8d06]
+zeigt: これで複数の駒を同時にねらえます：#。
+irina: [coolly] これで複数の駒を同時にねらえます。
+
+[irina-k8f754a21]
+zeigt: これで中央の大事なマスを押さえられます：#。
+irina: [coolly] これで中央の大事なマスを押さえられます。
+
+[irina-k08d130ac]
+zeigt: こうすれば解けます：#。
+irina: [coolly] こうすれば解けます。
+
+[irina-kce2e3205]
+zeigt: 定跡の本では、ここは別の手です：#。
+irina: [coolly] 定跡の本では、ここは別の手です。
 
 [irina-k8d270cf7]
 irina: [coolly] 相手のミスをとがめたね。
-
-[irina-k69ff1107]
-zeigt: もっといい手：#。
-irina: [coolly] もっといい手は、
-
-[irina-kc970075f]
-zeigt: 答え：#。
-irina: [coolly] 答えは、
 
 [irina-k7d03effc]
 zeigt: König
@@ -5723,10 +5723,6 @@ irina: [coolly] 君の局面は今、はっきり不利だよ。
 [irina-k10a99145]
 zeigt: ここであなたは # の本線から外れます。
 irina: [coolly] ここで本筋から外れるよ。
-
-[irina-k75b1c41c]
-zeigt: 定跡の手：#。
-irina: [coolly] 定跡の手は、
 
 [irina-k3c5a874b]
 irina: [coolly] 続きはレパートリーかカタログで学べるよ。

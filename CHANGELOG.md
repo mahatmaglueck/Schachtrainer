@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.39 – 2026-12-30
+
+- **Auch in der Analyse reden die Trainer natürlicher**: Zu einem Fehler, einem ungenauen Zug, einem verpassten Matt und einem starken Zug hat jeder Trainer eigene Sätze, in allen elf Sprachen. Alle übrigen Sätze sind jetzt ganze Sätze.
+- „Nicht mehr gedeckt“ steht nur noch da, wenn es stimmt. Bisher kam der Hinweis auch, wenn du gleich zurückschlagen konntest.
+- Die neuen Sätze sind noch nicht aufgenommen. Bis dahin liest du den neuen Satz und hörst den bisherigen mit demselben Sinn.
+
 ## 1.95.38 – 2026-12-30
 
 - **Die Trainer reden auch in der Partie natürlicher**: Bei einem Fehler sagt der Trainer jetzt, was wirklich passiert: Eine Figur steht ungedeckt, dir droht Matt oder du hättest selbst mattsetzen können. Lässt sich nichts zeigen, bleibt er allgemein und behauptet nichts.

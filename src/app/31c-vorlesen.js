@@ -236,7 +236,17 @@ const VL_ENG = LANG === 'zh' || LANG === 'ja',
 const VL_LUECKE =
   LANG === 'de'
     ? []
-    : ['kn.suche.r', 'kn.frieden.r', 'kn.wache.r', 'audit.lost', 'why.fork', 'na.bridge']
+    : [
+        'kn.suche.r',
+        'kn.frieden.r',
+        'kn.wache.r',
+        'audit.lost',
+        'why.fork',
+        'ana.lost',
+        'ana.fork',
+        'ana.fork.fridolin',
+        'na.bridge',
+      ]
         .map(k => T(k).split(/ ?\{s\}/)[0])
         .concat(['Hier verlässt du die Hauptvariante {0}.', 'Finde den Theoriezug ({0}).'].map(trRaw))
         .map(t => {
@@ -251,7 +261,10 @@ function vlNorm(t) {
     if (!VL_ENG || n.length > 1)
       t = VL_ENG ? t.split(n).join('#') : t.replace(new RegExp('(^|\\P{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '$1#');
   t = t
-    .replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./, '$1: #.')
+    .replace(
+      /(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie)(?: gleich mehrere Figuren)? an|nicht mehr gedeckt): [^.]+\./,
+      '$1: #.',
+    )
     .replace(/(die Hauptvariante) [^.]+\./, '$1 #.')
     .replace(/(den Theoriezug) \([^)]+\)/, '$1 (#)');
   // Gegner aus eigenen Partien heißen beliebig
@@ -362,9 +375,17 @@ function vlOhne(t, name) {
 // Unterscheiden sich zwei Sätze nur im Feld, gilt für den zweiten der genaue Wortlaut (vlGenau). Der wird deshalb zuerst gesucht.
 const vlGenau = (who, t) => vlTeil(who, '=' + vlDicht(t));
 const vlHas = (who, t) => [vlGenau(who, t), vlKey(who, t)].find(k => VL_FILES[k]) || '';
+// Neue Sätze, zu denen es die Aufnahme noch nicht gibt: neu → der alte Satz mit demselben Sinn.
+const VL_ALT = new Map();
+function vlAlt(neu, alt) {
+  if (VL_ALT.size > 200) VL_ALT.clear();
+  VL_ALT.set(zAnrede(neu), zAnrede(alt));
+  return neu;
+}
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
 // Mit miss sammelt die Suche statt dessen alle Sätze ohne Aufnahme (tests/stimmen-waechter.cjs).
 function vlFind(who, t, miss) {
+  if (!miss) for (const [neu, alt] of VL_ALT) if (t.includes(neu) && !vlHas(who, neu)) t = t.replace(neu, () => alt);
   const me = hjName(),
     L = vlSaetze(t)
       .map(x => x.trim())
@@ -462,9 +483,12 @@ function vlRead(el) {
     // Von der Lösung nur den ersten Zug: „Besser war: 23. Sf6+.“
     if (x.matches('.zbt')) {
       const a = x.firstChild.textContent,
-        w = a === (trS('Besser') || 'Besser') ? 'vl.besser' : a === (trS('Lösung') || 'Lösung') ? 'vl.loesung' : '',
+        besser = a === (trS('Besser') || 'Besser'),
         m = /^(?:\d+[.…] )?\S+/.exec(x.lastChild.textContent.trim());
-      return w && m ? T(w, { m: m[0] }) : '';
+      if (!m || !(besser || a === (trS('Lösung') || 'Lösung'))) return '';
+      const zug = { m: m[0] },
+        alt = T('vl.besser', zug);
+      return besser ? vlAlt(tnOder('pa.besser', zug.m, alt, zug.m), alt) : ana('loesung', zug);
     }
     const c = x.cloneNode(true);
     c.querySelectorAll('[data-still]').forEach(e => e.remove());

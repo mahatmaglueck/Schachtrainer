@@ -3160,14 +3160,6 @@ gustav: [warmly] 这盘棋在这里偏离了开局变例。
 zeigt: 第#回合有更强的走法。
 gustav: [warmly] 这里有更强的走法。
 
-[gustav-kb7ae29ac]
-zeigt: 你的失误：#。
-gustav: [warmly] 你的失误：
-
-[gustav-ka38ecdd0]
-zeigt: 不够精确：#。
-gustav: [warmly] 不够精确的是：
-
 [gustav-kec3e3373]
 zeigt: 实战中走的是另一步：#。
 gustav: [warmly] 实战中走的是另一步。
@@ -3181,43 +3173,11 @@ gustav: [warmly] 先看将军和王的逃格。
 [gustav-ka4f36187]
 gustav: [warmly] 走前先看走后还有哪些保护。
 
-[gustav-k45f7f668]
-zeigt: 现在对手可以吃子：#。
-gustav: [warmly] 现在对手可以吃：
-
-[gustav-ka0264335]
-zeigt: 现在面临将军：#。
-gustav: [warmly] 现在有将军的威胁：
-
-[gustav-k00384d54]
-zeigt: 现在面临将杀：#。
-gustav: [warmly] 现在有将死的威胁：
-
-[gustav-k0bfddbff]
-zeigt: 对手的强力应对：#。
-gustav: [warmly] 对手的强力回应：
-
-[gustav-k37498b0a]
-zeigt: 失去保护：#。
-gustav: [warmly] 不再受保护的是：
-
-[gustav-k0630c8ea]
-zeigt: 你可以回吃：#。
-gustav: [warmly] 你可以吃回来：
-
-[gustav-kffa0347d]
-zeigt: 这样同时攻击：#。
-gustav: [warmly] 这样你就攻击了：
-
 [gustav-k0dad8c6a]
 gustav: [warmly] 这样你的王更安全。
 
 [gustav-ke5992d40]
 gustav: [warmly] 这样又出动了一个棋子。
-
-[gustav-k01800cdc]
-zeigt: 这样控制了中心的重要格子：#。
-gustav: [warmly] 这样你就控制了重要的中心格：
 
 [gustav-k297144c6]
 gustav: [warmly] 后将军。
@@ -3258,20 +3218,64 @@ gustav: [warmly] 王被自己的棋子挡住，其余的格子都被攻击着。
 [gustav-k5294a6a9]
 gustav: [warmly] 王能逃去的每个格子都被攻击着。
 
-[gustav-k6c5fc49f]
-zeigt: 好棋：#。
-gustav: [warmly] 好棋：
+[gustav-kce5a8bfc]
+zeigt: 就是这里，房梁嘎吱响了：#。
+gustav: [warmly] 就是这里，房梁嘎吱响了。
+
+[gustav-ka949a55a]
+zeigt: 这步听着有点走调：#。
+gustav: [warmly] 这步听着有点走调。
+
+[gustav-k0b36a379]
+zeigt: 将杀在喊你，你却这样走了：#。
+gustav: [warmly] 将杀在喊你，你却这样走了。
+
+[gustav-k87c62d1e]
+zeigt: 哦，这步到现在还余音绕梁：#。
+gustav: [warmly] 哦，这步到现在还余音绕梁。
+
+[gustav-kcd06577b]
+zeigt: 现在对手可以在这里吃子：#。
+gustav: [warmly] 现在对手可以在这里吃子。
+
+[gustav-k85ee88cd]
+zeigt: 现在对手可以将你的军：#。
+gustav: [warmly] 现在对手可以将你的军。
+
+[gustav-k9b1b31a8]
+zeigt: 现在对手可以将死你：#。
+gustav: [warmly] 现在对手可以将死你。
+
+[gustav-k640a9f63]
+zeigt: 对此，对手有一步强应：#。
+gustav: [warmly] 对此，对手有一步强应。
+
+[gustav-k7348e537]
+zeigt: 这个棋子因此失去了保护：#。
+gustav: [warmly] 这个棋子因此失去了保护。
+
+[gustav-ka0c9dcf7]
+zeigt: 之后你可以吃回来：#。
+gustav: [warmly] 之后你可以吃回来。
+
+[gustav-k5efb55df]
+zeigt: 这样你同时攻击好几个棋子：#。
+gustav: [warmly] 这样你同时攻击好几个棋子。
+
+[gustav-k874f4a4d]
+zeigt: 这样你就控制了中心的重要格子：#。
+gustav: [warmly] 这样你就控制了中心的重要格子。
+
+[gustav-k551d407c]
+zeigt: 这样就能解开：#。
+gustav: [warmly] 这样就能解开。
+
+[gustav-ke5b9bbff]
+zeigt: 开局书上这里走的是另一步：#。
+gustav: [warmly] 开局书上这里走的是另一步。
 
 [gustav-k2f8a60b7]
 gustav: [warmly] 这样就惩罚了对手的失误。
-
-[gustav-k28bbd2c2]
-zeigt: 更好的是：#。
-gustav: [warmly] 更好的是：
-
-[gustav-kc19bca9f]
-zeigt: 答案：#。
-gustav: [warmly] 答案是：
 
 [gustav-k37e541a9]
 zeigt: König
@@ -3628,10 +3632,6 @@ gustav: [warmly] 你的局面现在明显更差。
 zeigt: 你在这里离开了 # 的主线。
 gustav: [warmly] 你在这里离开了主变。
 
-[gustav-k0d51356e]
-zeigt: 理论着法是：#。
-gustav: [warmly] 理论着法是：
-
 [gustav-k8a3c4040]
 gustav: [warmly] 在你的开局库或目录里学习后续着法。
 
@@ -3689,14 +3689,6 @@ erna: [warmly] 这盘棋在这里偏离了开局变例。
 zeigt: 第#回合有更强的走法。
 erna: [warmly] 这里有更强的走法。
 
-[erna-kcb01c002]
-zeigt: 你的失误：#。
-erna: [warmly] 你的失误：
-
-[erna-k0358043e]
-zeigt: 不够精确：#。
-erna: [warmly] 不够精确的是：
-
 [erna-k27318cf5]
 zeigt: 实战中走的是另一步：#。
 erna: [warmly] 实战中走的是另一步。
@@ -3710,43 +3702,11 @@ erna: [warmly] 先看将军和王的逃格。
 [erna-kd3519539]
 erna: [warmly] 走前先看走后还有哪些保护。
 
-[erna-kbf0e65e2]
-zeigt: 现在对手可以吃子：#。
-erna: [warmly] 现在对手可以吃：
-
-[erna-kdf7e755b]
-zeigt: 现在面临将军：#。
-erna: [warmly] 现在有将军的威胁：
-
-[erna-k18d37fee]
-zeigt: 现在面临将杀：#。
-erna: [warmly] 现在有将死的威胁：
-
-[erna-kaa914939]
-zeigt: 对手的强力应对：#。
-erna: [warmly] 对手的强力回应：
-
-[erna-kd5b2290c]
-zeigt: 失去保护：#。
-erna: [warmly] 不再受保护的是：
-
-[erna-k33f370ec]
-zeigt: 你可以回吃：#。
-erna: [warmly] 你可以吃回来：
-
-[erna-k5dacb1f3]
-zeigt: 这样同时攻击：#。
-erna: [warmly] 这样你就攻击了：
-
 [erna-k4be30e78]
 erna: [warmly] 这样你的王更安全。
 
 [erna-kdf0174ae]
 erna: [warmly] 这样又出动了一个棋子。
-
-[erna-k33863dca]
-zeigt: 这样控制了中心的重要格子：#。
-erna: [warmly] 这样你就控制了重要的中心格：
 
 [erna-k8d7677dc]
 erna: [warmly] 后将军。
@@ -3787,20 +3747,64 @@ erna: [warmly] 王被自己的棋子挡住，其余的格子都被攻击着。
 [erna-k80de444b]
 erna: [warmly] 王能逃去的每个格子都被攻击着。
 
-[erna-k31454419]
-zeigt: 好棋：#。
-erna: [warmly] 好棋：
+[erna-kec47fc8a]
+zeigt: 孩子，这里你走错了：#。
+erna: [warmly] 孩子，这里你走错了。
+
+[erna-k1eaf5f0b]
+zeigt: 孩子，这步只偏了一点点：#。
+erna: [warmly] 孩子，这步只偏了一点点。
+
+[erna-k7daf9d26]
+zeigt: 哎呀孩子，有个将杀，你走过去了：#。
+erna: [warmly] 哎呀孩子，有个将杀，你走过去了。
+
+[erna-k3fc11d9f]
+zeigt: 做得好，孩子，这步真棒：#。
+erna: [warmly] 做得好，孩子，这步真棒。
+
+[erna-k4bbbb8d9]
+zeigt: 现在对手可以在这里吃子：#。
+erna: [warmly] 现在对手可以在这里吃子。
+
+[erna-k2097163f]
+zeigt: 现在对手可以将你的军：#。
+erna: [warmly] 现在对手可以将你的军。
+
+[erna-k49ec6aa6]
+zeigt: 现在对手可以将死你：#。
+erna: [warmly] 现在对手可以将死你。
+
+[erna-k73f14409]
+zeigt: 对此，对手有一步强应：#。
+erna: [warmly] 对此，对手有一步强应。
+
+[erna-kd9ea7d51]
+zeigt: 这个棋子因此失去了保护：#。
+erna: [warmly] 这个棋子因此失去了保护。
+
+[erna-k25246369]
+zeigt: 之后你可以吃回来：#。
+erna: [warmly] 之后你可以吃回来。
+
+[erna-keda6df89]
+zeigt: 这样你同时攻击好几个棋子：#。
+erna: [warmly] 这样你同时攻击好几个棋子。
+
+[erna-k6a56961b]
+zeigt: 这样你就控制了中心的重要格子：#。
+erna: [warmly] 这样你就控制了中心的重要格子。
+
+[erna-ke269a16a]
+zeigt: 这样就能解开：#。
+erna: [warmly] 这样就能解开。
+
+[erna-kb7fe2cc1]
+zeigt: 开局书上这里走的是另一步：#。
+erna: [warmly] 开局书上这里走的是另一步。
 
 [erna-k0dd518fd]
 erna: [warmly] 这样就惩罚了对手的失误。
-
-[erna-kd435cd50]
-zeigt: 更好的是：#。
-erna: [warmly] 更好的是：
-
-[erna-kfb21276d]
-zeigt: 答案：#。
-erna: [warmly] 答案是：
 
 [erna-k9e182447]
 zeigt: König
@@ -4157,10 +4161,6 @@ erna: [warmly] 你的局面现在明显更差。
 zeigt: 你在这里离开了 # 的主线。
 erna: [warmly] 你在这里离开了主变。
 
-[erna-k63796544]
-zeigt: 理论着法是：#。
-erna: [warmly] 理论着法是：
-
 [erna-kdef9245e]
 erna: [warmly] 在你的开局库或目录里学习后续着法。
 
@@ -4218,14 +4218,6 @@ theo: [calmly] 这盘棋在这里偏离了开局变例。
 zeigt: 第#回合有更强的走法。
 theo: [calmly] 这里有更强的走法。
 
-[theo-k931cc174]
-zeigt: 你的失误：#。
-theo: [calmly] 你的失误：
-
-[theo-k717c1338]
-zeigt: 不够精确：#。
-theo: [calmly] 不够精确的是：
-
 [theo-k1b7e568b]
 zeigt: 实战中走的是另一步：#。
 theo: [calmly] 实战中走的是另一步。
@@ -4239,43 +4231,11 @@ theo: [calmly] 先看将军和王的逃格。
 [theo-k3e97433f]
 theo: [calmly] 走前先看走后还有哪些保护。
 
-[theo-kb53ebbb0]
-zeigt: 现在对手可以吃子：#。
-theo: [calmly] 现在对手可以吃：
-
-[theo-kc5dca3dd]
-zeigt: 现在面临将军：#。
-theo: [calmly] 现在有将军的威胁：
-
-[theo-k9367ee7c]
-zeigt: 现在面临将杀：#。
-theo: [calmly] 现在有将死的威胁：
-
-[theo-k974f96a7]
-zeigt: 对手的强力应对：#。
-theo: [calmly] 对手的强力回应：
-
-[theo-kb753ec12]
-zeigt: 失去保护：#。
-theo: [calmly] 不再受保护的是：
-
-[theo-k6ee7bd92]
-zeigt: 你可以回吃：#。
-theo: [calmly] 你可以吃回来：
-
-[theo-k178219f5]
-zeigt: 这样同时攻击：#。
-theo: [calmly] 这样你就攻击了：
-
 [theo-kd98a5522]
 theo: [calmly] 这样你的王更安全。
 
 [theo-k32ec1f88]
 theo: [calmly] 这样又出动了一个棋子。
-
-[theo-kacf23444]
-zeigt: 这样控制了中心的重要格子：#。
-theo: [calmly] 这样你就控制了重要的中心格：
 
 [theo-k0cca193e]
 theo: [calmly] 后将军。
@@ -4316,20 +4276,64 @@ theo: [calmly] 王被自己的棋子挡住，其余的格子都被攻击着。
 [theo-kb7bf0b01]
 theo: [calmly] 王能逃去的每个格子都被攻击着。
 
-[theo-kf7403b17]
-zeigt: 好棋：#。
-theo: [calmly] 好棋：
+[theo-k05f6e29e]
+zeigt: 走这步时你漏看了什么：#。
+theo: [calmly] 走这步时你漏看了什么。
+
+[theo-k0acc471f]
+zeigt: 这步差一点就对了：#。
+theo: [calmly] 这步差一点就对了。
+
+[theo-kd0c0fa6c]
+zeigt: 走这步时，一个将杀溜走了：#。
+theo: [calmly] 走这步时，一个将杀溜走了。
+
+[theo-k59cdbeed]
+zeigt: 这步你看得真准：#。
+theo: [calmly] 这步你看得真准。
+
+[theo-k7d0552a3]
+zeigt: 现在对手可以在这里吃子：#。
+theo: [calmly] 现在对手可以在这里吃子。
+
+[theo-kaae5b955]
+zeigt: 现在对手可以将你的军：#。
+theo: [calmly] 现在对手可以将你的军。
+
+[theo-kbf20cc60]
+zeigt: 现在对手可以将死你：#。
+theo: [calmly] 现在对手可以将死你。
+
+[theo-ke127848b]
+zeigt: 对此，对手有一步强应：#。
+theo: [calmly] 对此，对手有一步强应。
+
+[theo-kfb372b8f]
+zeigt: 这个棋子因此失去了保护：#。
+theo: [calmly] 这个棋子因此失去了保护。
+
+[theo-ka883068f]
+zeigt: 之后你可以吃回来：#。
+theo: [calmly] 之后你可以吃回来。
+
+[theo-k8d14b937]
+zeigt: 这样你同时攻击好几个棋子：#。
+theo: [calmly] 这样你同时攻击好几个棋子。
+
+[theo-k123120e5]
+zeigt: 这样你就控制了中心的重要格子：#。
+theo: [calmly] 这样你就控制了中心的重要格子。
+
+[theo-k177b1a64]
+zeigt: 这样就能解开：#。
+theo: [calmly] 这样就能解开。
+
+[theo-k1afe8b17]
+zeigt: 开局书上这里走的是另一步：#。
+theo: [calmly] 开局书上这里走的是另一步。
 
 [theo-ke65926ff]
 theo: [calmly] 这样就惩罚了对手的失误。
-
-[theo-k06b0b08a]
-zeigt: 更好的是：#。
-theo: [calmly] 更好的是：
-
-[theo-k345b0fd7]
-zeigt: 答案：#。
-theo: [calmly] 答案是：
 
 [theo-ke229dd91]
 zeigt: König
@@ -4686,10 +4690,6 @@ theo: [calmly] 你的局面现在明显更差。
 zeigt: 你在这里离开了 # 的主线。
 theo: [calmly] 你在这里离开了主变。
 
-[theo-k5df81d76]
-zeigt: 理论着法是：#。
-theo: [calmly] 理论着法是：
-
 [theo-k826f4828]
 theo: [calmly] 在你的开局库或目录里学习后续着法。
 
@@ -4747,21 +4747,9 @@ fridolin: [dryly] 这盘棋在这里偏离了开局变例。
 zeigt: 第#回合有更强的走法。
 fridolin: [dryly] 这里有更强的走法。
 
-[fridolin-k421f29b5]
-zeigt: 你的失误：#。
-fridolin: [dryly] 你的失误：
-
-[fridolin-k76338bc1]
-zeigt: 不够精确：#。
-fridolin: [dryly] 不够精确的是：
-
 [fridolin-kf1007004]
 zeigt: 实战中走的是另一步：#。
 fridolin: [dryly] 实战中走的是另一步。
-
-[fridolin-k12505321]
-zeigt: 这步棋错过了将杀：#。
-fridolin: [dryly] 这样你就错过了将死。
 
 [fridolin-k61c83f04]
 fridolin: [dryly] 比较两种走法控制的格子。
@@ -4772,43 +4760,11 @@ fridolin: [dryly] 先看将军和王的逃格。
 [fridolin-kf16e22aa]
 fridolin: [dryly] 走前先看走后还有哪些保护。
 
-[fridolin-k2a09dc7d]
-zeigt: 现在对手可以吃子：#。
-fridolin: [dryly] 现在对手可以吃：
-
-[fridolin-kbe759eec]
-zeigt: 现在面临将军：#。
-fridolin: [dryly] 现在有将军的威胁：
-
-[fridolin-k15b599dd]
-zeigt: 现在面临将杀：#。
-fridolin: [dryly] 现在有将死的威胁：
-
-[fridolin-kc2bad6b4]
-zeigt: 对手的强力应对：#。
-fridolin: [dryly] 对手的强力回应：
-
-[fridolin-k80fc0a53]
-zeigt: 失去保护：#。
-fridolin: [dryly] 不再受保护的是：
-
-[fridolin-ka6497e19]
-zeigt: 你可以回吃：#。
-fridolin: [dryly] 你可以吃回来：
-
-[fridolin-k2dd46d5c]
-zeigt: 这样同时攻击：#。
-fridolin: [dryly] 这样你就攻击了：
-
 [fridolin-kee0633bf]
 fridolin: [dryly] 这样你的王更安全。
 
 [fridolin-k80f25b29]
 fridolin: [dryly] 这样又出动了一个棋子。
-
-[fridolin-k8ca0eeb9]
-zeigt: 这样控制了中心的重要格子：#。
-fridolin: [dryly] 这样你就控制了重要的中心格：
 
 [fridolin-k85a5b599]
 fridolin: [dryly] 后将军。
@@ -4849,20 +4805,64 @@ fridolin: [dryly] 王被自己的棋子挡住，其余的格子都被攻击着�
 [fridolin-kfa74f438]
 fridolin: [dryly] 王能逃去的每个格子都被攻击着。
 
-[fridolin-k06569e3a]
-zeigt: 好棋：#。
-fridolin: [dryly] 好棋：
+[fridolin-k88ae9b51]
+zeigt: 这步棋我不能同意：#。
+fridolin: [dryly] 这步棋我不能同意。
+
+[fridolin-k36e9f7bc]
+zeigt: 这步对我来说不够精确：#。
+fridolin: [dryly] 这步对我来说不够精确。
+
+[fridolin-k3e308c48]
+zeigt: 本可将杀，您却走了这步：#。
+fridolin: [dryly] 本可将杀，您却走了这步。
+
+[fridolin-kde386729]
+zeigt: 这里我必须称赞，这很少见：#。
+fridolin: [dryly] 这里我必须称赞，这很少见。
+
+[fridolin-k19aad9b7]
+zeigt: 现在您的对手可以在这里吃子：#。
+fridolin: [dryly] 现在您的对手可以在这里吃子。
+
+[fridolin-kd1f26915]
+zeigt: 现在您的对手可以将军：#。
+fridolin: [dryly] 现在您的对手可以将军。
+
+[fridolin-k56e33b6f]
+zeigt: 现在您的对手可以将死您：#。
+fridolin: [dryly] 现在您的对手可以将死您。
+
+[fridolin-k7331ad11]
+zeigt: 对此，您的对手有一步强应：#。
+fridolin: [dryly] 对此，您的对手有一步强应。
+
+[fridolin-k13d3f428]
+zeigt: 这个棋子因此失去了保护：#。
+fridolin: [dryly] 这个棋子因此失去了保护。
+
+[fridolin-ka6b7f19f]
+zeigt: 之后您可以吃回来：#。
+fridolin: [dryly] 之后您可以吃回来。
+
+[fridolin-kabeb2a1b]
+zeigt: 这样您同时攻击好几个棋子：#。
+fridolin: [dryly] 这样您同时攻击好几个棋子。
+
+[fridolin-ka2380c31]
+zeigt: 这样您就控制了中心的重要格子：#。
+fridolin: [dryly] 这样您就控制了中心的重要格子。
+
+[fridolin-kec86308d]
+zeigt: 这样就能解开：#。
+fridolin: [dryly] 这样就能解开。
+
+[fridolin-k8fa9bf0e]
+zeigt: 开局书上这里走的是另一步：#。
+fridolin: [dryly] 开局书上这里走的是另一步。
 
 [fridolin-k66a00be8]
 fridolin: [dryly] 这样就惩罚了对手的失误。
-
-[fridolin-ke4d53bef]
-zeigt: 更好的是：#。
-fridolin: [dryly] 更好的是：
-
-[fridolin-k0245def6]
-zeigt: 答案：#。
-fridolin: [dryly] 答案是：
 
 [fridolin-k626f9cb4]
 zeigt: König
@@ -5219,10 +5219,6 @@ fridolin: [dryly] 你的局面现在明显更差。
 zeigt: 你在这里离开了 # 的主线。
 fridolin: [dryly] 你在这里离开了主变。
 
-[fridolin-k3e540a09]
-zeigt: 理论着法是：#。
-fridolin: [dryly] 理论着法是：
-
 [fridolin-k5d7c22fd]
 fridolin: [dryly] 在你的开局库或目录里学习后续着法。
 
@@ -5280,14 +5276,6 @@ irina: [coolly] 这盘棋在这里偏离了开局变例。
 zeigt: 第#回合有更强的走法。
 irina: [coolly] 这里有更强的走法。
 
-[irina-k65d4847d]
-zeigt: 你的失误：#。
-irina: [coolly] 你的失误：
-
-[irina-kd66a88c9]
-zeigt: 不够精确：#。
-irina: [coolly] 不够精确的是：
-
 [irina-kf51ec97c]
 zeigt: 实战中走的是另一步：#。
 irina: [coolly] 实战中走的是另一步。
@@ -5301,43 +5289,11 @@ irina: [coolly] 先看将军和王的逃格。
 [irina-k6ffb3f82]
 irina: [coolly] 走前先看走后还有哪些保护。
 
-[irina-k117aac85]
-zeigt: 现在对手可以吃子：#。
-irina: [coolly] 现在对手可以吃：
-
-[irina-k6c740b74]
-zeigt: 现在面临将军：#。
-irina: [coolly] 现在有将军的威胁：
-
-[irina-k27eb5825]
-zeigt: 现在面临将杀：#。
-irina: [coolly] 现在有将死的威胁：
-
-[irina-ka20b33fc]
-zeigt: 对手的强力应对：#。
-irina: [coolly] 对手的强力回应：
-
-[irina-k8489353b]
-zeigt: 失去保护：#。
-irina: [coolly] 不再受保护的是：
-
-[irina-k5d7b6901]
-zeigt: 你可以回吃：#。
-irina: [coolly] 你可以吃回来：
-
-[irina-k16432b54]
-zeigt: 这样同时攻击：#。
-irina: [coolly] 这样你就攻击了：
-
 [irina-kc5d5e037]
 irina: [coolly] 这样你的王更安全。
 
 [irina-k2e228811]
 irina: [coolly] 这样又出动了一个棋子。
-
-[irina-k155183a1]
-zeigt: 这样控制了中心的重要格子：#。
-irina: [coolly] 这样你就控制了重要的中心格：
 
 [irina-kb4f7fab1]
 irina: [coolly] 后将军。
@@ -5378,20 +5334,64 @@ irina: [coolly] 王被自己的棋子挡住，其余的格子都被攻击着。
 [irina-k18a14270]
 irina: [coolly] 王能逃去的每个格子都被攻击着。
 
-[irina-k3ec19732]
-zeigt: 好棋：#。
-irina: [coolly] 好棋：
+[irina-k695b7964]
+zeigt: 这步是失误：#。
+irina: [coolly] 这步是失误。
+
+[irina-k90beb0a5]
+zeigt: 这步不够精确：#。
+irina: [coolly] 这步不够精确。
+
+[irina-k102e2adc]
+zeigt: 将杀就在那里，你没走：#。
+irina: [coolly] 将杀就在那里，你没走。
+
+[irina-k05d64a7d]
+zeigt: 这步很强：#。
+irina: [coolly] 这步很强。
+
+[irina-k201f5120]
+zeigt: 现在对手可以在这里吃子：#。
+irina: [coolly] 现在对手可以在这里吃子。
+
+[irina-k7b800e00]
+zeigt: 现在对手可以将你的军：#。
+irina: [coolly] 现在对手可以将你的军。
+
+[irina-k9afee42b]
+zeigt: 现在对手可以将死你：#。
+irina: [coolly] 现在对手可以将死你。
+
+[irina-k9bb7d13e]
+zeigt: 对此，对手有一步强应：#。
+irina: [coolly] 对此，对手有一步强应。
+
+[irina-k936ab540]
+zeigt: 这个棋子因此失去了保护：#。
+irina: [coolly] 这个棋子因此失去了保护。
+
+[irina-kddd5ddaa]
+zeigt: 之后你可以吃回来：#。
+irina: [coolly] 之后你可以吃回来。
+
+[irina-kf98d889a]
+zeigt: 这样你同时攻击好几个棋子：#。
+irina: [coolly] 这样你同时攻击好几个棋子。
+
+[irina-kb23cdd50]
+zeigt: 这样你就控制了中心的重要格子：#。
+irina: [coolly] 这样你就控制了中心的重要格子。
+
+[irina-kdab23d55]
+zeigt: 这样就能解开：#。
+irina: [coolly] 这样就能解开。
+
+[irina-kf4eb1026]
+zeigt: 开局书上这里走的是另一步：#。
+irina: [coolly] 开局书上这里走的是另一步。
 
 [irina-kc9d2c6f0]
 irina: [coolly] 这样就惩罚了对手的失误。
-
-[irina-k319e6bb7]
-zeigt: 更好的是：#。
-irina: [coolly] 更好的是：
-
-[irina-k1c531f2e]
-zeigt: 答案：#。
-irina: [coolly] 答案是：
 
 [irina-k7d03effc]
 zeigt: König
@@ -5747,10 +5747,6 @@ irina: [coolly] 你的局面现在明显更差。
 [irina-kdac1929b]
 zeigt: 你在这里离开了 # 的主线。
 irina: [coolly] 你在这里离开了主变。
-
-[irina-k6a059531]
-zeigt: 理论着法是：#。
-irina: [coolly] 理论着法是：
 
 [irina-k27719fa5]
 irina: [coolly] 在你的开局库或目录里学习后续着法。
