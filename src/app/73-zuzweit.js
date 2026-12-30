@@ -72,7 +72,7 @@ function zzSeite(name, art) {
   <div class="zzTeil" id="zfWer">${zfFelder()}</div><label class="lgName" id="zzWer">${esc(T('zz.wer'))}<input id="zzN" maxlength="40" autocomplete="off" value="${esc(w.n)}" placeholder="${esc(T('zz.gast'))}"></label>
   <p class="ngl" id="zzWH">${esc(T('zz.weiss'))}</p><div class="seg ngseg" role="group" aria-labelledby="zzWH">${wer.map(([k, t]) => `<button type="button" data-w="${k}">${esc(t)}</button>`).join('')}</div>
   <div class="zzTeil" data-teil="partie"><p class="ngl" id="zzTH">${esc(T('ng.time'))}</p><div class="chips lgTc" role="group" aria-labelledby="zzTH">${ZZ_ZEIT.map(t => `<button type="button" class="chip" data-tc="${t}">${esc(spTcTx(t))}</button>`).join('')}</div></div>
-  <div class="zzTeil" data-teil="lernen">${zlFelder(w)}</div>
+  <div class="zzTeil" data-teil="lernen">${zlFelder(w)}</div>${zcFelder()}
   <button class="btn pri"></button></form>`,
     );
   const malen = () => {
@@ -88,6 +88,7 @@ function zzSeite(name, art) {
     los.textContent = !fern() ? T('ng.go') : w.to ? T('cup.invite1', { n: w.to.name }) : T('cup.invite0');
     los.disabled = fern() && !w.to;
     zlLaengen(w);
+    zcMalen(p, w.art !== 'partie' && !fern(), gast());
     for (const [k, v] of [
       ['art', w.art],
       ['wo', w.wo],
@@ -113,7 +114,8 @@ function zzSeite(name, art) {
     const b = e.target.closest('button[type=button]'),
       d = b?.dataset;
     if (!b) return;
-    if (d.w) w.weiss = d.w;
+    if (d.co2) ls.set('ot-duo-co', d.co2);
+    else if (d.w) w.weiss = d.w;
     else if (d.tc) w.tc = d.tc;
     else if (d.art) w.art = d.art;
     else if (d.wo) w.wo = d.wo;

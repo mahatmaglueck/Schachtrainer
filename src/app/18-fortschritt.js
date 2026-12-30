@@ -175,9 +175,8 @@ function coPlace() {
   if (r && h && r.parentNode !== h) h.appendChild(r);
   return r;
 }
-function coBubHTML(t, kind, extra) {
-  const c = coach();
-  return `<div class="cobub mini ${kind || ''}" data-voice="${c.id}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b>${t.includes('class="thinkQ"') || t.startsWith('<p ') ? t : `<p>${t}</p>`}${extra || ''}</div></div>`;
+function coBubHTML(t, kind, extra, c = coach(), n = esc(c.n)) {
+  return `<div class="cobub mini ${kind || ''}" data-voice="${c.id}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${n}</b>${t.includes('class="thinkQ"') || t.startsWith('<p ') ? t : `<p>${t}</p>`}${extra || ''}</div></div>`;
 }
 function tRender() {
   if (TS.mode == 'play' || view == 'gegner') coChatRender();
