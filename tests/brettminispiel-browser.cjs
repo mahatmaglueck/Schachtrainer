@@ -41,6 +41,8 @@ async function spiel(p,id,out){
  if(solo)return
  await w(()=>MGS.res||(MGS.g.turn()==='w'&&!MGS.busy),null,'keine Antwort')
  if(await p.evaluate(()=>!!MGS.res))return
+ // Beim Würfelschach kann die andere Seite aussetzen, dann gibt es nichts nachzustellen
+ if(await p.evaluate(()=>MGS.g.history({verbose:true}).at(-1)?.color!=='b')){assert.equal(id,'wuerfel','Nur dort wird ausgesetzt');await w(()=>EB.da&&!B.text(),null,'Aussetzen');return}
  await w(()=>{const m=MGS.g.history({verbose:true}).at(-1),L=B.lichter();return L.includes(m.from)&&L.includes(m.to)},null,'Antwort leuchtet nicht')
  await p.evaluate(()=>B.stell(MGS.g.fen()));await w(()=>EB.da&&!B.text(),null,'Antwort nachgestellt')
 }

@@ -11,7 +11,7 @@
    - Wer am Zug ist, ist „ich“: Hier wechselt die Seite je nach Übung.
    Wo Tippen eine Antwort ist und kein Zug (Feld am Brett), bleibt das E-Brett still. Endspiele gegen die Uhr sind ausgenommen: Das
    Aufbauen kostet mehr Zeit, als die Übung dauert. */
-const UB = { n: 0, g: null, art: '', pro: null, zieht: '' };
+const UB = { n: 0, g: null, art: '', pro: null };
 const UB_AUS = ['play', 'duo', 'match', 'discuss', 'idle'];
 // Nach so langer Zeit hat jede Übung einen angenommenen Zug gezeigt. Steht er dann nicht da, war er falsch.
 const UB_WARTE = 900;
@@ -42,7 +42,7 @@ function ubVerlauf(fen, letzter, art) {
   }
   const g = new Chess();
   if (!g.load(fen)) return null;
-  Object.assign(UB, { g, art, n: UB.n + 1, zieht: '' });
+  Object.assign(UB, { g, art, n: UB.n + 1 });
   return g;
 }
 // Darf hier gerade jemand ziehen? Beim Ansehen einer Eröffnung geht der nächste Zug der Variante auch vom Brett aus weiter.
