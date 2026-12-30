@@ -28,6 +28,7 @@ const zfNotiz = () => ({
   f: ZZ.lern?.fehl || {},
   t: [...(ZZ.lern?.tipps || [])],
   h: ZZ.lern?.hilfe.ich,
+  c: zcEigen(),
   ...(ZZ.lern?.st === 'tell' ? { e: ZZ.lern.em.ich } : {}),
 });
 // Was am gemeinsamen Brett bei der anderen Person danebenging (73g-gleichesbrett.js)
@@ -90,6 +91,7 @@ function zfAuf(d) {
             : falle
               ? T(faFarbe(d.line) === d.my ? 'ga.psst' : 'fa.s.du', { n: d.with.name })
               : T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
+          start: T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
           // Haben beide schon einmal die Rollen getauscht?
           zweite: !!alt && alt.zweite !== (ZZ.ich !== d.my),
           pfeil: '',
@@ -108,7 +110,7 @@ function zfAuf(d) {
   if (falle && !d.moves.length && faHat(ZZ.lern)) faSeite();
   zfTakt(ZF_TAKT);
   // Die eigene Wahl vom letzten Mal gilt auch hier, sobald die andere Person sie sehen kann.
-  if (ZZ.lern && !d.help?.[0]) zlNotiz();
+  if (ZZ.lern && (!d.help?.[0] || (d.coach && d.coach[0] !== zcEigen()))) zlNotiz();
 }
 // Was nach einem Zug gilt: der Pfeil für den nächsten eigenen, das Ende der Variante oder der Partie danach
 function zfZiel() {
@@ -197,7 +199,8 @@ function zfStand(d) {
   F.rev = d.rev;
   if (d.run !== F.run || d.stage !== (ZZ.lern?.st || 'free') || H.some((u, i) => u !== d.moves[i])) return zfAuf(d);
   zfMerk(d);
-  const brett = gbNeu(F, d),
+  const trainer = F.d.coach?.[1] !== d.coach?.[1],
+    brett = gbNeu(F, d),
     daneben = gbGemeldet(d);
   F.d = d;
   for (const u of neu) mvUci(ZZ.g, u);
@@ -207,7 +210,7 @@ function zfStand(d) {
   }
   if (ZZ.lern && !F.notiz) {
     const h = zfHilfe(d),
-      anders = h.gast !== ZZ.lern.hilfe.gast;
+      anders = trainer || h.gast !== ZZ.lern.hilfe.gast;
     ZZ.lern.hilfe.gast = h.gast;
     if (anders && !neu.length) return draw();
   }

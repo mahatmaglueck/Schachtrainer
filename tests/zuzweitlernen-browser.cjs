@@ -1,5 +1,5 @@
 /* Eine Eröffnung zu zweit lernen (Ticket 244): ansehen, abwechselnd, auswendig, weiterspielen, Farben tauschen.
-   Am Bildschirm in drei Größen und auf dem elektronischen Brett. Der Trainer erklärt die Züge beider Farben, gezählt werden nur die eigenen. */
+   Beide haben hier denselben Trainer, zwei verschiedene prüft tests/zweitrainer-browser.cjs. Am Bildschirm in drei Größen und auf dem elektronischen Brett. Der Trainer erklärt die Züge beider Farben, gezählt werden nur die eigenen. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs'),{antworte}=require('./modi-browser.cjs'),{fake}=require('./brettgeraet-browser.cjs')
 module.exports=async function zuzweitlernen(browser,out){
@@ -13,7 +13,7 @@ async function one(browser,out,width,height,theme,lang){
  const bild=async n=>{if(out)await p.screenshot({path:path.join(out,`zuzweitlernen-${n}-${lang}-${width}-${theme}.jpg`),quality:88})}
  try{
   await p.addInitScript(fake)
-  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
+  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','coach-on':'1','duo-co':'erna'}))localStorage.setItem('ot-'+k,v)},lang)
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&MEHR.da)
   const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),name=await p.evaluate(()=>hjName()),
    feld=async f=>{const r=await p.evaluate(f=>{const o=document.querySelector('#board cg-board').getBoundingClientRect(),x='abcdefgh'.indexOf(f[0]),y=+f[1]-1;return[o.left+(flip?7.5-x:x+.5)*o.width/8,o.top+(flip?y+.5:7.5-y)*o.height/8]},f);await p.mouse.click(...r)},

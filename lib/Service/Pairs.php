@@ -194,11 +194,12 @@ class Pairs {
 		$with = (string)($own ? $r['other_uid'] : $r['owner_uid']);
 		$moves = $this->moves($r);
 		$note = json_decode((string)$r[$this->own($r, $uid)]) ?: new \stdClass();
-		unset($note->h, $note->b, $note->e);
+		unset($note->h, $note->b, $note->e, $note->c);
 		return ['id' => (int)$r['id'], 'status' => $r['status'], 'own' => $own, 'with' => ['uid' => $with, 'name' => $this->users->get($with)?->getDisplayName() ?? $with],
 			'my' => $this->side($r, $uid), 'line' => $r['line'], 'half' => (int)$r['half'], 'stage' => $r['stage'], 'moves' => $moves,
 			'turn' => $r['status'] === 'on' && $this->turn($r, $uid, count($moves)) && ($r['stage'] === 'free' || count($moves) < (int)$r['half']),
 			'note' => $note, 'help' => [$this->help($r, $own ? 'owner_note' : 'other_note'), $this->help($r, $own ? 'other_note' : 'owner_note')],
+			'coach' => [$this->coach($r, $own ? 'owner_note' : 'other_note'), $this->coach($r, $own ? 'other_note' : 'owner_note')],
 			'table' => [$this->at($r, $own ? 'owner_note' : 'other_note'), $this->at($r, $own ? 'other_note' : 'owner_note')], 'told' => [$this->told($r, $own ? 'owner_note' : 'other_note'), $this->told($r, $own ? 'other_note' : 'owner_note')], 'run' => (int)$r['run'], 'rev' => (int)$r['rev'], 'since' => (int)$r['since'], 'updated' => (int)$r['updated']];
 	}
 
@@ -220,7 +221,9 @@ class Pairs {
 		$h = in_array($note['h'] ?? null, self::HELP, true) ? $note['h'] : $this->help($r, $this->own($r, $uid));
 		$s = $this->secret($r, $this->own($r, $uid));
 		$e = $this->tell($r, $this->own($r, $uid), $note['e'] ?? null);
-		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []) + ($e['n'] ? ['e' => $e] : []));
+		$c = $note['c'] ?? null;
+		$c = $c === '' || in_array($c, JourneyPlan::MENTORS, true) ? $c : $this->coach($r, $this->own($r, $uid));
+		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($c !== '' ? ['c' => $c] : []) + ($b ? ['b' => $b] : []) + ($s ? ['s' => $s] : []) + ($e['n'] ? ['e' => $e] : []));
 	}
 
 	/** Was das verbundene Gerät am gemeinsamen Brett über die andere Person meldet: Fehlversuche (f) und der letzte falsche Zug (m).
@@ -254,9 +257,16 @@ class Pairs {
 		return (int)(json_decode((string)$r[$column], true)['b'] ?? 0);
 	}
 
-	/** Was über den Durchgang hinaus gilt: die gewählte Hilfe und das gemeinsame Brett */
+	/** Der Trainer aus dem eigenen Konto. Leer, wenn jemand ohne Trainer übt */
+	private function coach(array $r, string $column): string {
+		$c = json_decode((string)$r[$column], true)['c'] ?? '';
+		return in_array($c, JourneyPlan::MENTORS, true) ? $c : '';
+	}
+
+	/** Was über den Durchgang hinaus gilt: die gewählte Hilfe, der Trainer und das gemeinsame Brett */
 	private function lasting(array $r, string $column): array {
-		return ['h' => $this->help($r, $column)] + ($this->at($r, $column) ? ['b' => $this->at($r, $column)] : []);
+		$c = $this->coach($r, $column);
+		return ['h' => $this->help($r, $column)] + ($c !== '' ? ['c' => $c] : []) + ($this->at($r, $column) ? ['b' => $this->at($r, $column)] : []);
 	}
 
 	/** Die Notizen für einen neuen Durchgang. Beim Geheimauftrag bekommt eine der beiden eine Losnummer. */

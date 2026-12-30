@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.31 – 2026-12-30
+
+- **Zwei Trainer**: Lernt ihr zu zweit eine Eröffnung oder stellt euch Fallen, hat jetzt jede Person ihren eigenen Trainer. Er spricht nur mit ihr und in seinem Ton. Neben seinem Namen steht, wen er meint.
+- An einem Gerät wählst du den Trainer der anderen Person aus deinen freigeschalteten. Über eure Nextcloud hat jeder den aus dem eigenen Konto.
+- Ab und zu necken sich die beiden, passend zu Zug, Feld, Eröffnung und Ende. Über Nextcloud lesen beide dasselbe. Vorgelesen werden die Neckereien noch nicht.
+
 ## 1.95.30 – 2026-12-30
 
 - **Falle stellen**: Unter „Zu zweit am Brett“ gibt es neben „Partie“ und „Eröffnung lernen“ jetzt „Falle stellen“. Eine Person bekommt eine typische Eröffnungsfalle gezeigt und stellt sie, die andere soll sie erkennen. Danach tauscht ihr die Rollen.

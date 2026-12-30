@@ -95,6 +95,8 @@ function zlStart(n, ich, w) {
       tipps: new Set(),
       versuch: 0,
       wort: T(w.st === 'secret' ? 'ga.s' : 'zw.s.' + w.st),
+      start: T(w.st === 'secret' ? 'ga.s' : 'zw.s.' + w.st),
+      los: gaLos(9999),
       pfeil: zlZeigt(w) || l.falle ? l.uci[0] : '',
       em: emNeu(),
       fertig: false,
@@ -132,7 +134,9 @@ function zlZug(u) {
   if (L.fertig) return;
   const zug = zlSoll().find(x => x.slice(0, 4) === u.slice(0, 4));
   if (!zug) return zlFalsch(L, i, u);
+  const wer = ZZ.g.turn();
   mvUci(ZZ.g, zug);
+  zcLob(L, i, wer);
   L.versuch = 0;
   L.wort = '';
   L.pfeil = zlPfeil(L);
@@ -158,6 +162,7 @@ function zlFalsch(L, i, u) {
     hintSq = zlSoll()[0].slice(0, 2);
     L.wort = anders || olWarum(L.l, i, u);
   } else L.wort = anders || `${zlSan(u)} ist nicht der Theoriezug. Versuch es nochmal.`;
+  L.wort = [zcTadel(), L.wort].filter(Boolean).join(' ');
   zlNotiz();
   // Auch derselbe Satz gleich noch einmal ist zu hören.
   VLB.seen = { ...VLB.seen, coach: '' };
@@ -273,12 +278,15 @@ function zlBlase(n, bis) {
         ? zugText(L.l, bis - 1)
         : '',
     wort = bis === n ? L.wort || vor : '',
-    tx = [L.fertig || !wort ? sinn : '', wort]
+    lob = bis === n && !wort && L.lob?.n === n ? L.lob.t : '',
+    r = zcBlase(bis, wort),
+    tx = [lob, L.fertig || !wort ? sinn : '', wort]
       .filter(Boolean)
-      .map(t => esc(lehrSie(t)))
-      .join('<br><br>');
-  if (!tx) return '';
-  return coOnL() ? coBubHTML(tx) : `<p data-ui="flush">${tx}</p>`;
+      .map(t => esc(lehrSie(t, r.c.id)))
+      .join('<br><br>'),
+    neckt = zcNeckHTML(zcNeckt(n, bis));
+  if (!tx) return neckt;
+  return (coOnL() ? coBubHTML(tx, '', '', r.c, zcName(r)) : `<p data-ui="flush">${tx}</p>`) + neckt;
 }
 function zlTaten() {
   const L = ZZ.lern,

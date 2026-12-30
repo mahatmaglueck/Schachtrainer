@@ -127,10 +127,18 @@ function moSatz() {
 }
 function moHtml(art) {
   const F = MO.f,
-    c = coach(),
     // „Erklär es mir“ geht vor (73i-erklaeren.js).
     X = emSatz(art),
     S = X ? { t: '', b: [] } : moSatz(),
+    // Zu zweit spricht der Trainer der Person, der es gilt (73k-zweitrainer.js).
+    r =
+      mode !== 'duo'
+        ? { c: coach() }
+        : X || F || !S.t
+          ? zcSpricht((X && emStand()?.wer) || ZZ.g.turn())
+          : zcBlase(vwCur(), ZZ.lern.wort),
+    c = r.c,
+    neckt = art === 'g' && !X && !F && mode === 'duo' ? zcNeckt(zzZahl(), vwCur()) : null,
     dran = mode === 'duo' ? zzStand() : game.turn() === side ? stT(['Du bist am Zug', 'Your move']) : T('ed.warte'),
     brett = art === 'g' ? EB.text || $('otext').querySelector('.zzSagt')?.textContent || '' : '',
     knopf = (attr, t, gold) => `<button type="button" class="btn${gold ? ' pri' : ''}" ${attr}>${esc(t)}</button>`;
@@ -138,7 +146,7 @@ function moHtml(art) {
     klein = esc(brett),
     tasten = S.b.map((b, i) => knopf(`data-mob="${i}"`, b.textContent, b.matches('.pri'))).join('');
   if (X) {
-    const sie = s => esc(lehrSie(s));
+    const sie = s => esc(lehrSie(s, c.id));
     gross = sie(X.t);
     klein = [klein, ...X.klein.map(sie)].filter(Boolean).join('<br>');
     tasten = X.b.map(([t, gold], i) => knopf(`data-moem="${i}"`, t, gold)).join('');
@@ -165,9 +173,10 @@ function moHtml(art) {
       .join('<br><br>');
   else if (art === 'g' && !F && !X && !klein && mode === 'duo' && hintSq && !ZZ.lern.wort)
     klein = esc(T('lesson.square', { sq: hintSq }));
+  if (neckt) klein = [klein, `<b>${esc(neckt.c.n)}</b>: ${esc(neckt.t)}`].filter(Boolean).join('<br><br>');
   const oben = gross || esc(dran),
     stand = X
-      ? [X.stand && lehrSie(X.stand), art === 'g' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
+      ? [X.stand && lehrSie(X.stand, c.id), art === 'g' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
       : art === 'g'
         ? [gross && dran, mode === 'duo' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
         : '';
@@ -175,7 +184,7 @@ function moHtml(art) {
     blase = art === 'u';
   return (
     (blase ? `<div class="cobub mini wait">${bild}<div class="cotx">` : bild) +
-    `<b>${esc(c.n)}</b>` +
+    `<b>${zcName(r)}</b>` +
     `<p class="moT${oben.length > 110 ? ' lang' : ''}"${blase ? ' data-auf' : ''}>${oben}</p>` +
     (klein ? `<p class="moN">${klein}</p>` : '') +
     (X?.feld
@@ -200,6 +209,8 @@ function moMalen() {
   K.toggle('moF', art === 'd' && !!(MO.f || emStand()));
   // Zieht jemand trotz der Frage und liegt daneben, muss auch das zu lesen sein.
   K.toggle('moU', art === 'u' && !ZZ.lern?.wort);
+  // Neben einer offenen Frage neckt sich niemand (73k-zweitrainer.js).
+  K.toggle('zcRuhe', !!MO.f && MO.f.ab == null);
   $('board').inert = art === 'g' || art === 'd';
   if (!art) {
     MO.auge = false;
