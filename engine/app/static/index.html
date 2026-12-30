@@ -471,7 +471,7 @@ body #playrow.row.hide,body #playrow.row .btn.hide{display:none}
 body.spielv #stat{display:none}
 .ztrack{position:relative;flex:1;height:28px}
 .zline{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:var(--r-xs);background:var(--line)}
-.zdot{position:absolute;top:10px;width:8px;height:8px;margin-left:calc(var(--sp-1) * -1);border-radius:50%;border:0;cursor:pointer;padding:0}.zdot::after{content:'';position:absolute;inset:-10px -3px}
+.zdot{position:absolute;top:10px;width:8px;height:8px;margin-left:calc(var(--sp-1) * -1);border-radius:50%;border:0;cursor:pointer;padding:0}.zdot::after{content:'';position:absolute;inset:-10px -3px}.zdot.klein{scale:.6}.zdot.klein::after{inset:-17px -5px}
 .zcur{position:absolute;top:6px;width:16px;height:16px;margin-left:calc(var(--sp-1) * -2);border:3px solid var(--bg);box-sizing:content-box;top:3px;border-radius:50%;background:var(--ink);opacity:.85;pointer-events:none;transition:left .2s}
 .zen .zhead{flex-wrap:wrap;row-gap:var(--sp-1)}
 .zen .zhead :is(#zlabel,#znum){white-space:normal;overflow-wrap:anywhere;min-width:0}
@@ -15035,7 +15035,7 @@ function openZen(passive) {
     Z.open = view == 'game';
     return;
   }
-  goMove(target ?? keys[0]);
+  goMove(moStart() ?? keys[0]);
   log('Fokus', 'Fehleranalyse geöffnet');
 }
 function closeZen() {
@@ -15054,6 +15054,7 @@ function goMove(k) {
   Z.hinted = false;
   Z.why = true;
   Z.hint = null;
+  Z.erklaert = null;
   Z.st = 'view';
   Z.k = k;
   Z.i = k + 1;
@@ -15217,7 +15218,8 @@ function zOverview() {
 }
 function zReviewTarget(list = puzzleList()) {
   loadPRes();
-  return list.find(k => P.res[k] !== 'ok') ?? list[0];
+  const offen = k => list.includes(k) && P.res[k] !== 'ok';
+  return momente().find(offen) ?? list.find(offen) ?? list[0];
 }
 /* Der Trainer spricht zum Überblick, zu deinen Fehlern und starken Zügen und beim Üben. Beim bloßen Durchblättern schweigt er. */
 function zVoice() {
@@ -15276,7 +15278,7 @@ const Z_SIE = [
 function zAnrede(t) {
   return HJ_DE() && coach().id === 'fridolin' ? Z_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;
 }
-function zReviewCard(keys) {
+function zReviewCard() {
   const list = puzzleList(),
     next = zReviewTarget(list);
   const message = !list.length ? 'clear' : isBook(next) ? 'book' : kind(next) === 'mmate' ? 'mate' : 'focus';
@@ -15291,7 +15293,7 @@ function zReviewCard(keys) {
       n: next === undefined ? '' : GV.fens[next].split(' ')[5],
     }),
   );
-  $('zsrc').textContent = T('review.count', { n: keys.length, m: list.length });
+  $('zsrc').textContent = T('review.count', { n: momente().length, m: list.length });
   $('zshow').classList.toggle('hide', !list.length);
   $('zshow').classList.toggle('pri', !!list.length);
   $('zshow').disabled = !list.length;
@@ -15303,11 +15305,12 @@ function zAdvance() {
   if (Z.weg && zWegGeh(1)) return;
   if (['ende', 'schon'].includes(Z.summary)) return zZiel().go();
   if (zOverview()) {
-    const first = zReviewTarget() ?? keyMoves()[0];
+    const first = moStart() ?? keyMoves()[0];
     if (first !== undefined) goMove(first);
     else goPos(1);
     return;
   }
+  if (moErklaert()) return;
   const next = nextKey();
   if (next === null) zSchluss();
   else goMove(next);
@@ -15419,7 +15422,7 @@ function renderZen() {
     keys
       .map(
         k =>
-          `<button class="zdot" data-k="${k}" data-ui="left background" style="--ui-left:${((k + 1) / n) * 100}%;--ui-background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`,
+          `<button class="zdot${momente().includes(k) ? '' : ' klein'}" data-k="${k}" data-ui="left background" style="--ui-left:${((k + 1) / n) * 100}%;--ui-background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`,
       )
       .join('') +
     `<span class="zcur" data-ui="left" style="--ui-left:${(Z.i / n) * 100}%"></span>`;
@@ -15431,7 +15434,7 @@ function renderZen() {
   $('zsolvet').textContent = trRaw('Fehler-Puzzle');
   const ende = ['ende', 'schon'].includes(Z.summary);
   if (ende) zEndCard();
-  else if (zOverview()) zReviewCard(keys);
+  else if (zOverview()) zReviewCard();
   else {
     const canTry = puzzleList().includes(Z.k);
     $('zshow').classList.toggle('hide', !canTry);
@@ -15440,9 +15443,10 @@ function renderZen() {
     $('zshow').textContent = trRaw('Lösen');
     $('zgo').classList.add('pri');
     $('zgo').textContent = nextKey() === null ? trRaw('Fertig') : trRaw('Weiter');
-    const index = keys.indexOf(Z.k);
+    const dran = momente(),
+      index = dran.indexOf(Z.k);
     if (index >= 0)
-      $('znum').textContent = T('review.index', { n: index + 1, m: keys.length }) + ' · ' + $('znum').textContent;
+      $('znum').textContent = T('review.index', { n: index + 1, m: dran.length }) + ' · ' + $('znum').textContent;
   }
   zTools(ende ? 'neustart' : 'puzzle', 'forward', ende);
   if (ende) toolCaption('zbetter', 'swords', trRaw('Neue Partie'));
@@ -15582,9 +15586,8 @@ function renderComment(el, c) {
   }
 }
 function nextKey() {
-  const keys = keyMoves();
   const cur = Z.k === null ? -1 : Z.k;
-  const nx = keys.find(k => k > cur);
+  const nx = momente().find(k => k > cur);
   return nx === undefined ? null : nx;
 }
 /* Animation für den Fokus-Modus */
@@ -16894,7 +16897,7 @@ function gInit() {
       return;
     }
     // Abschluss: noch einmal vom ersten Moment an
-    if (['ende', 'schon'].includes(Z.summary)) return goMove(keyMoves()[0]);
+    if (['ende', 'schon'].includes(Z.summary)) return goMove(momente()[0] ?? keyMoves()[0]);
     zBetter();
   };
   $('zbetter').onclick = () => {
@@ -45490,6 +45493,10 @@ function tippMiss(r) {
 }
 
 /* ---- Ein Satz je Zug ---- */
+/* Wie viel ein Satz verrät: 1 nur, dass gezogen wurde, 2 ein Schlag oder Schach, 3 eine Idee. Danach richtet sich die Schrittgröße
+   der Partieanalyse (moSchritte in 21b-momente.js). */
+const WEG_GEWICHT = k =>
+  /^(ok|back|er\.(ok|back|only|check))$/.test(k) ? 1 : /^(x|er\.x)\.|^(check|dazu|was|er\.gibt)$/.test(k) ? 2 : 3;
 function wegSatz(L, i, z) {
   const m = L.ms[i],
     vor = L.gs[i],
@@ -45499,7 +45506,10 @@ function wegSatz(L, i, z) {
     mein = m.color === L.me,
     zurueck = m.captured && prev?.captured && prev.to === m.to,
     out = [],
-    sag = (k, v) => out.push(T('weg.' + k, v || s));
+    sag = (k, v) => {
+      out.w = Math.max(out.w || 0, WEG_GEWICHT(k));
+      out.push(T('weg.' + k, v || s));
+    };
   if (nach.in_checkmate()) return [T('weg.mate', s)];
   if (!mein) {
     if (zurueck) {
@@ -45604,7 +45614,10 @@ function wegBauen(fen, line, x, alt) {
   const erst = L.ms[0],
     schlag = L.gs[1].moves({ verbose: true }).filter(m => m.to === erst.to && m.captured),
     direkt = L.ms[1]?.captured && L.ms[1].to === erst.to;
-  for (let i = 0; i < L.n; i++) steps.push({ fen, us: us.slice(0, i + 1), x: wegSatz(L, i, z), k: i });
+  for (let i = 0; i < L.n; i++) {
+    const x = wegSatz(L, i, z);
+    steps.push({ fen, us: us.slice(0, i + 1), x, w: x.w ?? 3, k: i });
+  }
   // Beim Matt noch, warum der König nicht mehr wegkommt.
   const matt = L.mate && mateExplanation(L.gs.at(-1).fen());
   if (matt) steps.push({ fen, us: us.slice(0, L.n), x: [matt], art: 'matt' });
@@ -45631,7 +45644,7 @@ function wegBauen(fen, line, x, alt) {
       for (let i = 1; i < A.n; i++) {
         const t = wegSatz(A, i, y);
         if (i === 1) t.unshift(T(erst.captured ? 'weg.wenn' : 'weg.wenn2'));
-        steps.push({ fen, us: A.ms.slice(0, i + 1).map(uciOf), x: t, art: 'wenn' });
+        steps.push({ fen, us: A.ms.slice(0, i + 1).map(uciOf), x: t, w: t.w ?? 3, art: 'wenn' });
       }
       const b = wegBilanz(A);
       if (b) steps.at(-1).x.push(b);
@@ -45932,14 +45945,20 @@ const zArt = k =>
 function zWegAuf(k) {
   const weg = zWegBau(k);
   if (!weg) return;
-  weg.von = k;
+  weg.von = Z.erklaert = k;
+  weg.alle = weg.steps;
+  weg.steps = moSchritte(weg.alle);
   Z.weg = weg;
   Z.sel = null;
   renderZen();
   wegAlt(GV.fens[k], GV.an[k].best, weg.L.ms.map(uciOf))
     .then(alt => {
       const neu = alt && Z.weg === weg && weg.i < weg.steps.length - 1 && zWegBau(k, alt);
-      if (neu) weg.steps = neu.steps;
+      if (!neu) return;
+      // Wer in der Zugliste einen Zug antippt, sieht jeden Schritt.
+      const voll = weg.steps === weg.alle;
+      weg.alle = neu.steps;
+      weg.steps = voll ? neu.steps : moSchritte(neu.steps);
     })
     .catch(stErr);
 }
@@ -46003,7 +46022,9 @@ function zSchluss() {
   P.busy = false;
   loadPRes();
   if (!P.res.ende) {
-    const fehler = puzzleList().filter(k => !isBook(k)),
+    const list = puzzleList().filter(k => !isBook(k)),
+      besprochen = list.filter(k => momente().includes(k)),
+      fehler = besprochen.length ? besprochen : list,
       preis = k => (kind(k) === 'mmate' ? 2 : pov(GV.an[k], GV.my) - pov(GV.an[k + 1], GV.my)),
       k = fehler.sort((a, b) => preis(b) - preis(a))[0];
     P.res.ende = (k !== undefined && zWegBau(k)?.merk) || 'think';
@@ -46013,9 +46034,11 @@ function zSchluss() {
 }
 // Fehler dieser Partie, die weder hier noch unter „Deine Fehler“ schon geübt wurden
 function zOffeneFehler() {
-  const M = mistState();
+  const M = mistState(),
+    dran = k => !momente().includes(k);
   return puzzleList()
     .filter(k => k > 0 && !isBook(k) && !P.res[k])
+    .sort((a, b) => dran(a) - dran(b) || a - b)
     .map(k => ({
       fen: GV.fens[k - 1],
       pre: GV.uci[k - 1],
@@ -46320,12 +46343,13 @@ function zZeilen() {
   });
   if (weg) {
     const z = zeile('weg', weg.line),
-      wenn = weg.steps.findLast(s => s.art === 'wenn');
+      steps = weg.alle || weg.steps,
+      wenn = steps.findLast(s => s.art === 'wenn');
     if (z.ms[lead.length]) z.ms[lead.length].q = '!';
     roh.push(z);
     if (wenn) roh.push(zeile('wenn', wenn.us));
     // Der Trainer zeigt die stärkste Antwort auf den Fehler. Kam in der Partie eine andere, zweigt sie ab.
-    const folge = weg.steps.find(s => s.art === 'problem');
+    const folge = steps.find(s => s.art === 'problem');
     if (folge) roh.splice(1, 0, zeile('folge', folge.us));
   }
   if (Z.eigen) roh.push({ id: 'eigen', ms: zlZuege(fen, [...GV.uci.slice(ab, Z.eigen.von), ...Z.eigen.us]) });
@@ -46368,7 +46392,8 @@ function zZeileZu(id, i) {
   }
   ZV = null;
   const weg = zAstWeg(k);
-  weg.von = k;
+  weg.von = Z.erklaert = k;
+  weg.steps = weg.alle ||= weg.steps;
   weg.i = Math.max(
     0,
     weg.steps.findIndex(s =>
@@ -48505,6 +48530,111 @@ async function prfLauf() {
   }
 }
 if (window.__SERVER) prfLauf();
+/* ================= Besprechen nach Spielstärke =================
+   Idee von René, #271: Aus einer Partie bespricht der Trainer höchstens zwei Momente, und zwar die, die dieser Person gerade am meisten
+   bringen. Alle übrigen Fehler bleiben in Zeitleiste und Zugliste und lassen sich antippen.
+   Stufe 1 bis 5 wie bei den Lernkarten (59b-zugtiefe.js): so viele eigene Züge muss man dafür rechnen. Es zählt, wie weit jemand
+   wirklich rechnet, einen Zug darüber. Ist das noch nicht bekannt, zählt die Elo. */
+const MO_MAX = 2;
+function moStufe() {
+  const s = lpLoad(),
+    n = rtWeite();
+  return Math.min(5, n ? n + 1 : 1 + ZT_AB.filter(x => lpStart(s) >= x).length);
+}
+/* Ab welcher Stufe ein Fehler Thema ist. Kostet er Material oder ein Matt, zählt der kürzere Weg: die Strafe des Gegners oder der eigene
+   verpasste Gewinn. Lässt sich beides nicht zeigen, ist er eine Frage des Plans (3, 4) oder ein feiner Unterschied (5). */
+function moAb(k) {
+  // Ein Bauer fällt weniger auf als eine Figur und kommt deshalb eine Stufe später. Weiter als MO_WEIT Halbzüge ist immer Stufe 5.
+  const weit = (fen, e) => {
+      if (!e?.best) return 9;
+      const l = wegLauf(fen, (e.pv?.[0] === e.best ? e.pv : [e.best]).slice(0, MO_WEIT));
+      return ixTiefe(l) || (l.net >= 1 ? Math.ceil(l.n / 2) + 1 : 9);
+    },
+    // Die Strafe hat die Ursachensuche (58b-ursache.js) meist schon gerechnet.
+    strafe = uwZug(k)?.z,
+    eigen = strafe === 1 ? 9 : weit(GV.fens[k], GV.an[k]),
+    ab = Math.min(eigen, eigen === 1 ? 9 : strafe || weit(GV.fens[k + 1], GV.an[k + 1]));
+  return ab < 9 ? Math.min(5, ab) : { mmate: 3, blun: 3, mist: 4 }[kind(k)] || 5;
+}
+const MO_WEIT = 9;
+const moPreis = k =>
+  kind(k) === 'mmate' ? 2 : GV.an[k] && GV.an[k + 1] ? pov(GV.an[k], GV.my) - pov(GV.an[k + 1], GV.my) : 0;
+/* Teures zuerst. Woran man wachsen kann, geht bei ähnlichem Preis vor (MO_PLUS). Gerechnet wird nur so weit, bis feststeht, dass kein
+   billigerer Fehler die Gefundenen mehr überholt. Sonst müsste ein Handy nach einer wilden Partie sekundenlang rechnen. */
+const MO_PLUS = 0.3;
+function moWahl(L, n) {
+  const gut = [],
+    zuSchwer = [];
+  for (const k of L.filter(k => !isBook(k)).sort((a, b) => moPreis(b) - moPreis(a))) {
+    const preis = Math.min(1, moPreis(k));
+    if (gut.length >= MO_MAX && gut[MO_MAX - 1].w >= preis + MO_PLUS) break;
+    const ab = moAb(k);
+    if (ab > n) zuSchwer.push({ k, ab });
+    else {
+      gut.push({ k, w: preis + (preis > 0 && ab >= n - 1 ? MO_PLUS : 0) });
+      gut.sort((a, b) => b.w - a.w);
+    }
+  }
+  if (gut.length) return gut.slice(0, MO_MAX).map(x => x.k);
+  // Nichts Passendes: der eine Fehler, der am nächsten dran ist. Dort führt der Trainer in kleinen Schritten hindurch.
+  return zuSchwer
+    .sort((a, b) => a.ab - b.ab)
+    .slice(0, 1)
+    .map(x => x.k);
+}
+let moAlt = null;
+function momente() {
+  const keys = keyMoves(),
+    n = moStufe(),
+    stand = JSON.stringify([
+      GV.id,
+      GV.my,
+      n,
+      GV.uci.length,
+      P.res?.why,
+      keys.map(k => [k, kind(k), GV.cls[k].unsure, GV.an[k]?.pv, GV.an[k + 1]?.pv]),
+    ]);
+  if (moAlt?.stand === stand) return moAlt.L;
+  const fehler = keys.filter(k => isErr(k) && !GV.cls[k].unsure),
+    // In Zeitnot fehlte die Uhr und nicht das Wissen.
+    ruhig = fehler.filter(k => {
+      const e = uwZug(k);
+      return (e?.s || e?.c) !== 'zeit';
+    }),
+    L = moWahl(ruhig.length ? ruhig : fehler, n),
+    // Ist noch Platz, kommt ein starker Zug dazu, sonst die Stelle, an der die Eröffnung verlassen wurde.
+    mehr = [keys.filter(k => kind(k) === 'great').sort((x, y) => moGewinn(y) - moGewinn(x))[0], keys.find(isBook)];
+  for (const k of mehr) if (k !== undefined && L.length < MO_MAX) L.push(k);
+  moAlt = { stand, L: L.sort((x, y) => x - y) };
+  return moAlt.L;
+}
+const moGewinn = k => (GV.an[k - 1] ? pov(GV.an[k], GV.my) - pov(GV.an[k - 1], GV.my) : 0);
+// Wo die Besprechung beginnt: beim ersten Moment, der noch nicht allein gelöst ist.
+function moStart() {
+  loadPRes();
+  const L = momente();
+  return L.find(k => P.res[k] !== 'ok') ?? L[0] ?? zReviewTarget();
+}
+/* Zu jedem Fehler unter den Momenten gehört die Erklärung bis zum Merksatz, bevor es weitergeht. Schon erklärt ist er, solange man bei
+   ihm bleibt. true: Die Erklärung hat begonnen. */
+function moErklaert() {
+  const k = Z.k;
+  if (Z.mode !== 'analysis' || Z.st !== 'view' || Z.erklaert === k || !momente().includes(k)) return false;
+  if (!isErr(k) || isBook(k)) return false;
+  zWegAuf(k);
+  return Z.weg?.von === k;
+}
+/* ---- Schrittgröße ----
+   Bis 1200 Elo wird jeder Zug erklärt. Darüber fallen Schritte weg, die nur sagen, was man ohnehin sieht. Der erste Zug, der letzte mit
+   der Pointe, die Antwort auf „Und wenn?“ und der Merksatz bleiben immer. Die ganze Zugfolge steht in der Zugliste darunter. */
+function moSchritte(steps, n = moStufe()) {
+  const min = n < 3 ? 0 : n < 4 ? 2 : 3;
+  return steps.filter((s, i) => {
+    const vor = steps[i - 1],
+      nach = steps[i + 1];
+    return s.w === undefined || s.w >= min || vor?.art !== s.art || nach?.art !== s.art;
+  });
+}
 /* ================= Warum ein Fehler passiert ist =================
    Zu jedem eigenen Fehler merkt sich die App die Umstände und bildet daraus höchstens eine Vermutung. Gesagt wird nur, was Brett und
    Uhr hergeben: Ohne Uhr bleiben die Zeiten leer, und passen mehrere Ursachen, bleibt es bei „Offen“. Was der Spieler selbst wählt,
@@ -52501,7 +52631,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.40', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.41', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -52512,7 +52642,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.40';
+    const draft = fen + '\n' + move + '\n1.95.41';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

@@ -346,7 +346,7 @@ function gInit() {
       return;
     }
     // Abschluss: noch einmal vom ersten Moment an
-    if (['ende', 'schon'].includes(Z.summary)) return goMove(keyMoves()[0]);
+    if (['ende', 'schon'].includes(Z.summary)) return goMove(momente()[0] ?? keyMoves()[0]);
     zBetter();
   };
   $('zbetter').onclick = () => {

@@ -184,6 +184,10 @@ function tippMiss(r) {
 }
 
 /* ---- Ein Satz je Zug ---- */
+/* Wie viel ein Satz verrät: 1 nur, dass gezogen wurde, 2 ein Schlag oder Schach, 3 eine Idee. Danach richtet sich die Schrittgröße
+   der Partieanalyse (moSchritte in 21b-momente.js). */
+const WEG_GEWICHT = k =>
+  /^(ok|back|er\.(ok|back|only|check))$/.test(k) ? 1 : /^(x|er\.x)\.|^(check|dazu|was|er\.gibt)$/.test(k) ? 2 : 3;
 function wegSatz(L, i, z) {
   const m = L.ms[i],
     vor = L.gs[i],
@@ -193,7 +197,10 @@ function wegSatz(L, i, z) {
     mein = m.color === L.me,
     zurueck = m.captured && prev?.captured && prev.to === m.to,
     out = [],
-    sag = (k, v) => out.push(T('weg.' + k, v || s));
+    sag = (k, v) => {
+      out.w = Math.max(out.w || 0, WEG_GEWICHT(k));
+      out.push(T('weg.' + k, v || s));
+    };
   if (nach.in_checkmate()) return [T('weg.mate', s)];
   if (!mein) {
     if (zurueck) {
@@ -298,7 +305,10 @@ function wegBauen(fen, line, x, alt) {
   const erst = L.ms[0],
     schlag = L.gs[1].moves({ verbose: true }).filter(m => m.to === erst.to && m.captured),
     direkt = L.ms[1]?.captured && L.ms[1].to === erst.to;
-  for (let i = 0; i < L.n; i++) steps.push({ fen, us: us.slice(0, i + 1), x: wegSatz(L, i, z), k: i });
+  for (let i = 0; i < L.n; i++) {
+    const x = wegSatz(L, i, z);
+    steps.push({ fen, us: us.slice(0, i + 1), x, w: x.w ?? 3, k: i });
+  }
   // Beim Matt noch, warum der König nicht mehr wegkommt.
   const matt = L.mate && mateExplanation(L.gs.at(-1).fen());
   if (matt) steps.push({ fen, us: us.slice(0, L.n), x: [matt], art: 'matt' });
@@ -325,7 +335,7 @@ function wegBauen(fen, line, x, alt) {
       for (let i = 1; i < A.n; i++) {
         const t = wegSatz(A, i, y);
         if (i === 1) t.unshift(T(erst.captured ? 'weg.wenn' : 'weg.wenn2'));
-        steps.push({ fen, us: A.ms.slice(0, i + 1).map(uciOf), x: t, art: 'wenn' });
+        steps.push({ fen, us: A.ms.slice(0, i + 1).map(uciOf), x: t, w: t.w ?? 3, art: 'wenn' });
       }
       const b = wegBilanz(A);
       if (b) steps.at(-1).x.push(b);
@@ -626,14 +636,20 @@ const zArt = k =>
 function zWegAuf(k) {
   const weg = zWegBau(k);
   if (!weg) return;
-  weg.von = k;
+  weg.von = Z.erklaert = k;
+  weg.alle = weg.steps;
+  weg.steps = moSchritte(weg.alle);
   Z.weg = weg;
   Z.sel = null;
   renderZen();
   wegAlt(GV.fens[k], GV.an[k].best, weg.L.ms.map(uciOf))
     .then(alt => {
       const neu = alt && Z.weg === weg && weg.i < weg.steps.length - 1 && zWegBau(k, alt);
-      if (neu) weg.steps = neu.steps;
+      if (!neu) return;
+      // Wer in der Zugliste einen Zug antippt, sieht jeden Schritt.
+      const voll = weg.steps === weg.alle;
+      weg.alle = neu.steps;
+      weg.steps = voll ? neu.steps : moSchritte(neu.steps);
     })
     .catch(stErr);
 }
@@ -697,7 +713,9 @@ function zSchluss() {
   P.busy = false;
   loadPRes();
   if (!P.res.ende) {
-    const fehler = puzzleList().filter(k => !isBook(k)),
+    const list = puzzleList().filter(k => !isBook(k)),
+      besprochen = list.filter(k => momente().includes(k)),
+      fehler = besprochen.length ? besprochen : list,
       preis = k => (kind(k) === 'mmate' ? 2 : pov(GV.an[k], GV.my) - pov(GV.an[k + 1], GV.my)),
       k = fehler.sort((a, b) => preis(b) - preis(a))[0];
     P.res.ende = (k !== undefined && zWegBau(k)?.merk) || 'think';
@@ -707,9 +725,11 @@ function zSchluss() {
 }
 // Fehler dieser Partie, die weder hier noch unter „Deine Fehler“ schon geübt wurden
 function zOffeneFehler() {
-  const M = mistState();
+  const M = mistState(),
+    dran = k => !momente().includes(k);
   return puzzleList()
     .filter(k => k > 0 && !isBook(k) && !P.res[k])
+    .sort((a, b) => dran(a) - dran(b) || a - b)
     .map(k => ({
       fen: GV.fens[k - 1],
       pre: GV.uci[k - 1],

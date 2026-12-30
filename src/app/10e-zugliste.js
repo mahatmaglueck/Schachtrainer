@@ -131,12 +131,13 @@ function zZeilen() {
   });
   if (weg) {
     const z = zeile('weg', weg.line),
-      wenn = weg.steps.findLast(s => s.art === 'wenn');
+      steps = weg.alle || weg.steps,
+      wenn = steps.findLast(s => s.art === 'wenn');
     if (z.ms[lead.length]) z.ms[lead.length].q = '!';
     roh.push(z);
     if (wenn) roh.push(zeile('wenn', wenn.us));
     // Der Trainer zeigt die stärkste Antwort auf den Fehler. Kam in der Partie eine andere, zweigt sie ab.
-    const folge = weg.steps.find(s => s.art === 'problem');
+    const folge = steps.find(s => s.art === 'problem');
     if (folge) roh.splice(1, 0, zeile('folge', folge.us));
   }
   if (Z.eigen) roh.push({ id: 'eigen', ms: zlZuege(fen, [...GV.uci.slice(ab, Z.eigen.von), ...Z.eigen.us]) });
@@ -179,7 +180,8 @@ function zZeileZu(id, i) {
   }
   ZV = null;
   const weg = zAstWeg(k);
-  weg.von = k;
+  weg.von = Z.erklaert = k;
+  weg.steps = weg.alle ||= weg.steps;
   weg.i = Math.max(
     0,
     weg.steps.findIndex(s =>
