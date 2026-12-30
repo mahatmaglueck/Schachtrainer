@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.23 – 2026-12-30
+
+- **Geheimauftrag**: Die neue vierte Stufe, wenn ihr zu zweit eine Eröffnung lernt. Eine Person weicht heimlich einmal vom gelernten Weg ab, die andere sucht die richtige Antwort. Danach erklärt der Trainer beiden, ob der Zug schwächer oder nur anders war und wozu die Antwort gut ist.
+- **An einem Gerät** reicht ihr es kurz weiter, und erst ein Tipp zeigt den Auftrag. **An zwei Geräten** lost der Server aus, wer ihn bekommt, und sagt es nur dieser Person.
+- Zu allen Eröffnungen der App gibt es geprüfte Abweichungen für beide Farben. Es zählen alle guten Antworten, nicht nur eine.
+
 ## 1.95.22 – 2026-12-30
 
 - **Gegen einen Gegner spielen**: An jedem Brett, dessen Aufgabe man zu zweit spielen kann, steht das jetzt im Menü mit den drei Punkten. Ein Tipp legt eine kleine Auswahl darüber: **E-Brett**, **Name** und **Zurück**.

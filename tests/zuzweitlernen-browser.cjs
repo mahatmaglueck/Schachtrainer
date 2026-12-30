@@ -44,7 +44,8 @@ async function one(browser,out,width,height,theme,lang){
   // 4 · Auswendig: Die Fehler der anderen Person stehen am Ende da, der eigene Lernstand bleibt fehlerfrei
   await taste('stufe');if((await stand())[0]==='guide')await taste('stufe');assert.deepEqual([await stand(),await sagt()],[['recall',0,false],await T('zw.s.recall')]);await zug(U[0]);assert.equal(await sagt(),'','Beim Aufsagen bleibt der Trainer still');await daneben('a7a6');assert.equal(await p.evaluate(()=>hintSq),null,'Auswendig wird nichts verraten');const f=await sagt();assert.ok(f.startsWith('a6')&&(lang==='de'||!/Theoriezug/.test(f)),f);for(const u of U.slice(1))await zug(u)
   assert.deepEqual(await stand(),['recall',6,true]);assert.ok((await sagt()).includes(await T('zw.e.fehl',{a:name,x:0,b:'Mila',y:1})),await sagt());e=(await lm())['Italienisch (Giuoco Piano)'].learning['w:3'];assert.deepEqual([e.days.length,e.attempts.at(-1).passed],[1,true])
-  assert.equal(await p.locator('#spKreise .krGolden').textContent().then(t=>t.trim()),await p.evaluate(()=>trRaw('Weiterspielen')));await bild('auswendig')
+  // Danach kommt der Geheimauftrag (tests/geheimauftrag-browser.cjs). Weiterspielen steht daneben
+  assert.equal(await p.locator('#spKreise .krGolden').textContent().then(t=>t.trim()),await T('zw.secret'));assert.ok((await p.evaluate(()=>KS.L.map(x=>x.k))).includes('frei'));await bild('auswendig')
   // 5 · Farben tauschen: Es geht von vorn los, jetzt mit Schwarz unten. Was Schwarz lernt, ändert den Stand mit Weiß nicht
   await taste('tausch');assert.deepEqual([await stand(),await p.evaluate(()=>[ZZ.ich,flip])],[['see',0,false],['b',true]]);for(const u of U)await zug(u);const l2=(await lm())['Italienisch (Giuoco Piano)'].learning;assert.deepEqual([l2['w:3'],l2['b:3'].seen],[e,true])
   // 6 · Weiterspielen: eine freie Partie ab dieser Stellung, gespeichert wie jede andere zu zweit

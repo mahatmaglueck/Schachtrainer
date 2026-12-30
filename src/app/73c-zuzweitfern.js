@@ -4,7 +4,7 @@
    Wer hinausgeht, macht eine Pause. Es ist eine Übung und keine Partie: keine Wertung, nichts unter „Partien“.
    In Partien gegen Menschen (Modus „match“) bleibt der Trainer still, daran ändert sich nichts.
    Wie viel Hilfe jemand möchte (help: [meine, deine]), sehen beide.
-   SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t}, run, rev, since, updated}
+   SO.pairs: {id, status, own, with:{uid, name}, my, line, half, stage, moves, turn, note:{f, t, s}, run, rev, since, updated}
    ZZ.fern: {id, run, offen, notiz, …}. offen ist der eigene Zug, bis der Server ihn hat, notiz ein Fehler oder Tipp dazu. */
 const ZF_TAKT = 2500,
   ZF_RUHE = 10000;
@@ -57,7 +57,7 @@ function zfAuf(d) {
       rev: d.rev,
       seit: Date.now(),
       letzter,
-      gezaehlt: frei || d.moves.length > letzter,
+      gezaehlt: frei || d.stage === 'secret' || d.moves.length > letzter,
     },
     lern: frei
       ? null
@@ -70,13 +70,18 @@ function zfAuf(d) {
           fehl: { ...d.note.f },
           tipps: new Set(d.note.t),
           versuch: 0,
-          wort: d.moves.length ? '' : T('zw.s.' + d.stage),
+          wort: d.moves.length ? '' : T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
           pfeil: '',
           fertig: false,
           hilfe: zfHilfe(d),
         },
   });
   if (mode !== 'duo') return;
+  // Nur wer den Auftrag hat, bekommt eine Losnummer.
+  if (d.stage === 'secret' && d.note.s) {
+    ZZ.lern.ga = gaWahl(ZZ.lern, d.my, d.note.s);
+    if (ZZ.lern.ga && d.moves.length <= ZZ.lern.ga.i) ZZ.lern.wort = gaEigen();
+  }
   if (!zfZiel()) draw();
   zfTakt(ZF_TAKT);
   // Die eigene Wahl vom letzten Mal gilt auch hier, sobald die andere Person sie sehen kann.
@@ -86,7 +91,7 @@ function zfAuf(d) {
 function zfZiel() {
   const L = ZZ.lern;
   if (!L) return zzVorbei();
-  if (zzZahl() < L.halb) L.pfeil = L.st === 'see' && zfDran() ? L.l.uci[zzZahl()] : '';
+  if (!gaStand(L) && zzZahl() < L.halb) L.pfeil = L.st === 'see' && zfDran() ? L.l.uci[zzZahl()] : '';
   else if (!L.fertig) zlFertig(L);
   zlHilf();
   return false;
@@ -379,13 +384,18 @@ const zfArt = d => {
   const U = d.status === 'on' ? d.moves : zfFen(d) ? [] : zlLinie(d.line).uci.slice(0, d.half);
   return { fen: tdFen(zfFen(d), U), flip: d.my === 'b', last: U.at(-1) };
 };
-const zfFertig = d => d.stage !== 'free' && d.moves.length >= d.half;
+const zfFertig = d => {
+  // Ein Geheimauftrag ist mit der Antwort auf die Abweichung zu Ende. Das weiß der Server nicht.
+  const i = d.stage === 'secret' ? d.moves.findIndex((u, k) => u !== zlLinie(d.line).uci[k]) : -1;
+  return d.stage !== 'free' && (d.moves.length >= d.half || (i >= 0 && d.moves.length > i + 1));
+};
+const zfZug = d => d.turn && !zfFertig(d);
 const zfStatus = d =>
   d.status === 'ask'
     ? T(d.own ? 'zf.ask' : 'cup.new.ask')
     : d.status === 'no'
       ? T('zf.nein', { n: zfName(d) })
-      : d.turn
+      : zfZug(d)
         ? T('mt.yourturn')
         : zfFertig(d)
           ? T('zw.' + d.stage)
@@ -398,24 +408,24 @@ const zfKacheln = () =>
     // Zwischen den offenen Partien steht dabei, dass es eine Übung ist.
     r: T('zf.kurz') + ' · ' + zfStatus(d),
     k: T('zf.kurz'),
-    hot: d.turn || (d.status === 'ask' && !d.own),
+    hot: zfZug(d) || (d.status === 'ask' && !d.own),
     go: () => zfGo(d),
   }));
 const zfCards = () =>
   (SO.pairs || [])
-    .filter(d => d.turn || (d.status === 'ask' && !d.own))
+    .filter(d => zfZug(d) || (d.status === 'ask' && !d.own))
     .map(d => ({
       id: 'pair-' + d.id,
       ic: 'users',
       pic: 'dorf3',
       nc: d.with,
       art: zfArt(d),
-      rang: d.turn ? 1 : 0.6,
+      rang: zfZug(d) ? 1 : 0.6,
       at: d.updated * 1000,
-      line: d.turn ? T('mt.yourturn') : d.with.name,
+      line: zfZug(d) ? T('mt.yourturn') : d.with.name,
       t: T('zf.mit', { n: zfName(d) }),
       r: zfTitel(d),
-      p: d.turn ? '' : T('cup.card.ask', { n: zfName(d) }),
-      main: T(d.turn ? 'today.resume' : 'today.look'),
+      p: zfZug(d) ? '' : T('cup.card.ask', { n: zfName(d) }),
+      main: T(zfZug(d) ? 'today.resume' : 'today.look'),
       go: () => zfGo(d),
     }));

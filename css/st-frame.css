@@ -1003,7 +1003,7 @@ body .top #sw button.hjpOn{color:var(--ink)}
 .hjprol{text-align:center;margin:calc(var(--sp-1) * 4.5) 0 calc(var(--sp-1) * 1.5)}
 .hjagain{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-1) 0 calc(var(--sp-1) * 3.5)}.hjagain small{color:var(--mute);font-size:var(--fs-xs);line-height:1.35}.hjagain .btn{flex:0 0 auto}
 .tdc.up{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.tdc.dn{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
-.ngl{margin:var(--sp-1) 0 calc(var(--sp-1) * 1.5);font-size:var(--fs-s);color:var(--mute)}.ngseg{display:flex;margin-bottom:calc(var(--sp-1) * 3.5)}.ngseg button{flex:1;padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 1.5)}
+.ngseg.zlStufen{display:grid;grid-template-columns:1fr 1fr}.ngl{margin:var(--sp-1) 0 calc(var(--sp-1) * 1.5);font-size:var(--fs-s);color:var(--mute)}.ngseg{display:flex;margin-bottom:calc(var(--sp-1) * 3.5)}.ngseg button{flex:1;padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 1.5)}
 .zzen{display:flex;align-items:center;gap:var(--sp-2)}.zzen input{width:16px;height:16px;accent-color:var(--acc)}
 
 /* ===== Heldenreise ===== */

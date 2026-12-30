@@ -81,6 +81,17 @@ namespace {
 	// Nach einem Matt zieht niemand mehr.
 	$db->pdo->exec("UPDATE st_pairs SET stage = 'free', moves = 'f2f3 e7e5 g2g4 d8h4' WHERE id = $id"); check($zug('ben', 'a2a3', 4, [], 3)->status === 409, 'Matt');
 
+	// Geheimauftrag: Das Los trifft genau eine Person, und nur sie erfährt davon. Nach der Antwort geht es weiter, auch vor dem Ende der Variante.
+	$db->pdo->exec("UPDATE st_pairs SET moves = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5', stage = 'recall' WHERE id = $id"); $los = ['ada' => 0, 'ben' => 0]; $lauf = 3;
+	for ($i = 0; $i < 60; $i++) {
+		$x = $als('ada')->next($id, 'secret', false, $als('ada')->look($id)->data['rev']); check($x->status === 200 && $x->data['stage'] === 'secret' && $x->data['run'] === ++$lauf, 'Auftrag ' . $i);
+		$s = array_map(fn (string $u) => $note($als($u)->look($id)->data)['s'] ?? 0, ['ada' => 'ada', 'ben' => 'ben']); check(count(array_filter($s)) === 1, 'genau einer: ' . json_encode($s)); $wer = array_search(max($s), $s, true); $los[$wer]++;
+		$andere = $wer === 'ada' ? 'ben' : 'ada'; foreach ([$als($andere)->look($id)->data, $als($andere)->index()->data['pairs'][0]] as $d) { check($note($d) === [] && array_keys($d) === array_keys($als($wer)->look($id)->data), 'die andere Person merkt nichts: ' . json_encode($d)); }
+		$w = $x->data['my'] === 'w' ? 'ada' : 'ben'; $b = $w === 'ada' ? 'ben' : 'ada'; check($zug($w, 'e2e4', 0, ['f' => ['0' => 1], 's' => 7], $lauf)->status === 200 && $als('ada')->next($id, 'secret', false, $als('ada')->look($id)->data['rev'])->status === 409, 'noch hat niemand geantwortet');
+		check(($note($als($wer)->look($id)->data)['s'] ?? 0) === $s[$wer] && !isset($note($als($andere)->look($id)->data)['s']), 'das Los bleibt, und niemand gibt sich selbst eins'); check($zug($b, 'e7e5', 1, [], $lauf)->status === 200, 'Antwort');
+	}
+	check(min($los) > 5, 'mal die eine, mal die andere: ' . json_encode($los)); $x = $als('ada')->next($id, 'see', false, $als('ada')->look($id)->data['rev'])->data; check($note($x) === [] && $note($als('ben')->look($id)->data) === [], 'danach ist das Los weg');
+
 	// Eine Stellung ausspielen: nur eine erlaubte und nur frei. Schwarz am Zug fängt an, von vorn geht es jederzeit, auch mit getauschten Farben.
 	$st = 'fen|4k3/8/8/8/8/8/4P3/4K3 b - -';
 	foreach ([['ben', $st, 6, 'free', 'w'], ['ben', $st, 0, 'see', 'w'], ['ben', 'fen|', 0, 'free', 'w'], ['ben', 'fen|Unsinn', 0, 'free', 'w'], ['ben', 'fen|4k3/8/8/8/8/8/8/8 w - -', 0, 'free', 'w'], ['ben', 'fen|7k/5Q2/6K1/8/8/8/8/8 b - -', 0, 'free', 'w'], ['ben', $st, 0, 'free', 'x'], ['ada', $st, 0, 'free', 'w']] as $x) {
@@ -102,5 +113,5 @@ namespace {
 	// Aufräumen: Einladungen nach einem Monat, laufende Übungen erst nach einem halben Jahr
 	$db->pdo->exec('DELETE FROM st_pairs'); $jetzt = time(); $alt = $als('ada')->create('ben', $linie, 6, 'see', 'w')->data['id']; $an = $als('ada')->create('cem', $linie, 6, 'see', 'w')->data['id']; $als('cem')->answer($an, true);
 	$pairs->clean($jetzt); check($zahl() === 2, 'Frisches bleibt'); $pairs->clean($jetzt + 40 * 86400); check($als('ada')->look($alt)->status === 404 && $als('cem')->look($an)->status === 200, 'nach 40 Tagen'); $pairs->clean($jetzt + 200 * 86400); check($zahl() === 0, 'nach 200 Tagen');
-	echo "Gemeinsam üben: Einladung, Züge und Stufen für beide gleich, Fehler und Tipps bleiben bei jedem selbst\n";
+	echo "Gemeinsam üben: Einladung, Züge und Stufen für beide gleich, Fehler, Tipps und der Geheimauftrag bleiben bei jedem selbst\n";
 }

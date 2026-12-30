@@ -14,11 +14,13 @@ use OCP\IUserManager;
  * Das ist keine Partie: Es steht nicht in st_matches, zählt für keine Wertung, und nur hier hilft der Trainer. In Partien bleibt er still.
  * Beide sehen alle Züge. Was jemand falsch gemacht oder nachgesehen hat (note), bekommt nur die Person selbst zurück, sonst niemand.
  * Nur wie viel Hilfe jemand möchte (help), sehen beide.
+ * secret ist der Geheimauftrag: Eine der beiden soll einmal vom gelernten Weg abweichen. Wer, das lost der Server aus. Die Losnummer steht in
+ * der Notiz dieser Person und geht nur an sie. Welcher Zug es ist, wählt damit ihr Gerät, hier steht davon nichts.
  * line ist entweder eine Variante der App (Eröffnung|Name) oder mit „fen|“ davor eine Stellung, die beide ausspielen. Dann gibt es nur die Stufe free.
- * stage: see, guide, recall, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
+ * stage: see, guide, recall, secret, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
  */
 class Pairs {
-	public const STAGES = ['see', 'guide', 'recall'];
+	public const STAGES = ['see', 'guide', 'recall', 'secret'];
 	/** Wie viel Hilfe jemand für sich möchte. Das sehen beide, anders als Fehler und Tipps. */
 	public const HELP = ['viel', 'wenig', 'keine'];
 	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
@@ -47,8 +49,8 @@ class Pairs {
 			return null;
 		}
 		$q = $this->db->getQueryBuilder();
-		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
-			'stage' => $stage, 'status' => 'ask', 'moves' => '', 'owner_note' => '', 'other_note' => '', 'run' => 1, 'rev' => 1, 'since' => $now, 'updated' => $now]));
+		$q->insert('st_pairs')->values(array_map(fn ($v) => $this->param($q, $v), $this->notes($stage, '', '') + ['owner_uid' => $uid, 'other_uid' => $to, 'side' => $side, 'line' => $line, 'half' => $half,
+			'stage' => $stage, 'status' => 'ask', 'moves' => '', 'run' => 1, 'rev' => 1, 'since' => $now, 'updated' => $now]));
 		$q->executeStatement();
 		return $this->look($uid, (int)$q->getLastInsertId());
 	}
@@ -110,7 +112,8 @@ class Pairs {
 		return $this->only($q, ['id' => $id, 'run' => $run])->executeStatement() === 1;
 	}
 
-	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. free: ab hier weiterspielen,
+	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. Ein Geheimauftrag endet früher,
+	 *  nämlich mit der richtigen Antwort. Die kennt nur die App, deshalb reicht hier ein Zug von beiden. free: ab hier weiterspielen,
 	 *  bei einer Stellung von vorn */
 	public function next(string $uid, int $id, string $stage, bool $swap, int $rev, int $now): ?array {
 		$r = $this->row($uid, $id);
@@ -120,10 +123,10 @@ class Pairs {
 		$fen = $this->fen($r) !== '';
 		$free = $stage === 'free' && !$fen;
 		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || ($fen ? $stage !== 'free' : (!$free && !in_array($stage, self::STAGES, true))
-			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < (int)$r['half']))) {
+			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < ($r['stage'] === 'secret' ? 2 : (int)$r['half'])))) {
 			throw new \DomainException('Die Übung ist schon weiter');
 		}
-		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($free ? [] : ['moves' => '', 'owner_note' => json_encode(['h' => $this->help($r, 'owner_note')]), 'other_note' => json_encode(['h' => $this->help($r, 'other_note')]), 'run' => (int)$r['run'] + 1,
+		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($free ? [] : $this->notes($stage, $this->help($r, 'owner_note'), $this->help($r, 'other_note')) + ['moves' => '', 'run' => (int)$r['run'] + 1,
 			'side' => $swap ? ($r['side'] === 'w' ? 'b' : 'w') : $r['side']]));
 		return $this->look($uid, $id);
 	}
@@ -176,7 +179,21 @@ class Pairs {
 		}
 		$t = array_values(array_unique(array_map('intval', array_filter(is_array($note['t'] ?? null) ? $note['t'] : [], $mine))));
 		$h = in_array($note['h'] ?? null, self::HELP, true) ? $note['h'] : $this->help($r, $this->own($r, $uid));
-		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h]);
+		$s = $this->secret($r, $this->own($r, $uid));
+		return json_encode(['f' => (object)$f, 't' => $t, 'h' => $h] + ($s ? ['s' => $s] : []));
+	}
+
+	/** Die Notizen für einen neuen Durchgang. Beim Geheimauftrag bekommt eine der beiden eine Losnummer. */
+	private function notes(string $stage, string $owner, string $other): array {
+		$n = ['owner_note' => ['h' => $owner], 'other_note' => ['h' => $other]];
+		if ($stage === 'secret') {
+			$n[random_int(0, 1) ? 'owner_note' : 'other_note']['s'] = random_int(1, 9999);
+		}
+		return array_map('json_encode', $n);
+	}
+
+	private function secret(array $r, string $column): int {
+		return $r['stage'] === 'secret' ? (int)(json_decode((string)$r[$column], true)['s'] ?? 0) : 0;
 	}
 
 	/** Leer, solange die Person noch nichts gewählt hat */

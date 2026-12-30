@@ -3,7 +3,8 @@
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs')
 const NAME={ada:'Ada Muster',ben:'Ben Beispiel',cem:'Cem'},LINIE='e4|Italienisch (Giuoco Piano)'
-const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0}
+// los: wer den Geheimauftrag bekommt und mit welcher Nummer. Die Nummer bleibt, was auch immer das Gerät schickt.
+const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0,los:['ada',1]},merk=(x,u,b)=>{const s=x.notes[u]?.s;x.notes[u]={...b.note,...(s?{s}:{})}}
  const sicht=u=>{const x=Z.x,own=x.owner===u,my=own===(x.side==='w')?'w':'b',n=x.moves.length;return{id:x.id,status:x.status,own,with:{uid:own?x.other:x.owner,name:NAME[own?x.other:x.owner]},my,line:x.line,half:x.half,stage:x.stage,moves:[...x.moves],turn:x.status==='on'&&(n%2?'b':'w')===my&&(x.stage==='free'||n<x.half),note:(({h,...n})=>n)(x.notes[u]||{}),help:[x.notes[u]?.h||'',x.notes[own?x.other:x.owner]?.h||''],run:x.run,rev:x.rev,since:1,updated:x.rev}}
  return Object.assign(Z,{sicht,async route(p,u){await p.route(/\/api\/(pairs|tasks|players|matches$)/,async r=>{const q=r.request(),url=new URL(q.url()),w=url.pathname,m=q.method(),b=q.postDataJSON()||{},x=Z.x,ok=json=>r.fulfill({json}),nein=s=>r.fulfill({status:s,json:{detail:'x'}}),da=x&&[x.owner,x.other].includes(u)
   if(Z.aus)return r.abort();if(m!=='GET')Z.posts.push([u,m,w.replace(/^.*\/api/,''),b])
@@ -14,15 +15,16 @@ const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0}
   if(!da||!w.includes('/pairs/'+x.id))return nein(404);if(m==='GET')return ok(sicht(u))
   if(m==='DELETE'){if(x.status==='on')x.status='end';else if(x.owner===u)Z.x=null;x.rev++;return ok({ok:true})}
   if(w.endsWith('/me')){x.status=b.join?'on':'no';x.rev++;return ok(sicht(u))}
-  if(w.endsWith('/note')){if(b.run!==x.run)return nein(404);x.notes[u]=b.note;return ok({ok:true})}
-  if(w.endsWith('/move')){if(!sicht(u).turn||b.run!==x.run||b.n!==x.moves.length)return nein(409);x.moves.push(b.move);if(x.stage!=='free')x.notes[u]=b.note;x.rev++;return ok(sicht(u))}
-  if(w.endsWith('/next')){if(b.rev!==x.rev||x.stage!=='free'&&x.moves.length<x.half)return nein(409);x.rev++;x.stage=b.stage;if(b.stage!=='free'){x.moves=[];for(const k in x.notes)x.notes[k]={h:x.notes[k].h};x.run++;if(b.swap)x.side=x.side==='w'?'b':'w'}return ok(sicht(u))}
+  if(w.endsWith('/note')){if(b.run!==x.run)return nein(404);merk(x,u,b);return ok({ok:true})}
+  if(w.endsWith('/move')){if(!sicht(u).turn||b.run!==x.run||b.n!==x.moves.length)return nein(409);x.moves.push(b.move);if(x.stage!=='free')merk(x,u,b);x.rev++;return ok(sicht(u))}
+  if(w.endsWith('/next')){if(b.rev!==x.rev||x.stage!=='free'&&x.moves.length<(x.stage==='secret'?2:x.half))return nein(409);x.rev++;x.stage=b.stage;if(b.stage!=='free'){x.moves=[];for(const k in x.notes)x.notes[k]={h:x.notes[k].h};if(b.stage==='secret')x.notes[Z.los[0]]={...x.notes[Z.los[0]],s:Z.los[1]};x.run++;if(b.swap)x.side=x.side==='w'?'b':'w'}return ok(sicht(u))}
   return nein(404)})}})}
 module.exports=async function zuzweitfern(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99}})
  await Promise.all([[390,844,'light','de'],[1280,900,'dark','de'],[320,640,'light','ru']].map(r=>one(browser,out,...r)))
  console.log('PASS: Gemeinsam üben an zwei Geräten: Einladung, Züge, Pause, Fehler nur bei einem selbst, Stufen, elektronisches Brett, Ende')
 }
+Object.assign(module.exports,{neuerServer,NAME})
 async function one(browser,out,width,height,theme,lang){
  const S=neuerServer(),P=[],errors=[],at=' bei '+lang+' '+width
  // Jedes Konto mit eigenem Browserspeicher
