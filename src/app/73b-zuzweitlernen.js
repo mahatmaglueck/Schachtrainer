@@ -239,7 +239,7 @@ function zlMerken(L) {
   ls.set('ot-lm', JSON.stringify(m));
   stPush('lm');
   TV.sk = null;
-  tdEvent('opening', { name: L.l.name, side, count, stage: st, passed });
+  tdEvent('opening', { name: L.l.name, side, count, stage: st, passed, p: Object.keys(r.mistakes)[0] });
 }
 // Nach dem letzten Zug der Variante geht es als freie Partie weiter.
 function zlFrei() {

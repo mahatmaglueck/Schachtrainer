@@ -345,6 +345,10 @@ async function hjSync() {
         h.gr = HJ.s.gr = grMerge(HJ.s.gr, h.gr);
         ls.set('ot-hero', JSON.stringify(HJ.s));
       }
+      if (h.ixe || HJ.s.ixe) {
+        h.ixe = HJ.s.ixe = ixVereint(HJ.s.ixe, h.ixe);
+        ls.set('ot-hero', JSON.stringify(HJ.s));
+      }
       if (h.mist || HJ.s.mist) {
         h.mist = HJ.s.mist = mistMerge(HJ.s.mist, h.mist);
         ls.set('ot-hero', JSON.stringify(HJ.s));

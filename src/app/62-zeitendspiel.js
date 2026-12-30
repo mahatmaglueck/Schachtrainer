@@ -111,6 +111,13 @@ function timedFinish(t, result) {
   if (t !== timedEnd || t.result) return;
   clearInterval(t.timer);
   t.result = result;
+  // Gewonnen: mattgesetzt oder die Uhr des Gegners ist abgelaufen. Aufgeben zählt nicht mit.
+  if (EG.g.game_over() || t.x[t.me] <= 0 || t.x[t.me === 'w' ? 'b' : 'w'] <= 0)
+    ixNotiz('ende', EG.g.in_checkmate() ? EG.g.turn() !== t.me : t.x[t.me] > 0 && !EG.g.game_over(), {
+      id: 'uhr',
+      fen: t.x.fen,
+      my: t.me,
+    });
   boardClear();
   timedSave();
   draw();

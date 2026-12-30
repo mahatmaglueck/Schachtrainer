@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.28 – 2026-12-30
+
+- **Üben und Spielen zählen zusammen**: Taktik, Lernkarten, eigene Fehler, Endspiele, Eröffnungen, Lernrunden, Bauernstrukturen und Minispiele fließen jetzt in dieselbe Auswertung wie deine Partien. Was dir in Partien und beim Üben schwerfällt, steht früher auf „Heute“.
+- **Passendes zuerst**: Bei deinen eigenen Fehlern kommen die nach vorn, die zu deinem aktuellen Übungsbedarf gehören.
+- **Mehr Bauernstrukturen werden erkannt**: 26 weitere, zusammen 38, zum Beispiel Benoni, Drache, Slawisch und London. Sie werden erst einmal nur eingeordnet. Tipps und Übungen gibt es zu den zwölf, deren Plan geprüft ist.
+
 ## 1.95.27 – 2026-12-30
 
 - **Bauernstrukturen in allen Partien**: Jede ausgewertete Partie wird eingeordnet, nicht mehr nur die gegen Bots. Ältere Partien kommen nach und nach dazu, solange die App offen ist.

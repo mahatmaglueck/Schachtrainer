@@ -79,7 +79,7 @@ namespace {
 	check($an->waiting('anna') === [['id' => 1, 'sum' => true]] && $an->waiting('ben') === [], 'was fehlt');
 	// Bewertet, aber noch ohne Ursachen: die rechnet der Browser aus. Gespeichert wird nur, was dort vorgesehen ist.
 	$add(71, 'cleo', 'a', '{"blun":1}', '{"an":[]}', 200); $add(72, 'cleo', 'a', '{"blun":1}', '{"an":[]}', 100);
-	$add(73, 'cleo', 'a', '{"blun":1,"why":{"v":1,"ix":1,"e":[]}}', '{"an":[]}'); $add(74, 'cleo', 'a', '{"blun":1}'); $add(75, 'cleo', 'a', '{"err":1}', '{"an":[]}');
+	$add(73, 'cleo', 'a', '{"blun":1,"why":{"v":1,"ix":2,"e":[]}}', '{"an":[]}'); $add(74, 'cleo', 'a', '{"blun":1}'); $add(75, 'cleo', 'a', '{"err":1}', '{"an":[]}');
 	$add(76, 'cleo', 'a', '{"blun":1,"why":{"v":1,"e":[]}}', '{"an":[]}', 300); // Ursachen da, Merkmale fehlen
 	check($an->withoutWhy('cleo') === [72, 71, 76] && $an->withoutWhy('dora') === [], 'Ursachen fehlen');
 	$ok = ['p' => 6, 'k' => 'blun', 'c' => 'miss', 's' => 'calc', 'r' => 300, 't' => 4, 'x' => 1, 'ph' => 'm', 'by' => 'b'];
@@ -90,8 +90,9 @@ namespace {
 	check(Analyser::cleanWhy([$ix, ['p' => 7, 'k' => 'mist', 'c' => 'offen', 'z' => 10, 'bo' => 2, 'bs' => 'xx', 'w' => 'fd'], ['p' => 8, 'k' => 'mist', 'c' => 'offen', 'w' => '']])
 		=== [$ix, ['p' => 7, 'k' => 'mist', 'c' => 'offen'], ['p' => 8, 'k' => 'mist', 'c' => 'offen']], 'Merkmale geputzt');
 	$why = fn (array $w) => Analyser::clean(['blun' => 1, 'why' => $w + ['v' => 1, 'e' => []]])['why'];
-	check($why(['ix' => 1, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30]]) === ['v' => 1, 'ix' => 1, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30], 'e' => []], 'Struktur der Partie');
-	check($why(['ix' => 1, 'bs' => ['k' => 'iso', 'o' => 3, 'n' => 30]]) === ['v' => 1, 'ix' => 1, 'e' => []] && $why(['ix' => 9]) === ['v' => 1, 'e' => []], 'nur Bekanntes');
+	check($why(['ix' => 2, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30]]) === ['v' => 1, 'ix' => 2, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30], 'e' => []], 'Struktur der Partie');
+	check($why(['ix' => 2, 'bs' => ['k' => 'wolga', 'o' => 0, 'n' => 12]])['bs']['k'] === 'wolga' && !isset($why(['ix' => 2, 'bs' => ['k' => 'quatsch', 'o' => 0, 'n' => 12]])['bs']), 'auch Strukturen ohne Plan, aber nur bekannte');
+	check($why(['ix' => 2, 'bs' => ['k' => 'iso', 'o' => 3, 'n' => 30]]) === ['v' => 1, 'ix' => 2, 'e' => []] && $why(['ix' => 9]) === ['v' => 1, 'e' => []], 'nur Bekanntes');
 	$db->pdo->exec("DELETE FROM st_games WHERE user_id = 'cleo'");
 	check($an->details(60) === 0 && $row(1)['analysis'] === null, 'ältere Engine kann es noch nicht');
 	$en->old = false; $en->asked = [];

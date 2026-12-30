@@ -128,11 +128,11 @@ function bsFind(fen) {
   return null;
 }
 // Die Struktur, die am längsten am Stück stand, mindestens zehn Halbzüge. Sonst null.
-function bsLang(fens) {
+function bsLang(fens, find = bsFind) {
   let best = null,
     run = null;
   fens.slice(1).forEach((f, i) => {
-    const s = bsFind(f),
+    const s = find(f),
       id = s && s.k + s.side;
     if (run?.id === id && id) run.n++;
     else run = id ? { id, ...s, n: 1, ply: i + 1 } : null;
@@ -251,6 +251,7 @@ function lqDone(k, ok) {
     ok: !!q.ok || ok,
   };
   hjSave();
+  if (MEHR.da) ixNotiz('struktur', ok, { bs: k });
 }
 // Drei Pläne, einer passt zur Stellung. Danach steht der richtige da, mit dem der Gegenseite.
 function lqOpen(k, { back = T('bs.t'), done = null } = {}) {

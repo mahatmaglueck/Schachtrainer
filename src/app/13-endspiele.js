@@ -186,6 +186,7 @@ function endCard() {
 }
 function endFinish(ok, t) {
   if (ok) tdEvent('end', { id: ENDG[EG.i].id });
+  if (MEHR.da) ixEnde(ok);
   try {
     if (!EG.hinted) thinkCount(ok, thinkKey(), EG.decision);
     hjSave();
@@ -293,6 +294,7 @@ async function endTap(n) {
   // Verschenkt: sofort sagen, nicht erst nach zwanzig Zügen. Der eigene Zug steht noch und lässt sich zurücknehmen.
   if (endSpoiled(e.goal, EG.my, a)) {
     EG.state = 'miss';
+    if (MEHR.da) ixEnde(false);
     EG.hinted = true;
     boardNo($('board'), m.to);
     EG.msg =
@@ -651,7 +653,14 @@ function olFinish() {
   ls.set('ot-lm', JSON.stringify(m));
   stPush('lm');
   TV.sk = null;
-  tdEvent('opening', { name: o.name, side: o.side, count: o.count, stage: o.stage, passed: rec.passed });
+  tdEvent('opening', {
+    name: o.name,
+    side: o.side,
+    count: o.count,
+    stage: o.stage,
+    passed: rec.passed,
+    p: Object.keys(o.mistakes)[0],
+  });
   if (rec.passed) hjCount('line');
   if (o.stage !== 'see') {
     olFrei(o, rec.passed);

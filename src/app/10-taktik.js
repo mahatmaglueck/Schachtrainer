@@ -754,6 +754,15 @@ function tacAttempt(r) {
     }, 500);
     return;
   }
+  // Der erste falsche Zug dieser Aufgabe, für den Index (58e-uebungen.js)
+  if (TC.falsch?.p !== TC.p)
+    TC.falsch = {
+      p: TC.p,
+      fen: TC.g.fen(),
+      u: r.u,
+      line: TC.sol.slice(TC.step),
+      t: TC.step === 1 && TC.t0 ? Math.round((Date.now() - TC.t0) / 1000) : null,
+    };
   if (card?.strategy) return strategyMiss();
   if (card?.rule != null && !card.pace) return lpRuleMiss(r);
   if (card?.privateCard) {
@@ -875,6 +884,7 @@ async function tacDone(ok, from) {
     if (TC.done) return;
     TC.state = ok ? 'solved' : 'show';
     TC.done = true;
+    ixTaktik(ok, from);
     tacVInit(from);
     if (ok) tacMark();
     TC.lpOutcome = lpRecord(
@@ -945,6 +955,7 @@ async function tacDone(ok, from) {
     return;
   }
   tacRecord(ok, from);
+  ixTaktik(ok, from);
   if (TC.p?.own)
     try {
       mistDone(TC.p.own, tacOutcome(ok));

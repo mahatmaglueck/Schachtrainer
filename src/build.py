@@ -131,7 +131,7 @@ for f in APP:
             raise SystemExit(f"{n} gibt es zweimal: in {_namen[n]} und in {f}")
         _namen[n] = f
 SPAET = [f + ".js" for f in """08-ueben-gegner 10-taktik 10b-unterricht 10c-loesungsweg 10d-rechentiefe 10e-zugliste 11b-partiewerkzeuge 11c-teilen 14b-spielersuche 15-schatten 15b-botwerkzeuge 17c-pruefen
-58b-ursache 58c-ursachentraining 58d-index 18b-meine-partien 33f-lernweg 38-held-trainerseite 42-kartenwelt 43b-nebenabenteuer 43e-trainerreihe 44-gegnertraining 46-vorgabe
+58b-ursache 58c-ursachentraining 58d-index 58e-uebungen 18b-meine-partien 33f-lernweg 38-held-trainerseite 42-kartenwelt 43b-nebenabenteuer 43e-trainerreihe 44-gegnertraining 46-vorgabe
 48c-partieende 48d-vorbild 55-nachbesprechung 57-inhalte 60-transfer 61-unterricht 62-zeitendspiel
 64-grossmeister 64b-partiefragen 65-profil 65c-geschafft 65d-dozenten 65e-partie-aufgeben 65f-partie-besprechen 65g-gemeinsam 65h-turnier 66e-weltmeister 66f-champions 67-ki-erklaerung 71e-brettfehler 71f-sprechverlauf 71g-seitenkreise 71i-teilen 73-zuzweit 73b-zuzweitlernen 73c-zuzweitfern 73d-gegner 73e-auftraege-daten 73f-geheimauftrag 73g-gleichesbrett 73h-modi 73i-erklaeren""".split()]
 for f in SPAET:
@@ -156,9 +156,10 @@ with open(os.path.join(ROOT, "data", "zugtiefe.json"), encoding="utf-8") as f:
 learning += "const LP_LEITER=" + json.dumps(ZT["leiter"], separators=(",", ":")) + ",LP_TIEFEN=" + json.dumps(ZT["tiefe"], separators=(",", ":")) + ";\n"
 KARTEN = json.dumps({k: [{str(i): x for i, x in enumerate(r) if i in (1, 2, 4, 5)} for r in v] for k, v in deck.items()}, separators=(",", ":"))
 # Bauernstruktur je Aufgabe (tools/stellungsindex.cjs). Von der Taktik braucht der Browser nur die Anzahl, die Kennungen kennt der Server.
+# Strukturen ohne geprüften Plan (IX_WEITERE in 58d-index.js) haben keine Texte und bleiben hier draußen.
 with open(os.path.join(ROOT, "data", "stellungsindex.json"), encoding="utf-8") as f:
     IX = json.load(f)
-IX_AUFGABEN = json.dumps({"lp": IX["lp"], "tac": {k: len(v) for k, v in IX["tac"].items()}}, separators=(",", ":"))
+IX_AUFGABEN = json.dumps({"lp": {k: v for k, v in IX["lp"].items() if "bs." + k in TEXTS}, "tac": {k: len(v) for k, v in IX["tac"].items() if "bs." + k in TEXTS}}, separators=(",", ":"))
 # Weitere Stellungen je Grundsatz, gesucht und nachgerechnet mit tools/grundsaetze.cjs
 with open(os.path.join(ROOT, "data", "grundsaetze.json"), encoding="utf-8") as f:
     REGELN = json.dumps(json.load(f), separators=(",", ":"))

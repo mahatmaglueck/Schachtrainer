@@ -1,4 +1,4 @@
-/* Ordnet alle mitgelieferten Aufgaben nach Bauernstruktur ein, mit derselben Erkennung wie die App (bsFind in src/app/66b-bauern.js).
+/* Ordnet alle mitgelieferten Aufgaben nach Bauernstruktur ein, mit derselben Erkennung wie die App (ixFind in src/app/58d-index.js).
    Gezählt wird die Stellung, die man sieht, also nach dem ersten Zug des Gegners.
    data/stellungsindex.json: lp = Lernkarten {Struktur: [[Thema, Platz im Stapel], …]}, tac = Taktik {Struktur: [Kennung, …]}.
    Neu schreiben: node tools/stellungsindex.cjs --schreiben. Nötig, wenn sich Aufgaben, Karten oder die Erkennung ändern. */
@@ -21,17 +21,17 @@ function sicht(fen, moves) {
   return g.fen();
 }
 function index() {
-  const { bsFind } = app(),
+  const { ixFind } = app(),
     lp = {},
     tac = {};
   for (const [id, L] of Object.entries(json('learning-deck.json')))
     L.forEach((r, i) => {
-      const s = bsFind(sicht(r[1], r[2]));
+      const s = ixFind(sicht(r[1], r[2]));
       if (s) (lp[s.k] ||= []).push([+id, i]);
     });
   const da = new Set();
   for (const r of [...json('puzzles.json'), ...json('puzzles-lang.json')]) {
-    const s = !da.has(r[0]) && bsFind(sicht(r[1], r[2]));
+    const s = !da.has(r[0]) && ixFind(sicht(r[1], r[2]));
     da.add(r[0]);
     if (s) (tac[s.k] ||= []).push(r[0]);
   }

@@ -44,6 +44,12 @@ class Progress {
 		self::each($out, $b, ['mg'], fn ($x, $y) => self::num($y, 'w') > self::num($x, 'w') ? $y : $x);
 		$games = fn ($o) => self::num($o, 'w') + self::num($o, 'd') + self::num($o, 'l');
 		self::each($out, $b, ['opp'], fn ($x, $y) => $games($y) > $games($x) ? $y : $x);
+		// Übungen im Index (58e-uebungen.js): Einträge beider Geräte nach Zeit, die letzten 150.
+		if (is_array($b->ixe ?? null)) {
+			$out->ixe = self::union(is_array($a->ixe ?? null) ? $a->ixe : [], $b->ixe);
+			usort($out->ixe, fn ($x, $y) => self::num($x, 'a') <=> self::num($y, 'a'));
+			$out->ixe = array_slice($out->ixe, -150);
+		}
 		// Zughilfe: die spätere Messung zählt.
 		if (self::map($b->zh ?? null) && self::num($b->zh, 'at') > self::num(self::map($a->zh ?? null) ?? new \stdClass(), 'at')) {
 			$out->zh = $b->zh;

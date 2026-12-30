@@ -5,28 +5,13 @@
    (d Doppelbauer, i vereinzelt, r rückständig, f Freibauer), z so viele Züge des Gegners weit musste man rechnen. Zur Partie
    (summary.why.bs) die Struktur, die sie prägte: {k, o, n Halbzüge}. Was sich nicht belegen lässt, fehlt.
    Kommt ein Merkmal dazu, steigt IX_V hier und INDEX in lib/Service/Analyser.php. Ältere Partien werden dann nachgeholt. */
-const IX_V = 1,
+const IX_V = 2,
   IX_PARTIEN = 20,
   IX_AB = 3,
   IX_PAUSE = 2;
 function ixSchwach(fen, my) {
-  const ich = [],
-    er = [];
-  fen
-    .split(' ')[0]
-    .split('/')
-    .forEach((r, y) => {
-      let x = 0;
-      for (const c of r) {
-        if (+c) x += +c;
-        else {
-          // Von der eigenen Seite aus gezählt: Reihe 2 ist für beide Farben die Grundstellung der Bauern.
-          if (c === 'P' || c === 'p') ((c === 'P') === (my === 'w') ? ich : er).push([x, my === 'w' ? 8 - y : y + 1]);
-          x++;
-        }
-      }
-    });
-  const o = new Set();
+  const [ich, er] = ixBauern(fen, my),
+    o = new Set();
   for (const [x, y] of ich) {
     const neben = ich.filter(q => Math.abs(q[0] - x) === 1);
     if (ich.some(q => q[0] === x && q[1] > y)) o.add('d');
@@ -37,8 +22,85 @@ function ixSchwach(fen, my) {
   }
   return [...'dirf'].filter(c => o.has(c)).join('');
 }
+/* Weitere Strukturen, nur zum Einordnen. Sie gelten erst, wenn keine der zwölf aus 66b-bauern.js passt, und stehen vom Genauen zum Allgemeinen.
+   Für sie gibt es noch keinen geprüften Plan. Deshalb gibt es dazu keinen Tipp, keine Übung und keine Seite: ixPlan entscheidet das.
+   Bekommt eine Struktur ihren Plan, zieht sie nach BS um. Regel: a eigene Bauern, b gegnerische, beide von der eigenen Seite aus gesehen
+   (Reihe 2 ist die Grundstellung). a('c4 d4') alle da, a.auf('e') steht einer auf der Linie, a.auf('c') zählt sie. */
+const IX_WEITERE = [
+  // Wolga-Gambit: Schwarz hat a- und b-Bauer gegeben
+  ['wolga', (a, b) => a('d5') && b('c5 d6') && !b.auf('a') && !b.auf('b') && a.auf('a') && a.auf('b')],
+  ['benoni', (a, b) => a('d5') && !a.auf('c') && b('c5 d6') && !b.auf('e')],
+  // Geschlossenes Benoni ohne e5
+  ['benalt', (a, b) => a('c4 d5') && b('c5 d6')],
+  ['nimzo', (a, b) => a('c3 c4 d4') && !!b.auf('c')],
+  ['gruenf', (a, b) => a('c3 d4 e4') && !b.auf('d') && b('g6')],
+  ['span', (a, b) => a('c3 d4 e4') && b('d6 e5')],
+  ['spantausch', (a, b) => a('e4') && !a.auf('d') && !b.auf('e') && b.auf('c') > 1],
+  ['drache', (a, b) => a('e4') && !a.auf('d') && b('d6 g6') && !b.auf('c') && !!b.auf('e')],
+  ['schev', (a, b) => a('e4') && !a.auf('d') && b('d6 e6') && !b.auf('c')],
+  ['paulsen', (a, b) => a('e4') && !a.auf('d') && b('d7 e6') && !b.auf('c')],
+  ['leningr', (a, b) => a('c4 d4') && b('d6 f5 g6')],
+  ['katal', (a, b) => a('c4 d4 g3') && b('d5 e6')],
+  ['slaw', (a, b) => a('c4 d4') && b('c6 d5')],
+  ['dgambit', (a, b) => a('c4 d4') && b('d5 e6')],
+  ['damenind', (a, b) => a('c4 d4') && b('b6 e6') && (b('d7') || b('d6'))],
+  ['botw', (a, b) => a('c4 d3 e4 g3') && !!b.auf('e')],
+  ['engl', (a, b) => a('c4 d3 g3') && b('e5')],
+  ['kiangriff', (a, b) => a('d3 e4 g3') && b('d5 e6')],
+  ['london', (a, b) => a('c3 d4 e3') && b('d5') && !!b.auf('e')],
+  ['pirc', (a, b) => a('d4 e4') && b('d6 g6') && b('e7')],
+  ['zentrum', (a, b) => a('d4 e4') && (!b.auf('d') || !b.auf('e'))],
+  ['kgambit', (a, b) => a('e4') && !a.auf('f') && !b.auf('e') && !!b.auf('d')],
+  ['klein', (a, b) => a('e4') && !a.auf('d') && b('d6') && !b.auf('e') && !!b.auf('c')],
+  ['rubin', (a, b) => a('d4') && !a.auf('e') && !b.auf('d') && b('e6') && !!b.auf('c')],
+  ['franztausch', (a, b) => a('d4') && !a.auf('e') && b('d5') && !b.auf('e') && !!a.auf('c') && !!b.auf('c')],
+  // Ohne d- und e-Bauern auf beiden Seiten
+  ['offen', (a, b) => ![a, b].some(x => x.auf('d') || x.auf('e')) && a.n + b.n > 5],
+];
+// Eigene und gegnerische Bauern, beide von der Seite der Farbe my aus gesehen
+function ixBauern(fen, my) {
+  const L = { w: [], b: [] };
+  fen
+    .split(' ')[0]
+    .split('/')
+    .forEach((r, y) => {
+      let x = 0;
+      for (const c of r) {
+        if (+c) x += +c;
+        else {
+          if (c === 'P' || c === 'p') L[c === 'P' ? 'w' : 'b'].push([x, my === 'w' ? 8 - y : y + 1]);
+          x++;
+        }
+      }
+    });
+  return [L[my], L[my === 'w' ? 'b' : 'w']];
+}
+function ixFind(fen) {
+  const s = bsFind(fen);
+  if (s) return s;
+  const seiten = ['w', 'b'].map(side => [
+    side,
+    ...ixBauern(fen, side).map(L => {
+      const da = new Set(L.map(([x, y]) => 'abcdefgh'[x] + y)),
+        f = felder => felder.split(' ').every(q => da.has(q));
+      f.auf = linie => L.filter(q => 'abcdefgh'[q[0]] === linie).length;
+      f.n = L.length;
+      return f;
+    }),
+  ]);
+  for (const [k, passt] of IX_WEITERE)
+    for (const [side, a, b] of seiten) {
+      // b zählt in den Regeln wie üblich: Die eigene Reihe 2 ist die 7 des Gegners.
+      if (passt(a, b)) return { k, side };
+    }
+  return null;
+}
+// Nur Strukturen mit geprüftem Plan kommen in Tipps, Übungen und auf eine Seite.
+function ixPlan(k) {
+  return BS.some(b => b.k === k);
+}
 function ixMerkmale(fen, my) {
-  const s = bsFind(fen),
+  const s = ixFind(fen),
     w = ixSchwach(fen, my);
   return { ...(s ? { bs: s.k, bo: s.side === my ? 1 : 0 } : {}), ...(w ? { w } : {}) };
 }
@@ -50,7 +112,9 @@ function ixTiefe(lauf) {
 function ixPartie(pgn, an, my, wahl) {
   const e = uwAus(pgn, an, my, wahl);
   if (!e) return null;
-  const s = bsLang(parseGamePgn(pgn).fens);
+  // Eine Struktur mit Plan geht vor, auch wenn eine andere länger stand.
+  const { fens } = parseGamePgn(pgn),
+    s = bsLang(fens) || bsLang(fens, ixFind);
   return { v: 1, ix: IX_V, ...(s ? { bs: { k: s.k, o: s.side === my ? 1 : 0, n: Math.min(999, s.n) } } : {}), e };
 }
 
@@ -103,7 +167,7 @@ function ixKarten(k) {
   );
 }
 const ixMenge = () => (tdMethod().id === 'erna' ? 1 : 3);
-const ixHat = k => !!(ixEigene(k).length || ixKarten(k).length || IX_AUFGABEN.tac[k]);
+const ixHat = k => ixPlan(k) && !!(ixEigene(k).length || ixKarten(k).length || IX_AUFGABEN.tac[k]);
 function ixUeben(k) {
   const eigene = ixEigene(k).slice(0, ixMenge()),
     karten = ixKarten(k).slice(0, ixMenge());
@@ -164,7 +228,7 @@ function ixKarte() {
   };
 }
 /* Zugtiefe, an der es bei einer Ursache meist lag: die mittlere, erst ab drei Belegen */
-function ixMeist(c, L = uwPartien().slice(0, UW_FENSTER)) {
+function ixMeist(c, L = [...uwPartien().slice(0, UW_FENSTER), HJ.s?.ixe || []]) {
   const z = L.flat()
     .filter(e => (e.s || e.c) === c && e.z)
     .map(e => e.z)

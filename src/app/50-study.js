@@ -711,6 +711,7 @@ function studyFinish() {
   const s = STUDY;
   if (s.done) return;
   s.done = true;
+  if (MEHR.da) ixRunde(s);
   hintSq = null;
   if (s.goal === 'open' && s.kind === 'chain') {
     chainDone(s);

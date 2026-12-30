@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '181f4a2e39') return;
+if (bau === '57f0ad9e1e') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=54ff64e546', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=b7d6699f05', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -5487,6 +5487,7 @@ $('prepa').disabled = EG.state === 'think';
 }
 function endFinish(ok, t) {
 if (ok) tdEvent('end', { id: ENDG[EG.i].id });
+if (MEHR.da) ixEnde(ok);
 try {
 if (!EG.hinted) thinkCount(ok, thinkKey(), EG.decision);
 hjSave();
@@ -5592,6 +5593,7 @@ reply = a?.src === 'exakt' ? (a.mate != null && endDefend(f0)) || (await evalPos
 if (EG.g !== e0 || mode != 'endg') return;
 if (endSpoiled(e.goal, EG.my, a)) {
 EG.state = 'miss';
+if (MEHR.da) ixEnde(false);
 EG.hinted = true;
 boardNo($('board'), m.to);
 EG.msg =
@@ -5931,7 +5933,14 @@ olReview(o, previous) ||
 ls.set('ot-lm', JSON.stringify(m));
 stPush('lm');
 TV.sk = null;
-tdEvent('opening', { name: o.name, side: o.side, count: o.count, stage: o.stage, passed: rec.passed });
+tdEvent('opening', {
+name: o.name,
+side: o.side,
+count: o.count,
+stage: o.stage,
+passed: rec.passed,
+p: Object.keys(o.mistakes)[0],
+});
 if (rec.passed) hjCount('line');
 if (o.stage !== 'see') {
 olFrei(o, rec.passed);
@@ -11018,6 +11027,7 @@ stErr(e);
 }
 const result = solved ? pResult() : 'seen';
 P.round[P.k] ??= result;
+if (MEHR.da) ixPuzzle(result);
 P.result = result;
 pRemember(P.k, result === 'seen' || result === 'help' ? 'help' : 'retry');
 P.res[P.k] = result === 'seen' ? 'fail' : result === 'ok' ? 'ok' : 'retry';
@@ -12905,6 +12915,10 @@ ls.set('ot-hero', JSON.stringify(HJ.s));
 }
 if (h.gr || HJ.s.gr) {
 h.gr = HJ.s.gr = grMerge(HJ.s.gr, h.gr);
+ls.set('ot-hero', JSON.stringify(HJ.s));
+}
+if (h.ixe || HJ.s.ixe) {
+h.ixe = HJ.s.ixe = ixVereint(HJ.s.ixe, h.ixe);
 ls.set('ot-hero', JSON.stringify(HJ.s));
 }
 if (h.mist || HJ.s.mist) {
@@ -19706,6 +19720,7 @@ typeof trainingRecord === 'function' &&
 trainingRecord();
 if (typeof trainingResult === 'function') queueMicrotask(trainingResult);
 dzEvent(kind, payload);
+if (MEHR.da) ixEreignis(kind, payload);
 const E = tdEvents();
 E.seq++;
 E.items.push(Object.assign({ seq: E.seq, kind, t: Date.now() }, payload));
@@ -24149,6 +24164,7 @@ c = mgChar();
 S.res = r;
 S.busy = false;
 S.die = null;
+if (MEHR.da) ixNotiz('mini', r == 'w', { id: S.id });
 boardClear();
 if (r == 'w') {
 const fast = d.na || S.mine <= d.fast,
@@ -27792,6 +27808,10 @@ if (old.length > MIST_MAX) for (const k of old.slice(0, old.length - MIST_MAX)) 
 }
 hjSave();
 }
+function ixVereint(a, b) {
+const da = new Map([...(a || []), ...(b || [])].map(e => [[e.a, e.q, e.id, e.bs].join(), e]));
+return [...da.values()].sort((x, y) => x.a - y.a).slice(-150);
+}
 function mistMerge(a, b) {
 if (!a || !b) return a || b;
 const r = { ...a.r };
@@ -27834,11 +27854,12 @@ function mistDue() {
 if (!HJ.s) return [];
 const M = mistState(),
 today = hjToday(),
-week = hjToday(MIST_AGAIN);
+week = hjToday(MIST_AGAIN),
+passt = MEHR.da ? ixPasst() : () => false;
 return [...mistPool()]
 .filter(([k]) => (M.ok[k] ? !M.re[k] && M.ok[k] <= week : M.at[k] !== today))
-.map(([k, x]) => [x, M.ok[k] ? 1 : 0, mistLevel(x), mistDay(x)])
-.sort((a, b) => a[1] - b[1] || a[2] - b[2] || b[3].localeCompare(a[3]))
+.map(([k, x]) => [x, M.ok[k] ? 1 : 0, mistLevel(x), mistDay(x), passt(x) ? 0 : 1])
+.sort((a, b) => a[1] - b[1] || a[4] - b[4] || a[2] - b[2] || b[3].localeCompare(a[3]))
 .map(x => x[0]);
 }
 function mistKeep() {
@@ -27866,6 +27887,7 @@ ply: x.ply,
 opp: x.opp || '?',
 day: mistDay(x),
 ...(x.game ? { game: x.game } : {}),
+...(x.why ? { why: { c: x.why.s || x.why.c, bs: x.why.bs } } : {}),
 ...(x.ok ? { ok: 1, line: x.line } : {}),
 }));
 hjSave();
@@ -28681,6 +28703,7 @@ function studyFinish() {
 const s = STUDY;
 if (s.done) return;
 s.done = true;
+if (MEHR.da) ixRunde(s);
 hintSq = null;
 if (s.goal === 'open' && s.kind === 'chain') {
 chainDone(s);
@@ -31892,11 +31915,11 @@ if (a.has('e4') && a.has('d3') && a.has('c3') && b.has('e5') && b.has('d6')) ret
 }
 return null;
 }
-function bsLang(fens) {
+function bsLang(fens, find = bsFind) {
 let best = null,
 run = null;
 fens.slice(1).forEach((f, i) => {
-const s = bsFind(f),
+const s = find(f),
 id = s && s.k + s.side;
 if (run?.id === id && id) run.n++;
 else run = id ? { id, ...s, n: 1, ply: i + 1 } : null;
@@ -32010,6 +32033,7 @@ day: hjToday(),
 ok: !!q.ok || ok,
 };
 hjSave();
+if (MEHR.da) ixNotiz('struktur', ok, { bs: k });
 }
 function lqOpen(k, { back = T('bs.t'), done = null } = {}) {
 const b = bsOf(k),

@@ -203,8 +203,10 @@ class Analyser {
 
 	/** Ursachen je Fehler, wie 58b-ursache.js sie speichert. Unbekanntes fällt weg. */
 	/** Merkmale zur Partie und zu jedem Fehler aus dem Index im Browser (58d-index.js). Steigt mit IX_V dort, dann wird nachgeholt. */
-	private const INDEX = 1;
-	private const STRUCTURES = ['ital', 'symm', 'chain', 'iso', 'hole', 'block', 'carls', 'hang', 'wall', 'caro', 'maro', 'igel'];
+	private const INDEX = 2;
+	private const STRUCTURES = ['ital', 'symm', 'chain', 'iso', 'hole', 'block', 'carls', 'hang', 'wall', 'caro', 'maro', 'igel',
+		// Nur zum Einordnen, noch ohne Plan (IX_WEITERE)
+		'wolga', 'benoni', 'benalt', 'nimzo', 'gruenf', 'span', 'spantausch', 'drache', 'schev', 'paulsen', 'leningr', 'katal', 'slaw', 'dgambit', 'damenind', 'botw', 'engl', 'kiangriff', 'london', 'pirc', 'zentrum', 'kgambit', 'klein', 'rubin', 'franztausch', 'offen'];
 
 	private static function cleanIndex(array $why): array {
 		$o = ($why['ix'] ?? null) === self::INDEX ? ['ix' => self::INDEX] : [];

@@ -20,7 +20,7 @@ async function one(browser,out,width,colorScheme,lang){
   await p.evaluate(()=>{const s=lpLoad();s.minutes=0;s.probe={finished:hjToday(),level:1100};lpStore(s)})
   /* 1 · Eine bewertete Partie: Struktur der Partie, Merkmale und Zugtiefe je Fehler */
   const why=await p.evaluate(pgn=>{const G=parseGamePgn(pgn),an=G.fens.map(()=>({cp:20,mate:null,best:null,pv:[],src:'Stockfish'}));for(let i=23;i<an.length;i++)an[i]={...an[i],cp:-600};an[23]={...an[23],best:'g8h7',pv:['g8h7']};window.__an=an;return ixPartie(pgn,an,'w')},PGN)
-  assert.equal(why.ix,1);assert.equal(why.bs.k,'iso');assert.equal(why.bs.o,1);assert.ok(why.bs.n>=10);assert.equal(why.e.length,1);const e=why.e[0];assert.deepEqual([e.p,e.bs,e.bo,e.z],[22,'iso',1,1]);assert.ok(e.w.includes('i'))
+  assert.equal(why.ix,await p.evaluate(()=>IX_V));assert.equal(why.bs.k,'iso');assert.equal(why.bs.o,1);assert.ok(why.bs.n>=10);assert.equal(why.e.length,1);const e=why.e[0];assert.deepEqual([e.p,e.bs,e.bo,e.z],[22,'iso',1,1]);assert.ok(e.w.includes('i'))
   assert.equal(await p.evaluate(()=>ixPartie('kaputt',[],'w')),null)
   /* 2 · Ältere Partien haben Ursachen, aber noch keine Merkmale: nachholen, und nur einmal */
   await p.route('**/api/games/71',async r=>r.request().method()==='PUT'?(puts.push(r.request().postDataJSON()),r.fulfill({json:{ok:true}})):r.fulfill({json:{id:71,pgn:PGN,my_color:'w',analysis:{an:await p.evaluate(()=>window.__an)},summary:puts.at(-1)?.summary||{blun:1,why:{v:1,e:[]}}}}))
