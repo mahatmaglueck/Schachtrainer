@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),path=require('node:path')
 const {los,tippe,server,seed}=require('./browser-fixture.cjs')
 module.exports=async function analyseende(browser,out){
- seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2},pro:1,stgV:1,stg:99,elo:1000,eloN:14}})
+ seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2},pro:1,stgV:1,stg:99,elo:1250,eloN:14}})
  await Promise.all([[390,844,'de','erna'],[320,568,'ru','theo'],[1280,800,'de','fridolin'],[390,844,'ja','irina']].map(a=>einer(browser,out,...a)))
  console.log('PASS: Analyse erklärt Zug für Zug und führt am Ende weiter: Geschichte, Heute, eigene Fehler, Übung')
 }
@@ -29,13 +29,15 @@ async function einer(browser,out,width,height,lang,wer){
   if(lang==='de')assert.match(weg[0],/Lotte.*a3/);await p.locator('#zprev').click();assert.equal(await text('#ztext .zk'),weg.at(-2));await p.locator('#znext').click()
   // 2 · Aus der Reise: Abschluss mit Merksatz und ein goldener Knopf zurück in die Geschichte
   const ende=async(gold,w)=>{assert.equal(await p.evaluate(()=>Z.summary),w||'ende',at);assert.equal(await p.evaluate(()=>document.querySelector('#zgo').dataset.wort),gold,at);assert.equal(await p.locator('#ztools .btn.pri:visible, #zkreise .pri:visible, .zact .pri:visible').count()>=1,true);assert.equal(await p.evaluate(()=>[...document.querySelectorAll('#zen button.pri')].filter(b=>b.offsetParent).length),1,'Genau ein goldener Knopf '+at);assert.ok((await text('#ztext')).includes((await T('merk.t')).slice(0,4))||wer==='fridolin');await passt('Abschluss')}
+  // „Weiter“ erklärt einen Moment immer bis zum Merksatz, bevor es weitergeht
+  const durch=async()=>{await los(p.locator('#zgo'));let letzter='';for(let i=0;i<20&&await p.evaluate(()=>!!Z.weg);i++){letzter=await p.evaluate(()=>Z.weg.steps[Z.weg.i].art);await los(p.locator('#zgo'))}assert.equal(letzter,'merk',at)}
   await los(p.locator('#zgo'));await ende(await T('today.tostory'));assert.equal(await text('#zlabel'),await T('ende.t'));await shot('schluss');await los(p.locator('#zgo'));assert.equal(await p.evaluate(()=>[view,HJ.open].join()),'held,dorf')
   // 3 · Wieder geöffnet: schon besprochen, und „Nochmal ansehen“ beginnt beim ersten Moment
   await p.evaluate(()=>partie({art:'plan',t:'x',go:()=>goTab('heute')}));await ende(await T('today.back'),'schon');assert.equal(await text('#zlabel'),await T('ende.schon'));await tippe(p.locator('#zshow'));assert.equal(await p.evaluate(()=>Z.k),4)
   // 4 · Aus dem Tagesplan: zu „Heute“
-  await p.evaluate(()=>goMove(6));await los(p.locator('#zgo'));await ende(await T('today.back'));await los(p.locator('#zgo'));assert.equal(await p.evaluate(()=>view),'heute')
+  await p.evaluate(()=>goMove(6));await durch();await ende(await T('today.back'));await los(p.locator('#zgo'));assert.equal(await p.evaluate(()=>view),'heute')
   // 5 · Sonst zu genau den Fehlern dieser Partie, der Pfeil führt zurück zum Abschluss
-  await p.evaluate(()=>{partie(null);goMove(6)});await los(p.locator('#zgo'));await ende(await T('ende.fehler'));await shot('fehler');await los(p.locator('#zgo'));await p.waitForFunction(()=>TC.own&&TC.state==='try'&&!TC.busy);assert.deepEqual(await p.evaluate(()=>[view,TC.own.list.map(x=>[x.pre,x.mine,x.best,x.opp].join())]),['taktik',['e7e5','g8f6'].slice(1).concat('f6e4').map((x,i)=>[x,['h2h3','a2a3'][i],['f3e5','d2d3'][i],'Lotte'].join())]);await p.locator('#trainingBack').click();await ende(await T('ende.fehler'))
+  await p.evaluate(()=>{partie(null);goMove(6)});await durch();await ende(await T('ende.fehler'));await shot('fehler');await los(p.locator('#zgo'));await p.waitForFunction(()=>TC.own&&TC.state==='try'&&!TC.busy);assert.deepEqual(await p.evaluate(()=>[view,TC.own.list.map(x=>[x.pre,x.mine,x.best,x.opp].join())]),['taktik',['e7e5','g8f6'].slice(1).concat('f6e4').map((x,i)=>[x,['h2h3','a2a3'][i],['f3e5','d2d3'][i],'Lotte'].join())]);await p.locator('#trainingBack').click();await ende(await T('ende.fehler'))
   // 6 · In der Analyse geübt zählt auch: Danach kommt der Abschluss, und die Fehler werden nicht noch einmal vorgeschlagen
   await p.evaluate(()=>openPuzzle(false));for(let i=0;i<2;i++){await p.evaluate(()=>pSolution());await p.waitForFunction(()=>P.state!=='try'&&!P.busy);assert.equal(await p.locator('#ztext .zwhy').count(),1);await los(p.locator('#zgo'))}
   assert.equal(await p.evaluate(()=>P.state),'done');await los(p.locator('#zgo'));await ende(await T('ende.ueben'));await los(p.locator('#zgo'));await p.waitForFunction(()=>view==='taktik');await p.locator('#trainingBack').click();await ende(await T('ende.ueben'))

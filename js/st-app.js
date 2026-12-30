@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '0fb2612eac') return;
+if (bau === 'ac18d54e07') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -10174,7 +10174,7 @@ goPos(target ?? 0, true);
 Z.open = view == 'game';
 return;
 }
-goMove(target ?? keys[0]);
+goMove(moStart() ?? keys[0]);
 log('Fokus', 'Fehleranalyse geöffnet');
 }
 function closeZen() {
@@ -10193,6 +10193,7 @@ Z.busy = false;
 Z.hinted = false;
 Z.why = true;
 Z.hint = null;
+Z.erklaert = null;
 Z.st = 'view';
 Z.k = k;
 Z.i = k + 1;
@@ -10354,7 +10355,8 @@ return Z.mode === 'analysis' && (Z.k === null || Z.summary);
 }
 function zReviewTarget(list = puzzleList()) {
 loadPRes();
-return list.find(k => P.res[k] !== 'ok') ?? list[0];
+const offen = k => list.includes(k) && P.res[k] !== 'ok';
+return momente().find(offen) ?? list.find(offen) ?? list[0];
 }
 function zVoice() {
 const card = document.querySelector('#zen .zcard'),
@@ -10410,7 +10412,7 @@ const Z_SIE = [
 function zAnrede(t) {
 return HJ_DE() && coach().id === 'fridolin' ? Z_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;
 }
-function zReviewCard(keys) {
+function zReviewCard() {
 const list = puzzleList(),
 next = zReviewTarget(list);
 const message = !list.length ? 'clear' : isBook(next) ? 'book' : kind(next) === 'mmate' ? 'mate' : 'focus';
@@ -10425,7 +10427,7 @@ T((message === 'clear' ? 'review.' : 'audit.overview.') + message, {
 n: next === undefined ? '' : GV.fens[next].split(' ')[5],
 }),
 );
-$('zsrc').textContent = T('review.count', { n: keys.length, m: list.length });
+$('zsrc').textContent = T('review.count', { n: momente().length, m: list.length });
 $('zshow').classList.toggle('hide', !list.length);
 $('zshow').classList.toggle('pri', !!list.length);
 $('zshow').disabled = !list.length;
@@ -10437,11 +10439,12 @@ function zAdvance() {
 if (Z.weg && zWegGeh(1)) return;
 if (['ende', 'schon'].includes(Z.summary)) return zZiel().go();
 if (zOverview()) {
-const first = zReviewTarget() ?? keyMoves()[0];
+const first = moStart() ?? keyMoves()[0];
 if (first !== undefined) goMove(first);
 else goPos(1);
 return;
 }
+if (moErklaert()) return;
 const next = nextKey();
 if (next === null) zSchluss();
 else goMove(next);
@@ -10547,7 +10550,7 @@ $('ztrack').innerHTML =
 keys
 .map(
 k =>
-`<button class="zdot" data-k="${k}" data-ui="left background" style="--ui-left:${((k + 1) / n) * 100}%;--ui-background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`,
+`<button class="zdot${momente().includes(k) ? '' : ' klein'}" data-k="${k}" data-ui="left background" style="--ui-left:${((k + 1) / n) * 100}%;--ui-background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`,
 )
 .join('') +
 `<span class="zcur" data-ui="left" style="--ui-left:${(Z.i / n) * 100}%"></span>`;
@@ -10558,7 +10561,7 @@ $('zbetter').classList.add('hide');
 $('zsolvet').textContent = trRaw('Fehler-Puzzle');
 const ende = ['ende', 'schon'].includes(Z.summary);
 if (ende) zEndCard();
-else if (zOverview()) zReviewCard(keys);
+else if (zOverview()) zReviewCard();
 else {
 const canTry = puzzleList().includes(Z.k);
 $('zshow').classList.toggle('hide', !canTry);
@@ -10567,9 +10570,10 @@ $('zshow').disabled = !canTry || !!Z.busy;
 $('zshow').textContent = trRaw('Lösen');
 $('zgo').classList.add('pri');
 $('zgo').textContent = nextKey() === null ? trRaw('Fertig') : trRaw('Weiter');
-const index = keys.indexOf(Z.k);
+const dran = momente(),
+index = dran.indexOf(Z.k);
 if (index >= 0)
-$('znum').textContent = T('review.index', { n: index + 1, m: keys.length }) + ' · ' + $('znum').textContent;
+$('znum').textContent = T('review.index', { n: index + 1, m: dran.length }) + ' · ' + $('znum').textContent;
 }
 zTools(ende ? 'neustart' : 'puzzle', 'forward', ende);
 if (ende) toolCaption('zbetter', 'swords', trRaw('Neue Partie'));
@@ -10706,9 +10710,8 @@ el.appendChild(w);
 }
 }
 function nextKey() {
-const keys = keyMoves();
 const cur = Z.k === null ? -1 : Z.k;
-const nx = keys.find(k => k > cur);
+const nx = momente().find(k => k > cur);
 return nx === undefined ? null : nx;
 }
 function zAnimate() {
@@ -11994,7 +11997,7 @@ if (P.state == 'done') openPuzzle(false);
 else pHint();
 return;
 }
-if (['ende', 'schon'].includes(Z.summary)) return goMove(keyMoves()[0]);
+if (['ende', 'schon'].includes(Z.summary)) return goMove(momente()[0] ?? keyMoves()[0]);
 zBetter();
 };
 $('zbetter').onclick = () => {

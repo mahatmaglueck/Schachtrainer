@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.41 – 2026-12-30
+
+- **Der Trainer bespricht deine Partie nach deiner Stärke**: höchstens zwei Stellen, und zwar die, die dir gerade am meisten bringen. Wer anfängt, hört von eingestellten Figuren, wer stärker ist, auch von längeren Zugfolgen und Plänen. Es zählt, wie weit du wirklich rechnest. Ist das noch nicht bekannt, zählt deine Elo.
+- **Jede Stelle wird zu Ende erklärt**, bis zum Merksatz. Bis etwa 1200 Elo geht der Trainer Zug für Zug vor, darüber in größeren Schritten.
+- Alle übrigen Fehler bleiben: als kleinere Punkte in der Zeitleiste, in der Zugliste und beim Üben.
+
 ## 1.95.40 – 2026-12-30
 
 - **Auch bei den Lernkarten spricht jeder Trainer auf seine Art**: wenn er ein Beispiel vormacht, wenn eine Regel einmal nicht gilt und wenn er dir zum Schluss noch etwas mitgibt. In allen elf Sprachen.
