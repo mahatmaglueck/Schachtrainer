@@ -24,10 +24,10 @@ const alle=(browser,out,width,colorScheme,lang,k)=>seite(browser,{width,colorSch
   const e=await p.evaluate(()=>{const vor=JSON.stringify([HJ.s.mg||{},HJ.s.xp,HJ.s.ixe||[]]),dran={w:0,b:0};let n=0,texte='';const co=MGS.co
    while(!MGS.res&&n++<4000){
     if(!mgMyTurn())return{fehler:'niemand ist dran nach '+n}
-    if(MGS.id==='wuerfel'&&!MGS.die){MGS.die=mgMoves(MGS.id,MGS.g,(window.__d=MG_DICE[n*7%6])).length?__d:'';if(!MGS.die){const c=MGS.g.turn();mgPass(MGS.g);mgBot();if(MGS.g.turn()===c||MGS.busy)return{fehler:'Aussetzen'};continue}}
+    if(MGS.id==='wuerfel'&&!MGS.die){MGS.die=mgMoves(MGS.id,MGS.g,(window.__d=MG_DICE[n*7%6])).length?__d:'';if(!MGS.die){const c=MGS.g.turn();mzAus();if(MGS.g.turn()===c||MGS.busy)return{fehler:'Aussetzen'};continue}}
     const L=mgMoves(MGS.id,MGS.g,MGS.die);if(!L.length)return{fehler:'kein Zug, aber kein Ende'}
     dran[MGS.g.turn()]++;mgPlay(L.find(m=>m.promotion)||L[Math.floor(Math.random()*L.length)]);if(MO.f)return{fehler:'Der Trainer fragt dazwischen'}
-    if(!MGS.res&&MGS.id!=='wuerfel'&&MGS.co!==co)return{fehler:'Der Trainer redet dazwischen: '+MGS.co};if(n%40===1)texte+=$('otext').innerText}
+    if(!MGS.res&&MGS.co!==co)return{fehler:'Der Trainer redet dazwischen: '+MGS.co};if(n%40===1)texte+=$('otext').innerText}
    return{res:MGS.res,dran,n,texte:texte+$('otext').innerText,co:MGS.co,name:MGS.res==='d'?T('mt.draw'):T('zz.sieg',{n:mzName(MGS.res)}),gleich:vor===JSON.stringify([HJ.s.mg||{},HJ.s.xp,HJ.s.ixe||[]]),sterne:/★/.test($('otext').innerText)}})
   assert.equal(e.fehler,undefined,id+': '+e.fehler);assert.ok(['w','b','d'].includes(e.res),id);assert.ok(e.dran.w&&e.dran.b,id);assert.ok(e.co.startsWith(e.name),e.co);assert.ok(!/[{}]|undefined|NaN/.test(e.texte),id+': '+e.texte)
   assert.equal(e.gleich,true,id+' zählt mit');assert.equal(e.sterne,false);if(i%4===k)await bild(id+'-ende')
@@ -51,8 +51,8 @@ const hand=(browser,out)=>seite(browser,{out},'hand',async(p,bild)=>{
  await zug('d2','d4');await p.waitForFunction(()=>mgMyTurn()&&MGS.g.history().length===4)
  // Wer ein Spiel neu öffnet, spielt wieder allein. Würfeln und Aussetzen gehen für beide.
  await p.evaluate(()=>{mzStart('Mila');mgStart('wuerfel')});assert.equal(await p.evaluate(()=>MGS.zwei),null)
- await p.evaluate(()=>{mzStart('Mila');window.__r=Math.random;Math.random=()=>4.5/6});await p.locator('#prepa').click();assert.equal(await p.evaluate(()=>MGS.die),'q');await p.waitForFunction(()=>MGS.g.turn()==='b'&&!MGS.busy&&!MGS.die)
- await p.evaluate(()=>{Math.random=()=>.5/6});await p.locator('#prepa').click();assert.equal(await p.evaluate(()=>MGS.die),'p');await zug('e7','e5').catch(async()=>{throw Error('Schwarz kann nicht ziehen')});assert.equal(await p.evaluate(()=>MGS.g.turn()),'w');await p.evaluate(()=>{Math.random=__r});await bild('wuerfel')
+ await p.evaluate(()=>{mzStart('Mila');window.__r=Math.random;Math.random=()=>4.5/6});const T0=await T('mt.theirturn',{n:await p.evaluate(()=>hjName())});await p.locator('#prepa').click();assert.equal(await p.evaluate(()=>MGS.die),'q');await p.waitForFunction(()=>MGS.g.turn()==='b'&&!MGS.busy&&!MGS.die);const aus=await p.evaluate(()=>[document.querySelector('#otext .obst').textContent,hjName()]);assert.ok(aus[0].startsWith(aus[1])&&aus[0]!==T0,'Wer aussetzt, steht mit Namen da: '+aus[0])
+ await p.evaluate(()=>{Math.random=()=>.5/6});await p.locator('#prepa').click();assert.equal(await p.evaluate(()=>MGS.die),'p');await zug('e7','e5').catch(async()=>{throw Error('Schwarz kann nicht ziehen')});assert.equal(await p.evaluate(()=>MGS.g.turn()),'w');assert.equal(await p.locator('#otext .obst').textContent(),T0,'Veraltetes geht mit dem Zug');assert.equal(await p.locator('#otext .cobub').count(),1,'Der Trainer sagt nur die Regel');await p.evaluate(()=>{Math.random=()=>4.5/6;mzNeu({...MGS.zwei});mgRoll()});await p.waitForFunction(()=>MGS.g.turn()==='b');await bild('wuerfel')
 })
 // Am elektronischen Brett ziehen beide, niemand muss einen Zug nachstellen
 const amBrett=(browser,out)=>seite(browser,{out},'brett',async(p,bild)=>{
