@@ -2996,7 +2996,7 @@ da.nogroup,In deinen Gruppen ist noch niemand.,There is nobody in your groups ye
 da.which,Welche Gruppe?,Which group?,¿Qué grupo?,Quel groupe ?,Qual grupo?,哪个小组？,Какая группа?,Welke groep?,Quale gruppo?,Która grupa?,どのグループ？
 da.nopos,Aus dieser Stellung wird keine Aufgabe.,This position cannot become an exercise.,Esta posición no sirve como ejercicio.,Cette position ne peut pas devenir un exercice.,Esta posição não serve como exercício.,这个局面不能作为习题。,Из этой позиции задания не выйдет.,Van deze stelling kan geen opgave worden gemaakt.,Da questa posizione non nasce un esercizio.,Z tej pozycji nie będzie zadania.,この局面は問題にできません。
 da.read,Zum Lesen,To read,Para leer,À lire,Para ler,供阅读,Для чтения,Om te lezen,Da leggere,Do czytania,読むために
-da.read.sub,mit Kommentaren,with comments,con comentarios,avec commentaires,com comentários,附讲解,с комментариями,met commentaar,con commenti,z komentarzami,解説付き
+da.read.sub,kommentiert,annotated,comentado,commenté,comentado,附讲解,с разбором,toegelicht,commentato,z opisem,解説付き
 da.read.on,Die Gruppe hat sie,The group has it,El grupo lo tiene,Le groupe l’a,O grupo já tem,小组已收到,У группы есть,De groep heeft hem,Il gruppo ce l’ha,Grupa ją ma,グループに渡し済み
 da.astask,Als Aufgabe,As an exercise,Como ejercicio,Comme exercice,Como exercício,作为习题,Как задание,Als opgave,Come esercizio,Jako zadanie,問題として
 da.anon,"Namen, Ort und Datum gehen nicht mit.","Names, event and date are not passed on.","No se incluyen nombres, lugar ni fecha.","Les noms, le lieu et la date ne sont pas transmis.","Nomes, local e data não vão junto.",姓名、地点和日期不会一起发送。,"Имена, место и дата не передаются.","Namen, plaats en datum gaan niet mee.","Nomi, luogo e data non vengono trasmessi.","Nazwiska, miejsce i data nie są przekazywane.",名前・場所・日付は渡されません。
