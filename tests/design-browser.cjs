@@ -542,6 +542,8 @@ return''});if(r)issues.push(r)}
    issues.push(...await zugang(page))
    if(issues.length)failures.push([file,issues])
    // Kopfzeile: Navigation und Platz für den Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
+   // Nach dem falschen Zug auf a6 ist die Seite zur Berichtigung gerollt (73h-modi.js). Verglichen wird von oben.
+   if(tab==='lernabschluss')await page.evaluate(()=>scrollTo(0,0))
    heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#boardAction')})])
   }catch(e){failures.push([file,e.message])}
   await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})

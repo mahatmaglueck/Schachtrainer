@@ -34,6 +34,8 @@ async function one(browser,out,width,height,theme,lang,fx){
   await tap('b1');await tap('b7');await wait(300);assert.deepEqual(await mark(),['cgok no b7'],at);await shot('falsch')
   let h=await p.evaluate(()=>window.__ton.map(x=>[x[0],x[1].after]));await heard();assert.deepEqual(h,[['zug',190],['falsch',190]])
   await wait(1700);assert.deepEqual(await mark(),[])
+  // Die Seite rollt zur Berichtigung (73h-modi.js), das Brett bleibt aber ganz zu sehen. Der nächste Zug kommt ja dort.
+  assert.ok(await p.evaluate(()=>{const r=$('board').getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1}),'Brett ganz im Bild '+at)
   // 3 · Selbst korrigiert: Das Häkchen bleibt stehen, Sterne gibt es nicht. Ein Schritt zurück nimmt es weg und bleibt still.
   await tap('b1');await tap('b8');await p.waitForFunction(()=>TC.done);await wait(1500);assert.deepEqual(await mark(),['cgok stay b8'],'Häkchen bleibt')
   assert.deepEqual(await heard(),['zug','richtig'])

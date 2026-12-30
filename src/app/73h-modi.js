@@ -259,17 +259,25 @@ function moHin(art) {
   MO.hin = t;
   if (t) moRolle(da);
 }
+/* Das Brett bleibt dabei ganz zu sehen, denn der nächste Zug kommt ja dort. Klebt es oben fest, ist das von selbst so. Auf sehr
+   kleinen Geräten rollt die Seite deshalb nur so weit wie möglich. Nur wenn die Partie auf eine Antwort wartet, geht die Blase vor. */
 function moRolle(da) {
   const b = da.querySelector('.cotx') || da,
     n = (MO.rolle = {}),
     // Passt die Blase nicht ganz zwischen Brett und Leiste, steht wenigstens ihr Anfang da.
     hin = () => {
       const c = getComputedStyle(da),
-        platz = innerHeight - parseFloat(c.scrollMarginTop) - parseFloat(c.scrollMarginBottom);
-      da.scrollIntoView({
-        block: da.offsetHeight > platz ? 'start' : 'nearest',
-        behavior: REDUCED ? 'auto' : 'smooth',
-      });
+        oben = parseFloat(c.scrollMarginTop),
+        unten = innerHeight - parseFloat(c.scrollMarginBottom),
+        lang = da.offsetHeight > unten - oben,
+        behavior = REDUCED ? 'auto' : 'smooth',
+        box = (da.closest('#zen') ? $('zboard') : $('board')).closest('.bbox,.zbbox'),
+        klebt = [box, box.parentElement].some(e => getComputedStyle(e).position === 'sticky'),
+        r = da.getBoundingClientRect(),
+        rest = Math.max(0, box.getBoundingClientRect().top);
+      if (!klebt && !(mode === 'play' && CO.wait) && (lang ? r.top - oben : r.bottom - unten) > rest)
+        window.scrollBy({ top: rest, behavior });
+      else da.scrollIntoView({ block: lang ? 'start' : 'nearest', behavior });
     },
     fertig = () => {
       if (MO.rolle !== n || !b.isConnected) return;
