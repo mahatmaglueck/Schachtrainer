@@ -7,7 +7,7 @@
 const LT = {
   gustav: [
     { k: [9], t: 'theme.mateIn1' },
-    { k: [19], t: 'theme.backRankMate', max: 2 },
+    { k: [19], t: 'lt.grund', max: 2 },
     { k: [20], t: 'theme.mateIn2' },
   ],
   erna: [
