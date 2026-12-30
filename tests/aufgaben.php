@@ -103,7 +103,7 @@ namespace {
 	// Was der Dozent bekommt: Aufgaben und an wen. Keine Elo, keine Partien, keine Prozentzahl, keine Übungen.
 	$sieht = function () use ($als): array { return $als('jana')->index()->data['groups'][0]; };
 	$g = $sieht();
-	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks', 'talks', 'live'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
+	check(array_keys($g) === ['id', 'name', 'members', 'more', 'tasks', 'talks', 'live', 'round'] && array_keys($g['members'][0]) === ['uid', 'name'], 'Gruppe: ' . json_encode($g));
 	check(array_keys($g['tasks'][0]) === ['id', 'kind', 'item', 'fen', 'moves', 'goal', 'due', 'to', 'begun', 'done'] && $g['tasks'][0]['to'] === ['ada', 'ben'], 'Aufgabe: ' . json_encode($g['tasks']));
 	// Fertig, angefangen oder offen. Die Zahl dahinter bleibt bei der lernenden Person.
 	$stand = fn (): array => [$sieht()['tasks'][0]['begun'], $sieht()['tasks'][0]['done']];
