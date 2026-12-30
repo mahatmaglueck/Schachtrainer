@@ -275,7 +275,7 @@ class Pairs {
 		if ($r['stage'] !== 'tell' || $n < $old['n'] || $n > count($this->moves($r))) {
 			return $old;
 		}
-		$w = is_string($new['w'] ?? null) ? mb_substr(trim((string)preg_replace('/[\x00-\x1f\x7f]+/u', ' ', $new['w'])), 0, self::WORDS) : '';
+		$w = is_string($new['w'] ?? null) ? mb_substr(trim((string)preg_replace('/[\s\x00-\x1f\x7f]+/u', ' ', $new['w'])), 0, self::WORDS) : '';
 		return ['n' => $n, 'w' => $w !== '' || $n > $old['n'] ? $w : $old['w']];
 	}
 
