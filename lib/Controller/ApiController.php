@@ -240,6 +240,16 @@ class ApiController extends Controller {
 			$g['id'] = (int)$g['id'];
 			$g['played_at'] = $g['played_at'] === null ? null : (int)$g['played_at'];
 			$g['summary'] = $g['summary'] ? json_decode($g['summary'], true) : null;
+			$g['ready'] = false;
+		}
+		unset($g);
+		// ready: Das Analysebrett kann die Fehler sofort zeigen. Die Auswertung selbst ist für die Liste zu groß.
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')->from('st_games')->where($qb->expr()->in('id', $qb->createNamedParameter(array_column($rows, 'id'), IQueryBuilder::PARAM_INT_ARRAY)))
+			->andWhere($qb->expr()->like('analysis', $qb->createNamedParameter('{"an":%')));
+		$ready = $rows ? array_map('intval', array_column($qb->executeQuery()->fetchAll(), 'id')) : [];
+		foreach ($rows as $i => $g) {
+			$rows[$i]['ready'] = in_array($g['id'], $ready, true);
 		}
 		return new JSONResponse(['total' => $total, 'games' => $rows]);
 	}
@@ -357,6 +367,10 @@ class ApiController extends Controller {
 		if ($n) {
 			$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
 				->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+			// Von selbst geprüft: Was schon ausgewertet ist, bleibt.
+			if (($b['auto'] ?? null) === true) {
+				$qb->andWhere($qb->expr()->isNull('analysis'));
+			}
 			$qb->executeStatement();
 		}
 		return new JSONResponse(['ok' => true]);
@@ -801,6 +815,7 @@ class ApiController extends Controller {
 		$srv = [
 			'backend' => $this->analyser->backend(),
 			'sf' => in_array($this->analyser->backend(), ['local', 'engine'], true),
+			'alive' => $this->analyser->alive(),
 			'open' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('summary'))->andWhere($q->expr()->isNotNull('my_color'))),
 			'needUci' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('summary'))->andWhere($q->expr()->isNotNull('my_color'))->andWhere($q->expr()->isNull('uci'))),
 			'noColor' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('my_color'))),
@@ -875,6 +890,13 @@ class ApiController extends Controller {
 			$n += $qb->executeStatement();
 		}
 		return new JSONResponse(['saved' => $n]);
+	}
+
+	/** Was noch zu prüfen ist. Prüft der Server von selbst (alive), hat der Browser nichts zu tun. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/analyse/waiting')]
+	public function analyseWaiting(): JSONResponse {
+		return new JSONResponse(['alive' => $this->analyser->alive(), 'games' => $this->analyser->waiting($this->uid)]);
 	}
 
 	/** Eine Partie sofort auswerten (solange die Seite offen ist – zusätzlich zur Hintergrundaufgabe). */

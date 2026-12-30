@@ -1,0 +1,133 @@
+<?php
+declare(strict_types=1);
+
+// Partien werden im Hintergrund von selbst geprüft: mit jeder Stellung für das Analysebrett, und eine Partie, die scheitert, hält keine andere auf.
+namespace OCP { interface IAppConfig {} }
+namespace Psr\Log { interface LoggerInterface {} }
+namespace OCA\Schachtrainer\Service {
+	class Tablebase { public static function enabled($c): bool { return false; } public function ask(string $f, string $u): ?array { return null; } }
+	class Engine {
+		public array $asked = []; public array $bad = []; public bool $up = true; public bool $old = false; public bool $on = true;
+		public function configured(): bool { return $this->on; }
+		public function call(string $m, string $p, ?array $b = null, int $t = 30, ?string $uid = null): array {
+			if ($p === '/engine/v1/info') { return [$this->up ? 200 : 502, []]; }
+			$this->asked[] = [$b['uci'], $uid, $b['ms']];
+			if (!$this->up || in_array($b['uci'], $this->bad, true)) { return [502, []]; }
+			if (str_starts_with($b['uci'], 'h2h3')) { return [422, []]; }
+			$an = array_fill(0, count(explode(' ', $b['uci'])) + 1, ['cp' => 20, 'mate' => null, 'best' => 'e2e4', 'pv' => ['e2e4', 'e7e5'], 'depth' => 14, 'src' => 'Stockfish']);
+			return [200, ['blun' => 1, 'ex' => [], 'src' => 'server'] + ($this->old ? [] : ['an' => $an])];
+		}
+	}
+}
+namespace {
+	use OCA\Schachtrainer\Service\{Analyser, Engine, Stockfish, Tablebase};
+	require __DIR__ . '/db-stubs.php';
+	foreach (['Stockfish', 'Analyser'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
+	function check(bool $ok, string $what): void { if (!$ok) { fwrite(STDERR, "FAIL: $what\n"); exit(1); } }
+	class Conf implements OCP\IAppConfig {
+		public array $v = ['sf_path' => '/gibt/es/nicht'];
+		public function getValueString(string $a, string $k, string $d = ''): string { return (string)($this->v[$k] ?? $d); }
+		public function getValueInt(string $a, string $k, int $d = 0): int { return (int)($this->v[$k] ?? $d); }
+		public function clearCache(): void {}
+		public function setValueInt(string $a, string $k, int $v): bool { $this->v[$k] = $v; return true; }
+	}
+	$db = new OCP\IDBConnection(); $en = new Engine(); $conf = new Conf();
+	$log = new class implements Psr\Log\LoggerInterface { public array $m = []; public function warning(string $m, array $c = []): void { $this->m[] = $m; } };
+	$an = new Analyser($db, $log, $conf, $en, new Tablebase());
+	$now = time();
+	$db->pdo->exec('CREATE TABLE st_games (id INTEGER, user_id TEXT, uci TEXT, my_color TEXT, summary TEXT, analysis TEXT, played_at INTEGER, retry_at INTEGER)');
+	$add = function (int $id, string $uid, string $uci, ?string $sum = null, ?string $ana = null, int $age = 100) use ($db, $now): void {
+		$db->pdo->prepare('INSERT INTO st_games VALUES (?, ?, ?, ?, ?, ?, ?, NULL)')->execute([$id, $uid, $uci, 'w', $sum, $ana, $now - $age]);
+	};
+	$row = fn (int $id) => $db->pdo->query("SELECT * FROM st_games WHERE id = $id")->fetch(PDO::FETCH_ASSOC);
+	$places = fn (int $id) => count(json_decode((string)$row($id)['analysis'], true)['an'] ?? []);
+	$clear = fn () => $db->pdo->exec('DELETE FROM st_games');
+
+	// 1 · Neueste zuerst, mit jeder Stellung. Die gescheiterte wartet, die anderen kommen trotzdem dran.
+	$add(1, 'anna', 'e2e4 e7e5 g1f3 b8c6', age: 300);
+	$add(2, 'anna', 'd2d4 d7d5 c2c4 e7e6', age: 100);
+	$add(3, 'anna', 'c2c4 e7e5 b1c3 g8f6', age: 200);
+	$add(4, 'anna', 'h2h3 h7h6 g2g3 g7g6', age: 400);
+	$en->bad = ['d2d4 d7d5 c2c4 e7e6'];
+	check($an->step('anna', 100, 60) === ['done' => 3, 'error' => null], 'drei von vier');
+	check(array_column($en->asked, 0)[0] === 'd2d4 d7d5 c2c4 e7e6' && array_column($en->asked, 0)[1] === 'c2c4 e7e5 b1c3 g8f6', 'neueste zuerst');
+	check($places(3) === 5 && $places(1) === 5 && json_decode($row(1)['summary'], true)['blun'] === 1, 'jede Stellung gespeichert');
+	check($row(2)['summary'] === null && (int)$row(2)['retry_at'] > $now + 3600, 'gescheiterte Partie wartet');
+	check($row(4)['summary'] === '{"err":1}' && $row(4)['analysis'] === null, 'nicht auswertbar');
+	$en->asked = [];
+	check($an->step('anna', 100, 60)['done'] === 0 && $en->asked === [] && $an->usersWithWork() === [], 'nicht in jedem Lauf wieder');
+	check($an->waiting('anna') === [['id' => 2, 'sum' => false]], 'steht weiter als offen da');
+	$db->pdo->exec('UPDATE st_games SET retry_at = 1 WHERE id = 2'); $en->bad = [];
+	check($an->step('anna', 100, 60)['done'] === 1 && $places(2) === 5, 'später noch einmal');
+
+	// 2 · Ist die Engine weg, liegt es nicht an der Partie
+	$clear(); $add(1, 'anna', 'e2e4 e7e5 g1f3 b8c6'); $en->up = false; $en->asked = [];
+	check($an->step('anna', 100, 60) === ['done' => 0, 'error' => 'engine'] && count($en->asked) === 1 && $row(1)['retry_at'] === null, 'niemand wird zurückgestellt');
+	$en->up = true;
+	foreach ([2, 3, 4, 5] as $i) { $add($i, 'anna', 'd2d4 d7d5 c2c4 e7e6', age: $i); }
+	$en->bad = ['d2d4 d7d5 c2c4 e7e6']; $en->asked = [];
+	check($an->step('anna', 100, 60)['error'] === 'engine' && count($en->asked) === 3, 'nach drei Fehlschlägen Pause');
+	$en->bad = [];
+
+	// 3 · Nachholen: Zahlen bleiben, eigene Analysen bleiben, sehr alte Partien rechnet niemand ungefragt
+	$clear();
+	$add(1, 'anna', 'e2e4 e7e5 g1f3 b8c6', '{"blun":7,"src":"lichess","ex":[]}');
+	$add(2, 'ben', 'c2c4 e7e5 b1c3 g8f6', '{"blun":3,"src":"app"}', '{"an":[1],"eng":"x"}');
+	$add(3, 'ben', 'c2c4 e7e5 b1c3 g8f6', '{"blun":3,"src":"server","ex":[]}', age: 400 * 86400);
+	$add(4, 'ben', 'h2h3 h7h6', '{"err":1}');
+	$en->old = true;
+	check($an->waiting('anna') === [['id' => 1, 'sum' => true]] && $an->waiting('ben') === [], 'was fehlt');
+	check($an->details(60) === 0 && $row(1)['analysis'] === null, 'ältere Engine kann es noch nicht');
+	$en->old = false; $en->asked = [];
+	check($an->details(60) === 0 && $en->asked === [], 'und wird erst morgen wieder gefragt');
+	$conf->v['analysis_old_engine'] = 0;
+	check($an->details(60) === 1 && $places(1) === 5 && $en->asked[0][1] === 'anna', 'nachgeholt');
+	check(json_decode($row(1)['summary'], true)['blun'] === 7 && $row(2)['analysis'] === '{"an":[1],"eng":"x"}' && $row(3)['analysis'] === null, 'nichts überschrieben');
+	check($an->details(60) === 0, 'fertig');
+	// Wer währenddessen selbst analysiert, dessen Ergebnis gilt
+	$clear(); $add(1, 'anna', 'e2e4 e7e5 g1f3 b8c6');
+	$mine = new class($db) extends Engine { public function __construct(private $db) {} public function call(string $m, string $p, ?array $b = null, int $t = 30, ?string $uid = null): array { $this->db->pdo->exec("UPDATE st_games SET summary = '{\"blun\":0,\"src\":\"app\"}', analysis = '{\"an\":[2]}'"); return parent::call($m, $p, $b, $t, $uid); } };
+	(new Analyser($db, $log, $conf, $mine, new Tablebase()))->step('anna', 1, 60);
+	check($row(1)['analysis'] === '{"an":[2]}' && str_contains($row(1)['summary'], 'app'), 'eigene Analyse gewinnt');
+
+	// 4 · Antworten der Engine: nur vollständig und in gültiger Form
+	$e = ['cp' => 20, 'mate' => null, 'best' => 'e2e4', 'pv' => ['e2e4'], 'depth' => 14, 'src' => 'Stockfish'];
+	check(Analyser::cleanDetail([$e, $e], 1)['an'][0] === $e && Analyser::cleanDetail([$e], 1) === null && Analyser::cleanDetail(null, 1) === null, 'Zahl der Stellungen');
+	foreach ([['pv' => ['<b>']], ['best' => 'x'], ['src' => 'y'], ['cp' => null], ['pv' => 'e2e4']] as $x) { check(Analyser::cleanDetail([$x + $e, $e], 1) === null, 'ungültig: ' . json_encode($x)); }
+
+	// 5 · Prüft der Server gerade von selbst?
+	check(!$an->alive(), 'noch nie gelaufen');
+	$an->seen(); check($an->alive(), 'gerade gelaufen');
+	$conf->v['analysis_seen'] = time() - 4000; check(!$an->alive(), 'seit über einer Stunde nichts');
+	$an->seen(); $en->on = false; check(!$an->alive(), 'nichts eingerichtet'); $en->on = true;
+
+	// 6 · Stockfish auf dem Server, hier ein kleines Programm, das dieselbe Sprache spricht. Bei a2a3 stürzt es ab.
+	$bin = tempnam(sys_get_temp_dir(), 'sf');
+	file_put_contents($bin, '#!' . PHP_BINARY . "\n" . <<<'P'
+<?php
+$n = 0;
+while (($l = fgets(STDIN)) !== false) {
+	$l = trim($l);
+	if ($l === 'uci') { echo "id name Probe\nuciok\n"; }
+	if ($l === 'isready') { echo "readyok\n"; }
+	if (str_starts_with($l, 'position')) { if (str_contains($l, 'moves a2a3')) { exit(1); } $n = max(0, count(explode(' ', $l)) - 3); }
+	if (str_starts_with($l, 'go')) { echo $n === 4 ? "info depth 0 score mate 0\nbestmove (none)\n" : "info depth 9 score cp 11 pv d2d4\ninfo depth 13 seldepth 17 score cp 25 nodes 9 pv e2e4 e7e5\nbestmove e2e4 ponder e7e5\n"; }
+	if ($l === 'd') { echo "Fen: 4k3/8/8/8/8/8/8/4K3 w - - 0 1\nCheckers:\n"; }
+	if ($l === 'quit') { exit(0); }
+	flush();
+}
+P);
+	chmod($bin, 0755);
+	$conf->v['sf_path'] = $bin;
+	$clear(); $log->m = [];
+	$add(1, 'anna', 'a2a3 e7e5 g1f3 b8c6', age: 1);
+	$add(2, 'anna', 'f2f3 e7e5 g2g4 d8h4', age: 2);
+	check($an->backend() === 'local' && $an->step('anna', 5, 60) === ['done' => 1, 'error' => null], 'nach dem Absturz geht es weiter ' . json_encode($log->m));
+	check($row(1)['summary'] === null && $row(1)['retry_at'] !== null && count($log->m) === 1, 'abgestürzte Partie gilt nicht als fehlerfrei');
+	$d = json_decode($row(2)['analysis'], true)['an'];
+	check(count($d) === 5 && $d[0] === ['cp' => 25, 'mate' => null, 'best' => 'e2e4', 'pv' => ['e2e4', 'e7e5'], 'depth' => 13, 'src' => 'Stockfish'], 'Form wie im Browser ' . json_encode($d[0]));
+	check($d[1]['cp'] === -25, 'immer aus Sicht von Weiß');
+	check($d[4] === ['cp' => -10000, 'mate' => 0, 'best' => null, 'pv' => [], 'depth' => 0, 'src' => 'Regel', 'over' => true], 'Matt gegen Weiß ' . json_encode($d[4]));
+	unlink($bin);
+	echo "Partien werden im Hintergrund von selbst geprüft\n";
+}

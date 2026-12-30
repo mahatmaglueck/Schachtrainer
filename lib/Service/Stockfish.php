@@ -187,7 +187,7 @@ class Stockfish {
 	}
 
 	/**
-	 * Bewertung aus Sicht von Weiß: ['cp' => int|null, 'mate' => int|null, 'over' => bool, 'pv' => bester Weg, höchstens zwölf Züge].
+	 * Bewertung aus Sicht von Weiß: ['cp' => int|null, 'mate' => int|null, 'over' => bool, 'pv' => bester Weg, höchstens zwölf Züge, 'depth' => Rechentiefe].
 	 * mate = 0 heißt: die Seite am Zug ist matt.
 	 */
 	public function evaluate(array $moves, int $ms): ?array {
@@ -204,8 +204,10 @@ class Stockfish {
 		$sign = count($moves) % 2 === 0 ? 1 : -1;
 		$cp = null;
 		$mate = null;
+		$depth = 0;
 		foreach ($ls as $l) {
 			if (preg_match('/ score (cp|mate) (-?\d+)/', $l, $m)) {
+				$depth = preg_match('/^info depth (\d+)/', $l, $d) ? (int)$d[1] : $depth;
 				if ($m[1] === 'cp') {
 					$cp = (int)$m[2];
 					$mate = null;
@@ -219,8 +221,8 @@ class Stockfish {
 		$over = str_contains($last, 'bestmove (none)');
 		$best = preg_match('/^bestmove ([a-h][1-8][a-h][1-8][qrbn]?)/', $last, $bm) ? $bm[1] : null;
 		if ($mate === 0) {
-			return ['cp' => null, 'mate' => 0, 'over' => true, 'stm' => $sign, 'best' => null, 'pv' => []];
+			return ['cp' => null, 'mate' => 0, 'over' => true, 'stm' => $sign, 'best' => null, 'pv' => [], 'depth' => 0];
 		}
-		return ['cp' => $cp === null ? null : $cp * $sign, 'mate' => $mate === null ? null : $mate * $sign, 'over' => $over, 'stm' => $sign, 'best' => $best, 'pv' => self::readWay($ls, $best)];
+		return ['cp' => $cp === null ? null : $cp * $sign, 'mate' => $mate === null ? null : $mate * $sign, 'over' => $over, 'stm' => $sign, 'best' => $best, 'pv' => self::readWay($ls, $best), 'depth' => $depth];
 	}
 }

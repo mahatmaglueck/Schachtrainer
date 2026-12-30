@@ -463,9 +463,9 @@ async def human_uci(moves, t=0.12):
 
 
 async def analyse_uci(moves, color, t=0.12, tb=False):
-    """Eine Partie (UCI-Züge) aus Sicht von color auswerten – Fehler je Spielphase und Genauigkeit."""
+    """Eine Partie (UCI-Züge) aus Sicht von color auswerten: Fehler je Spielphase, Genauigkeit und jede Stellung für das Analysebrett (an)."""
     me = chess.WHITE if color == "w" else chess.BLACK
-    moves = list(moves)[:160]
+    moves = list(moves)[:300]
     if len(moves) < 4:
         return None
     try:
@@ -475,7 +475,7 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
     except ValueError:
         return None
 
-    best, ways, deep_at = {}, {}, set()
+    best, ways, depths, deep_at, exact = {}, {}, {}, set(), {}
 
     async def ev(b, limit=t):
         if b.is_checkmate():
@@ -486,6 +486,7 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
         if info.get("pv"):
             best[b.fen()] = info["pv"][0]
             ways[b.fen()] = [m.uci() for m in info["pv"][:12]]
+        depths[b.fen()] = info.get("depth") or 0
         s = info["score"].white()
         return ("mate", s.mate()) if s.is_mate() else ("cp", s.score())
 
@@ -535,6 +536,7 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
                 # Ein kurzes Matt zu übersehen bleibt lehrreich, auch wenn die Stellung gewonnen bleibt.
                 if not (mate_for(a) and (abs(a[1]) <= 3 or after < 1)):
                     evs[i] = ("cp", 1500 * before * sg)
+                    exact[i] = before * sg
                     ways.pop(boards[i].fen(), None)
                     if here is None or here.uci() not in good:
                         best[boards[i].fen()] = chess.Move.from_uci(good[0])
@@ -542,6 +544,7 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
                     deep_at.add(i)
                 if b[0] != "mate0" and not (mate_for(b, opp) and after == -1):
                     evs[i + 1] = ("cp", 1500 * after * sg)
+                    exact[i + 1] = after * sg
             elif deep > 0:
                 deep -= 1
                 deep_at.add(i)
@@ -550,6 +553,24 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
         if client:
             await client.aclose()
 
+    def place(i):
+        """Eine Stellung in der Form, die das Analysebrett liest (evalPos in 20-partie-import-engine.js)."""
+        b, (kind, v) = boards[i], evs[i]
+        if not any(b.legal_moves):
+            cp = (-10000 if b.turn == chess.WHITE else 10000) if kind == "mate0" else 0
+            return {"cp": cp, "mate": 0 if kind == "mate0" else None, "best": None, "pv": [], "depth": 0, "src": "Regel", "over": True}
+        first, way, depth = best.get(b.fen()), ways.get(b.fen(), []), depths.get(b.fen(), 0)
+        e = {"cp": v if kind == "cp" else None, "mate": v if kind == "mate" else None, "best": first.uci() if first else None}
+        if i in exact:
+            e["tb"] = exact[i]
+            depth = max(20, depth)
+            way = way or ([e["best"]] if first else [])
+        if i in deep_at:
+            e["deep"] = 1
+        # Remis nach Regel, obwohl noch Züge möglich wären: Da rechnet niemand.
+        return {**e, "pv": way, "depth": depth, "src": "Stockfish" if first else "Regel"}
+
+    an = [place(i) for i in range(len(boards))]
     board = chess.Board()
     prev = evs[0]
     prev_w = wc(prev, board)
@@ -611,6 +632,7 @@ async def analyse_uci(moves, color, t=0.12, tb=False):
     if acc:
         s["acc"] = round(sum(acc) / len(acc))
     s["src"] = "server"
+    s["an"] = an
     return s
 
 

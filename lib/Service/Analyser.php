@@ -11,11 +11,17 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Wertet importierte Partien auf dem Server mit Stockfish aus (Fehler je Spielphase, Genauigkeit)
- * und speichert das Ergebnis als Zusammenfassung – gebraucht vom Trainer-Reiter.
+ * und speichert das Ergebnis: die Zusammenfassung für Profil und Übungen, dazu jede Stellung für das Analysebrett.
  */
 class Analyser {
 	/** Höchstens so viele auffällige Züge je Partie länger rechnen. */
 	private const RECHECK = 8;
+	/** So viele Züge speichert die App je Partie (uci). */
+	private const MOVES = 300;
+	/** Eine Partie, die sich nicht prüfen ließ, kommt frühestens nach sechs Stunden wieder dran. */
+	private const LATER = 21600;
+	/** Schon gezählte Partien bekommen nachträglich jede Stellung bewertet, wenn sie jünger als ein Jahr sind. */
+	private const RECENT = 31536000;
 
 	public function __construct(
 		private IDBConnection $db,
@@ -187,7 +193,54 @@ class Analyser {
 
 	/** Exaktes Urteil als Bewertung aus Sicht von Weiß. */
 	private static function exact(int $value, int $sg, array $old, ?string $best): array {
-		return ['cp' => 1500 * $value * $sg, 'mate' => null, 'over' => false, 'stm' => $old['stm'], 'best' => $best];
+		return ['cp' => 1500 * $value * $sg, 'mate' => null, 'over' => false, 'stm' => $old['stm'], 'best' => $best, 'tb' => $value * $sg,
+			'pv' => $best === $old['best'] ? $old['pv'] ?? [] : [$best], 'depth' => max(20, $old['depth'] ?? 0)];
+	}
+
+	/** Jede Stellung in der Form, die das Analysebrett liest (evalPos in 20-partie-import-engine.js). */
+	public static function detail(array $ev): array {
+		$an = [];
+		foreach ($ev as $e) {
+			$mated = $e['mate'] === 0;
+			$over = $mated || !empty($e['over']);
+			$an[] = ['cp' => $mated ? -10000 * $e['stm'] : $e['cp'], 'mate' => $e['mate'], 'best' => $e['best'], 'pv' => $e['pv'] ?? [],
+				'depth' => $e['depth'] ?? 0, 'src' => $over ? 'Regel' : 'Stockfish']
+				+ ($over ? ['over' => true] : []) + (isset($e['tb']) ? ['tb' => $e['tb']] : []) + (empty($e['deep']) ? [] : ['deep' => 1]);
+		}
+		return ['an' => $an, 'eng' => 'Stockfish'];
+	}
+
+	/** Dieselbe Form von der Engine. Fehlt eine Stellung oder passt etwas nicht, gilt nichts davon. */
+	public static function cleanDetail($an, int $plies): ?array {
+		if (!is_array($an) || !array_is_list($an) || count($an) !== $plies + 1) {
+			return null;
+		}
+		$u = '/^[a-h][1-8][a-h][1-8][qrbn]?$/D';
+		$out = [];
+		foreach ($an as $e) {
+			$pv = is_array($e) ? $e['pv'] ?? null : null;
+			$best = $e['best'] ?? null;
+			if (!is_array($pv) || ($best !== null && (!is_string($best) || !preg_match($u, $best)))
+				|| (!is_int($e['cp'] ?? null) && !is_int($e['mate'] ?? null)) || !in_array($e['src'] ?? '', ['Regel', 'Stockfish'], true)) {
+				return null;
+			}
+			$way = [];
+			foreach (array_slice(array_values($pv), 0, 12) as $m) {
+				if (!is_string($m) || !preg_match($u, $m)) {
+					return null;
+				}
+				$way[] = $m;
+			}
+			$num = fn (string $k, int $max) => is_int($e[$k] ?? null) ? max(-$max, min($max, $e[$k])) : null;
+			$out[] = ['cp' => $num('cp', 20000), 'mate' => $num('mate', 500), 'best' => $best, 'pv' => $way, 'depth' => $num('depth', 200) ?? 0, 'src' => $e['src']]
+				+ (empty($e['over']) ? [] : ['over' => true]) + (is_int($e['tb'] ?? null) ? ['tb' => $num('tb', 1)] : []) + (empty($e['deep']) ? [] : ['deep' => 1]);
+		}
+		return ['an' => $out, 'eng' => 'Stockfish'];
+	}
+
+	/** Rechenzeit je Stellung. Lange Partien rechnen etwas kürzer, damit jede in rund zwei Minuten fertig wird. */
+	private function timeFor(int $plies): int {
+		return min($this->movetime(), intdiv(100000, max(1, $plies)));
 	}
 
 	/**
@@ -200,9 +253,6 @@ class Analyser {
 		$opp = $my === 'w' ? 'b' : 'w';
 		$odd = [];
 		for ($i = $my === 'w' ? 0 : 1; $i < count($uci); $i += 2) {
-			if ($ev[$i] === null || $ev[$i + 1] === null) {
-				continue;
-			}
 			$d = $sg * (self::wc($ev[$i]) - self::wc($ev[$i + 1]));
 			if ($d >= 0.1 || (self::mateFor($ev[$i], $my) && !self::mateFor($ev[$i + 1], $my) && $ev[$i + 1]['mate'] !== 0)) {
 				$odd[$i] = $d;
@@ -235,16 +285,25 @@ class Analyser {
 		return $ev;
 	}
 
-	/** @param string[] $uci */
+	/**
+	 * @param string[] $uci
+	 * @return array{summary:array,analysis:array}|null null heißt: zu kurz
+	 * @throws \RuntimeException wenn Stockfish eine Stellung nicht beantwortet
+	 */
 	public function analyseGame(Stockfish $sf, array $uci, string $my): ?array {
-		$uci = array_slice($uci, 0, 160);
+		$uci = array_slice($uci, 0, self::MOVES);
 		$n = count($uci);
 		if ($n < 4) {
 			return null;
 		}
 		$ev = [];
+		$ms = $this->timeFor($n);
 		for ($i = 0; $i <= $n; $i++) {
-			$ev[$i] = $sf->evaluate(array_slice($uci, 0, $i), $this->movetime());
+			$ev[$i] = $sf->evaluate(array_slice($uci, 0, $i), $ms);
+			// Ohne Antwort stünde die Partie sonst als fehlerfrei da.
+			if ($ev[$i] === null) {
+				throw new \RuntimeException('Keine Antwort in Stellung ' . $i);
+			}
 		}
 		$ev = $this->recheck($sf, $uci, $my, $ev);
 		$ph = ['o' => [0, 0, 0, 0], 'm' => [0, 0, 0, 0], 'e' => [0, 0, 0, 0]];
@@ -259,9 +318,6 @@ class Analyser {
 			}
 			$a = $ev[$i];
 			$b = $ev[$i + 1];
-			if ($a === null || $b === null) {
-				continue;
-			}
 			$k = 'o';
 			if ($i >= 20) {
 				$fen = $sf->fen(array_slice($uci, 0, $i));
@@ -303,7 +359,7 @@ class Analyser {
 			if ($type !== null && $i >= 1 && $a['best'] && $a['best'] !== $uci[$i] && count($ex) < 12) {
 				$fp = $sf->fen(array_slice($uci, 0, $i - 1));
 				if ($fp) {
-					$line = ($a['pv'][0] ?? '') === $a['best'] ? ['line' => implode(' ', $a['pv'])] + (empty($a['deep']) ? [] : ['ok' => 1]) : [];
+					$line = !isset($a['tb']) && ($a['pv'][0] ?? '') === $a['best'] ? ['line' => implode(' ', $a['pv'])] + (empty($a['deep']) ? [] : ['ok' => 1]) : [];
 					$ex[] = $line + ['t' => $type, 'ply' => $i, 'fen' => $fp, 'pre' => $uci[$i - 1], 'best' => $a['best'], 'mine' => $uci[$i], 'reply' => $b['best'] ?? null, 'loss' => (int)round(max(0, $d) * 50)];
 				}
 			}
@@ -329,7 +385,7 @@ class Analyser {
 			$s['acc'] = (int)round(array_sum($acc) / count($acc));
 		}
 		$s['src'] = 'server';
-		return $s;
+		return ['summary' => $s, 'analysis' => self::detail($ev)];
 	}
 
 	private function openQuery(): IQueryBuilder {
@@ -348,12 +404,53 @@ class Analyser {
 				),
 			))
 			->andWhere($qb->expr()->isNotNull('my_color'))
-			->andWhere($qb->expr()->isNotNull('uci'));
+			->andWhere($qb->expr()->isNotNull('uci'))
+			->andWhere($this->due($qb));
 		return $qb;
 	}
 
+	private function due(IQueryBuilder $qb): string|\OCP\DB\QueryBuilder\ICompositeExpression {
+		return $qb->expr()->orX($qb->expr()->isNull('retry_at'), $qb->expr()->lt('retry_at', $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT)));
+	}
+
+	/** Gezählt, aber noch ohne die Bewertung jeder Stellung. */
+	private function bare(IQueryBuilder $qb): IQueryBuilder {
+		return $qb->andWhere($qb->expr()->isNotNull('summary'))->andWhere($qb->expr()->notLike('summary', $qb->createNamedParameter('%"err":%')))
+			->andWhere($qb->expr()->isNull('analysis'))->andWhere($qb->expr()->isNotNull('my_color'))
+			->andWhere($qb->expr()->gt('played_at', $qb->createNamedParameter(time() - self::RECENT, IQueryBuilder::PARAM_INT)));
+	}
+
+	/** Der Hintergrundlauf hat gearbeitet oder nichts mehr zu tun gefunden. */
+	public function seen(): void {
+		$this->config->clearCache();
+		$this->config->setValueInt('schachtrainer', 'analysis_seen', time());
+	}
+
+	/** Prüft der Server gerade von selbst? Sonst übernimmt der Browser, solange die App offen ist. */
+	public function alive(): bool {
+		return in_array($this->backend(), ['local', 'engine'], true) && $this->config->getValueInt('schachtrainer', 'analysis_seen', 0) > time() - 3600;
+	}
+
+	/**
+	 * Was bei jemandem noch zu prüfen ist, neueste zuerst: erst ganz offene Partien, dann solche ohne Bewertung jeder Stellung.
+	 * @return list<array{id:int,sum:bool}>
+	 */
+	public function waiting(string $uid, int $max = 20): array {
+		$out = [];
+		foreach ([false, true] as $sum) {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('id')->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)));
+			$sum ? $this->bare($qb) : $qb->andWhere($qb->expr()->isNull('summary'))->andWhere($qb->expr()->isNotNull('my_color'));
+			$qb->orderBy('played_at', 'DESC')->setMaxResults($max);
+			foreach ($qb->executeQuery()->fetchAll() as $r) {
+				$out[] = ['id' => (int)$r['id'], 'sum' => $sum];
+			}
+		}
+		return array_slice($out, 0, $max);
+	}
+
 	/** Benutzer mit offenen, auswertbaren Partien. */
-	public function usersWithWork(int $limit = 20): array {
+	public function usersWithWork(int $limit = 200): array {
 		$qb = $this->openQuery();
 		$qb->selectDistinct('user_id')->setMaxResults($limit);
 		return array_column($qb->executeQuery()->fetchAll(), 'user_id');
@@ -370,48 +467,131 @@ class Analyser {
 		}
 		$end = microtime(true) + $seconds;
 		$qb = $this->openQuery();
-		$qb->select('id', 'uci', 'my_color')->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)))
+		$qb->select('id', 'user_id', 'uci', 'my_color', 'analysis')->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)))
 			->orderBy('played_at', 'DESC')->setMaxResults($max);
 		$rows = $qb->executeQuery()->fetchAll();
 		if (!$rows) {
 			return ['done' => 0, 'error' => null];
 		}
-		$sf = null;
-		if ($be === 'local') {
-			$sf = new Stockfish($this->sfPath());
-			if (!$sf->open()) {
-				return ['done' => 0, 'error' => 'nosf'];
-			}
+		return $this->work($be, $rows, $end, true);
+	}
+
+	/**
+	 * Partien nachholen, die schon gezählt sind, aber noch keine Bewertung jeder Stellung haben. Neueste zuerst, für alle Benutzer.
+	 * Die Zahlen bleiben, wie sie sind. Wer selbst analysiert hat, dessen Ergebnis gilt.
+	 */
+	public function details(float $seconds): int {
+		$be = $this->backend();
+		if (!in_array($be, ['local', 'engine'], true) || $this->config->getValueInt('schachtrainer', 'analysis_old_engine', 0) > time()) {
+			return 0;
 		}
-		$done = 0;
+		$end = microtime(true) + $seconds;
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id', 'user_id', 'uci', 'my_color', 'analysis')->from('st_games')->where($this->due($qb))->andWhere($qb->expr()->isNotNull('uci'));
+		$this->bare($qb)->orderBy('played_at', 'DESC')->setMaxResults(40);
+		return $this->work($be, $qb->executeQuery()->fetchAll(), $end, false)['done'];
+	}
+
+	/**
+	 * Eine Partie nach der anderen. Scheitert eine, wartet sie, und die nächste kommt dran. Ist der Rechner selbst weg, endet der Lauf.
+	 * @return array{done:int,error:?string}
+	 */
+	private function work(string $be, array $rows, float $end, bool $count): array {
+		$sf = null;
+		$done = $bad = 0;
+		$gone = ['error' => $be === 'local' ? 'nosf' : 'engine'];
 		try {
 			foreach ($rows as $r) {
 				if (microtime(true) >= $end) {
 					break;
 				}
-				if ($sf !== null) {
-					$uci = preg_split('/\s+/', trim((string)$r['uci'])) ?: [];
-					$sum = $this->analyseGame($sf, $uci, (string)$r['my_color']) ?? ['err' => 1];
-				} else {
-					[$code, $j] = $this->engine->call('POST', '/engine/v1/analyse', ['uci' => trim((string)$r['uci']), 'color' => (string)$r['my_color'], 'ms' => $this->movetime(), 'tb' => Tablebase::enabled($this->config)], 150, $uid);
-					if ($code === 422 || $code === 400) {
-						$sum = ['err' => 1];
-					} elseif ($code !== 200 || ($sum = self::clean($j)) === null) {
-						return ['done' => $done, 'error' => 'engine'];
+				$uci = preg_split('/\s+/', trim((string)$r['uci'])) ?: [];
+				try {
+					if ($be === 'local') {
+						if ($sf === null) {
+							$sf = new Stockfish($this->sfPath());
+							if (!$sf->open()) {
+								return ['done' => $done] + $gone;
+							}
+						}
+						$res = $this->analyseGame($sf, $uci, (string)$r['my_color']);
+					} else {
+						$res = $this->ask($uci, (string)$r['my_color'], (string)$r['user_id']);
 					}
+				} catch (\Throwable $e) {
+					$this->logger->warning('Schachtrainer: Partie ' . $r['id'] . ' nicht ausgewertet: ' . $e->getMessage(), ['app' => 'schachtrainer']);
+					$sf?->close();
+					$sf = null;
+					if (!$this->answers($be, (string)$r['user_id'])) {
+						return ['done' => $done] + $gone;
+					}
+					$this->later((int)$r['id']);
+					if (++$bad === 3) {
+						return ['done' => $done] + $gone;
+					}
+					continue;
 				}
-				$u = $this->db->getQueryBuilder();
-				$u->update('st_games')->set('summary', $u->createNamedParameter(json_encode($sum)))
-					->where($u->expr()->eq('id', $u->createNamedParameter((int)$r['id'], IQueryBuilder::PARAM_INT)));
-				$u->executeStatement();
+				if (!$count && $res !== null && $res['analysis'] === null) {
+					// Eine ältere Engine schickt nur die Zahlen. Morgen noch einmal fragen.
+					$this->config->clearCache();
+					$this->config->setValueInt('schachtrainer', 'analysis_old_engine', time() + 86400);
+					break;
+				}
+				$this->store($r, $res ?? ['summary' => ['err' => 1], 'analysis' => null], $count);
 				$done++;
 			}
-		} catch (\Throwable $e) {
-			$this->logger->warning('Schachtrainer: Auswertung fehlgeschlagen: ' . $e->getMessage(), ['app' => 'schachtrainer']);
 		} finally {
 			$sf?->close();
 		}
 		return ['done' => $done, 'error' => null];
+	}
+
+	/** Die Engine fragen. null heißt: Diese Partie kann sie nicht auswerten. */
+	private function ask(array $uci, string $my, string $uid): ?array {
+		$uci = array_slice($uci, 0, self::MOVES);
+		[$code, $j] = $this->engine->call('POST', '/engine/v1/analyse', ['uci' => implode(' ', $uci), 'color' => $my, 'ms' => $this->timeFor(count($uci)), 'tb' => Tablebase::enabled($this->config)], 150, $uid);
+		if ($code === 422 || $code === 400) {
+			return null;
+		}
+		$sum = $code === 200 ? self::clean($j) : null;
+		if ($sum === null) {
+			throw new \RuntimeException('Antwort ' . $code);
+		}
+		return ['summary' => $sum, 'analysis' => self::cleanDetail($j['an'] ?? null, count($uci))];
+	}
+
+	/** Liegt es an der Partie oder ist der Rechner selbst weg? */
+	private function answers(string $be, string $uid): bool {
+		if ($be === 'local') {
+			$sf = new Stockfish($this->sfPath());
+			$ok = $sf->open();
+			$sf->close();
+			return $ok;
+		}
+		return $this->engine->call('GET', '/engine/v1/info', null, 8, $uid)[0] === 200;
+	}
+
+	private function later(int $id): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('st_games')->set('retry_at', $qb->createNamedParameter(time() + self::LATER, IQueryBuilder::PARAM_INT))
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
+		$qb->executeStatement();
+	}
+
+	/** Hat inzwischen jemand selbst analysiert, bleibt dessen Ergebnis. */
+	private function store(array $r, array $res, bool $count): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('st_games')->where($qb->expr()->eq('id', $qb->createNamedParameter((int)$r['id'], IQueryBuilder::PARAM_INT)));
+		if ($count) {
+			$qb->set('summary', $qb->createNamedParameter(json_encode($res['summary'])));
+		}
+		if ($r['analysis'] === null) {
+			$qb->andWhere($qb->expr()->isNull('analysis'));
+			if ($res['analysis'] !== null || !$count) {
+				$qb->set('analysis', $qb->createNamedParameter(json_encode($res['analysis'] ?? ['err' => 1])));
+			}
+		}
+		$qb->executeStatement();
 	}
 
 	/**
