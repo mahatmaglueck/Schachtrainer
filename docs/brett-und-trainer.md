@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.24.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.25.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -27,7 +27,7 @@ In Partien gegen Menschen übernimmt der Trainer erst nach dem Ende, das ist fai
 
 | Partie | Zu zweit | Zu zweit am Brett | Allein am Brett | Trainer prüft | Modus Brett | Modus Display |
 |---|---|---|---|---|---|---|
-| Gegen Bots, auch Rivalen und Weltmeister | nein | nein | **ja** | **ja** | offen | teilweise |
+| Gegen Bots, auch Rivalen und Weltmeister | nein | nein | **ja** | **ja** | **ja** | **ja**, wenn er nach einem Fehler anhält |
 | Zu zweit am Brett | **ja** | **ja** | entfällt | nein, für beide gleich | offen, erst nach der Partie | offen, erst nach der Partie |
 | Fernschach mit Leuten aus der Nextcloud | **ja** | offen | **ja**, jeder am eigenen | nein, Partie gegen Menschen | offen, erst nach der Partie | offen, erst nach der Partie |
 | Turnier online | **ja** | offen | **ja**, jeder am eigenen | nein, Partie gegen Menschen | offen, erst nach der Partie | offen, erst nach der Partie |
@@ -38,10 +38,10 @@ In Partien gegen Menschen übernimmt der Trainer erst nach dem Ende, das ist fai
 
 | Übung | Zu zweit | Zu zweit am Brett | Trainer prüft | Modus Brett | Modus Display |
 |---|---|---|---|---|---|
-| Eröffnung: Ansehen | **ja** | **ja** | nein, er erklärt nur | offen | teilweise |
-| Eröffnung: Abwechselnd | **ja** | **ja** | **ja** | offen | teilweise |
-| Eröffnung: Auswendig | **ja** | **ja** | **ja** | offen | teilweise |
-| Eröffnung: Geheimauftrag | **ja** | **ja** | **ja** | offen | teilweise |
+| Eröffnung: Ansehen | **ja** | **ja** | **ja**, kurze Frage zwischendurch | **ja** | **ja** |
+| Eröffnung: Abwechselnd | **ja** | **ja** | **ja** | **ja** | **ja** |
+| Eröffnung: Auswendig | **ja** | **ja** | **ja** | **ja** | teilweise, hier unterbricht er nicht |
+| Eröffnung: Geheimauftrag | **ja** | **ja** | **ja** | **ja** | teilweise, hier unterbricht er nicht |
 | Stellung ausspielen | **ja** | **ja** | offen | offen | offen |
 | Erklär es mir ([Karte 246](https://github.com/mahatmaglueck/Schachtrainer/issues/246)) | geplant | geplant | geplant | geplant | geplant |
 | Falle stellen ([Karte 248](https://github.com/mahatmaglueck/Schachtrainer/issues/248)) | geplant | geplant | geplant | geplant | geplant |
@@ -96,11 +96,11 @@ Die 16 Spiele gegen eine Figur lassen sich auch zu zweit denken. Naschereien, Fa
 
 ## Was daraus folgt
 
-1. **Modus Brett** gibt es noch nirgends ganz: Züge vom Brett zählen zum Teil schon, das Handy zeigt aber weiter das Brett. **Modus Display** gibt es überall nur teilweise. Beide entstehen einmal für alle Bretter, nicht je Spiel ([Karte 304](https://github.com/mahatmaglueck/Schachtrainer/issues/304)).
+1. **Beide Modi** gibt es seit 1.95.25 in Partien gegen Bots und bei allen vier Stufen der gemeinsamen Eröffnung. Sie entstehen einmal für alle Bretter, nicht je Spiel. Wo Züge vom Brett dazukommen, kommt auch das Gespräch dazu ([Karte 304](https://github.com/mahatmaglueck/Schachtrainer/issues/304)).
 2. **Allein am Brett** zählt bisher nur in Partien. Übungen und Minispiele fehlen ([Karte 305](https://github.com/mahatmaglueck/Schachtrainer/issues/305)).
 3. **Minispiele** bekommen eine Rückmeldung zum Zug und, wo es passt, das Spiel zu zweit.
 4. In Partien gegen Menschen bleibt der Trainer still, bis sie vorbei sind. Das ist Absicht und fair für beide.
 
 ## Pflege
 
-Wer ein Spiel, eine Übung oder das Brett an einer Stelle ergänzt, ändert die Zeile hier im selben Pull Request. Die Angaben zu Brett und zweiter Person kommen aus `ebSpiel` (`src/app/71c-brettspiel.js`) und `ggZiel` (`src/app/73d-gegner.js`).
+Wer ein Spiel, eine Übung oder das Brett an einer Stelle ergänzt, ändert die Zeile hier im selben Pull Request. Die beiden Modi stehen in `moFuehrt` und `moArt` (`src/app/73h-modi.js`). Die Angaben zu Brett und zweiter Person kommen aus `ebSpiel` (`src/app/71c-brettspiel.js`) und `ggZiel` (`src/app/73d-gegner.js`).
