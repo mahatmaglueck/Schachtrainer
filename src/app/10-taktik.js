@@ -325,9 +325,18 @@ function tacPrompt() {
     if (card.id === 10 || TC.p.id.startsWith('drill-')) return goal;
     if (card.id === 43) return T('think.theo2') + ' · ' + T('think.q5');
     const method = coOnL() ? coach().id : null;
-    const cue = { miss: 'think.q3', calc: 'think.q5', rule: 'think.q1', rush: 'think.q2' }[card.cause];
+    const cue = {
+      miss: 'think.q3',
+      calc: 'think.q5',
+      rule: 'think.q1',
+      rush: 'think.q2',
+      plan: 'think.irina',
+      wert: 'think.irina.x',
+      nach: 'think.q1',
+    }[card.cause];
     const question = T(cue || (method ? 'think.' + method : 'think.q4'));
-    return goal + ' · ' + question;
+    // Zu schnell gezogen: zwei Fragen vor jedem Zug, immer dieselben
+    return goal + ' · ' + question + (card.cause === 'rush' ? ' ' + T('think.q5') : '');
   }
   return tippStart();
 }
@@ -1361,6 +1370,7 @@ function tacB() {
     if (TC.p.lp.free && lpFreeRound && TC.done) {
       if (TC.state !== 'show') lpFreeRound.solved++;
       if (lpFreeRound.solved < lpFreeRound.target) return lpLaunch(lpFreeRound);
+      if (lpFreeRound.ut) utFertig(lpFreeRound.ut);
     }
     if (TC.p.lp.free || TC.p.lp.rule != null) return (TC.done ? trainingEnd() : trainingHome()).go();
     const task = tdPlan().tasks.find(t => t.action === 'lp');

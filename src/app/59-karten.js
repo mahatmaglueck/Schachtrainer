@@ -235,7 +235,15 @@ function lpPlan(s, today, needs) {
       } else if (
         lpRefresh(skill) ||
         needs.some(x => x.id === id) ||
-        { miss: [8, 13], calc: [14, 43], rule: [10, 11, 12], rush: [7, 8, 9] }[s.cause]?.includes(id)
+        {
+          miss: [8, 13],
+          calc: [14, 43],
+          rule: [10, 11, 12],
+          rush: [7, 8, 9],
+          plan: [30, 38, 45, 39],
+          wert: [14],
+          nach: [13, 42],
+        }[s.cause]?.includes(id)
       )
         focus.push(card);
       else (!lpReady(skill) && !lpKnown(s, id) ? fresh : deep).push(card);
@@ -300,6 +308,8 @@ function lpCause() {
     const cause = JSON.parse(ls.get('ot-lp-cause', 'null'));
     if (cause && Date.now() - cause.at < 7 * 86400000 && ['rush', 'miss', 'calc', 'rule'].includes(cause.k))
       return cause.k;
+    // Sonst zählt, was die letzten Partien zeigen (58b-ursache.js).
+    if (typeof uwThema === 'function') return uwThema();
   } catch (e) {
     stErr(e);
   }
@@ -367,7 +377,7 @@ function lpLaunch(t) {
     !rec.scaffold &&
     (!state.cards[id] || state.cards[id].day !== hjToday());
   const directed = scaffold || (c.id <= 6 && !kind);
-  const cause = lpCause();
+  const cause = c.cause || lpCause();
   const pace = !c.probe && !c.free && cause === 'rush' && t.cards.slice(0, t.solved).some(x => x.id === c.id) ? 30 : 0;
   TC.mt = null;
   tacLeer();

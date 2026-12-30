@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '35b48603f1') return;
+if (bau === 'c83c958763') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=d226ef9d16', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=4ce0c423ea', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -7703,7 +7703,9 @@ sv;
 return h + '</div>';
 }
 const TVA = { run: false, done: 0, tot: 0, stop: false, msg: '' };
-const tvQuick = async (pgn, my) => (await tvWerten(pgn, my))?.summary || null;
+async function tvQuick(pgn, my) {
+return (await tvWerten(pgn, my))?.summary || null;
+}
 async function tvWerten(pgn, my, { ms = 90, max = 120, tief = 500, stop = () => TVA.stop, warte, schritt } = {}) {
 const c = new Chess();
 if (!c.load_pgn(pgn, { sloppy: true })) return null;
@@ -21606,7 +21608,8 @@ D = tdSort([...offen, wc].filter(x => x && tdRang(x) > 3)),
 Z = offen.filter(x => x.dz),
 F = tdFaelligAlle(tasks),
 L = tdKarten(F),
-W = [tdFaellig(F), ...offen.filter(x => !x.dz && !B.includes(x) && !D.includes(x))].filter(Boolean),
+U = MEHR.da ? utKarte() : null,
+W = [U, tdFaellig(F), ...offen.filter(x => !x.dz && !B.includes(x) && !D.includes(x))].filter(Boolean),
 J = [tdTrip()].filter(Boolean),
 H = tdTrain(tasks, first),
 N = tdNews(),
@@ -30710,7 +30713,15 @@ if (card.over + mehr <= LP_MAX(start) && rate >= 0.4 && !lpReady(skill) && !lpKn
 } else if (
 lpRefresh(skill) ||
 needs.some(x => x.id === id) ||
-{ miss: [8, 13], calc: [14, 43], rule: [10, 11, 12], rush: [7, 8, 9] }[s.cause]?.includes(id)
+{
+miss: [8, 13],
+calc: [14, 43],
+rule: [10, 11, 12],
+rush: [7, 8, 9],
+plan: [30, 38, 45, 39],
+wert: [14],
+nach: [13, 42],
+}[s.cause]?.includes(id)
 )
 focus.push(card);
 else (!lpReady(skill) && !lpKnown(s, id) ? fresh : deep).push(card);
@@ -30770,6 +30781,7 @@ try {
 const cause = JSON.parse(ls.get('ot-lp-cause', 'null'));
 if (cause && Date.now() - cause.at < 7 * 86400000 && ['rush', 'miss', 'calc', 'rule'].includes(cause.k))
 return cause.k;
+if (typeof uwThema === 'function') return uwThema();
 } catch (e) {
 stErr(e);
 }
@@ -30834,7 +30846,7 @@ lpRefresh(rec) &&
 !rec.scaffold &&
 (!state.cards[id] || state.cards[id].day !== hjToday());
 const directed = scaffold || (c.id <= 6 && !kind);
-const cause = lpCause();
+const cause = c.cause || lpCause();
 const pace = !c.probe && !c.free && cause === 'rush' && t.cards.slice(0, t.solved).some(x => x.id === c.id) ? 30 : 0;
 TC.mt = null;
 tacLeer();

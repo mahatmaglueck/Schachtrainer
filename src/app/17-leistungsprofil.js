@@ -178,7 +178,9 @@ function tvRateHTML() {
   return h + '</div>';
 }
 const TVA = { run: false, done: 0, tot: 0, stop: false, msg: '' };
-const tvQuick = async (pgn, my) => (await tvWerten(pgn, my))?.summary || null;
+async function tvQuick(pgn, my) {
+  return (await tvWerten(pgn, my))?.summary || null;
+}
 /* Zusammenfassung und dazu jede Stellung für das Analysebrett (analysis), wenn Stockfish die ganze Partie bewertet hat. */
 async function tvWerten(pgn, my, { ms = 90, max = 120, tief = 500, stop = () => TVA.stop, warte, schritt } = {}) {
   const c = new Chess();
