@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'f731929662') return;
+if (bau === '474d41673a') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -6865,6 +6865,7 @@ $('cedno').onclick = closeEditor;
 $('cedok').onclick = saveEditor;
 $('ceddel').onclick = resetEditor;
 function sfMove(fen, skill, ms) {
+SF.frei?.();
 const job = SF.q.then(async () => {
 const ok = await sfInit();
 if (!ok) return null;
@@ -9549,6 +9550,9 @@ d = l.match(/ depth (\d+)/);
 return sc ? { t: sc[1], v: +sc[2], pv: pv ? pv[1].trim().split(' ') : [], depth: d ? +d[1] : 0 } : null;
 }
 function evalPos(fen, ms, tief = 16) {
+const da = SF.da?.(fen, ms, tief);
+if (da) return Promise.resolve(da);
+SF.frei?.();
 const job = SF.q.then(async () => {
 const g = new Chess(fen),
 stm = g.turn(),
@@ -9588,14 +9592,16 @@ res({ cp: 0, mate: null, best: b, pv: [b], depth: 0, src: 'Stockfish' });
 return;
 }
 const sgn = stm == 'w' ? 1 : -1;
-res({
+const e = {
 cp: last.t == 'cp' ? last.v * sgn : null,
 mate: last.t == 'mate' ? last.v * sgn : null,
 best: b,
 pv: last.pv,
 depth: last.depth,
 src: 'Stockfish',
-});
+};
+SF.merk?.(fen, ms, tief, e);
+res(e);
 }
 };
 SF.w.postMessage('position fen ' + fen);

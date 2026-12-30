@@ -105,6 +105,9 @@ async function szVergleich({ fens, uci, ev, own, ms, stop = () => false }) {
 }
 // Die zwei besten Züge aus einer Rechnung
 function szZwei(fen, ms) {
+  // Schon mitgerechnet (17d-mitrechnen.js)?
+  if (MR.zwei.has(fen)) return Promise.resolve(MR.zwei.get(fen));
+  SF.frei();
   const job = SF.q.then(async () => {
     if (!(await sfInit())) return null;
     const sgn = fen.split(' ')[1] === 'w' ? 1 : -1,
@@ -129,6 +132,7 @@ function szZwei(fen, ms) {
       SF.w.postMessage('position fen ' + fen);
       SF.w.postMessage(`go depth 16 movetime ${ms}`);
     });
+    if (mrPartie() && !SF.leise?.ab) mrMerke(MR.zwei, fen, L);
     return L;
   });
   SF.q = job.catch(() => {});
