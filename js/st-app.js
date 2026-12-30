@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '2d2b7f540c') return;
+if (bau === '334a7e1ca1') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -9968,7 +9968,7 @@ theorie: 'vl.theorie',
 function ana(k, v) {
 const id = coach().id,
 alt = T(ANA_ALT[k] || 'audit.' + k, v),
-key = [...(coOnL() ? ['ana.' + k + '.' + id] : []), 'ana.' + k].find(x => T(x) !== x);
+key = ['ana.' + k + '.' + id, 'ana.' + k].find(x => T(x) !== x);
 return key ? vlAlt(T(key, v), alt) : alt;
 }
 function reviewIdea(g, m, before) {

@@ -14809,8 +14809,9 @@ function reviewLine(fen, e, limit = 4) {
     ),
   };
 }
-/* Ein Satz der Analyse: erst der des Trainers (ana.<k>.<id>), dann der für alle (ana.<k>), sonst der alte Text. Jeder ist auch ohne den
-   Zug dahinter vollständig. Solange es zu einem neuen Satz keine Aufnahme gibt, spricht die Stimme den alten (VL_ALT). */
+/* Ein Satz der Analyse: erst der des Trainers (ana.<k>.<id>), dann der für alle (ana.<k>), sonst der alte Text. Hier spricht immer der
+   Trainer, auch wer ihn in der Partie abgeschaltet hat, sieht seine Blase. Jeder Satz ist auch ohne den Zug dahinter vollständig.
+   Solange es zu einem neuen Satz keine Aufnahme gibt, spricht die Stimme den alten (VL_ALT). */
 const ANA_ALT = {
   fork: 'why.fork',
   stark: 'vl.stark',
@@ -14820,7 +14821,7 @@ const ANA_ALT = {
 function ana(k, v) {
   const id = coach().id,
     alt = T(ANA_ALT[k] || 'audit.' + k, v),
-    key = [...(coOnL() ? ['ana.' + k + '.' + id] : []), 'ana.' + k].find(x => T(x) !== x);
+    key = ['ana.' + k + '.' + id, 'ana.' + k].find(x => T(x) !== x);
   return key ? vlAlt(T(key, v), alt) : alt;
 }
 // Angriffe beschreiben, ohne aus einer Gabel einen Materialgewinn abzuleiten.
