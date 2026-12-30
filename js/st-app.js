@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '3dc253c5ed') return;
+if (bau === '0db1e602ea') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=8449428e07', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=2153fe4b84', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -35034,7 +35034,7 @@ if (S.warnung && letzter) return ebWarnen(letzter);
 ebSagen('');
 const tipp =
 mode === 'duo'
-? ZZ.fern && gbMeldet() && !(ZZ.lern && zlZeigt(ZZ.lern))
+? ZZ.fern && gbMeldet() && !(ZZ.lern && (zlZeigt(ZZ.lern) || (ZZ.lern.l.falle && faPfeil(ZZ.lern))))
 ? ''
 : ZZ.lern?.pfeil || hintSq
 : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);

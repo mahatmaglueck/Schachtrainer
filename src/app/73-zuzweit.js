@@ -49,7 +49,7 @@ const zzOffen = () => {
 };
 function zzSeite(name, art) {
   const w = {
-    art: art || (ls.get('ot-duo-art') === 'lernen' ? 'lernen' : 'partie'),
+    art: art || (['lernen', 'falle'].includes(ls.get('ot-duo-art')) ? ls.get('ot-duo-art') : 'partie'),
     n: name ?? ls.get('ot-duo-n', ''),
     weiss: ls.get('ot-duo-w', 'ich'),
     tc: ZZ_ZEIT.includes(ls.get('ot-duo-tc')) ? ls.get('ot-duo-tc') : 'off',
@@ -62,13 +62,13 @@ function zzSeite(name, art) {
       ['gast', ''],
       ['los', T('zz.los')],
     ],
-    fern = () => w.art === 'lernen' && w.wo === 'fern' && mtOK(),
+    fern = () => w.art !== 'partie' && w.wo === 'fern' && mtOK(),
     gast = () => (fern() ? w.to?.name || '' : w.n.trim()) || T('zz.gast'),
     p = hjPage(
       'zzset',
       esc(T('zz.t')),
-      `<form class="zzForm"><div class="seg ngseg" role="group" aria-label="${esc(T('zz.t'))}"><button type="button" data-art="partie">${esc(trRaw('Partie'))}</button><button type="button" data-art="lernen">${esc(T('zw.t'))}</button></div>
-  ${mtOK() ? `<div class="zzTeil" data-teil="lernen"><div class="seg ngseg" role="group" aria-label="${esc(T('zw.t'))}"><button type="button" data-wo="hier">${esc(T('zf.hier'))}</button><button type="button" data-wo="fern">${esc(T('zf.fern'))}</button></div></div>` : ''}
+      `<form class="zzForm"><div class="seg ngseg zlStufen" role="group" aria-label="${esc(T('zz.t'))}"><button type="button" data-art="partie">${esc(trRaw('Partie'))}</button><button type="button" data-art="lernen">${esc(T('zw.t'))}</button><button type="button" data-art="falle">${esc(T('zw.trap'))}</button></div>
+  ${mtOK() ? `<div class="zzTeil" data-teil="lernen falle"><div class="seg ngseg" role="group" aria-label="${esc(T('zf.t'))}"><button type="button" data-wo="hier">${esc(T('zf.hier'))}</button><button type="button" data-wo="fern">${esc(T('zf.fern'))}</button></div></div>` : ''}
   <div class="zzTeil" id="zfWer">${zfFelder()}</div><label class="lgName" id="zzWer">${esc(T('zz.wer'))}<input id="zzN" maxlength="40" autocomplete="off" value="${esc(w.n)}" placeholder="${esc(T('zz.gast'))}"></label>
   <p class="ngl" id="zzWH">${esc(T('zz.weiss'))}</p><div class="seg ngseg" role="group" aria-labelledby="zzWH">${wer.map(([k, t]) => `<button type="button" data-w="${k}">${esc(t)}</button>`).join('')}</div>
   <div class="zzTeil" data-teil="partie"><p class="ngl" id="zzTH">${esc(T('ng.time'))}</p><div class="chips lgTc" role="group" aria-labelledby="zzTH">${ZZ_ZEIT.map(t => `<button type="button" class="chip" data-tc="${t}">${esc(spTcTx(t))}</button>`).join('')}</div></div>
@@ -77,7 +77,11 @@ function zzSeite(name, art) {
     );
   const malen = () => {
     p.querySelector('[data-w=gast]').textContent = gast();
-    p.querySelectorAll('[data-teil]').forEach(e => e.classList.toggle('hide', e.dataset.teil !== w.art));
+    p.querySelectorAll('[data-teil]').forEach(e =>
+      e.classList.toggle('hide', !e.dataset.teil.split(' ').includes(w.art)),
+    );
+    // Bei der Falle bestimmt die Rolle die Farbe.
+    $('zzWH').textContent = T(w.art === 'falle' ? 'fa.wer' : 'zz.weiss');
     $('zfWer').classList.toggle('hide', !fern());
     $('zzWer').classList.toggle('hide', fern());
     const los = p.querySelector('.btn.pri');
@@ -118,7 +122,7 @@ function zzSeite(name, art) {
     malen();
   };
   let laedt = false;
-  const laden = async ich => {
+  const laden = async (w, ich) => {
     if (laedt || !w.to) return;
     laedt = true;
     try {
@@ -135,7 +139,10 @@ function zzSeite(name, art) {
   };
   p.querySelector('form').onsubmit = e => {
     e.preventDefault();
-    const ich = w.weiss === 'los' ? (Math.random() < 0.5 ? 'w' : 'b') : w.weiss === 'ich' ? 'w' : 'b',
+    const erst = w.weiss === 'los' ? Math.random() < 0.5 : w.weiss === 'ich',
+      falle = w.art === 'falle' && faWahl(erst),
+      ich = falle ? falle.ich : erst ? 'w' : 'b',
+      x = falle ? { ...w, ...falle } : w,
       los = () => {
         for (const [k, v] of Object.entries({
           n: w.n.trim(),
@@ -147,13 +154,13 @@ function zzSeite(name, art) {
           z: w.z,
         }))
           ls.set('ot-duo-' + k, String(v));
-        if (fern()) return laden(ich);
+        if (fern()) return laden(x, ich);
         p.__close(true);
-        if (w.art === 'lernen') zlStart(gast(), ich, w);
+        if (w.art !== 'partie') zlStart(gast(), ich, x);
         else zzStart(gast(), ich, w.tc);
       };
     // Eine Lektion lässt die laufende Partie in Ruhe.
-    if (w.art === 'lernen') los();
+    if (w.art !== 'partie') los();
     else zzPlatz(los);
   };
   zfWahl(p, w, malen);
@@ -413,11 +420,20 @@ function zzCard() {
     // Beendet oder ohne Netz: Das steht vor allem anderen.
     sagt = F?.zu ? T('zf.aus', { n: ZZ.n }) : F?.aus ? T('zf.netz') : (F && gbSagt()) || ZZ.msg;
   zzLeisten();
-  $('otitle').textContent = L ? trRaw(L.l.name) : T(ZZ.fen ? 'gg.stellung' : F ? 'zf.t' : 'zz.t');
+  $('otitle').textContent = L
+    ? L.l.falle
+      ? L.fertig
+        ? faName(L)
+        : T('zw.trap')
+      : trRaw(L.l.name)
+    : T(ZZ.fen ? 'gg.stellung' : F ? 'zf.t' : 'zz.t');
   for (const id of ['oprogtx', 'otrack', 'onum']) $(id).textContent = '';
   $('olabel').textContent = zzStand();
+  // Wie lang eine Falle ist, verriete schon etwas.
   $('oside').textContent = L
-    ? (L.fertig ? '' : T('zw.' + L.st) + ' · ') + Math.ceil(n / 2) + '/' + L.z
+    ? L.l.falle
+      ? ''
+      : (L.fertig ? '' : T('zw.' + L.st) + ' · ') + Math.ceil(n / 2) + '/' + L.z
     : ZZ.tc === 'off'
       ? ''
       : ZZ.tc;

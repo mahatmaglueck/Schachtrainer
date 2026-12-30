@@ -6,7 +6,7 @@ const LINIE='e4|Italienisch (Giuoco Piano)'
 module.exports=async function gleichesbrett(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99}})
  await Promise.all([[390,844,'light','de'],[320,640,'light','ru'],[1280,800,'dark','de']].map(r=>one(browser,out,...r)))
- console.log('PASS: Zwei Handys an einem Brett: Zusage, Züge beider Farben, Fehler nur am eigenen Gerät, Geheimauftrag, ohne Netz, wieder getrennt')
+ console.log('PASS: Zwei Handys an einem Brett: Zusage, Züge beider Farben, Fehler nur am eigenen Gerät, Geheimauftrag, Falle stellen, ohne Netz, wieder getrennt')
 }
 async function one(browser,out,width,height,theme,lang){
  const S=neuerServer(),P=[],errors=[],at=' bei '+lang+' '+width
@@ -49,6 +49,16 @@ async function one(browser,out,width,height,theme,lang){
   S.los=['ben',1];S.x.stage='recall';S.x.rev++;for(const p of [ada,ben])await p.evaluate(()=>zfTakt(0));await ben.waitForFunction(()=>ZZ.lern.st==='recall'&&ZZ.lern.fertig);await taste(ben,'stufe');for(const p of [ada,ben]){await p.evaluate(()=>zfTakt(0));await p.waitForFunction(()=>ZZ.lern?.st==='secret'&&!zzZahl())}
   assert.deepEqual([await ada.evaluate(()=>ZZ.lern.ga||null),await ada.evaluate(()=>gbMeldet())],[null,true],'Das gemeinsame Brett gilt weiter');const G=await ben.evaluate(()=>ZZ.lern.ga);await ada.evaluate(()=>{B.stellung(new Chess().fen());FB.push()});await ada.waitForFunction(()=>EB.da)
   for(let i=0;i<G.i;i++){await setz(ada,U[i]);await bis(ada,i+1)}await setz(ada,G.u);await bis(ada,G.i+1);await bis(ben,G.i+1);assert.equal(await ada.evaluate(()=>ZZ.lern.ga?.u),G.u);await setz(ada,G.ok[0]);await bis(ada,G.i+2);await bis(ben,G.i+2);for(const p of [ada,ben])assert.equal(await p.evaluate(()=>ZZ.lern.fertig),true)
+  // Beim Ansehen leuchtet der nächste Zug beider Farben, auch gleich nach dem eigenen.
+  {Object.assign(S.x,{stage:'see',moves:[],run:S.x.run+1,rev:S.x.rev+1});for(const p of [ada,ben]){await p.evaluate(()=>zfTakt(0));await p.waitForFunction(()=>ZZ.lern?.st==='see'&&!zzZahl())}await ada.evaluate(()=>{B.stellung(new Chess().fen());FB.push()});await ada.waitForFunction(()=>EB.da)
+   for(let i=0;i<3;i++){await ada.waitForFunction(L=>B.lichter()===L,U[i].match(/../g).sort().join());await setz(ada,U[i]);await bis(ada,i+1)}}
+  // Falle stellen (#248): Am gemeinsamen Brett leuchtet, was ohnehin beide als Pfeil sehen. Köder, Entscheidung und Adas eigener Tipp bleiben dunkel.
+  {Object.assign(S.x,{line:'falle|schaefer',half:7,stage:'trap',side:'w',moves:[],run:S.x.run+1,rev:S.x.rev+1});for(const p of [ada,ben]){await p.evaluate(()=>zfTakt(0));await p.waitForFunction(()=>ZZ.lern?.st==='trap'&&!zzZahl())}
+   await ada.locator('#faZ').click();await ada.waitForFunction(()=>!document.getElementById('faw').checkVisibility());assert.equal(await ben.locator('#faw').count(),0);await ada.evaluate(()=>{B.stellung(new Chess().fen());FB.push()});await ada.waitForFunction(()=>EB.da)
+   const F=await ada.evaluate(()=>({...ZZ.lern.l.falle,u:ZZ.lern.l.uci})),licht=L=>ada.waitForFunction(L=>B.lichter()===L,L)
+   for(let i=0;i<F.b;i++){await licht(F.u[i].match(/../g).sort().join());await setz(ada,F.u[i]);await bis(ada,i+1)}
+   await licht('');await taste(ada,'tipp');await ada.waitForFunction(()=>hintSq);await ada.waitForTimeout(200);assert.equal(await ada.evaluate(()=>B.lichter()),'','Der Köder leuchtet nicht');await setz(ada,F.u[F.b]);await bis(ada,F.b+1);await bis(ben,F.b+1);await ada.waitForTimeout(200);assert.equal(await ada.evaluate(()=>B.lichter()),'','Ben entscheidet ohne Hilfe')
+   await setz(ada,F.ok[1]);await bis(ada,F.b+2);await bis(ben,F.b+2);for(const p of [ada,ben])assert.equal(await p.evaluate(()=>ZZ.lern.fertig&&faErkannt(gaZuege(),ZZ.lern.l)),true)}
   // 6 · Ben sagt, dass sie nicht mehr zusammensitzen: Vom Brett zählt wieder nur Adas Farbe, und der Server nimmt Bens Züge nur von Ben.
   await taste(ben,'brett');await tisch(ben,[0,0]);await tisch(ada,[0,0]);assert.equal(await ada.evaluate(()=>gbMeldet()),false)
   assert.deepEqual(errors,[])

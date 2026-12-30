@@ -42,6 +42,7 @@ function emStand(L = ZZ.lern) {
 }
 // Der Pfeil für den nächsten Zug. Solange erklärt wird, zeigt er nichts, und den Zug der anderen Person verrät er nicht.
 function zlPfeil(L) {
+  if (L.l.falle) return faPfeil(L);
   const i = zzZahl();
   if (!zlZeigt(L) || i >= L.halb || emStand(L)) return '';
   if (ZZ.fern && !zfDran() && (!gbMeldet() || (L.st === 'tell' && emZuege(L).includes(i)))) return '';

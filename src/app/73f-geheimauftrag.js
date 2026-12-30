@@ -21,6 +21,7 @@ function gaWahl(L, c, los, alt) {
 const gaZuege = () => ZZ.g.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
 /* Was auf dem Brett steht, geht vor: Ist jemand schon abgewichen, gilt dieser Zug. Sagt, ob die Antwort darauf schon da ist. */
 function gaStand(L) {
+  if (L.l.falle) return faErkannt(gaZuege(), L.l);
   if (L.st !== 'secret') return false;
   const U = gaZuege(),
     i = U.findIndex((u, k) => u !== L.l.uci[k]);
@@ -35,6 +36,7 @@ function gaStand(L) {
 // Diese Züge gelten gerade: der Auftrag, eine richtige Antwort darauf oder der gelernte Zug
 function zlSoll(L = ZZ.lern, i = zzZahl()) {
   const G = L.ga;
+  if (L.l.falle) return faSoll(L, i);
   if (G?.i === i) return [G.u];
   if (G && G.i + 1 === i) return G.ok.length ? G.ok : ZZ.g.moves({ verbose: true }).map(uciOf);
   return [L.l.uci[i]];

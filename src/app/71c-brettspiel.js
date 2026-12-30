@@ -275,7 +275,7 @@ function ebPruefen() {
     // Ein Tipp des Trainers leuchtet auch auf dem Brett: erst die Figur, dann der ganze Zug.
     const tipp =
       mode === 'duo'
-        ? ZZ.fern && gbMeldet() && !(ZZ.lern && zlZeigt(ZZ.lern))
+        ? ZZ.fern && gbMeldet() && !(ZZ.lern && (zlZeigt(ZZ.lern) || (ZZ.lern.l.falle && faPfeil(ZZ.lern))))
           ? ''
           : ZZ.lern?.pfeil || hintSq
         : mode === 'play' && S.dran && (CO.arrows.find(a => a[0] === 'b')?.[1] || hintSq);

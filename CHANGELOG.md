@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.30 – 2026-12-30
+
+- **Falle stellen**: Unter „Zu zweit am Brett“ gibt es neben „Partie“ und „Eröffnung lernen“ jetzt „Falle stellen“. Eine Person bekommt eine typische Eröffnungsfalle gezeigt und stellt sie, die andere soll sie erkennen. Danach tauscht ihr die Rollen.
+- 22 geprüfte Fallen, vom Schäfermatt bis zur Budapester Falle, leichte zuerst. Wie die Falle heißt, warum sie funktioniert und wie man sie vermeidet, erfahren beide erst am Ende.
+- Das geht an einem Gerät zum Weiterreichen und an zwei Geräten über eure Nextcloud, auch mit elektronischem Brett.
+- Behoben: Übt ihr mit zwei Handys an einem elektronischen Brett, leuchtet beim „Ansehen“ jetzt auch nach dem eigenen Zug der nächste auf.
+
 ## 1.95.29 – 2026-12-30
 
 - **Das Brett bleibt frei**: Verbessert dich dein Trainer am Bildschirm, steht sein Text wieder unter dem Brett statt darüber, und die Seite rollt von selbst dorthin. Das gilt auch für Taktik, Endspiele und Eröffnungen.
