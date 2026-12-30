@@ -30,7 +30,7 @@ function tacLeer() {
 // Meine Partien (18b)
 const PV = { on: false, open: false, sel: null, y: 0, back: null };
 // Reihen der Reise (43b)
-const JR = { at: {}, shelf: {}, drawn: '' };
+const JR = { at: {}, shelf: {}, drawn: '', lehre: false };
 // Nachbesprechung (55)
 let RN = null,
   rnEpoch = 0;

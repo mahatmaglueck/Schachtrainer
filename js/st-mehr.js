@@ -1,6 +1,6 @@
 "use strict";
-mehrPasst("d0f4c75502");
-Object.assign(L10N.de,{"gl.t":"Gemeinsam lösen","gl.sub":"jetzt, in der Stunde","gl.on":"läuft gerade","gl.from":"Woher kommt die Stellung?","gl.tac":"nach Thema","gl.game":"Partie","gl.game.sub":"dir gezeigt","gl.lv1":"Leicht","gl.lv2":"Mittel","gl.lv3":"Schwer","gl.other":"Andere Stellung","gl.load":"Eine Stellung wird geholt …","gl.none":"Dazu gibt es gerade keine Stellung. Wähle etwas anderes.","gl.need":"Trage noch die Lösung ein.","gl.go":"Allen zeigen","gl.w":"Weiß am Zug","gl.b":"Schwarz am Zug","gl.of":"von {m} haben gezogen","gl.of1":"von {m} hat gezogen","gl.show":"Auflösen","gl.mate":"{m} setzt matt","gl.rest":"andere","gl.mine":"dein Zug","gl.next":"Nächste Stellung","gl.end":"Beenden","gl.over":"Die Runde ist vorbei.","gl.now":"{n} zeigt euch gerade eine Stellung.","gl.ask.w":"Weiß am Zug. Was spielst du?","gl.ask.b":"Schwarz am Zug. Was spielst du?","gl.sent":"{m} ist angekommen. Du kannst noch ändern, bis ich auflöse.","gl.wait":"{m} wird geschickt …","gl.change":"Anderer Zug","cup.new":"Neues Turnier","cup.all":"Deine Turniere","cup.sub":"der Gruppe","cup.t.group":"Turnier {n}","cup.t.mine":"Dein Turnier","cup.t.by":"Turnier von {n}","cup.where":"Wo?","cup.on":"Online","cup.on.r":"in der App","cup.ort.r":"am Brett","cup.when":"Wann?","cup.when.self":"Ohne Termin","cup.when.now":"Jetzt gleich","cup.time":"Uhrzeit","cup.cal":"Der Termin steht bei allen im Nextcloud-Kalender.","cup.cal.on":"Es beginnt an diesem Tag von selbst und steht bei allen im Nextcloud-Kalender.","cup.how":"Wer spielt gegen wen?","cup.swiss":"Nach Punkten","cup.rounds":"Wie viele Runden?","cup.days":"Wie lange je Runde?","cup.d1":"1 Tag","cup.d3":"3 Tage","cup.d7":"1 Woche","cup.invite":"{n} Personen einladen","cup.invite0":"Personen einladen","cup.invite1":"{n} einladen","cup.names":"Die gewählten Namen sind dort schon eingetragen.","cup.open":"Turnier öffnen","cup.many":"Du leitest schon fünf Turniere. Beende zuerst eines davon.","cup.new.ask":"Einladung","cup.ready.in":"{n} dabei","cup.from":"ab {d}","cup.over":"Beendet","cup.round":"Runde {a} von {b}","cup.card.ask":"{n} lädt dich ein. Bist du dabei?","cup.card.go":"Alle haben geantwortet. Es kann losgehen.","cup.today":"Heute um {t} am Brett.","cup.say.swiss":"Wir spielen {n} Runden.","cup.say.rr":"Jeder spielt einmal gegen jeden.","cup.say.d1":"Für jede Partie habt ihr einen Tag Zeit.","cup.say.d3":"Für jede Partie habt ihr drei Tage Zeit.","cup.say.d7":"Für jede Partie habt ihr eine Woche Zeit.","cup.say.from":"Los geht es am {d}.","cup.say.ort":"Wir spielen am Brett: {d}.","cup.say.ask":"Bist du dabei?","cup.join":"Mitmachen","cup.no":"Diesmal nicht","cup.in":"Schon dabei","cup.joined":"Schön, dass du dabei bist. Sobald es losgeht, steht deine Partie auf „Heute“.","cup.joined.on":"Schön, dass du dabei bist. Los geht es am {d}. Der Termin steht auch in deinem Nextcloud-Kalender.","cup.undo":"Doch nicht","cup.privacy":"Alle im Turnier sehen deinen Namen, deine Ergebnisse und deine Turnierpartien.","cup.privacy.ort":"Alle, die dabei sind, sehen deinen Namen.","cup.asked":"Eingeladen","cup.s.in":"dabei","cup.s.ask":"noch keine Antwort","cup.s.no":"diesmal nicht","cup.s.out":"ausgestiegen","cup.start":"Turnier starten","cup.need":"Sobald zwei dabei sind, kannst du starten.","cup.open.ask":"Du kannst starten oder auf die übrigen Antworten warten.","cup.start.q":"Jetzt schon starten?","cup.start.x":"Wer noch nicht geantwortet hat, spielt dann nicht mit.","cup.plan":"Termin festlegen","cup.move":"Verschieben","cup.move.q":"Termin ändern?","cup.move.x":"Alle werden dann noch einmal gefragt, ob sie dabei sind.","cup.cancel":"Turnier absagen","cup.cancel.q":"Turnier absagen?","cup.cancel.x":"Die Einladungen verschwinden bei allen.","cup.ready":"{a} von {b} Partien fertig","cup.runs":"läuft","cup.free":"spielfrei","cup.wait":"Deine Partie ist fertig. Die nächste Runde beginnt, sobald alle gespielt haben.","cup.wait.last":"Deine Partie ist fertig. Die anderen spielen noch.","cup.bye":"In dieser Runde hast du frei.","cup.table":"Tabelle","cup.tie":"Bei gleichen Punkten zählt, wie stark die Gegner waren.","cup.longer":"Einen Tag mehr Zeit","cup.score":"Werten","cup.score.q":"Mit {r} werten?","cup.score.x":"Die Partie {a} gegen {b} ist damit beendet.","cup.end":"Turnier beenden","cup.end.q":"Turnier beenden?","cup.end.x":"Es gilt der Stand von jetzt.","cup.leave":"Aussteigen","cup.leave.q":"Aus dem Turnier aussteigen?","cup.leave.x":"Deine laufende Turnierpartie ist dann verloren.","cup.gone":"Dieses Turnier gibt es nicht mehr.","cup.load":"Turnier wird geladen …","cup.load.g":"Partie wird geladen …","cup.nomoves":"In dieser Partie gab es keinen Zug.","zz.wer":"Wer spielt mit?","zz.gast":"Gast","zz.weiss":"Weiß hat","zz.los":"Auslosen","zz.ende":"Beenden","zz.auf":"{n} gibt auf","zz.sieg":"{n} gewinnt","zz.back":"Zurückgenommen: {m}","zz.drei":"dreimal dieselbe Stellung","zw.t":"Eröffnung lernen","zw.bis":"Wie weit?","zw.n":"{n} Züge","zw.mit":"Anfangen mit","zw.see":"Ansehen","zw.guide":"Abwechselnd","zw.recall":"Auswendig","zw.s.see":"Zieht abwechselnd den gezeigten Zug. Ich erkläre euch, wozu er gut ist.","zw.s.guide":"Jetzt findet ihr die Züge selbst. Einen Tipp gibt es jederzeit.","zw.s.recall":"Nun dieselben Züge auswendig.","zw.zeig":"Hier kommt {m}.","zw.e.see":"Das war die Variante. Findet ihr die Züge jetzt selbst?","zw.e.guide":"Geschafft! Könnt ihr es auch auswendig?","zw.e.recall":"Alles richtig, ganz ohne Hilfe! Spielt gleich weiter oder tauscht die Farben.","zw.e.tipp":"Geschafft! Beim nächsten Mal vielleicht ganz ohne Hilfe.","zw.e.fehl":"Geschafft! Fehlversuche: {a} {x}, {b} {y}.","zw.tausch":"Farben tauschen","zf.hier":"An einem Gerät","zf.fern":"An zwei Geräten","zf.t":"Gemeinsam üben","zf.kurz":"Übung","zf.mit":"Übung mit {n}","zf.ask":"Wartet auf Zusage","zf.wartet":"{n} ist eingeladen. Sobald die Zusage da ist, geht es hier los.","zf.nein":"{n} ist diesmal nicht dabei.","zf.sagt":"Übst du diese Eröffnung mit mir?","zf.nur":"Das ist eine Übung und keine Partie. Deine Fehler und Tipps siehst nur du.","zf.ende":"Übung beenden","zf.ende.t":"Sie endet auch für {n}. Was du gelernt hast, bleibt.","zf.aus":"{n} hat die Übung beendet.","zf.netz":"Keine Verbindung. Sobald sie wieder da ist, geht es weiter.","zf.fehl":"Geschafft! Deine Fehlversuche: {n}.","gg.t":"Gegen einen Gegner spielen","gg.brett":"E-Brett","gg.name":"Name","gg.wer":"Name oder Adresse","gg.lad":"Einladen","gg.fremd":"Andere Nextclouds gehen noch nicht. Einladen kannst du alle aus deiner eigenen.","gg.stellung":"Stellung ausspielen","gg.sagt":"Spielst du diese Stellung mit mir aus?","pf.offen":"noch nicht geprüft","pf.jetzt":"Jetzt prüfen","pf.laeuft":"wird geprüft · {p} %","pf.dran":"kommt als Nächstes dran","pf.auf":"Öffnen","uw.rush":"Zu schnell","uw.miss":"Übersehen","uw.calc":"Verrechnet","uw.plan":"Kein Plan","uw.wert":"Falsch eingeschätzt","uw.nach":"Fehler nach Fehler","uw.zeit":"Zeitnot","uw.offen":"Offen","uw.frage":"Was ist hier passiert?","uw.aendern":"Ursache: {w}. Ändern","uw.thema":"In {n} von {m} Partien.","uw.fig.p":"Meist war es ein Bauer.","uw.fig.n":"Meist war es ein Springer.","uw.fig.b":"Meist war es ein Läufer.","uw.fig.r":"Meist war es ein Turm.","uw.fig.q":"Meist war es eine Dame.","uw.fig.k":"Meist war es der König.","uw.weg":"„{w}“ passiert dir nicht mehr.","ut.rush":"Kurz prüfen, dann ziehen","ut.miss":"Das ganze Brett sehen","ut.calc":"Einen Zug weiter rechnen","ut.plan":"Einen Plan finden","ut.wert":"Lohnt sich der Tausch?","ut.nach":"Durchatmen und neu schauen","ut.zeit":"Eine Partie mit mehr Zeit","ut.grund":"Weil es in {n} deiner letzten {m} Partien vorkam.","zw.h.viel":"Viel Hilfe","zw.h.wenig":"Wenig Hilfe","zw.h.keine":"Ohne Hilfe","zw.h.aria":"Hilfe für {n}: {h}. Ändern"});
+mehrPasst("0ecfcd8f2f");
+Object.assign(L10N.de,{"gl.t":"Gemeinsam lösen","gl.sub":"jetzt, in der Stunde","gl.on":"läuft gerade","gl.from":"Woher kommt die Stellung?","gl.tac":"nach Thema","gl.game":"Partie","gl.game.sub":"dir gezeigt","gl.lv1":"Leicht","gl.lv2":"Mittel","gl.lv3":"Schwer","gl.other":"Andere Stellung","gl.load":"Eine Stellung wird geholt …","gl.none":"Dazu gibt es gerade keine Stellung. Wähle etwas anderes.","gl.need":"Trage noch die Lösung ein.","gl.go":"Allen zeigen","gl.w":"Weiß am Zug","gl.b":"Schwarz am Zug","gl.of":"von {m} haben gezogen","gl.of1":"von {m} hat gezogen","gl.show":"Auflösen","gl.mate":"{m} setzt matt","gl.rest":"andere","gl.mine":"dein Zug","gl.next":"Nächste Stellung","gl.end":"Beenden","gl.over":"Die Runde ist vorbei.","gl.now":"{n} zeigt euch gerade eine Stellung.","gl.ask.w":"Weiß am Zug. Was spielst du?","gl.ask.b":"Schwarz am Zug. Was spielst du?","gl.sent":"{m} ist angekommen. Du kannst noch ändern, bis ich auflöse.","gl.wait":"{m} wird geschickt …","gl.change":"Anderer Zug","cup.new":"Neues Turnier","cup.all":"Deine Turniere","cup.sub":"der Gruppe","cup.t.group":"Turnier {n}","cup.t.mine":"Dein Turnier","cup.t.by":"Turnier von {n}","cup.where":"Wo?","cup.on":"Online","cup.on.r":"in der App","cup.ort.r":"am Brett","cup.when":"Wann?","cup.when.self":"Ohne Termin","cup.when.now":"Jetzt gleich","cup.time":"Uhrzeit","cup.cal":"Der Termin steht bei allen im Nextcloud-Kalender.","cup.cal.on":"Es beginnt an diesem Tag von selbst und steht bei allen im Nextcloud-Kalender.","cup.how":"Wer spielt gegen wen?","cup.swiss":"Nach Punkten","cup.rounds":"Wie viele Runden?","cup.days":"Wie lange je Runde?","cup.d1":"1 Tag","cup.d3":"3 Tage","cup.d7":"1 Woche","cup.invite":"{n} Personen einladen","cup.invite0":"Personen einladen","cup.invite1":"{n} einladen","cup.names":"Die gewählten Namen sind dort schon eingetragen.","cup.open":"Turnier öffnen","cup.many":"Du leitest schon fünf Turniere. Beende zuerst eines davon.","cup.new.ask":"Einladung","cup.ready.in":"{n} dabei","cup.from":"ab {d}","cup.over":"Beendet","cup.round":"Runde {a} von {b}","cup.card.ask":"{n} lädt dich ein. Bist du dabei?","cup.card.go":"Alle haben geantwortet. Es kann losgehen.","cup.today":"Heute um {t} am Brett.","cup.say.swiss":"Wir spielen {n} Runden.","cup.say.rr":"Jeder spielt einmal gegen jeden.","cup.say.d1":"Für jede Partie habt ihr einen Tag Zeit.","cup.say.d3":"Für jede Partie habt ihr drei Tage Zeit.","cup.say.d7":"Für jede Partie habt ihr eine Woche Zeit.","cup.say.from":"Los geht es am {d}.","cup.say.ort":"Wir spielen am Brett: {d}.","cup.say.ask":"Bist du dabei?","cup.join":"Mitmachen","cup.no":"Diesmal nicht","cup.in":"Schon dabei","cup.joined":"Schön, dass du dabei bist. Sobald es losgeht, steht deine Partie auf „Heute“.","cup.joined.on":"Schön, dass du dabei bist. Los geht es am {d}. Der Termin steht auch in deinem Nextcloud-Kalender.","cup.undo":"Doch nicht","cup.privacy":"Alle im Turnier sehen deinen Namen, deine Ergebnisse und deine Turnierpartien.","cup.privacy.ort":"Alle, die dabei sind, sehen deinen Namen.","cup.asked":"Eingeladen","cup.s.in":"dabei","cup.s.ask":"noch keine Antwort","cup.s.no":"diesmal nicht","cup.s.out":"ausgestiegen","cup.start":"Turnier starten","cup.need":"Sobald zwei dabei sind, kannst du starten.","cup.open.ask":"Du kannst starten oder auf die übrigen Antworten warten.","cup.start.q":"Jetzt schon starten?","cup.start.x":"Wer noch nicht geantwortet hat, spielt dann nicht mit.","cup.plan":"Termin festlegen","cup.move":"Verschieben","cup.move.q":"Termin ändern?","cup.move.x":"Alle werden dann noch einmal gefragt, ob sie dabei sind.","cup.cancel":"Turnier absagen","cup.cancel.q":"Turnier absagen?","cup.cancel.x":"Die Einladungen verschwinden bei allen.","cup.ready":"{a} von {b} Partien fertig","cup.runs":"läuft","cup.free":"spielfrei","cup.wait":"Deine Partie ist fertig. Die nächste Runde beginnt, sobald alle gespielt haben.","cup.wait.last":"Deine Partie ist fertig. Die anderen spielen noch.","cup.bye":"In dieser Runde hast du frei.","cup.table":"Tabelle","cup.tie":"Bei gleichen Punkten zählt, wie stark die Gegner waren.","cup.longer":"Einen Tag mehr Zeit","cup.score":"Werten","cup.score.q":"Mit {r} werten?","cup.score.x":"Die Partie {a} gegen {b} ist damit beendet.","cup.end":"Turnier beenden","cup.end.q":"Turnier beenden?","cup.end.x":"Es gilt der Stand von jetzt.","cup.leave":"Aussteigen","cup.leave.q":"Aus dem Turnier aussteigen?","cup.leave.x":"Deine laufende Turnierpartie ist dann verloren.","cup.gone":"Dieses Turnier gibt es nicht mehr.","cup.load":"Turnier wird geladen …","cup.load.g":"Partie wird geladen …","cup.nomoves":"In dieser Partie gab es keinen Zug.","zz.wer":"Wer spielt mit?","zz.gast":"Gast","zz.weiss":"Weiß hat","zz.los":"Auslosen","zz.ende":"Beenden","zz.auf":"{n} gibt auf","zz.sieg":"{n} gewinnt","zz.back":"Zurückgenommen: {m}","zz.drei":"dreimal dieselbe Stellung","zw.t":"Eröffnung lernen","zw.bis":"Wie weit?","zw.n":"{n} Züge","zw.mit":"Anfangen mit","zw.see":"Ansehen","zw.guide":"Abwechselnd","zw.recall":"Auswendig","zw.s.see":"Zieht abwechselnd den gezeigten Zug. Ich erkläre euch, wozu er gut ist.","zw.s.guide":"Jetzt findet ihr die Züge selbst. Einen Tipp gibt es jederzeit.","zw.s.recall":"Nun dieselben Züge auswendig.","zw.zeig":"Hier kommt {m}.","zw.e.see":"Das war die Variante. Findet ihr die Züge jetzt selbst?","zw.e.guide":"Geschafft! Könnt ihr es auch auswendig?","zw.e.recall":"Alles richtig, ganz ohne Hilfe! Spielt gleich weiter oder tauscht die Farben.","zw.e.tipp":"Geschafft! Beim nächsten Mal vielleicht ganz ohne Hilfe.","zw.e.fehl":"Geschafft! Fehlversuche: {a} {x}, {b} {y}.","zw.tausch":"Farben tauschen","zf.hier":"An einem Gerät","zf.fern":"An zwei Geräten","zf.t":"Gemeinsam üben","zf.kurz":"Übung","zf.mit":"Übung mit {n}","zf.ask":"Wartet auf Zusage","zf.wartet":"{n} ist eingeladen. Sobald die Zusage da ist, geht es hier los.","zf.nein":"{n} ist diesmal nicht dabei.","zf.sagt":"Übst du diese Eröffnung mit mir?","zf.nur":"Das ist eine Übung und keine Partie. Deine Fehler und Tipps siehst nur du.","zf.ende":"Übung beenden","zf.ende.t":"Sie endet auch für {n}. Was du gelernt hast, bleibt.","zf.aus":"{n} hat die Übung beendet.","zf.netz":"Keine Verbindung. Sobald sie wieder da ist, geht es weiter.","zf.fehl":"Geschafft! Deine Fehlversuche: {n}.","gg.t":"Gegen einen Gegner spielen","gg.brett":"E-Brett","gg.name":"Name","gg.wer":"Name oder Adresse","gg.lad":"Einladen","gg.fremd":"Andere Nextclouds gehen noch nicht. Einladen kannst du alle aus deiner eigenen.","gg.stellung":"Stellung ausspielen","gg.sagt":"Spielst du diese Stellung mit mir aus?","pf.offen":"noch nicht geprüft","pf.jetzt":"Jetzt prüfen","pf.laeuft":"wird geprüft · {p} %","pf.dran":"kommt als Nächstes dran","pf.auf":"Öffnen","uw.rush":"Zu schnell","uw.miss":"Übersehen","uw.calc":"Verrechnet","uw.plan":"Kein Plan","uw.wert":"Falsch eingeschätzt","uw.nach":"Fehler nach Fehler","uw.zeit":"Zeitnot","uw.offen":"Offen","uw.frage":"Was ist hier passiert?","uw.aendern":"Ursache: {w}. Ändern","uw.thema":"In {n} von {m} Partien.","uw.fig.p":"Meist war es ein Bauer.","uw.fig.n":"Meist war es ein Springer.","uw.fig.b":"Meist war es ein Läufer.","uw.fig.r":"Meist war es ein Turm.","uw.fig.q":"Meist war es eine Dame.","uw.fig.k":"Meist war es der König.","uw.weg":"„{w}“ passiert dir nicht mehr.","ut.rush":"Kurz prüfen, dann ziehen","ut.miss":"Das ganze Brett sehen","ut.calc":"Einen Zug weiter rechnen","ut.plan":"Einen Plan finden","ut.wert":"Lohnt sich der Tausch?","ut.nach":"Durchatmen und neu schauen","ut.zeit":"Eine Partie mit mehr Zeit","ut.grund":"Weil es in {n} deiner letzten {m} Partien vorkam.","zw.h.viel":"Viel Hilfe","zw.h.wenig":"Wenig Hilfe","zw.h.keine":"Ohne Hilfe","zw.h.aria":"Hilfe für {n}: {h}. Ändern","lt.neu":"Neu","lt.f.gustav":"Matt in 1 und 2","lt.f.erna":"Sichere Züge","lt.f.theo":"Taktik","lt.f.fridolin":"Eröffnungen","lt.f.irina":"Endspiele","lt.retten":"Figur retten","lt.tausch":"Abtausch","lt.abwehr":"Matt abwehren","lt.springer":"Springergabel","lt.doppel":"Doppelangriff","lt.quadrat":"Quadratregel","lt.opposition":"Opposition","lt.freibauer":"Freibauer","lt.feld":"Schwaches Feld"});
 function prepKey(g) {
 const f = g.fen().split(' ');
 if (f[3] != '-' && !g.moves({ verbose: true }).some(m => m.flags.includes('e'))) f[3] = '-';
@@ -6824,11 +6824,12 @@ window.scrollTo(0, 0);
 },
 });
 }
+const jrKurz = id =>
+({ gustav: T('kz.co.gustav'), fridolin: T('kz.co.fridolin'), irina: T('kz.co.irina') })[id] || exCo(id).n;
 function jrTrainer() {
 return COACHES.map(({ id }) => {
 const c = exCo(id),
-kurz = { gustav: T('kz.co.gustav'), fridolin: T('kz.co.fridolin'), irina: T('kz.co.irina') }[id],
-card = { id: 'co-' + id, art: { face: id }, t: c.n, tk: kurz };
+card = { id: 'co-' + id, art: { face: id }, t: c.n, tk: jrKurz(id) };
 if (!hjLocked(id))
 return {
 ...card,
@@ -6904,6 +6905,7 @@ b =>
 const k = jrKey(),
 drawn = JR.drawn;
 JR.at[k] = { td: b.dataset.td, y: window.scrollY };
+JR.lehre = false;
 go.get(b.dataset.td)();
 if (view === 'held' && JR.drawn === drawn && !SEITEN.stack.length) delete JR.at[k];
 }),
@@ -6984,6 +6986,137 @@ HJ.s.mg[id] = Object.assign(HJ.s.mg[id] || { w: 0, st: 0, best: 0 }, { seen: 1 }
 hjSave();
 } else hjRender();
 };
+}
+const LT = {
+gustav: [
+{ k: [9], t: 'theme.mateIn1' },
+{ k: [19], t: 'theme.backRankMate', max: 2 },
+{ k: [20], t: 'theme.mateIn2' },
+],
+erna: [
+{ k: [8], t: 'theme.hangingPiece' },
+{ k: [13], t: 'lt.retten' },
+{ k: [14], t: 'lt.tausch' },
+{ k: [21], t: 'lt.abwehr' },
+],
+theo: [
+{ k: [16], t: 'lt.springer' },
+{ k: [18, 25], t: 'theme.pin' },
+{ k: [17], t: 'lt.doppel' },
+{ k: [26], t: 'theme.skewer' },
+],
+irina: [
+{ eg: 'kqk' },
+{ eg: 'krk' },
+{ k: [23], t: 'lt.quadrat' },
+{ eg: 'kpk' },
+{ k: [31], t: 'lt.opposition' },
+{ eg: 'kpkd' },
+{ k: [32], t: 'lt.freibauer' },
+{ eg: 'lucena' },
+{ eg: 'philidor' },
+],
+};
+function ltGo(action, go) {
+JR.lehre = true;
+trainingLaunch({ action, go });
+}
+function ltThema({ k, t, max }) {
+const s = lpLoad(),
+heute = hjToday(),
+kurz = r => !max || r[2].split(' ').length <= 2 * max,
+cards = k
+.flatMap(id =>
+lpFreeRows(id, true)
+.filter(kurz)
+.slice(0, 3)
+.map((r, i) => ({ i, c: { id, key: r[0], free: true } })),
+)
+.sort((a, b) => a.i - b.i)
+.slice(0, tdMethod().id === 'erna' ? 1 : 3)
+.map(x => x.c),
+mein = Object.values(s.cards).filter(c => k.includes(c?.id) && c.day),
+n = mein.filter(c => !c.shown).length;
+return (
+cards.length && {
+id: 'thema-' + k[0],
+art: artCard(cards[0]),
+t: T(t),
+r: n ? T('tm.solved', { n }) : T('lt.neu'),
+done: k.every(id => lpReady(s.skills[id]) && !lpRefresh(s.skills[id])),
+heute: mein.some(c => c.day === heute),
+go: () =>
+ltGo('lp', () => {
+lpFreeRound = { cards, target: cards.length, solved: 0 };
+lpLaunch(lpFreeRound);
+}),
+}
+);
+}
+function ltEndspiel(id) {
+const e = ENDG.find(x => x.id === id),
+r = egRes()[id];
+return {
+id: 'end-' + id,
+art: biEnd(e.fen),
+t: trRaw(e.t),
+r: T(r?.help ? 'tr.helped' : 'lt.neu'),
+done: r?.help === false,
+heute: e.max < strategyElo(),
+go: () => ltGo('end', () => tdGo({ action: 'end', eg: id })),
+};
+}
+function ltEroeffnung(rep) {
+const [auf, , plan] = lwSteps(rep),
+{ bs } = LW[rep],
+stand = s => (s.n ? T('today.of', { n: s.n, m: s.m }) : T('lt.neu')),
+faellig = lqDue(bs);
+return [
+{
+id: 'line-' + rep,
+art: auf.art,
+t: auf.t,
+r: stand(auf),
+done: auf.done,
+go: () => ltGo('opening', () => auf.go()),
+},
+{
+id: 'bs-' + bs,
+art: plan.art,
+t: plan.t,
+tk: bs === 'hole' ? T('lt.feld') : '',
+r: faellig ? T('kz.due') : stand(plan),
+done: plan.done && !faellig,
+heute: plan.wait,
+go: () => {
+JR.lehre = true;
+(faellig ? lqOpen : bsOpen)(bs, {
+back: T('tab.hero'),
+home: () => goTab('held'),
+done: quiet => {
+if (quiet) return;
+JR.lehre = false;
+if (view === 'held') hjRender();
+},
+});
+},
+},
+];
+}
+function ltKacheln(id) {
+const L =
+id === 'fridolin'
+? REP.flatMap((_, i) => ltEroeffnung(i))
+: LT[id].map(x => (x.eg ? ltEndspiel(x.eg) : ltThema(x))),
+rang = x => (x.done ? 2 : x.heute ? 1 : 0);
+return L.filter(Boolean).sort((a, b) => rang(a) - rang(b));
+}
+function ltReihe() {
+const c = coach();
+if (!CO.on || hjLocked(c.id)) return [];
+if (JR.lehrer !== c.id) JR.shelf.jrLehre = 0;
+JR.lehrer = c.id;
+return [['jrLehre', jrKurz(c.id), ltKacheln(c.id), T('lt.f.' + c.id)]];
 }
 const GT_N = 10,
 GT_MS = 110,
@@ -17749,6 +17882,11 @@ if (n === GG.lauf && $('ggN')) ggLeute(L, wort);
 return L;
 }
 function ggHeim() {
+const heim = ggHeimweg(),
+{ at, lehre } = JR;
+return heim && (() => (Object.assign(JR, { at, lehre }), heim()));
+}
+function ggHeimweg() {
 const v = view,
 m = mode;
 if (v === 'spiel') {

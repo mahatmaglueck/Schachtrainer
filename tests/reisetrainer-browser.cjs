@@ -18,7 +18,7 @@ module.exports=async function reisetrainer(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(de?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.evaluate(()=>mehr());await p.evaluate(()=>{CO.on=true;CO.id='gustav';goTab('held')});await p.locator('#jrTrainer').waitFor()
    // 1 · Reihenfolge der Reise, ganz am Anfang: Gustav ist da, Erna hat eine Mission, die anderen warten in ihrem Kapitel
    await stand(['dorf1'])
-   assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrTrainer','jrSpecial','jrSide'],at)
+   assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrLehre','jrChapters','jrTrainer','jrSpecial','jrSide'],at)
    let l=await lage();assert.deepEqual(l.map(x=>x[0]),IDS);assert.deepEqual(l.map(x=>x[1]),['auf','auf','zu','zu','zu'],at)
    if(de)assert.deepEqual(l.map(x=>x[2]),['Dein Trainer','Lies „Der Ruf“','Kapitel 2','Kapitel 4','Kapitel 6'])
    assert.deepEqual(await passt(),[],at);await shot('anfang')
