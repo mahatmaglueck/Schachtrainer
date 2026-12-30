@@ -3277,6 +3277,15 @@ gustav: [warmly] Il libro d’aperture qui dà un’altra mossa.
 [gustav-k977270bb]
 gustav: [warmly] Così punisci l’errore del tuo avversario.
 
+[gustav-k306f7e95]
+gustav: [warmly] Tutte le altre mosse erano chiaramente peggiori.
+
+[gustav-k4b8d8e34]
+gustav: [warmly] Cede materiale, eppure era l’unica mossa buona.
+
+[gustav-keed4ca0b]
+gustav: [warmly] Sembra poco appariscente, eppure era l’unica mossa buona.
+
 [gustav-k0e931549]
 gustav: [warmly] Qui c’era un matto. L’hai visto?
 
@@ -3856,6 +3865,15 @@ erna: [warmly] Il libro d’aperture qui dà un’altra mossa.
 
 [erna-k4bddf189]
 erna: [warmly] Così punisci l’errore del tuo avversario.
+
+[erna-k9abde087]
+erna: [warmly] Tutte le altre mosse erano chiaramente peggiori.
+
+[erna-k27270436]
+erna: [warmly] Cede materiale, eppure era l’unica mossa buona.
+
+[erna-kb9b6602d]
+erna: [warmly] Sembra poco appariscente, eppure era l’unica mossa buona.
 
 [erna-k424b0c0b]
 erna: [warmly] Qui c’era un matto. L’hai visto?
@@ -4437,6 +4455,15 @@ theo: [calmly] Il libro d’aperture qui dà un’altra mossa.
 [theo-k94811883]
 theo: [calmly] Così punisci l’errore del tuo avversario.
 
+[theo-ka647794d]
+theo: [calmly] Tutte le altre mosse erano chiaramente peggiori.
+
+[theo-k41ecd68c]
+theo: [calmly] Cede materiale, eppure era l’unica mossa buona.
+
+[theo-kbd89aec3]
+theo: [calmly] Sembra poco appariscente, eppure era l’unica mossa buona.
+
 [theo-k9100b9d1]
 theo: [calmly] Qui c’era un matto. L’hai visto?
 
@@ -5017,6 +5044,15 @@ fridolin: [dryly] Il libro d’aperture qui dà un’altra mossa.
 [fridolin-k96ed7e5c]
 fridolin: [dryly] Così punisci l’errore del tuo avversario.
 
+[fridolin-ke907d53a]
+fridolin: [dryly] Tutte le altre mosse erano chiaramente peggiori.
+
+[fridolin-k9be358f9]
+fridolin: [dryly] Cede materiale, eppure era l’unica mossa buona.
+
+[fridolin-ke22fc9ee]
+fridolin: [dryly] Sembra poco appariscente, eppure era l’unica mossa buona.
+
 [fridolin-kdb041e86]
 fridolin: [dryly] Qui c’era un matto. L’hai visto?
 
@@ -5596,6 +5632,15 @@ irina: [coolly] Il libro d’aperture qui dà un’altra mossa.
 
 [irina-k3a171704]
 irina: [coolly] Così punisci l’errore del tuo avversario.
+
+[irina-kf1cf9492]
+irina: [coolly] Tutte le altre mosse erano chiaramente peggiori.
+
+[irina-k94c75051]
+irina: [coolly] Cede materiale, eppure era l’unica mossa buona.
+
+[irina-kb1271606]
+irina: [coolly] Sembra poco appariscente, eppure era l’unica mossa buona.
 
 [irina-kb08d354e]
 irina: [coolly] Qui c’era un matto. L’hai visto?

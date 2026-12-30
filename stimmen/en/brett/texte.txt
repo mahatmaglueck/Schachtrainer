@@ -3277,6 +3277,15 @@ gustav: [warmly] The opening book has a different move here.
 [gustav-k0784d551]
 gustav: [warmly] That punishes your opponent’s mistake.
 
+[gustav-k261dd8b4]
+gustav: [warmly] Every other move was clearly worse.
+
+[gustav-k020bb1e2]
+gustav: [warmly] It gives up material, and yet it was the only good move.
+
+[gustav-ke57ef422]
+gustav: [warmly] It looks modest, and yet it was the only good move.
+
 [gustav-k86156531]
 gustav: [warmly] There was a mate here. Did you see it?
 
@@ -3856,6 +3865,15 @@ erna: [warmly] The opening book has a different move here.
 
 [erna-k1984d85f]
 erna: [warmly] That punishes your opponent’s mistake.
+
+[erna-kdfb126f2]
+erna: [warmly] Every other move was clearly worse.
+
+[erna-kcbbdb7e4]
+erna: [warmly] It gives up material, and yet it was the only good move.
+
+[erna-k563fed98]
+erna: [warmly] It looks modest, and yet it was the only good move.
 
 [erna-k95adf6af]
 erna: [warmly] There was a mate here. Did you see it?
@@ -4437,6 +4455,15 @@ theo: [calmly] The opening book has a different move here.
 [theo-kac6dd819]
 theo: [calmly] That punishes your opponent’s mistake.
 
+[theo-kfe1ab9dc]
+theo: [calmly] Every other move was clearly worse.
+
+[theo-kac5f2b0a]
+theo: [calmly] It gives up material, and yet it was the only good move.
+
+[theo-k493a893a]
+theo: [calmly] It looks modest, and yet it was the only good move.
+
 [theo-k62a3fe59]
 theo: [calmly] There was a mate here. Did you see it?
 
@@ -5017,6 +5044,15 @@ fridolin: [dryly] The opening book has a different move here.
 [fridolin-k88f89e8e]
 fridolin: [dryly] That punishes your opponent’s mistake.
 
+[fridolin-k1e780bd5]
+fridolin: [dryly] Every other move was clearly worse.
+
+[fridolin-k859ede5d]
+fridolin: [dryly] It gives up material, and yet it was the only good move.
+
+[fridolin-kd4da80af]
+fridolin: [dryly] It looks modest, and yet it was the only good move.
+
 [fridolin-k57b9d772]
 fridolin: [dryly] There was a mate here. Did you see it?
 
@@ -5596,6 +5632,15 @@ irina: [coolly] The opening book has a different move here.
 
 [irina-k52f94b96]
 irina: [coolly] That punishes your opponent’s mistake.
+
+[irina-k1a6bc7fd]
+irina: [coolly] Every other move was clearly worse.
+
+[irina-k883b8325]
+irina: [coolly] It gives up material, and yet it was the only good move.
+
+[irina-k7ec67e67]
+irina: [coolly] It looks modest, and yet it was the only good move.
 
 [irina-k3cb58f3a]
 irina: [coolly] There was a mate here. Did you see it?

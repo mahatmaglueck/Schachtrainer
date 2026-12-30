@@ -75,7 +75,7 @@ function sammeln(){
     'mate.q','mate.r','mate.b','mate.n','mate.p','mate.two','mate.guard','mate.help','mate.pawns','mate.own','mate.pawnsrest','mate.ownrest','mate.all'])an(t0(k),k)
    // Hinter dem Doppelpunkt folgt der Zug aus einzelnen Aufnahmen (vlTeile), gesprochen wird davor ein ganzer Satz.
    for(const k of ['played','inexact','missed','stark','capture','check','mate','reply','lost','back','fork','center','loesung','theorie']){const x=['ana.'+k+'.'+w,'ana.'+k].find(x=>T(x)!==x);add(w,'analyse',t0(x),'@'+x+'='+T(x).split(':')[0]+'.')}
-   an(T('vl.strafe'))
+   an(T('vl.strafe'));for(const x of ['nur','opfer','still'])an(T('sz.'+x))
    // Rückfrage nach einem groben Patzer (21c-rueckfrage.js) und der Satz auf die Antwort
    for(const x of ['mattaus','matt','p','n','b','r','q','gabel','spiess','fessel','tausch','tiefe'])add(w,'analyse',lehrSie(T('rf.q.'+x)))
    for(const x of ['miss','rush','calc','wert','plan'])add(w,'analyse',T('rf.a.'+x+'.'+w))

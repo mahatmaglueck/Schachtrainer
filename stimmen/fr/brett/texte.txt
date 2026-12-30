@@ -3277,6 +3277,15 @@ gustav: [warmly] Le livre d’ouvertures donne ici un autre coup.
 [gustav-k243612d7]
 gustav: [warmly] Tu punis ainsi l’erreur de ton adversaire.
 
+[gustav-ke984d5c7]
+gustav: [warmly] Tous les autres coups étaient nettement moins bons.
+
+[gustav-k7c857573]
+gustav: [warmly] Il donne du matériel, et pourtant c’était le seul bon coup.
+
+[gustav-k9013c739]
+gustav: [warmly] Il a l’air anodin, et pourtant c’était le seul bon coup.
+
 [gustav-k50a869e3]
 gustav: [warmly] Il y avait un mat ici. L’as-tu vu ?
 
@@ -3856,6 +3865,15 @@ erna: [warmly] Le livre d’ouvertures donne ici un autre coup.
 
 [erna-k7399d061]
 erna: [warmly] Tu punis ainsi l’erreur de ton adversaire.
+
+[erna-k13ab81fd]
+erna: [warmly] Tous les autres coups étaient nettement moins bons.
+
+[erna-k15dc753d]
+erna: [warmly] Il donne du matériel, et pourtant c’était le seul bon coup.
+
+[erna-k9af97823]
+erna: [warmly] Il a l’air anodin, et pourtant c’était le seul bon coup.
 
 [erna-k1900c1d5]
 erna: [warmly] Il y avait un mat ici. L’as-tu vu ?
@@ -4437,6 +4455,15 @@ theo: [calmly] Le livre d’ouvertures donne ici un autre coup.
 [theo-kdbe5c2bf]
 theo: [calmly] Tu punis ainsi l’erreur de ton adversaire.
 
+[theo-k4a46bc3f]
+theo: [calmly] Tous les autres coups étaient nettement moins bons.
+
+[theo-k07e36beb]
+theo: [calmly] Il donne du matériel, et pourtant c’était le seul bon coup.
+
+[theo-kcc68d471]
+theo: [calmly] Il a l’air anodin, et pourtant c’était le seul bon coup.
+
 [theo-kbe10ae1b]
 theo: [calmly] Il y avait un mat ici. L’as-tu vu ?
 
@@ -5017,6 +5044,15 @@ fridolin: [dryly] Le livre d’ouvertures donne ici un autre coup.
 [fridolin-k5d77c7d4]
 fridolin: [dryly] Tu punis ainsi l’erreur de ton adversaire.
 
+[fridolin-k47733d8c]
+fridolin: [dryly] Tous les autres coups étaient nettement moins bons.
+
+[fridolin-kd0af3942]
+fridolin: [dryly] Il donne du matériel, et pourtant c’était le seul bon coup.
+
+[fridolin-k59bbd498]
+fridolin: [dryly] Il a l’air anodin, et pourtant c’était le seul bon coup.
+
 [fridolin-k01f294f6]
 fridolin: [dryly] Il y avait un mat ici. L’as-tu vu ?
 
@@ -5596,6 +5632,15 @@ irina: [coolly] Le livre d’ouvertures donne ici un autre coup.
 
 [irina-k1252d8dc]
 irina: [coolly] Tu punis ainsi l’erreur de ton adversaire.
+
+[irina-k3a61e624]
+irina: [coolly] Tous les autres coups étaient nettement moins bons.
+
+[irina-k5518f2da]
+irina: [coolly] Il donne du matériel, et pourtant c’était le seul bon coup.
+
+[irina-k54017d90]
+irina: [coolly] Il a l’air anodin, et pourtant c’était le seul bon coup.
 
 [irina-k8ba742ce]
 irina: [coolly] Il y avait un mat ici. L’as-tu vu ?

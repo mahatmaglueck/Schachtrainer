@@ -3277,6 +3277,15 @@ gustav: [warmly] In het openingsboek staat hier een andere zet.
 [gustav-k23afd2c5]
 gustav: [warmly] Zo straf je de fout van je tegenstander af.
 
+[gustav-ka01b995e]
+gustav: [warmly] Alle andere zetten waren duidelijk slechter.
+
+[gustav-k07185e61]
+gustav: [warmly] Hij geeft materiaal weg, en toch was het de enige goede zet.
+
+[gustav-k7e4d2f74]
+gustav: [warmly] Hij oogt onopvallend, en toch was het de enige goede zet.
+
 [gustav-kc9ac9e39]
 gustav: [warmly] Hier zat mat in. Heb je het gezien?
 
@@ -3856,6 +3865,15 @@ erna: [warmly] In het openingsboek staat hier een andere zet.
 
 [erna-k279fd237]
 erna: [warmly] Zo straf je de fout van je tegenstander af.
+
+[erna-k3241b1b0]
+erna: [warmly] Alle andere zetten waren duidelijk slechter.
+
+[erna-kfca3a5eb]
+erna: [warmly] Hij geeft materiaal weg, en toch was het de enige goede zet.
+
+[erna-k9c99cf96]
+erna: [warmly] Hij oogt onopvallend, en toch was het de enige goede zet.
 
 [erna-kcc774e73]
 erna: [warmly] Hier zat mat in. Heb je het gezien?
@@ -4437,6 +4455,15 @@ theo: [calmly] In het openingsboek staat hier een andere zet.
 [theo-k8467393d]
 theo: [calmly] Zo straf je de fout van je tegenstander af.
 
+[theo-k5f51fcf6]
+theo: [calmly] Alle andere zetten waren duidelijk slechter.
+
+[theo-k72992879]
+theo: [calmly] Hij geeft materiaal weg, en toch was het de enige goede zet.
+
+[theo-kee8c842c]
+theo: [calmly] Hij oogt onopvallend, en toch was het de enige goede zet.
+
 [theo-kf763d361]
 theo: [calmly] Hier zat mat in. Heb je het gezien?
 
@@ -5017,6 +5044,15 @@ fridolin: [dryly] In het openingsboek staat hier een andere zet.
 [fridolin-k6aa328e0]
 fridolin: [dryly] Zo straf je de fout van je tegenstander af.
 
+[fridolin-k2d39c831]
+fridolin: [dryly] Alle andere zetten waren duidelijk slechter.
+
+[fridolin-kb760427e]
+fridolin: [dryly] Hij geeft materiaal weg, en toch was het de enige goede zet.
+
+[fridolin-ke2af82a9]
+fridolin: [dryly] Hij oogt onopvallend, en toch was het de enige goede zet.
+
 [fridolin-k7c46c574]
 fridolin: [dryly] Hier zat mat in. Heb je het gezien?
 
@@ -5596,6 +5632,15 @@ irina: [coolly] In het openingsboek staat hier een andere zet.
 
 [irina-k461f49f8]
 irina: [coolly] Zo straf je de fout van je tegenstander af.
+
+[irina-k0a40b109]
+irina: [coolly] Alle andere zetten waren duidelijk slechter.
+
+[irina-kc5678e56]
+irina: [coolly] Hij geeft materiaal weg, en toch was het de enige goede zet.
+
+[irina-k489b40e1]
+irina: [coolly] Hij oogt onopvallend, en toch was het de enige goede zet.
 
 [irina-ka5c5827c]
 irina: [coolly] Hier zat mat in. Heb je het gezien?

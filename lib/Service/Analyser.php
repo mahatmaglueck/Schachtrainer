@@ -14,6 +14,8 @@ use Psr\Log\LoggerInterface;
  * und speichert das Ergebnis: die Zusammenfassung für Profil und Übungen, dazu jede Stellung für das Analysebrett.
  */
 class Analyser {
+	/** Vor diesem Halbzug ist ein guter Zug meist Eröffnungswissen (SZ_AB in 21d-starkezuege.js). */
+	private const THEORY = 10;
 	/** Höchstens so viele auffällige Züge je Partie länger rechnen. */
 	private const RECHECK = 8;
 	/** So viele Züge speichert die App je Partie (uci). */
@@ -257,7 +259,8 @@ class Analyser {
 			$over = $mated || !empty($e['over']);
 			$an[] = ['cp' => $mated ? -10000 * $e['stm'] : $e['cp'], 'mate' => $e['mate'], 'best' => $e['best'], 'pv' => $e['pv'] ?? [],
 				'depth' => $e['depth'] ?? 0, 'src' => $over ? 'Regel' : 'Stockfish']
-				+ ($over ? ['over' => true] : []) + (isset($e['tb']) ? ['tb' => $e['tb']] : []) + (empty($e['deep']) ? [] : ['deep' => 1]);
+				+ ($over ? ['over' => true] : []) + (isset($e['tb']) ? ['tb' => $e['tb']] : []) + (empty($e['deep']) ? [] : ['deep' => 1])
+				+ (isset($e['zw']) ? ['zw' => $e['zw']] : []);
 		}
 		return ['an' => $an, 'eng' => 'Stockfish'];
 	}
@@ -286,6 +289,10 @@ class Analyser {
 			$num = fn (string $k, int $max) => is_int($e[$k] ?? null) ? max(-$max, min($max, $e[$k])) : null;
 			$out[] = ['cp' => $num('cp', 20000), 'mate' => $num('mate', 500), 'best' => $best, 'pv' => $way, 'depth' => $num('depth', 200) ?? 0, 'src' => $e['src']]
 				+ (empty($e['over']) ? [] : ['over' => true]) + (is_int($e['tb'] ?? null) ? ['tb' => $num('tb', 1)] : []) + (empty($e['deep']) ? [] : ['deep' => 1]);
+			$zw = self::cleanSecond($e['zw'] ?? null);
+			if ($zw !== null) {
+				$out[count($out) - 1]['zw'] = $zw;
+			}
 		}
 		return ['an' => $out, 'eng' => 'Stockfish'];
 	}
@@ -338,6 +345,44 @@ class Analyser {
 	}
 
 	/**
+	 * Halbzüge, bei denen sich der Vergleich mit dem zweitbesten Zug lohnt: der eigene Zug war der beste, schlägt nicht die eben gezogene
+	 * Figur, und die Partie war noch offen. Höchstens so viele, dass die Auswertung um ein Drittel länger dauert.
+	 * Dieselbe Auswahl treffen szKandidaten im Browser und strong_plies in der Engine.
+	 * @param string[] $uci
+	 * @return list<int>
+	 */
+	public static function strongPlies(array $uci, string $my, array $ev): array {
+		$sg = $my === 'w' ? 1 : -1;
+		$gain = [];
+		for ($i = self::THEORY + ($my === 'w' ? 0 : 1); $i < count($uci); $i += 2) {
+			$now = $sg * self::wc($ev[$i]);
+			$was = $sg * self::wc($ev[$i - 1]);
+			if ($ev[$i]['best'] === $uci[$i] && substr($uci[$i], 2, 2) !== substr($uci[$i - 1], 2, 2) && $now > -0.6 && $was < 0.75) {
+				$gain[$i] = $now - $was;
+			}
+		}
+		arsort($gain);
+		return array_slice(array_keys($gain), 0, max(2, intdiv(count($uci), 6)));
+	}
+
+	/** zw: Gewinnchance des gespielten und des zweitbesten Zuges aus Sicht des Ziehenden, −1000 bis 1000, beide aus derselben Rechnung. */
+	private function second(Stockfish $sf, array $uci, string $my, array $ev, int $ms): array {
+		foreach (self::strongPlies($uci, $my, $ev) as $i) {
+			$two = $sf->lines(array_slice($uci, 0, $i), 2 * $ms, 2);
+			if (count($two ?? []) === 2 && $two[0]['uci'] === $uci[$i]) {
+				$ev[$i]['zw'] = array_map(fn (array $e): int => (int)round(1000 * self::wc($e + ['stm' => 1])), $two);
+			}
+		}
+		// Hier wurde verglichen: Wo nichts steht, war der Zug nicht besonders.
+		$ev[0]['zw'] ??= [];
+		return $ev;
+	}
+
+	private static function cleanSecond($zw): ?array {
+		return is_array($zw) && ($zw === [] || (array_is_list($zw) && count($zw) === 2 && is_int($zw[0]) && is_int($zw[1]) && max(abs($zw[0]), abs($zw[1])) <= 1000)) ? $zw : null;
+	}
+
+	/**
 	 * @param string[] $uci
 	 * @return array{summary:array,analysis:array}|null null heißt: zu kurz
 	 * @throws \RuntimeException wenn Stockfish eine Stellung nicht beantwortet
@@ -357,7 +402,7 @@ class Analyser {
 				throw new \RuntimeException('Keine Antwort in Stellung ' . $i);
 			}
 		}
-		$ev = $this->recheck($sf, $uci, $my, $ev);
+		$ev = $this->second($sf, $uci, $my, $this->recheck($sf, $uci, $my, $ev), $ms);
 		$ph = ['o' => [0, 0, 0, 0], 'm' => [0, 0, 0, 0], 'e' => [0, 0, 0, 0]];
 		$s = ['blun' => 0, 'mist' => 0, 'inacc' => 0, 'mmate' => 0];
 		$mot = ['hang' => 0, 'mate' => 0, 'mated' => 0, 'other' => 0];

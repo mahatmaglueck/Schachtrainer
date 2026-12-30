@@ -1,6 +1,7 @@
 """Nachprüfen auffälliger Züge in der Engine: Endspiel exakt, sonst länger rechnen. Aufruf: python3 tests/tablebase_test.py"""
 import asyncio
 import json
+import math
 import os
 import sys
 
@@ -20,9 +21,12 @@ OTHER = next(m.uci() for m in chess.Board(FEN).legal_moves if m.uci() != MOVE)
 class SF:
     """Flüchtige Rechnung sieht am Zug I einen Patzer. Mit mehr Zeit sieht sie keinen, wenn calm gesetzt ist."""
     def __init__(self, before=600, after=-100, calm=False):
-        self.before, self.after, self.calm, self.long = before, after, calm, 0
+        self.before, self.after, self.calm, self.long, self.two = before, after, calm, 0, (300, -300)
 
-    async def analyse(self, board, t):
+    async def analyse(self, board, t, multipv=1):
+        if multipv > 1:
+            return [{"score": chess.engine.PovScore(chess.engine.Cp(c), board.turn), "pv": [m]}
+                    for c, m in zip(self.two, [chess.Move.from_uci(MOVES[board.ply()]), next(iter(board.legal_moves))])]
         fen = board.fen()
         cp = 0
         if t > .2:
@@ -99,6 +103,40 @@ sf = SF()
 s = run(sf, None)
 assert s["ex"][0]["line"] == OTHER and s["ex"][0]["ok"] == 1, s["ex"]
 assert "line" not in run(SF(), says("win", "draw"))["ex"][0], "Aus der Endspieldatenbank kommt keine Zugfolge"
+
+# Starke Züge: dieselbe Auswahl wie im Browser und in Nextcloud, danach beide Werte aus derselben Rechnung
+with open(os.path.join(ROOT, "tests", "starkezuege-fixture.json"), encoding="utf-8") as f:
+    Z = json.load(f)
+
+
+def win(e):
+    return (1.0 if e["mate"] > 0 else -1.0) if e["mate"] is not None else 2 / (1 + math.exp(-0.00368208 * max(-2000, min(2000, e["cp"])))) - 1
+
+
+for c, sg, want in (("w", 1, Z["wahl"]), ("b", -1, Z["wahl_schwarz"])):
+    got = B.strong_plies(Z["uci"], c, [sg * win(e) for e in Z["partie"]["an"]],
+                         [chess.Move.from_uci(e["best"]) if e["best"] else None for e in Z["partie"]["an"]])
+    assert got == want, (c, got, want)
+
+
+class Zwei:
+    """Der gespielte Zug ist immer der beste. Verglichen wird mit doppelter Zeit."""
+    asked = 0
+
+    async def analyse(self, board, t, multipv=1):
+        mv = chess.Move.from_uci(Z["uci"][board.ply()]) if board.ply() < len(Z["uci"]) else next(iter(board.legal_moves))
+        one = {"score": chess.engine.PovScore(chess.engine.Cp(0), chess.WHITE), "pv": [mv]}
+        if multipv == 1:
+            return one
+        assert t == .24 and multipv == 2
+        self.asked += 1
+        return [{**one, "score": chess.engine.PovScore(s, board.turn)} for s in (chess.engine.Mate(3), chess.engine.Cp(-100))]
+
+
+B.SF_JOB = Zwei()
+an = asyncio.run(B.analyse_uci(Z["uci"], "b", .12))["an"]
+zw = {i: e["zw"] for i, e in enumerate(an) if "zw" in e}
+assert zw.pop(0) == [] and len(zw) == B.SF_JOB.asked == len(Z["uci"]) // 6 and all(i % 2 and i > 10 and v == [1000, -182] for i, v in zw.items()), zw
 
 # Gespeicherte Lösungen nachprüfen, dieselben Fälle wie tests/nachpruefen.php
 SCHLECHT = next(m.uci() for m in chess.Board(FEN).legal_moves if m.uci() not in (MOVE, OTHER))

@@ -156,7 +156,7 @@ const ZGT = Object.freeze({
   '??': ['patzer', 1],
 });
 // Einstufung der Partieanalyse → Zeichen
-const ZGT_ART = Object.freeze({ great: '!', inacc: '?!', mist: '?', blun: '??', mmate: '??' });
+const ZGT_ART = Object.freeze({ brill: '!!', great: '!', inacc: '?!', mist: '?', blun: '??', mmate: '??' });
 const zgFarbe = q => `var(--zg-${ZGT[q]?.[0] || 'neutral'})`;
 // Das Zeichen hinter dem Zug, in seiner Farbe. Vorgelesen wird das Wort dazu.
 const zgHtml = q =>

@@ -87,6 +87,7 @@ const BADGE = {
 };
 const LABEL = {
   ...Object.fromEntries(Object.entries(CL).map(([k, v]) => [k, v[0]])),
+  brill: 'Brillant',
   great: 'Stark',
   good: 'Solide',
   book: 'Theorie verlassen',
@@ -96,16 +97,12 @@ function kind(k) {
   const c = GV.cls[k];
   if (!c) return null;
   if (GV.op && GV.op.dev === k && myMove(k) && !['mmate', 'blun', 'mist'].includes(c.k)) return 'book';
-  if (c.k == 'best' && k > 0 && GV.an[k - 1] && myMove(k)) {
-    const me = GV.fens[k].split(' ')[1];
-    if (pov(GV.an[k], me) - pov(GV.an[k - 1], me) >= 0.2) return 'great';
-  }
-  return c.k;
+  return szArt(k) || c.k;
 }
 function keyMoves() {
   return GV.cls
     .map((c, k) => k)
-    .filter(k => myMove(k) && ['book', 'mmate', 'blun', 'mist', 'inacc', 'great'].includes(kind(k)));
+    .filter(k => myMove(k) && ['book', 'mmate', 'blun', 'mist', 'inacc', 'great', 'brill'].includes(kind(k)));
 }
 const isBook = k => kind(k) == 'book';
 const tgt = k => (isBook(k) ? GV.op.line.uci[k] : GV.an[k].best);
@@ -231,9 +228,9 @@ function autoComment(k) {
     const v = pov(x, me);
     return v > 0.6 ? 'pp' : v > 0.2 ? 'p' : v > -0.2 ? 'o' : v > -0.6 ? 'm' : 'mm';
   };
-  if (kd == 'great')
+  if (szStark(k))
     return {
-      kurz: ana('stark', { m: played }) + ' ' + T('vl.strafe'),
+      kurz: ana('stark', { m: played }) + ' ' + szGrund(k),
       besser: '',
       warum: T('vl.stand.' + ev(b)),
     };
@@ -391,7 +388,7 @@ function goMove(k) {
   Z.msg = '';
   Z.fen = null;
   renderZen();
-  if (isBook(k) || kind(k) == 'great') claudeComment(k);
+  if (isBook(k) || szStark(k)) claudeComment(k);
 }
 function zNavLbl() {
   if (ZV) {
@@ -560,11 +557,7 @@ function zVoice() {
       !ZV &&
       (Z.mode === 'puzzle' ||
         zOverview() ||
-        (Z.mode === 'analysis' &&
-          Z.st === 'view' &&
-          Z.k !== null &&
-          myMove(Z.k) &&
-          (isErr(Z.k) || kind(Z.k) === 'great')));
+        (Z.mode === 'analysis' && Z.st === 'view' && Z.k !== null && myMove(Z.k) && (isErr(Z.k) || szStark(Z.k))));
   if (on) card.dataset.voice = coach().id;
   else delete card.dataset.voice;
   // Was unter dem Brett steht, sagt der Trainer in seiner Sprechblase, auch wenn er beim Blättern keine Stimme hat.

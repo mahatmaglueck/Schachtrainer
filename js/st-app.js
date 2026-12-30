@@ -368,7 +368,7 @@ const ZGT = Object.freeze({
 '?': ['fehler', 1],
 '??': ['patzer', 1],
 });
-const ZGT_ART = Object.freeze({ great: '!', inacc: '?!', mist: '?', blun: '??', mmate: '??' });
+const ZGT_ART = Object.freeze({ brill: '!!', great: '!', inacc: '?!', mist: '?', blun: '??', mmate: '??' });
 const zgFarbe = q => `var(--zg-${ZGT[q]?.[0] || 'neutral'})`;
 const zgHtml = q =>
 ZGT[q] ? ` <b class="zg" aria-hidden="true">${q}</b><span class="vh"> ${esc(T('zg.' + ZGT[q][0]))}</span>` : '';
@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'c759281fe3') return;
+if (bau === '51cd845c3a') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=cd9f5e3cbd', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=b4c8d77473', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -7767,6 +7767,14 @@ ms: tief,
 max: 6,
 stop,
 });
+await szVergleich({
+fens,
+uci: h.map(m => m.from + m.to + (m.promotion || '')),
+ev,
+own: i => (i % 2 === 0) === (my === 'w'),
+ms: 2 * ms,
+stop,
+});
 if (stop()) return null;
 const ph = { o: [0, 0, 0, 0], m: [0, 0, 0, 0], e: [0, 0, 0, 0] },
 acc = [],
@@ -9804,6 +9812,15 @@ step: (a, b) => {
 $('gprogtx').textContent = T('an.recheck', { a, b });
 },
 });
+if (!anStop)
+await szVergleich({
+fens: GV.fens,
+uci: GV.uci,
+ev: GV.an,
+own: i => !GV.myKnown || myMove(i),
+ms: 700,
+stop: () => anStop,
+});
 GV.busy = false;
 $('gprog').classList.add('hide');
 if (anStop) {
@@ -9919,6 +9936,7 @@ good: ['✓', zgFarbe()],
 };
 const LABEL = {
 ...Object.fromEntries(Object.entries(CL).map(([k, v]) => [k, v[0]])),
+brill: 'Brillant',
 great: 'Stark',
 good: 'Solide',
 book: 'Theorie verlassen',
@@ -9928,16 +9946,12 @@ function kind(k) {
 const c = GV.cls[k];
 if (!c) return null;
 if (GV.op && GV.op.dev === k && myMove(k) && !['mmate', 'blun', 'mist'].includes(c.k)) return 'book';
-if (c.k == 'best' && k > 0 && GV.an[k - 1] && myMove(k)) {
-const me = GV.fens[k].split(' ')[1];
-if (pov(GV.an[k], me) - pov(GV.an[k - 1], me) >= 0.2) return 'great';
-}
-return c.k;
+return szArt(k) || c.k;
 }
 function keyMoves() {
 return GV.cls
 .map((c, k) => k)
-.filter(k => myMove(k) && ['book', 'mmate', 'blun', 'mist', 'inacc', 'great'].includes(kind(k)));
+.filter(k => myMove(k) && ['book', 'mmate', 'blun', 'mist', 'inacc', 'great', 'brill'].includes(kind(k)));
 }
 const isBook = k => kind(k) == 'book';
 const tgt = k => (isBook(k) ? GV.op.line.uci[k] : GV.an[k].best);
@@ -10053,9 +10067,9 @@ const ev = x => {
 const v = pov(x, me);
 return v > 0.6 ? 'pp' : v > 0.2 ? 'p' : v > -0.2 ? 'o' : v > -0.6 ? 'm' : 'mm';
 };
-if (kd == 'great')
+if (szStark(k))
 return {
-kurz: ana('stark', { m: played }) + ' ' + T('vl.strafe'),
+kurz: ana('stark', { m: played }) + ' ' + szGrund(k),
 besser: '',
 warum: T('vl.stand.' + ev(b)),
 };
@@ -10209,7 +10223,7 @@ Z.tries = 0;
 Z.msg = '';
 Z.fen = null;
 renderZen();
-if (isBook(k) || kind(k) == 'great') claudeComment(k);
+if (isBook(k) || szStark(k)) claudeComment(k);
 }
 function zNavLbl() {
 if (ZV) {
@@ -10374,11 +10388,7 @@ Z.open &&
 !ZV &&
 (Z.mode === 'puzzle' ||
 zOverview() ||
-(Z.mode === 'analysis' &&
-Z.st === 'view' &&
-Z.k !== null &&
-myMove(Z.k) &&
-(isErr(Z.k) || kind(Z.k) === 'great')));
+(Z.mode === 'analysis' && Z.st === 'view' && Z.k !== null && myMove(Z.k) && (isErr(Z.k) || szStark(Z.k))));
 if (on) card.dataset.voice = coach().id;
 else delete card.dataset.voice;
 blasePaint(

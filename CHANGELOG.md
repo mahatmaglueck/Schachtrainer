@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.43 – 2026-12-30
+
+- **Lob nur noch für wirklich starke Züge**: Die Auswertung vergleicht deinen besten Zug jetzt mit dem zweitbesten. Ein „!“ bekommt er, wenn alles andere deutlich schlechter war. Neu ist „!!“: der einzige gute Zug, der erst falsch oder unscheinbar aussieht, etwa ein Opfer.
+- Kein Lob mehr fürs bloße Zurückschlagen, für eine ungedeckte Figur oder den einzigen möglichen Zug. Höchstens drei starke Züge je Partie, die besten zuerst.
+- Der Trainer sagt dazu, warum der Zug stark war, in allen elf Sprachen.
+- Den genauen Vergleich gibt es für neu ausgewertete Partien. Bei älteren bleibt es beim „!“ für eine genutzte Chance.
+
 ## 1.95.42 – 2026-12-30
 
 - **Nach einem groben Patzer fragt der Trainer kurz nach**, bevor er erklärt: „Hast du gesehen, dass dein Läufer hängt?“ oder „Wie weit hast du hier gerechnet?“. Du tippst einen Kreis unter dem Brett an, und die Ursache steht am Zug. Das Brett bleibt dabei stehen.

@@ -3156,6 +3156,15 @@ gustav: [warmly] Im Eröffnungsbuch steht hier ein anderer Zug.
 [gustav-k07ef9753]
 gustav: [warmly] Damit bestrafst du den Fehler deines Gegners.
 
+[gustav-kd96ab8ff]
+gustav: [warmly] Alle anderen Züge waren deutlich schlechter.
+
+[gustav-kbaa3ff97]
+gustav: [warmly] Er gibt Material her, und trotzdem war es der einzige gute Zug.
+
+[gustav-k9d5ab220]
+gustav: [warmly] Er sieht unscheinbar aus, und doch war es der einzige gute Zug.
+
 [gustav-k68b65e23]
 gustav: [warmly] Hier war ein Matt drin. Hast du es gesehen?
 
@@ -3735,6 +3744,15 @@ erna: [warmly] Im Eröffnungsbuch steht hier ein anderer Zug.
 
 [erna-k71048a2d]
 erna: [warmly] Damit bestrafst du den Fehler deines Gegners.
+
+[erna-k6619ca3d]
+erna: [warmly] Alle anderen Züge waren deutlich schlechter.
+
+[erna-kbe87eb61]
+erna: [warmly] Er gibt Material her, und trotzdem war es der einzige gute Zug.
+
+[erna-k6aed9996]
+erna: [warmly] Er sieht unscheinbar aus, und doch war es der einzige gute Zug.
 
 [erna-k43af59e9]
 erna: [warmly] Hier war ein Matt drin. Hast du es gesehen?
@@ -4316,6 +4334,15 @@ theo: [calmly] Im Eröffnungsbuch steht hier ein anderer Zug.
 [theo-ke5d2998b]
 theo: [calmly] Damit bestrafst du den Fehler deines Gegners.
 
+[theo-kfa019f47]
+theo: [calmly] Alle anderen Züge waren deutlich schlechter.
+
+[theo-ke310285f]
+theo: [calmly] Er gibt Material her, und trotzdem war es der einzige gute Zug.
+
+[theo-k599506c8]
+theo: [calmly] Er sieht unscheinbar aus, und doch war es der einzige gute Zug.
+
 [theo-k74d2e58b]
 theo: [calmly] Hier war ein Matt drin. Hast du es gesehen?
 
@@ -4896,6 +4923,15 @@ fridolin: [dryly] Im Eröffnungsbuch steht hier ein anderer Zug.
 [fridolin-kc628111d]
 fridolin: [dryly] Damit bestrafen Sie den Fehler Ihres Gegners.
 
+[fridolin-k3a0680f6]
+fridolin: [dryly] Alle anderen Züge waren deutlich schlechter.
+
+[fridolin-kf2e2953e]
+fridolin: [dryly] Er gibt Material her, und trotzdem war es der einzige gute Zug.
+
+[fridolin-kc87960bd]
+fridolin: [dryly] Er sieht unscheinbar aus, und doch war es der einzige gute Zug.
+
 [fridolin-k76e72c7e]
 fridolin: [dryly] Hier war ein Matt drin. Haben Sie es gesehen?
 
@@ -5475,6 +5511,15 @@ irina: [coolly] Im Eröffnungsbuch steht hier ein anderer Zug.
 
 [irina-k72c82f1a]
 irina: [coolly] Damit bestrafst du den Fehler deines Gegners.
+
+[irina-k5e3f57be]
+irina: [coolly] Alle anderen Züge waren deutlich schlechter.
+
+[irina-k409c7fa6]
+irina: [coolly] Er gibt Material her, und trotzdem war es der einzige gute Zug.
+
+[irina-ka9c47785]
+irina: [coolly] Er sieht unscheinbar aus, und doch war es der einzige gute Zug.
 
 [irina-k2261dfda]
 irina: [coolly] Hier war ein Matt drin. Hast du es gesehen?
