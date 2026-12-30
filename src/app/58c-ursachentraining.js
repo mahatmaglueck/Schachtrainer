@@ -72,12 +72,8 @@ function utPartie() {
   utFertig('zeit');
   tdPlay();
 }
-// Die Stellung, vor der man sitzt: nach dem Zug des Gegners
-function utBild(x) {
-  const g = new Chess(x.fen);
-  mvUci(g, x.pre);
-  return { fen: g.fen(), flip: g.turn() === 'b' };
-}
+// Dasselbe Bild wie bei Lernkarten: der Ausschnitt nach dem Zug des Gegners
+const utBild = x => artRow([, x.fen, x.pre]);
 // Eine angefangene Runde behält ihre Aufgaben, bis sie fertig ist.
 let utStand = null;
 function utKarte() {

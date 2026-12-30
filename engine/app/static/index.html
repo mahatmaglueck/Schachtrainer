@@ -49644,12 +49644,8 @@ function utPartie() {
   utFertig('zeit');
   tdPlay();
 }
-// Die Stellung, vor der man sitzt: nach dem Zug des Gegners
-function utBild(x) {
-  const g = new Chess(x.fen);
-  mvUci(g, x.pre);
-  return { fen: g.fen(), flip: g.turn() === 'b' };
-}
+// Dasselbe Bild wie bei Lernkarten: der Ausschnitt nach dem Zug des Gegners
+const utBild = x => artRow([, x.fen, x.pre]);
 // Eine angefangene Runde behält ihre Aufgaben, bis sie fertig ist.
 let utStand = null;
 function utKarte() {
@@ -49915,7 +49911,8 @@ function ixKarte() {
     war = HJ.s.ix;
   if (!m || (war?.k === m.k && hjToday(IX_PAUSE - 1) <= war.d)) return null;
   const x = ixEigene(m.k)[0];
-  const brett = x ? utBild(x) : bsArt(m.k);
+  // Bei der Struktur zählt das ganze Brett.
+  const brett = x ? { ...utBild(x), zoom: 0 } : bsArt(m.k);
   return {
     id: 'struktur',
     line: T('bs.t'),
@@ -53367,7 +53364,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.45', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.46', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -53378,7 +53375,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.45';
+    const draft = fen + '\n' + move + '\n1.95.46';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

@@ -27,7 +27,7 @@ async function one(browser,out,width,colorScheme,lang,wer){
     goTab('train');goTab('heute')}})
   const wahl=()=>p.evaluate(()=>({own:utStand?.own.map(x=>x.ply-20)||null,karten:utStand?.cards.length}))
   // 1 · Passende eigene Stellungen zuerst, andere Ursachen nicht. Erna gibt eine Aufgabe, die anderen drei.
-  await p.evaluate(()=>lage('miss',[eigen('other','plan',0,1),eigen('other','miss',0,2),eigen('other','miss',0,3)]));await karte.waitFor();assert.deepEqual((await wahl()).own,[2,3],at);await bild('heute')
+  await p.evaluate(()=>lage('miss',[eigen('other','plan',0,1),eigen('other','miss',0,2),eigen('other','miss',0,3)]));await karte.waitFor();assert.deepEqual((await wahl()).own,[2,3],at);assert.ok(await karte.locator('.tdArt').first().evaluate(e=>{const n=e.querySelectorAll('i').length;return n>0&&n<64}),'Ausschnitt wie bei den Lernkarten '+at);await bild('heute')
   await p.evaluate(()=>{window.mAlt=tdMethod;tdMethod=()=>({...mAlt(),id:'erna'});lage('miss',[eigen('other','miss',0,2),eigen('other','miss',0,3)])});assert.equal((await wahl()).own.length,1,'Erna: eine nach der anderen');await p.evaluate(()=>{tdMethod=mAlt})
   // Selbst zugeordnet geht vor, Gelöstes und heute Versuchtes fällt weg
   await p.evaluate(()=>{const a=eigen('other','plan',0,1,{why:{c:'plan',s:'miss'}}),b=eigen('other','miss',0,2),c=eigen('other','miss',0,3);lage('miss',[a,b,c]);mistState().ok[mistKey(b)]=hjToday(1);mistState().at[mistKey(c)]=hjToday();utStand=null;goTab('train');goTab('heute')});assert.deepEqual((await wahl()).own,[1],at)

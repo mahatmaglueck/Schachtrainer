@@ -224,7 +224,8 @@ function ixKarte() {
     war = HJ.s.ix;
   if (!m || (war?.k === m.k && hjToday(IX_PAUSE - 1) <= war.d)) return null;
   const x = ixEigene(m.k)[0];
-  const brett = x ? utBild(x) : bsArt(m.k);
+  // Bei der Struktur zählt das ganze Brett.
+  const brett = x ? { ...utBild(x), zoom: 0 } : bsArt(m.k);
   return {
     id: 'struktur',
     line: T('bs.t'),
