@@ -7,7 +7,8 @@ module.exports=async function frage(browser,out){
   const p=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',coach:'erna','coach-on':'1'}))localStorage.setItem('ot-'+k,v)})
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced)
-  const B=()=>p.locator('#cobtns .btn').allInnerTexts(),btn=t=>p.locator('#cobtns .btn',{hasText:t})
+  // Übernimmt der Trainer, liegen seine Knöpfe über dem Brett (#moG, Ticket 304). Im Gespräch stehen sie wieder in seiner Blase.
+  const ort='#moG .moB .btn,body:not(.moD) #cobtns .btn',B=()=>p.locator(ort).allInnerTexts(),btn=t=>p.locator(ort,{hasText:t})
   // Ein grober Fehler: Die Bewertung ist vorgegeben, die KI antwortet erst, wenn der Test es will.
   const fehler=()=>p.evaluate(async()=>{window.__n=0;computer=()=>{window.__n++};SAMPLE=()=>new Promise(r=>{window.__ja=()=>r({text:'Weil dein Läufer danach allein steht.'})});evalPos=async f=>f.includes(' w ')?{cp:60,mate:null,best:'e2e4'}:{cp:-900,mate:null,best:null}
    ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');const fb=game.fen(),r=game.move('f3');await coReview(fb,r)})
