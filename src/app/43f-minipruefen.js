@@ -336,10 +336,12 @@ function mpFrage() {
   const dran = mgMyTurn() && !(S.id === 'wuerfel' && !S.die),
     k = dran ? mpKey() : '';
   if (MO.f && MO.f.k !== k) MO.f = null;
-  if (!dran || MO.f || MP.aus === k) return;
+  // Am elektronischen Brett wird erst der Zug der anderen Figur nachgestellt.
+  const stellt = () => moAmBrett() && !!EB.text;
+  if (!dran || MO.f || MP.aus === k || stellt()) return;
   clearTimeout(MP.takt);
   MP.takt = setTimeout(() => {
-    if (mode !== 'mini' || !mgMyTurn() || mpKey() !== k || MO.f) return;
+    if (mode !== 'mini' || !mgMyTurn() || mpKey() !== k || MO.f || stellt()) return;
     MP.aus = k;
     const w = mpVor(S),
       merk = mgState(S.id).mp;

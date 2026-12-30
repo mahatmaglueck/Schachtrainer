@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.52 – 2026-12-31
+
+- **Minispiele nur mit Brett und Trainer**: Spielt dein elektronisches Brett mit, zeigt das Handy jetzt auch in Minispielen nur noch das Gespräch: was der Trainer sagt, wer dran ist, den Stand und die gewürfelte Figur. Das geht in 17 Spielen, auch zu zweit. „Brett zeigen“ unter „Mehr“ holt das Brett zurück.
+- Die sieben Knobelspiele mit Mauern, Zielen oder kleinem Spielfeld bleiben auf dem Bildschirm, weil ein echtes Brett das nicht zeigen kann.
+
 ## 1.95.51 – 2026-12-31
 
 - **Minispiele an zwei Geräten**: Alle 16 Minispiele gegen eine Figur kannst du jetzt mit jemandem aus deiner Nextcloud spielen, jeder am eigenen Gerät. Unter „Mehr“ mit „Gegen einen Gegner spielen“ den Namen suchen und einladen.
