@@ -63910,10 +63910,11 @@ const msLuft = K =>
     else if (k[1] && !z[1]) L[L.length - 1] = k;
     return L;
   }, []);
-/* Von der Partie, die man gerade allein nachspielt (73d-gegner.js). Solange sie noch vorbereitet wird, gibt es nichts zu zweit. */
+/* Von der Partie, die man gerade allein nachspielt (73d-gegner.js), solange noch kein Zug gespielt ist. Danach geht es wie überall um
+   die Stellung auf dem Brett. */
 function msAusGm(ganz) {
   const r = GMR;
-  if (!r || r.quiz || r.study || r.state === 'prep' || r.uci.length < 2 || r.uci.length > 400) return null;
+  if (!r || r.quiz || r.study || r.state !== 'intro' || r.uci.length < 2 || r.uci.length > 400) return null;
   return ganz
     ? msAus({ ...r.d, from: r.d.plain === 'PGN Mentor' ? 'pgnmentor' : r.d.plain ? '' : 'lichess' }, r)
     : true;

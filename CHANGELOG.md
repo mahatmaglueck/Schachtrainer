@@ -6,7 +6,7 @@
 - An den Schlüsselstellen fehlt der Pfeil. Dort rät, wer am Zug ist, und danach erklärt der Trainer euch beiden, was der gespielte Zug bewirkt. Am Ende steht da, wer wie oft richtig lag.
 - Ab jeder Stellung könnt ihr mit „Ab hier spielen“ selbst weiterspielen und danach in die Partie zurück.
 - Das geht an einem Gerät und über eure Nextcloud an zwei. Dort sieht die andere Person deinen geratenen Zug erst nach der Auflösung. Unterbrochene Partien stehen unter „Spielen“ und gehen an derselben Stelle weiter.
-- Beim Nachspielen allein nimmt „Gegen einen Gegner spielen“ die ganze Partie mit.
+- Öffnest du eine Partie allein, nimmt „Gegen einen Gegner spielen“ sie vor dem ersten Zug ganz mit. Danach geht es wie bisher um die Stellung auf dem Brett.
 
 ## 1.95.33 – 2026-12-30
 

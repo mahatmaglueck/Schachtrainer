@@ -4,7 +4,7 @@
 const assert=require('node:assert/strict'),path=require('node:path')
 const {seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-browser.cjs'),{ANSICHT,oeffne}=require('./menueband-browser.cjs')
 // Nirgends: wo schon ein Mensch gegenübersitzt, in Prüfungen, gegen die Uhr, bei Minispielen und ohne Aufgabe
-const SOLL={lernen:['erklaert','selbst','frei','lektion','lektionFertig'],partie:['bot','botEnde','nachbesprechung','gegner','gegnerLernen','gegnerUeben','duellplan','nachspielen','partie'],
+const SOLL={lernen:['erklaert','selbst','frei','lektion','lektionFertig'],partie:['bot','botEnde','nachbesprechung','gegner','gegnerLernen','gegnerUeben','duellplan','partie'],meister:['nachspielen'],
  stellung:['gegnerZug','endspiel','taktik','geloest','karte','uebung','offen','nachspielenEnde','analyse','fehlerPuzzle'],'':['freund','zuzweit','zuzweitOhneBrett','zuzweitLernen','endspielUhr','pruefung','minispiel','wuerfel','naschen','eigeneFehler']}
 const KL='#krMenue ',LEUTE=[{id:'ben',name:'Ben <b>'},{id:'bea',name:'Bea'}]
 module.exports=async function gegner(browser,out){
