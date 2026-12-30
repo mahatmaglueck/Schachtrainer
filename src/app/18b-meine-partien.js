@@ -20,10 +20,13 @@ function pvApply() {
 }
 function pvBack() {
   prTab('over');
+  // Der Stand des Index kann sich inzwischen geändert haben.
+  prMine();
   window.scrollTo(0, PRT.y || 0);
   $('prMine').querySelector('[data-td=all]')?.focus({ preventScroll: true });
 }
 function pvRender() {
+  ixlMalen();
   if (typeof srvPvRender === 'function') {
     srvPvRender();
     return;

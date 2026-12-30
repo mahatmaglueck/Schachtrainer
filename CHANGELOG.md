@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.29 – 2026-12-30
+
+- **Das Brett bleibt frei**: Verbessert dich dein Trainer am Bildschirm, steht sein Text wieder unter dem Brett statt darüber, und die Seite rollt von selbst dorthin. Das gilt auch für Taktik, Endspiele und Eröffnungen.
+- **Kurze Fragen und „Erklär es mir“** stehen ebenfalls unter dem Brett. Wer weiterspielen will, zieht einfach.
+- Gesperrt wird das Brett auf dem Bildschirm nur noch, wenn dein elektronisches Brett verbunden ist.
+- **Partien indexieren**: Im Profil zeigt die erste Kachel unter „Partien“, wie viel Prozent deiner Partien schon indexiert sind. Dahinter liegt wie bisher „Alle Partien“, oben jetzt mit dem Knopf „Weiter indexieren“. Er nimmt sich alle übrigen vor, auch sehr alte, solange die App offen ist. Anhalten geht jederzeit.
+- Behoben: Bei „Damenkränzchen“ konnte in ganz seltenen Fällen schon der erste Zug etwas zu naschen finden.
+
 ## 1.95.28 – 2026-12-30
 
 - **Üben und Spielen zählen zusammen**: Taktik, Lernkarten, eigene Fehler, Endspiele, Eröffnungen, Lernrunden, Bauernstrukturen und Minispiele fließen jetzt in dieselbe Auswertung wie deine Partien. Was dir in Partien und beim Üben schwerfällt, steht früher auf „Heute“.

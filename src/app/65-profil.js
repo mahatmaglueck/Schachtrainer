@@ -1431,10 +1431,8 @@ function prMine() {
     pos = prShelf('me'),
     td = el.contains(document.activeElement) ? document.activeElement.dataset.td : null;
   g.innerHTML = prHead(D);
-  B.list = [
-    ...all.slice(0, PR_FEW).map(prOwnCard),
-    all.length ? prAll(all.length) : { ...prAll(''), r: T('pr.none.yet') },
-  ];
+  // Zuerst der Stand des Index, dahinter liegt „Alle Partien“ (58f-indexieren.js).
+  B.list = [ixlKachel(all.length), ...all.slice(0, PR_FEW).map(prOwnCard)];
   tdShelfSave(el, pos);
   el.innerHTML = prMineGroups(B) + dzMein();
   if (!SO.teachers) dzLoad().catch(stErr);

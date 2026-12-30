@@ -29,6 +29,8 @@ namespace OCP {
 		public function update(string $t) { $this->verb = 'UPDATE'; $this->from = $t; return $this; }
 		public function set(string $c, string $p) { $this->row[$c] = $p; return $this; }
 		public function expr() { return $this; }
+		public function func() { return $this; }
+		public function count(string $c): string { return "COUNT($c)"; }
 		public function like(string $a, string $b): string { return "$a LIKE $b"; }
 		public function notLike(string $a, string $b): string { return "$a NOT LIKE $b"; }
 		public function eq(string $a, string $b): string { return "$a = $b"; }
@@ -59,7 +61,7 @@ namespace OCP {
 		private function cond(): string { return $this->where ? ' WHERE ' . implode(' AND ', $this->where) : ''; }
 		public function executeQuery() {
 			$s = $this->go("$this->verb $this->cols FROM $this->from" . $this->cond() . ($this->order ? ' ORDER BY ' . implode(', ', $this->order) : '') . ($this->max ? " LIMIT $this->max" : ''));
-			return new class($s) { public function __construct(private \PDOStatement $s) {} public function fetchAll(): array { return $this->s->fetchAll(\PDO::FETCH_ASSOC); } public function fetch() { return $this->s->fetch(\PDO::FETCH_ASSOC); } public function closeCursor(): void {} };
+			return new class($s) { public function __construct(private \PDOStatement $s) {} public function fetchAll(): array { return $this->s->fetchAll(\PDO::FETCH_ASSOC); } public function fetchOne() { return $this->s->fetchColumn(); } public function fetch() { return $this->s->fetch(\PDO::FETCH_ASSOC); } public function closeCursor(): void {} };
 		}
 		public function executeStatement(): int {
 			if ($this->verb === 'INSERT') { return $this->go("INSERT INTO $this->from (" . implode(', ', array_keys($this->row)) . ') VALUES (' . implode(', ', $this->row) . ')')->rowCount(); }

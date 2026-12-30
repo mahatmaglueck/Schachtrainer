@@ -2,7 +2,10 @@
    Modus Brett: Gespielt wird auf dem elektronischen Brett. Das Gerät ist nur das Gespräch mit dem Trainer. Nach dem Verbinden
    ist die Stellung kurz zu sehen, danach steht dort sein Satz. Unter „Mehr“ kommt das Brett zurück („Brett zeigen“, mit Haken).
    Steht eine Figur falsch, kommt es von selbst, bis alles stimmt.
-   Modus Display: Spiel und Gespräch auf einem Bildschirm. Übernimmt der Trainer, liegt sein Text über dem Brett, und niemand zieht.
+   Modus Display: Spiel und Gespräch auf einem Bildschirm. Was der Trainer sagt oder fragt, steht unter dem Brett, und die Seite
+   rollt von selbst dorthin. Das Brett bleibt frei (Korrektur von René, 30.12.2026, seit 1.95.29).
+   Gesperrt ist das Brett auf dem Bildschirm nur, solange ein elektronisches Brett mitspielt. Ist es dann trotzdem zu sehen
+   und der Trainer übernimmt, liegt sein Text darüber.
 
    Es gibt nur diese eine Stelle für alle Bretter. Text und Knöpfe kommen aus der Blase, die der Trainer dort ohnehin hat.
    Partien gegen Menschen und das freie Spiel zu zweit bleiben ohne Trainer, also auch ohne beide Modi. */
@@ -16,6 +19,8 @@ const MO = {
   letzt: 0,
   f: null,
   auge: false,
+  hin: '',
+  sagt: '',
 };
 const MO_KURZ = 2500;
 const MO_WERT = { p: 1, n: 3, b: 3, r: 5, q: 9 };
@@ -32,9 +37,11 @@ const moNeben = () => mode === 'duo' && gbDa() && !gbMeldet();
 const moAmBrett = () => !!ebSpiel() && (moNeben() || BG.zustand === 'an' || (MO.war && BG.versucht()));
 // Das Brett steht, wie es soll. Ein halb gespielter Zug ist kein Fehler.
 const moSteht = () => moNeben() || (EB.da && EB.id === ebSpiel()?.id && !(EB.fehl && !EB.fehl.offen));
+// g: das Gespräch statt des Bretts, d: über dem Brett, u: unter dem Brett, sonst steht alles in seiner gewohnten Blase.
 function moArt() {
   if (!moFuehrt() || ZEN.on || pendingPromo) return '';
-  if (moAmBrett()) {
+  const am = moAmBrett();
+  if (am) {
     const id = moId();
     if (moSteht() && MO.bereit !== id && MO.naechst !== id) {
       clearTimeout(MO.takt);
@@ -46,7 +53,8 @@ function moArt() {
     }
     if (!MO.brett && MO.bereit === id && moSteht() && !vwOk()) return 'g';
   }
-  return MO.f || emStand() || (mode === 'play' && CO.wait && !CO.arrows.length && !CO.chat) ? 'd' : '';
+  if (MO.f || emStand()) return am ? 'd' : 'u';
+  return am && mode === 'play' && CO.wait && !CO.arrows.length && !CO.chat ? 'd' : '';
 }
 
 /* ---------- Kurze Frage zum letzten Zug ----------
@@ -139,7 +147,7 @@ function moHtml(art) {
     gross = esc(fertig ? F.sagt : F.t);
     if (fertig && art === 'g') klein = [klein, S.t].filter(Boolean).join('<br><br>');
     tasten = fertig
-      ? art === 'd'
+      ? art !== 'g'
         ? knopf('data-moweiter', trRaw('Weiter'), true)
         : ''
       : F.wahl.map((t, i) => knopf(`data-mof="${i}"`, t)).join('');
@@ -163,15 +171,19 @@ function moHtml(art) {
       : art === 'g'
         ? [gross && dran, mode === 'duo' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
         : '';
+  const bild = `<span class="coav" aria-hidden="true"${hjAv(c.id)}></span>`,
+    blase = art === 'u';
   return (
-    `<span class="coav" aria-hidden="true"${hjAv(c.id)}></span><b>${esc(c.n)}</b>` +
-    `<p class="moT${oben.length > 110 ? ' lang' : ''}">${oben}</p>` +
+    (blase ? `<div class="cobub mini wait">${bild}<div class="cotx">` : bild) +
+    `<b>${esc(c.n)}</b>` +
+    `<p class="moT${oben.length > 110 ? ' lang' : ''}"${blase ? ' data-auf' : ''}>${oben}</p>` +
     (klein ? `<p class="moN">${klein}</p>` : '') +
     (X?.feld
       ? `<textarea class="moText" rows="2" maxlength="${EM_LANG}" aria-label="${esc(X.feld)}" placeholder="${esc(X.feld)}"></textarea>`
       : '') +
-    (tasten ? `<div class="moB">${tasten}</div>` : '') +
-    (stand ? `<small>${stand}</small>` : '')
+    (tasten ? `<div class="moB${blase ? ' cobtns' : ''}">${tasten}</div>` : '') +
+    (stand ? `<small>${stand}</small>` : '') +
+    (blase ? '</div></div>' : '')
   );
 }
 
@@ -186,7 +198,9 @@ function moMalen() {
   K.toggle('moG', art === 'g');
   K.toggle('moD', art === 'd');
   K.toggle('moF', art === 'd' && !!(MO.f || emStand()));
-  $('board').inert = !!art;
+  // Zieht jemand trotz der Frage und liegt daneben, muss auch das zu lesen sein.
+  K.toggle('moU', art === 'u' && !ZZ.lern?.wort);
+  $('board').inert = art === 'g' || art === 'd';
   if (!art) {
     MO.auge = false;
     if (war) {
@@ -194,6 +208,7 @@ function moMalen() {
       el.innerHTML = el.__h = el.dataset.art = '';
       $('nav').style.marginBottom = '';
     }
+    moHin(art);
     return moKnopfNeu();
   }
   const wort = T('mo.brett'),
@@ -202,6 +217,10 @@ function moMalen() {
         ? `<button type="button" class="kr moAuge" data-moauge aria-pressed="${MO.auge}" aria-label="${esc(wort)}" title="${esc(wort)}">${icon('eye')}</button>`
         : '') + `<div class="moI" aria-live="polite">${moHtml(art)}</div>`;
   el.dataset.art = art;
+  // Unter dem Brett steht er da, wo seine Blase sonst auch steht.
+  if (art === 'u') {
+    if (el.nextElementSibling !== $('ocob')) $('ocob').before(el);
+  } else if (el.parentElement === $('ocard')) $('board').closest('.bbox').after(el);
   el.classList.remove('hide');
   el.classList.toggle('auge', MO.auge);
   if (el.__h !== h) {
@@ -212,17 +231,61 @@ function moMalen() {
     if (im) el.querySelector('.moB button,.moAuge')?.focus({ preventScroll: true });
   }
   moLegen();
-  if (war !== art) {
+  moHin(art);
+  if (war !== art && art !== 'u') {
     const r = el.getBoundingClientRect();
     if (r.top < 0) el.scrollIntoView({ block: 'start' });
   }
   moKnopfNeu();
+}
+/* Berichtigt oder fragt der Trainer unter dem Brett, kommt seine Blase ins Bild, einmal je Satz und nur, wenn sie nicht schon
+   ganz zu sehen ist. */
+function moHin(art) {
+  const da =
+      art === 'g' || art === 'd'
+        ? null
+        : mode === 'duo' && ZZ.lern?.wort
+          ? $('otext').querySelector('.cobub') || $('otext')
+          : art === 'u'
+            ? $('moG').querySelector('.cobub')
+            : [$('cobub'), $('otext').querySelector('.cobub')].find(
+                e => e?.classList.contains('crit') && e.getClientRects().length,
+              ),
+    b = da?.getClientRects().length ? da.querySelector('.cotx') || da : null;
+  // Solange er noch schreibt, ist der Satz nicht ganz da. In seiner Blase der Partie zählt deshalb, was gesagt wurde.
+  if (b?.dataset.typing && da !== $('cobub')) return;
+  const t = !b ? '' : da === $('cobub') ? MO.sagt : b.textContent;
+  if (MO.hin === t) return;
+  MO.hin = t;
+  if (t) moRolle(da);
+}
+function moRolle(da) {
+  const b = da.querySelector('.cotx') || da,
+    n = (MO.rolle = {}),
+    // Passt die Blase nicht ganz zwischen Brett und Leiste, steht wenigstens ihr Anfang da.
+    hin = () => {
+      const c = getComputedStyle(da),
+        platz = innerHeight - parseFloat(c.scrollMarginTop) - parseFloat(c.scrollMarginBottom);
+      da.scrollIntoView({
+        block: da.offsetHeight > platz ? 'start' : 'nearest',
+        behavior: REDUCED ? 'auto' : 'smooth',
+      });
+    },
+    fertig = () => {
+      if (MO.rolle !== n || !b.isConnected) return;
+      if (b.dataset.typing) setTimeout(fertig, 100);
+      else hin();
+    };
+  hin();
+  // Beim Schreiben wächst die Blase. Danach muss sie immer noch ganz zu sehen sein.
+  if (!NOMO) setTimeout(fertig, 100);
 }
 // Über dem Brett. Im Gespräch gehören die Namen und die Pfeile darunter dazu, damit die Knöpfe stehen bleiben, wo sie sind.
 function moLegen() {
   const el = $('moG'),
     art = el.dataset.art;
   if (!art) return;
+  if (art === 'u') return el.removeAttribute('style');
   const box = $('board').closest('.bbox'),
     B = box.getBoundingClientRect(),
     W = box.parentElement.getBoundingClientRect(),
@@ -301,13 +364,15 @@ function moKnopfNeu() {
   const d0 = draw,
     s0 = coSay,
     e0 = ebSagen,
-    v0 = setView;
+    v0 = setView,
+    n0 = boardNo;
   draw = function () {
     const r = d0.apply(this, arguments);
     moMalen();
     return r;
   };
-  coSay = function () {
+  coSay = function (t) {
+    MO.sagt = String(t || '');
     const r = s0.apply(this, arguments);
     moMalen();
     return r;
@@ -316,6 +381,14 @@ function moKnopfNeu() {
     const r = e0.apply(this, arguments);
     moMalen();
     return r;
+  };
+  // Ein falscher Zug an irgendeinem Brett: Was der Trainer dazu sagt, steht gleich danach unter dem Brett.
+  boardNo = function (el) {
+    n0.apply(this, arguments);
+    setTimeout(() => {
+      const da = [$('otext').querySelector('.cobub'), $('zcob'), $('otext')].find(e => e?.getClientRects().length);
+      if (da && el.getClientRects().length && !moArt()) moRolle(da);
+    }, 60);
   };
   setView = function () {
     const r = v0.apply(this, arguments);

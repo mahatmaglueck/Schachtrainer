@@ -856,7 +856,7 @@ class ApiController extends Controller {
 		}
 		[$rating] = $this->tacRating();
 		$hist = json_decode($this->pref('tac_hist', '{}'), true);
-		return new JSONResponse(['srv' => $srv, 'games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'lengths' => (object)$lengths, 'recent' => $recent, 'older' => $older, 'hist' => is_array($hist) ? $hist : []]]);
+		return new JSONResponse(['srv' => $srv, 'ix' => array_diff_key($this->analyser->indexed($this->uid, 0), ['open' => 0]), 'games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'lengths' => (object)$lengths, 'recent' => $recent, 'older' => $older, 'hist' => is_array($hist) ? $hist : []]]);
 	}
 
 	/** Partien, denen noch die Zugfolge für die Server-Auswertung fehlt (der Browser rechnet sie aus dem PGN). */
@@ -897,6 +897,13 @@ class ApiController extends Controller {
 	#[FrontpageRoute(verb: 'GET', url: '/api/analyse/waiting')]
 	public function analyseWaiting(): JSONResponse {
 		return new JSONResponse(['alive' => $this->analyser->alive(), 'games' => $this->analyser->waiting($this->uid), 'why' => $this->analyser->withoutWhy($this->uid)]);
+	}
+
+	/** Wie viele der eigenen Partien im Index stehen und welche noch fehlen („Weiter indexieren“). */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/analyse/index')]
+	public function analyseIndex(): JSONResponse {
+		return new JSONResponse($this->analyser->indexed($this->uid));
 	}
 
 	/** Eine Partie sofort auswerten (solange die Seite offen ist – zusätzlich zur Hintergrundaufgabe). */

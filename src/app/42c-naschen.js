@@ -274,7 +274,7 @@ function naSoloSet(step) {
 function naDuelSet(id) {
   const d = NA[id],
     men = [...d.w.map(([t, k]) => ({ t, c: 'w', q: naSq(k) })), ...d.b.map(([t, k]) => ({ t, c: 'b', q: naSq(k) }))];
-  for (let k = 0; k < 200; k++) {
+  for (let k = 0; ; k++) {
     const free = [...Array(64).keys()].filter(q => q > 7 && q < 56 && !men.some(m => naNear(m.q, q))),
       food = [];
     // Beide haben denselben Weg: Jedes Stück hat sein Gegenüber am Brettmittelpunkt, bei zwei Türmen gegen die Dame an der Mittellinie.
@@ -290,7 +290,8 @@ function naDuelSet(id) {
     // Niemand schlägt oder nascht schon im ersten Zug, sonst entscheidet der Anzug.
     const g = naGame(set);
     if (g.moves().every(m => m.flags === 'n')) return set;
-    if (k > 150) return set;
+    // Bei der Dame passt nur etwa jede sechzehnte Aufstellung. Nach 2000 Versuchen ist das kein Pech mehr.
+    if (k > 2000) return set;
   }
 }
 const naSet = (id, step) =>

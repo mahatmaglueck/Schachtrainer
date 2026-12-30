@@ -666,7 +666,9 @@ function boardOk(el, sq, kind) {
   }
 }
 // Falscher Zug: rotes Feld mit Kreuz. Der Grund steht in der Sprechblase.
-const boardNo = (el, sq) => setTimeout(() => boardOk(el, sq, 'no'), 30);
+function boardNo(el, sq) {
+  setTimeout(() => boardOk(el, sq, 'no'), 30);
+}
 // Kurz warten, bis der Zug auf dem Brett steht.
 const boardYes = (el, sq, kind) => setTimeout(() => boardOk(el, sq, kind), 30);
 // Eröffnungsdaten speichern nur die Figuren. Rochaderechte aus der Zugfolge ermitteln.
