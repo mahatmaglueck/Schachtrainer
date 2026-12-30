@@ -92,6 +92,20 @@ namespace {
 	}
 	check(min($los) > 5, 'mal die eine, mal die andere: ' . json_encode($los)); $x = $als('ada')->next($id, 'see', false, $als('ada')->look($id)->data['rev'])->data; check($note($x) === [] && $note($als('ben')->look($id)->data) === [], 'danach ist das Los weg');
 
+	// Falle stellen: eine eigene Stufe mit eigener Zugfolge. Eine sichere Antwort beendet sie früher, danach folgt auf Wunsch eine andere Falle.
+	$alt = $id; $alt_zug = $zug; $falle = 'falle|schaefer';
+	foreach ([[$falle, 7, 'see'], [$falle, 7, 'secret'], ['e4|Italienisch', 6, 'trap'], [$falle, 0, 'trap'], [$falle, 41, 'trap'], ['falle|', 7, 'trap']] as [$l, $h, $st]) { check($als('ada')->create('ben', $l, $h, $st, 'w')->status === 400, 'ungültige Falle: ' . $l . ' ' . $h . ' ' . $st); }
+	$id = $als('ada')->create('ben', $falle, 7, 'trap', 'w')->data['id']; $als('ben')->answer($id, true); $zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1) => $als($u)->move($id, $m, $run, $n, $nt);
+	$rev = fn (): int => $als('ada')->look($id)->data['rev']; $weiter = fn (string $st, bool $tausch = false, string $l = '', int $h = 0) => $als('ada')->next($id, $st, $tausch, $rev(), $l, $h);
+	check($zug('ada', 'e2e4', 0, [], 1)->status === 200 && $weiter('trap')->status === 409, 'noch hat niemand geantwortet');
+	foreach (['e7e5', 'f1c4', 'b8c6', 'd1h5', 'g7g6'] as $i => $u) { check($zug($i % 2 ? 'ada' : 'ben', $u, $i + 1, [], 1)->status === 200, 'Falle ' . $u); }
+	check($als('ben')->look($id)->data['line'] === $falle && $weiter('see')->status === 409 && $weiter('trap', false, 'e4|Italienisch', 6)->status === 409 && $weiter('trap', false, 'falle|x', 1)->status === 409 && $weiter('free', false, 'falle|caro', 11)->status === 409, 'aus einer Falle wird keine Lektion');
+	$x = $weiter('trap', true)->data; check([$x['line'], $x['half'], $x['moves'], $x['my'], $x['run']] === [$falle, 7, [], 'b', 2], 'Rollen getauscht: ' . json_encode($x));
+	foreach (['e2e4', 'e7e5'] as $i => $u) { $zug($i % 2 ? 'ada' : 'ben', $u, $i, [], 2); }
+	$x = $weiter('trap', false, 'falle|caro', 11)->data; check([$x['line'], $x['half'], $x['moves'], $x['my'], $x['run'], $x['stage']] === ['falle|caro', 11, [], 'b', 3, 'trap'], 'die nächste Falle: ' . json_encode($x));
+	foreach (['e2e4', 'c7c6'] as $i => $u) { $zug($i % 2 ? 'ada' : 'ben', $u, $i, [], 3); }
+	$x = $weiter('free')->data; check([$x['stage'], $x['moves']] === ['free', ['e2e4', 'c7c6']] && $zug('ben', 'd2d4', 2, [], 3)->status === 200 && $weiter('trap')->status === 200, 'weiterspielen und von vorn'); $als('ada')->end($id); $id = $alt; $zug = $alt_zug;
+
 	// Eine Stellung ausspielen: nur eine erlaubte und nur frei. Schwarz am Zug fängt an, von vorn geht es jederzeit, auch mit getauschten Farben.
 	$st = 'fen|4k3/8/8/8/8/8/4P3/4K3 b - -';
 	foreach ([['ben', $st, 6, 'free', 'w'], ['ben', $st, 0, 'see', 'w'], ['ben', 'fen|', 0, 'free', 'w'], ['ben', 'fen|Unsinn', 0, 'free', 'w'], ['ben', 'fen|4k3/8/8/8/8/8/8/8 w - -', 0, 'free', 'w'], ['ben', 'fen|7k/5Q2/6K1/8/8/8/8/8 b - -', 0, 'free', 'w'], ['ben', $st, 0, 'free', 'x'], ['ada', $st, 0, 'free', 'w']] as $x) {

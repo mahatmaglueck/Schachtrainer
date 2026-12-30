@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.29.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 30. Dezember 2026, Version 1.95.30.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -46,7 +46,7 @@ In Partien gegen Menschen übernimmt der Trainer erst nach dem Ende, das ist fai
 | Eröffnung: Auswendig | **ja** | **ja** | **ja** | **ja** | **ja**, hier unterbricht er nicht |
 | Eröffnung: Geheimauftrag | **ja** | **ja** | **ja** | **ja** | **ja**, hier unterbricht er nicht |
 | Stellung ausspielen | **ja** | **ja** | offen | offen | offen |
-| Falle stellen ([Karte 248](https://github.com/mahatmaglueck/Schachtrainer/issues/248)) | geplant | geplant | geplant | geplant | geplant |
+| Falle stellen | **ja** | **ja** | **ja** | **ja** | **ja**, hier unterbricht er nicht |
 | Zwei Trainer ([Karte 249](https://github.com/mahatmaglueck/Schachtrainer/issues/249)) | geplant | geplant | geplant | geplant | geplant |
 | Als Team zählen ([Karte 250](https://github.com/mahatmaglueck/Schachtrainer/issues/250)) | geplant | geplant | geplant | geplant | geplant |
 

@@ -84,8 +84,8 @@ class PairController extends Controller {
 	#[NoAdminRequired]
 	#[UserRateLimit(limit: 240, period: 3600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/pairs/{id}/next', requirements: ['id' => '\d{1,18}'])]
-	public function next(int $id, string $stage = '', bool $swap = false, int $rev = 0): JSONResponse {
-		return $this->attempt(fn () => $this->pairs->next($this->uid(), $id, $stage, $swap, $rev, time()));
+	public function next(int $id, string $stage = '', bool $swap = false, int $rev = 0, string $line = '', int $half = 0): JSONResponse {
+		return $this->attempt(fn () => $this->pairs->next($this->uid(), $id, $stage, $swap, $rev, time(), $line, $half));
 	}
 
 	#[NoAdminRequired]

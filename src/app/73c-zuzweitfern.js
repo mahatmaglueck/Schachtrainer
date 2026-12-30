@@ -21,7 +21,7 @@ const zfZuege = () => ZZ.g.history({ verbose: true }).map(m => m.from + m.to + (
 const zfName = d => dzVor(d.with.name);
 // Statt einer Variante kann es auch eine Stellung sein, die beide ausspielen (73d-gegner.js).
 const zfFen = d => (d.line.startsWith('fen|') ? d.line.slice(4) + ' 0 1' : '');
-const zfTitel = d => (zfFen(d) ? T('gg.stellung') : tdKurz(trRaw(zlLinie(d.line).name)));
+const zfTitel = d => (zfFen(d) ? T('gg.stellung') : faIst(d.line) ? T('zw.trap') : tdKurz(trRaw(zlLinie(d.line).name)));
 // Eine Variante, die es in dieser Fassung der App nicht mehr gibt, lässt sich nur noch beenden.
 const zfKennt = d => !!zfFen(d) || (zlSchluessel(zlLinie(d.line)) === d.line && zlLinie(d.line).uci.length >= d.half);
 const zfNotiz = () => ({
@@ -45,6 +45,8 @@ function zfAuf(d) {
   zfMerk(d);
   if (!zfKennt(d)) return zfEnde(d);
   const frei = d.stage === 'free',
+    falle = d.stage === 'trap',
+    alt = ZZ.fern?.id === d.id && ZZ.lern?.k === d.line ? ZZ.lern : null,
     l = zlLinie(d.line),
     g = new Chess(),
     letzter = d.half - 1 - ((d.half - 1 - (d.my === 'b' ? 1 : 0)) % 2);
@@ -66,7 +68,7 @@ function zfAuf(d) {
       rev: d.rev,
       seit: Date.now(),
       letzter,
-      gezaehlt: frei || d.stage === 'secret' || d.moves.length > letzter,
+      gezaehlt: frei || falle || d.stage === 'secret' || d.moves.length > letzter,
       gast: { f: {}, m: '' },
       schlange: [],
       // Beim Hineingehen steht einmal da, dass beide am selben Brett sitzen.
@@ -83,7 +85,13 @@ function zfAuf(d) {
           fehl: { ...d.note.f },
           tipps: new Set(d.note.t),
           versuch: 0,
-          wort: d.moves.length ? '' : T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
+          wort: d.moves.length
+            ? ''
+            : falle
+              ? T(faFarbe(d.line) === d.my ? 'ga.psst' : 'fa.s.du', { n: d.with.name })
+              : T(d.stage === 'secret' ? 'ga.s' : 'zw.s.' + d.stage),
+          // Haben beide schon einmal die Rollen getauscht?
+          zweite: !!alt && alt.zweite !== (ZZ.ich !== d.my),
           pfeil: '',
           fertig: false,
           em: emNeu(d),
@@ -97,6 +105,7 @@ function zfAuf(d) {
     if (ZZ.lern.ga && d.moves.length <= ZZ.lern.ga.i) ZZ.lern.wort = gaEigen();
   }
   if (!zfZiel()) draw();
+  if (falle && !d.moves.length && faHat(ZZ.lern)) faSeite();
   zfTakt(ZF_TAKT);
   // Die eigene Wahl vom letzten Mal gilt auch hier, sobald die andere Person sie sehen kann.
   if (ZZ.lern && !d.help?.[0]) zlNotiz();
@@ -105,8 +114,10 @@ function zfAuf(d) {
 function zfZiel() {
   const L = ZZ.lern;
   if (!L) return zzVorbei();
-  if (!gaStand(L) && zzZahl() < L.halb) L.pfeil = zlPfeil(L);
-  else if (!L.fertig) zlFertig(L);
+  if (!gaStand(L) && zzZahl() < L.halb) {
+    L.pfeil = zlPfeil(L);
+    if (L.l.falle && zzZahl()) L.wort = faSagt(L);
+  } else if (!L.fertig) zlFertig(L);
   zlHilf();
   return false;
 }
@@ -219,12 +230,12 @@ function zfZu() {
   draw();
 }
 // Die nächste Stufe gilt für beide. Drücken beide zugleich, zählt nur einer.
-async function zfWeiter(stage, swap = false) {
+async function zfWeiter(stage, swap = false, mehr = {}) {
   const F = ZZ.fern;
   if (F.wahl) return;
   F.wahl = true;
   try {
-    const d = await zfRuf(F.id, '/next', { stage, swap, rev: F.rev });
+    const d = await zfRuf(F.id, '/next', { stage, swap, rev: F.rev, ...mehr });
     if (ZZ.fern === F) zfAuf(d);
   } catch (e) {
     stErr(e);
@@ -255,6 +266,8 @@ function zfEnde(d) {
   });
 }
 const zfTatEnde = () => ({ k: 'ende', ic: 'flag', t: T('zf.ende'), f: () => zfEnde(ZZ.fern.d) });
+// Womit es von vorn losgeht
+const zfAnfang = () => (ZZ.fen ? 'free' : faIst(ZZ.fern.d.line) ? 'trap' : 'see');
 const zfTaten = () =>
   ZZ.fern.zu
     ? [{ k: 'raus', gold: true, t: trRaw('Zur Spielauswahl'), f: () => spSelEnter() }]
@@ -266,9 +279,9 @@ const zfTaten = () =>
           gold: !!ZZ.res && !gbFrage(),
           ic: ZZ.res ? 'neustart' : 'route',
           t: stT(['Nochmal', 'Again']),
-          f: () => zfWeiter(ZZ.fen ? 'free' : 'see'),
+          f: () => zfWeiter(zfAnfang()),
         },
-        { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zfWeiter(ZZ.fen ? 'free' : 'see', true) },
+        { k: 'tausch', ic: 'wechsel', t: T('zw.tausch'), f: () => zfWeiter(zfAnfang(), true) },
         zfTatEnde(),
       ];
 KS_BAND.unshift([() => mode === 'duo' && ZZ.fern && (ZZ.fern.zu || !ZZ.lern), zfTaten]);
@@ -374,8 +387,8 @@ function zfSeite(d) {
   $('zfB').innerHTML = `${
     d.own
       ? `<p class="hint">${esc(T(warte ? 'zf.wartet' : 'zf.nein', { n: d.with.name }))}</p>`
-      : pbSagt(d.with, T(zfFen(d) ? 'gg.sagt' : 'zf.sagt'))
-  }<div class="cupMein">${tdArt(zfArt(d))}<span><b>${esc(zfTitel(d))}</b><small>${esc([d.half && T('zw.n', { n: Math.ceil(d.half / 2) }), T(d.my === 'w' ? 'mt.youw' : 'mt.youb')].filter(Boolean).join(' · '))}</small></span></div>
+      : pbSagt(d.with, T(zfFen(d) ? 'gg.sagt' : faIst(d.line) ? 'fa.sagt' : 'zf.sagt'))
+  }<div class="cupMein">${tdArt(zfArt(d))}<span><b>${esc(zfTitel(d))}</b><small>${esc([d.half && !faIst(d.line) && T('zw.n', { n: Math.ceil(d.half / 2) }), T(d.my === 'w' ? 'mt.youw' : 'mt.youb')].filter(Boolean).join(' · '))}</small></span></div>
 <div class="cupTun">${
     d.own
       ? warte
@@ -408,13 +421,18 @@ async function zfGo(d) {
 /* ---------- Karten auf „Heute“, Kacheln unter „Spielen“ ---------- */
 // Vor dem Beginn die Stellung, auf die es hinausläuft, danach die, die gerade am Brett steht
 const zfArt = d => {
-  const U = d.status === 'on' ? d.moves : zfFen(d) ? [] : zlLinie(d.line).uci.slice(0, d.half);
+  const U = d.status === 'on' ? d.moves : zfFen(d) || faIst(d.line) ? [] : zlLinie(d.line).uci.slice(0, d.half);
   return { fen: tdFen(zfFen(d), U), flip: d.my === 'b', last: U.at(-1) };
 };
 const zfFertig = d => {
-  // Ein Geheimauftrag ist mit der Antwort auf die Abweichung zu Ende. Das weiß der Server nicht.
+  // Ein Geheimauftrag ist mit der Antwort auf die Abweichung zu Ende, eine Falle mit einer sicheren Antwort. Das weiß der Server nicht.
   const i = d.stage === 'secret' ? d.moves.findIndex((u, k) => u !== zlLinie(d.line).uci[k]) : -1;
-  return d.stage !== 'free' && (d.moves.length >= d.half || (i >= 0 && d.moves.length > i + 1));
+  return (
+    d.stage !== 'free' &&
+    (d.moves.length >= d.half ||
+      (i >= 0 && d.moves.length > i + 1) ||
+      (d.stage === 'trap' && faErkannt(d.moves, zlLinie(d.line))))
+  );
 };
 const zfZug = d => d.turn && !zfFertig(d);
 const zfStatus = d =>

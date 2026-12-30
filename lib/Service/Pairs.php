@@ -20,11 +20,13 @@ use OCP\IUserManager;
  * darf das verbundene Gerät auch die Züge der anderen Person melden. Deren Notizen bekommt es trotzdem nie zu sehen.
  * told gehört zur Stufe tell („Erklär es mir“): bis zu welchem Halbzug jemand mit Erklären oder Fragen fertig ist (n), und was die Person
  * dazu geschrieben hat (w). Das sehen beide. Die Erklärung des Trainers kennt der Server nicht, die zeigt die App erst, wenn beide fertig sind.
+ * trap ist eine Eröffnungsfalle, line heißt dann „falle|“ und ihr Name. Wer sie stellt, hängt an der Farbe. Sie kann wie der Geheimauftrag
+ * vor dem Ende vorbei sein, und danach darf eine andere Falle folgen.
  * line ist entweder eine Variante der App (Eröffnung|Name) oder mit „fen|“ davor eine Stellung, die beide ausspielen. Dann gibt es nur die Stufe free.
- * stage: see, tell, guide, recall, secret, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
+ * stage: see, tell, guide, recall, secret oder trap, danach free (weiterspielen ab der Stellung) · status: ask (eingeladen), on (läuft), no (abgelehnt), end (beendet)
  */
 class Pairs {
-	public const STAGES = ['see', 'tell', 'guide', 'recall', 'secret'];
+	public const STAGES = ['see', 'tell', 'guide', 'recall', 'secret', 'trap'];
 	/** Wie viel Hilfe jemand für sich möchte. Das sehen beide, anders als Fehler und Tipps. */
 	public const HELP = ['viel', 'wenig', 'keine'];
 	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
@@ -42,7 +44,7 @@ class Pairs {
 	/** Einladen. Eine eigene Einladung, auf die dieselbe Person noch nicht geantwortet hat, ist damit ersetzt. */
 	public function create(string $uid, string $to, string $line, int $half, string $stage, string $side, int $now): ?array {
 		$fits = str_starts_with($line, 'fen|') ? $stage === 'free' && $half === 0 && $this->playable(substr($line, 4))
-			: in_array($stage, self::STAGES, true) && $half >= 2 && $half <= 40 && preg_match('/^[^\x00-\x1f|]{1,40}\|[^\x00-\x1f]{1,110}$/Du', $line) === 1;
+			: in_array($stage, self::STAGES, true) && $this->lesson($line, $half) && ($stage === 'trap') === $this->trap($line);
 		if ($uid === '' || $uid === $to || !in_array($side, ['w', 'b'], true) || !$fits || !Reach::may($this->users, $this->groups, $this->config, $uid, $to)) {
 			return null;
 		}
@@ -143,19 +145,21 @@ class Pairs {
 
 	/** Die nächste Stufe, noch einmal oder mit getauschten Farben. Das geht, sobald die Variante zu Ende ist. Ein Geheimauftrag endet früher,
 	 *  nämlich mit der richtigen Antwort. Die kennt nur die App, deshalb reicht hier ein Zug von beiden. free: ab hier weiterspielen,
-	 *  bei einer Stellung von vorn */
-	public function next(string $uid, int $id, string $stage, bool $swap, int $rev, int $now): ?array {
+	 *  bei einer Stellung von vorn. line und half: die nächste Falle */
+	public function next(string $uid, int $id, string $stage, bool $swap, int $rev, int $now, string $line = '', int $half = 0): ?array {
 		$r = $this->row($uid, $id);
 		if (!$r) {
 			return null;
 		}
 		$fen = $this->fen($r) !== '';
 		$free = $stage === 'free' && !$fen;
-		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || ($fen ? $stage !== 'free' : (!$free && !in_array($stage, self::STAGES, true))
-			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < ($r['stage'] === 'secret' ? 2 : (int)$r['half'])))) {
+		$trap = $this->trap((string)$r['line']);
+		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || (!$free && !$fen && ($stage === 'trap') !== $trap)
+			|| ($line !== '' && !($trap && $stage === 'trap' && $this->trap($line) && $this->lesson($line, $half))) || ($fen ? $stage !== 'free' : (!$free && !in_array($stage, self::STAGES, true))
+			|| ($r['stage'] === 'free' ? $free : count($this->moves($r)) < (in_array($r['stage'], ['secret', 'trap'], true) ? 2 : (int)$r['half'])))) {
 			throw new \DomainException('Die Übung ist schon weiter');
 		}
-		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($free ? [] : $this->notes($stage, $this->lasting($r, 'owner_note'), $this->lasting($r, 'other_note')) + ['moves' => '', 'run' => (int)$r['run'] + 1,
+		$this->change($r, ['stage' => $stage, 'updated' => $now] + ($line !== '' ? ['line' => $line, 'half' => $half] : []) + ($free ? [] : $this->notes($stage, $this->lasting($r, 'owner_note'), $this->lasting($r, 'other_note')) + ['moves' => '', 'run' => (int)$r['run'] + 1,
 			'side' => $swap ? ($r['side'] === 'w' ? 'b' : 'w') : $r['side']]));
 		return $this->look($uid, $id);
 	}
@@ -301,6 +305,15 @@ class Pairs {
 	private function turn(array $r, string $uid, int $n): bool {
 		$black = str_contains($this->fen($r), ' b ');
 		return $this->side($r, $uid) === (($n % 2 === 1) !== $black ? 'b' : 'w');
+	}
+
+	/** Eine Variante der App oder eine Falle, mit so vielen Halbzügen */
+	private function lesson(string $line, int $half): bool {
+		return $half >= 2 && $half <= 40 && preg_match('/^[^\x00-\x1f|]{1,40}\|[^\x00-\x1f]{1,110}$/Du', $line) === 1;
+	}
+
+	private function trap(string $line): bool {
+		return str_starts_with($line, 'falle|');
 	}
 
 	private function fen(array $r): string {

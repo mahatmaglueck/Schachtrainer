@@ -7,10 +7,12 @@
 const ZL_STUFEN = ['see', 'tell', 'guide', 'recall', 'secret'];
 const zlName = (d, l) => d.key + '|' + l.name;
 const zlLinie = k => {
+  const f = faIst(k) && faLinie(k);
+  if (f) return f;
   for (const d of DATA) for (const l of d.lines) if (zlName(d, l) === k) return l;
   return REP[0].line;
 };
-const zlSchluessel = l => zlName(DATA.find(d => d.lines.includes(l)) || DATA[0], l);
+const zlSchluessel = l => (l.falle ? FA_VOR + l.falle.id : zlName(DATA.find(d => d.lines.includes(l)) || DATA[0], l));
 
 /* ---------- Auf der Startseite ---------- */
 const zlVorgabe = () => ({
@@ -93,7 +95,7 @@ function zlStart(n, ich, w) {
       tipps: new Set(),
       versuch: 0,
       wort: T(w.st === 'secret' ? 'ga.s' : 'zw.s.' + w.st),
-      pfeil: zlZeigt(w) ? l.uci[0] : '',
+      pfeil: zlZeigt(w) || l.falle ? l.uci[0] : '',
       em: emNeu(),
       fertig: false,
       hilfe: w.hilfe || zlHilfeLesen(),
@@ -104,6 +106,7 @@ function zlStart(n, ich, w) {
     ZZ.lern.ga = gaWahl(ZZ.lern, gaLos(2) ? 'w' : 'b', null, w.alt);
     gaSeite();
   }
+  if (w.st === 'trap') faSeite();
   zlHilf();
   draw();
 }
@@ -137,16 +140,17 @@ function zlZug(u) {
   VW.k = null;
   if (ZZ.fern) zfSenden(zug);
   if (gaStand(L) || i + 1 >= L.halb) zlFertig(L);
+  else if (L.l.falle) L.wort = faSagt(L);
   zlHilf();
   draw();
 }
 function zlFalsch(L, i, u) {
   const h = zlHilfe(),
-    anders = gaFalsch(L, i, u);
+    anders = L.l.falle ? faFalsch(L, i, u) : gaFalsch(L, i, u);
   L.versuch++;
   if (!zlZeigt(L)) L.fehl[i] = (L.fehl[i] || 0) + 1;
   // Wer zweimal danebenliegt, sieht den Zug. Auswendig gibt es einen Versuch mehr.
-  if (zlZeigt(L)) zlZeigen();
+  if (zlZeigt(L) || (L.l.falle && L.pfeil)) zlZeigen();
   else if (L.versuch > (h === 'keine' ? 2 : (L.st === 'guide' ? 1 : 2) - (h === 'viel'))) {
     L.tipps.add(i);
     zlZeigen();
@@ -191,6 +195,7 @@ function zlFertig(L) {
   L.fertig = true;
   L.pfeil = '';
   if (L.st === 'secret') return void (L.wort = gaWort(L));
+  if (L.l.falle) return void (L.wort = faEnde(L));
   // Am eigenen Gerät zählt es, sobald der Server den letzten eigenen Zug hat (zfStand). Von den Fehlern der anderen Person weiß es nichts.
   if (!ZZ.fern) zlMerken(L);
   const a = zlSumme(L, ZZ.ich),
@@ -260,6 +265,7 @@ function zlBlase(n, bis) {
     // Ab einer Abweichung passen die Sätze der Variante nicht mehr.
     sinn =
       bis &&
+      !L.l.falle &&
       !vor &&
       !(bis === n && emStand()?.offen) &&
       (!/recall|secret/.test(L.st) || (L.fertig && bis < n)) &&
@@ -278,6 +284,7 @@ function zlTaten() {
   const L = ZZ.lern,
     F = ZZ.fern;
   if (!L) return [];
+  if (L.l.falle) return faBand(L);
   const tausch = {
       k: 'tausch',
       ic: 'wechsel',

@@ -22,7 +22,7 @@ const neuerServer=()=>{const Z={x:null,posts:[],aus:false,id:0,los:['ada',1]},me
   if(w.endsWith('/note')){if(b.run!==x.run)return nein(404);merk(x,u,b);return ok({ok:true})}
   if(w.endsWith('/table')){for(const k of b.how?[u]:[x.owner,x.other])x.notes[k]={...x.notes[k],b:b.how};x.rev++;return ok(sicht(u))}
   if(w.endsWith('/move')){if(!(sicht(u).turn||tisch(x,u)&&x.status==='on'&&(x.stage==='free'||x.moves.length<x.half))||b.run!==x.run||b.n!==x.moves.length)return nein(409);x.moves.push(b.move);if(x.stage!=='free')merk(x,u,b);x.rev++;return ok(sicht(u))}
-  if(w.endsWith('/next')){if(b.rev!==x.rev||x.stage!=='free'&&x.moves.length<(x.stage==='secret'?2:x.half))return nein(409);x.rev++;x.stage=b.stage;if(b.stage!=='free'){x.moves=[];for(const k in x.notes)x.notes[k]={h:x.notes[k].h,...(x.notes[k].b?{b:x.notes[k].b}:{})};if(b.stage==='secret')x.notes[Z.los[0]]={...x.notes[Z.los[0]],s:Z.los[1]};x.run++;if(b.swap)x.side=x.side==='w'?'b':'w'}return ok(sicht(u))}
+  if(w.endsWith('/next')){if(b.rev!==x.rev||x.stage!=='free'&&x.moves.length<(/secret|trap/.test(x.stage)?2:x.half)||b.stage!=='free'&&(b.stage==='trap')!==x.line.startsWith('falle|')||b.line&&!(b.stage==='trap'&&b.line.startsWith('falle|')))return nein(409);x.rev++;if(b.line)Object.assign(x,{line:b.line,half:b.half});x.stage=b.stage;if(b.stage!=='free'){x.moves=[];for(const k in x.notes)x.notes[k]={h:x.notes[k].h,...(x.notes[k].b?{b:x.notes[k].b}:{})};if(b.stage==='secret')x.notes[Z.los[0]]={...x.notes[Z.los[0]],s:Z.los[1]};x.run++;if(b.swap)x.side=x.side==='w'?'b':'w'}return ok(sicht(u))}
   return nein(404)})}})}
 module.exports=async function zuzweitfern(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99}})

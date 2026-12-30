@@ -96,7 +96,7 @@ function fehler(D){
  for(const k in D)if(!LINIEN.some(x=>x.k===k))F.push(k+' gibt es nicht')
  return F
 }
-module.exports={LINIEN,lesen,fehler}
+module.exports={LINIEN,lesen,fehler,maschine}
 if(require.main===module)(async()=>{
  if(!process.argv.includes('--check')){
   const D=await fuellen(process.argv.includes('--luecken')?lesen():await rechnen())
