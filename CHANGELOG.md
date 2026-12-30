@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.45 – 2026-12-30
+
+- **Deine eigenen Stellungen zuerst**: Übt der Trainer mit dir, was dir gerade schwerfällt, nimmt er zuerst offene Stellungen aus deinen Partien. Erst danach kommen Lernkarten. Bei „Verrechnet“ passt auch die Zugtiefe.
+- **Reise**: In der Reihe deines Trainers steht vorn, was du gerade brauchst. Hängende Figuren und verpasste oder zugelassene Matts aus deinen Partien kommen dort vor den fertigen Aufgaben.
+- Was schon im Tagesplan steht, kommt auf „Heute“ nicht ein zweites Mal.
+
 ## 1.95.44 – 2026-12-30
 
 - **Der Trainer sagt, was du gut kannst**: Starke Züge bekommen ein Schlagwort, das Gegenstück zu denen bei Fehlern: Aufgepasst, Scharfer Blick, Durchgerechnet, Guter Plan, Gut eingeschätzt, Cool geblieben und Nervenstark. Es steht am Brett, neben dem Zug und in der Zugliste. Passt keines sicher, bleibt es beim „!“.

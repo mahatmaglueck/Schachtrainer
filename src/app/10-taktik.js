@@ -177,6 +177,7 @@ async function tacNext() {
       const fertig = o.list.length ? 'own.done' : o.raus ? 'own.gut' : '';
       TC.state = fertig ? 'ownDone' : 'ownEmpty';
       TC.msg = fertig ? T(fertig) + (TDL.run ? ' ' + trainingLeft() : '') : T('own.empty');
+      if (fertig && o.ut) utFertig(o.ut);
       draw();
       return;
     }
@@ -1390,7 +1391,8 @@ function tacB() {
   }
   if (epRun?.done) return epBack();
   if (TC.own && TC.state === 'ownEmpty') return goPartien();
-  if (TC.own && TC.state === 'ownDone') return TDL.run ? trainingEnd().go() : goTab('train');
+  if (TC.own && TC.state === 'ownDone')
+    return TDL.run ? trainingEnd().go() : JR.lehre ? trainingHome().go() : goTab('train');
   const on = TC.done && tacEnd();
   if (on) return on.go();
   // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.

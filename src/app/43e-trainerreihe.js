@@ -1,6 +1,8 @@
 /* ================= Reise: die Aufgaben des gewählten Trainers (#297) =================
    Direkt unter der Karte steht eine Reihe mit seinem Namen und Aufgaben zu seinem Schwerpunkt (Zuordnung von René, 30.12.2026).
    Es sind vorhandene Lernkarten, Eröffnungen, Bauernstrukturen und Endspiele. Auch der Stand kommt von dort, hier wird nichts gespeichert.
+   Was du nach deinen Partien und Übungen gerade brauchst (ixBedarf), steht ganz vorn, auch wenn es schon einmal saß. Gibt es dazu offene
+   Stellungen aus deinen Partien, kommen sie vor den Lernkarten (#300, dritter Teil).
    Neues steht vorn, heute Geübtes dahinter, Sicheres am Ende. Für die Hauptgeschichte ist nichts davon Pflicht.
    JR.lehre: Die Übung begann in dieser Reihe, zurück geht es zur Reise (trainingHome in 49-training.js). */
 // k: Fähigkeiten aus LP_SKILLS auf einer Kachel, t: kurzer Name, max: höchstens so viele eigene Züge, eg: Endspiel
@@ -34,6 +36,25 @@ const LT = {
     { eg: 'philidor' },
   ],
 };
+// Welche eigenen Fehler zu einer Fähigkeit gehören. Beim Matt zählt, wie weit es war.
+const ltMatt = (x, n) => {
+    const g = new Chess(x.fen),
+      L = [x.pre, ...(x.line?.length ? x.line : [x.best])].slice(0, 2 * n);
+    return x.t === 'mate' && L.length === 2 * n && L.every(u => mvUci(g, u)) && g.in_checkmate();
+  },
+  LT_EIGEN = {
+    9: x => ltMatt(x, 1),
+    13: x => x.t === 'hang',
+    20: x => ltMatt(x, 2),
+    21: x => x.t === 'mated',
+  };
+function ltEigene(k) {
+  const M = mistState();
+  return mistDue()
+    .filter(x => !M.ok[mistKey(x)] && k.some(id => LT_EIGEN[id]?.(x)))
+    .slice(0, ixMenge());
+}
+const ltBraucht = k => k.some(id => UT_THEMEN[uwThema()]?.includes(id));
 function ltGo(action, go) {
   JR.lehre = true;
   trainingLaunch({ action, go });
@@ -54,20 +75,27 @@ function ltThema({ k, t, max }) {
       .slice(0, tdMethod().id === 'erna' ? 1 : 3)
       .map(x => x.c),
     mein = Object.values(s.cards).filter(c => k.includes(c?.id) && c.day),
-    n = mein.filter(c => !c.shown).length;
+    n = mein.filter(c => !c.shown).length,
+    eigene = ltEigene(k);
   return (
-    cards.length && {
+    (eigene.length || cards.length) && {
       id: 'thema-' + k[0],
-      art: artCard(cards[0]),
+      art: eigene.length ? utBild(eigene[0]) : artCard(cards[0]),
+      braucht: ltBraucht(k),
       t: T(t),
       r: n ? T('tm.solved', { n }) : T('lt.neu'),
       done: k.every(id => lpReady(s.skills[id]) && !lpRefresh(s.skills[id])),
       heute: mein.some(c => c.day === heute),
-      go: () =>
+      go: () => {
+        if (eigene.length) {
+          JR.lehre = true;
+          return ixLos(eigene);
+        }
         ltGo('lp', () => {
           lpFreeRound = { cards, target: cards.length, solved: 0 };
           lpLaunch(lpFreeRound);
-        }),
+        });
+      },
     }
   );
 }
@@ -129,7 +157,7 @@ function ltKacheln(id) {
       id === 'fridolin'
         ? REP.flatMap((_, i) => ltEroeffnung(i))
         : LT[id].map(x => (x.eg ? ltEndspiel(x.eg) : ltThema(x))),
-    rang = x => (x.done ? 2 : x.heute ? 1 : 0);
+    rang = x => (x.braucht && !x.heute ? -1 : x.done ? 2 : x.heute ? 1 : 0);
   return L.filter(Boolean).sort((a, b) => rang(a) - rang(b));
 }
 // Als Reihe für jrShelves. Ohne Trainer gibt es keine.

@@ -175,6 +175,19 @@ function ixKarten(k) {
       .map(([id, r]) => ({ id, key: r[0], free: true }))
   );
 }
+// Eigene Stellungen als Runde am Brett. x: was sie sich merken soll
+function ixLos(list, x = {}) {
+  trainingLaunch({
+    go: () => {
+      TC.inject = TC.mt = null;
+      tacLeer();
+      TC.own = { t: list[0].t, list, i: 0, ...x };
+      ls.set('ot-lsub', 'taktik');
+      if (view === 'taktik') tacOpen();
+      else guard(() => setView('taktik'));
+    },
+  });
+}
 const ixMenge = () => (tdMethod().id === 'erna' ? 1 : 3);
 const ixHat = k => ixPlan(k) && !!(ixEigene(k).length || ixKarten(k).length || IX_AUFGABEN.tac[k]);
 function ixUeben(k) {
@@ -182,17 +195,7 @@ function ixUeben(k) {
     karten = ixKarten(k).slice(0, ixMenge());
   HJ.s.ix = { k, d: hjToday() };
   hjSave();
-  if (eigene.length)
-    return trainingLaunch({
-      go: () => {
-        TC.inject = TC.mt = null;
-        tacLeer();
-        TC.own = { t: eigene[0].t, list: eigene, i: 0 };
-        ls.set('ot-lsub', 'taktik');
-        if (view === 'taktik') tacOpen();
-        else guard(() => setView('taktik'));
-      },
-    });
+  if (eigene.length) return ixLos(eigene);
   if (karten.length) {
     lpFreeRound = { cards: karten, target: karten.length, solved: 0 };
     return trainingLaunch({ action: 'lp', go: () => lpLaunch(lpFreeRound) });
@@ -220,10 +223,9 @@ function ixKarte() {
   const m = ixMuster(),
     war = HJ.s.ix;
   if (!m || (war?.k === m.k && hjToday(IX_PAUSE - 1) <= war.d)) return null;
-  const x = ixEigene(m.k)[0],
-    g = x && new Chess(x.fen);
-  if (g) mvUci(g, x.pre);
-  const brett = g ? { fen: g.fen(), flip: g.turn() === 'b' } : bsArt(m.k);
+  const x = ixEigene(m.k)[0];
+  // Bei der Struktur zählt das ganze Brett.
+  const brett = x ? { ...utBild(x), zoom: 0 } : bsArt(m.k);
   return {
     id: 'struktur',
     line: T('bs.t'),
