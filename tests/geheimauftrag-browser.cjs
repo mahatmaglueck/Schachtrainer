@@ -40,6 +40,8 @@ async function one(browser,out,width,height,theme,lang){
   // Nachsehen geht, und wieder erst nach dem Tipp
   await taste(ada,'auftrag');await ada.locator('#gaZ').waitFor();assert.ok(!(await ada.locator('#gaw').innerText()).includes(G.text),'Wieder verdeckt'+at);await ada.locator('#gaw [data-x]').click();await ada.waitForFunction(()=>!document.getElementById('gaw')?.checkVisibility());await ruhig(ada)
   const U=await ada.evaluate(()=>ZZ.lern.l.uci)
+  // Eine angetippte Figur hält die Seite fest. Sonst träfe der zweite Tipp ein anderes Feld.
+  {const oben=()=>ada.evaluate(()=>[scrollY,Math.round($('board').getBoundingClientRect().top)]),vor=await oben();await feld(ada,U[0].slice(0,2));await ada.waitForFunction(()=>$('board').__cgCfg.selected);for(let i=0;i<4;i++){await ada.waitForTimeout(60);await ada.evaluate(()=>{MO.hin='';draw()});assert.deepEqual(await oben(),vor,'Beim Ziehen rollt nichts'+at)}await feld(ada,U[0].slice(0,2));await ada.waitForFunction(()=>!$('board').__cgCfg.selected);await ruhig(ada)}
   for(let i=0;i<G.i;i++)await zug(ada,U[i])
   // Statt des Auftrags der gelernte Zug: Der Trainer erinnert, mehr nicht
   await daneben(ada,G.soll);assert.equal(await sagt(ada),await T(ada,'ga.jetzt'));await zug(ada,G.u);assert.ok(!(await tasten(ada)).includes('auftrag'),'Nach dem Zug gibt es nichts mehr nachzusehen');assert.equal(await sagt(ada),'','Der Trainer verrät die Abweichung nicht')

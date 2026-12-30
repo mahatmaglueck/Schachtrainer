@@ -254,6 +254,8 @@ function moHin(art) {
     b = da?.getClientRects().length ? da.querySelector('.cotx') || da : null;
   // Solange er noch schreibt, ist der Satz nicht ganz da. In seiner Blase der Partie zählt deshalb, was gesagt wurde.
   if (b?.dataset.typing && da !== $('cobub')) return;
+  // Liegt gerade eine Seite darüber, ist der Satz nur verdeckt. Danach zählt er nicht als neu.
+  if (!b && SEITEN.stack.length) return;
   const t = !b ? '' : da === $('cobub') ? MO.sagt : b.textContent;
   if (MO.hin === t) return;
   MO.hin = t;
@@ -261,11 +263,17 @@ function moHin(art) {
 }
 /* Das Brett bleibt dabei ganz zu sehen, denn der nächste Zug kommt ja dort. Klebt es oben fest, ist das von selbst so. Auf sehr
    kleinen Geräten rollt die Seite deshalb nur so weit wie möglich. Nur wenn die Partie auf eine Antwort wartet, geht die Blase vor. */
+// Hat jemand eine Figur gewählt oder am Finger, rollt nichts. Sonst läge unter dem zweiten Tipp ein anderes Feld.
+const moHand = () =>
+  [$('board'), $('zboard')].some(
+    e => e?.getClientRects().length && (e.__cgCfg?.selected || e.__cg?.state.draggable.current),
+  );
 function moRolle(da) {
   const b = da.querySelector('.cotx') || da,
     n = (MO.rolle = {}),
     // Passt die Blase nicht ganz zwischen Brett und Leiste, steht wenigstens ihr Anfang da.
     hin = () => {
+      if (moHand()) return;
       const c = getComputedStyle(da),
         oben = parseFloat(c.scrollMarginTop),
         unten = innerHeight - parseFloat(c.scrollMarginBottom),
