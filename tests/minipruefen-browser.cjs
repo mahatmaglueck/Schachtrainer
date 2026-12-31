@@ -26,7 +26,8 @@ async function frage(p,id,out){
  const r=await p.evaluate(async id=>{
   const warte=ms=>new Promise(r=>setTimeout(r,ms))
   delete mgState(id).mp
-  for(let v=0;v<12;v++){
+  // „Schaf und Wolf“ gibt nur in etwa jedem vierten Zufallsspiel eine Frage her. Zwölf Versuche gingen etwa einmal in 27 Läufen leer aus.
+  for(let v=0;v<40;v++){
    mgStart(id)
    for(let n=0;n<14&&!MGS.res;n++){
     for(let t=0;t<60&&!mgMyTurn()&&!MGS.res;t++)await warte(50)
