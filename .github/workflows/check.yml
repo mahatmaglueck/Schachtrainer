@@ -106,7 +106,11 @@ jobs:
       - name: Voreingestellte Lernzeit
         run: php tests/plan_minutes.php
       - name: Notfall-Engine
-        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs tests/endspiel-tabelle.test.cjs tests/admin-stimmen.test.cjs tests/admin-weltmeister.test.cjs tests/gliederung.test.cjs tests/alte-geraete.test.cjs tests/karten.test.cjs tests/schachwissen.test.cjs
+        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs tests/endspiel-tabelle.test.cjs tests/admin-stimmen.test.cjs tests/admin-weltmeister.test.cjs tests/gliederung.test.cjs tests/alte-geraete.test.cjs tests/karten.test.cjs tests/schachwissen.test.cjs tests/grundstock.test.cjs
+      # Verbundene Stellungen werden nie gelöscht (inhalte/grundstock). Verglichen wird mit dem Stand, in den der Pull-Request soll.
+      - name: Grundstock der Stellungen nur gewachsen
+        if: github.event_name == 'pull_request'
+        run: git fetch --quiet --depth=1 origin "$GITHUB_BASE_REF" && node tools/grundstock.cjs --gegen FETCH_HEAD
       # Lernkarten: Auswahl, Schwierigkeit und ein gerechnetes Jahr mit fünf, zehn und zwanzig Minuten
       - name: Lernkarten und Lernverlauf
         run: node tests/cards184.cjs && node tests/plan185.cjs
