@@ -2,25 +2,44 @@
    Eine Einordnung für alles. Mitgelieferte Aufgaben ordnet tools/stellungsindex.cjs beim Bauen ein (data/stellungsindex.json),
    eigene Partien und Fehler dieselben Funktionen hier, sobald eine Partie bewertet ist. Tipps und Übungsauswahl fragen nur noch danach.
    Zu einem Fehler (summary.why.e) kommen dazu: bs Bauernstruktur, bo eigene Seite der Struktur, w Schwächen im eigenen Bauernbild
-   (d Doppelbauer, i vereinzelt, r rückständig, f Freibauer), z so viele Züge des Gegners weit musste man rechnen. Zur Partie
+   (d Doppelbauer, i vereinzelt, r rückständig, f Freibauer, n mehr Bauerninseln als der Gegner), ws die Schwäche des Bauern, den
+   die Strafe als Erstes nimmt, z so viele Züge des Gegners weit musste man rechnen. Zur Partie
    (summary.why.bs) die Struktur, die sie prägte: {k, o, n Halbzüge}. Was sich nicht belegen lässt, fehlt.
    Kommt ein Merkmal dazu, steigt IX_V hier und INDEX in lib/Service/Analyser.php. Ältere Partien werden dann nachgeholt. */
-const IX_V = 2,
+const IX_V = 3,
   IX_PARTIEN = 20,
   IX_AB = 3,
   IX_PAUSE = 2;
+// Zusammenhängende Gruppen von Bauern
+const ixInseln = L =>
+  [0, 1, 2, 3, 4, 5, 6, 7].filter(x => L.some(q => q[0] === x) && !L.some(q => q[0] === x - 1)).length;
+// Was an einem Bauern schwach oder besonders ist
+function ixArten(ich, er, [x, y]) {
+  const neben = ich.filter(q => Math.abs(q[0] - x) === 1),
+    vorn = ich.some(q => q[0] === x && q[1] > y),
+    // Alle Nachbarn sind weiter vorn, und das Feld davor beherrscht ein gegnerischer Bauer.
+    r = neben.every(q => q[1] > y) && er.some(q => Math.abs(q[0] - x) === 1 && q[1] === y + 2),
+    f = !vorn && !er.some(q => Math.abs(q[0] - x) < 2 && q[1] > y);
+  return (vorn ? 'd' : '') + (!neben.length ? 'i' : r ? 'r' : '') + (f ? 'f' : '');
+}
 function ixSchwach(fen, my) {
   const [ich, er] = ixBauern(fen, my),
-    o = new Set();
-  for (const [x, y] of ich) {
-    const neben = ich.filter(q => Math.abs(q[0] - x) === 1);
-    if (ich.some(q => q[0] === x && q[1] > y)) o.add('d');
-    if (!neben.length) o.add('i');
-    // Alle Nachbarn sind weiter vorn, und das Feld davor beherrscht ein gegnerischer Bauer.
-    else if (neben.every(q => q[1] > y) && er.some(q => Math.abs(q[0] - x) === 1 && q[1] === y + 2)) o.add('r');
-    if (!er.some(q => Math.abs(q[0] - x) < 2 && q[1] > y) && !ich.some(q => q[0] === x && q[1] > y)) o.add('f');
-  }
-  return [...'dirf'].filter(c => o.has(c)).join('');
+    alle = ich.map(q => ixArten(ich, er, q)).join(''),
+    n = ixInseln(ich);
+  return [...'dirf'].filter(c => alle.includes(c)).join('') + (n > 2 && n > ixInseln(er) ? 'n' : '');
+}
+/* Der erste Bauer, den der Gegner nach dem Fehler gewinnt, und was an ihm schwach war. Nur wenn sein erster Schlag diesen Bauern trifft
+   und es beim Bauern bleibt. Geht eine Figur verloren, lag es nicht am Bauern. Steht er doppelt, zählt jeder der beiden. */
+function ixVerlust(lauf, my) {
+  if (lauf.mate || lauf.net < 1 || lauf.net >= 3) return '';
+  const i = lauf.ms.slice(0, lauf.n).findIndex(m => m.color !== my && m.captured),
+    m = lauf.ms[i];
+  if (m?.captured !== 'p' || m.flags.includes('e')) return '';
+  const [ich, er] = ixBauern(lauf.gs[i].fen(), my),
+    x = m.to.charCodeAt(0) - 97,
+    y = my === 'w' ? +m.to[1] : 9 - m.to[1];
+  if (ich.filter(q => q[0] === x).length > 1) return 'd';
+  return ixArten(ich, er, [x, y])[0] || '';
 }
 /* Weitere Strukturen, nur zum Einordnen. Sie gelten erst, wenn keine der zwölf aus 66b-bauern.js passt, und stehen vom Genauen zum Allgemeinen.
    Für sie gibt es noch keinen geprüften Plan. Deshalb gibt es dazu keinen Tipp, keine Übung und keine Seite: ixPlan entscheidet das.
@@ -97,7 +116,7 @@ function ixFind(fen) {
 }
 // Nur Strukturen mit geprüftem Plan kommen in Tipps, Übungen und auf eine Seite.
 function ixPlan(k) {
-  return BS.some(b => b.k === k);
+  return !!bsOf(k);
 }
 function ixMerkmale(fen, my) {
   const s = ixFind(fen),
@@ -142,6 +161,10 @@ function ixStand(k, L = ixPartien()) {
   };
 }
 function ixMine(k) {
+  if (bsOf(k)?.s) {
+    const s = ixWeg(k);
+    return s.f ? T('ix.weg', { n: s.f, m: s.n }) : '';
+  }
   const s = ixStand(k);
   return s.n ? T('ix.mine', s) : '';
 }
@@ -151,8 +174,23 @@ function ixMuster() {
   return (
     BS.map(b => ixStand(b.k, L))
       .filter(s => s.f >= IX_AB && 2 * s.f >= s.n)
-      .sort((a, b) => b.f - a.f || a.n - b.n)[0] || null
+      .sort((a, b) => b.f - a.f || a.n - b.n)[0] ||
+    // Sonst eine Schwäche, die in mindestens drei Partien einen Bauern gekostet hat. Viele Inseln nur, wenn keine einzelne Art auffällt.
+    BSW.map(b => ixWeg(b.k, L))
+      .filter(s => s.f >= IX_AB)
+      .sort((a, b) => (a.k === 'sn') - (b.k === 'sn') || b.f - a.f)[0] ||
+    null
   );
+}
+// Gehört ein Fehler zu dieser Struktur oder zu diesem schwachen Bauern?
+const ixGilt = (k, e) => (bsOf(k)?.s ? !!e.ws && (k === 'sn' ? !!e.w?.includes('n') : k === 's' + e.ws) : e.bs === k);
+// In wie vielen der letzten Partien so ein Bauer verloren ging
+function ixWeg(k, L = ixPartien().slice(0, IX_PARTIEN)) {
+  return {
+    k,
+    n: L.length,
+    f: L.filter(g => g.summary.why.e.some(e => ixGilt(k, e) && (e.s || e.c) !== 'zeit')).length,
+  };
 }
 
 /* ---- Üben nach Struktur: erst eigene Stellungen, dann Lernkarten, dann Taktik ---- */
@@ -160,7 +198,7 @@ function ixEigene(k) {
   const M = mistState();
   return Object.values(MISTS.by || {})
     .flat()
-    .filter(x => x.why?.bs === k && !M.ok[mistKey(x)] && M.at[mistKey(x)] !== hjToday());
+    .filter(x => x.why && ixGilt(k, x.why) && !M.ok[mistKey(x)] && M.at[mistKey(x)] !== hjToday());
 }
 function ixKarten(k) {
   const s = lpLoad(),
@@ -233,7 +271,7 @@ function ixKarte() {
     brett,
     t: T('bs.' + m.k),
     r: '',
-    p: T('ix.grund', { n: m.f, m: m.n }),
+    p: T(bsOf(m.k).s ? 'ix.weg' : 'ix.grund', { n: m.f, m: m.n }),
     direkt: 1,
     acts: [{ t: T('start.go'), art: brett, go: () => bsOpen(m.k, { back: T('tab.today') }) }],
   };

@@ -61,8 +61,9 @@ async function hier(browser,out,width,height,theme,lang){
 // Über Nextcloud: Jeder sieht und hört den Trainer aus dem eigenen Konto. Die Neckerei steht bei beiden.
 async function fern(browser,out){
  const S=neuerServer(),P=[],errors=[],W={ada:'erna',ben:'fridolin'}
+ let zu=false
  const auf=async uid=>{const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE'}),p=await c.newPage();P.push(p);p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(uid+' '+(e.stack||e.message)));await S.route(p,uid)
-  await p.route(/\/api\/hero$/,async r=>{const a=await r.fetch(),j=await a.json();return r.fulfill({response:a,json:{...j,me:{id:uid,name:NAME[uid]}}})})
+  await p.route(/\/api\/hero$/,async r=>{try{const a=await r.fetch(),j=await a.json();return await r.fulfill({response:a,json:{...j,me:{id:uid,name:NAME[uid]}}})}catch(e){if(!zu)throw e}}) // Beim Schließen kann noch eine Anfrage laufen
   await p.addInitScript(([o,uid,name])=>{for(const [k,v] of Object.entries(o))localStorage.setItem('ot-'+k,v);let c;Object.defineProperty(window,'__NC',{get:()=>c,set:v=>{c={...v,uid,name}},configurable:true})},[{...start,lang:'de',coach:W[uid]},uid,NAME[uid]])
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.waitForFunction(()=>HJ.synced&&MEHR.da&&TDL.da);await p.evaluate(()=>goTab('spielen'));return p}
  try{
@@ -78,5 +79,5 @@ async function fern(browser,out){
   // Schaltet Ben seinen Trainer aus, neckt niemand mehr. Ada behält ihren.
   await ben.evaluate(()=>{CO.on=false;zlNotiz()});await ben.waitForFunction(()=>!ZZ.fern.notiz&&!ZZ.fern.laeuft);await ada.evaluate(()=>zfTakt(0));await ada.waitForFunction(()=>!zcZwei()&&!$('otext').querySelector('.zcNeck'));assert.equal(await ada.evaluate(()=>$('otext').querySelector('.cobub').dataset.voice),'erna')
   assert.deepEqual(errors,[])
- }catch(e){if(out)for(const [i,p] of P.entries())await p.screenshot({path:path.join(out,`zweitrainer-rot${i}.png`)}).catch(()=>{});throw Object.assign(e,{message:e.message+' über Nextcloud '+errors.join('\n')})}finally{await Promise.all(P.map(p=>p.context().close()))}
+ }catch(e){if(out)for(const [i,p] of P.entries())await p.screenshot({path:path.join(out,`zweitrainer-rot${i}.png`)}).catch(()=>{});throw Object.assign(e,{message:e.message+' über Nextcloud '+errors.join('\n')})}finally{zu=true;await Promise.all(P.map(p=>p.context().close()))}
 }

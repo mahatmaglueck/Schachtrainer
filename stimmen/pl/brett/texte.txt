@@ -2276,6 +2276,81 @@ gustav: [warmly] Posłuchaj, to zabrzmiałoby ładniej.
 zeigt: Chyba zagrałbym #. Ale nigdy nie jestem całkiem pewien.
 gustav: [warmly] Chyba zagrałbym ten ruch. Ale nigdy nie jestem całkiem pewien.
 
+[gustav-k7e2582a6]
+gustav: [warmly] Posłuchaj, pionki coś nam mówią!
+
+[gustav-k15e6c199]
+gustav: [warmly] Najpierw spokojnie ustawić figury, potem ruszyć w centrum.
+
+[gustav-kb063cb5a]
+gustav: [warmly] Kontruderzenie w centrum psuje tu każde spokojne ustawienie.
+
+[gustav-k0a5e30c0]
+gustav: [warmly] Jedna linia jest otwarta. Kto pierwszy postawi tam wieżę, ten rządzi.
+
+[gustav-k1ffed9fa]
+gustav: [warmly] Na otwartej linii potrzebna jest też własna wieża.
+
+[gustav-kb33c6524]
+gustav: [warmly] Łańcuch wskazuje, gdzie atakować: na skrzydle królewskim.
+
+[gustav-k204d659a]
+gustav: [warmly] Łańcuch pionków atakuje się od końca, u podstawy.
+
+[gustav-kf6d614ba]
+gustav: [warmly] Samotny pionek w centrum potrzebuje aktywnych figur i mało wymian.
+
+[gustav-k804f7c07]
+gustav: [warmly] Przed samotnym pionkiem miejsce dla skoczka. Wymiany też pomagają.
+
+[gustav-k7fc6b229]
+gustav: [warmly] Centrum jest zamknięte. Teraz liczy się skrzydło hetmańskie, tam jest więcej miejsca.
+
+[gustav-k454a45a9]
+gustav: [warmly] Centrum jest zamknięte. Teraz opłaca się ruszyć na skrzydle królewskim.
+
+[gustav-keed10e83]
+gustav: [warmly] Dwa pionki na skrzydle hetmańskim atakują trzy. Zostaje słabość.
+
+[gustav-ka006b548]
+gustav: [warmly] Kontrgra jest na półotwartej linii i przy królu.
+
+[gustav-k27ec6e8a]
+gustav: [warmly] Za murem zbiera się atak na króla.
+
+[gustav-k091af344]
+gustav: [warmly] Mur ma dziurę w centrum. Tam miejsce dla skoczka.
+
+[gustav-k84f3fa64]
+gustav: [warmly] Więcej miejsca to: zachować figury i otworzyć centrum we właściwej chwili.
+
+[gustav-k6bfb4c61]
+gustav: [warmly] Kto stoi ciasno, wymienia figury, a potem atakuje centrum.
+
+[gustav-ka229bdb1]
+gustav: [warmly] W centrum jest pole, z którego żaden pionek nie przegoni skoczka.
+
+[gustav-k799119f0]
+gustav: [warmly] Słabe pole zniknie dopiero, gdy pionek za nim będzie mógł ruszyć.
+
+[gustav-k57cd4115]
+gustav: [warmly] Dwa pionki obok siebie są silne, dopóki stoją za nimi wieże.
+
+[gustav-k47ec6f2d]
+gustav: [warmly] Dwa pionki bez sąsiadów wymagają dużej obrony. Wieże naciskają.
+
+[gustav-k91be886d]
+gustav: [warmly] Kleszcze trzymają, dopóki żaden pionek przeciwnika nie może ruszyć.
+
+[gustav-k5a70ff1f]
+gustav: [warmly] Z ciasnoty pomagają wymiany, najlepiej skoczków.
+
+[gustav-k88c6c84f]
+gustav: [warmly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe.
+
+[gustav-k39cd25e0]
+gustav: [warmly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
+
 [erna-kf06db95d]
 erna: [warmly] Co zmienił ostatni ruch?
 
@@ -2491,6 +2566,81 @@ erna: [warmly] Popatrz, kochanie, tak byłoby przytulniej.
 zeigt: Spróbuj #, dziecko.
 erna: [warmly] Spróbuj tego ruchu, dziecko.
 
+[erna-kd131774c]
+erna: [warmly] Popatrz, kochanie, co robią pionki.
+
+[erna-k042dfc8f]
+erna: [warmly] Najpierw spokojnie ustawić figury, potem ruszyć w centrum.
+
+[erna-k9485b304]
+erna: [warmly] Kontruderzenie w centrum psuje tu każde spokojne ustawienie.
+
+[erna-kb1a1ed7e]
+erna: [warmly] Jedna linia jest otwarta. Kto pierwszy postawi tam wieżę, ten rządzi.
+
+[erna-kff1211e8]
+erna: [warmly] Na otwartej linii potrzebna jest też własna wieża.
+
+[erna-ka244af52]
+erna: [warmly] Łańcuch wskazuje, gdzie atakować: na skrzydle królewskim.
+
+[erna-keba3c1a4]
+erna: [warmly] Łańcuch pionków atakuje się od końca, u podstawy.
+
+[erna-kba382600]
+erna: [warmly] Samotny pionek w centrum potrzebuje aktywnych figur i mało wymian.
+
+[erna-kb90e59c5]
+erna: [warmly] Przed samotnym pionkiem miejsce dla skoczka. Wymiany też pomagają.
+
+[erna-k40249adb]
+erna: [warmly] Centrum jest zamknięte. Teraz liczy się skrzydło hetmańskie, tam jest więcej miejsca.
+
+[erna-k68df194f]
+erna: [warmly] Centrum jest zamknięte. Teraz opłaca się ruszyć na skrzydle królewskim.
+
+[erna-kb990c471]
+erna: [warmly] Dwa pionki na skrzydle hetmańskim atakują trzy. Zostaje słabość.
+
+[erna-k6bab0222]
+erna: [warmly] Kontrgra jest na półotwartej linii i przy królu.
+
+[erna-k2a7468f4]
+erna: [warmly] Za murem zbiera się atak na króla.
+
+[erna-kd8b01a32]
+erna: [warmly] Mur ma dziurę w centrum. Tam miejsce dla skoczka.
+
+[erna-kd23ca3e2]
+erna: [warmly] Więcej miejsca to: zachować figury i otworzyć centrum we właściwej chwili.
+
+[erna-k0a54e747]
+erna: [warmly] Kto stoi ciasno, wymienia figury, a potem atakuje centrum.
+
+[erna-ke79560ef]
+erna: [warmly] W centrum jest pole, z którego żaden pionek nie przegoni skoczka.
+
+[erna-kf20df4ce]
+erna: [warmly] Słabe pole zniknie dopiero, gdy pionek za nim będzie mógł ruszyć.
+
+[erna-k30a56b83]
+erna: [warmly] Dwa pionki obok siebie są silne, dopóki stoją za nimi wieże.
+
+[erna-kb59ee917]
+erna: [warmly] Dwa pionki bez sąsiadów wymagają dużej obrony. Wieże naciskają.
+
+[erna-k7b718c67]
+erna: [warmly] Kleszcze trzymają, dopóki żaden pionek przeciwnika nie może ruszyć.
+
+[erna-k39588311]
+erna: [warmly] Z ciasnoty pomagają wymiany, najlepiej skoczków.
+
+[erna-kf9e37481]
+erna: [warmly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe.
+
+[erna-kddb6d73a]
+erna: [warmly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
+
 [theo-kfd01754f]
 theo: [calmly] Co zmienił ostatni ruch?
 
@@ -2702,6 +2852,81 @@ theo: [calmly] Zobacz, tak by się udało.
 [theo-kbf9b7d6e]
 zeigt: Spójrz na #.
 theo: [calmly] Spójrz na ten ruch.
+
+[theo-k14184608]
+theo: [calmly] Spójrz na pionki!
+
+[theo-ka0cec031]
+theo: [calmly] Najpierw spokojnie ustawić figury, potem ruszyć w centrum.
+
+[theo-kfc0b8ca2]
+theo: [calmly] Kontruderzenie w centrum psuje tu każde spokojne ustawienie.
+
+[theo-k8d463738]
+theo: [calmly] Jedna linia jest otwarta. Kto pierwszy postawi tam wieżę, ten rządzi.
+
+[theo-k20753f32]
+theo: [calmly] Na otwartej linii potrzebna jest też własna wieża.
+
+[theo-k313a505c]
+theo: [calmly] Łańcuch wskazuje, gdzie atakować: na skrzydle królewskim.
+
+[theo-ka7564eb2]
+theo: [calmly] Łańcuch pionków atakuje się od końca, u podstawy.
+
+[theo-kce971f92]
+theo: [calmly] Samotny pionek w centrum potrzebuje aktywnych figur i mało wymian.
+
+[theo-kb755d9af]
+theo: [calmly] Przed samotnym pionkiem miejsce dla skoczka. Wymiany też pomagają.
+
+[theo-kf8f70511]
+theo: [calmly] Centrum jest zamknięte. Teraz liczy się skrzydło hetmańskie, tam jest więcej miejsca.
+
+[theo-ka1f6f6d1]
+theo: [calmly] Centrum jest zamknięte. Teraz opłaca się ruszyć na skrzydle królewskim.
+
+[theo-k3c73e4eb]
+theo: [calmly] Dwa pionki na skrzydle hetmańskim atakują trzy. Zostaje słabość.
+
+[theo-k9abf9c30]
+theo: [calmly] Kontrgra jest na półotwartej linii i przy królu.
+
+[theo-kdfd5e4e2]
+theo: [calmly] Za murem zbiera się atak na króla.
+
+[theo-ke1eddbbc]
+theo: [calmly] Mur ma dziurę w centrum. Tam miejsce dla skoczka.
+
+[theo-ke609be6c]
+theo: [calmly] Więcej miejsca to: zachować figury i otworzyć centrum we właściwej chwili.
+
+[theo-k74cbe3a9]
+theo: [calmly] Kto stoi ciasno, wymienia figury, a potem atakuje centrum.
+
+[theo-kc04826b9]
+theo: [calmly] W centrum jest pole, z którego żaden pionek nie przegoni skoczka.
+
+[theo-k74f44508]
+theo: [calmly] Słabe pole zniknie dopiero, gdy pionek za nim będzie mógł ruszyć.
+
+[theo-k1062945d]
+theo: [calmly] Dwa pionki obok siebie są silne, dopóki stoją za nimi wieże.
+
+[theo-k0968f555]
+theo: [calmly] Dwa pionki bez sąsiadów wymagają dużej obrony. Wieże naciskają.
+
+[theo-k93a7b7b5]
+theo: [calmly] Kleszcze trzymają, dopóki żaden pionek przeciwnika nie może ruszyć.
+
+[theo-k9f68f0b7]
+theo: [calmly] Z ciasnoty pomagają wymiany, najlepiej skoczków.
+
+[theo-k8b266df7]
+theo: [calmly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe.
+
+[theo-k9b1e0688]
+theo: [calmly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
 
 [fridolin-k65d73f4a]
 fridolin: [dryly] Co zmienił ostatni ruch?
@@ -2927,6 +3152,81 @@ fridolin: [dryly] Mój wybór byłby inny, i nie bez powodu.
 zeigt: No dobrze, jedna wskazówka: #. Więcej nie będzie.
 fridolin: [dryly] No dobrze, jedna podpowiedź. Więcej nie będzie.
 
+[fridolin-k2a9ee3fd]
+fridolin: [dryly] Proszę zwrócić uwagę na pionki.
+
+[fridolin-k203310b2]
+fridolin: [dryly] Najpierw spokojnie ustawić figury, potem ruszyć w centrum.
+
+[fridolin-k92ff06af]
+fridolin: [dryly] Kontruderzenie w centrum psuje tu każde spokojne ustawienie.
+
+[fridolin-k43527813]
+fridolin: [dryly] Jedna linia jest otwarta. Kto pierwszy postawi tam wieżę, ten rządzi.
+
+[fridolin-kb885dd77]
+fridolin: [dryly] Na otwartej linii potrzebna jest też własna wieża.
+
+[fridolin-k2a93cad5]
+fridolin: [dryly] Łańcuch wskazuje, gdzie atakować: na skrzydle królewskim.
+
+[fridolin-k064a50f5]
+fridolin: [dryly] Łańcuch pionków atakuje się od końca, u podstawy.
+
+[fridolin-kc1de4ac3]
+fridolin: [dryly] Samotny pionek w centrum potrzebuje aktywnych figur i mało wymian.
+
+[fridolin-kf3f99a08]
+fridolin: [dryly] Przed samotnym pionkiem miejsce dla skoczka. Wymiany też pomagają.
+
+[fridolin-kea843a56]
+fridolin: [dryly] Centrum jest zamknięte. Teraz liczy się skrzydło hetmańskie, tam jest więcej miejsca.
+
+[fridolin-kd86e92c6]
+fridolin: [dryly] Centrum jest zamknięte. Teraz opłaca się ruszyć na skrzydle królewskim.
+
+[fridolin-k5ca1933a]
+fridolin: [dryly] Dwa pionki na skrzydle hetmańskim atakują trzy. Zostaje słabość.
+
+[fridolin-k674b8509]
+fridolin: [dryly] Kontrgra jest na półotwartej linii i przy królu.
+
+[fridolin-kc66f4ea5]
+fridolin: [dryly] Za murem zbiera się atak na króla.
+
+[fridolin-k7637c32f]
+fridolin: [dryly] Mur ma dziurę w centrum. Tam miejsce dla skoczka.
+
+[fridolin-kcaf5e4f5]
+fridolin: [dryly] Więcej miejsca to: zachować figury i otworzyć centrum we właściwej chwili.
+
+[fridolin-kfa37e76a]
+fridolin: [dryly] Kto stoi ciasno, wymienia figury, a potem atakuje centrum.
+
+[fridolin-kf82cec1c]
+fridolin: [dryly] W centrum jest pole, z którego żaden pionek nie przegoni skoczka.
+
+[fridolin-kd17ea5df]
+fridolin: [dryly] Słabe pole zniknie dopiero, gdy pionek za nim będzie mógł ruszyć.
+
+[fridolin-kd8dbbad2]
+fridolin: [dryly] Dwa pionki obok siebie są silne, dopóki stoją za nimi wieże.
+
+[fridolin-k5ba59d10]
+fridolin: [dryly] Dwa pionki bez sąsiadów wymagają dużej obrony. Wieże naciskają.
+
+[fridolin-k3e680106]
+fridolin: [dryly] Kleszcze trzymają, dopóki żaden pionek przeciwnika nie może ruszyć.
+
+[fridolin-k700aba48]
+fridolin: [dryly] Z ciasnoty pomagają wymiany, najlepiej skoczków.
+
+[fridolin-k517bed18]
+fridolin: [dryly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe.
+
+[fridolin-k4a0179ad]
+fridolin: [dryly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
+
 [irina-k89abf722]
 irina: [coolly] Co zmienił ostatni ruch?
 
@@ -3144,6 +3444,81 @@ irina: [coolly] Solidnie. A teraz analiza.
 [irina-k6fbc0c4f]
 zeigt: To było silniejsze: #.
 irina: [coolly] To było silniejsze.
+
+[irina-k02b103be]
+irina: [coolly] Uważaj na pionki.
+
+[irina-kc5ba6d2a]
+irina: [coolly] Najpierw spokojnie ustawić figury, potem ruszyć w centrum.
+
+[irina-k96bf3a97]
+irina: [coolly] Kontruderzenie w centrum psuje tu każde spokojne ustawienie.
+
+[irina-k606d866b]
+irina: [coolly] Jedna linia jest otwarta. Kto pierwszy postawi tam wieżę, ten rządzi.
+
+[irina-k39eca10f]
+irina: [coolly] Na otwartej linii potrzebna jest też własna wieża.
+
+[irina-k0337954d]
+irina: [coolly] Łańcuch wskazuje, gdzie atakować: na skrzydle królewskim.
+
+[irina-k646d27ad]
+irina: [coolly] Łańcuch pionków atakuje się od końca, u podstawy.
+
+[irina-k39c0353b]
+irina: [coolly] Samotny pionek w centrum potrzebuje aktywnych figur i mało wymian.
+
+[irina-k906ed730]
+irina: [coolly] Przed samotnym pionkiem miejsce dla skoczka. Wymiany też pomagają.
+
+[irina-k9c328bbe]
+irina: [coolly] Centrum jest zamknięte. Teraz liczy się skrzydło hetmańskie, tam jest więcej miejsca.
+
+[irina-k5782e68e]
+irina: [coolly] Centrum jest zamknięte. Teraz opłaca się ruszyć na skrzydle królewskim.
+
+[irina-kc39c85e2]
+irina: [coolly] Dwa pionki na skrzydle hetmańskim atakują trzy. Zostaje słabość.
+
+[irina-k80067131]
+irina: [coolly] Kontrgra jest na półotwartej linii i przy królu.
+
+[irina-k16ffdbdd]
+irina: [coolly] Za murem zbiera się atak na króla.
+
+[irina-k2ecec527]
+irina: [coolly] Mur ma dziurę w centrum. Tam miejsce dla skoczka.
+
+[irina-k0a84cbbd]
+irina: [coolly] Więcej miejsca to: zachować figury i otworzyć centrum we właściwej chwili.
+
+[irina-k861f6592]
+irina: [coolly] Kto stoi ciasno, wymienia figury, a potem atakuje centrum.
+
+[irina-k2be31904]
+irina: [coolly] W centrum jest pole, z którego żaden pionek nie przegoni skoczka.
+
+[irina-kc8763657]
+irina: [coolly] Słabe pole zniknie dopiero, gdy pionek za nim będzie mógł ruszyć.
+
+[irina-kb2fd0cda]
+irina: [coolly] Dwa pionki obok siebie są silne, dopóki stoją za nimi wieże.
+
+[irina-kf6fff918]
+irina: [coolly] Dwa pionki bez sąsiadów wymagają dużej obrony. Wieże naciskają.
+
+[irina-kd069a72e]
+irina: [coolly] Kleszcze trzymają, dopóki żaden pionek przeciwnika nie może ruszyć.
+
+[irina-k707a4b80]
+irina: [coolly] Z ciasnoty pomagają wymiany, najlepiej skoczków.
+
+[irina-k426016e0]
+irina: [coolly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe.
+
+[irina-k7db6ef95]
+irina: [coolly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
 
 [gustav-kc8a69fc5]
 gustav: [warmly] Brak pozycji do ćwiczeń. Możesz przejrzeć partię ruch po ruchu.

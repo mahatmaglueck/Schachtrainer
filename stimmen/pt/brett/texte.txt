@@ -2276,6 +2276,81 @@ gustav: [warmly] Escute, isto teria soado mais bonito.
 zeigt: Acho que eu jogaria #. Mas nunca tenho certeza.
 gustav: [warmly] Acho que eu jogava este lance. Mas nunca tenho a certeza.
 
+[gustav-k37103668]
+gustav: [warmly] Escuta, os peões estão nos contando algo!
+
+[gustav-kd12e1dd9]
+gustav: [warmly] Primeiro arrumar as peças com calma, depois avançar no centro.
+
+[gustav-k591c9d9b]
+gustav: [warmly] Um contragolpe no centro atrapalha aqui qualquer plano calmo.
+
+[gustav-k15e6369f]
+gustav: [warmly] Uma coluna está aberta. Quem põe a torre ali primeiro manda.
+
+[gustav-k51564dc4]
+gustav: [warmly] Na coluna aberta também precisa haver uma torre própria.
+
+[gustav-k87303ec0]
+gustav: [warmly] A corrente mostra onde atacar: na ala do rei.
+
+[gustav-kdc3585e2]
+gustav: [warmly] Uma corrente de peões se ataca lá atrás, na base.
+
+[gustav-kd5fb53ea]
+gustav: [warmly] O peão isolado do centro pede peças ativas e poucas trocas.
+
+[gustav-k5e9c5727]
+gustav: [warmly] Na frente do peão isolado vai um cavalo. Trocar também ajuda.
+
+[gustav-k7e226f88]
+gustav: [warmly] O centro está fechado. Agora vale a ala da dama, ali há mais espaço.
+
+[gustav-kda1584c6]
+gustav: [warmly] O centro está fechado. Agora vale avançar na ala do rei.
+
+[gustav-kbb1112da]
+gustav: [warmly] Dois peões da ala da dama atacam três. Sobra uma fraqueza.
+
+[gustav-kba1de8c0]
+gustav: [warmly] O contrajogo está na coluna semiaberta e perto do rei.
+
+[gustav-kee288b8e]
+gustav: [warmly] Atrás do muro se prepara o ataque ao rei.
+
+[gustav-ka8359fa5]
+gustav: [warmly] O muro tem um buraco no centro. Ali vai um cavalo.
+
+[gustav-k52f51839]
+gustav: [warmly] Mais espaço significa manter as peças e abrir o centro na hora certa.
+
+[gustav-k19e68d01]
+gustav: [warmly] Com pouco espaço, primeiro se trocam peças e depois se ataca o centro.
+
+[gustav-kb60f8878]
+gustav: [warmly] No centro há uma casa de onde nenhum peão expulsa um cavalo.
+
+[gustav-k58cf6166]
+gustav: [warmly] A casa fraca só some quando o peão atrás dela pode avançar.
+
+[gustav-kb993af5c]
+gustav: [warmly] Dois peões lado a lado são fortes enquanto as torres estão atrás.
+
+[gustav-k53bf7d53]
+gustav: [warmly] Dois peões sem vizinhos precisam de muita defesa. As torres pressionam.
+
+[gustav-kea3e931b]
+gustav: [warmly] A pinça aguenta enquanto nenhum peão adversário puder avançar.
+
+[gustav-k1c050408]
+gustav: [warmly] Para sair do aperto, ajuda trocar, de preferência os cavalos.
+
+[gustav-k4338c269]
+gustav: [warmly] O ouriço espera. O avanço só vem quando todas as peças estão prontas.
+
+[gustav-kb5ff30a1]
+gustav: [warmly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
+
 [erna-k95f7c82c]
 erna: [warmly] O que mudou o último lance?
 
@@ -2491,6 +2566,81 @@ erna: [warmly] Olhe, meu bem, assim seria mais aconchegante.
 zeigt: Experimente #, meu querido.
 erna: [warmly] Experimenta este lance, meu querido.
 
+[erna-keef2e242]
+erna: [warmly] Olha só, meu bem, o que os peões estão fazendo.
+
+[erna-kc127dbe3]
+erna: [warmly] Primeiro arrumar as peças com calma, depois avançar no centro.
+
+[erna-k85d1ee99]
+erna: [warmly] Um contragolpe no centro atrapalha aqui qualquer plano calmo.
+
+[erna-ka2dd4901]
+erna: [warmly] Uma coluna está aberta. Quem põe a torre ali primeiro manda.
+
+[erna-kb335258e]
+erna: [warmly] Na coluna aberta também precisa haver uma torre própria.
+
+[erna-k144527de]
+erna: [warmly] A corrente mostra onde atacar: na ala do rei.
+
+[erna-kfe8cdc8c]
+erna: [warmly] Uma corrente de peões se ataca lá atrás, na base.
+
+[erna-keadfad18]
+erna: [warmly] O peão isolado do centro pede peças ativas e poucas trocas.
+
+[erna-k353b1f19]
+erna: [warmly] Na frente do peão isolado vai um cavalo. Trocar também ajuda.
+
+[erna-k46e2edf2]
+erna: [warmly] O centro está fechado. Agora vale a ala da dama, ali há mais espaço.
+
+[erna-k8f949abc]
+erna: [warmly] O centro está fechado. Agora vale avançar na ala do rei.
+
+[erna-k5e5b7960]
+erna: [warmly] Dois peões da ala da dama atacam três. Sobra uma fraqueza.
+
+[erna-kd7feb186]
+erna: [warmly] O contrajogo está na coluna semiaberta e perto do rei.
+
+[erna-k11eafdb0]
+erna: [warmly] Atrás do muro se prepara o ataque ao rei.
+
+[erna-kcaf2e5a7]
+erna: [warmly] O muro tem um buraco no centro. Ali vai um cavalo.
+
+[erna-kd8b6772b]
+erna: [warmly] Mais espaço significa manter as peças e abrir o centro na hora certa.
+
+[erna-k77db72e3]
+erna: [warmly] Com pouco espaço, primeiro se trocam peças e depois se ataca o centro.
+
+[erna-k89295422]
+erna: [warmly] No centro há uma casa de onde nenhum peão expulsa um cavalo.
+
+[erna-k4f0bcf30]
+erna: [warmly] A casa fraca só some quando o peão atrás dela pode avançar.
+
+[erna-ka095c55e]
+erna: [warmly] Dois peões lado a lado são fortes enquanto as torres estão atrás.
+
+[erna-k0b4c48cd]
+erna: [warmly] Dois peões sem vizinhos precisam de muita defesa. As torres pressionam.
+
+[erna-kcb06cc19]
+erna: [warmly] A pinça aguenta enquanto nenhum peão adversário puder avançar.
+
+[erna-kd09d3f72]
+erna: [warmly] Para sair do aperto, ajuda trocar, de preferência os cavalos.
+
+[erna-ka38c8c37]
+erna: [warmly] O ouriço espera. O avanço só vem quando todas as peças estão prontas.
+
+[erna-k1ffe13cb]
+erna: [warmly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
+
 [theo-k3ba3abe2]
 theo: [calmly] O que mudou o último lance?
 
@@ -2702,6 +2852,81 @@ theo: [calmly] Olhe, assim teria dado certo.
 [theo-kafa1d890]
 zeigt: Olhe #.
 theo: [calmly] Vê este lance.
+
+[theo-kcf73daf1]
+theo: [calmly] Dá uma olhada nos peões!
+
+[theo-k12766ef1]
+theo: [calmly] Primeiro arrumar as peças com calma, depois avançar no centro.
+
+[theo-k17fe1723]
+theo: [calmly] Um contragolpe no centro atrapalha aqui qualquer plano calmo.
+
+[theo-k7230c7b7]
+theo: [calmly] Uma coluna está aberta. Quem põe a torre ali primeiro manda.
+
+[theo-kc41c674c]
+theo: [calmly] Na coluna aberta também precisa haver uma torre própria.
+
+[theo-k5ab6c1e8]
+theo: [calmly] A corrente mostra onde atacar: na ala do rei.
+
+[theo-kd7e0b12a]
+theo: [calmly] Uma corrente de peões se ataca lá atrás, na base.
+
+[theo-ke1d6eb22]
+theo: [calmly] O peão isolado do centro pede peças ativas e poucas trocas.
+
+[theo-k6739fbbf]
+theo: [calmly] Na frente do peão isolado vai um cavalo. Trocar também ajuda.
+
+[theo-k7fe0f8b0]
+theo: [calmly] O centro está fechado. Agora vale a ala da dama, ali há mais espaço.
+
+[theo-k80ad647e]
+theo: [calmly] O centro está fechado. Agora vale avançar na ala do rei.
+
+[theo-ke40c8382]
+theo: [calmly] Dois peões da ala da dama atacam três. Sobra uma fraqueza.
+
+[theo-ka9bcd048]
+theo: [calmly] O contrajogo está na coluna semiaberta e perto do rei.
+
+[theo-k42896896]
+theo: [calmly] Atrás do muro se prepara o ataque ao rei.
+
+[theo-kafcd1e5d]
+theo: [calmly] O muro tem um buraco no centro. Ali vai um cavalo.
+
+[theo-k8b3b02d1]
+theo: [calmly] Mais espaço significa manter as peças e abrir o centro na hora certa.
+
+[theo-kb741aab9]
+theo: [calmly] Com pouco espaço, primeiro se trocam peças e depois se ataca o centro.
+
+[theo-k4a0b7420]
+theo: [calmly] No centro há uma casa de onde nenhum peão expulsa um cavalo.
+
+[theo-ke1c0f86e]
+theo: [calmly] A casa fraca só some quando o peão atrás dela pode avançar.
+
+[theo-k3ef6b5e4]
+theo: [calmly] Dois peões lado a lado são fortes enquanto as torres estão atrás.
+
+[theo-k6d1c9e4b]
+theo: [calmly] Dois peões sem vizinhos precisam de muita defesa. As torres pressionam.
+
+[theo-k69bd22a3]
+theo: [calmly] A pinça aguenta enquanto nenhum peão adversário puder avançar.
+
+[theo-ka1f92640]
+theo: [calmly] Para sair do aperto, ajuda trocar, de preferência os cavalos.
+
+[theo-kef332281]
+theo: [calmly] O ouriço espera. O avanço só vem quando todas as peças estão prontas.
+
+[theo-kc9e84c19]
+theo: [calmly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
 
 [fridolin-kba3ea35d]
 fridolin: [dryly] O que mudou o último lance?
@@ -2927,6 +3152,81 @@ fridolin: [dryly] Eu teria jogado outra coisa, e com razão.
 zeigt: Está bem, uma dica: #. Mais nada.
 fridolin: [dryly] Muito bem, uma pista. Mais não.
 
+[fridolin-kfea5b6a0]
+fridolin: [dryly] Observe os peões, por favor.
+
+[fridolin-kb4df59f6]
+fridolin: [dryly] Primeiro arrumar as peças com calma, depois avançar no centro.
+
+[fridolin-kc7323fe6]
+fridolin: [dryly] Um contragolpe no centro atrapalha aqui qualquer plano calmo.
+
+[fridolin-k48bcf978]
+fridolin: [dryly] Uma coluna está aberta. Quem põe a torre ali primeiro manda.
+
+[fridolin-kb651ab1b]
+fridolin: [dryly] Na coluna aberta também precisa haver uma torre própria.
+
+[fridolin-kdbe37f1d]
+fridolin: [dryly] A corrente mostra onde atacar: na ala do rei.
+
+[fridolin-kbc0d9a05]
+fridolin: [dryly] Uma corrente de peões se ataca lá atrás, na base.
+
+[fridolin-kb8dd7a1b]
+fridolin: [dryly] O peão isolado do centro pede peças ativas e poucas trocas.
+
+[fridolin-k013bc63e]
+fridolin: [dryly] Na frente do peão isolado vai um cavalo. Trocar também ajuda.
+
+[fridolin-k747c471d]
+fridolin: [dryly] O centro está fechado. Agora vale a ala da dama, ali há mais espaço.
+
+[fridolin-k54f5ea99]
+fridolin: [dryly] O centro está fechado. Agora vale avançar na ala do rei.
+
+[fridolin-k9d0fcca1]
+fridolin: [dryly] Dois peões da ala da dama atacam três. Sobra uma fraqueza.
+
+[fridolin-k77ac75b5]
+fridolin: [dryly] O contrajogo está na coluna semiaberta e perto do rei.
+
+[fridolin-k3c77491d]
+fridolin: [dryly] Atrás do muro se prepara o ataque ao rei.
+
+[fridolin-k53a1e4be]
+fridolin: [dryly] O muro tem um buraco no centro. Ali vai um cavalo.
+
+[fridolin-keccece04]
+fridolin: [dryly] Mais espaço significa manter as peças e abrir o centro na hora certa.
+
+[fridolin-k9f85aa36]
+fridolin: [dryly] Com pouco espaço, primeiro se trocam peças e depois se ataca o centro.
+
+[fridolin-ka0e8b1d3]
+fridolin: [dryly] No centro há uma casa de onde nenhum peão expulsa um cavalo.
+
+[fridolin-k8e85f2bf]
+fridolin: [dryly] A casa fraca só some quando o peão atrás dela pode avançar.
+
+[fridolin-kc37fcbcd]
+fridolin: [dryly] Dois peões lado a lado são fortes enquanto as torres estão atrás.
+
+[fridolin-k70d184e8]
+fridolin: [dryly] Dois peões sem vizinhos precisam de muita defesa. As torres pressionam.
+
+[fridolin-k6da84254]
+fridolin: [dryly] A pinça aguenta enquanto nenhum peão adversário puder avançar.
+
+[fridolin-k7e3b3e8b]
+fridolin: [dryly] Para sair do aperto, ajuda trocar, de preferência os cavalos.
+
+[fridolin-k35e3b73a]
+fridolin: [dryly] O ouriço espera. O avanço só vem quando todas as peças estão prontas.
+
+[fridolin-k430b2db8]
+fridolin: [dryly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
+
 [irina-kb31f6235]
 irina: [coolly] O que mudou o último lance?
 
@@ -3144,6 +3444,81 @@ irina: [coolly] Sólido. Agora, a análise.
 [irina-kfaa30104]
 zeigt: Isto era mais forte: #.
 irina: [coolly] Isto era mais forte.
+
+[irina-ka255c0f8]
+irina: [coolly] Repare nos peões.
+
+[irina-k5e51c44e]
+irina: [coolly] Primeiro arrumar as peças com calma, depois avançar no centro.
+
+[irina-k7cfd972e]
+irina: [coolly] Um contragolpe no centro atrapalha aqui qualquer plano calmo.
+
+[irina-kd90c8570]
+irina: [coolly] Uma coluna está aberta. Quem põe a torre ali primeiro manda.
+
+[irina-kd181b743]
+irina: [coolly] Na coluna aberta também precisa haver uma torre própria.
+
+[irina-k9039c6c5]
+irina: [coolly] A corrente mostra onde atacar: na ala do rei.
+
+[irina-k7c9a356d]
+irina: [coolly] Uma corrente de peões se ataca lá atrás, na base.
+
+[irina-ka623f0d3]
+irina: [coolly] O peão isolado do centro pede peças ativas e poucas trocas.
+
+[irina-k1f351cf6]
+irina: [coolly] Na frente do peão isolado vai um cavalo. Trocar também ajuda.
+
+[irina-kf93f5bc5]
+irina: [coolly] O centro está fechado. Agora vale a ala da dama, ali há mais espaço.
+
+[irina-k4ba9e931]
+irina: [coolly] O centro está fechado. Agora vale avançar na ala do rei.
+
+[irina-k66358589]
+irina: [coolly] Dois peões da ala da dama atacam três. Sobra uma fraqueza.
+
+[irina-k2e2c765d]
+irina: [coolly] O contrajogo está na coluna semiaberta e perto do rei.
+
+[irina-k9cd72c85]
+irina: [coolly] Atrás do muro se prepara o ataque ao rei.
+
+[irina-ke1bebb76]
+irina: [coolly] O muro tem um buraco no centro. Ali vai um cavalo.
+
+[irina-kea74229c]
+irina: [coolly] Mais espaço significa manter as peças e abrir o centro na hora certa.
+
+[irina-k906b190e]
+irina: [coolly] Com pouco espaço, primeiro se trocam peças e depois se ataca o centro.
+
+[irina-kc0326b3b]
+irina: [coolly] No centro há uma casa de onde nenhum peão expulsa um cavalo.
+
+[irina-k57945d27]
+irina: [coolly] A casa fraca só some quando o peão atrás dela pode avançar.
+
+[irina-k040dc075]
+irina: [coolly] Dois peões lado a lado são fortes enquanto as torres estão atrás.
+
+[irina-k10d3f2a0]
+irina: [coolly] Dois peões sem vizinhos precisam de muita defesa. As torres pressionam.
+
+[irina-k45368a5c]
+irina: [coolly] A pinça aguenta enquanto nenhum peão adversário puder avançar.
+
+[irina-k64bfcd63]
+irina: [coolly] Para sair do aperto, ajuda trocar, de preferência os cavalos.
+
+[irina-k96d949f2]
+irina: [coolly] O ouriço espera. O avanço só vem quando todas as peças estão prontas.
+
+[irina-k7b9ab5f0]
+irina: [coolly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
 
 [gustav-kfb1b70b0]
 gustav: [warmly] Sem posições para treinar. Você pode rever a partida lance a lance.

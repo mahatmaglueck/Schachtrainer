@@ -2276,6 +2276,81 @@ gustav: [warmly] Senti, questa avrebbe suonato meglio.
 zeigt: Credo che giocherei #. Ma non ne sono mai del tutto sicuro.
 gustav: [warmly] Credo che giocherei questa mossa. Ma non sono mai del tutto sicuro.
 
+[gustav-k7e66ae1c]
+gustav: [warmly] Ascolta, i pedoni ci raccontano qualcosa!
+
+[gustav-k52613083]
+gustav: [warmly] Prima sistemare con calma i pezzi, poi spingere al centro.
+
+[gustav-k42dacf7f]
+gustav: [warmly] Una controspinta al centro disturba qui ogni piano tranquillo.
+
+[gustav-ka96dba47]
+gustav: [warmly] Una colonna è aperta. Comanda chi ci mette per primo una torre.
+
+[gustav-kbb152046]
+gustav: [warmly] Sulla colonna aperta serve anche una torre propria.
+
+[gustav-k83160392]
+gustav: [warmly] La catena indica dove attaccare: sul lato di re.
+
+[gustav-kfbed86f6]
+gustav: [warmly] Una catena di pedoni si attacca in fondo, alla base.
+
+[gustav-k3ce6b420]
+gustav: [warmly] Il pedone isolato al centro vuole pezzi attivi e pochi cambi.
+
+[gustav-k2ceeec34]
+gustav: [warmly] Davanti al pedone isolato va un cavallo. Anche cambiare aiuta.
+
+[gustav-k5768e0bf]
+gustav: [warmly] Il centro è chiuso. Ora conta il lato di donna, lì c’è più spazio.
+
+[gustav-k3a6a669b]
+gustav: [warmly] Il centro è chiuso. Ora conviene spingere sul lato di re.
+
+[gustav-k8028558e]
+gustav: [warmly] Due pedoni sul lato di donna ne attaccano tre. Resta una debolezza.
+
+[gustav-ke44283c0]
+gustav: [warmly] Il controgioco è sulla colonna semiaperta e vicino al re.
+
+[gustav-kd43a6d07]
+gustav: [warmly] Dietro il muro si prepara l’attacco al re.
+
+[gustav-k733d1c79]
+gustav: [warmly] Il muro ha un buco al centro. Lì va un cavallo.
+
+[gustav-kcd4d3121]
+gustav: [warmly] Più spazio vuol dire tenere i pezzi e aprire il centro al momento giusto.
+
+[gustav-k1af6dea4]
+gustav: [warmly] Con poco spazio, prima si cambiano pezzi, poi si attacca il centro.
+
+[gustav-k180d9f91]
+gustav: [warmly] Al centro c’è una casa da cui nessun pedone scaccia un cavallo.
+
+[gustav-ka8c985bb]
+gustav: [warmly] La casa debole sparisce solo quando il pedone dietro può avanzare.
+
+[gustav-k3668d810]
+gustav: [warmly] Due pedoni affiancati sono forti finché le torri stanno dietro.
+
+[gustav-k0582fbca]
+gustav: [warmly] Due pedoni senza vicini chiedono molta difesa. Le torri fanno pressione.
+
+[gustav-k95f44b9a]
+gustav: [warmly] La morsa tiene finché nessun pedone avversario può avanzare.
+
+[gustav-k969cb4d5]
+gustav: [warmly] Per uscire dalla morsa aiuta cambiare, meglio i cavalli.
+
+[gustav-ka823e99a]
+gustav: [warmly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono pronti.
+
+[gustav-kbef200aa]
+gustav: [warmly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
+
 [erna-kebf1d9a9]
 erna: [warmly] Che cosa ha cambiato l’ultima mossa?
 
@@ -2491,6 +2566,81 @@ erna: [warmly] Guarda, tesoro, così si stava più comodi.
 zeigt: Prova #, tesoro.
 erna: [warmly] Prova questa mossa, tesoro.
 
+[erna-k15d1b529]
+erna: [warmly] Guarda, tesoro, che cosa fanno i pedoni.
+
+[erna-kfc09b8d1]
+erna: [warmly] Prima sistemare con calma i pezzi, poi spingere al centro.
+
+[erna-k02fcb685]
+erna: [warmly] Una controspinta al centro disturba qui ogni piano tranquillo.
+
+[erna-k58b03b0d]
+erna: [warmly] Una colonna è aperta. Comanda chi ci mette per primo una torre.
+
+[erna-k6bc7cb80]
+erna: [warmly] Sulla colonna aperta serve anche una torre propria.
+
+[erna-kcc4da700]
+erna: [warmly] La catena indica dove attaccare: sul lato di re.
+
+[erna-kffd8cb84]
+erna: [warmly] Una catena di pedoni si attacca in fondo, alla base.
+
+[erna-k10ebdbee]
+erna: [warmly] Il pedone isolato al centro vuole pezzi attivi e pochi cambi.
+
+[erna-kb7b9b006]
+erna: [warmly] Davanti al pedone isolato va un cavallo. Anche cambiare aiuta.
+
+[erna-ka5d22971]
+erna: [warmly] Il centro è chiuso. Ora conta il lato di donna, lì c’è più spazio.
+
+[erna-k0e6f0b79]
+erna: [warmly] Il centro è chiuso. Ora conviene spingere sul lato di re.
+
+[erna-k9bd88418]
+erna: [warmly] Due pedoni sul lato di donna ne attaccano tre. Resta una debolezza.
+
+[erna-kbfbb6246]
+erna: [warmly] Il controgioco è sulla colonna semiaperta e vicino al re.
+
+[erna-k6e215a99]
+erna: [warmly] Dietro il muro si prepara l’attacco al re.
+
+[erna-k24d16507]
+erna: [warmly] Il muro ha un buco al centro. Lì va un cavallo.
+
+[erna-k5c4f0e9f]
+erna: [warmly] Più spazio vuol dire tenere i pezzi e aprire il centro al momento giusto.
+
+[erna-k6b710e56]
+erna: [warmly] Con poco spazio, prima si cambiano pezzi, poi si attacca il centro.
+
+[erna-kc0b687cf]
+erna: [warmly] Al centro c’è una casa da cui nessun pedone scaccia un cavallo.
+
+[erna-kf06347f5]
+erna: [warmly] La casa debole sparisce solo quando il pedone dietro può avanzare.
+
+[erna-k6759249a]
+erna: [warmly] Due pedoni affiancati sono forti finché le torri stanno dietro.
+
+[erna-k942d5bfc]
+erna: [warmly] Due pedoni senza vicini chiedono molta difesa. Le torri fanno pressione.
+
+[erna-kc5cbc4fc]
+erna: [warmly] La morsa tiene finché nessun pedone avversario può avanzare.
+
+[erna-k779fb73f]
+erna: [warmly] Per uscire dalla morsa aiuta cambiare, meglio i cavalli.
+
+[erna-k6e502210]
+erna: [warmly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono pronti.
+
+[erna-k6822ccb4]
+erna: [warmly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
+
 [theo-k41184963]
 theo: [calmly] Che cosa ha cambiato l’ultima mossa?
 
@@ -2702,6 +2852,81 @@ theo: [calmly] Guarda, così avrebbe funzionato.
 [theo-k83d648f4]
 zeigt: Guarda #.
 theo: [calmly] Guarda questa mossa.
+
+[theo-ke3037fc1]
+theo: [calmly] Dai un’occhiata ai pedoni!
+
+[theo-kdbcf6ecb]
+theo: [calmly] Prima sistemare con calma i pezzi, poi spingere al centro.
+
+[theo-k8b996cc7]
+theo: [calmly] Una controspinta al centro disturba qui ogni piano tranquillo.
+
+[theo-k5b5304cf]
+theo: [calmly] Una colonna è aperta. Comanda chi ci mette per primo una torre.
+
+[theo-k6fa7efce]
+theo: [calmly] Sulla colonna aperta serve anche una torre propria.
+
+[theo-k8fa6456a]
+theo: [calmly] La catena indica dove attaccare: sul lato di re.
+
+[theo-k1ba3cd6e]
+theo: [calmly] Una catena di pedoni si attacca in fondo, alla base.
+
+[theo-k791100c8]
+theo: [calmly] Il pedone isolato al centro vuole pezzi attivi e pochi cambi.
+
+[theo-k33c3114c]
+theo: [calmly] Davanti al pedone isolato va un cavallo. Anche cambiare aiuta.
+
+[theo-ke89f1067]
+theo: [calmly] Il centro è chiuso. Ora conta il lato di donna, lì c’è più spazio.
+
+[theo-kae3841a3]
+theo: [calmly] Il centro è chiuso. Ora conviene spingere sul lato di re.
+
+[theo-kbbdf3236]
+theo: [calmly] Due pedoni sul lato di donna ne attaccano tre. Resta una debolezza.
+
+[theo-k403833f8]
+theo: [calmly] Il controgioco è sulla colonna semiaperta e vicino al re.
+
+[theo-k16421f9f]
+theo: [calmly] Dietro il muro si prepara l’attacco al re.
+
+[theo-k04d1bd31]
+theo: [calmly] Il muro ha un buco al centro. Lì va un cavallo.
+
+[theo-k286033a9]
+theo: [calmly] Più spazio vuol dire tenere i pezzi e aprire il centro al momento giusto.
+
+[theo-k435cc51c]
+theo: [calmly] Con poco spazio, prima si cambiano pezzi, poi si attacca il centro.
+
+[theo-k26a12219]
+theo: [calmly] Al centro c’è una casa da cui nessun pedone scaccia un cavallo.
+
+[theo-k33749e43]
+theo: [calmly] La casa debole sparisce solo quando il pedone dietro può avanzare.
+
+[theo-k36c3eb48]
+theo: [calmly] Due pedoni affiancati sono forti finché le torri stanno dietro.
+
+[theo-k4cd50a72]
+theo: [calmly] Due pedoni senza vicini chiedono molta difesa. Le torri fanno pressione.
+
+[theo-k2ebf6212]
+theo: [calmly] La morsa tiene finché nessun pedone avversario può avanzare.
+
+[theo-k4ddcd8cd]
+theo: [calmly] Per uscire dalla morsa aiuta cambiare, meglio i cavalli.
+
+[theo-k8614c762]
+theo: [calmly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono pronti.
+
+[theo-k3f3ffa22]
+theo: [calmly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
 
 [fridolin-k53bd9054]
 fridolin: [dryly] Che cosa ha cambiato l’ultima mossa?
@@ -2927,6 +3152,81 @@ fridolin: [dryly] Io avrei giocato altro, e a ragione.
 zeigt: E va bene, un aiuto: #. Altro no.
 fridolin: [dryly] Va bene, un suggerimento. Di più no.
 
+[fridolin-k852bdeae]
+fridolin: [dryly] Osservi i pedoni, prego.
+
+[fridolin-kafbd4118]
+fridolin: [dryly] Prima sistemare con calma i pezzi, poi spingere al centro.
+
+[fridolin-kf706d1d8]
+fridolin: [dryly] Una controspinta al centro disturba qui ogni piano tranquillo.
+
+[fridolin-k33381d90]
+fridolin: [dryly] Una colonna è aperta. Comanda chi ci mette per primo una torre.
+
+[fridolin-kddf0addf]
+fridolin: [dryly] Sulla colonna aperta serve anche una torre propria.
+
+[fridolin-k7bdd5ad5]
+fridolin: [dryly] La catena indica dove attaccare: sul lato di re.
+
+[fridolin-k4c3d186d]
+fridolin: [dryly] Una catena di pedoni si attacca in fondo, alla base.
+
+[fridolin-k3f16765d]
+fridolin: [dryly] Il pedone isolato al centro vuole pezzi attivi e pochi cambi.
+
+[fridolin-k87845c0f]
+fridolin: [dryly] Davanti al pedone isolato va un cavallo. Anche cambiare aiuta.
+
+[fridolin-kdb19a308]
+fridolin: [dryly] Il centro è chiuso. Ora conta il lato di donna, lì c’è più spazio.
+
+[fridolin-k78724584]
+fridolin: [dryly] Il centro è chiuso. Ora conviene spingere sul lato di re.
+
+[fridolin-k198b5aaf]
+fridolin: [dryly] Due pedoni sul lato di donna ne attaccano tre. Resta una debolezza.
+
+[fridolin-ke7adb8c7]
+fridolin: [dryly] Il controgioco è sulla colonna semiaperta e vicino al re.
+
+[fridolin-k5934e8ac]
+fridolin: [dryly] Dietro il muro si prepara l’attacco al re.
+
+[fridolin-k051a805a]
+fridolin: [dryly] Il muro ha un buco al centro. Lì va un cavallo.
+
+[fridolin-k3a8f328e]
+fridolin: [dryly] Più spazio vuol dire tenere i pezzi e aprire il centro al momento giusto.
+
+[fridolin-ke2dc87d5]
+fridolin: [dryly] Con poco spazio, prima si cambiano pezzi, poi si attacca il centro.
+
+[fridolin-ke00099da]
+fridolin: [dryly] Al centro c’è una casa da cui nessun pedone scaccia un cavallo.
+
+[fridolin-kcf6fc06a]
+fridolin: [dryly] La casa debole sparisce solo quando il pedone dietro può avanzare.
+
+[fridolin-kbf9e3dd3]
+fridolin: [dryly] Due pedoni affiancati sono forti finché le torri stanno dietro.
+
+[fridolin-kfa016c1d]
+fridolin: [dryly] Due pedoni senza vicini chiedono molta difesa. Le torri fanno pressione.
+
+[fridolin-ke6f04f45]
+fridolin: [dryly] La morsa tiene finché nessun pedone avversario può avanzare.
+
+[fridolin-k1683f4a2]
+fridolin: [dryly] Per uscire dalla morsa aiuta cambiare, meglio i cavalli.
+
+[fridolin-kdeb7dc43]
+fridolin: [dryly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono pronti.
+
+[fridolin-k45bd8d9d]
+fridolin: [dryly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
+
 [irina-k24f8670c]
 irina: [coolly] Che cosa ha cambiato l’ultima mossa?
 
@@ -3144,6 +3444,81 @@ irina: [coolly] Solido. E ora l’analisi.
 [irina-k4a9ed7f5]
 zeigt: Questa era più forte: #.
 irina: [coolly] Questa era più forte.
+
+[irina-k7816f948]
+irina: [coolly] Attenzione ai pedoni.
+
+[irina-ka839cf40]
+irina: [coolly] Prima sistemare con calma i pezzi, poi spingere al centro.
+
+[irina-k1f01dd20]
+irina: [coolly] Una controspinta al centro disturba qui ogni piano tranquillo.
+
+[irina-k029d78b8]
+irina: [coolly] Una colonna è aperta. Comanda chi ci mette per primo una torre.
+
+[irina-ke4894dc7]
+irina: [coolly] Sulla colonna aperta serve anche una torre propria.
+
+[irina-kb3e620cd]
+irina: [coolly] La catena indica dove attaccare: sul lato di re.
+
+[irina-kf1dcf725]
+irina: [coolly] Una catena di pedoni si attacca in fondo, alla base.
+
+[irina-k891fa1e5]
+irina: [coolly] Il pedone isolato al centro vuole pezzi attivi e pochi cambi.
+
+[irina-k73c006e7]
+irina: [coolly] Davanti al pedone isolato va un cavallo. Anche cambiare aiuta.
+
+[irina-kf41361d0]
+irina: [coolly] Il centro è chiuso. Ora conta il lato di donna, lì c’è più spazio.
+
+[irina-k6bd4074c]
+irina: [coolly] Il centro è chiuso. Ora conviene spingere sul lato di re.
+
+[irina-k64363ef7]
+irina: [coolly] Due pedoni sul lato di donna ne attaccano tre. Resta una debolezza.
+
+[irina-k2dbb93ff]
+irina: [coolly] Il controgioco è sulla colonna semiaperta e vicino al re.
+
+[irina-k1559b8e4]
+irina: [coolly] Dietro il muro si prepara l’attacco al re.
+
+[irina-k33027d52]
+irina: [coolly] Il muro ha un buco al centro. Lì va un cavallo.
+
+[irina-k27b255b6]
+irina: [coolly] Più spazio vuol dire tenere i pezzi e aprire il centro al momento giusto.
+
+[irina-kf1fe02ed]
+irina: [coolly] Con poco spazio, prima si cambiano pezzi, poi si attacca il centro.
+
+[irina-k97c41262]
+irina: [coolly] Al centro c’è una casa da cui nessun pedone scaccia un cavallo.
+
+[irina-k1dbf0372]
+irina: [coolly] La casa debole sparisce solo quando il pedone dietro può avanzare.
+
+[irina-kfe030dcb]
+irina: [coolly] Due pedoni affiancati sono forti finché le torri stanno dietro.
+
+[irina-ke8ff4c85]
+irina: [coolly] Due pedoni senza vicini chiedono molta difesa. Le torri fanno pressione.
+
+[irina-k9c59183d]
+irina: [coolly] La morsa tiene finché nessun pedone avversario può avanzare.
+
+[irina-kd7e8c1fa]
+irina: [coolly] Per uscire dalla morsa aiuta cambiare, meglio i cavalli.
+
+[irina-k2d02ab0b]
+irina: [coolly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono pronti.
+
+[irina-kd3920875]
+irina: [coolly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
 
 [gustav-k9125e9bd]
 gustav: [warmly] Nessuna posizione da allenare. Puoi rivedere la partita mossa per mossa.

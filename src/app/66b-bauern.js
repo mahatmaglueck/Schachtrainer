@@ -47,6 +47,8 @@ const BS = [
     skill: 45,
   },
 ].sort((a, b) => a.lv - b.lv);
+// Schwache Bauern (s: 1), gefüllt in 66g-bauernplan.js. Dieselbe Seite, aber ohne Großmeisterpartien und ohne Abfrage.
+const BSW = [];
 const BS_HELD = 10;
 function bsFind(fen) {
   const own = new Set(),
@@ -150,7 +152,7 @@ function bsHeld(g) {
     }),
   ]);
 }
-const bsOf = k => BS.find(b => b.k === k);
+const bsOf = k => [...BS, ...BSW].find(b => b.k === k);
 // Als Bild nur die Bauern: Genau darum geht es, und die Karte ist nicht zu verwechseln.
 const bsArt = k => ({ fen: bsOf(k).fen.replace(/[^p\d/]/gi, '1') + ' w - - 0 1' });
 // Nach der Partie merken, wie oft und mit welchem Ergebnis. Grundlage für „In deinen Botpartien“.
@@ -185,13 +187,14 @@ function bsPage(back = T('sub.openings')) {
   const w = hjPage(
     'bsW',
     esc(T('bs.t')),
-    `<p class="hint">${esc(T('bs.why'))}</p>${[1, 2, 3]
+    `<p class="hint">${esc(T('bs.why'))}</p>${[1, 2, 3, ...BSW.slice(0, 1).map(b => b.lv)]
       .map(
         lv =>
-          `<h3 class="bsLv">${esc(T('bs.l' + lv))}</h3><ul class="miList bsList">${BS.filter(b => b.lv === lv)
+          `<h3 class="bsLv">${esc(T('bs.l' + lv))}</h3><ul class="miList bsList">${[...BS, ...BSW]
+            .filter(b => b.lv === lv)
             .map(
               b =>
-                `<li>${tdArt(bsArt(b.k))}<div><h3>${esc(T('bs.' + b.k))}</h3><small>${esc(T('bs.from', { o: trRaw(b.o || REP[b.rep].line.name) }))}</small>${bsMine(b.k) ? `<small>${esc(bsMine(b.k))}</small>` : ''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan') + ': ' + T('bs.' + b.k))}">${esc(T('bs.plan'))}</button></li>`,
+                `<li>${tdArt(bsArt(b.k))}<div><h3>${esc(T('bs.' + b.k))}</h3>${b.s ? '' : `<small>${esc(T('bs.from', { o: trRaw(b.o || REP[b.rep].line.name) }))}</small>`}${bsMine(b.k) ? `<small>${esc(bsMine(b.k))}</small>` : ''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan') + ': ' + T('bs.' + b.k))}">${esc(T('bs.plan'))}</button></li>`,
             )
             .join('')}</ul>`,
       )
@@ -221,6 +224,7 @@ async function bsOpen(k, { back = T('bs.t'), home = null, done = null } = {}) {
     TR.back = { td: 'bauern', y: 0 };
     hat ? ixUeben(k) : trainingLaunch({ go: () => lpFree(b.skill, true) });
   };
+  if (b.s) return;
   lwRead(k);
   const r = await bsLoad(k),
     el = w.querySelector('#bsGm');

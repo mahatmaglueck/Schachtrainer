@@ -7,8 +7,8 @@ test('Bauernschwächen gelten für die eigene Farbe',()=>{
  const f=(p,my)=>app.ixSchwach(p+' w - - 0 1',my),dreh=p=>p.split('/').reverse().map(r=>[...r].map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join('')).join('/')
  for(const [p,w,b] of [
   ['4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3','',''],                 // Grundstellung
-  ['4k3/ppp2ppp/4p3/8/3P4/8/PP3PPP/4K3','i',''],               // Isolani
-  ['4k3/ppp2ppp/8/8/8/2P5/P1P2PPP/4K3','di',''],               // Doppelbauer, dazu a2 und c2/c3 allein
+  ['4k3/ppp2ppp/4p3/8/3P4/8/PP3PPP/4K3','in',''],              // Isolani, drei Inseln gegen zwei
+  ['4k3/ppp2ppp/8/8/8/2P5/P1P2PPP/4K3','din',''],              // Doppelbauer, dazu a2 und c2/c3 allein
   ['4k3/8/8/8/8/8/P7/4K3','if',''],                            // Freibauer
  ]){assert.equal(f(p,'w'),w,p);assert.equal(f(p,'b'),b,p);assert.equal(f(dreh(p),'b'),w,'gespiegelt '+p)}
  assert.equal(f('4k3/ppp2ppp/3p4/4p3/4P3/2N5/PPP2PPP/4K3','b'),'','c- und b-Bauer können d6 noch decken')

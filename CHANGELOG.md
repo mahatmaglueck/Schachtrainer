@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.53 – 2026-12-31
+
+- **Der Plan schon während der Partie**: Steht in einer Partie gegen den Computer eine der zwölf Bauernstrukturen fest, sagt dein Trainer einmal in einem Satz, worauf es jetzt ankommt. Er nennt keinen Zug. In Partien gegen Menschen und in Prüfungen bleibt er still.
+- **Schwache Bauern**: Doppelbauer, vereinzelter Bauer, rückständiger Bauer, Freibauer und Bauerninseln haben jetzt eine eigene Seite mit Plänen für beide Seiten, unter „Trainieren“ bei den Bauernstrukturen.
+- **Tipp aus deinen Partien**: Verlierst du in drei deiner letzten 20 Partien so einen Bauern, steht er auf „Heute“ und führt zum Plan und zu deinen eigenen Stellungen. Ältere Partien werden dafür nach und nach neu eingeordnet, solange die App offen ist.
+
 ## 1.95.52 – 2026-12-31
 
 - **Minispiele nur mit Brett und Trainer**: Spielt dein elektronisches Brett mit, zeigt das Handy jetzt auch in Minispielen nur noch das Gespräch: was der Trainer sagt, wer dran ist, den Stand und die gewürfelte Figur. Das geht in 17 Spielen, auch zu zweit. „Brett zeigen“ unter „Mehr“ holt das Brett zurück.

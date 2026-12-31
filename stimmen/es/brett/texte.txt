@@ -2276,6 +2276,81 @@ gustav: [warmly] Escucha, esto habría sonado mejor.
 zeigt: Creo que yo jugaría #. Pero nunca estoy del todo seguro.
 gustav: [warmly] Creo que yo jugaría esto. Pero nunca estoy del todo seguro.
 
+[gustav-k0e091748]
+gustav: [warmly] ¡Escucha, los peones nos cuentan algo!
+
+[gustav-k9d13b328]
+gustav: [warmly] Primero ordenar las piezas con calma, luego avanzar en el centro.
+
+[gustav-k40df4811]
+gustav: [warmly] Un contragolpe en el centro estorba aquí cualquier plan tranquilo.
+
+[gustav-ka555e068]
+gustav: [warmly] Hay una columna abierta. Manda quien pone allí primero una torre.
+
+[gustav-k8d343723]
+gustav: [warmly] En la columna abierta también hace falta una torre propia.
+
+[gustav-kfb3f2cb3]
+gustav: [warmly] La cadena señala dónde atacar: en el flanco de rey.
+
+[gustav-k76475981]
+gustav: [warmly] Una cadena de peones se ataca por detrás, en su base.
+
+[gustav-k42e08926]
+gustav: [warmly] El peón aislado del centro pide piezas activas y pocos cambios.
+
+[gustav-k0c11428f]
+gustav: [warmly] Delante del peón aislado va un caballo. Cambiar piezas también ayuda.
+
+[gustav-kcab131a9]
+gustav: [warmly] El centro está cerrado. Ahora cuenta el flanco de dama, allí hay más espacio.
+
+[gustav-k49eeeae2]
+gustav: [warmly] El centro está cerrado. Ahora conviene avanzar en el flanco de rey.
+
+[gustav-k5b0f5446]
+gustav: [warmly] Dos peones del flanco de dama atacan a tres. Queda una debilidad.
+
+[gustav-k20157a9e]
+gustav: [warmly] El contrajuego está en la columna semiabierta y junto al rey.
+
+[gustav-k05b3c8f1]
+gustav: [warmly] Tras el muro se prepara el ataque al rey.
+
+[gustav-k212d354d]
+gustav: [warmly] El muro tiene un hueco en el centro. Ahí va un caballo.
+
+[gustav-k7bdc3070]
+gustav: [warmly] Más espacio significa conservar piezas y abrir el centro en su momento.
+
+[gustav-k59379df4]
+gustav: [warmly] Con poco espacio, primero se cambian piezas y luego se ataca el centro.
+
+[gustav-kde6e5b55]
+gustav: [warmly] En el centro hay una casilla de la que ningún peón echa a un caballo.
+
+[gustav-k3f0d251f]
+gustav: [warmly] La casilla débil solo desaparece cuando el peón de atrás puede avanzar.
+
+[gustav-kfea1d5a4]
+gustav: [warmly] Dos peones juntos son fuertes mientras las torres estén detrás.
+
+[gustav-kea953078]
+gustav: [warmly] Dos peones sin vecinos necesitan mucha defensa. Las torres presionan.
+
+[gustav-kdb20f158]
+gustav: [warmly] La pinza aguanta mientras ningún peón rival pueda avanzar.
+
+[gustav-k67268b73]
+gustav: [warmly] Para salir del encierro ayuda cambiar, mejor los caballos.
+
+[gustav-k738ec0e8]
+gustav: [warmly] El erizo espera. El avance llega cuando todas las piezas están listas.
+
+[gustav-kefee174a]
+gustav: [warmly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
+
 [erna-k1900cc2a]
 erna: [warmly] ¿Qué cambió la última jugada?
 
@@ -2491,6 +2566,81 @@ erna: [warmly] Mira, cariño, así habrías estado más a gusto.
 zeigt: Prueba #, cariño.
 erna: [warmly] Prueba esta jugada, cariño.
 
+[erna-ke2751f89]
+erna: [warmly] Mira, cariño, lo que hacen los peones.
+
+[erna-k70aa59fa]
+erna: [warmly] Primero ordenar las piezas con calma, luego avanzar en el centro.
+
+[erna-k62bf16c3]
+erna: [warmly] Un contragolpe en el centro estorba aquí cualquier plan tranquilo.
+
+[erna-kdff871d6]
+erna: [warmly] Hay una columna abierta. Manda quien pone allí primero una torre.
+
+[erna-k56751015]
+erna: [warmly] En la columna abierta también hace falta una torre propia.
+
+[erna-kd9ded339]
+erna: [warmly] La cadena señala dónde atacar: en el flanco de rey.
+
+[erna-k84b220b7]
+erna: [warmly] Una cadena de peones se ataca por detrás, en su base.
+
+[erna-k44adc9c8]
+erna: [warmly] El peón aislado del centro pide piezas activas y pocos cambios.
+
+[erna-k8572933d]
+erna: [warmly] Delante del peón aislado va un caballo. Cambiar piezas también ayuda.
+
+[erna-k7dbee957]
+erna: [warmly] El centro está cerrado. Ahora cuenta el flanco de dama, allí hay más espacio.
+
+[erna-kdbb78f0c]
+erna: [warmly] El centro está cerrado. Ahora conviene avanzar en el flanco de rey.
+
+[erna-k1810a884]
+erna: [warmly] Dos peones del flanco de dama atacan a tres. Queda una debilidad.
+
+[erna-kc872f6f8]
+erna: [warmly] El contrajuego está en la columna semiabierta y junto al rey.
+
+[erna-k1377cdff]
+erna: [warmly] Tras el muro se prepara el ataque al rey.
+
+[erna-kc5d76f5f]
+erna: [warmly] El muro tiene un hueco en el centro. Ahí va un caballo.
+
+[erna-k2b1cf826]
+erna: [warmly] Más espacio significa conservar piezas y abrir el centro en su momento.
+
+[erna-k36e4765a]
+erna: [warmly] Con poco espacio, primero se cambian piezas y luego se ataca el centro.
+
+[erna-k65e3e753]
+erna: [warmly] En el centro hay una casilla de la que ningún peón echa a un caballo.
+
+[erna-kfc76bc5d]
+erna: [warmly] La casilla débil solo desaparece cuando el peón de atrás puede avanzar.
+
+[erna-k48cc321e]
+erna: [warmly] Dos peones juntos son fuertes mientras las torres estén detrás.
+
+[erna-k73fc8372]
+erna: [warmly] Dos peones sin vecinos necesitan mucha defensa. Las torres presionan.
+
+[erna-kc9d1b57a]
+erna: [warmly] La pinza aguanta mientras ningún peón rival pueda avanzar.
+
+[erna-k3d990625]
+erna: [warmly] Para salir del encierro ayuda cambiar, mejor los caballos.
+
+[erna-k32288102]
+erna: [warmly] El erizo espera. El avance llega cuando todas las piezas están listas.
+
+[erna-ka6d259a0]
+erna: [warmly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
+
 [theo-k0b1bde38]
 theo: [calmly] ¿Qué cambió la última jugada?
 
@@ -2702,6 +2852,81 @@ theo: [calmly] Mira, así habría funcionado.
 [theo-kc8ad3ea9]
 zeigt: Mira #.
 theo: [calmly] Mira esta jugada.
+
+[theo-kc4cf3b38]
+theo: [calmly] ¡Mira los peones!
+
+[theo-ka60c4490]
+theo: [calmly] Primero ordenar las piezas con calma, luego avanzar en el centro.
+
+[theo-kfd555079]
+theo: [calmly] Un contragolpe en el centro estorba aquí cualquier plan tranquilo.
+
+[theo-k7549e640]
+theo: [calmly] Hay una columna abierta. Manda quien pone allí primero una torre.
+
+[theo-k7713deab]
+theo: [calmly] En la columna abierta también hace falta una torre propia.
+
+[theo-kf063bc1b]
+theo: [calmly] La cadena señala dónde atacar: en el flanco de rey.
+
+[theo-k1cdebef9]
+theo: [calmly] Una cadena de peones se ataca por detrás, en su base.
+
+[theo-kc4f4f5ce]
+theo: [calmly] El peón aislado del centro pide piezas activas y pocos cambios.
+
+[theo-k34a6a837]
+theo: [calmly] Delante del peón aislado va un caballo. Cambiar piezas también ayuda.
+
+[theo-kddb88231]
+theo: [calmly] El centro está cerrado. Ahora cuenta el flanco de dama, allí hay más espacio.
+
+[theo-k546c1c5a]
+theo: [calmly] El centro está cerrado. Ahora conviene avanzar en el flanco de rey.
+
+[theo-kd518699e]
+theo: [calmly] Dos peones del flanco de dama atacan a tres. Queda una debilidad.
+
+[theo-kf0a28026]
+theo: [calmly] El contrajuego está en la columna semiabierta y junto al rey.
+
+[theo-k4d722509]
+theo: [calmly] Tras el muro se prepara el ataque al rey.
+
+[theo-k23a42265]
+theo: [calmly] El muro tiene un hueco en el centro. Ahí va un caballo.
+
+[theo-k8bd547f8]
+theo: [calmly] Más espacio significa conservar piezas y abrir el centro en su momento.
+
+[theo-kc976661c]
+theo: [calmly] Con poco espacio, primero se cambian piezas y luego se ataca el centro.
+
+[theo-k0471374d]
+theo: [calmly] En el centro hay una casilla de la que ningún peón echa a un caballo.
+
+[theo-kca93d867]
+theo: [calmly] La casilla débil solo desaparece cuando el peón de atrás puede avanzar.
+
+[theo-k1b8e580c]
+theo: [calmly] Dos peones juntos son fuertes mientras las torres estén detrás.
+
+[theo-k60237120]
+theo: [calmly] Dos peones sin vecinos necesitan mucha defensa. Las torres presionan.
+
+[theo-k519d79e0]
+theo: [calmly] La pinza aguanta mientras ningún peón rival pueda avanzar.
+
+[theo-k304bca7b]
+theo: [calmly] Para salir del encierro ayuda cambiar, mejor los caballos.
+
+[theo-kad1bcc80]
+theo: [calmly] El erizo espera. El avance llega cuando todas las piezas están listas.
+
+[theo-k304a9112]
+theo: [calmly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
 
 [fridolin-kf152a41d]
 fridolin: [dryly] ¿Qué cambió la última jugada?
@@ -2927,6 +3152,81 @@ fridolin: [dryly] Yo habría jugado otra cosa, y con motivo.
 zeigt: Está bien, una pista: #. Nada más.
 fridolin: [dryly] Está bien, una pista. Nada más.
 
+[fridolin-kf12ad321]
+fridolin: [dryly] Observe los peones, por favor.
+
+[fridolin-k3d2a1dd1]
+fridolin: [dryly] Primero ordenar las piezas con calma, luego avanzar en el centro.
+
+[fridolin-k62460434]
+fridolin: [dryly] Un contragolpe en el centro estorba aquí cualquier plan tranquilo.
+
+[fridolin-kb3c03a4b]
+fridolin: [dryly] Hay una columna abierta. Manda quien pone allí primero una torre.
+
+[fridolin-k4b5993c2]
+fridolin: [dryly] En la columna abierta también hace falta una torre propia.
+
+[fridolin-k89bc8a02]
+fridolin: [dryly] La cadena señala dónde atacar: en el flanco de rey.
+
+[fridolin-kcc9d37be]
+fridolin: [dryly] Una cadena de peones se ataca por detrás, en su base.
+
+[fridolin-k7a7bc055]
+fridolin: [dryly] El peón aislado del centro pide piezas activas y pocos cambios.
+
+[fridolin-ka88d90e2]
+fridolin: [dryly] Delante del peón aislado va un caballo. Cambiar piezas también ayuda.
+
+[fridolin-kade8c84a]
+fridolin: [dryly] El centro está cerrado. Ahora cuenta el flanco de dama, allí hay más espacio.
+
+[fridolin-k63cad4e9]
+fridolin: [dryly] El centro está cerrado. Ahora conviene avanzar en el flanco de rey.
+
+[fridolin-k9f658a4b]
+fridolin: [dryly] Dos peones del flanco de dama atacan a tres. Queda una debilidad.
+
+[fridolin-kdee1be91]
+fridolin: [dryly] El contrajuego está en la columna semiabierta y junto al rey.
+
+[fridolin-k1a218ee0]
+fridolin: [dryly] Tras el muro se prepara el ataque al rey.
+
+[fridolin-k637dc7c2]
+fridolin: [dryly] El muro tiene un hueco en el centro. Ahí va un caballo.
+
+[fridolin-k8176bc67]
+fridolin: [dryly] Más espacio significa conservar piezas y abrir el centro en su momento.
+
+[fridolin-kf5ef92bd]
+fridolin: [dryly] Con poco espacio, primero se cambian piezas y luego se ataca el centro.
+
+[fridolin-k06fb6eb0]
+fridolin: [dryly] En el centro hay una casilla de la que ningún peón echa a un caballo.
+
+[fridolin-kb4f50430]
+fridolin: [dryly] La casilla débil solo desaparece cuando el peón de atrás puede avanzar.
+
+[fridolin-k55e64139]
+fridolin: [dryly] Dos peones juntos son fuertes mientras las torres estén detrás.
+
+[fridolin-kf5f1d2c9]
+fridolin: [dryly] Dos peones sin vecinos necesitan mucha defensa. Las torres presionan.
+
+[fridolin-k930eb1df]
+fridolin: [dryly] La pinza aguanta mientras ningún peón rival pueda avanzar.
+
+[fridolin-kc05be44c]
+fridolin: [dryly] Para salir del encierro ayuda cambiar, mejor los caballos.
+
+[fridolin-k4b11ffc5]
+fridolin: [dryly] El erizo espera. El avance llega cuando todas las piezas están listas.
+
+[fridolin-k10c940f7]
+fridolin: [dryly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
+
 [irina-ka85c9915]
 irina: [coolly] ¿Qué cambió la última jugada?
 
@@ -3144,6 +3444,81 @@ irina: [coolly] Sólido. Ahora, el análisis.
 [irina-kcdbd8d39]
 zeigt: Esto era más fuerte: #.
 irina: [coolly] Esto era más fuerte.
+
+[irina-k939934fd]
+irina: [coolly] Fíjate en los peones.
+
+[irina-kef6a8099]
+irina: [coolly] Primero ordenar las piezas con calma, luego avanzar en el centro.
+
+[irina-k93a404bc]
+irina: [coolly] Un contragolpe en el centro estorba aquí cualquier plan tranquilo.
+
+[irina-k8ff979e3]
+irina: [coolly] Hay una columna abierta. Manda quien pone allí primero una torre.
+
+[irina-k0c8cd06a]
+irina: [coolly] En la columna abierta también hace falta una torre propia.
+
+[irina-k5eb02cca]
+irina: [coolly] La cadena señala dónde atacar: en el flanco de rey.
+
+[irina-k7c47ed36]
+irina: [coolly] Una cadena de peones se ataca por detrás, en su base.
+
+[irina-k4020c83d]
+irina: [coolly] El peón aislado del centro pide piezas activas y pocos cambios.
+
+[irina-ka392e18a]
+irina: [coolly] Delante del peón aislado va un caballo. Cambiar piezas también ayuda.
+
+[irina-k2babfbd2]
+irina: [coolly] El centro está cerrado. Ahora cuenta el flanco de dama, allí hay más espacio.
+
+[irina-k6989ae41]
+irina: [coolly] El centro está cerrado. Ahora conviene avanzar en el flanco de rey.
+
+[irina-ka489a263]
+irina: [coolly] Dos peones del flanco de dama atacan a tres. Queda una debilidad.
+
+[irina-k75677f59]
+irina: [coolly] El contrajuego está en la columna semiabierta y junto al rey.
+
+[irina-k88403d38]
+irina: [coolly] Tras el muro se prepara el ataque al rey.
+
+[irina-k3568b7ba]
+irina: [coolly] El muro tiene un hueco en el centro. Ahí va un caballo.
+
+[irina-kc34e80cf]
+irina: [coolly] Más espacio significa conservar piezas y abrir el centro en su momento.
+
+[irina-k9e5bd685]
+irina: [coolly] Con poco espacio, primero se cambian piezas y luego se ataca el centro.
+
+[irina-kbfb2fb88]
+irina: [coolly] En el centro hay una casilla de la que ningún peón echa a un caballo.
+
+[irina-ka6f0fb98]
+irina: [coolly] La casilla débil solo desaparece cuando el peón de atrás puede avanzar.
+
+[irina-k94050f61]
+irina: [coolly] Dos peones juntos son fuertes mientras las torres estén detrás.
+
+[irina-k9e043851]
+irina: [coolly] Dos peones sin vecinos necesitan mucha defensa. Las torres presionan.
+
+[irina-k066c2b27]
+irina: [coolly] La pinza aguanta mientras ningún peón rival pueda avanzar.
+
+[irina-k02e85874]
+irina: [coolly] Para salir del encierro ayuda cambiar, mejor los caballos.
+
+[irina-k5209979d]
+irina: [coolly] El erizo espera. El avance llega cuando todas las piezas están listas.
+
+[irina-k6fb436ff]
+irina: [coolly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
 
 [gustav-k8e4cb354]
 gustav: [warmly] No hay posiciones para practicar. Puedes repasar la partida jugada a jugada.

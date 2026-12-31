@@ -2270,6 +2270,81 @@ gustav: [warmly] 聞いてごらん、こっちのほうがいい音だ。
 zeigt: わしなら # を指したかな。でも、いつも自信はないんだ。
 gustav: [warmly] わしならこの手を指すかな。でも、いつも自信はないんじゃが。
 
+[gustav-k0ad3b35d]
+gustav: [warmly] ほれ、ポーンが何か語っておるぞ！
+
+[gustav-kb974f2a7]
+gustav: [warmly] まず駒を落ち着いて並べ、それから中央を突く。
+
+[gustav-k90d98a25]
+gustav: [warmly] 中央での反撃が、落ち着いた陣形を乱す。
+
+[gustav-ka82a0881]
+gustav: [warmly] 1つの列が開いている。先にルークを置いた方が主導権を握る。
+
+[gustav-k9c78e5d3]
+gustav: [warmly] 開いた列には自分のルークも必要だ。
+
+[gustav-ka3ed9893]
+gustav: [warmly] ポーンの鎖が攻める方向を示している。キングサイドだ。
+
+[gustav-k96b5daf4]
+gustav: [warmly] ポーンの鎖は、いちばん後ろの根元を攻める。
+
+[gustav-kac02b511]
+gustav: [warmly] 中央の孤立したポーンには、働く駒と少ない交換が必要だ。
+
+[gustav-k4324a075]
+gustav: [warmly] 孤立したポーンの前にはナイトを。交換も有効だ。
+
+[gustav-k51c11007]
+gustav: [warmly] 中央は閉じた。今はクイーンサイド、そちらが広い。
+
+[gustav-k8f95de35]
+gustav: [warmly] 中央は閉じた。今はキングサイドを突く価値がある。
+
+[gustav-k70807d73]
+gustav: [warmly] クイーンサイドの2つのポーンが3つを攻める。あとに弱点が残る。
+
+[gustav-k7f938fef]
+gustav: [warmly] 反撃の場は、半開きの列とキングの近くにある。
+
+[gustav-k893cfc6f]
+gustav: [warmly] 壁の後ろで、キングへの攻撃を整える。
+
+[gustav-kd235ffa9]
+gustav: [warmly] 壁の中央に穴がある。そこにはナイトを。
+
+[gustav-k7a622eaa]
+gustav: [warmly] 広い側は駒を残し、好機に中央を開く。
+
+[gustav-k5e1bebbb]
+gustav: [warmly] 狭い側は駒を交換し、それから中央を攻める。
+
+[gustav-k631aa12d]
+gustav: [warmly] 中央に、ポーンではナイトを追い払えないマスがある。
+
+[gustav-k326b356e]
+gustav: [warmly] 後ろのポーンが突けるようになって初めて、弱いマスは消える。
+
+[gustav-kda6e0c86]
+gustav: [warmly] 並んだ2つのポーンは、ルークが後ろにいる限り強い。
+
+[gustav-kb6f3d55f]
+gustav: [warmly] 隣のいない2つのポーンは守りに手がかかる。ルークで圧力を。
+
+[gustav-kb1501862]
+gustav: [warmly] 相手のポーンが突けない限り、締めつけは続く。
+
+[gustav-k33a3b942]
+gustav: [warmly] 窮屈なときは交換が助けになる。ナイトが最適だ。
+
+[gustav-k50463b27]
+gustav: [warmly] ハリネズミは待つ。突くのは、すべての駒が整ってからだ。
+
+[gustav-kfd0e3bae]
+gustav: [warmly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
+
 [erna-k9a611673]
 erna: [warmly] 最後の一手で何が変わった？
 
@@ -2479,6 +2554,81 @@ erna: [warmly] ほらね、こっちのほうが落ち着いたのよ。
 zeigt: # を試してごらん。
 erna: [warmly] この手を試してごらん。
 
+[erna-kf375ac1f]
+erna: [warmly] ほら、ポーンが何をしているか見てごらん。
+
+[erna-k34621f95]
+erna: [warmly] まず駒を落ち着いて並べ、それから中央を突く。
+
+[erna-k186300ff]
+erna: [warmly] 中央での反撃が、落ち着いた陣形を乱す。
+
+[erna-kce22085f]
+erna: [warmly] 1つの列が開いている。先にルークを置いた方が主導権を握る。
+
+[erna-k31671499]
+erna: [warmly] 開いた列には自分のルークも必要だ。
+
+[erna-k25b34109]
+erna: [warmly] ポーンの鎖が攻める方向を示している。キングサイドだ。
+
+[erna-k370b01a2]
+erna: [warmly] ポーンの鎖は、いちばん後ろの根元を攻める。
+
+[erna-k63e121bf]
+erna: [warmly] 中央の孤立したポーンには、働く駒と少ない交換が必要だ。
+
+[erna-k21df3197]
+erna: [warmly] 孤立したポーンの前にはナイトを。交換も有効だ。
+
+[erna-k1f0a969d]
+erna: [warmly] 中央は閉じた。今はクイーンサイド、そちらが広い。
+
+[erna-k88619983]
+erna: [warmly] 中央は閉じた。今はキングサイドを突く価値がある。
+
+[erna-k43f7e93d]
+erna: [warmly] クイーンサイドの2つのポーンが3つを攻める。あとに弱点が残る。
+
+[erna-kb032493d]
+erna: [warmly] 反撃の場は、半開きの列とキングの近くにある。
+
+[erna-kb05b5c6d]
+erna: [warmly] 壁の後ろで、キングへの攻撃を整える。
+
+[erna-k682803fb]
+erna: [warmly] 壁の中央に穴がある。そこにはナイトを。
+
+[erna-k15657e48]
+erna: [warmly] 広い側は駒を残し、好機に中央を開く。
+
+[erna-k912c3ef9]
+erna: [warmly] 狭い側は駒を交換し、それから中央を攻める。
+
+[erna-kb3d486e3]
+erna: [warmly] 中央に、ポーンではナイトを追い払えないマスがある。
+
+[erna-k45d48ae0]
+erna: [warmly] 後ろのポーンが突けるようになって初めて、弱いマスは消える。
+
+[erna-ke49228d0]
+erna: [warmly] 並んだ2つのポーンは、ルークが後ろにいる限り強い。
+
+[erna-k5b7db4ed]
+erna: [warmly] 隣のいない2つのポーンは守りに手がかかる。ルークで圧力を。
+
+[erna-k147af02c]
+erna: [warmly] 相手のポーンが突けない限り、締めつけは続く。
+
+[erna-kda2cf838]
+erna: [warmly] 窮屈なときは交換が助けになる。ナイトが最適だ。
+
+[erna-k0ecbd3d9]
+erna: [warmly] ハリネズミは待つ。突くのは、すべての駒が整ってからだ。
+
+[erna-ka041cf14]
+erna: [warmly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
+
 [theo-kb49acad9]
 theo: [calmly] 最後の一手で何が変わった？
 
@@ -2684,6 +2834,81 @@ theo: [calmly] ほら、こうすればよかったんだ。
 [theo-k7881c6fb]
 zeigt: # を見てごらん。
 theo: [calmly] この手を見てごらん。
+
+[theo-k7f0171fd]
+theo: [calmly] ポーンを見てごらん！
+
+[theo-kb839006f]
+theo: [calmly] まず駒を落ち着いて並べ、それから中央を突く。
+
+[theo-kad988c8d]
+theo: [calmly] 中央での反撃が、落ち着いた陣形を乱す。
+
+[theo-kc039d2b9]
+theo: [calmly] 1つの列が開いている。先にルークを置いた方が主導権を握る。
+
+[theo-k054588ab]
+theo: [calmly] 開いた列には自分のルークも必要だ。
+
+[theo-ka4e0fdbb]
+theo: [calmly] ポーンの鎖が攻める方向を示している。キングサイドだ。
+
+[theo-kb2dd646c]
+theo: [calmly] ポーンの鎖は、いちばん後ろの根元を攻める。
+
+[theo-k599a1f09]
+theo: [calmly] 中央の孤立したポーンには、働く駒と少ない交換が必要だ。
+
+[theo-k3ab5eabd]
+theo: [calmly] 孤立したポーンの前にはナイトを。交換も有効だ。
+
+[theo-k6bf046bf]
+theo: [calmly] 中央は閉じた。今はクイーンサイド、そちらが広い。
+
+[theo-kdfc5f68d]
+theo: [calmly] 中央は閉じた。今はキングサイドを突く価値がある。
+
+[theo-k3fd3653b]
+theo: [calmly] クイーンサイドの2つのポーンが3つを攻める。あとに弱点が残る。
+
+[theo-kb9df0bb7]
+theo: [calmly] 反撃の場は、半開きの列とキングの近くにある。
+
+[theo-k04660b67]
+theo: [calmly] 壁の後ろで、キングへの攻撃を整える。
+
+[theo-kf99f16a1]
+theo: [calmly] 壁の中央に穴がある。そこにはナイトを。
+
+[theo-k09731852]
+theo: [calmly] 広い側は駒を残し、好機に中央を開く。
+
+[theo-ke7f753a3]
+theo: [calmly] 狭い側は駒を交換し、それから中央を攻める。
+
+[theo-k734271e5]
+theo: [calmly] 中央に、ポーンではナイトを追い払えないマスがある。
+
+[theo-k28a06326]
+theo: [calmly] 後ろのポーンが突けるようになって初めて、弱いマスは消える。
+
+[theo-kf82ddb6e]
+theo: [calmly] 並んだ2つのポーンは、ルークが後ろにいる限り強い。
+
+[theo-kd2bca947]
+theo: [calmly] 隣のいない2つのポーンは守りに手がかかる。ルークで圧力を。
+
+[theo-ka49b2d1a]
+theo: [calmly] 相手のポーンが突けない限り、締めつけは続く。
+
+[theo-k85e9650a]
+theo: [calmly] 窮屈なときは交換が助けになる。ナイトが最適だ。
+
+[theo-k1731864f]
+theo: [calmly] ハリネズミは待つ。突くのは、すべての駒が整ってからだ。
+
+[theo-k98875f26]
+theo: [calmly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
 
 [fridolin-ka42cf78a]
 fridolin: [dryly] 最後の一手で何が変わりましたか？
@@ -2909,6 +3134,81 @@ fridolin: [dryly] 私なら別の手を選びます。理由もあります。
 zeigt: よろしい、ヒントを一つ：#。それ以上はありません。
 fridolin: [dryly] よろしい、ヒントを一つ。それ以上はありません。
 
+[fridolin-k6a710509]
+fridolin: [dryly] ポーンにご注目ください。
+
+[fridolin-kf3446c98]
+fridolin: [dryly] まず駒を落ち着いて並べ、それから中央を突く。
+
+[fridolin-kb5131f4c]
+fridolin: [dryly] 中央での反撃が、落ち着いた陣形を乱す。
+
+[fridolin-k57fa5328]
+fridolin: [dryly] 1つの列が開いている。先にルークを置いた方が主導権を握る。
+
+[fridolin-k7bb64aa6]
+fridolin: [dryly] 開いた列には自分のルークも必要だ。
+
+[fridolin-k0912ce20]
+fridolin: [dryly] ポーンの鎖が攻める方向を示している。キングサイドだ。
+
+[fridolin-k978d158d]
+fridolin: [dryly] ポーンの鎖は、いちばん後ろの根元を攻める。
+
+[fridolin-k6da31268]
+fridolin: [dryly] 中央の孤立したポーンには、働く駒と少ない交換が必要だ。
+
+[fridolin-kaaa80bbc]
+fridolin: [dryly] 孤立したポーンの前にはナイトを。交換も有効だ。
+
+[fridolin-k3a1874ac]
+fridolin: [dryly] 中央は閉じた。今はクイーンサイド、そちらが広い。
+
+[fridolin-ke30de6f6]
+fridolin: [dryly] 中央は閉じた。今はキングサイドを突く価値がある。
+
+[fridolin-ka631b212]
+fridolin: [dryly] クイーンサイドの2つのポーンが3つを攻める。あとに弱点が残る。
+
+[fridolin-kfcb024a0]
+fridolin: [dryly] 反撃の場は、半開きの列とキングの近くにある。
+
+[fridolin-ka9299ac8]
+fridolin: [dryly] 壁の後ろで、キングへの攻撃を整える。
+
+[fridolin-k51a20d40]
+fridolin: [dryly] 壁の中央に穴がある。そこにはナイトを。
+
+[fridolin-kc31ae7d1]
+fridolin: [dryly] 広い側は駒を残し、好機に中央を開く。
+
+[fridolin-ke46d2f22]
+fridolin: [dryly] 狭い側は駒を交換し、それから中央を攻める。
+
+[fridolin-kfc4ead4c]
+fridolin: [dryly] 中央に、ポーンではナイトを追い払えないマスがある。
+
+[fridolin-k524a982f]
+fridolin: [dryly] 後ろのポーンが突けるようになって初めて、弱いマスは消える。
+
+[fridolin-k990d3dcb]
+fridolin: [dryly] 並んだ2つのポーンは、ルークが後ろにいる限り強い。
+
+[fridolin-k9ec927da]
+fridolin: [dryly] 隣のいない2つのポーンは守りに手がかかる。ルークで圧力を。
+
+[fridolin-kb295b971]
+fridolin: [dryly] 相手のポーンが突けない限り、締めつけは続く。
+
+[fridolin-ke13cf49f]
+fridolin: [dryly] 窮屈なときは交換が助けになる。ナイトが最適だ。
+
+[fridolin-k650d9846]
+fridolin: [dryly] ハリネズミは待つ。突くのは、すべての駒が整ってからだ。
+
+[fridolin-k888627a7]
+fridolin: [dryly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
+
 [irina-k23f09fe8]
 irina: [coolly] 最後の一手で何が変わった？
 
@@ -3120,6 +3420,81 @@ irina: [coolly] 堅実だ。次は分析。
 [irina-k2a8101b1]
 zeigt: こちらが強い：#。
 irina: [coolly] こちらが強い。
+
+[irina-k7e3f80b5]
+irina: [coolly] ポーンに注目。
+
+[irina-k4f31e4c0]
+irina: [coolly] まず駒を落ち着いて並べ、それから中央を突く。
+
+[irina-kc121da34]
+irina: [coolly] 中央での反撃が、落ち着いた陣形を乱す。
+
+[irina-k8717aea0]
+irina: [coolly] 1つの列が開いている。先にルークを置いた方が主導権を握る。
+
+[irina-k52b6dc1e]
+irina: [coolly] 開いた列には自分のルークも必要だ。
+
+[irina-k591cb4c8]
+irina: [coolly] ポーンの鎖が攻める方向を示している。キングサイドだ。
+
+[irina-k01647445]
+irina: [coolly] ポーンの鎖は、いちばん後ろの根元を攻める。
+
+[irina-kb8c97100]
+irina: [coolly] 中央の孤立したポーンには、働く駒と少ない交換が必要だ。
+
+[irina-kdf8d0204]
+irina: [coolly] 孤立したポーンの前にはナイトを。交換も有効だ。
+
+[irina-k2bc2df64]
+irina: [coolly] 中央は閉じた。今はクイーンサイド、そちらが広い。
+
+[irina-kbc00f6ee]
+irina: [coolly] 中央は閉じた。今はキングサイドを突く価値がある。
+
+[irina-ke4a1a9fa]
+irina: [coolly] クイーンサイドの2つのポーンが3つを攻める。あとに弱点が残る。
+
+[irina-kda931b48]
+irina: [coolly] 反撃の場は、半開きの列とキングの近くにある。
+
+[irina-k5304b3e0]
+irina: [coolly] 壁の後ろで、キングへの攻撃を整える。
+
+[irina-k77c2d438]
+irina: [coolly] 壁の中央に穴がある。そこにはナイトを。
+
+[irina-kb301e739]
+irina: [coolly] 広い側は駒を残し、好機に中央を開く。
+
+[irina-kd11b958a]
+irina: [coolly] 狭い側は駒を交換し、それから中央を攻める。
+
+[irina-k567f22e4]
+irina: [coolly] 中央に、ポーンではナイトを追い払えないマスがある。
+
+[irina-ka6c540a7]
+irina: [coolly] 後ろのポーンが突けるようになって初めて、弱いマスは消える。
+
+[irina-k27e4dc93]
+irina: [coolly] 並んだ2つのポーンは、ルークが後ろにいる限り強い。
+
+[irina-k3b6c3fe2]
+irina: [coolly] 隣のいない2つのポーンは守りに手がかかる。ルークで圧力を。
+
+[irina-k64d15229]
+irina: [coolly] 相手のポーンが突けない限り、締めつけは続く。
+
+[irina-kd3f91187]
+irina: [coolly] 窮屈なときは交換が助けになる。ナイトが最適だ。
+
+[irina-kf1d7ffee]
+irina: [coolly] ハリネズミは待つ。突くのは、すべての駒が整ってからだ。
+
+[irina-k17e9867f]
+irina: [coolly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
 
 [gustav-k92c09431]
 gustav: [warmly] 練習に適した局面はありません。一手ずつ振り返れます。
