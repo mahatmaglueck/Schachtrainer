@@ -115,7 +115,7 @@ module.exports=async function today(browser,out){
    // Revanche: ablehnen räumt die Karte weg, annehmen führt zum Start
    await home();await mehr('rival').click();await p.locator('[data-rvno]').click();assert.equal(await row('rival').count(),0);assert.ok(await p.locator('#tdgo').isVisible())
    await p.evaluate(()=>{delete HJ.s.riv.kai.no;tdListPaint()});await mehr('rival').click();await p.locator('[data-rvyes]').click()
-   assert.deepEqual(await p.evaluate(()=>new Promise(r=>setTimeout(()=>r([view,prKey,rvBonus('kai'),document.activeElement.dataset.pract]),50))),['spiel','kai',200,'play'])
+   assert.deepEqual(await p.evaluate(()=>new Promise(r=>setTimeout(()=>r([view,prKey,rvLive('kai'),rvBonus('kai'),document.activeElement.dataset.pract]),50))),['spiel','kai',true,0,'play'],'Angenommen, aber ohne Sprung in der Stärke (#351)')
    // Fenster breiter oder schmaler gezogen: Aus dem Feed werden Bildkacheln und umgekehrt, jede Meldung bleibt genau einmal da
    if(width===390&&theme==='light'){await home();const n=await p.locator('.tdRow').count();for(const[w,feed]of[[1280,0],[390,1]]){await p.setViewportSize({width:w,height:844});await p.waitForFunction(f=>document.querySelectorAll('#tdFeed').length===f,feed);assert.equal(await p.locator('.tdRow').count(),n);assert.equal(await p.locator('#tdgo').count(),1)}}
    // 5 · Neu für dich: Karte statt Fenster, „Später“ räumt sie weg
