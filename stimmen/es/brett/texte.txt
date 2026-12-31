@@ -10447,6 +10447,90 @@ gustav: La torre está bien. Muévela de un lado a otro por la 6.ª fila hasta q
 [gustav-k93ad79fa]
 gustav: El peón está en la 6.ª fila y ya no protege a su rey de los jaques. Lleva la torre muy atrás y da jaques desde allí.
 
+[gustav-kf3bf9aff]
+gustav: ¿Qué peón puede avanzar todavía sin que lo capturen?
+
+[gustav-k7598fd6b]
+gustav: Frena al peón más avanzado: pon el tuyo justo delante. O acerca tu rey.
+
+[gustav-k35ac9227]
+gustav: Ahora tu peón sujeta a los dos. Tu rey tiene tiempo: no dejes pasar al otro rey.
+
+[gustav-k81150f14]
+gustav: Ahora solo decide un peón. Captúralo o pon tu rey delante.
+
+[gustav-k70ca4a6e]
+gustav: ¿De qué color es la esquina a la que llega el peón? ¿La alcanza el alfil?
+
+[gustav-k89067602]
+gustav: Corre a la esquina donde el peón quiere coronar. De ahí este alfil no puede echarte.
+
+[gustav-kee361086]
+gustav: Has llegado a tiempo. Quédate en la esquina y muévete solo entre ella y las casillas vecinas.
+
+[gustav-k0f2236e8]
+gustav: El peón está justo delante. Captúralo si nadie lo defiende. Si no, quédate en la esquina: en el peor caso será ahogado.
+
+[gustav-k3f47dec9]
+gustav: ¿Quién llega primero? ¿Y qué casillas alcanza desde allí tu nueva dama?
+
+[gustav-k51ca338e]
+gustav: Primero acerca tu segundo peón. Entre los dos pasarán.
+
+[gustav-k568a09bd]
+gustav: No captures, avanza. Desde la esquina tu nueva dama ataca la casilla donde el otro quiere coronar.
+
+[gustav-k190167aa]
+gustav: Tu peón tiene vía libre. Corre y no mires atrás.
+
+[gustav-k63d6fbbb]
+gustav: Si capturan uno de tus peones, ¿qué columna queda libre?
+
+[gustav-k4e8ada9b]
+gustav: Sacrifica el peón del centro. Lo capturen como lo capturen, al lado se abre un camino.
+
+[gustav-k6e13afcf]
+gustav: Mira desde qué lado capturaron. Por el otro lado avanza ahora el siguiente peón.
+
+[gustav-k8e0f1250]
+gustav: Un peón tiene vía libre. Adelante, el otro rey está demasiado lejos.
+
+[gustav-k76e8a5bc]
+gustav: ¿Cuántas casillas hay entre los reyes y a quién le toca?
+
+[gustav-k1f0363c4]
+gustav: Cuenta las casillas entre los reyes. Tras tu jugada el número debe ser impar, en la misma columna o desplazado a un lado.
+
+[gustav-k635dc068]
+gustav: Ponte enfrente, con una casilla en medio. El otro rey tiene que apartarse y tú pasas por el lado libre.
+
+[gustav-k7e3b5bef]
+gustav: Has pasado. Captura el peón y luego lleva el tuyo a la meta.
+
+[gustav-k990baa5e]
+gustav: ¿Dónde debe estar el otro rey cuando llegue tu peón? ¿Cuántos pasos faltan?
+
+[gustav-kc8356aff]
+gustav: ¿Un paso o dos? Cuando tu peón llegue a la 6.ª fila, el otro rey debe estar en la esquina.
+
+[gustav-k2d9b3dee]
+gustav: Ahora el ritmo es bueno. Tu rey se queda quieto y el peón avanza paso a paso.
+
+[gustav-k3b098bd4]
+gustav: Tu peón ha llegado. Si el rival captura, captura tú también. Después tu último peón corre hasta el final.
+
+[gustav-kcd20c58b]
+gustav: ¿Adónde irá después el otro rey, y podrás colocarte bien entonces?
+
+[gustav-k17e9a82f]
+gustav: No corras hacia el otro rey. Mantén la distancia, desde la esquina si hace falta, con un número impar de casillas en medio.
+
+[gustav-kc4a39746]
+gustav: Ponte justo enfrente, con una casilla en medio. Así el rey blanco no llega a tu peón.
+
+[gustav-k42d208e1]
+gustav: Los peones se han cambiado. Quédate delante del último peón blanco y vuelve a ponerte frente al rey.
+
 [gustav-k9a1dd587]
 zeigt: Tras # se escapa la victoria.
 gustav: Con eso se pierde la victoria.
@@ -13204,6 +13288,90 @@ erna: La torre está bien. Muévela de un lado a otro por la 6.ª fila hasta que
 
 [erna-kd91c2e28]
 erna: El peón está en la 6.ª fila y ya no protege a su rey de los jaques. Lleva la torre muy atrás y da jaques desde allí.
+
+[erna-k10d9977d]
+erna: ¿Qué peón puede avanzar todavía sin que lo capturen?
+
+[erna-k79288779]
+erna: Frena al peón más avanzado: pon el tuyo justo delante. O acerca tu rey.
+
+[erna-k9f897925]
+erna: Ahora tu peón sujeta a los dos. Tu rey tiene tiempo: no dejes pasar al otro rey.
+
+[erna-k1e16f012]
+erna: Ahora solo decide un peón. Captúralo o pon tu rey delante.
+
+[erna-k6a08cc60]
+erna: ¿De qué color es la esquina a la que llega el peón? ¿La alcanza el alfil?
+
+[erna-k86eb459c]
+erna: Corre a la esquina donde el peón quiere coronar. De ahí este alfil no puede echarte.
+
+[erna-kc9305c6c]
+erna: Has llegado a tiempo. Quédate en la esquina y muévete solo entre ella y las casillas vecinas.
+
+[erna-k7f2c054e]
+erna: El peón está justo delante. Captúralo si nadie lo defiende. Si no, quédate en la esquina: en el peor caso será ahogado.
+
+[erna-k96cba2a3]
+erna: ¿Quién llega primero? ¿Y qué casillas alcanza desde allí tu nueva dama?
+
+[erna-kac239ab0]
+erna: Primero acerca tu segundo peón. Entre los dos pasarán.
+
+[erna-k36f6e76b]
+erna: No captures, avanza. Desde la esquina tu nueva dama ataca la casilla donde el otro quiere coronar.
+
+[erna-k1541d778]
+erna: Tu peón tiene vía libre. Corre y no mires atrás.
+
+[erna-k6fbe31b5]
+erna: Si capturan uno de tus peones, ¿qué columna queda libre?
+
+[erna-k1de81371]
+erna: Sacrifica el peón del centro. Lo capturen como lo capturen, al lado se abre un camino.
+
+[erna-k6847f2d9]
+erna: Mira desde qué lado capturaron. Por el otro lado avanza ahora el siguiente peón.
+
+[erna-k6690a4be]
+erna: Un peón tiene vía libre. Adelante, el otro rey está demasiado lejos.
+
+[erna-k7ff6b1a6]
+erna: ¿Cuántas casillas hay entre los reyes y a quién le toca?
+
+[erna-k6b4a23e2]
+erna: Cuenta las casillas entre los reyes. Tras tu jugada el número debe ser impar, en la misma columna o desplazado a un lado.
+
+[erna-kfce05c8a]
+erna: Ponte enfrente, con una casilla en medio. El otro rey tiene que apartarse y tú pasas por el lado libre.
+
+[erna-k86469b31]
+erna: Has pasado. Captura el peón y luego lleva el tuyo a la meta.
+
+[erna-k5b824a50]
+erna: ¿Dónde debe estar el otro rey cuando llegue tu peón? ¿Cuántos pasos faltan?
+
+[erna-kc9f50669]
+erna: ¿Un paso o dos? Cuando tu peón llegue a la 6.ª fila, el otro rey debe estar en la esquina.
+
+[erna-k9aad5aa8]
+erna: Ahora el ritmo es bueno. Tu rey se queda quieto y el peón avanza paso a paso.
+
+[erna-kebac6e1e]
+erna: Tu peón ha llegado. Si el rival captura, captura tú también. Después tu último peón corre hasta el final.
+
+[erna-kc5bd2fd1]
+erna: ¿Adónde irá después el otro rey, y podrás colocarte bien entonces?
+
+[erna-kf860c515]
+erna: No corras hacia el otro rey. Mantén la distancia, desde la esquina si hace falta, con un número impar de casillas en medio.
+
+[erna-k7dc9d3c0]
+erna: Ponte justo enfrente, con una casilla en medio. Así el rey blanco no llega a tu peón.
+
+[erna-kfc3723f7]
+erna: Los peones se han cambiado. Quédate delante del último peón blanco y vuelve a ponerte frente al rey.
 
 [erna-k0fb6bdad]
 zeigt: Tras # se escapa la victoria.
@@ -15963,6 +16131,90 @@ theo: La torre está bien. Muévela de un lado a otro por la 6.ª fila hasta que
 [theo-ke1586062]
 theo: El peón está en la 6.ª fila y ya no protege a su rey de los jaques. Lleva la torre muy atrás y da jaques desde allí.
 
+[theo-k90e56cc7]
+theo: ¿Qué peón puede avanzar todavía sin que lo capturen?
+
+[theo-k40d186e3]
+theo: Frena al peón más avanzado: pon el tuyo justo delante. O acerca tu rey.
+
+[theo-k2e5f247f]
+theo: Ahora tu peón sujeta a los dos. Tu rey tiene tiempo: no dejes pasar al otro rey.
+
+[theo-k08c19fbc]
+theo: Ahora solo decide un peón. Captúralo o pon tu rey delante.
+
+[theo-kdf301cb6]
+theo: ¿De qué color es la esquina a la que llega el peón? ¿La alcanza el alfil?
+
+[theo-k8e7f303a]
+theo: Corre a la esquina donde el peón quiere coronar. De ahí este alfil no puede echarte.
+
+[theo-ka1124a6e]
+theo: Has llegado a tiempo. Quédate en la esquina y muévete solo entre ella y las casillas vecinas.
+
+[theo-k1ea95a80]
+theo: El peón está justo delante. Captúralo si nadie lo defiende. Si no, quédate en la esquina: en el peor caso será ahogado.
+
+[theo-ke1cc8131]
+theo: ¿Quién llega primero? ¿Y qué casillas alcanza desde allí tu nueva dama?
+
+[theo-kad95a396]
+theo: Primero acerca tu segundo peón. Entre los dos pasarán.
+
+[theo-k9c5e06c5]
+theo: No captures, avanza. Desde la esquina tu nueva dama ataca la casilla donde el otro quiere coronar.
+
+[theo-k3857c092]
+theo: Tu peón tiene vía libre. Corre y no mires atrás.
+
+[theo-k36a34513]
+theo: Si capturan uno de tus peones, ¿qué columna queda libre?
+
+[theo-ke6069193]
+theo: Sacrifica el peón del centro. Lo capturen como lo capturen, al lado se abre un camino.
+
+[theo-k2181b1d7]
+theo: Mira desde qué lado capturaron. Por el otro lado avanza ahora el siguiente peón.
+
+[theo-k2e6279f8]
+theo: Un peón tiene vía libre. Adelante, el otro rey está demasiado lejos.
+
+[theo-k0cf393e4]
+theo: ¿Cuántas casillas hay entre los reyes y a quién le toca?
+
+[theo-k01aec7bc]
+theo: Cuenta las casillas entre los reyes. Tras tu jugada el número debe ser impar, en la misma columna o desplazado a un lado.
+
+[theo-k3f75b290]
+theo: Ponte enfrente, con una casilla en medio. El otro rey tiene que apartarse y tú pasas por el lado libre.
+
+[theo-k0d616417]
+theo: Has pasado. Captura el peón y luego lleva el tuyo a la meta.
+
+[theo-ka48f2fc6]
+theo: ¿Dónde debe estar el otro rey cuando llegue tu peón? ¿Cuántos pasos faltan?
+
+[theo-k754c99e7]
+theo: ¿Un paso o dos? Cuando tu peón llegue a la 6.ª fila, el otro rey debe estar en la esquina.
+
+[theo-ke16eb6a6]
+theo: Ahora el ritmo es bueno. Tu rey se queda quieto y el peón avanza paso a paso.
+
+[theo-k679d6c6c]
+theo: Tu peón ha llegado. Si el rival captura, captura tú también. Después tu último peón corre hasta el final.
+
+[theo-k06c4ef33]
+theo: ¿Adónde irá después el otro rey, y podrás colocarte bien entonces?
+
+[theo-k1dc1aa27]
+theo: No corras hacia el otro rey. Mantén la distancia, desde la esquina si hace falta, con un número impar de casillas en medio.
+
+[theo-kbb44cfee]
+theo: Ponte justo enfrente, con una casilla en medio. Así el rey blanco no llega a tu peón.
+
+[theo-ke2ee9759]
+theo: Los peones se han cambiado. Quédate delante del último peón blanco y vuelve a ponerte frente al rey.
+
 [theo-k5b8099df]
 zeigt: Tras # se escapa la victoria.
 theo: Con eso se pierde la victoria.
@@ -18721,6 +18973,90 @@ fridolin: La torre está bien. Muévela de un lado a otro por la 6.ª fila hasta
 [fridolin-kb0d25cfb]
 fridolin: El peón está en la 6.ª fila y ya no protege a su rey de los jaques. Lleva la torre muy atrás y da jaques desde allí.
 
+[fridolin-ke081e9f4]
+fridolin: ¿Qué peón puede avanzar todavía sin que lo capturen?
+
+[fridolin-k4a4a0f92]
+fridolin: Frena al peón más avanzado: pon el tuyo justo delante. O acerca tu rey.
+
+[fridolin-k2b661bfa]
+fridolin: Ahora tu peón sujeta a los dos. Tu rey tiene tiempo: no dejes pasar al otro rey.
+
+[fridolin-k6b788193]
+fridolin: Ahora solo decide un peón. Captúralo o pon tu rey delante.
+
+[fridolin-k4338966f]
+fridolin: ¿De qué color es la esquina a la que llega el peón? ¿La alcanza el alfil?
+
+[fridolin-k6d1bd875]
+fridolin: Corre a la esquina donde el peón quiere coronar. De ahí este alfil no puede echarte.
+
+[fridolin-kb5622c2b]
+fridolin: Has llegado a tiempo. Quédate en la esquina y muévete solo entre ella y las casillas vecinas.
+
+[fridolin-k50c51573]
+fridolin: El peón está justo delante. Captúralo si nadie lo defiende. Si no, quédate en la esquina: en el peor caso será ahogado.
+
+[fridolin-kfdfd903a]
+fridolin: ¿Quién llega primero? ¿Y qué casillas alcanza desde allí tu nueva dama?
+
+[fridolin-kf64c49bd]
+fridolin: Primero acerca tu segundo peón. Entre los dos pasarán.
+
+[fridolin-k3b9ab1f6]
+fridolin: No captures, avanza. Desde la esquina tu nueva dama ataca la casilla donde el otro quiere coronar.
+
+[fridolin-kca2bbb3b]
+fridolin: Tu peón tiene vía libre. Corre y no mires atrás.
+
+[fridolin-k701baafc]
+fridolin: Si capturan uno de tus peones, ¿qué columna queda libre?
+
+[fridolin-k2fdd3152]
+fridolin: Sacrifica el peón del centro. Lo capturen como lo capturen, al lado se abre un camino.
+
+[fridolin-k7df427b6]
+fridolin: Mira desde qué lado capturaron. Por el otro lado avanza ahora el siguiente peón.
+
+[fridolin-k97a3fcfd]
+fridolin: Un peón tiene vía libre. Adelante, el otro rey está demasiado lejos.
+
+[fridolin-ke04ee841]
+fridolin: ¿Cuántas casillas hay entre los reyes y a quién le toca?
+
+[fridolin-k8598ab77]
+fridolin: Cuenta las casillas entre los reyes. Tras tu jugada el número debe ser impar, en la misma columna o desplazado a un lado.
+
+[fridolin-k54037a63]
+fridolin: Ponte enfrente, con una casilla en medio. El otro rey tiene que apartarse y tú pasas por el lado libre.
+
+[fridolin-k9d14897e]
+fridolin: Has pasado. Captura el peón y luego lleva el tuyo a la meta.
+
+[fridolin-kd033abed]
+fridolin: ¿Dónde debe estar el otro rey cuando llegue tu peón? ¿Cuántos pasos faltan?
+
+[fridolin-k6f7c2922]
+fridolin: ¿Un paso o dos? Cuando tu peón llegue a la 6.ª fila, el otro rey debe estar en la esquina.
+
+[fridolin-k2c2e68e5]
+fridolin: Ahora el ritmo es bueno. Tu rey se queda quieto y el peón avanza paso a paso.
+
+[fridolin-k632e19dd]
+fridolin: Tu peón ha llegado. Si el rival captura, captura tú también. Después tu último peón corre hasta el final.
+
+[fridolin-k9e290522]
+fridolin: ¿Adónde irá después el otro rey, y podrás colocarte bien entonces?
+
+[fridolin-kc680d796]
+fridolin: No corras hacia el otro rey. Mantén la distancia, desde la esquina si hace falta, con un número impar de casillas en medio.
+
+[fridolin-k2f0003c3]
+fridolin: Ponte justo enfrente, con una casilla en medio. Así el rey blanco no llega a tu peón.
+
+[fridolin-k826e7068]
+fridolin: Los peones se han cambiado. Quédate delante del último peón blanco y vuelve a ponerte frente al rey.
+
 [fridolin-k8ab83c36]
 zeigt: Tras # se escapa la victoria.
 fridolin: Con eso se pierde la victoria.
@@ -21478,6 +21814,90 @@ irina: La torre está bien. Muévela de un lado a otro por la 6.ª fila hasta qu
 
 [irina-k549000a3]
 irina: El peón está en la 6.ª fila y ya no protege a su rey de los jaques. Lleva la torre muy atrás y da jaques desde allí.
+
+[irina-k1a6e9b1c]
+irina: ¿Qué peón puede avanzar todavía sin que lo capturen?
+
+[irina-k8fa1100a]
+irina: Frena al peón más avanzado: pon el tuyo justo delante. O acerca tu rey.
+
+[irina-k04c117b2]
+irina: Ahora tu peón sujeta a los dos. Tu rey tiene tiempo: no dejes pasar al otro rey.
+
+[irina-k3f60161b]
+irina: Ahora solo decide un peón. Captúralo o pon tu rey delante.
+
+[irina-kab76ec17]
+irina: ¿De qué color es la esquina a la que llega el peón? ¿La alcanza el alfil?
+
+[irina-k73111f0d]
+irina: Corre a la esquina donde el peón quiere coronar. De ahí este alfil no puede echarte.
+
+[irina-k8004d053]
+irina: Has llegado a tiempo. Quédate en la esquina y muévete solo entre ella y las casillas vecinas.
+
+[irina-k03ef548b]
+irina: El peón está justo delante. Captúralo si nadie lo defiende. Si no, quédate en la esquina: en el peor caso será ahogado.
+
+[irina-k9f474e62]
+irina: ¿Quién llega primero? ¿Y qué casillas alcanza desde allí tu nueva dama?
+
+[irina-kee7b4965]
+irina: Primero acerca tu segundo peón. Entre los dos pasarán.
+
+[irina-ked1c1dbe]
+irina: No captures, avanza. Desde la esquina tu nueva dama ataca la casilla donde el otro quiere coronar.
+
+[irina-kae24f043]
+irina: Tu peón tiene vía libre. Corre y no mires atrás.
+
+[irina-k378375b4]
+irina: Si capturan uno de tus peones, ¿qué columna queda libre?
+
+[irina-ke0a6610a]
+irina: Sacrifica el peón del centro. Lo capturen como lo capturen, al lado se abre un camino.
+
+[irina-k0654e6fe]
+irina: Mira desde qué lado capturaron. Por el otro lado avanza ahora el siguiente peón.
+
+[irina-kf064fc05]
+irina: Un peón tiene vía libre. Adelante, el otro rey está demasiado lejos.
+
+[irina-k9b27e909]
+irina: ¿Cuántas casillas hay entre los reyes y a quién le toca?
+
+[irina-kf00cdeef]
+irina: Cuenta las casillas entre los reyes. Tras tu jugada el número debe ser impar, en la misma columna o desplazado a un lado.
+
+[irina-k0f7ecf2b]
+irina: Ponte enfrente, con una casilla en medio. El otro rey tiene que apartarse y tú pasas por el lado libre.
+
+[irina-k9528cb66]
+irina: Has pasado. Captura el peón y luego lleva el tuyo a la meta.
+
+[irina-k9a24bc35]
+irina: ¿Dónde debe estar el otro rey cuando llegue tu peón? ¿Cuántos pasos faltan?
+
+[irina-kc74d5c8a]
+irina: ¿Un paso o dos? Cuando tu peón llegue a la 6.ª fila, el otro rey debe estar en la esquina.
+
+[irina-k82f7d59d]
+irina: Ahora el ritmo es bueno. Tu rey se queda quieto y el peón avanza paso a paso.
+
+[irina-ke61020d5]
+irina: Tu peón ha llegado. Si el rival captura, captura tú también. Después tu último peón corre hasta el final.
+
+[irina-ke2c94f6a]
+irina: ¿Adónde irá después el otro rey, y podrás colocarte bien entonces?
+
+[irina-kd712db2e]
+irina: No corras hacia el otro rey. Mantén la distancia, desde la esquina si hace falta, con un número impar de casillas en medio.
+
+[irina-kdc35e26b]
+irina: Ponte justo enfrente, con una casilla en medio. Así el rey blanco no llega a tu peón.
+
+[irina-k89bb9960]
+irina: Los peones se han cambiado. Quédate delante del último peón blanco y vuelve a ponerte frente al rey.
 
 [irina-k61e3b40e]
 zeigt: Tras # se escapa la victoria.

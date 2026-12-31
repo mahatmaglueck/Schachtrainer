@@ -76,7 +76,9 @@ module.exports=async function ursache(browser,out){
   // 3 · Ältere Partien bekommen ihre Ursachen nebenher, ohne neue Bewertung. Im Profil steht das Muster.
   (async()=>{const s=await seite(390),{p}=s;await p.waitForFunction(()=>!!PRF.wecker);await p.evaluate(()=>PRF.wecker());await p.waitForFunction(()=>PRF.ohne.size===1&&!!PRF.wecker)
    assert.deepEqual(s.puts.map(b=>Object.keys(b)),[['summary']]);assert.deepEqual([s.g.summary.blun,s.g.summary.why.e.map(e=>[e.p,e.c,e.t])],[2,[[6,'rush',2],[14,'miss',20]]])
-   await p.evaluate(()=>{const why={v:1,e:[{p:6,k:'blun',c:'miss',by:'b'}]};TV.data={games:[1,2,3,4,5].map(id=>({id,played_at:1790000000+id,my_color:'w',result:'0-1',source:'app',summary:{blun:1,why:id<4?why:{v:1,e:[]}}})),tac:{n:0,themes:{}},srv:{}};setView('coach');tvDevelopment()})
+   // Die Trainerseite holt dieselben Zahlen noch einmal vom Server. Beide müssen gleich sein, sonst gewinnt, wer zuletzt kommt.
+   const why={v:1,e:[{p:6,k:'blun',c:'miss',by:'b'}]},daten={games:[1,2,3,4,5].map(id=>({id,played_at:1790000000+id,my_color:'w',result:'0-1',source:'app',summary:{blun:1,why:id<4?why:{v:1,e:[]}}})),tac:{n:0,themes:{}},srv:{}}
+   await p.route('**/api/insights',r=>r.fulfill({json:daten}));await p.evaluate(d=>{TV.data=d;setView('coach');tvDevelopment()},daten)
    assert.equal(await p.locator('#uwThema').textContent(),'Übersehen · In 3 von 5 Partien. Meist war es ein Läufer.')
    assert.deepEqual(s.errors,[]);await p.close()})(),
  ])

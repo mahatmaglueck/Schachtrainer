@@ -69,7 +69,7 @@ async function one(browser,out,hero,width,height,theme,lang){
   // Nach einer Pause wartet auch mit Lernzeit genau die eine Stellung, die der Hinweis verspricht
   assert.ok(await p.evaluate(async()=>{await bellGo('pause');const r=view==='training'&&!!$('bellPractice');bellPractice=null;goTab('heute');return r}))
   // 3 · Endspiele nach Stärke. Ist alles frisch gelöst, macht das Endspiel Platz, statt täglich Dame gegen König zu bringen.
-  const day=n=>p.evaluate(n=>hjToday(n),n),d1=await day(1),d8=await day(8),solved=d=>Object.fromEntries(['kqk','krk','krrk','kpk','kpkd','lucena','philidor'].map(k=>[k,{help:false,day:d,n:1}]))
+  const day=n=>p.evaluate(n=>hjToday(n),n),d1=await day(1),d8=await day(8),alle=await p.evaluate(()=>ENDG.map(e=>e.id)),solved=d=>Object.fromEntries(alle.map(k=>[k,{help:false,day:d,n:1}]))
   assert.ok(!(await tasks(p,[1],solved(d1))).some(t=>t.startsWith('end')));assert.deepEqual((await tasks(p,[1],solved(d8))).filter(t=>t.startsWith('end')),['end:kpk'])
   assert.equal(await p.evaluate(()=>{HJ.s.elo=2100;ls.set('ot-endg','{}');const e=endNext();HJ.s.elo=1600;return e.id}),'lucena')
   // 4 · Karten: Mit belegter Stärke kein Anfängerstoff, ohne Angabe schon

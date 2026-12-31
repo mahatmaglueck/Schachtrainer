@@ -70,6 +70,90 @@ const ENDG = [
     lim: 30,
     more: ['4k3/8/8/4PK2/8/8/r7/7R b - - 0 1', '3k4/8/7r/3PK3/8/8/8/R7 b - - 0 1', '2k5/8/8/1KP5/8/8/7r/R7 b - - 0 1'],
   },
+  // Aus docs/schachwissen.md, Themen 1 bis 8. Gewonnen wird immer mit Weiß, Remis hält Schwarz, deshalb sind manche Stellungen gespiegelt.
+  {
+    id: 'zwei',
+    min: 900,
+    t: 'Ein Bauer hält zwei',
+    fen: '8/p7/8/5k2/P7/5K2/1P6/8 b - - 0 1',
+    goal: 'draw',
+    lim: 20,
+    more: [
+      '8/7p/8/3k4/7P/3K4/6P1/8 b - - 0 1',
+      '8/p7/8/6k1/P7/6K1/1P6/8 b - - 0 1',
+      '8/7p/8/2k5/7P/2K5/6P1/8 b - - 0 1',
+    ],
+  },
+  {
+    id: 'ecke',
+    min: 900,
+    t: 'Der falsche Läufer',
+    fen: '8/4k3/8/5K2/8/3B4/7P/8 b - - 0 1',
+    goal: 'draw',
+    lim: 20,
+    more: ['8/8/5k2/8/5K2/3B4/7P/8 b - - 0 1', '8/8/2k5/8/2K5/4B3/P7/8 b - - 0 1', '8/5k2/8/5K1P/8/3B4/8/8 b - - 0 1'],
+  },
+  {
+    id: 'lauf',
+    min: 1000,
+    t: 'Wettlauf der Bauern',
+    fen: '8/p5kp/8/1P6/8/1K6/P7/8 w - - 0 1',
+    goal: 'promote',
+    lim: 12,
+    more: [
+      '8/6k1/1p6/P7/7p/1K6/8/8 w - - 0 1',
+      '8/pk5p/8/6P1/8/6K1/7P/8 w - - 0 1',
+      '8/1k6/6p1/7P/p7/6K1/8/8 w - - 0 1',
+    ],
+  },
+  {
+    id: 'bruch',
+    min: 1100,
+    t: 'Durchbruch',
+    fen: '8/ppp4k/8/PPP5/8/8/8/7K w - - 0 1',
+    goal: 'promote',
+    lim: 12,
+    more: [
+      '8/k4ppp/8/5PPP/8/8/8/K7 w - - 0 1',
+      '8/1ppp3k/8/1PPP4/8/8/8/7K w - - 0 1',
+      '8/k3ppp1/8/4PPP1/8/8/8/K7 w - - 0 1',
+    ],
+  },
+  {
+    id: 'fern',
+    min: 1200,
+    t: 'Opposition aus der Ferne',
+    fen: '4k3/8/8/1p5p/1P5P/8/8/4K3 w - - 0 1',
+    goal: 'promote',
+    lim: 40,
+    more: [
+      '8/8/5k2/1p5p/1P2K2P/8/8/8 w - - 0 1',
+      '3k4/8/8/p5p1/P5P1/8/8/3K4 w - - 0 1',
+      '3k4/8/8/1p5p/1P5P/8/4K3/8 w - - 0 1',
+    ],
+  },
+  {
+    id: 'tempo',
+    min: 1300,
+    t: 'Ein Zug in Reserve',
+    fen: '6k1/7p/7K/7P/8/8/6P1/8 w - - 0 1',
+    goal: 'promote',
+    lim: 15,
+    more: ['7k/7p/7K/7P/8/8/6P1/8 w - - 0 1', '1k6/p7/K7/P7/8/8/1P6/8 w - - 0 1', 'k7/p7/K7/P7/8/8/1P6/8 w - - 0 1'],
+  },
+  {
+    id: 'halt',
+    min: 1400,
+    t: 'Opposition rettet Remis',
+    fen: '8/6k1/4Kp2/8/4P1P1/8/8/8 b - - 0 1',
+    goal: 'draw',
+    lim: 30,
+    more: [
+      '3K4/6k1/5p2/8/4P1P1/8/8/8 b - - 0 1',
+      '8/1k6/2pK4/8/1P1P4/8/8/8 b - - 0 1',
+      '4K3/1k6/2p5/8/1P1P4/8/8/8 b - - 0 1',
+    ],
+  },
 ];
 const EG = {
   i: +ls.get('ot-egi', '0') || 0,
@@ -256,7 +340,13 @@ function endCheck() {
       endFinish(true, T('learn.promoted'));
       return true;
     }
-    if (e.goal == 'draw' && !mine && !g.moves({ verbose: true }).some(m => m.to === last.to)) {
+    // Eine eigene neue Dame, die nicht gleich geschlagen wird, ist mehr als Remis.
+    const sicher = !g.moves({ verbose: true }).some(m => m.to === last.to);
+    if (e.goal == 'draw' && mine && sicher) {
+      endFinish(true, T('learn.promoted'));
+      return true;
+    }
+    if (e.goal == 'draw' && !mine && sicher) {
       endFinish(false, 'Der Bauer ist durch.');
       return true;
     }

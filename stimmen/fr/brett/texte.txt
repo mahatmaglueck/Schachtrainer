@@ -10447,6 +10447,90 @@ gustav: La tour est bien placée. Déplace-la sur la 6e rangée jusqu’à ce qu
 [gustav-k2246ebc0]
 gustav: Le pion est sur la 6e rangée et n’abrite plus son roi des échecs. Recule la tour très loin et donne échec de là.
 
+[gustav-k565e8382]
+gustav: Quel pion peut encore avancer sans être pris ?
+
+[gustav-kba77ecc8]
+gustav: Arrête le pion de tête : place le tien juste devant. Ou rapproche ton roi.
+
+[gustav-ke0ed469a]
+gustav: Ton pion retient maintenant les deux. Ton roi a le temps : ne laisse pas passer l’autre roi.
+
+[gustav-k0c3eafde]
+gustav: Il ne reste qu’un pion décisif. Prends-le, ou place ton roi devant.
+
+[gustav-k1597e766]
+gustav: De quelle couleur est la case d’angle où arrive le pion ? Le fou l’atteint-il ?
+
+[gustav-k8a501e0f]
+gustav: Cours dans l’angle où le pion veut se promouvoir. Ce fou ne peut pas t’en chasser.
+
+[gustav-ke2cf3b15]
+gustav: Tu es arrivé à temps. Reste dans l’angle et ne fais que des allers-retours avec les cases voisines.
+
+[gustav-kb74b2669]
+gustav: Le pion est juste devant toi. Prends-le si rien ne le protège. Sinon reste dans l’angle : au pire, c’est le pat.
+
+[gustav-kadfced8d]
+gustav: Qui arrive le premier ? Et quelles cases ta nouvelle dame atteint-elle de là ?
+
+[gustav-k30bd51f5]
+gustav: Fais d’abord avancer ton deuxième pion. À deux, ils passent.
+
+[gustav-kf886f07e]
+gustav: Ne prends pas, pousse. Depuis l’angle, ta nouvelle dame atteint la case où l’autre veut se promouvoir.
+
+[gustav-k3a9e9dfc]
+gustav: Ton pion a la voie libre. Fonce sans te retourner.
+
+[gustav-k6360a6e9]
+gustav: Si l’un de tes pions est pris, quelle colonne se libère ?
+
+[gustav-ka06ae3ef]
+gustav: Sacrifie le pion du milieu. Quelle que soit la prise, un chemin s’ouvre à côté.
+
+[gustav-kb675ebc2]
+gustav: Regarde de quel côté on a pris. De l’autre côté, le pion suivant avance maintenant.
+
+[gustav-k7a75e5c4]
+gustav: Un pion a la voie libre. Vas-y, l’autre roi est trop loin.
+
+[gustav-k39d79cd4]
+gustav: Combien de cases séparent les rois, et à qui de jouer ?
+
+[gustav-k60494e0a]
+gustav: Compte les cases entre les rois. Après ton coup, le nombre doit être impair, sur la même colonne ou en décalé.
+
+[gustav-ke69f01e3]
+gustav: Place-toi en face, une case entre vous. L’autre roi doit s’écarter, et tu passes du côté libre.
+
+[gustav-k71ed0fc2]
+gustav: Tu es passé. Prends le pion, puis mène le tien au but.
+
+[gustav-k7e504811]
+gustav: Où doit se trouver l’autre roi quand ton pion arrive ? Combien de pas d’ici là ?
+
+[gustav-kcce31ae0]
+gustav: Un pas ou deux ? Quand ton pion atteint la 6e rangée, l’autre roi doit être dans l’angle.
+
+[gustav-kf04d1a9a]
+gustav: Le rythme est bon. Ton roi ne bouge pas, le pion avance pas à pas.
+
+[gustav-k5482bd8a]
+gustav: Ton pion est arrivé. Si l’autre prend, reprends. Ensuite, ton dernier pion file au but.
+
+[gustav-k29c85976]
+gustav: Où ira l’autre roi ensuite, et pourras-tu alors bien te placer ?
+
+[gustav-k16a12573]
+gustav: Ne cours pas vers l’autre roi. Garde tes distances, depuis l’angle s’il le faut, avec un nombre impair de cases entre vous.
+
+[gustav-k4989a244]
+gustav: Place-toi juste en face, une case entre vous. Le roi blanc n’atteindra pas ton pion.
+
+[gustav-k605d2812]
+gustav: Les pions sont échangés. Reste devant le dernier pion blanc et remets-toi face au roi.
+
 [gustav-k65d0a971]
 zeigt: Après #, le gain est perdu.
 gustav: Le gain est perdu.
@@ -13204,6 +13288,90 @@ erna: La tour est bien placée. Déplace-la sur la 6e rangée jusqu’à ce que 
 
 [erna-kebff3cee]
 erna: Le pion est sur la 6e rangée et n’abrite plus son roi des échecs. Recule la tour très loin et donne échec de là.
+
+[erna-kf9d38020]
+erna: Quel pion peut encore avancer sans être pris ?
+
+[erna-kec8fae5e]
+erna: Arrête le pion de tête : place le tien juste devant. Ou rapproche ton roi.
+
+[erna-k50c64514]
+erna: Ton pion retient maintenant les deux. Ton roi a le temps : ne laisse pas passer l’autre roi.
+
+[erna-kd1387c34]
+erna: Il ne reste qu’un pion décisif. Prends-le, ou place ton roi devant.
+
+[erna-kc2307d54]
+erna: De quelle couleur est la case d’angle où arrive le pion ? Le fou l’atteint-il ?
+
+[erna-k24c58891]
+erna: Cours dans l’angle où le pion veut se promouvoir. Ce fou ne peut pas t’en chasser.
+
+[erna-k2682b483]
+erna: Tu es arrivé à temps. Reste dans l’angle et ne fais que des allers-retours avec les cases voisines.
+
+[erna-kc32e471b]
+erna: Le pion est juste devant toi. Prends-le si rien ne le protège. Sinon reste dans l’angle : au pire, c’est le pat.
+
+[erna-k0a8c4e9f]
+erna: Qui arrive le premier ? Et quelles cases ta nouvelle dame atteint-elle de là ?
+
+[erna-k2fc31fe3]
+erna: Fais d’abord avancer ton deuxième pion. À deux, ils passent.
+
+[erna-k10649270]
+erna: Ne prends pas, pousse. Depuis l’angle, ta nouvelle dame atteint la case où l’autre veut se promouvoir.
+
+[erna-kec088182]
+erna: Ton pion a la voie libre. Fonce sans te retourner.
+
+[erna-ka1385627]
+erna: Si l’un de tes pions est pris, quelle colonne se libère ?
+
+[erna-k0dc76205]
+erna: Sacrifie le pion du milieu. Quelle que soit la prise, un chemin s’ouvre à côté.
+
+[erna-k58427a5c]
+erna: Regarde de quel côté on a pris. De l’autre côté, le pion suivant avance maintenant.
+
+[erna-kbe825c82]
+erna: Un pion a la voie libre. Vas-y, l’autre roi est trop loin.
+
+[erna-k17d0011e]
+erna: Combien de cases séparent les rois, et à qui de jouer ?
+
+[erna-k924efbec]
+erna: Compte les cases entre les rois. Après ton coup, le nombre doit être impair, sur la même colonne ou en décalé.
+
+[erna-kc39e9089]
+erna: Place-toi en face, une case entre vous. L’autre roi doit s’écarter, et tu passes du côté libre.
+
+[erna-k69af6fc0]
+erna: Tu es passé. Prends le pion, puis mène le tien au but.
+
+[erna-kcd2c457f]
+erna: Où doit se trouver l’autre roi quand ton pion arrive ? Combien de pas d’ici là ?
+
+[erna-k09748826]
+erna: Un pas ou deux ? Quand ton pion atteint la 6e rangée, l’autre roi doit être dans l’angle.
+
+[erna-k39ca3acc]
+erna: Le rythme est bon. Ton roi ne bouge pas, le pion avance pas à pas.
+
+[erna-kfbf4b5f8]
+erna: Ton pion est arrivé. Si l’autre prend, reprends. Ensuite, ton dernier pion file au but.
+
+[erna-kb4c56c94]
+erna: Où ira l’autre roi ensuite, et pourras-tu alors bien te placer ?
+
+[erna-k540cb9f9]
+erna: Ne cours pas vers l’autre roi. Garde tes distances, depuis l’angle s’il le faut, avec un nombre impair de cases entre vous.
+
+[erna-kd9d006d6]
+erna: Place-toi juste en face, une case entre vous. Le roi blanc n’atteindra pas ton pion.
+
+[erna-k42f17ec8]
+erna: Les pions sont échangés. Reste devant le dernier pion blanc et remets-toi face au roi.
 
 [erna-kff133ef3]
 zeigt: Après #, le gain est perdu.
@@ -15963,6 +16131,90 @@ theo: La tour est bien placée. Déplace-la sur la 6e rangée jusqu’à ce que 
 [theo-k1d9358b8]
 theo: Le pion est sur la 6e rangée et n’abrite plus son roi des échecs. Recule la tour très loin et donne échec de là.
 
+[theo-k9d255c5a]
+theo: Quel pion peut encore avancer sans être pris ?
+
+[theo-k84a2d280]
+theo: Arrête le pion de tête : place le tien juste devant. Ou rapproche ton roi.
+
+[theo-k0935c692]
+theo: Ton pion retient maintenant les deux. Ton roi a le temps : ne laisse pas passer l’autre roi.
+
+[theo-k769b6556]
+theo: Il ne reste qu’un pion décisif. Prends-le, ou place ton roi devant.
+
+[theo-k07c1df1e]
+theo: De quelle couleur est la case d’angle où arrive le pion ? Le fou l’atteint-il ?
+
+[theo-k04058497]
+theo: Cours dans l’angle où le pion veut se promouvoir. Ce fou ne peut pas t’en chasser.
+
+[theo-kdb83bd0d]
+theo: Tu es arrivé à temps. Reste dans l’angle et ne fais que des allers-retours avec les cases voisines.
+
+[theo-kc1a1ee41]
+theo: Le pion est juste devant toi. Prends-le si rien ne le protège. Sinon reste dans l’angle : au pire, c’est le pat.
+
+[theo-k5aca0475]
+theo: Qui arrive le premier ? Et quelles cases ta nouvelle dame atteint-elle de là ?
+
+[theo-k6866f0cd]
+theo: Fais d’abord avancer ton deuxième pion. À deux, ils passent.
+
+[theo-k5e62d0d6]
+theo: Ne prends pas, pousse. Depuis l’angle, ta nouvelle dame atteint la case où l’autre veut se promouvoir.
+
+[theo-k0cc05bc4]
+theo: Ton pion a la voie libre. Fonce sans te retourner.
+
+[theo-k16cd85e1]
+theo: Si l’un de tes pions est pris, quelle colonne se libère ?
+
+[theo-ke4a77bf7]
+theo: Sacrifie le pion du milieu. Quelle que soit la prise, un chemin s’ouvre à côté.
+
+[theo-k3e6e55ba]
+theo: Regarde de quel côté on a pris. De l’autre côté, le pion suivant avance maintenant.
+
+[theo-k6bdbe88c]
+theo: Un pion a la voie libre. Vas-y, l’autre roi est trop loin.
+
+[theo-kc7ecee5c]
+theo: Combien de cases séparent les rois, et à qui de jouer ?
+
+[theo-k49c88342]
+theo: Compte les cases entre les rois. Après ton coup, le nombre doit être impair, sur la même colonne ou en décalé.
+
+[theo-k122e0a6b]
+theo: Place-toi en face, une case entre vous. L’autre roi doit s’écarter, et tu passes du côté libre.
+
+[theo-kbf2c7bba]
+theo: Tu es passé. Prends le pion, puis mène le tien au but.
+
+[theo-k6d44ba69]
+theo: Où doit se trouver l’autre roi quand ton pion arrive ? Combien de pas d’ici là ?
+
+[theo-kaddd79b8]
+theo: Un pas ou deux ? Quand ton pion atteint la 6e rangée, l’autre roi doit être dans l’angle.
+
+[theo-kf79d2622]
+theo: Le rythme est bon. Ton roi ne bouge pas, le pion avance pas à pas.
+
+[theo-k19c7be62]
+theo: Ton pion est arrivé. Si l’autre prend, reprends. Ensuite, ton dernier pion file au but.
+
+[theo-kf12761fe]
+theo: Où ira l’autre roi ensuite, et pourras-tu alors bien te placer ?
+
+[theo-k3c17cf7b]
+theo: Ne cours pas vers l’autre roi. Garde tes distances, depuis l’angle s’il le faut, avec un nombre impair de cases entre vous.
+
+[theo-kd092a0fc]
+theo: Place-toi juste en face, une case entre vous. Le roi blanc n’atteindra pas ton pion.
+
+[theo-kda3fdf3a]
+theo: Les pions sont échangés. Reste devant le dernier pion blanc et remets-toi face au roi.
+
 [theo-ke0d07fe9]
 zeigt: Après #, le gain est perdu.
 theo: Le gain est perdu.
@@ -18721,6 +18973,90 @@ fridolin: La tour est bien placée. Déplace-la sur la 6e rangée jusqu’à ce 
 [fridolin-ke213f4e9]
 fridolin: Le pion est sur la 6e rangée et n’abrite plus son roi des échecs. Recule la tour très loin et donne échec de là.
 
+[fridolin-kc3e4f087]
+fridolin: Quel pion peut encore avancer sans être pris ?
+
+[fridolin-k6250599f]
+fridolin: Arrête le pion de tête : place le tien juste devant. Ou rapproche ton roi.
+
+[fridolin-k262e4cb9]
+fridolin: Ton pion retient maintenant les deux. Ton roi a le temps : ne laisse pas passer l’autre roi.
+
+[fridolin-k6d1cf171]
+fridolin: Il ne reste qu’un pion décisif. Prends-le, ou place ton roi devant.
+
+[fridolin-kbe03d389]
+fridolin: De quelle couleur est la case d’angle où arrive le pion ? Le fou l’atteint-il ?
+
+[fridolin-k3d50251e]
+fridolin: Cours dans l’angle où le pion veut se promouvoir. Ce fou ne peut pas t’en chasser.
+
+[fridolin-k5b50c184]
+fridolin: Tu es arrivé à temps. Reste dans l’angle et ne fais que des allers-retours avec les cases voisines.
+
+[fridolin-k332e49b0]
+fridolin: Le pion est juste devant toi. Prends-le si rien ne le protège. Sinon reste dans l’angle : au pire, c’est le pat.
+
+[fridolin-kdecb00e8]
+fridolin: Qui arrive le premier ? Et quelles cases ta nouvelle dame atteint-elle de là ?
+
+[fridolin-k81fac31e]
+fridolin: Fais d’abord avancer ton deuxième pion. À deux, ils passent.
+
+[fridolin-k980e0e67]
+fridolin: Ne prends pas, pousse. Depuis l’angle, ta nouvelle dame atteint la case où l’autre veut se promouvoir.
+
+[fridolin-kb8365a1b]
+fridolin: Ton pion a la voie libre. Fonce sans te retourner.
+
+[fridolin-kd2ce716e]
+fridolin: Si l’un de tes pions est pris, quelle colonne se libère ?
+
+[fridolin-k76023944]
+fridolin: Sacrifie le pion du milieu. Quelle que soit la prise, un chemin s’ouvre à côté.
+
+[fridolin-k0a2e2433]
+fridolin: Regarde de quel côté on a pris. De l’autre côté, le pion suivant avance maintenant.
+
+[fridolin-k0eea9c1f]
+fridolin: Un pion a la voie libre. Vas-y, l’autre roi est trop loin.
+
+[fridolin-ka2a402dd]
+fridolin: Combien de cases séparent les rois, et à qui de jouer ?
+
+[fridolin-kebba172f]
+fridolin: Compte les cases entre les rois. Après ton coup, le nombre doit être impair, sur la même colonne ou en décalé.
+
+[fridolin-k22214f54]
+fridolin: Place-toi en face, une case entre vous. L’autre roi doit s’écarter, et tu passes du côté libre.
+
+[fridolin-k4d6c9e05]
+fridolin: Tu es passé. Prends le pion, puis mène le tien au but.
+
+[fridolin-k69dc87f6]
+fridolin: Où doit se trouver l’autre roi quand ton pion arrive ? Combien de pas d’ici là ?
+
+[fridolin-k33cbf8cd]
+fridolin: Un pas ou deux ? Quand ton pion atteint la 6e rangée, l’autre roi doit être dans l’angle.
+
+[fridolin-kd503957b]
+fridolin: Le rythme est bon. Ton roi ne bouge pas, le pion avance pas à pas.
+
+[fridolin-keb4827e9]
+fridolin: Ton pion est arrivé. Si l’autre prend, reprends. Ensuite, ton dernier pion file au but.
+
+[fridolin-ka075b53b]
+fridolin: Où ira l’autre roi ensuite, et pourras-tu alors bien te placer ?
+
+[fridolin-k8b127056]
+fridolin: Ne cours pas vers l’autre roi. Garde tes distances, depuis l’angle s’il le faut, avec un nombre impair de cases entre vous.
+
+[fridolin-kd8b37c6f]
+fridolin: Place-toi juste en face, une case entre vous. Le roi blanc n’atteindra pas ton pion.
+
+[fridolin-k54f3580d]
+fridolin: Les pions sont échangés. Reste devant le dernier pion blanc et remets-toi face au roi.
+
 [fridolin-k7e337e86]
 zeigt: Après #, le gain est perdu.
 fridolin: Le gain est perdu.
@@ -21478,6 +21814,90 @@ irina: La tour est bien placée. Déplace-la sur la 6e rangée jusqu’à ce que
 
 [irina-k6dd44721]
 irina: Le pion est sur la 6e rangée et n’abrite plus son roi des échecs. Recule la tour très loin et donne échec de là.
+
+[irina-ke9ca869f]
+irina: Quel pion peut encore avancer sans être pris ?
+
+[irina-k8b1f6e17]
+irina: Arrête le pion de tête : place le tien juste devant. Ou rapproche ton roi.
+
+[irina-kf75d8051]
+irina: Ton pion retient maintenant les deux. Ton roi a le temps : ne laisse pas passer l’autre roi.
+
+[irina-k1fe8ee09]
+irina: Il ne reste qu’un pion décisif. Prends-le, ou place ton roi devant.
+
+[irina-k7b1ac881]
+irina: De quelle couleur est la case d’angle où arrive le pion ? Le fou l’atteint-il ?
+
+[irina-kf77dcd26]
+irina: Cours dans l’angle où le pion veut se promouvoir. Ce fou ne peut pas t’en chasser.
+
+[irina-k730fd63c]
+irina: Tu es arrivé à temps. Reste dans l’angle et ne fais que des allers-retours avec les cases voisines.
+
+[irina-kf1e429c8]
+irina: Le pion est juste devant toi. Prends-le si rien ne le protège. Sinon reste dans l’angle : au pire, c’est le pat.
+
+[irina-kde300b50]
+irina: Qui arrive le premier ? Et quelles cases ta nouvelle dame atteint-elle de là ?
+
+[irina-k96b2c5d6]
+irina: Fais d’abord avancer ton deuxième pion. À deux, ils passent.
+
+[irina-k7054c2df]
+irina: Ne prends pas, pousse. Depuis l’angle, ta nouvelle dame atteint la case où l’autre veut se promouvoir.
+
+[irina-k8aa13603]
+irina: Ton pion a la voie libre. Fonce sans te retourner.
+
+[irina-k310f80c6]
+irina: Si l’un de tes pions est pris, quelle colonne se libère ?
+
+[irina-kcdaad04c]
+irina: Sacrifie le pion du milieu. Quelle que soit la prise, un chemin s’ouvre à côté.
+
+[irina-k628b774b]
+irina: Regarde de quel côté on a pris. De l’autre côté, le pion suivant avance maintenant.
+
+[irina-kd1ff1de7]
+irina: Un pion a la voie libre. Vas-y, l’autre roi est trop loin.
+
+[irina-k15d8ad45]
+irina: Combien de cases séparent les rois, et à qui de jouer ?
+
+[irina-k7b8d16a7]
+irina: Compte les cases entre les rois. Après ton coup, le nombre doit être impair, sur la même colonne ou en décalé.
+
+[irina-k61c93f9c]
+irina: Place-toi en face, une case entre vous. L’autre roi doit s’écarter, et tu passes du côté libre.
+
+[irina-k3f79035d]
+irina: Tu es passé. Prends le pion, puis mène le tien au but.
+
+[irina-kb0eb242e]
+irina: Où doit se trouver l’autre roi quand ton pion arrive ? Combien de pas d’ici là ?
+
+[irina-k31e96d05]
+irina: Un pas ou deux ? Quand ton pion atteint la 6e rangée, l’autre roi doit être dans l’angle.
+
+[irina-k4aba1f83]
+irina: Le rythme est bon. Ton roi ne bouge pas, le pion avance pas à pas.
+
+[irina-k50164901]
+irina: Ton pion est arrivé. Si l’autre prend, reprends. Ensuite, ton dernier pion file au but.
+
+[irina-kd7954ea3]
+irina: Où ira l’autre roi ensuite, et pourras-tu alors bien te placer ?
+
+[irina-k0ae4d55e]
+irina: Ne cours pas vers l’autre roi. Garde tes distances, depuis l’angle s’il le faut, avec un nombre impair de cases entre vous.
+
+[irina-k42adf767]
+irina: Place-toi juste en face, une case entre vous. Le roi blanc n’atteindra pas ton pion.
+
+[irina-k86879ad5]
+irina: Les pions sont échangés. Reste devant le dernier pion blanc et remets-toi face au roi.
 
 [irina-k95137f1e]
 zeigt: Après #, le gain est perdu.

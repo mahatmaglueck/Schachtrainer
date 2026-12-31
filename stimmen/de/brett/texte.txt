@@ -10338,6 +10338,91 @@ gustav: Der Turm steht richtig. Zieh ihn auf der sechsten Reihe hin und her, bis
 zeigt: Der Bauer steht auf der 6. Reihe und schützt seinen König nicht mehr vor Schachs. Geh mit dem Turm weit nach hinten und gib von dort Schach.
 gustav: Der Bauer steht auf der sechsten Reihe und schützt seinen König nicht mehr vor Schachs. Geh mit dem Turm weit nach hinten und gib von dort Schach.
 
+[gustav-k49e43f89]
+gustav: Welcher Bauer kann überhaupt noch laufen, ohne geschlagen zu werden?
+
+[gustav-ka4c6c8c2]
+gustav: Halte den vorderen Bauern auf: Stell deinen direkt davor. Oder hol deinen König heran.
+
+[gustav-kddb45b7c]
+gustav: Dein Bauer hält jetzt beide fest. Dein König hat Zeit: Lass den anderen König nicht vorbei.
+
+[gustav-kfae452c0]
+gustav: Jetzt entscheidet nur noch ein Bauer. Schlag ihn, oder stell deinen König vor ihn.
+
+[gustav-kd951142a]
+gustav: Welche Farbe hat das Eckfeld, auf dem der Bauer ankommt? Trifft der Läufer es?
+
+[gustav-k6a581da3]
+gustav: Lauf in die Ecke, in der der Bauer umwandeln will. Dort kann dich dieser Läufer nicht vertreiben.
+
+[gustav-k241bc885]
+gustav: Du bist rechtzeitig da. Bleib in der Ecke und zieh nur zwischen ihr und den Feldern daneben hin und her.
+
+[gustav-k78192b84]
+gustav: Der Bauer steht dicht vor dir. Schlag ihn, wenn ihn niemand deckt. Sonst bleib in der Ecke, notfalls bist du patt.
+
+[gustav-k72430f7c]
+gustav: Wer kommt zuerst an? Und welche Felder trifft deine neue Dame von dort?
+
+[gustav-kde365713]
+gustav: Hol zuerst deinen zweiten Bauern heran. Zu zweit kommen sie durch.
+
+[gustav-k36db7031]
+gustav: Schlag nicht, stoß vor. Von der Ecke aus trifft deine neue Dame das Feld, auf dem der andere umwandeln will.
+
+[gustav-k863e70f8]
+gustav: Dein Bauer hat freie Bahn. Lauf durch und schau nicht mehr zurück.
+
+[gustav-ka544e62e]
+gustav: Wenn einer deiner Bauern geschlagen wird: Welche Linie wird dadurch frei?
+
+[gustav-k5d0ac5cb]
+gustav: Opfere den mittleren Bauern. Wie er auch geschlagen wird, daneben öffnet sich ein Weg.
+
+[gustav-k8609cab8]
+gustav: Schau, von welcher Seite geschlagen wurde. Auf der anderen Seite geht jetzt der nächste Bauer vor.
+
+[gustav-k8b5456d0]
+gustav: Ein Bauer hat freie Bahn. Lauf los, der andere König ist zu weit weg.
+
+[gustav-kfb11a613]
+gustav: Wie viele Felder liegen zwischen den Königen, und wer ist dran?
+
+[gustav-k282fe8d6]
+gustav: Zähl die Felder zwischen den Königen. Nach deinem Zug soll die Zahl ungerade sein, auf derselben Linie oder schräg versetzt.
+
+[gustav-k6ac105d6]
+gustav: Stell dich gegenüber, ein Feld dazwischen. Der andere König muss ausweichen, und du gehst auf der freien Seite vorbei.
+
+[gustav-k438da47d]
+gustav: Du bist vorbei. Hol dir den Bauern und bring dann deinen eigenen ans Ziel.
+
+[gustav-k43633a7a]
+gustav: Wo soll der andere König stehen, wenn dein Bauer ankommt? Wie viele Schritte sind es bis dahin?
+
+[gustav-k4a97c5f4]
+zeigt: Ein Schritt oder zwei? Kommt dein Bauer auf die 6. Reihe, soll der andere König gerade in der Ecke stehen.
+gustav: Ein Schritt oder zwei? Kommt dein Bauer auf die sechste Reihe, soll der andere König gerade in der Ecke stehen.
+
+[gustav-k8d328817]
+gustav: Jetzt stimmt der Takt. Dein König bleibt stehen, der Bauer geht Schritt für Schritt weiter.
+
+[gustav-kb3ea9d4f]
+gustav: Dein Bauer ist da. Schlägt der andere, schlag zurück. Danach läuft dein letzter Bauer durch.
+
+[gustav-k56da0ba0]
+gustav: Wohin geht der andere König als Nächstes, und kannst du dich dann passend hinstellen?
+
+[gustav-kd7c32163]
+gustav: Lauf nicht auf den anderen König zu. Halte Abstand, notfalls aus der Ecke, sodass eine ungerade Zahl Felder dazwischen liegt.
+
+[gustav-kbdda611b]
+gustav: Stell dich genau gegenüber, ein Feld dazwischen. Dann kommt der weiße König nicht an deinen Bauern.
+
+[gustav-k891a6b7d]
+gustav: Die Bauern sind getauscht. Bleib vor dem letzten weißen Bauern und stell dich dem König wieder gegenüber.
+
 [gustav-k72d4d562]
 zeigt: Nach # ist der Gewinn weg.
 gustav: Damit ist der Gewinn weg.
@@ -13116,6 +13201,91 @@ erna: Der Turm steht richtig. Zieh ihn auf der sechsten Reihe hin und her, bis d
 [erna-k12d08022]
 zeigt: Der Bauer steht auf der 6. Reihe und schützt seinen König nicht mehr vor Schachs. Geh mit dem Turm weit nach hinten und gib von dort Schach.
 erna: Der Bauer steht auf der sechsten Reihe und schützt seinen König nicht mehr vor Schachs. Geh mit dem Turm weit nach hinten und gib von dort Schach.
+
+[erna-k702d55b3]
+erna: Welcher Bauer kann überhaupt noch laufen, ohne geschlagen zu werden?
+
+[erna-ka3a18eb0]
+erna: Halte den vorderen Bauern auf: Stell deinen direkt davor. Oder hol deinen König heran.
+
+[erna-k8f6a1d42]
+erna: Dein Bauer hält jetzt beide fest. Dein König hat Zeit: Lass den anderen König nicht vorbei.
+
+[erna-k410bc96e]
+erna: Jetzt entscheidet nur noch ein Bauer. Schlag ihn, oder stell deinen König vor ihn.
+
+[erna-kb6a836c4]
+erna: Welche Farbe hat das Eckfeld, auf dem der Bauer ankommt? Trifft der Läufer es?
+
+[erna-k78f5e9d5]
+erna: Lauf in die Ecke, in der der Bauer umwandeln will. Dort kann dich dieser Läufer nicht vertreiben.
+
+[erna-k916fe7f7]
+erna: Du bist rechtzeitig da. Bleib in der Ecke und zieh nur zwischen ihr und den Feldern daneben hin und her.
+
+[erna-k779ef14a]
+erna: Der Bauer steht dicht vor dir. Schlag ihn, wenn ihn niemand deckt. Sonst bleib in der Ecke, notfalls bist du patt.
+
+[erna-k3dee1c42]
+erna: Wer kommt zuerst an? Und welche Felder trifft deine neue Dame von dort?
+
+[erna-ke5f731e5]
+erna: Hol zuerst deinen zweiten Bauern heran. Zu zweit kommen sie durch.
+
+[erna-k172948a3]
+erna: Schlag nicht, stoß vor. Von der Ecke aus trifft deine neue Dame das Feld, auf dem der andere umwandeln will.
+
+[erna-keb67a2fe]
+erna: Dein Bauer hat freie Bahn. Lauf durch und schau nicht mehr zurück.
+
+[erna-ke3e1fc58]
+erna: Wenn einer deiner Bauern geschlagen wird: Welche Linie wird dadurch frei?
+
+[erna-kb2b70c15]
+erna: Opfere den mittleren Bauern. Wie er auch geschlagen wird, daneben öffnet sich ein Weg.
+
+[erna-k5ae6d9b6]
+erna: Schau, von welcher Seite geschlagen wurde. Auf der anderen Seite geht jetzt der nächste Bauer vor.
+
+[erna-ka034a042]
+erna: Ein Bauer hat freie Bahn. Lauf los, der andere König ist zu weit weg.
+
+[erna-k36a34525]
+erna: Wie viele Felder liegen zwischen den Königen, und wer ist dran?
+
+[erna-k79877e00]
+erna: Zähl die Felder zwischen den Königen. Nach deinem Zug soll die Zahl ungerade sein, auf derselben Linie oder schräg versetzt.
+
+[erna-kc2a00ef4]
+erna: Stell dich gegenüber, ein Feld dazwischen. Der andere König muss ausweichen, und du gehst auf der freien Seite vorbei.
+
+[erna-k69ccfe3f]
+erna: Du bist vorbei. Hol dir den Bauern und bring dann deinen eigenen ans Ziel.
+
+[erna-kb2704d78]
+erna: Wo soll der andere König stehen, wenn dein Bauer ankommt? Wie viele Schritte sind es bis dahin?
+
+[erna-k97f26dfa]
+zeigt: Ein Schritt oder zwei? Kommt dein Bauer auf die 6. Reihe, soll der andere König gerade in der Ecke stehen.
+erna: Ein Schritt oder zwei? Kommt dein Bauer auf die sechste Reihe, soll der andere König gerade in der Ecke stehen.
+
+[erna-kfb581441]
+erna: Jetzt stimmt der Takt. Dein König bleibt stehen, der Bauer geht Schritt für Schritt weiter.
+
+[erna-k2c1cee2d]
+erna: Dein Bauer ist da. Schlägt der andere, schlag zurück. Danach läuft dein letzter Bauer durch.
+
+[erna-k02f83a7e]
+erna: Wohin geht der andere König als Nächstes, und kannst du dich dann passend hinstellen?
+
+[erna-kc51ce769]
+erna: Lauf nicht auf den anderen König zu. Halte Abstand, notfalls aus der Ecke, sodass eine ungerade Zahl Felder dazwischen liegt.
+
+[erna-ke4092599]
+erna: Stell dich genau gegenüber, ein Feld dazwischen. Dann kommt der weiße König nicht an deinen Bauern.
+
+[erna-k3a3621b3]
+erna: Die Bauern sind getauscht. Bleib vor dem letzten weißen Bauern und stell dich dem König wieder gegenüber.
 
 [erna-k9bc42f68]
 zeigt: Nach # ist der Gewinn weg.
@@ -15896,6 +16066,91 @@ theo: Der Turm steht richtig. Zieh ihn auf der sechsten Reihe hin und her, bis d
 zeigt: Der Bauer steht auf der 6. Reihe und schützt seinen König nicht mehr vor Schachs. Geh mit dem Turm weit nach hinten und gib von dort Schach.
 theo: Der Bauer steht auf der sechsten Reihe und schützt seinen König nicht mehr vor Schachs. Geh mit dem Turm weit nach hinten und gib von dort Schach.
 
+[theo-keeacbc31]
+theo: Welcher Bauer kann überhaupt noch laufen, ohne geschlagen zu werden?
+
+[theo-kd7920f3a]
+theo: Halte den vorderen Bauern auf: Stell deinen direkt davor. Oder hol deinen König heran.
+
+[theo-k34286214]
+theo: Dein Bauer hält jetzt beide fest. Dein König hat Zeit: Lass den anderen König nicht vorbei.
+
+[theo-k843d9f48]
+theo: Jetzt entscheidet nur noch ein Bauer. Schlag ihn, oder stell deinen König vor ihn.
+
+[theo-k02689bf2]
+theo: Welche Farbe hat das Eckfeld, auf dem der Bauer ankommt? Trifft der Läufer es?
+
+[theo-k2eb4c71b]
+theo: Lauf in die Ecke, in der der Bauer umwandeln will. Dort kann dich dieser Läufer nicht vertreiben.
+
+[theo-kf401657d]
+theo: Du bist rechtzeitig da. Bleib in der Ecke und zieh nur zwischen ihr und den Feldern daneben hin und her.
+
+[theo-kf2ea938c]
+theo: Der Bauer steht dicht vor dir. Schlag ihn, wenn ihn niemand deckt. Sonst bleib in der Ecke, notfalls bist du patt.
+
+[theo-kea009684]
+theo: Wer kommt zuerst an? Und welche Felder trifft deine neue Dame von dort?
+
+[theo-kd8480b3b]
+theo: Hol zuerst deinen zweiten Bauern heran. Zu zweit kommen sie durch.
+
+[theo-kb2f1e3d9]
+theo: Schlag nicht, stoß vor. Von der Ecke aus trifft deine neue Dame das Feld, auf dem der andere umwandeln will.
+
+[theo-kab572e80]
+theo: Dein Bauer hat freie Bahn. Lauf durch und schau nicht mehr zurück.
+
+[theo-kc4513236]
+theo: Wenn einer deiner Bauern geschlagen wird: Welche Linie wird dadurch frei?
+
+[theo-kea357983]
+theo: Opfere den mittleren Bauern. Wie er auch geschlagen wird, daneben öffnet sich ein Weg.
+
+[theo-k78940550]
+theo: Schau, von welcher Seite geschlagen wurde. Auf der anderen Seite geht jetzt der nächste Bauer vor.
+
+[theo-k915755f8]
+theo: Ein Bauer hat freie Bahn. Lauf los, der andere König ist zu weit weg.
+
+[theo-kadf446fb]
+theo: Wie viele Felder liegen zwischen den Königen, und wer ist dran?
+
+[theo-k64ea2ade]
+theo: Zähl die Felder zwischen den Königen. Nach deinem Zug soll die Zahl ungerade sein, auf derselben Linie oder schräg versetzt.
+
+[theo-kebdd16ee]
+theo: Stell dich gegenüber, ein Feld dazwischen. Der andere König muss ausweichen, und du gehst auf der freien Seite vorbei.
+
+[theo-k745ee715]
+theo: Du bist vorbei. Hol dir den Bauern und bring dann deinen eigenen ans Ziel.
+
+[theo-k619f46e2]
+theo: Wo soll der andere König stehen, wenn dein Bauer ankommt? Wie viele Schritte sind es bis dahin?
+
+[theo-k8d418e7c]
+zeigt: Ein Schritt oder zwei? Kommt dein Bauer auf die 6. Reihe, soll der andere König gerade in der Ecke stehen.
+theo: Ein Schritt oder zwei? Kommt dein Bauer auf die sechste Reihe, soll der andere König gerade in der Ecke stehen.
+
+[theo-k2bfa0a6f]
+theo: Jetzt stimmt der Takt. Dein König bleibt stehen, der Bauer geht Schritt für Schritt weiter.
+
+[theo-k92284c47]
+theo: Dein Bauer ist da. Schlägt der andere, schlag zurück. Danach läuft dein letzter Bauer durch.
+
+[theo-k8b77e4f8]
+theo: Wohin geht der andere König als Nächstes, und kannst du dich dann passend hinstellen?
+
+[theo-kca19936b]
+theo: Lauf nicht auf den anderen König zu. Halte Abstand, notfalls aus der Ecke, sodass eine ungerade Zahl Felder dazwischen liegt.
+
+[theo-k65b2ed33]
+theo: Stell dich genau gegenüber, ein Feld dazwischen. Dann kommt der weiße König nicht an deinen Bauern.
+
+[theo-keddd2595]
+theo: Die Bauern sind getauscht. Bleib vor dem letzten weißen Bauern und stell dich dem König wieder gegenüber.
+
 [theo-k155cf3ca]
 zeigt: Nach # ist der Gewinn weg.
 theo: Damit ist der Gewinn weg.
@@ -18675,6 +18930,91 @@ fridolin: Der Turm steht richtig. Ziehen Sie ihn auf der sechsten Reihe hin und 
 zeigt: Der Bauer steht auf der 6. Reihe und schützt seinen König nicht mehr vor Schachs. Gehen Sie mit dem Turm weit nach hinten und geben Sie von dort Schach.
 fridolin: Der Bauer steht auf der sechsten Reihe und schützt seinen König nicht mehr vor Schachs. Gehen Sie mit dem Turm weit nach hinten und geben Sie von dort Schach.
 
+[fridolin-k1008dbe8]
+fridolin: Welcher Bauer kann überhaupt noch laufen, ohne geschlagen zu werden?
+
+[fridolin-ke9ad7bc6]
+fridolin: Halten Sie den vorderen Bauern auf: Stellen Sie Ihren direkt davor. Oder holen Sie Ihren König heran.
+
+[fridolin-kc6fb460f]
+fridolin: Ihr Bauer hält jetzt beide fest. Ihr König hat Zeit: Lassen Sie den anderen König nicht vorbei.
+
+[fridolin-k0f4b66cc]
+fridolin: Jetzt entscheidet nur noch ein Bauer. Schlagen Sie ihn, oder stellen Sie Ihren König vor ihn.
+
+[fridolin-k35e9955f]
+fridolin: Welche Farbe hat das Eckfeld, auf dem der Bauer ankommt? Trifft der Läufer es?
+
+[fridolin-k81b9ffcb]
+fridolin: Laufen Sie in die Ecke, in der der Bauer umwandeln will. Dort kann Sie dieser Läufer nicht vertreiben.
+
+[fridolin-k84fefd32]
+fridolin: Sie sind rechtzeitig da. Bleiben Sie in der Ecke und ziehen Sie nur zwischen ihr und den Feldern daneben hin und her.
+
+[fridolin-k99e02900]
+fridolin: Der Bauer steht dicht vor Ihnen. Schlagen Sie ihn, wenn ihn niemand deckt. Sonst bleiben Sie in der Ecke, notfalls sind Sie patt.
+
+[fridolin-kf736dc38]
+fridolin: Wer kommt zuerst an? Und welche Felder trifft Ihre neue Dame von dort?
+
+[fridolin-kb7004b1f]
+fridolin: Holen Sie zuerst Ihren zweiten Bauern heran. Zu zweit kommen sie durch.
+
+[fridolin-k1cf77757]
+fridolin: Schlagen Sie nicht, stoßen Sie vor. Von der Ecke aus trifft Ihre neue Dame das Feld, auf dem der andere umwandeln will.
+
+[fridolin-k7e546d32]
+fridolin: Ihr Bauer hat freie Bahn. Laufen Sie durch und schauen Sie nicht mehr zurück.
+
+[fridolin-kf1e77dfc]
+fridolin: Wenn einer Ihrer Bauern geschlagen wird: Welche Linie wird dadurch frei?
+
+[fridolin-k3b9bc240]
+fridolin: Opfern Sie den mittleren Bauern. Wie er auch geschlagen wird, daneben öffnet sich ein Weg.
+
+[fridolin-k45282119]
+fridolin: Schauen Sie, von welcher Seite geschlagen wurde. Auf der anderen Seite geht jetzt der nächste Bauer vor.
+
+[fridolin-kec98366f]
+fridolin: Ein Bauer hat freie Bahn. Laufen Sie los, der andere König ist zu weit weg.
+
+[fridolin-k24538ec4]
+fridolin: Wie viele Felder liegen zwischen den Königen, und wer ist dran?
+
+[fridolin-k673e5f8a]
+fridolin: Zählen Sie die Felder zwischen den Königen. Nach Ihrem Zug soll die Zahl ungerade sein, auf derselben Linie oder schräg versetzt.
+
+[fridolin-kd00e8314]
+fridolin: Stellen Sie sich gegenüber, ein Feld dazwischen. Der andere König muss ausweichen, und Sie gehen auf der freien Seite vorbei.
+
+[fridolin-ka3d75689]
+fridolin: Sie sind vorbei. Holen Sie sich den Bauern und bringen Sie dann Ihren eigenen ans Ziel.
+
+[fridolin-kb3de9c8c]
+fridolin: Wo soll der andere König stehen, wenn Ihr Bauer ankommt? Wie viele Schritte sind es bis dahin?
+
+[fridolin-kdcf2ba1a]
+zeigt: Ein Schritt oder zwei? Kommt Ihr Bauer auf die 6. Reihe, soll der andere König gerade in der Ecke stehen.
+fridolin: Ein Schritt oder zwei? Kommt Ihr Bauer auf die sechste Reihe, soll der andere König gerade in der Ecke stehen.
+
+[fridolin-k6b02ecbb]
+fridolin: Jetzt stimmt der Takt. Ihr König bleibt stehen, der Bauer geht Schritt für Schritt weiter.
+
+[fridolin-k3ca8b196]
+fridolin: Ihr Bauer ist da. Schlägt der andere, schlagen Sie zurück. Danach läuft Ihr letzter Bauer durch.
+
+[fridolin-k8b2c489a]
+fridolin: Wohin geht der andere König als Nächstes, und können Sie sich dann passend hinstellen?
+
+[fridolin-k915965b1]
+fridolin: Laufen Sie nicht auf den anderen König zu. Halten Sie Abstand, notfalls aus der Ecke, sodass eine ungerade Zahl Felder dazwischen liegt.
+
+[fridolin-k23d90d5c]
+fridolin: Stellen Sie sich genau gegenüber, ein Feld dazwischen. Dann kommt der weiße König nicht an Ihren Bauern.
+
+[fridolin-k68a338bd]
+fridolin: Die Bauern sind getauscht. Bleiben Sie vor dem letzten weißen Bauern und stellen Sie sich dem König wieder gegenüber.
+
 [fridolin-k71aa6625]
 zeigt: Nach # ist der Gewinn weg.
 fridolin: Damit ist der Gewinn weg.
@@ -21453,6 +21793,91 @@ irina: Der Turm steht richtig. Zieh ihn auf der sechsten Reihe hin und her, bis 
 [irina-k8a4ee52b]
 zeigt: Der Bauer steht auf der 6. Reihe und schützt seinen König nicht mehr vor Schachs. Geh mit dem Turm weit nach hinten und gib von dort Schach.
 irina: Der Bauer steht auf der sechsten Reihe und schützt seinen König nicht mehr vor Schachs. Geh mit dem Turm weit nach hinten und gib von dort Schach.
+
+[irina-k180a5f10]
+irina: Welcher Bauer kann überhaupt noch laufen, ohne geschlagen zu werden?
+
+[irina-kf8768fff]
+irina: Halte den vorderen Bauern auf: Stell deinen direkt davor. Oder hol deinen König heran.
+
+[irina-kf1996e87]
+irina: Dein Bauer hält jetzt beide fest. Dein König hat Zeit: Lass den anderen König nicht vorbei.
+
+[irina-k32d347bd]
+irina: Jetzt entscheidet nur noch ein Bauer. Schlag ihn, oder stell deinen König vor ihn.
+
+[irina-k71ced9c7]
+irina: Welche Farbe hat das Eckfeld, auf dem der Bauer ankommt? Trifft der Läufer es?
+
+[irina-k1e9a9018]
+irina: Lauf in die Ecke, in der der Bauer umwandeln will. Dort kann dich dieser Läufer nicht vertreiben.
+
+[irina-k76bb54f6]
+irina: Du bist rechtzeitig da. Bleib in der Ecke und zieh nur zwischen ihr und den Feldern daneben hin und her.
+
+[irina-k44b54daf]
+irina: Der Bauer steht dicht vor dir. Schlag ihn, wenn ihn niemand deckt. Sonst bleib in der Ecke, notfalls bist du patt.
+
+[irina-k7921ded5]
+irina: Wer kommt zuerst an? Und welche Felder trifft deine neue Dame von dort?
+
+[irina-k9f11e324]
+irina: Hol zuerst deinen zweiten Bauern heran. Zu zweit kommen sie durch.
+
+[irina-k7baf6ee8]
+irina: Schlag nicht, stoß vor. Von der Ecke aus trifft deine neue Dame das Feld, auf dem der andere umwandeln will.
+
+[irina-kb2924c11]
+irina: Dein Bauer hat freie Bahn. Lauf durch und schau nicht mehr zurück.
+
+[irina-k2c3bb427]
+irina: Wenn einer deiner Bauern geschlagen wird: Welche Linie wird dadurch frei?
+
+[irina-k9b4fbd8a]
+irina: Opfere den mittleren Bauern. Wie er auch geschlagen wird, daneben öffnet sich ein Weg.
+
+[irina-kd94caab9]
+irina: Schau, von welcher Seite geschlagen wurde. Auf der anderen Seite geht jetzt der nächste Bauer vor.
+
+[irina-k8664120f]
+irina: Ein Bauer hat freie Bahn. Lauf los, der andere König ist zu weit weg.
+
+[irina-kcaac560c]
+irina: Wie viele Felder liegen zwischen den Königen, und wer ist dran?
+
+[irina-ka3d415db]
+irina: Zähl die Felder zwischen den Königen. Nach deinem Zug soll die Zahl ungerade sein, auf derselben Linie oder schräg versetzt.
+
+[irina-ka3f1836d]
+irina: Stell dich gegenüber, ein Feld dazwischen. Der andere König muss ausweichen, und du gehst auf der freien Seite vorbei.
+
+[irina-k9a14aace]
+irina: Du bist vorbei. Hol dir den Bauern und bring dann deinen eigenen ans Ziel.
+
+[irina-k54f33fcd]
+irina: Wo soll der andere König stehen, wenn dein Bauer ankommt? Wie viele Schritte sind es bis dahin?
+
+[irina-ke55fb401]
+zeigt: Ein Schritt oder zwei? Kommt dein Bauer auf die 6. Reihe, soll der andere König gerade in der Ecke stehen.
+irina: Ein Schritt oder zwei? Kommt dein Bauer auf die sechste Reihe, soll der andere König gerade in der Ecke stehen.
+
+[irina-kaf5f104a]
+irina: Jetzt stimmt der Takt. Dein König bleibt stehen, der Bauer geht Schritt für Schritt weiter.
+
+[irina-k47c1cc8a]
+irina: Dein Bauer ist da. Schlägt der andere, schlag zurück. Danach läuft dein letzter Bauer durch.
+
+[irina-k40ff39bd]
+irina: Wohin geht der andere König als Nächstes, und kannst du dich dann passend hinstellen?
+
+[irina-k8f9de820]
+irina: Lauf nicht auf den anderen König zu. Halte Abstand, notfalls aus der Ecke, sodass eine ungerade Zahl Felder dazwischen liegt.
+
+[irina-k26390820]
+irina: Stell dich genau gegenüber, ein Feld dazwischen. Dann kommt der weiße König nicht an deinen Bauern.
+
+[irina-k2e2213de]
+irina: Die Bauern sind getauscht. Bleib vor dem letzten weißen Bauern und stell dich dem König wieder gegenüber.
 
 [irina-k36cd734d]
 zeigt: Nach # ist der Gewinn weg.

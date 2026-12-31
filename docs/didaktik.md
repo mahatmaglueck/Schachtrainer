@@ -116,7 +116,7 @@ Die Grenzen sind begründete Startwerte, keine Messung an Schülern.
 
 ## Endspiele
 
-Jedes der sieben Endspiele hat eine Leitfrage, drei Schritte und vier Stellungen (`13b-endspiel-wege.js`, `more` in `ENDG`).
+Jedes der vierzehn Endspiele hat eine Leitfrage, drei Schritte und vier Stellungen (`13b-endspiel-wege.js`, `more` in `ENDG`).
 
 - **Am Brett steht zuerst nur die Frage.** Der Lösungsweg liegt unter „So geht es“ und markiert den Schritt, der gerade dran ist.
 - **Drei Tipps:** Der erste nennt den Schritt und zählt nicht als Hilfe. Der zweite markiert die Figur, der dritte zeigt den Zug.
@@ -126,7 +126,9 @@ Jedes der sieben Endspiele hat eine Leitfrage, drei Schritte und vier Stellungen
 
 **Ausgerechnet statt geschätzt** (`13a-endspiel-tabelle.js`): Dame, Turm, zwei Türme und Bauer gegen König kennt die App vollständig. Tipp, Urteil und die Verteidigung des Gegners stimmen dort auf jedem Gerät, auch ohne Stockfish. Bei zwei Türmen bleibt der eigene König stehen. Ein Umweg von einem Zug ist nur erlaubt, wenn er zum gelernten Schritt passt und das Zuglimit sicher reicht. Lucena und Philidor haben zu viele Figuren dafür und nutzen weiter Stockfish. Prüfung: `tests/endspiel-tabelle.test.cjs` und `tests/endspiel-browser.cjs`.
 
-Geprüft: alle 28 Stellungen mit der Endspieldatenbank von Lichess. Das Urteil „verschenkt“ stimmte bei allen 183 geprüften Zügen mit ihr überein. Nur nach den eigenen Tipps gespielt, führen alle 28 gegen Stockfish zum Ziel. Ohne Stockfish im Browser fehlt das Urteil nur bei Lucena und Philidor.
+Geprüft: die 28 Stellungen der ersten sieben Endspiele mit der Endspieldatenbank von Lichess. Das Urteil „verschenkt“ stimmte bei allen 183 geprüften Zügen mit ihr überein. Nur nach den eigenen Tipps gespielt, führen alle 28 gegen Stockfish zum Ziel. Ohne Stockfish im Browser fehlt das Urteil nur bei Lucena und Philidor.
+
+**Sieben Endspiele aus dem Schachwissen** ([schachwissen.md](schachwissen.md), Themen 1 bis 8): Ein Bauer hält zwei, Der falsche Läufer, Wettlauf der Bauern, Durchbruch, Opposition aus der Ferne, Ein Zug in Reserve, Opposition rettet Remis. Vorgeschlagen werden sie ab 900 bis 1400 Elo. 24 der 28 Stellungen sind mit der Endspieldatenbank geprüft, der Durchbruch hat dafür zu viele Steine und ist mit Stockfish geprüft. Das Urteil „verschenkt“ lag bei 738 nachgeprüften Zügen einmal falsch, und nur bei sehr knapper Rechenzeit. Der Abzeichen-Stand „Endspiele“ bleibt bei sieben, damit niemand ein Abzeichen verliert.
 
 ## Spiel statt Belehrung
 

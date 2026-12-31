@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.57 – 2026-12-31
+
+- **Sieben neue Endspiele** unter Training → Endspiele: Ein Bauer hält zwei, Der falsche Läufer, Wettlauf der Bauern, Durchbruch, Opposition aus der Ferne, Ein Zug in Reserve und Opposition rettet Remis. Jedes hat eine Frage, drei Schritte und vier Stellungen.
+- Verschenkst du den Gewinn oder das Remis, sagt es der Trainer sofort, und du kannst den Zug zurücknehmen.
+- Wandelst du beim Remishalten selbst einen Bauern um, ist die Aufgabe geschafft.
+- Die Wörter unter den runden Knöpfen am Brett stehen jetzt in allen Übungen in deiner Sprache.
+
 ## 1.95.56 – 2026-12-31
 
 - **Schach960 gegen Freunde**: Auf der Seite hinter der Kachel „Schach960“ kannst du jetzt auch jemanden aus deiner Nextcloud einladen. Jeder zieht an seinem eigenen Gerät, wann es passt.

@@ -44,7 +44,7 @@ function tvLearningGoals() {
     }
   }
   add('open', 'recall', 'knight', recalled, [1, 4, 10]);
-  add('end', 'drill', 'rook', ENDG.filter(e => end[e.id]?.help === false).length, [1, 3, ENDG.length]);
+  add('end', 'drill', 'rook', ENDG.filter(e => end[e.id]?.help === false).length, [1, 3, 7]);
   add('tac', 'themes', 'puzzle', HJ_MOT.filter(([k]) => hjThN(k) > 0).length, [2, 6, 10]);
   add('tac', 'own', 'undo', HJ.s.cnt?.own || 0, [1, 5, 20]);
   for (const [key, symbol] of [
