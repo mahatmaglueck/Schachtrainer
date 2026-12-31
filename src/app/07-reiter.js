@@ -209,7 +209,7 @@ function toolCaption(id, symbol, label, description = label) {
   const b = $(id);
   b.title = description;
   b.dataset.ic = symbol;
-  b.dataset.wort = label.replace(/ \(\d+\)$/, '');
+  b.dataset.wort = trRaw(label.replace(/ \(\d+\)$/, ''));
   b.classList.remove('krText');
   b.setAttribute('aria-label', description);
   // „Üben (1)“: Im Kreis bleibt die Zahl als kleine Marke stehen.

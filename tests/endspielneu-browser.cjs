@@ -34,6 +34,8 @@ async function runde(browser,out){
  try{
   await p.evaluate(()=>{EG.i=ENDG.findIndex(e=>e.id==='zwei');endStart(0);EG.g=new Chess('8/8/8/8/P7/3k2K1/1p6/8 b - - 0 1');draw();tap('b2');tap('b1');document.querySelector('#lessonPromotion [data-promote=q]')?.click()})
   await p.waitForFunction(()=>EG.state!=='think');assert.equal(await p.evaluate(()=>EG.state),'win','Eine eigene Dame ist mehr als Remis')
+  // Ein Bauer, den niemand mehr einholt, läuft. Kommt der König noch heran, steht etwas im Weg oder ist der andere Bauer schneller, gilt das nicht.
+  assert.deepEqual(await p.evaluate(()=>['3k4/6K1/8/7P/8/8/6P1/8 w','8/4k2K/8/7P/8/8/6P1/8 w','4k3/6K1/8/7P/8/8/8/8 w','k7/8/8/8/8/8/6P1/K7 w','8/7P/8/8/8/8/k7/2K5 w','8/8/8/7P/8/p7/8/k6K w','8/8/7p/7P/8/8/8/k6K w','8/8/8/7P/8/8/r7/k6K w'].map(f=>endLaeufer(new Chess(f+' - - 0 1')))),['h5h6',null,null,'g2g4','h7h8q',null,null,null])
   const du=await p.evaluate(()=>['zwei','ecke','lauf','bruch','fern','tempo','halt'].flatMap(id=>[lehrSie(T('end.'+id+'.q')),0,1,2].map((x,i)=>i?endStepText(id,x):x)).filter(t=>/\b(du|dich|dir|dein\w*)\b/i.test(t)));assert.deepEqual(du,[],'Fridolin siezt')
   assert.deepEqual(p.fehler,[])
  }finally{await p.close()}
@@ -41,6 +43,7 @@ async function runde(browser,out){
  try{
   await tippe(r.locator('#krSeite [data-kr=liste]'));await r.locator('#endbody .eg').first().waitFor();assert.equal(await r.locator('#endbody .eg:visible').count(),14);assert.deepEqual(await r.locator('#endbody .eg').evaluateAll(l=>l.filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.innerText)),[],'Nichts abgeschnitten');assert.equal(await r.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.doesNotMatch(await r.locator('#endbody').innerText(),/[A-Za-zÄÖÜäöüß]{4}/,'Alle Namen übersetzt')
   if(out)await r.screenshot({fullPage:true,path:path.join(out,'endspielneu-liste-ru-320.jpg'),quality:84})
+  assert.deepEqual(await r.evaluate(()=>[...document.querySelectorAll('[data-kurz]')].filter(b=>b.getClientRects().length&&/[A-Za-zÄÖÜäöüß]{3}/.test(b.dataset.kurz)).map(b=>b.dataset.kurz)),[],'Die Wörter unter den Kreisen sind übersetzt')
   assert.deepEqual(r.fehler,[])
  }finally{await r.close()}
 }

@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'b15b251535') return;
+if (bau === '522cc6973f') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -3920,7 +3920,7 @@ function toolCaption(id, symbol, label, description = label) {
 const b = $(id);
 b.title = description;
 b.dataset.ic = symbol;
-b.dataset.wort = label.replace(/ \(\d+\)$/, '');
+b.dataset.wort = trRaw(label.replace(/ \(\d+\)$/, ''));
 b.classList.remove('krText');
 b.setAttribute('aria-label', description);
 const n = /\((\d+)\)$/.exec(label);
@@ -6675,9 +6675,30 @@ const fits = all
 const pick = fits[0] || all.sort(near)[0];
 return { u: pick.u, plan: pick.fit || now === 2 || (id === 'krrk' && now === 1) };
 }
+function endLaeufer(g) {
+const men = endMen(g);
+if (g.turn() !== 'w' || g.in_check() || Object.keys(men).some(t => /[qrbn]/.test(t) && men[t].length)) return null;
+const rivale = Math.min(9, ...men.p.map(y => endRank(y) - (endRank(y) === 6 ? 1 : 0))),
+frei = men.P.map(x => {
+const r = endRank(x),
+n = 7 - r - (r === 1 ? 1 : 0),
+weg = Array.from({ length: 7 - r }, (_, i) => x[0] + (r + 2 + i));
+return {
+x,
+n,
+weg,
+ok: endFrei(x, men.p) && weg.every(s => !g.get(s)) && endDist(men.k, weg.at(-1)) > n && rivale >= n,
+};
+})
+.filter(b => b.ok)
+.sort((a, b) => a.n - b.n)[0];
+return frei ? frei.x + frei.weg[endRank(frei.x) === 1 ? 1 : 0] + (frei.n === 1 ? 'q' : '') : null;
+}
 async function endPlanMove(id, g, goal, my, top = -1) {
 const sure = endExactMove(id, g, goal, top);
 if (sure) return sure;
+const lauf = goal === 'promote' && endLaeufer(g);
+if (lauf) return { u: lauf, plan: true };
 const fen = g.fen(),
 now = endStep(id, g),
 men = endMen(g),
