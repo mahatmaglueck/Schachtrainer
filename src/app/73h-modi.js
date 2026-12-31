@@ -25,16 +25,21 @@ const MO = {
 };
 const MO_KURZ = 2500;
 const MO_WERT = { p: 1, n: 3, b: 3, r: 5, q: 9 };
-const moId = () => (mode === 'duo' ? 'duo-' + ZZ.id : game);
+const moId = () => (mode === 'duo' ? 'duo-' + ZZ.id : mode === 'mini' ? 'mini-' + MGS.rid : game);
 
 /* ---------- Wo gilt was? ---------- */
-// Hier spricht der Trainer: beim gemeinsamen Lernen einer Eröffnung und in Partien gegen Bots.
+// In diesen Minispielen steht alles auf dem echten Brett oder leuchtet dort. Mauern, Ziele je Figur und das Spielfeld beim Knobeln
+// zeigt nur der Bildschirm, dort bleibt das Brett zu sehen.
+const moMini = () => !!MGS.g && !KN[MGS.id] && !MGS.g.na?.wall?.size && !MGS.g.na?.home?.length;
+// Hier spricht der Trainer: beim gemeinsamen Lernen einer Eröffnung, in Partien gegen Bots und in Minispielen.
 const moFuehrt = () =>
-  view === 'spiel' &&
-  !SPV.sel &&
-  (mode === 'duo'
-    ? zzLive() && (ZZ.lern ? coOnL() || ZZ.lern.st === 'tell' : !!ZZ.fen && coOnL())
-    : mode === 'play' && coachOn());
+  mode === 'mini'
+    ? view === 'mini' && !MGS.res && !MGS.zwei?.fern?.zu && !MGS.zwei?.fern?.fremd && coOnL() && moMini()
+    : view === 'spiel' &&
+      !SPV.sel &&
+      (mode === 'duo'
+        ? zzLive() && (ZZ.lern ? coOnL() || ZZ.lern.st === 'tell' : !!ZZ.fen && coOnL())
+        : mode === 'play' && coachOn());
 // Am Brett sitzt auch, wessen Nachbar das Brett verbunden hat (73g-gleichesbrett.js).
 const moNeben = () => mode === 'duo' && gbDa() && !gbMeldet();
 const moAmBrett = () => !!ebSpiel() && (moNeben() || BG.zustand === 'an' || (MO.war && BG.versucht()));
@@ -42,7 +47,7 @@ const moAmBrett = () => !!ebSpiel() && (moNeben() || BG.zustand === 'an' || (MO.
 const moSteht = () => moNeben() || (EB.da && EB.id === ebSpiel()?.id && !(EB.fehl && !EB.fehl.offen));
 // g: das Gespräch statt des Bretts, d: über dem Brett, u: unter dem Brett, sonst steht alles in seiner gewohnten Blase.
 function moArt() {
-  if (mode === 'mini') return view === 'mini' && MO.f && !ZEN.on ? 'u' : '';
+  if (mode === 'mini' && !(moFuehrt() && moAmBrett())) return view === 'mini' && MO.f && !ZEN.on ? 'u' : '';
   if (mode === 'learn') return MO.f && !ZEN.on ? 'u' : '';
   if (!moFuehrt() || ZEN.on || pendingPromo) return '';
   const am = moAmBrett();
@@ -179,9 +184,11 @@ function moHtml(art) {
     dran =
       mode === 'duo'
         ? zzStand() + klRest()
-        : mode === 'mini' || mode === 'learn' || game.turn() === side
-          ? stT(['Du bist am Zug', 'Your move'])
-          : T('ed.warte'),
+        : mode === 'mini' && art === 'g'
+          ? $('otext').querySelector('.obst')?.textContent || ''
+          : mode === 'mini' || mode === 'learn' || game.turn() === side
+            ? stT(['Du bist am Zug', 'Your move'])
+            : T('ed.warte'),
     brett = art === 'g' ? EB.text || $('otext').querySelector('.zzSagt')?.textContent || '' : '',
     knopf = (attr, t, gold) => `<button type="button" class="btn${gold ? ' pri' : ''}" ${attr}>${esc(t)}</button>`;
   let gross = S.t,
@@ -215,12 +222,16 @@ function moHtml(art) {
       .join('<br><br>');
   else if (art === 'g' && !F && !X && !klein && mode === 'duo' && hintSq && !ZZ.lern?.wort)
     klein = esc(T('lesson.square', { sq: hintSq }));
+  // Im Gespräch fehlt die Karte unter dem Brett. Der Stand und die gewürfelte Figur gehören dazu.
+  const punkte = art === 'g' && mode === 'mini' ? $('otext').querySelector('.naScore')?.textContent : '',
+    wurf = art === 'g' && mode === 'mini' && MGS.die ? mgDie(MGS.die) : '';
+  if (punkte) klein = [klein, esc(punkte)].filter(Boolean).join('<br><br>');
   if (neckt) klein = [klein, `<b>${esc(neckt.c.n)}</b>: ${esc(neckt.t)}`].filter(Boolean).join('<br><br>');
   const oben = gross || esc(dran),
     stand = X
       ? [X.stand && lehrSie(X.stand, c.id), art === 'g' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
       : art === 'g'
-        ? [gross && dran, mode === 'duo' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
+        ? [gross && dran, mode !== 'play' && $('oside').textContent].filter(Boolean).map(esc).join(' · ')
         : '';
   const bild = `<span class="coav" aria-hidden="true"${hjAv(c.id)}></span>`,
     blase = art === 'u';
@@ -228,6 +239,7 @@ function moHtml(art) {
     (blase ? `<div class="cobub mini wait">${bild}<div class="cotx">` : bild) +
     `<b>${zcName(r)}</b>` +
     `<p class="moT${oben.length > 110 ? ' lang' : ''}"${blase ? ' data-auf' : ''}>${oben}</p>` +
+    wurf +
     (klein ? `<p class="moN">${klein}</p>` : '') +
     (X?.feld
       ? `<textarea class="moText" rows="2" maxlength="${EM_LANG}" aria-label="${esc(X.feld)}" placeholder="${esc(X.feld)}"></textarea>`
