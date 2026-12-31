@@ -6,7 +6,7 @@ namespace {
 	use OCA\Schachtrainer\Service\{Champions, Depot, WorldMatches};
 	require __DIR__ . '/nextcloud-stubs.php';
 	require __DIR__ . '/db-stubs.php';
-	foreach (['Depot', 'WorldMatches', 'Champions'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
+	foreach (['Depot', 'WorldMatches', 'MatchRules', 'Champions'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
 	function check(bool $ok, string $what): void { if (!$ok) { fwrite(STDERR, "FAIL: $what\n"); exit(1); } }
 
 	// 1 · Namen, wie sie in Partiesammlungen stehen
@@ -41,7 +41,7 @@ namespace {
 	// 4 · Aus geladenen Weltmeisterschaften: Liste, Partien, eigene Seite des Bretts, Partien für die Engine
 	$conf = new \OCP\IConfig(); $net = new \OCP\Http\Client\IClientService(); $data = new \OCP\Files\IAppData(); $db = new \OCP\IDBConnection();
 	$db->pdo->exec('CREATE TABLE st_games (user_id TEXT, uci TEXT, my_color TEXT, played_at INT, source TEXT)');
-	$db->pdo->exec('CREATE TABLE st_matches (white TEXT, black TEXT, uci TEXT, status TEXT, updated INT)');
+	$db->pdo->exec('CREATE TABLE st_matches (white TEXT, black TEXT, uci TEXT, status TEXT, updated INT, neun INT DEFAULT 518)');
 	$new = function () use ($db, $conf, $net, $data): Champions {
 		$w = new WorldMatches($d = new Depot($data, $net, new \OCP\ITempManager()), $net, $conf, new \Psr\Log\LoggerInterface()); $w->pause = 0;
 		return new Champions($db, $conf, $w, $d);
@@ -83,7 +83,10 @@ namespace {
 	$ital = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1g1 g8f6 d2d3 d7d6 c2c3 e8g8 b1d2 a7a6 c4b3 c5a7 h2h3 h7h6 f1e1 f8e8 d2f1 c8e6';
 	$add($ital, 'w', 10); $add($ital, 'b', 9); $add($ital, 'w', 30, 'pgn'); $add($ital, 'w', 30, 'duo'); $add('e2e4 e7e5', 'w', 5);
 	check($c->like('rene') === ['games' => 19] && $c->saved(['rene']) === [], 'Neunzehn reichen nicht: ' . json_encode($c->like('rene')));
-	$db->pdo->prepare('INSERT INTO st_matches VALUES (?,?,?,?,?)')->execute(['anna', 'rene', $ital, 'done', 99]);
+	$match = $db->pdo->prepare('INSERT INTO st_matches VALUES (?,?,?,?,?,?)');
+	$match->execute(['anna', 'rene', $ital, 'done', 98, 335]);
+	check($c->like('rene') === ['games' => 19], 'Schach960 zählt nicht mit');
+	$match->execute(['anna', 'rene', $ital, 'done', 99, 518]);
 	$r = $c->like('rene');
 	check($r['games'] === 20 && $r['id'] === 'fischer' && $r['pct'] > 0 && $r['pct'] <= 100, 'Zwanzig Partien, ein Vorbild: ' . json_encode($r));
 	check($c->saved(['rene', 'anna']) === ['rene' => ['id' => 'fischer', 'pct' => $r['pct']]], 'Für andere sichtbar abgelegt');

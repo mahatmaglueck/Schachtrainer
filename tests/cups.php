@@ -79,7 +79,7 @@ namespace {
 
 	/* ---------- Ein ganzes Turnier ---------- */
 	$db = new OCP\IDBConnection();
-	$db->pdo->exec('CREATE TABLE st_matches (id INTEGER PRIMARY KEY, white TEXT, black TEXT, created_by TEXT, uci TEXT, fen TEXT, status TEXT, result TEXT, reason TEXT, created INTEGER, updated INTEGER, zh INTEGER, match_rev INTEGER DEFAULT 0, draw_side TEXT DEFAULT \'-\');
+	$db->pdo->exec('CREATE TABLE st_matches (id INTEGER PRIMARY KEY, white TEXT, black TEXT, created_by TEXT, uci TEXT, fen TEXT, status TEXT, result TEXT, reason TEXT, created INTEGER, updated INTEGER, zh INTEGER, neun INTEGER, match_rev INTEGER DEFAULT 0, draw_side TEXT DEFAULT \'-\');
 		CREATE TABLE st_cups (id INTEGER PRIMARY KEY, owner_uid TEXT, group_id TEXT, mode TEXT, rounds INTEGER, days INTEGER, round INTEGER, status TEXT, due TEXT, since INTEGER, begins TEXT DEFAULT \'\', at INTEGER DEFAULT 0);
 		CREATE TABLE st_cup_people (id INTEGER PRIMARY KEY, cup_id INTEGER, user_id TEXT, state TEXT, seen INTEGER DEFAULT 0, UNIQUE(cup_id, user_id));
 		CREATE TABLE st_cup_games (id INTEGER PRIMARY KEY, cup_id INTEGER, round INTEGER, white INTEGER, black INTEGER DEFAULT 0, match_id INTEGER DEFAULT 0, result TEXT DEFAULT \'\')');
