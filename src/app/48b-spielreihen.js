@@ -246,7 +246,14 @@ function spPersonKey(p) {
 // Jemand zum Spielen, nicht „Alle“, „Zu zweit am Brett“, „Schach960“ oder „Freund herausfordern“
 const spPerson = x => !['more', 'duo-neu', 'neun', 'invite'].includes(x.id);
 function spFriends(nur) {
-  const out = spPeople()
+  // Erst die drei Felder, dann die Leute, gegen die du gespielt hast (Wunsch von René, 31.12.2026).
+  const out = [
+    { id: 'duo-neu', art: { ic: 'users' }, t: T('zz.t'), go: () => zzSeite() },
+    { id: 'neun', art: { ic: 'wuerfel' }, t: T('neun.t'), go: () => neunSeite() },
+  ];
+  // Herausfordern geht nur innerhalb der Nextcloud. Die Karte steht immer da, damit die Reihe nie fehlt (Wunsch von René, 26.12.2026).
+  if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
+  const leute = spPeople()
     // Was noch läuft, steht unter „Offene Partien“. Hier stehen Leute, gegen die schon eine Partie zu Ende ging.
     .filter(p => p.games?.length && (!nur || FAVS.has(spPersonKey(p))))
     .slice(0, nur ? undefined : SP_PEOPLE)
@@ -265,11 +272,7 @@ function spFriends(nur) {
         go: () => spProfile(spPersonKey(p)),
       };
     });
-  out.push({ id: 'duo-neu', art: { ic: 'users' }, t: T('zz.t'), go: () => zzSeite() });
-  out.push({ id: 'neun', art: { ic: 'wuerfel' }, t: T('neun.t'), go: () => neunSeite() });
-  // Herausfordern geht nur innerhalb der Nextcloud. Die Karte steht immer da, damit die Reihe nie fehlt (Wunsch von René, 26.12.2026).
-  if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
-  return out;
+  return [...out, ...leute];
 }
 // Der Reiter „Freunde“: Suche nach Leuten in der Nextcloud, darunter laufende Partien und frühere Gegner
 function spInvite() {

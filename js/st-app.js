@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '522cc6973f') return;
+if (bau === 'ad665c3f27') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -26651,7 +26651,12 @@ return bot ? 'b' + bot.id : 'pp:' + p.k;
 }
 const spPerson = x => !['more', 'duo-neu', 'neun', 'invite'].includes(x.id);
 function spFriends(nur) {
-const out = spPeople()
+const out = [
+{ id: 'duo-neu', art: { ic: 'users' }, t: T('zz.t'), go: () => zzSeite() },
+{ id: 'neun', art: { ic: 'wuerfel' }, t: T('neun.t'), go: () => neunSeite() },
+];
+if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
+const leute = spPeople()
 .filter(p => p.games?.length && (!nur || FAVS.has(spPersonKey(p))))
 .slice(0, nur ? undefined : SP_PEOPLE)
 .map(p => {
@@ -26669,10 +26674,7 @@ k: spResTx(g.r, g.me),
 go: () => spProfile(spPersonKey(p)),
 };
 });
-out.push({ id: 'duo-neu', art: { ic: 'users' }, t: T('zz.t'), go: () => zzSeite() });
-out.push({ id: 'neun', art: { ic: 'wuerfel' }, t: T('neun.t'), go: () => neunSeite() });
-if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
-return out;
+return [...out, ...leute];
 }
 function spInvite() {
 spSetup('freunde');
