@@ -1,6 +1,6 @@
 /* ================= Zwei Handys, ein elektronisches Brett (Idee von René, 30.12.2026, #302) =================
    Ein Brett verbindet sich nur mit einem Gerät, und das iPhone kann es im Browser gar nicht. Sitzen beide davor, meldet deshalb das
-   verbundene Gerät die Züge beider Farben, das andere ist über die Nextcloud dabei (73c-zuzweitfern.js). Beide müssen das bestätigen.
+   verbundene Gerät die Züge beider Farben, das andere ist über die Nextcloud dabei (73c-zuzweitfern.js). Wessen Farbe das Brett mitzieht, der muss zustimmen.
    d.table: [ich, die andere Person], 0 nein, 1 ja, 2 ja und mein Gerät ist verbunden.
    Jeder behält am eigenen Gerät seinen Trainer. Verzieht sich die andere Person am Brett, steht hier nichts dazu. Ihr Gerät erfährt es
    und hilft ihr dort. Tipps leuchten am gemeinsamen Brett nicht, sonst sähe sie der andere mit.
@@ -8,7 +8,8 @@
 /* Seit 1.95.59 gilt es auch in Partien gegen Freunde (Matches::table) und in Minispielen an zwei Geräten (#349). gbOrt ist die Übung oder Partie,
    um die es gerade geht. Verbindet sich ein Brett, fragt die App von selbst, für jede Übung und Partie nur einmal (ot-brettfrage).
    Anfangen kann auch das Gerät ohne Brett: Es bittet die andere Person, ihres zu verbinden (René, 31.12.2026). Verbindet oder trennt die es später,
-   erfährt das andere Gerät es von selbst (gbNach). */
+   erfährt das andere Gerät es von selbst (gbNach). Wer das Brett der anderen Person nutzen will, hat damit alles gesagt: Ist es dort schon verbunden,
+   spielen beide gleich los, ohne zweite Rückfrage (gbFolgt). Nur andersherum fragt die App, sonst könnte jemand allein für beide ziehen. */
 const GB_MERK = 30;
 const gbOrt = () =>
   mode === 'match'
@@ -26,7 +27,9 @@ const gbDa = () => !!gbOrt() && !gbOrt().zu && gbStand().every(Boolean) && gbSta
 const gbOhne = () => !!gbOrt() && !gbOrt().zu && gbStand().every(x => x === 1);
 // Dieses Gerät meldet beide Farben.
 const gbMeldet = () => gbDa() && gbStand()[0] === 2;
-const gbFrage = () => !!gbOrt() && !gbOrt().zu && gbStand()[1] > 0 && !gbStand()[0];
+// Die andere Person will hier mitspielen, und das Brett ist schon verbunden.
+const gbBereit = () => !!gbOrt() && !gbOrt().zu && gbStand()[1] === 1 && !gbStand()[0] && BG.zustand === 'an';
+const gbFrage = () => !!gbOrt() && !gbOrt().zu && gbStand()[1] > 0 && !gbStand()[0] && !gbBereit();
 const gbKenn = () => (mode === 'match' ? 'm' : 'p') + gbOrt().d.id;
 const gbGefragt = () => (ls.get('ot-brettfrage') || '').split(',').filter(Boolean);
 const gbVorbei = () =>
@@ -49,7 +52,7 @@ function gbSagt() {
   // Beim gemeinsamen Üben geht vor, was sonst zu sagen ist.
   if (mode === 'duo' && ZZ.msg) return '';
   if (gbOhne()) return T('zf.b.ohne');
-  if (gbStand()[0] && !gbStand()[1]) return T('zf.b.warte', { n: gbName() });
+  if (gbStand()[0] && !gbStand()[1]) return T(gbStand()[0] === 2 ? 'zf.b.warte' : 'zf.b.gleich', { n: gbName() });
   return F.brett ? T(gbMeldet() ? 'zf.b.ich' : 'zf.b.da', { n: gbName() }) : '';
 }
 async function gbSetze(how) {
@@ -87,17 +90,27 @@ function gbNeu(F, d) {
   if (mode !== 'duo' || !zfZiel()) draw();
   return true;
 }
+const gbVerbinden = () => gbStand()[1] === 1 && BG.zustand !== 'an' && bgKann();
 // Ja sagen. Bittet die andere Person darum und ist hier noch nichts verbunden, kommt erst das Verbinden.
 function gbJa() {
   if (BG.zustand === 'an') return gbSetze(2);
-  if (gbStand()[1] === 2 || !bgKann()) return gbSetze(1);
-  return bgStart(() => gbSetze(2));
+  return gbVerbinden() ? bgStart(() => gbSetze(2)) : gbSetze(1);
 }
 // Das Brett kam dazu oder ging weg, nachdem hier schon ja gesagt war.
 function gbNach() {
   const ich = gbStand()[0];
   if (ich === 1 && BG.zustand === 'an' && gbStand()[1] !== 2) return gbSetze(2);
   if (ich === 2 && (BG.zustand === 'aus' || (BG.zustand === 'weg' && !BG.zuletzt))) return gbSetze(1);
+}
+// Klappt es nicht, etwa ohne Netz, versucht es das Gerät nach einer kurzen Pause wieder.
+async function gbFolgt() {
+  const F = gbBereit() && gbOrt();
+  if (!F || F.wahl || F.folgt) return;
+  F.folgt = true;
+  await gbSetze(2);
+  if (gbBereit() && gbOrt() === F) await new Promise(r => setTimeout(r, ZF_TAKT));
+  F.folgt = false;
+  gbFolgt();
 }
 function gbNein() {
   gbVorbei();
@@ -107,7 +120,7 @@ const gbTaten = () => {
   const [ich, gast] = gbStand();
   if (gbFragt())
     return [
-      { k: 'brettja', gold: true, t: T('zf.b.ja'), f: gbJa },
+      { k: 'brettja', gold: true, t: T(gbVerbinden() ? 'bg.on' : 'zf.b.ja'), f: gbJa },
       { k: 'brettnein', ic: 'x', t: T('zf.b.nein'), f: gbSelbst() ? gbNein : () => gbSetze(0) },
     ];
   if (ich) return [{ k: 'brett', ic: 'users', t: T(gast ? 'zf.b.aus' : 'zf.b.wartet'), f: () => gbSetze(0) }];
@@ -153,7 +166,12 @@ $('spKreise').addEventListener('click', e => {
   if (e.target.closest('[data-kr="tisch"]')) gbTaten()[0]?.f();
 });
 {
-  const c0 = mtCard;
+  const c0 = mtCard,
+    d0 = draw;
+  draw = function () {
+    d0();
+    gbFolgt();
+  };
   mtCard = function () {
     c0();
     gbKarte();
