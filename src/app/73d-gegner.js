@@ -285,7 +285,7 @@ function ggTaste(e) {
 
 /* Einhängen: Am Analysebrett blättert man, ohne dass die Kreise neu gemalt werden. */
 function ggAnalyse() {
-  krSetzen($('krVornZ'), ggDa() + bgKnopf());
+  krSetzen($('krVornZ'), ggDa() + bgKnopf() + stDa());
 }
 {
   const g0 = gmPlay,

@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '84e316caa4') return;
+if (bau === '69b3eee7dc') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=64d68e190b', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=fca49e3c7f', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -958,6 +958,7 @@ reqId = 0;
 const ICN = {
 skip: '<path d="M5 5l10 7-10 7zM19 5v14"/>',
 sound: '<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+soundOff: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 9.5l5 5M21.5 9.5l-5 5"/>',
 pause: '<path d="M8 5v14M16 5v14"/>',
 forward: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
 bulb: '<path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9H9Zm1 4h4"/>',
@@ -12084,7 +12085,7 @@ analyse();
 function tapZone(el, prev, next) {
 el.addEventListener('click', e => {
 if (e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm')) return;
-if (getSelection && String(getSelection()).length) return;
+if ((getSelection && String(getSelection()).length) || stBlase(e)) return;
 const r = el.getBoundingClientRect(),
 b = $(e.clientX - r.left < r.width / 2 ? prev : next);
 if (b && !b.disabled && !b.closest('.hide')) b.click();
@@ -15445,6 +15446,7 @@ return c.textContent;
 .join('\n')
 .trim();
 }
+const vlRolle = el => (el.id === 'olBlase' ? 'lektion' : el.matches('.cobub,.zcard') ? 'coach' : 'foe');
 function vlBoard() {
 const now = {},
 neu = {},
@@ -15452,7 +15454,7 @@ satz = {},
 on = vlCoachOn() && !VL.k;
 for (const el of document.querySelectorAll(VLB_BLASEN + VLB_CARD)) {
 if (!el.getClientRects().length) continue;
-const role = el.id === 'olBlase' ? 'lektion' : el.matches('.cobub,.zcard') ? 'coach' : 'foe',
+const role = vlRolle(el),
 who = vlWho(el.dataset.voice),
 t = vlRead(el);
 now[role] = who + '|' + t;
@@ -34753,6 +34755,8 @@ ubHol = url => api(url),
 ubHinten = () => false;
 let moDa = () => '';
 let gbKreis = () => '';
+let stDa = () => '',
+stBlase = () => null;
 function krPaint() {
 if (mode !== 'study') blasePaint('ocob', false);
 const el = $('spKreise'),
@@ -34769,9 +34773,10 @@ $('krVorn'),
 ggDa() +
 moDa() +
 bgKnopf() +
-gbKreis(),
+gbKreis() +
+stDa(),
 );
-krSetzen($('krVornZ'), ggDa() + bgKnopf());
+krSetzen($('krVornZ'), ggDa() + bgKnopf() + stDa());
 const freund = mode === 'match',
 neu = T('mt.new');
 krSetzen(

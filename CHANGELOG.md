@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.62 – 2026-12-31
+
+- **Nur Text am Brett**: Unter „Mehr“ schaltest du die Stimme aus und wieder ein, bei jedem Trainer und jedem Gegner. Wer gerade spricht, hört sofort auf, und der Text bleibt stehen.
+- **Noch einmal hören**: Tippst du auf eine Sprechblase, spricht die Person ihren Satz noch einmal, wenn es eine Aufnahme davon gibt.
+
 ## 1.95.61 – 2026-12-31
 
 - **Stellungen haben jetzt Namen.** Die App erkennt acht Muster in Taktikaufgaben und in deinen eigenen Partien, zum Beispiel den Durchbruch, den Zwischenzug mit Schach oder den Wettlauf der Bauern.
