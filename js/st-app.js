@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'ad665c3f27') return;
+if (bau === '565e6055f8') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=002c531e89', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=a188409ae2', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -4312,7 +4312,7 @@ mtToolsReset();
 MT.busy = false;
 VW.k = null;
 MT.d = null;
-MT.sure = false;
+MT.sure = MT.wahl = MT.brett = false;
 MT.msg = '';
 MT.g = new Chess();
 prevKey = null;
@@ -4353,6 +4353,10 @@ return;
 const ch = d.rev !== MT.d.rev || d.uci.length != MT.d.uci.length || d.status != MT.d.status;
 if (ch) {
 const shown = vwOk() ? VW.k : null;
+MT.brett =
+d.table?.every(Boolean) &&
+(MT.brett || String(d.table) !== String(before.table)) &&
+d.uci.length === before.uci.length;
 mtSet(d);
 if (shown !== null) {
 vwBuild(MT.g);
@@ -4374,7 +4378,7 @@ stErr(e);
 }
 mtPoll();
 },
-MT.d?.status === 'done' ? 30000 : 6000,
+MT.d?.status === 'done' ? 30000 : MT.takt?.() || 6000,
 );
 }
 async function mtTap(n) {
@@ -4383,9 +4387,10 @@ if (!d || d.status != 'active' || !d.myTurn || MT.busy || vwOk()) return;
 const r = extSel(n);
 if (r) return mtZug(r.u);
 }
-async function mtZug(u) {
+async function mtZug(u, tisch) {
 const d = MT.d;
-if (!d || d.status != 'active' || !d.myTurn || MT.busy) return;
+if (!d || d.status != 'active' || !(d.myTurn || tisch) || MT.busy) return;
+MT.brett = false;
 const t = new Chess(MT.g.fen());
 if (!mvUci(t, u)) return;
 const n0 = MT.g.history().length;
@@ -34723,6 +34728,7 @@ let ubNaechste = () => {},
 ubHol = url => api(url),
 ubHinten = () => false;
 let moDa = () => '';
+let gbKreis = () => '';
 function krPaint() {
 if (mode !== 'study') blasePaint('ocob', false);
 const el = $('spKreise'),
@@ -34738,7 +34744,8 @@ $('krVorn'),
 : '') +
 ggDa() +
 moDa() +
-bgKnopf(),
+bgKnopf() +
+gbKreis(),
 );
 krSetzen($('krVornZ'), ggDa() + bgKnopf());
 const freund = mode === 'match',
@@ -34931,7 +34938,12 @@ if (view !== 'spiel' || SPV.sel) return null;
 const g = mode === 'play' ? game : mode === 'match' ? MT.g : mode === 'duo' ? ZZ.g : null,
 id = mode === 'play' ? game : mode === 'duo' ? 'duo-' + ZZ.id : 'freund-' + MT.d?.id;
 return g?.game_over() && EB.id === id && EB.da
-? { id, g, ich: mode === 'play' ? side : mode === 'duo' ? g.turn() : MT.d.my, schluss: true }
+? {
+id,
+g,
+ich: mode === 'play' ? side : mode === 'duo' || MT.d.table?.[0] === 2 ? g.turn() : MT.d.my,
+schluss: true,
+}
 : null;
 }
 function ebSpiel() {
@@ -34966,15 +34978,18 @@ ruhe: EB_RUHE,
 zug: (m, ms) => (ZZ.fern ? gbZug : zzZug)(m.from + m.to + (m.promotion || ''), ms),
 };
 const d = MT.d;
-if (mode === 'match' && MT.g && d?.status === 'active')
+if (mode === 'match' && MT.g && d?.status === 'active') {
+const tisch = gbMeldet();
 return {
 id: 'freund-' + d.id,
 g: MT.g,
-ich: d.my,
-dran: !!d.myTurn && !MT.busy,
+ich: tisch ? MT.g.turn() : d.my,
+dran: (tisch || !!d.myTurn) && !MT.busy,
+beide: tisch,
 ruhe: 3 * EB_RUHE,
-zug: m => mtZug(m.from + m.to + (m.promotion || '')),
+zug: m => mtZug(m.from + m.to + (m.promotion || ''), tisch),
 };
+}
 return null;
 }
 function ebSoll(g, zusatz) {

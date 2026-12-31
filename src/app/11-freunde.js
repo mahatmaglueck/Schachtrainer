@@ -232,7 +232,7 @@ async function mtOpen(id, d) {
   MT.busy = false;
   VW.k = null;
   MT.d = null;
-  MT.sure = false;
+  MT.sure = MT.wahl = MT.brett = false;
   MT.msg = '';
   MT.g = new Chess();
   prevKey = null;
@@ -274,6 +274,10 @@ function mtPoll() {
           const ch = d.rev !== MT.d.rev || d.uci.length != MT.d.uci.length || d.status != MT.d.status;
           if (ch) {
             const shown = vwOk() ? VW.k : null;
+            MT.brett =
+              d.table?.every(Boolean) &&
+              (MT.brett || String(d.table) !== String(before.table)) &&
+              d.uci.length === before.uci.length;
             mtSet(d);
             if (shown !== null) {
               vwBuild(MT.g);
@@ -295,7 +299,7 @@ function mtPoll() {
       }
       mtPoll();
     },
-    MT.d?.status === 'done' ? 30000 : 6000,
+    MT.d?.status === 'done' ? 30000 : MT.takt?.() || 6000,
   );
 }
 async function mtTap(n) {
@@ -305,9 +309,11 @@ async function mtTap(n) {
   if (r) return mtZug(r.u);
 }
 // Vom Bildschirm und vom elektronischen Brett (71c-brettspiel.js)
-async function mtZug(u) {
+// tisch: Beide sitzen an diesem Brett, dann kommt von hier auch der Zug der anderen Person.
+async function mtZug(u, tisch) {
   const d = MT.d;
-  if (!d || d.status != 'active' || !d.myTurn || MT.busy) return;
+  if (!d || d.status != 'active' || !(d.myTurn || tisch) || MT.busy) return;
+  MT.brett = false;
   const t = new Chess(MT.g.fen());
   if (!mvUci(t, u)) return;
   const n0 = MT.g.history().length;

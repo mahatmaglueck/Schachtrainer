@@ -79,7 +79,7 @@ namespace {
 
 	/* ---------- Ein ganzes Turnier ---------- */
 	$db = new OCP\IDBConnection();
-	$db->pdo->exec('CREATE TABLE st_matches (id INTEGER PRIMARY KEY, white TEXT, black TEXT, created_by TEXT, uci TEXT, fen TEXT, status TEXT, result TEXT, reason TEXT, created INTEGER, updated INTEGER, zh INTEGER, neun INTEGER, match_rev INTEGER DEFAULT 0, draw_side TEXT DEFAULT \'-\');
+	$db->pdo->exec('CREATE TABLE st_matches (id INTEGER PRIMARY KEY, white TEXT, black TEXT, created_by TEXT, uci TEXT, fen TEXT, status TEXT, result TEXT, reason TEXT, created INTEGER, updated INTEGER, zh INTEGER, neun INTEGER, match_rev INTEGER DEFAULT 0, tisch INTEGER DEFAULT 0, draw_side TEXT DEFAULT \'-\');
 		CREATE TABLE st_cups (id INTEGER PRIMARY KEY, owner_uid TEXT, group_id TEXT, mode TEXT, rounds INTEGER, days INTEGER, round INTEGER, status TEXT, due TEXT, since INTEGER, begins TEXT DEFAULT \'\', at INTEGER DEFAULT 0);
 		CREATE TABLE st_cup_people (id INTEGER PRIMARY KEY, cup_id INTEGER, user_id TEXT, state TEXT, seen INTEGER DEFAULT 0, UNIQUE(cup_id, user_id));
 		CREATE TABLE st_cup_games (id INTEGER PRIMARY KEY, cup_id INTEGER, round INTEGER, white INTEGER, black INTEGER DEFAULT 0, match_id INTEGER DEFAULT 0, result TEXT DEFAULT \'\')');
@@ -213,5 +213,25 @@ namespace {
 	$db->pdo->exec("UPDATE st_cups SET status = 'run', round = 1, due = '2099-01-01' WHERE id = (SELECT MAX(id) FROM st_cups)"); $db->pdo->exec("INSERT INTO st_cup_people (cup_id, user_id, state) VALUES (99, 'ada', 'in')"); $db->pdo->exec("INSERT INTO st_cup_games (cup_id, round, white) VALUES (99, 1, 1)");
 	$cups->clean(time() + 29 * 86400); check($zahl('st_cups') === 5 && !$db->pdo->query('SELECT COUNT(*) FROM st_cup_games WHERE cup_id = 99')->fetchColumn(), 'noch da, nur die Reste sind weg: ' . $zahl('st_cups'));
 	$cups->clean(time() + 40 * 86400); check($zahl('st_cups') === 1 && $zahl('st_cup_games') === 0 && $zahl('st_cup_people') === 1, 'aufgeräumt: ' . json_encode([$zahl('st_cups'), $zahl('st_cup_games'), $zahl('st_cup_people')]));
+	/* ---------- Beide am selben elektronischen Brett (Matches::table, #349) ---------- */
+	$db->pdo->exec("INSERT INTO st_matches (id, white, black, created_by, uci, fen, status, created, updated, zh, neun, match_rev) VALUES (900, 'ada', 'ben', 'ada', '', '', 'active', 1, 1, 0, 518, 0)");
+	$tisch = fn (string $u, int $how): array => $matches->table($matches->get(900), $u, $how)['table'];
+	$zug = fn (string $u, string $m, int $n): array => $matches->move($matches->get(900), $u, $m, $n);
+	$geht = function (callable $f): bool { try { $f(); return true; } catch (DomainException $e) { return false; } };
+	$post = fn (): int => count($notes->sent);
+	check($matches->view($matches->get(900), 'ada')['table'] === [0, 0] && !$geht(fn () => $zug('ben', 'e2e4', 0)), 'ohne Zusage zieht jede Person nur ihre Farbe');
+	foreach ([['cem', 2], ['', 2], ['ada', 3], ['ada', -1]] as $x) { check(!$geht(fn () => $tisch(...$x)), 'geht nicht: ' . json_encode($x)); }
+	// Ada ist verbunden und fragt. Bis Ben zusagt, ändert das nichts.
+	check($tisch('ada', 2) === [2, 0] && $matches->view($matches->get(900), 'ben')['table'] === [0, 2], 'jede Seite sieht zuerst sich selbst');
+	$zug('ada', 'e2e4', 0); check(!$geht(fn () => $zug('ada', 'e7e5', 1)), 'eine Zusage allein reicht nicht');
+	// Ben sagt zu: Adas Gerät meldet beide Farben, Bens Gerät weiter nur seine. Benachrichtigt wird niemand, beide sitzen davor.
+	check($tisch('ben', 1) === [1, 2], 'zugesagt'); $vor = $post(); $x = $zug('ada', 'e7e5', 1);
+	check([$x['uci'], $x['myTurn'], $post()] === [['e2e4', 'e7e5'], true, $vor], 'der Zug der anderen Person: ' . json_encode([$x['uci'], $x['myTurn'], $post() - $vor]));
+	check(!$geht(fn () => $zug('ben', 'g1f3', 2)) && !$geht(fn () => $zug('cem', 'g1f3', 2)) && !$geht(fn () => $zug('ada', 'g1f3', 1)), 'nur das verbundene Gerät, keine Fremden, nichts Veraltetes');
+	// Ein Remisangebot von Weiß bleibt stehen, wenn Weiß zieht, und verfällt mit dem Zug von Schwarz, egal von welchem Gerät er kommt.
+	$db->pdo->exec("UPDATE st_matches SET draw_side = 'w' WHERE id = 900"); $zug('ada', 'g1f3', 2); check($matches->get(900)['draw_side'] === 'w', 'Angebot steht noch'); $zug('ada', 'b8c6', 3); check($matches->get(900)['draw_side'] === '-', 'Schwarz hat weitergespielt');
+	// Ein Nein von einer Person beendet es für beide.
+	check($tisch('ben', 0) === [0, 0] && $matches->view($matches->get(900), 'ada')['table'] === [0, 0], 'beendet'); $zug('ada', 'f1c4', 4); check(!$geht(fn () => $zug('ada', 'f8c5', 5)) && $post() > $vor, 'wieder getrennt');
+	$zug('ben', 'f8c5', 5); $db->pdo->exec("UPDATE st_matches SET status = 'done' WHERE id = 900"); check(!$geht(fn () => $tisch('ada', 2)), 'nach der Partie gibt es nichts zuzusagen');
 	echo "Turnier: Einladung, Auslosung, Ergebnisse, Fristen, Termine und Rechte in Ordnung\n";
 }

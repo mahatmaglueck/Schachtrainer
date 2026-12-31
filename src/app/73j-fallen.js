@@ -34,6 +34,11 @@ function faNaechste(alt = '') {
     neu = FALLEN.map(x => x.id).filter(id => !war.includes(id));
   return FA_VOR + [...neu, ...war].find(id => FA_VOR + id !== alt);
 }
+// Gemerkt wird sie schon beim Anfangen. Wer mittendrin aufhört, bekam sonst jedes Mal wieder die erste (Fehlermeldung von René, 31.12.2026).
+function faMerken(k) {
+  const id = faLinie(k).falle.id;
+  ls.set('ot-falle', [...faWar().filter(x => x !== id), id].join());
+}
 const faHat = (L, c = ZZ.ich) => faFarbe(L.k) === c;
 const faZ = l => Math.ceil(l.uci.length / 2);
 // stellt: ob die angemeldete Person die Falle stellt. Daraus ergibt sich ihre Farbe.
@@ -72,7 +77,6 @@ function faFalsch(L, i, u) {
 }
 function faEnde(L) {
   const id = L.l.falle.id;
-  ls.set('ot-falle', [...faWar().filter(x => x !== id), id].join());
   return [
     faErkannt(gaZuege(), L.l) ? T('fa.e.gut', { n: zzName(zzAnders(faFarbe(L.k))) }) : T('fa.e.rein'),
     T('fa.das', { f: faName(L) }),
@@ -107,7 +111,7 @@ function faBand(L) {
     ...zlHilfeTaten(),
     zu && !ZZ.g.game_over() && { k: 'frei', ic: 'swords', t: trRaw('Weiterspielen'), f: zlFrei },
     F && zfTatEnde(),
-    zu && !gbFrage() && { ...vorn, gold: true },
+    zu && !gbFragt() && { ...vorn, gold: true },
   ];
 }
 

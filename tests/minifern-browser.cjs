@@ -6,20 +6,21 @@ const {seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-brow
 module.exports=async function minifern(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14}})
  await Promise.all([0,1,2].map(k=>alle(browser,out,k)))
- await Promise.all([weg(browser,out,390,'light','de'),weg(browser,out,320,'light','ru'),stoerung(browser,out),amBrett(browser,out)])
- console.log('PASS: Alle 16 Minispiele an zwei Geräten: gleiche Aufstellung und Würfe, Pause, Ausfall, fremde Züge, Seitentausch, Ende und E-Brett')
+ await Promise.all([weg(browser,out,390,'light','de'),weg(browser,out,320,'light','ru'),stoerung(browser,out),amBrett(browser,out),einBrett(browser,out,390,'light','de'),vonDrueben(browser,out,390,'light','de'),vonDrueben(browser,out,320,'light','ru'),einBrett(browser,out,320,'dark','ru')])
+ console.log('PASS: Alle 16 Minispiele an zwei Geräten: gleiche Aufstellung und Würfe, Pause, Ausfall, fremde Züge, Seitentausch, Ende, E-Brett und ein Brett für beide')
 }
 // Wie Pairs.php: wer dran ist, welcher Durchgang, welche Nummer der Zug hat. Regeln prüft er nicht.
 function server(){
  const S={r:null,aus:{},post:[],n:7}
- const sicht=u=>{const r=S.r,own=u==='ada',w=(r.side==='w')===own;return{id:r.id,status:r.status,own,with:{uid:own?'ben':'ada',name:own?'Ben':'Ada'},my:w?'w':'b',line:r.line,half:0,stage:'free',moves:[...r.moves],turn:r.status==='on'&&(r.moves.length%2===0)===w,note:{f:{},t:[]},help:['',''],coach:['',''],table:[0,0],told:[{n:0,w:''},{n:0,w:''}],run:r.run,rev:r.rev,since:1,updated:Math.floor(Date.now()/1000)}}
+ const sicht=u=>{const r=S.r,own=u==='ada',w=(r.side==='w')===own;return{id:r.id,status:r.status,own,with:{uid:own?'ben':'ada',name:own?'Ben':'Ada'},my:w?'w':'b',line:r.line,half:0,stage:'free',moves:[...r.moves],turn:r.status==='on'&&(r.moves.length%2===0)===w,note:{f:{},t:[]},help:['',''],coach:['',''],table:own?[...(r.tisch||[0,0])]:[...(r.tisch||[0,0])].reverse(),told:[{n:0,w:''},{n:0,w:''}],run:r.run,rev:r.rev,since:1,updated:Math.floor(Date.now()/1000)}}
  S.ruf=(u,url,o)=>{
   const m=o.method||'GET',d=o.body?JSON.parse(o.body):{},nein=s=>({fehler:s}),r=S.r;S.post.push([u,m,url,d])
   if(S.aus[u])return nein(0)
   if(url==='/api/pairs'&&m==='POST'){if(!/^mini\|[a-z]+\|[1-9]\d{0,8}$/.test(d.line)||d.half!==0||d.stage!=='free')return nein(400);S.r={id:S.n++,status:'ask',side:d.side,line:d.line,moves:[],run:1,rev:1};return{ok:sicht(u)}}
   if(!r||!url.startsWith('/api/pairs/'+r.id))return nein(404)
   if(url.endsWith('/me')){if(d.join){r.status='on';r.rev++;return{ok:sicht(u)}}r.status='no';r.rev++;return{ok:sicht(u)}}
-  if(url.endsWith('/move')){if(r.status!=='on'||d.run!==r.run||d.n!==r.moves.length||!sicht(u).turn||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(d.move))return nein(409);r.moves.push(d.move);r.rev++;return{ok:sicht(u)}}
+  if(url.endsWith('/move')){if(r.status!=='on'||d.run!==r.run||d.n!==r.moves.length||!(sicht(u).turn||sicht(u).table.every(Boolean)&&sicht(u).table[0]===2)||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(d.move))return nein(409);r.moves.push(d.move);r.rev++;return{ok:sicht(u)}}
+  if(url.endsWith('/table')){const t=[...(r.tisch||[0,0])];t[u==='ada'?0:1]=d.how;r.tisch=d.how?t:[0,0];r.rev++;return{ok:sicht(u)}}
   if(url.endsWith('/next')){if(r.status!=='on'||d.rev!==r.rev||d.stage!=='free')return nein(409);if(d.swap)r.side=r.side==='w'?'b':'w';Object.assign(r,{moves:[],run:r.run+1,rev:r.rev+1});return{ok:sicht(u)}}
   if(m==='DELETE'){if(r.status==='on'){r.status='end';r.rev++}else S.r=null;return{ok:{}}}
   return{ok:sicht(u)}
@@ -109,3 +110,26 @@ const amBrett=(browser,out)=>paar(browser,{out},'brett',async([a,b],S)=>{
  await brett(a);S.r={id:9,status:'on',side:'w',line:'mini|bauern|4711',moves:[],run:1,rev:1};await a.evaluate(d=>zfAuf(d),S.sicht('ada'));await b.evaluate(d=>zfAuf(d),S.sicht('ben'));await a.waitForFunction(()=>ebSpiel()?.uebung);await a.evaluate(()=>B.stell(MGS.g.fen()));await a.waitForFunction(()=>EB.stand&&EB.da)
  await a.evaluate(()=>{const z=ebSpiel().zuege().find(z=>z.m.from==='e2');B.setz('e2','.');FB.push();setTimeout(()=>B.stell(z.fen),150)});await a.waitForFunction(()=>MGS.zwei.fern.L.length===1&&!MGS.zwei.fern.offen);await nach(b,1)
  await b.evaluate(()=>mgPlay(MGS.g.moves({verbose:true}).find(m=>m.from==='d7')));await b.waitForFunction(()=>MGS.zwei.fern.L.length===2&&!MGS.zwei.fern.offen);await nach(a,2);await a.waitForFunction(()=>B.text()).catch(()=>{throw Error('Das Brett sagt nicht, wie Ben gezogen hat')});assert.equal(S.r.moves.length,2);await a.evaluate(()=>B.stell(MGS.g.fen()));await a.waitForFunction(()=>EB.da&&!B.text());assert.equal(await a.evaluate(()=>mgMyTurn()),true)})
+// Ein Brett für beide (#349): Adas Gerät ist verbunden und fragt von selbst. Sagen beide ja, zählen vom Brett beide Farben, bis eine Person es beendet.
+const einBrett=(browser,out,width,colorScheme,lang)=>paar(browser,{out,width,colorScheme,lang},'einbrett',async([a,b],S,bild)=>{
+ const T=(p,k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),karte=p=>p.locator('#otext .gbKarte'),blick=p=>p.evaluate(()=>void __blick()),breit=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)
+ S.r={id:9,status:'on',side:'w',line:'mini|bauern|4711',moves:[],run:1,rev:1};await b.evaluate(d=>zfAuf(d),S.sicht('ben'));await a.evaluate(d=>zfAuf(d),S.sicht('ada'));assert.equal(await karte(a).count(),0,'Ohne Brett fragt niemand')
+ await brett(a);await karte(a).locator('[data-gb=brettja]').waitFor();assert.ok((await karte(a).innerText()).includes(await T(a,'zf.b.selbst',{n:'Ben'})));assert.equal(await breit(a),true);await bild(a,'einbrett-selbst')
+ const zieh=async(von,n)=>{await a.evaluate(von=>{const z=ebSpiel().zuege().find(z=>z.m.from===von);B.setz(von,'.');FB.push();setTimeout(()=>B.stell(z.fen),150)},von);await a.waitForFunction(n=>MGS.zwei.fern.L.length===n&&!MGS.zwei.fern.offen,n)}
+ // Bis Ben zusagt, zählt nur Adas Farbe
+ await karte(a).locator('[data-gb=brettja]').click();await blick(b);await karte(b).locator('[data-gb=brettja]').waitFor();assert.ok((await karte(b).innerText()).includes(await T(b,'zf.b.frage',{n:'Ada'})));assert.equal(await breit(b),true);await bild(b,'einbrett-frage');assert.equal(await a.evaluate(()=>gbMeldet()),false)
+ await karte(b).locator('[data-gb=brettja]').click();await b.waitForFunction(()=>gbDa());await blick(a);await a.waitForFunction(()=>gbMeldet());assert.deepEqual(S.r.tisch,[2,1]);assert.ok((await karte(a).innerText()).includes(await T(a,'zf.b.ich')));assert.ok((await karte(b).innerText()).includes(await T(b,'zf.b.da',{n:'Ada'})));assert.equal(await a.locator('#spKreise [data-kr=tisch]').getAttribute('aria-pressed'),'true')
+ await a.waitForFunction(()=>ebSpiel()?.uebung);await a.evaluate(()=>B.stell(MGS.g.fen()));await a.waitForFunction(()=>EB.stand&&EB.da)
+ await zieh('e2',1);await zieh('d7',2);await zieh('c2',3);assert.deepEqual(S.post.filter(x=>x[2].endsWith('/move')).map(x=>x[0]),['ada','ada','ada']);await nach(b,3);assert.deepEqual(await stand(b),await stand(a));assert.equal(await karte(b).count(),0,'Der Satz geht mit dem ersten Zug');await bild(b,'einbrett-dabei')
+ // Ben kann weiter am eigenen Gerät ziehen und es jederzeit beenden. Danach zählt vom Brett wieder nur Adas Farbe.
+ await b.evaluate(()=>mgPlay(MGS.g.moves({verbose:true}).find(m=>m.from==='h7')));await b.waitForFunction(()=>MGS.zwei.fern.L.length===4&&!MGS.zwei.fern.offen);await nach(a,4)
+ await b.evaluate(()=>gbSetze(0));await b.waitForFunction(()=>!gbDa());await blick(a);await a.waitForFunction(()=>!gbDa());await a.evaluate(()=>B.stell(MGS.g.fen()));await a.waitForFunction(()=>EB.da);await zieh('a2',5);assert.equal(await a.evaluate(()=>mgMyTurn()),false);assert.equal(await a.evaluate(()=>gbSelbst()),false,'Nach dem Ende fragt niemand wieder von selbst')})
+// Anfangen kann auch das Gerät ohne Brett: Ben tippt auf „Brett über Ada verbinden“, bei Ada führt das Ja gleich zum Verbinden. Geht das Brett weg und kommt wieder, weiß es Bens Gerät.
+const vonDrueben=(browser,out,width,colorScheme,lang)=>paar(browser,{out,width,colorScheme,lang},'drueben',async([a,b],S,bild)=>{
+ const T=(p,k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),karte=p=>p.locator('#otext .gbKarte'),blick=p=>p.evaluate(()=>void __blick()),breit=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)
+ await b.evaluate(()=>{BG.unfaehig=true});S.r={id:9,status:'on',side:'w',line:'mini|bauern|4711',moves:[],run:1,rev:1};await b.evaluate(d=>zfAuf(d),S.sicht('ben'));await a.evaluate(d=>zfAuf(d),S.sicht('ada'))
+ await b.locator('#spKreise [data-krmehr]').click();await b.locator('#krMenue [data-km]',{hasText:await T(b,'zf.b.ueber',{n:'Ada'})}).waitFor();assert.equal(await breit(b),true);await bild(b,'drueben-menue');await b.locator('#krMenue [data-km]',{hasText:await T(b,'zf.b.ueber',{n:'Ada'})}).click()
+ await b.waitForFunction(()=>gbStand()[0]===1);assert.ok((await karte(b).innerText()).includes(await T(b,'zf.b.warte',{n:'Ada'})));await blick(a);await karte(a).locator('[data-gb=brettja]').waitFor();assert.ok((await karte(a).innerText()).includes(await T(a,'zf.b.bitte',{n:'Ben'})));assert.equal(await breit(a),true);await bild(a,'drueben-bitte')
+ await karte(a).locator('[data-gb=brettja]').click();await a.waitForFunction(()=>BG.zustand==='an'&&gbMeldet());assert.deepEqual(S.r.tisch,[2,1]);await blick(b);await b.waitForFunction(()=>gbDa());assert.ok((await karte(b).innerText()).includes(await T(b,'zf.b.da',{n:'Ada'})));await bild(b,'drueben-dabei')
+ await a.evaluate(()=>BG.trennen());await a.waitForFunction(()=>gbStand()[0]===1);assert.deepEqual(S.r.tisch,[1,1]);await blick(b);await b.waitForFunction(()=>gbOhne());assert.ok((await karte(b).innerText()).includes(await T(b,'zf.b.ohne')));assert.equal(await a.evaluate(()=>gbMeldet()),false)
+ await a.locator('#spKreise [data-krmehr]').click();await a.locator('#krMenue [data-km]',{hasText:await T(a,'bg.on')}).first().click();await a.waitForFunction(()=>gbMeldet());assert.deepEqual(S.r.tisch,[2,1],'Wieder verbunden, niemand muss noch einmal zustimmen')})

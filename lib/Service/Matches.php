@@ -102,7 +102,33 @@ class Matches {
 			'uci' => $mv, 'start' => MatchRules::startFen($m), 'fen' => $m['fen'] ?: self::START, 'status' => $m['status'],
 			'result' => $m['result'], 'reason' => $m['reason'], 'myTurn' => $m['status'] === 'active' && $this->toMove($m) === $uid,
 			'updated' => (int)$m['updated'], 'link' => $this->link((int)$m['id']), 'zh' => (int)($m['zh'] ?? 0),
+			'table' => $my === 'w' ? $this->seats($m) : array_reverse($this->seats($m)),
 		];
+	}
+
+	/** Was Weiß und Schwarz zum gemeinsamen Brett gesagt haben: 0 = nein, 1 = ja, 2 = ja, und mein Gerät ist verbunden. Steht als Weiß + 3 · Schwarz in tisch. */
+	private function seats(array $m): array {
+		$t = (int)($m['tisch'] ?? 0);
+		return [$t % 3, intdiv($t, 3)];
+	}
+
+	/** Beide haben zugesagt, und das Gerät dieser Person ist mit dem Brett verbunden: Dann meldet es auch die Züge der anderen. */
+	private function shared(array $m, string $uid): bool {
+		[$w, $b] = $this->seats($m);
+		return $w > 0 && $b > 0 && ($m['white'] === $uid ? $w : $b) === 2;
+	}
+
+	/** Sitzen beide am selben elektronischen Brett? Jede Person antwortet nur für sich. Sagt eine nein, gilt es für beide nicht mehr. */
+	public function table(array $m, string $uid, int $how): array {
+		if ($m['status'] !== 'active' || !$this->isPlayer($m, $uid) || $how < 0 || $how > 2) {
+			throw new \DomainException('Das geht gerade nicht');
+		}
+		[$w, $b] = $this->seats($m);
+		$t = $how === 0 ? 0 : ($m['white'] === $uid ? $how + 3 * $b : $w + 3 * $how);
+		if ($t !== $w + 3 * $b) {
+			$this->update($m, ['tisch' => $t]);
+		}
+		return $this->view($this->get((int)$m['id']), $uid);
 	}
 
 	/** Zughilfe im Duell: die niedrigere Stufe von beiden. Sie steht beim Start fest. */
@@ -232,13 +258,15 @@ class Matches {
 		}
 	}
 
-	/** Zug speichern. $n = Zahl der Züge vor diesem Zug (Schutz gegen doppelte oder veraltete Züge). */
+	/** Zug speichern. $n = Zahl der Züge vor diesem Zug (Schutz gegen doppelte oder veraltete Züge).
+	 *  Am gemeinsamen Brett kommt von hier auch der Zug der anderen Person. Er zählt als ihrer. */
 	public function move(array $m, string $uid, string $uci, int $n): array {
 		if ($m['status'] !== 'active') {
 			throw new \DomainException('Die Partie ist beendet.');
 		}
 		$mv = $this->moves($m);
-		if ($this->toMove($m) !== $uid) {
+		$who = $this->toMove($m);
+		if ($who !== $uid && !$this->shared($m, $uid)) {
 			throw new \DomainException('Du bist nicht am Zug.');
 		}
 		if ($n !== count($mv)) {
@@ -254,12 +282,15 @@ class Matches {
 		if ($now['end']) {
 			$set += ['status' => 'done'] + $now['end'];
 		}
-		if (($m['draw_side'] ?? '-') !== ($m['white'] === $uid ? 'w' : 'b')) {
+		if (($m['draw_side'] ?? '-') !== ($m['white'] === $who ? 'w' : 'b')) {
 			$set['draw_side'] = '-';
 		}
 		$this->update($m, $set);
 		$opp = $m['white'] === $uid ? $m['black'] : $m['white'];
-		$this->notify((int)$m['id'], $opp, isset($set['status']) ? 'end' : 'move', $uid);
+		// Wer am selben Brett sitzt, hat den Zug gesehen.
+		if (isset($set['status']) || !($this->shared($m, $uid) || $this->shared($m, $opp))) {
+			$this->notify((int)$m['id'], $opp, isset($set['status']) ? 'end' : 'move', $uid);
+		}
 		return $this->view($this->get((int)$m['id']), $uid);
 	}
 

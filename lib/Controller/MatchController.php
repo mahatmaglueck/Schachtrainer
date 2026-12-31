@@ -157,6 +157,21 @@ class MatchController extends Controller {
 		}
 	}
 
+	/** Beide am selben elektronischen Brett (Matches::table) */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/matches/{id}/table', requirements: ['id' => '\d+'])]
+	public function table(int $id): JSONResponse {
+		$m = $this->mine($id);
+		if (!$m) {
+			return $this->err(404, 'Partie nicht gefunden');
+		}
+		try {
+			return new JSONResponse($this->matches->table($m, $this->uid, (int)($this->body()['how'] ?? 0)));
+		} catch (\DomainException $e) {
+			return $this->err(409, $e->getMessage());
+		}
+	}
+
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'POST', url: '/api/matches/{id}/resign', requirements: ['id' => '\d+'])]
 	public function resign(int $id): JSONResponse {

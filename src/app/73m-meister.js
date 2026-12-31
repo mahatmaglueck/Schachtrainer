@@ -307,6 +307,6 @@ function msBand(L) {
     msHier() && { k: 'hier', ic: 'swords', t: T('ms.hier'), f: msFrei },
     (zu || !F) && { k: 'nochmal', ic: 'neustart', t: stT(['Nochmal', 'Again']), f: () => zlNochmal('master') },
     F && zfTatEnde(),
-    zu && !gbFrage() && { k: 'tausch', gold: true, t: T('zw.tausch'), f: () => zlNochmal('master', true) },
+    zu && !gbFragt() && { k: 'tausch', gold: true, t: T('zw.tausch'), f: () => zlNochmal('master', true) },
   ];
 }

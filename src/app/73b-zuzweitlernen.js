@@ -118,7 +118,10 @@ function zlStart(n, ich, w) {
     ZZ.lern.ga = gaWahl(ZZ.lern, c, P.length ? P[gaLos(P.length)] : null, P.length ? null : w.alt);
     gaSeite();
   }
-  if (w.st === 'trap') faSeite();
+  if (w.st === 'trap') {
+    faMerken(w.k);
+    faSeite();
+  }
   if (l.meister) msNach(ZZ.lern);
   zlHilf();
   draw();
@@ -344,7 +347,7 @@ function zlTaten() {
     L.fertig && st && frei,
     F && zfTatEnde(),
     L.fertig &&
-      !gbFrage() &&
+      !gbFragt() &&
       (st ? { k: 'stufe', gold: true, t: T('zw.' + st), f: () => zlNochmal(st) } : { ...frei, gold: true }),
   ];
 }
