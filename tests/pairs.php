@@ -142,6 +142,18 @@ namespace {
 	$x = $als('ben')->next($id, 'free', true, $rev)->data; check([$x['moves'], $x['run'], $x['my'], $x['turn'], $x['stage']] === [[], 2, 'w', false, 'free'] && $als('ada')->next($id, 'free', false, $rev)->status === 409 && $zug('ada', 'e8d7', 0, [], 2)->status === 200, 'von vorn mit getauschten Farben: ' . json_encode($x));
 	check($als('ada')->end($id)->status === 200, 'Stellung beendet'); $als('ben')->end($id); $id = $alt; $zug = $alt_zug;
 
+	// Minispiele (#306): nur bekannte, nur frei und nur mit Losnummer. Die Regeln prüfen die Geräte, der Server nur Reihenfolge, Form und Durchgang.
+	foreach (['mini|', 'mini|bauern', 'mini|bauern|', 'mini|bauern|0', 'mini|bauern|1234567890', 'mini|naschen|5', 'mini|bauern|5|x', "mini|bauern|5\n", 'mini|Bauern|5'] as $l) {
+		check($als('ada')->create('ben', $l, 0, 'free', 'w')->status === 400, 'kein Minispiel: ' . json_encode($l));
+	}
+	check($als('ada')->create('ben', 'mini|bauern|5', 6, 'see', 'w')->status === 400 && $als('ada')->create('ben', 'mini|bauern|5', 0, 'see', 'w')->status === 400 && !$pairs->opening('mini|bauern|5', 6), 'ein Minispiel hat keine Lernstufen');
+	$alt = $id; $alt_zug = $zug; $id = $als('ada')->create('ben', 'mini|wuerfel|4711', 0, 'free', 'b')->data['id']; $zug = fn (string $u, string $m, int $n, int $run = 1) => $als($u)->move($id, $m, $run, $n, []); $x = $als('ben')->answer($id, true)->data;
+	check([$x['status'], $x['stage'], $x['half'], $x['my'], $x['turn'], $x['line']] === ['on', 'free', 0, 'w', true, 'mini|wuerfel|4711'], 'Minispiel angenommen: ' . json_encode($x));
+	check($zug('ada', 'e7e5', 0)->status === 409 && $zug('ben', 'e2e9', 0)->status === 409 && $zug('ben', 'a1a1', 0)->status === 200 && $zug('ben', 'e2e4', 1)->status === 409 && $zug('ada', 'a2a5', 1)->data['moves'] === ['a1a1', 'a2a5'] && $zug('ben', 'e2e4', 1)->status === 409, 'aussetzen und abwechselnd ziehen');
+	$rev = $als('ada')->look($id)->data['rev']; check($als('ada')->next($id, 'see', false, $rev)->status === 409 && $als('ada')->next($id, 'free', false, $rev, 'mini|dame|5')->status === 409, 'es bleibt dieses Minispiel');
+	$x = $als('ada')->next($id, 'free', true, $rev)->data; check([$x['moves'], $x['run'], $x['my'], $x['turn'], $x['line']] === [[], 2, 'w', true, 'mini|wuerfel|4711'] && $zug('ada', 'e2e4', 0)->status === 409 && $zug('ada', 'e2e4', 0, 2)->status === 200, 'noch einmal mit getauschten Seiten: ' . json_encode($x));
+	check($als('ada')->end($id)->status === 200, 'Minispiel beendet'); $als('ben')->end($id); $id = $alt; $zug = $alt_zug;
+
 	// Ein Brett für beide (#302): Erst wenn beide zusagen, meldet das verbundene Gerät auch die Züge der anderen Person. Was sie falsch macht, liest nur sie.
 	$alt = $id; $id = $als('ada')->create('ben', $linie, 6, 'guide', 'w')->data['id']; $als('ben')->answer($id, true); $tisch = fn (string $u): array => $als($u)->look($id)->data['table'];
 	$zug = fn (string $u, string $m, int $n, array $nt = [], int $run = 1, array $da = []) => $als($u)->move($id, $m, $run, $n, $nt, $da);

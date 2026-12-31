@@ -25,6 +25,9 @@ use OCP\IUserManager;
  * trap ist eine Eröffnungsfalle, line heißt dann „falle|“ und ihr Name. Wer sie stellt, hängt an der Farbe. Sie kann wie der Geheimauftrag
  * vor dem Ende vorbei sein, und danach darf eine andere Falle folgen.
  * line ist entweder eine Variante der App (Eröffnung|Name) oder mit „fen|“ davor eine Stellung, die beide ausspielen. Dann gibt es nur die Stufe free.
+ * Mit „mini|“ davor ist es ein Minispiel gegeneinander (Name und Losnummer), auch das nur in der Stufe free. Seine Regeln kennt der Server
+ * nicht: Er hält fest, wer dran ist, und beide Geräte prüfen jeden Zug selbst. Aus der Losnummer entstehen auf beiden dieselbe Aufstellung
+ * und dieselben Würfe. Wer aussetzt, schickt a1a1.
  * team ist „Als Team“: Beide zählen ihre Züge am Stück ohne Fehler und Tipp zusammen. Die gemeinsame Zahl und den Rekord (st_pair_best) sehen beide,
  * also auch, dass sie neu beginnt. Was danebenging, steht auch hier nirgends. Gezählt wird ein Zug erst, wenn er auf dem Brett steht.
  * game ist eine ganze Partie zum Nachspielen (Stufe master, line heißt dann „meister|“ und eine Kennung): Namen, Züge (moves) und Schlüsselstellen (keys).
@@ -35,6 +38,8 @@ use OCP\IUserManager;
  */
 class Pairs {
 	public const STAGES = ['see', 'tell', 'guide', 'recall', 'team', 'secret', 'trap'];
+	/** Diese Minispiele gehen gegeneinander (src/app/73o-minizuzweit.js) */
+	public const MINI = ['bauern', 'wuerfel', 'huegel', 'vorteil', 'ueberleben', 'baeren', 'koenig', 'meins', 'turm', 'dame', 'zwei', 'lauf', 'kaefig', 'herde', 'jagd', 'schafe'];
 	/** Wie viel Hilfe jemand für sich möchte. Das sehen beide, anders als Fehler und Tipps. */
 	public const HELP = ['viel', 'wenig', 'keine'];
 	/** So viele offene Einladungen und Übungen darf jemand begonnen haben. */
@@ -62,8 +67,8 @@ class Pairs {
 		} else {
 			$game = null;
 		}
-		$fits = $stage === 'master' ? $game !== null : (str_starts_with($line, 'fen|') ? $stage === 'free' && $half === 0 && $this->playable(substr($line, 4))
-			: in_array($stage, self::STAGES, true) && $this->lesson($line, $half) && ($stage === 'trap') === $this->trap($line));
+		$fits = $stage === 'master' ? $game !== null : ($this->mini($line) ? $stage === 'free' && $half === 0 && $this->known($line) : (str_starts_with($line, 'fen|') ? $stage === 'free' && $half === 0 && $this->playable(substr($line, 4))
+			: in_array($stage, self::STAGES, true) && $this->lesson($line, $half) && ($stage === 'trap') === $this->trap($line)));
 		if ($uid === '' || $uid === $to || !in_array($side, ['w', 'b'], true) || !$fits || !Reach::may($this->users, $this->groups, $this->config, $uid, $to)) {
 			return null;
 		}
@@ -122,12 +127,15 @@ class Pairs {
 		}
 		$moves = $this->moves($r);
 		$free = $r['stage'] === 'free';
+		$mini = $this->mini((string)$r['line']);
 		if ($r['status'] !== 'on' || $run !== (int)$r['run'] || $n !== count($moves) || (!$this->turn($r, $uid, $n) && !$this->shared($r, $uid)) || (!$free && $n >= (int)$r['half']) || $n >= self::PLIES
-			|| preg_match('/^' . Tasks::MOVE . '$/D', $move) !== 1 || ($r['stage'] === 'master' && $move !== ($this->game($r)['moves'][$n] ?? '')) || ($free && MatchRules::play($moves, $this->fen($r))['end'])) {
+			|| preg_match('/^' . Tasks::MOVE . '$/D', $move) !== 1 || ($r['stage'] === 'master' && $move !== ($this->game($r)['moves'][$n] ?? '')) || ($free && !$mini && MatchRules::play($moves, $this->fen($r))['end'])) {
 			throw new \DomainException('Der Zug passt nicht mehr');
 		}
 		$moves[] = $move;
-		MatchRules::play($moves, $this->fen($r));
+		if (!$mini) {
+			MatchRules::play($moves, $this->fen($r));
+		}
 		$this->change($r, ['moves' => implode(' ', $moves), 'updated' => $now] + ($free ? [] : [$this->own($r, $uid) => $this->note($r, $uid, $note)] + $this->beside($r, $uid, $beside)));
 		if ($r['stage'] === 'team' && count($moves) >= (int)$r['half'] && ($r = $this->row($uid, $id))) {
 			$this->best($r, $this->team($r)[1]);
@@ -180,7 +188,8 @@ class Pairs {
 			$this->onward($r, $stage, $swap, $rev, $now, $at);
 			return $this->look($uid, $id);
 		}
-		$fen = $this->fen($r) !== '';
+		// Stellungen und Minispiele fangen von vorn an, statt eine Stufe weiterzugehen.
+		$fen = $this->fen($r) !== '' || $this->mini((string)$r['line']);
 		$free = $stage === 'free' && !$fen;
 		$trap = $this->trap((string)$r['line']);
 		if ($r['status'] !== 'on' || $rev !== (int)$r['rev'] || (!$free && !$fen && ($stage === 'trap') !== $trap)
@@ -237,7 +246,7 @@ class Pairs {
 
 	/** Lässt sich diese Eröffnung zu zweit lernen? Fallen und einzelne Stellungen gehören nicht in die Klassenrunde. */
 	public function opening(string $line, int $half): bool {
-		return $this->lesson($line, $half) && !$this->trap($line) && !str_starts_with($line, 'fen|');
+		return $this->lesson($line, $half) && !$this->trap($line) && !$this->mini($line) && !str_starts_with($line, 'fen|');
 	}
 
 	/** Klassenrunde (Rounds.php): Der Dozent setzt zwei Leute aus seiner Gruppe zusammen, deshalb braucht es keine Zusage. Üben die beiden schon
@@ -491,6 +500,15 @@ class Pairs {
 	/** Eine Variante der App oder eine Falle, mit so vielen Halbzügen */
 	private function lesson(string $line, int $half): bool {
 		return $half >= 2 && $half <= 40 && !str_starts_with($line, 'meister|') && preg_match('/^[^\x00-\x1f|]{1,40}\|[^\x00-\x1f]{1,110}$/Du', $line) === 1;
+	}
+
+	private function mini(string $line): bool {
+		return str_starts_with($line, 'mini|');
+	}
+
+	/** Ein Minispiel, das es gibt, mit seiner Losnummer */
+	private function known(string $line): bool {
+		return preg_match('/^mini\|([a-z]+)\|[1-9]\d{0,8}$/D', $line, $m) === 1 && in_array($m[1], self::MINI, true);
 	}
 
 	private function trap(string $line): bool {

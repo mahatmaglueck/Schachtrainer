@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.51 – 2026-12-31
+
+- **Minispiele an zwei Geräten**: Alle 16 Minispiele gegen eine Figur kannst du jetzt mit jemandem aus deiner Nextcloud spielen, jeder am eigenen Gerät. Unter „Mehr“ mit „Gegen einen Gegner spielen“ den Namen suchen und einladen.
+- Jeder zieht seine Farbe, auf Wunsch am eigenen elektronischen Brett. Wer hinausgeht, macht eine Pause, das Spiel wartet auf „Heute“. „Noch einmal“ tauscht die Seiten.
+
 ## 1.95.50 – 2026-12-31
 
 - **Minispiele zu zweit**: Alle 16 Minispiele gegen eine Figur gehen jetzt auch zu zweit, vom Bauernlauf bis zu Schaf und Wolf. An einem gemeinsamen Gerät oder zusammen am elektronischen Brett, unter „Mehr“ mit „Gegen einen Gegner spielen“.
