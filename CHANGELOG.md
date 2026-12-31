@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.55 – 2026-12-31
+
+- **Aufgaben drucken**: Im Dozenten-Bereich hat jede Aufgabe jetzt „Drucken“. Daraus wird ein Arbeitsblatt in A4 mit Feldern für Name und Datum, das du als PDF speicherst oder teilst. Das geht auch, bevor du die Aufgabe jemandem gibst.
+- Bei Taktik und Lernkarten wählst du 6, 12 oder 18 Stellungen und wie schwer sie sind. In Eröffnungen fehlen die eigenen Züge zum Ergänzen, bei Partien mit Fragen steht zu jeder Frage ein Brett.
+- Die Lösungen stehen auf einer eigenen Seite, auf Wunsch fehlen sie. Das Blatt entsteht auf deinem Gerät. Namen und Antworten deiner Lernenden stehen nicht darauf.
+
 ## 1.95.54 – 2026-12-31
 
 - **Schach960**: Unter „Spielen“ gibt es eine neue Kachel. Die Reihe „Gegner“ heißt dort jetzt „Spiele“. In Schach960 stehen die Figuren der Grundreihe jedes Mal anders. Die App lost aus, oder du gibst eine Nummer von 0 bis 959 ein.

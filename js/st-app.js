@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '6cbc62538c') return;
+if (bau === 'b56548cf75') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=4ade56649e', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=af893931bd', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -980,6 +980,7 @@ wuerfel:
 target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
 search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
 download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+print: '<path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/>',
 user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
 users:
 '<circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-4 3.7-6 7-6s5.8 2 7 6M16 4.5a4 4 0 0 1 0 7M18 15.5c2 .8 3.3 2.6 4 5.5"/>',
