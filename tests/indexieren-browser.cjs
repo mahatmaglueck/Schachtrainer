@@ -13,8 +13,8 @@ async function one(browser,out,width,height,colorScheme,lang){
  const p=await browser.newPage({viewport:{width,height},colorScheme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=' bei '+lang+' '+width;p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  const T=(k,o)=>p.evaluate(([k,o])=>T(k,o),[k,o]),bild=async n=>{if(out)await p.screenshot({path:path.join(out,`indexieren-${n}-${lang}-${width}.jpg`),quality:86})}
  const G=new Map([41,42,43,44,45].map((id,i)=>[id,{id,source:'lichess',white:'tester',black:'Gegner '+id,result:'0-1',my_color:'w',played_at:1790000000-i*86400,time_control:'600+0',pgn:PGN,analysis:AN,summary:{...SUM}}])),W={sf:false,schritte:0,stand:0}
- G.get(41).summary.why={v:1,ix:2,e:[]};Object.assign(G.get(44),{analysis:null,summary:null});Object.assign(G.get(45),{analysis:null,summary:null})
- const im=g=>g.summary?.why?.ix===2,offen=()=>[...G.values()].filter(g=>!im(g)).map(g=>({id:g.id,an:!!g.analysis})).sort((a,b)=>b.an-a.an),stand=()=>({n:[...G.values()].filter(im).length,m:G.size}),zeile=({pgn,analysis,...g})=>({...g,ready:!!analysis})
+ G.get(41).summary.why={v:1,ix:3,e:[]};Object.assign(G.get(44),{analysis:null,summary:null});Object.assign(G.get(45),{analysis:null,summary:null})
+ const im=g=>g.summary?.why?.ix===3,offen=()=>[...G.values()].filter(g=>!im(g)).map(g=>({id:g.id,an:!!g.analysis})).sort((a,b)=>b.an-a.an),stand=()=>({n:[...G.values()].filter(im).length,m:G.size}),zeile=({pgn,analysis,...g})=>({...g,ready:!!analysis})
  try{
   await p.route('**/api/analyse/waiting',r=>r.fulfill({json:{alive:true,games:[],why:[]}}));await p.route('**/api/analyse/index',r=>{W.stand++;r.fulfill({json:{...stand(),open:offen()}})})
   await p.route('**/api/analyse/step',r=>{W.schritte++;const g=[...G.values()].find(g=>!g.analysis&&g.pgn===PGN);if(g)Object.assign(g,{analysis:AN,summary:{...SUM}});r.fulfill({json:{done:g?1:0,error:null}})})
