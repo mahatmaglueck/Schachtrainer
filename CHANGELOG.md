@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.61 – 2026-12-31
+
+- **Stellungen haben jetzt Namen.** Die App erkennt acht Muster in Taktikaufgaben und in deinen eigenen Partien, zum Beispiel den Durchbruch, den Zwischenzug mit Schach oder den Wettlauf der Bauern.
+- **Je weiter du auf der Reise kommst, desto mehr Muster kennt dein Trainer.** Gustav kennt eines, Irina alle acht. Wer ein Muster kennt, stellt vor der Lösung die passende Frage und nennt danach den Namen. Wer es nicht kennt, schickt dich zu jemandem, den du schon getroffen hast.
+- Fehler sehen weiterhin alle fünf Trainer.
+
 ## 1.95.60 – 2026-12-31
 
 - **Lotte, Ben, Mira, Kai, Vera und dein Schatten gehen mit dir mit.** Gewinnst du gegen sie 12 Elo, werden sie um 12 stärker. Verlierst du 12, werden sie um 12 schwächer. Vorher wurden sie in Sprüngen von 200 stärker und nie wieder schwächer.
