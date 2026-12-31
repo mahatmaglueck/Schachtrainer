@@ -1865,8 +1865,9 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 /* Reise – Stationen teilen Rahmen und Überschrift mit dem Reisetagebuch. */
 /* Am Rechner hat jede Reihe ihre eigene Fläche. Eine angeschnittene Karte endet an ihrem Rand, nicht an der Nachbarreihe. */
 @media(min-width:851px){.tdcolumns{gap:var(--sp-5);align-items:stretch}.tdcolumns:not(.tdHome) .tdGroup{background:var(--surf);border-radius:var(--r-xl);padding:var(--sp-3) var(--sp-4) var(--sp-4)}.tdcolumns>.tdGroup:last-child:nth-child(odd){grid-column:1/-1}.tdcolumns>div>.tdGroup{height:100%;box-sizing:border-box}}
-/* „Trainieren“ und „Spielen“ am Rechner: Die Reihen stehen nebeneinander, jede so breit wie ihre Karten, und füllen zusammen die Seite. Alle Übungen sind offen. */
-@media(min-width:851px){:is(#today:has(>#trPick),#spside){display:flex;flex-flow:row wrap;gap:var(--sp-4);align-items:stretch}:is(#today:has(>#trPick),#spside)>*{flex:1 0 100%;min-width:0;box-sizing:border-box}:is(#today:has(>#trPick),#spside) .tdShelf{gap:var(--sp-2)}:is(#today:has(>#trPick),#spside) .tdFew>li{flex-shrink:0}#trAll{display:none}#trAllW,#trainingFree{display:contents}:is(#today:has(>#trPick),#spside) .tdGroup{flex:1 1 auto;max-width:100%;margin:0;box-sizing:border-box;padding:var(--sp-3) var(--sp-4) var(--sp-4);border-radius:var(--r-xl);background:var(--surf)}#spside #spPlat.tdGroup{flex-basis:480px}}
+/* „Trainieren“ und „Spielen“ am Rechner: Die Reihen stehen nebeneinander, jede so breit wie ihre Karten, und füllen zusammen die Seite. Alle Übungen sind offen.
+   Safari misst eine Reihe nach width, nicht nach flex-basis. Ohne die 148px ragt die letzte Karte in die Nachbarreihe. */
+@media(min-width:851px){:is(#today:has(>#trPick),#spside){display:flex;flex-flow:row wrap;gap:var(--sp-4);align-items:stretch}:is(#today:has(>#trPick),#spside)>*{flex:1 0 100%;min-width:0;box-sizing:border-box}:is(#today:has(>#trPick),#spside) .tdShelf{gap:var(--sp-2)}:is(#today:has(>#trPick),#spside) .tdFew>li{flex-shrink:0}:is(#today:has(>#trPick),#spside) .tdShelf>li:not(.tdNow){width:148px}#trAll{display:none}#trAllW,#trainingFree{display:contents}:is(#today:has(>#trPick),#spside) .tdGroup{flex:1 1 auto;max-width:100%;margin:0;box-sizing:border-box;padding:var(--sp-3) var(--sp-4) var(--sp-4);border-radius:var(--r-xl);background:var(--surf)}#spside #spPlat.tdGroup{flex-basis:480px}#spside #spOpen+#spBots.tdGroup{flex:99 1 600px}}
 /* Plattformen: Karten lassen sich ziehen */
 #spPlat .tdShelf li{touch-action:pan-x pan-y;-webkit-touch-callout:none;user-select:none}.tdShelf.sorting{scroll-snap-type:none;cursor:grabbing}.tdShelf .lift{opacity:.75;transform:scale(1.04);z-index:1}
 .spOrder,.spGames{list-style:none;margin:var(--sp-3) 0;padding:0;display:grid;gap:var(--sp-2)}.spOrder li{display:flex;align-items:center;gap:var(--sp-2);background:var(--card);border-radius:var(--r-l);padding:var(--sp-2) var(--sp-3);box-shadow:var(--sh-1)}.spOrder li>span{flex:1;min-width:0;overflow-wrap:anywhere}.spOrder small{display:block;color:var(--mute)}
@@ -32497,7 +32498,14 @@ function spPersonKey(p) {
 // Jemand zum Spielen, nicht „Alle“, „Zu zweit am Brett“, „Schach960“ oder „Freund herausfordern“
 const spPerson = x => !['more', 'duo-neu', 'neun', 'invite'].includes(x.id);
 function spFriends(nur) {
-  const out = spPeople()
+  // Erst die drei Felder, dann die Leute, gegen die du gespielt hast (Wunsch von René, 31.12.2026).
+  const out = [
+    { id: 'duo-neu', art: { ic: 'users' }, t: T('zz.t'), go: () => zzSeite() },
+    { id: 'neun', art: { ic: 'wuerfel' }, t: T('neun.t'), go: () => neunSeite() },
+  ];
+  // Herausfordern geht nur innerhalb der Nextcloud. Die Karte steht immer da, damit die Reihe nie fehlt (Wunsch von René, 26.12.2026).
+  if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
+  const leute = spPeople()
     // Was noch läuft, steht unter „Offene Partien“. Hier stehen Leute, gegen die schon eine Partie zu Ende ging.
     .filter(p => p.games?.length && (!nur || FAVS.has(spPersonKey(p))))
     .slice(0, nur ? undefined : SP_PEOPLE)
@@ -32516,11 +32524,7 @@ function spFriends(nur) {
         go: () => spProfile(spPersonKey(p)),
       };
     });
-  out.push({ id: 'duo-neu', art: { ic: 'users' }, t: T('zz.t'), go: () => zzSeite() });
-  out.push({ id: 'neun', art: { ic: 'wuerfel' }, t: T('neun.t'), go: () => neunSeite() });
-  // Herausfordern geht nur innerhalb der Nextcloud. Die Karte steht immer da, damit die Reihe nie fehlt (Wunsch von René, 26.12.2026).
-  if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
-  return out;
+  return [...out, ...leute];
 }
 // Der Reiter „Freunde“: Suche nach Leuten in der Nextcloud, darunter laufende Partien und frühere Gegner
 function spInvite() {
@@ -54477,7 +54481,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.57', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.58', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -54488,7 +54492,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.57';
+    const draft = fen + '\n' + move + '\n1.95.58';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

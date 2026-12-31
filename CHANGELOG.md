@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.58 – 2026-12-31
+
+- **Spielen**: In der Reihe „Spiele“ stehen jetzt zuerst „Zu zweit am Brett“, „Schach960“ und „Freund herausfordern“. Danach kommen die Leute, gegen die du schon gespielt hast.
+- Behoben: In Safari ragten zwei offene Partien am Rechner in die Reihe „Bots“ hinein. Beide Reihen stehen jetzt sauber nebeneinander.
+
 ## 1.95.57 – 2026-12-31
 
 - **Sieben neue Endspiele** unter Training → Endspiele: Ein Bauer hält zwei, Der falsche Läufer, Wettlauf der Bauern, Durchbruch, Opposition aus der Ferne, Ein Zug in Reserve und Opposition rettet Remis. Jedes hat eine Frage, drei Schritte und vier Stellungen.
