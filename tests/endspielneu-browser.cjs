@@ -1,6 +1,6 @@
 /* Die sieben Endspiele aus docs/schachwissen.md, mit echtem Stockfish: Nur nach den eigenen Tipps gespielt, führt jede Stellung ans Ziel.
    Ein typischer Fehler wird sofort gesagt. ALLE=1 spielt alle vier Stellungen je Endspiel, sonst die erste. NUR=fern,halt beschränkt die Auswahl. */
-const assert=require('node:assert/strict'),path=require('node:path'),{server,seed}=require('./browser-fixture.cjs')
+const assert=require('node:assert/strict'),path=require('node:path'),{tippe,server,seed}=require('./browser-fixture.cjs')
 // Endspiel, Zug des typischen Denkfehlers in der ersten Stellung, der Schritt, an den der Trainer erinnert
 const FEHLER=[['zwei','a7a6',1],['ecke','e7d6',1],['lauf','b3c4',1],['bruch','h1h2',1],['fern','e1d2',1],['tempo','g2g4',1],['halt','g7h6',2]]
 module.exports=async function(browser,out){
@@ -32,14 +32,15 @@ async function eins(browser,out,id,schlecht,schritt,width){
 async function runde(browser,out){
  const p=await seite(browser,390,'de','fridolin')
  try{
-  await p.evaluate(()=>{EG.i=ENDG.findIndex(e=>e.id==='zwei');endStart(0);EG.g=new Chess('8/8/8/8/P7/6K1/1p3k2/8 b - - 0 1');draw();tap('b2');tap('b1');document.querySelector('#lessonPromotion [data-promote=q]')?.click()})
+  await p.evaluate(()=>{EG.i=ENDG.findIndex(e=>e.id==='zwei');endStart(0);EG.g=new Chess('8/8/8/8/P7/3k2K1/1p6/8 b - - 0 1');draw();tap('b2');tap('b1');document.querySelector('#lessonPromotion [data-promote=q]')?.click()})
   await p.waitForFunction(()=>EG.state!=='think');assert.equal(await p.evaluate(()=>EG.state),'win','Eine eigene Dame ist mehr als Remis')
   const du=await p.evaluate(()=>['zwei','ecke','lauf','bruch','fern','tempo','halt'].flatMap(id=>[lehrSie(T('end.'+id+'.q')),0,1,2].map((x,i)=>i?endStepText(id,x):x)).filter(t=>/\b(du|dich|dir|dein\w*)\b/i.test(t)));assert.deepEqual(du,[],'Fridolin siezt')
   assert.deepEqual(p.fehler,[])
  }finally{await p.close()}
  const r=await seite(browser,320,'ru')
  try{
-  assert.equal(await r.locator('#endbody .eg').count(),14);assert.equal(await r.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.doesNotMatch(await r.locator('#endbody').innerText(),/[A-Za-zÄÖÜäöüß]{4}/,'Alle Namen übersetzt')
-  if(out)await r.locator('#endbody').screenshot({path:path.join(out,'endspielneu-liste-ru-320.jpg'),quality:84})
+  await tippe(r.locator('#krSeite [data-kr=liste]'));await r.locator('#endbody .eg').first().waitFor();assert.equal(await r.locator('#endbody .eg:visible').count(),14);assert.deepEqual(await r.locator('#endbody .eg').evaluateAll(l=>l.filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.innerText)),[],'Nichts abgeschnitten');assert.equal(await r.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.doesNotMatch(await r.locator('#endbody').innerText(),/[A-Za-zÄÖÜäöüß]{4}/,'Alle Namen übersetzt')
+  if(out)await r.screenshot({fullPage:true,path:path.join(out,'endspielneu-liste-ru-320.jpg'),quality:84})
+  assert.deepEqual(r.fehler,[])
  }finally{await r.close()}
 }
