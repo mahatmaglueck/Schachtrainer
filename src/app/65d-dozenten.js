@@ -135,6 +135,7 @@ function dzAufgabe(g, t, w) {
     esc(dzTitel(t)),
     `<p class="hint">${esc([g.name, t.goal > 1 && t.kind !== 'game' ? T('dz.goal', { n: t.goal }) : '', T('dz.until', { d: dzTag(t.due) })].filter(Boolean).join(' · '))}</p>
 <section class="tdGroup" id="dzStand"></section>
+<button type="button" class="btn" id="dzDruck">${icon('print')} ${esc(T('dr.t'))}</button>
 <button type="button" class="btn" id="dzWeg">${icon('trash')} ${esc(T('dz.take'))}</button>`,
   );
   let k = 0;
@@ -159,6 +160,7 @@ function dzAufgabe(g, t, w) {
       if (t2 && s.isConnected) zeig(g2, t2);
     })
     .catch(stErr);
+  $('dzDruck').onclick = () => drOpen(g, t);
   $('dzWeg').onclick = async () => {
     const ok = await askBox(T('dz.take.q'), {
       text: T('dz.take.x'),
@@ -281,14 +283,17 @@ function dzNeu(g, w, thema = 'fork', vor = {}) {
         .map(m => dzKopf(m, `data-dzto="${esc(m.uid)}"`, D.to.has(m.uid)))
         .join('')}</div>
 <h3 class="gl-h">${esc(T('dz.when'))}</h3><div id="dzWann"></div>
-<button type="button" class="btn pri" id="dzGeben"></button><p class="hint" id="dzMsg" role="alert"></p>`,
+<button type="button" class="btn pri" id="dzGeben"></button><button type="button" class="btn" id="dzBlatt">${icon('print')} ${esc(T('dr.t'))}</button><p class="hint" id="dzMsg" role="alert"></p>`,
     ),
     los = $('dzGeben'),
     an = (sel, f) => s.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b)))),
     stand = () => {
-      const n = D.to.size;
+      const n = D.to.size,
+        fertig = (D.kind !== 'pos' || D.pos) && (D.kind !== 'game' || dzfBereit(D.quiz));
       los.textContent = n === 1 ? T('dz.give1', { n: g.members.find(m => D.to.has(m.uid)).name }) : T('dz.give', { n });
-      los.disabled = !n || !D.due || (D.kind === 'pos' && !D.pos) || (D.kind === 'game' && !dzfBereit(D.quiz));
+      los.disabled = !n || !D.due || !fertig;
+      // Drucken geht auch, ohne die Aufgabe jemandem zu geben.
+      $('dzBlatt').disabled = !fertig;
       $('dzMsg').textContent = '';
     },
     was = () => {
@@ -360,6 +365,15 @@ function dzNeu(g, w, thema = 'fork', vor = {}) {
         stand();
       }),
   );
+  $('dzBlatt').onclick = () =>
+    drOpen(g, {
+      kind: D.kind,
+      item: D.item,
+      goal: D.goal,
+      due: D.due,
+      ...(D.kind === 'pos' ? D.pos : {}),
+      ...(D.kind === 'game' ? { quiz: dzfPaket(D.quiz) } : {}),
+    });
   los.onclick = async () => {
     los.disabled = true;
     const viele = ['tac', 'card'].includes(D.kind);
