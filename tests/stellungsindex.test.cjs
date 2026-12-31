@@ -68,3 +68,34 @@ test('Jeder Übungsbereich meldet sich im Index (58e-uebungen.js)',()=>{
  const bekannt=[...new Set(Q.map(x=>x[1])),'40-heute','54-kette','59-karten','73b-zuzweitlernen']
  for(const f of fs.readdirSync(require('node:path').join(__dirname,'../src/app')))if(f.endsWith('.js')&&/\btdEvent\(/.test(lies('src/app/'+f)))assert.ok(bekannt.includes(f.slice(0,-3)),f+' meldet Übungen, aber nicht an den Index')
 })
+/* ---- Stellungen beim Namen (#347) ---- */
+const wissen=require('../tools/schachwissen.cjs').lies(),namen=Object.keys(require('node:vm').runInNewContext('IX_NAMEN',app))
+const regel=k=>require('node:vm').runInNewContext('IX_NAMEN',app)[k]
+const aufgabe=new Map([...require('../data/puzzles.json'),...require('../data/puzzles-lang.json')].map(r=>[r[0],r]))
+const spiele=(fen,moves)=>{const g=new Chess(fen),L=moves.split(' '),m=g.move({from:L[0].slice(0,2),to:L[0].slice(2,4),promotion:L[0][4]||'q'});return[g.fen(),L.slice(1),m]}
+// Dieselbe Aufgabe mit vertauschten Farben
+const kipp=u=>u.replace(/[1-8]/g,c=>9-c),kippFen=f=>tausch(f).split(' ')[0]+(f.split(' ')[1]==='w'?' b':' w')+' '+([...'KQkq'].filter(c=>f.split(' ')[2].includes(c===c.toUpperCase()?c.toLowerCase():c.toUpperCase())).join('')||'-')+' '+(f.split(' ')[3]==='-'?'-':kipp(f.split(' ')[3]))+' 0 1'
+test('Jedes Thema gehört zu einem Eintrag im Schachwissen, der Server kennt dieselben Namen',()=>{
+ for(const k of namen)assert.ok(wissen.some(t=>t.nr===regel(k).nr&&t.feld.Frage),k)
+ const php=lies('lib/Service/Analyser.php').match(/NAMES = \[([^\]]*)\]/)[1];assert.deepEqual([...php.matchAll(/'(\w+)'/g)].map(m=>m[1]),namen)
+ const nm=JSON.parse(fs.readFileSync(X.FILE,'utf8')).nm;assert.deepEqual(Object.keys(nm).sort(),[...namen].sort());for(const k of namen)assert.ok(nm[k].length>=20,k+' '+nm[k].length)
+})
+test('Themen: von Hand geprüfte Aufgaben tragen ihren Namen, mit beiden Farben',()=>{
+ for(const z of `h7 oG35u u9gV7 IEkKX uwVaX
+zwischen CRkba RJ11v VKbCH rwAjp
+dame CwMZX Sx6ZG 0VH67 VuSaN
+bauer UvBEJ JnyNs AwS9q kuzZt
+waechter 0BYfa AP3l5 ksL7n pLbkG
+durch LirRk XhUe1 Pochb YROys
+wettlauf iKsXx WPegd e5v5H pkFet
+still 9f6WX jeUZ8 mMGgI W153t`.split('\n')){const [k,...L]=z.split(' ');for(const id of L){const [,f,m]=aufgabe.get(id);assert.equal(app.ixName(...spiele(f,m)),k,id);assert.equal(app.ixName(...spiele(kippFen(f),m.split(' ').map(kipp).join(' '))),k,'gespiegelt '+id)}}
+})
+test('Themen: Was nur ähnlich aussieht, bekommt den Namen nicht',()=>{
+ const nicht=(id,k)=>{const [,f,m]=aufgabe.get(id);assert.notEqual(app.ixName(...spiele(f,m)),k,id)}
+ // Der Läufer schlägt auf h2, gemeint ist aber der Abzug auf die Dame
+ for(const id of ['Cimdg','JV2Xq','PGD3f','m8TnL'])nicht(id,'h7')
+ // Bauern werden nur getauscht, niemand bricht durch
+ for(const id of ['0kB0H','lmi3c','8ROh4','WwpeN'])nicht(id,'durch')
+ // Nach dem Schlagen zuerst zurückschlagen ist kein Zwischenzug, und ein einzelner Zug hat keinen Namen
+ assert.equal(app.ixName('4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1',['e4d5']),'');assert.equal(app.ixName('4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1',undefined),'')
+})

@@ -205,7 +205,9 @@ class Analyser {
 	}
 
 	/** Merkmale zur Partie und zu jedem Fehler aus dem Index im Browser (58d-index.js). Steigt mit IX_V dort, dann wird nachgeholt. */
-	private const INDEX = 3;
+	private const INDEX = 4;
+	/** Themen aus docs/schachwissen.md, wie IX_NAMEN in 58g-namen.js */
+	private const NAMES = ['h7', 'zwischen', 'dame', 'bauer', 'waechter', 'durch', 'wettlauf', 'still'];
 	private const STRUCTURES = ['ital', 'symm', 'chain', 'iso', 'hole', 'block', 'carls', 'hang', 'wall', 'caro', 'maro', 'igel',
 		// Nur zum Einordnen, noch ohne Plan (IX_WEITERE)
 		'wolga', 'benoni', 'benalt', 'nimzo', 'gruenf', 'span', 'spantausch', 'drache', 'schev', 'paulsen', 'leningr', 'katal', 'slaw', 'dgambit', 'damenind', 'botw', 'engl', 'kiangriff', 'london', 'pirc', 'zentrum', 'kgambit', 'klein', 'rubin', 'franztausch', 'offen'];
@@ -260,6 +262,11 @@ class Analyser {
 			}
 			if (in_array($e['ws'] ?? '', ['d', 'i', 'r', 'f'], true)) {
 				$x['ws'] = $e['ws'];
+			}
+			foreach (['nm', 'ng'] as $k) {
+				if (in_array($e[$k] ?? '', self::NAMES, true)) {
+					$x[$k] = $e[$k];
+				}
 			}
 			$out[] = $x;
 		}

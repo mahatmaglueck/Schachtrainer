@@ -93,13 +93,13 @@ namespace {
 	check(Analyser::cleanWhy([$ok, ['p' => 7, 'k' => 'blun', 'c' => '<b>'], 'x', ['p' => 8, 'k' => 'mist', 'c' => 'offen', 's' => 'offen', 't' => 'x', 'by' => 'bb', 'zu' => 1]])
 		=== [$ok, ['p' => 8, 'k' => 'mist', 'c' => 'offen']], 'Ursachen geputzt');
 	// Merkmale aus dem Index: Bauernstruktur, Schwächen, Zugtiefe. Alles andere fällt weg.
-	$ix = ['p' => 6, 'k' => 'blun', 'c' => 'calc', 'z' => 2, 'bo' => 1, 'bs' => 'iso', 'w' => 'difn', 'ws' => 'd'];
-	check(Analyser::cleanWhy([$ix, ['p' => 7, 'k' => 'mist', 'c' => 'offen', 'z' => 10, 'bo' => 2, 'bs' => 'xx', 'w' => 'fd', 'ws' => 'n'], ['p' => 8, 'k' => 'mist', 'c' => 'offen', 'w' => '']])
+	$ix = ['p' => 6, 'k' => 'blun', 'c' => 'calc', 'z' => 2, 'bo' => 1, 'bs' => 'iso', 'w' => 'difn', 'ws' => 'd', 'nm' => 'h7', 'ng' => 'waechter'];
+	check(Analyser::cleanWhy([$ix, ['p' => 7, 'k' => 'mist', 'c' => 'offen', 'z' => 10, 'bo' => 2, 'bs' => 'xx', 'w' => 'fd', 'ws' => 'n', 'nm' => 'quatsch', 'ng' => 7], ['p' => 8, 'k' => 'mist', 'c' => 'offen', 'w' => '']])
 		=== [$ix, ['p' => 7, 'k' => 'mist', 'c' => 'offen'], ['p' => 8, 'k' => 'mist', 'c' => 'offen']], 'Merkmale geputzt');
 	$why = fn (array $w) => Analyser::clean(['blun' => 1, 'why' => $w + ['v' => 1, 'e' => []]])['why'];
-	check($why(['ix' => 3, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30]]) === ['v' => 1, 'ix' => 3, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30], 'e' => []], 'Struktur der Partie');
-	check($why(['ix' => 3, 'bs' => ['k' => 'wolga', 'o' => 0, 'n' => 12]])['bs']['k'] === 'wolga' && !isset($why(['ix' => 3, 'bs' => ['k' => 'quatsch', 'o' => 0, 'n' => 12]])['bs']), 'auch Strukturen ohne Plan, aber nur bekannte');
-	check($why(['ix' => 3, 'bs' => ['k' => 'iso', 'o' => 3, 'n' => 30]]) === ['v' => 1, 'ix' => 3, 'e' => []] && $why(['ix' => 9]) === ['v' => 1, 'e' => []], 'nur Bekanntes');
+	check($why(['ix' => 4, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30]]) === ['v' => 1, 'ix' => 4, 'bs' => ['k' => 'iso', 'o' => 1, 'n' => 30], 'e' => []], 'Struktur der Partie');
+	check($why(['ix' => 4, 'bs' => ['k' => 'wolga', 'o' => 0, 'n' => 12]])['bs']['k'] === 'wolga' && !isset($why(['ix' => 4, 'bs' => ['k' => 'quatsch', 'o' => 0, 'n' => 12]])['bs']), 'auch Strukturen ohne Plan, aber nur bekannte');
+	check($why(['ix' => 4, 'bs' => ['k' => 'iso', 'o' => 3, 'n' => 30]]) === ['v' => 1, 'ix' => 4, 'e' => []] && $why(['ix' => 9]) === ['v' => 1, 'e' => []], 'nur Bekanntes');
 	// Lob für starke Züge: höchstens drei, nur bekannte Schlagwörter und Antworten
 	$l = ['p' => 24, 'c' => 'calc', 'a' => 'ja'];
 	check($why(['l' => [$l, ['p' => 26, 'c' => 'plan', 'a' => 'x'], ['p' => 28, 'c' => 'offen'], $l]])['l'] === [$l, ['p' => 26, 'c' => 'plan']], 'Lob geputzt');

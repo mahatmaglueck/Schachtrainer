@@ -197,14 +197,15 @@ class Puzzles {
 		return $from($qb->select('id', 'fen', 'moves', 'rating', 'themes'))->orderBy('id')->setFirstResult($hash % $n)->setMaxResults(1)->executeQuery()->fetch() ?: null;
 	}
 
-	/** @return string[] Aufgaben mit dieser Bauernstruktur, Thema „bs-iso“ (tools/stellungsindex.cjs). Leer, wenn es sie nicht gibt. */
+	/** @return string[] Aufgaben mit dieser Bauernstruktur („bs-iso“) oder diesem Thema („nm-h7“), aus tools/stellungsindex.cjs. Leer, wenn es sie nicht gibt. */
 	public static function structure(string $theme): array {
-		if (!str_starts_with($theme, 'bs-')) {
+		$teil = ['bs-' => 'tac', 'nm-' => 'nm'][substr($theme, 0, 3)] ?? '';
+		if ($teil === '') {
 			return [];
 		}
 		$f = __DIR__ . '/../../data/stellungsindex.json';
 		$j = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
-		return is_array($j['tac'][substr($theme, 3)] ?? null) ? $j['tac'][substr($theme, 3)] : [];
+		return is_array($j[$teil][substr($theme, 3)] ?? null) ? $j[$teil][substr($theme, 3)] : [];
 	}
 
 	/** Zufällige, noch nicht bearbeitete Aufgabe im Wertungsbereich. */

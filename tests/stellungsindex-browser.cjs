@@ -22,6 +22,11 @@ async function one(browser,out,width,colorScheme,lang){
   const why=await p.evaluate(pgn=>{const G=parseGamePgn(pgn),an=G.fens.map(()=>({cp:20,mate:null,best:null,pv:[],src:'Stockfish'}));for(let i=23;i<an.length;i++)an[i]={...an[i],cp:-600};an[23]={...an[23],best:'g8h7',pv:['g8h7']};window.__an=an;return ixPartie(pgn,an,'w')},PGN)
   assert.equal(why.ix,await p.evaluate(()=>IX_V));assert.equal(why.bs.k,'iso');assert.equal(why.bs.o,1);assert.ok(why.bs.n>=10);assert.equal(why.e.length,1);const e=why.e[0];assert.deepEqual([e.p,e.bs,e.bo,e.z],[22,'iso',1,1]);assert.ok(e.w.includes('i'))
   assert.equal(await p.evaluate(()=>ixPartie('kaputt',[],'w')),null)
+  // Beim Namen genannt: was man verpasst hat und womit der Gegner straft. Ein Name zählt nur, wenn die Zugfolge auch etwas gewinnt.
+  assert.deepEqual(await p.evaluate(()=>{
+   const F='rnbq1rk1/pppn1ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 1',matt=['d3h7','g8h7','f3g5','h7g8','d1h5','d7f6','e5f6','d8f6','h5h7'],an=(pv,best=pv[0])=>({cp:0,mate:null,best,pv});
+   const v=(uci,a,b)=>{const g=new Chess(F);mvUci(g,uci);return ixNamen({fens:[F,g.fen()],uci:[uci],an:[a,b]},0)};
+   return[v('e1g1',an(matt),an(['c7c5'])),v('e1g1',an(matt.slice(0,3)),an([])),v('e1g1',an(matt,'a2a3'),an([])),v('e1g1',an([]),undefined)]}),[{nm:'h7'},{},{},{}])
   /* 2 · Ältere Partien haben Ursachen, aber noch keine Merkmale: nachholen, und nur einmal */
   await p.route('**/api/games/71',async r=>r.request().method()==='PUT'?(puts.push(r.request().postDataJSON()),r.fulfill({json:{ok:true}})):r.fulfill({json:{id:71,pgn:PGN,my_color:'w',analysis:{an:await p.evaluate(()=>window.__an)},summary:puts.at(-1)?.summary||{blun:1,why:{v:1,e:[]}}}}))
   await p.evaluate(async()=>{prfRuhig=()=>true;await prfUrsachen([71]);await prfUrsachen([71])})

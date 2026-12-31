@@ -40,6 +40,8 @@ foreach ($pool->names() as $f) {
 	}
 }
 // Taktik nach Bauernstruktur: nur Aufgaben aus dem Index, unbekannte Strukturen gibt es nicht
+$h7 = Puzzles::structure('nm-h7');
+check(count($h7) > 20 && array_diff($h7, array_column($pool->rows, 'id')) === [] && Puzzles::structure('nm-xx') === [] && Puzzles::structure('nm-iso') === [], 'Aufgaben je Thema');
 $iso = Puzzles::structure('bs-iso');
 check(count($iso) > 200 && array_diff($iso, array_column($pool->rows, 'id')) === [] && Puzzles::structure('bs-xx') === [] && Puzzles::structure('iso') === [], 'Aufgaben je Struktur');
 for ($i = 0; $i < 20; $i++) {

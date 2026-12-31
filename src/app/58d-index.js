@@ -3,10 +3,10 @@
    eigene Partien und Fehler dieselben Funktionen hier, sobald eine Partie bewertet ist. Tipps und Übungsauswahl fragen nur noch danach.
    Zu einem Fehler (summary.why.e) kommen dazu: bs Bauernstruktur, bo eigene Seite der Struktur, w Schwächen im eigenen Bauernbild
    (d Doppelbauer, i vereinzelt, r rückständig, f Freibauer, n mehr Bauerninseln als der Gegner), ws die Schwäche des Bauern, den
-   die Strafe als Erstes nimmt, z so viele Züge des Gegners weit musste man rechnen. Zur Partie
+   die Strafe als Erstes nimmt, nm und ng das Thema beim Namen (58g-namen.js), z so viele Züge des Gegners weit musste man rechnen. Zur Partie
    (summary.why.bs) die Struktur, die sie prägte: {k, o, n Halbzüge}. Was sich nicht belegen lässt, fehlt.
    Kommt ein Merkmal dazu, steigt IX_V hier und INDEX in lib/Service/Analyser.php. Ältere Partien werden dann nachgeholt. */
-const IX_V = 3,
+const IX_V = 4,
   IX_PARTIEN = 20,
   IX_AB = 3,
   IX_PAUSE = 2;
