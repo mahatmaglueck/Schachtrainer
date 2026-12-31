@@ -5,6 +5,7 @@ namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Matches;
+use OCA\Schachtrainer\Service\MatchRules;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -58,6 +59,7 @@ class ReviewController extends Controller {
 			if (!$m || !$this->matches->isPlayer($m, $owner) || ($m['status'] !== 'done' && !($journal && $m['status'] === 'active'))) {
 				return null;
 			}
+			$fen = MatchRules::startFen($m);
 			$side = $m['white'] === $owner ? 'w' : 'b';
 			$opponent = $this->matches->name($side === 'w' ? $m['black'] : $m['white']);
 		} else {

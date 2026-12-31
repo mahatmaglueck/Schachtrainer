@@ -89,7 +89,7 @@ function spOpen() {
   const wartet = d => (d.status === 'active' ? !!d.myTurn : !!d.canJoin),
     karte = d => ({
       id: 'match-' + d.id,
-      art: { fen: tdFen('', d.uci || []), flip: d.my === 'b', last: d.uci?.at(-1) },
+      art: { fen: tdFen(d.start, d.uci || []), flip: d.my === 'b', last: d.uci?.at(-1) },
       t: d.oppName || T('mt.open.short'),
       r: [mtStatus(d), spWhen(d.updated || d.created)].filter(Boolean).join(' · '),
       k: mtStatus(d),

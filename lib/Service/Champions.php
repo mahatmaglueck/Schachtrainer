@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\Service;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\Files\NotFoundException;
 use OCP\IConfig;
 use OCP\IDBConnection;
@@ -281,6 +282,8 @@ class Champions {
 			$q = $this->db->getQueryBuilder();
 			$q->select('uci', 'updated')->from('st_matches')->where($q->expr()->eq($col, $q->createNamedParameter($uid)))
 				->andWhere($q->expr()->eq('status', $q->createNamedParameter('done')))->andWhere($q->expr()->isNotNull('uci'))
+				// Schach960 beginnt anders und sagt nichts über Eröffnungen.
+				->andWhere($q->expr()->eq('neun', $q->createNamedParameter(MatchRules::NORMAL, IQueryBuilder::PARAM_INT)))
 				->orderBy('updated', 'DESC')->setMaxResults(self::KEEP);
 			foreach ($q->executeQuery()->fetchAll() as $g) {
 				$rows[] = [(int)$g['updated'], (string)$g['uci'], $side];

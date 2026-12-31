@@ -80,7 +80,7 @@ class Matches {
 		$creator = (string)$m['created_by'];
 		return [
 			'id' => (int)$m['id'], 'status' => 'open', 'creator' => $this->name($creator),
-			'seat' => $m['white'] === self::OPEN ? 'w' : 'b', 'uci' => [], 'link' => $this->link((int)$m['id']), 'canJoin' => true,
+			'seat' => $m['white'] === self::OPEN ? 'w' : 'b', 'uci' => [], 'start' => MatchRules::startFen($m), 'link' => $this->link((int)$m['id']), 'canJoin' => true,
 		];
 	}
 
@@ -99,7 +99,7 @@ class Matches {
 			'rev' => (int)($m['match_rev'] ?? 0), 'created' => (int)$m['created'],
 			'draw' => $m['status'] === 'active' ? ($m['draw_side'] ?? '-') : '-',
 			'live' => Broadcast::summary($m),
-			'uci' => $mv, 'fen' => $m['fen'] ?: self::START, 'status' => $m['status'],
+			'uci' => $mv, 'start' => MatchRules::startFen($m), 'fen' => $m['fen'] ?: self::START, 'status' => $m['status'],
 			'result' => $m['result'], 'reason' => $m['reason'], 'myTurn' => $m['status'] === 'active' && $this->toMove($m) === $uid,
 			'updated' => (int)$m['updated'], 'link' => $this->link((int)$m['id']), 'zh' => (int)($m['zh'] ?? 0),
 		];
@@ -126,8 +126,8 @@ class Matches {
 		return $out;
 	}
 
-	/** $opp = '' legt eine offene Herausforderung an: Wer zuerst annimmt, spielt mit. */
-	public function create(string $uid, string $opp, string $color): array {
+	/** $opp = '' legt eine offene Herausforderung an: Wer zuerst annimmt, spielt mit. $neun: Aufstellung in Schach960 */
+	public function create(string $uid, string $opp, string $color, int $neun = MatchRules::NORMAL): array {
 		$open = $opp === '';
 		if ($open) {
 			$opp = self::OPEN;
@@ -137,7 +137,7 @@ class Matches {
 		if ($color !== 'w' && $color !== 'b') {
 			$color = random_int(0, 1) ? 'w' : 'b';
 		}
-		$id = $color === 'w' ? $this->insert($uid, $opp, $uid) : $this->insert($opp, $uid, $uid);
+		$id = $color === 'w' ? $this->insert($uid, $opp, $uid, $neun) : $this->insert($opp, $uid, $uid, $neun);
 		if (!$open) {
 			$this->filed($id);
 			$this->notify($id, $opp, 'challenge', $uid);
@@ -146,7 +146,8 @@ class Matches {
 	}
 
 	/** Eine Partie anlegen, ohne jemandem zu schreiben. Danach gehört filed dazu, beim Turnier erst nach dem Abschluss der ganzen Runde. */
-	public function insert(string $white, string $black, string $by): int {
+	public function insert(string $white, string $black, string $by, int $neun = MatchRules::NORMAL): int {
+		$start = MatchRules::neun($neun);
 		$open = $white === self::OPEN || $black === self::OPEN;
 		$now = time();
 		$qb = $this->db->getQueryBuilder();
@@ -155,7 +156,8 @@ class Matches {
 			'black' => $qb->createNamedParameter($black),
 			'created_by' => $qb->createNamedParameter($by),
 			'uci' => $qb->createNamedParameter(''),
-			'fen' => $qb->createNamedParameter(self::START),
+			'fen' => $qb->createNamedParameter($start),
+			'neun' => $qb->createNamedParameter($neun, IQueryBuilder::PARAM_INT),
 			'status' => $qb->createNamedParameter($open ? 'open' : 'active'),
 			'created' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
 			'updated' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
@@ -247,7 +249,7 @@ class Matches {
 		}
 		$mv[] = $uci;
 		// Stellung und Ergebnis rechnet der Server selbst. Was der Browser behauptet, zählt nicht.
-		$now = MatchRules::play($mv);
+		$now = MatchRules::play($mv, '', (int)($m['neun'] ?? MatchRules::NORMAL));
 		$set = ['uci' => implode(' ', $mv), 'fen' => $now['fen'], 'updated' => time()];
 		if ($now['end']) {
 			$set += ['status' => 'done'] + $now['end'];

@@ -58,7 +58,7 @@ async function refresh(){
   const url=new URL(location.href);url.hash='';url.pathname+='/'+live[1]
   const r=await fetch(url,{headers:{'X-Chess-View':live[2]},cache:'no-store',redirect:'error'})
   if(!r.ok){unavailable();return}
-  const d=await r.json(),g=new Chess()
+  const d=await r.json(),g=new Chess(d.start||undefined)
   moves=d.moves;positions=[g.fen()]
   san=moves.map((u,i)=>{
    const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})

@@ -98,6 +98,9 @@ final class PgnArchive {
 	public static function header(array $m, string $white, string $black): string {
 		$tags = ['Event'=>'Schachtrainer', 'Site'=>'Nextcloud', 'Date'=>gmdate('Y.m.d', (int)$m['created']),
 			'Round'=>'-', 'White'=>$white, 'Black'=>$black];
+		if (($fen = MatchRules::startFen($m)) !== '') {
+			$tags += ['Variant'=>'Chess960', 'SetUp'=>'1', 'FEN'=>$fen];
+		}
 		$header = '';
 		foreach ($tags as $tag => $value) {
 			$value = trim(str_replace(["\r","\n",'{','}'], ' ', $value));

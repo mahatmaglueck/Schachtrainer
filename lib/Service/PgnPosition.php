@@ -53,13 +53,39 @@ final class PgnPosition {
 		return true;
 	}
 
-	/** Hauptvariante der Fernpartie aus den gespeicherten Koordinatenzügen. */
-	public static function notation(string $uci, bool $mate = false): string {
+	/**
+	 * Von wo aus König und Türme rochieren: K, Q, k, q für die Türme, w und b für die Könige. In Schach960 stehen sie nicht immer auf e, a und h.
+	 * KQkq meint den äußersten Turm auf dieser Seite des Königs, ein anderer Buchstabe die Linie des Turms (wie chess.js im Browser).
+	 */
+	public static function rooks(array $b, string $field): array {
+		$out = ['K' => 7, 'Q' => 0, 'k' => 63, 'q' => 56, 'w' => 4, 'b' => 60];
+		foreach (str_split($field) as $ch) {
+			$white = ctype_upper($ch);
+			$king = array_search($white ? 'K' : 'k', $b, true);
+			$base = $white ? 0 : 56;
+			if (!ctype_alpha($ch) || $king === false || intdiv($king, 8) !== intdiv($base, 8)) continue;
+			$rook = $white ? 'R' : 'r';
+			$side = strtolower($ch);
+			if ($side === 'k' || $side === 'q') {
+				$step = $side === 'k' ? -1 : 1;
+				for ($sq = $base + ($side === 'k' ? 7 : 0); $sq !== $king && ($b[$sq] ?? '') !== $rook; $sq += $step);
+			} else {
+				$sq = $base + ord($side) - 97;
+			}
+			if (($b[$sq] ?? '') !== $rook) continue;
+			$out[$white ? ($sq > $king ? 'K' : 'Q') : ($sq > $king ? 'k' : 'q')] = $sq;
+			$out[$white ? 'w' : 'b'] = $king;
+		}
+		return $out;
+	}
+
+	/** Hauptvariante der Fernpartie aus den gespeicherten Koordinatenzügen. $fen: Startstellung einer Partie Schach960, sonst leer. */
+	public static function notation(string $uci, bool $mate = false, string $fen = ''): string {
 		$uci = trim($uci);
 		if ($uci === '') return '';
 		if (strlen($uci) > 32768) throw new \DomainException('Partie zu lang');
 		$moves = explode(' ', $uci);
-		$b = self::read('*')['board'];
+		$b = self::read($fen === '' ? '*' : '[FEN "' . $fen . '"] *')['board'];
 		$out = [];
 		$ep = -1;
 		foreach ($moves as $i => $move) {
@@ -70,7 +96,9 @@ final class PgnPosition {
 			$white = $i % 2 === 0;
 			$p = $b[$from] ?? '';
 			$type = strtoupper($p);
-			if (!$p || ctype_upper($p) !== $white || (isset($b[$to]) && ctype_upper($b[$to]) === $white)) {
+			// Schach960: Der König zieht auf den eigenen Turm.
+			$castle = $type === 'K' && ($b[$to] ?? '') === ($white ? 'R' : 'r');
+			if (!$p || ctype_upper($p) !== $white || (!$castle && isset($b[$to]) && ctype_upper($b[$to]) === $white)) {
 				throw new \DomainException('Zugfolge');
 			}
 			if ($white) $out[] = (intdiv($i, 2) + 1) . '.';
@@ -79,7 +107,14 @@ final class PgnPosition {
 			if (($promotion !== '') !== ($type === 'P' && intdiv($to, 8) === ($white ? 7 : 0))) {
 				throw new \DomainException('Umwandlung');
 			}
-			if ($type === 'K' && $from === ($white ? 4 : 60) && abs($to - $from) === 2) {
+			if ($castle) {
+				$short = $to > $from;
+				$base = $white ? 0 : 56;
+				unset($b[$from], $b[$to]);
+				$b[$base + ($short ? 5 : 3)] = $white ? 'R' : 'r';
+				$to = $base + ($short ? 6 : 2);
+				$san = $short ? 'O-O' : 'O-O-O';
+			} elseif ($type === 'K' && $from === ($white ? 4 : 60) && abs($to - $from) === 2) {
 				$short = $to > $from;
 				$rook = $from + ($short ? 3 : -4);
 				if (($b[$rook] ?? '') !== ($white ? 'R' : 'r') || !self::reaches($b, $rook, $from, false)) {
@@ -110,7 +145,7 @@ final class PgnPosition {
 				}
 				$san .= ($capture ? 'x' : '') . $dest . ($promotion ? '=' . $promotion : '');
 			}
-			unset($b[$from]);
+			if (!$castle) unset($b[$from]);
 			$b[$to] = $promotion ? ($white ? $promotion : strtolower($promotion)) : $p;
 			$ep = $type === 'P' && abs($to - $from) === 16 ? intdiv($from + $to, 2) : -1;
 			if (!self::safe($b, $white)) throw new \DomainException('König im Schach');
@@ -145,6 +180,7 @@ final class PgnPosition {
 		}
 		$white = ($fields[1] ?? 'w') === 'w';
 		$ep = preg_match('/^[a-h][36]$/D',$fields[3] ?? '') ? self::square($fields[3]) : -1;
+		$home = self::rooks($b, $fields[2] ?? '-');
 		$body = preg_replace('/\[[^\]]*\]|\$\d+|\d+\.{1,3}/',' ', $first);
 		if ($body === null) return null;
 		for ($n=0; $n<16 && str_contains($body,'('); $n++) {
@@ -160,13 +196,13 @@ final class PgnPosition {
 			if (in_array($s,['O-O','O-O-O'],true)) {
 				$base=$white?0:56;
 				$short=$s==='O-O';
-				$rook=$base+($short?7:0);
-				$from=$base+4;
+				$rook=$home[$white?($short?'K':'Q'):($short?'k':'q')];
+				$from=$home[$white?'w':'b'];
 				$to=$base+($short?6:2);
 				if (($b[$from]??'')!==($white?'K':'k') || ($b[$rook]??'')!==($white?'R':'r')) return null;
-				$b[$to]=$b[$from];
-				$b[$base+($short?5:3)]=$b[$rook];
 				unset($b[$from],$b[$rook]);
+				$b[$to]=$white?'K':'k';
+				$b[$base+($short?5:3)]=$white?'R':'r';
 				$last=[$from,$to];
 				$ep=-1;
 			} else {

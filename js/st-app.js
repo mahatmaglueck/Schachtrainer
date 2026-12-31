@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'b56548cf75') return;
+if (bau === 'f1650676d2') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -4250,13 +4250,13 @@ SPV.w = { ...prSettings(), col: e.currentTarget.dataset.spcol };
 neu('[data-spcol]');
 };
 }
-async function mtCreate(u, col) {
+async function mtCreate(u, col, neun) {
 if (!col) {
 col = prSettings().col;
 ls.set('ot-ngcol', col);
 }
 try {
-const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col }) });
+const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col, neun }) });
 MT.q = '';
 MT.wen = null;
 MT.res = [];
@@ -4273,6 +4273,11 @@ function alertMsg(e) {
 MT.msg = String((e && e.message) || e);
 if (mode == 'match') draw();
 }
+function mtBrett(d, n) {
+const g = new Chess(d.start || undefined);
+for (const u of d.uci.slice(0, n)) mvUci(g, u);
+return g;
+}
 function mtSet(d) {
 const old = MT.d && MT.d.id == d.id ? MT.d.uci.length : -1;
 MT.d = d;
@@ -4280,8 +4285,7 @@ MT.id = d.id;
 if (old >= 0 && d.uci.length == old + 1 && MT.g.history().length == old) {
 mvUci(MT.g, d.uci[old]);
 } else if (old < 0 || d.uci.length != MT.g.history().length) {
-MT.g = new Chess();
-d.uci.forEach(u => mvUci(MT.g, u));
+MT.g = mtBrett(d);
 if (old >= 0) prevKey = null;
 }
 }
@@ -4405,13 +4409,11 @@ MT.msg = e.message;
 try {
 const nd = await api('/api/matches/' + d.id);
 if (MT.id !== d.id || mode !== 'match') return;
-MT.g = new Chess();
-nd.uci.forEach(u => mvUci(MT.g, u));
+MT.g = mtBrett(nd);
 MT.d = nd;
 } catch (x) {
 if (MT.id !== d.id || mode !== 'match') return;
-MT.g = new Chess();
-d.uci.forEach(u => mvUci(MT.g, u));
+MT.g = mtBrett(d);
 MT.d = d;
 MT.aus = true;
 }
@@ -4536,9 +4538,8 @@ $('olabel').textContent = mtStatus(d);
 $('oside').textContent = T(d.my == 'w' ? 'mt.youw' : 'mt.youb');
 const last = d.uci.length
 ? (() => {
-const g = new Chess();
-d.uci.slice(0, -1).forEach(u => mvUci(g, u));
-const n = d.uci.length - 1;
+const n = d.uci.length - 1,
+g = mtBrett(d, n);
 return `${Math.floor(n / 2) + 1}${n % 2 ? '…' : '.'} ${de(uciSan(g, d.uci[n]))}`;
 })()
 : '';
@@ -21247,7 +21248,7 @@ for (const d of all.slice(0, 6)) {
 const open = d.status === 'open';
 out.push({
 id: 'match-' + d.id,
-art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
+art: { fen: tdFen(d.start, d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
 rang: open ? 4 : 1,
 at: (d.updated || 0) * 1000,
 line: open ? T('today.new') : T('mt.yourturn'),
@@ -26506,7 +26507,7 @@ function spOpen() {
 const wartet = d => (d.status === 'active' ? !!d.myTurn : !!d.canJoin),
 karte = d => ({
 id: 'match-' + d.id,
-art: { fen: tdFen('', d.uci || []), flip: d.my === 'b', last: d.uci?.at(-1) },
+art: { fen: tdFen(d.start, d.uci || []), flip: d.my === 'b', last: d.uci?.at(-1) },
 t: d.oppName || T('mt.open.short'),
 r: [mtStatus(d), spWhen(d.updated || d.created)].filter(Boolean).join(' · '),
 k: mtStatus(d),

@@ -74,6 +74,8 @@ namespace OCA\Schachtrainer\Controller {
 	use OCP\{IDBConnection,IUserSession,IRequest,IUserManager,IGroupManager,IConfig,IURLGenerator};
 	function file_get_contents(...$args){return json_encode($GLOBALS['body']);}
 	function verify($ok,$msg){if(!$ok)throw new \RuntimeException($msg);}
+	require __DIR__.'/../lib/Service/PgnPosition.php';
+	require __DIR__.'/../lib/Service/MatchRules.php';
 	require __DIR__.'/../lib/Controller/ReviewController.php';
 	$db=new IDBConnection();$m=new Matches();$groups=new IGroupManager();
 	$ctrl=fn($id)=>new ReviewController(new IRequest(),new IUserSession($id),$db,$m,new IUserManager(),$groups,new IConfig(),new IURLGenerator());
@@ -94,6 +96,10 @@ namespace OCA\Schachtrainer\Controller {
 	verify($b->read('game-1')->status===404,'owner');
 	$m->match['status']='done';
 	verify($a->read('match-1')->status===200 && $c->read('match-1')->status===404,'finished');
+	verify($a->read('match-1')->data['fen']==='','normal start');
+	$m->match['neun']=0;
+	verify($a->read('match-1')->data['fen']==='bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w KQkq - 0 1','Schach960');
+	unset($m->match['neun']);
 	$key='game-1';$revision=$a->read($key)->data['revision'];
 	$body=['action'=>'save','revision'=>$revision,'text'=>'private','ply'=>3];
 	verify($a->write($key)->status===400,'bounds');

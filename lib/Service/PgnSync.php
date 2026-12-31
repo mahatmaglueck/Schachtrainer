@@ -56,7 +56,7 @@ final class PgnSync {
 		$white = $this->users->get($m['white']);
 		$black = $this->users->get($m['black']);
 		$head = PgnArchive::header($m, $white?->getDisplayName() ?? $m['white'], $black?->getDisplayName() ?? $m['black']);
-		$moves = PgnPosition::notation((string)$m['uci'], ($m['reason'] ?? '') === 'mate');
+		$moves = PgnPosition::notation((string)$m['uci'], ($m['reason'] ?? '') === 'mate', MatchRules::startFen($m));
 		foreach ([$white, $black] as $user) {
 			if ($user && $user->isEnabled()) {
 				$this->attempt(fn() => $this->archive->saveMatch($user->getUID(), $m, $head, $moves));

@@ -22,7 +22,7 @@ async function one(browser,out,width,colorScheme,lang){
   await kachel.scrollIntoViewIfNeeded();await bild('kachel');await kachel.click();const S=p.locator('#neunset'),nr=S.locator('#neunNr');await nr.waitFor();assert.equal(await nr.getAttribute('placeholder'),await T('neun.los'))
   assert.equal(await S.locator('#neunN').isVisible(),false);assert.ok(await S.locator('[data-neunc]').isVisible());await passt('Seite');await bild('seite')
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#neunset :is(button,input)')].filter(b=>b.checkVisibility()&&(b.getBoundingClientRect().height<43.5||b.scrollWidth>b.clientWidth+1)).map(b=>b.textContent||b.id)),[],'groß genug und lesbar '+at)
-  // Den Gegner aussuchen: ohne Freunde, denn über die Nextcloud geht es noch nicht. Danach steht man wieder hier.
+  // Den Computergegner aussuchen: ohne Freunde, die haben ihre eigene Wahl (freunde960-browser.cjs). Danach steht man wieder hier.
   await S.locator('[data-neunc]').click();await p.locator('#spsetup [data-spg]').first().waitFor();assert.equal(await p.locator('#spsetup [data-spg=freunde]').count(),0);await p.locator('#spsetup [data-spc=lotte]').first().click();assert.equal(await S.locator('[data-neunc] span').last().innerText(),'Lotte');assert.equal(await p.evaluate(()=>document.activeElement.dataset.neunc),'')
   // Ausgelost wird jede außer der normalen
   assert.deepEqual(await p.evaluate(()=>{const r=Math.random,L=[0,517.5/959,518.5/959,.99999].map(z=>{Math.random=()=>z;return neunLos('')});Math.random=r;return L}),['960:0','960:517','960:519','960:959'])

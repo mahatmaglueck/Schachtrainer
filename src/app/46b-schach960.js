@@ -1,5 +1,5 @@
 /* ================= Schach960: ausgeloste Grundstellung (#296) =================
-   Eine Kachel unter „Spielen“ führt hierher, gegen den Computer und zu zweit am Brett. Eine der 960 Grundstellungen wird ausgelost, oder man gibt
+   Eine Kachel unter „Spielen“ führt hierher: gegen den Computer, zu zweit am Brett und gegen Freunde aus der eigenen Nextcloud. Eine der 960 Grundstellungen wird ausgelost, oder man gibt
    ihre Nummer ein (0–959, 518 ist die normale). Die Partie läuft wie eine Vorgabe-Partie (46-vorgabe.js): Sie hat eine eigene
    Startstellung, zählt weder für die Elo noch für die Reise und hat keinen Eröffnungsnamen. Die Rochade steht in vendor/chess.js. */
 // Die Figuren der Grundreihe zu einer Nummer, nach der üblichen Zählung
@@ -57,31 +57,82 @@ function neunSeite() {
       col: prSettings().col,
       tc: 'off',
       nr: '',
+      f: null, // der Freund aus der Nextcloud
     },
     seg = (k, name, L) =>
-      `<p class="ngl" id="neun-${k}">${esc(name)}</p><div class="seg ngseg" role="group" aria-labelledby="neun-${k}">${L.map(([v, t]) => `<button type="button" data-${k}="${v}">${esc(t)}</button>`).join('')}</div>`,
+      `<p class="ngl" id="neun-${k}">${esc(name)}</p><div class="seg ngseg${k === 'wer' && L.length > 2 ? ' zlStufen' : ''}" role="group" aria-labelledby="neun-${k}">${L.map(([v, t]) => `<button type="button" data-${k}="${v}">${esc(t)}</button>`).join('')}</div>`,
     p = hjPage(
       'neunset',
       esc(T('neun.t')),
       `<form class="zzForm">${seg('wer', T('kz.opp'), [
         ['bot', T('neun.bot')],
         ['duo', T('zz.t')],
-      ])}<button type="button" class="btn neunBot" data-neunc></button><label class="lgName">${esc(T('zz.wer'))}<input id="neunN" maxlength="40" autocomplete="off" value="${esc(ls.get('ot-duo-n', ''))}" placeholder="${esc(T('zz.gast'))}"></label>
+        ...(mtOK() ? [['nc', T('kz.nc')]] : []),
+      ])}<button type="button" class="btn neunBot" data-neunc></button><label class="lgName">${esc(T('zz.wer'))}<input id="neunN" maxlength="40" autocomplete="off" value="${esc(ls.get('ot-duo-n', ''))}" placeholder="${esc(T('zz.gast'))}"></label><div id="neunF"><label class="lgName">${esc(T('gg.wer'))}<input type="search" id="neunQ" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="mtres" id="neunL"></div><p class="hint" id="neunM" role="status"></p></div>
   ${seg(
     'col',
     stT(['Deine Farbe', 'Your colour']),
     ['w', 'b', 'r'].map(k => [k, spColTx(k)]),
   )}
-  <p class="ngl" id="neunTH">${esc(T('ng.time'))}</p><div class="chips lgTc" role="group" aria-labelledby="neunTH">${PR_ZEIT.map(t => `<button type="button" class="chip" data-tc="${t}">${esc(spTcTx(t))}</button>`).join('')}</div>
+  <div id="neunZeit"><p class="ngl" id="neunTH">${esc(T('ng.time'))}</p><div class="chips lgTc" role="group" aria-labelledby="neunTH">${PR_ZEIT.map(t => `<button type="button" class="chip" data-tc="${t}">${esc(spTcTx(t))}</button>`).join('')}</div></div>
   <label class="lgName">${esc(T('neun.wahl'))}<input id="neunNr" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="${esc(T('neun.los'))}"></label>
   <button class="btn pri">${esc(T('ng.go'))}</button></form>`,
     ),
     bot = p.querySelector('[data-neunc]');
+  // Freunde aus der eigenen Nextcloud: zuerst die, gegen die schon gespielt wurde, beim Tippen alle, die passen.
+  let lauf = 0,
+    tm = null;
+  const leute = (L, wort = '') => {
+      w.L = L;
+      $('neunL').innerHTML = L.map((x, i) =>
+        spKarteHTML(
+          `data-nf="${i}" aria-pressed="${x.id === w.f?.id}"`,
+          hmFace(x.id),
+          esc(x.name),
+          '',
+          x.id === w.f?.id ? ' on' : '',
+        ),
+      ).join('');
+      $('neunM').textContent = wort;
+    },
+    bekannt = () =>
+      leute(
+        spPeople()
+          .filter(x => x.src === 'nc' && x.id && x.id !== '*')
+          .sort((a, b) => b.at - a.at)
+          .slice(0, 4),
+      ),
+    suche = async () => {
+      const q = $('neunQ')?.value.trim(),
+        n = ++lauf;
+      if (q === undefined) return;
+      if (q.length < 2) return bekannt();
+      let L = [],
+        wort = '';
+      try {
+        L = (await api('/api/players?q=' + encodeURIComponent(q))).filter(x => x.id !== window.__NC?.uid);
+        if (!L.length) wort = T(ggFremd(q) ? 'gg.fremd' : 'mt.nobody');
+      } catch (e) {
+        stErr(e);
+        wort = T('rn.fail');
+      }
+      // Eine ältere Antwort überschreibt die neuere Suche nicht.
+      if (n === lauf && $('neunQ')) leute(L, wort);
+    };
+  $('neunQ').oninput = () => {
+    w.f = null;
+    malen();
+    clearTimeout(tm);
+    tm = setTimeout(suche, 300);
+  };
   const malen = () => {
+    $('neunF').classList.toggle('hide', w.wer !== 'nc');
+    // Unter Freunden zieht jeder, wann er mag.
+    $('neunZeit').classList.toggle('hide', w.wer === 'nc');
     bot.classList.toggle('hide', w.wer !== 'bot');
     $('neunN').parentElement.classList.toggle('hide', w.wer !== 'duo');
     bot.innerHTML = w.c ? spAv(w.c) + `<span>${esc(w.c.n)}</span>` : esc(T('kz.opp'));
-    p.querySelector('.btn.pri').disabled = w.wer === 'bot' && !w.c;
+    p.querySelector('.btn.pri').disabled = (w.wer === 'bot' && !w.c) || (w.wer === 'nc' && !w.f);
     for (const k of ['wer', 'col', 'tc'])
       p.querySelectorAll(`[data-${k}]`).forEach(b => {
         b.classList.toggle('on', b.dataset[k] === w[k]);
@@ -103,17 +154,36 @@ function neunSeite() {
     const b = e.target.closest('button[type=button]');
     if (!b) return;
     if (b === bot) return spSetup('', 'neun');
+    if (b.dataset.nf) {
+      w.f = w.L[b.dataset.nf];
+      leute(w.L);
+      $('neunL').querySelector(`[data-nf="${b.dataset.nf}"]`).focus({ preventScroll: true });
+      return malen();
+    }
     Object.assign(w, { ...b.dataset });
     malen();
+    if (b.dataset.wer === 'nc' && !w.L) {
+      suche();
+      mtList().then(() => !w.f && suche());
+    }
   };
-  p.querySelector('form').onsubmit = e => {
+  p.querySelector('form').onsubmit = async e => {
     e.preventDefault();
+    const gold = p.querySelector('.btn.pri');
+    if (gold.disabled) return;
     const k = neunLos(w.nr),
       los = f => () => {
         p.__close(true);
         f();
       };
     if (w.wer === 'bot') return spGuard(los(() => spStart(w.c, w.col, w.tc, k)));
+    if (w.wer === 'nc') {
+      // Kommt die Einladung nicht an, bleibt die Seite mit allem stehen.
+      gold.disabled = true;
+      await mtCreate(w.f, w.col, neunVon(k));
+      if ($('neunset') === p) malen();
+      return;
+    }
     const n = $('neunN').value.trim(),
       ich = w.col === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : w.col;
     ls.set('ot-duo-n', n);
@@ -165,6 +235,20 @@ const neunSatz = n => {
     const r = s0.apply(this, arguments),
       n = neunVon(practice);
     if (n !== null && mode === 'play' && game?.__odds === practice && coachOn()) coSay(neunSatz(n), '');
+    return r;
+  };
+}
+/* ---------- Partie gegen Freunde ---------- */
+// Die Karte am Brett nennt die Spielart und vor der ersten eigenen Rochade, wie sie geht. Der Trainer bleibt still wie in jeder Partie gegen Menschen.
+{
+  const c0 = mtCard;
+  mtCard = function () {
+    const r = c0.apply(this, arguments),
+      d = MT.d;
+    if (!d?.start) return r;
+    $('oside').textContent += ' · ' + T('neun.t');
+    if (!MT.msg && (d.status === 'open' || (d.status === 'active' && d.uci.length < 2)))
+      $('otext').insertAdjacentHTML('beforeend', `<p>${esc(neunText(neunNr(d.start)))} · ${esc(T('neun.roch'))}</p>`);
     return r;
   };
 }

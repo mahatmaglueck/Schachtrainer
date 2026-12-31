@@ -108,6 +108,14 @@ async function schnittstellen(){
   assert.equal((await ruf('anna','GET',`/match/${m.id}/board.svg`)).code,200,'Bild zur Partie')
   const o=await gut('anna','POST','/api/matches',{});await gut('bodo','POST',`/api/matches/${o.id}/join`,{})
  })
+ await teil('Schach960 unter Freunden mit Rochade und Datei',async()=>{
+  for(const neun of [-1,960,'335'])assert.equal((await ruf('anna','POST','/api/matches',{opponent:'bodo',neun})).code,400,'Aufstellung '+neun)
+  const {neunFen}=require('./neun-960.cjs'),{Chess}=require('../src/vendor/chess.js'),m=await gut('anna','POST','/api/matches',{opponent:'bodo',color:'w',neun:596}),g=new Chess(neunFen(596));assert.equal(m.start,neunFen(596),JSON.stringify(m).slice(0,300));assert.equal(m.fen,m.start)
+  // Aufstellung RBBQNKRN: Der König auf f1 rochiert mit dem Turm auf g1
+  assert([400,409].includes((await ruf('anna','POST',`/api/matches/${m.id}/move`,{uci:'f1h1',n:0})).code),'Rochade über den Springer')
+  const zuege=['h1g3','h8g6','f1g1','f8g8'];let d;for(const [i,u] of zuege.entries()){assert.ok(g.move({from:u.slice(0,2),to:u.slice(2,4)}),u);d=await gut(i%2?'bodo':'anna','POST',`/api/matches/${m.id}/move`,{uci:u,n:i});assert.equal(d.fen,g.fen(),u)}
+  assert.deepEqual(g.history().slice(2),['O-O','O-O']);assert.equal((await ruf('anna','GET',`/match/${m.id}/board.svg`)).code,200);await gut('bodo','POST',`/api/matches/${m.id}/resign`,{});const r=await gut('anna','GET','/api/review/match-'+m.id);assert.deepEqual([r.fen,r.moves],[neunFen(596),zuege]);assert.equal((await gut('anna','POST','/api/matches',{opponent:'bodo',color:'w'})).start,'','normale Partie')
+ })
  await teil('Rätsel verschicken und Tagesrätsel',async()=>{
   await gut('anna','POST','/api/share',{to:['bodo'],fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',moves:'d1d8 g8h8',note:'Grüße ♜'})
   const post=(await gut('bodo','GET','/api/inbox')).in[0];assert.equal(post.note,'Grüße ♜');await gut('bodo','POST',`/api/inbox/${post.id}/result`,{ok:true})

@@ -52,7 +52,7 @@ final class Broadcast {
 	public static function snapshot(array $m, array $moves, string $white, string $black): array {
 		$v = self::summary($m);
 		$delayed = !empty($v['delay']) && ($m['status'] === 'active' || time() < (int)$m['updated'] + 60);
-		return ['white'=>$white, 'black'=>$black, 'moves'=>$delayed ? array_slice($moves, 0, -2) : $moves,
+		return ['white'=>$white, 'black'=>$black, 'start'=>MatchRules::startFen($m), 'moves'=>$delayed ? array_slice($moves, 0, -2) : $moves,
 			'result'=>!$delayed && $m['status'] === 'done' ? $m['result'] : '*', 'delay'=>$delayed];
 	}
 }

@@ -50,6 +50,8 @@ namespace OCP\Files {
 }
 namespace {
 	use OCA\Schachtrainer\Service\PgnArchive;
+	require __DIR__.'/../lib/Service/PgnPosition.php';
+	require __DIR__.'/../lib/Service/MatchRules.php';
 	require __DIR__.'/../lib/Service/PgnArchive.php';
 	$root=new \OCP\Files\IRootFolder();
 	$db=new \OCP\IDBConnection();
@@ -82,6 +84,8 @@ namespace {
 	$shares->access=[];
 	$m=['id'=>9,'created'=>1767225600,'status'=>'active'];
 	$head=PgnArchive::header($m,'A','B');
+	$neun=PgnArchive::header($m+['neun'=>959],'A','B');
+	if (str_contains($head,'FEN') || PgnArchive::header($m+['neun'=>518],'A','B')!==$head || !str_contains($neun,"[Variant \"Chess960\"]\n[SetUp \"1\"]\n[FEN \"rkrnnqbb/pppppppp/8/8/8/8/PPPPPPPP/RKRNNQBB w KQkq - 0 1\"]")) throw new RuntimeException('Schach960');
 	$a->saveMatch('rene',$m,$head,'');
 	$a->saveMatch('rene',$m,$head,'1. e4');
 	$f=$dir->get('2026_01_01_00_00 Match-9.pgn');

@@ -166,13 +166,14 @@ function mtRes(gesucht) {
   };
 }
 // Auch die Karte einer Person fordert so heraus.
-async function mtCreate(u, col) {
+// neun: Nummer der Aufstellung in Schach960 (46b-schach960.js)
+async function mtCreate(u, col, neun) {
   if (!col) {
     col = prSettings().col;
     ls.set('ot-ngcol', col);
   }
   try {
-    const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col }) });
+    const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col, neun }) });
     MT.q = '';
     MT.wen = null;
     MT.res = [];
@@ -190,6 +191,12 @@ function alertMsg(e) {
   MT.msg = String((e && e.message) || e);
   if (mode == 'match') draw();
 }
+// Das Brett nach n Zügen. Eine Partie Schach960 bringt ihre Startstellung mit.
+function mtBrett(d, n) {
+  const g = new Chess(d.start || undefined);
+  for (const u of d.uci.slice(0, n)) mvUci(g, u);
+  return g;
+}
 function mtSet(d) {
   const old = MT.d && MT.d.id == d.id ? MT.d.uci.length : -1;
   MT.d = d;
@@ -197,8 +204,7 @@ function mtSet(d) {
   if (old >= 0 && d.uci.length == old + 1 && MT.g.history().length == old) {
     mvUci(MT.g, d.uci[old]);
   } else if (old < 0 || d.uci.length != MT.g.history().length) {
-    MT.g = new Chess();
-    d.uci.forEach(u => mvUci(MT.g, u));
+    MT.g = mtBrett(d);
     if (old >= 0) prevKey = null;
   }
 }
@@ -325,14 +331,12 @@ async function mtZug(u) {
     try {
       const nd = await api('/api/matches/' + d.id);
       if (MT.id !== d.id || mode !== 'match') return;
-      MT.g = new Chess();
-      nd.uci.forEach(u => mvUci(MT.g, u));
+      MT.g = mtBrett(nd);
       MT.d = nd;
     } catch (x) {
       if (MT.id !== d.id || mode !== 'match') return;
       // Kein Netz: Der Zug steht wieder auf seinem Feld und lässt sich noch einmal ziehen. Kam er doch an, zeigt ihn die nächste Abfrage.
-      MT.g = new Chess();
-      d.uci.forEach(u => mvUci(MT.g, u));
+      MT.g = mtBrett(d);
       MT.d = d;
       MT.aus = true;
     }
@@ -458,9 +462,8 @@ function mtCard() {
   $('oside').textContent = T(d.my == 'w' ? 'mt.youw' : 'mt.youb');
   const last = d.uci.length
     ? (() => {
-        const g = new Chess();
-        d.uci.slice(0, -1).forEach(u => mvUci(g, u));
-        const n = d.uci.length - 1;
+        const n = d.uci.length - 1,
+          g = mtBrett(d, n);
         return `${Math.floor(n / 2) + 1}${n % 2 ? '…' : '.'} ${de(uciSan(g, d.uci[n]))}`;
       })()
     : '';
