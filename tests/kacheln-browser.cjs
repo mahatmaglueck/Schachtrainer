@@ -76,7 +76,7 @@ async function one(browser,out,width,height,theme){
   assert.deepEqual(Object.values(by).filter(s=>s.size>1).map(s=>[...s]),[],'Ein Zeichen, zwei Themen');assert.deepEqual(Object.entries(of).filter(([,s])=>s.size>1).map(([k])=>k),[],'Ein Thema, zwei Zeichen')
   // 3 · Gezeichnete Bilder bleiben in ihrer Kachel und zeigen, was sie sollen.
   await p.evaluate(()=>{goTab('train');trAll()})
-  assert.deepEqual(await p.evaluate(()=>ENDG.map(e=>biEnd(e.fen).figs.join())),['wq,bk','wr,bk','wr,wr','wp,bk','bk,wp','wr,wp','br,wr'])
+  assert.deepEqual(await p.evaluate(()=>ENDG.map(e=>biEnd(e.fen).figs.join())),['wq,bk','wr,bk','wr,wr','wp,bk','bk,wp','wr,wp','br,wr','bp,wp','bk,wb','wp,wp','wp,wp','wp,wp','wp,wp','bp,wp'])
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#trAllW .tdBild')].filter(a=>{const r=a.getBoundingClientRect();return[...a.children].some(c=>{const q=c.getBoundingClientRect();return q.left<r.left-1||q.right>r.right+1||q.top<r.top-1||q.bottom>r.bottom+1||!q.width})}).length),0)
   // Beim Kraftbauern unterscheidet nur das kleine Zeichen die Fehlerart: vier verschiedene, keins davon das Merkmal einer anderen Bildart.
   assert.equal(await p.evaluate(()=>new Set([...Object.values(BI_MIST),...Object.values(BI_MARK)]).size),8,'Fehlerarten sind am Zeichen unterscheidbar')
