@@ -134,7 +134,8 @@ function ubMini(el) {
     zug: m => ubZug(el, g, m),
   };
 }
-const ubFarbe = M => (M.zwei ? M.zwei.fern?.d.my || M.g.turn() : 'w');
+// An zwei Geräten die eigene, am gemeinsamen Brett beide
+const ubFarbe = M => (M.zwei ? (!gbMeldet() && M.zwei.fern?.d.my) || M.g.turn() : 'w');
 const ubFelder = g => g.free.map(q => ({ from: naKey(q), to: naKey(q), piece: '', color: 'w', flags: 'n' }));
 // Die Stellung nach einem Zug, als 64 Zeichen. Nur diese Spiele: Wer zieht, steht danach auf dem Zielfeld.
 function ubNach(g, m, stellt) {

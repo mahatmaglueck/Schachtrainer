@@ -171,7 +171,7 @@ function mzFernAuf(d) {
   if (MGS.zwei?.fern) mzStill(MGS.zwei.fern);
   else if (alt) mpWegDamit();
   const F = { id: d.id, d, run: d.run, rev: d.rev, los, L: [], offen: null, seit: Date.now() },
-    dran = () => !F.zu && !F.fremd && !F.offen && MGS.g.turn() === d.my;
+    dran = () => !F.zu && !F.fremd && !F.offen && (MGS.g.turn() === d.my || gbMeldet());
   mzBau(
     mzId(d.line),
     { w: d.my === 'w' ? ich : gast, b: d.my === 'b' ? ich : gast, alt, fern: F, dran },
@@ -208,6 +208,7 @@ function mzStill(F) {
 }
 function mzSenden(u) {
   const F = MGS.zwei.fern;
+  F.brett = false;
   F.offen = { move: u, run: F.run, n: F.L.length };
   F.L.push(u);
   F.seit = Date.now();
@@ -247,7 +248,10 @@ async function mzRunde(F) {
   }
   if (!da()) return;
   if (F.aus !== aus) draw();
-  mzTakt(F, gleich || F.gleich ? 0 : Date.now() - F.seit > 300000 ? ZF_RUHE : ZF_TAKT);
+  mzTakt(
+    F,
+    gleich || F.gleich ? 0 : Date.now() - F.seit > 300000 ? ZF_RUHE : gbDa() && !gbMeldet() ? ZF_TISCH : ZF_TAKT,
+  );
 }
 function mzStand(F, d, neu) {
   if (d.rev < F.rev) return void (F.gleich = true);
@@ -255,8 +259,11 @@ function mzStand(F, d, neu) {
   F.rev = d.rev;
   if (d.run !== F.run || (!F.fremd && F.L.some((u, i) => u !== d.moves[i]))) return mzFernAuf(d);
   const L = F.fremd ? [] : d.moves.slice(F.L.length);
+  const tisch = String(gbStand(F)) !== String(d.table || [0, 0]);
   F.d = d;
-  if (!L.length) return void (neu && (zfMerk(d), draw()));
+  if (tisch) F.brett = gbDa();
+  if (!L.length) return void ((neu || tisch) && (zfMerk(d), draw()));
+  F.brett = false;
   zfMerk(d);
   F.seit = Date.now();
   mzNach(F, L);
@@ -362,6 +369,7 @@ function mzKarte() {
   );
   $('prepa').disabled = false;
   $('prepb').classList.toggle('hide', !F || !!F.zu);
+  gbKarte();
 }
 {
   const p0 = mgPlay,

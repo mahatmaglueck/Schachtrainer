@@ -5,51 +5,140 @@
    Jeder behält am eigenen Gerät seinen Trainer. Verzieht sich die andere Person am Brett, steht hier nichts dazu. Ihr Gerät erfährt es
    und hilft ihr dort. Tipps leuchten am gemeinsamen Brett nicht, sonst sähe sie der andere mit.
    F.gast = {f: {Halbzug: Fehlversuche}, m: letzter falscher Zug}, was dieses Gerät über die andere Person meldet und sonst nirgends zeigt. */
-const gbStand = (F = ZZ.fern) => F?.d?.table || [0, 0];
-const gbDa = () => !!ZZ.fern && !ZZ.fern.zu && gbStand().every(Boolean);
+/* Seit 1.95.59 gilt es auch in Partien gegen Freunde (Matches::table) und in Minispielen an zwei Geräten (#349). gbOrt ist die Übung oder Partie,
+   um die es gerade geht. Verbindet sich ein Brett, fragt die App von selbst, für jede Übung und Partie nur einmal (ot-brettfrage). */
+const GB_MERK = 30;
+const gbOrt = () =>
+  mode === 'match'
+    ? MT.d?.status === 'active' && MT.d.table
+      ? MT
+      : null
+    : mode === 'mini'
+      ? MGS.zwei?.fern || null
+      : ZZ.fern;
+const gbName = () => (mode === 'match' ? MT.d.oppName : mode === 'mini' ? gbOrt().d.with.name : ZZ.n);
+const gbStand = (F = gbOrt()) => F?.d?.table || [0, 0];
+const gbDa = () => !!gbOrt() && !gbOrt().zu && gbStand().every(Boolean);
 // Dieses Gerät meldet beide Farben.
 const gbMeldet = () => gbDa() && gbStand()[0] === 2;
-const gbFrage = () => !!ZZ.fern && !ZZ.fern.zu && gbStand()[1] > 0 && !gbStand()[0];
+const gbFrage = () => !!gbOrt() && !gbOrt().zu && gbStand()[1] > 0 && !gbStand()[0];
+const gbKenn = () => (mode === 'match' ? 'm' : 'p') + gbOrt().d.id;
+const gbGefragt = () => (ls.get('ot-brettfrage') || '').split(',').filter(Boolean);
+const gbVorbei = () =>
+  ls.set('ot-brettfrage', [...gbGefragt().filter(k => k !== gbKenn()), gbKenn()].slice(-GB_MERK).join());
+// Hier ist das Brett verbunden, und noch niemand hat etwas dazu gesagt.
+const gbSelbst = () =>
+  BG.zustand === 'an' &&
+  !!gbOrt() &&
+  !gbOrt().zu &&
+  !!gbOrt().d &&
+  !gbStand().some(Boolean) &&
+  !gbGefragt().includes(gbKenn());
+// Eine der beiden Fragen steht da.
+const gbFragt = () => gbFrage() || gbSelbst();
 function gbSagt() {
-  const F = ZZ.fern;
+  const F = gbOrt();
   if (!F || F.zu) return '';
-  if (gbFrage()) return T('zf.b.frage', { n: ZZ.n });
-  return F.brett ? T(gbMeldet() ? 'zf.b.ich' : 'zf.b.da', { n: ZZ.n }) : '';
+  if (gbFragt()) return T(gbFrage() ? 'zf.b.frage' : 'zf.b.selbst', { n: gbName() });
+  return F.brett ? T(gbMeldet() ? 'zf.b.ich' : 'zf.b.da', { n: gbName() }) : '';
 }
 async function gbSetze(how) {
-  const F = ZZ.fern;
-  if (F.wahl) return;
+  const F = gbOrt(),
+    m = mode;
+  if (!F || F.wahl) return;
+  gbVorbei();
   F.wahl = true;
   try {
-    const d = await zfRuf(F.id, '/table', { how });
+    const d =
+      m === 'match'
+        ? await api('/api/matches/' + F.d.id + '/table', { method: 'POST', body: JSON.stringify({ how }) })
+        : await zfRuf(F.d.id, '/table', { how });
     F.wahl = false;
-    if (ZZ.fern === F && !F.zu) gbNeu(F, d);
+    if (mode === m && gbOrt() === F && F.d.id === d.id && !F.zu) gbNeu(F, d);
   } catch (e) {
     stErr(e);
     F.wahl = false;
   }
-  if (ZZ.fern === F) zfTakt(0);
+  if (mode !== m || gbOrt() !== F) return;
+  if (m === 'match') mtPoll();
+  else if (m === 'mini') mzTakt(F, 0);
+  else zfTakt(0);
 }
 /* Hat sich geändert, ob beide am selben Brett sitzen? brett: Der Satz dazu steht da, bis jemand zieht. */
 function gbNeu(F, d) {
   const war = String(gbStand(F));
-  F.rev = d.rev;
-  F.d = { ...F.d, table: d.table };
+  if (mode === 'match') mtSet(d);
+  else {
+    F.rev = d.rev;
+    F.d = { ...F.d, table: d.table };
+  }
   if (String(gbStand(F)) === war) return false;
   F.brett = gbDa();
-  if (!zfZiel()) draw();
+  if (mode !== 'duo' || !zfZiel()) draw();
   return true;
+}
+function gbNein() {
+  gbVorbei();
+  draw();
 }
 const gbTaten = () => {
   const [ich, gast] = gbStand();
-  if (gbFrage())
+  if (gbFragt())
     return [
       { k: 'brettja', gold: true, t: T('zf.b.ja'), f: () => gbSetze(BG.zustand === 'an' ? 2 : 1) },
-      { k: 'brettnein', ic: 'x', t: T('zf.b.nein'), f: () => gbSetze(0) },
+      { k: 'brettnein', ic: 'x', t: T('zf.b.nein'), f: gbSelbst() ? gbNein : () => gbSetze(0) },
     ];
   if (ich) return [{ k: 'brett', ic: 'users', t: T(gast ? 'zf.b.aus' : 'zf.b.wartet'), f: () => gbSetze(0) }];
   return BG.zustand === 'an' ? [{ k: 'brett', ic: 'users', t: T('zf.b.an'), f: () => gbSetze(2) }] : [];
 };
+/* ---------- Partie gegen Freunde und Minispiel ----------
+   Dort gibt es keine Reihe wie beim gemeinsamen Üben: Die Frage steht mit ihren Antworten in der Karte unter dem Brett,
+   später schaltet ein Kreis neben dem elektronischen Brett es an und aus. */
+const gbKarteDa = () => (mode === 'match' || mode === 'mini') && !!gbOrt() && !gbOrt().zu;
+function gbKarte() {
+  if (!gbKarteDa() || (mode === 'mini' && MGS.res)) return;
+  const t = gbSagt();
+  if (!t) return;
+  const el = document.createElement('div');
+  el.className = 'gbKarte';
+  el.innerHTML =
+    `<p class="obst me" role="status">${esc(t)}</p>` +
+    (gbFragt()
+      ? `<div class="cupTun">${gbTaten()
+          .map(x => `<button type="button" class="btn${x.gold ? ' pri' : ''}" data-gb="${x.k}">${esc(x.t)}</button>`)
+          .join('')}</div>`
+      : '');
+  el.onclick = e => {
+    const k = e.target.closest('[data-gb]')?.dataset.gb;
+    if (k)
+      gbTaten()
+        .find(x => x.k === k)
+        ?.f();
+  };
+  $('otext').prepend(el);
+}
+gbKreis = () => {
+  const x = gbKarteDa() && !gbFragt() && gbTaten()[0];
+  return x
+    ? `<button type="button" class="kr${gbStand()[0] ? ' on' : ''}" data-kr="tisch" aria-pressed="${!!gbStand()[0]}" aria-label="${esc(x.t)}" title="${esc(x.t)}">${icon(x.ic)}</button>`
+    : '';
+};
+$('spKreise').addEventListener('click', e => {
+  if (e.target.closest('[data-kr="tisch"]')) gbTaten()[0]?.f();
+});
+{
+  const c0 = mtCard;
+  mtCard = function () {
+    c0();
+    gbKarte();
+  };
+}
+// Das andere Gerät fragt am gemeinsamen Brett öfter nach.
+MT.takt = () => (gbDa() && !gbMeldet() ? ZF_TISCH : 0);
+// Kommt das Brett dazu, während beide schon spielen, steht die Frage gleich da.
+BG.hoeren(art => {
+  if (art === 'zustand' && ['duo', 'match', 'mini'].includes(mode) && gbOrt() && !gbOrt().zu) draw();
+});
 /* Ein Zug vom gemeinsamen Brett. Der eigene geht den gewohnten Weg. */
 function gbZug(u) {
   if (ZZ.g.turn() === ZZ.ich) return zzZug(u);

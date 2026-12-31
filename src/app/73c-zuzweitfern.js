@@ -126,6 +126,7 @@ function zfAuf(d) {
     if (ZZ.lern.ga && d.moves.length <= ZZ.lern.ga.i) ZZ.lern.wort = gaEigen();
   }
   if (!zfZiel()) draw();
+  if (falle) faMerken(d.line);
   if (falle && !d.moves.length && faHat(ZZ.lern)) faSeite();
   zfTakt(ZF_TAKT);
   // Die eigene Wahl vom letzten Mal gilt auch hier, sobald die andere Person sie sehen kann.
@@ -308,7 +309,7 @@ const zfTaten = () =>
         // Mitten im Spiel steht es unter „Mehr“: Es fängt für beide neu an.
         {
           k: 'nochmal',
-          gold: !!ZZ.res && !gbFrage(),
+          gold: !!ZZ.res && !gbFragt(),
           ic: ZZ.res ? 'neustart' : 'route',
           t: msIst(ZZ.fern.d.line) ? T('ms.zurueck') : stT(['Nochmal', 'Again']),
           f: () => zfWeiter(zfAnfang()),

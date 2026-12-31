@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.59 – 2026-12-31
+
+- **Ein Brett für zwei**: Sitzt ihr zusammen an einem elektronischen Brett, zieht ihr jetzt auch in Partien gegen Freunde, im Turnier und in Minispielen beide direkt dort. Es reicht, wenn ein Gerät mit dem Brett verbunden ist.
+- Die App fragt von selbst, ob ihr beide davorsitzt. Erst wenn beide zustimmen, zählen die Züge beider Farben. Jede Person kann es jederzeit wieder beenden.
+- Behoben: „Falle stellen“ begann immer wieder mit dem Schäfermatt, wenn eine Runde nicht zu Ende gespielt wurde. Jetzt kommt jedes Mal eine andere Falle.
+
 ## 1.95.58 – 2026-12-31
 
 - **Spielen**: In der Reihe „Spiele“ stehen jetzt zuerst „Zu zweit am Brett“, „Schach960“ und „Freund herausfordern“. Danach kommen die Leute, gegen die du schon gespielt hast.

@@ -89,7 +89,7 @@ function moFrage() {
     weit = n - MO.letzt;
   if (am && (!moSteht() || EB.text || (!moNeben() && EB.bis !== n))) return;
   if (mode === 'duo') {
-    if (weit < 3 || !/see|guide/.test(L.st) || L.fertig || n >= L.halb || !zzDarf() || gbFrage()) return;
+    if (weit < 3 || !/see|guide/.test(L.st) || L.fertig || n >= L.halb || !zzDarf() || gbFragt()) return;
     if (zlHilfe() === 'keine' || L.wort) return;
   } else if (!am || weit < 8 || g.turn() !== side || thinking || CO.wait || CO.busy || ckOn() || moSatz().t) return;
   const m = g.history({ verbose: true })[n - 1];

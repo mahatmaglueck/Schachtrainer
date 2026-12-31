@@ -43,6 +43,8 @@ let ubNaechste = () => {},
   ubHinten = () => false;
 // „Brett zeigen“, sobald 73h-modi.js da ist
 let moDa = () => '';
+// „Zusammen am Brett“, sobald 73g-gleichesbrett.js da ist
+let gbKreis = () => '';
 function krPaint() {
   if (mode !== 'study') blasePaint('ocob', false);
   const el = $('spKreise'),
@@ -58,7 +60,8 @@ function krPaint() {
       : '') +
       ggDa() +
       moDa() +
-      bgKnopf(),
+      bgKnopf() +
+      gbKreis(),
   );
   krSetzen($('krVornZ'), ggDa() + bgKnopf());
   // Partie gegen Freunde: „Neue Partie“ öffnet dieselbe Seite wie „Freund herausfordern“ (spSetup).

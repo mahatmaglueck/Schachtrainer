@@ -39,7 +39,12 @@ function ebSchluss() {
   const g = mode === 'play' ? game : mode === 'match' ? MT.g : mode === 'duo' ? ZZ.g : null,
     id = mode === 'play' ? game : mode === 'duo' ? 'duo-' + ZZ.id : 'freund-' + MT.d?.id;
   return g?.game_over() && EB.id === id && EB.da
-    ? { id, g, ich: mode === 'play' ? side : mode === 'duo' ? g.turn() : MT.d.my, schluss: true }
+    ? {
+        id,
+        g,
+        ich: mode === 'play' ? side : mode === 'duo' || MT.d.table?.[0] === 2 ? g.turn() : MT.d.my,
+        schluss: true,
+      }
     : null;
 }
 // Die laufende Partie, in der das Brett mitspielt. dran: Du darfst jetzt ziehen.
@@ -78,17 +83,20 @@ function ebSpiel() {
       zug: (m, ms) => (ZZ.fern ? gbZug : zzZug)(m.from + m.to + (m.promotion || ''), ms),
     };
   const d = MT.d;
-  if (mode === 'match' && MT.g && d?.status === 'active')
+  if (mode === 'match' && MT.g && d?.status === 'active') {
+    const tisch = gbMeldet();
     return {
       // Nach jedem Abruf ist MT.g neu, die Partie aber dieselbe.
       id: 'freund-' + d.id,
       g: MT.g,
-      ich: d.my,
-      dran: !!d.myTurn && !MT.busy,
+      ich: tisch ? MT.g.turn() : d.my,
+      dran: (tisch || !!d.myTurn) && !MT.busy,
+      beide: tisch,
       // Gegen Menschen gibt es kein Zurücknehmen, deshalb wartet das Brett länger.
       ruhe: 3 * EB_RUHE,
-      zug: m => mtZug(m.from + m.to + (m.promotion || '')),
+      zug: m => mtZug(m.from + m.to + (m.promotion || ''), tisch),
     };
+  }
   return null;
 }
 /* Was auf jedem Feld stehen darf. Wer keine zweite Dame hat, lässt bei der Umwandlung den Bauern stehen, EB.bauer merkt sich den Halbzug.

@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 31. Dezember 2026, Version 1.95.58.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 31. Dezember 2026, Version 1.95.59.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -31,8 +31,8 @@ In Partien gegen Menschen übernimmt der Trainer erst nach dem Ende, das ist fai
 |---|---|---|---|---|---|---|
 | Gegen Bots, auch Rivalen und Weltmeister | nein | nein | **ja** | **ja** | **ja** | **ja** |
 | Zu zweit am Brett | **ja** | **ja** | entfällt | nein, für beide gleich | offen, erst nach der Partie | offen, erst nach der Partie |
-| Fernschach mit Leuten aus der Nextcloud | **ja** | offen | **ja**, jeder am eigenen | nein, Partie gegen Menschen | offen, erst nach der Partie | offen, erst nach der Partie |
-| Turnier online | **ja** | offen | **ja**, jeder am eigenen | nein, Partie gegen Menschen | offen, erst nach der Partie | offen, erst nach der Partie |
+| Fernschach mit Leuten aus der Nextcloud | **ja** | **ja**, wenn beide zustimmen | **ja**, jeder am eigenen | nein, Partie gegen Menschen | offen, erst nach der Partie | offen, erst nach der Partie |
+| Turnier online | **ja** | **ja**, wenn beide zustimmen | **ja**, jeder am eigenen | nein, Partie gegen Menschen | offen, erst nach der Partie | offen, erst nach der Partie |
 | Turnier vor Ort | **ja** | nein, normales Brett | nein | nein, Partie gegen Menschen | nein | nein |
 | Live auf Lichess | **ja** | nein | **ja**, jeder am eigenen | nein, dort verboten | nein | nein |
 
@@ -77,7 +77,7 @@ Alle gehen an einem oder an zwei Geräten. Zwei Handys an einem einzigen Brett g
 
 In allen 24 Minispielen erklärt der Trainer die Regeln und gibt Tipps. Seit 1.95.49 sagt er nach einem schwachen Zug, was besser war, und fragt beim nächsten Mal vorher (höchstens zwei Fragen je Spiel). Alle 24 gehen seit 1.95.48 allein auf dem elektronischen Brett.
 
-Die 16 Spiele gegen eine Figur gehen seit 1.95.50 auch **zu zweit**, an einem gemeinsamen Gerät oder zusammen am elektronischen Brett: „Mehr“, dann „Gegen einen Gegner spielen“. Seit 1.95.51 geht es auch mit **zwei Geräten**: Dort sucht man die andere Person in der Nextcloud und lädt sie ein. Jeder zieht seine Farbe, auf Wunsch am eigenen elektronischen Brett. Der Trainer erklärt die Regel und bleibt danach still, das ist fair für beide. „Noch einmal“ tauscht die Seiten. Den **Modus Brett**, in dem das Handy nur das Gespräch zeigt, gibt es seit 1.95.52 in allen 16 Spielen gegen eine Figur und in „Ernas Apfelkuchen“. Die anderen sieben brauchen den Bildschirm: Mauern, Ziele und das Spielfeld kann ein echtes Brett nicht zeigen.
+Die 16 Spiele gegen eine Figur gehen seit 1.95.50 auch **zu zweit**, an einem gemeinsamen Gerät oder zusammen am elektronischen Brett: „Mehr“, dann „Gegen einen Gegner spielen“. Seit 1.95.51 geht es auch mit **zwei Geräten**: Dort sucht man die andere Person in der Nextcloud und lädt sie ein. Jeder zieht seine Farbe, auf Wunsch am eigenen elektronischen Brett. Sitzt ihr zusammen an einem elektronischen Brett, zieht ihr seit 1.95.59 beide dort, sobald beide zugestimmt haben. Der Trainer erklärt die Regel und bleibt danach still, das ist fair für beide. „Noch einmal“ tauscht die Seiten. Den **Modus Brett**, in dem das Handy nur das Gespräch zeigt, gibt es seit 1.95.52 in allen 16 Spielen gegen eine Figur und in „Ernas Apfelkuchen“. Die anderen sieben brauchen den Bildschirm: Mauern, Ziele und das Spielfeld kann ein echtes Brett nicht zeigen.
 
 | Gegen eine Figur | Allein |
 |---|---|
@@ -104,7 +104,7 @@ Naschereien, Fahnen, Ziele und freie Felder gibt es auf einem echten Brett nicht
 
 1. **Beide Modi** gibt es seit 1.95.25 in Partien gegen Bots und bei allen fünf Stufen der gemeinsamen Eröffnung. Sie entstehen einmal für alle Bretter, nicht je Spiel. Wo Züge vom Brett dazukommen, kommt auch das Gespräch dazu ([Karte 304](https://github.com/mahatmaglueck/Schachtrainer/issues/304)).
 2. **Allein am Brett** gehen seit 1.95.48 alle Übungen und Minispiele, außer dem Endspiel gegen die Uhr ([Karte 305](https://github.com/mahatmaglueck/Schachtrainer/issues/305)). Vor jeder Aufgabe wird aufgebaut. Am Brett kommt deshalb die Aufgabe zuerst, für die am wenigsten umzustellen ist. Lernkarten behalten ihre Reihenfolge, weil sie sich nach dem Wiederholen richtet.
-3. **Minispiele** geben seit 1.95.49 eine Rückmeldung zum Zug ([Karte 306](https://github.com/mahatmaglueck/Schachtrainer/issues/306)). Zu zweit an einem Gerät gehen die 16 Spiele gegen eine Figur seit 1.95.50. An zwei Geräten gehen sie seit 1.95.51. Den Modus Brett haben seit 1.95.52 alle Minispiele, bei denen das echte Brett genügt.
+3. **Minispiele** geben seit 1.95.49 eine Rückmeldung zum Zug ([Karte 306](https://github.com/mahatmaglueck/Schachtrainer/issues/306)). Zu zweit an einem Gerät gehen die 16 Spiele gegen eine Figur seit 1.95.50. An zwei Geräten gehen sie seit 1.95.51, seit 1.95.59 auch dann an einem gemeinsamen Brett ([Karte 349](https://github.com/mahatmaglueck/Schachtrainer/issues/349)). Den Modus Brett haben seit 1.95.52 alle Minispiele, bei denen das echte Brett genügt.
    Ohne Prüfung durch den Trainer bleiben nur das Endspiel gegen die Uhr, weil es auf Zeit läuft, und „Gemeinsam lösen“, weil dort der Dozent auflöst.
 4. In Partien gegen den Computer sagt der Trainer seit 1.95.53 einmal, worauf es bei der Bauernstruktur ankommt ([Karte 309](https://github.com/mahatmaglueck/Schachtrainer/issues/309)). Das gilt in beiden Modi.
 5. In Partien gegen Menschen bleibt der Trainer still, bis sie vorbei sind. Das ist Absicht und fair für beide.
