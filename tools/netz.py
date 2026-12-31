@@ -28,7 +28,7 @@ SPRACHEN = {"de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französ
 ARTEN = {"prolog": ("Prolog", "Der Anfang, bevor die Reise beginnt"), "hauptgeschichte": ("Hauptgeschichte", "Die Reise in acht Kapiteln"), "saison": ("Saison", "Besondere Kapitel für eine Jahreszeit"),
          "narrenkalender": ("Narrenkalender", "Verrückte Feiertage, einer je Ordner"), "minispiele": ("Minispiele", "Einleitung, Regeln und Tipps der 24 Minispiele")}
 TEILE = {"reise": "Vorlesen", "brett": "Am Brett"}
-NAMEN = {"": "Schachtrainer", "inhalte": "Inhalte", "inhalte/geschichten": "Geschichten", "inhalte/figuren": "Figuren", "inhalte/lernkarten": "Lernkarten", "inhalte/weltmeister": "Weltmeister", "stimmen": "Stimmen",
+NAMEN = {"": "Schachtrainer", "inhalte": "Inhalte", "inhalte/geschichten": "Geschichten", "inhalte/figuren": "Figuren", "inhalte/lernkarten": "Lernkarten", "inhalte/grundstock": "Grundstock", "inhalte/weltmeister": "Weltmeister", "stimmen": "Stimmen",
          **{f"inhalte/geschichten/{k}": v[0] for k, v in ARTEN.items()}, **{f"stimmen/{k}": v for k, v in SPRACHEN.items()}}
 
 
@@ -283,7 +283,7 @@ class Netz:
         d = "inhalte"
         schreiben(d, [ERZEUGT, "", weg(d), "", "# Inhalte", "", "Alles, was sich ohne Programmieren pflegen lässt.", "", "| Ordner | Was |", "|---|---|",
                       f"| {link(d, 'inhalte/geschichten', 'Geschichten')} | {len(self.geschichten)} Geschichten und Minispiele |", f"| {link(d, 'inhalte/figuren', 'Figuren')} | {len(self.figuren)} Figuren mit Bildern und Stimme |",
-                      f"| {link(d, 'inhalte/lernkarten', 'Lernkarten')} | Strategiekarten |", f"| {link(d, 'inhalte/weltmeister', 'Weltmeister')} | Ein Bild je Weltmeister |", f"| {link(d, 'stimmen', 'Stimmen')} | Was gesprochen wird, je Sprache (liegt daneben) |", "",
+                      f"| {link(d, 'inhalte/lernkarten', 'Lernkarten')} | Strategiekarten |", f"| {link(d, 'inhalte/grundstock', 'Grundstock')} | Verzeichnis aller Stellungen, die bleiben |", f"| {link(d, 'inhalte/weltmeister', 'Weltmeister')} | Ein Bild je Weltmeister |", f"| {link(d, 'stimmen', 'Stimmen')} | Was gesprochen wird, je Sprache (liegt daneben) |", "",
                       f"**Etwas Neues anlegen:** {link(d, 'tools/storymaker.html', 'Storymaker')} · {link(d, 'inhalte/ANLEITUNG.txt', 'Anleitung')}", "", f"**Siehe auch:** {link(d, 'docs/story-bibel.md', 'Story-Bibel')} · [Wiki]({GITHUB}/wiki)"])
         einbauen(self.figuren_tafel())
 
