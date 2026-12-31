@@ -106,7 +106,7 @@ jobs:
       - name: Voreingestellte Lernzeit
         run: php tests/plan_minutes.php
       - name: Notfall-Engine
-        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs tests/endspiel-tabelle.test.cjs tests/admin-stimmen.test.cjs tests/admin-weltmeister.test.cjs tests/gliederung.test.cjs tests/alte-geraete.test.cjs tests/karten.test.cjs
+        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs tests/endspiel-tabelle.test.cjs tests/admin-stimmen.test.cjs tests/admin-weltmeister.test.cjs tests/gliederung.test.cjs tests/alte-geraete.test.cjs tests/karten.test.cjs tests/schachwissen.test.cjs
       # Lernkarten: Auswahl, Schwierigkeit und ein gerechnetes Jahr mit fünf, zehn und zwanzig Minuten
       - name: Lernkarten und Lernverlauf
         run: node tests/cards184.cjs && node tests/plan185.cjs

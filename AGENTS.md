@@ -47,4 +47,5 @@ Entscheidungen gehören René. Verändert ein Ticket das Aussehen einer Seite de
 5. Benutzerdaten (`ot-…`) nur erweitern, nie umdeuten. Datenbankänderungen nur als neue Migration.
 6. Antworten und Commit-Nachrichten auf Deutsch.
 7. Geschichte, Figuren und neue Kapitel nach [docs/story-bibel.md](docs/story-bibel.md), Aufbau nach [inhalte/ANLEITUNG.txt](inhalte/ANLEITUNG.txt). René pflegt `inhalte/` selbst: Dort bleiben Namen, Fehlertexte und Anleitung deutsch und ohne Fachwörter.
-8. Ideen aus anderen Projekten in [docs/vorbilder.md](docs/vorbilder.md) eintragen und nach der Umsetzung den Stand ändern. Fremden Code nur mit geprüfter Lizenz übernehmen.
+8. Vor Arbeiten an Trainertexten, Lernkarten und Aufgaben das passende Thema in [docs/schachwissen.md](docs/schachwissen.md) lesen. Neue Themen dort nur mit nachgerechneter Stellung (`node tools/schachwissen.cjs`) und nie abgeschrieben.
+9. Ideen aus anderen Projekten in [docs/vorbilder.md](docs/vorbilder.md) eintragen und nach der Umsetzung den Stand ändern. Fremden Code nur mit geprüfter Lizenz übernehmen.
