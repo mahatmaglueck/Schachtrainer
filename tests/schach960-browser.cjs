@@ -40,6 +40,8 @@ async function one(browser,out,width,colorScheme,lang){
   await stand(F.replace(' w ',' b '),{s:'b'});assert.deepEqual(await tipp('b8','h8'),['r4rk1','O-O',null])
   // Auf dem Brett selbst, mit echten Klicks
   await stand(F);const klick=async f=>{const b=await p.locator('#board .cg-wrap').boundingBox(),q=b.width/8;await p.mouse.click(b.x+('abcdefgh'.indexOf(f[0])+.5)*q,b.y+(8.5-f[1])*q)};await klick('b1');await p.waitForFunction(()=>sel==='b1');await klick('h1');await p.waitForFunction(()=>game.history().length===1);assert.equal(await p.evaluate(()=>game.history()[0]),'O-O')
+  // Am elektronischen Brett: Stehen König und Turm auf ihren Zielfeldern, ist es die Rochade. Ein erster Schritt allein wartet länger.
+  assert.deepEqual(await p.evaluate(f=>['O-O','O-O-O','Kc1','a3'].map(z=>{const g=new Chess(f),S={g,ich:'w',ruhe:1},h=new Chess(f);h.move(z);const r=ebDeuten(S,[...ebStellung(h.fen())]);return [r?.zug?.san,r?.ruhe>1]}),F),[['O-O',false],['O-O-O',false],['Kc1',true],['a3',false]])
   /* 4 · Eine ganze Partie bis zum Matt, dazwischen unterbrochen und fortgesetzt */
   await p.evaluate(()=>{computer=()=>{};ls.set('ot-spsave','');spStart(spOpp('lotte'),'w','off','960:335');computer=()=>{}})
   const elo=await p.evaluate(()=>[HJ.s.elo,HJ.s.eloN]),ganz=await p.evaluate(()=>{let x=5;const z=n=>(x=(x*1103515245+12345)%2147483648,(x>>8)%n);for(let i=0;i<9;i++){const L=game.moves({verbose:true});game.move(L[z(L.length)])}if(game.turn()!=='w'){const L=game.moves();game.move(L[0])}spSave();return [game.fen(),game.history()]})

@@ -329,7 +329,7 @@ const zugAuf = (g, von, n) => {
       M = L.filter(m => m.to == n);
     return M.length ? M : L.filter(m => m.frc?.[0] == n);
   },
-  zugTurm = (g, von, n) => !!von && g.frc() && zugAuf(g, von, n).some(m => m.frc);
+  zugTurm = (g, von, n) => !!von && !!g.frc?.() && zugAuf(g, von, n).some(m => m.frc);
 function extSel(n, g = extG()) {
   bdPromoEnd();
   const pro = BD.pro;

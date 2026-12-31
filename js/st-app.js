@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'a3a9d567cc') return;
+if (bau === '6cbc62538c') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -4036,7 +4036,7 @@ const L = g.moves({ square: von, verbose: true }),
 M = L.filter(m => m.to == n);
 return M.length ? M : L.filter(m => m.frc?.[0] == n);
 },
-zugTurm = (g, von, n) => !!von && g.frc() && zugAuf(g, von, n).some(m => m.frc);
+zugTurm = (g, von, n) => !!von && !!g.frc?.() && zugAuf(g, von, n).some(m => m.frc);
 function extSel(n, g = extG()) {
 bdPromoEnd();
 const pro = BD.pro;
@@ -35037,7 +35037,7 @@ if (passt) return { zug: z.m, ruhe: S.ruhe };
 return null;
 }
 function ebTurmZuerst(S, m) {
-if (S.g.frc())
+if (S.g.frc?.())
 return S.g
 .moves({ verbose: true })
 .some(x => x.frc && [x.from + x.frc[0], x.to + x.frc[1]].includes(m.from + m.to));

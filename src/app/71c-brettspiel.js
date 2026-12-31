@@ -161,7 +161,7 @@ function ebSchonWeiter(S, ist) {
 // Der Turm zog zuerst: Das kann noch eine Rochade werden, also länger warten.
 function ebTurmZuerst(S, m) {
   // In Schach960 kann auch der erste Schritt des Königs oder des Turms schon ein erlaubter Zug für sich sein.
-  if (S.g.frc())
+  if (S.g.frc?.())
     return S.g
       .moves({ verbose: true })
       .some(x => x.frc && [x.from + x.frc[0], x.to + x.frc[1]].includes(m.from + m.to));
