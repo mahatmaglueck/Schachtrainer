@@ -320,7 +320,7 @@ function spArchive(rows) {
 }
 /* Stand der Revanche beim gewählten Gegner: offene Frage oder angenommene Stärke mit Rückweg */
 function spRival(c) {
-  const b = rvBonus(c.id),
+  const b = rvPlus(c.id),
     live = rvLive(c.id);
   return (
     (b ? `<p class="hint sprv">${icon('swords')} ${esc(T('rv.on', { e: b }))}</p>` : '') +
@@ -756,7 +756,7 @@ function spStart(c, col, tc, practice) {
   SPV.w = SPV.ask = SPV.frei = null;
   // Eine früher abgebrochene Station zählt hier nicht mehr. Wer eine Revanche angenommen hat, spielt gegen die höhere Stärke (rv).
   if (s || HJ.s.duel) {
-    HJ.s.duel = s ? { k: s.k, bot: c.id, prevTc, again: false, rv: rvBonus(c.id) > 0 } : null;
+    HJ.s.duel = s ? { k: s.k, bot: c.id, prevTc, again: false, rv: rvLive(c.id) } : null;
     hjSave();
   }
   if (s) hjUseMentor(s);

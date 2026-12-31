@@ -28,12 +28,32 @@ module.exports=async function rivals(browser,out){
    assert.deepEqual(await lage(),frage,'„Annehmen“ steht genau dort, wo sonst „Spielen“ steht')
    assert.equal(await p.evaluate(()=>spOpp('ben').elo),elo,'„Zurück“ ändert nichts')
    await p.locator('[data-rvgo=ben]').click();await p.locator('#cpw [data-rvyes]').click()
-   assert.equal(await p.evaluate(()=>spOpp('ben').elo),elo+200)
+   assert.equal(await p.evaluate(()=>spOpp('ben').elo),elo,'Die Zusage allein macht niemanden stärker')
    assert.ok(await p.locator('#cpw [data-pract=play]').evaluate(b=>new Promise(r=>setTimeout(()=>r(b===document.activeElement),50))),'Nach dem Annehmen liegt der Fokus auf dem Start')
-   await p.locator('#cpw .pgBack').first().click();assert.ok((await ben.innerText()).includes((elo+200).toLocaleString('de')),'Die Liste nennt die neue Stärke')
+   await p.evaluate(()=>{HJ.s.riv.ben.e=43;prPaint('ben');spSeitePaint()});await p.locator('#cpw .pgBack').first().click();assert.ok((await ben.innerText()).includes((elo+43).toLocaleString('de')),'Die Liste nennt die neue Stärke')
    if(out)await p.screenshot({path:path.join(out,'rival-liste-'+width+'-'+theme+'.jpg'),quality:84})
+   if(width===390&&theme==='light')await mitgehen(p)
    assert.deepEqual(errors,[])
   }finally{await p.close()}
  }
  console.log('PASS: Rückkehrer fragen auf ihrer Karte, vier Breiten')
+}
+// Die Elo der Reise-Bots geht mit der eigenen mit (#351): gleich viele Punkte, dieselbe Richtung, zwischen Start-Elo und Obergrenze
+async function mitgehen(p){
+ await p.evaluate(()=>{HJ.s.riv={};HJ.s.opp={};HJ.s.duel=null;
+  window.__spiel=(id,res,geschichte)=>{ls.set('ot-spsave','');spStart(spOpp(id),'w','off');HJ.s.duel=geschichte?{k:'x',bot:id,rv:false}:null;if(geschichte)RV.b=0;PG.over={res};side='w';const vor=rvBonus(id),r=hjEloGame();PG.over=null;HJ.s.duel=null;spBack();return[r.d,rvBonus(id)-vor]}})
+ const spiel=(id,res,g)=>p.evaluate(a=>__spiel(...a),[id,res,g]),setz=(id,e,elo)=>p.evaluate(([id,e,elo])=>{HJ.s.opp[id]={w:1,last:1};HJ.s.riv[id]={lv:0,next:Date.now()+9e8,e};if(elo)HJ.s.elo=elo},[id,e,elo])
+ let r=await spiel('lotte','1-0');assert.ok(r[0]>0);assert.equal(r[1],0,'Der erste Sieg macht sie noch nicht stärker')
+ for(const id of ['lotte','ben','mira','kai','vera','schatten']){
+  await setz(id,100);const start=await p.evaluate(id=>CHARS.find(c=>c.id===id).elo,id);assert.equal(await p.evaluate(id=>rvBonus(id),id),100)
+  await p.evaluate(e=>{HJ.s.elo=e},start)
+  r=await spiel(id,'1-0');assert.ok(r[0]>5&&r[1]===r[0],id+' übt nach deinem Sieg: '+r);r=await spiel(id,'0-1');assert.ok(r[0]<-3&&r[1]===r[0],id+' wird nach deiner Niederlage leichter: '+r)
+  r=await spiel(id,'1/2-1/2');assert.equal(r[1],r[0],id+' beim Remis')
+  // Eine Partie gegen jemand anderen und eine der Geschichte ändern nichts
+  r=await spiel(id,'1-0',true);assert.equal(r[1],0,id+' in der Geschichte')
+  await setz(id,2);await p.evaluate(e=>{HJ.s.elo=e},start);await spiel(id,'0-1');assert.equal(await p.evaluate(id=>rvBonus(id),id),0,id+' fällt nicht unter die Start-Elo')
+  const hoch=Math.min(600,2400-start);await setz(id,hoch-1);await p.evaluate(e=>{HJ.s.elo=e},start+hoch);await spiel(id,'1-0');assert.equal(await p.evaluate(id=>rvBonus(id),id),hoch,id+' hat eine Obergrenze')}
+ await setz('lotte',50);const kai=await p.evaluate(()=>{HJ.s.riv.kai={lv:0,next:Date.now()+9e8,e:50};return rvBonus('kai')});await spiel('lotte','0-1');assert.equal(await p.evaluate(()=>rvBonus('kai')),kai,'Jede Figur hat ihren eigenen Stand')
+ // Wer vor 1.95.60 eine Revanche angenommen hat, behält die Stärke als Ausgangspunkt
+ await p.evaluate(()=>{HJ.s.opp.ben={w:1,last:1};HJ.s.riv.ben={lv:1,on:1,next:Date.now()+9e8};HJ.s.elo=1100});assert.equal(await p.evaluate(()=>rvBonus('ben')),200);r=await spiel('ben','0-1');assert.equal(await p.evaluate(()=>rvBonus('ben')),200+r[0])
 }
