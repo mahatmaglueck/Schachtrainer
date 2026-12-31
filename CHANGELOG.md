@@ -5,11 +5,12 @@
 - **Lotte, Ben, Mira, Kai, Vera und dein Schatten gehen mit dir mit.** Gewinnst du gegen sie 12 Elo, werden sie um 12 stärker. Verlierst du 12, werden sie um 12 schwächer. Vorher wurden sie in Sprüngen von 200 stärker und nie wieder schwächer.
 - Das beginnt nach deinem ersten Sieg gegen die Figur. Unter ihre Start-Elo aus der Reise fällt niemand, und Partien der Geschichte behalten ihre feste Stärke.
 - Die Revanche bleibt als Einladung, nur ohne den großen Sprung.
+- **Gemeinsam am Brett ohne zweite Rückfrage**: Wählst du „Brett über … verbinden“ und ist das Brett dort schon verbunden, könnt ihr sofort zusammen spielen. Die andere Person muss nicht mehr zustimmen.
 
 ## 1.95.59 – 2026-12-31
 
 - **Ein Brett für zwei**: Sitzt ihr zusammen an einem elektronischen Brett, zieht ihr jetzt auch in Partien gegen Freunde, im Turnier und in Minispielen beide direkt dort. Es reicht, wenn ein Gerät mit dem Brett verbunden ist.
-- Verbinden könnt ihr von beiden Geräten aus. Kann deines das Brett nicht selbst verbinden, etwa ein iPhone, tippst du unter „Mehr“ auf „Brett über … verbinden“, und ihr könnt gleich zusammen spielen. Ist das Brett bei der anderen Person schon verbunden, muss dort niemand mehr zustimmen.
+- Verbinden könnt ihr von beiden Geräten aus. Kann deines das Brett nicht selbst verbinden, etwa ein iPhone, tippst du unter „Mehr“ auf „Brett über … verbinden“, und die andere Person bekommt die Frage.
 - Die App fragt auch von selbst, ob ihr beide davorsitzt. Erst wenn beide zustimmen, zählen die Züge beider Farben. Jede Person kann es jederzeit wieder beenden.
 - Behoben: „Falle stellen“ begann immer wieder mit dem Schäfermatt, wenn eine Runde nicht zu Ende gespielt wurde. Jetzt kommt jedes Mal eine andere Falle.
 
