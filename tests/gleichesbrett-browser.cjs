@@ -63,6 +63,10 @@ async function one(browser,out,width,height,theme,lang){
    await setz(ada,F.ok[1]);await bis(ada,F.b+2);await bis(ben,F.b+2);for(const p of [ada,ben])assert.equal(await p.evaluate(()=>ZZ.lern.fertig&&faErkannt(gaZuege(),ZZ.lern.l)),true)}
   // 6 · Ben sagt, dass sie nicht mehr zusammensitzen: Vom Brett zählt wieder nur Adas Farbe, und der Server nimmt Bens Züge nur von Ben.
   await taste(ben,'brett');await tisch(ben,[0,0]);await tisch(ada,[0,0]);assert.equal(await ada.evaluate(()=>gbMeldet()),false)
+  // 7 · Ben möchte wieder über Adas Brett spielen. Es ist verbunden, also geht es gleich los, und Ada wird nicht noch einmal gefragt.
+  await ada.evaluate(()=>{window.__gefragt=0;const d0=draw;draw=function(){d0();if(KS.L.some(x=>x.k==='brettja'))__gefragt++}});await taste(ben,'brett');await tisch(ada,[2,1]);await tisch(ben,[1,2]);assert.deepEqual(await ada.evaluate(()=>[__gefragt,gbMeldet(),ebSpiel().beide]),[0,true,true]);assert.ok((await text(ada)).includes(await T(ada,'zf.b.ich')));assert.ok((await text(ben)).includes(await T(ben,'zf.b.da',{n:NAME.ada})));await bild(ada,'ohne-rueckfrage')
+  // Auch Ada kann es jederzeit beenden
+  await taste(ada,'brett');await tisch(ada,[0,0]);await tisch(ben,[0,0]);await ada.evaluate(()=>draw());assert.deepEqual(await ada.evaluate(()=>gbStand()),[0,0])
   assert.deepEqual(errors,[])
  }catch(e){if(out)for(const [i,p] of P.entries())await p.screenshot({path:path.join(out,`gleichesbrett-rot${i}-${lang}-${width}.png`)}).catch(()=>{});throw Object.assign(e,{message:e.message+at+' '+errors.join('\n')})}finally{await Promise.all(P.map(p=>p.context().close()))}
 }
